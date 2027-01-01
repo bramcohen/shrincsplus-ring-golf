@@ -23,7 +23,11 @@ G (e t) and signing.salt m to
 
 By Alias29ColumnSaltSwap.start_write these words have exactly the target
 starts. Moreover whenever (H r).1 = starts (A r), the words equal the
-full A r, by write_back with s = start a and start_write. In particular
+full A r, by writeNat. Indeed at s = start a the new
+natural value is (a.toNat / 2^92) * 2^92 + a.toNat % 2^92, which is
+a.toNat by division with remainder. BitVec.toNat is injective. The
+two abstract laws write_back and start_write alone would allow toggling
+a hidden bit on each write, so the explicit formula matters. In particular
 choose H r = (starts (A r), digest r) when generating the posterior head.
 This avoids any replacement of decoded entropy. For a separately given
 H with mismatched starts, writeStart does change the full words. Do not
