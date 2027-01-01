@@ -1,5 +1,6 @@
-import SignLogSeedUncapped2752
+import SignLogFirstScanSeed2752
 import SignLogHT3Path2752
+import SignLogPaid2752
 import SignVisitData
 
 /-! The failure-log signer from the second count return to the first
@@ -53,12 +54,16 @@ private theorem pre_seed (d : Counted entry mark s) (init : BeforeSeed entry ent
   exact d.tokens x
 
 structure FirstScan (s v : MachineState) (h : Hash) : Prop where
-  fixed : FixedSegment image h (Eq v) s 1 3646
-  execute : ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel + 3647) s) =
-    (evalWithAnswerFn h (Riscv.execute image fuel v)).charge 3776 1
+  ix : v.getReg .x25 = 0
+  paid : v.getMem 0x18d8 = 0
+  active : LogCap.Active (v.getReg .x25).toNat (v.getMem 0x18d8).toNat
+  bound : v.getReg .x26 = LogCap.limit 0
+  fixed : FixedSegment image h (Eq v) s 1 3651
+  execute : ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel + 3652) s) =
+    (evalWithAnswerFn h (Riscv.execute image fuel v)).charge 3781 1
 
 /-- Seven setup instructions and 398 passes of nine. The seed adds
-19 instructions, one HASH and ten more. The reload adds 28. -/
+19 instructions, one HASH and ten more. The reload adds 33. -/
 theorem first (d : Counted entry mark s) (init : BeforeSeed entry entry)
     (blank : s.getMem LOG = 0) (h : Hash) :
     ∃ t v, Signer.Narrow.Done s t ∧
@@ -70,21 +75,30 @@ theorem first (d : Counted entry mark s) (init : BeforeSeed entry entry)
   have ready := Seed.ready state pre.same h
   have resume := go _ ready
   have tail := (finish state (h (SaltWire.seed entry))).trans (reload resume)
-  let v := tested (resumed (Seed.done t (h (SaltWire.seed entry)))) 0
+  let u := Seed.done t (h (SaltWire.seed entry))
+  let v := scanStart u
+  have keep (x : Word) (hx : x.toNat < 4096 ∨ 4160 ≤ x.toNat) :
+      v.getMem x = u.getMem x := resumed_mem u 0 x hx
   have high (x : Word) (hx : 0x10000 ≤ x.toNat) : v.getMem x = t.getMem x :=
-    (resumed_mem _ _ _ (by omega)).trans (ready.high x (by omega))
+    (keep x (by omega)).trans (ready.high x (by omega))
   have zero : v.getMem LOG = 0 :=
     (high LOG (by decide)).trans ((row.frame LOG (by decide)).trans blank)
-  refine ⟨t,v,row,high,⟨?_,?_⟩,resume.run.2,logInv_nil zero⟩
-  · refine .steps (o := 57) loop ((call.fixed h).bind (b' := 0) (o' := 38) ?_)
+  have live := reload_live resume
+  have ix : v.getReg .x25 = 0 := live.ready.ix
+  have paid : v.getMem 0x18d8 = 0 := (keep _ (by decide)).trans resume.paid
+  have active : LogCap.Active (v.getReg .x25).toNat (v.getMem 0x18d8).toNat := by
+    rw [ix,paid]
+    decide
+  refine ⟨t,v,row,high,⟨ix,paid,active,live.ready.limit,?_,?_⟩,live,logInv_nil zero⟩
+  · refine .steps (o := 62) loop ((call.fixed h).bind (b' := 0) (o' := 43) ?_)
     rintro _ rfl
     exact .steps tail (.next rfl)
   · intro fuel
-    have run := call.execute h (fuel + 38)
+    have run := call.execute h (fuel + 43)
     change evalWithAnswerFn h _ =
-      (evalWithAnswerFn h (Riscv.execute image (fuel + 38)
+      (evalWithAnswerFn h (Riscv.execute image (fuel + 43)
         (Seed.reply t (h (SaltWire.seed entry))))).charge _ _ at run
-    rw [show fuel + 3647 = fuel + 38 + 1 + 19 + 3589 by omega,loop.execute,evalWithAnswerFn_map,
+    rw [show fuel + 3652 = fuel + 43 + 1 + 19 + 3589 by omega,loop.execute,evalWithAnswerFn_map,
       run,tail.execute,evalWithAnswerFn_map,charge_charge,charge_charge]
 
 /-- The relocated tree, both count tables and the payload are now
