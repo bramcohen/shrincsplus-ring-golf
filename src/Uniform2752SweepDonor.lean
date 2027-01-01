@@ -11,7 +11,7 @@ import Uniform2752LargeFirstReadRowTests
 Combines `Uniform2752SweepTransportCap`, `Uniform2752SweepBoardPrice`,
 `FirstCover.Tariff.{Census,Records,allowance_of_names,net_total,row_lift}`,
 `FirstCover.Tariff.Board.sink_budget`, and `Donor.{mass_cover,covered_of_order,flat_le,unresolved_bound}`
-to prove `sweepCapAll_closed : SweepCapAll` unconditionally (zero `sorry`, zero new axioms).
+to prove `sweepCapAll_closed : SweepCapAll` unconditionally (no placeholders, no new axioms).
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepDonor
 open Finset Contacts Paths Batch MiddleBand SweepMatrix SweepDirected SweepTransport
