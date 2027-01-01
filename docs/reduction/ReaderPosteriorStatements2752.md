@@ -792,3 +792,29 @@ dummy and outside then select single terms. The message
 coordinate retains the original words, and its sum is exactly
 the right hand side. The probability denominator of the
 original table and dummy draws stays outside this identity.
+
+### Decoder event mass for the fixed-table row count
+
+At a fixed raw value b and original table h, the event in §5.10
+constrains the decoded output by its spliced tag, start function
+and option observations. It can be counted before exposing the
+individual coordinates:
+
+```lean
+theorem DecodedKernel.event_count (dk : DecodedKernel ker)
+    (b : B) (h : Tables D) (event : X → Prop) :
+    (Fintype.card {s : Fin dk.N // event (dk.dec b h s)} : ℚ) =
+      (dk.N : ℚ) * ∑ x : {x : X // event x.val}, ker b h x.val
+```
+
+Use projected_count with the Boolean projection
+fun x => decide (event x) and requested value true. The two
+slot subtypes have identical underlying slots because the
+Boolean test is true exactly when event holds. The same
+identity on decoded outputs reindexes the return sum. Since
+dk.N is positive, this equality also lets division by dk.N
+replace the normalized slot count by the rational mass of
+the event. The raw and coin ticket factors then use the
+already defined tickets_mean on the indicators of their
+required values. This argument keeps the coin index even
+when two indices have identical physical tapes.
