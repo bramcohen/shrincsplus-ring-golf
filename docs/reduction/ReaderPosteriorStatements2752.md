@@ -763,3 +763,32 @@ cardinality. This verifies the fallback on both sides of the
 scalar law. Taking products by probOutput_tab then identifies
 the sfWeight law with SF, without any premise about the
 installed scan or subsequent mask overlays.
+
+### Summing a fixed spliced tag table
+
+The exact table part of the audited §5.10 sum is
+
+```lean
+theorem spliceMsg_sum_words
+    (present : ∀ rm : Salt × Message, msg rm.1 rm.2 ∈ D)
+    (target : Tables D) (W : (Salt × Message → BitVec 256) → ℚ) :
+    (∑ x : (↥msgCoordinates → BitVec 256) × Tables D,
+      if spliceMsg x.2 x.1 = target then W (msgWords present x.2) else 0) =
+      ∑ words : Salt × Message → BitVec 256, W words
+```
+
+Reindex the second component by tableMessageEquiv. In the
+new coordinates (dummy, outside, words), the splice equation
+is exactly the conjunction of two function equalities:
+outside equals the restriction of target off msgCoordinates,
+and dummy equals the restriction of target to msgCoordinates.
+For the second restriction, embed a message address q in D
+using present at msgIndex.symm q. Its query value is q by the
+inverse law of msgIndex, so proof irrelevance makes this
+restriction independent of the choice of its membership proof.
+To compare the restrictions use spliceMsg_eq_iff in both
+directions and function extensionality. The two sums over
+dummy and outside then select single terms. The message
+coordinate retains the original words, and its sum is exactly
+the right hand side. The probability denominator of the
+original table and dummy draws stays outside this identity.
