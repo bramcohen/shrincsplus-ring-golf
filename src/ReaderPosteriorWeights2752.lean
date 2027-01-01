@@ -1,0 +1,250 @@
+import Alias29ColumnSaltSwap
+import Uniform2752ReaderPositiveDraw
+
+/-! Finite weights of the reader posterior. See ReaderPosteriorStatements2752. -/
+namespace Uniform2752.Reader.ConcreteKernel
+open Finset ShrincsGolf
+open _root_.Alias29.Digest (Answer)
+open Short2755.Primary.RootGame.Counter92 (Salt)
+open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab start writeStart writeNat start_write)
+open Uniform2752.Reader.Prep (Draw)
+open scoped Classical BigOperators
+noncomputable section
+set_option autoImplicit false
+set_option exponentiation.threshold 10000
+
+def unifFiberWt (dec : BitVec 256 → Option Answer) (o : Option Answer)
+    (w : BitVec 256) : ℚ :=
+  let support := univ.filter (fun v => dec v = o)
+  if support.Nonempty then
+    if dec w = o then (support.card : ℚ)⁻¹ else 0
+  else (Fintype.card (BitVec 256) : ℚ)⁻¹
+
+theorem unifFiberWt_nonneg (dec : BitVec 256 → Option Answer)
+    (o : Option Answer) (w : BitVec 256) :
+    0 ≤ unifFiberWt dec o w := by
+  unfold unifFiberWt
+  split
+  · split <;> positivity
+  · positivity
+
+theorem unifFiberWt_sum_one (dec : BitVec 256 → Option Answer)
+    (o : Option Answer) :
+    (∑ w : BitVec 256, unifFiberWt dec o w) = 1 := by
+  by_cases live : (univ.filter (fun v => dec v = o)).Nonempty
+  · simp only [unifFiberWt, if_pos live]
+    rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
+    apply mul_inv_cancel₀
+    exact_mod_cast (Finset.card_pos.mpr live).ne'
+  · simp only [unifFiberWt, if_neg live, Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
+    apply mul_inv_cancel₀
+    exact_mod_cast (Fintype.card_pos (α := BitVec 256)).ne'
+
+/-- The observed-word identity includes the empty decoder fiber. -/
+theorem fiber_card_mul_unifFiberWt (dec : BitVec 256 → Option Answer)
+    (o : Option Answer) (w : BitVec 256) :
+    ((univ.filter fun v => dec v = o).card : ℚ) * unifFiberWt dec o w =
+      if dec w = o then 1 else 0 := by
+  by_cases hit : dec w = o
+  · have live : (univ.filter fun v => dec v = o).Nonempty :=
+      ⟨w, mem_filter.mpr ⟨mem_univ _, hit⟩⟩
+    simp only [unifFiberWt, if_pos live, if_pos hit]
+    apply mul_inv_cancel₀
+    exact_mod_cast (Finset.card_pos.mpr live).ne'
+  · by_cases live : (univ.filter fun v => dec v = o).Nonempty
+    · simp [unifFiberWt, live, hit]
+    · have empty : (univ.filter fun v => dec v = o).card = 0 := by
+        by_contra nonzero
+        exact live (Finset.card_pos.mp (Nat.pos_of_ne_zero nonzero))
+      simp [unifFiberWt, hit, live, empty]
+
+def sfWeight (dec : BitVec 256 → Option Answer) (fib : FibTab) : ℚ :=
+  ∏ k : (Salt × Message) × Option Answer, unifFiberWt dec k.2 (fib k)
+
+theorem sfWeight_nonneg (dec : BitVec 256 → Option Answer) (fib : FibTab) :
+    0 ≤ sfWeight dec fib := by
+  exact Finset.prod_nonneg fun k _ => unifFiberWt_nonneg dec k.2 (fib k)
+
+theorem sfWeight_sum_one (dec : BitVec 256 → Option Answer) :
+    (∑ fib : FibTab, sfWeight dec fib) = 1 := by
+  unfold sfWeight
+  rw [← Fintype.prod_sum (fun k : (Salt × Message) × Option Answer =>
+    unifFiberWt dec k.2)]
+  simp only [unifFiberWt_sum_one, Finset.prod_const_one]
+
+def sfDraw (dec : BitVec 256 → Option Answer) : Draw :=
+  Draw.support ⟨sfWeight dec, sfWeight_nonneg dec, sfWeight_sum_one dec⟩
+
+private def posteriorFactor (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256)
+    (k : (Salt × Message) × Option Answer) (w : BitVec 256) : ℚ :=
+  if k.2 = dec (words k.1) then
+    if w = words k.1 then 1 else 0
+  else unifFiberWt dec k.2 w
+
+private theorem posteriorFactor_nonneg (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256)
+    (k : (Salt × Message) × Option Answer) (w : BitVec 256) :
+    0 ≤ posteriorFactor dec words k w := by
+  unfold posteriorFactor
+  split
+  · split <;> positivity
+  · exact unifFiberWt_nonneg dec k.2 w
+
+private theorem posteriorFactor_sum_one (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256)
+    (k : (Salt × Message) × Option Answer) :
+    (∑ w : BitVec 256, posteriorFactor dec words k w) = 1 := by
+  by_cases observed : k.2 = dec (words k.1)
+  · simp [posteriorFactor, observed, Finset.sum_ite_eq']
+  · simp only [posteriorFactor, if_neg observed, unifFiberWt_sum_one]
+
+def posteriorWt (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) (fib : FibTab) : ℚ :=
+  ∏ k : (Salt × Message) × Option Answer, posteriorFactor dec words k (fib k)
+
+theorem posteriorWt_nonneg (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) (fib : FibTab) :
+    0 ≤ posteriorWt dec words fib := by
+  exact Finset.prod_nonneg fun k _ => posteriorFactor_nonneg dec words k (fib k)
+
+theorem posteriorWt_sum_one (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) :
+    (∑ fib : FibTab, posteriorWt dec words fib) = 1 := by
+  unfold posteriorWt
+  rw [← Fintype.prod_sum (posteriorFactor dec words)]
+  simp only [posteriorFactor_sum_one, Finset.prod_const_one]
+
+private def posteriorOptionWt (live : Bool) (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) : Option FibTab → ℚ
+  | none => if live then 0 else 1
+  | some fib => if live then posteriorWt dec words fib else 0
+
+private theorem posteriorOptionWt_nonneg (live : Bool) (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) (fiber : Option FibTab) :
+    0 ≤ posteriorOptionWt live dec words fiber := by
+  cases live <;> cases fiber <;> simp [posteriorOptionWt, posteriorWt_nonneg]
+
+private theorem posteriorOptionWt_sum_one (live : Bool) (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) :
+    (∑ fiber : Option FibTab, posteriorOptionWt live dec words fiber) = 1 := by
+  rw [Fintype.sum_option]
+  cases live <;> simp [posteriorOptionWt, posteriorWt_sum_one]
+
+section Product
+variable {S A K X : Type} [Fintype S] [Fintype A] [Fintype K] [Fintype X]
+
+def posteriorProductWt (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256)
+    (x : S × A × K × X × Option FibTab) : ℚ :=
+  ((Fintype.card S : ℚ) * (Fintype.card A : ℚ) *
+    (Fintype.card K : ℚ) * (Fintype.card X : ℚ))⁻¹ *
+  posteriorOptionWt (U x.1) (dec x.1) words x.2.2.2.2
+
+theorem posteriorProductWt_nonneg (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256)
+    (x : S × A × K × X × Option FibTab) :
+    0 ≤ posteriorProductWt U dec words x := by
+  unfold posteriorProductWt
+  exact mul_nonneg (by positivity) (posteriorOptionWt_nonneg _ _ _ _)
+
+variable [Nonempty S] [Nonempty A] [Nonempty K] [Nonempty X]
+
+theorem posteriorProductWt_seed_salt_mass (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) (seed : S) (salt : A) :
+    (∑ x : K × X × Option FibTab,
+      posteriorProductWt U dec words (seed, salt, x.1, x.2.1, x.2.2)) =
+      ((Fintype.card S : ℚ) * (Fintype.card A : ℚ))⁻¹ := by
+  have hs : (Fintype.card S : ℚ) ≠ 0 := by positivity
+  have ha : (Fintype.card A : ℚ) ≠ 0 := by positivity
+  have hk : (Fintype.card K : ℚ) ≠ 0 := by positivity
+  have hx : (Fintype.card X : ℚ) ≠ 0 := by positivity
+  simp_rw [Fintype.sum_prod_type]
+  simp only [posteriorProductWt]
+  rw [show (∑ fiber : Option FibTab,
+      ((Fintype.card S : ℚ) * (Fintype.card A : ℚ) *
+        (Fintype.card K : ℚ) * (Fintype.card X : ℚ))⁻¹ *
+        posteriorOptionWt (U seed) (dec seed) words fiber) =
+      ((Fintype.card S : ℚ) * (Fintype.card A : ℚ) *
+        (Fintype.card K : ℚ) * (Fintype.card X : ℚ))⁻¹ by
+    rw [← Finset.mul_sum, posteriorOptionWt_sum_one, mul_one]]
+  simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
+  field_simp [hs, ha, hk, hx] <;> ring
+
+omit [Nonempty K] [Nonempty X] in
+private theorem posterior_seed_salt_sum :
+    (∑ _ : S, ∑ _ : A, ((Fintype.card S : ℚ) * (Fintype.card A : ℚ))⁻¹) = 1 := by
+  have hs : (Fintype.card S : ℚ) ≠ 0 := by positivity
+  have ha : (Fintype.card A : ℚ) ≠ 0 := by positivity
+  simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
+  field_simp [hs, ha] <;> ring
+
+theorem posteriorProductWt_sum_one (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) :
+    (∑ x : S × A × K × X × Option FibTab,
+      posteriorProductWt U dec words x) = 1 := by
+  calc
+    _ = ∑ seed : S, ∑ salt : A, ∑ x : K × X × Option FibTab,
+        posteriorProductWt U dec words (seed, salt, x.1, x.2.1, x.2.2) := by
+      rw [Fintype.sum_prod_type]
+      refine Finset.sum_congr rfl fun seed _ => ?_
+      rw [Fintype.sum_prod_type] <;> rfl
+    _ = 1 := by
+      simp_rw [posteriorProductWt_seed_salt_mass]
+      exact posterior_seed_salt_sum
+
+end Product
+
+private def highWord (k : Fin (2^164)) : BitVec 256 :=
+  BitVec.ofNat 256 (k.val * 2^92)
+
+private theorem highWord_div (k : Fin (2^164)) :
+    (highWord k).toNat / 2^92 = k.val := by
+  have fits : k.val * 2^92 < 2^256 := by have := k.isLt; omega
+  unfold highWord
+  rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt fits]
+  omega
+
+/-- The low 92 bits are fixed and the high 164 bits are free. -/
+theorem start_fiber_card (r : Salt) :
+    Fintype.card {w : BitVec 256 // start w = r} = 2^164 := by
+  let indices : {w : BitVec 256 // start w = r} ≃ Fin (2^164) :=
+    { toFun := fun w => ⟨w.val.toNat / 2^92, by have := w.val.isLt; omega⟩
+      invFun := fun k => ⟨writeStart (highWord k) r, start_write (highWord k) r⟩
+      left_inv := by
+        intro w
+        apply Subtype.ext
+        apply BitVec.eq_of_toNat_eq
+        have fits : w.val.toNat / 2^92 < 2^164 := by have := w.val.isLt; omega
+        change (writeStart (highWord ⟨w.val.toNat / 2^92, fits⟩) r).toNat = w.val.toNat
+        rw [writeNat, highWord_div]
+        have low : w.val.toNat % 2^92 = r.val := by
+          simpa only [start, ZMod.val_natCast] using congrArg ZMod.val w.property
+        omega
+      right_inv := by
+        intro k
+        apply Fin.ext
+        change (writeStart (highWord k) r).toNat / 2^92 = k.val
+        rw [writeNat, highWord_div]
+        have low := ZMod.val_lt r
+        omega }
+  rw [Fintype.card_congr indices, Fintype.card_fin]
+
+#print axioms unifFiberWt_nonneg
+#print axioms unifFiberWt_sum_one
+#print axioms fiber_card_mul_unifFiberWt
+#print axioms start_fiber_card
+#print axioms sfWeight_nonneg
+#print axioms sfWeight_sum_one
+#print axioms sfDraw
+#print axioms posteriorWt_nonneg
+#print axioms posteriorWt_sum_one
+#print axioms posteriorProductWt_nonneg
+#print axioms posteriorProductWt_seed_salt_mass
+#print axioms posteriorProductWt_sum_one
+end
+end Uniform2752.Reader.ConcreteKernel

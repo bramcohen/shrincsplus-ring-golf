@@ -228,6 +228,7 @@ def check_checklist(data: dict) -> tuple[list[str], dict]:
 
     counts = Counter(box_label(lf) for lf in leaves)
     unowned = [lf["id"] for lf in leaves if lf.get("owner", "").strip() in ("", "unassigned")]
+    at_risk = [lf["id"] for lf in leaves if lf.get("risk", "").strip()]
     stats = {
         "leaves_total": len(leaves),
         "groups_total": len(groups),
@@ -238,6 +239,8 @@ def check_checklist(data: dict) -> tuple[list[str], dict]:
         "checked": counts["checked"],
         "unowned": len(unowned),
         "unowned_ids": unowned,
+        "at_risk": len(at_risk),
+        "at_risk_ids": at_risk,
         "gates_total": len(gates),
         "gates_pass": sum(1 for g in gates if g.get("status") == "PASS"),
     }
@@ -298,6 +301,20 @@ def render_markdown(data: dict, stats: dict) -> str:
             f"| `{g['id']}` | {g['criterion']} | {g['measured']} | `{g['owner']}` | **{g['status']}** |"
         )
 
+    at_risk_leaves = [leaf_by_id[lid] for lid in stats["at_risk_ids"]]
+    if at_risk_leaves:
+        lines += [
+            "",
+            f"## At-Risk / Refuted Leaves ({len(at_risk_leaves)})",
+            "",
+            "| Leaf ID | Owner | Module.Theorem | Risk / Refutation |",
+            "| :--- | :--- | :--- | :--- |",
+        ]
+        for lf in at_risk_leaves:
+            owner_cell = f"`{lf['owner']}`" if lf["owner"].strip() else "—"
+            rk = lf["risk"].replace("|", "\\|")
+            lines.append(f"| `{lf['id']}` | {owner_cell} | `{lf['module']}.{lf['theorem']}` | {rk} |")
+
     unowned_leaves = [leaf_by_id[lid] for lid in stats["unowned_ids"]]
     lines += [
         "",
@@ -336,8 +353,9 @@ def render_markdown(data: dict, stats: dict) -> str:
             lf = leaf_by_id[nid]
             lmark = "x" if is_leaf_checked(lf) else " "
             owner_str = f"`{lf['owner']}`" if lf["owner"].strip() else "*unowned*"
+            risk_tag = " **[AT RISK]**" if lf.get("risk", "").strip() else ""
             lines.append(
-                f"{indent}- [{lmark}] **`{nid}`** {fmt_boxes(lf)} `{lf['module']}.{lf['theorem']}` "
+                f"{indent}- [{lmark}] **`{nid}`** {fmt_boxes(lf)}{risk_tag} `{lf['module']}.{lf['theorem']}` "
                 f"(owner: {owner_str})"
             )
 
@@ -385,7 +403,8 @@ def main():
             f"CHECKLIST OK: leaves={stats['checked']}/{stats['leaves_total']} "
             f"(built={stats['built']} audited_not_built={stats['audited_not_built']} "
             f"written={stats['written']} unwritten={stats['unwritten']} "
-            f"unowned={stats['unowned']}) groups={stats['groups_total']} "
+            f"at_risk={stats['at_risk']} unowned={stats['unowned']}) "
+            f"groups={stats['groups_total']} "
             f"gates={stats['gates_pass']}/{stats['gates_total']}"
         )
     if args.render:
