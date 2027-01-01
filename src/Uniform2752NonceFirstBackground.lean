@@ -55,6 +55,9 @@ theorem lowAway (t : Query) (h : t.2.toNat % 256 ≠ 3) : unpackWord t.2 0 ≠ 3
   apply h
   rw [← Nat.mod_mod_of_dvd t.2.toNat (by norm_num : 256 ∣ 2^64),e] <;> rfl
 
+theorem byteAway {w : ℕ} (h : w % 256 = 4 ∨ w % 256 = 0) : w % 256 ≠ 3 := by
+  rcases h with e | e <;> rw [e] <;> decide
+
 variable {u : Paid} {y : Signature size}
 
 theorem Reached.firstBackground (reach : s.Reached D w m y)
@@ -78,11 +81,10 @@ theorem Reached.firstBackground (reach : s.Reached D w m y)
       unfold cls at ck
       cases e : classifyQuery t <;> rw [e] at ck <;> first | trivial | contradiction
     have tag := (Physical.class_cell (q := t) (.inl kind)).2
-    unfold Physical.upperTag at tag
-    exact (off t (by omega)).trans (TopReplay.scheduled attach keep hb pack t mem k ck)
+    have away := byteAway (w := t.2.toNat) (Or.elim tag (fun l => .inr l.1) (fun r => .inl r.1))
+    exact (off t away).trans (TopReplay.scheduled attach keep hb pack t mem k ck)
   · intro t dir
-    have tag := dir.2.1
-    exact (off t (by omega)).trans (DirectGate.read attach keep hb fixed dir)
+    exact (off t (byteAway dir.2.1)).trans (DirectGate.read attach keep hb fixed dir)
 
 theorem Reached.firstRing {v : Trial Empty} {n : Message}
     (reach : s.Reached D w m y) (right : s.Reached D v n z)
@@ -95,6 +97,7 @@ theorem Reached.firstRing {v : Trial Empty} {n : Message}
     (reach.firstBackground hb fixed pack first) first.bank
 
 #print axioms lowAway
+#print axioms byteAway
 #print axioms Reached.firstBackground
 #print axioms Reached.firstRing
 end ReturnChoice.Source

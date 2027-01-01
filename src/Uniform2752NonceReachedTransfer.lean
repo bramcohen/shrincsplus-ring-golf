@@ -98,8 +98,7 @@ theorem Reached.activeFirst {u : Paid} {a : BitVec 256} {p : P}
     exact firstVector _ _ _ _ _
   · intro Q pub
     rw [trial.hash]
-    have tag := pub.1.2.1
-    exact (firstHash_off (lowAway Q (by omega))).symm
+    exact (firstHash_off (lowAway Q (byteAway pub.1.2.1))).symm
 
 theorem ReachedObservation.replay (obs : s.ReachedObservation D)
     (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
