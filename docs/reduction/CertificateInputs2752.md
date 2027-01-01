@@ -38,3 +38,12 @@ use `lateSum2752` and `heavyInputs_closed` directly.
 Run `lake env python3 tools/build.py Uniform2752Certificate2752` on the
 bundle with its pinned dependencies. Inspect both axiom reports and both
 types. The absence of extra axioms does not discharge theorem parameters.
+
+## Reader specialization
+
+[Uniform2752CertificateReader](../../src/Uniform2752CertificateReader.lean)
+takes the call family from the type of `ConcreteDirectSpec`. Its
+`certificate_issued` uses the same member table and back table as the grid.
+The spec fields `h_catalog`, `h_act_sub`, `h_excl` and `h_prod` remain gaps.
+This module depends on the upstream paid-call migration and is separate
+from the certificate probe.
