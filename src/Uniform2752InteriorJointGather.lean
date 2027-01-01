@@ -82,11 +82,11 @@ theorem keys (den h : ℕ) (m : Bool) (xs : List Entry) (ks : List ℕ) (nd : ks
     have recost := ih tail
     rcases pickSpec den j m xs with ⟨noneHere,empty⟩ | ⟨e,here,dest,price⟩
     · by_cases eq : h = j
-      · subst j
+      · subst eq
         simp [List.filterMap, noneHere, recost, fresh, empty]
       · simp [List.filterMap, noneHere, recost, eq]
     · by_cases eq : h = j
-      · subst j
+      · subst eq
         simp [List.filterMap, here, fees, dest, price, recost, fresh, plusZero]
       · simp [List.filterMap, here, fees, dest, recost, eq]
 
