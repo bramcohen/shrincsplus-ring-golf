@@ -287,6 +287,16 @@ theorem posteriorProductWt_nonneg (U : S → Bool)
   unfold posteriorProductWt
   exact mul_nonneg (by positivity) (posteriorOptionWt_nonneg _ _ _ _)
 
+theorem posteriorProductWt_some (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256)
+    (seed : S) (salt : A) (key : K) (dummy : X) (fib : FibTab) (live : U seed = true) :
+    posteriorProductWt U dec words (seed, salt, key, dummy, some fib) =
+      ((Fintype.card S : ℚ) * (Fintype.card A : ℚ) *
+        (Fintype.card K : ℚ) * (Fintype.card X : ℚ))⁻¹ *
+      posteriorWt (dec seed) words fib := by
+  simp only [posteriorProductWt, posteriorOptionWt, live, if_true]
+
 theorem posteriorProductWt_live_fiber (U : S → Bool)
     (dec : S → BitVec 256 → Option Answer)
     (words : Salt × Message → BitVec 256)
@@ -421,6 +431,7 @@ theorem start_table_fiber_fraction (r : Starts) :
 #print axioms posteriorWt_observation_mass
 #print axioms posteriorWt_observation_fraction
 #print axioms posteriorProductWt_nonneg
+#print axioms posteriorProductWt_some
 #print axioms posteriorProductWt_live_fiber
 #print axioms posteriorProductWt_seed_salt_mass
 #print axioms posteriorProductWt_sum_one
