@@ -259,3 +259,54 @@ two dummy cardinalities. For total mass split off the two leading
 coordinates. The marginal is constant there and sums to one.
 This is exactly the computation of §5.5 specialized to the kernel
 functions once the concrete decoder is supplied.
+
+### Slot counts and the shifted table count
+
+The following are the finite cardinality steps from §§5.3–5.4.
+Use the existing DecodedKernel with finite inputs B and outputs X,
+and a finite projected seed type S. In the first statement pick
+any projection seed : X → S.
+
+```lean
+theorem DecodedKernel.projected_count (dk : DecodedKernel ker)
+    (b : B) (h : Tables D) (seed : X → S) (y : S) :
+    (Fintype.card {s : Fin dk.N // seed (dk.dec b h s) = y} : ℚ) =
+      (dk.N : ℚ) * ∑ x : {x : X // seed x = y}, ker b h x.val
+```
+
+Partition slots by their entire decoded output. The equivalence
+sends a slot to its decoded value in the selected seed, together
+with that same slot in the fiber over the value. The inverse
+forgets the value. Use card_sigma, dk.count, and mul_sum.
+The concrete decoded_seed_card follows from the kernel marginal.
+
+Next assume S inhabited, and let shift : S → Equiv.Perm (Tables D)
+be the quarter shift for each seed. Define the exact independent
+counting step for Eq. (2) as
+
+```lean
+theorem DecodedKernel.shifted_table_count (dk : DecodedKernel ker)
+    (b : B) (seed : X → S) (shift : S → Equiv.Perm (Tables D))
+    (good : Tables D → Bool) (l : Bool)
+    (marginal : ∀ h y,
+      (Fintype.card {s : Fin dk.N // seed (dk.dec b h s) = y} : ℚ) =
+        (dk.N : ℚ) / Fintype.card S) :
+    Fintype.card {p : Tables D × Fin dk.N //
+      good (shift (seed (dk.dec b p.1 p.2)) p.1) = l} =
+      Fintype.card {h : Tables D // good h = l} * dk.N
+```
+
+Partition pairs (h,s) first by seed (dk.dec b h s), then by h.
+The code's intermediate type is the dependent sum over y : S,
+then h in the subtype given by good (shift y h) = l, then s in
+the seed-y fiber at h. The forward map stores y and both pair
+components. The inverse discards y and uses the inner fiber
+equation to recover the original membership witness. Cast
+cardinalities to the rationals and expand the two sigma sums.
+The marginal makes the innermost cardinality constant. In each
+y term, shift y restricts to an equivalence with the subtype
+given by good h = l. The rational sum is now the number of seeds
+times this fixed table count times dk.N / card S. Since S is
+inhabited, cancel card S and use injectivity of the cast. This
+proves the table-and-slot factor in fresh_base_card. The row
+count additionally factors the tag ticket out of the base fiber.
