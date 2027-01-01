@@ -166,6 +166,26 @@ obligations. They include constancy of live status, fee, mark and fs on
 transcript classes, the unread scan coordinate, and the charges of each
 transition.
 
+## Segment transfer
+
+The 7.7 evidence gives `FixedSegment image h P s b o`: a bound on paths
+from s to a state with P, or to an exit. The one-step leaves need its
+consequence for the evaluated run. By induction on the segment
+(SignLogCapMomentReach2752, `FixedSegment.reach`), for some fuel k the run
+from s uses at most b blocks and is either unfinished in a state with P,
+or has exited. A closed path is bounded at every fuel by
+`FixedSegment.sound`. With fuel o + 430 b + 1, the cycle count shows the
+run has exited, as in `FixedSegment.closed_iff`. Ordinary steps move fuel
+by the step count at zero blocks (`Steps.execute`). A hash step adds its
+query blocks (`execute_hash`).
+
+`reach_after` places this inside a longer run. If the run from z is
+unfinished at time n in state s, then by `evaluated_execute_split` some
+time n + k adds at most b blocks and is a state with P or an exit. With
+first hitting, the least such time is no later. So the blocks from a cut
+to the next cut, or to the stage entry that ends a shared prefix, are at
+most the segment's b.
+
 ## Lean
 
 `SignLogCapMomentTrace2752` §1 (`Cuts`) defines `cutAt`, `time`,
