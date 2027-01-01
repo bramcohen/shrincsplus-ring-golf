@@ -37442,6 +37442,7 @@ globs = [
   "ReaderKernelMatch2752",
   "ReaderSourceObservation2752",
   "SignLogInstalledGridUsableRecord2752",
+  "ReaderFocusedFoot2752",
   "Uniform2752ReaderAssembly",
   "Uniform2752ReaderAtoms",
   "Uniform2752ReaderBalance",
