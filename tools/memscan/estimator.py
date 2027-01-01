@@ -44,7 +44,7 @@ for m in cl:
     ld=load(m); k=kern(m); src='timing' if k is not None else 'source-only'
     if k is None: k=kest(m)
     est=ld+20*k
-    if m in known: est=max(est,known[m]); src='measured(Linux)'
+    if m in known: src='current-source fit; pre-C6/C3 measured %.1f GiB (stale)'%(known[m]/1024)
     rows.append((m,est,ld,k,src,tb[m]/2**20,sc(m)))
 # --- family analogy: Alias29CheckNN<letter> modules share one source shape per letter; a measured member of the same letter is the best evidence for its unmeasured siblings
 meas=collections.defaultdict(list)
@@ -54,20 +54,20 @@ for m,v in known.items():
 out=[]
 for r in rows:
     m=r[0]; x=re.fullmatch(r'Alias29Check\d\d([A-Z])',m)
-    if x and r[4]!='measured(Linux)' and x.group(1) in meas:
+    if x and not r[4].startswith('current-source fit; pre-C6') and x.group(1) in meas:
         v=meas[x.group(1)]; e=statistics.median(v)
-        r=(m,max(r[1],e),r[2],r[3],'analogy: same-letter measured sibling(s) %s GiB'%('/'.join('%.1f'%(a/1024) for a in sorted(v))),r[5],r[6])
+        r=(m,r[1],r[2],r[3],'current-source fit; same-letter sibling(s) measured pre-C6/C3 at %s GiB (stale)'%('/'.join('%.1f'%(a/1024) for a in sorted(v))),r[5],r[6])
     out.append(r)
 rows=out
 # --- shape analogy: Uniform2754PairedHighStep<N> / StepU<N> share the source shape (24 'decide +kernel' lines, same limits) of the measured Step9 / StepU64
 out=[]
 for r in rows:
     m=r[0]
-    if r[4]!='measured(Linux)':
+    if not r[4].startswith('current-source fit; pre-C6'):
         ref=None
         if re.fullmatch(r'Uniform2754PairedHighStep\d',m): ref='Uniform2754PairedHighStep9'
         elif re.fullmatch(r'Uniform2754PairedHighStepU\d+',m): ref='Uniform2754PairedHighStepU64'
-        if ref: r=(m,max(r[1],known[ref]),r[2],r[3],'analogy: same source shape as measured '+ref.replace('Uniform2754PairedHigh',''),r[5],r[6])
+        if ref: r=(m,r[1],r[2],r[3],'current-source fit; same shape as %s measured pre-C6 at %.1f GiB (stale)'%(ref.replace('Uniform2754PairedHigh',''),known[ref]/1024),r[5],r[6])
     out.append(r)
 rows=out
 rows.sort(key=lambda r:-r[1])

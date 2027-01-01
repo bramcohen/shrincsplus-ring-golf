@@ -1,131 +1,50 @@
 # MemoryScan2752: estimated Linux peak per module
 
-Closure of `SignLogCompleteAssembly2752` at `46692781bd`: 10,902 modules found under `src/` (Load15..21 Stage* skipped, 10,824 scored).
+Closure of `SignLogCompleteAssembly2752` at `629c5ed02a` (source identical to `46692781bd` apart from one doc comment): 10,902 modules found under `src/` (Load15..21 Stage* skipped, 10,824 scored).
 Script: `tools/memscan/estimator.py` (plus `closure.py`, `triage.py`, `make_report.py`). Everything below comes from repo data only.
 
 ## Method
 - Estimated peak = load size of the imports + 20 MB x kernel seconds.
 - Load size: fitted from transitive import source bytes against the lowest recorded peaks in `build_timings.csv` (load-dominated modules): `1223 + 1444*ln(1 + MiB)` MiB.
 - Kernel seconds: `wall_s` from `build_timings.csv` where a row exists (1,624 modules). Otherwise a log-log fit on a static heaviness score (counts of `by_decide`, `decide`, `rfl`, `interval_cases`, raised `maxRecDepth`/`maxHeartbeats`, large literals).
-- Measured Linux values from `LinuxMemory2752.md` override the estimate (8 modules).
-- Same-shape analogies (stated in the basis column): each `Alias29CheckNN<letter>` module takes the median of the measured same-letter modules; `Uniform2754PairedHighStep2..8` take the measured `Step9` value and `StepU16`/`StepU32` the measured `StepU64` value (identical source shape: 24 `decide +kernel` theorems over `scalarRunHit 16 9 73 (expand w10)`, same limits, only the stage number differs).
+- Every row is scored from the current source. The 8 Linux figures in `LinuxMemory2752.md` were measured before C6 (`e11e753680`, rewrote all 24 theorem bodies of the PairedHighStep modules) and C3 (replaced the `Alias29Check07..28` files with `Alias29CheckFast`), so they are NOT used as estimates. They are shown in the basis column as stale, and the same-letter / same-shape siblings of those modules are marked the same way.
 
 ## Caveats
 - Source size does not predict danger: the 8 measured heavy modules have 1-4 KiB sources and no timing row. Modules marked `source-only` are the weakest estimates.
-- Analogy rows are upper-side guesses until measured.
+- Rows marked stale have no post-C6/C3 measurement yet; their current-source estimate comes only from the static fit and is weak. Real post-C6 peaks for Step9, StepU64 and PairedHighComplete are queued (memsplit3).
 
 ## Result
-- Above 14 GiB: 103 modules, of which 34 above 20 GiB. Imports alone above 12 GiB: none (largest import load 6.6 GiB).
+- Above 14 GiB: 4 modules, of which 0 above 20 GiB. Imports alone above 12 GiB: none (largest import load 6.6 GiB).
 
 
 ### Above 20 GiB
 
 | module | est GiB | basis |
 |---|---|---|
-| Uniform2754PairedHighStep9 | 38.0 | measured(Linux) |
-| Uniform2754PairedHighStep8 | 38.0 | analogy: same source shape as measured Step9 |
-| Uniform2754PairedHighStep7 | 38.0 | analogy: same source shape as measured Step9 |
-| Uniform2754PairedHighStep6 | 38.0 | analogy: same source shape as measured Step9 |
-| Uniform2754PairedHighStep5 | 38.0 | analogy: same source shape as measured Step9 |
-| Uniform2754PairedHighStep4 | 38.0 | analogy: same source shape as measured Step9 |
-| Uniform2754PairedHighStep3 | 38.0 | analogy: same source shape as measured Step9 |
-| Uniform2754PairedHighStep2 | 38.0 | analogy: same source shape as measured Step9 |
-| Uniform2754PairedHighStepU16 | 26.1 | analogy: same source shape as measured StepU64 |
-| Uniform2754PairedHighStepU32 | 26.1 | analogy: same source shape as measured StepU64 |
-| Uniform2754PairedHighStepU64 | 26.1 | measured(Linux) |
-| Alias29Check28B | 23.3 | measured(Linux) |
-| Alias29Check07C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check08C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check09C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check10C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check11C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check12C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check13C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check14C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check15C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check16C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check17C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check18C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check19C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check20C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check21C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check22C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check23C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check24C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check25C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check26C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check27C | 20.8 | analogy: same-letter measured sibling(s) 20.7 GiB |
-| Alias29Check28C | 20.8 | measured(Linux) |
+
+### Rows whose evidence is pre-C6/C3 (stale): 99 modules
+
+These have, or sit next to, a Linux measurement taken on the old sources. Those figures were: Step9 38.0, StepU64 26.1, Alias29Check28B 23.3, 28C 20.7, 28D 16.6, 10B 16.6, 28E 16.4, 15B 16.3 GiB. Until post-C6/C3 peaks exist they cannot be ruled out or in. Current-source estimate for the first 12 by old evidence:
+
+| module | current-source est GiB | basis |
+|---|---|---|
+| Uniform2754PairedHighStep9 | 5.1 | current-source fit; pre-C6/C3 measured 38.0 GiB (stale) |
+| Uniform2754PairedHighStep8 | 5.1 | current-source fit; same shape as Step9 measured pre-C6 at 38.0 GiB (stale) |
+| Uniform2754PairedHighStep7 | 5.1 | current-source fit; same shape as Step9 measured pre-C6 at 38.0 GiB (stale) |
+| Uniform2754PairedHighStep6 | 5.1 | current-source fit; same shape as Step9 measured pre-C6 at 38.0 GiB (stale) |
+| Uniform2754PairedHighStep5 | 5.1 | current-source fit; same shape as Step9 measured pre-C6 at 38.0 GiB (stale) |
+| Uniform2754PairedHighStep4 | 5.1 | current-source fit; same shape as Step9 measured pre-C6 at 38.0 GiB (stale) |
+| Uniform2754PairedHighStep3 | 5.1 | current-source fit; same shape as Step9 measured pre-C6 at 38.0 GiB (stale) |
+| Uniform2754PairedHighStep2 | 5.1 | current-source fit; same shape as Step9 measured pre-C6 at 38.0 GiB (stale) |
+| Uniform2754PairedHighStepU16 | 5.1 | current-source fit; same shape as StepU64 measured pre-C6 at 26.1 GiB (stale) |
+| Uniform2754PairedHighStepU32 | 5.1 | current-source fit; same shape as StepU64 measured pre-C6 at 26.1 GiB (stale) |
+| Uniform2754PairedHighStepU64 | 5.1 | current-source fit; pre-C6/C3 measured 26.1 GiB (stale) |
+| Alias29Check10E | 2.7 | current-source fit; same-letter sibling(s) measured pre-C6/C3 at 16.4 GiB (stale) |
 
 ### Between 14 and 20 GiB
 
 | module | est GiB | load GiB | kernel s | basis |
 |---|---|---|---|---|
-| Alias29Check07D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check08D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check09D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check10D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check11D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check12D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check13D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check14D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check15D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check16D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check17D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check18D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check19D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check20D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check21D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check22D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check23D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check24D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check25D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check26D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check27D | 16.6 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.6 GiB |
-| Alias29Check28D | 16.6 | 1.4 | 68 | measured(Linux) |
-| Alias29Check07B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check08B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check09B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check10B | 16.6 | 1.4 | 66 | measured(Linux) |
-| Alias29Check11B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check12B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check13B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check14B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check16B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check17B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check18B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check19B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check20B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check21B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check22B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check23B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check24B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check25B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check26B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check27B | 16.6 | 1.4 | 66 | analogy: same-letter measured sibling(s) 16.3/16.6/23.3 GiB |
-| Alias29Check07E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check08E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check09E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check10E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check11E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check12E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check13E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check14E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check15E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check16E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check17E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check18E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check19E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check20E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check21E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check22E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check23E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check24E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check25E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check26E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check27E | 16.4 | 1.4 | 68 | analogy: same-letter measured sibling(s) 16.4 GiB |
-| Alias29Check28E | 16.4 | 1.4 | 68 | measured(Linux) |
-| Alias29Check15B | 16.3 | 1.4 | 66 | measured(Linux) |
 | ReserveStep | 15.4 | 2.7 | 655 | timing |
 | ReserveCompare | 15.3 | 2.7 | 650 | timing |
 | FlowFixed | 15.2 | 2.7 | 641 | timing |
