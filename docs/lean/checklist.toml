@@ -89,13 +89,16 @@ id = "CERT.3.2"
 title = "Sign compression moment (neon-1 moment78, census 7.8)"
 children = [
   "CERT.3.2.1", "CERT.3.2.2", "CERT.3.2.3", "CERT.3.2.4", "CERT.3.2.5",
-  "CERT.3.2.6", "CERT.3.2.7", "CERT.3.2.T", "CERT.3.2.8", "CERT.3.2.9", "CERT.3.2.ASM",
+  "CERT.3.2.6", "CERT.3.2.7", "CERT.3.2.R", "CERT.3.2.K", "CERT.3.2.K2", "CERT.3.2.T", "CERT.3.2.8", "CERT.3.2.9", "CERT.3.2.ASM",
 ]
 
 [[group]]
 id = "CERT.3.2.6"
-title = "hfresh_w fresh quote bound (sheet15Flow bridge + hstage0..3, census 7.8.5.5.1-4 + 7.8.7)"
-children = ["CERT.3.2.6.0", "CERT.3.2.6.1", "CERT.3.2.6.2", "CERT.3.2.6.3", "CERT.3.2.6.4"]
+title = "hfresh_w fresh quote bound (sheet15Flow bridge + hstage0..3 + coupling leaves, census 7.8.5.5.1-4 + 7.8.7)"
+children = [
+  "CERT.3.2.6.0", "CERT.3.2.6.1", "CERT.3.2.6.2", "CERT.3.2.6.3", "CERT.3.2.6.4",
+  "CERT.3.2.6.H", "CERT.3.2.6.B", "CERT.3.2.6.F", "CERT.3.2.6.S", "CERT.3.2.6.C",
+]
 
 [[group]]
 id = "CERT.7"
@@ -462,7 +465,7 @@ id = "CERT.3.2.2"
 module = "SignLogCapMomentSetup2752"
 theorem = "setup_of_builder_scan"
 statement = "Signing trace block count setup: compBlocks_eq_listBlocks, setup_of_builder_scan, terminal_of_guard, frozen_of_segments (census 7.8.3, C1 fixed)"
-premises = ["CERT.3.2.1", "CERT.3.2.8"]
+premises = ["CERT.3.2.1", "CERT.3.2.8", "CERT.3.2.R"]
 owner = "neon-1"
 est_days = 1.0
 sha = "1069169216"
@@ -475,7 +478,7 @@ id = "CERT.3.2.3"
 module = "SignLogCapMomentStageLaws2752"
 theorem = "stage_laws_and_sheet_inner"
 statement = "Stage recurrence fiber law, width_affine_cap, ownerCost/ht0/ht1_sheetInner, skip_of_unread (census 7.8.5 / 7.8.5.5; M-1 lift SignLogCapMomentLift2752 SOUND by opus-e1 @ 2b597bf710, consumes hfresh_w)"
-premises = ["CERT.3.2.2", "CERT.3.2.6.0"]
+premises = ["CERT.3.2.2", "CERT.3.2.6.0", "CERT.3.2.R"]
 owner = "neon-1"
 est_days = 1.0
 sha = "2b597bf710"
@@ -513,8 +516,8 @@ verdict = "SOUND"
 id = "CERT.3.2.6.0"
 module = "SignLogCapMomentFresh2752"
 theorem = "hfresh_w_concrete"
-statement = "sheet15Flow bridge, hfresh_w_concrete (retargeted onto concrete trace, constancy discharged at neon-1 @ 6f82967f2b; earlier 4098878e7e SOUND by neon-3)"
-premises = ["CERT.3.2.1", "CERT.3.2.6.1", "CERT.3.2.6.2", "CERT.3.2.6.3", "CERT.3.2.6.4"]
+statement = "sheet15Flow bridge, hfresh_w_concrete (neon-1 @ 6f82967f2b / 4c3706104e; neon-3 audit found blocking M1-1: hclass assumes mark constancy on sign-only transcript c; HTPrice @ 4ef7cfb19e PASSED)"
+premises = ["CERT.3.2.1", "CERT.3.2.K", "CERT.3.2.6.1", "CERT.3.2.6.2", "CERT.3.2.6.3", "CERT.3.2.6.4"]
 owner = "neon-1"
 est_days = 0.75
 sha = "6f82967f2b"
@@ -526,11 +529,11 @@ verdict = ""
 id = "CERT.3.2.6.1"
 module = "SignLogCapMomentFresh2752"
 theorem = "hstage0"
-statement = "Stage 0 search-array coupling bound feeding hfresh_w_of_stages (census 7.8.5.5.1)"
-premises = ["CERT.3.2.1"]
+statement = "Stage 0 search-array coupling reduction (_of_coupling @ neon-1 4c3706104e; census 7.8.5.5.1)"
+premises = ["CERT.3.2.1", "CERT.3.2.6.H", "CERT.3.2.6.B", "CERT.3.2.6.F", "CERT.3.2.6.S", "CERT.3.2.6.C"]
 owner = "neon-1"
 est_days = 1.0
-sha = ""
+sha = "4c3706104e"
 job = ""
 auditor = ""
 verdict = ""
@@ -539,11 +542,11 @@ verdict = ""
 id = "CERT.3.2.6.2"
 module = "SignLogCapMomentFresh2752"
 theorem = "hstage1"
-statement = "Stage 1 search-array coupling bound feeding hfresh_w_of_stages (census 7.8.5.5.2)"
-premises = ["CERT.3.2.1"]
+statement = "Stage 1 search-array coupling reduction (_of_coupling @ neon-1 4c3706104e; census 7.8.5.5.2)"
+premises = ["CERT.3.2.1", "CERT.3.2.6.H", "CERT.3.2.6.B", "CERT.3.2.6.F", "CERT.3.2.6.S", "CERT.3.2.6.C"]
 owner = "neon-1"
 est_days = 1.0
-sha = ""
+sha = "4c3706104e"
 job = ""
 auditor = ""
 verdict = ""
@@ -552,11 +555,11 @@ verdict = ""
 id = "CERT.3.2.6.3"
 module = "SignLogCapMomentFresh2752"
 theorem = "hstage2"
-statement = "Stage 2 search-array coupling bound feeding hfresh_w_of_stages (census 7.8.5.5.3)"
-premises = ["CERT.3.2.1"]
+statement = "Stage 2 search-array coupling reduction (_of_coupling @ neon-1 4c3706104e; census 7.8.5.5.3)"
+premises = ["CERT.3.2.1", "CERT.3.2.6.H", "CERT.3.2.6.B", "CERT.3.2.6.F", "CERT.3.2.6.S", "CERT.3.2.6.C"]
 owner = "neon-1"
 est_days = 1.0
-sha = ""
+sha = "4c3706104e"
 job = ""
 auditor = ""
 verdict = ""
@@ -565,8 +568,73 @@ verdict = ""
 id = "CERT.3.2.6.4"
 module = "SignLogCapMomentFresh2752"
 theorem = "hstage3"
-statement = "Stage 3 search-array coupling bound feeding hfresh_w_of_stages (census 7.8.5.5.4 + 7.8.7)"
-premises = ["CERT.3.2.1"]
+statement = "Stage 3 search-array coupling reduction (_of_coupling @ neon-1 4c3706104e; census 7.8.5.5.4 + 7.8.7)"
+premises = ["CERT.3.2.1", "CERT.3.2.6.H", "CERT.3.2.6.B", "CERT.3.2.6.F", "CERT.3.2.6.S", "CERT.3.2.6.C"]
+owner = "neon-1"
+est_days = 1.0
+sha = "4c3706104e"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.6.H"
+module = "SignLogCapMomentCoupling2752"
+theorem = "hhard_4stages"
+statement = "hhard (4 stages) feeding hstage0..3 _of_coupling reductions (neon-1 @ 829402f992, no premises; pending VM P-...13 bundle0101b)"
+premises = []
+owner = "neon-1"
+est_days = 1.0
+sha = "829402f992"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.6.B"
+module = "SignLogCapMomentCoupling2752"
+theorem = "hbad"
+statement = "hbad feeding hstage0..3 _of_coupling reductions (neon-1 @ 829402f992, no premises; pending VM P-...13 bundle0101b)"
+premises = []
+owner = "neon-1"
+est_days = 0.75
+sha = "829402f992"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.6.F"
+module = "SignLogCapMomentCoupling2752"
+theorem = "hfail"
+statement = "hfail feeding hstage0..3 _of_coupling reductions (neon-1 @ 829402f992, no premises; pending VM P-...13 bundle0101b)"
+premises = []
+owner = "neon-1"
+est_days = 0.75
+sha = "829402f992"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.6.S"
+module = "SignLogCapMomentCoupling2752"
+theorem = "hstop"
+statement = "hstop feeding hstage0..3 _of_coupling reductions (neon-1 @ 829402f992, no premises; pending VM P-...13 bundle0101b)"
+premises = []
+owner = "neon-1"
+est_days = 0.75
+sha = "829402f992"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.6.C"
+module = "SignLogCapMomentCoupling2752"
+theorem = "hcouple_4stages"
+statement = "hcouple (4 stages; math carbon-3 Stage 1 @ d0c4836f97, Lean with neon-1 afterwards)"
+premises = []
 owner = "neon-1"
 est_days = 1.0
 sha = ""
@@ -575,11 +643,50 @@ auditor = ""
 verdict = ""
 
 [[leaf]]
+id = "CERT.3.2.K"
+module = "SignLogCapMomentTraceData2752"
+theorem = "keyed_trace_wiring"
+statement = "Keyed instantiation wiring under keygen (tree0, mark0) conditioning resolving M1-1"
+premises = ["CERT.3.2.K2"]
+owner = "opus-d1"
+est_days = 0.75
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.K2"
+module = "SignLogCapMomentWitness2752"
+theorem = "witness_at_tree0_mark0"
+statement = "Witness holds at tree0/mark0 for every table g (math: carbon-3 Stage 1 @ d0c4836f97; Lean unowned)"
+premises = []
+owner = ""
+est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.R"
+module = "SignLogCapMomentReach2752"
+theorem = "fixedSegment_reach"
+statement = "FixedSegment.reach run-transfer lemma feeding 3.2.2, 3.2.3, and 3.2.7 (opus-d1 @ 2b454046cc, no premises, one-file rc 0)"
+premises = []
+owner = "opus-d1"
+est_days = 1.0
+sha = "2b454046cc"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
+
+[[leaf]]
 id = "CERT.3.2.7"
 module = "SignLogCapMomentShared2752"
 theorem = "hshared_s_prefix_price"
-statement = "hshared_s prefix price (htail_fiber + hshared_kind) discharging open premise of Replay (census 7.8.6.1-3; NOTE: hdom holds with equality by construction on c5f84a91a4, so one-transition laws 3.2.2-3.2.7 must bound the closing transition on THIS trace)"
-premises = ["CERT.3.2.1"]
+statement = "hshared_s prefix price (pinned prefCost/tailCost + htail_fiber + hshared_kind) discharging open premise of Replay (census 7.8.6.1-3; NOTE: hdom holds with equality by construction on c5f84a91a4, so one-transition laws 3.2.2-3.2.7 must bound the closing transition on THIS trace)"
+premises = ["CERT.3.2.1", "CERT.3.2.R"]
 owner = "opus-d1"
 est_days = 1.0
 sha = ""
@@ -703,11 +810,11 @@ verdict = ""
 id = "S.3"
 module = "ShrinkTrim2752"
 theorem = "trim_block_tree_folded"
-statement = "TrimBlockTree: 525 wrapper modules folded into 15 passZip/answerZip modules (-1.38 MB raw, -510 mods)"
+statement = "TrimBlockTree: 525 wrapper modules folded into 15 passZip/answerZip modules (-1.38 MB raw, -510 mods; trim-main @ 78f735ed25)"
 premises = []
 owner = "neon-3"
 est_days = 0.5
-sha = "cf50b76c7c"
+sha = "78f735ed25"
 job = ""
 auditor = ""
 verdict = ""
@@ -772,7 +879,7 @@ verdict = "SOUND"
 id = "CERT.8.2.3.2"
 module = "SignLogCapWalkLive2752"
 theorem = "state_inv_and_frame_transport"
-statement = "SignLogCapWalkUsage2752 + SignLogCapWalkLive2752: WalkCtx, TreeRegs, OfferRegs (W-1/W-2 fixed), RetainedState, PhysicalState, StateInv, usage sums (census 7.7.3.3.2.2; opus-b1 @ 3aaacffcc0, local rc 0)"
+statement = "SignLogCapWalkUsage2752 + SignLogCapWalkLive2752: WalkCtx, TreeRegs, OfferRegs (W-1/W-2 fixed), RetainedState, PhysicalState, StateInv, usage sums (opus-b1 @ 3aaacffcc0; entry-fix e u for 0x18f8 in walk-main rebase)"
 premises = ["CERT.8.2.3.1"]
 owner = "opus-b1"
 est_days = 1.0
@@ -785,14 +892,14 @@ verdict = "SOUND"
 id = "CERT.8.2.3.3"
 module = "SignLogCapWalkRootSweep2752"
 theorem = "root_sweep_preserves_state_inv"
-statement = "Owner root 0x101040 instantiation of root_fresh_descend, child_return_fresh_scan, reload_resumed_with_step, pop/drained, orient, advance_half_step (RootOrient SOUND at 3aaacffcc0; rest open)"
+statement = "Owner root 0x101040 instantiation of root_fresh_descend, child_return_fresh_scan, reload_resumed_with_step, pop/drained, orient, advance_half_step (opus-b1 @ 65082e51bb, built locally)"
 premises = ["CERT.8.2.3.2"]
 owner = "opus-b1"
 est_days = 1.0
-sha = ""
+sha = "65082e51bb"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.2.3.4"
@@ -863,14 +970,14 @@ verdict = ""
 id = "CERT.8.2.4.5"
 module = "SignLogCapWalkEdgeRoot2752"
 theorem = "edge_root_and_childBack"
-statement = "Cuts 7a-7d (rootFresh, childBack root & deep, rootPending) local Edge lemmas (EdgeBack edge_back_deep SOUND at 3aaacffcc0; rootFresh/rootPending open)"
+statement = "Cuts 7a-7d (rootFresh, childBack root & deep, rootPending) local Edge lemmas (opus-b1 @ 65082e51bb, built locally)"
 premises = ["CERT.8.2.2", "CERT.8.2.3.3"]
 owner = "opus-b1"
 est_days = 1.0
-sha = ""
+sha = "65082e51bb"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.2.4.6"
@@ -1253,7 +1360,7 @@ verdict = ""
 id = "R.13.8.1"
 module = "ReaderMeasureIntegration2752"
 theorem = "measure_to_issued_roots"
-statement = "Bundle E (a): integrate astra-w21-measure into astra-w23-issued-roots feeding ReaderPopulation2752.gridBounds_of_place_pop (opus-g1-replay9 @ e6291aba1d, pending VM replay9warm)"
+statement = "Bundle E (a): integrate astra-w21-measure into astra-w23-issued-roots feeding ReaderPopulation2752.gridBounds_of_place_pop (opus-g1-replay9 @ e6291aba1d; 118 conflicted files on main, closure check first then port/merge)"
 premises = []
 owner = "opus-g1"
 est_days = 1.0
@@ -1282,27 +1389,27 @@ verdict = ""
 id = "R.9.3.A"
 module = "Uniform2752NonceMemberCarry"
 theorem = "paidCells_offer"
-statement = "Bundle E (9.3): offerCarry core (paidCells_offer has no hypothesis; opus-g1 W-draft, not yet compiled)"
+statement = "Bundle E (9.3): offerCarry core (paidCells_offer, menu-independent and satisfiable; opus-g1 replay9 @ 151bd55282, needs VM build)"
 premises = ["R.13.8.1"]
 owner = "opus-g1"
 est_days = 0.5
-sha = ""
+sha = "151bd55282"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "opus-e1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.9.3.B"
 module = "Uniform2752NonceMemberCarry"
 theorem = "offered_to_eligiblePaid"
-statement = "Bundle E (9.3): Offered -> EligiblePaid (Theorem 8.4; carbon-3 §8 @ 34d847f253)"
+statement = "Bundle E (9.3): Offered -> EligiblePaid (Theorem 8.4, menu-independent and satisfiable; opus-g1 replay9 @ 151bd55282, needs VM build)"
 premises = ["R.9.3.A"]
 owner = "opus-g1"
 est_days = 0.5
-sha = ""
+sha = "151bd55282"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "opus-e1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.9.3.C"
