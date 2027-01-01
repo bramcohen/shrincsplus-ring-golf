@@ -98,9 +98,9 @@ theorem roomOfReadout
   have eq : g (g.symm (e w)) = e w := g.apply_symm_apply _
   have hout : supply (π (x.val,s)).1 =
       (privateTape a D (Replicas rows Q sites) (e w),
-       source a D (Replicas rows Q sites) installationSeed sites (key i j) (e w)) := by
+       Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling.source a D (Replicas rows Q sites) installationSeed sites (key i j) (e w)) := by
     exact congrArg (fun t => (privateTape a D (Replicas rows Q sites) t,
-      source a D (Replicas rows Q sites) installationSeed sites (key i j) t)) eq
+      Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling.source a D (Replicas rows Q sites) installationSeed sites (key i j) t)) eq
   rw [hout,← (he w).2,← (he w).1]
   apply Prod.ext
   · exact congrArg (fun t : X × G.spare => coin t.1.1) z

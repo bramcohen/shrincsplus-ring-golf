@@ -59,7 +59,7 @@ include u in
 theorem beforePool (i j : Half) :
     let B := installedDraw rows Q sites back
     ∃ e : carrier rows Q sites ≃ Pool a D E, ∀ w,
-      B.before w i j = source a D E installationSeed sites (key i j) (e w) ∧
+      B.before w i j = Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling.source a D E installationSeed sites (key i j) (e w) ∧
       B.coins w = privateTape a D E (e w) := by
   intro B
   let G := plan (compiled rows Q) sites
