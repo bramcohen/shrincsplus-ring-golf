@@ -102,12 +102,99 @@ theorem fee_le_exit {comp : ℕ → ℕ} (mono : Monotone comp) (hdown : ∀ a b
     have hUm := (cutAt_spec e).2.1
     exact absurd (hdown t m hm.le hUm) hU
 
+/-! ### Agreement of the cuts -/
+
+theorem find_agree {P P' : ℕ → Prop} {iP : DecidablePred P} (h : ∃ m, P m) {T : ℕ}
+    (hT : @Nat.find P iP h ≤ T) (agree : ∀ m, m ≤ T → (P m ↔ P' m)) :
+    ∃ h' : (∃ m, P' m), ∀ iP' : DecidablePred P', @Nat.find P' iP' h' = @Nat.find P iP h := by
+  have h' : ∃ m, P' m := ⟨Nat.find h, (agree _ hT).mp (Nat.find_spec h)⟩
+  refine ⟨h', fun iP' => le_antisymm (Nat.find_min' h' ((agree _ hT).mp (Nat.find_spec h))) ?_⟩
+  by_contra hlt
+  have hl := Nat.lt_of_not_le hlt
+  exact Nat.find_min h hl ((agree _ (hl.le.trans hT)).mpr (Nat.find_spec h'))
+
+theorem cutAt_pred {i n j : ℕ} (h : cutAt ready U S L (i + 1) = some (n, j)) :
+    ∃ n0 j0, cutAt ready U S L i = some (n0, j0) ∧ n0 < n := by
+  cases hi : cutAt ready U S L i with
+  | none =>
+    unfold cutAt at h
+    rw [hi] at h
+    cases h
+  | some p =>
+    obtain ⟨n0, j0⟩ := p
+    exact ⟨n0, j0, rfl, cutAt_succ hi h⟩
+
+theorem cutAt_le {i n j : ℕ} (h : cutAt ready U S L i = some (n, j)) :
+    ∀ k, k ≤ i → ∃ nk jk, cutAt ready U S L k = some (nk, jk) ∧ nk ≤ n := by
+  induction i generalizing n j with
+  | zero =>
+    intro k hk
+    rw [Nat.le_zero.mp hk]
+    exact ⟨n, j, h, le_rfl⟩
+  | succ i ih =>
+    intro k hk
+    rcases Nat.lt_or_eq_of_le hk with hk | rfl
+    · obtain ⟨n0, j0, h0, hn0⟩ := cutAt_pred h
+      obtain ⟨nk, jk, e, hnk⟩ := ih h0 k (Nat.le_of_lt_succ hk)
+      exact ⟨nk, jk, e, hnk.trans hn0.le⟩
+    · exact ⟨n, j, h, le_rfl⟩
+
+variable {ready' : ℕ → ℕ → M → Prop} {U' : ℕ → Prop} {S' : ℕ → M}
+
+/-- Runs that agree up to `T` have the same cuts up to `T`. -/
+theorem cutAt_agree {T : ℕ} (hU : ∀ m, m ≤ T → (U m ↔ U' m))
+    (hr : ∀ m, m ≤ T → ∀ a b, (ready a b (S m) ↔ ready' a b (S' m))) :
+    ∀ i n j, cutAt ready U S L i = some (n, j) → n ≤ T → cutAt ready' U' S' L i = some (n, j) := by
+  intro i
+  induction i with
+  | zero =>
+    intro n j h hn
+    unfold cutAt at h ⊢
+    split at h
+    · rename_i hex
+      cases h
+      obtain ⟨hex', e⟩ := find_agree hex hn fun m hm =>
+        and_congr Iff.rfl (and_congr (hU m hm) (hr m hm 0 0))
+      rw [dif_pos hex', e _]
+    · cases h
+  | succ i ih =>
+    intro n j h hn
+    obtain ⟨n0, j0, h0, hn0⟩ := cutAt_pred h
+    have h0' := ih n0 j0 h0 (hn0.le.trans hn)
+    unfold cutAt at h ⊢
+    rw [h0] at h
+    rw [h0']
+    simp only at h ⊢
+    split at h
+    · rename_i hex
+      cases h
+      obtain ⟨hex', e⟩ := find_agree hex hn fun m hm =>
+        and_congr Iff.rfl (and_congr Iff.rfl (and_congr (hU m hm)
+          (or_congr (hr m hm (i + 1) j0) (hr m hm (i + 1) (j0 + 1)))))
+      rw [dif_pos hex', e _]
+      by_cases hj : ready (i + 1) j0 (S (Nat.find hex))
+      · rw [if_pos hj, if_pos ((hr _ hn (i + 1) j0).mp hj)]
+      · rw [if_neg hj, if_neg fun h' => hj ((hr _ hn (i + 1) j0).mpr h')]
+    · cases h
+
+theorem status_agree {T : ℕ} (hU : ∀ m, m ≤ T → (U m ↔ U' m))
+    (hr : ∀ m, m ≤ T → ∀ a b, (ready a b (S m) ↔ ready' a b (S' m))) {i n j : ℕ}
+    (h : cutAt ready U S L i = some (n, j)) (hn : n ≤ T) :
+    ∀ k, k ≤ i → status ready U S L k = status ready' U' S' L k := by
+  intro k hk
+  obtain ⟨nk, jk, e, hnk⟩ := cutAt_le h k hk
+  have e' := cutAt_agree hU hr k nk jk e (hnk.trans hn)
+  unfold status
+  rw [e, e']
+
 #print axioms next_after
 #print axioms next_at
 #print axioms fee_ge
 #print axioms fee_at
 #print axioms fee_le_late
 #print axioms fee_le_exit
+#print axioms cutAt_agree
+#print axioms status_agree
 
 end
 end Cuts
