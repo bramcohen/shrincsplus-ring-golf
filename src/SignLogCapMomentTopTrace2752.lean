@@ -1,5 +1,6 @@
 import SignLogCapMomentWitness2752
 import SignLogHT3LeafEntry2752
+import SignLogCapTopBack2752
 import SignLogMatchedBlocks
 import SignLogTraceReplay2752
 
@@ -45,15 +46,48 @@ private theorem walk_fuel :
     31226211 + Top.Mem.SignerHeap.walkBudget ≤ CYCLE_LIMIT := by
   decide +kernel
 
+private theorem root_none {sk : SecretKey} {h : Hash}
+    (miss : evalWithAnswerFn h (topTree sk) = none) :
+    evalWithAnswerFn h (Top.fullPass (Top.Mem.SignerHeap.inputLeaves h sk)) = none := by
+  unfold topTree Top.root at miss
+  rw [evalWithAnswerFn_bind, evalWithAnswerFn_map] at miss
+  change Option.map Top.scanFull.pair
+    (evalWithAnswerFn h (Top.fullPass (Top.Mem.SignerHeap.inputLeaves h sk))) = none at miss
+  cases got : evalWithAnswerFn h (Top.fullPass (Top.Mem.SignerHeap.inputLeaves h sk)) with
+  | none => rfl
+  | some a => rw [got] at miss; cases miss
+
+private theorem top_exit_packed (sk : SecretKey) (m : Message) (h : Hash)
+    {L t : MachineState}
+    (front : Top.Mem.SignerHeap.Front (tailEntry sk m) L)
+    (out : Top.Mem.SignerHeap.Exit L t
+      (evalWithAnswerFn h (Top.fullPass (Top.Mem.SignerHeap.inputLeaves h sk)))) :
+    PackedTopBack (tailEntry sk m) t
+      (match evalWithAnswerFn h (topTree sk) with
+       | some p => Signer.TopTokens.mark p
+       | none => fun _ => 0) t := by
+  cases e : evalWithAnswerFn h (topTree sk) with
+  | none =>
+    have zero := out.miss (root_none e)
+    exact ⟨top_zero out.pc zero, fun hit => (hit zero).elim⟩
+  | some p =>
+    obtain ⟨_, same, chosen, kept⟩ := out.success front e
+    obtain ⟨back, span⟩ := BootProof.top_of_front out.pc chosen kept
+    exact BootProof.packed_of_top_back back (fun _ => ⟨same, e, span⟩)
+
 /-- The stopped signer path retains every top-tree query in order, including on a miss. -/
 theorem top_call_trace (sk : SecretKey) (m : Message) (h : Hash) :
     let z := initialState SignerLog.sub .sign (sk, m)
     ∃ (t : MachineState) (n : Nat), t.pc = 0x1010 ∧
       t = (evalWithAnswerFn h (BootProof.topCall sk m)).1 ∧
       calls h (BootProof.topCall sk m) = calls h (topTree sk) ∧
-      Path h topCut (Signer.Entry.treeState z) t n (calls h (topTree sk)) := by
+      Path h topCut (Signer.Entry.treeState z) t n (calls h (topTree sk)) ∧
+      PackedTopBack z t
+        (match evalWithAnswerFn h (topTree sk) with
+         | some p => Signer.TopTokens.mark p
+         | none => fun _ => 0) t := by
   dsimp only
-  obtain ⟨L, s, d, _, seek, first, hd, _⟩ := Top.Mem.SignerHeap.signer_seek sk m h
+  obtain ⟨L, s, d, front, seek, first, hd, _⟩ := Top.Mem.SignerHeap.signer_seek sk m h
   have sim := Top.Mem.SignerHeap.walk
     (top_blocks SignerLog.matched_blocks) (top_call SignerLog.top_call_code) seek
   obtain ⟨t, _, n, out, _, hn, last⟩ :=
@@ -65,7 +99,7 @@ theorem top_call_trace (sk : SecretKey) (m : Message) (h : Hash) :
   have stop : returnedPC t := out.pc
   have state := congrArg Prod.fst (p.finish (.inl stop) room)
   have queried := q.finish (Steps.refl t) stop room
-  refine ⟨t, d+n, out.pc, ?_, ?_, all⟩
+  refine ⟨t, d+n, out.pc, ?_, ?_, all, top_exit_packed sk m h front out⟩
   · exact state.symm
   · exact queried
 
@@ -81,6 +115,19 @@ theorem keyed_top_state (sk : SecretKey) {D : Finset Query} (x : Sample D) :
   rw [topCall_calls_eq] at hq
   exact hq
 
+theorem keyed_top_packed (sk : SecretKey) {D : Finset Query} (x : Sample D) :
+    let z := initialState SignerLog.sub .sign (sk, x.1)
+    ∃ n : Nat, LivePath SignerLog.image (hashOf x) (Signer.Entry.treeState z) (treeK sk x) n ∧
+      PackedTopBack z (treeK sk x) (markK sk x) (treeK sk x) := by
+  dsimp only
+  obtain ⟨t, n, _, same, _, path, packed⟩ := top_call_trace sk x.1 (hashOf x)
+  have eq : t = treeK sk x := same.trans (keyed_top_state sk x).symm
+  rw [← eq, markK_eq]
+  exact ⟨n, path.live, packed⟩
+
+#print axioms root_none
+#print axioms top_exit_packed
+#print axioms keyed_top_packed
 #print axioms returnPrefix
 #print axioms walk_fuel
 #print axioms top_call_trace

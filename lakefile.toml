@@ -35765,6 +35765,7 @@ globs = [
   "SignLogCapMomentSteps2752",
   "SignLogCapMomentTrace2752",
   "SignLogCapMomentTraceData2752",
+  "SignLogCapMomentKeyedWitness2752",
   "SignLogCapMomentTopRetarget2752",
   "SignLogCapMomentTopTrace2752",
   "SignLogCapMomentWitness2752",
