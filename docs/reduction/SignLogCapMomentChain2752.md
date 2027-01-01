@@ -106,6 +106,32 @@ reach, S and C are of that form with k ≤ n+1, and `chain_fiber` applies.
 No stop needs to exist: when there is none, e (n+1) = e n. The class
 carries the stage-end times, so hdet is only needed at a fixed T.
 
+The entry event r0 is any event on samples that the stage-0 class fixes
+(hr0). It need not be a function of the run state.
+
+## The tail step (`tail_chain`) and the htail_fiber form (`tail_fiber_sets`)
+
+Take Q n = R^(fee − B(e n)) · V, with B = blocks of the run state. It is
+monotone along the run (hblocks). Also 0 ≤ V. At a reached stage:
+
+* hcover: the stage ends in a pass or a failure;
+* hpass: at a pass, B(e (n+1)) ≤ fee;
+* hfail: at a failure, fee = B(e (n+1)) and V ≤ v.
+
+At a pass, B(e n) ≤ B(e (n+1)) ≤ fee, so fee − B(e n) = C n + (fee −
+B(e (n+1))), and Q n = R^(C n) Q (n+1) exactly. At a failure, fee − B(e n)
+= C n, and Q n = R^(C n) V ≤ R^(C n) v. If both hold, the other term is
+≥ 0. This is hstep, and `hit_chain` gives the stage-0 bound.
+
+`tail_fiber_sets`: index the classes of any O by the class set
+{y | O y = O x}, a finite type. A bound on each O class with value Y0 ≥ 0
+then gives, for any class set d, the htail_fiber form: LHS with entry
+event r0, RHS with any wider event Ev ⊇ r0 and any Y ≥ Y0. If d is no
+class set, both sides are 0. In use, τ_pref is the class set of
+stageObs 0, r0 = (τ = c ∧ live i = j ∧ shared ∧ strat = s), Ev = (τ = c ∧
+kind of the class at the scan reply = shared s), r0 ⊆ Ev by
+hshared_kind, and Y = s_aff z_max + u_aff ≥ back 0.
+
 ## The concrete chain (SignLogCapMomentTail2752)
 
 Fix sk, the keygen computation `top`, keyed-view witness data, a message
