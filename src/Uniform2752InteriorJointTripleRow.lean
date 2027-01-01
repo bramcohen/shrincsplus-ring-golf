@@ -18,16 +18,42 @@ def copies (a : ℕ) (j : Fin 6) : ℕ :=
 
 theorem classSize : ∀ a : Fin 3, ∀ j : Fin 6,
     (classLists a.val j).card = copies a.val j := by
-  decide +kernel
+  intro a j
+  fin_cases a <;> fin_cases j <;>
+    simp only [classLists, triples, copies, Finset.filter_insert, Finset.filter_singleton,
+      List.forall_mem_cons, List.exists_mem_cons, List.not_mem_nil, false_or, and_true,
+      List.forall_mem_nil, exists_false, or_false] <;> decide
+
+theorem upperTriple (q r a : ℕ) (K : ℕ → ℕ) :
+    upperRef q r a true K = [0, if a = 0 then ceildiv (r * (r-1) * (r-2) * SCALE) (B^3) else 0,
+      ceildiv (r * (r-1) * (r-2) * SCALE) (B^3) * (2-a)] := by
+  unfold upperRef
+  rw [if_pos rfl]
 
 theorem tripleEntry (q r a : ℕ) (K : ℕ → ℕ) (j : Fin 6) :
     (upperRef q r a true K).getD (j.val+1) 0 =
       ceildiv (r * (r-1) * (r-2) * SCALE) (B^3) * copies (min a 2) j := by
+  rw [upperTriple]
+  generalize ceildiv (r * (r-1) * (r-2) * SCALE) (B^3) = x
   have sub : 2 - min a 2 = 2 - a := by omega
   have eq : min a 2 = 0 ↔ a = 0 := by omega
-  let x := ceildiv (r * (r-1) * (r-2) * SCALE) (B^3)
-  change [0,if a = 0 then x else 0,x*(2-a)].getD (j.val+1) 0 = x * copies (min a 2) j
-  by_cases ha : a = 0 <;> fin_cases j <;> simp [copies,List.getD,sub,eq,ha]
+  obtain ⟨j, hj⟩ := j
+  match j, hj with
+  | 0, _ =>
+    show (if a = 0 then x else 0) = x * (if (0 : ℕ) = 0 then (if min a 2 = 0 then 1 else 0)
+      else if (0 : ℕ) = 1 then 2 - min a 2 else 0)
+    rw [if_pos rfl]
+    by_cases ha : a = 0
+    · rw [if_pos ha, if_pos (eq.mpr ha), mul_one]
+    · rw [if_neg ha, if_neg (fun h => ha (eq.mp h)), mul_zero]
+  | 1, _ =>
+    show x * (2 - a) = x * (if (1 : ℕ) = 0 then (if min a 2 = 0 then 1 else 0)
+      else if (1 : ℕ) = 1 then 2 - min a 2 else 0)
+    rw [if_neg (by decide), if_pos rfl, sub]
+  | n+2, _ =>
+    show (0 : ℕ) = x * (if n+2 = 0 then (if min a 2 = 0 then 1 else 0)
+      else if n+2 = 1 then 2 - min a 2 else 0)
+    rw [if_neg (by omega), if_neg (by omega), mul_zero]
 
 theorem tripleUnit (r : ℕ) :
     Model.falling (r : ℚ) 2048 3 ≤
@@ -61,6 +87,7 @@ theorem tripleRow {ι : Type} (M : Finset (Finset ι)) (q r a : ℕ) (K : ℕ �
   exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr bound) (by unfold v; positivity)
 
 #print axioms classSize
+#print axioms upperTriple
 #print axioms tripleEntry
 #print axioms tripleUnit
 #print axioms tripleRow
