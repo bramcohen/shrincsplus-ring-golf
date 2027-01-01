@@ -11543,6 +11543,7 @@ globs = [
   "Uniform2752SweepDirected16",
   "Uniform2752SweepDirected32",
   "Uniform2752SweepDirected64",
+  "Uniform2752SweepDonorActive",
   "Uniform2752SweepDonorCert16",
   "Uniform2752SweepDonorCert32",
   "Uniform2752SweepDonorCert64",
