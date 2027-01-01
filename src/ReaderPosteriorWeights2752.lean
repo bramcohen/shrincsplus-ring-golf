@@ -139,6 +139,80 @@ private theorem sfWeight_pos_of_posteriorWt_pos (dec : BitVec 256 → Option Ans
     exact_mod_cast (Finset.card_pos.mpr live)
   · simpa [posteriorFactor, observed] using factorPos
 
+private theorem posterior_coordinate_observation_mass
+    (dec : BitVec 256 → Option Answer) (fib : FibTab) (rm : Salt × Message)
+    (o : Option Answer) :
+    (∑ w : BitVec 256, if dec w = o then
+      ∏ q : Option Answer, posteriorFactor dec (fun _ => w) (rm, q) (fib (rm, q))
+      else 0) =
+    (∏ q : Option Answer, unifFiberWt dec q (fib (rm, q))) *
+      ((univ.filter fun w => dec w = o).card : ℚ) := by
+  let f := fun q : Option Answer => unifFiberWt dec q (fib (rm, q))
+  let rest := ∏ q ∈ univ.erase o, f q
+  let pinned := fib (rm, o)
+  let hit := if dec pinned = o then rest else 0
+  have summand (w : BitVec 256) :
+      (if dec w = o then
+        ∏ q : Option Answer, posteriorFactor dec (fun _ => w) (rm, q) (fib (rm, q))
+        else 0) = if w = pinned then hit else 0 := by
+    by_cases observed : dec w = o
+    · let g := fun q : Option Answer =>
+        posteriorFactor dec (fun _ => w) (rm, q) (fib (rm, q))
+      have outside : (∏ q ∈ univ.erase o, g q) = rest := by
+        refine Finset.prod_congr rfl fun q hq => ?_
+        have distinct := (mem_erase.mp hq).1
+        simp [g, posteriorFactor, observed, distinct, f]
+      have inside : g o = if w = pinned then 1 else 0 := by
+        simp [g, posteriorFactor, observed, pinned, eq_comm]
+      rw [if_pos observed]
+      change (∏ q : Option Answer, g q) = if w = pinned then hit else 0
+      rw [← Finset.mul_prod_erase univ g (mem_univ o), inside, outside]
+      by_cases eq : w = pinned
+      · have atPinned : dec pinned = o := eq ▸ observed
+        simp [eq, hit, atPinned]
+      · simp [eq]
+    · have outcome : w = pinned → ¬ dec pinned = o := by
+        rintro rfl
+        exact observed
+      by_cases eq : w = pinned
+      · simp [observed, eq, hit, outcome eq]
+      · simp [observed, eq]
+  simp_rw [summand]
+  rw [Finset.sum_ite_eq', if_pos (mem_univ pinned)]
+  change hit = (∏ q : Option Answer, f q) * ((univ.filter fun w => dec w = o).card : ℚ)
+  rw [← Finset.mul_prod_erase univ f (mem_univ o), mul_comm (f o) rest, mul_assoc]
+  have scale :
+      f o * ((univ.filter fun w => dec w = o).card : ℚ) =
+        if dec pinned = o then 1 else 0 := by
+    rw [mul_comm]
+    exact fiber_card_mul_unifFiberWt dec o pinned
+  rw [scale]
+  by_cases h : dec pinned = o <;> simp [hit, h]
+
+theorem posteriorWt_observation_mass (dec : BitVec 256 → Option Answer)
+    (fib : FibTab) (obs : (Salt × Message) → Option Answer) :
+    (∑ words : Salt × Message → BitVec 256,
+      if (fun rm => dec (words rm)) = obs then posteriorWt dec words fib else 0) =
+    sfWeight dec fib *
+      ∏ rm : Salt × Message,
+        ((univ.filter fun w => dec w = obs rm).card : ℚ) := by
+  let g := fun (rm : Salt × Message) (w : BitVec 256) =>
+    if dec w = obs rm then
+      ∏ q : Option Answer, posteriorFactor dec (fun _ => w) (rm, q) (fib (rm, q))
+    else 0
+  have factor (words : Salt × Message → BitVec 256) :
+      (if (fun rm => dec (words rm)) = obs then posteriorWt dec words fib else 0) =
+        ∏ rm : Salt × Message, g rm (words rm) := by
+    simp only [g, Finset.prod_ite_zero, mem_univ, forall_true_left, funext_iff,
+      posteriorWt, Fintype.prod_prod_type]
+  simp_rw [factor]
+  rw [← Fintype.prod_sum g]
+  simp_rw [show ∀ rm, (∑ w, g rm w) =
+      (∏ q : Option Answer, unifFiberWt dec q (fib (rm, q))) *
+        ((univ.filter fun w => dec w = obs rm).card : ℚ) from
+    fun rm => posterior_coordinate_observation_mass dec fib rm (obs rm)]
+  rw [Finset.prod_mul_distrib, ← Fintype.prod_prod_type] <;> rfl
+
 private def posteriorOptionWt (live : Bool) (dec : BitVec 256 → Option Answer)
     (words : Salt × Message → BitVec 256) : Option FibTab → ℚ
   | none => if live then 0 else 1
@@ -285,6 +359,7 @@ theorem start_fiber_card (r : Salt) :
 #print axioms sfDraw
 #print axioms posteriorWt_nonneg
 #print axioms posteriorWt_sum_one
+#print axioms posteriorWt_observation_mass
 #print axioms posteriorProductWt_nonneg
 #print axioms posteriorProductWt_live_fiber
 #print axioms posteriorProductWt_seed_salt_mass
