@@ -3868,6 +3868,7 @@ globs = [
   "Prepay",
   "Price",
   "PriceBounds",
+  "PriceEightReady2752",
   "Program",
   "ProgramPrice",
   "ProgramRows",
