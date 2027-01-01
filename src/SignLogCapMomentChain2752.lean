@@ -417,7 +417,7 @@ the fee is not below the blocks (`hpass`); at a failure the fee is the blocks an
 (`hfail`); blocks grow along the run (`hblocks`). -/
 theorem tail_chain (N : ℕ) (e0 : X → ℕ) (Stop Pass Fail : ℕ → ℕ → St → Prop)
     (r0 : X → Prop) (blocks : St → ℕ) (fee : X → ℕ) (V : X → ℝ) (R v Yout : ℝ) (A f : ℕ → ℝ)
-    (hR : 0 ≤ R) (hv : 0 ≤ v) (hY : 0 ≤ Yout) (hA : ∀ n, 0 ≤ A n) (hf : ∀ n, 0 ≤ f n)
+    (hR1 : 1 ≤ R) (hv : 0 ≤ v) (hY : 0 ≤ Yout) (hA : ∀ n, 0 ≤ A n) (hf : ∀ n, 0 ≤ f n)
     (hV0 : ∀ x, 0 ≤ V x)
     (hdet : ∀ T x y, obs T x = obs T y → ∀ m, m ≤ T → run x m = run y m)
     (hmono : ∀ T T' x y, T ≤ T' → obs T' x = obs T' y → obs T x = obs T y)
@@ -433,7 +433,7 @@ theorem tail_chain (N : ℕ) (e0 : X → ℕ) (Stop Pass Fail : ℕ → ℕ → 
       blocks (run x (stageEnd run e0 Stop (n + 1) x)) ≤ fee x)
     (hfail : ∀ n, n < N → ∀ x, r0 x →
       Fail n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x)) →
-      fee x = blocks (run x (stageEnd run e0 Stop (n + 1) x)) ∧ V x ≤ v)
+      fee x ≤ blocks (run x (stageEnd run e0 Stop (n + 1) x)) ∧ V x ≤ v)
     (hS : ∀ n, n < N → ∀ c,
       (𝔼 x : X, if stageObs run obs e0 Stop n x = c ∧
           (r0 x ∧ ∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
@@ -463,8 +463,9 @@ theorem tail_chain (N : ℕ) (e0 : X → ℕ) (Stop Pass Fail : ℕ → ℕ → 
         back N A f v Yout 0 * 𝔼 x : X, if stageObs run obs e0 Stop 0 x = c ∧ r0 x then (1 : ℝ) else 0 := by
   have main := hit_chain N e0 Stop Pass Fail r0 (fun _ st => blocks st)
     (fun n x => R ^ (fee x - blocks (run x (stageEnd run e0 Stop n x))) * V x) R v Yout A f
-    hR hv hY hA hf hdet hmono hr0 ?_ hS hF hend
+    (le_trans zero_le_one hR1) hv hY hA hf hdet hmono hr0 ?_ hS hF hend
   · exact main
+  have hR : 0 ≤ R := le_trans zero_le_one hR1
   intro n hn x hx hprev
   set a := blocks (run x (stageEnd run e0 Stop n x))
   set b := blocks (run x (stageEnd run e0 Stop (n + 1) x))
@@ -489,16 +490,13 @@ theorem tail_chain (N : ℕ) (e0 : X → ℕ) (Stop Pass Fail : ℕ → ℕ → 
     have hpl0 : 0 ≤ (if Pass n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x))
         then R ^ (b - a) * (R ^ (fee x - b) * V x) else 0) := by
       split
-      · rename_i hp
-        have hb := hpass n hn x hx hp
-        have : fee x - b = 0 := by omega
-        rw [this, pow_zero, one_mul]
-        exact mul_nonneg hC (hV0 x)
+      · exact mul_nonneg hC (mul_nonneg (pow_nonneg hR _) (hV0 x))
       · exact le_rfl
     change R ^ (fee x - a) * V x ≤ _ + R ^ (b - a) * v
-    have e : fee x - a = b - a := by omega
-    rw [e]
-    calc R ^ (b - a) * V x ≤ R ^ (b - a) * v := mul_le_mul_of_nonneg_left hV hC
+    have e : fee x - a ≤ b - a := by omega
+    calc R ^ (fee x - a) * V x ≤ R ^ (b - a) * V x :=
+          mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hR1 e) (hV0 x)
+      _ ≤ R ^ (b - a) * v := mul_le_mul_of_nonneg_left hV hC
       _ ≤ _ := le_add_of_nonneg_left hpl0
 
 /-- The class of `x` under `O` as a set: a finite class index for any `O`. -/
