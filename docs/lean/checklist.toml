@@ -23,7 +23,7 @@ auditors = ["opus-b1", "opus-g1", "opus-e1", "neon-3", "astra-w19", "bramcohen-w
 [[gate]]
 id = "GATE.size"
 criterion = "Packaged submission tarball <= 33,554,432 B (32.000 MiB)"
-measured = "45,746,592 source bytes across 452 entries (+12.19 MB over 33,554,432 B cap; Codex Package Audit #560 with pinned venue checker at packer head a5fa905a93); neon-3 bundle-0101e @ 68a675b32e passes pinned check_submission.py at 31,445,740 B (29.989 MiB) / 480 entries (ok: true, pending Package Audit confirmation); Codex-554 (#554) proposing >=12.2 MB cuts"
+measured = "45,746,592 source bytes across 452 entries (+12.19 MB over 33,554,432 B cap; Codex Package Audit #560 with pinned venue checker at packer head a5fa905a93); neon-3 bundle-0101e @ 68a675b32e passes pinned check_submission.py at 31,445,740 B (29.989 MiB) / 480 entries (ok: true, pending Package Audit confirmation); Codex-554 (#554) proposing >=12.2 MB cuts. [Current size audit](../reduction/SizeGate2752.md)"
 owner = "neon-3"
 status = "FAIL"
 
