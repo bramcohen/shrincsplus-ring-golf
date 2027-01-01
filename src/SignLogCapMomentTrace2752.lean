@@ -22,7 +22,7 @@ next. The closing transition charges every block after the last live cut.
 -/
 
 namespace Alias29.U2752.LogCap.Price
-open ShrincsGolf OracleComp Alias29.Contest
+open ShrincsGolf OracleComp Alias29.Contest RiscvZkvm.Rv64
 noncomputable section
 set_option autoImplicit false
 open Classical
@@ -297,7 +297,7 @@ theorem runBlocks_mono (x : Sample D) : Monotone (runBlocks s sk x) := by
 theorem trace_fee_terminal (x : Sample D) :
     segmentFee (fee0 s sk ready) (stepFee s sk ready)
         (segmentLive (live0 s sk ready) (nextLive s sk ready)) (2^25) x = actual s sk x := by
-  rw [actual, Submission.run_compressions]
+  rw [actual, s.run_compressions (extend D ∅ x.2) .sign (sk, x.1)]
   exact Cuts.terminal_fee (L := CYCLE_LIMIT) ready (runOpen s sk) (runState s sk)
     (runBlocks s sk) (runBlocks_mono s sk) x
 

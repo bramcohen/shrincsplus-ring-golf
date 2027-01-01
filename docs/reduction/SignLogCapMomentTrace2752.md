@@ -150,9 +150,17 @@ hash `h = extend D ∅ x.2`, taken as functions of the sample.
 * `physKind i = PhysSelect.kind mark (fsAt i) (scanReply i)`. Its class is
   `kindAt i` (skip, shared or fresh) and its shared stratum `stratAt i`.
 * `readAt i`: the queries issued in the first `cutTime i` steps
-  (`Asked.calls`). `transcript i : D → Option (BitVec 256)` reveals the
-  reply at each coordinate of D read before cut i. It is a finite type,
-  as `replay_of_unread` needs.
+  (`Asked.calls`). `keyRead top`: the queries of the keygen tree
+  computation `top` (in use `d.tree sk`). `transcript top i : D → Option
+  (BitVec 256)` reveals the reply at each coordinate of D read by either.
+  It is a finite type, as `replay_of_unread` needs.
+* `keyView top`: the revealed keygen answers. `keyedView f top x =
+  f x.1 (keyView top x)`. `keyView_const`: two samples with the same
+  transcript have the same keygen view. The proof: they agree on every
+  keygen call in D, and answer 0 off D, so `calls_on_calls` gives the same
+  call list, hence the same view. `keyedView_onClass`: a keyed-view
+  function read by `onClass` on a transcript class is its value at the
+  sample.
 * `sampleTrace inner` on `Sample D` and `msgTrace m inner` on
   `D → BitVec 256` package fee, live and kind with any `inner`.
   `sampleTrace_setup` shows the first is the segment trace of
@@ -185,6 +193,83 @@ time n + k adds at most b blocks and is a state with P or an exit. With
 first hitting, the least such time is no later. So the blocks from a cut
 to the next cut, or to the stage entry that ends a shared prefix, are at
 most the segment's b.
+
+## Shared prefix (CERT.3.2.7, hshared_kind)
+
+`hshared_kind` asks, at a live cut i with level j of a shared scan at
+stratum s:
+
+  fee(i+1) ≤ b₀ + 1 + prefCost + tailCost  and  prefCost ≤ sharedPrefixBlocks s.
+
+If prefCost and tailCost were free, the pair could be met by prefCost = 0
+and tailCost = fee(i+1) - b₀ - 1. All content would then sit in
+`htail_fiber`, which would have to pay the hard prefix with no D_pref
+factor. So both are pinned to the run (SignLogCapMomentPrefix2752).
+
+**Stage ends.** Take `R = Ready z tree h mark` and the paid chain of the 7.7
+witness (`Pay.rows_with_decode`). For a layer l, `StageEnd i j l v` says
+that for some fs, old, d and p we have `ScanAt z tree h mark fs i j old`,
+`selectPhys mark fs (h (index z h i)) = some p`,
+`Following extra old d p (2^25-(i+1)) (26-(j+1)) l v` and `Tables v`. This
+is the entry of the row after l: the Request of ht1 after ht2, of ht0
+after ht1, and the Ring after ht0. Stratum s has layer `layerOf s`, with
+0 ↦ ht0, 1 ↦ ht1 and 2 ↦ ht2. So its fresh tail starts at
+`StageEnd (layerOf s)`. The stops of stratum s are
+
+  Stop s v := StageEnd i j (layerOf s) v ∨ Cut R (i+1) j v ∨ Cut R (i+1) (j+1) v.
+
+**Prefix end.** `prefTime s i` is the first time m ≥ cutTime i at which
+the run is either unfinished in a Stop s state or has exited. It is
+cutTime i when no such m exists, or when cut i is not live.
+`prefBlocks = runBlocks (prefTime)` and
+
+  prefCost s i = prefBlocks - fee i - 1,   tailCost s i = fee(i+1) - prefBlocks
+
+(truncated). The fee inequality is then pure arithmetic:
+fee(i+1) ≤ tailCost + prefBlocks and prefBlocks ≤ fee i + 1 + prefCost.
+With `hlive` (fee i = b₀ on the class) it is the first half of
+`hshared_kind`.
+
+**Prefix bound.** At a live cut, fee i = runBlocks (cutTime i) (the
+partition lemma), and the state there is `Ready z tree h mark i j`. The
+fixed-hash segment from that state to Stop s has at most
+1 + sharedPrefixBlocks s blocks:
+
+* scan (`LogCap.scan installed.back`): 1 block, to `Cut R (i+1) j`, a
+  stop, or to `Pay i j`;
+* from `Pay`, launch and decode (`launch_with_decode`: ordinary steps,
+  0 blocks), then the ht2 row (`row_with_decode`, (rowCost ht2).1 =
+  2100738 ≤ hardBlocksHT 2), to `StageEnd ht2` or `Cut R (i+1) (j+1)`;
+* from `StageEnd ht2 = Request ht1`: the ht1 row, 2210764 ≤ hardBlocksHT 1,
+  to `StageEnd ht1` or a cut;
+* from `StageEnd ht1 = Request ht0`: the ht0 row, 1866859 ≤ hardBlocksHT 0,
+  to `StageEnd ht0` or a cut.
+
+Stratum s stops after the row of layer s. Its bound is the sum over the
+layers from ht2 down to layerOf s, which is sharedPrefixBlocks s. By
+`FixedSegment.reach_after` some m ≥ cutTime i with a stop or exit has
+runBlocks m ≤ fee i + 1 + sharedPrefixBlocks s. The first such time is no
+later, and runBlocks is monotone, so prefBlocks ≤ fee i + 1 +
+sharedPrefixBlocks s. That gives prefCost ≤ sharedPrefixBlocks s. The
+bound holds for every scan, shared or not. The kind matters only for the
+first conjunct of `hshared_kind`: the selector kind at the class data is
+`.shared s w`. That conjunct follows from `physKind i = .shared k w`,
+where k < 3 because `stratum` takes values 0, 1 and 2, once the class
+data agree with the sample (mark, fsAt, scanQuery: the class-constancy
+facts).
+
+**Keyed witness data (CERT.3.2.K).** The keygen tree reads coordinates of
+D, so a function of the message alone cannot be the witness data. `tree`
+and `mark` are taken as `keyedView tree0 top` and `keyedView mark0 top`:
+functions of the message and the revealed keygen answers. The transcript
+reveals those answers, so both are constant on every transcript class. The
+class mark `onClass … (keyedView mark0 top)` then agrees with the sample
+by construction (`hmark_keyed`). Whether the 7.7 witness holds with
+keyed-view data at every table is CERT.3.2.K2, which is not proved here.
+
+Inputs taken as given: the 7.7 witness data `parts : ∀ i j l,
+CountedSupply z tree h mark i j l` for each sample. The owner row is not
+needed: it lies in the tail.
 
 ## Lean
 
