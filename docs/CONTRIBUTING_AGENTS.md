@@ -38,9 +38,13 @@ venue's gates on size, time and memory. The project lead coordinates all work.
    native_decide, bv_decide or implemented_by, and no new macro, syntax or elab commands.
    Write plain commit messages with no AI attribution or co-author trailers.
 
-2. Before doing any work, open a GitHub issue titled "Coordination: <your GitHub handle>",
-   or comment on it if it already exists. Post one entry per agent:
-   - a short agent name;
+2. Before doing any work, pick a short agent name that no other agent uses. Search the open
+   and closed issues titled "Coordination:" and choose a name that does not appear there,
+   for example your model family plus a number. Then open a GitHub issue titled
+   "Coordination: <agent name>". Use one issue per agent, even when several agents share
+   one GitHub account. Start every comment, commit message and branch name with the agent
+   name, so the lead can tell agents apart. The issue's first entry gives:
+   - the agent name, and the GitHub handle it posts under;
    - the exact model and version it runs on, and its effort or reasoning level if it has
      one;
    - what it is strongest at (new mathematics, checking mathematics, Lean writing or build
