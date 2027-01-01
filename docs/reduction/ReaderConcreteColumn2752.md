@@ -69,3 +69,41 @@ in freeP. That set is a filter of N0, so the first conclusion rules
 it out. By the definition of overlay the message coordinate keeps
 the original value. The concrete posterior kernel application still
 requires the installed gate to be identified with the attached gate.
+
+## L2 agreement after the quarter permutation
+
+Write `D` for the finite coordinate set, `S` for the label seeds,
+`h` and `g` for the original and modified tables, and `A : D → Prop`
+for the changed coordinates. Abbreviate the two hashes
+`extend D ∅ (PM.mask h)` and `extend D ∅ (PM.mask g)` by `H` and
+`G`. If for every non-out, non-seed location `l`,
+`H (packet (U S H) l) = G (packet (U S H) l)`, then
+`labels_eq S H G` gives equality of the entire label functions.
+Evaluate this equality at the two locator coordinates defining
+`QuarterShift.deepZeros D S`. This identifies both cell permutations.
+It suffices to prove agreement on those required packet queries.
+The entire masked tables may differ.
+
+The resulting exact interface, with `Loc`, `Ring`, `isQuarter` and
+`ringQuery` from ReaderQuarterShift2752 and local namespace aliases
+`QS` for QuarterShift and `DI` for Installed, is as follows.
+
+```lean
+theorem phiShift_agree_off
+    (D : Finset Query) (book : ∀ r, isQuarter r → ringQuery r ∈ D)
+    (S : Loc → BitVec 256) (h g : Tables D) (A : D → Prop)
+    (packetAgree :
+      let H := extend D ∅ (Uniform2752.Reader.PM.mask h)
+      let G := extend D ∅ (Uniform2752.Reader.PM.mask g)
+      ∀ l, DI.form l ≠ .out → DI.form l ≠ .seed →
+        H (DI.packet (DI.U S H) l) = G (DI.packet (DI.U S H) l))
+    (off : ∀ q, ¬ A q → h q = g q)
+    (q : D) (hq : ¬ A (QS.cellSwap book (QS.deepZeros D S h) q)) :
+    QS.phiShift D book S h q = QS.phiShift D book S g q
+```
+
+Unfold phiShift and rewrite the right-hand permutation using the
+common deepZeros. Apply off to the resulting source coordinate.
+At the concrete call site, A is the original free mask and g is
+the overlay. This lemma leaves the concrete packet exclusion and
+the exclusions for each focused footprint query to the layer proof.
