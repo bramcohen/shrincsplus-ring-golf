@@ -520,3 +520,43 @@ At oldEligible the same restriction preserves the test because
 it keeps the tag ticket. Apply the factorization to the old and
 fresh subtypes. same' replaces the unprefixed count and both sides
 include the same prefix cardinality.
+
+### Positive evidence for a fresh tag
+
+A realized decoder slot gives positive mass without any additional
+hypothesis on the decoded value. In DecodedKernel's context the
+exact statement is
+
+```lean
+theorem DecodedKernel.mass_pos_at_slot (dk : DecodedKernel ker)
+    (b : B) (h : Tables D) (s : Fin dk.N) :
+    0 < ker b h (dk.dec b h s)
+```
+
+The count records a nonempty fiber, witnessed by s. Cast its
+positive size, rewrite dk.count and use positivity of dk.N.
+For a coin ticket, the analogous positive mass is obtained
+from its finite index and copies_cast.
+
+For a positive posterior product at a live seed, the optional
+fiber is some and has positive sfWeight. The Lean consequence is
+
+```lean
+theorem posteriorProductWt_live_fiber (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256)
+    (x : S × A × K × X × Option FibTab)
+    (live : U x.1 = true) (positive : 0 < posteriorProductWt U dec words x) :
+    ∃ fib, x.2.2.2.2 = some fib ∧ 0 < sfWeight (dec x.1) fib
+```
+
+The none branch at a live seed has zero mass. In the some branch
+positive product mass implies positive posteriorWt. At any factor
+of the posterior product, zero would annihilate the whole product.
+The factor is nonnegative, so each is positive. At an unobserved
+entry it is already the selector weight. At the observed entry,
+positivity forces the pinned equality, placing the word in the
+nonempty decoder fiber at that entry. Its reciprocal weight is
+positive. Multiply the selector factors to obtain the conclusion.
+This checks the evidence required to construct the selector index,
+independently of the splice's live test.
