@@ -5688,6 +5688,7 @@ globs = [
   "SignLogIndexedSkip2752",
   "SignLogIndexedStopped2752",
   "SignLogInsert2752",
+  "SignLogInstalledExterior2752",
   "SignLogInstaller2752",
   "SignLogIssuance2752",
   "SignLogIssue2752",
