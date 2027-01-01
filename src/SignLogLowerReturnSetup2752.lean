@@ -70,7 +70,7 @@ structure SeekEntry (l : Layer) (I : Inputs) (s t u : MachineState) : Prop where
 theorem Builder.setupSeek (build : Builder h l s t qs) (src : Shared l I t)
     (counts : LogCap.HasCounts s) :
     ∃ u j, Prefix image h (stop l) t u j ∧ TracePrefix h (stop l) t u j [] ∧
-      j ≤ 10 + (403 + 74 * length l) ∧ SeekEntry l I s t u := by
+      j ≤ 10 + (403 + 74 * LowerFrames.length l) ∧ SeekEntry l I s t u := by
   obtain ⟨u,j,path,tr,cap,ready,seek⟩ := startSeek (I := I) h build.resumePC build.stack
     ⟨src.1,src.2.1⟩
   obtain ⟨before,pad⟩ := build.caller
