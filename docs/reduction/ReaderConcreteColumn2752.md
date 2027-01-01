@@ -165,3 +165,74 @@ gives equality to h. For the nonfree query apply agree. This
 transcribes the direct half of the paper. The scheduled half uses
 TopReplay.scheduled in Uniform2752NonceBuilderSchedule from the
 normalized branch and needs that supplier on the common base.
+
+## L2–L5 after the physical witness repair
+
+[ReaderColumnRepair2752.md](https://github.com/bramcohen/shrincsplus-ring-golf/blob/HEAD/docs/reduction/ReaderColumnRepair2752.md)
+keeps the installed gate unchanged. Its L2 uses the attached gate's
+prescribed deep packets. In the ReaderInstalledRead2752 context,
+with a included and keep and cover omitted, extract
+
+```lean
+theorem deep_packet_prescribed (l : Loc) (ok : form l ≠ .out)
+    (ns : form l ≠ .seed) :
+    let c : DCell := (l, operands (U S h) l)
+    let q := deepQuery c
+    deepAt G.Δ q = some c ∧ kind G.Δ c.1 ≠ .seed ∧
+      c.2 = gen G.Δ c.1 ∧ q ∉ N0 G.Δ (N1 G.fams)
+```
+
+The proof is the existing initial segment of readDeep. The attached
+layer identifies kind and gen. Decode c at q, then use not_mem_N0.
+A free deep decoding would have to be c, where nonseed and gen
+exclude both disjuncts. Gate disjointness excludes the gate case.
+
+For the mask comparison the following pointwise lemma suffices.
+
+```lean
+theorem mask_deep_query {D : Finset Query} (t : Tab D)
+    (c : DCell) (mem : deepQuery c ∈ D) :
+    mask t ⟨deepQuery c, mem⟩ = t ⟨deepQuery c, mem⟩
+```
+
+If a quarter ring encoded the same query, take the natural value
+of its second component. Encoding equality and the ring packet
+bound identify r.packet with cellVal c. The extracted row field is
+one by ring_row and is at least two by deep_row. Thus PM.mask uses
+the input table. With packet exclusion above, the overlay agrees
+at each required packet. Apply phiShift_agree_off from L2.
+
+L3 uses read_of_agrees_off_free with the directFixed field of the
+attached direct plan. For the scan half of L4, in TopReplay with a
+and hb included, lift scanRead as follows.
+
+```lean
+theorem scanRead_of_agrees_off_free
+    (held : ∀ q, keptScan r h q → d.keep q ∧ d.fixed q)
+    (g : Hash)
+    (agree : ∀ x ∈ D, x ∉ freeP G.fams G.Δ G.sk → g x = h x)
+    (q : Query) (mem : keptScan r h q) : g q = h q
+```
+
+The domain proof in scanRead puts q in D via its actual-upper
+header. Use the same auxiliary completion as for the direct query.
+At a free cell apply scanRead to H. At a nonfree cell use agree.
+The later scheduled composition requires the normalized supplier.
+
+L5 separates the three serial root reads from the column's scan
+identification. In the ReaderInstalledKey2752 namespace state
+
+```lean
+theorem rootCells_packet_congr {h g : Hash} {p : Node × Node}
+    (agree : ∀ q ∈ rootCells h p, g q = h q) :
+    rootCells g p = rootCells h p ∧ packetKey g p = packetKey h p
+```
+
+The first read produces the address of the second and the second
+produces the address of the third. Agreement on the original three
+addresses transports them in order. Expanding rootCells uses the
+first two equalities. Expanding packetKey to the root computation
+uses all three, exactly as in actualPacket. Once the actual scan
+pair has been preserved and the rootCells agree, substitute the
+packet key equality into treeAt with the same coin. The concrete
+attachment and protection of those root cells are still required.
