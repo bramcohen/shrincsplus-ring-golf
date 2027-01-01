@@ -2899,3 +2899,10 @@ missing = "Requires the owner and landing trees and planned inventory."
 [IssuedRoots2752]
 note = "IssuedRoots2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[LateStandalone2752]
+note = "LateStandalone2752.md"
+lines = [
+  "LATE_STANDALONE_TICKS: direct=706812908 (low=6934 vs legacy=16334585, high=706805974) + proj=89609654 + inc=384789314 = 1181211876 <= 1199570944 (margin=18359068 ticks = 17.508572 uG)",
+  "LATE_STANDALONE_CERTS: missing_private=0 closure=2105 sides=28/28 cells=2736230 budget=1.813035040e-14 low_queries=21488 open_steps2048=4 min_end=16 tiles=4116 rank_runs=[134, 180, 375, 315] span10=[3, 8, 27, 84]",
+]
