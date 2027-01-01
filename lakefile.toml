@@ -39081,7 +39081,6 @@ globs = [
   "Uniform2752RetainedFrontUnivMenuShard2",
   "Uniform2752RetainedFrontUniversalMenus",
   "Uniform2752RetainedFrontWalk",
-  "Uniform2752RetainedFrontWalkFast",
   "Uniform2752RetainedLocal",
   "Uniform2752RetainedMenuChecks",
   "Uniform2752RetainedMenuRows",
