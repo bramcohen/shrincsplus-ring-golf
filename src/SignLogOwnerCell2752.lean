@@ -46,7 +46,7 @@ theorem tip_kind {w : ℕ} (t : ℕ) (tag : w % 65536 = 1280) :
   have low : w % 256 = 0 := by omega
   have k : w / 256 % 16 = 5 := by omega
   have m : w ≠ 0x80003200 := by omega
-  have r : w % 8589934592 ≠ 0x80003a00 := by omega
+  have r : w % 2^33 ≠ 0x80003a00 := by omega
   simp [classifyWords,low,k,m,r]
 
 theorem merge_kind {w : ℕ} (t : ℕ) (tag : w % 65536 = 1536) :
@@ -54,7 +54,7 @@ theorem merge_kind {w : ℕ} (t : ℕ) (tag : w % 65536 = 1536) :
   have low : w % 256 = 0 := by omega
   have k : w / 256 % 16 = 6 := by omega
   have m : w ≠ 0x80003200 := by omega
-  have r : w % 8589934592 ≠ 0x80003a00 := by omega
+  have r : w % 2^33 ≠ 0x80003a00 := by omega
   simp [classifyWords,low,k,m,r]
 
 theorem Fields.locate {q : Query} {n : ℕ} (d : Fields n (firstWord q) (secondWord q)) :

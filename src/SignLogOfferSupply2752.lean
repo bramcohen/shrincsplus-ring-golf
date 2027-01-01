@@ -34,15 +34,27 @@ def totalRecords (l : Layer) : Nat := choose l 98224 101520 101064
 def squares (l : Layer) : Nat := choose l 162441248 108655362 144058636
 def credit (l : Layer) : Nat := (PathWindow.portOffers l).toNat
 def work (l : Layer) : Nat :=
-  11 * (squares l - (LogHeap.capacity l 2)^2) + 5120 * LogHeap.capacity l 2 + 764 * totalRecords l
+  11 * (squares l - (LogHeap.capacity l 2)^2) + 5120 * LogHeap.capacity l 2 + 764 * totalRecords l + 8 * credit l
 def blocks (l : Layer) : Nat := choose l 1296448 1293081 1530327
 def ordinary (l : Layer) : Nat := choose l 618190368 600436712 664545366
 def fuel (l : Layer) : Nat := 2 * totalRecords l + work l + 12244 * credit l
 
 theorem ceilings (l : Layer) :
     0 < credit l ∧ 2 * totalRecords l + credit l = blocks l ∧
-    work l + 206 * credit l + 14*65536 = ordinary l ∧ fuel l + 1000000 < CYCLE_LIMIT := by
+    work l + 198 * credit l + 14*65536 = ordinary l ∧ fuel l + 1000000 < CYCLE_LIMIT := by
   cases l <;> decide +kernel
+
+/-- The initial heap has empty root-child buckets. See SignLogOfferSlack2752. -/
+def initialCap (l : Layer) : Nat :=
+  320 * totalRecords l + 11 * (squares l - (LogHeap.capacity l 2)^2) +
+    2560 * LogHeap.capacity l 2
+
+theorem initial_room (l : Layer) :
+    40 + PathWindow.setupCost l + initialCap l +
+      62 * (credit l + 1) + 12*320 + 2627 ≤ work l := by
+  cases l <;> decide +kernel
+
+#print axioms initial_room
 
 theorem extra_safe (x : Word) (a : LogCap.extra x) : Safe x := by
   rcases a with (old|(rfl|rfl)|pack)|⟨i,hi,rfl⟩
@@ -60,6 +72,8 @@ theorem extra_safe (x : Word) (a : LogCap.extra x) : Safe x := by
   · unfold Safe
     rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
     omega
+
+#print axioms extra_safe
 
 def ResultAt (h : Hash) (p : Place) (l : Layer) (s : MachineState) :=
   ∃ t, Span h l s t (blocks l) (ordinary l) (fuel l) ∧ Report LogCap.extra p l s t
@@ -79,5 +93,8 @@ theorem supply (search : Search h p l I) (first : Span h l s t b o (b+o))
     omega
   · unfold fuel
     omega
+
+#print axioms ceilings
+#print axioms supply
 
 end Alias29.U2752.SignerLog.Scan.Offers

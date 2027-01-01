@@ -49,13 +49,16 @@ theorem Prepared.move (f : Prepared p a sa s) (keep : OwnerInputs s t) : Prepare
     apply keep
     rcases hx with rfl|rfl <;> decide
 
-private theorem installed_base (s t : MachineState) (target cursor : ℕ) (pc : Word)
-    (same : SameInputs s (install t target cursor pc))
-    (tag : t.getMem 4328 = s.getMem 4328) (eq : readTarget s = target) :
-    OfferBase s ((install t target cursor pc).setPC 0x69cc) := by
-  refine ⟨(install_low t target cursor pc 4328 (by decide)).trans tag, same.packedPos, ?_⟩
+private theorem installed_base (m : MachineState) (cursor : ℕ) (pc : Word)
+    (tag : m.getMem 4328 = s.getMem 4328)
+    (pos : (install m target cursor pc).getMem 4320 = s.getMem 4320)
+    (eq : readTarget s = target) :
+    OfferBase s ((install m target cursor pc).setPC 0x69cc) := by
+  refine ⟨tag,pos,?_⟩
   change BitVec.ofNat 64 target = s.getMem 0x18f0
   rw [← eq,readTarget,BitVec.ofNat_toNat,BitVec.setWidth_eq]
+
+#print axioms installed_base
 
 theorem base_of_ring (ring : Ring retryExtra old d p n k s)
     (same : SameInputs s (ownerStart v sa a p target))
@@ -64,8 +67,9 @@ theorem base_of_ring (ring : Ring retryExtra old d p n k s)
   obtain ⟨args,digest⟩ := pay_args v sa a p
   have coords := Stores.decoded' (t := pay v sa a p) rfl rfl (paid_decode v sa a p).1 args pick digest
   unfold ownerStart at same ⊢
-  exact installed_base _ _ _ _ _ same (coords.first.trans
-    ((ring.fields 4328 (by unfold Attached.Route.Fields; decide)).trans ring.coords.first).symm) eq
+  refine installed_base _ _ _ ?_ same.packedPos eq
+  exact coords.first.trans ((ring.fields 4328 (by unfold Attached.Route.Fields; decide)).trans
+    ring.coords.first).symm
 
 theorem OfferBase.seek (f : OfferBase s t) (l : AtSeek height s u) (r : AtSeek height t v) :
     OfferBase u v := by

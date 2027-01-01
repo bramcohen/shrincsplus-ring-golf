@@ -1,6 +1,7 @@
-import Uniform2752JoinLeafDet
+import Uniform2752JoinLeafBuild
 
-/-! The join's named input `LeafFlags`: in a leaf run, the words at offsets 16, 40 and
+/-! The lower leaf bit bounds used by `LeafFlags` in Uniform2752JoinLeafDet.
+In a leaf run the words at offsets 16, 40 and
 64 of every leaf frame's triple are 0 or 1.
 
 Each triple is a copy of the last three endpoints (`Exported`), so these offsets hold the
@@ -188,49 +189,3 @@ theorem All.CutJ.bits (c : CutJ l h tree s t g) (i : Nat) (hi : i < size l g) (j
 #print axioms turn_bit
 #print axioms All.CutJ.bits
 end Alias29.U2752.LowerLeaf
-
-namespace Alias29.U2752.Signer.Scan.Attached.Route.LowerCall
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open ShrincsGolfCandidate.S2795.Machine.Base
-open Uniform2752.Digest (Place)
-open Uniform2752.JoinHeap
-open Signer.Scan.Attached.Route.LowerCall.Tip.JoinTip (layer)
-set_option autoImplicit false
-
-theorem leaf_small {l : Layer} {j : Nat} (lo : LowerFrames.count l/2 ≤ j)
-    (hi : j < LowerFrames.count l) : leaf (layer l) j < LowerLeaf.count l := by
-  have c := JoinSweep.layer_count l
-  have sz := sizes (layer l)
-  have le : leaves (layer l) ≤ LowerLeaf.count l := by cases l <;> decide
-  unfold leaf
-  split <;> omega
-
-/-- **LeafFlags.** -/
-theorem leafFlags (seed : BitVec 128) (q : Hash) (p : Place) (l : Layer) :
-    LeafFlags seed q p l := by
-  intro s u _ out j lo hi a ha
-  obtain ⟨a0,k,c,-,-,-,built⟩ := out
-  have hf := leaf_small lo hi
-  obtain ⟨f, hfe⟩ : ∃ f, f = leaf (layer l) j := ⟨_, rfl⟩
-  rw [← hfe] at hf
-  have hg : f/12 < LowerLeaf.groups l := by
-    cases l <;> simp only [LowerLeaf.count, LowerLeaf.groups] at hf ⊢ <;> omega
-  have hs : f%12 < LowerLeaf.size l (f/12) := by
-    cases l <;> simp only [LowerLeaf.count, LowerLeaf.size] at hf ⊢ <;> omega
-  have cut := built.cuts (f/12) hg
-  have base : JoinSweep.tripleBase l j = LeafMark.triples (12*(f/12) + f%12) := by
-    rw [JoinSweep.tripleBase, ← hfe, LeafMark.triples, Nat.div_add_mod]
-  have bit (o : Nat) (ho : o ∈ [2,5,8]) :
-      (u.getMem (JoinSweep.tripleBase l j + BitVec.ofNat 64 (8*o))).toNat ≤ 1 := by
-    rw [base]
-    have := LowerLeaf.All.CutJ.bits cut (f%12) hs o ho
-    omega
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at ha
-  rcases ha with rfl|rfl|rfl
-  · exact bit 2 (by simp)
-  · exact bit 5 (by simp)
-  · exact bit 8 (by simp)
-
-#print axioms leafFlags
-end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall

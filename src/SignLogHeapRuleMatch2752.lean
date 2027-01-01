@@ -1,3 +1,4 @@
+import SignLogHeapStepFrame2752
 import SignLogHeapRuleSeek2752
 import OwnerMatchedScan2752
 import OwnerMatched2752
@@ -389,7 +390,7 @@ structure Stored (s t : MachineState) (v : BitVec 256) (n m : ℕ) (tw : Option 
   twinLt : ∀ i, tw = some i → i < n
   twin : ∀ i, tw = some i →
     t.getMem (HT3.Matched.old s i + 24) = TopTwins.flag (s.getMem (HT3.Matched.old s i + 24))
-  keep : ∀ z : Word, 0x2060 ≤ z.toNat → z ≠ s.getReg .x4 →
+  keepAway : ∀ z : Word, (z.toNat < 0x2000 ∨ 0x2060 ≤ z.toNat) → z ≠ s.getReg .x4 →
     (z.toNat < (TopHash.slot s).toNat ∨ (TopHash.slot s).toNat + 32 ≤ z.toNat) →
     (∀ i, tw = some i → z ≠ HT3.Matched.old s i + 24) → t.getMem z = s.getMem z
   tree : t.getMem 0x2008 = s.getMem 0x2008
@@ -461,6 +462,25 @@ theorem frame_off {j : ℕ} {off : Word} (hj : j < count l) (ho : off.toNat < 64
   rw [BitVec.toNat_add,addr_lt hj]
   omega
 
+theorem HeadFrame.row (hj : j < count l)
+    (keep : ∀ q, q ≠ addr j + 24 → t.getMem q = s.getMem q) : HeadFrame s t := by
+  intro q lo _ _
+  apply keep
+  rintro rfl
+  have := LowerFrames.count_le l
+  rw [frame_off hj (by decide),show (24 : Word).toNat = 24 from rfl] at lo
+  omega
+
+theorem Traverse.SearchKeep.row (hj : j < count l)
+    (keep : ∀ q, q ≠ addr j + 24 → t.getMem q = s.getMem q) : Traverse.SearchKeep s t := by
+  have := LowerFrames.count_le l
+  have off := frame_off hj (off := 24) (by decide)
+  rw [show (24 : Word).toNat = 24 from rfl] at off
+  exact ⟨HeadFrame.row hj keep,Traverse.searchMemory_one (by omega) (by omega) keep⟩
+
+#print axioms Traverse.SearchKeep.row
+#print axioms HeadFrame.row
+
 theorem rec_off {j k : ℕ} {off : Word} (hj : j < count l) (hk : k < capacity l j) (ho : off.toNat < 32) :
     (recAddr l j k + off).toNat = (lists l j).toNat + 32 * k + off.toNat := by
   have := lists_fit hj
@@ -493,15 +513,15 @@ theorem MatchAt.slotN (a : MatchAt l I H s li ri) :
   rw [a.here.slot a.two,rec_toNat a.here.active.2 (by have := a.room; omega)]
 
 /-- The basic keep rule, in terms of the logical layout. -/
-theorem MatchAt.keepAt (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
-    (hn : n = H.top.recs.length) (z : Word) (lo : 0x2060 ≤ z.toNat)
+theorem MatchAt.keepAway (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+    (hn : n = H.top.recs.length) (z : Word) (lo : z.toNat < 0x2000 ∨ 0x2060 ≤ z.toNat)
     (nx : z.toNat ≠ (addr H.active).toNat)
     (out : z.toNat < (lists l H.active).toNat + 32 * n ∨
       (lists l H.active).toNat + 32 * n + 32 ≤ z.toNat)
     (nt : ∀ i, tw = some i → z.toNat ≠ (lists l H.active).toNat + 32 * i + 24) :
     t.getMem z = s.getMem z := by
   have room := a.room
-  refine st.keep z lo (by rw [a.here.frame]; exact fun e => nx (congrArg BitVec.toNat e))
+  refine st.keepAway z lo (by rw [a.here.frame]; exact fun e => nx (congrArg BitVec.toNat e))
     (by rw [a.slotN,← hn]; exact out) (fun i e => ?_)
   have := st.twin_lt e
   rw [a.old]
@@ -509,6 +529,46 @@ theorem MatchAt.keepAt (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
   apply nt i e
   rw [q,rec_off a.here.active.2 (by omega) (by decide)]
   rfl
+
+#print axioms MatchAt.keepAway
+
+theorem MatchAt.keepAt (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+    (hn : n = H.top.recs.length) (z : Word) (lo : 0x2060 ≤ z.toNat)
+    (nx : z.toNat ≠ (addr H.active).toNat)
+    (out : z.toNat < (lists l H.active).toNat + 32 * n ∨
+      (lists l H.active).toNat + 32 * n + 32 ≤ z.toNat)
+    (nt : ∀ i, tw = some i → z.toNat ≠ (lists l H.active).toNat + 32 * i + 24) :
+    t.getMem z = s.getMem z := by
+  exact a.keepAway st hn z (.inr lo) nx out nt
+
+#print axioms MatchAt.keepAt
+
+theorem MatchAt.searchMemory (a : MatchAt l I H s li ri)
+    (st : Stored s t v H.top.recs.length m tw) : Traverse.SearchMemory s t := by
+  intro z hz
+  have ha := a.here.active.2
+  have base := lists_low ha.le
+  have ct := LowerFrames.count_le l
+  have room := a.room
+  have bank := Traverse.list_bank (l := l) (j := H.active + 1) ha
+  rw [list_step ha] at bank
+  refine a.keepAway st rfl z (by omega) (by rw [addr_lt ha]; omega) (by omega) ?_
+  intro i e
+  have := st.twinLt i e
+  omega
+
+#print axioms MatchAt.searchMemory
+
+theorem MatchAt.headFrame (a : MatchAt l I H s li ri)
+    (st : Stored s t v H.top.recs.length m tw) : HeadFrame s t := by
+  intro q lo hi _
+  have ha := a.here.active.2
+  have base := lists_low ha.le
+  have := LowerFrames.count_le l
+  exact a.keepAt st rfl q (by omega) (by rw [addr_lt ha]; omega)
+    (.inl (by omega)) (fun i _ => by omega)
+
+#print axioms MatchAt.headFrame
 
 theorem MatchAt.frame_keep (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) {off : Word} (ho : off.toNat < 64)

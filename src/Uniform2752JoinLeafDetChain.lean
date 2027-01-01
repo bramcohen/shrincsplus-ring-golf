@@ -184,10 +184,18 @@ structure Fed (l : Layer) (d k : Nat) (s w : MachineState) : Prop where
     (LowerFold.padded l (LowerFold.firstIndex l (d - plain l) k) = false →
       LowerFold.firstIndex l (d - plain l) k + 1 < d)
 
-/-- One round, described. -/
-theorem turn_spec {flag : Word} {k : Nat} {t : MachineState} (e : AtMark l s flag d k)
+inductive AskedRun (h : Hash) : MachineState → MachineState → ℕ → List Query → Prop where
+  | steps {s t i c} (r : Steps Signer.image s i c t) : AskedRun h s t i []
+  | hash {s : MachineState} (op : fetch Signer.image s = some (.base .ECALL))
+      (mode : s.getReg .x5 = 0) (valid : hashArgumentsValid s = true) :
+      AskedRun h s (writeHash s (h (hashInput s))) 1 [hashInput s]
+  | trans {s t u i j xs ys} (a : AskedRun h s t i xs) (b : AskedRun h t u j ys) :
+      AskedRun h s u (i+j) (xs ++ ys)
+
+private theorem turnAsked {flag : Word} {k : Nat} {t : MachineState} (e : AtMark l s flag d k)
     (hd : d < chains l) (hk : k < rounds l) (q : Turn l h flag d k s t) :
-    ∃ w, Fed l d k s w ∧
+    ∃ w, AskedRun h s t (roundSteps l flag d k) [mkQuery 1 le_rfl (LeafMark.packet w)] ∧
+      Fed l d k s w ∧
       LeafMark.live t (FoldRound.result (h (mkQuery 1 le_rfl (LeafMark.packet w)))) ∧
       t.getReg .x30 = s.getReg .x30 ∧ t.getMem 0x2008 = s.getMem 0x2008 ∧
       (∀ a ∈ pads, t.getMem a = w.getMem a) ∧
@@ -219,8 +227,12 @@ theorem turn_spec {flag : Word} {k : Nat} {t : MachineState} (e : AtMark l s fla
   rw [query] at live
   have w2008 : w.getMem 0x2008 = s.getMem 0x2008 :=
     (wm _ (Or.inl (by decide))).trans (far _ (by decide))
-  refine ⟨w,⟨kept _ (by decide),kept _ (by decide),kept _ (by decide),kept _ (by decide),
+  have asked := ((AskedRun.steps (h := h) (((r.trans sq).trans b).trans rh)).trans
+    (.hash op p2.mode valid)).trans (.steps ra)
+  rw [List.nil_append,List.append_nil,query] at asked
+  refine ⟨w,?_,⟨kept _ (by decide),kept _ (by decide),kept _ (by decide),kept _ (by decide),
     w2008,?_,?_⟩,live,?_,?_,?_,?_⟩
+  · convert asked using 1 <;> unfold roundSteps <;> omega
   · intro hp
     rw [wplain hp]
     exact ⟨same _ (by decide),fun a ha => far a (by have := pads_range ha; omega)⟩
@@ -260,6 +272,16 @@ theorem turn_spec {flag : Word} {k : Nat} {t : MachineState} (e : AtMark l s fla
     rw [amem _ (Or.inr (by omega)),hmem _ (Or.inr (Or.inl (by omega))),
       wm _ (Or.inr (by omega))]
     exact far _ (by omega)
+
+theorem turn_spec {flag : Word} {k : Nat} {t : MachineState} (e : AtMark l s flag d k)
+    (hd : d < chains l) (hk : k < rounds l) (q : Turn l h flag d k s t) :
+    ∃ w, Fed l d k s w ∧
+      LeafMark.live t (FoldRound.result (h (mkQuery 1 le_rfl (LeafMark.packet w)))) ∧
+      t.getReg .x30 = s.getReg .x30 ∧ t.getMem 0x2008 = s.getMem 0x2008 ∧
+      (∀ a ∈ pads, t.getMem a = w.getMem a) ∧
+      (∀ a : Word, 0x6000 ≤ a.toNat → a.toNat < 0x6210 → t.getMem a = s.getMem a) := by
+  obtain ⟨w,_,rest⟩ := turnAsked e hd hk q
+  exact ⟨w,rest⟩
 
 /-! ### Agreement -/
 
@@ -320,12 +342,15 @@ theorem live_eq {t1 t2 : MachineState} {x : FoldRound.Node} (a : LeafMark.live t
   exact ⟨a1.trans b1.symm,a2.trans b2.symm,a3.trans b3.symm⟩
 
 /-- One round keeps the agreement. -/
-theorem turn_agree {f1 f2 : Word} {k : Nat} {s1 s2 t1 t2 : MachineState}
+theorem turn_queries {f1 f2 : Word} {k : Nat} {s1 s2 t1 t2 : MachineState}
     (e1 : AtMark l s1 f1 d k) (e2 : AtMark l s2 f2 d k) (hd : d < chains l) (hk : k < rounds l)
     (q1 : Turn l h f1 d k s1 t1) (q2 : Turn l h f2 d k s2 t2) (A : MAgree d s1 s2) :
-    MAgree d t1 t2 := by
-  obtain ⟨w1,F1,L1,x1,i1,p1,n1⟩ := turn_spec e1 hd hk q1
-  obtain ⟨w2,F2,L2,x2,i2,p2,n2⟩ := turn_spec e2 hd hk q2
+    MAgree d t1 t2 ∧ t1.getReg .x30 = s1.getReg .x30 ∧
+    ∃ w : MachineState, w.getReg .x30 = s1.getReg .x30 ∧
+      AskedRun h s1 t1 (roundSteps l f1 d k) [mkQuery 1 le_rfl (LeafMark.packet w)] ∧
+      AskedRun h s2 t2 (roundSteps l f2 d k) [mkQuery 1 le_rfl (LeafMark.packet w)] := by
+  obtain ⟨w1,run1,F1,L1,x1,i1,p1,n1⟩ := turnAsked e1 hd hk q1
+  obtain ⟨w2,run2,F2,L2,x2,i2,p2,n2⟩ := turnAsked e2 hd hk q2
   have mc := max_chains l
   -- the state at the header agrees on the packet
   have r15pad : w1.getReg .x15 = w2.getReg .x15 ∧ ∀ a ∈ pads, w1.getMem a = w2.getMem a := by
@@ -372,6 +397,8 @@ theorem turn_agree {f1 f2 : Word} {k : Nat} {s1 s2 t1 t2 : MachineState}
     (F1.r14.trans (A.r14.trans F2.r14.symm)) r15pad.1
     (F1.r29.trans ((e1.step.trans e2.step.symm).trans F2.r29.symm))
     (F1.r30.trans (A.r30.trans F2.r30.symm)) (F1.idx.trans (A.idx.trans F2.idx.symm)) r15pad.2
+  rw [← query_eq pk] at run2
+  refine ⟨?_,x1,w1,F1.r30,run1,run2⟩
   rw [query_eq pk] at L1
   obtain ⟨g13,g14,g15⟩ := live_eq L1 L2
   refine ⟨g13,g14,g15,x1.trans (A.r30.trans x2.symm),i1.trans (A.idx.trans i2.symm),
@@ -380,6 +407,12 @@ theorem turn_agree {f1 f2 : Word} {k : Nat} {s1 s2 t1 t2 : MachineState}
   obtain ⟨en,cs⟩ := ep_small (show e < 22 by omega) hc
   rw [n1 _ (by omega) (by omega),n2 _ (by omega) (by omega)]
   exact A.ends e he c hc
+
+theorem turn_agree {f1 f2 : Word} {k : Nat} {s1 s2 t1 t2 : MachineState}
+    (e1 : AtMark l s1 f1 d k) (e2 : AtMark l s2 f2 d k) (hd : d < chains l) (hk : k < rounds l)
+    (q1 : Turn l h f1 d k s1 t1) (q2 : Turn l h f2 d k s2 t2) (A : MAgree d s1 s2) :
+    MAgree d t1 t2 := by
+  exact (turn_queries e1 e2 hd hk q1 q2 A).1
 
 theorem ViaMarks.stop' {flag : Word} {k : Nat} {s t : MachineState}
     (q : ViaMarks l h flag d k s t) (hk : k = rounds l) : t = s := by
@@ -548,6 +581,7 @@ theorem via_agree {f1 f2 : Word} {n : Nat} {s1 t1 : MachineState}
     exact ih rest2 c1.next c2.next (chain_agree a1 a2 c1 c2 hd hn A)
 
 #print axioms turn_spec
+#print axioms turn_queries
 #print axioms turn_agree
 #print axioms chain_agree
 #print axioms via_agree

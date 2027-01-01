@@ -70,5 +70,7 @@ def PhysicalRows.input (work : PhysicalRows sk m mark cover) :
       (LogRows.C (initialState sub .sign (sk,m)) D) (LogRows.R D) :=
   cap_input sk m mark cover work.search
 
+#print axioms RowMachine.local_order
+#print axioms PhysicalRows.search
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages

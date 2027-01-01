@@ -14,7 +14,7 @@ Booking of the root-child match in the search budget (cost plan H9, gap (c) of t
   from the per-reservation body allowance (`7 n + 55` with `T` paying `7 n`). So the booking adds no
   step to `fixedCost` and nothing to `320 A + 40`.
 * `terminal_miss_fits`: the helper's miss exit at a root child (`MatchAt.run_miss`,
-  `SignLogHeapRuleChildMiss2752`, at most `2616` steps with the pair call) fits the terminal
+  `SignLogHeapRuleChildMiss2752`, at most `2627` steps with the pair call) fits the terminal
   allowance in place of the `2568` of `terminal_fits`.
 
 Hypotheses of `root_match_paid` are those of `allowD_appended` and the step bound. They hold together
@@ -38,6 +38,8 @@ theorem root_match_paid (one : H.active = 2 ∨ H.active = 3)
 
 theorem root_fixed_le : 54 ≤ 55 := by decide
 
-theorem terminal_miss_fits : 12 * 320 + 2616 + 1000 ≤ 300000 := by decide
+theorem terminal_miss_fits : 12 * 320 + 2627 + 1000 ≤ 300000 := by decide
+
+#print axioms terminal_miss_fits
 
 end Alias29.U2752.LogHeap.Logical

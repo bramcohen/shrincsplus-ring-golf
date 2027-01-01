@@ -70,9 +70,9 @@ theorem descend (h : Hash) (k : ℕ) (hk : k ≤ 44) (l : Start d (k+1) s) (r : 
     refine ⟨p,q,?_,?_,last.pc,last.other,last.l,last.r,first.frame.trans last.frame,
       first.frame'.trans last.frame',last.common,first.keep.trans last.keep,last.data,?_⟩
     · rw [blocks]
-      exact left.weaken (by unfold allowance;omega)
+      exact left.weaken (by unfold allowance; rw [show k+1+1 = k+2 by rfl]; omega)
     · rw [blocks]
-      exact right.weaken (by unfold allowance;omega)
+      exact right.weaken (by unfold allowance; rw [show k+1+1 = k+2 by rfl]; omega)
     · intro j hj le z sel
       by_cases top : j = k+1+1
       · subst j

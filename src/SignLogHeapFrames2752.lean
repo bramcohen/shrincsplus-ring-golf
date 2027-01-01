@@ -1,4 +1,4 @@
-import SignLogHeapLinks2752
+import SignLogHeapInstallLinks2752
 
 /-! See docs/reduction/SignLogHeadInstall2752.md. -/
 namespace Alias29.U2752.LogHeap

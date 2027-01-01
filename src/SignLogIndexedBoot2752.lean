@@ -39,7 +39,7 @@ theorem BootFrame.front
   exact indexed_start d.pc room safe frame.state frame.counter frame.paid
     ⟨frame.bitmap,logInv_nil frame.log⟩
     ⟨frame.saved,frame.table,frame.tokens.tokens,frame.path,frame.high,frame.seed,frame.counts,
-      ⟨p,rfl,frame.tokens,Top.quotient_lt l,Top.quotient_lt r⟩,pads⟩
+      ⟨p,⟨rfl,frame.identity⟩,frame.tokens,Top.quotient_lt l,Top.quotient_lt r⟩,pads⟩
 
 def BootPaths (sk : SecretKey) (m : Message) : Prop :=
   ∀ (h : Hash) (p : Node × Node), evalWithAnswerFn h (root scanFull sk) = some p →
