@@ -5156,6 +5156,7 @@ globs = [
   "SiblingWide",
   "SiblingWrap",
   "SignAdaptiveMoment",
+  "SignAdaptiveMoment2752",
   "SignAddressStages2752",
   "SignAttachedLink",
   "SignAttachedResult",
