@@ -52,21 +52,21 @@ variable {V Ω : Type} {N : ℕ} {D : Finset Query} {B : Draw Ω Empty V N D}
     {r : Signing} {d : Menu V} {h : Hash}
 
 /-- Mask-plan exclusion along a reached signing execution: any paid visit failing at stage `f`
-excludes all addresses sharing `(f, p)` from `held w.kept`. -/
-def MaskExcludes (w : Trial Empty) (pair : Node × Node) (m : Message) : Prop :=
+excludes all addresses sharing `(f, p)` from `held accepted`. -/
+def MaskExcludes (w : Trial Empty) (accepted : P → Prop) (pair : Node × Node) (m : Message) : Prop :=
   ∀ (u : ℕ) (p : Place) (f : Stage),
     pick (mark pair) (answer (tailEntry w.sk m) w.h u) = some p →
     evalWithAnswerFn w.h
       (visit w.sk m (saltAt (tailEntry w.sk m) w.h u)
         (answer (tailEntry w.sk m) w.h u) p) = Sum.inl f →
-    ∀ v, addrEq f v p → decide (held w.kept v) = false
+    ∀ v, addrEq f v p → decide (held accepted v) = false
 
-/-- Build the `Reader.Plan` for `(w, pair, m)` from `MaskExcludes`. -/
-def reachedPlan (w : Trial Empty) (pair : Node × Node) (m : Message)
-    (excl : MaskExcludes w pair m) : Plan where
+/-- Build the `Reader.Plan` for `(w, accepted, pair, m)` from `MaskExcludes`. -/
+def reachedPlan (w : Trial Empty) (accepted : P → Prop) (pair : Node × Node) (m : Message)
+    (excl : MaskExcludes w accepted pair m) : Plan where
   mark := mark pair
   word u := answer (tailEntry w.sk m) w.h u
-  retained p := decide (held w.kept p)
+  retained p := decide (held accepted p)
   failed u f :=
     ∃ p, pick (mark pair) (answer (tailEntry w.sk m) w.h u) = some p ∧
       evalWithAnswerFn w.h
@@ -80,8 +80,8 @@ def reachedPlan (w : Trial Empty) (pair : Node × Node) (m : Message)
 
 /-- Walk `ScanB` along the reached prefix to the winning `ReturnedOffer`, carrying
 `Plan.Past` across every skipped index (`Past.skip`) and failed paid visit (`Past.retry`). -/
-theorem scanWinner (w : Trial Empty) (pair : Node × Node) (m : Message)
-    (excl : MaskExcludes w pair m)
+theorem scanWinner (w : Trial Empty) (accepted : P → Prop) (pair : Node × Node) (m : Message)
+    (excl : MaskExcludes w accepted pair m)
     {tree T : MachineState} {z : Signature size}
     (top : evalWithAnswerFn w.h (root scanFull w.sk) = some pair)
     (boot : LogCap.BootProof.Returned w.sk m w.h pair tree)
@@ -90,7 +90,7 @@ theorem scanWinner (w : Trial Empty) (pair : Node × Node) (m : Message)
     (fuel : ℕ) {idx cnt : ℕ} {fs : History P} {s : MachineState}
     (bound : idx + fuel = 2 ^ 25) (arr : Arrived (tailEntry w.sk m) w.h s)
     (scan : ScanB (tailEntry w.sk m) tree w.h (mark pair) fs idx cnt s)
-    (past : (reachedPlan w pair m excl).Past idx cnt fs) :
+    (past : (reachedPlan w accepted pair m excl).Past idx cnt fs) :
     ∃ (u : ℕ) (x : Paid) (v t : MachineState),
       u < 2 ^ 25 ∧
       x.sk = w.sk ∧ x.h = w.h ∧ x.m = m ∧ x.roots = pair ∧ x.i = u ∧
@@ -98,7 +98,7 @@ theorem scanWinner (w : Trial Empty) (pair : Node × Node) (m : Message)
       ReturnedOffer x v t ∧
       Signer.IssueWire.wire.salt z = saltAt (tailEntry w.sk m) w.h u ∧
       selectPhys (mark pair) x.fs (answer (tailEntry w.sk m) w.h u) = some x.p ∧
-      (reachedPlan w pair m excl).Past u x.j x.fs := by
+      (reachedPlan w accepted pair m excl).Past u x.j x.fs := by
   induction fuel generalizing idx cnt fs s with
   | zero =>
     have live := scan.1.live.2
@@ -118,7 +118,7 @@ theorem scanWinner (w : Trial Empty) (pair : Node × Node) (m : Message)
       obtain ⟨e, again, cut⟩ := back.zero_banked LogCap.installed bank zero
       have atE := (here.trans path).trans again
       have next := live_cut atE run halt cut
-      have hfail : (reachedPlan w pair m excl).failed idx (SignerLog.Scan.failedStage row) :=
+      have hfail : (reachedPlan w accepted pair m excl).failed idx (SignerLog.Scan.failedStage row) :=
         ⟨p, (selectPhys_some sel).1, bad⟩
       exact ih (idx := idx + 1) (by omega) atE next (past.retry sel hfail)
     · have atI := here.trans out.arrived
@@ -128,27 +128,28 @@ theorem scanWinner (w : Trial Empty) (pair : Node × Node) (m : Message)
 
 /-- Premise 1 of `Signing.IssuedAt`: `opening = some (issuedKey w m z)` on `selector = none`. -/
 theorem opening_eq_issuedKey (x : r.Match d h w B ω i j S) (off : r.selector = none)
+    (hsub : ∀ q, w.kept q → r.accepted q)
     {m : Message} {z : Signature size}
     (top : evalWithAnswerFn w.h (root scanFull w.sk) = some r.pair)
     (out : evalWithAnswerFn w.h (programs .sign (w.sk, m)) = some z)
-    (excl : MaskExcludes w r.pair m)
+    (excl : MaskExcludes w r.accepted r.pair m)
     (live : ∀ (p : Place), pick (mark r.pair) (answer (tailEntry w.sk m) w.h
       (Classical.choose (show ∃ u : ℕ, u < 2 ^ 25 ∧
         Signer.IssueWire.wire.salt z = saltAt (tailEntry w.sk m) w.h u by
         obtain ⟨T, tree, _, s, run, halt, buf, arr, ready⟩ := from_result physicalBootGoal out
         obtain ⟨_, boot⟩ := (topAgreement w.sk m w.h r.pair top).returned
         obtain ⟨u, _, _, _, hu, _, _, _, _, _, _, _, hs, _, _⟩ :=
-          scanWinner w r.pair m excl top boot run halt buf (2 ^ 25) rfl arr
+          scanWinner w r.accepted r.pair m excl top boot run halt buf (2 ^ 25) rfl arr
             (LogCap.BootProof.scanOfReady ready) Plan.start
         exact ⟨u, hu, hs⟩))) = some p → held w.kept p) :
     opening (config r.game) (starts r.salt) (r.digest d h) m = some (issuedKey w m z) := by
   obtain ⟨T, tree, _, s, run, halt, buf, arr, ready⟩ := from_result physicalBootGoal out
   obtain ⟨_, boot⟩ := (topAgreement w.sk m w.h r.pair top).returned
   obtain ⟨u, xp, v, t, hu, hsk, hh, hm, hroots, hidx, _, _, hs, sel, past⟩ :=
-    scanWinner w r.pair m excl top boot run halt buf (2 ^ 25) rfl arr
+    scanWinner w r.accepted r.pair m excl top boot run halt buf (2 ^ 25) rfl arr
       (LogCap.BootProof.scanOfReady ready) Plan.start
   have hcells : ∀ k ≤ u, (r.digest d h) ((config r.game).line (starts r.salt m) k, m) =
-      (reachedPlan w r.pair m excl).scan.cell k := by
+      (reachedPlan w r.accepted r.pair m excl).scan.cell k := by
     intro k hk
     have hk25 : k < 2 ^ 25 := lt_of_le_of_lt hk hu
     have hc := x.cells off m k hk25
@@ -157,7 +158,7 @@ theorem opening_eq_issuedKey (x : r.Match d h w B ω i j S) (off : r.selector = 
     have hl := (x.panel off).line m u
     change (config r.game).line (starts r.salt m) u = saltAt (tailEntry w.sk m) w.h u at hl
     exact hl.trans hs.symm
-  have hlive : (reachedPlan w r.pair m excl).retained xp.p = true := by
+  have hlive : (reachedPlan w r.accepted r.pair m excl).retained xp.p = true := by
     have hp := (selectPhys_some sel).1
     have hkept : held w.kept xp.p := by
       -- `xp.p` is the picked place at `u`, where `saltAt u = salt z`; uniqueness of `u < 2^25`
@@ -176,14 +177,14 @@ theorem opening_eq_issuedKey (x : r.Match d h w B ω i j S) (off : r.selector = 
         exact hval
       rw [hueq] at hp
       exact live xp.p hp
-    exact decide_eq_true hkept
+    exact decide_eq_true (hsub _ hkept)
   have hbound : u < (config r.game).T := lt_of_lt_of_le hu (x.panel off).room
-  have hwin : Winner (reachedPlan w r.pair m excl).scan (config r.game) (starts r.salt)
+  have hwin : Winner (reachedPlan w r.accepted r.pair m excl).scan (config r.game) (starts r.salt)
       (r.digest d h) m u :=
     past.winner sel hlive (config r.game) (starts r.salt) (r.digest d h) m hbound hcells
   have hlook := hwin.lookup
   rw [hline] at hlook
-  have hans : (reachedPlan w r.pair m excl).scan.answer u =
+  have hans : (reachedPlan w r.accepted r.pair m excl).scan.answer u =
       (w.h (_root_.Alias29.U2752.Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt z))).toFin := by
     change (answer (tailEntry w.sk m) w.h u).toFin = _
     have hfr := (x.panel off).frame m u hu

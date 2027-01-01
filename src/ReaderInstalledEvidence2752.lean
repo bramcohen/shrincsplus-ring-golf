@@ -98,35 +98,37 @@ theorem Match.selected {u : ℕ} {f : Message → SaltWire.Salt} (on : r.selecto
 
 include x point top
 
-theorem Match.activeRows (off : r.selector = none) {u : ℕ} (data : r.AtNode w u) :
+theorem Match.activeRows (off : r.selector = none) (hacc : r.accepted = d.active)
+    {u : ℕ} (data : r.AtNode w u) :
     ActiveRows w (x.panel off) r.rows u := by
   intro m k es rel node
   obtain ⟨live,visits⟩ := data m k es rel node
   obtain ⟨tree,boot⟩ := (topAgreement w.sk m w.h r.pair top).returned
   have ht : w.P.h = 197 := by rw [point] <;> rfl
   have tok : w.P.T = 75723 := by rw [point] <;> rfl
-  exact ⟨⟨r.pair,tree,x.install off m ht tok top boot live⟩,visits⟩
+  exact ⟨⟨r.pair,tree,x.install off hacc m ht tok top boot live⟩,visits⟩
 
-theorem Match.prior {u : ℕ} (data : r.PriorNode w u)
+theorem Match.prior (hacc : r.accepted = d.active) {u : ℕ} (data : r.PriorNode w u)
     (ag : w.Agree u) (active : w.Active u) (sign : IsSign w.p w.tree w.x u) :
     w.Agree (u+1) := by
   unfold PriorNode at data
   cases off : r.selector with
   | none =>
     rw [off] at data
-    exact priorOfRows w (x.panel off) r.rows r.shell rfl ag active (x.activeRows point top off data) sign
+    exact priorOfRows w (x.panel off) r.rows r.shell rfl ag active
+      (x.activeRows point top off hacc data) sign
 
   | some f =>
     rw [off] at data
     exact x.selected off data ag active sign
 
-theorem Match.split (off : r.selector = none)
+theorem Match.split (off : r.selector = none) (hacc : r.accepted = d.active)
     (data : ∀ u < w.N, w.Clear → w.Agree u → w.Active u →
       IsSign w.p w.tree w.x u → r.AtNode w u) :
     SignSplitKG programs w.sk w.h w.p w.tree w.x (fun _ => 1) w.Keep w.E
       (ILaunch programs w.sk w.h w.p w.tree w.x w.N w.E w.Active w.Fits) False w.N :=
   splitOfRows w (x.panel off) r.rows r.shell rfl fun u hu clear ag active sign =>
-    x.activeRows point top off (data u hu clear ag active sign)
+    x.activeRows point top off hacc (data u hu clear ag active sign)
 
 #print axioms Match.selected
 #print axioms Match.activeRows

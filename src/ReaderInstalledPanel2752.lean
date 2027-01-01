@@ -61,20 +61,13 @@ variable (r : Signing) {V : Type} (d : Menu V) (h : Hash)
 
 def digest : DigTab := fun key =>
   let y := h (msg key.1 key.2)
-  (pick (mark r.pair) y).bind fun p => if held d.active p then some y.toFin else none
+  (pick (mark r.pair) y).bind fun p => if held r.accepted p then some y.toFin else none
 
-def digestAccepted : DigTab := fun key =>
-  let y := h (msg key.1 key.2)
-  (pick (mark r.pair) y).bind fun p =>
-    if held d.active p ∧ r.accepted p then some y.toFin else none
-
-theorem digestAccepted_eq_digest (all : ∀ p, r.accepted p) :
-    r.digestAccepted d h = r.digest d h := by
-  funext key
-  unfold digestAccepted digest
-  congr 1
-  funext p
-  simp [all p]
+theorem digest_eq_of_accepted_eq_active (same : r.accepted = d.active) :
+    r.digest d h = fun key =>
+      let y := h (msg key.1 key.2)
+      (pick (mark r.pair) y).bind fun p => if held d.active p then some y.toFin else none := by
+  rw [same]; rfl
 
 def issue (m : Message) : Option (Signature size) :=
   (opening (config r.game) (starts r.salt) (r.digest d h) m).bind
@@ -126,22 +119,24 @@ def Match.panel (off : r.selector = none) : PanelData w where
 theorem Match.cells (off : r.selector = none) (m : Message) (u : ℕ) (bound : u < 2^25) :
     (x.panel off).H ((x.panel off).d.line ((x.panel off).r m) u,m) =
       (pick (mark r.pair) (answer (tailEntry w.sk m) w.h u)).bind fun p =>
-        if held w.kept p then some (answer (tailEntry w.sk m) w.h u).toFin else none := by
+        if held r.accepted p then some (answer (tailEntry w.sk m) w.h u).toFin else none := by
   let v := (x.panel off).d.line ((x.panel off).r m) u
   have eq : h (msg v m) = answer (tailEntry w.sk m) w.h u := by
     have same := message_eq x.row (drawKeeps x.grid) _ (x.msgMem v m) (msg_low m v)
     exact same.symm.trans (congrArg (fun q : Query => w.h q) ((x.panel off).frame m u bound))
   change (pick (mark r.pair) (h (msg v m))).bind (fun p =>
-    if held d.active p then some (h (msg v m)).toFin else none) = _
-  rw [eq,x.active]
+    if held r.accepted p then some (h (msg v m)).toFin else none) = _
+  rw [eq]
 
-theorem Match.install (off : r.selector = none) (m : Message) {tree}
+theorem Match.install (off : r.selector = none) (hacc : r.accepted = d.active)
+    (m : Message) {tree}
     (height : w.P.h = 197) (token : w.P.T = 75723)
     (top : evalWithAnswerFn w.h (root scanFull w.sk) = some r.pair)
     (boot : Returned w.sk m w.h r.pair tree)
     (live : ∀ p, w.kept p → ∃ t, Witness w.sk m (mark r.pair) w.h p t) :
-    w.InstalledAt (x.panel off) m r.pair tree :=
-  ⟨height,token,top,boot,live,x.cells off m⟩
+    w.InstalledAt (x.panel off) m r.pair tree := by
+  refine ⟨height,token,top,boot,live,fun u hu => ?_⟩
+  simpa only [hacc, ← x.active] using x.cells off m u hu
 
 #print axioms Match.start
 #print axioms Match.panel

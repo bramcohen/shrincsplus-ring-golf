@@ -54,9 +54,9 @@ def Receipt.Traced (l : Receipt) : Prop :=
 
 /-- Construct a `Traced` receipt directly from a reached signing output using
 `OpeningWinner.scanWinner` (no retired `ReturnSalts`). -/
-theorem tracedOf (fit : s.Fits D w)
+theorem tracedOf {accepted : P → Prop} (fit : s.Fits D w)
     (out : evalWithAnswerFn w.h (programs .sign (w.sk, m)) = some z)
-    (excl : OpeningWinner.MaskExcludes w s.pair m)
+    (excl : OpeningWinner.MaskExcludes w accepted s.pair m)
     (hplace : ∀ x : Paid, x.sk = w.sk → x.h = w.h → x.m = m → x.roots = s.pair →
       x.r = Signer.IssueWire.wire.salt z → x.p = w.place m z) :
     ∃ l : Receipt, l.At s w m (issuedKey w m z) z ∧ l.Traced := by
@@ -64,7 +64,7 @@ theorem tracedOf (fit : s.Fits D w)
   obtain ⟨T, tree, _, s0, run, halt, buf, arr, ready⟩ := from_result physicalBootGoal out
   obtain ⟨_, boot⟩ := (topAgreement w.sk m w.h s.pair top).returned
   obtain ⟨u, xp, pv, pi, hu, hsk, hh, hm, hroots, hidx, here, offer, hs, _, _⟩ :=
-    OpeningWinner.scanWinner w s.pair m excl top boot run halt buf (2 ^ 25) rfl arr
+    OpeningWinner.scanWinner w accepted s.pair m excl top boot run halt buf (2 ^ 25) rfl arr
       (LogCap.BootProof.scanOfReady ready) Plan.start
   obtain ⟨d, mid, u0, z0, a, b, launch, cut, front, n1, n2, pre1, pre2, sel⟩ := offer
   obtain ⟨d', mid', y', u', z0', a', b', launch', front', ready', right', _, _, held',

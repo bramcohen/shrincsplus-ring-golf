@@ -57,6 +57,7 @@ structure DirectData (M : Type) where
   cap : ℕ → ℕ
   release : M → History size → Query → Bool
   catalog : M → TicketRow.Table
+  accepted : M → P → Prop
 
 section
 variable (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆ D)
@@ -76,7 +77,8 @@ def directSource (t : Member F T a D R) : MenuSource :=
     profile := d.profile
     cap := d.cap
     hide := grantHide d.profile d.cap (ordinaryHash t)
-    row := {r with signing := {r.signing with selector := none, rows := d.catalog t}}
+    row := {r with signing :=
+      {r.signing with selector := none, rows := d.catalog t, accepted := d.accepted t}}
     raw := t.val.2.1.1
     release := d.release t }
 

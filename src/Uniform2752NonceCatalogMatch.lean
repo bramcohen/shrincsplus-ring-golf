@@ -100,10 +100,11 @@ theorem routedRows_pack (hrows : r.rows = routedRows s D)
 /-- Assemble Premise 1 (`OpeningWinner.opening_eq_issuedKey`) and Premise 2 (`routedRows_pack`)
 into `Signing.IssuedAt r s.menu s.hash w u` on `selector = none`. -/
 theorem issuedAt_of_routed (x : r.Match s.menu s.hash w B ω i j s.seed)
-    (off : r.selector = none) (hrows : r.rows = routedRows s D)
+    (off : r.selector = none) (hsub : ∀ q, w.kept q → r.accepted q)
+    (hrows : r.rows = routedRows s D)
     (hdirect : DirectGate.Fixed s.menu) (hprod : ProducedAgreement s D)
     (fit : s.Fits D w) (hpair : r.pair = s.pair)
-    (hexcl : ∀ m, OpeningWinner.MaskExcludes w r.pair m)
+    (hexcl : ∀ m, OpeningWinner.MaskExcludes w r.accepted r.pair m)
     (htraced : ∀ m z, evalWithAnswerFn w.h (programs .sign (w.sk, m)) = some z →
       w.kept (w.place m z) →
       ∃ l : Receipt, l.At s w m (issuedKey w m z) z ∧ l.Traced)
@@ -121,15 +122,15 @@ theorem issuedAt_of_routed (x : r.Match s.menu s.hash w B ω i j s.seed)
           obtain ⟨_, boot⟩ :=
             (_root_.Alias29.U2752.LogCap.BootProof.topAgreement w.sk m w.h r.pair top).returned
           obtain ⟨u, _, _, _, hu, _, _, _, _, _, _, _, hs, _, _⟩ :=
-            OpeningWinner.scanWinner w r.pair m (hexcl m) top boot run halt buf (2 ^ 25) rfl arr
-              (_root_.Alias29.U2752.LogCap.BootProof.scanOfReady ready)
+            OpeningWinner.scanWinner w r.accepted r.pair m (hexcl m) top boot run halt buf
+              (2 ^ 25) rfl arr (_root_.Alias29.U2752.LogCap.BootProof.scanOfReady ready)
               _root_.Alias29.U2752.SignerLog.Reader.Plan.start
           exact ⟨u, hu, hs⟩))) = some p → held w.kept p)
     (u : ℕ) : r.IssuedAt s.menu s.hash w u := by
   intro m k es rel _ z out kept
   have top : evalWithAnswerFn w.h (root scanFull w.sk) = some r.pair := hpair ▸ fit.2.2.2.1
   obtain ⟨l, al, tl⟩ := htraced m z out kept
-  exact ⟨OpeningWinner.opening_eq_issuedKey x off top out (hexcl m) (hlive m z out kept),
+  exact ⟨OpeningWinner.opening_eq_issuedKey x off hsub top out (hexcl m) (hlive m z out kept),
     routedRows_pack hrows hdirect hprod fit out kept al tl⟩
 
 #print axioms routedRows
