@@ -28,5 +28,43 @@ theorem certificate_price (D : SecretKey → Finset Query) (p : SecretKey → Sh
     (setup sk) (laws sk) (replay sk) (owner sk)
 
 #print axioms certificate_price
+/-- Cover the installed key and every message with one finite table per key. -/
+def certificate_domain (sk : SecretKey) : Finset Query :=
+  footprint (liftM (KeygenTie.plan.tree sk) : OracleComp World _) ∪
+    Finset.univ.biUnion (fun m : Message =>
+      footprint (liftM (images2752.run .sign (sk,m)) : OracleComp World _))
+
+def sheet_trace {X : Type} [Fintype X] (p : Sheet) (t : Trace X) : Trace X :=
+  ⟨t.fee, t.live, t.kind, sheetInner p t.fee t.live⟩
+
+/-- The canonical inner values discharge both intermediate stages and owner cost. -/
+theorem price_of_sheet (p : Sheet)
+    (raw : ∀ sk, Message → Trace (certificate_domain sk → BitVec 256))
+    (setup : ∀ sk, SetupTrace images2752 sk KeygenTie.plan
+      (traceOfMsg (fun m => sheet_trace p (raw sk m))))
+    (frozen : ∀ sk m i, i < 2^25 → ∀ x, (raw sk m).live i x = none →
+      quote p (sheet_trace p (raw sk m)) (i+1) x ≤ quote p (sheet_trace p (raw sk m)) i x)
+    (skip : ∀ sk m i, i < 2^25 → ∀ j,
+      part p (sheet_trace p (raw sk m)) i j .skip ≤ weight (sheet_trace p (raw sk m)) i j * p.skip j)
+    (fresh : ∀ sk m i, i < 2^25 → ∀ j,
+      let t := sheet_trace p (raw sk m)
+      part p t i j .fresh ≤ p.gain 2 * t.inner i j 2 + weight t i j * p.loss 2 j)
+    (replay : ∀ sk m, Replay p (sheet_trace p (raw sk m))) :
+    ∀ sk : SecretKey, (𝔼 m, images2752.signPrice sk m) ≤ (2 : ℝ) ^ 16 := by
+  refine certificate_price certificate_domain (fun _ => p)
+    (fun sk m => sheet_trace p (raw sk m)) ?_ ?_ setup ?_ ?_ ?_
+  · exact fun _ _ h => Finset.mem_union.mpr (.inl h)
+  · exact fun _ m _ h => Finset.mem_union.mpr (.inr (Finset.mem_biUnion.mpr ⟨m, Finset.mem_univ m, h⟩))
+  · intro sk m
+    let t := raw sk m
+    exact ⟨frozen sk m, skip sk m, ht0_sheetInner p t.fee t.live t.kind,
+      ht1_sheetInner p t.fee t.live t.kind, fresh sk m⟩
+  · exact replay
+  · intro sk m
+    let t := raw sk m
+    exact ownerCost_sheetInner p t.fee t.live t.kind
+
+#print axioms price_of_sheet
+
 end
 end Alias29.U2752.LogCap.Price

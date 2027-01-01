@@ -64,3 +64,5 @@ supplies the quantified price via `certificate_price`. The keygen path,
 fit and key moment use `KeygenTie`. The remaining inputs are the key and
 signing footprint covers, setup, stage laws, replay and owner cost for
 the same per-key trace family.
+
+`price_of_sheet` fixes the domain to the union of the key tree footprint and all message footprints. Canonical inner values discharge owner cost and the first two intermediate stage bounds. Setup, frozen, skip, fresh and replay remain gaps. The fresh width result of `hfresh_w_concrete` still requires aggregation over fibers and widths.
