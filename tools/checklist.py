@@ -32,12 +32,12 @@ MD_PATH = ROOT / "docs" / "lean" / "CHECKLIST.md"
 
 REQUIRED_LEAF_FIELDS = (
     "id", "module", "theorem", "statement", "premises",
-    "owner", "sha", "job", "auditor", "verdict",
+    "owner", "est_days", "sha", "job", "auditor", "verdict",
 )
 REQUIRED_GROUP_FIELDS = ("id", "title", "children")
 FORBIDDEN_GROUP_FIELDS = (
     "sha", "job", "owner", "auditor", "verdict",
-    "module", "theorem", "statement", "premises", "days_reported",
+    "module", "theorem", "statement", "premises", "est_days", "days_reported",
 )
 MAX_LEAF_DAYS = 1.0
 
@@ -125,6 +125,13 @@ def check_checklist(data: dict) -> tuple[list[str], dict]:
             errors.append(f"leaf {lid}: empty statement")
         if not isinstance(lf.get("premises"), list):
             errors.append(f"leaf {lid}: premises must be a list")
+        est = lf.get("est_days")
+        if not isinstance(est, (int, float)) or isinstance(est, bool):
+            errors.append(f"leaf {lid}: est_days must be a number in (0, {MAX_LEAF_DAYS}]")
+        elif est <= 0 or est > MAX_LEAF_DAYS:
+            errors.append(
+                f"leaf {lid}: est_days={est} out of range (0, {MAX_LEAF_DAYS}] (split via primary)"
+            )
         days = float(lf.get("days_reported", 0.0))
         if days > MAX_LEAF_DAYS:
             errors.append(
@@ -288,12 +295,12 @@ def render_markdown(data: dict, stats: dict) -> str:
         "",
         f"## Unowned Leaves ({len(unowned_leaves)})",
         "",
-        "| Leaf ID | Module.Theorem | Statement |",
-        "| :--- | :--- | :--- |",
+        "| Leaf ID | Est (d) | Module.Theorem | Statement |",
+        "| :--- | ---: | :--- | :--- |",
     ]
     for lf in unowned_leaves:
         stmt = lf["statement"].replace("|", "\\|")
-        lines.append(f"| `{lf['id']}` | `{lf['module']}.{lf['theorem']}` | `{stmt}` |")
+        lines.append(f"| `{lf['id']}` | {lf['est_days']:.2f} | `{lf['module']}.{lf['theorem']}` | `{stmt}` |")
 
     lines += [
         "",
@@ -333,8 +340,8 @@ def render_markdown(data: dict, stats: dict) -> str:
         "",
         "## Full Leaf Table",
         "",
-        "| Leaf ID | Boxes | Module.Theorem | Premise Leaves | Owner | SHA | Job | Auditor / Verdict | Statement |",
-        "| :--- | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+        "| Leaf ID | Boxes | Est (d) | Module.Theorem | Premise Leaves | Owner | SHA | Job | Auditor / Verdict | Statement |",
+        "| :--- | :---: | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
     for lf in leaves:
         prems = ", ".join(f"`{p}`" for p in lf["premises"]) if lf["premises"] else "—"
@@ -344,7 +351,7 @@ def render_markdown(data: dict, stats: dict) -> str:
         owner_cell = f"`{lf['owner']}`" if lf["owner"].strip() else "—"
         stmt = lf["statement"].replace("|", "\\|")
         lines.append(
-            f"| `{lf['id']}` | `{fmt_boxes(lf)}` | `{lf['module']}.{lf['theorem']}` | {prems} | "
+            f"| `{lf['id']}` | `{fmt_boxes(lf)}` | {lf['est_days']:.2f} | `{lf['module']}.{lf['theorem']}` | {prems} | "
             f"{owner_cell} | {sha} | {job} | {aud} | `{stmt}` |"
         )
     lines.append("")
