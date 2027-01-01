@@ -258,6 +258,6 @@ sync with the code. Edit current facts in place and cite evidence for each
 checked item. Git retains the history.
 
 For build and contribution instructions see the [repository guide](../README.md)
-and [contribution rules](../CONTRIBUTING.md). The [reduction index](reduction/README.md),
+and [contribution rules](../CONTRIBUTING.md), with [a starting prompt for AI agents](CONTRIBUTING_AGENTS.md). The [reduction index](reduction/README.md),
 [glossary](GLOSSARY.md), [carried arguments](CARRIED_ARGUMENTS.md) and
 [generated table inventory](../tables/README.md) give the supporting detail.
