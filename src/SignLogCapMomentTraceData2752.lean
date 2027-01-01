@@ -25,7 +25,7 @@ at the hash `extend D ∅ x.2`.
 -/
 
 namespace Alias29.U2752.LogCap.Price
-open ShrincsGolf OracleComp Alias29.Contest
+open ShrincsGolf OracleComp Alias29.Contest RiscvZkvm.Rv64
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.Loop (History)
 noncomputable section
@@ -111,8 +111,16 @@ def msgTrace (m : Message) (inner : ℕ → Level → Fin 3 → ℝ) : Trace (D 
   ⟨fun i g => feeAt s sk tree mark i (m, g), fun i g => liveAt s sk tree mark i (m, g),
     fun i g => kindAt s sk tree mark i (m, g), inner⟩
 
+/-- A sample function fixed by the message alone (CERT.3.2.K): the keyed instantiation of the
+witness data `tree` and `mark`, so that both are constant in the table `g`. -/
+def keyed {α : Type} (f : Message → α) : Sample D → α := fun x => f x.1
+
+@[simp] theorem keyed_apply {α : Type} (f : Message → α) (m : Message) (g : D → BitVec 256) :
+    keyed f ((m, g) : Sample D) = f m := rfl
+
 /-- A function of the sample read on a transcript class `c` (`dflt` on an empty class). -/
 def onClass {H T α : Type} (τ : H → T) (f : H → α) (dflt : α) (c : T) : α :=
+  haveI := Classical.propDecidable (∃ y, τ y = c)
   if h : ∃ y, τ y = c then f (Classical.choose h) else dflt
 
 theorem onClass_eq {H T α : Type} (τ : H → T) (f : H → α) (dflt : α) {y : H}
@@ -143,6 +151,7 @@ theorem fsAt_scanAt {i : ℕ} {x : Sample D} {j : Level}
   exact Classical.choose_spec e
 
 #print axioms onClass_eq
+#print axioms keyed_apply
 #print axioms sampleTrace_setup
 #print axioms fsAt_scanAt
 
