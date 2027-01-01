@@ -240,7 +240,7 @@ structure ConcreteDirectSpec
       (∀ i ≤ Q - 6, real pg (key a' s') h p t i = Run p t x i) →
       ¬ (w.I ∨ L_ev ω.1 a' s') → ¬ η_ev ω.1 a' s' →
       let es := (Run p t x (Q - 6)).1.2
-      ∃ (xs : List Answer) (y : Answer) m pk (d : Decoded h m) need log g r T,
+      ∃ (xs : List Answer) (y : Answer), ∃ m pk, ∃ (d : Decoded h m), ∃ need log g r T,
         Machine pg (key a' s') h m pk d es need log ∧
         Nonempty (Installed pg (key a' s') h m d es need point2752 xs y (η_ev ω.1 a' s') g r T)
   /-- `R.13.7` (`5.1`, audit D7): pre-exchange `Nonterm`/`PairEv` 256-bit target-count data fed
@@ -565,7 +565,7 @@ variable
         (∀ i ≤ Q - 6, real pg (key a' s') h p t i = Run p t x i) →
         ¬ (w.I ∨ L_ev ω.1 a' s') → ¬ η_ev ω.1 a' s' →
         let es := (Run p t x (Q - 6)).1.2
-        ∃ (xs : List Answer) (y : Answer) m pk (d : Decoded h m) need log g r T,
+        ∃ (xs : List Answer) (y : Answer), ∃ m pk, ∃ (d : Decoded h m), ∃ need log g r T,
           Machine pg (key a' s') h m pk d es need log ∧
           Nonempty (Installed pg (key a' s') h m d es need point2752 xs y (η_ev ω.1 a' s') g r T))
     (UsE : Rows (tagInputs2752 (domain a Q)
