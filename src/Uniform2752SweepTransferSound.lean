@@ -284,6 +284,248 @@ theorem suffixTable_eq_nat (choices : Array (Array ℕ)) (s : ℕ) (guard : Bool
     push_cast
     rw [add_div]
 
+private theorem findIdx?_some_spec {α : Type} (arr : Array α) (p : α → Bool) (i : ℕ)
+    (h : arr.findIdx? p = some i) :
+    i < arr.size ∧ p (arr[i]!) = true := by
+  have h1 := Array.findIdx?_eq_some_iff_findIdx_eq.mp h
+  have hlt : i < arr.size := by
+    rw [← h1.2]
+    exact Array.findIdx_lt_size_of_exists h1.1
+  refine ⟨hlt, ?_⟩
+  rw [getElem!_pos arr i hlt, ← h1.2]
+  exact Array.getElem_findIdx h1.1
+
+private theorem adj_mem_edges (edges : Array (ℕ × ℕ)) (maxPrev : ℕ)
+    (hmax : ∀ idx < edges.size, (edges.getD idx (0, 0)).1 ≤ maxPrev) :
+    let adj : Array (List (ℕ × ℕ)) :=
+      (List.range edges.size).foldl (fun a idx =>
+        let (pi, fj) := edges.getD idx (0, 0)
+        a.set! pi ((fj, idx) :: a.getD pi []))
+        (Array.replicate (maxPrev + 1) [])
+    ∀ pi fj eIdx, (fj, eIdx) ∈ adj.getD pi [] →
+      eIdx < edges.size ∧ edges.getD eIdx (0, 0) = (pi, fj) := by
+  intro adj
+  have hinv : ∀ m ≤ edges.size,
+      let a := (List.range m).foldl (fun a idx =>
+        let (pi, fj) := edges.getD idx (0, 0)
+        a.set! pi ((fj, idx) :: a.getD pi []))
+        (Array.replicate (maxPrev + 1) [])
+      a.size = maxPrev + 1 ∧
+      ∀ pi fj eIdx, (fj, eIdx) ∈ a.getD pi [] →
+        eIdx < m ∧ edges.getD eIdx (0, 0) = (pi, fj) := by
+    intro m hm
+    induction m with
+    | zero =>
+      refine ⟨by simp, fun pi fj eIdx hmem => ?_⟩
+      simp [Array.getD] at hmem
+      split_ifs at hmem <;> simp at hmem
+    | succ m ih =>
+      obtain ⟨hsz, hprev⟩ := ih (by omega)
+      rw [List.range_succ, List.foldl_append, List.foldl_cons, List.foldl_nil]
+      set a := (List.range m).foldl _ (Array.replicate (maxPrev + 1) [])
+      set e := edges.getD m (0, 0)
+      have hlt : e.1 < a.size := by rw [hsz]; have := hmax m (by omega); omega
+      refine ⟨by simp [Array.set!, hlt, hsz], fun pi fj eIdx hmem => ?_⟩
+      by_cases hpi : pi = e.1
+      · subst hpi
+        have hget : (a.set! e.1 ((e.2, m) :: a.getD e.1 [])).getD e.1 [] =
+            (e.2, m) :: a.getD e.1 [] := by
+          simp [Array.set!, Array.getD, hlt]
+        rw [hget, List.mem_cons] at hmem
+        rcases hmem with heq | hold
+        · obtain ⟨rfl, rfl⟩ := Prod.mk.inj heq
+          exact ⟨Nat.lt_succ_self m, rfl⟩
+        · obtain ⟨h1, h2⟩ := hprev e.1 fj eIdx hold
+          exact ⟨Nat.lt_succ_of_lt h1, h2⟩
+      · have hget : (a.set! e.1 ((e.2, m) :: a.getD e.1 [])).getD pi [] = a.getD pi [] := by
+          simp only [Array.set!, hlt, ↓reduceDIte, Array.getD, Array.size_set]
+          split_ifs with hlt2
+          · exact Array.getElem_set_ne (Ne.symm hpi)
+          · rfl
+        rw [hget] at hmem
+        obtain ⟨h1, h2⟩ := hprev pi fj eIdx hmem
+        exact ⟨Nat.lt_succ_of_lt h1, h2⟩
+  exact (hinv edges.size le_rfl).2
+
+/-- Induction soundness of `buildLayerRows`: every `(b, off)` entry maps to a valid DAG node
+whose value in `dagValsAt` equals `suffixTableNat`. -/
+theorem buildLayerRows_sound (choices : Array (Array ℕ)) (s : ℕ) (guard : Bool)
+    (k : ℕ) (rows : Array (Array ℕ)) (hrows : buildLayerRows guard k = some rows) :
+    ∀ b < 2 ^ k, ∀ off < (if guard then 1537 else 513),
+      let idx := (rows.getD b #[]).getD off 0
+      idx < (dagValsAt choices s guard k).size ∧
+      (dagValsAt choices s guard k).getD idx 0 =
+        suffixTableNat choices s guard ((if guard then 512 else 1024) + off) k b := by
+  induction k generalizing rows with
+  | zero =>
+    intro b hb off hoff
+    have hb0 : b = 0 := by simp at hb; omega
+    subst hb0
+    cases guard
+    · simp only [buildLayerRows, Bool.false_eq_true, ↓reduceIte, Option.some.injEq] at hrows
+      subst hrows
+      simp only [dagValsAt, suffixTableNat, Bool.false_eq_true, ↓reduceIte, Array.getD,
+        List.size_toArray, List.length_cons, List.length_nil, zero_add, Nat.zero_lt_one,
+        ↓reduceDIte, Array.size_replicate, hoff, Array.getElem_replicate]
+      exact ⟨Nat.zero_lt_one, rfl⟩
+    · simp only [buildLayerRows, ↓reduceIte] at hrows
+      split_ifs at hrows with hall
+      · cases hrows
+        have hmem_off : off < 1537 := by simpa using hoff
+        have hsome := List.all_eq_true.mp hall _ (List.mem_map.mpr ⟨off, List.mem_range.mpr hmem_off, rfl⟩)
+        rcases hfind : guardInit.findIdx? (fun p =>
+            p == ((columnsAt 9).getD (512 + off) #[], (columnsAt 9).getD (Donor.rewind (512 + off) 384) #[])) with _ | idx
+        · simp [hfind] at hsome
+        · obtain ⟨hidx_lt, hidx_eq⟩ := findIdx?_some_spec _ _ _ hfind
+          have hpair : guardInit[idx]! =
+              ((columnsAt 9).getD (512 + off) #[], (columnsAt 9).getD (Donor.rewind (512 + off) 384) #[]) := by
+            simpa [beq_iff_eq] using hidx_eq
+          have hidx_get : (#[((List.range 1537).map fun off =>
+              (guardInit.findIdx? fun p =>
+                p == ((columnsAt 9).getD (512 + off) #[], (columnsAt 9).getD (Donor.rewind (512 + off) 384) #[])).getD 0).toArray].getD 0 #[]).getD off 0 = idx := by
+            simp [Array.getD, hmem_off, hfind]
+          dsimp only
+          rw [hidx_get]
+          refine ⟨by simp [dagValsAt, hidx_lt], ?_⟩
+          simp only [dagValsAt, suffixTableNat, ↓reduceIte, Array.getD, Array.size_map, hidx_lt,
+            ↓reduceDIte, Array.getElem_map]
+          have hgi : guardInit[idx]'hidx_lt = guardInit[idx]! := (getElem!_pos guardInit idx hidx_lt).symm
+          rw [hgi, hpair]
+  | succ k ih =>
+    unfold buildLayerRows at hrows
+    rcases hprev : buildLayerRows guard k with _ | prevRows
+    · simp [hprev] at hrows
+    · simp only [hprev] at hrows
+      set layers := if guard then guardLayers else plainLayers
+      rcases hL : layers.getD k (10 + k, #[], #[]) with ⟨n, forms, edges⟩
+      simp only [layers, hL] at hrows
+      split_ifs at hrows with hne hcol_bad hall_rows
+      · simp at hrows
+      · simp at hrows
+      · cases hrows
+        have hn_eq : n = 10 + k := by simpa [bne_iff_ne] using hne
+        have hcol_all : ((List.range 2049).map fun z => forms.findIdx? (fun f => f == (columnsAt n).getD z #[])).all Option.isSome = true := by
+          simpa using hcol_bad
+        intro b hb off hoff
+        have hb_lt : b < 2 * 2^k := by simpa [pow_succ, mul_comm] using hb
+        have hw_lt : off < (if guard then 1537 else 513) := hoff
+        have hrow_some := List.all_eq_true.mp hall_rows _ (List.mem_map.mpr ⟨b, List.mem_range.mpr hb_lt, rfl⟩)
+        dsimp only at hrow_some
+        split_ifs at hrow_some with hrow_all
+        · have hcell_some := List.all_eq_true.mp hrow_all _ (List.mem_map.mpr ⟨off, List.mem_range.mpr hw_lt, rfl⟩)
+          dsimp only at hcell_some
+          set z := (if guard then 512 else 1024) + off
+          set z' := Donor.rewind (512 * b + z) (if b < 2^k then 3 * 2^(k + 8) else 0)
+          have hz'_lt : z' < 2049 := Nat.mod_lt _ (by decide)
+          have hcid_some := List.all_eq_true.mp hcol_all _ (List.mem_map.mpr ⟨z', List.mem_range.mpr hz'_lt, rfl⟩)
+          rcases hfz : forms.findIdx? (fun f => f == (columnsAt n).getD z' #[]) with _ | fj
+          · simp [hfz] at hcid_some
+          · obtain ⟨hfj_lt, hfj_eq⟩ := findIdx?_some_spec _ _ _ hfz
+            have hform_eq : forms[fj]! = (columnsAt n).getD z' #[] := by
+              simpa [beq_iff_eq] using hfj_eq
+            set pi := (prevRows.getD (b % 2^k) #[]).getD off 0
+            set maxPrev := edges.foldl (fun mx p => max mx p.1) 0
+            set adj := (List.range edges.size).foldl (fun a idx =>
+              let (pi, fj) := edges.getD idx (0, 0)
+              a.set! pi ((fj, idx) :: a.getD pi [])) (Array.replicate (maxPrev + 1) [])
+            have hmax : ∀ idx < edges.size, (edges.getD idx (0, 0)).1 ≤ maxPrev := by
+              intro idx hidx
+              have hfm := (foldl_max_ge (edges.map Prod.fst) 0).2 idx (by simpa using hidx)
+              have hfold_eq : edges.foldl (fun mx p => max mx p.1) 0 = (edges.map Prod.fst).foldl max 0 := by
+                rw [Array.foldl_eq_foldl_toList, Array.foldl_eq_foldl_toList, Array.toList_map, List.foldl_map]
+              rw [hfold_eq]
+              simpa [Array.getD, hidx, getElem!_pos (edges.map Prod.fst) idx (by simpa using hidx)] using hfm
+            have hcid_eq : (((List.range 2049).map fun z =>
+                (forms.findIdx? fun f => f == (columnsAt n).getD z #[]).getD 0).toArray).getD z' 0 = fj := by
+              simp [Array.getD, hz'_lt, hfz]
+            rw [hcid_eq] at hcell_some
+            rcases hfe : (adj.getD pi []).find? (fun p => p.1 == fj) with _ | ⟨fj', eIdx⟩
+            · simp [hfe] at hcell_some
+            · have hmem_adj : (fj', eIdx) ∈ adj.getD pi [] := List.mem_of_find?_eq_some hfe
+              have hfj'_eq : fj' = fj := by
+                have := List.find?_some hfe
+                simpa [beq_iff_eq] using this
+              subst hfj'_eq
+              obtain ⟨heIdx_lt, hedge_eq⟩ := adj_mem_edges edges maxPrev hmax pi fj eIdx hmem_adj
+              have hidx_get : ((((List.range (2 * 2^k)).map fun b =>
+                  (if _ : _ then some _ else none).getD #[]).toArray).getD b #[]).getD off 0 = eIdx := by
+                simp only [Array.getD, List.size_toArray, List.length_map, List.length_range,
+                  hb_lt, ↓reduceDIte, List.getElem_toArray, List.getElem_map, List.getElem_range]
+                simp only [hrow_all, ↓reduceIte, Option.getD_some, List.size_toArray, List.length_map,
+                  List.length_range, hw_lt, ↓reduceDIte, List.getElem_toArray, List.getElem_map,
+                  List.getElem_range, hcid_eq, hfe, Option.map_some, Option.getD_some]
+              have hih := ih prevRows hprev (b % 2^k) (Nat.mod_lt b (by positivity)) off hoff
+              dsimp only
+              rw [hidx_get]
+              simp only [dagValsAt, layers, hL, Array.size_map, heIdx_lt, true_and]
+              simp only [Array.getD, Array.size_map, heIdx_lt, ↓reduceDIte, Array.getElem_map]
+              have hedge_get : edges[eIdx]'heIdx_lt = (pi, fj) := by
+                simpa [Array.getD, heIdx_lt] using hedge_eq
+              rw [hedge_get]
+              simp only [Array.getD, Array.size_map, hfj_lt, ↓reduceDIte, Array.getElem_map]
+              have hf_get : forms[fj]'hfj_lt = (columnsAt n).getD z' #[] := by
+                rw [← getElem!_pos forms fj hfj_lt] at hform_eq
+                exact hform_eq
+              rw [hf_get, hih.2, hn_eq, show 10 + k = k + 10 by omega]
+              rfl
+        · simp at hrow_some
+
+/-- Main transfer DAG soundness theorem: `Donor.suffixTable` is bounded by
+`evalTransferDAG choices s guard / (2048 * 2^23)` for every `z` in the guard/plain strip
+and every `b < 2^k` (`k = min (s - 9) 10`). -/
+theorem suffixTable_le_evalTransferDAG (choices : Array (Array ℕ)) (s : ℕ) (hs : 9 ≤ s)
+    (guard : Bool) (z b : ℕ)
+    (hz_lo : (if guard then 512 else 1024) ≤ z) (hz_hi : z < (if guard then 2049 else 1537))
+    (hb : b < 2 ^ (min (s - 9) 10)) :
+    Donor.suffixTable (fun n r => Donor.markerJ (weightFn (choices.getD (s - n) #[])) n r)
+      guard z (min (s - 9) 10) b ≤
+      ((evalTransferDAG choices s guard : ℕ) : ℚ) / ((2048 * 2^23 : ℕ) : ℚ) := by
+  have hz2049 : z < 2049 := by cases guard <;> simp at hz_hi <;> omega
+  have hk_le : min (s - 9) 10 ≤ 10 := Nat.min_le_right _ _
+  have hvalid : (buildLayerRows guard (min (s - 9) 10)).isSome = true := by
+    have h10 : (buildLayerRows guard 10).isSome = true := by
+      cases guard
+      · exact plainDAG_valid
+      · exact guardDAG_valid
+    have hmono : ∀ m ≤ 10, (buildLayerRows guard 10).isSome = true →
+        (buildLayerRows guard m).isSome = true := by
+      intro m hm h
+      have hstep : ∀ n, (buildLayerRows guard (n + 1)).isSome = true →
+          (buildLayerRows guard n).isSome = true := by
+        intro n hn
+        unfold buildLayerRows at hn
+        rcases hprev : buildLayerRows guard n with _ | _
+        · simp [hprev] at hn
+        · rfl
+      have hdiff : ∀ d n, (buildLayerRows guard (n + d)).isSome = true →
+          (buildLayerRows guard n).isSome = true := by
+        intro d
+        induction d with
+        | zero => intro n hn; exact hn
+        | succ d ih => intro n hn; exact ih n (hstep (n + d) (by simpa [Nat.add_assoc] using hn))
+      have heq : m + (10 - m) = 10 := by omega
+      exact hdiff (10 - m) m (by rwa [heq])
+    exact hmono _ hk_le h10
+  rcases hrows : buildLayerRows guard (min (s - 9) 10) with _ | rows
+  · simp [hrows] at hvalid
+  · let off := z - (if guard then 512 else 1024)
+    have hoff : off < (if guard then 1537 else 513) := by
+      cases guard <;> simp only [off] at * <;> omega
+    have hz_eq : (if guard then 512 else 1024) + off = z := Nat.add_sub_of_le hz_lo
+    obtain ⟨hidx_lt, hval_eq⟩ := buildLayerRows_sound choices s guard (min (s - 9) 10) rows hrows b hb off hoff
+    rw [hz_eq] at hval_eq
+    rw [suffixTable_eq_nat choices s guard z (min (s - 9) 10) b hz2049 hk_le,
+        evalTransferDAG_eq_foldl choices s guard hs]
+    refine div_le_div_of_nonneg_right ?_ (by positivity)
+    have hle := (foldl_max_ge (dagValsAt choices s guard (min (s - 9) 10)) 0).2
+      ((rows.getD b #[]).getD off 0) hidx_lt
+    rw [getElem!_pos _ _ hidx_lt] at hle
+    have hget_eq : (dagValsAt choices s guard (min (s - 9) 10)).getD ((rows.getD b #[]).getD off 0) 0 =
+        (dagValsAt choices s guard (min (s - 9) 10))[(rows.getD b #[]).getD off 0]'hidx_lt := by
+      simp [Array.getD, hidx_lt]
+    rw [← hval_eq, hget_eq]
+    exact_mod_cast hle
+
 #print axioms columnsAt_eq_unitWeight
 #print axioms plainDAG_valid
 #print axioms guardDAG_valid
@@ -292,4 +534,6 @@ theorem suffixTable_eq_nat (choices : Array (Array ℕ)) (s : ℕ) (guard : Bool
 #print axioms foldl_max_ge
 #print axioms evalTransferDAG_eq_foldl
 #print axioms suffixTable_eq_nat
+#print axioms buildLayerRows_sound
+#print axioms suffixTable_le_evalTransferDAG
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepTransferSound
