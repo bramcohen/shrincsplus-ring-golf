@@ -1,6 +1,6 @@
 import SignLowerSeek
 import WordMem
-import SignLogTransport2752
+import SignLogCapLowerChoose2752
 
 /-! Lower partner search in the log signer. At the partner test a miss
 costs 4*n+5, while the first match at offset i costs 4*i+9, including
@@ -10,65 +10,20 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open TopSeek
-open LowerSeek (Site matchedIndex slice Entry Control control_of_write)
+open LowerSeek (Site matchedIndex Entry Control control_of_write)
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
-variable {base : Word} {s t : MachineState} {i n : Nat} {r : Result}
+variable {base : Word} {s t : MachineState} {n : Nat}
 
-private theorem run (mid : CodeAt image base middleCode)
-    (exec : symRun {} (slice i n) 0x1000 n = some r)
-    (indep : allPcIndep (slice i n) = true) (bound : i+n ≤ 65)
-    (pc : s.pc = loc base i) (valid : r.obligs s) :
-    Steps image s r.steps r.cycles (out base i r s) :=
-  symRun_reloc exec indep (CodeAt.sub mid i n bound) s pc valid
-
-private theorem middle (mid : CodeAt image base middleCode) :
-    Matched image base 115 := by
-  intro s pc valid
-  let a := out base 43 putCursor.res s
-  have shared : Shared image base := .inr (.inr mid)
-  have saved : Steps image s 2 2 a := shared.segment putCursor rfl (by decide) rfl pc (by
-    simp only [Result.obligs,putCursor.res,Oblig.all,Oblig.holds,Addr.eval,E.eval]
-    exact ⟨valid.1,valid.load 28 (by decide) (by decide)⟩)
-  have ap : a.pc = loc base (if s.getReg .x14 != 0 then 48 else 45) :=
-    branch 0x1014 0x1008 rfl (by decide) (by decide)
-  have update : Write s a (savedWord s) := by
-    have mem (p : Word) : a.getMem p =
-        if p = stateAddr s then savedWord s else s.getMem p := rfl
-    exact ⟨SymState.regsPreserved (st := putCursor.res.st) (by decide) s _,rfl,
-      (mem _).trans (if_pos rfl),fun p h => (mem p).trans (if_neg h)⟩
-  have carry (t : MachineState) (k : Kept a t) (frame : t.getReg .x4 = s.getReg .x4) :
-      Write s t (savedWord s) :=
-    ⟨update.regs.trans k.regs (fun _ h => h) (fun _ h => h),frame,
-      (congrFun k.mem _).trans update.stored,fun p h => (congrFun k.mem p).trans (update.keep p h)⟩
-  have minus : s.getReg .x16 + 18446744073709551584#64 = s.getReg .x16 - 32 := by
-    rw [BitVec.sub_eq_add_neg]; rfl
-  by_cases side : (s.getReg .x14 != 0) = true
-  · rw [if_pos side] at ap
-    rw [if_pos side,if_pos side]
-    have choice := run mid LowerSeek.right rfl (by decide) ap trivial
-    exact ⟨_,saved.trans choice,dest (x := 0x110c) rfl (by decide),
-      carry _ (kept rfl rfl) rfl,minus,rfl⟩
-  · rw [if_neg side] at ap
-    rw [if_neg side,if_neg side]
-    have choice := run mid LowerSeek.left rfl (by decide) ap trivial
-    exact ⟨_,saved.trans choice,dest (x := 0x1118) rfl (by decide),
-      carry _ (kept rfl rfl) rfl,rfl,minus⟩
-
+/-- The capped seek window includes the call just before the partner test. -/
 theorem layout (site : Site base) :
-    Shared image base ∧ Matched image base (matchedIndex base) := by
-  rcases site.either with rfl | ⟨ne,_⟩
-  · have block : CodeAt image 0x3954 TopSeek.code :=
-      CodeAt.of_take (by decide) (by decide) (by decide) rfl
-    exact ⟨.inl block,fun pc good => TopSeek.matched block pc good⟩
-  have block : CodeAt image base middleCode := by
-    cases site
-    · exact (ne rfl).elim
-    all_goals exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
-  rw [matchedIndex,if_neg ne]
-  exact ⟨.inr (.inr block),middle block⟩
+    LogHeap.Seek.Window image base ∧ Matched image base (matchedIndex base) := by
+  cases site with
+  | ht0 => exact ⟨Deep.window .ht0, Deep.choose .ht0⟩
+  | ht1 => exact ⟨Deep.window .ht1, Deep.choose .ht1⟩
+  | ht2 => exact ⟨Deep.window .ht2, Deep.choose .ht2⟩
 
 /-- Exit on the first equal label, or advance the STEP on exhaustion.
 Both paths preserve all memory outside the frame's STEP/CUR word. -/
@@ -109,7 +64,7 @@ theorem search (site : Site base) (pc : s.pc = loc base 39)
     obtain ⟨hi, hit⟩ := Nat.find_spec someHit
     have prev : Skipped s i := fun j hj =>
       ⟨present j (lt_trans hj hi), fun eq => Nat.find_min someHit hj ⟨lt_trans hj hi,eq⟩⟩
-    obtain ⟨t, run, here, write, left, right⟩ := c.found choosePair pc frame prev (present i hi) hit
+    obtain ⟨t, run, here, write, left, right⟩ := Deep.found c choosePair pc frame prev (present i hi) hit
     have entry : Entry (slot s i) := by
       unfold Entry
       rw [addr i hi.le]
@@ -123,7 +78,7 @@ theorem search (site : Site base) (pc : s.pc = loc base 39)
   · have prev : Skipped s n := fun j hj => ⟨present j hj, fun eq => someHit ⟨j,hj,eq⟩⟩
     have stop : (slot s n).ult (s.getReg .x22) = false := by
       simp [BitVec.ult,addr n le_rfl,endOfRow]
-    obtain ⟨t,run,here,write,inc⟩ := c.exhausted_range pc frame prev stop
+    obtain ⟨t,run,here,write,inc⟩ := Deep.exhausted_range c pc frame prev stop
     exact ⟨t,_,run,le_rfl,control_of_write write lo upper,.inl ⟨prev,rfl,here,write,inc⟩⟩
 
 def stepWord (s : MachineState) := extractWord32 (s.getMem (stateAddr s)) 0
