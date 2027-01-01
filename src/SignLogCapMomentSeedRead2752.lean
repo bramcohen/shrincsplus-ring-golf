@@ -40,7 +40,7 @@ theorem seed_mem_boot_or_top (sk : SecretKey) (m : Message)
   have picked' : evalWithAnswerFn altered top = some p := keyEq.trans picked
   obtain ⟨_, original, _, _, _, _⟩ := paths h p picked
   obtain ⟨_, changed, _, _, _, _⟩ := paths altered p picked'
-  have wordEq := congrArg (fun x => x.1.getMem 0x18e0) bootEq
+  have wordEq := congrArg (fun x : MachineState × ExecCost => x.1.getMem 0x18e0) bootEq
   have lowEq : (altered seed).extractLsb' 0 64 = (h seed).extractLsb' 0 64 :=
     changed.saved.lo.symm.trans (wordEq.trans original.saved.lo)
   have different : (altered seed).extractLsb' 0 64 ≠ (h seed).extractLsb' 0 64 := by

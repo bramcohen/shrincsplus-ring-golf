@@ -77,12 +77,13 @@ private theorem top_exit_packed (sk : SecretKey) (m : Message) (h : Hash)
     exact BootProof.packed_of_top_back back (fun _ => ⟨same, e, span⟩)
 
 /-- The stopped signer path retains every top-tree query in order, including on a miss. -/
-theorem top_call_trace (sk : SecretKey) (m : Message) (h : Hash) :
+theorem top_call_trace_with_miss (sk : SecretKey) (m : Message) (h : Hash) :
     let z := initialState SignerLog.sub .sign (sk, m)
     ∃ (t : MachineState) (n : Nat), t.pc = 0x1010 ∧
       t = (evalWithAnswerFn h (BootProof.topCall sk m)).1 ∧
       calls h (BootProof.topCall sk m) = calls h (topTree sk) ∧
       Path h topCut (Signer.Entry.treeState z) t n (calls h (topTree sk)) ∧
+      (evalWithAnswerFn h (topTree sk) = none → t.getReg .x10 = 0) ∧
       PackedTopBack z t
         (match evalWithAnswerFn h (topTree sk) with
          | some p => Signer.TopTokens.mark p
@@ -100,9 +101,23 @@ theorem top_call_trace (sk : SecretKey) (m : Message) (h : Hash) :
   have stop : returnedPC t := out.pc
   have state := congrArg Prod.fst (p.finish (.inl stop) room)
   have queried := q.finish (Steps.refl t) stop room
-  refine ⟨t, d+n, out.pc, ?_, ?_, all, top_exit_packed sk m h front out⟩
+  refine ⟨t, d+n, out.pc, ?_, ?_, all,
+    fun miss => out.miss (root_none miss), top_exit_packed sk m h front out⟩
   · exact state.symm
   · exact queried
+
+theorem top_call_trace (sk : SecretKey) (m : Message) (h : Hash) :
+    let z := initialState SignerLog.sub .sign (sk, m)
+    ∃ (t : MachineState) (n : Nat), t.pc = 0x1010 ∧
+      t = (evalWithAnswerFn h (BootProof.topCall sk m)).1 ∧
+      calls h (BootProof.topCall sk m) = calls h (topTree sk) ∧
+      Path h topCut (Signer.Entry.treeState z) t n (calls h (topTree sk)) ∧
+      PackedTopBack z t
+        (match evalWithAnswerFn h (topTree sk) with
+         | some p => Signer.TopTokens.mark p
+         | none => fun _ => 0) t := by
+  obtain ⟨t, n, pc, same, queried, path, _, packed⟩ := top_call_trace_with_miss sk m h
+  exact ⟨t, n, pc, same, queried, path, packed⟩
 
 theorem topCall_calls_eq (sk : SecretKey) (m : Message) (h : Hash) :
     calls h (BootProof.topCall sk m) = calls h (topTree sk) := by
@@ -131,6 +146,7 @@ theorem keyed_top_packed (sk : SecretKey) {D : Finset Query} (x : Sample D) :
 #print axioms keyed_top_packed
 #print axioms returnPrefix
 #print axioms walk_fuel
+#print axioms top_call_trace_with_miss
 #print axioms top_call_trace
 #print axioms topCall_calls_eq
 #print axioms keyed_top_state
