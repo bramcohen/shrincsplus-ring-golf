@@ -31458,6 +31458,7 @@ globs = [
   "ReaderIssueDemand2752",
   "ReaderIssueDomain2752",
   "ReaderIssueMenu2752",
+  "ReaderJointReset2752",
   "ReaderLiveFees2752",
   "ReaderMeasureCylinder2752",
   "ReaderMeasureDescent2752",
