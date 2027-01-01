@@ -23,15 +23,8 @@ variable {D : Finset Query} (sk : SecretKey)
 
 open Uniform2754.Calls (Fair)
 
-theorem requestTag (sd : BitVec 128) (a : Address) : (request sd a).2.toNat % 256 = 1 := by
-  have t := wirePrf_toNat false a.1.1.val a.1.2.1.val a.1.2.2.val a.2.val sd
-  have hl := hdr_low (if false = true then 1 else 0) a.1.1.val a.1.2.2.val a.2.val
-  have w1 := (BitVec.ofNat 64 a.1.2.1.val).isLt
-  have sl := sd.isLt
-  have tq : (Alias29.U2754.Images.request sd a).2.toNat =
-      (packHdr0 1 (if false = true then 1 else 0) a.1.1.val a.1.2.2.val a.2.val 0 0).toNat +
-        (BitVec.ofNat 64 a.1.2.1.val).toNat * 2^64 + sd.toNat * 2^128 := t
-  omega
+theorem requestTag (sd : BitVec 128) (a : Address) : (request sd a).2.toNat % 256 = 1 :=
+  request_low sd a
 
 theorem matchedOffRequest {q : D} {i : Index} (e : (matching sk D).rel q i)
     (sd : BitVec 128) (a : Address) : request sd a ≠ q.val := by

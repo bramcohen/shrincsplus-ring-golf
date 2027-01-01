@@ -1,0 +1,104 @@
+import Uniform2752NonceAllMember
+import Uniform2752NonceLiftedRoom
+import Uniform2752NonceWinnerCapacity
+
+/-! NonceOrderedRoom2752. -/
+namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+open ShrincsGolf
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins)
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 2200000
+
+namespace DirectColumn
+
+open Uniform2754.Menu.Transport.QueueSite
+open Uniform2754.Menu.Transport.QueueSite.Layout
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+open _root_.Alias29.U2754.Images (request Address RawTable install select scatter untouched)
+open _root_.Alias29.Images.FieldTree (packHdr0)
+set_option exponentiation.threshold 10000
+set_option maxRecDepth 16000
+
+open _root_.Alias29.U2752 (legacy2752 SignerLog)
+open _root_.Uniform2752.Reader.Prep (Tags)
+open _root_.Uniform2752.Reader.ConcreteKernel (DecodedKernel liftedMemberTab2752 liftedPerm2752_raw)
+open _root_.Uniform2752.Reader.ConcreteKernel.Marginal (Flat)
+open SignedRow
+open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
+open _root_.Uniform2752.Reader.KernelMatch (rowBase oldEligible)
+open _root_.Uniform2752.Reader.ConcreteKernel (liftedMove2752 liftedMove2752_coin)
+variable {D : Finset Query} {J Z : Type} [Fintype Z] [DecidableEq J]
+    (T : Tags J Z) (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {B Y : Type} [Fintype B] [Fintype Y]
+    {ker : B → Tables D → SeedWords × SaltWords × Y → ℚ} (dk : DecodedKernel ker)
+    (flat : Flat ker)
+variable (base : FixedTickets T a (Tp (min 4 (Q - 2))) → B)
+    (sites : ∀ k b, request (installationSeed k) b ∈ D)
+variable (F : J → Failures)
+    (fresh : Rows T a D (Fin dk.N) → Bool)
+    (same : ∀ b l,
+      Fintype.card {e : Rows T a D (Fin dk.N) //
+        rowBase T a D (Fin dk.N) e = b ∧ oldEligible F T a D (Fin dk.N) e = l} =
+      Fintype.card {e : Rows T a D (Fin dk.N) //
+        rowBase T a D (Fin dk.N) e = b ∧ fresh e = l})
+
+open Uniform2754.Compiler
+open _root_.Alias29.U2754.Images
+set_option synthInstance.maxSize 35000
+set_option synthInstance.maxHeartbeats 200000
+variable (input : ShrincsGolf.Input legacy2752.sizes .sign) (hb : Bank.book ⊆ D)
+    (X : PointOwner) (b : Menu Supplier.Var)
+    (d : DirectData (Member F T a D ((Tp (min 4 (Q - 2))) × Fin dk.N))) (f : OwnerInputs (Member F T a D ((Tp (min 4 (Q - 2))) × Fin dk.N)))
+
+def movedLabel (u : (Member F T a D ((Tp (min 4 (Q - 2))) × Fin dk.N))) :=
+  decoded T a (Tp (min 4 (Q - 2))) dk base (liftedMove2752 F T a D Q (Fin dk.N) fresh same u)
+
+structure Pinned : Prop where
+  words : ∀ u, movedLabel T a Q dk base F fresh same u = ((d.row u).seed,(d.row u).signing.salt)
+  one : ∀ u, X.one = f.one u
+  two : ∀ u, X.two = f.two u
+  recorded : ∀ u, b.recorded = (d.row u).input.recorded
+  examined : ∀ u, b.examined = (d.row u).input.examined
+  keep : ∀ u, b.keep = (d.row u).input.keep
+  fixed : ∀ u, b.fixed = (d.row u).input.fixed
+
+include flat in
+theorem orderedRoom (pin : Pinned T a Q dk base F fresh same X b d f) :
+    letI := liftedMemberTab2752 F T a D Q (Fin dk.N) fresh same
+    Room (directRows (orderedData d (offerInputs input f)) hb) Q sites := by
+  letI := liftedMemberTab2752 F T a D Q (Fin dk.N) fresh same
+  let O := orderedData d (offerInputs input f)
+  let M := fun (i j : Half) (t : FixedTickets T a (Tp (min 4 (Q - 2)))) (v : Words) =>
+    AllRow.mask input hb t.2.1.1 { X with seed := v.1 } b (key i j)
+  refine liftedRoom T a Q dk flat base sites M
+    (fun i j t v h z => AllRow.stable input hb t.2.1.1 { X with seed := v.1 }
+      b (key i j) (sites (key i j)) h z)
+    (fun i j t v => AllRow.safe input hb t.2.1.1 { X with seed := v.1 } b (key i j))
+    F fresh same (directPlan hb Q sites O) ?_ ?_
+  · intro i j u e
+    have r : e.2.1.1 = u.val.2.1.1 :=
+      liftedPerm2752_raw F T a D Q (Fin dk.N) fresh same u.val
+    change AllRow.mask input hb e.2.1.1
+      { X with seed := (movedLabel T a Q dk base F fresh same u).1 } b
+      (key i j) (MemberTab.tab u) = _
+    rw [r,pin.words]
+    refine Eq.trans ?_ (AllRow.memberMask input d f hb Q sites u i j)
+    exact AllRow.mask_congr input hb
+      (x := {X with seed := (d.row u).seed}) (y := pointAt d f u)
+      (b := b) (c := (d.row u).input) rfl (pin.one u) (pin.two u)
+      (pin.recorded u) (pin.examined u) (pin.keep u) (pin.fixed u) _ _ _
+  · intro i j u q off e
+    have r : e.2.1.1 = u.val.2.1.1 :=
+      liftedPerm2752_raw F T a D Q (Fin dk.N) fresh same u.val
+    change physical (key i j) (sites (key i j)) e.2.1.1
+      (joinWords (movedLabel T a Q dk base F fresh same u)) (MemberTab.tab u) q = _
+    rw [r,pin.words]
+    exact AllRow.memberFixed O hb Q sites u i j q off
+
+#print axioms orderedRoom
+end DirectColumn
+end
+end Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
