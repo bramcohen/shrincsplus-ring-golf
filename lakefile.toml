@@ -10933,6 +10933,8 @@ globs = [
   "Uniform2752InteriorParamFields",
   "Uniform2752InteriorParamGrowth",
   "Uniform2752InteriorParamGuard",
+  "Uniform2752InteriorPairAll75",
+  "Uniform2752InteriorPairBridge2752",
   "Uniform2752InteriorParamIntegrated",
   "Uniform2752InteriorParamJoint",
   "Uniform2752InteriorParamKey",
