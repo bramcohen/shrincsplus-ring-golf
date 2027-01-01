@@ -61,3 +61,55 @@ All packed runs use `tools/pack2752.py` (`R4 decl-shake → R3 Base-85 → R1 mi
 | **`Uniform2752` (`FinalPProduct` + `RankCert`)** | `10.37` MB raw (`9.16` MB post-R4) | `B6-3` `FullLowDefs` (`1.11` MB single largest file in `907bcf4ece`, `-1.08` MB raw), `B6-4` `EBankDefs` (`0.66` MB, `-0.42` MB raw), `C1b.1` 51-lane `StepB` (`-0.78` MB raw), `C8` `RankCertFast2752` (`0dd3d75b97`). |
 | **`SignLog` + `Sign` + `HT3` + `Verifier`** | `11.00` MB raw (`9.96` MB post-R4) | Proof-heavy; candidate for stronger `R1` / `R4` (aggressive proof-term/helper shaking) and `SignLog` repetition factoring. |
 | **`Alias29` + `Uniform2754` + `Chain` + `Other`** | `20.18` MB raw (`15.78` MB post-R4) | `C2` (`Uniform2754Load*`, `0.17` MB in `int3`), `C3` (`Alias29CheckFast`, `0.34` MB in `int3`, primarily VM-time), `B6-5a Stage 2` (`EndExact78Closed2752`, `-0.16` MB raw), plus deeper `R1`/`R4` and shared-table compaction. |
+
+---
+
+## 4. Ranked Full-Scope Family Inventory (`>= 0.25` MB Raw) & Lossless-Closure Verdict
+
+Anchored on `bramcohen/neon-3-c3-alias29check` (`46692781bd`: `48.96` MB raw, `10,925` modules; note **`B6-4` `EBankDefs` is already compacted to `30` KB** by `2ca184d204` `Uniform2752ProductEdges`) plus the full-scope additions in §2.
+
+| Rank | Family | Raw MB (Mods) | Kind | Cheapest Lossless Cut | Est. Raw Saving | Est. Packed Saving |
+|---:|---|---:|---|---|---:|---:|
+| 1 | **`Heavy` (`neon-1-heavy-s1b` add)** | `13.30` (`1,262`) | Literal + boilerplate | `neon-1` lossless Heavy compaction (`S1bLoad*`, `SweepDonorCert*`, `WaveBooks`) | `-7.0..-7.8` MB | **`-5.0..-5.6` MiB** |
+| 2 | **`SignLog.Main`** | `6.70` (`1,357`) | Proof | `R1+` (full non-root alpha-rename + comment strip + namespace hoist) + `R4+` | — | *(in `R1+/R4+`)* |
+| 3 | **`Alias29.Other`** | `4.56` (`860`) | Proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 4 | **`Uniform2754.Other`** | `4.17` (`1,403`) | Proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 5 | **`FinalPProduct.CellStep`** | `3.40` (`312`) | **Boilerplate** (`33k` `decide +kernel`) | `C1b.1` (51-lane `StepB`, `-0.78` MB) + fold `cSub_eq`/`sSub` slice boilerplate | `-2.3..-2.8` MB | **`-1.6..-2.0` MiB** |
+| 6 | **`Reader.bounds/agree` (add)** | `2.62–3.52` (`653+`) | Proof + glue | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 7 | **`Uniform2752.Other`** | `3.03` (`484`) | Proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 8 | **`Short2755/Misc` (excl. Top2752/Root/Top/Trio)** | `2.92` (`700`) | Proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 9 | **`ChainDetailed/Compact`** | `2.92` (`679`) | Proof + boilerplate | Boilerplate folding + `C4+` supersession | `-0.3..-0.6` MB | **`-0.2..-0.4` MiB** |
+| 10 | **`Sign.Other`** | `2.46` (`387`) | Proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 11 | **`Low.joint` (add)** | `1.41–1.81` (`345+`) | Proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 12 | **`PairedLow`** | `1.57` (`426`) | **Literal** (`771` KB hex; top 2 files `234`/`233` KB) | `eval%` synthesis or RLE+Base-85 on `PairedLowProfile*` | `-0.8..-1.1` MB | **`-0.6..-0.8` MiB** |
+| 13 | **`RimArithmetic.TrimBlockTree`** | `1.44` (`525`) | **Boilerplate** (`2,714` `decide +kernel`) | Fold 525 `TrimBlock`/`TrimTree` wrappers into ~15–20 modules | `-0.8..-1.1` MB | **`-0.6..-0.8` MiB** |
+| 14 | **`RimArithmetic.Other`** | `1.39` (`226`) | Mixed (`272` KB hex) | `B6-5a Stage 2` (`EndExact78Closed2752` `165→3` KB) + hex tables | `-0.25..-0.40` MB | **`-0.2..-0.3` MiB** |
+| 15 | **`Uniform2754.Outside`** | `1.38` (`308`) | Mixed (`213` KB hex) | `eval%`/Base-85 on `OutsideStoredInteriorPacked`/`OverlapUnits` | `-0.25..-0.40` MB | **`-0.2..-0.3` MiB** |
+| 16 | **`FinalPProduct.Core`** | `1.21` (`51`) | Proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 17 | **`Alias29.Contacts`** | `1.15` (`395`) | Proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 18 | **`Top2752`** | `1.13` (`80`) | Proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 19 | **`Verifier`** | `1.01` (`243`) | Proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 20 | **`Uniform2754.High`** | `0.98` (`289`) | Mixed (`162` KB hex) | `eval%`/Base-85 on high-table literals | `-0.15..-0.30` MB | **`-0.1..-0.2` MiB** |
+| 21 | **`HT3`** | `0.84` (`173`) | Proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 22 | **`FinalPProduct.RankCert`** | `0.71` (`157`) | Boilerplate + proof | `C8` `RankCertFast2752` (`0dd3d75b97`, already pushed) | `-0.35..-0.50` MB | **`-0.25..-0.35` MiB** |
+| 23 | **`PairedHigh`** | `0.67` (`370`) | Proof + boilerplate | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 24 | **`Root`** | `0.52` (`161`) | Proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 25 | **`FinalPProduct.CellDefsData`** | `0.46` (`66`) | Boilerplate | Fold `Data` / `Defs` boilerplate | `-0.10..-0.20` MB | **`-0.07..-0.14` MiB** |
+| 26 | **`FinalPProduct.Scalar`** | `0.45` (`82`) | Boilerplate | Fold `ProductScalar*Cuts2752` wrappers | `-0.10..-0.20` MB | **`-0.07..-0.14` MiB** |
+| 27 | **`Alias29.Check`** | `0.42` (`221`) | Boilerplate (`C3`) | Fold `Check07..28{A..G}` wrappers | `-0.10..-0.15` MB | **`-0.07..-0.11` MiB** |
+| 28 | **`ShrincsGolf`** | `0.42` (`24`) | Spec/vendored | Untouched (spec) | `0` | `0` |
+| 29 | **`Shrink`** | `0.41` (`106`) | Boilerplate + proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 30 | **`Top`** | `0.37` (`59`) | Proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 31 | **`Trio`** | `0.35` (`101`) | Proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 32 | **`Alias29.Pin`** | `0.33` (`143`) | Proof | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+| 33 | **`FinalPProduct.GBank`** | `0.30` (`76`) | Boilerplate | Fold `GBankQ9..27{A,B,Guard}` slices | `-0.10..-0.15` MB | **`-0.07..-0.11` MiB** |
+| 34 | **`Uniform2754.Small`** | `0.30` (`114`) | Proof + literal | `R1+` + `R4+` | — | *(in `R1+/R4+`)* |
+
+### Verdict: Do Lossless Cuts Alone Close the `~8.2` MiB Gap (After Heavy)?
+* **Gap after `neon-1`'s Heavy cut (`-5.0..-5.6` MiB packed)**: **`~8.2` MiB central** (`5.5–10.8` MiB range).
+* **Structural + boilerplate + literal lossless cuts (above, excl. Heavy)**: **`-5.5` to `-7.9` MB raw → `-3.9` to `-5.6` MiB packed**.
+* **`pack2752` lossless pipeline upgrades (`R1+` + `R4+`) across the `~38` MB proof-heavy corpus**:
+  * `R1+` (full alpha-renaming of ALL non-root internal declarations in packed files + comment/docstring stripping + namespace/`open` hoisting + short aliases for `Short2755.Primary.RootGame.Alias29...`): **`-3.5` to `-5.5` MiB packed**.
+  * `R4+` (tightening `decide_kept_decls` `57,660` + stripping `#print axioms` & unused wrappers): **`-1.0` to `-2.5` MiB packed**.
+* **Total lossless cuts (post-Heavy)**: **`-8.4` to `-13.6` MiB packed** vs **`~8.2` MiB central gap**.
+* **Conclusion**: **YES — lossless cuts alone close the gap (landing `~27–32` MiB central, no design trade needed)**, **IF** we execute **both** the top structural/boilerplate cuts (`CellStep`, `TrimBlockTree`, `PairedLow`, `C8`, `Rim/Outside/High`) **and** `R1+`/`R4+` in `tools/pack2752.py`. Structural cuts alone (`~-4.5` MiB) leave `~3.7` MiB over, making `R1+`/`R4+` + `CellStep` + `TrimBlockTree` + `PairedLow` the decisive lossless package.
