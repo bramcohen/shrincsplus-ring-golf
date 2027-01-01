@@ -48,13 +48,13 @@ theorem continued (pc : s.pc = l.pc 22) (go : s.getReg .x10 ≠ 4) :
   split_ifs <;> first | contradiction | (cases l <;> rfl)
 
 theorem short_return (pc : s.pc = l.pc 22) (go : s.getReg .x10 ≠ 4)
-    (all : Steps Signer.image s 20 c t) : Moved s t 20 := by
+    (all : Steps Signer.image s 20 20 t) : Moved s t 20 := by
   obtain ⟨v,pre,q,pos,_⟩ := continued pc go
-  obtain ⟨_,run⟩ := Walk.remove (j := 5) pre all rfl
+  have run := remove_unit (j := 5) pre all rfl
   have ok : Walk.ownerCheck (suffix l) 5 v.pc := by
     rw [pos]
     split <;> cases l <;> decide +kernel
-  exact combine ⟨_,q⟩ (tail_run ok run le_rfl)
+  exact combine q (tail_run ok run le_rfl)
 
 private theorem check_more {h : Tree} (pc : s.pc = h.pc 37) (ctrl : s.getReg .x3 = 0x100000) :
     ∃ t, Steps Signer.image s 2 2 t ∧ t.pc = (if count s = 0 then h.pc 55 else h.pc 39) ∧
@@ -72,7 +72,7 @@ private theorem check_more {h : Tree} (pc : s.pc = h.pc 37) (ctrl : s.getReg .x3
   split <;> cases h <;> rfl
 
 theorem resume_run (pc : s.pc = l.pc 22) (no : s.getReg .x10 = 0)
-    (more : count s ≠ 0) (all : Steps Signer.image s k c t)
+    (more : count s ≠ 0) (all : Steps Signer.image s k k t)
     (le : k = (if (saved s).pass = 0 then 25 else 24)) :
     Moved s t k := by
   obtain ⟨v,pre,q,pos,f⟩ := continued pc (by rw [no]; decide)
@@ -88,7 +88,7 @@ theorem resume_run (pc : s.pc = l.pc 22) (no : s.getReg .x10 = 0)
   let w := post ports.res u (l.pc 39)
   have front := tail_run (l := l) (n := 7) (by rw [whereAt]; cases l <;> decide +kernel) port le_rfl
   have eq : k = 24 + (k-24) := by split at le <;> omega
-  obtain ⟨_,run⟩ := Walk.remove ((pre.trans test).trans port) all eq
+  have run := remove_unit ((pre.trans test).trans port) all eq
   have ok : Walk.ownerCheck (suffix l) (k-24) w.pc := by
     rw [le]
     by_cases pass : (saved s).pass = 0
@@ -102,11 +102,11 @@ theorem resume_run (pc : s.pc = l.pc 22) (no : s.getReg .x10 = 0)
     · rw [if_neg pass]
       rfl
   rw [eq]
-  exact combine (combine (combine ⟨_,q⟩ r) front) (tail_run ok run le_rfl)
+  exact combine (combine (combine q r) front) (tail_run ok run le_rfl)
 
 theorem select_run (pc : s.pc = l.pc 22) (yes : s.getReg .x10 = 1)
     (good : ¬ ((saved s).pass = 0 ∧ (saved s).twins ≠ 0))
-    (all : Steps Signer.image s k c t) (le : k = (if (saved s).pass = 0 then 25 else 24)) :
+    (all : Steps Signer.image s k k t) (le : k = (if (saved s).pass = 0 then 25 else 24)) :
     Moved s t k := by
   obtain ⟨v,pre,q,pos,f⟩ := continued pc (by rw [yes]; decide)
   have here := pos.trans (if_neg (by rw [yes]; decide))
@@ -114,12 +114,12 @@ theorem select_run (pc : s.pc = l.pc 22) (yes : s.getReg .x10 = 1)
   rw [f.snapshot,if_neg good] at whereAt
   rw [f.snapshot] at size
   have eq : k = 15+j+8 := by rw [le,size]; split <;> rfl
-  obtain ⟨_,run⟩ := Walk.remove (pre.trans test) all eq
+  have run := remove_unit (pre.trans test) all eq
   have r := tail_run (l := l) (n := 2) (by rw [here]; cases l <;> decide +kernel)
     test (by rw [size]; split <;> decide)
   have ok : Walk.ownerCheck (suffix l) 8 u.pc := by rw [whereAt]; cases l <;> decide +kernel
   rw [eq]
-  exact combine (combine ⟨_,q⟩ r) (tail_run ok run le_rfl)
+  exact combine (combine q r) (tail_run ok run le_rfl)
 
 #print axioms continued
 #print axioms short_return

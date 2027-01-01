@@ -28,7 +28,6 @@ structure Exit (E t : MachineState) (o : Option (Tree × Tree)) : Prop where
     TopCall.pair t = KeygenTie.narrow (scanFull.pair a) ∧
     ∀ i, 2 ≤ i → i < 824 → Signer.SaveTop.Source (Signer.SaveTop.source t i)
   pair_tree : ∀ a, o = some a → atPair t a
-  miss : o = none → t.getReg .x10 = 0
 
 variable {E s t : MachineState} {im : Image} {b : Word} {T : Leaves}
   {A H : Heap} {o : Option (Tree × Tree)}
@@ -106,7 +105,7 @@ theorem Offer.finish (v : Offer b E s o) (code : TopCall.Code im b) :
   obtain ⟨t,k,path,bound,out⟩ := code.finish v.stop v.kept.saved
   refine ⟨t,k,path,bound,out.pc.trans rfl,
     v.kept.move (out.regs _ (by decide)) (out.regs _ (by decide))
-      (fun p _ => getMem_of_mem out.mem p),?_,?_,?_⟩
+      (fun p _ => getMem_of_mem out.mem p),?_,?_⟩
   · rintro a rfl
     obtain ⟨ls,rs,li,ri⟩ := v.access rfl
     have left := out.regs .x17 (by decide)
@@ -123,9 +122,6 @@ theorem Offer.finish (v : Offer b E s o) (code : TopCall.Code im b) :
   · rintro a rfl
     exact atPair_congr out.mem (out.regs .x17 (by decide)) (out.regs .x18 (by decide))
       (v.pair_tree a rfl)
-  · intro miss
-    subst o
-    exact out.flag
 
 #print axioms State.offer
 #print axioms Offer.finish

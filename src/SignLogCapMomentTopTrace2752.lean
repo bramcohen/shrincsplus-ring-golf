@@ -1,6 +1,7 @@
 import SignLogCapMomentWitness2752
 import SignLogHT3LeafEntry2752
 import SignLogCapTopBack2752
+import SignLogCapTopStatus2752
 import SignLogMatchedBlocks
 import SignLogTraceReplay2752
 
@@ -60,7 +61,7 @@ private theorem root_none {sk : SecretKey} {h : Hash}
 private theorem top_exit_packed (sk : SecretKey) (m : Message) (h : Hash)
     {L t : MachineState}
     (front : Top.Mem.SignerHeap.Front (tailEntry sk m) L)
-    (out : Top.Mem.SignerHeap.Exit L t
+    (out : Top.Mem.SignerHeap.Status L t
       (evalWithAnswerFn h (Top.fullPass (Top.Mem.SignerHeap.inputLeaves h sk)))) :
     PackedTopBack (tailEntry sk m) t
       (match evalWithAnswerFn h (topTree sk) with
@@ -71,7 +72,7 @@ private theorem top_exit_packed (sk : SecretKey) (m : Message) (h : Hash)
     have zero := out.miss (root_none e)
     exact ⟨top_zero out.pc zero, fun hit => (hit zero).elim⟩
   | some p =>
-    obtain ⟨_, same, chosen, kept⟩ := out.success front e
+    obtain ⟨_, same, chosen, kept⟩ := out.toExit.success front e
     obtain ⟨back, span⟩ := BootProof.top_of_front out.pc chosen kept
     exact BootProof.packed_of_top_back back (fun _ => ⟨same, e, span⟩)
 
@@ -88,7 +89,7 @@ theorem top_call_trace (sk : SecretKey) (m : Message) (h : Hash) :
          | none => fun _ => 0) t := by
   dsimp only
   obtain ⟨L, s, d, front, seek, first, hd, _⟩ := Top.Mem.SignerHeap.signer_seek sk m h
-  have sim := Top.Mem.SignerHeap.walk
+  have sim := Top.Mem.SignerHeap.walk_status
     (top_blocks SignerLog.matched_blocks) (top_call SignerLog.top_call_code) seek
   obtain ⟨t, _, n, out, _, hn, last⟩ :=
     top_path h SignerLog.code_length sim (fun _ _ _ result _ => result.pc)

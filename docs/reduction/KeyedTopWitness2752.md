@@ -46,3 +46,20 @@ of `plan.tree`, with `Option.map narrow` adding no queries. Thus the
 ordered top-tree list is a prefix of actual complete keygen queries.
 This is the §2.1 remark of the worked argument, on the precise
 `Local.sim` interface at the common base.
+
+## Supplier integration
+
+Carbon-3's follow-up at `c81da63030ed496a9f483a0be8a6a289fb89fd97`
+identifies `BootProof.common_price` on opus-b1's walk branch at
+`96227071a89aaa1d1d9a8da492ea6725ae28c081`. Its allowance is
+609051 blocks and 7299987591 ordinary cycles. The keyed theorem uses
+that exact allowance. The retargeted segment is then passed to
+`Reserve.WalkAtTop`, the statement of CERT.8.2.ASM. The counted
+lower producer comes from `lower_supply`. The owner proof follows by
+`OwnerStart.owner` from the walk for the same tree, mark and slot.
+
+The merge keeps the common-base 206-cycle OfferLoop bound. It
+incorporates the shared `Status` and `LivePath.until_return` proofs.
+The two Status constructors now carry the existing `pair_tree`
+field. The miss case proves the field vacuously. The hit case takes
+the original proof from the same heap walk, as in `walk`.
