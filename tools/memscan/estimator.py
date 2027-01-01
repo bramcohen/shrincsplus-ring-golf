@@ -59,6 +59,17 @@ for r in rows:
         r=(m,max(r[1],e),r[2],r[3],'analogy: same-letter measured sibling(s) %s GiB'%('/'.join('%.1f'%(a/1024) for a in sorted(v))),r[5],r[6])
     out.append(r)
 rows=out
+# --- shape analogy: Uniform2754PairedHighStep<N> / StepU<N> share the source shape (24 'decide +kernel' lines, same limits) of the measured Step9 / StepU64
+out=[]
+for r in rows:
+    m=r[0]
+    if r[4]!='measured(Linux)':
+        ref=None
+        if re.fullmatch(r'Uniform2754PairedHighStep\d',m): ref='Uniform2754PairedHighStep9'
+        elif re.fullmatch(r'Uniform2754PairedHighStepU\d+',m): ref='Uniform2754PairedHighStepU64'
+        if ref: r=(m,max(r[1],known[ref]),r[2],r[3],'analogy: same source shape as measured '+ref.replace('Uniform2754PairedHigh',''),r[5],r[6])
+    out.append(r)
+rows=out
 rows.sort(key=lambda r:-r[1])
 with open('estimates.tsv','w') as o:
     o.write('module\test_peak_MiB\tload_MiB\tkernel_s\tbasis\ttrans_import_src_MiB\tstatic_score\n')
