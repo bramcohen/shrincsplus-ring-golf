@@ -20,7 +20,8 @@ set_option maxHeartbeats 1300000
 
 def Extra (t : MachineState) : Outcome → Prop
   | .retry x => HalfIndexed 1 rootShapes.1 rootShapes.2 x
-  | .picked _ _ => Lists t ∧ Records t ∧ InList t 2 (t.getReg .x17) ∧ InList t 3 (t.getReg .x18)
+  | .picked a c => Lists t ∧ Records t ∧ InList t 2 (t.getReg .x17) ∧
+      InList t 3 (t.getReg .x18) ∧ atPair t (a, c)
 
 theorem root_indexed (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T : Leaves)
     {s : MachineState} {x : Half}
@@ -112,11 +113,20 @@ theorem root_indexed (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T :
           have li := slot_in nX (by decide) (by omega) p1
           have ri := slot_in nY (by decide) (by omega) p2
           refine ⟨Lists.congr (s := t) rfl (store_lists st),
-            Records.congr (s := t) rfl (store_records st (links_start ix)),?_,?_⟩
+            Records.congr (s := t) rfl (store_records st (links_start ix)),?_,?_,?_⟩
           · rw [MachineState.getReg_setPC,t17]
             exact li
           · rw [MachineState.getReg_setPC,t18]
             exact ri
+          · refine ⟨?_, ?_⟩
+            · rw [MachineState.getReg_setPC, t17]
+              have ap := atPick k.wl h.left ix.1 p1
+              rw [k.tl] at ap
+              exact atTree_congr rfl ap
+            · rw [MachineState.getReg_setPC, t18]
+              have ap := atPick k.wr h.right ix.2.1 p2
+              rw [k.tr] at ap
+              exact atTree_congr rfl ap
   · rintro u o cost ⟨_,_,_,_,_,_,post,_,_⟩ _
     exact post
 
