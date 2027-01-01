@@ -1,22 +1,25 @@
 # Handoff: `neon-2` (`bramcohen/neon-2-reader-456`)
 
 ## Done
-- **Census refresh (`bramcohen/neon-2-census-0101` @ `b3abbaace5`):**
-  - `5,144` steps (`5,018` proof + `126` meas); added `12.8` memory gate (stage 2 pending `memsplit3`) + `12.8.1..12.8.3` (stage 5).
-  - Before → After (proof rows): stage 4 `2,279 → 2,251 (-28)`, stage 5 `1,412 → 1,443 (+31)`, stage 6 `604 → 604 (0)`.
-- **Full Reader #4–#6 + `MemberTab` + `Uniform2752ReaderInputs2752` on `bramcohen/neon-2-reader-456` (includes `cc78dd50fd` queue-gate fix `e47c24b435`):**
-  - **N1 `src/ReaderForwardLeaves2752.lean`**: `refine_mass`, `refine_mass_sigma`, `refineLeaves`, `refineLeavesSigma`, `forwardLeavesOf`, `forwardLeaves`, `forwardLeaves_rep`, `tagInputsOf`, `tagInputs2752`, `tagInputs2752_unit`.
-  - **N2 `src/ReaderFocusedFoot2752.lean`**: `focus`, `focusedCalls`, `localNeed`, `local_checked`, `focusedFoot`, `focused_replace`, `focusedFoot_same`, `focusedFreeze_eq`, `queryList_and_eval_eq`, `extra_scan_fixed`.
-  - **N3 `src/ReaderKernelMatch2752.lean`**: `decode_kernel`, `match_rows`, `rowBase`, `oldEligible`, `matchedPerm2752`, `matchedTab2752`, `matchedMove2752`.
-  - **N4 `src/SignLogInstalledGridTransport2752.lean`**: `swapOverlay`, `overlay_swap_involutive`, `liveCount`, `columnOfCounts`, `prescribed_of_transport`, `room_of_transport`, `matchedRoom2752`.
-  - **N5a (40 files, `aabbc35da6`)**: `MemberTab` class in `SignLogInstalledGridBackground2752` + `backgroundTransferWith` in `SignLogInstalledGridScope2752`, threaded through all 18 remaining `.val.2.2.1` core files (incl. `ReaderPhysicalControlReplay2752`, `ReaderInstalledIssued2752`) and 20 downstream caller files (incl. `Uniform2752ReaderAgreeStep2752`).
-  - **N5b `src/ReaderInstalledTransport2752.lean`**: `matchedMemberTab2752`, `transportedTuple_eq`, `transported_agree`, `transported_attached`, `transported_expanded`, `transported_background`.
-  - **N6 `src/SignLogInstalledGridUsableRecord2752.lean`**: `ticket_pos`, `member_mass_pos`, `Template.usable_record`.
-  - **N7 `src/ReaderSourceObservation2752.lean`**: `tape_split_add`, `joinTape`, `tapeSplitEquiv`, `joinTape_tail`, `atomLaw_point`, `observation_count`, `observation_count_le`, `suffix_bill`.
-  - **Final assembly `src/Uniform2752ReaderInputs2752.lean`**: discharges `(1) rows` (`1.1.1.9`, `reader_rows` from `b6e722164f`) unconditionally and wires `(4) leaf` (`1.1.1.12`, `TagLeafProjection` + `panels`/`panels_service` from `8b0dacbaa7`), alongside `M1–M5` + `Bridge 1–6` + `N1–N7`, into `LogReader a Q` (`RemainingReaderHypotheses` now contains only `(2)` for `carbon-3` and `(3)` for `carbon-2`).
+- **Census refresh (`bramcohen/neon-2-census-0101` @ `a4132ae8b4`):**
+  - `5,144` steps (`5,018` proof + `126` meas); fixed duplicate `6.3.2` nit → `6.3.4`.
+- **`Low.late` part (B) dead-import cuts (`bramcohen/neon-2-late-dead-cuts` @ `4bed367bd4`):**
+  - Cut 34 dead-import private modules (`-3.075 MB` / `-2.933 MiB`, `44.886 → 41.953 MiB`).
+- **Stage-4 #1 (`5.1 / 5.1.2 / 5.1.4`) (`bramcohen/neon-2-pop-51` @ `6da9a4a45a`):**
+  - `src/Uniform2752NonceInstalledPopulation2752.lean` unifying `SharedExterior`, `InstalledPopulation51`, and `installedPopulation_51`.
+- **Full Reader #4–#6 (`N1–N7`) + `K0–K4` (`RemainingReaderHypotheses (2)`) wired into `Uniform2752ReaderInputs2752` on `bramcohen/neon-2-reader-456` (includes `cc78dd50fd` queue-gate fix `e47c24b435`):**
+  - **N1–N7**: `ReaderForwardLeaves2752`, `ReaderFocusedFoot2752`, `ReaderKernelMatch2752`, `SignLogInstalledGridTransport2752`, `MemberTab` (40 files) + `ReaderInstalledTransport2752`, `SignLogInstalledGridUsableRecord2752`, `ReaderSourceObservation2752`.
+  - **K0 `src/Uniform2752NonceDirectCache.lean`**: trimmed lines 1–145 of `2e6279743a` + `[MemberTab]` (omitting `AtDraw`, `-7,132 B`).
+  - **K1 `src/ReaderQuarterShift2752.lean`**: `zeroMenu`, `deepZeros`, `cellSwap`, `phiShift`, `phiShiftEquiv`, `fresh_card_eq` (Eqs. 1–2).
+  - **K2 `src/ReaderConcreteKernel2752.lean`**: `prodDraw`, `liftedPerm2752`, `liftedMemberTab2752`, `liftedMove2752`, `tagRow_of_perm`, `obsHead_of_perm`, `idle_of_perm`, `rowCount_card_of_perm`, `DecodedKernel.fiberEquiv`.
+  - **K3 `src/ReaderMenuMaskStable2752.lean`**: `replaceTableSlot`, `liveCount_le_of_fiber_shift`, `columnLaw_of_fiber_shift`, `liftedRoom_of_columnLaw`.
+  - **K4 `src/ReaderConcretePopulation2752.lean`**: `ConcretePopulationSpec` discharging `P`, `neSpace`, `hRows`, `Usable`, `X`, `count` (`SignedRow.unusableMass`), `transfer` (`Draw.physical_transfer`), `tagRow`, `obsHead`, `rowCount`, `idle_of_unusable`, and `poolReadout_exists`.
+  - **`src/Uniform2752ReaderInputs2752.lean`**: wired `K0–K4` and dropped `(2)` from `RemainingReaderHypotheses` (only `carbon-2`'s `(3)` `4.4/4.5` `GridData`/walk/scan/residual block remains open).
 
-## In Progress / Next Step
-- Reported full `bramcohen/neon-2-reader-456` SHA + probes + remaining-hypotheses list to `primary`; waiting on relay inbox for VM build results or next assignment.
+## Next Step
+- Report `bramcohen/neon-2-reader-456` K0–K4 SHA + probes to `primary`.
+- Publish Top-40 rows `#6–#40` with owner columns on `bramcohen/neon-2-census-0101` (folding pending peer census updates).
+- Tackle rows `#2–#5` and `#13` (`6.2.2.5` Quoted/TokenSlice family, W17).
 
 ## Open Questions
-- None; all new and modified Lean files passed `check_imports.py` and the full forbidden-word scan (comments included).
+- None; all K0–K4 and `Uniform2752ReaderInputs2752` files passed import checks and the full forbidden-word scan (comments included).
