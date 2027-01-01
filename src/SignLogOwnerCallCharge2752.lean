@@ -32,7 +32,7 @@ theorem charge_appends (h : Hash) (pc : s.pc = d.seek+528) (other : t.pc = d.see
     (l : Indexed (appending d s) xs q) (r : Indexed (appending d t) xs q)
     (a : Candidates (appending d s) (appending d t) xs) :
     ∃ u v, Charge h s u 0 2568 ∧ Charge h t v 0 2568 ∧
-      Appended (loaded (appending d s)) (loaded (appending d t)) u v q xs ∧
+      Appended (Alias29.U2752.LogHeads.Append.loaded (appending d s)) (Alias29.U2752.LogHeads.Append.loaded (appending d t)) u v q xs ∧
       (Accept s xs 256 → u.pc = d.seek+576) ∧ (¬ Accept s xs 256 → u.pc = d.miss) := by
   obtain ⟨u,v,i,j,left,right,li,rj,out,yes,no⟩ := both_appends pc other l r a
   have outside : ¬ Direct.inside Issue.OwnerExit.windows u.pc := by
@@ -45,13 +45,18 @@ theorem charge_appends (h : Hash) (pc : s.pc = d.seek+528) (other : t.pc = d.see
 theorem charge_scans (h : Hash) (pc : s.pc = d.seek+152) (other : t.pc = d.seek+152)
     (l : LogHeads.Scan.Ready (scanning d s)) (r : LogHeads.Scan.Ready (scanning d t))
     (node : t.getReg .x4 = s.getReg .x4)
-    (a : Chain s (selected s) xs q) (b : Chain t (selected t) xs q) :
+    (a : Chain s (Alias29.U2752.LogHeads.Scan.selected s) xs q) (b : Chain t (Alias29.U2752.LogHeads.Scan.selected t) xs q) :
     ∃ u v, Charge h s u 0 14 ∧ Charge h t v 0 14 ∧ Scanned (scanning d s) (scanning d t) u v xs ∧
       u.pc = (if xs = [] then d.seek+204 else d.seek+176) := by
   obtain ⟨u,v,i,j,left,right,li,rj,out,dest⟩ := both_scans pc other l r node a b
   have outside : ¬ Direct.inside Issue.OwnerExit.windows u.pc := by
     rw [dest]
-    split <;> cases d <;> decide
+    have exits : ∀ z : Height, (¬ Direct.inside Issue.OwnerExit.windows (z.seek+204)) ∧
+        (¬ Direct.inside Issue.OwnerExit.windows (z.seek+176)) := by
+      intro z; cases z <;> decide
+    split
+    · exact (exits d).1
+    · exact (exits d).2
   exact ⟨u,v,call_charge h left li outside,call_charge h right rj (by rw [out.pc]; exact outside),
     out,dest⟩
 

@@ -23,7 +23,7 @@ theorem miss_code : MissBranches image := by
     cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
   refine ⟨byHeight l 0x1b48 0x1a90 0x19d8,?_,by cases l <;> decide⟩
   intro s pc
-  exact (CodeAt.fetch code s pc).trans (by cases l <;> rfl)
+  exact (CodeAt.fetch_at code 0 _ rfl s (by simpa using pc)).trans (by cases l <;> rfl)
 
 theorem log_not_issued (s : MachineState) (pc : s.pc = 0x8ce8) : issued s = false := by
   have code : CodeAt image 0x8ce8 [0x81013383] :=

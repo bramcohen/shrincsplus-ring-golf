@@ -133,7 +133,7 @@ theorem stored_root (h : Table s n m) (f : Fresh s v a n m) (r : Receipt s v a) 
   · rw [hm _ (by omega), ← pos, entry.right]
   · rw [hm _ (by omega), ← pos, entry.label]
   · rw [hm _ (by omega), ← pos, entry.twin]; rfl
-  · rw [gm, if_neg (by rw [fx4]; exact nx), early z (.inr hi) last]
+  · rw [gm, if_neg (by rw [fx4]; exact nx), early z hi last]
   · rw [gm, if_neg (by rw [fx4]; intro e; have := congrArg BitVec.toNat e; simp at this; omega)]
     exact r.tree
 
@@ -188,7 +188,7 @@ def Far (s : MachineState) (z : Word) : Prop :=
 
 /-- The matched pair at a root child: pair call, reply, store head, helper call, indexed append,
 END store, resume branch. -/
-theorem root_new (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
+theorem root_paid (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
     (pair : PairReady s) (table : HT3.Matched.Table s n m)
     (near : TopHash.parent s = s.getReg .x6) (low : 0x2060 ≤ (s.getReg .x4).toNat)
     {xs : List Word} {d : Word}
@@ -202,6 +202,7 @@ theorem root_new (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
     (few : xs.length < 256) (dsep : alignToDword d ≠ s.getReg .x4) :
     ∃ t k u, Prefix image h (stop l) s t k ∧ TracePrefix h (stop l) s t k [request s] ∧
       k ≤ 10 * xs.length + 59 ∧
+      FixedSegment image h (Eq t) s (request s).blocks (10 * xs.length + 76) ∧
       t.pc = OwnerMatched.destination (seekPC l) (matched l) (s.getReg .x7) ∧
       t.getReg .x8 = TopHash.slot s ∧
       t.getReg .x16 = (if s.getReg .x7 = 0 then TopHash.slot s + 32 else s.getReg .x7 - 1) ∧
@@ -214,7 +215,7 @@ theorem root_new (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
   let y := TopHash.pairResult s base a
   let w := TopHash.headed y base
   let A := appending l w
-  obtain ⟨p,q⟩ := pair_call' h pc pair
+  obtain ⟨p,q,paid⟩ := pair_call_paid h pc pair
   obtain ⟨run,next,data⟩ := pair.reply_shared (Tip.site l).pair (pc.trans at_entry.symm) a
   obtain ⟨space,yslot,ymod⟩ := table.space.move data.toFrame
   have pos : z.pc = loc (seekPC l) (matched l+14) := by
@@ -359,7 +360,7 @@ theorem root_new (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
     cases l <;> decide
   obtain ⟨tf,steps,wf⟩ := OwnerMatched.finish (Tip.site l) tpos frame1
   have okT : Walk.test (tailBlocks l) 6 t1.pc := by rw [tpos]; cases l <;> decide +kernel
-  have done := (Walk.transfer l (tail_old l) (tail_new l) okT steps (charge_le' _)).2
+  obtain ⟨finish,done⟩ := (Walk.transfer l (tail_old l) (tail_new l) okT steps (charge_le' _))
   -- the virtual exit
   let v' := (LogHeads.oldNext l w).setPC (loc (seekPC l) (matched l + 54))
   have frameV : TopTwins.Frame v' := by
@@ -369,8 +370,11 @@ theorem root_new (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
   let u := (g.setReg .x1 (tf.getReg .x1)).setReg .x9 (tf.getReg .x9)
   have st := OwnerMatched.stored_root table fr rc wg low (tf.getReg .x1) (tf.getReg .x9)
   obtain ⟨x,y2⟩ := (LogHeads.StoreSite.Quiet.join (LogHeads.StoreSite.Quiet.join (LogHeads.StoreSite.Quiet.join (LogHeads.StoreSite.Quiet.join q1 s1.2) s2.2) s3.2) done).sound h
-  refine ⟨tf,_,u,p.trans x,q.trans y2,?_,?_,?_,?_,st,?_,?_⟩
+  refine ⟨tf,_,u,p.trans x,q.trans y2,?_,?_,?_,?_,?_,st,?_,?_⟩
   · have := charge_le' (t1.getReg .x7)
+    omega
+  · apply fixed_tail paid ((((r1.trans s1.1).trans s2.1).trans s3.1).trans finish)
+    have := charge_le' (t1.getReg .x7)
     omega
   · rw [wf.pc,t1x7]
   · rw [wf.regs .x8 (by decide),t1x8]
@@ -422,5 +426,32 @@ theorem root_new (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
         rfl
       · rw [if_neg z4, if_neg z4, t1m, WordMem.setWord32_eq, MachineState.getMem_setMem_ne za]
         rfl
+
+#print axioms root_paid
+
+theorem root_new (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
+    (pair : PairReady s) (table : HT3.Matched.Table s n m)
+    (near : TopHash.parent s = s.getReg .x6) (low : 0x2060 ≤ (s.getReg .x4).toNat)
+    {xs : List Word} {d : Word}
+    (chain : LogHeads.Append.Chain s (LogHeads.Append.pointer s (s.getReg .x4 + 8) +
+      BitVec.ofNat 64 (4 * ((h (request s)).toNat % 2^120 % m))) xs d)
+    (cells : Far s (alignToDword (LogHeads.Append.pointer s (s.getReg .x4 + 8) +
+      BitVec.ofNat 64 (4 * ((h (request s)).toNat % 2^120 % m)))) ∧
+      ∀ p ∈ xs, Far s (alignToDword (p + 28)))
+    (nodes : ∀ p ∈ xs, Far s p ∧ Far s (p + 8) ∧
+      (s.getMem p ≠ (h (request s)).extractLsb' 0 64 ∨ s.getMem (p + 8) ≠ TopHash.high (h (request s))))
+    (few : xs.length < 256) (dsep : alignToDword d ≠ s.getReg .x4) :
+    ∃ t k u, Prefix image h (stop l) s t k ∧ TracePrefix h (stop l) s t k [request s] ∧
+      k ≤ 10 * xs.length + 59 ∧
+      t.pc = OwnerMatched.destination (seekPC l) (matched l) (s.getReg .x7) ∧
+      t.getReg .x8 = TopHash.slot s ∧
+      t.getReg .x16 = (if s.getReg .x7 = 0 then TopHash.slot s + 32 else s.getReg .x7 - 1) ∧
+      LogHeap.Logical.Stored s u (h (request s)) n m none ∧
+      RegsPreserved LogHeads.Append.clobber u t ∧
+      t.mem = (u.setWord32 d ((TopHash.slot s).truncate 32)).mem := by
+  obtain ⟨t,k,u,p,q,b,_,r⟩ := root_paid h pc pair table near low chain cells nodes few dsep
+  exact ⟨t,k,u,p,q,b,r⟩
+
+#print axioms root_new
 
 end Alias29.U2752.SignerLog.Scan.PathWindow.Matched

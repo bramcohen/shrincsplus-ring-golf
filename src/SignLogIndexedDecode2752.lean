@@ -69,7 +69,7 @@ theorem ScanAt.attached (live : ScanAt entry tree h mark fs i j s)
     fun x hx => (Stores.attached_frame' pay.pc base run x hx).trans (pay.memory x)⟩
   · rw [ix,pay.counter,show 2^25 - (2^25-(i+1)) = i+1 by omega]
   · have bound := live.paid
-    rw [paid, pay.outside _ (by unfold Signer.Scan.Outside; decide), BitVec.toNat_add,
+    rw [paid, pay.outside _ (by unfold Alias29.U2752.Signer.Scan.Outside; decide), BitVec.toNat_add,
       show (1 : Word).toNat = 1 from rfl]
     omega
 
