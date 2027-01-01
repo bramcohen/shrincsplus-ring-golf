@@ -1,28 +1,33 @@
-import SourceFinalCheck2752
+import SourceLowLoad00_04_2752
+import SourceLowLoadT05_2752
+import SourceLowLoadT06_2752
+import SourceLowLoadT07_2752
+import SourceLowLoadT08_2752
+import SourceLowLoadT09_2752
 
-/-! Per-load `decide +kernel` certificate for load `q = 6` (`t = 5`), covering both direct
-(`zeroNat 5`) and walk (`finalWidths 5`). Timed probe module for VM scheduling. -/
+/-! **L.1.1**: `finalRow t = true` for all `t : Fin 28` with `t.val < 10` (`q = 1..10`),
+assembled with zero kernel work from per-load leaf modules. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752
 set_option autoImplicit false
-set_option maxHeartbeats 3200000
-set_option maxRecDepth 26000
-set_option exponentiation.threshold 65536
 
-set_option profiler true in
-theorem directLoad06 :
-    decide (zeroNat 5 * 2^512 ≤ directLimit 5 * directDen 5) = true := by
-  decide +kernel
+theorem finalRow06 : finalRow 5 = true := finalRow_t05
 
-set_option profiler true in
-theorem walkLoad06 : finalWidths 5 = true := by
-  decide +kernel
+theorem finalRow_loads_00_09 : ∀ t : Fin 28, t.val < 10 → finalRow t = true := by
+  rintro ⟨v, hv⟩ hlt
+  have hcases : v = 0 ∨ v = 1 ∨ v = 2 ∨ v = 3 ∨ v = 4 ∨
+      v = 5 ∨ v = 6 ∨ v = 7 ∨ v = 8 ∨ v = 9 := by omega
+  rcases hcases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact finalRow_t00
+  · exact finalRow_t01
+  · exact finalRow_t02
+  · exact finalRow_t03
+  · exact finalRow_t04
+  · exact finalRow_t05
+  · exact finalRow_t06
+  · exact finalRow_t07
+  · exact finalRow_t08
+  · exact finalRow_t09
 
-theorem finalRow06 : finalRow 5 = true := by
-  unfold finalRow
-  rw [if_pos (by decide), if_pos (by decide), directLoad06, walkLoad06]
-  rfl
-
-#print axioms directLoad06
-#print axioms walkLoad06
 #print axioms finalRow06
+#print axioms finalRow_loads_00_09
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752
