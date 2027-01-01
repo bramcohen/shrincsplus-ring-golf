@@ -254,6 +254,17 @@ variable {D : Finset Query}
 variable (s : Submission) (sk : SecretKey) (tree : Sample D → MachineState)
   (mark : Sample D → Mark)
 
+/-- Agreement through a first hit transports both existence and its least index. -/
+theorem firstHit_eq_of_prefix {P Q : ℕ → Prop} (p : ∃ n, P n)
+    (agree : ∀ n ≤ Nat.find p, P n ↔ Q n) :
+    ∃ q : ∃ n, Q n, Nat.find q = Nat.find p := by
+  have hit : Q (Nat.find p) := (agree _ le_rfl).mp (Nat.find_spec p)
+  let q : ∃ n, Q n := ⟨Nat.find p, hit⟩
+  refine ⟨q, le_antisymm (Nat.find_min' q hit) ?_⟩
+  apply Nat.le_of_not_gt
+  intro earlier
+  exact Nat.find_min p earlier ((agree _ earlier.le).mpr (Nat.find_spec q))
+
 /-- Keygen-conditioned coordinate-cylinder and stopping-time trace invariants (`Carbon3StageCoupling.md`
 §2.1.2). Parameterized over `(S_key, v_key, tree₀, mark₀)` until `opus-d1`'s keyed `kread`/`keyView`
 `TraceData` lands. -/
@@ -279,14 +290,18 @@ structure StageTraceCyl {α : Type} (top : OracleComp HashSpec α) (m : Message)
     scanQuery s sk i (m, g) ∈ readBefore s sk m (st.tScan g).val g
   htScan_ge : ∀ g, Cyl S_key v_key g → liveAt s sk tree mark i (m, g) = some j →
     cutTime s sk (readyOf s sk tree mark) i (m, g) ≤ (st.tScan g).val
-  hstop_scan : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tScan g₁).val =
-    runAt s sk (m, g₂) (st.tScan g₁).val → st.tScan g₂ = st.tScan g₁
-  hstop_ht2 : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT2 g₁).val =
-    runAt s sk (m, g₂) (st.tHT2 g₁).val → st.tHT2 g₂ = st.tHT2 g₁
-  hstop_ht1 : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT1 g₁).val =
-    runAt s sk (m, g₂) (st.tHT1 g₁).val → st.tHT1 g₂ = st.tHT1 g₁
-  hstop_ht0 : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT0 g₁).val =
-    runAt s sk (m, g₂) (st.tHT0 g₁).val → st.tHT0 g₂ = st.tHT0 g₁
+  hstop_scan : ∀ g₁ g₂,
+    (∀ n ≤ (st.tScan g₁).val, runAt s sk (m, g₁) n = runAt s sk (m, g₂) n) →
+    st.tScan g₂ = st.tScan g₁
+  hstop_ht2 : ∀ g₁ g₂,
+    (∀ n ≤ (st.tHT2 g₁).val, runAt s sk (m, g₁) n = runAt s sk (m, g₂) n) →
+    st.tHT2 g₂ = st.tHT2 g₁
+  hstop_ht1 : ∀ g₁ g₂,
+    (∀ n ≤ (st.tHT1 g₁).val, runAt s sk (m, g₁) n = runAt s sk (m, g₂) n) →
+    st.tHT1 g₂ = st.tHT1 g₁
+  hstop_ht0 : ∀ g₁ g₂,
+    (∀ n ≤ (st.tHT0 g₁).val, runAt s sk (m, g₁) n = runAt s sk (m, g₂) n) →
+    st.tHT0 g₂ = st.tHT0 g₁
   hsucc3_meas : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT2 g₁).val =
     runAt s sk (m, g₂) (st.tHT2 g₂).val → (succ3 g₁ ↔ succ3 g₂)
   hsucc2_meas : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT1 g₁).val =
@@ -594,9 +609,9 @@ theorem fiber_is_cylinder_2 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       (fun n hn => (hrun_read n hn).1) (fun n hn => (hrun_read n hn).2)
       hagree hstar.2.2.2.1 hcut_le
     have htScan_eq : st.tScan g = st.tScan g_star :=
-      H.hstop_scan g_star g (hrun_read _ htScan_le).1.symm
+      H.hstop_scan g_star g (fun n hn => (hrun_read n (hn.trans htScan_le)).1.symm)
     have htHT2_eq : st.tHT2 g = st.tHT2 g_star :=
-      H.hstop_ht2 g_star g (hrun_read _ le_rfl).1.symm
+      H.hstop_ht2 g_star g (fun n hn => (hrun_read n hn).1.symm)
     have htr_at : ∀ n ≤ (st.tHT2 g_star).val,
         transcriptBefore s sk m n g = transcriptBefore s sk m n g_star := by
       intro n hn
@@ -697,11 +712,11 @@ theorem fiber_is_cylinder_1 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       (fun n hn => (hrun_read n hn).1) (fun n hn => (hrun_read n hn).2)
       hagree hstar.2.2.2.1 hcut_le
     have htScan_eq : st.tScan g = st.tScan g_star :=
-      H.hstop_scan g_star g (hrun_read _ htScan_le).1.symm
+      H.hstop_scan g_star g (fun n hn => (hrun_read n (hn.trans htScan_le)).1.symm)
     have htHT2_eq : st.tHT2 g = st.tHT2 g_star :=
-      H.hstop_ht2 g_star g (hrun_read _ htHT2_le).1.symm
+      H.hstop_ht2 g_star g (fun n hn => (hrun_read n (hn.trans htHT2_le)).1.symm)
     have htHT1_eq : st.tHT1 g = st.tHT1 g_star :=
-      H.hstop_ht1 g_star g (hrun_read _ le_rfl).1.symm
+      H.hstop_ht1 g_star g (fun n hn => (hrun_read n hn).1.symm)
     have htr_at : ∀ n ≤ (st.tHT1 g_star).val,
         transcriptBefore s sk m n g = transcriptBefore s sk m n g_star := by
       intro n hn
@@ -809,13 +824,13 @@ theorem fiber_is_cylinder_0 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       (fun n hn => (hrun_read n hn).1) (fun n hn => (hrun_read n hn).2)
       hagree hstar.2.2.2.1 hcut_le
     have htScan_eq : st.tScan g = st.tScan g_star :=
-      H.hstop_scan g_star g (hrun_read _ htScan_le).1.symm
+      H.hstop_scan g_star g (fun n hn => (hrun_read n (hn.trans htScan_le)).1.symm)
     have htHT2_eq : st.tHT2 g = st.tHT2 g_star :=
-      H.hstop_ht2 g_star g (hrun_read _ htHT2_le).1.symm
+      H.hstop_ht2 g_star g (fun n hn => (hrun_read n (hn.trans htHT2_le)).1.symm)
     have htHT1_eq : st.tHT1 g = st.tHT1 g_star :=
-      H.hstop_ht1 g_star g (hrun_read _ htHT1_le).1.symm
+      H.hstop_ht1 g_star g (fun n hn => (hrun_read n (hn.trans htHT1_le)).1.symm)
     have htHT0_eq : st.tHT0 g = st.tHT0 g_star :=
-      H.hstop_ht0 g_star g (hrun_read _ le_rfl).1.symm
+      H.hstop_ht0 g_star g (fun n hn => (hrun_read n hn).1.symm)
     have htr_at : ∀ n ≤ (st.tHT0 g_star).val,
         transcriptBefore s sk m n g = transcriptBefore s sk m n g_star := by
       intro n hn
@@ -957,7 +972,7 @@ theorem post_setup_subcylinders {m : Message}
     (hsetup_le : ∀ g, Cyl S₀ v₀ g →
       runBlocks s sk (m, g) (tEntry g).val - runBlocks s sk (m, g) (tStart g).val ≤ setup_s)
     (hstop_entry : ∀ g₁ g₂, Cyl S₀ v₀ g₁ → Cyl S₀ v₀ g₂ →
-      runAt s sk (m, g₁) (tEntry g₁).val = runAt s sk (m, g₂) (tEntry g₁).val →
+      (∀ n ≤ (tEntry g₁).val, runAt s sk (m, g₁) n = runAt s sk (m, g₂) n) →
       tEntry g₂ = tEntry g₁)
     {n_entry : Fin (CYCLE_LIMIT + 1)} {tr_setup : Tr D} {g₁ : D → BitVec 256}
     (hg₁ : Cyl S₀ v₀ g₁ ∧ tEntry g₁ = n_entry ∧
@@ -995,7 +1010,9 @@ theorem post_setup_subcylinders {m : Message}
         exact hcyl ⟨q, Finset.mem_union_right _
           (by rw [htr₁, mem_domTr_transcriptBefore]; exact hq)⟩
       have hrr := runAt_and_readBefore_eq_of_agree s sk m (hcov _ g₁ hN) hagree le_rfl
-      have hte : tEntry g = tEntry g₁ := hstop_entry g₁ g hg₁.1 hc0 hrr.1.symm
+      have hte : tEntry g = tEntry g₁ :=
+        hstop_entry g₁ g hg₁.1 hc0 fun _ hn =>
+          (runAt_and_readBefore_eq_of_agree s sk m (hcov _ g₁ hN) hagree hn).1.symm
       have htr : transcriptBefore s sk m (tEntry g).val g = tr_setup := by
         rw [hte, ← hg₁.2.2]
         funext q
@@ -1316,6 +1333,7 @@ theorem expect_ordinal_coupled_le {Q I : Type}
 #print axioms fiber_is_cylinder_1
 #print axioms fiber_is_cylinder_2
 #print axioms stage3_slice_is_cylinder
+#print axioms firstHit_eq_of_prefix
 #print axioms post_setup_subcylinders
 #print axioms ordinalCouple_active_eq
 #print axioms ordinalUncouple_ordinalCouple
