@@ -146,6 +146,11 @@ title = "Bundle E (9.*) replay & cell-measure obligations feeding gridBounds_of_
 children = ["R.13.8.1", "R.13.8.2", "R.13.8.4", "R.13.8.5", "R.13.8.6", "R.13.8.7"]
 
 [[group]]
+id = "R.13.8.4"
+title = "Bundle E (9.3) offerCarry, Offered -> EligiblePaid, and PaidInactiveSuccess"
+children = ["R.9.3.A", "R.9.3.B", "R.9.3.C", "R.5.4.3.3.7"]
+
+[[group]]
 id = "R.13.2"
 title = "Concrete selector, posterior kernel, and rowCount (K0-K2)"
 children = ["R.13.2.1", "R.13.2.2"]
@@ -507,12 +512,12 @@ verdict = "SOUND"
 [[leaf]]
 id = "CERT.3.2.6.0"
 module = "SignLogCapMomentFresh2752"
-theorem = "hfresh_w_of_stages"
-statement = "sheet15Flow bridge and hfresh_w_of_stages reduction from hstage0..hstage3 (neon-1 @ 1082d4a3fb)"
+theorem = "hfresh_w_concrete"
+statement = "sheet15Flow bridge, hfresh_w_concrete (retargeted onto concrete trace, constancy discharged at neon-1 @ 6f82967f2b; earlier 4098878e7e SOUND by neon-3)"
 premises = ["CERT.3.2.1", "CERT.3.2.6.1", "CERT.3.2.6.2", "CERT.3.2.6.3", "CERT.3.2.6.4"]
 owner = "neon-1"
 est_days = 0.75
-sha = "1082d4a3fb"
+sha = "6f82967f2b"
 job = ""
 auditor = ""
 verdict = ""
@@ -586,27 +591,27 @@ verdict = ""
 id = "CERT.3.2.T"
 module = "SignLogCapMomentTrace2752"
 theorem = "concrete_signing_trace_partition"
-statement = "Concrete signing trace partition lemma feeding hdom (census 7.8.3.5; opus-d1-moment-tail @ c5f84a91a4, no premises)"
+statement = "Concrete signing trace partition lemma feeding hdom (census 7.8.3.5; opus-d1-moment-tail @ 400e72a1e8, trace data de2d11ae25, no premises)"
 premises = []
 owner = "opus-d1"
 est_days = 1.0
-sha = "c5f84a91a4"
+sha = "400e72a1e8"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "opus-e1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.3.2.8"
 module = "SignLogCapMomentSetup2752"
 theorem = "dominates_7_8_3_5"
-statement = "7.8.3.5 dominates (hdom): holds with equality by construction on opus-d1-moment-tail @ c5f84a91a4 (no premises; closing transition price moves to 3.2.2-3.2.7)"
+statement = "7.8.3.5 dominates (hdom): holds with equality by construction on opus-d1-moment-tail @ 400e72a1e8 (no premises; closing transition price moves to 3.2.2-3.2.7)"
 premises = []
 owner = "opus-d1"
 est_days = 1.0
-sha = "c5f84a91a4"
+sha = "400e72a1e8"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "opus-e1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.3.2.9"
@@ -739,46 +744,48 @@ verdict = ""
 id = "CERT.8.2.2"
 module = "SignLogCapWalkPhi2752"
 theorem = "holds_spend_and_offer_budget"
-statement = "Owner walk potential (SignLogCapWalkPhi2752 + SignLogCapWalkOfferLeft2752): Holds H (left H x) x, holds_initial, holds_spend, and callback budget premises of paid_edge (census 7.7.3.3.2.1, opus-b1-term77 @ 02b162d134, local rc 0)"
+statement = "Owner walk potential (SignLogCapWalkPhi2752 + SignLogCapWalkOfferLeft2752): Holds H (left H x) x, holds_initial, holds_spend, and callback budget premises of paid_edge (census 7.7.3.3.2.1, opus-b1-term77 @ 61ac1c934d, local rc 0)"
 premises = []
 owner = "opus-b1"
 est_days = 1.0
-sha = "02b162d134"
+sha = "61ac1c934d"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.2.3.1"
 module = "SignLogCapWalkAccount2752"
 theorem = "owner_spine_and_point"
-statement = "OwnerAccount, OwnerControl, OwnerLengths, OwnerIdle, OwnerScanning, OwnerRest, OwnerStack, OwnerPoint (census 7.7.3.3.2.2; opus-b1 @ 669911cfd7 local rc 0, pending VM term77)"
+statement = "OwnerAccount, OwnerControl, OwnerLengths, OwnerIdle, OwnerScanning, OwnerRest, OwnerStack, OwnerPoint + Usage sums (census 7.7.3.3.2.2; revised At takes ownerTop p at 61ac1c934d, pending VM term77)"
 premises = []
 owner = "opus-b1"
 est_days = 0.75
-sha = "669911cfd7"
+sha = "61ac1c934d"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
+# neon-3 audit of opus-b1 @ 3aaacffcc0: W-1/W-2 fixed, EdgeBack (part of 8.2.4.5),
+#   RootOrient (part of 8.2.3.3), and anyCursor PASSED with 0 defects.
 [[leaf]]
 id = "CERT.8.2.3.2"
 module = "SignLogCapWalkLive2752"
 theorem = "state_inv_and_frame_transport"
-statement = "SignLogCapWalkUsage2752 + SignLogCapWalkLive2752: WalkCtx, TreeRegs, OfferRegs, RetainedState, PhysicalState, StateInv, usage sums (census 7.7.3.3.2.2; opus-b1 @ 669911cfd7 local rc 0, pending VM term77)"
+statement = "SignLogCapWalkUsage2752 + SignLogCapWalkLive2752: WalkCtx, TreeRegs, OfferRegs (W-1/W-2 fixed), RetainedState, PhysicalState, StateInv, usage sums (census 7.7.3.3.2.2; opus-b1 @ 3aaacffcc0, local rc 0)"
 premises = ["CERT.8.2.3.1"]
 owner = "opus-b1"
 est_days = 1.0
-sha = "669911cfd7"
+sha = "3aaacffcc0"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.2.3.3"
 module = "SignLogCapWalkRootSweep2752"
 theorem = "root_sweep_preserves_state_inv"
-statement = "Owner root 0x101040 instantiation of root_fresh_descend, child_return_fresh_scan, reload_resumed_with_step, pop/drained, orient, advance_half_step (census 7.7.3.3.2.2; carbon-3 paper)"
+statement = "Owner root 0x101040 instantiation of root_fresh_descend, child_return_fresh_scan, reload_resumed_with_step, pop/drained, orient, advance_half_step (RootOrient SOUND at 3aaacffcc0; rest open)"
 premises = ["CERT.8.2.3.2"]
 owner = "opus-b1"
 est_days = 1.0
@@ -804,11 +811,11 @@ verdict = ""
 id = "CERT.8.2.4.1"
 module = "SignLogCapWalkEdgeSeek2752"
 theorem = "edge_nonrootSeek_and_tipAt"
-statement = "Cut 1 (nonrootSeek full exit + nonfull dispatch) and Cut 2 (tipAt Store.leaf) local Edge lemmas (census 7.7.3.3.2.3; neon-3-walk-edges @ 8c5582d2bd, pending VM walkedges)"
+statement = "Cut 1 (nonrootSeek full exit + nonfull dispatch) and Cut 2 (tipAt Store.leaf) local Edge lemmas (census 7.7.3.3.2.3; neon-3-walk-edges @ eb34ed57d7, rebased on 61ac1c934d)"
 premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
 owner = "neon-3"
 est_days = 1.0
-sha = "8c5582d2bd"
+sha = "eb34ed57d7"
 job = ""
 auditor = ""
 verdict = ""
@@ -817,24 +824,24 @@ verdict = ""
 id = "CERT.8.2.4.2"
 module = "SignLogCapWalkEdgeScan2752"
 theorem = "edge_nonrootScan_and_down"
-statement = "Cuts 3 & 4 (nonrootScan partner hit & exhaustion + nonrootDown) local Edge lemmas (census 7.7.3.3.2.3)"
+statement = "Cuts 3 & 4 (nonrootScan partner hit & exhaustion + nonrootDown) local Edge lemmas (census 7.7.3.3.2.3; opus-b1 @ 61ac1c934d, local rc 0, 6.8 GB peak)"
 premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
 owner = "opus-b1"
 est_days = 1.0
-sha = ""
+sha = "61ac1c934d"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.2.4.3"
 module = "SignLogCapWalkEdgeDeep2752"
 theorem = "edge_nonrootMatch_deep"
-statement = "Cut 5 (nonrootMatch deep save 4 <= r < d.count) local Edge lemma (census 7.7.3.3.2.3; neon-3-walk-edges @ 8c5582d2bd)"
+statement = "Cut 5 (nonrootMatch deep save 4 <= r < d.count) local Edge lemma (census 7.7.3.3.2.3; neon-3-walk-edges @ eb34ed57d7, rebased on 61ac1c934d)"
 premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
 owner = "neon-3"
 est_days = 1.0
-sha = "8c5582d2bd"
+sha = "eb34ed57d7"
 job = ""
 auditor = ""
 verdict = ""
@@ -843,11 +850,11 @@ verdict = ""
 id = "CERT.8.2.4.4"
 module = "SignLogCapWalkEdgeIndexed2752"
 theorem = "edge_nonrootMatch_indexed"
-statement = "Cuts 6a & 6b (nonrootMatch indexed r in {2,3}, Accept and reject) local Edge lemmas (census 7.7.3.3.2.3; neon-3-walk-edges @ 8c5582d2bd)"
+statement = "Cuts 6a & 6b (nonrootMatch indexed r in {2,3}, Accept and reject) local Edge lemmas (census 7.7.3.3.2.3; neon-3-walk-edges @ eb34ed57d7, rebased on 61ac1c934d)"
 premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
 owner = "neon-3"
 est_days = 1.0
-sha = "8c5582d2bd"
+sha = "eb34ed57d7"
 job = ""
 auditor = ""
 verdict = ""
@@ -856,7 +863,7 @@ verdict = ""
 id = "CERT.8.2.4.5"
 module = "SignLogCapWalkEdgeRoot2752"
 theorem = "edge_root_and_childBack"
-statement = "Cuts 7a-7d (rootFresh, childBack root & deep, rootPending) local Edge lemmas (census 7.7.3.3.2.3)"
+statement = "Cuts 7a-7d (rootFresh, childBack root & deep, rootPending) local Edge lemmas (EdgeBack edge_back_deep SOUND at 3aaacffcc0; rootFresh/rootPending open)"
 premises = ["CERT.8.2.2", "CERT.8.2.3.3"]
 owner = "opus-b1"
 est_days = 1.0
@@ -1272,13 +1279,52 @@ verdict = ""
 # ReachedPaidCells already reduces on the merged line via
 # ReachedObservation.cells <- orderedObservation <- reachedStart_iff <- ReachedCarry.
 [[leaf]]
-id = "R.13.8.4"
-module = "ReaderReachedCarry2752"
-theorem = "memberCarry"
-statement = "Bundle E (9.3): ReachedCarry: memberCarry d t p via classical choice over menu-independent EligibleAt (55-85 lines; carbon-3 Stage 2 + falsifier @ 2feb9b5ba0)"
+id = "R.9.3.A"
+module = "Uniform2752NonceMemberCarry"
+theorem = "paidCells_offer"
+statement = "Bundle E (9.3): offerCarry core (paidCells_offer has no hypothesis; opus-g1 W-draft, not yet compiled)"
 premises = ["R.13.8.1"]
 owner = "opus-g1"
 est_days = 0.5
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.9.3.B"
+module = "Uniform2752NonceMemberCarry"
+theorem = "offered_to_eligiblePaid"
+statement = "Bundle E (9.3): Offered -> EligiblePaid (Theorem 8.4; carbon-3 §8 @ 34d847f253)"
+premises = ["R.9.3.A"]
+owner = "opus-g1"
+est_days = 0.5
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.9.3.C"
+module = "Uniform2752NonceMemberCarry"
+theorem = "paidInactiveSuccess"
+statement = "Bundle E (9.3): PaidInactiveSuccess for offerCarry start (consumes census 5.4.3.3.7)"
+premises = ["R.9.3.A", "R.5.4.3.3.7"]
+owner = ""
+est_days = 0.75
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.5.4.3.3.7"
+module = "ReaderNormalizedStart2752"
+theorem = "deterministic_normalized_observation"
+statement = "Build the deterministic normalized observation before installation (census 5.4.3.3.7; ReaderNormalizedStart2752 / NonceIsolated2752; unowned)"
+premises = ["R.13.8.1"]
+owner = ""
+est_days = 1.0
 sha = ""
 job = ""
 auditor = ""
@@ -1331,7 +1377,7 @@ statement = "R.13 assembly: ∀ b₀, GridBounds (productFail (L2752 D) (W2752 U
 premises = [
   "R.13.1", "R.13.2.2", "R.13.3", "R.13.4.1", "R.13.4.3",
   "R.13.5.1", "R.13.5.2", "R.13.6.2", "R.13.7",
-  "R.13.8.2", "R.13.8.4", "R.13.8.5", "R.13.8.6", "R.13.8.7",
+  "R.13.8.2", "R.9.3.B", "R.9.3.C", "R.13.8.5", "R.13.8.6", "R.13.8.7",
 ]
 owner = "neon-2"
 est_days = 0.5
