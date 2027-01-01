@@ -56,6 +56,10 @@ venue's gates on size, time and memory. The project lead coordinates all work.
    lead to assign it on that issue. Each item has one owner. Whenever you finish an item or
    post a report, reread your coordination issue from the top and follow the newest
    assignment there. The lead often posts the next item while you are still working.
+   When only three items remain unstarted in your queue, post a one-line comment starting
+   with `QUEUE LOW:` and the number left, then keep working, so the lead can extend the
+   queue before you run out. Never sit idle waiting: if the queue is empty, follow its
+   fallback item.
 
 4. Stages go in order: approach, then estimate, then worked argument, then Lean. Put new
    mathematics in a docs/reduction/*.md note with exact figures before writing Lean. Commit
