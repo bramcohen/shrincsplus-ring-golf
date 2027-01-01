@@ -4133,6 +4133,7 @@ globs = [
   "OwnerMenuCall2752",
   "OwnerMenuPrice",
   "OwnerMenuWeighted",
+  "OwnerOrderReady2752",
   "OwnerTip2752",
   "OwnerTipCode2752",
   "OwnerTipFrame2752",
