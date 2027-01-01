@@ -34,23 +34,23 @@ theorem end_scale {n u : ℕ} (lo : 7 ≤ n) : 2^212 ≤ normalizer u n := by
   exact (show 2^212 ≤ 2^20*(1*2^192) by decide).trans
     (Nat.mul_le_mul d (Nat.mul_le_mul_right _ h))
 
-def LastRows (n u c : ℕ) : Prop :=
+def LastRows (C : Witness) (n u c : ℕ) : Prop :=
   Dominated n (normalizer u n) (proposed n u c 8).bank
-    (fun i k => (costAt (costs n u c) 8 i k : ℚ)/2^212)
+    (fun i k => (costAt C 8 i k : ℚ)/2^212)
     (finalPage n u c (tariff n u c)).detailed
 
-theorem root_of_last
-    (checks : ∀ n u c, Width u → 7 ≤ n → n ≤ 28 → c < 2 → terminalCheck n u c = true)
+theorem root_of_last (W : ℕ → ℕ → ℕ → Witness)
+    (checks : ∀ n u c, Width u → 7 ≤ n → n ≤ 28 → c < 2 → terminalCheck (W n u c) n u c = true)
     (setup : ∀ n u c, Width u → 7 ≤ n → n ≤ 28 → c < 2 →
       bankOK (proposed n u c 8) ∧ (factorsToRates (finalFactors (proposed n u c 8)) u 8).plain.fits)
     (earlier : ∀ n u c, Width u → 7 ≤ n → n ≤ 28 → c < 2 →
-      2^212 ≤ normalizer u n → LastRows n u c →
+      2^212 ≤ normalizer u n → LastRows (W n u c) n u c →
       starting u n false (decode (normalizer u n)
         (atBlock u n 8 (allFine n) (finalPage n u c (tariff n u c)) 0).detailed) ≤
         ((price n u c : ℚ)+1)/2^192) : RootBound := by
   intro n u c hu lo hn hc
   obtain ⟨bank,fit⟩ := setup n u c hu lo hn hc
-  have rows := end_dominated hu hn hc (end_valid bank) fit (checks n u c hu lo hn hc)
+  have rows := end_dominated (C := W n u c) hu hn hc (end_valid bank) fit (checks n u c hu lo hn hc)
   have start := earlier n u c hu lo hn hc (end_scale lo) rows
   rw [beginningEq] at start
   exact start
