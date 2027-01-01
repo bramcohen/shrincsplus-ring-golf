@@ -310,3 +310,36 @@ times this fixed table count times dk.N / card S. Since S is
 inhabited, cancel card S and use injectivity of the cast. This
 proves the table-and-slot factor in fresh_base_card. The row
 count additionally factors the tag ticket out of the base fiber.
+
+### Factoring the actual row type
+
+In the Rows notation above, keep arbitrary `R : Type` with
+Fintype and fix `b : Base`. A row has five fields
+(tag ticket, raw ticket, table, coin ticket, auxiliary value).
+The base equation fixes the second and fourth fields. Forward and
+inverse maps drop and restore those fixed fields. This proves the
+following count factors without assumptions about the row laws.
+
+```lean
+theorem old_base_factor (b : Base) (l : Bool) :
+    Fintype.card {e : Rows T a D R //
+      rowBase T a D R e = b ∧ oldEligible F T a D R e = l} =
+    Fintype.card {t : Tickets T.p // decide (usable (F (T.key t.1))) = l} *
+      (Fintype.card (Tables D) * Fintype.card R)
+
+theorem fresh_base_factor
+    (test : RawTable → Tables D → R → Bool) (b : Base) (l : Bool) :
+    Fintype.card {e : Rows T a D R //
+      rowBase T a D R e = b ∧ test e.2.1.1 e.2.2.1 e.2.2.2.2 = l} =
+    Fintype.card (Tickets T.p) *
+      Fintype.card {p : Tables D × R // test b.1.1 p.1 p.2 = l}
+```
+
+For old eligibility keep the predicate on the tag ticket. For the
+fresh test keep it on the pair of table and auxiliary component.
+Transport its raw argument along the first projection of the base
+equation. For the prefixed equality, stripPrefix preserves the
+tests and base. Its restriction yields each unprefixed fiber times
+the full type Tp (min 4 (Q - 2)). These are applications of the
+factorizations in §§5.4 and 5.9. The old tag-ticket marginal still
+has to be computed for the chosen forward leaves.
