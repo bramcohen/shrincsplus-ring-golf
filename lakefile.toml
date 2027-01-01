@@ -22010,6 +22010,8 @@ globs = [
   "Uniform2754PairedHighStepU16",
   "Uniform2754PairedHighStepU32",
   "Uniform2754PairedHighStepU64",
+  "Uniform2754PairedHighStepU64BridgeProto",
+  "Uniform2754PairedHighStepU64Proto",
   "Uniform2754PairedHighTailCap",
   "Uniform2754PairedHighTileKernel",
   "Uniform2754PairedHighTileSound",
