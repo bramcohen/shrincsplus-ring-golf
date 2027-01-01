@@ -8,8 +8,8 @@ Auditing `origin/main` (`392d49252324b179ae3e5e49eb9ccc72cdf3564f`), `origin/bra
 
 | Target | Already Compiled on `4bd0292a0b` (`astra-w23-issued-roots`) / Ready Probes | What Is NOT Yet on `origin/main` or Remains Open |
 |---|---|---|
-| **Part (1): `ReachedPaidCells`** (Census `9.3` + `9.4.3`, consumed by `paidComparisons` at `Uniform2752NoncePaidCatalog.lean:141`) | • **24 `src/Uniform2752NonceOwner*.lean` modules** (`Tree`, `Turns`, `Query`, `Peer`, `Offer`, `Observed`, `Paths`, `Cache`, `Half`, `Rank`, `Common`, `Picks`, `Cells`, `Join`, `Support`, `Endpoint`, `Aligned`, `Focused`, `Active`, `Ordered`, `Marked`, `Ranks`, `Start`, `Public`) + `ReaderPhysical{Return,Paired,MixedControl,Trial}2752.lean`<br>• Ready probes: `RelatedObservedReady2752` (`bbebfcf1f2`), `MixedControlsReady2752` (`370ee39e8e`), `InstalledControlsReady2752` (`eab33d2046`)<br>• `ReachedObservation.cells` (`OwnerActive.lean:39`) **already proves `s.ReachedPaidCells D`** from `s.ReachedObservation D`<br>• `orderedObservation` (`OwnerOrdered.lean:54`) + `reachedStart_iff` (`OwnerStart.lean:69`) reduce `ReachedObservation` on `issuedSource (orderedData d (f.withCarry input k)) hb Q t` to **`ReachedCarry input d f k hb Q t`** | **Gap 1 (Non-circular `ReachedCarry` discharge)**: In `OwnerMarked.lean:65`, `ReachedStart d f hb Q t` is still carried as an external hypothesis inside `PaidOrderedInputs`. Defining the menu-independent carry witness `memberCarry d hb Q : Member F T a D R → P → Fin (2^64)` from `(s₀.raw, s₀.hash, p)` via classical choice over `EligibleReceipt` discharges `ReachedCarry input d f (memberCarry d hb Q) hb Q t` — and hence `ReachedStart`, `ReachedObservation`, and `ReachedPaidCells` — **unconditionally with zero circularity** (§2.4). *(Alternative direct route without `orderedData`: `Receipt.Shared.referenceCells` in `OwnerSupport.lean:45` via `ReferenceRun` + `OwnerRead.Mixed.join`.)* |
-| **Part (2): `9.4.2` Four-Model Construction (`resultAcross` & `ringAcrossOfTarget`)** | • `ReaderInstalledSelectedResult2752.lean` (`selectedLeafResult`, `selectedResult`, **`selectedAcross`**, `:45`)<br>• `SignLogLowerReturn{Build,Model,End,Loop,Permit}2752.lean` (`Entry.commonBuild`, `ModelBuild.run`, `ModelRun.selected`, `Won.shared`, `Traverse.together`)<br>• `SignLogA5Triples2752.lean` (`agreement`, `flags`), `SignLogTraceReplay2752.lean` (`Issue.replay`), `R9aPaymentChain2752.lean` (`Chain`, `RingCut`)<br>• `Uniform2752Nonce{BuilderShared,PublicTogether,ReplayWon,HitUnique,PhysicalPair}.lean`: **`Search.commonWon`** (`:66`) already proves the **two-hit different-key** `CoeffAt / Scheduled / SearchPublic` comparison!<br>• Ready probes: `SharedReindexReady2752` (`6cf09728fd`), `SelectedDigestReady2752` (`54ab87f819`), `SelectedWordsReady2752` (`ad034c6435`) | **Gap 2 (One-hit off-tag-3 `resultAcross` & `ringAcrossOfTarget`)**: `Search.commonWon` assumes *both* physical searches already hit (`one` and `two`) under `CoeffAt / Scheduled / SearchPublic`. Census `9.4.2` (`ReaderUpperAcross2752` §§1–5) needs **`resultAcross`** assuming **only** left hit `hit : (result x l).2.1 = true`, `x.sk = y.sk`, `x.p = y.p`, `w.getMem 0x18f0 = f.getMem 0x18f0`, `input x l = input y l`, and **off-tag-3 agreement** (`∀ q, unpackWord q.2 0 ≠ 3 → x.h q = y.h q`), plus **`ringAcrossOfTarget`** deducing right hits and `.ht2 → .ht1 → .ht0` carry transfer (§3). *(And the same `tag = none` elimination via `Retry.base_zero` upgrades `Search.commonWon` to one-hit `eligibleResult` / `eligibleRing` in `NonceUpperAcross2752.md`!)* |
+| **Part (1): `ReachedPaidCells`** (Census `9.3` + `9.4.3`, consumed by `paidComparisons` at `Uniform2752NoncePaidCatalog.lean:141`) | • **24 `src/Uniform2752NonceOwner*.lean` modules** (`1,865` LoC `measured`: `Tree`, `Turns`, `Query`, `Peer`, `Offer`, `Observed`, `Paths`, `Cache`, `Half`, `Rank`, `Common`, `Picks`, `Cells`, `Join`, `Support`, `Endpoint`, `Aligned`, `Focused`, `Active`, `Ordered`, `Marked`, `Ranks`, `Start`, `Public`) + `ReaderPhysical{Return,Paired,MixedControl,Trial}2752.lean`<br>• Ready probes: `RelatedObservedReady2752` (`bbebfcf1f2`), `MixedControlsReady2752` (`370ee39e8e`), `InstalledControlsReady2752` (`eab33d2046`)<br>• `ReachedObservation.cells` (`OwnerActive.lean:39`) **already proves `s.ReachedPaidCells D`** from `s.ReachedObservation D`<br>• `orderedObservation` (`OwnerOrdered.lean:54`) + `reachedStart_iff` (`OwnerStart.lean:69`) reduce `ReachedObservation` on `issuedSource (orderedData d (f.withCarry input k)) hb Q t` to **`ReachedCarry input d f k hb Q t`** | **Gap 1 (Non-circular `ReachedCarry` discharge)**: In `OwnerMarked.lean:65`, `ReachedStart d f hb Q t` is still carried as an external hypothesis inside `PaidOrderedInputs`. Defining the menu-independent carry witness `memberCarry d : Member F T a D R → P → Fin (2^64)` from `(memberRaw d t, ordinaryHash t, p)` via classical choice over `EligibleAt` discharges `ReachedCarry input d f (memberCarry d) hb Q t` — and hence `ReachedStart`, `ReachedObservation`, and `ReachedPaidCells` — **unconditionally with zero circularity** (§2.4 & §6). *(Alternative direct route without `orderedData`: `Receipt.Shared.referenceCells` in `OwnerSupport.lean:45` via `ReferenceRun` + `OwnerRead.Mixed.join`.)* |
+| **Part (2): `9.4.2` Four-Model Construction (`resultAcross` & `ringAcrossOfTarget`)** | • `ReaderInstalledSelectedResult2752.lean` (`selectedLeafResult`, `selectedResult`, **`selectedAcross`**, `:45`)<br>• `SignLogLowerReturn{Build,Model,End,Loop,Permit}2752.lean` (`Entry.commonBuild`, `ModelBuild.run`, `ModelRun.selected`, `Won.shared`, `Traverse.together`)<br>• `SignLogA5Triples2752.lean` (`agreement`, `flags`), `SignLogTraceReplay2752.lean` (`Issue.replay`), `R9aPaymentChain2752.lean` (`Chain`, `RingCut`), `SignLogTarget2752.lean` (`permitted u q := unpackWord q.2 0 ≠ 3 ∧ ...`)<br>• `Uniform2752Nonce{BuilderShared,PublicTogether,ReplayWon,HitUnique,PhysicalPair}.lean` (`6` files incl. `ReaderInstalledSelectedResult2752.lean`, `672` LoC `measured`): **`Search.commonWon`** (`:66`) already proves the **two-hit different-key** `CoeffAt / Scheduled / SearchPublic` comparison!<br>• Ready probes: `SharedReindexReady2752` (`6cf09728fd`), `SelectedDigestReady2752` (`54ab87f819`), `SelectedWordsReady2752` (`ad034c6435`) | **Gap 2 (One-hit off-tag-3 `resultAcross` & `ringAcrossOfTarget`)**: `Search.commonWon` assumes *both* physical searches already hit (`one` and `two`) under `CoeffAt / Scheduled / SearchPublic`. Census `9.4.2` (`ReaderUpperAcross2752` §§1–5) needs **`resultAcross`** assuming **only** left hit `hit : (result x l).2.1 = true`, `x.sk = y.sk`, `x.p = y.p`, `w.getMem 0x18f0 = f.getMem 0x18f0`, `input x l = input y l`, and **off-tag-3 agreement** (`∀ q, unpackWord q.2 0 ≠ 3 → x.h q = y.h q`), plus **`ringAcrossOfTarget`** deducing right hits and `.ht2 → .ht1 → .ht0` carry transfer (§3 & §7). *(And the same `tag = none` elimination via `Retry.base_zero` upgrades `Search.commonWon` to one-hit `eligibleResult` / `eligibleRing` in `NonceUpperAcross2752.md`!)* |
 
 ---
 
@@ -26,7 +26,7 @@ Let $p := l.x.p = r.x.p$, $K := \text{profile } p \in \text{Fin } 4$, $D_p := \t
 #### 2.1 Why `l.Shared r` Alone Cannot Prove `PaidCells` — and What Relation `R` Holds on `x17 / x18` at `(l.v, r.v)`
 
 1. **Counterexample to non-physical `PathWire` descent**:
-   `PathWire.observed K R_idx v` reads register pointers `v.getReg .x17`, `v.getReg .x18` at height $D_p$ and steps downward via `Lower.children v ptr` (32-bit halfwords at `ptr + 16` and `ptr + 20`). Arbitrary machine states `(l.v, r.v)` sharing `(x.p, x.a, x.rowIndex)` can store completely unrelated addresses or words in `x17 / x18`. Thus `(first, second, down)` in `PathWire.related_observed` **must** come from physical execution (`l.offer : ReturnedOffer l.x l.v l.i` and `r.offer : ReturnedOffer r.x r.v r.i` joined through a common model start/reference).
+   `PathWire.observed K R_idx v` reads register pointers `v.getReg .x17`, `v.getReg .x18` at height $D_p$ and steps downward via `Lower.children v ptr` (32-bit halfwords at `ptr + 16` and `ptr + 20`). Arbitrary machine states `(l.v, r.v)` sharing `(x.p, x.a, x.rowIndex)` can store completely unrelated addresses or words in `x17 / x18` (verified in Suite `F2(a)` of `tools/falsify_reached_paid_cells.py`). Thus `(first, second, down)` in `PathWire.related_observed` **must** come from physical execution (`l.offer : ReturnedOffer l.x l.v l.i` and `r.offer : ReturnedOffer r.x r.v r.i` joined through a common model start/reference).
 
 2. **Exact Pointer-Path Relation (`Together` + Physical Node Relation)**:
    Define boolean-path addressing from the root pair `(x17, x18)` (`Uniform2752NonceOwnerTree.lean:18–23`):
@@ -35,14 +35,12 @@ Let $p := l.x.p = r.x.p$, $K := \text{profile } p \in \text{Fin } 4$, $D_p := \t
    For `PathWire.related_observed K R_idx l.v r.v R`, define two nested relations at height $j \le D_p$:
    - **Structural index alignment** (`OwnerRead.Together D_p l.v r.v`, `Uniform2752NonceOwnerPaths.lean:55`):
      $$R_{\text{tog}}(j, a, b) \;:=\; j \le D_p \;\wedge\; \exists w : \text{List Bool},\; w.\text{length} + j = D_p + 1 \;\wedge\; \text{ptr } l.v\; w = a \;\wedge\; \text{ptr } r.v\; w = b.$$
-   - **Full value + tip-link relation (valid even when physical heap addresses differ, `TicketPaths2752`)**:
-     $$R_{\text{val}}(j, a, b) \;:=\; R_{\text{tog}}(j, a, b) \;\wedge\; \text{PathWire.words } l.v\; a = \text{PathWire.words } r.v\; b \;\wedge\; \bigl(j = 0 \to \forall u : \text{Bool},\; \text{menuLink}(l.v, a, u) = \text{menuLink}(r.v, b, u)\bigr),$$
+   - **Full value + tip-link relation (valid even when physical heap and cache addresses differ, `TicketPaths2752`)**:
+     $$R_{\text{val}}(j, a, b) \;:=\; R_{\text{tog}}(j, a, b) \;\wedge\; \text{PathWire.words } l.v\; a = \text{PathWire.words } r.v\; b \;\wedge\; \bigl(j = 0 \to \forall u : \text{Bool},\; \text{load } l.v\; (\text{Row.half.child } l.v\; a\; u + 24) = \text{load } r.v\; (\text{Row.half.child } r.v\; b\; u + 24)\bigr),$$
      where `PathWire.words s ptr = (s.getMem ptr, s.getMem (ptr + 8))` and at $j = 0$ the tip's $+16/+20$ child pointers link to the owner's two menu-cache half slots (`OwnerHalf.lean:27`).
-   - **Stronger physical equality that actually holds on the 2,752-byte deterministic lazy allocator** (`OwnerRead.TreeEq D_p l.v r.v`, `Uniform2752NonceOwnerTree.lean:25`):
+   - **Stronger physical equality that holds on the 2,752-byte deterministic lazy allocator** (`OwnerRead.TreeEq D_p l.v r.v`, `Uniform2752NonceOwnerTree.lean:25`):
      $$\text{TreeEq } D_p\; l.v\; r.v \;:=\; \forall w : \text{List Bool},\; 1 \le w.\text{length} \le D_p + 1 \to \text{ptr } l.v\; w = \text{ptr } r.v\; w \;\wedge\; l.v.\text{getMem } p_w = r.v.\text{getMem } p_w \;\wedge\; l.v.\text{getMem } (p_w + 8) = r.v.\text{getMem } (p_w + 8) \;\wedge\; \text{Lower.children } l.v\; p_w = \text{Lower.children } r.v\; p_w$$
-     (where $p_w := \text{ptr } l.v\; w$). Under `TreeEq D_p l.v r.v`, defining
-     $$R(j, a, b) \;:=\; R_{\text{tog}}(j, a, b)$$
-     already implies $a = b$, equal $+0/+8$ digest words, and equal `Lower.children` at every $(j, a, b)$ satisfying $R(j, a, b)$!
+     (where $p_w := \text{ptr } l.v\; w$). Under `TreeEq D_p l.v r.v`, taking $R := R_{\text{tog}}$ already implies $a = b$, equal $+0/+8$ digest words, and equal `Lower.children` (including equal winning half-slot addresses at $j = 0$, because `A.pick = e.pick = B.pick` fixes the winning half-slot index `k : Fin 25` in `halfSlot (o, u, k)`!).
 
 #### 2.2 Why `first`, `second`, and `Lower.children` Closure (`down`) Hold — and Why Physical Replay Gives `TreeEq D_p l.v r.v`
 
@@ -51,66 +49,168 @@ Let $p := l.x.p = r.x.p$, $K := \text{profile } p \in \text{Fin } 4$, $D_p := \t
    - `second`: $w = [\text{true}]$ has length $1$, $1 + D_p = D_p + 1$, $\text{ptr } s\; [\text{true}] = s.\text{getReg } .x18$.
    - `down`: Given $j < D_p$ and $R_{\text{tog}}(j + 1, a, b)$ witnessed by $w$ with $w.\text{length} + (j + 1) = D_p + 1$, we have $w.\text{length} = D_p - j \ge 1$. By `ptr_append` (`OwnerTree.lean:43`), for $c \in \{\text{false}, \text{true}\}$:
      $$\text{ptr } s\; (w \mathbin{+\!\!+} [c]) = \text{edge } (\text{Lower.children } s\; (\text{ptr } s\; w))\; c,$$
-     and $(w \mathbin{+\!\!+} [c]).\text{length} + j = (w.\text{length} + 1) + j = D_p + 1$. Crucially, `down` is **only invoked for $j < D_p$** (parent height $j + 1 \ge 1$, length $w \le D_p$), so it **never** dereferences below the height-$0$ tips (`w.length = D_p + 1`) into the menu cache!
-   - Feeding `(first, second, togetherDown)` into `PathWire.related_observed K R_idx l.v r.v` (`OwnerPaths.lean:18`) yields $R_{\text{tog}}(j, \text{chosen}_j(l.v), \text{chosen}_j(r.v))$ and $R_{\text{tog}}(j, \text{sibling}_j(l.v), \text{sibling}_j(r.v))$ for every $0 \le j \le D_p$.
+     and $(w \mathbin{+\!\!+} [c]).\text{length} + j = D_p + 1$. Crucially, `down` is **only invoked for $j < D_p$** (parent height $j + 1 \ge 1$, length $w \le D_p$), so it **never** dereferences below the height-$0$ tips (`w.length = D_p + 1`) into the menu cache.
+2. **Physical replay to `TreeEq D_p l.v r.v`**:
+   - All owner binary tree nodes ($n \in [2, 2 \cdot 2^H)$) live in $[0\text{x}104000, 0\text{x}800000)$ (`At A c n ptr`), outside `offerFrame`.
+   - `al.ownerCarry` (`Uniform2752NoncePaidCatalog.lean:128`) gives equal `.ht0` carry $y_0 := (\text{Payment.result } l.x\; .ht0).2.2 = (\text{Payment.result } r.x\; .ht0).2.2$.
+   - Replaying both offers from the same `LocalSeek p y_0 b_0` against `Ordered.focused p (ordinaryZeros s.seed s.hash p) s.hash` (`OwnerFocused.lean:38`, `AlignedOffer.transfer` at `OwnerAligned.lean:25`) composes `OwnerRead.before` (`TreeEq D_p l.v l.i` across `Done.frame`) with `OwnerPeer.across` (`TreeEq D_p l.i e.after` across `PairedHit`) on each side, yielding `lt.trans rt.symm : TreeEq D_p l.v r.v`.
 
-2. **How physical replay supplies `TreeEq D_p l.v r.v` (even when `l` and `r` had completely different cold-menu miss histories before `OwnerOffer`)**:
-   - Even though `l` and `r` may take different cold-menu refills during their physical scans, the owner binary tree nodes ($n \in [2, 2 \cdot 2^H)$) live in the **owner heap slabs** $[0\text{x}104000, 0\text{x}800000)$ (`At A c n ptr`), completely separate from the menu cache slots (`Cache.addrOf z`).
-   - First, by `al.ownerCarry` (`Uniform2752NoncePaidCatalog.lean:128`), the two receipts have **equal `.ht0` carry**:
-     $$y_0 := (\text{Payment.result } l.x\; .ht0).2.2 = (\text{Payment.result } r.x\; .ht0).2.2.$$
-   - Second, both receipts are replayed from **the same model seek start state** $b_0$ (`LocalSeek p y_0 b_0` with clean menu bank `Stores.Menu.High _ b_0`) against the **focused / installed reference oracle** (`Ordered.focused p (ordinaryZeros s.seed s.hash p) s.hash` giving deterministic endpoint `e.after`, `OwnerFocused.lean:38`, or `OwnerRead.Mixed.join` in `OwnerJoin.lean:45`):
-     - Across the final `OwnerOffer` callback `Done`, all tree entries have address $\ge 0\text{x}104000$, which lies in `offerFrame` (`Outside`), and `Done.snapshot` preserves `x17, x18`; hence `OwnerRead.before` (`OwnerPeer.lean:45`) gives `TreeEq D_p l.v l.i` and `TreeEq D_p r.v r.i`.
-     - Across the paired physical-vs-model simulation `PairedHit` (`PeerView` in `ReaderPhysicalPaired2752.lean:18` and `OwnerPeer.across` at `OwnerPeer.lean:72`), `peer.roots.{left,right}` equates `(x17, x18)`, `peer.book.rows n` equates the physical and model slab base/offsets `A n + 32 * k` and $+0, +8$ words (`Cell.low`, `Cell.high`), and `peer.copied` equates `Lower.children` ($+16$), giving `TreeEq D_p l.i e.after` and `TreeEq D_p r.i e.after` (`AlignedOffer.transfer`, `OwnerAligned.lean:25`).
-     - By `TreeEq.trans` and `TreeEq.symm`:
-       $$\text{tree} \;:=\; \text{lt}.\text{trans } \text{rt}.\text{symm} \;:\; \text{TreeEq } D_p\; l.v\; r.v.$$
+#### 2.3 Summary of All Five `PaidCells` Fields (`OwnerObserved`, `OwnerJoin`, `OwnerTurns`, `OwnerHalf`, `OwnerCommon`, `OwnerPicks`, `OwnerCells`)
+1. **`ownerPath`** (`OwnerObserved.lean:73`): `ownerWords` evaluates `PathWire.words` at `sibling R_idx (D_p - q)` via `l.offer.ownerTrees.1.symm.trans (tree.trans r.offer.ownerTrees.1)`.
+2. **`owner` query** (`OwnerJoin.lean:23,58`): 8-word `OwnerOffer.query` matches on word `0` (`OfferAt.tag`), word `1` (`OfferAt.pos` at `4320`), words `2, 3` (`tree [false]`), words `4, 5` (`tree [true]`), words `6, 7` (`0`).
+3. **`left`, `right` (`menuWords`), and `ring`** (`OwnerCells.lean:27–58`): `same.turns` equates `0x1444` ($u_0$) and `0x144c` ($u_1$); `same.degrees` equates chain degrees $\le 7$; `nodeHigh` ($\text{val} < 131 \cdot 2^{121} < 2 \cdot 2^{128} \implies \text{hi} < 2$) + `limbsUnique` gives `commonNode` from equal `wireLabel`; `MenuMatch.half` at $!u_0$ gives **`left`**; `quarterLink` + `MenuMatch.quarter` at $(u_0, !u_1)$ gives **`right`** and at $(u_0, u_1)$ gives **`ring`**.
 
-#### 2.3 How All Five `PaidCells` Fields Follow
-
-1. **`ownerPath` (Field 4 — `Uniform2752NonceOwnerObserved.lean:73`)**:
-   For every $q \le D_p$, let $k := D_p - q$. `related_observed` (or `observedList K R_idx k`) gives a boolean path $w$ of length $q + 1 \in [1, D_p + 1]$ landing on $\text{sibling } R_{\text{idx}}\; k\; (\text{observed } K\; R_{\text{idx}}\; \cdot)$. Since `ownNode` reads `PathWire.words` at `l.i` and `r.i` along the `observed` sibling pointers of `l.v` and `r.v`, composing `l.offer.ownerTrees.1.symm`, `tree`, and `r.offer.ownerTrees.1` equates the sibling addresses and their $+0, +8$ words: `l.ownNode q = r.ownNode q`.
-2. **`owner` Query (Field 5 — `Uniform2752NonceOwnerJoin.lean:23,58`)**:
-   `Stores.OwnerOffer.query v` packs 8 64-bit words:
-   - word `0`: domain/profile tag from `OfferAt p v` (determined by $p$, equal via `same.place`),
-   - word `1`: packed tree position at `0x10e0` (`4320`, determined by $p$, equal via `same.place`),
-   - words `2, 3`: $+0, +8$ of `v.getReg .x17 = ptr v [false]` (equal by `tree [false]`),
-   - words `4, 5`: $+0, +8$ of `v.getReg .x18 = ptr v [true]` (equal by `tree [true]`),
-   - words `6, 7`: `0`.
-   Hence `words l.v = words r.v`, so `Stores.OwnerOffer.query l.v = Stores.OwnerOffer.query r.v`.
-3. **`left`, `right` (`menuWords`), and `ring` (Fields 1, 2, 3 — `OwnerTurns`, `OwnerHalf`, `OwnerCommon`, `OwnerPicks`, `OwnerCells`)**:
-   - **Shared turn bits & degrees (`OwnerTurns.lean:51,64`)**: From `same.accepted : l.x.a = r.x.a`, `Retained.heldTurns` equates bytes `0x1444` and `0x144c` at `l.v` and `r.v`, giving $u_0 := \text{Row.half.side } l.\text{tipAt} = \text{Row.half.side } r.\text{tipAt}$ and $u_1 := \text{Row.quarter.side } l.\text{tipAt} = \text{Row.quarter.side } r.\text{tipAt}$, plus equal chain degrees $e_0, e_1 \le 7$ (`same.degrees`).
-   - **Tip-to-half link (`OwnerHalf.lean:27,54`)**: At $j = 0$, `TreeEq.tip` equates the chosen tip and its `Lower.children` ($+16/+20$), which `halfChild` identifies with the snapshots' half-cache pointers `A.pointer o (side (!u₀))` (`leftPtr`) and `A.pointer o (side u₀)` (`half tipAt`) for $o = \langle R_{\text{idx}}, \dots \rangle$.
-   - **Canonical 192-bit menu node uniqueness (`OwnerCommon.lean:29,49`)**: Although two physical runs have different cache slot indices `k` (`halfSlot` / `quarterSlot` at different addresses!), `AlignedOffer.transfer` gives `A.pick = e.pick = B.pick` and `A.present = e.present`, and `examinedVector` equates `PaidVector p l.x` and `PaidVector p r.x` with `vectorAt p (ordinaryZeros s.seed s.hash p) s.hash` on `e.present`. Every chain step maintains `Small node` ($\text{val} < 131 \cdot 2^{121} < 2 \cdot 2^{128}$, so `(node.hi).toNat < 2`, `nodeHigh`). By `limbsUnique`, equal projected `wireLabel` fixes all three 64-bit limbs `(lo, mid, hi)` at `ptr + 24, +32, +40` (`commonNode`)!
-   - Thus:
-     - At `!u₀`: `MenuMatch.half` (`OwnerPicks.lean:45`) gives `load l.v (l.leftPtr + 24) = load r.v (r.leftPtr + 24)` $\implies$ **`PaidCells.left`**.
-     - At `u₀`: `quarterLink` (`OwnerHalf.lean:68`, via `Cache.Unchanged.links` across `Done`) identifies the two quarter children of the selected half pointer. At `!u₁`, `MenuMatch.quarter` (`OwnerPicks.lean:72`) gives `load l.v (l.rightPtr + 24) = load r.v (r.rightPtr + 24)` $\implies$ **`PaidCells.right`**. At `u₁`, `(quarterAt ...).2` (`OwnerRank.lean:59`, via `Cache.Unchanged.nonce`) gives `(l.v.getWord32 (quarter l.tipAt + 48)).toNat = (cell o h (m u₁)).2.val = (r.v.getWord32 (quarter r.tipAt + 48)).toNat`, and `BitVec.eq_of_toNat_eq` gives **`PaidCells.ring`**.
-
-#### 2.4 Closing Gap 1 (`ReachedCarry` $\to$ `ReachedStart` $\to$ `ReachedObservation` $\to$ `ReachedPaidCells`) with Zero Circularity
-
-Why was `ReachedStart d f hb Q t` left open in `Uniform2752NonceOwnerMarked.lean:65`? Because `orderedData d (f.withCarry input k)` defines `s.menu` using `k t p`, so `k` cannot quantify over `s.Reached` without circularity.
-
-**Resolution (Menu-Independent `memberCarry`)**:
-1. Observe from `Uniform2752NonceOrderedData.lean:43` that `orderedData d f'` only updates `cache` and `quarterExam`; it leaves `(d.row t).raw`, `ordinaryHash t`, and `(d.row t).seed` **strictly unchanged**.
-2. Inspect `Receipt.At.upperAndCarry` (`Uniform2752NoncePaidCatalog.lean:87–126`): its proof of `(result l.x .ht0).2.2 = (result r.x .ht0).2.2` **never uses `q`, `m`, `n`, `z`, `y`, `same.accepted`, `same.row`, or `s.menu.active`**! It uses only the menu-independent predicate:
-   ```lean
-   def EligibleAt (raw : RawTable) (hash : Hash) (p : P) (l : Receipt) : Prop :=
-     l.x.p = p ∧ l.Calls ∧
-     TopReplay.CoeffAt l.x.sk raw l.x.h ∧
-     TopReplay.Scheduled raw hash l.x.h ∧
-     (∀ q, DirectGate.Direct q → l.x.h q = hash q)
-   ```
-   *(Note: `inputLeaves l.x.h l.x.sk` is uniquely determined by `CoeffAt` + `Scheduled` on `(raw, hash)` via `BuilderCoefficients`, `TopReplay.passRead` uses `DirectGate.Direct`, and `SearchPublic q` implies `DirectGate.Direct q` via `q.1`.)*
-3. **Uniqueness & 64-bit bound**: For any `l₁, l₂` satisfying `EligibleAt raw hash p`, `topFields` + 3-layer `Search.commonWon` (`.ht2 → .ht1 → .ht0`) gives `(Payment.result l₁.x .ht0).2.2 = (Payment.result l₂.x .ht0).2.2`. Moreover, `l₁.Calls` at `.ht0` gives `(l₁.stop .ht0).getReg .x10 = 1`, so `selectedResult` gives `(Payment.result l₁.x .ht0).2.2 = readTarget _ < 2^64`.
-4. **Definition of `memberCarry`**: For `t : Member F T a D R` and `p : P`, let `raw := memberRaw d t` and `hash := ordinaryHash t`. By classical `dite` on `∃ l : Receipt, EligibleAt raw hash p l`, define `memberCarry d t p : Fin (2^64)` to be `⟨(Payment.result h.choose.x .ht0).2.2, carry_lt⟩` if true, else `0`.
-5. **Immediate unconditional proof of `ReachedCarry`**: Set `f' := f.withCarry input (memberCarry d)`. For any reached receipt `l` of `s := issuedSource (orderedData d f') hb Q t`, `left.fit` + `al` + `directFixed` proves `EligibleAt raw hash l.x.p l`. Thus the `dite` branch is `pos`, and uniqueness between `h.choose` and `l` gives `(memberCarry d t l.x.p).val = (Payment.result l.x .ht0).2.2`, proving `ReachedCarry`, hence `ReachedStart`, `orderedObservation`, and **`s.ReachedPaidCells D`** with **zero extra assumptions in `PaidOrderedInputs`**!
+#### 2.4 Non-Circular Closure of Gap 1 (`memberCarry` $\to$ `ReachedCarry` $\to$ `ReachedPaidCells`)
+`orderedData d f'` (`Uniform2752NonceOrderedData.lean:43`) leaves `(d.row t).raw` and `ordinaryHash t` untouched. Defining `EligibleAt raw hash p l` using `TopReplay.trueLeaf`'s RHS `evalWithAnswerFn (TopReplay.mixed raw hash) (layerLeaves 0 3 0)` determines `(Payment.result l.x .ht0).2.2 < 2^64` uniquely from `(raw, hash, p)` before `orderedData`, discharging `ReachedCarry` unconditionally (worked proof in §6 below).
 
 ---
 
 ### 3. Part (2) Approach — Census `9.4.2` Four-Model Construction (`resultAcross` & `ringAcrossOfTarget`)
 
-#### 3.1 Audit of `ReaderUpperAcross2752` vs `4bd0292a0b`
+Running `b.commonBuild ly` under **`x.h`** (since `Entry.commonBuild` at `SignLogLowerReturnBuild2752.lean:37` takes an arbitrary `h : Hash`), reindexing `J → I` via `SignLogA5Triples2752.agreement` + `SameDomain.model`, calling **`ModelBuild.run` unmodified** on all four models (`xb, xt, yc, yv`) under `x.h`, ruling out `tag = none` by `Retry.base_zero` vs `hit`, pairing via three `Won.shared` calls (`wb.shared wb`, `wc.shared wc`, `wt.shared wv`), replaying `yc, yv` from `x.h` to `y.h` in one `Issue.replay` step on `us ++ rs` (using `(allow q hq).1 : unpackWord q.2 0 ≠ 3` directly from `SignLogTarget2752.lean:32`!), and applying `Payment.selectedAcross` proves `resultAcross` and cascades across `.ht2 → .ht1 → .ht0` for `ringAcrossOfTarget` (worked proof in §7 below).
 
-On `4bd0292a0b`, `Search.commonWon` (`Uniform2752NoncePhysicalPair.lean:66`) already implements the four-model `selectedAcross` comparison **when both physical searches hit (`one`, `two`) under `CoeffAt / Scheduled / SearchPublic`**. For Census `9.4.2` (`ReaderUpperAcross2752` §§1–5), `opus-g1` needs the **one-hit, same-key, off-tag-3** theorem `resultAcross` (so `ringAcrossOfTarget` can transport hits and carries across `.ht2 → .ht1 → .ht0` without assuming prior right success):
+---
 
+### 4. Cost, Size, and Build-Time Estimates
+
+- **Signer / Verifier RISC-V binary byte impact**: **`0` bytes (`[0, 0]`, `measured`)** — pure soundness/reduction proofs; zero changes to `SignLogCode2752.lean` or verifier machine code.
+- **Already-compiled baseline on `4bd0292a0b` (`origin/bramcohen/astra-w23-issued-roots`)**:
+  - `src/Uniform2752NonceOwner*.lean`: **`24` files, `1,865` LoC (`measured` by `F1`)**.
+  - `src/ReaderInstalledSelectedResult2752.lean` + `src/Uniform2752Nonce{BuilderShared,PublicTogether,ReplayWon,HitUnique,PhysicalPair}.lean`: **`6` files, `672` LoC (`measured` by `F1`)**.
+- **New Lean glue remaining for `opus-g1` to close Gaps 1 & 2**:
+  1. **Gap 1 (`Uniform2752NonceMemberCarry.lean` — non-circular `memberCarry` + unconditional `ReachedCarry` / `ReachedStart` / `ReachedPaidCells`)**: **`1` module, `55–85` LoC (`estimated`)**, incremental Linux VM compile time **`15–30 s` (`estimated`)**.
+  2. **Gap 2 (`ReaderUpperAcross2752.lean` — `resultAcross` + `ringAcrossOfTarget` + optional 15-line `eligibleResult` / `eligibleRing`)**: **`1` module, `90–125` LoC (`estimated`)** (shortened by ~15 lines because `(permitted u q).1` is already `unpackWord q.2 0 ≠ 3` definitionally in `SignLogTarget2752.lean:32`!), incremental Linux VM compile time **`20–40 s` (`estimated`)**.
+  - **Combined new Lean delta on top of `4bd0292a0b`**: **`2` modules, `145–210` LoC (`estimated`), `35–70 s` compile time (`estimated`)**.
+
+---
+
+## Stage 2 — Complete Worked Paper Proofs & Executable Falsification Report
+
+### 6. Worked Paper Proof for Part (1): `TicketPaths2752`, `PaidCells`, and Non-Circular `ReachedPaidCells` (Gap 1)
+
+#### 6.1 Worked Proof of Synchronized Pointer Descent (`PathWire.related_observed` & `Together` / `R_val`)
+
+Let $K \in \text{Fin } 4$, $R \in \mathbb{N}$, $s, t : \text{MachineState}$, and $D_K := \text{OwnerPath.top } (\text{PathWire.owner } K)$.
+
+**Lemma 6.1 (`PathWire.related_observed`, `Uniform2752NonceOwnerPaths.lean:18` / `RelatedObservedReady2752.lean:13`)**.
+*Suppose $R_{\text{rel}} : \mathbb{N} \to \text{Word} \to \text{Word} \to \text{Prop}$ satisfies:*
+1. $\text{first} : R_{\text{rel}}\; D_K\; (s.\text{getReg } .x17)\; (t.\text{getReg } .x17)$,
+2. $\text{second} : R_{\text{rel}}\; D_K\; (s.\text{getReg } .x18)\; (t.\text{getReg } .x18)$,
+3. $\text{down} : \forall j < D_K,\; \forall a\; b,\; R_{\text{rel}}\; (j + 1)\; a\; b \to R_{\text{rel}}\; j\; (\text{Lower.children } s\; a).1\; (\text{Lower.children } t\; b).1 \;\wedge\; R_{\text{rel}}\; j\; (\text{Lower.children } s\; a).2\; (\text{Lower.children } t\; b).2$.
+
+*Then for every $j \le D_K$, both*
+$$R_{\text{rel}}\; j\; (\text{chosen } R\; j\; (\text{observed } K\; R\; s))\; (\text{chosen } R\; j\; (\text{observed } K\; R\; t))$$
+*and*
+$$R_{\text{rel}}\; j\; (\text{sibling } R\; j\; (\text{observed } K\; R\; s))\; (\text{sibling } R\; j\; (\text{observed } K\; R\; t))$$
+*hold.*
+
+*Proof*. Induct on $d := D_K - j \in \{0, \dots, D_K\}$:
+- **Base $d = 0$ ($j = D_K$)**: By `PathWire.observed_top`, $\text{observed } K\; R\; u\; D_K = (u.\text{getReg } .x17, u.\text{getReg } .x18)$ for $u \in \{s, t\}$. If $\text{bit } R\; D_K = 0$, $(\text{chosen}, \text{sibling})$ equals $(\cdot.1, \cdot.2)$, given by $\langle \text{first}, \text{second} \rangle$; if $\text{bit } R\; D_K \ne 0$, $(\text{chosen}, \text{sibling})$ equals $(\cdot.2, \cdot.1)$, given by $\langle \text{second}, \text{first} \rangle$.
+- **Step $d = d' + 1$ ($j < D_K$)**: By the induction hypothesis at $j + 1$ (since $D_K - (j + 1) = d'$), its first projection gives
+  $$R_{\text{rel}}\; (j + 1)\; (\text{chosen } R\; (j + 1)\; (\text{observed } K\; R\; s))\; (\text{chosen } R\; (j + 1)\; (\text{observed } K\; R\; t)).$$
+  *(Note: the induction step uses **only** the `chosen` half of the parent height $j + 1$, never `sibling`!)* Applying `down j (by omega)` and rewriting via `PathWire.observed_next (lt : j < D_K)` — namely $\text{Lower.children } u\; (\text{chosen } R\; (j + 1)\; (\text{observed } K\; R\; u)) = \text{observed } K\; R\; u\; j$ — yields
+  $$R_{\text{rel}}\; j\; (\text{observed } K\; R\; s\; j).1\; (\text{observed } K\; R\; t\; j).1 \;\wedge\; R_{\text{rel}}\; j\; (\text{observed } K\; R\; s\; j).2\; (\text{observed } K\; R\; t\; j).2.$$
+  Case-splitting on $\text{bit } R\; j = 0$ yields the `(chosen, sibling)` conjunction at $j$ directly or swapped. $\square$
+
+**Lemma 6.2 (Instantiation at $(l.v, r.v)$ — both `TreeEq` and distinct-address `R_val`)**.
+1. Define $R_{\text{tog}}(j, a, b) := j \le D_K \wedge \exists w : \text{List Bool},\; w.\text{length} + j = D_K + 1 \wedge \text{ptr } l.v\; w = a \wedge \text{ptr } r.v\; w = b$.
+   - `first` holds with $w = [\text{false}]$, `second` holds with $w = [\text{true}]$.
+   - `down` (`togetherDown`, `OwnerPaths.lean:58`): if $j < D_K$ and $w.\text{length} + (j + 1) = D_K + 1$, then $1 \le w.\text{length} \le D_K$, so `ptr_append` gives $\text{ptr } u\; (w \mathbin{+\!\!+} [\text{false}]) = (\text{Lower.children } u\; (\text{ptr } u\; w)).1$ and $\text{ptr } u\; (w \mathbin{+\!\!+} [\text{true}]) = (\text{Lower.children } u\; (\text{ptr } u\; w)).2$ with $(w \mathbin{+\!\!+} [c]).\text{length} + j = D_K + 1 \le D_K + 1$.
+2. When `tree : TreeEq D_K l.v r.v` holds (via `AlignedOffer.transfer` or `OwnerRead.Mixed.join`), every $(j, a, b)$ satisfying $R_{\text{tog}}(j, a, b)$ has $1 \le w.\text{length} \le D_K + 1$, so `tree w` gives $a = b$, equal $+0/+8$ memory words, and equal `Lower.children` (even at $j = 0$, where `Lower.children` holds the two winning half-cache slot addresses!).
+3. Even in an abstract distinct-address setting where tree nodes and menu-cache slots sit at different physical addresses (`Suite F2 Case B`), adjoining $\text{PathWire.words } l.v\; a = \text{PathWire.words } r.v\; b$ and $(j = 0 \to \text{halfMarksMatch } a\; b)$ to $R_{\text{tog}}$ preserves `first`, `second`, and `down` because internal nodes ($1 \le w.\text{length} \le D_K$, $1 \le j \le D_K$) carry identical Merkle digests of their subtrees and tips ($w.\text{length} = D_K + 1$, $j = 0$) carry identical canonical 192-bit half marks (`commonNode` via `nodeHigh < 2` and `limbsUnique`). $\square$
+
+---
+
+#### 6.2 Complete Lean-Ready Worked Proof of Gap 1: Non-Circular `memberCarry` $\to$ `ReachedCarry` $\to$ `ReachedStart` $\to$ `ReachedObservation` $\to$ `ReachedPaidCells`
+
+We work in namespace `Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed` (importing `Uniform2752NonceOwnerStart`, `Uniform2752NoncePaidCatalog`, `Uniform2752NonceTopStep`, and `ReaderInstalledSelectedResult2752`).
+
+**Definition 6.3 (Menu-Independent Eligible Receipt at `(r, h, p)`)**.
+For `r : RawTable`, `h : Hash`, `p : P`, and `l : ReturnChoice.Source.Receipt`, define:
+```lean
+def EligibleAt (r : RawTable) (h : Hash) (p : P) (l : ReturnChoice.Source.Receipt) : Prop :=
+  l.x.p = p ∧
+  l.Calls ∧
+  evalWithAnswerFn l.x.h (Top.leaves l.x.sk) =
+    evalWithAnswerFn (TopReplay.mixed r h) (Uniform2752.Reader.PlaceLayers.layerLeaves 0 3 0) ∧
+  TopReplay.CoeffAt l.x.sk r l.x.h ∧
+  TopReplay.Scheduled r h l.x.h ∧
+  l.DirectReads h
+```
+Notice that `EligibleAt r h p l` makes **zero reference** to `Source`, `Menu`, `menu.active`, `D`, `Trial`, `Message`, `Signature`, or `TicketRow.Key`.
+
+**Lemma 6.4 (Reached Receipts Satisfy `EligibleAt`)**.
+*Let `s : ReturnChoice.Source V`, `hb : Bank.book ⊆ D`, `fixed : DirectGate.Fixed s.menu`, and `pack : s.menu.chainPacket = (UpperWalk.undo s.raw s.hash D).packet hb`. For any `reach : s.Reached D w m z`, `al : l.At s w m q z`, and `tl : l.Calls`, we have `EligibleAt s.raw s.hash l.x.p l`.*
+
+*Proof*.
+- `l.x.p = l.x.p` is `rfl`, and `tl : l.Calls` is given.
+- Unpack `reach.fit` as `⟨_, _, lc, _, _, _, _, _, la, _, lk⟩`. Rewriting `al.hash, al.sk`, `TopReplay.trueLeaf la lk hb lc pack` (`Uniform2752NonceTopStep.lean:248`) gives `evalWithAnswerFn l.x.h (Top.leaves l.x.sk) = evalWithAnswerFn (TopReplay.mixed s.raw s.hash) (layerLeaves 0 3 0)`.
+- `al.setupBuilder reach hb pack` (`Uniform2752NonceBuilderSelected.lean:41`) gives `CoeffAt l.x.sk s.raw l.x.h ∧ Scheduled s.raw s.hash l.x.h`.
+- `al.directReads reach.fit hb fixed` (`Uniform2752NonceSelectedQueries.lean:44`) gives `l.DirectReads s.hash`. $\square$
+
+**Lemma 6.5 (Uniqueness and 64-Bit Range of the `.ht0` Carry on `EligibleAt`)**.
+*For any `l₁, l₂ : Receipt` satisfying `EligibleAt r h p l₁` and `EligibleAt r h p l₂`:*
+1. `(Payment.result l₁.x .ht0).2.2 = (Payment.result l₂.x .ht0).2.2`, *and*
+2. `(Payment.result l₁.x .ht0).2.2 < 2^64`.
+
+*Proof*.
+1. **Uniqueness**: Let `⟨p₁, tl₁, leaves₁, cx₁, sx₁, dl₁⟩ := h₁` and `⟨p₂, tl₂, leaves₂, cx₂, sx₂, dl₂⟩ := h₂`.
+   - Set `place : l₁.x.p = l₂.x.p := p₁.trans p₂.symm`.
+   - Since `inputLeaves H sk = evalWithAnswerFn H (Top.leaves sk)`, `leaves₁.trans leaves₂.symm` gives `inputLeaves l₁.x.h l₁.x.sk = inputLeaves l₂.x.h l₂.x.sk`.
+   - Applying `TopReplay.passRead` (`Uniform2752NonceTopPass.lean:47`) with `fun q hq => (dl₁ q hq).trans (dl₂ q hq).symm` gives
+     $$\text{evalWithAnswerFn } l₁.x.h\; (\text{Top.fullPass } (\text{inputLeaves } l₁.x.h\; l₁.x.sk)) = \text{evalWithAnswerFn } l₂.x.h\; (\text{Top.fullPass } (\text{inputLeaves } l₂.x.h\; l₂.x.sk)).$$
+   - Applying `SignerHeap.topFields l₁.launch l₂.launch place` (`Uniform2752NonceTopFields.lean:16`) yields `top.2 : HT3.label l₁.d l₁.x.p.2.2.2.val = HT3.label l₂.d l₂.x.p.2.2.2.val`, and rewriting `l₁.launch.top.target, l₂.launch.top.target` yields `target : l₁.mid.getMem 0x18f0 = l₂.mid.getMem 0x18f0`.
+   - For each layer `k : Attached.Layer` assuming `inc : Payment.input l₁.x k = Payment.input l₂.x k`, unpack `⟨_, _, search₁, one₁, _⟩ := tl₁ k` and `⟨_, _, search₂, one₂, _⟩ := tl₂ k`. Since every `q` satisfying `SearchPublic q` has `q.1 : DirectGate.Direct q` (`Uniform2752NoncePaidCatalog.lean:117`), `fun q hq => (dl₂ q hq.1).trans (dl₁ q hq.1).symm` supplies `∀ q, SearchPublic q → l₂.x.h q = l₁.x.h q`. Thus `search₁.commonWon search₂ one₁ one₂ l₁.launch l₂.launch place cx₁ cx₂ sx₁ sx₂ ... target inc` (`Uniform2752NoncePhysicalPair.lean:66`) gives `(Payment.result l₁.x k).2 = (Payment.result l₂.x k).2`.
+   - Chaining `k = .ht2` (`inc := rfl`) $\to$ `k = .ht1` (`inc := congrArg Prod.snd eq_ht2`) $\to$ `k = .ht0` (`inc := congrArg Prod.snd eq_ht1`) and taking `congrArg Prod.snd eq_ht0` proves `(Payment.result l₁.x .ht0).2.2 = (Payment.result l₂.x .ht0).2.2`.
+2. **64-bit bound `< 2^64`**:
+   In fact `(Payment.result x .ht0).2.2 < 2^64` holds unconditionally for **every** `x : Paid`! Unfolding `Payment.result x .ht0 = (Payment.stages x).r1 x.h x.p` (`R9aPaymentTag2752.lean:33`) and `AddressStages.select_eval`, the third projection `.2.2` of any `selectLeaf` evaluation of `fromLeaf (fun a => run x.v .ht0 _ _) _ .ht0` is either `0` (on miss, `< 2^64`) or `readTarget s_end = (s_end.getMem 0x18f0).toNat < 2^64` (`SignLogSegments2752.lean:88`, by `BitVec.isLt` on `64`-bit `Word`)! Alternatively, under `EligibleAt r h p l₁`, `tl₁ .ht0` gives `⟨_, _, search₁, one₁, _⟩`, and `selectedResult` (`ReaderInstalledSelectedResult2752.lean:35`, using the base/chosen `Selected` pairs already constructed inside `search₁.commonWon search₁ one₁ one₁`) rewrites `(Payment.result l₁.x .ht0).2.2` directly to `readTarget (evalWithAnswerFn l₁.x.h (run l₁.x.v .ht0 _ _)).1 = ((...).1.getMem 0x18f0).toNat < 2^64` (`BitVec.isLt`). $\square$
+
+**Definition 6.6 & Theorem 6.7 (Non-Circular `memberCarry` Discharging `ReachedCarry`, `ReachedStart`, `ReachedObservation`, and `ReachedPaidCells`)**.
+In `SignedRow` (with `d : DirectData (Member F T a D R)`, `hb : Bank.book ⊆ D`, `Q : ℕ`), observe that for **any** `f' : OwnerInputs (Member F T a D R)`:
+- `(issuedSource (orderedData d f') hb Q t).raw = t.val.2.1.1 = (issuedSource d hb Q t).raw` (`rfl`), and
+- `(issuedSource (orderedData d f') hb Q t).hash = ordinaryHash t = (issuedSource d hb Q t).hash` (`rfl`),
+because `orderedData d f'` (`Uniform2752NonceOrderedData.lean:43`) modifies only `cache` and `quarterExam`!
+
+Define:
+```lean
+noncomputable def memberCarry
+    (t : Member F T a D R) (p : P) : Fin (2^64) :=
+  if h : ∃ l : ReturnChoice.Source.Receipt,
+      EligibleAt t.val.2.1.1 (ordinaryHash t) p l then
+    ⟨(Payment.result h.choose.x .ht0).2.2, (eligibleCarry_lt h.choose_spec)⟩
+  else 0
+```
+*Then for every `input : ShrincsGolf.Input legacy2752.sizes .sign`, `f : OwnerInputs (Member F T a D R)`, and `t : Member F T a D R`:*
+1. `ReachedCarry input d f memberCarry hb Q t` *holds unconditionally;*
+2. `ReachedStart d (f.withCarry input memberCarry) hb Q t` *holds unconditionally (via `reachedStart_iff.mpr`, `OwnerStart.lean:69`);*
+3. `(issuedSource (orderedData d (f.withCarry input memberCarry)) hb Q t).ReachedObservation D` *holds unconditionally (via `orderedObservation`, `OwnerOrdered.lean:54`);*
+4. `(issuedSource (orderedData d (f.withCarry input memberCarry)) hb Q t).ReachedPaidCells D` *and `orderedCatalog` hold unconditionally (via `ReachedObservation.cells`, `OwnerActive.lean:39`, and `orderedCatalog`, `OwnerOrdered.lean:63`) — eliminating the `ReachedStart` conjunct from `PaidOrderedInputs` (`OwnerMarked.lean:65`)!*
+
+*Proof*. Unfold `ReachedCarry`: let `s := issuedSource (orderedData d (f.withCarry input memberCarry)) hb Q t`, and let `w, m, z, reach, q, _, l, al, calls, _, _` be given. Since `s.raw = t.val.2.1.1`, `s.hash = ordinaryHash t`, `directFixed (orderedData d (f.withCarry input memberCarry)) hb Q t : DirectGate.Fixed s.menu`, and `s.menu.chainPacket = (UpperWalk.undo s.raw s.hash D).packet hb` (`rfl`), Lemma 6.4 gives `el : EligibleAt t.val.2.1.1 (ordinaryHash t) l.x.p l`. Thus `hex : ∃ l', EligibleAt t.val.2.1.1 (ordinaryHash t) l.x.p l'` holds (witnessed by `⟨l, el⟩`). Unfolding `memberCarry t l.x.p` with `dif_pos hex` gives `(memberCarry t l.x.p).val = (Payment.result hex.choose.x .ht0).2.2`, which equals `(Payment.result l.x .ht0).2.2` by Lemma 6.5(1) applied to `hex.choose_spec` and `el`. Claims (2)–(4) follow immediately by applying `reachedStart_iff.mpr`, `orderedObservation`, and `ReachedObservation.cells`. $\square$
+
+---
+
+### 7. Worked Paper Proof for Part (2): Census `9.4.2` Four-Model Construction (`resultAcross` & `ringAcrossOfTarget`)
+
+We work in `Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment` (importing `Uniform2752NoncePhysicalPair`, `Uniform2752NonceReplayWon`, `Uniform2752NonceBuilderShared`, `ReaderInstalledSelectedResult2752`, `R9aPaymentChain2752`, and `SignLogReturnReports2752`).
+
+#### 7.1 Auxiliary Bridge: `ModelRun` Under `x.h` $\to$ `ReplayWon` Under `y.h` via Off-Tag-3 Agreement
+
+**Lemma 7.1 (`heapAllowed_agree`)**.
+*Let `p : Place`, `l : Layer`, `qs : List Query`, and `h₁ h₂ : Hash`. If `allow : heapAllowed p l qs` and `same : ∀ q, unpackWord q.2 0 ≠ 3 → h₁ q = h₂ q`, then `∀ q ∈ qs, h₂ q = h₁ q`.*
+
+*Proof*. By definition, `heapAllowed p l qs` means `∀ q ∈ qs, permitted (addr (judgeIndex l) p) q`. In `SignLogTarget2752.lean:32`, `permitted u q` is defined as `unpackWord q.2 0 ≠ 3 ∧ ∀ b, row2752 q = some b → b = u`. Hence for any `q ∈ qs`, `(allow q hq).1 : unpackWord q.2 0 ≠ 3`, so `(same q (allow q hq).1).symm : h₂ q = h₁ q`. *(Zero packet-decoding cases needed!)* $\square$
+
+**Lemma 7.2 (`ModelRun.toReplayWon`)**.
+*Suppose `run : ModelRun y l n h₁ p I (some G) zs t` and `ag : ∀ q ∈ zs, h₂ q = h₁ q`. Then `ReplayWon y l n h₂ p I G zs t`.*
+
+*Proof*. Unpack `run` as `⟨⟨j, path, trace, room⟩, res, idx, pos, tab, lf⟩`. Since `tag = some G`, `res : FinishAt h₁ l I (some G) t` has first projection `res.1 : Won l I G t` (which does not mention `h₁`). Applying `Issue.replay path trace ag` (`SignLogTraceReplay2752.lean:119`) yields `⟨path₂, trace₂⟩` with the **same** step count `j` (so `j + 7000 ≤ CYCLE_LIMIT` is unchanged) and the **same** endpoint `t` (so `idx, pos, tab, lf` are unchanged). Packing `⟨⟨j, path₂, trace₂, room⟩, res.1, idx, pos, tab, lf⟩` gives `ReplayWon y l n h₂ p I G zs t` (`Uniform2752NonceReplayWon.lean:23`). $\square$
+
+---
+
+#### 7.2 Complete Worked Proof of `resultAcross` (Census `9.4.2`)
+
+**Theorem 7.3 (`resultAcross`)**.
 ```lean
 theorem resultAcross {x y : Paid} {d w e f u v s r : MachineState} {l : Layer}
     (lx : Launch x d w) (ly : Launch y e f)
@@ -122,53 +222,120 @@ theorem resultAcross {x y : Paid} {d w e f u v s r : MachineState} {l : Layer}
     (result x l).2 = (result y l).2
 ```
 
-#### 3.2 Streamlined Four-Model Proof Architecture (Reusing `ModelBuild.run` Unmodified Under `x.h`)
+*Proof*.
+1. **Cross-entry `CallSide`**:
+   `have side₀ : CallSide l s r := searchSide a b place top inc` (`Uniform2752NoncePhysicalPair.lean:48`).
 
-A key simplification over `ReaderUpperAcross2752.md` §4 is that `Entry.commonBuild` (`SignLogLowerReturnBuild2752.lean:37`) accepts **any** `(h : Hash)`! Running `b.commonBuild ly` under **`x.h`** (instead of `y.h`) puts all four `ModelBuild`s on **`x.h`**, avoiding a separate `Leaf.Built` hash replay and reusing `ModelBuild.run` **unmodified** on all four models before a single `Issue.replay` on `us ++ rs`:
+2. **Physical and model builds for BOTH `a` and `b` under `x.h`**:
+   Apply `Entry.commonBuild` (`SignLogLowerReturnBuild2752.lean:37`) at `h := x.h` to both entries:
+   - `obtain ⟨tx, qs, I, bx_phys, sx_sh, tree_I, _, _, _, _, mb_xb, mb_xt⟩ := a.commonBuild lx x.h`
+   - `obtain ⟨ty, us, J, by_phys, sy_sh, _, _, _, _, allow_us, mb_yc₀, mb_yv₀⟩ := b.commonBuild ly x.h`.
 
-1. **Cross-Entry `CallSide`**: `across0 := searchSide a b place top inc : CallSide l s r` (`Uniform2752NoncePhysicalPair.lean:48` — already proved!).
-2. **Permitted Queries Avoid Tag `3`**: Every query `q` with `permitted (addr (judgeIndex l) x.p) q` is either a 2-block leaf PRF query (`unpackWord q.2 0 = 2 ≠ 3`) or a 1-block upper tree/offer query whose low byte is `0` or `4` (`w0 q % 256 ∈ {0, 4}`, whereas `3 % 256 = 3`, so `unpackWord q.2 0 ≠ 3`). Thus `heapAllowed x.p l L` implies `∀ q ∈ L, y.h q = x.h q` via `same`.
-3. **Common `Inputs` under `x.h`**:
-   - Call `a.commonBuild lx x.h` $\to$ `(tx, qs, I, bx_phys, sx_sh, tree_I, _, _, _, allow_qs, mb_xb, mb_xt)`.
-   - Call `b.commonBuild ly x.h` $\to$ `(ty, us, J, by_phys, sy_sh, _, _, _, _, allow_us, mb_yc0, mb_yv0)`.
-   - Unpack `bx_phys.cut` (`out_x : Leaf.Built l x.h ux tx`) and `by_phys.cut` (`out_y : Leaf.Built l x.h uy ty`). From `key : x.sk = y.sk` (`a.req.seed`, `b.req.seed`) and `place : x.p = y.p` (`a.physicalTree`, `b.physicalTree`), `SignLogA5Triples2752.agreement out_x out_y` gives `tx.getMem (source f k) = ty.getMem (source f k)` for all `f < leaves l, k < 9`.
-   - `SameDomain.shared` and `SameDomain.model` (`Uniform2752NonceBuilderShared.lean:25,30`) reindex `sy_sh`, `mb_yc0`, `mb_yv0` from `J` to `I` (`sy_sh_I`, `mb_yc`, `mb_yv`)!
-4. **Synchronized Search `together` + Four `ModelBuild.run` Calls under `x.h`**:
-   - `pa := bx_phys.setupSeek sx_sh a.counts` (giving `sx_seek`) and `pb := by_phys.setupSeek sy_sh_I b.counts` (giving `sy_seek`), so `across := across0.atSeek pa pb : Side l sx_seek sy_seek`.
-   - `Traverse.together x.h tree_I pa.seek cs_x (a.offersAt pa.frame) shape_zero rfl links_zero Produced.empty (zeroArchive l I x.h)` gives `(tag, rs, _, _, _, allow_rs : heapAllowed x.p l rs, models)`.
-   - Apply `ModelBuild.run` (`SignLogLowerReturnModel2752.lean:41`) to all **four** models under `x.h` (passing `fun a' hk hc sd => models a' hk hc (across.trans sd)` for the two right models):
-     - `mx_b : ModelRun x l (input x l) x.h (baseAt x.p l) I tag (qs ++ rs) xb`
-     - `mx_t : ModelRun x l (input x l) x.h (chosenAt x.p l) I tag (qs ++ rs) xt`
-     - `my_c : ModelRun y l (input y l) x.h (baseAt y.p l) I tag (us ++ rs) yc`
-     - `my_v : ModelRun y l (input y l) x.h (chosenAt y.p l) I tag (us ++ rs) yv`.
-5. **Eliminate `tag = none` from Left Hit**:
-   If `tag = none`, `mx_b.result` gives `xb.pc = resultPC l ∧ xb.getReg .x10 = 0` with `j + 7000 ≤ CYCLE_LIMIT`, so `Retry.base_zero` contradicts `(Payment.flag x l).mp hit`. Hence `tag = some G`.
-6. **Three `Won.shared` Applications + Single `Issue.replay` to `y.h` + `Payment.selectedAcross`**:
-   - Extract `wb, wt, wc, wv : Won l I G _`.
-   - Self-pair bases: `wb.shared wb (baseAt x.p l)` $\to$ `⟨a_pair, pick_xb, _, _⟩`; `wc.shared wc (baseAt y.p l)` $\to$ `⟨e_pair, pick_yc, _, _⟩`.
-   - Jointly pair chosen states at `x.p`: `wt.shared wv x.p` $\to$ `⟨d_pair, pick_xt, pick_yv, cells : SameCells l x.p xt yv d_pair⟩` (and `place ▸ pick_yv : Picked y.p l d_pair yv`).
-   - Since `allow_us` (rewritten by `← place`) and `allow_rs` give `heapAllowed x.p l (us ++ rs)`, step (2) gives `∀ q ∈ us ++ rs, y.h q = x.h q`. Applying `Issue.replay` (`SignLogTraceReplay2752.lean`) to `my_c.path` and `my_v.path` promotes `my_c` and `my_v` directly to `ReplayWon y l (input y l) y.h _ I G (us ++ rs) _` (`Uniform2752NonceReplayWon.lean:23`)!
-   - Then `mx_b.selected`, `mx_t.selected`, `ry_c.selected`, `ry_v.selected`, and **`Payment.selectedAcross place bx cx by' cy cells`** (`ReaderInstalledSelectedResult2752.lean:45`) immediately yield `(result x l).2 = (result y l).2`!
-7. **Three-Layer Cascade (`ringAcrossOfTarget`)**:
-   Unpack `cx : RingCut x d w u` into its `.ht2`, `.ht1`, `.ht0` `Search` steps (`hit` at each layer via `search.tag.mpr r.one`). Starting from `Chain.top arr` on `y`, alternate `Payment.search ly`, `resultAcross` (whose `.1` gives `(result y l).2.1 = true` and whose `.2` gives `input x l' = input y l'`), and `Search.carry` across `.ht2 → .ht1 → .ht0` to construct `RingCut y e f v` and `(result x .ht0).2.2 = (result y .ht0).2.2`.
+3. **Same-key builder reindexing (`J → I`)**:
+   - Unpack `⟨ux, ex, out_x⟩ := bx_phys.cut` and `⟨uy, ey, out_y⟩ := by_phys.cut` (`Leaf.Built l x.h ux tx` and `Leaf.Built l x.h uy ty`).
+   - **Equal tree register (`ux.getReg .x11 = uy.getReg .x11`)**: By `a.physicalTree`, `b.physicalTree`, and `place`, `s.getReg .x11 = r.getReg .x11` via `BitVec.eq_of_toNat_eq`. Composing `ex.kept .x11 (by decide)` and `(ey.kept .x11 (by decide)).symm` gives `tree_eq : ux.getReg .x11 = uy.getReg .x11`.
+   - **Equal 128-bit installation seed (`seedWords ux = seedWords uy`)**: By `ex.mem 24`, `ex.mem 16`, `ey.mem 24`, `ey.mem 16` (`LowerFrames.Leaf` preserves `[0, 32)`), `seedWords ux = seedWords s` and `seedWords uy = seedWords r`. By `a.req.seed` (from `lx.seed` preserved through `a.req.fields` at `16, 24`), `b.req.seed` (from `ly.seed`), and `key : x.sk = y.sk`, `seedWords s = seedWords r`, hence `key_eq : seedWords ux = seedWords uy`.
+   - Applying `SignLogA5Triples2752.agreement out_x out_y key_eq tree_eq` gives `∀ f' < leaves l, ∀ k < 9, tx.getMem (source f' k) = ty.getMem (source f' k)`.
+   - Together with `bx_phys.tree : tx.getMem 0xb2008 = s.getReg .x11` and `by_phys.tree : ty.getMem 0xb2008 = r.getReg .x11`, we obtain `dom : SameDomain l I J` (`Uniform2752NonceBuilderShared.lean:18`):
+     - `dom.1 : I.tree = J.tree := sx_sh.1.symm.trans (bx_phys.tree.trans (s_x11_eq_r_x11.trans (by_phys.tree.symm.trans sy_sh.1)))`,
+     - `dom.2 : ∀ f' < leaves l, ∀ k < 9, I.triple f' k = J.triple f' k := fun f' hf hk => (sx_sh.2.1 f' hf k hk).symm.trans ((agreement out_x out_y key_eq tree_eq hf hk).trans (sy_sh.2.1 f' hf k hk))`.
+   - Reindex the right physical shared state and both right `ModelBuild`s to `I`:
+     - `sy_sh_I : Shared l I ty := dom.shared sx_sh sy_sh`
+     - `mb_yc : ModelBuild y r l (input y l) x.h us I (baseAt y.p l) := dom.model sx_sh mb_yc₀`
+     - `mb_yv : ModelBuild y r l (input y l) x.h us I (chosenAt y.p l) := dom.model sx_sh mb_yv₀`.
+
+4. **Physical `setupSeek` and `Traverse.together` under `x.h`**:
+   - Unpack `⟨sx_seek, _, _, _, _, pa⟩ := bx_phys.setupSeek sx_sh a.counts` and `⟨sy_seek, _, _, _, _, pb⟩ := by_phys.setupSeek sy_sh_I b.counts`.
+   - `have ⟨cs_x, _⟩ := pa.caller sx_sh a.req.pad` (`SignLogLowerReturnModel2752.lean:22`).
+   - `have across : Side l sx_seek sy_seek := side₀.atSeek pa pb`.
+   - Invoke `Traverse.together` (`SignLogLowerReturnLoop2752.lean`):
+     `obtain ⟨tag, rs, _, valid, _, allow_rs, models⟩ := Traverse.together x.h tree_I pa.seek cs_x (fun w fr => a.callbackAllowed (pa.frame.trans fr)) shape_zero rfl links_zero Produced.empty (zeroArchive l I x.h)`.
+   - Notice `models : ∀ a', AtSeek l I H₀ a' → Caller l I a' → Side l sx_seek a' → ∃ v', FinishRun l I x.h H₀ a' tag rs v'`. For the right entry `sy_seek`, define:
+     `models_y : ∀ a', AtSeek l I H₀ a' → Caller l I a' → Side l sy_seek a' → ∃ v', FinishRun l I x.h H₀ a' tag rs v'`
+     by `fun a' hk hc sd => models a' hk hc ⟨across.digit.trans sd.digit, across.parent.trans sd.parent, across.target.trans sd.target, across.pad.trans sd.pad, across.count.trans sd.count⟩`.
+
+5. **Run all FOUR models under `x.h` via unmodified `ModelBuild.run`**:
+   - `obtain ⟨xb, mx_b⟩ := mb_xb.run a pa models` (`ModelRun x l (input x l) x.h (baseAt x.p l) I tag (qs ++ rs) xb`)
+   - `obtain ⟨xt, mx_t⟩ := mb_xt.run a pa models` (`ModelRun x l (input x l) x.h (chosenAt x.p l) I tag (qs ++ rs) xt`)
+   - `obtain ⟨yc, my_c⟩ := mb_yc.run b pb models_y` (`ModelRun y l (input y l) x.h (baseAt y.p l) I tag (us ++ rs) yc`)
+   - `obtain ⟨yv, my_v⟩ := mb_yv.run b pb models_y` (`ModelRun y l (input y l) x.h (chosenAt y.p l) I tag (us ++ rs) yv`).
+
+6. **Rule out `tag = none` using left `hit`**:
+   Case-split on `tag`:
+   - `case none =>` `mx_b.result : xb.pc = resultPC l ∧ xb.getReg .x10 = 0 ∧ xb.getReg .x2 = 0x18d0`, and `mx_b.path` gives `⟨j, pre, _, room⟩` with `j + 7000 ≤ CYCLE_LIMIT` (so `j + 4 ≤ CYCLE_LIMIT` by `omega`). Then `Retry.base_zero pre mx_b.result.1 mx_b.result.2.1 (by omega)` (`SignLogReturnReports2752.lean:80`) proves `(evalWithAnswerFn x.h (run x.v l (input x l) (baseAt x.p l))).1.pc ≠ successPC l`, contradicting `(Payment.flag x l).mp hit` (`R9aPaymentTag2752.lean:42`)!
+   - `case some G =>` proceed with `G : Heap`.
+
+7. **Extract `Won`, apply `Won.shared` three times, replay `yc, yv` to `y.h`, and apply `selectedAcross`**:
+   - Let `wb : Won l I G xb := mx_b.result.1`, `wt : Won l I G xt := mx_t.result.1`, `wc : Won l I G yc := my_c.result.1`, `wv : Won l I G yv := my_v.result.1`.
+   - `obtain ⟨pa_pair, pick_xb, _, _⟩ := wb.shared wb (baseAt x.p l)`
+   - `obtain ⟨pe_pair, pick_yc, _, _⟩ := wc.shared wc (baseAt y.p l)`
+   - `obtain ⟨pd_pair, pick_xt, pick_yv, cells⟩ := wt.shared wv x.p` (`cells : SameCells l x.p xt yv pd_pair`), and `rw [place] at pick_yv` (`pick_yv : Picked y.p l pd_pair yv`).
+   - Rewriting `← place` in `allow_us : heapAllowed y.p l us` gives `heapAllowed x.p l us`. Combined with `allow_rs : heapAllowed x.p l rs`, `allow_urs : heapAllowed x.p l (us ++ rs)` holds (`fun q mem => (List.mem_append.mp mem).elim (allow_us' q) (allow_rs q)`). By Lemma 7.1, `ag_urs : ∀ q ∈ us ++ rs, y.h q = x.h q := heapAllowed_agree allow_urs same`.
+   - By Lemma 7.2 (`ModelRun.toReplayWon`), `ry_c := my_c.toReplayWon ag_urs` and `ry_v := my_v.toReplayWon ag_urs` give `ReplayWon y l (input y l) y.h _ I G (us ++ rs) _` on `yc` and `yv`.
+   - Construct all four `Selected` witnesses (`SignLogLowerReturnModel2752.lean:68`, `Uniform2752NonceReplayWon.lean:59`):
+     - `bx : Selected x.h x.v l (input x l) (baseAt x.p l) (baseAt x.p l) xb pa_pair (qs ++ rs) := mx_b.selected pick_xb rfl (by cases l <;> rfl)`
+     - `cx : Selected x.h x.v l (input x l) (chosenAt x.p l) x.p xt pd_pair (qs ++ rs) := mx_t.selected pick_xt (by cases l <;> rfl) rfl`
+     - `by_r : Selected y.h y.v l (input y l) (baseAt y.p l) (baseAt y.p l) yc pe_pair (us ++ rs) := ry_c.selected pick_yc rfl (by cases l <;> rfl)`
+     - `cy : Selected y.h y.v l (input y l) (chosenAt y.p l) y.p yv pd_pair (us ++ rs) := ry_v.selected pick_yv (by cases l <;> rfl) rfl`.
+   - Finally, `exact selectedAcross place bx cx by_r cy cells` (`ReaderInstalledSelectedResult2752.lean:45`) concludes `(result x l).2 = (result y l).2`. $\square$
 
 ---
 
-### 4. Cost, Size, and Build-Time Estimates
+#### 7.3 Worked Proof of `ringAcrossOfTarget` (Three-Layer Cascade `.ht2 → .ht1 → .ht0`)
 
-- **Signer / Verifier RISC-V binary byte impact**: **`0` bytes (`[0, 0]`, `measured`)** — pure soundness/reduction proofs; zero changes to `SignLogCode2752.lean` or verifier machine code.
-- **Already-compiled baseline on `4bd0292a0b` (`origin/bramcohen/astra-w23-issued-roots`)**:
-  - `src/Uniform2752NonceOwner*.lean`: **`24` files, `~1,590` LoC (`measured`)**.
-  - `src/ReaderInstalledSelectedResult2752.lean` + `src/Uniform2752Nonce{BuilderShared,PublicTogether,ReplayWon,HitUnique,PhysicalPair}.lean`: **`6` files, `~465` LoC (`measured`)**.
-- **New Lean glue remaining for `opus-g1` to close Gaps 1 & 2**:
-  1. **Gap 1 (`Uniform2752NonceMemberCarry.lean` — non-circular `memberCarry` + unconditional `ReachedCarry` / `ReachedStart` / `ReachedPaidCells`)**: **`1` module, `55–85` LoC (`estimated`)**, incremental Linux VM compile time **`15–30 s` (`estimated`)**.
-  2. **Gap 2 (`ReaderUpperAcross2752.lean` — `permitted_ne_three` + `resultAcross` + `ringAcrossOfTarget`, plus optional 15-line `eligibleResult` / `eligibleRing` wrapper)**: **`1` module, `95–135` LoC (`estimated`)**, incremental Linux VM compile time **`20–40 s` (`estimated`)**.
-  - **Combined new Lean delta on top of `4bd0292a0b`**: **`2` modules, `150–220` LoC (`estimated`), `35–70 s` compile time (`estimated`)**.
+**Theorem 7.4 (`ringAcrossOfTarget`)**.
+```lean
+theorem ringAcrossOfTarget {x y : Paid} {d w e f u : MachineState}
+    (lx : Launch x d w) (cx : RingCut x d w u) (ly : Launch y e f)
+    (arr : Arrived y.t y.h f) (key : x.sk = y.sk) (place : x.p = y.p)
+    (top : w.getMem 0x18f0 = f.getMem 0x18f0)
+    (same : ∀ q, unpackWord q.2 0 ≠ 3 → x.h q = y.h q) :
+    ∃ v, RingCut y e f v ∧ (result x .ht0).2.2 = (result y .ht0).2.2
+```
 
-### 5. Stage 2 Plan (In Progress Next)
-1. Write and run `tools/falsify_reached_paid_cells.py` testing:
-   - Live git/Lean declaration & signature checks against `4bd0292a0b`;
-   - Explicit non-physical counterexample showing `l.Shared r` alone violates `PaidCells`;
-   - Full owner-tree + menu-cache simulator across all 4 profiles $K \in \text{Fin } 4$ ($H \in \{4, 5, 6\}$) verifying `R` (`first`, `second`, `down`), `related_observed`, `ownerPath`, `owner` 8-word query, `turns` (`0x1444, 0x144c`), `limbsUnique` ($\text{hi} < 2$), `left`/`right` `menuWords`, `ring` (`quarter + 48`), and non-circular `memberCarry`;
-   - Full 4-model simulator `(xb, xt, yc, yv)` across `.ht2 → .ht1 → .ht0` with distinct build traces `qs ≠ us`, shared search suffix `rs`, tag-`3` oracle divergence vs off-tag-`3` agreement, `Won.shared`, `Issue.replay`, `selectedAcross`, and ablations.
-2. Append complete worked paper proofs for Gaps 1 & 2 and all `TicketPaths` / `9.4.2` sublemmas to this document, push Stage 2, and send final SHA to `primary`, `opus-g1`, and `neon-2`.
+*Proof*.
+1. **Unpack left `RingCut` (`R9aPaymentChain2752.lean:77`)**:
+   - `obtain ⟨u₀, s₀, t₀, z₀, c₀, h₀⟩ := cx`
+   - Invert `c₀ : Chain x d w .ht0 u₀` (`| low c₁ h₁ =>`) and `c₁ : Chain x d w .ht1 _` (`| mid c₂ h₂ =>`) and `c₂ : Chain x d w .ht2 w` (`| top _ =>`).
+   - Extract the three lefthits via `Search.tag` (`R9aPaymentTag2752.lean:48`):
+     - `hit₂ : (result x .ht2).2.1 = true := h₂.search.tag.mpr h₂.one`
+     - `hit₁ : (result x .ht1).2.1 = true := h₁.search.tag.mpr h₁.one`
+     - `hit₀ : (result x .ht0).2.1 = true := h₀.search.tag.mpr h₀.one`.
+2. **Layer `.ht2`**:
+   - Start the right chain with `cy₂ : Chain y e f .ht2 f := .top arr`.
+   - `obtain ⟨sy₂, ty₂, ry₂⟩ := Payment.search ly cy₂.facts.2.1` (`R9aPaymentBank2752.lean:30`).
+   - `have eq₂ : (result x .ht2).2 = (result y .ht2).2 := resultAcross lx ly h₂.search.entry ry₂.entry key place top rfl hit₂ same`.
+   - `have yhit₂ : (result y .ht2).2.1 = true := (congrArg Prod.fst eq₂).symm.trans hit₂`.
+   - `obtain ⟨zy₂, hy₂⟩ := ry₂.carry yhit₂` (`R9aPaymentTag2752.lean:64`).
+   - Since `input x .ht1 = (result x .ht2).2.2` and `input y .ht1 = (result y .ht2).2.2`, `inc₁ : input x .ht1 = input y .ht1 := congrArg Prod.snd eq₂`. Rewrite `← inc₁` (or noticing `hy₂` already has target `(result y .ht2).2.2 = input y .ht1`) to form `cy₁ : Chain y e f .ht1 _ := .mid cy₂ hy₂`.
+3. **Layer `.ht1`**:
+   - `obtain ⟨sy₁, ty₁, ry₁⟩ := Payment.search ly cy₁.facts.2.1`.
+   - `have eq₁ : (result x .ht1).2 = (result y .ht1).2 := resultAcross lx ly h₁.search.entry ry₁.entry key place top inc₁ hit₁ same`.
+   - `have yhit₁ : (result y .ht1).2.1 = true := (congrArg Prod.fst eq₁).symm.trans hit₁`.
+   - `obtain ⟨zy₁, hy₁⟩ := ry₁.carry yhit₁`, forming `cy₀ : Chain y e f .ht0 _ := .low cy₁ hy₁` and `inc₀ : input x .ht0 = input y .ht0 := congrArg Prod.snd eq₁`.
+4. **Layer `.ht0`**:
+   - `obtain ⟨sy₀, ty₀, ry₀⟩ := Payment.search ly cy₀.facts.2.1`.
+   - `have eq₀ : (result x .ht0).2 = (result y .ht0).2 := resultAcross lx ly h₀.search.entry ry₀.entry key place top inc₀ hit₀ same`.
+   - `have yhit₀ : (result y .ht0).2.1 = true := (congrArg Prod.fst eq₀).symm.trans hit₀`.
+   - `obtain ⟨zy₀, hy₀⟩ := ry₀.carry yhit₀`.
+   - Return `⟨(Issue.treeRun y.h _ .ht0).1, ⟨_, sy₀, ty₀, zy₀, cy₀, hy₀⟩, congrArg Prod.snd eq₀⟩`. $\square$
+
+*(Remark on one-hit different-key `eligibleResult` / `eligibleRing` in `NonceUpperAcross2752.md`: replacing step (2)–(3) of Theorem 7.3 with `b.commonBuild ly y.h` + `builderAcross` + `togetherPublic` + `ModelBuild.replayWon` — exactly as already implemented in `Search.commonWon` at `Uniform2752NoncePhysicalPair.lean:66`, but replacing `two : b.getReg .x10 = 1` by the `tag = none` elimination of step (6) — immediately proves one-hit `eligibleResult` and `eligibleRing` in ~25 lines if needed alongside `resultAcross`.)*
+
+---
+
+### 8. Executable Falsification & Verification Report (`tools/falsify_reached_paid_cells.py`)
+
+Command:
+```sh
+python3 -B tools/falsify_reached_paid_cells.py
+```
+Result: **`5/5` suites passed in `0.301 s` (`measured`)**:
+
+| Suite | What Was Tested | Coverage / Count (`measured`) | Outcome |
+|---|---|---|---|
+| **`F1_git_lean_audit`** | Single batched `git show` against `4bd0292a0b` (`astra-w23-issued-roots`) and `w21-measure`; verifies all `24` `Uniform2752NonceOwner*.lean` modules (`1,865` LoC), `6` across/replay modules (`672` LoC), and `30` exact Lean theorem/structure anchors (`PaidCells`, `ReachedPaidCells`, `related_observed`, `Together`, `togetherDown`, `TreeEq`, `turns`, `degrees`, `nodeHigh`, `commonNode`, `ownerCells`, `queryEq`, `ReachedObservation.cells`, `orderedData`, `ReachedCarry`, `reachedStart_iff`, `selectedAcross`, `Entry.commonBuild`, `ModelBuild.run`, `Won.shared`, `replay`, `ModelBuild.replayWon`, `searchSide`, `Search.commonWon`, plus `ReaderUpperAcross2752.md`) | `36` files, `30` Lean anchors | **PASS** |
+| **`F2_ticket_paths_and_paid_cells`** | (a) Explicit non-physical counterexample satisfying `l.Shared r` (`p`, `a`, `rowIndex`, `0x1444/0x144c` turns) where uncoupled `x17/x18` violate `PaidCells`;<br>(b) All `4` owner profiles $K \in \text{Fin } 4$ ($D_p \in \{3, 4, 5\}$, $16 + 32 + 64 + 64 = 176$ owner rows) tested under **both** `TreeEq` (deterministic tree slab + `A.pick = B.pick`) **and** distinct tree-heap addresses (`0x104000` vs `0x220000`) + randomly shuffled menu-cache slot permutations (`perm_l ≠ perm_r`), verifying `R_val` (`first`, `second`, `down`), `related_observed`, `ownerPath`, 8-word `OwnerOffer.query`, `turns`, `nodeHigh < 2` boundary ($131 \cdot 2^{121} - 1$), `left`/`right` `menuWords`, and `ring` (`quarter + 48`) | `4` profiles, `176` owner rows × `2` layouts + counterexample | **PASS** |
+| **`F3_noncircular_member_carry`** | Computes menu-independent `memberCarry(raw, hash, p)` before `orderedData`, then simulates `4` distinct trials per scenario (distinct fitted secret keys, distinct messages, divergent tag-`3` oracle answers) across `.ht2 → .ht1 → .ht0`, asserting unconditional `ReachedCarry` and `< 2^64` range | `32` scenarios, `128` multi-key/message trials | **PASS** |
+| **`F4_four_model_result_across`** | Full 4-model `(xb, xt, yc, yv)` simulator across `.ht2 → .ht1 → .ht0` in **both** Mode 1 (same-key off-tag-3 Option A: `b.commonBuild ly x.h` + `4× ModelBuild.run` + single `Issue.replay` on `us ++ rs`) and Mode 2 (distinct-key `Eligible` Option B with `qs ≠ us` + `ModelBuild.replayWon` on `rs`), with intentional column-9 mismatch `I.triple(0, 9) ≠ J.triple(0, 9)` testing partial-domain `Shared.reindex` sharpness | `48` three-layer chains (`144` 4-model layer runs) | **PASS** |
+| **`F5_ablations`** | `8` non-tautological ablations: (1) drop `nodeHigh < 2` (`hi + 2` aliasing low wire bit), (2) flip `0x144c` turn bit (drop `same.accepted`), (3) drop physical `TreeEq`/`Together` (`Shared` only), (4) corrupt one tag-`2` leaf PRF query on `us`, (5) corrupt one tag-`0/4` upper search/offer query on `rs`, (6) drop `0x18f0` top-target equality, (7) drop left `hit` (`tag = none` miss), (8) replace joint `Won.shared wt wv x.p` with two separate self-calls across shifted heap slots (`d_left ≠ d_right`) | `8/8` ablations | **PASS** |

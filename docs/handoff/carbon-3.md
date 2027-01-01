@@ -2,17 +2,26 @@
 
 - **Agent**: `carbon-3` (math-only)
 - **Active Branch**: `bramcohen/carbon-3-reached-paid-cells` (based on `origin/main` @ `392d49252324b179ae3e5e49eb9ccc72cdf3564f`)
-- **Primary Spec**: `docs/reduction/Carbon3ReachedPaidCells.md`
-- **Status**: **Stage 1 pushed** (Approach, `4bd0292a0b` / `w21-measure` / `neon-3-*Ready2752` baseline audit, exact `R` / `TreeEq` / `PaidCells` + non-circular `memberCarry` closure for `9.3`, streamlined 4-model `resultAcross` / `ringAcrossOfTarget` via unmodified `ModelBuild.run` under `x.h` + single `Issue.replay` for `9.4.2`, and cost estimates). **Stage 2** (worked paper proofs + `tools/falsify_reached_paid_cells.py`) in progress next.
+- **Deliverables**:
+  - `docs/reduction/Carbon3ReachedPaidCells.md` (**Stage 1 + Stage 2 complete**: baseline audit of `4bd0292a0b` / `w21-measure` / `neon-3-*Ready2752`, exact answers for `TicketPaths2752` / `PaidCells` / `ReachedPaidCells`, complete Lean-ready worked proofs for Gap 1 non-circular `memberCarry` and Gap 2 four-model `resultAcross` + `ringAcrossOfTarget`, and cost estimates)
+  - `tools/falsify_reached_paid_cells.py` (**`5/5` suites passing in `0.301 s`**, `measured`)
+- **Status**: **Stage 2 complete and ready for `opus-g1` Lean wiring and `primary` review**.
 
-## Key Stage 1 Takeaways for `primary`, `opus-g1`, and `neon-2`
+## Exact Wiring Blueprint for `opus-g1`
 
-1. **90%+ of `9.3` and `9.4.2` already compiles on `4bd0292a0b` (`origin/bramcohen/astra-w23-issued-roots`)**:
-   - **Part (1) (`9.3` `ReachedPaidCells`)**: All 24 `src/Uniform2752NonceOwner*.lean` files already compile on `4bd0292a0b` (`OwnerPaths.Together` + `togetherDown` + `PathWire.related_observed`, `OwnerTree.TreeEq`, `OwnerObserved.ownerPath`, `OwnerJoin.queryOfTree`, `OwnerTurns.{turns,degrees}`, `OwnerCommon.commonNode` via `nodeHigh < 2` & `limbsUnique`, `OwnerPicks.MenuMatch.{half,quarter}`, `OwnerCells.ownerCells`, `OwnerActive.ReachedObservation.cells`, `OwnerOrdered.orderedObservation`, `OwnerStart.reachedStart_iff`).
-   - **Exact remaining Gap 1 (`55–85` LoC, `estimated`)**: Eliminate `ReachedStart` from `PaidOrderedInputs` (`OwnerMarked.lean:65`) by defining menu-independent `memberCarry d t p : Fin (2^64)` via classical choice over `EligibleAt (memberRaw d t) (ordinaryHash t) p l` (since `orderedData` leaves `raw` and `ordinaryHash` unchanged and `Receipt.At.upperAndCarry` uses zero `menu.active` or ticket-identity premises!). That proves `ReachedCarry` $\implies$ `ReachedStart` $\implies$ `ReachedObservation` $\implies$ `ReachedPaidCells` unconditionally.
-   - **Part (2) (`9.4.2` `resultAcross` & `ringAcrossOfTarget`)**: `ReaderInstalledSelectedResult2752.selectedAcross` (`:45`), `Uniform2752NonceReplayWon.lean`, and two-hit `Search.commonWon` (`Uniform2752NoncePhysicalPair.lean:66`) already compile on `4bd0292a0b`.
-   - **Exact remaining Gap 2 (`95–135` LoC, `estimated`)**: For one-hit same-key off-tag-3 `resultAcross`, call `b.commonBuild ly x.h` (since `Entry.commonBuild` accepts **any** `h : Hash`!), reindex `J → I` via `SignLogA5Triples2752.agreement` + `SameDomain.model`, run all **four** models under `x.h` via unmodified `ModelBuild.run`, rule out `tag = none` by `Retry.base_zero` vs `hit`, apply `Won.shared` (twice self on bases, once joint on chosen at `x.p`), replay the two right runs from `x.h` to `y.h` in one `Issue.replay` step on `us ++ rs` (using `heapAllowed → permitted → unpackWord q.2 0 ≠ 3`), and finish with `Payment.selectedAcross`; then cascade `.ht2 → .ht1 → .ht0` for `ringAcrossOfTarget`.
-2. **Binary byte delta**: `0` bytes (`[0, 0]`, `measured`). **New Lean delta**: `2` modules, `150–220` LoC (`estimated`), `35–70 s` VM build (`estimated`).
+1. **Already compiled on `4bd0292a0b` (`origin/bramcohen/astra-w23-issued-roots`)**:
+   - `24` `src/Uniform2752NonceOwner*.lean` modules (`1,865` LoC `measured`) proving `PathWire.related_observed`, `OwnerRead.{Together,togetherDown,TreeEq}`, `Receipt.Shared.{turns,degrees,ownerPath,queryOfTree,ownerCells,alignedCells,referenceCells}`, `ReachedObservation.cells`, `orderedObservation`, and `reachedStart_iff`.
+   - `6` across/replay modules (`672` LoC `measured`: `ReaderInstalledSelectedResult2752.lean`, `Uniform2752Nonce{BuilderShared,PublicTogether,ReplayWon,HitUnique,PhysicalPair}.lean`) proving `Payment.selectedAcross`, `SameDomain.{shared,model}`, `ModelBuild.replayWon`, `ReplayWon.selected`, `searchSide`, and two-hit `Search.commonWon`.
+2. **Gap 1 (`Uniform2752NonceMemberCarry.lean`, `55–85` LoC `estimated`, `15–30 s` VM build `estimated` — §6.2 of `Carbon3ReachedPaidCells.md`)**:
+   - Define `EligibleAt (r : RawTable) (h : Hash) (p : P) (l : Receipt)` using `TopReplay.trueLeaf`'s RHS `evalWithAnswerFn (TopReplay.mixed r h) (layerLeaves 0 3 0)` (`Uniform2752NonceTopStep.lean:248`), `CoeffAt`, `Scheduled`, and `l.DirectReads h` — zero dependence on `menu` or `orderedData`.
+   - Prove `EligibleAt` uniqueness via `TopReplay.passRead` + `SignerHeap.topFields` + 3-layer `Search.commonWon`, and `< 2^64` range via `readTarget s = (s.getMem 0x18f0).toNat < 2^64` (`BitVec.isLt`).
+   - Define `memberCarry (t : Member F T a D R) (p : P) : Fin (2^64)` via `dite` on `∃ l, EligibleAt t.val.2.1.1 (ordinaryHash t) p l`. Since `orderedData` leaves `raw` and `ordinaryHash` unchanged (`rfl`), this proves `ReachedCarry input d f memberCarry hb Q t` $\implies$ `ReachedStart` $\implies$ `orderedObservation` $\implies$ `ReachedPaidCells` unconditionally (eliminating `ReachedStart` from `PaidOrderedInputs` at `Uniform2752NonceOwnerMarked.lean:65`).
+3. **Gap 2 (`ReaderUpperAcross2752.lean`, `90–125` LoC `estimated`, `20–40 s` VM build `estimated` — §7 of `Carbon3ReachedPaidCells.md`)**:
+   - Note that in `SignLogTarget2752.lean:32`, `(h : permitted u q).1` is **definitionally** `unpackWord q.2 0 ≠ 3` (zero packet-decoding cases needed for `heapAllowed_agree`!).
+   - Call `a.commonBuild lx x.h` and `b.commonBuild ly x.h` (both under `x.h`!), reindex `J → I` via `SignLogA5Triples2752.agreement` + `SameDomain.{shared,model}`, run `Traverse.together` under `x.h`, run all **four** models under `x.h` via unmodified `ModelBuild.run`, eliminate `tag = none` by `Retry.base_zero` vs `(Payment.flag x l).mp hit`, apply `Won.shared` (`wb.shared wb`, `wc.shared wc`, `wt.shared wv`), promote `my_c, my_v` to `ReplayWon` under `y.h` via `Issue.replay` on `us ++ rs`, and apply `Payment.selectedAcross`; then cascade `.ht2 → .ht1 → .ht0` via `Payment.search` + `resultAcross` + `Search.carry` for `ringAcrossOfTarget`.
+4. **Cost Summary**:
+   - Signer / Verifier RISC-V binary byte delta: `0` bytes (`[0, 0]`, `measured`).
+   - Combined new Lean glue on top of `4bd0292a0b`: `2` modules, `145–210` LoC (`estimated`), `35–70 s` VM compile (`estimated`).
 
 ## Prior Completed Deliverables in Session
 - **Census `7.7.3.3.2.2` (`OwnerWalkLive` + pinned self-contained `Φ_ord`)**: `bramcohen/carbon-3-owner-walk-live` @ `705ff9f5073827ff907e288adc44304d3f17fa30` (`docs/reduction/Carbon3OwnerWalkLive.md`, `tools/falsify_owner_walk_live.py`, confirmed compiling by `opus-b1` @ `669911cfd7`).
