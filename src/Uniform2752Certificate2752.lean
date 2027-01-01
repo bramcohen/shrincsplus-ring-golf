@@ -98,42 +98,115 @@ structure CertificateData where
 attribute [local instance] CertificateData.fZ CertificateData.fΩ CertificateData.nΩ
 
 /-- Explicit reader leaves for CERT.ASM. Each application uses one shared data set. -/
+theorem reader_of_certificate_leaves
+    (d : ReaderRequest → CertificateData)
+    -- R.1
+    (r01_domain : ∀ r : ReaderRequest, logDomain r.a ⊆ (d r).D)
+    -- R.2
+    (r02_ft : ∀ r ρ sk t x, UpperFacts ((d r).Ut ρ sk) t x 3)
+    -- R.3
+    (r03_fs : ∀ r ρ sk s x, UpperFacts ((d r).Us ρ sk) s x 2)
+    -- R.4
+    (r04_fb : ∀ r ρ sk b x, UpperFacts ((d r).Ub ρ sk) b x 1)
+    -- R.5
+    (r05_fo : ∀ r ρ sk p x, OwnerFacts ((d r).Uo ρ sk) p x)
+    -- R.6
+    (r06_rows : ∀ r, RowsPremise (d r).D (d r).Ut (d r).Us (d r).Ub (d r).Uo)
+    -- R.7
+    (r07_factors : ∀ r, RowFactors (D := (d r).D) (d r).κ (d r).Ut (d r).Us (d r).Ub (d r).Uo)
+    -- R.8
+    (r08_tags : ∀ r, Tags (RawTable × Experiment.Seed (d r).D) (d r).Z)
+    -- R.9
+    (r09_rep : ∀ r, (r08_tags r).Represents (avgKeys nu (Experiment.original (d r).D)))
+    -- R.10
+    (r10_hu : ∀ r k, (r08_tags r).live k →
+      usable (productFail (L2752 (d r).D) (W2752 (d r).Ut (d r).Us (d r).Ub (d r).Uo) k))
+    -- R.11
+    (r11_full : ∀ r k,
+      usable (productFail (L2752 (d r).D) (W2752 (d r).Ut (d r).Us (d r).Ub (d r).Uo) k) →
+      0 < (r08_tags r).mass k → (r08_tags r).live k)
+    -- R.12.ASM
+    (r12_panels : ∀ r, (r08_tags r).B → PhysicalTag SignerLog.sub.sizes (d r).I)
+    -- R.13.ASM
+    (r13_bounds : ∀ r b₀, GridBounds
+      (productFail (L2752 (d r).D) (W2752 (d r).Ut (d r).Us (d r).Ub (d r).Uo))
+      (r08_tags r) r.Q (slots (r08_tags r) r.a r.Q (r12_panels r) b₀) (r10_hu r)
+      (d r).Usable (d r).X (d r).fee (d r).η)
+    -- R.14.ASM
+    (r14_transfer : ∀ r : ReaderRequest, logWin r.a r.Q ≤
+      ShrincsGolf.FAILURE + castQ biasFactor * castQ (gridMean (d r).X))
+    : ∀ (a : ShrincsGolf.Adversary images2752.sizes) (Q : ℕ),
+      380724 ≤ Q → Q - 2 ≤ 2^127 → Nonempty (ReaderInputs a Q) := by
+  intro a Q lo hi
+  let r : ReaderRequest := ⟨a, Q, lo, hi⟩
+  exact ⟨{
+    D := (d r).D
+    Ut := (d r).Ut
+    Us := (d r).Us
+    Ub := (d r).Ub
+    Uo := (d r).Uo
+    domain := r01_domain r
+    ft := r02_ft r
+    fs := r03_fs r
+    fb := r04_fb r
+    fo := r05_fo r
+    rows := r06_rows r
+    Z := (d r).Z
+    T := r08_tags r
+    rep := r09_rep r
+    hu := r10_hu r
+    full := r11_full r
+    I := (d r).I
+    panels := r12_panels r
+    Ω := (d r).Ω
+    Usable := (d r).Usable
+    X := (d r).X
+    fee := (d r).fee
+    η := (d r).η
+    bounds := r13_bounds r
+    transfer := r14_transfer r
+    K := (d r).K
+    κ := (d r).κ
+    factors := r07_factors r }⟩
+
+#print axioms reader_of_certificate_leaves
+
 theorem certificate_of_leaves
     (d : ReaderRequest → CertificateData)
     -- R.1
-    (domain : ∀ r : ReaderRequest, logDomain r.a ⊆ (d r).D)
+    (r01_domain : ∀ r : ReaderRequest, logDomain r.a ⊆ (d r).D)
     -- R.2
-    (ft : ∀ r ρ sk t x, UpperFacts ((d r).Ut ρ sk) t x 3)
+    (r02_ft : ∀ r ρ sk t x, UpperFacts ((d r).Ut ρ sk) t x 3)
     -- R.3
-    (fs : ∀ r ρ sk s x, UpperFacts ((d r).Us ρ sk) s x 2)
+    (r03_fs : ∀ r ρ sk s x, UpperFacts ((d r).Us ρ sk) s x 2)
     -- R.4
-    (fb : ∀ r ρ sk b x, UpperFacts ((d r).Ub ρ sk) b x 1)
+    (r04_fb : ∀ r ρ sk b x, UpperFacts ((d r).Ub ρ sk) b x 1)
     -- R.5
-    (fo : ∀ r ρ sk p x, OwnerFacts ((d r).Uo ρ sk) p x)
+    (r05_fo : ∀ r ρ sk p x, OwnerFacts ((d r).Uo ρ sk) p x)
     -- R.6
-    (rows : ∀ r, RowsPremise (d r).D (d r).Ut (d r).Us (d r).Ub (d r).Uo)
+    (r06_rows : ∀ r, RowsPremise (d r).D (d r).Ut (d r).Us (d r).Ub (d r).Uo)
     -- R.7
-    (factors : ∀ r, RowFactors (D := (d r).D) (d r).κ (d r).Ut (d r).Us (d r).Ub (d r).Uo)
+    (r07_factors : ∀ r, RowFactors (D := (d r).D) (d r).κ (d r).Ut (d r).Us (d r).Ub (d r).Uo)
     -- R.8
-    (tags : ∀ r, Tags (RawTable × Experiment.Seed (d r).D) (d r).Z)
+    (r08_tags : ∀ r, Tags (RawTable × Experiment.Seed (d r).D) (d r).Z)
     -- R.9
-    (rep : ∀ r, (tags r).Represents (avgKeys nu (Experiment.original (d r).D)))
+    (r09_rep : ∀ r, (r08_tags r).Represents (avgKeys nu (Experiment.original (d r).D)))
     -- R.10
-    (hu : ∀ r k, (tags r).live k →
+    (r10_hu : ∀ r k, (r08_tags r).live k →
       usable (productFail (L2752 (d r).D) (W2752 (d r).Ut (d r).Us (d r).Ub (d r).Uo) k))
     -- R.11
-    (full : ∀ r k,
+    (r11_full : ∀ r k,
       usable (productFail (L2752 (d r).D) (W2752 (d r).Ut (d r).Us (d r).Ub (d r).Uo) k) →
-      0 < (tags r).mass k → (tags r).live k)
+      0 < (r08_tags r).mass k → (r08_tags r).live k)
     -- R.12.ASM
-    (panels : ∀ r, (tags r).B → PhysicalTag SignerLog.sub.sizes (d r).I)
+    (r12_panels : ∀ r, (r08_tags r).B → PhysicalTag SignerLog.sub.sizes (d r).I)
     -- R.13.ASM
-    (bounds : ∀ r b₀, GridBounds
+    (r13_bounds : ∀ r b₀, GridBounds
       (productFail (L2752 (d r).D) (W2752 (d r).Ut (d r).Us (d r).Ub (d r).Uo))
-      (tags r) r.Q (slots (tags r) r.a r.Q (panels r) b₀) (hu r)
+      (r08_tags r) r.Q (slots (r08_tags r) r.a r.Q (r12_panels r) b₀) (r10_hu r)
       (d r).Usable (d r).X (d r).fee (d r).η)
     -- R.14.ASM
-    (transfer : ∀ r : ReaderRequest, logWin r.a r.Q ≤
+    (r14_transfer : ∀ r : ReaderRequest, logWin r.a r.Q ≤
       ShrincsGolf.FAILURE + castQ biasFactor * castQ (gridMean (d r).X))
     -- CERT.3.2.ASM
     (price : ∀ sk : ShrincsGolf.SecretKey, (𝔼 m, images2752.signPrice sk m) ≤ (2 : ℝ) ^ 16)
@@ -148,37 +221,8 @@ theorem certificate_of_leaves
     (walk : ∀ h x, LogCap.Reserve.WalkAtTop h x) :
     ∃ C, ShrincsGolf.Certificate images2752 C := by
   refine ⟨502029, Uniform2752Certificate2752.images2752_certificate price ?_ common terminal joint walk⟩
-  intro a Q lo hi
-  let r : ReaderRequest := ⟨a, Q, lo, hi⟩
-  exact ⟨{
-    D := (d r).D
-    Ut := (d r).Ut
-    Us := (d r).Us
-    Ub := (d r).Ub
-    Uo := (d r).Uo
-    domain := domain r
-    ft := ft r
-    fs := fs r
-    fb := fb r
-    fo := fo r
-    rows := rows r
-    Z := (d r).Z
-    T := tags r
-    rep := rep r
-    hu := hu r
-    full := full r
-    I := (d r).I
-    panels := panels r
-    Ω := (d r).Ω
-    Usable := (d r).Usable
-    X := (d r).X
-    fee := (d r).fee
-    η := (d r).η
-    bounds := bounds r
-    transfer := transfer r
-    K := (d r).K
-    κ := (d r).κ
-    factors := factors r }⟩
+  exact reader_of_certificate_leaves d
+    r01_domain r02_ft r03_fs r04_fb r05_fo r06_rows r07_factors r08_tags r09_rep r10_hu r11_full r12_panels r13_bounds r14_transfer
 
 #print axioms certificate_of_leaves
 end

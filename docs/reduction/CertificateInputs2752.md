@@ -51,3 +51,8 @@ from the certificate probe.
 `certificate_bounds` supplies R.13.ASM for every panel from the same spec. The direct spec is still required.
 
 `certificate_transfer` takes that same spec and uses `S.transfer` with `X := S.B.score a Q`. No separate score equality is assumed.
+
+The standalone `reader_of_certificate_leaves` returns the quantified
+reader input of the fixed-cycle theorem. Its arguments `r01_domain`
+through `r14_transfer` follow checklist order, including `r07_factors`.
+They are still required on one shared choice of data.
