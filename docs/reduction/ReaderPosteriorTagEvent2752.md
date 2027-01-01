@@ -108,3 +108,31 @@ Combining the three reductions gives the count at the rational
 start and digest factors. The comparison to gameAt/optionsAt
 uses the identity of the physical slot input with the normalized
 reader scan and the uniform start field of config.
+
+## Probability form of the row count
+
+Define the reader's target decoder at a tag as posteriorDecoderAt
+on that tag's raw table and spliced table. Keep the normalized
+rational row fraction from posterior_row_fraction.
+
+For the start table, probOutput_tab expands its uniform draws
+into one factor per message. Apply saltP_prob to each factor.
+The product of saltP is the inverse cardinality of Starts by
+Fintype.card_fun. For the option table use probOutput_tab and
+decP_prob. Its rational point factors are the cardinality ratios
+in posterior_row_fraction. ENNReal.ofReal_prod_of_nonneg applies
+to both finite products. Nonnegativity of the tag weight and the
+two rational factors lets castQ carry their product to the
+product of the three ENNReal factors. The result also holds
+when any option point has zero probability.
+
+For the exact ConcretePopulationSpec.freshRowCount field, replace
+the subtype cardinality by the univ.filter cardinality using the
+identity equivalence on the underlying rows. Its start law for
+gameAt is uniform by the r0Dist field of config. Its options law
+reduces to the target decoder if the physical slot input at b is
+posteriorScan at the tag's raw and spliced table. The remaining
+failure argument is already the paid normalized failure at the
+tag key and reduces to decisions by LogRows.at_key. This is the
+only slot equality used in converting the count. It is supplied
+by the carry/panel construction when that construction is fixed.
