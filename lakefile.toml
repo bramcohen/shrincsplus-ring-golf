@@ -3977,6 +3977,7 @@ globs = [
   "MixedChainBudget",
   "MixedChainCost",
   "MixedChainRounds",
+  "MixedControlsReady2752",
   "ModelFinish",
   "ModelRows",
   "MomentBound",
