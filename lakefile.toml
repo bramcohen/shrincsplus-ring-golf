@@ -23428,4 +23428,8 @@ globs = [
   "WrapProduct",
   "WrapRates",
   "WriteBytesAsWordsTail",
+  "Uniform2752InteriorSortedStrings",
+  "Uniform2752InteriorZeroSlice",
+  "Uniform2752InteriorSweepGeometry",
+  "Uniform2752InteriorQuotedAssembly",
 ]
