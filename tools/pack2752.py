@@ -9,7 +9,7 @@ Stages:
 
 Outputs a flat Lean 4 packaging copy in --out-dir (never modifies src/) plus a
 Pack2752Check.lean probe that prints `#print axioms` on the target declaration(s),
-and a JSON metrics summary (--summary-json).
+and optional JSON metrics (--summary-json) and source map (--source-map).
 """
 import argparse
 import hashlib
@@ -39,6 +39,26 @@ EXTERNAL_ROOTS = frozenset({
     'Init', 'Std', 'Lean', 'Lake', 'Mathlib', 'Aesop', 'Batteries',
     'ProofWidgets', 'Qq', 'VCVio', 'RiscvZkvm', 'ShrincsGolf',
 })
+
+
+class SourcePart(bytes):
+    """A member's emitted bytes, tagged with its original module."""
+
+    def __new__(cls, data, module):
+        part = super().__new__(cls, data)
+        part.module = module
+        return part
+
+
+def source_ranges(parts):
+    offset = 0
+    ranges = []
+    for part in parts:
+        end = offset + len(part)
+        if end > offset:
+            ranges.append((offset, end, getattr(part, 'module', None)))
+        offset = end
+    return ranges
 
 
 def load_stage_sources(stage_dir: Path, roots: list[str]):
@@ -106,6 +126,8 @@ def main():
     ap.add_argument('--skip-r3', action='store_true')
     ap.add_argument('--skip-r1', action='store_true')
     ap.add_argument('--summary-json', type=Path, help='Optional JSON summary output path')
+    ap.add_argument('--source-map', type=Path,
+                    help='Optional JSON byte ranges by original module, outside the packed output')
     args = ap.parse_args()
 
     t_start = time.perf_counter()
@@ -117,6 +139,12 @@ def main():
         sum_resolved = args.summary_json.resolve()
         if sum_resolved == src_root or sum_resolved.is_relative_to(src_root):
             ap.error(f'--summary-json must not lie inside repo src/: {sum_resolved}')
+    if args.source_map:
+        map_path = args.source_map.resolve()
+        if map_path.is_relative_to(src_root) or map_path.is_relative_to(out_resolved):
+            ap.error('--source-map must be outside repo src/ and --out-dir')
+        if args.summary_json and map_path == args.summary_json.resolve():
+            ap.error('--source-map and --summary-json must name different files')
     if args.out_dir.exists() and any(args.out_dir.iterdir()):
         ap.error(f'--out-dir {args.out_dir} is not empty')
 
@@ -279,6 +307,7 @@ def main():
         mod_prefix = 'ShrincsGolfCandidate.' if args.emit_venue else ''
         digest = hashlib.sha256()
         pack_sizes = {}
+        pack_ranges = {}
         _opt_hb_re = re.compile(rb'^set_option maxHeartbeats (\d+)\s*$')
         _opt_rd_re = re.compile(rb'^set_option maxRecDepth (\d+)\s*$')
         _opt_ex_re = re.compile(rb'^set_option exponentiation\.threshold (\d+)\s*$')
@@ -454,7 +483,7 @@ def main():
             while idx < n_mem:
                 m, body_b, pm = parsed_members[idx]
                 if pm is None:
-                    parts.extend([b'section\n', body_b, b'\n', ends[m], b'end\n'])
+                    parts.extend([b'section\n', SourcePart(body_b, m), b'\n', ends[m], b'end\n'])
                     idx += 1
                     continue
                 ns = pm[0]
@@ -462,7 +491,7 @@ def main():
                 while j < n_mem and parsed_members[j][2] is not None and parsed_members[j][2][0] == ns:
                     j += 1
                 if j == idx + 1 and not hoisted_abs_opens and not hoisted_noncomp:
-                    parts.extend([b'section\n', body_b, b'\n', ends[m], b'end\n'])
+                    parts.extend([b'section\n', SourcePart(body_b, m), b'\n', ends[m], b'end\n'])
                     idx = j
                     continue
                 # Emit shared `namespace <ns>` once around the contiguous run [idx..j)
@@ -488,9 +517,9 @@ def main():
                     if noncomp_k:
                         parts.append(b'noncomputable section\n')
                     for t in range(k, r):
-                        t_inner = parsed_members[t][2][3]
+                        member, _, (_, _, _, t_inner, _) = parsed_members[t]
                         if t_inner:
-                            parts.append(b'\n'.join(t_inner) + b'\n')
+                            parts.append(SourcePart(b'\n'.join(t_inner) + b'\n', member))
                     if noncomp_k:
                         parts.append(b'end\n')
                     parts.append(b'end\n')
@@ -504,6 +533,8 @@ def main():
                 raise ValueError(f'{rp.entry(i)} exceeds 8 MiB: {len(data):,} B')
             fn = rp.entry(i) + '.lean'
             rel_fn = ('ShrincsGolfCandidate/' + fn) if args.emit_venue else fn
+            if args.source_map:
+                pack_ranges[rel_fn] = source_ranges(parts)
             (cand_dir / fn).write_bytes(data)
             pack_sizes[rel_fn] = len(data)
             digest.update((hashlib.sha256(data).hexdigest() + '  ' + rel_fn + '\n').encode())
@@ -618,6 +649,14 @@ def main():
               f"largest {largest_file:,} B ({largest_name}), root={root_entries}, sha256={digest.hexdigest()[:12]} "
               f"in {time.perf_counter()-t0:.1f}s")
 
+        if args.source_map:
+            args.source_map.parent.mkdir(parents=True, exist_ok=True)
+            args.source_map.write_text(json.dumps({
+                'imports': imports,
+                'ranges': pack_ranges,
+                'packed_bytes': packed_bytes,
+                'sha256': digest.hexdigest(),
+            }) + '\n', encoding='utf-8')
         if args.summary_json:
             args.summary_json.parent.mkdir(parents=True, exist_ok=True)
             args.summary_json.write_text(json.dumps(metrics, indent=2) + '\n', encoding='utf-8')

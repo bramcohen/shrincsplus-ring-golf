@@ -224,6 +224,16 @@ source bytes, lists the 20 largest files, and names any referenced local paths
 absent from the revision. Exit status 2 indicates missing sources or an invalid
 inventory. The totals apply to the source tree before submission packaging.
 
+Run `python3 -B tools/pack_attribution.py REVISION --ledger byte-ledger.tsv` to
+stage a revision with the venue packer and account for every emitted byte.
+The report groups original module spans by their security and completeness
+import closures. It counts the shared scope, other certificate fields and
+entry, packer overhead, and the tactic closure and its direct command text.
+Literal attribution is a lexical screen for Base85 payloads, numeric lists,
+and large numerals. The proof and definition column is the residual source,
+which can include generated proof text and literals outside the screen.
+The packer's entry diagnostic and the attribution report are source checks.
+
 ## Proof conventions
 
 - No `sorry`, no `axiom` declarations and no `native_decide`. Every theorem should depend on at
