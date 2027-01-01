@@ -55388,6 +55388,8 @@ globs = [
   "ReaderOwnerPathReduce2752",
   "ReaderSelectedReplay2752",
   "Uniform2752NonceMemberCarry",
+  "Uniform2752NonceTrackedReads",
+  "Uniform2752NonceTrackedSide",
   "Uniform2752NonceNormalizedOffer",
   "Uniform2752NoncePaidInactive",
   "ReaderInstalledOrderBudget2752",
