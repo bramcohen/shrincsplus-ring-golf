@@ -560,3 +560,66 @@ nonempty decoder fiber at that entry. Its reciprocal weight is
 positive. Multiply the selector factors to obtain the conclusion.
 This checks the evidence required to construct the selector index,
 independently of the splice's live test.
+
+## Literal application of the repaired count
+
+[ReaderPosterior54Repair2752.md](https://github.com/bramcohen/shrincsplus-ring-golf/blob/cc2ef2893/docs/reduction/ReaderPosterior54Repair2752.md)
+audits the application of the two base counts. Package the
+marginal conversion separately from the same-calls equality.
+
+In the DecodedKernel context with `ker : B → Tables D →
+S × A × Y → ℚ`, use
+
+```lean
+theorem DecodedKernel.seed_count_of_seed_salt_mass
+    {A Y : Type} [Fintype A] [Nonempty A] [Fintype Y] [Nonempty S]
+    {ker : B → Tables D → S × A × Y → ℚ} (dk : DecodedKernel ker)
+    (mass : ∀ b h s a,
+      (∑ y : Y, ker b h (s, a, y)) =
+        ((Fintype.card S : ℚ) * (Fintype.card A : ℚ))⁻¹)
+    (b : B) (h : Tables D) (s : S) :
+    (Fintype.card {i : Fin dk.N // (dk.dec b h i).1 = s} : ℚ) =
+      (dk.N : ℚ) / Fintype.card S
+```
+
+Use projected_count with Prod.fst. The output subtype is equivalent
+to A × Y. Its forward map keeps the second projection and its
+inverse pairs that value with s. The projection equality and subtype
+extensionality give the inverse laws. In the sum over A × Y apply
+mass to the inner sums, then multiply by card A and cancel it
+using nonemptiness. This is the paper's marginal sum at the original
+table h.
+
+The count application uses the following statement with the
+same calls C throughout. The explicit normalized instantiation
+is C := paidBase hb input and shift := phiShiftEquiv D book in the
+context above.
+
+```lean
+theorem forward_decoded_same [Nonempty S]
+    (D : Finset Query) (hb : Bank.book ⊆ D) (C : Calls D)
+    (sel : (forwardLeaves D hb C).2.2.LiveLeaf
+      (fun k => usable (LogRows.failure hb C k)) → Draw)
+    (a : Adversary SignerLog.sub.sizes)
+    {kernel : RawTable → Tables D → X → ℚ} (dk : DecodedKernel kernel)
+    (seed : X → S) (shift : S → Equiv.Perm (Tables D))
+    (marginal : ∀ raw h y,
+      (Fintype.card {s : Fin dk.N // seed (dk.dec raw h s) = y} : ℚ) =
+        (dk.N : ℚ) / Fintype.card S)
+    (b : PosteriorBase a) (l : Bool) :
+    let T := (tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
+      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel).T
+    Fintype.card {e : Rows T a D (Fin dk.N) // rowBase T a D (Fin dk.N) e = b ∧
+      oldEligible (LogRows.failure hb C) T a D (Fin dk.N) e = l} =
+    Fintype.card {e : Rows T a D (Fin dk.N) // rowBase T a D (Fin dk.N) e = b ∧
+      decide (usable (LogRows.decisions hb C
+        (shift (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1))) = l}
+```
+
+Apply forward_old_base_card with the fixed selector and R = Fin dk.N.
+Apply fresh_decoded_base_card with
+good := fun h => decide (usable (LogRows.decisions hb C h)).
+The product expressions coincide by card_fin, so their equality
+composes the two count formulas. The prefixed equality is
+same_prefixed_of_same applied to forward_decoded_same, keeping the
+prefix multiplier independent of the matched row.
