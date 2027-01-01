@@ -7,6 +7,36 @@ the concrete DirectData construction. It also gives the fixed-table
 identity and the unconditional count comparison needed by the
 column law. Section 2 records a finite model test of the route.
 
+## Revision to the physical table witness
+
+The reviewed [counterexample](https://github.com/bramcohen/shrincsplus-ring-golf/blob/cf36b1e41/docs/reduction/ReaderColumnInputs2752.md)
+rules out the paper's chosen physical table. At two distinct deep
+addresses of the same seed location, installedGate.T returns the
+same seed word. The original table can differ at those addresses.
+Consequently the original fiber can be inhabited while the physical
+fiber is empty. The failure is in allRows. The two lemmas below
+depend on coordinate agreement and remain applicable.
+
+The replacement under review uses originalAt with genuine seed and
+salt overwrites. Its count proof needs the joint seed and salt
+marginal at fixed h. The fixed-table proof must also identify the
+ordinary background off the overwrite ranges. The prescribed deep
+and gate equalities are available as O.deep and O.gates. The
+background identity for the actual row and the concrete producer
+remain to be supplied.
+
+Carbon3PosteriorKernelR13 §5.6 at 0193e4ac51 reduces ker_same to
+three facts. LogRows.decisions on the shifted tables agree, carryOf
+on the original tables agrees, and the message coordinates agree.
+These are the concrete targets for the layer proofs.
+
+The shared interpretation of C needs a separate correction.
+ReaderConcretePopulation2752 applies paidFocusedCalls to bank
+inclusion, but ReaderPaidCylinder2752 defines it with base : Calls D
+and a signing input. It uses base.ht3 directly. The concrete
+posterior kernel and the column law need the same choice of these
+inputs.
+
 The intended conclusion is the one in
 [ConcretePopulationSpec.colLaw](../../src/ReaderConcretePopulation2752.lean),
 with the concrete selector, kernel, live predicate and fresh template
