@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[JointBookOfRadixCheck2752]
+note = "JointBookOfRadixAudit2752.md"
+lines = [
+    "BOOKOF_LOCAL: profiles_moved=16/16 masks_moved=48/48 mask_cells_moved=4542/4880 tail_moved=0/240 rawTail_b8_moved=130/150 rawTail_b9_10_moved=0/150",
+    "BOOKOF_GLOBAL: moved_cases=9695/9704 moved_pairs=75/75 sum_ceil_book8=2209045034 sum_ceil_book3=1970512257 delta_ticks=238532777 sha256=4b256c5af133bd0b61c96dee5ae4ffc5205f4a963a0173f8ae991e57f3260183",
+]
