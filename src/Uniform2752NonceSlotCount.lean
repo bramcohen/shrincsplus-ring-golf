@@ -1,0 +1,65 @@
+import ReaderConcreteKernel2752
+import ReaderPosteriorWeights2752
+
+/-! NonceSlotMarginal2752. -/
+namespace Uniform2752.Reader.ConcreteKernel
+open Finset ShrincsGolf
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+open scoped Classical BigOperators
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 1800000
+set_option exponentiation.threshold 10000
+
+namespace Marginal
+variable {B S A Y : Type} {D : Finset Query}
+
+def label (x : S × A × Y) := (x.1,x.2.1)
+
+def group {I : Type} (f : I → S × A × Y) (p : S × A) :
+    {i // label (f i) = p} ≃ Σ y : Y, {i // f i = (p.1,p.2,y)} where
+  toFun i := ⟨(f i.val).2.2,i.val,by rw [← i.property]; rfl⟩
+  invFun t := ⟨t.2.val,by rw [t.2.property]; rfl⟩
+  left_inv _ := rfl
+  right_inv := by
+    rintro ⟨y,i,eq⟩
+    have last : (f i).2.2 = y := congrArg (fun x => x.2.2) eq
+    subst y
+    rfl
+
+variable [Fintype B] [Fintype S] [Fintype A] [Fintype Y]
+    {ker : B → Tables D → S × A × Y → ℚ} (dk : DecodedKernel ker)
+
+def Flat (ker : B → Tables D → S × A × Y → ℚ) : Prop :=
+  ∀ b h s a, (∑ y : Y, ker b h (s,a,y)) =
+    ((Fintype.card S : ℚ) * (Fintype.card A : ℚ))⁻¹
+
+theorem fibre_mass (flat : Flat ker) (b : B) (h : Tables D) (p : S × A) :
+    (Fintype.card {i // label (dk.dec b h i) = p} : ℚ) =
+      dk.N * ((Fintype.card S : ℚ) * (Fintype.card A : ℚ))⁻¹ := by
+  rw [Fintype.card_congr (group (dk.dec b h) p),Fintype.card_sigma,Nat.cast_sum]
+  simp_rw [dk.count]
+  rw [← Finset.mul_sum,flat b h p.1 p.2]
+
+theorem fibre_card [Nonempty S] [Nonempty A] (flat : Flat ker)
+    (b : B) (h : Tables D) (p : S × A) :
+    Fintype.card {i // label (dk.dec b h i) = p} =
+      dk.N / (Fintype.card S * Fintype.card A) := by
+  let n := Fintype.card {i // label (dk.dec b h i) = p}
+  let d := Fintype.card S * Fintype.card A
+  have pos : 0 < d := Nat.mul_pos Fintype.card_pos Fintype.card_pos
+  have mass : (n : ℚ) = (dk.N : ℚ) / d := by
+    rw [div_eq_mul_inv,show (d : ℚ) = (Fintype.card S : ℚ) * Fintype.card A from Nat.cast_mul _ _]
+    exact fibre_mass dk flat b h p
+  have eq : n * d = dk.N := by
+    have e := (eq_div_iff (show (d : ℚ) ≠ 0 by positivity)).mp mass
+    exact_mod_cast e
+  change n = dk.N / d
+  exact (Nat.mul_div_cancel n pos).symm.trans (congrArg (fun x => x / d) eq)
+
+#print axioms fibre_mass
+#print axioms fibre_card
+end Marginal
+end
+end Uniform2752.Reader.ConcreteKernel
