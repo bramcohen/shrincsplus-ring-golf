@@ -51,3 +51,90 @@ tree consequently cannot demonstrate that the original source closure
 is complete. The supplied theorem also still takes premises. This
 diagnostic does not establish a usable certificate or a size bound for
 a completed proof.
+
+## Source word audit at the second pin
+
+RT-07 fails the requested zero-occurrence test. At
+`f5328f200109d406328979ffe21162f155175307` on `g6m42/cert-asm`,
+a recursive walk from `Uniform2752CertificateReduced` following
+`tools/build.py`'s `header_imports` found 15,442 local Lean files
+totalling 77,253,709 bytes. The path set including missing imports
+matched the first probe. Ten excluded sources are still unavailable
+and are outside this count. External dependencies were not scanned.
+
+Measured by case-sensitive Python regex search over each full UTF-8
+source using the pattern below, including comments and strings, there
+were 83 matches in 54 files. The location list counts repeated matches
+on the same line separately.
+
+```text
+\b(sorry|admit|native_decide|bv_decide|implemented_by|axiom|elab|macro|syntax)\b
+```
+
+Source inspection found 26 elaborator commands, 14 macro declarations
+and three implementation attributes. All three attributes are in
+`Alias29RvTactic`. The 14 occurrences of `sorry` and one of `syntax`
+were in comments. Of the 25 occurrences of `admit`, three were prose,
+three named or used the TrioEarlyStart theorem, 17 named or used the
+GuardSplit definition and two referred to a LateProductSlots binder.
+There were zero whole-word matches for `native_decide`, `bv_decide`
+or `axiom`. These are lexical findings. They do not establish which
+declarations survive packing or which axioms the certificate uses.
+
+| Word | Source module | Lines |
+|---|---|---|
+| `admit` | `InputLayout2752` | 7 |
+| `admit` | `JoinLabelWords` | 104 |
+| `admit` | `SignPackCall` | 96 |
+| `admit` | `TrioEarlyBook` | 59 |
+| `admit` | `TrioEarlyStart` | 75, 114 |
+| `admit` | `Uniform2754ChainOrderedProofGuardSplit` | 27, 34, 37, 39, 75, 82, 83, 85, 89, 98, 99, 99, 113, 113, 138, 165, 173 |
+| `admit` | `Uniform2754LateProductSlots` | 99, 105 |
+| `elab` | `Alias29Host` | 105 |
+| `elab` | `Alias29RvTactic` | 36, 93, 103, 125 |
+| `elab` | `Uniform2754ChainRadiusProofJointBias22` | 72 |
+| `elab` | `Uniform2754ChainRadiusProofJointExpanded22` | 57 |
+| `elab` | `Uniform2754ChainRadiusProofJointHighRear22` | 59 |
+| `elab` | `Uniform2754ChainRadiusProofJointHighSample22` | 12 |
+| `elab` | `Uniform2754ChainRadiusProofJointMany22` | 28 |
+| `elab` | `Uniform2754ChainRadiusProofJointMixedBatch22` | 37 |
+| `elab` | `Uniform2754ChainRadiusProofJointMixedMini22` | 31 |
+| `elab` | `Uniform2754ChainRadiusProofJointPropose22` | 95 |
+| `elab` | `Uniform2754ChainRadiusProofJointRapid22` | 31 |
+| `elab` | `Uniform2754ChainRadiusProofJointSolo22` | 22 |
+| `elab` | `Uniform2754ChainRadiusProofJointSplit22` | 65 |
+| `elab` | `Uniform2754ChainWarmProofTraceGenerate` | 123, 126 |
+| `elab` | `Uniform2754ChainWarmProofTracePacketCached` | 9 |
+| `elab` | `Uniform2754ChainWarmProofTraceQuote` | 48, 53 |
+| `elab` | `Uniform2754ChainWarmProofTraceStreamFast` | 39 |
+| `elab` | `Uniform2754ChainWarmProofTraceStreamProposal` | 79 |
+| `elab` | `Uniform2754ChainWarmProofTraceWildCore` | 29 |
+| `elab` | `Uniform2754ChainWarmProofTraceWildReuse` | 12 |
+| `elab` | `Uniform2754Host` | 105 |
+| `implemented_by` | `Alias29RvTactic` | 17, 20, 90 |
+| `macro` | `Alias29PreBlocks` | 50 |
+| `macro` | `Alias29PreTools` | 39 |
+| `macro` | `Alias29RingPut` | 12 |
+| `macro` | `Alias29SrBatch` | 344 |
+| `macro` | `Alias29SrBatchUBlk` | 24 |
+| `macro` | `Alias29SrSort` | 315 |
+| `macro` | `Alias29TreeLeafBase` | 88 |
+| `macro` | `Alias29TreePoly` | 70, 71 |
+| `macro` | `Alias29TreeSparseTools` | 167 |
+| `macro` | `Alias29TreeStep` | 9, 13, 21 |
+| `macro` | `SignPackSplit` | 79 |
+| `sorry` | `Uniform2754ChainLateProofDefs` | 14 |
+| `sorry` | `Uniform2754ChainRepairPhysicalPiece` | 12 |
+| `sorry` | `Uniform2754HighSourceTurnExact` | 3 |
+| `sorry` | `Uniform2754LateAliveProfile` | 20 |
+| `sorry` | `Uniform2754LateAliveRecord` | 23 |
+| `sorry` | `Uniform2754LateRowParts` | 23 |
+| `sorry` | `Uniform2754LateSurvivalCensusPattern` | 15 |
+| `sorry` | `Uniform2754LateSurvivalCost` | 16 |
+| `sorry` | `Uniform2754LateSurvivalPattern` | 22 |
+| `sorry` | `Uniform2754LateSurvivalState` | 19 |
+| `sorry` | `Uniform2754LateSurvivalStep` | 36 |
+| `sorry` | `Uniform2754LightMaskList` | 9 |
+| `sorry` | `Uniform2754LightSleepyPascal` | 8 |
+| `sorry` | `VerifierAnswerEq` | 13 |
+| `syntax` | `TrioSuffix` | 50 |
