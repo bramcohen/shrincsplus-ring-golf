@@ -1,4 +1,4 @@
-import Uniform2752NonceVisibleSupport
+import Uniform2752NonceVisibleProjection
 import Uniform2752NonceJointBids
 import Uniform2752ReaderInputs2752
 
@@ -46,57 +46,46 @@ open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
 open _root_.Alias29.U2754.DigestP (Carry)
 open _root_.Alias29.U2752 (images2752)
 open _root_.Alias29.Contest (machinePrograms)
-open _root_.Uniform2752.Reader.SourceObservation (joinTape)
 
 variable (fib : B → FibTab) (carry : B → Carry point2752)
     (coins : B → Coins) (pk : B → PublicKey)
     (frontTape : I → Tp (min 4 (Q - 2)))
 
-def paidObservation (i : I) : ReaderAtom (Q - 2) :=
-  ((xs i).head.1, (xs i).head.2, joinTape Q (frontTape i) (xs i).suffix)
-
-/-- Fix the visible responses before testing the prices of any bids. -/
-def visibleProjection (tests : Tests (fun i => paidCopy d hb Q (xs i)) fib) :
-    TagLeafProjection B :=
-  ⟨carry, coins, pk, Classical.choose
-    (sufficient (fun i => paidCopy d hb Q (xs i)) fib (fun _ _ _ => silentBid 0) tests)⟩
-
-/-- The same installed projection supports all paths, fees and marks. -/
-theorem paidProjection
-    (tests : Tests (fun i => paidCopy d hb Q (xs i)) fib)
-    (need : I → Prop) (cost : I → ℚ)
-    (rows : let P := visibleProjection d hb Q xs fib carry coins pk tests
-            ∃ r, ReaderLeaf.rowTest (machinePrograms images2752) a (Q - 2) P.leaf
-              (fun i => (xs i).tag) (fun i => (xs i).game)
-              (paidObservation Q xs frontTape) need r cost) :
-    ∃ P : TagLeafProjection B,
-      P.carry = carry ∧ P.coins = coins ∧ P.pk = pk ∧
-      (∀ b, (P.desk b).selector = fib b ∧ Priced (P.desk b).quote) ∧
+/-- One response family must pass both the path and price tests. -/
+theorem paidProjection_iff (need : I → Prop) (cost : I → ℚ) :
+    (∃ V : TagLeafProjection B,
+      V.carry = carry ∧ V.coins = coins ∧ V.pk = pk ∧
+      (∀ b, (V.desk b).selector = fib b ∧ Priced (V.desk b).quote) ∧
       (∀ i, let c := paidCopy d hb Q (xs i)
-            c.Matches (P.desk c.tag) ∧ ∀ j ≤ Q - 6,
-              Run (c.target (P.desk c.tag)) c.tree Desk.labels j = c.path j) ∧
+            c.Matches (V.desk c.tag) ∧ ∀ j ≤ Q - 6,
+              Run (c.target (V.desk c.tag)) c.tree Desk.labels j = c.path j) ∧
+      ReaderLeaf.fitsBids (fun k => (V.desk k.1).bid k.2.1 k.2.2) ∧
       ReaderLeaf.pays (machinePrograms images2752) a (Q - 2)
-        (fun i => (xs i).tag) (fun i => (xs i).game) (paidObservation Q xs frontTape) cost P.leaf ∧
+        (fun i => (xs i).tag) (fun i => (xs i).game) (paidAtom Q xs frontTape) cost V.leaf ∧
       ReaderLeaf.marks (machinePrograms images2752) a (Q - 2)
-        (fun i => (xs i).tag) (fun i => (xs i).game) (paidObservation Q xs frontTape) need P.leaf := by
-  let C := fun i => paidCopy d hb Q (xs i)
-  let P := visibleProjection d hb Q xs fib carry coins pk tests
-  have replies := Classical.choose_spec (sufficient C fib (fun _ _ _ => silentBid 0) tests)
-  obtain ⟨r, ok⟩ := rows
-  obtain ⟨A, fit, fee, hit⟩ := ReaderLeaf.sufficient_rows (machinePrograms images2752)
-    a (Q - 2) P.leaf (fun i => (xs i).tag) (fun i => (xs i).game)
-    (paidObservation Q xs frontTape) need r cost ok
-  let V : TagLeafProjection B :=
-    ⟨carry, coins, pk, fun b => (ReaderLeaf.bidding P.leaf A b).desk⟩
-  refine ⟨V, rfl, rfl, rfl, fun b => ⟨replies.1 b, ReaderLeaf.bid_priced P.leaf A fit b⟩,
-    ?_, fee, hit⟩
-  intro i
-  have same : (C i).Matches (V.desk (C i).tag) :=
-    ⟨(replies.2.2 i).sign, (replies.2.2 i).fresh⟩
-  exact ⟨same, (C i).run_eq_on _ same⟩
+        (fun i => (xs i).tag) (fun i => (xs i).game) (paidAtom Q xs frontTape) need V.leaf) ↔
+    ∃ P : B → ReaderLeaf,
+      (∀ b, (P b).carry = carry b ∧ (P b).coins = coins b ∧ (P b).pk = pk b) ∧
+      panelAgreement d hb Q xs fib P ∧
+      ∃ r, ReaderLeaf.rowTest (machinePrograms images2752) a (Q - 2) P
+        (fun i => (xs i).tag) (fun i => (xs i).game)
+        (paidAtom Q xs frontTape) need r cost := by
+  have joint := fun P : B → ReaderLeaf =>
+    ReaderLeaf.joint_bids_iff (machinePrograms images2752) a (Q - 2) P
+      (fun i => (xs i).tag) (fun i => (xs i).game) (paidAtom Q xs frontTape) need cost
+  constructor
+  · rintro ⟨V, hc, hw, hk, desk, paths, fit, fee, hit⟩
+    refine ⟨V.leaf, fun b => ⟨congrFun hc b, congrFun hw b, congrFun hk b⟩,
+      ⟨fun b => (desk b).1, fun i => (paths i).1⟩, (joint V.leaf).mp ?_⟩
+    exact ⟨fun k => (V.desk k.1).bid k.2.1 k.2.2, fit, fee, hit⟩
+  · rintro ⟨P, fields, agree, rows⟩
+    obtain ⟨A, fit, fee, hit⟩ := (joint P).mpr rows
+    exact ⟨projected P A, funext (fun b => (fields b).1),
+      funext (fun b => (fields b).2.1), funext (fun b => (fields b).2.2),
+      fun b => ⟨agree.1 b, ReaderLeaf.bid_priced P A fit b⟩,
+      projected_paths d hb Q xs fib P agree A, fit, fee, hit⟩
 
-#print axioms visibleProjection
-#print axioms paidProjection
+#print axioms paidProjection_iff
 end SignedRow
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
