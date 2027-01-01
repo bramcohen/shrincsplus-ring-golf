@@ -1,6 +1,5 @@
-import Uniform2754RimArithmeticEndIntervalGrid28
-import Uniform2754RimArithmeticEndIntervalGrid34
-import Uniform2754RimArithmeticEndIntervalOutput
+import Uniform2754RimArithmeticEndIntervalOnly34
+import Uniform2754RimArithmeticEndIntervalResult
 import Uniform2754RimArithmeticFusionChain
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion
@@ -69,12 +68,5 @@ theorem aggregate34 (covers : AllCovers R E)
       numerator c h = (get (lookup candidate78 c) h : ℤ) :=
   final34 (chains.deploy covers)
 
-theorem aggregate28 (covers : AllCovers R E)
-    (chains : NineChains 28 864 1280 Early28.grid out28 R E)
-    (c h : ℕ) (hc : c < 6) (hh : c+h ≤ 28) :
-    numerator c h = (get (lookup candidate78 c) h : ℤ) :=
-  final28 (chains.deploy covers) c h hc hh
-
 #print axioms aggregate34
-#print axioms aggregate28
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion
