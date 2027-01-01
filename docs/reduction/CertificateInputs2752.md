@@ -198,3 +198,22 @@ docs/reduction/scripts. The initial commit records omissions only.
 | Uniform2754ChainWarmProofFourCore | 17638 | 02ff005e56 | unknown |
 | Uniform2754ChainWarmProofFourRates | 31681 | 02ff005e56 | unknown |
 | Uniform2754ChainWarmProofTraceRootRates | 63578 | 02ff005e56 | unknown |
+
+## Current reduced theorem
+
+Measured by counting the binders of certificate_reduced after 76347d08.
+There are two data arguments and eight proof gaps. Owners below come
+from docs/lean/CHECKLIST.md on ba53977386 with updates from issue #604.
+An owner on a component does not establish that the whole row is proved.
+
+| Argument | Checklist leaves | Owner or remaining assignment |
+| --- | --- | --- |
+| p, segments | CERT.3.2 sheet and execution data | concrete choice still needed |
+| setup | CERT.3.2.2, .8 | neon-1, opus-d1 |
+| skip | CERT.3.2.4 | neon-1 |
+| fresh | CERT.3.2.6, .6.C | neon-1, carbon-1 for coupling |
+| replay | CERT.3.2.7.0, .C, .K, .U | opus-d1, astra-w20, .K and .U unowned in checklist |
+| reader | R.1–14 | multiple owners, including astra-w22 and astra-w23 for desk, astra-w21 for posterior and column law |
+| data | L.3.2 | carbon-2 |
+| pairBound_all_75 | L.3.4.1 | astra-w22 |
+| offer | CERT.8.2.4.6 | Cedar |
