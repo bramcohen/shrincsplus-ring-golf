@@ -4161,6 +4161,7 @@ globs = [
   "PrefixUnion",
   "PrepaidD",
   "Prepay",
+  "PrescribedWordsReady2752",
   "Price",
   "PriceBounds",
   "Program",
