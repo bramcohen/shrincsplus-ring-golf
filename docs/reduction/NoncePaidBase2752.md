@@ -30,7 +30,8 @@ reader facts follow from reader_ft, reader_fs, reader_fb, reader_fo
 on this same base and input by the displayed equality.
 
 Use C := paidBase hb input in forwardLeaves D hb C and tagInputs2752
-D (Ut₀ hb C) (Us₀ hb C) (Ub₀ hb C) (Uo₀ hb C) hb C sel. Both the
+D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C) (fun _ _ => Ub₀ hb C)
+(fun _ _ => Uo₀ hb C) hb C sel. Both the
 bank proof and C are arguments to each row function. The population
 construction must scope input before sel and reuse it for offerInputs.
 No implication from an arbitrary d.row to a posterior opening follows.
