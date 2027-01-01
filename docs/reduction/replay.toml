@@ -2899,3 +2899,10 @@ missing = "Requires the owner and landing trees and planned inventory."
 [IssuedRoots2752]
 note = "IssuedRoots2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[BaseTableCompaction2752]
+note = "BaseTableCompaction2752.md"
+lines = [
+  "b6_1_2 cells=40 cell_defs_raw=3552323 cell_defs_after_est=580037 dead_step_bytes=85638 alias29_raw=2012966 alias29_files=143 alias29_entries=978",
+  "b6_3_4 fulllow_raw=1107684 leaves=10240 real_keys=6831 ebank=662769->416897(-245872)",
+]
