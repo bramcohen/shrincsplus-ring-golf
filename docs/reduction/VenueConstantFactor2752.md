@@ -117,3 +117,61 @@ Run on an **otherwise idle** Linux VM (zero concurrent queue jobs, eliminating t
 5. **Phase D — Serial Kernel Replay + Deterministic Heartbeat Lock (`Carbon2ReplayHarness` and `comparator`)**:
    - Run `Carbon2Replay.replayModules` across the `skipKernelTC` copies of the panel modules to verify **exact bit-for-bit heartbeat equality** $H_{\text{Blacksmith}}(m) = H_{\text{VM}}(m)$ and extract $\alpha_{\text{replay},k} = \text{ms}_k / H_k$ per stratum on both machines.
    - Run `comparator` (`enable_nanoda: false`) on the Phase C export to confirm total `comparator` wall time matches $\sum_k \alpha_{\text{replay},k} H_{\text{replay},k} + T_{\text{parse}}$ within `5%` (estimated).
+
+---
+
+## 4. Same-Machine Calibration Without Blacksmith Access (Disposable-VM Ratio on an Accepted `S = 2,753` Entry)
+
+When we do not run jobs on `blacksmith-16vcpu-ubuntu-2404` directly, running one of the 12 Venue-measured `S = 2,753` commits $E$ through the published `verifier/verify.py` (`2` pinned vCPUs, `24` GiB, zero swap) in an **otherwise idle** disposable VM on our own host provides a direct same-machine bridge from the 12 public Blacksmith timings to our budget in **idle our-VM seconds** ($B_{\text{VM}}$).
+
+### 4.1 Choosing $E$ and Mapping Its Venue Time to the Slow Cluster
+
+Notice that across the 12 consecutive accepted `S = 2,753` commits (`A` decreasing monotonically from `23,779` B to `23,443` B), venue wall time alternated non-monotonically between the fast (`~29,488` s) and slow (`~34,287` s) clusters (`34,242 -> 28,291 -> 33,706 -> 29,298 -> 34,056` s, measured). Thus the `~16.3%` gap is venue runner heterogeneity rather than proof-size drift.
+
+Let $T_{\text{venue,obs}}(E)$ be $E$'s recorded `Benchmark` step duration on GitHub Actions, and let $T_{\text{VM,idle}}(E)$ be $E$'s `verify.py` wall duration in our disposable VM with **zero concurrent host/VM build-queue jobs**:
+
+1. **Best choice of reference commit $E$**: Pick one of the 6 **slow-cluster** commits — specifically **`a252721c5f`** (`S = 2,753, A = 23,443`, latest accepted run, measured $T_{\text{venue,obs}} = 34,056$ s). Because `a252721c5f` was already timed on a slow-cluster Blacksmith runner, no cross-cluster scaling factor is needed.
+2. **General slow-cluster venue time $\widehat{T}_{\text{venue,slow}}(E)$** (if $E$ was a fast-cluster commit such as `581dedde22` at `29,298` s):
+   $$\widehat{T}_{\text{venue,slow}}(E) \;=\; \begin{cases} T_{\text{venue,obs}}(E) & \text{if } T_{\text{venue,obs}}(E) \ge 32,000\text{ s (slow cluster)}, \\[4pt] \gamma_{\text{slow/fast}}\,T_{\text{venue,obs}}(E) & \text{if } T_{\text{venue,obs}}(E) < 32,000\text{ s (fast cluster)}, \end{cases}$$
+   where $\gamma_{\text{slow/fast}} = \mu_{\text{slow}} / \mu_{\text{fast}} = 34,287 / 29,488 = \mathbf{1.1627}$ (**measured**; extrema across all 12 runs give **`[1.102, 1.228]`**).
+3. **Slow-cluster venue-to-VM speed ratio**:
+   $$\rho_{\text{slow}}(E) \;=\; \frac{\widehat{T}_{\text{venue,slow}}(E)}{T_{\text{VM,idle}}(E)}.$$
+
+### 4.2 Closed-Form Budget in Idle Our-VM Seconds ($B_{\text{VM}}$)
+
+To finish inside the slow-cluster venue ceiling $T_{\text{target,slow}} = 34,500$ s (`1,500` s = `4.2%` below the `36,000` s `SIGKILL` gate, i.e., `~4.1` within-slow-cluster standard deviations $\sigma_{\text{slow}} = 365$ s below `36,000` s), our package's central budget in idle our-VM seconds is:
+
+$$B_{\text{VM,central}} \;=\; \frac{34,500}{\rho_{\text{slow}}(E)} \;=\; T_{\text{VM,idle}}(E)\,\frac{34,500}{\widehat{T}_{\text{venue,slow}}(E)}.$$
+
+Because the slow-cluster mean is $\mu_{\text{slow}} = 34,287$ s (and `a252721c5f` is `34,056` s), the dimensionless ratio $34,500 / \widehat{T}_{\text{venue,slow}}(E)$ is **`1.0062`** at the cluster mean (`1.0130` on `a252721c5f`, range **`[0.993, 1.024]`** across all 6 slow-cluster commits, measured). That yields a remarkably direct rule:
+
+- **Hard `36,000` s cliff (zero mix margin, ~50% timeout risk on the slow half of slow-cluster runners)**:
+  $$B_{\text{VM,cliff}} \;=\; T_{\text{VM,idle}}(E)\,\frac{36,000}{\widehat{T}_{\text{venue,slow}}(E)} \;\approx\; \mathbf{1.050 \times T_{\text{VM,idle}}(E)} \quad (\text{range } [1.036,\,1.068]\times T_{\text{VM,idle}}(E),\text{ measured venue denominator}).$$
+- **Central `34,500` s slow-cluster budget (assuming identical workload mix between our package and $E$)**:
+  $$B_{\text{VM,central}} \;\approx\; \mathbf{1.006 \times T_{\text{VM,idle}}(E)} \quad (\text{range } [0.993,\,1.024]\times T_{\text{VM,idle}}(E)\text{ if } E \text{ is slow-cluster}).$$
+
+In plain terms: **the accepted `S = 2,753` entry already consumes essentially 100% of the safe `34,500` s slow-cluster venue budget, so our package's central budget in idle our-VM seconds equals `~1.006×` whatever wall time $E$ takes in the idle disposable VM.**
+
+### 4.3 Uncertainty Propagation and Safe Our-VM Design Target
+
+Transferring a single scalar ratio $\rho_{\text{slow}}(E)$ from $E$ (`S = 2,753`) to our package $P$ (`S = 2,752`) carries three independent error terms:
+
+1. **$\varepsilon_{\text{runner}}$ — Venue slow-cluster residual spread (`±1.5%` if $E$ is slow-cluster; `±3.5%` if $E$ is fast-cluster scaled by $\gamma_{\text{slow/fast}}$, measured)**:
+   - Captured from the 6 slow-cluster runs (`33,706–34,753` s, $\sigma_{\text{slow}} / \mu_{\text{slow}} = 1.06\%$). Eliminated down to `±1.5%` by benchmarking a slow-cluster commit such as `a252721c5f`.
+2. **$\varepsilon_{\text{mix}}$ — Phase and instruction-mix mismatch between $P$ and $E$ (`±6%` to `±15%`, estimated)**:
+   - Let $w_i \in [0,1]$ be the wall-time share of phase $i$ (`2-CPU Lake build`, `1-CPU lean4export`, `1-CPU DP/hash-table kernel replay`, `1-CPU wide-GMP kernel replay`) and $\rho_i$ its stratum-specific Blacksmith-nested-KVM / our-VM ratio:
+     $$\frac{\rho_{\text{slow}}(P)}{\rho_{\text{slow}}(E)} \;=\; 1 + \sum_i \big(w_i(P) - w_i(E)\big)\frac{\rho_i - \rho_{\text{slow}}(E)}{\rho_{\text{slow}}(E)}.$$
+   - Two hardware asymmetries drive $\rho_i \ne \rho_j$:
+     - **2-CPU vs 1-CPU scaling (`CPUAffinity="0 1"`)**: If guest vCPUs `0` and `1` on Blacksmith share an SMT physical core (yielding `~1.3–1.5×` 2-job throughput instead of `2.0×`), while our disposable VM maps 2 vCPUs to 2 distinct physical cores (yielding `~1.9×`), then a package with a larger **2-CPU build fraction** $w_{\text{build}}(P) > w_{\text{build}}(E)$ runs relatively **slower** on Blacksmith than a replay-heavy package, and vice versa (`±5%–10%` estimated).
+     - **Nested-KVM 2D-EPT paging vs L1/L2 ALU**: `.olean` `mmap` launches and multi-GiB `whnf_core` hash tables suffer nested-EPT TLB miss penalties on Blacksmith's QEMU-inside-Firecracker stack relative to cache-resident GMP/tactic loops (`±4%–10%` estimated).
+   - **How to cut $\varepsilon_{\text{mix}}$ in half from the disposable-VM log**: `comparator` logs the separate durations of **`lake build` (`2` CPUs)**, **`lean4export` (`1` CPU)**, and **`kernel replay` (`1` CPU)** in `verify.log`. Recording the 3-tuple $\big(T_{\text{VM}}^{\text{build}}(E),\,T_{\text{VM}}^{\text{export}}(E),\,T_{\text{VM}}^{\text{replay}}(E)\big)$ lets us compare $(w_{\text{build}}(P), w_{\text{replay}}(P))$ directly against $(w_{\text{build}}(E), w_{\text{replay}}(E))$; when the build/replay shares match within `±10` percentage points, $\varepsilon_{\text{mix}}$ shrinks to **`±6%–8%` (estimated)**.
+3. **$\varepsilon_{\text{VM}}$ — Disposable-VM host contention (`±3%–5%` when host/VM is quiesced, estimated; up to `+99%` if shared with active queue jobs, measured)**:
+   - Both the disposable-VM run of $E$ and any final budget run of $P$ **must** execute with the build queue paused/quiesced on those physical cores; otherwise concurrent VM load (`0.92M` vs `1.83M` hb/s measured earlier) biases $T_{\text{VM}}(E)$ upward by up to `2×` and would falsely inflate our apparent budget $B_{\text{VM}}$!
+
+**Combined Uncertainty and Safe Target in Idle Our-VM Seconds**:
+Combining $(\varepsilon_{\text{runner}}, \varepsilon_{\text{mix}}, \varepsilon_{\text{VM}})$ in quadrature gives a 1-sided safety discount of **`7%–16%` (estimated)** below $B_{\text{VM,central}} \approx 1.006\,T_{\text{VM,idle}}(E)$:
+
+- **Matched build/replay phase share ($\big|w_{\text{replay}}(P) - w_{\text{replay}}(E)\big| \le 0.10$, slow-cluster $E$, idle VM)**:
+  $$B_{\text{VM,safe}} \;\in\; \mathbf{[0.90,\ 0.94] \times T_{\text{VM,idle}}(E)} \quad (\text{central } 1.006 \times T_{\text{VM,idle}}(E),\ \text{cliff } 1.050 \times T_{\text{VM,idle}}(E)).$$
+- **Unmatched phase share (e.g., heavily skewed build-vs-replay split relative to $E$, slow-cluster $E$, idle VM)**:
+  $$B_{\text{VM,safe}} \;\in\; \mathbf{[0.84,\ 0.90] \times T_{\text{VM,idle}}(E)}.$$
