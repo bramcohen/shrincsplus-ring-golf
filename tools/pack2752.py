@@ -98,6 +98,8 @@ def main():
     ap.add_argument('--venue-cert-decl', default='Alias29.U2752.images2752_certificate',
                     help='Fully qualified certificate theorem name for Solution.lean '
                          '(default: Alias29.U2752.images2752_certificate)')
+    ap.add_argument('--strict-venue', action='store_true',
+                    help='Fail if any required Solution.lean export is missing from packed helpers')
     ap.add_argument('--min-hex-digits', type=int, default=32,
                     help='Minimum hex digits for R3 Base-85 replacement (default: 32)')
     ap.add_argument('--skip-r4', action='store_true')
@@ -107,15 +109,35 @@ def main():
     args = ap.parse_args()
 
     t_start = time.perf_counter()
+    src_root = (REPO_ROOT / 'src').resolve()
+    out_resolved = args.out_dir.resolve()
+    if out_resolved == src_root or out_resolved.is_relative_to(src_root):
+        ap.error(f'--out-dir must not lie inside repo src/: {out_resolved}')
+    if args.summary_json:
+        sum_resolved = args.summary_json.resolve()
+        if sum_resolved == src_root or sum_resolved.is_relative_to(src_root):
+            ap.error(f'--summary-json must not lie inside repo src/: {sum_resolved}')
     if args.out_dir.exists() and any(args.out_dir.iterdir()):
         ap.error(f'--out-dir {args.out_dir} is not empty')
+
+    effective_root_decls = list(args.root_decls) if args.root_decls else []
+    venue_required_decls: list[str] = []
+    if args.emit_venue:
+        cert_short = args.venue_cert_decl.split('.')[-1]
+        venue_required_decls = [
+            'images2752', 'images2752_signature', 'images2752_bytes', cert_short,
+        ]
+        for d in venue_required_decls:
+            if d not in effective_root_decls:
+                effective_root_decls.append(d)
 
     workdir = Path(tempfile.mkdtemp(prefix='pack2752_'))
     metrics = {
         'git_ref': args.git_ref,
         'roots': args.roots,
-        'root_decls': args.root_decls,
+        'root_decls': effective_root_decls,
         'mode': args.mode,
+        'emit_venue': args.emit_venue,
         'stages': {},
     }
 
@@ -134,8 +156,8 @@ def main():
             cmd += ['--git-ref', args.git_ref]
         else:
             cmd += ['--src-dir', str(args.src_dir)]
-        if args.root_decls and not args.skip_r4:
-            cmd += ['--root-decls', *args.root_decls]
+        if effective_root_decls and not args.skip_r4:
+            cmd += ['--root-decls', *effective_root_decls]
         res = subprocess.run(cmd, cwd=str(REPO_ROOT), capture_output=True, text=True, check=True)
         r4_json = json.loads(res.stdout)
         r4_root = stage_r4 / 'src' if (stage_r4 / 'src').is_dir() else stage_r4
@@ -532,7 +554,31 @@ def main():
             packed_files = len(pack_sizes)
             # Count all materialized files + ShrincsGolfCandidate/ directory
             packed_entries = packed_files + 1
+
+            # Verify required Solution.lean exports exist in emitted helpers
+            decl_pat = re.compile(
+                r'^\s*(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*'
+                r'(?:def|theorem|lemma|abbrev)\s+([A-Za-z_][A-Za-z0-9_\'.]*)\b',
+                re.M,
+            )
+            emitted_decls: set[str] = set()
+            for p_lean in cand_dir.glob('*.lean'):
+                for m_d in decl_pat.finditer(p_lean.read_text(encoding='utf-8')):
+                    nm = m_d.group(1)
+                    emitted_decls.add(nm)
+                    emitted_decls.add(nm.split('.')[-1])
+            venue_missing = [d for d in venue_required_decls if d not in emitted_decls]
+            if venue_missing:
+                msg = (
+                    f'[venue diagnostic] Staging layout emitted, but Solution.lean references '
+                    f'missing helper export(s): {", ".join(venue_missing)} '
+                    f'(tree is NOT buildable until these declarations exist in the closure).'
+                )
+                print(msg, file=sys.stderr)
+                if args.strict_venue:
+                    raise RuntimeError(msg)
         else:
+            venue_missing = []
             # Emit Pack2752Check.lean probe for VM verification
             probe_src = (
                 ''.join(f'import {e}\n' for e in root_entries)
@@ -555,6 +601,8 @@ def main():
             'largest_bytes': largest_file,
             'root_entries': root_entries,
             'sha256': digest.hexdigest(),
+            'venue_exports_missing': venue_missing,
+            'venue_buildable': (len(venue_missing) == 0) if args.emit_venue else None,
             'clears_32MiB': packed_bytes <= LIMIT_BYTES,
             'clears_1000_entries': packed_entries <= LIMIT_ENTRIES,
             'clears_8MiB_file': largest_file <= LIMIT_FILE,

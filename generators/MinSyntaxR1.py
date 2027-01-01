@@ -294,7 +294,7 @@ def collect_rename_map(
 
     eligible = sorted(
         (c for c in candidates if c not in forbidden and all_idents[c] >= 2),
-        key=lambda c: -(all_idents[c] * (len(c) - 2)),
+        key=lambda c: (-(all_idents[c] * (len(c) - 2)), c),
     )
     gen = short_name_gen(used_idents)
     rmap = {c: next(gen) for c in eligible}
@@ -304,7 +304,7 @@ def collect_rename_map(
             (c for c in ns_candidates
              if c not in forbidden and c not in decl_names and c not in EXTERNAL_NS
              and c not in mod_stems and c not in rmap and all_idents[c] >= 3),
-            key=lambda c: -(all_idents[c] * (len(c) - 2)),
+            key=lambda c: (-(all_idents[c] * (len(c) - 2)), c),
         )
         ns_gen = short_ns_gen(used_idents)
         for c in ns_eligible:
@@ -446,7 +446,11 @@ def main():
     ap.add_argument('--no-delims', action='store_true', help='skip delimiter tightening')
     args = ap.parse_args()
 
+    _mod_name_re = re.compile(r"^[A-Za-z_][A-Za-z0-9_']*$")
     if args.modules:
+        for m in args.modules:
+            if not _mod_name_re.fullmatch(m):
+                ap.error(f'Invalid module name (must be a plain identifier): {m!r}')
         paths = {m: args.input_dir / f'{m}.lean' for m in args.modules}
     else:
         paths = {p.stem: p for p in sorted(args.input_dir.glob('*.lean'))}
@@ -457,11 +461,15 @@ def main():
         files, set(args.keep_symbol), set(args.keep_file)
     )
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    out_root = args.output_dir.resolve()
     out_total = 0
     for m, src in files.items():
         out_src = minify_source(src, rename_map, tighten_delims=not args.no_delims)
         data = out_src.encode('utf-8')
-        (args.output_dir / f'{m}.lean').write_bytes(data)
+        out_path = (args.output_dir / f'{m}.lean').resolve()
+        if not out_path.is_relative_to(out_root):
+            ap.error(f'Output path escapes --output-dir: {out_path}')
+        out_path.write_bytes(data)
         out_total += len(data)
 
     print(f'R1: {len(files)} files, {raw_total:,} B -> {out_total:,} B '
