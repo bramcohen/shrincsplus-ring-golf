@@ -16,8 +16,10 @@ at the hash `extend D ∅ x.2`.
 * `scanQuery`, `scanReply`: the scan coordinate `SaltWire.index z h i` and its reply.
 * `physKind`, `kindAt`, `stratAt`: the selector kind `PhysSelect.kind mark fs reply`, its
   class `skip / shared / fresh`, and its shared stratum.
-* `readAt`, `transcript`: the queries of the first `cutTime i` steps and the revealed table
-  `D → Option (BitVec 256)`.
+* `readAt`, `keyRead`, `transcript`: the queries of the first `cutTime i` steps, the keygen
+  queries of `top`, and the table revealed at both, `D → Option (BitVec 256)`.
+* `keyView`, `keyedView`, `keyView_const`, `keyedView_onClass`: the keygen answers, functions of
+  them, their constancy on transcript classes (via `calls_on_calls`).
 * `sampleTrace`, `msgTrace`: the trace on `Sample D` and on `D → BitVec 256` at a fixed
   message, for any `inner`.
 * `onClass`: a function of the sample read on a transcript class, for the class-indexed
@@ -98,9 +100,20 @@ def readAt (i : ℕ) (x : Sample D) : List Query :=
   Uniform2752.Asked.calls (hashOf x)
     (Riscv.execute (s.image .sign) (cutTime s sk (readyOf s sk tree mark) i x) (entryOf s sk x))
 
-/-- The revealed table through cut `i`: the reply at each coordinate of `D` read before it. -/
-def transcript (i : ℕ) (x : Sample D) : D → Option (BitVec 256) :=
-  fun q => if (q : Query) ∈ readAt s sk tree mark i x then some (x.2 q) else none
+/-- The queries of the keygen tree computation `top` under the sample hash. -/
+def keyRead {α : Type} (top : OracleComp HashSpec α) (x : Sample D) : List Query :=
+  Uniform2752.Asked.calls (hashOf x) top
+
+/-- The revealed keygen answers. -/
+def keyView {α : Type} (top : OracleComp HashSpec α) (x : Sample D) : D → Option (BitVec 256) :=
+  fun q => if (q : Query) ∈ keyRead top x then some (x.2 q) else none
+
+/-- The revealed table through cut `i`: the reply at each coordinate of `D` read by the keygen
+tree computation `top` or by the sign run before cut `i`. -/
+def transcript {α : Type} (top : OracleComp HashSpec α) (i : ℕ) (x : Sample D) :
+    D → Option (BitVec 256) :=
+  fun q => if (q : Query) ∈ readAt s sk tree mark i x ∨ (q : Query) ∈ keyRead top x
+    then some (x.2 q) else none
 
 /-- The concrete trace on `Sample D`, for any `inner`. -/
 def sampleTrace (inner : ℕ → Level → Fin 3 → ℝ) : Trace (Sample D) :=
@@ -111,12 +124,68 @@ def msgTrace (m : Message) (inner : ℕ → Level → Fin 3 → ℝ) : Trace (D 
   ⟨fun i g => feeAt s sk tree mark i (m, g), fun i g => liveAt s sk tree mark i (m, g),
     fun i g => kindAt s sk tree mark i (m, g), inner⟩
 
-/-- A sample function fixed by the message alone (CERT.3.2.K): the keyed instantiation of the
-witness data `tree` and `mark`, so that both are constant in the table `g`. -/
-def keyed {α : Type} (f : Message → α) : Sample D → α := fun x => f x.1
+/-- A sample function read from the message and the revealed keygen answers (CERT.3.2.K): the
+instantiation of the witness data `tree` and `mark`. -/
+def keyedView {α β : Type} (f : Message → (D → Option (BitVec 256)) → β)
+    (top : OracleComp HashSpec α) : Sample D → β :=
+  fun x => f x.1 (keyView top x)
 
-@[simp] theorem keyed_apply {α : Type} (f : Message → α) (m : Message) (g : D → BitVec 256) :
-    keyed f ((m, g) : Sample D) = f m := rfl
+/-- Two hashes that agree on the calls of one run make the same calls. -/
+theorem calls_on_calls {α : Type} (h t : Hash) (p : OracleComp HashSpec α)
+    (agree : ∀ q ∈ Uniform2752.Asked.calls h p, t q = h q) :
+    Uniform2752.Asked.calls t p = Uniform2752.Asked.calls h p := by
+  induction p using OracleComp.inductionOn with
+  | pure a => rfl
+  | query_bind q k ih =>
+    have hq : t q = h q := agree q (List.mem_cons_self ..)
+    change q :: Uniform2752.Asked.calls t (k (t q)) = q :: Uniform2752.Asked.calls h (k (h q))
+    rw [hq, ih (h q) fun r hr => agree r (List.mem_cons_of_mem _ hr)]
+
+/-- The reply at a coordinate of `D` is the sample's value there. -/
+theorem hashOf_mem {x : Sample D} (q : D) : hashOf x q = x.2 q := by
+  unfold hashOf
+  simp [extend, q.2]
+
+/-- Off `D` the sample hash answers `0`. -/
+theorem hashOf_out {x : Sample D} {q : Query} (hq : q ∉ D) : hashOf x q = 0 := by
+  unfold hashOf
+  simp [extend, hq] <;> rfl
+
+/-- The keygen view is constant on transcript classes. -/
+theorem keyView_const {α : Type} (top : OracleComp HashSpec α) {i : ℕ} {x y : Sample D}
+    (e : transcript s sk tree mark top i x = transcript s sk tree mark top i y) :
+    keyView top x = keyView top y := by
+  have agreeD : ∀ q : D, (q : Query) ∈ keyRead top x → y.2 q = x.2 q := by
+    intro q hq
+    have ex := congrFun e q
+    unfold transcript at ex
+    rw [if_pos (Or.inr hq)] at ex
+    by_cases hy : (q : Query) ∈ readAt s sk tree mark i y ∨ (q : Query) ∈ keyRead top y
+    · rw [if_pos hy] at ex
+      exact (Option.some.inj ex).symm
+    · rw [if_neg hy] at ex
+      cases ex
+  have agree : ∀ q ∈ Uniform2752.Asked.calls (hashOf x) top, hashOf y q = hashOf x q := by
+    intro q hq
+    by_cases hD : q ∈ D
+    · calc hashOf y q = y.2 ⟨q, hD⟩ := hashOf_mem (x := y) ⟨q, hD⟩
+        _ = x.2 ⟨q, hD⟩ := agreeD ⟨q, hD⟩ hq
+        _ = hashOf x q := (hashOf_mem (x := x) ⟨q, hD⟩).symm
+    · rw [hashOf_out hD, hashOf_out hD]
+  have ek : keyRead top y = keyRead top x := calls_on_calls (hashOf x) (hashOf y) top agree
+  funext q
+  unfold keyView
+  rw [ek]
+  by_cases hq : (q : Query) ∈ keyRead top x
+  · rw [if_pos hq, if_pos hq, agreeD q hq]
+  · rw [if_neg hq, if_neg hq]
+
+theorem keyedView_const {α β : Type} (f : Message → (D → Option (BitVec 256)) → β)
+    (top : OracleComp HashSpec α) {i : ℕ} {x y : Sample D}
+    (e : transcript s sk tree mark top i x = transcript s sk tree mark top i y) (hm : x.1 = y.1) :
+    keyedView f top x = keyedView f top y := by
+  unfold keyedView
+  rw [hm, keyView_const s sk tree mark top e]
 
 /-- A function of the sample read on a transcript class `c` (`dflt` on an empty class). -/
 def onClass {H T α : Type} (τ : H → T) (f : H → α) (dflt : α) (c : T) : α :=
@@ -128,6 +197,16 @@ theorem onClass_eq {H T α : Type} (τ : H → T) (f : H → α) (dflt : α) {y 
   unfold onClass
   rw [dif_pos ⟨y, rfl⟩]
   exact hconst _ (Classical.choose_spec (⟨y, rfl⟩ : ∃ y', τ y' = τ y))
+
+/-- A keyed-view function read on the transcript class of `g` at message `m` is its value at
+`(m, g)`: the class data of `tree` and `mark` agree with the sample by construction. -/
+theorem keyedView_onClass {α β : Type} (f : Message → (D → Option (BitVec 256)) → β)
+    (top : OracleComp HashSpec α) (m : Message) (i : ℕ) (dflt : β) (g : D → BitVec 256) :
+    onClass (fun g' => transcript s sk tree mark top i ((m, g') : Sample D))
+        (fun g' => keyedView f top ((m, g') : Sample D)) dflt
+        (transcript s sk tree mark top i ((m, g) : Sample D)) =
+      keyedView f top ((m, g) : Sample D) :=
+  onClass_eq _ _ _ fun _ e => keyedView_const s sk tree mark f top e rfl
 
 theorem sampleTrace_setup (inner : ℕ → Level → Fin 3 → ℝ) :
     sampleTrace s sk tree mark inner =
@@ -151,7 +230,12 @@ theorem fsAt_scanAt {i : ℕ} {x : Sample D} {j : Level}
   exact Classical.choose_spec e
 
 #print axioms onClass_eq
-#print axioms keyed_apply
+#print axioms calls_on_calls
+#print axioms hashOf_mem
+#print axioms hashOf_out
+#print axioms keyView_const
+#print axioms keyedView_const
+#print axioms keyedView_onClass
 #print axioms sampleTrace_setup
 #print axioms fsAt_scanAt
 

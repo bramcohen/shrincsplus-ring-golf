@@ -150,9 +150,17 @@ hash `h = extend D ∅ x.2`, taken as functions of the sample.
 * `physKind i = PhysSelect.kind mark (fsAt i) (scanReply i)`. Its class is
   `kindAt i` (skip, shared or fresh) and its shared stratum `stratAt i`.
 * `readAt i`: the queries issued in the first `cutTime i` steps
-  (`Asked.calls`). `transcript i : D → Option (BitVec 256)` reveals the
-  reply at each coordinate of D read before cut i. It is a finite type,
-  as `replay_of_unread` needs.
+  (`Asked.calls`). `keyRead top`: the queries of the keygen tree
+  computation `top` (in use `d.tree sk`). `transcript top i : D → Option
+  (BitVec 256)` reveals the reply at each coordinate of D read by either.
+  It is a finite type, as `replay_of_unread` needs.
+* `keyView top`: the revealed keygen answers. `keyedView f top x =
+  f x.1 (keyView top x)`. `keyView_const`: two samples with the same
+  transcript have the same keygen view. The proof: they agree on every
+  keygen call in D, and answer 0 off D, so `calls_on_calls` gives the same
+  call list, hence the same view. `keyedView_onClass`: a keyed-view
+  function read by `onClass` on a transcript class is its value at the
+  sample.
 * `sampleTrace inner` on `Sample D` and `msgTrace m inner` on
   `D → BitVec 256` package fee, live and kind with any `inner`.
   `sampleTrace_setup` shows the first is the segment trace of
@@ -250,12 +258,14 @@ where k < 3 because `stratum` takes values 0, 1 and 2, once the class
 data agree with the sample (mark, fsAt, scanQuery: the class-constancy
 facts).
 
-**Keyed witness data (CERT.3.2.K).** `tree` and `mark` are taken keyed by
-the message: `tree = keyed tree0` and `mark = keyed mark0`, with
-`keyed f x = f x.1`. On `msgTrace m` both are then constant in the table g,
-so the class mark is `mark0 m` and its agreement holds by `rfl`
-(`hshared_kind_keyed`). Whether the 7.7 witness holds with keyed data at
-every table is CERT.3.2.K2, which is not proved here.
+**Keyed witness data (CERT.3.2.K).** The keygen tree reads coordinates of
+D, so a function of the message alone cannot be the witness data. `tree`
+and `mark` are taken as `keyedView tree0 top` and `keyedView mark0 top`:
+functions of the message and the revealed keygen answers. The transcript
+reveals those answers, so both are constant on every transcript class. The
+class mark `onClass … (keyedView mark0 top)` then agrees with the sample
+by construction (`hmark_keyed`). Whether the 7.7 witness holds with
+keyed-view data at every table is CERT.3.2.K2, which is not proved here.
 
 Inputs taken as given: the 7.7 witness data `parts : ∀ i j l,
 CountedSupply z tree h mark i j l` for each sample. The owner row is not

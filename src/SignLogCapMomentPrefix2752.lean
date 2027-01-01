@@ -19,8 +19,8 @@ See docs/reduction/SignLogCapMomentTrace2752.md, section "Shared prefix".
   `.shared (stratAt i) w` at the sample's own data.
 * `hshared_kind_concrete`: `hshared_kind` of `replay_of_unread` on `msgTrace`, given the class
   data agree with the sample (`hmark`, `hfs`, `hq`) and the class fee (`hb`).
-* `hshared_kind_keyed`: the same with `tree`, `mark` keyed by the message (CERT.3.2.K), so
-  `hmark` holds by `rfl`.
+* `hmark_keyed`: with `tree`, `mark` keyed by the message and the keygen view (CERT.3.2.K),
+  `hmark` holds by construction.
 
 Input taken as given: `parts`, the counted rows of the 7.7 witness for each sample.
 -/
@@ -279,11 +279,6 @@ theorem shared_kind_at (s : Submission) {i : ℕ} {x : Sample D}
     rw [e]
     simp only [dif_pos lt]
 
-/-- The reply at a coordinate of `D` is the sample's value there. -/
-theorem hashOf_mem {x : Sample D} (q : D) : hashOf x q = x.2 q := by
-  unfold hashOf
-  simp [extend, q.2]
-
 /-! ### `hshared_kind` of `replay_of_unread` on the concrete trace -/
 
 /-- `hshared_kind` on `msgTrace` at message `m`, with `stratOf i j h = stratAt i (m, h)`,
@@ -329,35 +324,22 @@ theorem hshared_kind_concrete {T : Type} (m : Message) (inner : ℕ → Level �
   · rw [← hs]
     exact hpre
 
-/-- `hshared_kind` with the keyed witness data (CERT.3.2.K): `mark := keyed mark0`, so the class
-mark is `mark0 m` and `hmark` holds by `rfl`. -/
-theorem hshared_kind_keyed {T : Type} (tree0 : Message → MachineState) (mark0 : Message → Mark)
-    (m : Message) (inner : ℕ → Level → Fin 3 → ℝ)
-    (parts : ∀ (x : Sample D) i j l,
-      CountedSupply (entryOf sub sk x) (tree0 x.1) (hashOf x) (mark0 x.1) i j l)
-    (τ : ℕ → Level → (D → BitVec 256) → T) (q₀ : ℕ → Level → T → D) (b₀ : ℕ → Level → T → ℕ)
-    (fsC : ℕ → Level → T → History Place)
-    (hfs : ∀ i j c g, τ i j g = c → liveAt sub sk (keyed tree0) (keyed mark0) i (m, g) = some j →
-      fsC i j c = fsAt sub sk (keyed tree0) (keyed mark0) i (m, g))
-    (hq : ∀ i j c g, τ i j g = c → liveAt sub sk (keyed tree0) (keyed mark0) i (m, g) = some j →
-      (q₀ i j c : Query) = scanQuery sub sk i (m, g))
-    (hb : ∀ i j c g, τ i j g = c → liveAt sub sk (keyed tree0) (keyed mark0) i (m, g) = some j →
-      feeAt sub sk (keyed tree0) (keyed mark0) i (m, g) = b₀ i j c) :
-    ∀ i, i < 2^25 → ∀ j c s g,
-      τ i j g = c → (msgTrace sub sk (keyed tree0) (keyed mark0) m inner).live i g = some j →
-      (msgTrace sub sk (keyed tree0) (keyed mark0) m inner).kind i g = .shared →
-      stratAt sub sk (keyed tree0) (keyed mark0) i (m, g) = s →
-      (∃ w, Uniform2752.PhysSelect.kind (mark0 m) (fsC i j c) (g (q₀ i j c)) = .shared s.val w) ∧
-      (msgTrace sub sk (keyed tree0) (keyed mark0) m inner).fee (i + 1) g ≤
-        b₀ i j c + 1 +
-          prefCost sk (keyed tree0) (keyed mark0) (stratAt sub sk (keyed tree0) (keyed mark0) i (m, g))
-            i (m, g) +
-          tailCost sk (keyed tree0) (keyed mark0) (stratAt sub sk (keyed tree0) (keyed mark0) i (m, g))
-            i (m, g) ∧
-      prefCost sk (keyed tree0) (keyed mark0) (stratAt sub sk (keyed tree0) (keyed mark0) i (m, g))
-          i (m, g) ≤ sharedPrefixBlocks s :=
-  hshared_kind_concrete sk (keyed tree0) (keyed mark0) m inner parts τ q₀ b₀
-    (fun _ _ _ => mark0 m) fsC (fun _ _ _ _ _ _ => rfl) hfs hq hb
+/-- `hmark` of `hshared_kind_concrete` for keyed-view witness data (CERT.3.2.K): with
+`mark := keyedView mark0 top` and the class mark read by `onClass` on the transcript, it holds by
+construction. -/
+theorem hmark_keyed {α : Type} (top : OracleComp HashSpec α)
+    (tree0 : Message → (D → Option (BitVec 256)) → MachineState)
+    (mark0 : Message → (D → Option (BitVec 256)) → Mark) (m : Message) :
+    ∀ i (j : Level) c g,
+      transcript sub sk (keyedView tree0 top) (keyedView mark0 top) top i ((m, g) : Sample D) = c →
+      liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i ((m, g) : Sample D) = some j →
+      onClass (fun g' => transcript sub sk (keyedView tree0 top) (keyedView mark0 top) top i
+          ((m, g') : Sample D))
+        (fun g' => keyedView mark0 top ((m, g') : Sample D)) (mark0 m fun _ => none) c =
+        keyedView mark0 top ((m, g) : Sample D) := by
+  intro i _ c g hc _
+  subst hc
+  exact keyedView_onClass sub sk (keyedView tree0 top) (keyedView mark0 top) mark0 top m i _ g
 
 #print axioms post_mono
 #print axioms req_row
@@ -368,9 +350,8 @@ theorem hshared_kind_keyed {T : Type} (tree0 : Message → MachineState) (mark0 
 #print axioms stratum_lt
 #print axioms kind_shared_lt
 #print axioms shared_kind_at
-#print axioms hashOf_mem
 #print axioms hshared_kind_concrete
-#print axioms hshared_kind_keyed
+#print axioms hmark_keyed
 
 end
 end Alias29.U2752.LogCap.Price
