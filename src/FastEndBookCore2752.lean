@@ -58,13 +58,15 @@ def Book.validB : Book → Bool
     decide (evaluate k j 9 d z = (v : Int))
   | .fork _ l r => l.validB && r.validB
 
-theorem Book.valid_of_validB : ∀ b : Book, b.validB = true → b.valid
-  | .line _ _ _ _ _, h => by
-    simp only [Book.validB, Bool.and_eq_true, decide_eq_true_eq] at h
+set_option maxRecDepth 20000 in
+theorem Book.valid_of_validB (b : Book) (h : b.validB = true) : b.valid := by
+  induction b with
+  | line k j d z v =>
+    simp only [Book.validB, Book.valid, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
     exact h
-  | .fork _ l r, h => by
-    simp only [Book.validB, Bool.and_eq_true] at h
-    exact ⟨valid_of_validB l h.1, valid_of_validB r h.2⟩
+  | fork _ l r ihl ihr =>
+    simp only [Book.validB, Book.valid, Bool.and_eq_true] at h ⊢
+    exact ⟨ihl h.1, ihr h.2⟩
 
 #print axioms Book.valid_of_validB
 end Alias29.FastEnd
