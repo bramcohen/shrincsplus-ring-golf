@@ -103,9 +103,9 @@ the seek rule at its larger reserve.
 
 [Uniform2752CertificateReduced](../../src/Uniform2752CertificateReduced.lean)
 combines the full-table, price, joint and walk paths. For a chosen sheet
-and raw traces, the remaining premises of `certificate_reduced` are
+and segment data, the remaining premises of `certificate_reduced` are
 
-* `setup`, `frozen`, `skip`, `fresh` and `replay` for the sheet trace
+* `setup`, `skip`, `fresh` and `replay` for the sheet trace
 * `reader`, obtainable from the numbered reader leaves
 * `data` and `pairBound_all_75` for the joint kernel
 * `offer` for the walk.
@@ -165,3 +165,15 @@ Specialize the factor composition from 9709e676 (parent of baf00762d3)
 to the paid base. The old and shifted counts have the same ticket,
 table and decoder factors. This gives the same' field for the indicated
 fresh predicate. A uniform seed marginal and the shift are inputs.
+
+## Segment suppliers
+
+The reduced probe uses segment data. The sheet replaces the placeholder
+inner field, so only fee and live status enter frozen_of_segments.
+This removes CERT.3.2.3. setupTrace_of_segments
+needs builder and scan comparison, guard and terminal dominance for the
+same runs (CERT.3.2.2 and .8). The unread fiber laws skip_of_unread
+and replay_of_unread need a transcript, unread coordinates, fee and
+transition bounds (CERT.3.2.4 and .7). None supplies those witnesses
+for arbitrary segment data. CERT.3.2.6.C at 37b5916acc is a worked
+argument with a script. The Lean coupling and aggregation remain gaps.

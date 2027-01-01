@@ -1,3 +1,4 @@
+import SignLogCapMomentSetup2752
 import SignLogCapMomentLift2752
 import SignAdaptiveMoment2752
 
@@ -36,6 +37,25 @@ def certificate_domain (sk : SecretKey) : Finset Query :=
 
 def sheet_trace {X : Type} [Fintype X] (p : Sheet) (t : Trace X) : Trace X :=
   ⟨t.fee, t.live, t.kind, sheetInner p t.fee t.live⟩
+
+structure CertificateSegments (X : Type) where
+  fee0 : X → ℕ
+  stepFee : ℕ → X → ℕ
+  live0 : X → Option Level
+  nextLive : ℕ → X → Level → Option Level
+  kind : ℕ → X → Kind
+
+def CertificateSegments.trace {X : Type} (s : CertificateSegments X) : Trace X :=
+  let live := segmentLive s.live0 s.nextLive
+  ⟨segmentFee s.fee0 s.stepFee live, live, s.kind, fun _ _ _ => 0⟩
+
+theorem CertificateSegments.frozen {X : Type} [Fintype X] (s : CertificateSegments X)
+    (p : Sheet) (i : ℕ) (x : X) (halt : s.trace.live i x = none) :
+    quote p (sheet_trace p s.trace) (i+1) x ≤ quote p (sheet_trace p s.trace) i x :=
+  frozen_of_segments p s.fee0 s.stepFee s.live0 s.nextLive s.kind
+    (sheet_trace p s.trace).inner i x halt
+
+#print axioms CertificateSegments.frozen
 
 /-- The canonical inner values discharge both intermediate stages and owner cost. -/
 theorem price_of_sheet (p : Sheet)

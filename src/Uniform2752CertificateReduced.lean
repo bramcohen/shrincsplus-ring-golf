@@ -28,22 +28,19 @@ set_option maxRecDepth 24000
 set_option maxHeartbeats 3500000
 
 theorem certificate_reduced (p : Sheet)
-    (raw : ∀ sk, Message → Trace (certificate_domain sk → BitVec 256))
+    (segments : ∀ sk, Message → CertificateSegments (certificate_domain sk → BitVec 256))
     -- CERT.3.2.2 and CERT.3.2.8
     (setup : ∀ sk, SetupTrace images2752 sk KeygenTie.plan
-      (traceOfMsg (fun m => sheet_trace p (raw sk m))))
-    -- CERT.3.2.3
-    (frozen : ∀ sk m i, i < 2^25 → ∀ x, (raw sk m).live i x = none →
-      quote p (sheet_trace p (raw sk m)) (i+1) x ≤ quote p (sheet_trace p (raw sk m)) i x)
+      (traceOfMsg (fun m => sheet_trace p (segments sk m).trace)))
     -- CERT.3.2.4
     (skip : ∀ sk m i, i < 2^25 → ∀ j,
-      part p (sheet_trace p (raw sk m)) i j .skip ≤ weight (sheet_trace p (raw sk m)) i j * p.skip j)
+      part p (sheet_trace p (segments sk m).trace) i j .skip ≤ weight (sheet_trace p (segments sk m).trace) i j * p.skip j)
     -- CERT.3.2.6
     (fresh : ∀ sk m i, i < 2^25 → ∀ j,
-      let t := sheet_trace p (raw sk m)
+      let t := sheet_trace p (segments sk m).trace
       part p t i j .fresh ≤ p.gain 2 * t.inner i j 2 + weight t i j * p.loss 2 j)
     -- CERT.3.2.7
-    (replay : ∀ sk m, Replay p (sheet_trace p (raw sk m)))
+    (replay : ∀ sk m, Replay p (sheet_trace p (segments sk m).trace))
     -- R.1–14 via reader_of_certificate_leaves
     (reader : ∀ (a : ShrincsGolf.Adversary images2752.sizes) (Q : ℕ),
       380724 ≤ Q → Q - 2 ≤ 2^127 → Nonempty (ReaderCharge.Log.ReaderInputs a Q))
@@ -54,7 +51,8 @@ theorem certificate_reduced (p : Sheet)
     -- CERT.8.2.4.6
     (offer : LogCap.OwnerWalk.OfferEdge) :
     ShrincsGolf.Certificate images2752 502029 :=
-  certificate_of_final_rows (price_of_sheet p raw setup frozen skip fresh replay) reader
+  certificate_of_final_rows (price_of_sheet p (fun sk m => (segments sk m).trace) setup
+    (fun sk m i _ => (segments sk m).frozen p i) skip fresh replay) reader
     (certificate_joint data pairBound_all_75) (LogCap.OwnerWalk.walk_with_initial offer)
 
 #print axioms certificate_reduced
