@@ -25,7 +25,8 @@ set_option maxRecDepth 16000
 open _root_.Alias29.U2752 (legacy2752 SignerLog)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Uniform2752.Reader.ConcreteKernel (DecodedKernel liftedMemberTab2752 liftedPerm2752_raw)
-open _root_.Uniform2752.Reader.ConcreteKernel.Marginal (Flat)
+open _root_.Uniform2752.Reader.ConcreteKernel.Marginal (Flat label)
+open _root_.Uniform2752.Reader.SourceObservation (stripPrefix)
 open SignedRow
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open _root_.Uniform2752.Reader.KernelMatch (rowBase oldEligible)
@@ -82,6 +83,14 @@ variable (input : ShrincsGolf.Input legacy2752.sizes .sign) (hb : Bank.book ⊆ 
     (X : PointOwner) (b : Menu Supplier.Var)
     (d : DirectData (Member F T a D ((Tp (min 4 (Q - 2))) × Fin dk.N))) (f : OwnerInputs (Member F T a D ((Tp (min 4 (Q - 2))) × Fin dk.N)))
 
+theorem decodedRawBase_stripPrefix
+    {kerRaw : RawTable → Tables D → SeedWords × SaltWords × Y → ℚ}
+    (dkRaw : DecodedKernel kerRaw)
+    (e : Rows T a D (Tp (min 4 (Q - 2)) × Fin dkRaw.N)) :
+    let r := (stripPrefix T a D Q (Fin dkRaw.N) e).1
+    decoded T a (Tp (min 4 (Q - 2))) dkRaw (fun t => t.2.1.1) e =
+      label (dkRaw.dec r.2.1.1 r.2.2.1 r.2.2.2.2) := rfl
+
 def movedLabel (u : (Member F T a D ((Tp (min 4 (Q - 2))) × Fin dk.N))) :=
   decoded T a (Tp (min 4 (Q - 2))) dk base (liftedMove2752 F T a D Q (Fin dk.N) fresh same u)
 
@@ -94,36 +103,58 @@ structure Pinned : Prop where
   keep : ∀ u, b.keep = (d.row u).input.keep
   fixed : ∀ u, b.fixed = (d.row u).input.fixed
 
+theorem orderedLiveMask (pin : Pinned T a Q dk base F fresh same X b d f) :
+    letI := liftedMemberTab2752 F T a D Q (Fin dk.N) fresh same
+    ∀ i j u,
+      let e := liftedMove2752 F T a D Q (Fin dk.N) fresh same u
+      allRowMask T a input hb X b i j (unshuffle T a _ dk.N e).1
+        (decoded T a _ dk base e) e.2.2.1 =
+          (directPlan hb Q sites (orderedData d (offerInputs input f))).mask i j D u := by
+  intro inst i j u e
+  letI := liftedMemberTab2752 F T a D Q (Fin dk.N) fresh same
+  have raw : e.2.1.1 = u.val.2.1.1 :=
+    liftedPerm2752_raw F T a D Q (Fin dk.N) fresh same u.val
+  change AllRow.mask input hb e.2.1.1
+    { X with seed := (movedLabel T a Q dk base F fresh same u).1 } b
+    (key i j) (MemberTab.tab u) = _
+  rw [raw,pin.words]
+  refine Eq.trans ?_ (AllRow.memberMask input d f hb Q sites u i j)
+  exact AllRow.mask_congr input hb
+    (x := {X with seed := (d.row u).seed}) (y := pointAt d f u)
+    (b := b) (c := (d.row u).input) rfl (pin.one u) (pin.two u)
+    (pin.recorded u) (pin.examined u) (pin.keep u) (pin.fixed u) _ _ _
+
+theorem orderedLiveFixed (pin : Pinned T a Q dk base F fresh same X b d f) :
+    letI := liftedMemberTab2752 F T a D Q (Fin dk.N) fresh same
+    let P := directPlan hb Q sites (orderedData d (offerInputs input f))
+    ∀ i j u q, ¬ P.mask i j D u q →
+      let e := liftedMove2752 F T a D Q (Fin dk.N) fresh same u
+      physical (key i j) (sites (key i j)) e.2.1.1 (joinWords (decoded T a _ dk base e))
+        e.2.2.1 q = P.fixedTable i j D u q := by
+  intro inst P i j u q off e
+  letI := liftedMemberTab2752 F T a D Q (Fin dk.N) fresh same
+  have raw : e.2.1.1 = u.val.2.1.1 :=
+    liftedPerm2752_raw F T a D Q (Fin dk.N) fresh same u.val
+  change physical (key i j) (sites (key i j)) e.2.1.1
+    (joinWords (movedLabel T a Q dk base F fresh same u)) (MemberTab.tab u) q = _
+  rw [raw,pin.words]
+  exact AllRow.memberFixed (orderedData d (offerInputs input f)) hb Q sites u i j q off
+
 include flat in
 theorem orderedRoom (pin : Pinned T a Q dk base F fresh same X b d f) :
     letI := liftedMemberTab2752 F T a D Q (Fin dk.N) fresh same
     Room (directRows (orderedData d (offerInputs input f)) hb) Q sites := by
   letI := liftedMemberTab2752 F T a D Q (Fin dk.N) fresh same
-  let O := orderedData d (offerInputs input f)
-  refine liftedRoom T a Q dk flat base sites (allRowMask T a input hb X b)
+  exact liftedRoom T a Q dk flat base sites (allRowMask T a input hb X b)
     (fun i j t v => allRowMask_stable T a input hb X b i j t v (sites (key i j)))
     (allRowMask_safe T a input hb X b)
-    F fresh same (directPlan hb Q sites O) ?_ ?_
-  · intro i j u e
-    have r : e.2.1.1 = u.val.2.1.1 :=
-      liftedPerm2752_raw F T a D Q (Fin dk.N) fresh same u.val
-    change AllRow.mask input hb e.2.1.1
-      { X with seed := (movedLabel T a Q dk base F fresh same u).1 } b
-      (key i j) (MemberTab.tab u) = _
-    rw [r,pin.words]
-    refine Eq.trans ?_ (AllRow.memberMask input d f hb Q sites u i j)
-    exact AllRow.mask_congr input hb
-      (x := {X with seed := (d.row u).seed}) (y := pointAt d f u)
-      (b := b) (c := (d.row u).input) rfl (pin.one u) (pin.two u)
-      (pin.recorded u) (pin.examined u) (pin.keep u) (pin.fixed u) _ _ _
-  · intro i j u q off e
-    have r : e.2.1.1 = u.val.2.1.1 :=
-      liftedPerm2752_raw F T a D Q (Fin dk.N) fresh same u.val
-    change physical (key i j) (sites (key i j)) e.2.1.1
-      (joinWords (movedLabel T a Q dk base F fresh same u)) (MemberTab.tab u) q = _
-    rw [r,pin.words]
-    exact AllRow.memberFixed O hb Q sites u i j q off
+    F fresh same (directPlan hb Q sites (orderedData d (offerInputs input f)))
+    (orderedLiveMask T a Q dk base sites F fresh same input hb X b d f pin)
+    (orderedLiveFixed T a Q dk base sites F fresh same input hb X b d f pin)
 
+#print axioms decodedRawBase_stripPrefix
+#print axioms orderedLiveMask
+#print axioms orderedLiveFixed
 #print axioms orderedRoom
 end DirectColumn
 end
