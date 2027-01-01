@@ -2,17 +2,19 @@ import ReaderPopulation2752
 import SignLogInstalledGridUsableRecord2752
 
 /-! # Free-word bijective split, refinement sum, and scalar marker elimination
-(`1.1.1.13.9`, `1.1.1.13.9.1–4`, `9.1.1.2`)
+(`1.1.1.13.9.1`, `1.1.1.13.9.3`, `1.1.1.13.9.4`, `9.1.1.2`)
 
 Formalizes `docs/reduction/GridSplit2752.md` and `docs/reduction/GridMarker2752.md`:
-* **§1 (`1.1.1.13.9.2–3`)**: `splitWordsEquiv`, `splitWords`, and `sumRefinement`, bijectively
-  splitting `Tables D × WordMap F` into `(Tables (D \ F) × WordMap (D ∩ F)) × WordMap F` with
-  second coordinate `(swapCells z w).2`, and factoring fibre sums over `E × W × S`.
-* **§2 (`1.1.1.13.9.1`, `9.1.1.2`)**: `Template.expanded_place_bg`, preserving `Place` and the
-  common background on `Template.expanded` after unpacking the single inverse link `(P.link n).symm ω`.
-* **§3 (`1.1.1.13.9`, `1.1.1.13.9.4`)**: `Allowance.{count, row, missed, total, Inputs, inputs,
-  inputs_iff, inputs_iff_array}` and `gridBounds_of_scalar_allowance`, eliminating the existential
-  scalar or array marker directly at `ReaderPopulation2752.gridBounds_of_place_pop`.
+* **§1 (`1.1.1.13.9.3`)**: `splitWordsEquiv`, `splitWords`, and `sumRefinement` (0 extra
+  premises: pure bijective split of `Tables D × WordMap F` and finite fibre sum).
+* **§2 (`1.1.1.13.9.1`, `9.1.1.2`)**: `Template.expanded_place_bg` (0 extra premises beyond
+  `P : Template`, preserving `Place` and common background after unpacking `(P.link n).symm ω`).
+* **§3 (`1.1.1.13.9.4`)**: `Allowance.{count, row, missed, total, Inputs, inputs, inputs_iff,
+  inputs_iff_array}` (exact scalar and block-array equivalences; `mass` owned by `4.7.2` /
+  `carrier_count`, aggregate `(hi, hk)` owned by `5.3` / `4.7.5.1–2`).
+
+Not proved in this file: full `1.1.1.13.9` assembly and `pushRow` / zero-mass pointwise
+discharge (`1.1.1.13.9.2`), which remain separate obligations.
 -/
 
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling

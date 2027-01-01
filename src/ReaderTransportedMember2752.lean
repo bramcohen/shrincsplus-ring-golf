@@ -2,19 +2,21 @@ import ReaderInstalledSource2752
 import ReaderFocusedPrepared2752
 
 /-! # Single ordinary table for every use of a matched member
-(`1.1.1.13.3.8.10.2`, `1.1.1.13.3.8.10.3`, `1.1.1.13.3.8.10.3.1–5`, `1.1.1.13.3.8.10.4–5`)
+(`1.1.1.13.3.8.10.2`, `1.1.1.13.3.8.10.4`, `1.1.1.13.3.8.10.5`)
 
-Formalizes `docs/reduction/TransportedMember2752.md`:
-* `sourceWith`, `agreeWith`, `attachedWith`, `expandedWith`: parameterize `GenuineSource` by an
-  explicit `tab : Member F T a D R → Tables D` (avoiding applying old eligibility to `π u.val`),
-  identifying the ordinary background hash at `tab u`, attaching the menu on `extend D ∅ (tab u)`,
-  and lifting attachment across `Template.expanded` via `Attached.full` (`1.1.1.13.3.8.10.3–5`).
-* `transport_dep`: dependent substitution along a joint tuple equality
-  `(raw, coin, tab, decoded)` before projecting any downstream component (`1.1.1.13.3.8.10.2`,
-  `1.1.1.13.3.8.10.5`).
-* `matched_tuple_eq`: establishes joint equality of `(u.val.2.1.1, coinAt T a D R u.val, e.2.2.1,
-  decoded e)` with `(e.2.1.1, coinAt T a D R e, e.2.2.1, decoded e)` from the raw and coin
-  projection equalities of `e = π u.val` (`1.1.1.13.3.8.10.2`, `1.1.1.13.3.8.10.5`).
+Formalizes `docs/reduction/TransportedMember2752.md` §§1–2:
+* `sourceWith`, `agreeWith`, `attachedWith`, `expandedWith` (`1.1.1.13.3.8.10.4–5`): 0 extra
+  premises beyond `(rows, tab, sites, n, back)`; parameterize `GenuineSource` by an explicit
+  `tab : Member F T a D R → Tables D`, identify its background hash on `D`, and lift `Attached`
+  across `Template.expanded` via `Attached.full`.
+* `transport_dep` (`1.1.1.13.3.8.10.2`): 0 extra premises; dependent substitution along a joint
+  tuple equality.
+* `matched_tuple_eq` (`1.1.1.13.3.8.10.2`, `1.1.1.13.3.8.10.5`): premises `hraw` and `hcoin`
+  (owned by the matching permutation `π` of `4.3.3` / `ReaderConcreteKernel2752`).
+
+Not proved in this file: `1.1.1.13.3.8.10.3` and `1.1.1.13.3.8.10.3.1–5` (signed menu
+construction from actual cache reads, validated slots, `rootCells`, and total grant/hidden
+functions), which remain separate obligations.
 -/
 
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
