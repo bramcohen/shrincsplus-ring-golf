@@ -82,6 +82,11 @@ theorem finish_run (pc : s.pc = front h) (ctrl : s.getReg .x3 = 0x100000)
       fun x hx => (congrFun mem x).trans ((out.other x hx).trans (congrFun keep x))⟩
   have same (x : Reg) (hx : x ∈ [.x2,.x3,.x4,.x5,.x6,.x7,.x10,.x11,.x12]) :
       t.getReg x = u.getReg x := by
+    have saved : v.getReg x = u.getReg x := by
+      apply regs x
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at hx
+      rcases hx with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide
+    rw [← saved]
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hx
     have free : x ∉ LogHeads.changed := by
       rcases hx with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide

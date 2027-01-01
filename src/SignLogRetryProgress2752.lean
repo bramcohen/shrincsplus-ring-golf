@@ -1,4 +1,4 @@
-import SignLogResumePath2752
+import SignLogResumeContinuation2752
 import SignLogSplitProgress2752
 import SignLogStoppedLink2752
 

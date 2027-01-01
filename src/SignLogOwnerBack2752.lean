@@ -19,12 +19,33 @@ set_option maxHeartbeats 2200000
 
 variable {l : Tree} {s t u v : MachineState} {k c : Nat}
 
-def Moved (s t : MachineState) (n : ℕ) := ∃ cost, Steps image s n cost t
+/-- The return code uses one cycle per instruction. Keep both costs
+for the fixed-hash owner walk as well as the stopped prefix. -/
+def Moved (s t : MachineState) (n : ℕ) := Steps image s n n t
 
-theorem combine (x : Moved s u k) (y : Moved u v c) : Moved s v (k+c) := by
-  obtain ⟨_,p⟩ := x
-  obtain ⟨_,q⟩ := y
-  exact ⟨_,p.trans q⟩
+theorem combine (x : Moved s u k) (y : Moved u v c) : Moved s v (k+c) :=
+  Steps.trans x y
+
+theorem remove_unit {im : Image} {n j m : Nat} (pre : Steps im s n n u)
+    (all : Steps im s m m t) (len : m = n+j) : Steps im u j j t := by
+  obtain ⟨c,tail⟩ := Walk.remove pre all len
+  have same : ∀ {x y : MachineState} {k b d : Nat},
+      Steps im x k b y → Steps im x k d y → b = d := by
+    intro x y k b d left
+    induction left generalizing d with
+    | refl => intro right; cases right; rfl
+    | step op act _ ih =>
+      intro right
+      cases right with
+      | step op' act' rest =>
+        rw [op] at op'
+        cases op'
+        rw [act] at act'
+        cases act'
+        rw [ih rest]
+  subst m
+  have eq := same (pre.trans tail) all
+  exact tail.of_eq rfl (Nat.add_left_cancel eq)
 
 def suffix (l : Tree) : Walk.Blocks :=
   [(l.pc 36,code.drop 36),(l.pc 22,part 22 13)]
@@ -38,8 +59,8 @@ theorem suffix_new (l : Tree) : Walk.Placed image (suffix l) := by
     exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
 theorem tail_run {n : Nat} (ok : Walk.ownerCheck (suffix l) n s.pc)
-    (run : Steps Signer.image s k c t) (bound : k ≤ n) : Moved s t k :=
-  ⟨_,Walk.ownerSteps (suffix_old l) (suffix_new l) ok run bound⟩
+    (run : Steps Signer.image s k k t) (bound : k ≤ n) : Moved s t k :=
+  Walk.ownerSteps (suffix_old l) (suffix_new l) ok run bound
 
 private def reload : Result := (symRun {} (part 22 13) 0x1000 13).get (by decide +kernel)
 
@@ -66,6 +87,7 @@ theorem branch_new (pc : s.pc = l.pc 35) :
   exact (CodeAt.fetch_at placed 0 _ rfl _ (pc.trans (BitVec.add_zero _).symm)).trans rfl
 
 #print axioms combine
+#print axioms remove_unit
 #print axioms suffix_old
 #print axioms suffix_new
 #print axioms tail_run

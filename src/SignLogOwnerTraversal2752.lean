@@ -42,7 +42,7 @@ theorem Context.callback (ctx : Context p a sa s) {reply : BitVec 256}
   apply ctx.move
   intro x hx
   apply done.frame
-  · unfold Away Outside
+  · unfold Away Stores.OwnerOffer.Outside
     refine ⟨by omega,by omega,by omega,?_⟩
     rintro rfl
     exact absurd hx (by decide)
