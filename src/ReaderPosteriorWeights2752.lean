@@ -3,12 +3,13 @@ import Uniform2752ReaderPositiveDraw
 
 /-! Finite weights of the reader posterior. See ReaderPosteriorStatements2752. -/
 namespace Uniform2752.Reader.ConcreteKernel
-open Finset ShrincsGolf
+open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
 open _root_.Alias29.Digest (Answer)
 open Short2755.Primary.RootGame.Counter92 (Salt)
-open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab Starts start writeStart writeNat start_write)
+open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab Starts start writeStart writeNat start_write
+  unifFiber probOutput_unifFiber_self probOutput_unifFiber_ne)
 open Uniform2752.Reader.Prep (Draw)
-open scoped Classical BigOperators
+open scoped Classical BigOperators ENNReal
 noncomputable section
 set_option autoImplicit false
 set_option exponentiation.threshold 10000
@@ -39,6 +40,30 @@ theorem unifFiberWt_sum_one (dec : BitVec 256 → Option Answer)
   · simp only [unifFiberWt, if_neg live, Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
     apply mul_inv_cancel₀
     exact_mod_cast (Fintype.card_pos (α := BitVec 256)).ne'
+
+theorem unifFiberWt_prob (dec : BitVec 256 → Option Answer)
+    (o : Option Answer) (w : BitVec 256) :
+    Pr[= w | unifFiber dec o] = ENNReal.ofReal (unifFiberWt dec o w : ℝ) := by
+  have castInv (n : ℕ) (hn : 0 < n) :
+      ENNReal.ofReal (((n : ℚ)⁻¹ : ℚ) : ℝ) = (n : ℝ≥0∞)⁻¹ := by
+    rw [Rat.cast_inv, Rat.cast_natCast, ENNReal.ofReal_inv_of_pos (Nat.cast_pos.mpr hn),
+      ENNReal.ofReal_natCast]
+  by_cases live : (univ.filter fun v => dec v = o).Nonempty
+  · have hasWord : ∃ v, dec v = o := by
+      obtain ⟨v, hv⟩ := live
+      exact ⟨v, (mem_filter.mp hv).2⟩
+    by_cases hit : dec w = o
+    · subst o
+      rw [probOutput_unifFiber_self, unifFiberWt, if_pos live, if_pos rfl,
+        castInv _ (Finset.card_pos.mpr live)]
+    · rw [probOutput_unifFiber_ne dec hasWord hit, unifFiberWt, if_pos live, if_neg hit,
+        Rat.cast_zero, ENNReal.ofReal_zero]
+  · have noWord : ¬ ∃ v, dec v = o := by
+      rintro ⟨v, hv⟩
+      exact live ⟨v, mem_filter.mpr ⟨mem_univ _, hv⟩⟩
+    unfold unifFiber
+    rw [dif_neg noWord, probOutput_uniformSample, unifFiberWt, if_neg live,
+      castInv _ Fintype.card_pos]
 
 /-- The observed-word identity includes the empty decoder fiber. -/
 theorem fiber_card_mul_unifFiberWt (dec : BitVec 256 → Option Answer)
@@ -213,6 +238,20 @@ theorem posteriorWt_observation_mass (dec : BitVec 256 → Option Answer)
     fun rm => posterior_coordinate_observation_mass dec fib rm (obs rm)]
   rw [Finset.prod_mul_distrib, ← Fintype.prod_prod_type] <;> rfl
 
+theorem posteriorWt_observation_fraction (dec : BitVec 256 → Option Answer)
+    (fib : FibTab) (obs : (Salt × Message) → Option Answer) :
+    (∑ words : Salt × Message → BitVec 256,
+      if (fun rm => dec (words rm)) = obs then posteriorWt dec words fib else 0) /
+      (Fintype.card (Salt × Message → BitVec 256) : ℚ) =
+    sfWeight dec fib *
+      ∏ rm : Salt × Message,
+        (((univ.filter fun w => dec w = obs rm).card : ℚ) /
+          (Fintype.card (BitVec 256) : ℚ)) := by
+  have tableCard : (Fintype.card (Salt × Message → BitVec 256) : ℚ) =
+      ∏ _ : Salt × Message, (Fintype.card (BitVec 256) : ℚ) := by
+    rw [Fintype.card_fun, Nat.cast_pow, Finset.prod_const, Finset.card_univ]
+  rw [posteriorWt_observation_mass, tableCard, mul_div_assoc, ← Finset.prod_div_distrib]
+
 private def posteriorOptionWt (live : Bool) (dec : BitVec 256 → Option Answer)
     (words : Salt × Message → BitVec 256) : Option FibTab → ℚ
   | none => if live then 0 else 1
@@ -370,6 +409,7 @@ theorem start_table_fiber_fraction (r : Starts) :
 
 #print axioms unifFiberWt_nonneg
 #print axioms unifFiberWt_sum_one
+#print axioms unifFiberWt_prob
 #print axioms fiber_card_mul_unifFiberWt
 #print axioms start_fiber_card
 #print axioms start_table_fiber_fraction
@@ -379,6 +419,7 @@ theorem start_table_fiber_fraction (r : Starts) :
 #print axioms posteriorWt_nonneg
 #print axioms posteriorWt_sum_one
 #print axioms posteriorWt_observation_mass
+#print axioms posteriorWt_observation_fraction
 #print axioms posteriorProductWt_nonneg
 #print axioms posteriorProductWt_live_fiber
 #print axioms posteriorProductWt_seed_salt_mass
