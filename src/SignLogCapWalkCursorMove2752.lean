@@ -114,6 +114,71 @@ theorem Physical.cursor (phys : Physical h q t₀ a u) (lo : 2 ≤ r) (hi : r < 
     (frameSilent (fixed.framePool ((childLayout h).used_pool a.c))).cache phys.cache,
     fun x hx => (w.far small (by omega)).trans (phys.frozen x hx)⟩
 
+theorem frame_word_ne {i j : Nat} (hi : i < 128) (hj : j < 128) {o : Nat} (ho : o < 64)
+    (ne : o ≠ 24) : framePtr i + BitVec.ofNat 64 o ≠ framePtr j + 24 := by
+  intro e
+  have n := congrArg BitVec.toNat e
+  rw [frame24_nat hj, BitVec.toNat_add, Lazy.frame_nat hi, BitVec.toNat_ofNat,
+    Nat.mod_eq_of_lt (show o < 2^64 by omega), Nat.mod_eq_of_lt (by omega)] at n
+  omega
+
+/-- The placed rows survive a write of any frame's control word, the root's included. -/
+theorem placed_anyCursor {c : Nat → Nat} {j : Nat} (a : Heap.Placed (childLayout h) h u c)
+    (lo : 1 ≤ j) (hi : j < 2*h.count)
+    (keep : ∀ z, z ≠ framePtr j+24 → t.getMem z = u.getMem z) :
+    Heap.Placed (childLayout h) h t c := by
+  have top : h.count ≤ 64 := by cases h <;> decide
+  refine ⟨a.toInventory.same lo hi keep, fun i lo' hi' => ?_, fun i lo' hi' => ?_⟩
+  · have e := keep (framePtr i + BitVec.ofNat 64 0) (frame_word_ne (by omega) (by omega)
+      (by omega) (by omega))
+    rw [show BitVec.ofNat 64 0 = 0#64 from rfl, BitVec.add_zero] at e
+    rw [← a.bases i lo' hi']
+    unfold Heap.beginAt TopSeek.first
+    rw [e]
+  · have e := keep (framePtr i + BitVec.ofNat 64 8) (frame_word_ne (by omega) (by omega)
+      (by omega) (by omega))
+    rw [← a.limits i lo' hi']
+    unfold Heap.limitAt TopSeek.word
+    rw [show alignToDword (BitVec.ofNat 64 8) = BitVec.ofNat 64 8 from rfl, e]
+
+theorem Store.anyCursor {c : Nat → Nat} {j : Nat} (a : Store h u c) (lo : 1 ≤ j)
+    (hi : j < 2*h.count) (mem : ∀ z, z ≠ framePtr j+24 → t.getMem z = u.getMem z) :
+    Store h t c ∧ LogHeads.Bucket.Site.Fixed u t := by
+  have top : h.count ≤ 64 := by cases h <;> decide
+  have small : j < 128 := by omega
+  have fixed : LogHeads.Bucket.Site.Fixed u t := by
+    intro z hz
+    apply mem
+    intro eq
+    have addr := Lazy.frame_nat small
+    have off : (24 : Word).toNat = 24 := rfl
+    unfold LogHeads.Bucket.Site.fixedAddr at hz
+    rw [eq,BitVec.toNat_add_of_lt (by omega)] at hz
+    omega
+  have frame := fixed.framePool ((childLayout h).used_pool c)
+  exact ⟨⟨placed_anyCursor a.placed lo hi mem, a.fields.move small (fun z _ _ _ ne => mem z ne),
+    a.slots.move (frameSilent frame).keep (fun _ x hx => frame.pair x hx.used)⟩,fixed⟩
+
+/-- `Physical.cursor` for any frame, the root's included. -/
+theorem Physical.anyCursor (phys : Physical h q t₀ a u) (lo : 1 ≤ r) (hi : r < 2*h.count)
+    (w : OneWord r u t) (valid : Account.Valid h b) (same : b.c = a.c) : Physical h q t₀ b t := by
+  have top : h.count ≤ 64 := by cases h <;> decide
+  have small : r < 128 := by omega
+  obtain ⟨next, fixed⟩ := phys.store.anyCursor lo hi w
+  obtain ⟨ps2, e2, h2⟩ := phys.heads2
+  obtain ⟨ps3, e3, h3⟩ := phys.heads3
+  obtain ⟨bc, bs⟩ := b
+  dsimp only at same
+  subst same
+  refine ⟨valid, next, ⟨ps2, e2, h2.move (fun k => w.ptr small (head_low 2 le_rfl (by omega) k))
+      (fun x hx => w.ptr small (link_nat (used_nat le_rfl (by omega) hx).1
+        (used_nat le_rfl (by omega) hx).2))⟩,
+    ⟨ps3, e3, h3.move (fun k => w.ptr small (head_low 3 (by omega) le_rfl k))
+      (fun x hx => w.ptr small (link_nat (used_nat (by omega) le_rfl hx).1
+        (used_nat (by omega) le_rfl hx).2))⟩,
+    (frameSilent (fixed.framePool ((childLayout h).used_pool a.c))).cache phys.cache,
+    fun x hx => (w.far small (by omega)).trans (phys.frozen x hx)⟩
+
 theorem Retained.cursor (ret : Retained z tree q mark fs i j p t₀ u) (hi : r < 128)
     (w : OneWord r u t) : Retained z tree q mark fs i j p t₀ t := by
   refine ⟨ret.retry.move (fun x hx => w.far hi (by
@@ -140,4 +205,5 @@ theorem TreeRegs.cursor (tr : TreeRegs u) (hi : r < 128) (w : OneWord r u t)
 #print axioms Physical.cursor
 #print axioms Retained.cursor
 #print axioms TreeRegs.cursor
+#print axioms Physical.anyCursor
 end Alias29.U2752.LogCap.OwnerWalk
