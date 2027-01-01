@@ -2899,3 +2899,11 @@ missing = "Requires the owner and landing trees and planned inventory."
 [IssuedRoots2752]
 note = "IssuedRoots2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[LateFast2752]
+note = "LateFast2752.md"
+lines = [
+  "BOXPOLY29 det_checks=23408 pool_checks=34220 max_poly_bits=470 fails=0",
+  "BACKWARD_DP_B8 triples=132 cells=4884 over_stored=0 uG_shift=0.000",
+]
+
