@@ -2899,3 +2899,10 @@ missing = "Requires the owner and landing trees and planned inventory."
 [IssuedRoots2752]
 note = "IssuedRoots2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[RankCertFast2752]
+note = "RankCertFast2752.md"
+lines = [
+  "INVENTORY rankcert_k_files=145 rankcert_k_bytes=518158 slice_files=119 slice_bytes=367140 eval_pct=270 decide_kernel=932 orphan_0_0_bytes=28847",
+  "RANKCERT_FAST shapes=5 slices=21 corners=24958 group_checks=253 max_w_bits=126 max_acc_bits=150 fails=0",
+]
