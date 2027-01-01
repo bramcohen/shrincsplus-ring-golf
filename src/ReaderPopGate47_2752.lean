@@ -2,21 +2,30 @@ import ReaderPopulation2752
 import ReaderPopSuppliers2752
 import Uniform2752NonceDrawCharge
 import SignLogInstalledGridCarrier2752
+import ReaderInstalledCompiled2752
 
-/-! # Installed population gate suppliers (`4.7`, `4.7.1`, `4.7.3.1–3`, `4.7.3.7–9`, `4.7.5.1–3`)
+/-! # Installed population gate suppliers (`4.7.1`, `4.7.3.1–3`, `4.7.3.7–9`, `4.7.5.1–3`)
 
 Formalizes `docs/reduction/BlockReview2752.md` and `docs/reduction/AuditJointPopulation2752.md`:
-* **Hit counts (`4.7.3.1–3`)**: `drawDQ`, `drawMidCount`, `drawUp` on any installed `Draw`,
-  discharging `hD0`, `hM`, `hA`, `d0`, `m0`, `a0`, plus exact equality
+* **§1 (Hit counts, `4.7.3.1–3`)**: `drawDQ`, `drawMidCount`, `drawUp` on any `Draw`, proving
+  `hD0`, `hM`, `hA`, `d0`, `m0`, `a0`, plus exact equality
   `drawMids_eq_drawMidCount : drawMids B o r s = drawMidCount B o r s`.
-* **Marker transfer (`4.7.3.7–8`, `4.7.5.1–3`)**: `ReaderAllowance.{count, row, missed, total,
+* **§2 (Marker transfer, `4.7.3.7–8`, `4.7.5.1–3`)**: `ReaderAllowance.{count, row, missed, total,
   Inputs, inputs}` discharging block `hKb` and aggregate `hI_pop` on the expanded carrier with
   the exact coefficients `119808` and `3115008 * 2^40`.
-* **Pre-exchange tape link (`4.7.3.9`)**: `tapeEquiv` and `hL_pop_of_template` applying
+* **§3 (Pre-exchange tape link, `4.7.3.9`)**: `tapeEquiv` and `hL_pop_of_template` applying
   `hL_pop_of_preExchange` to `Template.flatten` / `Template.expanded`.
-* **Installed grid population gate (`4.7`, `4.7.1`, `4.7.5`)**: `gridBounds_of_draw` applying
-  `ReaderPopulation2752.gridBounds_of_place_pop` directly to one shared installed `Draw` with
-  all physical suppliers (`hΔ`, `hk`, `hD0`, `hM`, `hA`, `d0`, `m0`, `a0`, `hI_pop`, `hKb`, `hL_pop`).
+* **§4 (Installed-draw population gate, `4.7.1`, `4.7.5`)**: `gridBounds_of_installedDraw`,
+  instantiating `ReaderPopulation2752.gridBounds_of_place_pop` on the concrete constructed
+  `B := SignedRow.installedDraw rows Q sites back` (so `G := B.gate`, `hΔ := B.hd`, `hk := B.hk`,
+  and `count := carrier_count` are discharged from `SignedRow.installedDraw` and `rep`).
+
+Separate census rows supplying the remaining premises of `gridBounds_of_installedDraw`:
+* `4.2` / `4.3.3` / `4.7.2`: `source` (installed source mean bound).
+* `4.4`: `eD`, `eM`, `eA`, `hJ`, `budget` (aggregate hit bounds and pointwise row budget).
+* `5.3` / `5.7`: `lastWriter`, `fits`, `hIL`, `hI_agg`, `hK_agg` (launch witness and marker count).
+* `5.8` / `1.1.1.13.5`: `so`, `signal` (verifier release choice).
+* `5.9` / `4.7.3.9`: `hL_pop` (discharged on `P.space (Q - 6)` via `hL_pop_of_template`).
 -/
 
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.PopGate47
@@ -25,6 +34,7 @@ open Uniform2754.Compiler
 open Uniform2754.Compiler.Tape.Channel (Raw real)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Menu (Label)
 open Uniform2754.Menu.Transport.QueueSite (Coord)
 open Uniform2754.Menu.Transport.QueueSite.Layout (Deep ReaderGateP)
@@ -32,6 +42,7 @@ open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+open _root_.Alias29.U2754.Images (request)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open scoped Classical BigOperators
 noncomputable section
@@ -46,7 +57,7 @@ theorem ind_nonneg (P : Prop) : (0 : ℚ) ≤ ind P := by
   unfold ind
   split_ifs <;> norm_num
 
-/-- Indicator of a bounded existential is at most the sum of indicators over `Fin N` (also at `N = 0`). -/
+/-- Indicator of a bounded existential is at most the sum of indicators over `Fin N`. -/
 theorem ind_exists_le_sum_fin {N : ℕ} (P : ℕ → Prop) :
     ind (∃ i < N, P i) ≤ ∑ i : Fin N, ind (P i.val) := by
   by_cases h : ∃ i < N, P i
@@ -274,85 +285,209 @@ theorem hL_pop_of_template (P : Template K V (eligible F T a D R))
 
 end TapeLink
 
-/-! ## 4. Installed grid population gate (`4.7`, `4.7.1`, `4.7.5`) -/
+/-! ## 4. Concrete `SignedRow.installedDraw` population gate (`4.7.1`, `4.7.5`) -/
 
-/-- Applies the block population gate (`ReaderPopulation2752.gridBounds_of_place_pop`) directly to one
-shared installed `Draw` `B`, discharging `hΔ`, `hk`, `hD0`, `hM`, `hA`, `d0`, `m0`, `a0`, `hI_pop`,
-and `hKb` from `drawDQ`, `drawMids`, `drawUp`, `drawStars`, and `ReaderAllowance` (`4.7`, `4.7.1`, `4.7.5`). -/
-theorem gridBounds_of_draw {K V K₀ Z₀ : Type} [Fintype Z₀] [DecidableEq K₀]
-    (F : K₀ → Failures) (Tg : Tags K₀ Z₀) (Q : ℕ) (z : Option Tg.B → Slot (Q - 2))
+/-- Instantiates `ReaderPopulation2752.gridBounds_of_place_pop` on the concrete constructed
+`B := SignedRow.installedDraw rows Q sites back` (constructing `G := B.gate` from
+`SignedRow.compiled`, `prepare`, `source`, `template`, `expanded`, and `fullGate`, and discharging
+`count`, `hΔ`, `hk`, `hD0`, `hM`, `hA`, `d0`, `m0`, `a0`, `hI_pop`, and `hKb`).
+Remaining premises are owned by separate census rows: `source` (`4.2`/`4.7.2`), `eD`/`eM`/`eA`/
+`hJ`/`budget` (`4.4`), `lastWriter`/`fits`/`hIL`/`hI_agg`/`hK_agg` (`5.3`/`5.7`), `so`/`signal`
+(`5.8`/`1.1.1.13.5`), and `hL_pop` (`5.9`/`4.7.3.9`). -/
+theorem gridBounds_of_installedDraw {V J Z R : Type} [Fintype Z] [DecidableEq J]
+    [Fintype R] [Nonempty R]
+    {F : J → Failures} {Tg : Tags J Z} {keys : ProbComp J}
+    (rep : Tg.Represents keys)
+    {a : Adversary SignerLog.sub.sizes} {D : Finset Query}
+    (Q : ℕ) (z : Option Tg.B → Slot (Q - 2))
     (hu : ∀ k, Tg.live k → usable (F k))
-    {Ω₀ : Type} [Fintype Ω₀] [Nonempty Ω₀] {D : Finset Query}
-    (B : Draw Ω₀ K V (Q - 6) D)
-    (X fee : PairValues Ω₀) (η : Ω₀ → Half → Half → Prop)
-    (count : (Fintype.card {ω // ¬ B.usable ω} : ℚ) = lostMass F Tg * Fintype.card Ω₀)
+    (rows : Member F Tg a D R → SignedRow V)
+    [MemberTab (Member F Tg a D R) D]
+    (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
+    (back : LocalPool (Rows Tg a D R) D (Q - 6) → Half → Half → Tables D)
+    (X fee : PairValues (SignedRow.carrier rows Q sites))
+    (η : SignedRow.carrier rows Q sites → Half → Half → Prop)
     (source : Short2755.Windows.castQ (gridMean (fun ω a s => fee ω a s + ind (η ω a s))) ≤
       ∑ b, Short2755.Windows.castQ (Tg.w b) * restAt F Tg Q z hu b)
     (pg : Programs SignerLog.sub.sizes) (x1 : ∀ ω a s, X ω a s ≤ 1)
-    (Keep I L : Ω₀ → Half → Half → Prop)
+    (Keep I L : SignedRow.carrier rows Q sites → Half → Half → Prop)
     (P : _root_.Alias29.U2754.DigestP.Point) (y : _root_.Alias29.U2754.Digest.Answer)
-    (Active Fits : {ω // B.usable ω} → Half → Half → ℕ → Prop)
-    (xsA : {ω // B.usable ω} → Half → Half → List _root_.Alias29.U2754.Digest.Answer)
-    (yA : {ω // B.usable ω} → Half → Half → _root_.Alias29.U2754.Digest.Answer)
-    (H0 Z Hu : Ω₀ → Half → Half → ℚ) (Jx : Ω₀ → ℚ)
-    (hX : ∀ (ω : {ω // B.usable ω}) a s, X ω.1 a s ≤ ind (Keep ω.1 a s))
-    (lastWriter : ∀ (ω : {ω // B.usable ω}) a s, Keep ω.1 a s →
-      ¬ IGen (key a s) (gridServiceP B.layer B.suffix ω) (B.tree ω) (B.labels ω) (Q - 6) →
-      (¬ ∃ j < Q - 6, gridIEP B.layer B.suffix B.tree B.labels B.gate ω a s j) →
-      ∀ i < Q - 6, real pg (key a s) (gridDestP B.layer B.suffix B.tree B.labels B.gate ω a s)
-            (gridServiceP B.layer B.suffix ω) (B.tree ω) i =
-          Run (gridServiceP B.layer B.suffix ω) (B.tree ω) (B.labels ω) i →
-        IsSign (gridServiceP B.layer B.suffix ω) (B.tree ω) (B.labels ω) i → Active ω a s i →
-        ¬ Diff pg (key a s) (gridDestP B.layer B.suffix B.tree B.labels B.gate ω a s)
-          (gridServiceP B.layer B.suffix ω) (B.tree ω) (B.labels ω)
-          (Run (gridServiceP B.layer B.suffix ω) (B.tree ω) (B.labels ω) i))
-    (fits : ∀ (ω : {ω // B.usable ω}) a s, Keep ω.1 a s →
-      ¬ IGen (key a s) (gridServiceP B.layer B.suffix ω) (B.tree ω) (B.labels ω) (Q - 6) →
-      (¬ ∃ j < Q - 6, gridIEP B.layer B.suffix B.tree B.labels B.gate ω a s j) →
-      ∀ i < Q - 6, IsSign (gridServiceP B.layer B.suffix ω) (B.tree ω) (B.labels ω) i →
+    (Active Fits : {ω // (SignedRow.installedDraw rows Q sites back).usable ω} →
+      Half → Half → ℕ → Prop)
+    (xsA : {ω // (SignedRow.installedDraw rows Q sites back).usable ω} →
+      Half → Half → List _root_.Alias29.U2754.Digest.Answer)
+    (yA : {ω // (SignedRow.installedDraw rows Q sites back).usable ω} →
+      Half → Half → _root_.Alias29.U2754.Digest.Answer)
+    (H0 Z_m Hu : SignedRow.carrier rows Q sites → Half → Half → ℚ)
+    (Jx : SignedRow.carrier rows Q sites → ℚ)
+    (hX : ∀ (ω : {ω // (SignedRow.installedDraw rows Q sites back).usable ω}) a s,
+      X ω.1 a s ≤ ind (Keep ω.1 a s))
+    (lastWriter : ∀ (ω : {ω // (SignedRow.installedDraw rows Q sites back).usable ω}) a s,
+      Keep ω.1 a s →
+      ¬ IGen (key a s)
+          (gridServiceP (SignedRow.installedDraw rows Q sites back).layer
+            (SignedRow.installedDraw rows Q sites back).suffix ω)
+          ((SignedRow.installedDraw rows Q sites back).tree ω)
+          ((SignedRow.installedDraw rows Q sites back).labels ω) (Q - 6) →
+      (¬ ∃ j < Q - 6, gridIEP (SignedRow.installedDraw rows Q sites back).layer
+        (SignedRow.installedDraw rows Q sites back).suffix
+        (SignedRow.installedDraw rows Q sites back).tree
+        (SignedRow.installedDraw rows Q sites back).labels
+        (SignedRow.installedDraw rows Q sites back).gate ω a s j) →
+      ∀ i < Q - 6, real pg (key a s)
+            (gridDestP (SignedRow.installedDraw rows Q sites back).layer
+              (SignedRow.installedDraw rows Q sites back).suffix
+              (SignedRow.installedDraw rows Q sites back).tree
+              (SignedRow.installedDraw rows Q sites back).labels
+              (SignedRow.installedDraw rows Q sites back).gate ω a s)
+            (gridServiceP (SignedRow.installedDraw rows Q sites back).layer
+              (SignedRow.installedDraw rows Q sites back).suffix ω)
+            ((SignedRow.installedDraw rows Q sites back).tree ω) i =
+          Run (gridServiceP (SignedRow.installedDraw rows Q sites back).layer
+              (SignedRow.installedDraw rows Q sites back).suffix ω)
+            ((SignedRow.installedDraw rows Q sites back).tree ω)
+            ((SignedRow.installedDraw rows Q sites back).labels ω) i →
+        IsSign (gridServiceP (SignedRow.installedDraw rows Q sites back).layer
+            (SignedRow.installedDraw rows Q sites back).suffix ω)
+          ((SignedRow.installedDraw rows Q sites back).tree ω)
+          ((SignedRow.installedDraw rows Q sites back).labels ω) i →
+        Active ω a s i →
+        ¬ Diff pg (key a s)
+          (gridDestP (SignedRow.installedDraw rows Q sites back).layer
+            (SignedRow.installedDraw rows Q sites back).suffix
+            (SignedRow.installedDraw rows Q sites back).tree
+            (SignedRow.installedDraw rows Q sites back).labels
+            (SignedRow.installedDraw rows Q sites back).gate ω a s)
+          (gridServiceP (SignedRow.installedDraw rows Q sites back).layer
+            (SignedRow.installedDraw rows Q sites back).suffix ω)
+          ((SignedRow.installedDraw rows Q sites back).tree ω)
+          ((SignedRow.installedDraw rows Q sites back).labels ω)
+          (Run (gridServiceP (SignedRow.installedDraw rows Q sites back).layer
+              (SignedRow.installedDraw rows Q sites back).suffix ω)
+            ((SignedRow.installedDraw rows Q sites back).tree ω)
+            ((SignedRow.installedDraw rows Q sites back).labels ω) i))
+    (fits : ∀ (ω : {ω // (SignedRow.installedDraw rows Q sites back).usable ω}) a s,
+      Keep ω.1 a s →
+      ¬ IGen (key a s)
+          (gridServiceP (SignedRow.installedDraw rows Q sites back).layer
+            (SignedRow.installedDraw rows Q sites back).suffix ω)
+          ((SignedRow.installedDraw rows Q sites back).tree ω)
+          ((SignedRow.installedDraw rows Q sites back).labels ω) (Q - 6) →
+      (¬ ∃ j < Q - 6, gridIEP (SignedRow.installedDraw rows Q sites back).layer
+        (SignedRow.installedDraw rows Q sites back).suffix
+        (SignedRow.installedDraw rows Q sites back).tree
+        (SignedRow.installedDraw rows Q sites back).labels
+        (SignedRow.installedDraw rows Q sites back).gate ω a s j) →
+      ∀ i < Q - 6, IsSign (gridServiceP (SignedRow.installedDraw rows Q sites back).layer
+          (SignedRow.installedDraw rows Q sites back).suffix ω)
+        ((SignedRow.installedDraw rows Q sites back).tree ω)
+        ((SignedRow.installedDraw rows Q sites back).labels ω) i →
         Fits ω a s i)
-    (hIL : ∀ (ω : {ω // B.usable ω}) a s,
-      ILaunch pg (key a s) (gridDestP B.layer B.suffix B.tree B.labels B.gate ω a s)
-        (gridServiceP B.layer B.suffix ω) (B.tree ω) (B.labels ω) (Q - 6)
-        (gridIEP B.layer B.suffix B.tree B.labels B.gate ω a s) (Active ω a s) (Fits ω a s) →
-      I ω.1 a s)
-    (so : ∀ (ω : {ω // B.usable ω}) a s,
-      StepsOff pg (key a s) (gridDestP B.layer B.suffix B.tree B.labels B.gate ω a s)
-        (gridServiceP B.layer B.suffix ω) (B.tree ω) (B.labels ω) (fun _ => 1)
-        (Keep ω.1 a s) (gridIEP B.layer B.suffix B.tree B.labels B.gate ω a s)
-        (IGen (key a s) (gridServiceP B.layer B.suffix ω) (B.tree ω) (B.labels ω) (Q - 6))
+    (hIL : ∀ (ω : {ω // (SignedRow.installedDraw rows Q sites back).usable ω}) a s,
+      ILaunch pg (key a s)
+        (gridDestP (SignedRow.installedDraw rows Q sites back).layer
+          (SignedRow.installedDraw rows Q sites back).suffix
+          (SignedRow.installedDraw rows Q sites back).tree
+          (SignedRow.installedDraw rows Q sites back).labels
+          (SignedRow.installedDraw rows Q sites back).gate ω a s)
+        (gridServiceP (SignedRow.installedDraw rows Q sites back).layer
+          (SignedRow.installedDraw rows Q sites back).suffix ω)
+        ((SignedRow.installedDraw rows Q sites back).tree ω)
+        ((SignedRow.installedDraw rows Q sites back).labels ω) (Q - 6)
+        (gridIEP (SignedRow.installedDraw rows Q sites back).layer
+          (SignedRow.installedDraw rows Q sites back).suffix
+          (SignedRow.installedDraw rows Q sites back).tree
+          (SignedRow.installedDraw rows Q sites back).labels
+          (SignedRow.installedDraw rows Q sites back).gate ω a s)
+        (Active ω a s) (Fits ω a s) → I ω.1 a s)
+    (so : ∀ (ω : {ω // (SignedRow.installedDraw rows Q sites back).usable ω}) a s,
+      StepsOff pg (key a s)
+        (gridDestP (SignedRow.installedDraw rows Q sites back).layer
+          (SignedRow.installedDraw rows Q sites back).suffix
+          (SignedRow.installedDraw rows Q sites back).tree
+          (SignedRow.installedDraw rows Q sites back).labels
+          (SignedRow.installedDraw rows Q sites back).gate ω a s)
+        (gridServiceP (SignedRow.installedDraw rows Q sites back).layer
+          (SignedRow.installedDraw rows Q sites back).suffix ω)
+        ((SignedRow.installedDraw rows Q sites back).tree ω)
+        ((SignedRow.installedDraw rows Q sites back).labels ω) (fun _ => 1)
+        (Keep ω.1 a s)
+        (gridIEP (SignedRow.installedDraw rows Q sites back).layer
+          (SignedRow.installedDraw rows Q sites back).suffix
+          (SignedRow.installedDraw rows Q sites back).tree
+          (SignedRow.installedDraw rows Q sites back).labels
+          (SignedRow.installedDraw rows Q sites back).gate ω a s)
+        (IGen (key a s) (gridServiceP (SignedRow.installedDraw rows Q sites back).layer
+          (SignedRow.installedDraw rows Q sites back).suffix ω)
+          ((SignedRow.installedDraw rows Q sites back).tree ω)
+          ((SignedRow.installedDraw rows Q sites back).labels ω) (Q - 6))
         False (I ω.1 a s ∨ L ω.1 a s) False (η ω.1 a s) P (xsA ω a s) (yA ω a s) (Q - 6))
-    (signal : ∀ (ω : {ω // B.usable ω}) a s, Keep ω.1 a s →
-      ¬ IGen (key a s) (gridServiceP B.layer B.suffix ω) (B.tree ω) (B.labels ω) (Q - 6) →
-      (¬ ∃ j < Q - 6, gridIEP B.layer B.suffix B.tree B.labels B.gate ω a s j) →
-      (∀ i ≤ Q - 6, real pg (key a s) (gridDestP B.layer B.suffix B.tree B.labels B.gate ω a s)
-            (gridServiceP B.layer B.suffix ω) (B.tree ω) i =
-          Run (gridServiceP B.layer B.suffix ω) (B.tree ω) (B.labels ω) i) →
+    (signal : ∀ (ω : {ω // (SignedRow.installedDraw rows Q sites back).usable ω}) a s,
+      Keep ω.1 a s →
+      ¬ IGen (key a s) (gridServiceP (SignedRow.installedDraw rows Q sites back).layer
+          (SignedRow.installedDraw rows Q sites back).suffix ω)
+        ((SignedRow.installedDraw rows Q sites back).tree ω)
+        ((SignedRow.installedDraw rows Q sites back).labels ω) (Q - 6) →
+      (¬ ∃ j < Q - 6, gridIEP (SignedRow.installedDraw rows Q sites back).layer
+        (SignedRow.installedDraw rows Q sites back).suffix
+        (SignedRow.installedDraw rows Q sites back).tree
+        (SignedRow.installedDraw rows Q sites back).labels
+        (SignedRow.installedDraw rows Q sites back).gate ω a s j) →
+      (∀ i ≤ Q - 6, real pg (key a s)
+            (gridDestP (SignedRow.installedDraw rows Q sites back).layer
+              (SignedRow.installedDraw rows Q sites back).suffix
+              (SignedRow.installedDraw rows Q sites back).tree
+              (SignedRow.installedDraw rows Q sites back).labels
+              (SignedRow.installedDraw rows Q sites back).gate ω a s)
+            (gridServiceP (SignedRow.installedDraw rows Q sites back).layer
+              (SignedRow.installedDraw rows Q sites back).suffix ω)
+            ((SignedRow.installedDraw rows Q sites back).tree ω) i =
+          Run (gridServiceP (SignedRow.installedDraw rows Q sites back).layer
+              (SignedRow.installedDraw rows Q sites back).suffix ω)
+            ((SignedRow.installedDraw rows Q sites back).tree ω)
+            ((SignedRow.installedDraw rows Q sites back).labels ω) i) →
       Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P.event P (xsA ω a s) (yA ω a s) →
       η ω.1 a s)
-    (hJ : ∀ ω : {ω // B.usable ω},
-      (J (states (B.labels ω) (gridServiceP B.layer B.suffix ω) (B.tree ω) (Q - 6)) : ℚ) ≤ Jx ω.1)
-    (z0 : ∀ ω a s, 0 ≤ Z ω a s) (j0 : ∀ ω, 0 ≤ Jx ω)
-    (eD : (∑ ω, ∑ a, ∑ s, drawDQ B ω a s) ≤ ∑ ω, ∑ a, ∑ s, H0 ω a s)
-    (eM : (∑ ω, ∑ a, ∑ s, drawMids B ω a s) ≤ readerGamma * ∑ ω, ∑ a, ∑ s, Z ω a s)
-    (eA : (∑ ω, ∑ a, ∑ s, drawUp B ω a s) ≤ ∑ ω, ∑ a, ∑ s, Hu ω a s)
-    (budget : ∀ ω a s, Short2755.Windows.floorQ * Jx ω + H0 ω a s + readerGamma' * Z ω a s +
-      Hu ω a s + Short2755.Windows.floorQ * drawStars B ω a s ≤ fee ω a s)
+    (hJ : ∀ ω : {ω // (SignedRow.installedDraw rows Q sites back).usable ω},
+      (J (states ((SignedRow.installedDraw rows Q sites back).labels ω)
+        (gridServiceP (SignedRow.installedDraw rows Q sites back).layer
+          (SignedRow.installedDraw rows Q sites back).suffix ω)
+        ((SignedRow.installedDraw rows Q sites back).tree ω) (Q - 6)) : ℚ) ≤ Jx ω.1)
+    (z0 : ∀ ω a s, 0 ≤ Z_m ω a s) (j0 : ∀ ω, 0 ≤ Jx ω)
+    (eD : (∑ ω, ∑ a, ∑ s, drawDQ (SignedRow.installedDraw rows Q sites back) ω a s) ≤
+      ∑ ω, ∑ a, ∑ s, H0 ω a s)
+    (eM : (∑ ω, ∑ a, ∑ s, drawMids (SignedRow.installedDraw rows Q sites back) ω a s) ≤
+      readerGamma * ∑ ω, ∑ a, ∑ s, Z_m ω a s)
+    (eA : (∑ ω, ∑ a, ∑ s, drawUp (SignedRow.installedDraw rows Q sites back) ω a s) ≤
+      ∑ ω, ∑ a, ∑ s, Hu ω a s)
+    (budget : ∀ ω a s, Short2755.Windows.floorQ * Jx ω + H0 ω a s + readerGamma' * Z_m ω a s +
+      Hu ω a s + Short2755.Windows.floorQ * drawStars (SignedRow.installedDraw rows Q sites back) ω a s ≤
+      fee ω a s)
     {k : ℚ}
     (hI_agg : (∑ ω, ∑ a, ∑ s, ind (I ω a s)) ≤
-      ((Fintype.card Ω₀ : ℚ) * (2^128 * 2^128)) / 2^1500 +
+      ((Fintype.card (SignedRow.carrier rows Q sites) : ℚ) * (2^128 * 2^128)) / 2^1500 +
         119808 * Short2755.Windows.floorQ * k)
-    (hK_agg : 119808 * k ≤ (∑ ω, ∑ a, ∑ s, drawStars B ω a s) +
-      119808 * (∑ ω, ∑ a, ∑ s, drawMids B ω a s) +
-      3115008 * 2^40 * lostMass F Tg * ((Fintype.card Ω₀ : ℚ) * (2^128 * 2^128)))
+    (hK_agg : 119808 * k ≤
+      (∑ ω, ∑ a, ∑ s, drawStars (SignedRow.installedDraw rows Q sites back) ω a s) +
+      119808 * (∑ ω, ∑ a, ∑ s, drawMids (SignedRow.installedDraw rows Q sites back) ω a s) +
+      3115008 * 2^40 * lostMass F Tg *
+        ((Fintype.card (SignedRow.carrier rows Q sites) : ℚ) * (2^128 * 2^128)))
     (hL_pop : (∑ ω, ∑ a, ∑ s, ind (L ω a s)) ≤
-      ((Fintype.card Ω₀ : ℚ) * (2^128 * 2^128)) *
+      ((Fintype.card (SignedRow.carrier rows Q sites) : ℚ) * (2^128 * 2^128)) *
         (6 * ((Q - 6 : ℕ) : ℚ) * Short2755.Windows.floorQ^2)) :
-    GridBounds F Tg Q z hu B.usable X fee η := by
+    GridBounds F Tg Q z hu (SignedRow.installedDraw rows Q sites back).usable X fee η := by
+  let P0 := SignedRow.plan (SignedRow.compiled rows Q) sites
+  have _ : Nonempty P0.spare := P0.hasSpare
+  have _ : Nonempty (SignedRow.carrier rows Q sites) :=
+    carrier_nonempty Tg a D P0.aux (Q - 6) rep
+  let B := SignedRow.installedDraw rows Q sites back
+  have count : (Fintype.card {ω // ¬ B.usable ω} : ℚ) =
+      lostMass F Tg * Fintype.card (SignedRow.carrier rows Q sites) :=
+    carrier_count F Tg a D P0.aux (Q - 6) rep
   have hallow := ReaderAllowance.inputs B.usable (drawStars B) (drawMids B) count I hI_agg hK_agg
   exact gridBounds_of_place_pop F Tg Q z hu B.usable X fee η count source pg x1
     B.layer B.suffix B.tree B.labels B.gate B.hd B.hk Keep I L P y Active Fits xsA yA
-    (drawDQ B) (drawMids B) (drawUp B) H0 Z Hu
+    (drawDQ B) (drawMids B) (drawUp B) H0 Z_m Hu
     (ReaderAllowance.count B.usable (drawStars B) (drawMids B)) (drawStars B) Jx
     hX lastWriter fits hIL so signal
     (drawDQ_ge B) (drawMids_ge B) (drawUp_ge B) hJ
@@ -370,6 +505,6 @@ theorem gridBounds_of_draw {K V K₀ Z₀ : Type} [Fintype Z₀] [DecidableEq K�
 #print axioms ReaderAllowance.total
 #print axioms ReaderAllowance.inputs
 #print axioms hL_pop_of_template
-#print axioms gridBounds_of_draw
+#print axioms gridBounds_of_installedDraw
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.PopGate47
