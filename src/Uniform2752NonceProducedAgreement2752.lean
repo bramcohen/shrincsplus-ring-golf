@@ -2,21 +2,22 @@ import ReaderMaskAccepted2752
 import Uniform2752NonceCatalogMatch
 import Uniform2752NonceDirectCache
 
-/-! # `IssuedEvidence` assembly on `directRows` (`4.5`, `4.5.4`, `5.7.2–4`)
+/-! # `IssuedEvidence` assembly on `directRows` (`R.13.4.3`, census `4.5.4`, `5.7.2–4`)
 
+Checklist leaf: **`R.13.4.3`** (`Uniform2752NonceProducedAgreement2752.produced_agreement_and_issued_evidence`).
 Constructs the canonical `ReturnChoice.Source` per installed member (`sourceOfDirect`), proves
-`fitted_of_direct` unconditionally on any active signing step, and discharges
-`SignedRow.IssuedEvidence (directRows d hb) Q sites back inside` on the shared `back` (Catch C3).
+`fitted_of_direct` unconditionally on any active signing step, and reduces
+`SignedRow.IssuedEvidence (directRows d hb) Q sites back inside` on the shared `back` (Catch C3)
+to the four premises below. Note (audit D3/D4): `h_prod` (`ProducedAgreement`) and `h_excl`
+(`paidSplit` → `MaskExcludes`) wait on `carbon-2` §4 and are not claimed discharged here.
 
-Premises of `issuedEvidence_of_direct` and their owning Census rows:
+Premises of `issuedEvidence_of_direct` and their owning checklist leaves / Census rows:
 * `h_catalog`: `d.catalog mem = CatalogMatch.routedRows (sourceOfDirect d hb Q mem) D` (definitional
-  instantiation of `DirectData.catalog`, Row `4.5.4`).
-* `h_act_sub`: `(compiled (directRows d hb) Q mem).menu.active p → d.accepted mem p` (Catch C1:
-  physical cache activity `Census.keep ∧ Nodup` implies tag-level `accepted = Census.keep`, Row `4.5.7`).
-* `h_excl`: `OpeningWinner.MaskExcludes` on `(directRows d hb mem).signing.accepted` (discharged by
-  `MaskAccepted.maskExcludes_of_census`, Row `4.5.7` / `8.2.7.5.2.5`).
-* `h_prod`: `ReturnChoice.Source.ProducedAgreement (sourceOfDirect d hb Q mem) D` (traced-receipt
-  field agreement, Rows `4.5.4` / `5.7.2–4`).
+  instantiation of `DirectData.catalog`, `R.13.4.3` / `4.5.4`).
+* `h_act_sub`: `(compiled (directRows d hb) Q mem).menu.active p → d.accepted mem p` (Catch C1,
+  `R.13.4.2` / `4.5.7`).
+* `h_excl`: `OpeningWinner.MaskExcludes` (`R.13.4.2`, audit D4 waiting on `carbon-2` §4).
+* `h_prod`: `ReturnChoice.Source.ProducedAgreement` (`R.13.4.3`, audit D3 waiting on `carbon-2` §4).
 -/
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open ShrincsGolf OracleComp

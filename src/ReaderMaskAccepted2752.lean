@@ -1,8 +1,9 @@
 import Uniform2752NonceOpeningWinner
 import Alias29Census
 
-/-! # Accepted-mask exclusions and winning-place identification (`4.5.7`, `1.1.1.13.4.8.3.1`)
+/-! # Accepted-mask exclusions and winning-place identification (`R.13.4.2`, census `4.5.7`)
 
+Checklist leaf: **`R.13.4.2`** (`ReaderMaskAccepted2752.paidSplit_maskExcludes_and_live`).
 Proves the three local lemmas feeding `TracedReceipt.tracedOf` and
 `CatalogMatch.issuedAt_of_routed` after Catch C1 (`Signing.digest` filtering on `held r.accepted`):
 * `place_eq_picked`: unconditionally identifies `x.p = w.place m z` on any paid `ScanB` visit
@@ -10,9 +11,9 @@ Proves the three local lemmas feeding `TracedReceipt.tracedOf` and
 * `hlive_of_kept`: unconditionally discharges `OpeningWinner.opening_eq_issuedKey`'s `live`
   premise from `w.kept (w.place m z)` (zero open premises).
 * `maskExcludes_of_stageFailure` and `maskExcludes_of_census`: discharge
-  `OpeningWinner.MaskExcludes w accepted pair m` from stage-`f` failure membership in the
-  normalized failure set `¬ accepted` / `Alias29.Census.keep` (cited to Census row `4.5.7` /
-  `8.2.7.5.2.5`).
+  `OpeningWinner.MaskExcludes w accepted pair m` from stage-`f` failure membership in `¬ accepted` /
+  `Alias29.Census.keep`. Note (audit D4): proving `hzero` (`paidSplit` failure → `inFailureSet`)
+  waits on `carbon-2` §4 and is not claimed discharged here.
 -/
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open ShrincsGolf OracleComp RiscvZkvm.Rv64

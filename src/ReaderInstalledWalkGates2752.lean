@@ -1,15 +1,26 @@
 import ReaderInstalledRunGrid2752
 import Uniform2752NonceDrawCharge
 import Uniform2752ReaderAgreeStep2752
+import ReaderVerifierRelease2752
+import ReaderPopSuppliers2752
 
-/-! # Installed `GridData`, walk/launch gates, and per-exterior `drawCharge_at` (`4.5.6`, `1.1.1.13.4`)
+/-! # Concrete `GridData`, walk/launch gates, `release_pair`, `drawCharge_at`, and `hL_pop`
+(`R.13.5.1`, `R.13.7`)
 
-Discharges the unconditional `GridData` and `Trial` walk/launch fields of
-`RemainingReaderHypotheses` on `B := installedDraw rows Q sites back` (zero open census premises):
-* `installedGridData`, `installedTf`, `installedGridData_Δ` (`hΔ`), `installedGridData_gate` (`hgate`);
-* `installedScore_le_one` (`x1`), `installedScore_le_keep` (`hX`);
-* `installedFits` (`fits`), `installedHIL` (`hIL`);
-* `drawCharge_at` (Catch C3: pointwise per-`ω` `hKb` from `CopyData` + `paidBound`/`offBound`).
+Checklist leaves:
+* **`R.13.5.1`** (`ReaderInstalledWalkGates2752.concrete_gd_walk_and_gates`, census `4.5.6` /
+  `1.1.1.13.4`):
+  - `installedGridData`, `installedTf`, `installedGridData_Δ` (`hΔ`), `installedGridData_gate`
+    (`hgate`) — unconditional (0 open premises).
+  - `installedScore_le_one` (`x1`), `installedScore_le_keep` (`hX`), `installedFits` (`fits`),
+    `installedHIL` (`hIL`) — unconditional given `scanAt` (discharged by `directScan`).
+  - `release_of_pair` (`so`, `signal` via `VerifierRelease.release_pair`, fixing audit D2;
+    `supply` is the `5.8.1–4` `Machine` + `Installed` witness).
+* **`R.13.7`** (`Uniform2752NonceInstalledPopulation2752.grid_population_residuals`, census
+  `1.1.1.13.5` / `5.1`):
+  - `drawCharge_at` (per-`ω` `hKb` from `CopyData` + `paidBound`/`offBound`, unconditional).
+  - `hL_pop_of_localPool` (`hL_pop` via `ReaderPopSuppliers2752.hL_pop_of_preExchange` on the
+    `LocalPool E D (Q - 6) ≃ (E × Tables D) × Tp (Q - 6)` factorization, fixing audit D7).
 -/
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open ShrincsGolf OracleComp
@@ -21,12 +32,18 @@ open CappedWriter (Trial size programs)
 open Channel Channel.Live
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
+open Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P (event)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Alias29.Contest (extend machinePrograms)
 open _root_.Alias29.U2752 (SignerLog)
 open _root_.Alias29.U2752.SignerLog (sub)
 open _root_.Alias29.U2754.Images (Bank request installationSeed)
+open _root_.Alias29.U2754.Digest (Answer)
+open _root_.Alias29.U2752.Verifier.Reference (Decoded)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease
+  (Machine Installed release_pair)
 open Finset
 open scoped Classical BigOperators
 noncomputable section
@@ -85,7 +102,7 @@ variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q - 6) → Half → Half → Tables D)
 
-/-- Canonical `GridData` projected from `installedDraw rows Q sites back` (`4.5.6`). -/
+/-- Canonical `GridData` projected from `installedDraw rows Q sites back` (`R.13.5.1`). -/
 def installedGridData :
     GridData images2752.sizes Empty V
       {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω} where
@@ -108,19 +125,19 @@ def installedGridData :
   rs ω := ((SignedRow.installedDraw rows Q sites back).gate ω 0 0).rs
   us ω := ((SignedRow.installedDraw rows Q sites back).gate ω 0 0).us
 
-/-- Canonical table family `Tf` paired with `installedGridData`. -/
+/-- Canonical table family `Tf` paired with `installedGridData` (`R.13.5.1`). -/
 def installedTf
     (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
     (a' s' : Half) : Query → BitVec 256 :=
   ((SignedRow.installedDraw rows Q sites back).gate ω a' s').T
 
-/-- Discharges `RemainingReaderHypotheses.hΔ` unconditionally. -/
+/-- Discharges `RemainingReaderHypotheses.hΔ` unconditionally (`R.13.5.1`). -/
 theorem installedGridData_Δ :
     (installedGridData rows Q sites back).Δ =
       (SignedRow.installedDraw rows Q sites back).layer :=
   funext fun ω => (SignedRow.installedDraw rows Q sites back).hd ω 0 0
 
-/-- Discharges `RemainingReaderHypotheses.hgate` unconditionally. -/
+/-- Discharges `RemainingReaderHypotheses.hgate` unconditionally (`R.13.5.1`). -/
 theorem installedGridData_gate :
     (installedGridData rows Q sites back).gate (installedTf rows Q sites back) =
       (SignedRow.installedDraw rows Q sites back).gate := by
@@ -129,12 +146,12 @@ theorem installedGridData_gate :
 
 variable (inside : trialSites a Q ⊆ D)
 
-/-- Discharges `RemainingReaderHypotheses.x1` unconditionally. -/
+/-- Discharges `RemainingReaderHypotheses.x1` unconditionally (`R.13.5.1`). -/
 theorem installedScore_le_one (ω : SignedRow.carrier rows Q sites) (a' s' : Half) :
     (SignedRow.installedDraw rows Q sites back).score a Q ω a' s' ≤ 1 :=
   (SignedRow.installedDraw rows Q sites back).score_le a Q ω a' s'
 
-/-- Discharges `RemainingReaderHypotheses.hX` unconditionally. -/
+/-- Discharges `RemainingReaderHypotheses.hX` unconditionally (`R.13.5.1`). -/
 theorem installedScore_le_keep
     (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
     (a' s' : Half) :
@@ -153,7 +170,7 @@ theorem installedScore_le_keep
   rw [htab]
   rfl
 
-/-- Discharges `RemainingReaderHypotheses.fits` from `Trial.fits` via `OnDraw`. -/
+/-- Discharges `RemainingReaderHypotheses.fits` from `Trial.fits` via `OnDraw` (`R.13.5.1`). -/
 theorem installedFits (hb : Bank.book ⊆ D)
     (top : ∀ ω i j, SignedRow.scanAt rows Q sites back ω i j)
     (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
@@ -194,7 +211,8 @@ theorem installedFits (hb : Bank.book ⊆ D)
     exact sign
   exact w.fits keep wgen woff i wi wsign
 
-/-- Discharges `RemainingReaderHypotheses.hIL` from `Trial.hIL` via `OnDraw` + `scopeWalk`. -/
+/-- Discharges `RemainingReaderHypotheses.hIL` from `Trial.hIL` via `OnDraw` + `scopeWalk`
+(`R.13.5.1`). -/
 theorem installedHIL (hb : Bank.book ⊆ D)
     (top : ∀ ω i j, SignedRow.scanAt rows Q sites back ω i j)
     (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
@@ -246,7 +264,62 @@ theorem installedHIL (hb : Bank.book ⊆ D)
 
 end installed
 
-/-- Catch C3: Pointwise per-exterior `hKb` bound (`119808 * places ≤ stars + 119808 * mids`
+/-- Audit D2 (`R.13.5.1`, `5.8.7`): derives a single `(xsA, yA)` choice together with both
+`StepsOff` (`so`) and `signal` directly from `VerifierRelease.release_pair`.
+Premise `supply` (`Machine` + `Installed` witness on the terminal history) is owned by `5.8.1–4`. -/
+theorem release_of_pair {K : Type} (pg : Programs _root_.Alias29.U2752.size) (sk : SecretKey)
+    (h : Hash) (p : Service _root_.Alias29.U2752.size (K × Coord))
+    (t : Raw _root_.Alias29.U2752.size Bool) (x : K × Coord → Label)
+    (N : ℕ) (Kp Gen Fail E : Prop) (bad : ℕ → Prop)
+    (supply : Kp → ¬ Gen → (¬ ∃ j < N, bad j) →
+      (∀ i ≤ N, real pg sk h p t i = Run p t x i) → ¬ Fail → ¬ E →
+      let es := (Run p t x N).1.2
+      ∃ (xs : List Answer) (y : Answer) m pk (d : Decoded h m) need log g r T,
+        Machine pg sk h m pk d es need log ∧
+        Nonempty (Installed pg sk h m d es need point2752 xs y E g r T)) :
+    ∃ b : List Answer × Answer,
+      StepsOff pg sk h p t x (fun _ => 1) Kp bad Gen False Fail False E
+        point2752 b.1 b.2 N ∧
+      (Kp → ¬ Gen → (¬ ∃ j < N, bad j) →
+        (∀ i ≤ N, real pg sk h p t i = Run p t x i) →
+        event point2752 b.1 b.2 → E) := by
+  by_cases hC : Kp ∧ ¬ Gen ∧ (¬ ∃ j < N, bad j) ∧
+      (∀ i ≤ N, real pg sk h p t i = Run p t x i) ∧ ¬ Fail ∧ ¬ E
+  · obtain ⟨hkp, hng, hnb, hag, hnf, hne⟩ := hC
+    obtain ⟨xs, y, m, pk, d, need, log, g, r, T, hm, ⟨hi⟩⟩ := supply hkp hng hnb hag hnf hne
+    exact ⟨(xs, y), release_pair pg sk h p t x N Kp Gen Fail E bad point2752 xs y
+      (fun hf => absurd hf hnf)
+      (fun _ _ _ _ _ _ => ⟨m, pk, d, need, log, g, r, T, hm, ⟨hi⟩⟩)⟩
+  · exact ⟨([], 0), release_pair pg sk h p t x N Kp Gen Fail E bad point2752 [] 0
+      (fun _ => rfl)
+      (fun hkp hng hnb hag hnf hne => False.elim (hC ⟨hkp, hng, hnb, hag, hnf, hne⟩))⟩
+
+/-- Audit D7 (`R.13.7`, `5.1`): derives `hL_pop` on `LocalPool E D N` directly from
+`ReaderPopSuppliers2752.hL_pop_of_preExchange` using `Equiv.prodAssoc E (Tables D) (Tp N)`. -/
+theorem hL_pop_of_localPool {E : Type} [Fintype E] {D : Finset Query} {N : ℕ}
+    (hN : N ≤ 2 ^ 127)
+    (Us : LocalPool E D N → Prop) (UsE : E × Tables D → Prop)
+    (L : LocalPool E D N → Half → Half → Prop)
+    (hUs : ∀ e d, Us (e.1, e.2, d) → UsE e)
+    (hL_off : ∀ ω a' s', ¬ Us ω → ¬ L ω a' s')
+    (Nonterm : {e : E × Tables D // UsE e} → Half → Half → Fin N → Tp N → Prop)
+    (PairEv : {e : E × Tables D // UsE e} → Half → Half → Fin N → Fin N → Tp N → Prop)
+    (hcov : ∀ (e : {e : E × Tables D // UsE e}) a' s' d, L (e.1.1, e.1.2, d) a' s' →
+      (∃ i, Nonterm e a' s' i d) ∨ ∃ v u : Fin N, v < u ∧ PairEv e a' s' v u d)
+    (hnt : ∀ (e : {e : E × Tables D // UsE e}) a' s' (i : Fin N),
+      (∑ d : Tp N, ind (Nonterm e a' s' i d)) ≤
+        Short2755.Windows.floorQ ^ 2 * (Fintype.card (Tp N) : ℚ))
+    (hpair : ∀ (e : {e : E × Tables D // UsE e}) a' s' (v u : Fin N), v < u →
+      (∑ d : Tp N, ind (PairEv e a' s' v u d)) ≤
+        Short2755.Windows.floorQ ^ 2 * (h2_2752 + 3 * h3_2752) * (Fintype.card (Tp N) : ℚ)) :
+    (∑ ω, ∑ a', ∑ s', ind (L ω a' s')) ≤
+      ((Fintype.card (LocalPool E D N) : ℚ) * (2 ^ 128 * 2 ^ 128)) *
+        (6 * (N : ℚ) * Short2755.Windows.floorQ ^ 2) := by
+  have h := hL_pop_of_preExchange (H := 2 ^ 128) (N := N) Us UsE
+    (Equiv.prodAssoc E (Tables D) (Tp N)) hN L hUs hL_off Nonterm PairEv hcov hnt hpair
+  simpa only [Nat.cast_pow, Nat.cast_ofNat] using h
+
+/-- Catch C3 (`R.13.7`): pointwise per-exterior `hKb` bound (`119808 * places ≤ stars + 119808 * mids`
 when `B.usable ω`, and `≤ 3115008 * 2^40 * (2^128 * 2^128)` when `¬ B.usable ω`).
 Unconditional given `copies : ∀ z, CopyData B π issue C z`. -/
 theorem drawCharge_at {Ω K V : Type} [Fintype Ω] {N : ℕ} {D : Finset Query}
@@ -321,6 +394,8 @@ theorem drawCharge_at {Ω K V : Type} [Fintype Ω] {N : ℕ} {D : Finset Query}
 #print axioms installedScore_le_keep
 #print axioms installedFits
 #print axioms installedHIL
+#print axioms release_of_pair
+#print axioms hL_pop_of_localPool
 #print axioms drawCharge_at
 end WalkGates
 end
