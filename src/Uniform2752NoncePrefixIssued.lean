@@ -26,6 +26,7 @@ open _root_.Alias29.U2752 (legacy2752)
 namespace SignedRow
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
+    [MemberTab (Member F T a D R) D]
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (d : DirectData (Member F T a D R)) (f : OwnerInputs (Member F T a D R))
     (hb : Bank.book ⊆ D) (Q : ℕ)
