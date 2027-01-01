@@ -128,7 +128,7 @@ def tokenize_lean(src: str):
             j = n if j == -1 else j + 1
             tokens.append(('qident', src[i:j]))
             i = j
-        elif c.isdigit():
+        elif '0' <= c <= '9':
             m = NUM_RE.match(src, i)
             tokens.append(('num', m.group(0)))
             i = m.end()

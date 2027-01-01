@@ -1,0 +1,204 @@
+{
+  "git_ref": "1e14956398",
+  "roots": [
+    "SignLogCompleteAssembly2752"
+  ],
+  "root_decls": [
+    "images2752_certificate_of_inputs"
+  ],
+  "mode": "s2",
+  "stages": {
+    "raw": {
+      "files": 11280,
+      "bytes": 66859732
+    },
+    "r4_decl_shake": {
+      "files": 10580,
+      "bytes": 53749783,
+      "elapsed_s": 58.82,
+      "decl_shake_report": {
+        "total_modules": 11280,
+        "live_modules": 10580,
+        "dropped_modules": 700,
+        "total_bytes": 66859732,
+        "shaken_bytes": 53749783,
+        "saved_bytes": 13109949,
+        "total_decls": 194747,
+        "live_decls": 173579,
+        "dropped_decls": 21168,
+        "effect_kept_decls": 1937,
+        "decide_kept_decls": 87276,
+        "by_family": {
+          "Uniform2752": {
+            "total_mods": 1406,
+            "live_mods": 1258,
+            "total_bytes": 17003963,
+            "shaken_bytes": 12489308,
+            "total_decls": 73225,
+            "live_decls": 69555
+          },
+          "Uniform2754Rim": {
+            "total_mods": 756,
+            "live_mods": 679,
+            "total_bytes": 7494006,
+            "shaken_bytes": 5455989,
+            "total_decls": 25617,
+            "live_decls": 19058
+          },
+          "Alias29": {
+            "total_mods": 1767,
+            "live_mods": 1728,
+            "total_bytes": 9560412,
+            "shaken_bytes": 8169365,
+            "total_decls": 23770,
+            "live_decls": 21623
+          },
+          "Uniform2754Chain": {
+            "total_mods": 679,
+            "live_mods": 560,
+            "total_bytes": 2916718,
+            "shaken_bytes": 1775508,
+            "total_decls": 10129,
+            "live_decls": 7288
+          },
+          "Other": {
+            "total_mods": 1402,
+            "live_mods": 1358,
+            "total_bytes": 7945650,
+            "shaken_bytes": 6971118,
+            "total_decls": 16029,
+            "live_decls": 14535
+          },
+          "Uniform2754": {
+            "total_mods": 1528,
+            "live_mods": 1416,
+            "total_bytes": 5226255,
+            "shaken_bytes": 4297327,
+            "total_decls": 16768,
+            "live_decls": 15199
+          },
+          "SignLog": {
+            "total_mods": 1357,
+            "live_mods": 1319,
+            "total_bytes": 6697850,
+            "shaken_bytes": 6043323,
+            "total_decls": 9232,
+            "live_decls": 8425
+          },
+          "Uniform2754High": {
+            "total_mods": 289,
+            "live_mods": 240,
+            "total_bytes": 981891,
+            "shaken_bytes": 559033,
+            "total_decls": 1704,
+            "live_decls": 1124
+          },
+          "Uniform2754Outside": {
+            "total_mods": 308,
+            "live_mods": 257,
+            "total_bytes": 1429212,
+            "shaken_bytes": 1090785,
+            "total_decls": 1924,
+            "live_decls": 1375
+          },
+          "Sign": {
+            "total_mods": 386,
+            "live_mods": 383,
+            "total_bytes": 2604318,
+            "shaken_bytes": 2382618,
+            "total_decls": 4804,
+            "live_decls": 4485
+          },
+          "ShrincsGolf": {
+            "total_mods": 17,
+            "live_mods": 17,
+            "total_bytes": 387774,
+            "shaken_bytes": 234468,
+            "total_decls": 546,
+            "live_decls": 329
+          },
+          "HT3": {
+            "total_mods": 173,
+            "live_mods": 165,
+            "total_bytes": 841324,
+            "shaken_bytes": 748886,
+            "total_decls": 1133,
+            "live_decls": 1008
+          },
+          "Uniform2754Paired": {
+            "total_mods": 794,
+            "live_mods": 793,
+            "total_bytes": 2146610,
+            "shaken_bytes": 2060450,
+            "total_decls": 6147,
+            "live_decls": 6083
+          },
+          "Verifier": {
+            "total_mods": 243,
+            "live_mods": 240,
+            "total_bytes": 1006958,
+            "shaken_bytes": 926178,
+            "total_decls": 2046,
+            "live_decls": 1920
+          },
+          "Uniform2754Small": {
+            "total_mods": 114,
+            "live_mods": 108,
+            "total_bytes": 348085,
+            "shaken_bytes": 306024,
+            "total_decls": 1280,
+            "live_decls": 1220
+          },
+          "Reader": {
+            "total_mods": 45,
+            "live_mods": 43,
+            "total_bytes": 187958,
+            "shaken_bytes": 165995,
+            "total_decls": 269,
+            "live_decls": 246
+          },
+          "Keygen": {
+            "total_mods": 16,
+            "live_mods": 16,
+            "total_bytes": 80748,
+            "shaken_bytes": 73408,
+            "total_decls": 124,
+            "live_decls": 106
+          }
+        }
+      }
+    },
+    "r3_base85": {
+      "files": 10581,
+      "bytes": 51350409,
+      "hex_literals_replaced": 16445,
+      "bytes_delta": -2399374,
+      "elapsed_s": 12.02
+    },
+    "r1_minsyntax": {
+      "files": 10581,
+      "bytes": 46331602,
+      "symbols_renamed": 30541,
+      "bytes_delta": -5018807,
+      "elapsed_s": 34.34
+    },
+    "r2_pack": {
+      "modules_packed": 10581,
+      "pack_files": 454,
+      "venue_entries": 457,
+      "packed_bytes": 45753151,
+      "packed_MiB": 43.634,
+      "largest_file": "ReaderPack41E401.lean",
+      "largest_bytes": 1894999,
+      "root_entries": [
+        "ReaderPack41E453"
+      ],
+      "sha256": "f9c2414b8486c182ee77f11deb064648e24e876127e6e366bc8f59e108009ea7",
+      "clears_32MiB": false,
+      "clears_1000_entries": true,
+      "clears_8MiB_file": true,
+      "elapsed_s": 4.44
+    }
+  },
+  "total_elapsed_s": 109.62
+}
