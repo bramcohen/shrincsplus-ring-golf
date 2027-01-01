@@ -240,8 +240,64 @@ def main():
         _opt_ex_re = re.compile(rb'^set_option exponentiation\.threshold (\d+)\s*$')
         _opt_drop = {
             b'set_option Elab.async false',
+            b'set_option profiler true in',
             b'set_option linter.unusedVariables false',
+            b'set_option linter.constructorNameAsVariable false',
+            b'set_option linter.unusedSimpArgs false',
         }
+        _scope_dirty_prefixes = (
+            b'variable ', b'variables ', b'universe ', b'universes ',
+            b'open ', b'set_option ', b'local ', b'scoped ', b'attribute ',
+            b'namespace ', b'section', b'noncomputable section', b'end',
+        )
+
+        def _parse_member(body_b: bytes, end_b: bytes):
+            """Return (ns, opens_tuple, is_noncomp, inner_lines, is_clean) if body+end is a
+            balanced single-namespace block, else None."""
+            lines = [l for l in (body_b + b'\n' + end_b).splitlines() if l.strip()]
+            if len(lines) < 2 or not lines[0].startswith(b'namespace '):
+                return None
+            ns = lines[0][len(b'namespace '):].strip()
+            if not ns or b' ' in ns:
+                return None
+            if lines[-1].strip() != b'end ' + ns:
+                return None
+            mid = lines[1:-1]
+            # Check optional leading `open ...` and optional `noncomputable section`
+            idx = 0
+            opens = []
+            while idx < len(mid) and mid[idx].startswith(b'open ') and b' in ' not in mid[idx]:
+                opens.append(mid[idx])
+                idx += 1
+            is_noncomp = False
+            if idx < len(mid) and mid[idx].strip() == b'noncomputable section':
+                if len(mid) > idx + 1 and mid[-1].strip() == b'end':
+                    is_noncomp = True
+                    inner = mid[idx + 1:-1]
+                else:
+                    return None
+            else:
+                inner = mid[idx:]
+            # Ensure inner has balanced namespace/section/end (no unclosed scopes)
+            depth = 0
+            for l in inner:
+                if l[:1] in (b' ', b'\t'):
+                    continue
+                s = l.strip()
+                if s.startswith(b'namespace ') or s == b'section' or s.startswith(b'section ') or s == b'noncomputable section':
+                    depth += 1
+                elif s == b'end' or s.startswith(b'end '):
+                    depth -= 1
+                    if depth < 0:
+                        return None
+            if depth != 0:
+                return None
+            is_clean = not any(
+                (l[:1] not in (b' ', b'\t')) and any(l.startswith(p) for p in _scope_dirty_prefixes)
+                for l in inner
+            )
+            return (ns, tuple(opens), is_noncomp, inner, is_clean)
+
         for i in sorted(groups):
             group = groups[i]
             header = dict.fromkeys(
@@ -255,15 +311,21 @@ def main():
             max_hb: int | None = None
             max_rd: int | None = None
             max_ex: int | None = None
-            has_lint_false = False
+            lint_flags: set[bytes] = set()
+            all_auto_false = True
             hoisted_bodies: list[tuple[str, bytes]] = []
             for m in group:
                 kept = []
+                has_auto_false = False
                 for line in bodies[m].splitlines():
                     s = line.strip()
                     if s in _opt_drop:
-                        if s == b'set_option linter.unusedVariables false':
-                            has_lint_false = True
+                        if s.startswith(b'set_option linter.'):
+                            lint_flags.add(s)
+                        continue
+                    if s == b'set_option autoImplicit false':
+                        has_auto_false = True
+                        kept.append(line)
                         continue
                     if mm := _opt_hb_re.match(s):
                         v = int(mm.group(1))
@@ -281,17 +343,79 @@ def main():
                         max_ex = v if max_ex is None else max(max_ex, v)
                         continue
                     kept.append(line)
+                if not has_auto_false:
+                    all_auto_false = False
                 hoisted_bodies.append((m, b'\n'.join(kept)))
-            if has_lint_false:
-                parts.append(b'set_option linter.unusedVariables false\n')
+            if all_auto_false and group:
+                parts.append(b'set_option autoImplicit false\n')
+                hoisted_bodies = [
+                    (m, b'\n'.join(l for l in b.splitlines() if l.strip() != b'set_option autoImplicit false'))
+                    for m, b in hoisted_bodies
+                ]
+            for lf in sorted(lint_flags):
+                parts.append(lf + b'\n')
             if max_hb is not None:
                 parts.append(f'set_option maxHeartbeats {max_hb}\n'.encode())
+                if max_hb == 0:
+                    hoisted_bodies = [
+                        (m, b'\n'.join(l for l in b.splitlines() if l.strip() != b'set_option maxHeartbeats 0 in'))
+                        for m, b in hoisted_bodies
+                    ]
             if max_rd is not None:
                 parts.append(f'set_option maxRecDepth {max_rd}\n'.encode())
             if max_ex is not None:
                 parts.append(f'set_option exponentiation.threshold {max_ex}\n'.encode())
-            for m, body_b in hoisted_bodies:
-                parts.extend([b'section\n', body_b, b'\n', ends[m], b'end\n'])
+
+            # R2+: merge consecutive members sharing namespace (and identical opens when clean)
+            parsed_members = [(m, b, _parse_member(b, ends[m])) for m, b in hoisted_bodies]
+            idx = 0
+            n_mem = len(parsed_members)
+            while idx < n_mem:
+                m, body_b, pm = parsed_members[idx]
+                if pm is None:
+                    parts.extend([b'section\n', body_b, b'\n', ends[m], b'end\n'])
+                    idx += 1
+                    continue
+                ns = pm[0]
+                j = idx + 1
+                while j < n_mem and parsed_members[j][2] is not None and parsed_members[j][2][0] == ns:
+                    j += 1
+                if j == idx + 1:
+                    parts.extend([b'section\n', body_b, b'\n', ends[m], b'end\n'])
+                    idx = j
+                    continue
+                # Emit shared `namespace <ns>` once around the contiguous run [idx..j)
+                parts.append(b'namespace ' + ns + b'\n')
+                k = idx
+                while k < j:
+                    _, _, pmk = parsed_members[k]
+                    _, opens_k, noncomp_k, inner_k, clean_k = pmk
+                    # Try merging consecutive clean members with identical (opens, noncomp)
+                    r = k + 1
+                    if clean_k:
+                        while r < j:
+                            _, opens_r, noncomp_r, _, clean_r = parsed_members[r][2]
+                            if opens_r == opens_k and noncomp_r == noncomp_k:
+                                r += 1
+                                if not clean_r:
+                                    break
+                            else:
+                                break
+                    parts.append(b'section\n')
+                    for op in opens_k:
+                        parts.append(op + b'\n')
+                    if noncomp_k:
+                        parts.append(b'noncomputable section\n')
+                    for t in range(k, r):
+                        t_inner = parsed_members[t][2][3]
+                        if t_inner:
+                            parts.append(b'\n'.join(t_inner) + b'\n')
+                    if noncomp_k:
+                        parts.append(b'end\n')
+                    parts.append(b'end\n')
+                    k = r
+                parts.append(b'end ' + ns + b'\n')
+                idx = j
             data = b''.join(parts)
             if len(data) > LIMIT_FILE:
                 raise ValueError(f'{rp.entry(i)} exceeds 8 MiB: {len(data):,} B')
