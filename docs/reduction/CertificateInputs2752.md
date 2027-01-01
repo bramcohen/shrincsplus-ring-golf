@@ -66,3 +66,11 @@ signing footprint covers, setup, stage laws, replay and owner cost for
 the same per-key trace family.
 
 `price_of_sheet` fixes the domain to the union of the key tree footprint and all message footprints. Canonical inner values discharge owner cost and the first two intermediate stage bounds. Setup, frozen, skip, fresh and replay remain gaps. The fresh width result of `hfresh_w_concrete` still requires aggregation over fibers and widths.
+
+## Full-table probe
+
+[Uniform2752CertificateLow](../../src/Uniform2752CertificateLow.lean)
+splits the load index at 10 and 20 to prove `certificate_final_rows`.
+Both L.1 and L.2 use this result. The resulting `certificate_of_final_rows`
+has only price, reader, joint and walk as gaps. This probe requires the
+excluded tables described above. The smaller probe remains available.
