@@ -82,6 +82,35 @@ theorem mask_deep_query {D : Finset Query} (t : Tab D)
   have lo := deep_row c
   omega
 
+/-- Agreement at prescribed deep packets survives the quarter mask. -/
+theorem masked_deep_packet_agree (a : Attached d S h sk G)
+    (t g : Tab D) (hash : h = extend D ∅ t)
+    (cover : ∀ c, deepQuery c ∈ D)
+    (agree : ∀ q : D, q.val ∉ freeP G.fams G.Δ G.sk → t q = g q)
+    (l : Loc) (ok : form l ≠ .out) (ns : form l ≠ .seed) :
+    let Ht := extend D ∅ (mask t)
+    let Hg := extend D ∅ (mask g)
+    Ht (packet (U S Ht) l) = Hg (packet (U S Ht) l) := by
+  have mask_read (u : Tab D) (c : DCell) :
+      extend D ∅ (mask u) (deepQuery c) = extend D ∅ u (deepQuery c) := by
+    simp only [extend, dif_pos (cover c), mask_deep_query]
+  have labels : U S h = U S (extend D ∅ (mask t)) := by
+    apply labels_eq
+    intro k _ _
+    change h (deepQuery (k, operands (U S h) k)) =
+      extend D ∅ (mask t) (deepQuery (k, operands (U S h) k))
+    rw [mask_read]
+    exact congrFun hash _
+  change extend D ∅ (mask t) (packet (U S (extend D ∅ (mask t))) l) =
+    extend D ∅ (mask g) (packet (U S (extend D ∅ (mask t))) l)
+  rw [← labels]
+  let c : DCell := (l, operands (U S h) l)
+  change extend D ∅ (mask t) (deepQuery c) = extend D ∅ (mask g) (deepQuery c)
+  have off := (deep_packet_prescribed a l ok ns).2.2.2
+  have value := agree ⟨deepQuery c, cover c⟩ (fun m => off (Finset.mem_filter.mp m).1)
+  rw [mask_read, mask_read]
+  simp only [extend, dif_pos (cover c), value]
+
 variable (a : Attached d S h sk G) (keep : Keeps G D H)
     (cover : ∀ c, deepQuery c ∈ D)
 include a keep cover
@@ -112,6 +141,7 @@ theorem readDeep (l : Loc) (ok : form l ≠ .out) (ns : form l ≠ .seed) :
 
 #print axioms deep_packet_prescribed
 #print axioms mask_deep_query
+#print axioms masked_deep_packet_agree
 #print axioms readSeed
 #print axioms readDeep
 end
