@@ -33,7 +33,7 @@ theorem linkBothTracked (q : Hash) {g : Hash} (tag : Chain.Header p hdr)
     (a : Live o.val i.val k.val hdr s) (b : Live o.val i.val k.val hdr t)
     (pcA : s.pc = pc 9) (pcB : t.pc = pc 9)
     (kl : nonce s k.val 0 = l.val) (kr : nonce s k.val 1 = r.val) (hd : degree s 1 ≤ 7) :
-    ∃ u v len (M : Finset (Slot h)), good q ownerStop (.leaf p) s u len ∧ GoodAt p g (fun z : Slot h => z ∈ M) t v len ∧
+    ∃ u v len, ∃ (M : Finset (Slot h)), good q ownerStop (.leaf p) s u len ∧ GoodAt p g (fun z : Slot h => z ∈ M) t v len ∧
       Paired M u v ∧ Cache.Growth q p L M s u ∧ L ⊆ M ∧ quarterSlot o i 0 l ∈ M ∧ quarterSlot o i 1 r ∈ M ∧
       halfSlot o i k ∉ M ∧ len + credit M ≤ 52 + credit L ∧
       u.pc = pc 61 ∧ v.pc = pc 61 ∧ Hold o.val i.val s u ∧ Hold o.val i.val t v ∧

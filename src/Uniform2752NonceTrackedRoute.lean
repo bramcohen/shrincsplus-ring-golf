@@ -74,7 +74,7 @@ theorem routeTracked (q : Hash) {z : Hash} (valid : Valid g) (owner : g.owner.to
     (a : Probe.Tested g i.val s u) (b : Probe.Tested g i.val t v)
     (key : (s.getByte (g.table i.val)).toNat = k.val) (size : Alias29.U2752.Signer.Scan.Stores.Menu.Bounds g s)
     (la : OfferAt p s) (lb : OfferAt p t) :
-    ∃ l r len (M : Finset (Slot h)), good q ownerStop (.leaf p) u l len ∧ GoodAt p z (fun w : Slot h => w ∈ M) v r len ∧
+    ∃ l r len, ∃ (M : Finset (Slot h)), good q ownerStop (.leaf p) u l len ∧ GoodAt p z (fun w : Slot h => w ∈ M) v r len ∧
       Paired M l r ∧ Cache.Growth q p L M s l ∧ L ⊆ M ∧ halfSlot o i k ∈ M ∧ len + credit M ≤ 72 + credit L ∧
       Arrived g i.val u l ∧ Arrived g i.val v r := by
   have key' : (t.getByte (g.table i.val)).toNat = k.val := by

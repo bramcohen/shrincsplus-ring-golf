@@ -40,7 +40,7 @@ theorem tipTrackReturn {D : MenuRelation} [MenuMoves D] {oracle : Hash}
     (old : BothFor D x A c L s t) (leaf : h.count ≤ j) (hi : j < 2*h.count)
     (left : AtTip h c s j) (right : AtTip h c t j)
     (spine : Spine h c s t j) (rest : Resting h A c s t 0) :
-    ∃ u v len M (K : Finset (Slot h)), OwnerWalkFor x.h oracle x.p s t u v len ∧
+    ∃ u v len M, ∃ (K : Finset (Slot h)), OwnerWalkFor x.h oracle x.p s t u v len ∧
       L ⊆ K ∧ GoodAt x.p oracle (fun z : Slot h => z ∈ K) t v len ∧ TrackCut D x K u v M ∧
       M+(6+len) ≤ rank A c L s j := by
   have size : 3 < h.count := by cases h <;> decide
@@ -91,7 +91,7 @@ theorem mixedTrackReturn {x : Paid} {oracle : Hash} {h : Height} {s t a b : Mach
     (old : BothFor (mixedMenu a b) x A c L s t) (leaf : h.count ≤ j) (hi : j < 2*h.count)
     (left : AtTip h c s j) (right : AtTip h c t j)
     (spine : Spine h c s t j) (rest : Resting h A c s t 0) :
-    ∃ u v len M (K : Finset (Slot h)), OwnerWalkFor x.h oracle x.p s t u v len ∧
+    ∃ u v len M, ∃ (K : Finset (Slot h)), OwnerWalkFor x.h oracle x.p s t u v len ∧
       L ⊆ K ∧ GoodAt x.p oracle (fun z : Slot h => z ∈ K) t v len ∧
       TrackCut (mixedMenu a b) x K u v M ∧ M+(6+len) ≤ rank A c L s j := by
   subst h

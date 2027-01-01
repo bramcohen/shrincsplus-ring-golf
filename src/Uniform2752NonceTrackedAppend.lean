@@ -81,7 +81,7 @@ theorem runTracked (q : Hash) {oracle : Hash} {o : Fin h.count}
     (owner : (args s f a n).owner.toNat = o.val)
     (rows : Rows L s t a n) (pass : s.getReg .x7 = 0) (pass' : t.getReg .x7 = 0)
     (twins : t.getReg .x26 = s.getReg .x26) :
-    ∃ x y len (M : Finset (Slot h)), good q Issue.ownerStop (.leaf d) s x len ∧ GoodAt d oracle (fun w : Slot h => w ∈ M) t y len ∧
+    ∃ x y len, ∃ (M : Finset (Slot h)), good q Issue.ownerStop (.leaf d) s x len ∧ GoodAt d oracle (fun w : Slot h => w ∈ M) t y len ∧
       BornExtendedFor q oracle d L M s t x y p f a n ∧ L ⊆ M ∧ len + credit M ≤ 264 + 7*n + credit L := by
   obtain ⟨u,v,m,M,first,second,pair,joint,sub,price⟩ := Sides.runTracked q data answers cache la lb e e' same owner
   obtain ⟨x,y,k,l,r,out,bound⟩ := commitPairTracked e e' rows sub pass pass' twins pair d joint

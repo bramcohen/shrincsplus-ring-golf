@@ -33,7 +33,7 @@ theorem Book.tipTracked (a : Book A c L s t) (q : Hash) {oracle : Hash}
     (data : TrackedTipReads q oracle p A c L s t j) (answers : Sides.RootAnswers q oracle p)
     (la : OfferAt p s) (lb : OfferAt p t) (leaf : h.count ≤ j) (hi : j < 2*h.count)
     (left : AtTip h c s j) (right : AtTip h c t j) (twins : t.getReg .x26 = s.getReg .x26) :
-    ∃ u v len (M : Finset (Slot h)), OwnerWalkFor q oracle p s t u v len ∧
+    ∃ u v len, ∃ (M : Finset (Slot h)), OwnerWalkFor q oracle p s t u v len ∧
       GoodAt p oracle (fun z : Slot h => z ∈ M) t v len ∧ Book A (bump c j 1) M u v ∧
       Append.BornExtendedFor q oracle p L M s t u v h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j) ∧
       L ⊆ M ∧ len + Cache.credit M ≤ 264 + 7*c j + Cache.credit L := by

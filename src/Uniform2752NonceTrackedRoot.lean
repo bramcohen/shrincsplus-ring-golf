@@ -33,7 +33,7 @@ theorem runTracked (q : Hash) {oracle : Hash}
     (e' : Alias29.U2752.Signer.OwnerMenu.Entry t tip f a n)
     (same : Alias29.U2752.Signer.OwnerMenu.args t f a n = Alias29.U2752.Signer.OwnerMenu.args s f a n)
     (owner : (Alias29.U2752.Signer.OwnerMenu.args s f a n).owner.toNat = o.val) :
-    ∃ u v len (M : Finset (Slot h)), good q ownerStop (.leaf p) s u len ∧ GoodAt p oracle (fun w : Slot h => w ∈ M) t v len ∧
+    ∃ u v len, ∃ (M : Finset (Slot h)), good q ownerStop (.leaf p) s u len ∧ GoodAt p oracle (fun w : Slot h => w ∈ M) t v len ∧
       ResultPairFor q oracle M s t u v tip f a n ∧ Joint q oracle p L M s t u v tip f a n ∧ L ⊆ M ∧ len + credit M ≤ 255 + credit L := by
   obtain ⟨a₀,start,A⟩ := Probe.setup e
   obtain ⟨b₀,start',B⟩ := Probe.setup e'

@@ -99,7 +99,7 @@ theorem turnTracked (q : Hash) {z : Hash} (valid : Valid g) (owner : g.owner.toN
     (reads : TrackedProbe q z p g o L s t) (cache : Paired L s t) (size : Alias29.U2752.Signer.Scan.Stores.Menu.Bounds g s)
     (la : OfferAt p s) (lb : OfferAt p t) (i : Fin 2)
     (pc : s.pc = 0x6e00) (pc' : t.pc = 0x6e00) (l : Side g i.val s) (r : Side g i.val t) :
-    ∃ u v n (M : Finset (Slot h)), good q ownerStop (.leaf p) s u n ∧ GoodAt p z (fun w : Slot h => w ∈ M) t v n ∧
+    ∃ u v n, ∃ (M : Finset (Slot h)), good q ownerStop (.leaf p) s u n ∧ GoodAt p z (fun w : Slot h => w ∈ M) t v n ∧
       Paired M u v ∧ Cache.Growth q p L M s u ∧ L ⊆ M ∧ n + credit M ≤ 88 + credit L ∧
       Advanced g i.val s u ∧ Advanced g i.val t v ∧
       ∃ k, halfSlot o i k ∈ M ∧ ptr g s i.val = addrOf (halfSlot o i k) ∧
@@ -138,7 +138,7 @@ theorem bothTracked (q : Hash) {z : Hash} (valid : Valid g) (owner : g.owner.toN
     (reads : TrackedProbe q z p g o L s t) (cache : Paired L s t) (size : Alias29.U2752.Signer.Scan.Stores.Menu.Bounds g s)
     (la : OfferAt p s) (lb : OfferAt p t)
     (pc : s.pc = 0x6e00) (pc' : t.pc = 0x6e00) (l : Side g 0 s) (r : Side g 0 t) :
-    ∃ u v n (M : Finset (Slot h)), good q ownerStop (.leaf p) s u n ∧ GoodAt p z (fun w : Slot h => w ∈ M) t v n ∧
+    ∃ u v n, ∃ (M : Finset (Slot h)), good q ownerStop (.leaf p) s u n ∧ GoodAt p z (fun w : Slot h => w ∈ M) t v n ∧
       Paired M u v ∧ Cache.Growth q p L M s u ∧ L ⊆ M ∧ n + credit M ≤ 176 + credit L ∧
       ∃ k j : Fin 25, ∃ x ∈ M, ∃ y ∈ M, x = halfSlot o 0 k ∧ y = halfSlot o 1 j ∧ 20 ≤ x.2.val ∧ 20 ≤ y.2.val ∧ Alias29.U2752.Signer.Scan.Stores.Cached.Half (addrOf x) ∧ Alias29.U2752.Signer.Scan.Stores.Cached.Half (addrOf y) ∧
         Linked g (addrOf x) (addrOf y) s u ∧ Linked g (addrOf x) (addrOf y) t v := by

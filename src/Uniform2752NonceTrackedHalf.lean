@@ -36,7 +36,7 @@ theorem fillBothTracked (q : Hash) {g : Hash} (data : TrackedSide q g p o i k L 
     (keyA : s.getReg .x8 = w k.val) (keyB : t.getReg .x8 = w k.val)
     (localA : OfferAt p s) (localB : OfferAt p t)
     (hn : ∀ j < 2, nonce s k.val j < 5) (hd : ∀ j < 2, degree s j ≤ 7) :
-    ∃ u v len (M : Finset (Slot h)), good q ownerStop (.leaf p) s u len ∧ GoodAt p g (fun z : Slot h => z ∈ M) t v len ∧
+    ∃ u v len, ∃ (M : Finset (Slot h)), good q ownerStop (.leaf p) s u len ∧ GoodAt p g (fun z : Slot h => z ∈ M) t v len ∧
       Paired M u v ∧ Cache.Growth q p L M s u ∧ L ⊆ M ∧ halfSlot o i k ∈ M ∧ len + credit M ≤ 72 + credit L ∧
       Filled o.val i.val k.val s u ∧ Filled o.val i.val k.val t v := by
   obtain ⟨x,pre,A⟩ := beginRun q p pcA a keyA

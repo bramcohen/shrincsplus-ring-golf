@@ -38,7 +38,7 @@ theorem pairedTracked (q : Hash) {g : Hash} {p : Place} (tag : Chain.Header p hd
     (left : Live o.val i.val k.val hdr s) (right : Live o.val i.val k.val hdr t)
     (lp : s.pc = pc (9+26*j.val)) (rp : t.pc = pc (9+26*j.val))
     (key : nonce s k.val j.val = n.val) (hd : degree s 1 ≤ 7) :
-    ∃ a b len (M : Finset (Slot h)), good q ownerStop (.leaf p) s a len ∧ GoodAt p g (fun z : Slot h => z ∈ M) t b len ∧
+    ∃ a b len, ∃ (M : Finset (Slot h)), good q ownerStop (.leaf p) s a len ∧ GoodAt p g (fun z : Slot h => z ∈ M) t b len ∧
       Paired M a b ∧ Cache.Growth q p L M s a ∧ L ⊆ M ∧ quarterSlot o i j n ∈ M ∧ halfSlot o i k ∉ M ∧
       len + credit M ≤ 26 + credit L ∧
       Returned o.val i.val k.val j.val n.val s a ∧ Returned o.val i.val k.val j.val n.val t b := by
