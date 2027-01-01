@@ -86,21 +86,28 @@ structure PhysicalPrefixSpec (b : ι → ℚ) where
     ∀ f, (∃ z : D.Ext c, agrees (M.U I c) (rank c) y f (D.labs c z)) →
       Nonempty (D.Local b c (rank c) y f)
 
+/-- Label-bearing `Record` for extension `z : D.Ext c`, keeping `date` and `slot` from
+`rec c x` (which determine `shifted`, `phase`, and `ordinal`) while taking `label := D.labs c z x`
+so labels vary freely across extensions `z` of the same configuration `c`. -/
+def recAt (rec : (ρ → Conf ι) → ι → Record Λ) (c : ρ → Conf ι) (z : D.Ext c) (x : ι) :
+    Record Λ :=
+  { rec c x with label := D.labs c z x }
+
 /-- Concrete `PhysicalPrefixSpec` instantiated with `rank := ordinalRank j N rec tie`,
-`movedLatestOn` for `headLast`, and 5-role `D.Local` witnesses on every unmatched live site. -/
+`movedLatestOn` on the extension-dependent record `D.recAt rec c z` for `headLast`, and
+5-role `D.Local` witnesses on every unmatched live site. -/
 def concretePhysicalSpec (den : M.B = 2048) (j N : ℕ)
     (rec : (ρ → Conf ι) → ι → Record Λ) (tie : (ρ → Conf ι) → ι → ℕ)
     (bound : ∀ c, M.ok I c → ∀ x ∈ M.U I c, tie c x < N)
     (unique : ∀ c, M.ok I c → ∀ x ∈ M.U I c, ∀ y ∈ M.U I c,
       (rec c x).date = (rec c y).date → tie c x = tie c y → x = y)
     (tape : ∀ c, D.Ext c → Tape Λ)
-    (labEq : ∀ c, M.ok I c → ∀ z : D.Ext c, ∀ x, (rec c x).label = D.labs c z x)
-    (ties : ∀ c, M.ok I c → ∀ x ∈ M.U I c, ∀ w ∈ M.U I c,
-      (rec c x).date = (rec c w).date → (rec c x).label = (rec c w).label → x = w)
+    (ties : ∀ c, M.ok I c → ∀ z : D.Ext c, ∀ x ∈ M.U I c, ∀ w ∈ M.U I c,
+      (rec c x).date = (rec c w).date → D.labs c z x = D.labs c z w → x = w)
     (frame : ∀ c, M.ok I c → ∀ z : D.Ext c, ∀ x ∈ M.U I c, ∀ w ∈ M.U I c,
       (rec c x).date < (rec c w).date → (rec c x).date / 4 = (rec c w).date / 4 →
       shifted j (rec c x) = true → shifted j (rec c w) = false →
-        Framed (tape c z) (rec c x) (rec c w))
+        Framed (tape c z) (D.recAt rec c z x) (D.recAt rec c z w))
     (headInU : ∀ c, M.ok I c → ∀ z : D.Ext c, ∀ y ∈ (D.src z.val.1).heads, y ∈ M.U I c)
     (chronoLast : ∀ c, M.ok I c → ∀ z : D.Ext c, ∀ y ∈ (D.src z.val.1).heads,
       latest (M.U I c) (fun x => (rec c x).date) y (D.labs c z) (D.labs c z y) =
@@ -113,9 +120,10 @@ def concretePhysicalSpec (den : M.B = 2048) (j N : ℕ)
   rank := ordinalRank j N rec tie
   inj c ok := D.ordinalRank_inj c (bound c ok) (unique c ok)
   headLast c ok z y hy := by
-    have hinj := D.ordinalRank_inj c (bound c ok) (unique c ok)
-    have hmove := D.movedLatestOn z (tape c z) (rec c) j N (tie c)
-      (bound c ok) hinj (labEq c ok z) (ties c ok) (frame c ok z) (headInU c ok z y hy)
+    have hinj : Set.InjOn (fun x => ordinal j N (D.recAt rec c z x) (tie c x)) (M.U I c) :=
+      D.ordinalRank_inj c (bound c ok) (unique c ok)
+    have hmove := D.movedLatestOn z (tape c z) (D.recAt rec c z) j N (tie c)
+      (bound c ok) hinj (fun _ => rfl) (ties c ok z) (frame c ok z) (headInU c ok z y hy)
     exact hmove.symm.trans (chronoLast c ok z y hy)
   site := site
 
