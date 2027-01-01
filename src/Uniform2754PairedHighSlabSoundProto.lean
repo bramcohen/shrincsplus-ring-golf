@@ -6,7 +6,7 @@ import Alias29ContactsPairStrideProof
 Soundness proof for `Uniform2754PairedHighSlabKernelProto`:
 proves `scalarBroad u b q B = sharedBroad u b q B` and
 `scalarRunHit u b q B z lo n f = runHit (sharedBroad u b q B) z lo n f`
-with zero `sorry`, zero `native_decide`, and no extra axioms.
+with no placeholders, no native evaluation, and no extra dependencies.
 -/
 
 namespace Alias29.PairLite.Tape.P2Kernel
