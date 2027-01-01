@@ -1,27 +1,24 @@
 import Alias29Check10E
 namespace Alias29.Integer.Alias29Check10
+open CheckFast
 set_option maxRecDepth 65000
 set_option maxHeartbeats 90000000
 set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
-def a8 := s7.a
+set_option Elab.async false
+
+def z8 := fetch data 15
+def v8 := Tree.read (fun k => broad 16 10 3 k (memo v7)) z8
+theorem V8 : v8 = uniform 16 10 8 := certifyBroadFast 16 10 7 v7 z8 V7 (by decide +kernel)
 def t8 := fetch data 16
-theorem q8 : Tree.test a8 t8 = true := by
-  apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> decide +kernel
-#print axioms q8
-def s8 := s7.advance data (by decide +kernel) q8
-#print axioms s8
-def a9 := s8.a
+def c8 := Tree.read (uncached 16 10 7 v7 c7) t8
+theorem C8 : c8 = phase 16 10 8 := certifyFast 16 10 7 v7 c7 t8 V7 C7 (by decide +kernel)
+
+def z9 := fetch data 17
+def v9 := Tree.read (fun k => broad 16 10 2 k (memo v8)) z9
+theorem V9 : v9 = uniform 16 10 9 := certifyBroadFast 16 10 8 v8 z9 V8 (by decide +kernel)
 def t9 := fetch data 18
-theorem q9 : Tree.test a9 t9 = true := by
-  apply Tree.join <;> apply Tree.join <;> decide +kernel
-#print axioms q9
-def s9 := s8.advance data (by decide +kernel) q9
-#print axioms s9
-def v9 := s9.v
-def c9 := s9.c
-theorem V9 : v9 = uniform 16 10 9 := s9.V
-theorem C9 : c9 = phase 16 10 9 := s9.C
-#print axioms V9
+def c9 := Tree.read (uncached 16 10 8 v8 c8) t9
+theorem C9 : c9 = phase 16 10 9 := certifyFast 16 10 8 v8 c8 t9 V8 C8 (by decide +kernel)
 #print axioms C9
 end Alias29.Integer.Alias29Check10

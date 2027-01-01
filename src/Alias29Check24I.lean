@@ -5,28 +5,28 @@ set_option maxRecDepth 75000
 set_option maxHeartbeats 95000000
 set_option exponentiation.threshold 1400000
 theorem size1u16 : shapeSafe 24 10 (phase 16 24 1) ∧ singleSafe 24 (uniform 16 24 1) := by
-  rw [←s1.C,←s1.V]
+  rw [←C1,←V1]
   decide +kernel
 theorem size2u16 : shapeSafe 24 9 (phase 16 24 2) ∧ singleSafe 24 (uniform 16 24 2) := by
-  rw [←s2.C,←s2.V]
+  rw [←C2,←V2]
   decide +kernel
 theorem size3u16 : shapeSafe 24 8 (phase 16 24 3) ∧ singleSafe 24 (uniform 16 24 3) := by
-  rw [←s3.C,←s3.V]
+  rw [←C3,←V3]
   decide +kernel
 theorem size4u16 : shapeSafe 24 7 (phase 16 24 4) ∧ singleSafe 24 (uniform 16 24 4) := by
-  rw [←s4.C,←s4.V]
+  rw [←C4,←V4]
   decide +kernel
 theorem size5u16 : shapeSafe 24 6 (phase 16 24 5) ∧ singleSafe 24 (uniform 16 24 5) := by
-  rw [←s5.C,←s5.V]
+  rw [←C5,←V5]
   decide +kernel
 theorem size6u16 : shapeSafe 24 5 (phase 16 24 6) ∧ singleSafe 24 (uniform 16 24 6) := by
-  rw [←s6.C,←s6.V]
+  rw [←C6,←V6]
   decide +kernel
 theorem size7u16 : shapeSafe 24 4 (phase 16 24 7) ∧ singleSafe 24 (uniform 16 24 7) := by
-  rw [←s7.C,←s7.V]
+  rw [←C7,←V7]
   decide +kernel
 theorem size8u16 : shapeSafe 24 3 (phase 16 24 8) ∧ singleSafe 24 (uniform 16 24 8) := by
-  rw [←s8.C,←s8.V]
+  rw [←C8,←V8]
   decide +kernel
 theorem size9u16 : shapeSafe 24 2 (phase 16 24 9) ∧ singleSafe 24 (uniform 16 24 9) := by
   rw [←C9,←V9]

@@ -1,21 +1,18 @@
 # neon-3 handoff
 
 ## Current branch
-- `bramcohen/neon-3-b6-3-fulllow` (branched from `907bcf4ece`, `bramcohen/neon-3-b6-5de-rim`).
+- `bramcohen/neon-3-c3-alias29check` (branched from `e8566377eb`, `bramcohen/neon-3-b6-3-fulllow`).
 
-## Done (B6-3 pushed)
-1. **B6-3 (`Uniform2752FinalPProductFullLowDefs.lean`, `-1.104` MB raw in 1 file)**:
-   - Replaced all 20,559 lines (`1,107,684` B, largest file in the entire closure!) of static `kt0..kt5 : KeyTree` AST literals with constructive `eval% buildKeyTreeFromPlane` directly from `Uniform2754.Small.Packed.Dense.S0..S5.data` (`4,100` B total, `local instance : Lean.ToExpr KeyTree` using `Lean.mkRawNatLit`, core builder verified in Lean 4.33.1).
-   - Zero new proofs; all downstream `FullLowShape0..5` and `FullLowV2` `decide +kernel` checks remain unchanged.
+## Done (C3 pushed)
+1. **C3 (`Alias29CheckFast` from `3cf24a7592` / `9ecaba4110`)**:
+   - Added `src/Alias29CheckFast.lean` (from `3cf24a7592`, 0 forbidden tokens).
+   - Rewrote all 22 loads `q = 07..28` (`154` `Alias29Check{07..28}{A..G}` files + `22` `Alias29Check{07..28}I` files = `176` files) to use `certifyBroadFast`, `certifyFast`, and `finishTwoStagesFast_eq` (preserving all exported `B11`, `result`, `W32.*`, `W64.*`, `V1..V10`, `C1..C10` declarations; `Alias29CheckedStage` dropped from closure).
 2. Static checks:
-   - `SignLogCompleteAssembly2752` closure: `10,925` local modules, `0` missing imports, `DAG_ok=True`, `0` forbidden tokens, `lakefile.toml` globs OK (`26,770` entries).
-   - `python3 tools/build.py --source-size SignLogCompleteAssembly2752`: `48,876,000` B (`46.612` MiB, `-1.104` MB raw vs `907bcf4ece`).
-
-## In progress
-- Running `tools/pack2752.py` on this pushed `bramcohen/neon-3-b6-3-fulllow` SHA, updating `docs/reduction/FullScopeSize2752.md`, and reporting to `primary` (copying `Census:` to `neon-2`).
+   - `SignLogCompleteAssembly2752` closure: `10,925` local modules, `0` missing imports, `DAG_ok=True` (`10925/10925`), `0` forbidden tokens, `lakefile.toml` globs OK (`26,771` entries).
+   - `python3 tools/build.py --source-size SignLogCompleteAssembly2752`: `48,960,545` B (`+83` KB net for `Alias29CheckFast.lean` minus `Alias29CheckedStage` + trimmed `A..G`; C3 is a VM-time cut).
 
 ## Next step
-- Proceed to `C3` (`Alias29CheckFast` from `3cf24a7592` / `9ecaba4110`) and `C2`.
+- Await next assignment from `primary` (ready for `B6-4` `EBankDefs`, `B6-5a Stage 2`, `C2`, `Heavy` byte cuts once `neon-1` reports, or deeper `R1`/`R4` packing).
 
 ## Open questions
 - None.

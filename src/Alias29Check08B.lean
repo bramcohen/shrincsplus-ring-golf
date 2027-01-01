@@ -1,15 +1,17 @@
-import Alias29CheckedStage
 import Alias29Check08A
 namespace Alias29.Integer.Alias29Check08
+open CheckFast
 set_option maxRecDepth 65000
 set_option maxHeartbeats 90000000
 set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
-def s0 : CheckedStage 8 0 := ⟨v0,a0,V0,A0⟩
+set_option Elab.async false
+
+def z1 := fetch data 1
+def v1 := Tree.read (fun k => broad 16 8 10 k (memo v0)) z1
+theorem V1 : v1 = uniform 16 8 1 := certifyBroadFast 16 8 0 v0 z1 V0 (by decide +kernel)
 def t1 := fetch data 2
-theorem q1 : Tree.test a1 t1 = true := by
-  apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> decide +kernel
-#print axioms q1
-def s1 := s0.advance data (by decide +kernel) q1
-#print axioms s1
+def c1 := Tree.read (uncached 16 8 0 v0 a0) t1
+theorem C1 : c1 = phase 16 8 1 := certifyFast 16 8 0 v0 a0 t1 V0 A0 (by decide +kernel)
+#print axioms C1
 end Alias29.Integer.Alias29Check08
