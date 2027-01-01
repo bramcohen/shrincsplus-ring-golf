@@ -35,3 +35,17 @@ integer arithmetic from `caps` and `depthSum` in
 | 4 | 54,916 | 3,514,368 |
 | 5 | 56,420 | 3,610,560 |
 | 6 | 63,620 | 4,071,296 |
+
+## Resumed offers
+
+The transport uses the read sets in OwnerWalkResumeFrame2752. Compose
+the entry-to-offer `MenuSame` from the live state's `Frozen` field
+with the offer-to-resume `MenuSame` from `Done.frame`. Transport
+cache slot contents in the second step and reindex the cache to the
+resumed state using the composed relation. Reuse the same account for
+the store, head banks and held suffix. At the root, the saved snapshot
+restores the node, root, pass and radix, and `Resume.pos` restores the
+packet position. The rebased `Frozen` and retained position follow by
+reflexivity. The available increase of 56 and reserve increase of 38
+are exact values read from `paid_edge` and `reserve`. The new budget
+therefore follows from the two debit equations in the paid callback.
