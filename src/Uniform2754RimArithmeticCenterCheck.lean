@@ -1,7 +1,7 @@
 import Uniform2754RimArithmeticColumn
 import Uniform2754RimArithmeticScaleCenter
 import Uniform2754RimArithmeticEndCenter
-import Uniform2754RimArithmeticEndExact78
+import Uniform2754RimArithmeticEndExact78Share2752
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
 set_option maxHeartbeats 16000000

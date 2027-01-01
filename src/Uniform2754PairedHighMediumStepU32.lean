@@ -1,4 +1,4 @@
-import Uniform2754PairedHighMediumRun
+import Uniform2754PairedHighMediumGen
 namespace Alias29.PairLite.Tape.P2Kernel.M
 set_option maxHeartbeats 260000000
 set_option maxRecDepth 76000

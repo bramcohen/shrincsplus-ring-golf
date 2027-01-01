@@ -1,4 +1,4 @@
-import Uniform2754PairedLowRun17Done
+import Uniform2754PairedLowWidthRun17DoneClosed2752
 import Uniform2754OrdinaryComputed
 import Uniform2754PairedHighIntegrated
 import Uniform2754HeaderLedger

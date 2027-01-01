@@ -1,5 +1,5 @@
 import Uniform2754RimArithmeticReduced
-import Uniform2754RimArithmeticReducedStripeEarly0
+import Uniform2754RimArithmeticReducedTotalsEarly0
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
 noncomputable section
 set_option maxHeartbeats 800000

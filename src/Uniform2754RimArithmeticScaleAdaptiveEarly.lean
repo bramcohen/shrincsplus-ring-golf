@@ -1,5 +1,5 @@
 import Uniform2754RimArithmeticScaleAdaptiveRadius
-import Uniform2754RimArithmeticScaleAdaptiveSupport900
+import Uniform2754RimArithmeticScaleAdaptiveCompact900
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 32000

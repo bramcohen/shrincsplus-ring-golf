@@ -1,4 +1,4 @@
-import Uniform2754OutsideTripleDepleteWholeTable
+import Uniform2754OutsideStoredDepleteWholeTable
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Units
 open Finset Contacts Batch
 open _root_.Alias29.Digest (Ticket)
