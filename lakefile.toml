@@ -1908,6 +1908,7 @@ globs = [
   "AtomRoles",
   "Background",
   "Balance",
+  "BeforePoolReady2752",
   "BillRoll",
   "Binomial",
   "BlockCost",
