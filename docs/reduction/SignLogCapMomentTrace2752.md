@@ -132,6 +132,40 @@ transition as well, using the scan and paid-cut specification of 7.7
 (`LogCap.Loop.scan`, `Loop.paid`, `Loop.reject`) together with first
 hitting above.
 
+## Trace data
+
+The leaves of CERT.3.2 need more than fee and live status. They prove
+against the following single definitions (SignLogCapMomentTraceData2752).
+`tree x` and `mark x` are the witness data of the 7.7 `Witness` at the
+hash `h = extend D ∅ x.2`, taken as functions of the sample.
+
+* `readyOf x = LogCap.Ready z tree h mark`, the ready predicate of the cuts.
+* `liveAt i`, `feeAt i`, `cutState i`: live status, cumulative fee and
+  machine state at cut i.
+* `fsAt i`: at a live cut, a failure history `fs` with
+  `ScanAt z tree h mark fs i j` at the cut state (`fsAt_scanAt`); empty
+  otherwise.
+* `scanQuery i = SaltWire.index z h i`, the scan coordinate, and
+  `scanReply i = h (scanQuery i)`.
+* `physKind i = PhysSelect.kind mark (fsAt i) (scanReply i)`. Its class is
+  `kindAt i` (skip, shared or fresh) and its shared stratum `stratAt i`.
+* `readAt i`: the queries issued in the first `cutTime i` steps
+  (`Asked.calls`). `transcript i : D → Option (BitVec 256)` reveals the
+  reply at each coordinate of D read before cut i. It is a finite type,
+  as `replay_of_unread` needs.
+* `sampleTrace inner` on `Sample D` and `msgTrace m inner` on
+  `D → BitVec 256` package fee, live and kind with any `inner`.
+  `sampleTrace_setup` shows the first is the segment trace of
+  `setupTrace_of_segments`.
+* `onClass τ f dflt c` reads f on a point of class c. `onClass_eq` says
+  it is f y on the class of y when f is constant there. This supplies the
+  class-indexed `q₀ b₀ mark fs` of `replay_of_unread`.
+
+The facts that make these definitions useful are the leaves'
+obligations. They include constancy of live status, fee, mark and fs on
+transcript classes, the unread scan coordinate, and the charges of each
+transition.
+
 ## Lean
 
 `SignLogCapMomentTrace2752` §1 (`Cuts`) defines `cutAt`, `time`,
