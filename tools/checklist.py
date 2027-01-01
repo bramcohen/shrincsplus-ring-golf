@@ -80,6 +80,7 @@ def check_checklist(data: dict) -> tuple[list[str], dict]:
     errors: list[str] = []
     meta = data.get("meta", {})
     root_id = meta.get("root", "CERT")
+    allowed_auditors = set(meta.get("auditors", []))
     groups = data.get("group", [])
     leaves = data.get("leaf", [])
     gates = data.get("gate", [])
@@ -137,8 +138,12 @@ def check_checklist(data: dict) -> tuple[list[str], dict]:
             errors.append(
                 f"leaf {lid}: days_reported={days} exceeds {MAX_LEAF_DAYS} (split via primary)"
             )
-        if lf.get("auditor", "").strip() and lf["auditor"].strip() == lf.get("owner", "").strip():
-            errors.append(f"leaf {lid}: auditor cannot equal owner ({lf['owner']!r})")
+        if lf.get("auditor", "").strip():
+            aud = lf["auditor"].strip()
+            if aud == lf.get("owner", "").strip():
+                errors.append(f"leaf {lid}: auditor cannot equal owner ({lf['owner']!r})")
+            if allowed_auditors and aud not in allowed_auditors:
+                errors.append(f"leaf {lid}: auditor {aud!r} not in meta.auditors ({sorted(allowed_auditors)})")
         if lf.get("job", "").strip() and not lf.get("sha", "").strip():
             errors.append(f"leaf {lid}: job recorded without sha")
         if lf.get("verdict", "").strip() == "SOUND" and not lf.get("sha", "").strip():
@@ -242,6 +247,7 @@ def check_checklist(data: dict) -> tuple[list[str], dict]:
 def render_markdown(data: dict, stats: dict) -> str:
     meta = data.get("meta", {})
     root_id = meta.get("root", "CERT")
+    allowed_auditors = set(meta.get("auditors", []))
     groups = data.get("group", [])
     leaves = data.get("leaf", [])
     gates = data.get("gate", [])
@@ -262,10 +268,12 @@ def render_markdown(data: dict, stats: dict) -> str:
         desc_cache[gid] = out
         return out
 
+    auditors_str = ", ".join(f"`{a}`" for a in meta.get("auditors", [])) or "—"
     lines = [
         "# Lean Proof Checklist (`images2752.Security` & `Certificate`)",
         "",
         f"> Auto-generated from `docs/lean/checklist.toml` (`{meta.get('version', '')}`) via `python3 -B tools/checklist.py --render`.",
+        f"> Active auditors: {auditors_str}.",
         "",
         f"## Headline: **{stats['checked']} / {stats['leaves_total']} leaves checked**",
         "",
