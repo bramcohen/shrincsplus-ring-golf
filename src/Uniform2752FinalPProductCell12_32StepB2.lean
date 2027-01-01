@@ -25,109 +25,23 @@ set_option exponentiation.threshold 100000
 
 
 
-private theorem cSub_eq_3_192 : cN_3 192 = cE_3 192 := by decide +kernel
-private theorem cSub_eq_3_193 : cN_3 193 = cE_3 193 := by decide +kernel
-private theorem cSub_eq_3_194 : cN_3 194 = cE_3 194 := by decide +kernel
-private theorem cSub_eq_3_195 : cN_3 195 = cE_3 195 := by decide +kernel
-private theorem cSub_eq_3_196 : cN_3 196 = cE_3 196 := by decide +kernel
-private theorem cSub_eq_3_197 : cN_3 197 = cE_3 197 := by decide +kernel
-private theorem cSub_eq_3_198 : cN_3 198 = cE_3 198 := by decide +kernel
-private theorem cSub_eq_3_199 : cN_3 199 = cE_3 199 := by decide +kernel
-private theorem cSub_eq_3_200 : cN_3 200 = cE_3 200 := by decide +kernel
-private theorem cSub_eq_3_201 : cN_3 201 = cE_3 201 := by decide +kernel
-private theorem cSub_eq_3_202 : cN_3 202 = cE_3 202 := by decide +kernel
-private theorem cSub_eq_3_203 : cN_3 203 = cE_3 203 := by decide +kernel
-private theorem cSub_eq_3_204 : cN_3 204 = cE_3 204 := by decide +kernel
-private theorem cSub_eq_3_205 : cN_3 205 = cE_3 205 := by decide +kernel
-private theorem cSub_eq_3_206 : cN_3 206 = cE_3 206 := by decide +kernel
-private theorem cSub_eq_3_207 : cN_3 207 = cE_3 207 := by decide +kernel
-private theorem cSub_eq_3_208 : cN_3 208 = cE_3 208 := by decide +kernel
-private theorem cSub_eq_3_209 : cN_3 209 = cE_3 209 := by decide +kernel
-private theorem cSub_eq_3_210 : cN_3 210 = cE_3 210 := by decide +kernel
-private theorem cSub_eq_3_211 : cN_3 211 = cE_3 211 := by decide +kernel
-private theorem cSub_eq_3_212 : cN_3 212 = cE_3 212 := by decide +kernel
-private theorem cSub_eq_3_213 : cN_3 213 = cE_3 213 := by decide +kernel
-private theorem cSub_eq_3_214 : cN_3 214 = cE_3 214 := by decide +kernel
-private theorem cSub_eq_3_215 : cN_3 215 = cE_3 215 := by decide +kernel
-private theorem cSub_eq_3_216 : cN_3 216 = cE_3 216 := by decide +kernel
-private theorem cSub_eq_3_217 : cN_3 217 = cE_3 217 := by decide +kernel
-private theorem cSub_eq_3_218 : cN_3 218 = cE_3 218 := by decide +kernel
-private theorem cSub_eq_3_219 : cN_3 219 = cE_3 219 := by decide +kernel
-private theorem cSub_eq_3_220 : cN_3 220 = cE_3 220 := by decide +kernel
-private theorem cSub_eq_3_221 : cN_3 221 = cE_3 221 := by decide +kernel
-private theorem cSub_eq_3_222 : cN_3 222 = cE_3 222 := by decide +kernel
-private theorem cSub_eq_3_223 : cN_3 223 = cE_3 223 := by decide +kernel
-private theorem cSub_eq_3_224 : cN_3 224 = cE_3 224 := by decide +kernel
-private theorem cSub_eq_3_225 : cN_3 225 = cE_3 225 := by decide +kernel
-private theorem cSub_eq_3_226 : cN_3 226 = cE_3 226 := by decide +kernel
-private theorem cSub_eq_3_227 : cN_3 227 = cE_3 227 := by decide +kernel
-private theorem cSub_eq_3_228 : cN_3 228 = cE_3 228 := by decide +kernel
-private theorem cSub_eq_3_229 : cN_3 229 = cE_3 229 := by decide +kernel
-private theorem cSub_eq_3_230 : cN_3 230 = cE_3 230 := by decide +kernel
-private theorem cSub_eq_3_231 : cN_3 231 = cE_3 231 := by decide +kernel
-private theorem cSub_eq_3_232 : cN_3 232 = cE_3 232 := by decide +kernel
-private theorem cSub_eq_3_233 : cN_3 233 = cE_3 233 := by decide +kernel
-private theorem cSub_eq_3_234 : cN_3 234 = cE_3 234 := by decide +kernel
-private theorem cSub_eq_3_235 : cN_3 235 = cE_3 235 := by decide +kernel
-private theorem cSub_eq_3_236 : cN_3 236 = cE_3 236 := by decide +kernel
-private theorem cSub_eq_3_237 : cN_3 237 = cE_3 237 := by decide +kernel
-private theorem cSub_eq_3_238 : cN_3 238 = cE_3 238 := by decide +kernel
-private theorem cSub_eq_3_239 : cN_3 239 = cE_3 239 := by decide +kernel
-private theorem cSub_eq_3_240 : cN_3 240 = cE_3 240 := by decide +kernel
-private theorem cSub_eq_3_241 : cN_3 241 = cE_3 241 := by decide +kernel
-private theorem cSub_eq_3_242 : cN_3 242 = cE_3 242 := by decide +kernel
-private theorem cSub_eq_3_243 : cN_3 243 = cE_3 243 := by decide +kernel
-private theorem cSub_eq_3_244 : cN_3 244 = cE_3 244 := by decide +kernel
-private theorem cSub_eq_3_245 : cN_3 245 = cE_3 245 := by decide +kernel
-private theorem cSub_eq_3_246 : cN_3 246 = cE_3 246 := by decide +kernel
-private theorem cSub_eq_3_247 : cN_3 247 = cE_3 247 := by decide +kernel
-private theorem cSub_eq_3_248 : cN_3 248 = cE_3 248 := by decide +kernel
-private theorem cSub_eq_3_249 : cN_3 249 = cE_3 249 := by decide +kernel
-private theorem cSub_eq_3_250 : cN_3 250 = cE_3 250 := by decide +kernel
-private theorem cSub_eq_3_251 : cN_3 251 = cE_3 251 := by decide +kernel
-private theorem cSub_eq_3_252 : cN_3 252 = cE_3 252 := by decide +kernel
-private theorem cSub_eq_3_253 : cN_3 253 = cE_3 253 := by decide +kernel
-private theorem cSub_eq_3_254 : cN_3 254 = cE_3 254 := by decide +kernel
-private theorem cSub_eq_3_255 : cN_3 255 = cE_3 255 := by decide +kernel
+private theorem cR_3_192 : PairBank.navEqRange cBank_3 8 cE_3 192 8 = true := by decide +kernel
+private theorem cR_3_200 : PairBank.navEqRange cBank_3 8 cE_3 200 8 = true := by decide +kernel
+private theorem cR_3_208 : PairBank.navEqRange cBank_3 8 cE_3 208 8 = true := by decide +kernel
+private theorem cR_3_216 : PairBank.navEqRange cBank_3 8 cE_3 216 8 = true := by decide +kernel
+private theorem cR_3_224 : PairBank.navEqRange cBank_3 8 cE_3 224 8 = true := by decide +kernel
+private theorem cR_3_232 : PairBank.navEqRange cBank_3 8 cE_3 232 8 = true := by decide +kernel
+private theorem cR_3_240 : PairBank.navEqRange cBank_3 8 cE_3 240 8 = true := by decide +kernel
+private theorem cR_3_248 : PairBank.navEqRange cBank_3 8 cE_3 248 8 = true := by decide +kernel
+private theorem cRange_3_192 : PairBank.navEqRange cBank_3 8 cE_3 192 64 = true :=
+  PairBank.navEqRange_join8 192 8 cR_3_192 cR_3_200 cR_3_208 cR_3_216 cR_3_224 cR_3_232 cR_3_240 cR_3_248
 
 
 private theorem cBank_3_eq :
     cBank_3 = buildContractBank 12 32 9 15 3 stateBankCell sharedEBank
       panelOnes panelMask bank4_12_32 :=
-  (PairBank.eq_build_of_navOK cLeaf_3 7 8 256 cBank_3 rfl (by decide +kernel)
-    ⟨cSub_eq_3_0, cSub_eq_3_1, cSub_eq_3_2, cSub_eq_3_3, cSub_eq_3_4, cSub_eq_3_5, cSub_eq_3_6, cSub_eq_3_7,
-     cSub_eq_3_8, cSub_eq_3_9, cSub_eq_3_10, cSub_eq_3_11, cSub_eq_3_12, cSub_eq_3_13, cSub_eq_3_14, cSub_eq_3_15,
-     cSub_eq_3_16, cSub_eq_3_17, cSub_eq_3_18, cSub_eq_3_19, cSub_eq_3_20, cSub_eq_3_21, cSub_eq_3_22, cSub_eq_3_23,
-     cSub_eq_3_24, cSub_eq_3_25, cSub_eq_3_26, cSub_eq_3_27, cSub_eq_3_28, cSub_eq_3_29, cSub_eq_3_30, cSub_eq_3_31,
-     cSub_eq_3_32, cSub_eq_3_33, cSub_eq_3_34, cSub_eq_3_35, cSub_eq_3_36, cSub_eq_3_37, cSub_eq_3_38, cSub_eq_3_39,
-     cSub_eq_3_40, cSub_eq_3_41, cSub_eq_3_42, cSub_eq_3_43, cSub_eq_3_44, cSub_eq_3_45, cSub_eq_3_46, cSub_eq_3_47,
-     cSub_eq_3_48, cSub_eq_3_49, cSub_eq_3_50, cSub_eq_3_51, cSub_eq_3_52, cSub_eq_3_53, cSub_eq_3_54, cSub_eq_3_55,
-     cSub_eq_3_56, cSub_eq_3_57, cSub_eq_3_58, cSub_eq_3_59, cSub_eq_3_60, cSub_eq_3_61, cSub_eq_3_62, cSub_eq_3_63,
-     cSub_eq_3_64, cSub_eq_3_65, cSub_eq_3_66, cSub_eq_3_67, cSub_eq_3_68, cSub_eq_3_69, cSub_eq_3_70, cSub_eq_3_71,
-     cSub_eq_3_72, cSub_eq_3_73, cSub_eq_3_74, cSub_eq_3_75, cSub_eq_3_76, cSub_eq_3_77, cSub_eq_3_78, cSub_eq_3_79,
-     cSub_eq_3_80, cSub_eq_3_81, cSub_eq_3_82, cSub_eq_3_83, cSub_eq_3_84, cSub_eq_3_85, cSub_eq_3_86, cSub_eq_3_87,
-     cSub_eq_3_88, cSub_eq_3_89, cSub_eq_3_90, cSub_eq_3_91, cSub_eq_3_92, cSub_eq_3_93, cSub_eq_3_94, cSub_eq_3_95,
-     cSub_eq_3_96, cSub_eq_3_97, cSub_eq_3_98, cSub_eq_3_99, cSub_eq_3_100, cSub_eq_3_101, cSub_eq_3_102, cSub_eq_3_103,
-     cSub_eq_3_104, cSub_eq_3_105, cSub_eq_3_106, cSub_eq_3_107, cSub_eq_3_108, cSub_eq_3_109, cSub_eq_3_110, cSub_eq_3_111,
-     cSub_eq_3_112, cSub_eq_3_113, cSub_eq_3_114, cSub_eq_3_115, cSub_eq_3_116, cSub_eq_3_117, cSub_eq_3_118, cSub_eq_3_119,
-     cSub_eq_3_120, cSub_eq_3_121, cSub_eq_3_122, cSub_eq_3_123, cSub_eq_3_124, cSub_eq_3_125, cSub_eq_3_126, cSub_eq_3_127,
-     cSub_eq_3_128, cSub_eq_3_129, cSub_eq_3_130, cSub_eq_3_131, cSub_eq_3_132, cSub_eq_3_133, cSub_eq_3_134, cSub_eq_3_135,
-     cSub_eq_3_136, cSub_eq_3_137, cSub_eq_3_138, cSub_eq_3_139, cSub_eq_3_140, cSub_eq_3_141, cSub_eq_3_142, cSub_eq_3_143,
-     cSub_eq_3_144, cSub_eq_3_145, cSub_eq_3_146, cSub_eq_3_147, cSub_eq_3_148, cSub_eq_3_149, cSub_eq_3_150, cSub_eq_3_151,
-     cSub_eq_3_152, cSub_eq_3_153, cSub_eq_3_154, cSub_eq_3_155, cSub_eq_3_156, cSub_eq_3_157, cSub_eq_3_158, cSub_eq_3_159,
-     cSub_eq_3_160, cSub_eq_3_161, cSub_eq_3_162, cSub_eq_3_163, cSub_eq_3_164, cSub_eq_3_165, cSub_eq_3_166, cSub_eq_3_167,
-     cSub_eq_3_168, cSub_eq_3_169, cSub_eq_3_170, cSub_eq_3_171, cSub_eq_3_172, cSub_eq_3_173, cSub_eq_3_174, cSub_eq_3_175,
-     cSub_eq_3_176, cSub_eq_3_177, cSub_eq_3_178, cSub_eq_3_179, cSub_eq_3_180, cSub_eq_3_181, cSub_eq_3_182, cSub_eq_3_183,
-     cSub_eq_3_184, cSub_eq_3_185, cSub_eq_3_186, cSub_eq_3_187, cSub_eq_3_188, cSub_eq_3_189, cSub_eq_3_190, cSub_eq_3_191,
-     cSub_eq_3_192, cSub_eq_3_193, cSub_eq_3_194, cSub_eq_3_195, cSub_eq_3_196, cSub_eq_3_197, cSub_eq_3_198, cSub_eq_3_199,
-     cSub_eq_3_200, cSub_eq_3_201, cSub_eq_3_202, cSub_eq_3_203, cSub_eq_3_204, cSub_eq_3_205, cSub_eq_3_206, cSub_eq_3_207,
-     cSub_eq_3_208, cSub_eq_3_209, cSub_eq_3_210, cSub_eq_3_211, cSub_eq_3_212, cSub_eq_3_213, cSub_eq_3_214, cSub_eq_3_215,
-     cSub_eq_3_216, cSub_eq_3_217, cSub_eq_3_218, cSub_eq_3_219, cSub_eq_3_220, cSub_eq_3_221, cSub_eq_3_222, cSub_eq_3_223,
-     cSub_eq_3_224, cSub_eq_3_225, cSub_eq_3_226, cSub_eq_3_227, cSub_eq_3_228, cSub_eq_3_229, cSub_eq_3_230, cSub_eq_3_231,
-     cSub_eq_3_232, cSub_eq_3_233, cSub_eq_3_234, cSub_eq_3_235, cSub_eq_3_236, cSub_eq_3_237, cSub_eq_3_238, cSub_eq_3_239,
-     cSub_eq_3_240, cSub_eq_3_241, cSub_eq_3_242, cSub_eq_3_243, cSub_eq_3_244, cSub_eq_3_245, cSub_eq_3_246, cSub_eq_3_247,
-     cSub_eq_3_248, cSub_eq_3_249, cSub_eq_3_250, cSub_eq_3_251, cSub_eq_3_252, cSub_eq_3_253, cSub_eq_3_254, cSub_eq_3_255,
-     trivial⟩).trans
+  (PairBank.eq_build_of_navEqRange cLeaf_3 7 8 256 cBank_3 rfl (by decide +kernel)
+    (PairBank.navEqRange_join4 0 64 cRange_3_0 cRange_3_64 cRange_3_128 cRange_3_192)).trans
     (buildContractBankFast_eq 12 32 9 15 3 stateBankCell sharedEBank
       panelOnes panelMask bank4_12_32)
 
@@ -141,50 +55,17 @@ private theorem bank3_noSentinel10 : bank3_12_32.noSentinel10 = true := by
 private abbrev sLeaf_3 : ℕ → ℕ × ℕ :=
   checkedStepLeaf 12 32 9 15 rad12_32 quota12_32 stateBankCell 3 cBank_3
 
-private abbrev sN_3 (i : ℕ) : PairBank := bank3_12_32.nav 5 i
 private abbrev sE_3 (i : ℕ) : PairBank := PairBank.build sLeaf_3 6 i 32
 
-private theorem sSub_3_0 : sN_3 0 = sE_3 0 := by decide +kernel
-private theorem sSub_3_1 : sN_3 1 = sE_3 1 := by decide +kernel
-private theorem sSub_3_2 : sN_3 2 = sE_3 2 := by decide +kernel
-private theorem sSub_3_3 : sN_3 3 = sE_3 3 := by decide +kernel
-private theorem sSub_3_4 : sN_3 4 = sE_3 4 := by decide +kernel
-private theorem sSub_3_5 : sN_3 5 = sE_3 5 := by decide +kernel
-private theorem sSub_3_6 : sN_3 6 = sE_3 6 := by decide +kernel
-private theorem sSub_3_7 : sN_3 7 = sE_3 7 := by decide +kernel
-private theorem sSub_3_8 : sN_3 8 = sE_3 8 := by decide +kernel
-private theorem sSub_3_9 : sN_3 9 = sE_3 9 := by decide +kernel
-private theorem sSub_3_10 : sN_3 10 = sE_3 10 := by decide +kernel
-private theorem sSub_3_11 : sN_3 11 = sE_3 11 := by decide +kernel
-private theorem sSub_3_12 : sN_3 12 = sE_3 12 := by decide +kernel
-private theorem sSub_3_13 : sN_3 13 = sE_3 13 := by decide +kernel
-private theorem sSub_3_14 : sN_3 14 = sE_3 14 := by decide +kernel
-private theorem sSub_3_15 : sN_3 15 = sE_3 15 := by decide +kernel
-private theorem sSub_3_16 : sN_3 16 = sE_3 16 := by decide +kernel
-private theorem sSub_3_17 : sN_3 17 = sE_3 17 := by decide +kernel
-private theorem sSub_3_18 : sN_3 18 = sE_3 18 := by decide +kernel
-private theorem sSub_3_19 : sN_3 19 = sE_3 19 := by decide +kernel
-private theorem sSub_3_20 : sN_3 20 = sE_3 20 := by decide +kernel
-private theorem sSub_3_21 : sN_3 21 = sE_3 21 := by decide +kernel
-private theorem sSub_3_22 : sN_3 22 = sE_3 22 := by decide +kernel
-private theorem sSub_3_23 : sN_3 23 = sE_3 23 := by decide +kernel
-private theorem sSub_3_24 : sN_3 24 = sE_3 24 := by decide +kernel
-private theorem sSub_3_25 : sN_3 25 = sE_3 25 := by decide +kernel
-private theorem sSub_3_26 : sN_3 26 = sE_3 26 := by decide +kernel
-private theorem sSub_3_27 : sN_3 27 = sE_3 27 := by decide +kernel
-private theorem sSub_3_28 : sN_3 28 = sE_3 28 := by decide +kernel
-private theorem sSub_3_29 : sN_3 29 = sE_3 29 := by decide +kernel
-private theorem sSub_3_30 : sN_3 30 = sE_3 30 := by decide +kernel
-private theorem sSub_3_31 : sN_3 31 = sE_3 31 := by decide +kernel
+private theorem sR_3_0 : PairBank.navEqRange bank3_12_32 5 sE_3 0 8 = true := by decide +kernel
+private theorem sR_3_8 : PairBank.navEqRange bank3_12_32 5 sE_3 8 8 = true := by decide +kernel
+private theorem sR_3_16 : PairBank.navEqRange bank3_12_32 5 sE_3 16 8 = true := by decide +kernel
+private theorem sR_3_24 : PairBank.navEqRange bank3_12_32 5 sE_3 24 8 = true := by decide +kernel
 
 private theorem bank3_eq_checked :
     bank3_12_32 = PairBank.build sLeaf_3 (stateBankDepth 9) 0 1 :=
-  PairBank.eq_build_of_navOK sLeaf_3 6 5 32 bank3_12_32 rfl (by decide +kernel)
-    ⟨sSub_3_0, sSub_3_1, sSub_3_2, sSub_3_3, sSub_3_4, sSub_3_5, sSub_3_6, sSub_3_7,
-     sSub_3_8, sSub_3_9, sSub_3_10, sSub_3_11, sSub_3_12, sSub_3_13, sSub_3_14, sSub_3_15,
-     sSub_3_16, sSub_3_17, sSub_3_18, sSub_3_19, sSub_3_20, sSub_3_21, sSub_3_22, sSub_3_23,
-     sSub_3_24, sSub_3_25, sSub_3_26, sSub_3_27, sSub_3_28, sSub_3_29, sSub_3_30, sSub_3_31,
-     trivial⟩
+  PairBank.eq_build_of_navEqRange sLeaf_3 6 5 32 bank3_12_32 rfl (by decide +kernel)
+    (PairBank.navEqRange_join4 0 8 sR_3_0 sR_3_8 sR_3_16 sR_3_24)
 
 theorem wf_ok_3 :
     checkRange 0 2002 (checkWellFormedAt 12 stateBankCell 3 bank3_12_32) = true :=
