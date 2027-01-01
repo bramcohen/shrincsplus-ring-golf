@@ -36,7 +36,7 @@ open RiscvZkvm.Rv64
 open Physical (Slot)
 open Count (Snapshot Ordered)
 open _root_.Alias29.U2752 (legacy2752)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid NormalizedOffer deterministic_normalized_observation)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid ReturnedOffer NormalizedOffer deterministic_normalized_observation)
 open ReturnChoice.Source (EligiblePaid)
 
 variable (input : ShrincsGolf.Input legacy2752.sizes .sign)
@@ -46,13 +46,19 @@ def offerInputs : OwnerInputs (Member F T a D R) :=
   { f.withCarry input offerCarry with
     higher := fun t p => ∃ x : Paid, x.p = p ∧ EligiblePaid t.val.2.1.1 (ordinaryHash t) x }
 
-theorem paidInactiveSuccessOfObservation (hb : Bank.book ⊆ D) (Q : ℕ)
+theorem offered_to_eligiblePaid (hb : Bank.book ⊆ D) (Q : ℕ)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
-    (inside : trialSites a Q ⊆ D) (obs : NormalizedOffer input) :
-    PaidInactiveSuccess d (offerInputs input f) hb Q sites back inside := by
-  unfold PaidInactiveSuccess
-  intro rs z ok p t w _ out
+    (inside : trialSites a Q ⊆ D) :
+    let rs := directRows d hb
+    ∀ (z : carrier rs Q sites × Half × Half)
+      (ok : (installedDraw rs Q sites back).usable z.1) (p : P),
+      let t := indexAt rs Q sites back ⟨z.1,ok⟩
+      let w := runTrial rs Q sites back inside z
+      Offered w.sk w.h p →
+        ∃ (x : Paid) (v u : MachineState), x.sk = w.sk ∧ x.h = w.h ∧ x.p = p ∧
+          ReturnedOffer x v u ∧ EligiblePaid t.val.2.1.1 (ordinaryHash t) x := by
+  intro rs z ok p t w out
   let B := installedDraw rs Q sites back
   let ω : {o // B.usable o} := ⟨z.1,ok⟩
   have attach : Attached (compiled rs Q t).menu (rs t).seed (ordinaryHash t)
@@ -68,7 +74,20 @@ theorem paidInactiveSuccessOfObservation (hb : Bank.book ⊆ D) (Q : ℕ)
     exact ⟨TopReplay.trueLeaf attach keep hb coeff rfl,coeff,
       TopReplay.scheduled attach keep hb rfl,fun _ h =>
         DirectGate.read attach keep hb
-          (directFixed (paidOrderedData d (offerInputs input f) hb Q) hb Q t) h⟩
+          (directFixed d hb Q t) h⟩
+  exact ⟨x,v,u,sk,hash,rfl,ret,el⟩
+
+#print axioms offered_to_eligiblePaid
+
+theorem paidInactiveSuccessOfObservation (hb : Bank.book ⊆ D) (Q : ℕ)
+    (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
+    (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
+    (inside : trialSites a Q ⊆ D) (obs : NormalizedOffer input) :
+    PaidInactiveSuccess d (offerInputs input f) hb Q sites back inside := by
+  unfold PaidInactiveSuccess
+  intro rs z ok p t w _ out
+  obtain ⟨x,v,u,sk,hash,rfl,ret,el⟩ := offered_to_eligiblePaid
+    (paidOrderedData d (offerInputs input f) hb Q) hb Q sites back inside z ok p out
   obtain ⟨seek,high,_⟩ := ownerStartAt_spec input x.p (offerCarry t x.p)
   rw [offerCarry_eq el] at seek
   have up : (offerInputs input f).higher t x.p := ⟨x,rfl,el⟩
