@@ -44,13 +44,11 @@ types. The absence of extra axioms does not discharge theorem parameters.
 [Uniform2752CertificateReader](../../src/Uniform2752CertificateReader.lean)
 takes the call family from the type of `ConcreteDirectSpec`. Its
 `certificate_issued` uses the same member table and back table as the grid.
-The spec fields `h_catalog`, `h_act_sub`, `h_excl` and `h_prod` remain gaps.
-This module depends on the upstream paid-call migration and is separate
-from the certificate probe.
+The migrated spec takes `h_issued` directly. Its remaining fields are listed below.
 
 `certificate_bounds` supplies R.13.ASM for every panel from the same spec. The direct spec is still required.
 
-`certificate_transfer` takes that same spec and uses `S.transfer` with `X := S.B.score a Q`. No separate score equality is assumed.
+`certificate_transfer_of_spec` takes that same spec and uses `S.transfer` with `X := S.B.score a Q`. No separate score equality is assumed.
 
 The standalone `reader_of_certificate_leaves` returns the quantified
 reader input of the fixed-cycle theorem. Its arguments `r01_domain`
@@ -238,3 +236,13 @@ are gaps until supplied on that same population.
 For winner populations, winnerSpecEvidence covers h_issued and
 h_direct_agree and winnerSpecRanks covers h_rank_ev. These results
 require the matching ordered population.
+
+## L.3.2 supplier search
+
+Measured by searching bundle ba53977386 for SourceCheck, LedgerTests
+and fastJointKernel. The gap in integrated is a single place and menu
+per load, chosen before quantifying over selected cases. FixedCase.source
+gives a varyingSource for a case-specific traceMenu. liveOfFixed also
+requires a hit. fixedOfLedgers itself needs LedgerTests. The equality
+fastJointKernel_eq identifies kernels only. None of these provides the
+shared witnesses and all selected SourceCheck proofs of CertificateSources.
