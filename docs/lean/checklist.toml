@@ -101,6 +101,11 @@ children = [
 ]
 
 [[group]]
+id = "CERT.3.2.7"
+title = "hshared_s prefix price & closing-transition leaves (census 7.8.6.1-3)"
+children = ["CERT.3.2.7.0", "CERT.3.2.7.C", "CERT.3.2.7.K", "CERT.3.2.7.U"]
+
+[[group]]
 id = "CERT.7"
 title = "Certificate.security (Uniform2752FinalAssembly2752: 22 inputs + size-chain)"
 children = ["R", "L", "H", "S", "CERT.7.ASM"]
@@ -137,6 +142,11 @@ children = [
   "R.1", "R.2", "R.3", "R.4", "R.5", "R.6", "R.7",
   "R.8", "R.9", "R.10", "R.11", "R.12", "R.13", "R.14",
 ]
+
+[[group]]
+id = "R.12"
+title = "Installed source + TagLeafProjection constructed together before S (g6r7 math, astra-w22 Lean)"
+children = ["R.12.1", "R.12.2", "R.12.3", "R.12.4", "R.12.5", "R.12.ASM"]
 
 [[group]]
 id = "R.13"
@@ -504,7 +514,7 @@ id = "CERT.3.2.5"
 module = "SignLogCapMomentReplay2752"
 theorem = "shared_of_unread"
 statement = "Replay stratum witness and shared_of_unread moment transfer (census 7.8.6; M-1 lift SignLogCapMomentLift2752 SOUND by opus-e1 @ 2b597bf710, consumes hshared_s)"
-premises = ["CERT.3.2.3", "CERT.3.2.4", "CERT.3.2.7"]
+premises = ["CERT.3.2.3", "CERT.3.2.4", "CERT.3.2.7.0"]
 owner = "neon-1"
 est_days = 1.0
 sha = "2b597bf710"
@@ -695,13 +705,53 @@ auditor = "neon-3"
 verdict = "SOUND"
 
 [[leaf]]
-id = "CERT.3.2.7"
+id = "CERT.3.2.7.0"
 module = "SignLogCapMomentShared2752"
 theorem = "hshared_s_prefix_price"
-statement = "hshared_s prefix price (hshared_kind @ 1e4f735758; NextCut & Tail reducers @ 95bc1a8e85 Codex-Gates conditional SOUND; concrete htail_fiber OPEN; hclosing true on paper SignLogCapClosing2752.md, Lean by g6r7)"
-premises = ["CERT.3.2.1", "CERT.3.2.R", "CERT.3.2.CH"]
+statement = "hshared_s prefix price assembly (hshared_kind @ 1e4f735758; NextCut & Tail reducers @ 95bc1a8e85 Codex-Gates conditional SOUND; concrete htail_fiber OPEN)"
+premises = ["CERT.3.2.1", "CERT.3.2.R", "CERT.3.2.CH", "CERT.3.2.7.C", "CERT.3.2.7.K", "CERT.3.2.7.U"]
 owner = "opus-d1"
 est_days = 1.0
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.7.C"
+module = "SignLogCapClosing2752"
+theorem = "hclosing"
+statement = "hclosing closing-transition bound (paper SignLogCapClosing2752.md SOUND by astra-w19; Lean astra-w20 @ f17097834f, neon-1 audit pending)"
+premises = ["CERT.3.2.1"]
+owner = "astra-w20"
+est_days = 0.75
+sha = "f17097834f"
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.7.K"
+module = "SignLogCapMomentKey2752"
+theorem = "hkey"
+statement = "hkey key-conditioning bound (paper SignLogCapMomentKey2752.md, g6r7; Lean unowned)"
+premises = ["CERT.3.2.1"]
+owner = ""
+est_days = 0.75
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.7.U"
+module = "SignLogCapMomentUnread2752"
+theorem = "hunread"
+statement = "hunread unread-query bound restricted to live-witness classes (SignLogScanUnread2752.md; repair in progress by g6r7; Lean unowned)"
+premises = ["CERT.3.2.1"]
+owner = ""
+est_days = 0.75
+risk = "RESTRICTED: hunread restricted to live-witness classes (SignLogScanUnread2752.md; repair in progress by g6r7)"
 sha = ""
 job = ""
 auditor = ""
@@ -751,7 +801,7 @@ id = "CERT.3.2.ASM"
 module = "SignLogCapMomentLift2752"
 theorem = "sign_price_of_msg_traces"
 statement = "Conditional moment assembly: StageLaws/Replay/OwnerCost/SetupTrace + keygen path/moment -> (𝔼 m, signer.signPrice sk m) ≤ (2 : ℝ)^16 (2b597bf710)"
-premises = ["CERT.3.1.2", "CERT.8.2.1", "CERT.3.2.1", "CERT.3.2.2", "CERT.3.2.3", "CERT.3.2.4", "CERT.3.2.5", "CERT.3.2.6.0", "CERT.3.2.7", "CERT.3.2.T", "CERT.3.2.8", "CERT.3.2.9"]
+premises = ["CERT.3.1.2", "CERT.8.2.1", "CERT.3.2.1", "CERT.3.2.2", "CERT.3.2.3", "CERT.3.2.4", "CERT.3.2.5", "CERT.3.2.6.0", "CERT.3.2.7.0", "CERT.3.2.T", "CERT.3.2.8", "CERT.3.2.9"]
 owner = "neon-1"
 est_days = 0.75
 sha = "2b597bf710"
@@ -781,7 +831,7 @@ theorem = "images2752_security_of_inputs"
 statement = "CERT.7 assembly: Alias29.U2752.images2752.Security from 22 inputs + int3 size-chain (R.7 caveat: preparedReader and physicalReader must be instantiated at constant rows Ut₀ hb C)"
 premises = [
   "R.1", "R.2", "R.3", "R.4", "R.5", "R.6", "R.7",
-  "R.8", "R.9", "R.10", "R.11", "R.12", "R.13.ASM", "R.14.ASM",
+  "R.8", "R.9", "R.10", "R.11", "R.12.ASM", "R.13.ASM", "R.14.ASM",
   "L.1.ASM", "L.2.ASM", "L.3.ASM", "L.4.ASM",
   "H.1.ASM", "H.2.ASM", "H.3.ASM", "H.4.ASM",
   "S.1", "S.2", "S.3",
@@ -931,14 +981,14 @@ verdict = ""
 id = "CERT.8.2.4.1"
 module = "SignLogCapWalkEdgeSeekTip2752"
 theorem = "edge_seek"
-statement = "edge_seek (Codex Cedar SOUND @ 810c4da2c8) & edge_tip (#558 fix pushed at neon-3-walk-edges @ 446e5739a3, awaiting re-audit)"
+statement = "edge_seek (Codex Cedar SOUND) & edge_tip (astra-w19 SOUND as explicit local contract with tab/degree entry premises as named inputs @ 446e5739a3)"
 premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
 owner = "neon-3"
 est_days = 1.0
 sha = "446e5739a3"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "astra-w19"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.2.4.2"
@@ -1194,13 +1244,79 @@ auditor = "astra-w19"
 verdict = "SOUND"
 
 [[leaf]]
-id = "R.12"
-module = "Uniform2752ReaderInputs2752"
-theorem = "TagLeafProjection.panels"
-statement = "Concrete TagLeafProjection (carry, coins, pk, desk) producing panels : T.B → PhysicalTag SignerLog.sub.sizes Empty (census 1.1.1.12; carbon-2 math + astra-w22 Lean)"
+id = "R.12.1"
+module = "ReaderTagLeafProjection2752"
+theorem = "key_tree_opening_id"
+statement = "Visible-history condition 1: key/tree/opening identification for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)"
 premises = ["R.8", "R.13.2.2"]
 owner = "astra-w22"
-est_days = 1.0
+est_days = 0.75
+risk = "REFUTED under W: start identification refuted (ReaderWinnerOpening2752.md on main; repair in progress by g6r7)"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.12.2"
+module = "ReaderTagLeafProjection2752"
+theorem = "pw_consistency"
+statement = "Visible-history condition 2: P/W consistency for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)"
+premises = ["R.12.1"]
+owner = "astra-w22"
+est_days = 0.75
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.12.3"
+module = "ReaderTagLeafProjection2752"
+theorem = "action_feasibility"
+statement = "Visible-history condition 3: action feasibility for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)"
+premises = ["R.12.1"]
+owner = "astra-w22"
+est_days = 0.75
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.12.4"
+module = "ReaderTagLeafProjection2752"
+theorem = "balance_condition"
+statement = "Visible-history condition 4: balance condition for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)"
+premises = ["R.12.2", "R.12.3"]
+owner = "astra-w22"
+est_days = 0.75
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.12.5"
+module = "ReaderTagLeafProjection2752"
+theorem = "mark_coverage"
+statement = "Visible-history condition 5: mark coverage for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)"
+premises = ["R.12.1"]
+owner = "astra-w22"
+est_days = 0.75
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.12.ASM"
+module = "ReaderTagLeafProjection2752"
+theorem = "installed_source_and_projection"
+statement = "R.12 assembly: construct installed source and TagLeafProjection together before S satisfying visible-history conditions (replaces vacuous defaultTagLeafProjection; g6r7 math, astra-w22 Lean; pending paidBase interface update d483a0a17f / 17b738a508 held on g6r7 audit + VM build)"
+premises = ["R.8", "R.13.2.2", "R.12.1", "R.12.2", "R.12.3", "R.12.4", "R.12.5"]
+owner = "astra-w22"
+est_days = 0.5
 sha = ""
 job = ""
 auditor = ""
@@ -1249,8 +1365,8 @@ verdict = ""
 id = "R.13.3"
 module = "ReaderInstalledSuffixBill2752"
 theorem = "remainingReaderHypotheses_of_spec"
-statement = "Conditional reducer from ConcreteDirectSpec (spec.h_η_off, h_suffix_fee, h_suffix_hit still open; 0f43ad445d)"
-premises = ["R.12", "R.13.2.2", "R.13.5.1"]
+statement = "Conditional reducer from ConcreteDirectSpec (spec.h_η_off, h_suffix_fee, h_suffix_hit still open; 0f43ad445d; pending paidBase interface update d483a0a17f / 17b738a508 held on g6r7 audit + VM build)"
+premises = ["R.12.ASM", "R.13.2.2", "R.13.5.1"]
 owner = "neon-3"
 est_days = 1.0
 sha = "0f43ad445d"
@@ -1301,11 +1417,11 @@ verdict = ""
 id = "R.13.4.4"
 module = "Uniform2752NonceWinnerEvidence"
 theorem = "winnerEvidence"
-statement = "IssuedEvidence for paidOrderedRows (reachedReplay_offer / winnerEvidence) without routedRows (astra-w23-normalized @ 0f5a48fede; B1/B2/B3 + Trap W3 per carbon-3 77500d574c)"
+statement = "IssuedEvidence for paidOrderedRows (reachedReplay_offer / winnerEvidence; astra-w23 @ f18f98d6b4 + winnerAgreement; only MarkedPair.lean:62,66 MemberTab.tab fix left per carbon-3 c9405c9dc3)"
 premises = ["R.13.4.2"]
 owner = "astra-w23"
 est_days = 1.0
-sha = "0f5a48fede"
+sha = "f18f98d6b4"
 job = ""
 auditor = ""
 verdict = ""
@@ -1523,10 +1639,11 @@ verdict = "SOUND"
 id = "R.14.1"
 module = "ReaderMenuMaskStable2752"
 theorem = "concrete_columnLaw"
-statement = "7-layer liveCount stability on DirectData/directRows feeding columnLaw_of_fiber_shift (K3)"
+statement = "7-layer liveCount stability on DirectData/directRows feeding columnLaw_of_fiber_shift (K3; carbon-3 Sec 7.2 @ c9405c9dc3)"
 premises = ["R.13.2.2"]
 owner = "astra-w21"
 est_days = 1.0
+risk = "REFUTED: installedGate.T double write at deepQuery (l,0,0) and (l,1,0) (ReaderColumnInputs2752.md on main; repair in progress by g6r7)"
 sha = ""
 job = ""
 auditor = ""

@@ -3,7 +3,7 @@
 > Auto-generated from `docs/lean/checklist.toml` (`stage-ii-v3`) via `python3 -B tools/checklist.py --render`.
 > Active auditors: `opus-b1`, `opus-g1`, `opus-e1`, `neon-3`, `astra-w19`, `bramcohen-w8`, `astra-w22`, `Codex Cedar`, `Codex-Gates`, `g6r7`.
 
-## Headline: **0 / 128 leaves checked**
+## Headline: **0 / 136 leaves checked**
 
 Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each). Groups are for tree organization only and are checked automatically when all their descendant leaves are checked.
 
@@ -11,10 +11,10 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | :--- | ---: | :--- |
 | **Checked** | **0** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
-| Audited (awaiting VM build) | 74 | Written + audited `SOUND`, VM job not yet recorded |
+| Audited (awaiting VM build) | 75 | Written + audited `SOUND`, VM job not yet recorded |
 | Written (awaiting VM + audit) | 30 | Written at a recorded `sha`, neither VM-built nor audited |
-| Unwritten | 24 | Not yet written (or only a premise pass-through) |
-| **Total leaves** | **128** | Organized under 34 grouping nodes rooted at `CERT` |
+| Unwritten | 31 | Not yet written (or only a premise pass-through) |
+| **Total leaves** | **136** | Organized under 36 grouping nodes rooted at `CERT` |
 
 ## Gates
 
@@ -26,7 +26,15 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | `GATE.memory` | Peak <= 24 GiB for whole build with lake running 2 jobs (each module <= 11 GiB on Linux) | RISK: six current modules over 11 GiB (astra-w17 list); splits assigned to astra-w17 and Amine | `primary` | **FAIL** |
 | `GATE.axioms` | Zero sorryAx, zero forbidden keywords (incl. comments), only standard axioms (propext, Classical.choice, Quot.sound), and skipKernelTC verified off at packaging | RISK: shrincs_block (236 modules) has skipKernelTC=true in packer; neon-3 measuring cost of keeping kernel on; venue-recheck question on #554 | `opus-b1` | **FAIL** |
 
-## Unowned Leaves (9)
+## At-Risk / Refuted Leaves (3)
+
+| Leaf ID | Owner | Module.Theorem | Risk / Refutation |
+| :--- | :--- | :--- | :--- |
+| `CERT.3.2.7.U` | — | `SignLogCapMomentUnread2752.hunread` | RESTRICTED: hunread restricted to live-witness classes (SignLogScanUnread2752.md; repair in progress by g6r7) |
+| `R.12.1` | `astra-w22` | `ReaderTagLeafProjection2752.key_tree_opening_id` | REFUTED under W: start identification refuted (ReaderWinnerOpening2752.md on main; repair in progress by g6r7) |
+| `R.14.1` | `astra-w21` | `ReaderMenuMaskStable2752.concrete_columnLaw` | REFUTED: installedGate.T double write at deepQuery (l,0,0) and (l,1,0) (ReaderColumnInputs2752.md on main; repair in progress by g6r7) |
+
+## Unowned Leaves (11)
 
 | Leaf ID | Est (d) | Module.Theorem | Statement |
 | :--- | ---: | :--- | :--- |
@@ -37,12 +45,14 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | `CERT.2.4` | 1.00 | `SignLogMarkTail2752.target_stages_has_rows` | `∀ sk m μ, SignerLog.Scan.TargetStages.HasRows sk m μ` |
 | `CERT.2.5` | 1.00 | `SignLogMarkTail2752.target_stages_actual_cover` | `∀ sk m, SignerLog.Scan.TargetStages.ActualCover sk m` |
 | `CERT.2.ASM` | 0.50 | `SignLogCompleteRows2752.images2752_complete_rows` | `CERT.2 assembly: Alias29.U2752.images2752.Completeness via images2752_complete_rows` |
+| `CERT.3.2.7.K` | 0.75 | `SignLogCapMomentKey2752.hkey` | `hkey key-conditioning bound (paper SignLogCapMomentKey2752.md, g6r7; Lean unowned)` |
+| `CERT.3.2.7.U` | 0.75 | `SignLogCapMomentUnread2752.hunread` | `hunread unread-query bound restricted to live-witness classes (SignLogScanUnread2752.md; repair in progress by g6r7; Lean unowned)` |
 | `R.13.2.1` | 0.75 | `ReaderConcreteKernel2752.DecodedKernel.fiberEquiv` | `Generic kernel infrastructure: prodDraw, liftedPerm2752, idle_of_perm, rowCount_card_of_perm, and DecodedKernel.fiberEquiv (K0-K2; 6d3d379e0c)` |
 | `R.13.2.2` | 1.00 | `ReaderConcreteKernel2752.posterior_kernel_same_and_rows` | `Concrete posterior kernel K, Φ_S same' / per-base count equality same (Eqs. 1-2, also feeding transportedTuple_eq), tagRow_fresh, and obsHead_fresh (math: carbon-3 Stage 2 + falsifier @ 0193e4ac51; Lean unowned)` |
 
 ## Tree View (Groups & Leaves)
 
-- [ ] **`CERT`** *(group: ShrincsGolf.Certificate Alias29.U2752.images2752 (8 fields + assembly) — 0/128 leaves)*
+- [ ] **`CERT`** *(group: ShrincsGolf.Certificate Alias29.U2752.images2752 (8 fields + assembly) — 0/136 leaves)*
   - [ ] **`CERT.1`** [xW  B xA] `Images2752.images2752_admission` (owner: `main`)
   - [ ] **`CERT.2`** *(group: Certificate.completeness (SignLogCompleteRows2752) — 0/8 leaves)*
     - [ ] **`CERT.2.1`** [ W  B  A] `Top2752KeygenTie.keygen_tie_and_budget` (owner: `astra-w20`)
@@ -54,11 +64,11 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
     - [ ] **`CERT.2.4`** [ W  B  A] `SignLogMarkTail2752.target_stages_has_rows` (owner: *unowned*)
     - [ ] **`CERT.2.5`** [ W  B  A] `SignLogMarkTail2752.target_stages_actual_cover` (owner: *unowned*)
     - [ ] **`CERT.2.ASM`** [ W  B  A] `SignLogCompleteRows2752.images2752_complete_rows` (owner: *unowned*)
-  - [ ] **`CERT.3`** *(group: Certificate.compressionBudgets (SignAdaptiveMoment) — 0/27 leaves)*
+  - [ ] **`CERT.3`** *(group: Certificate.compressionBudgets (SignAdaptiveMoment) — 0/30 leaves)*
     - [ ] **`CERT.3.1`** *(group: Keygen compression moment (KeygenAdaptiveMoment) — 0/2 leaves)*
       - [ ] **`CERT.3.1.1`** [xW  B xA] `Top2752KeygenTieFull.tie` (owner: `main`)
       - [ ] **`CERT.3.1.2`** [xW  B xA] `Top2752KeygenTieFull.moment_2752` (owner: `main`)
-    - [ ] **`CERT.3.2`** *(group: Sign compression moment (neon-1 moment78, census 7.8) — 0/24 leaves)*
+    - [ ] **`CERT.3.2`** *(group: Sign compression moment (neon-1 moment78, census 7.8) — 0/27 leaves)*
       - [ ] **`CERT.3.2.1`** [xW  B xA] `SignLogCapMoment2752.continuation_room_and_rate` (owner: `neon-1`)
       - [ ] **`CERT.3.2.2`** [xW  B xA] `SignLogCapMomentSetup2752.setup_of_builder_scan` (owner: `neon-1`)
       - [ ] **`CERT.3.2.3`** [xW  B xA] `SignLogCapMomentStageLaws2752.stage_laws_and_sheet_inner` (owner: `neon-1`)
@@ -75,7 +85,11 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
         - [ ] **`CERT.3.2.6.F`** [xW  B xA] `SignLogCapMomentCoupling2752.hfail` (owner: `neon-1`)
         - [ ] **`CERT.3.2.6.S`** [xW  B xA] `SignLogCapMomentCoupling2752.hstop` (owner: `neon-1`)
         - [ ] **`CERT.3.2.6.C`** [ W  B  A] `SignLogCapMomentCoupling2752.hcouple_4stages` (owner: `neon-1`)
-      - [ ] **`CERT.3.2.7`** [ W  B  A] `SignLogCapMomentShared2752.hshared_s_prefix_price` (owner: `opus-d1`)
+      - [ ] **`CERT.3.2.7`** *(group: hshared_s prefix price & closing-transition leaves (census 7.8.6.1-3) — 0/4 leaves)*
+        - [ ] **`CERT.3.2.7.0`** [ W  B  A] `SignLogCapMomentShared2752.hshared_s_prefix_price` (owner: `opus-d1`)
+        - [ ] **`CERT.3.2.7.C`** [xW  B  A] `SignLogCapClosing2752.hclosing` (owner: `astra-w20`)
+        - [ ] **`CERT.3.2.7.K`** [ W  B  A] `SignLogCapMomentKey2752.hkey` (owner: *unowned*)
+        - [ ] **`CERT.3.2.7.U`** [ W  B  A] **[AT RISK]** `SignLogCapMomentUnread2752.hunread` (owner: *unowned*)
       - [ ] **`CERT.3.2.CH`** [xW  B xA] `SignLogCapMomentChain2752.stage_chain_fiber` (owner: `opus-d1`)
       - [ ] **`CERT.3.2.R`** [xW  B xA] `SignLogCapMomentReach2752.fixedSegment_reach` (owner: `opus-d1`)
       - [ ] **`CERT.3.2.K`** [xW  B xA] `SignLogCapMomentPrefix2752.keyed_trace_wiring` (owner: `opus-d1`)
@@ -88,8 +102,8 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
   - [ ] **`CERT.4`** [xW  B  A] `VerifierLimits2752.limits_proved` (owner: `main`)
   - [ ] **`CERT.5`** [xW  B  A] `VerifierLimits2752.limits_proved` (owner: `main`)
   - [ ] **`CERT.6`** [xW  B  A] `VerifierLimits2752.limits_proved` (owner: `main`)
-  - [ ] **`CERT.7`** *(group: Certificate.security (Uniform2752FinalAssembly2752: 22 inputs + size-chain) — 0/72 leaves)*
-    - [ ] **`R`** *(group: ReaderInputs (14 inputs of FinalAssembly2752) — 0/38 leaves)*
+  - [ ] **`CERT.7`** *(group: Certificate.security (Uniform2752FinalAssembly2752: 22 inputs + size-chain) — 0/77 leaves)*
+    - [ ] **`R`** *(group: ReaderInputs (14 inputs of FinalAssembly2752) — 0/43 leaves)*
       - [ ] **`R.1`** [xW  B xA] `SignLogInstalledGridScope2752.scope_log` (owner: `neon-2`)
       - [ ] **`R.2`** [xW  B xA] `ReaderPaidCylinder2752.reader_ft` (owner: `neon-2`)
       - [ ] **`R.3`** [xW  B xA] `ReaderPaidCylinder2752.reader_fs` (owner: `neon-2`)
@@ -101,7 +115,13 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
       - [ ] **`R.9`** [xW  B xA] `Uniform2752ReaderPartialAssembly2752.TagInputs.rep_tags` (owner: `neon-2`)
       - [ ] **`R.10`** [xW  B xA] `Uniform2752ReaderPartialAssembly2752.TagInputs.hu` (owner: `neon-2`)
       - [ ] **`R.11`** [xW  B xA] `Uniform2752ReaderPartialAssembly2752.TagInputs.full` (owner: `neon-2`)
-      - [ ] **`R.12`** [ W  B  A] `Uniform2752ReaderInputs2752.TagLeafProjection.panels` (owner: `astra-w22`)
+      - [ ] **`R.12`** *(group: Installed source + TagLeafProjection constructed together before S (g6r7 math, astra-w22 Lean) — 0/6 leaves)*
+        - [ ] **`R.12.1`** [ W  B  A] **[AT RISK]** `ReaderTagLeafProjection2752.key_tree_opening_id` (owner: `astra-w22`)
+        - [ ] **`R.12.2`** [ W  B  A] `ReaderTagLeafProjection2752.pw_consistency` (owner: `astra-w22`)
+        - [ ] **`R.12.3`** [ W  B  A] `ReaderTagLeafProjection2752.action_feasibility` (owner: `astra-w22`)
+        - [ ] **`R.12.4`** [ W  B  A] `ReaderTagLeafProjection2752.balance_condition` (owner: `astra-w22`)
+        - [ ] **`R.12.5`** [ W  B  A] `ReaderTagLeafProjection2752.mark_coverage` (owner: `astra-w22`)
+        - [ ] **`R.12.ASM`** [ W  B  A] `ReaderTagLeafProjection2752.installed_source_and_projection` (owner: `astra-w22`)
       - [ ] **`R.13`** *(group: ReaderInputs.bounds (boundsOpenOfInputs, census 1.1.1.13) — 0/23 leaves)*
         - [ ] **`R.13.1`** [xW  B xA] `ReaderConcretePopulation2752.ConcretePopulationSpec.count` (owner: `neon-2`)
         - [ ] **`R.13.2`** *(group: Concrete selector, posterior kernel, and rowCount (K0-K2) — 0/2 leaves)*
@@ -133,7 +153,7 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
           - [ ] **`R.13.8.7`** [xW  B  A] `ReaderRowGate2752.row_families` (owner: `opus-g1`)
         - [ ] **`R.13.ASM`** [xW  B xA] `Uniform2752ReaderInputs2752.boundsOpenOfInputs` (owner: `neon-2`)
       - [ ] **`R.14`** *(group: ReaderInputs.transfer (ConcretePopulationSpec.transfer, census 1.1.1.14) — 0/3 leaves)*
-        - [ ] **`R.14.1`** [ W  B  A] `ReaderMenuMaskStable2752.concrete_columnLaw` (owner: `astra-w21`)
+        - [ ] **`R.14.1`** [ W  B  A] **[AT RISK]** `ReaderMenuMaskStable2752.concrete_columnLaw` (owner: `astra-w21`)
         - [ ] **`R.14.2`** [xW  B xA] `ReaderConcretePopulation2752.ConcretePopulationSpec.back_phys_and_readout` (owner: `neon-2`)
         - [ ] **`R.14.ASM`** [xW  B xA] `ReaderConcretePopulation2752.ConcretePopulationSpec.transfer` (owner: `neon-2`)
     - [ ] **`L`** *(group: LowInputs (4 inputs of FinalAssembly2752) — 0/22 leaves)*
@@ -194,7 +214,7 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
         - [ ] **`CERT.8.2.3.3`** [xW  B xA] `SignLogCapWalkRootSweep2752.root_sweep_preserves_state_inv` (owner: `opus-b1`)
         - [ ] **`CERT.8.2.3.4`** [ W  B  A] `SignLogCapWalkInit2752.live_at_initial_and_budget_hook` (owner: `opus-b1`)
       - [ ] **`CERT.8.2.4`** *(group: Owner walk local edges by cut group (opus-b1) — 0/6 leaves)*
-        - [ ] **`CERT.8.2.4.1`** [xW  B  A] `SignLogCapWalkEdgeSeekTip2752.edge_seek` (owner: `neon-3`)
+        - [ ] **`CERT.8.2.4.1`** [xW  B xA] `SignLogCapWalkEdgeSeekTip2752.edge_seek` (owner: `neon-3`)
         - [ ] **`CERT.8.2.4.2`** [xW  B xA] `SignLogCapWalkEdgeScan2752.edge_nonrootScan_and_down` (owner: `opus-b1`)
         - [ ] **`CERT.8.2.4.3`** [xW  B xA] `SignLogCapWalkEdgePair2752.edge_pair_deep` (owner: `neon-3`)
         - [ ] **`CERT.8.2.4.4`** [xW  B xA] `SignLogCapWalkEdgePair2752.edge_pair_indexed` (owner: `neon-3`)
@@ -228,7 +248,7 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | `CERT.3.2.2` | `[xW  B xA]` | 1.00 | `SignLogCapMomentSetup2752.setup_of_builder_scan` | `CERT.3.2.1`, `CERT.3.2.8`, `CERT.3.2.R` | `neon-1` | `1069169216` | — | neon-3 (SOUND) | `Signing trace block count setup: compBlocks_eq_listBlocks, setup_of_builder_scan, terminal_of_guard, frozen_of_segments (census 7.8.3, C1 fixed)` |
 | `CERT.3.2.3` | `[xW  B xA]` | 1.00 | `SignLogCapMomentStageLaws2752.stage_laws_and_sheet_inner` | `CERT.3.2.2`, `CERT.3.2.6.0`, `CERT.3.2.R` | `neon-1` | `2b597bf710` | — | opus-e1 (SOUND) | `Stage recurrence fiber law, width_affine_cap, ownerCost/ht0/ht1_sheetInner, skip_of_unread (census 7.8.5 / 7.8.5.5; M-1 lift SignLogCapMomentLift2752 SOUND by opus-e1 @ 2b597bf710, consumes hfresh_w)` |
 | `CERT.3.2.4` | `[xW  B xA]` | 1.00 | `SignLogCapMomentTranscript2752.fiber_skip_and_fresh_le` | `CERT.3.2.2` | `neon-1` | `1069169216` | — | neon-3 (SOUND) | `Transcript conditioning: scan_not_mem_before, expect_fiber_unread, fiber_skip_le, fiber_fresh_le (census 7.8.5.6*)` |
-| `CERT.3.2.5` | `[xW  B xA]` | 1.00 | `SignLogCapMomentReplay2752.shared_of_unread` | `CERT.3.2.3`, `CERT.3.2.4`, `CERT.3.2.7` | `neon-1` | `2b597bf710` | — | opus-e1 (SOUND) | `Replay stratum witness and shared_of_unread moment transfer (census 7.8.6; M-1 lift SignLogCapMomentLift2752 SOUND by opus-e1 @ 2b597bf710, consumes hshared_s)` |
+| `CERT.3.2.5` | `[xW  B xA]` | 1.00 | `SignLogCapMomentReplay2752.shared_of_unread` | `CERT.3.2.3`, `CERT.3.2.4`, `CERT.3.2.7.0` | `neon-1` | `2b597bf710` | — | opus-e1 (SOUND) | `Replay stratum witness and shared_of_unread moment transfer (census 7.8.6; M-1 lift SignLogCapMomentLift2752 SOUND by opus-e1 @ 2b597bf710, consumes hshared_s)` |
 | `CERT.3.2.6.0` | `[xW  B  A]` | 0.75 | `SignLogCapMomentFreshConcrete2752.hfresh_w_concrete` | `CERT.3.2.1`, `CERT.3.2.K`, `CERT.3.2.CH`, `CERT.3.2.6.S`, `CERT.3.2.6.1`, `CERT.3.2.6.2`, `CERT.3.2.6.3`, `CERT.3.2.6.4` | `neon-1` | `6f82967f2b` | — | — | `sheet15Flow bridge, hfresh_w_concrete (neon-1 @ 6f82967f2b / 4c3706104e; hclass open for CERT.3.2.K; hstop tied to CERT.3.2.6.S; HTPrice @ 4ef7cfb19e PASSED)` |
 | `CERT.3.2.6.1` | `[xW  B  A]` | 1.00 | `SignLogCapMomentStages2752.hstage0_of_coupling` | `CERT.3.2.1`, `CERT.3.2.6.H`, `CERT.3.2.6.B`, `CERT.3.2.6.F`, `CERT.3.2.6.S`, `CERT.3.2.6.C` | `neon-1` | `4c3706104e` | — | — | `Stage 0 search-array coupling reduction (neon-1 @ 4c3706104e; census 7.8.5.5.1)` |
 | `CERT.3.2.6.2` | `[xW  B  A]` | 1.00 | `SignLogCapMomentStages2752.hstage1_of_coupling` | `CERT.3.2.1`, `CERT.3.2.6.H`, `CERT.3.2.6.B`, `CERT.3.2.6.F`, `CERT.3.2.6.S`, `CERT.3.2.6.C` | `neon-1` | `4c3706104e` | — | — | `Stage 1 search-array coupling reduction (neon-1 @ 4c3706104e; census 7.8.5.5.2)` |
@@ -243,13 +263,16 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | `CERT.3.2.K2` | `[xW  B xA]` | 1.00 | `SignLogCapMomentTraceData2752.witness_at_tree0_mark0` | `CERT.8.2.ASM` | `astra-w20` | `aa9601c442` | — | bramcohen-w8 (SOUND) | `Witness holds at (tree0 sk m kv, mark0 sk kv) across each keyView class (witness_at_tree0_mark0, keyed_top_const, 18 theorems; astra-w20-cert-k2 @ aa9601c442; build pending)` |
 | `CERT.3.2.CH` | `[xW  B xA]` | 1.00 | `SignLogCapMomentChain2752.stage_chain_fiber` | `CERT.3.2.1` | `opus-d1` | `2cb5cf89f8` | — | neon-3 (SOUND) | `Generic stage_chain_fiber plus concrete stage-end times and keyRead wiring (opus-d1 @ 2cb5cf89f8, Mathlib only, one-file rc 0)` |
 | `CERT.3.2.R` | `[xW  B xA]` | 1.00 | `SignLogCapMomentReach2752.fixedSegment_reach` | — | `opus-d1` | `2b454046cc` | — | neon-3 (SOUND) | `FixedSegment.reach run-transfer lemma feeding 3.2.2, 3.2.3, and 3.2.7 (opus-d1 @ 2b454046cc, no premises, one-file rc 0)` |
-| `CERT.3.2.7` | `[ W  B  A]` | 1.00 | `SignLogCapMomentShared2752.hshared_s_prefix_price` | `CERT.3.2.1`, `CERT.3.2.R`, `CERT.3.2.CH` | `opus-d1` | — | — | — | `hshared_s prefix price (hshared_kind @ 1e4f735758; NextCut & Tail reducers @ 95bc1a8e85 Codex-Gates conditional SOUND; concrete htail_fiber OPEN; hclosing true on paper SignLogCapClosing2752.md, Lean by g6r7)` |
+| `CERT.3.2.7.0` | `[ W  B  A]` | 1.00 | `SignLogCapMomentShared2752.hshared_s_prefix_price` | `CERT.3.2.1`, `CERT.3.2.R`, `CERT.3.2.CH`, `CERT.3.2.7.C`, `CERT.3.2.7.K`, `CERT.3.2.7.U` | `opus-d1` | — | — | — | `hshared_s prefix price assembly (hshared_kind @ 1e4f735758; NextCut & Tail reducers @ 95bc1a8e85 Codex-Gates conditional SOUND; concrete htail_fiber OPEN)` |
+| `CERT.3.2.7.C` | `[xW  B  A]` | 0.75 | `SignLogCapClosing2752.hclosing` | `CERT.3.2.1` | `astra-w20` | `f17097834f` | — | — | `hclosing closing-transition bound (paper SignLogCapClosing2752.md SOUND by astra-w19; Lean astra-w20 @ f17097834f, neon-1 audit pending)` |
+| `CERT.3.2.7.K` | `[ W  B  A]` | 0.75 | `SignLogCapMomentKey2752.hkey` | `CERT.3.2.1` | — | — | — | — | `hkey key-conditioning bound (paper SignLogCapMomentKey2752.md, g6r7; Lean unowned)` |
+| `CERT.3.2.7.U` | `[ W  B  A]` | 0.75 | `SignLogCapMomentUnread2752.hunread` | `CERT.3.2.1` | — | — | — | — | `hunread unread-query bound restricted to live-witness classes (SignLogScanUnread2752.md; repair in progress by g6r7; Lean unowned)` |
 | `CERT.3.2.T` | `[xW  B xA]` | 1.00 | `SignLogCapMomentTrace2752.concrete_signing_trace_partition` | — | `opus-d1` | `400e72a1e8` | — | opus-e1 (SOUND) | `Concrete signing trace partition lemma feeding hdom (census 7.8.3.5; opus-d1-moment-tail @ 400e72a1e8, trace data de2d11ae25, no premises)` |
 | `CERT.3.2.8` | `[xW  B xA]` | 1.00 | `SignLogCapMomentSetup2752.dominates_7_8_3_5` | — | `opus-d1` | `400e72a1e8` | — | opus-e1 (SOUND) | `7.8.3.5 dominates (hdom): holds with equality by construction on opus-d1-moment-tail @ 400e72a1e8 (no premises; closing transition price moves to 3.2.2-3.2.7)` |
 | `CERT.3.2.9` | `[xW  B xA]` | 1.00 | `SignLogCapMomentLift2752.sign_price_le_2_16` | `CERT.3.2.1` | `neon-1` | `2b597bf710` | — | astra-w19 (SOUND) | `Generic bridge: AverageSign (fun m => s.run .sign (sk,m)) -> (𝔼 m, s.signPrice sk m) ≤ (2 : ℝ)^16 (2b597bf710)` |
-| `CERT.3.2.ASM` | `[xW  B xA]` | 0.75 | `SignLogCapMomentLift2752.sign_price_of_msg_traces` | `CERT.3.1.2`, `CERT.8.2.1`, `CERT.3.2.1`, `CERT.3.2.2`, `CERT.3.2.3`, `CERT.3.2.4`, `CERT.3.2.5`, `CERT.3.2.6.0`, `CERT.3.2.7`, `CERT.3.2.T`, `CERT.3.2.8`, `CERT.3.2.9` | `neon-1` | `2b597bf710` | — | astra-w19 (SOUND) | `Conditional moment assembly: StageLaws/Replay/OwnerCost/SetupTrace + keygen path/moment -> (𝔼 m, signer.signPrice sk m) ≤ (2 : ℝ)^16 (2b597bf710)` |
+| `CERT.3.2.ASM` | `[xW  B xA]` | 0.75 | `SignLogCapMomentLift2752.sign_price_of_msg_traces` | `CERT.3.1.2`, `CERT.8.2.1`, `CERT.3.2.1`, `CERT.3.2.2`, `CERT.3.2.3`, `CERT.3.2.4`, `CERT.3.2.5`, `CERT.3.2.6.0`, `CERT.3.2.7.0`, `CERT.3.2.T`, `CERT.3.2.8`, `CERT.3.2.9` | `neon-1` | `2b597bf710` | — | astra-w19 (SOUND) | `Conditional moment assembly: StageLaws/Replay/OwnerCost/SetupTrace + keygen path/moment -> (𝔼 m, signer.signPrice sk m) ≤ (2 : ℝ)^16 (2b597bf710)` |
 | `CERT.3.ASM` | `[xW  B xA]` | 0.25 | `SignAdaptiveMoment2752.images2752_compressionBudgets` | `CERT.3.2.ASM` | `neon-3` | `a9dfa5ee12` | — | opus-e1 (SOUND) | `CERT.3 assembly: Alias29.U2752.images2752.CompressionBudgets via images2752_compressionBudgets_iff (sole premise CERT.3.2.ASM; pending VM P-...23 cert3asm)` |
-| `CERT.7.ASM` | `[xW  B xA]` | 0.50 | `Uniform2752FinalAssembly2752.images2752_security_of_inputs` | `R.1`, `R.2`, `R.3`, `R.4`, `R.5`, `R.6`, `R.7`, `R.8`, `R.9`, `R.10`, `R.11`, `R.12`, `R.13.ASM`, `R.14.ASM`, `L.1.ASM`, `L.2.ASM`, `L.3.ASM`, `L.4.ASM`, `H.1.ASM`, `H.2.ASM`, `H.3.ASM`, `H.4.ASM`, `S.1`, `S.2`, `S.3` | `primary` | `8b0dacbaa7` | — | astra-w19 (SOUND) | `CERT.7 assembly: Alias29.U2752.images2752.Security from 22 inputs + int3 size-chain (R.7 caveat: preparedReader and physicalReader must be instantiated at constant rows Ut₀ hb C)` |
+| `CERT.7.ASM` | `[xW  B xA]` | 0.50 | `Uniform2752FinalAssembly2752.images2752_security_of_inputs` | `R.1`, `R.2`, `R.3`, `R.4`, `R.5`, `R.6`, `R.7`, `R.8`, `R.9`, `R.10`, `R.11`, `R.12.ASM`, `R.13.ASM`, `R.14.ASM`, `L.1.ASM`, `L.2.ASM`, `L.3.ASM`, `L.4.ASM`, `H.1.ASM`, `H.2.ASM`, `H.3.ASM`, `H.4.ASM`, `S.1`, `S.2`, `S.3` | `primary` | `8b0dacbaa7` | — | astra-w19 (SOUND) | `CERT.7 assembly: Alias29.U2752.images2752.Security from 22 inputs + int3 size-chain (R.7 caveat: preparedReader and physicalReader must be instantiated at constant rows Ut₀ hb C)` |
 | `S.1` | `[xW  B xA]` | 0.50 | `Alias29CachedRows.readRows` | — | `neon-3` | `8b0dacbaa7` | — | astra-w19 (SOUND) | `∀ q : Query, known.read q = q.compute (cache semantic result; 8b0dacbaa7)` |
 | `S.2` | `[xW  B  A]` | 0.50 | `Uniform2754ReplayVerified15.route15` | — | `neon-3` | `8b0dacbaa7` | — | — | `Bundled replay conclusions route19/route16/route20/route15/route21 across Uniform2754ReplayVerified{15,16,19,20,21} (ReplayVerified17/18 absent at 8b0dacbaa7)` |
 | `S.3` | `[xW  B xA]` | 0.50 | `ShrinkTrim2752.chainZip` | — | `neon-3` | `78f735ed25` | — | astra-w19 (SOUND) | `∀ {zs ss}, passZip n w A T zs ss = true → Chain n w A T D zs (answerZip n w A T zs ss) (generic wrapper-fold semantics; trim-main @ 78f735ed25)` |
@@ -260,7 +283,7 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | `CERT.8.2.3.2` | `[xW  B xA]` | 1.00 | `SignLogCapWalkLive2752.state_inv_and_frame_transport` | `CERT.8.2.3.1` | `opus-b1` | `3aaacffcc0` | — | neon-3 (SOUND) | `SignLogCapWalkUsage2752 + SignLogCapWalkLive2752: WalkCtx, TreeRegs, OfferRegs (W-1/W-2 fixed), RetainedState, PhysicalState, StateInv, usage sums (opus-b1 @ 3aaacffcc0; entry-fix e u for 0x18f8 in walk-main rebase)` |
 | `CERT.8.2.3.3` | `[xW  B xA]` | 1.00 | `SignLogCapWalkRootSweep2752.root_sweep_preserves_state_inv` | `CERT.8.2.3.2` | `opus-b1` | `65082e51bb` | — | neon-3 (SOUND) | `Owner root 0x101040 instantiation of root_fresh_descend, child_return_fresh_scan, reload_resumed_with_step, pop/drained, orient, advance_half_step (opus-b1 @ 65082e51bb, built locally)` |
 | `CERT.8.2.3.4` | `[ W  B  A]` | 0.75 | `SignLogCapWalkInit2752.live_at_initial_and_budget_hook` | `CERT.8.2.2`, `CERT.8.2.3.2` | `opus-b1` | — | — | — | `Initiality Source + Start -> LiveAt ctx (budget H) t0 and BudgetOK accounting hook (census 7.7.3.3.2.2; carbon-3 paper)` |
-| `CERT.8.2.4.1` | `[xW  B  A]` | 1.00 | `SignLogCapWalkEdgeSeekTip2752.edge_seek` | `CERT.8.2.2`, `CERT.8.2.3.2` | `neon-3` | `446e5739a3` | — | — | `edge_seek (Codex Cedar SOUND @ 810c4da2c8) & edge_tip (#558 fix pushed at neon-3-walk-edges @ 446e5739a3, awaiting re-audit)` |
+| `CERT.8.2.4.1` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgeSeekTip2752.edge_seek` | `CERT.8.2.2`, `CERT.8.2.3.2` | `neon-3` | `446e5739a3` | — | astra-w19 (SOUND) | `edge_seek (Codex Cedar SOUND) & edge_tip (astra-w19 SOUND as explicit local contract with tab/degree entry premises as named inputs @ 446e5739a3)` |
 | `CERT.8.2.4.2` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgeScan2752.edge_nonrootScan_and_down` | `CERT.8.2.2`, `CERT.8.2.3.2` | `opus-b1` | `61ac1c934d` | — | neon-3 (SOUND) | `Cuts 3 & 4 (nonrootScan partner hit & exhaustion + nonrootDown) local Edge lemmas (census 7.7.3.3.2.3; opus-b1 @ 61ac1c934d, local rc 0, 6.8 GB peak)` |
 | `CERT.8.2.4.3` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgePair2752.edge_pair_deep` | `CERT.8.2.2`, `CERT.8.2.3.2` | `neon-3` | `810c4da2c8` | — | Codex Cedar (SOUND) | `Cut 5 (nonrootMatch deep save 4 <= r < d.count) local Edge lemma (census 7.7.3.3.2.3; neon-3-walk-edges @ 810c4da2c8)` |
 | `CERT.8.2.4.4` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgePair2752.edge_pair_indexed` | `CERT.8.2.2`, `CERT.8.2.3.2` | `neon-3` | `810c4da2c8` | — | Codex Cedar (SOUND) | `Cuts 6a & 6b (nonrootMatch indexed r in {2,3}, Accept and reject) local Edge lemmas (census 7.7.3.3.2.3; neon-3-walk-edges @ 810c4da2c8)` |
@@ -280,15 +303,20 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | `R.9` | `[xW  B xA]` | 0.50 | `Uniform2752ReaderPartialAssembly2752.TagInputs.rep_tags` | `R.8` | `neon-2` | `6d3d379e0c` | — | astra-w19 (SOUND) | `g.T.Represents (avgKeys nu (Experiment.original D)) for g := tagInputs2752 ... sel (census 1.1.1.11b)` |
 | `R.10` | `[xW  B xA]` | 0.50 | `Uniform2752ReaderPartialAssembly2752.TagInputs.hu` | `R.8` | `neon-2` | `6d3d379e0c` | — | astra-w19 (SOUND) | `∀ k, g.T.live k → usable (productFail (L2752 D) (W2752 Ut Us Ub Uo) k) (census 1.1.1.11c)` |
 | `R.11` | `[xW  B xA]` | 0.50 | `Uniform2752ReaderPartialAssembly2752.TagInputs.full` | `R.8` | `neon-2` | `6d3d379e0c` | — | astra-w19 (SOUND) | `∀ k, usable (productFail (L2752 D) (W2752 Ut Us Ub Uo) k) → 0 < g.T.mass k → g.T.live k (census 1.1.1.11d)` |
-| `R.12` | `[ W  B  A]` | 1.00 | `Uniform2752ReaderInputs2752.TagLeafProjection.panels` | `R.8`, `R.13.2.2` | `astra-w22` | — | — | — | `Concrete TagLeafProjection (carry, coins, pk, desk) producing panels : T.B → PhysicalTag SignerLog.sub.sizes Empty (census 1.1.1.12; carbon-2 math + astra-w22 Lean)` |
+| `R.12.1` | `[ W  B  A]` | 0.75 | `ReaderTagLeafProjection2752.key_tree_opening_id` | `R.8`, `R.13.2.2` | `astra-w22` | — | — | — | `Visible-history condition 1: key/tree/opening identification for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)` |
+| `R.12.2` | `[ W  B  A]` | 0.75 | `ReaderTagLeafProjection2752.pw_consistency` | `R.12.1` | `astra-w22` | — | — | — | `Visible-history condition 2: P/W consistency for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)` |
+| `R.12.3` | `[ W  B  A]` | 0.75 | `ReaderTagLeafProjection2752.action_feasibility` | `R.12.1` | `astra-w22` | — | — | — | `Visible-history condition 3: action feasibility for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)` |
+| `R.12.4` | `[ W  B  A]` | 0.75 | `ReaderTagLeafProjection2752.balance_condition` | `R.12.2`, `R.12.3` | `astra-w22` | — | — | — | `Visible-history condition 4: balance condition for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)` |
+| `R.12.5` | `[ W  B  A]` | 0.75 | `ReaderTagLeafProjection2752.mark_coverage` | `R.12.1` | `astra-w22` | — | — | — | `Visible-history condition 5: mark coverage for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)` |
+| `R.12.ASM` | `[ W  B  A]` | 0.50 | `ReaderTagLeafProjection2752.installed_source_and_projection` | `R.8`, `R.13.2.2`, `R.12.1`, `R.12.2`, `R.12.3`, `R.12.4`, `R.12.5` | `astra-w22` | — | — | — | `R.12 assembly: construct installed source and TagLeafProjection together before S satisfying visible-history conditions (replaces vacuous defaultTagLeafProjection; g6r7 math, astra-w22 Lean; pending paidBase interface update d483a0a17f / 17b738a508 held on g6r7 audit + VM build)` |
 | `R.13.1` | `[xW  B xA]` | 0.50 | `ReaderConcretePopulation2752.ConcretePopulationSpec.count` | `R.9`, `R.13.2.2` | `neon-2` | `6d3d379e0c` | — | astra-w19 (SOUND) | `(Fintype.card {ω : S.P.space (Q - 6) // ¬ S.B.usable ω} : ℚ) = lostMass F T * Fintype.card (S.P.space (Q - 6)) (census 1.1.1.13.1)` |
 | `R.13.2.1` | `[xW  B xA]` | 0.75 | `ReaderConcreteKernel2752.DecodedKernel.fiberEquiv` | — | — | `6d3d379e0c` | — | astra-w19 (SOUND) | `Generic kernel infrastructure: prodDraw, liftedPerm2752, idle_of_perm, rowCount_card_of_perm, and DecodedKernel.fiberEquiv (K0-K2; 6d3d379e0c)` |
 | `R.13.2.2` | `[ W  B  A]` | 1.00 | `ReaderConcreteKernel2752.posterior_kernel_same_and_rows` | `R.13.2.1` | — | — | — | — | `Concrete posterior kernel K, Φ_S same' / per-base count equality same (Eqs. 1-2, also feeding transportedTuple_eq), tagRow_fresh, and obsHead_fresh (math: carbon-3 Stage 2 + falsifier @ 0193e4ac51; Lean unowned)` |
-| `R.13.3` | `[xW  B  A]` | 1.00 | `ReaderInstalledSuffixBill2752.remainingReaderHypotheses_of_spec` | `R.12`, `R.13.2.2`, `R.13.5.1` | `neon-3` | `0f43ad445d` | — | — | `Conditional reducer from ConcreteDirectSpec (spec.h_η_off, h_suffix_fee, h_suffix_hit still open; 0f43ad445d)` |
+| `R.13.3` | `[xW  B  A]` | 1.00 | `ReaderInstalledSuffixBill2752.remainingReaderHypotheses_of_spec` | `R.12.ASM`, `R.13.2.2`, `R.13.5.1` | `neon-3` | `0f43ad445d` | — | — | `Conditional reducer from ConcreteDirectSpec (spec.h_η_off, h_suffix_fee, h_suffix_hit still open; 0f43ad445d; pending paidBase interface update d483a0a17f / 17b738a508 held on g6r7 audit + VM build)` |
 | `R.13.4.1` | `[xW  B xA]` | 0.50 | `Uniform2752ReaderAgreeStep2752.grid_agreeStep_of_issued` | `R.13.2.2`, `R.13.4.3`, `R.14.2` | `neon-2` | `6d3d379e0c` | — | astra-w19 (SOUND) | `Conditional bridge: IssuedEvidence + placement equalities -> exact BoundsOpenHypotheses.agreeStep via SignedRow.grid, scopeWalk, and Match.issue_advance (D1/D3/D4; 6d3d379e0c)` |
 | `R.13.4.2` | `[xW  B  A]` | 0.75 | `ReaderMaskAccepted2752.maskExcludes_of_stageFailure` | `R.13.2.2`, `R.14.2` | `neon-3` | `0f43ad445d` | — | — | `OpeningWinner.MaskExcludes from stage failure + place_eq_picked + hlive_of_kept (spec.h_act_sub & spec.h_excl still open; 0f43ad445d)` |
 | `R.13.4.3` | `[xW  B  A]` | 1.00 | `Uniform2752NonceProducedAgreement2752.issuedEvidence_of_direct` | `R.13.4.2`, `R.13.4.4` | `neon-3` | `0f43ad445d` | — | — | `Conditional reducer to IssuedEvidence (directRows d hb) Q sites back inside (ConcreteDirectSpec.h_prod still open; 0f43ad445d; auxiliaries 17882727c0 audited by astra-w22 @ d64e6880ea)` |
-| `R.13.4.4` | `[xW  B  A]` | 1.00 | `Uniform2752NonceWinnerEvidence.winnerEvidence` | `R.13.4.2` | `astra-w23` | `0f5a48fede` | — | — | `IssuedEvidence for paidOrderedRows (reachedReplay_offer / winnerEvidence) without routedRows (astra-w23-normalized @ 0f5a48fede; B1/B2/B3 + Trap W3 per carbon-3 77500d574c)` |
+| `R.13.4.4` | `[xW  B  A]` | 1.00 | `Uniform2752NonceWinnerEvidence.winnerEvidence` | `R.13.4.2` | `astra-w23` | `f18f98d6b4` | — | — | `IssuedEvidence for paidOrderedRows (reachedReplay_offer / winnerEvidence; astra-w23 @ f18f98d6b4 + winnerAgreement; only MarkedPair.lean:62,66 MemberTab.tab fix left per carbon-3 c9405c9dc3)` |
 | `R.13.5.1` | `[xW  B xA]` | 1.00 | `ReaderInstalledWalkGates2752.concrete_gd_walk_and_gates` | `R.13.4.1`, `R.13.4.3`, `R.14.2` | `neon-3` | `11a7f3a761` | — | opus-g1 (SOUND) | `Construct concrete GD : GridData, Tf, hΔ, hgate; lift Trial.{x1, hX, fits, hIL} and release_pair (so, signal) across OnDraw + scopeWalk (carbon-2 paper §3 mod 3, 4.5.6; ReaderInstalledWalkGates2752 & named lemmas SOUND)` |
 | `R.13.5.2` | `[xW  B  A]` | 1.00 | `ReaderInstalledLiveFees2752.installed_budget` | `R.13.5.1` | `neon-3` | `0f43ad445d` | — | — | `r6Kind/r6Row + installed_budget (SOUND under R.13.5.1); eD/eM/eA still assume ConcreteDirectSpec.famD/famM/famA (0f43ad445d)` |
 | `R.13.6.1` | `[ W  B  A]` | 1.00 | `ReaderRowCharges2752.hit_dq_mid_up_j_bounds` | `R.13.5.2`, `R.14.2` | `neon-1` | — | — | — | `HitDQ, HitMid, HitUp, and J bounds (hD0, hM, hA, hJ) on concrete GD (census 4.7)` |
@@ -304,7 +332,7 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | `R.13.8.6` | `[xW  B xA]` | 1.00 | `Uniform2752NonceBuilderAcross.builderAcross` | `R.13.8.1` | `opus-g1` | `e6291aba1d` | — | astra-w19 (SOUND) | `Bundle E (f): 9.2.1 builderAcross conditional contract (opus-g1-replay9 @ e6291aba1d)` |
 | `R.13.8.7` | `[xW  B  A]` | 1.00 | `ReaderRowGate2752.row_families` | `R.13.8.1` | `opus-g1` | `e6291aba1d` | — | — | `Bundle E (g): 9.1.3 ReaderRowGate2752.{row_families, row_columns, usable_columns} (e6291aba1d; recordAt_eq_deep_record absent)` |
 | `R.13.ASM` | `[xW  B xA]` | 0.50 | `Uniform2752ReaderInputs2752.boundsOpenOfInputs` | `R.13.1`, `R.13.2.2`, `R.13.3`, `R.13.4.1`, `R.13.4.3`, `R.13.5.1`, `R.13.5.2`, `R.13.6.2`, `R.13.7`, `R.13.8.2`, `R.9.3.B`, `R.9.3.C`, `R.13.8.5`, `R.13.8.6`, `R.13.8.7` | `neon-2` | `6d3d379e0c` | — | astra-w19 (SOUND) | `R.13 assembly: (boundsOpenOfInputs h b₀).bounds : GridBounds ... (via ReaderPopulation2752.gridBounds_of_place_pop; conditional assembly)` |
-| `R.14.1` | `[ W  B  A]` | 1.00 | `ReaderMenuMaskStable2752.concrete_columnLaw` | `R.13.2.2` | `astra-w21` | — | — | — | `7-layer liveCount stability on DirectData/directRows feeding columnLaw_of_fiber_shift (K3)` |
+| `R.14.1` | `[ W  B  A]` | 1.00 | `ReaderMenuMaskStable2752.concrete_columnLaw` | `R.13.2.2` | `astra-w21` | — | — | — | `7-layer liveCount stability on DirectData/directRows feeding columnLaw_of_fiber_shift (K3; carbon-3 Sec 7.2 @ c9405c9dc3)` |
 | `R.14.2` | `[xW  B xA]` | 0.50 | `ReaderConcretePopulation2752.ConcretePopulationSpec.back_phys_and_readout` | `R.9`, `R.13.2.2`, `R.14.1` | `neon-2` | `6d3d379e0c` | — | astra-w19 (SOUND) | `SignedRow.Room via liftedRoom_of_columnLaw and unified S.back giving BOTH Physical and PoolReadout (K3-K4, D5)` |
 | `R.14.ASM` | `[xW  B xA]` | 0.50 | `ReaderConcretePopulation2752.ConcretePopulationSpec.transfer` | `R.1`, `R.9`, `R.14.1`, `R.14.2`, `CERT.2.ASM` | `neon-2` | `6d3d379e0c` | — | astra-w19 (SOUND) | `R.14 assembly: logWin a Q ≤ ShrincsGolf.FAILURE + castQ biasFactor * castQ (gridMean (S.B.score a Q))` |
 | `L.1.1` | `[xW  B xA]` | 1.00 | `SourceLowLoad06_2752.finalRow_loads_00_09` | — | `neon-1` | `e731462158` | — | opus-e1 (SOUND) | `∀ t : Fin 28, t.val < 10 → finalRow t = true (per-load SourceLowLoad00_04 + T05..T09; pending VM P-...23-primary-lowloads)` |
