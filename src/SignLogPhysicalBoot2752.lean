@@ -30,15 +30,9 @@ def PhysicalTop : Prop :=
 
 variable {sk : SecretKey} {m : Message} {h : Hash} {t : MachineState} {n : ℕ}
 
-theorem missResult (pre : Prefix image h either (tailEntry sk m) t n)
-    (room : n + 4 ≤ CYCLE_LIMIT) (pc : t.pc = 0x1010) (bad : t.getReg .x10 = 0) :
-    PhysicalResult sk m h := by
-  have atT := congrArg Prod.fst (pre 0)
-  rw [Nat.zero_add] at atT
-  change (evalWithAnswerFn h (KeygenPath.selfRunUntil image either n (tailEntry sk m))).1 = t at atT
-  have past := SignerLog.CapIssue.stopped image h either n (tailEntry sk m)
-  rw [atT] at past
-  refine .inl ⟨⟨t,past,pc,bad⟩,?_⟩
+theorem miss_halt (pc : t.pc = 0x1010) (bad : t.getReg .x10 = 0) :
+    ∃ u : MachineState, u.pc = 0x1374 ∧ Prefix image h either t u 4 ∧
+      SignerLog.Scan.TargetStages.Issue.Endpoint image either u := by
   have code : CodeAt image 0x1010 [0x00051463,0x3580006f] :=
     CodeAt.of_take (by decide) (by decide) (by decide) rfl
   have branch : fetch image t = some (.base (.BNE .x10 .x0 8)) :=
@@ -57,17 +51,31 @@ theorem missResult (pre : Prefix image h either (tailEntry sk m) t n)
     (CodeAt.fetch_at installed.exit 4 _ rfl u rfl).trans rfl
   have last : fetch image (halt s) = some (.base .ECALL) :=
     (CodeAt.fetch_at installed.exit 5 _ rfl (halt s) rfl).trans rfl
-  have p1 := pre.trans (Prefix.ordinary (by unfold either; rw [pc]; decide) branch step)
-  have p2 : Prefix image h either (tailEntry sk m) s (n+1+1) :=
+  have p1 : Prefix image h either t (t.setPC 0x1014) 1 :=
+    Prefix.ordinary (by unfold either; rw [pc]; decide) branch step
+  have p2 : Prefix image h either t s 2 :=
     p1.trans (Prefix.ordinary (by change ¬ ((0x1014 : Word) = 0x11cc ∨ (0x1014 : Word) = 0x1238); decide) jump rfl)
-  have p3 : Prefix image h either (tailEntry sk m) u (n+1+1+1) :=
+  have p3 : Prefix image h either t u 3 :=
     p2.trans (Prefix.ordinary (by change ¬ ((0x136c : Word) = 0x11cc ∨ (0x136c : Word) = 0x1238); decide) first rfl)
-  have p4 : Prefix image h either (tailEntry sk m) (halt s) (n+4) :=
+  have p4 : Prefix image h either t (halt s) 4 :=
     p3.trans (Prefix.ordinary (by change ¬ ((0x1370 : Word) = 0x11cc ∨ (0x1370 : Word) = 0x1238); decide) second rfl)
-  have eq : (evalWithAnswerFn h (bothRun sk m)).1 = halt s :=
-    congrArg Prod.fst (p4.finish (.inr ⟨last,rfl⟩) room)
+  exact ⟨halt s, rfl, p4, .inr ⟨last, rfl⟩⟩
+
+theorem missResult (pre : Prefix image h either (tailEntry sk m) t n)
+    (room : n + 4 ≤ CYCLE_LIMIT) (pc : t.pc = 0x1010) (bad : t.getReg .x10 = 0) :
+    PhysicalResult sk m h := by
+  have atT := congrArg Prod.fst (pre 0)
+  rw [Nat.zero_add] at atT
+  change (evalWithAnswerFn h (KeygenPath.selfRunUntil image either n (tailEntry sk m))).1 = t at atT
+  have past := SignerLog.CapIssue.stopped image h either n (tailEntry sk m)
+  rw [atT] at past
+  refine .inl ⟨⟨t,past,pc,bad⟩,?_⟩
+  obtain ⟨u, hpc, trace, endpoint⟩ := miss_halt (h := h) pc bad
+  have eq : (evalWithAnswerFn h (bothRun sk m)).1 = u :=
+    congrArg Prod.fst ((pre.trans trace).finish endpoint room)
   rw [eq]
-  change ¬ ((0x1374 : Word) = 0x11cc)
+  change u.pc ≠ 0x11cc
+  rw [hpc]
   decide
 
 theorem resultOfPhysical (top : PhysicalTop) (sk : SecretKey) (m : Message) (h : Hash) :
@@ -101,6 +109,7 @@ theorem rootsOfPhysical (top : PhysicalTop) : returnedRootsGoal :=
 theorem launchOfPhysical (top : PhysicalTop) : launchGoal :=
   launchOfResult (resultOfPhysical top)
 
+#print axioms miss_halt
 #print axioms missResult
 #print axioms resultOfPhysical
 #print axioms bootOfPhysical
