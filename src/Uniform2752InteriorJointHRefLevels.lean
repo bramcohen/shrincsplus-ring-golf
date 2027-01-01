@@ -19,7 +19,13 @@ Hypotheses: none beyond the arguments of each statement (`m ≤ q`,
 - `levels_bound`: every level `z ≤ k` of `Small.levelValue` is at most entry
   `min 7 (i+z) - min i 7` of `levels i tail` over `SCALE`. Below the cut each
   entry is `Cell.round` of the exact cell; the last entry is `Cell.tail` at
-  the peak `levelsTop` stops at. -/
+  the peak `levelsTop` stops at.
+- `hrefPrices_pay`: one column of `Batch.grid_item` is paid by `hrefPrices`.
+  Its premises `room`, `hK`, `den` and `live` are what `grid_item` and
+  `small_spec` need; the caller discharges `room` from `menuRoom`.
+- `hrefPrices_bill_le`: for `q ≤ 28`, the bill of a column over all `i ≤ q` is
+  at most `HRef / SCALE` (short part through `extraRef`, long part through
+  `partialRef`, both rounded up by `round_up`). -/
 namespace Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref
 open Finset Uniform2752InteriorBandSieveUpperRef Uniform2752InteriorBandValue
 set_option autoImplicit false
@@ -644,6 +650,137 @@ theorem short_eq (i : ℕ) :
       not_true_eq_false, zero_div, mul_zero, Nat.cast_zero]
   all_goals first | rfl | (push_cast; ring) | simp_all
 
+/-- One summand of `partialRef`. -/
+def cellF (i j M e l : ℕ) : ℕ :=
+  (bestRow q R caps i M e l).getD j 0 * Uniform2752InteriorBandSieveBinsRef.bins i M e l col
+
+theorem partial_eq (i j : ℕ) :
+    partialRef q R caps i j col =
+      ∑ M ∈ range 34, ∑ e ∈ range 3, ∑ l ∈ range 129, cellF q R caps col i j M e l := by
+  unfold partialRef
+  rw [list_sum_range]
+  refine sum_congr rfl fun M _ => ?_
+  rw [list_sum_range]
+  refine sum_congr rfl fun e _ => ?_
+  dsimp only
+  split
+  · rename_i hE
+    have hn := List.isEmpty_iff.mp hE
+    symm
+    refine sum_eq_zero fun l _ => ?_
+    unfold cellF
+    rw [bestRow_nil _ _ _ _ _ _ _ _ hn, zero_mul]
+  · rw [list_sum_range]
+    refine sum_congr rfl fun l _ => ?_
+    unfold cellF bestRow
+    rfl
+
+theorem long_le (hq : q ≤ 28) (i : ℕ) :
+    ∑ gk ∈ domain q i, longBill i (hrefPrices q R caps col h i).long gk ≤
+      (if min i 7 ≤ h then
+        (partialRef q R caps i (h - min i 7) col : ℚ) / ((91 * 26 ^ i * SCALE : ℕ) : ℚ)
+      else 0) := by
+  split
+  · rename_i hih
+    have Fnn : ∀ M e l, 0 ≤ (cellF q R caps col i (h - min i 7) M e l : ℚ) /
+        ((91 * 26 ^ i * SCALE : ℕ) : ℚ) := fun _ _ _ => by positivity
+    have term : ∀ gk ∈ domain q i, longBill i (hrefPrices q R caps col h i).long gk ≤
+        if gk.2.2 = col then ∑ l ∈ range 129, (cellF q R caps col i (h - min i 7) gk.1 gk.2.1 l : ℚ) /
+          ((91 * 26 ^ i * SCALE : ℕ) : ℚ) else 0 := by
+      intro gk _
+      unfold longBill
+      split
+      · rename_i hc
+        calc _ = ∑ l ∈ range (maxGap gk.1 gk.2.1 + 1),
+              (cellF q R caps col i (h - min i 7) gk.1 gk.2.1 l : ℚ) /
+                ((91 * 26 ^ i * SCALE : ℕ) : ℚ) := by
+              refine sum_congr rfl fun l hl => ?_
+              have hl' := mem_range.mp hl
+              dsimp only [hrefPrices]
+              rw [if_pos ⟨hc, hih, by omega⟩, hc]
+              unfold row cellF
+              have sp : (0 : ℚ) < SCALE := by exact_mod_cast scale_pos
+              push_cast
+              field_simp
+          _ ≤ _ := sum_le_sum_of_subset_of_nonneg
+              (fun x hx => mem_range.mpr (by
+                have := mem_range.mp hx; have := maxGap_le gk.1 gk.2.1; omega))
+              (fun _ _ _ => Fnn _ _ _)
+      · rename_i hc
+        apply le_of_eq
+        refine sum_eq_zero fun l _ => ?_
+        simp only [hrefPrices]
+        rw [if_neg (fun hh => hc hh.1), mul_zero]
+    calc _ ≤ ∑ gk ∈ domain q i, (if gk.2.2 = col then ∑ l ∈ range 129,
+            (cellF q R caps col i (h - min i 7) gk.1 gk.2.1 l : ℚ) /
+              ((91 * 26 ^ i * SCALE : ℕ) : ℚ) else 0) := sum_le_sum term
+      _ ≤ ∑ gk ∈ range 34 ×ˢ range 3 ×ˢ range 21, (if gk.2.2 = col then ∑ l ∈ range 129,
+            (cellF q R caps col i (h - min i 7) gk.1 gk.2.1 l : ℚ) /
+              ((91 * 26 ^ i * SCALE : ℕ) : ℚ) else 0) := by
+          apply sum_le_sum_of_subset_of_nonneg
+          · intro gk hg
+            unfold domain at hg
+            have := (mem_filter.mp hg).1
+            simp only [mem_product, mem_Icc, mem_range] at this ⊢
+            omega
+          · intro _ _ _
+            split
+            · exact sum_nonneg fun _ _ => Fnn _ _ _
+            · exact le_rfl
+      _ ≤ ∑ M ∈ range 34, ∑ e ∈ range 3, ∑ l ∈ range 129,
+            (cellF q R caps col i (h - min i 7) M e l : ℚ) / ((91 * 26 ^ i * SCALE : ℕ) : ℚ) := by
+          rw [sum_product]
+          refine sum_le_sum fun M _ => ?_
+          rw [sum_product]
+          refine sum_le_sum fun e _ => ?_
+          dsimp only
+          rw [Finset.sum_ite_eq']
+          split
+          · exact le_rfl
+          · exact sum_nonneg fun _ _ => Fnn _ _ _
+      _ = _ := by
+          rw [partial_eq]
+          push_cast
+          simp only [sum_div]
+  · exact le_of_eq (sum_eq_zero fun gk _ => sum_eq_zero fun l _ => by
+      simp only [hrefPrices]
+      rw [if_neg (fun hh => by omega), mul_zero])
+
+/-- `M6`: the column bill is at most `HRef / SCALE`. -/
+theorem hrefPrices_bill_le (hq : q ≤ 28) :
+    ∑ i ∈ range (q + 1), (hrefPrices q R caps col h i).bill ≤
+      (Uniform2752InteriorBandSieveUpperRef.HRef q R caps h col : ℚ) / (SCALE : ℚ) := by
+  have sp : (0 : ℚ) < SCALE := by exact_mod_cast scale_pos
+  unfold Prices.bill
+  rw [sum_add_distrib]
+  unfold Uniform2752InteriorBandSieveUpperRef.HRef Uniform2752InteriorBandSieveUpperRef.mainH
+  rw [show 1 + min q 33 = q + 1 by omega, list_sum_range, list_sum_range, Nat.cast_add, add_div]
+  refine (add_le_add ?_ ?_).trans_eq (add_comm _ _)
+  · rw [Nat.cast_sum, sum_div]
+    calc _ ≤ ∑ i ∈ range (q + 1), (if i < Uniform2752InteriorBandSieveShortRef.MAXM + 1 then
+            (ceildiv (extraRef q R caps i h col) (Uniform2752InteriorBandSieveBinsRef.FAR *
+              Uniform2752InteriorBandSieveBinsRef.NEAR * T ^ i) : ℚ) / SCALE else 0) := by
+          refine sum_le_sum fun i _ => ?_
+          split
+          · rw [short_eq]
+            exact round_le _ _
+          · rename_i hi
+            rw [keys_empty (by omega), sum_empty]
+      _ = ∑ i ∈ (range (q + 1)).filter (· < Uniform2752InteriorBandSieveShortRef.MAXM + 1),
+            (ceildiv (extraRef q R caps i h col) (Uniform2752InteriorBandSieveBinsRef.FAR *
+              Uniform2752InteriorBandSieveBinsRef.NEAR * T ^ i) : ℚ) / SCALE := (sum_filter _ _).symm
+      _ ≤ _ := sum_le_sum_of_subset_of_nonneg
+          (fun i hi => mem_range.mpr (mem_filter.mp hi).2) (fun _ _ _ => by positivity)
+  · rw [Nat.cast_sum, sum_div]
+    refine sum_le_sum fun i _ => (long_le q R caps col h hq i).trans ?_
+    by_cases hm : min i 7 ≤ h
+    · rw [if_pos hm]
+      have hm' : min i CUT ≤ h := by unfold CUT; exact hm
+      rw [if_pos hm']
+      exact round_le _ _
+    · rw [if_neg hm]
+      positivity
+
 end
 end
 
@@ -651,4 +788,5 @@ end
 #print axioms small_spec
 #print axioms levels_bound
 #print axioms hrefPrices_pay
+#print axioms hrefPrices_bill_le
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref
