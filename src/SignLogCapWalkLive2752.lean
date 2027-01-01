@@ -57,6 +57,10 @@ theorem ownerTree_seek (p : Place) : (ownerTree p).seek = (height p).seek := by
 theorem ownerTree_link (p : Place) : (ownerTree p).link = (height p).link := by
   rw [ownerTree_eq]; exact Heap.Seek.tree_link _
 
+/-- The depth of the two offer inputs. -/
+def ownerTop (p : Place) : Nat :=
+  Signer.Scan.OwnerPath.top (Signer.Scan.PathWire.owner (Signer.Scan.PathWire.profile p))
+
 /-- Slots of row `r` already occupied. -/
 def RowUsed (h : Height) (c : Nat → Nat) (r : Nat) (x : Word) : Prop :=
   ∃ m, m < c r ∧ m < (childLayout h).cap r ∧ x.toNat = (childLayout h).slot r m
@@ -137,7 +141,7 @@ structure Physical (h : Height) (q : Hash) (t₀ : MachineState) (a : Account)
   frozen : Frozen t₀ u
 
 /-- The machine facts of one cut. -/
-def At (h : Height) (l : Signer.Scan.Stores.OwnerOffer.Tree) (a : Account)
+def At (h : Height) (l : Signer.Scan.Stores.OwnerOffer.Tree) (top : Nat) (a : Account)
     (u : MachineState) : Cut → Prop
   | .rootFresh step => AllRows h a u ∧ u.pc = l.seek ∧
       LogHeads.FreshDraw.RootFresh u 0x101040 step ∧ Lengths a 1 step 0
@@ -147,8 +151,8 @@ def At (h : Height) (l : Signer.Scan.Stores.OwnerOffer.Tree) (a : Account)
   | .atOffer step xs e => AllRows h a u ∧ u.pc = l.base ∧
       LogHeads.FreshDraw.RootState u 0x101040 step ∧ Lengths a 1 step 1 ∧
       LogHeads.Scan.Held u (RowUsed h a.c (peer 1 step)) xs e ∧
-      AtDepth (childLayout h) a.c (remaining h) (remaining h 2) (u.getReg .x17) ∧
-      AtDepth (childLayout h) a.c (remaining h) (remaining h 2) (u.getReg .x18)
+      AtDepth (childLayout h) a.c (remaining h) top (u.getReg .x17) ∧
+      AtDepth (childLayout h) a.c (remaining h) top (u.getReg .x18)
   | .back r depth step => Stack h a u r depth ∧ Others h a u r ∧
       u.pc = TopSeek.loc l.seek 18 ∧ u.getReg .x4 = framePtr (supplier r step) ∧
       1 ≤ r ∧ r < h.count ∧ Control u r step 0 ∧ Lengths a r step 1 ∧
@@ -167,7 +171,7 @@ def At (h : Height) (l : Signer.Scan.Stores.OwnerOffer.Tree) (a : Account)
   | .scan r depth step off cur => Stack h a u r (depth+1) ∧ Others h a u r ∧
       u.pc = TopSeek.loc l.seek 24 ∧ 2 ≤ r ∧ r < h.count ∧
       a.c r < (childLayout h).cap r ∧ Scanning a u r step off cur ∧
-      ∃ v, Lazy.AtRow h v u r step off
+      ∃ v, Lazy.Row v r step off ∧ Lazy.AtRow (Lazy.siteHeight l) v u r step off
   | .pair r depth _ _ => Stack h a u r (depth+1) ∧ Others h a u r ∧
       u.pc = TopSeek.loc l.seek 90 ∧ u.getReg .x4 = framePtr r ∧ 2 ≤ r ∧ r < h.count ∧
       a.c r < (childLayout h).cap r ∧ Rest h a u r ∧
@@ -180,7 +184,7 @@ def LiveAt (z tree : MachineState) (q : Hash) (mark : Mark) (fs : History Place)
   ∃ (a : Account) (x : Cut),
     Physical (height p) q t₀ a u ∧ Retained z tree q mark fs i j p t₀ u ∧
     (if x.isOffer then OfferRegs t₀ u else TreeRegs u) ∧
-    At (height p) (ownerTree p) a u x ∧
+    At (height p) (ownerTree p) (ownerTop p) a u x ∧
     OK (height p).value.toNat (usage (height p) a u)
       (reserve (height p).value.toNat x.depth x.phase) b
 
