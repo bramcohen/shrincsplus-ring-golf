@@ -3449,6 +3449,7 @@ globs = [
   "InitialStateZero",
   "InputLayout2752",
   "InputWritesMemFrame",
+  "InstalledControlsReady2752",
   "InstructionCyclesPositive",
   "Integrated",
   "Integration",
