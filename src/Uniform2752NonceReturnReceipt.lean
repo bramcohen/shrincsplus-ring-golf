@@ -1,4 +1,5 @@
 import Uniform2752NonceReturnRelation
+import Uniform2752NonceOpeningWinner
 import ReaderPhysicalSuccess2752
 
 /-! Recover one retained head with the issued ticket and the actual terminal bytes. See NonceCount2752.md. -/
@@ -51,7 +52,6 @@ namespace ReturnChoice.Source
 open _root_.Alias29.Contest.SaltWire (index)
 open _root_.Alias29.U2752.LogCap (tailEntry saltAt answer)
 open _root_.Alias29.U2752.Signer.TopTokens (mark)
-open BankHistory (picked Blocked Winner issuedWinner)
 variable {V : Type} {D : Finset Query} {s : Source V} {w v : Trial Empty}
   {m : Message} {z : Signature size}
 
@@ -95,25 +95,6 @@ structure Receipt.At (l : Receipt) (s : Source V) (w : Trial Empty)
   word : l.x.a.toFin = q.2
   bytes : l.r.payload = some z
 
-theorem receiptOf (fit : s.Fits D w)
-    (out : evalWithAnswerFn w.h (programs .sign (w.sk,m)) = some z) :
-    ∃ l : Receipt, l.At s w m (issuedKey w m z) z := by
-  obtain ⟨j,hj,salt,_,_,x,v,i,sk,h,em,roots,idx,pos,here,offer⟩ := winnerOf fit out
-  obtain ⟨d,g,u,z₀,a,b,right,y,r,head,front,launch,held⟩ := offer.keptHead
-  obtain ⟨T,_,_,_,run,halt,buf,_,_⟩ := from_result physicalBootGoal out
-  have path : Arrived x.entry x.h T := by
-    unfold Paid.entry
-    rw [sk,h,em]
-    exact run
-  have bytes := head.buffer front launch held x.rootWords path halt (here.trans offer.arrived)
-  let l : Receipt := ⟨x,d,g,u,z₀,a,b,v,i,right,y,r,here,offer,head,front,launch,held⟩
-  refine ⟨l,sk,h,em,roots,pos,?_,?_,bytes.trans (congrArg some buf)⟩
-  · change x.r = Signer.IssueWire.wire.salt z
-    rw [Paid.r,Paid.entry,sk,h,em,idx,salt]
-  · change x.a.toFin = (w.h (msg (Signer.IssueWire.wire.salt z) m)).toFin
-    rw [Paid.a,Paid.entry,sk,h,em,idx,salt,queryAt w m hj] <;> rfl
-
-#print axioms receiptOf
 end ReturnChoice.Source
 
 end
