@@ -30,8 +30,38 @@ open _root_.Uniform2752.Reader.Prep (Tags)
 open Uniform2752.Reader.KernelMatch (rowBase oldEligible)
 open Uniform2752.Reader.ConcreteKernel
   (DecodedKernel liftedMove2752 liftedMove2752_coin)
+open Uniform2754.Menu.Transport.QueueSite (Loc)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+  (form packet U labels_eq)
+open _root_.Alias29.Contest (extend)
+open Uniform2752.Reader.QuarterShift (cellSwap deepZeros phiShift)
 open scoped Classical BigOperators
 noncomputable section
+
+/-- Agreement away from the changed coordinates, transported through the common quarter shift. -/
+theorem phiShift_agree_off
+    (D : Finset Query) (book : ∀ r, isQuarter r → ringQuery r ∈ D)
+    (S : Loc → BitVec 256) (h g : Tables D) (A : D → Prop)
+    (packetAgree :
+      let H := extend D ∅ (Uniform2752.Reader.PM.mask h)
+      let G := extend D ∅ (Uniform2752.Reader.PM.mask g)
+      ∀ l, form l ≠ .out → form l ≠ .seed →
+        H (packet (U S H) l) = G (packet (U S H) l))
+    (off : ∀ q, ¬ A q → h q = g q)
+    (q : D) (hq : ¬ A (cellSwap book (deepZeros D S h) q)) :
+    phiShift D book S h q = phiShift D book S g q := by
+  have labels := labels_eq S
+    (extend D ∅ (Uniform2752.Reader.PM.mask h))
+    (extend D ∅ (Uniform2752.Reader.PM.mask g)) packetAgree
+  have zeros : deepZeros D S h = deepZeros D S g := by
+    funext p i
+    unfold deepZeros
+    rw [labels]
+  unfold phiShift
+  rw [← zeros]
+  exact off _ hq
 
 private theorem fiberEquiv_val_eq_of_eq
     {B_ker X_ker : Type} [Fintype B_ker] [Fintype X_ker]
@@ -248,6 +278,7 @@ theorem liftedRoom_of_columnLaw
 
 end FiberStability
 
+#print axioms phiShift_agree_off
 #print axioms liveCount_le_of_fiber_shift
 #print axioms columnLaw_of_fiber_shift
 #print axioms liftedRoom_of_columnLaw
