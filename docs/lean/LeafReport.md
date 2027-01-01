@@ -104,3 +104,5 @@ after fetching. The default is origin/bramcohen/bundle-0101e. Each changed
 or unavailable recorded source prints the leaf, module, SHA and Git blob
 comparison or revision error. Unwritten leaves are skipped. Matching the
 source alone does not validate its imports.
+
+`provenance BUNDLE BASE OWNER...` prints changed Lean paths whose blob at the same path matches no owner tip. Deletions require an owner tip without the path.

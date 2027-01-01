@@ -28,6 +28,25 @@ def pins(args):
             yield leaf["id"], module, sha, old or "absent", files.get(module, "absent")
 
 
+def lean_files(ref):
+    files = {}
+    for entry in git("ls-tree", "-rz", revision(ref)).split(b"\0"):
+        if entry.endswith(b".lean"):
+            meta, path = entry.decode().split("\t", 1)
+            files[path] = meta.split()[2]
+    return files
+
+
+def provenance(args):
+    bundle, base = lean_files(args.bundle), lean_files(args.base)
+    pending = {p for p in bundle.keys() | base.keys() if bundle.get(p) != base.get(p)}
+    for tip in args.owners:
+        owner = lean_files(tip)
+        pending = {p for p in pending if owner.get(p) != bundle.get(p)}
+    for path in sorted(pending):
+        yield path, bundle.get(path, "deleted")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(required=True)
@@ -35,6 +54,11 @@ def main():
     p.add_argument("checklist", type=Path)
     p.add_argument("bundle", nargs="?", default="origin/bramcohen/bundle-0101e")
     p.set_defaults(run=pins)
+    p = commands.add_parser("provenance")
+    p.add_argument("bundle")
+    p.add_argument("base")
+    p.add_argument("owners", nargs="+")
+    p.set_defaults(run=provenance)
     args = parser.parse_args()
     found = False
     for row in args.run(args):
