@@ -34,9 +34,9 @@ theorem middleSlot (h : Cert K R I v) (pos : Positive K I) (f : Fin 8)
   have len : W.length = 10 := by
     simp only [W,window,List.length_map,List.length_range,if_neg (not_lt.mpr post.le)]
     omega
-  have step : entry K R I (v.take t.val) t.val f.val =
+  have step : Uniform2752InteriorBandRates.entry K R I (v.take t.val) t.val f.val =
       ((Uniform2752InteriorBandPrice.price R T Y).1,(Uniform2752InteriorBandPrice.price R T Y).2,vmax W) := by
-    simp only [entry,if_neg post.ne',if_neg (not_lt.mpr post.le),if_pos early,rate]
+    simp only [Uniform2752InteriorBandRates.entry,if_neg post.ne',if_neg (not_lt.mpr post.le),if_pos early,rate]
     rfl
   refine ⟨adjusted_len K W len,?_,adjusted_pos K W len pos.scale R m.w m.d T,?_,?_,?_,?_⟩
   · intro i
