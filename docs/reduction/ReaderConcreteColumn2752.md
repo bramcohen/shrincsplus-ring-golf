@@ -41,3 +41,31 @@ the preserved inputs proves ker_same. It also needs the actual
 live_fresh, Q_fresh and physical definitions to phrase shifted_live.
 This is an evidence and interface map for the paper already written.
 It introduces no theorem or additional checklist premise.
+
+## L7 protected coordinate lemma
+
+In the namespace of ReaderInstalledMessage2752, with its existing
+variables, state the reusable intermediate fact as follows.
+
+```lean
+theorem message_off_gate (a : Attached d S h sk G)
+    (q : Query) (low : q.2.toNat % 256 = 3) :
+    q ∉ N0 G.Δ (N1 G.fams) ∧
+      q ∉ (d.R S h).cells ∧ q ∉ (d.upper h).cells
+```
+
+This is the initial segment of message_eq. The recorded and upper
+low-byte restrictions rule out membership in their cell sets.
+gate_none_low then rules out a gate at q. To rule out N0 membership,
+rewrite by a.families and apply not_mem_N0. The deep case has byte
+one by deep_low and deepAt_some. The gate case contradicts the
+absence of a gate. Return these three facts. In message_eq, use
+the three projections where the current proof uses off, hr and hu.
+The rest of message_eq is unchanged.
+
+For a message query in the finite domain, specialize with msg_low.
+Unfolding Template.mask reduces free-mask membership to membership
+in freeP. That set is a filter of N0, so the first conclusion rules
+it out. By the definition of overlay the message coordinate keeps
+the original value. The concrete posterior kernel application still
+requires the installed gate to be identified with the attached gate.
