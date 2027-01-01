@@ -7,6 +7,36 @@ the concrete DirectData construction. It also gives the fixed-table
 identity and the unconditional count comparison needed by the
 column law. Section 2 records a finite model test of the route.
 
+## Revision to the physical table witness
+
+The reviewed [counterexample](https://github.com/bramcohen/shrincsplus-ring-golf/blob/cf36b1e41/docs/reduction/ReaderColumnInputs2752.md)
+rules out the paper's chosen physical table. At two distinct deep
+addresses of the same seed location, installedGate.T returns the
+same seed word. The original table can differ at those addresses.
+Consequently the original fiber can be inhabited while the physical
+fiber is empty. The failure is in allRows. The two lemmas below
+depend on coordinate agreement and remain applicable.
+
+The replacement under review uses originalAt with genuine seed and
+salt overwrites. Its count proof needs the joint seed and salt
+marginal at fixed h. The fixed-table proof must also identify the
+ordinary background off the overwrite ranges. The prescribed deep
+and gate equalities are available as O.deep and O.gates. The
+background identity for the actual row and the concrete producer
+remain to be supplied.
+
+Carbon3PosteriorKernelR13 §5.6 at 0193e4ac51 reduces ker_same to
+three facts. LogRows.decisions on the shifted tables agree, carryOf
+on the original tables agrees, and the message coordinates agree.
+These are the concrete targets for the layer proofs.
+
+The shared interpretation of C needs a separate correction.
+ReaderConcretePopulation2752 applies paidFocusedCalls to bank
+inclusion, but ReaderPaidCylinder2752 defines it with base : Calls D
+and a signing input. It uses base.ht3 directly. The concrete
+posterior kernel and the column law need the same choice of these
+inputs.
+
 The intended conclusion is the one in
 [ConcretePopulationSpec.colLaw](../../src/ReaderConcretePopulation2752.lean),
 with the concrete selector, kernel, live predicate and fresh template
@@ -107,3 +137,165 @@ common deepZeros. Apply off to the resulting source coordinate.
 At the concrete call site, A is the original free mask and g is
 the overlay. This lemma leaves the concrete packet exclusion and
 the exclusions for each focused footprint query to the layer proof.
+
+## L6 direct reads through an auxiliary completion
+
+[NonceOverlayCarry2752.md](https://github.com/bramcohen/shrincsplus-ring-golf/blob/7eb999adb9/docs/reduction/NonceOverlayCarry2752.md)
+proves stability using an auxiliary completion. In particular, a
+genuine salt cell is outside freeP, so the overlay retains the
+member word there. The member word and the installed salt can
+differ. To invoke the installed read law, use a new completion
+which uses the installed word outside freeP.
+
+The exact direct-query specialization in the existing DirectGate
+namespace and context is
+
+```lean
+theorem read_of_agrees_off_free (a : Attached d S h sk G)
+    (hb : Bank.book ⊆ D) (fixed : Fixed d) (g : Hash)
+    (agree : ∀ x ∈ D, x ∉ freeP G.fams G.Δ G.sk → g x = h x)
+    (direct : Direct q) : g q = h q
+```
+
+Write H x for g x at free cells and G.T x elsewhere. This satisfies
+Keeps by reducing the conditional. The direct query belongs to D
+by Bank.included and the first field of Direct. At a free direct
+query the read of H equals the read of g, and DirectGate.read
+gives equality to h. For the nonfree query apply agree. This
+transcribes the direct half of the paper. The scheduled half uses
+TopReplay.scheduled in Uniform2752NonceBuilderSchedule from the
+normalized branch and needs that supplier on the common base.
+
+## L2–L5 after the physical witness repair
+
+[ReaderColumnRepair2752.md](https://github.com/bramcohen/shrincsplus-ring-golf/blob/9788209e454d5c69500f7579f2da6d12ed6acd42/docs/reduction/ReaderColumnRepair2752.md)
+keeps the installed gate unchanged. Its L2 uses the attached gate's
+prescribed deep packets. In the ReaderInstalledRead2752 context,
+with a included and keep and cover omitted, extract
+
+```lean
+theorem deep_packet_prescribed (l : Loc) (ok : form l ≠ .out)
+    (ns : form l ≠ .seed) :
+    let c : DCell := (l, operands (U S h) l)
+    let q := deepQuery c
+    deepAt G.Δ q = some c ∧ kind G.Δ c.1 ≠ .seed ∧
+      c.2 = gen G.Δ c.1 ∧ q ∉ N0 G.Δ (N1 G.fams)
+```
+
+The proof is the existing initial segment of readDeep. The attached
+layer identifies kind and gen. Decode c at q, then use not_mem_N0.
+A free deep decoding would have to be c, where nonseed and gen
+exclude both disjuncts. Gate disjointness excludes the gate case.
+
+For the mask comparison the following pointwise lemma suffices.
+
+```lean
+theorem mask_deep_query {D : Finset Query} (t : Tab D)
+    (c : DCell) (mem : deepQuery c ∈ D) :
+    mask t ⟨deepQuery c, mem⟩ = t ⟨deepQuery c, mem⟩
+```
+
+If a quarter ring encoded the same query, take the natural value
+of its second component. Encoding equality and the ring packet
+bound identify r.packet with cellVal c. The extracted row field is
+one by ring_row and is at least two by deep_row. Thus PM.mask uses
+the input table. With packet exclusion above, the overlay agrees
+at each required packet. Apply phiShift_agree_off from L2.
+
+L3 uses read_of_agrees_off_free with the directFixed field of the
+attached direct plan. For the scan half of L4, in TopReplay with a
+and hb included, lift scanRead as follows.
+
+```lean
+theorem scanRead_of_agrees_off_free
+    (held : ∀ q, keptScan r h q → d.keep q ∧ d.fixed q)
+    (g : Hash)
+    (agree : ∀ x ∈ D, x ∉ freeP G.fams G.Δ G.sk → g x = h x)
+    (q : Query) (mem : keptScan r h q) : g q = h q
+```
+
+The domain proof in scanRead puts q in D via its actual-upper
+header. Use the same auxiliary completion as for the direct query.
+At a free cell apply scanRead to H. At a nonfree cell use agree.
+The later scheduled composition requires the normalized supplier.
+
+L5 separates the three serial root reads from the column's scan
+identification. In the ReaderInstalledKey2752 namespace state
+
+```lean
+theorem rootCells_packet_congr {h g : Hash} {p : Node × Node}
+    (agree : ∀ q ∈ rootCells h p, g q = h q) :
+    rootCells g p = rootCells h p ∧ packetKey g p = packetKey h p
+```
+
+The first read produces the address of the second and the second
+produces the address of the third. Agreement on the original three
+addresses transports them in order. Expanding rootCells uses the
+first two equalities. Expanding packetKey to the root computation
+uses all three, exactly as in actualPacket. Once the actual scan
+pair has been preserved and the rootCells agree, substitute the
+packet key equality into treeAt with the same coin. The concrete
+attachment and protection of those root cells are still required.
+
+The packet agreement premise of phiShift_agree_off can now be
+stated directly in ReaderInstalledRead2752's context.
+
+```lean
+theorem masked_deep_packet_agree (a : Attached d S h sk G)
+    (t g : Tab D) (hash : h = extend D ∅ t)
+    (cover : ∀ c, deepQuery c ∈ D)
+    (agree : ∀ q : D, q.val ∉ freeP G.fams G.Δ G.sk → t q = g q)
+    (l : Loc) (ok : form l ≠ .out) (ns : form l ≠ .seed) :
+    let Ht := extend D ∅ (mask t)
+    let Hg := extend D ∅ (mask g)
+    Ht (packet (U S Ht) l) = Hg (packet (U S Ht) l)
+```
+
+On every deep cell, extend of the masked table agrees with extend
+of the input by cover and mask_deep_query. Use labels_eq to
+identify U S h with U S Ht. The packet used in the conclusion
+is therefore the prescribed packet of the attached gate. Apply
+deep_packet_prescribed and use the Nfree filter to rule out freeP.
+The agree premise gives equality of the two table coordinates.
+The mask lemma transports that equality to Ht and Hg.
+
+### L4 scheduled reads and L5 root read agreement
+
+The scheduled read proof on the normalized branch is the chain-query
+part of trueLeaf on the common base. It can be transcribed directly
+in TopReplay with a and hb included.
+
+```lean
+theorem mixed_agrees_off_free
+    (pack : d.chainPacket = (UpperWalk.undo r h D).packet hb)
+    (g : Hash)
+    (agree : ∀ x ∈ D, x ∉ freeP G.fams G.Δ G.sk → g x = h x)
+    (q : Query) (mem : q ∈ queryList (mixed r h) (allTrees 0)) :
+    mixed r h q = mixed r g q
+```
+
+For an unclassified query, both mixed hashes use rawRef r. For a
+chain query, recover the chain packet from pack and use
+UpperWalk.fixed at the given query list occurrence. This makes
+the upper cell prescribed, exactly as in trueLeaf. The query
+belongs to D by UpperWalk.bank. Outside freeP apply agree. Within
+freeP use the auxiliary completion and upperRead. The equality
+of the mixed reads and scanRead_of_agrees_off_free give the two
+premises of extra_scan_fixed on the top-leaf list.
+
+For L5 use the attached gate and protection of the original root
+footprint. In ReaderInstalledRoot2752's namespace state
+
+```lean
+theorem rootRead_of_agrees_off_free (a : Attached d S h sk G)
+    (hb : Bank.book ⊆ D)
+    (p : Node × Node) (held : ∀ q ∈ rootCells h p, d.keep q ∧ d.fixed q)
+    (g : Hash)
+    (agree : ∀ q ∈ D, q ∉ freeP G.fams G.Δ G.sk → g q = h q) :
+    ∀ q ∈ rootCells h p, g q = h q
+```
+
+The original rootRead proof puts the query in D from the upper
+header response. At a free root query use rootRead on the auxiliary
+completion. At a nonfree root query use agree. This supplies the
+exact premise of rootCells_packet_congr.

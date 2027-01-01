@@ -112,8 +112,22 @@ theorem read (a : Attached d S h sk G) (keep : Keeps G D H)
   rw [← G.hb,a.layer] at eq
   exact (keep q mem (fun u => off (Finset.mem_filter.mp u).1)).trans eq
 
+/-- Extend the candidate table to a completion before comparing direct reads. -/
+theorem read_of_agrees_off_free (a : Attached d S h sk G)
+    (hb : Bank.book ⊆ D) (fixed : Fixed d) (g : Hash)
+    (agree : ∀ x ∈ D, x ∉ freeP G.fams G.Δ G.sk → g x = h x)
+    (direct : Direct q) : g q = h q := by
+  let H' : Hash := fun x => if x ∈ freeP G.fams G.Δ G.sk then g x else G.T x
+  have keep : Keeps G D H' := by
+    intro x _ hx
+    exact if_neg hx
+  by_cases free : q ∈ freeP G.fams G.Δ G.sk
+  · exact (if_pos free).symm.trans (read a keep hb fixed direct)
+  · exact agree q (hb (Bank.included direct.1)) free
+
 #print axioms offer
 #print axioms read
+#print axioms read_of_agrees_off_free
 end DirectGate
 
 end

@@ -44,6 +44,20 @@ def rootCells (h : Hash) (p : Node × Node) : Finset Query :=
   let r := repeatQ 0 (h q)
   {q,r,repeatQ 1 (h r)}
 
+/-- The three root reads determine their own addresses and the resulting key. -/
+theorem rootCells_packet_congr {h g : Hash} {p : Node × Node}
+    (agree : ∀ q ∈ rootCells h p, g q = h q) :
+    rootCells g p = rootCells h p ∧ packetKey g p = packetKey h p := by
+  have first := agree (merge (KeygenTie.narrow p)) (by simp [rootCells])
+  have second := agree (repeatQ 0 (h (merge (KeygenTie.narrow p)))) (by simp [rootCells])
+  have third := agree (repeatQ 1 (h (repeatQ 0 (h (merge (KeygenTie.narrow p)))))) (by simp [rootCells])
+  constructor
+  · simp only [rootCells, first, second]
+  · change evalWithAnswerFn g (root (KeygenTie.narrow p)) =
+      evalWithAnswerFn h (root (KeygenTie.narrow p))
+    simp only [root,repeats,evalWithAnswerFn_bind,evalWithAnswerFn_pure,evalWithAnswerFn_hQuery,
+      first,second,third]
+
 theorem actualPacket {sk : SecretKey} {H h : Hash} {p : Node × Node}
     (top : evalWithAnswerFn H (Top.root Top.scanFull sk) = some p)
     (agree : ∀ q ∈ rootCells h p, H q = h q) : actualKey sk H = packetKey h p := by
@@ -88,6 +102,7 @@ theorem actualCommon (base : Ω × Half × Half → C) (hb : Bank.book ⊆ D)
   unfold drawKey actualKey
   rw [secret,r.keygen]
 
+#print axioms rootCells_packet_congr
 #print axioms actualPacket
 #print axioms actualCommon
 end
