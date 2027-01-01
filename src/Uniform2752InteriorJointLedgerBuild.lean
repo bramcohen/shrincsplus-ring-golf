@@ -1,0 +1,438 @@
+import Uniform2752InteriorJointFirstDispatch
+import Uniform2752InteriorJointCross
+import Uniform2752InteriorJointRankAtoms
+import Uniform2752InteriorBandRates
+import Uniform2752InteriorBandTariffCheck
+import Uniform2752InteriorBandTransportCheck
+import Uniform2752InteriorBandTransportCheckG
+import Uniform2752InteriorBandAllowances
+import Uniform2752InteriorBandWaveCoverage
+import Uniform2752InteriorFoldBooks
+
+/-!
+Canonical `jointLedgers : Ledgers`, `jointWeight`, `aCore`, `tailQuiet`,
+`tailLoud`, `tailTotal`, `upperPair`, and `canonicalNeeds` shared between the
+analytical `M13`–`M16` closure (`LedgerTests jointLedgers`) and the 75-pair
+numerical book checks (`BookTests (Dated.kernel (supplyOf jointLedgers))`).
+-/
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
+open Finset Bands Bands.Boundary
+open Uniform2752InteriorBandValue Uniform2752InteriorBandTargets
+open Uniform2752InteriorBandSieveUpperRef
+open scoped Classical
+set_option autoImplicit false
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 24000
+noncomputable section
+
+/-! ### 1. Global Fold Constants & Book Geometry -/
+
+def coreK : Uniform2752InteriorBandCore.Consts :=
+  ⟨14, 360360, 1742594033425311077588470333440, 32, 431, 5, 16,
+   14753210815153767444434454405483164890390390139623369557372971101225300985693582981174335816399764261768769100922477572364894148440883200,
+   2048⟩
+
+/-- `F.W.LAW = 2^320` (`= F.R.MASS / F.R.DEN = coreK.mass / (3963617280 * coreK.den)`). -/
+def lawMass : ℕ := 2 ^ 320
+
+/-- `F.DEN = F.MASS * (2^88)^4 = coreK.mass * (2^88)^4`. -/
+def foldDen : ℕ := coreK.mass * (2 ^ 88) ^ 4
+
+/-- Representative block index for the four distinct `(Paths.radix, Paths.lookup)` books:
+    `0` (`255, top`), `1` (`255, second`), `2` (`1445, middle`, blocks `2..7`), and
+    `8` (`2025, last`, blocks `8..10`). Using `8` rather than Python enum `3` preserves
+    both `Paths.radix` and `Paths.lookup` at blocks `8..10`. -/
+def bookOf (b : ℕ) : ℕ :=
+  if b = 0 then 0 else if b = 1 then 1 else if b < 8 then 2 else 8
+
+theorem bookOf_radix_eq (b : ℕ) :
+    Short2755.Primary.RootGame.Alias29.Paths.radix (bookOf b) =
+    Short2755.Primary.RootGame.Alias29.Paths.radix b := by
+  by_cases h0 : b = 0
+  · subst h0; rfl
+  · by_cases h1 : b = 1
+    · subst h1; rfl
+    · by_cases h8 : b < 8
+      · have h2 : ¬ b < 2 := by omega
+        simp [bookOf, Short2755.Primary.RootGame.Alias29.Paths.radix, h0, h1, h2, h8]
+      · have h2 : ¬ b < 2 := by omega
+        simp [bookOf, Short2755.Primary.RootGame.Alias29.Paths.radix, h0, h1, h2, h8]
+
+theorem bookOf_lookup_eq (b : ℕ) :
+    Short2755.Primary.RootGame.Alias29.Paths.lookup (bookOf b) =
+    Short2755.Primary.RootGame.Alias29.Paths.lookup b := by
+  by_cases h0 : b = 0
+  · subst h0; rfl
+  · by_cases h1 : b = 1
+    · subst h1; rfl
+    · by_cases h8 : b < 8
+      · simp [bookOf, Short2755.Primary.RootGame.Alias29.Paths.lookup, h0, h1, h8]
+      · simp [bookOf, Short2755.Primary.RootGame.Alias29.Paths.lookup, h0, h1, h8]
+
+/-- `Fold.limits(book)[0] = CENTERS[b]` (`29` at `b = 0`, `7` at `b = 1`, `4` at `b ≥ 2`). -/
+def bookK (b : ℕ) : ℕ := Boundary.centers b
+
+/-- `Fold.limits(book)[1] = CENTERS[b + 1]` (`7` at `b = 0`, `4` at `b ≥ 1`). -/
+def bookL (b : ℕ) : ℕ := Boundary.centers (b + 1)
+
+/-- `W.sizes(book)[1]` (`33` at `b = 0`, `18` at `b = 1`, `12` at `b ≥ 2`). -/
+def bookBefore (b : ℕ) : ℕ := if b = 0 then 33 else if b = 1 then 18 else 12
+
+/-- `W.sizes(book)[2]` (`18` at `b = 0`, `12` at `b ≥ 1`). -/
+def bookAfter (b : ℕ) : ℕ := if b = 0 then 18 else 12
+
+def bookProfiles (book : ℕ) : Uniform2752InteriorBandCore.Profiles :=
+  Uniform2752InteriorBandCore.Exact.groups
+    (fun _ => List.finRange (Short2755.Primary.RootGame.Alias29.Paths.radix book))
+    (fun i a => Uniform2752InteriorBandCore.Exact.profile
+      (Uniform2752InteriorBandCore.Exact.rankToken book a) 1 i)
+
+def supportBits (sites : List ℕ) : ℕ :=
+  (List.range 4).foldl (fun s i => if sites.getD i 0 ≠ 0 then s + 2 ^ i else s) 0
+
+def transportTabs : Bool → Uniform2752InteriorBandTransport.Fast
+  | false => Uniform2752InteriorBandTransportCheck.FN
+  | true  => Uniform2752InteriorBandTransportCheckG.FG
+
+def bandRatesInputs (k : Fin 3) (q : ℕ) (c : Case) : Uniform2752InteriorBandRates.Inputs where
+  u := 16 * 2 ^ k.val
+  q := q
+  e := c.2.1
+  j := c.2.2
+  triple := c.1
+  direct := Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct.Frame.allowances c.1
+  cover := Short2755.Primary.RootGame.Alias29.Contacts.Wave.coverage q
+    Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic.cap28
+    (Short2755.Primary.RootGame.Alias29.Contacts.Wave.Books.uOf q)
+    (Short2755.Primary.RootGame.Alias29.Contacts.Wave.Books.dOf q)
+  tariffOf := Uniform2752InteriorBandTariff.tariff Uniform2752InteriorBandTariffCheck.TK q
+  tables := transportTabs
+
+def bandRates (k : Fin 3) (q : ℕ) (c : Case) : Uniform2752InteriorBandRates.Rates :=
+  Uniform2752InteriorBandRates.rates {} Uniform2752InteriorBandTariffCheck.PK
+    (bandRatesInputs k q c)
+
+/-! ### 2. Canonical `buildMatIn` and `jointLedgers : Ledgers` -/
+
+def blockSites (R : Uniform2752InteriorBandRates.Rates) (b f : ℕ) : List ℕ :=
+  (List.range 4).map fun l => (R.arrivals.getD (f / 2) []).getD (4 * b + l) 0
+
+def blockSlots (R : Uniform2752InteriorBandRates.Rates) (b f : ℕ) :
+    List Uniform2752InteriorBandMatrix.Slot :=
+  (List.range 4).map fun l =>
+    let sc := (R.slots.getD (4 * b + l) []).getD f (0, 0)
+    Uniform2752InteriorBandMatrix.Slot.mk sc.1 sc.2
+
+def buildMaskIn (b sup d : ℕ) : Uniform2752InteriorBandCore.MaskIn :=
+  ⟨Short2755.Primary.RootGame.Alias29.Paths.radix (bookOf b),
+   bookK b, bookAfter b, sup, d, lawMass⟩
+
+def buildTailIn (k : Fin 3) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) (b f force : ℕ) :
+    Uniform2752InteriorBandCore.TailIn :=
+  let sites := blockSites R b f
+  let sup := supportBits sites
+  let hi := exitCap k c b
+  let lo := if prev = 0 then 0 else exitCap k (c.1, prev, c.2.2) b
+  ⟨bookK b, bookL b, bookBefore b, bookAfter b, sup, force, hi, lo⟩
+
+def buildMatIn (k : Fin 3) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) (b f force free : ℕ) :
+    Uniform2752InteriorBandMatrix.MatIn :=
+  let book := bookOf b
+  let sites := blockSites R b f
+  let slots := blockSlots R b f
+  let sup := supportBits sites
+  let hi := exitCap k c b
+  let lo := if prev = 0 then 0 else exitCap k (c.1, prev, c.2.2) b
+  let P := bookProfiles book
+  let mkTab := fun d =>
+    (Uniform2752InteriorBandCore.masks coreK P (buildMaskIn b sup d)).getD []
+  let tabs := if force ≠ 0 then
+    (List.range 5).map fun d => if d = force then mkTab force else []
+  else
+    mkTab 0 :: (List.range 4).map fun i => if sites.getD i 0 ≠ 0 then mkTab (i + 1) else []
+  let core := (Uniform2752InteriorBandCore.core coreK
+    ⟨bookK b, bookAfter b, sites, force, hi, lo, tabs⟩).getD []
+  let tail := Uniform2752InteriorBandCore.tail coreK (buildTailIn k c prev R b f force)
+  { k := bookK b
+    l := bookL b
+    book0 := decide (b = 0)
+    sites := sites
+    slots := slots
+    rel := min 4 (max (-1) ((c.2.2 : Int) - 4 * (b : Int)))
+    last := decide (9 ≤ b)
+    free := free
+    core := core
+    tail := tail }
+
+def jointLedgers : Ledgers := fun k q c prev =>
+  let R := bandRates k q c
+  { den := foldDen
+    rate := fun f => (max 1 (R.guard.getD ((f % 8) / 4) 1) : ℚ)
+    pos := fun _ => by positivity
+    menu := fun f =>
+      let p := R.front.getD f (0, 0)
+      { front := ⟨p.1, p.2⟩
+        cap := exitCap k c (c.2.2 / 4)
+        first := 6 - k.val - c.2.2
+        triple := c.1
+        K := Short2755.Primary.RootGame.Alias29.Contacts.Wave.Books.capsOf q }
+    ops := fun b f =>
+      let sites := blockSites R b f
+      { f := f
+        plain := buildMatIn k c prev R b f 0 0
+        free := fun l => buildMatIn k c prev R b f 0 (2 ^ l)
+        forced := fun l =>
+          if sites.getD l 0 ≠ 0 then some (buildMatIn k c prev R b f (l + 1) 0) else none
+        mix := [] } }
+
+theorem jointLedgers_rate_pos (k : Fin 3) (q : ℕ) (c : Case) (prev f : ℕ) :
+    0 < (jointLedgers k q c prev).rate f := by
+  unfold jointLedgers
+  dsimp only []
+  positivity
+
+/-! ### 3. Mode Decode, `aCore`, `tailRowsAt`, and `tailTotal` -/
+
+/-- `(force, free)` parameters of `buildMatIn` for `mode = opMode c.2.2 b d ∈ 0..12`. -/
+def modeForceFree (j b mode : ℕ) : ℕ × ℕ :=
+  if mode = 0 then (0, 0)
+  else if mode ≤ 6 then
+    if (j + mode) / 4 = b then (0, 2 ^ ((j + mode) % 4)) else (0, 0)
+  else if mode ≤ 12 then
+    if (j + mode - 6) / 4 = b then (((j + mode - 6) % 4) + 1, 0) else (0, 0)
+  else (0, 0)
+
+def opMatIn (k : Fin 3) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) (b f mode : ℕ) :
+    Uniform2752InteriorBandMatrix.MatIn :=
+  let ff := modeForceFree c.2.2 b mode
+  buildMatIn k c prev R b f ff.1 ff.2
+
+def opTailIn (k : Fin 3) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) (b f mode : ℕ) :
+    Uniform2752InteriorBandCore.TailIn :=
+  let ff := modeForceFree c.2.2 b mode
+  buildTailIn k c prev R b f ff.1
+
+/-- The `coreParts` slice of `Gather.parts Dated.mk M n` at compressed entering index `n`. -/
+def coreEntries (M : Uniform2752InteriorBandMatrix.MatIn) (n : ℕ) : List Entry :=
+  ((M.core.flatMap (Uniform2752InteriorBandMatrix.coreParts Dated.mk M)).filter
+    (fun p => p.1 == n)).map Prod.snd
+
+/-- `aCore M n j m`: the core fee allowance (`tail = 0`) at `(n, j, m)`. -/
+def aCore (M : Uniform2752InteriorBandMatrix.MatIn) (n j : ℕ) (m : Bool) : Allowance :=
+  if n < Gather.size M ∧ j ≤ M.l then
+    Bands.fees foldDen j m (coreEntries M n)
+  else ⟨0, 0, 0⟩
+
+def tailPoly0 (T : Uniform2752InteriorBandCore.TailIn) : List ℕ :=
+  if T.force ≠ 0 then
+    Uniform2752InteriorBandCore.step [1] (16 - 2 * 2 ^ (T.force - 1)) (2 * 2 ^ (T.force - 1))
+  else [1]
+
+def tailPolyC (T : Uniform2752InteriorBandCore.TailIn) : ℕ → List ℕ
+  | 0 => tailPoly0 T
+  | c + 1 => Uniform2752InteriorBandCore.step (tailPolyC T c) 15 1
+
+/-- The `c = c_in` slice of `Core.tail coreK T`. -/
+def tailRowsAt (T : Uniform2752InteriorBandCore.TailIn) (c_in : ℕ) :
+    List Uniform2752InteriorBandMatrix.TailRow :=
+  if min (T.before + 1) 29 ≤ c_in then []
+  else
+    let forced := if T.force ≠ 0 then 1 else 0
+    let zz := (List.range 4).foldl (fun s i => if T.support.testBit i then s + 2 * 2 ^ i else s) 0
+    let xx := 16 * (List.range 4).countP (fun i => T.support.testBit i) - zz
+    let ms := if T.support ≠ 0 then 15 - forced else 1
+    ((List.range ms).foldl
+      (fun (a : List Uniform2752InteriorBandMatrix.TailRow × List ℕ) m =>
+        (a.1 ++ Uniform2752InteriorBandCore.tailCell coreK T forced c_in m a.2,
+         Uniform2752InteriorBandCore.step a.2 xx zz))
+      ([], tailPolyC T c_in)).1
+
+def tailEntriesAt (M : Uniform2752InteriorBandMatrix.MatIn)
+    (T : Uniform2752InteriorBandCore.TailIn) (c_in : ℕ) : List Entry :=
+  let cap := M.slots.foldl (fun p s => p * max Dated.mk.cost s.fee) 1
+  ((tailRowsAt T c_in).flatMap
+    (Uniform2752InteriorBandMatrix.tailParts Dated.mk M cap)).map Prod.snd
+
+/-- `tailTotal b M T c_in j m`: the `c = c_in` summand of `(Dated.rawFee foldDen j m M n).tail`
+    where `n = Boundary.index b c_in = min c_in T.k`. -/
+def tailTotal (b : ℕ) (M : Uniform2752InteriorBandMatrix.MatIn)
+    (T : Uniform2752InteriorBandCore.TailIn) (c_in j : ℕ) (m : Bool) : ℚ :=
+  if Boundary.index b c_in < Gather.size M ∧ j ≤ M.l then
+    (Bands.fees foldDen j m (tailEntriesAt M T c_in)).tail
+  else 0
+
+/-! ### 4. Closed-Form `rawStep`, `tailQuiet`, `tailLoud`, `canonicalNeeds`, and `jointWeight` -/
+
+/-- Exact uncompressed word-law atoms at `(b, sup, force, c_in, m_arr)`. -/
+def blockAtoms (b sup force c_in m_arr : ℕ) :
+    List Uniform2752InteriorBandCore.Exact.Atom :=
+  let book := bookOf b
+  let M_in := buildMaskIn b sup force
+  (List.finRange (Short2755.Primary.RootGame.Alias29.Paths.radix book)).flatMap fun a =>
+    Uniform2752InteriorBandCore.Exact.block M_in
+      (Uniform2752InteriorBandCore.Exact.rankToken book a) 1 c_in m_arr
+
+/-- Exact `(quietCount, loudCount)` partition of the 16-mask survivor table at `c_out`;
+    by `Exact.conserve`, `qCount + lCount ≤ n^(1 + c_in + m_arr + forced) * v_poly[c_out]`. -/
+def tailMaskCounts (M : Uniform2752InteriorBandMatrix.MatIn)
+    (b sup force c_in m_arr c_out : ℕ) : ℕ × ℕ :=
+  let fs := Uniform2752InteriorBandCore.Exact.tab
+    (Uniform2752InteriorBandCore.Exact.mass
+      (Uniform2752InteriorBandCore.Exact.counts c_out
+        (blockAtoms b sup force c_in m_arr)) 15)
+  let req := Uniform2752InteriorBandMatrix.required M
+  let fsAllowed := if req = 0 then fs
+    else fs.zipIdx.map fun p => if p.2 &&& req = 0 then 0 else p.1
+  let tot := fsAllowed.sum
+  if M.last then (tot, 0)
+  else
+    let q := fsAllowed.getD req 0
+    (q, tot - q)
+
+/-- Unscaled core step weight at `(c_in, c_out, m_adm, t_side)` (zero for `c_in ≥ M.k`). -/
+def rawCoreStep (M : Uniform2752InteriorBandMatrix.MatIn)
+    (c_in c_out : ℕ) (m_adm t_side : Bool) : ℚ :=
+  let matching := M.core.filter fun r =>
+    (r.1 == c_in) && (r.2.1 == c_out) && (r.2.2.1 == m_adm.toNat)
+  let num := (matching.map fun r =>
+    let ab := Uniform2752InteriorBandMatrix.split Dated.mk M r.1 r.2.1 r.2.2.2
+    (if t_side then ab.2 else ab.1) * Dated.mk.scale).sum
+  (num : ℚ) / (foldDen : ℚ)
+
+/-- Unscaled tail step weight at `(b, M, T, c_in, c_out, m_adm, t_side)`. -/
+def rawTailStep (b : ℕ) (M : Uniform2752InteriorBandMatrix.MatIn)
+    (T : Uniform2752InteriorBandCore.TailIn)
+    (c_in c_out : ℕ) (m_adm t_side : Bool) : ℚ :=
+  if min (T.before + 1) 29 ≤ c_in ∨ T.after < c_out then 0
+  else
+    let forced := if T.force ≠ 0 then 1 else 0
+    let ms := if T.support ≠ 0 then 15 - forced else 1
+    let cap := M.slots.foldl (fun p s => p * max Dated.mk.cost s.fee) 1
+    let p_rem := M.sites.foldl max 0 - Dated.mk.u * min c_in T.k
+    let n := Short2755.Primary.RootGame.Alias29.Paths.radix (bookOf b)
+    ((List.range ms).map fun m_arr =>
+      if (T.k ≤ c_in ∨ coreK.small ≤ m_arr) ∧ c_out ≤ c_in + m_arr + forced then
+        let d_exit := c_in + m_arr + forced - c_out
+        if d_exit ≤ T.hi ∧ decide (T.lo = 0 ∨ T.lo < d_exit) = m_adm then
+          let ql := tailMaskCounts M b T.support T.force c_in m_arr c_out
+          let cnt := if t_side then ql.2 else ql.1
+          let den_m := n * (16 * n) ^ (c_in + m_arr + forced) *
+            (2 * coreK.b * coreK.u) ^ m_arr *
+            Uniform2752InteriorBandCore.fact m_arr * (2 ^ 88) ^ 4
+          ((cnt * p_rem ^ m_arr * cap : ℕ) : ℚ) / (den_m : ℚ)
+        else 0
+      else 0).sum
+
+/-- Single-mode unscaled physical transition upper weight `rawStep` at `(b, d, s, x)`.
+    The guard uniquely pins all four components of `x : State` for fixed `(c_out, m_adm, t_side)`,
+    making `x ↦ x.2.2.1.val` injective on the support of `rawStep ... b d s`. -/
+def rawStep (k : Fin 3) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) (b d : ℕ) (s x : State) : ℚ :=
+  let f := (addr b s).flag
+  let mode := opMode c.2.2 b d
+  let c_in := s.2.2.1.val
+  let c_out := x.2.2.1.val
+  let m_adm := decide (mark b s x)
+  let t_side := rightBit x
+  if b < 11 ∧
+      x.1.val = nextCode c.2.2 b d ∧
+      x.2.1.val = (2 * f + t_side.toNat) % 8 ∧
+      (9 ≤ b → t_side = false) ∧
+      (b = 10 → goodEnd x) then
+    let M := opMatIn k c prev R b f mode
+    let T := opTailIn k c prev R b f mode
+    rawCoreStep M c_in c_out m_adm t_side + rawTailStep b M T c_in c_out m_adm t_side
+  else 0
+
+/-- Scaled quiet (`t_side = false`) tail allowance at uncompressed `c_in` and compressed exit `j`. -/
+def tailQuiet (k : Fin 3) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) (b f mode c_in j : ℕ) (m_adm : Bool) : ℚ :=
+  let M := opMatIn k c prev R b f mode
+  let T := opTailIn k c prev R b f mode
+  if Boundary.index b c_in < Gather.size M ∧ j ≤ M.l then
+    ∑ c_out ∈ (Finset.range (T.after + 1)).filter (fun h => Boundary.index (b + 1) h = j),
+      rawTailStep b M T c_in c_out m_adm false *
+        (Boundary.scale (b + 1) c_out / Boundary.scale b c_in)
+  else 0
+
+/-- Scaled loud (`t_side = true`) tail allowance at uncompressed `c_in` and compressed exit `j`. -/
+def tailLoud (k : Fin 3) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) (b f mode c_in j : ℕ) (m_adm : Bool) : ℚ :=
+  let M := opMatIn k c prev R b f mode
+  let T := opTailIn k c prev R b f mode
+  if Boundary.index b c_in < Gather.size M ∧ j ≤ M.l then
+    ∑ c_out ∈ (Finset.range (T.after + 1)).filter (fun h => Boundary.index (b + 1) h = j),
+      rawTailStep b M T c_in c_out m_adm true *
+        (Boundary.scale (b + 1) c_out / Boundary.scale b c_in)
+  else 0
+
+/-- Deterministic singleton envelope pair at `(b, f, mode, n, j, m_adm)`. -/
+def upperPair (k : Fin 3) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) (b f mode n j : ℕ) (m_adm : Bool) : Pair :=
+  let M := opMatIn k c prev R b f mode
+  let ac := aCore M n j m_adm
+  let cs := (Finset.range (Dated.before b + 1)).filter (fun c_in => Boundary.index b c_in = n)
+  ⟨ac.left  + ∑ c_in ∈ cs, tailQuiet k c prev R b f mode c_in j m_adm,
+   ac.right + ∑ c_in ∈ cs, tailLoud  k c prev R b f mode c_in j m_adm⟩
+
+/-- Singleton `Dated.Needs` eliminating state-pair `Cross` casework via `Dated.common_iff`. -/
+def canonicalNeeds (k : Fin 3) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) : Dated.Needs :=
+  fun b f mode n j m_adm => { upperPair k c prev R b f mode n j m_adm }
+
+theorem canonicalNeeds_populated (k : Fin 3) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) :
+    Dated.Populated (canonicalNeeds k c prev R) :=
+  fun _ _ _ _ _ _ => Finset.singleton_nonempty _
+
+theorem canonicalNeeds_envelope (k : Fin 3) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) (b f mode n j : ℕ) (m_adm : Bool) :
+    Dated.envelope (canonicalNeeds k c prev R) (canonicalNeeds_populated k c prev R)
+      b f mode n j m_adm =
+    upperPair k c prev R b f mode n j m_adm := by
+  simp [Dated.envelope, Dated.peak, canonicalNeeds]
+
+/-- First-block sieve row `[v0] ++ xs` at `(q, menu, c_in)`. -/
+def firstSieveRow (q : ℕ) (menu : Dated.Menu) (c_in : ℕ) : List ℕ :=
+  upperRef q (menu.front.rate c_in menu.cap) menu.first menu.triple menu.K
+
+def firstH0 (q : ℕ) (menu : Dated.Menu) (c_in : ℕ) : ℚ :=
+  ((firstSieveRow q menu c_in).headD 0 : ℚ)
+
+def firstXs (q : ℕ) (menu : Dated.Menu) (c_in : ℕ) : List ℕ :=
+  (firstSieveRow q menu c_in).tail
+
+def firstH (q : ℕ) (c : Case) (l : Ledger) (menu : Dated.Menu) (c_in i : ℕ) : ℚ :=
+  if i + 1 ≤ (if c.1 then 2 else 6) ∧ c.2.2 + i + 1 < 44 ∧
+      (∀ x ∈ (l.data q c).flags ((c.2.2 + i + 1) / 4), x.forced ((c.2.2 + i + 1) % 4) ≠ none) then
+    (((firstXs q menu c_in).getD i 0 : ℕ) : ℚ)
+  else 0
+
+/-- Un-gated `Weight` combining ordinary steps (`b ≠ c.2.2 / 4`) and the `handoff`-scaled
+    first-block age mixture (`b = c.2.2 / 4`). -/
+def rawJointWeight (k : Fin 3) (q : ℕ) (c : Case) (prev : ℕ) : Weight :=
+  let R := bandRates k q c
+  let l := jointLedgers k q c prev
+  fun b s x =>
+    if b = c.2.2 / 4 then
+      let menu := l.menu (addr b s).flag
+      let c_in := s.2.2.1.val
+      let xs := firstXs q menu c_in
+      let H0 := firstH0 q menu c_in
+      let H := firstH q c l menu c_in
+      handoff * ∑ d ∈ Finset.range 13,
+        rawStep k c prev R b d s x * (Dated.ageNum xs H0 H d / 2 ^ 231)
+    else
+      rawStep k c prev R b (addr b s).change s x
+
+/-- Canonical `Weight` for `LedgerProof.w`, restricted to `EdgeLive` edges of `S` via `edgeRows`. -/
+def jointWeight {k : Fin 3} {q : ℕ} (S : Source k q) (c : Case) (prev : ℕ) : Weight :=
+  edgeRows (supported S.family c) (rawJointWeight k q c prev)
+
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
