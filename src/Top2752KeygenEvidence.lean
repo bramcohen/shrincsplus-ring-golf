@@ -28,7 +28,7 @@ theorem path_of_tie_at {b : Keygen.Budget} {sk : SecretKey} (T : Tie sk) (same :
       130 * (T.BL + T.BP + T.BR) + (T.XL + T.XP + T.XR + T.XK)) :
     Keygen.Local images2752 b plan sk := by
   subst same
-  exact path_of_tie T hm
+  exact path_of_tie_for_signer SignerLog.image T hm
 
 /-- The key evidence from a family of ties with one budget. -/
 noncomputable def keyEvidenceOfTie (b : Keygen.Budget) (T : ∀ sk, Tie sk)
