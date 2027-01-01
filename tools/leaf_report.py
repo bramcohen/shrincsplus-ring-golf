@@ -264,7 +264,7 @@ def main():
             results[leaf["id"]] = row
     for leaf in leaves:
         status, reason = results[leaf["id"]]
-        fields = [leaf["id"], status, leaf["module"], leaf["theorem"], reason]
+        fields = [leaf["id"], status, leaf["module"], leaf["theorem"], reason, leaf.get("sha", "")]
         if args.timings:
             fields.extend(times.get(leaf["module"], ("-", "-")))
         print(*fields, sep="\t")

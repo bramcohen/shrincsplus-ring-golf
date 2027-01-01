@@ -12,8 +12,8 @@ The tool imports each available module once in a temporary Lean file.
 It resolves each suffix uniquely among that module's own constants and
 calls Lean's axiom collector, the operation behind `#print axioms`.
 
-The tab-separated columns are leaf ID, status, module, requested name and
-evidence. Missing artifacts, missing declarations and explicit import
+The tab-separated columns are leaf ID, status, module, requested name,
+evidence and the recorded checklist SHA. Missing artifacts, missing declarations and explicit import
 probes are import-only. Ambiguity, Lean errors, failed jobs and unexpected
 axioms fail. A dependency on sorryAx gives sorry. Fast-deps or enabled
 debug.byAsSorry markers in the build logs veto compiled status throughout
@@ -48,3 +48,14 @@ receipts, build state and no reported failure or probe. The same module
 may appear on several leaves. Count it once. These are whole Lean process
 measurements, including startup and imports, not isolated proof costs or
 a two-worker schedule estimate.
+
+## Proposing job fields
+
+Save the report to a TSV file outside the build tree. Run
+`python3 -I -B tools/checklist_mark.py docs/lean/checklist.toml report.tsv --job JOB --log build.out`.
+Review the diff. Only `--write` changes the checklist. Use the same job's
+complete log including flags and confirm its revision covers the recorded
+sources. The report echoes the checklist SHA, not an artifact digest.
+Only written, clean compiled rows with empty jobs qualify. A changed
+checklist identity, fast-deps marker or missing log stops the proposal.
+No review fields change. Regenerate the Markdown after applying edits.
