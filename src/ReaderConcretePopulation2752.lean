@@ -37,8 +37,10 @@ open _root_.Uniform2752.Reader.ConcreteKernel
    idle_of_perm rowCount_card_of_perm)
 open _root_.Uniform2752.Reader.MenuMaskStable
   (replaceTableSlot columnLaw_of_fiber_shift liftedRoom_of_columnLaw)
-open _root_.Uniform2752.Reader.SourceObservation (gridTag)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid)
+open _root_.Uniform2752.Reader.SourceObservation
+  (gridTag gridObs observation_count unusable_of_exact_tag_counts)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
+  (PairGrid atomLaw gameAt optionsAt tag_total)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -451,6 +453,39 @@ theorem rowCount (b₀ b : (tg a Q input sel).T.B) (r : Starts) (H : DigTab) :
       S.fresh' S.same' S.tagRow_fresh S.obsHead_fresh b r H]
   exact S.freshRowCount b₀ b r H
 
+/-- The exact atom and lost counts force the existing grid tag to cover every usable copy. -/
+theorem unusable_of_idle (i : PairGrid (S.P.space (Q - 6))) :
+    gridTag (tg a Q input sel).T a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i = none →
+      ¬ S.B.usable i.1 := by
+  letI : Nonempty (Fin S.dk.N) := S.neFin
+  let Ω := S.P.space (Q - 6)
+  letI : Nonempty Ω := S.neSpace
+  let H := Fin (2 ^ 128)
+  let T := tg a Q input sel
+  let loss := lostMass (F a Q input) T.T
+  let tag := gridTag T.T a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow
+  let obs := gridObs T.T a (domain a Q) Q (Fin S.dk.N) S.P S.obsHead
+  let z := fun b : T.T.B => slots T.T a Q panels b
+  let law := fun b : T.T.B => atomLaw (Q - 2)
+    (gameAt (F a Q input) T.T Q (z b) T.hu b) (optionsAt (F a Q input) T.T Q (z b) b)
+  have den : (Fintype.card (PairGrid Ω) : ℚ) = (Fintype.card Ω : ℚ) * (2 ^ 128 * 2 ^ 128) := by
+    simp only [PairGrid, Fintype.card_prod, Fintype.card_fin, Nat.cast_mul, Nat.cast_pow,
+      Nat.cast_ofNat, mul_assoc]
+  refine unusable_of_exact_tag_counts tag obs (fun x => S.B.usable x.1) loss T.T.w law
+    T.T.w_nn (tag_total _ _ T.rep_tags T.hu T.full) S.idle_of_unusable ?_ ?_ i
+  · let e : {x : PairGrid Ω // ¬ S.B.usable x.1} ≃ ({ω : Ω // ¬ S.B.usable ω} × H × H) :=
+      { toFun := fun x => (⟨x.1.1, x.2⟩, x.1.2)
+        invFun := fun x => ⟨(x.1.1, x.2), x.1.2⟩
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl }
+    rw [Fintype.card_congr e, den]
+    simp only [H, Fintype.card_prod, Fintype.card_fin, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
+    rw [S.count]
+  · intro b y
+    rw [den]
+    exact observation_count (F a Q input) T.T a (domain a Q) Q (Fin S.dk.N) S.P
+      (z b) T.hu S.tagRow S.obsHead (S.rowCount b) S.hRows b y
+
 end ConcretePopulationSpec
 
 #print axioms ConcretePopulationSpec.colLaw
@@ -462,6 +497,7 @@ end ConcretePopulationSpec
 #print axioms ConcretePopulationSpec.transfer
 #print axioms ConcretePopulationSpec.idle_of_unusable
 #print axioms ConcretePopulationSpec.rowCount
+#print axioms ConcretePopulationSpec.unusable_of_idle
 
 end
 end Uniform2752.Reader.ConcretePopulation
