@@ -63,3 +63,7 @@ incorporates the shared `Status` and `LivePath.until_return` proofs.
 The two Status constructors now carry the existing `pair_tree`
 field. The miss case proves the field vacuously. The hit case takes
 the original proof from the same heap walk, as in `walk`.
+
+The companion `keyed_top_const` specializes TraceData's
+`keyedView_const` twice to the tree and mark. For equal transcripts
+at the same message, both values agree.
