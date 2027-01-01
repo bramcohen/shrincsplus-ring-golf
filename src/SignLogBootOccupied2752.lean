@@ -15,15 +15,15 @@ def BatchInsertion : Prop :=
     HT3.Matched.Blocks im b → s.pc = TopCombine.loc b 300 → HT3.Loop.Input g p m s →
     HT3.Loop.Batch im b g p m s t ys cc → BatchData s t g cc
 
-theorem BootEvents.inventory {r t : MachineState} (events : BootEvents r t)
+theorem BootEvents.inventory {h : Hash} {r t : MachineState} (events : BootEvents h r t)
     (batchData : BatchInsertion) (initial : Inventory r) : Inventory t := by
   induction events with
   | start => exact initial
   | read _ eq ih => exact ih.congr eq
   | write _ ptr hi save ih => exact ih.write ptr hi save
-  | put _ ptr lo hi room count store fresh ih => exact ih.put ptr lo hi room count store fresh
+  | put _ ptr lo hi room count store fresh _ ih => exact ih.put ptr lo hi room count store fresh
   | tip _ lo hi count input done ih => exact ih.tip lo hi count input done
-  | batch _ lo hi site kids capEq maxR code pc input done ih =>
+  | batch _ lo hi site kids capEq maxR code pc input done _ ih =>
     exact ih.batch lo hi site kids capEq maxR input done (batchData code pc input done)
 
 #print axioms BootEvents.inventory

@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -33,17 +33,18 @@ open Stores.Owner.Lazy (source)
 variable {d w y z : MachineState} {target : ℕ}
 
 theorem RootExit.seek (e : RootExit x h A c s t) (ok : Sound A c L s t)
-    (ctx : Context h x.p s t) (dir : Directory A c s t) : Seeking x A c L s t 1 := by
+    (ctx : Context h x.p s t) (dir : Directory A c s t)
+    (born : Origins x h A c L s) : Seeking x A c L s t 1 := by
   obtain ⟨u,v,l,r⟩ := e.lanes
   have := width h
-  exact ⟨⟨ok,ctx,dir,e.heads,l.active,r.active,l.space,r.space,l.control,r.control,e.twins,e.more⟩,
+  exact ⟨⟨born,ok,ctx,dir,e.heads,l.active,r.active,l.space,r.space,l.control,r.control,e.twins,e.more⟩,
     le_rfl,by omega,l.pc,r.pc,l.ptr,r.ptr,.root,e.rest⟩
 
 theorem MatchCut.indexedReturn (cut : MatchCut x A c L s t j n k r)
     (child : j = 2 ∨ j = 3) (f : Front x d w target y z a b)
     (launch : Launch x d w) (init : nextBank .ht0 x.v) (eq : h = height x.p)
     (held : Held a b s t) (ih : Smaller x h a b B) (less : rank A c L s j - 40 < B) :
-    Within x s t (rank A c L s j - 40) := by
+    Within x a b s t (rank A c L s j - 40) := by
   have old := cut.both
   have floor := Reserve.floor A c L s j
   obtain ⟨b₁,b₂,left,right⟩ := cut.rows
@@ -53,7 +54,7 @@ theorem MatchCut.indexedReturn (cut : MatchCut x A c L s t j n k r)
   rw [budget]
   apply old.ctx.indexed eq old.ok old.heads old.dir left right child cut.draw cut.room
     old.twins old.ctrl old.ctrl' held (by unfold R; omega)
-  intro u v keep one two amount pair
+  intro u v keep one two amount write pair
   obtain ⟨m,src,prev,wait⟩ := cut.spine.pop cut.deep
   have rest := cut.rest.returnTo src pair.left.update pair.right.update (fun _ => pair.rest child cut.draw)
   have sup := wait.supplied src pair.left.update pair.right.update
@@ -64,11 +65,12 @@ theorem MatchCut.indexedReturn (cut : MatchCut x A c L s t j n k r)
   have room := Reserve.floor A (bump c j 1) L u 1
   have more : Stores.OwnerOffer.count u ≠ 0 := by rw [amount]; exact old.more
   have same : slots u = slots s := congrArg BitVec.toNat amount
-  have path := pair.bucket f launch init eq room keep src sup rest one two more (by
-    intro i o held' ok ctx tables exit update
+  have born := old.origins.indexed old.ctx.desc.left old.ctx.desc.root left cut.draw write
+  have path := pair.bucket f launch init eq room keep src sup rest born one two more (by
+    intro i o held' ok ctx tables origins exit update
     have rankEq := Reserve.rankSame update A (bump c j 1) L 1
     have smaller : rank A (bump c j 1) L i 1 < B := by omega
-    have next := ih smaller held' (.seek (exit.seek ok ctx tables))
+    have next := ih smaller held' (.seek (exit.seek ok ctx tables origins))
     rw [rankEq] at next
     exact next)
   exact path.weaken (by unfold R; omega) (by unfold R; omega)

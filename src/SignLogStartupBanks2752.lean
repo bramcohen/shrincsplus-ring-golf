@@ -63,7 +63,7 @@ theorem firstFromSeek (installed : Windows SignerLog.image)
     (path : Signer.Scan.SavedPath.Data tree a)
     (high : ∀ x : Word, 0xff6000 ≤ x.toNat → a.getMem x = entry.getMem x)
     (seed : ∀ x : Word, x = 16 ∨ x = 24 → a.getMem x = entry.getMem x)
-    (stored : StoredRoot a mark) (pads : PadZero a) :
+    (stored : StoredRoot tree a mark) (pads : PadZero a) :
     ∃ z, SignerLog.Scan.ExitLink SignerLog.image h a z 33 ∧
       ScanB entry tree h mark [] 0 0 z ∧ LowerBank .ht0 z := by
   have frame := (walk.fromSeek loaded).trans (beforeResume copy tokens tables narrow ready)

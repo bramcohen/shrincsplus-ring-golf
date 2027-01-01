@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -33,13 +33,13 @@ variable {result : Option ℕ} {r : ℕ} {l o : MachineState}
 def HandleMatch (x : Paid) (h : Height) (a b : MachineState) (B : ℕ) :=
   ∀ {A c : ℕ → ℕ} {L : Finset (Slot h)} {u v j n k r},
     Held a b u v → MatchCut x A c L u v j n k r →
-    rank A c L u j - 40 < B → Within x u v (rank A c L u j - 40)
+    rank A c L u j - 40 < B → Within x a b u v (rank A c L u j - 40)
 
 theorem Scanning.run (cut : Scanning x A c L s t j n k B)
     (held : Held a b s t) (ih : Smaller x h a b B) (matchStep : HandleMatch x h a b B)
     (walk : OwnerWalk x.h x.p s t u v (M+Deep.price n k result)) (cost : M ≤ 28)
     (l : Deep.Outcome h s u j n k result) (r : Deep.Outcome h t v j n k result) :
-    Within x s t B := by
+    Within x a b s t B := by
   have lo := cut.deep
   have hi := cut.hi
   have := width h
@@ -50,16 +50,16 @@ theorem Scanning.run (cut : Scanning x A c L s t j n k B)
   have path := cut.spine.cursor left right
   cases result with
   | none =>
-    change Lazy.Advanced h (Deep.linked h s) u j n k at l
-    change Lazy.Advanced h (Deep.linked h t) v j n k at r
+    change Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Advanced h (Deep.linked h s) u j n k at l
+    change Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Advanced h (Deep.linked h t) v j n k at r
     have ready : Seeking x A c L u v j :=
       ⟨next,lo.le,by omega,l.pc,r.pc,l.ptr,r.ptr,path,
         cut.rest.exhausted cut.draw cut.left cut.right l r⟩
     have charge := cut.balance.empty lo hi left l.cursor
     exact ih.walk held walk (.seek ready) (by omega) (by rw [Deep.price]; omega)
   | some i =>
-    change Lazy.Hit h (Deep.linked h s) u j n k i at l
-    change Lazy.Hit h (Deep.linked h t) v j n k i at r
+    change Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Hit h (Deep.linked h s) u j n k i at l
+    change Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Hit h (Deep.linked h t) v j n k i at r
     have saved := l.saved (Deep.rowLink h cut.left)
     have charge := cut.balance.hit lo hi left next.ok.book.left cut.draw saved.1 saved.2
     have hit : MatchCut x A c L u v j n k i :=
@@ -72,7 +72,7 @@ theorem Scanning.run (cut : Scanning x A c L s t j n k B)
 theorem NewRow.run (a' : NewRow x A c L s t j n) (held : Held a b s t)
     (ih : Smaller x h a b (rank A c L s j + suffix n 0))
     (hit : HandleMatch x h a b (rank A c L s j + suffix n 0)) :
-    Within x s t (rank A c L s j + suffix n 0) := by
+    Within x a b s t (rank A c L s j + suffix n 0) := by
   obtain ⟨u,v,res,go,_,_,l,r⟩ := a'.both.ok.book.fresh x.h x.p a'.deep a'.hi a'.draw a'.left a'.right
   have cut : Scanning x A c L s t j n 0 (rank A c L s j + suffix n 0) :=
     ⟨a'.both,a'.deep,a'.hi,a'.room,a'.draw,a'.spine,a'.rest,a'.left.row,a'.right.row,
@@ -81,9 +81,9 @@ theorem NewRow.run (a' : NewRow x A c L s t j n) (held : Held a b s t)
 
 theorem Seeking.paused (a' : Seeking x A c L s t j) (hi : j < h.count)
     (room : j = 1 ∨ endAt s j < limitAt s j) (deep : 1 < j) (draw : Drawn c j n)
-    (seen : k ≤ Lazy.count n) (l : Paused A s j n k) (r : Paused A t j n k)
+    (seen : k ≤ Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.count n) (l : Paused A s j n k) (r : Paused A t j n k)
     (held : Held a b s t) (ih : Smaller x h a b (rank A c L s j))
-    (hit : HandleMatch x h a b (rank A c L s j)) : Within x s t (rank A c L s j) := by
+    (hit : HandleMatch x h a b (rank A c L s j)) : Within x a b s t (rank A c L s j) := by
   have f := a'.both
   obtain ⟨one,two⟩ := f.openAt a'.lo a'.hi room
   obtain ⟨row,ptr⟩ := l.restore f.ok.book.left f.left a'.lo hi draw seen
@@ -93,7 +93,7 @@ theorem Seeking.paused (a' : Seeking x A c L s t j) (hi : j < h.count)
   have cut : Scanning x A c L s t j n k (rank A c L s j) :=
     ⟨f,deep,hi,room.resolve_left (by omega),draw,a'.spine,a'.rest.skip j,row,row',
       Reserve.pausedBalance f.ok.book.left deep hi draw seen l L⟩
-  exact cut.run held ih hit go (by unfold Lazy.tests; split <;> omega) first last
+  exact cut.run held ih hit go (by unfold Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.tests; split <;> omega) first last
 
 #print axioms Scanning.run
 #print axioms NewRow.run

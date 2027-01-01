@@ -7,7 +7,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
 open Stores.Owner (Height)
 open Signer.MenuMiss
-open Signer (MenuChain)
 open Uniform2752.Digest (Place)
 open Issue (ownerStop)
 open Cache (Slot Paired Meta addrOf halfSlot quarterSlot halfAddr quarterAddr credit)

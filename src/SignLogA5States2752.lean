@@ -1,4 +1,5 @@
 import SignLogA5ReserveMatch2752
+import SignLogRetainedBucket2752
 
 /-! See SignLogA5Induction2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
@@ -6,7 +7,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +18,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -30,6 +31,7 @@ variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {x : Paid} {a b : MachineStat
   {B M : ℕ}
 
 structure Both (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) (s t : MachineState) : Prop where
+  origins : Origins x h A c L s
   ok : Sound A c L s t
   ctx : Context h x.p s t
   dir : Directory A c s t
@@ -75,25 +77,25 @@ inductive Boundary (x : Paid) (h : Height) (s t : MachineState) : ℕ → Prop w
   | fresh {A c : ℕ → ℕ} {L : Finset (Slot h)} {j n : ℕ} (row : NewRow x A c L s t j n) :
       Boundary x h s t (rank A c L s j + suffix n 0)
 
-def Within (x : Paid) (s t : MachineState) (B : ℕ) :=
-  pairBudget x.h x.p s t (B+40*slots s+credit s) (B+40*slots s+credit t)
+def Within (x : Paid) (a b s t : MachineState) (B : ℕ) :=
+  pairBudgetFor (SuccessAt x a b) x.h x.p s t (B+40*slots s+credit s) (B+40*slots s+credit t)
 
 def Smaller (x : Paid) (h : Height) (a b : MachineState) (B : ℕ) :=
-  ∀ {s t M}, M < B → Held a b s t → Boundary x h s t M → Within x s t M
+  ∀ {s t M}, M < B → Held a b s t → Boundary x h s t M → Within x a b s t M
 
-theorem Within.mono (a : Within x s t M) (le : M ≤ B) : Within x s t B := by
+theorem Within.mono (cost : Within x a b s t M) (le : M ≤ B) : Within x a b s t B := by
   unfold Within at *
-  exact a.weaken (by omega) (by omega)
+  exact cost.weaken (by omega) (by omega)
 
-theorem Within.prepend (tail : Within x u v M) (walk : OwnerWalk x.h x.p s t u v n)
-    (price : M+n ≤ B) : Within x s t B := by
+theorem Within.prepend (tail : Within x a b u v M) (walk : OwnerWalk x.h x.p s t u v n)
+    (price : M+n ≤ B) : Within x a b s t B := by
   have same : slots u = slots s := congrArg BitVec.toNat walk.left.quiet.number
   unfold Within at *
   exact (walk.prepend tail).weaken (by omega) (by omega)
 
 theorem Smaller.walk (ih : Smaller x h a b B) (held : Held a b s t)
     (go : OwnerWalk x.h x.p s t u v n) (next : Boundary x h u v M)
-    (cost : M+n ≤ B) (pos : 0 < n) : Within x s t B :=
+    (cost : M+n ≤ B) (pos : 0 < n) : Within x a b s t B :=
   (ih (by omega : M < B) (go.held held) next).prepend go cost
 
 #print axioms Within.mono

@@ -1,4 +1,7 @@
+import SignLogRetainedBankBase2752
 import SignLogScanBanks2752
+import SignLogRetainedSuccess2752
+import SignLogRetainedResume2752
 import SignLogA5Slots2752
 import LeafRetainedReveal
 import SignLogIndexedBootPaths2752
@@ -90,6 +93,14 @@ def sourceBounds (p : Place) (l : Layer) (s : MachineState)
   ∀ j, j < Attached.count l →
     (OwnerCodec.bytes (markValue l s j)).toNat < 2^121 * 131
 
+structure StageReturn (x : Paid) (d : MachineState) (l : Layer)
+    (s t : MachineState) : Prop where
+  req : Request retryExtra x.old d x.p x.n x.k l s
+  keep : Attached.Route.LowerCall.Preserved s t
+  call : SelectedUpper x.h l t
+  bankFrom : BankFrom x.old t
+  archive : ArchiveAt x.h x.p l s t
+
 def handedStep (x : Paid) (d : MachineState) (l : Layer)
     (s : MachineState) (y : ℕ) (u z : MachineState) : Prop :=
   readTarget u = y ∧ HasCounts u ∧
@@ -98,9 +109,9 @@ def handedStep (x : Paid) (d : MachineState) (l : Layer)
   LowerFrame u z ∧ Following retryExtra x.old d x.p x.n x.k l z ∧
   readTarget z = y ∧ HasCounts z ∧
   ∃ stage : PathWire.Stage x.p (lower l) s z,
-    stage.last = u ∧ Handed l stage ∧
+    (stage.last = u ∧ StageReturn x d l s stage.first ∧ Attached.Route.Picked x.p l stage.pairs stage.first) ∧ Handed l stage ∧
     sourceBounds x.p l stage.first stage.pairs ∧
-    PathWire.LowerSiblings x.p (lower l) stage.pairs stage.first ∧ TopBank z ∧ nextBank l z
+    PathWire.LowerSiblings x.p (lower l) stage.pairs stage.first ∧ BankFrom x.old z ∧ nextBank l z
 
 def priorTo (x : Paid) (d w : MachineState) : Layer → MachineState → Prop
   | .ht2, s => s = w
@@ -137,7 +148,7 @@ theorem history :
     ∃ z, Prefix image x.h ownerStop u z
         (revealSteps .ht0 + advanceCost .ht0) ∧
       LowerFrame u z ∧ Attached.Route.Ring retryExtra x.old d x.p x.n x.k z ∧
-      readTarget z = y ∧ HasCounts z ∧ TopBank z ∧ nextBank .ht0 z ∧
+      readTarget z = y ∧ HasCounts z ∧ BankFrom x.old z ∧ nextBank .ht0 z ∧
       PathWire.Stored (PathWire.profile x.p) z ∧
       ∃ pr : PathWire.Prior x.p d z,
         pr.call2 = w ∧ pr.ring = z ∧ HeadTrail pr ∧ HeadTrail.Inputs pr ∧
@@ -173,6 +184,7 @@ theorem history :
     | ht0 => exact b0.2.2
 
 #print axioms TopBank.move
+#print axioms handedStep
 #print axioms history
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

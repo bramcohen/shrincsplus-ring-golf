@@ -39,9 +39,9 @@ theorem OfferAgreement.statusEq (agree : OfferAgreement s u) (h : Hash) :
   simp only [status,eq,agree.pad]
 
 def branches (l : Tree) (s t : MachineState) (a : BitVec 256) : Prop :=
-  if status s a = 1 ∧ ¬ Veto s then Done l s t a ∧ t.getReg .x10 = 1
-  else if status s a = 0 ∧ count s - 1 ≠ 0 then Done l s t a ∧ Resume l s t ∧ status s a = 0
-  else Back l t 0
+  if status s a = 1 ∧ ¬ Veto s then Stores.OwnerOffer.Callback.Done l s t a ∧ t.getReg .x10 = 1
+  else if status s a = 0 ∧ count s - 1 ≠ 0 then Stores.OwnerOffer.Callback.Done l s t a ∧ Resume l s t ∧ status s a = 0
+  else Stores.OwnerOffer.Callback.Back l t 0
 
 theorem response.casesAt (r : response l s t a) : branches l s t a := by
   unfold branches
@@ -66,7 +66,7 @@ theorem response.casesAt (r : response l s t a) : branches l s t a := by
     rw [if_pos ⟨yes,ok⟩]
     exact ⟨done,back.2⟩
 
-theorem retryOfBack (back : Back l t 0) : RetryCut t .owner 49 := by
+theorem retryOfBack (back : Stores.OwnerOffer.Callback.Back l t 0) : RetryCut t .owner 49 := by
   cases l with
   | four => exact .zero .owner4 back.1 back.2
   | five => exact .zero .owner5 back.1 back.2
@@ -75,7 +75,7 @@ theorem retryOfBack (back : Back l t 0) : RetryCut t .owner 49 := by
 theorem OfferAgreement.paired (agree : OfferAgreement s u)
     (first : response l s t (h (query s))) (second : response l u v (h (query u))) :
     (RetryCut t .owner 49 ∧ RetryCut v .owner 49) ∨
-    (Done l s t (h (query s)) ∧ Done l u v (h (query u)) ∧
+    (Stores.OwnerOffer.Callback.Done l s t (h (query s)) ∧ Stores.OwnerOffer.Callback.Done l u v (h (query u)) ∧
       ((t.getReg .x10 = 1 ∧ v.getReg .x10 = 1) ∨ (Resume l s t ∧ Resume l u v ∧ status s (h (query s)) = 0))) := by
   have x := first.casesAt
   have y := second.casesAt

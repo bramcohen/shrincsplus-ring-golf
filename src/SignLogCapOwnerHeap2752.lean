@@ -26,7 +26,7 @@ structure AtPair (l : Tree) (s : MachineState) : Prop where
   clear : ¬ Veto s
 
 def Handle (h : Hash) (l : Tree) (J : MachineState → Prop) : Prop :=
-  ∀ u, J u → AtPair l u → ∀ t, Done l u t (h (query u)) → t.getReg .x10 = 1 → Typed t
+  ∀ u, J u → AtPair l u → ∀ t, Signer.Scan.Stores.OwnerOffer.Callback.Done l u t (h (query u)) → t.getReg .x10 = 1 → Typed t
 
 variable {ι : Type} {h : Hash} {l : Tree} {c : Fin (newCT 0)} {f : ι → Ans}
     {I : MachineState → ℕ → List ι → Prop} {J : MachineState → Prop} {xs : List ι}
@@ -36,7 +36,7 @@ def Heap (h : Hash) (l : Tree) (c : Fin (newCT 0)) (f : ι → Ans)
   ∀ s b x xs, I s b (x::xs) → pad s < 14 → Wins c f (x::xs) s → ∃ u i left, Prefix image h ownerStop s u i ∧
     i + left ≤ b ∧ pad u = pad s ∧ slots u = slots s ∧
     (u.getMem 0x18f0).toNat = c.val ∧ h (query u) = f x ∧ AtPair l u ∧ J u ∧
-    ∀ t, Done l u t (h (query u)) → Resume l u t → I t left xs
+    ∀ t, Signer.Scan.Stores.OwnerOffer.Callback.Done l u t (h (query u)) → Resume l u t → I t left xs
 
 theorem Heap.ordered (walk : Heap h l c f I J) (callback : Handle h l J) :
     Ordered h l c f I := by

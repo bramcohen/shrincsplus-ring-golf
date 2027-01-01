@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,14 +17,16 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
 variable {h : Height} {s t u v : MachineState} {j i k n : ℕ} {p : Place}
 
 structure Fixed (h : Height) (p : Place) (s : MachineState) : Prop where
-  headers : JoinHeaders.Installed h s
+  headers : Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.Installed h s
+  installed : ∀ i, 1 ≤ i → i < h.count → word s (framePtr i) 12 =
+    ((Stores.atByte (Stores.Owner.Heap.rowModulus (Stores.Owner.moduli h) 1 i)).truncate 32).zeroExtend 64
   control : (s.getMem 0x100008).toNat = Packets.pos p
   tree : (s.getMem 0x2008).toNat = Packets.pos p
 
@@ -35,11 +37,11 @@ structure Descriptors (h : Height) (p : Place) (s t : MachineState) : Prop where
   root : word s (framePtr 1) 12 = Uniform2752.JoinLabel.divisor 128
   divisors : ∀ i, 1 ≤ i → i < h.count → word t (framePtr i) 12 = word s (framePtr i) 12
 
-theorem firstFixed (start : SearchStart h s t) (hdr : JoinHeaders.Installed h t)
+theorem firstFixed (start : SearchStart h s t) (hdr : Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.Installed h t)
     (atPos : OfferAt p t) : Fixed h p t := by
   obtain ⟨_,ready,eq⟩ := start.installed
   have tree := (congrArg BitVec.toNat eq).trans atPos.pos
-  exact ⟨hdr,(congrArg BitVec.toNat (ready.position.trans ready.posCopy.symm)).trans tree,tree⟩
+  exact ⟨hdr,fun i lo hi => congrArg (BitVec.zeroExtend 64) (ready.innerAt i lo hi).modulus,(congrArg BitVec.toNat (ready.position.trans ready.posCopy.symm)).trans tree,tree⟩
 
 theorem rootAt (start : SearchStart h s t) :
     word t (framePtr 1) 12 = Uniform2752.JoinLabel.divisor 128 := by
@@ -65,7 +67,10 @@ structure Transfer (h : Height) (s u : MachineState) : Prop where
 
 theorem Fixed.move (f : Fixed h p s) (l : Transfer h s u) : Fixed h p u := by
   refine ⟨fun j lo hi => (l.words j lo (by omega) _ (.inr rfl)).trans (f.headers j lo hi),
-    (congrArg BitVec.toNat l.control).trans f.control,?_⟩
+    ?_,(congrArg BitVec.toNat l.control).trans f.control,?_⟩
+  · intro i lo hi
+    rw [← f.installed i lo hi,word,word,show alignToDword (12#64) = 8#64 from rfl,
+      l.words i lo (by omega) _ (.inl rfl)]
   rcases l.packet with tree|control
   · rw [tree,f.tree]
   · rw [control,f.control]
@@ -91,7 +96,7 @@ theorem spanStatic (hi : i < 128) (z : Word) (off : z = 8 ∨ z = 32) :
     0x101000 ≤ (framePtr i+z).toNat ∧ (framePtr i+z).toNat < 0x103000 ∧
       ((framePtr i+z).toNat%64 = 8 ∨ (framePtr i+z).toNat%64 = 32) := by
   have val : z.toNat = 8 ∨ z.toNat = 32 := by rcases off with rfl|rfl <;> decide
-  have := Lazy.frame_nat hi
+  have := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat hi
   rw [BitVec.toNat_add_of_lt (by omega)]
   omega
 
@@ -105,7 +110,7 @@ theorem Transfer.off (h : Height) (l : OffCursor s u) : Transfer h s u := by
   rw [eq] at span
   exact absurd span (by decide)
 
-theorem Transfer.scan (hi : j < 128) (l : Lazy.Change (Deep.linked h s) u j) :
+theorem Transfer.scan (hi : j < 128) (l : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Change (Deep.linked h s) u j) :
     Transfer h s u := by
   refine ⟨?_,l.outside hi _ (by decide),.inl (l.outside hi _ (by decide))⟩
   intro i lo high z off
@@ -114,7 +119,7 @@ theorem Transfer.scan (hi : j < 128) (l : Lazy.Change (Deep.linked h s) u j) :
   apply l.mem
   intro eq
   rw [eq] at span
-  have := Lazy.frame_nat hi
+  have := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat hi
   have val : (24 : Word).toNat = 24 := rfl
   rw [BitVec.toNat_add_of_lt (by omega)] at span
   omega

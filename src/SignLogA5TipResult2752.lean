@@ -7,7 +7,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.OwnerTip
-open Signer (OwnerMenu OwnerTip)
 open WordMem
 set_option autoImplicit false
 set_option maxRecDepth 24000
@@ -16,13 +15,13 @@ set_option maxHeartbeats 2500000
 variable {s t u v : MachineState} {p lo hi : Word} {a b n k f : Nat} {im : Image}
 
 open Alias29.U2752.Signer.Scan.Stores
-open OwnerMenu
+open Alias29.U2752.Signer.OwnerMenu
 open Uniform2752.Digest (Place)
 variable {q : Hash}
 
--- OwnerMenu.result is private. Recover the same interface from the log-image Done.
+-- Alias29.U2752.Signer.OwnerMenu.result is private. Recover the same interface from the log-image Done.
 theorem installed (e : Entry s p f a n) (b : Back q s u v p f a n)
-    (d : OwnerTip.Done v t p f a n) : OwnerMenu.Result q s u t p f a n := by
+    (d : Alias29.U2752.Signer.OwnerTip.Done v t p f a n) : Alias29.U2752.Signer.OwnerMenu.Result q s u t p f a n := by
   have lo := e.frame_lo
   have hi := e.room
   have al := e.align
@@ -54,7 +53,7 @@ theorem installed (e : Entry s p f a n) (b : Back q s u v p f a n)
     omega
   have cur : read v f = a := by
     refine Eq.trans ?_ e.first
-    rw [OwnerTip.read,OwnerTip.read,getWord32_eq,getWord32_eq,b.mem]
+    rw [Alias29.U2752.Signer.OwnerTip.read,Alias29.U2752.Signer.OwnerTip.read,getWord32_eq,getWord32_eq,b.mem]
     · exact e.outside _ (by rw [alignToDword_toNat,small (by omega)]; omega)
     · rw [alignToDword_toNat,small (by omega)]; omega
   obtain ⟨tag,twin⟩ := d.new b.toReturned
@@ -96,13 +95,13 @@ theorem installed (e : Entry s p f a n) (b : Back q s u v p f a n)
   · intro z out sep away old
     exact (keep z sep (by omega) old).trans (b.mem z out (by omega))
 
-theorem placed (site : OwnerMenu.Site p) : CodeAt image p OwnerTip.code := by
+theorem placed (site : Alias29.U2752.Signer.OwnerMenu.Site p) : CodeAt image p Alias29.U2752.Signer.OwnerTip.code := by
   rcases site with rfl|rfl|rfl <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
 theorem resume {d : Place} (e : Entry s p f a n) (back : Back q s u v p f a n)
     (pass : s.getReg .x7 = 0) :
-    ∃ t, good q Issue.ownerStop (.leaf d) v t (cost v a n) ∧ OwnerTip.Done v t p f a n ∧
-      OwnerMenu.Result q s u t p f a n ∧ t.pc = resumePC p := by
+    ∃ t, good q Issue.ownerStop (.leaf d) v t (cost v a n) ∧ Alias29.U2752.Signer.OwnerTip.Done v t p f a n ∧
+      Alias29.U2752.Signer.OwnerMenu.Result q s u t p f a n ∧ t.pc = resumePC p := by
   obtain ⟨t,run,done⟩ := finishAt (placed e.site) back.toReturned
   have out := installed e back done
   have pc : t.pc = resumePC p := by rw [out.pc,dispatch,if_pos pass]

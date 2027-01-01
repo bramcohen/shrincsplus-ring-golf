@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -47,13 +47,13 @@ theorem Both.fresh (w : Both x A c L s t) (deep : 1 < j)
 
 theorem MatchCut.deepReturn (cut : MatchCut x A c L s t j n k r) (deep : 4 ≤ j)
     (held : Held a b s t) (ih : Smaller x h a b B) (less : rank A c L s j - 40 < B) :
-    Within x s t (rank A c L s j - 40) := by
+    Within x a b s t (rank A c L s j - 40) := by
   have w := cut.both
   obtain ⟨b₁,b₂,l,z⟩ := cut.rows
-  obtain ⟨u,v,walk,ok,left,right,twins,desc⟩ :=
+  obtain ⟨u,v,walk,ok,left,right,write,twins,desc⟩ :=
     w.ctx.desc.matchPair w.ok x.h l z deep cut.hi cut.draw cut.room w.twins
   have both : Both x A (bump c j 1) L u v := by
-    refine ⟨ok,⟨desc,w.ctx.data.move left.copy right.copy⟩,
+    refine ⟨w.origins.deep w.ctx.desc.left l cut.draw write,ok,⟨desc,w.ctx.data.move left.copy right.copy⟩,
       w.dir.deep w.ctx.desc w.space w.other deep left right,headUpdate w.heads left.update,
       left.active,right.active,left.space,right.space,left.control w.ctrl,right.control w.ctrl',
       twins,?_⟩

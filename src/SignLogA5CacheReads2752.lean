@@ -7,7 +7,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
 open Stores.Owner (Height)
 open Reveal.Opening (Row record)
-open OwnerCodec (bytes)
 open Signer.MenuChain (load)
 set_option autoImplicit false
 set_option maxRecDepth 22000
@@ -16,8 +15,8 @@ set_option maxHeartbeats 2200000
 variable {d : Height} {x : Slot d} {L : Finset (Slot d)} {s t : MachineState}
 
 theorem Payload.marks (a : Payload L x s t) :
-    (bytes (record s (addrOf x))).toNat < 2^121 * 131 ∧
-    (bytes (record t (addrOf x))).toNat < 2^121 * 131 := by
+    (OwnerCodec.bytes (record s (addrOf x))).toNat < 2^121 * 131 ∧
+    (OwnerCodec.bytes (record t (addrOf x))).toNat < 2^121 * 131 := by
   exact ⟨markBound _ _ a.small,markBound _ _ a.otherSmall⟩
 
 private theorem word (s : MachineState) (x : Slot d) :

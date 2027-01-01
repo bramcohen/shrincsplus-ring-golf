@@ -1,3 +1,4 @@
+import SignLogOwnerRootTag2752
 import SignLogA5OfferReads2752
 import SignLogA5BucketLoop2752
 
@@ -7,7 +8,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -68,22 +69,48 @@ theorem Sound.callback (a : Sound A c L u v) (f : answered x h u i) (g : answere
   exact ⟨a.book.transport (a.book.left.keep one) (a.book.right.keep two)
     (unchangedAnswer f) (unchangedAnswer g),a.fit.transport a.book.left (unchangedAnswer f)⟩
 
+open Stores.Owner.LogRows (rootTag)
+
+theorem Level.low (a : Level A c 0 p) (lay : Layout h A c s) : 0x104000 ≤ p.toNat := by
+  obtain ⟨k,lo,hi,i,lt,rfl⟩ := a
+  have size : 3 < h.count := by cases h <;> decide
+  change 2 ≤ k at lo
+  change k < 4 at hi
+  obtain ⟨_,min,_,max⟩ := lay.span (j := k) (by omega) (by omega) lt
+  rw [small (by omega)]
+  exact min
+
+def RootOrder (A c : ℕ → ℕ) (bit a b : Word) :=
+  At A c 2 (if bit = 0 then a else b) ∧ At A c 3 (if bit = 0 then b else a)
+
 structure Evidence (A c : ℕ → ℕ) (L : Finset (Slot h)) (s t : MachineState)
     (xs : List Word) : Prop extends Sound A c L s t where
   supplier : Level A c 0 (s.getReg .x20)
   live : ∀ z ∈ xs, Level A c 0 z
+  order : ∀ z ∈ xs, RootOrder A c (s.getReg .x14) (s.getReg .x20) z
+  keys : ∀ z ∈ xs, rootTag (s.getMem z) = rootTag (s.getMem (s.getReg .x20))
 
 theorem Evidence.reach (a : Evidence A c L l r ys) (path : Reach x h c q l r ys s t xs) :
     Evidence A c L s t xs := by
   induction path with
   | start => exact a
   | next before st scan left right gl gr ih =>
-    obtain ⟨_,src,_⟩ := st.nextWithSource scan left right gl gr
+    obtain ⟨step,_,src,nextState⟩ := st.nextWithStep scan left right gl gr
     obtain ⟨f,g⟩ := scan.out.off st.left.caller.scan.root
     refine ⟨(ih.toSound.off f g scan.frames).callback left right,?_,fun z hz =>
-      ih.live z (by simp [hz])⟩
-    rw [src]
-    exact ih.supplier
+      ih.live z (by simp [hz]),?_,?_⟩
+    · rw [src]
+      exact ih.supplier
+    · intro z hz
+      rw [nextState.left.bit,step,← st.left.bit,src]
+      exact ih.order z (by simp [hz])
+    · intro z hz
+      have mem := ih.live z (by simp [hz])
+      have keep (x : Word) (hx : Level A c 0 x) :=
+        (unchangedAnswer left x (.inr (by have := hx.low ih.book.left; omega))).trans
+          (unchangedOff f x (.inr (by have := hx.low ih.book.left; omega)))
+      rw [src,keep z mem,keep _ ih.supplier]
+      exact ih.keys z (by simp [hz])
 
 theorem Evidence.hit (a : Evidence A c L s t (p::xs)) (eq : h = height x.p)
     (st : BucketState h c s t (p::xs) q) (scan : RootScan x.h x.p h c s t u v (p::xs) q) :
@@ -120,21 +147,31 @@ theorem Evidence.empty (a : Evidence A c L s t []) (st : BucketState h c s t [] 
   exact (a.toSound.off f g scan.frames).off (advanced node moved.left).1
     (advanced node' moved.right).1 moved.inv
 
-theorem bucketReads {a b e w y z : MachineState} {target B : ℕ}
+def OnHit (P : MachineState → Prop) (x : Paid) (h : Height) (c : ℕ → ℕ) (q : Word)
+    (a b l r : MachineState) (ys : List Word) : Prop :=
+  ∀ {s t u v i p xs}, Reach x h c q l r ys s t (p::xs) →
+    BucketState h c s t (p::xs) q → RootScan x.h x.p h c s t u v (p::xs) q →
+    Held a b (atOffer h u) (atOffer h v) → answered x h u i →
+    i.getReg .x10 = 1 → OfferReads x (atOffer h u) → Issue.Opening.Typed i → P i
+
+theorem bucketReads {P : MachineState → Prop} {a b e w y z : MachineState} {target B : ℕ}
     (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
     (st : BucketState h c l r ys q) (live : Evidence A c L l r ys)
+    (post : OnHit P x h c q a b l r ys)
     (empty : ∀ {s t u v i j}, Reach x h c q l r ys s t [] →
       BucketState h c s t [] q → RootScan x.h x.p h c s t u v [] q →
       Moved h c u v i j → Held a b i j → Sound A c L i j →
-      pairBudget x.h x.p i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
-    pairBudget x.h x.p l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
+      pairBudgetFor P x.h x.p i j (B+40*slots i+credit i) (B+40*slots i+credit j)) :
+    pairBudgetFor P x.h x.p l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) := by
   refine bucketLoop f launch init (by rw [eq,x.rootTree_eq]) ⟨?_,?_⟩ room held st
-  · intro s t u v i j p xs path now scan _ _ _ _ _
-    exact (live.reach path).hit eq now scan
+  · intro s t u v i j p xs path now scan keep done _ hit _
+    have reads := (live.reach path).hit eq now scan
+    exact ⟨reads,post path now scan keep done hit reads.1⟩
   · intro s t u v i j path now scan moved keep
     exact empty path now scan moved keep ((live.reach path).empty now scan moved)
 
+#print axioms Level.low
 #print axioms Layout.off
 #print axioms unchangedOff
 #print axioms Sound.off

@@ -32,14 +32,14 @@ theorem BootProof.Returned.initialB (ret : BootProof.Returned sk m h p tree)
   have pads : PadZero (bootRun sk m h).1 := by rw [same]; exact span.pads
   have carry : Carry (tailEntry sk m) tree h (mark p) (bootRun sk m h).1 :=
     ⟨frame.saved,frame.table,frame.tokens.tokens,frame.path,frame.high,frame.seed,frame.counts,
-      ⟨p,rfl,frame.tokens,Top.quotient_lt l,Top.quotient_lt r⟩,pads⟩
+      ⟨p,⟨rfl,frame.identity⟩,frame.tokens,Top.quotient_lt l,Top.quotient_lt r⟩,pads⟩
   obtain ⟨⟨fs,scan⟩,steps,trace⟩ := boot_front d.pc limit frame.state frame.counter frame.paid
     ⟨frame.bitmap,logInv_nil frame.log⟩ carry
   have empty : fs = [] := List.length_eq_zero_iff.mp scan.length
   subst fs
   have start : Started sk m h (evalWithAnswerFn h (startup sk m)) :=
     ⟨by rw [trace]; exact safe,rfl⟩
-  have body := selected sk m h p tree pair ret (owner_startup d room span) start
+  have body := SignerLog.Scan.TargetStages.Retry.A5.selected sk m h p tree pair ret (owner_startup d room span) start
   refine ⟨_,?_,⟨scan,?_⟩,paidOfSelectedB body start⟩
   · have cost : frontSteps sk m h ≤ 4416150000 := by rw [steps,ticks]; exact room
     have link := stopped_link image h scanStop CYCLE_LIMIT (tailEntry sk m)

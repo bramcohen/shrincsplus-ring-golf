@@ -128,7 +128,7 @@ theorem Inv.run (seekCode : CodeAt im b TopSeek.code)
         draw_at seekCode (inv.heap.congr keep0.mem) inv.shape pc0
           (by rw [keep0.regs .x7 (by decide)]; exact inv.mode) at24 k1 hj (by omega)
           (Nat.le_of_eq ok.other.symm) p2 (by omega)
-      rcases out with ⟨upc, hn⟩ | ⟨upc, i, hi, hn, x16, _, _⟩
+      rcases out with ⟨upc, hn⟩ | ⟨upc, i, hi, hn, x16, _, _, _⟩
       · obtain ⟨v, o, runv, inv', hmu'⟩ :=
           inv.live_exhaust seekCode k2 hj dem run0 keep0 at24 run keep upc x4 x13 hn
         exact (FixedSegment.steps runv (next _ v c _ _ (by omega) inv')).weaken le_rfl (by omega)
@@ -152,7 +152,7 @@ theorem Inv.run (seekCode : CodeAt im b TopSeek.code)
       draw_at (j := k/2) seekCode (inv.heap.congr keep0.mem) inv.shape pc0
         (by rw [keep0.regs .x7 (by decide)]; exact inv.mode) at24 (by omega) (by omega)
         (by rw [rc]; omega) (Nat.le_of_eq rcv.other.symm) (Nat.zero_le _) (by omega)
-    rcases out with ⟨upc, hn⟩ | ⟨upc, i, hi, hn, x16, _, _⟩
+    rcases out with ⟨upc, hn⟩ | ⟨upc, i, hi, hn, x16, _, _, _⟩
     · obtain ⟨v, o, runv, inv', hmu'⟩ :=
         inv.resume_exhaust seekCode t0 run0 keep0 run keep upc x4 x13 at24 (by rw [hn]; simp)
       exact (FixedSegment.steps runv (next _ v c _ _ (by omega) inv')).weaken le_rfl (by omega)

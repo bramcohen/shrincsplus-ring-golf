@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -53,14 +53,15 @@ theorem Staged.accepted (st : Staged h A c L p j b d s t a) (oracle : Hash)
     (l : MatchedRow h A c e b j n k r) (m : MatchedRow h A c g d j n k r)
     (draw : Drawn c j n) (heads : HeadRoom s) (dir : Directory A c s t)
     (table : Buckets s t (cells (headPtr s j)) items ends)
-    (live : ∀ i, ∀ x ∈ items i, At A c j x) (one : HeapOnly s u) (two : HeapOnly t v)
-    (out : Appended (loaded (appending h s)) (loaded (appending h t)) u v
+    (live : ∀ i, ∀ x ∈ items i, At A c j x) (keys : Keyed s items) (one : HeapOnly s u) (two : HeapOnly t v)
+    (out : Appended (Alias29.U2752.LogHeads.Append.loaded (appending h s)) (Alias29.U2752.LogHeads.Append.loaded (appending h t)) u v
       (ends (childTag a)) (items (childTag a))) (ok : Accept s (items (childTag a)) 256)
     (pc : u.pc = h.seek+576)
     (changed : Buckets u v (cells (headPtr s j))
       (fun i => if i = childTag a then items (childTag a) ++ [s.getReg .x8] else items i)
       (fun i => if i = childTag a then s.getReg .x8+28 else ends i)) :
     OwnerWalk oracle p u v (committed h u) (committed h v) 3 ∧
+    (∃ q val, Terminal h A c s j q ∧ Linked h s (committed h u) j q val) ∧
     IndexedPair h A c L p b d (committed h u) (committed h v) j n (k+r+1) := by
   have child := st.left.child
   have size : 3 < h.count := by cases h <;> decide
@@ -78,10 +79,20 @@ theorem Staged.accepted (st : Staged h A c L p j b d s t a) (oracle : Hash)
   have f := st.left.finish (z := val) one left out.left lu
   have g' := st.right.finish (z := val) two right out.right rv
   obtain ⟨sound,ctx⟩ := st.commit term f.link g'.link
-  have tables := dir.insert space lay child st.first table live one out changed
+  have fresh : Stores.Owner.LogRows.rootTag (s.getMem (s.getReg .x8)) = childTag a := by
+    have addr : s.getReg .x8 = TopHash.slot b := st.left.fresh.record
+    rw [addr,st.left.fields.1.lo]
+    all_goals rfl
+  have preserve (k : ℕ) (other : k = 2 ∨ k = 3) (x : Word)
+      (atX : At A (bump c j 1) k x) : u.getMem x = s.getMem x := by
+    obtain ⟨i,lt,rfl⟩ := atX
+    obtain ⟨_,min,_,max⟩ := sound.book.left.span (j := k) (by omega) (by omega) lt
+    rw [← saveAway left bound (w (A k+32*i)) (by rw [small (by omega)]; exact min)]
+    exact f.link.written.full min max (term.clear (k := k) (by omega) (by omega) lt) 0 (.inl rfl)
+  have tables := dir.insert space lay child st.first table live keys fresh preserve one out changed
   refine ⟨OwnerWalk.ordinary oracle p (commitStable left bound) (commitStable right bound)
     (commitSteps left bound) (commitSteps right bound) le_rfl le_rfl ?_ rfl,
-    f.resume term l draw sound.book.left.inv,g'.resume term m draw sound.book.right.inv,
+    ⟨_,_,term,f.link⟩,f.resume term l draw sound.book.left.inv,g'.resume term m draw sound.book.right.inv,
     sound,ctx,tables.afterSave child (one.inventory lay.inv) left right sound.book.left,
     headUpdate heads f.link.update,?_⟩
   · change ¬ Direct.inside Issue.OwnerExit.windows (h.seek+72)

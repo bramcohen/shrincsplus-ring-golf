@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -34,7 +34,7 @@ theorem Transfer.update (h : Height) (up : Update s u j 1) (stable : StableWords
   intro i lo hi z off
   have := width h
   have span := spanStatic (i := i) (by omega) z off
-  have fp := Lazy.frame_nat up.bound
+  have fp := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat up.bound
   refine up.keep _ (by omega) (by omega) ?_ ?_
   · intro eq
     rw [eq,fp] at span
@@ -57,7 +57,7 @@ theorem Descriptors.tip (f : Descriptors h p s t) (a : Book A c L s t)
     {q : Hash} {len : ℕ} (walk : OwnerWalk q p s t u v len)
     (leaf : h.count ≤ j) (hi : j < 2*h.count) (l : AtTip h c s j) (z : AtTip h c t j)
     (left : OfferAt p s) (right : OfferAt p t)
-    (out : Append.Extended q M s t u v h.tip (baseAt j) (A j) (c j)) :
+    (out : Append.Extended q M s t u v h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j)) :
     Descriptors h p u v := by
   have := width h
   obtain ⟨_,_,x,y,_⟩ := out.calls
@@ -74,17 +74,18 @@ theorem Descriptors.matchPair (f : Descriptors h p s t) (ok : Sound A c L s t) (
     (room : endAt s j < limitAt s j) (same : t.getReg .x26 = s.getReg .x26) :
     ∃ u v, OwnerWalk oracle p s t u v (7*c j+55) ∧ Sound A (bump c j 1) L u v ∧
       Returned h A c s u j n (k+r+1) ∧ Returned h A c t v j n (k+r+1) ∧
-      v.getReg .x26 = u.getReg .x26 ∧ Descriptors h p u v := by
+      (∃ m flag, HT3.Matched.Table s (c j) m ∧
+        WriteAt h A c j s u (oracle (OwnerMatched.request s)) m flag) ∧ v.getReg .x26 = u.getReg .x26 ∧ Descriptors h p u v := by
   have header := f.left.headers j (by omega) hi
   have tag : (s.getMem (framePtr j+32)).toNat % 4096 = 1536 := by
     rw [header]
-    exact JoinHeaders.residue (JoinHeaders.plan h) hi (by omega)
-  obtain ⟨u,v,walk,book,one,two,veto⟩ :=
+    exact Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.residue (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.plan h) hi (by omega)
+  obtain ⟨u,v,walk,book,one,two,write,veto⟩ :=
     ok.matchPair oracle p l z deep hi draw room (f.limits j (by omega) (by omega))
       (f.divisors (j/2) (by omega) (by omega))
       ((f.right.headers j (by omega) hi).trans header.symm) tag
       (BitVec.eq_of_toNat_eq (f.right.tree.trans f.left.tree.symm)) f.left.tree same
-  exact ⟨u,v,walk,book,one,two,veto,f.move (Transfer.update h one.update walk.left one.tree)
+  exact ⟨u,v,walk,book,one,two,write,veto,f.move (Transfer.update h one.update walk.left one.tree)
     (Transfer.update h two.update walk.right two.tree)⟩
 
 #print axioms Transfer.update

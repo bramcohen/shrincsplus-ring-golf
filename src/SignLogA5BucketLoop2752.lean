@@ -13,15 +13,15 @@ set_option autoImplicit false
 set_option maxRecDepth 26000
 set_option maxHeartbeats 3000000
 
-variable {x : Paid} {d : Height} {c : ℕ → ℕ} {q : Word}
+variable {P : MachineState → Prop} {x : Paid} {d : Height} {c : ℕ → ℕ} {q : Word}
   {a b l r e w z y : MachineState} {target B : ℕ} {ys : List Word}
 
 theorem loop (f : Front x e w target y z a b) (launch : Launch x e w)
     (init : nextBank .ht0 x.v) (tree : rootTree d = x.caller)
-    (cont : Continuations x d c q a b l r ys B) (room : 84845 ≤ B)
+    (cont : Continuations P x d c q a b l r ys B) (room : 84845 ≤ B)
     (s t : MachineState) (xs : List Word) (reach : Reach x d c q l r ys s t xs)
     (held : Held a b s t) (st : BucketState d c s t xs q) :
-    pairBudget x.h x.p s t (B+18+40*slots s+credit s) (B+18+40*slots s+credit t) := by
+    pairBudgetFor P x.h x.p s t (B+18+40*slots s+credit s) (B+18+40*slots s+credit t) := by
   induction xs generalizing s t with
   | nil =>
     obtain ⟨u,v,scan⟩ := rootScan x.h x.p st.inv st.left.caller.scan st.right.caller.scan
@@ -53,7 +53,7 @@ theorem loop (f : Front x e w target y z a b) (launch : Launch x e w)
       omega
     let L := B+39+40*(slots s-1)
     have enough : 84845 ≤ L := by unfold L; omega
-    have offer : pairBudget x.h x.p (atOffer d u) (atOffer d v)
+    have offer : pairBudgetFor P x.h x.p (atOffer d u) (atOffer d v)
         (L + credit (atOffer d u)) (L + credit (atOffer d v)) := by
       apply f.offerPair launch init keep roots left right more enough enough
       · intro i j dl dr hit hit'
@@ -70,9 +70,9 @@ theorem loop (f : Front x e w target y z a b) (launch : Launch x e w)
 
 theorem bucketLoop (f : Front x e w target y z a b) (launch : Launch x e w)
     (init : nextBank .ht0 x.v) (tree : rootTree d = x.caller)
-    (cont : Continuations x d c q a b l r ys B) (room : 84845 ≤ B)
+    (cont : Continuations P x d c q a b l r ys B) (room : 84845 ≤ B)
     (held : Held a b l r) (st : BucketState d c l r ys q) :
-    pairBudget x.h x.p l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) :=
+    pairBudgetFor P x.h x.p l r (B+18+40*slots l+credit l) (B+18+40*slots l+credit r) :=
   loop f launch init tree cont room l r ys .start held st
 
 #print axioms loop

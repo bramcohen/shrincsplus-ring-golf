@@ -7,7 +7,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -50,7 +50,7 @@ theorem empty (inv : PairedInventory h (fun _ => 0) s t) (cache : Paired (d := h
     congrArg BitVec.toNat (inv.starts j lo hi)⟩,cache,fun _ _ _ _ hi => False.elim (Nat.not_lt_zero _ hi)⟩
 
 theorem Layout.address (a : Layout h A c s) (lo : 1 ≤ j) (hi : j < 2*h.count) (le : i ≤ c j) :
-    Lazy.record s j i = w (A j+32*i) := by
+    Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.record s j i = w (A j+32*i) := by
   have b := a.inv.cells j lo hi
   have size := b.size.trans b.high
   have := b.count

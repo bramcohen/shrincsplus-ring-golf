@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -31,7 +31,6 @@ variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {x : Paid} {a b : MachineStat
 variable {result : Option ℕ} {r : ℕ} {l o : MachineState}
 open Stores.Owner.Lazy (source)
 
-open Signer (OwnerMenu OwnerTip)
 open Stores.Owner.Heap (menu_update baseAt)
 open Stores.Owner.Lazy (frame_span frame_ne)
 open Attached.Route (OwnerInputs)
@@ -53,8 +52,8 @@ theorem tipTest (active : Active h s c) (pc : s.pc = h.seek) (ptr : s.getReg .x4
 theorem menuParams (start : SearchStart h s t) (keep : OwnerInputs t u) : Stores.Menu.Parameters u :=
   start.ready.parameters.keep (fun z hz => keep z (.inr (.inr (.inr hz)))) (keep _ (by decide))
 
-theorem tipControl {q : Hash} (e : OwnerMenu.Entry s h.tip (baseAt j) (A j) (c j))
-    (out : OwnerMenu.Result q s t u h.tip (baseAt j) (A j) (c j))
+theorem tipControl {q : Hash} (e : Alias29.U2752.Signer.OwnerMenu.Entry s h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j))
+    (out : Alias29.U2752.Signer.OwnerMenu.Result q s t u h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j))
     (ctrl : Control x s) : Control x u := by
   have := e.frame_lo
   have := e.apart
@@ -63,10 +62,10 @@ theorem tipControl {q : Hash} (e : OwnerMenu.Entry s h.tip (baseAt j) (A j) (c j
   refine ⟨(out.saved _ (by decide)).trans ctrl.ctrl,Eq.trans ?_ ctrl.link⟩
   have addr : (0x100000 : Word).toNat = 0x100000 := rfl
   refine out.frame _ ?_ (by omega) (by omega) ?_
-  · unfold OwnerMenu.Outside Signer.MenuMiss.Safe Signer.MenuMiss.menu
+  · unfold Alias29.U2752.Signer.OwnerMenu.Outside Signer.MenuMiss.Safe Signer.MenuMiss.menu
     omega
   · intro i found
-    obtain ⟨lo,hi,_⟩ := OwnerTip.search_found found
+    obtain ⟨lo,hi,_⟩ := Alias29.U2752.Signer.OwnerTip.search_found found
     omega
 
 structure TipOut (x : Paid) (h : Height) (c : ℕ → ℕ) (s u : MachineState) (j : ℕ) : Prop where
@@ -79,7 +78,7 @@ structure TipOut (x : Paid) (h : Height) (c : ℕ → ℕ) (s u : MachineState) 
 
 theorem AtTip.finish (l : AtTip h c s j) (lay : Layout h A c s)
     (leaf : h.count ≤ j) (hi : j < 2*h.count) (ctrl : Control x s)
-    (out : OwnerMenu.Result x.h s t u h.tip (baseAt j) (A j) (c j)) : TipOut x h c s u j := by
+    (out : Alias29.U2752.Signer.OwnerMenu.Result x.h s t u h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j)) : TipOut x h c s u j := by
   have := width h
   have e := (l.entry lay leaf hi).1
   have up := menu_update (j := j) (by omega) e out
@@ -89,7 +88,7 @@ theorem AtTip.finish (l : AtTip h c s j) (lay : Layout h A c s)
     ⟨out.ports.mode,out.ports.src,out.ports.len,out.ports.dst,out.divisor.trans v.ports.radix⟩⟩,
     tipControl (h := h) (A := A) (c := c) (j := j) e out ctrl,?_,
     (out.saved _ (by decide)).trans l.ptr,up,(tipPreserves e out).2⟩
-  rw [out.pc,OwnerTip.dispatch,v.pass,if_pos rfl]
+  rw [out.pc,Alias29.U2752.Signer.OwnerTip.dispatch,v.pass,if_pos rfl]
   cases h <;> rfl
 
 #print axioms tipTest

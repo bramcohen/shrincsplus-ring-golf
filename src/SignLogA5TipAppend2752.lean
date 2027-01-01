@@ -6,7 +6,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.OwnerTip
-open Signer (OwnerMenu OwnerTip)
 open WordMem
 set_option autoImplicit false
 set_option maxRecDepth 24000
@@ -15,7 +14,7 @@ set_option maxHeartbeats 2500000
 variable {s t u v : MachineState} {p lo hi : Word} {a b n k f : Nat} {im : Image}
 
 open Alias29.U2752.Signer.Scan.Stores
-open OwnerMenu
+open Alias29.U2752.Signer.OwnerMenu
 open Cache (Slot Paired addrOf credit)
 open Uniform2752.Digest (Place)
 variable {q : Hash} {h : Owner.Height} {L M : Finset (Slot h)} {d : Place}
@@ -29,7 +28,7 @@ theorem extendOld (row : Row L s t b) (sub : L ⊆ M) {m : Option ℕ}
   obtain ⟨z,hz,half,l,r⟩ := row.links j hj
   exact ⟨z,sub hz,half,(x.links j hj).trans l,(y.links j hj).trans r⟩
 
-private theorem linkAt (e : Entry s p f a n) (j : ℕ) (hj : j < 2) :
+theorem linkAt (e : Entry s p f a n) (j : ℕ) (hj : j < 2) :
     (args s f a n).link j = w (a+32*n+4*j+16) := by
   have := e.room
   apply BitVec.eq_of_toNat_eq
@@ -38,7 +37,7 @@ private theorem linkAt (e : Entry s p f a n) (j : ℕ) (hj : j < 2) :
   rw [dst]
 
 theorem appendNew (e : Entry s p f a n) (e' : Entry t p f a n)
-    (out : OwnerMenu.Result q s u s' p f a n) (out' : OwnerMenu.Result q t v t' p f a n)
+    (out : Alias29.U2752.Signer.OwnerMenu.Result q s u s' p f a n) (out' : Alias29.U2752.Signer.OwnerMenu.Result q t v t' p f a n)
     (eq : reply q t v f a n = reply q s u f a n)
     (plans : plan q t v f a n = plan q s u f a n)
     (pair : Sides.ResultPair q M s t u' v' p f a n) : Row M s' t' (a+32*n) := by
@@ -68,7 +67,9 @@ structure Extended (q : Hash) (L : Finset (Slot h)) (s t s' t' : MachineState)
   left : s'.pc = resumePC p
   right : t'.pc = resumePC p
   flag : t'.getReg .x26 = s'.getReg .x26
-  calls : ∃ u v, OwnerMenu.Result q s u s' p f a n ∧ OwnerMenu.Result q t v t' p f a n ∧
+  history : ∃ u v, Alias29.U2752.Signer.OwnerMenu.Back q s u v p f a n ∧ Alias29.U2752.Signer.OwnerTip.Done v s' p f a n ∧
+    Alias29.U2752.Signer.OwnerMenu.Result q s u s' p f a n
+  calls : ∃ u v, Alias29.U2752.Signer.OwnerMenu.Result q s u s' p f a n ∧ Alias29.U2752.Signer.OwnerMenu.Result q t v t' p f a n ∧
     reply q t v f a n = reply q s u f a n ∧ plan q t v f a n = plan q s u f a n
 
 theorem commitPair (e : Entry s p f a n) (e' : Entry t p f a n)
@@ -87,7 +88,7 @@ theorem commitPair (e : Entry s p f a n) (e' : Entry t p f a n)
       l.saved .x7 (by decide),r.saved .x7 (by decide),pass,pass']
   rw [len] at run'
   refine ⟨x,y,_,run,run',⟨pair.cache.move (keep e l dx M) (keep e' r dy M),
-    ?_,xpc,ypc,?_,u,v,X,Y,eq,same⟩,cost_bound⟩
+    ?_,xpc,ypc,?_,⟨u,_,l,dx,X⟩,u,v,X,Y,eq,same⟩,cost_bound⟩
   · intro k hk
     by_cases lt : k < n
     · have old := prior e' r dy Y k lt
@@ -114,6 +115,7 @@ theorem run (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
     out,sub,by omega⟩
 
 #print axioms extendOld
+#print axioms linkAt
 #print axioms appendNew
 #print axioms commitPair
 #print axioms run

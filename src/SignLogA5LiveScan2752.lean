@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -77,7 +77,7 @@ theorem Book.fresh (a : Book A c L s t) (q : Hash) (dest : Place)
 theorem Book.suspended (a : Book A c L s t) (q : Hash) (dest : Place)
     (lo : 1 < j) (hi : j < h.count) (draw : Drawn c j n)
     (l : Deep.Pending h s j n k) (r : Deep.Pending h t j n k) :
-    ∃ u v p, OwnerWalk q dest s t u v (Lazy.tests j+22+Deep.price n k p) ∧ Book A c L u v ∧
+    ∃ u v p, OwnerWalk q dest s t u v (Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.tests j+22+Deep.price n k p) ∧ Book A c L u v ∧
       Deep.Plan s j n k p ∧ Deep.Outcome h s u j n k p ∧ Deep.Outcome h t v j n k p := by
   obtain ⟨u,v,p,walk,plan,x,y⟩ := Deep.pendingPair q dest l r lo (a.agree (by omega) hi draw k)
   exact ⟨u,v,p,walk,a.scan (by omega) hi x y,plan,x,y⟩

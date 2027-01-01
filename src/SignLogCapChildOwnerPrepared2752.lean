@@ -76,7 +76,7 @@ theorem sourcePrepared {origin : MachineState} {Q V : Type} [DecidableEq Q] {tre
     (credit : 1150000 ≤ LogCap.OwnerPass.slots t) (ok : ¬ M.ovfOf answers)
     (callback : Handle g (offerTree (height p)) (selectedAt g p a sa))
     (pre : Prefix SignerLog.image g ownerStop origin t n) (cost : n ≤ 3519) :
-    Prepared g veto (answer g p 0) ((M.rootOf answers).order 0) origin := by
+    Prepared g veto (Alias29.U2752.SignerLog.Scan.OfferWire.answer g p 0) ((M.rootOf answers).order 0) origin := by
   have more : OwnerOffer.count t ≠ 0 := by
     intro eq
     unfold LogCap.OwnerPass.slots at credit
@@ -92,4 +92,5 @@ theorem sourcePrepared {origin : MachineState} {Q V : Type} [DecidableEq Q] {tre
   rw [← bl ls lft,← br rs rgt]
   exact ownerSteps (firstHeight p)
 
+#print axioms sourcePrepared
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

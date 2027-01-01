@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -47,9 +47,10 @@ theorem tipReturn (f : Front x d w target y z a b) (held : Held a b s t)
   have l := left.finish old.ok.book.left leaf hi old.ctrl one
   have r := right.finish old.ok.book.right leaf hi old.ctrl' two
   have next : Both x A (bump c j 1) K u v := by
-    refine ⟨⟨book,old.ok.fit.tip old.ok.book.left leaf hi left one⟩,
-      ⟨old.ctx.desc.tip old.ok.book walk leaf hi left right la lb out,old.ctx.data.move l.copy r.copy⟩,
-      old.dir.tip old.ctx.desc old.ok.book la walk leaf hi left right out,
+    refine ⟨old.origins.tip old.ok.book.left leaf hi left la out,
+      ⟨book,old.ok.fit.tip old.ok.book.left leaf hi left one⟩,
+      ⟨old.ctx.desc.tip old.ok.book walk leaf hi left right la lb out.toExtended,old.ctx.data.move l.copy r.copy⟩,
+      old.dir.tip old.ctx.desc old.ok.book la walk leaf hi left right out.toExtended,
       headUpdate old.heads l.update,l.active,r.active,old.space.update l.update,
       old.other.update r.update,l.control,r.control,out.flag,?_⟩
     rw [walk.left.quiet.number]; exact old.more
@@ -64,7 +65,7 @@ theorem tipReturn (f : Front x d w target y z a b) (held : Held a b s t)
 theorem Seeking.tip (a' : Seeking x A c L s t j)
     (leaf : h.count ≤ j) (room : endAt s j < limitAt s j)
     (f : Front x d w target y z a b) (held : Held a b s t)
-    (ih : Smaller x h a b (rank A c L s j)) : Within x s t (rank A c L s j) := by
+    (ih : Smaller x h a b (rank A c L s j)) : Within x a b s t (rank A c L s j) := by
   have old := a'.both
   have free := old.room a'.lo a'.hi room
   obtain ⟨i,run,pc,ptr,one⟩ := tipTest old.left a'.pc a'.ptr leaf a'.hi room

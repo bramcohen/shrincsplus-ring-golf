@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -36,7 +36,7 @@ theorem cursorUpdate (hi : j < 128)
   · rw [endAt,endAt,word,word,show alignToDword (BitVec.ofNat 64 4) = 0 from rfl,
       BitVec.add_zero,mem _ ne,Nat.mul_zero,Nat.add_zero]
 
-theorem scanUpdate (hi : j < 128) (l : Lazy.Change (Deep.linked h s) u j) :
+theorem scanUpdate (hi : j < 128) (l : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Change (Deep.linked h s) u j) :
     Update s u j 0 := cursorUpdate hi l.mem
 
 theorem offUpdate (l : OffCursor s u) : Update s u 1 0 := cursorUpdate (by decide) l
@@ -63,9 +63,9 @@ theorem Resting.off (a : Resting h A c s t 1) (l : OffCursor s u) (r : OffCursor
   a.cursor (offUpdate l) (offUpdate r)
 
 theorem Resting.exhausted (a : Resting h A c s t j) (draw : Drawn c j n)
-    (l : Lazy.Row s j n k) (r : Lazy.Row t j n k)
-    (one : Lazy.Advanced h (Deep.linked h s) u j n k)
-    (two : Lazy.Advanced h (Deep.linked h t) v j n k) : Resting h A c u v 0 := by
+    (l : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k) (r : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row t j n k)
+    (one : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Advanced h (Deep.linked h s) u j n k)
+    (two : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Advanced h (Deep.linked h t) v j n k) : Resting h A c u v 0 := by
   have hi : j < 128 := by have := l.high; omega
   exact (a.cursor (scanUpdate hi one.toChange) (scanUpdate hi two.toChange)).fill
     (.idle (draw.advance one (Deep.rowLink h l)) (draw.advance two (Deep.rowLink h r)))

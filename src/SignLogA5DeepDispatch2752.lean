@@ -8,7 +8,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Stores (atByte)
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open TopSeek
 set_option autoImplicit false
 set_option maxRecDepth 26000
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2800000
 variable {h : Height} {s t u v : MachineState} {j n k i r : Nat}
 
 open WordMem
-open Lazy (Loaded AtRow count equal missed partner partner_next Hit Advanced Change
+open Alias29.U2752.Signer.Scan.Stores.Owner.Lazy (Loaded AtRow count equal missed partner partner_next Hit Advanced Change
   left right openAt tests)
 
 -- Reconstruct the Lazy dispatch postconditions using the installed code.
@@ -36,7 +36,7 @@ private theorem halves (p : Word) (s : MachineState) :
     word s p 24 = (extractWord32 (s.getMem (p+24)) 0).zeroExtend 64 ∧
     word s p 28 = (extractWord32 (s.getMem (p+24)) 1).zeroExtend 64 := ⟨rfl,rfl⟩
 
-theorem hitRun (a : Loaded h s t j n k) (b : Lazy.Row s j n k)
+theorem hitRun (a : Loaded h s t j n k) (b : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k)
     (lt : k+r < count n) (prior : missed s j n k r) (same : equal s j n (k+r)) :
     ∃ u, Steps image t (4*r+9) (4*r+9) u ∧ Hit h s u j n k r := by
   obtain ⟨u,run,pc,w,lo,hi⟩ := foundRun (h := h) a.pc
@@ -59,7 +59,7 @@ theorem hitRun (a : Loaded h s t j n k) (b : Lazy.Row s j n k)
     rw [hi,right]
     rcases show n%2 = 0 ∨ n%2 = 1 by omega with hn|hn <;> rw [hn] <;> rfl
 
-theorem advanceLoaded (a : Loaded h s t j n k) (b : Lazy.Row s j n k)
+theorem advanceLoaded (a : Loaded h s t j n k) (b : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k)
     (prior : missed s j n k (count n-k)) :
     ∃ u, Steps image t (4*(count n-k)+5) (4*(count n-k)+5) u ∧ Advanced h s u j n k := by
   have endAt : k+(count n-k) = count n := Nat.add_sub_of_le b.seen
@@ -76,7 +76,7 @@ theorem advanceLoaded (a : Loaded h s t j n k) (b : Lazy.Row s j n k)
   · rw [(halves _ _).2,stored,(extractWord32_replaceWord32_same _ _).2]
     rfl
 
-theorem pending (a : Lazy.Row s j n k) (pc : s.pc = h.seek)
+theorem pending (a : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k) (pc : s.pc = h.seek)
     (ptr : s.getReg .x4 = framePtr j) (room : openAt s j)
     (saved : word s (framePtr j) 28 = partner s j n k) :
     ∃ t, Steps image s (tests j+9) (tests j+9) t ∧ AtRow h s t j n k := by
@@ -116,7 +116,7 @@ theorem choose (s : MachineState) (j n k : ℕ) : ∃ p, Plan s j n k p := by
 
 variable {p : Option ℕ}
 
-theorem dispatch (a : AtRow h s t j n k) (b : Lazy.Row s j n k) (deep : 1 < j)
+theorem dispatch (a : AtRow h s t j n k) (b : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k) (deep : 1 < j)
     (plan : Plan s j n k p) :
     ∃ u, Steps image t (13+price n k p) (13+price n k p) u ∧ Outcome h s u j n k p := by
   obtain ⟨v,go,load⟩ := loadRun a b deep
@@ -129,9 +129,9 @@ theorem dispatch (a : AtRow h s t j n k) (b : Lazy.Row s j n k) (deep : 1 < j)
     obtain ⟨u,run,out⟩ := hitRun (r := i) load (rowLink h b) plan.1 plan.2.1 plan.2.2
     exact ⟨u,go.trans run,out⟩
 
-theorem fresh (b : Lazy.Row s j n 0) (deep : 1 < j) (pc : s.pc = loc h.seek 18)
-    (child : s.getReg .x4 = framePtr (Lazy.source j n))
-    (link : word s (framePtr (Lazy.source j n)) 20 = framePtr j)
+theorem fresh (b : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n 0) (deep : 1 < j) (pc : s.pc = loc h.seek 18)
+    (child : s.getReg .x4 = framePtr (Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.source j n))
+    (link : word s (framePtr (Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.source j n)) 20 = framePtr j)
     (plan : Plan s j n 0 p) :
     ∃ u, Steps image s (19+price n 0 p) (19+price n 0 p) u ∧ Outcome h s u j n 0 p := by
   obtain ⟨t,enter,a⟩ := returning b.toParent pc child link
@@ -139,7 +139,7 @@ theorem fresh (b : Lazy.Row s j n 0) (deep : 1 < j) (pc : s.pc = loc h.seek 18)
   have eq : 6+(13+price n 0 p) = 19+price n 0 p := by omega
   exact ⟨u,(enter.trans run).of_eq eq eq,out⟩
 
-theorem suspended (b : Lazy.Row s j n k) (deep : 1 < j) (pc : s.pc = h.seek)
+theorem suspended (b : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k) (deep : 1 < j) (pc : s.pc = h.seek)
     (ptr : s.getReg .x4 = framePtr j) (room : openAt s j)
     (saved : word s (framePtr j) 28 = partner s j n k)
     (plan : Plan s j n k p) :

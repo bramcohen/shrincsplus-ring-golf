@@ -6,7 +6,7 @@ namespace Alias29.U2752.LogHeap.Logical.Traverse
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Attached (Layer)
 open Signer.Scan.Attached.Route.LowerCall (parent Again Preserved slots)
-open Signer.Scan.Stores.UpperOffer (query)
+open Signer.Scan.Stores.UpperOffer (query regs)
 open SignerLog.Scan.TargetStages (stop)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
 open SignerLog.Scan.TargetStages.Retry.A5 (BankFrame)
@@ -29,7 +29,7 @@ def turn (G : Heap) (v : MachineState) : Turn :=
 
 def Response (l : Layer) (I : Inputs) (h : Hash) (u v : MachineState) : Turn → Prop
   | .more => Again h l u v
-  | .done tag => FinishAt l I tag v
+  | .done tag => FinishAt h l I tag v
 
 theorem pairedTurn (p : Place) (lk : Links l G)
     (left : RootHit l I G t) (right : RootHit l I G b)
@@ -48,14 +48,17 @@ theorem pairedTurn (p : Place) (lk : Links l G)
     exact ⟨ag,bg,fun _ => side⟩
   · have mode : turn G v = .done (some G) := by rw [turn,back.2,if_neg (by decide),if_pos rfl]
     rw [mode]
-    exact ⟨wonOfCallback left lk act d back p,wonOfCallback right lk other e back' p,
+    have a : regs u = regs t := by unfold regs; simp only [act.same.1]
+    have b' : regs c = regs b := by unfold regs; simp only [other.same.1]
+    exact ⟨⟨wonOfCallback left lk act d back p,u,by rw [a]; exact left.pair,d,back⟩,
+      ⟨wonOfCallback right lk other e back' p,c,by rw [b']; exact right.pair,e,back'⟩,
       fun h => by cases h⟩
 
 structure RepeatAt (l : Layer) (I : Inputs) (h : Hash) (H G : Heap) (qs : List Query)
     (s v : MachineState) : Prop where
   seek : AtSeek l I G v
   caller : Caller l I v
-  path : ∃ i, Prefix SignerLog.image h (stop l) s v i ∧ TracePrefix h (stop l) s v i qs ∧
+  path : ∃ i, Prefix SignerLog.image h (Alias29.U2752.SignerLog.Scan.TargetStages.stop l) s v i ∧ TracePrefix h (Alias29.U2752.SignerLog.Scan.TargetStages.stop l) s v i qs ∧
     i + roundRoom l G v ≤ roundRoom l H s
   frame : Preserved s v
   banks : BankFrame s v
@@ -78,6 +81,7 @@ theorem RepeatAt.append {tag : Option Heap} (a : RepeatAt l I h H G qs s v)
   exact ⟨⟨i+j,p.trans r,q.trans tr,by omega⟩,a.frame.trans tail.frame,
     a.banks.trans tail.banks,tail.result⟩
 
+#print axioms Response
 #print axioms pairedTurn
 #print axioms SearchSpan.repeatAt
 #print axioms RepeatAt.append

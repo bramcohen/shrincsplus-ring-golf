@@ -6,7 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -17,7 +17,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -44,7 +44,7 @@ theorem Both.same (w : Both x A c L s t) (f : TopSeek.Kept s u) (g : TopSeek.Kep
     Both x A c L u v := by
   have l : OffCursor s u := fun z _ => congrFun f.mem z
   have r : OffCursor t v := fun z _ => congrFun g.mem z
-  refine ⟨w.ok.off l r (w.ok.book.same f.mem g.mem).frames,w.ctx.off l r,
+  refine ⟨w.origins.same w.ok.book.left (unchangedOff l) (copyOff l),w.ok.off l r (w.ok.book.same f.mem g.mem).frames,w.ctx.off l r,
     w.dir.off w.ok.book.left l r,w.heads.scan l,w.left.kept f,w.right.kept g,
     w.space.update (sameUpdate f),w.other.update (sameUpdate g),
     keptControl w.ctrl f,keptControl w.ctrl' g,?_,?_⟩
@@ -67,7 +67,7 @@ theorem Seeking.descend (atNode : Seeking x A c L s t j) (hi : j < h.count)
     (room : j = 1 ∨ endAt s j < limitAt s j)
     (l : Waiting s c j n) (r : Waiting t c j n)
     (ih : Smaller x h a b (rank A c L s j)) (held : Held a b s t) :
-    Within x s t (rank A c L s j) := by
+    Within x a b s t (rank A c L s j) := by
   have lo := atNode.lo
   have w := atNode.both
   obtain ⟨one,two⟩ := w.openAt lo atNode.hi room

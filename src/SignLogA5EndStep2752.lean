@@ -45,7 +45,7 @@ theorem commitSteps (a : AtSave d s j n) (hi : j < 128) :
   exact commit_step (commit_at d) a.pc valid a.paid
 
 theorem saveAfter (a : AtAppend d c s j k) (hj : j < 128)
-    (out : Outcome (loaded (appending d s)) u q xs 256) (f : HeapOnly s u)
+    (out : Outcome (Alias29.U2752.LogHeads.Append.loaded (appending d s)) u q xs 256) (f : HeapOnly s u)
     (paid : s.getReg .x7 = 0) (room : endAt s j < limitAt s j)
     (pc : u.pc = d.seek+576) : AtSave d u j (c j) := by
   have addr : u.getReg .x8 = s.getReg .x8 := out.regs .x8 (by unfold clobber; decide)
@@ -60,7 +60,7 @@ theorem endStep (h : Hash) (p : Place) (inv : PairedInventory d c s t)
     (label : words t (t.getReg .x8) = words s (s.getReg .x8))
     (ptr : t.getMem (t.getReg .x8+16) = s.getMem (s.getReg .x8+16))
     (left : HeapOnly s u) (right : HeapOnly t v)
-    (out : Appended (loaded (appending d s)) (loaded (appending d t)) u v q xs)
+    (out : Appended (Alias29.U2752.LogHeads.Append.loaded (appending d s)) (Alias29.U2752.LogHeads.Append.loaded (appending d t)) u v q xs)
     (ok : Accept s xs 256) (pc : u.pc = d.seek+576) :
     OwnerWalk h p u v (committed d u) (committed d v) 3 ∧
     PairedInventory d (bump c j 1) (committed d u) (committed d v) := by
