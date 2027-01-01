@@ -16,16 +16,16 @@ the quantification over S cannot precede construction of the projection,
 since [ConcretePopulationSpec](https://github.com/bramcohen/shrincsplus-ring-golf/blob/752b4c1cabb80f68be7993ab50bab8ba8622f7c9/src/ReaderConcretePopulation2752.lean)
 already takes its panels as an argument.
 
-Here is a counterexample to inferring tree alignment from those premises.
-On any occupied usable row, keep the entire posterior construction and
-all its draws fixed. In the raw SignedRow field choose respectively
-`Raw.done true` and `Raw.done false` as the tree, leaving the other
-fields unchanged. Both modifications preserve every R.8 and R.13.2.2
-equation by substitution. Neither pinnedRow nor scanInput nor
-directSource overwrites that field. The same compiled tag tree cannot
-equal both constructors. This refutes universal raw alignment. It does
-not show that the intended installed source fails, or that a fee
-inequality fails whenever two trees differ.
+**Correction after tracing compilation.** Varying SignedRow.tree
+distinguishes raw rows only. SignedRow.compiled overwrites it. The
+installed tree has a fixed formula, given below. In contrast the salt
+survives compilation. For a member mapped to a fresh row and any
+message m, let u be the start at m in obsHead_fresh. Set the raw
+signing.salt at m to the 256-bit representation of (u+1) mod 2^92.
+Every R.8 and posterior equation is unchanged. The installed start
+differs from u since start reduces modulo 2^92. This disproves automatic
+start identification for arbitrary DirectData. It does not show that
+the resulting openings must differ, or that this is the intended salt.
 
 **Corrected statement.** Construct a raw installed source and the tag
 projection together. Require the source to satisfy the visible-history
@@ -55,7 +55,7 @@ specific selector of R.13.2.2, not an arbitrary Draw. Define
     p = z.getD (0,0)
     carry b s label route ranks aux = Top.markFor p s.2.2.2.val
     coins b = (coinSample a).out ic.val
-    pk b = (z.map (packetKey h)).getD 0
+    pk b = packetKey h p
 
 For carry use the Fin bound Top.token_lt, as in
 [Signer.TopTokens.mark](https://github.com/bramcohen/shrincsplus-ring-golf/blob/752b4c1cabb80f68be7993ab50bab8ba8622f7c9/src/SignTopTokens.lean). The remaining
@@ -65,12 +65,76 @@ applies the quarter mask elsewhere. Splicing changes only message cells,
 all of low byte 3, so cleanTab x equals cleanTab of the unspliced table
 pointwise. Thus the selector decoder and the panel use the same carry.
 The default pair follows [scanInput](https://github.com/bramcohen/shrincsplus-ring-golf/blob/752b4c1cabb80f68be7993ab50bab8ba8622f7c9/src/Uniform2752NonceTopInstalled.lean).
-For key agreement on a successful scan, one must supply the same top
-pair and agreement on [rootCells](https://github.com/bramcohen/shrincsplus-ring-golf/blob/752b4c1cabb80f68be7993ab50bab8ba8622f7c9/src/ReaderInstalledKey2752.lean)
-at the merge and successive repeat addresses. Then actualPacket gives
-exactly pk b. The dummy secret is never used for a physical keygen.
-On scan failure require the installed default key or exclude that case
-on usable copies. Neither requirement is a consequence of same'.
+
+### Installed key and tree, including failure
+
+The following source references are at the base revision above. Follow
+Uniform2752NonceDirectCache.directSource through scanInput,
+Uniform2752NonceColumnMenu.MenuSource.build and
+ReaderInstalledCompiled2752.compiled. For member t write
+
+    H = extend D ∅ (MemberTab.tab t)
+    r = t.val.2.1.1
+    p' = (TopReplay.normalized r H).getD (0,0).
+
+The resulting tree is exactly treeAt a Q (coinAt T a D R t.val)
+(packetKey H p'). Indeed pinnedRow edits input only, scanInput sets
+the pair to p', directSource replaces selector, rows and accepted,
+build edits input only, and compiled uses that pair unconditionally.
+On the physical side directScan supplies scanAt to generated, which
+uses actualDefaultPacket. Thus the formula also covers top failure.
+
+**Raw counterexample to the former zero-key default.** Set every
+one-block reply to zero except the following two disjoint classes.
+Return the 256-bit value one on every joinQuery at heap node 3 and
+on every Pk.repeatQ 1. This assignment fits D because Bank.book
+contains the one-block queries. The relevant headers all have low
+byte zero, so the message and quarter erasures (bytes 3 and 231)
+preserve them. In Top2752Scan the root children 2 and 3 use kind 2,
+layer 3, index 0 or 1 respectively and height field 7. In
+Alias29TreePackets.packHdr0 that index occupies bits 16 through 27.
+Pk.repeatQ uses height field 8, with the repeat number starting at
+bit 33 (Alias29PkQueries). Hence the classes are disjoint even with
+the high mask. merkleNodeOf sends zero and one to zero and one.
+
+Every entry of child 2 has value zero and every entry of child 3
+has value one. This is invariant under askP and under askB in both
+moreB and useB. Reusing an entry preserves it. Empty children
+supply no pair. The root compares residues modulo 524288
+(Uniform2752TopScan.row 1), so neither firstPass nor recovery's
+rootPick can find a pair. Consequently z is none. Finalization on
+(0,0) yields pkSumOf = 0 and final reply one, hence pkRootOf = 5,
+where the old formula gave zero. This is a counterexample on raw
+tables. No claim about usability of this table is required for the
+corrected identity or established by this example.
+
+For the tag comparison take H from the transported fresh table.
+The quarter shift, message splice and cleanTab do not change any
+top scan or root packet. For the scan, the mixed leaf computation
+uses the same r and ordinary chain cells. Apply extra_scan_fixed
+with agreement on these cells and the kept tip and join queries
+(all circuit tag 0). This gives p = p'. For the root use agreement
+at merge, then repeat 0 at its common reply, then repeat 1 at the
+next common reply, giving packetKey h p = packetKey H p'. With the
+coin index preserved by transport, unfolding treeAt gives exactly
+PhysicalTag.tree. This comparison requires the stated correspondence
+of the member with the raw fresh row.
+
+### First missing producer input
+
+At this revision ReaderPaidCylinder2752.paidFocusedCalls takes a
+base : Calls D and a signing input. ReaderConcretePopulation2752
+instead supplies bank a Q, a subset proof, as the base, with no
+signing input. Even the HT3 selector is inherited from base.ht3.
+Separately, directSource takes a DirectData d. The construction
+preserves (d.row t).signing.salt and game and installs d.accepted
+and d.catalog. Neither the subset proof nor the definition of
+directSource specifies those functions. To establish opening
+agreement supply the concrete d, its correspondence to the posterior
+slot and the missing Calls arguments. Then prove equality of starts,
+game configuration and digest on all salt-message pairs. Congruence
+of opening gives the required ticket. The start counterexample above
+pinpoints why this step cannot follow just by unfolding the wrappers.
 
 ### Descent to the visible inputs
 
@@ -211,7 +275,7 @@ boundsOpenOfInputs assigns localPay directly with suffix_bill.
 ## What remains open
 
 R.12 as a type is immediate. The aligned version needs the intended
-raw source's key/tree and opening identification, P and W consistency,
+raw source's member correspondence and opening identification, P and W consistency,
 and feasible common actions with the stated mark coverage and balances.
 These are gaps, not a completed R.12 alignment proof. The counterexample
 rules out deriving them for arbitrary raw sources. Proving them for one
