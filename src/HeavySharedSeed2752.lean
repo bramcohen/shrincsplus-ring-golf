@@ -1,0 +1,49 @@
+import HeavySharedRun2752
+
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix
+open Finset
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 1300000
+
+namespace ClosePool.Shared
+
+variable (k : Fin 3) (n cut : ℕ)
+
+def seed := run (rowFor k n 36) cut 24
+
+theorem seed_eq {j : ℕ} (lo : 36 ≤ j) :
+    seed k n cut = run (rowFor k n j) cut 24 := by
+  refine same_run cut rfl rfl (by decide) (by simp only [rowFor]; omega) ?_
+  left
+  refine ⟨by decide,?_⟩
+  simp only [Row.start,Row.block,rowFor]
+  split <;> omega
+
+def second (j : ℕ) := if j < 38 then 36 else 38
+
+def layer28 (j : ℕ) :=
+  resume (rowFor k n (second j)) cut 24 (seed k n cut) 4
+
+theorem layer28_eq {j : ℕ} (lo : 36 ≤ j) (hi : j < 44) :
+    layer28 k n cut j = run (rowFor k n j) cut 28 := by
+  have small : 36 ≤ second j := by unfold second; split <;> omega
+  refine (resume_eq _ _ _ 4 (seed_eq k n cut small)).trans ?_
+  change run (rowFor k n (second j)) cut 28 = _
+  refine same_run cut rfl rfl small lo ?_
+  by_cases h : j < 38
+  · right
+    have choices : j = 36 ∨ j = 37 := by omega
+    rcases choices with rfl|rfl <;> simp [rowFor,Row.start,Row.block,Row.grouped,second]
+  left
+  rw [second,if_neg h]
+  refine ⟨by decide,?_⟩
+  simp only [Row.start,Row.block,rowFor]
+  split <;> omega
+
+#print axioms seed_eq
+#print axioms layer28_eq
+end ClosePool.Shared
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix
