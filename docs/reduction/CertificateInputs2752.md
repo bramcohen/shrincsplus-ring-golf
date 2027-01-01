@@ -86,3 +86,14 @@ uses the unchanged `Uniform2752InteriorPairBridge2752` from `b85406219b`.
 The remaining L.3 inputs are the per-load source checks and
 `PairBound fastJointKernel cs75`. The same kernel is used in both.
 The rational comparison scales the existing bound `4271/2` by `2^20`.
+
+## Owner walk
+
+[Uniform2752CertificateWalk](../../src/Uniform2752CertificateWalk.lean)
+uses Cedar’s `LivePlus` from `f77e630643`, the seek and tip rules from
+`446e5739a3` and the pair rules from `810c4da2c8`. Ordinary edges keep
+the current entry witness. The offer case can replace it on resume.
+`walk_with_initial` applies the initial supplier. Its gaps are the offer
+and down edges. In `SignLogCapWalkPhi2752.reserve`, down has additive
+constant 18 while seek has 51. The down cut alone cannot justify using
+the seek rule at its larger reserve.
