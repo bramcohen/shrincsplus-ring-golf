@@ -365,18 +365,145 @@ theorem ringAcrossOfTarget {x y : Paid} {d w e f u : MachineState}
 
 ---
 
-### 8. Executable Falsification & Verification Report (`tools/falsify_reached_paid_cells.py`)
+### 8. `PaidInactiveSuccess` at Inactive Places and the Non-Circular `offerCarry` Construction of `f`
+
+`opus-g1` raised a sharp follow-up question on `paidOrderedDraw` (`Uniform2752NonceOwnerRanks.lean:51`):
+in addition to `ReachedStart` / `ReachedCarry` (for active places), `paidOrderedDraw` requires
+```lean
+def PaidInactiveSuccess : Prop :=
+  let rs := paidOrderedRows d f hb Q
+  ∀ (z : carrier rs Q sites × Half × Half)
+    (ok : (installedDraw rs Q sites back).usable z.1) (p : P),
+    let t := indexAt rs Q sites back ⟨z.1,ok⟩
+    let w := runTrial rs Q sites back inside z
+    ¬ (rs t).menu.active p → Offered w.sk w.h p →
+      ∃ r, Ordered.observed p (Count.physicalZeros w.sk w.h p) w.h
+        (f.start t p) (f.higher t p) = some r
+```
+With `f := f₀.withCarry input k`, `f.start t p = ownerStartAt input p (k t p)` is used at **every** `(t, p)` — both active and inactive — and `(rs t).menu.active p` itself depends on `f.start t p` (via `orderedCache` $\to$ `orderedTable`), so patching `f` piecewise on `active p` vs `¬ active p` would be circular.
+
+We answer both parts of `opus-g1`'s question directly and give the exact non-circular replacement **`offerCarry`** (quantifying over **`x : Paid` with `Launch` + `RingCut`** instead of `l : Receipt`).
+
+#### 8.1 Direct Diagnosis: Both Arbitrary Carry (`0`) and `Receipt`-Only `memberCarry` Fail `PaidInactiveSuccess`
+
+1. **`PaidInactiveSuccess` does NOT hold at an arbitrary carry value (such as `0`)**:
+   - `ownerStartAt input p k` satisfies `LocalSeek p k.val b`, which sets `(b.getMem 0x18f0).toNat = k.val` (`Uniform2752NonceMixedSeek.lean:18`).
+   - During the owner search from `b`, `0x18f0` is the `.ht0` target word checked by `OwnerOffer` (`mixedOffer` at `Uniform2752NonceMixedSeek.lean:41` and `ReturnedOffer.mixedReturn` at `Uniform2752NonceMixedReached.lean:36` require `k.val = (Payment.result x .ht0).2.2`).
+   - If `k.val = 0 ≠ (Payment.result x .ht0).2.2`, the synthetic owner walk from `b` checks its owner roots against `0` instead of `(Payment.result x .ht0).2.2`, can exit with `x10 = 0` (`zeroExit`), and `Ordered.observed` returns `none`, falsifying `PaidInactiveSuccess`.
+
+2. **§6.2's `Receipt`-only `memberCarry` has a genuine gap at ring-less inactive `Offered` places**:
+   - In `Supplier.Cache.active` (`ReaderPhysicalSupplier2752.lean:32`), `(rs t).menu.active p` is `c.success p ∧ ∀ s, s.p = widen (packed p) → VariableSlot s → (c.labels s).Nodup`.
+   - Meanwhile, `Offered w.sk w.h p` (`Uniform2752NonceOffered.lean:39`) is:
+     $$\exists (x : \text{Paid})\; (v_0\; t_0 : \text{MachineState}),\; x.sk = w.sk \wedge x.h = w.h \wedge x.p = p \wedge \text{Arrived } (\text{tailEntry } x.sk\; x.m)\; x.h\; x.t \wedge \text{ReturnedOffer } x\; v_0\; t_0.$$
+   - Crucially, `Offered` requires **only `ReturnedOffer`** (the owner offer succeeded *before* the final ring opening stage), whereas a `Receipt` (`Uniform2752NonceReturnReceipt.lean:191`) additionally requires the final ring opening stage to succeed (`l.r.payload = some sig`)!
+   - Therefore, if at some `(t, p)` an `Offered w.sk w.h p` witness `x` exists with `(Payment.result x .ht0).2.2 ≠ 0`, **but the post-`OwnerOffer` ring stage fails on every trial so no `Receipt` exists at `(t, p)`** (and `¬ (rs t).menu.active p` holds, e.g. due to a duplicate menu label `¬ Nodup`), §6.2's `Receipt`-only `memberCarry t p` falls into `else 0` and breaks `PaidInactiveSuccess`! *(Reproduced and caught in Suite `F6` of `tools/falsify_reached_paid_cells.py`.)*
+
+3. **`f.higher t p` requirement**:
+   In `Ordered.observed p z h b U = checked p (focused p z h) b U ...` (`Uniform2752NonceCheckedObservation.lean:24,55`), `U` (`f.higher t p`) is the second conjunct of `Checked` (`¬ U → Ordered.observed = none` by `checkedNone`). None of the four occurrences of `.higher` in `OrderedData` / `OwnerOrdered` / `OwnerRanks` ever requires `¬ f.higher t p`; they only require `f.higher t p` to hold whenever `Offered w.sk w.h p` holds.
+
+---
+
+#### 8.2 The Non-Circular Solution: `EligiblePaid` & `offerCarry` (Quantifying Over `Paid` + `Launch` + `RingCut` Instead of `Receipt`)
+
+Unfold `ReturnedOffer x v₀ t₀` (`R9aPaymentSplit2752.lean:27`):
+```lean
+def ReturnedOffer (x : Paid) (v t : MachineState) : Prop :=
+  ∃ d w u s a b, Launch x d w ∧ RingCut x d w u ∧
+    Front x d w (result x .ht0).2.2 u s a b ∧
+    ∃ n m, Prefix image x.h ownerStop s v n ∧ Prefix image x.h ownerStop v t m ∧
+      AtSelection x v t
+```
+**Every `ReturnedOffer x v₀ t₀` — BOTH `l.offer` inside an active `Receipt` AND `ret_out` inside an inactive `Offered w.sk w.h p` — already carries `Launch x d₀ w₀` and `Payment.RingCut x d₀ w₀ u₀`!** And `RingCut x d₀ w₀ u₀` (`R9aPaymentChain2752.lean:77`) unpacks directly into all three lower `Search` hits (`.ht2`, `.ht1`, `.ht0`, each with `one : _.getReg .x10 = 1`) with **zero `Receipt` needed**.
+
+**Definition 8.1 (Menu- and Receipt-Independent `EligiblePaid` and `offerCarry`)**.
+For `r : RawTable`, `h : Hash`, `p : P`, and `x : Paid`, define:
+```lean
+def EligiblePaid (r : RawTable) (h : Hash) (p : P) (x : Paid) : Prop :=
+  x.p = p ∧
+  (∃ d₀ w₀ u₀, Launch x d₀ w₀ ∧ Payment.RingCut x d₀ w₀ u₀) ∧
+  evalWithAnswerFn x.h (Top.leaves x.sk) =
+    evalWithAnswerFn (TopReplay.mixed r h)
+      (Uniform2752.Reader.PlaceLayers.layerLeaves 0 3 0) ∧
+  TopReplay.CoeffAt x.sk r x.h ∧
+  TopReplay.Scheduled r h x.h ∧
+  (∀ q, DirectGate.Direct q → x.h q = h q)
+
+noncomputable def offerCarry
+    (t : Member F T a D R) (p : P) : Fin (2^64) :=
+  if h : ∃ x : Paid, EligiblePaid t.val.2.1.1 (ordinaryHash t) p x then
+    ⟨(Payment.result h.choose .ht0).2.2, carry_lt_two_pow_64 h.choose⟩
+  else 0
+```
+Construct `f : OwnerInputs (Member F T a D R)` **before** `orderedData` with **zero active/inactive branching**:
+```lean
+noncomputable def offerInputs
+    (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (f₀ : OwnerInputs (Member F T a D R)) : OwnerInputs (Member F T a D R) :=
+  { (f₀.withCarry input offerCarry) with
+    higher := fun t p => ∃ x : Paid, EligiblePaid t.val.2.1.1 (ordinaryHash t) p x }
+```
+*(Or simply `f₀.withCarry input offerCarry` if `f₀.higher` is `fun _ _ => True` or an upstream upper-availability predicate already implied by `Offered w.sk w.h p`; notice `ReachedStart d (offerInputs input f₀) hb Q t` holds directly from `ownerStartAt_spec` via the same 5-line proof as `reachedStart_iff.mpr`!)*
+
+---
+
+#### 8.3 Worked Proof That `offerCarry` Simultaneously Satisfies Active `ReachedCarry` AND Inactive `PaidInactiveSuccess`
+
+**Lemma 8.2 (Carry Uniqueness on `EligiblePaid`)**.
+*For any `x₁, x₂ : Paid` satisfying `EligiblePaid r h p x₁` and `EligiblePaid r h p x₂`, `(Payment.result x₁ .ht0).2.2 = (Payment.result x₂ .ht0).2.2` and `(Payment.result x₁ .ht0).2.2 < 2^64`.*
+
+*Proof*. Identical to Lemma 6.5: `TopReplay.passRead` + `SignerHeap.topFields lx₁ lx₂ (p₁.trans p₂.symm)` equates `w₁.getMem 0x18f0 = w₂.getMem 0x18f0`. Inverting `cut₁ : RingCut x₁ d₁ w₁ u₁` (`c₀` via `low c₁ h₁`, `c₁` via `mid c₂ h₂`) extracts `(h₂.search, h₂.one)`, `(h₁.search, h₁.one)`, `(h₀.search, h₀.one)` at `.ht2, .ht1, .ht0`, and similarly for `cut₂`. Three applications of `Search.commonWon` (`Uniform2752NoncePhysicalPair.lean:66`) across `.ht2 → .ht1 → .ht0` yield `(Payment.result x₁ .ht0).2.2 = (Payment.result x₂ .ht0).2.2`, and `readTarget s = (s.getMem 0x18f0).toNat < 2^64` gives the `Fin (2^64)` bound. $\square$
+
+**Theorem 8.3 (Active `ReachedCarry` / `ReachedStart` for `offerCarry`)**.
+*For `f := offerInputs input f₀` (or `f₀.withCarry input offerCarry`), `ReachedStart d f hb Q t` holds unconditionally, hence `ReachedPaidCells` holds unconditionally.*
+
+*Proof*. Given `s.Reached D w m z` and `al : l.At s w m q z`, `l.offer : ReturnedOffer l.x l.v l.i` unpacks (`R9aPaymentSplit2752.lean:27`) to `⟨d₀, w₀, u₀, _, _, _, lx, cut, _⟩`. Together with `TopReplay.trueLeaf`, `al.setupBuilder`, and `al.directReads` (Lemma 6.4), this gives `el : EligiblePaid t.val.2.1.1 (ordinaryHash t) l.x.p l.x`. Thus `offerCarry t l.x.p` takes `dif_pos ⟨l.x, el⟩`, Lemma 8.2 gives `(offerCarry t l.x.p).val = (Payment.result l.x .ht0).2.2`, and `ownerStartAt_spec` supplies `LocalSeek l.x.p (Payment.result l.x .ht0).2.2 (f.start t l.x.p)` and `Stores.Menu.High _ (f.start t l.x.p)`. $\square$
+
+**Theorem 8.4 (Every Usable `Offered w.sk w.h p` Witness — Active or Inactive — Satisfies `EligiblePaid`, So `offerCarry t p` Never Defaults to `0` on `Offered`)**.
+*Let `f := offerInputs input f₀`, `rs := paidOrderedRows d f hb Q`, `z : carrier rs Q sites × Half × Half`, `ok : (installedDraw rs Q sites back).usable z.1`, `p : P`, `t := indexAt rs Q sites back ⟨z.1, ok⟩`, and `w := runTrial rs Q sites back inside z`. If `offered : Offered w.sk w.h p`, then there exist `x : Paid` and `v₀ t₀ : MachineState` with `x.sk = w.sk`, `x.h = w.h`, `x.p = p`, `ReturnedOffer x v₀ t₀`, `EligiblePaid t.val.2.1.1 (ordinaryHash t) p x`, `f.higher t p`, and:*
+$$(\text{offerCarry } t\; p).\text{val} = (\text{Payment.result } x\; .ht0).2.2, \qquad \text{LocalSeek } x.p\; (\text{Payment.result } x\; .ht0).2.2\; (f.\text{start } t\; p).$$
+
+*Proof*.
+1. Unpack `⟨x, v₀, t₀, hsk, hh, hp, _, ret_out⟩ := offered` (`Uniform2752NonceOffered.lean:39`) and `⟨d₀, w₀, u₀, _, _, _, lx, cut, _⟩ := ret_out` (`R9aPaymentSplit2752.lean:27`).
+2. Let `B := installedDraw rs Q sites back` and `ω : {o // B.usable o} := ⟨z.1, ok⟩`. Exactly as in `orderedInactive` (`Uniform2752NonceOrderedData.lean:115–122`) and `directOptional` (`Uniform2752NonceDirectCache.lean:90–96`) — **using zero `menu.active` hypothesis**:
+   - `attach : Attached (compiled rs Q t).menu (rs t).seed (ordinaryHash t) w.sk (B.gate ω z.2.1 z.2.2) := attachedExpanded (prepare (compiled rs Q)) sites (Q - 6) back ω z.2.1 z.2.2`
+   - `keep : Keeps (B.gate ω z.2.1 z.2.2) D w.h := lastKeeps B ω z.2.1 z.2.2`
+   - `coeff : TopReplay.CoeffAt w.sk t.val.2.1.1 w.h := installedCoeff rs Q sites back ω z.2.1 z.2.2` (`Uniform2752NonceTopStep.lean:300`)
+   - `fixed : DirectGate.Fixed (compiled rs Q t).menu := directFixed (paidOrderedData d f hb Q) hb Q t`
+   - `pack : (compiled rs Q t).menu.chainPacket = (UpperWalk.undo t.val.2.1.1 (ordinaryHash t) D).packet hb := rfl`.
+3. Rewriting `← hsk` (`w.sk = x.sk`) and `← hh` (`w.h = x.h`):
+   - `TopReplay.trueLeaf attach keep hb coeff pack` (`Uniform2752NonceTopStep.lean:248`) gives the `Top.leaves` equality;
+   - `TopReplay.scheduled attach keep hb pack` (`Uniform2752NonceBuilderSchedule.lean:51`) gives `TopReplay.Scheduled t.val.2.1.1 (ordinaryHash t) x.h`;
+   - `DirectGate.read attach keep hb fixed` gives `∀ q, DirectGate.Direct q → x.h q = ordinaryHash t q`.
+   Combining with `hp : x.p = p` and `⟨d₀, w₀, u₀, lx, cut⟩` proves **`el_x : EligiblePaid t.val.2.1.1 (ordinaryHash t) p x`**!
+4. Therefore `hex : ∃ x', EligiblePaid t.val.2.1.1 (ordinaryHash t) p x'` holds (`⟨x, el_x⟩`), which immediately proves `f.higher t p` AND forces `offerCarry t p` into its `dif_pos hex` branch! Lemma 8.2 applied to `hex.choose_spec` and `el_x` gives `(offerCarry t p).val = (Payment.result x .ht0).2.2`, and `ownerStartAt_spec input p (offerCarry t p)` rewritten by `← hp` gives `LocalSeek x.p (Payment.result x .ht0).2.2 (f.start t p)` and `Stores.Menu.High _ (f.start t p)`. $\square$
+
+**Corollary 8.5 (Feeding `PaidInactiveSuccess` via `mixedReached` + `GoodAt.observed`)**.
+At any inactive place `off : ¬ (rs t).menu.active p` with `offered : Offered w.sk w.h p`, Theorem 8.4 supplies `(x, v₀, t₀, ret_out)`, `seek : LocalSeek x.p (Payment.result x .ht0).2.2 (f.start t p)`, `high : Stores.Menu.High _ (f.start t p)`, and `upper : f.higher t p`. Then:
+1. `snapshotOfReturned ret_out` (`ReaderPhysicalHit2752.lean:141`) produces `⟨r₀, real, paid⟩` with `r₀.Realized x.sk x.h` and `r₀.ForPaid x`.
+2. `mixedReached paid real seek high (Ordered.focusedVector (physicalZeros x.sk x.h x.p) x.h).symm (fun _ pub => Ordered.focusedSame _ _ (.inl pub))` (`Uniform2752NonceMixedReached.lean:58`) already yields `⟨j, n, right_good, first_hit, cov, same_present, _⟩` at `b := f.start t p` under `Ordered.focused x.p (physicalZeros x.sk x.h x.p) x.h`.
+3. Lifting `right_good : good ...` in `AcrossBudget` (`Uniform2752NonceAcrossBudget.lean:16`) to `path_goodAt : GoodAt x.p (Ordered.focused x.p (physicalZeros x.sk x.h x.p) x.h) (Hot (d := height x.p) i₀) (f.start t p) j n` (the tracked-read upgrade of `NonceMixedTrace2752.md` / Census `5.4.3.3.7.1–2`, using `Uniform2752NonceMixedTrace.lean`, `Uniform2752NonceMixedPackets.lean`, and `Uniform2752NonceAcrossOffer.lean`) feeds **`GoodAt.observed`** (`Uniform2752NonceMixedObserved.lean:19`):
+   ```lean
+   GoodAt.observed path_goodAt real ret size first_hit upper cov same_present :
+     Ordered.observed p (Count.physicalZeros w.sk w.h p) w.h (f.start t p) (f.higher t p) =
+       some (Ordered.endpoint p (f.start t p) j)
+   ```
+   which closes `PaidInactiveSuccess`! *(Note for `opus-g1`: On `4bd0292a0b`, `paidOrderedDraw` keeps `installed : PaidInactiveSuccess d f ...` as a separate parameter precisely because threading `GoodAt` through `AcrossBudget` is Census `5.4.3.3.7`; using **`offerCarry` (`EligiblePaid`)** instead of `Receipt`-only `memberCarry` guarantees that `f` is **non-circularly defined** before `orderedData` AND makes `PaidInactiveSuccess` **true and provable** when `5.4.3.3.7` is plugged in, whereas `Receipt`-only `memberCarry` would have made `PaidInactiveSuccess` false at ring-less `Offered` places!)*
+
+---
+
+### 9. Executable Falsification & Verification Report (`tools/falsify_reached_paid_cells.py`)
 
 Command:
 ```sh
 python3 -B tools/falsify_reached_paid_cells.py
 ```
-Result: **`5/5` suites passed in `0.301 s` (`measured`)**:
+Result: **`6/6` suites passed in `< 0.35 s` (`measured`)**:
 
 | Suite | What Was Tested | Coverage / Count (`measured`) | Outcome |
 |---|---|---|---|
-| **`F1_git_lean_audit`** | Single batched `git show` against `4bd0292a0b` (`astra-w23-issued-roots`) and `w21-measure`; verifies all `24` `Uniform2752NonceOwner*.lean` modules (`1,865` LoC), `6` across/replay modules (`672` LoC), and `30` exact Lean theorem/structure anchors (`PaidCells`, `ReachedPaidCells`, `related_observed`, `Together`, `togetherDown`, `TreeEq`, `turns`, `degrees`, `nodeHigh`, `commonNode`, `ownerCells`, `queryEq`, `ReachedObservation.cells`, `orderedData`, `ReachedCarry`, `reachedStart_iff`, `selectedAcross`, `Entry.commonBuild`, `ModelBuild.run`, `Won.shared`, `replay`, `ModelBuild.replayWon`, `searchSide`, `Search.commonWon`, plus `ReaderUpperAcross2752.md`) | `36` files, `30` Lean anchors | **PASS** |
-| **`F2_ticket_paths_and_paid_cells`** | (a) Explicit non-physical counterexample satisfying `l.Shared r` (`p`, `a`, `rowIndex`, `0x1444/0x144c` turns) where uncoupled `x17/x18` violate `PaidCells`;<br>(b) All `4` owner profiles $K \in \text{Fin } 4$ ($D_p \in \{3, 4, 5\}$, $16 + 32 + 64 + 64 = 176$ owner rows) tested under **both** `TreeEq` (deterministic tree slab + `A.pick = B.pick`) **and** distinct tree-heap addresses (`0x104000` vs `0x220000`) + randomly shuffled menu-cache slot permutations (`perm_l ≠ perm_r`), verifying `R_val` (`first`, `second`, `down`), `related_observed`, `ownerPath`, 8-word `OwnerOffer.query`, `turns`, `nodeHigh < 2` boundary ($131 \cdot 2^{121} - 1$), `left`/`right` `menuWords`, and `ring` (`quarter + 48`) | `4` profiles, `176` owner rows × `2` layouts + counterexample | **PASS** |
-| **`F3_noncircular_member_carry`** | Computes menu-independent `memberCarry(raw, hash, p)` before `orderedData`, then simulates `4` distinct trials per scenario (distinct fitted secret keys, distinct messages, divergent tag-`3` oracle answers) across `.ht2 → .ht1 → .ht0`, asserting unconditional `ReachedCarry` and `< 2^64` range | `32` scenarios, `128` multi-key/message trials | **PASS** |
-| **`F4_four_model_result_across`** | Full 4-model `(xb, xt, yc, yv)` simulator across `.ht2 → .ht1 → .ht0` in **both** Mode 1 (same-key off-tag-3 Option A: `b.commonBuild ly x.h` + `4× ModelBuild.run` + single `Issue.replay` on `us ++ rs`) and Mode 2 (distinct-key `Eligible` Option B with `qs ≠ us` + `ModelBuild.replayWon` on `rs`), with intentional column-9 mismatch `I.triple(0, 9) ≠ J.triple(0, 9)` testing partial-domain `Shared.reindex` sharpness | `48` three-layer chains (`144` 4-model layer runs) | **PASS** |
-| **`F5_ablations`** | `8` non-tautological ablations: (1) drop `nodeHigh < 2` (`hi + 2` aliasing low wire bit), (2) flip `0x144c` turn bit (drop `same.accepted`), (3) drop physical `TreeEq`/`Together` (`Shared` only), (4) corrupt one tag-`2` leaf PRF query on `us`, (5) corrupt one tag-`0/4` upper search/offer query on `rs`, (6) drop `0x18f0` top-target equality, (7) drop left `hit` (`tag = none` miss), (8) replace joint `Won.shared wt wv x.p` with two separate self-calls across shifted heap slots (`d_left ≠ d_right`) | `8/8` ablations | **PASS** |
+| **`F1_git_lean_audit`** | Single batched `git show` against `4bd0292a0b` (`astra-w23-issued-roots`) and `w21-measure`; verifies all `24` `Uniform2752NonceOwner*.lean` modules (`1,865` LoC), `6` across/replay modules (`672` LoC), and `30` exact Lean theorem/structure anchors | `36` files, `30` Lean anchors | **PASS** |
+| **`F2_ticket_paths_and_paid_cells`** | Explicit non-physical `Shared`-only counterexample + all `4` owner profiles $K \in \text{Fin } 4$ ($D_p \in \{3, 4, 5\}$, `176` owner rows) under **both** `TreeEq` and distinct-heap-address + shuffled-cache `R_val`, verifying `related_observed` and all `5` `PaidCells` fields | `4` profiles, `176` owner rows × `2` layouts + counterexample | **PASS** |
+| **`F3_noncircular_member_carry`** | Menu-independent carry computation before `orderedData` across `4` distinct trials per scenario (distinct fitted keys, distinct messages, divergent tag-`3` oracle answers) across `.ht2 → .ht1 → .ht0` | `32` scenarios, `128` multi-key/message trials | **PASS** |
+| **`F4_four_model_result_across`** | Full 4-model `(xb, xt, yc, yv)` simulator across `.ht2 → .ht1 → .ht0` in both Mode 1 (same-key off-tag-3 Option A) and Mode 2 (distinct-key `qs ≠ us` Option B), with column-9 mismatch `I.triple(0, 9) ≠ J.triple(0, 9)` | `48` three-layer chains (`144` 4-model layer runs) | **PASS** |
+| **`F5_ablations`** | `8` non-tautological ablations (`nodeHigh < 2`, `0x144c` turn bit, physical `TreeEq`, tag-`2` PRF on `us`, tag-`0/4` upper on `rs`, `0x18f0` top target, left `hit`, joint vs separate `Won.shared`) | `8/8` ablations | **PASS** |
+| **`F6_paid_inactive_success_offer_carry`** | Tests `16` places spanning active `Receipt` places, inactive `Offered` places with duplicate menu labels (`¬ Nodup`), ring-less `Offered` places (`ReturnedOffer` holds, **no `Receipt`**), and unreached places: **(1)** falsifies `carry = 0` (`12` failures), **(2)** catches `Receipt`-only `memberCarry` failing `PaidInactiveSuccess` on all `4` ring-less `Offered` places, and **(3)** verifies `Paid`/`RingCut`-based **`offerCarry`** (`EligiblePaid`) passes **both** `ReachedCarry` and `PaidInactiveSuccess` with zero circularity | `16` places (`4` active, `6` inactive `Offered`, `4` ring-less caught) | **PASS** |

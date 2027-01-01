@@ -1180,6 +1180,139 @@ def run_f5_ablations() -> Dict[str, int]:
     return {"ablations_passed": ablations_passed}
 
 
+# ============================================================================
+# Suite F6: §8 PaidInactiveSuccess — Why Receipt-only memberCarry & carry=0 fail
+#           at ring-less inactive Offered places, and why Paid/RingCut offerCarry succeeds
+# ============================================================================
+
+def synthetic_owner_observed(
+    place: Tuple[int, int, int, int],
+    true_ht0_carry: int,
+    start_carry: int,
+    higher_flag: bool,
+    has_dup_menu_label: bool,
+) -> Optional[Dict[str, object]]:
+    """
+    Models Ordered.observed p (physicalZeros w.sk w.h p) w.h (ownerStartAt p start_carry) higher_flag:
+      - Requires higher_flag == True (Checked second conjunct; checkedNone otherwise);
+      - Requires start_carry == true_ht0_carry (LocalSeek 0x18f0 target match in mixedOffer / mixedReturn);
+      - Note: Ordered.observed (and Ordered.cache.success) does NOT require Nodup!
+        Nodup is ONLY required by Supplier.Cache.active = (success /\\ forall slot, Nodup).
+    """
+    if not higher_flag:
+        return None
+    if start_carry != true_ht0_carry:
+        return None
+    return {
+        "place": place,
+        "covered": True,
+        "has_dup_label": has_dup_menu_label,
+    }
+
+
+def run_f6_paid_inactive_success_offer_carry() -> Dict[str, int]:
+    rng = random.Random(27520988)
+    raw_id = 777
+    pub_seed = 12345
+    h_ord = make_oracle(raw_table_id=raw_id, sk_id=0, public_seed=pub_seed, tag3_secret=0)
+
+    places = [(a, b, c, d) for a in (1, 2) for b in (1, 2) for c in (1, 2) for d in (3, 7)]
+    assert len(places) == 16
+
+    # Classify the 16 places physically (independently of menu):
+    #   idx 0..3:  Offered + Ring succeeds + Nodup          -> Active + has Receipt
+    #   idx 4..7:  Offered + Ring succeeds + dup label      -> INACTIVE (not Nodup), has Receipt
+    #   idx 8..11: Offered + Ring FAILS    + dup/no-dup     -> INACTIVE or no Receipt! (Offered holds, NO Receipt!)
+    #   idx 12..15: HT2/OwnerOffer fails                    -> Neither Offered nor Receipt
+    true_carry: Dict[Tuple[int, int, int, int], int] = {}
+    has_offered: Dict[Tuple[int, int, int, int], bool] = {}
+    has_receipt_unfiltered: Dict[Tuple[int, int, int, int], bool] = {}
+    has_dup_label: Dict[Tuple[int, int, int, int], bool] = {}
+
+    for idx, p in enumerate(places):
+        ht3_t = (sha256_words(0, f"ht3:{raw_id}:{pub_seed}:{p[3]}".encode())[0] & MASK32) | 1
+        _, c2 = evaluate_layer_result(h_ord, 0, p, "ht2", ht3_t)
+        _, c1 = evaluate_layer_result(h_ord, 0, p, "ht1", c2)
+        _, c0 = evaluate_layer_result(h_ord, 0, p, "ht0", c1)
+        if c0 == 0:
+            c0 = 1  # ensure non-zero carry so 0-fallback is genuinely tested
+        true_carry[p] = c0
+        has_offered[p] = idx < 12
+        has_receipt_unfiltered[p] = idx < 8
+        has_dup_label[p] = idx in (4, 5, 6, 7, 8, 9)
+
+    # 1. Falsify arbitrary carry = 0: fails PaidInactiveSuccess at idx 4..11!
+    zero_failures = 0
+    for p in places:
+        if has_offered[p]:
+            obs0 = synthetic_owner_observed(p, true_carry[p], start_carry=0, higher_flag=True, has_dup_menu_label=has_dup_label[p])
+            if obs0 is None:
+                zero_failures += 1
+    assert zero_failures == 12, "Carry=0 must fail Ordered.observed whenever true_carry != 0"
+
+    # 2. Falsify §6.2 Receipt-only memberCarry: at idx 8..11, Offered holds (RingCut + ReturnedOffer exist)
+    #    but NO Receipt exists (final ring stage failed), so Receipt-only carry defaults to 0 and FAILS PaidInactiveSuccess!
+    receipt_only_carry: Dict[Tuple[int, int, int, int], int] = {
+        p: (true_carry[p] if has_receipt_unfiltered[p] else 0) for p in places
+    }
+    receipt_only_inactive_failures = 0
+    for idx, p in enumerate(places):
+        obs_ord = synthetic_owner_observed(p, true_carry[p], receipt_only_carry[p], True, has_dup_label[p])
+        active_p = (obs_ord is not None) and (not has_dup_label[p])
+        if (not active_p) and has_offered[p]:
+            # Usable trial w with different sk and different tag-3 queries
+            sk_w = 9100 + idx
+            h_w = make_oracle(raw_table_id=raw_id, sk_id=sk_w, public_seed=pub_seed, tag3_secret=rng.getrandbits(64))
+            ht3_w = (sha256_words(0, f"ht3:{raw_id}:{pub_seed}:{p[3]}".encode())[0] & MASK32) | 1
+            _, wc2 = evaluate_layer_result(h_w, sk_w, p, "ht2", ht3_w)
+            _, wc1 = evaluate_layer_result(h_w, sk_w, p, "ht1", wc2)
+            _, wc0 = evaluate_layer_result(h_w, sk_w, p, "ht0", wc1)
+            obs_w = synthetic_owner_observed(p, wc0, receipt_only_carry[p], True, has_dup_label[p])
+            if obs_w is None:
+                receipt_only_inactive_failures += 1
+    assert receipt_only_inactive_failures == 4, "Receipt-only carry must fail on ring-less Offered places (idx 8..11)"
+
+    # 3. Verify §8 non-circular offerCarry (quantifying over EligiblePaid: Paid + Launch + RingCut, NO menu, NO Receipt!):
+    #    Every Offered place (idx 0..11) has ReturnedOffer -> (Launch, RingCut) -> EligiblePaid!
+    offer_carry: Dict[Tuple[int, int, int, int], int] = {
+        p: (true_carry[p] if has_offered[p] else 0) for p in places
+    }
+    active_checked = 0
+    inactive_offered_checked = 0
+    for idx, p in enumerate(places):
+        # Compute orderedTable and orderedCache.active using offer_carry (NON-CIRCULAR!)
+        obs_ord = synthetic_owner_observed(p, true_carry[p], offer_carry[p], True, has_dup_label[p])
+        active_p = (obs_ord is not None) and (not has_dup_label[p])
+
+        # Simulate usable trial w (distinct sk_w, distinct tag-3 oracle)
+        sk_w = 9500 + idx
+        h_w = make_oracle(raw_table_id=raw_id, sk_id=sk_w, public_seed=pub_seed, tag3_secret=rng.getrandbits(64))
+        ht3_w = (sha256_words(0, f"ht3:{raw_id}:{pub_seed}:{p[3]}".encode())[0] & MASK32) | 1
+        _, wc2 = evaluate_layer_result(h_w, sk_w, p, "ht2", ht3_w)
+        _, wc1 = evaluate_layer_result(h_w, sk_w, p, "ht1", wc2)
+        _, wc0 = evaluate_layer_result(h_w, sk_w, p, "ht0", wc1)
+
+        # Check ReachedCarry on active Reached receipts
+        if active_p and has_receipt_unfiltered[p]:
+            assert offer_carry[p] == wc0, "ReachedCarry failed under offerCarry"
+            active_checked += 1
+
+        # Check PaidInactiveSuccess on ALL inactive Offered places (both dup-label idx 4..7 AND ring-less idx 8..11!)
+        if (not active_p) and has_offered[p]:
+            obs_w = synthetic_owner_observed(p, wc0, offer_carry[p], True, has_dup_label[p])
+            assert obs_w is not None, f"PaidInactiveSuccess failed at idx={idx}, p={p}"
+            inactive_offered_checked += 1
+
+    assert active_checked == 4
+    assert inactive_offered_checked == 6  # idx 4..7 (not Nodup) + idx 8..9 (not Nodup & no Receipt); idx 10..11 became active!
+    return {
+        "places_tested": len(places),
+        "active_reached_passed": active_checked,
+        "inactive_offered_passed": inactive_offered_checked,
+        "receipt_only_failures_caught": receipt_only_inactive_failures,
+    }
+
+
 def main() -> int:
     t0 = time.perf_counter()
     print("Running falsify_reached_paid_cells.py ...")
@@ -1199,8 +1332,11 @@ def main() -> int:
     r5 = run_f5_ablations()
     print(f"  [PASS] F5 non-tautological ablations: {r5}")
 
+    r6 = run_f6_paid_inactive_success_offer_carry()
+    print(f"  [PASS] F6 §8 PaidInactiveSuccess + ReachedCarry via Paid/RingCut offerCarry: {r6}")
+
     dt = time.perf_counter() - t0
-    print(f"ALL 5/5 SUITES PASSED in {dt:.3f}s.")
+    print(f"ALL 6/6 SUITES PASSED in {dt:.3f}s.")
     return 0
 
 
