@@ -20,19 +20,19 @@ namespace Stores.Menu
 open Owner (Height)
 variable {s : MachineState}
 
-/-- The control word is read from the same run that installs the rows.
-Only the counters outside the owner's frame are carried as storage. -/
-theorem to_seek_funded (q : Hash) (a : Parameters s) (pc : s.pc = 0x69cc)
+/-- The same run installs the owner rows, writes the offer credit and
+preserves the salt and path words needed by the packer. -/
+theorem to_seek_funded_inputs (q : Hash) (a : Parameters s) (pc : s.pc = 0x69cc)
     (base : s.getReg .x2 = 0x18d0) {height : Height} (ht : s.getMem 4376 = height.value) :
     ∃ t, RingRows.Run q s t (RingRows.price height.value.toNat 44) ∧
       t.getWord32 0x100010 = 722181 ∧ Owner.Installed height t ∧ AtSeek height s t ∧
-      (∀ x, RingRows.Storage x → t.getMem x = s.getMem x) := by
+      (∀ x, RingRows.InputStorage x → t.getMem x = s.getMem x) := by
   have lo : 4 ≤ height.value.toNat := by cases height <;> decide
   have hi : height.value.toNat ≤ 6 := by cases height <;> decide
   have pos : 0 < height.count := by cases height <;> decide
   have lim : height.count ≤ 64 := by cases height <;> decide
   obtain ⟨u,r,d,fields,records,storage⟩ :=
-    RingRows.to_menu_storage q pc base (congrArg BitVec.toNat ht) lo hi a.caps
+    RingRows.to_menu_inputs q pc base (congrArg BitVec.toNat ht) lo hi a.caps
   have count : (u.getReg .x26).toNat = height.count := by rw [d.owners]; cases height <;> rfl
   obtain ⟨v,e,p,b,m,f⟩ := Owner.clear d.pc pos lim count
   have atHeight : v.getMem 4376 = height.value :=
@@ -73,12 +73,23 @@ theorem to_seek_funded (q : Hash) (a : Parameters s) (pc : s.pc = 0x69cc)
     omega
   · intro x hx
     refine (g x ?_ ?_).trans ((m x ?_).trans (storage _ hx))
-    · rintro rfl; exact absurd hx (by unfold RingRows.Storage; decide)
+    · rintro rfl; exact absurd hx (by unfold RingRows.InputStorage RingRows.PathStorage RingRows.Storage; decide)
     · refine ⟨?_,?_,?_⟩
-      · rintro rfl; exact absurd hx (by unfold RingRows.Storage; decide)
-      all_goals unfold RingRows.Storage at hx; omega
-    · unfold Owner.OutsideMenu; unfold RingRows.Storage at hx; omega
+      · rintro rfl; exact absurd hx (by unfold RingRows.InputStorage RingRows.PathStorage RingRows.Storage; decide)
+      all_goals unfold RingRows.InputStorage RingRows.PathStorage RingRows.Storage at hx; omega
+    · unfold Owner.OutsideMenu; unfold RingRows.InputStorage RingRows.PathStorage RingRows.Storage at hx; omega
 
+/-- The control word is read from the same run that installs the rows.
+Only the counters outside the owner's frame are carried as storage. -/
+theorem to_seek_funded (q : Hash) (a : Parameters s) (pc : s.pc = 0x69cc)
+    (base : s.getReg .x2 = 0x18d0) {height : Height} (ht : s.getMem 4376 = height.value) :
+    ∃ t, RingRows.Run q s t (RingRows.price height.value.toNat 44) ∧
+      t.getWord32 0x100010 = 722181 ∧ Owner.Installed height t ∧ AtSeek height s t ∧
+      (∀ x, RingRows.Storage x → t.getMem x = s.getMem x) := by
+  obtain ⟨t,run,credit,inst,seek,frame⟩ := to_seek_funded_inputs q a pc base ht
+  exact ⟨t,run,credit,inst,seek,fun x hx => frame x (.inl (.inl hx))⟩
+
+#print axioms to_seek_funded_inputs
 #print axioms to_seek_funded
 end Stores.Menu
 
@@ -126,6 +137,22 @@ theorem Search.first_count (r : Search A old decoded p n b s v) (q : Hash)
   obtain ⟨_,tail⟩ := paid
   exact ⟨_,.steps step tail⟩
 
+/-- Keep the search witness and the full packer input frame at the
+very seek where the owner has all its offers. -/
+theorem Ring.seek_funded_inputs (r : Ring A old decoded p n b s) (q : Hash)
+    (support : ∀ x, A x → RingRows.Storage x) :
+    ∃ v, RingRows.Run q s v (RingRows.price (height p).value.toNat 44) ∧
+      Search A old decoded p n b s v ∧ v.getWord32 0x100010 = 722181 ∧
+      (∀ x, RingRows.InputStorage x → v.getMem x = s.getMem x) := by
+  obtain ⟨v,path,credit,inst,seek,frame⟩ :=
+    Stores.Menu.to_seek_funded_inputs q r.parameters r.pc r.base r.height
+  have storage : ∀ x, RingRows.Storage x → v.getMem x = s.getMem x :=
+    fun x hx => frame x (.inl (.inl hx))
+  have next := r.toSaved.move (Frame.seek support seek storage) seek.state
+  exact ⟨v,path,⟨next,r,inst,seek,
+    (seek.saved 0x1908 (by decide) (by decide) (by decide)).trans r.cursor,storage⟩,
+    credit,frame⟩
+
 /-- Read back the offer limit written by the real owner setup and kept
 through the first menu call. -/
 theorem Ring.first_funded (r : Ring A old decoded p n b s) (q : Hash)
@@ -133,11 +160,7 @@ theorem Ring.first_funded (r : Ring A old decoded p n b s) (q : Hash)
     Piece image q (fun t => t.getWord32 0x100010 = 722181 ∧
       ∃ v, First A old decoded p n b q s v t) s
       (RingRows.price (height p).value.toNat 44 + 49) := by
-  obtain ⟨v,path,credit,inst,seek,frame⟩ :=
-    Stores.Menu.to_seek_funded q r.parameters r.pc r.base r.height
-  have next := r.toSaved.move (Frame.seek support seek frame) seek.state
-  have search : Search A old decoded p n b s v := ⟨next,r,inst,seek,
-    (seek.saved 0x1908 (by decide) (by decide) (by decide)).trans r.cursor,frame⟩
+  obtain ⟨v,path,search,credit,_⟩ := r.seek_funded_inputs q support
   refine (path.piece (post := Eq v) rfl).bind ?_
   rintro _ rfl
   refine PaidSign.Piece.bind (c := 0) (search.first_count q bounds) ?_
@@ -148,6 +171,7 @@ theorem Ring.first_funded (r : Ring A old decoded p n b s) (q : Hash)
   exact credit
 
 #print axioms Search.first_count
+#print axioms Ring.seek_funded_inputs
 #print axioms Ring.first_funded
 end Attached.Route
 end Alias29.U2752.Signer.Scan

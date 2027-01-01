@@ -36,8 +36,8 @@ theorem prefixDescend (q : Hash) (h : AtDegree s hdr dest base d n x) :
         if d ≤ n then (walk q hdr base d n x).2 else load s (dest+24)) := by
   induction n generalizing s x with
   | zero =>
-    obtain ⟨t, run, chk⟩ := degree h
-    obtain ⟨u, last, done⟩ := exit h chk
+    obtain ⟨t, run, chk⟩ := degree code_at h
+    obtain ⟨u, last, done⟩ := exit code_at h chk
     have time : 2+extra d 0 + 5 = steps d 0 := by
       unfold extra steps markCost
       split_ifs <;> omega
@@ -46,9 +46,9 @@ theorem prefixDescend (q : Hash) (h : AtDegree s hdr dest base d n x) :
     refine ⟨u, time ▸ a.trans b, ?_⟩
     · simpa only [walk, Nat.le_zero] using done
   | succ n ih =>
-    obtain ⟨v, save, chk⟩ := degree h
+    obtain ⟨v, save, chk⟩ := degree code_at h
     obtain ⟨b, call, cur, scratch, kept⟩ :=
-      onward q h (t := v) chk.pc chk.ports chk.regs
+      onward code_at q h (t := v) chk.pc chk.ports chk.regs
     obtain ⟨t, rest, done⟩ := ih cur
     have regs : RegsPreserved smallRegs s b := fun r he =>
       (kept r he).trans (chk.regs r)
@@ -59,7 +59,7 @@ theorem prefixDescend (q : Hash) (h : AtDegree s hdr dest base d n x) :
       have hi := h.apart
       exact (scratch _ (Or.inr (by omega))).trans (chk.frame _ (by omega))
     have a := (by_steps q save (by rw [h.pc]; unfold extra; split <;> decide)).1
-    have c := (by_path call (by rw [chk.pc,if_neg (Nat.succ_ne_zero n)]; decide)).1
+    have c := (by_path call.toPath (by rw [chk.pc,if_neg (Nat.succ_ne_zero n)]; decide)).1
     refine ⟨t, ?_,
       done.pc.trans (regs _ (by decide)), done.ports, regs.trans done.regs (by decide)
         (fun _ h => h), ?_, done.links.trans same, done.flag, done.root, ?_⟩
@@ -76,7 +76,7 @@ theorem prefixDescend (q : Hash) (h : AtDegree s hdr dest base d n x) :
 
 theorem prefixRun (q : Hash) (h : Ready s hdr base d nonce dest) :
     ∃ t, Prefix SignerLog.image q ownerStop s t 243 ∧ Done s t hdr dest (spec q s hdr base d nonce) := by
-  obtain ⟨u, first, input, scratch, kept⟩ := start q h
+  obtain ⟨u, first, input, scratch, kept⟩ := start code_at q h
   obtain ⟨t, rest, done⟩ := prefixDescend q input
   rw [if_pos h.degree] at done
   have out : (dest+48).toNat = dest.toNat+48 := h.record.add (k := 48) (by decide)
@@ -84,7 +84,7 @@ theorem prefixRun (q : Hash) (h : Ready s hdr base d nonce dest) :
     done.ports, kept.trans done.regs (fun _ h => h) (fun _ h => h), ?_,
     done.links.trans (scratch _ (Or.inr (by have := h.apart; omega))), done.flag,
     done.root, done.mark⟩
-  · have a := (by_path first (by rw [h.pc]; decide)).1
+  · have a := (by_path first.toPath (by rw [h.pc]; decide)).1
     rw [steps,markCost,if_pos h.degree] at rest
     exact a.trans rest
   · intro z outside away

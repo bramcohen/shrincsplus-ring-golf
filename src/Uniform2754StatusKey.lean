@@ -1,3 +1,4 @@
+import Uniform2754StatusPathCore
 import Uniform2754StatusOverlay
 import Assembly2752
 import HonestQueryExtension
@@ -49,9 +50,6 @@ namespace StatusClasses
 open _root_.Alias29.U2752 (KeyEvidence)
 
 /-! ## The key run reads no variable coordinate -/
-
-/-- A one-block query at a local cell (the set L of §2.1). -/
-def IsLocal (q : Query) : Prop := ∃ h : addr q < 2^512, LocalKey (⟨addr q, h⟩ : Cell)
 
 /-- The base oracle of §2.2: the installed exterior with the variable coordinates `V`
 (A and M of §2.1) replaced by `val`. -/

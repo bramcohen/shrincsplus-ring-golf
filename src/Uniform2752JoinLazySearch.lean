@@ -22,12 +22,12 @@ set_option maxRecDepth 21000
 variable {s t u : MachineState} {l : Layer} {plan r : Plan} {out : List Pair}
   {q : Hash} {T : Tree} {f : Tree.Prepare} {n : Nat}
 
-theorem Loaded.seek_offer (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
+theorem JoinLoaded.seek_offer (z : JoinLoaded plan l q s T f out) (pc : AtSeek s l 1)
     (hl : T.layer = Tip.JoinTip.layer l) (p : Place) :
     ∃ r t n, Travel l q T f 1 plan r s t n ∧ Transfer s t ∧
       ((t.pc = Batch.fullPC l ∧ t.getReg .x3 = 0xb2000 ∧ RootData r l t ∧
         JoinSweep.cursorAt t 1 = 0 ∧ Offers r l t out) ∨
-       (Stop p l t ∧ t.pc = (parent l).base ∧ t.getReg .x4 = t.getReg .x6 ∧ ∃ x, Loaded r l q t T f (out ++ [x]))) := by
+       (Stop p l t ∧ t.pc = (parent l).base ∧ t.getReg .x4 = t.getReg .x6 ∧ ∃ x, JoinLoaded r l q t T f (out ++ [x]))) := by
   have children : JoinSweep.Deeper l q T f 1 :=
     fun _ lo hi => JoinSweep.requests hl lo hi
   obtain ⟨r,t,n,path,⟨full,data,zero,prior⟩ | ⟨data,here,frame,left,right,x,st⟩⟩ :=
@@ -52,16 +52,16 @@ theorem Loaded.seek_offer (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
     · exact data.kids
     · exact st
 
-theorem Loaded.seek (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
+theorem JoinLoaded.seek (z : JoinLoaded plan l q s T f out) (pc : AtSeek s l 1)
     (hl : T.layer = Tip.JoinTip.layer l) (p : Place) :
     ∃ r t n, Travel l q T f 1 plan r s t n ∧ Transfer s t ∧
       ((t.pc = Batch.fullPC l ∧ t.getReg .x3 = 0xb2000 ∧ RootData r l t ∧
         JoinSweep.cursorAt t 1 = 0 ∧ Offers r l t out) ∨
-       (Stop p l t ∧ t.getReg .x4 = t.getReg .x6 ∧ ∃ x, Loaded r l q t T f (out ++ [x]))) := by
+       (Stop p l t ∧ t.getReg .x4 = t.getReg .x6 ∧ ∃ x, JoinLoaded r l q t T f (out ++ [x]))) := by
   obtain ⟨r,t,n,path,tr,exit⟩ := z.seek_offer pc hl p
   exact ⟨r,t,n,path,tr,exit.imp_right fun h => ⟨h.1,h.2.2⟩⟩
 
-#print axioms Loaded.seek_offer
-#print axioms Loaded.seek
+#print axioms JoinLoaded.seek_offer
+#print axioms JoinLoaded.seek
 end
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall

@@ -34,8 +34,13 @@ r + 2 + 5375270 + seek HT2 + seek HT1 + seek HT0
 
 This counts the seed, the skipped salts, the admitted digest and the
 charged visit. The endpoint keeps the actual overall path as well
-as the path from the paying state. The lower search continuations
-are required only for the admitted digest. The proof still depends
-on the input root representation, workspace, padding, salt decisions
-and lower searches. It leaves completion after the first owner seek,
+as the path from the paying state. `SavedScan.first_funded` and
+`SavedScan.from_root_funded` retain the
+[initial 722,181 offers](SignerHeadSaved.md#owner-endpoint) at the
+first owner seek under these same bounds.
+
+Only the admitted digest requires lower search continuations.
+The proof still depends on the input root representation, workspace,
+padding, salt decisions and lower searches. It leaves completion
+after the first owner seek,
 subsequent retries and the full signer budget open.

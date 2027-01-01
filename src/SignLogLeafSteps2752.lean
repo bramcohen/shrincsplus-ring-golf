@@ -10,12 +10,11 @@ namespace Alias29.U2752.SignerLog.Leaf
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Signer.Scan.Attached (Layer)
-open LowerLeaf (base)
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1300000
 
-variable {l : Layer} {s t u : MachineState} {p r : Word}
+variable {l : Builder} {s t u : MachineState} {p r : Word}
 
 /-- Restore the caller's link in every state. Only the return changes the PC.
 As in JALR, x1 retains its low bit while the destination clears it. -/
@@ -24,7 +23,7 @@ def relink (r : Word) (s : MachineState) : MachineState :=
 
 theorem Inside.active (inside : Inside l s) (r : Word) :
     relink r s = s.setReg .x1 r := by
-  have start : 0 < (base l).toNat := by cases l <;> decide
+  have start : 0 < l.entry.toNat := by rcases l with (_|_|_) | _ <;> decide
   have nz : s.pc ≠ 0 := by
     intro e
     simp only [Inside, e, body, helper, decide_eq_true_eq,

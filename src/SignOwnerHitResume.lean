@@ -47,6 +47,7 @@ theorem Dispatch.restart (r : Dispatch h q s t) (x : RootHit h s d)
   obtain ⟨n,k,a⟩ := x.pending
   have high := width h
   exact ⟨⟨v,x.ready.params.keep (fun i hi => r.inputs i (by omega)) (r.inputs _ (by decide)),
+    (congrArg Snapshot.last snap).trans x.ready.last,
     fun j lo hi ne => r.heap.phase (by omega) (x.ready.phase j lo hi ne)⟩,
     pc,(congrArg Snapshot.node snap).trans x.ptr,n,k,r.heap.pending a⟩
 

@@ -25,11 +25,11 @@ def allowance : Height → Nat
   | .five => 470298
   | .six => 704826
 
-private def scheduled : List Nat → Nat → Nat
+def scheduled : List Nat → Nat → Nat
   | [],_ => 0
   | d::ds,i => i*((if ds.isEmpty then 49 else 1)*d) + scheduled ds (2*i)
 
-private def Shape (w : Nat) : List Nat → Nat → Prop
+def Shape (w : Nat) : List Nat → Nat → Prop
   | [],i => i = 2*w
   | d::ds,i => d < 2^27 ∧ (if ds.isEmpty then i = w else 2*i ≤ w) ∧ Shape w ds (2*i)
 
@@ -68,7 +68,7 @@ private theorem row (lo : 1 ≤ i) (same : ∀ k < i, rate h (i+k)*slots s (i+k)
         show i-1+k+1 = i+k by omega,same _ le,Nat.succ_mul,Nat.add_assoc]
   rw [show 2*i-1 = i-1+i by omega,chunk i le_rfl]
 
-private theorem rows {ds : List Nat} {p : Word} (inst : Installed h s)
+theorem funds_of_nodes {ds : List Nat} {p : Word} (inv : Inventory h s (fun _ => 0))
     (nodes : Nodes ds i p s) (ok : Shape h.count ds i) (lo : 1 ≤ i) :
     remaining h s = funds h s (i-1) + scheduled ds i := by
   induction ds generalizing i p with
@@ -82,12 +82,12 @@ private theorem rows {ds : List Nat} {p : Word} (inst : Installed h s)
     have same (k : Nat) (lt : k < i) :
         rate h (i+k)*slots s (i+k) = (if zs.isEmpty then 49 else 1)*z := by
       have hi : i+k < 2*h.count := by split at kind <;> omega
-      rw [slot_count bound (Heap.initial inst (by omega) hi) (nodes.1 k lt),rate]
+      rw [slot_count bound (inv.cells _ (by omega) hi) (nodes.1 k lt),rate]
       split at kind <;> split <;> first | rfl | omega
     rw [ih nodes.2 rest (by omega),row lo same,scheduled,Nat.add_assoc]
 
 theorem installed (e : Installed h s) : remaining h s = allowance h := by
-  rw [rows e e.nodes (shape h) le_rfl,amount]
+  rw [funds_of_nodes (.installed e) e.nodes (shape h) le_rfl,amount]
   exact Nat.zero_add _
 
 #print axioms installed

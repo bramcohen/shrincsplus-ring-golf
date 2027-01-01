@@ -23,7 +23,7 @@ set_option maxRecDepth 21000
 variable {s t u : MachineState} {l : Layer} {plan r : Plan} {out : List Pair}
   {q : Hash} {T : Tree} {f : Tree.Prepare} {n : Nat}
 
-theorem Loaded.run (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
+theorem JoinLoaded.run (z : JoinLoaded plan l q s T f out) (pc : AtSeek s l 1)
     (hl : T.layer = Tip.JoinTip.layer l) (env : Environment l s) (p : Place) :
     ∃ t n, Run q s t n ∧ n ≤ JoinSweep.cost plan.charge (LowerFrames.count l-2) + slots s ∧
       End p l s t := by
@@ -48,6 +48,6 @@ theorem Loaded.run (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
     exact ⟨t,_,path.run.trans (used.trans rest),by omega,
       done.pre (tr.frame.trans (kept again.done))⟩
 
-#print axioms Loaded.run
+#print axioms JoinLoaded.run
 end
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall

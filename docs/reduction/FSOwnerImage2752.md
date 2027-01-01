@@ -177,12 +177,50 @@ last-fuel case. The existing reload at 0x1220 is essential.
 
 ## 3. Local failure and retry
 
+### Capped signer
+
+[LogCap.ScanAt.failed_memory](../../src/SignLogRetryMemory2752.lean)
+checks all four handlers on `SignerLog.image`. `refused_memory` starts
+at any of the six status-four sites and includes nine dispatch steps.
+The handlers take at most 13 ordinary cycles, or exactly `r.extra`
+after dispatch. Neither path spends a HASH block.
+
+At 0x1450 the retry reads the advanced paid count `j` first. With
+`j = 15` it closes by rejection in 6 cycles without needing a saved
+index. Otherwise the helper at 0x3bd4 sets the bound for the advanced
+index `i`. If `i + 2^21 * j ≥ 2^25`, rejection takes 40 cycles from
+0x1450. A continuing retry reaches 0x1238 in 37 cycles.
+
+The caller supplies the prior scan, tape prefix and stable projection,
+plus the saved values and a `MemoryFrame` at the failure site. This
+frame requires the stack, the advanced counters read by the retry and
+an unchanged bitmap and log. Only a continuing retry needs valid
+count tables and agreement on `SavedWord` and the projection's support.
+The next scan records the failed stage, extends the tape by the current
+answer and retains the projection. `failed_saved` keeps the same HT3
+tree and its 822 records. Given the original `Chosen` witness,
+`failed_visit_data` also recovers both count tables and the menu.
+
+### Original specification for the earlier signer
+
 Use [FailureAt](../../src/SignHistoryRetry.lean) unchanged on
 third and second. On first and owner require respectively PC
 0x8cd8 and 0x8ce8 and (t.getMem 4320).toNat = pos p.
-Prove that equality from Decoded and preservation through the
-failed tree, including menu callbacks. It was unnecessary at
-the old direct retry join. Let Region' be Bitmap.Region or
+
+[Keys.decoded_position](../../src/SignLogStoredPosition2752.lean)
+proves this saved-value condition for first and owner failures.
+It needs `Stores.Decoded` and agreement with the decoder at
+`mem[4320]` alone. `Keys.ht2_position` establishes the equality at
+the HT2 call using the checked HT3 walk. Preservation through
+the rest of the failed tree, including menu callbacks, remains
+to be proved.
+
+For x2 = 0x18d0 the append handlers load this word at x2 − 2032.
+Given the preserved word and a valid log with a free slot,
+`Keys.decoded_branch` and `Keys.decoded_owner` identify the key
+written to that slot and prove the updated log invariant.
+
+Let Region' be Bitmap.Region or
 membership in the 27 addresses L i.
 
 ```lean
@@ -224,18 +262,30 @@ Otherwise it reloads the saved values and enters the next scan.
 These cases also explain why an unconditional next-state lemma
 at 0x1450 would be false.
 
-[Scan.retry_segment'](../../src/SignLogJoin2752.lean) checks the
-retry join on `SignerLog.image` with zero HASH blocks. The ordinary
-cycle bounds from 0x1450 are 6 when the paid slots run out,
-35 when there is a slot but no salt left, and 32 on a live resume.
-The first case needs no saved salt index. Only the live case needs
-the restored data and history. Its packet rewrite preserves the
-count and the tracked log entries.
+[Scan.retry_segment'](../../src/SignLogJoin2752.lean) and
+`Live'.retryJoin` describe the earlier 26-visit signer. Its bounds
+from 0x1450 were 6 cycles at slot exhaustion, 35 at salt exhaustion
+and 32 on a live resume.
 
-`Live'.retryJoin` supplies that data from the previous scan, the
-updated bitmap and log invariants, the saved retry words and the
-two counters. It installs the failed stage and refreshed salt in
-the next state. The caller still supplies the transition to 0x1450.
+### Failure and refusal on the capped signer
+
+[LogCap.ScanAt.failed](../../src/SignLogFailed2752.lean) joins the
+history write to the retry decision on the installed capped signer.
+The previous scan has `fs.length = j < 15`, so the 26-entry log has
+room. The caller supplies the salt tape prefix, the advanced paid
+count, the salt index if a slot remains, valid count tables and
+preservation of the saved words and history through the failure site.
+
+The retry rejects if `j+1 ≥ 15` or `(i+1) + 2^21*(j+1) ≥ 2^25`.
+Otherwise the next scan has indices `i+1, j+1`, both history
+representations for `(p,f) :: fs` and a tape extended with answer
+`i`. The bound is 53 ordinary cycles, allowing 13 for the write,
+37 through the retry guard and 3 for rejection.
+
+`LogCap.ScanAt.refused` starts at any of the six local status-four
+cuts in §1. Its bound is `9 + r.extra + 40` ordinary cycles.
+Neither path uses a HASH. Reaching these cuts from the paid prologue
+remains a separate obligation.
 
 ## 4. Paid path and actual charge
 
@@ -248,6 +298,16 @@ as a debit on every successful visit. Bypass
 [SearchTasks](../../src/SignLoadedVisits.lean) at its
 [PaidOnly](../../src/SignHistoryPath.lean) conclusion or port
 the continuation argument with prefix-dependent credit.
+
+The five calls above include one first-tip query on each tree
+and a second one on HT1 and HT2. From the first reply,
+[TipReply.finish](../../src/SignLogExtraTip2752.lean) checks the
+log image through the start of insertion. HT0 takes 13 ordinary
+instructions and 16 cycles. HT1 and HT2 prepare the next packet
+in 15 instructions, issue one more block and then parse its reply,
+for 29 instructions and 161 cycles in total after the first reply.
+`Path.prefix` retains the optional query in order. The saved index
+and all memory outside the packet and reply are unchanged.
 
 Define a deterministic Visit record from one table, decoded
 launch and mark. Store the actual requests and replies, selected
@@ -277,6 +337,18 @@ For this record prove the following facts.
   shifted addresses, link copies, alignment, counter increments
   and disjoint stores. For the unchanged HT1 and HT2 use their
   original shapes. The critical enlarged end is HT0 at 0x77e980.
+  [Arena.totals](../../src/SignLogArena2752.lean) gives the three lower
+  endpoints, exclusive. HT2 uses 101,064 slots through 0x7b0840, HT1
+  uses 101,520 through 0x7b8880 and HT0 uses 98,224 through 0x77e980.
+  Each slot uses two 32-byte records and two 4-byte indices. The proof
+  checks row separation, alignment and room after 32-bit truncation.
+  [Arena.select](../../src/SignLogArenaRows2752.lean) checks every row
+  test and assignment on the log image, including the HT0 capacities
+  11,800 and 2,540.
+  [Arena.select_store](../../src/SignLogArenaWrite2752.lean) runs from
+  the first test through the common stores, with x9 advancing to the
+  next row. The child and tip arms and the complete initialization
+  loop are separate obligations.
   Include preservation of the log, position, heap, reply and
   paid words on the appropriate paths. At an upper success
   prove the next target is the selected opposite-tip residue,
@@ -289,6 +361,18 @@ For this record prove the following facts.
   no unreached setups. At issue prove the selected openings
   and fields pass the unchanged packing checks and verifier
   for the associated key on the same h.
+
+[Insert.first_landed](../../src/SignLogHeapInsert2752.lean) proves
+the first lower tip insertion on the capped log image. The initial
+heap and the state after descent give `Tip.Vacant` and show that
+the parent differs from the root. The 17 store instructions take
+32 cycles. The append call reloads START and returns in five more
+instructions. Equal pointers let the twin test, END update and
+return to seek take four more, for 26 instructions and 41 cycles
+in total. `Tip.SavedAt` records the full 32-byte entry, the advanced
+cursor and unchanged memory outside the entry and header word.
+The call leaves `appendPC l + 4` in x1. Later appends with possible
+twins require a separate scan.
 
 The local path targets can be written as follows. Calls v is
 the list of full inputs in the completed record, and TraceTo
@@ -371,7 +455,20 @@ reaches 0x13c0 with the row, pair and bit registers of `Paying`.
 `history_comparison` keeps the single query on both paths.
 `HistoryExit.issued` identifies it as the whole `jobPhys` trace on a skip.
 On selection the rest of the model trace is the chosen visit's ordered
-calls. Relating those later calls to the machine remains separate.
+calls.
+
+[SignLogSaltAttached2752](../../src/SignLogSaltAttached2752.lean)
+continues the selected path for 310 ordinary instructions (424 cycles)
+to the tree walk at 0x1b48. `attached_comparison` reaches the same
+state on both refreshes. Only the scan HASH has been issued. The
+[paid prologue](../../src/SignLogAttached2752.lean) needs the state
+pointer and paid count alongside the scan and selected arguments.
+The bitmap, coordinate limits and all 27 log words survive its stores.
+
+`attached_issued` identifies the two salt words at 0x70000 and 0x70008
+and the four digest words at 4160 with the salt and digest supplied to
+the model's visit. Its suffix of calls still needs a machine trace
+starting at the tree walk.
 
 ```lean
 theorem feeSkip (none : select' mark st.1 a = none) :
@@ -385,6 +482,19 @@ theorem feePaid (live : Live' z h mark inv' (n+1) (k+1) st s)
 theorem paidOnly : PaidOnly' z h mark inv' model
 ```
 
+[The paid visit decision](../../src/SignLogVisit2752.lean)
+uses the same hidden hash and history as `bridgePhys`.
+`Live'.seen` shows that one tape update restores every salt answer
+through the current index. It puts no constraint on later tape
+entries. Under `LocalStep`, `Live'.selected_visit` identifies the
+decision with the visit on the actual hash. A failed visit prepends
+its stage and keeps the updated tape. A successful one issues.
+
+`paid_of_visits` reduces the machine obligation to these two
+outcomes. It still needs locality, a fee covering the salt, and the
+execution from the paying PC with the remaining allowance. It
+does not derive the visit fee from an average.
+
 Bind model to the hidden hash of h and matching input. For
 feeSkip require the same live counters and actual read, or prove
 the overlay identity for arbitrary tape answers. updated is the
@@ -396,11 +506,38 @@ debit and the physical charge is needed.
 
 ## 5. Cuts and resampling supplied to the budget writer
 
+From the initialized root, [RootPath.first_hash](../../src/SignLogRootPath2752.lean)
+reaches the first lower HASH on `SignerLog.image` in 193 ordinary
+instructions on HT0 and HT2, or 211 on HT1. The [seek proof](../../src/SignLogRootSeek2752.lean)
+checks both layouts against the installed [capped windows](../../src/SignLogHeapSeek2752.lean).
+The first descent branches before the call at instruction 38.
+The [packet proof](../../src/SignLogPacket2752.lean) uses the saved
+tree index and all nine limbs of the first three records to identify
+the exact eight input words. It also checks which memory locations
+remain unchanged during packet preparation and the reply. This result
+assumes room, links, inactive cursors and the packet data at root
+entry. It stops before the HASH itself.
+
 The first cut below is needed on both images. For the old one
 it supplies the exact lower count in [Owner order](FSOwnerOrder2752.md).
 For the new one it supplies the setup component of feePaid.
 Read FirstTip as the launch-to-first-tip relation *before the
 first tip HASH*, for the actual request and table.
+
+[TreeCall.to_leaves](../../src/SignLogLowerCall2752.lean) takes five
+ordinary instructions from each lower call to its leaf builder on
+`SignerLog.image`. Starting just after the caller's JAL takes four.
+[TreeCall.start](../../src/SignLogLowerFrameUncapped2752.lean) takes ten more
+from the builder's return to the start of heap initialization.
+These two intervals make no HASH calls. The loaded counter is 1,328,199
+on HT2, 1,090,041 on HT1 and 1,100,000 on HT0. Only the first two
+agree with the original port setup.
+
+The return condition follows from the builder's return PC, stack and
+protected memory. The resulting frame retains the caller link, tree
+index, position at 4320, bitmaps and all 27 log words. The leaf run
+itself, heap initialization and descent still require separate execution
+proofs to get from the caller to the first tip.
 
 ```lean
 theorem fullBuild (req : Request' A old d p n b l s)
@@ -457,6 +594,15 @@ not RAM indices. Check the actual header disjointness in
 [Owner coupling §1](FSOwnerCoupling2752.md), then use
 fresh_positions and upper_unique and the fact that every previous
 owner position in a live history ended in a failed attempt.
+
+[SignLogTracePrefix2752](../../src/SignLogTracePrefix2752.lean)
+compares cuts on a fixed image, hash function and starting state.
+The shorter query list is a prefix of the longer one, even with
+different stopping predicates and weakened bounds. `TEnd.contains`
+and `TEnd.blocks_le` give the prefix and actual block bound against
+either HALT. `TPrefix.eq_calls` identifies the trace of a mirror at
+equal query counts. This requires equality of list lengths, which
+does not follow from equality of block allowances.
 
 For a failed record at p with first failed judge index i, lock
 exactly the blocks at indices 3 down through i, in addition to

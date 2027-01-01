@@ -121,6 +121,29 @@ No hypothesis says that all lists fill or that the search succeeds.
    code in this same episode. A global cap assigned as padding would
    not have this property.
 
+[PairStore](../../src/SignLogPairStore2752.lean) checks the machine
+part of item 2 at all three owner sites and the three lower sites of the
+capped signer. A matched root jumps to offer in one instruction. With
+the pair and table invariants, a nonroot executes 13 preparation steps,
+one HASH and 29 steps to parse the answer, store the pair and call the
+helper at `0x3c54`. This costs 60 ordinary cycles and one block. The
+helper receives both child links in the saved record, the full packet,
+the answer, the saved tree word and the label in x16. Offset 42 in the
+matched block now calls the helper with x1 pointing at offset 43.
+
+* Below depth one, the helper loads START and returns to the first twin
+  test at offset 43 in four more steps, for 64 ordinary cycles in total.
+  Memory is unchanged. The returned state agrees with the cursor view
+  except for x1 (the return address) and x9 (the parent).
+* At depth one, the helper bypasses that test. Given the bucket chain
+  at helper entry, it takes at most 2567 more ordinary cycles. Acceptance
+  writes the link and resumes at offset 54, with at most
+  `10 * chain length + 10` extra cycles. A duplicate or a full chain
+  leaves memory unchanged and takes the miss path at offset 199.
+
+Identifying the packet with the abstract child function, supplying the
+bucket chain and following the deeper twin scan remain separate.
+
 Here is the extraction from these local facts. In phase zero a root
 match goes to offer, including when a twin has been marked. In the
 callback version the twin check on acceptance leads to miss, never
@@ -138,6 +161,19 @@ first full at a nonroot seek with END ≥ LIMIT. There have been
 at least cap completed entries there, since END starts at START and
 advances by one 32-byte entry and LIMIT is START + 32·cap. This is
 the base disjunct of Blocked.
+
+[Twins.scan](../../src/SignLogTwinScan2752.lean) verifies the END
+advance for a matched pair on the capped log image, given the live
+layout at the first twin test. At all six sites the cap changes
+the instruction at word offset 42 in the matched block. The proof
+checks offsets 43–59, which cover the scan and all three exits.
+The scan checks up to n previous entries in at most 7n + 2 ordinary
+steps. A hit flags the first equal entry and the new one. A miss
+leaves the flags and x26 alone.
+The END store preserves START and advances END by 32 in both cases.
+Including that store, the exit takes 3 more steps in mode zero, 5 in
+mode one and 6 otherwise. Establishing the layout and relating the
+selected records to the owner tape are separate obligations.
 
 Follow the outstanding requests back up to the root. At a parent
 waiting for the child, write STEP = 2i+e with e=0 or 1. CUR was
@@ -160,6 +196,19 @@ completed steps the delivered count t at that request satisfies
 and count until return. This yields the second disjunct of Blocked
 at each ancestor, ending at the root with its strict bound j.
 An interruption before completion cannot have a positive second.
+
+[Partner.search](../../src/SignLogPartner2752.lean) verifies the
+partner test on all three lower seek loops of the capped log image.
+The [seek window](../../src/SignLogHeapSeek2752.lean) includes the
+call at offset 38. The count starts at offset 39, after that call.
+For a bounded row of n remaining partners it takes 4n+5 cycles on exhaustion
+and 4i+9 for the first equal label at zero-based offset i. It records
+the ordered pointers on a match. `Partner.Exit.position` reads back
+the actual STEP and CUR fields. A last-slot match costs the same as
+exhaustion, but saves the end pointer with STEP unchanged. Exhaustion
+clears CUR and writes the incremented count. The caller still has to
+identify the machine row with the corresponding list prefix and
+justify the subsequent resumption.
 
 The argument is conditional on the trace representation. For example
 the abstract OwnerRun fields alone permit second = 1 with physical = 0

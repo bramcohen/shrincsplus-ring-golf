@@ -47,6 +47,20 @@ recovers all 822 records and the path tables in the decoder and HT2
 states. `paidOnly_of_saved` needs the charge and a continuation at
 this reachable call, including the remaining execution inside HT2.
 
+[SignLogHT2Request2752](../src/SignLogHT2Request2752.lean)
+also provides the HT2 request used by the lower tree route.
+A place selected by the physical history passes both bitmap
+checks. The two decoders reach the same state after 310 steps.
+The HT3 output frame transfers the request between the original
+walk and the failure-log walk without identifying their final
+states. The selected height, menu parameters and any supported
+retained words are therefore available at the actual call.
+
+`Live'.saved_request` recovers the heap and high words from the
+combined saved-path and payload projection. With that projection
+on the live scan, `paidOnly_of_requests` leaves the scan charge
+and the continuation from HT2 to the caller.
+
 ## Entry requirements
 
 * Register x2 is `0x18d0`. Memory at 4352 holds the selected row

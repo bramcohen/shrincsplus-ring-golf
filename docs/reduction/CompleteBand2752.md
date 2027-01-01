@@ -399,6 +399,11 @@ python3 -IB docs/reduction/scripts/CompleteBand2752.py 22
 python3 -IB docs/reduction/scripts/CompleteBand2752.py
 ```
 
+The [replay manifest](replay.toml) uses the single-load example.
+To compare the bound, ceiling and slack with row 22 below, run
+
+    python3 -IB tools/replay_notes.py CompleteBand2752
+
 The [replay](scripts/CompleteBand2752.py) checks the boundary words
 and incident counts, reads the 25 ceilings, checks their sum against
 376.549258 µG, and evaluates the supplied loads. Each width line gives

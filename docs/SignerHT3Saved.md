@@ -28,6 +28,18 @@ derives the opening's `Copied` predicate from the
 [stored records](../src/SignSavedPath.lean), using the relocated
 links and the verbatim leaf metadata supplied by `SaveTop.Saved`.
 
+## Startup from the selected pair
+
+[start_pair_rows](../src/SignHT3SavedStart.lean) uses the pair read
+from x17 and x18 at the tree return. A `Chosen` witness for this
+pair supplies the address checks, x2 and caller memory. The first
+live scan contains both token and quotient pairs, the selected heap
+and the path table. The same execution supplies both count tables
+and the narrowed row. `StartupFrame` preserves the caller words in
+`[0x18f0, 0x10000)` and at or above `0x58000`, including the tree
+word at `0x2008`. `Roots.start_rows` applies this result to the
+ideal choice by identifying the pair with `Roots.pair`.
+
 ## Execution and costs
 
 The combined theorem takes the existing `Ready`, `TopCombine.First`

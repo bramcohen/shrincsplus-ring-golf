@@ -81,11 +81,24 @@ number of queries is left open.
 
 `ImageReadout` proves `q.1 = 0` for each of the two packets in that
 list, with the ordered tags above. It makes no claim about the size of
-other queries. Two steps remain on the status route.
+other queries.
 
-1. Use the one-block facts to reduce `addr q` to `q.2.toNat` there and
-   apply `header_outside` to both tags.
-2. Connect the `OracleComp.construct` predicate in `AfterAppend.clean`
-   to `PathAll` in `CleanRuns`.
+## Status path after the decision
 
-These proofs import no status tables.
+[addr_of_one](../src/Uniform2754QueryAddress.lean) uses
+`q.blocks = q.1 + 1` to get `q.1 = 0` and `addr q = q.2.toNat`.
+[afterAppend_off](../src/HT3LaunchAfterAppendStatus2752.lean) applies
+[header_outside](../src/Uniform2754StatusPathCore.lean) to both low
+twelve-bit tags, 256 for the tip and 512 for the pair.
+
+`AfterAppend.cleanRuns` gives `CleanRuns m.image h Off z w k` for
+both loader modes. Unfolding `PathAll` gives exactly the
+`OracleComp.construct` predicate of `AfterAppend.clean`. For any
+remaining fuel, a clean continuation at w gives a clean run from z.
+`keygen_clean_after_append64` locates the interval between the
+380,737-block and 380,739-block prefixes of the keygen run.
+
+This covers the two requests after the frame 64 decision. It leaves
+cleanliness of the earlier prefix and pairwise distinctness of the
+launch queries separate. The shared status definitions and this
+segment build without generated tables.

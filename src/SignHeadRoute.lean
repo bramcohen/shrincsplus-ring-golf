@@ -25,8 +25,24 @@ private theorem prepend {i c : Nat} (path : Steps image s i c t)
   obtain ⟨_,after⟩ := run
   exact ⟨_,.steps path after⟩
 
-theorem to_seek_head (live : Live entry q mark (withMemory entry q P) (n+1) (b+1) st old)
-    (stable : Stable P A) (support : ∀ x, A x → RingRows.Storage x)
+/-- The ring execution may establish extra facts at the owner seek.
+They belong to the same state as the search and the preserved input words. -/
+def HeadSeek (q : Hash) (A : Word → Prop) (old : MachineState) (p : Place)
+    (n b : Nat) (Q : MachineState → Prop) :=
+  ∀ {d w}, Ring A old d p n b w →
+    ∃ t, RingRows.Run q w t (RingRows.price (height p).value.toNat 44) ∧
+      Search A old d p n b w t ∧ Q t ∧
+      (∀ x, RingRows.InputStorage x → t.getMem x = w.getMem x)
+
+theorem HeadSeek.plain (q : Hash) (support : ∀ x, A x → RingRows.Storage x) :
+    HeadSeek q A old p n b (fun _ => True) := by
+  intro d w ring
+  obtain ⟨t,run,seek,frame⟩ := ring.seek_inputs q support
+  exact ⟨t,run,seek,trivial,frame⟩
+
+theorem to_seek_head_with {Q : MachineState → Prop}
+    (live : Live entry q mark (withMemory entry q P) (n+1) (b+1) st old)
+    (stable : Stable P A) (setup : HeadSeek q A old p n b Q)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (high : Stores.Menu.High (initialState legacy2752 .sign input) old)
     (select : Digest.select mark st.1 a = some p)
@@ -35,7 +51,7 @@ theorem to_seek_head (live : Live entry q mark (withMemory entry q P) (n+1) (b+1
     (calls : HeadCalls q budget A old p n b) :
     Piece image q (fun t =>
       (∃ d w, AttachedEntry entry q old d n b a p ∧ Search A old d p n b w t ∧
-        P (Bitmap.mem t) ∧ ∃ f : SaltRecords p a old d t, HeadTrail f.prior) ∨
+        P (Bitmap.mem t) ∧ Q t ∧ ∃ f : SaltRecords p a old d t, HeadTrail f.prior) ∨
       (∃ l, Retry entry q mark P n b st p l t)) s
       (allowance budget (RingRows.price (height p).value.toNat 44)) := by
   obtain ⟨d,u,_,_,path,_,_,hit,top,decode,table,frame,req⟩ :=
@@ -55,17 +71,33 @@ theorem to_seek_head (live : Live entry q mark (withMemory entry q P) (n+1) (b+1
   refine calls.follow zero live stable (fun t retry => .inr ⟨_,retry⟩) ?_
   intro w last go0 done
   have ring : Ring A old d p n b w := done
-  obtain ⟨t,run,seek,mem⟩ := ring.seek_inputs q support
+  obtain ⟨t,run,seek,extra,mem⟩ := setup ring
   have span : Span w t := fun x lo hi => mem x (.inl (.inr ⟨lo,hi⟩))
   let prior : Prior p d t := ⟨u,v,z,w,table,top,frame,two,first,last,span⟩
   have trail : HeadTrail prior := ⟨go2,go1,go0,fun x hx => mem x (.inr hx)⟩
-  refine run.piece (.inl ⟨d,w,hit,seek,seek.memory stable live.tables.2,⟨⟨prior,
+  refine run.piece (.inl ⟨d,w,hit,seek,seek.memory stable live.tables.2,extra,⟨⟨prior,
     (PathWire.attached hit).trans prior.pads,?_,?_,?_,?_⟩,trail.salt⟩,trail⟩)
   · exact (seek.fields _ (by unfold Fields; decide)).trans hit.coords.number
   · rw [seek.cursor,owner_cursor]
   · exact (seek.fields _ (by unfold Fields; decide)).trans ht
   · exact (seek.fields _ (by unfold Fields; decide)).trans idx
 
+theorem to_seek_head (live : Live entry q mark (withMemory entry q P) (n+1) (b+1) st old)
+    (stable : Stable P A) (support : ∀ x, A x → RingRows.Storage x)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (high : Stores.Menu.High (initialState legacy2752 .sign input) old)
+    (select : Digest.select mark st.1 a = some p)
+    (pay : Paying old s (2^25 - (n+1)) a p)
+    (heap : HT3.Children old)
+    (calls : HeadCalls q budget A old p n b) :
+    Piece image q (fun t =>
+      (∃ d w, AttachedEntry entry q old d n b a p ∧ Search A old d p n b w t ∧
+        P (Bitmap.mem t) ∧ ∃ f : SaltRecords p a old d t, HeadTrail f.prior) ∨
+      (∃ l, Retry entry q mark P n b st p l t)) s
+      (allowance budget (RingRows.price (height p).value.toNat 44)) := by
+  simpa only [true_and] using
+    to_seek_head_with live stable (HeadSeek.plain q support) input high select pay heap calls
 
+#print axioms to_seek_head_with
 #print axioms to_seek_head
 end Alias29.U2752.Signer.Scan.Attached.Route

@@ -29,23 +29,49 @@ def w (i : Nat) := BitVec.ofNat 64 i
 def pc (i : Nat) := 0x6a8c#64 + w (4*(i-63))
 def part (i n : Nat) := (code.drop (i-63)).take n
 
+structure Program where
+  im : Image
+  installed : CodeAt im 0x6a8c code
+
+def Program.signer : Program := ⟨image,code_at⟩
+
+theorem Program.here (p : Program) (i n : Nat) (fits : i-63+n ≤ 155) :
+    CodeAt p.im (pc i) (part i n) :=
+  CodeAt.sub p.installed (i-63) n fits
+
 theorem here (i n : Nat) (fits : i-63+n ≤ 155) : CodeAt image (pc i) (part i n) :=
-  CodeAt.sub code_at (i-63) n fits
+  Program.signer.here i n fits
 
 variable {s t u : MachineState} {h : Hash} {b c : Nat}
 
 /-- Actual execution with a fixed HASH answer function. Every ECALL in
 these rows consumes one block. There is no early halt or fault case. -/
-inductive Run (h : Hash) : MachineState → MachineState → Nat → Prop where
-  | steps {s t : MachineState} {i o : Nat} (st : Steps image s i o t) : Run h s t 0
-  | hash {s : MachineState} (op : fetch image s = some (.base .ECALL))
+inductive RunOn (im : Image) (h : Hash) : MachineState → MachineState → Nat → Prop where
+  | steps {s t : MachineState} {i o : Nat} (st : Steps im s i o t) : RunOn im h s t 0
+  | hash {s : MachineState} (op : fetch im s = some (.base .ECALL))
       (mode : s.getReg .x5 = 0) (valid : hashArgumentsValid s = true)
-      (one : (hashInput s).blocks = 1) : Run h s (writeHash s (h (hashInput s))) 1
-  | trans {s t u : MachineState} {b c : Nat} (first : Run h s t b) (next : Run h t u c) :
-      Run h s u (b + c)
+      (one : (hashInput s).blocks = 1) : RunOn im h s (writeHash s (h (hashInput s))) 1
+  | trans {s t u : MachineState} {b c : Nat} (first : RunOn im h s t b) (next : RunOn im h t u c) :
+      RunOn im h s u (b + c)
 
-theorem Run.piece {post : MachineState → Prop} (r : Run h s t b) (ok : post t) :
-    PaidSign.Piece image h post s b := by
+/-- Original signer specialization. -/
+abbrev Run := RunOn image
+
+theorem Run.steps {i o : Nat} (st : Steps image s i o t) : Run h s t 0 :=
+  RunOn.steps st
+
+theorem Run.hash (op : fetch image s = some (.base .ECALL))
+    (mode : s.getReg .x5 = 0) (valid : hashArgumentsValid s = true)
+    (one : (hashInput s).blocks = 1) : Run h s (writeHash s (h (hashInput s))) 1 :=
+  RunOn.hash op mode valid one
+
+theorem Run.trans (first : Run h s t b) (next : Run h t u c) : Run h s u (b+c) :=
+  RunOn.trans first next
+
+variable {im : Image}
+
+theorem RunOn.piece {post : MachineState → Prop} (r : RunOn im h s t b) (ok : post t) :
+    PaidSign.Piece im h post s b := by
   induction r generalizing post with
   | steps st => exact ⟨_, .steps st (.next ok)⟩
   | hash op mode valid one =>
@@ -56,9 +82,9 @@ theorem Run.piece {post : MachineState → Prop} (r : Run h s t b) (ok : post t)
     rintro _ rfl
     exact tail ok
 
-theorem Run.execute (r : Run h s t b) :
-    ∃ k c, ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel+k) s) =
-      (evalWithAnswerFn h (Riscv.execute image fuel t)).charge c b := by
+theorem RunOn.execute (r : RunOn im h s t b) :
+    ∃ k c, ∀ fuel, evalWithAnswerFn h (Riscv.execute im (fuel+k) s) =
+      (evalWithAnswerFn h (Riscv.execute im fuel t)).charge c b := by
   induction r with
   | @steps _ _ i o st =>
     refine ⟨i,o,fun fuel => ?_⟩
@@ -72,6 +98,15 @@ theorem Run.execute (r : Run h s t b) :
     refine ⟨j+i,x+y,fun fuel => ?_⟩
     rw [← Nat.add_assoc, r, q, charge_charge]
 
+theorem Run.piece {post : MachineState → Prop} (r : Run h s t b) (ok : post t) :
+    PaidSign.Piece image h post s b :=
+  RunOn.piece r ok
+
+theorem Run.execute (r : Run h s t b) :
+    ∃ k c, ∀ fuel, evalWithAnswerFn h (Riscv.execute image (fuel+k) s) =
+      (evalWithAnswerFn h (Riscv.execute image fuel t)).charge c b :=
+  RunOn.execute r
+
 structure Port (s : MachineState) : Prop where
   mode : s.getReg .x5 = 0
   input : s.getReg .x10 = 4096
@@ -80,12 +115,15 @@ structure Port (s : MachineState) : Prop where
 
 def answer (h : Hash) (s : MachineState) := writeHash s (h (hashInput s))
 
-theorem call (op : fetch image s = some (.base .ECALL)) (p : Port s) (h : Hash) :
-    Run h s (answer h s) 1 := by
+theorem call_on (op : fetch im s = some (.base .ECALL)) (p : Port s) (h : Hash) :
+    RunOn im h s (answer h s) 1 := by
   refine .hash op p.mode ?_ ?_
   · rw [hashArgumentsValid,p.input,p.len,p.output]
     decide
   · rw [hashInput,p.len]; rfl
+
+theorem call (op : fetch image s = some (.base .ECALL)) (p : Port s) (h : Hash) :
+    Run h s (answer h s) 1 := call_on op p h
 
 /-- Only the HASH port, selected path slots and two alternating row
 buffers may change. Addresses are word starts. -/

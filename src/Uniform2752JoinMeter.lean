@@ -32,7 +32,7 @@ inductive Retries (l : Layer) (q : Hash) (T : Tree) (f : Tree.Prepare)
   | more {plan r : Plan} {s u v : MachineState} {xs : List Pair} {x : Pair} {n : Nat}
       (prev : Retries l q T f init start plan s xs)
       (path : Travel l q T f 1 plan r s u n)
-      (offer : Loaded r l q u T f (xs ++ [x]))
+      (offer : JoinLoaded r l q u T f (xs ++ [x]))
       (call : Run q u v 1) (retry : Again q l u v) :
       Retries l q T f init start r v (xs ++ [x])
 
@@ -55,11 +55,11 @@ structure LastOffer (l : Layer) (q : Hash) (T : Tree) (f : Tree.Prepare)
   done : End p l start t
   exactPrice : ∃ plan s xs i r u x m,
     Meter l q T f init start plan s xs i ∧ Travel l q T f 1 plan r s u m ∧
-    Loaded r l q u T f (xs ++ [x]) ∧ u.pc = (parent l).base ∧
+    JoinLoaded r l q u T f (xs ++ [x]) ∧ u.pc = (parent l).base ∧
     Run q u t 1 ∧ n = i + m + 1 ∧ n + remaining l r = remaining l init + (xs.length + 1)
 
 theorem Meter.finish (meter : Meter l q T f init start plan s out n)
-    (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
+    (z : JoinLoaded plan l q s T f out) (pc : AtSeek s l 1)
     (hl : T.layer = Tip.JoinTip.layer l) (env : Environment l s) (p : Place) :
     ∃ t k, Run q start t k ∧
       (LastOffer l q T f init start t k p ∨

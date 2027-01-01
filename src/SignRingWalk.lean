@@ -116,8 +116,9 @@ structure Copied (m : Mode) (a i n : Nat) (s t : MachineState) : Prop where
   value : ∀ j, i ≤ j → j < n → ∀ k, Lane k → t.getMem (dst m j + k) = s.getMem (src a j + k)
   other : ∀ p, (∀ j, i ≤ j → j < n → ∀ k, Lane k → p ≠ dst m j + k) → t.getMem p = s.getMem p
 
-theorem walk (left : Nat) (h : Input a n m) (eq : i + left = n) (cur : Cursor m a n i s) :
-    ∃ t, Steps image s (10*left) (10*left) t ∧ Cursor m a n n t ∧ Copied m a i n s t := by
+theorem walk_at {im : Image} (block : Installed im)
+    (left : Nat) (h : Input a n m) (eq : i + left = n) (cur : Cursor m a n i s) :
+    ∃ t, Steps im s (10*left) (10*left) t ∧ Cursor m a n n t ∧ Copied m a i n s t := by
   induction left generalizing s i with
   | zero =>
     rw [Nat.add_zero] at eq
@@ -126,7 +127,7 @@ theorem walk (left : Nat) (h : Input a n m) (eq : i + left = n) (cur : Cursor m 
   | succ left ih =>
     have hi : i < n := by omega
     have cap := h.cap
-    obtain ⟨u, step, r⟩ := turn (cur.pc.trans (if_pos hi))
+    obtain ⟨u, step, r⟩ := turn_at block (cur.pc.trans (if_pos hi))
       (by rw [cur.read, cur.write]; exact safe h hi)
     obtain ⟨v, path, last, out⟩ := ih (i := i+1) (by omega) (r.advance h cur hi)
     refine ⟨_, (step.trans path).of_eq (by omega) (by omega), last,
@@ -142,6 +143,10 @@ theorem walk (left : Nat) (h : Input a n m) (eq : i + left = n) (cur : Cursor m 
     · intro p hp
       rw [out.other p (fun j l => hp j (by omega)), r.mem, cur.read, cur.write]
       exact copy_other _ _ _ _ (hp i le_rfl hi)
+
+theorem walk (left : Nat) (h : Input a n m) (eq : i + left = n) (cur : Cursor m a n i s) :
+    ∃ t, Steps image s (10*left) (10*left) t ∧ Cursor m a n n t ∧ Copied m a i n s t :=
+  walk_at code_at left h eq cur
 
 #print axioms safe
 #print axioms walk

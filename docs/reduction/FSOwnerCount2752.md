@@ -28,6 +28,18 @@ trace from PC 0x69cc until return to the retry scan or termination.
 The initial owner state has the height and position, cap bytes,
 path and menu tables, retry words and retained data supplied by the
 ring entry in [SignLoadedVisits](../../src/SignLoadedVisits.lean).
+
+[RingEntry.run](../../src/SignLogRingEntryUncapped2752.lean) follows the
+failure-log signer from 0x69cc to 0x6a8c without a HASH request.
+The 46 metadata slots cost 19 ordinary instructions each, plus
+one for each conditional subtraction taken for the position or
+its sibling. The prologue and exit add 19 and 8. This gives
+exactly 901 plus [the subtraction count](../../src/SignStoreRingLoop.lean)
+steps and cycles, between 901 and 993. With x2 at 0x18d0, the
+selected height and the menu parameters, `RingEntry.ready`
+identifies the initial state at row 45 and the block price from
+the packed cap bytes. Executing the rows is a separate step.
+
 All calls count compression blocks. The HASH sites below use a
 single 64-byte request each.
 
@@ -40,8 +52,25 @@ single 64-byte request each.
 | 2130 | One per issued owner offer |
 | 1374, 74bc | Failure and success halts, zero HASH |
 
+For the failure-log image,
+[MenuRoot.run](../../src/SignLogMenuRoot2752.lean) verifies the 6fbc
+row from 6f60 with both half links installed. Reading the two pointers
+and packing the request take 23 instructions. After the single HASH,
+26 instructions costing 29 ordinary cycles store the reduced words
+and return through the saved link. The trace contains just that one
+request and the ordinary total is 52 cycles. This leaves the preceding
+lookup and any cache misses to the caller.
+
 Here is why there are no further debits.
 
+* In the failure-log image,
+  [OrdinaryRows.run](../../src/SignLogRingRowsUncapped2752.lean) checks
+  the 155 instructions at 0x6a8c and follows rows 45 down to 2
+  through the entry to the copy loop at 0x6cf8. It charges the
+  degrees in the packed records. When those give the fixed price,
+  `Done.execute` recovers the same three block totals for every
+  continuation fuel. The row buffers and path stores leave the
+  failure log and menu parameters intact.
 * Seed 11a0 belongs to initial setup. The scan reads the next digest
   at 1268 once per answer, before any lower tree. The next scan
   uses the advanced counter and saved seed. The one-block scan
@@ -50,12 +79,31 @@ Here is why there are no further debits.
   a zero-block return, including exhaustion and stop. A retry through
   the outer scan begins another answer. It never rehashes the seed
   or the old digest inside this owner visit.
+* In the failure-log image, [RingCopy.run](../../src/SignLogRingCopyUncapped2752.lean)
+  covers 0x6cf8 to 0x6d8c. With x2 at 0x18d0 and x19 pointing to
+  the aligned source buffer at or above 0x80000 within the 24-bit
+  address space, the two loops copy 44 sibling triples and
+  8 × 2^height label triples. Setup also copies the guard.
+  The complete transfer takes 1,737, 3,017 or 5,577 ordinary steps
+  and cycles at heights 4, 5 or 6 respectively, with zero HASH
+  requests. The log words at 0x58200 through 0x582d0 lie between
+  the label and sibling destinations. Both the log invariant and
+  the menu parameters survive the copy.
 * [RingRows.to_menu](../../src/SignRingToMenu.lean) counts
   price d 44 exactly. By prices and [exactCosts](../../src/Uniform2754CallsTrace.lean)
   this is F=780143,793974,807293 respectively. Row-two copies,
   flag clearing, dispatch and frame initialization use no HASH,
   as in [to_seek_funded](../../src/SignOwnerFunded.lean). A truncated
   execution costs at most the full prefix allowance.
+* [MenuChain.run](../../src/SignLogMenuChain2752.lean) on the
+  failure-log image accounts for one quarter or half chain
+  from a ready frame at 0x7028. The two-record request at
+  0x70a4 is followed by seven unary requests at 0x7110, in
+  serial order 6 down to 0. Saving the chosen degree and
+  the endpoint is included in the 243 instructions, eight
+  one-block calls and 259 ordinary cycles. This counts one
+  chain when called. The cache tests decide which calls occur.
+
 * Labels are computed from the reply already in registers or
   memory. The owner tree's parent moduli are 128,512,512, then
   zero, one or two copies of 16, then 256. The menu tip uses
@@ -64,6 +112,16 @@ Here is why there are no further debits.
   query. Even a non-power-of-two modulus would only change the
   arithmetic. The HT calls before the owner entry have separate
   charges.
+* On the failure-log image,
+  [OwnerDraw.around](../../src/SignLogOwnerTip2752.lean) gives the
+  same ordered queries and block budget as the menu trace. At each
+  of the three heights the call takes seven ordinary steps. On
+  return, labeling the new tip, checking n older entries for a
+  twin and advancing END take at most 7n + 9 more. The stores
+  preserve memory below the frame. For frames at 0x101000 or
+  above, this includes the failure log. The menu trace and its return
+  convention are hypotheses.
+
 * [OfferReady.dispatch](../../src/SignOwnerOfferRoute.lean) and
   [issued_bounded](../../src/SignOwnerOfferRun.lean) debit one
   exactly on issuance, including refused draws, a veto, and the
@@ -90,6 +148,28 @@ at heap depth one.
 | 16 | 9667, 2319, 1183, 616 | 25 |
 | 32 | 9667, 2319, 1183, 162, 274 | 17 |
 | 64 | 9667, 2319, 1183, 162, 77, 211 | 15 |
+
+[OwnerDispatch](../../src/SignLogOwnerSeek2752.lean) checks the
+failure-log signer at 0x7798, 0x7f7c and 0x87e0. The initial empty
+root reaches its first left child in 13 ordinary steps. Seek can
+reach the tip at offset 65 or the full handler at 150. A batch
+draw takes nine steps to full or ten to the row loop. The first
+equal partner selects both child pointers and reaches offset 90.
+These offsets count instructions from seek.
+
+The capped signer replaces instruction 38 with a call to 0x3c18.
+`OwnerDispatch.shared` checks this target and the other 64 words
+of the owner block at each height. The partner loop starts at 39.
+Each unequal label returns there in four steps. The final match
+takes nine steps and exhaustion takes five.
+
+The [branch check](../../src/SignLogBranch2752.lean) follows both
+successors in the original signer. Every path of the proved length
+that reaches the proved exit PC must fetch identical instructions
+in the capped signer. In particular, a full seek ends at 150 after
+four steps, before fetching the changed handler. Continuing from
+150 for two more steps in the original signer cannot reach the
+six-step seek exits at 6 and 65.
 
 A first list includes its completion in mode one. For each
 nonroot site, END starts at START and advances by 32 per entry.
@@ -151,6 +231,32 @@ first 9667 matches contain just 490 of those pairs. This permits
 This example tests the proposed per-site accounting. It makes no
 claim about the probability of reaching the site or the existence
 of a full execution realizing all maxima.
+
+### Installed rows in the capped failure-log image
+
+[OwnerSetup.run](../../src/SignLogOwnerSetup2752.lean) checks the
+instructions at 0x74c0, 0x7c28 and 0x840c. Setup stores 1,150,000 in
+the low word at 0x100010 and leaves the upper word unchanged. The
+first three nonroot capacities are 12,250, 2,640 and 1,250.
+
+`Built.arena` reads x9 just after the last row. The 396-step finish
+includes a 390-step call that reuses x9 to clear the head banks.
+The call zeroes 64 doublewords starting at each of 0x163b40 and
+0x23b090. All other memory agrees with the state after allocation.
+At seek entry [Built.funds](../../src/SignLogOwnerSetupInventory2752.lean)
+counts one unit per inner slot and 49 per leaf slot.
+
+| Height | Setup steps and cycles including clear | First unused byte | First-pass allowance |
+| --- | ---: | ---: | ---: |
+| 4 | 1,192 | 0x4c9520 | 528,004 |
+| 5 | 1,966 | 0x4e3c20 | 477,284 |
+| 6 | 3,509 | 0x562520 | 711,812 |
+
+The allocation ends below 0x800000 in each case. Setup uses zero
+HASH blocks. With x2 at 0x18d0, `Built.active` gives the empty
+inventory and the initial waiting state at every internal frame.
+This establishes the first-pass starting state. It leaves completion
+and the charge for an actual prefix to the search proof.
 
 ## 3. Exact strict margins
 

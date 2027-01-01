@@ -262,3 +262,54 @@ moves the continuation to the third insertion and retains the
 previous resume invariant. `three_tip_price` gives 5,375,283 plus
 the remaining search allowances. These still cover that insertion,
 later draws and resumes after declined offers.
+
+## From the third insertion to the fourth reply
+
+[SignLowerListBound](../src/SignLowerListBound.lean) checks where
+each complete list arena ends. All three end below `0x800000`, so an
+insertion into any empty nonroot list leaves the mark buffers intact.
+
+| Layer | End of arena | Parent of tips 3 and 4 | Fourth frame |
+| --- | --- | ---: | ---: |
+| HT0 | `0x74d0f0` | 257 | 515 |
+| HT1 | `0x7b8880` | 513 | 1027 |
+| HT2 | `0x7b0840` | 257 | 515 |
+
+[Siblings.cross](../src/SignRouteTipCross.lean) starts with a
+vacant left tip at frame `2*j`, its parent link and STEP zero at
+frame `j`. It stores the reduced reply, advances the list end and
+executes the parent return. [Crossed.next](../src/SignRouteTipRight.lean)
+uses the root register, the original installation and five
+surviving words in each of frames `j` and `2*j+1`. The parent has
+STEP one and CUR zero, so the next descent goes right.
+
+| Segment | Instructions | Cycles | HASH blocks |
+| --- | ---: | ---: | ---: |
+| First insertion in the left frame | ≤ 23 | ≤ 38 | 0 |
+| STEP-zero return | 21 | 21 | 0 |
+| Descend right and test the tip | 24 | 24 | 0 |
+| Total up to the right tip handler | ≤ 68 | ≤ 83 | 0 |
+
+[Siblings.run](../src/SignRouteTipRightDraw.lean) includes the
+fresh right draw and reduction. `RightDraw.pending` recovers the
+left record, its starting address and the parent's STEP and CUR.
+[RightDraw.vacant](../src/SignRouteTipRightVacant.lean) proves the
+right insertion conditions. Every parent of two lower tips has
+modulus one, so their first labels are both zero.
+
+[loaded_four](../src/SignRouteTipFour.lean) applies this transition
+to the second pair. The fourth reply uses the pre-export endpoints
+of leaf three. The tree index, offer count, all leaf triples and
+the selected mark buffer remain available.
+
+| Layer | Fourth draw | Blocks from initial seek | Block bound from tree request |
+| --- | ---: | ---: | ---: |
+| HT0 | 1 | 5 | 570,416 |
+| HT1 | 2 | 9 | 917,692 |
+| HT2 | 2 | 9 | 570,420 |
+
+[piece_four and VisitData.Searches.of_four](../src/SignRouteTipAfterFour.lean)
+charge the four tips and one completed parent on the initial
+search. `four_tip_price` gives 5,375,288 plus the remaining search
+allowances. The continuation still handles the fourth insertion,
+the second parent match, later draws and resumes after declined offers.

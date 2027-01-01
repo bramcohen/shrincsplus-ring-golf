@@ -95,21 +95,24 @@ a repeated query differently.
 `wideL`, `frame_nat`, `LoopW.own_not_writes_w`, `node_congr`,
 `Kid.keep`, `output_keep` and `Env.keep` for individual transports.
 
-**New.** Compose a footprint for a turn at P. Allow `Writes P (2 C(P))`
-(including scratch and frame base), the aligned word B(P)+24 during
-seek, the words at 40 and 48, and the packed array [D,D+4C). This
-is `UseTurn.Away` with the extra exclusion at 24. For a word access
-test the whole eight-byte interval against the array. Prove the
-adjacent-list inequality D(i)+8 C(i) ≤ A(i+1) for i < 823 from
-`Frames.advance` and the list recurrence, or by finite evaluation.
-The extra padding covers the last partially used word even at C = 5.
-Together with aligned starts this separates all other slots and output
-arrays. Frames are 64 bytes apart and below 0xc0000. Preserve x3
-by register exclusion and the link at 0xb2000 by these bounds. Keep
-the current environment explicitly through each phase, since the
-scratch allowance includes the tree word. Use 32-bit preservation
-for a surviving half of a changed word, particularly OUT beside USED.
-These facts transport all clauses for i ≠ P unchanged.
+**In Lean.** [TurnKeep](../../src/Top2752ScanJoinTurn.lean) composes
+the footprints of seek (`LoopOutW.turnKeep`), COMPLETE (`TurnKeep.load`),
+the combine branches (`same`, `put2`, `of_away`, `of_grid`) and filtering
+(`filtered`) with `TurnKeep.trans`. It preserves x3 and the port
+registers. `TurnAway` extends the write allowance in `UseTurn.Away`
+by the word at B(P)+24. The allowance covers scratch, the frame base,
+2 C(P) slots, the words at offsets 40 and 48 and the packed array
+[D,D+4C). `TurnKeep.env` takes the tree word separately because it
+lies in scratch. `TurnKeep.saved` preserves the link at 0xb2000,
+between the frames and the lists. `LoopOutW.output` keeps OUT, USED
+and STOP through seek on the active frame.
+
+[FinishedGap](../../src/Top2752ScanFinishedGap.lean) proves
+D(i)+8 C(i) = A(i+1) and the inequality for all later lists.
+`TurnKeep.read` uses the full aligned eight-byte interval, including
+the partly used word when C = 5. For i ≠ P the footprint preserves
+the frame, `Node`, `Cursor`, `compOf` and `Kid` on either side of P.
+The join loop still has to compose the phase results along its run.
 
 ## One node
 
@@ -260,14 +263,21 @@ occurrences in E including the fresh suffix. [Next.finish](../../src/TopBatchNex
 gives `Filtered`, including USED, the compacted output, register
 preservation and the two memory preservation laws.
 
-**New.** Set H' by the `batchNode` join equation, keeping s,q and
-setting es = E, done = r, use = loneB E O. The old prefix extends to
-F = E.take r. Filtering only removes indices, so size and validity
-follow from O. Use `Filtered.words` at B+44 and B+48 for COMPLETE and
-OUT, and `Filtered.mem` on slots and other frames. This gives `Kid`
-and the boundary at P−1. Indeed x4 becomes addr (P−1), equal to x6
-exactly when P = 2. That case keeps mode 2 at PC 318, while P > 2
-returns to mode 1 at PC 141.
+**In Lean.** [CombAt.finish](../../src/Top2752ScanJoinTurn.lean) runs
+the filter from PC 351 in at most 8 C(P)+10 steps. `CombAt.filtered`
+keeps the slots through `Filtered.mem` and uses `Head.filtered` to read
+the 32-bit COMPLETE and OUT fields through `Filtered.words`. OUT survives
+even though USED changes in the same 64-bit word. The result includes
+`Env` through P−1 and a `FinishedFrame` with entries E, done = |F| and
+use = loneB E O. The program places addr (P−1) in x4. For P = 2 it
+keeps mode 2 and goes to PC 318. For P > 2 it sets mode 1 and goes
+to PC 141.
+
+Given the footprint of the full turn, `TurnKeep.advance` carries the
+finished frames to the heap obtained by this single `setH` update.
+
+**New.** Combine this step with the `batchNode` join equation and the
+old-prefix relation F = E.take r to assemble the boundary at P−1.
 
 **New.** For `batchDown T n H` start at p = n+1. At zero take the
 pure result at boundary 1. At n+1 simulate node n+2 by the appropriate

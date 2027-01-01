@@ -34,6 +34,23 @@ At return, x4 is 412 and x3 points just past the 412 records.
 `0xb2000` and `0xb2008`. `Returned.written` proves that each leaf's
 nine exported doublewords survive all later leaves and groups.
 
+## Failure-log signer
+
+[SignLogHT3Leaves2752](../src/SignLogHT3Leaves2752.lean) proves the
+same costs on the failure-log image. `TopLeaves.tree` starts at
+`0x5e04` with tree number zero, the two key words and any return
+address. [The execution proof](../src/SignLogLeafExecution2752.lean)
+restores the return link on both images and uses determinism to
+identify the final machine state. It gives the interpreter equation
+for every continuation fuel and a fixed-hash segment to that state.
+
+`TopLeaves.invocation` runs from the call at `0x5808` to `0x583c`
+in 31,165,296 instructions and 88,986,561 cycles, including 380,723
+HASH blocks. The 412 outputs and all 389,340 mark slots survive
+packet setup. The original signer supplies the intermediate mark
+witnesses. Both executions reach the same leaf return state.
+The log count is still zero. The internal tree remains to be run.
+
 ## Callers
 
 [LeafTreeCall](../src/LeafTreeCall.lean) includes the call and

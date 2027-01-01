@@ -43,7 +43,7 @@ def Valid (a : Nat) := a % 4 = 0 ∧ a + 4 ≤ 2^24
 def read (s : MachineState) (a : Nat) := (s.getWord32 (w a)).toNat
 def store (s : MachineState) (a v : Nat) := s.setWord32 (w a) (BitVec.ofNat 32 v)
 
-variable {s t : MachineState} {p : Word} {a b k f n : Nat}
+variable {im : Image} {s t : MachineState} {p : Word} {a b k f n : Nat}
 
 theorem Valid.ok (h : Valid a) : accessValid (w a) 4 = true := by
   unfold Valid at h
@@ -56,11 +56,11 @@ theorem plus (p : Word) (i : Nat) : atPC p i + 4 = atPC p (i+1) := by
   rw [BitVec.add_assoc, Nat.mul_succ, BitVec.ofNat_add]
   rfl
 
-theorem single (hc : CodeAt image p code) (i : Nat) {inst : Instr}
+theorem single (hc : CodeAt im p code) (i : Nat) {inst : Instr}
     (pc : s.pc = atPC p i) (step : ordinaryStep s (.base inst) = some t)
     (dec : code[i]?.bind decodeInstruction = some (.base inst))
     (cost : instructionCycles (.base inst) = 1) :
-    Steps image s 1 1 t := by
+    Steps im s 1 1 t := by
   cases e : code[i]? with
   | none => rw [e] at dec; cases dec
   | some x =>
@@ -68,11 +68,11 @@ theorem single (hc : CodeAt image p code) (i : Nat) {inst : Instr}
     have op := (CodeAt.fetch_at hc i x e s pc).trans dec
     exact (Steps.step op step (.refl _)).of_eq rfl cost
 
-theorem nextPC (hc : CodeAt image p code) (i : Nat) {inst : Instr}
+theorem nextPC (hc : CodeAt im p code) (i : Nat) {inst : Instr}
     (pc : s.pc = atPC p i) (step : ordinaryStep s (.base inst) = some (t.setPC (s.pc+4)))
     (dec : code[i]?.bind decodeInstruction = some (.base inst))
     (cost : instructionCycles (.base inst) = 1) :
-    Steps image s 1 1 (t.setPC (atPC p (i+1))) := by
+    Steps im s 1 1 (t.setPC (atPC p (i+1))) := by
   rw [← plus, ← pc]
   exact single hc i pc step dec cost
 
@@ -120,8 +120,8 @@ structure Calling (s t : MachineState) (p : Word) (f a n : Nat) : Prop where
   mem : t.mem = s.mem
 
 /-- The seven instructions through JALR x1, x15. -/
-theorem prepare (hc : CodeAt image p code) (pc : s.pc = p) (r : Ready s f a n) :
-    ∃ t, Steps image s 7 7 t ∧ Calling s t p f a n := by
+theorem prepare (hc : CodeAt im p code) (pc : s.pc = p) (r : Ready s f a n) :
+    ∃ t, Steps im s 7 7 t ∧ Calling s t p f a n := by
   have al := r.align
   have sep := r.apart
   have hi := r.room
@@ -146,7 +146,7 @@ theorem prepare (hc : CodeAt image p code) (pc : s.pc = p) (r : Ready s f a n) :
         Src.eval, Src.eval, BinOp.eval, show z.getReg .x15 = 0x7000 from rfl]
       rfl) rfl rfl
   let b := (z.setReg .x15 0x6da8).setPC (atPC p 6)
-  have call : Steps image b 1 1 ((b.setReg .x1 (p+28)).setPC 0x6da8) := by
+  have call : Steps im b 1 1 ((b.setReg .x1 (p+28)).setPC 0x6da8) := by
     refine single hc 6 (inst := .JALR .x1 .x15 0) rfl ?_ rfl rfl
     rw [classify_sound (m := .jalr .x1 .x15 0) rfl, Micro.exec,
       show b.pc = atPC p 6 from rfl, plus, show b.getReg .x15 = 0x6da8 from rfl,

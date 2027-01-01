@@ -27,9 +27,6 @@ open _root_.Uniform2754.Compiler.Tape.Outer.Joint.Services.StatusClasses
 set_option maxRecDepth 7000
 set_option maxHeartbeats 1200000
 
-/-- Queries outside L, A and M. -/
-def Off (q : Query) : Prop := ¬ (IsLocal q ∨ SeedOrMsg q)
-
 theorem low12_or (a b c : Word) :
     ((a <<< (40 : Nat)) ||| (b <<< (33 : Nat)) ||| c).toNat % 4096 = c.toNat % 4096 := by
   have e : ((a <<< (40 : Nat)) ||| (b <<< (33 : Nat)) ||| c).setWidth 12 = c.setWidth 12 := by
