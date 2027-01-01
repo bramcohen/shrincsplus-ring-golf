@@ -22,7 +22,7 @@ the computed block-zero cost by
 The soundness proof constructs the recurrence allowance from
 the block values and turns the integer inequality into the
 root charge comparison. Its normalization divides the
-effective average by `u^n` and the `2^212) fixed-point scale.
+effective average by `u^n` and the `2^212` fixed-point scale.
 The checked factor of `2^20` leaves the stipulated root
 denominator `2^192`. The proof pays the successor and final
 terms using the checked conditions before taking that average.
