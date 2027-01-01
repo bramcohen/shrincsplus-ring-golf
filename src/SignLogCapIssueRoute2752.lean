@@ -10,7 +10,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Contest Alias29.Images
 open Alias29.U2752.LogCap
-open Alias29.U2752.Signer.Scan (atHash reply Paying)
+open Alias29.U2752.Signer.Scan (TFixed atHash reply Paying)
 open Alias29.U2752.SignerLog.History (im)
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.GiveUp.Phys (selectPhys)
@@ -52,6 +52,32 @@ theorem dispatch (d : ScanAt entry tree h mark fs i j s) :
       exact ⟨_,_,_,path.trans sk,by omega,.inl (d.marked adv)⟩
     · exact ⟨_,_,v,path,by omega,.inr ⟨p,sel,pay⟩⟩
 
+/-- A skipped scan reaches the same payment level using at most its scan block. -/
+theorem scan_skip (d : ScanAt entry tree h mark fs i j s)
+    (skip : Uniform2752.PhysSelect.kind mark fs (h (SaltWire.index entry h i)) = .skip) :
+    FixedSegment im h (Cut (Ready entry tree h mark) (i + 1) j) s 1 425 := by
+  let a := h (SaltWire.index entry h i)
+  have noPay : selectPhys mark fs a = none := by
+    cases chosen : selectPhys mark fs a with
+    | none => rfl
+    | some p =>
+      obtain ⟨pick, allowed⟩ := Uniform2752.GiveUp.Phys.selectPhys_some chosen
+      change Uniform2752.PhysSelect.kind mark fs a = .skip at skip
+      cases stratum : Uniform2752.PhysSelect.stratum fs p <;>
+        simp [Uniform2752.PhysSelect.kind, Uniform2752.PhysSelect.kindOf, pick, allowed,
+          stratum] at skip
+  obtain ⟨_, c, _, tail, bound, out⟩ := dispatch d
+  have cut := out.resolve_right fun ⟨p, chosen, _⟩ => by
+    have selected : selectPhys mark fs a = some p := chosen
+    rw [noPay] at selected
+    cases selected
+  obtain ⟨prep, atQuery, one, _⟩ := LogCap.call d
+  have scan : TFixed im h (Cut (Ready entry tree h mark) (i + 1) j) (atHash s)
+      [SaltWire.index entry h i] ((SaltWire.index entry h i).blocks + 0) (c + 0) :=
+    .hash atQuery (.steps tail (.next cut))
+  rw [one] at scan
+  exact (FixedSegment.steps prep scan.toFixed).weaken (by decide) (by omega)
+
 theorem rejectPath {post : MachineState → Prop} (pc : s.pc = 0x136c) :
     Issued.Path h im True post s := by
   let u := execInstrBr s (.ADDI .x5 .x0 1)
@@ -66,4 +92,5 @@ theorem rejectPath {post : MachineState → Prop} (pc : s.pc = 0x136c) :
   have run : Steps im s 2 2 (Signer.Scan.halt s) := .step first rfl (.step second rfl (.refl _))
   exact .steps run (.stop trivial last rfl (fun _ => by change (1 : Word) ≠ 0; decide))
 
+#print axioms scan_skip
 end Alias29.U2752.SignerLog.CapIssue
