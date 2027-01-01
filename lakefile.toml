@@ -37444,6 +37444,7 @@ globs = [
   "SignLogInstalledGridUsableRecord2752",
   "ReaderFocusedFoot2752",
   "SignLogInstalledGridTransport2752",
+  "ReaderInstalledTransport2752",
   "Uniform2752ReaderAssembly",
   "Uniform2752ReaderAtoms",
   "Uniform2752ReaderBalance",
