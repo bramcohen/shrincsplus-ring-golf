@@ -18,9 +18,9 @@ Six Linux VM probe runs on `bramcohen/carbon-2-replay-probe` (`ee7dbf5257bd9f162
 
 ## 2. Four-Rule `ReaderPack41` Packing Design
 
-### Rule 1 — Emit `set_option Elab.async false` and `set_option debug.skipKernelTC true` in Packed Helpers
+### Rule 1 — Emit `set_option Elab.async false` and `set_option debug.skipKernelTC true` Uniformly Across All Packed Members
 
-In `ReaderPack41.py` (`emit`), insert file-top options immediately after the `import` header block (inherited by every anonymous `section ... end` member wrapper in the helper, and re-asserted after each `section` keyword so no member command can alter later siblings):
+In `generators/ReaderPack41.py` (`emit`, lines `352–356`, and `make_plan` byte accounting on line `285`), insert the file-top option header immediately after the `import` block **and** wrap **every** member `m in group` — **including `group[-1]`**, which `generators/ReaderPack41.py:355` previously emitted bare without `section ... ends[m] ... end` — in `section\n<mode_opts>\n<bodies[m]>\n<ends[m]>end\n` so no member command can alter options, `open`s, or `variable`s for later siblings (including `group[-1]`):
 
 - **Mode S2 (Recommended — matches the accepted `S = 2,753` leader policy)**:
   ```lean
@@ -40,12 +40,15 @@ In `ReaderPack41.py` (`emit`), insert file-top options immediately after the `im
 
 In `ReaderPack41Memory2752.md`, `ReaderPack41.py` already consumed `963` helpers (`966` entries) on `low21` (`966` helpers / `969` entries on `low28`), so isolating the `41` members above `12` GiB pushed total entries to `1,007–1,039` (**failing the `1,000`-entry gate**).
 
-Graph instrumentation of `ReaderPack41.py:make_plan` reveals the exact bottleneck:
+Graph instrumentation of `generators/ReaderPack41.py:make_plan` (lines `267–313`) reveals the exact bottleneck:
 - On `origin/main`'s `12,426` buildable modules (`1,361` bins, `496` singletons), **`1,230` of `1,361` bins (`90.4%`, measured on graph)** are created by `new_profile_key` (`key = (frozenset(effects), frozenset(external))`), because `external` tracks `665` distinct fine-grained `Mathlib.A.B.C` leaf-import subsets!
 - Replacing fine-grained external leaf names in `key` by their **top-level package root**:
   $$\text{key}(m) \;=\; \big(\text{effects}(m),\; \{\,\text{pkg}(x) : x \in \text{external}(m)\,\}\big), \qquad \text{pkg}(x) \in \{\texttt{Init},\texttt{Std},\texttt{Lean},\texttt{Mathlib},\texttt{VCVio},\texttt{RiscvZkvm},\texttt{ShrincsGolf}\}$$
-  while keeping `frozenset(effects)` **100% strict** (zero change to `simp`, `instance`, `attribute`, or `notation` scopes) and propagating transitive ancestor slot bounds $\text{anc\_slot}[m][k] = \max_{d \in \text{deps}(m)} \text{anc\_slot}[d][k]$ across all predecessors (including across isolated singletons, making DAG cycles mathematically impossible since $\text{key}(d) \subseteq \text{key}(m)$ is monotone):
-  - **Preserves strict launch-stratum separation**: non-Mathlib integer/reader modules (`{Std}`, `{Lean, Std}`) **never** merge with `Mathlib`, `VCVio`, or `RiscvZkvm` modules.
+  while keeping `frozenset(effects)` **100% strict** for local module global-effect providers (`attribute` without `local`, non-`local` `instance`, `scoped`, `deriving`, `export`, `initialize`, `macro`/`elab`/`syntax`/`notation`) and propagating transitive ancestor slot bounds $\text{anc\_slot}[m][k] = \max_{d \in \text{deps}(m)} \text{anc\_slot}[d][k]$ across all predecessors (including across isolated singletons, making DAG cycles mathematically impossible since $\text{key}(d) \subseteq \text{key}(m)$ is monotone):
+  - **Preserves strict cross-package launch-stratum separation**: non-Mathlib integer/reader modules (`{Std}`, `{Lean, Std}`) **never** merge with `Mathlib`, `VCVio`, or `RiscvZkvm` modules.
+  - **Intra-stratum `Mathlib` union-header scope caveat and mandatory full-build regression**: Because `generators/ReaderPack41.py:350–351` takes the **union** of member external imports in the packed file header (`import Mathlib.A...`, `import Mathlib.B...`), siblings merged into the same `Mathlib` bin **do** see additional `Mathlib` `[simp]` lemmas, typeclass instances, global attributes, and notations imported by other members of that bin.
+    - *Soundness is invariant*: exported constant types and `Solution.lean` theorem statements cannot drift silently (`lean4export` + `comparator` kernel-checks the full closure against `Solution.lean`).
+    - *Tactic elaboration requires full-build regression*: extra `Mathlib` `[simp]` lemmas or instances can alter non-terminal `simp` normal forms or instance search and fail elaboration at `lake build` time. Full-closure `lake build` regression is therefore **mandatory**, and any module whose proof script is sensitive to widened `Mathlib` leaf imports is added to a `--solo-fragile` singleton exclusion set (`separate = True`, using `1` of the `245–295` spare helper slots).
   - **Measured graph reductions (`0` DAG cycles in every test)**:
     - `ReaderPack41` 50-entry archive pilot (`596` modules): **`50` $\to$ `34` helpers (`-16` helpers = `-32.0%`, measured)**.
     - `origin/main` buildable subset (`12,426` modules): **`1,361` $\to$ `894` helpers at `cap = 64` (`-467` helpers = `-34.3%`, measured)**, and **`842` helpers at `cap = 128` (`-519` helpers = `-38.1%`, measured)**; singletons fall from `496` to `250`.
@@ -62,13 +65,20 @@ With `~330–365` spare helper slots below the `997`-helper ceiling (`1,000` ent
    - `Uniform2754PairedHighStep9`, `Uniform2754PairedHighStepU64`, `Alias29Check28B`, `Alias29Check28C`, `Alias29Check28D`, `Alias29Check28E`, `Alias29Check10B`, `Alias29Check15B` (`+8` singletons; even though Rule 1 drops their build RSS to `1.6–7.0` GiB, keeping them solo prevents multi-thousand-second serial checks under Mode S1 or heavy `.olean` tables under Mode S2 from delaying downstream merged bins).
 3. **All `41` (`low21`) / `35` (`low28`) observed `> 12` GiB elaborator/stage members + `3` `Q6Prefix` scalar bounds (`ReaderPackMemory2752.md`)**:
    - Includes `WidthRun17B7Closed2752`, `WidthRun21B7Closed2752`, `Uniform2754Load18Stage6`, `Load18Stage8`, `Load20Stage1`, `Load21Stage3`, and `--solo-bounds` (`+38` to `+44` net new singletons after overlap).
-4. **Topological Mutex `import` Chain for `> 10.5` GiB Build-Time Singletons**:
-   - Let $S_1 \prec S_2 \prec \dots \prec S_m$ (ordered consistently with `ordered(graph)`) be all helpers whose measured Linux build-time RSS under the chosen mode (S2 or S1) exceeds **`10.5` GiB** (for instance, any elaborator/interpreter-heavy singleton unaffected by `skipKernelTC`, where $2 \times 10.5\text{ GiB} + 3\text{ GiB reserve} = 24\text{ GiB}$).
-   - Appending the single line `import ShrincsGolfCandidate.<S_i>` to `<S_{i+1}>.lean` for $i = 1, \dots, m-1$:
-     - **Prevents `lake build` from ever co-scheduling $S_i$ and $S_j$ on the 2 CPUs** (guaranteeing CPU 0 runs at most one `> 10.5` GiB singleton while CPU 1 runs an ordinary `2.0–6.5` GiB helper).
-     - **Introduces zero cycles** (edges follow strict topological order $S_1 \prec \dots \prec S_m$), adds **`< 45` B per edge** (`< 2` KiB total), and adds **`0` declarations and `0` heartbeats** to `lean4export` and `comparator` replay (`Export.lean` traverses `Solution` expression references, ignoring unused module imports).
+4. **Two-Tier Co-Scheduling Guard (Calibrated Mutex Chain + Exclusive Topological Barrier)**:
+   - Let $R_{\mathrm{sys}} = 2.0\text{ GiB}$ be the Lake + page-table/cgroup overhead reserve (`22.0` GiB usable across the 2 workers) and $M_{\mathrm{ord}} = 7.5\text{ GiB}$ be the ordinary merged-helper ceiling under Mode S2 (`2.0–7.5` GiB). Note that chaining only `> 10.5` GiB helpers against each other would still allow a `15.6` GiB singleton to co-run with an unchained `8.5–10.4` GiB helper (`24.1–26.0` GiB before reserve, breaching `24.0` GiB). We close that co-scheduling hole completely in two tiers:
+     1. **Tier A — Calibrated Topological Mutex Chain for Moderately Heavy Helpers ($T_{\mathrm{mutex}} < \text{RSS} \le 14.5\text{ GiB}$)**:
+        - Let $M_{\mathrm{chain}} \le 24.0 - M_{\mathrm{ord}} - R_{\mathrm{sys}} = 14.5\text{ GiB}$ be the maximum measured build RSS among non-barrier chained helpers, and set the mutex threshold to:
+          $$T_{\mathrm{mutex}} \;=\; \min\!\big(10.5,\; 24.0 - M_{\mathrm{chain}} - R_{\mathrm{sys}}\big)\;\text{GiB}$$
+          (for example, $T_{\mathrm{mutex}} = 7.5\text{ GiB}$ if $M_{\mathrm{chain}} = 14.5\text{ GiB}$, or $T_{\mathrm{mutex}} = 9.5\text{ GiB}$ if $M_{\mathrm{chain}} = 12.5\text{ GiB}$).
+        - Order all helpers with $\text{RSS} \in (T_{\mathrm{mutex}},\, M_{\mathrm{chain}}]$ consistently with `ordered(graph)` as $S_1 \prec S_2 \prec \dots \prec S_m$ and append `import ShrincsGolfCandidate.<S_i>` to `<S_{i+1}>.lean` ($i = 1, \dots, m-1$). Then no two helpers $> T_{\mathrm{mutex}}$ can co-run, and any chained helper ($\le M_{\mathrm{chain}}$) co-running with any unchained helper ($\le T_{\mathrm{mutex}}$) satisfies $M_{\mathrm{chain}} + T_{\mathrm{mutex}} + R_{\mathrm{sys}} \le 24.0\text{ GiB}$.
+     2. **Tier B — Full Topological DAG Barrier for Any Exclusive Singleton ($M_E > 14.5\text{ GiB}$, e.g. `14.6–15.6` GiB)**:
+        - Any singleton $E$ with $\text{RSS} > 24.0 - M_{\mathrm{ord}} - R_{\mathrm{sys}} = 14.5\text{ GiB}$ cannot safely co-run even with an ordinary `7.5` GiB merged helper (`15.6 + 7.5 + 2.0 = 25.1` GiB $> 24.0$ GiB).
+        - For each such exclusive singleton $E$, take a downward-closed prefix $\mathrm{Pre} \supseteq \mathrm{ancestors}(E)$ ($E \notin \mathrm{Pre}$) in `ordered(graph)` and let $\mathrm{Post} = V \setminus (\mathrm{Pre} \cup \{E\})$. Add `import ShrincsGolfCandidate.<P>` to `E` for every $\mathrm{Pre}$-sink $P \in \max(\mathrm{Pre})$, and add `import ShrincsGolfCandidate.<E>` to every $\mathrm{Post}$-source $Q \in \min(\mathrm{Post})$.
+        - Because $\mathrm{Pre}$ is downward-closed and $E$ has no dependencies in $\mathrm{Post}$, $\mathrm{Pre} \prec E \prec \mathrm{Post}$ is **strictly acyclic** and forces `lake build` on 2 CPUs to drain all pre-barrier jobs before starting $E$ and run $E$ **alone on 1 CPU** ($M_E + 0 + R_{\mathrm{sys}} \le 15.6 + 2.0 = 17.6\text{ GiB} \le 24.0\text{ GiB}$).
+     - Both Tier A and Tier B edges add **`< 45` B per import line** and **`0` declarations / `0` heartbeats** to `lean4export` and `comparator` replay (`Export.lean` walks expression dependencies of `Solution`, ignoring unused module imports).
 5. **Per-File `8` MiB Size Cap Alignment with `carbon-3`**:
-   - Keep `ReaderPack41.py`'s raw unminified bin cap at `5,000,000` B (`4.77` MiB raw, `< 8.00` MiB hard cap; post-minification sizes shrink further), and after `carbon-3` minification/table regeneration, optionally raise `max_members` from `64` to `96` on small-file Mathlib bins if an extra `35–50` entry buffer is desired.
+   - Keep `generators/ReaderPack41.py`'s raw unminified bin cap at `5,000,000` B (`4.77` MiB raw, `< 8.00` MiB hard cap; post-minification sizes shrink further), and after `carbon-3` minification/table regeneration, optionally raise `max_members` from `64` to `96` on small-file Mathlib bins if an extra `35–50` entry buffer is desired.
 
 ---
 
@@ -93,9 +103,9 @@ We report two concrete configurations on the `~9,683`-module `low21`/`low28` ass
   - Eliminates duplicate build-time kernel checking across all packed helpers: **`5,400–11,000` 2-CPU wall s saved (estimated)** relative to kernel-checked builds.
 - **Peak memory per entry and 2-worker `lake build` cgroup peak (`24.0` GiB hard zero-swap limit)**:
   - **Ordinary merged helpers (`\le 64` members, Mode S2)**: **`2.0–7.5` GiB per worker** (estimated from `1.63` GiB measured on `Check28BSkipTC`, `6.14–6.98` GiB measured on `High`/`Load` skip-TC pairs, and `4.13` GiB measured on full-check `Check28BSyncTC`).
-  - **Isolated singletons**: **`1.6–7.5` GiB** for kernel-dominated singletons under Mode S2 (measured `1.63–6.98` GiB); **`8.0–15.6` GiB** for any elaborator/interpreter-heavy singletons (`WidthRun` / large `eval%` tables, estimated from `< 16.8` GB `-M 16000` ceiling), serialized `1`-at-a-time by the Rule 3 mutex chain.
-  - **Aggregate 2-worker `lake build` cgroup peak**:
-    $$M_{\text{build,cgroup}} \;\le\; \max\!\big(2 \times 7.5,\; 15.6 + 6.5 - M_{\text{shared-olean}}\big) \;\in\; \mathbf{[12.5,\ 19.5]\text{ GiB}} \quad (\textbf{`4.5–11.5` GiB headroom below `24.0` GiB, estimated}).$$
+  - **Isolated singletons**: **`1.6–7.5` GiB** for kernel-dominated singletons under Mode S2 (measured `1.63–6.98` GiB); **`8.0–15.6` GiB** for any elaborator/interpreter-heavy singletons (`WidthRun` / large `eval%` tables, estimated from `< 16.8` GB `-M 16000` ceiling), governed by the Rule 3 two-tier guard (`(T_mutex, 14.5]` GiB serialized via Tier A mutex chain with $T_{\mathrm{mutex}} = \min(10.5,\, 24.0 - M_{\mathrm{chain}} - 2.0)\text{ GiB}$; `> 14.5` GiB isolated `1`-CPU-exclusive via Tier B DAG barrier).
+  - **Aggregate 2-worker `lake build` cgroup peak (consistent `7.5` GiB ordinary merged ceiling + `2.0` GiB system/cgroup reserve)**:
+    $$M_{\text{build,cgroup}} \;\le\; \max\!\big(2 \times 7.5 + 2.0 - M_{\text{shared-olean}},\; M_{\mathrm{chain}} + T_{\mathrm{mutex}} + 2.0 - M_{\text{shared-olean}},\; 15.6 + 2.0\big) \;\in\; \mathbf{[13.5,\ 22.0]\text{ GiB}} \quad (\textbf{`2.0–10.5` GiB hard headroom below `24.0` GiB after reserve, estimated}).$$
   - **Serial `comparator` kernel replay peak (`1` CPU)**:
     $$M_{\text{replay,cgroup}} \;\in\; \mathbf{[5.2,\ 11.5]\text{ GiB}} \quad (\textbf{`12.5–18.8` GiB headroom below `24.0` GiB}; \text{ anchored by `5.24` GiB measured on `CombinedReplay` and `14.8` GiB on `be1a028`}).$$
 
@@ -106,10 +116,10 @@ We report two concrete configurations on the `~9,683`-module `low21`/`low28` ass
 Once `primary` approves this packing design, validate it in the Linux VM (`24,000` MiB zero-swap cgroup, quiesced guest when timing) in five ascending steps before touching production branches:
 
 1. **Step 1 — 50-Entry Pilot Regression (`coarse_ext` + Mode S2 vs Baseline `ReaderPack41` Pilot)**:
-   - Run `ReaderPack41.py` on `PILOT_ROOTS` (`596` modules) in baseline (`50` helpers) and `coarse_ext` + Mode S2 (`34` helpers).
-   - Build both with 2 workers (`CPUAffinity="0 1"`, `MemoryMax=24G`, `MemorySwapMax=0`), verifying `0` scope/elaboration errors, identical `#print axioms` output, measured 2-CPU launch wall saving across the `16` eliminated helpers (calibrating $c_0, c_1$ directly), and peak cgroup memory (`memory.peak`).
+   - Run `generators/ReaderPack41.py` on `PILOT_ROOTS` (`596` modules) in baseline (`50` helpers) and `coarse_ext` + Mode S2 (`34` helpers, with uniform `section ... end` wrapping on all members including `group[-1]`).
+   - Build both with 2 workers (`CPUAffinity="0 1"`, `MemoryMax=24G`, `MemorySwapMax=0`), verifying `0` union-header `Mathlib` `[simp]`/instance elaboration errors, identical `#print axioms` output, measured 2-CPU launch wall saving across the `16` eliminated helpers (calibrating $c_0, c_1$ directly), and peak cgroup memory (`memory.peak`).
 2. **Step 2 — Top-3 Flagged Merged Helpers (`E284`, `E674`, `E683` + `E693`/`E205`/`E229`) Under Mode S1 and Mode S2**:
-   - Build the three helpers that `ReaderPackMemory2752.md` flagged above `16` GiB (`E284` led by `WidthRun17B7Closed2752`, `E674` led by `Load18Stage6`, `E683` led by `Load20Stage1`) plus `E229` (`Check28C/D/E`) under Mode S2 and Mode S1 in the `24` GiB Linux cgroup, recording exact `max_rss_kib` to identify which singletons actually exceed `10.5` GiB under Mode S2 and belong in the Rule 3 mutex chain.
+   - Build the three helpers that `ReaderPackMemory2752.md` flagged above `16` GiB (`E284` led by `WidthRun17B7Closed2752`, `E674` led by `Load18Stage6`, `E683` led by `Load20Stage1`) plus `E229` (`Check28C/D/E`) under Mode S2 and Mode S1 in the `24` GiB Linux cgroup, recording exact `max_rss_kib` to classify every singleton into ordinary (`<= T_mutex`), Tier A mutex chain (`(T_mutex, 14.5]` GiB, with $T_{\mathrm{mutex}} = \min(10.5,\, 22.0 - M_{\mathrm{chain}})$), or Tier B exclusive DAG barrier (`> 14.5` GiB).
 3. **Step 3 — Full Packed Tree Static Gate Check (`check_submission.py`)**:
    - Run the venue's `check_submission.py` against the materialized `submission/` directory (`Solution.lean`, `claim.json <= 512` B, `ShrincsGolfCandidate/ReaderPack41E*.lean`) to confirm `entries <= 1,000`, `max_file <= 8,388,608` B, `total_bytes <= 33,554,432` B (once paired with `carbon-3`'s minification/table pass), and `0` forbidden headers.
 4. **Step 4 — Full 2-CPU `lake build Solution` Cgroup High-Water Mark**:
