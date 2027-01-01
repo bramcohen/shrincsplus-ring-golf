@@ -11540,6 +11540,7 @@ globs = [
   "Uniform2752StrictSheet",
   "Uniform2752StrictWire",
   "Uniform2752SweepBoardPrice",
+  "Uniform2752SweepCertGen",
   "Uniform2752SweepDirected",
   "Uniform2752SweepDirected16",
   "Uniform2752SweepDirected32",
