@@ -5763,6 +5763,7 @@ globs = [
   "SignLogOwnerAfter2752",
   "SignLogOwnerAppend2752",
   "SignLogOwnerAtAppend2752",
+  "SignLogOwnerAtPrepared2752",
   "SignLogOwnerAtom2752",
   "SignLogOwnerBack2752",
   "SignLogOwnerBody2752",
