@@ -2786,6 +2786,7 @@ globs = [
   "HT3LazyTip527List",
   "HT3LazyTip527NodeClean",
   "HT3LazyTip527ParentClean",
+  "HT3LazyTip527Room",
   "HT3LazyTransitionRange",
   "HT3LeafSimAdvance",
   "HT3LeafSimBody",
