@@ -297,3 +297,34 @@ The plan adds **7 small, single-responsibility modules (`N1–N7`)** and threads
   - **Wave 1 (4-way parallel)**: `N1` (`ReaderForwardLeaves2752`), `N2` (`ReaderFocusedFoot2752`), `N3` (`ReaderKernelMatch2752`), `N6` (`SignLogInstalledGridUsableRecord2752`), and `N5a` (`tab` generalization on the `16` files) have no mutual dependencies!
   - **Wave 2 (parallel)**: `N4` (`SignLogInstalledGridTransport2752`, depends on `N2 + N3`) and `N5b` (`ReaderInstalledTransport2752`, depends on `N3 + N5a`).
   - **Wave 3**: `N7` (`ReaderSourceObservation2752`, depends on `N1 + N4 + N5b + N6` + Risk #3's `M5: ReaderPaidCylinder2752`).
+
+### 4. Turnkey Neon Builder Checklist for `N2`, `N4`, and `N5a`
+
+1. **`N2` (`localNeed` in `Policy` — `src/ReaderFocusedFoot2752.lean`)**:
+   - Import `ReaderMeasureFoot2752` and `LocalOwnerReplaceReady2752` (`f942b9657d`).
+   - Keep `Policy.{extra, firstLayer, entry, retry, calls, hb}` unchanged; replace only the final disjunct `a.lastLayer x d` of `Policy.foot` (`Owner.need`) by `∃ p, LogRows.clearAt a.hb a.calls p x ∧ LocalOwnerReplace.localNeed a.retry E p (a.entry p (LogRows.ownerCarry a.hb a.calls p x)) x d` (`focusedFoot a E x d`).
+   - Prove `focused_replace` by reusing the upper-layer branches of `Policy.replace` verbatim and discharging `ownerExitOne` at active `p` via `LocalOwnerReplace.checked` (`f942b9657d:src/LocalOwnerReplaceReady2752.lean:94`).
+
+2. **`N4` (Joint-Swap Involution in `columnOfCounts` — `src/SignLogInstalledGridTransport2752.lean`)**:
+   - Define `swapOverlay (A : D → Prop) [DecidablePred A] (p : Tables D × Tables D) : Tables D × Tables D := (Sampling.overlay A p.1 p.2, Sampling.overlay A p.2 p.1)`.
+   - Pointwise involution proof (`overlay_swap_involutive`): at each `q : D`, `by_cases hq : A q <;> simp [swapOverlay, Sampling.overlay, hq]` gives `(swapOverlay A (swapOverlay A (h', z))) = (h', z)`, hence `Equiv.Perm (Tables D × Tables D)`.
+   - On live `(e, z)` with `A = Q_fresh.mask i j D ⟨e, he⟩`, one-sided stability (`N2`: `upper_trace_fixed`, `extra_scan_fixed`, `focused_replace`) gives `fresh e' ↔ fresh e`, `mask e' = A`, and `fixedTable e' = overlay A (fixedTable e) z` for `h' = overlay A e.h z`, proving `liveCount … y = liveCount … (overlay A y z)` and yielding `ColumnLaw` (`columnOfCounts`) + `prescribed_of_transport`.
+
+3. **`N5a` (Exact 16-File `tab u` Threading List on `90e738c019`, `77,856 B` measured baseline)**:
+   Add `(tab : Member F T a D R → Tables D)` (with `let g := extend D ∅ (tab u)`) at the exact sites reading `u.val.2.2.1` / `t.val.2.2.1`:
+   1. `src/ReaderInstalledSource2752.lean` (`4,328 B`, lines `63, 70, 72, 79, 92`): `sourceWith`, `agreeWith`, `attachedWith`, `expandedWith`.
+   2. `src/ReaderInstalledTrace2752.lean` (`3,952 B`, lines `47–50`): `tracedExpandedWith` over `sourceWith`.
+   3. `src/ReaderInstalledExpanded2752.lean` (`4,780 B`, lines `75, 77, 82, 93, 103`): `prepareWith`, `planWith`, `drawWith`, `signingMatchWith`.
+   4. `src/ReaderInstalledCompiled2752.lean` (`6,696 B`, lines `68, 93, 95, 97, 99, 122`): `compiledWith` (`rootCells g`, `packetKey g`), `generatedWith`.
+   5. `src/ReaderInstalledRunGrid2752.lean` (`6,624 B`, line `76`): `gateFields`, `advance`, `runGrid` over `installedDrawWith`.
+   6. `src/Uniform2752NonceColumnMenu.lean` (`4,582 B`, lines `91, 106`): `(source t).build hb (tab t)`, `(source t).column hb (tab t)`.
+   7. `src/Uniform2752NonceExaminedSource.lean` (`3,810 B`, lines `50, 70`): `let g := extend D ∅ (tab t)`.
+   8. `src/Uniform2752NonceGateRanks.lean` (`5,632 B`, line `93`): `Attached … (extend D ∅ (tab t))` via `expandedWith`.
+   9. `src/Uniform2752NonceGrantMessages.lean` (`4,221 B`, lines `51, 62`): `ordinaryHash tab t := extend D ∅ (tab t)`.
+   10. `src/Uniform2752NonceLiveReplay.lean` (`3,940 B`, lines `53, 66`): `ExaminedRank … (extend D ∅ (tab t))`.
+   11. `src/Uniform2752NoncePreColumn.lean` (`5,086 B`, line `109`): `PreColumn … (tab t)`.
+   12. `src/Uniform2752NonceRecorded.lean` (`4,818 B`, line `72`): `let h := extend D ∅ (tab t)`.
+   13. `src/Uniform2752NonceSourceData.lean` (`4,584 B`, line `79`): `(source t).supplied hb (tab t)`.
+   14. `src/Uniform2752NonceSupplierBlocks.lean` (`4,705 B`, line `87`): `Attached … (extend D ∅ (tab t))`.
+   15. `src/Uniform2752NonceUpperRows.lean` (`4,283 B`, lines `55, 67`): `UpperOrigin … (extend D ∅ (tab t))`.
+   16. `src/Uniform2752NonceVectorRanks.lean` (`5,815 B`, lines `61, 90`): `let h := extend D ∅ (tab t)`.
