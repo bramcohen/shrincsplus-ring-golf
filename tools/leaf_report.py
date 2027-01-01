@@ -107,7 +107,7 @@ DECL = re.compile(
 SCOPE = re.compile(r"^\s*(namespace|section|end)\b(?:\s+([\w.']+))?")
 
 
-def source_names(text):
+def strip_comments(text, *, keep_strings=False):
     # Nested block comments may themselves contain unmatched quotes or --.
     depth = 0
     pos = 0
@@ -127,13 +127,19 @@ def source_names(text):
             if part == "/-":
                 depth = 1
                 code.append(" ")
+            elif keep_strings and part.startswith('"'):
+                code.append(part)
             elif part.startswith(("--", '"')):
                 code.append(" " + "\n" * part.count("\n"))
             else:
                 code.append(part)
+    return "".join(code)
+
+
+def source_names(text):
     scopes = []
     names = []
-    for line in "".join(code).splitlines():
+    for line in strip_comments(text).splitlines():
         scope = SCOPE.match(line)
         if scope:
             kind, name = scope.groups()

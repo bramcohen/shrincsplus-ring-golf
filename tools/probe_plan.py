@@ -7,7 +7,9 @@ import runpy
 import subprocess
 import os
 
-header_imports = runpy.run_path(str(Path(__file__).with_name("build.py")))["header_imports"]
+build = runpy.run_path(str(Path(__file__).with_name("build.py")))
+header_imports = build["header_imports"]
+EXTERNAL_ROOTS = build["EXTERNAL_ROOTS"]
 
 
 def git(*args):
@@ -27,7 +29,7 @@ def inventory(sha):
     return files
 
 
-def graph(files, roots):
+def graph(files, roots, visit=None):
     deps = {}
     pending = list(sorted(roots))
     with subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE,
@@ -44,6 +46,8 @@ def graph(files, roots):
             source = proc.stdout.read(int(header[2]))
             if proc.stdout.read(1) != b"\n":
                 raise ValueError(f"truncated source for {module}")
+            if visit:
+                visit(module, source)
             imports = header_imports(source.decode())
             deps[module] = imports
             pending.extend(m for m in imports if m in files and m not in deps)

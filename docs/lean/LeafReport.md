@@ -110,3 +110,5 @@ source alone does not validate its imports.
 `dag CHECKLIST` reports missing references, cycle members, groups with no reachable leaves and assembly leaves that fail to reach sibling leaves through transitive premises. Groups are expanded through their children.
 
 `lake [TIP]` compares tracked src modules with the src libraries in lakefile.toml at the same revision. Exact names, roots, inclusive .* and descendants-only .+ are checked. The default revision is HEAD.
+
+`duplicates TIP ROOT...` walks the tracked import closure. It groups matching Git blobs and sources with the same digest after stripping comments and whitespace outside strings. Byte counts are measured raw file sizes, not potential savings. Review normalized matches manually since spacing affects Lean syntax. Missing local imports are listed as incomplete.

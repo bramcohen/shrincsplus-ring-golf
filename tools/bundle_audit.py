@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Read-only source audits for a Lean bundle and its checklist."""
 import argparse
+from collections import defaultdict
+import hashlib
+import re
 from pathlib import Path
 import runpy
 import subprocess
@@ -108,6 +111,30 @@ def lake(args):
     yield from lake_issues(config, set(inventory(sha)))
 
 
+def duplicates(args):
+    files = inventory(revision(args.bundle))
+    absent = set(args.roots) - files.keys()
+    if absent:
+        raise ValueError(f"missing roots {sorted(absent)}")
+    strip = runpy.run_path(str(Path(__file__).with_name("leaf_report.py")))["strip_comments"]
+    groups = defaultdict(list)
+
+    def visit(module, data):
+        code = strip(data.decode(), keep_strings=True)
+        compact = re.sub(r'"(?:[^"\\]|\\.)*"|\s+', lambda m: "" if m[0].isspace() else m[0], code)
+        groups[hashlib.sha256(compact.encode()).digest()].append((module, len(data)))
+
+    deps = plan["graph"](files, args.roots, visit)
+    for mod, imports in sorted(deps.items()):
+        for name in imports:
+            if name not in files and name.split(".")[0] not in plan["EXTERNAL_ROOTS"]:
+                yield "incomplete", mod, name
+    for members in groups.values():
+        if len(members) > 1:
+            kind = "identical" if len({files[m] for m, _ in members}) == 1 else "normalized"
+            yield kind, sum(n for _, n in members), *(f"{m}={n}" for m, n in sorted(members))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(required=True)
@@ -126,6 +153,10 @@ def main():
     p = commands.add_parser("lake")
     p.add_argument("bundle", nargs="?", default="HEAD")
     p.set_defaults(run=lake)
+    p = commands.add_parser("duplicates")
+    p.add_argument("bundle")
+    p.add_argument("roots", nargs="+")
+    p.set_defaults(run=duplicates)
     args = parser.parse_args()
     found = False
     for row in args.run(args):
