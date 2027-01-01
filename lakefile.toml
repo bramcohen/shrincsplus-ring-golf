@@ -10075,6 +10075,7 @@ globs = [
   "Uniform2752ReaderPacketLinks",
   "Uniform2752ReaderPanel",
   "Uniform2752ReaderPanels",
+  "Uniform2752ReaderPartialAssembly2752",
   "Uniform2752ReaderPeerMoves",
   "Uniform2752ReaderPhysical",
   "Uniform2752ReaderPhysicalCells",
