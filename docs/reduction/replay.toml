@@ -2902,4 +2902,6 @@ missing = "Requires the RoleComparison module report and count inventory"
 
 [RetainedTablesFront2752]
 note = "RetainedTablesFront2752.md"
+needs = ["git"]
+commits = ["8f0409550a22f8eba05250585bf6b027902c5bae"]
 lines = ["pw0_max_bits=276 menus=2938 col_weights=7949 splits420=796 splits266=519 cases=288+324 fronts=38+21"]

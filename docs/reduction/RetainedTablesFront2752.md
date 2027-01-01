@@ -73,7 +73,7 @@ Across the `20` `b = false` rates `rates20 = [30, 31, 32, 33, 34, 35, 36, 37, 38
 
 ### 2.2 Exact figures and the `59`-front (`38 + 21`) bijection with `RetainedArithmetic`
 
-Inspecting `8f0409550a:src/Uniform2752RetainedArithmetic.lean` (`lines 402–505`) against all `612` supported `(e, j, b)` cases reveals an exact structural bijection (verified by `RetainedTablesFront2752.py`):
+Inspecting and directly parsing `8f0409550a:src/Uniform2752RetainedArithmetic.lean` (`lines 402–505`: `readFront`, `frontSlot`, `front0..front58`, `rates1..rates33`) and `8f0409550a:src/Uniform2752RetainedDated.lean` (`lines 17–95`: `readDate`, `decodeDate`, `prices1..prices33`, `firstRate`) against all `612` supported `(e, j, b)` cases reveals an exact structural bijection (verified with `0` mismatches by `RetainedTablesFront2752.py`):
 
 * Across all `9` endpoints `e ∈ [1, 2, 3, 4, 5, 8, 13, 20, 33]` and `68` per-endpoint rows (`4` `j < 4` rows with `b = false` + `32 × 2 = 64` `4 ≤ j < 36` rows), `Uniform2752RetainedArithmetic` already defines **public constants `front0 .. front58 : ℕ`** (`59` distinct 7-lane 225-bit packed words, materialized via `eval% readFront ...`).
 * Enumerating `(e, i68)` in order of first appearance partitions `front0 .. front58` **1-to-1 (`59 / 59` bit-identical match)** into:
@@ -103,7 +103,7 @@ theorem main_total (r : Nat)
     mainH 29 r caps29 h c = fieldAt 320 (finalWord r) (21 * h + c)
 ```
 
-* **Verified 320-bit headroom (`RetainedTablesFront2752.py`):** Across all `20 × 30 = 600` `(r, i)` pairs, $\max_{r, i} \mathrm{partialW}\;0\;29\;r\;\mathrm{caps29}\;i$ is **`276` bits** (`44` bits below `2^320`), $\max \mathrm{termP}$ is **`211` bits** (`103` bits below `2^314`), and $\max \mathrm{mainH}$ is **`211` bits** (`109` bits below `2^320`).
+* **Verified 320-bit headroom (`RetainedTablesFront2752.py`):** Across all `20 × 30 = 600` `(r, i)` pairs, $\max_{r, i} \mathrm{partialW}\;0\;29\;r\;\mathrm{caps29}\;i$ is **`276` bits** (`44` bits below `2^320`) and $\max \mathrm{mainH}$ is **`211` bits** (`109` bits below `2^320`; `FrontTotal.term_room` and `total_room` hold unconditionally without any extra `termP` premise). Every greedy split cut satisfies $\mathrm{cut} < 2^{216}$ (`\max \mathrm{cut} = 212` bits, fitting in `27` little-endian bytes).
 * **Single `finalWord r` evaluation per rate:** To prevent Lean's kernel from recomputing `finalWord r` (`30` `partialW 320` walks over `BinsData0..33` + `MinimalTable0..6`) for each `(first, z, h)` query, pass `W := finalWord r` as an evaluated `Nat` argument to one per-rate boolean checker:
 
   ```lean
@@ -133,12 +133,12 @@ Instead, observe that `rawG 29 r caps29 m h k P` (`FrontStream.lean:45`) depends
 
 $$\mathrm{rawMenu}\;\mathrm{caps}\;E\;k := \mathrm{dedup}\!\left(((E.\mathrm{filter}\;(\cdot.1 == k)).\mathrm{map}\;\mathrm{Prod.snd}).\mathrm{map}\;(\lambda x \Rightarrow (x.1, x.2.1, \mathrm{mandatory}\;\mathrm{caps}\;x.2.2.2\;x.2.2.1))\right).$$
 
-Defining the tree-merged menu collector over `FrontRoute.scatter` and `FrontMenu.addRow` (`Uniform2752FrontMenu.lean:15`):
+Defining the tree-merged menu collector over `FrontRoute.scatter` and `FrontMenu.addRow : Row → List Row → List Row` (`Uniform2752FrontMenu.lean:12–15`, using explicit `List.foldr FrontMenu.addRow init xs` since `List.foldr` takes the accumulator `init` before the input list `xs`):
 
 ```lean
 def leafMenu (caps : List Nat) (m : Nat) (E : List (BinKey × Profile)) : List FrontMenu.Row :=
-  (((keysOf E).filter fun k => k.2.1.length == m).map fun k =>
-    (rawMenu caps E k, k.2.2.2.2 * k.2.2.1)).foldr FrontMenu.addRow []
+  List.foldr FrontMenu.addRow [] (((keysOf E).filter fun k => k.2.1.length == m).map fun k =>
+    (rawMenu caps E k, k.2.2.2.2 * k.2.2.1))
 
 def routedMenu (caps : List Nat) (m : Nat) :
     Nat → List (Nat × BinKey × Profile) → List FrontMenu.Row
@@ -146,19 +146,20 @@ def routedMenu (caps : List Nat) (m : Nat) :
   | _ + 1, [] => []
   | n + 1, e :: es =>
       let out := scatter n (e :: es)
-      (routedMenu caps m n out.1).foldr FrontMenu.addRow (routedMenu caps m n out.2)
+      List.foldr FrontMenu.addRow (routedMenu caps m n out.2) (routedMenu caps m n out.1)
 ```
 
-induction on `A` using `FrontMenu.add_total` (`FrontMenu.lean:21`) gives `total f (A.foldr addRow B) = total f A + total f B` for **every** `f : Menu → Nat`, and induction on tree depth `n` together with `FrontMenu.gather_total`, `mxOf_congr`, and `extra_routed` proves simultaneously for **all** `r, col, m, h`:
+induction on `A := routedMenu caps m n out.1` using `FrontMenu.add_total` (`FrontMenu.lean:21`) gives `total f (List.foldr addRow B A) = total f A + total f B` for **every** `f : Menu → Nat`, and induction on tree depth `n` together with `FrontMenu.gather_total`, `mxOf_congr`, and `extra_routed` proves simultaneously for **all** `r, col, m, h`:
 
 $$\mathrm{extraRef}\;29\;r\;\mathrm{caps29}\;m\;h\;\mathrm{col} = \begin{cases} \mathrm{FrontMenu.total}\;(\mathrm{FrontMenu.value}\;29\;r\;m\;(h - m))\;(\mathrm{routedMenu}\;\mathrm{caps29}\;m\;14\;((\mathrm{stream}\;\mathrm{col}).\mathrm{map}\;(\mathrm{tag}\;\mathrm{code}))) & \text{if } m \le h,\\ 0 & \text{if } h < m. \end{cases}$$
 
 Using the exact `eval%` + `decide +kernel` idiom already used in `8f0409550a:src/Uniform2752RetainedSelectionTab206..227.lean`:
 
-1. **Materialize and kernel-verify the rate-independent `126`-cell (`21` cols × `6` lengths `m`) grouped menu table once** across `3` parallel column-group shards (`Cols 0..6`, `7..13`, `14..20`, `~117,400` records per shard, `< 1.5` GiB RSS per shard, **`0` bytes of literal table in `.lean` source**):
+1. **Materialize and kernel-verify the rate-independent `126`-cell (`21` cols × `6` lengths `m`) grouped menu table once** across `3` parallel column-group shards (`Cols 0..6`, `7..13`, `14..20`, `~117,400` records per shard, `< 1.5` GiB RSS per shard, **`0` bytes of literal table in `.lean` source**). Because `FrontMenu.Row = List (Nat × Nat × Int) × Nat` contains `Int` (`mandatory`) and core Lean 4 / `Mathlib.Tactic.Eval` has no default `ToExpr Int` instance, each shard opens the project's standard scoped `FastLit` (`ToExpr Int` + `ToExpr Nat`, `Uniform2752FinalPProductRankCertKFastStep.lean:81–95`):
    ```lean
    def computeMenuShard (c0 len : Nat) : List (List FrontMenu.Row) := ...
-   def menuShard0 : List (List FrontMenu.Row) := eval% computeMenuShard 0 7
+   open FastLit in
+   noncomputable def menuShard0 : List (List FrontMenu.Row) := eval% computeMenuShard 0 7
    theorem menuShard0_eq : computeMenuShard 0 7 = menuShard0 := by decide +kernel
    ```
 2. **Exact collapsed table size (`RetainedTablesFront2752.py`):** Across all `21 × 6 = 126` `(col, m)` cells, all `352,211` deletion records and `47,213` `BinKey`s collapse to **`7,949` `(Menu, weight)` rows** (`2,938` distinct `(m, Menu)` pairs referencing only **`856` distinct `(m, len, gap, c)` terms**).
@@ -179,9 +180,9 @@ Using the exact `eval%` + `decide +kernel` idiom already used in `8f0409550a:src
      `Recorded.firstRate e j false == r_(slotOf e j) && min (5 - j) 2 == first_(slotOf e j) && (Recorded.rates e j false).fronts == front_(k_(slotOf e j))`.
    * Rewriting by those three equalities reduces `Tariff.Board.frontCheck e j false` directly to `slot_bound (slotOf e j) i.val`.
 
-### 4.2 `Recorded.Tables` assembly (`Uniform2752RetainedTablesAll.lean`)
+### 4.2 ReadyList entry 49 (`RetainedFront612Ready2752.lean`) and `Recorded.Tables` assembly (`Uniform2752RetainedTablesAll.lean`)
 
-With `front_all` proved, `Recorded.Tables` and both unconditional `(1, 29)` bounds assemble in `~30` lines:
+`src/RetainedFront612Ready2752.lean` exports the ReadyList entry 49 theorem `Ready2752.RetainedFront612.checked` directly in terms of `frontNumerator r j b d := (upperRef 29 r (5 - j) b K29).getD d 0` and `(Retained.Recorded.price e j b).front d`, which is definitionally `Tariff.Board.frontCheck e j b` (`front_all`). `src/Uniform2752RetainedTablesAll.lean` then assembles `Recorded.Tables` and both unconditional `(1, 29)` bounds in `~30` lines:
 
 ```lean
 theorem tables_all : Recorded.Tables where
@@ -210,8 +211,8 @@ theorem middle_retained_1_29 :
 | `Uniform2752RetainedFrontSplits.lean` | `Alias29.Streams.decode` split payload (`17,453` B measured for `519` splits; `30,425` B measured for `796` splits + `154` targets) + `eval%` unpacker | **`18,800 – 19,400` B** (`17,453` B stream measured) | **`31,900 – 32,700` B** (`30,425` B streams measured) | `< 0.6` GiB, `< 3` s |
 | `Uniform2752RetainedFrontMenuBridge.lean` + `MenuShard0..2.lean` (`4` files) | `routedMenu` equivalence proof (`~2.2` KB) + `3` `eval%` / `decide +kernel` shards (`7` cols each, `7,949` rows total, `0` B literal tables) | **`4,400 – 6,200` B** (est.) | **`4,400 – 6,200` B** (est.) | `< 1.8` GiB/shard, `10–30` s/shard (`3` parallel workers) |
 | `Uniform2752RetainedFrontRates0..3.lean` (`4` files, `5` rates each) | Per-rate `safe_r` (`max 276 < 320` bits), `checkMainRate (finalWord r)`, `checkExtraRate` on `7,949` rows, and `split_sieve` assembly | **`6,600 – 11,500` B** (est.; `+6` KB if split into `20` 1-rate files) | **`7,500 – 13,000` B** (est.) | `< 2.5` GiB/worker, `35–95` s/worker (`4` parallel workers) |
-| `Uniform2752RetainedTablesAll.lean` | `caps29_eq`, `288`-case `b = true` check, `324`-case `slotOf` dispatch (`488` hex chars), `front_all`, `tables_all`, `first_retained_1_29`, `middle_retained_1_29` | **`3,200 – 4,800` B** (est.) | **`3,400 – 5,000` B** (est.) | `< 1.0` GiB, `< 5` s |
-| **Total new Lean to close `Recorded.Tables.front` + `Tables`** | **Closes `(1, 29)` end-to-end with `0` open premises** | **`33,000 – 41,900` B** (`33.0 – 41.9` KB; `44.3 – 53.2` KB if raw hex) | **`47,200 – 56,900` B** (`47.2 – 56.9` KB; `69.5 – 79.2` KB if raw hex) | **`< 2.5` GiB peak RSS**, `~160–420` CPU s across `8` small files |
+| `RetainedFront612Ready2752.lean` + `Uniform2752RetainedTablesAll.lean` (`2` files) | `caps29_eq`, `288`-case `b = true` check, `324`-case `slotOf` dispatch (`488` hex chars), `Ready2752.RetainedFront612.checked`, `front_all`, `tables_all`, `first_retained_1_29`, `middle_retained_1_29` | **`3,600 – 5,400` B** (est.) | **`3,800 – 5,600` B** (est.) | `< 1.0` GiB, `< 5` s |
+| **Total new Lean to close `Recorded.Tables.front` + `Tables`** | **Closes `(1, 29)` end-to-end with `0` open premises** | **`33,400 – 42,500` B** (`33.4 – 42.5` KB; `44.7 – 53.8` KB if raw hex) | **`47,600 – 57,500` B** (`47.6 – 57.5` KB; `69.9 – 79.8` KB if raw hex) | **`< 2.5` GiB peak RSS**, `~160–420` CPU s across `9` small files |
 | **Full closed Route `S2` exclusive `(1, 29)` total (over `core_50`)** | `2,445,163` B measured written `S2 + W23` + new `Tables.front` & `Tables` modules (`+ 0–25` KB reserve if `RetainedConcrete`/`RankPacking` need sharding) | **`2,478,163 – 2,512,063` B** (**`2.48 – 2.51` MB raw**; **`-26.93` to `-26.96` MB net** vs `29.44` MB baseline) | **`2,492,363 – 2,527,063` B** (**`2.49 – 2.53` MB raw**; **`-26.91` to `-26.95` MB net**) | Ready for integrated VM build + `lean4export` + `comparator` gate |
 
 ---
