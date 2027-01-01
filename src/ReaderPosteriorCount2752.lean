@@ -134,49 +134,118 @@ theorem fresh_base_factor
         rfl }
   rw [Fintype.card_congr reindex, Fintype.card_prod]
 
-/-- A uniform independent table factor remains uniform after making tickets. -/
-theorem tickets_uniform_right {I Y : Type} [Fintype I] [Fintype Y] [Nonempty Y]
-    (p : I → ℚ) (nonneg : ∀ i, 0 ≤ p i) (one : ∑ i, p i = 1)
+/-- The uniform table marginal is unchanged by the presentation of the index type. -/
+theorem tickets_uniform_right_equiv {J' I Y : Type}
+    [Fintype J'] [Fintype I] [Fintype Y] [Nonempty Y]
+    (e : J' ≃ I × Y) (p : I → ℚ)
+    (nonneg : ∀ i, 0 ≤ p i) (one : ∑ i, p i = 1)
+    (w : J' → ℚ) (shape : ∀ j, w j = p (e j).1 / Fintype.card Y)
     (good : Y → Bool) (l : Bool) :
-    let w : I × Y → ℚ := fun z => p z.1 / Fintype.card Y
-    Fintype.card {t : Tickets w // good t.1.2 = l} * Fintype.card Y =
+    Fintype.card {t : Tickets w // good (e t.1).2 = l} * Fintype.card Y =
       Fintype.card (Tickets w) * Fintype.card {y : Y // good y = l} := by
-  let w : I × Y → ℚ := fun z => p z.1 / Fintype.card Y
-  change Fintype.card {t : Tickets w // good t.1.2 = l} * Fintype.card Y =
-    Fintype.card (Tickets w) * Fintype.card {y : Y // good y = l}
   have hy : (Fintype.card Y : ℚ) ≠ 0 := by positivity
-  have w_nn (z : I × Y) : 0 ≤ w z := div_nonneg (nonneg z.1) (by positivity)
-  have full_sum (i : I) : (∑ y : Y, w (i, y)) = p i := by
-    simp only [w, Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
+  have w_nn (z : J') : 0 ≤ w z := by
+    rw [shape]
+    exact div_nonneg (nonneg _) (by positivity)
+  have full_sum (i : I) : (∑ _ : Y, p i / (Fintype.card Y : ℚ)) = p i := by
+    simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
     field_simp [hy] <;> ring
-  have w_one : (∑ z : I × Y, w z) = 1 := by
-    rw [Fintype.sum_prod_type]
+  have w_one : (∑ z : J', w z) = 1 := by
+    simp_rw [shape]
+    rw [Equiv.sum_comp e (fun z : I × Y => p z.1 / Fintype.card Y),
+      Fintype.sum_prod_type]
     simpa only [full_sum] using one
   let reindex :
-      {t : Tickets w // good t.1.2 = l} ≃
-        Σ z : I × {y : Y // good y = l}, Fin (copies w (z.1, z.2.val)) :=
-    { toFun := fun t => ⟨(t.val.1.1, ⟨t.val.1.2, t.property⟩), t.val.2⟩
-      invFun := fun x => ⟨⟨(x.1.1, x.1.2.val), x.2⟩, x.1.2.property⟩
-      left_inv := by
-        rintro ⟨⟨⟨i, y⟩, t⟩, h⟩
-        rfl
+      {t : Tickets w // good (e t.1).2 = l} ≃
+        Σ z : {z : J' // good (e z).2 = l}, Fin (copies w z.val) :=
+    { toFun := fun t => ⟨⟨t.val.1, t.property⟩, t.val.2⟩
+      invFun := fun x => ⟨⟨x.1.val, x.2⟩, x.1.property⟩
+      left_inv := by rintro ⟨⟨z, t⟩, h⟩; rfl
+      right_inv := by rintro ⟨⟨z, h⟩, t⟩; rfl }
+  let selectedIndex : {z : J' // good (e z).2 = l} ≃ I × {y : Y // good y = l} :=
+    { toFun := fun z => ((e z.val).1, ⟨(e z.val).2, z.property⟩)
+      invFun := fun z => ⟨e.symm (z.1, z.2.val), by
+        rw [e.apply_symm_apply]
+        exact z.2.property⟩
+      left_inv := fun z => Subtype.ext (e.symm_apply_apply z.val)
       right_inv := by
-        rintro ⟨⟨i, ⟨y, h⟩⟩, t⟩
-        rfl }
-  have count : (Fintype.card {t : Tickets w // good t.1.2 = l} : ℚ) =
-      ∑ i : I, ∑ y : {y : Y // good y = l}, w (i, y.val) * scale w := by
-    rw [Fintype.card_congr reindex, Fintype.card_sigma, Nat.cast_sum, Fintype.sum_prod_type]
-    simp only [Fintype.card_fin, copies_cast w w_nn]
+        rintro ⟨i, ⟨y, h⟩⟩
+        apply Prod.ext
+        · exact congrArg Prod.fst (e.apply_symm_apply (i,y))
+        · exact Subtype.ext (congrArg Prod.snd (e.apply_symm_apply (i,y))) }
+  have count : (Fintype.card {t : Tickets w // good (e t.1).2 = l} : ℚ) =
+      ∑ i : I, ∑ _ : {y : Y // good y = l}, p i / Fintype.card Y * scale w := by
+    rw [Fintype.card_congr reindex, Fintype.card_sigma, Nat.cast_sum]
+    simp only [Fintype.card_fin, copies_cast w w_nn, shape]
+    rw [← Fintype.sum_prod_type]
+    exact Equiv.sum_comp selectedIndex
+      (fun z : I × {y : Y // good y = l} => p z.1 / Fintype.card Y * scale w)
   have selected (i : I) :
-      (∑ y : {y : Y // good y = l}, w (i, y.val) * (scale w : ℚ)) =
+      (∑ _ : {y : Y // good y = l}, p i / Fintype.card Y * (scale w : ℚ)) =
         ((Fintype.card {y : Y // good y = l} : ℚ) /
           Fintype.card Y * scale w) * p i := by
-    simp only [w, Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
+    simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
     ring
   apply Nat.cast_injective (R := ℚ)
   simp only [Nat.cast_mul, count, tickets_card w w_nn w_one]
   simp_rw [selected, ← Finset.mul_sum, one, mul_one]
   field_simp [hy] <;> ring
+
+theorem tickets_uniform_right {I Y : Type} [Fintype I] [Fintype Y] [Nonempty Y]
+    (p : I → ℚ) (nonneg : ∀ i, 0 ≤ p i) (one : ∑ i, p i = 1)
+    (good : Y → Bool) (l : Bool) :
+    let w : I × Y → ℚ := fun z => p z.1 / Fintype.card Y
+    Fintype.card {t : Tickets w // good t.1.2 = l} * Fintype.card Y =
+      Fintype.card (Tickets w) * Fintype.card {y : Y // good y = l} :=
+  tickets_uniform_right_equiv (Equiv.refl _) p nonneg one _ (fun _ => rfl) good l
+
+open Uniform2752.Reader.Prep (Root)
+open Uniform2752.Reader.ForwardLeaves (forwardLeaves)
+open Uniform2752.Reuse.Mask.LogRows (Calls)
+
+private theorem rawSecret_prior (r : RawTable) (sk : SecretKey) :
+    Root.prior unpackCoefficients (r, sk) =
+      rawMass unpackCoefficients r / Fintype.card SecretKey := by
+  unfold Root.prior Root.layouts Root.fibre rawMass
+  rw [div_div_eq_div_mul, div_div_eq_div_mul]
+  congr 1 <;> ring
+
+/-- The table in the forward leaf is uniform independently of its raw and secret fields. -/
+theorem forward_ticket_table_count (D : Finset Query)
+    (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (C : Calls D)
+    (good : Tables D → Bool) (l : Bool) :
+    let L := (forwardLeaves D hb C).2.2
+    Fintype.card {t : Tickets L.p // good (L.key t.1).2.2 = l} *
+      Fintype.card (Tables D) =
+      Fintype.card (Tickets L.p) *
+        Fintype.card {y : Tables D // good y = l} := by
+  let I := (RawTable × SecretKey) × Unit
+  let p : I → ℚ := fun z => Root.prior unpackCoefficients z.1
+  let index : (forwardLeaves D hb C).1 ≃ I × Tables D :=
+    { toFun := fun z => ((z.1, z.2.1), z.2.2)
+      invFun := fun z => ⟨z.1.1, z.1.2, z.2⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+  have mass : ∑ z : I, p z = 1 := by
+    have at_raw (r : RawTable) :
+        (∑ sk : SecretKey, Root.prior unpackCoefficients (r, sk)) =
+          rawMass unpackCoefficients r := by
+      have hc : (Fintype.card SecretKey : ℚ) ≠ 0 := by positivity
+      simp only [rawSecret_prior, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+      field_simp [hc] <;> ring
+    change (∑ z : (RawTable × SecretKey) × Unit, Root.prior unpackCoefficients z.1) = 1
+    rw [Fintype.sum_prod_type]
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_unit, nsmul_eq_mul,
+      Nat.cast_one, one_mul]
+    rw [Fintype.sum_prod_type]
+    simp only [at_raw, raw_one]
+  refine tickets_uniform_right_equiv index p
+    (fun z => (Root.prior_pos unpackCoefficients z.1).le) mass
+    (forwardLeaves D hb C).2.2.p ?_ good l
+  intro z
+  change Root.prior unpackCoefficients z.1 * 1 * (1 / (Fintype.card (Tables D) : ℚ)) =
+    Root.prior unpackCoefficients z.1 / (Fintype.card (Tables D) : ℚ)
+  ring
 
 end RowFactors
 
@@ -185,5 +254,6 @@ end RowFactors
 #print axioms old_base_factor
 #print axioms fresh_base_factor
 #print axioms tickets_uniform_right
+#print axioms forward_ticket_table_count
 end
 end Uniform2752.Reader.ConcreteKernel
