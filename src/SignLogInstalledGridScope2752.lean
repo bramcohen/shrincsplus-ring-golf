@@ -68,6 +68,8 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {keys : ProbComp J}
     {K V : Type}
 
 theorem backgroundTransfer (Q N : ℕ) (rep : T.Represents keys) (law : Laws keys F)
+    [MemberTab {e // eligible F T a (scope a extra) R e} (scope a extra)]
+    (htab : ∀ u : {e // eligible F T a (scope a extra) R e}, MemberTab.tab u = u.val.2.2.1)
     (G : Background F T a (scope a extra) R K V)
     (loc : ∀ i j, (ordinaryWords F T a (scope a extra) R).localMask
       ((G.template installationSeed (scope_request a extra) installationSeed_ok).mask i j (scope a extra)))
@@ -82,8 +84,29 @@ theorem backgroundTransfer (Q N : ℕ) (rep : T.Represents keys) (law : Laws key
       logWin a Q ≤ FAILURE + castQ biasFactor * castQ (gridMean (B.score a Q)) :=
   completeTransfer F T a (scope a extra) R N installationSeed (scope_request a extra) Q rep law
     (G.template installationSeed (scope_request a extra) installationSeed_ok)
-    (G.room installationSeed (scope_request a extra) installationSeed_ok N loc) (scope_log a extra)
+    (G.room installationSeed (scope_request a extra) installationSeed_ok N htab loc) (scope_log a extra)
     complete (scope_honest a extra)
+
+/-- Transported-table variant of `backgroundTransfer` accepting `Room` directly from
+`prescribed_of_transport` / `matchedRoom2752` without requiring `MemberTab.tab u = u.val.2.2.1`. -/
+theorem backgroundTransferWith (Q N : ℕ) (rep : T.Represents keys) (law : Laws keys F)
+    [MemberTab {e // eligible F T a (scope a extra) R e} (scope a extra)]
+    (G : Background F T a (scope a extra) R K V)
+    (room : (G.template installationSeed (scope_request a extra) installationSeed_ok).room
+      (coinAt T a (scope a extra) R)
+      (originalAt T a (scope a extra) R installationSeed (scope_request a extra)) N)
+    (complete : SignerLog.sub.Completeness) :
+    ∃ back : LocalPool (Rows T a (scope a extra) R) (scope a extra) N →
+        Half → Half → Tables (scope a extra),
+      let P := G.template installationSeed (scope_request a extra) installationSeed_ok
+      let B := P.draw (coinAt T a (scope a extra) R) back
+      Nonempty {w // B.usable w} ∧
+      (Fintype.card {w // ¬ B.usable w} : ℚ) =
+        lostMass F T * Fintype.card (LocalPool (Rows T a (scope a extra) R) (scope a extra) N) ∧
+      logWin a Q ≤ FAILURE + castQ biasFactor * castQ (gridMean (B.score a Q)) :=
+  completeTransfer F T a (scope a extra) R N installationSeed (scope_request a extra) Q rep law
+    (G.template installationSeed (scope_request a extra) installationSeed_ok)
+    room (scope_log a extra) complete (scope_honest a extra)
 
 #print axioms installationSeed_ok
 #print axioms scope_log

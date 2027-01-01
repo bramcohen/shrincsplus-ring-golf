@@ -68,12 +68,13 @@ theorem activeTop {w : Trial Empty} {t : ℕ} {p : Node × Node}
 variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (rows : Member F T a D R → SignedRow V) (Q : ℕ)
+variable [MemberTab (Member F T a D R) D]
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
 
 theorem gateFields (ω : {o // (installedDraw rows Q sites back).usable o}) (i j : Half) :
     let u := indexAt rows Q sites back ω
-    let h := extend D ∅ u.val.2.2.1
+    let h := extend D ∅ (MemberTab.tab u)
     let d := (compiled rows Q u).menu
     let G := (installedDraw rows Q sites back).gate ω i j
     G.M = d.M h ∧ G.hid = d.hidden ∧ G.U = d.upper h := ⟨rfl,rfl,rfl⟩

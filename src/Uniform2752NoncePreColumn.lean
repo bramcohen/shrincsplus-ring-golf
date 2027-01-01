@@ -93,6 +93,7 @@ namespace SignedRow
 variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (rows : Member F T a D R → SignedRow V) (Q : ℕ)
+variable [MemberTab (Member F T a D R) D]
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
 
@@ -106,7 +107,7 @@ def BeforeColumns : Prop :=
   ∀ (z : carrier rows Q sites × Half × Half) (u : (installedDraw rows Q sites back).usable z.1),
     let t := indexAt rows Q sites back ⟨z.1,u⟩
     ∃ (coin : Draw) (snap : Snapshot D coin),
-      PreColumn snap hb raw release (base z) (rows t).menu t.val.2.2.1
+      PreColumn snap hb raw release (base z) (rows t).menu (MemberTab.tab t)
 
 theorem fromColumns (h : BeforeColumns rows Q sites back base hb raw release) :
     UpperRows rows Q sites back base (preBasis raw release) := by

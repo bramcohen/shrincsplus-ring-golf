@@ -40,6 +40,7 @@ section
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary CappedWriter.size} {R : Type} [Fintype R]
     (rows : Member F T a D R → Row V)
+variable [MemberTab (Member F T a D R) D]
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (n : ℕ) (back : LocalPool (Rows T a D R) D n → Half → Half → Tables D)
 

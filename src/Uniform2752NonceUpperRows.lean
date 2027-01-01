@@ -41,6 +41,7 @@ namespace SignedRow
 variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (rows : Member F T a D R → SignedRow V) (Q : ℕ)
+variable [MemberTab (Member F T a D R) D]
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
 
@@ -52,7 +53,7 @@ variable (basis : UpperBasis C) (hb : Bank.book ⊆ D)
 def UpperRows : Prop :=
   ∀ (z : carrier rows Q sites × Half × Half) (u : (installedDraw rows Q sites back).usable z.1),
     let t := indexAt rows Q sites back ⟨z.1,u⟩
-    UpperOrigin basis (base z) (rows t).menu (extend D ∅ t.val.2.2.1)
+    UpperOrigin basis (base z) (rows t).menu (extend D ∅ (MemberTab.tab t))
 
 variable (origin : UpperRows rows Q sites back base basis)
 
@@ -64,7 +65,7 @@ theorem upperAt (z : carrier rows Q sites × Half × Half)
   let B := installedDraw rows Q sites back
   let ω : {o // B.usable o} := ⟨z.1,u⟩
   let t := indexAt rows Q sites back ω
-  let h := extend D ∅ t.val.2.2.1
+  let h := extend D ∅ (MemberTab.tab t)
   let d := (compiled rows Q t).menu
   have atRow : Attached d (rows t).seed h (key z.2.1 z.2.2) (B.gate ω z.2.1 z.2.2) :=
     attachedExpanded (prepare (compiled rows Q)) sites (Q-6) back ω z.2.1 z.2.2

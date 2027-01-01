@@ -39,6 +39,7 @@ set_option synthInstance.maxHeartbeats 200000
 variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (rows : Member F T a D R → SignedRow V) (Q : ℕ)
+variable [MemberTab (Member F T a D R) D]
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q - 6) → Half → Half → Tables D)
     (inside : trialSites a Q ⊆ D)
@@ -105,6 +106,7 @@ theorem grid_agreeStep_of_issued
 theorem scannedPopulation_bridge
     {R : Type} [Fintype R] [Nonempty R] {keys : ProbComp J}
     (rows : Member F T a (PopulationScope.domain a Q) R → SignedRow Supplier.Var)
+    [MemberTab (Member F T a (PopulationScope.domain a Q) R) (PopulationScope.domain a Q)]
     (rules : RawTable → Coins → BaseRules)
     (rep : T.Represents keys)
     (room : Room (scanned Q rows rules) Q (PopulationScope.sites a Q))

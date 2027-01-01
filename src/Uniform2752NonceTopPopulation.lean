@@ -49,6 +49,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] [Nonempty R]
     {keys : ProbComp J} (Q : ℕ)
     (rows : Member F T a (domain a Q) R → SignedRow Supplier.Var)
+variable [MemberTab (Member F T a (domain a Q) R) (domain a Q)]
     (rules : RawTable → Coins → BaseRules)
 
 

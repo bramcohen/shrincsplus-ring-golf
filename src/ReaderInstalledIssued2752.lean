@@ -70,6 +70,7 @@ namespace SignedRow
 variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (rows : Member F T a D R → SignedRow V) (Q : ℕ)
+variable [MemberTab (Member F T a D R) D]
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q - 6) → Half → Half → Tables D)
     (inside : trialSites a Q ⊆ D)
@@ -82,7 +83,7 @@ def IssuedEvidence : Prop :=
     let mem := indexAt rows Q sites back ω
     let r := (rows mem).signing
     let d := (compiled rows Q mem).menu
-    let h := extend D ∅ mem.val.2.2.1
+    let h := extend D ∅ (MemberTab.tab mem)
     let w := runTrial rows Q sites back inside z
     r.selector = none ∧
     ∀ t < w.N, w.Agree t → w.Active t → IsSign w.p w.tree w.x t → r.IssuedAt d h w t

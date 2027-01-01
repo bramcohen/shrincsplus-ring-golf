@@ -42,6 +42,7 @@ open Count.Vectors (resultAt controlsOfResult)
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (rows : Member F T a D R → SignedRow Supplier.Var) (Q : ℕ)
+variable [MemberTab (Member F T a D R) D]
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
 
@@ -71,7 +72,7 @@ theorem controlReplay (hb : Bank.book ⊆ D) (visit : LiveVisits rows Q)
   let ω : {o // B.usable o} := ⟨z.1,u⟩
   let t := indexAt rows Q sites back ω
   let G := B.gate ω z.2.1 z.2.2
-  have attach : Attached (compiled rows Q t).menu (rows t).seed (extend D ∅ t.val.2.2.1)
+  have attach : Attached (compiled rows Q t).menu (rows t).seed (extend D ∅ (MemberTab.tab t))
       (key z.2.1 z.2.2) G :=
     attachedExpanded (prepare (compiled rows Q)) sites (Q-6) back ω z.2.1 z.2.2
   have keep : Keeps G D (runTrial rows Q sites back inside z).h := lastKeeps B ω z.2.1 z.2.2
@@ -91,6 +92,7 @@ open Count.Vectors (resultAt controlsOfResult)
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (input : Member F T a D R → MenuSource)
+variable [MemberTab (Member F T a D R) D]
     (reads : ∀ t, VectorReads (initialVector input t))
 
 open Physical (Slot packed)

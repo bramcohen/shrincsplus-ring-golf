@@ -42,6 +42,7 @@ namespace SignedRow
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (rows : Member F T a D R → SignedRow Supplier.Var) (Q : ℕ)
+variable [MemberTab (Member F T a D R) D]
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
 
@@ -50,7 +51,7 @@ variable {C : Type} (inside : trialSites a Q ⊆ D)
 def LiveVisits : Prop :=
   ∀ (t : Member F T a D R) (p : P), (rows t).menu.active p →
     ∀ yes : (ordinaryVector rows t).success p, ∀ o j i, yes.choose.2.2.present o j i →
-      ExaminedRank (compiled rows Q t).menu (rows t).seed (extend D ∅ t.val.2.2.1) p o j i
+      ExaminedRank (compiled rows Q t).menu (rows t).seed (extend D ∅ (MemberTab.tab t)) p o j i
 
 theorem replayAt (hb : Bank.book ⊆ D) (visit : LiveVisits rows Q)
     (recLeaf : ∀ (t : Member F T a D R) (p : P), ¬ (rows t).menu.active p →
@@ -63,7 +64,7 @@ theorem replayAt (hb : Bank.book ⊆ D) (visit : LiveVisits rows Q)
   let ω : {o // B.usable o} := ⟨z.1,u⟩
   let t := indexAt rows Q sites back ω
   let G := B.gate ω z.2.1 z.2.2
-  have attach : Attached (compiled rows Q t).menu (rows t).seed (extend D ∅ t.val.2.2.1)
+  have attach : Attached (compiled rows Q t).menu (rows t).seed (extend D ∅ (MemberTab.tab t))
       (key z.2.1 z.2.2) G :=
     attachedExpanded (prepare (compiled rows Q)) sites (Q-6) back ω z.2.1 z.2.2
   have keep : Keeps G D (runTrial rows Q sites back inside z).h := lastKeeps B ω z.2.1 z.2.2
