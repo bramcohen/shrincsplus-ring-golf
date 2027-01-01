@@ -1,18 +1,15 @@
 # Handoff: `neon-2` (`bramcohen/neon-2-census-0101`)
 
 ## Done
-- **Part 1 (Credit today's branch work in `docs/reduction/StepCensus2752.md`)**:
-  - Updated 91 rows in place with exact `branch + sha + module/theorem` evidence:
-    - `4 -> 6`: 1 row (`9.3.3` `RelatedObservedReady2752` landed on `main` @ `392d492523`).
-    - `4 -> 5`: 80 rows (48 pushed `*Ready2752` branches, `neon-2-reader-cheap-inputs` `b6e722164f`, `neon-2-reader-partial` `cdb84ff76b`, `neon-2-low-rows-terminal` `4a495fcaa1`, `neon-1-heavy-finaldate` `cf3a52a468` closing `3.4.4*`, `carbon-3-int3-signer` `1e14956398` closing `7.9*`, `int3-final-assembly` `8b0dacbaa7`).
-    - `2 -> 5`: 3 rows (`6.2.2.10` & `6.2.2.11` via `neon-1-joint-prefix` `d40fad05ed`; `6.2.2.13` via `astra-w23-m1-joint` `40a0e93077`).
-    - `2 -> 4`: 1 row (`6.2.2.12` via `carbon-2-joint-four` `77820e03d8`; `opus-b1-joint-staged` not yet pushed to `origin`).
-    - Annotated `1.6.1` (`RankCertFast` C8), `3.2` (`neon-1-heavy-s1b` `26134b76b9`), `6.2` (`astra-w23-m1-joint`), `6.3` (`neon-2-late-swap` `c86d81a51b` + `LateFast c41/c42/c43`).
+- **All 4 parts of `docs/reduction/StepCensus2752.md` update complete and pushed on `bramcohen/neon-2-census-0101`** (branched from `origin/main`, docs only):
+  - **Part 1 (`4f87979c15`)**: Credited 91 rows from today's branches (`neon-2`, `neon-1`, `carbon-2`, `carbon-3`, `astra-w23-m1-joint`, `int3-final-assembly`, `LateFast c41-c43`, `RankCertFast`, 49 pushed `*Ready2752` branches, and `main` landing `392d492523` `9.3.3`).
+  - **Part 2 (`61d63a6f36`)**: Added 18 new rows (`6.2.2.12.1–6` `pieceBound`/`HRef`/`FibreStagedModel`, `6.3.2` + `6.3.2.1` compact `Low.late` & `LateFast`, `1.1.1.11.7–9` & `1.1.1.13.4.8.6` Reader risks #1/#4/#5/#6, `10.4.6–11` R1–R4 + C5+ + C8) and struck 3 dead rows (`3.2.4.2–4` ReadyList 24–26, dead after B1-A `f137edc32d`).
+  - **Part 3 (`c21a484a28`)**: Swept 979 unique `origin/bramcohen/*` branch tips against all 2,669 stage ≤ 4 rows (264 matched rows; 263 already cited their module name in evidence, 1 newly annotated with `needs a bridge`).
+  - **Part 4 (final commit)**: Programmatically recomputed and updated header summary counts in place (`5,122` steps = `4,997` proof + `125` measurement; stage `2:1, 3:1, 4:2667, 5:1501, 6:827`; blocking C `4 -> 1`, blocking D `5 -> 2`).
 
 ## In Progress / Next Step
-- **Part 2**: Add today's new math-finding rows and strike dead rows (`pieceBound`, `HRef` soundness for M6, `FibreStagedModel` fields, compact `Low.late` route, Reader risks #1–#6, size cuts R1–R4, C5+/C8 layouts, ReadyList 24–26 dead after B1-A). Push after Part 2.
-- **Part 3**: Leftovers sweep across public `bramcohen/*` branches for stage ≤ 4 rows, recording exact gap (`identical` / `needs a bridge` / `different statement`). Push after Part 3.
-- **Part 4**: Recompute all header summary counts programmatically, push final commit, and send burn-down report + 22-input map + questions list to `primary`.
+- Waiting on `primary` relay inbox for next assignment or VM build results (`c3q12`, `c3q28`, `low-rows-terminal`, `reader-partial`, `IsolatedRunningReady2752`, `decl-shake`).
 
 ## Open Questions
-- `bramcohen/opus-b1-joint-staged` (M4, M5, M7 triple half; base fixes to `MiddleSlot`, `FrontRead`, `TripleRow`) is not on `origin` yet; need its exact pushed branch/SHA to move `6.2.2.12` from stage 4 to stage 5.
+1. `bramcohen/opus-b1-joint-staged` (M4, M5, M7 triple half; base fixes to `MiddleSlot`, `FrontRead`, `TripleRow`) is not pushed to `origin` yet — need its pushed branch + SHA to promote `6.2.2.12` from stage 4 to stage 5.
+2. Whether the 10 `Sign*` commits landed on `main` since `e5449321ed` (`SignMenuLaterSelectedHalf`, `SignLowerSlotBeforeNext`, `SignLowerMarkUnaffected`, `SignLowerMarkAwayEnd`, `SignLogReaderOwnerInputsFrame`, `SignLogReaderRetainsFrame`, `SignTailLowerSiblingLevel`, `SignLogReaderHT3SiblingWrite`, `SignLogReaderHT3NonceWrite`, `SignTailOwnerSiblingLevel`) should promote specific `7.8*` rows from stage 5 to stage 6 (currently left at stage 5 pending axiom-report mapping).

@@ -1,10 +1,10 @@
 # Proof steps for security at 2,752 bytes
 
-**5107 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
+**5122 steps** on the route from the fixed image to an unconditional security theorem and the three resource checks.
 
-**Four steps block milestone C and five block D.** Rows 6.2.2.10–13 need written proofs and independent audits. Row 6.3 needs an independently audited replacement that fits the source limit. Integrated Lean verification and resource checks remain separate.
+**1 step(s) block milestone C and 2 block D.** Row 6.3.2 (compact Low.late route) needs a written proof and independent audit; row 6.3 needs an independently audited replacement that fits the source limit. Integrated Lean verification and resource checks remain separate.
 
-**Lean coverage.** Of the 4,982 proof rows, four are at stage 2, one is at stage 3, 2,738 have an audited paper argument, 1,413 have written Lean awaiting validation on main and 826 have validated Lean on main. [Branch coverage](BranchCoverage2752.md) records an earlier mapping. A family match alone does not establish a row.
+**Lean coverage.** Of the 4,997 proof rows, 1 are at stage 2, 1 is at stage 3, 2,667 have an audited paper argument, 1,501 have written Lean awaiting validation on main and 827 have validated Lean on main. [Branch coverage](BranchCoverage2752.md) records an earlier mapping. A family match alone does not establish a row.
 
 For the owner landing at d92a4a6c3f, w8land3i and w8land3iL passed at 4af9807da8. The 31 rows promoted from stage 5 match the source on main for all 12 distinct mapped modules. Each cached object matches the original compiled file, source and trace from the job cited for its standard axiom reports. Files outside the checked roots or missing reports stay at stage 5.
 
@@ -14,11 +14,11 @@ To install the graph, use RawTable × Experiment.Seed D as the input, take the f
 
 **Run checks pending** 124 of 125 across 54 supplier and 71 submission checks. These share runs and include parent checks. Only stage 6 records completed measurements.
 
-The 4,982 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
+The 4,997 proof rows count toward A at stage 1, B at 2, C at 3 and D at 4. Measurements are separate. For C each needs a stage 2 estimate, budget and [written protocol](MeasurementProtocol2752.md).
 
 | Milestone | A | B | C | D |
 |---|---:|---:|---:|---:|
-| Blocking steps | 0 | 0 | 4 | 5 |
+| Blocking steps | 0 | 0 | 1 | 2 |
 
 ## Resource totals
 
