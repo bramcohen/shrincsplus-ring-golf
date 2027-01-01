@@ -462,7 +462,7 @@ theorem Ready2752.TipInputs.checked
 
 Opus-e1 claimed entries 1–20. Entries 31–60 use fresh files and can be taken independently. Where a proof uses a helper in another entry, its proof is local to the assigned file or taken from the pinned base.
 
-### 31. 1.1.1.9 · InstalledRows
+### 31. 1.1.1.9 · InstalledRows — claimed by neon-1
 
 Risk **med**. The consumer needs the comparison in census 1.1.1.9. Base 359600d3fd. Probe InstalledRowsReady2752. Paper on main at 1890d82ffb. [ReaderAssembly2752.md](ReaderAssembly2752.md)
 
@@ -478,7 +478,7 @@ theorem Ready2752.InstalledRows.checked
   RowsPremise D Ut Us Ub Uo
 ```
 
-### 32. 1.1.1.12.10 · BeforeTagFactor
+### 32. 1.1.1.12.10 · BeforeTagFactor — claimed by neon-1
 
 Risk **low**. The consumer needs the comparison in census 1.1.1.12.10. Base d567274d44. Probe BeforeTagFactorReady2752. Paper on main at 1890d82ffb. [TagPanels2752.md](TagPanels2752.md)
 
@@ -492,7 +492,7 @@ theorem Ready2752.BeforeTagFactor.checked
     ∀ u v b, tag u = some b → tag v = some b → read u = read v
 ```
 
-### 33. 1.1.1.13.2.3 · IdleGrid
+### 33. 1.1.1.13.2.3 · IdleGrid — claimed by neon-1
 
 Risk **low**. The consumer needs the comparison in census 1.1.1.13.2.3. Base 0254befc1. Probe IdleGridReady2752. Paper on main at 1890d82ffb. [FactoryRows2752.md](FactoryRows2752.md)
 
@@ -510,7 +510,7 @@ theorem Ready2752.IdleGrid.checked
     GridBounds F T Q z' hu Us X fee η
 ```
 
-### 34. 1.1.1.13.2.2.5 · ActiveSuffixBill
+### 34. 1.1.1.13.2.2.5 · ActiveSuffixBill — claimed by neon-1
 
 Risk **low**. The consumer needs the comparison in census 1.1.1.13.2.2.5. Base d567274d44. Probe ActiveSuffixBillReady2752. Paper on main at 1890d82ffb. [SuffixSource2752.md](SuffixSource2752.md)
 
@@ -523,7 +523,7 @@ theorem Ready2752.ActiveSuffixBill.checked
     castQ (s.rateSum g u + ind (s.marked g u)) ≤ s.bill g u
 ```
 
-### 35. 1.1.1.13.2.2 · SuffixGridSource
+### 35. 1.1.1.13.2.2 · SuffixGridSource — claimed by neon-1
 
 Risk **high**. The consumer needs the comparison in census 1.1.1.13.2.2. Base d567274d44. Probe SuffixGridSourceReady2752. Paper on main at 1890d82ffb. [SuffixSource2752.md](SuffixSource2752.md)
 
@@ -542,7 +542,7 @@ theorem Ready2752.SuffixGridSource.checked
       ∑ b, castQ (T.w b) * restAt F T Q z hu b
 ```
 
-### 36. 1.1.1.13.4.8.1 · WriterScope
+### 36. 1.1.1.13.4.8.1 · WriterScope — claimed by neon-1
 
 Risk **low**. The consumer needs the comparison in census 1.1.1.13.4.8.1. Base 0254befc1. Probe WriterScopeReady2752. Paper on main at 1890d82ffb. [TrialScope2752.md](TrialScope2752.md)
 
@@ -558,7 +558,7 @@ theorem Ready2752.WriterScope.checked
      Diff programs w.sk w.h w.p w.tree w.x (Run w.p w.tree w.x i))
 ```
 
-### 37. 1.1.1.13.4.10 · LaunchScope
+### 37. 1.1.1.13.4.10 · LaunchScope — claimed by neon-1
 
 Risk **med**. The consumer needs the comparison in census 1.1.1.13.4.10. Base 0254befc1. Probe LaunchScopeReady2752. Paper on main at 1890d82ffb. [TrialScope2752.md](TrialScope2752.md)
 
@@ -572,7 +572,7 @@ theorem Ready2752.LaunchScope.checked
     ILaunch programs w.sk w.h w.p w.tree w.x w.N w.E w.Active w.Fits
 ```
 
-### 38. 1.1.1.13.4 · ReachedWriter
+### 38. 1.1.1.13.4 · ReachedWriter — claimed by neon-1
 
 Risk **high**. The consumer needs the comparison in census 1.1.1.13.4. Base 40047e9e7. Probe ReachedWriterReady2752. Paper on main at 1890d82ffb. [TrajectoryReview2752.md](TrajectoryReview2752.md)
 
@@ -584,7 +584,7 @@ theorem Ready2752.ReachedWriter.checked
     ¬ Diff programs w.sk w.h w.p w.tree w.x (Run w.p w.tree w.x u)
 ```
 
-### 39. 1.1.1.13.4.8.4 · AgreeNext
+### 39. 1.1.1.13.4.8.4 · AgreeNext — claimed by neon-1
 
 Risk **low**. The consumer needs the comparison in census 1.1.1.13.4.8.4. Base 0254befc1. Probe AgreeNextReady2752. Paper on main at 1890d82ffb. [SelectedWriter2752.md](SelectedWriter2752.md)
 
@@ -597,7 +597,7 @@ theorem Ready2752.AgreeNext.checked
       ¬ Diff programs w.sk w.h w.p w.tree w.x (Run w.p w.tree w.x i)
 ```
 
-### 40. 1.1.1.13.4.8.5 · WriterGrid
+### 40. 1.1.1.13.4.8.5 · WriterGrid — claimed by neon-1
 
 Risk **low**. The consumer needs the comparison in census 1.1.1.13.4.8.5. Base 0254befc1. Probe WriterGridReady2752. Paper on main at 1890d82ffb. [SelectedWriter2752.md](SelectedWriter2752.md)
 
@@ -621,7 +621,7 @@ theorem Ready2752.WriterGrid.checked
       (Run (gridServiceP B.layer B.suffix ω) (B.tree ω) (B.labels ω) i)
 ```
 
-### 41. 1.1.1.13.5.7 · ReleaseJoint
+### 41. 1.1.1.13.5.7 · ReleaseJoint — claimed by neon-2
 
 Risk **high**. The consumer needs the comparison in census 1.1.1.13.5.7. Base 0254befc1. Probe ReleaseJointReady2752. Paper on main at 1890d82ffb. [ReleaseChoice2752.md](ReleaseChoice2752.md)
 
@@ -647,7 +647,7 @@ theorem Ready2752.ReleaseJoint.checked
         event P b.1 b.2 → E)
 ```
 
-### 42. 1.1.1.13.7.20 · PaidMassAverage
+### 42. 1.1.1.13.7.20 · PaidMassAverage — claimed by neon-2
 
 Risk **med**. The consumer needs the comparison in census 1.1.1.13.7.20. Base d567274d44. Probe PaidMassAverageReady2752. Paper on main at 1890d82ffb. [ProbeMass2752.md](ProbeMass2752.md)
 
@@ -665,7 +665,7 @@ theorem Ready2752.PaidMassAverage.checked
       (∑ y ∈ box E, weight E y * ∑ j, ∑ a, p y j a) * ceiling
 ```
 
-### 43. 1.1.1.13.3.8.10.1 · LocalOwnerReplace
+### 43. 1.1.1.13.3.8.10.1 · LocalOwnerReplace — claimed by neon-2
 
 Risk **high**. The consumer needs the comparison in census 1.1.1.13.3.8.10.1. Base b4e60d4d9. Probe LocalOwnerReplaceReady2752. Paper on main at 1890d82ffb. [FocusedOwner2752.md](FocusedOwner2752.md)
 
@@ -679,7 +679,7 @@ theorem Ready2752.LocalOwnerReplace.checked
     localNeed R E p s x = localNeed R E p s y
 ```
 
-### 44. 1.1.1.8.8.1 · OwnerOrder
+### 44. 1.1.1.8.8.1 · OwnerOrder — claimed by neon-2
 
 Risk **high**. The consumer needs the comparison in census 1.1.1.8.8.1. Base 230eb322a. Probe OwnerOrderReady2752. Paper on main at 1890d82ffb. [FocusedOrders2752.md](FocusedOrders2752.md)
 
@@ -702,7 +702,7 @@ theorem Ready2752.OwnerOrder.checked
     ∃ t n, Prefix image h ownerStop s t n ∧ Back l t 1
 ```
 
-### 45. 1.1.1.8.8.4 · IsolatedRunning
+### 45. 1.1.1.8.8.4 · IsolatedRunning — claimed by neon-2
 
 Risk **high**. The consumer needs the comparison in census 1.1.1.8.8.4. Base b60865b9f7. Probe IsolatedRunningReady2752. Paper on main at 1890d82ffb. [FocusedStart2752.md](FocusedStart2752.md)
 
@@ -785,7 +785,7 @@ theorem Ready2752.RetainedFront612.checked
       (Retained.Recorded.price e j b).front d := sorry
 ```
 
-### 50. 9.1.1 · GateFamilies
+### 50. 9.1.1 · GateFamilies — claimed by neon-3
 
 Risk **high**. The consumer needs the comparison in census 9.1.1. Base 54313f539. Probe GateFamiliesReady2752. Paper on main at 1890d82ffb. [CommonGate2752.md](CommonGate2752.md)
 
@@ -797,7 +797,7 @@ theorem Ready2752.GateFamilies.checked
     (m.gates n ω a s).fams = (m.data ω.1).fs (m.opening ω.1)
 ```
 
-### 51. 9.1.2 · GateColumns
+### 51. 9.1.2 · GateColumns — claimed by neon-3
 
 Risk **high**. The consumer needs the comparison in census 9.1.2. Base 54313f539. Probe GateColumnsReady2752. Paper on main at 1890d82ffb. [CommonGate2752.md](CommonGate2752.md)
 
@@ -811,7 +811,7 @@ theorem Ready2752.GateColumns.checked
     (m.gates n ω a s).bg = (m.gates n ω b t).bg
 ```
 
-### 52. 9.2.3 · PrescribedWords
+### 52. 9.2.3 · PrescribedWords — claimed by neon-3
 
 Risk **high**. The consumer needs the comparison in census 9.2.3. Base 54313f539. Probe PrescribedWordsReady2752. Paper on main at 1890d82ffb. [CommonGate2752.md](CommonGate2752.md)
 
@@ -825,7 +825,7 @@ theorem Ready2752.PrescribedWords.checked
       (m.gates n ω a s).T q = (m.gates n ω b t).T q
 ```
 
-### 53. 9.2.1 · SharedReindex
+### 53. 9.2.1 · SharedReindex — claimed by neon-3
 
 Risk **high**. The consumer needs the comparison in census 9.2.1. Base 8410d0eee. Probe SharedReindexReady2752. Paper on main at 1890d82ffb. [SharedBuilder2752.md](SharedBuilder2752.md)
 
@@ -841,7 +841,7 @@ theorem Ready2752.SharedReindex.checked
     ∀ w : MachineState, Shared l J w ↔ Shared l I w
 ```
 
-### 54. 9.4.1 · SelectedDigest
+### 54. 9.4.1 · SelectedDigest — claimed by neon-3
 
 Risk **high**. The consumer needs the comparison in census 9.4.1. Base ba6f06536. Probe SelectedDigestReady2752. Paper on main at 1890d82ffb. [SelectedResidue2752.md](SelectedResidue2752.md)
 
@@ -858,7 +858,7 @@ theorem Ready2752.SelectedDigest.checked
       Lower.label (lower l) (row y.p l) f v % Lower.divisor (lower l)
 ```
 
-### 55. 9.4.2.2 · SelectedWords
+### 55. 9.4.2.2 · SelectedWords — claimed by neon-3
 
 Risk **low**. The consumer needs the comparison in census 9.4.2.2. Base ba6f06536. Probe SelectedWordsReady2752. Paper on main at 1890d82ffb. [SelectedResidue2752.md](SelectedResidue2752.md)
 
@@ -877,7 +877,7 @@ theorem Ready2752.SelectedWords.checked
     (result x l).2 = (result y l).2
 ```
 
-### 56. 1.1.1.13.4.6.1 · GridTrialScore
+### 56. 1.1.1.13.4.6.1 · GridTrialScore — claimed by neon-2
 
 Risk **high**. The consumer needs the comparison in census 1.1.1.13.4.6.1. Base 0254befc1. Probe GridTrialScoreReady2752. Paper on main at 1890d82ffb. [RowExchange2752.md](RowExchange2752.md)
 
@@ -889,7 +889,7 @@ theorem Ready2752.GridTrialScore.checked
     (trial a Q B inside pk kept z).X = B.score a Q z.1 z.2.1 z.2.2
 ```
 
-### 57. 9.3.3 · RelatedObserved
+### 57. 9.3.3 · RelatedObserved — claimed by neon-3
 
 Risk **low**. The consumer needs the comparison in census 9.3.3. Base 54313f539. Probe RelatedObservedReady2752. Paper on main at 1890d82ffb. [TicketPaths2752.md](TicketPaths2752.md)
 
@@ -909,7 +909,7 @@ theorem Ready2752.RelatedObserved.checked
       R j (sibling r j (observed k r s)) (sibling r j (observed k r t))
 ```
 
-### 58. 9.4.3 · MixedControls
+### 58. 9.4.3 · MixedControls — claimed by neon-3
 
 Risk **high**. The consumer needs the comparison in census 9.4.3. Base 2198dedaa. Probe MixedControlsReady2752. Paper on main at 1890d82ffb. [MixedControl2752.md](MixedControl2752.md)
 
@@ -930,7 +930,7 @@ theorem Ready2752.MixedControls.checked
     n = m ∧ Vectors.SameControl a b
 ```
 
-### 59. 9.4.3.2 · InstalledControls
+### 59. 9.4.3.2 · InstalledControls — claimed by neon-3
 
 Risk **high**. The consumer needs the comparison in census 9.4.3.2. Base 2198dedaa. Probe InstalledControlsReady2752. Paper on main at 1890d82ffb. [MixedControl2752.md](MixedControl2752.md)
 
@@ -948,7 +948,7 @@ theorem Ready2752.InstalledControls.checked
     n = m ∧ Vectors.SameControl a b
 ```
 
-### 60. 8.2.5 · IssuedLocality
+### 60. 8.2.5 · IssuedLocality — claimed by neon-3
 
 Risk **low**. The consumer needs the comparison in census 8.2.5. Base 122f4b7af. Probe IssuedLocalityReady2752. Paper on main at 1890d82ffb. [IssuedStage2752.md](IssuedStage2752.md)
 
@@ -978,7 +978,7 @@ to elaborate as written, report the mismatch to primary instead of changing
 the type. Entry 67 shares row 9.1.1 with entry 50 but states a different
 fact. No entry imports another probe.
 
-### 61. 1.1.1.6.8.5 · VisitsNone
+### 61. 1.1.1.6.8.5 · VisitsNone — claimed by neon-2
 
 Risk **low**. SeparateVisits.calls for the three rows (also 1.1.1.7.8.5) is the consumer. Base a4561e219 (astra-w17-reader-calls, imports R3uCalls2752, R3uVisits2752). Probe VisitsNoneReady2752. The paper is on main at 1890d82ffb. [VisitSelector2752.md](VisitSelector2752.md)
 
@@ -996,7 +996,7 @@ theorem Ready2752.VisitsNone.checked
         ((C.ht0 b).successes t c).select v = none)
 ```
 
-### 62. 1.1.1.6.8.6 · ZeroFilter
+### 62. 1.1.1.6.8.6 · ZeroFilter — claimed by neon-2
 
 Risk **low**. Paid.recorded at the failure row is the consumer. Base a4561e219 (astra-w17-reader-calls, imports R3uCalls2752, R3uPhysical2752). Probe ZeroFilterReady2752. The paper is on main at 1890d82ffb. [VisitSelector2752.md](VisitSelector2752.md)
 
@@ -1009,7 +1009,7 @@ theorem Ready2752.ZeroFilter.checked
     (a.recorded run).zero = run ↔ ∀ t c v, run t c v → a.zero t c v
 ```
 
-### 63. 1.1.1.13.4.2 · LaunchOnDraw
+### 63. 1.1.1.13.4.2 · LaunchOnDraw — claimed by neon-2
 
 Risk **med**. Trial.I on usable rows is the consumer. Base 0254befc1 (astra-w22-nonce, imports Uniform2752NonceScope, ReaderSupply2752, Uniform2752NonceDraw). Probe LaunchOnDrawReady2752. The paper is on main at 1890d82ffb. [TrialScope2752.md](TrialScope2752.md)
 
@@ -1026,7 +1026,7 @@ theorem Ready2752.LaunchOnDraw.checked
       w.Active w.Fits) : w.I
 ```
 
-### 64. 1.1.1.13.2.2.4 · SuffixIdleFee
+### 64. 1.1.1.13.2.2.4 · SuffixIdleFee — claimed by neon-2
 
 Risk **low**. The charge on tag none is the consumer. Base 01f2b8d812 (int3-final-assembly, imports Uniform2752ReaderBill, Uniform2752ReaderSource). Probe SuffixIdleFeeReady2752. The paper is on main at 1890d82ffb. [SuffixSource2752.md](SuffixSource2752.md)
 
@@ -1038,7 +1038,7 @@ theorem Ready2752.SuffixIdleFee.checked
     sourceFee F T Q z hu tag obs service ω a r = 0
 ```
 
-### 65. 1.1.1.13.1.7 · SuffixIdleMark
+### 65. 1.1.1.13.1.7 · SuffixIdleMark — claimed by neon-2
 
 Risk **med**. The mark η on tag none is the consumer. Base 01f2b8d812 (int3-final-assembly, imports Uniform2752ReaderBill, Uniform2752ReaderSource). Probe SuffixIdleMarkReady2752. The paper is on main at 1890d82ffb. [SuffixSource2752.md](SuffixSource2752.md)
 
@@ -1050,7 +1050,7 @@ theorem Ready2752.SuffixIdleMark.checked
     ¬ sourceMark F T Q z hu tag obs service ω a r
 ```
 
-### 66. 9.1 · RowColumns
+### 66. 9.1 · RowColumns — claimed by neon-3
 
 Risk **high**. The cross-secret gate at a fixed usable exterior is the consumer. Base db06cde4d (astra-w21-measure, imports ReaderMeasureMean2752). Probe RowColumnsReady2752. The paper is on main at 1890d82ffb. [RowGate2752.md](RowGate2752.md)
 
@@ -1065,7 +1065,7 @@ theorem Ready2752.RowColumns.checked
     (m.atCell n ω a s).bg = (m.atCell n ω b t).bg
 ```
 
-### 67. 9.1.1 · UsableColumns
+### 67. 9.1.1 · UsableColumns — claimed by neon-3
 
 Risk **high**. One Deep record per usable exterior before either key half is the consumer. Base db06cde4d (astra-w21-measure, imports ReaderMeasureMean2752). Probe UsableColumnsReady2752. The paper is on main at 1890d82ffb. [RowGate2752.md](RowGate2752.md)
 
@@ -1079,7 +1079,7 @@ theorem Ready2752.UsableColumns.checked
     (m.atCell n ω.val a s).sk = key a s
 ```
 
-### 68. 9.2.3.3 · RowFamilies
+### 68. 9.2.3.3 · RowFamilies — claimed by neon-3
 
 Risk **high**. Both answers rewritten to the common family word is the consumer. Base db06cde4d (astra-w21-measure, imports ReaderMeasureMean2752). Probe RowFamiliesReady2752. The paper is on main at 1890d82ffb. [RowGate2752.md](RowGate2752.md)
 
@@ -1092,7 +1092,7 @@ theorem Ready2752.RowFamilies.checked
     (m.atCell n ω a s).fams = (m.data ω.1.1).fs (m.opening ω.1.1)
 ```
 
-### 69. 9.2.2 · GateOther
+### 69. 9.2.2 · GateOther — claimed by neon-3
 
 Risk **high**. gateOther identified extensionally off the execution path is the consumer. Base def48c692 (astra-w23-issued-import, imports Uniform2752CoupledGate). Probe GateOtherReady2752. The paper is on main at 1890d82ffb. [VisibleAnswer2752.md](VisibleAnswer2752.md)
 
@@ -1105,7 +1105,7 @@ theorem Ready2752.GateOther.checked
     gateOther F b = gateOther G c
 ```
 
-### 70. 9.2.2.5.1 · AnswerForm
+### 70. 9.2.2.5.1 · AnswerForm — claimed by neon-3
 
 Risk **low**. Direct reduction of UData.ans is the consumer. Base def48c692 (astra-w23-issued-import, imports Uniform2752CoupledGate, Uniform2752CoupledUpper). Probe AnswerFormReady2752. The paper is on main at 1890d82ffb. [VisibleAnswer2752.md](VisibleAnswer2752.md)
 
@@ -1117,7 +1117,7 @@ theorem Ready2752.AnswerForm.checked
     U.ans es q = if U.showsWord es q then some (U.W q) else none
 ```
 
-### 71. 9.2.2.5 · AnswerEq
+### 71. 9.2.2.5 · AnswerEq — claimed by neon-3
 
 Risk **high**. Both upper answers at one query across the grid is the consumer. Base def48c692 (astra-w23-issued-import, imports Uniform2752CoupledGate, Uniform2752CoupledUpper). Probe AnswerEqReady2752. The paper is on main at 1890d82ffb. [VisibleAnswer2752.md](VisibleAnswer2752.md)
 
@@ -1131,7 +1131,7 @@ theorem Ready2752.AnswerEq.checked
       (U.showsWord es q → U.W q = V.W q)
 ```
 
-### 72. 9.2.3.1 · UpperCell
+### 72. 9.2.3.1 · UpperCell — claimed by neon-3
 
 Risk **high**. TableWord at a prescribed upper cell is the consumer. Base 1af747d8e (astra-w23-issued-import, imports ReaderInstalledSource2752, ReaderGateDisj2752). Probe UpperCellReady2752. The paper is on main at 1890d82ffb. [AttachedAnswer2752.md](AttachedAnswer2752.md)
 
@@ -1147,7 +1147,7 @@ theorem Ready2752.UpperCell.checked
     ∀ es v, G.Δ.other es q v = (d.upper h).ans es q
 ```
 
-### 73. 9.2.2.5.3 · UpperPair
+### 73. 9.2.2.5.3 · UpperPair — claimed by neon-3
 
 Risk **high**. Upper answers of two attached gates with different secrets is the consumer. Base 1af747d8e (astra-w23-issued-import, imports ReaderInstalledSource2752, ReaderGateDisj2752). Probe UpperPairReady2752. The paper is on main at 1890d82ffb. [AttachedAnswer2752.md](AttachedAnswer2752.md)
 
