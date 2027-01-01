@@ -661,28 +661,49 @@ class MachineModel:
     # --- Potential & Invariant Checker (7.7.3.3.2.2 StateInv + 7.7.3.3.2.1 BudgetOK) ---
 
     def phase_reserve(self) -> int:
-        """Sub-step ordinary reserve (<= 64 * (H + 1)), strictly drops on zero-charge phase moves."""
-        depth = len(self.spine)
-        if self.point in ("rootFresh", "rootPending"):
-            return 38
+        """
+        Single pinned phaseReserve(H, m, pt) table, where m = len(self.spine) is the active
+        frame's tree depth (m = 0 at root, 1 <= m <= H at nonroot):
+          - rootFresh:              64 * H
+          - rootPending:            64 * H + 38
+          - atOffer:                64 * H
+          - childBack (m = 0):      64 * H + 34
+          - childBack (1 <= m < H): 64 * (H - m) + 42
+          - nonrootSeek:            64 * (H - m) + 51
+          - tipAt:                  64 * (H - m) + 45
+          - nonrootScan:            64 * (H - m) + 36
+          - nonrootDown:            64 * (H - m) + 18
+          - nonrootMatch:           64 * (H - m) + 18
+        """
+        m = len(self.spine)
+        B = 64 * (self.H - m)
+        if self.point == "rootFresh":
+            return 64 * self.H
+        if self.point == "rootPending":
+            return 64 * self.H + 38
         if self.point == "atOffer":
-            return 0
-        if self.point == "nonrootSeek":
-            return 64 * (self.H + 2 - depth) + 44
-        if self.point == "tipAt":
-            return 64 * (self.H + 2 - depth) + 38
-        if self.point == "nonrootDown":
-            return 64 * (self.H + 2 - depth) + 62
-        if self.point == "nonrootScan":
-            return 64 * (self.H + 2 - depth) + 29
-        if self.point == "nonrootMatch":
-            return 64 * (self.H + 2 - depth) + 20
+            return 64 * self.H
         if self.point == "childBack":
-            return 64 * (self.H + 1 - depth) + 35
+            return (64 * self.H + 34) if m == 0 else (B + 42)
+        if self.point == "nonrootSeek":
+            return B + 51
+        if self.point == "tipAt":
+            return B + 45
+        if self.point == "nonrootScan":
+            return B + 36
+        if self.point == "nonrootDown":
+            return B + 18
+        if self.point == "nonrootMatch":
+            return B + 18
         raise ValueError(f"Unknown point: {self.point}")
 
     def ordinary_needed(self) -> int:
-        """Exact remaining ordinary work potential matching SignLogCapWalkBudget2752.budget."""
+        """
+        Exact closed-form ordinary potential Phi_ord(d, a, pt, u).
+        Every ordinary cycle of every cut transition is paid strictly from Phi_ord alone:
+          cost_ord + Phi_ord(next) <= Phi_ord(curr)   (on every continuing step),
+          cost_ord                 <= Phi_ord(curr)   (on every terminal Returned step).
+        """
         sF = slots_F(self.H)
         tL = tips_L(self.H)
         tQ = tests_Q(self.H)
@@ -701,23 +722,14 @@ class MachineModel:
         rem_T = pT - used_T
         rem_I = 24500 - used_I
 
-        # Pending root chain links on rootPending (<= 256) * 38
-        chain_rem = 0
-        if self.point == "rootPending":
-            _, xs, _ = self.point_args
-            chain_rem = 38 * len(xs)
-
         credit = 206 * self.debit + 65536 * (14 - self.pad)
-        # Out of 764 * sF, 512 * rem_F pays per-slot production/root-sweep overhead;
-        # phase_reserve() <= 512 fits inside the initial 764*sF slack with > 13,000,000 cycles to spare!
         return (
             4 * rem_Q
             + 7 * rem_T
             + 2560 * rem_I
-            + 512 * rem_F
+            + 700 * rem_F
             + 2630 * rem_L
             + credit
-            + chain_rem
             + self.phase_reserve()
         )
 
@@ -929,7 +941,9 @@ class MachineModel:
         need = self.ordinary_needed() + extra_bad
         assert need <= self.budget.ordinary, f"Budget ordinary deficit: need {need} > {self.budget.ordinary}"
 
-    def pay_edge(self, tag: str, ordinary_cost: int) -> None:
+    def pay_edge(self, tag: str, ordinary_cost: int) -> Tuple[int, int]:
+        """Record pre-step Phi_ord and charge Budget; caller calls assert_phi_drop after updating state."""
+        prev_phi = self.ordinary_needed()
         old = self.budget
         fee = ticket_fee(tag, ordinary_cost)
         assert fee.fuel > 0, "Edge.step requires 0 < cost.fuel"
@@ -945,18 +959,34 @@ class MachineModel:
         assert spend_holds(old, fee, new)
         assert new.fuel < old.fuel
         self.budget = new
+        return prev_phi, ordinary_cost
+
+    def assert_phi_drop(self, token: Tuple[int, int], label: str) -> None:
+        """Check literal potential inequality using ONLY Phi_ord (no external slack)."""
+        prev_phi, cost_ord = token
+        if self.returned is not None:
+            assert cost_ord <= prev_phi, (
+                f"Terminal Phi_ord failure at {label}: cost={cost_ord} > prev_phi={prev_phi}"
+            )
+        else:
+            next_phi = self.ordinary_needed()
+            assert cost_ord + next_phi <= prev_phi, (
+                f"Potential failure at {label}: cost({cost_ord}) + next_phi({next_phi}) = "
+                f"{cost_ord + next_phi} > prev_phi({prev_phi})"
+            )
 
     # --- Cut Transitions (All 10 Cuts) ---
 
     def step_root_fresh_descend(self) -> None:
         assert self.point == "rootFresh"
         (step,) = self.point_args
-        self.pay_edge("plain", 13)
+        tok = self.pay_edge("plain", 13)
         self.spine.append(SpineWait(1, step))
         child = supplier(1, step)
         self.regs["x4"] = self.L.frame_ptr(child)
         self.point = "nonrootSeek"
         self.point_args = (child,)
+        self.assert_phi_drop(tok, "7a:rootFresh->nonrootSeek")
 
     def step_nonroot_seek(self) -> None:
         assert self.point == "nonrootSeek"
@@ -964,35 +994,39 @@ class MachineModel:
         pcs = TREE_PCS[self.H]
         if self.c[r] == self.L.cap(r):
             # Cut 1: full -> 8 cycles -> Miss -> Returned.inr
-            self.pay_edge("plain", 8)
+            tok = self.pay_edge("plain", 8)
             self.regs["pc"] = pcs["link"]
             self.regs["x10"] = 0
             self.returned = "RetryMiss"
+            self.assert_phi_drop(tok, "1a:nonrootSeek(full)->Returned")
             return
         if r >= self.L.count:
             # Nonfull tip -> 6 cycles -> tipAt (loc seek 65)
-            self.pay_edge("plain", 6)
+            tok = self.pay_edge("plain", 6)
             self.regs["pc"] = pcs["seek"] + 4 * 65
             self.point = "tipAt"
             self.point_args = (r,)
+            self.assert_phi_drop(tok, "1b-tip:nonrootSeek->tipAt")
         elif self.frame_cur[r] == 0:
             # Nonfull internal, fresh (CUR == 0) -> 18 cycles -> descend to supplier
             st = self.frame_step[r]
-            self.pay_edge("plain", 18)
+            tok = self.pay_edge("plain", 18)
             self.spine.append(SpineWait(r, st))
             child = supplier(r, st)
             self.regs["x4"] = self.L.frame_ptr(child)
             self.point = "nonrootSeek"
             self.point_args = (child,)
+            self.assert_phi_drop(tok, "1b-fresh:nonrootSeek->nonrootSeek(child)")
         else:
             # Nonfull internal, saved cursor (CUR != 0) -> 15 cycles -> nonrootScan
             st = self.frame_step[r]
             p_row = peer(r, st)
             off = (self.frame_cur[r] - self.L.base(p_row)) // 32
-            self.pay_edge("plain", 15)
+            tok = self.pay_edge("plain", 15)
             self.regs["pc"] = pcs["seek"] + 4 * 24
             self.point = "nonrootScan"
             self.point_args = (r, st, off)
+            self.assert_phi_drop(tok, "1b-saved:nonrootSeek->nonrootScan")
 
     def step_tip_save(self, limbs: Tuple[int, int], tag: int, twin_hit: bool = False) -> None:
         # Cut 2: tip (Store.leaf)
@@ -1000,7 +1034,7 @@ class MachineModel:
         (r,) = self.point_args
         pcs = TREE_PCS[self.H]
         n = self.c[r]
-        self.pay_edge("menu", 7 * n + 1838)
+        tok = self.pay_edge("menu", 7 * n + 1838)
         half0 = 0x80000 + 64 * (128 * (r - self.L.count) + 20)
         half1 = half0 + 64
         self.menu_halves_live.add(half0)
@@ -1021,6 +1055,7 @@ class MachineModel:
         self.regs["x4"] = self.L.frame_ptr(r)
         self.point = "childBack"
         self.point_args = (parent_wait.r, parent_wait.step)
+        self.assert_phi_drop(tok, "2:tipAt->childBack")
 
     def step_child_back(self, peer_hit_chain: Optional[List[int]] = None) -> None:
         # Cut 7b / 7d: childBack at loc seek 18
@@ -1029,11 +1064,12 @@ class MachineModel:
         pcs = TREE_PCS[self.H]
         if r >= 2:
             # 7d: deep child return (Parent.returnPaid: 6 cycles -> nonrootScan at off=0)
-            self.pay_edge("plain", 6)
+            tok = self.pay_edge("plain", 6)
             self.regs["pc"] = pcs["seek"] + 4 * 24
             self.regs["x4"] = self.L.frame_ptr(r)
             self.point = "nonrootScan"
             self.point_args = (r, step, 0)
+            self.assert_phi_drop(tok, "7d:childBack(deep)->nonrootScan")
         else:
             # 7b: root child return (child_return_fresh_scan 15 + scan <=13 + orient 5 / advance 4)
             sup_row = supplier(1, step)
@@ -1043,17 +1079,18 @@ class MachineModel:
             chain = list(self.heads[p_row][b_idx]) if peer_hit_chain is None else peer_hit_chain
             if not chain:
                 # Empty chain -> drained + advance_half_step (<= 33 cycles) -> rootFresh(step+1)
-                self.pay_edge("plain", 33)
+                tok = self.pay_edge("plain", 33)
                 self.frame_step[1] = step + 1
                 self.frame_cur[1] = 0
                 self.regs["pc"] = pcs["seek"]
                 self.regs["x4"] = 0x101040
                 self.point = "rootFresh"
                 self.point_args = (step + 1,)
+                self.assert_phi_drop(tok, "7b-empty:childBack(root)->rootFresh")
             else:
                 # Nonempty chain -> pop + orient (<= 34 cycles) -> atOffer
                 q, qs = chain[0], chain[1:]
-                self.pay_edge("plain", 34)
+                tok = self.pay_edge("plain", 34)
                 self.frame_cur[1] = q + 28
                 self.regs["pc"] = pcs["base"]
                 self.regs["x4"] = 0x101040
@@ -1065,6 +1102,7 @@ class MachineModel:
                     self.regs["x17"], self.regs["x18"] = q, sup_addr
                 self.point = "atOffer"
                 self.point_args = (step, qs, 0)
+                self.assert_phi_drop(tok, "7b-hit:childBack(root)->atOffer")
 
     def step_nonroot_scan(self, match_rel_index: Optional[int]) -> None:
         # Cuts 3 & 4: partner hit (paidFound) & exhaustion (paidExhausted_range)
@@ -1074,7 +1112,7 @@ class MachineModel:
         rem = width(step) - off
         if match_rel_index is None:
             # Cut 4: exhaustion after `rem` unequal comparisons (including rem == 0!)
-            self.pay_edge("plain", 13 + 4 * rem + 5)
+            tok = self.pay_edge("plain", 13 + 4 * rem + 5)
             self.swept[r] += rem
             assert self.swept[r] == tested(step + 1, 0)
             self.frame_step[r] = step + 1
@@ -1082,10 +1120,11 @@ class MachineModel:
             self.regs["pc"] = pcs["seek"]
             self.point = "nonrootDown"
             self.point_args = (r, step + 1)
+            self.assert_phi_drop(tok, "4:nonrootScan(exhaust)->nonrootDown")
         else:
             # Cut 3: partner hit at relative offset `n_skip = match_rel_index` (0 <= n_skip < rem)
             assert 0 <= match_rel_index < rem
-            self.pay_edge("plain", 13 + 4 * match_rel_index + 9)
+            tok = self.pay_edge("plain", 13 + 4 * match_rel_index + 9)
             v = match_rel_index + 1
             new_off = off + v  # NOTE: can equal width(step) when hitting the last partner!
             self.swept[r] += v
@@ -1101,16 +1140,18 @@ class MachineModel:
             self.regs["pc"] = pcs["seek"] + 4 * 90
             self.point = "nonrootMatch"
             self.point_args = (r,)
+            self.assert_phi_drop(tok, "3:nonrootScan(hit)->nonrootMatch")
 
     def step_nonroot_down(self) -> None:
         assert self.point == "nonrootDown"
         r, step = self.point_args
-        self.pay_edge("plain", 18)
+        tok = self.pay_edge("plain", 18)
         self.spine.append(SpineWait(r, step))
         child = supplier(r, step)
         self.regs["x4"] = self.L.frame_ptr(child)
         self.point = "nonrootSeek"
         self.point_args = (child,)
+        self.assert_phi_drop(tok, "4b:nonrootDown->nonrootSeek(child)")
 
     def step_nonroot_match(
         self, limbs: Tuple[int, int], tag: int, twin_hit: bool = False
@@ -1124,7 +1165,7 @@ class MachineModel:
         rem_d = self.L.remaining(r)
         if r >= 4:
             # Cut 5: deep save (Store.deep)
-            self.pay_edge("pair", 7 * n + 72)
+            tok = self.pay_edge("pair", 7 * n + 72)
             if twin_hit and n > 0:
                 old_addr = self.L.slot(r, 0)
                 self.slots[old_addr].tag_or_flag = 1  # touches +24 only!
@@ -1144,6 +1185,7 @@ class MachineModel:
             self.regs["x4"] = self.L.frame_ptr(r)
             self.point = "childBack"
             self.point_args = (parent_wait.r, parent_wait.step)
+            self.assert_phi_drop(tok, "5:nonrootMatch(deep)->childBack")
         else:
             # Cuts 6a & 6b: indexed root child (r in {2, 3})
             b_idx = tag % 128
@@ -1153,7 +1195,7 @@ class MachineModel:
             # Slots.insert writes the pending slot in arena (bump c r in Slots), then publish runs
             if accept:
                 # Cut 6a: Accept -> publish + finishOwner (1 block, 59 + 2571 = 2630 ordinary)
-                self.pay_edge("pair", 59 + 2571)
+                tok = self.pay_edge("pair", 59 + 2571)
                 self.slots[addr] = RecordSlot(
                     addr=addr,
                     depth=rem_d,
@@ -1174,12 +1216,14 @@ class MachineModel:
                 self.regs["x4"] = self.L.frame_ptr(r)
                 self.point = "childBack"
                 self.point_args = (1, parent_wait.step)
+                self.assert_phi_drop(tok, "6a:nonrootMatch(indexed_accept)->childBack(root)")
             else:
                 # Cut 6b: Reject (duplicate limb twin OR 256-chain cap) -> miss -> Returned.inr
-                self.pay_edge("pair", 59 + 2568 + 3)
+                tok = self.pay_edge("pair", 59 + 2568 + 3)
                 self.regs["pc"] = pcs["link"]
                 self.regs["x10"] = 0
                 self.returned = "RetryMiss"
+                self.assert_phi_drop(tok, "6b:nonrootMatch(indexed_reject)->Returned")
 
     def step_offer(self, status: int, drawn: bool) -> None:
         # Cuts 8a-8d & 9: callback (all 4 judge outcomes) + empty_debit miss
@@ -1188,14 +1232,15 @@ class MachineModel:
         pcs = TREE_PCS[self.H]
         if self.debit == 0:
             # Cut 9: empty_edge (0 blocks, 5 ordinary) -> Returned.inr
-            self.pay_edge("plain", 5)
+            tok = self.pay_edge("plain", 5)
             self.regs["pc"] = pcs["link"]
             self.regs["x10"] = 0
             self.returned = "RetryMiss"
+            self.assert_phi_drop(tok, "9:atOffer(empty_debit)->Returned")
             return
 
         cost_ord = 150 + (65536 if drawn else 0)
-        self.pay_edge("offer", cost_ord)
+        tok = self.pay_edge("offer", cost_ord)
         self.debit -= 1
 
         if status == 4:
@@ -1204,6 +1249,7 @@ class MachineModel:
             self.regs["pc"] = pcs["link"]
             self.regs["x10"] = 0
             self.returned = "RetryMiss"
+            self.assert_phi_drop(tok, "8b-status4:atOffer->Returned")
         elif status == 0:
             if drawn:
                 assert self.pad < 13
@@ -1213,6 +1259,7 @@ class MachineModel:
                 self.regs["pc"] = pcs["link"]
                 self.regs["x10"] = 0
                 self.returned = "RetryMiss"
+                self.assert_phi_drop(tok, "8b-last:atOffer->Returned")
             else:
                 # Cut 8a: status 0 with remaining debit -> Exit.resume restores TreeRegs -> rootPending
                 self.regs["pc"] = pcs["seek"]
@@ -1228,6 +1275,7 @@ class MachineModel:
                 self.mem_protected[0x2008] = self.mem_protected[0x100008]
                 self.point = "rootPending"
                 self.point_args = (step, xs, end_ptr)
+                self.assert_phi_drop(tok, "8a:atOffer(resume)->rootPending")
         elif status == 1:
             veto = (self.regs["x7"] == 0) and (self.regs["x26"] != 0)
             if veto:
@@ -1235,6 +1283,7 @@ class MachineModel:
                 self.regs["pc"] = pcs["link"]
                 self.regs["x10"] = 0
                 self.returned = "RetryMiss"
+                self.assert_phi_drop(tok, "8c:atOffer(veto)->Returned")
             else:
                 # Cut 8d: status 1 without Veto -> Stored.selected -> SelectedReturn!
                 # Verify full pointer trail down to MenuLinks!
@@ -1251,6 +1300,7 @@ class MachineModel:
                 self.regs["pc"] = pcs["link"]
                 self.regs["x10"] = 1
                 self.returned = "SelectedReturn"
+                self.assert_phi_drop(tok, "8d:atOffer(select)->SelectedReturn")
         else:
             raise ValueError(f"Invalid callback status {status}")
 
@@ -1261,17 +1311,18 @@ class MachineModel:
         pcs = TREE_PCS[self.H]
         if not xs:
             # Empty remaining chain -> advance_half_step (<= 37 cycles) -> rootFresh(step+1)
-            self.pay_edge("plain", 37)
+            tok = self.pay_edge("plain", 37)
             self.frame_step[1] = step + 1
             self.frame_cur[1] = 0
             self.regs["pc"] = pcs["seek"]
             self.regs["x4"] = 0x101040
             self.point = "rootFresh"
             self.point_args = (step + 1,)
+            self.assert_phi_drop(tok, "7c-empty:rootPending->rootFresh")
         else:
-            # Nonempty remaining chain -> pop + orient (<= 38 cycles, paid by 56 from debit_resume!) -> atOffer
+            # Nonempty remaining chain -> pop + orient (<= 38 cycles) -> atOffer
             q, qs = xs[0], xs[1:]
-            self.pay_edge("plain", 38)
+            tok = self.pay_edge("plain", 38)
             sup_row = supplier(1, step)
             sup_addr = self.L.slot(sup_row, step // 2)
             self.frame_cur[1] = q + 28
@@ -1283,6 +1334,7 @@ class MachineModel:
                 self.regs["x17"], self.regs["x18"] = q, sup_addr
             self.point = "atOffer"
             self.point_args = (step, qs, end_ptr)
+            self.assert_phi_drop(tok, "7c-hit:rootPending->atOffer")
 
 
 def produce_one_record_in_subtree(
@@ -1318,7 +1370,66 @@ def produce_one_record_in_subtree(
             raise AssertionError(f"Unexpected point {m.point}")
 
 
+def verify_all_20_potential_inequalities() -> None:
+    """
+    Exhaustively verify the 20 closed-form inequalities `cost + Phi(next) <= Phi(curr)`
+    (and `cost <= Phi(curr)` on terminal exits) across all H in {4, 5, 6} and all valid m,
+    using ONLY Phi_ord (zero external slack).
+    """
+    for H in (4, 5, 6):
+        # Initiality: Phi_ord(empty, rootFresh 0, t0) <= (budget H).ordinary
+        m0 = MachineModel(H)
+        assert m0.ordinary_needed() <= initial_budget(H).ordinary
+        assert initial_budget(H).ordinary - m0.ordinary_needed() == 64 * (slots_F(H) - H)
+
+        def pr(pt: str, m: int) -> int:
+            B = 64 * (H - m)
+            table = {
+                "rootFresh": 64 * H,
+                "rootPending": 64 * H + 38,
+                "atOffer": 64 * H,
+                "childBack": (64 * H + 34) if m == 0 else (B + 42),
+                "nonrootSeek": B + 51,
+                "tipAt": B + 45,
+                "nonrootScan": B + 36,
+                "nonrootDown": B + 18,
+                "nonrootMatch": B + 18,
+            }
+            return table[pt]
+
+        # Root transitions (m = 0 <-> m = 1)
+        assert 13 + pr("nonrootSeek", 1) <= pr("rootFresh", 0)                 # 7a
+        assert 2630 + pr("childBack", 0) <= 2560 + 700 + pr("nonrootMatch", 1) # 6a
+        assert 2630 <= 2560 + 700 + pr("nonrootMatch", 1)                      # 6b terminal
+        assert 33 + pr("rootFresh", 0) <= pr("childBack", 0)                   # 7b-empty
+        assert 34 + pr("atOffer", 0) <= pr("childBack", 0)                     # 7b-hit
+        # 8a: cost = offerCost; credit_u - credit_t = offerCost + 56
+        assert pr("rootPending", 0) <= 56 + pr("atOffer", 0)                   # 8a
+        assert 38 + pr("atOffer", 0) <= pr("rootPending", 0)                   # 7c-hit
+        assert 37 + pr("rootFresh", 0) <= pr("rootPending", 0)                 # 7c-empty
+        assert 5 <= pr("atOffer", 0)                                           # 9 empty_edge
+
+        # Nonroot transitions across all depths 1 <= m <= H
+        for m in range(1, H + 1):
+            assert 8 <= pr("nonrootSeek", m)                                   # 1a full terminal
+            if m == H:
+                assert 6 + pr("tipAt", H) <= pr("nonrootSeek", H)              # 1b-tip
+                # 2 tip save: 7*c cancels 7*Delta(U_T); remaining: 1838 + childBack(H-1) <= 2630 + 700 + tipAt(H)
+                assert 1838 + pr("childBack", H - 1) <= 2630 + 700 + pr("tipAt", H)
+            if m < H:
+                assert 18 + pr("nonrootSeek", m + 1) <= pr("nonrootSeek", m)   # 1b-fresh
+                assert 15 + pr("nonrootScan", m) <= pr("nonrootSeek", m)       # 1b-saved
+                assert 6 + pr("nonrootScan", m) <= pr("childBack", m)          # 7d deep return
+                assert 18 + pr("nonrootMatch", m) <= pr("nonrootScan", m)      # 3 partner hit (4*v cancels 4*Delta U_Q)
+                assert 18 + pr("nonrootDown", m) <= pr("nonrootScan", m)       # 4 exhaustion (4*rem cancels 4*Delta U_Q)
+                assert 18 + pr("nonrootSeek", m + 1) <= pr("nonrootDown", m)   # 4b internal descent
+            if 2 <= m < H:
+                # 5 deep save: 7*c cancels 7*Delta(U_T); remaining: 72 + childBack(m-1) <= 700 + nonrootMatch(m)
+                assert 72 + pr("childBack", m - 1) <= 700 + pr("nonrootMatch", m)
+
+
 def run_suite_L4() -> str:
+    verify_all_20_potential_inequalities()
     cuts_exercised: Set[str] = set()
 
     for H in (4, 5, 6):
@@ -1587,7 +1698,7 @@ def run_suite_L4() -> str:
 
     return (
         f"PASS (All {len(expected_cuts)}/26 cuts & sub-branches executed across H = 4, 5, 6; "
-        f"StateInv, BudgetOK, Spend, and strict Budget.fuel descent verified on every step)"
+        f"literal cost + Phi_ord(next) <= Phi_ord(curr) verified using ONLY Phi_ord at every step)"
     )
 
 
@@ -1725,7 +1836,28 @@ def run_suite_L5() -> str:
 
     expect_ablation_failure("Trap 3 (probesT excludes depth-1 rows 2 & 3)", ablate_probesT_depth1)
 
-    return "PASS (All 8/8 non-tautological ablations deterministically falsified)"
+    # 9. Ablation 9: mutating phase_reserve to under-fund scan->match (only +9 drop instead of +18)
+    # immediately fails literal `cost + Phi_ord(next) <= Phi_ord(curr)` at Cut 3!
+    def ablate_phase_reserve_drop() -> None:
+        m = MachineModel(4)
+        serial = [120]
+        m.step_root_fresh_descend()
+        # Monkey-patch phase_reserve on this instance to the broken (+29 -> +20) scan/match offsets
+        orig_pr = m.phase_reserve
+
+        def bad_pr() -> int:
+            if m.point == "nonrootScan":
+                return 64 * (m.H - len(m.spine)) + 29
+            if m.point == "nonrootMatch":
+                return 64 * (m.H - len(m.spine)) + 20
+            return orig_pr()
+
+        m.phase_reserve = bad_pr  # type: ignore[method-assign]
+        produce_one_record_in_subtree(m, 2, serial, force_tag=5)
+
+    expect_ablation_failure("Literal cost + Phi_ord(next) <= Phi_ord(curr) on Cut 3", ablate_phase_reserve_drop)
+
+    return "PASS (All 9/9 non-tautological ablations deterministically falsified)"
 
 
 def main() -> int:
@@ -1735,7 +1867,7 @@ def main() -> int:
         ("L2 (Spatial Disjointness & Arena Map)", run_suite_L2),
         ("L3 (8,006-Word RV64 Binary Cut Decode)", run_suite_L3),
         ("L4 (Executable All-26-Cuts Machine)", run_suite_L4),
-        ("L5 (8-Way Non-Tautological Ablations)", run_suite_L5),
+        ("L5 (9-Way Non-Tautological Ablations)", run_suite_L5),
     ]
     print(f"=== Running falsify_owner_walk_live.py against {BASELINE[:10]} ===")
     for name, fn in suites:
