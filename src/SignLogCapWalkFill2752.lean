@@ -18,7 +18,7 @@ variable {s entry : MachineState} {o i k : Nat} {q : Hash}
 
 theorem fillPrice (r : Input o i k s) (hp : s.pc = 0x6e30)
     (key : s.getReg .x8 = w k) (hn : ∀ j < 2, nonce s k j < 5)
-    (hd : ∀ j < 2, degree s j ≤ 7) (frozen : Frozen entry s) (cache : CacheOK q entry s)
+    (hd : ∀ j < 2, degree s j ≤ 7) (frozen : Frozen entry s) (act : o < 2^(entry.getMem 4376).toNat) (cache : CacheOK q entry s)
     (cold : s.getMem (half o i k+56) = 0) :
     ∃ t, Leg q s t 24 855 ∧ Filled o i k s t ∧
       CacheOK q entry t ∧ Retained s t := by
@@ -57,7 +57,7 @@ theorem fillPrice (r : Input o i k s) (hp : s.pc = 0x6e30)
       exact livec
   have h := hb.trans hc
   obtain ⟨t,et,pt,ht,links,flag,okt,kt⟩ := halfPrice (ra.keep h) pc' (deg _ (by decide))
-    (fb.move hc.mem.frame r.ho) okc cc p live
+    (fb.move hc.mem.frame r.ho) act okc cc p live
   have both := h.trans ht
   refine ⟨t,((pre.trans eb).trans ec).trans et,
     ⟨pt,?_,(ma.trans both.mem).frame,ma.trans both.mem,both.head.trans head,

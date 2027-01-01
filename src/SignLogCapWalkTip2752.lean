@@ -95,11 +95,11 @@ private theorem priceResult (e : Entry s p f a n) (b : Back q s u v p f a n)
     exact (keep z sep (by omega) old).trans (b.mem z out (by omega))
 
 
-theorem menuPrice (e : Entry s p f a n) (frozen : Frozen entry s) (cache : CacheOK q entry s) :
+theorem menuPrice (e : Entry s p f a n) (frozen : Frozen entry s) (act : (args s f a n).owner.toNat < 2^(entry.getMem 4376).toNat) (cache : CacheOK q entry s) :
     ∃ u t, Leg q s t 49 (7*n+1838) ∧ u.pc = 0x6f60 ∧
       u.getMem 4320 = entry.getMem 4320 ∧ Halves q entry s u (args s f a n) ∧
       Result q s u t p f a n ∧ CacheOK q entry t ∧ Retained s t ∧ Silent u t := by
-  obtain ⟨u,v,pre,pc,pos,halves,back,ok,keep,postMenu⟩ := frontPrice e frozen cache
+  obtain ⟨u,v,pre,pc,pos,halves,back,ok,keep,postMenu⟩ := frontPrice e frozen act cache
   obtain ⟨t,post,done⟩ := Installed.finishUnit q e.site e.site.code_at back.toReturned
   have silent : Silent v t := by
     apply Silent.outside

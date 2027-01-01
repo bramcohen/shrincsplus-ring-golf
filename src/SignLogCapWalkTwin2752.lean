@@ -50,18 +50,20 @@ theorem tipPair (lo : 2 ≤ i) (room : c i < L.cap i) (limit : f < 0x104000)
 
 theorem Slots.tip (a : Slots (AtDepth L c depth) s) (lo : 2 ≤ i)
     (room : c i < L.cap i) (leaf : depth i = 0) (limit : f < 0x104000)
-    (e : Entry s p f (L.base i) (c i)) (frozen : Frozen entry s) (cache : CacheOK q entry s) :
+    (e : Entry s p f (L.base i) (c i)) (frozen : Frozen entry s)
+    (act : (args s f (L.base i) (c i)).owner.toNat < 2^(entry.getMem 4376).toNat) (cache : CacheOK q entry s) :
     ∃ u t, Leg q s t 49 (7*c i+1838) ∧ Result q s u t p f (L.base i) (c i) ∧
       CacheOK q entry t ∧ Frozen entry t ∧ Retained s t ∧
       Slots (AtDepth L (LogHeads.Bucket.Site.ChildInsert.Layout.bump c i) depth) t := by
-  obtain ⟨u,t,leg,_,_,halves,r,ok,keep,silent⟩ := Signer.OwnerMenu.menuPrice e frozen cache
+  obtain ⟨u,t,leg,_,_,halves,r,ok,keep,silent⟩ := Signer.OwnerMenu.menuPrice e frozen act cache
   have span := L.range lo room
   have pos : (w (L.slot i (c i))).toNat = L.slot i (c i) := by
     rw [w,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
   refine ⟨u,t,leg,r,ok,r.frozen e frozen,keep,
-    a.bumpAt keep lo room pos (fun _ used => tipPair lo room limit e r used) ?_⟩
+    a.bumpAt keep lo room pos (fun _ used => tipPair lo room limit e r used)
+      ((r.frozen e frozen 4376 (.inl (by decide))).trans (frozen 4376 (.inl (by decide))).symm) ?_⟩
   rw [leaf,ChildrenAt]
-  apply r.liveTip e
+  apply r.liveTip e (by rw [r.frozen e frozen 4376 (.inl (by decide))]; exact act)
   intro j hj
   rw [silent.flags _ (halves j hj).2.1]
   exact (halves j hj).2.2

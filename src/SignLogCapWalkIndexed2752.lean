@@ -45,7 +45,7 @@ theorem Slots.insert (a : Slots (AtDepth L c depth) s) (lo : 2 ≤ i)
   have tail := (cutTag fresh valid).2
   refine ⟨t,run,ins,fresh,key,cutReady fresh receipt same ready,same.silent.cache cache,
     same.frozen fr,same,address,by rw [address]; exact tail,
-    a.bumpAt keep.keep lo room pos keep.pair ?_⟩
+    a.bumpAt keep.keep lo room pos keep.pair keep.height ?_⟩
   have lv := (a.valid _ _ left).2.1
   have rv := (a.valid _ _ right).2.1
   have links := pairLinks (t := t) fresh rfl (by omega) (by omega)

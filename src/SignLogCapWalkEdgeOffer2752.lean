@@ -1,11 +1,15 @@
 import SignLogCapWalkEdgeRoot2752
 import SignLogCapWalkPay2752
 import SignLogCapWalkDescent2752
+import SignLogCapWalkCallback2752
 
-/-! The offer cut of the owner walk (CERT.8.2.4.6 of docs/reduction/Carbon3OwnerWalkLive.md),
-first part: the empty debit exit, and the selected exit of a paid offer. The
-pair registers at `atOffer` are slots at the offer depth, so `Slots.stored`
-and `Stored.selected` give the typed return.
+/-! The offer cut of the owner walk (CERT.8.2.4.6 of docs/reduction/Carbon3OwnerWalkLive.md).
+With no count left the walk leaves through the empty debit. Otherwise it
+pays one offer. The pair registers at `atOffer` are slots at the offer
+depth, so `Slots.stored` and `Stored.selected` give the typed return of a
+selected reply. A refused reply resumes at the root seek: the live
+predicate crosses the callback by `SignLogCapWalkCallback2752`, and the
+offer credit pays the pending reserve.
 
 Hypotheses: none beyond the live predicate of the cut being left. -/
 namespace Alias29.U2752.LogCap.OwnerWalk
@@ -53,7 +57,7 @@ theorem offer_selected {v : BitVec 256} {t : MachineState}
   obtain ⟨_, _, _, _, _, left, right⟩ := cut
   obtain ⟨n, row⟩ := ret.row
   exact Stored.selected (Slots.stored (k := Signer.Scan.PathWire.profile p) phys.store.slots
-      left right) ret.header row ret.path (Slots.menu phys.store.slots phys.cache) done back
+      left right) ret.header row ret.path (Slots.menu phys.store.slots phys.cache (phys.frozen 4376 (.inl (by decide)))) done back
 
 /-- The pair at an offer is a pair of entries. -/
 theorem offer_pair (phys : Physical (height p) q t₀ a u)
@@ -69,6 +73,32 @@ theorem offer_room {b : Budget} (ok : OK (height p).value.toNat (usage (height p
   simp only [phi, reserve, usage, credit] at w ⊢
   omega
 
+/-- The offer edge (CERT.8.2.4.6). -/
+theorem edge_offer {b : Budget}
+    (phys : Physical (height p) q t₀ a u) (ret : Retained z tree q mark fs i j p t₀ u)
+    (offer : OfferRegs t₀ u)
+    (cut : At (height p) (ownerTree p) (ownerTop p) a u (.atOffer step xs e))
+    (ok : OK (height p).value.toNat (usage (height p) a u)
+      (reserve (height p).value.toNat 0 .atOffer) b) :
+    Edge q (Returned z tree q mark fs i j p) (LiveAt z tree q mark fs i j p t₀) b u := by
+  by_cases empty : count u = 0
+  · exact edge_offer_empty ret offer cut ok empty
+  have pc := cut.2.1
+  refine paid_edge ret.retry (ownerTree_link p) offer.stack offer.ctrl ret.link pc
+    (offer_pair phys cut) ret.offers empty ret.padLt ok.2.2.1 (offer_room ok)
+    (fun t done _ back _ => offer_selected phys ret cut done back) ?_
+  intro t done go retry small cnt pay
+  refine ⟨a, .rootPending step xs e, phys.callback done, ret.callback done retry small,
+    by rw [if_neg (by simp [Cut.isOffer])]; exact TreeRegs.callback ret offer done go,
+    At.callback offer cut done go, ?_⟩
+  obtain ⟨o1, o2, o3, o4⟩ := ok
+  refine ⟨o1, o2, ?_, ?_⟩
+  · simp only [afterOffer, usage] at o3 ⊢
+    omega
+  · simp only [afterOffer, usage, phi, reserve, Cut.depth, Cut.phase, credit] at o4 pay ⊢
+    omega
+
+#print axioms edge_offer
 #print axioms edge_offer_empty
 #print axioms offer_selected
 #print axioms offer_pair

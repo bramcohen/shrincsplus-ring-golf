@@ -31,7 +31,8 @@ theorem Store.cursor (a : Store h s c) (lo : 2 ≤ j) (hi : j < 2*h.count)
     omega
   have frame := fixed.framePool ((childLayout h).used_pool c)
   exact ⟨⟨a.placed.cursor lo hi mem,a.fields.move small (fun z _ _ _ ne => mem z ne),
-    a.slots.move (frameSilent frame).keep (fun _ x hx => frame.pair x hx.used)⟩,fixed⟩
+    a.slots.move (frameSilent frame).keep (fun _ x hx => frame.pair x hx.used)
+      (fixed 4376 (by unfold fixedAddr; decide))⟩,fixed⟩
 
 theorem Store.kept (a : Store h s c) (same : TopSeek.Kept s t)
     (ready : ChildReady s) (fr : Frozen entry s) (cache : CacheOK q entry s) :

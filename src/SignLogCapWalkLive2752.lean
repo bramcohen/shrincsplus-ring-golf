@@ -7,6 +7,7 @@ import SignLogCapFreshDraw2752
 import SignLogCapLowerSuffix2752
 import SignOwnerHitEntry
 import SignLogCapChildAtRow2752
+import SignLogCapWalkReentry2752
 
 /-! The live invariant of the owner walk. See
 docs/reduction/Carbon3OwnerWalkLive.md, section 1.3 (definitions) and
@@ -15,7 +16,10 @@ section 2.1 (the budget hook).
 A live state is a ghost account `a`, a cut `x`, and the machine
 state `u`, such that
 * `Physical`: the store holds the account, both root-child head banks
-  list its rows 2 and 3, the menu cache and frozen words are intact;
+  list its rows 2 and 3, the menu cache and frozen words are intact
+  against `entryAt t₀ u` (the start state with the current refusal
+  counter, which the offer callback advances), and the depth word of
+  the start state is the height;
 * `Retained`: the retry record, link, header, decode row, ring path,
   offer table, saved position, PAD below 14;
 * the registers of a tree cut (`TreeRegs`) or of the offer cut
@@ -34,7 +38,7 @@ open Signer.Scan.Stores.Owner.LogRows (childLayout remaining)
 open Signer.Scan.Stores.OwnerOffer (count)
 open Signer.Scan.Attached.Route (height)
 open LogHeads.Bucket.Site (ChildReady)
-open LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen)
+open LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen entryAt)
 open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
 open OwnerStart (Retry Returned Source Start)
@@ -138,8 +142,9 @@ structure Physical (h : Height) (q : Hash) (t₀ : MachineState) (a : Account)
     (RowUsed h a.c 2) ps ends
   heads3 : ∃ ps ends, Heads u (LogHeads.Bucket.Site.head ((childLayout h).limit 3))
     (RowUsed h a.c 3) ps ends
-  cache : CacheOK q t₀ u
-  frozen : Frozen t₀ u
+  cache : CacheOK q (entryAt t₀ u) u
+  frozen : Frozen (entryAt t₀ u) u
+  depth : t₀.getMem 4376 = h.value
 
 /-- The machine facts of one cut. -/
 def At (h : Height) (l : Signer.Scan.Stores.OwnerOffer.Tree) (top : Nat) (a : Account)

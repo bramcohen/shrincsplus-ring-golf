@@ -17,7 +17,7 @@ open Signer.Scan.Stores.Owner.LogRows (childLayout)
 open Signer.Scan.Stores.OwnerOffer (count)
 open LogHeads.Bucket.Site (head)
 open LogHeads.Append (pointer)
-open LogHeads.Bucket.Site.ChildInsert (frameSilent readyStep)
+open LogHeads.Bucket.Site.ChildInsert (frameSilent readyStep entryAt_congr)
 open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
 open OwnerStart (Retry)
@@ -105,14 +105,17 @@ theorem Physical.cursor (phys : Physical h q t₀ a u) (lo : 2 ≤ r) (hi : r < 
   obtain ⟨bc, bs⟩ := b
   dsimp only at same
   subst same
+  have fz : ∀ x : Word, (x.toNat < 0x1928 ∨ (0x44000 ≤ x.toNat ∧ x.toNat < 0x48000) ∨
+      0x800000 ≤ x.toNat) → t.getMem x = u.getMem x := fun x hx => w.far small (by omega)
+  have pad : t.getMem 0x18f8 = u.getMem 0x18f8 := fz 0x18f8 (.inl (by decide))
   refine ⟨valid, next, ⟨ps2, e2, h2.move (fun k => w.ptr small (head_low 2 le_rfl (by omega) k))
       (fun x hx => w.ptr small (link_nat (used_nat le_rfl (by omega) hx).1
         (used_nat le_rfl (by omega) hx).2))⟩,
     ⟨ps3, e3, h3.move (fun k => w.ptr small (head_low 3 (by omega) le_rfl k))
       (fun x hx => w.ptr small (link_nat (used_nat (by omega) le_rfl hx).1
         (used_nat (by omega) le_rfl hx).2))⟩,
-    (frameSilent (fixed.framePool ((childLayout h).used_pool a.c))).cache phys.cache,
-    fun x hx => (w.far small (by omega)).trans (phys.frozen x hx)⟩
+    by rw [entryAt_congr pad]; exact (frameSilent (fixed.framePool ((childLayout h).used_pool a.c))).cache phys.cache,
+    by rw [entryAt_congr pad]; exact fun x hx => (fz x hx).trans (phys.frozen x hx),phys.depth⟩
 
 theorem frame_word_ne {i j : Nat} (hi : i < 128) (hj : j < 128) {o : Nat} (ho : o < 64)
     (ne : o ≠ 24) : framePtr i + BitVec.ofNat 64 o ≠ framePtr j + 24 := by
@@ -157,7 +160,8 @@ theorem Store.anyCursor {c : Nat → Nat} {j : Nat} (a : Store h u c) (lo : 1 �
     omega
   have frame := fixed.framePool ((childLayout h).used_pool c)
   exact ⟨⟨placed_anyCursor a.placed lo hi mem, a.fields.move small (fun z _ _ _ ne => mem z ne),
-    a.slots.move (frameSilent frame).keep (fun _ x hx => frame.pair x hx.used)⟩,fixed⟩
+    a.slots.move (frameSilent frame).keep (fun _ x hx => frame.pair x hx.used)
+      (fixed 4376 (by unfold LogHeads.Bucket.Site.fixedAddr; decide))⟩,fixed⟩
 
 /-- `Physical.cursor` for any frame, the root's included. -/
 theorem Physical.anyCursor (phys : Physical h q t₀ a u) (lo : 1 ≤ r) (hi : r < 2*h.count)
@@ -170,14 +174,17 @@ theorem Physical.anyCursor (phys : Physical h q t₀ a u) (lo : 1 ≤ r) (hi : r
   obtain ⟨bc, bs⟩ := b
   dsimp only at same
   subst same
+  have fz : ∀ x : Word, (x.toNat < 0x1928 ∨ (0x44000 ≤ x.toNat ∧ x.toNat < 0x48000) ∨
+      0x800000 ≤ x.toNat) → t.getMem x = u.getMem x := fun x hx => w.far small (by omega)
+  have pad : t.getMem 0x18f8 = u.getMem 0x18f8 := fz 0x18f8 (.inl (by decide))
   refine ⟨valid, next, ⟨ps2, e2, h2.move (fun k => w.ptr small (head_low 2 le_rfl (by omega) k))
       (fun x hx => w.ptr small (link_nat (used_nat le_rfl (by omega) hx).1
         (used_nat le_rfl (by omega) hx).2))⟩,
     ⟨ps3, e3, h3.move (fun k => w.ptr small (head_low 3 (by omega) le_rfl k))
       (fun x hx => w.ptr small (link_nat (used_nat (by omega) le_rfl hx).1
         (used_nat (by omega) le_rfl hx).2))⟩,
-    (frameSilent (fixed.framePool ((childLayout h).used_pool a.c))).cache phys.cache,
-    fun x hx => (w.far small (by omega)).trans (phys.frozen x hx)⟩
+    by rw [entryAt_congr pad]; exact (frameSilent (fixed.framePool ((childLayout h).used_pool a.c))).cache phys.cache,
+    by rw [entryAt_congr pad]; exact fun x hx => (fz x hx).trans (phys.frozen x hx),phys.depth⟩
 
 theorem Retained.cursor (ret : Retained z tree q mark fs i j p t₀ u) (hi : r < 128)
     (w : OneWord r u t) : Retained z tree q mark fs i j p t₀ t := by

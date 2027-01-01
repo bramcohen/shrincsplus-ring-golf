@@ -20,6 +20,7 @@ set_option maxHeartbeats 1600000
 variable {q : Hash} {entry s t : MachineState} {g : Args}
 
 theorem CacheOK.physicalLinks (ok : CacheOK q entry t) (v : Valid g) (bounds : Bounds g s)
+    (act : g.owner.toNat < 2^(entry.getMem 4376).toNat)
     (hx : t.getReg .x17 = g.dest)
     (hl : t.getWord32 (g.link 0) = (Stores.Cached.ptr g s 0).truncate 32)
     (hr : t.getWord32 (g.link 1) = (Stores.Cached.ptr g s 1).truncate 32)
@@ -34,7 +35,7 @@ theorem CacheOK.physicalLinks (ok : CacheOK q entry t) (v : Valid g) (bounds : B
   let i : Fin 2 := ⟨if Row.half.side t then 1 else 0,by split <;> decide⟩
   have selected : half t = Signer.MenuMiss.half o i (index i) :=
     Stores.Menu.half_selected v bounds hx hl hr
-  have links := (ok _ (ready i)).2
+  have links := (ok (.halfKey o i (index i)) act (ready i)).2
   simp only [Key.linked] at links
   have nn (j : Nat) (hj : j < 2) : nonce entry (index i) j < 5 :=
     (links.2 ⟨j,hj⟩).1

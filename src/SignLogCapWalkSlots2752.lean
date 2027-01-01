@@ -27,23 +27,26 @@ variable {s t entry : MachineState} {P Q : Nat → Word → Prop} {q : Hash}
 theorem Slots.moveOne (a : Slots P s) (keep : Retained s t)
     (extend : ∀ j x, P j x → Q j x)
     (pair : ∀ j x, P j x → t.getMem (x+16) = s.getMem (x+16))
+    (height : t.getMem 4376 = s.getMem 4376)
     (j : Nat) (x : Word) (old : P j x) : ChildrenAt Q t x j := by
   have h := a.links j x old
   cases j with
-  | zero => exact LiveTip.move h keep (pair _ _ old)
+  | zero => exact LiveTip.move h keep height (pair _ _ old)
   | succ j =>
     rw [ChildrenAt,Lower.children,pair _ _ old]
     rw [ChildrenAt,Lower.children] at h
     exact ⟨extend _ _ h.1,extend _ _ h.2⟩
 
 theorem Slots.move (a : Slots P s) (keep : Retained s t)
-    (pair : ∀ j x, P j x → t.getMem (x+16) = s.getMem (x+16)) : Slots P t :=
-  ⟨a.valid,a.moveOne keep (fun _ _ h => h) pair⟩
+    (pair : ∀ j x, P j x → t.getMem (x+16) = s.getMem (x+16))
+    (height : t.getMem 4376 = s.getMem 4376) : Slots P t :=
+  ⟨a.valid,a.moveOne keep (fun _ _ h => h) pair height⟩
 
 theorem Slots.append (a : Slots P s) (keep : Retained s t)
     (pair : ∀ j x, P j x → t.getMem (x+16) = s.getMem (x+16))
     (extend : ∀ j x, P j x → Q j x)
     (cover : ∀ j x, Q j x → P j x ∨ j = d ∧ x = z)
+    (height : t.getMem 4376 = s.getMem 4376)
     (valid : Entry z) (new : ChildrenAt Q t z d) : Slots Q t := by
   constructor
   · intro j x h
@@ -52,15 +55,16 @@ theorem Slots.append (a : Slots P s) (keep : Retained s t)
     · exact valid
   · intro j x h
     rcases cover _ _ h with old | ⟨rfl,rfl⟩
-    · exact a.moveOne keep extend pair j x old
+    · exact a.moveOne keep extend pair height j x old
     · exact new
 
-theorem Slots.menu (a : Slots P s) (cache : CacheOK q entry s) (x : Word)
+theorem Slots.menu (a : Slots P s) (cache : CacheOK q entry s)
+    (height : s.getMem 4376 = entry.getMem 4376) (x : Word)
     (hx : P 0 x) : PathWire.MenuLinks (s.setReg .x17 x) := by
   have live : LiveTip s x := a.links 0 x hx
-  obtain ⟨g,old,rfl,v,b,links,flags⟩ := live
+  obtain ⟨g,old,rfl,v,b,act,links,flags⟩ := live
   have ok : CacheOK q entry (s.setReg .x17 g.dest) := cache
-  exact ok.physicalLinks v b (by simp [MachineState.setReg,MachineState.getReg])
+  exact ok.physicalLinks v b (by rw [← height]; exact act) (by simp [MachineState.setReg,MachineState.getReg])
     (links 0 (by decide)) (links 1 (by decide)) flags
 
 theorem Slots.stored {k : Fin 4} (a : Slots P s)

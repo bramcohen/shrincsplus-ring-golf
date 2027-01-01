@@ -45,10 +45,11 @@ theorem Slots.empty (L : Layout H) (depth : Nat → Nat) (s : MachineState) :
 theorem Slots.bumpAt (a : Slots (AtDepth L c depth) s) (keep : Retained s t)
     (lo : 2 ≤ i) (room : c i < L.cap i) (pos : z.toNat = L.slot i (c i))
     (pair : ∀ x, L.used c x → t.getMem (x+16) = s.getMem (x+16))
+    (height : t.getMem 4376 = s.getMem 4376)
     (fresh : ChildrenAt (AtDepth L (bump c i) depth) t z (depth i)) :
     Slots (AtDepth L (bump c i) depth) t :=
   a.append keep (fun _ x h => pair x h.used) (fun _ _ h => h.extend i)
-    (fun _ _ h => h.split pos) (L.pool.entry z ⟨i,c i,lo,room,pos⟩) fresh
+    (fun _ _ h => h.split pos) height (L.pool.entry z ⟨i,c i,lo,room,pos⟩) fresh
 
 #print axioms Slots.empty
 #print axioms Slots.bumpAt

@@ -18,7 +18,7 @@ set_option maxHeartbeats 1500000
 variable {s t entry : MachineState} {o i k j n : Nat} {q : Hash} {hdr x y : Word}
 
 theorem halfPrice (r : Live o i k (header entry) s) (hp : s.pc = pc 61)
-    (hd : degree entry 0 ≤ 7) (frozen : Frozen entry s) (cache : CacheOK q entry s)
+    (hd : degree entry 0 ≤ 7) (frozen : Frozen entry s) (act : o < 2^(entry.getMem 4376).toNat) (cache : CacheOK q entry s)
     (cold : s.getMem (half o i k+56) = 0)
     (points : Points o i k s (left entry o i k) (right entry o i k))
     (live : ∀ e : Fin 2, nonce entry k e < 5 ∧
@@ -36,7 +36,7 @@ theorem halfPrice (r : Live o i k (header entry) s) (hp : s.pc = pc 61)
       MenuChain.load u (quarter o i e (nonce entry k e)) = (quarterValue q entry o i e k).1 := by
     let key := Key.quarterKey ⟨o,r.ho⟩ ⟨i,r.hi⟩ e ⟨_,(live e).1⟩
     have keep := (Silent.same mem).keep
-    exact ((cache key (live e).2).1.keep keep key.slot (live e).2).1
+    exact ((cache key act (live e).2).1.keep keep key.slot (live e).2).1
   let key := Key.halfKey ⟨o,r.ho⟩ ⟨i,r.hi⟩ ⟨k,r.hk⟩
   have eq : MenuChain.spec q u (header entry) (parent o i) (degree entry 0) 0 =
       key.value q entry := by

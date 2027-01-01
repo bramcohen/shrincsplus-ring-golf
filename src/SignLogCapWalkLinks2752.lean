@@ -17,7 +17,7 @@ set_option maxHeartbeats 1600000
 variable {s t u entry : MachineState} {g : Args} {i : Nat} {q : Hash}
 
 theorem linkedPrice (pc : s.pc = 0x6da8) (p : Ports s) (v : Valid (Cached.args s))
-    (bounds : Bounds (Cached.args s) s) (frozen : Frozen entry s) (cache : CacheOK q entry s) :
+    (bounds : Bounds (Cached.args s) s) (frozen : Frozen entry s) (act : (Cached.args s).owner.toNat < 2^(entry.getMem 4376).toNat) (cache : CacheOK q entry s) :
     ∃ u, Leg q s u 48 1770 ∧
       RootSetup (Cached.args s) s u ∧ CacheOK q entry u ∧ Retained s u ∧
       Halves q entry s u (Cached.args s) := by
@@ -29,10 +29,10 @@ theorem linkedPrice (pc : s.pc = 0x6da8) (p : Ports s) (v : Valid (Cached.args s
   have fa : Frozen entry a := fun z hz => (ma z (by omega)).trans (frozen z hz)
   have sil : Silent s a := Silent.outside (fun z lo _ => ma z (by omega))
   have ba := f.bounds v bounds
-  obtain ⟨b,eb,hb,cb,kb,left⟩ := advancePrice pa v ba (by decide) ca fa (sil.cache cache)
+  obtain ⟨b,eb,hb,cb,kb,left⟩ := advancePrice pa v ba (by decide) ca fa act (sil.cache cache)
   have fb := hb.stable v (by decide)
   obtain ⟨t,et,ht,ct,kt,right⟩ := advancePrice (hb.pc.trans rfl) v (fb.bounds v ba)
-    (by decide) hb.side (hb.frozen v (by decide) fa) cb
+    (by decide) hb.side (hb.frozen v (by decide) fa) act cb
   have data : RootSetup g s t := by
     refine ⟨ht.pc.trans rfl,ht.side.toReady,(ht.saved v (by decide)).trans
       ((hb.saved v (by decide)).trans sa),?_,?_,?_,ht.walk.trans (hb.walk.trans xa)⟩
@@ -42,7 +42,7 @@ theorem linkedPrice (pc : s.pc = 0x6da8) (p : Ports s) (v : Valid (Cached.args s
       exact (ht.other v (by decide) z (.inl ok) outside).trans
         ((hb.other v (by decide) z (.inl ok) outside).trans (ma z hz))
   refine ⟨t,(pre.trans eb).trans et,data,ct,(sil.keep.trans kb).trans kt,
-    halvesOfFlags v bounds ct ?_⟩
+    halvesOfFlags v bounds act ct ?_⟩
   intro i hi
   obtain rfl | rfl : i = 0 ∨ i = 1 := by omega
   · rw [f.ptr v (by decide)] at left

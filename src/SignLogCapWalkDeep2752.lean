@@ -41,12 +41,12 @@ theorem Slots.deep (a : Slots (AtDepth L c depth) s) (lo : 2 ≤ i)
   obtain ⟨t,tw,run,st,spec,u,out,agree⟩ := paidDeep q pc pair table deep (by omega)
   have valid : Entry (TopHash.slot s) := L.pool.entry _ ⟨i,c i,lo,room,pos⟩
   obtain ⟨ft,ctrl,silent⟩ := deepRegions out agree table low valid fr
-  have keep := deepOccupied out agree silent high (L.used_pool c)
+  have keep := deepOccupied out agree ((ft 4376 (.inl (by decide))).trans (fr 4376 (.inl (by decide))).symm) silent high (L.used_pool c)
     (fun _ h => L.old_used lo room start h) (L.margins lo room pos)
   obtain ⟨next,rt,x4,x7,x6,x3⟩ := joinReturn out agree ready mode
     (fun z hz => deepSame out agree table low valid z (by omega))
   refine ⟨t,tw,run,st,spec,next,rt,x4,x7,x6,x3,silent.cache cache,ft,ctrl,
-    a.bumpAt silent.keep lo room pos keep.pair ?_⟩
+    a.bumpAt silent.keep lo room pos keep.pair keep.height ?_⟩
   have lv := (a.valid _ _ left).2.1
   have rv := (a.valid _ _ right).2.1
   obtain ⟨_,links,_⟩ := pairOutput out agree (by omega) (by omega)
