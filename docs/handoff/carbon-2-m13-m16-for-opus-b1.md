@@ -47,7 +47,7 @@
   **is already `F.MASS = F.R.MASS * 3963617280`**!
 - Meanwhile:
   - `MaskIn.law` must be `F.W.LAW = 2 ^ 320` (`= F.R.MASS / F.R.DEN = CoreCheck.K.mass / (3963617280 * CoreCheck.K.den)`).
-  - `Core.cell` multiplies each `MaskTab` entry (`~ 2^320`) by `Core.weights` (`~ CoreCheck.K.den = F.R.DEN < 2^101`), giving `F.R.MASS = 2^320 * F.R.DEN < 2^421 ≪ 2^431` (`K.field = 431`).
+  - `Core.cell` multiplies each `MaskTab` entry (bounded across all 16 masks at fixed exit by `vw.2 ≤ 2^320 / (1024^i * i!) + 16`) by `Core.weights` (under `site ≤ 65536`: `≤ D * 2048^m` for forced `m ∈ 0..4` with `i = m`, `D` for plain `m = 0`, and at most 4 weights each `≤ D * 2048^m / (4096 * m)` for plain `m ∈ 1..4` with `i = m - 1`, where `D = CoreCheck.K.den`), giving non-rounding sum `≤ 7 * D * 2^320` plus ceiling errors `≤ 5 * 4 * 16 * D * 2048^4 < D * 2^320`, so `t.2.2 < 8 * D * 2^320 < 2^424 ≪ 2^431` (`K.field = 431`, `JointCorePackingAudit2752.md` #589).
   - `Dated.mk` (`src/Uniform2752InteriorJointDated.lean:27`) has `scale = 3963617280`, so `Matrix.coreParts` multiplies each core split by `16^(h - l) * 3963617280`, bringing core parts from `F.R.MASS * (2^88)^4` up to `CoreCheck.K.mass * (2^88)^4`.
   - `Core.tailCell` uses `CoreCheck.K.mass / div` and `Matrix.tailParts` multiplies by `cap` (`~ (2^88)^4`), landing on the exact same denominator `CoreCheck.K.mass * (2^88)^4`.
 - Therefore:
@@ -79,8 +79,8 @@
   ```
   matches `J.cap(16 * 2^k, b, e)` and `J.cap(16 * 2^k, b, prev)` for all `(k, b, e, prev)`.
 
-### `R5` — Book Geometry Constants (`b < 11`) — **IMPORTANT CORRECTION**
-For block `b < 11`, define `bookOf (b : ℕ) : ℕ := if b = 0 then 0 else if b = 1 then 1 else if b < 8 then 2 else 3` (matching `Fold.py:105, 303` and `W.sizes(book)`):
+### `R5` — Book Geometry Constants (`b < 11`) — **REPRESENTATIVE `8` FOR BLOCKS `8..10`**
+For block `b < 11`, define `bookOf (b : ℕ) : ℕ := if b = 0 then 0 else if b = 1 then 1 else if b < 8 then 2 else 8` (using representative block **`8`**, NOT Python enum `3`, so both `Paths.radix (bookOf b) = Paths.radix b` (`255, 255, 1445, 2025`) and `Paths.lookup (bookOf b) = Paths.lookup b` (`top, second, middle, last`) hold identically for all `b`, proved as `bookOf_radix_eq` and `bookOf_lookup_eq` in `LedgerBuild.lean`!):
 - `n := Short2755.Primary.RootGame.Alias29.Paths.radix (bookOf b)` (`255, 255, 1445, 2025`)
 - `bookBefore b := if b = 0 then 33 else if b = 1 then 18 else 12` (`W.sizes(book)[1]`; note `min (bookBefore b + 1) 29` clips `b = 0` to `29 = Dated.before 0 + 1` and `b ≥ 1` to `19, 13 = Dated.before b + 1`)
 - `bookAfter b := if b = 0 then 18 else 12` (`W.sizes(book)[2] = Dated.before (b + 1)`)
@@ -104,7 +104,7 @@ def lawMass : ℕ := 2 ^ 320
 def foldDen : ℕ := coreK.mass * (2 ^ 88) ^ 4
 
 def bookOf (b : ℕ) : ℕ :=
-  if b = 0 then 0 else if b = 1 then 1 else if b < 8 then 2 else 3
+  if b = 0 then 0 else if b = 1 then 1 else if b < 8 then 2 else 8
 
 def bookK (b : ℕ) : ℕ := Boundary.centers b
 def bookL (b : ℕ) : ℕ := Boundary.centers (b + 1)
@@ -150,9 +150,9 @@ def bandRates (k : Fin 3) (q : ℕ) (c : Case) : Uniform2752InteriorBandRates.Ra
 1. **`masks_eq_ideal` (0 `decide`, via `JointRankAtoms.rankTable`)**:
    For each `d_force ≤ 4` queried in `buildMatIn`, `Core.masks CoreCheck.K (bookProfiles book) M_in = some (Exact.ideal CoreCheck.K M_in ...)`.
    - `hn : M_in.n = radix book` (`rfl`), `hk : 0 < bookK b` (`omega`), `hs : 0 < Exact.size CoreCheck.K M_in` (`CoreCheck.K.small = 5 > 0`), `ha : 0 < bookAfter b` (`omega`), `hf : d_force ≤ 4` (`omega`).
-2. **`core_isSome` & `tailExact_true` (analytic overflow guards, 0 per-band `decide`)**:
-   - In `Core.core`, `cell` checks `t.2.2 < 2 ^ K.field` where `K.field = 431`. Because `lawMass = 2 ^ 320` and `CoreCheck.K.den = 1742594033425311077588470333440 < 2 ^ 101`, every arrival site price from `Rates.rates` with `u ≤ 64, q ≤ 28` satisfies `site ≤ 65536 = 2 ^ 16`, so `t.2.2 < 2 ^ 421 < 2 ^ 431` with `> 10` bits (`> 1000×`) of headroom across every block and band (see §5).
-   - Similarly, `Core.tailExact` holds for all `c ≤ 28, m ≤ 14, forced ≤ 1, k_lim ∈ {5, 8, 29}` because `CoreCheck.K.mass` is divisible by `16^43 * 16^28 * (2 * 2048 * 32)^14 * 14!` (a single global `decide +kernel` over those finite ranges proves divisibility once for all).
+2. **`core_isSome` & `tailExact_true` (analytic overflow & divisibility guards, 0 per-band `decide`, incorporating `#588` & `#589`)**:
+   - **431-bit packing guard (`JointCorePackingAudit2752.md`, PR `#589`)**: In `Core.core`, `cell` checks `t.2.2 < 2 ^ K.field` (`K.field = 431`). Under the arrival-rate cap `site ≤ 65536 = 2^16` (certified on the finite 75-pair `bandRates` family), total rank mass across the 16 masks at fixed exit for table arrival index `i` is at most `n * (16 * n)^(c + i + forced) * 4^i`, bounding `vw.2 ≤ L / (1024^i * i!) + 16` (`L = 2^320`). Combining with `weight ≤ D * 2048^m` (forced `i = m`) and `≤ 4` plain weights each `≤ D * 2048^m / (4096 * m)` (plain `m ∈ 1..4, i = m - 1`) gives non-rounding part `≤ ∑_{m=0}^4 D L * 2^m / m! = 7 D L` plus ceiling errors `≤ 5 * 4 * 16 * D * 2048^4 < D L`, so **`t.2.2 < 8 * D * L < 2^424 < 2^431`** with `> 7` bits of headroom.
+   - **`tailExact` divisibility (`M13TailExactHandoff2752.md`, PR `#588`)**: Do NOT use the uniform product `16^43 * 16^28 * ...` (whose 2-adic valuation `533` exceeds `v_2(coreK.mass) = 416 + 11 = 427` because `c = 28` only occurs with `T.k = 29`!). Instead, for any `TailIn` `T` satisfying `(T.before ≤ 33 ∧ T.k = 29) ∨ (T.before ≤ 18 ∧ T.k = 7) ∨ (T.before ≤ 12 ∧ T.k = 4)` (all `buildTailIn` instances at `b = 0`, `b = 1`, `b ≥ 2`), every loop pair `(c < min (T.before + 1) 29, m < ms)` with `f = if T.force ≠ 0 then 1 else 0` satisfies `m + f ≤ 14` and `e := c + m + f + (c - T.k) ≤ 42, 43, 34` respectively (`omega`), hence **`d := 4 * e + 17 * m ≤ 410 ≤ 416`**. Since the divisor is `2^d * fact m` and `coreK.mass = 2^416 * fact 14`, `pow_dvd_pow` + `fact m ∣ fact 14` proves `Core.tailExact coreK T = true` unconditionally!
 3. **Physical Row Transition Decomposition (`sideCost_le_core_plus_tail`)**:
    For incoming state `s` (`c_in = s.2.2.1.val ≤ Dated.before b`, `n = index b c_in`), mode `mode = opMode c.2.2 b d`, destination compressed count `j ≤ bookL b`, and mark `m : Bool`:
    - Partition the outgoing transitions `(s → x)` with `bucket addr b x = j` and `decide (mark b s x) = m` by the extra-arrival count `m_arr` (`0 ≤ m_arr ≤ 14` by `JointCounts.edgeCounts`) and outgoing count `h_raw = x.2.2.1.val` (`min h_raw (bookL b) = j`, with `scale (b + 1) h_raw = 16 ^ (h_raw - bookL b)` matching `K.ratio ^ (h_raw - M.l)`!).
@@ -242,8 +242,7 @@ Let `menu := l.menu fi.f` and `r := menu.front.rate s.2.2.1.val menu.cap`.
 **Exact Field-by-Field Instantiation of `LedgerProof` (`JointLedger.lean:38-57`)**:
 Given `k : Fin 3`, `q : ℕ`, `lo : 4 ≤ q`, `hi : q ≤ 28`, `c : Case`, `hc : c ∈ cases selected k q`, and `hit : ∃ a r, caseMass k q lo hi c a r ≠ 0`, let `prev := previous k q c` and `l := jointLedgers k q c prev`:
 1. **`pick : Trace11 → ℕ`**:
-   The tuned menu index selector for case `c` (`Uniform2752InteriorTraceMenu.lean` / `Uniform2752InteriorParamMenu.lean`, choosing the menu matching `l.rate` / `Rates.rates` on trace `t`, or constant `pick` since in `jointLedgers` the menu/rates depend only on `(k, q, c)`!).
-   - **Check**: Does `Rates.rates` depend on `t : Trace11`? **NO!** `Rates.rates` depends ONLY on `(k, q, c)`! That means `pick` in `LedgerProof` is **constant across `t : Trace11`** (picking the single menu encoding for `(k, q, c)`'s endpoint rates)! Verify `menuAt q (pick t)` in `src/Uniform2752InteriorTraceMenu.lean`: because `Rates.rates` is a function of `(k, q, c)` alone, `pick` is a constant `pickCase k q c : ℕ`!
+   Use **`JointTraceMenu.pickFront` with `endpoint := id`** (`pick u = (l.menu f).front.rate c_in menu.cap = R_trace`), **NOT** a trace-independent `R_max`! As caught in `JointHRefSoundness2752.md` §1 (Catch #2), `sieveRef(q, R)` has `11` non-monotone dips in `R` across `q ∈ 4..28`; picking `R_trace` per trace ensures `menuAt q (pick u)` and `firstSieveRow` evaluate `small` at the exact same integer `R_trace`.
 2. **`w : Weight`**:
    The block transition weights from `M10`/`M11`/`M13`, wrapped in `edgeRows (supported (varyingSource ...).family c)` (`src/Uniform2752InteriorJointEdges.lean:92`) so `w b s x = 0` outside `EdgeLive`!
    - Why wrap in `edgeRows`? Because:
@@ -281,8 +280,7 @@ Given `k : Fin 3`, `q : ℕ`, `lo : 4 ≤ q`, `hi : q ≤ 28`, `c : Case`, `hc :
   Let's state that explicitly so `buildMatIn` uses the exact integer from `CoreCheck.lean`:
   - `F.R.MASS = CoreCheck.K.mass / 3963617280`
   - `F.W.LAW  = F.R.MASS / CoreCheck.K.den = CoreCheck.K.mass / (3963617280 * CoreCheck.K.den)` (`= 2135987035920910082395021706169552114602704522356652769947041607822219725780640550022962086936576 = 2^320`!!).
-  - Look how clean that is: **`F.W.LAW = 2 ^ 320`**!!
-    And `2^320 * K.den ≈ 2^320 * 2^100.46 = 2^420.46 < 2^431` (`K.field = 431`), which is WHY `t.2.2 < 2 ^ 431` holds with **> 10 bits (`> 1000x`) of headroom** across every block and band!
+  - Look how clean that is: **`F.W.LAW = 2 ^ 320`** (`L`), and `coreK.mass = 2^416 * 14!` (2-adic valuation `427`), while under `site ≤ 65536` every `Core.cell` satisfies **`t.2.2 < 8 * D * L < 2^424 < 2^431`** (`K.field = 431`, `#589`) and every `buildTailIn` divisor `2^(4e + 17m) * m!` has `4e + 17m ≤ 410 ≤ 416` (`#588`)!
 
 ---
 

@@ -39,8 +39,36 @@ def lawMass : ℕ := 2 ^ 320
 /-- `F.DEN = F.MASS * (2^88)^4 = coreK.mass * (2^88)^4`. -/
 def foldDen : ℕ := coreK.mass * (2 ^ 88) ^ 4
 
+/-- Representative block index for the four distinct `(Paths.radix, Paths.lookup)` books:
+    `0` (`255, top`), `1` (`255, second`), `2` (`1445, middle`, blocks `2..7`), and
+    `8` (`2025, last`, blocks `8..10`). Using `8` rather than Python enum `3` preserves
+    both `Paths.radix` and `Paths.lookup` at blocks `8..10`. -/
 def bookOf (b : ℕ) : ℕ :=
-  if b = 0 then 0 else if b = 1 then 1 else if b < 8 then 2 else 3
+  if b = 0 then 0 else if b = 1 then 1 else if b < 8 then 2 else 8
+
+theorem bookOf_radix_eq (b : ℕ) :
+    Short2755.Primary.RootGame.Alias29.Paths.radix (bookOf b) =
+    Short2755.Primary.RootGame.Alias29.Paths.radix b := by
+  by_cases h0 : b = 0
+  · subst h0; rfl
+  · by_cases h1 : b = 1
+    · subst h1; rfl
+    · by_cases h8 : b < 8
+      · have h2 : ¬ b < 2 := by omega
+        simp [bookOf, Short2755.Primary.RootGame.Alias29.Paths.radix, h0, h1, h2, h8]
+      · have h2 : ¬ b < 2 := by omega
+        simp [bookOf, Short2755.Primary.RootGame.Alias29.Paths.radix, h0, h1, h2, h8]
+
+theorem bookOf_lookup_eq (b : ℕ) :
+    Short2755.Primary.RootGame.Alias29.Paths.lookup (bookOf b) =
+    Short2755.Primary.RootGame.Alias29.Paths.lookup b := by
+  by_cases h0 : b = 0
+  · subst h0; rfl
+  · by_cases h1 : b = 1
+    · subst h1; rfl
+    · by_cases h8 : b < 8
+      · simp [bookOf, Short2755.Primary.RootGame.Alias29.Paths.lookup, h0, h1, h8]
+      · simp [bookOf, Short2755.Primary.RootGame.Alias29.Paths.lookup, h0, h1, h8]
 
 /-- `Fold.limits(book)[0] = CENTERS[b]` (`29` at `b = 0`, `7` at `b = 1`, `4` at `b ≥ 2`). -/
 def bookK (b : ℕ) : ℕ := Boundary.centers b
