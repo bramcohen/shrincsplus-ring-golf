@@ -14,12 +14,12 @@ open Short2755.Windows (castQ biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (Bank)
-open _root_.Alias29.U2752 (SignerLog)
+open _root_.Alias29.U2754.Images (RawTable Bank)
+open _root_.Alias29.U2752 (SignerLog legacy2752)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
-open _root_.Uniform2752.Reader.PaidCylinder (paidFocusedCalls)
+open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
 open _root_.Uniform2752.Reader.ForwardLeaves (forwardLeaves tagInputs2752)
 open _root_.Uniform2752.Reader.KernelMatch (rowBase oldEligible)
 open _root_.Uniform2752.Reader.ConcreteKernel
@@ -41,32 +41,31 @@ noncomputable section
 
 namespace ConcretePopulationSpec
 variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+  {input : ShrincsGolf.Input legacy2752.sizes .sign}
   {sel : (forwardLeaves (domain a Q) (bank a Q)
-      (paidFocusedCalls (D := domain a Q) (bank a Q))).2.2.LiveLeaf
+      (paidBase (bank a Q) input)).2.2.LiveLeaf
     (fun k => usable (productFail (L2752 (domain a Q))
-      (W2752 (Ut₀ (paidFocusedCalls (D := domain a Q) (bank a Q)))
-        (Us₀ (paidFocusedCalls (D := domain a Q) (bank a Q)))
-        (Ub₀ (paidFocusedCalls (D := domain a Q) (bank a Q)))
-        (Uo₀ (paidFocusedCalls (D := domain a Q) (bank a Q)))) k)) → Draw}
+      (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
+        (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
+        (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
+        (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
   {panels : (tagInputs2752 (domain a Q)
-      (Ut₀ (paidFocusedCalls (D := domain a Q) (bank a Q)))
-      (Us₀ (paidFocusedCalls (D := domain a Q) (bank a Q)))
-      (Ub₀ (paidFocusedCalls (D := domain a Q) (bank a Q)))
-      (Uo₀ (paidFocusedCalls (D := domain a Q) (bank a Q))) (bank a Q)
-      (paidFocusedCalls (D := domain a Q) (bank a Q)) sel).T.B →
+      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
+      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
+      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
+      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
+      (paidBase (bank a Q) input) sel).T.B →
     PhysicalTag SignerLog.sub.sizes Empty}
-  (S : ConcretePopulationSpec a Q sel panels)
+  (S : ConcretePopulationSpec a Q input sel panels)
 
-
-open _root_.Alias29.U2752 (legacy2752)
 attribute [local irreducible] Bank.book
 
-variable (input : ShrincsGolf.Input legacy2752.sizes .sign)
-    (f : OwnerInputs (Member (F a Q) (tg a Q sel).T a (domain a Q)
+variable
+    (f : OwnerInputs (Member (F a Q input) (tg a Q input sel).T a (domain a Q)
       (Tp (min 4 (Q - 2)) × Fin S.dk.N)))
     (ordered : letI := S.memberTab; orderedData S.d (offerInputs input f) = S.d)
 
-def winnerSpec : ConcretePopulationSpec a Q sel panels := by
+def winnerSpec : ConcretePopulationSpec a Q input sel panels := by
   letI := S.memberTab
   refine { S with
     d := winnerOrdered input S.d f (bank a Q) Q
@@ -85,7 +84,7 @@ def winnerSpec : ConcretePopulationSpec a Q sel panels := by
 
 theorem winnerSpec_data :
     letI := S.memberTab
-    (S.winnerSpec input f ordered).d = winnerOrdered input S.d f (bank a Q) Q := rfl
+    (S.winnerSpec f ordered).d = winnerOrdered input S.d f (bank a Q) Q := rfl
 
 #print axioms winnerSpec
 #print axioms winnerSpec_data
