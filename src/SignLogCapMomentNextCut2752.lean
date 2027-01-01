@@ -187,6 +187,59 @@ theorem status_agree {T : ℕ} (hU : ∀ m, m ≤ T → (U m ↔ U' m))
   unfold status
   rw [e, e']
 
+/-- Time of cut `i`, or the fuel `L` when the run does not reach it. -/
+def timeL (ready : ℕ → ℕ → M → Prop) (U : ℕ → Prop) (S : ℕ → M) (L i : ℕ) : ℕ :=
+  match cutAt ready U S L i with
+  | none => L
+  | some p => p.1
+
+/-- Every cut up to `i` is at or before `timeL i`. -/
+theorem timeL_bound {i : ℕ} : ∀ k, k ≤ i → ∀ n j, cutAt ready U S L k = some (n, j) →
+    n ≤ timeL ready U S L i := by
+  intro k hk n j e
+  unfold timeL
+  cases h : cutAt ready U S L i with
+  | none => exact (cutAt_spec e).1.le
+  | some p =>
+    obtain ⟨n0, j0⟩ := p
+    obtain ⟨nk, jk, e', hle⟩ := cutAt_le h k hk
+    rw [e] at e'
+    cases e'
+    exact hle
+
+/-- Runs that agree up to `timeL i` of the first have the same cuts `0..i`. -/
+theorem cutAt_eq_upto {i T : ℕ} (hT : timeL ready U S L i ≤ T)
+    (hU : ∀ m, m ≤ T → (U m ↔ U' m))
+    (hr : ∀ m, m ≤ T → ∀ a b, (ready a b (S m) ↔ ready' a b (S' m))) :
+    ∀ k, k ≤ i → cutAt ready U S L k = cutAt ready' U' S' L k := by
+  intro k hk
+  cases e1 : cutAt ready U S L k with
+  | some p =>
+    obtain ⟨n, j⟩ := p
+    exact (cutAt_agree hU hr k n j e1 ((timeL_bound k hk n j e1).trans hT)).symm
+  | none =>
+    cases e2 : cutAt ready' U' S' L k with
+    | none => rfl
+    | some p =>
+      exfalso
+      obtain ⟨n, j⟩ := p
+      cases ei : cutAt ready U S L i with
+      | some q =>
+        obtain ⟨n0, j0⟩ := q
+        obtain ⟨nk, jk, e', _⟩ := cutAt_le ei k hk
+        rw [e1] at e'
+        cases e'
+      | none =>
+        have hL : L ≤ T := by
+          unfold timeL at hT
+          rw [ei] at hT
+          exact hT
+        have back := cutAt_agree (ready := ready') (U := U') (S := S') (ready' := ready) (U' := U)
+          (S' := S) (fun m hm => (hU m hm).symm) (fun m hm a b => (hr m hm a b).symm) k n j e2
+          ((cutAt_spec e2).1.le.trans hL)
+        rw [e1] at back
+        cases back
+
 #print axioms next_after
 #print axioms next_at
 #print axioms fee_ge
@@ -195,6 +248,8 @@ theorem status_agree {T : ℕ} (hU : ∀ m, m ≤ T → (U m ↔ U' m))
 #print axioms fee_le_exit
 #print axioms cutAt_agree
 #print axioms status_agree
+#print axioms timeL_bound
+#print axioms cutAt_eq_upto
 
 end
 end Cuts
