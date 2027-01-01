@@ -47,6 +47,38 @@ def provenance(args):
         yield path, bundle.get(path, "deleted")
 
 
+def reachable(edges, key):
+    seen = set()
+    pending = list(edges[key])
+    while pending:
+        item = pending.pop()
+        if item not in seen:
+            seen.add(item)
+            pending.extend(edges.get(item, ()))
+    return seen
+
+
+def dag(args):
+    data = tomllib.loads(args.checklist.read_text())
+    leaves = {x["id"]: set(x["premises"]) for x in data["leaf"]}
+    groups = {x["id"]: set(x["children"]) for x in data["group"]}
+    for edges, valid in [(leaves, leaves.keys()), (groups, groups.keys() | leaves.keys())]:
+        for key, children in edges.items():
+            for missing in sorted(children - valid):
+                yield key, "missing", missing
+            if key in reachable(edges, key):
+                yield key, "cycle"
+    for group, children in groups.items():
+        descendants = reachable(groups, group) & leaves.keys()
+        if not descendants:
+            yield group, "empty"
+        for asm in sorted(children & leaves.keys()):
+            if asm.endswith(".ASM"):
+                missing = descendants - {asm} - reachable(leaves, asm)
+                if missing:
+                    yield asm, "uncovered", *sorted(missing)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(required=True)
@@ -59,6 +91,9 @@ def main():
     p.add_argument("base")
     p.add_argument("owners", nargs="+")
     p.set_defaults(run=provenance)
+    p = commands.add_parser("dag")
+    p.add_argument("checklist", type=Path)
+    p.set_defaults(run=dag)
     args = parser.parse_args()
     found = False
     for row in args.run(args):
