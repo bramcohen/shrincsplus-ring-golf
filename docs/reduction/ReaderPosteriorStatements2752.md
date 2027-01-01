@@ -439,3 +439,39 @@ There spliceMsg returns h. Expanding PM.mask now gives equality
 whether or not the coordinate is a quarter read. These equalities
 do not assert that the decisions or all live-mask fields survive
 the splice. The paid-calls footprint lemma handles the decisions.
+
+For forwardLeaves the product index is a dependent-sum presentation.
+Use the equivalent form of tickets_uniform_right with
+`J : Type`, `e : J ≃ I × Y`, the specified `w : J → ℚ`, and
+equality `w j = p (e j).1 / Fintype.card Y` for every j.
+Replace the selection by `good (e t.1).2 = l`. Keep the scale of
+the original w throughout. Equiv.sum_comp transfers the full
+normalizing sum. In the selected-ticket equivalence send its index
+through e and carry the ticket number unchanged, using copies w at
+the corresponding original index in the dependent sum. This avoids
+introducing a second scale.
+
+For the concrete product alias
+`L := (forwardLeaves D hb C).2.2`, the exact specialization is
+
+```lean
+theorem forward_ticket_table_count (D : Finset Query)
+    (hb : Bank.book ⊆ D) (C : Calls D) (good : Tables D → Bool)
+    (l : Bool) :
+    let L := (forwardLeaves D hb C).2.2
+    Fintype.card {t : Tickets L.p // good (L.key t.1).2.2 = l} *
+      Fintype.card (Tables D) =
+      Fintype.card (Tickets L.p) *
+        Fintype.card {y : Tables D // good y = l}
+```
+
+Take I = (RawTable × SecretKey) × Unit and Y = Tables D. Reassociate
+the explicit Root.Leaf for unitDraw and Block.finish. Its key's last
+coordinate is y. Its weight is Root.prior on the first raw/secret pair
+times 1/card Y. Root.prior is rawMass divided by the secret-space size.
+Summing over the secret coordinate cancels that size, and raw_one
+gives total mass one. The Unit coordinate has one element. This
+specialization uses the selected forward tables and never reassigns
+their prior weights. The proof applies to any supplied C because
+forwardLeaves itself ignores C. The concrete choice of C is needed
+when identifying good with the actual eligibility test.
