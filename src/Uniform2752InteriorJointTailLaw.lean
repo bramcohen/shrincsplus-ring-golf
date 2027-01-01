@@ -38,7 +38,7 @@ private theorem blockValue (M : MaskIn) (b : Nat) (a : Fin (radix b)) (c m B : N
     startValue M b a B hf,ent,runs,tailPoly,repeatedValue,Nat.one_mul]
   rw [Nat.mul_pow (15+B),Nat.mul_pow (xRun M.support 4 + zRun M.support 4 * B),
     Nat.pow_add,Nat.pow_add]
-  ac_rfl
+  ring
 theorem tailLaw (M : MaskIn) (b c m h : Nat) (hf : M.force ≤ 4) :
     mass (counts h ((List.finRange (radix b)).flatMap fun a =>
       block M (rankToken b a) 1 c m)) 0 0 =
