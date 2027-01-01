@@ -46,6 +46,11 @@ theorem valid_of_quad : ∀ {t : Cache},
   | .fork _ (.fork _ _ _) (.fork _ _ _), h0, h1, h2, h3 =>
     ⟨⟨valid_of_validB h0, valid_of_validB h1⟩, ⟨valid_of_validB h2, valid_of_validB h3⟩⟩
 
+theorem valid_of_halves : ∀ {t : Cache}, t.left.valid → t.right.valid → t.valid
+  | .entry _ _, h, _ => h
+  | .fork _ _ _, hl, hr => ⟨hl, hr⟩
+#print axioms valid_of_halves
+
 end Cache
 
 namespace FastLit
