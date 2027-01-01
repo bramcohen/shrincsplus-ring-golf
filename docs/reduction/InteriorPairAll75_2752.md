@@ -37,3 +37,16 @@ evaluate the Lean `fastJointKernel` and are the acceptance condition
 for the 75 concrete inequalities. The archived `l34probe` queue
 entry is still incoming at handoff. Use its actual time and RSS,
 or the successor VM probe, to select evaluation shards.
+
+`InteriorPairAll75_2752.py` reads the 25 checked-in weight files and
+verifies that all 75 identities are present with positive denominators.
+By default it prints the digests of the tentative direct-kernel sources.
+Pass `--out DIR` to emit them. It leaves the existing `(2,4)` probe in
+place and includes it in the final import list. With `--pair K Q` it emits
+just that pair. The direct versions put each expensive decision in its
+own module. They are templates pending the probe and shard plan.
+
+Replaying the frozen plan's base-six digits gives 9,704 bands over 75
+pairs, 52 for the original `(2,4)` probe and 241 for `(0,21)`.
+The 138 shards in the paper are the partition at 100 bands per shard.
+Those counts describe work units and do not provide an RSS estimate.

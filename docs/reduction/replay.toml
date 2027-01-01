@@ -2903,3 +2903,8 @@ missing = "Requires the RoleComparison module report and count inventory"
 [RetainedTablesFront2752]
 note = "RetainedTablesFront2752.md"
 lines = ["pw0_max_bits=276 menus=2938 col_weights=7949 splits420=796 splits266=519 cases=288+324 fronts=38+21"]
+
+[InteriorPairAll75_2752]
+note = "InteriorPairAll75_2752.md"
+line_count = 76
+sha256 = "d865aad15091c75e5327ecaee0930c4a8b57c26cc8cbb06171e62abb60531496"
