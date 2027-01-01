@@ -80,13 +80,13 @@ theorem LocalPaths.bound (paths : LocalPaths entry h m T mark visit) (msg : Loop
 hash and input. The argument includes any prefix cut off at CYCLE_LIMIT.
 No assumption on the distribution of visited answers is used. -/
 theorem cost (sk : SecretKey) (m : Message) (h : Hash) (fee : T.skip = 1)
-    (paths : LocalPaths (initialState images2752 .sign (sk,m)) h m T mark visit) :
-    let z := initialState images2752 .sign (sk,m)
-    (evalWithAnswerFn h (images2752.run .sign (sk,m))).compressions ≤
+    (paths : LocalPaths (initialState legacy2752 .sign (sk,m)) h m T mark visit) :
+    let z := initialState legacy2752 .sign (sk,m)
+    (evalWithAnswerFn h (legacy2752.run .sign (sk,m))).compressions ≤
       count z h (2^25) 26 (bridge2 T mark visit m z (SaltWire.hide z h)) := by
-  have msg := (Alias29.Images.StartupGuard.initial_inputs images2752 sk m rfl rfl
+  have msg := (Alias29.Images.StartupGuard.initial_inputs legacy2752 sk m rfl rfl
     layout_ok size_lt_limit).message
-  exact (images2752.run_compressions h .sign (sk,m)).trans_le (paths.bound msg fee CYCLE_LIMIT)
+  exact (legacy2752.run_compressions h .sign (sk,m)).trans_le (paths.bound msg fee CYCLE_LIMIT)
 
 #print axioms LocalPaths.bound
 #print axioms cost

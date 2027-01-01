@@ -53,7 +53,7 @@ theorem FreshTip.save (tip : FreshTip m v node par buf head dest) (h : Hash) :
   have code : CodeAt m.image (rightPC m) TopHash.code := by
     cases m with
     | keygen => exact TopHash.keygen
-    | sign => exact TopHash.signer
+    | sign => exact TopHash.signerLegacy
   have sim := ready.saved code pc room (m := 1) (by unfold Fits; decide) modulus
   rw [words,nonce] at sim
   obtain ⟨u,path,here,saved⟩ := TreeLeaf.fixed_prefix (cost := ⟨62,209,1,1⟩)

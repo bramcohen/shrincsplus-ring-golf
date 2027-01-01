@@ -70,13 +70,13 @@ theorem arguments (init : Loaded .sign image (sk,m) s) :
     exact init.zero a ha (by rw [base_eq]; exact hi)
 
 theorem initial (sk : SecretKey) (m : Message) :
-    Loaded .sign image (sk,m) (initialState images2752 .sign (sk,m)) :=
+    Loaded .sign image (sk,m) (initialState legacy2752 .sign (sk,m)) :=
   loaded (kg := Keygen.Image2752.image) (sg := image) (vf := Verifier.image)
     .sign (sk,m) size_lt_limit
 
 /-- No premises on the initial registers, memory, key or message. -/
 theorem start (sk : SecretKey) (m : Message) :
-    let s := initialState images2752 .sign (sk,m)
+    let s := initialState legacy2752 .sign (sk,m)
     Steps image s 4 4 (treeState s) ∧ Invocation sk m s (treeState s) := by
   have init := initial sk m
   exact ⟨call init.pc, arguments init⟩
@@ -129,12 +129,12 @@ theorem reject (pc : t.pc = 0x1010) (bad : t.getReg .x10 = 0) :
 return. Only that case needs a continuation at save_top. The call and
 dispatch together consume zero of the setup compression allowance. -/
 theorem startup (sk : SecretKey) (m : Message)
-    (tree : ∀ u, Invocation sk m (initialState images2752 .sign (sk,m)) u →
+    (tree : ∀ u, Invocation sk m (initialState legacy2752 .sign (sk,m)) u →
       Piece image h (fun t => t.pc = 0x1010 ∧ (t.getReg .x10 ≠ 0 → top t)) u treeBlocks)
     (save : ∀ t : MachineState, t.pc = 0x1010 → t.getReg .x10 ≠ 0 → top t →
       Piece image h post (t.setPC 0x1018) restBlocks)
     (fits : treeBlocks + restBlocks ≤ budget) :
-    Piece image h post (initialState images2752 .sign (sk,m)) budget := by
+    Piece image h post (initialState legacy2752 .sign (sk,m)) budget := by
   obtain ⟨run, inv⟩ := start sk m
   have rest : ∀ t : MachineState, t.pc = 0x1010 ∧ (t.getReg .x10 ≠ 0 → top t) →
       Piece image h post t restBlocks := by

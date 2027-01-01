@@ -21,7 +21,7 @@ set_option maxHeartbeats 1700000
 attribute [local irreducible] SaltWire.index SaltWire.hide
 
 variable {s : MachineState} {m n i j : Nat} {c : VT × VT}
-  {input : ShrincsGolf.Input images2752.sizes .sign}
+  {input : ShrincsGolf.Input legacy2752.sizes .sign}
 
 def RouteFields (c : VT × VT) (p : Place) (o : Opened) : Prop :=
   let (side,bs) := route p.2.2.2.val
@@ -42,8 +42,8 @@ theorem Roots.from_routes (roots : Roots (Alias29.U2752.HT3.Root.chosen s i j) c
     (values : (c.1.val,c.2.val) = S.pair t.out) (paths : SameRoutes c (S.chosen t.out))
     (ready : Alias29.U2752.HT3.Root.Ready s 0x5808 0x1010 m n)
     (hit : TopCombine.First (TopBatch.prepared s) m n i j)
-    (space : Workspace (initialState images2752 .sign input) s) (h : Hash) :
-    let z := initialState images2752 .sign input
+    (space : Workspace (initialState legacy2752 .sign input) s) (h : Hash) :
+    let z := initialState legacy2752 .sign input
     let mark := TopTokens.mark (c.1.val,c.2.val)
     let cost := successCost n i j
     ∃ tree, Accepted s tree 0x1010 m n i j ∧ Roots tree c ∧
