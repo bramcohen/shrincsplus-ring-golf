@@ -96,7 +96,7 @@ private theorem posteriorFactor_sum_one (dec : BitVec 256 → Option Answer)
     (k : (Salt × Message) × Option Answer) :
     (∑ w : BitVec 256, posteriorFactor dec words k w) = 1 := by
   by_cases observed : k.2 = dec (words k.1)
-  · simp [posteriorFactor, observed]
+  · simp [posteriorFactor, observed, Finset.sum_ite_eq']
   · simp only [posteriorFactor, if_neg observed, unifFiberWt_sum_one]
 
 def posteriorWt (dec : BitVec 256 → Option Answer)
@@ -204,8 +204,9 @@ private def highWord (k : Fin (2^164)) : BitVec 256 :=
 
 private theorem highWord_div (k : Fin (2^164)) :
     (highWord k).toNat / 2^92 = k.val := by
+  have fits : k.val * 2^92 < 2^256 := by have := k.isLt; omega
   unfold highWord
-  rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by have := k.isLt; omega)]
+  rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt fits]
   omega
 
 /-- The low 92 bits are fixed and the high 164 bits are free. -/
@@ -218,7 +219,8 @@ theorem start_fiber_card (r : Salt) :
         intro w
         apply Subtype.ext
         apply BitVec.eq_of_toNat_eq
-        change (writeStart (highWord ⟨w.val.toNat / 2^92, _⟩) r).toNat = w.val.toNat
+        have fits : w.val.toNat / 2^92 < 2^164 := by have := w.val.isLt; omega
+        change (writeStart (highWord ⟨w.val.toNat / 2^92, fits⟩) r).toNat = w.val.toNat
         rw [writeNat, highWord_div]
         have low : w.val.toNat % 2^92 = r.val := by
           simpa only [start, ZMod.val_natCast] using congrArg ZMod.val w.property
