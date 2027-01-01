@@ -1,0 +1,47 @@
+# Time gate for the 2,752-byte certificate
+
+The 34,500 s planning target covers clean build, exports and fresh kernel replay. The [venue limit](https://github.com/Layr-Labs/shrincs.golf#verification-workflow-and-build-caches) is 36,000 s on two CPUs with 24 GiB. The target leaves 1,500 s below that limit. The project lead reports 34,056 s for the leader’s venue run, 444 s below the planning target. A separate older Linux arm64 VM run on the accepted `be1a028e` snapshot measured 7,673 s build, 173 s export and 13,617 s replay from two-second process and cgroup samples.
+
+The working candidate is the conditional bundle at `e1c68838ba258e771e3325586e015ccac6b15418`. It has 31,446,627 staged bytes and 478 Lean files, measured by staging Mode S2 with packer `a5fa905a9326bfa8a8d15156b19e82035efe9158`, seed 2. The emitted-file digest is `82772168895133f3db18f5be0839a823394fb2ea7376eb9e6f67b6074603827f`. The closed `Uniform2752Certificate2752.images2752_certificate` supplier is missing. The conditional security assembly needs `R`, `low` and `high`, and the conditional certificate additionally needs `sign_moment` and `sign_local`. These inputs are gaps in the complete delivery. [Package measurement](https://github.com/bramcohen/shrincsplus-ring-golf/issues/560#issuecomment-8293136627).
+
+## Observed work and budget
+
+| Area | Original suppliers observed / retained | Measured host process CPU s | Estimated replay CPU s on observed subset | Proposed venue wall allocation s |
+|---|---:|---:|---:|---:|
+| Reader | 214 / 1,810 | 8,971.35 | 3,804.41 | 17,000 |
+| Signer and keygen | 1,143 / 1,846 | 11,241.25 | 841.46 | 6,200 |
+| Ledger | 10 / 271 | 110.10 | 20.92 | 3,000 |
+| Interior and rim | 0 / 210 | Unmeasured | Unpriced | 4,300 |
+| Shared, unclassified and export | 1,870 / 6,068 | 16,245.82 on original builds | 1,201.94 before exporting | 2,000 |
+| Reserve | — | — | — | 2,000 |
+| Total | 3,237 / 10,205 | 36,568.52 partial | 5,868.73 partial | 34,500 |
+
+The archived timing reader from [PR #606](https://github.com/bramcohen/shrincsplus-ring-golf/pull/606) matched source digests, historical manifests and traces. From 483 manifests it found 7,999 eligible macOS process observations for 4,645 original suppliers before filtering on the retained flat set. The measured column sums per-supplier median CPU from those archive samples. The replay proxy subtracts a 3 s floor from median user CPU before applying the observed stratum shares, with 53.65% for the pooled group. The ten High pairs checked against this bundle differ in their source after removing the option line. Their measured delta helps calibrate the model for similar suppliers. It does not time current packed replay. See [KernelPairForecast2752](KernelPairForecast2752.md) and the [rated suppliers](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8293287001).
+
+The budget targets are a planning split. The measured CPU includes work which the packaged build can defer to replay. It should not be added to the replay proxy. The sample excludes unobserved proofs. It also contains the launch and import overhead of separate original files. Earlier partial and full-route models price older inputs and use different estimates. They remain separate evidence.
+
+## Import and memory screens
+
+The exact staged source graph has 2,425 direct import edges over 478 modules. Removing 1,433 graph-transitive edges leaves every source’s reachable dependency set unchanged. This yields zero eliminated candidate object loads. Three warm import-only samples per fixture with pinned Lean 4.33.1 and macOS process timing gave median CPU of 0.43 s for Init, 0.69 s for the cached row supplier and 1.66 s for Lean. If each packed launch costs one fixture-equivalent, 478 launches occupy an estimated 103–397 wall s on two saturated CPUs. Exact packed loading remains unmeasured and the estimate is already inside the build phase. [Import evidence](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8293219996).
+
+There are zero matched Linux memory observations for the ranked top 30. Exact original matches on macOS put FullLowShape4 at 11.67 GiB peak RSS, Shape5 at 10.90, Shape3 at 8.78 and Shape2 at 8.27, from the maximum successful process observation per supplier. Peak for the two packed concurrent builds and the comparator need independent measurement. [Memory evidence](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8293309178).
+
+## Two-job build and serial replay
+
+The source map from [PR #609](https://github.com/bramcohen/shrincsplus-ring-golf/pull/609) reproduces the exact staged digest and matches all 479 output files byte for byte. It attributes 30,390,941 emitted bytes to 10,223 original suppliers. The 3,237 suppliers with matching source observations contribute 10,868,837 of those bytes. The largest observed replay estimates are E039 at 1,908.09 s across 32 of 64 suppliers and E430 at 1,131.85 s across 11 of 18. These rank proof-checking pilots and include the full original donor cost even when only part of the body survives.
+
+Each node of the build graph is one emitted Lean source. Taking every node at unit cost gives a path of 70 nodes and a two-slot schedule of 240 unit intervals for 478 nodes. The weighted central path includes 58 nodes, led by E039 (1,652.36 s), E430 (981.42 s), E443 (314.79 s), E454 (132.19 s) and E447 (130.64 s). [Module ranking and dependency path](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8293491352).
+
+| Estimated host-scale scenario | Two build slots s | Serial replay proxy s | Subtotal before export s |
+|---|---:|---:|---:|
+| Lower-quartile missing bodies | 4,137 | 6,249 | 10,386 |
+| Median missing bodies | 4,283 | 6,724 | 11,006 |
+| Upper-quartile missing bodies | 5,020 | 9,188 | 14,208 |
+
+For each observed supplier, the build weight subtracts the 3 s import floor and the replay component from median historical user CPU. When a supplier lacks measurements, group donor costs by family and emitted body-size class, using a size-only group if the family bin has fewer than eight donors. Use the first, second or third donor quartile as the missing body estimate. Sum the bodies by owner and charge one 1.66 s import/start allowance per emitted module. Topological dynamic programming gives the span. Longest remaining path first provides a two-slot simulated schedule with no extra memory admission rules. Replay adds the observed and imputed one-core work once for each represented supplier.
+
+The subtotal applies to the conditional artifact and uses macOS CPU proxies, absent-body imputations and jobs that can overlap freely. It provides no venue conversion, export allowance or price for the missing closed proof. It does not establish headroom to 34,500 s. The older [full-route forecast](KernelPairForecast2752.md) uses a wider scope and a different model. Split independent checks for the build lane only after confirming a shorter measured path, and price any actual replay reduction separately.
+
+## Acceptance measurement
+
+Run a clean venue verifier with exactly two CPUs and the pinned toolchain after the closed theorem is present. Record the emitted-file digest, the source and dependency manifests, queue start and finish for each compile, full process CPU and RSS, and the exports and comparator wall time separately. Record peak cgroup memory and swap throughout. Compare each run on the original and proposed artifact with the same proof statements and allowable axioms. Check the complete 36,000 s time gate only on the exact exported closed theorem.
