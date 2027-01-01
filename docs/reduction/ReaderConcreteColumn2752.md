@@ -137,3 +137,31 @@ common deepZeros. Apply off to the resulting source coordinate.
 At the concrete call site, A is the original free mask and g is
 the overlay. This lemma leaves the concrete packet exclusion and
 the exclusions for each focused footprint query to the layer proof.
+
+## L6 direct reads through an auxiliary completion
+
+[NonceOverlayCarry2752.md](https://github.com/bramcohen/shrincsplus-ring-golf/blob/7eb999adb9/docs/reduction/NonceOverlayCarry2752.md)
+proves stability using an auxiliary completion. In particular, a
+genuine salt cell is outside freeP, so the overlay retains the
+member word there. The member word and the installed salt can
+differ. To invoke the installed read law, use a new completion
+which uses the installed word outside freeP.
+
+The exact direct-query specialization in the existing DirectGate
+namespace and context is
+
+```lean
+theorem read_of_agrees_off_free (a : Attached d S h sk G)
+    (hb : Bank.book ⊆ D) (fixed : Fixed d) (g : Hash)
+    (agree : ∀ x ∈ D, x ∉ freeP G.fams G.Δ G.sk → g x = h x)
+    (direct : Direct q) : g q = h q
+```
+
+Write H x for g x at free cells and G.T x elsewhere. This satisfies
+Keeps by reducing the conditional. The direct query belongs to D
+by Bank.included and the first field of Direct. At a free direct
+query the read of H equals the read of g, and DirectGate.read
+gives equality to h. For the nonfree query apply agree. This
+transcribes the direct half of the paper. The scheduled half uses
+TopReplay.scheduled in Uniform2752NonceBuilderSchedule from the
+normalized branch and needs that supplier on the common base.
