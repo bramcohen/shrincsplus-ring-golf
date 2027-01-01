@@ -1,6 +1,6 @@
-import Uniform2754RimArithmeticEndIntervalGrid28
-import Uniform2754RimArithmeticEndIntervalGrid34
-import Uniform2754RimArithmeticEndIntervalOutput
+import Uniform2754RimArithmeticEndIntervalOnly28
+import Uniform2754RimArithmeticEndIntervalOnly34
+import Uniform2754RimArithmeticEndIntervalResult
 import Uniform2754RimArithmeticFusionChain
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

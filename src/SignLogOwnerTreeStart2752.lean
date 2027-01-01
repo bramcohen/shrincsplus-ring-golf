@@ -49,6 +49,26 @@ private theorem outside (s : MachineState) (a : Word) (ha : OutsideTree a) :
 
 def Beyond (a : Word) := a.toNat < 0x104000 ∨ 0x800200 ≤ a.toNat
 
+/-- The first two non-root frames are the two head tables cleared at
+installation. Their precise limits avoid the HT0 bank, including its
+first 512 bytes. See SignLogA5Install2752.md. -/
+theorem installedHead (nodes : Nodes (caps h) 1 0x104000 s) (j : Nat) (hj : j < 2) :
+    (headPtr s (2+j)).toNat = 0x104000 + j*(72*12250) + 32*12250 := by
+  change Nodes (0 :: 12250 :: 2640 :: 1250 :: (capacity h).drop 4) 1 0x104000 s at nodes
+  rw [Nodes] at nodes
+  have rest := nodes.2
+  rw [Nodes] at rest
+  have eq := congrArg (BitVec.zeroExtend 64) (rest.1 j hj).limit
+  rcases (show j = 0 ∨ j = 1 by omega) with rfl|rfl <;>
+    exact congrArg BitVec.toNat eq
+
+theorem installedSlot (nodes : Nodes (caps h) 1 0x104000 s) (j : Nat) (hj : j < 2)
+    (i : Nat) (hi : i < 64) :
+    (LogHeads.slot (headPtr s (2+j)) i).toNat < 0x800000 := by
+  rw [LogHeads.slot,BitVec.toNat_add,installedHead nodes j hj,BitVec.toNat_ofNat,
+    Nat.mod_eq_of_lt (show 8*i < 2^64 by omega)]
+  exact lt_of_le_of_lt (Nat.mod_le _ _) (by omega)
+
 structure Ready (h : Height) (s t : MachineState) : Prop where
   seek : Seeking h t
   inventory : Inventory h t (fun _ => 0)
@@ -58,6 +78,7 @@ structure Ready (h : Height) (s t : MachineState) : Prop where
   position : t.getMem 0x100008 = s.getReg .x11
   posCopy : t.getMem 0x2008 = s.getReg .x11
   frame : ∀ a, OutsideTree a → Beyond a → t.getMem a = s.getMem a
+  high : ∀ a : Word, 0x800000 ≤ a.toNat → t.getMem a = s.getMem a
   innerAt : ∀ j, 1 ≤ j → j < h.count → Inner j (Heap.rowModulus (moduli h) 1 j) 0 t
   allocated : ∃ w, Nodes (caps h) 1 0x104000 w ∧ Prior 128 w t ∧
     LogHeads.Cleared (headPtr w 2) (headPtr w 3) 64 w t
@@ -84,6 +105,16 @@ theorem install (pc : s.pc = h.entry) :
     have r := (inv.cells 3 (by decide) (by omega)).slot_range j hj
     unfold Beyond at hx
     constructor <;> intro eq <;> rw [eq] at hx <;> omega
+  have nodes : Nodes (caps h) 1 0x104000 w :=
+    trace.nodes (layout h) (by decide) rfl (fun _ => rfl)
+  have high (x : Word) (hx : 0x800000 ≤ x.toNat) : t.getMem x = w.getMem x := by
+    apply cleared.other
+    intro j hj
+    have l : (LogHeads.slot (headPtr w 2) j).toNat < 0x800000 :=
+      installedSlot nodes 0 (by decide) j hj
+    have r : (LogHeads.slot (headPtr w 3) j).toNat < 0x800000 :=
+      installedSlot nodes 1 (by decide) j hj
+    constructor <;> intro e <;> rw [e] at hx <;> omega
   have prior : Prior 128 w t := fun x hx => keep x (.inl (by omega))
   have innerAt (j : Nat) (lo : 1 ≤ j) (hi : j < h.count) :
       Inner j (Heap.rowModulus (moduli h) 1 j) 0 t := by
@@ -93,7 +124,7 @@ theorem install (pc : s.pc = h.entry) :
   rw [unchanged_cost] at q
   have eq : 19 + rowsCost h.rows 1 + 396 = h.cost + 390 := by unfold Height.cost; omega
   refine ⟨t,((r.trans q).trans u).of_eq eq eq,k,next,b.trans g.base,packet.trans regs,?_,?_,?_,?_,
-    innerAt,⟨w,trace.nodes (layout h) (by decide) rfl (fun _ => rfl),
+    ?_,innerAt,⟨w,nodes,
       prior,cleared⟩,w,inv,cleared⟩
   · exact (keep _ (by unfold Beyond; decide)).trans ((g.mem _ (by decide)).trans rfl)
   · exact (keep _ (by unfold Beyond; decide)).trans ((g.mem _ (by decide)).trans rfl)
@@ -101,6 +132,20 @@ theorem install (pc : s.pc = h.entry) :
   · intro a ha hx
     exact (keep a hx).trans ((g.mem a ha.2.2).trans (outside s a ha))
 
+  · intro a ha
+    have out : OutsideTree a :=
+      ⟨by rintro rfl; exact absurd ha (by decide),.inr (by omega),.inr (by omega)⟩
+    exact (high a ha).trans ((g.mem a out.2.2).trans (outside s a out))
+
+theorem installHigh (pc : s.pc = h.entry) :
+    ∃ t, Steps SignerLog.image s (h.cost+390) (h.cost+390) t ∧
+      ∀ q : Word, 0x800000 ≤ q.toNat → t.getMem q = s.getMem q := by
+  obtain ⟨t,run,ready⟩ := install pc
+  exact ⟨t,run,ready.high⟩
+
+#print axioms installedHead
+#print axioms installedSlot
+#print axioms installHigh
 #print axioms rows_run
 #print axioms begin_ok
 #print axioms outside

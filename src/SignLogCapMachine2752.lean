@@ -39,7 +39,7 @@ def LowerMachine (hdr : Header D (rowIndex l) p b c) (s : MachineState) (n : ℕ
       let g := oracleAt s n u tape v
       let f := rowHash p l g
       (root z).Good (rowIndex l) → ¬ ovf z →
-      Prepared f (basePlace p l) l (carry z)
+      Offers.Prepared f (basePlace p l) l (carry z)
         (fun j => f (OfferClass.packet (rowIndex l).val b c (payload j)))
         ((root z).order (rowIndex l))
         (start (evalWithAnswerFn g (launch sk m)) (basePlace p l)
@@ -60,4 +60,7 @@ theorem LowerMachine.local_order {hdr : Header D (rowIndex l) p b c}
   exact (steps v ok clear).failure (fits_credit _ l) (lower_miss l bad)
 
 end
+#print axioms fits_credit
+#print axioms LowerMachine.local_order
+
 end Alias29.U2752.SignerLog.Scan.TargetStages

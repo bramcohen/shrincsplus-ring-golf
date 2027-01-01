@@ -22,10 +22,10 @@ structure Indexed (s : MachineState) (xs : List Word) (q : Word) : Prop where
 
 theorem paired_entry (a : Candidates s t xs) (l : Indexed s xs q) (r : Indexed t xs q) :
     ∃ u v i j, Steps SignerLog.image s i i u ∧ Steps SignerLog.image t j j v ∧
-      i ≤ 2567 ∧ j ≤ 2567 ∧ Appended (loaded s) (loaded t) u v q xs := by
+      i ≤ 2567 ∧ j ≤ 2567 ∧ Appended (LogHeads.Append.loaded s) (LogHeads.Append.loaded t) u v q xs := by
   obtain ⟨u,i,left,hi,lu⟩ := indexed entrySite LogHeads.appendSite l.pc l.valid l.limit l.near l.chain
   obtain ⟨v,j,right,hj,rv⟩ := indexed entrySite LogHeads.appendSite r.pc r.valid r.limit r.near r.chain
-  have next : Candidates (loaded s) (loaded t) xs := ⟨a.link,a.address,a.low,a.high,a.labels⟩
+  have next : Candidates (LogHeads.Append.loaded s) (LogHeads.Append.loaded t) xs := ⟨a.link,a.address,a.low,a.high,a.labels⟩
   exact ⟨u,v,i,j,left,right,hi,hj,next.matched lu rv⟩
 
 theorem Appended.extend (out : Appended s t u v q xs) (a : Candidates s t xs)

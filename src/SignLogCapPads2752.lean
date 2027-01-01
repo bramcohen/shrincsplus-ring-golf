@@ -1,5 +1,6 @@
 import SignHeadCells
 import SignTopTokens
+import SignSelectedSetup
 
 /-! See docs/reduction/SignLogCapPads2752.md. -/
 namespace Alias29.U2752.LogCap
@@ -17,8 +18,8 @@ def RootQuotientWord (x : Word) : Prop := x ∈ [5008,5016,5024,5032]
 
 def PackWord (x : Word) : Prop := PadWord x ∨ RootQuotientWord x
 
-def StoredRoot (s : MachineState) (mark : Uniform2752.Digest.Mark) : Prop :=
-  ∃ p : Node × Node, mark = Signer.TopTokens.mark p ∧ Signer.TopTokens.Stored s p ∧
+def StoredRoot (tree s : MachineState) (mark : Uniform2752.Digest.Mark) : Prop :=
+  ∃ p : Node × Node, (mark = Signer.TopTokens.mark p ∧ chosenPair tree = p) ∧ Signer.TopTokens.Stored s p ∧
     Top.quotient p.1 < 2^62 * 190214365 ∧ Top.quotient p.2 < 2^62 * 190214365
 
 theorem PadWord.bounds {x : Word} (hx : PadWord x) :
@@ -37,10 +38,10 @@ theorem PackWord.bounds {x : Word} (hx : PackWord x) :
   · simp only [RootQuotientWord,List.mem_cons,List.not_mem_nil,or_false] at root
     rcases root with rfl|rfl|rfl|rfl <;> decide
 
-theorem StoredRoot.transfer {s t : MachineState} {mark : Uniform2752.Digest.Mark}
-    (d : StoredRoot s mark)
+theorem StoredRoot.transfer {tree s t : MachineState} {mark : Uniform2752.Digest.Mark}
+    (d : StoredRoot tree s mark)
     (keep : ∀ x : Word, x ∈ [4992,5000] ∨ RootQuotientWord x → t.getMem x = s.getMem x) :
-    StoredRoot t mark := by
+    StoredRoot tree t mark := by
   obtain ⟨p,e,a,l,r⟩ := d
   refine ⟨p,e,⟨?_,?_,?_,?_⟩,l,r⟩
   · rw [keep 4992 (.inl (by decide))]
@@ -56,5 +57,6 @@ theorem StoredRoot.transfer {s t : MachineState} {mark : Uniform2752.Digest.Mark
 
 #print axioms PadWord.bounds
 #print axioms PackWord.bounds
+#print axioms StoredRoot
 #print axioms StoredRoot.transfer
 end Alias29.U2752.LogCap

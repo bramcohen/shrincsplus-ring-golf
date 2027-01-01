@@ -28,8 +28,8 @@ structure RootSetup (g : Args) (s t : MachineState) : Prop where
   pc : t.pc = 0x6f60
   ready : Cached.Ready g t
   saved : Cached.saved t = Cached.regs s
-  left : t.getWord32 (g.link 0) = (ptr g s 0).truncate 32
-  right : t.getWord32 (g.link 1) = (ptr g s 1).truncate 32
+  left : t.getWord32 (g.link 0) = (Cached.ptr g s 0).truncate 32
+  right : t.getWord32 (g.link 1) = (Cached.ptr g s 1).truncate 32
   frame : Frame g s t
   walk : Cached.WalkRegs s t
 
@@ -65,7 +65,7 @@ theorem RootSetup.finish (ready : RootSetup g s u) (v : Valid g) (q : Hash) :
   have call := request.hash q (by rw [pa]; rfl) op.op op.mode op.valid
   obtain ⟨t,et,out,r27⟩ := Cached.answer_walk pa v ca (q (hashInput a))
   have pc : (writeHash a (q (hashInput a))).pc = 0x6fc0 := congrArg (· + 4) pa
-  have post := answer.run q et (by rw [pc]; decide) (by rw [pc]; decide)
+  have post := SignerLog.Scan.TargetStages.Issue.Menu.Root.answer.run q et (by rw [pc]; decide) (by rw [pc]; decide)
   refine ⟨t,(pre.trans call).trans post,menuReturn v ready fa xa.x26 out,?_,
     r27.trans (xa.x27.trans ready.walk.x27),?_⟩
   · have query : hashInput a = rootRequest g s u := op.input
@@ -81,4 +81,6 @@ theorem RootSetup.finish (ready : RootSetup g s u) (v : Valid g) (q : Hash) :
       rw [v.dest_add _ (by decide),show (8 : Word).toNat = 8 from rfl] at hi
       omega
 
+#print axioms menuLinkNe
+#print axioms RootSetup.finish
 end Alias29.U2752.Signer.Scan.Stores.Menu

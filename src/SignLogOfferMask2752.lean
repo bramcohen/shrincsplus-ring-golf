@@ -85,4 +85,5 @@ theorem screened (l : Layer) (atPC : entry.pc = entryPC l) :
     and_iff_right (not_lt.mp few)
   simp only [eq,m,bne_iff_ne,ne_eq,ite_not,good]
 
+#print axioms screened
 end Alias29.U2752.SignerLog.Scan.OfferPath

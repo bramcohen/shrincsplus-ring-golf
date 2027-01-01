@@ -60,7 +60,7 @@ theorem insert_sharp (h : Table s n m) (f : Fresh s u a n m) (r : Receipt s u a)
     · rw [x26,reg,entry.kept _ (by decide),parsed.regs _ (by decide)]; rfl
     · rw [edge,same,← pos,entry.twin]; rfl
     · intro z hi nx last _
-      rw [mem z (by rw [f.frame]; exact nx),same,early z (.inr hi) last]
+      rw [mem z (by rw [f.frame]; exact nx),same,early z hi last]
     · exact fun k hk eq => miss k hk ((f.twin h hk).mpr eq)
   · have addr := h.old hj
     have prev : (old s j+24).toNat = (old s j).toNat + 24 := by
@@ -78,7 +78,7 @@ theorem insert_sharp (h : Table s n m) (f : Fresh s u a n m) (r : Receipt s u a)
     · intro z hi nx last tw
       have nt := tw j rfl
       rw [mem z (by rw [f.frame]; exact nx),mark.2,f.record,addrEq,
-        if_neg (by intro eq; rw [eq,d24] at last; omega),if_neg nt,early z (.inr hi) last]
+        if_neg (by intro eq; rw [eq,d24] at last; omega),if_neg nt,early z hi last]
     · exact ⟨hj,fun k hk eq => miss k hk ((f.twin h (by omega)).mpr eq),(f.twin h hj).mp hit⟩
 
 end Alias29.U2752.OwnerMatched
@@ -123,10 +123,31 @@ theorem stored_agree {r t : MachineState} {a : BitVec 256} {tw : Option Nat}
     exact ⟨(m' _).trans lo,(m' _).trans hi,by rw [m']; exact lf,by rw [m']; exact rt,by rw [m']; exact lb⟩
   · rw [m']; exact st.newFlag
   · rw [m']; exact st.twin i e
-  · rw [m']; exact st.keep z lo nx gap tw'
+  · rw [m']; exact st.keepAway z lo nx gap tw'
   · rw [m']; exact st.tree
 
 /-- The nonroot match on the installed image with the sharper exit. -/
+theorem nonroot_paid (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
+    (pair : PairReady s) (table : HT3.Matched.Table s n m)
+    (deep : TopHash.parent s ≠ s.getReg .x6) (low : 0x2060 ≤ (s.getReg .x4).toNat) :
+    ∃ t k tw, Prefix image h (stop l) s t k ∧ TracePrefix h (stop l) s t k [request s] ∧
+      k ≤ 7*n+55 ∧ FixedSegment image h (Eq t) s (request s).blocks (7*n+72) ∧
+       LogHeap.Logical.Stored s t (h (request s)) n m tw ∧
+      LogHeap.Logical.TwinSpec s (h (request s)) n tw ∧
+      ∃ r, OwnerMatched.Inserted (seekPC l) (matched l) s r (h (request s)) n m ∧ Agree r t := by
+  obtain ⟨p,q,paid⟩ := Matched.pair_call_paid h pc pair
+  obtain ⟨v,u,reply,quiet,upc,f,r,A⟩ := reply_new pc pair table deep (h (request s))
+  obtain ⟨x,y⟩ := quiet.sound h
+  obtain ⟨t,k,last,trace,bound,scan,done⟩ := Matched.scan_new_paid h upc (layout_agree A f.layout)
+  obtain ⟨tw,st,spec,ins⟩ := OwnerMatched.insert_sharp table f r (scanned_restore A done) low
+  refine ⟨t,_,tw,(p.trans x).trans last,(q.trans y).trans trace,?_,
+    Matched.fixed_tail paid (reply.trans scan) (by have := charge_le' (u.getReg .x7); omega),
+    stored_agree st (restore_agree v t),spec,_,ins,restore_agree v t⟩
+  have := charge_le' (u.getReg .x7)
+  omega
+
+#print axioms nonroot_paid
+
 theorem nonroot_stored (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
     (pair : PairReady s) (table : HT3.Matched.Table s n m)
     (deep : TopHash.parent s ≠ s.getReg .x6) (low : 0x2060 ≤ (s.getReg .x4).toNat) :
@@ -134,15 +155,8 @@ theorem nonroot_stored (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
       k ≤ 7*n+55 ∧ LogHeap.Logical.Stored s t (h (request s)) n m tw ∧
       LogHeap.Logical.TwinSpec s (h (request s)) n tw ∧
       ∃ r, OwnerMatched.Inserted (seekPC l) (matched l) s r (h (request s)) n m ∧ Agree r t := by
-  obtain ⟨p,q⟩ := pair_call' h pc pair
-  obtain ⟨v,u,_,quiet,upc,f,r,A⟩ := reply_new pc pair table deep (h (request s))
-  obtain ⟨x,y⟩ := quiet.sound h
-  obtain ⟨t,k,last,trace,bound,done⟩ := scan_new h upc (layout_agree A f.layout)
-  obtain ⟨tw,st,spec,ins⟩ := OwnerMatched.insert_sharp table f r (scanned_restore A done) low
-  refine ⟨t,_,tw,(p.trans x).trans last,(q.trans y).trans trace,?_,
-    stored_agree st (restore_agree v t),spec,_,ins,restore_agree v t⟩
-  have := charge_le' (u.getReg .x7)
-  omega
+  obtain ⟨t,k,tw,p,q,b,_,r⟩ := nonroot_paid h pc pair table deep low
+  exact ⟨t,k,tw,p,q,b,r⟩
 
 end Alias29.U2752.SignerLog.Scan.PathWindow
 
@@ -180,17 +194,17 @@ theorem MatchAt.deep_parent (a : MatchAt l I H s li ri) (d4 : 4 ≤ H.active) :
 /-- Phase rule 5 (nonroot), end to end: one run from the matched word of a join `a ≥ 4` makes the
 single call `pairQuery l I H li ri`, takes at most `7n+55` steps, and reaches the resume word
 realizing `H.matched` with the first twin. -/
-theorem MatchAt.run (a : MatchAt l I H s li ri) (d4 : 4 ≤ H.active) (h : Hash) :
+theorem MatchAt.run_frame (a : MatchAt l I H s li ri) (d4 : 4 ≤ H.active) (h : Hash) :
     ∃ t k tw, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
       TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
-      k ≤ 7 * H.top.recs.length + 55 ∧
+      Traverse.StepFrame h s t [pairQuery l I H li ri] (7 * H.top.recs.length + 72) ∧ k ≤ 7 * H.top.recs.length + 55 ∧
       tw = firstTwin H.top.recs ((h (pairQuery l I H li ri)).extractLsb' 0 64)
         (TopHash.high (h (pairQuery l I H li ri))) ∧
       AtResume l I (H.matched l li ri (h (pairQuery l I H li ri)) tw) t H.top.recs.length := by
-  obtain ⟨t,k,tw,pre,trace,cost,st,spec,r,ins,A⟩ :=
-    SignerLog.Scan.PathWindow.nonroot_stored (l := l) h a.pc a.ready a.table (a.deep_parent d4) (a.low_frame)
+  obtain ⟨t,k,tw,pre,trace,cost,paid,st,spec,r,ins,A⟩ :=
+    SignerLog.Scan.PathWindow.nonroot_paid (l := l) h a.pc a.ready a.table (a.deep_parent d4) (a.low_frame)
   have rq := a.request
-  rw [rq] at trace st spec ins
+  rw [rq] at trace paid st spec ins
   have x7 : s.getReg .x7 = 0 := a.here.real.regs.batch
   have pc : t.pc = loc (seekPC l) 18 := by
     rw [A.pc,ins.pc,x7]; rfl
@@ -199,6 +213,31 @@ theorem MatchAt.run (a : MatchAt l I H s li ri) (d4 : 4 ≤ H.active) (h : Hash)
   have x8 : t.getReg .x8 = TopHash.slot s :=
     (A.regs .x8 (by decide) (by decide)).trans ins.slotReg
   obtain ⟨e,res⟩ := a.resume d4 st spec pc x8 x16
-  exact ⟨t,k,tw,pre,trace,cost,e,res⟩
+  exact ⟨t,k,tw,pre,trace,Traverse.StepFrame.of_run (a.headFrame st) (a.searchMemory st) (by simpa [Traverse.queryBlocks] using paid),cost,e,res⟩
+
+#print axioms MatchAt.run_frame
+
+theorem MatchAt.run_head (a : MatchAt l I H s li ri) (d4 : 4 ≤ H.active) (h : Hash) :
+    ∃ t k tw, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
+      HeadFrame s t ∧ k ≤ 7 * H.top.recs.length + 55 ∧
+      tw = firstTwin H.top.recs ((h (pairQuery l I H li ri)).extractLsb' 0 64)
+        (TopHash.high (h (pairQuery l I H li ri))) ∧
+      AtResume l I (H.matched l li ri (h (pairQuery l I H li ri)) tw) t H.top.recs.length := by
+  obtain ⟨t,k,tw,p,q,f,r⟩ := a.run_frame d4 h
+  exact ⟨t,k,tw,p,q,f.1,r⟩
+
+theorem MatchAt.run (a : MatchAt l I H s li ri) (d4 : 4 ≤ H.active) (h : Hash) :
+    ∃ t k tw, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
+      k ≤ 7 * H.top.recs.length + 55 ∧
+      tw = firstTwin H.top.recs ((h (pairQuery l I H li ri)).extractLsb' 0 64)
+        (TopHash.high (h (pairQuery l I H li ri))) ∧
+      AtResume l I (H.matched l li ri (h (pairQuery l I H li ri)) tw) t H.top.recs.length := by
+  obtain ⟨t,k,tw,pre,tr,_,rest⟩ := a.run_head d4 h
+  exact ⟨t,k,tw,pre,tr,rest⟩
+
+#print axioms MatchAt.run_head
+#print axioms MatchAt.run
 
 end Alias29.U2752.LogHeap.Logical

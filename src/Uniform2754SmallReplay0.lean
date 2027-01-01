@@ -1,5 +1,5 @@
 import Uniform2754SmallPlane
-import Uniform2754SmallPlane0
+import Uniform2754SmallBuilt0
 namespace Uniform2754.Small.Packed.Dense.S0
 set_option maxHeartbeats 90000000
 set_option maxRecDepth 30000

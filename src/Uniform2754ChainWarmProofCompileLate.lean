@@ -1,4 +1,4 @@
-import Uniform2754ChainWarmProofMiniLate
+import Uniform2754ChainWarmProofMiniGrid
 import Uniform2754ChainWarmProofCompile
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.PackedRow
 open Finset Contacts Cover Batch Paths

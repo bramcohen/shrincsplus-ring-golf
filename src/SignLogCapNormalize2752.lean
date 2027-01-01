@@ -80,6 +80,11 @@ theorem zero_first (base : t.getReg .x2 = 0x18d0) (args : Arguments t a p)
   · exact ⟨⟨args.row,args.slot⟩,args.valid,args.token,args.column⟩
   · rw [raw,low]
 
+#print axioms coordinates
+#print axioms profile_writes
+#print axioms finish_profile
+#print axioms decoded_body
+#print axioms zero_first
 end Alias29.U2752.Signer.Scan.Stores.Normalized
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages
@@ -121,10 +126,11 @@ private theorem before_install (d : MachineState) (target cursor : ℕ) (pc : Wo
   intro x lo
   exact (install_above d target cursor pc x (by omega)).symm
 
-theorem canonical_saved {v : MachineState} (input : ShrincsGolf.Input sub.sizes .sign)
+-- SignLogOwnerReferenceCarry2752.md
+theorem savedDecoded {v : MachineState} (input : ShrincsGolf.Input sub.sizes .sign)
     (high : High (initialState sub .sign input) v)
     (ix : v.getReg .x25 = 0) (paid : v.getMem 0x18d8 = 0)
-    (tab : allCounts (Bitmap.mem v)) (p : Place) (zero : p.1.val = 0) :
+    (tab : allCounts (Bitmap.mem v)) (p : Place) (dec : Stores.Decoded (canonical v p) p) :
     let d := canonical v p
     Attached.Route.Saved LogCap.extra d d p (2^25-1) 25 d ∧ allCounts (Bitmap.mem d) := by
   intro d
@@ -138,7 +144,7 @@ theorem canonical_saved {v : MachineState} (input : ShrincsGolf.Input sub.sizes 
   unfold ownerStart at params height
   obtain ⟨menu,ht⟩ := before_install d _ _ _ p params height
   refine ⟨⟨⟨base,?_,?_,row,pair,bit,fun _ _ => rfl⟩,fun _ _ => rfl,fun _ _ => rfl,
-    canonical_coords v p zero,ht,menu,?_⟩,tab.preserve (count_frame v p)⟩
+    dec,ht,menu,?_⟩,tab.preserve (count_frame v p)⟩
   · rw [used]
     change (v.getMem 0x18d8 + 1).toNat + 25 = 26
     rw [paid]
@@ -152,5 +158,18 @@ theorem canonical_saved {v : MachineState} (input : ShrincsGolf.Input sub.sizes 
     intro x lo _
     exact (decode_above v 0 a p x (by omega)).trans (high x (by omega))
 
+theorem canonical_saved {v : MachineState} (input : ShrincsGolf.Input sub.sizes .sign)
+    (high : High (initialState sub .sign input) v)
+    (ix : v.getReg .x25 = 0) (paid : v.getMem 0x18d8 = 0)
+    (tab : allCounts (Bitmap.mem v)) (p : Place) (zero : p.1.val = 0) :
+    let d := canonical v p
+    Attached.Route.Saved LogCap.extra d d p (2^25-1) 25 d ∧ allCounts (Bitmap.mem d) :=
+  savedDecoded input high ix paid tab p (canonical_coords v p zero)
+
+#print axioms canonical_coords
+#print axioms count_frame
+#print axioms before_install
+#print axioms savedDecoded
+#print axioms canonical_saved
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages

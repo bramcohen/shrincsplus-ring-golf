@@ -46,7 +46,7 @@ theorem selected {input : ShrincsGolf.Input sub.sizes .sign} (h : Hash)
     have := hx.bounds
     exact (frame x (.inr (by omega))).trans (pack.1 x hx)
   have tail := counted built counts (BeforeSeed.initial input)
-    ⟨_,d.selected.symm,tokens,pack.2⟩ blank
+    ⟨chosenPair tree,⟨d.selected.symm,rfl⟩,tokens,pack.2⟩ blank
     ((frame LOG (by decide)).trans zero) data low h
   exact (FixedSegment.steps run tail).weaken le_rfl (by omega)
 

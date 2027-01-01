@@ -28,7 +28,7 @@ def Ordered {ι : Type} (h : Hash) (l : Tree) (c : Fin (newCT 0)) (f : ι → An
     pad u = pad s ∧ slots u = slots s ∧
     (u.getMem 0x18f0).toNat = c.val ∧ h (query u) = f x ∧
     (status u (h (query u)) = 1 → ¬ Veto u) ∧
-    Prefix image h ownerStop u t j ∧ j ≤ 12265 ∧ Done l u t (h (query u)) ∧
+    Prefix image h ownerStop u t j ∧ j ≤ 12265 ∧ Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Callback.Done l u t (h (query u)) ∧
     (t.getReg .x10 = 1 → Typed t) ∧ (Resume l u t → I t left xs)
 
 variable {ι : Type} {c : Fin (newCT 0)} {f : ι → Ans} {xs : List ι}
