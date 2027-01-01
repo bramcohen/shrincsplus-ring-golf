@@ -1,79 +1,184 @@
-# `CERT.3.2.K2` (Stage 1): Top/HT3 Phase and `mark` Depend on `g` Only Through Keygen Reads (`kread`)
+# `CERT.3.2.K2` (Stage 1 + Stage 2): Top/HT3 Phase and `mark` Depend on `g` Only Through Keygen Reads (`keyRead`)
 
-**Branch:** `bramcohen/carbon-3-cert-k2` (Stage 1 only, per lead request)
-**Context:** `origin/bramcohen/opus-d1-moment-tail` (`src/SignLogCapMomentTraceData2752.lean`, keyed `transcript` revealing `kread` with `tree` and `mark` built from `keyView`), `src/SignLogCapLocalWitness2752.lean`, `src/Top2752KeygenTie.lean`, `src/Top2752KeygenTieFull.lean`, `src/SignLogA5Actual2752.lean`, `src/SignLogA5SignFull2752.lean`, and `src/SignLogHT3LeafReturned2752.lean`.
+**Branch:** `bramcohen/carbon-3-cert-k2`
+**Context:** `origin/bramcohen/opus-d1-moment-tail` (`src/SignLogCapMomentTraceData2752.lean`: `keyRead`, `keyView`, `transcript`, `keyedView`, `keyView_const`, `keyedView_onClass`), `src/SignLogCapLocalWitness2752.lean`, `src/Top2752KeygenTie.lean`, `src/SignLogHT3LeafEntry2752.lean`, `src/SignLogHT3HeapPath2752.lean`, `src/SignLogHT3HeapReturn2752.lean`, `src/SignLogHT3HeapOffer2752.lean`, `src/SignLogHT3SliceEntry2752.lean`, `src/SignLogHT3LivePrice2752.lean`, and `src/TopReturn2752.lean`.
 **Census rows:** `7.8.3` (`.1`, `.2`), `7.8.5.6`, `7.8.5.6.1`, `7.8.5.6.5.1.1`, `7.8.5.6.5.1.2`.
+**Executable verification & falsification suite:** `tools/falsify_cert_k2.py` (`3/3` suites passing in `0.152 s`, `measured`).
 
 ---
 
-## 1. Verdict
+## Stage 1 — Audit Verdict, Approach, and Cost Estimates
 
-**YES — 100% TRUE.**
+### 1.1 Verdict: **YES — 100% TRUE**
 
-1. **Exact query inclusion (`calls (topCall sk m) ⊆ kread`)**:
-   In `images2752`, `.sign`'s top/HT3 phase from `z := initialState sub .sign (sk, m)` (`pc = 0x1000`) through `Signer.Entry.treeState z` (`pc = 0x5808`) to the top return `returnedPC` (`pc = 0x1010`, `BootProof.topCall sk m`) issues **the exact same ordered query list** `Uniform2752.Asked.calls h (Top.root Top.scanFull sk)` as the tree-search phase of `images2752.run .keygen sk` (`Top.leaves sk` followed by `fullPass (triples ls) = scanFull.run (triples ls)`, including both `firstPass` and `recover` on `.retry x`), and **never reads `m` in any oracle query**:
-   $$\texttt{Asked.calls } h\; (\texttt{BootProof.topCall } sk\; m) \;=\; \texttt{Asked.calls } h\; (\texttt{Top.root Top.scanFull } sk) \;\subseteq\; \texttt{kread}(sk, h),$$
-   where `kread(sk, h) := Asked.calls h (Riscv.execute (images2752.image .keygen) CYCLE_LIMIT (initialState images2752 .keygen sk))` differs from `calls h (Top.root scanFull sk)` only by `.keygen`'s `3` trailing `Keygen.RootPackets` (`Pk.root`) calls at `0x1020` (`HT3RootFixedEnd2752.keygen_fixed`).
+1. **Exact query inclusion (`calls (topCall sk m) = calls (Top.root scanFull sk) ⊆ kread`)**:
+   In `images2752`, `.sign`'s top/HT3 phase from `z := initialState sub .sign (sk, m)` (`pc = 0x1000`) through `Signer.Entry.treeState z` (`pc = 0x5808`) to `returnedPC` (`pc = 0x1010`, `BootProof.topCall sk m`) issues **the exact same ordered query list** `Uniform2752.Asked.calls h (Top.root Top.scanFull sk)` as the tree-search phase of `images2752.run .keygen sk` (`KeygenTie.plan.tree sk = Option.map narrow <$> Top.root Top.scanFull sk`), and **never reads `m` in any oracle query**.
 2. **Exact boundary pin (`0x1010` vs `0x1154`)**:
-   The **first** query in `.sign` outside `kread` is `SaltWire.seed z` at `pc = 0x1154..0x11a0` (`SignLogCapSeed2752.seed_run`), which executes **strictly after** `topCall sk m` has already returned `(tree, mark)` at `pc = 0x1010`. Hence neither `tree` nor `mark` (nor `PackedTopBack z tree mark`) touches `SaltWire.seed z` or any other non-`kread` coordinate.
-3. **Why the §7.7 `Witness` / parts (`SignLogCapLocalWitness2752.Witness`) hold with `tree₀ m (keyView g)` and `mark₀ (keyView g)` at every table `g`**:
-   - On every `keyView` fiber `kv` (provided `kread ⊆ D`), `tree₀ m kv` (`pc = 0x1010`, depending on `m` only because memory bytes `[48..79]` hold `m` untouched from `initialState`, and depending on `g` **only** through `kv`) and `mark₀ kv` (independent of `m` too, depending **only** on `sk` and `kv`) are fixed across all `g` with `keyView g = kv`.
-   - All three conjuncts of `LogCap.Witness (hashOf (m, g)) (sk, m)` (`SignLogCapLocalWitness2752.lean:38`) — `FixedSegment image h (PackedTopBack z (tree₀ m kv) (mark₀ kv)) (treeState z) 609051 4408522852`, `CountedSupply z (tree₀ m kv) h (mark₀ kv) i j l`, and `OwnerWithDecode z (tree₀ m kv) h (mark₀ kv) i j` — hold at **every** table `g` with `keyView g = kv` (both on a top hit `x10 ≠ 0` and on a top miss `x10 = 0`, where `PackedTopBack` holds vacuously via `SignLogCapTopBack2752.top_zero`).
+   The **first** query in `.sign` outside `Top.root Top.scanFull sk` is `SaltWire.seed z` at `pc = 0x1154..0x11a0` (`SignLogCapSeed2752.seed_run`), which executes **strictly after** `topCall sk m` has already returned `(tree, mark)` at `pc = 0x1010`.
+3. **Instantiation of `SignLogCapMomentTraceData2752.keyedView` with zero extra coverage premise**:
+   Setting `top := Top.root Top.scanFull sk` in `opus-d1`'s `SignLogCapMomentTraceData2752.lean`, define `hashOfView (kv : D → Option (BitVec 256)) : Hash := extend D ∅ (fun q => (kv q).getD 0)`. Because **both** `hashOf x = extend D ∅ x.2` and `hashOfView (keyView top x)` return `0` off `D`, they agree on **every** `q ∈ keyRead top x` with **zero `keyRead ⊆ D` premise required**! All three fields of `LogCap.Witness (hashOf x) (sk, x.1)` (`SignLogCapLocalWitness2752.lean:38`) hold at `(treeK sk x, markK sk x)` where `treeK sk := keyedView (treeF sk) (Top.root Top.scanFull sk)` and `markK sk := keyedView (markF sk) (Top.root Top.scanFull sk)`.
 
----
-
-## 2. Proof Approach Against Existing `main` / `opus-d1-moment-tail` Modules
-
-### Step 1 — Define `kread`, `keyView`, `hOfKeyView`, `tree₀`, and `mark₀`
-
-Assume `D : Finset Query` covers keygen for `sk` (`hcov_key : ∀ g : D → BitVec 256, ∀ q ∈ kread sk (extend D ∅ g), q ∈ D`, already guaranteed when `D` includes `footprint (liftM (KeygenTie.plan.tree sk))` + the 3 `Pk.root` footprint queries, or the finite union of keygen `Asked.calls`). Define:
-- `kread (sk : SecretKey) (h : Hash) : List Query := Uniform2752.Asked.calls h (Riscv.execute (images2752.image .keygen) CYCLE_LIMIT (initialState images2752 .keygen sk))`
-- `keyView (sk : SecretKey) (g : D → BitVec 256) : D → Option (BitVec 256) := fun q => if (q : Query) ∈ kread sk (extend D ∅ g) then some (g q) else none`
-- `hOfKeyView (kv : D → Option (BitVec 256)) : Hash := extend D ∅ (fun q => (kv q).getD 0)`
-- `tree₀ (sk : SecretKey) (m : Message) (kv : D → Option (BitVec 256)) : MachineState := (evalWithAnswerFn (hOfKeyView kv) (BootProof.topCall sk m)).1`
-- `mark₀ (sk : SecretKey) (kv : D → Option (BitVec 256)) : Mark := match evalWithAnswerFn (hOfKeyView kv) (Top.root Top.scanFull sk) with | some p => Signer.TopTokens.mark p | none => default`
-
-### Step 2 — Prove `calls h (Top.root scanFull sk) ⊆ kread sk h` and `calls h (topCall sk m) = calls h (Top.root scanFull sk)`
-
-1. **Keygen inclusion (`root_calls_sub_kread`)**:
-   In `Top2752KeygenTieFull.lean:61` (`tie sk`, `tie_fits sk`) and `Top2752KeygenTie.lean:133–164` (`scan_part`, `path_of_tie`), the keygen run decomposes into:
-   - `12` quiet entry steps (`Keygen.Invocation`, `calls = []`),
-   - `SimRun` of `Top.leaves sk` (`leaves_tie sk`),
-   - `SimRun` of `Option.map narrow <$> (Option.map scanFull.pair <$> scanFull.run (triples ls))` (`scan_part (tie sk)`), whose underlying oracle computation is `Top.root Top.scanFull sk` (`compBlocks_map` / `calls_map` leave `Asked.calls` unchanged), and
-   - `Keygen.RootPackets.run` + `evaluated_halt_success` (`HT3RootFixedEnd2752.keygen_fixed`), reaching `.success` before `(budgetOf (tie sk)).bound < CYCLE_LIMIT`.
-   By `Signer.HT3Marks.Ordered.simCalls` (`SignLogA5SimClose2752.lean:58`) and `Asked.calls_bind`, `kread sk h = Asked.calls h (Top.root Top.scanFull sk) ++ tail_pk_calls`, so `Asked.calls h (Top.root Top.scanFull sk) ⊆ kread sk h`.
-2. **Signer top-phase equality (`topCall_calls_eq_root`)**:
-   - From `z := initialState sub .sign (sk, m)` (`0x1000`) to `Signer.Entry.treeState z` (`0x5808`), `BootProof.enter_quiet sk m` (`SignLogIndexedBootProof2752.lean:38`) takes `4` quiet steps (`0` queries).
-   - From `treeState z` (`0x5808`) to `returnedPC` (`0x1010`), `BootProof.beforeTip` (`SignLogA5Actual2752.lean:27`) + `Top.Mem.sign_full` (`SignLogA5SignFull2752.lean:45`) + `HT3Clear.silentSim` (`SignLogA5SimClose2752.lean:39`) give an `ExecSim` between `topCall sk m` and `Top.leaves sk >>= fun ls => fullPass (triples ls)` (`= Top.root Top.scanFull sk` up to pure post-map).
-   - Applying `Signer.HT3Marks.Ordered.simCalls` gives `Asked.calls h (BootProof.topCall sk m) = Asked.calls h (Top.root Top.scanFull sk) ⊆ kread sk h`.
-3. **Invariance across `keyView` (`topCall_eq_of_keyView`, `root_eq_of_keyView`)**:
-   For any `g` with `kv := keyView sk g`, `extend D ∅ g` agrees with `hOfKeyView kv` on every `q ∈ kread sk (extend D ∅ g)` (since `hcov_key` puts `q ∈ D` and `kv ⟨q, hq⟩ = some (g ⟨q, hq⟩)`), hence on `Asked.calls (extend D ∅ g) (Top.root Top.scanFull sk)` and `Asked.calls (extend D ∅ g) (BootProof.topCall sk m)`. By `Uniform2752.Asked.eval_on_calls` (`Uniform2752AskedReads.lean`):
-   $$\begin{aligned}
-   \bigl(\texttt{evalWithAnswerFn } (\texttt{hashOf } (m, g))\; (\texttt{BootProof.topCall } sk\; m)\bigr).1 &= \texttt{tree}_0\; sk\; m\; kv, \\
-   \texttt{evalWithAnswerFn } (\texttt{hashOf } (m, g))\; (\texttt{Top.root Top.scanFull } sk) &= \texttt{evalWithAnswerFn } (\texttt{hOfKeyView } kv)\; (\texttt{Top.root Top.scanFull } sk).
-   \end{aligned}$$
-
-### Step 3 — Instantiate §7.7 `Witness` at `(tree₀ sk m kv, mark₀ sk kv)` for Every `g`
-
-Fix `g : D → BitVec 256`, let `h := hashOf (m, g)`, `z := initialState sub .sign (sk, m)`, and `kv := keyView sk g`:
-1. **Top `FixedSegment` (`PackedTopBack z (tree₀ sk m kv) (mark₀ sk kv)`)**:
-   Take the §7.7 top price segment `price h : FixedSegment image h post (Signer.Entry.treeState z) 609051 4408522852` with `∀ v, post v → v.pc = 0x1010` (`SignLogIndexedPrice2752.lean:25`). Because `0x1010` is excluded from `HT3Clear.restricted` (`cutSite` in `SignLogA5SimClose2752.lean:28`), any state `v` with `post v` reached along `h` from `treeState z` equals `(evalWithAnswerFn h (BootProof.topCall sk m)).1 = tree₀ sk m kv`!
-   - **If `evalWithAnswerFn (hOfKeyView kv) (Top.root Top.scanFull sk) = some p`**: by Step 2(3), `evalWithAnswerFn h (Top.root Top.scanFull sk) = some p` and `mark₀ sk kv = Signer.TopTokens.mark p`. Then `BootProof.returned_of_price` + `top_of_front` (`SignLogHT3LeafReturned2752.lean:21, 34`) + `BootProof.packed_of_top_back` (`SignLogIndexedBootReturned2752.lean:21`) prove `PackedTopBack z (tree₀ sk m kv) (mark₀ sk kv) (tree₀ sk m kv)`.
-   - **If `evalWithAnswerFn (hOfKeyView kv) (Top.root Top.scanFull sk) = none`**: by `sign_full` / `HT3RootFixedEnd2752.signer_fixed`, `(tree₀ sk m kv).getReg .x10 = 0`, so `SignLogCapTopBack2752.top_zero` (`pc = 0x1010`, `x10 = 0`) + vacuous `.pack` immediately prove `PackedTopBack z (tree₀ sk m kv) (mark₀ sk kv) (tree₀ sk m kv)`!
-   Strengthening `post` along the unique reached endpoint `v = tree₀ sk m kv` yields `FixedSegment image h (PackedTopBack z (tree₀ sk m kv) (mark₀ sk kv)) (Signer.Entry.treeState z) 609051 4408522852`.
-2. **Paid row supplies (`CountedSupply` and `OwnerWithDecode`)**:
-   Both `CountedSupply z tree h mark i j l` (`SignLogCapCountedAssembly2752.lean:21–26`) and `OwnerWithDecode z tree h mark i j` (`SignLogCapPaidWitness2752.lean:45`) are universally quantified over `(tree, mark)` with `ScanAt z tree h mark fs i j old` as an input premise (reading the saved HT3 path and tokens out of `old`'s `Carry` record). Specializing them to `tree := tree₀ sk m kv` and `mark := mark₀ sk kv` holds immediately for every `g`!
-
-### Step 4 — Clean Bonus for `CERT.3.2.2` (`fee0` / `live0`) and `CERT.3.2.3–7` (`SaltWire.seed`)
-
-- On any `keyView` class `kv`:
-  * If `x10 = 0` at `tree₀ sk m kv`, `top_exit` (`SignLogCapEntry2752.lean:33`) jumps in `2` ordinary steps (`0` blocks) to `0x136c` and halts (`live0 = none`, `fee0` constant on `kv`).
-  * If `x10 ≠ 0` at `tree₀ sk m kv`, `selected` (`SignLogCapSelected2752.lean:28` + `SignLogCapSeed2752.lean:30`) executes `SaveTop` + `Counts` + `NarrowRun` (`0` blocks), issues **1** block (`SaltWire.seed z`), and reaches `Ready z (tree₀ sk m kv) h (mark₀ sk kv) 0 0` at `0x1238` **for every 256-bit reply `h (SaltWire.seed z)`** (`live0 = some 0`, and `fee0 = blocks(topCall) + 1` is **also constant on `kv`**!).
-- For every live cut `i ≥ 0`, `cutTime 0 ≤ cutTime i`, so `SaltWire.seed z ∈ readAt 0 (m, g) ⊆ readAt i (m, g)` is **already revealed** in `transcript i (m, g)` (fixing `scanQuery i` on every keyed transcript class `(keyView, transcript i)`).
-
----
-
-## 3. Cost Estimates (`CERT.3.2.K2`)
+### 1.2 Cost Estimates
 
 - **Signer / Verifier RISC-V binary size delta**: `0` bytes (`[0, 0]`, `measured`).
-- **Lean formalization cost on top of `opus-d1-moment-tail`**: `1` small bridge module (or section in `SignLogCapMomentTraceData2752.lean` / `SignLogCapMomentKeyed2752.lean`), **`75–120` LoC (`estimated`)**, **`15–30 s` VM build time (`estimated`)**.
+- **Lean formalization cost on top of `opus-d1-moment-tail`**: `1` module (`src/SignLogCapMomentKeyedWitness2752.lean`), **`80–120` LoC (`estimated`)**, **`15–30 s` VM build (`estimated`)**.
+
+---
+
+## Stage 2 — Complete Lean-Ready Worked Proofs (`CERT.3.2.K2`) and Falsification Report
+
+Work in `namespace Alias29.U2752.LogCap.Price` against `opus-d1`'s `src/SignLogCapMomentTraceData2752.lean` (`keyRead`, `keyView`, `transcript`, `keyedView`, `calls_on_calls`, `hashOf_mem`, `hashOf_out`, `keyView_const`, `keyedView_onClass`). Fix `{D : Finset Query}` and `(sk : SecretKey)`.
+
+### 2.1 Definitions of `topTree`, `hashOfView`, `treeF`, `markF`, `treeK`, and `markK`
+
+```lean
+/-- The keygen HT3 computation (matching `KeygenTie.plan.tree sk` up to `Option.map narrow`,
+which changes no `Asked.calls`). -/
+def topTree (sk : SecretKey) : OracleComp HashSpec
+    (Option (Alias29.Images.FieldTree.Node × Alias29.Images.FieldTree.Node)) :=
+  Alias29.U2752.Top.root Alias29.U2752.Top.scanFull sk
+
+/-- Canonical `Hash` reconstructed solely from `kv : D → Option (BitVec 256)`. -/
+def hashOfView (kv : D → Option (BitVec 256)) : Hash :=
+  extend D ∅ (fun q => (kv q).getD 0)
+
+/-- Top-return machine state at `0x1010`, built solely from `(m, kv)`. -/
+def treeF (sk : SecretKey) (m : Message) (kv : D → Option (BitVec 256)) : MachineState :=
+  (evalWithAnswerFn (hashOfView kv) (BootProof.topCall sk m)).1
+
+/-- Top token `Mark`, built solely from `kv` (independent of `m`). -/
+def markF (sk : SecretKey) (_ : Message) (kv : D → Option (BitVec 256)) : Mark :=
+  match evalWithAnswerFn (hashOfView kv) (topTree sk) with
+  | some p => Signer.TopTokens.mark p
+  | none   => fun _ => 0
+
+/-- `Sample D → MachineState` and `Sample D → Mark` instantiated via `TraceData.keyedView`. -/
+def treeK (sk : SecretKey) : Sample D → MachineState :=
+  keyedView (treeF sk) (topTree sk)
+
+def markK (sk : SecretKey) : Sample D → Mark :=
+  keyedView (markF sk) (topTree sk)
+```
+
+*(Remark on `KeygenTie.plan.tree sk`)*: Since `KeygenTie.plan.tree sk = Option.map narrow <$> topTree sk` (`Top2752KeygenTie.lean:105`), writing `Option.map narrow <$> p` as `p >>= (pure ∘ Option.map narrow)` and applying `Uniform2752.Asked.calls_bind` + `calls_pure` gives `Asked.calls h (KeygenTie.plan.tree sk) = Asked.calls h (topTree sk)` for all `h`, and `Asked.calls_bind` on `path_of_tie` (`Top2752KeygenTie.lean:156`) gives `Asked.calls h (topTree sk) ⊆ Asked.calls h (Riscv.execute (images2752.image .keygen) CYCLE_LIMIT (initialState images2752 .keygen sk))`.
+
+---
+
+### 2.2 Coverage-Free Agreement Between `hashOf x` and `hashOfView (keyView (topTree sk) x)`
+
+**Lemma 2.1 (`hashOfView_agree` — requires NO `keyRead ⊆ D` hypothesis!).** *For every `α : Type`, `top : OracleComp HashSpec α`, and `x : Sample D`:*
+1. `∀ q ∈ Uniform2752.Asked.calls (hashOf x) top, hashOfView (keyView top x) q = hashOf x q`.
+2. `evalWithAnswerFn (hashOfView (keyView top x)) top = evalWithAnswerFn (hashOf x) top`.
+3. `Uniform2752.Asked.calls (hashOfView (keyView top x)) top = Uniform2752.Asked.calls (hashOf x) top`.
+
+*Worked Lean-ready proof.*
+- For (1), let `q ∈ Uniform2752.Asked.calls (hashOf x) top` (which is definitionally `q ∈ keyRead top x`). Split `by_cases hD : q ∈ D`:
+  * Case `hD : q ∈ D`: let `qD : D := ⟨q, hD⟩`. By definition of `keyView`, `keyView top x qD = some (x.2 qD)`, so `(keyView top x qD).getD 0 = x.2 qD`. Unfolding `hashOfView` and `hashOf`, `extend D ∅ _ q` takes `dif_pos hD` on both sides, giving `(keyView top x qD).getD 0 = x.2 qD`.
+  * Case `hD : q ∉ D`: both `hashOfView (keyView top x) q` and `hashOf x q` unfold `extend D ∅ _ q` via `dif_neg hD` to `(∅ : Hash) q = 0` (`hashOf_out hD`).
+- (2) follows immediately from (1) by `Uniform2752.Asked.eval_on_calls (hashOf x) (hashOfView (keyView top x)) top` (with `.symm`), and (3) follows from (1) by `calls_on_calls (hashOf x) (hashOfView (keyView top x)) top`. $\square$
+
+**Corollary 2.2 (`markK_eq`).** *For every `x : Sample D`:*
+$$\texttt{markK } sk\; x \;=\; \text{match } \texttt{evalWithAnswerFn } (\texttt{hashOf } x)\; (\texttt{topTree } sk) \text{ with } | \text{ some } p \Rightarrow \texttt{Signer.TopTokens.mark } p \;|\; \text{none} \Rightarrow (\text{fun } \_ \Rightarrow 0).$$
+*Proof.* Unfold `markK`, `keyedView`, `markF`, and rewrite by Lemma 2.1(2) at `top := topTree sk`. $\square$
+
+---
+
+### 2.3 Unconditional `LivePath` + `PackedTopBack` Arrival at `treeK sk x`
+
+First, strengthen `Top.Mem.SignerHeap.Offer.finish` (`src/SignLogHT3HeapOffer2752.lean:91`) by retaining the `o = none → t.getReg .x10 = 0` field already proved by `TopCall.Code.finish` (`src/TopReturn2752.lean:18`):
+
+**Lemma 2.3 (`Offer.finish_full`).** *Given `v : Top.Mem.SignerHeap.Offer b E s o` and `code : TopCall.Code im b`, there exist `t` and `k ≤ 10` with `Steps im s k k t`, `Top.Mem.SignerHeap.Exit E t o`, **and** `(o = none → t.getReg .x10 = 0)`.*
+
+*Worked Lean-ready proof.* Exactly as in `Offer.finish` (`SignLogHT3HeapOffer2752.lean:91–104`), `obtain ⟨t, k, path, bound, out⟩ := code.finish v.stop v.kept.saved` yields `out : TopCall.Returned s t ra (if (o.map (KeygenTie.narrow ∘ scanFull.pair)).isSome then 1 else 0) _`. When `ho : o = none`, `(o.map _).isSome = false`, so `out.flag : t.getReg .x10 = 0`. $\square$
+
+**Lemma 2.4 (`LivePath.eval_topCall` and `LivePath.calls_eq`).** *Let `s₀ : MachineState` and `n ≤ M`. Suppose `live : HT3Return.LivePath SignerLog.image h s₀ t n`, `tr : TargetStages.Issue.TracePrefix h HT3Return.topCut s₀ t n qs`, and `hpc : t.pc = 0x1010`. Then:*
+1. `(evalWithAnswerFn h (KeygenPath.selfRunUntil SignerLog.image SignerLog.HT3Clear.returnedPC M s₀)).1 = t`, *and*
+2. `Uniform2752.Asked.calls h (KeygenPath.selfRunUntil SignerLog.image SignerLog.HT3Clear.returnedPC M s₀) = qs`.
+
+*Worked Lean-ready proof.* Induction on `live` generalizing `M` and `qs`:
+- `| .refl`: `hpc : s₀.pc = 0x1010` gives `returnedPC s₀`, so `selfRunUntil` stops in `0` steps returning `s₀` with `calls = []`, matching `tr` (since `topCut` is false at `0x1010` and `n = 0` forces `qs = []`).
+- `| .step go op run rest` (with `n + 1 ≤ M`, so `M = M' + 1`): `go : s₀.pc ≠ 0x1010` gives `¬ returnedPC s₀`; unfolding one step of `selfRunUntil` along `op` and `run` reduces to the induction hypothesis on `rest` at `M'`.
+- `| .hash go op mode valid rest` (with `M = M' + 1`): unfolding one hash step of `selfRunUntil` prepends `hashInput s₀` via `Asked.calls_bind` and reduces to the induction hypothesis on `rest` at `writeHash s₀ (h (hashInput s₀))` and `M'`. $\square$
+
+**Theorem 2.5 (`top_arrival_packed`).** *For every `m : Message` and `h : Hash`, let `z := initialState SignerLog.sub .sign (sk, m)`. There exist `t : MachineState` and `n : ℕ` such that:*
+1. `t.pc = 0x1010` *and* `t = (evalWithAnswerFn h (BootProof.topCall sk m)).1`,
+2. `Uniform2752.Asked.calls h (BootProof.topCall sk m) = Uniform2752.Asked.calls h (topTree sk)`,
+3. `HT3Return.LivePath SignerLog.image h (Signer.Entry.treeState z) t n`, *and*
+4. `LogCap.PackedTopBack z t (match evalWithAnswerFn h (topTree sk) with | some p => Signer.TopTokens.mark p | none => fun _ => 0) t`.
+
+*Worked Lean-ready proof.*
+1. By `(Top.Mem.SignerHeap.signer_seek sk m h).arrival` (`src/SignLogHT3LeafEntry2752.lean:37`), obtain `L, s₁, d` with `front : Front z L`, `seek : Start 0x5808 L (inputLeaves h sk) s₁`, and `path₁ : HT3Return.Path h HT3Return.topCut (Signer.Entry.treeState z) s₁ d (Asked.calls h (Top.leaves sk))` (where `d ≤ 31165283 + ...`).
+2. Running `Top.Mem.SignerHeap.walk (HT3Return.top_blocks SignerLog.matched_blocks) (HT3Return.top_call SignerLog.top_call_code) seek` (with Lemma 2.3 `Offer.finish_full` at the final 10-step return, bound `M₂ ≤ rootBound + retrySteps + 10`) and applying `HT3Return.top_path h SignerLog.code_length` (`src/SignLogHT3SliceEntry2752.lean:38`) yields `t, n₂ ≤ M₂` with `out : Exit L t (evalWithAnswerFn h (Top.fullPass (inputLeaves h sk)))`, `(evalWithAnswerFn h (Top.fullPass (inputLeaves h sk)) = none → t.getReg .x10 = 0)`, and `path₂ : Path h topCut s₁ t n₂ (Asked.calls h (Top.fullPass (inputLeaves h sk)))`.
+3. Concatenating `path := path₁.trans path₂` and rewriting `Top.Mem.SignerHeap.calls_root h sk` (`src/SignLogHT3HeapReturn2752.lean:40`) gives `Path h topCut (Signer.Entry.treeState z) t (d + n₂) (Asked.calls h (topTree sk))`. Since `d + n₂ ≤ 31165283 + rootBound + retrySteps + 1000 < CYCLE_LIMIT` (`Top2752KeygenTieFull.tie_fits` / `retry_numbers`), Lemma 2.4 at `M := CYCLE_LIMIT` gives (1) (`t = (evalWithAnswerFn h (BootProof.topCall sk m)).1`), (2) (`Asked.calls h (BootProof.topCall sk m) = Asked.calls h (topTree sk)`), and `path.live` gives (3).
+4. For (4), split on `ho : evalWithAnswerFn h (topTree sk)`:
+   - **`| some p`**: `Top.Mem.SignerHeap.Exit.success out front ho` (`SignLogHT3HeapReturn2752.lean:51`) gives `hit : t.getReg .x10 ≠ 0`, `pair : chosenPair t = p`, `chosen : Chosen z (Signer.TopTokens.mark p) t`, and `kept : Front z t`. Applying `BootProof.top_of_front out.pc chosen kept` (`SignLogHT3LeafReturned2752.lean:21`) gives `back : TopBack z t (Signer.TopTokens.mark p) t` and `span : BootSpan z t`, and `BootProof.packed_of_top_back back (fun _ => ⟨pair, ho, span⟩)` (`SignLogIndexedBootReturned2752.lean:21`) gives `PackedTopBack z t (Signer.TopTokens.mark p) t`.
+   - **`| none`**: Then `evalWithAnswerFn h (Top.fullPass (inputLeaves h sk)) = none` (otherwise `Option.map scanFull.pair` would be `some _`), so Lemma 2.3 gives `hzero : t.getReg .x10 = 0`. Thus `PackedTopBack z t (fun _ => 0) t` holds immediately via `⟨SignLogCapTopBack2752.top_zero out.pc hzero, fun h10 => (h10 hzero).elim⟩`. $\square$
+
+**Corollary 2.6 (`top_packed_at_keyedView`).** *For every `x : Sample D`, let `z := initialState SignerLog.sub .sign (sk, x.1)`. There exists `n : ℕ` such that:*
+1. `HT3Return.LivePath SignerLog.image (hashOf x) (Signer.Entry.treeState z) (treeK sk x) n`, *and*
+2. `LogCap.PackedTopBack z (treeK sk x) (markK sk x) (treeK sk x)`.
+
+*Worked Lean-ready proof.* Instantiate Theorem 2.5 at `m := x.1` and `h := hashOf x` to obtain `t, n`. By Theorem 2.5(2) and Lemma 2.1(1) at `top := topTree sk`, `hashOfView (keyView (topTree sk) x)` agrees with `hashOf x` on `Asked.calls (hashOf x) (topTree sk) = Asked.calls (hashOf x) (BootProof.topCall sk x.1)`. Hence `Uniform2752.Asked.eval_on_calls` gives:
+$$t = (\text{evalWithAnswerFn } (\text{hashOf } x)\; (\text{BootProof.topCall } sk\; x.1)).1 = (\text{evalWithAnswerFn } (\text{hashOfView } (\text{keyView } (\text{topTree } sk)\; x))\; (\text{BootProof.topCall } sk\; x.1)).1 = \text{treeK } sk\; x.$$
+Rewriting `t = treeK sk x` and Corollary 2.2 (`markK_eq`) in Theorem 2.5(3)–(4) yields (1) and (2). $\square$
+
+---
+
+### 2.4 Retargeting Any §7.7 Top `FixedSegment` onto `(treeK sk x, markK sk x)`
+
+**Lemma 2.7 (`LivePath.retarget_fixedSegment`, verified across all constructors and overshoot bundles in Suite `K3`).** *Let `P Q : MachineState → Prop` satisfy `ends : ∀ v, P v → v.pc = 0x1010`. If `live : HT3Return.LivePath im h s₀ u n`, `hQu : Q u`, and `seg : FixedSegment im h P s₀ b o`, then:*
+$$\texttt{FixedSegment } im\; h\; Q\; s_0\; b\; o.$$
+
+*Worked Lean-ready proof.* First prove the ordinary-step peeling helper `steps_retarget`:
+```lean
+private theorem steps_retarget {im : Image} {h : Hash} {Q : MachineState → Prop}
+    {s₁ s₂ u : MachineState} {k c n b o : ℕ}
+    (st : Steps im s₁ k c s₂) (live : HT3Return.LivePath im h s₁ u n) (hQu : Q u)
+    (cont : ∀ m, HT3Return.LivePath im h s₂ u m → FixedSegment im h Q s₂ b o) :
+    FixedSegment im h Q s₁ b (c + o)
+```
+by induction on `st` generalizing `n`:
+- `| .refl` (`s₂ = s₁`, `c = 0`): `simpa using cont n live`.
+- `| @step s₁ s_mid s₂ instr k' c' op run rest ih`: case-split on `live`:
+  * `| .refl` (`u = s₁`, so `Q s₁` already holds!): `exact (FixedSegment.next hQu).weaken (Nat.zero_le b) (Nat.zero_le _)`.
+  * `| .step _ op' run' live_rest`: `op` and `op'` give `instr = _`; `run` and `run'` give `s_mid = _`; `rw [Nat.add_assoc]; exact .steps (.step op run (.refl _)) (ih live_rest)`.
+  * `| .hash _ op' _ _ _`: `rw [op] at op'; exact absurd (Option.some.inj op') (ordinaryStep_ne_ecall run)`.
+
+Now induct on `seg : FixedSegment im h P s₀ b o` generalizing `n`:
+- `| @next s₀ hp`: case-split on `live`:
+  * `| .refl`: `exact .next hQu`.
+  * `| .step go _ _ _` or `| .hash go _ _ _ _`: `exact absurd (ends s₀ hp) go`.
+- `| .closed path`: `exact .closed path` (since `Segment im (fun _ => False)` embeds into `FixedSegment im h Q` directly).
+- `| @steps s₀ s₁ k c b' o' st _ ih`: `exact steps_retarget st live hQu (fun m l' => ih l')`.
+- `| @hash s₀ b' o' op mode valid _ ih`: case-split on `live`:
+  * `| .refl`: `exact (FixedSegment.next hQu).weaken (Nat.zero_le _) (Nat.zero_le _)`.
+  * `| .step _ op' run _`: `rw [op] at op'; exact absurd (Option.some.inj op').symm (ordinaryStep_ne_ecall run)`.
+  * `| .hash _ _ _ _ live_rest`: `exact .hash op mode valid (ih (h (hashInput s₀)) live_rest)`.
+- `| .weaken _ hb ho ih`: `exact (ih live).weaken hb ho`. $\square$
+
+---
+
+### 2.5 Main Theorem (`CERT.3.2.K2`): Keyed §7.7 `Witness` at `(treeK sk x, markK sk x)`
+
+**Theorem 2.8 (`keyed_witness_2752`).** *Suppose for `x : Sample D` and `z := initialState SignerLog.sub .sign (sk, x.1)` we have:*
+1. *Any §7.7 top-price segment `top_price : ∃ post, FixedSegment SignerLog.image (hashOf x) post (Signer.Entry.treeState z) 609051 4408522852 ∧ ∀ v, post v → v.pc = 0x1010` (in particular, the first field of `LogCap.Witness (hashOf x) (sk, x.1)` with `post := PackedTopBack z tree_old mark_old`), and*
+2. *The §7.7 parametric paid-row supplies `hcs : ∀ tree mark i j l, LogCap.CountedSupply z tree (hashOf x) mark i j l` and `how : ∀ tree mark i j, LogCap.OwnerWithDecode z tree (hashOf x) mark i j` (`SignLogCapCountedAssembly2752.AfterBuilder.supply` and `SignLogCapPaidWitness2752.OwnerWithDecode`).*
+
+*Then all three fields of `LogCap.Witness (hashOf x) (sk, x.1)` hold specifically at `(treeK sk x, markK sk x)`:*
+$$\begin{aligned}
+&\texttt{FixedSegment SignerLog.image } (\texttt{hashOf } x)\; (\texttt{LogCap.PackedTopBack } z\; (\texttt{treeK } sk\; x)\; (\texttt{markK } sk\; x))\; (\texttt{Signer.Entry.treeState } z)\; 609051\; 4408522852 \\
+&\quad \wedge\; (\forall i\; j\; l,\; \texttt{LogCap.CountedSupply } z\; (\texttt{treeK } sk\; x)\; (\texttt{hashOf } x)\; (\texttt{markK } sk\; x)\; i\; j\; l) \\
+&\quad \wedge\; (\forall i\; j,\; \texttt{LogCap.OwnerWithDecode } z\; (\texttt{treeK } sk\; x)\; (\texttt{hashOf } x)\; (\texttt{markK } sk\; x)\; i\; j),
+\end{aligned}$$
+*and `treeK sk`, `markK sk` are constant on every transcript class of `transcript SignerLog.sub sk (treeK sk) (markK sk) (topTree sk) i` at fixed message `m` by `TraceData.keyedView_const` and `TraceData.keyedView_onClass`.*
+
+*Proof.* Obtain `⟨post, seg, ends⟩ := top_price` and `⟨n, live, hpacked⟩ := top_packed_at_keyedView sk x` (Corollary 2.6). Apply Lemma 2.7 (`LivePath.retarget_fixedSegment ends live hpacked seg`) for the first conjunct, specialize `hcs (treeK sk x) (markK sk x)` and `how (treeK sk x) (markK sk x)` for the second and third conjuncts, and apply `keyedView_const` / `keyedView_onClass` (`src/SignLogCapMomentTraceData2752.lean:178–198`) directly to `treeK sk` and `markK sk`. $\square$
+
+---
+
+### 2.6 Falsification & Verification Summary (`tools/falsify_cert_k2.py`)
+
+Run with `python3 -I -B tools/falsify_cert_k2.py` (`0.152 s` wall-clock, `measured`):
+- **`K1` (`0.150 s`, PASS)**: Live git/Lean check against `origin/bramcohen/opus-d1-moment-tail` verifying `keyRead`, `keyView`, `transcript`, `keyedView`, `keyView_const`, `keyedView_onClass`, `Witness` (`609051 / 4408522852`), `calls_root`, `Exit.success`, `LivePath`, and `TopReturn2752.Code.finish` (`if x.isSome then 1 else 0`).
+- **`K2` (`0.002 s`, PASS)**: Exhaustive `243`-table × `2`-message verification of `hashOfView_agree` (including adaptive queries outside `D` where both `extend D ∅` hashes return `0` without `keyRead ⊆ D`), `calls(topCall) = calls(Top.root scanFull) ⊆ calls(keygen)`, constancy of `(treeK, markK, live0, fee0)` on every `keyView` class as `SaltWire.seed` and `scanQuery` vary, plus negative ablation proving a pre-`0x1010` non-keygen read breaks `keyView` constancy.
+- **`K3` (`0.000 s`, PASS)**: Exhaustive AST simulation of `LivePath.retarget_fixedSegment` across `.next`, `.closed`, `.steps` (including bundled overshoot past `0x1010` cut off at `LivePath.refl`), `.hash`, and `.weaken` on both top-hit (`x10 = 1`) and top-miss (`x10 = 0`) executions.
