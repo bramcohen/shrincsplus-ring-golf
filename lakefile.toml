@@ -18103,7 +18103,6 @@ globs = [
   "Uniform2754LateProductLast7",
   "Uniform2754LateProductLast8",
   "Uniform2754LateProductLast9",
-  "Uniform2754LateProductLastAll",
   "Uniform2754LateProductPeak",
   "Uniform2754LateProductPeakRaw",
   "Uniform2754LateProductPriceRaw",

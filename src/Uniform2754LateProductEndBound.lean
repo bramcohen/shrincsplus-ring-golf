@@ -38,14 +38,14 @@ theorem input_bound {n u c k x : ℕ} {i : Bool} (hn : n ≤ 28) (hc : c < 2) (h
       (lastEntry_le (n:=n) (u:=u) (c:=c) (k:=k) (e:=e) (proposed n u c 8) i)
   simp [finalTable,H_zero (Nat.pos_of_ne_zero hl),scaled,line,hl]
 
-theorem certified {n u c k : ℕ} {i : Bool} (hn : n ≤ 28) (hc : c < 2) (hk : k ≤ n)
+theorem certified {C : Witness} {n u c k : ℕ} {i : Bool} (hn : n ≤ 28) (hc : c < 2) (hk : k ≤ n)
     (fit : (factorsToRates (finalFactors (proposed n u c 8)) u 8).plain.fits)
-    (ok : check Dot.pack fastH (peakAt n u c) n u c i k = true) :
+    (ok : check C Dot.pack fastH (peakAt n u c) n u c i k = true) :
     Certified (n-k) u 8 (finalFactors (proposed n u c 8)).val
       (finalTable H n u c k (proposed n u c 8) i)
-      ((costAt (costs n u c) 8 i k : ℚ)/2^212) := by
+      ((costAt C 8 i k : ℚ)/2^212) := by
   let a := proposed n u c 8
-  change accept (factorsToRates (finalFactors a) u 8) (n-k) (costAt (costs n u c) 8 i k)
+  change accept (factorsToRates (finalFactors a) u 8) (n-k) (costAt C 8 i k)
     (Dot.pack (n-k+1) (charge n u c k i)) = true at ok
   unfold accept at ok
   split at ok
@@ -61,12 +61,12 @@ theorem certified {n u c k : ℕ} {i : Bool} (hn : n ≤ 28) (hc : c < 2) (hk : 
 
 end Axis
 
-theorem end_dominated {n u c : ℕ} (hu : Width u) (hn : n ≤ 28) (hc : c < 2)
+theorem end_dominated {C : Witness} {n u c : ℕ} (hu : Width u) (hn : n ≤ 28) (hc : c < 2)
     (ha : (proposed n u c 8).bank.valid)
     (fit : (factorsToRates (finalFactors (proposed n u c 8)) u 8).plain.fits)
-    (checks : terminalCheck n u c = true) :
+    (checks : terminalCheck C n u c = true) :
     Dominated n (normalizer u n) (proposed n u c 8).bank
-      (fun i k => (costAt (costs n u c) 8 i k : ℚ)/2^212)
+      (fun i k => (costAt C 8 i k : ℚ)/2^212)
       (finalPage n u c (tariff n u c)).detailed := by
   refine terminal endSpec (fun _ _ _ _ _ _ _ _ => le_rfl) hu hn hc ha ?_
   intro i k hk
