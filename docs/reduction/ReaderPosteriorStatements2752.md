@@ -372,3 +372,38 @@ dummy secret coordinates of forwardLeaves and Y to be Tables D.
 The product-law identity for that leaf type can use Root.prior
 and raw_one. This is the weighted argument in §5.4 and does not
 assert equal numbers of raw labels.
+
+### Two scalar factors for freshRowCount
+
+The word factor from §5.1(iii) is most directly used before
+dividing by the number of words.
+
+```lean
+theorem fiber_card_mul_unifFiberWt (dec : BitVec 256 → Option Answer)
+    (o : Option Answer) (w : BitVec 256) :
+    ((Finset.univ.filter fun v => dec v = o).card : ℚ) *
+      unifFiberWt dec o w = if dec w = o then 1 else 0
+```
+
+If w is in the fiber, its existence gives positive cardinality
+and the reciprocal cancels that cardinality. If w is outside a
+nonempty fiber its weight is zero. If the fiber is empty its
+cardinality is zero even though the fallback weight is positive.
+
+For §5.10 use Projection.start, which is the natural cast of the
+salt word into ZMod (2^92). The exact count is
+
+```lean
+theorem start_fiber_card (r : Salt) :
+    Fintype.card {w : BitVec 256 // start w = r} = 2^164
+```
+
+Map a preimage word to its high quotient by 2^92. It lies below
+2^164. Map an index k back using writeStart of the word with
+natural value k·2^92. The existing start_write proves the inverse's
+membership. The equality writeNat shows that its high quotient
+is k. In the other direction the low remainder of the original
+word is r.val by ZMod.val_natCast, so recombining quotient and
+remainder recovers the word. Taking cardinality of this equivalence
+gives the stated count. The per-message factor in §5.10 is this
+count divided by the full word-space cardinality.
