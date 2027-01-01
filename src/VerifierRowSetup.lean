@@ -1,5 +1,7 @@
 import VerifierForward2752
 
+set_option debug.skipKernelTC false
+
 /-! The sibling half of a verifier ring row. At PC 7040 the current
 node is saved and the decoded sibling mark is loaded. The digit byte
 determines whether to start the sibling calls or go directly to order. -/

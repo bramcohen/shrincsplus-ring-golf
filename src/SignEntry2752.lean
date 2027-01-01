@@ -4,6 +4,8 @@ import SignStartupGuard
 import SignGateBranch
 import PaidSignPaths
 
+set_option debug.skipKernelTC false
+
 /-! The 2,752-byte signer from the contest loader to HT3 and the dispatch
 at its return address. The call changes x2 from the data base to the
 persistent state pointer. Neither path through the dispatch changes the

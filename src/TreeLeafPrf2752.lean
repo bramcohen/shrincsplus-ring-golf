@@ -1,5 +1,7 @@
 import TreeLeafSetup2752
 
+set_option debug.skipKernelTC false
+
 /-! The HT3 group PRF loop. Each request is one 64-byte packet.
 The answers are written in request order at 0x4000. -/
 

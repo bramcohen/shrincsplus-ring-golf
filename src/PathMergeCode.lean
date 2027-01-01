@@ -1,6 +1,8 @@
 import Alias29Query
 import Alias29StartBase
 
+set_option debug.skipKernelTC false
+
 /-! §3.4. A public reference path step with a single call and return.
 The arguments use the two-child packet of `Alias29SrHash.hashMergePacket`.
 The output uses the radix-131 Merkle node of `Alias29TreeHash`. The code

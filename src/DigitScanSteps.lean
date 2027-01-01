@@ -1,5 +1,7 @@
 import DigitScanCode
 
+set_option debug.skipKernelTC false
+
 /-! Straight-line parts of the scan and its three branches. Each
 segment starts at an offset from the caller's PC. -/
 

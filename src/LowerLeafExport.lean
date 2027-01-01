@@ -1,6 +1,8 @@
 import LowerLeafFirstMark
 import LeafMarkExit
 
+set_option debug.skipKernelTC false
+
 /-! Copy the last three 24-byte chain endpoints into the lower
 tree's triple array. HT1 has one more plain chain than HT0 and HT2. -/
 namespace Alias29.U2752.LowerLeaf

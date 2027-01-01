@@ -1,6 +1,8 @@
 import Alias29StartBase
 import Alias29RvTactic
 
+set_option debug.skipKernelTC false
+
 /-! Relocatable RV64 reference for the candidate quotient gate.
 x12 still points at the HASH output. x18 through x23 hold the two
 divisors, two quotient bounds, combined cutoff and mark radix. -/

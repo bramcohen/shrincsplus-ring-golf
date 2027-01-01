@@ -1,5 +1,7 @@
 import MenuChainSpec2752
 
+set_option debug.skipKernelTC false
+
 /-! Executable owner-menu chain from 0x7028 through the return at 0x7160. -/
 
 namespace Alias29.U2752.Signer.MenuChain

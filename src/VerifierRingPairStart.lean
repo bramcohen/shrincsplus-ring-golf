@@ -1,5 +1,7 @@
 import VerifierRingPairSerial
 
+set_option debug.skipKernelTC false
+
 /-! Execute the pair setup from PC 6756. The cap byte and column
 come from the same saved word. Only x7 gets the nonce. -/
 namespace Alias29.U2752.Verifier.RingPair

@@ -1,5 +1,7 @@
 import RankProductMath
 
+set_option debug.skipKernelTC false
+
 /-! §3.4. Public RV64 reference scan of a pair of 436-word tables.
 The two row bases are independent, and may coincide for identical rows.
 x6 holds eight times the target sum, as in VerificationRankTests. -/

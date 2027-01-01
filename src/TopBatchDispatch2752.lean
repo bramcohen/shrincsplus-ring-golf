@@ -1,5 +1,7 @@
 import TopBatchFilter2752
 
+set_option debug.skipKernelTC false
+
 /-! The batch dispatch and the complete filter path for the two HT3 images. -/
 
 namespace Alias29.U2752.TopBatch

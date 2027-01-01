@@ -1,5 +1,7 @@
 import SignRingHash2752
 
+set_option debug.skipKernelTC false
+
 /-! Save selected outputs before testing whether another unary call
 is due. Each unary call reduces the serial tag by 256. -/
 namespace Alias29.U2752.Signer.Scan.RingRows

@@ -2,6 +2,8 @@ import Alias29PkArithmetic
 import Alias29Query
 import SignImage2752
 
+set_option debug.skipKernelTC false
+
 /-! One limb of the mixed-radix accumulator from the signer packer.
 The product and incoming carry fit in two words even when the inputs
 use all 64 bits. Each iteration includes MUL and MULHU. -/

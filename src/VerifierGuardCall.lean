@@ -2,6 +2,8 @@ import VerifierForward2752
 import EvaluatedHashStep
 import ExecutionChargeAlgebra
 
+set_option debug.skipKernelTC false
+
 /-! The first unary call on row 45. The comparison uses the serial
 after decrement, so only guard digit 22 selects radix 135 here. -/
 namespace Alias29.U2752.Verifier.Forward

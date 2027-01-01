@@ -1,5 +1,7 @@
 import LowerLeafStore
 
+set_option debug.skipKernelTC false
+
 /-! The lower plain/fold selector and one actual HASH round.
 Operand loads, when present, precede this header builder. -/
 

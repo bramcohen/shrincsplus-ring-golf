@@ -1,5 +1,7 @@
 import LowerLeafSetup
 
+set_option debug.skipKernelTC false
+
 /-! Construction of the first PRF packet. The layer zero header fits a
 single instruction, the other two layer headers each require two. -/
 

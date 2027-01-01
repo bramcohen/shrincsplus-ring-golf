@@ -1,5 +1,7 @@
 import SignRingRun2752
 
+set_option debug.skipKernelTC false
+
 /-! The seed, binary and unary HASH sites. In each case verify both
 the write sequence and the actual answer-consuming instructions. -/
 namespace Alias29.U2752.Signer.Scan.RingRows

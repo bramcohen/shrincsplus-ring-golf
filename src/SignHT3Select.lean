@@ -1,5 +1,7 @@
 import SignStoreBounds
 
+set_option debug.skipKernelTC false
+
 /-! Decode the two possible HT3 path lengths and select a pair in
 the heap saved by the signer. Heap indices start at one. -/
 namespace Alias29.U2752.Signer.Scan.HT3

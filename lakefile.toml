@@ -6191,6 +6191,7 @@ globs = [
   "SignLogCode2752",
   "SignLogCompareReport2752",
   "SignLogComplete2752",
+  "ShrincsBlockKTCProbe2752",
   "SignLogCompleteAssembly2752",
   "SignLogCompleteRows2752",
   "SignLogCountedProgress2752",

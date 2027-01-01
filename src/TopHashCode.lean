@@ -1,5 +1,7 @@
 import Images2752
 
+set_option debug.skipKernelTC false
+
 /-! Shared HT3 hash code in the keygen and signing images. Offsets in
 `code` start at the tip label of `generators/ht3_image_2752.py`. -/
 namespace Alias29.U2752.TopHash

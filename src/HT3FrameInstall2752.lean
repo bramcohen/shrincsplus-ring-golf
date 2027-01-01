@@ -1,5 +1,7 @@
 import HT3FrameRows2752
 
+set_option debug.skipKernelTC false
+
 /-! The common list layout and the two header paths of the HT3 heap.
 All memory equations retain the old halves of partially written words. -/
 namespace Alias29.U2752.HT3.Frames

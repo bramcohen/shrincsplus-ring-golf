@@ -1,6 +1,8 @@
 import KeygenImageChecks
 import SignImage2752
 
+set_option debug.skipKernelTC false
+
 /-! The shared HT3 call and packet setup in the 2,752-byte key generator
 and signer. Both images use the same stubs from generators/ht3_image_2752.py,
 although the leaf implementations differ. -/

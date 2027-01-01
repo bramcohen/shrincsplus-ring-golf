@@ -2,6 +2,8 @@ import Alias29Reloc
 import Alias29RvTactic
 import SaltBlockSteps
 
+set_option debug.skipKernelTC false
+
 /-! A relocatable, single-block verifier digest. The two salt words
 are supplied in x8 and x9. The only data reads are the four message
 words at 48 through 72. No initial HASH buffer contents are assumed. -/

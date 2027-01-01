@@ -1,6 +1,8 @@
 import KeygenImageChecks
 import SignImage2752
 
+set_option debug.skipKernelTC false
+
 /-! Shared HT3 instructions of _read in generators/ht3_image_2752.py.
 Index zero is seek, relative to the first instruction after _frames. -/
 

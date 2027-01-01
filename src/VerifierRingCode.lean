@@ -1,6 +1,8 @@
 import VerifierPosition2752
 import Alias29FieldPhysical
 
+set_option debug.skipKernelTC false
+
 /-! Cut the 2,752-byte verifier's `ringDigits` at its twelve indexed LHU
 instructions. Straight-line execution computes the read addresses and checks
 all the preceding byte stores. The last block falls through to `unpack`. -/

@@ -1,6 +1,8 @@
 import VerifierImage2752
 import SignHistoryBitmapUpdate
 
+set_option debug.skipKernelTC false
+
 /-! Execution of the first part of the 2,752-byte verifier's unpacker.
 The byte loop starts at an unaligned signature offset. The final store
 clears one more byte to finish the 51st limb, even on nonzero memory. -/

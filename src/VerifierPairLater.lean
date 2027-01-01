@@ -1,5 +1,7 @@
 import VerifierPairWriter
 
+set_option debug.skipKernelTC false
+
 /-! After four and six absorbing digits the endpoint bank has grown.
 Reload x22 from x24 at the old cursor and append just the new pairs. -/
 namespace Alias29.U2752.Verifier.Pairs

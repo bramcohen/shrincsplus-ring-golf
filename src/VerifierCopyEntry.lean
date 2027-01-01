@@ -1,5 +1,7 @@
 import VerifierCopyLimbs
 
+set_option debug.skipKernelTC false
+
 /-! Consume the three pointer initializers after the copy. Hand off
 the entire span to the first division at PC 5936. -/
 namespace Alias29.U2752.Verifier.CopyHigh

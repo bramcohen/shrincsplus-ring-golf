@@ -1,6 +1,8 @@
 import VerifierLayerCode
 import PairWriteTier
 
+set_option debug.skipKernelTC false
+
 /-! Locate the pair constructor and its parity branch in the verifier.
 The extra two instructions test x3 after the first six slots. -/
 namespace Alias29.U2752.Verifier.Pairs

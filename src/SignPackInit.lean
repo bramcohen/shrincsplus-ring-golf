@@ -1,5 +1,7 @@
 import SignPackClear
 
+set_option debug.skipKernelTC false
+
 /-! Profile gate and clearing of the two destination strips. -/
 namespace Alias29.U2752.Signer.PackPrefix
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64

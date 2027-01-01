@@ -1,6 +1,8 @@
 import SignStoreOwnerTree
 import SignHistoryRetry
 
+set_option debug.skipKernelTC false
+
 /-! Owner selection after the menu clear and the branches after search.
 The three trees have different sizes and distinct call and return sites. -/
 namespace Alias29.U2752.Signer.Scan.Stores.Owner

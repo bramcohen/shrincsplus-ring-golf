@@ -1,5 +1,7 @@
 import Alias29PreBlocks
 import Alias29TreeKeyLeaf
+
+set_option debug.skipKernelTC false
 /- Adapted from 2756 Match/Machine/SignPre0. -/
 namespace Alias29.Images.FieldTree.Pre
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec

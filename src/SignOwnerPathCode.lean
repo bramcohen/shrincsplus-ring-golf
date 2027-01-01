@@ -1,5 +1,7 @@
 import SignLowerPath
 
+set_option debug.skipKernelTC false
+
 /-! The three owner-tree return sites. A selected pair enters the
 path routine for its height. Every sibling contributes a quotient,
 including the last sibling. -/

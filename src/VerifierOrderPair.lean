@@ -1,6 +1,8 @@
 import VerifierSibling2752
 import VerifierTopSteps
 
+set_option debug.skipKernelTC false
+
 /-! The 13-word block shared by the verifier's path loops and final
 handoffs. The low bit of x22 selects one of two four-move sequences. -/
 namespace Alias29.U2752.Verifier.Order

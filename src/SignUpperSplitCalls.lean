@@ -1,5 +1,7 @@
 import SignUpperSplitSearch
 
+set_option debug.skipKernelTC false
+
 /-! The successful comparison enters the shared divider, then calls
 the same half-decoder twice with different table rows. Each JAL and
 its link are checked at the original signer address. -/

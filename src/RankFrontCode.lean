@@ -1,6 +1,8 @@
 import RankFrontData
 import RankProductScan
 
+set_option debug.skipKernelTC false
+
 /-! §3.4. Set up the product scan and both digit streams. The register
 assignment matches the example residual routine's x5/x6 remainder.
 x23 is the layer, and x29 (draw quotient) is preserved. Code may be

@@ -1,6 +1,8 @@
 import SignPackInit
 import SignPackSchedule
 
+set_option debug.skipKernelTC false
+
 /-! Dispatch the valid profile to one of the four checked schedules. -/
 namespace Alias29.U2752.Signer.PackPrefix
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64

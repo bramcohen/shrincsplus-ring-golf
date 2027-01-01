@@ -1,5 +1,7 @@
 import LowerLeafExport
 
+set_option debug.skipKernelTC false
+
 /-! Advance after a lower leaf. The last group has eight leaves
 at all three layers. Its last dispatch returns through x1. -/
 namespace Alias29.U2752.LowerLeaf

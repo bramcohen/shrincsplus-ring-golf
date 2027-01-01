@@ -1,6 +1,8 @@
 import SignStoreBounds
 import Alias29StartBase
 
+set_option debug.skipKernelTC false
+
 /-! The 2,752-byte signer's ordinary-ring metadata preparation.
 The instructions in the ring prefix are shared with the old ring
 (sign_image_2752.py, ring). Check the current executable slice directly. -/

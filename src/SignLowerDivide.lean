@@ -1,5 +1,7 @@
 import SignLowerPick
 
+set_option debug.skipKernelTC false
+
 /-! Reuse the HT3 arithmetic on the three relocated lower paths.
 Only the call instruction itself needs a distinct displacement. -/
 namespace Alias29.U2752.Signer.Scan.Lower

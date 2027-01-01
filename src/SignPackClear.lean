@@ -1,5 +1,7 @@
 import SignPackProfile
 
+set_option debug.skipKernelTC false
+
 /-! The signer uses the same three instructions to clear 344 signature
 words and 26 accumulator words before inserting the first path digit. -/
 namespace Alias29.U2752.Signer.PackPrefix

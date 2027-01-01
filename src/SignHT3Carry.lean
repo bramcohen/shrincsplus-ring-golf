@@ -1,5 +1,7 @@
 import SignHT3Divide
 
+set_option debug.skipKernelTC false
+
 /-! The HT3 leaf sibling supplies the next target. Divide by 55,304,
 copy the selected nonce, and launch HT2 with the tree index. -/
 namespace Alias29.U2752.Signer.Scan.HT3

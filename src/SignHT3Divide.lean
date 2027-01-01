@@ -1,6 +1,8 @@
 import SignHT3Select
 import Alias29StartDiv
 
+set_option debug.skipKernelTC false
+
 /-! The two division paths of the HT3 sibling loop. Powers of two
 divide both limbs directly. The other path first saves the high byte
 and then folds it into the quotient with multiplier 131. -/

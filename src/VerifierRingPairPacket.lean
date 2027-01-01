@@ -1,5 +1,7 @@
 import VerifierRingPairStart
 
+set_option debug.skipKernelTC false
+
 /-! The binary HASH input. The right child begins at bit 254 and
 the left child begins at bit 383. The header and padding stay put. -/
 namespace Alias29.U2752.Verifier.RingPair

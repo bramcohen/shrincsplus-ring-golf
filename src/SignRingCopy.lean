@@ -1,5 +1,7 @@
 import SignHistoryRetry
 
+set_option debug.skipKernelTC false
+
 /-! The row-2 copy blocks in generators/sign_image_2752.py. The first loop
 packs 44 sibling triples at a 24-byte stride. The second copies the active
 row into records with an eight-byte gap between successive triples. -/

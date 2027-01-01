@@ -1,5 +1,7 @@
 import VerifierPathDivide
 
+set_option debug.skipKernelTC false
+
 /-! Field 179 starts on a word boundary in every path profile. The
 machine reads two words here. Its BEQ skips all eight splice instructions. -/
 namespace Alias29.U2752.Verifier.PathDivide

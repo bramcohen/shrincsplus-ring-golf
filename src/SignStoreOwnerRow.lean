@@ -1,5 +1,7 @@
 import SignStoreMenu
 
+set_option debug.skipKernelTC false
+
 /-! One row of owner frames in the 2,752-byte signer's search tree.
 The heap number in x8 and the byte pointer in x4 advance together.
 The last row writes an owner number in place of a child link and header. -/

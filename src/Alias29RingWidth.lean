@@ -1,4 +1,6 @@
 import Alias29RingSweep
+
+set_option debug.skipKernelTC false
 namespace Alias29.Images.Ring
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv

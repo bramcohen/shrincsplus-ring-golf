@@ -1,5 +1,7 @@
 import LowerLeafStore
 
+set_option debug.skipKernelTC false
+
 /-! Endpoint writes and dispatch to either the next Horner loop or
 the output copy for the three final nodes. -/
 

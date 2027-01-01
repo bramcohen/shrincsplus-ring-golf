@@ -1,5 +1,7 @@
 import VerifierOrderDraw
 
+set_option debug.skipKernelTC false
+
 /-! The other two sites lead to an inline parent merge. Execute through
 setup of its HASH, including the six instructions forming the address. -/
 namespace Alias29.U2752.Verifier.Order

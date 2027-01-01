@@ -1,5 +1,7 @@
 import VerifierRowPacket
 
+set_option debug.skipKernelTC false
+
 /-! The sibling HASH result is reduced at radix 131. The resulting node
 and the unsigned comparison of the decremented serial with its base
 determine the exact loop transition. -/

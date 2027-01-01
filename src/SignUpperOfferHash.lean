@@ -2,6 +2,8 @@ import SignUpperOfferCall
 import EvaluatedHashStep
 import IssuedPaths
 
+set_option debug.skipKernelTC false
+
 /-! From a lower tree offer through the first HASH of the next level.
 All eight query words are specified in the pre-offer state. -/
 namespace Alias29.U2752.Signer.Scan.Stores.UpperOffer

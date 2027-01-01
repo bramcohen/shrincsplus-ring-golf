@@ -1,6 +1,8 @@
 import LeafChain2752
 import LeafCoefficients2752
 
+set_option debug.skipKernelTC false
+
 /-! Entry to the first chain of an HT3 coefficient group. -/
 
 namespace Alias29.U2752.LeafPoly

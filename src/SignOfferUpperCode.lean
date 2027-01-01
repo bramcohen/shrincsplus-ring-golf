@@ -1,5 +1,7 @@
 import SignOfferZeroDraw
 
+set_option debug.skipKernelTC false
+
 /-! The three upper callbacks share the same instruction offsets.
 Each literal multiplier, cutoff and table pointer comes from its own
 slice of the 2,752-byte signer image. -/

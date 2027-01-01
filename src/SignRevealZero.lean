@@ -1,5 +1,7 @@
 import SignReveal
 
+set_option debug.skipKernelTC false
+
 /-! The 21-chain reveal following the owner opening and the call to
 the packer, checked against the 2,752-byte signer. -/
 

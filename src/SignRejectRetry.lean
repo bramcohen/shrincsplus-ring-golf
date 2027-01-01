@@ -1,5 +1,7 @@
 import SignReject
 
+set_option debug.skipKernelTC false
+
 /-! The tail of a paid failure in generators/sign_image_2752.py.
 The slot test uses PAID in memory. If a slot remains, resume reloads
 the already advanced counter, writes the header and reaches the same

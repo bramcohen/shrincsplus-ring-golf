@@ -1,5 +1,7 @@
 import SignHT0Rows
 
+set_option debug.skipKernelTC false
+
 /-! HT0's 21-digit zero-start screen. Count the digits below 53
 before collecting pair visits. The input memory is arbitrary. -/
 namespace Alias29.U2752.Signer.HT0Screen

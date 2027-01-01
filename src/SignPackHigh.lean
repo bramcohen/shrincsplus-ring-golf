@@ -2,6 +2,8 @@ import SignHistoryBitmapUpdate
 import SignGateBranch
 import ReadBufferExt
 
+set_option debug.skipKernelTC false
+
 /-! The final high-byte copy in generators/pack_image_2752.py.
 The destination begins five bytes into a word, so correctness is stated
 on bytes, including every byte outside the 203-byte destination. -/

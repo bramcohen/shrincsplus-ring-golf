@@ -1,6 +1,8 @@
 import LowerLeafSetup
 import LeafFoldCode
 
+set_option debug.skipKernelTC false
+
 /-! The two variants of the absorbing-chain selector in the lower
 signer leaves. HT1 reuses the HT3 words. HT0 and HT2 have six plain
 pairs and never branch to a padding store. -/

@@ -4,6 +4,8 @@ import SignImage2752
 import WordMem
 import MenuChainSpec2752
 
+set_option debug.skipKernelTC false
+
 /-! The half-record miss arm of menu() in generators/sign_image_2752.py.
 The two quarter checks differ at the load, quarter number and link
 offset. Their miss continuations have distinct return addresses. -/

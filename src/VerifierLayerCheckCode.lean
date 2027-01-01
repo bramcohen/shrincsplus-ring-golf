@@ -1,6 +1,8 @@
 import VerifierLayerCode
 import CoverageRun
 
+set_option debug.skipKernelTC false
+
 /-! Check the reconstructed sibling, save it for the first parent
 and test coverage. The verifier replaces the coverage routine's RET
 with a branch to the plain chains. -/

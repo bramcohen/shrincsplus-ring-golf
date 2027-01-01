@@ -1,6 +1,8 @@
 import Alias29StartBase
 import Uniform2752UnrankSplit
 
+set_option debug.skipKernelTC false
+
 /-!
 # Two-word residual rank divided by a one-word count
 

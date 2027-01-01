@@ -1,5 +1,7 @@
 import SignStoreBounds
 
+set_option debug.skipKernelTC false
+
 /-! The complete menu clear, from the setup after the row copy to
 the owner search. There are 128 computed SD destinations per owner. -/
 namespace Alias29.U2752.Signer.Scan.Stores.Menu

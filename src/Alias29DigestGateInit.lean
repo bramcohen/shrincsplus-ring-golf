@@ -1,5 +1,7 @@
 import Alias29DigestGateSteps
 
+set_option debug.skipKernelTC false
+
 /-! An optional straight-line setup for the six constants. A caller
 can do this once before a scan or immediately after the message HASH.
 No embedded data is needed. -/

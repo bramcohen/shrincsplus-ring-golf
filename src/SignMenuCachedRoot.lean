@@ -2,6 +2,8 @@ import SignMenuCachedLinks
 import EvaluatedHashStep
 import IssuedPaths
 
+set_option debug.skipKernelTC false
+
 /-! Reload the two saved pointers and send the ordered pair of
 cached endpoints to HASH. -/
 namespace Alias29.U2752.Signer.Scan.Stores.Cached

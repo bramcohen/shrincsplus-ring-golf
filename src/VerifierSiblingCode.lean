@@ -1,5 +1,7 @@
 import VerifierImage2752
 
+set_option debug.skipKernelTC false
+
 /-! The four occurrences of the 57-word sibling reader. Share one
 symbolic execution of each basic block across all four placements. -/
 namespace Alias29.U2752.Verifier.Sibling

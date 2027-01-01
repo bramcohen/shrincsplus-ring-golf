@@ -1,5 +1,7 @@
 import VerifierAbsorbMemory
 
+set_option debug.skipKernelTC false
+
 /-! The three copies share the 76 instructions from the first
 mark instruction through the backward branch. The limit is raised
 outside this body. -/

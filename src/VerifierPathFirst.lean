@@ -1,5 +1,7 @@
 import VerifierPathTree
 
+set_option debug.skipKernelTC false
+
 /-! The parent preceding the repeating climb uses the separate leaf
 sibling. The packet is identical to the one prepared in the loop, but
 there is no cursor increment or loop branch on this edge. -/

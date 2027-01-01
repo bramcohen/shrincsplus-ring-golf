@@ -1,5 +1,7 @@
 import LeafLimb2752
 
+set_option debug.skipKernelTC false
+
 /-! Convert the HT3 group answer buffer to coefficient triples. -/
 
 namespace Alias29.U2752.LeafPoly

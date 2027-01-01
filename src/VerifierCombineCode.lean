@@ -1,6 +1,8 @@
 import VerifierImageCode
 import VerifierCombineWords
 
+set_option debug.skipKernelTC false
+
 /-! Follow both unsigned-width tests and the two jumps to the four
 stores. Each symbolic execution witness is for a slice of combine. -/
 

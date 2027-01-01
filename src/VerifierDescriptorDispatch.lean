@@ -1,6 +1,8 @@
 import VerifierDivide2752
 import VerifierCombine2752
 
+set_option debug.skipKernelTC false
+
 /-! After the 143rd fixed descriptor the verifier selects a row of
 36 path descriptors using the profile saved by the digest selector. -/
 namespace Alias29.U2752.Verifier.Descriptors

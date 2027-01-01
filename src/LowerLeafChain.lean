@@ -1,5 +1,7 @@
 import LowerLeafConversion
 
+set_option debug.skipKernelTC false
+
 /-! Load the selected-leaf index, evaluate the polynomial at each
 chain's point and assemble the layer-specific chain packet. -/
 

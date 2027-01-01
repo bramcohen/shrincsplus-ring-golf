@@ -1,5 +1,7 @@
 import SignGateCode
 
+set_option debug.skipKernelTC false
+
 /-! The common schedule of digit calls in generators/pack_image_2752.py.
 The program repeats one call for fields 132 down to 2. The other sites
 set the width and radix before each call. -/

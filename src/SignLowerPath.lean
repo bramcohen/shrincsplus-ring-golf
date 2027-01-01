@@ -1,6 +1,8 @@
 import SignLowerWalk
 import SignHistoryRetry
 
+set_option debug.skipKernelTC false
+
 /-! Divide the leaf sibling for the next target. Write the carry,
 selected nonce and path cursor, stopping before the reveal routine. -/
 namespace Alias29.U2752.Signer.Scan.Lower

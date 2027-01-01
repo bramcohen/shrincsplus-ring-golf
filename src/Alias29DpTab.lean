@@ -1,4 +1,6 @@
 import Alias29DpMath
+
+set_option debug.skipKernelTC false
 /- Adapted from 2756 WotsDp and S2795/Machine helpers for the two Alias29 tables. -/
 namespace Alias29.Images.Dp
 open ShrincsGolfCandidate.S2795.Machine.Base

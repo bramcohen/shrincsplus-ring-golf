@@ -1,5 +1,7 @@
 import SignOwnerPathCode
 
+set_option debug.skipKernelTC false
+
 /-! The owner rows contain only powers of two. Both branches around
 the shared divider therefore skip the high-byte conversion. -/
 

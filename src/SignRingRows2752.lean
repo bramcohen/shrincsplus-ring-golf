@@ -1,5 +1,7 @@
 import SignRingSetup2752
 
+set_option debug.skipKernelTC false
+
 /-! Run ordinary rows 45 through 2, stopping at the first short-row
 instruction. The block count uses the concrete packed cap bytes at
 entry, whose addresses are outside both output buffers. -/

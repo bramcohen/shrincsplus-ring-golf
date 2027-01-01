@@ -1,5 +1,7 @@
 import SignLowerRows
 
+set_option debug.skipKernelTC false
+
 /-! Common frame fields, child and triple links, and the final
 header store. The headers and short-tip offsets depend on the layer. -/
 namespace Alias29.U2752.LowerFrames

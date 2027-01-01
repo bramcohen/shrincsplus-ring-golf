@@ -3,6 +3,8 @@ import Alias29TreePackets
 import KeygenImage2752
 import SignImage2752
 
+set_option debug.skipKernelTC false
+
 /-! Common HT3 leaf setup in key generation and signing. The 412 leaves
 fall into 34 groups of twelve and a final group of four. -/
 

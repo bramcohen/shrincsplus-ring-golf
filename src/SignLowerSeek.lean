@@ -1,6 +1,8 @@
 import TopSeekRows
 import TopSeekPartner
 
+set_option debug.skipKernelTC false
+
 /-! Signer HT0 has the HT3 seek code. HT1 and HT2 use the same
 longer tip, moving full and matched by sixteen words. -/
 namespace Alias29.U2752.LowerSeek

@@ -3,6 +3,8 @@ import SignRouteTipSlot
 import SignLogSlice2752
 import SignLogSegments2752
 
+set_option debug.skipKernelTC false
+
 /-!
 The lower entry store (`TopHash.store`, 18 words) ends at the append word `appendPC l`. That word
 is the only one of the 18 that differs between the earlier image and the installed image.

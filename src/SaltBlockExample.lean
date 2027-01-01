@@ -2,6 +2,8 @@ import SaltBlockSteps
 import Alias29RvTactic
 import InputLayout2752
 
+set_option debug.skipKernelTC false
+
 /-! A worked example of the two HASH prefixes. The instructions here are
 a test program for the inherited layout. The actual signer still needs
 its own code and entry proofs. -/

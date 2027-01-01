@@ -1,5 +1,7 @@
 import Alias29TreeDiv
 import Alias29PkCalls
+
+set_option debug.skipKernelTC false
 /- Adapted from 2756 Match/Machine/TreeLeafField and S2795/Machine helpers. -/
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec

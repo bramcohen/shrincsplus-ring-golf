@@ -1,5 +1,7 @@
 import VerifierOwnerPacket
 
+set_option debug.skipKernelTC false
+
 /-! The owner's one-block call has the 120-bit Merkle reduction
 at PC 7380. The ten reply instructions fall through to PC 7420. -/
 namespace Alias29.U2752.Verifier.OwnerRoot
