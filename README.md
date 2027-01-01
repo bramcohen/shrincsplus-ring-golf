@@ -253,6 +253,29 @@ Omit `--json .build/axioms.jsonl` for text only. Exit status 0 means no flagged
 declarations, 2 means at least one depends on an axiom outside the three above,
 and 1 means a usage, loading or audit error.
 
+[`check_axiom_closure.py`](tools/check_axiom_closure.py) scans the tracked `src/`
+import closure of one or more roots at a Git revision. It lists each matching
+token with its source location, including matches in comments and strings.
+It reports external imports separately. The scan exits with 1 for hits and
+2 for an incomplete scan or error. For example:
+
+```sh
+python3 -B tools/check_axiom_closure.py "$revision" "$root" \
+  --emit-lean /tmp/AxiomReport.lean --theorem "$qualified_name"
+```
+
+Run the generated report against the compiled modules from the scanned revision.
+For modules built with `tools/build.py`, run this from that revision's checkout:
+
+```sh
+lake env sh -c 'export LEAN_PATH="$PWD/.build${LEAN_PATH:+:$LEAN_PATH}"; exec lean -Ddebug.skipKernelTC=false "$1"' sh /tmp/AxiomReport.lean
+```
+
+Review the reported dependencies against the allowed axiom list. When packaging
+defers kernel checking, require fresh comparator replay of the exported proof
+against the exact challenge statement. The axiom report checks dependencies,
+and the replay checks the proof terms.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). The 17 modules under `src/ShrincsGolfCandidate/` and the 7 under
