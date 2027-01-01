@@ -70,3 +70,10 @@ Those roots suffice by transitivity, so the set is minimal for changed-only
 probe candidates. The planner greedily picks the most newly covered changes
 per slot with deterministic ties, grouping up to 40 roots per job. This
 does not optimize wall time. Use a clone with the source blobs available.
+
+## Queue lint
+
+Use `python3 -I -B tools/qlint.py Module.Name OtherModule` before submission.
+It also accepts explicit Lean paths or a whitespace-separated list on
+standard input. Every matching occurrence, including in comments and strings,
+is reported with file, line and column. Missing files fail the check.
