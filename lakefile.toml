@@ -4311,6 +4311,7 @@ globs = [
   "ReaderPosteriorKernel2752",
   "ReaderPosteriorPaid2752",
   "ReaderPosteriorTables2752",
+  "ReaderPosteriorTags2752",
   "ReaderPosteriorWeights2752",
   "ReaderPopulation2752",
   "ReaderPopulationGates2752",
