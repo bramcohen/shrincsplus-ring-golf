@@ -48,3 +48,63 @@ equals (r, H) exactly when the decoded salt words have the start
 table r and the actual message words, passed through the decoder at
 b's raw table and tag table, have option table H. This is the
 event whose fixed-tag factor is posterior_fixed_mass.
+
+## Ticket fraction and decoded slot reduction
+
+For the cardinality ratio of the fixed tag and observation, restrict
+to the exact raw index and coin index in posteriorTagData. Use the
+row product
+
+    Tickets T.p × Tickets rawMass × Tables D × Tickets coinWt × Fin N.
+
+For any event on the last table and slot coordinates, the
+restricted subtype is equivalent to
+
+    Tickets T.p × Fin (copies rawMass raw) × Fin (copies coinWt coin) ×
+      {p : Tables D × Fin N // event p.1 p.2}.
+
+The map keeps the first ticket and the last table and slot. The
+two selected ticket indices become elements of the displayed Fin
+types by rewriting the raw and coin equalities. The inverse
+restores each raw and coin index and keeps all three tickets.
+Substituting the raw and coin equalities proves the left inverse.
+The right inverse is reflexive. Cast the product cardinality to
+the rationals and cancel the first ticket cardinality. For a tag
+b this cardinality is positive, since b has an underlying forward
+leaf of positive weight and its number of tickets is positive by
+copies_cast. The two remaining ticket ratios are rawMass raw and
+coinWt coin by copies_cast and tickets_card. Thus the reduced
+table-and-slot fraction is multiplied by exactly those two weights.
+
+At fixed raw index, for an event E h x on decoder outputs the
+table-and-slot fraction is
+
+    card {p : Tables D × Fin N // E p.1 (dk.dec raw p.1 p.2)} /
+      (card (Tables D) * N).
+
+Split that subtype by the table coordinate into the dependent sum
+of the slot fibers of E. Apply DecodedKernel.event_count separately
+at each h, factor out N and cancel using its positivity. Convert
+the sum over the constrained output subtype to the conditional
+sum over all outputs by sum_filter. The result is the ordinary
+table average of the posterior weight with the output event E.
+
+For the fixed tag and observation, E pins the dummy secret key
+and option fiber, restricts the starts of the salt words, fixes
+the splice against the target table, and tests the decoded
+digest observation. To reindex the constrained output subtype,
+send (h, seed, salt, key, dummy, option) to
+(salt with its start equality, seed, (dummy, h) with the remaining
+two tests). The inverse rebuilds x with the fixed key and some
+fiber. The two inverse laws follow from the two fixed-coordinate
+equalities and product extensionality. Converting the subtype
+of the last two tests to conditional sums yields exactly the
+left side of posterior_fixed_start_fraction.
+
+Finally the tag weight is the raw weight times the reciprocal
+secret and table cardinalities, times the coin and fiber weights.
+This follows from the forward root leaf product and prodDraw.
+Combining the three reductions gives the count at the rational
+start and digest factors. The comparison to gameAt/optionsAt
+uses the identity of the physical slot input with the normalized
+reader scan and the uniform start field of config.
