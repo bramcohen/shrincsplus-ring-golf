@@ -36,8 +36,13 @@ If `T ≤ L`, `E.exit = .unfinished` and `stop E.state`, then
 the stopped interpreter returns a state satisfying `stop`, and
 
 ```lean
-Uniform2752.Asked.calls h (KeygenPath.selfRunUntil im stop L z) <+:
-  Uniform2752.Asked.calls h (Riscv.execute im T z)
+theorem stopped_calls_prefix (h : Hash) (im : Image) (stop : MachineState → Prop)
+    (T L : ℕ) (z : MachineState) (room : T ≤ L)
+    (live : (evalWithAnswerFn h (Riscv.execute im T z)).exit = .unfinished)
+    (atStop : stop (evalWithAnswerFn h (Riscv.execute im T z)).state) :
+    let run := KeygenPath.selfRunUntil im stop L z
+    stop (evalWithAnswerFn h run).1 ∧
+      Uniform2752.Asked.calls h run <+: Uniform2752.Asked.calls h (Riscv.execute im T z)
 ```
 
 To prove this, induct on `T`, generalizing `L` and `z`.
@@ -114,7 +119,7 @@ choose fuel `L := max CYCLE_LIMIT n`; this argument does not depend
 on tightening the top step bound.
 
 If there were a live cut, `Cuts.cutAt_spec` and `ScanAt.pc` would
-give an unfinished fixed-fuel execution at time `T ≤ L) at the scan
+give an unfinished fixed-fuel execution at time `T ≤ L` at the scan
 PC. Apply the stopped-interpreter induction with predicate `either`.
 Its endpoint must satisfy `either`, whereas the proved endpoint
 is `0x1374`. This contradiction excludes a root miss at any live
