@@ -50,10 +50,10 @@ open _root_.Uniform2752.Reader.SourceObservation (joinTape)
 
 variable (fib : B → FibTab) (carry : B → Carry point2752)
     (coins : B → Coins) (pk : B → PublicKey)
-    (prefix : I → Tp (min 4 (Q - 2)))
+    (frontTape : I → Tp (min 4 (Q - 2)))
 
 def paidObservation (i : I) : ReaderAtom (Q - 2) :=
-  ((xs i).head.1, (xs i).head.2, joinTape Q (prefix i) (xs i).suffix)
+  ((xs i).head.1, (xs i).head.2, joinTape Q (frontTape i) (xs i).suffix)
 
 /-- Fix the visible responses before testing the prices of any bids. -/
 def visibleProjection (tests : Tests (fun i => paidCopy d hb Q (xs i)) fib) :
@@ -68,7 +68,7 @@ theorem paidProjection
     (rows : let P := visibleProjection d hb Q xs fib carry coins pk tests
             ∃ r, ReaderLeaf.rowTest (machinePrograms images2752) a (Q - 2) P.leaf
               (fun i => (xs i).tag) (fun i => (xs i).game)
-              (paidObservation Q xs prefix) need r cost) :
+              (paidObservation Q xs frontTape) need r cost) :
     ∃ P : TagLeafProjection B,
       P.carry = carry ∧ P.coins = coins ∧ P.pk = pk ∧
       (∀ b, (P.desk b).selector = fib b ∧ Priced (P.desk b).quote) ∧
@@ -76,16 +76,16 @@ theorem paidProjection
             c.Matches (P.desk c.tag) ∧ ∀ j ≤ Q - 6,
               Run (c.target (P.desk c.tag)) c.tree Desk.labels j = c.path j) ∧
       ReaderLeaf.pays (machinePrograms images2752) a (Q - 2)
-        (fun i => (xs i).tag) (fun i => (xs i).game) (paidObservation Q xs prefix) cost P.leaf ∧
+        (fun i => (xs i).tag) (fun i => (xs i).game) (paidObservation Q xs frontTape) cost P.leaf ∧
       ReaderLeaf.marks (machinePrograms images2752) a (Q - 2)
-        (fun i => (xs i).tag) (fun i => (xs i).game) (paidObservation Q xs prefix) need P.leaf := by
+        (fun i => (xs i).tag) (fun i => (xs i).game) (paidObservation Q xs frontTape) need P.leaf := by
   let C := fun i => paidCopy d hb Q (xs i)
   let P := visibleProjection d hb Q xs fib carry coins pk tests
   have replies := Classical.choose_spec (sufficient C fib (fun _ _ _ => silentBid 0) tests)
   obtain ⟨r, ok⟩ := rows
   obtain ⟨A, fit, fee, hit⟩ := ReaderLeaf.sufficient_rows (machinePrograms images2752)
     a (Q - 2) P.leaf (fun i => (xs i).tag) (fun i => (xs i).game)
-    (paidObservation Q xs prefix) need r cost ok
+    (paidObservation Q xs frontTape) need r cost ok
   let V : TagLeafProjection B :=
     ⟨carry, coins, pk, fun b => (ReaderLeaf.bidding P.leaf A b).desk⟩
   refine ⟨V, rfl, rfl, rfl, fun b => ⟨replies.1 b, ReaderLeaf.bid_priced P.leaf A fit b⟩,
