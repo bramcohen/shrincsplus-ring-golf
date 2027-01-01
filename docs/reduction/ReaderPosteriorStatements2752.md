@@ -343,3 +343,32 @@ tests and base. Its restriction yields each unprefixed fiber times
 the full type Tp (min 4 (Q - 2)). These are applications of the
 factorizations in §§5.4 and 5.9. The old tag-ticket marginal still
 has to be computed for the chosen forward leaves.
+
+### Weighted tag tickets
+
+For finite I and finite inhabited Y, let p be a nonnegative rational
+law on I and let w (i,y) = p i / card Y. The tag-ticket identity in
+Eq. (1) takes the exact form
+
+```lean
+theorem tickets_uniform_right [Nonempty Y] (p : I → ℚ)
+    (nonneg : ∀ i, 0 ≤ p i) (one : ∑ i, p i = 1)
+    (good : Y → Bool) (l : Bool) :
+    let w : I × Y → ℚ := fun z => p z.1 / Fintype.card Y
+    Fintype.card {t : Tickets w // good t.1.2 = l} * Fintype.card Y =
+      Fintype.card (Tickets w) * Fintype.card {y : Y // good y = l}
+```
+
+Partition selected tickets by (i,y) with y in the selected subtype
+and keep the ticket number as the innermost Fin coordinate. Cast
+the cardinality to the rationals and use copies_cast. For fixed i
+the sum over the selected y is constant, equal to the selected
+cardinality times p i times scale w divided by card Y. Sum over i
+using one. The same calculation without the restriction proves w
+has total mass one. Use tickets_card for the full ticket count.
+Multiply the selected count by card Y and cancel the denominator,
+which is positive. The application takes I to be the raw word and
+dummy secret coordinates of forwardLeaves and Y to be Tables D.
+The product-law identity for that leaf type can use Root.prior
+and raw_one. This is the weighted argument in §5.4 and does not
+assert equal numbers of raw labels.
