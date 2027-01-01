@@ -1,7 +1,8 @@
 """Generate Uniform2752SweepDirected{16,32,64}.lean (3.1.3 + 3.1.4 via LawBox + 2^200 DP).
 
-Emits the 78 x 8 (P, rho88, guard) SweepParams tables and 3 width-grouped
-`decide +kernel` certificates reusing `S1b.selectBoxK` and `Packed.terminal`.
+Packs only the 47-byte `(P[0..45], g)` payload per triple via ImageStreamCodec2752
+(LZ77 + RFC 1924 Base85) and derives all `SweepParams` `(Pblk[0..10], rho88[0..43], g)`
+via `eval% SweepCertGen.buildAllParams`.
 """
 
 import argparse
@@ -11,7 +12,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "docs" / "reduction" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
+sys.path.insert(0, str(ROOT / "generators"))
 import Uniform2754WorkerThreeRetainedH12752 as H  # noqa: E402
+import image_streams_2752 as ISC  # noqa: E402
 
 CONFIGS = {
     16: (0, 23, 69, "SweepDirected16"),
@@ -20,28 +23,30 @@ CONFIGS = {
 }
 
 
-def fmt_nat(n: int) -> str:
-    return "0" if n == 0 else (hex(n) if n >= 65536 else str(n))
-
-
 def emit_width(width: int) -> Path:
     k, count, cut, mod_name = CONFIGS[width]
-    rows_data = []
+    buf = bytearray()
     for idx in range(count):
         q = 46 + idx
-        row_eps = []
         for e in H.OLD:
             rates, _, guard, rho = H.early.rates.prices(width, q, e)
-            P = [max(rates[4 * b : 4 * b + 4]) for b in range(11)]
-            # Round rho UP from 2^-112 to 2^-88
-            rho88 = [-(-x >> 24) for x in rho]
-            assert all(p < 2048 for p in P), (width, q, e, P)
-            assert len(rho88) == 44
-            row_eps.append((P, rho88, guard))
-        rows_data.append(row_eps)
+            assert len(rates) == 46
+            assert all(0 <= x < 256 for x in rates)
+            assert 0 <= guard < 256
+            assert len(rho) == 44
+            buf.extend(rates)
+            buf.append(guard)
+    raw = bytes(buf)
+    n_triples = count * 8
+    assert len(raw) == n_triples * 47
+    encoded = ISC.encode(raw)
+    assert ISC.decode(encoded) == raw
+    assert '"' not in encoded and "\\" not in encoded
 
     lines: list[str] = [
+        "import ImageStreamCodec2752",
         "import Uniform2752SweepDirected",
+        "import Uniform2752SweepCertGen",
         "",
         "/-!",
         f"# Directed 8-bracket sweep certificate for width {width} (`k = {k}`, `q = 46..{cut - 1}`)",
@@ -52,25 +57,18 @@ def emit_width(width: int) -> Path:
         "open Short2755.Primary.RootGame.Alias29.Reentry",
         "open Short2755.Primary.RootGame.Alias29.Reentry.LargePort",
         "open Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepDirected",
+        "open Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepCertGen",
+        "open scoped Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepCertGen.FastLit",
         "open _root_.Short2755.Primary.Grid.Join.CoverageSplit.Rare (fast fastEq)",
         "set_option autoImplicit false",
         "set_option Elab.async false",
         "set_option maxHeartbeats 0",
         "set_option maxRecDepth 200000",
         "",
-        "def allRows : List (List SweepParams) := [",
-    ]
-    for r_i, row_eps in enumerate(rows_data):
-        lines.append("  [")
-        for e_i, (P, rho88, guard) in enumerate(row_eps):
-            p_str = "[" + ",".join(fmt_nat(x) for x in P) + "]"
-            rho_str = "[" + ",".join(fmt_nat(x) for x in rho88) + "]"
-            comma = "," if e_i + 1 < len(row_eps) else ""
-            lines.append(f"    ⟨{p_str}, {rho_str}, {guard}⟩{comma}")
-        r_comma = "," if r_i + 1 < len(rows_data) else ""
-        lines.append(f"  ]{r_comma}")
-    lines.extend([
-        "]",
+        f'private def packedStream : String := "{encoded}"',
+        "",
+        "def allRows : List (List SweepParams) :=",
+        f"  eval% buildAllParams {k} 46 {count} (Alias29.Streams.decode packedStream (List.replicate {n_triples} 47))",
         "",
         "def rowParams (idx : ℕ) : List SweepParams :=",
         "  allRows.getD idx []",
@@ -107,7 +105,7 @@ def emit_width(width: int) -> Path:
         f"#print axioms row_checked",
         f"end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.{mod_name}",
         "",
-    ])
+    ]
     out = ROOT / "src" / f"Uniform2752{mod_name}.lean"
     out.write_text("\n".join(lines), encoding="utf-8")
     print(f"Wrote {out} ({out.stat().st_size} bytes)")

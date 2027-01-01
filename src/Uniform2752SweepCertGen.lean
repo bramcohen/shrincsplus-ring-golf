@@ -1,6 +1,7 @@
 import Lean.ToExpr
 import Mathlib.Tactic.Eval
 import Uniform2752SweepSelectionCert
+import Uniform2752SweepDirected
 
 /-!
 # Computable `TripleCertData` builder from packed `(P, g)` bytes
@@ -33,6 +34,10 @@ scoped instance tripleCertToExpr : ToExpr TripleCertData where
   toTypeExpr := .const ``TripleCertData []
   toExpr t := mkAppN (.const ``TripleCertData.mk [])
     #[toExpr t.k, toExpr t.q, toExpr t.d, toExpr t.e, toExpr t.P, toExpr t.g, toExpr t.rho88, toExpr t.early]
+
+scoped instance sweepParamsToExpr : ToExpr SweepDirected.SweepParams where
+  toTypeExpr := .const ``SweepDirected.SweepParams []
+  toExpr sp := mkAppN (.const ``SweepDirected.SweepParams.mk []) #[toExpr sp.P, toExpr sp.rho, toExpr sp.guard]
 end FastLit
 
 def ceildiv (a b : ℕ) : ℕ :=
@@ -98,5 +103,14 @@ def buildAllCerts (k q0 nRows : ℕ) (packedList : List ℕ) : List (List Triple
     (List.range 8).map fun j =>
       let e := [1, 2, 3, 5, 8, 13, 20, 29].getD j 1
       buildTripleCert k (q0 + r) e (packedList.getD (8 * r + j) 0)
+
+def paramsOfCert (tr : TripleCertData) : SweepDirected.SweepParams :=
+  let Pblk := (List.range 11).map fun b =>
+    max (max (tr.P.getD (4 * b) 0) (tr.P.getD (4 * b + 1) 0))
+        (max (tr.P.getD (4 * b + 2) 0) (tr.P.getD (4 * b + 3) 0))
+  ⟨Pblk, tr.rho88, tr.g⟩
+
+def buildAllParams (k q0 nRows : ℕ) (packedList : List ℕ) : List (List SweepDirected.SweepParams) :=
+  (buildAllCerts k q0 nRows packedList).map (·.map paramsOfCert)
 
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepCertGen
