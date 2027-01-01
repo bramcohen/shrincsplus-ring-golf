@@ -28,6 +28,7 @@ open _root_.Uniform2752.Reader.Prep (Tags)
 namespace SignedRow
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
+variable [MemberTab (Member F T a D R) D]
 
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64

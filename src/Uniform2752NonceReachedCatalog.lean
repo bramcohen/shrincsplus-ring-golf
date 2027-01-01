@@ -178,6 +178,7 @@ namespace SignedRow
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆ D) (Q : ℕ)
+variable [MemberTab (Member F T a D R) D]
 
 section
 variable (rule : ReturnChoice.Source.ReceiptRule)

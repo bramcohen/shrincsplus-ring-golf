@@ -44,6 +44,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     (rows : Member F T a D R → SignedRow Supplier.Var) (Q : ℕ)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
+variable [MemberTab (Member F T a D R) D]
 
 def AtDraw (inside : trialSites a Q ⊆ D) : Prop :=
   let B := installedDraw rows Q sites back

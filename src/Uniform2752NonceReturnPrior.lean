@@ -53,6 +53,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     (hb : Bank.book ⊆ D) (Q : ℕ)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
+variable [MemberTab (Member F T a D R) D]
 
 
 def returnSource (t : Member F T a D R) : ReturnChoice.Source Supplier.Var :=
@@ -99,6 +100,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {keys : ProbComp J} (Q : ℕ)
     (rows : Member F T a (domain a Q) R → SignedRow Supplier.Var)
     (rules : RawTable → Coins → BaseRules)
+variable [MemberTab (Member F T a (domain a Q) R) (domain a Q)]
 
 
 abbrev selectedRows := returnRows rows rules (bank a Q) Q
@@ -327,6 +329,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     (rows : Member F T a D R → SignedRow Supplier.Var)
     (rules : RawTable → Coins → BaseRules)
     (hb : Bank.book ⊆ D) (Q : ℕ)
+variable [MemberTab (Member F T a D R) D]
 
 theorem agreementOfShots
     (h : ∀ t, let s := returnSource rows rules hb Q t
@@ -344,6 +347,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {keys : ProbComp J} (Q : ℕ)
     (rows : Member F T a (domain a Q) R → SignedRow Supplier.Var)
     (rules : RawTable → Coins → BaseRules)
+variable [MemberTab (Member F T a (domain a Q) R) (domain a Q)]
 
 theorem selectedOfShots (rep : T.Represents keys)
     (room : Room (selectedRows Q rows rules) Q (sites a Q))
