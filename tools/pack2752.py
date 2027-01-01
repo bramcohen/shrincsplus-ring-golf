@@ -196,11 +196,12 @@ def main():
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 dst.write_text(src, encoding='utf-8')
         else:
-            frozen_syms = set(args.root_decls) | {
+            frozen_syms = set(args.root_decls) | set(args.check_decl.split('.')) | {
                 'images2752_certificate_of_inputs', 'images2752_certificate_of_average',
                 'installed_completeness', 'sub_completeness', 'decodeNat',
             }
-            rename_map = r1.collect_rename_map(file_texts, frozen_syms, frozen_mods)
+            r1_frozen_mods = {'Base85Codec2752'} | {m for m in file_texts if m.startswith('ShrincsGolf')}
+            rename_map = r1.collect_rename_map(file_texts, frozen_syms, r1_frozen_mods)
             for mod, src in file_texts.items():
                 dst = stage_r1 / file_rels[mod]
                 dst.parent.mkdir(parents=True, exist_ok=True)
@@ -366,8 +367,45 @@ def main():
             if max_ex is not None:
                 parts.append(f'set_option exponentiation.threshold {max_ex}\n'.encode())
 
-            # R2+: merge consecutive members sharing namespace (and identical opens when clean)
+            # R2++: hoist pack-universal absolute `open` lines and `noncomputable section`
+            _abs_open_prefixes = (
+                b'open scoped Classical',
+                b'open _root_.',
+                b'open ShrincsGolf',
+                b'open Finset',
+                b'open OracleComp',
+                b'open RiscvZkvm',
+            )
             parsed_members = [(m, b, _parse_member(b, ends[m])) for m, b in hoisted_bodies]
+            all_parsed = bool(parsed_members) and all(pm is not None for _, _, pm in parsed_members)
+            hoisted_abs_opens: list[bytes] = []
+            hoisted_noncomp = False
+            if all_parsed and len(parsed_members) >= 2:
+                # Find absolute open lines present in EVERY member of the pack
+                common_opens = set(parsed_members[0][2][1])
+                for _, _, pm in parsed_members[1:]:
+                    common_opens &= set(pm[1])
+                hoisted_abs_opens = [
+                    op for op in parsed_members[0][2][1]
+                    if op in common_opens and any(op.startswith(p) for p in _abs_open_prefixes)
+                ]
+                if hoisted_abs_opens:
+                    hoist_set = set(hoisted_abs_opens)
+                    for op in hoisted_abs_opens:
+                        parts.append(op + b'\n')
+                    parsed_members = [
+                        (m, b, (pm[0], tuple(o for o in pm[1] if o not in hoist_set), pm[2], pm[3], pm[4]))
+                        for m, b, pm in parsed_members
+                    ]
+                if all(pm[2] for _, _, pm in parsed_members):
+                    hoisted_noncomp = True
+                    parts.append(b'noncomputable section\n')
+                    parsed_members = [
+                        (m, b, (pm[0], pm[1], False, pm[3], pm[4]))
+                        for m, b, pm in parsed_members
+                    ]
+
+            # R2+: merge consecutive members sharing namespace (and identical opens when clean)
             idx = 0
             n_mem = len(parsed_members)
             while idx < n_mem:
@@ -380,7 +418,7 @@ def main():
                 j = idx + 1
                 while j < n_mem and parsed_members[j][2] is not None and parsed_members[j][2][0] == ns:
                     j += 1
-                if j == idx + 1:
+                if j == idx + 1 and not hoisted_abs_opens and not hoisted_noncomp:
                     parts.extend([b'section\n', body_b, b'\n', ends[m], b'end\n'])
                     idx = j
                     continue
@@ -416,6 +454,8 @@ def main():
                     k = r
                 parts.append(b'end ' + ns + b'\n')
                 idx = j
+            if hoisted_noncomp:
+                parts.append(b'end\n')
             data = b''.join(parts)
             if len(data) > LIMIT_FILE:
                 raise ValueError(f'{rp.entry(i)} exceeds 8 MiB: {len(data):,} B')

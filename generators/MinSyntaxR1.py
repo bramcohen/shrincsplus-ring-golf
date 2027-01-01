@@ -160,22 +160,22 @@ def tokenize_lean(src: str):
 
 
 def short_name_gen(used: set[str]):
-    """Generate short valid Lean identifiers: z0, z1, ..., za..zz, z00.."""
-    alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
-    # Prefer 2-char names starting with 'z' or 'q' to avoid colliding with common 1-char locals
-    for p in ('z', 'q', 'w', 'y', 'v'):
+    """Generate short valid Lean identifiers: 2-char (a0..zZ, 1612) then 3-char (a00..zZZ, 99944)."""
+    lowers = 'zqwyvxkjfhgbdpcmnrlstaeiou'
+    alphabet = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
+    for p in lowers:
         for ch in alphabet:
             cand = p + ch
             if cand not in used and cand not in LEAN_KEYWORDS:
                 used.add(cand)
                 yield cand
-    idx = 0
-    while True:
-        cand = f'z{idx:x}'
-        idx += 1
-        if cand not in used and cand not in LEAN_KEYWORDS:
-            used.add(cand)
-            yield cand
+    for p in lowers:
+        for c1 in alphabet:
+            for c2 in alphabet:
+                cand = p + c1 + c2
+                if cand not in used and cand not in LEAN_KEYWORDS:
+                    used.add(cand)
+                    yield cand
 
 
 EXTERNAL_NS = frozenset({
@@ -212,7 +212,7 @@ def collect_rename_map(
     files: dict[str, str],
     frozen_symbols: set[str],
     frozen_files: set[str],
-    min_len: int = 4,
+    min_len: int = 3,
     rename_namespaces: bool = True,
 ) -> dict[str, str]:
     """Build a safe global leaf-identifier + internal-namespace rename map."""
@@ -417,9 +417,14 @@ def minify_source(
             j += 1
         block = parsed_lines[i:j]
         has_bullet = any('·' in txt for _, txt in block)
-        if has_bullet or len(block) <= 1:
+        if len(block) <= 1:
             for ind, txt in block:
                 out_lines.append(' ' * ind + txt)
+        elif has_bullet:
+            min_nz = min((ind for ind, _ in block if ind > 0), default=0)
+            shift = max(0, min_nz - 1)
+            for ind, txt in block:
+                out_lines.append(' ' * (ind - shift if ind > 0 else 0) + txt)
         else:
             levels = sorted({ind for ind, _ in block})
             imap = {lv: idx for idx, lv in enumerate(levels)}
