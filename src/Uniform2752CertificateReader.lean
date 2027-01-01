@@ -27,5 +27,12 @@ theorem certificate_issued {sel proj S} (spec : ConcreteDirectSpec a Q lo hi sel
     (messages a Q) spec.h_catalog spec.h_act_sub spec.h_excl spec.h_prod
 
 #print axioms certificate_issued
+/-- R.13.ASM for every panel in the installed projection. -/
+def certificate_bounds {sel proj S} (spec : ConcreteDirectSpec a Q lo hi sel proj S) :=
+  letI : Nonempty (S.P.space (Q - 6)) := S.neSpace
+  fun b₀ => (boundsOpenOfInputs (remainingReaderHypotheses_of_spec spec) b₀).bounds
+
+#print axioms certificate_bounds
+
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log

@@ -47,3 +47,5 @@ takes the call family from the type of `ConcreteDirectSpec`. Its
 The spec fields `h_catalog`, `h_act_sub`, `h_excl` and `h_prod` remain gaps.
 This module depends on the upstream paid-call migration and is separate
 from the certificate probe.
+
+`certificate_bounds` supplies R.13.ASM for every panel from the same spec. The direct spec is still required.
