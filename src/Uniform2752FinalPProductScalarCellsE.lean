@@ -1,4 +1,3 @@
-import ProductScalar9_32Cuts2752
 import ProductScalar12_16Cuts2752
 import ProductScalar14_32Cuts2752
 import ProductScalar17_16Cuts2752

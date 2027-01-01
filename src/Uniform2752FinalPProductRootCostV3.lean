@@ -23,51 +23,15 @@ namespace StepsR
 variable [Fact (RankStepHolds sharedEBank)]
 
 omit [Fact (RankStepHolds sharedEBank)] in
-theorem quota9_32_ok : checkQuotaTable 32 9 Cell9_32.quota9_32 = true := by decide +kernel
 
-omit [Fact (RankStepHolds sharedEBank)] in
-theorem G9_32_bankG : productGuard 1 ⟨8, by decide⟩ = bankG 9 := by
-  funext s r
-  change Cell9_32.G9_32 s r = bankG 9 s r
-  unfold Cell9_32.G9_32 guardOf bankG
-  rw [Cell9_32.gBankQ9_eq]
 
-theorem rootCostV_9_32 : Columns.RootCostV 1 ⟨8, by decide⟩ :=
-  rootCostV_of_quota 1 ⟨8, by decide⟩
-    ((not_mem_alignedCells_iff _ _).mpr (by unfold isProductCell; decide))
-    Cell9_32.quota9_32 quota9_32_ok rfl G9_32_bankG
 
-omit [Fact (RankStepHolds sharedEBank)] in
-theorem quota10_32_ok : checkQuotaTable 32 10 Cell10_32.quota10_32 = true := by decide +kernel
 
-omit [Fact (RankStepHolds sharedEBank)] in
-theorem G10_32_bankG : productGuard 1 ⟨9, by decide⟩ = bankG 10 := by
-  funext s r
-  change Cell10_32.G10_32 s r = bankG 10 s r
-  unfold Cell10_32.G10_32 guardOf bankG
-  rw [Cell10_32.gBankQ10_eq]
 
-theorem rootCostV_10_32 : Columns.RootCostV 1 ⟨9, by decide⟩ :=
-  rootCostV_of_quota 1 ⟨9, by decide⟩
-    ((not_mem_alignedCells_iff _ _).mpr (by unfold isProductCell; decide))
-    Cell10_32.quota10_32 quota10_32_ok rfl G10_32_bankG
 
-omit [Fact (RankStepHolds sharedEBank)] in
-theorem quota11_32_ok : checkQuotaTable 32 11 Cell11_32.quota11_32 = true := by decide +kernel
 
-omit [Fact (RankStepHolds sharedEBank)] in
-theorem G11_32_bankG : productGuard 1 ⟨10, by decide⟩ = bankG 11 := by
-  funext s r
-  change Cell11_32.G11_32 s r = bankG 11 s r
-  unfold Cell11_32.G11_32 guardOf bankG
-  rw [Cell11_32.gBankQ11_eq]
 
-theorem rootCostV_11_32 : Columns.RootCostV 1 ⟨10, by decide⟩ :=
-  rootCostV_of_quota 1 ⟨10, by decide⟩
-    ((not_mem_alignedCells_iff _ _).mpr (by unfold isProductCell; decide))
-    Cell11_32.quota11_32 quota11_32_ok rfl G11_32_bankG
 
-omit [Fact (RankStepHolds sharedEBank)] in
 theorem quota12_32_ok : checkQuotaTable 32 12 Cell12_32.quota12_32 = true := by decide +kernel
 
 omit [Fact (RankStepHolds sharedEBank)] in
@@ -278,29 +242,9 @@ theorem rootCostV_25_32 : Columns.RootCostV 1 ⟨24, by decide⟩ :=
     Cell25_32.quota25_32 quota25_32_ok rfl G25_32_bankG
 
 omit [Fact (RankStepHolds sharedEBank)] in
-theorem quota26_32_ok : checkQuotaTable 32 26 Cell26_32.quota26_32 = true := by decide +kernel
 
-omit [Fact (RankStepHolds sharedEBank)] in
-theorem G26_32_bankG : productGuard 1 ⟨25, by decide⟩ = bankG 26 := by
-  funext s r
-  change Cell26_32.G26_32 s r = bankG 26 s r
-  unfold Cell26_32.G26_32 guardOf bankG
-  rw [Cell26_32.gBankQ26_eq]
 
-theorem rootCostV_26_32 : Columns.RootCostV 1 ⟨25, by decide⟩ :=
-  rootCostV_of_quota 1 ⟨25, by decide⟩
-    ((not_mem_alignedCells_iff _ _).mpr (by unfold isProductCell; decide))
-    Cell26_32.quota26_32 quota26_32_ok rfl G26_32_bankG
 
-#print axioms quota9_32_ok
-#print axioms G9_32_bankG
-#print axioms rootCostV_9_32
-#print axioms quota10_32_ok
-#print axioms G10_32_bankG
-#print axioms rootCostV_10_32
-#print axioms quota11_32_ok
-#print axioms G11_32_bankG
-#print axioms rootCostV_11_32
 #print axioms quota12_32_ok
 #print axioms G12_32_bankG
 #print axioms rootCostV_12_32
@@ -343,9 +287,6 @@ theorem rootCostV_26_32 : Columns.RootCostV 1 ⟨25, by decide⟩ :=
 #print axioms quota25_32_ok
 #print axioms G25_32_bankG
 #print axioms rootCostV_25_32
-#print axioms quota26_32_ok
-#print axioms G26_32_bankG
-#print axioms rootCostV_26_32
 
 end StepsR
 end

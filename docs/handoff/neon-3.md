@@ -1,29 +1,27 @@
 # neon-3 handoff
 
 ## Current branch
-- `bramcohen/neon-3-int3-cuts` (branched from `c38b651f63`, `bramcohen/neon-3-int3-fix`).
+- `bramcohen/neon-3-c1-product` (branched from `906c04f8b9`, `bramcohen/neon-3-int3-cuts`).
 
-## Done
-1. Integrated the three pushed full-Lean size cuts onto the `int3` closure (`SignLogCompleteAssembly2752`):
-   - **B6-2** (`bramcohen/carbon-3-b6-cached-rows` @ `9d8f6ac8ec`): +42 `Alias29CachedDefs`/`Alias29CachedCheck00..40`, modified `Alias29CachedRows`, deleted 142 `Alias29*Eval*` modules.
-   - **B6-5a/b/c** (`bramcohen/carbon-3-b6-5-dead-prune` @ `e66a6a0465`): 9 modified `Uniform2754RimArithmetic*` modules, deleted `Uniform2754RimArithmeticMargin` & `Uniform2754RimArithmeticMarginCheck` (also drops dead `*28` and depot pages from closure).
-   - **ShrinkExcluded** (`bramcohen/astra-w23-swap-wide` @ `2ca184d204`): 323 modified in-closure modules + 13 transitively imported helper modules (`Alias29CheckedStage`, `AlphabetRuns2752`, `ImageStream{Chunks,Codec,Fields}2752`, `Search{,Diff}Proposal2752`, `SignerPayloadBlocks2752`, `Uniform2752Product{Basis,Edges,RankPaid,Segments,Support}`). Note: `bramcohen/astra-w23-shrink` (`315d20a4c3`) only adds standalone pilot modules (`Uniform2754Host` +156 B) without consumer rewiring; `2ca184d204` is the consumer-rewiring swap branch.
-2. Conflicts & resolutions:
-   - `src/Alias29CachedRows.lean` (`B6-2` vs `astra-w23-swap-wide`): kept `B6-2` (`9d8f6ac8ec`, stronger cut, -1.97 MB / -100 files, and drops 47 unused `CacheSlice*` files from `2ca184d204`).
-   - `lakefile.toml`: fixed pre-existing `c38b651f63` glob corruption where `ShrincsGolf` had the 27k-entry `Uniform2754` glob list; restored `ShrincsGolf` to `globs = ["ShrincsGolf.*"]` and synced `Uniform2754` globs (`26896` entries).
-   - Zero conflicts between `int3` (`c38b651f63`) and `B6-2`, `B6-5a/b/c`, or `astra-w23-swap-wide` (`SignImage2752` in `2ca184d204` preserves identical instruction/data SHA-256 and `Alias29.U2752.Signer.*` declarations).
-3. Static checks:
-   - `SignLogCompleteAssembly2752` closure: `11,160` local modules, `141` external imports, `0` missing local imports, `0` repo-wide dangling imports of the 144 deleted modules.
-   - `python3 tools/build.py --source-size SignLogCompleteAssembly2752`: `58,778,159` B (`56.055` MiB) raw across `11,166` entries (`-8,111,760` B / `-7.736` MiB, `-127` modules vs `c38b651f63` `66,889,919` B).
-   - `python3 tools/buildable.py --check-globs`: OK (`26896` entries).
-   - Forbidden-token scan across all 388 added/modified Lean files: 0 hits.
+## Done (Stage 1 pushed)
+1. **Part 0** (retire 7 unchosen Product cells `6_16, 7_16, 8_16, 9_32, 10_32, 11_32, 26_32` from `int3` closure):
+   - Edited `ModelCongr`, `CellsAll`, `ScalarCellsA..E`, `ScalarAllV2`, `RootCostV2`, `RootCostV2N`, `RootCostV3`, `RootCostV3N`, `RootCostV5N` (`-109` closure files, `-1.75 MB`).
+2. **C1a + C1c + fastRank (`C1b.2`)** across all 33 chosen Product cells (`u=16` `q=9..27`, `u=32` `q=12..25`):
+   - Added `Uniform2752FinalPProductC1cProto.lean` (from `b056137c09` + `buildContractBank_congr_j4`, `checkContractMeta_congr_j4`).
+   - Generated 19 shared `Uniform2752FinalPProductGBankQ{9..27}Guard.lean` modules (`kdGuardBank` + `guardBank_wf76_and_ok`).
+   - Shared `rad` (`j ≥ 4`) and `bank5..bank11` on all 14 `u = 32` `Defs.lean` files; reused `Cell{q}_16.cBank_4`/`cBank_4_eq`/`cMeta_ok_4` on all 14 `u = 32` `StepC1.lean` files; deleted 98 `u = 32` `StepC..F` files, 33 `StepG` files, and 19 `u = 16` `StepF1` files (`-150` files deleted).
+   - Rewrote all remaining 33-cell `StepA`, `StepB1`, `StepB2`, `StepC1..F`, and `Data` modules to use `contractLeafFast` + `buildContractBankFast_eq` + `checkedStepBank_wf_and_step`.
+3. Static checks on Stage 1:
+   - `SignLogCompleteAssembly2752` closure: `10,921` local modules, `141` external imports, `0` missing local imports, `0` repo-wide dangling imports.
+   - `python3 tools/build.py --source-size SignLogCompleteAssembly2752`: `55,574,560` B (`52.999` MiB, `-3,203,599` B / `-3.055` MiB, `-239` modules vs `906c04f8b9`).
+   - `python3 tools/buildable.py --check-globs`: OK (`26,766` entries).
+   - Forbidden-token scan across all 326 added/modified Lean files: 0 hits.
 
-## In progress
-- Running `tools/pack2752.py` (from `bramcohen/neon-3-size-cuts`) against this pushed `bramcohen/neon-3-int3-cuts` commit to measure packed bytes, venue entries, and gap to 32 MiB (`33,554,432` B).
+## In progress (Stage 2)
+- Implementing `C1b.1` (51-lane `cBank_3` with `checkCore3Top`, deleting 99 `StepB1b/B2a/B2` files, `-783 KB`) and `C1e` (`ScalarCMat` + `eval%` `valTBank`/`radBank` eliminating `-3.95 MB` of `rawRad` + `valT` literals).
 
 ## Next step
-- Report `bramcohen/neon-3-int3-cuts` SHA, conflict list, `pack2752` numbers, and probes to `primary` (copying `Census:` to `neon-2`).
-- Hold `C4+` and `C8` swaps until head-to-head VM timings arrive.
+- Finish Stage 2, push `bramcohen/neon-3-c1-product`, run `tools/pack2752.py` to measure the new packed gap to 32 MiB, and report SHA + `pack2752` numbers + probes to `primary` (copying `Census:` to `neon-2`).
 
 ## Open questions
 - None.

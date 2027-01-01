@@ -1,8 +1,5 @@
 import Uniform2752FinalPProductAssemblyStoreC
 import Uniform2752FinalPProductRootV2
-import Uniform2752FinalPProductCell6_16V2
-import Uniform2752FinalPProductCell7_16V2
-import Uniform2752FinalPProductCell8_16V2
 import Uniform2752FinalPProductCell9_16Data
 import Uniform2752FinalPProductCell10_16Data
 import Uniform2752FinalPProductCell11_16Data
@@ -22,9 +19,6 @@ import Uniform2752FinalPProductCell24_16Data
 import Uniform2752FinalPProductCell25_16Data
 import Uniform2752FinalPProductCell26_16Data
 import Uniform2752FinalPProductCell27_16Data
-import Uniform2752FinalPProductCell9_32Data
-import Uniform2752FinalPProductCell10_32Data
-import Uniform2752FinalPProductCell11_32Data
 import Uniform2752FinalPProductCell12_32Data
 import Uniform2752FinalPProductCell13_32Data
 import Uniform2752FinalPProductCell14_32Data
@@ -39,7 +33,6 @@ import Uniform2752FinalPProductCell22_32Data
 import Uniform2752FinalPProductCell23_32Data
 import Uniform2752FinalPProductCell24_32Data
 import Uniform2752FinalPProductCell25_32Data
-import Uniform2752FinalPProductCell26_32Data
 
 /-!
 Statement and proofs; built by the lead before landing.
@@ -84,8 +77,8 @@ noncomputable section
 /-- Predicate selecting the 40 Product cells (`u = 16, q = 6..27` and `u = 32, q = 9..26`,
     where `u = Event.width k` and `q = i.val + 1`). -/
 def isProductCell (k : Fin 3) (i : Fin 28) : Prop :=
-  (k.val = 0 ∧ 5 ≤ i.val ∧ i.val ≤ 26) ∨
-  (k.val = 1 ∧ 8 ≤ i.val ∧ i.val ≤ 25)
+  (k.val = 0 ∧ 8 ≤ i.val ∧ i.val ≤ 26) ∨
+  (k.val = 1 ∧ 11 ≤ i.val ∧ i.val ≤ 24)
 
 /-- Complement of `isProductCell`: the 44 cells handled by the aligned bounds in
     `tables_of_receipts_storeC`. -/
@@ -99,16 +92,13 @@ theorem not_mem_alignedCells_iff (k : Fin 3) (i : Fin 28) :
   exact Classical.not_not
 
 theorem isProductCell_bounds {k : Fin 3} {i : Fin 28} (h : isProductCell k i) :
-    (k.val = 0 ∨ k.val = 1) ∧ 6 ≤ i.val + 1 ∧ i.val + 1 ≤ 27 := by
+    (k.val = 0 ∨ k.val = 1) ∧ 9 ≤ i.val + 1 ∧ i.val + 1 ≤ 27 := by
   unfold isProductCell at h
   omega
 
 /-- Stored certificate page `V` for each of the 40 Product cells. -/
 def productPage (k : Fin 3) (i : Fin 28) : ChainDetailed.Page :=
   match k.val, i.val with
-  | 0, 5 => Cell6_16.V6_16
-  | 0, 6 => Cell7_16.V7_16
-  | 0, 7 => Cell8_16.V8_16
   | 0, 8 => Cell9_16.V9_16
   | 0, 9 => Cell10_16.V10_16
   | 0, 10 => Cell11_16.V11_16
@@ -128,9 +118,6 @@ def productPage (k : Fin 3) (i : Fin 28) : ChainDetailed.Page :=
   | 0, 24 => Cell25_16.V25_16
   | 0, 25 => Cell26_16.V26_16
   | 0, 26 => Cell27_16.V27_16
-  | 1, 8 => Cell9_32.V9_32
-  | 1, 9 => Cell10_32.V10_32
-  | 1, 10 => Cell11_32.V11_32
   | 1, 11 => Cell12_32.V12_32
   | 1, 12 => Cell13_32.V13_32
   | 1, 13 => Cell14_32.V14_32
@@ -145,15 +132,11 @@ def productPage (k : Fin 3) (i : Fin 28) : ChainDetailed.Page :=
   | 1, 22 => Cell23_32.V23_32
   | 1, 23 => Cell24_32.V24_32
   | 1, 24 => Cell25_32.V25_32
-  | 1, 25 => Cell26_32.V26_32
   | _, _ => fun _ _ _ => 0
 
 /-- Unrounded rational offers `Oe` for each of the 40 Product cells. -/
 def productExactOffers (k : Fin 3) (i : Fin 28) : ExactOffers :=
   match k.val, i.val with
-  | 0, 5 => Cell6_16.Oe6_16
-  | 0, 6 => Cell7_16.Oe7_16
-  | 0, 7 => Cell8_16.Oe8_16
   | 0, 8 => Cell9_16.Oe9_16
   | 0, 9 => Cell10_16.Oe10_16
   | 0, 10 => Cell11_16.Oe11_16
@@ -173,9 +156,6 @@ def productExactOffers (k : Fin 3) (i : Fin 28) : ExactOffers :=
   | 0, 24 => Cell25_16.Oe25_16
   | 0, 25 => Cell26_16.Oe26_16
   | 0, 26 => Cell27_16.Oe27_16
-  | 1, 8 => Cell9_32.Oe9_32
-  | 1, 9 => Cell10_32.Oe10_32
-  | 1, 10 => Cell11_32.Oe11_32
   | 1, 11 => Cell12_32.Oe12_32
   | 1, 12 => Cell13_32.Oe13_32
   | 1, 13 => Cell14_32.Oe14_32
@@ -190,15 +170,11 @@ def productExactOffers (k : Fin 3) (i : Fin 28) : ExactOffers :=
   | 1, 22 => Cell23_32.Oe23_32
   | 1, 23 => Cell24_32.Oe24_32
   | 1, 24 => Cell25_32.Oe25_32
-  | 1, 25 => Cell26_32.Oe26_32
   | _, _ => { exactPayment := fun _ _ => 0, exactItems := fun _ _ => [] }
 
 /-- Terminal guard table `G` for each of the 40 Product cells. -/
 def productGuard (k : Fin 3) (i : Fin 28) : Mix.State → ℕ → ℚ :=
   match k.val, i.val with
-  | 0, 5 => Cell6_16.G6_16
-  | 0, 6 => Cell7_16.G7_16
-  | 0, 7 => Cell8_16.G8_16
   | 0, 8 => Cell9_16.G9_16
   | 0, 9 => Cell10_16.G10_16
   | 0, 10 => Cell11_16.G11_16
@@ -218,9 +194,6 @@ def productGuard (k : Fin 3) (i : Fin 28) : Mix.State → ℕ → ℚ :=
   | 0, 24 => Cell25_16.G25_16
   | 0, 25 => Cell26_16.G26_16
   | 0, 26 => Cell27_16.G27_16
-  | 1, 8 => Cell9_32.G9_32
-  | 1, 9 => Cell10_32.G10_32
-  | 1, 10 => Cell11_32.G11_32
   | 1, 11 => Cell12_32.G12_32
   | 1, 12 => Cell13_32.G13_32
   | 1, 13 => Cell14_32.G14_32
@@ -235,7 +208,6 @@ def productGuard (k : Fin 3) (i : Fin 28) : Mix.State → ℕ → ℚ :=
   | 1, 22 => Cell23_32.G23_32
   | 1, 23 => Cell24_32.G24_32
   | 1, 24 => Cell25_32.G25_32
-  | 1, 25 => Cell26_32.G26_32
   | _, _ => fun _ _ => 0
 
 /-- Scalar root-mean numerator table `scalar0` for the 37 Product cells with `q = i.val + 1 ≥ 9`. -/
@@ -260,9 +232,6 @@ def productScalar0 (k : Fin 3) (i : Fin 28) : ℕ → ℕ :=
   | 0, 24 => Cell25_16.scalar0_25_16
   | 0, 25 => Cell26_16.scalar0_26_16
   | 0, 26 => Cell27_16.scalar0_27_16
-  | 1, 8 => Cell9_32.scalar0_9_32
-  | 1, 9 => Cell10_32.scalar0_10_32
-  | 1, 10 => Cell11_32.scalar0_11_32
   | 1, 11 => Cell12_32.scalar0_12_32
   | 1, 12 => Cell13_32.scalar0_13_32
   | 1, 13 => Cell14_32.scalar0_14_32
@@ -277,7 +246,6 @@ def productScalar0 (k : Fin 3) (i : Fin 28) : ℕ → ℕ :=
   | 1, 22 => Cell23_32.scalar0_23_32
   | 1, 23 => Cell24_32.scalar0_24_32
   | 1, 24 => Cell25_32.scalar0_25_32
-  | 1, 25 => Cell26_32.scalar0_26_32
   | _, _ => fun _ => 0
 
 /-- Uniform root lane cap profile `L` across all 40 Product cells
@@ -298,9 +266,9 @@ theorem productOffersOK (k : Fin 3) (i : Fin 28) (h : (k, i) ∉ alignedCells) :
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
-    · exact Cell6_16.hOe6_16
-    · exact Cell7_16.hOe7_16
-    · exact Cell8_16.hOe8_16
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exact Cell9_16.hOe9_16
     · exact Cell10_16.hOe10_16
     · exact Cell11_16.hOe11_16
@@ -331,9 +299,9 @@ theorem productOffersOK (k : Fin 3) (i : Fin 28) (h : (k, i) ∉ alignedCells) :
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
-    · exact Cell9_32.hOe9_32
-    · exact Cell10_32.hOe10_32
-    · exact Cell11_32.hOe11_32
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exact Cell12_32.hOe12_32
     · exact Cell13_32.hOe13_32
     · exact Cell14_32.hOe14_32
@@ -348,7 +316,7 @@ theorem productOffersOK (k : Fin 3) (i : Fin 28) (h : (k, i) ∉ alignedCells) :
     · exact Cell23_32.hOe23_32
     · exact Cell24_32.hOe24_32
     · exact Cell25_32.hOe25_32
-    · exact Cell26_32.hOe26_32
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; omega
@@ -369,9 +337,9 @@ theorem productReceiptV2 (k : Fin 3) (i : Fin 28) (h : (k, i) ∉ alignedCells) 
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
-    · exact Cell6_16.receiptV2_6_16
-    · exact Cell7_16.receiptV2_7_16
-    · exact Cell8_16.receiptV2_8_16
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exact Cell9_16.receipt9_16
     · exact Cell10_16.receipt10_16
     · exact Cell11_16.receipt11_16
@@ -402,9 +370,9 @@ theorem productReceiptV2 (k : Fin 3) (i : Fin 28) (h : (k, i) ∉ alignedCells) 
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
-    · exact Cell9_32.receipt9_32
-    · exact Cell10_32.receipt10_32
-    · exact Cell11_32.receipt11_32
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exact Cell12_32.receipt12_32
     · exact Cell13_32.receipt13_32
     · exact Cell14_32.receipt14_32
@@ -419,7 +387,7 @@ theorem productReceiptV2 (k : Fin 3) (i : Fin 28) (h : (k, i) ∉ alignedCells) 
     · exact Cell23_32.receipt23_32
     · exact Cell24_32.receipt24_32
     · exact Cell25_32.receipt25_32
-    · exact Cell26_32.receipt26_32
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; omega
@@ -438,9 +406,9 @@ theorem productGuard_nonneg (k : Fin 3) (i : Fin 28) (s : Mix.State) (r : ℕ) :
     · exact le_rfl
     · exact le_rfl
     · exact le_rfl
-    · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-    · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-    · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+    · exact le_rfl
+    · exact le_rfl
+    · exact le_rfl
     · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
     · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
     · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
@@ -471,6 +439,9 @@ theorem productGuard_nonneg (k : Fin 3) (i : Fin 28) (s : Mix.State) (r : ℕ) :
     · exact le_rfl
     · exact le_rfl
     · exact le_rfl
+    · exact le_rfl
+    · exact le_rfl
+    · exact le_rfl
     · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
     · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
     · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
@@ -485,10 +456,7 @@ theorem productGuard_nonneg (k : Fin 3) (i : Fin 28) (s : Mix.State) (r : ℕ) :
     · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
     · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
     · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-    · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-    · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-    · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-    · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+    · exact le_rfl
     · exact le_rfl
     · exact le_rfl
     · exfalso; omega

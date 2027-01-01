@@ -1,6 +1,7 @@
 import Uniform2752FinalPProductCellCommonV2
 import Uniform2752FinalPProductEBankDefs
 import Uniform2752FinalPProductGBankQ24Defs
+import Uniform2752FinalPProductCell24_16Defs
 
 /-!
 Statement and proofs; built by the lead before landing.
@@ -2229,72 +2230,41 @@ def buildRadBank24_32 : NatBank := NatBank.build radLeaf24_32 12 0 1
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-def radSub_0 : NatBank := eval% NatBank.build radLeaf24_32 8 0 16
+def radSub_0 : NatBank := eval% NatBank.build radLeaf24_32 8 0 8
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-def radSub_1 : NatBank := eval% NatBank.build radLeaf24_32 8 1 16
+def radSub_1 : NatBank := eval% NatBank.build radLeaf24_32 8 1 8
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-def radSub_2 : NatBank := eval% NatBank.build radLeaf24_32 8 2 16
+def radSub_2 : NatBank := eval% NatBank.build radLeaf24_32 8 2 8
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-def radSub_3 : NatBank := eval% NatBank.build radLeaf24_32 8 3 16
+def radSub_3 : NatBank := eval% NatBank.build radLeaf24_32 8 3 8
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-def radSub_4 : NatBank := eval% NatBank.build radLeaf24_32 8 4 16
+def radSub_4 : NatBank := eval% NatBank.build radLeaf24_32 8 4 8
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-def radSub_5 : NatBank := eval% NatBank.build radLeaf24_32 8 5 16
+def radSub_5 : NatBank := eval% NatBank.build radLeaf24_32 8 5 8
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-def radSub_6 : NatBank := eval% NatBank.build radLeaf24_32 8 6 16
+def radSub_6 : NatBank := eval% NatBank.build radLeaf24_32 8 6 8
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-def radSub_7 : NatBank := eval% NatBank.build radLeaf24_32 8 7 16
+def radSub_7 : NatBank := eval% NatBank.build radLeaf24_32 8 7 8
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def radSub_8 : NatBank := eval% NatBank.build radLeaf24_32 8 8 16
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def radSub_9 : NatBank := eval% NatBank.build radLeaf24_32 8 9 16
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def radSub_10 : NatBank := eval% NatBank.build radLeaf24_32 8 10 16
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def radSub_11 : NatBank := eval% NatBank.build radLeaf24_32 8 11 16
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def radSub_12 : NatBank := eval% NatBank.build radLeaf24_32 8 12 16
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def radSub_13 : NatBank := eval% NatBank.build radLeaf24_32 8 13 16
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def radSub_14 : NatBank := eval% NatBank.build radLeaf24_32 8 14 16
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def radSub_15 : NatBank := eval% NatBank.build radLeaf24_32 8 15 16
-
-def radBank24_32 : NatBank := (.bit (.bit (.bit (.bit radSub_0 radSub_8) (.bit radSub_4 radSub_12)) (.bit (.bit radSub_2 radSub_10) (.bit radSub_6 radSub_14))) (.bit (.bit (.bit radSub_1 radSub_9) (.bit radSub_5 radSub_13)) (.bit (.bit radSub_3 radSub_11) (.bit radSub_7 radSub_15))))
+def radBank24_32_low : NatBank := (.bit (.bit (.bit radSub_0 radSub_4) (.bit radSub_2 radSub_6)) (.bit (.bit radSub_1 radSub_5) (.bit radSub_3 radSub_7)))
 
 def rad24_32 (j k m : ℕ) : ℕ :=
-  if j ≤ 10 ∧ k ≤ 8 ∧ m < 32 then radBank24_32.get ((j * 9 + k) * 32 + m) else 0
+  if 4 ≤ j then Cell24_16.rad24_16 j k m
+  else if k ≤ 8 ∧ m < 32 then radBank24_32_low.get ((j * 9 + k) * 32 + m) else 0
 
 def quota24_32 : ℕ → List (ℕ × ℕ × ℕ)
   | 0 => [(0,15544375,1570819848), (1,6939625,261803308), (2,182156639,362496888), (3,2695877,5846724)]
@@ -2344,47 +2314,13 @@ def scalar0_24_32 : ℕ → ℕ
   | 24 => 0xf1ed3bedec501d325f90e0e1a5e3162dbdd05ac
   | _ => 0
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank11_24_32 : PairBank := eval%
-  buildGuardBank 24 9 stateBankCell gBankQ24 padLoOnes padHiOnes
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank10_24_32 : PairBank := eval%
-  buildStepBankFast 24 32 9 15 rad24_32 quota24_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 10 bank11_24_32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank9_24_32 : PairBank := eval%
-  buildStepBankFast 24 32 9 15 rad24_32 quota24_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 9 bank10_24_32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank8_24_32 : PairBank := eval%
-  buildStepBankFast 24 32 9 15 rad24_32 quota24_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 8 bank9_24_32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank7_24_32 : PairBank := eval%
-  buildStepBankFast 24 32 9 15 rad24_32 quota24_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 7 bank8_24_32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank6_24_32 : PairBank := eval%
-  buildStepBankFast 24 32 9 15 rad24_32 quota24_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 6 bank7_24_32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank5_24_32 : PairBank := eval%
-  buildStepBankFast 24 32 9 15 rad24_32 quota24_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 5 bank6_24_32
-
+abbrev bank11_24_32 : PairBank := Cell24_16.bank11_24_16
+abbrev bank10_24_32 : PairBank := Cell24_16.bank10_24_16
+abbrev bank9_24_32 : PairBank := Cell24_16.bank9_24_16
+abbrev bank8_24_32 : PairBank := Cell24_16.bank8_24_16
+abbrev bank7_24_32 : PairBank := Cell24_16.bank7_24_16
+abbrev bank6_24_32 : PairBank := Cell24_16.bank6_24_16
+abbrev bank5_24_32 : PairBank := Cell24_16.bank5_24_16
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 def bank4_24_32 : PairBank := eval%

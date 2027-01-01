@@ -1,5 +1,5 @@
 import Uniform2752FinalPProductCell20_32Defs
-import Uniform2752FinalPProductCellCompact
+import Uniform2752FinalPProductC1cProto
 
 /-!
 Statement and proofs; built by the lead before landing.
@@ -23,7 +23,7 @@ set_option maxRecDepth 64000
 set_option exponentiation.threshold 100000
 
 /-- Contract leaf function of block `3`. -/
-abbrev cLeaf_3 : ℕ → ℕ × ℕ := contractLeaf 20 32 9 15 3 stateBankCell sharedEBank panelOnes panelMask bank4_20_32
+abbrev cLeaf_3 : ℕ → ℕ × ℕ := contractLeafFast 20 32 9 15 3 stateBankCell sharedEBank panelOnes panelMask bank4_20_32
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 def cBank_3 : PairBank := eval% PairBank.build cLeaf_3 15 0 1
