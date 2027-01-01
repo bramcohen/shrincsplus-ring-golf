@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[JointM13HandoffCheck2752]
+note = "JointM13Handoff2752.md"
+lines = [
+    "M13_TAIL_EXACT: checked=65270 max_e=43 max_d=410 mass_v2=427 old_div_v2=533",
+    "M13_CORE_PACKING: masks=192 cells=27394 counterexample_min_bits=422 max_bound_bits=422 guard_bits=431",
+]
