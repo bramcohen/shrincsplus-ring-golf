@@ -1,5 +1,6 @@
 import SignLogComplete2752
 import SignLogMarkTail2752
+import SignLogOwnerPhysicalRows2752
 
 /-! `images2752_complete_tie` with the tail from `TargetStages.tail`
 (`SignLogMarkTail2752`): the per-message tail at `1/2^395` for `KeygenTie.plan.lost`, from the
@@ -42,5 +43,13 @@ theorem images2752_complete_rows {Salt Body : Type} {b : Keygen.Budget}
   images2752_complete_tie fits T hm hb wire query accepts issue verify D covers x onMiss
     (SignerLog.Scan.TargetStages.tail rows work)
 
+/-- Completeness from the installed capped signer and physical owner rows. -/
+theorem images2752_complete_capped : images2752.Completeness :=
+  completeOfCappedRows SignerLog.CapIssue.installedStatement
+    (InstalledRows.rows_of_returned
+      (fun sk m g p pair => (LogCap.BootProof.topAgreement sk m g p pair).returned)
+      InstalledRows.physicalOwners)
+
+#print axioms images2752_complete_capped
 #print axioms images2752_complete_rows
 end Alias29.U2752
