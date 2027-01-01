@@ -4,7 +4,7 @@ The checklist points CERT.2.ASM at images2752_complete_rows, an
 assembly for the earlier HasRows and ActualCover obligations. The
 [crosswalk](SignLogCompletenessRisks2752.md) identifies the capped route
 already connected to the certificate. Give it a distinct name in
-SignLogCompleteRows2752.
+SignLogOwnerComplete2752.
 
 ~~~lean
 theorem Alias29.U2752.images2752_complete_capped :
@@ -27,7 +27,11 @@ installedStages, the returned owner rows and installedActualCover.
 CERT.2.4 and CERT.2.5 concern the earlier HasRows and ActualCover
 statements. No old row or cover premise enters this proof.
 
-At 752b4c1cab SignLogOwnerPhysicalRows2752 imports the capped
-assembly and does not reach SignLogCompleteRows2752. Import it to
-use the existing proof objects directly. The certified value and costs
-are unchanged. The named wrapper still requires a VM build and audit.
+The new theorem names installedCompleteOfPhysicalOwners. The
+certificate invokes the new declaration. SignLogIndexedRoot2752
+requires the startup, common, Started and visit definitions in the
+SignLogKeyTail2752 closure. Its proofs use gaveUpCap and do not use
+the fixed-loop cover. Changing that import removes SignLogMarkTail2752
+from the certificate and capped owner proof closures at 752b4c1cab.
+The legacy wrapper remains in SignLogCompleteRows2752. The certified
+value and costs are unchanged. VM build and audit are pending.
