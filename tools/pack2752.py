@@ -120,9 +120,12 @@ def main():
     if args.out_dir.exists() and any(args.out_dir.iterdir()):
         ap.error(f'--out-dir {args.out_dir} is not empty')
 
+    effective_roots = list(args.roots)
     effective_root_decls = list(args.root_decls) if args.root_decls else []
     venue_required_decls: list[str] = []
     if args.emit_venue:
+        if 'Images2752' not in effective_roots:
+            effective_roots.append('Images2752')
         cert_short = args.venue_cert_decl.split('.')[-1]
         venue_required_decls = [
             'images2752', 'images2752_signature', 'images2752_bytes', cert_short,
@@ -134,7 +137,7 @@ def main():
     workdir = Path(tempfile.mkdtemp(prefix='pack2752_'))
     metrics = {
         'git_ref': args.git_ref,
-        'roots': args.roots,
+        'roots': effective_roots,
         'root_decls': effective_root_decls,
         'mode': args.mode,
         'emit_venue': args.emit_venue,
@@ -148,7 +151,7 @@ def main():
         t0 = time.perf_counter()
         cmd = [
             sys.executable, '-I', '-B', str(REPO_ROOT / 'tools' / 'decl_shake.py'),
-            '--roots', *args.roots,
+            '--roots', *effective_roots,
             '--out-dir', str(stage_r4),
             '--json',
         ]
@@ -258,7 +261,7 @@ def main():
 
         # ── Stage 4: R2 (ReaderPack41 --coarse-ext --no-instance-split --hoist-options) ─
         t0 = time.perf_counter()
-        bodies, imports = load_stage_sources(stage_r1, args.roots)
+        bodies, imports = load_stage_sources(stage_r1, effective_roots)
         opt_lines = rp.mode_option_lines(args.mode, venue=(args.mode == 's2'))
         plan, ends = rp.make_plan(
             bodies, imports,
@@ -506,7 +509,7 @@ def main():
             digest.update((hashlib.sha256(data).hexdigest() + '  ' + rel_fn + '\n').encode())
 
         root_entries = list(dict.fromkeys(
-            (mod_prefix + rp.entry(owner[r])) for r in args.roots if r in owner
+            (mod_prefix + rp.entry(owner[r])) for r in effective_roots if r in owner
         ))
         if args.emit_venue:
             claim_obj = {
@@ -555,9 +558,9 @@ def main():
             # Count all materialized files + ShrincsGolfCandidate/ directory
             packed_entries = packed_files + 1
 
-            # Verify required Solution.lean exports exist in emitted helpers
+            # Textual presence check (not a Lean build/type check) for public Solution.lean exports
             decl_pat = re.compile(
-                r'^\s*(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*'
+                r'^\s*(?:(?:protected|noncomputable|unsafe|partial)\s+)*'
                 r'(?:def|theorem|lemma|abbrev)\s+([A-Za-z_][A-Za-z0-9_\'.]*)\b',
                 re.M,
             )
@@ -602,7 +605,7 @@ def main():
             'root_entries': root_entries,
             'sha256': digest.hexdigest(),
             'venue_exports_missing': venue_missing,
-            'venue_buildable': (len(venue_missing) == 0) if args.emit_venue else None,
+            'venue_exports_present_textual': (len(venue_missing) == 0) if args.emit_venue else None,
             'clears_32MiB': packed_bytes <= LIMIT_BYTES,
             'clears_1000_entries': packed_entries <= LIMIT_ENTRIES,
             'clears_8MiB_file': largest_file <= LIMIT_FILE,
