@@ -36,19 +36,17 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
     (inside : trialSites a Q ⊆ D)
 
-theorem winnerAtDraw {E : Type} [Fintype E] [Nonempty R] {keys : ProbComp J}
+theorem winnerAtDrawOfLocal {E : Type} [Fintype E] [Nonempty R] {keys : ProbComp J}
     (rep : T.Represents keys) (messages : ∀ r m, msg r m ∈ D) :
     let data := paidOrderedData (winnerData input d f hb Q) (offerInputs input f) hb Q
     let rs := directRows data hb
-    ∀ (u : PoolReadout (installedDraw rs Q sites back) a sites E)
-      (basis : UpperBasis (PoolReadout.Basis a E)),
+    ∀ (u : PoolReadout (installedDraw rs Q sites back) a sites E),
       DirectAgreement data hb Q sites back inside u →
-      UpperRows rs Q sites back (fun z => (u.index z).1) basis →
+      CacheLocal rs Q sites back inside (fun z => (u.index z).1) →
       AtDraw rs Q sites back inside := by
-  intro data rs u basis agreement origin
+  intro data rs u agreement loc
   obtain ⟨issued,installed⟩ := winnerEvidence input d f hb Q sites back inside messages
   let ev := directCache data hb Q sites back inside u agreement
-  have loc := cacheOfSupplier rs Q sites back inside (fun z => (u.index z).1) basis hb origin ev
   have grid : ReadoutGrid rs Q sites back inside hb u :=
     cacheGrid rs Q sites back inside (fun z => (u.index z).1) hb messages
       (directScan data hb Q sites back)
@@ -61,6 +59,21 @@ theorem winnerAtDraw {E : Type} [Fintype E] [Nonempty R] {keys : ProbComp J}
     orderedRanks data (offerInputs input f) hb Q sites back inside u agreement offers
   exact atReadout rs Q sites back inside hb u rep ev links grid
 
+theorem winnerAtDraw {E : Type} [Fintype E] [Nonempty R] {keys : ProbComp J}
+    (rep : T.Represents keys) (messages : ∀ r m, msg r m ∈ D) :
+    let data := paidOrderedData (winnerData input d f hb Q) (offerInputs input f) hb Q
+    let rs := directRows data hb
+    ∀ (u : PoolReadout (installedDraw rs Q sites back) a sites E)
+      (basis : UpperBasis (PoolReadout.Basis a E)),
+      DirectAgreement data hb Q sites back inside u →
+      UpperRows rs Q sites back (fun z => (u.index z).1) basis →
+      AtDraw rs Q sites back inside := by
+  intro data rs u basis agreement origin
+  let ev := directCache data hb Q sites back inside u agreement
+  exact winnerAtDrawOfLocal input d f hb Q sites back inside rep messages u agreement
+    (cacheOfSupplier rs Q sites back inside (fun z => (u.index z).1) basis hb origin ev)
+
+#print axioms winnerAtDrawOfLocal
 #print axioms winnerAtDraw
 end SignedRow
 end
