@@ -36,8 +36,10 @@ theorem same_class {j : Level} (hl : liveAt sub sk (keyedView tree0 top) (keyedV
 theorem update_iff {j : Level} (hl : liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i ((m, g) : Sample D) = some j)
     (seed : SeedSeen sk top m tree0 mark0 i g)
     (run : Alias29.U2752.TreeQuery.Tree top)
-    (entry : ∀ h, EntryGap sk top m tree0 mark0 h)
-    (step : ∀ h, StepGap sk top m tree0 mark0 h)
+    (entry : ∀ h, liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i ((m,h) : Sample D) = some j →
+      EntryGap sk top m tree0 mark0 h)
+    (step : ∀ h, liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i ((m,h) : Sample D) = some j →
+      StepGap sk top m tree0 mark0 h)
     (h : D → BitVec 256) (a : BitVec 256) :
     view sk top m tree0 mark0 i h = view sk top m tree0 mark0 i g ↔
       view sk top m tree0 mark0 i (Function.update h (q0C sk top m tree0 mark0 hD i (kap sk top m tree0 mark0 i g)) a) =
@@ -45,7 +47,7 @@ theorem update_iff {j : Level} (hl : liveAt sub sk (keyedView tree0 top) (keyedV
   rw [view_iff_kap hl seed,view_iff_kap hl seed]
   exact cut_hinv (hD := hD) (sk := sk) (top := top) (m := m)
     (tree0 := tree0) (mark0 := mark0) i j
-    (fun x hx => hunread_of_gaps sk top m tree0 mark0 x (entry x) (step x) hx)
+    (fun x hx => hunread_of_gaps (entry x hx) (step x hx) hx)
     (hkey_of_tree sk run m i) _ ⟨g,rfl,hl⟩ h a
 
 #print axioms same_class
