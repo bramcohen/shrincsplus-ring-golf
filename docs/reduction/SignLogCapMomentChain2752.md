@@ -82,3 +82,86 @@ stages, the owner, and the output as the end. Q 0 is
 R^(tailCost) · V(live (i+1)). For a wholly fresh selection the chain
 starts at stage 3. The width enters only through A, f at the owner, as
 the affine form s_aff z_w + u_aff (`width_affine_mean`).
+
+## First-hitting stages (`hit_chain`, in this module)
+
+A run `run x : ℕ → St` and observations `obs T x` are given, with
+
+* hdet: obs T x = obs T y implies run x m = run y m for all m ≤ T;
+* hmono: T ≤ T' and obs T' x = obs T' y imply obs T x = obs T y.
+
+`firstAfter P a x` is the least m ≥ a with P m (run x m), or a if there is
+none. Let e 0 = e0 and e (n+1) = firstAfter (Stop n) (e n). So e is
+monotone. The class of stage n is stageObs n x = (k ↦ [k ≤ n] e k x,
+obs (e n x) x).
+
+* Refinement: equal stageObs (n+1) gives equal e k for k ≤ n+1, and equal
+  obs at e (n+1). By hmono the obs agree at e n ≤ e (n+1).
+* Measurability: equal stageObs n gives equal e k for k ≤ n, and by hdet
+  equal run up to e n. So any g (e k) (run (e k)) with k ≤ n agrees.
+
+Take S n = Pass n at e (n+1), F n = Fail n at e (n+1), reach n = r0 at
+e 0 and S k for all k < n, and C n = cost at e (n+1) − cost at e n. Then
+reach, S and C are of that form with k ≤ n+1, and `chain_fiber` applies.
+No stop needs to exist: when there is none, e (n+1) = e n. The class
+carries the stage-end times, so hdet is only needed at a fixed T.
+
+## The concrete chain (SignLogCapMomentTail2752)
+
+Fix sk, the keygen computation `top`, keyed-view witness data, a message
+m, a live cut i at level j and a stratum s < 3. The fresh tail has
+N = s + 1 stages, all after the shared prefix. The layers of stage n < s
+are ht(s−1−n) rows (for s = 2, first ht1 then ht0). Stage s is the
+owner.
+
+**Run prefixes.** `calls (execute n z)` is a prefix of
+`calls (execute (n+1) z)`, since one step either asks one query first or
+none. So if two tables agree on the calls of the first T steps, then by
+`eval_on_calls` the runs agree (state, exit, blocks) at every n ≤ T.
+`transcriptAt top T` reveals the replies at those calls and at the keygen
+reads. Equal `transcriptAt T` means the runs agree up to T (at D
+coordinates from the revealed replies, and off D both answer 0).
+
+**Stage ends.** `firstAfter P a` is the least m ≥ a with P m, or a if
+there is none. Let e 0 = `prefTime`, the entry of stage 0. Stage n ends
+at
+
+  e (n+1) = firstAfter (Stop_n) (e n),
+
+where Stop_n at time m says the run is unfinished in state StageEnd of
+the stage's layer (the entry of the next stage), or in a Cut (i+1) state,
+or has exited. For the owner stage, Stop is Cut (i+1) (j+1) or an exit.
+Then:
+
+* reach 0 is the htail_fiber event at the sample: the class, live i = j,
+  kind shared, and stratum s.
+* S n: the stage ends in the next stage's entry (for the owner, an exit
+  that is not a cut). F n: it ends in a Cut (i+1) state or an exit.
+* reach (n+1) = reach n ∧ S n. C n = blocks(e (n+1)) − blocks(e n).
+* τ n = transcriptAt (e n). Its classes refine, because e n is fixed by
+  the run up to e (n+1) (the first hit is read off the agreeing
+  prefix). reach n, S n and C n are fixed by the run up to e (n+1). This
+  is Measurability.
+* Q n = R^(fee(i+1) − blocks(e n)) · V, with V = (live (i+1)).elim 1
+  value. Then Q 0 = R^tailCost · V, the htail_fiber integrand.
+
+**Step.** On a pass, fee(i+1) ≥ blocks(e (n+1)) ≥ blocks(e n) (runBlocks
+is monotone, and the next cut is not before e (n+1)), so Q n = R^(C n) Q
+(n+1). On a failure the next cut is at e (n+1), or the run stops there.
+Then fee(i+1) = blocks(e (n+1)) and Q n = R^(C n) V with V ≤ v.
+
+Inputs taken as given (named premises of `htail_concrete`):
+
+* the per-stage laws hS and hF on these stage transcripts (the fresh
+  physical indicator laws, SignerReplayPrice2752.md);
+* `hpaid_level`: after a paid scan at level j the next cut is not at level
+  j, so on a failure V ∈ {value (j+1), 1} ≤ v, with v = max 1 (value
+  (j+1));
+* `hnext`: at a pass the next cut is not before the stage end, and at a
+  failure it is at the stage end. These follow from the segment bounds
+  only if the rows reach no spurious ready state mid-row. So they stay
+  premises until a row invariant supplies them.
+
+The conclusion is htail_fiber with Y_tail := back N A f v Yout 0, for
+A, f chosen per post-prefix class (the width is fixed there). Any
+s_aff z_max + u_aff ≥ Y_tail then gives the Replay form.
