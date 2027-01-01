@@ -118,6 +118,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     (hb : Bank.book ⊆ D) (Q : ℕ)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
+variable [MemberTab (Member F T a D R) D]
 
 
 open Physical
@@ -164,6 +165,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {keys : ProbComp J} (Q : ℕ)
     (rows : Member F T a (domain a Q) R → SignedRow Supplier.Var)
     (rules : RawTable → Coins → BaseRules)
+variable [MemberTab (Member F T a (domain a Q) R) (domain a Q)]
 
 abbrev scopedRows := poolRows rows rules (bank a Q)
 abbrev scopedPlan := plan (compiled (scopedRows Q rows rules) Q) (sites a Q)

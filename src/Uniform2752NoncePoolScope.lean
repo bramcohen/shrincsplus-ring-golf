@@ -109,6 +109,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     (rows : Member F T a D R → SignedRow Supplier.Var) (Q : ℕ)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
+variable [MemberTab (Member F T a D R) D]
 
 
 abbrev Replicas := Tickets T.p × R × Tables D × Tp (Q-6) × (plan (compiled rows Q) sites).spare
@@ -238,6 +239,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     (rows : Member F T a D R → SignedRow Supplier.Var) (Q : ℕ)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
+variable [MemberTab (Member F T a D R) D]
 
 
 theorem installedRaw (ω : {w // (installedDraw rows Q sites back).usable w}) (i j : Half) :
