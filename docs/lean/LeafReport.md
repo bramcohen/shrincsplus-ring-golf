@@ -112,3 +112,12 @@ source alone does not validate its imports.
 `lake [TIP]` compares tracked src modules with the src libraries in lakefile.toml at the same revision. Exact names, roots, inclusive .* and descendants-only .+ are checked. The default revision is HEAD.
 
 `duplicates TIP ROOT...` walks the tracked import closure. It groups matching Git blobs and sources with the same digest after stripping comments and whitespace outside strings. Byte counts are measured raw file sizes, not potential savings. Review normalized matches manually since spacing affects Lean syntax. Missing local imports are listed as incomplete.
+
+## Certificate root
+
+Add `--closure REV MODULE FULL_NAME` to the build report to require
+a clean tracked source scan by check_axiom_closure.py and a separate
+compiled declaration check for the fully qualified certificate name.
+Source hits or missing imports fail the check. The root result goes to
+stderr and affects the exit code. Check the exit code before using a report.
+The root declaration's type and premise closure still require independent review.

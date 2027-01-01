@@ -229,6 +229,18 @@ def module_times(directory, blocked):
     return times
 
 
+def closure_ok(root, revision, module, theorem, fast):
+    checker = Path(__file__).with_name("check_axiom_closure.py")
+    # The existing checker imports build.py from its sibling directory.
+    result = subprocess.run([sys.executable, "-B", str(checker), revision, module],
+                            stdout=sys.stderr)
+    if result.returncode:
+        return False
+    status, detail = probe(root, module, [{"theorem": theorem}], fast)[0]
+    print("root", module, status, detail, file=sys.stderr)
+    return status == "compiled" and detail.split(" ")[0] == theorem
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checklist", type=Path)
@@ -236,7 +248,11 @@ def main():
     parser.add_argument("--check-names", action="store_true",
                         help="check source names at recorded revisions from the repo root")
     parser.add_argument("--timings", type=Path, help="buildq directory with build.out and MANIFEST.tsv")
+    parser.add_argument("--closure", nargs=3, metavar=("REV", "MODULE", "FULL_NAME"),
+                        help="also require a clean source closure and compiled certificate root")
     args = parser.parse_args()
+    if args.check_names and (args.closure or args.timings):
+        parser.error("source name mode does not take build options")
     if not args.check_names and (not args.build or not args.build.is_dir()):
         parser.error("missing build directory")
     with args.checklist.open("rb") as stream:
@@ -274,7 +290,11 @@ def main():
         if args.timings:
             fields.extend(times.get(leaf["module"], ("-", "-")))
         print(*fields, sep="\t")
-    return int(any(status != "compiled" for status, _ in results.values()))
+    failed = any(status != "compiled" for status, _ in results.values())
+    if args.closure:
+        if args.closure[1] in blocked or not closure_ok(args.build.resolve(), *args.closure, fast):
+            failed = True
+    return int(failed)
 
 
 if __name__ == "__main__":
