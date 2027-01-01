@@ -74,6 +74,17 @@ theorem DecodedKernel.shifted_table_count [Nonempty S] (dk : DecodedKernel ker)
         count, Nat.cast_mul]
       field_simp [positive] <;> ring
 
+theorem DecodedKernel.mass_pos_at_slot (dk : DecodedKernel ker)
+    (b : B) (h : Tables D) (s : Fin dk.N) :
+    0 < ker b h (dk.dec b h s) := by
+  letI : Nonempty {t : Fin dk.N // dk.dec b h t = dk.dec b h s} := ⟨⟨s, rfl⟩⟩
+  have positive : (0 : ℚ) <
+      Fintype.card {t : Fin dk.N // dk.dec b h t = dk.dec b h s} := by
+    exact_mod_cast (Fintype.card_pos
+      (α := {t : Fin dk.N // dk.dec b h t = dk.dec b h s}))
+  rw [dk.count] at positive
+  exact pos_of_mul_pos_left positive (by positivity)
+
 section RowFactors
 open _root_.Alias29.U2752
 open _root_.Alias29.U2754.Images (RawTable unpackCoefficients)
@@ -368,6 +379,7 @@ end RowFactors
 
 #print axioms DecodedKernel.projected_count
 #print axioms DecodedKernel.shifted_table_count
+#print axioms DecodedKernel.mass_pos_at_slot
 #print axioms old_base_factor
 #print axioms fresh_base_factor
 #print axioms tickets_uniform_right

@@ -115,6 +115,30 @@ theorem posteriorWt_sum_one (dec : BitVec 256 → Option Answer)
   rw [← Fintype.prod_sum (posteriorFactor dec words)]
   simp only [posteriorFactor_sum_one, Finset.prod_const_one]
 
+private theorem sfWeight_pos_of_posteriorWt_pos (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) (fib : FibTab)
+    (positive : 0 < posteriorWt dec words fib) : 0 < sfWeight dec fib := by
+  unfold sfWeight
+  refine Finset.prod_pos fun key _ => ?_
+  have factorPos : 0 < posteriorFactor dec words key (fib key) := by
+    by_contra bad
+    have zero := le_antisymm (le_of_not_gt bad) (posteriorFactor_nonneg dec words key (fib key))
+    have allZero : posteriorWt dec words fib = 0 := by
+      unfold posteriorWt
+      exact Finset.prod_eq_zero (mem_univ key) zero
+    exact (ne_of_gt positive) allZero
+  by_cases observed : key.2 = dec (words key.1)
+  · have atWord : fib key = words key.1 := by
+      by_contra different
+      simp [posteriorFactor, observed, different] at factorPos
+    have hit : dec (fib key) = key.2 := by rw [atWord, ← observed]
+    have live : (univ.filter fun v => dec v = key.2).Nonempty :=
+      ⟨fib key, mem_filter.mpr ⟨mem_univ _, hit⟩⟩
+    simp only [unifFiberWt, if_pos live, if_pos hit]
+    apply inv_pos.mpr
+    exact_mod_cast (Finset.card_pos.mpr live)
+  · simpa [posteriorFactor, observed] using factorPos
+
 private def posteriorOptionWt (live : Bool) (dec : BitVec 256 → Option Answer)
     (words : Salt × Message → BitVec 256) : Option FibTab → ℚ
   | none => if live then 0 else 1
@@ -149,6 +173,24 @@ theorem posteriorProductWt_nonneg (U : S → Bool)
     0 ≤ posteriorProductWt U dec words x := by
   unfold posteriorProductWt
   exact mul_nonneg (by positivity) (posteriorOptionWt_nonneg _ _ _ _)
+
+theorem posteriorProductWt_live_fiber (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256)
+    (x : S × A × K × X × Option FibTab)
+    (live : U x.1 = true) (positive : 0 < posteriorProductWt U dec words x) :
+    ∃ fib, x.2.2.2.2 = some fib ∧ 0 < sfWeight (dec x.1) fib := by
+  cases fiber : x.2.2.2.2 with
+  | none =>
+    simp [posteriorProductWt, posteriorOptionWt, live, fiber] at positive
+  | some fib =>
+    have productPos :
+        0 < ((Fintype.card S : ℚ) * (Fintype.card A : ℚ) *
+          (Fintype.card K : ℚ) * (Fintype.card X : ℚ))⁻¹ *
+          posteriorWt (dec x.1) words fib := by
+      simpa [posteriorProductWt, posteriorOptionWt, live, fiber] using positive
+    have posteriorPos := pos_of_mul_pos_left productPos (by positivity)
+    exact ⟨fib, rfl, sfWeight_pos_of_posteriorWt_pos (dec x.1) words fib posteriorPos⟩
 
 variable [Nonempty S] [Nonempty A] [Nonempty K] [Nonempty X]
 
@@ -244,6 +286,7 @@ theorem start_fiber_card (r : Salt) :
 #print axioms posteriorWt_nonneg
 #print axioms posteriorWt_sum_one
 #print axioms posteriorProductWt_nonneg
+#print axioms posteriorProductWt_live_fiber
 #print axioms posteriorProductWt_seed_salt_mass
 #print axioms posteriorProductWt_sum_one
 end
