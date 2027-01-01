@@ -55388,6 +55388,8 @@ globs = [
   "ReaderOwnerPathReduce2752",
   "ReaderSelectedReplay2752",
   "Uniform2752NonceMemberCarry",
+  "Uniform2752NonceWinnerInstallation",
+  "Uniform2752NonceReachedReplay",
   "Uniform2752NoncePrefixIssued",
   "Uniform2752NoncePrefixMask",
   "Uniform2752NonceOfferMaskCuts",
