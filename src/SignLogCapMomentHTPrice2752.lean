@@ -2,6 +2,7 @@ import SignLogCapMomentFresh2752
 import Uniform2752LowTables0Root
 import Uniform2752LowTables1Root
 import Uniform2752LowTables2Root
+import Uniform2752ReuseGeo
 
 /-! # Ideal HT0/HT1/HT2 root-certificate search bounds (`SignerHTPrice2752.md`, `CERT.3.2.6`)
 
@@ -191,6 +192,86 @@ theorem ht2_root_ideal_bound (O : ℕ) (F : ℕ → ℝ) (hF0 : ∀ t, 0 ≤ F t
 #print axioms ht0_root_ideal_bound
 #print axioms ht1_root_ideal_bound
 #print axioms ht2_root_ideal_bound
+
+/-- Unconditional `Salt.step` root bound for `HT0` (0 premises, discharging `hF_tel` via
+`Uniform2752.ChildRepair.stepEq` and `Uniform2752.Reuse.Ordinary.discrete`). -/
+theorem ht0_salt_step_bound (O : ℕ) :
+    blockRate BUDGET_SIGN ^ 570411 *
+      geo ((Low2752T0.J.B : ℝ) / Tt) O (fun t => blockRate BUDGET_SIGN ^ t *
+        Uniform2752.Salt.step (blockRate BUDGET_SIGN) (Low2752T0.J.b + 1) Low2752T0.J.C
+          (ordinate Low2752T0.c8.table) (ordinate Low2752T0.c8.table) t) ≤
+    (ordinaryPrice 1 : ℝ) * ((Uniform2752.CountScreen.data 1).multiplier : ℝ) / 10 ^ 10 := by
+  have hz1 : 1 ≤ blockRate BUDGET_SIGN := blockRate_one _
+  have hzn : blockRate BUDGET_SIGN * S ≤ (Uniform2752.ChildRepair.zn : ℝ) := by
+    rw [blockRate_eq_signing_rate]; exact zS_rate.1
+  have htab := Low2752T0.childL (blockRate BUDGET_SIGN) hz1 hzn
+  have hC : Low2752T0.J.C < Low2752T0.c8.table.length := by
+    have h1 := (Bool.and_eq_true_iff.mp Low2752T0.root).2
+    have h2 := (Bool.and_eq_true_iff.mp h1).1
+    have h3 := (Bool.and_eq_true_iff.mp h2).1
+    exact Nat.le_of_ble_eq_true (Bool.and_eq_true_iff.mp h3).1
+  refine ht0_root_ideal_bound O _ (fun t => ?_) (fun t => ?_)
+  · rw [stepEq]
+    exact Finset.expect_nonneg fun _ _ => by unfold cost; positivity
+  · rw [stepEq]
+    exact Uniform2752.Reuse.Ordinary.discrete (cost (blockRate BUDGET_SIGN)
+      Low2752T0.c8.table Low2752T0.c8.table) t (cost_mono hz1 htab.1.1 htab.1.1 hC hC)
+
+/-- Unconditional `Salt.step` root bound for `HT1` (0 premises). -/
+theorem ht1_salt_step_bound (O : ℕ) :
+    blockRate BUDGET_SIGN ^ 917683 *
+      geo ((Low2752T1.J.B : ℝ) / Tt) O (fun t => blockRate BUDGET_SIGN ^ t *
+        Uniform2752.Salt.step (blockRate BUDGET_SIGN) (Low2752T1.J.b + 1) Low2752T1.J.C
+          (ordinate Low2752T1.c9.table) (ordinate Low2752T1.c16.table) t) ≤
+    (ordinaryPrice 2 : ℝ) * ((Uniform2752.CountScreen.data 2).multiplier : ℝ) / 10 ^ 10 := by
+  have hz1 : 1 ≤ blockRate BUDGET_SIGN := blockRate_one _
+  have hzn : blockRate BUDGET_SIGN * S ≤ (Uniform2752.ChildRepair.zn : ℝ) := by
+    rw [blockRate_eq_signing_rate]; exact zS_rate.1
+  have htabL := Low2752T1.childL (blockRate BUDGET_SIGN) hz1 hzn
+  have htabR := Low2752T1.childR (blockRate BUDGET_SIGN) hz1 hzn
+  have hCL : Low2752T1.J.C < Low2752T1.c9.table.length := by
+    have h1 := (Bool.and_eq_true_iff.mp Low2752T1.root).2
+    have h2 := (Bool.and_eq_true_iff.mp h1).1
+    have h3 := (Bool.and_eq_true_iff.mp h2).1
+    exact Nat.le_of_ble_eq_true (Bool.and_eq_true_iff.mp h3).1
+  have hCR : Low2752T1.J.C < Low2752T1.c16.table.length := by
+    have h1 := (Bool.and_eq_true_iff.mp Low2752T1.root).2
+    have h2 := (Bool.and_eq_true_iff.mp h1).1
+    have h3 := (Bool.and_eq_true_iff.mp h2).1
+    exact Nat.le_of_ble_eq_true (Bool.and_eq_true_iff.mp h3).2
+  refine ht1_root_ideal_bound O _ (fun t => ?_) (fun t => ?_)
+  · rw [stepEq]
+    exact Finset.expect_nonneg fun _ _ => by unfold cost; positivity
+  · rw [stepEq]
+    exact Uniform2752.Reuse.Ordinary.discrete (cost (blockRate BUDGET_SIGN)
+      Low2752T1.c9.table Low2752T1.c16.table) t (cost_mono hz1 htabL.1.1 htabR.1.1 hCL hCR)
+
+/-- Unconditional `Salt.step` root bound for `HT2` (0 premises). -/
+theorem ht2_salt_step_bound (O : ℕ) :
+    blockRate BUDGET_SIGN ^ 570411 *
+      geo ((Low2752T2.J.B : ℝ) / Tt) O (fun t => blockRate BUDGET_SIGN ^ t *
+        Uniform2752.Salt.step (blockRate BUDGET_SIGN) (Low2752T2.J.b + 1) Low2752T2.J.C
+          (ordinate Low2752T2.c8.table) (ordinate Low2752T2.c8.table) t) ≤
+    (ordinaryPrice 3 : ℝ) * ((Uniform2752.CountScreen.data 3).multiplier : ℝ) / 10 ^ 10 := by
+  have hz1 : 1 ≤ blockRate BUDGET_SIGN := blockRate_one _
+  have hzn : blockRate BUDGET_SIGN * S ≤ (Uniform2752.ChildRepair.zn : ℝ) := by
+    rw [blockRate_eq_signing_rate]; exact zS_rate.1
+  have htab := Low2752T2.childL (blockRate BUDGET_SIGN) hz1 hzn
+  have hC : Low2752T2.J.C < Low2752T2.c8.table.length := by
+    have h1 := (Bool.and_eq_true_iff.mp Low2752T2.root).2
+    have h2 := (Bool.and_eq_true_iff.mp h1).1
+    have h3 := (Bool.and_eq_true_iff.mp h2).1
+    exact Nat.le_of_ble_eq_true (Bool.and_eq_true_iff.mp h3).1
+  refine ht2_root_ideal_bound O _ (fun t => ?_) (fun t => ?_)
+  · rw [stepEq]
+    exact Finset.expect_nonneg fun _ _ => by unfold cost; positivity
+  · rw [stepEq]
+    exact Uniform2752.Reuse.Ordinary.discrete (cost (blockRate BUDGET_SIGN)
+      Low2752T2.c8.table Low2752T2.c8.table) t (cost_mono hz1 htab.1.1 htab.1.1 hC hC)
+
+#print axioms ht0_salt_step_bound
+#print axioms ht1_salt_step_bound
+#print axioms ht2_salt_step_bound
 
 end
 end Alias29.U2752.LogCap.Price
