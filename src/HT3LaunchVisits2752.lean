@@ -17,11 +17,11 @@ variable {h : Hash} {s : MachineState} {b : Nat}
   {sk : SecretKey} {msg : Message} {P : MachineState → Prop}
 
 theorem invocation_retained (inv : Signer.Entry.Invocation sk msg
-    (initialState images2752 .sign (sk,msg)) s) (h : Hash) :
+    (initialState legacy2752 .sign (sk,msg)) s) (h : Hash) :
     ∃ t i j, Runs .sign h s t i j 380724 ∧ i ≤ 31226465 ∧ j ≤ 89047877 ∧
       First sk h t ∧ Retained.Range h s t 0 389340 i := by
-  have reads : (readBuffer (initialState images2752 .sign (sk,msg)) 0 32,
-      readBuffer (initialState images2752 .sign (sk,msg)) 48 32) = (sk,msg) :=
+  have reads : (readBuffer (initialState legacy2752 .sign (sk,msg)) 0 32,
+      readBuffer (initialState legacy2752 .sign (sk,msg)) 48 32) = (sk,msg) :=
     (Signer.Entry.initial sk msg).inputs
   have key : readBuffer s 0 32 = sk := by
     rw [← (Prod.mk.inj reads).1]
@@ -33,7 +33,7 @@ theorem invocation_retained (inv : Signer.Entry.Invocation sk msg
 /-- The loader's four ordinary instructions are included in both the
 execution bound and the prefix to each individual mark visit. -/
 theorem loaded_signer_retained (sk : SecretKey) (msg : Message) (h : Hash) :
-    let s := initialState images2752 .sign (sk,msg)
+    let s := initialState legacy2752 .sign (sk,msg)
     ∃ t i j, Runs .sign h s t i j 380724 ∧ i ≤ 31226469 ∧ j ≤ 89047881 ∧
       First sk h t ∧ Retained.Range h s t 0 389340 i := by
   obtain ⟨start,inv⟩ := Signer.Entry.start sk msg
@@ -47,8 +47,8 @@ theorem loaded_signer_retained (sk : SecretKey) (msg : Message) (h : Hash) :
 continuation sees the caller's invocation and the same lengths used by
 the interpreter run and by every retained mark witness. -/
 theorem tree_retained (inv : Signer.Entry.Invocation sk msg
-    (initialState images2752 .sign (sk,msg)) s)
-    (rest : ∀ t i j, Signer.Entry.Invocation sk msg (initialState images2752 .sign (sk,msg)) s →
+    (initialState legacy2752 .sign (sk,msg)) s)
+    (rest : ∀ t i j, Signer.Entry.Invocation sk msg (initialState legacy2752 .sign (sk,msg)) s →
       Runs .sign h s t i j 380724 → i ≤ 31226465 → j ≤ 89047877 →
       First sk h t → Retained.Range h s t 0 389340 i → Piece Signer.image h P t b) :
     Piece Signer.image h P s (380724 + b) := by
