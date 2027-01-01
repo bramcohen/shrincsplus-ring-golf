@@ -4311,6 +4311,7 @@ globs = [
   "ReaderPosteriorFixedMass2752",
   "ReaderPosteriorKernel2752",
   "ReaderPosteriorPaid2752",
+  "ReaderPosteriorRowFraction2752",
   "ReaderPosteriorTables2752",
   "ReaderPosteriorTags2752",
   "ReaderPosteriorWeights2752",
