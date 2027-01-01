@@ -50,16 +50,18 @@ theorem ContextFor.publicChild {D : MenuRelation} [MenuMoves D]
     (room : endAt s j < limitAt s j) (same : t.getReg .x26 = s.getReg .x26) :
     ∃ u v, PublicWalk oracle g p s t u v 42 ∧ StagedFor D h A c L p j s t u v (oracle (request s)) := by
   have size : 3 < h.count := by cases h <;> decide
-  have lo : 1 < j := by omega
-  have hi : j < h.count := by omega
+  have lo : 1 < j := by rcases child with rfl | rfl <;> decide
+  have hi : j < h.count := Nat.lt_of_le_of_lt (by rcases child with rfl | rfl <;> decide : j ≤ 3) size
+  have pos := Nat.le_of_lt lo
+  have upper := publicRowUpper hi
   have f := ctx.desc
   have other : endAt t j < limitAt t j := by
-    rw [f.limits j (by omega) (by omega),ok.book.frames.finish (by omega : 1 ≤ j) (by omega)]
+    rw [f.limits j pos upper,ok.book.frames.finish pos upper]
     exact room
   have op := ok.book.operands l.hit z.hit lo hi draw
-  have header := f.left.headers j (by omega) hi
+  have header := f.left.headers j pos hi
   have eq := op.request ok.book lo hi l.hit.ptr z.hit.ptr
-    ((f.right.headers j (by omega) hi).trans header.symm)
+    ((f.right.headers j pos hi).trans header.symm)
     (BitVec.eq_of_toNat_eq (f.right.tree.trans f.left.tree.symm))
   obtain ⟨left,right⟩ := f.childTables ok.book l.hit.ptr z.hit.ptr child room
   obtain ⟨u,path,physicalTrace,one⟩ := childEntry oracle l.layout l.hit.ptr child room l.hit.pc
@@ -68,7 +70,7 @@ theorem ContextFor.publicChild {D : MenuRelation} [MenuMoves D]
     (matchReady z.hit z.row lo z.before.ports) right
   have tag : (TopHash.header s).toNat % 4096 = 1536 := by
     rw [TopHash.header,l.hit.ptr,header]
-    exact Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.residue (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.plan h) hi (by omega)
+    exact Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.residue (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.plan h) hi pos
   rw [eq,answers tag f.left.tree] at two
   have allowed : permitted (.leaf p) (request t) := by
     rw [eq]

@@ -46,9 +46,11 @@ theorem Sound.publicMatch (ok : Sound A c L s t) (oracle : Hash) (pos : Place) {
       Returned h A c s u j n (k+r+1) ∧ Returned h A c t v j n (k+r+1) ∧
       (∃ m flag, HT3.Matched.Table s (c j) m ∧
         WriteAt h A c j s u (oracle (OwnerMatched.request s)) m flag) ∧ v.getReg .x26 = u.getReg .x26 := by
-  have lo : 1 < j := by omega
+  have lo : 1 < j := Nat.lt_of_lt_of_le (by decide : 1 < 4) deep
+  have posRow := Nat.le_of_lt lo
+  have upper := publicRowUpper hi
   have other : endAt t j < limitAt t j := by
-    rw [limit,ok.book.frames.finish (by omega : 1 ≤ j) (by omega)]
+    rw [limit,ok.book.frames.finish posRow upper]
     exact room
   have op := ok.book.operands l.hit z.hit lo hi draw
   have eq := op.request ok.book lo hi l.hit.ptr z.hit.ptr header tree
@@ -57,7 +59,7 @@ theorem Sound.publicMatch (ok : Sound A c L s t) (oracle : Hash) (pos : Place) {
   obtain ⟨v,q,o,path',trace,le,two,second,y⟩ := z.run g deep hi other right draw
   have tag' : (TopHash.header s).toNat % 4096 = 1536 := by rw [TopHash.header,l.hit.ptr,tag]
   rw [eq,answers tag' place] at two second
-  have twins := ok.book.twins l.hit.ptr z.hit.ptr (by omega) (by omega) first second
+  have twins := ok.book.twins l.hit.ptr z.hit.ptr posRow upper first second
   subst q
   have allowed : permitted (.leaf pos) (request t) := by
     rw [eq]
@@ -112,14 +114,18 @@ theorem Descriptors.publicMatch (f : Descriptors h p s t) (ok : Sound A c L s t)
       Returned h A c s u j n (k+r+1) ∧ Returned h A c t v j n (k+r+1) ∧
       (∃ m flag, HT3.Matched.Table s (c j) m ∧
         WriteAt h A c j s u (oracle (OwnerMatched.request s)) m flag) ∧ v.getReg .x26 = u.getReg .x26 ∧ Descriptors h p u v := by
-  have header := f.left.headers j (by omega) hi
+  have pos : 1 ≤ j := Nat.le_trans (by decide : 1 ≤ 4) deep
+  have low : 1 ≤ j/2 := (Nat.le_div_iff_mul_le (by decide : 0 < 2)).mpr
+    (Nat.le_trans (by decide : 1*2 ≤ 4) deep)
+  have high := Nat.lt_of_le_of_lt (Nat.div_le_self j 2) hi
+  have header := f.left.headers j pos hi
   have tag : (s.getMem (framePtr j+32)).toNat % 4096 = 1536 := by
     rw [header]
-    exact Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.residue (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.plan h) hi (by omega)
+    exact Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.residue (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.plan h) hi pos
   obtain ⟨u,v,walk,book,one,two,write,veto⟩ :=
-    ok.publicMatch oracle p answers l z deep hi draw room (f.limits j (by omega) (by omega))
-      (f.divisors (j/2) (by omega) (by omega))
-      ((f.right.headers j (by omega) hi).trans header.symm) tag
+    ok.publicMatch oracle p answers l z deep hi draw room (f.limits j pos (publicRowUpper hi))
+      (f.divisors (j/2) low high)
+      ((f.right.headers j pos hi).trans header.symm) tag
       (BitVec.eq_of_toNat_eq (f.right.tree.trans f.left.tree.symm)) f.left.tree same
   exact ⟨u,v,walk,book,one,two,write,veto,f.move (Transfer.update h one.update walk.left one.tree)
     (Transfer.update h two.update walk.right two.tree)⟩

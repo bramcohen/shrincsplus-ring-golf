@@ -43,6 +43,11 @@ theorem PublicWalk.ordinary {i j : ℕ} (h g : Hash) (p : Place)
   have first := drySteps (Issue.OwnerExit.stopped h l out) l
   exact ⟨left,right,⟨i,⟨first.1,[],first.2,by simp⟩,li⟩,j,fun {_} _ => GoodAt.dry dry,rj⟩
 
+theorem publicRowUpper {j n : Nat} (hi : j < n) : j < 2*n := by
+  rw [Nat.two_mul]
+  exact Nat.lt_of_lt_of_le hi (Nat.le_add_right n n)
+
+#print axioms publicRowUpper
 #print axioms PublicWalk.base
 #print axioms PublicWalk.held
 #print axioms PublicWalk.ordinary
