@@ -82,7 +82,7 @@ theorem Sound.matchPair (ok : Sound A c L s t) (oracle : Hash) (pos : Place)
   have op := ok.book.operands l.hit z.hit lo hi draw
   have eq := op.request ok.book lo hi l.hit.ptr z.hit.ptr header tree
   obtain ⟨m,left,right⟩ := ok.book.tables lo hi l.hit.ptr z.hit.ptr room limit desc
-  obtain ⟨u,p,i,path,_,bound,one,first,x⟩ := l.run oracle deep hi room left draw
+  obtain ⟨u,p,i,path,physicalTrace,bound,one,first,x⟩ := l.run oracle deep hi room left draw
   obtain ⟨v,q,o,path',trace,le,two,second,y⟩ := z.run oracle deep hi other right draw
   rw [eq] at two second
   have twins := ok.book.twins l.hit.ptr z.hit.ptr (by omega) (by omega) first second
@@ -90,7 +90,11 @@ theorem Sound.matchPair (ok : Sound A c L s t) (oracle : Hash) (pos : Place)
   have allowed : permitted (.leaf pos) (request t) := by
     rw [eq]
     exact joinAllowed (by rw [TopHash.header,l.hit.ptr,tag]) place
-  refine ⟨u,v,⟨one.stable,two.stable,⟨i,path,bound⟩,o,⟨path',[request t],trace,?_⟩,le⟩,
+  refine ⟨u,v,⟨one.stable,two.stable,⟨i,⟨path,[request s],physicalTrace,by
+      intro q hq
+      rw [List.mem_singleton] at hq
+      rw [hq,← eq]
+      exact allowed⟩,bound⟩,o,⟨path',[request t],trace,?_⟩,le⟩,
     ok.stored op one two first second l.space z.space,x,y,⟨m,p,left,one⟩,veto one.out two.out same⟩
   intro query mem
   rw [List.mem_singleton] at mem

@@ -511,15 +511,15 @@ Now define the three `Ready` relations (`ℕ → MachineState → Prop`) passed 
   `HasCounts u_2`, `HasCounts s_1`, `stage_2 : PathWire.Stage p .two w s_1`,
   `Handed .ht2 stage_2`, `(HT3.nonceValue u_dec p_3.val).toNat < Wire.leafNonceR 3`,
   `HT3.label u_dec p_3.val < 131 * 2^120`, and lower-mark/nonce/label bounds for `stage_2`
-  (`Earlier` triples `69..89`, leaf nonce `< Wire.leafNonceR 2`, label `< 131 * 2^119`).
+  (`Earlier` triples `112..133`, leaf nonce `< Wire.leafNonceR 2`, label `< 131 * 2^119`).
 * **`After1 t_1 s_0` (at HT1 reveal exit `u_1`, stepping `346` steps to `s_0` at `treePC .ht0`):**
   extends `After2` with `After h old u_dec p n k .ht1 t_1 u_1`, `HasCounts u_1`, `HasCounts s_0`,
   `stage_1 : PathWire.Stage p .one s_1 s_0`, `Handed .ht1 stage_1`, and `stage_1` bounds
-  (triples `90..111`, leaf nonce `< Wire.leafNonceR 1`, label `< 131 * 2^119`).
+  (triples `91..111`, leaf nonce `< Wire.leafNonceR 1`, label `< 131 * 2^119`).
 * **`After0 t_0 u_0` (at HT0 reveal exit `u_0`, stepping `359` steps to `s_ring` at `0x69cc`):**
   extends `After1` with `After h old u_dec p n k .ht0 t_0 u_0`, `HasCounts u_0`, `HasCounts s_ring`,
   `stage_0 : PathWire.Stage p .zero s_0 s_ring`, `Handed .ht0 stage_0`, and `stage_0` bounds
-  (triples `112..133`, leaf nonce `< Wire.leafNonceR 0`, label `< 131 * 2^120`).
+  (triples `69..90`, leaf nonce `< Wire.leafNonceR 0`, label `< 131 * 2^120`).
 
 *Why each lower report produces `After{2,1,0}` with zero extra execution work:*
 In `Offers.request_steps`, `Preserved s t` (`Safe`) already implies `PathWire.Span s t`

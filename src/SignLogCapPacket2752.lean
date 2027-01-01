@@ -46,7 +46,7 @@ theorem fields (coords : Stores.Decoded d p) (mem : ∀ q, Fields q → s.getMem
     · exact coords.slot
     · exact coords.row
 
-theorem tag (p : Place) (i : Fin 4) :
+private theorem tag (p : Place) (i : Fin 4) :
     (BitVec.ofNat 64 (digit p i) <<< (12 : Nat)) ||| BitVec.ofNat 64 (4+256*i.val) =
       BitVec.ofNat 64 (digit p i * 4096 + (4+256*i.val)) := by
   have bound := digit_bound p i
@@ -59,7 +59,7 @@ theorem tag (p : Place) (i : Fin 4) :
     Nat.or_comm,nat_lor_eq_add_of_shift (by omega)]
   omega
 
-theorem shifted (f : FieldsAt s p) (i : Fin 4) :
+private theorem shifted (f : FieldsAt s p) (i : Fin 4) :
     s.getMem 4320 >>> ([9,19,28,37] : List ℕ)[i.val]'(by change i.val < 4; exact i.isLt) =
       BitVec.ofNat 64 (upperDigits p i) := by
   apply BitVec.eq_of_toNat_eq
@@ -114,9 +114,4 @@ theorem lower (f : FieldsAt s (basePlace p l)) (a : Limbs s x) :
   | 5 => exact a.right1
   | _+6 => rfl
 
-#print axioms fields
-#print axioms tag
-#print axioms shifted
-#print axioms owner
-#print axioms lower
 end Alias29.U2752.SignerLog.Scan.OfferWire

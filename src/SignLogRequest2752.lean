@@ -57,12 +57,14 @@ theorem initial_request (input : ShrincsGolf.Input images2752.sizes .sign)
     (hit : AttachedEntry entry h s u n k a p) (out : HT3.Output p.2.2.2.val u v)
     (path : HT3.PathFrame u v) :
     Request retryExtra s u p n k .ht2 v := by
-  have high : Stores.Menu.High (initialState images2752 .sign input) s := by
-    rw [← init]
+  have high : Stores.Menu.High (initialState legacy2752 .sign input) s := by
+    have source : entry = initialState legacy2752 .sign input :=
+      init.trans ((initial_sign_eq input).symm.trans (legacy_initial input))
+    rw [← source]
     exact loaded_high live
   have base := (pay.keep .x2 (by decide)).trans live.1.target.state
   have old := decoder_match pay.pc base run
-  have highT : Stores.Menu.High (initialState images2752 .sign input) t := by
+  have highT : Stores.Menu.High (initialState legacy2752 .sign input) t := by
     refine high.trans ?_
     intro x hx
     apply pay.outside

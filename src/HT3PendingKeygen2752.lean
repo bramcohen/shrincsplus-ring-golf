@@ -100,7 +100,7 @@ theorem run (pc : s.pc = 0x15f8) (h : Initial s 0x1020) (a : Incoming s z)
   have tail := SimRun.bind (ideal₂ := fun x => root (x.getD (0,0))) (m₂ := 94+3)
     (P₂ := fun _ _ _ => Keygen.Final images2752 3 94) sim (by
       intro t x c out _
-      exact (Keygen.Image2752.finish SignerLog.image Verifier.image t _ out.pc out.nodes).sim)
+      exact (Keygen.Image2752.finish (images2752.image .sign) Verifier.image t _ out.pc out.nodes).sim)
   refine tail.halt enough ?_
   rintro t pk _ ⟨_,_,c,q,first,le,⟨⟨op,mode,ok,key⟩,nb,nc,cy⟩,_,rfl⟩ _
   have := first.blocks

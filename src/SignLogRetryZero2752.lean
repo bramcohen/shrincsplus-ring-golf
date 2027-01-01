@@ -1,4 +1,4 @@
-import SignLogCapRefusalPrefix2752
+import SignLogRetryRoute2752
 import SignLogRetryHandoff2752
 
 namespace Alias29.U2752.SignerLog.Refusal
