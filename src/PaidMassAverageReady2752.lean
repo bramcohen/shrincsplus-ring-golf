@@ -5,6 +5,9 @@ open Uniform2754.Menu Uniform2754.Menu.Transport Uniform2754.Menu.Transport.Prob
 open scoped Classical
 
 set_option autoImplicit false
+set_option maxHeartbeats 1000000
+set_option maxRecDepth 20000
+set_option exponentiation.threshold 550
 
 theorem Ready2752.PaidMassAverage.checked
   {D : Type} [Fintype D] [DecidableEq D]
@@ -42,7 +45,16 @@ theorem Ready2752.PaidMassAverage.checked
     have h3 : (∑ x ∈ box E, ∑ u ∈ allowed E j,
           weight E (Function.update x j u) * ceiling * p (Function.update x j u) j (x j)) =
         ∑ y ∈ box E, ∑ a ∈ allowed E j, weight E y * ceiling * p y j a := by
-      rw [← sum_sigma, ← sum_sigma]
+      let S : Finset (Σ _ : D → Label, Label) := (box E).sigma (fun _ => allowed E j)
+      have lhs_eq : (∑ q ∈ S,
+            weight E (Function.update q.1 j q.2) * ceiling * p (Function.update q.1 j q.2) j (q.1 j)) =
+          ∑ x ∈ box E, ∑ u ∈ allowed E j,
+            weight E (Function.update x j u) * ceiling * p (Function.update x j u) j (x j) :=
+        sum_sigma
+      have rhs_eq : (∑ q ∈ S, weight E q.1 * ceiling * p q.1 j q.2) =
+          ∑ y ∈ box E, ∑ a ∈ allowed E j, weight E y * ceiling * p y j a :=
+        sum_sigma
+      rw [← lhs_eq, ← rhs_eq]
       refine sum_bij (fun (q : Σ _ : D → Label, Label) _ =>
           (⟨Function.update q.1 j q.2, q.1 j⟩ : Σ _ : D → Label, Label))
         ?_ ?_ ?_ ?_
