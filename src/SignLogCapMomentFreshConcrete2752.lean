@@ -1,4 +1,5 @@
 import SignLogCapMomentOwnerPrice2752
+import SignLogCapMomentCutClass2752
 import SignLogCapMomentTraceData2752
 
 /-! # Retargeting `CERT.3.2.6` (`hfresh_w`) onto `SignLogCapMomentTraceData2752`
@@ -375,6 +376,66 @@ theorem hfresh_w_concrete {α : Type} (top : OracleComp HashSpec α) (m : Messag
     exact hpk
   exact ⟨hsel, feeAt_le_stage_sum s sk tree mark m i st g b₀ hscan, hf3, hf2, hf1, hf0, hs0⟩
 
+section CutClasses
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
+open SignerLog (sub)
+open Uniform2752.SignSheet15 (blockRate_lt_rate15)
+
+/-- Sum the fresh width bounds on the same cut classes that are invariant under
+updates to the unread scan coordinate. -/
+theorem fresh_sheet15_of_cut_classes {D : Finset Query} (sk : SecretKey)
+    {α : Type} (top : OracleComp HashSpec α) (m : Message)
+    (tree0 : Message → (D → Option (BitVec 256)) → MachineState)
+    (mark0 : Message → (D → Option (BitVec 256)) → Mark)
+    (hD : ∀ (k : ℕ) (g : D → BitVec 256), scanQuery sub sk k ((m, g) : Sample D) ∈ D)
+    (i : ℕ) (j : Level)
+    (hunread : ∀ g : D → BitVec 256,
+      liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i ((m, g) : Sample D) = some j →
+      scanQuery sub sk i ((m, g) : Sample D) ∉
+        Uniform2752.Asked.calls (hashOf ((m, g) : Sample D))
+          (Riscv.execute (sub.image .sign) (cutT sk top m tree0 mark0 i g)
+            (entryOf sub sk ((m, g) : Sample D))))
+    (hkey : ∀ g : D → BitVec 256,
+      scanQuery sub sk i ((m, g) : Sample D) ∉ keyRead top ((m, g) : Sample D)) :
+    let tree := keyedView tree0 top
+    let mark := keyedView mark0 top
+    let fee := fun k g => feeAt sub sk tree mark k (m, g)
+    let live := fun k g => liveAt sub sk tree mark k (m, g)
+    let t := msgTrace sub sk tree mark m (sheetInner sheet15Flow fee live)
+    let τ := kap sk top m tree0 mark0 i
+    let q₀ := q0C sk top m tree0 mark0 hD i
+    let b₀ := b0C sk top m tree0 mark0 i
+    let mk := markC sk top m tree0 mark0 i
+    let fs := fsC sk top m tree0 mark0 i
+    let widthOf := fun g => widthAt sub sk tree mark i (m, g)
+    (∀ c (w : Width), (∃ g, τ g = c ∧ t.live i g = some j) →
+      (𝔼 g : D → BitVec 256, if τ g = c then
+        (if t.live i g = some j ∧ t.kind i g = .fresh ∧ widthOf g = w
+         then quote sheet15Flow t (i + 1) g else 0) else 0) ≤
+      (blockRate BUDGET_SIGN ^ b₀ c * (rate15 : ℝ) * (freshSlope j * zWidth w + freshOffset j)) *
+        (𝔼 g : D → BitVec 256, if τ g = c ∧
+          Uniform2752.PhysSelect.kind (mk c) (fs c) (g (q₀ c)) = .fresh w
+          then (1 : ℝ) else 0)) →
+    part sheet15Flow t i j .fresh ≤
+      sheet15Flow.gain 2 * t.inner i j 2 + weight t i j * sheet15Flow.loss 2 j := by
+  dsimp only
+  intro hfresh_w
+  refine fresh_of_fibers sheet15Flow _ (kap sk top m tree0 mark0 i)
+    (q0C sk top m tree0 mark0 hD i) (b0C sk top m tree0 mark0 i)
+    (markC sk top m tree0 mark0 i) (fsC sk top m tree0 mark0 i)
+    (fun g => widthAt sub sk (keyedView tree0 top) (keyedView mark0 top) i (m, g))
+    (rate15 : ℝ) (freshSlope j) (freshOffset j) zWidth
+    ?_ (freshAff_nonneg j) widthRho_sum ?_ ?_ ?_ hfresh_w ?_
+  · exact (zero_le_one.trans (blockRate_one _)).trans (le_of_lt blockRate_lt_rate15)
+  · intro c hex
+    exact cut_hinv (hD := hD) i j hunread hkey c hex
+  · exact cut_hconst i j
+  · intro c g hc hl
+    exact (cut_hlive i j c g hc hl).2
+  · exact sheet15Flow_hinner _ _ _ i j
+
+end CutClasses
+
 #print axioms kindAt_fresh_iff
 #print axioms runAt_eq_of_transcriptBefore
 #print axioms runBlocks_eq_of_transcriptBefore
@@ -383,6 +444,7 @@ theorem hfresh_w_concrete {α : Type} (top : OracleComp HashSpec α) (m : Messag
 #print axioms costHT2_HT1_HT0_const
 #print axioms feeAt_le_stage_sum
 #print axioms hfresh_w_concrete
+#print axioms fresh_sheet15_of_cut_classes
 
 end
 end Alias29.U2752.LogCap.Price

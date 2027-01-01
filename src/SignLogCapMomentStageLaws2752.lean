@@ -336,7 +336,8 @@ theorem fresh_of_fibers {D : Finset Query} {T : Type} [Fintype T]
     (hu0 : 0 ≤ u)
     (hY0 : ∀ w : Width, 0 ≤ s_aff * z w + u_aff)
     (hρ_sum : (∑ w : Width, (strict2752.wt (widthIndex w) : ℝ)) = 1)
-    (hinv : ∀ c h a, τ h = c ↔ τ (Function.update h (q₀ c) a) = c)
+    (hinv : ∀ c, (∃ h, τ h = c ∧ t.live i h = some j) →
+      ∀ h a, τ h = c ↔ τ (Function.update h (q₀ c) a) = c)
     (hconst : ∀ c, (∃ h, τ h = c ∧ t.live i h = some j) → ∀ h, τ h = c → t.live i h = some j)
     (hfee : ∀ c h, τ h = c → t.live i h = some j → t.fee i h = b₀ c)
     (hfresh_w : ∀ c (w : Width), (∃ h, τ h = c ∧ t.live i h = some j) →
@@ -396,7 +397,7 @@ theorem fresh_of_fibers {D : Finset Query} {T : Type} [Fintype T]
               ((acceptance * strict2752.wt (widthIndex w) : ℚ) : ℝ)) := by
         refine Finset.sum_le_sum fun w _ => (hfresh_w c w hne).trans ?_
         exact mul_le_mul_of_nonneg_left
-          (fiber_fresh_le τ c (q₀ c) (hinv c) (mark c) (fs c) w)
+          (fiber_fresh_le τ c (q₀ c) (hinv c hne) (mark c) (fs c) w)
           (mul_nonneg (mul_nonneg (pow_nonneg hR0 _) hu0) (hY0 w))
       have hfactor :
           (∑ w : Width, (R ^ b₀ c * u * (s_aff * z w + u_aff)) *
@@ -496,7 +497,7 @@ theorem stageLaws_of_sheet {D : Finset Query} {T : Type} [Fintype T]
   ht2 i hi j := fresh_of_fibers p _ (τ i j) (q₀ i j) (b₀ i j) (mark i j) (fs i j)
     (widthOf i j) u (s_aff i j) (u_aff i j) (z i j)
     ((zero_le_one.trans (blockRate_one _)).trans hu)
-    (hY0 i j) hρ_sum (hinv i j) (hconst i j)
+    (hY0 i j) hρ_sum (fun c _ => hinv i j c) (hconst i j)
     (fun c h hc hl => (hlive i j c h hc hl).2) (hfresh_w i hi j) (hinner i hi j)
 
 #print axioms expect_partition
