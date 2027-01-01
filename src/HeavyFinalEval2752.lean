@@ -388,6 +388,42 @@ theorem final_of_eval (L : Book) (ok : L.valid)
   exact evalCell_bound (p := ⟨t.val + 36, by omega⟩) L ok (by omega) (by omega) (by dsimp; omega)
     cut hw hcheck
 
+/-- `C5+.3` per-load hoisted check for all `3 × 8 = 24` cells at load `n ∈ 29..45`:
+evaluating inside one `decide +kernel` call keeps `shortRate` hot in `m_whnf_cache`
+across `k : Fin 3` (`3×`) and `ClosePool.Stream.seed`/`layer28`/`sharedPair` hot
+across `t : Fin 8` (`2.7×`). -/
+def checkLoad (L : Book) (n : ℕ) (cuts : Fin 3 → ℕ) (wQ : Fin 3 → ℚ) : Bool :=
+  (List.finRange 8).all fun t =>
+    let p : Fin 44 := ⟨t.val + 36, by omega⟩
+    (List.finRange 3).all fun k =>
+      decide (evalCell L k n p (cuts k) (wQ k) ≤ dateCap k n p.val)
+
+theorem checkLoad_sound (L : Book) (ok : L.valid) {n : ℕ} (hn : 0 < n) (hi : n ≤ 45)
+    (cuts : Fin 3 → ℕ) (wQ : Fin 3 → ℚ)
+    (hw : ∀ k : Fin 3, W k n = wQ k)
+    (hcheck : checkLoad L n cuts wQ = true) :
+    ∀ k : Fin 3, ∀ t : Fin 8,
+      W k n * prob n (deepAt (t.val + 36) k n) ≤ dateCap k n (t.val + 36) := by
+  intro k t
+  unfold checkLoad at hcheck
+  have ht := List.all_eq_true.mp hcheck t (List.mem_finRange t)
+  have hk := List.all_eq_true.mp ht k (List.mem_finRange k)
+  exact evalCell_bound (p := ⟨t.val + 36, by omega⟩) L ok hn hi (by dsimp; omega)
+    (cuts k) (hw k) hk
+
+/-- Full `Heavy.finalDate` (exact `FinalAssembly2752.lean:46` type) from the
+17 per-load `C5+.3` hoisted slab checks (`n = 29..45`). -/
+theorem final_of_loads (L : Book) (ok : L.valid)
+    (cuts : Fin 17 → Fin 3 → ℕ) (wQ : Fin 17 → Fin 3 → ℚ)
+    (hw : ∀ u : Fin 17, ∀ k : Fin 3, W k (u.val + 29) = wQ u k)
+    (hload : ∀ u : Fin 17, checkLoad L (u.val + 29) (cuts u) (wQ u) = true) :
+    ∀ k i, i ∈ range 98 → live k i → i + 1 < 46 →
+      ∀ j ∈ Ico 36 44, W k (i + 1) * prob (i + 1) (deepAt j k (i + 1)) ≤ dateCap k (i + 1) j := by
+  apply final_iff.mpr
+  intro k u t
+  rw [← late_exact _ _ _ (by omega)]
+  exact checkLoad_sound L ok (by omega) (by omega) (cuts u) (wQ u) (hw u) (hload u) k t
+
 #print axioms mem_cellList
 #print axioms nodup_cellList
 #print axioms mem_degList
@@ -396,6 +432,8 @@ theorem final_of_eval (L : Book) (ok : L.valid)
 #print axioms le_ceilQ
 #print axioms evalCell_bound
 #print axioms final_of_eval
+#print axioms checkLoad_sound
+#print axioms final_of_loads
 end
 end RouteDigits.Eval
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
