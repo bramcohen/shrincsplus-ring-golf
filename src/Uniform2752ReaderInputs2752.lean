@@ -74,8 +74,12 @@ open Uniform2754.Compiler.Tape.Channel (Raw real)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
   (Tp ind GridData gridServiceP gridDestP gridIEP key Run IsSign
    IGen ILaunch StepsOff HitDQ HitMid HitUp J states readerGamma readerGamma')
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+  (Supplier)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
+  (runTrial IssuedEvidence directScan)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
-  (domain bank extra)
+  (domain bank extra sites trials messages)
 open scoped ENNReal Classical BigOperators
 noncomputable section
 
@@ -226,19 +230,26 @@ structure RemainingReaderHypotheses
         s.suffixHit u.2.2
           { (erun (config g) u.1 u.2.1 (s.player u.2.2) (Q - 2) (2 ^ 40) emptyCore).1 with
             otherBad := false }
-  /-- Installed `GridData` placement, step-agreement, and residual inequalities on `S.P.space (Q - 6)`. -/
-  VGrid : Type
-  GD : GridData images2752.sizes Empty VGrid {ω : S.P.space (Q - 6) // S.B.usable ω}
+  /-- Installed `GridData` placement pinned to `S.B`, step-agreement `IssuedEvidence` (`D4`),
+  and residual inequalities on `S.P.space (Q - 6)`. -/
+  GD : GridData images2752.sizes Empty Supplier.Var {ω : S.P.space (Q - 6) // S.B.usable ω}
   Tf : {ω : S.P.space (Q - 6) // S.B.usable ω} → Fin (2 ^ 128) → Fin (2 ^ 128) →
     ShrincsGolf.Query → BitVec 256
-  dω : {ω : S.P.space (Q - 6) // S.B.usable ω} → Tp (Q - 6)
-  tω : {ω : S.P.space (Q - 6) // S.B.usable ω} → Raw images2752.sizes Bool
-  xω : {ω : S.P.space (Q - 6) // S.B.usable ω} → Empty × Coord → Label
+  hΔ : GD.Δ = S.B.layer
+  hgate : GD.gate Tf = S.B.gate
   Keep : S.P.space (Q - 6) → Fin (2 ^ 128) → Fin (2 ^ 128) → Prop
   I : S.P.space (Q - 6) → Fin (2 ^ 128) → Fin (2 ^ 128) → Prop
   L : S.P.space (Q - 6) → Fin (2 ^ 128) → Fin (2 ^ 128) → Prop
   y : _root_.Alias29.U2754.Digest.Answer
   Active : {ω : S.P.space (Q - 6) // S.B.usable ω} → Fin (2 ^ 128) → Fin (2 ^ 128) → ℕ → Prop
+  hAct : ∀ ω a' s' i, Active ω a' s' i →
+    letI := S.memberTab
+    (runTrial S.rows Q (sites a Q) S.back (trials a Q) (ω.1, a', s')).Active i
+  /-- Single named step-agreement input (`carbon-2` 4.5); `agreeStep` is derived via
+  `Uniform2752.Reader.AgreeStep.grid_agreeStep_of_issued` (`opus-b1` D4). -/
+  issued :
+    letI := S.memberTab
+    IssuedEvidence S.rows Q (sites a Q) S.back (trials a Q)
   Fits : {ω : S.P.space (Q - 6) // S.B.usable ω} → Fin (2 ^ 128) → Fin (2 ^ 128) → ℕ → Prop
   xsA : {ω : S.P.space (Q - 6) // S.B.usable ω} → Fin (2 ^ 128) → Fin (2 ^ 128) →
     List _root_.Alias29.U2754.Digest.Answer
@@ -256,54 +267,40 @@ structure RemainingReaderHypotheses
   x1 : ∀ ω a' s', S.B.score a Q ω a' s' ≤ 1
   hX : ∀ (ω : {ω : S.P.space (Q - 6) // S.B.usable ω}) a' s',
     S.B.score a Q ω.1 a' s' ≤ ind (Keep ω.1 a' s')
-  /-- Supplied on active sign steps by `Uniform2752ReaderAgreeStep2752.grid_agreeStep_of_issued`. -/
-  agreeStep : ∀ (ω : {ω : S.P.space (Q - 6) // S.B.usable ω}) a' s', Keep ω.1 a' s' →
-    ¬ IGen (key a' s') (gridServiceP GD.Δ dω ω) (tω ω) (xω ω) (Q - 6) →
-    (¬ ∃ j < Q - 6, gridIEP GD.Δ dω tω xω (GD.gate Tf) ω a' s' j) →
-    ∀ i < Q - 6,
-      real (machinePrograms images2752) (key a' s')
-          (gridDestP GD.Δ dω tω xω (GD.gate Tf) ω a' s')
-          (gridServiceP GD.Δ dω ω) (tω ω) i =
-        Run (gridServiceP GD.Δ dω ω) (tω ω) (xω ω) i →
-      IsSign (gridServiceP GD.Δ dω ω) (tω ω) (xω ω) i → Active ω a' s' i →
-      real (machinePrograms images2752) (key a' s')
-          (gridDestP GD.Δ dω tω xω (GD.gate Tf) ω a' s')
-          (gridServiceP GD.Δ dω ω) (tω ω) (i + 1) =
-        Run (gridServiceP GD.Δ dω ω) (tω ω) (xω ω) (i + 1)
   fits : ∀ (ω : {ω : S.P.space (Q - 6) // S.B.usable ω}) a' s', Keep ω.1 a' s' →
-    ¬ IGen (key a' s') (gridServiceP GD.Δ dω ω) (tω ω) (xω ω) (Q - 6) →
-    (¬ ∃ j < Q - 6, gridIEP GD.Δ dω tω xω (GD.gate Tf) ω a' s' j) →
-    ∀ i < Q - 6, IsSign (gridServiceP GD.Δ dω ω) (tω ω) (xω ω) i → Fits ω a' s' i
+    ¬ IGen (key a' s') (gridServiceP GD.Δ S.B.suffix ω) (S.B.tree ω) (S.B.labels ω) (Q - 6) →
+    (¬ ∃ j < Q - 6, gridIEP GD.Δ S.B.suffix S.B.tree S.B.labels (GD.gate Tf) ω a' s' j) →
+    ∀ i < Q - 6, IsSign (gridServiceP GD.Δ S.B.suffix ω) (S.B.tree ω) (S.B.labels ω) i → Fits ω a' s' i
   hIL : ∀ (ω : {ω : S.P.space (Q - 6) // S.B.usable ω}) a' s',
     ILaunch (machinePrograms images2752) (key a' s')
-      (gridDestP GD.Δ dω tω xω (GD.gate Tf) ω a' s')
-      (gridServiceP GD.Δ dω ω) (tω ω) (xω ω) (Q - 6)
-      (gridIEP GD.Δ dω tω xω (GD.gate Tf) ω a' s') (Active ω a' s') (Fits ω a' s') → I ω.1 a' s'
+      (gridDestP GD.Δ S.B.suffix S.B.tree S.B.labels (GD.gate Tf) ω a' s')
+      (gridServiceP GD.Δ S.B.suffix ω) (S.B.tree ω) (S.B.labels ω) (Q - 6)
+      (gridIEP GD.Δ S.B.suffix S.B.tree S.B.labels (GD.gate Tf) ω a' s') (Active ω a' s') (Fits ω a' s') → I ω.1 a' s'
   so : ∀ (ω : {ω : S.P.space (Q - 6) // S.B.usable ω}) a' s',
     StepsOff (machinePrograms images2752) (key a' s')
-      (gridDestP GD.Δ dω tω xω (GD.gate Tf) ω a' s')
-      (gridServiceP GD.Δ dω ω) (tω ω) (xω ω)
-      (fun _ => 1) (Keep ω.1 a' s') (gridIEP GD.Δ dω tω xω (GD.gate Tf) ω a' s')
-      (IGen (key a' s') (gridServiceP GD.Δ dω ω) (tω ω) (xω ω) (Q - 6)) False
+      (gridDestP GD.Δ S.B.suffix S.B.tree S.B.labels (GD.gate Tf) ω a' s')
+      (gridServiceP GD.Δ S.B.suffix ω) (S.B.tree ω) (S.B.labels ω)
+      (fun _ => 1) (Keep ω.1 a' s') (gridIEP GD.Δ S.B.suffix S.B.tree S.B.labels (GD.gate Tf) ω a' s')
+      (IGen (key a' s') (gridServiceP GD.Δ S.B.suffix ω) (S.B.tree ω) (S.B.labels ω) (Q - 6)) False
       (I ω.1 a' s' ∨ L ω.1 a' s') False (η ω.1 a' s') point2752 (xsA ω a' s') (yA ω a' s') (Q - 6)
   signal : ∀ (ω : {ω : S.P.space (Q - 6) // S.B.usable ω}) a' s', Keep ω.1 a' s' →
-    ¬ IGen (key a' s') (gridServiceP GD.Δ dω ω) (tω ω) (xω ω) (Q - 6) →
-    (¬ ∃ j < Q - 6, gridIEP GD.Δ dω tω xω (GD.gate Tf) ω a' s' j) →
+    ¬ IGen (key a' s') (gridServiceP GD.Δ S.B.suffix ω) (S.B.tree ω) (S.B.labels ω) (Q - 6) →
+    (¬ ∃ j < Q - 6, gridIEP GD.Δ S.B.suffix S.B.tree S.B.labels (GD.gate Tf) ω a' s' j) →
     (∀ i ≤ Q - 6, real (machinePrograms images2752) (key a' s')
-        (gridDestP GD.Δ dω tω xω (GD.gate Tf) ω a' s')
-        (gridServiceP GD.Δ dω ω) (tω ω) i =
-      Run (gridServiceP GD.Δ dω ω) (tω ω) (xω ω) i) →
+        (gridDestP GD.Δ S.B.suffix S.B.tree S.B.labels (GD.gate Tf) ω a' s')
+        (gridServiceP GD.Δ S.B.suffix ω) (S.B.tree ω) i =
+      Run (gridServiceP GD.Δ S.B.suffix ω) (S.B.tree ω) (S.B.labels ω) i) →
     Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P.event point2752
       (xsA ω a' s') (yA ω a' s') →
     η ω.1 a' s'
   hD0 : ∀ (ω : {ω : S.P.space (Q - 6) // S.B.usable ω}) a' s',
-    ind (∃ i < Q - 6, HitDQ (GD.Δ ω) (xω ω) (tω ω) (dω ω) (GD.Q ω) (GD.zavail ω) i) ≤ D0 ω.1 a' s'
+    ind (∃ i < Q - 6, HitDQ (GD.Δ ω) (S.B.labels ω) (S.B.tree ω) (S.B.suffix ω) (GD.Q ω) (GD.zavail ω) i) ≤ D0 ω.1 a' s'
   hM : ∀ (ω : {ω : S.P.space (Q - 6) // S.B.usable ω}) a' s',
-    ind (∃ i < Q - 6, HitMid (GD.Δ ω) (xω ω) (tω ω) (dω ω) (GD.M ω) (GD.hid ω) i) ≤ M ω.1 a' s'
+    ind (∃ i < Q - 6, HitMid (GD.Δ ω) (S.B.labels ω) (S.B.tree ω) (S.B.suffix ω) (GD.M ω) (GD.hid ω) i) ≤ M ω.1 a' s'
   hA : ∀ (ω : {ω : S.P.space (Q - 6) // S.B.usable ω}) a' s',
-    ind (∃ i < Q - 6, HitUp (GD.Δ ω) (xω ω) (tω ω) (dω ω) (GD.U ω) i) ≤ A ω.1 a' s'
+    ind (∃ i < Q - 6, HitUp (GD.Δ ω) (S.B.labels ω) (S.B.tree ω) (S.B.suffix ω) (GD.U ω) i) ≤ A ω.1 a' s'
   hJ : ∀ ω : {ω : S.P.space (Q - 6) // S.B.usable ω},
-    (J (states (xω ω) (gridServiceP GD.Δ dω ω) (tω ω) (Q - 6)) : ℚ) ≤ Jx ω.1
+    (J (states (S.B.labels ω) (gridServiceP GD.Δ S.B.suffix ω) (S.B.tree ω) (Q - 6)) : ℚ) ≤ Jx ω.1
   d0 : ∀ ω a' s', 0 ≤ D0 ω a' s'
   m0 : ∀ ω a' s', 0 ≤ M ω a' s'
   a0 : ∀ ω a' s', 0 ≤ A ω a' s'
@@ -379,12 +376,12 @@ def boundsOpenOfInputs
           (Uo₀ (paidFocusedCalls (D := domain a Q) (bank a Q))) (bank a Q)
           (paidFocusedCalls (D := domain a Q) (bank a Q)) sel).hu
         S.tagRow S.obsHead (S.rowCount b₀) S.hRows b y
-    V := h.VGrid
+    V := Supplier.Var
     GD := h.GD
     Tf := h.Tf
-    dω := h.dω
-    tω := h.tω
-    xω := h.xω
+    dω := S.B.suffix
+    tω := S.B.tree
+    xω := S.B.labels
     Keep := h.Keep
     I := h.I
     L := h.L
@@ -404,7 +401,13 @@ def boundsOpenOfInputs
     Jx := h.Jx
     x1 := h.x1
     hX := h.hX
-    agreeStep := h.agreeStep
+    agreeStep :=
+      letI := S.memberTab
+      _root_.Uniform2752.Reader.AgreeStep.grid_agreeStep_of_issued S.rows Q (sites a Q) S.back
+        (trials a Q) (bank a Q) (messages a Q)
+        (directScan S.d (bank a Q) Q (sites a Q) S.back) h.issued
+        h.GD h.Tf S.B.suffix S.B.tree S.B.labels h.Keep h.Active
+        h.hΔ rfl rfl rfl h.hgate h.hAct
     fits := h.fits
     hIL := h.hIL
     so := h.so

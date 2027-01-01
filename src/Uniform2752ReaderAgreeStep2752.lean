@@ -153,7 +153,35 @@ theorem scannedPopulation_of_issued
           (PopulationScope.sites a Q) b (PopulationScope.trials a Q) u :=
   scannedPopulation Q rows rules rep room traceOK
 
+/-- Explicit-fallback variant (`opus-b1` D5): given any fixed `b` (e.g. `S.back`) and
+`u : PoolReadout (installedDraw (scanned Q rows rules) Q (sites a Q) b) ...` on that exact `b`,
+`IssuedEvidence` on that same `b` directly yields `PoolBounds` on `b` and `u`. -/
+theorem scannedPopulation_at_back
+    {R : Type} [Fintype R] [Nonempty R] {keys : ProbComp J}
+    (rows : Member F T a (PopulationScope.domain a Q) R → SignedRow Supplier.Var)
+    [MemberTab (Member F T a (PopulationScope.domain a Q) R) (PopulationScope.domain a Q)]
+    (rules : RawTable → Coins → BaseRules)
+    (rep : T.Represents keys)
+    (traceOK : TraceReady rows)
+    (b : LocalPool (Rows T a (PopulationScope.domain a Q) R)
+          (PopulationScope.domain a Q) (Q - 6) → Half → Half →
+          Tables (PopulationScope.domain a Q))
+    {E : Type} [Fintype E]
+    (u : PoolReadout
+        (installedDraw (scanned Q rows rules) Q (PopulationScope.sites a Q) b)
+        a (PopulationScope.sites a Q) E)
+    (data : IssuedEvidence (scanned Q rows rules) Q (PopulationScope.sites a Q) b
+        (PopulationScope.trials a Q)) :
+    PoolBounds (scanInput rows) rules (PopulationScope.bank a Q) Q
+      (PopulationScope.sites a Q) b (PopulationScope.trials a Q) u :=
+  poolPopulation (scanInput rows) rules (PopulationScope.bank a Q) Q
+    (PopulationScope.sites a Q) b (PopulationScope.trials a Q) u rep
+    (PopulationScope.messages a Q)
+    (scanOfMembers rows rules (PopulationScope.bank a Q) Q (PopulationScope.sites a Q) b)
+    traceOK data
+
 #print axioms grid_agreeStep_of_issued
 #print axioms scannedPopulation_of_issued
+#print axioms scannedPopulation_at_back
 end
 end Uniform2752.Reader.AgreeStep

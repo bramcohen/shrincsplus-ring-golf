@@ -299,25 +299,69 @@ theorem room :
     (originalAt (tg a Q sel).T a (domain a Q) _ installationSeed (sites a Q))
     S.fresh' S.same' (Classical.choice S.colLaw) S.P S.hlive S.hmask S.hfix
 
-/-- Existence of `PoolReadout` on `installedDraw S.rows Q (sites a Q)` (`SignedRow.poolReadout`). -/
-theorem poolReadout_exists :
+/-- Unified fallback construction giving BOTH `Physical` (`Draw.physical_transfer`) AND
+`PoolReadout` (`poolPopulation` / `PoolBounds`) on the SAME `b` (`opus-b1` D5). -/
+theorem back_phys_and_readout :
     letI := S.memberTab
     ∃ b : LocalPool (Rows (tg a Q sel).T a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N))
         (domain a Q) (Q - 6) → Half → Half → Tables (domain a Q),
+      Nonempty (∀ i j, Physical (S.P.expanded (Q - 6) b) a installationSeed (sites a Q) i j) ∧
       Nonempty (PoolReadout (installedDraw S.rows Q (sites a Q) b)
         a (sites a Q) (Replicas S.rows Q (sites a Q))) := by
   letI := S.memberTab
-  exact SignedRow.poolReadout S.rows Q (sites a Q) S.room
+  letI : Nonempty (Fin S.dk.N) := S.neFin
+  let G := plan (compiled S.rows Q) (sites a Q)
+  let n := Q - 6
+  let orig := originalAt (tg a Q sel).T a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N)
+    installationSeed (sites a Q)
+  have matchAt (i j : Half) := fillFallback
+    (active (D := domain a Q) (N := n) (eligible (F a Q) (tg a Q sel).T a (domain a Q) _))
+    (fun w => coinAt (tg a Q sel).T a (domain a Q) _ w.1) (G.placed i j)
+    (fun w => orig w.1 i j) (S.room i j)
+  choose π hπ using matchAt
+  let b := fun w i j => orig (π i j w).1 i j
+  let B := G.expanded n b
+  have hphys : ∀ i j, Physical B a installationSeed (sites a Q) i j := fun i j =>
+    physicalOfPool B a installationSeed (sites a Q) i j (G.poolIndex n (π i j))
+      (fun w => by
+        rw [G.before_eq]
+        unfold Draw.before
+        split
+        · rename_i h
+          exact ((hπ i j).2 ⟨(G.flatten n w).1, h⟩).symm
+        · rfl)
+      (fun w => ((hπ i j).1 (G.flatten n w).1).symm)
+  have exchanged (i j : Half) := B.free i j (G.fibres n b i j)
+  choose ρ hρ using exchanged
+  refine ⟨b, ⟨hphys⟩, ⟨⟨fun i j => (ρ i j).trans (G.poolIndex n (π i j)), ?_, ?_⟩⟩⟩
+  · intro w i j
+    change B.lastTable w i j = orig (π i j (G.flatten n (ρ i j w)).1).1 i j
+    rw [← (hρ i j w).1]
+    change (G.expanded n b).before _ _ _ = _
+    rw [G.before_eq]
+    unfold Draw.before
+    split
+    · rename_i h
+      exact ((hπ i j).2 ⟨(G.flatten n (ρ i j w)).1, h⟩).symm
+    · rfl
+  · intro w i j
+    exact (hρ i j w).2.symm.trans ((hπ i j).1 (G.flatten n (ρ i j w)).1).symm
 
-/-- Chosen fallback `back` realizing `Physical` on `S.P.expanded (Q - 6) back`. -/
+/-- Chosen fallback `back` realizing BOTH `Physical` and `PoolReadout` on `S.B` (`D5`). -/
 def back :
     LocalPool (Rows (tg a Q sel).T a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N))
       (domain a Q) (Q - 6) → Half → Half → Tables (domain a Q) :=
-  letI : Nonempty (Fin S.dk.N) := S.neFin
-  Classical.choose (S.P.realize (Q - 6) installationSeed (sites a Q) (tg a Q sel).rep_tags S.room)
+  Classical.choose S.back_phys_and_readout
 
-/-- Expanded physical draw `B := S.P.expanded (Q - 6) S.back`. -/
+/-- Expanded physical draw `B := S.P.expanded (Q - 6) S.back` (`= installedDraw S.rows Q (sites a Q) S.back`). -/
 def B := S.P.expanded (Q - 6) S.back
+
+/-- `PoolReadout` on the exact same `S.back` and `S.B` (`D5`). -/
+def readout :
+    letI := S.memberTab
+    PoolReadout (installedDraw S.rows Q (sites a Q) S.back)
+      a (sites a Q) (Replicas S.rows Q (sites a Q)) :=
+  Classical.choice (Classical.choose_spec S.back_phys_and_readout).2
 
 /-- `Nonempty (S.P.space (Q - 6))` (`carrier_nonempty`). -/
 theorem neSpace : Nonempty (S.P.space (Q - 6)) := by
@@ -341,14 +385,13 @@ theorem count :
   letI : Nonempty (Fin S.dk.N) := S.neFin
   exact SignedRow.unusableMass S.rows Q (sites a Q) S.back (tg a Q sel).rep_tags
 
-/-- Discharged `transfer` (`1.1.1.14`, via `Draw.physical_transfer`). -/
+/-- Discharged `transfer` (`1.1.1.14`, via `Draw.physical_transfer` on the shared `S.back`). -/
 theorem transfer :
     logWin a Q ≤ FAILURE + castQ biasFactor * castQ (gridMean (S.B.score a Q)) := by
   letI : Nonempty (Fin S.dk.N) := S.neFin
   letI : Nonempty (S.P.space (Q - 6)) := S.neSpace
   have hphys : ∀ i j, Physical S.B a installationSeed (sites a Q) i j :=
-    Classical.choice (Classical.choose_spec
-      (S.P.realize (Q - 6) installationSeed (sites a Q) (tg a Q sel).rep_tags S.room))
+    Classical.choice (Classical.choose_spec S.back_phys_and_readout).1
   exact S.B.physical_transfer a installationSeed (sites a Q) Q hphys
     (S.P.fibres (Q - 6) S.back) (scope_log a (extra a Q)) S.complete (scope_honest a (extra a Q))
 
@@ -388,7 +431,7 @@ end ConcretePopulationSpec
 
 #print axioms ConcretePopulationSpec.colLaw
 #print axioms ConcretePopulationSpec.room
-#print axioms ConcretePopulationSpec.poolReadout_exists
+#print axioms ConcretePopulationSpec.back_phys_and_readout
 #print axioms ConcretePopulationSpec.neSpace
 #print axioms ConcretePopulationSpec.hRows
 #print axioms ConcretePopulationSpec.count
