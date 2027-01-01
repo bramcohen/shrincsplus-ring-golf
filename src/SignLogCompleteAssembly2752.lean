@@ -8,13 +8,13 @@ import CompressionBudgetCases
 /-!
 # Installed signer completeness wired into `Reader.transfer` and `ShrincsGolf.Certificate`
 
-Wires `Alias29.U2752.installedCompleteOfPhysicalOwners` (`SignLogOwnerComplete2752`) into:
+Wires `Alias29.U2752.images2752_complete_capped` (`SignLogOwnerComplete2752`) into:
 
 1. `ReaderCharge.Log.retained_transfer` and the `transfer` field of `ReaderCharge.Log.ReaderInputs`
    (including the explicit `scope a extra` query domain discharging `domain`, `sites`, `complete`,
    and `covers` simultaneously, census 7.9.1.1–7.9.1.4); and
 2. `ShrincsGolf.Certificate images2752 502029` (census 7.9.2.1–7.9.2.5), combining
-   `images2752_admission`, `installedCompleteOfPhysicalOwners`, `KeygenTie.moment_2752`,
+   `images2752_admission`, `images2752_complete_capped`, `KeygenTie.moment_2752`,
    `Verifier.LayerBudget.limits_proved` at `502029` cycles, `images2752_security_of_inputs`,
    and `LogCap.evidence_termination KeygenTie.keyEvidence`.
 -/
@@ -23,11 +23,11 @@ set_option autoImplicit false
 namespace Alias29.U2752
 
 theorem installed_completeness : images2752.Completeness :=
-  installedCompleteOfPhysicalOwners
+  images2752_complete_capped
 
 theorem SignerLog.sub_completeness : SignerLog.sub.Completeness := by
   rw [SignerLog.sub_eq]
-  exact installedCompleteOfPhysicalOwners
+  exact images2752_complete_capped
 
 end Alias29.U2752
 
@@ -193,7 +193,7 @@ theorem images2752_certificate_of_inputs
       LogCap.Local SignerLog.sub h x) :
     ShrincsGolf.Certificate images2752 502029 where
   admission := images2752_admission
-  completeness := installedCompleteOfPhysicalOwners
+  completeness := images2752_complete_capped
   compressionBudgets := images2752_compressionBudgets_of_sign sign_moment
   verificationCycles := images2752_verification_cycles
   verificationCycleLimit := images2752_verification_cycle_limit

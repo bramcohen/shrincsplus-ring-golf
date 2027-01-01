@@ -11,6 +11,11 @@ set_option maxHeartbeats 2400000
 theorem installedCompleteOfPhysicalOwners : images2752.Completeness :=
   installedCompleteOfOwnerRows InstalledRows.physicalOwners
 
+/-- CERT.2.ASM for the installed capped signer. -/
+theorem images2752_complete_capped : images2752.Completeness :=
+  installedCompleteOfPhysicalOwners
+
+#print axioms images2752_complete_capped
 #print axioms installedCompleteOfPhysicalOwners
 end Alias29.U2752
 end
