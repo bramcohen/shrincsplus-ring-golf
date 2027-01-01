@@ -51,8 +51,19 @@ variable {raw : RawTable} {h : Hash}
 
 open _root_.Alias29.U2752.LogHeap.Logical.Traverse (SearchPublic)
 
+/-- NoncePublicClosure2752. A witness constrained only on public upper reads. -/
+def PublicEligible (raw : RawTable) (h : Hash) (x : Paid) : Prop :=
+  (∃ d e u, Launch x d e ∧ RingCut x d e u) ∧
+  evalWithAnswerFn x.h (Top.leaves x.sk) =
+    evalWithAnswerFn (TopReplay.mixed raw h) (layerLeaves 0 3 0) ∧
+  TopReplay.CoeffAt x.sk raw x.h ∧ TopReplay.Scheduled raw h x.h ∧
+  ∀ q, SearchPublic q → x.h q = h q
+
+theorem EligiblePaid.toPublic (ex : EligiblePaid raw h x) : PublicEligible raw h x :=
+  ⟨ex.1,ex.2.1,ex.2.2.1,ex.2.2.2.1,fun q hq => ex.2.2.2.2 q hq.1⟩
+
 /-- NonceAwayEligibility2752. Only the public owner-independent reads enter the comparison. -/
-theorem EligiblePaid.publicRing {d' e' : MachineState} (ex : EligiblePaid raw h x)
+theorem PublicEligible.publicRing {d' e' : MachineState} (ex : PublicEligible raw h x)
     (place : x.p = y.p) (cy : TopReplay.CoeffAt y.sk raw y.h)
     (sy : TopReplay.Scheduled raw h y.h)
     (pass : evalWithAnswerFn x.h (Top.fullPass (inputLeaves x.h x.sk)) =
@@ -90,6 +101,19 @@ theorem EligiblePaid.publicRing {d' e' : MachineState} (ex : EligiblePaid raw h 
       obtain ⟨_,_,_,search,_⟩ := ringSearches done k
       exact congrArg Prod.snd (step k search inc).1
     exact success .ht0 (success .ht1 (success .ht2 rfl))
+
+theorem EligiblePaid.publicRing {d' e' : MachineState} (ex : EligiblePaid raw h x)
+    (place : x.p = y.p) (cy : TopReplay.CoeffAt y.sk raw y.h)
+    (sy : TopReplay.Scheduled raw h y.h)
+    (pass : evalWithAnswerFn x.h (Top.fullPass (inputLeaves x.h x.sk)) =
+      evalWithAnswerFn y.h (Top.fullPass (inputLeaves y.h y.sk)))
+    (agree : ∀ q, SearchPublic q → y.h q = x.h q)
+    (ly : Launch y d' e') (arr : Arrived y.t y.h e') :
+    (∃ u, RingCut y d' e' u) ∧ (result x .ht0).2.2 = (result y .ht0).2.2 :=
+  ex.toPublic.publicRing place cy sy pass agree ly arr
+
+#print axioms EligiblePaid.toPublic
+#print axioms PublicEligible.publicRing
 
 theorem EligiblePaid.ringAcrossEntry {d' e' : MachineState} (ex : EligiblePaid raw h x)
     (place : x.p = y.p) (bg : RingBackground raw h y) (ly : Launch y d' e')

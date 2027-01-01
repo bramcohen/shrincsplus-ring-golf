@@ -57,19 +57,23 @@ open Uniform2752.GiveUp.Phys (selectPhys_some)
 
 variable {x : Paid}
 
-theorem EligiblePaid.moveAway (ex : EligiblePaid raw h x) (rel : RelatedUpper raw p h g) :
+theorem PublicEligible.move (ex : PublicEligible raw h x)
+    (leaves : evalWithAnswerFn (mixed raw h) (layerLeaves 0 3 0) =
+      evalWithAnswerFn (mixed raw g) (layerLeaves 0 3 0))
+    (sched : ∀ {H}, Scheduled raw h H → Scheduled raw g H)
+    (same : ∀ q, SearchPublic q → h q = g q) :
     ∃ y : Paid, y.p = x.p ∧ EligiblePaid raw g y ∧
       (result x .ht0).2.2 = (result y .ht0).2.2 := by
   obtain ⟨lv,cx,sx,dx⟩ := ex.2
   let b : Hash := fun q => if DirectGate.Direct q then g q else x.h q
-  have untouched (q : Query) (away : Away p q) : b q = x.h q := by
+  have untouched (q : Query) (away : ∀ p, Away p q) : b q = x.h q := by
     dsimp only [b]
     split
     · rename_i dir
-      exact (rel.2 q dir away).symm.trans (dx q dir).symm
+      exact (same q ⟨dir,away⟩).symm.trans (dx q ⟨dir,away⟩).symm
     · rfl
   have off (q : Query) (ok : SignerLog.Scan.TargetStages.common q) : b q = x.h q :=
-    untouched q (by unfold Away; rw [ok.2]; simp)
+    untouched q (by intro p; unfold Away; rw [ok.2]; simp)
   have top : evalWithAnswerFn b (Top.root Top.scanFull x.sk) = some x.roots :=
     (LostBound.eval_eq_of_qall _ _ (root_common x.sk) off).trans x.top
   obtain ⟨y,key,_,hash,_,_,_,_,place,_,bank⟩ :=
@@ -111,12 +115,29 @@ theorem EligiblePaid.moveAway (ex : EligiblePaid raw h x) (rel : RelatedUpper ra
     rw [hash]
     exact (firstHash_off (lowAway q (byteAway dir.2.1))).trans (show b q = g q from if_pos dir)
   have pub (q : Query) (ok : SearchPublic q) : y.h q = x.h q :=
-    (dy q ok.1).trans ((rel.2 q ok.1 (ok.2 p)).symm.trans (dx q ok.1).symm)
+    (dy q ok.1).trans ((same q ok).symm.trans (dx q ok).symm)
   obtain ⟨d,e,_,_,steps,_,_,launch⟩ := LogCap.BootProof.physicalLaunchGoal y bank
   obtain ⟨⟨u,cut⟩,carry⟩ := ex.publicRing place.symm cy sy pass pub launch (.steps steps (.next rfl))
-  exact ⟨y,place,⟨⟨d,e,u,launch,cut⟩,leaf.trans (lv.trans rel.leaves),cy,rel.scheduled sy,dy⟩,carry⟩
+  exact ⟨y,place,⟨⟨d,e,u,launch,cut⟩,leaf.trans (lv.trans leaves),cy,sched sy,dy⟩,carry⟩
 
+theorem EligiblePaid.moveAway (ex : EligiblePaid raw h x) (rel : RelatedUpper raw p h g) :
+    ∃ y : Paid, y.p = x.p ∧ EligiblePaid raw g y ∧
+      (result x .ht0).2.2 = (result y .ht0).2.2 :=
+  ex.toPublic.move rel.leaves (fun {_} => rel.scheduled) (fun q ok => rel.2 q ok.1 (ok.2 p))
+
+theorem publicCarry_iff (raw : RawTable) (h : Hash) (p : P) (c : ℕ) :
+    (∃ x : Paid, x.p = p ∧ PublicEligible raw h x ∧ (result x .ht0).2.2 = c) ↔
+      (∃ x : Paid, x.p = p ∧ EligiblePaid raw h x ∧ (result x .ht0).2.2 = c) := by
+  constructor
+  · rintro ⟨x,place,ex,carry⟩
+    obtain ⟨y,pos,ey,eq⟩ := ex.move (g := h) rfl (fun {_} h => h) (fun _ _ => rfl)
+    exact ⟨y,pos.trans place,ey,eq.symm.trans carry⟩
+  · rintro ⟨x,place,ex,carry⟩
+    exact ⟨x,place,ex.toPublic,carry⟩
+
+#print axioms PublicEligible.move
 #print axioms EligiblePaid.moveAway
+#print axioms publicCarry_iff
 end ReturnChoice.Source
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
