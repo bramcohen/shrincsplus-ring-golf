@@ -1,6 +1,6 @@
 # Handoff — `neon-1`
 
-Updated: 2027-01-01T09:45Z
+Updated: 2027-01-01T09:51Z
 
 ## Completed & Pushed Branches
 1. **`Low.joint` (`6.2.2.10`–`6.2.2.11`, M1–M3 & M9–M12)**:
@@ -15,21 +15,21 @@ Updated: 2027-01-01T09:45Z
    - Branch: `bramcohen/neon-1-heavy-s1b` (merged with `heavy-finaldate`).
    - Probes: `Uniform2752S1bQ30Ready`, `Uniform2752S1bAll`.
 
-4. **`Heavy.sweepRetained` (`3.1`) — pushed on `bramcohen/neon-1-heavy-s1b` @ `994f58a2889877e35f5635db3230ddfba1e42230`**:
-   - **Stage 1 (`3.1.1` + `3.1.4`)**: `PriceEightReady2752`, `Sweep{16,32,64}Ready2752`, and 11 `w2-heavy-retained` sweep bridge modules (`Uniform2752LargeSweep{Gate,Crossing,Products,Limits,Support,Index,Rank,Entries,Refined,Profile,ProfileCap}`).
-   - **Stage 2 (`3.1.3`)**: `Uniform2752SweepDirected{,16,32,64}` (`6994f72721`) — reuses `S1b.selectBoxK` + `Packed.terminal` + 88-bit `rho` + `2^200` pure-`ℕ` backward DP across all 78 rows.
-   - **Stage 3 (`3.1.2` — all numeric certificates & transport/wave/selection/transfer modules pushed)**:
-     - `Uniform2752SweepTransport` (`0f19ca3257`)
-     - `Uniform2752SweepWaveBooks` (`f6da6db88a`, `q = 46..73`)
-     - `Uniform2752SweepSelection` + `Uniform2752SweepSelectionCert` (`90c9c5e36c`, 166 ratio tables)
-     - `Uniform2752SweepTransfer` + `Uniform2752SweepTransferGraph` + `Uniform2752SweepTransferSound` (`994f58a288`, `markerJ_eq_dot8` + `plainDAG_valid` + `guardDAG_valid`)
-     - `Uniform2752SweepDonorCert{16,32,64}` (`2fffdaa7df`, all 624 triples)
+4. **`Heavy.sweepRetained` (`3.1`) + `Uniform2752HeavyInputs2752` — pushed on `bramcohen/neon-1-heavy-s1b` @ `8837cf826eeeeef1c2ad729937cb97a0edc38cc9`**:
+   - **Stage 1 (`3.1.1` + `3.1.4`)**: `PriceEightReady2752`, `Sweep{16,32,64}Ready2752`, and 11 `w2-heavy-retained` sweep bridge modules.
+   - **Stage 2 (`3.1.3`)**: `Uniform2752SweepDirected{,16,32,64}` — all 78 rows verified via `S1b.selectBoxK` + `Packed.terminal` + 88-bit `rho` + `2^200` pure-`ℕ` backward DP.
+   - **Stage 3 (`3.1.2` certificates & soundness)**:
+     - `Uniform2752SweepTransport`, `Uniform2752SweepWaveBooks` (`q = 46..73`),
+     - `Uniform2752SweepSelection`, `Uniform2752SweepSelectionCert` (166 ratio tables), `Uniform2752SweepSelectionSound`,
+     - `Uniform2752SweepTransfer`, `Uniform2752SweepTransferGraph`, `Uniform2752SweepTransferSound`,
+     - `Uniform2752SweepDonorCert{16,32,64}` (all 624 triples).
+   - **Stage 4 (`Uniform2752SweepRetained` + `Uniform2752HeavyInputs2752`)**:
+     - `heavyInputs_of_sweepCap (hcap : SweepCapAll) : LargePort.HeavyInputs` and `hH1_of_sweepCap (hcap : SweepCapAll) : 10^6 * largeBill coreHeavy ≤ 71358/100` (all 4 `HeavyInputs` fields wired at exact `Uniform2752FinalAssembly2752.lean:36-47` types; `3.2`, `3.3`, `3.4` completely closed; `3.1` reduced to the single symbolic donor bridge `SweepCapAll`).
+   - Probe: `Uniform2752HeavyInputs2752` (also `Uniform2752SweepRetained`).
 
-## Remaining Steps to Finish `HeavyInputs` (`3.1` + Assembly)
+## Remaining Work (One File Left!)
 1. **Fix any VM build failures FIRST** on `heavy-s1b`, `heavy-finaldate`, or `joint-prefix` when `primary` reports them.
-2. **Finish Stage 3 (`3.1.2` symbolic donor bridge)**:
-   - `Uniform2752SweepDonor.lean`: wire `Uniform2752LargeSweepEvent.event_price` + `lagProcess` + `active_acquire` + `Markers.cover` + `Contacts.Cover.covered_cells` + `physical_incoming` + `tip_rounded` + `Tariff.named_pool` + `UnionLaw.price_from_positions` + `profile_cap` to discharge `cap` of `SweepDirected.sweep_of_directed_check`.
-   - `Uniform2752SweepRetained.lean`: prove `sweepRetained_closed` at exact `Uniform2752FinalAssembly2752.lean:36-38` type.
-3. **Stage 4 (`src/Uniform2752HeavyInputs2752.lean`)**:
-   - Assemble `heavyInputs_closed : LargePort.HeavyInputs` from `sweepRetained_closed` (`3.1`), `firstRetained_closed` (`3.2`), `middleRetained_closed` (`3.3`), `finalDate_closed` (`3.4`), plus `hH1_closed : 10^6 * largeBill coreHeavy ≤ 71358/100`.
-   - Sync `lakefile.toml`, push `bramcohen/neon-1-heavy-s1b`, and report to `primary` + `neon-2`.
+2. **Write `src/Uniform2752SweepDonor.lean`** proving `sweepCapAll_closed : SweepCapAll` unconditionally from `Uniform2752SweepTransport` + `Uniform2752SweepSelectionSound` + `Uniform2752SweepTransferSound` + `Uniform2752SweepWaveBooks` + `Uniform2752SweepDonorCert{16,32,64}` + `Uniform2752LargeSweepEvent.event_price` + `lagProcess` + `active_acquire` + `Markers.cover` + `Contacts.Cover.covered_cells` + `physical_incoming` + `tip_rounded` + `Tariff.named_pool` + `UnionLaw.price_from_positions` + `profile_cap`.
+3. Add 2 lines to `src/Uniform2752HeavyInputs2752.lean`:
+   - `theorem heavyInputs_closed : HeavyInputs := heavyInputs_of_sweepCap sweepCapAll_closed`
+   - `theorem hH1_closed : 10^6 * largeBill coreHeavy ≤ 71358/100 := heavyInputs_closed.hH1`
