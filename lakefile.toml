@@ -11545,6 +11545,7 @@ globs = [
   "Uniform2752SweepSelection",
   "Uniform2752SweepSelectionCert",
   "Uniform2752SweepTransfer",
+  "Uniform2752SweepTransferGraph",
   "Uniform2752SweepTransport",
   "Uniform2752SweepWaveBooks",
   "Uniform2752Tab1",
