@@ -11,8 +11,13 @@ obligation from EntryGap, which merely restricts the calls.
 Claim: for this g and every g', tr g' = tr g iff K g' = K g.
 The reverse implication holds without liveness or seed assumptions:
 pointwise the transcript takes the observed answer from obsAt if
-present and otherwise takes keyView. These two maps are projections
-of K. For the other direction, every call through the cut at g or
+present and otherwise takes keyView. Here obsAt uses cutTime, which defaults to zero on
+failure, while K records observations through cutT, which defaults
+to the fuel. Use cutTime_class, cutTime_le_cutT and obsAt_mono on
+kap_obs to recover the first map. The second is kap_key. On the
+forward direction only the witness g needs cutTime = cutT. This
+follows from Cuts.segment_status and Cuts.status_some at live g.
+No such equality is assumed in advance for g'. For the other direction, every call through the cut at g or
 by top at g has the same reply on g'. In D this follows by first
 reading the option value at g and then using tr equality. Outside
 D the extension is fixed. Apply calls_on_calls to top and to the
