@@ -36705,6 +36705,8 @@ globs = [
   "SignLogCapMomentPrefix2752",
   "SignLogCapMomentReach2752",
   "SignLogCapMomentReplay2752",
+  "SignLogCapMomentSeedLive2752",
+  "SignLogCapMomentSeedPrefix2752",
   "SignLogCapMomentSetup2752",
   "SignLogCapMomentStageBounds2752",
   "SignLogCapMomentStageLaws2752",
