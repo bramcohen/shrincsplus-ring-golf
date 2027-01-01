@@ -1,17 +1,18 @@
-# Handoff: `neon-2` (`bramcohen/neon-2-reader-agree`)
+# Handoff: `neon-2` (`bramcohen/neon-2-reader-456`)
 
 ## Done
-- **Base (`2a43b2f449`)**: Branched `bramcohen/neon-2-reader-agree` from `bramcohen/neon-2-reader-partial` (`cdb84ff76b`) merged cleanly with `bramcohen/neon-2-reader-calls` (`a9b0ebcf9f`), plus the 408-module non-retired closure from `origin/bramcohen/astra-w22-nonce` (`90e738c019`) with 0 edits to `reader-partial` / `a9b0ebcf9f` and 0 unresolved imports (0 of the 11 retired `selector=some` modules imported).
-- **All 6 bridge modules of `carbon-1`'s `ReturnAgreement2752.md` plan complete and pushed on `bramcohen/neon-2-reader-agree`**:
-  1. `src/ReaderInstalledPanel2752.lean` (`40dfd03b22`): Backwards-compatible `accepted : P → Prop := fun _ => True` + `digestAccepted` on `selector = none` (`reply = issue`).
-  2. `src/ReaderInstalledIssued2752.lean` (`40dfd03b22`): `Signing.IssuedAt`, `Match.issue_advance`, `SignedRow.IssuedEvidence`, `SignedRow.advance_of_issued`.
-  3. `src/Uniform2752NonceOpeningWinner.lean` (`a49fb6b964`): `MaskExcludes`, `reachedPlan`, `scanWinner`, `opening_eq_issuedKey` (Premise 1 of `IssuedAt`, no `Salts`/`ShotTransfer`).
-  4. `src/Uniform2752NonceTracedReceipt.lean` (`5e09c97342`): `Receipt.Traced`, `tracedOf`, `ProducedAgreement`, `bytesOfTraced` (fixing F3).
-  5. `src/Uniform2752NonceCatalogMatch.lean` (`5e09c97342`): `routedRows`, `routedRows_pack` (Premise 2 of `IssuedAt`, with `DirectGate.Fixed`), `issuedAt_of_routed`.
-  6. `src/Uniform2752ReaderAgreeStep2752.lean`: `agreeStep_of_issued`, `grid_agreeStep_of_issued`, `scannedPopulation_bridge` feeding `BoundsOpenHypotheses.agreeStep` + `scannedPopulation` on one `selector = none` draw.
+- **Prior branches pushed:**
+  - `bramcohen/neon-2-reader-calls` (`a9b0ebcf9f`): Reader Risks #2 & #3 (`M1–M5`).
+  - `bramcohen/neon-2-reader-agree` (`e39f851a2b`): Reader Risk #1 (`ReturnAgreement`, 6 bridge modules; queued in VM with 12 probes).
+  - `bramcohen/neon-2-census-0101` (`cdb8473aff`): Census through 10:08Z (`5,140` steps). Pending fold-in: `carbon-2` `00e96ea8a5` (`6.2.2.12.6.a`), `neon-3` `907bcf4ece`/`5a3a29c221`.
+- **Current branch `bramcohen/neon-2-reader-456`** (branched from `e39f851a2b`, implementing `carbon-3`'s `Carbon3ReaderRisks456.md` Stage 3 plan):
+  - **N1 `src/ReaderForwardLeaves2752.lean`** (`20220e8198`): `refine_mass`, `refine_mass_sigma`, `refineLeaves`, `refineLeavesSigma`, `forwardLeavesOf`, `forwardLeaves`, `forwardLeaves_rep`, `tagInputsOf`, `tagInputs2752`, `tagInputs2752_unit`.
+  - **N3 `src/ReaderKernelMatch2752.lean`** (`df85275bbc`): `decode_kernel`, `match_rows`, `rowBase`, `oldEligible`, `matchedPerm2752`, `matchedTab2752`, `matchedMove2752`.
+  - **N7 `src/ReaderSourceObservation2752.lean`**: `tape_split_add`, `joinTape`, `tapeSplitEquiv`, `joinTape_tail`, `atomLaw_point`, `observation_count`, `observation_count_le`, `suffix_bill`.
 
 ## In Progress / Next Step
-- Waiting on `primary` relay inbox for VM build results on `bramcohen/neon-2-reader-calls` (`a9b0ebcf9f`) and `bramcohen/neon-2-reader-agree`, or next assignment.
+- Report N1 + N3 + N7 commit SHA & probes to `primary`.
+- Write **N6 `src/SignLogInstalledGridUsableRecord2752.lean`** (independent of `carbon-3`'s 18-reader amendment) if ready, or wait for `carbon-3`'s amendment for **N2, N4, N5a, N5b**, then assemble **`src/Uniform2752ReaderInputs2752.lean`**.
 
 ## Open Questions
-- None; all 6 bridge modules passed `check_imports.py` + forbidden-token scan.
+- Waiting on `carbon-3`'s amendment for the 18 `u.val.2.2.1` readers (N5a) and N2/N4/N5b, plus VM build results on `e39f851a2b` and `bramcohen/neon-2-reader-456`.

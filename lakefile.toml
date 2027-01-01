@@ -37440,6 +37440,7 @@ globs = [
   "Uniform2752ReaderAgreeStep2752",
   "ReaderForwardLeaves2752",
   "ReaderKernelMatch2752",
+  "ReaderSourceObservation2752",
   "Uniform2752ReaderAssembly",
   "Uniform2752ReaderAtoms",
   "Uniform2752ReaderBalance",
