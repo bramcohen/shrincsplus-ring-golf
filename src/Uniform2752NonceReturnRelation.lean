@@ -69,14 +69,6 @@ def Fits (D : Finset Query) (w : Trial Empty) :=
     Attached (r.menu s.menu s.hash) s.seed s.hash w.sk g ∧
     SaltAt w.sk s.salt g ∧ Keeps g D w.h
 
-def returns (D : Finset Query) : Relation := fun m q z =>
-  ∃ w : Trial Empty, s.Fits D w ∧ evalWithAnswerFn w.h (programs .sign (w.sk,m)) = some z ∧
-    w.kept (w.place m z) ∧ q = issuedKey w m z
-
-theorem packable (D : Finset Query) : Packable (s.returns D) := by
-  rintro m q z ⟨w,h,out,_,rfl⟩
-  exact issuedPack w h.2.2.2.1 out
-
 theorem fitted {Ω : Type} {N : ℕ} {B : Draw Ω Empty V N D}
     {ω : {o // B.usable o}} {i j : Half} {w : Trial Empty} {r : Signing}
     (x : r.Match s.menu s.hash w B ω i j s.seed)
@@ -91,20 +83,7 @@ theorem fitted {Ω : Type} {N : ℕ} {B : Draw Ω Empty V N D}
   · rw [x.grid.seed,← salts]
     exact x.saltAt
 
-def install (D : Finset Query) (r : Signing) : Signing :=
-  {r with selector := some (ReturnChoice.salt (s.returns D)), rows := ReturnChoice.rows (s.returns D)}
-
-theorem prior {w : Trial Empty} (fit : s.Fits D w)
-    (salts : Salts (s.returns D)) (bytes : BytesAgree (s.returns D))
-    (r : Signing) (u : ℕ) : (s.install D r).PriorNode w u := by
-  change (s.install D r).SelectedAt (ReturnChoice.salt (s.returns D)) w u
-  intro m k es rel _ z out kept
-  exact record (s.returns D) ⟨salts,bytes,s.packable D⟩ m (issuedKey w m z) z
-    ⟨w,fit,out,kept,rfl⟩
-
-#print axioms packable
 #print axioms fitted
-#print axioms prior
 end Source
 end ReturnChoice
 

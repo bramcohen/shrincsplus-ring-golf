@@ -37106,6 +37106,7 @@ globs = [
   "Uniform2752NonceNoIssue",
   "Uniform2752NonceObservation",
   "Uniform2752NonceOffered",
+  "Uniform2752NonceOpeningWinner",
   "Uniform2752NonceOrdered",
   "Uniform2752NonceOrdinal",
   "Uniform2752NonceOverwrite",
