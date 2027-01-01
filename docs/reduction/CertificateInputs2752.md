@@ -97,3 +97,5 @@ the current entry witness. The offer case can replace it on resume.
 and down edges. In `SignLogCapWalkPhi2752.reserve`, down has additive
 constant 18 while seek has 51. The down cut alone cannot justify using
 the seek rule at its larger reserve.
+
+`installed_source_and_projection` returns an aligned `TagLeafProjection B` for a fixed source under R.12.1–5. The source-specific interpretation of `VisibleRequirements` and all five facts are gaps. The feasibility predicate must select bids satisfying the balance and mark conditions jointly. This adapter does not establish opening identification for arbitrary sources.

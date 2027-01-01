@@ -45,5 +45,63 @@ theorem certificate_transfer {sel proj S} (_spec : ConcreteDirectSpec a Q lo hi 
 
 #print axioms certificate_transfer
 
+open Uniform2754.Compiler.Tape.ReaderService (Entry Lookup Bid)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins FibTab)
+open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
+open _root_.Alias29.U2754.DigestP (Carry)
+open _root_.Alias29.U2752 (images2752)
+
+/-- Requirements indexed only by information visible to the desk. The raw
+source and the predicates must be fixed before choosing the projection. -/
+structure VisibleRequirements (Source B : Type) where
+  carry : Source → B → Carry point2752
+  coins : Source → B → Coins
+  pk : Source → B → PublicKey
+  back : Source → B → BitVec 256
+  selector : Source → B → FibTab
+  opening : Source → Prop
+  payload : Source → B → List (Entry images2752.sizes) → Message → Lookup →
+    Option (Signature images2752.sizes) → Prop
+  word : Source → B → List (Entry images2752.sizes) → Query → Option (BitVec 256) → Prop
+  feasible : Source → B → List (Entry images2752.sizes) → Query → Bid → Prop
+  balance : Source → B → List (Entry images2752.sizes) → Query → Bid → Prop
+  marked : Source → B → List (Entry images2752.sizes) → Query → Bid → Prop
+
+/-- Choose a single desk per tag from common visible-history witnesses.
+The conclusion records alignment with the same source, including balance and marks. -/
+theorem installed_source_and_projection {Source B : Type} (v : VisibleRequirements Source B)
+    (s : Source)
+    -- R.12.1
+    (key_tree_opening_id : v.opening s)
+    -- R.12.2
+    (pw_consistency : (∀ b es m o, ∃ y, v.payload s b es m o y) ∧
+      (∀ b es q, ∃ w, v.word s b es q w))
+    -- R.12.3
+    (action_feasibility : ∀ b es q, ∃ bid, v.feasible s b es q bid)
+    -- R.12.4
+    (balance_condition : ∀ b es q bid, v.feasible s b es q bid → v.balance s b es q bid)
+    -- R.12.5
+    (mark_coverage : ∀ b es q bid, v.feasible s b es q bid → v.marked s b es q bid) :
+    ∃ proj : TagLeafProjection B, v.opening s ∧ ∀ b,
+      proj.carry b = v.carry s b ∧ proj.coins b = v.coins s b ∧ proj.pk b = v.pk s b ∧
+      (proj.desk b).back = v.back s b ∧ (proj.desk b).selector = v.selector s b ∧
+      (∀ es m o, v.payload s b es m o ((proj.desk b).payload es m o)) ∧
+      (∀ es q, v.word s b es q ((proj.desk b).partialWord es q)) ∧
+      ∀ es q, let bid := (proj.desk b).bid es q;
+              v.feasible s b es q bid ∧ v.balance s b es q bid ∧ v.marked s b es q bid := by
+  refine ⟨⟨v.carry s, v.coins s, v.pk s, fun b =>
+    ⟨v.back s b, v.selector s b,
+      fun es m o => Classical.choose (pw_consistency.1 b es m o),
+      fun es q => Classical.choose (pw_consistency.2 b es q),
+      fun es q => Classical.choose (action_feasibility b es q)⟩⟩,
+    key_tree_opening_id, fun b => ⟨rfl, rfl, rfl, rfl, rfl, ?_, ?_, ?_⟩⟩
+  · exact fun es m o => Classical.choose_spec (pw_consistency.1 b es m o)
+  · exact fun es q => Classical.choose_spec (pw_consistency.2 b es q)
+  · intro es q
+    have h := Classical.choose_spec (action_feasibility b es q)
+    exact ⟨h, balance_condition b es q _ h, mark_coverage b es q _ h⟩
+
+#print axioms installed_source_and_projection
+
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
