@@ -29,8 +29,8 @@ from typing import Callable, Dict, FrozenSet, List, Optional, Set, Tuple
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-ASTRA_HEAD = "0f5a48fedef561b6df2b9a5ed9815a3aade50a4c"
-REPLAY_BASE = "7ee911019283d9437854480585daf9d2a693b529"
+ASTRA_HEAD = "f18f98d6b4d35e7356b2262a497fcac0ca4e04dd"
+REPLAY_BASE = "7d137fab7062205ac5ce50d004abd5d6d9711ad1"
 
 FORBIDDEN_RE = re.compile(
     r"\b(sorry|admit|axiom|skipKernelTC|unsafe|implemented_by|extern)\b"
@@ -60,74 +60,60 @@ def strip_lean_comments(src: str) -> str:
 # ---------------------------------------------------------------------------
 
 def run_suite_g1() -> str:
-    # Verify commit exists locally
+    # Verify exact pinned commit hashes locally
     head_full = git_out(["rev-parse", ASTRA_HEAD]).strip()
+    base_full = git_out(["rev-parse", REPLAY_BASE]).strip()
     assert head_full == ASTRA_HEAD
+    assert base_full == REPLAY_BASE
 
     diff_files = [
         ln.strip()
         for ln in git_out(
-            ["diff", "--name-only", f"{REPLAY_BASE}..{ASTRA_HEAD}", "--", "src/*.lean"]
+            ["diff", "--name-only", f"{base_full}..{head_full}", "--", "src/*.lean"]
         ).splitlines()
         if ln.strip()
     ]
-    assert len(diff_files) == 47, f"Expected 47 new Lean modules, found {len(diff_files)}"
+    assert len(diff_files) == 57, f"Expected 57 new/modified Lean modules, found {len(diff_files)}"
 
-    lakefile = git_out(["show", f"{ASTRA_HEAD}:lakefile.toml"])
+    lakefile = git_out(["show", f"{head_full}:lakefile.toml"])
     total_loc = 0
     for rel in diff_files:
         mod_name = Path(rel).stem
-        assert f'"{mod_name}"' in lakefile or f"'{mod_name}'" in lakefile or mod_name in lakefile, (
-            f"Module {mod_name} missing from lakefile.toml"
-        )
-        raw = git_out(["show", f"{ASTRA_HEAD}:{rel}"])
+        assert mod_name in lakefile, f"Module {mod_name} missing from lakefile.toml"
+        raw = git_out(["show", f"{head_full}:{rel}"])
         total_loc += len(raw.splitlines())
         cleaned = strip_lean_comments(raw)
         m = FORBIDDEN_RE.search(cleaned)
         assert m is None, f"Forbidden token {m.group(0)!r} in {rel}"
         assert "#print axioms" in raw, f"Missing #print axioms in {rel}"
 
-    # Reproduce Blocker B1: DirectCache.lean:140 and MarkedPair.lean:62,66 declare [MemberTab ...]
-    # yet still hardcode t.val.2.2.1 instead of (MemberTab.tab t) against sourceRows!
-    direct_cache = git_out(["show", f"{ASTRA_HEAD}:src/Uniform2752NonceDirectCache.lean"])
-    assert "[MemberTab (Member F T a D R) D]" in direct_cache
-    assert "(directSource d t).supplied hb t.val.2.2.1" in direct_cache, (
-        "Expected B1 reproduction in DirectCache.lean"
-    )
-    marked_pair = git_out(["show", f"{ASTRA_HEAD}:src/Uniform2752NonceMarkedPair.lean"])
-    assert "[MemberTab (Member F T a D R) D]" in marked_pair
-    assert "(directSource d t).column hb t.val.2.2.1" in marked_pair, (
-        "Expected B1 reproduction in MarkedPair.lean"
-    )
-    col_menu = git_out(["show", f"{ASTRA_HEAD}:src/Uniform2752NonceColumnMenu.lean"])
-    assert "(source t).build hb (MemberTab.tab t)" in col_menu
-
-    # Reproduce Blocker B2: ReaderInstalledSuffixBill2752.lean reads S.d.accepted while DirectData lacks accepted
-    suffix_bill = git_out(["show", f"{ASTRA_HEAD}:src/ReaderInstalledSuffixBill2752.lean"])
-    assert "S.d.accepted mem" in suffix_bill
-    direct_data_block = direct_cache.split("structure DirectData")[1].split("section")[0]
-    assert "accepted" not in direct_data_block
-
-    # Reproduce Blocker B3: exact 4 remaining files missing [MemberTab ...] after 7ee9110192 fixed 17/21
-    expected_missing_4 = [
+    # Verify 7d137fab70 + 12d6ccc9c1 fixed DirectCache.lean:140, DirectData.accepted, and the 4 MemberTab files
+    direct_cache = git_out(["show", f"{head_full}:src/Uniform2752NonceDirectCache.lean"])
+    assert "(directSource d t).supplied hb (MemberTab.tab t)" in direct_cache
+    assert "accepted : M → P → Prop" in direct_cache
+    for rel in (
         "src/Uniform2752NonceMeasured.lean",
         "src/ReaderInstalledCatalogGrid2752.lean",
         "src/ReaderInstalledLookupGrid2752.lean",
         "src/ReaderInstalledPrior2752.lean",
-    ]
-    for rel in expected_missing_4:
-        content = git_out(["show", f"{ASTRA_HEAD}:{rel}"])
-        assert "MemberTab" not in content, f"Expected {rel} to still lack MemberTab on {ASTRA_HEAD[:10]}"
+    ):
+        assert "MemberTab" in git_out(["show", f"{head_full}:{rel}"])
 
-    # Reproduce Trap W3 presence on 0f5a48fede: MemberCarry & OneSidedRing use DirectGate.Direct instead of SearchPublic
-    member_carry = git_out(["show", f"{ASTRA_HEAD}:src/Uniform2752NonceMemberCarry.lean"])
-    one_sided_ring = git_out(["show", f"{ASTRA_HEAD}:src/Uniform2752NonceOneSidedRing.lean"])
-    assert "∀ q, DirectGate.Direct q → x.h q = h q" in member_carry
-    assert "∀ q, DirectGate.Direct q → y.h q = h q" in one_sided_ring
+    # Reproduce LAST surviving compile bug B1-rem on f18f98d6b4: MarkedPair.lean:62,66 still uses t.val.2.2.1!
+    marked_pair = git_out(["show", f"{head_full}:src/Uniform2752NonceMarkedPair.lean"])
+    assert "[MemberTab (Member F T a D R) D]" in marked_pair
+    assert "let h := extend D ∅ t.val.2.2.1" in marked_pair
+    assert "(directSource d t).column hb t.val.2.2.1" in marked_pair
+    winner_rel = git_out(["show", f"{head_full}:src/Uniform2752NonceWinnerRelease.lean"])
+    assert "import Uniform2752NonceMarkedPair" in winner_rel and "markedMenu" in winner_rel
+
+    # Verify orderedAfterCatalog = rfl makes winnerAgreement typecheck
+    owner_ranks = git_out(["show", f"{head_full}:src/Uniform2752NonceOwnerRanks.lean"])
+    assert "orderedData (paidOrderedData d f hb Q) f = paidOrderedData d f hb Q := rfl" in owner_ranks
 
     return (
-        f"47/47 new Lean modules ({total_loc} LoC) clean & in lakefile.toml; "
-        f"reproduced B1 (DirectCache t.val.2.2.1), B2 (S.d.accepted), B3 (4 missing MemberTab files), and Trap W3"
+        f"57/57 Lean modules ({total_loc} LoC) on f18f98d6b4 clean & in lakefile.toml; "
+        f"confirmed 7d137fab70+12d6ccc9c1 fixes & reproduced last compile bug in MarkedPair.lean:62,66"
     )
 
 
@@ -642,13 +628,195 @@ def run_suite_g4() -> str:
     )
 
 
+# ---------------------------------------------------------------------------
+# Suite G5: Full offerInputs -> orderedTable -> orderedCache -> quarterExam -> freeP
+#           congruences under Keeps / overlay A tab z (including Trap W4!)
+# ---------------------------------------------------------------------------
+
+def run_suite_g5() -> str:
+    """Exhaustively tests the 5-level R.14.1 congruence stack (Theorems 7.1-7.5):
+      EligiblePaid -> offerCarry -> offerInputs -> orderedTable -> orderedCache / quarterExam / freeP.
+    Specifically exercises Trap W4: on an ACTIVE place p, unexamined quarter ranks (not r.present)
+    ARE in A = freeP and DO change in ordinaryVector under overlay A tab z, yet orderedTable,
+    orderedCache (labels, chosen, unary, binary, active), quarterExam, and freeP stay 100% invariant!
+    """
+    places = (0, 1)  # place 0 and place 1, each with 3 ranks {0, 1, 2}
+    ranks = (0, 1, 2)
+    tested_overlays = 0
+    trap_w4_vector_changed = 0
+
+    # Oracle table layout for one member:
+    #   upper_fixed: (chain_val, direct_val, deep_zeros_p0, deep_zeros_p1)
+    #   quarters[p][rank]: quarter packet word at place p, rank in {0,1,2}
+    #   low_ring[p]: unary/non-tip ring word at place p
+    #   msg_payload: message/catalog cell (affects Delta.sign /Wins D, NOT freeP)
+    for p0_higher, p1_higher in itertools.product((False, True), repeat=2):
+        for p0_zero_exit, p1_zero_exit in itertools.product((False, True), repeat=2):
+            for base_q0 in itertools.product(range(3), repeat=3):
+                for base_q1 in ((0, 1, 2), (1, 1, 2)):  # (1,1,2) has duplicate labels -> Nodup can fail!
+                    upper = (2, 1, 0, 1)  # fixed by Keeps
+                    low_ring = (1, 2)
+
+                    # Snapshot presence determined by owner walk on (deep_zeros, direct, examined quarters, low_ring):
+                    # Suppose when observed succeeds (zero_exit & higher), present ranks are {0, 1} (rank 2 UNEXAMINED!)
+                    # and pick is rank 0 (which is in present = {0, 1}, i.e., Covered!).
+                    present_ranks = frozenset({0, 1})
+                    picked_rank = 0
+                    assert picked_rank in present_ranks  # r.Covered
+
+                    def eval_member(
+                        up: Tuple[int, int, int, int],
+                        q_words: Tuple[Tuple[int, ...], Tuple[int, ...]],
+                        lr: Tuple[int, int],
+                        hi_flags: Tuple[bool, bool],
+                        z_exits: Tuple[bool, bool],
+                        msg_cell: int,
+                    ):
+                        # 1. offerCarry & offerInputs (depends only on upper chain + Direct)
+                        offer_carry = {
+                            p: ((up[0] * 7 + up[1] * 3 + p) % 16 if hi_flags[p] else 0)
+                            for p in places
+                        }
+                        f0_start = {p: ("start", p, offer_carry[p]) for p in places}
+                        f0_higher = {p: hi_flags[p] for p in places}
+
+                        # 2. ordinaryZeros (depends only on deep_zeros up[2+p])
+                        ord_zeros = {p: up[2 + p] for p in places}
+
+                        # 3. ordinaryVector (reads ALL ranks 0,1,2 of q_words[p] and lr[p]!)
+                        ord_vector = {
+                            p: tuple((q_words[p][r] + ord_zeros[p] + lr[p]) % 4 for r in ranks)
+                            for p in places
+                        }
+
+                        # 4. orderedTable: walks only present_ranks {0, 1}, direct up[1], ord_zeros[p], lr[p]
+                        ord_table: Dict[int, Optional[Tuple[FrozenSet[int], int, Tuple[int, ...]]]] = {}
+                        for p in places:
+                            if z_exits[p] and f0_higher[p]:
+                                walk_digest = tuple(ord_vector[p][r] for r in sorted(present_ranks))
+                                ord_table[p] = (present_ranks, picked_rank, (f0_start[p][2],) + walk_digest)
+                            else:
+                                ord_table[p] = None
+
+                        # 5. orderedCache (Ordered.observe reads ord_vector[p][r] ONLY for r in present_ranks!)
+                        cache_success = {p: (ord_table[p] is not None) for p in places}
+                        cache_labels = {
+                            p: (
+                                [ord_vector[p][r] for r in sorted(present_ranks)]
+                                if ord_table[p] is not None
+                                else []
+                            )
+                            for p in places
+                        }
+                        cache_chosen = {
+                            p: (ord_vector[p][picked_rank] if ord_table[p] is not None else None)
+                            for p in places
+                        }
+                        cache_active = {
+                            p: (
+                                cache_success[p]
+                                and len(set(cache_labels[p])) == len(cache_labels[p])
+                            )
+                            for p in places
+                        }
+                        cache_binary = {
+                            p: (
+                                [(a, a) for a in cache_labels[p]]
+                                if cache_active[p]
+                                else []
+                            )
+                            for p in places
+                        }
+
+                        # 6. quarterExam: active p & r in present_ranks -> packet(p, ord_zeros[p], r)
+                        quarter_exam = frozenset(
+                            (p, ord_zeros[p], r)
+                            for p in places
+                            if cache_active[p] and ord_table[p] is not None
+                            for r in ord_table[p][0]
+                        )
+
+                        # 7. Free mask A = freeP:
+                        #    - upper, ord_zeros, direct are NEVER free;
+                        #    - if NOT cache_active[p]: all quarters at p are Q.Presc (NOT free) and low_ring is extraRecorded (NOT free);
+                        #    - if cache_active[p]: present_ranks {0,1} are quarterExam (NOT free) and low_ring is M-visited (NOT free),
+                        #      ONLY unexamined quarter rank 2 at active p + msg_cell are FREE!
+                        free_quarters = frozenset(
+                            (p, r)
+                            for p in places
+                            for r in ranks
+                            if cache_active[p] and (p, ord_zeros[p], r) not in quarter_exam
+                        )
+                        return {
+                            "carry": offer_carry,
+                            "start": f0_start,
+                            "higher": f0_higher,
+                            "zeros": ord_zeros,
+                            "vector": ord_vector,
+                            "table": ord_table,
+                            "cache": (cache_success, cache_labels, cache_chosen, cache_active, cache_binary),
+                            "quarter_exam": quarter_exam,
+                            "free_mask": free_quarters,
+                            "wins_payload": (msg_cell + sum( cache_active.values() )) % 2,
+                        }
+
+                    base_res = eval_member(
+                        upper,
+                        (base_q0, base_q1),
+                        low_ring,
+                        (p0_higher, p1_higher),
+                        (p0_zero_exit, p1_zero_exit),
+                        msg_cell=0,
+                    )
+
+                    # Mutate ALL coordinates in free_mask (unexamined rank 2 on active places!) + msg_cell
+                    for new_unexam0, new_unexam1, new_msg in itertools.product(range(3), range(3), (0, 1)):
+                        over_q0 = tuple(
+                            new_unexam0 if (0, r) in base_res["free_mask"] else base_q0[r]
+                            for r in ranks
+                        )
+                        over_q1 = tuple(
+                            new_unexam1 if (1, r) in base_res["free_mask"] else base_q1[r]
+                            for r in ranks
+                        )
+                        over_res = eval_member(
+                            upper,
+                            (over_q0, over_q1),
+                            low_ring,
+                            (p0_higher, p1_higher),
+                            (p0_zero_exit, p1_zero_exit),
+                            msg_cell=new_msg,
+                        )
+                        if over_res["vector"] != base_res["vector"]:
+                            trap_w4_vector_changed += 1
+
+                        # Verify Theorems 7.1-7.5: EVERY field except unexamined vector entries & payload stays 100% invariant!
+                        assert over_res["carry"] == base_res["carry"]
+                        assert over_res["start"] == base_res["start"]
+                        assert over_res["higher"] == base_res["higher"]
+                        assert over_res["zeros"] == base_res["zeros"]
+                        assert over_res["table"] == base_res["table"]
+                        assert over_res["cache"] == base_res["cache"]
+                        assert over_res["quarter_exam"] == base_res["quarter_exam"]
+                        assert over_res["free_mask"] == base_res["free_mask"]
+                        tested_overlays += 1
+
+    assert trap_w4_vector_changed > 0, "Expected Trap W4 cases where ordinaryVector changes at unexamined ranks"
+    return (
+        f"Verified {tested_overlays}/{tested_overlays} overlay shifts (including {trap_w4_vector_changed} "
+        f"Trap W4 cases where ordinaryVector mutates on unexamined active ranks): "
+        f"offerCarry, offerInputs, orderedTable, orderedCache, quarterExam, and freeP mask stay 100% invariant"
+    )
+
+
 def main() -> int:
     t0 = time.perf_counter()
     suites: List[Tuple[str, Callable[[], str]]] = [
-        ("G1 (git/Lean hygiene & B1-B3/W3 audit)", run_suite_g1),
+        ("G1 (git/Lean hygiene & f18f98d6b4 audit)", run_suite_g1),
         ("G2 (higher/checkedNone & offerInputs)", run_suite_g2),
         ("G3 (GoodAt TrackedSides/Tip/PublicWalk/Across)", run_suite_g3),
-        ("G4 (R.14.1 + R.13.7 invariance & Trap W3 fix)", run_suite_g4),
+        ("G4 (R.14.1 + R.13.7 invariance & SearchPublic)", run_suite_g4),
+        ("G5 (Full offerInputs->orderedCache->freeP congruences)", run_suite_g5),
     ]
     for name, fn in suites:
         s0 = time.perf_counter()

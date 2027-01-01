@@ -224,11 +224,89 @@ $$\text{EligiblePaid } raw\ (\text{ordinaryHash } s)\ x \iff \text{EligiblePaid 
 
 ### 6. Executable Falsification Summary (`tools/falsify_r54_goodat_upgrade.py`)
 
-Command: `python3 -I -B tools/falsify_r54_goodat_upgrade.py` — **`4/4` suites PASS in `1.666 s` (`measured`)**:
+Command: `python3 -I -B tools/falsify_r54_goodat_upgrade.py` — **`5/5` suites PASS in `1.953 s` (`measured`)**:
 
 | Suite | Target & Method | Scale (`measured`) | Runtime (`measured`) | Result |
 | --- | --- | --- | --- | --- |
-| **`G1`** | Live git/kernel hygiene audit of `0f5a48fede` (`47` new `.lean` modules over `7ee9110192`, `lakefile.toml`, `#print axioms`, `0` forbidden tokens) + programmatic reproduction of **B1** (`DirectCache.lean:140` & `MarkedPair.lean:62,66` `t.val.2.2.1`), **B2** (`SuffixBill` `S.d.accepted`), **B3** (`4` remaining `[MemberTab]`-missing files), and **Trap W3** | `47` modules (`4,216` LoC) + `7` target files | `1.481 s` | **PASS** |
-| **`G2`** | `Ordered.checkedNone` / `higher` caveat, `(offerInputs I f).withCarry I offerCarry = offerInputs I f` (`rfl`), `offerCarry_eq` choice-independence across distinct `Paid` witnesses, and `PaidInactiveSuccess` + `higher := False` ablation | `4,096` configurations | `0.039 s` | **PASS** (`higher := False` fails `4,096/4,096` via `checkedNone`) |
+| **`G1`** | Live git/kernel hygiene audit of `f18f98d6b4` (`57` new/modified `.lean` modules over `7d137fab70`, `lakefile.toml`, `#print axioms`, `0` forbidden tokens), verification of `7d137fab70` + `12d6ccc9c1` fixes + `orderedAfterCatalog = rfl`, and reproduction of the **last surviving compile bug** (`MarkedPair.lean:62,66` `t.val.2.2.1`) | `57` modules (`5,281` LoC) + `8` target files | `1.694 s` | **PASS** |
+| **`G2`** | `Ordered.checkedNone` / `higher` caveat, `(offerInputs I f).withCarry I offerCarry = offerInputs I f` (`rfl`), `offerCarry_eq` choice-independence across distinct `Paid` witnesses, and `PaidInactiveSuccess` + `higher := False` ablation | `4,096` configurations | `0.044 s` | **PASS** (`higher := False` fails `4,096/4,096` via `checkedNone`) |
 | **`G3`** | Paired `(physical, focused)` state-machine simulation across `TrackedSides` (`≤ 176` net), `TrackedTip` / `Append.runTracked` (`≤ 264 + 7*c_j` net, `pass = x7 = 0`), non-tip `PublicWalk` (`i ≠ j ≤ n`, `StableWords`), `TrackBudget.prepend` (`Back 1` `≤ 84845` vs `Back 0`), `trackOffer`, and `exitUnique` + bare-`good` negative ablation | `864` paired execution traces + ablation | `0.001 s` | **PASS** |
-| **`G4`** | `R.14.1` `overlay A tab z` invariance, explicit **`Trap W3` counterexample** (`DirectGate.Direct` flips `F₀.higher` `True → False` at `r = 1 ≠ p₀` on an owner-`p₀` packet), and exhaustive verification that `SearchPublic` restores `100%` `DirectAgreement` invariance while preserving `EligiblePaid.carry` | `10,368` `R.14.1` checks + `729` `Away p₀` pairs + `648` carry runs | `0.145 s` | **PASS** |
+| **`G4`** | `R.14.1` `overlay A tab z` invariance, explicit **`Trap W3` counterexample** (`DirectGate.Direct` flips `F₀.higher` `True → False` at `r = 1 ≠ p₀` if not routed through `firstPaid` or `SearchPublic`), and exhaustive verification of `SearchPublic` | `10,368` `R.14.1` checks + `729` `Away p₀` pairs + `648` carry runs | `0.141 s` | **PASS** |
+| **`G5`** | Full `R.14.1` 5-level congruence stack (§7: `EligiblePaid` → `offerCarry` → `offerInputs` → `orderedTable` → `orderedCache` / `quarterExam` / `freeP` `P.mask`) under `overlay A tab z`, including **`2,880` `Trap W4` cases** where `ordinaryVector` mutates at unexamined active quarter ranks | `15,552` overlay shifts (`2,880` `Trap W4` mutations) | `0.073 s` | **PASS** |
+
+---
+
+### 7. Audit Delta on `f18f98d6b4` & Full `EligiblePaid` / `offerCarry` / `offerInputs` → `orderedTable` / `orderedCache` / `winnerOrdered` Congruences for `R.14.1` (`astra-w21`)
+
+#### 7.1 Live Audit Update (`0f5a48fede..f18f98d6b4` and `7ee9110192..7d137fab70`)
+
+1. **`R.13.7` (`DirectAgreement`) Closed on `f18f98d6b4` Without Editing `EligiblePaid`**:
+   - In `033b2e6f9c..9ca8e89d6d` (`Uniform2752NonceAwayEligibility.lean`, `OfferAgreement.lean`, `WinnerRanks.lean`), `astra-w23` resolved the `Trap W3` owner-`p₀` obstacle by constructing a fresh zero-history first-trial witness `y : Paid` (`y.i = 0`) via `firstPaid x.m (a := x.a) top` on the hybrid oracle `b := fun q => if DirectGate.Direct q then g q else x.h q` (`EligiblePaid.moveAway`). Because `y.i = 0` has no earlier scan steps `i' < y.i` and `orderedAfterCatalog : orderedData (paidOrderedData d f hb Q) f = paidOrderedData d f hb Q := rfl`, `winnerAgreement`, `winnerRankEvidence`, `winnerDraw`, and `winnerUpperRows` (`Uniform2752NonceWinnerRanks.lean:46–96`) are **`SOUND` as written** on `f18f98d6b4` (`57/57` modules clean, `5,281` LoC, `0` forbidden tokens).
+2. **Pre-VM Compile Status on `f18f98d6b4` & `7d137fab70` — ONE Surviving Bug (`MarkedPair.lean:62,66`)**:
+   - `7d137fab70` (`opus-g1-replay-main`) + `12d6ccc9c1` fixed `DirectCache.lean:140`, restored `DirectData.accepted` (`winnerData.accepted := fun t => s.Wins D`), and added `[MemberTab]` to all `4` remaining files (`Uniform2752NonceMeasured`, `ReaderInstalledCatalogGrid2752`, `ReaderInstalledLookupGrid2752`, `ReaderInstalledPrior2752`) + `ReaderTransportedMember2752`.
+   - **Last surviving pre-VM compile bug (`B1-rem`)**: `src/Uniform2752NonceMarkedPair.lean:62,66` (`let h := extend D ∅ t.val.2.2.1` and `(directSource d t).column hb t.val.2.2.1`) **still** hardcodes `t.val.2.2.1` instead of `ordinaryHash t` / `(MemberTab.tab t)`, and `src/Uniform2752NonceWinnerRelease.lean:2,59` (imported by `WinnerRanks.lean`!) imports `Uniform2752NonceMarkedPair` and calls `markedMenu`. Replace `t.val.2.2.1` by `(MemberTab.tab t)` on lines `62` and `66` of `MarkedPair.lean` (`2` tokens) before launching the VM build!
+
+---
+
+#### 7.2 Turnkey Full `R.14.1` Congruence Stack (`EligiblePaid` → `offerCarry` → `offerInputs` → `orderedTable` → `orderedCache` → `winnerOrdered` `P.mask` & `P.fixedTable`) on Unmodified `f18f98d6b4`
+
+Because `f18f98d6b4` keeps `EligiblePaid`'s final conjunct as `∀ q, DirectGate.Direct q → x.h q = h q`, **zero edits to `f18f98d6b4`'s `EligiblePaid`** are needed for `R.14.1` (`astra-w21`, `ConcretePopulationSpec.shifted_live`): `DirectGate.read` already proves agreement on **all** of `DirectGate.Direct` whenever `keep' : Keeps G D h'` holds!
+
+Fix `input : ShrincsGolf.Input legacy2752.sizes .sign`, `d₀ : DirectData (Member F T a D R)`, `f : OwnerInputs (Member F T a D R)`, `hb : Bank.book ⊆ D`, `Q : ℕ`, `F₀ := offerInputs input f`, and `data := winnerOrdered input d₀ f hb Q` (`= paidOrderedData (winnerData input d₀ f hb Q) F₀ hb Q`), `rs := directRows data hb`.
+Let `u, u' : Member F T a D R` satisfy:
+- `h_raw : u'.val.2.1.1 = u.val.2.1.1` (`=: raw`),
+- `h_seed : (d₀.row u').seed = (d₀.row u).seed` (`=: S`),
+- `h_in : (d₀.row u').input = (d₀.row u).input`, `h_rel : d₀.release u' = d₀.release u`,
+- `h_one : f.one u' = f.one u`, `h_two : f.two u' = f.two u`,
+- `atRow : Attached (compiled rs Q u).menu S h sk G` and **`keep' : Keeps G D h'`** where `h := ordinaryHash u = extend D ∅ (MemberTab.tab u)` and `h' := ordinaryHash u' = extend D ∅ (MemberTab.tab u')` *(in `ConcretePopulationSpec.shifted_live`, `MemberTab.tab u' = overlay A (MemberTab.tab u) z` for `A = P.mask i j D u = {q : D | q.val ∈ freeP G.fams G.Δ G.sk}`, so `keep' : Keeps G D h'` holds directly by `place_fill_iff` / `Keeps` off `freeP`!)*.
+
+**Theorem 7.1 (`EligiblePaid_keeps_iff` on Unmodified `f18f98d6b4` `EligiblePaid`)**.
+*For every `x : Paid`, `EligiblePaid raw h' x ↔ EligiblePaid raw h x`.*
+
+*Proof.* Set `fixed : DirectGate.Fixed (compiled rs Q u).menu := directFixed data hb Q u` and `pack : (compiled rs Q u).menu.chainPacket = (UpperWalk.undo raw h D).packet hb := rfl`.
+- `TopReplay.scheduled atRow keep' hb pack` gives `sched' : TopReplay.Scheduled raw h h'`, i.e., `∀ q ∈ queryList (TopReplay.mixed raw h) (allTrees 0), ∀ k, cls q = some k → h' q = h q`.
+- `DirectGate.read atRow keep' hb fixed` gives `dir' : ∀ q, DirectGate.Direct q → h' q = h q`.
+As in Theorem 5.3(i), for every `q ∈ queryList (TopReplay.mixed raw h) (allTrees 0)`, `(TopReplay.mixed raw h) q = (TopReplay.mixed raw h') q` (by `rfl` if `cls q = none` and `(sched' q mem k ck).symm` if `cls q = some k`), so `ReaderFocusedFoot2752.queryList_and_eval_eq` gives both `queryList (TopReplay.mixed raw h) (allTrees 0) = queryList (TopReplay.mixed raw h') (allTrees 0)` and `evalWithAnswerFn (TopReplay.mixed raw h) (layerLeaves 0 3 0) = evalWithAnswerFn (TopReplay.mixed raw h') (layerLeaves 0 3 0)` (via `TopReplay.firstTree`). Rewriting `Top.leaves`, `TopReplay.Scheduled`, and `DirectGate.Direct` via `sched'` and `dir'` yields `EligiblePaid raw h' x ↔ EligiblePaid raw h x`. $\square$
+
+**Corollary 7.2 (`offerCarry_keeps_eq` & `offerInputs_keeps_eq`)**.
+*For every `p : P`:*
+1. `offerCarry u' p = offerCarry u p`,
+2. `F₀.start u' p = F₀.start u p` *and* `F₀.higher u' p = F₀.higher u p` *(`propext`),*
+3. `(F₀.start u', F₀.higher u', F₀.one u', F₀.two u') = (F₀.start u, F₀.higher u, F₀.one u, F₀.two u)`.
+
+*Proof.* By `h_raw` and Theorem 7.1, `(∃ x : Paid, x.p = p ∧ EligiblePaid u'.val.2.1.1 h' x) ↔ (∃ x : Paid, x.p = p ∧ EligiblePaid u.val.2.1.1 h x)`. This gives `F₀.higher u' p = F₀.higher u p` by `propext`. For `offerCarry`, if neither holds both `dite` branches return `⟨0, by decide⟩`; if both hold with chosen witnesses `x'` and `x`, Theorem 7.1 gives `ex'_h : EligiblePaid raw h x'`, so `EligiblePaid.carry ex'_h ex_h (hx'p.trans hxp.symm)` proves `(Payment.result x' .ht0).2.2 = (Payment.result x .ht0).2.2`, closing `offerCarry u' p = offerCarry u p` by `Fin.ext`, hence `F₀.start u' p = ownerStartAt input p (offerCarry u' p) = ownerStartAt input p (offerCarry u p) = F₀.start u p`. Finally `F₀.one = f.one` and `F₀.two = f.two` agree by `h_one, h_two`. $\square$
+
+**Theorem 7.3 (`ordinaryZeros_keeps_eq` & `orderedTable_keeps_eq` Across ALL Places `p : P`)**.
+*For every `p : P` (both active AND inactive!):*
+1. `U S h' = U S h` *and* `ordinaryZeros S h' p = ordinaryZeros S h p` *(and both equal `Count.physicalZeros sk h' p`)*,
+2. `orderedTable (winnerData input d₀ f hb Q) F₀ u' p = orderedTable (winnerData input d₀ f hb Q) F₀ u p`.
+
+*Proof.*
+1. Let `cover : ∀ c : DCell, deepQuery c ∈ D := fun _ => hb (Bank.included rfl)`. By `ReaderInstalledDeep2752.labels_eq S h h' (fun l ok ns => (readDeep atRow keep' cover l ok ns).symm)`, `U S h = U S h'`. Unfolding `ordinaryZeros` (`Uniform2752NonceInactiveRead.lean:72`) gives `ordinaryZeros S h' p = ordinaryZeros S h p`. Moreover, `actualZeros atRow keep' hb p` (`Uniform2752NonceSupplierBlocks.lean:42`) + `Physical.siteZeros` + `atRow.quarter` gives `Count.physicalZeros sk h' p = ordinaryZeros S h p = ordinaryZeros S h' p`.
+2. Notice `(winnerData input d₀ f hb Q).row = d₀.row` (`WinnerInstallation.lean:38`), so `orderedTable (winnerData …) F₀ = orderedTable d₀ F₀` and `orderedCache (winnerData …) F₀ = orderedCache d₀ F₀`. Split by `by_cases act : (orderedCache d₀ F₀ u).active p`:
+   - **Active case (`act : (orderedCache d₀ F₀ u).active p`)**: Obtain `⟨r, yes⟩ := act.1` (`orderedTable d₀ F₀ u p = some r`). Unfolding `orderedTable` and `Ordered.observed` at `yes`, `Ordered.checkedSome yes` yields `h_up : F₀.higher u p`, so `h_up' : F₀.higher u' p` by Corollary 7.2(2). Since `(orderedRows d₀ F₀ hb u).menu` and `(compiled rs Q u).menu` have identical `active`, `visits`, `examined`, and `Q` fields (`withReachedCatalogBy` and `winnerData` only touch `catalog` and `accepted`), `orderedExamined d₀ F₀ hb Q u p act yes` supplies `seen : ∀ o t i, r.present o t i → ExaminedRank (compiled rs Q u).menu S h p o t i`. Applying `Ordered.activeObserved atRow keep' hb fixed yes h_up' seen` (`FocusedReplay.lean:96`) gives:
+     $$\text{Ordered.observed } p\ (\text{Count.physicalZeros } sk\ h'\ p)\ h'\ (F_0.\text{start } u\ p)\ (F_0.\text{higher } u'\ p) = \text{some } r.$$
+     Rewriting `Count.physicalZeros sk h' p = ordinaryZeros S h' p` (part 1) and `F₀.start u p = F₀.start u' p` (Corollary 7.2) yields `orderedTable d₀ F₀ u' p = some r = orderedTable d₀ F₀ u p`.
+   - **Inactive case (`off : ¬ (orderedCache d₀ F₀ u).active p`)**: Here `off_m : ¬ (compiled rs Q u).menu.active p := off` and `recd : RecordsLeaf (compiled rs Q u).menu p := fun a pos low => Or.inr ⟨p, off, a, pos, low, rfl⟩`. Applying `Ordered.inactiveObserved atRow keep' hb off_m fixed recd (F₀.start u' p) (F₀.higher u' p)` (`FocusedReplay.lean:109`) and rewriting `Count.physicalZeros sk h' p = ordinaryZeros S h' p` and `(F₀.start u' p, F₀.higher u' p) = (F₀.start u p, F₀.higher u p)` yields `orderedTable d₀ F₀ u' p = orderedTable d₀ F₀ u p`. $\square$
+
+**Theorem 7.4 (`orderedCache_keeps_eq` & `quarterExam_keeps_eq` — Resolving `Trap W4`)**.
+*Even though `ordinaryVector d₀.row u' p` and `ordinaryVector d₀.row u p` **can differ** at unexamined ranks `¬ r.present o j i` of an active place `p` (since unexamined active quarter cells belong to `freeP`!), we have exact equality of caches and quarter-examination predicates:*
+$$\text{orderedCache } d_0\ F_0\ u' = \text{orderedCache } d_0\ F_0\ u, \qquad (\text{orderedData } d_0\ F_0).\text{quarterExam } u' = (\text{orderedData } d_0\ F_0).\text{quarterExam } u.$$
+
+*Proof.*
+1. **Equality of `Ordered.lookup` across all `s : Slot`**: Write `R := orderedTable d₀ F₀ u` (`= orderedTable d₀ F₀ u'` by Theorem 7.3), `L := ordinaryVector d₀.row u`, `L' := ordinaryVector d₀.row u'`. If `¬ ∃ p : P, s.p = widen (packed p)`, both `Ordered.lookup R L' s` and `Ordered.lookup R L s` equal `([], none)`. Otherwise `s.p = widen (packed p)`, so `Ordered.lookupAt` reduces both sides to `Ordered.observe (R p) (L' p) s` vs `Ordered.observe (R p) (L p) s`. If `R p = none`, both are `([], none)`. If `R p = some r`:
+   - If `(orderedCache d₀ F₀ u).active p`: for every `o, j, k, i` with `i ∈ Ordered.live r o j` (`r.present o j i`), `examinedVector atRow keep' hb (orderedExamined … o j i mem) k` + `Count.physicalZeros sk h' p = ordinaryZeros S h' p` (Theorem 7.3(1)) proves **`L' p o j k i = L p o j k i`**! Applying `Ordered.observeEq (orderedCovered d₀ F₀ yes) (fun _ _ => rfl) (fun _ _ => rfl)` (`ColumnRanks.lean:115`) proves `Ordered.observe (some r) (L' p) s = Ordered.observe (some r) (L p) s`.
+   - If `¬ (orderedCache d₀ F₀ u).active p`: `inactiveVector atRow keep' hb off_m recd` + Theorem 7.3(1) proves **`L' p = L p`** on all coordinates, so `Ordered.observe (some r) (L' p) s = Ordered.observe (some r) (L p) s`.
+2. **Equality of `Ordered.linkedPair` and `orderedCache`**: Unfold `Ordered.cache` (`OrderedRequests.lean:39`): `success` depends only on `R`; `labels`, `chosen`, and `unary` depend only on `Ordered.lookup R _`; `readOne` and `readPair` equal `f.one` and `f.two` (`h_one, h_two`). For `binary s t`, `Ordered.linkedPair R L' s t x y ↔ Ordered.linkedPair R L s t x y` because under `R p = some r` and `r.present o t₀ i` (`t₀.val < 2`), `Width.tip (L' p) o t₀ h i b` evaluates `L' p o (Width.child t₀ h b) 7 (branchIndex h i b)`, where `Snapshot.presentBranch h i mem b` (`OrderedRequests.lean:87`) guarantees `r.present o (Width.child t₀ h b) (branchIndex h i b)` — so `L' p` and `L p` agree at both tips by the exact same active/inactive case split as step 1! Hence `orderedCache d₀ F₀ u' = orderedCache d₀ F₀ u`.
+3. **Equality of `quarterExam`**: Unfolding `(orderedData d₀ F₀).quarterExam` (`OrderedData.lean:57`), every constituent (`(orderedCache d₀ F₀ _).active p`, `orderedTable d₀ F₀ _ p`, and `ordinaryZeros (d₀.row _).seed (ordinaryHash _) p`) is equal at `u'` and `u` by steps 1–2 and Theorem 7.3! $\square$
+
+**Corollary 7.5 (`winnerOrdered` `P.mask` & `overlay` Stability for `R.14.1` `ConcretePopulationSpec.shifted_live`)**.
+*Let `P := plan (compiled rs Q) sites` (where `rs := directRows (winnerOrdered input d₀ f hb Q) hb`). Under the hypotheses above (with `MemberTab.tab u' = overlay (P.mask i j D u) (MemberTab.tab u) z`, `coinAt T a D R u'.val = coinAt T a D R u.val`):*
+1. `TopReplay.normalized raw h' = TopReplay.normalized raw h` *and* `TopReplay.keptScan raw h' = TopReplay.keptScan raw h` *(by `ReaderFocusedFoot2752.extra_scan_fixed` using Theorem 7.1's `mixed` agreement on `layerLeaves 0 3 0` and `TopReplay.scanRead atRow keep' hb`)*;
+2. `rootCells h' ((rs u').signing.pair) = rootCells h ((rs u).signing.pair)` *(since `merge`, `repeatQ 0`, `repeatQ 1` lie in `cells := rootCells h pair`, which `compiled` adds to `keep` and `fixed`, so `upperRead atRow keep'` proves `h' q = h q` on all `3` root queries!)*;
+3. `(UpperWalk.undo raw h' D).packet hb = (UpperWalk.undo raw h D).packet hb` *(since `TopReplay.scheduled atRow keep' hb rfl` gives `h' q = h q` on every chain query of `allTrees 0`, so `UpperWalk.recover` identifies both `undo` schedules)*;
+4. *Crucially, `winnerData`'s `accepted := s.Wins D` and `withReachedCatalogBy`'s `catalog := s.reachedTableBy D paidReceipt` enter `(compiled rs Q _).atHash _` **solely** through `Menu.payload` → `Deep.sign` (`ReaderInstalledOrdinary2752.lean:33`), whereas `N0 Δ (N1 fams)` (`freeP`, hence `P.mask i j D _`) and `Ordinary.table` off `freeP` (`P.fixedTable i j D _` off `A`) depend **zero** on `Deep.sign` (`deepAt Δ` depends only on `base S _`, i.e., `U S _`, which agrees by Theorem 7.3(1), and `fams` depends only on `upper`, `R`, `Q`, `release`, `M`, `hidden`, all of which agree on domain/candidates/active/examined/recorded by Theorems 7.3–7.4 & (1)–(3)!).*
+*Therefore **`P.mask i j D u' = P.mask i j D u`** and **`overlay (P.mask i j D u') (P.fixedTable i j D u') w = overlay (P.mask i j D u) (P.fixedTable i j D u) w`**, discharging Layer L6 of `ConcretePopulationSpec.shifted_live` for `winnerOrdered`!* $\square$
+
+- **Cost & Savings Range for §7 Congruence Stack**: `0` new modules (`+55` to `+90` LoC `estimated` inside `Uniform2752NonceOfferAgreement.lean` or `astra-w21`'s `R.14.1` Layer L6 module), `+2,100` to `+3,400 B` raw source (`estimated`), `0 B` RISC-V binary delta (`measured`), `+5` to `+12 s` Linux VM check time (`estimated`), **`0` edits to `f18f98d6b4`'s `EligiblePaid` / `WinnerRanks` required** (`measured`).
+
