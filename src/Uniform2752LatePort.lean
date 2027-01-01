@@ -13,7 +13,7 @@ import Uniform2754ChainPrefixProofLeanOnly6U32QuickTotal
 import Uniform2754ChainPrefixProofLeanOnly6U64QuickTotal
 import LateDirectChecked
 import Uniform2754ChainLateProofDpWeightedClose
-import Uniform2754ChainLateProofDpIncompleteClosed
+import Uniform2752LateProductFastDP
 import Uniform2752LocalFourHM1Caps
 
 /-!
@@ -26,7 +26,7 @@ Port of `docs/reduction/LatePort2752.md` (the late input of EndToEnd2752 §3).
 * `lo2752`: the same against `directTicks`, through `Six.early`.
 * `lateDirect2752`: `pooled direct ≤ 723609753` (`Six.weighted`).
 * `lateBatched2752`: `Edge.late * 10^6 ≤ batchedTargets.late` (`weightedLate` with
-  `weightedIncompleteClosed`).
+  `weightedIncompleteFastDP`).
 * `lateSum2752`: `lateSum ≤ 1144` (`batched_late_le_cap`), the Fold input with L = 1144.
 
 Neither `Uniform2753Early`, `Uniform2753ThroughSix` nor `Uniform2753Tail` is imported.
@@ -94,7 +94,7 @@ theorem lateDirect2752 : Late.Rows.pooled Late.direct ≤ 723609753 :=
   Late.Rows.Six.weighted Late.Rows.Six.lo2752
 
 theorem lateBatched2752 : Edge.late * 10^6 ≤ batchedTargets.late :=
-  Late.Rows.weightedLate lateDirect2752 Late.Rows.weightedIncompleteClosed
+  Late.Rows.weightedLate lateDirect2752 Late.Rows.weightedIncompleteFastDP
 
 theorem lateSum2752 : lateSum ≤ 1144 := by
   have cap : batchedTargets.late ≤ 1144 := by
