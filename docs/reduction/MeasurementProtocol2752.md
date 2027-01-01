@@ -194,3 +194,29 @@ The archive lacks Assembly2752Limits, and the source review alone
 cannot certify any client. Count the 86.92 CPU
 second sensitivity only as an alternative to I3. Recheck the ancestry
 after packaging, including generated imports, for both arms.
+
+## 11.10 · Submission syntax inventory
+
+W17 owns the inventory. Work from the complete proposed submission,
+including additional suppliers and generated files. For each custom
+elaborator, macro or syntax declaration, record the source revision,
+defining command, uses, importing clients and the declarations
+needed after replacement. Check command variants and local notation
+in context. Separate comments, ordinary library syntax and quoted
+text from active declarations. Repeat after bundling and pruning.
+
+The initial example is Uniform2754ChainRadiusProofJointPropose22
+at 1c37db3f2. The term elaborator terminalWords calls forecast,
+which uses the partial computation through layer and stock. Trace
+both the command and its clients. Moving only the declaration out of
+a file still leaves its invocations unresolved. A proposal can be
+produced outside the submitted sources if the ordinary Lean consumer
+checks all required facts independently. Preserve those checks.
+Account for any replacement data, evaluator, proof code and imports.
+
+Pass when the entire packaged reach contains zero custom elaborators,
+macros or syntax declarations and zero remaining uses of removed
+commands. Record source hashes and all affected downstream checks,
+including the standard axiom reports, queue build, export and replay.
+Report size, time and peak deltas against the same roots. The
+inventory is pending and has no separate saving.

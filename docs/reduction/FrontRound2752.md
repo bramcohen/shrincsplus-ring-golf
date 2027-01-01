@@ -1,7 +1,7 @@
 # Parallel ceiling division of packed main terms
 
 Combine [FrontMass2752](FrontMass2752.md) at 539aa25c2 with the
-post-rounding sums of W21.105 at 0612043c3. Use width 288 for
+post-rounding sums of W21.105 at 0612043c3 on bramcohen/astra-w21-measure. Use width 288 for
 both the input and the result. The following arithmetic replaces
 per-field division and repacking. The denominator is the same
 within a walk, even though the numerators differ.

@@ -63,7 +63,7 @@ def check(manifest):
     assert all(steps[k][3] in ('2','6') for k in runs)
     pending = sum(steps[k][3]=='2' for k in runs)
     assert f'**Run checks pending** {pending} of {len(runs)} ' in census
-    assert len(runs)==124 and sum(int(k.split('.')[0])<10 for k in runs)==54
+    assert len(runs)==125 and sum(int(k.split('.')[0])<10 for k in runs)==54
     assert f'**{len(steps)} steps**' in census and f'These {len(options)} options' in appendix
 
     def total(prefix, column):
