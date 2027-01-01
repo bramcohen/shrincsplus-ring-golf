@@ -142,13 +142,27 @@ theorem initial_digitK (X W : ℕ → ℕ) (hX : ∀ c < 34, X c ≤ growth 11)
   rw [digit1280_eq]
   simpa only [sum_singleton] using v
 
+/-- 8-bit arrival block price (`0..255`, supporting all loads `q ∈ 29..45` where `max_block = 159`). -/
+def block8 (a : Raw) (z : ℕ) (g : Fin 4) : ℕ := Raw.read block8 as 8 (4 * z + g.val)
+
+def tariff8 (a : Raw) := UnionLaw.Certified.tariff (block8 a) a.fee a.guard a.front
+
+theorem block8_eq (a : Raw) (z : Fin 11) (f : Fin 8) :
+    (tariff8 a).blockPrice z f = block8 a z.val (Tariff.group f) :=
+  UnionLaw.Certified.block8_eq ..
+
+def Valid8 (a : Raw) :=
+  (∀ z : Fin 11, ∀ g, block8 a z.val g ≤ 255) ∧
+  (∀ i : Fin 44, a.fee i.val ≤ 2 ^ 88) ∧
+  ∑ i, a.front i ≤ 2 ^ 224
+
 def slotsK (k : Fin 3) (a : Raw) (j : ℕ) (z : Fin 11) :=
-  (a.tariff.rates k).slots a.tariff.initial j z
+  ((tariff8 a).rates k).slots (tariff8 a).initial j z
 
 def pieceK (k : Fin 3) (a : Raw) (j : ℕ) (z : Fin 11) (up : Bool) (limit : ℕ)
     (special head : Bool) (f : Fin 8) (V : PackedState) (c : ℕ) (u : Part) (d : Bool) :=
   let o := selectBoxK k z (bookK k z u)
-  let p := a.block z.val (Tariff.group f)
+  let p := block8 a z.val (Tariff.group f)
   let P := revPack (a.price j z special head u d) 16
   if P = 0 then 0 else
     dot (layer o.T o.M o.d up (exitLimitK k z limit) p) (V (carry u) (flag f d)) c (toCount z) * P
@@ -164,15 +178,15 @@ def stepK (k : Fin 3) (a : Raw) (j : ℕ) (z : Fin 11) (up : Bool) (limit : ℕ)
 
 def laneCostK (k : Fin 3) (a : Raw) (z : Fin 11) (limit : ℕ) (i : FirstState)
     (u : Part) (h : FirstState) (D : Miss) :=
-  cost z (Tariff.support k z) (a.tariff.blockPrice z) i h
+  cost z (Tariff.support k z) ((tariff8 a).blockPrice z) i h
     (univ.filter (localCap k limit z i h)) (bookK k z u) D
 
 def kernelAtK (k : Fin 3) (a : Raw) (z : Fin 11) (up : Bool) (limit : ℕ) (i : FirstState)
     (b : Arm) (h m : ℕ) :=
   let o := selectBoxK k z (bookK k z b.1)
-  directedLane o.T o.M o.d up (exitLimitK k z limit) (a.block z.val (Tariff.group i.2)) i.1.val h m
+  directedLane o.T o.M o.d up (exitLimitK k z limit) (block8 a z.val (Tariff.group i.2)) i.1.val h m
 
-theorem lane_boundK (k : Fin 3) (a : Raw) (z : Fin 11) (v : a.Valid) (up : Bool) (limit : ℕ)
+theorem lane_boundK (k : Fin 3) (a : Raw) (z : Fin 11) (v : Valid8 a) (up : Bool) (limit : ℕ)
     (i : FirstState) (hi' : i.1.val < fromCount z) (b : Arm) (h m : ℕ)
     (hh : h < toCount z) (hm : m < 16) :
     kernelAtK k a z up limit i b h m ≤ 2 ^ 322 ∧
@@ -182,14 +196,14 @@ theorem lane_boundK (k : Fin 3) (a : Raw) (z : Fin 11) (v : a.Valid) (up : Bool)
   have box := supportedBookK k z _ ok
   obtain ⟨l, r, _, height, old⟩ := shapesK k z (bookK k z b.1)
   have heq : (destination i b h).1.val = h := rowIndex_val _ _ (by omega)
-  have pr : a.tariff.blockPrice z i.2 ≤ 120 := by
-    rw [block_eq]
+  have pr : (tariff8 a).blockPrice z i.2 ≤ 255 := by
+    rw [block8_eq]
     exact v.1 z _
-  have e := box.extract up (effLimit k z limit) (a.tariff.blockPrice z) i (destination i b h) m
+  have e := box.extract up (effLimit k z limit) ((tariff8 a).blockPrice z) i (destination i b h) m
     (by rw [l]; exact hi') (by rw [r, heq]; exact hh) hm pr
     (fun ge => Nat.lt_succ_iff.mp (hi'.trans_le (old ge))) ok
   dsimp only at e
-  rw [heq, block_eq] at e
+  rw [heq, block8_eq] at e
   have hfilt : univ.filter (localCap k limit z i (destination i b h)) =
       univ.filter (localCap 1 (effLimit k z limit) z i (destination i b h)) := by
     ext u
@@ -246,7 +260,7 @@ def armActionK (k : Fin 3) (a : Raw) (j : ℕ) (z : Fin 11) (limit : ℕ) (speci
       r (carry b.1) (destination i b h)) *
     ((a.price j z special head b.1 b.2 m : ℚ) / 2 ^ (352 + extra special))
 
-theorem stepK_bounds (k : Fin 3) (a : Raw) (j : ℕ) (z : Fin 11) (v : a.Valid) (hj : j ≤ 35)
+theorem stepK_bounds (k : Fin 3) (a : Raw) (j : ℕ) (z : Fin 11) (v : Valid8 a) (hj : j ≤ 35)
     (up : Bool) (limit : ℕ) (special head : Bool) (t : ℕ) (ht : t ≤ 10)
     (V : PackedState) (r : StatePrice) (tr : Tracks up t (toCount z) V r)
     (f : Fin 8) (c : ℕ) (hc : c < fromCount z) :
@@ -361,7 +375,7 @@ def bonusK (k : Fin 3) (a : Raw) (j : ℕ) (z : Fin 11) (limit : ℕ) (i h : Fir
   let s := slotsK k a j z
   laneCostK k a z limit i (.inl none) h D * s.freeWeight D +
     ∑ b ∈ Tariff.support k z, s.force b *
-      (cost z (Tariff.support k z) (a.tariff.blockPrice z) i h
+      (cost z (Tariff.support k z) ((tariff8 a).blockPrice z) i h
         (univ.filter (localCap k limit z i h)) (some b) D * s.weight D)
 
 theorem sum_markK (k : Fin 3) (a : Raw) (j : ℕ) (z : Fin 11) (limit : ℕ) (head : Bool)
@@ -385,8 +399,8 @@ theorem sum_markK (k : Fin 3) (a : Raw) (j : ℕ) (z : Fin 11) (limit : ℕ) (he
     · simp only [rowPayK, if_pos ok, Raw.paid, Raw.charge, if_pos hb, Option.isSome_some,
         Bool.and_self, if_true, extra, carry, laneCostK, bookK, forcedBookK]
       rw [show 352 + 231 = 583 by decide, a.force_paid j z D]
-      change _ * (a.tariff.initial.force j (Front.slot z b) * _) * _ =
-        a.tariff.initial.force j (Front.slot z b) * (_ * _) * _
+      change _ * ((tariff8 a).initial.force j (Front.slot z b) * _) * _ =
+        (tariff8 a).initial.force j (Front.slot z b) * (_ * _) * _
       ring
     · simp [rowPayK, Raw.paid, Raw.charge, bookK, forcedBookK, hb]
 
@@ -432,7 +446,7 @@ theorem exact_rowK (k : Fin 3) (a : Raw) (j : ℕ) (z : Fin 11) (limit : ℕ) (s
   split
   · rw [sum_comm]
     simp_rw [sum_rowsK]
-    have law : (slotsK k a j z).law = table z (Tariff.support k z) (a.tariff.blockPrice z) := rfl
+    have law : (slotsK k a j z).law = table z (Tariff.support k z) ((tariff8 a).blockPrice z) := rfl
     rw [plain _ _ _ _ _ law, modified _ _ _ _ _ law]
     cases special <;> cases head <;>
       simp only [Raw.combine, if_true, Bool.false_eq_true, if_false, add_zero, sum_mul, mul_sum,
@@ -450,7 +464,7 @@ theorem exact_actionK (k : Fin 3) (a : Raw) (j : ℕ) (z : Fin 11) (limit : ℕ)
     armActionK k a j z limit special head i r =
       if special then
         (∑ h, X i h * r true h) + (∑ h, Y i h * r false h) +
-          if head then a.tariff.initial.normal * ∑ h, X i h * r false h else 0
+          if head then (tariff8 a).initial.normal * ∑ h, X i h * r false h else 0
       else ∑ h, X i h * r false h := by
   rw [armActionK_eq]
   simp_rw [exact_rowK]
@@ -486,7 +500,7 @@ def gridBackK (k : Fin 3) (a : Raw) (j : ℕ) (up : Bool) (limit : ℕ) : ℕ �
   | 0 => a.finalPrice up
   | t + 1 => gridUpdateK k a j up limit (previous t) (gridBackK k a j up limit t)
 
-theorem tracksK (k : Fin 3) (a : Raw) (j : ℕ) (v : a.Valid) (hj : j ≤ 35)
+theorem tracksK (k : Fin 3) (a : Raw) (j : ℕ) (v : Valid8 a) (hj : j ≤ 35)
     (up : Bool) (limit t : ℕ) (ht : t ≤ 11) :
     Tracks up t (boundarySize t) (backwardK k a j up limit t) (gridBackK k a j up limit t) := by
   induction t with
@@ -522,7 +536,7 @@ def quoteK (k : Fin 3) (q : ℕ) (a : Raw) (j : ℕ) (up : Bool) (limit : ℕ) :
   digit1280 (series 34 (2 ^ 1280) (digit1280 V) * revPack (initialWeightK k q) 34) 33
 
 theorem quoteK_eq (k : Fin 3) (q : ℕ) (hiq : q ≤ 45) (a : Raw) (j : ℕ)
-    (v : a.Valid) (hj : j ≤ 35) (up : Bool) (limit : ℕ) :
+    (v : Valid8 a) (hj : j ≤ 35) (up : Bool) (limit : ℕ) :
     let V := backwardK k a j up limit 11 false 0
     quoteK k q a j up limit = ∑ c ∈ range 34, digit1280 V c * initialWeightK k q c := by
   intro V
@@ -540,7 +554,7 @@ theorem gridBackK_fold (k : Fin 3) (a : Raw) (j : ℕ) (hj : j ≤ 35) (up : Boo
     (B : Fin 11 → Marked FirstState) (ok : representsK k a j up limit B)
     (t : ℕ) (ht : t ≤ 11) :
     gridBackK k a j up limit t =
-      folded up a.lastCost a.tariff.initial.normal (10 - (j + 1) / 4)
+      folded up a.lastCost (tariff8 a).initial.normal (10 - (j + 1) / 4)
         ((List.ofFn B).drop (11 - t)) := by
   have len : (List.ofFn B).length = 11 := by simp
   induction t with
@@ -569,7 +583,7 @@ theorem gridBackK_fold (k : Fin 3) (a : Raw) (j : ℕ) (hj : j ≤ 35) (up : Boo
 theorem gridBackK_prefix (k : Fin 3) (a : Raw) (j : ℕ) (hj : j ≤ 35) (up : Bool) (limit : ℕ)
     (B : Fin 11 → Marked FirstState) (ok : representsK k a j up limit B)
     (s : FirstRow j) (layers : List.ofFn B = pack s.pre s.head s.tail)
-    (g : s.terminal = a.lastCost) (n : s.normal = a.tariff.initial.normal) :
+    (g : s.terminal = a.lastCost) (n : s.normal = (tariff8 a).initial.normal) :
     gridBackK k a j up limit 11 false =
       roundPrefix up s.terminal s.pre s.head s.tail s.normal s.normal_nonneg := by
   have e : 10 - (j + 1) / 4 = s.tail.length := by
@@ -604,7 +618,7 @@ theorem averageK_eq (k : Fin 3) (q : ℕ) (f : FirstState → ℚ) :
     simp [firstMass, hu]
 
 theorem quoteK_bound (k : Fin 3) (q : ℕ) (hiq : q ≤ 45) (a : Raw) (j : ℕ)
-    (v : a.Valid) (hj : j ≤ 35) (up : Bool) (limit : ℕ) :
+    (v : Valid8 a) (hj : j ≤ 35) (up : Bool) (limit : ℕ) :
     Directed up (200 + (4 + k.val) * q) (averageK k q (gridBackK k a j up limit 11 false))
       (quoteK k q a j up limit) := by
   rw [averageK_eq, quoteK_eq k q hiq a j v hj]
@@ -613,11 +627,11 @@ theorem quoteK_bound (k : Fin 3) (q : ℕ) (hiq : q ≤ 45) (a : Raw) (j : ℕ)
       (Directed.exact_value up ((4 + k.val) * q) (initialWeightK k q c))
 
 theorem bracketK (k : Fin 3) (q : ℕ) (hiq : q ≤ 45) (a : Raw) (j : ℕ)
-    (v : a.Valid) (hj : j ≤ 35) (e p : ℕ)
+    (v : Valid8 a) (hj : j ≤ 35) (e p : ℕ)
     (B : Fin 11 → Marked FirstState) (upper : representsK k a j true e B)
     (lower : representsK k a j false p B)
     (s : FirstRow j) (layers : List.ofFn B = pack s.pre s.head s.tail)
-    (g : s.terminal = a.lastCost) (n : s.normal = a.tariff.initial.normal)
+    (g : s.terminal = a.lastCost) (n : s.normal = (tariff8 a).initial.normal)
     (delta : ℕ) (ok : quoteK k q a j true e ≤ delta + if e = 1 then 0 else quoteK k q a j false p) :
     s.directedCost k q e ≤ (delta : ℚ) / 2 ^ (200 + (4 + k.val) * q) := by
   have h := (quoteK_bound k q hiq a j v hj true e).2
@@ -647,7 +661,7 @@ def sharedPieceK (k : Fin 3) (a : Raw) (j : ℕ) (z : Fin 11) (up : Bool) (limit
   if P = 0 then 0 else
     withGroup f fun g =>
       let o := selectBoxK k z (bookK k z u)
-      quickDot (layer o.T o.M o.d up (exitLimitK k z limit) (a.block z.val g))
+      quickDot (layer o.T o.M o.d up (exitLimitK k z limit) (block8 a z.val g))
         (V (carry u) (flag f d)) c (toCount z) * P
 
 def sharedActionK (k : Fin 3) (a : Raw) (j : ℕ) (z : Fin 11) (up : Bool) (limit : ℕ)
@@ -728,14 +742,14 @@ theorem matrixK_eq (k : Fin 3) (z : Fin 11) (x : Entry) (p e : ℕ) (hp : p ≤ 
     simp [Retained.Clipped.cut, fit, fit']
 
 def familyK (k : Fin 3) (a : Raw) (j p e : ℕ) (z : Fin 11) :=
-  let A := Retained.Clipped.inputs ((a.tariff.rates k).inputs a.tariff.initial j)
+  let A := Retained.Clipped.inputs (((tariff8 a).rates k).inputs (tariff8 a).initial j)
   (A.pieces k j p e z).block
 
 theorem representsK_family (k : Fin 3) (a : Raw) (j p e : ℕ) (hp : p ≤ e) (up : Bool) :
     representsK k a j up (if up then e else p) (familyK k a j p e) := by
   intro z
-  let r := a.tariff.rates k
-  let v := a.tariff.initial
+  let r := (tariff8 a).rates k
+  let v := (tariff8 a).initial
   constructor
   · exact matrixK_eq k z ((slotsK k a j z).ordinary j z) p e hp up
   · change matrix (((Retained.Clipped.inputs (r.inputs v j)).changeAt j z).layer k z p e) up = _
@@ -747,15 +761,15 @@ theorem representsK_family (k : Fin 3) (a : Raw) (j p e : ℕ) (hp : p ≤ e) (u
     · rfl
 
 theorem price_boundK (k : Fin 3) (q : ℕ) (hiq : q ≤ 45) (a : Raw) (j e : ℕ) (hj : j < 36)
-    (v : a.Valid) (delta : ℕ)
+    (v : Valid8 a) (delta : ℕ)
     (ok : sharedQuoteK k q a j true e ≤ delta +
       if e = 1 then 0 else sharedQuoteK k q a j false (MiddleBand.past (fourth k q) e)) :
-    (Retained.Clipped.row (a.tariff.rates k) a.tariff.initial k q e j hj).directedCost k q e ≤
+    (Retained.Clipped.row ((tariff8 a).rates k) (tariff8 a).initial k q e j hj).directedCost k q e ≤
       (delta : ℚ) / Retained.Compact.denom k q := by
   rw [sharedQuoteK_eq, sharedQuoteK_eq] at ok
   let p := MiddleBand.past (fourth k q) e
   have hp : p ≤ e := Finset.sup_le fun u hu => ((mem_filter.mp hu).2 : u < e).le
-  let A := Retained.Clipped.inputs ((a.tariff.rates k).inputs a.tariff.initial j)
+  let A := Retained.Clipped.inputs (((tariff8 a).rates k).inputs (tariff8 a).initial j)
   have hden : (Retained.Compact.denom k q : ℚ) = (2 : ℚ) ^ (200 + (4 + k.val) * q) := by
     unfold Retained.Compact.denom Contacts.Event.width
     rw [pow_add, mul_comm ((2 : ℚ) ^ 200)]

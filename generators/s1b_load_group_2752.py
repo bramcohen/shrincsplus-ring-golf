@@ -114,13 +114,13 @@ def pack_blocks_list(rates_4x44: tuple[tuple[int, ...], ...]) -> list[int]:
         bw = 0
         for g in range(4):
             val = max((rates_4x44[g][4 * z + i] + 31) // 32 for i in range(4))
-            assert 0 <= val < 128, f"block price {val} >= 128 at z={z}, g={g}"
-            bw |= val << (7 * g)
+            assert 0 <= val < 256, f"block price {val} >= 256 at z={z}, g={g}"
+            bw |= val << (8 * g)
         words.append(bw)
     return words
 
 
-def collect_load_data(q: int):
+def collect_load_data(q: int, include_k1_q29: bool = False):
     H1.guard_counts()
     weights = H1.row_weights()
     caps = list(S.caps(q))
@@ -146,7 +146,7 @@ def collect_load_data(q: int):
 
     cells = {}
     for k, u in enumerate(WIDTHS):
-        if (k, q) == (1, 29):
+        if (k, q) == (1, 29) and not include_k1_q29:
             continue
         first = 7 - k
         min_triple = 5 - k
@@ -244,7 +244,7 @@ def collect_load_data(q: int):
             guards_by_e[e] = guards_list
             fidx_by_e[e] = fidx_list
 
-        assert max_unit_bits <= 40, f"unit bits {max_unit_bits} > 40 for k={k}, q={q}"
+        assert max_unit_bits <= 64, f"unit bits {max_unit_bits} > 64 for k={k}, q={q}"
         w = weights[u, q]
         sp = H1.spill(u, q, 34, 19)
         early_val = w * (Fraction(tot_early, denom) + sp)
@@ -260,6 +260,7 @@ def collect_load_data(q: int):
             "first": first,
             "min_triple": min_triple,
             "shift": shift,
+            "unit_bits": max(40, max_unit_bits),
             "n_cases": n_cases,
             "dated_by_e": dated_by_e,
             "blocks_by_e": blocks_by_e,
@@ -774,7 +775,7 @@ def render_arith_lean(q: int, k: int, cell: dict) -> str:
                 h += code << (16 + 11 * z_idx)
             header_words.append(h)
 
-    dict_packed = sum(bw << (28 * idx) for bw, idx in dict_ids.items())
+    dict_packed = sum(bw << (32 * idx) for bw, idx in dict_ids.items())
     headers_packed = sum(h << (126 * idx) for idx, h in enumerate(header_words))
 
     lines = [

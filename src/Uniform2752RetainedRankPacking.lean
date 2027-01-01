@@ -2336,7 +2336,7 @@ theorem dot_sum {ι : Type} (I : Finset ι) (n B : ℕ) (f g : ι → ℕ → �
   rw [e,extract_series _ _ _ small _ (by omega)]
   exact sum_congr rfl fun t _ => cross_at n (f t) (g t)
 
-theorem doubled : 2 * (∑ m ∈ range 15, 120^m * cap m) < 2^322 := by decide +kernel
+theorem doubled : 2 * (∑ m ∈ range 15, 255^m * cap m) < 2^322 := by decide +kernel
 
 open SweepMatrix
 
@@ -2385,7 +2385,7 @@ theorem amounts_band (z : Fin 11) (S : Miss) (f : Option (Fin 4))
   · rintro ⟨a,b,s,exit⟩
     exact ⟨⟨_,a⟩,⟨exit,Nat.le_add_left _ _,b,ok,s⟩,Nat.add_sub_cancel ..⟩
 
-theorem doubled_lane (c p : ℕ) (A : Finset ℕ) (hp : p ≤ 120) (ha : A ⊆ range 15) :
+theorem doubled_lane (c p : ℕ) (A : Finset ℕ) (hp : p ≤ 255) (ha : A ⊆ range 15) :
     2 * (∑ m ∈ A, (p-c).descFactorial m * cap m) < 2^322 := by
   refine lt_of_le_of_lt (Nat.mul_le_mul_left 2 ?_) doubled
   refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg ha (fun _ _ _ => Nat.zero_le _))
@@ -2608,7 +2608,7 @@ theorem LawBox.Valid.lane_order {o : LawBox} {z : Fin 11} {S : Miss} {f : Option
 theorem LawBox.Valid.extract {o : LawBox} {z : Fin 11} {S : Miss} {f : Option (Fin 4)}
     (v : o.Valid z S f) (up : Bool) (e : ℕ) (price : Fin 8 → ℕ)
     (i h : FirstState) (j : ℕ) (hc : i.1.val < o.C) (hh : h.1.val < o.H)
-    (hj : j < 16) (hp : price i.2 ≤ 120) (old : 9 ≤ z.val → i.1.val ≤ 18)
+    (hj : j < 16) (hp : price i.2 ≤ 255) (old : 9 ≤ z.val → i.1.val ≤ 18)
     (ok : ∀ a, f = some a → a ∈ S) :
     let A := univ.filter (localCap 1 e z i h)
     let y := directedLane o.T o.M o.d up (exitLimit z e) (price i.2) i.1.val h.1.val j
@@ -3003,7 +3003,7 @@ theorem block_eq (a : Raw) (z : Fin 11) (f : Fin 8) :
   UnionLaw.Certified.block_eq ..
 
 def Valid (a : Raw) :=
-  (∀ z : Fin 11, ∀ g, a.block z.val g ≤ 120) ∧
+  (∀ z : Fin 11, ∀ g, a.block z.val g ≤ 255) ∧
   (∀ i : Fin 44, a.fee i.val ≤ 2^88) ∧
   ∑ i, a.front i ≤ 2^224
 
@@ -3396,7 +3396,7 @@ theorem lane_bound (v : a.Valid) (up : Bool) (limit : ℕ) (i : FirstState)
   have box := supportedBook z _ ok
   obtain ⟨l,r,_,height,old⟩ := shapes z (book z b.1)
   have heq : (destination i b h).1.val = h := rowIndex_val _ _ (by omega)
-  have pr : a.tariff.blockPrice z i.2 ≤ 120 := by
+  have pr : a.tariff.blockPrice z i.2 ≤ 255 := by
     rw [block_eq]
     exact v.1 z _
   have e := box.extract up limit (a.tariff.blockPrice z) i (destination i b h) m

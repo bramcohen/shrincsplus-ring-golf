@@ -554,7 +554,7 @@ def readBlocksGuards (dict headers : Nat) (idx : Nat) : Nat × Nat :=
   let guards := h % 65536
   let blocks := (List.range 10).foldl (fun a z =>
     let label := (h >>> (16 + 11 * z)) % 2048
-    a + (((dict >>> (28 * label)) % 2 ^ 28) <<< (28 * (z + 1)))) 0
+    a + (((dict >>> (32 * label)) % 2 ^ 32) <<< (32 * (z + 1)))) 0
   (blocks, guards)
 
 def caseIdx (minTriple j : Nat) (b : Bool) : Nat :=

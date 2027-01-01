@@ -65,7 +65,7 @@ theorem dated_le (e j : ℕ) (b : Bool) (t : ℕ) (lo : j + 1 ≤ t)
     D.dated e j b t ≤ D.firstRate e j b :=
   D.firstWindow_le e j b j (if b then 2 else 6) t lo hi
 
-def price (e j : ℕ) (b : Bool) : Tariff := (D.rates e j b).tariff
+def price (e j : ℕ) (b : Bool) : Tariff := tariff8 (D.rates e j b)
 
 def donor (e j : ℕ) (b : Bool) (s i : ℕ) : ℕ :=
   (D.donorRow e j b >>> (26 * (10 * s + i))) % 2 ^ 26
@@ -517,12 +517,12 @@ structure Tables (k : Fin 3) (q z u d : ℕ) (early mid : List Retained.Compact.
     FirstCover.supported k j b → D.TransportSpec k q e j b
   budget_early : ∀ e ∈ MiddleBand.endpoints false (fourth k q), ∀ j < 26, ∀ b,
     FirstCover.supported k j b →
-    (D.rates e j b).Valid ∧
+    Valid8 (D.rates e j b) ∧
     sharedQuoteK k q (D.rates e j b) j true e ≤ Retained.Compact.units e j b early +
       if e = 1 then 0 else sharedQuoteK k q (D.rates e j b) j false (MiddleBand.past (fourth k q) e)
   budget_middle : ∀ e ∈ MiddleBand.endpoints false (fourth k q), ∀ j, 26 ≤ j → j < 36 → ∀ b,
     FirstCover.supported k j b →
-    (D.rates e j b).Valid ∧
+    Valid8 (D.rates e j b) ∧
     sharedQuoteK k q (D.rates e j b) j true e ≤ Retained.Compact.units e j b mid +
       if e = 1 then 0 else sharedQuoteK k q (D.rates e j b) j false (MiddleBand.past (fourth k q) e)
   early_cap : W k q * ((Retained.Compact.total early : ℚ) / Retained.Compact.denom k q +
