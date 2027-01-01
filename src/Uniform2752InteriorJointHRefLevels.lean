@@ -567,6 +567,83 @@ theorem hrefPrices_pay {ι : Type} {g : Family ι} {J : Finset ι} {x : ι → A
           (min 7 (i + z) - min i 7) 0 : ℚ) / SCALE / 26 ^ i := by gcongr
       _ = _ := by field_simp
 
+/-! ### The bill of one column -/
+
+theorem dedup_nodup {α : Type} [BEq α] [LawfulBEq α] :
+    ∀ l : List α, (Uniform2752InteriorBandSieveShortRef.dedup l).Nodup
+  | [] => List.nodup_nil
+  | x :: xs => by
+    unfold Uniform2752InteriorBandSieveShortRef.dedup
+    split
+    · exact dedup_nodup xs
+    · rename_i h
+      refine List.nodup_cons.mpr ⟨fun m => h ?_, dedup_nodup xs⟩
+      exact List.elem_iff.mpr (mem_dedup_sub xs x m)
+
+theorem list_sum_range (f : ℕ → ℕ) : ∀ n, ((List.range n).map f).sum = ∑ i ∈ range n, f i
+  | 0 => rfl
+  | n + 1 => by
+    rw [List.range_succ, List.map_append, List.sum_append, list_sum_range f n, sum_range_succ]
+    simp
+
+theorem filter_map_sum {α : Type} (l : List α) (p : α → Bool) (G : α → ℕ) :
+    ((l.filter p).map G).sum = (l.map fun k => if p k then G k else 0).sum := by
+  induction l with
+  | nil => rfl
+  | cons a l ih =>
+    rw [List.filter_cons]
+    split <;> simp_all
+
+theorem foldl_max_le (b : ℕ) : ∀ (l : List ℕ) (a : ℕ), a ≤ b → (∀ x ∈ l, x ≤ b) → l.foldl max a ≤ b
+  | [], a, ha, _ => ha
+  | y :: l, a, ha, hl => foldl_max_le b l _ (max_le ha (hl y List.mem_cons_self))
+      (fun x hx => hl x (List.mem_cons_of_mem _ hx))
+
+theorem maxGap_le (m e : ℕ) : maxGap m e ≤ 128 := by
+  unfold maxGap
+  refine foldl_max_le 128 _ 0 (by omega) fun x hx => ?_
+  have := List.mem_range.mp (List.mem_filter.mp hx).1
+  omega
+
+theorem bestRow_nil (q R : ℕ) (caps : List ℕ) (i m e low j : ℕ)
+    (h : profilesFor q R caps m e = []) : (bestRow q R caps i m e low).getD j 0 = 0 := by
+  unfold bestRow bestZero bestAt
+  rw [h]
+  split <;> simp [getD_replicate_zero]
+
+variable (q R : ℕ) (caps : List ℕ) (col h : ℕ)
+
+theorem den_eq (i : ℕ) : ((91 * 26 ^ i * SCALE : ℕ) : ℚ) =
+    ((Uniform2752InteriorBandSieveBinsRef.FAR * Uniform2752InteriorBandSieveBinsRef.NEAR *
+      Uniform2752InteriorBandSieveUpperRef.T ^ i : ℕ) : ℚ) * (SCALE : ℚ) := by
+  unfold Uniform2752InteriorBandSieveBinsRef.FAR Uniform2752InteriorBandSieveBinsRef.NEAR
+    Uniform2752InteriorBandSieveUpperRef.T
+  push_cast; ring
+
+theorem round_le (x i : ℕ) : (x : ℚ) / ((91 * 26 ^ i * SCALE : ℕ) : ℚ) ≤
+    (ceildiv x (Uniform2752InteriorBandSieveBinsRef.FAR * Uniform2752InteriorBandSieveBinsRef.NEAR *
+      Uniform2752InteriorBandSieveUpperRef.T ^ i) : ℚ) / SCALE := by
+  rw [den_eq, ← div_div]
+  have sp : (0 : ℚ) < SCALE := by exact_mod_cast scale_pos
+  refine div_le_div_of_nonneg_right ?_ sp.le
+  exact Later.Fees.round_up x _ (by
+    unfold Uniform2752InteriorBandSieveBinsRef.FAR Uniform2752InteriorBandSieveBinsRef.NEAR
+      Uniform2752InteriorBandSieveUpperRef.T; positivity)
+
+theorem short_eq (i : ℕ) :
+    ∑ k ∈ keys i, (coefficient k : ℚ) * (hrefPrices q R caps col h i).short k =
+      (extraRef q R caps i h col : ℚ) / ((91 * 26 ^ i * SCALE : ℕ) : ℚ) := by
+  have nd : Uniform2752InteriorBandSieveShortRef.binKeys.Nodup := dedup_nodup _
+  unfold keys extraRef
+  rw [Finset.sum_filter, filter_map_sum, ← List.sum_toFinset _ nd, Nat.cast_sum,
+    Finset.sum_div]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  simp only [Function.comp_apply, hrefPrices, coefficient, Bool.and_eq_true, beq_iff_eq]
+  by_cases a : k.2.1.length = i <;> by_cases b : k.2.2.2.1 = col <;> by_cases c : i ≤ h <;>
+    simp only [a, b, c, and_self, and_true, true_and, and_false, false_and, if_true, if_false,
+      not_true_eq_false, zero_div, mul_zero, Nat.cast_zero]
+  all_goals first | rfl | (push_cast; ring) | simp_all
+
 end
 end
 
