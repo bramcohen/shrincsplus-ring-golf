@@ -49,16 +49,18 @@ def RingBackground (raw : RawTable) (h : Hash) (y : Paid) : Prop :=
 
 variable {raw : RawTable} {h : Hash}
 
-theorem EligiblePaid.ringAcrossEntry {d' e' : MachineState} (ex : EligiblePaid raw h x)
-    (place : x.p = y.p) (bg : RingBackground raw h y) (ly : Launch y d' e')
-    (arr : Arrived y.t y.h e') : ∃ u, RingCut y d' e' u := by
-  obtain ⟨⟨d,e,_,lx,cx'⟩,lvx,cx,sx,dx⟩ := ex
-  obtain ⟨lvy,cy,sy,dy⟩ := bg
-  have pass : evalWithAnswerFn x.h (Top.fullPass (inputLeaves x.h x.sk)) =
-      evalWithAnswerFn y.h (Top.fullPass (inputLeaves y.h y.sk)) := by
-    unfold inputLeaves
-    rw [lvx.trans lvy.symm]
-    exact TopReplay.passRead _ _ _ (fun t ht => (dx t ht).trans (dy t ht).symm)
+open _root_.Alias29.U2752.LogHeap.Logical.Traverse (SearchPublic)
+
+/-- NonceAwayEligibility2752. Only the public owner-independent reads enter the comparison. -/
+theorem EligiblePaid.publicRing {d' e' : MachineState} (ex : EligiblePaid raw h x)
+    (place : x.p = y.p) (cy : TopReplay.CoeffAt y.sk raw y.h)
+    (sy : TopReplay.Scheduled raw h y.h)
+    (pass : evalWithAnswerFn x.h (Top.fullPass (inputLeaves x.h x.sk)) =
+      evalWithAnswerFn y.h (Top.fullPass (inputLeaves y.h y.sk)))
+    (agree : ∀ q, SearchPublic q → y.h q = x.h q)
+    (ly : Launch y d' e') (arr : Arrived y.t y.h e') :
+    (∃ u, RingCut y d' e' u) ∧ (result x .ht0).2.2 = (result y .ht0).2.2 := by
+  obtain ⟨⟨d,e,_,lx,cx'⟩,_,cx,sx,_⟩ := ex
   obtain ⟨top,_⟩ := topFields lx ly place pass
   have target : e.getMem 0x18f0 = e'.getMem 0x18f0 := by
     rw [lx.top.target,ly.top.target,top.2]
@@ -67,7 +69,7 @@ theorem EligiblePaid.ringAcrossEntry {d' e' : MachineState} (ex : EligiblePaid r
       (result x k).2 = (result y k).2 ∧ (result y k).2.1 = true := by
     obtain ⟨_,_,_,search,one⟩ := ringSearches cx' k
     have eq := search.resultAcrossEntry other.entry one lx ly place cx cy sx sy
-      (fun q hq => (dy q hq.1).trans (dx q hq.1).symm) target inc
+      agree target inc
     exact ⟨eq,by rw [← eq]; exact search.tag.mpr one⟩
   rcases chain ly arr with ⟨k,t,a,b,path,search,zero⟩ | cut
   · have inc : input x k = input y k := by
@@ -81,8 +83,29 @@ theorem EligiblePaid.ringAcrossEntry {d' e' : MachineState} (ex : EligiblePaid r
           exact congrArg Prod.snd (step .ht1 mid.search (congrArg Prod.snd eq)).1
     have one := search.tag.mp (step k search inc).2
     exact absurd (zero.symm.trans one) (by decide)
-  · exact cut
+  · refine ⟨cut,?_⟩
+    obtain ⟨_,done⟩ := cut
+    have success (k : Attached.Layer) (inc : input x k = input y k) :
+        (result x k).2.2 = (result y k).2.2 := by
+      obtain ⟨_,_,_,search,_⟩ := ringSearches done k
+      exact congrArg Prod.snd (step k search inc).1
+    exact success .ht0 (success .ht1 (success .ht2 rfl))
 
+theorem EligiblePaid.ringAcrossEntry {d' e' : MachineState} (ex : EligiblePaid raw h x)
+    (place : x.p = y.p) (bg : RingBackground raw h y) (ly : Launch y d' e')
+    (arr : Arrived y.t y.h e') : ∃ u, RingCut y d' e' u := by
+  have lvx := ex.2.1
+  have dx := ex.2.2.2.2
+  obtain ⟨lvy,cy,sy,dy⟩ := bg
+  have pass : evalWithAnswerFn x.h (Top.fullPass (inputLeaves x.h x.sk)) =
+      evalWithAnswerFn y.h (Top.fullPass (inputLeaves y.h y.sk)) := by
+    unfold inputLeaves
+    rw [lvx.trans lvy.symm]
+    exact TopReplay.passRead _ _ _ (fun t ht => (dx t ht).trans (dy t ht).symm)
+  exact (ex.publicRing place cy sy pass
+    (fun q hq => (dy q hq.1).trans (dx q hq.1).symm) ly arr).1
+
+#print axioms EligiblePaid.publicRing
 theorem EligiblePaid.acrossBank (ex : EligiblePaid raw h x) (place : x.p = y.p)
     (bg : RingBackground raw h y) (bank : TopBank y.old) :
     EligiblePaid raw h y ∧ (result x .ht0).2.2 = (result y .ht0).2.2 := by
