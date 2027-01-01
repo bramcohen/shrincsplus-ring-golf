@@ -96,3 +96,11 @@ for GNU time maximum RSS in KiB or macOS time maximum RSS in bytes.
 It reports measured peaks over 8 GiB as watch and over 11 GiB as over.
 Missing measurements are unknown. Unknown and over return nonzero.
 These per-process maxima do not certify the aggregate memory gate.
+
+## Bundle audits
+
+Run `python3 -I -B tools/bundle_audit.py pins docs/lean/checklist.toml [TIP]`
+after fetching. The default is origin/bramcohen/bundle-0101e. Each changed
+or unavailable recorded source prints the leaf, module, SHA and Git blob
+comparison or revision error. Unwritten leaves are skipped. Matching the
+source alone does not validate its imports.
