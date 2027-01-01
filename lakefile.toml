@@ -6994,6 +6994,7 @@ globs = [
   "Tilt",
   "Timing",
   "TinyPlan",
+  "TipInputsReady2752",
   "Top2752Blocks",
   "Top2752InitialSeek",
   "Top2752KeygenEvidence",
