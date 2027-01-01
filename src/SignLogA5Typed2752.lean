@@ -7,7 +7,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
 open Attached.Route (HeadTrail OwnerInputs)
 open PathWire (profile ownerRow observed Linked Siblings MenuLinks)
-open OwnerCodec (tip bytes)
+open OwnerCodec (tip)
 open Reveal.Opening (Row half quarter record)
 open Stores.OwnerOffer (Pair regs query)
 open Stores.OwnerOffer.Callback (Done)
@@ -17,8 +17,8 @@ set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 
 def menuBounds (t : MachineState) : Prop :=
-  (bytes (record t (Row.half.sibling t (t.getReg .x17)))).toNat < 2^121 * 131 ∧
-  (bytes (record t (Row.quarter.sibling t (half t)))).toNat < 2^121 * 131 ∧
+  (OwnerCodec.bytes (record t (Row.half.sibling t (t.getReg .x17)))).toNat < 2^121 * 131 ∧
+  (OwnerCodec.bytes (record t (Row.quarter.sibling t (half t)))).toNat < 2^121 * 131 ∧
   (t.getWord32 (quarter t + 48)).toNat < 5
 
 theorem menuBounds.opening {s : MachineState} {r : ℕ} {ps : Lower.Pairs}
