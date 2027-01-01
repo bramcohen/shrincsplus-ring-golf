@@ -209,6 +209,41 @@ theorem low_bound :
 
 end
 
+theorem low_length (i k d : ℕ) :
+    ∀ (f l a b : ℕ), f + l = CUT → (i + l ≤ 7 ∨ l = 0) →
+      (levelsLow i k d f l a b).length = 8 - min i 7 - l := by
+  intro f
+  induction f with
+  | zero =>
+    intro l a b hf hil
+    unfold CUT at hf
+    unfold levelsLow
+    simp only [List.length_singleton]
+    omega
+  | succ f ih =>
+    intro l a b hf hil
+    unfold levelsLow
+    split
+    · rename_i below
+      unfold CUT at below hf
+      dsimp only
+      split
+      · simp only [List.length_cons, List.length_replicate]
+        unfold CUT
+        omega
+      · simp only [List.length_cons]
+        rw [ih (l + 1) _ _ (by unfold CUT; omega) (by omega)]
+        omega
+    · rename_i above
+      unfold CUT at above
+      simp only [List.length_singleton]
+      omega
+
+theorem levels_length (i : ℕ) (t : Tail) : (levels i t).length = 8 - min i 7 := by
+  unfold levels
+  have := low_length i t.1 t.2.1 CUT 0 t.2.2.1 t.2.2.2 rfl (Or.inr rfl)
+  omega
+
 theorem levels_bound (q R m : ℕ) (c : ℤ) (g : ℕ) (tail : Tail)
     (hSmall : small q R m c g = some tail)
     (hm : m ≤ q) (hc : c.toNat ≤ 8 * (q - m))
@@ -312,10 +347,156 @@ theorem terms_le_mxOf (q R i : ℕ) (menu : List (ℕ × ℕ × ℤ)) (x : ℕ �
   have := (h j hj).2 x hx
   rwa [getD_append_zeros] at this
 
+theorem ends_eq {S : Finset Arc} (v : Profile.Valid S) : Small.eta (gaps S) = endsOf S := by
+  have e := Profile.ends v.2.1
+  unfold gaps
+  rw [e]
+  rfl
+
+theorem gaps_card (S : Finset Arc) : (gaps S).card = 4 * (missing S).card := by
+  unfold gaps
+  rw [depth_nine, Nat.mul_comm]
+
+theorem maxGap_ge (m e g : ℕ) (hg : g ∈ gapList m e) : g ≤ maxGap m e := by
+  have := Uniform2752InteriorBandSieveBound.le_foldl_max id (gapList m e) 0 g hg
+  rwa [List.map_id] at this
+
+/-- `M6` item payment for one column (`Batch.grid_item`). `live` and `den` are
+the premises of `grid_item`; `room` is `menuRoom` for the batch's profile. -/
+theorem hrefPrices_pay {ι : Type} {g : Family ι} {J : Finset ι} {x : ι → Arc}
+    (b : g.Batch J x) {q R i : ℕ} (K : ℕ → ℕ)
+    {p : Pick i} (hDel : Deletes (restOf p) p)
+    (hValid : Profile.Valid p.1) (hSize : p.1.card ≤ q)
+    (hSkip : ¬ (p.1.card = 3 ∧ (missing p.1).card = 0))
+    (hImg : b.fixed.image x = p.1)
+    (hG : b.G = gaps p.1)
+    (room : Small.FirstLists.required K q p.1 ≤ 8 * (q - p.1.card))
+    (hK : b.k = ((small q R p.1.card (Small.FirstLists.required K q p.1 : ℤ)
+      (missing p.1).card).map Prod.fst).getD 0)
+    (den : b.denom = ↑(∏ j ∈ range b.k, (Small.FirstLists.required K q p.1 - 8 * j)))
+    (live : b.G.card = 0 → b.k = 0)
+    {r : ℚ} (up : r ≤ (R : ℚ)) {z : ℕ} (hz : z ≤ b.k) :
+    (Nat.choose (i + z) i : ℚ) * (b.lists r).price z / 26 ^ (i + z) ≤
+      (hrefPrices q R (capsOf q K) (Profile.col p.1) (min 7 (i + z)) i).rate (restOf p)
+        (code p).1 := by
+  set creq := Small.FirstLists.required K q p.1 with hcreq
+  obtain ⟨t, ht, -, -, -, -, -, -⟩ := small_spec q R p.1.card (creq : ℤ) (missing p.1).card hSize
+    (by simpa using room)
+  have hk : b.k = t.1 := by rw [hK, ht]; rfl
+  have fc : b.fixed.card = p.1.card := by rw [← hImg, card_image_of_injOn b.inj]
+  have gc : b.G.card = 4 * (missing p.1).card := by rw [hG, gaps_card]
+  have bound : Small.levelValue R b.fixed.card b.k b.G.card creq i z ≤
+      (((levels i t).getD (min 7 (i + z) - min i 7) 0 : ℕ) : ℚ) / (SCALE : ℚ) := by
+    have := levels_bound q R p.1.card (creq : ℤ) (missing p.1).card t ht hSize (by simpa using room)
+      i z (by rw [← hk]; exact hz)
+    rw [Int.toNat_natCast] at this
+    rw [fc, gc, hk]
+    exact this
+  have rem := remains hDel hValid
+  refine b.grid_item _ hDel hValid hSize hSkip hImg up creq z hz live den (capsOf q K) ?_ ?_
+  · intro hs hm36 k hk' hcol hmem
+    have klen : k.2.1.length = i := (mem_filter.mp hk').2
+    have i5 : i ≤ 5 := by have := rem.size; omega
+    have short : creq = (need (capsOf q K) p.1).toNat := by
+      rw [hcreq]; unfold Small.FirstLists.required; rw [if_pos ⟨hs, hm36⟩]
+    have tm : terms q R i p.1.card (missing p.1).card (need (capsOf q K) p.1) = levels i t := by
+      unfold terms
+      rw [small_toNat_eq q R _ _ _ hSize, ← short, ht]
+    have mx := terms_le_mxOf q R i (menuOf (capsOf q K) k) _ hmem (min 7 (i + z) - i)
+      (by unfold CUT; omega)
+    simp only at mx
+    rw [tm, show min 7 (i + z) - i = min 7 (i + z) - min i 7 by omega] at mx
+    unfold Family.Batch.gridRate
+    show _ ≤ (if k.2.1.length = i ∧ k.2.2.2.1 = Profile.col p.1 ∧ i ≤ min 7 (i + z) then _ else _)
+    rw [if_pos ⟨klen, hcol, by omega⟩]
+    have sp : (0 : ℚ) < SCALE := by exact_mod_cast scale_pos
+    rw [show min 7 (i + z) - i = min 7 (i + z) - min i 7 by omega]
+    push_cast
+    have key : Small.levelValue R b.fixed.card b.k b.G.card creq i z ≤
+        ((mxOf q R i (menuOf (capsOf q K) k)).getD (min 7 (i + z) - min i 7) 0 : ℚ) / SCALE :=
+      bound.trans (div_le_div_of_nonneg_right (by exact_mod_cast mx) sp.le)
+    calc (k.2.2.2.2 : ℚ) / 91 * (Small.levelValue R b.fixed.card b.k b.G.card creq i z / 26 ^ i)
+        ≤ (k.2.2.2.2 : ℚ) / 91 *
+          (((mxOf q R i (menuOf (capsOf q K) k)).getD (min 7 (i + z) - min i 7) 0 : ℚ) / SCALE
+            / 26 ^ i) := by gcongr
+      _ = _ := by field_simp
+  · intro hL l hl hi0
+    have ea := ends_eq hValid
+    have gm : (missing p.1).card ∈ gapList p.1.card (endsOf p.1) := gap_mem hValid hSkip
+    have long : creq = (4 * ((missing p.1).card : ℤ) - (((capsOf q K).getD 0 0 / 4 : ℕ) : ℤ) -
+        4 * (endsOf p.1 : ℤ)).toNat := by
+      rw [hcreq]; unfold Small.FirstLists.required; rw [if_neg hL, ea]; omega
+    have sm : small q R p.1.card (4 * ((missing p.1).card : ℤ) - (((capsOf q K).getD 0 0 / 4 : ℕ) : ℤ) -
+        4 * (endsOf p.1 : ℤ)) (missing p.1).card = some t := by
+      rw [small_toNat_eq q R _ _ _ hSize, ← long, ht]
+    have mem : ((missing p.1).card, t) ∈ profilesFor q R (capsOf q K) p.1.card (endsOf p.1) := by
+      unfold profilesFor
+      rw [if_neg (by omega)]
+      refine List.mem_filterMap.mpr ⟨(missing p.1).card, List.mem_reverse.mpr gm, ?_⟩
+      rw [if_neg (by unfold Uniform2752InteriorBandSieveShortRef.MAXM Uniform2752InteriorBandSieveShortRef.MAXG; omega)]
+      dsimp only
+      rw [sm]
+      rfl
+    have gmax := maxGap_ge _ _ _ gm
+    unfold Family.Batch.gridRate
+    show _ ≤ (if (p.1.card, endsOf p.1, Profile.col p.1).2.2 = Profile.col p.1 ∧
+      min i 7 ≤ min 7 (i + z) ∧ l ≤ maxGap (p.1.card, endsOf p.1, Profile.col p.1).1
+        (p.1.card, endsOf p.1, Profile.col p.1).2.1 then _ else _)
+    rw [if_pos ⟨rfl, by omega, by simp only; omega⟩]
+    have sp : (0 : ℚ) < SCALE := by exact_mod_cast scale_pos
+    have row : (levels i t).getD (min 7 (i + z) - min i 7) 0 ≤
+        (bestRow q R (capsOf q K) i p.1.card (endsOf p.1) l).getD (min 7 (i + z) - min i 7) 0 := by
+      unfold bestRow
+      split
+      · rename_i i0
+        subst i0
+        rw [hi0 rfl]
+        unfold bestZero
+        cases hf : (profilesFor q R (capsOf q K) p.1.card (endsOf p.1)).find?
+            (fun e => e.1 == (missing p.1).card) with
+        | none =>
+          exfalso
+          have := List.find?_eq_none.mp hf _ mem
+          simp at this
+        | some e =>
+          have em := List.mem_of_find?_eq_some hf
+          have e1 := List.find?_some hf
+          simp only [beq_iff_eq] at e1
+          unfold profilesFor at em
+          rw [if_neg (by omega)] at em
+          obtain ⟨g', -, hg'⟩ := List.mem_filterMap.mp em
+          split at hg'
+          · exact absurd hg' (by simp)
+          dsimp only at hg'
+          obtain ⟨t', ht', rfl⟩ := Option.map_eq_some_iff.mp hg'
+          simp only at e1
+          subst e1
+          rw [sm, Option.some.injEq] at ht'
+          subst ht'
+          exact le_rfl
+      · rename_i i0
+        unfold bestAt
+        have hf : ∀ e : ℕ × Tail, 8 - min i 7 ≤ (levels i e.2).length := fun e =>
+          (levels_length i e.2).ge
+        obtain ⟨-, h⟩ := fold_max_ge (fun e : ℕ × Tail => levels i e.2) (8 - min i 7) hf
+          ((profilesFor q R (capsOf q K) p.1.card (endsOf p.1)).filter fun e => decide (l ≤ e.1))
+          (List.replicate (8 - min i 7) 0) (by simp)
+        exact (h _ (by omega)).2 _ (List.mem_filter.mpr ⟨mem, by simp only [decide_eq_true_eq]; omega⟩)
+    have key : Small.levelValue R b.fixed.card b.k b.G.card creq i z ≤
+        ((bestRow q R (capsOf q K) i p.1.card (endsOf p.1) l).getD
+          (min 7 (i + z) - min i 7) 0 : ℚ) / SCALE :=
+      bound.trans (div_le_div_of_nonneg_right (by exact_mod_cast row) sp.le)
+    push_cast
+    calc Small.levelValue R b.fixed.card b.k b.G.card creq i z / 26 ^ i
+        ≤ ((bestRow q R (capsOf q K) i p.1.card (endsOf p.1) l).getD
+          (min 7 (i + z) - min i 7) 0 : ℚ) / SCALE / 26 ^ i := by gcongr
+      _ = _ := by field_simp
+
 end
 end
 
 #print axioms small_toNat_eq
 #print axioms small_spec
 #print axioms levels_bound
+#print axioms hrefPrices_pay
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref
