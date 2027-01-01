@@ -1,27 +1,31 @@
-import Uniform2754Load16Defs
+import Uniform2754Load16Stage3LLL
+import Uniform2754Load16Stage3LLR
+import Uniform2754Load16Stage3LRL
+import Uniform2754Load16Stage3LRR
+import Uniform2754Load16Stage3RLL
+import Uniform2754Load16Stage3RLR
+import Uniform2754Load16Stage3RRL
+import Uniform2754Load16Stage3RRR
 noncomputable section
 namespace Alias29.Integer.Recover.Load16
 set_option maxRecDepth 75000
 set_option maxHeartbeats 150000000
 set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
-theorem q3LL : Tree.test a3 t3.left.left = true := by
-  apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> decide +kernel
+theorem q3LL : Tree.test a3 t3.left.left = true :=
+  Tree.join _ t3.left.left q3LLL q3LLR
 
 #print axioms q3LL
-
-theorem q3LR : Tree.test a3 t3.left.right = true := by
-  apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> decide +kernel
+theorem q3LR : Tree.test a3 t3.left.right = true :=
+  Tree.join _ t3.left.right q3LRL q3LRR
 
 #print axioms q3LR
-
-theorem q3RL : Tree.test a3 t3.right.left = true := by
-  apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> decide +kernel
+theorem q3RL : Tree.test a3 t3.right.left = true :=
+  Tree.join _ t3.right.left q3RLL q3RLR
 
 #print axioms q3RL
-
-theorem q3RR : Tree.test a3 t3.right.right = true := by
-  apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> apply Tree.join <;> decide +kernel
+theorem q3RR : Tree.test a3 t3.right.right = true :=
+  Tree.join _ t3.right.right q3RRL q3RRR
 
 #print axioms q3RR
 
