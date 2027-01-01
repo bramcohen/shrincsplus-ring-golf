@@ -8059,6 +8059,7 @@ globs = [
   "Uniform2752InteriorJointSlotDiscount",
   "Uniform2752InteriorJointStableDates",
   "Uniform2752InteriorJointStarts",
+  "Uniform2752InteriorJointStrictTerminal",
   "Uniform2752InteriorJointStride",
   "Uniform2752InteriorJointSupportedRuns",
   "Uniform2752InteriorJointSwap",

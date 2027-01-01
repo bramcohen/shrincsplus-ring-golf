@@ -18,11 +18,12 @@
    - Complete proof designs for `M13` (`CoreRowPay`), `M14` (`CrossedRowCost` using the singleton-`{upperPair}` `Needs` trick via `Dated.common_iff` + `Bands.fits_of_overflow`), `M15` (`FirstBlockRow`), and `M16` (`LedgerClose`).
 2. **Pushed `src/Uniform2752InteriorJointValueMono.lean` (`5a634c9d60`)**:
    - Proves `wmix_mono`, `firstTerms_mono`, `sieveTable_upper_mono`, `value_mono`, and `toBlock_mono` (`0` `sorry`, `0` `axiom`, `0` `partial`/`unsafe`/`mutual`).
+3. **Authored & pushed `src/Uniform2752InteriorJointStrictTerminal.lean`**:
+   - Certifies the `13 × 5` `strictTab` equal to `ParamGuard.strictTotal c h` (`c < 13, h < 5`) via 4 quadrant `Vec16` O(1)-shortcut checks (`quadGrid_ff`, `quadGrid_ft`, `quadGrid_tf`, `quadGrid_tt`), and proves computable `fastTerminalVec g = Dated.terminalVec (guardRate rate flag)` whenever `rate flag = (g : ℚ)`.
 
 ## What Is In Progress
 - Finishing & pushing the remaining `Pair0_21` pilot shard modules on `bramcohen/carbon-2-joint-glue`:
-  - `src/Uniform2752InteriorJointStrictTerminal.lean`
-  - `src/Uniform2752InteriorJointSieve21.lean` (using per-group `Mg` weights from `ch.2.2.2.wl`, matching `ES.upper` within `< 0.1%`!)
+  - `src/Uniform2752InteriorJointSieve21.lean` (using the `2,018` exact `(i_len, menu)` equivalence classes of the `15,582` groups in `SieveColGroups.lean`, verified in Python to give `Pair0_21` `tot = 0xd3dd2bd7a4e07eea28c6bee9b97b823e6db529d84b2` vs `book = 0xf5c4cedc3e93b5db7185e583da109c4aa45f760a4ae`, ratio `0.86541`)
   - `src/Uniform2752InteriorJointBookProfiles.lean` + `src/Uniform2752InteriorJointLedgerBuild.lean`
   - `src/Uniform2752InteriorJointPair0_21.lean` + `Carbon2JointPair0_21{SyncTC,SkipTC,Replay}.lean`
 
