@@ -33,6 +33,7 @@ changing an element of the chosen finite table `D`.
 For a stop predicate `stop`, an image `im`, arbitrary hash
 `h` and state `z`, let `E := evalWithAnswerFn h (Riscv.execute im T z)`.
 If `T ≤ L`, `E.exit = .unfinished` and `stop E.state`, then
+the stopped interpreter returns a state satisfying `stop`, and
 
 ```lean
 Uniform2752.Asked.calls h (KeygenPath.selfRunUntil im stop L z) <+:
@@ -60,7 +61,7 @@ Now take a live table `g`, use `h := hashOf (m,g)`, and let
 and `Cuts.cutAt_spec` give `T < CYCLE_LIMIT`, an unfinished run
 at `T), and `Ready` there. The `ScanAt.pc` field of the
 ready witness gives `LogCap.scanStop` at that state. At the
-selected pair under `h), `BootPaths` gives the boot frame and
+selected pair under `h`, `BootPaths` gives the boot frame and
 fuel bound. Instantiate `LogCap.startup_first` using the frame's
 stack base, counter and paid fields, transported with
 `boot_before_scan`. The calls of startup equal those of
@@ -84,8 +85,41 @@ theorem seedSeen_of_bootPaths {D : Finset Query} (sk : SecretKey) (m : Message)
     FreshCut.SeedSeen sk (Top.root Top.scanFull sk) m tree0 mark0 i g
 ```
 
-For use at every installed live table, the remaining bridge is that a
-live cut implies a selected root pair, or a direct seed-read proof on
-the remaining root-miss case. `BootPaths` supplies a frame only on a
-selected pair. Its `common` premise alone is an upper restriction on
-queries and cannot prove membership.
+## Excluding a root miss at a live cut
+
+The selected-pair argument can be supplied at every live cut using the
+installed miss path. In the proof of `top_call_trace`, expose the
+following additional result for its same endpoint `t`:
+
+```lean
+evalWithAnswerFn h (topTree sk) = none → t.getReg .x10 = 0
+```
+
+The proof already obtains the `walk_status` result `out` and uses
+this exact implication inside `top_exit_packed`: `root_none` converts
+the mapped root miss to a full-pass miss, and `out.miss` gives the
+zero flag. The present existential postcondition only retains the
+packed endpoint, whose hit implication cannot recover the zero flag.
+
+Under a root miss, prepend `enter_quiet` to the path's `observed`
+component. Its stop predicate `topCut` is `CapBootRange.either`,
+the union of the boot and scan PCs. This gives the prefix expected
+by the reject-path part of `BootProof.missResult`. The zero flag gives
+the four ordinary steps from the returned state at `0x1010` to the
+halt ECALL at `0x1374`, through `0x1014`, `0x136c` and
+`0x1370`. None of these PCs satisfies `either`. Thus the
+composed stopped-interpreter prefix ends at the halt ECALL by
+`Prefix.finish` using `Endpoint.inr`. If its length is `n`,
+choose fuel `L := max CYCLE_LIMIT n`; this argument does not depend
+on tightening the top step bound.
+
+If there were a live cut, `Cuts.cutAt_spec` and `ScanAt.pc` would
+give an unfinished fixed-fuel execution at time `T ≤ L) at the scan
+PC. Apply the stopped-interpreter induction with predicate `either`.
+Its endpoint must satisfy `either`, whereas the proved endpoint
+is `0x1374`. This contradiction excludes a root miss at any live
+cut. Classifying the root result now supplies the selected pair in
+`seedSeen_of_bootPaths`. Combining the two lemmas requires the
+successful boot frame and fuel bound, without the paid continuation
+field of `BootPaths`. Its `common` premise alone is an upper
+restriction on queries and cannot prove membership.
