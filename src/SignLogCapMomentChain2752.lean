@@ -499,6 +499,25 @@ theorem tail_chain (N : ℕ) (e0 : X → ℕ) (Stop Pass Fail : ℕ → ℕ → 
       _ ≤ R ^ (b - a) * v := mul_le_mul_of_nonneg_left hV hC
       _ ≤ _ := le_add_of_nonneg_left hpl0
 
+/-- Before the end of stage `n`, with every earlier stage passed, no bad state occurs: bad states
+are stops and passes are not bad. -/
+theorem stage_quiet (e0 : X → ℕ) (Stop Pass : ℕ → ℕ → St → Prop) (Bad : ℕ → St → Prop)
+    (hBad : ∀ n m st, Bad m st → Stop n m st) (hPass : ∀ n m st, Pass n m st → ¬ Bad m st)
+    (x : X) : ∀ n, (∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
+        (run x (stageEnd run e0 Stop (k + 1) x))) →
+      ∀ m, e0 x ≤ m → m < stageEnd run e0 Stop (n + 1) x → ¬ Bad m (run x m) := by
+  intro n
+  induction n with
+  | zero =>
+    intro _ m h0 h1 hb
+    exact firstAfter_min run h0 h1 (hBad 0 m _ hb)
+  | succ n ih =>
+    intro hp m h0 h1 hb
+    rcases lt_trichotomy m (stageEnd run e0 Stop (n + 1) x) with hl | he | hg
+    · exact ih (fun k hk => hp k (Nat.lt_succ_of_lt hk)) m h0 hl hb
+    · exact hPass n _ _ (hp n (Nat.lt_succ_self n)) (he ▸ hb)
+    · exact firstAfter_min run hg.le h1 (hBad (n + 1) m _ hb)
+
 /-- The class of `x` under `O` as a set: a finite class index for any `O`. -/
 theorem classSet_eq {P : Type} (O : X → P) {x z : X} :
     {y | O y = O x} = {y | O y = O z} ↔ O x = O z := by
@@ -569,6 +588,7 @@ end FirstHit
 #print axioms stageObs_refine_le
 #print axioms hit_chain
 #print axioms tail_chain
+#print axioms stage_quiet
 #print axioms tail_fiber_sets
 
 end
