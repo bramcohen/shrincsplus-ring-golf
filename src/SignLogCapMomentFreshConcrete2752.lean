@@ -16,7 +16,7 @@ signing trace (`SignLogCapMomentTraceData2752`: `readyOf`, `liveAt`, `feeAt`, `f
   concrete stage block costs `costHT2`, `costHT1`, `costHT0`, `costOwn`, `costTerm` defined
   as exact `runBlocks` differences.
 * `hfresh_w_concrete`: proves `hfresh_w` on `msgTrace s sk tree mark m (sheetInner ...)`
-  against `transcript s sk tree mark i (m, ·)` and `widthAt`, discharging the fee telescoping
+  against `transcript s sk tree mark top i (m, ·)` and `widthAt`, discharging the fee telescoping
   inequality and all three constancy premises `hconst0`, `hconst1`, `hconst2` automatically
   from `runBlocks_mono` and `Uniform2752.Asked.eval_on_calls`.
 -/
@@ -237,12 +237,12 @@ theorem feeAt_le_stage_sum (m : Message) (i : ℕ) (st : StageTimes D) (g : D �
 definitions (`msgTrace`, `transcript`, `widthAt`, `feeAt`, `liveAt`, `kindAt`, `fsAt`),
 automatically discharging fee telescoping and all three prefix-constancy conditions
 (`hconst0`, `hconst1`, `hconst2`) from `runBlocks_mono` and `Uniform2752.Asked.eval_on_calls`. -/
-theorem hfresh_w_concrete (m : Message) {i : ℕ} {j : Level}
+theorem hfresh_w_concrete {α : Type} (top : OracleComp HashSpec α) (m : Message) {i : ℕ} {j : Level}
     (c : Tr D) (q₀ : D) (b₀ : ℕ) (mk : Mark) (fs : History Place) (w : Width)
     (st : StageTimes D)
     (succ3 succ2 succ1 succ0 : (D → BitVec 256) → Prop)
     (hcov : ∀ n g, n ≤ CYCLE_LIMIT → ∀ q ∈ readBefore s sk m n g, q ∈ D)
-    (hclass : ∀ g, transcript s sk tree mark i (m, g) = c →
+    (hclass : ∀ g, transcript s sk tree mark top i (m, g) = c →
       liveAt s sk tree mark i (m, g) = some j →
       kindAt s sk tree mark i (m, g) = .fresh →
       widthAt s sk tree mark i (m, g) = w →
@@ -250,7 +250,7 @@ theorem hfresh_w_concrete (m : Message) {i : ℕ} {j : Level}
       mark (m, g) = mk ∧
       fsAt s sk tree mark i (m, g) = fs ∧
       runBlocks s sk (m, g) (st.tScan g).val ≤ b₀ + 1)
-    (hstop : ∀ g, transcript s sk tree mark i (m, g) = c →
+    (hstop : ∀ g, transcript s sk tree mark top i (m, g) = c →
       liveAt s sk tree mark i (m, g) = some j →
       kindAt s sk tree mark i (m, g) = .fresh →
       widthAt s sk tree mark i (m, g) = w →
@@ -275,7 +275,7 @@ theorem hfresh_w_concrete (m : Message) {i : ℕ} {j : Level}
         liveAt s sk tree mark (i + 1) (m, g) = none))
     (hstage0 : ∀ d₀,
       let R := blockRate BUDGET_SIGN
-      let E₀ := fun g => transcript s sk tree mark i (m, g) = c ∧
+      let E₀ := fun g => transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g ∧ succ1 g
@@ -289,7 +289,7 @@ theorem hfresh_w_concrete (m : Message) {i : ℕ} {j : Level}
           (if E₀ g then (1 : ℝ) else 0) else 0))
     (hstage1 : ∀ d₁,
       let R := blockRate BUDGET_SIGN
-      let E₁ := fun g => transcript s sk tree mark i (m, g) = c ∧
+      let E₁ := fun g => transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w ∧ succ3 g ∧ succ2 g
@@ -303,7 +303,7 @@ theorem hfresh_w_concrete (m : Message) {i : ℕ} {j : Level}
           (if E₁ g then (1 : ℝ) else 0) else 0))
     (hstage2 : ∀ d₂,
       let R := blockRate BUDGET_SIGN
-      let E₂ := fun g => transcript s sk tree mark i (m, g) = c ∧
+      let E₂ := fun g => transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w ∧ succ3 g
@@ -317,7 +317,7 @@ theorem hfresh_w_concrete (m : Message) {i : ℕ} {j : Level}
           (if E₂ g then (1 : ℝ) else 0) else 0))
     (hstage3 :
       let R := blockRate BUDGET_SIGN
-      let E₃ := fun g => transcript s sk tree mark i (m, g) = c ∧
+      let E₃ := fun g => transcript s sk tree mark top i (m, g) = c ∧
         liveAt s sk tree mark i (m, g) = some j ∧
         kindAt s sk tree mark i (m, g) = .fresh ∧
         widthAt s sk tree mark i (m, g) = w
@@ -326,25 +326,25 @@ theorem hfresh_w_concrete (m : Message) {i : ℕ} {j : Level}
           (if succ3 g then (y2AtWidthQ j w : ℝ) else (nextValAt quotes15 j : ℝ))
        else 0) ≤
       (y3AtWidthQ j w : ℝ) *
-        (𝔼 g : D → BitVec 256, if transcript s sk tree mark i (m, g) = c ∧
+        (𝔼 g : D → BitVec 256, if transcript s sk tree mark top i (m, g) = c ∧
           Uniform2752.PhysSelect.kind mk fs (g q₀) = .fresh w then (1 : ℝ) else 0)) :
     let t := msgTrace s sk tree mark m
       (sheetInner sheet15Flow (fun k g => feeAt s sk tree mark k (m, g))
         (fun k g => liveAt s sk tree mark k (m, g)))
-    (𝔼 g : D → BitVec 256, if transcript s sk tree mark i (m, g) = c then
+    (𝔼 g : D → BitVec 256, if transcript s sk tree mark top i (m, g) = c then
       (if liveAt s sk tree mark i (m, g) = some j ∧
           kindAt s sk tree mark i (m, g) = .fresh ∧
           widthAt s sk tree mark i (m, g) = w
        then quote sheet15Flow t (i + 1) g else 0) else 0) ≤
     (blockRate BUDGET_SIGN ^ b₀ * (rate15 : ℝ) * (freshSlope j * zWidth w + freshOffset j)) *
       (𝔼 g : D → BitVec 256,
-        if transcript s sk tree mark i (m, g) = c ∧
+        if transcript s sk tree mark top i (m, g) = c ∧
           Uniform2752.PhysSelect.kind mk fs (g q₀) = .fresh w
         then (1 : ℝ) else 0) := by
   let t := msgTrace s sk tree mark m
     (sheetInner sheet15Flow (fun k g => feeAt s sk tree mark k (m, g))
       (fun k g => liveAt s sk tree mark k (m, g)))
-  refine hfresh_w_of_stages t (fun g => transcript s sk tree mark i (m, g)) c q₀ b₀ mk fs
+  refine hfresh_w_of_stages t (fun g => transcript s sk tree mark top i (m, g)) c q₀ b₀ mk fs
     (fun g => widthAt s sk tree mark i (m, g)) w
     (τHT2 s sk m st) (τHT1 s sk m st) (τHT0 s sk m st)
     succ3 succ2 succ1 succ0
