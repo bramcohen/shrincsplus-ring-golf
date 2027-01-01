@@ -10008,6 +10008,7 @@ globs = [
   "Uniform2752ReaderCandidates",
   "Uniform2752ReaderCarryLog",
   "Uniform2752ReaderCharge",
+  "Uniform2752ReaderCheapInputs2752",
   "Uniform2752ReaderClock",
   "Uniform2752ReaderConvert",
   "Uniform2752ReaderCoordinateLaw",
