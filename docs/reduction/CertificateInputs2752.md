@@ -78,3 +78,11 @@ excluded tables described above. The smaller probe remains available.
 L.4.ASM is the fourth field in the `LowInputs` constructor in the smaller
 probe. The full-table probe passes through that constructor. Neither
 signature requires an extra late estimate.
+
+## Interior joint bound
+
+[Uniform2752CertificateJoint](../../src/Uniform2752CertificateJoint.lean)
+uses the unchanged `Uniform2752InteriorPairBridge2752` from `b85406219b`.
+The remaining L.3 inputs are the per-load source checks and
+`PairBound fastJointKernel cs75`. The same kernel is used in both.
+The rational comparison scales the existing bound `4271/2` by `2^20`.
