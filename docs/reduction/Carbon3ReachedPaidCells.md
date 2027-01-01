@@ -190,6 +190,47 @@ noncomputable def memberCarry
 
 ---
 
+#### 6.3 Explicit Answer to `opus-g1`'s Question: Does `memberCarry` Require Carry Independence Across Different Issued Ticket Keys (`q₁ ≠ q₂` / Different Messages at One Place), and What Supplies It?
+
+**Question (`primary` / `opus-g1`)**:
+*Does `memberCarry` need `(Payment.result l.x .ht0).2.2` to be independent of the issued ticket key `q` (different messages `m ≠ n`, salts `l.x.r ≠ r.x.r`, digests `l.x.a ≠ r.x.a`, or trials `w ≠ v` landing at the same place `p`), seeing that `Receipt.At.ownerCarry` (`Uniform2752NoncePaidCatalog.lean:128`) is stated for two receipts sharing one `q` and `(same : l.Shared r)`? And what supplies that independence?*
+
+**Answer**:
+1. **Yes — `memberCarry t p` MUST be independent of the issued ticket key `q` (and message `m`) at fixed `(member t, place p)`**:
+   In `SignedRow.ReachedCarry` (`Uniform2752NonceOwnerStart.lean:61`), `k t p : Fin (2^64)` is a single function of `(t, p)` alone, quantified **outside** `∀ (w : Trial Empty) m z, s.Reached D w m z → ∀ q, q = issuedKey w m z → ∀ l, l.At s w m q z → ...`. Two distinct trials/messages `(w, m, z)` and `(v, n, y)` of the same member `t` can produce **distinct issued keys `q₁ = issuedKey w m z ≠ issuedKey v n y = q₂`** (distinct salts `l.x.r ≠ r.x.r` and distinct 256-bit message digests `l.x.a ≠ r.x.a`) that happen to select the **same `Place` `p = l.x.p = r.x.p`** (for example, different owner/ring turn bits in `a` that project to the same `(ht0, ht1, ht2, ht3)` coordinates `p`). Both receipts must see `(k t p).val = (Payment.result _.x .ht0).2.2`.
+
+2. **What supplies that independence — and why `ownerCarry`'s `{q}` and `same : l.Shared r` were purely accidental section-variable over-bindings**:
+   Physically, in the 2,752-byte signer, the message `m`, salt `x.r`, and message digest `x.a` **only** choose *which* place `x.p` is visited (and the owner/ring turn bits *after* `.ht0`). Even though `Payment.stages x` is written `(program x.v).S x.r x.a` (`R9aPaymentTag2752.lean:25`), the lower-layer stage runners `run x.v k target place` ignore `x.r` and `x.a`, and **`Search.commonWon`** (`Uniform2752NoncePhysicalPair.lean:66`) + **`Payment.selectedAcross`** (`ReaderInstalledSelectedResult2752.lean:45`) already prove `(Payment.result x k).2 = (Payment.result y k).2` for **arbitrary `x, y : Paid` with `x.m ≠ y.m`, `x.r ≠ y.r`, `x.a ≠ y.a`, `x.sk ≠ y.sk`** from `place : x.p = y.p` alone!
+
+   Check every single call inside `Receipt.At.upperAndCarry` (`Uniform2752NoncePaidCatalog.lean:87–126`) when we generalize `{q}` to **two unrelated ticket keys `{q₁ q₂ : TicketRow.Key}`** and replace `(same : l.Shared r)` by **`(place : l.x.p = r.x.p)`**:
+   - **`al.directReads left.fit hb fixed`** (`Uniform2752NonceSelectedQueries.lean:44`): single-receipt lemma on `(l, q₁)`; never compares `q₁` to `q₂`. Likewise `ar.directReads right.fit hb fixed` only uses `(r, q₂)`.
+   - **`Receipt.At.commonTop`** (`Uniform2752NonceSelectedTop.lean:33`): in `Uniform2752NonceSelectedTop.lean`, `variable {q : TicketRow.Key}` accidentally gave `al` and `ar` the same `q`, **but its 4-line proof body never mentions `q`, `al.salt`, `al.word`, `ar.salt`, or `ar.word`**:
+     ```lean
+     obtain ⟨_,_,lc,_,_,_,_,_,la,_,lk⟩ := left.fit
+     obtain ⟨_,_,rc,_,_,_,_,_,ra,_,rk⟩ := right.fit
+     rw [al.hash, al.sk, ar.hash, ar.sk]
+     exact (TopReplay.trueLeaf la lk hb lc pack).trans (TopReplay.trueLeaf ra rk hb rc pack).symm
+     ```
+     Each side independently equals **`evalWithAnswerFn (TopReplay.mixed s.raw s.hash) (layerLeaves 0 3 0)`** (`Uniform2752NonceTopStep.lean:248`), which depends **only on `(s.raw, s.hash)`**!
+   - **`TopReplay.passRead`** (`Uniform2752NonceTopPass.lean:47`): uses only the `Top.leaves` equality above plus `dl : l.DirectReads s.hash` and `dr : r.DirectReads s.hash`.
+   - **`SignerHeap.topFields l.launch r.launch place pass`** (`Uniform2752NonceTopFields.lean:16`): takes **`(place : l.x.p = r.x.p)`** — never `l.Shared r` or `q₁ = q₂`! Its `.1.2` gives `HT3.label l.d l.x.p.2.2.2.val = HT3.label r.d r.x.p.2.2.2.val`, so `l.launch.top.target` and `r.launch.top.target` give `target : l.mid.getMem 0x18f0 = r.mid.getMem 0x18f0`.
+   - **`al.setupBuilder left hb pack` and `ar.setupBuilder right hb pack`** (`Uniform2752NonceBuilderSelected.lean:41`): single-receipt lemmas on `(l, q₁)` and `(r, q₂)` respectively, giving `CoeffAt _.x.sk s.raw _.x.h` and `Scheduled s.raw s.hash _.x.h`.
+   - **`search.commonWon other one two l.launch r.launch place cx cy sx sy ... target inc`** (`Uniform2752NoncePhysicalPair.lean:66`): takes **`(place : l.x.p = r.x.p)`** — zero `l.Shared r`, zero `q₁ = q₂`, zero `m = n`, zero `x.sk = y.sk`! Cascading `.ht2` (`inc := rfl`) $\to$ `.ht1` $\to$ `.ht0` yields `(Payment.result l.x .ht0).2.2 = (Payment.result r.x .ht0).2.2`.
+
+3. **Drop-in Generalized Theorem for `opus-g1` (if comparing two `Reached` receipts directly at `{q₁ q₂}` or via `EligibleAt`)**:
+   ```lean
+   theorem Receipt.At.ownerCarryAtPlace {q₁ q₂ : TicketRow.Key}
+       (al : l.At s w m q₁ z) (ar : r.At s v n q₂ y)
+       (left : s.Reached D w m z) (right : s.Reached D v n y)
+       (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)
+       (pack : s.menu.chainPacket = (UpperWalk.undo s.raw s.hash D).packet hb)
+       (tl : l.Calls) (tr : r.Calls) (place : l.x.p = r.x.p) :
+       (Payment.result l.x .ht0).2.2 = (Payment.result r.x .ht0).2.2
+   ```
+   And because `orderedData d (f.withCarry input memberCarry)` defines `s.menu` from `memberCarry`, factoring `ownerCarryAtPlace` through the menu-independent predicate `EligibleAt t.val.2.1.1 (ordinaryHash t) p l` (Definition 6.3 & Lemma 6.5, which packages the exact 6 single-receipt outputs `l.x.p = p`, `l.Calls`, `TopReplay.trueLeaf`, `CoeffAt`, `Scheduled`, `DirectReads`) gives **both** ticket-key/message independence (`q₁ ≠ q₂`, `m ≠ n`, `w.sk ≠ v.sk`) **and** non-circularity before `orderedData` in one 35-line proof! *(Verified empirically in Suite `F3` of `tools/falsify_reached_paid_cells.py` across 128 distinct-key, distinct-message, divergent-tag-3 trials.)*
+
+---
+
 ### 7. Worked Paper Proof for Part (2): Census `9.4.2` Four-Model Construction (`resultAcross` & `ringAcrossOfTarget`)
 
 We work in `Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment` (importing `Uniform2752NoncePhysicalPair`, `Uniform2752NonceReplayWon`, `Uniform2752NonceBuilderShared`, `ReaderInstalledSelectedResult2752`, `R9aPaymentChain2752`, and `SignLogReturnReports2752`).
