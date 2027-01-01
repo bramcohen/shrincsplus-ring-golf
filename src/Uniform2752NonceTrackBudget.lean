@@ -66,23 +66,33 @@ theorem TrackWithin.mono (tail : TrackWithin C x g a b s t M) (le : M ≤ B) :
   have inc := Nat.add_le_add_right le (40*slots s)
   exact tail.weaken (Nat.add_le_add_right inc _) (Nat.add_le_add_right inc _)
 
+theorem TrackBudget.quietBound {i n m B c : Nat} (run : i ≤ n) (room : m+n ≤ B) :
+    i+(m+c) ≤ B+c := by
+  rw [← Nat.add_assoc,Nat.add_comm i m]
+  exact Nat.add_le_add_right (Nat.le_trans (Nat.add_le_add_left run m) room) c
+
 theorem TrackWithin.prepend (tail : TrackWithin C x g a b u v M)
     (walk : PublicWalk x.h g x.p s t u v N) (bound : M+N ≤ B) : TrackWithin C x g a b s t B := by
   obtain ⟨i,l,li⟩ := walk.physicalRun
   obtain ⟨j,r,rj⟩ := walk.publicRun
   have same : slots u = slots s := congrArg BitVec.toNat walk.left.quiet.number
   unfold TrackWithin at *
-  rw [walk.left.quiet.cost,walk.right.quiet.cost] at tail
-  exact tail.prepend l (r (fun z : Slot h => z ∈ C)) (fun _ hx => hx) (by omega) (by omega)
+  rw [walk.left.quiet.cost,walk.right.quiet.cost,same] at tail
+  have room : M+40*slots s+N ≤ B+40*slots s := by
+    rw [Nat.add_right_comm M]
+    exact Nat.add_le_add_right bound _
+  exact tail.prepend l (r (fun z : Slot h => z ∈ C)) (fun _ hx => hx)
+    (TrackBudget.quietBound li room) (TrackBudget.quietBound rj room)
 
 theorem TrackSmaller.walk (ih : TrackSmaller D x g h a b B) (held : Held a b s t)
     (go : PublicWalk x.h g x.p s t u v N) (next : TrackCut D x C u v M)
     (cost : M+N ≤ B) (pos : 0 < N) : TrackWithin C x g a b s t B :=
-  (ih (by omega : M < B) (go.held held) next).prepend go cost
+  (ih (Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_right pos) cost) (go.held held) next).prepend go cost
 
 #print axioms TrackBudget.weaken
 #print axioms TrackBudget.pushBound
 #print axioms TrackBudget.prepend
+#print axioms TrackBudget.quietBound
 #print axioms TrackWithin.mono
 #print axioms TrackWithin.prepend
 #print axioms TrackSmaller.walk

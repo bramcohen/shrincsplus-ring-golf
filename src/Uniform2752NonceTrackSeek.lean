@@ -48,8 +48,12 @@ theorem trackTip {A c : ℕ → ℕ} {L : Finset (Slot (height x.p))} {s t : Mac
     have amount : Alias29.U2752.LogCap.OwnerPass.slots u = Alias29.U2752.LogCap.OwnerPass.slots i :=
       congrArg BitVec.toNat walk.left.quiet.number
     unfold TrackWithin at next ⊢
-    rw [walk.left.quiet.cost,walk.right.quiet.cost] at next
-    exact next.prepend path trace sub (by omega) (by omega)
+    rw [walk.left.quiet.cost,walk.right.quiet.cost,amount] at next
+    have fits : M+40*Alias29.U2752.LogCap.OwnerPass.slots i+len ≤
+        M+len+40*Alias29.U2752.LogCap.OwnerPass.slots i :=
+      Nat.le_of_eq (Nat.add_right_comm M _ len)
+    exact next.prepend path trace sub (TrackBudget.quietBound le fits)
+      (TrackBudget.quietBound (Nat.le_refl len) fits)
   exact mid.prepend enter (by omega)
 
 theorem trackProgress (handle : ∀ {B}, TrackSmaller (mixedMenu a b) x g (height x.p) a b B → TrackMatch (mixedMenu a b) x g (height x.p) a b B) :

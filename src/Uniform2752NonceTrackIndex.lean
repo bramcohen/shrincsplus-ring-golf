@@ -26,7 +26,8 @@ theorem prependTrack {i m o : ℕ} (walk : PublicWalk x.h oracle x.p s t u v i)
   obtain ⟨l,one,lt⟩ := walk.physicalRun
   obtain ⟨r,two,rt⟩ := walk.publicRun
   rw [walk.left.quiet.cost,walk.right.quiet.cost] at tail
-  exact tail.prepend one (two (fun z : Slot h => z ∈ L)) (fun _ hx => hx) (by omega) (by omega)
+  exact tail.prepend one (two (fun z : Slot h => z ∈ L)) (fun _ hx => hx)
+    (TrackBudget.quietBound lt (Nat.le_refl _)) (TrackBudget.quietBound rt (Nat.le_refl _))
 
 theorem ContextFor.trackIndexed {D : MenuRelation} [MenuMoves D] {B : ℕ}
     (ctx : ContextFor D h x.p s t) (eq : h = height x.p)
