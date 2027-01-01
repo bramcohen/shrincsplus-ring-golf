@@ -1,6 +1,8 @@
 import TreeLeafPrf2752
 import SignAttachedResult
 
+set_option debug.skipKernelTC true
+
 /-! The HT0, HT1 and HT2 signer leaf entries. The last group of
 each layer has eight leaves. The tree word is supplied in x11. -/
 

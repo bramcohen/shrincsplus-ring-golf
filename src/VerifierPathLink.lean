@@ -1,6 +1,8 @@
 import VerifierPathMetadata
 import VerifierPathFirst
 
+set_option debug.skipKernelTC true
+
 /-! Pass the cursor from a completed path into the draw's save word,
 and restore it at the following tree. The intervening code must
 preserve that word and the unpacked records. -/

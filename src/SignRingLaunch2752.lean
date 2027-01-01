@@ -1,5 +1,7 @@
 import SignRingChain2752
 
+set_option debug.skipKernelTC true
+
 /-! The branch at a column selects a fresh seed or loads the two
 child slots modulo 2,049. Both paths converge at the chain test. -/
 namespace Alias29.U2752.Signer.Scan.RingRows

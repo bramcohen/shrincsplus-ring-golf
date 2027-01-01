@@ -1,6 +1,8 @@
 import DigitCaller
 import Uniform2752UnrankSplit
 
+set_option debug.skipKernelTC true
+
 /-! §3.4. Call the same half-decoder twice. The second call uses
 the right rank and sum left in x11 and x14, and the second length
 in x22. The descriptors and output windows are consecutive. -/

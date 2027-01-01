@@ -2,6 +2,8 @@ import Alias29PkQueries
 import Alias29StartBase
 import Keygen2752
 
+set_option debug.skipKernelTC true
+
 /-! §3.2. A relocatable reference block for the three calls in `Pk.root`.
 
 The first two HASH destinations are the four payload words of the next

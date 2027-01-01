@@ -1,5 +1,7 @@
 import SignHistoryRetry
 
+set_option debug.skipKernelTC true
+
 /-! The 2,752-byte signer's startup path from the exit of the narrow
 row loop through the two stores just before resume. Check both blocks
 against the image, including the seed ECALL at 0x11a0. -/

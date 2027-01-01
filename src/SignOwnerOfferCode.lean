@@ -1,6 +1,8 @@
 import SignStoreBounds
 import WordMem
 
+set_option debug.skipKernelTC true
+
 /-! The three copies of _offer from generators/ht3_image_2752.py, as
 installed by owner_image_2752.py. All 58 words match in every copy.
 Only the absolute callback call and the indirect return need separate

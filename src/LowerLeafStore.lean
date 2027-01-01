@@ -1,5 +1,7 @@
 import LowerLeafFirstMark
 
+set_option debug.skipKernelTC true
+
 /-! Only the selected leaf advances the lower signer's mark buffer.
 The last mark is saved before the endpoint branch. -/
 

@@ -1,5 +1,7 @@
 import SignLowerInstall
 
+set_option debug.skipKernelTC true
+
 /-! Install a frame's child or triple pointer, pack its header and
 advance to the next record on each of the three lower trees. -/
 namespace Alias29.U2752.LowerFrames

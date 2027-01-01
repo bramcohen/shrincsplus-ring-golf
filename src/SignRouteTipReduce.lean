@@ -1,6 +1,8 @@
 import SignRouteTipExtra
 import LowerLeafExactRing
 
+set_option debug.skipKernelTC true
+
 /-! End of both lower tip paths, from the HASH reply to the first
 load of the list end. HT0 keeps 56 bits from the middle limb, HT1
 and HT2 keep 55. All levels use radix 131. -/

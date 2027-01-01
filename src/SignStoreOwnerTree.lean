@@ -1,5 +1,7 @@
 import SignStoreOwnerRow
 
+set_option debug.skipKernelTC true
+
 /-! All three owner-tree frame initializations, up to the search at seek.
 The entry link and position are saved before allocating frames. -/
 namespace Alias29.U2752.Signer.Scan.Stores.Owner

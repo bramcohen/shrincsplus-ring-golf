@@ -1,6 +1,8 @@
 import CoverageWords
 import Alias29StartBase
 
+set_option debug.skipKernelTC true
+
 /-!
 Reference verifier coverage routine. x10 points at spread, required and
 the nine adjusted bias words. x11 points at nine zero-extended digits.

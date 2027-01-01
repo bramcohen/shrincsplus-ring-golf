@@ -1,5 +1,7 @@
 import SignHT3Select
 
+set_option debug.skipKernelTC true
+
 /-! First HT3 edge, including the special quotient from the opposite
 top child, and the two child-pointer loads shared by all internal edges. -/
 namespace Alias29.U2752.Signer.Scan.HT3

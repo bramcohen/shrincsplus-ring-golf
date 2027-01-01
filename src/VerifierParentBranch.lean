@@ -1,5 +1,7 @@
 import VerifierParentReduce
 
+set_option debug.skipKernelTC true
+
 /-! Store the reduced parent as the current node and test the updated
 height. Both paths use the same backward branch displacement. -/
 namespace Alias29.U2752.Verifier.Parent

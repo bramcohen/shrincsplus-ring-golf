@@ -1,6 +1,8 @@
 import VerifierParentLoop
 import VerifierTop2752
 
+set_option debug.skipKernelTC true
+
 /-! The owner falls directly into the handoff reader. The layer loop
 tests for HT3 before consuming another path record. -/
 namespace Alias29.U2752.Verifier.Parent

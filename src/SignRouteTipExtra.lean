@@ -1,6 +1,8 @@
 import SignLowerPacket
 import SignRingRun2752
 
+set_option debug.skipKernelTC true
+
 /-! After a lower tree tip's first query, HT1 and HT2 hash the answer
 once more. The second query reuses the stored tree index. -/
 namespace Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip

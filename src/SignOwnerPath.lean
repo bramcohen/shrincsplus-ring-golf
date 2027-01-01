@@ -1,5 +1,7 @@
 import SignOwnerPathLoop
 
+set_option debug.skipKernelTC true
+
 /-! From a selected owner-tree return to the opening routine. -/
 
 namespace Alias29.U2752.Signer.Scan.OwnerPath

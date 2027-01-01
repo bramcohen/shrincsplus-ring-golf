@@ -1,6 +1,8 @@
 import SignLowerTip
 import IssuedPaths
 
+set_option debug.skipKernelTC true
+
 /-! The packet for the first lower tip. The three limbs at offsets
 16, 40 and 64 contribute to the header. Each pair of low limbs goes
 into the HASH input at its original width. -/

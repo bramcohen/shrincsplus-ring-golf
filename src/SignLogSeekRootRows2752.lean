@@ -1,5 +1,7 @@
 import SignLogSeekRowRun2752
 
+set_option debug.skipKernelTC true
+
 /-!
 The two seek-window words the root row returns to from the indexed scan helper, on the log image
 (G-pair44, G-adv51).

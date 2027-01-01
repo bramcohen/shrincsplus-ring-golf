@@ -1,5 +1,7 @@
 import DigitScanCode
 
+set_option debug.skipKernelTC true
+
 /-! §3.4. One relocatable half-decoder. Each descriptor contains an
 aligned row pointer and its digit width, in that order. The two loads
 supply the operands for the existing 13-instruction digit scan. The

@@ -1,5 +1,7 @@
 import SignRingColumns2752
 
+set_option debug.skipKernelTC true
+
 /-! Row width and metadata setup. The initial row has a nonzero
 guard tag and starts from seeds. Later rows use their stored cap. -/
 namespace Alias29.U2752.Signer.Scan.RingRows

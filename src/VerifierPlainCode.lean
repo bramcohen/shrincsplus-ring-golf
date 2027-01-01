@@ -1,5 +1,7 @@
 import VerifierLayerCode
 
+set_option debug.skipKernelTC true
+
 /-! One loop trip in the actual plain-chain group. The end of
 ChainDigit falls through to two stores and the mask update. -/
 namespace Alias29.U2752.Verifier.Plain

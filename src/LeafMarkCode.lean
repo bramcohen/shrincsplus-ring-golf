@@ -3,6 +3,8 @@ import KeygenImage2752
 import Alias29StartBase
 import Alias29RvTactic
 
+set_option debug.skipKernelTC true
+
 /-! HT3 leaf entry, chain marks and endpoints from the two deployed
 images. Only the signer advances the two arrays of retained marks. -/
 

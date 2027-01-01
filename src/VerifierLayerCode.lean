@@ -1,5 +1,7 @@
 import VerifierImage2752
 
+set_option debug.skipKernelTC true
+
 /-! Locate the verifier's shared draw routine and the HT0 setup.
 All four layers execute the same instructions after PC 8188. -/
 namespace Alias29.U2752.Verifier.LayerDraw

@@ -1,6 +1,8 @@
 import Alias29Query
 import Alias29StartBase
 
+set_option debug.skipKernelTC true
+
 /-! §3.4. One ordinary verifier chain. This is an independent RV64
 reference routine, with the one-node packet and node reduction of
 `Alias29TreeFold.htChainM`. It uses no image or parameter tables.

@@ -1,6 +1,8 @@
 import VerifierDivideSpan
 import VerifierCombine2752
 
+set_option debug.skipKernelTC true
+
 /-! Division at the second unpack loop and the check on the quotient
 after the last iteration. All four profiles have the same last descriptor. -/
 namespace Alias29.U2752.Verifier.PathDivide

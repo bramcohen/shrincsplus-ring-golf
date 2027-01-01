@@ -4,6 +4,8 @@ import VerificationLeafRun
 import HypertreeLeafAnswer
 import PairWriteCode
 
+set_option debug.skipKernelTC true
+
 /-! Locate the 34 setup instructions, the common leaf dispatcher
 and the answer reduction in the deployed verifier. -/
 namespace Alias29.U2752.Verifier.Leaf

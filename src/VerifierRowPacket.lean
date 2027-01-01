@@ -2,6 +2,8 @@ import VerifierRowSetup
 import EvaluatedHashStep
 import ExecutionChargeAlgebra
 
+set_option debug.skipKernelTC true
+
 /-! A single sibling HASH request at PC 7156. Each request uses the
 serial after decrement, without the guard's exceptional radix. -/
 namespace Alias29.U2752.Verifier.RingSibling

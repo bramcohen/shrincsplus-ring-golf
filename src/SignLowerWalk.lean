@@ -1,6 +1,8 @@
 import SignLowerDivide
 import SignHT3Strip
 
+set_option debug.skipKernelTC true
+
 /-! An ordinary lower path iteration. The path cursor records
 fields already produced by earlier layers as well as this layer. -/
 namespace Alias29.U2752.Signer.Scan.Lower

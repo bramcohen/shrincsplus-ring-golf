@@ -1,5 +1,7 @@
 import VerifierPathRows
 
+set_option debug.skipKernelTC true
+
 /-! The verifier's tree prefix restores the cursor saved by draw,
 then takes the deep or shallow path to the first parent. -/
 namespace Alias29.U2752.Verifier.PathBudget

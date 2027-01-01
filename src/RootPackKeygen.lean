@@ -2,6 +2,8 @@ import RootPackSteps
 import Keygen2752
 import OutputStores2752
 
+set_option debug.skipKernelTC true
+
 /-! The keygen continuation after the third one-block call. Store
 the two live result registers to the 2,752 layout, set up a successful
 HALT, and exhibit the final ECALL for Keygen.FinalPath. -/

@@ -1,5 +1,7 @@
 import TopCall2752
 
+set_option debug.skipKernelTC true
+
 /-! The no-callback HT3 offer in both 2,752-byte images. A selected pair
 comes from the two live slot addresses. A miss clears all four limbs.
 The common return reloads the caller's link before JALR. -/

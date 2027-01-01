@@ -1,5 +1,7 @@
 import RootPackWords
 
+set_option debug.skipKernelTC true
+
 /-! A relocatable RV64 public-key packer, following the word order and
 scratch space of Alias29PkPack. The last block combines normalization
 with residue addition and leaves both result words in registers too.

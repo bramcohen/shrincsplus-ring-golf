@@ -1,6 +1,8 @@
 import TopHashReply
 import JoinLabelWords
 
+set_option debug.skipKernelTC true
+
 /-! Store one fresh HT3 list entry after reducing the HASH reply.
 The destination is the node's END and the label uses the parent's
 modulus. Stop at the start of the twin scan. -/

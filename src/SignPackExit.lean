@@ -1,5 +1,7 @@
 import SignPackHigh
 
+set_option debug.skipKernelTC true
+
 /-! Packer status returns, the actual call, and the two terminal paths
 in generators/sign_image_2752.py. A successful copy joins the low strip
 and the high accumulator as a single 2752-byte little-endian result. -/

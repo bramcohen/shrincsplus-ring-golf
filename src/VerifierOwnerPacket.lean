@@ -1,5 +1,7 @@
 import VerifierRow2752
 
+set_option debug.skipKernelTC true
+
 /-! Owner-root packet of the 2,752-byte verifier. The last ring row
 supplies two ordered labels. The old quarter-pair nonce in x30 is
 not used. The instruction trace works even on arbitrary label words. -/

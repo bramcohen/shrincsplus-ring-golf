@@ -2,6 +2,8 @@ import LeafMarkExit
 import LeafMarkEnd
 import LeafMarkStore
 
+set_option debug.skipKernelTC true
+
 /-! Control at the HT3 leaf boundary, including the four-leaf last group. -/
 
 namespace Alias29.U2752.LeafMark

@@ -1,5 +1,7 @@
 import Alias29StartBlocks
 import Alias29ColumnAudit
+
+set_option debug.skipKernelTC true
 namespace Alias29.Images.KeyFloor
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv

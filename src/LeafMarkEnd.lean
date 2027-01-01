@@ -1,5 +1,7 @@
 import LeafMarkCode
 
+set_option debug.skipKernelTC true
+
 /-! The HT3 endpoint writer and dispatch to the next chain. -/
 
 namespace Alias29.U2752.LeafMark

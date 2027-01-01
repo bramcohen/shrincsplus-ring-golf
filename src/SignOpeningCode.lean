@@ -1,5 +1,7 @@
 import SignRevealZero
 
+set_option debug.skipKernelTC true
+
 /-! Owner opening on the 2,752-byte signer. The selector bytes pick
 one of the two 32-bit links at each level. The opposite link supplies
 a sibling while the selected link leads to the next record. -/

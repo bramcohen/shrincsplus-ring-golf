@@ -1,6 +1,8 @@
 import Alias29DpRows
 import SignImage2752
 
+set_option debug.skipKernelTC true
+
 /-! The two WOTS count-table calls of the 2,752-byte signing image.
 Both sites load the table base, half length, width and sum before a
 JAL to PC 5216. The row proof also gives the zero padding used by

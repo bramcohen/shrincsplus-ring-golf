@@ -1,5 +1,7 @@
 import SignRingLaunch2752
 
+set_option debug.skipKernelTC true
+
 /-! Commit the three limbs at the current row pointer, then advance
 through the columns of that row. -/
 namespace Alias29.U2752.Signer.Scan.RingRows

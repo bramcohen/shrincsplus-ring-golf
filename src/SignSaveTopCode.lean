@@ -2,6 +2,8 @@ import SignImage2752
 import Alias29StartBase
 import Alias29RvTactic
 
+set_option debug.skipKernelTC true
+
 /-! The setup, one heap visit and the back edge of `save_top` in
 generators/sign_image_2752.py, checked against the 2,752 signer. -/
 

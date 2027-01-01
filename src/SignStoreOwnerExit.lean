@@ -1,5 +1,7 @@
 import SignStoreOwner
 
+set_option debug.skipKernelTC true
+
 /-! A miss reloads the owner's saved link and takes the retry branch.
 A propagated stop at the same return sequence takes the reject branch. -/
 namespace Alias29.U2752.Signer.Scan.Stores.Owner

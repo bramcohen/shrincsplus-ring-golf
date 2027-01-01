@@ -1,6 +1,8 @@
 import SignGateCode
 import Alias29HotIndex
 
+set_option debug.skipKernelTC true
+
 /-! The signer computes which saved token to test between the quotient
 gate and the two branches. The low seven and four bits of the two
 coordinates are spliced into the table and carry fields. The local

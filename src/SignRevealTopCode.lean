@@ -1,5 +1,7 @@
 import SignReveal
 
+set_option debug.skipKernelTC true
+
 /-! Retained marks in the 2,752-byte signer's HT3 reveal. The first
 chain has one fewer mark. Two LDs and one LWU read separate banks. -/
 

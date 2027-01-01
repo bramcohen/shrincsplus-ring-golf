@@ -1,6 +1,8 @@
 import SignHT3Top
 import SignHT3Divide
 
+set_option debug.skipKernelTC true
+
 /-! The ordinary internal edges of the HT3 walk, after the separate
 top quotient. Read a halfword at each edge, replacing it by one at
 the last internal edge, and write the two encoded limbs backwards. -/

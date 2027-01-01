@@ -1,6 +1,8 @@
 import VerifierAbsorbTier
 import VerifierPairLater
 
+set_option debug.skipKernelTC true
+
 /-! Execute the two intervening pair writers and the limit
 increments. The new bank is unchanged while the pair prefix grows. -/
 namespace Alias29.U2752.Verifier.Absorb

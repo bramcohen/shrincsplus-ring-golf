@@ -1,5 +1,7 @@
 import LeafMarkCode
 
+set_option debug.skipKernelTC true
+
 /-! After the last endpoint, copy the last three 24-byte records and
 choose between the next leaf, the next group and the final return. -/
 

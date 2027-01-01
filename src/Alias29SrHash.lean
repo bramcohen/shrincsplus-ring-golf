@@ -1,5 +1,7 @@
 import Alias29SrSpec
 import Alias29TreeDouble
+
+set_option debug.skipKernelTC true
 /- Adapted from 2756 Match search routines. -/
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false

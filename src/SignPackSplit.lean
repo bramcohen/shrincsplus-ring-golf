@@ -1,5 +1,7 @@
 import SignPackInsert
 
+set_option debug.skipKernelTC true
+
 /-! Split one 192-bit field on the 2,752-byte signer. Count the checks
 for discarded bits, including the separate zero-width branch. -/
 

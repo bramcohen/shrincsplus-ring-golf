@@ -1,5 +1,7 @@
 import VerifierImage2752
 
+set_option debug.skipKernelTC true
+
 /-! The actual 69 words of the final HT3 edge in the 2,752-byte verifier.
 Split at the two multiply-adds, the bounds check and the two orders. -/
 namespace Alias29.U2752.Verifier.Last

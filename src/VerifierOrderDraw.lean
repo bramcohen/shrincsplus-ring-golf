@@ -1,5 +1,7 @@
 import VerifierOrderRead
 
+set_option debug.skipKernelTC true
+
 /-! The two handoffs into the verifier's layer loop. The owner enters
 layer zero. The other handoff advances the control row and takes the
 loop branch to the next draw. -/

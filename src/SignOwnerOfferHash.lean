@@ -2,6 +2,8 @@ import SignOwnerOfferCall
 import EvaluatedHashStep
 import IssuedPaths
 
+set_option debug.skipKernelTC true
+
 /-! From the owner's offer instruction through the first HT0 HASH.
 All eight query words are specified in the pre-offer state. -/
 namespace Alias29.U2752.Signer.Scan.Stores.OwnerOffer

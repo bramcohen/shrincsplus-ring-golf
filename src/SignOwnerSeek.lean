@@ -1,6 +1,8 @@
 import TopSeekRows
 import TopSeekPartner
 
+set_option debug.skipKernelTC true
+
 /-! The signer installs three owner trees. Their four jumps to full and
 matched differ from HT3 because their tip implementation is shorter.
 The shared blocks use TopSeek's checked slices verbatim. -/

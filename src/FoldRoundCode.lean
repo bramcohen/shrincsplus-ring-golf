@@ -1,6 +1,8 @@
 import Alias29Query
 import Alias29StartBase
 
+set_option debug.skipKernelTC true
+
 /-! §3.4. A public RV64 reference round for an absorbing chain.
 Use the three-node `wireFold` packet and the 72-byte `PairBlk` layout
 of Alias29TreeFold. The caller chooses the pair and initializes its

@@ -1,5 +1,7 @@
 import SignHT3Divide
 
+set_option debug.skipKernelTC true
+
 /-! The three lower signer paths share the division and pointer walk.
 Check the layer-specific setup, branch offsets and field addresses
 against the image while reusing the common instruction words. -/

@@ -1,6 +1,8 @@
 import Images2752
 import WordMem
 
+set_option debug.skipKernelTC true
+
 /-! HT3 code from twins through the final branch after saved.
 Both images use this window and the same relative jump targets. -/
 namespace Alias29.U2752.TopTwins

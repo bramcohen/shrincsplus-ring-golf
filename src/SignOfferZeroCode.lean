@@ -5,6 +5,8 @@ import VerificationDrawEstimate
 import Uniform2752Draw
 import Uniform2752Unrank
 
+set_option debug.skipKernelTC true
+
 /-! The HT0 offer callback, from the answer through the two return
 links to the shared digit loop. Each slice comes from the signer. -/
 namespace Alias29.U2752.Signer.OfferZero

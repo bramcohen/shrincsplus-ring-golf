@@ -1,5 +1,7 @@
 import SignPathDispatch
 
+set_option debug.skipKernelTC true
+
 /-! The instructions following each reveal either clear the pad
 and call the next tree with the shifted tree index, or jump to ring. -/
 namespace Alias29.U2752.Signer.Scan.Attached

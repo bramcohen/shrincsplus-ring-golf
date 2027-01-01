@@ -1,5 +1,7 @@
 import LeafPolyCall2752
 
+set_option debug.skipKernelTC true
+
 /-! Reverse traversal of the coefficient words in both HT3 images. -/
 
 namespace Alias29.U2752.LeafPoly

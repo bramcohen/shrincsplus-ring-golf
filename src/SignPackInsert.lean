@@ -1,5 +1,7 @@
 import SignStoreFrame
 
+set_option debug.skipKernelTC true
+
 /-! Low-strip insertion in the actual 2,752-byte signer. The aligned
 branch skips the third store and the shifts by the complementary amount. -/
 

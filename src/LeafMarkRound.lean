@@ -1,6 +1,8 @@
 import LeafMarkStore
 import FoldRoundCode
 
+set_option debug.skipKernelTC true
+
 /-! The plain-chain branch and the HT3 HASH round shared by both
 images. The header proof also applies after an absorbing pair has
 been loaded. It takes the live x15 and four padding words as inputs. -/

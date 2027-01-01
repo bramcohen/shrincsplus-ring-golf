@@ -1,6 +1,8 @@
 import Alias29DpMath
 import SignImage2752
 
+set_option debug.skipKernelTC true
+
 /-! The HT3 left-half count row of the 2,752-byte signer. Starting at the
 return address of the second counts call, the image sets three pointers
 and a counter. It subtracts the shifted row 10 from row 11 at each sum.

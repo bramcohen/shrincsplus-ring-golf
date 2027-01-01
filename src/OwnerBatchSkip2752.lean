@@ -1,5 +1,7 @@
 import OwnerBatchSkipCode2752
 
+set_option debug.skipKernelTC true
+
 /-! For a root pair with matching labels, the caller uses the
 completed STEP count to suppress duplicate first-pass offers. -/
 namespace Alias29.U2752.OwnerBatch

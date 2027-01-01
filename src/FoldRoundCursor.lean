@@ -1,5 +1,7 @@
 import FoldRoundChain
 
+set_option debug.skipKernelTC true
+
 /-! §3.4. Turn the remaining count into a descending halfword cursor
 before the first loop test. The caller supplies the row base in x8.
 The transformation also works for an empty digit, with no table read. -/

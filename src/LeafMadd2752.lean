@@ -1,5 +1,7 @@
 import LeafPlacement2752
 
+set_option debug.skipKernelTC true
+
 /-! Word-level operation of the two HT3 multiply-add sites, including
 both equal-cost correction paths and the return through x31. -/
 

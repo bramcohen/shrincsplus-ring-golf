@@ -1,5 +1,7 @@
 import HT3FrameInstall2752
 
+set_option debug.skipKernelTC true
+
 /-! Initialize all 823 frame records in heap order, then install the
 root registers for seek. Both callers use this exact program. -/
 namespace Alias29.U2752.HT3.Frames

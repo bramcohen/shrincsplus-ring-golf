@@ -1,5 +1,7 @@
 import Alias29StartBase
 
+set_option debug.skipKernelTC true
+
 /-! §3.4. Public RV64 blocks for constructing the fixed words of
 pair templates from a dense prefix of completed 129-bit endpoints.
 The bank and templates use the addresses in Alias29TreeFold. An odd

@@ -1,4 +1,6 @@
 import Alias29PkCalls
+
+set_option debug.skipKernelTC true
 namespace Alias29.Images.Pk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv

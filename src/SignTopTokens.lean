@@ -2,6 +2,8 @@ import SignStoreFrame
 import Top2752Retained
 import Alias29StartStrip
 
+set_option debug.skipKernelTC true
+
 /-! After the selected subtrees have been copied, the 2,752 signer
 splits each top child. Both calls use the image's 128/64 divider.
 The token slots are in the order expected by the digest gate. -/

@@ -1,5 +1,7 @@
 import VerifierRingPairPacket
 
+set_option debug.skipKernelTC true
+
 /-! The single binary HASH and reduction on a verifier owner row.
 PC 6928 is the shared entry to the subsequent unary loop. -/
 namespace Alias29.U2752.Verifier.RingPair

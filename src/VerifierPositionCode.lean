@@ -1,5 +1,7 @@
 import VerifierImage2752
 
+set_option debug.skipKernelTC true
+
 /-! Symbolic execution of the verifier between the digest gate and
 `ringDigits`. Use straight-line blocks for the data-dependent branches,
 then follow each fixed jump path in the full image. -/

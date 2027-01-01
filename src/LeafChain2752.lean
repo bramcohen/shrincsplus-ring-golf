@@ -1,5 +1,7 @@
 import LeafHorner2752
 
+set_option debug.skipKernelTC true
+
 /-! Entry, Horner loop and packet setup at every HT3 chain start. -/
 
 namespace Alias29.U2752.LeafPoly

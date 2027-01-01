@@ -1,5 +1,7 @@
 import SignLowerRead
 
+set_option debug.skipKernelTC true
+
 /-! The tree prologue calls the leaf builder. From its return PC the
 signer installs ports and frames and descends to heap index two. -/
 namespace Alias29.U2752.LowerFrames

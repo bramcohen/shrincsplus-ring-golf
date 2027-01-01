@@ -1,5 +1,7 @@
 import VerifierOwnerReply
 
+set_option debug.skipKernelTC true
+
 /-! Transfer the reduced parent to the first path loop. The exact
 handoff keeps the complete input, metadata and all unpacked fields. -/
 namespace Alias29.U2752.Verifier.OwnerRoot

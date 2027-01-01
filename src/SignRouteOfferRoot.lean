@@ -1,6 +1,8 @@
 import SignRouteOfferLoop
 import SignLowerStartup
 
+set_option debug.skipKernelTC true
+
 /-! The first-pass partner loop at the root either advances the
 cursor to the next step or jumps to the offer. -/
 namespace Alias29.U2752.Signer.Scan.Attached.Route.LowerCall

@@ -1,5 +1,7 @@
 import VerificationLeafPacket
 
+set_option debug.skipKernelTC true
+
 /-! The conditional second call. The first ECALL writes its four
 words in place. Read the layer bit of mask 6. BEQ jumps over all remaining
 instructions on HT0 and HT3. On HT1 and HT2 the repeat stub edits

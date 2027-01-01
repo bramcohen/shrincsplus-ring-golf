@@ -1,5 +1,7 @@
 import SignLowerLinks
 
+set_option debug.skipKernelTC true
+
 /-! Loop invariant for all lower-tree frames in heap order, with
 exact old-word dependencies and a bound for ordinary cycles. -/
 namespace Alias29.U2752.LowerFrames

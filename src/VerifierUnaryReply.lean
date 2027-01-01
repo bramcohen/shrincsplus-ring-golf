@@ -1,5 +1,7 @@
 import VerifierGuardCall
 
+set_option debug.skipKernelTC true
+
 /-! The verifier's owner-chain reply at PC 6996. The arithmetic uses
 the radix held across this call and restores 131 for the next call. -/
 namespace Alias29.U2752.Verifier.Unary

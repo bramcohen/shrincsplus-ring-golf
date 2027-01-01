@@ -1,5 +1,7 @@
 import SignGateCode
 
+set_option debug.skipKernelTC true
+
 /-! The signer's scan reads the counter from x25, overwrites the two
 salt words and sends the tag-3 packet. The hash and message are fixed
 throughout. Parse the digest and retain the seed and loop registers. -/

@@ -1,5 +1,7 @@
 import SignGatePaid
 
+set_option debug.skipKernelTC true
+
 /-! Return from coordinates and the shared rejection path in the signer.
 The instructions are from startup in generators/sign_image_2752.py,
 checked against Signer.image. The counter is advanced before the

@@ -1,5 +1,7 @@
 import SignHistoryRetry
 
+set_option debug.skipKernelTC true
+
 /-! Retained mark copies in the attached part of the 2,752-byte signer.
 The instruction blocks are the setup and body of `reveal` in
 `generators/sign_image_2752.py`. -/

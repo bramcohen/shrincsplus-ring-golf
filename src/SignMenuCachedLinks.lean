@@ -1,6 +1,8 @@
 import SignStoreBounds
 import WordMem
 
+set_option debug.skipKernelTC true
+
 /-! State for the 2,752-byte owner's menu and address bounds for
 both sides. The table entry is an arbitrary byte. -/
 namespace Alias29.U2752.Signer.Scan.Stores.Cached

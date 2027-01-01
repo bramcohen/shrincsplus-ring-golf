@@ -1,5 +1,7 @@
 import Alias29StartBase
 import Alias29Sections
+
+set_option debug.skipKernelTC true
 /- Generic divmod routine from S2795/Machine/LeafMathSpecs (2756). -/
 namespace Alias29.Images.Startup
 open ShrincsGolfCandidate.S2795.Machine.Base

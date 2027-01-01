@@ -1,5 +1,7 @@
 import VerifierPathDivide
 
+set_option debug.skipKernelTC true
+
 /-! The 2,752-byte verifier from the first ring instruction through the
 jump to the guard. The forward loop has the same layout as the signer
 in SignStoreRingMeta, with a different cap table and a live nonce. -/

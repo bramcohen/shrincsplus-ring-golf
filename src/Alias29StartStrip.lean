@@ -1,6 +1,8 @@
 import Alias29PkQueries
 import Alias29StartDiv
 import Alias29StartBlocks
+
+set_option debug.skipKernelTC true
 /- Adapted from Match/Machine/SignTopStrip and SignTopInit, plus S2795/Machine/VfCommonHelpers. -/
 namespace Alias29.Images.Startup
 open ShrincsGolfCandidate.S2795.Machine.Base

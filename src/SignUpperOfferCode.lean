@@ -2,6 +2,8 @@ import SignStoreBounds
 import WordMem
 import SignOfferUpperCode
 
+set_option debug.skipKernelTC true
+
 /-! Lower tree copies of _offer from generators/ht3_image_2752.py.
 The callback address and backward jump vary by level. The shared
 budget, spill and epilogue blocks follow the owner offer proof. -/

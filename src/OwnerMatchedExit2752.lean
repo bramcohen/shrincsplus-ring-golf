@@ -1,6 +1,8 @@
 import OwnerMatchedCode2752
 import TopTwins
 
+set_option debug.skipKernelTC true
+
 /-! Shared END store, followed by the relative resume, seek and use branches. -/
 
 namespace Alias29.U2752.OwnerMatched

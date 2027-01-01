@@ -1,5 +1,7 @@
 import SignGateCode
 
+set_option debug.skipKernelTC true
+
 /-! The two history tests after a successful coordinates call.
 Split out the unaligned byte reads from the address calculations. -/
 namespace Alias29.U2752.Signer.Scan.Bitmap

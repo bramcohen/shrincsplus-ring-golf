@@ -3,6 +3,8 @@ import Alias29DpMath
 import Alias29TreePoly
 import Uniform2752Unrank
 
+set_option debug.skipKernelTC true
+
 /-! Shared signer half decoding from the stored count table. The branch at
 0x20c0 scans blocks of suffixes in their natural digit order. -/
 

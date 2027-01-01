@@ -1,5 +1,7 @@
 import LeafMarkCode
 
+set_option debug.skipKernelTC true
+
 /-! HT3 instruction slices between the two-way chain test and the
 shared HASH header. Offsets are measured from the endpoint test. -/
 

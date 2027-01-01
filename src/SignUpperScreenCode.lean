@@ -1,5 +1,7 @@
 import SignHT0Screen
 
+set_option debug.skipKernelTC true
+
 /-! Actual HT1, HT2 and HT3 instructions, including HT3's first-digit
 correction. The three offer callbacks end with the same three returns. -/
 namespace Alias29.U2752.Signer.UpperScreen

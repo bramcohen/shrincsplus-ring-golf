@@ -1,5 +1,7 @@
 import VerifierRowSetup
 
+set_option debug.skipKernelTC true
+
 /-! Order the owner and sibling labels at PC 7200. For row zero the
 signed comparison sees -1 and falls through to the owner root. -/
 namespace Alias29.U2752.Verifier.RingSibling

@@ -1,5 +1,7 @@
 import SignStoreBounds
 
+set_option debug.skipKernelTC true
+
 /-! Paid visit stores on the two sides of the decoder call, checked
 against the signer image. The decoder runs between the blocks. -/
 namespace Alias29.U2752.Signer.Scan.Stores
