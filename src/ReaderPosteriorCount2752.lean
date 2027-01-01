@@ -206,9 +206,17 @@ open Uniform2752.Reuse.Mask.LogRows (Calls)
 private theorem rawSecret_prior (r : RawTable) (sk : SecretKey) :
     Root.prior unpackCoefficients (r, sk) =
       rawMass unpackCoefficients r / Fintype.card SecretKey := by
+  have layouts : (univ.image unpackCoefficients).Nonempty :=
+    ⟨unpackCoefficients r, mem_image_of_mem unpackCoefficients (mem_univ r)⟩
+  have fiber : (univ.filter fun z => unpackCoefficients z = unpackCoefficients r).Nonempty :=
+    ⟨r, mem_filter.mpr ⟨mem_univ r, rfl⟩⟩
+  have hl : ((univ.image unpackCoefficients).card : ℚ) ≠ 0 := by
+    exact_mod_cast (card_pos.mpr layouts).ne'
+  have hf : ((univ.filter fun z => unpackCoefficients z = unpackCoefficients r).card : ℚ) ≠ 0 := by
+    exact_mod_cast (card_pos.mpr fiber).ne'
+  have hs : (Fintype.card SecretKey : ℚ) ≠ 0 := by positivity
   unfold Root.prior Root.layouts Root.fibre rawMass
-  rw [div_div_eq_div_mul, div_div_eq_div_mul]
-  congr 1 <;> ring
+  field_simp [hl, hf, hs] <;> ring
 
 /-- The table in the forward leaf is uniform independently of its raw and secret fields. -/
 theorem forward_ticket_table_count (D : Finset Query)
