@@ -94,9 +94,46 @@ theorem trueLeaf (atC : CoeffAt sk r H)
     rw [UData.Presc,if_pos ch]
     exact fixed.symm
 
+include a hb in
+/-- Compare the mixed hashes at a scheduled read using an auxiliary completion. -/
+theorem mixed_agrees_off_free
+    (pack : d.chainPacket = (UpperWalk.undo r h D).packet hb)
+    (g : Hash)
+    (agree : ∀ x ∈ D, x ∉ freeP G.fams G.Δ G.sk → g x = h x)
+    (q : Query) (mem : q ∈ queryList (mixed r h) (allTrees 0)) :
+    mixed r h q = mixed r g q := by
+  cases ck : cls q with
+  | none => simp [mixed, UpperWalk.mix, ck]
+  | some k =>
+    have inD : q ∈ D := hb (UpperWalk.bank (UpperWalk.step ck))
+    have same : g q = h q := by
+      by_cases free : q ∈ freeP G.fams G.Δ G.sk
+      · let H' : Hash := fun x => if x ∈ freeP G.fams G.Δ G.sk then g x else G.T x
+        have complete : Keeps G D H' := by
+          intro x _ hx
+          exact if_neg hx
+        have packet : d.chainPacket = UpperWalk.packet 0 (mixed r h) :=
+          pack.trans (UpperWalk.recover (UpperWalk.undo r h D) hb h
+            (fun u k tag _ => UpperWalk.undoPlaced r h hb u k tag))
+        have fixed : d.chainPacket q = q := (congrFun packet q).trans
+          (UpperWalk.fixed 0 _ q mem ck)
+        have ch : (d.upper h).chain q := by
+          change (cls q).isSome = true
+          rw [ck]
+          rfl
+        have upper : (Physical.actualUpper d.keep).mem q := .inl ch
+        have atq : H' q = g q := if_pos free
+        refine atq.symm.trans (upperRead a complete q inD
+          ((Physical.mem_upper _ (d.rawUpper h) q).mpr upper) ?_)
+        rw [UData.Presc, if_pos ch]
+        exact fixed.symm
+      · exact agree q inD free
+    simp [mixed, UpperWalk.mix, ck, same]
+
 #print axioms evalList
 #print axioms firstTree
 #print axioms trueLeaf
+#print axioms mixed_agrees_off_free
 
 
 end TopReplay

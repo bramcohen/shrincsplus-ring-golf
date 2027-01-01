@@ -90,6 +90,31 @@ theorem rootRead (a : Attached d S h sk G) (keep : Keeps G D H) (hb : Bank.book 
   rw [if_neg nc]
   exact (held q mem).2
 
+/-- Compare the original root reads through a completion of the modified table. -/
+theorem rootRead_of_agrees_off_free (a : Attached d S h sk G)
+    (hb : Bank.book ⊆ D)
+    (p : Node × Node) (held : ∀ q ∈ rootCells h p, d.keep q ∧ d.fixed q)
+    (g : Hash)
+    (agree : ∀ q ∈ D, q ∉ freeP G.fams G.Δ G.sk → g q = h q) :
+    ∀ q ∈ rootCells h p, g q = h q := by
+  intro q mem
+  let H' : Hash := fun x => if x ∈ freeP G.fams G.Δ G.sk then g x else G.T x
+  have complete : Keeps G D H' := by
+    intro x _ hx
+    exact if_neg hx
+  by_cases free : q ∈ freeP G.fams G.Δ G.sk
+  · have same : H' q = g q := if_pos free
+    exact same.symm.trans (rootRead a complete hb p held q mem)
+  · have kind : Physical.treeKind (classifyQuery q) ∧ cls q = none := by
+      simp only [rootCells, Finset.mem_insert, Finset.mem_singleton] at mem
+      unfold cls
+      rcases mem with rfl | rfl | rfl
+      · rw [classify_merge]; exact ⟨trivial, rfl⟩
+      · rw [(classify_repeat _).1]; exact ⟨trivial, rfl⟩
+      · rw [(classify_repeat _).2]; exact ⟨trivial, rfl⟩
+    have upper : (Physical.actualUpper d.keep).mem q := .inr ⟨(held q mem).1, .inl kind.1⟩
+    exact agree q (hb (Bank.included ((Physical.actualUpper d.keep).header q upper).1)) free
+
 variable {Ω : Type} {N : ℕ} (B : Draw Ω Empty V N D)
     (ω : {o // B.usable o}) (i j : Half)
 
@@ -111,6 +136,7 @@ theorem lastKeeps :
 
 #print axioms upperRead
 #print axioms rootRead
+#print axioms rootRead_of_agrees_off_free
 #print axioms lastKeeps
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
