@@ -3839,6 +3839,7 @@ globs = [
   "LatePairs",
   "LateRate",
   "LatestWide",
+  "LaunchScopeReady2752",
   "Layout2753Valid",
   "LayoutShortValid",
   "LazyPairCounts",
