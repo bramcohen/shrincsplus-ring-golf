@@ -2,18 +2,26 @@ import ReaderInstalledEvidence2752
 import ReaderVerifierRelease2752
 
 /-! # Panel issue advance, digest presence, and verifier release choice
-(`5.3`, `5.3.2.3.1–2`, `5.7`, `5.7.2`, `5.7.4`, `5.8`, `5.8.7`)
+(`5.3.2.3.1–2`, `5.7`, `5.8.7`, `5.9.1.4`)
 
-Formalizes `docs/reduction/NoncePanelPrior2752.md`, `docs/reduction/NoncePresent2752.md`,
+Formalizes `docs/reduction/NoncePanelPrior2752.md` §3, `docs/reduction/NoncePresent2752.md` §§2–3,
 and `docs/reduction/ReleaseChoice2752.md`:
-* **§1 (`5.3.2.3.1–2`)**: `point2752_h` (`point2752.h = 197`) and `point2752_T` (`point2752.T = 75723`).
-* **§2 (`5.7`, `5.3.2`)**: `Signing.Match.issue_advance`, the exact local replacement for
-  `advance` when `r.selector = none` (`NoncePanelPrior2752.md` §3).
-* **§3 (`5.8`, `5.8.4.7`, `5.8.6.3`)**: `Signing.digest_eq_some` and
-  `Signing.digestAccepted_eq_some` (`NoncePresent2752.md` §2), plus `liveLinkExt` extending a
-  live-subtype link predicate by `False` off usability.
-* **§4 (`5.8.7`, `5.8.7.1–3`)**: `release_choose_587`, choosing one `(xs, y)` pair per usable
-  triple to discharge both `StepsOff` (`so`) and `signal` via `VerifierRelease.release_pair`.
+* **§1 (`5.3.2.3.1–2`)**: `point2752_h` (`point2752.h = 197`) and `point2752_T`
+  (`point2752.T = 75723`) — 0 premises.
+* **§2 (`5.7` local step)**: `Signing.Match.issue_advance` — local writer advance when
+  `r.selector = none` (`NoncePanelPrior2752.md` §3); `supply` (opening + packed row at
+  `issuedKey`) is owned by `5.7` / `ReaderLookupSupport2752` §§8–11 + `ReaderMaskPlan` §§3–4.
+* **§3 (`5.8` present reduction, `5.9.1.4`)**: `Signing.digest_eq_some` and
+  `Signing.digestAccepted_eq_some` (`hpick` owned by `5.8.4` / `ReaderUpperRecovery`, `hheld`
+  owned by `5.8.3` / `NonceIssue`, `hacc` owned by `ReaderMaskPlan`), plus `liveLinkExt`,
+  `liveLinkExt_off`, `liveLinkExt_iff` (0 extra premises).
+* **§4 (`5.8.7`, `5.8.7.1–3`)**: `release_choose_587` — chooses one `(xs, y)` pair per usable
+  triple to discharge both `StepsOff` (`so`) and `signal` via `VerifierRelease.release_pair`;
+  `supply` (joint `Machine` + `Installed` witness) is owned by `5.8.1–4` / `1.1.1.13.5.7`.
+
+Not proved in this file: full `5.3` (`RunGrid` without `Recorded`), `5.7.2`
+(`eligibleResult`/`eligibleRing`), `5.7.4` (two-trial byte equality), and `5.8.1–4`
+(`Machine` + `Installed` construction), which remain separate obligations.
 -/
 
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
