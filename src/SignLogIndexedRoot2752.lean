@@ -1,5 +1,5 @@
 import SignLogIndexedChoice2752
-import SignLogMarkTail2752
+import SignLogKeyTail2752
 
 /-! Fix the mark from the actual successful root and retain the startup
 state used by the visit comparison. See SignLogIndexedCover2752.md. -/
