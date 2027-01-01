@@ -15,6 +15,10 @@ section "Conditional cost of the remaining stages", on a finite table space:
 * `firstAfter`, `stageEnd`, `stageObs`: stage ends by first hitting and the stage classes.
 * `hit_chain`: `chain_fiber` for first-hitting stages. Refinement and measurability come from
   `hdet` (an equal observation at `T` fixes the run up to `T`) and `hmono`.
+* `tail_chain`: the fresh tail `Q n = R ^ (fee - blocks at e n) * V`, with the pointwise step
+  proved from `hcover`, `hpass`, `hfail`, `hblocks`.
+* `tail_fiber_sets`: the bound restated on class sets (a finite class index), in the form of
+  `htail_fiber` of `replay_of_unread`.
 -/
 
 namespace Alias29.U2752.LogCap.Price
@@ -316,18 +320,27 @@ theorem stageObs_atEnd {α : Type}
   have r := hdet _ x y o _ (stageEnd_mono run e0 Stop x hk)
   rw [← tk, r]
 
+theorem stageObs_refine_le
+    (hmono : ∀ T T' x y, T ≤ T' → obs T' x = obs T' y → obs T x = obs T y)
+    {e0 : X → ℕ} {Stop : ℕ → ℕ → St → Prop} {k n : ℕ} (hk : k ≤ n) {x y : X}
+    (e : stageObs run obs e0 Stop n x = stageObs run obs e0 Stop n y) :
+    stageObs run obs e0 Stop k x = stageObs run obs e0 Stop k y := by
+  induction hk with
+  | refl => exact e
+  | step _ ih => exact ih (stageObs_refine hmono e)
+
 /-- **The stage chain with first-hitting stage ends.** Stage `n` runs from `e n` to `e (n+1)`;
 it passes if `Pass n` holds at its end and fails if `Fail n` does; its cost is the growth of
-`cost` over it; the chain is entered where `r0` holds at `e 0`. The class of stage `n` is
-`stageObs n`. `hdet`: an equal observation at time `T` fixes the run up to `T`. `hmono`: the
-observations refine in time. -/
+`cost` over it; the chain is entered on the event `r0`, fixed by the stage-0 class (`hr0`). The
+class of stage `n` is `stageObs n`. `hdet`: an equal observation at time `T` fixes the run up to
+`T`. `hmono`: the observations refine in time. -/
 theorem hit_chain (N : ℕ) (e0 : X → ℕ) (Stop Pass Fail : ℕ → ℕ → St → Prop)
-    (r0 : ℕ → St → Prop) (cost : ℕ → St → ℕ) (Q : ℕ → X → ℝ) (R v Yout : ℝ) (A f : ℕ → ℝ)
+    (r0 : X → Prop) (cost : ℕ → St → ℕ) (Q : ℕ → X → ℝ) (R v Yout : ℝ) (A f : ℕ → ℝ)
     (hR : 0 ≤ R) (hv : 0 ≤ v) (hY : 0 ≤ Yout) (hA : ∀ n, 0 ≤ A n) (hf : ∀ n, 0 ≤ f n)
     (hdet : ∀ T x y, obs T x = obs T y → ∀ m, m ≤ T → run x m = run y m)
     (hmono : ∀ T T' x y, T ≤ T' → obs T' x = obs T' y → obs T x = obs T y)
-    (hstep : ∀ n, n < N → ∀ x,
-      r0 (stageEnd run e0 Stop 0 x) (run x (stageEnd run e0 Stop 0 x)) →
+    (hr0 : ∀ x y, stageObs run obs e0 Stop 0 x = stageObs run obs e0 Stop 0 y → (r0 x ↔ r0 y))
+    (hstep : ∀ n, n < N → ∀ x, r0 x →
       (∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
         (run x (stageEnd run e0 Stop (k + 1) x))) →
       Q n x ≤ (if Pass n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x))
@@ -340,39 +353,33 @@ theorem hit_chain (N : ℕ) (e0 : X → ℕ) (Stop Pass Fail : ℕ → ℕ → S
           else 0))
     (hS : ∀ n, n < N → ∀ c,
       (𝔼 x : X, if stageObs run obs e0 Stop n x = c ∧
-          (r0 (stageEnd run e0 Stop 0 x) (run x (stageEnd run e0 Stop 0 x)) ∧
-            ∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
+          (r0 x ∧ ∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
               (run x (stageEnd run e0 Stop (k + 1) x))) ∧
           Pass n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x))
         then R ^ (cost (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x)) -
           cost (stageEnd run e0 Stop n x) (run x (stageEnd run e0 Stop n x))) else 0) ≤
         A n * 𝔼 x : X, if stageObs run obs e0 Stop n x = c ∧
-          (r0 (stageEnd run e0 Stop 0 x) (run x (stageEnd run e0 Stop 0 x)) ∧
-            ∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
+          (r0 x ∧ ∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
               (run x (stageEnd run e0 Stop (k + 1) x))) then (1 : ℝ) else 0)
     (hF : ∀ n, n < N → ∀ c,
       (𝔼 x : X, if stageObs run obs e0 Stop n x = c ∧
-          (r0 (stageEnd run e0 Stop 0 x) (run x (stageEnd run e0 Stop 0 x)) ∧
-            ∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
+          (r0 x ∧ ∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
               (run x (stageEnd run e0 Stop (k + 1) x))) ∧
           Fail n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x))
         then R ^ (cost (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x)) -
           cost (stageEnd run e0 Stop n x) (run x (stageEnd run e0 Stop n x))) else 0) ≤
         f n * 𝔼 x : X, if stageObs run obs e0 Stop n x = c ∧
-          (r0 (stageEnd run e0 Stop 0 x) (run x (stageEnd run e0 Stop 0 x)) ∧
-            ∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
+          (r0 x ∧ ∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
               (run x (stageEnd run e0 Stop (k + 1) x))) then (1 : ℝ) else 0)
-    (hend : ∀ x, r0 (stageEnd run e0 Stop 0 x) (run x (stageEnd run e0 Stop 0 x)) →
+    (hend : ∀ x, r0 x →
       (∀ k, k < N → Pass k (stageEnd run e0 Stop (k + 1) x)
         (run x (stageEnd run e0 Stop (k + 1) x))) → Q N x ≤ Yout) :
-    ∀ c, (𝔼 x : X, if stageObs run obs e0 Stop 0 x = c ∧
-          r0 (stageEnd run e0 Stop 0 x) (run x (stageEnd run e0 Stop 0 x)) then Q 0 x else 0) ≤
-        back N A f v Yout 0 * 𝔼 x : X, if stageObs run obs e0 Stop 0 x = c ∧
-          r0 (stageEnd run e0 Stop 0 x) (run x (stageEnd run e0 Stop 0 x)) then (1 : ℝ) else 0 := by
+    ∀ c, (𝔼 x : X, if stageObs run obs e0 Stop 0 x = c ∧ r0 x then Q 0 x else 0) ≤
+        back N A f v Yout 0 * 𝔼 x : X, if stageObs run obs e0 Stop 0 x = c ∧ r0 x then (1 : ℝ) else 0 := by
   set e := stageEnd run e0 Stop with he
   let S : ℕ → X → Prop := fun n x => Pass n (e (n + 1) x) (run x (e (n + 1) x))
   let F : ℕ → X → Prop := fun n x => Fail n (e (n + 1) x) (run x (e (n + 1) x))
-  let reach : ℕ → X → Prop := fun n x => r0 (e 0 x) (run x (e 0 x)) ∧ ∀ k, k < n → S k x
+  let reach : ℕ → X → Prop := fun n x => r0 x ∧ ∀ k, k < n → S k x
   let C : ℕ → X → ℕ := fun n x => cost (e (n + 1) x) (run x (e (n + 1) x)) -
     cost (e n x) (run x (e n x))
   have main := chain_fiber N (stageObs run obs e0 Stop) reach S F C Q R v Yout A f hR hv hY hA hf
@@ -383,12 +390,12 @@ theorem hit_chain (N : ℕ) (e0 : X → ℕ) (Stop Pass Fail : ℕ → ℕ → S
       · exact hs⟩)
     (fun n _ x y h => stageObs_refine hmono h)
     (fun n _ x y h => by
-      have at0 := stageObs_atEnd hdet h (fun t s => r0 t s) (Nat.zero_le (n + 1))
+      have at0 := hr0 x y (stageObs_refine_le hmono (Nat.zero_le (n + 1)) h)
       have atS : ∀ k, k < n + 1 → (S k x ↔ S k y) := fun k hk => by
         have := stageObs_atEnd hdet h (fun t s => Pass k t s) (Nat.succ_le_of_lt hk)
         exact Iff.of_eq this
       refine ⟨?_, atS n (Nat.lt_succ_self n), ?_⟩
-      · refine and_congr (Iff.of_eq at0) (forall_congr' fun k => imp_congr_right fun hk => ?_)
+      · refine and_congr at0 (forall_congr' fun k => imp_congr_right fun hk => ?_)
         exact atS k (Nat.lt_succ_of_lt hk)
       · have c1 := stageObs_atEnd hdet h (fun t s => cost t s) le_rfl
         have c0 := stageObs_atEnd hdet h (fun t s => cost t s) (Nat.le_succ n)
@@ -399,10 +406,182 @@ theorem hit_chain (N : ℕ) (e0 : X → ℕ) (Stop Pass Fail : ℕ → ℕ → S
     (fun x hx => hend x hx.1 hx.2) 0 (Nat.zero_le N)
   intro c
   have m := main c
-  have e1 : ∀ x, (reach 0 x ↔ r0 (e 0 x) (run x (e 0 x))) := fun x =>
+  have e1 : ∀ x, (reach 0 x ↔ r0 x) := fun x =>
     ⟨fun h => h.1, fun h => ⟨h, fun k hk => absurd hk (Nat.not_lt_zero k)⟩⟩
   simp only [e1] at m
   convert m using 3
+
+/-- **The fresh tail as a first-hitting chain.** `Q n = R ^ (fee - blocks at e n) * V`. The
+pointwise step comes from: every reached stage ends in a pass or a failure (`hcover`); at a pass
+the fee is not below the blocks (`hpass`); at a failure the fee is the blocks and `V ≤ v`
+(`hfail`); blocks grow along the run (`hblocks`). -/
+theorem tail_chain (N : ℕ) (e0 : X → ℕ) (Stop Pass Fail : ℕ → ℕ → St → Prop)
+    (r0 : X → Prop) (blocks : St → ℕ) (fee : X → ℕ) (V : X → ℝ) (R v Yout : ℝ) (A f : ℕ → ℝ)
+    (hR1 : 1 ≤ R) (hv : 0 ≤ v) (hY : 0 ≤ Yout) (hA : ∀ n, 0 ≤ A n) (hf : ∀ n, 0 ≤ f n)
+    (hV0 : ∀ x, 0 ≤ V x)
+    (hdet : ∀ T x y, obs T x = obs T y → ∀ m, m ≤ T → run x m = run y m)
+    (hmono : ∀ T T' x y, T ≤ T' → obs T' x = obs T' y → obs T x = obs T y)
+    (hr0 : ∀ x y, stageObs run obs e0 Stop 0 x = stageObs run obs e0 Stop 0 y → (r0 x ↔ r0 y))
+    (hblocks : ∀ x a b, a ≤ b → blocks (run x a) ≤ blocks (run x b))
+    (hcover : ∀ n, n < N → ∀ x, r0 x →
+      (∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
+        (run x (stageEnd run e0 Stop (k + 1) x))) →
+      Pass n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x)) ∨
+        Fail n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x)))
+    (hpass : ∀ n, n < N → ∀ x, r0 x →
+      (∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
+        (run x (stageEnd run e0 Stop (k + 1) x))) →
+      Pass n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x)) →
+      blocks (run x (stageEnd run e0 Stop (n + 1) x)) ≤ fee x)
+    (hfail : ∀ n, n < N → ∀ x, r0 x →
+      (∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
+        (run x (stageEnd run e0 Stop (k + 1) x))) →
+      Fail n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x)) →
+      fee x ≤ blocks (run x (stageEnd run e0 Stop (n + 1) x)) ∧ V x ≤ v)
+    (hS : ∀ n, n < N → ∀ c,
+      (𝔼 x : X, if stageObs run obs e0 Stop n x = c ∧
+          (r0 x ∧ ∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
+              (run x (stageEnd run e0 Stop (k + 1) x))) ∧
+          Pass n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x))
+        then R ^ (blocks (run x (stageEnd run e0 Stop (n + 1) x)) -
+          blocks (run x (stageEnd run e0 Stop n x))) else 0) ≤
+        A n * 𝔼 x : X, if stageObs run obs e0 Stop n x = c ∧
+          (r0 x ∧ ∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
+              (run x (stageEnd run e0 Stop (k + 1) x))) then (1 : ℝ) else 0)
+    (hF : ∀ n, n < N → ∀ c,
+      (𝔼 x : X, if stageObs run obs e0 Stop n x = c ∧
+          (r0 x ∧ ∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
+              (run x (stageEnd run e0 Stop (k + 1) x))) ∧
+          Fail n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x))
+        then R ^ (blocks (run x (stageEnd run e0 Stop (n + 1) x)) -
+          blocks (run x (stageEnd run e0 Stop n x))) else 0) ≤
+        f n * 𝔼 x : X, if stageObs run obs e0 Stop n x = c ∧
+          (r0 x ∧ ∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
+              (run x (stageEnd run e0 Stop (k + 1) x))) then (1 : ℝ) else 0)
+    (hend : ∀ x, r0 x →
+      (∀ k, k < N → Pass k (stageEnd run e0 Stop (k + 1) x)
+        (run x (stageEnd run e0 Stop (k + 1) x))) →
+      R ^ (fee x - blocks (run x (stageEnd run e0 Stop N x))) * V x ≤ Yout) :
+    ∀ c, (𝔼 x : X, if stageObs run obs e0 Stop 0 x = c ∧ r0 x then
+          R ^ (fee x - blocks (run x (e0 x))) * V x else 0) ≤
+        back N A f v Yout 0 * 𝔼 x : X, if stageObs run obs e0 Stop 0 x = c ∧ r0 x then (1 : ℝ) else 0 := by
+  have main := hit_chain N e0 Stop Pass Fail r0 (fun _ st => blocks st)
+    (fun n x => R ^ (fee x - blocks (run x (stageEnd run e0 Stop n x))) * V x) R v Yout A f
+    (le_trans zero_le_one hR1) hv hY hA hf hdet hmono hr0 ?_ hS hF hend
+  · exact main
+  have hR : 0 ≤ R := le_trans zero_le_one hR1
+  intro n hn x hx hprev
+  set a := blocks (run x (stageEnd run e0 Stop n x))
+  set b := blocks (run x (stageEnd run e0 Stop (n + 1) x))
+  have hab : a ≤ b := hblocks x _ _ (stageEnd_mono run e0 Stop x (Nat.le_succ n))
+  have hC : 0 ≤ R ^ (b - a) := pow_nonneg hR _
+  rcases hcover n hn x hx hprev with hp | hfl
+  · have hb := hpass n hn x hx hprev hp
+    have e : fee x - a = (b - a) + (fee x - b) := by omega
+    have q : R ^ (fee x - a) * V x = R ^ (b - a) * (R ^ (fee x - b) * V x) := by
+      rw [e, pow_add, mul_assoc]
+    rw [if_pos hp]
+    have hfl0 : 0 ≤ (if Fail n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x))
+        then R ^ (b - a) * v else 0) := by
+      split
+      · exact mul_nonneg hC hv
+      · exact le_rfl
+    change R ^ (fee x - a) * V x ≤ R ^ (b - a) * (R ^ (fee x - b) * V x) + _
+    rw [q]
+    exact le_add_of_nonneg_right hfl0
+  · obtain ⟨hfe, hV⟩ := hfail n hn x hx hprev hfl
+    rw [if_pos hfl]
+    have hpl0 : 0 ≤ (if Pass n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x))
+        then R ^ (b - a) * (R ^ (fee x - b) * V x) else 0) := by
+      split
+      · exact mul_nonneg hC (mul_nonneg (pow_nonneg hR _) (hV0 x))
+      · exact le_rfl
+    change R ^ (fee x - a) * V x ≤ _ + R ^ (b - a) * v
+    have e : fee x - a ≤ b - a := by omega
+    calc R ^ (fee x - a) * V x ≤ R ^ (b - a) * V x :=
+          mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hR1 e) (hV0 x)
+      _ ≤ R ^ (b - a) * v := mul_le_mul_of_nonneg_left hV hC
+      _ ≤ _ := le_add_of_nonneg_left hpl0
+
+/-- Before the end of stage `n`, with every earlier stage passed, no bad state occurs: bad states
+are stops and passes are not bad. -/
+theorem stage_quiet (e0 : X → ℕ) (Stop Pass : ℕ → ℕ → St → Prop) (Bad : ℕ → St → Prop)
+    (hBad : ∀ n m st, Bad m st → Stop n m st) (hPass : ∀ n m st, Pass n m st → ¬ Bad m st)
+    (x : X) : ∀ n, (∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
+        (run x (stageEnd run e0 Stop (k + 1) x))) →
+      ∀ m, e0 x ≤ m → m < stageEnd run e0 Stop (n + 1) x → ¬ Bad m (run x m) := by
+  intro n
+  induction n with
+  | zero =>
+    intro _ m h0 h1 hb
+    exact firstAfter_min run h0 h1 (hBad 0 m _ hb)
+  | succ n ih =>
+    intro hp m h0 h1 hb
+    rcases lt_trichotomy m (stageEnd run e0 Stop (n + 1) x) with hl | he | hg
+    · exact ih (fun k hk => hp k (Nat.lt_succ_of_lt hk)) m h0 hl hb
+    · exact hPass n _ _ (hp n (Nat.lt_succ_self n)) (he ▸ hb)
+    · exact firstAfter_min run hg.le h1 (hBad (n + 1) m _ hb)
+
+/-- The class of `x` under `O` as a set: a finite class index for any `O`. -/
+theorem classSet_eq {P : Type} (O : X → P) {x z : X} :
+    {y | O y = O x} = {y | O y = O z} ↔ O x = O z := by
+  constructor
+  · intro h
+    have hx : x ∈ {y | O y = O x} := rfl
+    rw [h] at hx
+    exact hx
+  · intro h
+    ext y
+    simp only [Set.mem_setOf_eq, h]
+
+/-- **`htail_fiber` form.** A chain bound on the classes of `O`, restated on the class sets, with
+the entry event `r0` widened to `Ev` and the value `Y0` raised to `Y`. -/
+theorem tail_fiber_sets {P : Type} (O : X → P) (r0 Ev : X → Prop) (W : X → ℝ) (Y0 Y : ℝ)
+    (hchain : ∀ c, (𝔼 x : X, if O x = c ∧ r0 x then W x else 0) ≤
+      Y0 * 𝔼 x : X, if O x = c ∧ r0 x then (1 : ℝ) else 0)
+    (hY0 : 0 ≤ Y0) (hY : Y0 ≤ Y) (hEv : ∀ x, r0 x → Ev x) (d : Set X) :
+    (𝔼 x : X, if {y | O y = O x} = d then (if r0 x then W x else 0) else 0) ≤
+      Y * 𝔼 x : X, if {y | O y = O x} = d then (if Ev x then (1 : ℝ) else 0) else 0 := by
+  by_cases hd : ∃ z, {y | O y = O z} = d
+  · obtain ⟨z, rfl⟩ := hd
+    have l : (𝔼 x : X, if {y | O y = O x} = {y | O y = O z} then (if r0 x then W x else 0) else 0) =
+        𝔼 x : X, if O x = O z ∧ r0 x then W x else 0 := by
+      refine Finset.expect_congr rfl fun x _ => ?_
+      by_cases h : O x = O z
+      · rw [if_pos ((classSet_eq O).mpr h)]
+        by_cases hr : r0 x
+        · rw [if_pos hr, if_pos ⟨h, hr⟩]
+        · rw [if_neg hr, if_neg fun h' => hr h'.2]
+      · rw [if_neg fun h' => h ((classSet_eq O).mp h'), if_neg fun h' => h h'.1]
+    have r : (𝔼 x : X, if {y | O y = O x} = {y | O y = O z} then
+        (if Ev x then (1 : ℝ) else 0) else 0) = 𝔼 x : X, if O x = O z ∧ Ev x then (1 : ℝ) else 0 := by
+      refine Finset.expect_congr rfl fun x _ => ?_
+      by_cases h : O x = O z
+      · rw [if_pos ((classSet_eq O).mpr h)]
+        by_cases hr : Ev x
+        · rw [if_pos hr, if_pos ⟨h, hr⟩]
+        · rw [if_neg hr, if_neg fun h' => hr h'.2]
+      · rw [if_neg fun h' => h ((classSet_eq O).mp h'), if_neg fun h' => h h'.1]
+    have mono : (𝔼 x : X, if O x = O z ∧ r0 x then (1 : ℝ) else 0) ≤
+        𝔼 x : X, if O x = O z ∧ Ev x then (1 : ℝ) else 0 := by
+      refine Finset.expect_le_expect fun x _ => ?_
+      by_cases h : O x = O z ∧ r0 x
+      · rw [if_pos h, if_pos ⟨h.1, hEv x h.2⟩]
+      · rw [if_neg h]
+        split <;> norm_num
+    have nn : 0 ≤ 𝔼 x : X, if O x = O z ∧ Ev x then (1 : ℝ) else 0 :=
+      Finset.expect_nonneg fun x _ => by split <;> norm_num
+    rw [l, r]
+    calc _ ≤ Y0 * 𝔼 x : X, if O x = O z ∧ r0 x then (1 : ℝ) else 0 := hchain (O z)
+      _ ≤ Y0 * 𝔼 x : X, if O x = O z ∧ Ev x then (1 : ℝ) else 0 :=
+          mul_le_mul_of_nonneg_left mono hY0
+      _ ≤ Y * 𝔼 x : X, if O x = O z ∧ Ev x then (1 : ℝ) else 0 := mul_le_mul_of_nonneg_right hY nn
+  · have z : ∀ x, {y | O y = O x} ≠ d := fun x h => hd ⟨x, h⟩
+    have l : (𝔼 x : X, if {y | O y = O x} = d then (if r0 x then W x else 0) else 0) = 0 :=
+      Finset.expect_eq_zero fun x _ => if_neg (z x)
+    have r : (𝔼 x : X, if {y | O y = O x} = d then (if Ev x then (1 : ℝ) else 0) else 0) = 0 :=
+      Finset.expect_eq_zero fun x _ => if_neg (z x)
+    rw [l, r, mul_zero]
 
 end FirstHit
 
@@ -410,7 +589,11 @@ end FirstHit
 #print axioms firstAfter_min
 #print axioms stageObs_refine
 #print axioms stageObs_atEnd
+#print axioms stageObs_refine_le
 #print axioms hit_chain
+#print axioms tail_chain
+#print axioms stage_quiet
+#print axioms tail_fiber_sets
 
 end
 end Chain
