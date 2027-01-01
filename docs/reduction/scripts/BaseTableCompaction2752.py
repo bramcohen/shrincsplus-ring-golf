@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -9,9 +10,13 @@ ROOT = SCRIPTS_DIR.parents[2]
 SRC = ROOT / "src"
 
 sys.path.insert(0, str(SCRIPTS_DIR))
+sys.path.insert(0, str(ROOT / "tools"))
+from build import EXTERNAL_ROOTS, header_imports  # noqa: E402
 import Uniform2754WorkerThreeProductLinear as L  # noqa: E402
 from Uniform2754WorkerThreeProductPairs import cells  # noqa: E402
 import Uniform2754WorkerThreeProductScalar as S  # noqa: E402
+
+INT3_REV = "a57edc065863c92784bacaa77ebf463b27a0b992"
 
 ALPHABET = "".join(
     chr(c) for c in range(33, 127) if chr(c) not in ('"', "\\")
@@ -433,19 +438,271 @@ def verify_b6_4_ebank_defs() -> tuple[int, int, int]:
     return raw_bytes, packed_bytes, raw_bytes - packed_bytes
 
 
+def verify_b6_5_rim_arithmetic() -> str:
+    """Verify B6-5 caller graph, import edits, exact dead bytes, and eval% acyclicity on a57edc0658."""
+    names = (
+        subprocess.check_output(
+            ["git", "ls-tree", "-r", "--name-only", INT3_REV, "src"], cwd=ROOT
+        )
+        .decode()
+        .splitlines()
+    )
+    paths = {
+        s[4:-5].replace("/", "."): s for s in names if s.endswith(".lean")
+    }
+    batch_in = "".join(f"{INT3_REV}:{s}\n" for s in paths.values()).encode()
+    data = subprocess.check_output(
+        ["git", "cat-file", "--batch"], cwd=ROOT, input=batch_in
+    )
+
+    texts: dict[str, str] = {}
+    sizes: dict[str, int] = {}
+    imports: dict[str, set[str]] = {}
+    pos = 0
+    for mod in paths:
+        end = data.index(b"\n", pos)
+        n = int(data[pos:end].split()[2])
+        raw = data[end + 1 : end + 1 + n]
+        pos = end + 2 + n
+        sizes[mod] = n
+        txt = raw.decode()
+        texts[mod] = txt
+        imports[mod] = set(header_imports(txt))
+    assert pos == len(data)
+
+    def closure(roots: set[str]) -> set[str]:
+        seen: set[str] = set()
+        todo = set(roots)
+        while todo:
+            m = todo.pop()
+            if m in seen or m.split(".")[0] in EXTERNAL_ROOTS:
+                continue
+            seen.add(m)
+            todo.update(imports.get(m, ()))
+        return seen
+
+    live = closure({"Uniform2752FinalAssembly2752"})
+    assert len(live) == 8966
+
+    def callers(sym: str) -> list[str]:
+        rx = re.compile(rf"\b{re.escape(sym)}\b")
+        return sorted(m for m in live if rx.search(texts[m]))
+
+    def importers(target: str) -> list[str]:
+        return sorted(m for m in live if target in imports[m])
+
+    # Gap (1): transfer_le_of_replay is called at Uniform2754Envelope.lean:35 (keep it);
+    # MixedAccuracy / transfer_le_of_accuracy / candidate78_margin / MarginCheck / Margin are dead.
+    assert callers("transfer_le_of_replay") == [
+        "Uniform2754Envelope",
+        "Uniform2754RimArithmetic",
+    ]
+    assert callers("MixedReplay") == [
+        "Uniform2754Envelope",
+        "Uniform2754RimArithmetic",
+    ]
+    assert callers("transfer_le_of_accuracy") == ["Uniform2754RimArithmetic"]
+    assert callers("MixedAccuracy") == ["Uniform2754RimArithmetic"]
+    assert callers("candidate78_margin") == [
+        "Uniform2754RimArithmetic",
+        "Uniform2754RimArithmeticMarginCheck",
+    ]
+    assert callers("marginChecked") == ["Uniform2754RimArithmeticMarginCheck"]
+    assert importers("Uniform2754RimArithmeticMarginCheck") == [
+        "Uniform2754RimArithmetic"
+    ]
+    assert importers("Uniform2754RimArithmeticMargin") == [
+        "Uniform2754RimArithmeticMarginCheck"
+    ]
+
+    # Gap (2): *28 files and declarations appear only in EndInterval{Aggregate,Radius,Checked,Result,Only28}
+    end28_mods = {
+        "Uniform2754RimArithmeticEndIntervalAggregate",
+        "Uniform2754RimArithmeticEndIntervalRadius",
+        "Uniform2754RimArithmeticEndIntervalChecked",
+        "Uniform2754RimArithmeticEndIntervalResult",
+        "Uniform2754RimArithmeticEndIntervalOnly28",
+    }
+    for sym in (
+        "aggregate28",
+        "aggregateRadius28",
+        "out28",
+        "agreesAt28",
+        "final28",
+    ):
+        assert set(callers(sym)) <= end28_mods, (sym, callers(sym))
+    assert importers("Uniform2754RimArithmeticEndIntervalOnly28") == [
+        "Uniform2754RimArithmeticEndIntervalAggregate"
+    ]
+    assert importers("Uniform2754RimArithmeticEndIntervalFresh28") == [
+        "Uniform2754RimArithmeticEndIntervalOnly28"
+    ]
+
+    # B6-5c dead files & sole importers
+    assert callers("grid_shelf") == [
+        "Uniform2754RimArithmeticEndIntervalGrid34Closed2752"
+    ]
+    assert importers("Uniform2754RimArithmeticEndIntervalGrid34Closed2752") == [
+        "Uniform2754RimArithmeticFusionDepotEarly34Closed2752"
+    ]
+    assert importers("Uniform2754RimArithmeticFusionLate34DataClosed2752") == [
+        "Uniform2754RimArithmeticFusionDepotLate34Closed2752"
+    ]
+    assert importers("ShrinkDepot2752") == [
+        "Uniform2754RimArithmeticFusionEarly34DataClosed2752",
+        "Uniform2754RimArithmeticFusionLate34DataClosed2752",
+    ]
+
+    def line_bytes(mod: str, line_nums_1idx: list[int]) -> int:
+        lns = texts[mod].splitlines(keepends=True)
+        return sum(len(lns[i - 1].encode()) for i in line_nums_1idx)
+
+    # B6-5a Stage 1: zeroing 2,749 unread candidate78 entries + deleting MarginCheck, Margin, RimArithmetic:1,65-79
+    c78_lines = texts[
+        "Uniform2754RimArithmeticEndExact78Closed2752"
+    ].splitlines(keepends=True)
+    c, h, live_e, dead_e = 0, 0, 0, 0
+    zeroed = list(c78_lines[:7])
+    for ln in c78_lines[7:3167]:
+        if ln.startswith("  [") and not (c == 0 and h == 0):
+            c += 1
+            h = 0
+        if (h <= 2) or (c < 6 and c + h <= 34):
+            live_e += 1
+            zeroed.append(ln)
+        else:
+            dead_e += 1
+            m = re.match(r"^(\s*\[?)(.*?)(\]*,?\n)$", ln)
+            assert m
+            zeroed.append(f"{m.group(1)}0{m.group(3)}")
+        h += 1
+    assert (c, h, live_e, dead_e) == (78, 1, 411, 2749)
+    zeroed.extend(c78_lines[3167:])
+    c78_orig = sizes["Uniform2754RimArithmeticEndExact78Closed2752"]
+    c78_zeroed = sum(len(x.encode()) for x in zeroed)
+    ra_dead = line_bytes("Uniform2754RimArithmetic", [1, *range(65, 80)])
+    b65a_s1 = (
+        (c78_orig - c78_zeroed)
+        + sizes["Uniform2754RimArithmeticMarginCheck"]
+        + sizes["Uniform2754RimArithmeticMargin"]
+        + ra_dead
+    )
+
+    # B6-5b: Fresh28 + Only28 + *28 decls in EndInterval{Aggregate,Radius,Checked,Result}
+    agg_dead = line_bytes(
+        "Uniform2754RimArithmeticEndIntervalAggregate", [1, *range(72, 78), 79]
+    )
+    rad_dead = line_bytes(
+        "Uniform2754RimArithmeticEndIntervalRadius", [*range(73, 79), 80]
+    )
+    chk_dead = line_bytes(
+        "Uniform2754RimArithmeticEndIntervalChecked", [*range(20, 25), 31]
+    )
+    res_dead = line_bytes(
+        "Uniform2754RimArithmeticEndIntervalResult",
+        [*range(33, 43), 56, *range(65, 73), 75, 79, 81],
+    )
+    b65b = (
+        sizes["Uniform2754RimArithmeticEndIntervalFresh28"]
+        + sizes["Uniform2754RimArithmeticEndIntervalOnly28"]
+        + agg_dead
+        + rad_dead
+        + chk_dead
+        + res_dead
+    )
+
+    # B6-5c: Late34Data + Grid34 + ShrinkDepot2752 + DepotEarly34:1 + DepotLate34:2 + Early34Data:1,3,10,293..663
+    dep_e_dead = line_bytes(
+        "Uniform2754RimArithmeticFusionDepotEarly34Closed2752", [1]
+    )
+    dep_l_net = line_bytes(
+        "Uniform2754RimArithmeticFusionDepotLate34Closed2752", [2]
+    ) - len(b"def n := 34\ndef w := 1024\n")
+    early_dead = line_bytes(
+        "Uniform2754RimArithmeticFusionEarly34DataClosed2752",
+        [1, 3, 10, *range(293, 664)],
+    )
+    b65c = (
+        sizes["Uniform2754RimArithmeticFusionLate34DataClosed2752"]
+        + dep_l_net
+        + sizes["Uniform2754RimArithmeticEndIntervalGrid34Closed2752"]
+        + dep_e_dead
+        + early_dead
+        + sizes["ShrinkDepot2752"]
+    )
+    early_grid_rem = (
+        sizes["Uniform2754RimArithmeticFusionEarly34DataClosed2752"]
+        - early_dead
+    )
+    sac_mods = sorted(m for m in live if "ScaleAdaptiveCompact" in m)
+    assert len(sac_mods) == 9
+    sac_bytes = sum(sizes[m] for m in sac_mods)
+
+    # Acyclicity checks for B6-5a Stage 2 & B6-5d eval% producers
+    b65a_prod = {
+        "Uniform2754RimArithmeticColumn",
+        "Uniform2754RimArithmeticScaleCenter",
+        "Uniform2754RimArithmeticOne",
+        "Uniform2754RimArithmeticDouble",
+        "Uniform2754RimArithmeticSide",
+        "Uniform2754RimArithmeticFusionEarly34TrimTree900At0N184Closed2752",
+    }
+    assert "Uniform2754RimArithmeticEndExact78Closed2752" not in closure(
+        b65a_prod
+    )
+    b65d_roots = {
+        imp
+        for cut in ("500", "501", "502", "503", "511", "512", "513", "523")
+        for imp in imports[f"ShrinkTrimB{cut}At0Slice2752"]
+        if imp.startswith("Uniform2754RimArithmeticFusionLate34TrimTree")
+    }
+    assert len(b65d_roots) == 8
+    assert "Uniform2754RimArithmeticFusionEarly34DataClosed2752" not in closure(
+        b65d_roots
+    )
+
+    touched25 = {
+        "Uniform2754RimArithmeticEndExact78Closed2752",
+        "Uniform2754RimArithmeticMarginCheck",
+        "Uniform2754RimArithmeticMargin",
+        "Uniform2754RimArithmetic",
+        "Uniform2754RimArithmeticEndIntervalFresh28",
+        "Uniform2754RimArithmeticEndIntervalOnly28",
+        "Uniform2754RimArithmeticEndIntervalAggregate",
+        "Uniform2754RimArithmeticEndIntervalRadius",
+        "Uniform2754RimArithmeticEndIntervalChecked",
+        "Uniform2754RimArithmeticEndIntervalResult",
+        "Uniform2754RimArithmeticFusionLate34DataClosed2752",
+        "Uniform2754RimArithmeticFusionDepotLate34Closed2752",
+        "Uniform2754RimArithmeticEndIntervalGrid34Closed2752",
+        "Uniform2754RimArithmeticFusionDepotEarly34Closed2752",
+        "Uniform2754RimArithmeticFusionEarly34DataClosed2752",
+        "ShrinkDepot2752",
+        *sac_mods,
+    }
+    assert len(touched25) == 25
+    base_bytes = sum(sizes[m] for m in touched25)
+    dead_total = b65a_s1 + b65b + b65c
+    return (
+        f"b6_5 live_mods={len(live)} touched25_raw={base_bytes} "
+        f"b65a_s1={b65a_s1}(c78={c78_orig}->{c78_zeroed},{live_e}/{live_e+dead_e}) "
+        f"b65b={b65b} b65c={b65c} dead_total={dead_total}(-7f) "
+        f"early_grid={early_grid_rem} sac9={sac_bytes}"
+    )
+
+
 def main() -> None:
     n_cells, c_raw, c_est_after, dead_step = verify_b6_1_cell_defs()
     a_raw, a_entries, a_files = verify_b6_2_alias29_cached()
     fl_raw, fl_leaves, fl_keys = verify_b6_3_full_low_keytrees()
     eb_raw, eb_pack, eb_save = verify_b6_4_ebank_defs()
+    b65_summary = verify_b6_5_rim_arithmetic()
     print(
-        f"b6_1_2 cells={n_cells} cell_defs_raw={c_raw} cell_defs_after_est={c_est_after} "
-        f"dead_step_bytes={dead_step} alias29_raw={a_raw} alias29_files={a_files} alias29_entries={a_entries}"
-    )
-    print(
-        f"b6_3_4 fulllow_raw={fl_raw} leaves={fl_leaves} real_keys={fl_keys} "
+        f"b6_1_4 cells={n_cells} cell_defs_raw={c_raw}->{c_est_after} dead_step={dead_step} "
+        f"alias29={a_raw}({a_files}f,{a_entries}e) fulllow={fl_raw}({fl_leaves}L,{fl_keys}k) "
         f"ebank={eb_raw}->{eb_pack}(-{eb_save})"
     )
+    print(b65_summary)
 
 
 if __name__ == "__main__":

@@ -2902,7 +2902,9 @@ missing = "Requires the RoleComparison module report and count inventory"
 
 [BaseTableCompaction2752]
 note = "BaseTableCompaction2752.md"
+needs = ["git"]
+commits = ["a57edc065863c92784bacaa77ebf463b27a0b992"]
 lines = [
-  "b6_1_2 cells=40 cell_defs_raw=3552323 cell_defs_after_est=580037 dead_step_bytes=85638 alias29_raw=2012966 alias29_files=143 alias29_entries=978",
-  "b6_3_4 fulllow_raw=1107684 leaves=10240 real_keys=6831 ebank=662769->416897(-245872)",
+  "b6_1_4 cells=40 cell_defs_raw=3552323->580037 dead_step=85638 alias29=2012966(143f,978e) fulllow=1107684(10240L,6831k) ebank=662769->416897(-245872)",
+  "b6_5 live_mods=8966 touched25_raw=4994524 b65a_s1=1756268(c78=1917126->165167,411/3160) b65b=693195 b65c=225973 dead_total=2675436(-7f) early_grid=1204328 sac9=934104",
 ]
