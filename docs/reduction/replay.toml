@@ -2899,3 +2899,7 @@ missing = "Requires the owner and landing trees and planned inventory."
 [IssuedRoots2752]
 note = "IssuedRoots2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[HeavyRetainedCompression2752]
+note = "HeavyRetainedCompression2752.md"
+lines = ["unsplit_ticks=520046519 hH1=94299704561/158334976 slack_uG=467124190327/3958374400 triples_S2_S1b_S1a=612/544/384"]
