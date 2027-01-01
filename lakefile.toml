@@ -11546,6 +11546,7 @@ globs = [
   "Uniform2752SweepDonorCert16",
   "Uniform2752SweepDonorCert32",
   "Uniform2752SweepDonorCert64",
+  "Uniform2752SweepDonorRoots",
   "Uniform2752SweepRetained",
   "Uniform2752SweepSelection",
   "Uniform2752SweepSelectionCert",
