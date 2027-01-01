@@ -6,10 +6,10 @@ import Uniform2752ReaderBill
 
 /-! # Partial `RemainingReaderHypotheses` assembly wiring D2/D5/D6/D7 (`R.13.3`, `R.13.5`, `R.13.7`)
 
-Assembles `RemainingReaderHypotheses a Q sel proj S` from `ConcreteDirectSpec` by composing:
-* **`R.13.4.2`** (`ReaderMaskAccepted2752`): unconditional `place_eq_picked`, `hlive_of_kept`.
-* **`R.13.4.3`** (`Uniform2752NonceProducedAgreement2752`): unconditional `fitted_of_direct`,
-  and `issuedEvidence_of_direct` on the shared `S.back`.
+Assembles `RemainingReaderHypotheses a Q input sel proj S` from `ConcreteDirectSpec` by composing:
+* **`R.13.4.4`**: the general spec takes `h_issued` as an input. For a winner
+  population, `winnerIssuedInput` supplies it from `winnerSpecEvidence`.
+  `winnerDirectSpec` also supplies direct agreement and ranks.
 * **`R.13.5.1`** (`ReaderInstalledWalkGates2752`): unconditional `installedGridData`, `installedTf`,
   `hΔ`, `hgate`, `x1`, `hX`, `fits`, `hIL`, plus `release_of_pair` (`so`, `signal` via
   `VerifierRelease.release_pair`, audit D2).
@@ -20,10 +20,8 @@ Assembles `RemainingReaderHypotheses a Q sel proj S` from `ConcreteDirectSpec` b
   `runCopy`, and `hL_pop` via `hL_pop_of_localPool` → `ReaderPopSuppliers2752.hL_pop_of_preExchange`
   (audit D7).
 
-**Not yet discharged here (waiting on `carbon-2` §4, audit D1/D3/D4/D8)**:
+**Open suffix inputs**
 * D1 (`R.13.3`): `erun` suffix step coupling (`h_suffix_fee`, `h_suffix_hit`, `h_η_off`).
-* D3 (`R.13.4.3`): `ProducedAgreement` (`h_prod`, rows `4.5.4` / `5.7.2–4`).
-* D4 (`R.13.4.2`): `paidSplit` stage-`f` failure → `MaskExcludes` (`h_excl`, row `4.5.7`).
 * D8 (`R.13.3`): dropping `h_usable_tag` via `tagRow_fresh` non-`none` on usable rows.
 -/
 set_option autoImplicit false
@@ -266,7 +264,7 @@ structure ConcreteDirectSpec
     (∑ d : Tp (Q - 6), ind (PairEv e a' s' v u d)) ≤
       floorQ ^ 2 * (h2_2752 + 3 * h3_2752) * (Fintype.card (Tp (Q - 6)) : ℚ)
 
-/-- Assembles `RemainingReaderHypotheses a Q sel proj S` from `ConcreteDirectSpec`, genuinely
+/-- Assembles `RemainingReaderHypotheses a Q input sel proj S` from `ConcreteDirectSpec`, genuinely
 proving D2 (`release_pair`), D5 (`fibre_hits`/`eD_of`), D6 (concrete `r6Kind`/`r6Row`, `hJ`,
 `budget`), and D7 (`hL_pop_of_preExchange`). Remaining open items D1/D3/D4/D8 wait on `carbon-2`
 §4 as documented in the header. -/
@@ -444,10 +442,8 @@ def remainingReaderHypotheses_of_spec
     hL_pop := WalkGates.hL_pop_of_localPool (by omega) S.B.usable spec.UsE spec.L_ev
       spec.hUsE spec.hL_off spec.Nonterm spec.PairEv spec.hcovL spec.hntL spec.hpairL }
 
-/-- Winner-installed entry point: supplies `h_issued`, `h_direct_agree`, and `h_rank_ev`
-directly from `S.winnerSpecEvidence` (`winnerEvidence`) and `S.winnerSpecRanks`, leaving
-only the four suffix obligations and remaining population inputs open. -/
-def remainingReaderHypotheses_of_winner
+section WinnerInputs
+variable
     {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
     {low : 380724 ≤ Q} {hi : Q - 2 ≤ 2 ^ 127}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
@@ -469,6 +465,15 @@ def remainingReaderHypotheses_of_winner
       (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q)
       (Tp (min 4 (Q - 2)) × Fin S.dk.N)))
     (ordered : letI := S.memberTab; orderedData S.d (offerInputs input f) = S.d)
+
+/-- R.13.4.4 on the installed winner population, before constructing the direct spec. -/
+theorem winnerIssuedInput :
+    let V := S.winnerSpec f ordered
+    letI := V.memberTab
+    IssuedEvidence V.rows Q (sites a Q) V.back (trials a Q) :=
+  (S.winnerSpecEvidence f ordered).1
+
+variable
     (upper_basis :
       let V := S.winnerSpec f ordered
       letI := V.memberTab
@@ -580,10 +585,14 @@ def remainingReaderHypotheses_of_winner
       (∑ d : Tp (Q - 6), ind (Nonterm e a' s' i d)) ≤ floorQ ^ 2 * (Fintype.card (Tp (Q - 6)) : ℚ))
     (hpairL : ∀ (e : {e // UsE e}) a' s' (v u : Fin (Q - 6)), v < u →
       (∑ d : Tp (Q - 6), ind (PairEv e a' s' v u d)) ≤
-        floorQ ^ 2 * (h2_2752 + 3 * h3_2752) * (Fintype.card (Tp (Q - 6)) : ℚ)) :
-    RemainingReaderHypotheses a Q input sel proj (S.winnerSpec f ordered) :=
-  remainingReaderHypotheses_of_spec
-    { h_issued := (S.winnerSpecEvidence f ordered).1
+        floorQ ^ 2 * (h2_2752 + 3 * h3_2752) * (Fintype.card (Tp (Q - 6)) : ℚ))
+
+/-- R.13.ASM supplies issued evidence, agreement and ranks on a single winner
+population. Upper rows, the three fee families, suffix, machine and local
+pool obligations remain explicit inputs. -/
+def winnerDirectSpec :
+    ConcreteDirectSpec a Q low hi input sel proj (S.winnerSpec f ordered) :=
+    { h_issued := winnerIssuedInput (proj := proj) S f ordered
       h_direct_agree := (S.winnerSpecEvidence f ordered).2
       upper_basis := upper_basis
       h_upper_rows := h_upper_rows
@@ -607,6 +616,37 @@ def remainingReaderHypotheses_of_winner
       hntL := hntL
       hpairL := hpairL }
 
+/-- Keep the original reader entry point on exactly the same population. -/
+def remainingReaderHypotheses_of_winner :
+    RemainingReaderHypotheses a Q input sel proj (S.winnerSpec f ordered) :=
+  remainingReaderHypotheses_of_spec
+    (winnerDirectSpec (low := low) (hi := hi) (proj := proj)
+      S f ordered upper_basis h_upper_rows famD famM famA η_ev L_ev
+      h_usable_tag h_η_off h_suffix_fee h_suffix_hit h_machine UsE hUsE hL_off
+      Nonterm PairEv hcovL hntL hpairL)
+
+/-- Obtain both upper fields from the release condition on this readout.
+All other unsupplied fields are shared with winnerDirectSpec. -/
+def winnerDirectSpecOfRelease
+    (rel : let V := S.winnerSpec f ordered
+           letI := V.memberTab
+           ReleaseOnBase V.d (bank a Q) Q (sites a Q) V.back V.readout) :
+    ConcreteDirectSpec a Q low hi input sel proj (S.winnerSpec f ordered) :=
+  let V := S.winnerSpec f ordered
+  letI := V.memberTab
+  letI : Nonempty (Fin S.dk.N) := S.neFin
+  let upper := (upperRows_iff_release V.d (bank a Q) Q (sites a Q)
+    V.back V.readout).mpr rel
+  winnerDirectSpec (low := low) (hi := hi) (proj := proj)
+    S f ordered (Classical.choose upper) (Classical.choose_spec upper)
+    famD famM famA η_ev L_ev h_usable_tag h_η_off h_suffix_fee h_suffix_hit
+    h_machine UsE hUsE hL_off Nonterm PairEv hcovL hntL hpairL
+
+end WinnerInputs
+
+#print axioms winnerIssuedInput
+#print axioms winnerDirectSpec
+#print axioms winnerDirectSpecOfRelease
 #print axioms remainingReaderHypotheses_of_spec
 #print axioms remainingReaderHypotheses_of_winner
 end
