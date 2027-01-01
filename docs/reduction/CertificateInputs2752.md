@@ -1,0 +1,40 @@
+# Conditional certificate for the installed images
+
+[Uniform2752Certificate2752](../../src/Uniform2752Certificate2752.lean) keeps
+the cycle count fixed at the existing verifier bound. Its namespace
+distinguishes the new theorem from `Alias29.U2752.images2752_certificate`
+in `Assembly2752Limits`. This is an assembly of existing statements.
+No new bound, validation result or package measurement is claimed.
+
+## Open arguments
+
+The following arguments of `Uniform2752Certificate2752.images2752_certificate`
+are gaps. Names in the last column refer to the [theorem checklist](../lean/CHECKLIST.md).
+
+| Argument | Needed by | Supplier |
+|---|---|---|
+| price | `images2752_compressionBudgets` | CERT.3.2.ASM for every key |
+| reader | `images2752_security_of_inputs` | R.1 through R.14.ASM on the same data |
+| common | `LowInputs.rows` | L.1.ASM |
+| terminal | `LowInputs.terminal` | L.2.ASM |
+| joint | `LowInputs.joint` | L.3.ASM |
+| walk | `termination_of_walk` | CERT.8.2.ASM for every hash and signing input |
+
+The reader wrapper `ReaderCharge.Log.certificate_of_leaves` exposes each
+reader argument separately. A `ReaderRequest` includes the adversary, query
+count and both range proofs. Its `CertificateData` fixes the domain, tables,
+record key, tag index and population. For example, the transfer inequality
+uses the same score as the grid bounds. The wrapper returns the existential
+certificate with witness `502029`.
+
+The low rows and terminal estimate can share `finalCertificate_of_rows`.
+Importing `SourceLowBridge2752` directly reaches excluded generated tables
+via `SourceFinalCheck2752` and `RetainWalkEval2752`. Keep these two arguments
+explicit until the source closure is available. The late and heavy inputs
+use `lateSum2752` and `heavyInputs_closed` directly.
+
+## Probe
+
+Run `lake env python3 tools/build.py Uniform2752Certificate2752` on the
+bundle with its pinned dependencies. Inspect both axiom reports and both
+types. The absence of extra axioms does not discharge theorem parameters.
