@@ -85,6 +85,35 @@ theorem DecodedKernel.mass_pos_at_slot (dk : DecodedKernel ker)
   rw [dk.count] at positive
   exact pos_of_mul_pos_left positive (by positivity)
 
+theorem DecodedKernel.seed_count_of_seed_salt_mass
+    {A Y : Type} [Fintype A] [Nonempty A] [Fintype Y] [Nonempty S]
+    {ker : B → Tables D → S × A × Y → ℚ} (dk : DecodedKernel ker)
+    (mass : ∀ b h s a,
+      (∑ y : Y, ker b h (s, a, y)) =
+        ((Fintype.card S : ℚ) * (Fintype.card A : ℚ))⁻¹)
+    (b : B) (h : Tables D) (s : S) :
+    (Fintype.card {i : Fin dk.N // (dk.dec b h i).1 = s} : ℚ) =
+      (dk.N : ℚ) / Fintype.card S := by
+  let fiber : {x : S × A × Y // x.1 = s} ≃ A × Y :=
+    { toFun := fun x => x.val.2
+      invFun := fun x => ⟨(s, x), rfl⟩
+      left_inv := by
+        rintro ⟨⟨u, x⟩, hu⟩
+        exact Subtype.ext (by cases hu; rfl)
+      right_inv := fun _ => rfl }
+  have reindex :
+      (∑ x : {x : S × A × Y // x.1 = s}, ker b h x.val) =
+        ∑ x : A × Y, ker b h (s, x.1, x.2) := by
+    refine Fintype.sum_equiv fiber _ _ ?_
+    rintro ⟨⟨u, a, y⟩, hu⟩
+    cases hu
+    rfl
+  rw [dk.projected_count b h Prod.fst s, reindex, Fintype.sum_prod_type]
+  simp only [mass, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  have hS : (Fintype.card S : ℚ) ≠ 0 := by positivity
+  have hA : (Fintype.card A : ℚ) ≠ 0 := by positivity
+  field_simp [hS, hA] <;> ring
+
 section RowFactors
 open _root_.Alias29.U2752
 open _root_.Alias29.U2754.Images (RawTable unpackCoefficients)
@@ -327,6 +356,37 @@ theorem fresh_decoded_base_card [Nonempty S]
     (fun r h s => good (shift (seed (dk.dec r h s)) h)) b l,
     dk.shifted_table_count b.1.1 seed shift good l (marginal b.1.1), Nat.mul_assoc]
 
+theorem forward_decoded_same [Nonempty S]
+    (D : Finset Query) (hb : Bank.book ⊆ D) (C : Calls D)
+    (sel : (forwardLeaves D hb C).2.2.LiveLeaf
+      (fun k => usable (Uniform2752.Reuse.Mask.LogRows.failure hb C k)) → Draw)
+    (a : Adversary SignerLog.sub.sizes)
+    {kernel : RawTable → Tables D → X → ℚ} (dk : DecodedKernel kernel)
+    (seed : X → S) (shift : S → Equiv.Perm (Tables D))
+    (marginal : ∀ raw h y,
+      (Fintype.card {s : Fin dk.N // seed (dk.dec raw h s) = y} : ℚ) =
+        (dk.N : ℚ) / Fintype.card S)
+    (b : PosteriorBase a) (l : Bool) :
+    let T := (tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
+      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel).T
+    Fintype.card {e : Rows T a D (Fin dk.N) // rowBase T a D (Fin dk.N) e = b ∧
+      oldEligible (Uniform2752.Reuse.Mask.LogRows.failure hb C) T a D (Fin dk.N) e = l} =
+    Fintype.card {e : Rows T a D (Fin dk.N) // rowBase T a D (Fin dk.N) e = b ∧
+      decide (usable (Uniform2752.Reuse.Mask.LogRows.decisions hb C
+        (shift (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1))) = l} := by
+  let T := (tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
+    (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel).T
+  let F := Uniform2752.Reuse.Mask.LogRows.failure hb C
+  let good := fun h => decide (usable (Uniform2752.Reuse.Mask.LogRows.decisions hb C h))
+  change
+    Fintype.card {e : Rows T a D (Fin dk.N) // rowBase T a D (Fin dk.N) e = b ∧
+      oldEligible F T a D (Fin dk.N) e = l} =
+    Fintype.card {e : Rows T a D (Fin dk.N) // rowBase T a D (Fin dk.N) e = b ∧
+      good (shift (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1) = l}
+  have old := forward_old_base_card D hb C sel a (Fin dk.N) b l
+  simp only [Fintype.card_fin] at old
+  exact old.trans (fresh_decoded_base_card T a D dk seed shift good marginal b l).symm
+
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
 open Uniform2752.Reader.SourceObservation (stripPrefix)
 
@@ -380,12 +440,14 @@ end RowFactors
 #print axioms DecodedKernel.projected_count
 #print axioms DecodedKernel.shifted_table_count
 #print axioms DecodedKernel.mass_pos_at_slot
+#print axioms DecodedKernel.seed_count_of_seed_salt_mass
 #print axioms old_base_factor
 #print axioms fresh_base_factor
 #print axioms tickets_uniform_right
 #print axioms forward_ticket_table_count
 #print axioms forward_old_base_card
 #print axioms fresh_decoded_base_card
+#print axioms forward_decoded_same
 #print axioms prefixed_base_factor
 #print axioms same_prefixed_of_same
 end
