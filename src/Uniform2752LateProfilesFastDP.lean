@@ -96,7 +96,7 @@ private theorem terminalH_valid (h : ℕ) : ValidH h (0 + (2 : ℤ) ^ h) (fun _ 
 
 private theorem sweepH_eq (h : ℕ) (hh : h ≤ 11) : sweepH h = packed h (-1) 0 31 :=
   blockH_valid h hh h 0 (fun _ _ => 1) (terminalH_valid h) (-1) 0 le_rfl
-    (by simp [size]; positivity)
+    (by simp [size])
 
 private def sweepArr : Array ℕ :=
   Array.ofFn fun (h : Fin 12) => sweepH h.val

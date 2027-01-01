@@ -60,9 +60,13 @@ private theorem buildNode_find (rows : Array (Array ℕ)) :
     simp only [buildNode, Trie.find]
     by_cases hpar : k % 2 = 0
     · rw [if_pos hpar, buildNode_find rows d base (2 * bit) (k / 2) (by omega)]
-      congr 2; omega
+      have hk2 : 2 * (k / 2) = k := by omega
+      congr 2
+      rw [Nat.mul_comm 2 bit, Nat.mul_assoc, hk2]
     · rw [if_neg hpar, buildNode_find rows d (base + bit) (2 * bit) (k / 2) (by omega)]
-      congr 2; omega
+      have hk2 : 2 * (k / 2) + 1 = k := by omega
+      congr 2
+      rw [Nat.mul_comm 2 bit, Nat.mul_assoc, Nat.add_assoc, Nat.add_comm bit, ← Nat.mul_succ, hk2]
 
 theorem toTrie_row (rows : Array (Array ℕ)) {r : ℕ} (hr : r < 2048) :
     (toTrie rows).row r = (rows.getD r #[]).toList := by

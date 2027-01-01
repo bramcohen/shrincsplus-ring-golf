@@ -1,7 +1,7 @@
 import Alias29Alphabet
 import Uniform2754LateProductCheckRaw
 import Uniform2754LateProductEndData
-import Uniform2754LateProductPeakRaw
+import Uniform2754LateProductCache
 
 /-! Self-contained computable `BoxPoly29` + `b = 8 → 0` backward-DP engine (`C4+.3`).
 Eliminates `Uniform2754LateProductCosts.lean` (`2.59 MB`), `Last7..28`, `LastAll`,

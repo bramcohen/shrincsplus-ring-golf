@@ -9,7 +9,7 @@ with zero embedded table literals.
 -/
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.GapEdges.Weighted
-open Short2755.Primary.RootGame.Alias29.Reentry (Cover)
+open Short2755.Primary.RootGame.Alias29.Reentry
 
 set_option maxHeartbeats 120000000
 set_option maxRecDepth 50000
@@ -18,8 +18,8 @@ private def incBuckets : Array (List (ℕ × ℕ)) :=
   (List.range 11).foldl (fun acc i =>
     let w := if i = 10 then 1 else 2
     (List.range (2 ^ i + 1)).foldl (fun acc x =>
-      let l1 := (Cover.L 11 i x).toNat
-      let r1 := (Cover.R 11 i x).toNat
+      let l1 := (Cover.L 11 i (x : ℤ)).toNat
+      let r1 := (Cover.R 11 i (x : ℤ)).toNat
       let acc :=
         if l1 < r1 then
           let a1 := if l1 ≤ 6 then 0 else l1 - 6
