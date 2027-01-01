@@ -191,6 +191,19 @@ theorem installed_hA (ω : {ω : Ω // B.usable ω}) (a' s' : Half) :
   unfold installedA
   rw [dif_pos ω.2]
 
+theorem hit_dq_mid_up_j_bounds (hΔ : GD.Δ = B.layer) (hgate : GD.gate Tf = B.gate)
+    (ω : {ω : Ω // B.usable ω}) (a s : Half) :
+    ind (∃ i < Q - 6, HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+      (GD.Q ω) (GD.zavail ω) i) ≤ installedD0 B GD ω.1 a s ∧
+    ind (∃ i < Q - 6, HitMid (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+      (GD.M ω) (GD.hid ω) i) ≤ installedM B ω.1 a s ∧
+    ind (∃ i < Q - 6, HitUp (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+      (GD.U ω) i) ≤ installedA B GD ω.1 a s ∧
+    (J (states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6)) : ℚ) ≤
+      installedJx B GD ω.1 :=
+  ⟨installed_hD0 B GD ω a s, installed_hM B GD Tf hΔ hgate ω a s,
+    installed_hA B GD ω a s, installed_hJ B GD ω⟩
+
 theorem installed_d0 (ω : Ω) (a' s' : Half) : 0 ≤ installedD0 B GD ω a' s' := by
   unfold installedD0; split_ifs; exact ind_nonneg _; exact le_rfl
 
@@ -360,6 +373,7 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
 #print axioms installed_hD0
 #print axioms installed_hM
 #print axioms installed_hA
+#print axioms hit_dq_mid_up_j_bounds
 #print axioms installed_d0
 #print axioms installed_m0
 #print axioms installed_a0
