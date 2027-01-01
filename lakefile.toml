@@ -3536,6 +3536,7 @@ globs = [
   "HypertreeLeafAnswer",
   "HypertreeLeafExample",
   "HypertreeLeafSteps",
+  "IdleGridReady2752",
   "ImageShortValid",
   "Images2752",
   "Increment",
