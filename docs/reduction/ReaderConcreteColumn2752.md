@@ -168,7 +168,7 @@ normalized branch and needs that supplier on the common base.
 
 ## L2–L5 after the physical witness repair
 
-[ReaderColumnRepair2752.md](https://github.com/bramcohen/shrincsplus-ring-golf/blob/HEAD/docs/reduction/ReaderColumnRepair2752.md)
+[ReaderColumnRepair2752.md](https://github.com/bramcohen/shrincsplus-ring-golf/blob/9788209e454d5c69500f7579f2da6d12ed6acd42/docs/reduction/ReaderColumnRepair2752.md)
 keeps the installed gate unchanged. Its L2 uses the attached gate's
 prescribed deep packets. In the ReaderInstalledRead2752 context,
 with a included and keep and cover omitted, extract
@@ -236,3 +236,25 @@ uses all three, exactly as in actualPacket. Once the actual scan
 pair has been preserved and the rootCells agree, substitute the
 packet key equality into treeAt with the same coin. The concrete
 attachment and protection of those root cells are still required.
+
+The packet agreement premise of phiShift_agree_off can now be
+stated directly in ReaderInstalledRead2752's context.
+
+```lean
+theorem masked_deep_packet_agree (a : Attached d S h sk G)
+    (t g : Tab D) (hash : h = extend D ∅ t)
+    (cover : ∀ c, deepQuery c ∈ D)
+    (agree : ∀ q : D, q.val ∉ freeP G.fams G.Δ G.sk → t q = g q)
+    (l : Loc) (ok : form l ≠ .out) (ns : form l ≠ .seed) :
+    let Ht := extend D ∅ (mask t)
+    let Hg := extend D ∅ (mask g)
+    Ht (packet (U S Ht) l) = Hg (packet (U S Ht) l)
+```
+
+On every deep cell, extend of the masked table agrees with extend
+of the input by cover and mask_deep_query. Use labels_eq to
+identify U S h with U S Ht. The packet used in the conclusion
+is therefore the prescribed packet of the attached gate. Apply
+deep_packet_prescribed and use the Nfree filter to rule out freeP.
+The agree premise gives equality of the two table coordinates.
+The mask lemma transports that equality to Ht and Hg.
