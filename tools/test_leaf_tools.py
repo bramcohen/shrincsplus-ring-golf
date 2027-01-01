@@ -37,8 +37,10 @@ class LeafTools(unittest.TestCase):
             self.assertNotEqual(cli("checklist_mark", *args, "--write").returncode, 0)
             self.assertEqual(checklist.read_text(), old)
             log.write_text("Example rc 0\n")
-            self.assertEqual(cli("checklist_mark", *args, "--write").returncode, 0)
-            self.assertEqual(checklist.read_text(), old.replace('job=""', 'job="test"'))
+            unbound = cli("checklist_mark", *args, "--write")
+            self.assertNotEqual(unbound.returncode, 0)
+            self.assertIn("--receipt", unbound.stderr)
+            self.assertEqual(checklist.read_text(), old)
 
     def test_plan(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -84,3 +86,37 @@ class LeafTools(unittest.TestCase):
             log.write_text("-Ddebug.byAsSorry=true")
             self.assertNotEqual(cli("checklist_mark", *args, "--write").returncode, 0)
             self.assertEqual(checklist.read_text(), old)
+
+    def test_receipt_required_for_writes(self):
+        import hashlib
+        import json
+
+        rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=TOOLS, text=True).strip()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            checklist, log, tsv = root / "list.toml", root / "build.out", root / "out.tsv"
+            receipt, artifact = root / "receipt.json", root / "Images2752.olean"
+            old = (f'[[leaf]]\nid="x"\nmodule="Images2752"\ntheorem="ok"\n'
+                   f'sha="{rev}"\njob=""\n')
+            checklist.write_text(old)
+            log.write_text("Images2752 rc 0\n")
+            tsv.write_text(f"x\tcompiled\tImages2752\tok\tA.ok [propext]\t{rev}\n")
+            artifact.write_bytes(b"fixture")
+            def digest(path):
+                return hashlib.sha256(path.read_bytes()).hexdigest()
+            data = {"job": "test", "revision": rev,
+                    "toolchain": (TOOLS.parent / "lean-toolchain").read_text().strip(),
+                    "debug.byAsSorry": False, "debug.skipKernelTC": False,
+                    "log_sha256": digest(log), "report_sha256": digest(tsv),
+                    "oleans": {"Images2752": digest(artifact)}}
+            args = (checklist, tsv, "--job", "test", "--log", log, "--receipt", receipt,
+                    "--artifacts", root, "--write")
+            for field, value in (("job", "other"), ("debug.skipKernelTC", True),
+                                 ("report_sha256", "wrong"), ("oleans", {"Images2752": "stale"})):
+                receipt.write_text(json.dumps({**data, field: value}))
+                self.assertNotEqual(cli("checklist_mark", *args).returncode, 0)
+                self.assertEqual(checklist.read_text(), old)
+            receipt.write_text(json.dumps(data))
+            success = cli("checklist_mark", *args)
+            self.assertEqual(success.returncode, 0, success.stderr)
+            self.assertEqual(checklist.read_text(), old.replace('job=""', 'job="test"'))

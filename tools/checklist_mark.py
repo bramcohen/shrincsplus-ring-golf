@@ -2,6 +2,9 @@
 """Propose job fields from a trusted leaf report and the corresponding job log."""
 import argparse
 import difflib
+import hashlib
+import json
+import subprocess
 from pathlib import Path
 import re
 import runpy
@@ -69,6 +72,37 @@ def propose(text, rows, job, log):
     return result
 
 
+def verify_receipt(receipt, job, raw_report, raw_log, rows, root):
+    """Check a trusted builder's detached receipt before applying any edit."""
+    meta = json.loads(report["physical_file"](receipt).read_bytes())
+    revision = meta["revision"]
+    if (not re.fullmatch("[0-9a-f]{40}", revision)
+            or meta["job"] != job or meta["toolchain"] != report["PIN"].read_text().strip()
+            or meta["debug.byAsSorry"] is not False or meta["debug.skipKernelTC"] is not False
+            or meta["log_sha256"] != hashlib.sha256(raw_log).hexdigest()
+            or meta["report_sha256"] != hashlib.sha256(raw_report).hexdigest()):
+        raise ValueError("job receipt does not match inputs or required compiler options")
+    report["check_tree"](root)
+    for line in rows.splitlines():
+        _, status, module, _, _, sha, *_ = line.split("\t")
+        if status != "compiled" or not sha:
+            continue
+        if not report["MODULE"].fullmatch(module) or not re.fullmatch("[0-9a-f]{4,40}", sha):
+            raise ValueError("invalid recorded module or revision")
+        rel = Path(*module.split("."))
+        artifact = root / rel.with_suffix(".olean")
+        with artifact.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        if digest != meta["oleans"][module]:
+            raise ValueError(f"artifact mismatch for {module}")
+        source = "src/" + rel.with_suffix(".lean").as_posix()
+        def blob(ref):
+            return subprocess.check_output(["git", "rev-parse", "--verify", ref + ":" + source],
+                                           cwd=report["PIN"].parent)
+        if blob(sha) != blob(revision):
+            raise ValueError(f"source changed since {sha} for {module}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checklist", type=Path)
@@ -78,12 +112,20 @@ def main():
     parser.add_argument("--job", required=True)
     parser.add_argument("--log", type=Path, required=True)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--receipt", type=Path, help="trusted builder receipt for writes")
+    parser.add_argument("--artifacts", type=Path, help="physical module tree for writes")
     args = parser.parse_args()
-    old = args.checklist.read_bytes().decode()
     try:
-        rows = summary_rows(args.summary.read_text()) if args.summary else args.report.read_text()
-        new = propose(old, rows, args.job, args.log.read_text(errors="replace"))
-    except ValueError as exc:
+        old = report["physical_file"](args.checklist).read_bytes().decode()
+        raw = report["physical_file"](args.summary or args.report).read_bytes()
+        log = report["physical_file"](args.log).read_bytes()
+        rows = summary_rows(raw.decode()) if args.summary else raw.decode()
+        new = propose(old, rows, args.job, log.decode(errors="replace"))
+        if args.write and old != new:
+            if not args.receipt or not args.artifacts:
+                parser.error("writing changed jobs requires --receipt and --artifacts")
+            verify_receipt(args.receipt, args.job, raw, log, rows, args.artifacts)
+    except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
     name = str(args.checklist)
     sys.stdout.writelines(difflib.unified_diff(old.splitlines(True), new.splitlines(True),

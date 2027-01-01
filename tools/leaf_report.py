@@ -3,10 +3,12 @@
 import argparse
 import csv
 from collections import defaultdict
+from functools import cache
 import json
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -14,7 +16,43 @@ import tomllib
 
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 MODULE = re.compile(r"[A-Za-z_][A-Za-z_0-9']*(?:\.[A-Za-z_][A-Za-z_0-9']*)*")
-FAST = re.compile(r"debug\.byAsSorry(?!\s*(?:=|:=)\s*false)|fast[-_]deps", re.I)
+FAST = re.compile(
+    r'debug\.(?:byAsSorry|skipKernelTC)(?!["\s]*(?:=|:=|:)\s*"?false\b)|fast[-_]deps', re.I)
+PIN = Path(__file__).resolve().parents[1] / "lean-toolchain"
+
+
+def physical_file(path):
+    if not stat.S_ISREG(path.lstat().st_mode):
+        raise ValueError(f"expected regular file: {path}")
+    return path
+
+
+def check_tree(root):
+    # Caller selects the root. Reject links and special files anywhere below
+    # it, including imported artifacts that the probe does not open itself.
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError(f"expected physical directory: {root}")
+
+    def fail(exc):
+        raise exc
+
+    for directory, dirs, files in os.walk(root, onerror=fail):
+        for name in dirs:
+            path = Path(directory) / name
+            if path.is_symlink():
+                raise ValueError(f"linked directory: {path}")
+        for name in files:
+            physical_file(Path(directory) / name)
+
+
+@cache
+def lean_binary():
+    pin = PIN.read_text().strip()
+    installed = subprocess.check_output(["elan", "toolchain", "list"], text=True)
+    if pin not in {line.split()[0] for line in installed.splitlines() if line.strip()}:
+        raise ValueError(f"preinstall {pin} before probing")
+    return subprocess.check_output(["elan", "which", "lean"], text=True,
+                                   env=dict(os.environ, ELAN_TOOLCHAIN=pin)).strip()
 
 # Use the same collector as #print axioms. Restrict suffix resolution to
 # declarations introduced by this module, including structure projections.
@@ -51,21 +89,21 @@ def classify(names, axioms, fast):
     return "compiled", detail
 
 
-def probe(root, module, leaves, fast):
+def probe(root, module, leaves, fast, libraries=()):
     if not MODULE.fullmatch(module):
         raise ValueError("invalid module name")
     if not root.joinpath(*module.split(".")).with_suffix(".olean").is_file():
         return [("import-only", "no module artifact")] * len(leaves)
     requests = json.dumps([x["theorem"] for x in leaves], ensure_ascii=False)
     source = PROBE.replace("MODULE_NAME", module).replace("REQUESTS", requests)
-    paths = [str(root)]
-    if os.getenv("LEAN_PATH"):
-        paths.append(os.environ["LEAN_PATH"])
+    paths = [str(root), *(str(p.resolve()) for p in libraries)]
+    if any(os.pathsep in path for path in paths):
+        raise ValueError("search path separator in library directory")
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "LeafProbe.lean"
         path.write_text(source, encoding="utf-8")
-        run = subprocess.run(["lean", str(path)], text=True, capture_output=True,
-                             env=dict(os.environ, LEAN_PATH=os.pathsep.join(paths)))
+        run = subprocess.run([lean_binary(), str(path)], text=True, capture_output=True,
+                             env=dict(os.environ, LEAN_PATH=os.pathsep.join(paths)), cwd=tmp)
     if run.returncode:
         print(module, run.stdout, run.stderr, file=sys.stderr)
         raise ValueError("Lean import or probe failed")
@@ -77,6 +115,7 @@ def probe(root, module, leaves, fast):
 
 
 def log_evidence(root):
+    check_tree(root)
     fast = False
     blocked = {}
     for path in root.rglob("*"):
@@ -198,6 +237,7 @@ def check_names(leaves):
 
 def module_times(directory, blocked):
     """Measured process CPU and elapsed seconds, never projected DAG costs."""
+    check_tree(directory)
     with (directory / "MANIFEST.tsv").open(newline="") as stream:
         manifest = list(csv.DictReader(stream, delimiter="\t"))
     times = {}
@@ -229,14 +269,17 @@ def module_times(directory, blocked):
     return times
 
 
-def closure_ok(root, revision, module, theorem, fast):
+def closure_ok(root, revision, module, theorem, fast, libraries=()):
     checker = Path(__file__).with_name("check_axiom_closure.py")
     # The existing checker imports build.py from its sibling directory.
-    result = subprocess.run([sys.executable, "-B", str(checker), revision, module],
-                            stdout=sys.stderr)
+    runner = ("import runpy,sys; from pathlib import Path; sys.argv.pop(0); "
+              "sys.path.insert(0, str(Path(sys.argv[0]).parent)); "
+              "runpy.run_path(sys.argv[0], run_name='__main__')")
+    result = subprocess.run([sys.executable, "-I", "-B", "-c", runner, str(checker),
+                             revision, module], stdout=sys.stderr)
     if result.returncode:
         return False
-    status, detail = probe(root, module, [{"theorem": theorem}], fast)[0]
+    status, detail = probe(root, module, [{"theorem": theorem}], fast, libraries)[0]
     print("root", module, status, detail, file=sys.stderr)
     return status == "compiled" and detail.split(" ")[0] == theorem
 
@@ -250,6 +293,8 @@ def main():
     parser.add_argument("--timings", type=Path, help="buildq directory with build.out and MANIFEST.tsv")
     parser.add_argument("--closure", nargs=3, metavar=("REV", "MODULE", "FULL_NAME"),
                         help="also require a clean source closure and compiled certificate root")
+    parser.add_argument("--library", type=Path, action="append", default=[],
+                        help="trusted external Lean library directory (repeatable)")
     args = parser.parse_args()
     if args.check_names and (args.closure or args.timings):
         parser.error("source name mode does not take build options")
@@ -259,6 +304,8 @@ def main():
         leaves = tomllib.load(stream)["leaf"]
     if args.check_names:
         return check_names(leaves)
+    for lib in args.library:
+        check_tree(lib)
     fast, blocked = log_evidence(args.build)
     times = {}
     if args.timings:
@@ -279,8 +326,8 @@ def main():
             if module in blocked:
                 rows = [blocked[module]] * len(group)
             else:
-                rows = probe(args.build.resolve(), module, group, fast)
-        except (ValueError, OSError) as exc:
+                rows = probe(args.build.resolve(), module, group, fast, args.library)
+        except (ValueError, OSError, subprocess.CalledProcessError) as exc:
             rows = [("failed", str(exc))] * len(group)
         for leaf, row in zip(group, rows, strict=True):
             results[leaf["id"]] = row
@@ -292,7 +339,7 @@ def main():
         print(*fields, sep="\t")
     failed = any(status != "compiled" for status, _ in results.values())
     if args.closure:
-        if args.closure[1] in blocked or not closure_ok(args.build.resolve(), *args.closure, fast):
+        if args.closure[1] in blocked or not closure_ok(args.build.resolve(), *args.closure, fast, args.library):
             failed = True
     return int(failed)
 

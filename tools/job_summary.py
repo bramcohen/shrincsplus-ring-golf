@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Report measured per-module maximum resident set sizes from buildq logs."""
 import argparse
+import runpy
 import subprocess
 import sys
 from pathlib import Path
 import re
 
+check_tree = runpy.run_path(str(Path(__file__).with_name("leaf_report.py")))["check_tree"]
 GIB = 1 << 30
 GNU = re.compile(r"Maximum resident set size \(kbytes\):\s*(\d+)")
 HOST = re.compile(r"^\s*(\d+)\s+maximum resident set size", re.M)
 
 
 def memory(directory):
+    check_tree(directory)
     for path in sorted(directory.glob("*.log")):
         text = path.read_text(errors="replace")
         values = [int(v) * 1024 for v in GNU.findall(text)]
@@ -27,12 +30,14 @@ def memory(directory):
 def summary(args, rows):
     directory = args.directory.resolve()
     output = args.summary.resolve()
-    if output.is_relative_to(directory):
+    if (args.summary.is_symlink() or output.is_relative_to(directory)
+            or (args.artifacts and output.is_relative_to(args.artifacts.resolve()))):
         raise ValueError("write the summary outside the job tree")
     artifacts = args.artifacts or directory
     tool = Path(__file__).with_name("leaf_report.py")
     child = subprocess.run([sys.executable, "-I", "-B", str(tool), str(args.checklist),
-                            str(artifacts), "--timings", str(directory)],
+                            str(artifacts), "--timings", str(directory),
+                            *(f"--library={p}" for p in getattr(args, "library", ()))],
                            text=True, stdout=subprocess.PIPE)
     if child.returncode not in (0, 1) or not child.stdout.strip():
         raise ValueError("leaf report failed to produce evidence")
@@ -61,6 +66,7 @@ def main():
     parser.add_argument("--summary", nargs="?", const=Path("summary.md"), type=Path)
     parser.add_argument("--artifacts", type=Path, help="separate olean root")
     parser.add_argument("--checklist", type=Path, default=Path("docs/lean/checklist.toml"))
+    parser.add_argument("--library", type=Path, action="append", default=[])
     args = parser.parse_args()
     rows = list(memory(args.directory))
     if not rows:

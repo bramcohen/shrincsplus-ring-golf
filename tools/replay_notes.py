@@ -54,7 +54,11 @@ def check_entry(entry, scripts, checks):
     note = spec["note"]
     if not isinstance(note, str) or not note.endswith(".md"):
         raise ValueError(f"{name}: expected a Markdown note")
-    if not re.search(rf"\b{re.escape(name)}\.py\b", (NOTES / note).read_text()):
+    # The manifest includes ../CHECKLIST.md alongside the reduction notes.
+    path = (NOTES / note).resolve()
+    if not path.is_relative_to(NOTES.parent.resolve()):
+        raise ValueError(f"{name}: citation outside docs")
+    if not re.search(rf"\b{re.escape(name)}\.py\b", path.read_text()):
         raise ValueError(f"{name}: missing citation in {note}")
     if "helper" in spec or "missing" in spec:
         reason = spec.get("helper", spec.get("missing"))

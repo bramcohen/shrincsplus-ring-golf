@@ -107,3 +107,20 @@ lemma C.done : True := by trivial
                 "Elapsed (wall clock) time (h:mm:ss or m:ss): 1:01.50\nExit status: 0\n")
             self.assertEqual(report.module_times(root, {"D": "failed"}),
                              {"A": ("3.50", "61.50"), "B": ("2.30", "4.00")})
+
+    def test_disabled_checks_and_nested_links(self):
+        for flag in ("debug.byAsSorry", "debug.skipKernelTC"):
+            self.assertTrue(report.FAST.search(f"-D{flag}=true"))
+            self.assertFalse(report.FAST.search(f"-D{flag}=false"))
+            self.assertTrue(report.FAST.search(f'"{flag}": true'))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sub = root / "job"
+            sub.mkdir()
+            (sub / "nested").symlink_to(root)
+            with self.assertRaises(ValueError):
+                report.log_evidence(sub)
+            (sub / "nested").unlink()
+            (sub / "A.trace").symlink_to(root / "outside")
+            with self.assertRaises(ValueError):
+                report.module_times(sub, {})

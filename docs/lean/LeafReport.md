@@ -7,7 +7,13 @@ python3 -I -B tools/leaf_report.py docs/lean/checklist.toml .build
 ```
 
 Use a trusted, fresh output tree with module paths relative to its root.
-Include that run's logs. Set LEAN_PATH for external dependencies only.
+Include that run's logs. Importing an artifact executes Lean code. Only
+probe immutable outputs and dependencies from builders you trust. Install
+the pinned compiler with elan beforehand. Pass each approved external
+library directory with --library. The probe ignores ambient LEAN_PATH.
+The report and job summary reject symlinks and special files in the
+selected trees, including transitive artifacts. Do not modify these trees
+while the checks run.
 The tool imports each available module once in a temporary Lean file.
 It resolves each suffix uniquely among that module's own constants and
 calls Lean's axiom collector, the operation behind `#print axioms`.
@@ -16,7 +22,7 @@ The tab-separated columns are leaf ID, status, module, requested name,
 evidence and the recorded checklist SHA. Missing artifacts, missing declarations and explicit import
 probes are import-only. Ambiguity, Lean errors, failed jobs and unexpected
 axioms fail. A dependency on sorryAx gives sorry. Fast-deps or enabled
-debug.byAsSorry markers in the build logs veto compiled status throughout
+debug.byAsSorry or debug.skipKernelTC markers in the build logs veto compiled status throughout
 the tree, even for clean declarations. Keep the logs because a proof term
 unaffected by this option cannot reveal the compiler flags. Log extensions
 are .log, .txt, .out, .err, .json and .jsonl.
@@ -141,4 +147,23 @@ To use a completed Markdown job summary instead of TSV, run
 `python3 -I -B tools/checklist_mark.py docs/lean/checklist.toml --summary summary.md --job JOB --log build.out`.
 Only the checklist leaf table emitted by job_summary.py is accepted.
 The same job-log and checklist identity checks apply. Inspect the diff
-before adding `--write`.
+before applying edits.
+
+## Applying a reviewed proposal
+
+For a write, supply `--write --receipt RECEIPT.json --artifacts BUILD`.
+The receipt must come from the trusted builder through an authenticated
+channel. It attests that the report was produced against exactly the
+listed artifacts, revision, compiler settings and job log. A receipt
+submitted alongside untrusted inputs cannot establish that trust. Without
+such evidence, use the default dry run only.
+
+The JSON fields are `job`, `revision` (full Git commit), `toolchain`
+(contents of lean-toolchain without the newline), `debug.byAsSorry` and
+`debug.skipKernelTC` (both Boolean false), `log_sha256`, `report_sha256`
+and `oleans` (a map from module name to SHA-256 of its .olean file).
+Use lowercase hex digests of the original bytes, including any trailing
+newlines. The report digest covers either the TSV file or summary.md as
+supplied. The updater compares source blobs at the recorded SHA and
+build revision. It does not check whether all imported sources stayed
+the same. Keep the checklist and all inputs in trusted directories.
