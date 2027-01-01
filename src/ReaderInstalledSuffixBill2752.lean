@@ -151,7 +151,7 @@ structure ConcreteDirectSpec
     DirectAgreement S.d (bank a Q) Q (sites a Q) S.back (trials a Q) S.readout
   upper_basis :
     letI := S.memberTab
-    Physical.UpperBasis (PoolReadout.Basis a (Replicas S.rows Q (sites a Q)))
+    UpperBasis (PoolReadout.Basis a (Replicas S.rows Q (sites a Q)))
   h_upper_rows :
     letI := S.memberTab
     UpperRows S.rows Q (sites a Q) S.back (fun z => (S.readout.index z).1) upper_basis
@@ -472,7 +472,7 @@ def remainingReaderHypotheses_of_winner
     (upper_basis :
       let V := S.winnerSpec f ordered
       letI := V.memberTab
-      Physical.UpperBasis (PoolReadout.Basis a (Replicas V.rows Q (sites a Q))))
+      UpperBasis (PoolReadout.Basis a (Replicas V.rows Q (sites a Q))))
     (h_upper_rows :
       let V := S.winnerSpec f ordered
       letI := V.memberTab
