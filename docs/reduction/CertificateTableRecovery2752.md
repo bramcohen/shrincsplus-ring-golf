@@ -20,9 +20,9 @@ inspection. No kernel replay is claimed here.
 | DueMenus | 10 | Historical Lean source A | DueOne and DuePair cases, DueJoin.allFrontDue and allRearDue, DueHigh.frontDueLe |
 | FiveFlat | 7 | Historical Lean source B | FiveFlatLive2 through FiveFlatLive5 and the FiveFlatPend cases for flatLive5 and flatPend5 |
 | FiveMenus | 1 | Historical Lean source C | FiveWords.frontPacked5 and rearPacked5 require allF5 and packedG5 evidence |
-| Quote16 | 1 | Quote16S1 has f0, f1 and proof1 only | Complete the CountChecked steps and check PerWidth16.day0 through day7 and priced |
-| Quote32 | 1 | No complete fee source identified | Check the width-specific fee transitions and PerWidth32.day0 through day7 and priced |
-| Quote64 | 1 | No complete fee source identified | Check the width-specific fee transitions and PerWidth64.day0 through day7 and priced |
+| Quote16 | 1 | Quote16S1 first step, replacement rows below | Complete the CountChecked steps and check PerWidth16.day0 through day7 and priced |
+| Quote32 | 1 | Replacement rows below, original unknown | Check the width-specific fee transitions and PerWidth32.day0 through day7 and priced |
+| Quote64 | 1 | Replacement rows below, original unknown | Check the width-specific fee transitions and PerWidth64.day0 through day7 and priced |
 | Four | 5 | No mask menu source identified | FourEvens, FourOdds, FourOddsB and FourG4At2 check Front and Rear cases. MenuTrial.covered requires test evidence |
 | FourCore | 2 | No complete core identified | FourEndpoints.checkThin, initialCheck and billQ4, then FourPrice assembly |
 | FourRates | 2 | No complete rate source identified | FourVerify0.rate0L0 through rate0L4 and FourRootRates rate families, then FourPrice |
@@ -65,3 +65,62 @@ For each row the remaining provenance evidence is the original generator
 and invocation, or confirmation that the module was authored directly.
 Compare regenerated output against an authenticated full file, then
 rebuild the consumers and the certificate root with kernel checking on.
+
+## Reconstructing the three quote counters
+
+The search `git log --all --full-history --name-only --` on the ten exact
+source paths found only A, B and C in the fetched history. A replacement
+counter can instead be derived from the inequalities themselves.
+
+**Approach.** Use the registered gather packets for the incoming line
+costs. At each step select the smallest entry satisfying every obligation
+in `CountChecked` for that step. Compare the first result at width 16
+with the independent `Quote16S1` rows before using the later results.
+
+**Estimate.** From `Ready3.useCounter` the required output is exactly
+three widths times six transitions times two Boolean values times four
+indices, or 144 natural numbers. The register has four relevant kinds
+(one common kind for blocks 2 through 6 and one per width for block 1).
+The ten pairs with e + l ≤ 3 therefore call for 40 packets. These are
+counts derived from the definitions, with no CPU estimate implied.
+
+**Argument.** Fix width u and begin with the seed of `useCounter`.
+For step m from 0 through 5 set b = 6 − m. For each Boolean h and
+index k from 0 through 3, enumerate x, y, z, ty, tz in that same range,
+retaining exactly k + x + y + z ≤ 3, y = 0 implies ty = 0 and z = 0
+implies tz = 0. Each family contains the all-zero choice. Evaluate
+`countRun u b 3 F h` on each corresponding window with the unused
+coordinate zero. Define G(h,k) to be their maximum. Every retained
+value is bounded by G by definition. Conversely, a bound for every
+retained value bounds the maximum. Thus G is pointwise least on these
+indices for this F. Continue with F = G and set unused indices to zero.
+This justifies the construction at the level of the definitions.
+It still requires checking the actual generated numerals against Lean.
+
+In the computation of `cachedLine`, the second flag is true, so
+`markNext` accepts every tag. Sum the three 160-bit fields at offset
+1120 k + 160 s. The other factor of `lineBill` comes from the digit of
+`capCode` at e + 4 l in base `capBase`. Use the full palette formula,
+including its tag-2 exception, even when the tag exceeds the count.
+The seed and all six `CountChecked` obligations feed `useCounter`,
+which supplies the `ready` interface needed by `PriceThree.allCounters`.
+The separate daily bounds remain obligations for the three PerWidth
+modules. These are proof gaps until checked.
+
+### Replay of candidate rows
+
+Run `python3 -IB docs/reduction/scripts/quote_counters_2752.py --out /tmp/quote-rows.txt`
+from this checkout. The script uses the recovered
+`generators/recovered/primaryStates/ed36/Uniform2754ChainFootprintPacketValues.py`
+evaluator with the pinned literal alphabet on main. The evaluator's own
+historical checkout loader is unnecessary here. The script pins the
+alphabet input directly and checks the seed transition against
+`Quote16S1.lean`. Each output line records width, step, Boolean as a bit,
+index and a lowercase hexadecimal value without the prefix.
+
+Measured by this replay, all eight available first-step values agree.
+The complete candidate file has 144 lines and 19,146 bytes by `wc -lc`,
+with SHA-256 `11a639a294d3d0c8ffbc73e7aa68b7352dd06f903d91560a7f2197c59192176f`.
+The other 136 entries have no comparison against historical output.
+This is a replacement data generator for Quote16, Quote32 and Quote64.
+It does not recover their original emitters or certify the daily bounds.
