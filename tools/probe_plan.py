@@ -5,7 +5,7 @@ from graphlib import TopologicalSorter
 from pathlib import Path
 import runpy
 import subprocess
-import sys
+import os
 
 header_imports = runpy.run_path(str(Path(__file__).with_name("build.py")))["header_imports"]
 
@@ -78,12 +78,45 @@ def jobs(deps, changed):
         raise ValueError(f"uncovered changes: {sorted(remaining)}")
 
 
+def missing_imports(deps, libraries):
+    external = {}
+    for module in sorted(deps):
+        for name in deps[module]:
+            if name in deps:
+                continue
+            if name not in external:
+                relative = Path(*name.split(".")).with_suffix(".olean")
+                external[name] = any((lib / relative).is_file() for lib in libraries)
+            if not external[name]:
+                yield module, name
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("branch")
-    parser.add_argument("base")
+    parser.add_argument("base", nargs="?")
+    parser.add_argument("--check-imports", action="store_true",
+                        help="scan the whole branch instead of planning jobs")
     args = parser.parse_args()
-    files = inventory(revision(args.branch))
+    sha = revision(args.branch)
+    files = inventory(sha)
+    if args.check_imports:
+        if args.base:
+            parser.error("--check-imports takes only one revision")
+        if git("show", sha + ":lean-toolchain").strip() != Path("lean-toolchain").read_bytes().strip():
+            parser.error("run from a checkout with the same pinned Lean toolchain")
+        prefix = subprocess.check_output(["lean", "--print-prefix"], text=True).strip()
+        libraries = [Path(prefix) / "lib/lean"]
+        local = {Path(".build").resolve(), Path(".lake/build/lib/lean").resolve()}
+        for entry in os.getenv("LEAN_PATH", "").split(os.pathsep):
+            if entry and Path(entry).resolve() not in local:
+                libraries.append(Path(entry))
+        missing = list(missing_imports(graph(files, files), libraries))
+        for module, name in missing:
+            print(module, name, sep="\t")
+        return int(bool(missing))
+    if not args.base:
+        parser.error("planning requires a base revision")
     old = inventory(revision(args.base))
     changed = {m for m in files if old.get(m) != files[m]}
     for m in sorted(old.keys() - files.keys()):
@@ -95,4 +128,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

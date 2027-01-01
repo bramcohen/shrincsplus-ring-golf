@@ -77,3 +77,14 @@ Use `python3 -I -B tools/qlint.py Module.Name OtherModule` before submission.
 It also accepts explicit Lean paths or a whitespace-separated list on
 standard input. Every matching occurrence, including in comments and strings,
 is reported with file, line and column. Missing files fail the check.
+
+## Checking imports at a revision
+
+Run `lake env python3 -I -B tools/probe_plan.py --check-imports BRANCH`
+after building the pinned external packages. The scan reads all source
+headers from the selected Git tree using the build driver's parser.
+Imports must resolve to that tree, the Lean installation or an external
+.olean on LEAN_PATH. Keep other checkouts and caches off LEAN_PATH.
+The usual local .build and Lake project output directories are excluded.
+Each unresolved pair is printed as importing module and missing name.
+An unbuilt dependency or an excluded generated table also appears here.
