@@ -97,6 +97,33 @@ def checkOneRatio (r d : ℕ) (one : List ℕ) (rNum rDen : List ℕ) (J : List 
   decide (0 < rd) && decide (0 ≤ v) &&
     decide (v * (rd : ℤ) ≤ (rn : ℤ) * (prodOne : ℤ) * (2048 : ℤ) ^ k)
 
+/-- All nonempty multisubsets of `smallWeights` of size `1 ≤ |J| ≤ d`, respecting multiplicities. -/
+def smallMultisets : ℕ → List (List ℕ)
+  | 0 => []
+  | 1 => smallWeights.map fun w => [w]
+  | d + 1 =>
+    let prev := smallMultisets d
+    let ext := prev.flatMap fun J =>
+      let last := J.getLastD 1
+      (smallWeights.filter fun w => last ≤ w).filterMap fun w =>
+        let cnt := (J.filter (· == w)).length
+        let lim := match w with
+          | 1 => 127 | 2 => 65 | 4 => 33 | 8 => 17 | 16 => 9 | 32 => 5 | _ => 3
+        if cnt < lim then some (J ++ [w]) else none
+    prev ++ ext
+
+/-- Certify one `(r, d)` ratio entry `(M, one, rNum, rDen)`:
+1. `M = chosenInt r [] d`,
+2. `2048 * one[i] = chosenInt r [smallWeights[i]] d` for all `i < 7`,
+3. `checkOneRatio r d one rNum rDen J` for every `J ∈ smallMultisets d`. -/
+def checkRatioEntry (r d M : ℕ) (one rNum rDen : List ℕ) : Bool :=
+  let okM := decide (chosenInt r [] d = (M : ℤ))
+  let okOne := (List.range 7).all fun i =>
+    decide (chosenInt r [smallWeights.getD i 1] d = 2048 * (one.getD i 0 : ℤ))
+  let okAll := (smallMultisets d).all fun J =>
+    checkOneRatio r d one rNum rDen J
+  okM && okOne && okAll
+
 /-- Check `active_acquire`'s 4 scalar inequalities for one root `(r, d, c, A, h, rho88)`:
 - `A` has 8 entries (`A_0..A_6` small weights, `A_7` weight-128 singleton) in units of `2^-23`,
 - `rho88` is the root's income cap in units of `2^-88`. -/
