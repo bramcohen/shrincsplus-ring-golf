@@ -2781,6 +2781,7 @@ globs = [
   "HT3LazyTip525LimitWord",
   "HT3LazyTip525List",
   "HT3LazyTip525NodeClean",
+  "HT3LazyTip525Room",
   "HT3LazyTip525StartClean",
   "HT3LazyTip525TripleClean",
   "HT3LazyTip526LimitWord",
