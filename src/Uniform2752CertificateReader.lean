@@ -1,3 +1,4 @@
+import ReaderPosteriorCount2752
 import Uniform2752NoncePinnedPoint
 import Uniform2752NonceWinnerConcrete
 import Uniform2752NonceSixBill
@@ -163,6 +164,32 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
   (S : ConcretePopulationSpec a Q input sel panels)
 
 attribute [local irreducible] Bank.book
+
+open Uniform2752.Reader.ConcreteKernel
+
+/-- R.13.2.2. Supply same' for the paid base and the shifted decoder. -/
+theorem certificate_same {X Y : Type} [Fintype X] [Fintype Y] [Nonempty Y]
+    {kernel : RawTable → Tables (domain a Q) → X → ℚ} (dk : DecodedKernel kernel)
+    (seed : X → Y) (shift : Y → Equiv.Perm (Tables (domain a Q)))
+    (marginal : ∀ raw h y,
+      (Fintype.card {s : Fin dk.N // seed (dk.dec raw h s) = y} : ℚ) =
+        (dk.N : ℚ) / Fintype.card Y)
+    (b : PosteriorBase a) (l : Bool) :
+    let T := (tg a Q input sel).T
+    let D := domain a Q
+    Fintype.card {e : Rows T a D (Fin dk.N) // rowBase T a D (Fin dk.N) e = b ∧
+      oldEligible (F a Q input) T a D (Fin dk.N) e = l} =
+    Fintype.card {e : Rows T a D (Fin dk.N) // rowBase T a D (Fin dk.N) e = b ∧
+      decide (usable (Uniform2752.Reuse.Mask.LogRows.decisions (bank a Q) (C a Q input)
+        (shift (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1))) = l} := by
+  let good := fun h => decide (usable
+    (Uniform2752.Reuse.Mask.LogRows.decisions (bank a Q) (C a Q input) h))
+  have old := forward_old_base_card (domain a Q) (bank a Q) (C a Q input) sel a (Fin dk.N) b l
+  simp only [Fintype.card_fin] at old
+  exact old.trans (fresh_decoded_base_card (tg a Q input sel).T a (domain a Q)
+    dk seed shift good marginal b l).symm
+
+#print axioms certificate_same
 
 variable
     (f : OwnerInputs (Member (F a Q input) (tg a Q input sel).T a (domain a Q)

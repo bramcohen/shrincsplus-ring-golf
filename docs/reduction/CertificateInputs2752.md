@@ -158,3 +158,10 @@ the ordered-base equality as a gap. The point equalities in
 Uniform2752NoncePinnedPoint concern attached menus off-mask. They do
 not give the population's all-row counts or shifted-live condition.
 The direct spec now takes issued evidence via R.13.4.4.
+
+## R.13.2.2
+
+Specialize the factor composition from 9709e676 (parent of baf00762d3)
+to the paid base. The old and shifted counts have the same ticket,
+table and decoder factors. This gives the same' field for the indicated
+fresh predicate. A uniform seed marginal and the shift are inputs.
