@@ -259,7 +259,7 @@ open Uniform2752.Reader.Prep (Root)
 open Uniform2752.Reader.ForwardLeaves (forwardLeaves)
 open Uniform2752.Reuse.Mask.LogRows (Calls)
 
-private theorem rawSecret_prior (r : RawTable) (sk : SecretKey) :
+theorem rawSecret_prior (r : RawTable) (sk : SecretKey) :
     Root.prior unpackCoefficients (r, sk) =
       rawMass unpackCoefficients r / Fintype.card SecretKey := by
   have layouts : (univ.image unpackCoefficients).Nonempty :=

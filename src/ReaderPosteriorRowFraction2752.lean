@@ -4,13 +4,17 @@ import ReaderPosteriorFixedMass2752
 See ReaderPosteriorTagEvent2752. -/
 namespace Uniform2752.Reader.ConcreteKernel
 open Finset ShrincsGolf
-open _root_.Alias29.U2752 (legacy2752)
+open _root_.Alias29.U2752 (legacy2752 SignerLog)
 open _root_.Alias29.U2754.DigestP (Carry)
-open _root_.Alias29.U2754.Images (RawTable Bank)
+open _root_.Alias29.U2754.Images (RawTable Bank unpackCoefficients)
 open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
 open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab DigTab Starts msg start)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+open Uniform2752.Reader.ForwardLeaves (forwardLeaves forwardLeaves_pos)
+open Uniform2752.Reader.PaidCylinder (paidBase)
+open Uniform2752.Reader.Prep (Root)
 open Uniform2752.Reader.QuarterShift (phiShift)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter)
@@ -191,8 +195,104 @@ theorem posterior_output_event_fraction (live : posteriorGood hb input target = 
 
 end OutputEvent
 
+section RowCount
+variable {D : Finset Query}
+    (hb : Bank.book ⊆ D) (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (readCarry : RawTable → Tables D → Carry point2752)
+    (a : Adversary SignerLog.sub.sizes)
+    (b : (posteriorTags hb input readCarry a).B)
+
+theorem posterior_tag_weight :
+    let key := posteriorTagData hb input readCarry a b
+    (posteriorTags hb input readCarry a).w b =
+      rawMass unpackCoefficients key.1 * (coinSample a).law.wt key.2.2.2.1 *
+        (Fintype.card SecretKey : ℚ)⁻¹ * (Fintype.card (Tables D) : ℚ)⁻¹ *
+        sfWeight (posteriorDecoderAt hb input readCarry key.1 key.2.2.1) key.2.2.2.2 := by
+  let key := posteriorTagData hb input readCarry a b
+  change (Root.prior unpackCoefficients (key.1, key.2.1) * 1 *
+    (1 / (Fintype.card (Tables D) : ℚ))) *
+    ((coinSample a).law.wt key.2.2.2.1 *
+      sfWeight (posteriorDecoderAt hb input readCarry key.1 key.2.2.1) key.2.2.2.2) = _
+  rw [rawSecret_prior]
+  ring
+
+variable (book : ∀ r, isQuarter r → ringQuery r ∈ D)
+    (present : ∀ rm : Salt × Message, msg rm.1 rm.2 ∈ D)
+
+theorem posterior_row_fraction (r : Starts) (obs : DigTab) :
+    let T := posteriorTags hb input readCarry a
+    let key := posteriorTagData hb input readCarry a b
+    let dec := posteriorDecoderAt hb input readCarry key.1 key.2.2.1
+    (Fintype.card {e : PosteriorRows hb input readCarry book present a //
+      posteriorTagRow hb input readCarry book present a e = some b ∧
+        posteriorObsHead hb input readCarry book present a e = (r, obs)} : ℚ) /
+      (Fintype.card (PosteriorRows hb input readCarry book present a) : ℚ) =
+      T.w b * (Fintype.card Starts : ℚ)⁻¹ *
+        ∏ rm : Salt × Message,
+          (((univ.filter fun w => dec w = obs rm).card : ℚ) / Fintype.card (BitVec 256)) := by
+  let T := posteriorTags hb input readCarry a
+  let key := posteriorTagData hb input readCarry a b
+  let dk := posteriorDecoded hb input readCarry book present
+  let E := PosteriorRows hb input readCarry book present a
+  let event := posteriorOutputEvent hb input readCarry book present
+    key.1 key.2.2.1 key.2.1 key.2.2.2.2 r obs
+  have iffEvent (e : E) :
+      (posteriorTagRow hb input readCarry book present a e = some b ∧
+        posteriorObsHead hb input readCarry book present a e = (r, obs)) ↔
+      e.2.1.1 = key.1 ∧ e.2.2.2.1.1 = key.2.2.2.1 ∧
+        event e.2.2.1 (dk.dec key.1 e.2.2.1 e.2.2.2.2) := by
+    have slot (raw : e.2.1.1 = key.1) :
+        dk.dec key.1 e.2.2.1 e.2.2.2.2 =
+          posteriorRowValue hb input readCarry book present a e := by
+      simp only [posteriorRowValue, raw, dk]
+    constructor
+    · rintro ⟨tagged, observed⟩
+      have tag := (posteriorTagRow_eq_some_iff hb input readCarry book present a e b).mp tagged
+      have observation :=
+        (posteriorObsHead_eq_iff_of_tag hb input readCarry book present a e b tag r obs).mp observed
+      obtain ⟨raw, sk, tab, coin, fib⟩ := tag
+      refine ⟨raw, coin, ?_⟩
+      rw [slot raw]
+      exact ⟨sk, fib, observation.1, tab, observation.2⟩
+    · rintro ⟨raw,coin,selected⟩
+      rw [slot raw] at selected
+      obtain ⟨sk,fib,starts,tab,digest⟩ := selected
+      have tag : PosteriorTagEvent hb input readCarry book present a e b :=
+        ⟨raw, sk, tab, coin, fib⟩
+      exact ⟨(posteriorTagRow_eq_some_iff hb input readCarry book present a e b).mpr tag,
+        (posteriorObsHead_eq_iff_of_tag hb input readCarry book present a e b tag r obs).mpr
+          ⟨starts, digest⟩⟩
+  let matching := (Equiv.refl E).subtypeEquiv iffEvent
+  change (Fintype.card {e : E //
+    posteriorTagRow hb input readCarry book present a e = some b ∧
+    posteriorObsHead hb input readCarry book present a e = (r, obs)} : ℚ) /
+    (Fintype.card E : ℚ) = _
+  rw [Fintype.card_congr matching]
+  let L := (forwardLeaves D hb (paidBase hb input)).2.2
+  have copiesPos : (0 : ℚ) < copies L.p b.1.val := by
+    rw [copies_cast _ L.p_nn]
+    exact mul_pos (forwardLeaves_pos D hb (paidBase hb input) b.1.val)
+      (Nat.cast_pos.mpr (scale_pos L.p))
+  letI : Nonempty (Tickets T.p) := ⟨⟨b.1.val, ⟨0, by exact_mod_cast copiesPos⟩⟩⟩
+  letI : Nonempty (Fin dk.N) := ⟨⟨0, dk.hN⟩⟩
+  letI : Nonempty RawTable := ⟨key.1⟩
+  have tickets := fixed_ticket_fraction (Base := Tickets T.p)
+    (rawMass unpackCoefficients) (raw_nn _) (raw_one _) (coinSample a).law.wt
+    (coinSample a).law.pos (coinSample a).law.unit key.1 key.2.2.2.1
+    (fun h s => event h (dk.dec key.1 h s))
+  rw [tickets]
+  simp only [Fintype.card_fin]
+  have fraction := posterior_output_event_fraction hb input readCarry book present
+    key.1 key.2.2.1 key.2.1 key.2.2.2.2 r obs (posteriorTagData_good hb input readCarry a b)
+  rw [fraction, posterior_tag_weight]
+  ring
+
+end RowCount
+
 #print axioms fixed_ticket_fraction
 #print axioms DecodedKernel.table_event_fraction
 #print axioms posterior_output_event_fraction
+#print axioms posterior_tag_weight
+#print axioms posterior_row_fraction
 end
 end Uniform2752.Reader.ConcreteKernel
