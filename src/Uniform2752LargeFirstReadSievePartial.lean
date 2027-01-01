@@ -24,21 +24,21 @@ theorem gap_limit (m e : ℕ) : maxGap m e ≤ 128 := by
   refine ⟨Nat.zero_le _,fun g hg => ?_⟩
   exact Nat.le_of_lt_succ (List.mem_range.mp (List.mem_filter.mp hg).1)
 
-def subtotal (r col h i : ℕ) (p : ℕ × ℕ) :=
-  ∑ l ∈ range 129, longCell r i h p.1 p.2 l * row i p.1 p.2 l col
+def subtotal (q r col h i : ℕ) (p : ℕ × ℕ) :=
+  ∑ l ∈ range 129, longCell q r i h p.1 p.2 l * row i p.1 p.2 l col
 
-theorem partial_eq (r col h i : ℕ) :
-    partialRef 29 r (capsOf 29 Q29.K) i (h-min i CUT) col =
-      ∑ p ∈ range 34 ×ˢ range 3, subtotal r col h i p := by
+theorem partial_eq (q r col h i : ℕ) :
+    partialRef q r (capsOf q (FirstBooks.K q)) i (h-min i CUT) col =
+      ∑ p ∈ range 34 ×ˢ range 3, subtotal q r col h i p := by
   rw [partialRef,range_sum,sum_product]
   refine sum_congr rfl fun m _ => ?_
   rw [range_sum]
   refine sum_congr rfl fun e _ => ?_
-  let P := profilesFor 29 r (capsOf 29 Q29.K) m e
+  let P := profilesFor q r (capsOf q (FirstBooks.K q)) m e
   by_cases empty : P.isEmpty = true
   · unfold P at empty
     simp [subtotal,longCell,empty]
-  simp only [subtotal,longCell,show (profilesFor 29 r (capsOf 29 Q29.K) m e).isEmpty ≠ true from empty,
+  simp only [subtotal,longCell,show (profilesFor q r (capsOf q (FirstBooks.K q)) m e).isEmpty ≠ true from empty,
     range_sum]
   rfl
 

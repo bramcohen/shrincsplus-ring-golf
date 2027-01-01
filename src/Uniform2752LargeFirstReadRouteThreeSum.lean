@@ -26,12 +26,12 @@ theorem rounded_three (r : ℕ) :
   rw [Nat.cast_pow,B,Nat.cast_ofNat] at h
   exact h
 
-theorem three_sum (r j z : ℕ) (D : Finset (List Arc))
-    (sub : D ⊆ allowedThree j z) (pay : List Arc → ℚ)
+theorem three_sum (q : ℕ) (k : Fin 3) (r j z : ℕ) (D : Finset (List Arc))
+    (sub : D ⊆ allowedThree k j z) (pay : List Arc → ℚ)
     (each : ∀ xs ∈ D, pay xs ≤ (Small.fallNat r 3 : ℚ) / 2048^3) :
-    ∑ xs ∈ D, pay xs ≤ ((upperRef 29 r (5-j) true Q29.K).getD z 0 : ℚ) / SCALE := by
+    ∑ xs ∈ D, pay xs ≤ ((upperRef q r (6-k.val-j) true (FirstBooks.K q)).getD z 0 : ℚ) / SCALE := by
   refine (sum_le_sum (fun xs hx => (each xs hx).trans (rounded_three r))).trans ?_
-  rw [sum_const,nsmul_eq_mul,← three_front,Nat.cast_mul,mul_div_assoc]
+  rw [sum_const,nsmul_eq_mul,← three_front q k,Nat.cast_mul,mul_div_assoc]
   exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (card_le_card sub)) (by positivity)
 
 #print axioms three_sum

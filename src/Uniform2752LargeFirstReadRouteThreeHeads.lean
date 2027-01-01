@@ -18,23 +18,23 @@ open Reentry.LargePort.Donor Reentry.LargePort.FirstCover.Tariff
 open Uniform2752InteriorBandSieveUpperRef (upperRef)
 namespace Column
 
-variable {X : Type} [Fintype X] [DecidableEq X] {r : ℕ}
-local notation "Y" => Bundle (firstPlan 29 r)
+variable {X : Type} [Fintype X] [DecidableEq X] {q r : ℕ}
+local notation "Y" => Bundle (firstPlan q r)
 
-theorem triple_heads (D : Finset (List Arc)) (j z : ℕ)
-    (sub : D ⊆ allowedThree j z)
-    (F : ∀ xs, Finset (Fin ((firstPlan 29 r).len xs) → Small.Marker))
+theorem triple_heads (k : Fin 3) (D : Finset (List Arc)) (j z : ℕ)
+    (sub : D ⊆ allowedThree k j z)
+    (F : ∀ xs, Finset (Fin ((firstPlan q r).len xs) → Small.Marker))
     (U : Finset Y) (le : D.sigma F ⊆ U) (site : Y → Finset X)
     (fee : Y → ℚ) (p d : X → ℚ) (e : X → X → ℚ) (H : ℚ)
     (nd : ∀ x, 0 ≤ d x) (off : ∀ y ∈ U, y ∉ D.sigma F → fee y = 0)
     (cost : ∀ y ∈ D.sigma F, 0 ≤ fee y * plain p (site y) ∧
       fee y * plain p (site y) ≤ (Small.fallNat r 3 : ℚ) / 2048^3)
     (cap : ∀ y ∈ D.sigma F, ∀ S, assignCost e S (site y) ≤ ∏ x ∈ S, d x)
-    (front : ((upperRef 29 r (5-j) true Q29.K).getD z 0 : ℚ) / SCALE ≤ H) :
+    (front : ((upperRef q r (6-k.val-j) true (FirstBooks.K q)).getD z 0 : ℚ) / SCALE ≤ H) :
     namedHeads U site fee p e H d := by
   intro S
   rw [← sum_subset le (fun y hy out => by rw [off y hy out,zero_mul,zero_mul])]
-  have bound := triple_lists D j z sub F (fun y => fee y * plain p (site y))
+  have bound := triple_lists k D j z sub F (fun y => fee y * plain p (site y))
     (fun y hy => (cost y hy).2)
   refine le_trans ?_ (mul_le_mul_of_nonneg_right (bound.trans front)
     (prod_nonneg fun _ _ => nd _))

@@ -19,19 +19,20 @@ open Small.FirstBooks Reentry.LargePort.FirstCover
 open Uniform2752InteriorBandSieveUpperRef (B ceildiv upperRef)
 namespace Column
 
-def allowedThree (j z : ℕ) :=
-  triples.filter fun xs => nearTag xs = z ∧ ∀ x ∈ xs, 6 ≤ j+1+x.1.val
+def allowedThree (k : Fin 3) (j z : ℕ) :=
+  triples.filter fun xs => nearTag xs = z ∧ ∀ x ∈ xs, 7-k.val ≤ j+1+x.1.val
 
-theorem three_card (j z : ℕ) :
-    (allowedThree j z).card =
-      if z = 1 then (if 5-j = 0 then 1 else 0)
-      else if z = 2 then 2-(5-j) else 0 := by
+theorem three_card (k : Fin 3) (j z : ℕ) :
+    (allowedThree k j z).card =
+      if z = 1 then (if 6-k.val-j = 0 then 1 else 0)
+      else if z = 2 then 2-(6-k.val-j) else 0 := by
   have left : nearTag [(0,0),(1,1),(1,2)] = 2 := by
     norm_num [nearTag,Profile.tag,Direct.near,Finset.filter_insert,filter_singleton]
   have right : nearTag [(1,0),(1,1),(0,1)] = 1 := by
     norm_num [nearTag,Profile.tag,Direct.near,Finset.filter_insert,filter_singleton]
   have both : nearTag [(1,0),(1,1),(1,2)] = 2 := by
     norm_num [nearTag,Profile.tag,Direct.near,Finset.filter_insert,filter_singleton]
+  have hk : k.val < 3 := k.isLt
   unfold allowedThree
   rw [triples]
   simp only [filter_insert,filter_singleton,left,right,both,List.forall_mem_cons,
@@ -49,11 +50,11 @@ private theorem triple_entry (x f z : ℕ) :
   | 2 => simp [Nat.mul_comm]
   | n+3 => simp [List.getD_eq_getElem?_getD]
 
-theorem three_front (r j z : ℕ) :
-    (allowedThree j z).card * tripleBase r =
-      (upperRef 29 r (5-j) true Q29.K).getD z 0 := by
+theorem three_front (q : ℕ) (k : Fin 3) (r j z : ℕ) :
+    (allowedThree k j z).card * tripleBase r =
+      (upperRef q r (6-k.val-j) true (FirstBooks.K q)).getD z 0 := by
   rw [three_card]
-  exact triple_entry (tripleBase r) (5-j) z
+  exact triple_entry (tripleBase r) (6-k.val-j) z
 
 #print axioms three_front
 end Column

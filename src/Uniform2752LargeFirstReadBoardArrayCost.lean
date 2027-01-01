@@ -14,11 +14,11 @@ variable {q h : ℕ} {P : Plan q} {D : Finset (Bundle P)}
     {F N : Type} [DecidableEq F] [DecidableEq N] {t : Timeline} {c : Change}
 local notation "X" => Board t c (Markers D) F N h
 
-theorem array_cost (w : Path) (j r : ℕ)
+theorem array_cost (k : Fin 3) (w : Path) (j r : ℕ)
     (p : X → ℚ) (nn : ∀ x, 0 ≤ p x)
     (cap : ∀ z, p (mark z) ≤ ((r-earlier w j z : ℕ) : ℚ) / 2048)
-    (y : Bundle P) (hy : y ∈ D) (live : firstLive P 1 j w y) :
-    firstWeight P 1 j w 1 y * Donor.plain p (firstSites D y) * Sieve.Family.premium y.1.toFinset ≤
+    (y : Bundle P) (hy : y ∈ D) (live : firstLive P k j w y) :
+    firstWeight P k j w 1 y * Donor.plain p (firstSites D y) * Sieve.Family.premium y.1.toFinset ≤
       (fallNat r (y.1.length + P.len y.1) : ℚ) / 2048^(y.1.length + P.len y.1) *
         Sieve.Family.premium y.1.toFinset * factor P y := by
   have pos : 0 ≤ Sieve.Family.premium y.1.toFinset := by

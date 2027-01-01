@@ -33,8 +33,8 @@ theorem marker_falling (w : Path) (j r : ℕ)
   exact Donor.first_falling v inj p nn r (fun z => priority (atMarker w j y z))
     (fun z => cap (includeMark hy z))
 
-theorem start_age (w : Path) (j : ℕ) {y : Bundle P} (live : firstLive P 1 j w y) :
-    ∀ x ∈ y.1, 6 ≤ j+1+x.1.val := by
+theorem start_age (k : Fin 3) (w : Path) (j : ℕ) {y : Bundle P} (live : firstLive P k j w y) :
+    ∀ x ∈ y.1, 7-k.val ≤ j+1+x.1.val := by
   intro x hx
   obtain ⟨i,rfl⟩ := List.mem_iff_get.mp hx
   exact live.2 (.inl i)

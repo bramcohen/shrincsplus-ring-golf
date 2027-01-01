@@ -16,29 +16,29 @@ local notation "X" => Board t c (Markers D) F N h
 
 variable [Fintype F] [Fintype N]
 
-def clipped (w : Path) (j : ℕ) (p : X → ℚ) : X → ℚ
-  | .inl (.inl a) => if firstLive P 1 j w a.choice.val then p (mark a) else 0
+def clipped (k : Fin 3) (w : Path) (j : ℕ) (p : X → ℚ) : X → ℚ
+  | .inl (.inl a) => if firstLive P k j w a.choice.val then p (mark a) else 0
   | _ => 0
 
-theorem clipped_nn (w : Path) (j : ℕ) (p : X → ℚ) (nn : ∀ z, 0 ≤ p z) :
-    ∀ z, 0 ≤ clipped w j p z := by
+theorem clipped_nn (k : Fin 3) (w : Path) (j : ℕ) (p : X → ℚ) (nn : ∀ z, 0 ≤ p z) :
+    ∀ z, 0 ≤ clipped k w j p z := by
   rintro ((a|_)|_)
-  · change 0 ≤ if firstLive P 1 j w a.choice.val then p (mark a) else 0
+  · change 0 ≤ if firstLive P k j w a.choice.val then p (mark a) else 0
     split
     · exact nn _
     exact le_rfl
   · exact le_rfl
   exact le_rfl
 
-theorem clip_heads (w : Path) (j : ℕ) (p : X → ℚ) (e : X → X → ℚ)
+theorem clip_heads (k : Fin 3) (w : Path) (j : ℕ) (p : X → ℚ) (e : X → X → ℚ)
     (H : ℚ) (d : X → ℚ)
-    (step : Donor.namedHeads D (firstSites D) (firstWeight P 1 j w 1) (clipped w j p) e H d) :
-    Donor.namedHeads D (firstSites D) (firstWeight P 1 j w 1) p e H d := by
+    (step : Donor.namedHeads D (firstSites D) (firstWeight P k j w 1) (clipped k w j p) e H d) :
+    Donor.namedHeads D (firstSites D) (firstWeight P k j w 1) p e H d := by
   intro S
   refine le_trans (le_of_eq ?_) (step S)
   refine sum_congr rfl fun y hy => ?_
-  by_cases live : firstLive P 1 j w y
-  · have same : Donor.plain p (firstSites D y) = Donor.plain (clipped w j p) (firstSites D y) := by
+  by_cases live : firstLive P k j w y
+  · have same : Donor.plain p (firstSites D y) = Donor.plain (clipped k w j p) (firstSites D y) := by
       refine prod_congr rfl fun a ha => ?_
       obtain ⟨i,rfl⟩ := mem_firstSites hy ha
       exact (if_pos live).symm

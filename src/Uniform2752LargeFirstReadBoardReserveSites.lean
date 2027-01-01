@@ -15,28 +15,28 @@ open Uniform2752InteriorBandSieveUpperRef (upperRef SCALE)
 namespace Board
 
 variable {h : ℕ} {N : Type} [Fintype N] [DecidableEq N] [Subsingleton N]
-    (p : Tariff) (j : ℕ) (t : Timeline) (δ : Fin h → Shift) (r : Ticket)
-    (M : Fin 11 → Miss) (c : Change) (x : p.History 1 t c) (date : N → ℕ)
+    (k : Fin 3) (q : ℕ) (p : Tariff) (j : ℕ) (t : Timeline) (δ : Fin h → Shift) (r : Ticket)
+    (M : Fin 11 → Miss) (c : Change) (x : p.History k t c) (date : N → ℕ)
     (m : ℕ) (K : Consts) (T : ℕ → Terms) (D : Finset (List Arc)) (d : ℕ)
     (b : Bool) (R : ℕ) (a : ℕ → ℕ × ℕ → ℚ)
 local notation "U" => paidDates j M c
-local notation "w" => Event.path 1 r
-local notation "P" => firstPlan 29 R
+local notation "w" => Event.path k r
+local notation "P" => firstPlan q R
 local notation "ys" => bundles P D d
 local notation "A" => pool w U j T
 local notation "X" => Board t c (Markers ys) (Keys A) N h
 local notation "loc" => locations x (marked (D := ys) w j) (pointOf (B := A)) (guardSource w δ) date r
-local notation "rates" => Board.base 1 29 m date loc (earlier w j)
-  (Reads.runRank t c (p.runPoint 1 t r c x))
+local notation "rates" => Board.base k q m date loc (earlier w j)
+  (Reads.runRank t c (p.runPoint k t r c x))
 local notation "price" => fullRate loc rates (rootRate b j) a U
 
-local notation "limitAt" => coversRate p j t δ r M c x date m T D d b R a
+local notation "limitAt" => coversRate k q p j t δ r M c x date m T D d b R a
 
-theorem reserve_mark (z : Markers ys) (live : firstLive P 1 j w z.choice.val)
+theorem reserve_mark (z : Markers ys) (live : firstLive P k j w z.choice.val)
     (cap : limitAt (mark z) R) :
     price (mark z) ≤ ((R-earlier w j z : ℕ) : ℚ) / 2048 := by
-  have hr : earlier w j z ≤ 29 := (Reads.firstRank_le _ _).trans live.1
-  have bound := reserve_nat p j t δ r M c x date m T D d b R a (mark z) rfl
+  have hr : earlier w j z ≤ q := (Reads.firstRank_le _ _).trans live.1
+  have bound := reserve_nat k q p j t δ r M c x date m T D d b R a (mark z) rfl
     (earlier w j z) hr rfl R cap
   have eq : Retained.Prefix.scale (loc (mark z)) = 2048 := by
     change Retained.Prefix.scale (marked w j z) = 2048
@@ -45,8 +45,8 @@ theorem reserve_mark (z : Markers ys) (live : firstLive P 1 j w z.choice.val)
 
 theorem reserve_guard (i : Fin h) (cap : limitAt (sink (.inl i)) (p.terminalRate t)) :
     price (sink (.inl i)) ≤ (p.terminalRate t : ℚ) / 2048 := by
-  have bound := reserve_le p j t δ r M c x date m T D d b R a (sink (.inl i)) rfl 0
-    (by decide) rfl _ cap
+  have bound := reserve_le k q p j t δ r M c x date m T D d b R a (sink (.inl i)) rfl 0
+    (Nat.zero_le q) rfl _ cap
   have eq : Retained.Prefix.scale (loc (sink (.inl i))) = 2048 := by
     change Retained.Prefix.scale (atPoint 44 (guardSource w δ i)) = 2048
     simp [Retained.Prefix.scale,atPoint]
@@ -54,8 +54,8 @@ theorem reserve_guard (i : Fin h) (cap : limitAt (sink (.inl i)) (p.terminalRate
 
 theorem reserve_paid (i : Keys A) (u : ℚ) (cap : limitAt (paid i) u) :
     price (paid i) ≤ u / 2048 := by
-  have bound := reserve_le p j t δ r M c x date m T D d b R a (paid i) rfl 0
-    (by decide) rfl _ cap
+  have bound := reserve_le k q p j t δ r M c x date m T D d b R a (paid i) rfl 0
+    (Nat.zero_le q) rfl _ cap
   have eq : Retained.Prefix.scale (loc (paid i)) = 2048 := by
     change Retained.Prefix.scale (pointOf i) = 2048
     simp [Retained.Prefix.scale,pointOf,atPoint]

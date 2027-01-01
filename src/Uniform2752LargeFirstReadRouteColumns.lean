@@ -25,12 +25,12 @@ def forAge (D : Finset (List Arc)) (f : ℕ) :=
 
 variable {X : Type} [Fintype X] [DecidableEq X]
 
-theorem route_fiber (D : Finset (List Arc)) (en : ∀ xs ∈ D, Enumerated xs)
+theorem route_fiber (q : ℕ) (D : Finset (List Arc)) (en : ∀ xs ∈ D, Enumerated xs)
     (r first : ℕ) (ageOk : ∀ xs ∈ D, firstIndex xs ∈ eligible first)
     (K W : Finset X) (edge : X → Fin 3 → Fin 33 → ℚ) (u : X → ℚ) :
     (∑ xs ∈ D, largeSum (routeMenu D) xs.toFinset (fun j => edge (headOrder W j).val) *
-      (purchase xs r (K \ W).card * ∏ x ∈ K \ W, u x)) =
-      ∑ f ∈ eligible first, fixedSplit (routeMenu (forAge D f)) ordered r K W
+      (purchase q xs r (K \ W).card * ∏ x ∈ K \ W, u x)) =
+      ∑ f ∈ eligible first, fixedSplit q (routeMenu (forAge D f)) ordered r K W
         (fun j => edge (headOrder W j).val) u := by
   rw [← sum_fiberwise_of_maps_to ageOk]
   refine sum_congr rfl fun f _ => ?_
@@ -45,10 +45,11 @@ theorem route_fiber (D : Finset (List Arc)) (en : ∀ xs ∈ D, Enumerated xs)
   rw [(en xs (mem_filter.mp hx).1).canonical]
   rfl
 
-theorem route_total (D : Finset (List Arc)) (r first z : ℕ) (hz : z < 7)
+theorem route_total (q : ℕ) (lo : 29 ≤ q) (hiq : q ≤ 45)
+    (D : Finset (List Arc)) (r first z : ℕ) (hz : z < 7)
     (en : ∀ xs ∈ D, Enumerated xs)
     (skip : ∀ xs ∈ D, xs ∉ triples)
-    (live : ∀ xs ∈ D, xs.length + (firstPlan 29 r).len xs ≤ 29)
+    (live : ∀ xs ∈ D, xs.length + (firstPlan q r).len xs ≤ q)
     (ageOk : ∀ xs ∈ D, firstIndex xs ∈ eligible first)
     (tag : ∀ xs ∈ D, Profile.col xs.toFinset = 7 * firstIndex xs + z)
     (K : Finset X) (edge : X → Fin 3 → Fin 33 → ℚ) (u : X → ℚ)
@@ -56,11 +57,11 @@ theorem route_total (D : Finset (List Arc)) (r first z : ℕ) (hz : z < 7)
     (cap : ∀ j g, ∑ x, edge j g x ≤ units g * u j) :
     (∑ W ∈ K.powerset, ∑ xs ∈ D,
       largeSum (routeMenu D) xs.toFinset (fun j => edge (headOrder W j).val) *
-        (purchase xs r (K \ W).card * ∏ x ∈ K \ W, u x)) ≤
-      ((upperRef 29 r first false Q29.K).getD z 0 : ℚ) / SCALE *
+        (purchase q xs r (K \ W).card * ∏ x ∈ K \ W, u x)) ≤
+      ((upperRef q r first false (FirstBooks.K q)).getD z 0 : ℚ) / SCALE *
         ∏ x ∈ K, 26 * u x := by
-  simp_rw [route_fiber D en r first ageOk]
-  refine all_splits K r first z hz (fun f => routeMenu (forAge D f)) ordered ?_ edge u nn un cap
+  simp_rw [route_fiber q D en r first ageOk]
+  refine all_splits K q r first z lo hiq hz (fun f => routeMenu (forAge D f)) ordered ?_ edge u nn un cap
   intro f _
   refine route_listed (fun xs h => en xs (mem_filter.mp h).1)
     (fun xs h => skip xs (mem_filter.mp h).1) (fun xs h => live xs (mem_filter.mp h).1) ?_

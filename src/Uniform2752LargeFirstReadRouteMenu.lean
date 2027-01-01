@@ -42,12 +42,12 @@ theorem skip_triples {xs : List Arc} (en : Enumerated xs) (skip : xs ∉ triples
   rw [card_eq_zero.mp zero] at mem
   exact notMem_empty _ mem
 
-theorem route_listed {D : Finset (List Arc)} {r col : ℕ}
+theorem route_listed {q : ℕ} {D : Finset (List Arc)} {r col : ℕ}
     (en : ∀ xs ∈ D, Enumerated xs)
     (skip : ∀ xs ∈ D, xs ∉ triples)
-    (live : ∀ xs ∈ D, xs.length + (firstPlan 29 r).len xs ≤ 29)
+    (live : ∀ xs ∈ D, xs.length + (firstPlan q r).len xs ≤ q)
     (column : ∀ xs ∈ D, Profile.col xs.toFinset = col) :
-    Listed (routeMenu D) r col ordered := by
+    Listed q (routeMenu D) r col ordered := by
   have get (S : Finset Arc) (hs : S ∈ (routeMenu D).sets) : ordered S ∈ D := by
     obtain ⟨xs,hx,rfl⟩ := mem_image.mp hs
     rwa [(en _ hx).canonical]
@@ -58,6 +58,7 @@ theorem route_listed {D : Finset (List Arc)} {r col : ℕ}
     exact enumerated_valid (en _ hx)
   · intro S hs
     obtain ⟨xs,hx,rfl⟩ := mem_image.mp hs
+    refine le_min ?_ (valid_card_le_33 (enumerated_valid (en _ hx)))
     rw [List.toFinset_card_of_nodup (en _ hx).distinct]
     exact (Nat.le_add_right _ _).trans (live _ hx)
   · intro S hs

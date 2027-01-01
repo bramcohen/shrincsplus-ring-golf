@@ -29,7 +29,7 @@ local notation "A" => pool w U j T
 local notation "X" => Board t c (Markers ys) (Keys A) N h
 local notation "loc" => locations x (marked (D := ys) w j) (pointOf (B := A)) (guardSource w δ) date r
 local notation "weights" => density w j T (tenPrices e j b)
-local notation "coveredAt" => coversRate p j t δ r M c x date e T D d b R weights
+local notation "coveredAt" => coversRate 1 29 p j t δ r M c x date e T D d b R weights
 
 theorem wire_reserve (en : ∀ xs ∈ D, Enumerated xs) (valid : validDates date b j)
     (z : X) (fresh : (loc z).continued = false) (stop : (loc z).start ≤ 45)

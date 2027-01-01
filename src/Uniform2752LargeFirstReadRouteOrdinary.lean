@@ -18,15 +18,16 @@ open Reentry.LargePort.Donor Reentry.LargePort.FirstCover.Tariff
 open Uniform2752InteriorBandSieveUpperRef (upperRef)
 namespace Column
 
-variable {X : Type} [Fintype X] [DecidableEq X] {r : ℕ}
-local notation "Y" => Bundle (firstPlan 29 r)
+variable {X : Type} [Fintype X] [DecidableEq X] {q r : ℕ}
+local notation "Y" => Bundle (firstPlan q r)
 
-theorem ordinary_heads (D : Finset (List Arc)) (j z : ℕ) (hz : z < 7)
+theorem ordinary_heads (k : Fin 3) (lo : 29 ≤ q) (hiq : q ≤ 45)
+    (D : Finset (List Arc)) (j z : ℕ) (hz : z < 7)
     (en : ∀ xs ∈ D, Enumerated xs) (skip : ∀ xs ∈ D, xs ∉ triples)
-    (live : ∀ xs ∈ D, xs.length + (firstPlan 29 r).len xs ≤ 29)
-    (start : ∀ xs ∈ D, ∀ x ∈ xs, 6 ≤ j+1+x.1.val)
+    (live : ∀ xs ∈ D, xs.length + (firstPlan q r).len xs ≤ q)
+    (start : ∀ xs ∈ D, ∀ x ∈ xs, 7-k.val ≤ j+1+x.1.val)
     (tag : ∀ xs ∈ D, nearTag xs = z)
-    (F : ∀ xs, Finset (Fin ((firstPlan 29 r).len xs) → Small.Marker))
+    (F : ∀ xs, Finset (Fin ((firstPlan q r).len xs) → Small.Marker))
     (U : Finset Y) (le : D.sigma F ⊆ U)
     (site A B T : Y → Finset X) (fee : Y → ℚ) (p d : X → ℚ)
     (H : ℚ) (e : X → X → ℚ)
@@ -41,14 +42,14 @@ theorem ordinary_heads (D : Finset (List Arc)) (j z : ℕ) (hz : z < 7)
     (cover : ∀ y ∈ D.sigma F, site y ⊆ (A y ∪ B y) ∪ T y)
     (direct : ∀ y ∈ D.sigma F, ∀ S, assignCost e S (T y) ≤
       Family.premium y.1.toFinset * ∏ x ∈ S, d x)
-    (price : ∀ y ∈ D.sigma F, fee y * plain p (site y) * Family.premium y.1.toFinset ≤ initial y.1 r *
-      listFee (gaps y.1.toFinset) (requiredCells 29 y.1) y.2)
+    (price : ∀ y ∈ D.sigma F, fee y * plain p (site y) * Family.premium y.1.toFinset ≤ initial q y.1 r *
+      listFee (gaps y.1.toFinset) (requiredCells q y.1) y.2)
     (large : ∀ y ∈ D.sigma F, ∃ src : Fin ((routeMenu D).count y.1.toFinset) → X,
       A y ⊆ univ.image src ∧ ∀ j x, e (src x) j ≤
         edge j (age ((routeMenu D).arc y.1.toFinset x)) ((routeMenu D).arc y.1.toFinset x).2)
-    (small : ∀ y ∈ D.sigma F, ∃ src : Fin ((firstPlan 29 r).len y.1) → X,
+    (small : ∀ y ∈ D.sigma F, ∃ src : Fin ((firstPlan q r).len y.1) → X,
       B y ⊆ univ.image src ∧ ∀ j x, e (src x) j ≤ sm j (y.2 x))
-    (front : ((upperRef 29 r (5-j) false Q29.K).getD z 0 : ℚ) / SCALE ≤ H) :
+    (front : ((upperRef q r (6-k.val-j) false (FirstBooks.K q)).getD z 0 : ℚ) / SCALE ≤ H) :
     namedHeads U site fee p e H (fun x => 26 * u x + d x) := by
   refine named_active U (D.sigma F) le site (fun y => A y ∪ B y) T fee p e
     (fun y => Family.premium y.1.toFinset) H (fun x => 26 * u x) d
@@ -56,7 +57,7 @@ theorem ordinary_heads (D : Finset (List Arc)) (j z : ℕ) (hz : z < 7)
   intro W
   refine le_trans ?_ (mul_le_mul_of_nonneg_right front (prod_nonneg fun x _ =>
     mul_nonneg (by norm_num) (un x)))
-  refine signed_bound D j z hz en skip live start tag F
+  refine signed_bound k lo hiq D j z hz en skip live start tag F
     (fun y => fee y * plain p (site y) * Family.premium y.1.toFinset)
     A B e edge sm u nn eg sn un cap named ?_ large small W
   exact fun y hy => ⟨mul_nonneg (cost y hy)

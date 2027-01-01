@@ -19,21 +19,22 @@ open Reentry.LargePort.Donor
 namespace Column
 
 variable {X : Type} [Fintype X] [DecidableEq X]
-variable {d : Menu} {r col : ℕ} {xs : Finset Arc → List Arc}
+variable {q : ℕ} {d : Menu} {r col : ℕ} {xs : Finset Arc → List Arc}
 
 def largeSum (d : Menu) (S : Finset Arc) {i : ℕ}
     (edge : Fin i → Fin 3 → Fin 33 → ℚ) :=
   ∑ g : Fin i ↪ Fin (d.count S), ∏ j, edge j (age (d.arc S (g j))) (d.arc S (g j)).2
 
-theorem Listed.lists (a : Listed d r col xs) (K W : Finset X) (sub : W ⊆ K)
+theorem Listed.lists (lo : 29 ≤ q) (hiq : q ≤ 45) (a : Listed q d r col xs)
+    (K W : Finset X) (sub : W ⊆ K)
     (edge : Fin W.card → Fin 3 → Fin 33 → ℚ) (u : X → ℚ)
     (nn : ∀ j g x, 0 ≤ edge j g x) (un : ∀ x, 0 ≤ u x)
     (cap : ∀ j g, ∑ x, edge j g x ≤ units g * u (headOrder W j).val) :
     (K.card.choose W.card : ℚ) *
       (∑ S ∈ d.sets, largeSum d S edge *
-        (purchase (xs S) r (K \ W).card * ∏ x ∈ K \ W, u x)) ≤
-      (columnPrices r col (min 7 K.card) W.card).bill * ∏ x ∈ K, 26 * u x := by
-  have result := a.selected (K \ W).card edge (fun j => u (headOrder W j).val)
+        (purchase q (xs S) r (K \ W).card * ∏ x ∈ K \ W, u x)) ≤
+      (columnPrices q r col (min 7 K.card) W.card).bill * ∏ x ∈ K, 26 * u x := by
+  have result := a.selected lo hiq (K \ W).card edge (fun j => u (headOrder W j).val)
     nn (fun _ => un _) cap
   have count : W.card + (K \ W).card = K.card := by
     rw [card_sdiff_of_subset sub]

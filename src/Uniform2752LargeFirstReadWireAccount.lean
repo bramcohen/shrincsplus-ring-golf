@@ -30,7 +30,7 @@ local notation "A" => pool w U j T
 local notation "X" => Board t c (Markers ys) (Keys A) N h
 local notation "loc" => locations x (marked (D := ys) w j) (pointOf (B := A)) (guardSource w δ) date r
 local notation "weights" => density w j T (tenPrices e j b)
-local notation "coveredAt" => coversRate p j t δ r M c x date e T D d b R weights
+local notation "coveredAt" => coversRate 1 29 p j t δ r M c x date e T D d b R weights
 
 open Retained
 
@@ -45,20 +45,20 @@ theorem wire_account (hj : j < 36) (eqp : p = Recorded.price e j b)
     (menu : ∀ s ∈ U, pointMenu w j s K (T s) (Recorded.spot e j b)
       (weights s) ((p.rates 1).price s)) :
     Nonempty (Account P p 1 j t δ r M c x date e K T D d β front) := by
-  refine funded_account p j t δ r M c x date e K T D d b R weights β front H
+  refine funded_account 1 p j t δ r M c x date e K T D d b R weights le_rfl (by decide) β front H
     pos hf share en branch hd table (density_nn w j T _ (ten_nn e j b)) ?_ ?_ ?_
-    (reserve_decline p j t δ r M c x date e T D d b R weights)
+    (reserve_decline 1 29 p j t δ r M c x date e T D d b R weights)
     (Recorded.spot e j b) (spot_nn e j b) ?_ menu
   · intro z live
-    exact reserve_mark p j t δ r M c x date e T D d b R weights z live
+    exact reserve_mark 1 29 p j t δ r M c x date e T D d b R weights z live
       (wire_mark p j t δ r M c x date e T D d b R en valid spec hj hr branch z live)
   · intro i
-    exact reserve_guard p j t δ r M c x date e T D d b R weights i
+    exact reserve_guard 1 29 p j t δ r M c x date e T D d b R weights i
       (wire_guard p j t δ r M c x date e T D d b R en valid eqp spec ok i)
-  · exact reserve_run p j t δ r M c x date e T D d b R weights fit
+  · exact reserve_run 1 29 p j t δ r M c x date e T D d b R weights fit
       (wire_arrival p j t δ r M c x date e T D d b R en valid eqp spec ok active)
   intro i lo
-  have bound := reserve_paid p j t δ r M c x date e T D d b R weights i _
+  have bound := reserve_paid 1 29 p j t δ r M c x date e T D d b R weights i _
     (wire_paid p j t δ r M c x date e T D d b R en valid spec i lo)
   exact bound.trans_eq (by unfold Recorded.spot; ring)
 

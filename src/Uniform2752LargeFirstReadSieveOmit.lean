@@ -19,10 +19,10 @@ open Reentry.LargePort.Donor
 namespace Column
 
 variable {X : Type} [Fintype X] [DecidableEq X]
-variable {d : Menu} {r col i : ℕ} {xs : Finset Arc → List Arc}
+variable {q : ℕ} {d : Menu} {r col i : ℕ} {xs : Finset Arc → List Arc}
 
-theorem Listed.empty (a : Listed d r col xs) (S : Finset Arc) (hs : S ∈ d.sets)
-    (hi : 30 ≤ i) (edge : Fin i → Fin 3 → Fin 33 → ℚ) :
+theorem Listed.empty (a : Listed q d r col xs) (S : Finset Arc) (hs : S ∈ d.sets)
+    (hi : 1 + min q 33 ≤ i) (edge : Fin i → Fin 3 → Fin 33 → ℚ) :
     largeSum d S edge = 0 := by
   have size : d.count S ≤ S.card := by
     have le := card_le_card (show univ.image (d.arc S) ⊆ S from
@@ -33,17 +33,18 @@ theorem Listed.empty (a : Listed d r col xs) (S : Finset Arc) (hs : S ∈ d.sets
   have upper := a.valid.size S hs
   omega
 
-theorem Listed.capped (a : Listed d r col xs) (K W : Finset X) (sub : W ⊆ K)
+theorem Listed.capped (lo : 29 ≤ q) (hiq : q ≤ 45) (a : Listed q d r col xs)
+    (K W : Finset X) (sub : W ⊆ K)
     (edge : Fin W.card → Fin 3 → Fin 33 → ℚ) (u : X → ℚ)
     (nn : ∀ j g x, 0 ≤ edge j g x) (un : ∀ x, 0 ≤ u x)
     (cap : ∀ j g, ∑ x, edge j g x ≤ units g * u (headOrder W j).val) :
     (K.card.choose W.card : ℚ) *
       (∑ S ∈ d.sets, largeSum d S edge *
-        (purchase (xs S) r (K \ W).card * ∏ x ∈ K \ W, u x)) ≤
-      (if W.card < 30 then (columnPrices r col (min 7 K.card) W.card).bill else 0) *
+        (purchase q (xs S) r (K \ W).card * ∏ x ∈ K \ W, u x)) ≤
+      (if W.card < 1 + min q 33 then (columnPrices q r col (min 7 K.card) W.card).bill else 0) *
         ∏ x ∈ K, 26 * u x := by
   split
-  · exact a.lists K W sub edge u nn un cap
+  · exact a.lists lo hiq K W sub edge u nn un cap
   next out =>
     rw [sum_eq_zero (fun S hs => mul_eq_zero_of_left (a.empty S hs (not_lt.mp out) edge) _),
       mul_zero,zero_mul]

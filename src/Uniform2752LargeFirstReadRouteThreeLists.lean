@@ -19,10 +19,10 @@ open Reentry.LargePort.Donor Reentry.LargePort.FirstCover.Tariff
 open Uniform2752InteriorBandSieveUpperRef (upperRef)
 namespace Column
 
-variable {X : Type} [Fintype X] [DecidableEq X] {r : ℕ}
-local notation "Y" => Bundle (firstPlan 29 r)
+variable {X : Type} [Fintype X] [DecidableEq X] {q r : ℕ}
+local notation "Y" => Bundle (firstPlan q r)
 
-theorem triple_len (xs : List Arc) (hx : xs ∈ triples) : (firstPlan 29 r).len xs = 0 := by
+theorem triple_len (q : ℕ) (xs : List Arc) (hx : xs ∈ triples) : (firstPlan q r).len xs = 0 := by
   apply empty_len
   have gap : missing xs.toFinset = ∅ := by
     apply eq_empty_iff_forall_notMem.mpr
@@ -32,16 +32,16 @@ theorem triple_len (xs : List Arc) (hx : xs ∈ triples) : (firstPlan 29 r).len 
   have eq : (gaps xs.toFinset).card = (missing xs.toFinset).card * 4 := depth_nine _
   rw [eq,gap,card_empty,zero_mul]
 
-theorem triple_lists (D : Finset (List Arc)) (j z : ℕ)
-    (sub : D ⊆ allowedThree j z)
-    (F : ∀ xs, Finset (Fin ((firstPlan 29 r).len xs) → Small.Marker))
+theorem triple_lists (k : Fin 3) (D : Finset (List Arc)) (j z : ℕ)
+    (sub : D ⊆ allowedThree k j z)
+    (F : ∀ xs, Finset (Fin ((firstPlan q r).len xs) → Small.Marker))
     (cost : Y → ℚ)
     (each : ∀ y ∈ D.sigma F, cost y ≤ (Small.fallNat r 3 : ℚ) / 2048^3) :
-    ∑ y ∈ D.sigma F, cost y ≤ ((upperRef 29 r (5-j) true Q29.K).getD z 0 : ℚ) / SCALE := by
+    ∑ y ∈ D.sigma F, cost y ≤ ((upperRef q r (6-k.val-j) true (FirstBooks.K q)).getD z 0 : ℚ) / SCALE := by
   rw [Finset.sum_sigma]
-  refine three_sum r j z D sub _ ?_
+  refine three_sum q k r j z D sub _ ?_
   intro xs hx
-  have eq : (firstPlan 29 r).len xs = 0 := triple_len xs (mem_filter.mp (sub hx)).1
+  have eq : (firstPlan q r).len xs = 0 := triple_len q xs (mem_filter.mp (sub hx)).1
   have card : (F xs).card ≤ 1 := by
     refine card_le_one.mpr fun a _ b _ => ?_
     funext i

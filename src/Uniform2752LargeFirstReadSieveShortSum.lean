@@ -18,14 +18,14 @@ open Uniform2752InteriorBandSieveUpperRef (extraRef)
 open Uniform2752InteriorBandSieveShortRef (binKeys)
 namespace Column
 
-theorem short_sum (r col h i : ℕ) :
-    ∑ k ∈ keys i, (coefficient k : ℚ) * (columnPrices r col h i).short k ≤
-      scaled i (extraRef 29 r (capsOf 29 Q29.K) i h col) := by
+theorem short_sum (q r col h i : ℕ) :
+    ∑ k ∈ keys i, (coefficient k : ℚ) * (columnPrices q r col h i).short k ≤
+      scaled i (extraRef q r (capsOf q (FirstBooks.K q)) i h col) := by
   let L := binKeys.filter fun k => k.2.1.length == i && k.2.2.2.1 == col
-  let f := fun k : BinKey => if i ≤ h then k.2.2.2.2 * k.2.2.1 * shortCell r i h k else 0
+  let f := fun k : BinKey => if i ≤ h then k.2.2.2.2 * k.2.2.1 * shortCell q r i h k else 0
   refine le_trans ?_ (scaled_mono i (sum_list L f))
   rw [scaled_sum]
-  let F := fun k : BinKey => (coefficient k : ℚ) * (columnPrices r col h i).short k
+  let F := fun k : BinKey => (coefficient k : ℚ) * (columnPrices q r col h i).short k
   have filter : ∑ k ∈ keys i, F k = ∑ k ∈ (keys i).filter (fun k => k.2.2.2.1 = col), F k := by
     symm
     refine sum_subset (filter_subset _ _) fun k hk out => ?_
@@ -49,8 +49,8 @@ theorem short_sum (r col h i : ℕ) :
   unfold scaled
   positivity
 
-theorem short_zero (r col h i : ℕ) (hi : 5 < i) :
-    ∑ k ∈ keys i, (coefficient k : ℚ) * (columnPrices r col h i).short k = 0 := by
+theorem short_zero (q r col h i : ℕ) (hi : 5 < i) :
+    ∑ k ∈ keys i, (coefficient k : ℚ) * (columnPrices q r col h i).short k = 0 := by
   simp [columnPrices,not_le.mpr hi]
 
 #print axioms short_sum

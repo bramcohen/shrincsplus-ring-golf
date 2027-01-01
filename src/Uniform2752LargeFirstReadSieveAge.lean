@@ -20,16 +20,16 @@ variable {i : ℕ}
 
 /-- The age-by-age estimate uses only a coordinate sum for each named head.
 The price here already includes the choice of which heads were large. -/
-theorem by_age (d : Menu) (r col h : ℕ) (valid : Supported d 29)
+theorem by_age (q : ℕ) (d : Menu) (r col h : ℕ) (valid : Supported d (min q 33))
     (price : Finset Arc → ℚ)
     (pay : ∀ p ∈ d.picks i,
-      price p.1 ≤ (columnPrices r col h i).rate (restOf p) (code p).1)
+      price p.1 ≤ (columnPrices q r col h i).rate (restOf p) (code p).1)
     (edge : Fin i → Fin 3 → Fin 33 → ℚ) (u : Fin i → ℚ)
     (nn : ∀ j a x, 0 ≤ edge j a x) (un : ∀ j, 0 ≤ u j)
     (cap : ∀ j a, ∑ x, edge j a x ≤ units a * u j) :
     ∑ p ∈ d.picks i, (∏ j, edge j (age (p.2 j)) (p.2 j).2) * price p.1 ≤
-      (columnPrices r col h i).bill * ∏ j, u j := by
-  let b := columnPrices r col h i
+      (columnPrices q r col h i).bill * ∏ j, u j := by
+  let b := columnPrices q r col h i
   refine le_trans ?_ (mul_le_mul_of_nonneg_right (b.paid valid)
     (prod_nonneg fun j _ => un j))
   have map : ∀ p ∈ d.picks i, restOf p ∈ (d.picks i).image restOf :=

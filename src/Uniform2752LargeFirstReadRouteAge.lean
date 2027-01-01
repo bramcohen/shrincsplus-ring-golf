@@ -27,11 +27,11 @@ theorem first_age {xs : List Arc} {z : ℕ} (hz : z < 7) (tag : nearTag xs = z) 
   rw [eq]
   omega
 
-theorem eligible_age {xs : List Arc} {z j : ℕ} (hz : z < 7) (tag : nearTag xs = z)
-    (start : ∀ x ∈ xs, 6 ≤ j+1+x.1.val) : firstIndex xs ∈ eligible (5-j) := by
+theorem eligible_age {xs : List Arc} {k : Fin 3} {z j : ℕ} (hz : z < 7) (tag : nearTag xs = z)
+    (start : ∀ x ∈ xs, 7-k.val ≤ j+1+x.1.val) : firstIndex xs ∈ eligible (6-k.val-j) := by
   rw [(first_age hz tag).1]
   refine mem_filter.mpr ⟨mem_range.mpr (Fin.isLt _),?_⟩
-  let low : Fin 3 := ⟨min (5-j) 2,by omega⟩
+  let low : Fin 3 := ⟨min (6-k.val-j) 2,by omega⟩
   change low ≤ Profile.early xs.toFinset
   rw [Profile.early_iff]
   intro x hx
