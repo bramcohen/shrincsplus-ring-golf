@@ -1,7 +1,7 @@
 import SignLogCapChildInstalledStart2752
 import SignLogCapChildOwnerInitial2752
 
-namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
+open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (cacheAtSeek initial)
@@ -9,7 +9,7 @@ open Uniform2752.Digest (Place)
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
 
-theorem _root_.Ready2752.IsolatedRunning.checked
+theorem Ready2752.IsolatedRunning.checked
   {d : Height} {S b : MachineState}
     {g : Hash} {lists : Nat → List RowLabel} {v : Nat → Nat → RowLabel}
     (a : Alias29.U2752.SignerLog.Scan.TargetStages.SearchStart d S b)
@@ -29,5 +29,4 @@ theorem _root_.Ready2752.IsolatedRunning.checked
     ⟨ok, choices, depth, seek.parameters.table, seek.parameters.digits⟩
   exact tree.initialState init inputs l p
 
-#print axioms _root_.Ready2752.IsolatedRunning.checked
-end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
+#print axioms Ready2752.IsolatedRunning.checked
