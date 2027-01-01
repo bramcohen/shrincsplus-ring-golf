@@ -471,6 +471,13 @@ theorem tail_concrete (N : ℕ) (V : (D → BitVec 256) → ℝ) (R v Yout : ℝ
     hend
   convert key c
 
+/-- **`hend` from an output cost.** If the output after the last pass costs at most `K`
+blocks to cut `i+1` and the value there is at most `w`, the owner output is at most `R ^ K * w`
+(price note: `K = 154`, `w = 1`, `Y_{-1} = price(154)`). -/
+theorem out_bound {R : ℝ} (hR1 : 1 ≤ R) {fee b K : ℕ} (hc : fee - b ≤ K) {V w : ℝ} (hV0 : 0 ≤ V)
+    (hV : V ≤ w) : R ^ (fee - b) * V ≤ R ^ K * w :=
+  mul_le_mul (pow_le_pow_right₀ hR1 hc) hV hV0 (pow_nonneg (zero_le_one.trans hR1) _)
+
 /-- Prefix's `tailCost` is the exponent of the chain. -/
 theorem tailCost_eq (g : D → BitVec 256) :
     tailCost sk (keyedView tree0 top) (keyedView mark0 top) st i ((m, g) : Sample D) =
@@ -530,6 +537,7 @@ theorem htail_concrete (N : ℕ) (V : (D → BitVec 256) → ℝ) (R v Yout Y : 
 #print axioms quietC
 #print axioms tail_concrete
 #print axioms htail_concrete
+#print axioms out_bound
 
 end
 end Alias29.U2752.LogCap.Price
