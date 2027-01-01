@@ -1,4 +1,5 @@
 import ReaderConcreteKernel2752
+import ReaderMeasureMask2752
 
 /-! Fiber counts for the shifted reader table. See ReaderPosteriorStatements2752. -/
 namespace Uniform2752.Reader.ConcreteKernel
@@ -255,6 +256,49 @@ theorem forward_ticket_table_count (D : Finset Query)
     Root.prior unpackCoefficients z.1 / (Fintype.card (Tables D) : ℚ)
   ring
 
+open Uniform2752.Reader.Prep (Draw Leaves)
+open Uniform2752.Reader.ForwardLeaves (tagInputs2752)
+open Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀ at_key)
+open _root_.Alias29.U2754.Images (Bank)
+
+/-- The old tag eligibility count on the forward rows with a fixed raw and coin base. -/
+theorem forward_old_base_card
+    (D : Finset Query) (hb : Bank.book ⊆ D) (C : Calls D)
+    (sel : (forwardLeaves D hb C).2.2.LiveLeaf
+      (fun k => usable (LogRows.failure hb C k)) → Draw)
+    (a : Adversary SignerLog.sub.sizes) (R : Type) [Fintype R]
+    (b : PosteriorBase a) (l : Bool) :
+    let T := (tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
+      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel).T
+    Fintype.card {e : Rows T a D R //
+      rowBase T a D R e = b ∧ oldEligible (LogRows.failure hb C) T a D R e = l} =
+      Fintype.card (Tickets T.p) *
+        Fintype.card {h : Tables D // decide (usable (LogRows.decisions hb C h)) = l} *
+        Fintype.card R := by
+  let T := (tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
+    (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel).T
+  let L := (forwardLeaves D hb C).2.2
+  let bit := fun h : Tables D => decide (usable (LogRows.decisions hb C h))
+  change Fintype.card {e : Rows T a D R //
+      rowBase T a D R e = b ∧ oldEligible (LogRows.failure hb C) T a D R e = l} =
+    Fintype.card (Tickets T.p) * Fintype.card {h : Tables D // bit h = l} * Fintype.card R
+  have bit_eq (t : Tickets T.p) :
+      decide (usable (LogRows.failure hb C (T.key t.1))) = bit (L.key t.1).2.2 := by
+    change decide (usable (LogRows.failure hb C (L.key t.1))) = bit (L.key t.1).2.2
+    generalize L.key t.1 = k
+    obtain ⟨raw, secret, h⟩ := k
+    unfold bit
+    rw [at_key]
+  let reindex :
+      {t : Tickets T.p // decide (usable (LogRows.failure hb C (T.key t.1))) = l} ≃
+        {t : Tickets L.p // bit (L.key t.1).2.2 = l} :=
+    (Equiv.refl (Tickets T.p)).subtypeEquiv (fun t => by
+      change decide (usable (LogRows.failure hb C (T.key t.1))) = l ↔ bit (L.key t.1).2.2 = l
+      rw [bit_eq])
+  rw [old_base_factor, ← Nat.mul_assoc, Fintype.card_congr reindex]
+  exact congrArg (fun n : ℕ => n * Fintype.card R)
+    (forward_ticket_table_count D hb C bit l)
+
 end RowFactors
 
 #print axioms DecodedKernel.projected_count
@@ -263,5 +307,6 @@ end RowFactors
 #print axioms fresh_base_factor
 #print axioms tickets_uniform_right
 #print axioms forward_ticket_table_count
+#print axioms forward_old_base_card
 end
 end Uniform2752.Reader.ConcreteKernel
