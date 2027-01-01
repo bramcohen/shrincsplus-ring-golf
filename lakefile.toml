@@ -2783,6 +2783,7 @@ globs = [
   "HT3LazyTip526StartClean",
   "HT3LazyTip526TripleClean",
   "HT3LazyTip527LimitWord",
+  "HT3LazyTip527List",
   "HT3LazyTransitionRange",
   "HT3LeafSimAdvance",
   "HT3LeafSimBody",
