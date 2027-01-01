@@ -429,9 +429,13 @@ theorem tail_chain (N : ℕ) (e0 : X → ℕ) (Stop Pass Fail : ℕ → ℕ → 
       Pass n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x)) ∨
         Fail n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x)))
     (hpass : ∀ n, n < N → ∀ x, r0 x →
+      (∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
+        (run x (stageEnd run e0 Stop (k + 1) x))) →
       Pass n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x)) →
       blocks (run x (stageEnd run e0 Stop (n + 1) x)) ≤ fee x)
     (hfail : ∀ n, n < N → ∀ x, r0 x →
+      (∀ k, k < n → Pass k (stageEnd run e0 Stop (k + 1) x)
+        (run x (stageEnd run e0 Stop (k + 1) x))) →
       Fail n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x)) →
       fee x ≤ blocks (run x (stageEnd run e0 Stop (n + 1) x)) ∧ V x ≤ v)
     (hS : ∀ n, n < N → ∀ c,
@@ -472,7 +476,7 @@ theorem tail_chain (N : ℕ) (e0 : X → ℕ) (Stop Pass Fail : ℕ → ℕ → 
   have hab : a ≤ b := hblocks x _ _ (stageEnd_mono run e0 Stop x (Nat.le_succ n))
   have hC : 0 ≤ R ^ (b - a) := pow_nonneg hR _
   rcases hcover n hn x hx hprev with hp | hfl
-  · have hb := hpass n hn x hx hp
+  · have hb := hpass n hn x hx hprev hp
     have e : fee x - a = (b - a) + (fee x - b) := by omega
     have q : R ^ (fee x - a) * V x = R ^ (b - a) * (R ^ (fee x - b) * V x) := by
       rw [e, pow_add, mul_assoc]
@@ -485,7 +489,7 @@ theorem tail_chain (N : ℕ) (e0 : X → ℕ) (Stop Pass Fail : ℕ → ℕ → 
     change R ^ (fee x - a) * V x ≤ R ^ (b - a) * (R ^ (fee x - b) * V x) + _
     rw [q]
     exact le_add_of_nonneg_right hfl0
-  · obtain ⟨hfe, hV⟩ := hfail n hn x hx hfl
+  · obtain ⟨hfe, hV⟩ := hfail n hn x hx hprev hfl
     rw [if_pos hfl]
     have hpl0 : 0 ≤ (if Pass n (stageEnd run e0 Stop (n + 1) x) (run x (stageEnd run e0 Stop (n + 1) x))
         then R ^ (b - a) * (R ^ (fee x - b) * V x) else 0) := by
