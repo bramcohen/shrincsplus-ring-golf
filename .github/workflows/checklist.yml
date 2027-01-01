@@ -1,0 +1,31 @@
+name: Checklist evidence
+
+on:
+  pull_request:
+    paths:
+      - docs/lean/checklist.toml
+
+permissions:
+  contents: read
+
+jobs:
+  checklist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Check leaf dependencies
+        run: python3 -I -B tools/bundle_audit.py dag docs/lean/checklist.toml
+      - name: Check declarations at recorded revisions
+        if: ${{ !cancelled() }}
+        run: python3 -I -B tools/leaf_report.py --check-names docs/lean/checklist.toml
+      - name: Summarize checklist changes
+        if: ${{ !cancelled() }}
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 -I -B tools/census.py --since "$BASE" >> "$GITHUB_STEP_SUMMARY"
