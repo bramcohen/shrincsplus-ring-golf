@@ -2899,3 +2899,7 @@ missing = "Requires the owner and landing trees and planned inventory."
 [IssuedRoots2752]
 note = "IssuedRoots2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[DeclShake2752]
+note = "FullScopeSizeSheet2752.md"
+missing = "Requires bramcohen/carbon-3-int3-signer (1e14956398); run `python3 -I -B tools/decl_shake.py --git-ref 1e14956398 --roots SignLogCompleteAssembly2752 --root-decls images2752_certificate_of_inputs`"
