@@ -17,10 +17,10 @@ set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 20000
 
-/-- Exact small-marker weight multiplicities: `(1, 127), (2, 65), (4, 33), (8, 17), (16, 9), (32, 5), (64, 3)`.
-Total `127 + 65 + 33 + 17 + 9 + 5 + 3 = 259` small sites (omitting the 3 weight-128 singletons). -/
+/-- Exact small-marker weight multiplicities: `(1, 2), (2, 129), (4, 65), (8, 33), (16, 17), (32, 9), (64, 5)`.
+Total `2 + 129 + 65 + 33 + 17 + 9 + 5 = 260` small sites (omitting the 3 weight-128 singletons). -/
 def smallWeightMults : List (ℕ × ℕ) :=
-  [(1, 127), (2, 65), (4, 33), (8, 17), (16, 9), (32, 5), (64, 3)]
+  [(1, 2), (2, 129), (4, 65), (8, 33), (16, 17), (32, 9), (64, 5)]
 
 /-- Total power sum `∑_{w < 128} w^p` over all 259 small marker sites. -/
 def totalSmallPow (p : ℕ) : ℕ :=
@@ -108,7 +108,7 @@ def smallMultisets : ℕ → List (List ℕ)
       (smallWeights.filter fun w => last ≤ w).filterMap fun w =>
         let cnt := (J.filter (· == w)).length
         let lim := match w with
-          | 1 => 127 | 2 => 65 | 4 => 33 | 8 => 17 | 16 => 9 | 32 => 5 | _ => 3
+          | 1 => 2 | 2 => 129 | 4 => 65 | 8 => 33 | 16 => 17 | 32 => 9 | _ => 5
         if cnt < lim then some (J ++ [w]) else none
     prev ++ ext
 

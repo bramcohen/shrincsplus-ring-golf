@@ -17,7 +17,7 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 20000
 
 instance : Fintype RootMarker :=
-  Fintype.ofEquiv (Fin 5 ⊕ Fin 259)
+  Fintype.ofEquiv (Fin 5 ⊕ Fin 260)
     { toFun := fun x => x.elim RootMarker.big RootMarker.small
       invFun := fun
         | .big i => Sum.inl i
@@ -48,23 +48,23 @@ def sweepMarkers : Markers RootMarker where
     | big i => exact (hx (mem_image.mpr ⟨i, mem_univ _, rfl⟩)).elim
     | small i => exact mem_image.mpr ⟨i, mem_univ _, rfl⟩
 
-/-- Verify that the sum of `w^p` over all 259 small markers equals `totalSmallPow p` for `p = 1..4`. -/
+/-- Verify that the sum of `w^p` over all 260 small markers equals `totalSmallPow p` for `p = 1..4`. -/
 private theorem smallWeightList_pow_eq :
     ∀ p ∈ ({1, 2, 3, 4} : Finset ℕ),
-      (∑ i : Fin 259, (smallWeightList.getD i.val 1) ^ p) = totalSmallPow p := by
+      (∑ i : Fin 260, (smallWeightList.getD i.val 1) ^ p) = totalSmallPow p := by
   decide +kernel
 
 /-- Verify that every element of `smallWeightList` is in `smallWeights`. -/
 private theorem smallWeightList_mem :
-    ∀ i : Fin 259, smallWeightList.getD i.val 1 ∈ smallWeights := by
+    ∀ i : Fin 260, smallWeightList.getD i.val 1 ∈ smallWeights := by
   decide +kernel
 
 /-- Verify that the multiplicity of each small weight `w` in `smallWeightList` matches its limit. -/
 private theorem smallWeightList_count :
     ∀ w ∈ smallWeights,
-      (univ.filter fun i : Fin 259 => smallWeightList.getD i.val 1 = w).card =
+      (univ.filter fun i : Fin 260 => smallWeightList.getD i.val 1 = w).card =
         match w with
-        | 1 => 127 | 2 => 65 | 4 => 33 | 8 => 17 | 16 => 9 | 32 => 5 | _ => 3 := by
+        | 1 => 2 | 2 => 129 | 4 => 65 | 8 => 33 | 16 => 17 | 32 => 9 | _ => 5 := by
   decide +kernel
 
 private theorem powerSum_list_eq (S : Finset RootMarker) (p : ℕ) :
@@ -174,7 +174,7 @@ private theorem mem_smallMultisets_of_sorted (d : ℕ) (l : List ℕ)
     (hne : l ≠ []) (hlen : l.length ≤ d) (hsort : l.Pairwise (· ≤ ·))
     (hmem : ∀ w ∈ l, w ∈ smallWeights)
     (hcnt : ∀ w ∈ smallWeights, (l.filter (· == w)).length ≤
-      match w with | 1 => 127 | 2 => 65 | 4 => 33 | 8 => 17 | 16 => 9 | 32 => 5 | _ => 3) :
+      match w with | 1 => 2 | 2 => 129 | 4 => 65 | 8 => 33 | 16 => 17 | 32 => 9 | _ => 5) :
     l ∈ smallMultisets d := by
   induction d generalizing l with
   | zero =>
@@ -212,7 +212,7 @@ private theorem mem_smallMultisets_of_sorted (d : ℕ) (l : List ℕ)
         have hinit_mem : ∀ w ∈ init, w ∈ smallWeights := fun w hw =>
           hmem w (by rw [hsplit]; exact List.mem_append_left _ hw)
         have hinit_cnt : ∀ w ∈ smallWeights, (init.filter (· == w)).length ≤
-            match w with | 1 => 127 | 2 => 65 | 4 => 33 | 8 => 17 | 16 => 9 | 32 => 5 | _ => 3 := by
+            match w with | 1 => 2 | 2 => 129 | 4 => 65 | 8 => 33 | 16 => 17 | 32 => 9 | _ => 5 := by
           intro w hw
           have hle := hcnt w hw
           rw [hsplit, List.filter_append, List.length_append] at hle
@@ -229,7 +229,7 @@ private theorem mem_smallMultisets_of_sorted (d : ℕ) (l : List ℕ)
             exact List.getLast_mem hinit_ne
           exact hall (init.getLastD 1) hgl last (by simp)
         · have hlt : (init.filter (· == last)).length <
-              match last with | 1 => 127 | 2 => 65 | 4 => 33 | 8 => 17 | 16 => 9 | 32 => 5 | _ => 3 := by
+              match last with | 1 => 2 | 2 => 129 | 4 => 65 | 8 => 33 | 16 => 17 | 32 => 9 | _ => 5 := by
             have hle := hcnt last (hmem last (by rw [hsplit]; simp))
             rw [hsplit, List.filter_append, List.length_append] at hle
             simp only [List.filter_cons, beq_self_eq_true, ↓reduceIte, List.filter_nil,
@@ -283,24 +283,24 @@ theorem activeRoot_select_of_cert
     unfold Markers.N Markers.Y
     rw [hV_empty]
     ring
-  -- Check `rDen[k-1] > 0` for `1 ≤ k ≤ d` using `[1, ..., 1]` of length `k`
+  -- Check `rDen[k-1] > 0` for `1 ≤ k ≤ d` using `[2, ..., 2]` of length `k`
   have hrDen_pos : ∀ k, 1 ≤ k → k ≤ d → 0 < rDen.getD (k - 1) 1 := by
     intro k hk1 hkd
-    have hrep : List.replicate k 1 ∈ smallMultisets d := by
-      refine mem_smallMultisets_of_sorted d (List.replicate k 1)
+    have hrep : List.replicate k 2 ∈ smallMultisets d := by
+      refine mem_smallMultisets_of_sorted d (List.replicate k 2)
         (by intro h; have := congrArg List.length h; simp at this; omega)
         (by simp [hkd]) (List.pairwise_replicate.mpr (fun _ => le_rfl))
         (fun w hw => by rw [List.eq_of_mem_replicate hw]; decide) ?_
       intro w hw
-      by_cases hw1 : w = 1
-      · subst hw1; simp; omega
-      · have : (List.replicate k 1).filter (· == w) = [] := by
+      by_cases hw2 : w = 2
+      · subst hw2; simp; omega
+      · have : (List.replicate k 2).filter (· == w) = [] := by
           rw [List.filter_eq_nil_iff]
           intro a ha
           rw [List.eq_of_mem_replicate ha]
-          simp [hw1]
+          simp [hw2]
         rw [this]; simp
-    have hck := List.all_eq_true.mp hAll_ok (List.replicate k 1) hrep
+    have hck := List.all_eq_true.mp hAll_ok (List.replicate k 2) hrep
     unfold checkOneRatio at hck
     simp only [List.length_replicate, Bool.and_eq_true, decide_eq_true_eq] at hck
     exact hck.1.1
@@ -355,17 +355,17 @@ theorem activeRoot_select_of_cert
         (hperm.symm.filter (· == w)).length_eq
       rw [hfil, ← smallWeightList_count w hw]
       have hsub_card : (T.filter fun x => rootMarkerWeight x = w).card ≤
-          (univ.filter fun i : Fin 259 => smallWeightList.getD i.val 1 = w).card := by
+          (univ.filter fun i : Fin 260 => smallWeightList.getD i.val 1 = w).card := by
         have hmap : (T.filter fun x => rootMarkerWeight x = w) ⊆
-            (univ.filter fun i : Fin 259 => smallWeightList.getD i.val 1 = w).image RootMarker.small := by
+            (univ.filter fun i : Fin 260 => smallWeightList.getD i.val 1 = w).image RootMarker.small := by
           intro x hx
           obtain ⟨hxT, hxw⟩ := mem_filter.mp hx
           obtain ⟨i, _, rfl⟩ := mem_image.mp (hT hxT)
           exact mem_image.mpr ⟨i, mem_filter.mpr ⟨mem_univ _, hxw⟩, rfl⟩
         calc (T.filter fun x => rootMarkerWeight x = w).card
-            ≤ ((univ.filter fun i : Fin 259 => smallWeightList.getD i.val 1 = w).image RootMarker.small).card :=
+            ≤ ((univ.filter fun i : Fin 260 => smallWeightList.getD i.val 1 = w).image RootMarker.small).card :=
               card_le_card hmap
-          _ = (univ.filter fun i : Fin 259 => smallWeightList.getD i.val 1 = w).card :=
+          _ = (univ.filter fun i : Fin 260 => smallWeightList.getD i.val 1 = w).card :=
               card_image_of_injective _ (fun _ _ h => RootMarker.small.inj h)
       have hlist_eq : (l.filter (· == w)).length = (T.filter fun x => rootMarkerWeight x = w).card := by
         simp only [l, List.filter_map, List.length_map]

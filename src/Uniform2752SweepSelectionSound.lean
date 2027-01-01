@@ -16,18 +16,18 @@ set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 20000
 
-/-- Concrete finite index type for the 264 formal markers of one early root:
-5 big singletons (`D`, `O`, and the 3 weight-128 markers) + 259 small markers. -/
+/-- Concrete finite index type for the 265 formal markers of one early root:
+5 big singletons (`D`, `O`, and the 3 weight-128 markers) + 260 small markers. -/
 inductive RootMarker where
   | big (i : Fin 5)
-  | small (i : Fin 259)
+  | small (i : Fin 260)
   deriving DecidableEq
 
-/-- Exact list of the 259 small marker weights matching `smallWeightMults`. -/
+/-- Exact list of the 260 small marker weights matching `smallWeightMults`. -/
 def smallWeightList : List ℕ :=
   smallWeightMults.flatMap fun (w, n) => List.replicate n w
 
-theorem smallWeightList_length : smallWeightList.length = 259 := by decide +kernel
+theorem smallWeightList_length : smallWeightList.length = 260 := by decide +kernel
 
 def rootMarkerWeight : RootMarker → ℕ
   | .big _ => 128

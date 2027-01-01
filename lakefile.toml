@@ -11557,6 +11557,7 @@ globs = [
   "Uniform2752SweepTransferGraph",
   "Uniform2752SweepTransferSound",
   "Uniform2752SweepTransport",
+  "Uniform2752SweepTransportCap",
   "Uniform2752SweepWaveBooks",
   "Uniform2752Tab1",
   "Uniform2752TablesAtAttempt",
