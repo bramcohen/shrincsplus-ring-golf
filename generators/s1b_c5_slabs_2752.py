@@ -60,8 +60,8 @@ def render_load_data(data: dict) -> str:
             shift += 2
             for mask, cut in cuts:
                 w = mask | (cut << 8)
-                raw_bytes.extend(w.to_bytes(28, "little"))
-    assert shift == n_slots * 7 * 2 and len(raw_bytes) == total_splits * 28
+                raw_bytes.extend(w.to_bytes(29, "little"))
+    assert shift == n_slots * 7 * 2 and len(raw_bytes) == total_splits * 29
     encoded = IS.encode(bytes(raw_bytes))
     assert '"' not in encoded and "\\" not in encoded and "\n" not in encoded
     assert IS.decode(encoded) == bytes(raw_bytes)
@@ -150,7 +150,7 @@ def render_load_data(data: dict) -> str:
         "    slot.1 :: unpackAll s (counts >>> 14) slot.2",
         "open FastLit in",
         "noncomputable def slotSplits : List (List (List (Nat × Nat))) := eval%",
-        f"  unpackAll {n_slots} splitCounts (Alias29.Streams.decode splitStream (List.replicate {total_splits} 28))",
+        f"  unpackAll {n_slots} splitCounts (Alias29.Streams.decode splitStream (List.replicate {total_splits} 29))",
         "",
         fronts_block,
         "",

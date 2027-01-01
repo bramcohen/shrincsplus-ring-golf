@@ -342,7 +342,7 @@ def collect_load_data(q: int, include_k1_q29: bool = False):
             while todo:
                 pivot = min(todo, key=lambda h: (target - E[h], h))
                 cut = target - E[pivot]
-                assert 0 <= cut < (1 << 216)
+                assert 0 <= cut < (1 << 224)
                 keep = {h for h in todo if M[h] <= cut}
                 assert pivot in keep and all(cut + E[h] <= target for h in keep)
                 mask = sum(1 << h for h in keep)
