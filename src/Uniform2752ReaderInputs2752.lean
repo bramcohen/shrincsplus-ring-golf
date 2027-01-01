@@ -37,15 +37,19 @@ namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.L
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
 open Short2755.Windows (castQ floorQ biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
+open Short2755.Primary.RootGame.FitsCert (Tail Branch P)
 open Short2755.Primary.RootGame.Alias29.External.Stopped (config erun signal)
-open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab Salt tab)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open _root_.Alias29.U2754.Images (RawTable Bank)
+open _root_.Alias29.U2754.DigestP (Carry)
 open _root_.Alias29.U2752 (images2752 SignerLog)
 open _root_.Alias29.Contest (machinePrograms)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask
-  (avgKeys nu productFail layoutDeep L2752 W2752)
+  (avgKeys nu productFail layoutDeep upperHiTop upperHiSuffix upperHiBranch UpperRow OwnerRow
+   L2752 W2752)
+open Uniform2754.Compiler.Tape.ReaderService (Desk Bid)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
 open _root_.Uniform2752.Reader.PaidCylinder
   (paidFocusedCalls reader_ft reader_fs reader_fb reader_fo)
@@ -64,10 +68,92 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
 open scoped ENNReal Classical BigOperators
 noncomputable section
 
+/-! ## Discharged (1) `rows` (`1.1.1.9`) and (4) abstract `TagLeafProjection` (`1.1.1.12`) -/
+
+/-- **1.1.1.9 (`ReaderInputs.rows`):** unconditional `RowsPremise D Ut Us Ub Uo` via the
+4-decision graph over `avgKeys nu (Experiment.original D)` (from `b6e722164f`). -/
+def reader_rows
+    (D : Finset ShrincsGolf.Query)
+    (Ut : RawTable → ShrincsGolf.SecretKey → UpperRow (layoutDeep D).top (upperHiTop (layoutDeep D)))
+    (Us : RawTable → ShrincsGolf.SecretKey → UpperRow (layoutDeep D).suffix (upperHiSuffix (layoutDeep D)))
+    (Ub : RawTable → ShrincsGolf.SecretKey → UpperRow (layoutDeep D).branch (upperHiBranch (layoutDeep D)))
+    (Uo : RawTable → ShrincsGolf.SecretKey → OwnerRow (layoutDeep D)) :
+    RowsPremise D Ut Us Ub Uo :=
+  let B₀ := (Fin 412 → Prop) × (Tail → Prop) × (Branch → Prop) × (P → Prop)
+  let record : RawTable × Experiment.Seed D → B₀ := fun k =>
+    (fun t => (Ut k.1 k.2.1).W t k.2.2,
+     fun s => (Us k.1 k.2.1).W s k.2.2,
+     fun b => (Ub k.1 k.2.1).W b k.2.2,
+     fun p => (Uo k.1 k.2.1).W p k.2.2)
+  let K := avgKeys nu (Experiment.original D)
+  { B₀ := B₀
+    record := record
+    bt := fun v => v.1
+    bs := fun v => v.2.1
+    bb := fun v => v.2.2.1
+    bo := fun v => v.2.2.2
+    rec_top := fun _ _ _ _ => Iff.rfl
+    rec_suffix := fun _ _ _ _ => Iff.rfl
+    rec_branch := fun _ _ _ _ => Iff.rfl
+    rec_owner := fun _ _ _ _ => Iff.rfl
+    B := B₀
+    keep := id
+    joint := (fun k => (k, record k)) <$> K
+    joint_fst := by
+      rw [← LawfulFunctor.comp_map]
+      exact LawfulFunctor.id_map _
+    rec_keep := by
+      intro z hz
+      simp only [support_map, Set.mem_image] at hz
+      obtain ⟨k, _, rfl⟩ := hz
+      rfl }
+
+/-- **1.1.1.12 (abstract per-tag leaf projection):** projects any concrete tag index `B`
+to `(carry, coins, pk, desk)` to feed `Uniform2752ReaderPanels.panels` and `panels_service`. -/
+structure TagLeafProjection (B : Type) where
+  carry : B → Carry point2752
+  coins : B → Coins
+  pk : B → ShrincsGolf.PublicKey
+  desk : B → Desk images2752.sizes
+
+/-- `ReaderLeaf` induced by a `TagLeafProjection`. -/
+def TagLeafProjection.leaf {B : Type} (proj : TagLeafProjection B) (b : B) : ReaderLeaf where
+  carry := proj.carry b
+  coins := proj.coins b
+  pk := proj.pk b
+  desk := proj.desk b
+
+/-- `panels` induced by a `TagLeafProjection`. -/
+def TagLeafProjection.panels {Z : Type} [Fintype Z] (D : Finset ShrincsGolf.Query)
+    (T : Tags (RawTable × Experiment.Seed D) Z) (proj : TagLeafProjection T.B) :
+    T.B → PhysicalTag SignerLog.sub.sizes Empty :=
+  panels D T proj.leaf
+
+/-- `panels_service` for any `TagLeafProjection`, discharging `s.Four`, `s.Calm`, and `service = some s`. -/
+theorem TagLeafProjection.panels_service {Z : Type} [Fintype Z] (D : Finset ShrincsGolf.Query)
+    (T : Tags (RawTable × Experiment.Seed D) Z) (proj : TagLeafProjection T.B)
+    (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ) (b₀ b : T.B) :
+    ∃ s, (slots T a Q (proj.panels D T) b₀ (some b)).service = some s ∧ s.Four ∧ s.Calm :=
+  panels_service D T proj.leaf a Q b₀ b
+
+/-- Inhabited `TagLeafProjection` witness (constant default leaf, from `b6e722164f`). -/
+def defaultTagLeafProjection (B : Type) : TagLeafProjection B where
+  carry _ _ _ _ _ _ := ⟨0, Nat.zero_lt_succ 75722⟩
+  coins _ _ := 0
+  pk _ := 0
+  desk _ :=
+    { back := 0
+      selector := fun _ => 0
+      payload := fun _ _ _ => none
+      partialWord := fun _ _ => none
+      bid := fun _ _ => ⟨⟨0, Nat.zero_lt_succ 13⟩, false, fun _ => False⟩ }
+
 /-- Remaining named open hypotheses required to construct `BoundsOpenHypotheses` and
 `LogReader a Q` on the concrete carrier `Ω := P.space (Q - 6)`, after wiring:
 * `ft, fs, fb, fo` from `ReaderPaidCylinder2752` (`M1–M5`),
+* `rows : RowsPremise` from `reader_rows` (`1.1.1.9`, discharged unconditionally),
 * `TagInputs` (`T, rep, hu, full`) from `ReaderForwardLeaves2752` (`N1`),
+* `panels` and `panels_service` from `TagLeafProjection` (`1.1.1.12`),
 * `tag`, `obs`, `atomCount`, and `localPay` from `ReaderSourceObservation2752` (`N7`). -/
 structure RemainingReaderHypotheses
     (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ)
@@ -78,19 +164,13 @@ structure RemainingReaderHypotheses
           (Us₀ (paidFocusedCalls (D := D) hb))
           (Ub₀ (paidFocusedCalls (D := D) hb))
           (Uo₀ (paidFocusedCalls (D := D) hb))) k)) → Draw)
-    (leaf : (tagInputs2752 D
+    (proj : TagLeafProjection (tagInputs2752 D
       (Ut₀ (paidFocusedCalls (D := D) hb))
       (Us₀ (paidFocusedCalls (D := D) hb))
       (Ub₀ (paidFocusedCalls (D := D) hb))
       (Uo₀ (paidFocusedCalls (D := D) hb)) hb
-      (paidFocusedCalls (D := D) hb) sel).T.B → ReaderLeaf)
+      (paidFocusedCalls (D := D) hb) sel).T.B)
     (K V : Type) (R' : Type) [Fintype R'] [Nonempty R'] : Type 1 where
-  /-- 1.1.1.9: joint 4-decision `RowsPremise` coupling `Ut₀, Us₀, Ub₀, Uo₀`. -/
-  rows : RowsPremise D
-    (Ut₀ (paidFocusedCalls (D := D) hb))
-    (Us₀ (paidFocusedCalls (D := D) hb))
-    (Ub₀ (paidFocusedCalls (D := D) hb))
-    (Uo₀ (paidFocusedCalls (D := D) hb))
   /-- Installed sampling template `P` on `Rows T a D (Tp (min 4 (Q - 2)) × R')`. -/
   P : Template K V (eligible
     (productFail (L2752 D)
@@ -179,10 +259,10 @@ structure RemainingReaderHypotheses
     castQ (tg.T.w b) *
       Pr[= r | tab (fun _ : Message =>
         (config (ReaderCharge.gameAt F tg.T Q
-          (slots tg.T a Q (panels D tg.T leaf) b₀) tg.hu b)).r0Dist)] *
+          (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b)).r0Dist)] *
       Pr[= H | tab (fun _ : Salt × Message =>
         ReaderCharge.optionsAt F tg.T Q
-          (slots tg.T a Q (panels D tg.T leaf) b₀) b)]
+          (slots tg.T a Q (proj.panels D tg.T) b₀) b)]
   /-- Idle copies pay zero fee and trigger no `η`. -/
   idle : ∀ i : ReaderCharge.PairGrid (P.space (Q - 6)),
     gridTag _ _ a D Q R' P tagRow i = none →
@@ -200,8 +280,8 @@ structure RemainingReaderHypotheses
         (Us₀ (paidFocusedCalls (D := D) hb))
         (Ub₀ (paidFocusedCalls (D := D) hb))
         (Uo₀ (paidFocusedCalls (D := D) hb)))
-    let s := (panels D tg.T leaf b).tag (machinePrograms images2752) a (Q - 2)
-    let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (panels D tg.T leaf) b₀) tg.hu b
+    let s := (proj.panels D tg.T b).tag (machinePrograms images2752) a (Q - 2)
+    let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
     let u := gridObs _ _ a D Q R' P obsHead i
     gridTag _ _ a D Q R' P tagRow i = some b →
       castQ (fee i.1 i.2.1 i.2.2) ≤
@@ -220,8 +300,8 @@ structure RemainingReaderHypotheses
         (Us₀ (paidFocusedCalls (D := D) hb))
         (Ub₀ (paidFocusedCalls (D := D) hb))
         (Uo₀ (paidFocusedCalls (D := D) hb)))
-    let s := (panels D tg.T leaf b).tag (machinePrograms images2752) a (Q - 2)
-    let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (panels D tg.T leaf) b₀) tg.hu b
+    let s := (proj.panels D tg.T b).tag (machinePrograms images2752) a (Q - 2)
+    let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
     let u := gridObs _ _ a D Q R' P obsHead i
     gridTag _ _ a D Q R' P tagRow i = some b →
       η i.1 i.2.1 i.2.2 →
@@ -338,14 +418,14 @@ def boundsOpenOfInputs
           (Us₀ (paidFocusedCalls (D := D) hb))
           (Ub₀ (paidFocusedCalls (D := D) hb))
           (Uo₀ (paidFocusedCalls (D := D) hb))) k)) → Draw}
-    {leaf : (tagInputs2752 D
+    {proj : TagLeafProjection (tagInputs2752 D
       (Ut₀ (paidFocusedCalls (D := D) hb))
       (Us₀ (paidFocusedCalls (D := D) hb))
       (Ub₀ (paidFocusedCalls (D := D) hb))
       (Uo₀ (paidFocusedCalls (D := D) hb)) hb
-      (paidFocusedCalls (D := D) hb) sel).T.B → ReaderLeaf}
+      (paidFocusedCalls (D := D) hb) sel).T.B}
     {K V R' : Type} [Fintype R'] [Nonempty R']
-    (h : RemainingReaderHypotheses a Q D hb sel leaf K V R')
+    (h : RemainingReaderHypotheses a Q D hb sel proj K V R')
     (b₀ : (tagInputs2752 D
       (Ut₀ (paidFocusedCalls (D := D) hb))
       (Us₀ (paidFocusedCalls (D := D) hb))
@@ -363,7 +443,7 @@ def boundsOpenOfInputs
         (Ub₀ (paidFocusedCalls (D := D) hb))
         (Uo₀ (paidFocusedCalls (D := D) hb)) hb
         (paidFocusedCalls (D := D) hb) sel)
-      leaf b₀ (h.P.space (Q - 6)) h.Usable h.X h.fee h.η where
+      proj.leaf b₀ (h.P.space (Q - 6)) h.Usable h.X h.fee h.η where
   count := h.count
   tag := gridTag _ _ a D Q R' h.P h.tagRow
   obs := gridObs _ _ a D Q R' h.P h.obsHead
@@ -373,7 +453,7 @@ def boundsOpenOfInputs
       (h.hfee b₀ b i hi) (h.hη b₀ b i hi)
   atomCount b y :=
     observation_count_le _ _ a D Q R' h.P
-      (slots _ a Q (panels D _ leaf) b₀)
+      (slots _ a Q (proj.panels D _) b₀)
       (tagInputs2752 D
         (Ut₀ (paidFocusedCalls (D := D) hb))
         (Us₀ (paidFocusedCalls (D := D) hb))
@@ -440,14 +520,14 @@ def logReaderOfInputs
           (Us₀ (paidFocusedCalls (D := D) hb))
           (Ub₀ (paidFocusedCalls (D := D) hb))
           (Uo₀ (paidFocusedCalls (D := D) hb))) k)) → Draw)
-    (leaf : (tagInputs2752 D
+    (proj : TagLeafProjection (tagInputs2752 D
       (Ut₀ (paidFocusedCalls (D := D) hb))
       (Us₀ (paidFocusedCalls (D := D) hb))
       (Ub₀ (paidFocusedCalls (D := D) hb))
       (Uo₀ (paidFocusedCalls (D := D) hb)) hb
-      (paidFocusedCalls (D := D) hb) sel).T.B → ReaderLeaf)
+      (paidFocusedCalls (D := D) hb) sel).T.B)
     {K V R' : Type} [Fintype R'] [Nonempty R']
-    (h : RemainingReaderHypotheses a Q D hb sel leaf K V R') :
+    (h : RemainingReaderHypotheses a Q D hb sel proj K V R') :
     LogReader a Q :=
   let tg := tagInputs2752 D
     (Ut₀ (paidFocusedCalls (D := D) hb))
@@ -462,11 +542,19 @@ def logReaderOfInputs
     (Uo₀ (paidFocusedCalls (D := D) hb))
     low hi domain
     (reader_ft hb) (reader_fs hb) (reader_fb hb) (reader_fo hb)
-    h.rows tg.T tg.rep_tags tg.hu tg.full
-    (panels D tg.T leaf)
+    (reader_rows D
+      (Ut₀ (paidFocusedCalls (D := D) hb))
+      (Us₀ (paidFocusedCalls (D := D) hb))
+      (Ub₀ (paidFocusedCalls (D := D) hb))
+      (Uo₀ (paidFocusedCalls (D := D) hb)))
+    tg.T tg.rep_tags tg.hu tg.full
+    (proj.panels D tg.T)
     (fun b₀ => (boundsOpenOfInputs h b₀).bounds)
     h.transfer
 
+#print axioms reader_rows
+#print axioms TagLeafProjection.panels_service
+#print axioms defaultTagLeafProjection
 #print axioms boundsOpenOfInputs
 #print axioms logReaderOfInputs
 

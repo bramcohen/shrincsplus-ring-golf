@@ -13,7 +13,7 @@
   - **N5b `src/ReaderInstalledTransport2752.lean`**: `matchedMemberTab2752`, `transportedTuple_eq`, `transported_agree`, `transported_attached`, `transported_expanded`, `transported_background`.
   - **N6 `src/SignLogInstalledGridUsableRecord2752.lean`**: `ticket_pos`, `member_mass_pos`, `Template.usable_record`.
   - **N7 `src/ReaderSourceObservation2752.lean`**: `tape_split_add`, `joinTape`, `tapeSplitEquiv`, `joinTape_tail`, `atomLaw_point`, `observation_count`, `observation_count_le`, `suffix_bill`.
-  - **Final assembly `src/Uniform2752ReaderInputs2752.lean`**: `RemainingReaderHypotheses`, `boundsOpenOfInputs`, `logReaderOfInputs` wiring `M1–M5` + `Bridge 1–6` + `N1–N7` into `LogReader a Q`.
+  - **Final assembly `src/Uniform2752ReaderInputs2752.lean`**: discharges `(1) rows` (`1.1.1.9`, `reader_rows` from `b6e722164f`) unconditionally and wires `(4) leaf` (`1.1.1.12`, `TagLeafProjection` + `panels`/`panels_service` from `8b0dacbaa7`), alongside `M1–M5` + `Bridge 1–6` + `N1–N7`, into `LogReader a Q` (`RemainingReaderHypotheses` now contains only `(2)` for `carbon-3` and `(3)` for `carbon-2`).
 
 ## In Progress / Next Step
 - Reported full `bramcohen/neon-2-reader-456` SHA + probes + remaining-hypotheses list to `primary`; waiting on relay inbox for VM build results or next assignment.
