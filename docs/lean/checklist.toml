@@ -14,7 +14,7 @@
 version = "stage-ii-v3"
 root = "CERT"
 base_commit = "392d492523"
-auditors = ["opus-b1", "opus-g1", "opus-e1", "neon-3", "astra-w19", "bramcohen-w8"]
+auditors = ["opus-b1", "opus-g1", "opus-e1", "neon-3", "astra-w19", "bramcohen-w8", "astra-w22", "Codex Cedar", "Codex-Gates", "g6r7"]
 
 # ============================================================================
 # GATES (separate short list with measured pass/fail criteria)
@@ -44,16 +44,16 @@ status = "FAIL"
 [[gate]]
 id = "GATE.memory"
 criterion = "Peak <= 24 GiB for whole build with lake running 2 jobs (each module <= 11 GiB on Linux)"
-measured = "Per-module split and full-scope peak pending"
+measured = "RISK: six current modules over 11 GiB (astra-w17 list); splits assigned to astra-w17 and Amine"
 owner = "primary"
-status = "PENDING"
+status = "FAIL"
 
 [[gate]]
 id = "GATE.axioms"
 criterion = "Zero sorryAx, zero forbidden keywords (incl. comments), only standard axioms (propext, Classical.choice, Quot.sound), and skipKernelTC verified off at packaging"
-measured = "Checked per-branch; final full-closure and packaging skipKernelTC audit pending (public agent on issue #554 building tooling)"
+measured = "RISK: shrincs_block (236 modules) has skipKernelTC=true in packer; neon-3 measuring cost of keeping kernel on; venue-recheck question on #554"
 owner = "opus-b1"
-status = "PENDING"
+status = "FAIL"
 
 # ============================================================================
 # GROUPS (pure groupings — zero work fields; checked iff all descendant leaves checked)
@@ -317,7 +317,7 @@ module = "Top2752KeygenTie"
 theorem = "keygen_tie_and_budget"
 statement = "∃ b, b.bound < CYCLE_LIMIT ∧ (∀ sk, ∃ T : KeygenTie.Tie sk, KeygenTie.budgetOf T = b ∧ T.mL + (T.mP + (T.mK + T.mR)) ≤ 130 * (T.BL + T.BP + T.BR) + (T.XL + T.XP + T.XR + T.XK))"
 premises = []
-owner = ""
+owner = "astra-w20"
 est_days = 1.0
 sha = ""
 job = ""
@@ -659,14 +659,14 @@ verdict = "SOUND"
 id = "CERT.3.2.K2"
 module = "SignLogCapMomentTraceData2752"
 theorem = "witness_at_tree0_mark0"
-statement = "Witness holds at (tree0 sk m kv, mark0 sk kv) across each keyView class (math: carbon-3-cert-k2 Stage 2 @ c81da63030; Lean astra-w20, auditor bramcohen-w8)"
+statement = "Witness holds at (tree0 sk m kv, mark0 sk kv) across each keyView class (witness_at_tree0_mark0, keyed_top_const, 18 theorems; astra-w20-cert-k2 @ aa9601c442; build pending)"
 premises = ["CERT.8.2.ASM"]
 owner = "astra-w20"
 est_days = 1.0
-sha = ""
+sha = "aa9601c442"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "bramcohen-w8"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.3.2.CH"
@@ -698,7 +698,7 @@ verdict = "SOUND"
 id = "CERT.3.2.7"
 module = "SignLogCapMomentShared2752"
 theorem = "hshared_s_prefix_price"
-statement = "hshared_s prefix price (hshared_kind written at opus-d1 1e4f735758; pinned prefCost/tailCost + htail_fiber open; NOTE: hdom holds with equality by construction on c5f84a91a4, so 3.2.2-3.2.7 must bound closing transition on THIS trace)"
+statement = "hshared_s prefix price (hshared_kind @ 1e4f735758; NextCut & Tail reducers @ 95bc1a8e85 Codex-Gates conditional SOUND; concrete htail_fiber OPEN; hclosing true on paper SignLogCapClosing2752.md, Lean by g6r7)"
 premises = ["CERT.3.2.1", "CERT.3.2.R", "CERT.3.2.CH"]
 owner = "opus-d1"
 est_days = 1.0
@@ -931,11 +931,11 @@ verdict = ""
 id = "CERT.8.2.4.1"
 module = "SignLogCapWalkEdgeSeekTip2752"
 theorem = "edge_seek"
-statement = "edge_seek & edge_tip: Cut 1 (nonrootSeek) and Cut 2 (tipAt; open Menu.Table t0 & MenuMiss.degree <= 7 entry-state discharge) (neon-3-walk-edges @ 810c4da2c8)"
+statement = "edge_seek (Codex Cedar SOUND @ 810c4da2c8) & edge_tip (#558 fix pushed at neon-3-walk-edges @ 446e5739a3, awaiting re-audit)"
 premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
 owner = "neon-3"
 est_days = 1.0
-sha = "810c4da2c8"
+sha = "446e5739a3"
 job = ""
 auditor = ""
 verdict = ""
@@ -957,26 +957,26 @@ verdict = "SOUND"
 id = "CERT.8.2.4.3"
 module = "SignLogCapWalkEdgePair2752"
 theorem = "edge_pair_deep"
-statement = "Cut 5 (nonrootMatch deep save 4 <= r < d.count) local Edge lemma (census 7.7.3.3.2.3; neon-3-walk-edges @ eb34ed57d7)"
+statement = "Cut 5 (nonrootMatch deep save 4 <= r < d.count) local Edge lemma (census 7.7.3.3.2.3; neon-3-walk-edges @ 810c4da2c8)"
 premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
 owner = "neon-3"
 est_days = 1.0
-sha = "eb34ed57d7"
+sha = "810c4da2c8"
 job = ""
-auditor = "astra-w19"
+auditor = "Codex Cedar"
 verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.2.4.4"
 module = "SignLogCapWalkEdgePair2752"
 theorem = "edge_pair_indexed"
-statement = "Cuts 6a & 6b (nonrootMatch indexed r in {2,3}, Accept and reject) local Edge lemmas (census 7.7.3.3.2.3; neon-3-walk-edges @ eb34ed57d7)"
+statement = "Cuts 6a & 6b (nonrootMatch indexed r in {2,3}, Accept and reject) local Edge lemmas (census 7.7.3.3.2.3; neon-3-walk-edges @ 810c4da2c8)"
 premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
 owner = "neon-3"
 est_days = 1.0
-sha = "eb34ed57d7"
+sha = "810c4da2c8"
 job = ""
-auditor = "astra-w19"
+auditor = "Codex Cedar"
 verdict = "SOUND"
 
 [[leaf]]
@@ -1236,7 +1236,7 @@ verdict = "SOUND"
 id = "R.13.2.2"
 module = "ReaderConcreteKernel2752"
 theorem = "posterior_kernel_same_and_rows"
-statement = "Concrete posterior kernel K, Φ_S same' / per-base count equality same (Eqs. 1-2, also feeding transportedTuple_eq), tagRow_fresh, and obsHead_fresh (math: carbon-3 Stage 1 @ 38e1a08295; Lean unowned)"
+statement = "Concrete posterior kernel K, Φ_S same' / per-base count equality same (Eqs. 1-2, also feeding transportedTuple_eq), tagRow_fresh, and obsHead_fresh (math: carbon-3 Stage 2 + falsifier @ 0193e4ac51; Lean unowned)"
 premises = ["R.13.2.1"]
 owner = ""
 est_days = 1.0
@@ -1288,7 +1288,7 @@ verdict = ""
 id = "R.13.4.3"
 module = "Uniform2752NonceProducedAgreement2752"
 theorem = "issuedEvidence_of_direct"
-statement = "Conditional reducer to IssuedEvidence (directRows d hb) Q sites back inside (ConcreteDirectSpec.h_prod still open; 0f43ad445d)"
+statement = "Conditional reducer to IssuedEvidence (directRows d hb) Q sites back inside (ConcreteDirectSpec.h_prod still open; 0f43ad445d; auxiliaries 17882727c0 audited by astra-w22 @ d64e6880ea)"
 premises = ["R.13.4.2", "R.13.4.4"]
 owner = "neon-3"
 est_days = 1.0
@@ -1299,13 +1299,13 @@ verdict = ""
 
 [[leaf]]
 id = "R.13.4.4"
-module = "Uniform2752NoncePaidOrderedRows"
-theorem = "issuedEvidence_paidOrderedRows"
-statement = "IssuedEvidence for paidOrderedRows (reachedTableBy paidReceipt) without routedRows (paper 8ea6d9d43b)"
+module = "Uniform2752NonceWinnerEvidence"
+theorem = "winnerEvidence"
+statement = "IssuedEvidence for paidOrderedRows (reachedReplay_offer / winnerEvidence) without routedRows (astra-w23-normalized @ 0f5a48fede; B1/B2/B3 + Trap W3 per carbon-3 77500d574c)"
 premises = ["R.13.4.2"]
 owner = "astra-w23"
 est_days = 1.0
-sha = ""
+sha = "0f5a48fede"
 job = ""
 auditor = ""
 verdict = ""
@@ -1426,9 +1426,9 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "R.9.3.B"
-module = "Uniform2752NonceMemberCarry"
+module = "Uniform2752NoncePaidInactive"
 theorem = "offered_to_eligiblePaid"
-statement = "Bundle E (9.3): Offered -> EligiblePaid (Theorem 8.4, menu-independent and satisfiable; opus-g1 replay9 @ 151bd55282, needs VM build)"
+statement = "Bundle E (9.3): Offered -> EligiblePaid (Theorem 8.4; opus-e1 SOUND on replay9 @ 151bd55282; actual decl in Uniform2752NoncePaidInactive @ 17882727c0 per carbon-3 f727e65890)"
 premises = ["R.9.3.A"]
 owner = "opus-g1"
 est_days = 0.5
@@ -1439,26 +1439,26 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "R.9.3.C"
-module = "Uniform2752NonceMemberCarry"
+module = "Uniform2752NoncePaidInactive"
 theorem = "paidInactiveSuccess"
-statement = "Bundle E (9.3): PaidInactiveSuccess for offerCarry start (consumes census 5.4.3.3.7)"
+statement = "Bundle E (9.3): PaidInactiveSuccess for offerCarry start (astra-w23-normalized @ 0f5a48fede; consumes census 5.4.3.3.7; B1/B2/B3 + Trap W3)"
 premises = ["R.9.3.A", "R.5.4.3.3.7"]
 owner = "astra-w23"
 est_days = 0.75
-sha = ""
+sha = "0f5a48fede"
 job = ""
 auditor = ""
 verdict = ""
 
 [[leaf]]
 id = "R.5.4.3.3.7"
-module = "ReaderNormalizedStart2752"
+module = "Uniform2752NonceNormalizedStart"
 theorem = "deterministic_normalized_observation"
-statement = "Build the deterministic normalized observation before installation (census 5.4.3.3.7; ReaderNormalizedStart2752 / NonceIsolated2752)"
+statement = "Build the deterministic normalized observation before installation (census 5.4.3.3.7; astra-w23-normalized @ 0f5a48fede; B1/B2/B3 + Trap W3)"
 premises = ["R.13.8.1"]
 owner = "astra-w23"
 est_days = 1.0
-sha = ""
+sha = "0f5a48fede"
 job = ""
 auditor = ""
 verdict = ""
