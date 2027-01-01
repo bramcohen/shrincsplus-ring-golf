@@ -182,3 +182,37 @@ Run with `python3 -I -B tools/falsify_cert_k2.py` (`0.152 s` wall-clock, `measur
 - **`K1` (`0.150 s`, PASS)**: Live git/Lean check against `origin/bramcohen/opus-d1-moment-tail` verifying `keyRead`, `keyView`, `transcript`, `keyedView`, `keyView_const`, `keyedView_onClass`, `Witness` (`609051 / 4408522852`), `calls_root`, `Exit.success`, `LivePath`, and `TopReturn2752.Code.finish` (`if x.isSome then 1 else 0`).
 - **`K2` (`0.002 s`, PASS)**: Exhaustive `243`-table × `2`-message verification of `hashOfView_agree` (including adaptive queries outside `D` where both `extend D ∅` hashes return `0` without `keyRead ⊆ D`), `calls(topCall) = calls(Top.root scanFull) ⊆ calls(keygen)`, constancy of `(treeK, markK, live0, fee0)` on every `keyView` class as `SaltWire.seed` and `scanQuery` vary, plus negative ablation proving a pre-`0x1010` non-keygen read breaks `keyView` constancy.
 - **`K3` (`0.000 s`, PASS)**: Exhaustive AST simulation of `LivePath.retarget_fixedSegment` across `.next`, `.closed`, `.steps` (including bundled overshoot past `0x1010` cut off at `LivePath.refl`), `.hash`, and `.weaken` on both top-hit (`x10 = 1`) and top-miss (`x10 = 0`) executions.
+
+---
+
+## 3. Supplier & Checklist Leaf Map for `top_price`, `how`, and `OwnerStart.Walk` (`astra-w20` Query)
+
+Audited against `origin/bramcohen/astra-w20-cert-k2` (`6cfbe92edc`, base `ee2bdc1617`), `origin/bramcohen/opus-b1-term77` (`65082e51bb`, containing `opus-b1-walk-main` `96227071a8` / `49d6ba9366`), and `origin/bramcohen/neon-2-lean-checklist` (`e76dfcb043`):
+
+| Supplier in §2.5 / `6cfbe92edc` | Existing Checklist Leaf or New? | Exact Module, Theorem, and Branch Where the Proof Lives |
+|---|---|---|
+| `hcs` (`CountedSupply`) | **Already on base** (`ee2bdc1617`, census `7.7.3.2`) | `src/SignLogCapLowerSupply2752.lean:34` — `SignerLog.Scan.Offers.lower_supply` (`0` open premises; already wired at `6cfbe92edc:src/SignLogCapMomentKeyedWitness2752.lean:27`). |
+| **`top_price`** (`FixedSegment … (Signer.Entry.treeState z) 609051 o` ending at `pc = 0x1010`) | **No new proof needed** — already proved unconditionally inside **`CERT.8` (`CERT.8.ASM` @ `49d6ba9366`, census `7.7.3.1`)** *(optional `0`-work tracking leaf `CERT.8.2.0` if `checklist.toml` wants an explicit leaf ID)* | **`src/SignLogCapMeterPrice2752.lean:14–27`** on `origin/bramcohen/opus-b1-walk-main` (`96227071a8`) / `origin/bramcohen/opus-b1-term77` (`65082e51bb`, not yet merged into `ee2bdc1617`): `BootProof.tree_price` (`557373` blocks, `6749766421` ordinary cycles, via `BootProof.walk_price` in `src/SignLogCapMeterSegment2752.lean:19`) weakened to **`BootProof.common_price sk m h`** (`609051` blocks, **`7299987591`** ordinary cycles; `0` open premises, standard axioms only). *(Note: `BootProof.paths_of_price` in `src/SignLogIndexedPrice2752.lean:24` is for completeness leaf `CERT.2.5`, not `CERT.3.2` or `CERT.8`.)* |
+| **`how`** (`OwnerWithDecode`) | **Not a separate leaf** — already proved conditionally on base (`ee2bdc1617`, census `7.7.3.3.1`), reducing directly to `OwnerStart.Walk` | **`src/SignLogCapOwnerClose2752.lean:55`** — `Alias29.U2752.LogCap.OwnerStart.owner : Walk z tree h mark i j → OwnerWithDecode z tree h mark i j` (composing `OwnerStart.physical_tight` `807293 / 32881286` in `src/SignLogCapOwnerStart2752.lean:51` + `Walk` `1938936 / 655300207` + `OwnerStart.close` `0 / 84945` in `src/SignLogCapOwnerClose2752.lean:48`; already wired at `6cfbe92edc:src/SignLogCapMomentKeyedWitness2752.lean:28`). |
+| **`OwnerStart.Walk`** | **Existing checklist leaf `CERT.8.2.ASM`** (`SignLogCapTotalTermination2752.walk_at_top_of_edges`, owner: `opus-b1`, census `7.7.3.3.2`) | **`src/SignLogCapTotalTermination2752.lean:31–34`** on `origin/bramcohen/opus-b1-term77` (`65082e51bb`, closing over `CERT.8.2.2`, `CERT.8.2.3.1–4`, and `CERT.8.2.4.1–6`): proves `∀ h x, LogCap.Reserve.WalkAtTop h x`. Add **`"CERT.8.2.ASM"`** to `premises` of **`CERT.3.2.K2`** in `docs/lean/checklist.toml`. |
+
+### Two Integration Must-Matches for `SignLogCapMomentKeyedWitness2752.lean`
+
+1. **Ordinary-cycle parameter `o = 7299987591` (or polymorphic `o : Nat`)**:
+   `BootProof.common_price` (`SignLogCapMeterPrice2752.lean:25`), `LogCap.Reserve.Witness` (`SignLogCapReserveWitness2752.lean:33`), and `LogCap.Reserve.WalkAtTop` (`SignLogCapTotalTermination2752.lean:31`) all use `b = 609051` blocks and **`o = 7299987591`** ordinary cycles (replacing `SignLogCapLocalWitness2752.lean`'s older `4408522852`; `Reserve.entry_with_reserve` gives `Ready z tree h mark 0 0` in `609052` blocks and `7300043125 < CYCLE_LIMIT` ordinary cycles). Downstream `CERT.3.2.R` (`FixedSegment.reach` in `src/SignLogCapMomentReach2752.lean:26`) depends **only** on `b = 609051` and ignores `o`. Making `o : Nat` polymorphic in `witness_at_tree0_mark0_of_suppliers` (and instantiating `o := 7299987591` once `SignLogCapMeterPrice2752` + `SignLogCapReserveWitness2752` merge) avoids any `4408522852` vs `7299987591` mismatch.
+2. **Feed the retargeted `PackedTopBack` segment into `Reserve.WalkAtTop` (`CERT.8.2.ASM`)**:
+   In `SignLogCapTotalTermination2752.lean:31–34`, `CERT.8.2.ASM` proves:
+   ```lean
+   def WalkAtTop (h : Hash) (x : ShrincsGolf.Input sub.sizes .sign) : Prop :=
+     ∀ tree mark, FixedSegment image h (PackedTopBack (initialState sub .sign x) tree mark)
+         (Signer.Entry.treeState (initialState sub .sign x)) 609051 7299987591 →
+       ∀ i j, OwnerStart.Walk (initialState sub .sign x) tree h mark i j
+   ```
+   Notice `WalkAtTop` requires the `FixedSegment … (PackedTopBack z tree mark) … 609051 7299987591` hypothesis! Because `LivePath.retarget_fixedSegment` produces `top_seg : FixedSegment SignerLog.image (hashOf x) (PackedTopBack z (treeK sk x) (markK sk x)) (Signer.Entry.treeState z) 609051 7299987591` **first** from `BootProof.common_price`, `witness_at_tree0_mark0_of_suppliers` should accept:
+   ```lean
+   (owner_walk : ∀ tree mark,
+     FixedSegment SignerLog.image (hashOf x) (PackedTopBack z tree mark)
+       (Signer.Entry.treeState z) 609051 o →
+     ∀ i j, OwnerStart.Walk z tree (hashOf x) mark i j)
+   ```
+   and invoke `fun i j => OwnerStart.owner (owner_walk (treeK sk x) (markK sk x) top_seg i j)`, matching `Reserve.WalkAtTop` (`CERT.8.2.ASM`) verbatim.
