@@ -74,3 +74,7 @@ splits the load index at 10 and 20 to prove `certificate_final_rows`.
 Both L.1 and L.2 use this result. The resulting `certificate_of_final_rows`
 has only price, reader, joint and walk as gaps. This probe requires the
 excluded tables described above. The smaller probe remains available.
+
+L.4.ASM is the fourth field in the `LowInputs` constructor in the smaller
+probe. The full-table probe passes through that constructor. Neither
+signature requires an extra late estimate.
