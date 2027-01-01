@@ -2899,3 +2899,8 @@ missing = "Requires the owner and landing trees and planned inventory."
 [IssuedRoots2752]
 note = "IssuedRoots2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[PairedHighFast2752]
+note = "PairedHighFast2752.md"
+line_count = 4
+sha256 = "68105b73e3215ab8b905c1df3e88414c20731dbf84e7e4d0e3c1fcb0257caf8c"
