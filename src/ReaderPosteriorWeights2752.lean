@@ -96,6 +96,90 @@ theorem posteriorWt_sum_one (dec : BitVec 256 → Option Answer)
   rw [← Fintype.prod_sum (posteriorFactor dec words)]
   simp only [posteriorFactor_sum_one, Finset.prod_const_one]
 
+private def posteriorOptionWt (live : Bool) (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) : Option FibTab → ℚ
+  | none => if live then 0 else 1
+  | some fib => if live then posteriorWt dec words fib else 0
+
+private theorem posteriorOptionWt_nonneg (live : Bool) (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) (fiber : Option FibTab) :
+    0 ≤ posteriorOptionWt live dec words fiber := by
+  cases live <;> cases fiber <;> simp [posteriorOptionWt, posteriorWt_nonneg]
+
+private theorem posteriorOptionWt_sum_one (live : Bool) (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) :
+    (∑ fiber : Option FibTab, posteriorOptionWt live dec words fiber) = 1 := by
+  rw [Fintype.sum_option]
+  cases live <;> simp [posteriorOptionWt, posteriorWt_sum_one]
+
+section Product
+variable {S A K X : Type} [Fintype S] [Fintype A] [Fintype K] [Fintype X]
+
+def posteriorProductWt (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256)
+    (x : S × A × K × X × Option FibTab) : ℚ :=
+  ((Fintype.card S : ℚ) * (Fintype.card A : ℚ) *
+    (Fintype.card K : ℚ) * (Fintype.card X : ℚ))⁻¹ *
+  posteriorOptionWt (U x.1) (dec x.1) words x.2.2.2.2
+
+theorem posteriorProductWt_nonneg (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256)
+    (x : S × A × K × X × Option FibTab) :
+    0 ≤ posteriorProductWt U dec words x := by
+  unfold posteriorProductWt
+  exact mul_nonneg (by positivity) (posteriorOptionWt_nonneg _ _ _ _)
+
+variable [Nonempty S] [Nonempty A] [Nonempty K] [Nonempty X]
+
+theorem posteriorProductWt_seed_salt_mass (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) (seed : S) (salt : A) :
+    (∑ x : K × X × Option FibTab,
+      posteriorProductWt U dec words (seed, salt, x.1, x.2.1, x.2.2)) =
+      ((Fintype.card S : ℚ) * (Fintype.card A : ℚ))⁻¹ := by
+  have hs : (Fintype.card S : ℚ) ≠ 0 := by positivity
+  have ha : (Fintype.card A : ℚ) ≠ 0 := by positivity
+  have hk : (Fintype.card K : ℚ) ≠ 0 := by positivity
+  have hx : (Fintype.card X : ℚ) ≠ 0 := by positivity
+  simp_rw [Fintype.sum_prod_type]
+  simp only [posteriorProductWt]
+  rw [show (∑ fiber : Option FibTab,
+      ((Fintype.card S : ℚ) * (Fintype.card A : ℚ) *
+        (Fintype.card K : ℚ) * (Fintype.card X : ℚ))⁻¹ *
+        posteriorOptionWt (U seed) (dec seed) words fiber) =
+      ((Fintype.card S : ℚ) * (Fintype.card A : ℚ) *
+        (Fintype.card K : ℚ) * (Fintype.card X : ℚ))⁻¹ by
+    rw [← Finset.mul_sum, posteriorOptionWt_sum_one, mul_one]]
+  simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
+  field_simp [hs, ha, hk, hx] <;> ring
+
+omit [Nonempty K] [Nonempty X] in
+private theorem posterior_seed_salt_sum :
+    (∑ _ : S, ∑ _ : A, ((Fintype.card S : ℚ) * (Fintype.card A : ℚ))⁻¹) = 1 := by
+  have hs : (Fintype.card S : ℚ) ≠ 0 := by positivity
+  have ha : (Fintype.card A : ℚ) ≠ 0 := by positivity
+  simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
+  field_simp [hs, ha] <;> ring
+
+theorem posteriorProductWt_sum_one (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) :
+    (∑ x : S × A × K × X × Option FibTab,
+      posteriorProductWt U dec words x) = 1 := by
+  calc
+    _ = ∑ seed : S, ∑ salt : A, ∑ x : K × X × Option FibTab,
+        posteriorProductWt U dec words (seed, salt, x.1, x.2.1, x.2.2) := by
+      rw [Fintype.sum_prod_type]
+      refine Finset.sum_congr rfl fun seed _ => ?_
+      rw [Fintype.sum_prod_type] <;> rfl
+    _ = 1 := by
+      simp_rw [posteriorProductWt_seed_salt_mass]
+      exact posterior_seed_salt_sum
+
+end Product
+
 #print axioms unifFiberWt_nonneg
 #print axioms unifFiberWt_sum_one
 #print axioms sfWeight_nonneg
@@ -103,5 +187,8 @@ theorem posteriorWt_sum_one (dec : BitVec 256 → Option Answer)
 #print axioms sfDraw
 #print axioms posteriorWt_nonneg
 #print axioms posteriorWt_sum_one
+#print axioms posteriorProductWt_nonneg
+#print axioms posteriorProductWt_seed_salt_mass
+#print axioms posteriorProductWt_sum_one
 end
 end Uniform2752.Reader.ConcreteKernel
