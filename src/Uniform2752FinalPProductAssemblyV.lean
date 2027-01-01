@@ -169,22 +169,22 @@ end Short2755.Primary.RootGame.Alias29.Reentry
 
 namespace Uniform2754.ChainDetailed
 open Finset Short2755.Primary.RootGame.Alias29
-open Reentry Contacts Batch ChainCompact.Page.Dataset
+open Reentry Contacts Batch
 open scoped Classical
 noncomputable section
 set_option maxHeartbeats 4400000
 set_option maxRecDepth 20000
 
 def qMeanSV (A : Set (Fin 3 × Fin 28)) (D : ∀ k i, (k,i) ∉ A → CellDataV k i) : Rates :=
-  fun k i => if h : (k,i) ∈ A then alMean k i
+  fun k i => if h : (k,i) ∈ A then ScalarStore.mean k i
     else repairRate k i + Load.unitCap k * (D k i h).meanRoot
 
 def qFeeSV (A : Set (Fin 3 × Fin 28)) (D : ∀ k i, (k,i) ∉ A → CellDataV k i) : Rates :=
-  fun k i => if h : (k,i) ∈ A then alFee k i
+  fun k i => if h : (k,i) ∈ A then ScalarStore.fee k i
     else repairRate k i + Load.unitCap k * (D k i h).feeRoot
 
 def quoteDiagSV (A : Set (Fin 3 × Fin 28)) (D : ∀ k i, (k,i) ∉ A → CellDataV k i) : Rates :=
-  fun k i => if h : (k,i) ∈ A then alDiag k i else Load.unitCap k * (D k i h).diagRoot
+  fun k i => if h : (k,i) ∈ A then ScalarStore.diag k i else Load.unitCap k * (D k i h).diagRoot
 
 theorem tables_of_receipts_storeV (A : Set (Fin 3 × Fin 28))
     (D : ∀ k i, (k,i) ∉ A → CellDataV k i) :
@@ -195,19 +195,29 @@ theorem tables_of_receipts_storeV (A : Set (Fin 3 × Fin 28))
   · intro k i
     unfold qMeanSV
     by_cases hA : (k,i) ∈ A
-    · rw [dif_pos hA]; exact aligned_mean k i
+    · rw [dif_pos hA]; exact (ScalarCell.scalarCell k i).bounds.1
     · rw [dif_neg hA]; exact (D k i hA).bounds.1
   · intro k i
     unfold qFeeSV
     by_cases hA : (k,i) ∈ A
-    · rw [dif_pos hA]; exact aligned_fee k i
+    · rw [dif_pos hA]; exact (ScalarCell.scalarCell k i).bounds.2.1
     · rw [dif_neg hA]; exact (D k i hA).bounds.2.1
   · intro k i
     unfold quoteDiagSV
     by_cases hA : (k,i) ∈ A
-    · rw [dif_pos hA]; exact cellDiag_aligned_main k i
+    · rw [dif_pos hA]; exact (ScalarCell.scalarCell k i).bounds.2.2
     · rw [dif_neg hA]; exact (D k i hA).bounds.2.2
 
+theorem quotes_empty (D : ∀ k i, (k,i) ∉ (∅ : Set (Fin 3 × Fin 28)) → CellDataV k i)
+    (k : Fin 3) (i : Fin 28) (h : (k,i) ∉ (∅ : Set (Fin 3 × Fin 28))) :
+    qMeanSV ∅ D k i = repairRate k i + Load.unitCap k * (D k i h).meanRoot ∧
+    qFeeSV ∅ D k i = repairRate k i + Load.unitCap k * (D k i h).feeRoot ∧
+    quoteDiagSV ∅ D k i = Load.unitCap k * (D k i h).diagRoot := by
+  unfold qMeanSV qFeeSV quoteDiagSV
+  rw [dif_neg h, dif_neg h, dif_neg h]
+  exact ⟨rfl, rfl, rfl⟩
+
+#print axioms quotes_empty
 #print axioms tables_of_receipts_storeV
 end
 end Uniform2754.ChainDetailed

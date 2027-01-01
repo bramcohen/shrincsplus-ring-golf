@@ -1,4 +1,4 @@
-import Uniform2754SmallBase
+import Uniform2754SmallSeed
 namespace Uniform2754.Small.Packed.Profile
 open Finset Alias29.Radix
 set_option maxHeartbeats 2000000

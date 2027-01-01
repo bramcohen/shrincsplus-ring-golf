@@ -58,8 +58,8 @@ private theorem attached_keep (hit : AttachedEntry entry q s u n b a p)
 
 theorem begin_requests_framed (support : ∀ x, A x → Retained x)
     (live : Live entry q mark inv (n+1) (b+1) st s)
-    (input : ShrincsGolf.Input images2752.sizes .sign)
-    (high : Stores.Menu.High (initialState images2752 .sign input) s)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (high : Stores.Menu.High (initialState legacy2752 .sign input) s)
     (select : Digest.select mark st.1 a = some p)
     (pay : Paying s t (2^25 - (n+1)) a p)
     (heap : HT3.Children s) :
@@ -85,8 +85,8 @@ theorem begin_requests_framed (support : ∀ x, A x → Retained x)
 
 theorem begin_requests (support : ∀ x, A x → Retained x)
     (live : Live entry q mark inv (n+1) (b+1) st s)
-    (input : ShrincsGolf.Input images2752.sizes .sign)
-    (high : Stores.Menu.High (initialState images2752 .sign input) s)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (high : Stores.Menu.High (initialState legacy2752 .sign input) s)
     (select : Digest.select mark st.1 a = some p)
     (pay : Paying s t (2^25 - (n+1)) a p)
     (heap : HT3.Children s) :

@@ -1,4 +1,4 @@
-import Uniform2754PairedHighRun
+import Uniform2754PairedHighGen
 namespace Alias29.PairLite.Tape.P2Kernel
 set_option maxHeartbeats 260000000
 set_option maxRecDepth 76000

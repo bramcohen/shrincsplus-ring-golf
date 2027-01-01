@@ -1,4 +1,4 @@
-import Alias29PortPairTab
+import Alias29PortPairNew
 import Alias29PortPairStop
 
 /-! The pair law for 4, 8 and 16 residues, in the form the cost recursion needs. -/

@@ -1,6 +1,9 @@
 # Contributing
 
-- Start at [docs/CHECKLIST.md](docs/CHECKLIST.md) and follow its "How to work on this" section: update
+To point AI agents at this project, give them the prompt in
+[docs/CONTRIBUTING_AGENTS.md](docs/CONTRIBUTING_AGENTS.md).
+
+- Start at [docs/CHECKLIST.md](docs/CHECKLIST.md) and follow its "Maintaining this checklist" section: update
   the document that describes a change in the same commit, and send new to-do items to the project
   lead through the coordination issue rather than adding them to the checklist.
 - Work on a branch or a fork and open a pull request against `main`.

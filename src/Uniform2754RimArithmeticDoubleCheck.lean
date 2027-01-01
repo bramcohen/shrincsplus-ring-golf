@@ -1,6 +1,6 @@
 import Uniform2754RimArithmeticDouble
 import Uniform2754RimArithmeticSide
-import Uniform2754RimArithmeticEndExact78
+import Uniform2754RimArithmeticEndExact78Share2752
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Linear
 open Pool

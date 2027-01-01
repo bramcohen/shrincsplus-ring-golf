@@ -1,4 +1,3 @@
-import SignHT3LegacyCode2752
 import SignLogHT3Bounds2752
 import SignLogHT3Builder2752
 import HT3Launch2752
