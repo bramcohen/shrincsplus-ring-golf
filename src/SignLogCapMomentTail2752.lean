@@ -506,12 +506,12 @@ theorem htail_concrete (N : ℕ) (V : (D → BitVec 256) → ℝ) (R v Yout Y : 
   have key := Chain.tail_fiber_sets
     (Chain.stageObs (runC sk top m i r0) (obsC sk top m i r0) (e0C sk top m i tree0 mark0 st)
       (StopC sk m i tree0 mark0 j Next) 0) r0 Ev
-    (fun g => R ^ (feeAt sub sk (keyedView tree0 top) (keyedView mark0 top) (i + 1) ((m, g) : Sample D) -
-      (runC sk top m i r0 g (e0C sk top m i tree0 mark0 st g)).1.compressions) * V g)
-    (Chain.back N A f v Yout 0) Y (fun c => by convert hchain c)
+    (fun g => R ^ tailCost sk (keyedView tree0 top) (keyedView mark0 top) st i ((m, g) : Sample D) * V g)
+    (Chain.back N A f v Yout 0) Y (fun c => by
+      convert hchain c using 5
+      exact tailCost_eq sk top m i r0 tree0 mark0 st _)
     (Chain.back_nonneg hA hf hv hY 0) hYb hEv d
-  convert key using 4 with g
-  rw [tailCost_eq sk top m i r0 tree0 mark0 st g]
+  exact key
 
 #print axioms runAt_stable
 #print axioms runOpen_down
