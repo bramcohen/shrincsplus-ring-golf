@@ -292,44 +292,18 @@ def render_load_data(data: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def render_load_check(data: dict) -> str:
-    q = data["q"]
-    slots = data["slots"]
-    rates_all = data["rates_all"]
-
-    by_r: dict[int, list[tuple[int, int, int]]] = {r: [] for r in rates_all}
-    for s_idx, (r, first, fidx) in enumerate(slots):
-        by_r[r].append((s_idx, first, fidx))
-
-    rate_spec_lines = []
-    for r in rates_all:
-        ms = ", ".join(f"({s_idx}, {first})" for s_idx, first, _ in by_r[r])
-        es = ", ".join(f"({s_idx}, {first}, fronts.getD {fidx} 0)" for s_idx, first, fidx in by_r[r])
-        rate_spec_lines.append(f"    ({r}, [{ms}], [{es}])")
-    rate_specs_str = ",\n".join(rate_spec_lines)
-
-    slot_table_lines = [f"    ({r}, {first}, fronts.getD {fidx} 0)" for (r, first, fidx) in slots]
-    slot_table_str = ",\n".join(slot_table_lines)
-
-    rf_to_slot = data["rf_to_slot"]
+def _format_load_check(q: int, rates_all: list[int], slots: list[tuple[int, int, int]],
+                       slot_of_ej_rows: list[list[list[int]]]) -> str:
+    rates_str = ",".join(str(r) for r in rates_all)
+    slot_spec_str = ",".join(f"({r},{first},{fidx})" for (r, first, fidx) in slots)
     slot_of_ej_blocks = []
     for k in (0, 1, 2):
-        slot_by_ej = data["cells"][k]["slot_by_ej"]
-        rows = ",\n      ".join(
-            "[" + ", ".join(str(rf_to_slot[slot_by_ej[(e, j)]]) for j in range(36)) + "]"
-            for e in ENDPOINTS
+        rows = ",\n    ".join(
+            "[" + ",".join(str(x) for x in row) + "]"
+            for row in slot_of_ej_rows[k]
         )
-        slot_of_ej_blocks.append(f"  | {k if k < 2 else '_'} =>\n    [\n      {rows}\n    ]")
+        slot_of_ej_blocks.append(f"  | {k if k < 2 else '_'} => [\n    {rows}\n  ]")
     slot_of_ej_str = "\n".join(slot_of_ej_blocks)
-
-    slot_cases = []
-    for s_idx, (r, first, fidx) in enumerate(slots):
-        slot_cases.append(
-            f"  · exact CheckFrontFast.rate_slot_bound_fast {q} capsQ slotSplits rateSpecs front_ok "
-            f"{r} _ _ (by decide) {s_idx} {first} (fronts.getD {fidx} 0) (by decide) (by decide) (by omega) "
-            f"Contacts.Sieve.Small.FirstBooks.Q{q}.K caps_K z hz"
-        )
-    slot_cases_str = "\n".join(slot_cases)
 
     return f"""import Uniform2752S1bLoad{q}Data
 
@@ -338,7 +312,6 @@ covering all `3` widths `k = 0, 1, 2`, `8` endpoints, and `36` dates `j < 36`). 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Load{q}
 open Finset FirstCover Contacts Batch MiddleBand
 open _root_.Short2755.Primary.RootGame.Alias29.Paths
-open Uniform2752InteriorBandSieveUpperRef
 open Short2755.Primary.RootGame.Alias29.Reentry.LargePort
 open Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b
 open Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Fast
@@ -348,17 +321,15 @@ set_option Elab.async false
 set_option maxHeartbeats 0
 set_option maxRecDepth 200000
 
-private def endpointsList : List Nat := [1, 2, 3, 5, 8, 13, 20, 33]
+private def ratesList : List Nat := [{rates_str}]
 
-private def rateSpecs : List (Nat × List (Nat × Nat) × List (Nat × Nat × Nat)) :=
-  [
-{rate_specs_str}
-  ]
+private def slotSpec : List (Nat × Nat × Nat) := [{slot_spec_str}]
 
 private def slotTable : List (Nat × Nat × Nat) :=
-  [
-{slot_table_str}
-  ]
+  slotSpec.map fun p => (p.1, p.2.1, fronts.getD p.2.2 0)
+
+private def rateSpecs : List (Nat × List (Nat × Nat) × List (Nat × Nat × Nat)) :=
+  CheckLoadFast.buildRateSpecs ratesList slotTable
 
 private def slotOfEJ (k : Fin 3) : List (List Nat) :=
   match k.val with
@@ -371,100 +342,25 @@ theorem front_ok : CheckFrontFast.checkFrontLoad {q} capsQ slotSplits rateSpecs 
 /-- Hoisted decl 2/4: all `3 × 8` `(k, e)` selection checks (0 `SelTab` files). -/
 theorem sel_ok :
     CheckSelFast.checkSelLoad {q} Wave.cap{q} Contacts.Sieve.Small.FirstBooks.Q{q}.u
-      Contacts.Sieve.Small.FirstBooks.Q{q}.d cellDataOf endpointsList = true := by
+      Contacts.Sieve.Small.FirstBooks.Q{q}.d cellDataOf CheckLoadFast.endpointsList = true := by
   decide +kernel
 
 /-- Hoisted decl 3/4: all `3 × 8` `(k, e)` transport checks. -/
-theorem trans_ok : CheckTransFast.checkTransLoad {q} cellDataOf endpointsList = true := by
+theorem trans_ok : CheckTransFast.checkTransLoad {q} cellDataOf CheckLoadFast.endpointsList = true := by
   decide +kernel
-
-private def checkDispatch : Bool :=
-  (List.finRange 3).all fun k =>
-    (List.range 8).all fun ei =>
-      let e := endpointsList.getD ei 0
-      (List.range 36).all fun j =>
-        let s := ((slotOfEJ k).getD ei []).getD j 0
-        let entry := slotTable.getD s (0, 0, 0)
-        decide (s < {len(slots)}) &&
-        decide (entry.1 = (cellDataOf k).firstRate e j false) &&
-        decide (entry.2.1 = min (6 - k.val - j) 2) &&
-        decide (entry.2.2 = ((cellDataOf k).rates e j false).fronts) &&
-        (!(decide (5 - k.val ≤ j)) ||
-          (List.range 7).all fun z =>
-            decide ((upperRef {q} ((cellDataOf k).firstRate e j true) (6 - k.val - j) true (fun _ => 0)).getD z 0 ≤
-              FirstCover.Rank.Packed.Raw.read ((cellDataOf k).rates e j true).fronts 225 z))
 
 /-- Hoisted decl 4/4: all `3 × 8 × 36` concrete budgets, sides, caps, and front dispatch. -/
 theorem concrete_and_dispatch_ok :
-    CheckConcreteFast.checkConcreteLoad {q} cellDataOf earlyOf middleOf endpointsList &&
-      checkDispatch = true := by
+    (CheckConcreteFast.checkConcreteLoad {q} cellDataOf earlyOf middleOf CheckLoadFast.endpointsList &&
+      CheckLoadFast.slotsMatchRates slotTable rateSpecs) &&
+      CheckLoadFast.checkDispatchLoad {q} cellDataOf slotTable slotOfEJ = true := by
   decide +kernel
-
-private theorem slot_bound (s : Nat) (hs : s < {len(slots)}) (z : Nat) (hz : z < 7) :
-    let entry := slotTable.getD s (0, 0, 0)
-    ((sieveRef {q} entry.1 Contacts.Sieve.Small.FirstBooks.Q{q}.K).getD entry.2.1 []).getD z 0 ≤
-      FirstCover.Rank.Packed.Raw.read entry.2.2 225 z := by
-  interval_cases s
-{slot_cases_str}
-
-private theorem endpoints_mem (k : Fin 3) (e : ℕ)
-    (he : e ∈ MiddleBand.endpoints false (fourth k {q})) : e ∈ endpointsList := by
-  have h : e ∈ ({{1, 2, 3, 5, 8, 13, 20, 33}} : Finset ℕ) := by
-    have hEq : MiddleBand.endpoints false (fourth k {q}) = ({{1, 2, 3, 5, 8, 13, 20, 33}} : Finset ℕ) := by
-      fin_cases k <;> decide +kernel
-    rwa [hEq] at he
-  simp only [mem_insert, mem_singleton] at h
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
 
 theorem tables_all (k : Fin 3) :
     (cellDataOf k).Tables k {q} Wave.cap{q} Contacts.Sieve.Small.FirstBooks.Q{q}.u
-      Contacts.Sieve.Small.FirstBooks.Q{q}.d (earlyOf k) (middleOf k) := by
-  have hcd := Bool.and_eq_true_iff.mp concrete_and_dispatch_ok
-  have hconc := CheckConcreteFast.concrete_of_load hcd.1 k
-  have hdisp := hcd.2
-  refine
-    {{ wave_valid := wave_valid
-       cyclic_book := cyclic_book
-       words := words_complete
-       side := fun e he j hj b hb => (hconc.2.2 e (endpoints_mem k e he) j hj b hb).1
-       front := fun e he j hj b hb => ?_
-       middle := fun e he j hj b hb s hjs hs =>
-         CheckSelFast.selection_of_load sel_ok k (endpoints_mem k e he) hj hb hjs hs
-       transport := fun e he j hj b hb =>
-         CheckTransFast.transport_of_load trans_ok k (endpoints_mem k e he) hj hb
-       budget_early := fun e he j hj b hb => by
-         have hc := hconc.2.2 e (endpoints_mem k e he) j (hj.trans (by decide)) b hb
-         simpa [hj] using And.intro hc.2.1 hc.2.2
-       budget_middle := fun e he j hlo hhi b hb => by
-         have hc := hconc.2.2 e (endpoints_mem k e he) j hhi b hb
-         have hn : ¬ j < 26 := by omega
-         simpa [hn] using And.intro hc.2.1 hc.2.2
-       early_cap := hconc.1
-       middle_cap := hconc.2.1 }}
-  intro i
-  have hm := endpoints_mem k e he
-  rcases List.mem_iff_getElem.mp hm with ⟨ei, hei8, rfl⟩
-  have h1 := List.all_eq_true.mp hdisp k (List.mem_finRange k)
-  have h2 := List.all_eq_true.mp h1 ei (List.mem_range.mpr hei8)
-  have h3 := List.all_eq_true.mp h2 j (List.mem_range.mpr hj)
-  have heEq : endpointsList.getD ei 0 = endpointsList[ei] := by
-    simp [List.getD_eq_getElem?_getD, hei8]
-  rw [heEq] at h3
-  simp only [Bool.and_eq_true] at h3
-  obtain ⟨⟨⟨⟨hs, hr⟩, hf⟩, hfw⟩, htrue⟩ := h3
-  change (upperRef {q} ((cellDataOf k).firstRate endpointsList[ei] j b) (6 - k.val - j) b
-    Contacts.Sieve.Small.FirstBooks.Q{q}.K).getD i.val 0 ≤
-    FirstCover.Rank.Packed.Raw.read ((cellDataOf k).rates endpointsList[ei] j b).fronts 225 i.val
-  cases b
-  · have hsb := slot_bound (((slotOfEJ k).getD ei []).getD j 0) (of_decide_eq_true hs) i.val i.isLt
-    dsimp only at hsb
-    rw [of_decide_eq_true hr, of_decide_eq_true hf, of_decide_eq_true hfw] at hsb
-    simpa [upperRef] using hsb
-  · have hjlo : 5 - k.val ≤ j := by
-      unfold FirstCover.supported at hb
-      simp at hb; omega
-    simp only [hjlo, decide_true, Bool.not_true, Bool.false_or] at htrue
-    exact of_decide_eq_true (List.all_eq_true.mp htrue i.val (List.mem_range.mpr i.isLt))
+      Contacts.Sieve.Small.FirstBooks.Q{q}.d (earlyOf k) (middleOf k) :=
+  CheckLoadFast.tables_of_load caps_K wave_valid cyclic_book words_complete
+    front_ok sel_ok trans_ok concrete_and_dispatch_ok k (by fin_cases k <;> decide +kernel)
 
 theorem first_retained (k : Fin 3) :
     W k {q} * ((∑ j ∈ range 26, prob {q} (fun a r =>
@@ -487,6 +383,21 @@ theorem middle_retained (k : Fin 3) :
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Load{q}
 """
+
+
+def render_load_check(data: dict) -> str:
+    q = data["q"]
+    slots = data["slots"]
+    rates_all = data["rates_all"]
+    rf_to_slot = data["rf_to_slot"]
+    slot_of_ej_rows = [
+        [
+            [rf_to_slot[data["cells"][k]["slot_by_ej"][(e, j)]] for j in range(36)]
+            for e in ENDPOINTS
+        ]
+        for k in (0, 1, 2)
+    ]
+    return _format_load_check(q, rates_all, slots, slot_of_ej_rows)
 
 
 def render_all_assembly(qs: list[int]) -> str:

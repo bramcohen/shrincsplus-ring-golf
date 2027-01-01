@@ -432,10 +432,164 @@ theorem concrete_of_load {q : ℕ} {D : Fin 3 → CellData}
 
 end CheckConcreteFast
 
+/-! ### 4. Parameterized load-slab assembly (factors all 17 `Uniform2752S1bLoad*` proofs) -/
+
+namespace CheckLoadFast
+open Finset FirstCover FirstCover.Rank.Packed FirstCover.Rank.Packed.S1b Retained.Compact
+open Contacts Batch MiddleBand
+open _root_.Short2755.Primary.RootGame.Alias29.Paths
+open Uniform2752InteriorBandSieveUpperRef
+open Short2755.Primary.RootGame.Alias29.Reentry.LargePort
+open Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b
+
+def endpointsList : List Nat := [1, 2, 3, 5, 8, 13, 20, 33]
+
+private def idxSlots : Nat → List (Nat × Nat × Nat) → List (Nat × Nat × Nat × Nat)
+  | _, [] => []
+  | i, (r, f, w) :: rest => (i, r, f, w) :: idxSlots (i + 1) rest
+
+def buildRateSpecs (rates : List Nat) (slotTable : List (Nat × Nat × Nat)) :
+    List (Nat × List (Nat × Nat) × List (Nat × Nat × Nat)) :=
+  let indexed := idxSlots 0 slotTable
+  rates.map fun r =>
+    let grp := indexed.filter fun p => p.2.1 == r
+    (r, grp.map fun p => (p.1, p.2.2.1), grp.map fun p => (p.1, p.2.2.1, p.2.2.2))
+
+def slotsMatchRates (slotTable : List (Nat × Nat × Nat))
+    (rates : List (Nat × List (Nat × Nat) × List (Nat × Nat × Nat))) : Bool :=
+  (List.range slotTable.length).all fun s =>
+    let entry := slotTable.getD s (0, 0, 0)
+    decide (entry.2.1 < 3) &&
+    rates.any fun re =>
+      decide (re.1 = entry.1) &&
+      re.2.1.contains (s, entry.2.1) &&
+      re.2.2.contains (s, entry.2.1, entry.2.2)
+
+theorem slot_bound_of_match (q : Nat) (caps : List Nat)
+    (slotSplits : List (List Splits))
+    (slotTable : List (Nat × Nat × Nat))
+    (rates : List (Nat × List (Nat × Nat) × List (Nat × Nat × Nat)))
+    (hok : CheckFrontFast.checkFrontLoad q caps slotSplits rates = true)
+    (hmatch : slotsMatchRates slotTable rates = true)
+    (K : Nat → Nat) (hK : capsOf q K = caps)
+    (s : Nat) (hs : s < slotTable.length) (z : Nat) (hz : z < 7) :
+    let entry := slotTable.getD s (0, 0, 0)
+    ((sieveRef q entry.1 K).getD entry.2.1 []).getD z 0 ≤
+      FirstCover.Rank.Packed.Raw.read entry.2.2 225 z := by
+  unfold slotsMatchRates at hmatch
+  have h1 := List.all_eq_true.mp hmatch s (List.mem_range.mpr hs)
+  rw [Bool.and_eq_true] at h1
+  obtain ⟨hf, hany⟩ := h1
+  rcases List.any_eq_true.mp hany with ⟨⟨r, mSlots, eSlots⟩, hmem, hcond⟩
+  rw [Bool.and_eq_true, Bool.and_eq_true] at hcond
+  obtain ⟨⟨hr, hm⟩, he⟩ := hcond
+  have hreq : r = (slotTable.getD s (0, 0, 0)).1 := of_decide_eq_true hr
+  dsimp only
+  rw [← hreq]
+  exact CheckFrontFast.rate_slot_bound_fast q caps slotSplits rates hok r mSlots eSlots hmem
+    s (slotTable.getD s (0, 0, 0)).2.1 (slotTable.getD s (0, 0, 0)).2.2
+    (List.contains_iff_mem.mp hm) (List.contains_iff_mem.mp he)
+    (of_decide_eq_true hf) K hK z hz
+
+def checkDispatchLoad (q : Nat) (D : Fin 3 → CellData)
+    (slotTable : List (Nat × Nat × Nat)) (slotOfEJ : Fin 3 → List (List Nat)) : Bool :=
+  (List.finRange 3).all fun k =>
+    (List.range 8).all fun ei =>
+      let e := endpointsList.getD ei 0
+      (List.range 36).all fun j =>
+        let s := ((slotOfEJ k).getD ei []).getD j 0
+        let entry := slotTable.getD s (0, 0, 0)
+        decide (s < slotTable.length) &&
+        decide (entry.1 = (D k).firstRate e j false) &&
+        decide (entry.2.1 = min (6 - k.val - j) 2) &&
+        decide (entry.2.2 = ((D k).rates e j false).fronts) &&
+        (!(decide (5 - k.val ≤ j)) ||
+          (List.range 7).all fun z =>
+            decide ((upperRef q ((D k).firstRate e j true) (6 - k.val - j) true (fun _ => 0)).getD z 0 ≤
+              FirstCover.Rank.Packed.Raw.read ((D k).rates e j true).fronts 225 z))
+
+private theorem endpoints_mem_of_eq {k : Fin 3} {q e : ℕ}
+    (hEq : MiddleBand.endpoints false (fourth k q) = ({1, 2, 3, 5, 8, 13, 20, 33} : Finset ℕ))
+    (he : e ∈ MiddleBand.endpoints false (fourth k q)) : e ∈ endpointsList := by
+  rw [hEq] at he
+  simp only [mem_insert, mem_singleton] at he
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+theorem tables_of_load {q z u d : ℕ} {K : ℕ → ℕ} {capsQ : List ℕ}
+    {slotSplits : List (List Splits)}
+    {slotTable : List (Nat × Nat × Nat)}
+    {rates : List (Nat × List (Nat × Nat) × List (Nat × Nat × Nat))}
+    {slotOfEJ : Fin 3 → List (List ℕ)}
+    {D : Fin 3 → CellData} {early middle : Fin 3 → List Item}
+    (hK : capsOf q K = capsQ)
+    (hwave : Wave.valid q z)
+    (hbook : Wave.Cyclic.Book q z u d)
+    (hwords : ∀ s < 36, Sieve.Later.Words.complete TK q ((Wave.coverage q z u d).getD s 0) = true)
+    (hfront : CheckFrontFast.checkFrontLoad q capsQ slotSplits rates = true)
+    (hsel : CheckSelFast.checkSelLoad q z u d D endpointsList = true)
+    (htrans : CheckTransFast.checkTransLoad q D endpointsList = true)
+    (hcd : (CheckConcreteFast.checkConcreteLoad q D early middle endpointsList &&
+      slotsMatchRates slotTable rates) &&
+      checkDispatchLoad q D slotTable slotOfEJ = true)
+    (k : Fin 3)
+    (hend : MiddleBand.endpoints false (fourth k q) = ({1, 2, 3, 5, 8, 13, 20, 33} : Finset ℕ)) :
+    (D k).Tables k q z u d (early k) (middle k) := by
+  have h1 := Bool.and_eq_true_iff.mp hcd
+  have h2 := Bool.and_eq_true_iff.mp h1.1
+  have hconc := CheckConcreteFast.concrete_of_load h2.1 k
+  have hmatch := h2.2
+  have hdisp := h1.2
+  refine
+    { wave_valid := hwave
+      cyclic_book := hbook
+      words := hwords
+      side := fun e he j hj b hb => (hconc.2.2 e (endpoints_mem_of_eq hend he) j hj b hb).1
+      front := fun e he j hj b hb => ?_
+      middle := fun e he j hj b hb s hjs hs =>
+        CheckSelFast.selection_of_load hsel k (endpoints_mem_of_eq hend he) hj hb hjs hs
+      transport := fun e he j hj b hb =>
+        CheckTransFast.transport_of_load htrans k (endpoints_mem_of_eq hend he) hj hb
+      budget_early := fun e he j hj b hb => by
+        have hc := hconc.2.2 e (endpoints_mem_of_eq hend he) j (hj.trans (by decide)) b hb
+        simpa [hj] using And.intro hc.2.1 hc.2.2
+      budget_middle := fun e he j hlo hhi b hb => by
+        have hc := hconc.2.2 e (endpoints_mem_of_eq hend he) j hhi b hb
+        have hn : ¬ j < 26 := by omega
+        simpa [hn] using And.intro hc.2.1 hc.2.2
+      early_cap := hconc.1
+      middle_cap := hconc.2.1 }
+  intro i
+  have hm := endpoints_mem_of_eq hend he
+  rcases List.mem_iff_getElem.mp hm with ⟨ei, hei8, rfl⟩
+  have hd1 := List.all_eq_true.mp hdisp k (List.mem_finRange k)
+  have hd2 := List.all_eq_true.mp hd1 ei (List.mem_range.mpr hei8)
+  have hd3 := List.all_eq_true.mp hd2 j (List.mem_range.mpr hj)
+  have heEq : endpointsList.getD ei 0 = endpointsList[ei] := by
+    simp [List.getD_eq_getElem?_getD, hei8]
+  rw [heEq] at hd3
+  simp only [Bool.and_eq_true] at hd3
+  obtain ⟨⟨⟨⟨hs, hr⟩, hf⟩, hfw⟩, htrue⟩ := hd3
+  change (upperRef q ((D k).firstRate endpointsList[ei] j b) (6 - k.val - j) b K).getD i.val 0 ≤
+    FirstCover.Rank.Packed.Raw.read ((D k).rates endpointsList[ei] j b).fronts 225 i.val
+  cases b
+  · have hsb := slot_bound_of_match q capsQ slotSplits slotTable rates hfront hmatch K hK
+      (((slotOfEJ k).getD ei []).getD j 0) (of_decide_eq_true hs) i.val i.isLt
+    dsimp only at hsb
+    rw [of_decide_eq_true hr, of_decide_eq_true hf, of_decide_eq_true hfw] at hsb
+    simpa [upperRef] using hsb
+  · have hjlo : 5 - k.val ≤ j := by
+      unfold FirstCover.supported at hb
+      simp at hb; omega
+    simp only [hjlo, decide_true, Bool.not_true, Bool.false_or] at htrue
+    exact of_decide_eq_true (List.all_eq_true.mp htrue i.val (List.mem_range.mpr i.isLt))
+
+end CheckLoadFast
+
 #print axioms CheckFrontFast.main_total_arr
 #print axioms CheckFrontFast.rate_slot_bound_fast
 #print axioms CheckSelFast.selection_of_load
 #print axioms CheckTransFast.transport_of_load
 #print axioms CheckConcreteFast.concrete_of_load
+#print axioms CheckLoadFast.tables_of_load
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Fast
