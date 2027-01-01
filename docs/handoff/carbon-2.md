@@ -8,6 +8,6 @@
 - **Worktree**: `/Users/bram/ring-fts-project/gemini-g1/pub-carbon-2`
 
 ## In Progress — Final Math Task: `HRef` Soundness (`M6`, `6.2.2.4.1` / `6.2.2.12`)
-- **Stage 3a (Cheapest Falsifying Check)** — **DONE & PUSHED** (`docs/reduction/scripts/JointHRefSoundnessCheck2752.py` + `.sha256` + `docs/reduction/JointHRefSoundness2752.md` §1; `75,798` checks PASS, catching (i) the `g = 0, c > 0` `smallLoop` trap and (ii) the `11` non-monotone dips of `sieveRef(q, R)` in `R`, proving `LedgerProof.pick` in `M16` must use `JointTraceMenu.pickFront` with `endpoint := id`).
-- **Stage 3b (Exact Lean Statements)** — **NEXT** (pushing immediately upon completion).
-- **Stage 3c (Transcription-Grade Paper Proof)** — **QUEUED AFTER 3b** (pushing immediately upon completion, then reporting math queue empty per `20270101T093250Z-eb6ba3bd86`).
+- **Stage 3a (Cheapest Falsifying Check)** — **DONE & PUSHED** (`00e96ea8a5f98336bc4204ca2bebbe3810396f97`; `75,798` checks PASS).
+- **Stage 3b (Exact Lean Statements)** — **DONE & PUSHED** (`docs/reduction/JointHRefSoundness2752.md` §2: `small_toNat_eq`, `small_spec`, `levels_bound`, `hrefPrices`, `hrefPrices_pay`, `hrefPrices_bill_le`, `firstClass_col_mem`, `classPrices`, and `firstNontriple`).
+- **Stage 3c (Transcription-Grade Paper Proof)** — **IN PROGRESS NEXT** (`docs/reduction/JointHRefSoundness2752.md` §§3–4, pushing immediately upon completion, then reporting math queue empty per `20270101T093250Z-eb6ba3bd86`).
