@@ -73,7 +73,72 @@ theorem DecodedKernel.shifted_table_count [Nonempty S] (dk : DecodedKernel ker)
         count, Nat.cast_mul]
       field_simp [positive] <;> ring
 
+section RowFactors
+open _root_.Alias29.U2752
+open _root_.Alias29.U2754.Images (RawTable unpackCoefficients)
+open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
+open Uniform2752.Reader.Prep (Tags)
+open Uniform2752.Reader.KernelMatch (rowBase oldEligible)
+
+variable {J Z : Type} [Fintype Z] [DecidableEq J]
+    (T : Tags J Z) (a : Adversary SignerLog.sub.sizes)
+    (D : Finset Query) (R : Type) [Fintype R]
+
+/-- Raw and coin tickets constitute the common row base. -/
+abbrev PosteriorBase (a : Adversary SignerLog.sub.sizes) :=
+  Tickets (rawMass unpackCoefficients) × Tickets (coinSample a).law.wt
+
+theorem old_base_factor (F : J → Failures) (b : PosteriorBase a) (l : Bool) :
+    Fintype.card {e : Rows T a D R //
+      rowBase T a D R e = b ∧ oldEligible F T a D R e = l} =
+      Fintype.card {t : Tickets T.p // decide (usable (F (T.key t.1))) = l} *
+        (Fintype.card (Tables D) * Fintype.card R) := by
+  let reindex :
+      {e : Rows T a D R // rowBase T a D R e = b ∧ oldEligible F T a D R e = l} ≃
+        {t : Tickets T.p // decide (usable (F (T.key t.1))) = l} × Tables D × R :=
+    { toFun := fun e => (⟨e.val.1, e.property.2⟩, e.val.2.2.1, e.val.2.2.2.2)
+      invFun := fun e => ⟨(e.1.val, b.1, e.2.1, b.2, e.2.2), rfl, e.1.property⟩
+      left_inv := by
+        rintro ⟨⟨tag, raw, table, coin, slot⟩, base, elig⟩
+        change (raw, coin) = b at base
+        subst b
+        rfl
+      right_inv := fun _ => rfl }
+  rw [Fintype.card_congr reindex, Fintype.card_prod, Fintype.card_prod]
+
+theorem fresh_base_factor
+    (test : RawTable → Tables D → R → Bool) (b : PosteriorBase a) (l : Bool) :
+    Fintype.card {e : Rows T a D R //
+      rowBase T a D R e = b ∧ test e.2.1.1 e.2.2.1 e.2.2.2.2 = l} =
+      Fintype.card (Tickets T.p) *
+        Fintype.card {p : Tables D × R // test b.1.1 p.1 p.2 = l} := by
+  let reindex :
+      {e : Rows T a D R //
+        rowBase T a D R e = b ∧ test e.2.1.1 e.2.2.1 e.2.2.2.2 = l} ≃
+        Tickets T.p × {p : Tables D × R // test b.1.1 p.1 p.2 = l} :=
+    { toFun := fun e => (e.val.1, ⟨(e.val.2.2.1, e.val.2.2.2.2), by
+        have raw := congrArg (fun z : PosteriorBase a => z.1.1) e.property.1
+        change e.val.2.1.1 = b.1.1 at raw
+        change test b.1.1 e.val.2.2.1 e.val.2.2.2.2 = l
+        rw [← raw]
+        exact e.property.2⟩)
+      invFun := fun e => ⟨(e.1, b.1, e.2.val.1, b.2, e.2.val.2), rfl, e.2.property⟩
+      left_inv := by
+        rintro ⟨⟨tag, raw, table, coin, slot⟩, base, elig⟩
+        change (raw, coin) = b at base
+        subst b
+        rfl
+      right_inv := by
+        rintro ⟨tag, ⟨⟨table, slot⟩, elig⟩⟩
+        rfl }
+  rw [Fintype.card_congr reindex, Fintype.card_prod]
+
+end RowFactors
+
 #print axioms DecodedKernel.projected_count
 #print axioms DecodedKernel.shifted_table_count
+#print axioms old_base_factor
+#print axioms fresh_base_factor
 end
 end Uniform2752.Reader.ConcreteKernel
