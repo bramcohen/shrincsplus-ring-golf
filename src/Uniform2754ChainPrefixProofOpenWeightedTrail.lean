@@ -1,4 +1,4 @@
-import Uniform2754ChainPrefixProofOpenWeighted
+import Uniform2752OpenWeightedFastDP
 import Uniform2754ChainRepairGapPairs
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open Finset Contacts Cover Batch
