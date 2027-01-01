@@ -258,3 +258,44 @@ is therefore the prescribed packet of the attached gate. Apply
 deep_packet_prescribed and use the Nfree filter to rule out freeP.
 The agree premise gives equality of the two table coordinates.
 The mask lemma transports that equality to Ht and Hg.
+
+### L4 scheduled reads and L5 root read agreement
+
+The scheduled read proof on the normalized branch is the chain-query
+part of trueLeaf on the common base. It can be transcribed directly
+in TopReplay with a and hb included.
+
+```lean
+theorem mixed_agrees_off_free
+    (pack : d.chainPacket = (UpperWalk.undo r h D).packet hb)
+    (g : Hash)
+    (agree : ∀ x ∈ D, x ∉ freeP G.fams G.Δ G.sk → g x = h x)
+    (q : Query) (mem : q ∈ queryList (mixed r h) (allTrees 0)) :
+    mixed r h q = mixed r g q
+```
+
+For an unclassified query, both mixed hashes use rawRef r. For a
+chain query, recover the chain packet from pack and use
+UpperWalk.fixed at the given query list occurrence. This makes
+the upper cell prescribed, exactly as in trueLeaf. The query
+belongs to D by UpperWalk.bank. Outside freeP apply agree. Within
+freeP use the auxiliary completion and upperRead. The equality
+of the mixed reads and scanRead_of_agrees_off_free give the two
+premises of extra_scan_fixed on the top-leaf list.
+
+For L5 use the attached gate and protection of the original root
+footprint. In ReaderInstalledRoot2752's namespace state
+
+```lean
+theorem rootRead_of_agrees_off_free (a : Attached d S h sk G)
+    (hb : Bank.book ⊆ D)
+    (p : Node × Node) (held : ∀ q ∈ rootCells h p, d.keep q ∧ d.fixed q)
+    (g : Hash)
+    (agree : ∀ q ∈ D, q ∉ freeP G.fams G.Δ G.sk → g q = h q) :
+    ∀ q ∈ rootCells h p, g q = h q
+```
+
+The original rootRead proof puts the query in D from the upper
+header response. At a free root query use rootRead on the auxiliary
+completion. At a nonfree root query use agree. This supplies the
+exact premise of rootCells_packet_congr.
