@@ -1,5 +1,6 @@
 import SignLogCapMomentTrace2752
 import SignLogCapInstalled2752
+import SignLogImage2752
 
 /-! The zero-block closing premise of the concrete fresh tail.
 See docs/reduction/SignerClosingWitness2752.md. -/
@@ -44,4 +45,5 @@ theorem closing_concrete (sk : SecretKey) (m : Message) (i : ℕ) (j : Level)
 #print axioms runBlocks_eq_at_reject
 #print axioms closing_concrete
 
+end
 end Alias29.U2752.LogCap.Price
