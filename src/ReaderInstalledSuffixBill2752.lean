@@ -444,10 +444,9 @@ def remainingReaderHypotheses_of_spec
     hL_pop := WalkGates.hL_pop_of_localPool (by omega) S.B.usable spec.UsE spec.L_ev
       spec.hUsE spec.hL_off spec.Nonterm spec.PairEv spec.hcovL spec.hntL spec.hpairL }
 
-/-- Winner-installed entry point: supplies `h_issued`, `h_direct_agree`, and `h_rank_ev`
-directly from `S.winnerSpecEvidence` (`winnerEvidence`) and `S.winnerSpecRanks`, leaving
-only the four suffix obligations and remaining population inputs open. -/
-def remainingReaderHypotheses_of_winner
+/-- The direct specification for the winner-installed population. Existing
+winner evidence and rank suppliers use the same member table, back table and readout. -/
+def concreteDirectSpec_of_winner
     {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
     {low : 380724 ≤ Q} {hi : Q - 2 ≤ 2 ^ 127}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
@@ -581,33 +580,44 @@ def remainingReaderHypotheses_of_winner
     (hpairL : ∀ (e : {e // UsE e}) a' s' (v u : Fin (Q - 6)), v < u →
       (∑ d : Tp (Q - 6), ind (PairEv e a' s' v u d)) ≤
         floorQ ^ 2 * (h2_2752 + 3 * h3_2752) * (Fintype.card (Tp (Q - 6)) : ℚ)) :
-    RemainingReaderHypotheses a Q input sel proj (S.winnerSpec f ordered) :=
-  remainingReaderHypotheses_of_spec
-    { h_issued := (S.winnerSpecEvidence f ordered).1
-      h_direct_agree := (S.winnerSpecEvidence f ordered).2
-      upper_basis := upper_basis
-      h_upper_rows := h_upper_rows
-      h_rank_ev := S.winnerSpecRanks f ordered
-      famD := famD
-      famM := famM
-      famA := famA
-      η_ev := η_ev
-      L_ev := L_ev
-      h_usable_tag := h_usable_tag
-      h_η_off := h_η_off
-      h_suffix_fee := h_suffix_fee
-      h_suffix_hit := h_suffix_hit
-      h_machine := h_machine
-      UsE := UsE
-      hUsE := hUsE
-      hL_off := hL_off
-      Nonterm := Nonterm
-      PairEv := PairEv
-      hcovL := hcovL
-      hntL := hntL
-      hpairL := hpairL }
+    ConcreteDirectSpec a Q low hi input sel proj (S.winnerSpec f ordered) :=
+  { h_issued := (S.winnerSpecEvidence f ordered).1
+    h_direct_agree := (S.winnerSpecEvidence f ordered).2
+    upper_basis := upper_basis
+    h_upper_rows := h_upper_rows
+    h_rank_ev := S.winnerSpecRanks f ordered
+    famD := famD
+    famM := famM
+    famA := famA
+    η_ev := η_ev
+    L_ev := L_ev
+    h_usable_tag := h_usable_tag
+    h_η_off := h_η_off
+    h_suffix_fee := h_suffix_fee
+    h_suffix_hit := h_suffix_hit
+    h_machine := h_machine
+    UsE := UsE
+    hUsE := hUsE
+    hL_off := hL_off
+    Nonterm := Nonterm
+    PairEv := PairEv
+    hcovL := hcovL
+    hntL := hntL
+    hpairL := hpairL }
+
+/-- The downstream reader hypotheses for the same winner-installed specification. -/
+def remainingReaderHypotheses_of_winner :=
+  fun {a Q low hi input sel proj} S f ordered upper_basis h_upper_rows famD famM famA
+    η_ev L_ev h_usable_tag h_η_off h_suffix_fee h_suffix_hit h_machine UsE hUsE
+    hL_off Nonterm PairEv hcovL hntL hpairL =>
+    remainingReaderHypotheses_of_spec
+      (concreteDirectSpec_of_winner (a := a) (Q := Q) (low := low) (hi := hi)
+        (input := input) (sel := sel) (proj := proj) S f ordered upper_basis h_upper_rows
+        famD famM famA η_ev L_ev h_usable_tag h_η_off h_suffix_fee h_suffix_hit
+        h_machine UsE hUsE hL_off Nonterm PairEv hcovL hntL hpairL)
 
 #print axioms remainingReaderHypotheses_of_spec
+#print axioms concreteDirectSpec_of_winner
 #print axioms remainingReaderHypotheses_of_winner
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
