@@ -611,13 +611,13 @@ def verify_b6_5_rim_arithmetic() -> str:
         + res_dead
     )
 
-    # B6-5c: Late34Data + Grid34 + ShrinkDepot2752 + DepotEarly34:1 + DepotLate34:2 + Early34Data:1,3,10,293..663
+    # B6-5c: Late34Data + Grid34 + ShrinkDepot2752 + DepotEarly34:1 + DepotLate34 (786->768 B) + Early34Data:1,3,10,293..663
     dep_e_dead = line_bytes(
         "Uniform2754RimArithmeticFusionDepotEarly34Closed2752", [1]
     )
-    dep_l_net = line_bytes(
-        "Uniform2754RimArithmeticFusionDepotLate34Closed2752", [2]
-    ) - len(b"def n := 34\ndef w := 1024\n")
+    dep_l_net = sizes[
+        "Uniform2754RimArithmeticFusionDepotLate34Closed2752"
+    ] - 768
     early_dead = line_bytes(
         "Uniform2754RimArithmeticFusionEarly34DataClosed2752",
         [1, 3, 10, *range(293, 664)],
@@ -634,32 +634,79 @@ def verify_b6_5_rim_arithmetic() -> str:
         sizes["Uniform2754RimArithmeticFusionEarly34DataClosed2752"]
         - early_dead
     )
+
+    # B6-5d: Verify 350-row triangular b*(b+1)/2 + a block layout in Early34.grid
+    early_lines = texts[
+        "Uniform2754RimArithmeticFusionEarly34DataClosed2752"
+    ].splitlines()
+    grid_line = early_lines[290]
+    assert grid_line.startswith("def grid : Cap.Grid := [") and grid_line.endswith("]")
+    grid_items = [
+        x.strip()
+        for x in grid_line.removeprefix("def grid : Cap.Grid := [")
+        .removesuffix("]")
+        .split(",")
+    ]
+    expected_grid_items: list[str] = []
+    for b_cut in range(4):
+        for a_cut in range(b_cut + 1):
+            if (a_cut, b_cut) in ((2, 2), (3, 3)):
+                expected_grid_items.extend(["[]"] * 35)
+            else:
+                expected_grid_items.extend(
+                    [f"g{a_cut}{b_cut}_{c_idx}" for c_idx in range(35)]
+                )
+    assert len(grid_items) == 350 and grid_items == expected_grid_items
+
+    # B6-5e: Verify unique pattern grouping & exact 5,172 job pairs across 9 ScaleAdaptiveCompact files
     sac_mods = sorted(m for m in live if "ScaleAdaptiveCompact" in m)
     assert len(sac_mods) == 9
     sac_bytes = sum(sizes[m] for m in sac_mods)
+    sac_claims = 0
+    sac_pairs = 0
+    sac_after_est = 650  # shared buildClaims + RTree helper
+    for m in sac_mods:
+        t = texts[m]
+        m_all = re.search(
+            r"private def allClaims : List Certified := \[([^\]]+)\]", t
+        )
+        assert m_all
+        ids = [
+            int(s.strip().removeprefix("entry"))
+            for s in m_all.group(1).split(",")
+        ]
+        assert len(set(ids)) == len(ids)
+        lefts = dict(
+            re.findall(r"private def left(\d+) : List Pair := \[([^\]]+)\]", t)
+        )
+        assert len(lefts) == len(ids)
+        pairs_here = sum(v.count("(d") for v in lefts.values())
+        assert all(v.count("(d") >= 1 for v in lefts.values())
+        sac_claims += len(ids)
+        sac_pairs += pairs_here
+        alias_b = sum(
+            len(f"def right{pid}:=rTree.get 9 {idx}\n".encode())
+            for idx, pid in enumerate(ids)
+        )
+        sac_after_est += 800 + alias_b
+    assert (sac_claims, sac_pairs) == (2714, 5172)
 
-    # Acyclicity checks for B6-5a Stage 2 & B6-5d eval% producers
+    # Acyclicity & TrimBlock-independence checks for B6-5a Stage 2 & B6-5d eval% producers
     b65a_prod = {
         "Uniform2754RimArithmeticColumn",
         "Uniform2754RimArithmeticScaleCenter",
         "Uniform2754RimArithmeticOne",
         "Uniform2754RimArithmeticDouble",
         "Uniform2754RimArithmeticSide",
-        "Uniform2754RimArithmeticFusionEarly34TrimTree900At0N184Closed2752",
+        "Uniform2754RimArithmeticScaleAdaptiveEarly",
     }
-    assert "Uniform2754RimArithmeticEndExact78Closed2752" not in closure(
-        b65a_prod
-    )
-    b65d_roots = {
-        imp
-        for cut in ("500", "501", "502", "503", "511", "512", "513", "523")
-        for imp in imports[f"ShrinkTrimB{cut}At0Slice2752"]
-        if imp.startswith("Uniform2754RimArithmeticFusionLate34TrimTree")
-    }
-    assert len(b65d_roots) == 8
-    assert "Uniform2754RimArithmeticFusionEarly34DataClosed2752" not in closure(
-        b65d_roots
-    )
+    b65a_cl = closure(b65a_prod)
+    assert "Uniform2754RimArithmeticEndExact78Closed2752" not in b65a_cl
+    assert not any("TrimBlock" in m or "TrimTree" in m for m in b65a_cl)
+
+    b65d_cl = closure({"Uniform2754RimArithmeticScaleAdaptiveAll"})
+    assert "Uniform2754RimArithmeticFusionEarly34DataClosed2752" not in b65d_cl
+    assert not any("TrimBlock" in m or "TrimTree" in m for m in b65d_cl)
 
     touched25 = {
         "Uniform2754RimArithmeticEndExact78Closed2752",
@@ -687,7 +734,7 @@ def verify_b6_5_rim_arithmetic() -> str:
         f"b6_5 live_mods={len(live)} touched25_raw={base_bytes} "
         f"b65a_s1={b65a_s1}(c78={c78_orig}->{c78_zeroed},{live_e}/{live_e+dead_e}) "
         f"b65b={b65b} b65c={b65c} dead_total={dead_total}(-7f) "
-        f"early_grid={early_grid_rem} sac9={sac_bytes}"
+        f"early_grid={early_grid_rem}(350r) sac9={sac_bytes}->{sac_after_est}(2714c,5172p)"
     )
 
 
