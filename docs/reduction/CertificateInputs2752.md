@@ -142,3 +142,10 @@ Use the paid descent directly. The stack power bound gives m < H.
 Measured from the phase definitions and descendPaid, the decrease is
 64 + 18 − 51 = 31, covering 18 steps with 13 left. The memory and
 register preservation argument is the idle branch of edge_seek.
+
+## R.12.3–5
+
+The projection now also gives the six-bid rate and mark comparison of
+e8fb56ae87 at every game and atom, conditional on pricing its original
+desk. This transports an existing bill. Constructing a feasible priced
+desk and its original balance and coverage remains a gap.

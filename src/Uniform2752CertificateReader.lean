@@ -1,3 +1,4 @@
+import Uniform2752NonceSixBill
 import ReaderInstalledSuffixBill2752
 
 /-! Reader adapters for CertificateInputs2752. Let the spec determine the
@@ -87,16 +88,22 @@ theorem installed_source_and_projection {Source B : Type} (v : VisibleRequiremen
       (proj.desk b).back = v.back s b ∧ (proj.desk b).selector = v.selector s b ∧
       (∀ es m o, v.payload s b es m o ((proj.desk b).payload es m o)) ∧
       (∀ es q, v.word s b es q ((proj.desk b).partialWord es q)) ∧
+      (∀ pg adv n g u, Uniform2754.Compiler.Tape.ReaderService.Priced (proj.desk b).quote →
+        let original := (proj.leaf b).paidTag pg adv n
+        let promoted := (proj.leaf b).sixLeaf.paidTag pg adv n
+        original.rateSum g u ≤ promoted.rateSum g u ∧
+          (original.marked g u ↔ promoted.marked g u)) ∧
       ∀ es q, let bid := (proj.desk b).bid es q;
               v.feasible s b es q bid ∧ v.balance s b es q bid ∧ v.marked s b es q bid := by
-  refine ⟨⟨v.carry s, v.coins s, v.pk s, fun b =>
+  let proj : TagLeafProjection B := ⟨v.carry s, v.coins s, v.pk s, fun b =>
     ⟨v.back s b, v.selector s b,
       fun es m o => Classical.choose (pw_consistency.1 b es m o),
       fun es q => Classical.choose (pw_consistency.2 b es q),
-      fun es q => Classical.choose (action_feasibility b es q)⟩⟩,
-    key_tree_opening_id, fun b => ⟨rfl, rfl, rfl, rfl, rfl, ?_, ?_, ?_⟩⟩
+      fun es q => Classical.choose (action_feasibility b es q)⟩⟩
+  refine ⟨proj, key_tree_opening_id, fun b => ⟨rfl, rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_⟩⟩
   · exact fun es m o => Classical.choose_spec (pw_consistency.1 b es m o)
   · exact fun es q => Classical.choose_spec (pw_consistency.2 b es q)
+  · exact fun pg adv n g u h => (proj.leaf b).sixComparison pg adv n g u h
   · intro es q
     have h := Classical.choose_spec (action_feasibility b es q)
     exact ⟨h, balance_condition b es q _ h, mark_coverage b es q _ h⟩
