@@ -1,21 +1,25 @@
 # neon-3 handoff
 
 ## Current branch
-- `bramcohen/neon-3-c6-pairedhigh` (branched from `98183fe479`, `bramcohen/neon-3-c1-product`).
+- `bramcohen/neon-3-b6-5de-rim` (branched from `e11e753680`, `bramcohen/neon-3-c6-pairedhigh`).
 
-## Done (C6 pushed)
-1. **C6 (`PairedHighFast2752` from `853fbb9636` + proto `ca2f395755`)**:
-   - Confirmed `PairedHigh` is 100% in `98183fe479` closure (`368` modules / `577` KB).
-   - Added `Uniform2754PairedHighSlabKernelProto.lean` and `Uniform2754PairedHighSlabSoundProto.lean` from `ca2f395755`.
-   - Rewrote all **61** `PairedHigh` wide/medium stage and tile `*Wide` modules (`14` wide `q=73` `Step2..9`/`StepU16..64`/`S10K9..45`, `12` medium `q=50` `MediumStep2..10`/`MediumStepU16..64`, `35` `Q{30,34,44}B*Wide`; **`548` `runHit` theorems**) to use `runHit_of_scalarRunHit rfl (by decide +kernel : scalarRunHit ... = true)` — eliminating all 1.62-megabit `slab * forward` convolutions and fixing `PairedHighStep9`'s 37.98 GiB Linux OOM.
-2. Static checks:
-   - `SignLogCompleteAssembly2752` closure: `10,924` local modules, `0` missing imports, `DAG_ok=True`.
-   - `python3 tools/build.py --source-size SignLogCompleteAssembly2752`: `51,966,656` B (`+89,603` B for the 2 shared soundness/kernel modules; C6 is a VM-time + 37.98 GiB OOM cut).
-   - `python3 tools/buildable.py --check-globs`: OK (`26,769` entries).
+## Done (B6-5d + B6-5e pushed)
+1. **B6-5e (`ScaleAdaptiveCompact500..900`, `-785 KB` raw)**:
+   - Added `Uniform2754RimArithmeticScaleAdaptiveBuild.lean` (`buildClaims`, `RTree` with `ToExpr`, `buildRTree`, `RTree.get`, `ready_drop_step` verified locally in Lean 4.33.1 with `[propext]` only, `ready_of_drop0`).
+   - Rewrote all 9 `Uniform2754RimArithmeticScaleAdaptiveCompact{500,501,502,503,511,512,513,523,900}.lean` files (`934 KB → 137 KB`) using `eval% buildClaims (sorted jobsXX)`, depth-9 `rTree` preserving all `2,714` `def rightNNNN` aliases (`0` edits to `527` `TrimBlock*` callers), and 32-claim chunked `decide +kernel` `ready_ok` proofs.
+2. **B6-5d (`FusionEarly34DataClosed2752`, `-1.20 MB` raw)**:
+   - Rewrote `Uniform2754RimArithmeticFusionEarly34DataClosed2752.lean` (`1,204,328 B → 2,217 B`) via parallel-DAG memoized `eval% buildEarly34Grid` (importing `ScaleAdaptiveAll`, `0` `TrimBlock` imports, precomputing `shelf 34 1024 (trim 34)` once and caching `(compressed 1024 z.1, columns 56 pLate z)` once per job, with scoped `FastLit` `ToExpr ℤ`).
+3. Static checks:
+   - `SignLogCompleteAssembly2752` closure: `10,925` local modules, `0` missing imports, `DAG_ok=True` (`10925/10925`), `0` forbidden tokens.
+   - `python3 tools/build.py --source-size SignLogCompleteAssembly2752`: `49,979,669` B (`47.664` MiB, `-1,986,987` B vs `e11e753680`; largest file drops from `1,204,328` B to `1,107,684` B `FullLowDefs`).
+   - `python3 tools/buildable.py --check-globs`: OK (`26,770` entries).
+
+## In progress
+- Running `tools/pack2752.py` on this pushed `bramcohen/neon-3-b6-5de-rim` SHA to measure packed bytes and gap to 32 MiB.
 
 ## Next step
-- Report `bramcohen/neon-3-c6-pairedhigh` SHA + probes to `primary` (copying `Census:` to `neon-2`).
-- Proceed immediately to **B6-5d** (`carbon-3-base-tables` `d4faa00115`, `-4.88 MB` raw byte cut!) on `bramcohen/neon-3-b6-5d-rim` branched from this commit, then `C2` and `C3`.
+- Report `bramcohen/neon-3-b6-5de-rim` SHA, `pack2752` numbers, and probes to `primary` (copying `Census:` to `neon-2`).
+- Proceed to `C2` and `C3` (plus `B6-3` `FullLowDefs` `-1.08 MB` if helpful).
 
 ## Open questions
 - None.
