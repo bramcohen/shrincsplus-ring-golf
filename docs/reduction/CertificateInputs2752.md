@@ -217,3 +217,24 @@ An owner on a component does not establish that the whole row is proved.
 | data | L.3.2 | carbon-2 |
 | pairBound_all_75 | L.3.4.1 | astra-w22 |
 | offer | CERT.8.2.4.6 | Cedar |
+
+## R.13.ASM
+
+The named input of certificate_bounds is
+`CertificateDirectInput a Q lo hi input sel proj S`, definitionally
+`ConcreteDirectSpec a Q lo hi input sel proj S`. The selector belongs
+to the paid base for input and S uses exactly proj.panels. Its fields
+are gaps until supplied on that same population.
+
+| Leaf | Fields | Checklist owner |
+| --- | --- | --- |
+| R.13.4.4 | h_issued | astra-w23 |
+| R.13.7 | h_direct_agree, upper_basis, h_upper_rows, h_rank_ev | neon-2 |
+| R.13.6.2 | famD, famM, famA | neon-1 |
+| R.13.3 | η_ev, L_ev, h_usable_tag, h_η_off, h_suffix_fee, h_suffix_hit | neon-3 |
+| R.13.5.1 | h_machine | neon-3 |
+| R.13.7 | UsE, hUsE, hL_off, Nonterm, PairEv, hcovL, hntL, hpairL | neon-2 |
+
+For winner populations, winnerSpecEvidence covers h_issued and
+h_direct_agree and winnerSpecRanks covers h_rank_ev. These results
+require the matching ordered population.

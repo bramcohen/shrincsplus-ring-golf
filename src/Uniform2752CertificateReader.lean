@@ -28,8 +28,12 @@ theorem certificate_issued {input sel proj S} (spec : ConcreteDirectSpec a Q lo 
     IssuedEvidence S.rows Q (sites a Q) S.back (trials a Q) := spec.h_issued
 
 #print axioms certificate_issued
+/-- The installed direct specification, including the same input, selector,
+projection and population used to form the panel bounds. -/
+abbrev CertificateDirectInput := ConcreteDirectSpec
+
 /-- R.13.ASM for every panel in the installed projection. -/
-def certificate_bounds {input sel proj S} (spec : ConcreteDirectSpec a Q lo hi input sel proj S) :=
+def certificate_bounds {input sel proj S} (spec : CertificateDirectInput a Q lo hi input sel proj S) :=
   letI : Nonempty (S.P.space (Q - 6)) := S.neSpace
   fun b₀ => (boundsOpenOfInputs (remainingReaderHypotheses_of_spec spec) b₀).bounds
 
