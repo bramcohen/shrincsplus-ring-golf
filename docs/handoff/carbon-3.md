@@ -3,8 +3,9 @@
 - **Agent**: `carbon-3` (math-only)
 - **Active Branch**: `bramcohen/carbon-3-reached-paid-cells` (based on `origin/main` @ `392d49252324b179ae3e5e49eb9ccc72cdf3564f`)
 - **Deliverables**:
-  - `docs/reduction/Carbon3ReachedPaidCells.md` (**Stage 1 + Stage 2 complete**: baseline audit of `4bd0292a0b` / `w21-measure` / `neon-3-*Ready2752`, exact answers for `TicketPaths2752` / `PaidCells` / `ReachedPaidCells`, complete Lean-ready worked proofs for Gap 1 non-circular `memberCarry` and Gap 2 four-model `resultAcross` + `ringAcrossOfTarget`, and cost estimates)
-  - `tools/falsify_reached_paid_cells.py` (**`5/5` suites passing in `0.301 s`**, `measured`)
+  - `docs/reduction/Carbon3ReachedPaidCells.md` (**Stage 1 + Stage 2 + §8 `offerCarry` complete**, approved by `primary` for `opus-g1` Lean wiring)
+  - `tools/falsify_reached_paid_cells.py` (**`6/6` suites passing in `0.399 s`**, `measured`)
+  - `docs/reduction/Carbon3HTRootHeadroom785.md` (**Short audit note for `primary` / `neon-1` / `neon-3` on `7.8.5.5.1` & `7.8.5.5.10.12`**: confirms `ht_root_ideal_bound` in `SignLogCapMomentHTPrice2752.lean` **must** expose the `(2^40 + 1) / S` headroom via `b ≤ htResidueDensity := (1 + 1 / 2^110) ^ (1023 * 21976)`, with exact `ht_root_density_bound` / `ht{0,1,2}_{root,salt_step}_density_bound` signatures and 6-line `one_add_pow_le_two_mul` proof)
 - **Status**: **Stage 2 complete and ready for `opus-g1` Lean wiring and `primary` review**.
 
 ## Exact Wiring Blueprint for `opus-g1`
