@@ -21,6 +21,15 @@ private theorem backOne {l : Tree} {s t : MachineState} {a : BitVec 256}
   | veto _ _ back => exact False.elim ((by decide : (1 : BitVec 64) ≠ 0) (ok.symm.trans back.2))
   | select _ _ back _ => exact back
 
+private theorem offerBound {i c k L : Nat} (cost : i ≤ 12265) (reserve : 12265 ≤ c)
+    (room : k ≤ L) : i+k ≤ L+c := by
+  rw [Nat.add_comm i]
+  exact Nat.add_le_add room (Nat.le_trans cost reserve)
+
+private theorem resumeBound {i d c L : Nat} (cost : i+d ≤ c) : i+(L+d) ≤ L+c := by
+  rw [Nat.add_left_comm]
+  exact Nat.add_le_add_left cost L
+
 theorem trackOffer {x : Paid} {oracle : Hash} {a b b₀ d w u z s t : MachineState}
     {y L R : ℕ} {h : Stores.Owner.Height} {C : Finset (Cache.Slot h)} {c : ℕ → ℕ}
     (f : Front x d w y u z a b₀) (launch : Launch x d w) (start : LocalSeek x.p y b)
@@ -50,13 +59,16 @@ theorem trackOffer {x : Paid} {oracle : Hash} {a b b₀ d w u z s t : MachineSta
   obtain ⟨j,n,other,rj,cheap',_,_,second⟩ := right.listedTotal loc oracle
   rw [publicEq _ (Ordered.publicOffer loc)] at second cheap'
   rcases agree.pairedBack first second with ⟨one,two⟩ | ⟨dn,dn',hit | resume⟩
-  · exact ⟨i,j,m,n,path,other.goodPath,.inl ⟨one,two,by omega,by omega⟩⟩
+  · exact ⟨i,j,m,n,path,other.goodPath,.inl ⟨one,two,
+      offerBound li lr (Nat.le_trans (by decide : 4 ≤ 84845) ml),
+      offerBound rj rr (Nat.le_trans (by decide : 4 ≤ 84845) mr)⟩⟩
   · obtain ⟨⟨v,_⟩,cert⟩ := select i j dn dn' hit.1 hit.2
     have ring := f.ringFields (PathWire.profile x.p)
     have bounds := f.sources launch ring k.left (v.bounds.opening (k.lh.next f.choicesAtSeek))
     have typed := ((f.saved launch).menu k.left).typed (hash := x.h) (f.header k.left) dn
       hit.1 ls v.links v.menu v.small (bounds.ranges _)
-    exact ⟨i,j,m,n,path,other.goodPath,.inr ⟨cert typed,backOne dn hit.1,backOne dn' hit.2,by omega,by omega,
+    exact ⟨i,j,m,n,path,other.goodPath,.inr ⟨cert typed,backOne dn hit.1,backOne dn' hit.2,
+      offerBound li lr ml,offerBound rj rr mr,
       GoodAt.offerHit live dn loc other⟩⟩
   · obtain ⟨back,back',zero⟩ := resume
     obtain ⟨cost,dec,lim⟩ := creditResume left dn zero k.small li cheap
@@ -65,10 +77,13 @@ theorem trackOffer {x : Paid} {oracle : Hash} {a b b₀ d w u z s t : MachineSta
     have tail := again i j dn dn' back back'
       (k.move (.callback dn.frame) (.callback dn'.frame) num pads lim)
       (by rw [back'.pc,back.pc,p.pass])
-      (by rw [back'.pos,back.pos,k.lp,k.rp,(mixedInitial f start).position]) (by omega)
+      (by rw [back'.pos,back.pos,k.lp,k.rp,(mixedInitial f start).position])
+      (Nat.lt_of_succ_le (Nat.le_of_eq dec))
     exact tail.prepend path (GoodAt.singleton other (Ordered.publicOffer loc))
-      (fun _ hz => hz) (by omega) (by omega)
+      (fun _ hz => hz) (resumeBound cost) (resumeBound cost')
 
+#print axioms offerBound
+#print axioms resumeBound
 #print axioms backOne
 #print axioms trackOffer
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
