@@ -475,3 +475,19 @@ specialization uses the selected forward tables and never reassigns
 their prior weights. The proof applies to any supplied C because
 forwardLeaves itself ignores C. The concrete choice of C is needed
 when identifying good with the actual eligibility test.
+
+### Eq. (1) at the real forward tags
+
+Use `TagInputs.T` at the actual forward tag construction with the
+four constant raw/secret adapters of LogRows.failure. For arbitrary
+well-typed C and its live selector, the exact old count is
+oldEligible_base_card stated above with R any finite auxiliary type
+and dk.N replaced by Fintype.card R. The tag-ticket part is unchanged
+by refining the selector, because TagInputs.T retains toLeaves.
+On each old tag ticket, the Boolean predicate is decZero of the
+last component of L.key by at_key. Thus the identity on tickets
+restricts to an equivalence between these two subtypes. Substitute
+that count into old_base_factor and the result follows from
+forward_ticket_table_count by associativity. This argument needs
+no splice invariance. The concrete selection of C can be supplied
+when that paper step has been resolved.
