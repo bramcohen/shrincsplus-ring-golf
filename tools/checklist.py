@@ -356,9 +356,10 @@ def render_markdown(data: dict, stats: dict) -> str:
             lmark = "x" if is_leaf_checked(lf) else " "
             owner_str = f"`{lf['owner']}`" if lf["owner"].strip() else "*unowned*"
             risk_tag = " **[AT RISK]**" if lf.get("risk", "").strip() else ""
+            asm_link = " — [seams](../reduction/AssemblyInterfaces2752.md)" if nid.endswith(".ASM") else ""
             lines.append(
                 f"{indent}- [{lmark}] **`{nid}`** {fmt_boxes(lf)}{risk_tag} `{lf['module']}.{lf['theorem']}` "
-                f"(owner: {owner_str})"
+                f"(owner: {owner_str}){asm_link}"
             )
 
     if root_id in group_by_id:
