@@ -2899,3 +2899,10 @@ missing = "Requires the owner and landing trees and planned inventory."
 [IssuedRoots2752]
 note = "IssuedRoots2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
+
+[ReturnAgreement2752]
+note = "ReturnAgreement2752.md"
+lines = [
+  "RV64_FITS_AGREE words=8006 triesA=5 paidA=2 logA=1 triesB=1 paidB=1 remap1=2632 remap231=2049 sig_eq=True sig_sha16=8a1afe24d9556152",
+  "FALSIFY_CHECKS f1_ticket_ne_issue=True log_modes=2 f2_free_tag4_sig_ne=True verifier_calls=2257 alt_sha16=a72b514fc538d2e4",
+]
