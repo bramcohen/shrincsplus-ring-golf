@@ -56,3 +56,11 @@ The standalone `reader_of_certificate_leaves` returns the quantified
 reader input of the fixed-cycle theorem. Its arguments `r01_domain`
 through `r14_transfer` follow checklist order, including `r07_factors`.
 They are still required on one shared choice of data.
+
+## Signing price
+
+[Uniform2752CertificatePrice](../../src/Uniform2752CertificatePrice.lean)
+supplies the quantified price via `certificate_price`. The keygen path,
+fit and key moment use `KeygenTie`. The remaining inputs are the key and
+signing footprint covers, setup, stage laws, replay and owner cost for
+the same per-key trace family.
