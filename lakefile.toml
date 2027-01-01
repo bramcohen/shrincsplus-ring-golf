@@ -2259,6 +2259,7 @@ globs = [
   "HT3FrameParentReadback",
   "HT3FrameRead2752",
   "HT3FrameRows2752",
+  "HT3FrameTipCapacity",
   "HT3Frames2752",
   "HT3FramesFirstOf",
   "HT3FramesKeptRegs",
