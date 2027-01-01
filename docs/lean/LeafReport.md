@@ -37,3 +37,14 @@ This is a lexical check of conventional single-line declaration headers
 and namespace scopes, ignoring comments and strings. Generated declarations,
 structure projections and unusual syntax may require manual review. A name
 match alone gives no build credit.
+
+## Module timings
+
+Add `--timings PATH` pointing to the same job's buildq log directory
+with build.out, MANIFEST.tsv and module .trace and .log files. This appends
+measured process CPU (user plus system) and wall seconds from GNU or host
+time output. A dash means unavailable. Measurements require matching trace
+receipts, build state and no reported failure or probe. The same module
+may appear on several leaves. Count it once. These are whole Lean process
+measurements, including startup and imports, not isolated proof costs or
+a two-worker schedule estimate.

@@ -93,3 +93,17 @@ lemma C.done : True := by trivial
             self.assertEqual(run.stdout.splitlines(), [
                 f"after\t{sha}\tFixture\tafter\tmissing declaration",
                 f"x\t{sha}\tGone\tx\tmissing module"])
+
+    def test_times(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "MANIFEST.tsv").write_text("module\tstate\ttrace\n" + "".join(
+                f"{m}\tbuild\tmatch\n" for m in "ABCD"))
+            for m in "ABCD":
+                (root / f"{m}.trace").write_text("stale" if m == "C" else "match")
+                (root / f"{m}.log").write_text("4.0 real 2.1 user 0.2 sys")
+            (root / "A.log").write_text(
+                "User time (seconds): 2.0\nSystem time (seconds): 1.5\n"
+                "Elapsed (wall clock) time (h:mm:ss or m:ss): 1:01.50\nExit status: 0\n")
+            self.assertEqual(report.module_times(root, {"D": "failed"}),
+                             {"A": ("3.50", "61.50"), "B": ("2.30", "4.00")})

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Report declaration and axiom evidence from a single trusted Lean build."""
 import argparse
+import csv
 from collections import defaultdict
 import json
 import os
@@ -189,12 +190,46 @@ def check_names(leaves):
     return int(bool(mismatches))
 
 
+def module_times(directory, blocked):
+    """Measured process CPU and elapsed seconds, never projected DAG costs."""
+    with (directory / "MANIFEST.tsv").open(newline="") as stream:
+        manifest = list(csv.DictReader(stream, delimiter="\t"))
+    times = {}
+    for row in manifest:
+        mod = row["module"]
+        if not MODULE.fullmatch(mod) or mod in blocked or row["state"] != "build":
+            continue
+        trace = directory / (mod + ".trace")
+        path = directory / (mod + ".log")
+        if not path.is_file() or not trace.is_file() or not row["trace"]:
+            continue
+        if trace.read_text().strip() != row["trace"]:
+            continue
+        text = path.read_text(errors="replace")
+        user = re.findall(r"^\s*User time \(seconds\): ([\d.]+)", text, re.M)
+        system = re.findall(r"^\s*System time \(seconds\): ([\d.]+)", text, re.M)
+        wall = re.findall(r"^\s*Elapsed \(wall clock\) time \([^)]+\): ([\d:.]+)", text, re.M)
+        host = re.findall(r"([\d.]+) real\s+([\d.]+) user\s+([\d.]+) sys", text)
+        if len(host) == 1 and not (user or system or wall):
+            elapsed, u, s = map(float, host[0])
+        elif len(user) == len(system) == len(wall) == 1 and not host:
+            if re.findall(r"Exit status:\s*(\S+)", text) != ["0"]:
+                continue
+            u, s = float(user[0]), float(system[0])
+            elapsed = sum(float(v) * 60**i for i, v in enumerate(reversed(wall[0].split(":"))))
+        else:
+            continue
+        times[mod] = (f"{u+s:.2f}", f"{elapsed:.2f}")
+    return times
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checklist", type=Path)
     parser.add_argument("build", nargs="?", type=Path, help="root of the module tree and build logs")
     parser.add_argument("--check-names", action="store_true",
                         help="check source names at recorded revisions from the repo root")
+    parser.add_argument("--timings", type=Path, help="buildq directory with build.out and MANIFEST.tsv")
     args = parser.parse_args()
     if not args.check_names and (not args.build or not args.build.is_dir()):
         parser.error("missing build directory")
@@ -203,6 +238,16 @@ def main():
     if args.check_names:
         return check_names(leaves)
     fast, blocked = log_evidence(args.build)
+    times = {}
+    if args.timings:
+        if not (args.timings / "build.out").is_file():
+            parser.error("missing build.out")
+        unsafe, extra = log_evidence(args.timings)
+        fast |= unsafe
+        for mod, row in extra.items():
+            if mod not in blocked or row[0] == "failed":
+                blocked[mod] = row
+        times = module_times(args.timings, blocked)
     groups = defaultdict(list)
     for leaf in leaves:
         groups[leaf["module"]].append(leaf)
@@ -219,7 +264,10 @@ def main():
             results[leaf["id"]] = row
     for leaf in leaves:
         status, reason = results[leaf["id"]]
-        print(leaf["id"], status, leaf["module"], leaf["theorem"], reason, sep="\t")
+        fields = [leaf["id"], status, leaf["module"], leaf["theorem"], reason]
+        if args.timings:
+            fields.extend(times.get(leaf["module"], ("-", "-")))
+        print(*fields, sep="\t")
     return int(any(status != "compiled" for status, _ in results.values()))
 
 
