@@ -3453,6 +3453,7 @@ globs = [
   "Integrated",
   "Integration",
   "Isolated",
+  "IssuedLocalityReady2752",
   "IssuedOfferExample",
   "IssuedOfferMoment",
   "IssuedOfferPrices",
