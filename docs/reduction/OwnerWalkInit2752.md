@@ -49,3 +49,11 @@ packet position. The rebased `Frozen` and retained position follow by
 reflexivity. The available increase of 56 and reserve increase of 38
 are exact values read from `paid_edge` and `reserve`. The new budget
 therefore follows from the two debit equations in the paid callback.
+
+## Termination interface
+
+`Reserve.images2752_termination_of_walk` supplies the installed
+`KeygenTie.keyEvidence` to the existing termination assembler. The
+remaining input is `∀ h x, Reserve.WalkAtTop h x`, the universal
+owner-walk supplier. Its witness uses one shared tree and mark for the
+top segment, counted lower supply and owner continuation.

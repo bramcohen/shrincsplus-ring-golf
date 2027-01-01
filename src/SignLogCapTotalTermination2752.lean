@@ -2,6 +2,7 @@ import SignLogCapReserveWitness2752
 import SignLogCapMeterPrice2752
 import SignLogCapLowerSupply2752
 import SignLogCapWalkEntry2752
+import Top2752KeygenTieFull
 
 /-! Total termination (census 7.7, 7.7.3, 7.7.3.3).
 
@@ -45,6 +46,12 @@ theorem termination_of_walk {A : Type} (key : KeyEvidence images2752 A)
     (walk : ∀ h x, WalkAtTop h x) : sub.Termination :=
   termination_of_witness key fun h x => witness_of_walk h x (walk h x)
 
+/-- CERT.8 assembly with the installed keygen evidence. -/
+theorem images2752_termination_of_walk (walk : ∀ h x, WalkAtTop h x) :
+    images2752.Termination :=
+  termination_of_walk KeygenTie.keyEvidence walk
+
 #print axioms witness_of_walk
 #print axioms termination_of_walk
+#print axioms images2752_termination_of_walk
 end Alias29.U2752.LogCap.Reserve
