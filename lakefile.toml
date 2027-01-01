@@ -55388,6 +55388,7 @@ globs = [
   "ReaderOwnerPathReduce2752",
   "ReaderSelectedReplay2752",
   "Uniform2752NonceMemberCarry",
+  "Uniform2752NonceWinnerCapacity",
   "Uniform2752NonceWinnerColumns",
   "Uniform2752NonceWinnerRoom",
   "Uniform2752NonceReadoutRoom",
