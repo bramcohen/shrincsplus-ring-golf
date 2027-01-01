@@ -6,7 +6,7 @@ namespace Uniform2752.Reader.ConcreteKernel
 open Finset ShrincsGolf
 open _root_.Alias29.Digest (Answer)
 open Short2755.Primary.RootGame.Counter92 (Salt)
-open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab start writeStart writeNat start_write)
+open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab Starts start writeStart writeNat start_write)
 open Uniform2752.Reader.Prep (Draw)
 open scoped Classical BigOperators
 noncomputable section
@@ -350,10 +350,29 @@ theorem start_fiber_card (r : Salt) :
         omega }
   rw [Fintype.card_congr indices, Fintype.card_fin]
 
+theorem start_table_fiber_fraction (r : Starts) :
+    (Fintype.card {salt : Message → BitVec 256 //
+      (fun m => start (salt m)) = r} : ℚ) /
+      (Fintype.card (Message → BitVec 256) : ℚ) =
+      (Fintype.card Starts : ℚ)⁻¹ := by
+  let fiber : {salt : Message → BitVec 256 // (fun m => start (salt m)) = r} ≃
+      ((m : Message) → {w : BitVec 256 // start w = r m}) :=
+    { toFun := fun s m => ⟨s.val m, congrFun s.property m⟩
+      invFun := fun w => ⟨fun m => (w m).val, funext fun m => (w m).property⟩
+      left_inv := fun s => Subtype.ext (by funext m; rfl)
+      right_inv := fun w => funext fun m => Subtype.ext rfl }
+  have saltCard : Fintype.card Salt = 2^92 := ZMod.card _
+  have base : (2 : ℚ)^164 / 2^256 = ((2 : ℚ)^92)⁻¹ := by norm_num
+  rw [Fintype.card_congr fiber, Fintype.card_pi]
+  simp only [start_fiber_card, Finset.prod_const, Finset.card_univ,
+    Fintype.card_fun, Fintype.card_bitVec, saltCard, Nat.cast_pow, Nat.cast_ofNat]
+  rw [← div_pow, base, inv_pow]
+
 #print axioms unifFiberWt_nonneg
 #print axioms unifFiberWt_sum_one
 #print axioms fiber_card_mul_unifFiberWt
 #print axioms start_fiber_card
+#print axioms start_table_fiber_fraction
 #print axioms sfWeight_nonneg
 #print axioms sfWeight_sum_one
 #print axioms sfDraw
