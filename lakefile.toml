@@ -31470,6 +31470,7 @@ globs = [
   "ReaderPMInstall2752",
   "ReaderPMQuarter2752",
   "ReaderPMTuple2752",
+  "ReaderPaidTrace2752",
   "ReaderPath2752",
   "ReaderPathPop2752",
   "ReaderPhysicalExit2752",
