@@ -7,7 +7,7 @@ Write t(z) for indexAt on the usable exterior, b(z) for
 (u.index z).1, and r(z) for d.release t(z), a whole function on
 history and query. The following are equivalent.
 
-1. There exists B : Physical.UpperBasis (PoolReadout.Basis a E)
+1. There exists B : UpperBasis (PoolReadout.Basis a E)
    satisfying UpperRows on this exact draw and b.
 2. For all usable copies y,z, b(y) = b(z) implies r(y) = r(z).
 
