@@ -4,6 +4,7 @@ import SignLogCapTopBack2752
 import SignLogCapTopStatus2752
 import SignLogMatchedBlocks
 import SignLogTraceReplay2752
+import SignLogBootTop2752
 import SignLogCapEntry2752
 import SignLogCapMomentReach2752
 
@@ -12,7 +13,6 @@ See docs/reduction/SignLogSetupCut2752.md. -/
 namespace Alias29.U2752.LogCap.Price
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp Alias29.Contest
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open ShrincsGolfCandidate.S2795.Machine.Base
 open Uniform2752.Asked (calls)
 open SignerLog.HT3Return (LivePath Path topCut top_blocks top_call top_path)
 open SignerLog.HT3Clear (returnedPC)
@@ -164,10 +164,8 @@ private theorem counted_setup (sk : SecretKey) {D : Finset Query} (x : Sample D)
   obtain ⟨t, _, _, same, _, path, packed⟩ := top_call_trace sk x.1 (hashOf x)
   have eq : t = treeK sk x := same.trans (keyed_top_state sk x).symm
   let z := entryOf SignerLog.sub sk x
-  have code : CodeAt SignerLog.image 0x1000 Signer.Entry.callCode :=
-    CodeAt.of_take (by decide) (by decide) (by decide) rfl
   have start : Steps SignerLog.image z 4 4 (Signer.Entry.treeState z) :=
-    symRun_sound Signer.Entry.setup code _ (initialState_pc _ _ _) True.intro
+    (SignerLog.Scan.TargetStages.enter_top sk x.1).1
   obtain ⟨_, run⟩ := counted_prefix path.live path.observed path.trace
     (LogCap.top_exit (hashOf x) packed)
   unfold readyOf
