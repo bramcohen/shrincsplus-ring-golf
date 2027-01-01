@@ -145,7 +145,8 @@ def rawSlotSite (w : Path) : RawSweepSlot → ℕ
   | .inr (s, .inr (.inr (i, x))) => Donor.markerSite w (36 + s.val) i.val x.val
 
 def rawSlotValid : RawSweepSlot → Prop
-  | .inl _ => True
+  | .inl (t, m) => t.val = 35 → m = .big 0 ∨ m = .big 1 ∨
+      (earlyMarkerCoord m ≠ (7, 0) ∧ earlyMarkerCoord m ≠ (7, 128))
   | .inr (_, .inl ()) => True
   | .inr (_, .inr (.inl ())) => True
   | .inr (s, .inr (.inr (i, x))) => 36 + s.val + 2 + i.val ≤ 45 ∧ x.val ≤ 2 ^ i.val
@@ -206,11 +207,11 @@ theorem rawSlot_normalTarget (w : Path) (b : RawSweepSlot) (hv : rawSlotValid b)
 abbrev SweepBoard (k : Fin 3) (t : Timeline) (h : ℕ) :=
   Board t .normal Empty (SweepSlot k) Empty h
 
-/-- Embed an early `(t, m)` into `SweepBoard` when reachable (`1024 < width * 2^date`). -/
+/-- Embed an early `(t, m)` into `SweepBoard` when valid and reachable (`1024 < width * 2^date`). -/
 def earlyBoardOpt (k : Fin 3) (tl : Timeline) (h : ℕ) (t : Fin 36) (m : RootMarker) :
     Option (SweepBoard k tl h) :=
-  if hok : 1024 < Event.width k * 2 ^ rawSlotDate (.inl (t, m)) then
-    some (Board.paid ⟨.inl (t, m), trivial, hok⟩)
+  if hok : rawSlotValid (.inl (t, m)) ∧ 1024 < Event.width k * 2 ^ rawSlotDate (.inl (t, m)) then
+    some (Board.paid ⟨.inl (t, m), hok.1, hok.2⟩)
   else none
 
 /-- Pull back a `Finset (SweepBoard k tl h)` to `Finset RootMarker` for early root `t : Fin 36`. -/
@@ -553,7 +554,7 @@ theorem sweepRoot_select {k : Fin 3} {tl : Timeline} {h : ℕ}
     have eq := Option.some.inj hmz
     rw [← eq]
     unfold sweepBoardP
-    have hpl := rawSlot_placed (Event.path k r) (.inl (⟨s, hs36⟩, m)) trivial
+    have hpl := rawSlot_placed (Event.path k r) (.inl (⟨s, hs36⟩, m)) hok.1
     have hspan : rawSlotDate (.inl (⟨s, hs36⟩, m)) - s < 10 := by
       have := hpl.2.2.1; simp [rawSlotRoot] at this; omega
     have hge : s ≤ rawSlotDate (.inl (⟨s, hs36⟩, m)) := by
@@ -857,7 +858,7 @@ theorem sweep_incoming_bound {k : Fin 3} {tl : Timeline} {h : ℕ}
                     by_cases hteq : p.1 = t
                     · subst hteq
                       exfalso; apply hx p.2
-                      unfold earlyBoardOpt; rw [dif_pos hok]; rfl
+                      unfold earlyBoardOpt; rw [dif_pos ⟨hv, hok⟩]; rfl
                     · simp [hteq]
                   | inr _ => simp
                 · simp
