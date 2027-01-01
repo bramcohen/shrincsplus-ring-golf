@@ -96,6 +96,7 @@ globs = [
   "Uniform2752InteriorJointDiscountedMass",
   "Uniform2752InteriorJointEarlyUnique",
   "Uniform2752InteriorJointOrdinarySel",
+  "Uniform2752InteriorJointFirstPayment",
   "Uniform2752InteriorJointFirstIndices",
   "Uniform2752InteriorJointFirstAway",
   "Uniform2752InteriorJointRequestAway",
