@@ -1,3 +1,4 @@
+import SignHT3LegacyCode2752
 import TopHashEntry
 import TopTwins
 import TopSeekPartner
@@ -29,7 +30,7 @@ theorem keygen : Blocks Keygen.Image2752.image 0x1148 :=
   ⟨TopHash.keygen,TopTwins.keygen,TopSeek.keygen,TopBatch.keygen_batch⟩
 
 theorem signer : Blocks Signer.image 0x5808 :=
-  ⟨TopHash.signer,TopTwins.signer,TopSeek.signer,TopBatch.signer_batch⟩
+  ⟨TopHash.signerLegacy,TopTwins.signerLegacy,TopSeek.signer,TopBatch.signer_batch⟩
 
 structure Table (s : MachineState) (n m : Nat) : Prop where
   space : Space s
