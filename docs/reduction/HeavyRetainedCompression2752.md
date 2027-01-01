@@ -12,7 +12,23 @@ In the full `Certificate Alias29.U2752.images2752 502029` dependency graph, the 
 1. `bramcohen/opus-d1-front-sieve` (`3ebc958831`): **`+163` exclusive modules, `17,271,817` B raw** (`17,075,736` B layout-stripped) — `100` `Uniform2752InteriorBandSieve*` literal arc/short-set/column-group modules (`14.71` MB, including `ShortData.lean` at `974,884` B of `42,806` literal `List Nat`s with `maxRecDepth 100000` and `Elab.async false`) plus `55` `Uniform2752RetainedFront*` modules (`2.56` MB) proving `rowB_eq` on `20 × 21 = 420` sieve integers.
 2. `bramcohen/w11-physical-supplier` (`2c1b0c3c05`), `bramcohen/opus-e1-transport` (`1b6c242561`), and `bramcohen/opus-e1-selection` (`e9265d769a`): **`+593` additional exclusive modules, `12,011,688` B raw** (`11,852,628` B layout-stripped) — led by `Uniform2752RetainedArithmetic.lean` (**`5,458,282` B** in one file, `7,200` CPU s measured, `maxRecDepth 50000`, `maxHeartbeats 24000000`), `Uniform2752RetainedDonor.lean` (**`1,446,019` B**), `Uniform2752RetainedSelectionTab*` (**`~2.14` MB**), `Uniform2752RetainedRankPacking.lean` (**`634,807` B**), and `Uniform2752InteriorBandTransportCheck*` (**`~1.50` MB**).
 
-Deduplicated against the entire rest of the 22-input + 7-field `Certificate` union (including `astra-w23-m1-joint` at `40a0e93077`, which imports **only** `Uniform2752InteriorBandSieveUpperRef` = `4` modules, `20,701` B raw, and `astra-w20-heavy` at `aa5d12e5ad`), this `(u = 32, q = 29)` cone contributes **`756` strictly exclusive modules and `29,283,505` B raw (`27.93` MiB = `87.3%` of the entire `32.00` MiB submission gate)**.
+Deduplicated against the entire rest of the 22-input + 7-field `Certificate` union (including `astra-w23-m1-joint` at `40a0e93077`, which imports **only** `Uniform2752InteriorBandSieveUpperRef` = `4` modules, `20,701` B raw, and single-root `HeavyFirstMiddle2752` on `astra-w20-heavy` at `aa5d12e5ad`, which adds `+806` modules = `+2,337,424` B raw over `01f2b8d812` with `0` `IncompleteD1*` or `RetainedFront*` modules), this `(u = 32, q = 29)` cone contributes **`756` strictly exclusive modules and `29,283,505` B raw (`27.93` MiB = `87.3%` of the entire `32.00` MiB submission gate)**.
+
+### 1.1 Exact supplier import chains (reconciliation with the `8,963`-module `01f2b8d812` base)
+
+In the `8,963`-module `01f2b8d812` closure (`53,961,727` B raw), **`RetainedFrontBound* = 0`**, **`RetainedArithmetic = 0`**, **`RetainedDonor = 0`**, **`RetainedSelection* = 0`**, and **`IncompleteD1* = 0`** because `Uniform2752FinalAssembly2752.images2752_security_of_inputs` leaves `(high : LargePort.HeavyInputs)` (`sweepRetained`, `firstRetained`, `middleRetained`, `finalDate`) as an uninstantiated parameter structure. The `29,283,505` B cone enters **solely** when instantiating the `(k = 1, q = 29)` (`i = 28`) row of `HeavyInputs.firstRetained` and `HeavyInputs.middleRetained` via the four `3.2.3` supplier branches:
+
+* **Front sieve (`+17,271,817` B raw, `3ebc958831`):**
+  * `Uniform2752RetainedFrontBound → Uniform2752RetainedFrontExtraR30 → Uniform2752RetainedFrontAgg0 → Uniform2752RetainedFrontExtra → Uniform2752InteriorBandSieveBoundAll → Uniform2752InteriorBandSievePieces0 → Uniform2752InteriorBandSieveColAll → Uniform2752InteriorBandSieveColData0..16`
+  * `... → Uniform2752InteriorBandSievePieces0 → Uniform2752InteriorBandSieveSetsIndex → Uniform2752InteriorBandSieveSetsData0..35 → Uniform2752InteriorBandSieveShortData`
+* **Arithmetic & Donor (`+10,714,632` B raw standalone, `2c1b0c3c05`):**
+  * `Uniform2752RetainedWireBounds → Uniform2752RetainedWirePhysical → Uniform2752RetainedWireHistories → Uniform2752RetainedPhysicalPrices → Uniform2752RetainedAllowance → Uniform2752RetainedTicketCap → Uniform2752RetainedConcrete → Uniform2752RetainedRankPacking → Uniform2752RetainedArithmetic` (`5,458,282` B)
+  * `Uniform2752RetainedWireBounds → Uniform2752RetainedWirePhysical → Uniform2752LargeFirstReadWireConcrete → Uniform2752LargeFirstReadLatePhysical → Uniform2752LargeFirstReadMenuUnits → Uniform2752LargeFirstReadMiddlePhysical → Uniform2752LargeFirstReadMenuQuote → Uniform2752RetainedSelection → Uniform2752RetainedDonor` (`1,446,019` B)
+* **Transport & Selection (`1b6c242561` & `e9265d769a`):**
+  * `Uniform2752RetainedTransportCheck → Uniform2752InteriorBandTransportCheckG` (`250,731` B)
+  * `Uniform2752RetainedSelectionTabs → Uniform2752RetainedSelectionTab*` (`~2.14` MB)
+
+*(Note on `IncompleteD1*`: single-root `HeavyFirstMiddle2752` at `aa5d12e5ad` also has `IncompleteD1* = 0`; the `IncompleteD1Rank*` files on `astra-w20-heavy` are unimported siblings on that branch, and `01f2b8d812` already uses `Uniform2754ChainLateProofDpIncompleteClosed`.)*
 
 Moreover, replicating this per-cell literal architecture across the `51` live deep cells (`k ∈ {0, 1, 2}`, `29 ≤ q ≤ 45`) of `HeavyInputs.firstRetained` (`3.2`) and `HeavyInputs.middleRetained` (`3.3`) is physically impossible under `32` MiB.
 
@@ -23,46 +39,58 @@ This paper specifies a **two-part replacement (`B1-A` + `B1-B`)**:
 
 ---
 
-## 2. Part `B1-A`: Exact mathematical proof and Lean edits for unsplit `H1` pricing
+## 2. Part `B1-A`: Complete $\mu\text{G}$ inequality chain and Lean edits for unsplit `H1` pricing
 
-### 2.1 Zero-cost global budget identity (`ΔμG_global = 0`)
+### 2.1 Top-to-bottom $\mu\text{G}$ ledger: where `713.58` $\mu\text{G}$ and every summand of `hH1` come from
 
-In `src/Uniform2752FinalAssembly2752.lean`, `images2752_security_of_inputs` invokes `images2752_security` through the fixed closed interface:
+Write $1\;\mu\text{G} = 10^{-6}$ in game-cost units and $1\;\text{tick} = 2^{-20}\;\mu\text{G}$ ($1\;\mu\text{G} = 1{,}048{,}576\;\text{ticks}$). At `point2752` (`K = 5713`), the top-level scaling ratio is
 
-```lean
-theorem HeavyInputs.hH1 (g : HeavyInputs) : 10^6 * largeBill coreHeavy ≤ 71358/100
-```
+$$r = \mathrm{Draw2754P.ratio}\;\mathrm{point2752} = \frac{5713}{4002} \approx 1.4275362319.$$
 
-Downstream security theorems (`SecurityClose2752`, `Uniform2752FinalPProductRootCostV5.security_images2752_rankStep`) see **only** the constant `71358 / 100 = 713.58` $\mu\text{G}$. Any internal slack below `71358 / 100` inside `HeavyInputs.hH1` is discarded at `HeavyInputs.hH1` and contributes **`0.000` $\mu\text{G}$** to the global `502,029` budget.
+Tracing from `Submission.Security` (`Pr[won ∧ calls ≤ Q] ≤ Q / 2^127`) down to the individual `(width, load)` row sums:
 
-Inside `src/Uniform2752HeavyBillParts.lean`:
+1. **Top-level receipt allocation (`witnessed_point2752_36cStoreUAV` in `src/Uniform2752FinalPTopPoint36StoreUAV.lean` and `security_2752` in `src/Uniform2752Security2752.lean`):**
+   `security_2752` instantiates `witnessed_point2752_36cStoreUAV` at **`a = 20,000`** and **`dd = 1,150`** (`a + dd = 21,150 ≤ 21,150`, `dd = 1,150 ≤ 1,150`) with four scaled receipt caps:
+   * **Mean receipt (`hm`, `40,000` scaled $\mu\text{G}$):**
+     $$r \cdot \mathrm{tableCost}(\mathrm{qMeanSV}\;\emptyset\;D) = r \cdot \mathrm{tableCost}\;\mathrm{repairRate} + r \cdot \mathrm{tableCost}(\mathrm{meanCol}\;D) \le \frac{10375 + 29625}{10^6} = \frac{40000}{10^6}$$
+     from `hM1 ≤ 10,375` scaled $\mu\text{G}$ (`LowInputs`) and `colMean ≤ 29,625` scaled $\mu\text{G}$ (`33` Product + aligned cells).
+   * **Fee receipt (`hr`, `a = 20,000` scaled $\mu\text{G}$):**
+     $$r \cdot \mathrm{tableCost}(\mathrm{qFeeSV}\;\emptyset\;D) + \frac{30980811}{151000000000000} \le \frac{10375 + 9625}{10^6} = \frac{20000}{10^6}$$
+     from `hM1 ≤ 10,375` scaled $\mu\text{G}$ and `colFee ≤ 9,625` scaled $\mu\text{G}$ (which includes the `0.205171` $\mu\text{G}$ tail constant).
+   * **Diagonal receipt (`hcol`, `c = 7,046.28` scaled $\mu\text{G}$):**
+     $$r \cdot \mathrm{tableCost}(\mathrm{quoteDiagSV}\;\emptyset\;D) \le \frac{704628}{10^8} = \frac{0.36 \cdot 19573}{10^6}.$$
+   * **Heavy receipt (`hh`, `dd = 1,150` scaled $\mu\text{G}$):**
+     $$\frac{5713}{4002} \cdot \left(\mathrm{largeBill}\;\mathrm{coreHeavy} + \frac{92}{10^6} + \frac{2}{10^{16}}\right) \le \frac{1150}{10^6}.$$
 
-1. `both_le` is proved unconditionally from `Uniform2754.PairedHigh.Caps.Duo.scheduled109`:
-   $$10^6 \cdot \mathrm{largeBill}(\mathrm{during}\;\mathrm{bothRate}) \le \frac{109 \cdot 4002}{4379} \approx 99.615894\;\mu\text{G}.$$
-2. In `src/Uniform2752LargeOriginalCaps.lean`, the unsplit 51-cell `(3, 5]` row ceilings `firstOriginal` and `middleOriginal` already have kernel-proved sums:
-   $$\mathrm{below}\;\mathrm{firstOriginal} = 390{,}492{,}639, \qquad \mathrm{below}\;\mathrm{middleOriginal} = 9{,}286{,}386.$$
-3. In `src/Uniform2752LargePortSpill.lean`, `src/Uniform2752LargePortTotals.lean`, and `src/Uniform2752LargeDateCaps.lean`, the remaining unsplit totals are already proved:
-   $$\mathrm{below}(W \cdot \mathrm{middleSpill}) \le 21{,}242, \quad \mathrm{sw}_{16} + \mathrm{sw}_{32} + \mathrm{sw}_{64} \le 1{,}199{,}707 + 4{,}037{,}459 + 47{,}150 = 5{,}284{,}316,$$
-   $$\mathrm{below}(\mathrm{tailRow}) \le 114{,}961{,}936.$$
+2. **Origin of the `71358 / 100 = 713.58` unscaled $\mu\text{G}$ ceiling (`case hh` in `src/Uniform2752Security2752.lean`):**
+   Dividing `hh` by $r = 5713 / 4002$, multiplying by $10^6$, and subtracting the fixed overhead $92 + 2 \cdot 10^{-10}$ unscaled $\mu\text{G}$ (`131.333333` scaled $\mu\text{G}$) gives the exact unscaled heavy allowance:
+   $$10^6 \cdot \mathrm{largeBill}\;\mathrm{coreHeavy} \le \frac{1150 \cdot 4002}{5713} - 92 - 2 \cdot 10^{-10} = \frac{4{,}076{,}704}{5713} - 2 \cdot 10^{-10} \approx \mathbf{713.583756345\;\mu\text{G}}.$$
+   `security_2752` rounds this down to the rational interface constant **`hH1 : 10^6 * largeBill coreHeavy ≤ 71358 / 100` (`713.58` unscaled $\mu\text{G}$ = `1,018.66117` scaled $\mu\text{G}$)**, leaving `0.003756` unscaled $\mu\text{G}$ (`0.00536` scaled $\mu\text{G}$) at `case hh`. Because `HeavyInputs.hH1` in `Uniform2752FinalAssembly2752.lean` exports `10^6 * largeBill coreHeavy ≤ 71358 / 100` unchanged, any move of the internal sum that stays $\le 713.58$ unscaled $\mu\text{G}$ leaves `hm`, `hr`, `hcol`, `hh`, `a = 20,000`, and `dd = 1,150` **completely untouched (`0.000` $\mu\text{G}$ change outside `hH1`)**.
 
-Why did `Uniform2752LargePort.lean` and `Uniform2752LargeDirect.lean` previously subtract `1,518,252` ticks from `firstOriginal 1 29` (`48,351,916 → 46,833,664`) and `29,459` ticks from `middleOriginal 1 29` (`1,397,158 → 1,367,699`)? For two purely historical reasons in `Uniform2752LargePort.lean`:
+3. **Decomposition of `10^6 * largeBill coreHeavy` (`Alias29Balance.coreSplit`, `Uniform2752HeavyBillParts.lean`, `Uniform2752LargeCut.lean`):**
+   `coreSplit` partitions `largeBill coreHeavy` into two additive parts:
+   $$10^6 \cdot \mathrm{largeBill}\;\mathrm{coreHeavy} = 10^6 \cdot \mathrm{largeBill}(\mathrm{during}\;\mathrm{bothRate}) + 10^6 \cdot \mathrm{largeBill}(\mathrm{during}\;\mathrm{deepRate}).$$
+   * **`bothRate` (`HeavyBillParts.both_le`):** `Uniform2754.PairedHigh.Caps.Duo.scheduled109` (`Uniform2754PairedHighDuoSchedule.lean`, proved) bounds `largeBill (during (scaled bothRate)) * 10^6 ≤ 109` at `Uniform2754.scale = 4379 / 4002`, yielding:
+     $$10^6 \cdot \mathrm{largeBill}(\mathrm{during}\;\mathrm{bothRate}) \le \frac{109 \cdot 4002}{4379} = \frac{436{,}218}{4379} \approx \mathbf{99.615894\;\mu\text{G}}\;\text{unscaled}\;(\mathbf{142.205302\;\mu\text{G}}\;\text{scaled}).$$
+   * **`deepRate` (`large_cut` + `union_split` in `Uniform2752LargeCut.lean`):** Over live cells `29 ≤ q < edgeCut k` (`k ∈ {0, 1, 2}` for widths `16, 32, 64` with cutoffs `69, 73, 74`), `2^20 * 10^6 * largeBill (during deepRate)` splits into four disjoint bands in ticks ($2^{-20}$ unscaled $\mu\text{G}$):
 
-* `LargePort.heavy` called `HeavyBillParts.hH1_of_inputs` with empty spill sets `B₁..B₄ = ∅`, which routed through `he_of_counts` (`303,597 + 390,189,042 = 390,492,639`), artificially requiring `rest ≤ 390,189,042 < 390,492,639` even though `A := keepAll` (`True`) has `prob (¬keepAll) = 0`!
-* `LargePort.hm` forced `midSum + spillSum ≤ 9,286,386` (`9,256,927 + 21,242 = 9,278,169 ≤ 9,286,386`) instead of allowing `hm ≤ 9,286,386 + 21,242 = 9,307,628`.
+| `hH1` Component / Band | Live Cells & Dates | Split Baseline (with `(u=32, q=29)` `e=4` split) | **Unsplit `B1-A` (`firstOriginal` + `middleOriginal`)** | $\Delta$ Ticks | $\Delta$ Unscaled $\mu\text{G}$ | $\Delta$ Scaled $\mu\text{G}$ ($\times \frac{5713}{4002}$) | Provenance |
+|---|---|---:|---:|---:|---:|---:|---|
+| **`bothRate`** (`both_le`) | Paired high duo (`scheduled109`) | `99.615894` $\mu\text{G}$ (`436,218 / 4379`) | **`99.615894` $\mu\text{G}$** (`436,218 / 4379`) | `0` | `0.000000` | `0.000000` | `Uniform2754PairedHighDuoSchedule.lean` (proved) |
+| **`deepRate` 1 · `sweep`** (`q ≥ 46`) | `78` cells (`23` at `16`, `27` at `32`, `28` at `64`), `j < 44` + `sweepCharge` | `5,284,316` ticks (`5.039516` $\mu\text{G}$) | **`5,284,316` ticks (`5.039516` $\mu\text{G}$)** | `0` | `0.000000` | `0.000000` | `1,199,707 + 4,037,459 + 47,150` (`Uniform2752LargePortTotals.lean`) |
+| **`deepRate` 2 · `early`** (`29 ≤ q ≤ 45`, `j < 26`) | `51` cells, `j ∈ [0, 26)` + `spillS` | `388,974,387` ticks (`370.954883` $\mu\text{G}$) | **`390,492,639` ticks (`372.402801` $\mu\text{G}$)** | **`+1,518,252`** | **`+1.447918`** | **`+2.066956`** | `firstOriginal_sum` (`Uniform2752LargeOriginalCaps.lean`); cell `(1,29)` moves `46,833,664 → 48,351,916` |
+| **`deepRate` 3a · `middle` retained** (`29 ≤ q ≤ 45`, `26 ≤ j < 36`) | `51` cells, `j ∈ [26, 36)` retained | `9,256,927` ticks (`8.828094` $\mu\text{G}$) | **`9,286,386` ticks (`8.856188` $\mu\text{G}$)** | **`+29,459`** | **`+0.028094`** | **`+0.040105`** | `middleOriginal_sum` (`Uniform2752LargeOriginalCaps.lean`); cell `(1,29)` moves `1,367,699 → 1,397,158` |
+| **`deepRate` 3b · `middleSpill`** | `51` cells marked spill (`S(34,19,13,15)`) | `21,242` ticks (`0.020258` $\mu\text{G}$) *(absorbed inside `9,286,386` cap)* | **`21,242` ticks (`0.020258` $\mu\text{G}$)** *(added explicitly: `9,307,628` ticks)* | *(+21,242 vs `large_note` `520,025,277`)* | *(+0.020258 vs `large_note`)* | *(+0.028919 vs `large_note`)* | `spillTotal` (`Uniform2752LargePortSpill.lean`, proved by `decide +kernel`) |
+| **`deepRate` 4 · `finalDate`** (`29 ≤ q ≤ 45`, `36 ≤ j < 44`) | `51` cells $\times 8$ dates, unrestricted | `114,961,936` ticks (`109.636246` $\mu\text{G}$) | **`114,961,936` ticks (`109.636246` $\mu\text{G}$)** | `0` | `0.000000` | `0.000000` | `finalCap` (`Uniform2752LargeDateCaps.lean`, proved) |
+| **Total `deepRate`** | — | `518,498,808` ticks actual / `520,025,277` ticks in `large_note` (`495.934751` $\mu\text{G}$) | **`520,046,519` ticks (`495.955009` $\mu\text{G}$)** | `+1,547,711` actual (`+21,242` vs `large_note`) | `+1.476012` actual (`+0.020258` vs `large_note`) | `+2.107061` actual | Exact sum |
+| **Total unscaled `hH1`** (`bothRate + deepRate`) | — | `594.0947` actual / `595.550645` in `hH1_of_rows` | **`595.570903` $\mu\text{G}$** $\le \mathbf{713.58\;\mu\text{G}}$ | — | **`+1.476012`** actual (`+0.020258` vs `hH1_of_rows`) | **`+2.107061`** actual | `2,734,691,432,269 / 4,591,714,304 ≤ 71358 / 100` |
+| **Total scaled heavy receipt `hh`** (incl. `92` $\mu\text{G}$ overhead) | — | `979.425` actual / `981.503` via `hH1_of_rows` | **`981.532` scaled $\mu\text{G}$** $\le \mathbf{1,150.000\;\mu\text{G}}$ | — | — | — | **`168.468` scaled $\mu\text{G}$ (`118.009` unscaled $\mu\text{G}$ = `123,741,509` ticks) spare headroom left!** |
 
-With the unsplit ceilings `firstOriginal` (`390,492,639`) and `middleOriginal + middleSpill` (`9,286,386 + 21,242 = 9,307,628`), the total `deepRate` numerator in ticks ($2^{-20}\;\mu\text{G}$) is:
+Notice why the net shift relative to `HeavyBillParts.hH1_of_rows` (`520,025,277` ticks) is only **`+21,242` ticks (`+0.020258` unscaled $\mu\text{G}$)!** `HeavyBillParts.hH1_of_rows` *already* budgeted the unsplit `390,492,639` (`firstOriginal`) and `9,286,386` (`middleOriginal`); the `(u = 32, q = 29)` split (`-1,518,252` and `-29,459`) was introduced solely inside `Uniform2752LargePort.lean` to pay for (a) the `303,597`-tick dummy spill of `he_of_counts` with empty `B₁..B₄ = ∅` and (b) fitting `middleOriginal + 21,242` inside `9,286,386` instead of `9,307,628`. Bypassing the vacuous `he_of_counts` call and using `9,307,628` directly consumes only **`1.476` unscaled $\mu\text{G}$** (`2.107` scaled $\mu\text{G}$) of internal `H1` slack out of **`119.485` unscaled $\mu\text{G}$** (`170.575` scaled $\mu\text{G}`), leaving **`118.009` unscaled $\mu\text{G}$ (`168.468` scaled $\mu\text{G}$)** of untouched margin inside `hH1 ≤ 713.58` $\mu\text{G}$.
 
-$$N_{\mathrm{deep}} = 5{,}284{,}316 + 390{,}492{,}639 + 9{,}307{,}628 + 114{,}961{,}936 = 520{,}046{,}519.$$
+Cross-multiplying the final rational check for `norm_num`:
 
-Evaluating the exact rational inequality for `hH1`:
-
-$$\frac{109 \cdot 4002}{4379} + \frac{520{,}046{,}519}{2^{20}} = \frac{436{,}218}{4379} + \frac{520{,}046{,}519}{1{,}048{,}576} = \frac{2{,}734{,}325{,}190{,}049}{4{,}591{,}714{,}304} \approx 595.4911 + 0.0798 = 595.5709\;\mu\text{G} \le \frac{71358}{100}.$$
-
-Cross-multiplying clears denominators cleanly for `norm_num`:
-
-$$100 \cdot \bigl(436{,}218 \cdot 2^{20} + 520{,}046{,}519 \cdot 4379\bigr) = 273{,}471{,}249{,}794{,}100 \le 327{,}655{,}549{,}304{,}832 = 71358 \cdot 4379 \cdot 2^{20},$$
-
-leaving **`54,184,299,510,732` cross-multiplied units = `118.0045` $\mu\text{G}$ (`123,736,805` ticks) of spare `H1` headroom**!
+$$100 \cdot \bigl(436{,}218 \cdot 2^{20} + 520{,}046{,}519 \cdot 4379\bigr) = 273{,}469{,}143{,}226{,}900 \le 327{,}655{,}549{,}304{,}832 = 71358 \cdot 4379 \cdot 2^{20}.$$
 
 ### 2.2 Exact Lean interface specification for `B1-A`
 
