@@ -1,22 +1,21 @@
 import SignLogKeyRecovery2752
-import SignLogHT3HeapReturn2752
-import SignLogA5History2752
+import SignLogHT3SelectedTop2752
 import Uniform2752AskedFootprint
 import Uniform2752ReaderCylinders
 import Uniform2752PacketClassifier
 
 /-! # HT3 successful cylinders from the two scan passes (`4.2.1.2.1`, `4.2.1.2.1.1`)
 
-Formalizes `docs/reduction/ReaderTopCylinder2752.md` §§1–3:
+Formalizes `docs/reduction/ReaderTopCylinder2752.md` §§1–3 unconditionally (using
+`SignLogHT3SelectedTop2752.label_eq_of_fullPass`, ported from `ReaderUpperAcross2752.md` §§6–8):
 * **§1 (`4.2.1.2.1.1.1–5`)**: `inTop`, `tip_in`, `join_in`, and `pass_in` showing every query of
   both HT3 scan passes (`firstPass` and `recover` in `fullPass`) lies in `inTop` (avoiding the
   `pkMerge` exception at `j = 1` by tracking `2 ≤ j < 412`).
 * **§2 (`4.2.1.2.1.1.6–7`)**: `calls_on_calls`, `calls_inTop`, `scanInput`, `topRead`, `topHit`,
-  `topRead_glue` (gluing compatible hashes on `J_HT3 D` to identify both `topRead` maps and the
-  `fullPass` result), and `top_common` (identifying `Opp 3` given the `§4.5.2.1.2` `selectedTop`
-  label agreement on equal `fullPass` outputs).
-* **§3 (`4.2.1.2.1.1.8`)**: `topCyl` and `top_covers`, selecting the HT3 opposite-label vector on
-  any matching `J_HT3 D → Ans` and recovering `(w.getMem 0x18f0).toNat = (b x.p.2.2.2).val % 55304`.
+  `topRead_glue`, and unconditional `top_common` (zero extra hypotheses).
+* **§3 (`4.2.1.2.1.1.8`)**: unconditional `topCyl` and `top_covers`, selecting the HT3
+  opposite-label vector on any matching `J_HT3 D → Ans` and recovering
+  `(w.getMem 0x18f0).toNat = (b x.p.2.2.2).val % 55304`.
 -/
 
 namespace Uniform2752.Reuse.Mask.LogRows
@@ -31,7 +30,7 @@ open Uniform2752.Asked (calls eval_on_calls calls_subset_footprint)
 open Uniform2752.KeyTreeSep (QAll qall_bind qall_query qall_pure footprint_of_qall)
 open RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan (HT3)
-open Alias29.U2752.Top.Mem.SignerHeap (inputLeaves answer_root)
+open Alias29.U2752.Top.Mem.SignerHeap (inputLeaves answer_root label_eq_of_fullPass)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry (A5)
 open scoped Classical
 noncomputable section
@@ -286,15 +285,8 @@ def topHit {D : Finset Query} (t : Tri 3) (r : J_HT3 D → Option Ans) (b : Opp 
     inputLeaves x.h x.sk = scanInput t ∧ r = topRead t x.h ∧
     ∀ i, (b i).val = HT3.label d i.val
 
-/-- Commonality of `topHit` given the `§4.5.2.1.2` `selectedTop` decoded-label determinism on equal
-`fullPass` tree pairs (`4.2.1.2.1.1.7`). -/
+/-- Unconditional commonality of `topHit` (`ReaderTopCylinder2752.md` §2, `4.2.1.2.1.1.7`). -/
 theorem top_common {D : Finset Query} (hb : Bank.book ⊆ D) (t : Tri 3)
-    (hSel : ∀ (x y : A5.Paid) (dx wx dy wy : MachineState)
-      (a : Alias29.U2752.Top.Tree × Alias29.U2752.Top.Tree),
-      A5.Launch x dx wx → A5.Launch y dy wy →
-      evalWithAnswerFn x.h (fullPass (inputLeaves x.h x.sk)) = some a →
-      evalWithAnswerFn y.h (fullPass (inputLeaves y.h y.sk)) = some a →
-      ∀ i : Fin (leaves 3), HT3.label dx i.val = HT3.label dy i.val)
     (r s : J_HT3 D → Option Ans) (b c : Opp 3)
     (left : topHit t r b) (right : topHit t s c)
     (compat : ∀ j x y, r j = some x → s j = some y → x = y) :
@@ -310,18 +302,11 @@ theorem top_common {D : Finset Query} (hb : Bank.book ⊆ D) (t : Tri 3)
     exact hax
   refine ⟨hread, ?_⟩
   funext i
-  exact Fin.ext ((bx i).trans ((hSel x y dx wx dy wy a lx ly hax hay i).trans (by_ i).symm))
+  exact Fin.ext ((bx i).trans ((label_eq_of_fullPass lx ly hax hay i.val i.isLt).trans (by_ i).symm))
 
-/-- HT3 cylinder packaged from `topHit` and `top_common` (`4.2.1.2.1.1.8`). -/
-def topCyl {D : Finset Query} (hb : Bank.book ⊆ D) (t : Tri 3)
-    (hSel : ∀ (x y : A5.Paid) (dx wx dy wy : MachineState)
-      (a : Alias29.U2752.Top.Tree × Alias29.U2752.Top.Tree),
-      A5.Launch x dx wx → A5.Launch y dy wy →
-      evalWithAnswerFn x.h (fullPass (inputLeaves x.h x.sk)) = some a →
-      evalWithAnswerFn y.h (fullPass (inputLeaves y.h y.sk)) = some a →
-      ∀ i : Fin (leaves 3), HT3.label dx i.val = HT3.label dy i.val) :
-    Cylinders (J_HT3 D) 3 :=
-  ⟨topHit t, top_common hb t hSel⟩
+/-- Unconditional HT3 cylinder (`ReaderTopCylinder2752.md` §3, `4.2.1.2.1.1.8`). -/
+def topCyl {D : Finset Query} (hb : Bank.book ⊆ D) (t : Tri 3) : Cylinders (J_HT3 D) 3 :=
+  ⟨topHit t, top_common hb t⟩
 
 private theorem ht3_label_lt (d : MachineState) (r : ℕ) : HT3.label d r < 2 ^ 128 := by
   unfold HT3.label HT3.value
@@ -329,25 +314,17 @@ private theorem ht3_label_lt (d : MachineState) (r : ℕ) : HT3.label d r < 2 ^ 
   have h2 := (d.getMem (HT3.ptr (HT3.sibling r 0) + 8)).isLt
   omega
 
-/-- Physical selection for HT3: any table agreeing on the `fullPass` calls selects `b` and
-recovers the exact carried target `(w.getMem 0x18f0).toNat = (b x.p.2.2.2).val % 55304`
-(`4.2.1.2.1.1.8`). -/
+/-- Unconditional physical selection for HT3 (`ReaderTopCylinder2752.md` §3, `4.2.1.2.1.1.8`). -/
 theorem top_covers {D : Finset Query} (hb : Bank.book ⊆ D) (t : Tri 3)
-    (hSel : ∀ (x y : A5.Paid) (dx wx dy wy : MachineState)
-      (a : Alias29.U2752.Top.Tree × Alias29.U2752.Top.Tree),
-      A5.Launch x dx wx → A5.Launch y dy wy →
-      evalWithAnswerFn x.h (fullPass (inputLeaves x.h x.sk)) = some a →
-      evalWithAnswerFn y.h (fullPass (inputLeaves y.h y.sk)) = some a →
-      ∀ i : Fin (leaves 3), HT3.label dx i.val = HT3.label dy i.val)
     {x : A5.Paid} {d w : MachineState} (launch : A5.Launch x d w)
     (tagged : inputLeaves x.h x.sk = scanInput t)
     (v : J_HT3 D → Ans)
     (agree : ∀ j, j.val.val ∈ calls x.h (fullPass (scanInput t)) →
       v j = x.h j.val.val) :
-    ∃ b, (topCyl hb t hSel).select v = some b ∧
+    ∃ b, (topCyl hb t).select v = some b ∧
       (w.getMem 0x18f0).toNat = (b x.p.2.2.2).val % 55304 := by
   let b : Opp 3 := fun i => ⟨HT3.label d i.val, ht3_label_lt d i.val⟩
-  have hok : (topCyl hb t hSel).success (topRead t x.h) b :=
+  have hok : (topCyl hb t).success (topRead t x.h) b :=
     ⟨x, d, w, launch, tagged, rfl, fun _ => rfl⟩
   have hmatch : Cylinders.matchesBlock (topRead t x.h) v := by
     intro j ans h
@@ -356,7 +333,7 @@ theorem top_covers {D : Finset Query} (hb : Bank.book ⊆ D) (t : Tri 3)
     · cases h
       exact agree j hmem
     · cases h
-  refine ⟨b, (topCyl hb t hSel).select_of_success hok hmatch, ?_⟩
+  refine ⟨b, (topCyl hb t).select_of_success hok hmatch, ?_⟩
   rw [launch.top.target, HT3.word, BitVec.toNat_ofNat]
   exact Nat.mod_eq_of_lt ((Nat.mod_lt _ (by decide)).trans (by decide : 55304 < 2 ^ 64))
 
