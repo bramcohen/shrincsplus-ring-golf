@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[JointPairAll75Check2752]
+note = "JointPairAll75_2752.md"
+lines = [
+    "L341_ALL75_PASS: pairs=75/75 cases=9704 roundedValue_some=9704 max_site=3681",
+    "L341_BUDGET: sum_ceil=2209045034 cs75_sum=2220768243 ceil_257_exactSum=567724565387 sha256=3ec4f29ca0ff6a98d766fe8545ed4ad96606db26f150cf398214609ceff45fbc",
+]
