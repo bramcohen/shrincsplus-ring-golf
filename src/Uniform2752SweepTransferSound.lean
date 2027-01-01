@@ -197,10 +197,99 @@ theorem foldl_max_ge (arr : Array ℕ) (init : ℕ) :
     exact Array.getElem_mem_toList hi
   exact h2 _ hmem
 
+/-- `evalTransferDAG` equals `(dagValsAt choices s guard k).foldl max 0` for `k = min (s - 9) 10`. -/
+theorem evalTransferDAG_eq_foldl (choices : Array (Array ℕ)) (s : ℕ) (guard : Bool)
+    (hs : 9 ≤ s) :
+    evalTransferDAG choices s guard =
+      (dagValsAt choices s guard (min (s - 9) 10)).foldl max 0 := by
+  unfold evalTransferDAG
+  have hmeta := layers_meta
+  have hlen : (if guard then guardLayers else plainLayers).size = 10 := by
+    cases guard <;> simp [hmeta.1, hmeta.2.1]
+  have hn : ∀ k < 10, ((if guard then guardLayers else plainLayers).getD k (0, #[], #[])).1 = 10 + k := by
+    intro k hk
+    have h1 := List.all_eq_true.mp hmeta.2.2 k (List.mem_range.mpr hk)
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at h1
+    cases guard
+    · exact h1.1
+    · exact h1.2
+  -- Show the array foldl over `layers` matches `dagValsAt ... (min (s - 9) 10)`
+  let layers := if guard then guardLayers else plainLayers
+  let stepFn := fun (vals : Array ℕ) (layer : ℕ × Array (Array ℕ) × Array (ℕ × ℕ)) =>
+    let (n, forms, edges) := layer
+    if n > s then vals
+    else
+      let A := choices.getD (s - n) #[]
+      let new := forms.map (dot8 A)
+      edges.map fun (i, j) => vals.getD i 0 + new.getD j 0
+  have hfold : ∀ m ≤ 10,
+      (layers.toList.take m).foldl stepFn (dagValsAt choices s guard 0) =
+      dagValsAt choices s guard (min (s - 9) m) := by
+    intro m hm
+    induction m with
+    | zero => simp [Nat.min_zero]
+    | succ m ih =>
+      have hmlt : m < layers.toList.length := by rw [Array.length_toList]; omega
+      rw [List.take_succ_eq_append_getElem hmlt, List.foldl_append, List.foldl_cons, List.foldl_nil,
+        ih (by omega)]
+      have hget : layers.toList[m]'hmlt = layers.getD m (10 + m, #[], #[]) := by
+        simp [Array.getD, hlen, show m < 10 by omega]
+      have hget0 : layers.toList[m]'hmlt = layers.getD m (0, #[], #[]) := by
+        simp [Array.getD, hlen, show m < 10 by omega]
+      have hnm : (layers.getD m (10 + m, #[], #[])).1 = 10 + m := by
+        rw [← hget, hget0]; exact hn m (by omega)
+      rw [hget]
+      dsimp only [stepFn]
+      rcases hL : layers.getD m (10 + m, #[], #[]) with ⟨n, forms, edges⟩
+      rw [hL] at hnm
+      dsimp only at hnm
+      by_cases hgt : n > s
+      · rw [if_pos hgt]
+        have hmin : min (s - 9) (m + 1) = min (s - 9) m := by omega
+        rw [hmin]
+      · rw [if_neg hgt]
+        have hmin1 : min (s - 9) m = m := by omega
+        have hmin2 : min (s - 9) (m + 1) = m + 1 := by omega
+        rw [hmin1, hmin2]
+        simp only [dagValsAt, layers, hL]
+  have hall := hfold 10 le_rfl
+  rw [show layers.toList.take 10 = layers.toList from List.take_of_length_le (by rw [Array.length_toList]; omega)] at hall
+  rw [Array.foldl_eq_foldl_toList]
+  change (List.foldl stepFn (dagValsAt choices s guard 0) layers.toList).foldl max 0 = _
+  rw [hall]
+
+/-- `suffixTableNat` equals `Donor.suffixTable` scaled by `2048 * 2^23`. -/
+theorem suffixTable_eq_nat (choices : Array (Array ℕ)) (s : ℕ) (guard : Bool)
+    (z k b : ℕ) (hz : z < 2049) (hk : k ≤ 10) :
+    Donor.suffixTable (fun n r => Donor.markerJ (weightFn (choices.getD (s - n) #[])) n r) guard z k b =
+      ((suffixTableNat choices s guard z k b : ℕ) : ℚ) / ((2048 * 2^23 : ℕ) : ℚ) := by
+  induction k generalizing b with
+  | zero =>
+    unfold Donor.suffixTable Donor.suffixStart suffixTableNat
+    cases guard
+    · simp
+    · simp only [↓reduceIte]
+      have hrew : Donor.rewind z 384 < 2049 := Nat.mod_lt _ (by decide)
+      rw [markerJ_eq_dot8 _ 9 z (by decide) (by decide) hz,
+          markerJ_eq_dot8 _ 9 (Donor.rewind z 384) (by decide) (by decide) hrew]
+      rw [← max_div_of_nonneg _ _ (by positivity : (0 : ℚ) ≤ ((2048 * 2^23 : ℕ) : ℚ))]
+      congr 1
+      exact (Nat.cast_max _ _).symm
+  | succ k ih =>
+    unfold Donor.suffixTable Donor.suffixCell suffixTableNat
+    rw [ih (b % 2^k) (by omega)]
+    have hrew : Donor.rewind (512 * b + z) (if b < 2^k then 3 * 2^(k + 8) else 0) < 2049 :=
+      Nat.mod_lt _ (by decide)
+    rw [markerJ_eq_dot8 _ (k + 10) _ (by omega) (by omega) hrew]
+    push_cast
+    rw [add_div]
+
 #print axioms columnsAt_eq_unitWeight
 #print axioms plainDAG_valid
 #print axioms guardDAG_valid
 #print axioms layers_meta
 #print axioms markerJ_eq_dot8
 #print axioms foldl_max_ge
+#print axioms evalTransferDAG_eq_foldl
+#print axioms suffixTable_eq_nat
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepTransferSound
