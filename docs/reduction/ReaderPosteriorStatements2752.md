@@ -207,3 +207,15 @@ paid base, carry, panel agreement or message-invariance proof as a
 new hypothesis does not close the leaf. The base and input wiring
 and the concrete carry and panel links need review before that
 assembly. This note makes no build or closure claim.
+
+For the first transcription, express posteriorWt as one product over
+`(Salt × Message) × Option Answer`. The factor at `(rm,o)` is
+`if w = words rm then 1 else 0` when `o = dec (words rm)` and
+`unifFiberWt dec o w` otherwise, with `w := fib (rm,o)`.
+This is the paper's product with the observed entry separated.
+Each factor sums to one, by the equality indicator in the first
+case and unifFiberWt_sum_one in the second. Apply Fintype.prod_sum
+to make the finite product of sums. The same argument applies to
+sfWeight. Their nonnegativity follows factorwise. Use
+Draw.support of the resulting rational Law to obtain sfDraw.
+This portion uses only declarations already present on main.
