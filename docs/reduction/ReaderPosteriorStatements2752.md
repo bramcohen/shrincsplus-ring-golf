@@ -407,3 +407,35 @@ word is r.val by ZMod.val_natCast, so recombining quotient and
 remainder recovers the word. Taking cardinality of this equivalence
 gives the stated count. The per-message factor in §5.10 is this
 count divided by the full word-space cardinality.
+
+### Cleaned table and message splice
+
+The audited §5.3 portion uses the following exact definitions.
+The result type of msgCoordinates is Finset Query.
+
+```lean
+def msgCoordinates : Finset Query :=
+  (Finset.univ : Finset (Salt × Message)).image (fun rm => msg rm.1 rm.2)
+
+def spliceMsg (h : Tables D) (dummy : ↥msgCoordinates → BitVec 256) :
+    Tables D :=
+  fun q => if held : q.val ∈ msgCoordinates then dummy ⟨q.val, held⟩ else h q
+
+def cleanTab (h : Tables D) : Tables D :=
+  fun q => if q.val.2.toNat % 256 = 3 then 0 else Uniform2752.Reader.PM.mask h q
+
+theorem cleanTab_phiShift (book : ∀ r, isQuarter r → ringQuery r ∈ D)
+    (S : Loc → BitVec 256) (h : Tables D) :
+    cleanTab (phiShift D book S h) = cleanTab h
+
+theorem cleanTab_spliceMsg (h : Tables D) (dummy : ↥msgCoordinates → BitVec 256) :
+    cleanTab (spliceMsg h dummy) = cleanTab h
+```
+
+In the first equality apply phiShift_mask pointwise. In the second,
+low byte three gives zero on both sides. At a different byte the
+query is outside msgCoordinates by msg_low and the image definition.
+There spliceMsg returns h. Expanding PM.mask now gives equality
+whether or not the coordinate is a quarter read. These equalities
+do not assert that the decisions or all live-mask fields survive
+the splice. The paid-calls footprint lemma handles the decisions.
