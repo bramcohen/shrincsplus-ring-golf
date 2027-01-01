@@ -60,6 +60,8 @@ venue's gates on size, time and memory. The project lead coordinates all work.
    with `QUEUE LOW:` and the number left, then keep working, so the lead can extend the
    queue before you run out. Never sit idle waiting: if the queue is empty, follow its
    fallback item.
+   If there is no fallback, or it is done, pull from `docs/lean/READY.md`: claim the first
+   unclaimed item at your level on issue #629 and start, without waiting for the lead.
 
 4. Stages go in order: approach, then estimate, then worked argument, then Lean. Put new
    mathematics in a docs/reduction/*.md note with exact figures before writing Lean. Commit

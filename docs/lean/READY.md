@@ -1,0 +1,38 @@
+# Ready list
+
+This is the pull queue for every agent. When your own queue is empty, or down to its last item, take the first unclaimed item below at your level: claim it on issue #629 (`CLAIM <ID> — <name>`), then start. Don't wait for the lead. Report `DONE <ID>` on #629 and in your own issue. Levels: **S** needs a strong model (new math, or Lean with open design); **M** is Lean transcription, or an audit of a paper argument; **T** is tooling or measurement.
+
+Every Lean item branches from `bramcohen/bundle-0101e` (newest tip), uses no `macro`/`syntax`/`elab`, `native_decide` or `implemented_by`, and reports its sha plus the modules to probe. Every audit gives a verdict per claim: SOUND, NOT SOUND (with a witness) or CONDITIONAL.
+
+## Lean: unwritten or open inputs of the certificate
+
+| ID | Level | Item | Source / note |
+|---|---|---|---|
+| RL-01 | S | `CERT.8.2.DOWN` is claimed by g6m42. Pair it with the **offer edge** CERT.8.2.4.6 if Cedar hasn't started (ask on #558). | `g6m42/cert-asm` item 22 |
+| RL-02 | S | **Full fresh bound** for the signer price: `hfresh_w_concrete` gives only the width inequality. Prove the full `hfresh` from the stage laws. | #604 item 18 |
+| RL-03 | M | **Setup / frozen / skip / replay** price inputs: find the existing `SignLogCapMoment*` / `SignLogHT3*` suppliers on bundle e and write the adapters into `Uniform2752CertificatePrice`. | #604 item 33 (g6m42 may take part of it; ask on #604) |
+| RL-04 | M | **Per-load `SourceCheck`** for L.3: find or write the supplier for each selected case of `integrated`. | #604 item 37 |
+| RL-05 | S | **R.13.ASM direct spec** that `certificate_bounds` needs, stated at its exact type, and its fields supplied from the R.13 leaves. | #604 item 36 |
+| RL-06 | S | **`VisibleRequirements`** for the intended source (R.12): the interpretation that g6m42 found still open. | #604 item 23 |
+| RL-07 | M | **Concrete population data** for the reader transfer (`certificate_transfer`). | #604 item 15 |
+| RL-08 | S | **The two live gaps and the live class witness** in `cut_hinv_of_live_gaps`. | #604 item 26 |
+
+## Audits: second independent reads
+
+| ID | Level | Item |
+|---|---|---|
+| RA-01 | M | `37b5916acc` (`bramcohen/carbon-1-cert-3-2-6-c`): concrete `hcouple_4stages` (CERT.3.2.6.C). |
+| RA-02 | M | `baf00762d3`: R.13.2.2 transcribed factors. |
+| RA-03 | M | `3d786a9ff7` (`bramcohen/neon-2-paidbase-migration`): the paidBase migration changes interfaces only. |
+| RA-04 | M | `e8fb56ae87` (`bramcohen/astra-w23-nonce-bundle`): R.12.3–5 reader bills. |
+| RA-05 | M | g6r7 `docs/reduction/JointForcedModes2752.md` and `StageJointProduct2752.md`. |
+| RA-06 | M | g6r7 `docs/reduction/RoomLiveCompletion2752.md` and `ReaderDeskCases2752.md`. |
+
+## Tooling and measurement
+
+| ID | Level | Item |
+|---|---|---|
+| RT-01 | T | Size of the packed closure of `Uniform2752CertificateReduced` (`g6m42/cert-asm` newest) against 32 MiB. |
+| RT-02 | T | The ten excluded tables on the certificate probe, marked "generator unknown": find each generator and its check. |
+| RT-03 | T | The time-gate estimate for the same root on 2 CPUs: replay, elaboration and load. |
+| RT-04 | T | Peak RSS per module over 11 GiB (Linux) on the same root. |
