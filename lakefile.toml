@@ -1918,6 +1918,7 @@ globs = [
   "BlockLabels",
   "BlockLane",
   "BlockState",
+  "BracketEightReady2752",
   "Bridge",
   "Bucket",
   "BucketJoint",
