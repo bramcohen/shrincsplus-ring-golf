@@ -24,3 +24,16 @@ are .log, .txt, .out, .err, .json and .jsonl.
 Exit status is zero only for an all-compiled report. This checks declaration
 presence and axiom dependencies. It does not certify the statement, the
 revision of the artifact, independent review or the competition gates.
+
+## Checking recorded names
+
+From the repository root with the recorded Git history available, run
+`python3 -I -B tools/leaf_report.py --check-names docs/lean/checklist.toml`.
+This reads Git objects without switching branches. It skips unwritten leaves
+and prints leaf ID, SHA, module, requested name and reason for each mismatch
+or unavailable revision. Any such row gives a nonzero exit.
+
+This is a lexical check of conventional single-line declaration headers
+and namespace scopes, ignoring comments and strings. Generated declarations,
+structure projections and unusual syntax may require manual review. A name
+match alone gives no build credit.
