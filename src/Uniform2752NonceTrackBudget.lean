@@ -36,9 +36,12 @@ theorem TrackBudget.weaken (f : TrackBudget C x g a b s t L R) (l : L ≤ M) (r 
     TrackBudget C x g a b s t M N := by
   obtain ⟨u,v,i,j,left,right,alt⟩ := f
   refine ⟨u,v,i,j,left,right,?_⟩
-  rcases alt with ⟨m,n,_,_⟩ | ⟨hit,m,n,_,_,more⟩
-  · exact .inl ⟨m,n,by omega,by omega⟩
-  · exact .inr ⟨hit,m,n,by omega,by omega,more⟩
+  rcases alt with ⟨m,n,a₁,a₂⟩ | ⟨hit,m,n,a₁,a₂,more⟩
+  · exact .inl ⟨m,n,a₁.trans l,a₂.trans r⟩
+  · exact .inr ⟨hit,m,n,a₁.trans l,a₂.trans r,more⟩
+
+theorem TrackBudget.pushBound {i m k L M : Nat} (l : i+L ≤ M) (a : m+k ≤ L) : i+m+k ≤ M :=
+  Nat.le_trans (Nat.le_of_eq (Nat.add_assoc i m k)) (Nat.le_trans (Nat.add_le_add_left a i) l)
 
 theorem TrackBudget.prepend (tail : TrackBudget E x g a b u v L R)
     (left : good x.h ownerStop (.leaf x.p) s u i) (right : GoodAt x.p g (fun z : Slot h => z ∈ E) t v j)
@@ -46,9 +49,9 @@ theorem TrackBudget.prepend (tail : TrackBudget E x g a b u v L R)
     (l : i+L ≤ M) (r : j+R ≤ N) : TrackBudget C x g a b s t M N := by
   obtain ⟨w,z,m,n,p,q,alt⟩ := tail
   refine ⟨w,z,i+m,j+n,goodTrans _ _ _ _ _ _ _ _ left p,goodTrans _ _ _ _ _ _ _ _ right.forget q,?_⟩
-  rcases alt with ⟨one,two,_,_⟩ | ⟨hit,one,two,_,_,hot,path⟩
-  · exact .inl ⟨one,two,by omega,by omega⟩
-  · exact .inr ⟨hit,one,two,by omega,by omega,fun z hz => hot z (sub hz),
+  rcases alt with ⟨one,two,a₁,a₂⟩ | ⟨hit,one,two,a₁,a₂,hot,path⟩
+  · exact .inl ⟨one,two,TrackBudget.pushBound l a₁,TrackBudget.pushBound r a₂⟩
+  · exact .inr ⟨hit,one,two,TrackBudget.pushBound l a₁,TrackBudget.pushBound r a₂,fun z hz => hot z (sub hz),
       (right.mono hot).trans path⟩
 
 def TrackWithin {h : Height} (C : Finset (Slot h)) (x : Paid) (g : Hash) (a b s t : MachineState) (B : ℕ) :=
@@ -60,7 +63,8 @@ def TrackSmaller (D : MenuRelation) (x : Paid) (g : Hash) (h : Height) (a b : Ma
 theorem TrackWithin.mono (tail : TrackWithin C x g a b s t M) (le : M ≤ B) :
     TrackWithin C x g a b s t B := by
   unfold TrackWithin at *
-  exact tail.weaken (by omega) (by omega)
+  have inc := Nat.add_le_add_right le (40*slots s)
+  exact tail.weaken (Nat.add_le_add_right inc _) (Nat.add_le_add_right inc _)
 
 theorem TrackWithin.prepend (tail : TrackWithin C x g a b u v M)
     (walk : PublicWalk x.h g x.p s t u v N) (bound : M+N ≤ B) : TrackWithin C x g a b s t B := by
@@ -77,6 +81,7 @@ theorem TrackSmaller.walk (ih : TrackSmaller D x g h a b B) (held : Held a b s t
   (ih (by omega : M < B) (go.held held) next).prepend go cost
 
 #print axioms TrackBudget.weaken
+#print axioms TrackBudget.pushBound
 #print axioms TrackBudget.prepend
 #print axioms TrackWithin.mono
 #print axioms TrackWithin.prepend

@@ -84,6 +84,7 @@ theorem coldRunTracked (q : Hash) {g : Hash} {p : Place} (tag : Chain.Header p h
   obtain ⟨a,b,post,post',rest⟩ := fillTracked q tag key data cache cold left right l r
   exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre.goodPath post,GoodAt.trans (GoodAt.noCalls pre') post',rest⟩
 
+#print axioms meta
 #print axioms fillTracked
 #print axioms coldRunTracked
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.QuarterPath

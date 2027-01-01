@@ -100,5 +100,11 @@ theorem routeTracked (q : Hash) {z : Hash} (valid : Valid g) (owner : g.owner.to
       (la.move (heapCopy x).inputs) (lb.move (heapCopy y).inputs) (ok.nonce k.val k.isLt) ok.degree
   exact ⟨l',r',len,M,pre,post,pair,grow.trans more,sub,live,cost,arrive a.side owner first,arrive b.side owner second⟩
 
+#print axioms branch
+#print axioms arrive
+#print axioms input
+#print axioms returned
+#print axioms ownerBase
+#print axioms asWord
 #print axioms routeTracked
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Sides

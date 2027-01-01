@@ -53,5 +53,6 @@ theorem linkBothTracked (q : Hash) {g : Hash} (tag : Chain.Header p hdr)
     packed (o := o) (i := i) (k := k) (l := l) (r := r) leftA rightA,
     packed (o := o) (i := i) (k := k) (l := l) (r := r) leftB rightB⟩
 
+#print axioms packed
 #print axioms linkBothTracked
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.HalfPath

@@ -70,5 +70,7 @@ theorem pairedTracked (q : Hash) {g : Hash} {p : Place} (tag : Chain.Header p hd
     ⟨pb,r.hold.trans hb,mb.trans r.link⟩⟩
   simp only [Finset.mem_insert,diff,cold,or_self,not_false_eq_true]
 
+#print axioms miss
+#print axioms hot
 #print axioms pairedTracked
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.QuarterPath

@@ -74,5 +74,6 @@ theorem fillBothTracked (q : Hash) {g : Hash} (data : TrackedSide q g p o i k L 
     commonNonce data.high k.isLt (show 1 < 2 by decide)]
   exact lv
 
+#print axioms finishedHalf
 #print axioms fillBothTracked
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.HalfPath
