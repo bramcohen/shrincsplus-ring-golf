@@ -11,19 +11,19 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | :--- | ---: | :--- |
 | **Checked** | **0** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
-| Audited (awaiting VM build) | 111 | Written + audited `SOUND`, VM job not yet recorded |
+| Audited (awaiting VM build) | 113 | Written + audited `SOUND`, VM job not yet recorded |
 | Written (awaiting VM + audit) | 5 | Written at a recorded `sha`, neither VM-built nor audited |
-| Unwritten | 18 | Not yet written (or only a premise pass-through) |
+| Unwritten | 16 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **134** | Organized under 36 grouping nodes rooted at `CERT` |
 
 ## Gates
 
 | Gate | Criterion | Measured | Owner | Status |
 | :--- | :--- | :--- | :--- | :---: |
-| `GATE.size` | Packaged submission tarball <= 33,554,432 B (32.000 MiB) | Codex Package Audit #560 exact RT-01 pack = 54,094,981 B (18.78 MB proof bodies, 12.46 MB signatures, 12.29 MB literals; +RS-01 3281dac22a = 54,573,237 B / 680 entries per neon-3; SignLogCompleteAssembly2752 alone = 31,925,255 B ok: true); neon-2 direct S2 cuts shipped (-4,752,879 B / -4.533 MiB across 7 clean branches / 73 files, 0 forbidden hits: RS-11 SieveBins eval% 116bc0ac0b -2.02 MB, Late22 eval% 70cc044bd3 -1.66 MB, RS-14 4b2f747356 -368 KB, EndData+FrontAll22 16a498a2bf -346 KB, PairedLowProfile b91 ef9054dce4 -202 KB, StepsR6/R7 dedup 621364ce0b -93 KB, RS-10 S1b scaffolding d4d6bb850d -64 KB) | `g6elm` | **FAIL** |
+| `GATE.size` | Packaged submission tarball <= 33,554,432 B (32.000 MiB) | Codex Package Audit #560 exact RT-01 pack = 54,094,981 B (18.78 MB proof bodies, 12.46 MB signatures, 12.29 MB literals; +RS-01 3281dac22a = 54,573,237 B / 680 entries per neon-3; SignLogCompleteAssembly2752 alone = 31,925,255 B ok: true); g6m42 RS-08 measured pinned S2 53,660,674 B (-434,307 B); neon-2 direct S2 cuts shipped (-6,429,854 B / -6.132 MiB across 12 clean branches / 423 files, 0 forbidden hits: RS-11 116bc0ac0b -2.02 MB, Late22 70cc044bd3 -1.66 MB, LateWeightedShare 3322c5540a -745 KB, InteriorBandTicks ad49831ea5 -368 KB, RS-14 4b2f747356 -368 KB, EndData+FrontAll22 16a498a2bf -346 KB, RS-19 RimArithmetic 609a99dde1 -270 KB, RS-20 PairedLowWidthRun 7bf6c202a2 -206 KB, PairedLowProfile ef9054dce4 -202 KB, StepsR6/R7 621364ce0b -93 KB, RS-21 HighSrc+DpCheck 8240e4d223 -88 KB, RS-10 d4d6bb850d -64 KB) | `g6elm` | **FAIL** |
 | `GATE.files` | Packaged submission file count <= 1,000 files | 452 / 1,000 entries (Codex Package Audit #560 with pinned venue checker at packer head a5fa905a93) | `neon-3` | **PASS** |
 | `GATE.time` | Full clean Linux build <= 34,500 s wall on 2 CPUs (budget under 36,000 s cap) | RISK: latestandalone2 (0f2ed543ee) hit 3,600 s timeout on all 16 FastEndBookSlice00-15 modules; neon-2 FastEndSparse9_2752 fix (115270e05d) fast-deps probe queued | `primary` | **FAIL** |
-| `GATE.memory` | Peak <= 24 GiB for whole build with lake running 2 jobs (each module <= 11 GiB on Linux) | RISK: six current modules over 11 GiB (astra-w17 list); carbon-1 RL-25 @ ab7efdd562 split ChainRim At0/At10 + SieveBinsData5 (<7.8 GiB est.) & claimed RL-39 for remaining >11 GiB modules | `primary` | **FAIL** |
+| `GATE.memory` | Peak <= 24 GiB for whole build with lake running 2 jobs (each module <= 11 GiB on Linux) | RISK: six current modules over 11 GiB (astra-w17 list); carbon-1 RL-25 @ ab7efdd562 split ChainRim At0/At10 + SieveBinsData5 (<7.8 GiB est.), RL-39 @ 210540f5ab split FinalPProductEventsV2/FullLowShape4-5/LatestWide into 18 modules (<7.5 GiB est.), and RL-38 @ 633a2fa093 replaced all 21 maxHeartbeats 0 in FastEndSparse9_2752 & FastEndBookSlice00..19 with finite 4000000 | `primary` | **FAIL** |
 | `GATE.axioms` | Zero sorryAx, zero forbidden keywords (incl. comments), only standard axioms (propext, Classical.choice, Quot.sound), and skipKernelTC verified off at packaging | ZERO forbidden keywords across all 15,442 closure files (pending VM probes + bundle merge): RT-08 (d18d473570, 0 skipKernelTC/debug.byAsSorry), RL-26 (f758d97a12, 0 sorry/syntax/admit), RL-37 (418f7b5929, 14/14 macros cleared), RS-01 (3281dac22a, 0 implemented_by + 0 Alias29RvTactic elab), RL-36 (7f43e7d91e, 9/9 ChainWarmProofTrace* elabs -> eval%), RL-35 (276217032f, 13/13 ChainRadiusProofJoint*22 + Host elabs -> eval%) (#554) | `opus-b1` | **FAIL** |
 
 ## At-Risk / Refuted Leaves (7)
@@ -168,8 +168,8 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
           - [ ] **`L.3.3.4`** [xW  B xA] `Uniform2752InteriorJointNontripleCatalog.firstNontriple` (owner: `opus-b1`)
         - [ ] **`L.3.4`** *(group: Interior exact sum bound across 75 priced pairs (census 6.2.3) — 0/2 leaves)*
           - [ ] **`L.3.4.0`** [xW  B xA] `Uniform2752InteriorPairBridge2752.exactSum_le_of_pairBound` (owner: `neon-1`)
-          - [ ] **`L.3.4.1`** [ W  B  A] `Uniform2752InteriorPairAll75.pairBound_all_75` (owner: `astra-w22`)
-        - [ ] **`L.3.ASM`** [ W  B  A] `Uniform2752InteriorParamIntegrated.interior_joint_bound` (owner: `carbon-2`) — [seams](../reduction/AssemblyInterfaces2752.md)
+          - [ ] **`L.3.4.1`** [xW  B xA] `Uniform2752InteriorPairAll75.pairBound_all_75` (owner: `astra-w22`)
+        - [ ] **`L.3.ASM`** [xW  B xA] `Uniform2752CertificateJoint.interior_joint_bound` (owner: `carbon-2`) — [seams](../reduction/AssemblyInterfaces2752.md)
       - [ ] **`L.4`** *(group: LowInputs.late (lateSum2752 standalone, census 6.3) — 0/7 leaves)*
         - [ ] **`L.4.1`** [xW  B  A] `FastEndDP2752.dpFull_eq` (owner: `neon-3`)
         - [ ] **`L.4.2`** [xW  B xA] `Uniform2753Sides.Sides.cost_eq` (owner: `neon-2`)
@@ -339,8 +339,8 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `L.3.3.3` | `[xW  B xA]` | 0.75 | `Uniform2752InteriorBandGridBill.Catalog.grid_bill` | `L.3.3.1` | `opus-b1` | `bd3ad22891` | — | astra-w19 (SOUND) | `Catalog.grid_bill conditional transfer from model hypotheses to grid bill (opus-b1-joint-staged @ bd3ad22891)` |
 | `L.3.3.4` | `[xW  B xA]` | 1.00 | `Uniform2752InteriorJointNontripleCatalog.firstNontriple` | `L.3.3.2`, `L.3.3.3` | `opus-b1` | `bd3ad22891` | — | astra-w19 (SOUND) | `firstNontriple conditional architecture applying L.3.3.2 & L.3.3.3 (explicit hEnc/hHyp/hSupp/hNear/hLive/hG/hK/hDen/hRoom hypotheses; bd3ad22891)` |
 | `L.3.4.0` | `[xW  B xA]` | 0.50 | `Uniform2752InteriorPairBridge2752.exactSum_le_of_pairBound` | `L.3.2` | `neon-1` | `b85406219b` | — | astra-w19 (SOUND) | `Symbolic bridge: cs75_sum = 2220768243, fastJointKernel_eq, pairBound_of_nat, and exactSum_le_of_pairBound (census 6.2.3.1; b85406219b)` |
-| `L.3.4.1` | `[ W  B  A]` | 1.00 | `Uniform2752InteriorPairAll75.pairBound_all_75` | `L.3.1`, `L.3.4.0` | `astra-w22` | — | — | — | `Generated 75-pair PairBound fastJointKernel cs75 certificates across all 75 priced pairs (census 6.2.3; carbon-2 @ eab7d5201f & bbdff270ee verified 75/75 PASS with bookOf=8, sum_ceil=2,209,045,034 <= 2,220,768,243, 9,704/9,704 roundedValue)` |
-| `L.3.ASM` | `[ W  B  A]` | 0.50 | `Uniform2752InteriorParamIntegrated.interior_joint_bound` | `L.3.1`, `L.3.2`, `L.3.3.4`, `L.3.4.0`, `L.3.4.1` | `carbon-2` | — | — | — | `L.3 assembly: 2^20 * Physical.totalCost Physical.exactRows ≤ 2530580843 (census 6.2)` |
+| `L.3.4.1` | `[xW  B xA]` | 1.00 | `Uniform2752InteriorPairAll75.pairBound_all_75` | `L.3.1`, `L.3.4.0` | `astra-w22` | `5667f2d751` | — | neon-2 (SOUND) | `Generated 75-pair PairBound fastJointKernel cs75 certificates across all 75 priced pairs (census 6.2.3; carbon-2 @ eab7d5201f & bbdff270ee verified 75/75 PASS with bookOf=8, sum_ceil=2,209,045,034 <= 2,220,768,243, 9,704/9,704 roundedValue; wired via fast_pairBound_all_75 & exactSum_fastJointKernel_price on 5667f2d751)` |
+| `L.3.ASM` | `[xW  B xA]` | 0.50 | `Uniform2752CertificateJoint.interior_joint_bound` | `L.3.1`, `L.3.2`, `L.3.3.4`, `L.3.4.0`, `L.3.4.1` | `carbon-2` | `5667f2d751` | — | neon-2 (SOUND) | `L.3 assembly: 2^20 * Physical.totalCost Physical.exactRows ≤ 2530580843 (census 6.2; carbon-2 RL-23 @ 5667f2d751 wires certificate_pairs, buildTailIn_tailExact, livePair, liveJoint, interior_joint_bound* & images2752_certificate_with_walk_*; 1st audit neon-2 RA-45 SOUND)` |
 | `L.4.1` | `[xW  B  A]` | 0.75 | `FastEndDP2752.dpFull_eq` | — | `neon-3` | `115270e05d` | — | — | `dpSecond_eq & dpFull_eq over FastEndBook2752 (sparse9 speedup pushed at neon-2-fastend-sparse9 @ 115270e05d, fast-deps probe queued)` |
 | `L.4.2` | `[xW  B xA]` | 0.75 | `Uniform2753Sides.Sides.cost_eq` | — | `neon-2` | `0f2ed543ee` | — | astra-w19 (SOUND) | `∀ g ∈ Icc 1 28, cost g = (costNum g : ℚ) / 2^(2*K) via flat-array SidesFastDP{,1,2} (0f2ed543ee)` |
 | `L.4.3` | `[xW  B xA]` | 0.75 | `Uniform2752LateDirectLow6.Low.low_6` | `L.4.5` | `neon-2` | `0f2ed543ee` | — | neon-3 (SOUND) | `Low.low_345 & Low.low_6 direct bounds by Six.ticks (plus OpenWeightedFastDP.endCost; 0f2ed543ee; SOUND: neon-3)` |

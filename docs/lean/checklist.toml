@@ -23,7 +23,7 @@ auditors = ["opus-b1", "opus-g1", "opus-e1", "neon-3", "astra-w19", "bramcohen-w
 [[gate]]
 id = "GATE.size"
 criterion = "Packaged submission tarball <= 33,554,432 B (32.000 MiB)"
-measured = "Codex Package Audit #560 exact RT-01 pack = 54,094,981 B (18.78 MB proof bodies, 12.46 MB signatures, 12.29 MB literals; +RS-01 3281dac22a = 54,573,237 B / 680 entries per neon-3; SignLogCompleteAssembly2752 alone = 31,925,255 B ok: true); neon-2 direct S2 cuts shipped (-4,752,879 B / -4.533 MiB across 7 clean branches / 73 files, 0 forbidden hits: RS-11 SieveBins eval% 116bc0ac0b -2.02 MB, Late22 eval% 70cc044bd3 -1.66 MB, RS-14 4b2f747356 -368 KB, EndData+FrontAll22 16a498a2bf -346 KB, PairedLowProfile b91 ef9054dce4 -202 KB, StepsR6/R7 dedup 621364ce0b -93 KB, RS-10 S1b scaffolding d4d6bb850d -64 KB)"
+measured = "Codex Package Audit #560 exact RT-01 pack = 54,094,981 B (18.78 MB proof bodies, 12.46 MB signatures, 12.29 MB literals; +RS-01 3281dac22a = 54,573,237 B / 680 entries per neon-3; SignLogCompleteAssembly2752 alone = 31,925,255 B ok: true); g6m42 RS-08 measured pinned S2 53,660,674 B (-434,307 B); neon-2 direct S2 cuts shipped (-6,429,854 B / -6.132 MiB across 12 clean branches / 423 files, 0 forbidden hits: RS-11 116bc0ac0b -2.02 MB, Late22 70cc044bd3 -1.66 MB, LateWeightedShare 3322c5540a -745 KB, InteriorBandTicks ad49831ea5 -368 KB, RS-14 4b2f747356 -368 KB, EndData+FrontAll22 16a498a2bf -346 KB, RS-19 RimArithmetic 609a99dde1 -270 KB, RS-20 PairedLowWidthRun 7bf6c202a2 -206 KB, PairedLowProfile ef9054dce4 -202 KB, StepsR6/R7 621364ce0b -93 KB, RS-21 HighSrc+DpCheck 8240e4d223 -88 KB, RS-10 d4d6bb850d -64 KB)"
 owner = "g6elm"
 status = "FAIL"
 
@@ -44,7 +44,7 @@ status = "FAIL"
 [[gate]]
 id = "GATE.memory"
 criterion = "Peak <= 24 GiB for whole build with lake running 2 jobs (each module <= 11 GiB on Linux)"
-measured = "RISK: six current modules over 11 GiB (astra-w17 list); carbon-1 RL-25 @ ab7efdd562 split ChainRim At0/At10 + SieveBinsData5 (<7.8 GiB est.) & claimed RL-39 for remaining >11 GiB modules"
+measured = "RISK: six current modules over 11 GiB (astra-w17 list); carbon-1 RL-25 @ ab7efdd562 split ChainRim At0/At10 + SieveBinsData5 (<7.8 GiB est.), RL-39 @ 210540f5ab split FinalPProductEventsV2/FullLowShape4-5/LatestWide into 18 modules (<7.5 GiB est.), and RL-38 @ 633a2fa093 replaced all 21 maxHeartbeats 0 in FastEndSparse9_2752 & FastEndBookSlice00..19 with finite 4000000"
 owner = "primary"
 status = "FAIL"
 
@@ -1834,27 +1834,27 @@ verdict = "SOUND"
 id = "L.3.4.1"
 module = "Uniform2752InteriorPairAll75"
 theorem = "pairBound_all_75"
-statement = "Generated 75-pair PairBound fastJointKernel cs75 certificates across all 75 priced pairs (census 6.2.3; carbon-2 @ eab7d5201f & bbdff270ee verified 75/75 PASS with bookOf=8, sum_ceil=2,209,045,034 <= 2,220,768,243, 9,704/9,704 roundedValue)"
+statement = "Generated 75-pair PairBound fastJointKernel cs75 certificates across all 75 priced pairs (census 6.2.3; carbon-2 @ eab7d5201f & bbdff270ee verified 75/75 PASS with bookOf=8, sum_ceil=2,209,045,034 <= 2,220,768,243, 9,704/9,704 roundedValue; wired via fast_pairBound_all_75 & exactSum_fastJointKernel_price on 5667f2d751)"
 premises = ["L.3.1", "L.3.4.0"]
 owner = "astra-w22"
 est_days = 1.0
-sha = ""
+sha = "5667f2d751"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "L.3.ASM"
-module = "Uniform2752InteriorParamIntegrated"
+module = "Uniform2752CertificateJoint"
 theorem = "interior_joint_bound"
-statement = "L.3 assembly: 2^20 * Physical.totalCost Physical.exactRows ≤ 2530580843 (census 6.2)"
+statement = "L.3 assembly: 2^20 * Physical.totalCost Physical.exactRows ≤ 2530580843 (census 6.2; carbon-2 RL-23 @ 5667f2d751 wires certificate_pairs, buildTailIn_tailExact, livePair, liveJoint, interior_joint_bound* & images2752_certificate_with_walk_*; 1st audit neon-2 RA-45 SOUND)"
 premises = ["L.3.1", "L.3.2", "L.3.3.4", "L.3.4.0", "L.3.4.1"]
 owner = "carbon-2"
 est_days = 0.5
-sha = ""
+sha = "5667f2d751"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "L.4.1"
