@@ -105,8 +105,7 @@ theorem physical_skip_cut {i : Nat} {j : Level} {x : Sample D}
         have eq := a.paid.symm.trans b.paid
         simpa only [← eq] using e
       have hstatus : Cuts.status r openAt state CYCLE_LIMIT (i+1) = some j := by
-        unfold Cuts.status
-        rw [later, dif_pos ready.active] <;> rfl
+        simp only [Cuts.status, later, dif_pos ready.active]
       have fee := Cuts.fee_at (comp := blocks) cut (by omega) ht endOpen (.inl hr) noEarly
         (by rw [hstatus]; exact Option.some_ne_none _)
       exact ⟨(fee.trans endBlocks).le, .inr hstatus⟩
