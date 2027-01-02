@@ -266,7 +266,7 @@ theorem runFoldHigh_of {image : Image} {b : Word} (hc : CodeAt image b CODE_run_
     have w15 : w.getReg .x15 = BitVec.ofNat 64 st := by rw [hsw .x15 (by decide), ha.st]
     have hL : LoopSt z l tree lf c st n x es := by
       refine ⟨?_, ?_, fun _ => ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ⟨?_, ?_, ?_⟩, fun p hp => PB.frame (hvb p hp) fun d _ => by rw [hzm, hwm]⟩ <;>
-        simp only [hz, SymState.toState_getReg, rfSetS.res, RegFile.get, E.eval, BinOp.eval, w5, w6, w15]
+        simp only [hz, SymState.toState_getReg, rfSetS.res, RegFile.get, RegFile.init, E.eval, BinOp.eval, w5, w6, w15]
       · rfl
       · exact rfSet_ptr l c st hl hcA hcL (by omega)
       · rw [hsw .x13 (by decide), ha.hdr]; exact packHdr0_or_step KIND_F_HT l lf c st (by omega)
