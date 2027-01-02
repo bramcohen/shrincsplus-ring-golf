@@ -53,7 +53,7 @@ theorem History.halfRead (history : History q p a L s) (tag : Chain.Header p H)
   rcases history.born _ live with e|e
   · obtain ⟨_,_,_,_,_,_,_,_,_,eq,_⟩ := e
     exact (distinctSlots eq.symm).elim
-  · obtain ⟨u,v,m,l,r,hdr,b,c,d,eq,head,cp,hl,hr,ln,mem,left,right,out,keep,kl,kr⟩ := e
+  · obtain ⟨u,v,m,l,r,hdr,b,c,d,eq,head,cp,hl,hr,_,_,ln,mem,left,right,out,keep,kl,kr⟩ := e
     obtain ⟨eu,ev,em⟩ := halfUnique eq
     subst u
     subst v

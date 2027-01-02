@@ -27,7 +27,8 @@ theorem completeBorn (q : Hash) (tag : Chain.Header p hdr)
     (a : Live o.val i.val k.val hdr s) (b : Live o.val i.val k.val hdr t)
     (pcA : s.pc = pc 61) (pcB : t.pc = pc 61) (hd : degree s 0 ≤ 7)
     (hl : quarterSlot o i 0 l ∈ L) (hr : quarterSlot o i 1 r ∈ L)
-    (ptsA : Linked o i k l r s) (ptsB : Linked o i k l r t) :
+    (ptsA : Linked o i k l r s) (ptsB : Linked o i k l r t)
+    (nl : nonce s k.val 0 = l.val) (nr : nonce s k.val 1 = r.val) :
     ∃ u v, good q ownerStop (.leaf p) s u 254 ∧ good q ownerStop (.leaf p) t v 254 ∧
       Paired (insert (halfSlot o i k) L) u v ∧
       Cache.Growth q p L (insert (halfSlot o i k) L) s u ∧ u.pc = 0x6f50 ∧ v.pc = 0x6f50 ∧
@@ -64,7 +65,7 @@ theorem completeBorn (q : Hash) (tag : Chain.Header p hdr)
 
   refine Cache.Growth.fresh _ (QuarterPath.copy hu.mem a.ho) kept ?_
   intro start old
-  exact .inr ⟨o,i,k,l,r,hdr,s,w,u,rfl,tag,old.copy,hl,hr,ptsA,mw,lw,rw',out,
+  exact .inr ⟨o,i,k,l,r,hdr,s,w,u,rfl,tag,old.copy,hl,hr,nl,nr,ptsA,mw,lw,rw',out,
     fun _ _ => rfl,kept _ hl,kept _ hr⟩
 
 #print axioms completeBorn

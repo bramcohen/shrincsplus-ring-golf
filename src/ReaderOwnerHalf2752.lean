@@ -56,6 +56,10 @@ theorem fillBothBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
   obtain ⟨u,v,post,post',cert,g2,pu,pv,hu,hv,lu,lv,fu,fv⟩ :=
     completeBorn q tag next mid free (A.live.keep hc) (rb.keep he) pcC pcD
       (by rw [hc.mem.degree_eq,A.frame.degree_eq]; exact hd 0 (by decide)) hl hr lc ld
+      ((hc.mem.nonce_eq a.ho a.hk (by decide : 0 < 2)).trans
+        (A.frame.nonce_eq a.ho a.hk (by decide : 0 < 2)))
+      ((hc.mem.nonce_eq a.ho a.hk (by decide : 1 < 2)).trans
+        (A.frame.nonce_eq a.ho a.hk (by decide : 1 < 2)))
   have g0 : Cache.Growth q p L L s x :=
     Cache.Growth.stay (QuarterPath.copy A.frame a.ho) (A.cache L).body
   have price := Cache.consume free
