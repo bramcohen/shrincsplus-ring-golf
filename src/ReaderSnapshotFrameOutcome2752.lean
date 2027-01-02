@@ -13,7 +13,8 @@ open Alias29.U2754.Images (request untouched)
 open Uniform2752.Digest (pick)
 open Uniform2752.Digest.Payment (held)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior
-  (decoded decoded_live_frames observedWords frameLive frameDecoder)
+  (decoded decoded_live_frames observedWords frameLive frameDecoder Payload rowDecisions
+    carry_shift)
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Panel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -23,6 +24,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
   (domain bank messages)
 open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.Alias29.External (Game)
+open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open Short2755.Primary.RootGame.Alias29.External.Projection (msg screened)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754.Physical (decoderP)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -39,14 +41,19 @@ set_option maxRecDepth 23000
 namespace FrameDigest
 
 open _root_.Alias29.Images.FieldTree (Node)
-open _root_.Alias29.U2752.Signer (TopTokens)
+open _root_.Alias29.U2752.Signer
 open _root_.Uniform2752.Digest (good layout)
 open _root_.Uniform2752.Digest.Fitted (good_iff layout_eq)
-open _root_.Short2755.Primary.RootGame.Alias29 (Draw2754P)
+open _root_.Short2755.Primary.RootGame.Alias29
+open _root_.Short2755.Primary.RootGame.Alias29.External
+open _root_.Short2755.Primary.RootGame.Alias29.External.Projection (numberOf)
+open _root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (quietScan)
+open _root_.Short2755.Primary.RootGame.CellChoice.Build.KeyTail (strong usable)
+open _root_.Alias29.U2754.DigestP (Carry Place)
 open _root_.Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval
   (point2752)
 
-def pairCarry (pair : Node × Node) : _root_.Alias29.U2754.DigestP.Carry point2752 :=
+def pairCarry (pair : Node × Node) : Carry point2752 :=
   fun s _ _ _ _ => ⟨_root_.Alias29.U2752.Top.markFor pair s.2.2.2.val,
     _root_.Alias29.U2752.Top.token_lt _⟩
 
@@ -76,6 +83,90 @@ theorem check_iff_pick (pair : Node × Node)
         (_root_.Alias29.U2754.DigestP.limbs w.toFin) :=
       fun e => h ((good_iff w).mpr e)
     simp [Draw2754P.check, pick, h, hb]
+
+def picked (pair : Node × Node) (w : BitVec 256) (p : Place) : Prop :=
+  pick (TopTokens.mark pair) w = some p
+
+theorem read_eq_of_pick {pair : Node × Node} {w : BitVec 256} {p : Place}
+    (hit : picked pair w p) : (Draw2754P.read point2752 w.toFin).1 = p := by
+  by_cases h : good w
+  · have hb := (good_iff w).mp h
+    change _root_.Alias29.U2754.DigestP.good point2752
+      (_root_.Alias29.U2754.DigestP.limbs w.toFin) at hb
+    simp only [Draw2754P.read, dif_pos hb, layout_eq]
+    simp only [picked, pick, dif_pos h] at hit
+    generalize layout (⟨w,h⟩ : _root_.Uniform2752.Digest.Accepted) = v at hit ⊢
+    rcases v with ⟨⟨s,q,z,r,k,j⟩,t⟩
+    change s = p
+    split at hit
+    · exact Option.some.inj hit
+    · cases hit
+  · simp [picked, pick, h] at hit
+
+theorem rare_iff_pick (pair : Node × Node) (data : Wide.SetData) (w : BitVec 256) :
+    Wide.Scan2754P.good point2752 data (pairCarry pair) w.toFin = true ↔
+      ∃ p, picked pair w p ∧ p ∈ Search.bare.allowed ∧ p ∈ data.s := by
+  simp only [Wide.Scan2754P.good, Bool.and_eq_true, decide_eq_true_eq, check_iff_pick]
+  constructor
+  · rintro ⟨⟨p,hit,allow⟩,mem⟩
+    exact ⟨p,hit,allow,read_eq_of_pick hit ▸ mem⟩
+  · rintro ⟨p,hit,allow,mem⟩
+    exact ⟨⟨p,hit,allow⟩,(read_eq_of_pick hit).symm ▸ mem⟩
+
+def allowed (f : Failures) (t : Carry point2752) (p : Place) : Prop :=
+  if h : strong f then p ∈ (Strong2754P.postedMasked point2752 (quietScan t) f h).m.allowed
+  else if z : usable f then p ∈ Search.bare.allowed ∧ p ∈ (Wide.data z).s
+  else False
+
+private theorem isSome_screened {A : Type} (f : A → Bool) (x : A) :
+    (screened f x).isSome = f x := by
+  cases e : f x <;> simp [screened,e]
+
+theorem decoder_isSome_iff_pick (pair : Node × Node) (f : Failures) (w : BitVec 256) :
+    (decoderP point2752 (quietScan (pairCarry pair)) f w).isSome = true ↔
+      ∃ p, picked pair w p ∧ allowed f (pairCarry pair) p := by
+  by_cases h : strong f
+  · simp only [decoderP, allowed, dif_pos h, Function.comp_apply, isSome_screened]
+    exact check_iff_pick pair _ w
+  · by_cases z : usable f
+    · simp only [decoderP, allowed, dif_neg h, dif_pos z, Function.comp_apply, isSome_screened]
+      exact rare_iff_pick pair _ w
+    · simp [decoderP, allowed, h, z]
+
+theorem signing_isSome_iff_pick {V : Type} (r : Signing) (menu : Menu V) (H : Hash)
+    (k : Salt × Message) :
+    (r.digest menu H k).isSome = true ↔
+      ∃ p, picked r.pair (H (msg k.1 k.2)) p ∧ r.accepted p := by
+  let w := H (msg k.1 k.2)
+  change (((pick (TopTokens.mark r.pair) w).bind
+    (fun q => if held r.accepted q then some w.toFin else none)).isSome = true) ↔
+    ∃ q, picked r.pair w q ∧ r.accepted q
+  cases e : pick (TopTokens.mark r.pair) w with
+  | none => simp [picked, e]
+  | some p =>
+    by_cases h : r.accepted p <;> simp [held, picked, e, h]
+
+theorem eq_true_iff_eq (a b : Bool) : a = b ↔ (a = true ↔ b = true) := by
+  cases a <;> cases b <;> decide
+
+theorem agree_iff_at_pick {pair : Node × Node} {w : BitVec 256}
+    (A B : Place → Prop) :
+    ((∃ p, picked pair w p ∧ A p) ↔ (∃ p, picked pair w p ∧ B p)) ↔
+      ∀ p, picked pair w p → (A p ↔ B p) := by
+  constructor
+  · intro h p pickP
+    constructor
+    · intro ap
+      obtain ⟨q,pickQ,bq⟩ := h.mp ⟨p,pickP,ap⟩
+      unfold picked at pickQ pickP
+      exact (Option.some.inj (pickQ.symm.trans pickP)) ▸ bq
+    · intro bp
+      obtain ⟨q,pickQ,aq⟩ := h.mpr ⟨p,pickP,bp⟩
+      unfold picked at pickQ pickP
+      exact (Option.some.inj (pickQ.symm.trans pickP)) ▸ aq
+  · intro h
+    exact ⟨fun ⟨p,e,ap⟩ => ⟨p,e,(h p e).mp ap⟩,
+      fun ⟨p,e,bp⟩ => ⟨p,e,(h p e).mpr bp⟩⟩
 
 end FrameDigest
 
@@ -144,6 +235,29 @@ theorem digest_frame_iff {coin : Draw} {V : Type} (u : Snapshot (domain a Q) coi
       frameDecoder_shape a Q input u.raw u.posteriorOrdinary s w
     rcases hs with ser | ser <;> rcases hd with dec | dec <;> simp_all
 
+open FrameDigest (allowed pairCarry picked)
+
+theorem digest_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
+    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (k : Salt × Message) :
+    let r := posteriorRowWith a Q input u x owner menu game shell tree rule
+    let w := observedWords a Q u.posteriorOrdinary k
+    let f := rowDecisions a Q input u.posteriorOrdinary x.1
+    r.signing.digest r.menu (u.reference (bank a Q)) k =
+      frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w ↔
+      ∀ p, picked r.signing.pair w p →
+        (r.signing.accepted p ↔ allowed f (pairCarry r.signing.pair) p) := by
+  intro r w f
+  have carry : Uniform2752.Reader.ConcreteKernel.InstalledPosterior.carryOfTop
+      u.raw u.posteriorOrdinary = pairCarry r.signing.pair :=
+    source_pair_carry a Q input u x owner menu
+  rw [digest_frame_iff a Q input u r.signing r.menu x.1 k, FrameDigest.eq_true_iff_eq,
+    FrameDigest.signing_isSome_iff_pick, reference_frame a Q u k, frameDecoder,
+    carry_shift, carry, FrameDigest.decoder_isSome_iff_pick]
+  exact FrameDigest.agree_iff_at_pick _ _
+
 theorem service_candidate_frame {coin : Draw} (u : Snapshot (domain a Q) coin)
     (i : Fin (decoded a Q input).N)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
@@ -172,6 +286,7 @@ theorem service_candidate_frame {coin : Draw} (u : Snapshot (domain a Q) coin)
   exact read k
 
 #print axioms digest_frame_iff
+#print axioms digest_frame_iff_at_pick
 #print axioms service_candidate_frame
 
 end
