@@ -12,7 +12,7 @@ def bare (r : Row) (t : ℕ) (s : State) (w : Move) : State :=
   ⟨w.center,s.count+w.added,w.pending,flags,s.group,{}⟩
 
 def quoted (r : Row) (t : ℕ) (s : State) (run : ℕ) (F : State → ℕ → ℚ) (w : Move) :=
-  (w.weight : ℚ) / 2^w.shift * (budget t run s.center (t == r.last) w *
+  (w.weight : ℚ) / 2^w.shift * (Rank.budget t run s.center (t == r.last) w *
     F (bare r t s w) (succRun t run s.center w))
 
 def modes (s : State) := List.range (if s.pending then 3 else 1)
@@ -26,7 +26,7 @@ def Covers (r : Row) (t : ℕ) (f : State → ℚ) (F : State → ℕ → ℚ) (
   if t = r.last+1 then ∀ run, f u ≤ F {u with marks := {}} run
   else ∀ v, Ready t v u → f u ≤ creditAt t v * F {u with marks := {}} v.run
 
-variable {v : Node} {m : Marks} {s : State} {t : ℕ} {r : Row} {w : Move}
+variable {v : Rank.Node} {m : Marks} {s : State} {t : ℕ} {r : Row} {w : Move}
   {f : State → ℚ} {F : State → ℕ → ℚ}
 
 theorem quoted_bound (cert : Certificate) (ht : t < 44)
