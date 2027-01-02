@@ -232,6 +232,12 @@ def collect_rename_map(
             if k == 'ident':
                 all_idents[t] += 1
                 used_idents.add(t)
+            elif k == 'qident':
+                # v13: reserve every identifier segment inside any «...» quoted ident
+                inner = t[1:-1] if t.startswith('«') and t.endswith('»') else t
+                forbidden.add(inner)
+                for seg in re.findall(r"[A-Za-z_][A-Za-z0-9_']*", inner):
+                    forbidden.add(seg)
 
         # Scan lines for declarations & forbidden contexts
         for raw_line in src.splitlines():

@@ -438,6 +438,41 @@ def main():
                 b'protected ', b'noncomputable ', b'unsafe ', b'partial ',
             )
 
+            def _strip_leading_block_comments(mlines: list[bytes], start_j: int) -> tuple[int, bytes]:
+                """Starting at `start_j`, skip whitespace, line comments, and block comments
+                (never discarding command text that follows `-/` on the same line)."""
+                j = start_j
+                n_ml = len(mlines)
+                depth = 0
+                while j < n_ml:
+                    ln = mlines[j]
+                    if depth == 0 and ln[:1] in (b' ', b'\t') and ln.strip() and not ln.strip().startswith((b'--', b'/-')):
+                        return j, ln
+                    i = 0
+                    L = len(ln)
+                    while i < L:
+                        if depth > 0:
+                            if ln[i:i + 2] == b'/-':
+                                depth += 1
+                                i += 2
+                            elif ln[i:i + 2] == b'-/':
+                                depth -= 1
+                                i += 2
+                            else:
+                                i += 1
+                        else:
+                            while i < L and ln[i:i + 1] in (b' ', b'\t', b'\r'):
+                                i += 1
+                            if i >= L or ln[i:i + 2] == b'--':
+                                break
+                            if ln[i:i + 2] == b'/-':
+                                depth = 1
+                                i += 2
+                            else:
+                                return j, ln[i:]
+                    j += 1
+                return n_ml, b''
+
             def _wraps_decl(mlines: list[bytes], start_idx: int) -> bool:
                 """True iff the command wrapped by `set_option ... in` at `start_idx`
                 is a parsed declaration (possibly behind stacked `set_option ... in`,
@@ -445,13 +480,12 @@ def main():
                 j = start_idx + 1
                 n_ml = len(mlines)
                 while j < n_ml:
-                    ln = mlines[j]
-                    s = ln.strip()
-                    if not s or s.startswith(b'--') or s.startswith(b'/-'):
-                        j += 1
-                        continue
-                    if ln[:1] in (b' ', b'\t'):
+                    j, rest = _strip_leading_block_comments(mlines, j)
+                    if j >= n_ml or not rest:
                         return False
+                    if rest[:1] in (b' ', b'\t'):
+                        return False
+                    s = rest.strip()
                     if s.startswith(b'set_option ') and s.endswith(b' in'):
                         j += 1
                         continue
@@ -459,7 +493,6 @@ def main():
                         j += 1
                         continue
                     if s.startswith(b'@['):
-                        # Inline attribute `@[simp] def ...` or standalone `@[simp]` line
                         rb = s.find(b']')
                         if rb != -1 and s[rb + 1:].strip():
                             s = s[rb + 1:].strip()
@@ -505,11 +538,15 @@ def main():
                             max_hb = v if max_hb is None else max(max_hb, v)
                         continue
                     if mm := _opt_rd_re.match(s):
-                        if is_in and not _wraps_decl(mlines, li):
+                        v = int(mm.group(1))
+                        # v13: treat `maxRecDepth 0` like `maxHeartbeats 0` (keep scoped)
+                        if is_in and (v == 0 or not _wraps_decl(mlines, li)):
                             kept.append(line)
                             continue
-                        v = int(mm.group(1))
-                        max_rd = v if max_rd is None else max(max_rd, v)
+                        if v == 0 or max_rd == 0:
+                            max_rd = 0
+                        else:
+                            max_rd = v if max_rd is None else max(max_rd, v)
                         continue
                     if mm := _opt_ex_re.match(s):
                         if is_in and not _wraps_decl(mlines, li):

@@ -259,6 +259,49 @@ def _split_plain_open(line: str) -> list[str]:
     return ['open ' + t for t in toks]
 
 
+_DECL_NAME_RE = re.compile(
+    r'^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|unsafe|partial|local|scoped)\s+)*'
+    r'(?:def|theorem|lemma|abbrev|structure|class|inductive|coinductive|opaque|instance)\s+'
+    r'([A-Za-z_][A-Za-z0-9_\'.]*)'
+)
+
+
+def _open_nonroot_roots(line: str) -> set[str]:
+    """Return the set of non-`_root_.` leading namespace segments referenced by `open`."""
+    if not line.startswith('open '):
+        return set()
+    rest = line[5:].strip()
+    if rest.startswith('scoped '):
+        rest = rest[7:].strip()
+    for sep in ('(', ' renaming ', ' hiding '):
+        if sep in rest:
+            rest = rest.split(sep, 1)[0].strip()
+    roots: set[str] = set()
+    for tok in rest.split():
+        if not tok.startswith('_root_.'):
+            roots.add(tok.split('.', 1)[0])
+    return roots
+
+
+def _created_ns_roots(nodes) -> set[str]:
+    """Over-approximate every namespace segment that declarations inside `nodes`
+    could create (any `namespace`, `structure`, `inductive`, `class`, `def`, etc.)."""
+    out: set[str] = set()
+    for n in nodes:
+        if n[0] == 'ns':
+            out.add(n[1])
+            out.update(_created_ns_roots(n[2]))
+        elif n[0] == 'line':
+            s = n[1].lstrip()
+            if m := _DECL_NAME_RE.match(s):
+                for seg in m.group(1).split('.'):
+                    out.add(seg)
+            elif s.startswith('namespace '):
+                for seg in s[10:].strip().split('.'):
+                    out.add(seg)
+        elif n[0] != 'mutual':
+            out.update(_created_ns_roots(n[2]))
+    return out
 def _split_leading_opens(children):
     opens = []
     idx = 0
@@ -309,7 +352,7 @@ def _hoist_common_opens_and_noncomp(nodes):
             ch = n[2]
             j = 0
             while j < len(ch) and ch[j][0] == 'line' and is_hoistable_open(ch[j][1]):
-                opens.append(ch[j][1])
+                opens.extend(_split_plain_open(ch[j][1]))
                 j += 1
             return opens, True, ch[j:]
         return None
@@ -346,14 +389,23 @@ def _hoist_common_opens_and_noncomp(nodes):
             cur_pref = list(run[k][0])
             cur_abs = [o for o in run[k][0] if is_strict_abs_open(o)]
             cur_nc = run[k][1]
+            created_before: set[str] = set()
             for r in range(k + 2, len(run) + 1):
+                # v13: never hoist a non-`_root_.` open across an earlier section that
+                # creates a namespace/decl matching any of its target roots (e.g. `ScopeProbe.Nat`).
+                created_before |= _created_ns_roots(run[r - 2][2])
                 ops_r, nc_r, _ = run[r - 1]
                 m = 0
                 while m < len(cur_pref) and m < len(ops_r) and cur_pref[m] == ops_r[m]:
+                    if _open_nonroot_roots(cur_pref[m]) & created_before:
+                        break
                     m += 1
                 cur_pref = cur_pref[:m]
                 ops_r_set = set(ops_r)
-                cur_abs = [o for o in cur_abs if o in ops_r_set]
+                cur_abs = [
+                    o for o in cur_abs
+                    if o in ops_r_set and not (_open_nonroot_roots(o) & created_before)
+                ]
                 cur_nc = cur_nc and nc_r
                 pref_set = set(cur_pref)
                 extra_abs = [o for o in cur_abs if o not in pref_set]
@@ -392,19 +444,33 @@ def _hoist_common_opens_and_noncomp(nodes):
     return out
 
 
+_INDENTED_SCOPE_DIRTY_RE = re.compile(
+    r'^(?:open|variable|variables|universe|universes|set_option|local|scoped|'
+    r'attribute|omit|include|notation|macro|syntax|infix|infixl|infixr|prefix|postfix|elab)\b'
+)
+
+
 def _is_clean_section_body(children) -> bool:
-    """True iff `children` contains no direct scope-modifying lines (nested
-    `section`/`noncomp`/`ns`/`named_sec` nodes are self-isolating)."""
+    """True iff `children` contains no direct scope-modifying lines (including
+    indented `include`/`omit`/`variable` or `@[local/scoped ...]` attributes)."""
     for c in children:
         if c[0] == 'line':
+            s = c[1].strip()
+            if not s:
+                continue
+            # v13: any `@[...]` attribute (e.g. `@[local instance]`, `@[scoped simp]`) is scope-sensitive
+            if '@[' in s:
+                return False
             kw = c[2]
             if kw in _SCOPE_DIRTY_FIRST_TOKS:
-                # `noncomputable def/abbrev/instance` is fine; `noncomputable section` is a node
                 if kw == 'noncomputable':
                     continue
-                # `set_option ... in` or `open ... in` only scopes to the next command
-                s = c[1].rstrip()
                 if kw in ('set_option', 'open') and (s.endswith(' in') or ' in ' in s):
+                    continue
+                return False
+            # Also catch indented scope-modifying commands (e.g. indented `include h`)
+            if _INDENTED_SCOPE_DIRTY_RE.match(s):
+                if (s.startswith('set_option ') or s.startswith('open ')) and (s.endswith(' in') or ' in ' in s):
                     continue
                 return False
     return True
@@ -489,10 +555,13 @@ def _render(nodes) -> str:
     return '\n'.join(lines) + '\n'
 
 
+_OMIT_INCLUDE_RE = re.compile(r'^(?:omit|include)\b')
+
+
 def _has_omit_or_include(nodes) -> bool:
     for n in nodes:
         if n[0] == 'line':
-            if n[2] in ('omit', 'include'):
+            if n[2] in ('omit', 'include') or _OMIT_INCLUDE_RE.match(n[1].strip()):
                 return True
         elif n[0] != 'mutual':
             if _has_omit_or_include(n[2]):
@@ -670,6 +739,51 @@ def self_check() -> None:
     s4 = "set_option maxHeartbeats 0 in\nsection\ndef a := 1\nend\n"
     out4, sav4 = coalesce(s4)
     assert out4 == s4 and sav4 == 0, (out4, sav4)
+
+    # 5. v13 regression: indented `include` keeps section isolated & blocks var hoisting
+    s5 = (
+        "namespace ScopeProbe.A\n"
+        "variable (x : Nat)\n"
+        "  include x\n"
+        "def f := 1\n"
+        "end ScopeProbe.A\n"
+        "namespace ScopeProbe.A\n"
+        "variable (x : Nat)\n"
+        "def g := 2\n"
+        "end ScopeProbe.A\n"
+    )
+    out5, _ = coalesce(s5)
+    assert out5.count("variable (x : Nat)") == 2, out5
+
+    # 6. v13 regression: `@[local instance]` is never unwrapped from its section
+    s6 = (
+        "namespace ScopeProbe.B\n"
+        "section\n"
+        "@[local instance] def inst1 : Inhabited Unit := ⟨()⟩\n"
+        "end\n"
+        "def g := 2\n"
+        "end ScopeProbe.B\n"
+    )
+    out6, _ = coalesce(s6)
+    assert "section\n@[local instance]" in out6, out6
+
+    # 7. v13 regression: `open Nat` is NOT hoisted across a section that creates `Nat`
+    s7 = (
+        "namespace ScopeProbe.LongNameHere\n"
+        "open Nat\n"
+        "open scoped Classical\n"
+        "namespace Nat\n"
+        "def val := 1\n"
+        "end Nat\n"
+        "end ScopeProbe.LongNameHere\n"
+        "namespace ScopeProbe.LongNameHere\n"
+        "open Nat\n"
+        "open scoped Classical\n"
+        "def g := val\n"
+        "end ScopeProbe.LongNameHere\n"
+    )
+    out7, _ = coalesce(s7)
+    assert out7.count("open Nat") == 2, out7
 
 
 if __name__ == '__main__':
