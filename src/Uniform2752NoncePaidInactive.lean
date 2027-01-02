@@ -89,7 +89,7 @@ theorem paidInactiveSuccessOfObservation (hb : Bank.book ⊆ D) (Q : ℕ)
   intro rs z ok p t w _ out
   obtain ⟨x,v,u,sk,hash,rfl,ret,el⟩ := offered_to_eligiblePaid
     (paidOrderedData d (offerInputs input f) hb Q) hb Q sites back inside z ok p out
-  obtain ⟨seek,high,_⟩ := ownerStartAt_spec input x.p (offerCarry t x.p)
+  obtain ⟨seek,high⟩ := jointOwnerStartAt_spec input x.p (offerCarry t x.p)
   rw [offerCarry_eq el] at seek
   have up : (offerInputs input f).higher t x.p := ⟨x,rfl,el⟩
   have hit := obs x v u _ ret seek high _ up
