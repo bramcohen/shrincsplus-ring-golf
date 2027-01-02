@@ -28,12 +28,9 @@ def rapidQuotes (s p D : Nat) :=
       let t := (z/b^(22-(s+p))%b) * (2048^(3*22)*mulDown D D)
       (t*2^320+unit-1)/unit)
 
-elab "rapidBatch22 " s:num p:num D:num : term => do
-  let xs := rapidQuotes s.getNat p.getNat D.getNat
-  return ← Lean.Meta.mkListLit (Lean.mkConst `Nat) (xs.map Lean.mkNatLit)
 
 
-def speedSample := rapidBatch22 14 6 2
+def speedSample := eval% rapidQuotes 14 6 2
 theorem speedCheck : ∀ y : Fin 7, fusedValid 14 6 2 y.val 0 speedSample[y.val]! := by
   unfold fusedValid
   decide +kernel

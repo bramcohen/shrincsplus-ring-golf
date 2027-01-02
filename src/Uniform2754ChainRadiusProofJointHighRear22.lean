@@ -56,29 +56,29 @@ theorem highNormal : ∀ m : Fin 16,m ≠ 4 → m ≠ 8 → ∀ i : Fin 13,
 def highSingle (slot t B n : Nat) :=
   if slot=2 then Card22x2.dx508 22 B true false n (order slot t)
   else Card22x3.dx508 22 B true false n (order slot t)
-elab "isolatedHigh " s:num t:num : term => do
-  let hi := isolated s.getNat t.getNat true
-  return ← Lean.Meta.mkListLit (Lean.mkConst `Nat) ((List.range 13).map fun i => Lean.mkNatLit (hi[i]!))
+def isolatedHighList (s t : Nat) : List Nat :=
+  let hi := isolated s t true
+  (List.range 13).map fun i => hi[i]!
 
 def highMatch (slot t : Nat) (xs : List Nat) :=
   ∀ n : Fin 13,highSingle slot t 1 n.val < 2^1440 ∧
     highSingle slot t (2^1440) n.val = xs[n.val]?.getD 0
 
-def high2x0 := isolatedHigh 2 0
+def high2x0 := eval% isolatedHighList 2 0
 theorem good2x0 : highMatch 2 0 high2x0 := by unfold highMatch;decide +kernel
-def high2x1 := isolatedHigh 2 1
+def high2x1 := eval% isolatedHighList 2 1
 theorem good2x1 : highMatch 2 1 high2x1 := by unfold highMatch;decide +kernel
-def high2x2 := isolatedHigh 2 2
+def high2x2 := eval% isolatedHighList 2 2
 theorem good2x2 : highMatch 2 2 high2x2 := by unfold highMatch;decide +kernel
-def high2x3 := isolatedHigh 2 3
+def high2x3 := eval% isolatedHighList 2 3
 theorem good2x3 : highMatch 2 3 high2x3 := by unfold highMatch;decide +kernel
-def high2x4 := isolatedHigh 2 4
+def high2x4 := eval% isolatedHighList 2 4
 theorem good2x4 : highMatch 2 4 high2x4 := by unfold highMatch;decide +kernel
-def high2x5 := isolatedHigh 2 5
+def high2x5 := eval% isolatedHighList 2 5
 theorem good2x5 : highMatch 2 5 high2x5 := by unfold highMatch;decide +kernel
-def high2x10 := isolatedHigh 2 10
+def high2x10 := eval% isolatedHighList 2 10
 theorem good2x10 : highMatch 2 10 high2x10 := by unfold highMatch;decide +kernel
-def high2x11 := isolatedHigh 2 11
+def high2x11 := eval% isolatedHighList 2 11
 theorem good2x11 : highMatch 2 11 high2x11 := by unfold highMatch;decide +kernel
 def highSide2 : Nat → List Nat
   | 0 => high2x0
@@ -104,21 +104,21 @@ theorem highOK2 : ∀ t : Nat, t ≤ 5 ∨ t=10 ∨ t=11 → highMatch 2 t (high
   | 10, _ => good2x10
   | 11, _ => good2x11
   | t+12, _ => by omega
-def high3x0 := isolatedHigh 3 0
+def high3x0 := eval% isolatedHighList 3 0
 theorem good3x0 : highMatch 3 0 high3x0 := by unfold highMatch;decide +kernel
-def high3x1 := isolatedHigh 3 1
+def high3x1 := eval% isolatedHighList 3 1
 theorem good3x1 : highMatch 3 1 high3x1 := by unfold highMatch;decide +kernel
-def high3x2 := isolatedHigh 3 2
+def high3x2 := eval% isolatedHighList 3 2
 theorem good3x2 : highMatch 3 2 high3x2 := by unfold highMatch;decide +kernel
-def high3x3 := isolatedHigh 3 3
+def high3x3 := eval% isolatedHighList 3 3
 theorem good3x3 : highMatch 3 3 high3x3 := by unfold highMatch;decide +kernel
-def high3x4 := isolatedHigh 3 4
+def high3x4 := eval% isolatedHighList 3 4
 theorem good3x4 : highMatch 3 4 high3x4 := by unfold highMatch;decide +kernel
-def high3x5 := isolatedHigh 3 5
+def high3x5 := eval% isolatedHighList 3 5
 theorem good3x5 : highMatch 3 5 high3x5 := by unfold highMatch;decide +kernel
-def high3x10 := isolatedHigh 3 10
+def high3x10 := eval% isolatedHighList 3 10
 theorem good3x10 : highMatch 3 10 high3x10 := by unfold highMatch;decide +kernel
-def high3x11 := isolatedHigh 3 11
+def high3x11 := eval% isolatedHighList 3 11
 theorem good3x11 : highMatch 3 11 high3x11 := by unfold highMatch;decide +kernel
 def highSide3 : Nat → List Nat
   | 0 => high3x0

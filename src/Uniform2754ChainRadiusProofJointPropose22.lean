@@ -1,6 +1,5 @@
 import Uniform2754ChainRadiusProofJointFold22
-import Lean.Elab.Term
-import Lean.Meta.AppBuilder
+import Mathlib.Tactic.Eval
 namespace RadiusMini.Propose
 open WarmMini WarmMini.Tail
 set_option maxHeartbeats 150000000
@@ -92,9 +91,8 @@ def forecast (m : Nat) (big : Bool) : Array Nat := Id.run do
     if m.testBit (3-i) then x := layer (3-i) big x
   return x
 
-elab "terminalWords " m:num : term => do
-  let lo := forecast m.getNat false
-  let hi := forecast m.getNat true
-  let xs := (List.range 15).map fun i => Lean.mkNatLit (if i≤12 then lo[i]! else hi[i]!)
-  return ← Lean.Meta.mkListLit (Lean.mkConst `Nat) xs
+def terminalWordsList (m : Nat) : List Nat :=
+  let lo := forecast m false
+  let hi := forecast m true
+  (List.range 15).map fun i => if i ≤ 12 then lo[i]! else hi[i]!
 end RadiusMini.Propose
