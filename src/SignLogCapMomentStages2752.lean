@@ -128,6 +128,33 @@ theorem stage_succ_fail_split {X : Type} [Fintype X]
   have h2 := mul_le_mul_of_nonneg_left hfail hYf0
   linarith
 
+theorem stage_joint_succ_fail_split {X Y : Type} [Fintype X] [Fintype Y] [Nonempty Y]
+    (E succ : X → Prop) (Good : X × Y → Prop) (cost : X → ℕ)
+    (Y_succ Y_fail ordBound hardBound badCap failCap : ℝ)
+    (hYs0 : 0 ≤ Y_succ) (hYf0 : 0 ≤ Y_fail) (hhard0 : 0 ≤ hardBound)
+    (hord : (𝔼 p : X × Y, if E p.1 ∧ succ p.1 ∧ Good p then
+      blockRate BUDGET_SIGN ^ cost p.1 else 0) ≤
+        ordBound * (𝔼 x : X, if E x then (1 : ℝ) else 0))
+    (hhard : ∀ x, E x → blockRate BUDGET_SIGN ^ cost x ≤ hardBound)
+    (hbad : (𝔼 p : X × Y, if E p.1 ∧ succ p.1 ∧ ¬ Good p then (1 : ℝ) else 0) ≤
+      badCap * (𝔼 x : X, if E x then (1 : ℝ) else 0))
+    (hfail : (𝔼 p : X × Y, if E p.1 ∧ ¬ succ p.1 then (1 : ℝ) else 0) ≤
+      failCap * (𝔼 x : X, if E x then (1 : ℝ) else 0)) :
+    (𝔼 x : X, if E x then
+      blockRate BUDGET_SIGN ^ cost x * (if succ x then Y_succ else Y_fail) else 0) ≤
+    ((ordBound + hardBound * badCap) * Y_succ + (hardBound * failCap) * Y_fail) *
+      (𝔼 x : X, if E x then (1 : ℝ) else 0) := by
+  have event : (𝔼 p : X × Y, if E p.1 then (1 : ℝ) else 0) =
+      𝔼 x : X, if E x then (1 : ℝ) else 0 :=
+    ex_fst (fun x : X => if E x then (1 : ℝ) else 0)
+  have split := stage_succ_fail_split (fun p : X × Y => E p.1)
+    (fun p : X × Y => succ p.1) Good (fun p : X × Y => cost p.1)
+    Y_succ Y_fail ordBound hardBound badCap failCap hYs0 hYf0 hhard0
+    (by simpa only [event] using hord) (fun p => hhard p.1)
+    (by simpa only [event] using hbad) (by simpa only [event] using hfail)
+  rw [event, ex_fst] at split
+  exact split
+
 private theorem nextVal_nonneg (j : Level) : (0 : ℝ) ≤ (nextValAt quotes15 j : ℝ) := by
   have hq : ∀ l : Fin 15, (0 : ℚ) ≤ nextValAt quotes15 l := by decide +kernel
   exact_mod_cast hq j
@@ -168,6 +195,113 @@ private theorem y2AtWidth_nonneg (j : Level) (w : Width) : (0 : ℝ) ≤ (y2AtWi
   unfold y2AtWidthQ
   push_cast
   positivity
+
+def stageJointOrdinaryPrice (stage : Fin 4) (w : Width) : ℝ :=
+  (if stage = 0 then zWidth w else (ordinaryPrice stage : ℝ)) *
+    ((Uniform2752.CountScreen.data stage.val).multiplier : ℝ) / 10 ^ 10
+
+def stageJointHardPrice (stage : Fin 4) (w : Width) : ℝ :=
+  if stage = 0 then zWidth w * (priceQ 1250000 : ℝ) else (hardPrice stage : ℝ)
+
+def stageJointFailCap (stage : Fin 4) : ℝ :=
+  if stage.val < 2 then (stageFailQ stage : ℝ) else ((stageBadQ stage + stageVetoQ stage : ℚ) : ℝ)
+
+def stageSuccessQuote (stage : Fin 4) (j : Level) (w : Width) : ℝ :=
+  match stage.val with
+  | 0 => priceQ 154
+  | 1 => y0AtWidthQ j w
+  | 2 => y1AtWidthQ j w
+  | _ => y2AtWidthQ j w
+
+def stageOutputQuote (stage : Fin 4) (j : Level) (w : Width) : ℝ :=
+  match stage.val with
+  | 0 => y0AtWidthQ j w
+  | 1 => y1AtWidthQ j w
+  | 2 => y2AtWidthQ j w
+  | _ => y3AtWidthQ j w
+
+theorem stage_joint_quote_coeff (stage : Fin 4) (j : Level) (w : Width) :
+    ((stageJointOrdinaryPrice stage w + stageJointHardPrice stage w * (stageBadQ stage : ℝ)) *
+      stageSuccessQuote stage j w + stageJointHardPrice stage w * stageJointFailCap stage *
+        (nextValAt quotes15 j : ℝ)) = stageOutputQuote stage j w := by
+  fin_cases stage
+  · change
+      ((zWidth w * ((Uniform2752.CountScreen.data 0).multiplier : ℝ) / 10 ^ 10 +
+        zWidth w * (priceQ 1250000 : ℝ) * (stageBadQ 0 : ℝ)) * (priceQ 154 : ℝ) +
+       (zWidth w * (priceQ 1250000 : ℝ) * (stageFailQ 0 : ℝ)) * (nextValAt quotes15 j : ℝ)) =
+      (y0AtWidthQ j w : ℝ)
+    unfold y0AtWidthQ ownerA0AtQ ownerF0AtQ ownerCoeffA0Q ownerCoeffF0Q zWidth
+    push_cast
+    ring
+  · change
+      (((ordinaryPrice 1 : ℝ) * ((Uniform2752.CountScreen.data 1).multiplier : ℝ) / 10 ^ 10 +
+        (hardPrice 1 : ℝ) * (stageBadQ 1 : ℝ)) * (y0AtWidthQ j w : ℝ) +
+       ((hardPrice 1 : ℝ) * (stageFailQ 1 : ℝ)) * (nextValAt quotes15 j : ℝ)) =
+      (y1AtWidthQ j w : ℝ)
+    unfold y1AtWidthQ stageA stageF
+    simp only [Fin.val_one, Nat.one_lt_ofNat, ↓reduceIte]
+    push_cast
+    ring
+  · change
+      (((ordinaryPrice 2 : ℝ) * ((Uniform2752.CountScreen.data 2).multiplier : ℝ) / 10 ^ 10 +
+        (hardPrice 2 : ℝ) * (stageBadQ 2 : ℝ)) * (y1AtWidthQ j w : ℝ) +
+       ((hardPrice 2 : ℝ) * ((stageBadQ 2 + stageVetoQ 2 : ℚ) : ℝ)) * (nextValAt quotes15 j : ℝ)) =
+      (y2AtWidthQ j w : ℝ)
+    unfold y2AtWidthQ stageA stageF
+    simp only [show ¬ ((2 : Fin 4).val < 2) by decide, ↓reduceIte]
+    push_cast
+    ring
+  · change
+      (((ordinaryPrice 3 : ℝ) * ((Uniform2752.CountScreen.data 3).multiplier : ℝ) / 10 ^ 10 +
+        (hardPrice 3 : ℝ) * (stageBadQ 3 : ℝ)) * (y2AtWidthQ j w : ℝ) +
+       ((hardPrice 3 : ℝ) * ((stageBadQ 3 + stageVetoQ 3 : ℚ) : ℝ)) * (nextValAt quotes15 j : ℝ)) =
+      (y3AtWidthQ j w : ℝ)
+    unfold y3AtWidthQ stageA stageF
+    simp only [show ¬ ((3 : Fin 4).val < 2) by decide, ↓reduceIte]
+    push_cast
+    ring
+
+private theorem stage_success_quote_nonneg (stage : Fin 4) (j : Level) (w : Width) :
+    0 ≤ stageSuccessQuote stage j w := by
+  fin_cases stage
+  · exact priceQ154_nonneg
+  · exact y0AtWidth_nonneg j w
+  · exact y1AtWidth_nonneg j w
+  · exact y2AtWidth_nonneg j w
+
+private theorem stage_joint_hard_nonneg (stage : Fin 4) (w : Width) :
+    0 ≤ stageJointHardPrice stage w := by
+  have rate : 0 ≤ blockRate BUDGET_SIGN := zero_le_one.trans (blockRate_one _)
+  fin_cases stage
+  · exact (pow_nonneg rate _).trans (owner_hard_pow_le w)
+  · exact (pow_nonneg rate _).trans ht0_hard_pow_le
+  · exact (pow_nonneg rate _).trans ht1_hard_pow_le
+  · exact (pow_nonneg rate _).trans ht2_hard_pow_le
+
+/-- Apply the exact sheet quote to the good, bad and failure moments on the joint sample. -/
+theorem stage_joint_price {X Y : Type} [Fintype X] [Fintype Y] [Nonempty Y]
+    (stage : Fin 4) (j : Level) (w : Width)
+    (E succ : X → Prop) (Good : X × Y → Prop) (cost : X → ℕ)
+    (hord : (𝔼 p : X × Y, if E p.1 ∧ succ p.1 ∧ Good p then
+      blockRate BUDGET_SIGN ^ cost p.1 else 0) ≤
+        stageJointOrdinaryPrice stage w * (𝔼 x : X, if E x then (1 : ℝ) else 0))
+    (hhard : ∀ x, E x → blockRate BUDGET_SIGN ^ cost x ≤ stageJointHardPrice stage w)
+    (hbad : (𝔼 p : X × Y, if E p.1 ∧ succ p.1 ∧ ¬ Good p then (1 : ℝ) else 0) ≤
+      (stageBadQ stage : ℝ) * (𝔼 x : X, if E x then (1 : ℝ) else 0))
+    (hfail : (𝔼 p : X × Y, if E p.1 ∧ ¬ succ p.1 then (1 : ℝ) else 0) ≤
+      stageJointFailCap stage * (𝔼 x : X, if E x then (1 : ℝ) else 0)) :
+    (𝔼 x : X, if E x then
+      blockRate BUDGET_SIGN ^ cost x *
+        (if succ x then stageSuccessQuote stage j w else (nextValAt quotes15 j : ℝ))
+      else 0) ≤ stageOutputQuote stage j w * (𝔼 x : X, if E x then (1 : ℝ) else 0) := by
+  have bound := stage_joint_succ_fail_split E succ Good cost
+    (stageSuccessQuote stage j w) (nextValAt quotes15 j : ℝ)
+    (stageJointOrdinaryPrice stage w) (stageJointHardPrice stage w)
+    (stageBadQ stage : ℝ) (stageJointFailCap stage)
+    (stage_success_quote_nonneg stage j w) (nextVal_nonneg j) (stage_joint_hard_nonneg stage w)
+    hord hhard hbad hfail
+  rw [stage_joint_quote_coeff] at bound
+  exact bound
 
 variable {D : Finset Query}
 variable (s : Submission) (sk : SecretKey) (tree : Sample D → MachineState)
@@ -268,10 +402,7 @@ theorem hstage0_of_coupling {α : Type} (top : OracleComp HashSpec α) (m : Mess
       ((zWidth w * ((Uniform2752.CountScreen.data 0).multiplier : ℝ) / 10 ^ 10 +
         zWidth w * (priceQ 1250000 : ℝ) * (stageBadQ 0 : ℝ)) * (priceQ 154 : ℝ) +
        (zWidth w * (priceQ 1250000 : ℝ) * (stageFailQ 0 : ℝ)) * (nextValAt quotes15 j : ℝ)) =
-      (y0AtWidthQ j w : ℝ) := by
-    unfold y0AtWidthQ ownerA0AtQ ownerF0AtQ ownerCoeffA0Q ownerCoeffF0Q zWidth
-    push_cast
-    ring
+      (y0AtWidthQ j w : ℝ) := stage_joint_quote_coeff (0 : Fin 4) j w
   rw [hcoeff] at hmain
   have heqL :
       (𝔼 g : D → BitVec 256, if τHT0 s sk m st g = d₀ then
@@ -383,11 +514,7 @@ theorem hstage1_of_coupling {α : Type} (top : OracleComp HashSpec α) (m : Mess
       (((ordinaryPrice 1 : ℝ) * ((Uniform2752.CountScreen.data 1).multiplier : ℝ) / 10 ^ 10 +
         (hardPrice 1 : ℝ) * (stageBadQ 1 : ℝ)) * (y0AtWidthQ j w : ℝ) +
        ((hardPrice 1 : ℝ) * (stageFailQ 1 : ℝ)) * (nextValAt quotes15 j : ℝ)) =
-      (y1AtWidthQ j w : ℝ) := by
-    unfold y1AtWidthQ stageA stageF
-    simp only [Fin.val_one, Nat.one_lt_ofNat, ↓reduceIte]
-    push_cast
-    ring
+      (y1AtWidthQ j w : ℝ) := stage_joint_quote_coeff (1 : Fin 4) j w
   rw [hcoeff] at hmain
   have heqL :
       (𝔼 g : D → BitVec 256, if τHT1 s sk m st g = d₁ then
@@ -498,11 +625,7 @@ theorem hstage2_of_coupling {α : Type} (top : OracleComp HashSpec α) (m : Mess
       (((ordinaryPrice 2 : ℝ) * ((Uniform2752.CountScreen.data 2).multiplier : ℝ) / 10 ^ 10 +
         (hardPrice 2 : ℝ) * (stageBadQ 2 : ℝ)) * (y1AtWidthQ j w : ℝ) +
        ((hardPrice 2 : ℝ) * ((stageBadQ 2 + stageVetoQ 2 : ℚ) : ℝ)) * (nextValAt quotes15 j : ℝ)) =
-      (y2AtWidthQ j w : ℝ) := by
-    unfold y2AtWidthQ stageA stageF
-    simp only [show ¬ ((2 : Fin 4).val < 2) by decide, ↓reduceIte]
-    push_cast
-    ring
+      (y2AtWidthQ j w : ℝ) := stage_joint_quote_coeff (2 : Fin 4) j w
   rw [hcoeff] at hmain
   have heqL :
       (𝔼 g : D → BitVec 256, if τHT2 s sk m st g = d₂ then
@@ -611,11 +734,7 @@ theorem hstage3_of_coupling {α : Type} (top : OracleComp HashSpec α) (m : Mess
       (((ordinaryPrice 3 : ℝ) * ((Uniform2752.CountScreen.data 3).multiplier : ℝ) / 10 ^ 10 +
         (hardPrice 3 : ℝ) * (stageBadQ 3 : ℝ)) * (y2AtWidthQ j w : ℝ) +
        ((hardPrice 3 : ℝ) * ((stageBadQ 3 + stageVetoQ 3 : ℚ) : ℝ)) * (nextValAt quotes15 j : ℝ)) =
-      (y3AtWidthQ j w : ℝ) := by
-    unfold y3AtWidthQ stageA stageF
-    simp only [show ¬ ((3 : Fin 4).val < 2) by decide, ↓reduceIte]
-    push_cast
-    ring
+      (y3AtWidthQ j w : ℝ) := stage_joint_quote_coeff (3 : Fin 4) j w
   rw [hcoeff] at hmain
   have hE3_le :
       (𝔼 g : D → BitVec 256, if E₃ g then (1 : ℝ) else 0) ≤
@@ -637,6 +756,9 @@ theorem hstage3_of_coupling {α : Type} (top : OracleComp HashSpec α) (m : Mess
 #print axioms ht1_hard_pow_le
 #print axioms ht2_hard_pow_le
 #print axioms stage_succ_fail_split
+#print axioms stage_joint_succ_fail_split
+#print axioms stage_joint_quote_coeff
+#print axioms stage_joint_price
 #print axioms hstage0_of_coupling
 #print axioms hstage1_of_coupling
 #print axioms hstage2_of_coupling

@@ -17,33 +17,6 @@ set_option maxRecDepth 24000
 set_option exponentiation.threshold 10000
 open Classical
 
-theorem stage_joint_succ_fail_split {X Y : Type} [Fintype X] [Fintype Y] [Nonempty Y]
-    (E succ : X → Prop) (Good : X × Y → Prop) (cost : X → ℕ)
-    (Y_succ Y_fail ordBound hardBound badCap failCap : ℝ)
-    (hYs0 : 0 ≤ Y_succ) (hYf0 : 0 ≤ Y_fail) (hhard0 : 0 ≤ hardBound)
-    (hord : (𝔼 p : X × Y, if E p.1 ∧ succ p.1 ∧ Good p then
-      blockRate BUDGET_SIGN ^ cost p.1 else 0) ≤
-        ordBound * (𝔼 x : X, if E x then (1 : ℝ) else 0))
-    (hhard : ∀ x, E x → blockRate BUDGET_SIGN ^ cost x ≤ hardBound)
-    (hbad : (𝔼 p : X × Y, if E p.1 ∧ succ p.1 ∧ ¬ Good p then (1 : ℝ) else 0) ≤
-      badCap * (𝔼 x : X, if E x then (1 : ℝ) else 0))
-    (hfail : (𝔼 p : X × Y, if E p.1 ∧ ¬ succ p.1 then (1 : ℝ) else 0) ≤
-      failCap * (𝔼 x : X, if E x then (1 : ℝ) else 0)) :
-    (𝔼 x : X, if E x then
-      blockRate BUDGET_SIGN ^ cost x * (if succ x then Y_succ else Y_fail) else 0) ≤
-    ((ordBound + hardBound * badCap) * Y_succ + (hardBound * failCap) * Y_fail) *
-      (𝔼 x : X, if E x then (1 : ℝ) else 0) := by
-  have event : (𝔼 p : X × Y, if E p.1 then (1 : ℝ) else 0) =
-      𝔼 x : X, if E x then (1 : ℝ) else 0 :=
-    ex_fst (fun x : X => if E x then (1 : ℝ) else 0)
-  have split := stage_succ_fail_split (fun p : X × Y => E p.1)
-    (fun p : X × Y => succ p.1) Good (fun p : X × Y => cost p.1)
-    Y_succ Y_fail ordBound hardBound badCap failCap hYs0 hYf0 hhard0
-    (by simpa only [event] using hord) (fun p => hhard p.1)
-    (by simpa only [event] using hbad) (by simpa only [event] using hfail)
-  rw [event, ex_fst] at split
-  exact split
-
 theorem shortage_miss_intersection {Tree Offers : Type} [Fintype Tree] [Fintype Offers]
     (short : Tree → Prop) (miss : Offers → Prop) (badCap : ℝ)
     (hshort : (𝔼 t : Tree, if short t then (1 : ℝ) else 0) ≤ 1 / 8192)
@@ -226,7 +199,6 @@ theorem expect_joint_ordinal_coupled_le {Q I Spare : Type}
       ex_equiv exchange (fun p => H p.2)
     _ = _ := ex_snd H
 
-#print axioms stage_joint_succ_fail_split
 #print axioms shortage_miss_intersection
 #print axioms rankArrays_old
 #print axioms expect_old_ranks
