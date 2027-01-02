@@ -80,3 +80,27 @@ batch schedule or a bounded coefficient cache, since it
 is a different key. This paper establishes exactness and
 operation counts. It does not establish a Lean runtime,
 a packed size saving, or a passing maximal-tag budget.
+
+## Tighter directory with exact tag and age identifications
+
+Use the candidate shapes and representatives of
+`SizeLateExact2752` at `bd1f1a3c07554843c86f1780463cb3a81710689f`.
+At each nonterminal page, enumerate the distinct source
+representatives, then use the same rate key and raw
+destination descriptor. Equal raw descriptors suffice for
+the batch. Identifications at the destination can permit
+additional sharing. This count gives them no credit.
+
+| Tight directory, n = 7,…,28 | Fine rows | Scalar products before reuse | Scalar products after grade reuse | Batches of up to 16 | Batches of up to 32 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Before source identifications | 1,922,276 | 449,412,336 | 236,284,088 | 736,271 | 431,508 |
+| After exact source identifications | 1,471,360 | 347,914,328 | 226,203,000 | 690,884 | 404,109 |
+| After exact identifications, only n = 28 | 90,514 | 22,614,952 | 14,601,064 | 43,002 | 25,050 |
+
+The tighter directory can change shape by block, so count
+pages two through nine separately, and include three
+copies of page one. The table omits the three root sums,
+pool rows, and terminal page. The exact identifications
+and shape closure remain premises. The counts model reuse
+on that directory and provide a paper estimate of the
+batched arithmetic alongside its proposed two-page schedule.
