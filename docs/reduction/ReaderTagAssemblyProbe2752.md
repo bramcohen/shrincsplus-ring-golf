@@ -23,7 +23,8 @@ premises. `exact_seven_result` invokes `exact_seven_paths`; it does
 not invoke `installed_live_projection`. Their source import edge is
 not a theorem that composes their conclusions.
 
-The written linked record source contains
+At the original integration revision `e5c11975b2300ada59699fe6ee876240ca5fe6d3`,
+the linked record source contains
 `ReaderLinkedLeafRecordSource2752.paidNodeAt_of_record`.
 `ReaderRetainedTipPrefix2752` imports that module but does not invoke
 `paidNodeAt_of_record` or `paidNodeAt`; no other `src` module invokes
@@ -73,7 +74,9 @@ gives `paidNodeAt p l t c v i.val = some value`. This uses the
 physical source theorem and the linked-record theorem on the *same*
 `r,b,v`, so it is stronger than merely importing their modules.
 
-The exact Lean theorem to add in `Uniform2752.Reader.PaidCylinder` is:
+The exact Lean theorem, now written at
+`ec855a9e368afcd258a84da36e7a46198135741e` in
+`Uniform2752.Reader.PaidCylinder`, is:
 
 ```lean
 theorem paidNodeAt_of_installed_tip {D : Finset Query} (hb : Bank.book ⊆ D)
