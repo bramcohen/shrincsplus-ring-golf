@@ -1,0 +1,170 @@
+# Installed reader hit bounds and the population assembly
+
+This note checks the interfaces at bundle-0101e `c68442e888`,
+astra-w21-measure `c4d804516f`, and astra-w23-issued-roots
+`4bd0292a0b`. It covers checklist items R.13.6.1, R.13.6.2,
+and R.13.8.1.
+
+## R.13.6.1. The four hit bounds on the installed grid
+
+Fix the signed rows, installation sites, and one back map. Let
+`B = installedDraw rows Q sites back`,
+`GD = WalkGates.installedGridData rows Q sites back`, and
+`Tf = WalkGates.installedTf rows Q sites back`. Use the same
+`MemberTab` for all three. Write `n = Q − 6`. The two
+equalities `GD.Δ = B.layer` and `GD.gate Tf = B.gate` are
+`WalkGates.installedGridData_Δ` and
+`WalkGates.installedGridData_gate` for these arguments.
+
+- On a usable exterior, `installedD0` and `installedA` reduce
+  to the indicators of the exact existential `HitDQ` and
+  `HitUp` events. The two required inequalities are equalities
+  after simplifying the usable branch.
+- For the middle term, the two alignment equalities identify the
+  service, `M`, and `hid` in `HitMid` with their counterparts
+  in `drawMids`. Unpacking `Ask` gives `hitMid_iff_mid`.
+  If a bounded `HitMid` occurs, the term at its index contributes
+  one to `middleCount`. All other terms are nonnegative.
+- The rational cast of `J` is the indicator sum of the `First`
+  states. At each index in range, `r6Kind` selects `.seed`
+  exactly when `First` holds, because that check comes first.
+  Thus this sum equals `liveJ` on the same states.
+
+These steps are already implemented by `LiveFees.installed_hD0`,
+`installed_hM`, `installed_hA`, and `installed_hJ`. The named
+leaf can package the four results on canonical `GD`, without
+requiring an independently constructed `GridData` or a fibre
+transfer statement.
+
+## R.13.6.2. The transfer uses a count of opportunities
+
+On the existing `r6Kind`, the three hit coefficients on the right
+are triggered by hits themselves. In particular, the current
+middle term cannot pay for any positive mass of middle hits.
+
+Write `D, M, A, H0, Z, Hu` for the installed charges, and compare
+them per exterior and column. All terms vanish off usability.
+On a usable exterior, use the two alignment equalities from
+R.13.6.1. For each of the following three comparisons the
+indicator summands are nonnegative.
+
+1. A step classified `.middle` has `HitMid`, hence `Mid` on the
+   installed service. The indicator for that classification is
+   at most the corresponding indicator in `drawMids`. Sum over
+   the bounded step indices to obtain `Z ≤ M`.
+2. A step classified `.deep` has `DeepEvent`, the left disjunct
+   of `HitDQ`. A step classified `.low` has `HitDQ` directly.
+   The `.guard` kind is never selected. The two contributing
+   classes are disjoint at each index, and their coefficients
+   `Menu.m` and `floorQ` are each at most `floorQ`. They can
+   occur only in a row with `D = 1`. Thus
+   `H0 ≤ n * floorQ * D`.
+3. The `.upperI` kind is never selected. The `.upperS` kind
+   implies `HitUp`, so its indicator is at most the row's
+   existential indicator `A`. Thus `Hu ≤ n * rateP0 * A`.
+
+For the constants, `floorQ = 2^−128`,
+`readerM = Menu.m = floor((2^64 + 130)/131) / 2^185 ≤ floorQ`,
+and `readerGamma = readerM / (1 − 24 * readerM) < 1` since
+`25 * readerM < 1`. The bound `Q − 2 ≤ 2^127` gives
+`n * floorQ ≤ 1/2` and `n * rateP0 < 1`, using
+`rateP0 = 1/(131 * 2^121 − 33)` and
+`131 * 2^121 − 33 > 2^127`.
+
+Sum the pointwise comparisons over the installed exterior and
+both columns. If `eD` holds, then
+`sum D ≤ sum H0 ≤ (n * floorQ) * sum D`. Nonnegativity and
+the strict scalar bound force `sum D = 0`. The same argument
+with `Hu` forces `sum A = 0` from `eA`. For `eM`,
+`sum M ≤ readerGamma * sum Z ≤ readerGamma * sum M` forces
+`sum M = sum Z = 0`. This argument concerns the current formulas.
+It does not supply a positive-hit witness on the concrete
+installed population.
+
+There are two distinct pieces of the existing conditional proof:
+
+- The pointwise fee budget is valid for this classifier.
+  `installed_budget` charges each classified step through
+  `budget_of_kinds`, uses `r6_star_le` for the suffix count,
+  and treats unusable rows separately.
+- Given `famD`, `famM`, and `famA`, the three
+  `e*_of_fibre_hits` theorems prove the aggregate transfers.
+  For each fixed class, reindex the underlying full sum by
+  the supplied base–fibre equivalence. Constancy of the test
+  on that fibre and the hit count bound give rate times the
+  number of eligible points. Cover the DQ and upper events by
+  the union of their class hits. For middle, sum the bounded
+  step indicators and commute the step and row sums. The
+  supplied fee identities recover the right sides.
+
+To obtain a nonvacuous bound, the right-hand charges need
+pre-hit opportunities. The 9.5 middle-pair argument in
+`TagReview2752.md` identifies the needed separation: the hit
+pullback uses a winning probe, while the payment pullback uses
+the active request. Construct both on the same installed draw
+and prove that the opportunity test is stable along the
+counted fibre. Supply the actual paid fee for this opportunity
+schedule, including its relationship to the tagged suffix
+fee. Charging an opportunity by definition proves neither
+that relationship nor the fibre upper bound. The supplied
+conditional budget cannot certify a replacement classifier
+without its corresponding fee proof.
+
+## R.13.8.1. Which population must be shared
+
+`ReaderPopulation2752.gridBounds_of_place_pop` is an implication.
+Its `count`, `source`, `path` and residual quantities refer to
+one exterior `Ω` and the same two half-word columns. The current
+bundle already implements a conditional specialization of that
+argument through the following route:
+
+1. Fix one `ConcretePopulationSpec S`. Choose the rows, member
+   table, sites, readout, and back map from that same `S`.
+2. Use `winnerIssuedInput` on the chosen winner spec or supply
+   `ConcreteDirectSpec.h_issued` directly for those same
+   `S.rows` and `S.back`. In `boundsOpenOfInputs`,
+   `grid_agreeStep_of_issued` transports this evidence to the
+   canonical placed gate. The direct scan also uses `S.back`.
+3. `remainingReaderHypotheses_of_spec` uses the installed
+   hit suppliers and budget from R.13.6.1, the three supplied
+   fibre families from R.13.6.2, and `countedPopulation` and
+   `drawCharge_at` for the launch and marker bounds. In
+   particular its cache, projection, marker set, and
+   `runTrial` are all formed with `S.back`. Its suffix
+   residual uses `hL_pop_of_localPool` on the same pool.
+4. `BoundsOpenHypotheses.bounds` uses `S.count` for discarded
+   mass, and `source_counts` for the suffix fee and event on
+   the tagged rows. Its path uses the installed place-grid
+   population theorem. No application of the pointwise
+   residual bounds to a fixed exterior is needed.
+
+The measure branch's `ReaderMeasureSpace2752.Space` gives a
+dependent weighted draw. A fine index contains the early draw,
+column, and auxiliary index. It then samples the free table
+and suffix, and proves total mass one. The issued branch's
+`measuredPopulation` takes a finite index equivalence on the
+*already installed* exterior and columns and explicit
+equalities for the destination, secret, and coins. Its output
+is the launch/marker pair on that draw. It does not identify the
+measure branch's draw with `S`.
+
+The missing instance must therefore align the joint laws or
+give a ticket bijection with the required pushforwards.
+It has to identify the actual selected member tags, placed
+tables, columns, usable flag, saved coins, and suffix walk
+before transporting the fee and residual counts. Agreement
+on the quarter-coordinate marginal or the number of exterior
+rows alone does not suffice. For example, two fair bits and
+a fair bit paired with a copy of itself have equal first-bit
+marginals and different equality-event probabilities.
+`ReaderMeasureSpace2752.md` already records the analogous
+joint-law requirement for the installed completion.
+
+The bundle constructions above name the needed interfaces,
+but they do not supply this joint identification or the
+concrete opportunity families. Completing the closed
+R.13.8.1 application requires those witnesses, or a
+construction of the corresponding fields directly on one
+installed draw. This note proves the conditional assembly
+and identifies the remaining witnesses. It makes no claim of a
+closed `GridBounds` on the concrete population.
