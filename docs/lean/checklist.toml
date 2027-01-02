@@ -14,7 +14,7 @@
 version = "stage-ii-v3"
 root = "CERT"
 base_commit = "392d492523"
-auditors = ["opus-b1", "opus-g1", "opus-e1", "neon-3", "astra-w19", "bramcohen-w8", "astra-w22", "astra-w20", "neon-1", "astra-w17", "carbon-3", "neon-2", "Codex Cedar", "Codex-Gates", "g6r7"]
+auditors = ["opus-b1", "opus-g1", "opus-e1", "neon-3", "astra-w19", "bramcohen-w8", "astra-w22", "astra-w20", "neon-1", "astra-w17", "carbon-1", "carbon-2", "carbon-3", "neon-2", "Codex Cedar", "Codex-Gates", "g6r7"]
 
 # ============================================================================
 # GATES (separate short list with measured pass/fail criteria)
@@ -268,10 +268,10 @@ premises = ["CERT.1", "CERT.2.ASM", "CERT.3.ASM", "CERT.4", "CERT.5", "CERT.6", 
 owner = "g6m42"
 est_days = 0.125
 note = "stage: Lean written; ref: #623 67b2aa14f; est: 1 h; from UNITS post #629 comment 8300055127"
-sha = "67b2aa14f"
+sha = "a3de52810c"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.ASM.u2"
@@ -282,10 +282,10 @@ premises = ["CERT.1", "CERT.2.ASM", "CERT.3.ASM", "CERT.4", "CERT.5", "CERT.6", 
 owner = "g6m42"
 est_days = 0.125
 note = "stage: Lean written; ref: Uniform2752CertificateLow at #623; est: 1 h; from UNITS post #629 comment 8300055127"
-sha = "67b2aa14f"
+sha = "a3de52810c"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.ASM.u3"
@@ -296,10 +296,10 @@ premises = ["CERT.1", "CERT.2.ASM", "CERT.3.ASM", "CERT.4", "CERT.5", "CERT.6", 
 owner = "g6m42"
 est_days = 0.125
 note = "stage: Lean written; ref: Uniform2752CertificateJoint at #623; est: 1 h; from UNITS post #629 comment 8300055127"
-sha = "67b2aa14f"
+sha = "a3de52810c"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.ASM.u4"
@@ -310,10 +310,10 @@ premises = ["CERT.8.ASM"]
 owner = "g6m42"
 est_days = 0.125
 note = "stage: Lean written; ref: 27a27266f; est: 1 h; from UNITS post #629 comment 8300055127"
-sha = "27a27266f"
+sha = "a3de52810c"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.ASM.u5"
@@ -324,10 +324,10 @@ premises = ["CERT.3.ASM"]
 owner = "g6m42"
 est_days = 0.125
 note = "stage: Lean written; ref: 27a27266f; est: 1 h; from UNITS post #629 comment 8300055127"
-sha = "27a27266f"
+sha = "a3de52810c"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.ASM.u6"
@@ -373,17 +373,17 @@ verdict = ""
 
 [[leaf]]
 id = "CERT.ASM.u9"
-module = "Uniform2752ReaderScalarGrid"
+module = "ReaderScalarGrid2752"
 theorem = "scalar_grid_count_mean_paths"
 statement = "Prove the scalar grid count, mean and paths"
 premises = ["CERT.7.ASM"]
 owner = "g6m42"
 est_days = 0.05
 note = "stage: built; ref: #663 0130fa58c; est: 0 h; from UNITS post #629 comment 8300055127"
-sha = "0130fa58c"
+sha = "0130fa58c0"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.ASM.u10"
@@ -732,7 +732,7 @@ est_days = 0.05
 note = "stage: Lean written (merged into bundle-0101e @ 1aac672a7d); ref: 8e9ad14dcf (neon-1, moved to astra-w17); est: 0 h; from UNITS post #629 comment 8301007268"
 sha = "8e9ad14dcf"
 job = ""
-auditor = ""
+auditor = "neon-3"
 verdict = ""
 
 [[leaf]]
@@ -746,7 +746,7 @@ est_days = 0.05
 note = "stage: Lean written (merged into bundle-0101e @ 1aac672a7d); ref: b3a4551ff4 / 8e9ad14dcf (neon-1, moved to astra-w17); est: 0 h; from UNITS post #629 comment 8301007268"
 sha = "8e9ad14dcf"
 job = ""
-auditor = ""
+auditor = "neon-3"
 verdict = ""
 
 [[leaf]]
@@ -760,7 +760,7 @@ est_days = 0.05
 note = "stage: Lean written (ready for queue build); ref: 1aac672a7d; est: 0.25 h; Lead handoff to astra-w17; from UNITS post #629 comment 8301007268"
 sha = "1aac672a7d"
 job = ""
-auditor = ""
+auditor = "neon-3"
 verdict = ""
 
 [[leaf]]
@@ -774,7 +774,7 @@ est_days = 0.1
 note = "stage: Lean written (ready for audit); ref: 8e9ad14dcf; est: 0.5 h; Lead handoff to astra-w17; from UNITS post #629 comment 8301007268"
 sha = "8e9ad14dcf"
 job = ""
-auditor = ""
+auditor = "neon-3"
 verdict = ""
 
 [[leaf]]
@@ -962,7 +962,7 @@ est_days = 0.1
 note = "stage: audited conditionally; ref: 1e4f735758; est: done for the prefix reducer; from UNITS post #629 comment 8300085608"
 sha = "1e4f735758"
 job = ""
-auditor = ""
+auditor = "carbon-2"
 verdict = ""
 
 [[leaf]]
@@ -976,7 +976,7 @@ est_days = 0.2
 note = "stage: Lean written; ref: d5aa53fe8, hshared_s_prefix_price; est: 2 h to verify and fix; from UNITS post #629 comment 8300085608"
 sha = "d5aa53fe8"
 job = ""
-auditor = ""
+auditor = "carbon-2"
 verdict = ""
 
 [[leaf]]
@@ -990,7 +990,7 @@ est_days = 0.2
 note = "stage: Lean written; ref: 6d499e8f11; est: 2 h to verify and fix; from UNITS post #629 comment 8300085608"
 sha = "6d499e8f11"
 job = ""
-auditor = ""
+auditor = "carbon-2"
 verdict = ""
 
 [[leaf]]
@@ -1032,7 +1032,7 @@ est_days = 0.4
 note = "stage: Lean written for deterministic clock, approach for connecting completed slots; ref: 07a496c128; est: 3 h for the remaining slot linkage; from UNITS post #629 comment 8300085608"
 sha = "07a496c128"
 job = ""
-auditor = ""
+auditor = "carbon-2"
 verdict = ""
 
 [[leaf]]
@@ -1120,7 +1120,7 @@ risk = "RESTRICTED: hunread conditional SOUND (astra-w19, bramcohen-w8) @ b8c7e4
 note = "stage: audited conditionally; ref: b8c7e4d29b, SignLogScanUnread2752.md; est: done for the conditional reducer; from UNITS post #629 comment 8300085248"
 sha = "b8c7e4d29b"
 job = ""
-auditor = ""
+auditor = "carbon-2"
 verdict = ""
 
 [[leaf]]
@@ -1134,7 +1134,7 @@ est_days = 0.1
 note = "stage: Lean written; ref: 6520aa1aac, CanonicalLiveUnread2752.md; est: 1 h for build fixes; from UNITS post #629 comment 8300085248"
 sha = "6520aa1aac"
 job = ""
-auditor = ""
+auditor = "carbon-2"
 verdict = ""
 
 [[leaf]]
@@ -1148,7 +1148,7 @@ est_days = 0.1
 note = "stage: Lean written; ref: 6520aa1aac; est: 1 h for build fixes; from UNITS post #629 comment 8300085248"
 sha = "6520aa1aac"
 job = ""
-auditor = ""
+auditor = "carbon-2"
 verdict = ""
 
 [[leaf]]
@@ -1162,7 +1162,7 @@ est_days = 0.2
 note = "stage: Lean written; ref: 6520aa1aac; est: 2 h for build fixes; from UNITS post #629 comment 8300085248"
 sha = "6520aa1aac"
 job = ""
-auditor = ""
+auditor = "carbon-2"
 verdict = ""
 
 [[leaf]]
@@ -1176,7 +1176,7 @@ est_days = 0.1
 note = "stage: Lean written; ref: 6520aa1aac, canonical_hunread; est: 1 h for build fixes; from UNITS post #629 comment 8300085248"
 sha = "6520aa1aac"
 job = ""
-auditor = ""
+auditor = "carbon-2"
 verdict = ""
 
 [[leaf]]
@@ -1190,7 +1190,7 @@ est_days = 0.1
 note = "stage: Lean written; ref: 6d499e8f11; est: 1 h for build fixes; from UNITS post #629 comment 8300085248"
 sha = "6d499e8f11"
 job = ""
-auditor = ""
+auditor = "carbon-2"
 verdict = ""
 
 [[leaf]]
@@ -1410,7 +1410,7 @@ est_days = 0.1
 note = "stage: Lean written; ref: b3f589989ca68a78ae6d4afb5d27879095531070, `SignLogCapWalkInit2752`; est: est. 0.5 h; from UNITS post #629 comment 8300056585"
 sha = "b3f589989ca68a78ae6d4afb5d27879095531070"
 job = ""
-auditor = ""
+auditor = "neon-1"
 verdict = ""
 
 [[leaf]]
@@ -1424,7 +1424,7 @@ est_days = 0.1
 note = "stage: Lean written; ref: same module and SHA; est: est. 0.5 h; from UNITS post #629 comment 8300056585"
 sha = "b3f589989ca68a78ae6d4afb5d27879095531070"
 job = ""
-auditor = ""
+auditor = "neon-1"
 verdict = ""
 
 [[leaf]]
@@ -1436,7 +1436,7 @@ premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
 owner = "Codex Cedar"
 est_days = 0.1
 note = "stage: Lean written; ref: first three invariant components in `live_at_initial_and_budget_hook`; est: est. 1 h; from UNITS post #629 comment 8300056585"
-sha = ""
+sha = "b3f589989c"
 job = ""
 auditor = ""
 verdict = ""
@@ -1450,7 +1450,7 @@ premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
 owner = "Codex Cedar"
 est_days = 0.1
 note = "stage: Lean written; ref: root-fresh component in `live_at_initial_and_budget_hook`; est: est. 0.75 h; from UNITS post #629 comment 8300056585"
-sha = ""
+sha = "b3f589989c"
 job = ""
 auditor = ""
 verdict = ""
@@ -1466,7 +1466,7 @@ est_days = 0.1
 note = "stage: Lean written; ref: same SHA, checklist #664; est: est. 1 h hands-on, plus prerequisite build time; from UNITS post #629 comment 8300056585"
 sha = "b3f589989ca68a78ae6d4afb5d27879095531070"
 job = ""
-auditor = ""
+auditor = "neon-1"
 verdict = ""
 
 [[leaf]]
@@ -1563,7 +1563,7 @@ est_days = 0.1
 note = "stage: Lean written; ref: b3f589989ca68a78ae6d4afb5d27879095531070; est: est. 0.5 h; from UNITS post #629 comment 8300057041"
 sha = "b3f589989ca68a78ae6d4afb5d27879095531070"
 job = ""
-auditor = ""
+auditor = "neon-1"
 verdict = ""
 
 [[leaf]]
@@ -1577,7 +1577,7 @@ est_days = 0.2
 note = "stage: Lean written; ref: same SHA, `Uniform2752CertificateWalk`; est: est. 1.5 h; from UNITS post #629 comment 8300057041"
 sha = "b3f589989ca68a78ae6d4afb5d27879095531070"
 job = ""
-auditor = ""
+auditor = "neon-1"
 verdict = ""
 
 [[leaf]]
@@ -1591,7 +1591,7 @@ est_days = 0.1
 note = "stage: Lean written; ref: b3f589989ca68a78ae6d4afb5d27879095531070; est: est. 1 h; from UNITS post #629 comment 8300057041"
 sha = "b3f589989ca68a78ae6d4afb5d27879095531070"
 job = ""
-auditor = ""
+auditor = "neon-1"
 verdict = ""
 
 [[leaf]]
@@ -1605,7 +1605,7 @@ est_days = 0.1
 note = "stage: Lean written; ref: same SHA, checklist #664; est: est. 1 h hands-on, plus prerequisite build time; from UNITS post #629 comment 8300057041"
 sha = "b3f589989ca68a78ae6d4afb5d27879095531070"
 job = ""
-auditor = ""
+auditor = "neon-1"
 verdict = ""
 
 [[leaf]]
@@ -1794,7 +1794,7 @@ owner = "astra-w22"
 est_days = 0.2
 risk = "REFUTED under W (ReaderWinnerOpening2752.md); paper repair in ReaderStartRepair2752.md & ReaderPosteriorLookup2752.md (P/W, action feasibility, Room, digest open)"
 note = "stage: Lean written (all-row interface); paper (live interface); ref: `Uniform2752NonceMatchedCopies`, `a4db63b29` ReaderLiveTagDecode2752.md; est: 1–2 h; from UNITS post #629 comment 8300079951"
-sha = ""
+sha = "79c453152e"
 job = ""
 auditor = ""
 verdict = ""
@@ -1808,7 +1808,7 @@ premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "
 owner = "astra-w22"
 est_days = 0.5
 note = "stage: paper; seed-refined proposal written upstream; ref: #667, #671 and astra-w21 `cccae285f5`; est: 2–4 h; from UNITS post #629 comment 8300079951"
-sha = ""
+sha = "79c453152e"
 job = ""
 auditor = ""
 verdict = ""
@@ -1836,7 +1836,7 @@ premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "
 owner = "astra-w22"
 est_days = 0.2
 note = "stage: Lean written for the conditional result; ref: `Uniform2752NonceMatchedOpening.matched_tag_opening`; est: 1–2 h; from UNITS post #629 comment 8300079951"
-sha = ""
+sha = "79c453152e"
 job = ""
 auditor = ""
 verdict = ""
@@ -1857,7 +1857,7 @@ est_days = 0.2
 note = "stage: Lean written; ref: `Uniform2752NonceVisibleDesk`, `Uniform2752NonceVisibleTests`, `Uniform2752NoncePairDesks` in `57378e83c`; est: 1–2 h; from UNITS post #629 comment 8300080253"
 sha = "57378e83c"
 job = ""
-auditor = ""
+auditor = "carbon-3"
 verdict = ""
 
 [[leaf]]
@@ -1885,7 +1885,7 @@ est_days = 0.2
 note = "stage: Lean written; ref: `9050e7f93`, `34a639850`; est: 1–2 h; from UNITS post #629 comment 8300080253"
 sha = "9050e7f93"
 job = ""
-auditor = ""
+auditor = "carbon-3"
 verdict = ""
 
 [[leaf]]
@@ -1913,7 +1913,7 @@ est_days = 0.5
 note = "stage: Lean written (padding and product); paper (exact seeded frame); ref: `759cc6efe`, `03df84e71`, #667; est: 2–4 h; from UNITS post #629 comment 8300080253"
 sha = "759cc6efe"
 job = ""
-auditor = ""
+auditor = "carbon-3"
 verdict = ""
 
 [[leaf]]
@@ -1946,7 +1946,7 @@ est_days = 0.2
 note = "stage: Lean written; ref: `24267ace3`, `9f8cfb6a3`; est: 1–2 h; from UNITS post #629 comment 8300080482"
 sha = "24267ace3"
 job = ""
-auditor = ""
+auditor = "carbon-3"
 verdict = ""
 
 [[leaf]]
@@ -1958,7 +1958,7 @@ premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.
 owner = "astra-w22"
 est_days = 0.4
 note = "stage: Lean written for the conditional count; approach for instantiation; ref: `ReaderMatchedChargeCount2752`, `1d43000dc` ReaderGridSourceWalk2752.md, #671; est: 2–3 h; from UNITS post #629 comment 8300080482"
-sha = ""
+sha = "3646d9633a"
 job = ""
 auditor = ""
 verdict = ""
@@ -2007,7 +2007,7 @@ est_days = 0.2
 note = "stage: Lean written for the conditional envelope; ref: `Uniform2752NonceTightFees.tight_fees_iff` at `1e5b67b300`; est: 1–2 h; from UNITS post #629 comment 8300080709"
 sha = "1e5b67b300"
 job = ""
-auditor = ""
+auditor = "carbon-3"
 verdict = ""
 
 [[leaf]]
@@ -2096,7 +2096,7 @@ est_days = 0.5
 note = "stage: Lean written for row-7 conditional coverage and matched asks; approach for other rows; ref: `0096610fa`, `ReaderRow7Suffix2752.row7_covers`; est: 2–4 h; from UNITS post #629 comment 8300080930"
 sha = "0096610fa"
 job = ""
-auditor = ""
+auditor = "carbon-3"
 verdict = ""
 
 [[group]]
@@ -2115,7 +2115,7 @@ est_days = 0.2
 note = "stage: Lean written for fallback tag, inhabited compact family and exact installed grid correspondence; ref: `4bd06bf62` ReaderSeededGridFamily2752, `Uniform2752NonceVisibleSupport.paidPaths_iff`; est: 1–2 h; from UNITS post #629 comment 8300081207"
 sha = "4bd06bf62"
 job = ""
-auditor = ""
+auditor = "carbon-3"
 verdict = ""
 
 [[leaf]]
@@ -2143,7 +2143,7 @@ est_days = 0.6
 note = "stage: Lean written for the two record functions and canonical first trace; approach for final retained cover; ref: `8d669ea96` ReaderLinkedLeafRecordSource2752, #671; est: 3–5 h for the installed cover; from UNITS post #629 comment 8300081207"
 sha = "8d669ea96"
 job = ""
-auditor = ""
+auditor = "carbon-3"
 verdict = ""
 
 [[leaf]]
@@ -2203,7 +2203,7 @@ risk = "NOT SOUND (paper): §5.4 literal paidFocusedCalls application (ReaderKer
 note = "stage: Lean written; ref: b3f589989ca68a78ae6d4afb5d27879095531070, `installedFresh_same`; est: est 1 h; from UNITS post #629 comment 8300060977"
 sha = "b3f589989ca68a78ae6d4afb5d27879095531070"
 job = ""
-auditor = ""
+auditor = "carbon-1"
 verdict = ""
 
 [[leaf]]
@@ -2217,7 +2217,7 @@ est_days = 0.2
 note = "stage: Lean written; ref: b10e2cc1e3b46c7c705889466400d64f411302e2; est: est 1–2 h; from UNITS post #629 comment 8300060977"
 sha = "b10e2cc1e3b46c7c705889466400d64f411302e2"
 job = ""
-auditor = ""
+auditor = "carbon-1"
 verdict = ""
 
 [[leaf]]
@@ -2231,7 +2231,7 @@ est_days = 0.2
 note = "stage: Lean written; ref: b10e2cc1e3b46c7c705889466400d64f411302e2; est: est 1–2 h; from UNITS post #629 comment 8300060977"
 sha = "b10e2cc1e3b46c7c705889466400d64f411302e2"
 job = ""
-auditor = ""
+auditor = "carbon-1"
 verdict = ""
 
 [[leaf]]
@@ -2245,7 +2245,7 @@ est_days = 0.1
 note = "stage: Lean written; ref: 90768b301d291a125624a0a83669cad90b423bcd; est: est 1 h; from UNITS post #629 comment 8300060977"
 sha = "90768b301d291a125624a0a83669cad90b423bcd"
 job = ""
-auditor = ""
+auditor = "carbon-1"
 verdict = ""
 
 [[leaf]]
@@ -2259,7 +2259,7 @@ est_days = 0.4
 note = "stage: Lean written; ref: cccae285f589abc6cf9e5a7fe743aa141c3069ca; est: est 2–3 h; from UNITS post #629 comment 8300060977"
 sha = "cccae285f589abc6cf9e5a7fe743aa141c3069ca"
 job = ""
-auditor = ""
+auditor = "carbon-1"
 verdict = ""
 
 [[leaf]]
@@ -2273,7 +2273,7 @@ est_days = 0.1
 note = "stage: Lean written; ref: 5589af2dead83d7f0a9a27ed372ea9bbd2eff796; est: est 1 h; from UNITS post #629 comment 8300060977"
 sha = "5589af2dead83d7f0a9a27ed372ea9bbd2eff796"
 job = ""
-auditor = ""
+auditor = "carbon-1"
 verdict = ""
 
 [[leaf]]
@@ -2287,7 +2287,7 @@ est_days = 0.4
 note = "stage: Lean written; ref: 5589af2dead83d7f0a9a27ed372ea9bbd2eff796; est: est 2–3 h; from UNITS post #629 comment 8300060977"
 sha = "5589af2dead83d7f0a9a27ed372ea9bbd2eff796"
 job = ""
-auditor = ""
+auditor = "carbon-1"
 verdict = ""
 
 [[group]]
@@ -2439,7 +2439,7 @@ est_days = 0.1
 note = "stage: Lean written; ref: bramcohen/w2-reader-hit-bounds 87a3ba24739def4434be12d58146167565cc0350, ReaderInstalledLiveFees2752; est: est 1 hour of worker time plus queue; from UNITS post #629 comment 8300068642"
 sha = "87a3ba24739def4434be12d58146167565cc0350"
 job = ""
-auditor = ""
+auditor = "neon-3"
 verdict = ""
 
 [[group]]
@@ -2458,7 +2458,7 @@ est_days = 0.2
 note = "stage: Lean written for middle, paper for DQ and upper; ref: b90c6a1699c7f58d28f7f15bbd2b0626c210f90a and W2ReaderBounds2752.md at 1d94ced3c; est: est 1.5 hours for the middle probe and review; from UNITS post #629 comment 8300069143"
 sha = "b90c6a1699c7f58d28f7f15bbd2b0626c210f90a"
 job = ""
-auditor = ""
+auditor = "neon-3"
 verdict = ""
 
 [[leaf]]
@@ -2658,7 +2658,7 @@ est_days = 0.5
 note = "stage: Lean written for the conditional route; ref: ReaderInstalledSuffixBill2752 and Uniform2752ReaderInputs2752 on c68442e888; est: est 3–4 hours for concrete wiring; from UNITS post #629 comment 8300069579"
 sha = "c68442e888"
 job = ""
-auditor = ""
+auditor = "neon-3"
 verdict = ""
 
 [[leaf]]
@@ -2840,7 +2840,7 @@ risk = "REFUTED: installedGate.T double write (ReaderColumnInputs2752.md) + L6 w
 note = "stage: Lean written; ref: `ReaderColumnMaskOnly2752.mask_fields` at b3f589989ca68a78ae6d4afb5d27879095531070; est: est 1 h; from UNITS post #629 comment 8300061388"
 sha = "b3f589989ca68a78ae6d4afb5d27879095531070"
 job = ""
-auditor = ""
+auditor = "carbon-1"
 verdict = ""
 
 [[leaf]]
@@ -2854,7 +2854,7 @@ est_days = 0.2
 note = "stage: Lean written; ref: 236b4a7be202c87a9d2a085277a1e2acab74c635; est: est 1–2 h; from UNITS post #629 comment 8300061388"
 sha = "236b4a7be202c87a9d2a085277a1e2acab74c635"
 job = ""
-auditor = ""
+auditor = "carbon-1"
 verdict = ""
 
 [[leaf]]
@@ -2868,7 +2868,7 @@ est_days = 0.2
 note = "stage: Lean written; ref: bcd06e89da4117f6ae9ad66e761f3b34f8cb34bc; est: est 1–2 h; from UNITS post #629 comment 8300061388"
 sha = "bcd06e89da4117f6ae9ad66e761f3b34f8cb34bc"
 job = ""
-auditor = ""
+auditor = "carbon-1"
 verdict = ""
 
 [[leaf]]
@@ -2882,7 +2882,7 @@ est_days = 0.2
 note = "stage: Lean written; ref: 236b4a7be202c87a9d2a085277a1e2acab74c635; est: est 1–2 h; from UNITS post #629 comment 8300061388"
 sha = "236b4a7be202c87a9d2a085277a1e2acab74c635"
 job = ""
-auditor = ""
+auditor = "carbon-1"
 verdict = ""
 
 [[leaf]]
@@ -2896,7 +2896,7 @@ est_days = 0.2
 note = "stage: Lean written; ref: 5589af2dead83d7f0a9a27ed372ea9bbd2eff796; est: est 2 h; from UNITS post #629 comment 8300061388"
 sha = "5589af2dead83d7f0a9a27ed372ea9bbd2eff796"
 job = ""
-auditor = ""
+auditor = "carbon-1"
 verdict = ""
 
 [[leaf]]
@@ -2910,7 +2910,7 @@ est_days = 0.4
 note = "stage: Lean written; ref: 5589af2dead83d7f0a9a27ed372ea9bbd2eff796; est: est 2–3 h; from UNITS post #629 comment 8300061388"
 sha = "5589af2dead83d7f0a9a27ed372ea9bbd2eff796"
 job = ""
-auditor = ""
+auditor = "carbon-1"
 verdict = ""
 
 [[leaf]]
