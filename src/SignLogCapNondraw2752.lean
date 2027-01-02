@@ -1435,6 +1435,8 @@ theorem rootSlot_good_children (ω : Fin M.T → Ans)
           exact (not_good_rootFromRaw_none i hg).elim
       | some ys => exact ⟨xs, ys, hL, hR⟩
 
+#print axioms rootSlot_good_children
+
 /-- Unconditional `Nodup` of `left`, `right`, and `order i` for every `z : Q → Ans`. -/
 theorem rootOf_nodup [DecidableEq Q] (z : Q → Ans) :
     (M.rootOf z).left.Nodup ∧ (M.rootOf z).right.Nodup ∧ ((M.rootOf z).order i).Nodup := by
