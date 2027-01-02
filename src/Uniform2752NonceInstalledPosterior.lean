@@ -19,10 +19,10 @@ open _root_.Uniform2752.Reader.QuarterShift (phiShiftEquiv phiShift_off_quarter)
 open _root_.Uniform2752.Reader.ConcreteKernel.UpperNormalization
   (EndpointIndex endpointAt endpointClass endpointClass_lt canonicalEquiv canonical_at_endpoint
    canonical_msgWords canonical_inverse_splice)
-open _root_.Uniform2752.Reader.PlaceLayers (allSched allSched_cls allSched_n cls total)
+open _root_.Uniform2752.Reader.PlaceLayers (allSched allSched_cls allSched_n cls total treesL)
 open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt mix rawRef step)
 open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
-open _root_.Uniform2752.Reuse.Mask.LogRows (decisions)
+open _root_.Uniform2752.Reuse.Mask.LogRows (Tri decisions project tau)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank messages)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed (msg_low)
@@ -37,6 +37,7 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (quiet
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open DirectColumn (SeedWords SaltWords)
 open Short2755.Primary.RootGame.Counter92 (Salt)
+open Short2755.Primary.RootGame.FitsCert (Branch Tail)
 open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab msg)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (usable)
 open scoped Classical
@@ -160,6 +161,28 @@ theorem normalizedShift_endpoint (raw : RawTable) (h : Tables (domain a Q)) (s :
   (canonical_at_endpoint (bank a Q) raw (shift a Q s h) e).trans
     (feedAt_shift a Q raw h s (endpointClass e) (endpointClass_lt e))
 
+def physicalTau (raw : RawTable) (h : Tables (domain a Q))
+    (l : Fin 4) (n : Fin (treesL l.val)) : Tri l.val :=
+  fun i j => project (feedAt raw (extend (domain a Q) ∅ h) (endpointClass ⟨l, n, i, j⟩))
+
+theorem normalizedShift_tau (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords)
+    (l : Fin 4) (n : Fin (treesL l.val)) :
+    tau (bank a Q) l.val n.val (normalizedShift a Q raw s h) = physicalTau a Q raw h l n := by
+  funext i j
+  exact congrArg project (normalizedShift_endpoint a Q raw h s ⟨l, n, i, j⟩)
+
+theorem paid_suffix_index_lt (s : Tail) : s.1.val + 512 * s.2.val < treesL 1 := by
+  have leaf := s.1.isLt
+  have top := s.2.isLt
+  norm_num [treesL] <;> omega
+
+theorem paid_branch_index_lt (b : Branch) :
+    b.1.val + 1024 * (b.2.1.val + 512 * b.2.2.val) < treesL 0 := by
+  have branch := b.1.isLt
+  have suffix := paid_suffix_index_lt b.2
+  norm_num [treesL] at suffix ⊢
+  omega
+
 def rowDecisions (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :=
   decisions (bank a Q) (paidBase (bank a Q) input) (normalizedShift a Q raw s h)
 
@@ -222,6 +245,9 @@ theorem seed_count (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
 #print axioms normalizedCarry_splice
 #print axioms feedAt_shift
 #print axioms normalizedShift_endpoint
+#print axioms normalizedShift_tau
+#print axioms paid_suffix_index_lt
+#print axioms paid_branch_index_lt
 #print axioms observedWords_normalizedShift
 #print axioms observedWords_eq
 #print axioms kernel_congr
