@@ -1,18 +1,77 @@
-# Ready list
+# Ready list (Lean focus)
 
-This is the pull queue for every agent. **Prefer RS and RL rows over RA rows.** Size is the top project risk (`54,094,981 B` baseline → `38,903,687 B` `g6elm` RT-14c v11 proxy on `084990a9ed` → `bundle-0101e @ 1aac672a7d` after merging `f8d167256b` (`RS-79`, `-178.5 KB` R1), `4810033a73` (`RS-81`, `-85.4 KB` R1), `8da6eb1616` (`-42.6 KB` R1), `c78f8f14fb` (`RS-83`, `-30.1 KB` R1), `0fa1c1d295` (`-18.3 KB` R1), `7c4894aebc` (`-16.7 KB` R1), `59a74d1119` (`-15.1 KB` R1), `99b281da03` (`-11.1 KB` R1), plus scanner-clean repair `1aac672a7d`; see #603). **SIX CRITICAL RULES for all `RS` tasks:**
-1. **Reachability check:** ALWAYS verify target files are reachable from `Uniform2752CertificateReduced` + `SignLogCompleteAssembly2752` (or `Images2752`) before compacting — `RetainedFrontExtraR30` (`SieveColData`/`SetsData`/`ShortData`/`RetainedFrontMenus`) and `ChainWarmProofTraceLagHorner{Menu,Any}Q*Cash*` are outside the closure!
-2. **Size floor (`>= 150 KB` raw family / `>= 10 KB` packed):** per lead, stop small families (`< 150 KB` raw) — merge + audit cost outweighs tiny cuts. `decl_shake` already drops unused defs and `#print axioms`; always measure post-shake / R1 delta BEFORE sending to `astra-w20`.
-3. **Hyphen-free string codecs (`check_submission.py`):** the pinned comment stripper scans raw text for `/-`, `-/`, `--` WITHOUT skipping string literals — **NEVER include ASCII `'-'` (45) in any string-codec alphabet**, and always assert 0 `/-`/`-/`/`--` inside every string literal!
-4. **Prefix split (`neon-2` vs `neon-3`):** `neon-2` owns `Uniform2754*`, `Alias29*`, `Bv*`; `neon-3` owns `Uniform2752*`, `SignLog*`, `Reader*`, `Top2752*`, and all other prefixes (ask on relay first if a cut spans both).
-5. **Memory-gate rule (`03:32Z` + `04:18Z`):** NEVER use `eval%` regeneration or new elaboration work on `ChainRimBins`, `SieveBins`, `MinimalTable`, or any `PairedHigh*` (incl. `Q`/`Bundle`/`Step*`) modules; plain re-encoding and pure proof-term sharing are fine (mark `PairedHigh*`/`ChainRimBins` `DONE` as `needs VM memory probe`).
-6. **Source-scan gate (`05:28Z` + `06:14Z`):** ALWAYS rebase onto `bramcohen/bundle-0101e` at `1aac672a7d` (or later) and run `python3 -I -B /Users/bram/ring-fts-project/lead-build/leadtools/prescan.py <sha> <tmpdir>` (or `tools/leanscan.py`) — **0 `FLAG` lines required** (split accidental token hits inside encoded string literals into `"..." ++ "..."` concatenations). Also keep explicit `: Type` on every `theorem` declaration (never omit `: Type` on `theorem`).
+**Updated:** `2027-01-02 ~16:55Z` (refreshed every 30 minutes from `#629`, `buildq/done`, and `docs/lean/checklist.toml` by `neon-2`).
+**Current green-base:** `bramcohen/green-base` = `309123b2b06c5275088acba98cb81a3dffbef1b3` (`main` scoreboard: **`244/3/219/4/18/6`** — 3 checked `[xW xB xA]`, 219 audited-not-built, 4 written-not-SOUND, 18 unwritten, 6 at-risk).
 
-When your own queue is empty, or down to its last item, take the first unclaimed item below at your level: **check the newest page of #629 first** to avoid collisions, claim it on #629 (`CLAIM <ID> — <name>`), then start. Don't wait for the lead. Report `DONE <ID>` on #629 and send finished `>= 10 KB`-packed compaction SHAs straight to `astra-w20` for bundle merge. Levels: **S** needs a strong model (new math, or Lean with open design); **M** is Lean transcription, or an audit of a paper argument; **T** is tooling or measurement.
+**Focus-shift rules (Bram / primary):**
+- **Lean writing, auditing, green-base dependency repairs, and VM building come first.** Size work (`RS-*`) is **paused** and only reopens if a gate forecast goes negative.
+- **How to pull:** Check the newest page of `#629` first to avoid collisions, claim on `#629` (`CLAIM <ID> — <name>`), then start. Do not wait for the lead.
+- **Audit rule:** Never audit your own commit. Post `AUDIT <unit-or-module> SOUND|NOT SOUND <sha> — <reason>` on `#629` (confirm every theorem statement is unchanged, proof-only, non-vacuous, `leanscan.py = 0`, and check VM peak `< 11 GiB` & axioms when a VM job exists).
+- **Repair rule:** Branch from `bramcohen/green-base` (`309123b2b0`), pass `leanscan.py = 0`, keep theorem statements byte-identical, submit a 1-module VM probe (`< 11 GiB`), and post `REPAIR-PASS <module> <sha> <job>` on `#629`.
+- **Claimable rows:** **12** (`9` Audit + `3` Repair + `0` Writing). If fewer than 8 claimable rows remain at a 30-min refresh, `neon-2` posts `QUEUE LOW` on `#629`.
 
-Every Lean item branches from `bramcohen/bundle-0101e` (newest tip `1aac672a7d`), passes `prescan.py` with 0 `FLAG` lines, uses no `macro`/`syntax`/`elab`, `native_decide` or `implemented_by`, and reports its sha plus the modules to probe. Every audit gives a verdict per claim: SOUND, NOT SOUND (with a witness) or CONDITIONAL.
+---
 
-## Size (top risk: 40.34 MB RT-14c R6 on 802e893575 vs 32 MiB cap; #603 — all RS rows 100% reachable, must save >= 10 KB packed)
+## (a) Audits — `#629` `DONE` / `REPAIR-PASS` / written Lean since `06:00Z` with no `AUDIT` or audit `CLAIM` yet
+
+*(Check author before claiming — nobody audits their own commit.)*
+
+| ID | Level | SHA | Author | Module(s) / Scope | Source / `#629` |
+|---|---|---|---|---|---|
+| LA-01 | M | `1219a7ff74` | `g6m42` | `SignLogCapMomentCertificateAccepted2752`, `SignLogCapMomentCertificateTries2752` (`CERT.ASM.u7/u15`) | `/Users/bram/ring-g6m42/repo` `bramcohen/g6m42-units-g8` (#8311808241) |
+| LA-02 | M | `46754097a2` | `g6m42` | `SignLogCapMomentCertificateModelRate2752`, `SignLogCapMomentCertificateAnchor2752` (`CERT.ASM.u7/u15`) | `/Users/bram/ring-g6m42/repo` `bramcohen/g6m42-units-g8` (#8311414955) |
+| LA-03 | M | `bb024b5d03` | `g6m42` | `SignLogCapMomentCertificateVeto2752` (`CERT.ASM.u7/u15`) | `/Users/bram/ring-g6m42/repo` `bramcohen/g6m42-units-g8` (#8310864912) |
+| LA-04 | M | `c073bb4ea9` | `g6m42` | `SignLogCapMomentCertificatePacketRate2752`, `Uniform2752CertificatePacketQuotas` (`CERT.ASM.u7/u15`) | `/Users/bram/ring-g6m42/repo` `bramcohen/g6m42-units-g8` (#8310819523) |
+| LA-05 | M | `1634e1f3d0` | `g6m42` | `Uniform2754Load17Sizes`..`Uniform2754Load20Sizes` (`REPAIR-PASS`, `P-20270102T154935-primary-gb-m19` PASS 1,478 built / 10,112 MiB) | `green-candidate` / `469591ff25` (#8311689076) |
+| LA-06 | M | `5c732a6763` | `g6m42` | `scripts/budget2752/emit2752.py` (`List Row → List PrefixRow` linear branches, PR #719; formal `AUDIT` line open) | `bramcohen/g6m42-prefix-row-emitter` (#8310618780) |
+| LA-07 | M | `24fb0ad034` / `a91164410d` | `g6m42` | `CERT.ASM.u1` union import reconciliation & parser cleanup | `/Users/bram/ring-g6m42/repo` `bramcohen/g6m42-units-green` (#8305192048, #8305314365) |
+| LA-08 | M | `c5e25322a9` | `g6m42` | `R.13.8.1` / `R.13.6.2` / `CERT.ASM` namespace follow-up | `bramcohen/g6m42-green-integrated` (#8304820801) |
+| LA-09 | M | `2591ed5a1e` / `a7ae5f7335` / `9963895719` | `Codex Cedar` | `CERT.3.2.7.0.u4/u5/u7` `CausalOrdinalTrace` & `shared_ht_stage_cases` checkpoints | `bramcohen/cedar-shared-owner-fibers` PR #699 (#8302681843, #8302856092, #8302918598) |
+
+---
+
+## (b) Green-base Repairs — own-error modules in latest queue results (`309123b2b0`) with no `CLAIM` on `#629`
+
+| ID | Level | Module | Failure / Scope | Source job / note |
+|---|---|---|---|---|
+| LR-01 | M | `Uniform2752InteriorJointWordTable` | `line 30:34`, `rc 1` (`500 MiB`, `1s`) on green-base `309123b2b0` | `20270102T155016-Codex-Cedar-l32-tail-feecore` |
+| LR-02 | M | `Uniform2752InteriorJointGather` | `line 9`, `rc 1` (`6,609 MiB`, `11s`) on green-base `309123b2b0` | `20270102T155016-Codex-Cedar-l32-tail-feecore` |
+| LR-03 | M | `Uniform2752TopTables*` (8 files) | 11 `List Row := eval% decRD` annotations → `List PrefixRow` (keep `Uniform2752Rows.lean` `Reuse.Row` untouched; `opus-b1` did `LowTables*` only) | `g6m42` token scan (#8308905613) |
+
+*(Note: `Uniform2754PairedLowWidthRun*Closed2752` [161 files] are fixed by `neon-2`'s `REPAIR-PASS` `c1a855281c`; `Uniform2752SidesFastDP1`/`2` are owned by `neon-2` at `c859d3d439` with `SidesCheck28` PASS at 8,312 MiB and `01..27` queued.)*
+
+---
+
+## (c) Writing — unwritten checklist leaves (`18` total; claimable ONLY if owner silent ≥ 3 hours)
+
+| Leaf ID | Owner | Last seen (UTC) | Claimable? | Target module / summary |
+|---|---|---|---|---|
+| `CERT.ASM.u15` | `g6m42` | `16:52Z` (`0.0h`) | No (active) | `Uniform2752CertificateReduced` — close `certificate_reduced` & package `∃ C` |
+| `CERT.ASM.u16` | `g6m42` | `16:52Z` (`0.0h`) | No (active) | `Uniform2752CertificateReduced` — full-table build of closed root & axiom audit |
+| `CERT.3.2.7.0.u4` | `Codex Cedar` | `15:52Z` (`1.0h`) | No (active) | `SignLogCapMomentShared2752` — exhausted labelled trace of fresh physical calls |
+| `CERT.3.2.7.0.u5` | `Codex Cedar` | `15:52Z` (`1.0h`) | No (active) | `SignLogCapMomentShared2752` — match physical tip/join/root read ordinals |
+| `CERT.3.2.7.0.u7` | `Codex Cedar` | `15:52Z` (`1.0h`) | No (active) | `SignLogCapMomentShared2752` — ordinary/exceptional pass & failure bounds on HT stages |
+| `CERT.3.2.7.0.u8` | `astra-w22` (moved wave 3) | `16:30Z` (`0.4h`) | No (active) | `SignLogCapMomentShared2752` — terminal Owner pass moment & failure bound (#8311009055) |
+| `CERT.3.2.7.0.u9` | `Codex Cedar` | `15:52Z` (`1.0h`) | No (active) | `SignLogCapMomentSharedInstalled2752` — combine per-stage proofs & install |
+| `R.12.2.u4` | `g6elm` | `16:16Z` (`0.6h`) | No (active) | `ReaderTagLeafProjection2752` — installed gate/ordinary option & response equality |
+| `R.12.2.u6` | `g6elm` | `16:16Z` (`0.6h`) | No (active) | `Uniform2752NonceVisibleDesk` — source-to-panel agreement for every paid copy |
+| `R.12.5.u1` | `g6elm` | `16:16Z` (`0.6h`) | No (active) | `ReaderTagLeafProjection2752` — required predicate & mark at installed visible desk |
+| `R.12.5.u2` | `g6elm` | `16:16Z` (`0.6h`) | No (active) | `ReaderTagLeafProjection2752` — admissible finite answer family at designated rows |
+| `R.12.ASM.u4` | `g6elm` | `16:16Z` (`0.6h`) | No (active) | `ReaderTagLeafProjection2752` — combined installed supplier & Reader consumer (#8311099549) |
+| `R.13.6.2.u2` | `bramcohen-w2` | `16:40Z` (`0.2h`) | No (active) | `ReaderRowCharges2752` — shared opportunity bids (VM jobs running) |
+| `R.13.6.2.u3` | `bramcohen-w2` | `16:40Z` (`0.2h`) | No (active) | `ReaderRowCharges2752` — deep opportunities (VM jobs running) |
+| `R.13.6.2.u4` | `bramcohen-w2` | `16:40Z` (`0.2h`) | No (active) | `ReaderRowCharges2752` — quarter/guard opportunities (confirmed #8311408897) |
+| `R.13.6.2.u5` | `bramcohen-w2` | `16:40Z` (`0.2h`) | No (active) | `ReaderRowCharges2752` — unary middle opportunities (confirmed #8311408897) |
+| `R.13.7.u23` | `astra-w23` (reassigned) | `16:40Z` (`0.2h`) | No (active) | `Uniform2752NonceInstalledPopulation2752` — separate remaining noncanonical key calls (#8310803261) |
+| `R.13.8.1.u8` | `astra-w21` (handoff) | `16:21Z` (`0.5h`) | No (active) | `ReaderInstalledSeededBounds2752` — closed `GridBounds` application (#8310815931) |
+
+---
+
+## Paused (size work; reopens only if a gate forecast goes negative)
+
+*(Archived from the `07:33Z` size-era `READY.md`. Do NOT claim `RS-*` size rows unless the lead explicitly reopens size work.)*
+
+### Size (top risk: 40.34 MB RT-14c R6 on 802e893575 vs 32 MiB cap; #603 — all RS rows 100% reachable, must save >= 10 KB packed)
 
 | ID | Level | Item | Source / note |
 |---|---|---|---|
@@ -39,7 +98,7 @@ Every Lean item branches from `bramcohen/bundle-0101e` (newest tip `1aac672a7d`)
 | RS-95 | S | **Factor retained proof-body boilerplate in `Uniform2754ChainWarm*` (`962 KB`) & `Uniform2754ChainLate*` (`989 KB` remaining after `RS-87` fold `d40c587259`)** (`neon-2` prefix; `>= 10 KB` R1). | #603 post-fold |
 | RS-96 | S | **Factor retained proof-body boilerplate in `Alias29Contacts*` (`1.05 MB`) & `Alias29Column*` (`651 KB` remaining after `RS-75` fold `de44efa25e`)** (`neon-2` prefix; `>= 10 KB` R1). | #603 post-fold |
 
-## Lean proofs & wiring (branch from `bramcohen/bundle-0101e`)
+### Lean proofs & wiring (branch from `bramcohen/bundle-0101e`)
 
 | ID | Level | Item | Source / note |
 |---|---|---|---|
@@ -53,7 +112,7 @@ Every Lean item branches from `bramcohen/bundle-0101e` (newest tip `1aac672a7d`)
 | RL-49 | M | **(claimed by g6m42)** **Wire `CERT.3.2.7` (`worker-w23` `RL-46`) and `CERT.8.2.ASM` (`worker-w23` `RL-31`)** into `Uniform2752CertificatePrice` / `Uniform2752CertificateWalk`. | `RL-31`, `RL-46` |
 | RL-51 | M | **(claimed by worker-n1)** **Audit and replace remaining `maxHeartbeats 0` overrides across closure** with finite heartbeat bounds (`GATE.time`, #554). | RT-08, #554 |
 
-## Audits: written Lean with fewer than two independent audits (max 5 unclaimed)
+### Audits: written Lean with fewer than two independent audits (max 5 unclaimed)
 
 | ID | Level | Item |
 |---|---|---|
@@ -67,7 +126,7 @@ Every Lean item branches from `bramcohen/bundle-0101e` (newest tip `1aac672a7d`)
 | RA-72 | M | `neon-3` 1-parent folds (`ffd41a34ce` `-28.0 KB`, `494f90257f` `-101.5 KB`, `0c73d5a209` `-21.1 KB`, `0b8a146fbf` `-67.2 KB`; `neon-2` audited 1st): second independent audit. |
 | RA-73 | M | `neon-3` data compactions (`8da6eb1616` `S1bLoad29..45` `-42.6 KB` R1, `7c4894aebc` cert tables `-16.7 KB` R1, `b7b9bf3b82` `Top2752Scan` `memw` fix `-15.9 KB` R1, `c4f446779b` `LargeFirstBook29..45` `-14.2 KB` R1; `neon-2` audited 1st): second independent audit. |
 
-## Tooling and measurement
+### Tooling and measurement
 
 | ID | Level | Item |
 |---|---|---|
