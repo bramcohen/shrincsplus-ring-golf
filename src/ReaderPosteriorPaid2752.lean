@@ -33,7 +33,7 @@ def posteriorPaidPolicy (hb : Bank.book ⊆ D)
   ⟨hb, paidBase hb input, Uniform2752.Reader.Prep.Measure.Owner.zeroExit, focusedEntry input,
     fun _ => False⟩
 
-private theorem fixed_off_msg (d : ↥D) (held : d ∈ (layoutDeep D).fixed) :
+theorem fixed_off_msg (d : ↥D) (held : d ∈ (layoutDeep D).fixed) :
     d.val ∉ msgCoordinates := by
   intro member
   obtain ⟨rm, _, eq⟩ := mem_image.mp member
@@ -85,6 +85,7 @@ theorem paidDecisions_spliceMsg (hb : Bank.book ⊆ D)
     focused_replace (posteriorPaidPolicy hb input) FocusedOwner.E h (spliceMsg h dummy) same
   exact replaced.mask_eq.symm
 
+#print axioms fixed_off_msg
 #print axioms row_off_msg
 #print axioms posteriorPaidFoot_off_msg
 #print axioms paidDecisions_spliceMsg

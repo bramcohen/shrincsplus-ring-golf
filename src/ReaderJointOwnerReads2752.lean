@@ -9,20 +9,22 @@ namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
 open _root_.Alias29.U2752 (SignerLog legacy2752)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
+open _root_.Alias29.U2752.Signer.Scan.Attached (Layer)
 open _root_.Alias29.U2752.MaskClasses (row2752)
 open _root_.Alias29.U2754.Images (Bank RawTable)
 open _root_.Alias29.Contest (extend)
 open _root_.Uniform2752.Reuse.Mask (Addr layoutDeep)
-open _root_.Uniform2752.Reuse.Mask.LogRows (Uo₀ ownerCarry)
+open _root_.Uniform2752.Reuse.Mask.LogRows (J_HT3 Uo₀ endpoint_fixed fullBlock ownerCarry top_fixed)
 open _root_.Uniform2752.Reader.PM (Nonces quarter_book packets mask tupleCells)
 open _root_.Uniform2752.Reader.QuarterShift
   (deepZeros phiShift_off_quarter phiShift_at_zero zeroMenu)
 open _root_.Uniform2752.Reader.ConcreteKernel.UpperNormalization
-  (canonicalEquiv canonical_unclassified)
+  (EndpointIndex canonicalEquiv canonical_unclassified endpointAt endpointClass)
 open _root_.Uniform2752.Reader.FocusedOwner (E focus)
 open _root_.Uniform2752.Reader.Prep.Measure.Owner (At at_iff first on_row reads zeroExit)
-open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
-open Uniform2754.Calls.Wire (widen)
+open _root_.Uniform2752.Reader.PaidCylinder (PaidCell paidBase)
+open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt)
+open Uniform2754.Calls.Wire (Ring widen)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low deepQuery)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter packed ring_inj)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -33,6 +35,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
   (Alphabet Snapshot cell ringRowAt vectorAt width)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered
   (allowed canonical checkedSome dependency focused focusedQuarter focusedSame lowAt observed publicAt)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.DirectGate (Direct)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
   (jointOwnerStartAt jointOwnerStartAt_of_lt)
 open Short2755.Primary.RootGame.FitsCert (P)
@@ -127,6 +130,77 @@ theorem normalizedShift_splice_on_row (raw : RawTable) (h : Tables (domain a Q))
   rw [spliceMsg, dif_neg (row_off_msg row)]
   exact canonical_unclassified (bank a Q) raw (shift a Q s h) q (row_unclassified row)
 
+theorem normalizedSpliced_endpoint (raw : RawTable) (h : Tables (domain a Q))
+    (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256) (e : EndpointIndex) :
+    spliceMsg (normalizedShift a Q raw s h) dummy (endpointAt (bank a Q) e) =
+      feedAt raw (extend (domain a Q) ∅ h) (endpointClass e) := by
+  have fixed : endpointAt (bank a Q) e ∈ (layoutDeep (domain a Q)).fixed :=
+    endpoint_fixed (bank a Q) e.1.val e.2.1.val e.1.isLt e.2.2.1 e.2.2.2
+  rw [spliceMsg, dif_neg (fixed_off_msg _ fixed)]
+  exact normalizedShift_endpoint a Q raw h s e
+
+theorem normalizedSpliced_top_block (raw : RawTable) (h : Tables (domain a Q))
+    (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256) (actual : Hash)
+    (agree : ∀ q, Direct q → actual q = extend (domain a Q) ∅ h q)
+    (j : J_HT3 (domain a Q)) :
+    spliceMsg (normalizedShift a Q raw s h) dummy j.val = actual j.val.val := by
+  rw [spliceMsg, dif_neg (fixed_off_msg _ (top_fixed j))]
+  exact normalizedShift_direct_read a Q raw h s actual agree j.val (top_block_direct a Q j)
+
+theorem normalizedSpliced_lower_block (raw : RawTable) (h : Tables (domain a Q))
+    (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256) (actual : Hash)
+    (agree : ∀ q, Direct q → actual q = extend (domain a Q) ∅ h q) (p : P) (l : Layer) :
+    fullBlock (fun j : PaidCell (domain a Q) p l =>
+      spliceMsg (normalizedShift a Q raw s h) dummy j.val) actual := by
+  intro j
+  rw [spliceMsg, dif_neg (row_off_msg j.property)]
+  exact normalizedShift_paid_block a Q raw h s actual agree p l j
+
+private theorem normalizedSpliced_nonquarter_word (raw : RawTable) (h : Tables (domain a Q))
+    (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256)
+    (q : Query) (one : q.1 = 0) {v : Addr} (row : row2752 q = some v)
+    (off : ¬ ∃ r, isQuarter r ∧ ringQuery r = q) :
+    extend (domain a Q) ∅ (spliceMsg (normalizedShift a Q raw s h) dummy) q =
+      extend (domain a Q) ∅ h q := by
+  have mem := bank a Q (Bank.included one)
+  let d : ↥(domain a Q) := ⟨q, mem⟩
+  have same : shift a Q s h d = h d :=
+    phiShift_off_quarter (domain a Q) (quarter_book (bank a Q)) s h d off
+  have word := normalizedShift_splice_on_row a Q raw h s dummy d row
+  simpa [extend, mem, d] using word.trans same
+
+theorem normalizedSpliced_public_word (raw : RawTable) (h : Tables (domain a Q))
+    (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256) {p : P}
+    (q : Query) (public : publicAt p q) :
+    extend (domain a Q) ∅ (spliceMsg (normalizedShift a Q raw s h) dummy) q =
+      extend (domain a Q) ∅ h q :=
+  normalizedSpliced_nonquarter_word a Q raw h s dummy q public.1.1 public.2
+    (public_off_quarter public)
+
+theorem normalizedSpliced_low_word (raw : RawTable) (h : Tables (domain a Q))
+    (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256) {p : P}
+    (r : Ring) (pos : r.p = widen (packed p)) (small : r.row = 0 ∨ r.degree.val < 7) :
+    extend (domain a Q) ∅ (spliceMsg (normalizedShift a Q raw s h) dummy) (ringQuery r) =
+      extend (domain a Q) ∅ h (ringQuery r) :=
+  normalizedSpliced_nonquarter_word a Q raw h s dummy (ringQuery r) rfl
+    (ringRowAt r pos) (low_off_quarter ⟨r, pos, small, rfl⟩)
+
+theorem normalizedSpliced_quarter_word (raw : RawTable) (h : Tables (domain a Q))
+    (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256) (p : P) (j : Nonces p) :
+    extend (domain a Q) ∅ (spliceMsg (normalizedShift a Q raw s h) dummy)
+        (ringQuery (packets p (canonical p) j)) =
+      extend (domain a Q) ∅ h (ringQuery (packets p (ordinaryZeros s (extend (domain a Q) ∅ h) p) j)) := by
+  let d := tupleCells (quarter_book (bank a Q)) p (zeroMenu p) j
+  let e := tupleCells (quarter_book (bank a Q)) p (ordinaryZeros s (extend (domain a Q) ∅ h) p) j
+  have row : row2752 d.val = some (.leaf p) := ringRowAt (packets p (zeroMenu p) j) rfl
+  have shifted := phiShift_at_zero (domain a Q) (quarter_book (bank a Q)) s h p j
+  rw [deepZeros_eq_ordinary (bank a Q) s h p] at shifted
+  have moved : shift a Q s h d = h e := shifted
+  have word := normalizedShift_splice_on_row a Q raw h s dummy d row
+  change extend (domain a Q) ∅ (spliceMsg (normalizedShift a Q raw s h) dummy) d.val =
+    extend (domain a Q) ∅ h e.val
+  simpa [extend, d.property, e.property] using word.trans moved
+
 theorem normalizedShift_focused_owner_reads (raw : RawTable) (h : Tables (domain a Q))
     (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256)
     (p : P) (L : Width.Labels (width p) Alphabet) (x : Snapshot p)
@@ -137,37 +211,23 @@ theorem normalizedShift_focused_owner_reads (raw : RawTable) (h : Tables (domain
       _root_.Uniform2752.Reader.Prep.Measure.Owner.extend p (focus E p (fun j => Y ((layoutDeep (domain a Q)).leaf.block p j))) q := by
   intro H Y
   let G := _root_.Uniform2752.Reader.Prep.Measure.Owner.extend p (focus E p (fun j => Y ((layoutDeep (domain a Q)).leaf.block p j)))
-  have unshifted (u : Query) (one : u.1 = 0) (row : row2752 u = some (.leaf p))
-      (off : ¬ ∃ r, isQuarter r ∧ ringQuery r = u)
-      (kept : publicAt p u ∨ lowAt p u) : focused p (ordinaryZeros s H p) H u = G u := by
-    let d : ↥(domain a Q) := ⟨u, bank a Q (Bank.included one)⟩
-    have same : shift a Q s h d = h d :=
-      phiShift_off_quarter (domain a Q) (quarter_book (bank a Q)) s h d off
-    change focused p (ordinaryZeros s H p) H u =
-      _root_.Uniform2752.Reader.Prep.Measure.Owner.extend p (focus E p (fun j => Y ((layoutDeep (domain a Q)).leaf.block p j))) d.val
-    rw [focusedSame _ _ kept, paid_owner_at Y p d row (.inl off)]
-    change H u = spliceMsg (normalizedShift a Q raw s h) dummy d
-    rw [normalizedShift_splice_on_row a Q raw h s dummy d row, same]
-    simp [H, extend, d.property, d]
+  have atWord (u : Query) (one : u.1 = 0) (row : row2752 u = some (.leaf p))
+      (kept : E p u) : G u = extend (domain a Q) ∅ Y u := by
+    have mem := bank a Q (Bank.included one)
+    let d : ↥(domain a Q) := ⟨u, mem⟩
+    simpa [extend, mem, d] using paid_owner_at Y p d row kept
+  change focused p (ordinaryZeros s H p) H q = G q
   rcases allowed_shape L x on with public | low | ⟨j, rfl⟩
-  · exact unshifted q public.1.1 public.2 (public_off_quarter public) (.inl public)
-  · have off := low_off_quarter low
-    obtain ⟨r, pos, small, same⟩ := low
-    apply unshifted q (by rw [same]; rfl) (by rw [same]; exact ringRowAt r pos) off
-    exact .inr ⟨r, pos, small, same⟩
-  · let d := tupleCells (quarter_book (bank a Q)) p (zeroMenu p) j
-    have row : row2752 d.val = some (.leaf p) := ringRowAt (packets p (zeroMenu p) j) rfl
-    have kept : E p d.val := .inr ⟨j, rfl⟩
-    have shifted := phiShift_at_zero (domain a Q) (quarter_book (bank a Q)) s h p j
-    rw [deepZeros_eq_ordinary (bank a Q) s h p] at shifted
-    let e := tupleCells (quarter_book (bank a Q)) p (ordinaryZeros s H p) j
-    change focused p (ordinaryZeros s H p) H (ringQuery (packets p (canonical p) j)) =
-      _root_.Uniform2752.Reader.Prep.Measure.Owner.extend p (focus E p (fun k => Y ((layoutDeep (domain a Q)).leaf.block p k))) d.val
-    rw [focusedQuarter, paid_owner_at Y p d row kept]
-    change H e.val = spliceMsg (normalizedShift a Q raw s h) dummy d
-    have moved : shift a Q s h d = h e := shifted
-    rw [normalizedShift_splice_on_row a Q raw h s dummy d row, moved]
-    simp [H, extend, e.property]
+  · rw [focusedSame _ _ (.inl public), atWord q public.1.1 public.2 (.inl (public_off_quarter public))]
+    exact (normalizedSpliced_public_word a Q raw h s dummy q public).symm
+  · obtain ⟨r, pos, small, rfl⟩ := low
+    have keep : lowAt p (ringQuery r) := ⟨r, pos, small, rfl⟩
+    rw [focusedSame _ _ (.inr keep),
+      atWord _ rfl (ringRowAt r pos) (.inl (low_off_quarter keep))]
+    exact (normalizedSpliced_low_word a Q raw h s dummy r pos small).symm
+  · rw [focusedQuarter,
+      atWord _ rfl (ringRowAt (packets p (canonical p) j) rfl) (.inr ⟨j, rfl⟩)]
+    exact (normalizedSpliced_quarter_word a Q raw h s dummy p j).symm
 
 /-- Replay the checked owner hit into the paid first-exit predicate at the common start. -/
 theorem normalizedShift_paid_owner_succeeds (input : Input legacy2752.sizes .sign)
@@ -206,6 +266,12 @@ theorem normalizedShift_paid_owner_succeeds (input : Input legacy2752.sizes .sig
 
 #print axioms deepZeros_eq_ordinary
 #print axioms normalizedShift_splice_on_row
+#print axioms normalizedSpliced_endpoint
+#print axioms normalizedSpliced_top_block
+#print axioms normalizedSpliced_lower_block
+#print axioms normalizedSpliced_public_word
+#print axioms normalizedSpliced_low_word
+#print axioms normalizedSpliced_quarter_word
 #print axioms normalizedShift_focused_owner_reads
 #print axioms normalizedShift_paid_owner_succeeds
 end
