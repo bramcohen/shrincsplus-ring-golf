@@ -1,3 +1,4 @@
+import ReaderKeptTokens2752
 import ReaderSnapshotFrameCarry2752
 import ReaderPosteriorFrameSplice2752
 import ReaderFocusedOwnerPublic2752
@@ -202,51 +203,6 @@ theorem agree_iff_at_pick {pair : Node × Node} {w : BitVec 256}
   · intro h
     exact ⟨fun ⟨p,e,ap⟩ => ⟨p,e,(h p e).mp ap⟩,
       fun ⟨p,e,bp⟩ => ⟨p,e,(h p e).mpr bp⟩⟩
-
-theorem picked_other_iff_token {l : Node × Node} (r : Node × Node)
-    {w : BitVec 256} {p : Place} (hit : picked l w p) :
-    picked r w p ↔ Top.markFor l p.2.2.2.val = Top.markFor r p.2.2.2.val := by
-  by_cases h : good w
-  · simp only [picked,pick,dif_pos h] at hit ⊢
-    generalize layout (⟨w,h⟩ : _root_.Uniform2752.Digest.Accepted) = v at hit ⊢
-    rcases v with ⟨packet,t⟩
-    change (if t = TopTokens.mark l packet then some packet.1 else none) = some p at hit
-    split at hit
-    · rename_i eq
-      have place := Option.some.inj hit
-      subst p
-      change (if t = TopTokens.mark r packet then some packet.1 else none) =
-        some packet.1 ↔ _
-      rw [eq]
-      by_cases same : TopTokens.mark l packet = TopTokens.mark r packet
-      · rw [if_pos same]
-        exact ⟨fun _ => congrArg Fin.val same,fun _ => rfl⟩
-      · rw [if_neg same]
-        exact ⟨fun e => (by cases e),fun e => (same (Fin.ext e)).elim⟩
-    · cases hit
-  · simp [picked,pick,h] at hit
-
-theorem kept_agree_iff_tokens (l r : Node × Node) (w : BitVec 256) (f : Failures) :
-    ((∃ p, picked l w p ∧ p ∈ keep f) ↔ (∃ p, picked r w p ∧ p ∈ keep f)) ↔
-      ∀ p, p ∈ keep f → (picked l w p ∨ picked r w p) →
-        Top.markFor l p.2.2.2.val = Top.markFor r p.2.2.2.val := by
-  constructor
-  · rintro same p mem (left | right)
-    · obtain ⟨q,right,_⟩ := same.mp ⟨p,left,mem⟩
-      have eq := (read_eq_of_pick right).symm.trans (read_eq_of_pick left)
-      exact (picked_other_iff_token r left).mp (eq ▸ right)
-    · obtain ⟨q,left,_⟩ := same.mpr ⟨p,right,mem⟩
-      have eq := (read_eq_of_pick left).symm.trans (read_eq_of_pick right)
-      exact ((picked_other_iff_token l right).mp (eq ▸ left)).symm
-  · intro tokens
-    constructor
-    · rintro ⟨p,hit,mem⟩
-      exact ⟨p,(picked_other_iff_token r hit).mpr (tokens p mem (.inl hit)),mem⟩
-    · rintro ⟨p,hit,mem⟩
-      exact ⟨p,(picked_other_iff_token l hit).mpr (tokens p mem (.inr hit)).symm,mem⟩
-
-#print axioms picked_other_iff_token
-#print axioms kept_agree_iff_tokens
 
 end FrameDigest
 
@@ -530,7 +486,8 @@ theorem placed_keep_digest_iff_tokens {coin : Draw} (u : Snapshot (domain a Q) c
     simp only [FrameDigest.allowed_iff_usable_keep,usable,true_and]
   rw [digest_frame_iff_of_word a Q input u service r.menu x.1 k (u.placed (bank a Q)) word,
     ← FrameDigest.eq_true_iff_eq,signing,decoder]
-  exact FrameDigest.kept_agree_iff_tokens src.pair old.pair w f
+  exact Uniform2752.Digest.KeptTokens.kept_agree_iff_tokens src.pair old.pair w
+    (fun p => p ∈ FrameDigest.keep f)
 
 #print axioms placed_keep_digest_iff_tokens
 
