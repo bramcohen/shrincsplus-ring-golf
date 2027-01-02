@@ -23,6 +23,33 @@ premises. `exact_seven_result` invokes `exact_seven_paths`; it does
 not invoke `installed_live_projection`. Their source import edge is
 not a theorem that composes their conclusions.
 
+There is a direct supplier composition available. The proof of
+`installed_live_projection` invokes `installed_seven_grid` and gets
+one desk family `p` together with both `deskMatchesGrid` and
+`sevenGridTest`, then keeps only the result of `live_projection`.
+`ReaderLiveSevenBids2752.exact_seven_result` accepts those *same*
+two proofs for the *same* `p`; `exact_seven_bids` gives the actual bid
+at every key. Therefore the following installed theorem is valid
+under the existing `hQ`, release policy, input bids, and initial desk
+premises, with `base := withReleasePolicy a Q input d policy`:
+
+```text
+∃ p,
+  deskMatchesGrid a Q input b₀ p base f menu point complete ∧
+  (∀ k : (seededTags a Q input).B × ReaderLeaf.DeskKey,
+    actualBids (exactSevenProjection a Q input b₀ p base f menu point complete) k =
+      liveSevenBid a Q input b₀ p base f menu point complete k) ∧
+  liveProjectionResult a Q input b₀ p base f menu point complete.
+```
+
+Destruct `installed_seven_grid` once to obtain `p,matched,test`.
+For the bid field use `(exact_seven_bids ... k).1`; for the last
+field use `exact_seven_result ... matched test`. This closes the
+installed *supplier* composition without changing the selected desk
+or postulating a second grid. It still does not prove that the final
+Reader release policy is this `policy`, nor identify a linked physical
+record with a retained answer; those remain downstream obligations.
+
 At the original integration revision `e5c11975b2300ada59699fe6ee876240ca5fe6d3`,
 the linked record source contains
 `ReaderLinkedLeafRecordSource2752.paidNodeAt_of_record`.
