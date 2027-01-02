@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).parent))
 from size_rp1_closing_2752 import header_imports
-from size_signer_joint_2752 import ALT, CONTROL
+from size_signer_joint_2752 import ALT, CONTROL, FIRST, KEEP, OWNER, PRICE, WALK, WITNESS
 from size_provider_overlap_2752 import PROVIDERS
 
 PRIOR = "67b2aa14f06284452d3ff3cbed9b126e04490182"
@@ -125,13 +125,15 @@ def compare(base, front, proc):
         assert proc.stdout.read(1) == b"\n"
         return len(data), tuple(header_imports(data.decode()))
 
-    def reach(blobs, roots, blocked=()):
+    def reach(blobs, roots, blocked=(), detach=False):
         todo = list(roots)
         result = {}
         while todo:
             m = todo.pop()
             if m in blobs and m not in blocked and m not in result:
                 result[m], deps = read(blobs[m])
+                if detach and m == WITNESS:
+                    deps = tuple(d for d in deps if d != FIRST)
                 todo.extend(deps)
         return result
 
@@ -166,6 +168,23 @@ def compare(base, front, proc):
             active = cuts[mask] if mask in cuts else reach(blobs, CONTROL | ALT, blocked)
             print("RS-37 without", mask, *(int(m in active) for m in targets),
                   sum(active.get(m, 0) for m in targets))
+        families = [
+            {"SignLogCapNondraw2752"},
+            {m for m in full if m.startswith("SignHT")},
+            {"Uniform2752FinalPProduct" + suffix
+             for suffix in ("ScalarV2", "EventsV2", "QuietPinV2", "C1cProto")},
+        ]
+        assert all(group and group <= full.keys() for group in families)
+        keep = set(CONTROL) | set(ALT) | set(KEEP) | {PRICE}
+        assert keep <= blobs.keys() and FIRST in read(blobs[WITNESS])[1]
+        for mask in ("", "K", "C", "KC", "HLBKC"):
+            blocked = {m for letter in mask for m in PROVIDERS[letter]}
+            stopped = reach(blobs, keep, blocked | {OWNER, WALK}, detach=True)
+            print("RS-38/59", mask or "none", "stopped",
+                  *(f"{len(group & stopped.keys())}/{sum(stopped.get(m, 0) for m in group)}"
+                    for group in families))
+        print("RS-38/59 full", *(f"{len(group)}/{sum(full[m] for m in group)}"
+                                  for group in families))
         return full, evaluator, heavy, cuts
 
     a, x, h, c = measure(base)

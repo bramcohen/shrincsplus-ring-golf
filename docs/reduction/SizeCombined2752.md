@@ -966,3 +966,37 @@ bytes to a plan that removes both providers without reintroducing
 any of these dependencies. Recheck the imports of the actual
 replacements before using this conclusion. Neither replacement
 is proved by the reachability test.
+
+#### RS-38 and RS-59 after the stopped signer and provider cuts
+
+The RS-38/59 rows use the same two trees as RS-37. For the
+stopped signer, start at CONTROL, ALT, KEEP and PRICE from
+`size_signer_joint_2752`. Block OWNER and WALK and omit the
+single WITNESS to FIRST import. Then block the listed providers.
+K stands for RankSlicesAll and C for ScalarAllV2.
+
+Measured reachable module counts and raw bytes by import
+traversal agree on both trees. The last column covers the
+FinalPProduct modules ScalarV2, EventsV2, QuietPinV2 and C1cProto.
+
+| Scenario | SignLogCapNondraw2752 | SignHT prefix | FinalPProduct group |
+|---|---:|---:|---:|
+| Full | 1 / 83,384 | 20 / 161,113 | 4 / 262,451 |
+| Stopped | 0 / 0 | 20 / 161,113 | 4 / 262,451 |
+| Stopped without K | 0 / 0 | 20 / 161,113 | 2 / 130,040 |
+| Stopped without C | 0 / 0 | 20 / 161,113 | 3 / 205,409 |
+| Stopped without K and C | 0 / 0 | 20 / 161,113 | 0 / 0 |
+| Stopped without H, L, B, K and C | 0 / 0 | 20 / 161,113 | 0 / 0 |
+
+Only SignHT survives the combined screen. In the measured R1
+control used for the parser comparison, the 20 SignHT files
+total 134,031 B. Strip surrounding whitespace from each line.
+Ignore lines beginning with a word from the following list
+followed by a space — import, open, set_option, namespace,
+end, section, variable. Pool the remaining lines across files
+and sum the UTF-8 lengths of all copies after the first for
+each distinct line. This measures 9,512 B of repeated text,
+including 7,963 B on lines of at least 20 B. This screen
+does not measure the cost of naming or invoking shared proofs.
+It gives no packed-size credit for line sharing. The stopped
+signer and replacement providers still need proofs.
