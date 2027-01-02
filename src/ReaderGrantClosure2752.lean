@@ -41,8 +41,39 @@ theorem Grant.sound (g : Grant k a A n j i e) : Mem k a A j i e := by
     · exact degree_le (ih up) (Nat.le_succ e)
     · exact InC.join j i _ hj le_rfl (ih l) (ih r)
 
+/-- Every release round remains valid when the same tickets are present in a larger family. -/
+theorem Grant.mono {L : Type} {b : L → Ticket} (sub : ∀ h, ∃ l, b l = a h)
+    (g : Grant k a A n j i e) : Grant k b A n j i e := by
+  induction n generalizing j i e with
+  | zero => exact False.elim g
+  | succ n ih =>
+    rw [Grant] at g ⊢
+    rcases g with old | ⟨h, bound, pos, degree⟩ | ⟨h, row, pos, degree⟩ | up | ⟨row, cap, left, right⟩
+    · exact .inl (ih old)
+    · obtain ⟨l, same⟩ := sub h
+      refine .inr (.inl ⟨l, bound, ?_, ?_⟩)
+      · simpa only [tapes, same] using pos
+      · simpa only [mateDeg, same] using degree
+    · obtain ⟨l, same⟩ := sub h
+      refine .inr (.inr (.inl ⟨l, row, ?_, ?_⟩))
+      · simpa only [tapes, same] using pos
+      · simpa only [leafDeg, same] using degree
+    · exact .inr (.inr (.inr (.inl (ih up))))
+    · exact .inr (.inr (.inr (.inr ⟨row, cap, ih left, ih right⟩)))
+
+theorem Grant.later {m : ℕ} (g : Grant k a A n j i e) (le : n ≤ m) : Grant k a A m j i e := by
+  induction m with
+  | zero => simpa only [Nat.eq_zero_of_le_zero le] using g
+  | succ m ih =>
+    by_cases same : n = m + 1
+    · simpa only [same] using g
+    · rw [Grant]
+      exact .inl (ih (by omega))
+
 #print axioms degree_le
 #print axioms Grant.sound
+#print axioms Grant.mono
+#print axioms Grant.later
 end Short2755.Primary.RootGame.Alias29.Event
 
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease

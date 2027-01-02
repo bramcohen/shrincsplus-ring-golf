@@ -92,21 +92,11 @@ theorem message_eq (a : Attached d S h sk G) (keep : Keeps G D H)
 theorem release_eq (a : Attached d S h sk G) (keep : Keeps G D H)
     (cover : ∀ r m, msg r m ∈ D) :
     G.zavail = available d.point H d.profile d.cap := by
-  have same (es : History CappedWriter.size) :
-      tickets d.point h es = tickets d.point H es := by
-    funext p
-    apply Set.ext
-    intro t
-    simp only [tickets,Set.mem_setOf_eq,Issued.SplitSalt.ask]
-    apply exists_congr
-    intro m
-    apply exists_congr
-    intro sig
-    rw [message_eq a keep _ (cover _ m) (msg_low m (Signer.IssueWire.wire.salt sig))]
   rw [a.release]
-  funext es l
-  unfold Menu.release available
-  rw [same es]
+  funext es
+  apply available_congr_of_issued_salts
+  intro m sig _
+  exact (message_eq a keep _ (cover _ m) (msg_low m (Signer.IssueWire.wire.salt sig))).symm
 
 #print axioms msg_low
 #print axioms message_off_gate

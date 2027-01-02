@@ -114,6 +114,26 @@ def miss (es : History sz) (c : DCell) : Option (Loc × Lab) :=
       else if ¬ Δ.avail es b then some (b, c.2.2) else none
   | _ => none
 
+theorem miss_unavailable {es : History sz} {c : DCell} {l : Loc} {y : Lab}
+    (missing : miss Δ es c = some (l, y)) : Δ.avail es l = false := by
+  unfold miss at missing
+  split at missing
+  · split at missing
+    · cases missing
+    · next absent =>
+      cases missing
+      exact Bool.eq_false_iff.mpr absent
+  · split at missing
+    · next absent =>
+      cases missing
+      exact Bool.eq_false_iff.mpr absent
+    · split at missing
+      · next absent =>
+        cases missing
+        exact Bool.eq_false_iff.mpr absent
+      · cases missing
+  · cases missing
+
 theorem miss_gen {es : History sz} {c : DCell} (g : c.2 = gen Δ c.1) {μ : Loc} {o : Lab}
     (e : miss Δ es c = some (μ, o)) : o = Δ.U μ := by
   obtain ⟨l, xo, yo⟩ := c
@@ -312,6 +332,7 @@ theorem coupled_deep (pg : Programs sz) (dj : OtherDisj Δ N1) (of : OtherFree �
   coupled_schema (schema Δ) (N0 Δ N1) t x sk (free_none Δ N1 x dj of) pg T d _
     (rule_off Δ N1 x t sk d OtherEvent T pg _ pr bf oo)
 
+#print axioms miss_unavailable
 #print axioms free_none
 #print axioms rule_off
 #print axioms coupled_deep

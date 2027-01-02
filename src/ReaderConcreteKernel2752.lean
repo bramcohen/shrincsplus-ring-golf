@@ -171,6 +171,16 @@ structure DecodedKernel (K : B_ker → Tables D → X_ker → ℚ) where
   dec : B_ker → Tables D → Fin N → X_ker
   count : ∀ b h x, (Fintype.card {s : Fin N // dec b h s = x} : ℚ) = N * K b h x
 
+/-- The current slot witnesses positive mass of its decoded value. -/
+theorem DecodedKernel.weight_pos {K : B_ker → Tables D → X_ker → ℚ}
+    (dk : DecodedKernel K) (b : B_ker) (h : Tables D) (j : Fin dk.N) :
+    0 < K b h (dk.dec b h j) := by
+  letI : Nonempty {s : Fin dk.N // dk.dec b h s = dk.dec b h j} := ⟨⟨j, rfl⟩⟩
+  have pos : 0 < (Fintype.card {s : Fin dk.N // dk.dec b h s = dk.dec b h j} : ℚ) := by
+    exact_mod_cast (Fintype.card_pos (α := {s : Fin dk.N // dk.dec b h s = dk.dec b h j}))
+  rw [dk.count] at pos
+  exact pos_of_mul_pos_left pos (Nat.cast_nonneg dk.N)
+
 /-- Build `DecodedKernel K` from any nonnegative normalized rational kernel `K`. -/
 def mkDecodedKernel (K : B_ker → Tables D → X_ker → ℚ)
     (nn : ∀ b h x, 0 ≤ K b h x) (one : ∀ b h, ∑ x, K b h x = 1) :
@@ -182,14 +192,18 @@ def mkDecodedKernel (K : B_ker → Tables D → X_ker → ℚ)
   let hcnt := Classical.choose_spec (Classical.choose_spec h).2
   ⟨N, hN, dec, hcnt⟩
 
-/-- **Trap D fix:** whenever `K b h' x = K b h x`, the `Fin N` fibers of `dec b h` and `dec b h'`
-over `x` have identical cardinality, yielding an explicit fiber bijection. -/
+/-- Equal kernel weights give a bijection of decoder tickets, including for a changed payload. -/
+def DecodedKernel.fiberEquivOfWeight {K : B_ker → Tables D → X_ker → ℚ} (dk : DecodedKernel K)
+    (b : B_ker) (h h' : Tables D) (x x' : X_ker) (heq : K b h' x' = K b h x) :
+    {s : Fin dk.N // dk.dec b h s = x} ≃ {s' : Fin dk.N // dk.dec b h' s' = x'} :=
+  Fintype.equivOfCardEq (by
+    apply Nat.cast_injective (R := ℚ)
+    rw [dk.count b h x, dk.count b h' x', heq])
+
 def DecodedKernel.fiberEquiv {K : B_ker → Tables D → X_ker → ℚ} (dk : DecodedKernel K)
     (b : B_ker) (h h' : Tables D) (x : X_ker) (heq : K b h' x = K b h x) :
     {s : Fin dk.N // dk.dec b h s = x} ≃ {s' : Fin dk.N // dk.dec b h' s' = x} :=
-  Fintype.equivOfCardEq (by
-    apply Nat.cast_injective (R := ℚ)
-    rw [dk.count b h x, dk.count b h' x, heq])
+  dk.fiberEquivOfWeight b h h' x x heq
 
 end DecodedKernelSection
 
@@ -201,6 +215,8 @@ end DecodedKernelSection
 #print axioms liftedMove2752_coin
 #print axioms idle_of_perm
 #print axioms rowCount_card_of_perm
+#print axioms DecodedKernel.weight_pos
+#print axioms DecodedKernel.fiberEquivOfWeight
 #print axioms DecodedKernel.fiberEquiv
 
 end

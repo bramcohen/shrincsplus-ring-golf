@@ -51,7 +51,7 @@ open Uniform2754.Menu.Transport.QueueSite.Layout
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeter
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
-  (Tp LiveKind rowFee ind h2_2752 h3_2752 Form)
+  (Tp LiveKind rowFee ind h2_2752 h3_2752 Form GridData)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (Machine Installed)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -87,13 +87,15 @@ theorem row11_ticks_eq_zero : (actionTable2752 11).k = 0 := by decide +kernel
 
 /-- The set of suffix indices classified into a charged `LiveKind` by `r6Kind`. -/
 def r6ActiveSet {Ω V : Type} [Fintype Ω] {Q : ℕ} {D : Finset Query}
-    (B : Draw Ω Empty V (Q - 6) D) (GD : GridData B) (ω : {ω : Ω // B.usable ω}) :
+    (B : Draw Ω Empty V (Q - 6) D)
+    (GD : GridData images2752.sizes Empty V {ω : Ω // B.usable ω}) (ω : {ω : Ω // B.usable ω}) :
     Finset ℕ :=
   (Finset.range (Q - 6)).filter (fun n => (LiveFees.r6Kind B GD ω n).isSome)
 
 /-- `rowFee (r6Row B GD ω) (Q - 6) ≤ |r6ActiveSet B GD ω| * floorQ`. Unconditional. -/
 theorem rowFee_r6Row_le_card_floorQ {Ω V : Type} [Fintype Ω] {Q : ℕ} {D : Finset Query}
-    (B : Draw Ω Empty V (Q - 6) D) (GD : GridData B) (ω : {ω : Ω // B.usable ω}) :
+    (B : Draw Ω Empty V (Q - 6) D)
+    (GD : GridData images2752.sizes Empty V {ω : Ω // B.usable ω}) (ω : {ω : Ω // B.usable ω}) :
     rowFee (LiveFees.r6Row B GD ω) (Q - 6) ≤
       ((r6ActiveSet B GD ω).card : ℚ) * floorQ := by
   unfold rowFee r6ActiveSet
@@ -187,6 +189,29 @@ theorem row7_proposed_fee_eq {sz : Sizes}
             · unfold Desk.quote
               rw [hbid]
               simp [Bid.rate, row7_fee_eq_floorQ]
+
+theorem row7_proposed_row_eq {sz : Sizes}
+    (desk : Desk sz) (L : List (Entry sz) → Query → Finset Answer)
+    (hbid : ∀ es r, desk.bid es r = ⟨7, true, fun w => w ∈ L es r⟩)
+    (s : Snapshot (enlarged sz) Empty) :
+    (proposed padding (seedBid desk.quote) s).row =
+      if isRow7FreeSnap s then 7 else if isRow7FeeSnap s then 6 else if s.isSome then 0 else 11 := by
+  rcases s with _ | ⟨⟨t, es⟩, rel⟩
+  · simp [isRow7FreeSnap, isRow7FeeSnap, proposed, silentBid]
+  cases t with
+  | done | sign => simp [isRow7FreeSnap, isRow7FeeSnap, proposed, silentBid]
+  | ask r k =>
+    by_cases fr : (frame r).isSome = true
+    · simp [isRow7FreeSnap, isRow7FeeSnap, proposed, silentBid, fr]
+    have plain : (frame r).isSome = false := Bool.eq_false_iff.mpr fr
+    by_cases pad : r = padding
+    · simp [isRow7FreeSnap, isRow7FeeSnap, proposed, silentBid, fr, plain, pad]
+    by_cases cachedAsk : (cached r es).isSome = true
+    · simp [isRow7FreeSnap, isRow7FeeSnap, proposed, silentBid, fr, plain, pad, cachedAsk]
+    have fresh : (cached r es).isSome = false := Bool.eq_false_iff.mpr cachedAsk
+    by_cases form : Form r <;>
+      simp [isRow7FreeSnap, isRow7FeeSnap, proposed, silentBid, fr, plain, pad, cachedAsk, fresh,
+        form, seedBid, Desk.quote, hbid]
 
 theorem row7_proposed_free_eq {sz : Sizes}
     (desk : Desk sz) (L : List (Entry sz) → Query → Finset Answer)
@@ -529,6 +554,7 @@ def remainingReaderHypotheses_of_row7_winner
 #print axioms rowFee_r6Row_le_card_floorQ
 #print axioms row7_proposed_ticks_le_one
 #print axioms row7_proposed_fee_eq
+#print axioms row7_proposed_row_eq
 #print axioms row7_proposed_free_eq
 #print axioms row7_covers
 #print axioms usable_tag_of_fresh_some

@@ -30,6 +30,45 @@ def height (l : Loc) := 36 * (45 - l.2.1.val) + (35 - l.2.2.2.val)
 def operands (u : Loc → Lab) (l : Loc) := gen (proto u) l
 def packet (u : Loc → Lab) (l : Loc) := deepQuery (l,operands u l)
 
+def deepInputs (l : Loc) : List Loc :=
+  match form l with
+  | .unary a => [a]
+  | .pair a b => [a,b]
+  | .seed | .out => []
+
+theorem operands_update_of_not_input (u : Loc → Lab) (l : Loc) (y : Lab) (r : Loc)
+    (off : l ∉ deepInputs r) : operands (Function.update u l y) r = operands u r := by
+  unfold operands gen
+  have old : kind (proto u) r = form r := rfl
+  have new : kind (proto (Function.update u l y)) r = form r := rfl
+  simp only [old, new]
+  cases shape : form r with
+  | seed | out => rfl
+  | unary a =>
+    have diff : a ≠ l := fun same => off (by simp [deepInputs, shape, same])
+    rw [Function.update_of_ne diff]
+  | pair a b =>
+    have left : a ≠ l := fun same => off (by simp [deepInputs, shape, same])
+    have right : b ≠ l := fun same => off (by simp [deepInputs, shape, same])
+    rw [Function.update_of_ne left, Function.update_of_ne right]
+
+theorem miss_ne_none_of_hidden_input {sz : Sizes} {K : Type} (Δ : Deep sz K)
+    (es : History sz) (c : DCell) (l : Loc) (shape : kind Δ c.1 = form c.1)
+    (input : l ∈ deepInputs c.1) (hidden : Δ.avail es l = false) : miss Δ es c ≠ none := by
+  unfold miss
+  rw [shape]
+  cases cell : form c.1 with
+  | seed | out => simp [deepInputs, cell] at input
+  | unary a =>
+    have same : l = a := by simpa [deepInputs, cell] using input
+    subst l
+    simp [hidden]
+  | pair a b =>
+    have same : l = a ∨ l = b := by simpa [deepInputs, cell] using input
+    rcases same with rfl | rfl
+    · simp [hidden]
+    · by_cases left : Δ.avail es a = true <;> simp [left, hidden]
+
 theorem unary_lt {l a : Loc} (e : form l = .unary a) :
     height a < height l := by
   have cap := (Bottom.cap l.2.1).isLt
@@ -94,27 +133,51 @@ theorem prescribed : Prescribed (base S h) h := by
   change reply S h (U S h) l = h (packet (U S h) l)
   rw [reply,if_neg seed,if_neg out]
 
-theorem labels_eq (g : Hash)
-    (same : ∀ l, form l ≠ .out → form l ≠ .seed →
+theorem labels_eq_below (g : Hash) (limit : ℕ)
+    (same : ∀ l, height l < limit → form l ≠ .out → form l ≠ .seed →
       h (packet (U S h) l) = g (packet (U S h) l)) :
-    U S h = U S g := by
-  funext l
+    ∀ l, height l < limit → U S h l = U S g l := by
+  intro l
   refine (measure height).wf.induction l ?_
-  intro l ih
+  intro l ih below
   have step : reply S h (U S h) l = reply S g (U S h) l := by
     unfold reply
     split_ifs with seed out
     · rfl
     · rfl
-    · exact same l out seed
-  rw [unfoldU S h l,unfoldU S g l,step,reply_eq S g (u := U S h) (v := U S g) (l := l) ih]
+    · exact same l below out seed
+  have prior (a : Loc) (ha : height a < height l) : U S h a = U S g a :=
+    ih a ha (ha.trans below)
+  rw [unfoldU S h l, unfoldU S g l, step, reply_eq S g (l := l) prior]
 
+theorem labels_eq (g : Hash)
+    (same : ∀ l, form l ≠ .out → form l ≠ .seed →
+      h (packet (U S h) l) = g (packet (U S h) l)) :
+    U S h = U S g := by
+  funext l
+  exact labels_eq_below S h g (height l + 1) (fun a _ => same a) l (Nat.lt_succ_self _)
+
+/-- Editing a location's own block leaves its prescribed packet address unchanged. -/
+theorem packet_eq_of_off_location (g : Hash) (l : Loc)
+    (keep : ∀ c : DCell, c.1 ≠ l → h (deepQuery c) = g (deepQuery c)) :
+    packet (U S h) l = packet (U S g) l := by
+  have prior (a : Loc) (ha : height a < height l) : U S h a = U S g a := by
+    refine labels_eq_below S h g (height l) ?_ a ha
+    intro b hb _ _
+    exact keep (b, operands (U S h) b) (fun same => (lt_irrefl _ : ¬ height l < height l) (same ▸ hb))
+  unfold packet
+  rw [operands_eq prior]
+
+#print axioms operands_update_of_not_input
+#print axioms miss_ne_none_of_hidden_input
 #print axioms unary_lt
 #print axioms pair_lt
 #print axioms operands_eq
 #print axioms reply_eq
 #print axioms unfoldU
 #print axioms prescribed
+#print axioms labels_eq_below
 #print axioms labels_eq
+#print axioms packet_eq_of_off_location
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed

@@ -42,6 +42,8 @@ open _root_.Alias29.U2752.SignerLog (sub)
 open _root_.Alias29.U2754.Images (Bank request installationSeed)
 open _root_.Alias29.U2754.Digest (Answer)
 open _root_.Alias29.U2752.Verifier.Reference (Decoded)
+open Uniform2754.Compiler.Tape.ReaderService.Account (deepOperand)
+open Uniform2754.Compiler.Tape.ReaderService.SitePlan (outputLabel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease
   (Machine Installed release_pair)
 open Finset
@@ -94,6 +96,153 @@ theorem readerGateP_ofPlaced_self {sz : Sizes} {K V : Type} (g : ReaderGateP sz 
     dsimp only at hT ⊢
     congr 1
 
+/-- Deep and quarter request decoding and first-missing selection depend only on the common release. -/
+theorem requests_eq_of_release {V V' : Type} (d : Menu V) (d' : Menu V')
+    (S S' : Loc → BitVec 256) (h h' : Hash) (es : History size)
+    (release : d.release h es = d'.release h' es) :
+    deepAt (d.layer S h) = deepAt (d'.layer S' h') ∧
+      miss (d.layer S h) es = miss (d'.layer S' h') es ∧
+      (d.Q S h).decode = (d'.Q S' h').decode ∧
+      (d.Q S h).request (d.release h) es = (d'.Q S' h').request (d'.release h') es := by
+  refine ⟨rfl, ?_, rfl, ?_⟩
+  · funext c
+    unfold miss
+    have sameKind : kind (d.layer S h) c.1 = kind (d'.layer S' h') c.1 := rfl
+    have sameAvail : (d.layer S h).avail es = (d'.layer S' h').avail es := release
+    rw [sameKind, sameAvail]
+  · funext r
+    unfold QData.request
+    change (if d.release h es (locator r.p r.site).1 = true then
+        if d.release h es (locator r.p r.site).2 = true then none else some ((locator r.p r.site).2, r.y)
+      else some ((locator r.p r.site).1, r.x)) = _
+    rw [release] <;> rfl
+
+/-- A relocated deep family gives the same replies while the changed label is still hidden. -/
+theorem deep_rule_eq_of_label_change {V V' : Type} (d : Menu V) (d' : Menu V')
+    {S S' : Loc → BitVec 256} {h moved : Hash} {l : Loc} {value : Lab}
+    (out : form l ≠ .out) (es : History size)
+    (labels : U S' moved = Function.update (U S h) l value)
+    (replies : ∀ r, r ≠ l → reply S' moved (U S' moved) r = reply S h (U S h) r)
+    (cap : ∀ j : Bottom.Row, d.cap j.val = (Bottom.cap j).val)
+    (cap' : ∀ j : Bottom.Row, d'.cap j.val = (Bottom.cap j).val)
+    (release : d.release h es = d'.release moved es)
+    (hidden : d.release h es l = false) (c : DCell) :
+    deepRule (d.layer S h) es c = deepRule (d'.layer S' moved) es c := by
+  let Δ := d.layer S h
+  let Δ' := d'.layer S' moved
+  change deepRule Δ es c = deepRule Δ' es c
+  have otherHidden : d'.release moved es l = false := (congrFun release l).symm.trans hidden
+  by_cases same : c.1 = l
+  · have valid : form c.1 ≠ .out := same.symm ▸ out
+    have noWord : deepRule Δ es c = none :=
+      deepRule_none_of_hidden_output Δ d.point h d.profile d.cap rfl cap es c valid (same.symm ▸ hidden)
+    have noWord' : deepRule Δ' es c = none :=
+      deepRule_none_of_hidden_output Δ' d'.point moved d'.profile d'.cap rfl cap' es c valid
+        (same.symm ▸ otherHidden)
+    exact noWord.trans noWord'.symm
+  by_cases input : l ∈ deepInputs c.1
+  · have first := miss_ne_none_of_hidden_input Δ es c l rfl input hidden
+    have second := miss_ne_none_of_hidden_input Δ' es c l rfl input otherHidden
+    unfold deepRule
+    rw [if_pos (.inr (.inl first)), if_pos (.inr (.inl second))]
+  have sameKind : kind Δ c.1 = kind Δ' c.1 := rfl
+  have sameAvail : Δ.avail es = Δ'.avail es := release
+  have sameMiss : miss Δ es c = miss Δ' es c := by
+    unfold miss
+    rw [sameKind, sameAvail]
+  have sameOperands : gen Δ c.1 = gen Δ' c.1 := by
+    change operands (U S h) c.1 = operands (U S' moved) c.1
+    rw [labels]
+    exact (operands_update_of_not_input (U S h) l value c.1 input).symm
+  have sameWord : Δ.D c.1 (Δ.U c.1) = Δ'.D c.1 (Δ'.U c.1) := (replies c.1 same).symm
+  unfold deepRule
+  rw [sameKind, sameMiss, sameOperands, sameWord]
+
+theorem deep_rule_eq_of_refill {V V' : Type} (d : Menu V) (d' : Menu V')
+    (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
+    (seed : form l ≠ .seed) (out : form l ≠ .out) (es : History size)
+    (cap : ∀ j : Bottom.Row, d.cap j.val = (Bottom.cap j).val)
+    (cap' : ∀ j : Bottom.Row, d'.cap j.val = (Bottom.cap j).val)
+    (release : d.release h es = d'.release (refillDeep S h l word) es)
+    (hidden : d.release h es l = false) (c : DCell) :
+    deepRule (d.layer S h) es c = deepRule (d'.layer S (refillDeep S h l word)) es c :=
+  deep_rule_eq_of_label_change d d' out es (labels_refillDeep S h l word seed out)
+    (reply_refillDeep_of_other S h l word seed out) cap cap' release hidden c
+
+theorem deep_rule_eq_of_seed_refill {V V' : Type} (d : Menu V) (d' : Menu V')
+    (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256) (seed : form l = .seed)
+    (es : History size) (cap : ∀ j : Bottom.Row, d.cap j.val = (Bottom.cap j).val)
+    (cap' : ∀ j : Bottom.Row, d'.cap j.val = (Bottom.cap j).val)
+    (release : d.release h es = d'.release (refillDeepSeed S h l word) es)
+    (hidden : d.release h es l = false) (c : DCell) :
+    deepRule (d.layer S h) es c =
+      deepRule (d'.layer (Function.update S l word) (refillDeepSeed S h l word)) es c :=
+  deep_rule_eq_of_label_change d d' (by simp [seed]) es (labels_refillDeepSeed S h l word seed)
+    (reply_refillDeepSeed_of_other S h l word seed) cap cap' release hidden c
+
+/-- The relocated deep word can affect a quarter operand only on an unavailable side. -/
+theorem quarter_answer_eq_of_label_change {V V' : Type} (d : Menu V) (d' : Menu V')
+    {S S' : Loc → BitVec 256} {h moved : Hash} {l : Loc} {value : Lab}
+    (labels : U S' moved = Function.update (U S h) l value) (es : History size)
+    (release : d.release h es = d'.release moved es)
+    (hidden : d.release h es l = false) (r : Uniform2754.Calls.Wire.Ring)
+    (accepted : (d.Q S h).pnonce r ↔ (d'.Q S' moved).pnonce r)
+    (unchanged : (d.Q S h).Presc r → moved (ringQuery r) = h (ringQuery r)) :
+    (d.Q S h).ans (d.release h) es r =
+      (d'.Q S' moved).ans (d'.release moved) es r := by
+  let left := (locator r.p r.site).1
+  let right := (locator r.p r.site).2
+  change (if d.release h es left = true ∧ d.release h es right = true then
+      if (d.Q S h).Presc r then some (h (ringQuery r)) else none else none) =
+    (if d'.release moved es left = true ∧ d'.release moved es right = true then
+      if (d'.Q S' moved).Presc r then some (moved (ringQuery r)) else none else none)
+  have sameRelease : d'.release moved es = d.release h es := release.symm
+  rw [sameRelease]
+  by_cases both : d.release h es left = true ∧ d.release h es right = true
+  · have leftNe : left ≠ l := by
+      intro same
+      have visible := both.1
+      rw [same, hidden] at visible
+      cases visible
+    have rightNe : right ≠ l := by
+      intro same
+      have visible := both.2
+      rw [same, hidden] at visible
+      cases visible
+    have presc : (d.Q S h).Presc r ↔ (d'.Q S' moved).Presc r := by
+      change (r.x = U S h left ∧ r.y = U S h right ∧ (d.Q S h).pnonce r) ↔
+        (r.x = U S' moved left ∧ r.y = U S' moved right ∧ (d'.Q S' moved).pnonce r)
+      rw [labels, Function.update_of_ne leftNe, Function.update_of_ne rightNe, accepted]
+    by_cases placed : (d.Q S h).Presc r
+    · simp only [if_pos both, if_pos placed, if_pos (presc.mp placed), unchanged placed]
+    · simp only [if_pos both, if_neg placed, if_neg (fun seen => placed (presc.mpr seen))]
+  · simp only [if_neg both]
+
+theorem quarter_answer_eq_of_refill {V V' : Type} (d : Menu V) (d' : Menu V')
+    (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
+    (seed : form l ≠ .seed) (out : form l ≠ .out) (es : History size)
+    (release : d.release h es = d'.release (refillDeep S h l word) es)
+    (hidden : d.release h es l = false) (r : Uniform2754.Calls.Wire.Ring)
+    (accepted : (d.Q S h).pnonce r ↔ (d'.Q S (refillDeep S h l word)).pnonce r) :
+    (d.Q S h).ans (d.release h) es r =
+      (d'.Q S (refillDeep S h l word)).ans (d'.release (refillDeep S h l word)) es r :=
+  quarter_answer_eq_of_label_change d d' (labels_refillDeep S h l word seed out) es release hidden r accepted
+    (fun _ => refillDeep_off_deep S h l word out _ ((shape_disj (base S h) (ring_shape r)).1))
+
+theorem quarter_answer_eq_of_seed_refill {V V' : Type} (d : Menu V) (d' : Menu V')
+    (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256) (seed : form l = .seed)
+    (es : History size) (release : d.release h es = d'.release (refillDeepSeed S h l word) es)
+    (hidden : d.release h es l = false) (r : Uniform2754.Calls.Wire.Ring)
+    (accepted : (d.Q S h).pnonce r ↔ (d'.Q (Function.update S l word) (refillDeepSeed S h l word)).pnonce r) :
+    (d.Q S h).ans (d.release h) es r =
+      (d'.Q (Function.update S l word) (refillDeepSeed S h l word)).ans
+        (d'.release (refillDeepSeed S h l word)) es r := by
+  refine quarter_answer_eq_of_label_change d d' (labels_refillDeepSeed S h l word seed)
+    es release hidden r accepted ?_
+  intro _
+  unfold refillDeepSeed relocateDeepQuery
+  rw [(shape_disj (proto (U S h)) (ring_shape r)).1]
+
 section installed
 variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
@@ -130,6 +279,87 @@ def installedTf
     (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
     (a' s' : Half) : Query → BitVec 256 :=
   ((SignedRow.installedDraw rows Q sites back).gate ω a' s').T
+
+/-- The word at a deep input in the same inverse-link member that supplies the walk. -/
+def installedDeepWord
+    (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
+    (l : Loc) : Uniform2754.Menu.Answer :=
+  let u := SignedRow.indexAt rows Q sites back ω
+  let r := SignedRow.prepare (SignedRow.compiled rows Q) u
+  let h := extend D ∅ (MemberTab.tab u)
+  (reply r.seed h (U r.seed h) l).toFin
+
+theorem installedDeepWord_operand
+    (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
+    (l : Loc) :
+    deepOperand l (installedDeepWord rows Q sites back ω l) =
+      ((installedGridData rows Q sites back).Δ ω).U l := by
+  let u := SignedRow.indexAt rows Q sites back ω
+  let r := SignedRow.prepare (SignedRow.compiled rows Q) u
+  let h := extend D ∅ (MemberTab.tab u)
+  have atRow : Attached r.menu r.seed h (key 0 0)
+      ((SignedRow.installedDraw rows Q sites back).gate ω 0 0) :=
+    attachedExpanded (SignedRow.prepare (SignedRow.compiled rows Q)) sites (Q - 6) back ω 0 0
+  have layer : (installedGridData rows Q sites back).Δ ω = r.menu.layer r.seed h := atRow.layer
+  rw [layer]
+  exact (unfoldU r.seed h l).symm
+
+theorem installedDeepWord_quarter_operand
+    (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
+    {es : History size} {ring : Uniform2754.Calls.Wire.Ring} {l : Loc} {y : Lab}
+    (request : ((installedGridData rows Q sites back).Q ω).request
+      ((installedGridData rows Q sites back).zavail ω) es ring = some (l, y)) :
+    Uniform2754.Menu.Transport.encode (Uniform2754.Menu.label (installedDeepWord rows Q sites back ω l)) =
+      ((installedGridData rows Q sites back).Q ω).Z l := by
+  let u := SignedRow.indexAt rows Q sites back ω
+  let r := SignedRow.prepare (SignedRow.compiled rows Q) u
+  let h := extend D ∅ (MemberTab.tab u)
+  have atRow : Attached r.menu r.seed h (key 0 0)
+      ((SignedRow.installedDraw rows Q sites back).gate ω 0 0) :=
+    attachedExpanded (SignedRow.prepare (SignedRow.compiled rows Q)) sites (Q - 6) back ω 0 0
+  have quarter : (installedGridData rows Q sites back).Q ω = r.menu.Q r.seed h := atRow.quarter
+  have row : l.2.1.val = 2 := by
+    rw [quarter, QData.request] at request
+    split_ifs at request <;> first
+      | contradiction
+      | exact congrArg (fun x : Loc × Lab => x.1.2.1.val) (Option.some.inj request).symm
+  rw [quarter]
+  change Uniform2754.Menu.Transport.encode (Uniform2754.Menu.label
+    (installedDeepWord rows Q sites back ω l)) = U r.seed h l
+  simpa [deepOperand, outputLabel, row] using (unfoldU r.seed h l).symm
+
+/-- Deep and quarter requests consult the same release rule on the installed draw. -/
+theorem installed_release_eq_avail
+    (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω}) :
+    ((installedGridData rows Q sites back).Δ ω).avail = (installedGridData rows Q sites back).zavail ω := by
+  let u := SignedRow.indexAt rows Q sites back ω
+  let r := SignedRow.prepare (SignedRow.compiled rows Q) u
+  let h := extend D ∅ (MemberTab.tab u)
+  have atRow : Attached r.menu r.seed h (key 0 0)
+      ((SignedRow.installedDraw rows Q sites back).gate ω 0 0) :=
+    attachedExpanded (SignedRow.prepare (SignedRow.compiled rows Q)) sites (Q - 6) back ω 0 0
+  change ((SignedRow.installedDraw rows Q sites back).gate ω 0 0).Δ.avail =
+    ((SignedRow.installedDraw rows Q sites back).gate ω 0 0).zavail
+  rw [atRow.layer, atRow.release] <;> rfl
+
+/-- A location hidden at the selected installed step was hidden on its entire strict prefix. -/
+theorem installed_release_hidden_on_prefix
+    (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
+    {i j : ℕ} (le : i ≤ j) (l : Loc) :
+    let B := SignedRow.installedDraw rows Q sites back
+    let GD := installedGridData rows Q sites back
+    let p := gridServiceP GD.Δ B.suffix ω
+    GD.zavail ω (Run p (B.tree ω) (B.labels ω) j).1.2 l = false →
+    GD.zavail ω (Run p (B.tree ω) (B.labels ω) i).1.2 l = false := by
+  intro B GD p hidden
+  let u := SignedRow.indexAt rows Q sites back ω
+  let r := SignedRow.prepare (SignedRow.compiled rows Q) u
+  let h := extend D ∅ (MemberTab.tab u)
+  have atRow : Attached r.menu r.seed h (key 0 0) (B.gate ω 0 0) :=
+    attachedExpanded (SignedRow.prepare (SignedRow.compiled rows Q)) sites (Q - 6) back ω 0 0
+  have release : GD.zavail ω = r.menu.release h := atRow.release
+  rw [release] at hidden ⊢
+  exact hidden_on_prefix r.menu.point h r.menu.profile r.menu.cap p (B.tree ω) (B.labels ω) le l hidden
 
 /-- Discharges `RemainingReaderHypotheses.hΔ` unconditionally (`R.13.5.1`). -/
 theorem installedGridData_Δ :
@@ -387,9 +617,20 @@ theorem drawCharge_at {Ω K V : Type} [Fintype Ω] {N : ℕ} {D : Finset Query}
     ring
 
 #print axioms placeT_of_place
+#print axioms requests_eq_of_release
 #print axioms readerGateP_ofPlaced_self
+#print axioms deep_rule_eq_of_label_change
+#print axioms deep_rule_eq_of_refill
+#print axioms deep_rule_eq_of_seed_refill
+#print axioms quarter_answer_eq_of_label_change
+#print axioms quarter_answer_eq_of_refill
+#print axioms quarter_answer_eq_of_seed_refill
 #print axioms installedGridData_Δ
 #print axioms installedGridData_gate
+#print axioms installedDeepWord_operand
+#print axioms installedDeepWord_quarter_operand
+#print axioms installed_release_eq_avail
+#print axioms installed_release_hidden_on_prefix
 #print axioms installedScore_le_one
 #print axioms installedScore_le_keep
 #print axioms installedFits
