@@ -14,6 +14,8 @@ STAGES = [
     ("deck", "105c9621bd4499eb9dff1a04dc8a41ca0b2776b0"),
     ("owner", "78a223ddf7eae23988c1766494e487535c6a4eaf"),
     ("forward", "57c116f11863ef524ab23052be5f1b4208eb47a2"),
+    ("lane", "d10bd99adc528c817349c5aa4d09cf933b449b6c"),
+    ("sum", "0d4585651805757f487a9153d3dc6232970bc6a0"),
 ]
 ROOTS = ["Uniform2752CertificateReduced", "Images2752"]
 WATCH = ["Uniform2754OutsideTripleOwnerKeepTotal", "Uniform2752ChainWarmFour",

@@ -428,13 +428,17 @@ ChainWarmFour, JointShiftDeck and JointMonotone, in that order.
 | 105c9621bd, supplied deck | 15,044 | 62,241,308 | 0 | 0 | +677 | +677 |
 | 78a223ddf7, generic owner | 15,042 | 62,234,965 | 10,738 | 4,101 | +294 | −6,343 |
 | 57c116f118, forward price | 15,044 | 62,236,438 | 4,955 | 7,959 | −1,531 | +1,473 |
+| d10bd99adc, lane identities | 15,044 | 62,231,142 | 5,657 | 4,652 | −4,291 | −5,296 |
+| 0d45856518, owner sum | 14,880 | 61,576,282 | 663,923 | 8,965 | +98 | −654,860 |
 
 These are measured source bytes against the previous row. The
-total decrease is 521,009 B. The invoice step removes 125 modules.
+total decrease is 1,181,165 B. The invoice step removes 125 modules.
 The second step removes just ChainWarmFour from this closure.
 The third changes the statements and their use while preserving
 the dependency set. The fourth removes three modules and adds
 one. The fifth removes one module and adds three.
+The lane change swaps one module for one. The owner sum change
+removes 166 modules and adds two.
 JointShiftDeck remains reachable throughout, including
 through JointShiftJoined. The supplied-deck consumer still
 needs a proof of Due and the charge for the same deck. The

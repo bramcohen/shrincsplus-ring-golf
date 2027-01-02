@@ -1421,3 +1421,60 @@ Replacing UpperReplay instead leaves an estimated 37,688 B
 and requires a new fixed_inputs and raw_agree path. These
 substitutions overlap and are alternative estimates. No savings
 are booked for them or for the two unproved machine premises.
+
+### Calibrating the v11 midpoint within each helper file
+
+Run `python3 -IB docs/reduction/scripts/size_signer_packs_2752.py`.
+The source and packer pins are the same as in the joint signer
+screen. The script keeps the Alt declarations live and freezes
+only the same certificate symbols as in the R1 screen. It observes
+the membership of each pack returned by make_plan. The subsequent
+ordering changes positions within each file. It does not move a
+member into a different file. The script charges the final size of
+each P file after R6. This is a sizing diagnostic with the known
+v11 renaming gap.
+
+The pinned check_submission.py from SizeCombined2752 (SHA-256
+421e7333407b8298d80257d354b3d0c5b26474ee303134e71e1fc2048842636f)
+measured **40,026,757 B and 565 entries**. Its only reported error
+was exceeding the size cap. The measured increase over v11 Base is
+85,787 B, against the earlier estimate of 101,179. This is still
+the pre-FieldSimp assembly on 335ea9ef.
+
+There are 562 measured helper files holding 40,025,551 B plus
+1,206 B outside them. Their 14,431 member bodies total 44,301,611 B
+at the packer input. This differs slightly from the R1 screen,
+which strips the headers without the packer's special renaming
+of external and externalMass. For each cut the replay reports
+module count, measured input bytes, final bytes of whole files,
+final bytes of mixed files, the estimated share and the old
+uniform estimate on the same input. A mixed file includes members
+both inside and outside the cut. Its bytes cannot be assigned
+entirely to the cut. Allocate them in proportion to input body
+lengths within that file. Keep exact fractions until display.
+
+| Cut | Estimated within files B | Estimated uniform B |
+|---|---:|---:|
+| H | 1,192,497 | 1,149,845 |
+| L | 4,890,152 | 4,545,353 |
+| B | 1,326,839 | 1,504,045 |
+| K | 1,135,514 | 1,085,756 |
+| C | 1,100,529 | 1,069,599 |
+| Shared | 1,709,442 | 1,813,266 |
+| Front | 1,372,172 | 1,377,248 |
+| Warm | 1,287,579 | 1,332,026 |
+| Full signer | 3,440,391 | 3,346,068 |
+| Payment case | 2,643,056 | 2,607,741 |
+| InstalledMachine case | 2,427,049 | 2,407,258 |
+| S11Owner case | 2,205,366 | 2,189,495 |
+
+The last four are alternatives. Multiply the first eight amounts
+by the same removal fractions as before, add 75% of one signer
+amount, and round the gross sum down. Subtract 3,920,000 B of
+estimated replacements and the measured package excess of
+6,472,325 B. Estimated margins are +923,041 B for full signer,
++325,040 for payment, +163,035 for InstalledMachine and −3,228
+for S11Owner. These figures supersede no actual replacement
+measurements. Reordering groups after a change can alter scope
+sharing and names. The L adjustment alone exceeds the estimated
+machine margin. The scalar, row, walk and packer gaps still apply.
