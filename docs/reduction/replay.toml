@@ -1241,10 +1241,6 @@ note = "LateDirectRoundedPool.md"
 needs = ["GMP"]
 lines = ["Cells 66 direct 723140559 total 1197539527 spare 2031417"]
 
-[late_direct_codec]
-note = "LateDirectCodec.md"
-lines = ["8ed85294c5aacdb32af4c4536d12d880c6260cffd75e6d6b2f94240ed6310221", "2067 packed literals, 3585370 -> 2035748 source bytes excluding decoder"]
-
 [late_direct_column_time]
 note = "LateDirectRateCache.md"
 missing = "published reference for the generated Lean output"
