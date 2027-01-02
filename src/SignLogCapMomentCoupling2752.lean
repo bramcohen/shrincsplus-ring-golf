@@ -285,6 +285,66 @@ theorem WShape_grow_eq_of_old_demand (wt : ℕ) (minimum : ℕ → ℕ) :
       stopped + WShape wt l oldLeft ((stopped + 1) / 2) + WShape wt r oldRight (stopped / 2)
     rw [← stoppedEq, leftCost, rightCost]
 
+/-- Grouping and reducing the old words gives the restricted widened residue tree. -/
+theorem stage_residues_project (minimum : ℕ → ℕ) :
+    ∀ (depth : ℕ) (sh : Shape) (words : TreeSite (growStageTree minimum depth sh) → BitVec 256),
+      restrictStageResidues minimum depth sh
+          (resTreeOf (growStageTree minimum depth sh)
+            (ansTreeEquiv (growStageTree minimum depth sh) words)) =
+        resTreeOf sh (ansTreeEquiv sh (words ∘ growTreeSites minimum depth sh))
+  | _, .leaf _, _ => rfl
+  | depth, .join _ _ _ l r, words => by
+    apply Prod.ext
+    · rfl
+    · apply Prod.ext
+      · exact stage_residues_project minimum (depth + 1) l
+          (fun i => words (Sum.inr (Sum.inl i)))
+      · exact stage_residues_project minimum (depth + 1) r
+          (fun i => words (Sum.inr (Sum.inr i)))
+
+/-- Every old join square supplies its full old output cap. -/
+def FullOldSquares : (sh : Shape) → ResTree sh → Prop
+  | .leaf _, _ => True
+  | .join m n cap l r, tape =>
+    letI : Nonempty (Fin (max 1 m)) :=
+      ⟨⟨0, Nat.lt_of_lt_of_le Nat.zero_lt_one (le_max_left 1 m)⟩⟩
+    cap ≤ (disc Uniform2752.Salt.same (Uniform2752.Salt.left tape.1)
+      (Uniform2752.Salt.right tape.1) (2 * n)).length ∧
+      FullOldSquares l tape.2.1 ∧ FullOldSquares r tape.2.2
+
+theorem oldDemand_of_full_old_squares :
+    ∀ (sh : Shape) (tape : ResTree sh) (demand : ℕ), sh.valid = true →
+      FullOldSquares sh tape → demand ≤ sh.out → OldDemand sh tape demand
+  | .leaf _, _, _, _, _, fits => fits
+  | .join m n cap l r, tape, demand, valid, full, fits => by
+    letI : Nonempty (Fin (max 1 m)) :=
+      ⟨⟨0, Nat.lt_of_lt_of_le Nat.zero_lt_one (le_max_left 1 m)⟩⟩
+    have bounds : l.out = n ∧ r.out = n ∧ l.valid = true ∧ r.valid = true := by
+      simp only [Shape.valid, Bool.and_eq_true, beq_iff_eq] at valid
+      tauto
+    obtain ⟨leftCap, rightCap, leftValid, rightValid⟩ := bounds
+    change demand ≤ cap at fits
+    change cap ≤ (disc Uniform2752.Salt.same (Uniform2752.Salt.left tape.1)
+      (Uniform2752.Salt.right tape.1) (2 * n)).length ∧
+      FullOldSquares l tape.2.1 ∧ FullOldSquares r tape.2.2 at full
+    let stopped := Uniform2752.Salt.reach tape.1 demand
+    have stop_le : stopped ≤ 2 * n := by
+      have bound := Uniform2754.Calls.stop_bound Uniform2752.Salt.same
+        (Uniform2752.Salt.left tape.1) (Uniform2752.Salt.right tape.1) demand
+      simp only [Uniform2752.Salt.left, Uniform2752.Salt.right, List.length_map,
+        List.length_range] at bound
+      have bound' : stopped ≤ n + n := bound
+      omega
+    change demand ≤ cap ∧
+      demand ≤ (disc Uniform2752.Salt.same (Uniform2752.Salt.left tape.1)
+        (Uniform2752.Salt.right tape.1) (2 * n)).length ∧
+      OldDemand l tape.2.1 ((stopped + 1) / 2) ∧ OldDemand r tape.2.2 (stopped / 2)
+    exact ⟨fits, fits.trans full.1,
+      oldDemand_of_full_old_squares l tape.2.1 ((stopped + 1) / 2) leftValid full.2.1
+        (by omega),
+      oldDemand_of_full_old_squares r tape.2.2 (stopped / 2) rightValid full.2.2
+        (by omega)⟩
+
 private def ownerMinimum : ℕ → ℕ
   | 0 => stageLimit 0
   | 1 => stageCap 0
@@ -374,6 +434,31 @@ theorem ht0_price_arrays_fair :
       treeOfferEquiv ht0 ht0.out (words ∘ ht0RankEmbedding)) :=
   ht0_old_projection_fair.comp (Fair.equiv (treeOfferEquiv ht0 ht0.out))
 
+/-- A full old-square count on the price array identifies the installed HT0 ideal cost. -/
+theorem ht0_ideal_cost_eq_of_full_old_squares (wt demand : ℕ)
+    (words : InstalledHT0Ranks → BitVec 256)
+    (fits : demand ≤ ht0.out)
+    (full : FullOldSquares ht0
+      (resTreeOf ht0 (treeOfferEquiv ht0 ht0.out (words ∘ ht0RankEmbedding)).1)) :
+    WShape wt installedHT0Tree
+        (resTreeOf installedHT0Tree (treeOfferEquiv installedHT0Tree installedHT0Tree.out words).1)
+        demand =
+      WShape wt ht0 (resTreeOf ht0 (treeOfferEquiv ht0 ht0.out (words ∘ ht0RankEmbedding)).1)
+        demand := by
+  have projection :
+      restrictStageResidues ht0Minimum 0 ht0
+          (resTreeOf installedHT0Tree
+            (treeOfferEquiv installedHT0Tree installedHT0Tree.out words).1) =
+        resTreeOf ht0 (treeOfferEquiv ht0 ht0.out (words ∘ ht0RankEmbedding)).1 :=
+    stage_residues_project ht0Minimum 0 ht0 (words ∘ Sum.inl)
+  rw [← projection]
+  apply WShape_grow_eq_of_old_demand
+  apply oldDemand_of_full_old_squares
+  · exact Uniform2752.Trees.valid_ht 0
+  · rw [projection]
+    exact full
+  · exact fits
+
 instance instDecidableEqLeafScratchSite : ∀ sh : Shape, DecidableEq (LeafScratchSite sh)
   | .leaf w => inferInstanceAs (DecidableEq (Fin w))
   | .join _ _ _ l r => by
@@ -462,6 +547,9 @@ theorem expect_joint_ordinal_coupled_le {Q I Spare : Type}
 #print axioms owner_old_projection_fair
 #print axioms ht0_old_projection_fair
 #print axioms WShape_grow_eq_of_old_demand
+#print axioms stage_residues_project
+#print axioms oldDemand_of_full_old_squares
+#print axioms ht0_ideal_cost_eq_of_full_old_squares
 #print axioms installed_owner_ranks_card
 #print axioms installed_ht0_ranks_card
 #print axioms installed_owner_price_tape_fair
