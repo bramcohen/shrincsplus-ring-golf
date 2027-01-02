@@ -270,3 +270,15 @@ All 12 rectangle modules built with the pinned driver. The assembled
 `checkRect` theorem report only `propext` and `Quot.sound`.
 With the rectangle imports cached, the final assembly and axiom
 audit took 29.44 seconds wall time measured with `/usr/bin/time`.
+
+The pinned proof check reached the universal menu shards after four
+prerequisite repairs. The sparse-walk proof uses the single surviving
+summand before simplifying the sum. Its fast proof exposes array reads
+and keeps the row accumulator folded through the induction. The menu
+projection proof composes the existing total identities for inserting
+and merging rows. The split bound qualifies its existing cap function.
+
+The local kernel build completed the two walk modules, the universal
+menu aggregation module, and the split bound. All four retain their
+public statements. The full front and its consumers need a shared
+queue build of this revision.

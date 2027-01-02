@@ -28,12 +28,13 @@ def addRowArr (b : List Nat) (s : List (Nat × Nat)) (acc : Array Nat) : Array N
     else a) acc
 
 private theorem modify_getD_eq (a : Array Nat) (idx k : Nat) (f : Nat → Nat)
-    (hidx : idx < a.size) (hk : k < a.size) :
+    (hk : k < a.size) :
     (a.modify idx f).getD k 0 = if k = idx then f (a.getD k 0) else a.getD k 0 := by
-  simp only [Array.getD, Array.size_modify, hidx, hk, dite_true, Array.getElem_modify]
-  split <;> rename_i h
-  · subst h; simp
-  · simp [Ne.symm h]
+  simp only [Array.getD_eq_getD_getElem?, Array.getElem?_modify, Array.getElem?_eq_getElem hk]
+  by_cases heq : idx = k
+  · subst idx
+    simp
+  · simp [heq, Ne.symm heq]
 
 private theorem addCol_size (b : List Nat) (col cnt : Nat) (js : List Nat) (a : Array Nat) :
     (js.foldl (fun a' j =>
@@ -58,7 +59,6 @@ private theorem addCol_getD (b : List Nat) (col cnt : Nat) (hcol : col < 21)
   | nil => simp
   | cons j js ih =>
     obtain ⟨hj_not, hnd'⟩ := List.nodup_cons.mp hnd
-    have hj8 : j < 8 := hlt j (List.mem_cons_self ..)
     have hlt' : ∀ x ∈ js, x < 8 := fun x hx => hlt x (List.mem_cons_of_mem _ hx)
     simp only [List.foldl_cons]
     by_cases hv : b.getD j 0 = 0
@@ -66,7 +66,8 @@ private theorem addCol_getD (b : List Nat) (col cnt : Nat) (hcol : col < 21)
       rw [ih hnd' hlt' a hsz]
       by_cases hhit : t % 21 = col ∧ t / 21 = j
       · have hnot : ¬ (t % 21 = col ∧ t / 21 ∈ js) := fun h => hj_not (hhit.2 ▸ h.2)
-        simp [hhit, hnot, hv]
+        rw [if_neg hnot, if_pos ⟨hhit.1, List.mem_cons.mpr (Or.inl hhit.2)⟩,
+          hhit.2, hv, Nat.zero_mul]
       · have hiff : (t % 21 = col ∧ t / 21 ∈ j :: js) ↔ (t % 21 = col ∧ t / 21 ∈ js) := by
           simp only [List.mem_cons]
           constructor
@@ -74,17 +75,17 @@ private theorem addCol_getD (b : List Nat) (col cnt : Nat) (hcol : col < 21)
             · exact (hhit ⟨hc, rfl⟩).elim
             · exact ⟨hc, hm⟩
           · rintro ⟨hc, hm⟩; exact ⟨hc, Or.inr hm⟩
-        simp [hiff]
+        simp only [hiff]
     · have hne : (b.getD j 0 == 0) = false := beq_false_of_ne hv
       simp only [hne, Bool.false_eq_true, ↓reduceIte]
-      have hidx : 21 * j + col < a.size := by omega
       rw [ih hnd' hlt' _ (by rw [Array.size_modify]; exact hsz)]
-      rw [modify_getD_eq a (21 * j + col) t _ hidx (by omega)]
+      rw [modify_getD_eq a (21 * j + col) t _ (by omega)]
       by_cases hteq : t = 21 * j + col
       · have hmod : t % 21 = col := by omega
         have hdiv : t / 21 = j := by omega
         have hnot : ¬ (t % 21 = col ∧ t / 21 ∈ js) := fun h => hj_not (hdiv ▸ h.2)
-        simp [hteq, hmod, hdiv, hnot]
+        rw [if_pos hteq, if_neg hnot, if_pos ⟨hmod, List.mem_cons.mpr (Or.inl hdiv)⟩,
+          Nat.add_zero, hdiv]
       · have hnot_hit : ¬ (t % 21 = col ∧ t / 21 = j) := by
           rintro ⟨hm, hd⟩; exact hteq (by omega)
         have hiff : (t % 21 = col ∧ t / 21 ∈ j :: js) ↔ (t % 21 = col ∧ t / 21 ∈ js) := by
@@ -94,7 +95,7 @@ private theorem addCol_getD (b : List Nat) (col cnt : Nat) (hcol : col < 21)
             · exact (hnot_hit ⟨hc, rfl⟩).elim
             · exact ⟨hc, hm⟩
           · rintro ⟨hc, hm⟩; exact ⟨hc, Or.inr hm⟩
-        simp [hteq, hiff]
+        simp only [if_neg hteq, hiff]
 
 theorem addRowArr_size (b : List Nat) (s : List (Nat × Nat)) (acc : Array Nat) :
     (addRowArr b s acc).size = acc.size := by
@@ -117,11 +118,16 @@ theorem addRowArr_getD (b : List Nat) :
     have hcol : col < 21 := hlt (col, cnt) (List.mem_cons_self ..)
     have hs : SerOK s := ⟨hnd.2, fun z hz => hlt z (List.mem_cons_of_mem _ hz)⟩
     simp only [addRowArr, List.foldl_cons, if_pos hcol]
-    have hsz' : ((List.range 8).foldl (fun a' j =>
-        let v := b.getD j 0
-        if v == 0 then a' else a'.modify (21 * j + col) (· + v * cnt)) acc).size = 168 := by
-      rw [addCol_size]; exact hsz
-    rw [addRowArr_getD b s hs _ hsz' t ht]
+    let acc' := (List.range 8).foldl (fun a' j =>
+      let v := b.getD j 0
+      if v == 0 then a' else a'.modify (21 * j + col) (· + v * cnt)) acc
+    have hsz' : acc'.size = 168 := by
+      unfold acc'
+      rw [addCol_size, hsz]
+    change (addRowArr b s acc').getD t 0 =
+      acc.getD t 0 + b.getD (t / 21) 0 * look (t % 21) ((col, cnt) :: s)
+    rw [addRowArr_getD b s hs acc' hsz' t ht]
+    dsimp only [acc']
     rw [addCol_getD b col cnt hcol (List.range 8) List.nodup_range
       (fun j hj => List.mem_range.mp hj) acc hsz t ht]
     have hdiv8 : t / 21 ∈ List.range 8 := List.mem_range.mpr (by omega)
@@ -208,6 +214,7 @@ noncomputable def keyArr (q r : Nat) (caps : List Nat) (i M eta' : Nat) (acc : A
 theorem keyArr_size (q r : Nat) (caps : List Nat) (i M eta' : Nat) (acc : Array Nat) :
     (keyArr q r caps i M eta' acc).size = acc.size := by
   unfold keyArr
+  dsimp only
   split
   · rfl
   · exact walkArr_size ..
@@ -238,7 +245,9 @@ theorem keyArr_getD (q r : Nat) (caps : List Nat) (i : Nat) (hi : i < 34)
     by_cases hi0 : i = 0
     · subst hi0
       rw [walkArr_zero_getD _ _ _ _ _ (ser_ok 0 hi M e) acc hsz t ht]
-      simp only [↓reduceIte, ← hR]
+      simp only [↓reduceIte]
+      rw [hR (fun low => (bestZero (profilesF q r caps M e) low (CUT + 1 - min 0 CUT)).getD
+        (t / 21) 0)]
     · have hdrop : (profilesF q r caps M e).dropWhile (fun x => decide (129 ≤ x.1)) =
           profilesF q r caps M e := by
         cases hlist : profilesF q r caps M e with
@@ -256,7 +265,9 @@ theorem keyArr_getD (q r : Nat) (caps : List Nat) (i : Nat) (hi : i < 34)
         (profilesF q r caps M e) hP 129 (keyRows (binsD i) M e) hd (ser_ok i hi M e) acc hsz t ht
       rw [hdrop, htake, List.foldl_nil] at hwalk
       rw [hwalk]
-      simp only [if_neg hi0, ← hR]
+      simp only [if_neg hi0]
+      rw [hR (fun low => (bestAt i (profilesF q r caps M e) low (CUT + 1 - min i CUT)).getD
+        (t / 21) 0)]
 
 /-- Direct `168`-slot `Array Nat` main walk (`C5+.1a`), replacing `partialW 320` + `safeRate`. -/
 noncomputable def partialArr (q r : Nat) (caps : List Nat) (i : Nat) : Array Nat :=
