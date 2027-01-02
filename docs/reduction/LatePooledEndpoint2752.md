@@ -1,0 +1,119 @@
+# An endpoint coefficient bound for pooled Late pages
+
+This is a one-sided kernel-cost option inside RP-2. It uses a
+common normalized pool page across loads. Fine transitions can
+still be evaluated at their actual load. The option needs an
+invoice fit and a complete positive-support proof. It preserves
+the proof's tariff and public endpoint if those checks pass.
+
+## The load factor cancels before the dot product
+
+Fix width, stage `b` and origin count `k`. In
+`LateDirectEval.triangle`, let `D = den u b`,
+`W = 16 * radix b`, and `d = e+l`. A coefficient of
+the raw triangle has an outer `D^(n-d)` and the
+`Packed.bump` factor `W^(n-k-d)`. On its support
+`k+d≤n`. The stage divides by
+`Packed.scale u b n 1 = D^n * 4*W^(n+1)`.
+Since `D,W>0`, the two factors cancel exactly to
+
+```
+(D^(n-d) * W^(n-k-d)) / (D^n * (4*W^(n+1)))
+  = 1 / (D^d * (4*W^(k+d+1))).
+```
+
+Thus the normalized transition coefficient's load dependence
+comes only from the packed polynomial coefficient, support
+and lookup. The `rate u b k e l` factor itself uses the
+fixed deck at degree 28 and does not depend on `n`.
+
+The list for a pooled transition is
+`Packed.pool u b n k (n-k)`. Its old-entry suffix is empty.
+With (t=n-k), it consists of the first `min 2 t` copies
+of the four-band pair and then copies of the one-band pair.
+It is a prefix of the corresponding list at every larger
+load `m≥n`. A finite product of linear factors
+`1 + a*X + b*Y` with nonnegative coefficients increases
+coefficientwise when another such factor is appended:
+the original coefficient is retained through the constant
+term, and the other contributions are nonnegative.
+Induct on the appended list to compare the two products.
+The same `rate` and the cancelled denominator then give
+ordered normalized pooled transition coefficients on all
+common output indices. The endpoint may have extra terms.
+It still bounds the smaller row since all continuation
+values are nonnegative. A common cutoff on `d` may be
+applied to both rows.
+
+For a fine row with fixed concrete cohorts, the tail of
+old entries also forms a prefix in this sense. Its
+successor lookup need not be stable in the load. As a
+small example a moved count of eight has key `Capped`
+when the capacity is seven, and key `FourBlock 2` when
+the capacity is nine. Reusing endpoint coefficients
+for a whole fine row requires an additional comparison
+between those distinct successors. The proposed pool
+row uses only the flag and output count in its successor
+lookup and has no such cap transition.
+
+## Backward common pool bound
+
+Let `U_n = unitSize n > 0`. Use `Q_n/U_n` as the
+normalized page, where `Q_n` is the natural-valued actual
+page. For a proposed integer normalized bound `z`, actual
+one-step charge `I`, raw successor sum `Y), and positive
+stage denominator `D₀`, the exact rounded comparison is
+
+```
+roundUp n (I + upward Y D₀ + 12) ≤ U_n*z
+  iff D₀*(I+12) + Y ≤ D₀*U_n*z.
+```
+
+This holds because both roundings are ceilings, (I+12)
+is integral, and both scale factors are positive. Comparing
+each ceiling to the integral target gives the displayed
+inequality after multiplication by `D₀`. The formula
+also holds at the terminal stage with `Y=0`.
+
+Let `m` be the largest load in the chosen group. For each
+stage and pool index take the maximum normalized invoice
+`(I+12)/U_n` over loads in the group that contain that
+index. To this maximum add the endpoint transition applied
+to the common normalized successor values, then take a
+single ceiling. Start with successor zero after the
+terminal stage. Induct backwards. Every load's normalized
+invoice is below the selected maximum. The cancellation
+and coefficient order give that load's normalized transition
+below the endpoint transition with the proposed successor,
+using the induction hypothesis on the unchanged pool
+output keys. The exact rounded comparison proves the
+current normalized bound. A stage can retain its own
+physical invoice witness. No equality of the invoices is
+required. This is a joint maximum over the invoices and an
+endpoint row bound on the continuation, so it can overpay
+both simultaneously.
+
+## Rough size and time consequences
+
+For loads seven through ten, every positive successor has
+output count at most (k+d≤n≤10). The fine next
+lookup never uses its pool branch. The high-tail part of
+a fine row is also zero, since it requires (k+d>10).
+A restricted opening proof can omit the pool rows for
+these loads. A global PageBelow interface can use the
+mathematical fallback outside the support.
+
+For the shared suffix pages two through ten, the dense
+pool count over loads 11 through 28 is
+(2·9·Σ_{n=11}^{28}(n+1)=6,642), including both flags.
+An endpoint page at load 28 uses (2·9·29=522)
+pool keys. The invoice maxima still need the original
+per-load invoice values. The rate row checks change only
+where the coefficient argument above is available.
+This estimate excludes fine-page evaluations, stage-one
+pool handling, bit size, and all temporary kernel values.
+
+The original direct budget must be checked on the resulting
+weighted openings. Endpoint monotonicity proves an upper
+bound but does not determine its price. There is no booked
+byte or μG improvement. No Lean was run.
