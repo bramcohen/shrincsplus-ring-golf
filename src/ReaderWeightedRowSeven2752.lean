@@ -115,7 +115,7 @@ theorem shared_seven_test (hQ : 6 ≤ Q)
       ∀ i, (paidCopy S.d (bank a Q) Q (family i)).Matches (leafs (family i).tag).desk) :
     ReaderLeaf.rowTest pg a (Q - 2) leafs
       (fun z : LiveGrid => (family (idx z)).tag) (fun z => (family (idx z)).game) obs
-      (gridCovered a Q input b₀ desks d f menu point complete seven chosen)
+      (fun z : LiveGrid => gridCovered a Q input b₀ desks d f menu point complete seven chosen z.val)
       seven (sharedInstalledFee a Q input b₀ desks d f menu point complete) := by
   let sets := fun b E q => univ.filter (chosen (b,E,q))
   have eq : (fun k : Key => fun w => w ∈ sets k.1 k.2.1 k.2.2) = chosen := by

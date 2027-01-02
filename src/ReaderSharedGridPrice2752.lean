@@ -96,8 +96,8 @@ theorem shared_grid_row7Test (hQ : 6 ≤ Q)
     (capacity : ∀ b E q, ((targets b E q).card : ℚ) ≤ 2^256 * physicalCap 7) :
     ReaderLeaf.rowTest pg a (Q - 2) leafs
       (fun z : LiveGrid => (family (idx z)).tag) (fun z => (family (idx z)).game) obs
-      (gridCovered a Q input b₀ desks d f menu point complete (fun _ => 7)
-        (fun k w => w ∈ targets k.1 k.2.1 k.2.2))
+      (fun z : LiveGrid => gridCovered a Q input b₀ desks d f menu point complete (fun _ => 7)
+        (fun k w => w ∈ targets k.1 k.2.1 k.2.2) z.val)
       (fun _ => 7) (sharedInstalledFee a Q input b₀ desks d f menu point complete) := by
   let P := sharedLeafProjection a Q input desks
   apply row7_joint_test P a (by omega) _ _ _ _ _ targets capacity

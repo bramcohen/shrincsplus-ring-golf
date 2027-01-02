@@ -76,8 +76,8 @@ def deskMatchesGrid : Prop :=
 def sevenGridTest : Prop :=
   ReaderLeaf.rowTest pg a (Q - 2) leafs
     (fun z : LiveGrid => (family (idx z)).tag) (fun z => (family (idx z)).game) obs
-    (gridCovered a Q input b₀ desks d f menu point complete seven
-      (sharedSevenTargets a Q input b₀ desks d f menu point complete))
+    (fun z : LiveGrid => gridCovered a Q input b₀ desks d f menu point complete seven
+      (sharedSevenTargets a Q input b₀ desks d f menu point complete) z.val)
     seven (sharedInstalledFee a Q input b₀ desks d f menu point complete)
 
 local notation "Policy" => RawTable → Coins → History images2752.sizes → Query → Bool
