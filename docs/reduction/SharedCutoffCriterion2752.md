@@ -259,3 +259,13 @@ The installed-model proof would construct this structure together
 with the frame/rank equation for `siteSlot`. The three fields alone
 establish the recursive slot geometry; they do not identify the
 catalogue lists or prove `FrameCutoffSupply`.
+
+At the installed `RootModel`, there is no new `joinNode` output block
+inside `M.T`: its domain is `left.T + right.T`. Apply the same
+left/right construction to the root shape's `TreeSite` coordinates,
+using `M.eL` and `M.eR`. The separate `Fin O` summand of
+`TreeSite sh ⊕ Fin O` represents the offer answers in the HT coupling;
+it must not be assigned a child-model slot. This matches
+`installedModelWordBlocks`, which contains the two model subtrees but
+omits root offers. The root `Good` argument above uses these offer
+answers only after the model has formed its root order.
