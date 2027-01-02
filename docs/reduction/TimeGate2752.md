@@ -175,3 +175,19 @@ three-field record layouts and the historical Row name. It establishes
 an isolated decoder allowance of zero at planning precision. The
 integrated imports, kernel proofs and packed replay remain separate.
 [LowTables data timing](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8297196474).
+
+At b613edcc the SignLogCode delta-image builder and literal parent both
+elaborated from the exact code-body definitions with the unchanged
+ImageStreamChunks dependency. A kernel reflexivity proof identified their
+full code lists. The isolated arm64 macOS pair measured 1.01 and 1.18 CPU s,
+with wall time 3.18 and 6.10 s. The ledger adds 1 estimated serial CPU s
+for this supplier. [Image equality and timing](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8297974202).
+
+The reverted MinimalTable generation at ec9ea4a2 was measured on two
+complete suppliers with kernel checking enabled. Table5 consumed 97.73
+and 114.99 CPU s, with peak RSS 8,795,152 and 8,795,944 KiB. Table0
+consumed 90.34 and 111.56 CPU s, with peak RSS 8,714,260 and 8,712,784 KiB.
+The two samples add 38.48 measured CPU s together. The current bundle
+retains literal suppliers, so the reverted change contributes zero to
+the current time forecast.
+[Paired kernel-on diagnostics](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8298025424).
