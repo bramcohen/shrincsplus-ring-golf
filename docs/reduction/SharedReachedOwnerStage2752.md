@@ -155,6 +155,39 @@ layer is `.ht0`. This proof identifies the physical ring state at
 the exact scheduled clock; it does not yet construct `Paid`,
 `Launch`, or `BankFrom` witnesses for it.
 
+## The missing provenance at the first stop
+
+`canonical_shared_launch` constructs a `Paid` and `Launch` from the
+live keyed cut. `shared_padded_witness` constructs a later physical
+`StageEnd` from that same `Paid`, with a timed tape and no intervening
+successor cut. But `canonical_shared_open_entry` takes the *least*
+`hitAt` time before that later witness. Its result contains only the
+existential `StageEnd` fields: a historical scan state, selected
+place, decoded state, ring, and tables. The proof does not identify
+those fields with the canonical `Paid` from `shared_padded_witness`.
+The same loss happens after each successful HT stage when the next
+end time is defined by `Chain.firstAfter`.
+
+Consequently, the new start lemma above supplies the physical ring
+predicate at `e s.val`, but it does **not** discharge the same-ring
+premise of `shared_owner_block_cap_of_handoff`. A bare `StageEnd`
+cannot be substituted for `Paid`/`Launch`: its existential old state
+and decoded state are not equal by definition to those chosen from
+the earliest live cut.
+
+The useful strengthened invariant is a *provenanced stage end*: at
+each reached start time `e n`, carry the canonical `Paid`, `Launch`,
+retained `BankFrom`, actual timed calls from the keyed cut, and the
+specific handoff witness for the row that just ended. Prove the base
+at the least prefix hit by a first-occurrence statement for the
+canonical timed path (or a uniqueness theorem for `StageEnd` on that
+path). For the induction step, compare the next canonical handoff
+with `Chain.firstAfter`; show no earlier stop on the physical row,
+using the path-window exclusion and `quietC`. Only then can one
+rewrite the scheduled state to the canonical handoff state and call
+`shared_owner_block_cap_of_handoff`. A later candidate endpoint
+without first-occurrence does not provide this equality.
+
 Then `owner_hard_pow_le` bounds `R^K` by
 `zWidth(w) · priceQ(1250000)` throughout the cylinder. Split the
 successful moment into `G` and `¬G`, use the ordinary moment on
