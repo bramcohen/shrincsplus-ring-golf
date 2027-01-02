@@ -113,7 +113,7 @@ private theorem dm128_loop {image : Image} {base : Word}
       rw [BitVec.toNat_shiftLeft, bv_ofNat_toNat_of_lt (by omega), Nat.shiftLeft_eq]
       rw [show (2 * q) = q * 2 ^ 1 by ring, BitVec.toNat_ofNat]
     have hu1_7 : u1.getReg .x7 = 1#64 := by
-      simp [hu1, dm128PreSym.res, RegFile.get, E.eval, hx7]
+      simp [hu1, dm128PreSym.res, RegFile.get, RegFile.init, E.eval, hx7]
     have hu1_12 : u1.getReg .x12 = BitVec.ofNat 64 d := by rw [hreg1 .x12 (by decide), hx12]
     have hsubTail : CodeAt image (base + BitVec.ofNat 64 (4 * 12)) dm128Tail := by
       simpa [dm128Tail] using CodeAt.sub hcode 12 2 (by decide)
@@ -136,9 +136,9 @@ private theorem dm128_loop {image : Image} {base : Word}
         fun a => by rw [SymState.memEq_of_nil dm128MemTail, hmem1]⟩
       · simp only [hu2, SymState.toState_pc, dm128TailSym.res, E.eval, BinOp.eval, CmpOp.eval, hu1_7]
         exact bv_reloc_off base _ _ _ rfl
-      · simp only [hu2, SymState.toState_getReg, dm128TailSym.res, RegFile.get, E.eval, hu1_5, hv_eq]
+      · simp only [hu2, SymState.toState_getReg, dm128TailSym.res, RegFile.get, RegFile.init, E.eval, hu1_5, hv_eq]
         rw [Nat.mod_eq_of_lt hvd]
-      · simp only [hu2, SymState.toState_getReg, dm128TailSym.res, RegFile.get, E.eval, hu1_6, hv_eq]
+      · simp only [hu2, SymState.toState_getReg, dm128TailSym.res, RegFile.get, RegFile.init, E.eval, hu1_6, hv_eq]
         rw [Nat.div_eq_of_lt hvd, Nat.add_zero]; congr 1; ring
     · have hdv : d ≤ v := by omega
       have hv2d : v < 2 * d := by omega
@@ -168,7 +168,7 @@ private theorem dm128_loop {image : Image} {base : Word}
         have h1 : v = (v - d) + d := by omega
         conv_lhs => rw [h1]
         rw [Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
-      have hu1s_7 : u1s.getReg .x7 = 1#64 := by simp [hu1s, dm128SubSym.res, RegFile.get, E.eval, hu1_7]
+      have hu1s_7 : u1s.getReg .x7 = 1#64 := by simp [hu1s, dm128SubSym.res, RegFile.get, RegFile.init, E.eval, hu1_7]
       have hu1s_5 : u1s.getReg .x5 = BitVec.ofNat 64 (v - d) := by
         simp only [hu1s, SymState.toState_getReg, dm128SubSym.res, RegFile.get, E.eval, BinOp.eval, hu1_5, hu1_12]
         exact bv_ofNat_sub hdv hr1_lt
@@ -201,8 +201,8 @@ private theorem dm128_loop {image : Image} {base : Word}
         fun a => by rw [SymState.memEq_of_nil dm128MemTail, SymState.memEq_of_nil dm128MemSub, hmem1]⟩
       · simp only [hu2, SymState.toState_pc, dm128TailSym.res, E.eval, BinOp.eval, CmpOp.eval, hu1s_7]
         exact bv_reloc_off base _ _ _ rfl
-      · simp only [hu2, SymState.toState_getReg, dm128TailSym.res, RegFile.get, E.eval, hu1s_5, hv_eq, hmod1]
-      · simp only [hu2, SymState.toState_getReg, dm128TailSym.res, RegFile.get, E.eval, hu1s_6, hv_eq, hdiv1]
+      · simp only [hu2, SymState.toState_getReg, dm128TailSym.res, RegFile.get, RegFile.init, E.eval, hu1s_5, hv_eq, hmod1]
+      · simp only [hu2, SymState.toState_getReg, dm128TailSym.res, RegFile.get, RegFile.init, E.eval, hu1s_6, hv_eq, hdiv1]
         congr 1; ring
   | succ rem ih =>
     intro hrem64 r q a0 s hrd hqlt hpc hx5 hx6 hx7 hx10 hx12
@@ -243,7 +243,7 @@ private theorem dm128_loop {image : Image} {base : Word}
       rw [BitVec.toNat_shiftLeft, bv_ofNat_toNat_of_lt hq_lt64, Nat.shiftLeft_eq]
       rw [show 2 * q = q * 2 ^ 1 by ring, BitVec.toNat_ofNat]
     have hu1_7 : u1.getReg .x7 = BitVec.ofNat 64 (rem + 2) := by
-      simp [hu1, dm128PreSym.res, RegFile.get, E.eval, hx7]
+      simp [hu1, dm128PreSym.res, RegFile.get, RegFile.init, E.eval, hx7]
     have hu1_10 : u1.getReg .x10 = a0 <<< 1 := by
       simp [hu1, dm128PreSym.res, RegFile.get, E.eval, BinOp.eval, hx10]
     have hu1_12 : u1.getReg .x12 = BitVec.ofNat 64 d := by rw [hreg1 .x12 (by decide), hx12]
@@ -352,9 +352,9 @@ private theorem dm128_loop {image : Image} {base : Word}
           have hor := nat_lor_eq_add_of_shift (a := 1) (b := q) (k := 1) (by decide)
           simp only [Nat.shiftLeft_eq, pow_one] at hor
           rw [Nat.mul_comm 2 _, hor, Nat.add_comm]
-        · simp [hu1s, dm128SubSym.res, RegFile.get, E.eval, hu1_7]
-        · simp [hu1s, dm128SubSym.res, RegFile.get, E.eval, hu1_10]
-        · simp [hu1s, dm128SubSym.res, RegFile.get, E.eval, hu1_12]
+        · simp [hu1s, dm128SubSym.res, RegFile.get, RegFile.init, E.eval, hu1_7]
+        · simp [hu1s, dm128SubSym.res, RegFile.get, RegFile.init, E.eval, hu1_10]
+        · simp [hu1s, dm128SubSym.res, RegFile.get, RegFile.init, E.eval, hu1_12]
     obtain ⟨u1s, k12, hk12, hst12, hu1spc, hu1s5, hu1s6, hu1s7, hu1s10, hu1s12, hreg12, hmem12⟩ := hreach12
     have hsubTail : CodeAt image (base + BitVec.ofNat 64 (4 * 12)) dm128Tail := by
       simpa [dm128Tail] using CodeAt.sub hcode 12 2 (by decide)
@@ -376,11 +376,11 @@ private theorem dm128_loop {image : Image} {base : Word}
       omega
     obtain ⟨t, kT, cycT, hkT, hcycT, hstRest, htpc, ht5, ht6, hregT, hmemT⟩ :=
       ih (by omega) (v % d) (2 * q + v / d) (a0 <<< 1) u2 (Nat.mod_lt _ hd0) hq'_lt hu2pc
-        (by simp [hu2, dm128TailSym.res, RegFile.get, E.eval, hu1s5])
-        (by simp [hu2, dm128TailSym.res, RegFile.get, E.eval, hu1s6])
+        (by simp [hu2, dm128TailSym.res, RegFile.get, RegFile.init, E.eval, hu1s5])
+        (by simp [hu2, dm128TailSym.res, RegFile.get, RegFile.init, E.eval, hu1s6])
         (by simp [hu2, dm128TailSym.res, RegFile.get, E.eval, BinOp.eval, hu1s7, hdec])
-        (by simp [hu2, dm128TailSym.res, RegFile.get, E.eval, hu1s10])
-        (by simp [hu2, dm128TailSym.res, RegFile.get, E.eval, hu1s12])
+        (by simp [hu2, dm128TailSym.res, RegFile.get, RegFile.init, E.eval, hu1s10])
+        (by simp [hu2, dm128TailSym.res, RegFile.get, RegFile.init, E.eval, hu1s12])
     have hregTail : RegsPreserved divmod128LoopClob u1s u2 := SymState.regsPreserved dm128PresTail u1s _
     refine ⟨t, 6 + k12 + 2 + kT, 6 + k12 + 2 + cycT, by omega, by omega,
       Steps.of_eq (hstPre.trans (hst12.trans (hstT.trans hstRest)))
@@ -431,8 +431,8 @@ theorem divmod128_64_spec {image : Image} {base : Word}
       (Nat.mod_lt _ hd0) (by decide) hu1pc hu1_5
       (by simp [hu1, dm128InitSym.res, RegFile.get, E.eval])
       (by simp [hu1, dm128InitSym.res, RegFile.get, E.eval])
-      (by simp [hu1, dm128InitSym.res, RegFile.get, E.eval, ha0])
-      (by simp [hu1, dm128InitSym.res, RegFile.get, E.eval, ha2])
+      (by simp [hu1, dm128InitSym.res, RegFile.get, RegFile.init, E.eval, ha0])
+      (by simp [hu1, dm128InitSym.res, RegFile.get, RegFile.init, E.eval, ha2])
   -- Connect loop result on `val = (hi % d) * 2^64 + lo` to `V = hi * 2^64 + lo`
   have hval_eq : (hi.toNat % d) * 2 ^ 64 + lo.toNat / 2 ^ 0 = (hi.toNat % d) * 2 ^ 64 + lo.toNat := by
     simp
