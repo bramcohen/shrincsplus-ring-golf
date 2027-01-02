@@ -18,9 +18,12 @@ ReaderSeededGridFamily2752.seededPopulation_tagged_ready
   → ReaderLiveSevenBids2752.exact_seven_result
 ```
 
-The written linked record path is
-`ReaderLinkedLeafRecordSource2752.paidNodeAt_of_record` consumed by
-`ReaderRetainedTipPrefix2752`. The former path fixes one
+The written linked record source contains
+`ReaderLinkedLeafRecordSource2752.paidNodeAt_of_record`.
+`ReaderRetainedTipPrefix2752` imports that module but does not invoke
+`paidNodeAt_of_record` or `paidNodeAt`; no other `src` module invokes
+either symbol. Thus the current downstream probe checks import closure,
+not semantic consumption of the linked record. The supplier path fixes one
 `withReleasePolicy` paid base, its tagged live grid, one desk family,
 and the actual chosen bids; the latter reads a paid node from a
 matched record. The source files do not yet state a single theorem
@@ -46,7 +49,9 @@ marking `R.12.ASM.u4` closed. `installed_live_projection` is
 conditional on a release policy, bids, and an initial desk; this
 gate does not by itself prove that the final installed reader uses
 that particular policy. Similarly `paidNodeAt_of_record` requires
-its matching record premise. These conditions must be supplied by
+its matching record premise. A direct consumer theorem must invoke
+`paidNodeAt_of_record` with that premise before the linked-record path
+can be marked assembled. These conditions must be supplied by
 the final consumer or remain explicit.
 
 The probe branch at `f7c5a800b6a6ca0a5072bf9badc13b17298e115e`
