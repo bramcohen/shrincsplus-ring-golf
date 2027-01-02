@@ -1,9 +1,9 @@
 import SignLogRetainedBankEdge2752
-import SignLogA5Fuel2752
+import SignLogIndexedFuel2752
 
 /-! See SignLogRetainedBankFrom2752.md. -/
 namespace Alias29.U2752.LogCap
-open SignerLog.Scan.TargetStages.Retry.A5 (ScanKept TopBank BankFrom SelectedKept)
+open SignerLog.Scan.TargetStages.Retry.A5 (ScanKept BankFrom)
 open ShrincsGolf OracleComp RiscvZkvm.Rv64
 open Signer.Scan (Paying)
 open SignerLog.Scan (ExitLink Succeeds Both FailureAt')

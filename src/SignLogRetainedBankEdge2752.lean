@@ -1,9 +1,10 @@
-import SignLogRetainedBankSelected2752
-import SignLogA5Edge2752
+import SignLogRetainedBankSteps2752
+import SignLogCapScan2752
+import SignLogCapGuard2752
 
 /-! See SignLogRetainedBankFrom2752.md. -/
 namespace Alias29.U2752.LogCap
-open SignerLog.Scan.TargetStages.Retry.A5 (ScanKept TopBank SelectedKept)
+open SignerLog.Scan.TargetStages.Retry.A5 (ScanKept)
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Alias29.Contest Alias29.Images
