@@ -53,7 +53,6 @@ theorem probeStep {r : Row} {t : ℕ} (cl : closing r t = true)
   intro i _
   exact mul_left_comm _ _ _
 
-#print axioms probeStep
 end LoadFamily
 end Prefix
 end

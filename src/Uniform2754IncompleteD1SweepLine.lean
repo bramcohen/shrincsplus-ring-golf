@@ -75,7 +75,6 @@ def Lines.words {I : SweepIndex g b} (T : Lines I d p C) (hd : 0 ≤ d) : WordTa
     rw [e] at h
     exact h
 
-#print axioms Lines.words
 end SweepIndex
 end Stem.D1
 end

@@ -40,7 +40,6 @@ theorem jumpLeafEq (B k b x n : ℕ) :
   intro i hi
   rw [jumpRateStrict (mem_range.mp hi),mul_right_comm]
 
-#print axioms jumpLeafEq
 end LoadFamily
 end Prefix
 end

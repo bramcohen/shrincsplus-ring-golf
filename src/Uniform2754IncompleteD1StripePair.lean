@@ -37,5 +37,4 @@ theorem pairRead {w t b x : ℕ} (ht : 0 < t) (small : t ≤ 32)
   · rw [Nat.descFactorial_succ,Nat.descFactorial_one,Nat.sub_sub,mul_assoc]
   rfl
 
-#print axioms pairRead
 end Uniform2754.D1.Fresh

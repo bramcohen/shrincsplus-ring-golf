@@ -81,7 +81,6 @@ theorem actionSum (split : Marks) (a : ℕ)
   rw [linear,actionList,List.map_append,List.sum_append]
   split <;> simp [idleCost]
 
-#print axioms actionSum
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

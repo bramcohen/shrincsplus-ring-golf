@@ -75,8 +75,6 @@ theorem fixedTurn (z : TurnCase n) (hi : t < 46) (ok : readyPair k t H K p)
     rw [prescribe_off _ _ _ pair]
     exact first ((mem_union.mp mem).resolve_right pair)
 
-#print axioms fixedTurn
-#print axioms waitingSet
 end LoadFamily
 end Prefix
 end

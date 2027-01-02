@@ -46,7 +46,6 @@ theorem fastLastFoldEq (r : Row) : fastLastFold r = laneSeven r := by
   funext b
   rw [fastLastFold,fastLastEq,laneSeven]
 
-#print axioms fastLastFoldEq
 end LoadFamily
 end Prefix
 end

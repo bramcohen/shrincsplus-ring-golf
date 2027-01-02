@@ -167,15 +167,6 @@ theorem fixedSound (x : CellCheckHatAt M targets i j k) {b : Routes}
   rw [eq] at hm ha
   exact joint cost (i.val+1) (j.val+1) m x.marker x.areaDot b b hm ha
 
-#print axioms fixedSound
-#print axioms decoded
-#print axioms marker_le
-#print axioms area_le
-#print axioms joint
-#print axioms witness
-#print axioms reroute
-#print axioms fixed
-
 end Stem.D1.At2752.RouteChoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

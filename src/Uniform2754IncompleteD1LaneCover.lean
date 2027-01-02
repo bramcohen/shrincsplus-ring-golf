@@ -63,8 +63,6 @@ theorem doubleCover (inv : Inventory r t s B d) (nn : 0 ≤ w)
     exact ⟨age,(restSize inv hi b) ▸ card_pos.mpr ⟨u,hu⟩⟩
   simp [doublePart,allow]
 
-#print axioms directCover
-#print axioms doubleCover
 end LoadFamily
 end Prefix
 end

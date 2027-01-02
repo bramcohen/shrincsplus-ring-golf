@@ -47,8 +47,6 @@ theorem middleFit {r : Row} {t i : ℕ} {s : State} {v : Move}
   · exact Nat.zero_le _
   exact youngFit early mem m bound
 
-#print axioms middleRouteEq
-#print axioms middleFit
 end LoadFamily
 end Prefix
 end

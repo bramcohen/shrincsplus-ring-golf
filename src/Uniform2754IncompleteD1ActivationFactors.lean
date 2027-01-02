@@ -55,7 +55,6 @@ theorem newFactor (h : represents r c F) (flat : uniformAt r t s)
     activationPart price (atLoad r q) t (F q) s m i (i+(mode == 2).toNat) a)
       (fun a _ => activationFactor h flat price m i _ a)
 
-#print axioms newFactor
 end LoadFamily
 end Prefix
 end

@@ -49,6 +49,4 @@ theorem startSmallEq {q u n : ℕ} (h : startSmall q u n = true) (i : ℕ) (hi :
     · exact h.2
     exact ih h.1 lt
 
-#print axioms startSmallEq
-#print axioms diagonalWordEq
 end Uniform2754.SideEval.Wide.Thinning

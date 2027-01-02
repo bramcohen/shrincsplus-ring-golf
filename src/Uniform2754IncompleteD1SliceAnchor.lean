@@ -32,7 +32,6 @@ theorem slicedChecked {r : Row} {w b : ℕ} (hq : r.lanes ≤ 28)
   rw [dateValue,seedRows,flatRangeSum,Nat.cast_sum]
   exact sum_le_sum (fun c hc => sliceValue last (ok c (Nat.le_of_lt_succ (mem_range.mp hc))) z)
 
-#print axioms slicedChecked
 end LoadFamily
 end Prefix
 end

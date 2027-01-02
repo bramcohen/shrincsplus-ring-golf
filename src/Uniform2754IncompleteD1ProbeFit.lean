@@ -43,7 +43,6 @@ theorem probeFit {r : Row} {t j h : ℕ} {s : State} {v : Move} (early : t ≠ r
     simp only [routeMarks,Marks.update]
     split <;> simp only [List.length_append,List.length_map,List.length_replicate,len] <;> omega
 
-#print axioms probeFit
 end LoadFamily
 end Prefix
 end

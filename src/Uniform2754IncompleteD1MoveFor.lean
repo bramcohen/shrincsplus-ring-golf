@@ -49,7 +49,6 @@ theorem moveFor_eq {x : Ticket} {y : Fin n → Ticket} {b : Trace n j} {c : Choi
     rw [doublePhysical h pend]
     simp only [moveFor,kept,mode,flag]
 
-#print axioms moveFor_eq
 end LoadFamily
 end Prefix
 end

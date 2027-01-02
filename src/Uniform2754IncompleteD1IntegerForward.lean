@@ -83,7 +83,6 @@ theorem bound (z : ℕ × ℕ) : anchorCost price r z ≤ (A.charge z : ℚ) / 2
   · have h' : ¬ ∃ s ∈ A.forward.states (r.last+1) g, finalClass s = z := h
     rw [if_neg h',if_neg h,Nat.cast_zero,zero_div]
 
-#print axioms bound
 end IntegerForward
 end LoadFamily
 end Prefix

@@ -40,7 +40,6 @@ theorem paidBound (h : Legal k x y tr) (pick : ℕ → Option (Fin n)) {s : Stat
   · intro i hi b hb e
     exact Option.some.inj (((facts i hi).1.symm.trans (congrArg pick e)).trans (facts b hb).1)
 
-#print axioms paidBound
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

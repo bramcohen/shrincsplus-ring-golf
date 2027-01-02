@@ -41,7 +41,6 @@ theorem singleCover (D : Bool → Bool → Demand n j)
   intro f _
   rw [←mul_add,←mul_add,←mul_add,directSplit]
 
-#print axioms singleCover
 end LoadFamily
 end Prefix
 end

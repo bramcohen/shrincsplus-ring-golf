@@ -39,7 +39,6 @@ theorem sevenCollect {r : Row} {book : SevenBook} {b : ℕ}
     ring
   simp
 
-#print axioms sevenCollect
 end LoadFamily
 end Prefix
 end

@@ -41,7 +41,6 @@ theorem jumpFirstValue {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64)
   rw [jumpFirst hq short last k j hk]
   exact jumpValue lo hi last f k (quietStart k j) hj le_rfl
 
-#print axioms jumpFirstValue
 end LoadFamily
 end Prefix
 end

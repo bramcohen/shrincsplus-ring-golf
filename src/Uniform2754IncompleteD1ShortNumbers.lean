@@ -43,7 +43,6 @@ theorem pairAuditEq {u q data n : ℕ} (ok : pairAudit u q data n = true)
     · exact ok.2
     exact ih ok.1 lt
 
-#print axioms pairAuditEq
 end LoadFamily
 end Prefix
 end

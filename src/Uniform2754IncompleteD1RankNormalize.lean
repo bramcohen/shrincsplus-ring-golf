@@ -41,7 +41,6 @@ theorem trimCost (b : ℕ) (ms : List ℕ) :
     rw [indexedBelowEq (List.mem_range.mp hi),below,if_pos rfl]
   simpa only [eq] using trimProduct (indexedBelow b i) ms
 
-#print axioms trimCost
 end LoadFamily
 end Prefix
 end

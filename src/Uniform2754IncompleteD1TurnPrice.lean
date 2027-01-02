@@ -26,7 +26,6 @@ theorem turnListCost (hi : t < 46) (ready : ∀ b ∈ K, Exposed k t (H b))
     rw [pairList]
     exact pendingBudget (S:=S) price r f s m a hi ready parent ne l h off out status w.prior
 
-#print axioms turnListCost
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

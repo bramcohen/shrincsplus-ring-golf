@@ -46,5 +46,4 @@ theorem slotResetNorm {w q h b x : ℕ} (hw : 0 < w) (hb : b ≤ w)
   next hh => rw [mul_comm,←resetNorm le hh]; rfl
   next hh => simp [support c (by omega)]
 
-#print axioms slotResetNorm
 end Uniform2754.D1.Fresh

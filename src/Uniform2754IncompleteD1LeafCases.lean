@@ -46,7 +46,6 @@ theorem leavesCover (nn : 0 ≤ u.factor)
     (marksFor_eq e z) (turnCount e z) last idle one two
   exact h.weaken hit (fun f _ => (caseScale e z price f).symm.le)
 
-#print axioms leavesCover
 end LoadFamily
 end Prefix
 end

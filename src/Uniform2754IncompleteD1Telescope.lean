@@ -55,7 +55,6 @@ theorem nodeSum (q t L c r e b : ℕ) (pos : 0 < c) (hb : b ≤ Secondary.height
     rw [sum_range_succ,ih (by omega),difference _ _ _ _ _ _ _ hb]
     ring
 
-#print axioms nodeSum
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

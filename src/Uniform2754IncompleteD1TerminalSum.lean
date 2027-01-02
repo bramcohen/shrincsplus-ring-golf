@@ -48,7 +48,6 @@ theorem terminalSum {r : Row} {n w : ℕ} (source s : ℕ → State) (m : ℕ �
   · rw [mul_one,Nat.cast_mul,←mul_div_assoc]
   rw [mul_zero,mul_zero,Nat.cast_zero,zero_div]
 
-#print axioms terminalSum
 end LoadFamily
 end Prefix
 end

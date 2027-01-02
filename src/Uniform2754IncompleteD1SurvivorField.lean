@@ -31,5 +31,4 @@ theorem survivorField {w n k b x : ℕ} (pad : k+b ≤ w) (src : Below w (2^b) x
   rw [if_neg lt]
   exact sum_eq_zero fun l hl => off l (by have := mem_range.mp hl; omega)
 
-#print axioms survivorField
 end Uniform2754.D1.Fresh

@@ -31,7 +31,6 @@ theorem fifthReward {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64)
     List.sum_nil,add_zero]
   rfl
 
-#print axioms fifthReward
 end LoadFamily
 end Prefix
 end

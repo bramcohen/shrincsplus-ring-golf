@@ -51,8 +51,6 @@ theorem recoverChoice (site : (Event.path k x).site t = (Event.path k x').site t
     rw [Path.follows,Path.follows]
     exact lift
 
-#print axioms recoverChoice
-#print axioms pinsEq
 end LoadFamily
 end Prefix
 end

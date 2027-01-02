@@ -54,7 +54,6 @@ theorem rootShape (hw : 1 < r.width) (h : represents r c F) :
   unfold w
   ring
 
-#print axioms rootShape
 end LoadFamily
 end Prefix
 end

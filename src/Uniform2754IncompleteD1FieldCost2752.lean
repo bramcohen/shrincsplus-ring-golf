@@ -41,7 +41,4 @@ theorem witness :
     sample (1 + 2^352 + 2^704 + 2^1056 + 2^1408) = true ∧ sample 0 = false := by
   decide +kernel
 
-#print axioms ceiling
-#print axioms price
-#print axioms witness
 end Uniform2754.D1.Fresh.Fields2752

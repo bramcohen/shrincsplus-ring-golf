@@ -43,8 +43,6 @@ theorem quietTarget {r : Row} (last : r.last ≤ 3) {t : ℕ} (ht : t < r.last)
   unfold quietNext
   split <;> simp [quietState,quietIdle]
 
-#print axioms quietTarget
-#print axioms quietReset
 end LoadFamily
 end Prefix
 end

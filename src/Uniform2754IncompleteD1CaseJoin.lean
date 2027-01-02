@@ -36,8 +36,6 @@ theorem caseRecover (p : caseDemand e q z x y b)
   obtain ⟨ab',action⟩ := nextAgrees ab tr
   exact ⟨⟨pos,⟨parent.1,hy,ab'⟩,turn⟩,action⟩
 
-#print axioms caseJoin
-#print axioms caseRecover
 end LoadFamily
 end Prefix
 end

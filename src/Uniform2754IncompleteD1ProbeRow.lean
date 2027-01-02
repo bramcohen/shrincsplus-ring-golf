@@ -39,8 +39,6 @@ theorem probeUnion {m z : Marks} (h : (m.active ++ m.retired).Perm (z.active ++ 
   simp only [probePrice,probeRate,if_true,show ¬(1:ℕ) = 0 by decide,if_false,maskRateEq,
     Marks.update,List.cons_append,sortUnion (h.cons (2^(t%4)))]
 
-#print axioms closeRowProbe
-#print axioms probeUnion
 end LoadFamily
 end Prefix
 end

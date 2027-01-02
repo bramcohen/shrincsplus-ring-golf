@@ -65,7 +65,6 @@ theorem binWordEq (w i : ℕ) {ys : List PackedRow} (room : binMass w ys < 2^384
     have le := binTotalLe w k ps
     split <;> omega
 
-#print axioms binWordEq
 end LoadFamily
 end Prefix
 end

@@ -35,7 +35,6 @@ theorem quietStep {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64)
   have uniq := splitUnique shape hm (Nat.le_of_lt_succ (List.mem_range.mp ha))
   rw [quietReward lo hi ht last p s free,quietValue,←uniq]
 
-#print axioms quietStep
 end LoadFamily
 end Prefix
 end

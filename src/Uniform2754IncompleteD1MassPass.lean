@@ -48,7 +48,6 @@ theorem bound (z : ℕ × ℕ) :
   exact div_le_div_of_nonneg_right ((A.start _ (nn _ _ _ _)).trans
     (A.total z 0 (r.last+1) (by omega))) (by positivity)
 
-#print axioms bound
 end MassPass
 end LoadFamily
 end Prefix

@@ -81,7 +81,6 @@ theorem bigReplay (g : ℤ) (b : ℕ) (gap : ℤ) (w : Spot → ℚ) (hw : ∀ i
 theorem bigNode (L b c r : ℕ) (gap : ℤ) (e : ℕ) : Big (nodeBill L b c r gap e) :=
   bigReplay _ _ _ _ (fun i => bigPrice i.1 e) _ _ _ _ _
 
-#print axioms bigNode
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

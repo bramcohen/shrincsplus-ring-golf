@@ -40,7 +40,6 @@ theorem fifthActivation {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64)
     split <;> simp
   simp [same]
 
-#print axioms fifthActivation
 end LoadFamily
 end Prefix
 end

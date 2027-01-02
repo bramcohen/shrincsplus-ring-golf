@@ -45,7 +45,6 @@ theorem shortNode (lo : 4 ≤ q) (hi : q ≤ 28) (time : 1 ≤ t) (top : t ≤ 2
     nodeBill L b c r (markerGap q t L b) e = 0 :=
   Forest.shortRoot _ (shortGap lo hi time top len level) count few r
 
-#print axioms shortNode
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

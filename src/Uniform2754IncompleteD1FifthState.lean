@@ -46,8 +46,6 @@ theorem fifthIdleTarget {r : Row} (lo : 4 < r.last) (hi : r.last < 8)
     simp [quietActive,Marks.update,small,show i > 3 by omega,pos.ne']
   simp [quietActive,Marks.update,same,pos.ne']
 
-#print axioms fifthIdleTarget
-#print axioms fifthPairTarget
 end LoadFamily
 end Prefix
 end

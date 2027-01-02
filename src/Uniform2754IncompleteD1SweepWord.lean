@@ -79,8 +79,6 @@ theorem paid (h : Room w s x a y) {S : ℕ} (pos : 0 < S) {p : ℚ}
       simp only [Forest.liftMark,read,if_neg le,if_neg (by omega : ¬ r+1 ≤ c),
         if_neg (by omega : ¬ r ≤ c),mul_zero,add_zero,le_refl]
 
-#print axioms paid
-#print axioms readStep
 end SweepWord
 end Stem.D1
 end

@@ -40,9 +40,6 @@ theorem factorShift {k d : ℕ} (h : d ≤ k) (c m : ℕ) (z : ℚ) :
       ac_rfl
     _ = _ := by ac_rfl
 
-#print axioms flatRangeSum
-#print axioms scaledMapSum
-#print axioms factorShift
 end LoadFamily
 end Prefix
 end

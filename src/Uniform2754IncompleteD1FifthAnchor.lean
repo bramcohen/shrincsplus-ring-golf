@@ -38,7 +38,6 @@ theorem fifthChecked {u : ℕ} (hu : u = 16 ∨ u = 32 ∨ u = 64)
   · exact cap
   simp
 
-#print axioms fifthChecked
 end LoadFamily
 end Prefix
 end

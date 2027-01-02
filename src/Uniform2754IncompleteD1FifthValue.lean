@@ -29,7 +29,6 @@ theorem fifthValue {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64) (hl : r.la
   intro j hj
   rw [fifthIdleEq a b,fifthIdleEnd hl c i j (hj.trans hit)]
 
-#print axioms fifthValue
 end LoadFamily
 end Prefix
 end

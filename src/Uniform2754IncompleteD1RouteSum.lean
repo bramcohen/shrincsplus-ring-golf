@@ -44,7 +44,6 @@ theorem traceCharges (k : Fin 3) (j : Fin 44) (q d : ℕ) :
   exact flatten (fun x y tr => routeWeight k j tr x y)
     (fun x y tr => (routeProfile k j tr x y).vector d)
 
-#print axioms traceCharges
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

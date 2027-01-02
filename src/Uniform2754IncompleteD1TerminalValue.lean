@@ -52,7 +52,6 @@ theorem terminalPayout (r : Row) (s : State) (z : ℕ × ℕ) :
     m₀,m₁,m₂,List.sum_cons,List.sum_nil,add_zero,terminalReward r s z _ _ (e _),
     total,Nat.cast_add,add_mul]
 
-#print axioms terminalPayout
 end LoadFamily
 end Prefix
 end

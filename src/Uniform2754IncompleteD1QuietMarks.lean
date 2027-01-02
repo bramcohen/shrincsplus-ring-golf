@@ -55,8 +55,6 @@ theorem quietUpdate (t c k b i : ℕ) (xs : List ℕ) (hk : 0 < k) :
     simp [updated,quietIdle,quietState,Marks.update,quietBit,small,show k > 3 by omega]
   simp [updated,quietIdle,Marks.update,quietBit,same]
 
-#print axioms quietShape
-#print axioms quietUpdate
 end LoadFamily
 end Prefix
 end

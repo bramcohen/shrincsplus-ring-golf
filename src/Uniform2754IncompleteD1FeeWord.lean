@@ -79,7 +79,6 @@ theorem Encodes.repeatFee (h : Encodes w n x f) {r : ℕ} (lr : r ≤ 8)
     exact (ih ((Nat.pow_le_pow_right (by decide : 0 < 9) (by omega : n+k ≤ n+k.succ)).trans_lt
       room)).step lr room
 
-#print axioms Encodes.repeatFee
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

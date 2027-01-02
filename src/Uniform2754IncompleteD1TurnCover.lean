@@ -56,7 +56,6 @@ theorem Exposure.cover (e : Exposure k t u) (hi : t < 46)
       e.marks e.size,mul_list_sum,List.map_map]
     exact List.sum_le_sum (fun z hz => budget z hz f nn)
 
-#print axioms Exposure.cover
 end Frame
 end Prefix
 end

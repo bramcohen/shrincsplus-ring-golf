@@ -36,7 +36,6 @@ theorem splitLayer (r : Row) (t q : ℕ) (source s : ℕ → State) (m : ℕ →
   · simp [h]
   rw [splitStep r t f (s k) _ (reset k le h),marks k le h,center k le h,Nat.add_sub_cancel]
 
-#print axioms splitLayer
 end LoadFamily
 end Prefix
 end

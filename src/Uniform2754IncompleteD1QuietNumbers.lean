@@ -37,7 +37,6 @@ theorem quietAuditEq {u q d data n : ℕ} (ok : quietAudit u q d data n = true)
     · exact ok.2
     exact ih ok.1 lt
 
-#print axioms quietAuditEq
 end LoadFamily
 end Prefix
 end

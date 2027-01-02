@@ -37,7 +37,6 @@ theorem runRowsLe {r : Row} {w b n : ℕ} {xs : List PackedRow} (z : ℕ × ℕ)
     rw [nextPhase _ (by omega)]
     exact ih (by omega) ok.2
 
-#print axioms runRowsLe
 end LoadFamily
 end Prefix
 end

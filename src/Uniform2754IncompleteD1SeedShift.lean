@@ -42,7 +42,6 @@ theorem seedShiftRead {r : Row} {b w : ℕ} (ok : seedFits r b = true) (pad : b+
   have eq := scaleLane (fun c => (cap c).trans_le (Nat.pow_le_pow_right (by decide) pad))
   exact ⟨fun c => by rw [eq]; exact cap c,eq⟩
 
-#print axioms seedShiftRead
 end LoadFamily
 end Prefix
 end

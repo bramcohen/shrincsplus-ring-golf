@@ -38,7 +38,6 @@ def envelope (k : Fin 3) (j : Fin 44) (short : j.val ≤ 27) (z : ℕ × ℕ)
   intro a ha hc
   exact (shape.choose_spec.2 a (anchorLoad j k a ha)).2.trans (checked a ha hc)
 
-#print axioms envelope
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

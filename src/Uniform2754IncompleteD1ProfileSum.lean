@@ -41,7 +41,6 @@ theorem sumEncoded {α : Type} (s : Finset α) (cost : α → ℕ) (v : α → R
   intro j hj
   rw [(enc j hj).value,Nat.cast_mul,mul_left_comm]
 
-#print axioms sumEncoded
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

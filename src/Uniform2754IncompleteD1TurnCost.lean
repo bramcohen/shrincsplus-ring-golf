@@ -57,8 +57,6 @@ theorem soloBudget (hi : t < 46) (ready : ∀ b ∈ K, Exposed k t (H b))
   rw [turnExact parent hi,turnExact parent hi]
   ring
 
-#print axioms pendingBudget
-#print axioms soloBudget
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

@@ -58,8 +58,6 @@ theorem singleChild (e : Frame.Exposure k t u) (z : TurnCase n) (price : Price)
     exact childHit _ _ h h' (law _ _ _ h') (site x x' h.1.2.1.1 h'.1.2.1.1)
   exact childCover.empty (fun x y b h => p ⟨x,y,b,h⟩) (leafNN e z price c move d nn)
 
-#print axioms singleChild
-#print axioms chosenLane
 end LoadFamily
 end Prefix
 end

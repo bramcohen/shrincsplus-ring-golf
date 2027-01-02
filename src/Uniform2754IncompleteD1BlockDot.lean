@@ -48,5 +48,4 @@ theorem blockDotEq {w t n x b limit : ℕ} (p : ℕ → ℕ)
   rw [weightedLaneSum _ _ _ w room]
   simp only [innerDigit hd]
 
-#print axioms blockDotEq
 end Uniform2754.D1.Fresh

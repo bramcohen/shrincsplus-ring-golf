@@ -40,5 +40,4 @@ theorem rowSumEq (f : ℕ → ℕ) (w d n x : ℕ) (lo : 0 < n) (hi : n ≤ 2^d)
       intro i _
       rw [digit,digit,Nat.div_div_eq_div_mul,←pow_add,←Nat.add_mul]
 
-#print axioms rowSumEq
 end Uniform2754.SideEval.Wide.RankColumn

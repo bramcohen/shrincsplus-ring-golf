@@ -45,7 +45,6 @@ theorem Bill.markerCap (p : Bill t q m) (M : ℕ → ℚ≥0) (L c b : ℕ) (rou
     (add_le_add lowerDot (mul_le_mul_of_nonneg_left upperDot zero_le))
   exact (mul_le_mul_of_nonneg_right h zero_le).trans fits
 
-#print axioms Bill.markerCap
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

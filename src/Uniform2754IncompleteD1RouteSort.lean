@@ -68,7 +68,6 @@ def routeSorted (m : Marks) : Marks := ⟨routeSort m.active,routeSort m.retired
 theorem routeSortedEq (m : Marks) : routeSorted m = m.sort := by
   simp [routeSorted,Marks.sort,routeSortEq]
 
-#print axioms routeSortedEq
 end LoadFamily
 end Prefix
 end

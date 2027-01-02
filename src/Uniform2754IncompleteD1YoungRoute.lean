@@ -22,7 +22,6 @@ theorem youngRouteEq {r : Row} {t : ℕ} (hl : r.last = 7) (ht : t = 5 ∨ t = 6
   simp only [target,flags,group,bit,close,Bool.false_eq_true,if_false,youngRoute,routeSortedEq,
     show 8 ||| (8:ℕ) = 8 from rfl,ite_self]
 
-#print axioms youngRouteEq
 end LoadFamily
 end Prefix
 end

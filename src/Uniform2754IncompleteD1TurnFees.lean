@@ -66,8 +66,6 @@ theorem waitingCap (F : Fin n → ℕ) (p : Option (WaitingPair n)) (z : TurnCas
     rw [mul_assoc,←Nat.cast_mul] at step
     exact step
 
-#print axioms clearCap
-#print axioms waitingCap
 end LoadFamily
 end Prefix
 end

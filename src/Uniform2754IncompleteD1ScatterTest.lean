@@ -33,6 +33,5 @@ example : guard 8 4 4 0x0b07ff03 = false := by decide +kernel
 example : check 4 3 selectors (fun j => if j = 0 then [1,0] else destinations j) 4 = false := by
   decide +kernel
 
-#print axioms exampleRead
 end Scatter
 end Uniform2754.D1.Fresh

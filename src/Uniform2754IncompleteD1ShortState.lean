@@ -69,9 +69,6 @@ theorem shortClass (u q k j : ℕ) (pos : 0 < k) :
   simp [Nat.testBit]
   exact pos
 
-#print axioms shortClass
-#print axioms shortFinalMasks
-#print axioms shortFirst
 end LoadFamily
 end Prefix
 end

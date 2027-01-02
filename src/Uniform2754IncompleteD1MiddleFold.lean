@@ -44,7 +44,6 @@ theorem middleFoldEq {r : Row} {b t k D : ℕ} {f : State → ℚ}
   exact middleMove ne small ih s (quietMarks s m)
     (show m.active.length ≤ j+m.active.length by omega) (by omega) hi v mem
 
-#print axioms middleFoldEq
 end LoadFamily
 end Prefix
 end

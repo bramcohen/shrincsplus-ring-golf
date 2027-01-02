@@ -63,6 +63,4 @@ theorem rising.chord {f : ℕ → ℚ} {k l q r : ℕ} (h : rising f k)
     (sub_nonneg.mpr (show (l:ℚ) ≤ q by exact_mod_cast hl))
   linarith
 
-#print axioms rising.chord
-#print axioms drawRising
 end Uniform2754.D1.Fresh

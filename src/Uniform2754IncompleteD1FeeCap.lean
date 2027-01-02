@@ -26,8 +26,6 @@ theorem replaceCap (F : Fin n → ℕ) (i : Fin n) (v : ℕ) (pos : 1 ≤ F i) :
   rw [←replaceFees]
   exact le_mul_of_one_le_right (by unfold fees; positivity) (by exact_mod_cast pos)
 
-#print axioms feeCap
-#print axioms replaceCap
 end LoadFamily
 end Prefix
 end

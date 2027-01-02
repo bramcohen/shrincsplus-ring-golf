@@ -39,7 +39,6 @@ theorem indexedQuoteEq (b fail : ℕ) (ms : List ℕ) :
     rw [priceAmountEq h.1,quoteKey,h.2.1,h.2.2]
   rfl
 
-#print axioms indexedQuoteEq
 end LoadFamily
 end Prefix
 end

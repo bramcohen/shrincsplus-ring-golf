@@ -53,7 +53,6 @@ theorem thinFactor (h : represents r c F) (flat : uniformAt r t s)
   intro q _
   rw [remaining,inv_mul_cancel_left₀ (by positivity)]
 
-#print axioms thinFactor
 end LoadFamily
 end Prefix
 end

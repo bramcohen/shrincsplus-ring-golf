@@ -78,8 +78,6 @@ theorem familyLe (price : Price) (r : Row) (z : ℕ × ℕ) (u q : ℕ) :
     · exact stepMono _ _ _ ih _
     exact (step_nn _ _ _ _ (familyNN price r z u q) s).trans (stepMono _ _ _ ih _)
 
-#print axioms familyLe
-#print axioms familyShape
 end LoadFamily
 end Prefix
 end

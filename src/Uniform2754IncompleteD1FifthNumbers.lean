@@ -53,8 +53,6 @@ theorem fifthEntry {u q data n : ℕ} (ok : fifthAudit u q data n = true)
     · exact ok.2
     exact ih ok.1 lt
 
-#print axioms fifthEntry
-#print axioms fifthAuditStep
 end LoadFamily
 end Prefix
 end

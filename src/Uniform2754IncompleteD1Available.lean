@@ -73,7 +73,6 @@ theorem availableHit (D : Choice n → Demand n j) (legal : Legal k x y tr)
       exact ⟨flag (p b),.inr ⟨by simp [all,age],flag (p (!b)),age _,p b,mem _ (used b),
         p (!b),mem_erase.mpr ⟨ne,mem _ (used _)⟩,hit (.pair _ _) ⟨p,h,rfl,rfl⟩⟩⟩
 
-#print axioms availableHit
 end LoadFamily
 end Prefix
 end

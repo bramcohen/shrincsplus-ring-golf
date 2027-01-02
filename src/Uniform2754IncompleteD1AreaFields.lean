@@ -53,7 +53,6 @@ theorem areaFields (W : ℚ≥0) (pos : 0 < W) (a : ℕ)
     rw [show (444:ℕ) = 192 + 252 by decide,pow_add]
     ac_rfl
 
-#print axioms areaFields
 end Bill
 end Stem.D1
 end

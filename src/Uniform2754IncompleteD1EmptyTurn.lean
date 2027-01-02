@@ -46,7 +46,6 @@ theorem positiveCase (e : Frame.Exposure k t u) (price : Price) (q : Tariff n j)
     exact build x y b hb
   exact childCover.empty (fun x y b hb => p ⟨x,y,b,hb⟩) (caseBudgetNN e price z h)
 
-#print axioms positiveCase
 end LoadFamily
 end Prefix
 end

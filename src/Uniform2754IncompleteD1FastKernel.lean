@@ -36,5 +36,4 @@ theorem fastRowsLe {q n den x y : ℕ} (hq : q ≤ 28) (hd : den ≤ 2^176)
   simp only [makeKernelEq] at ok
   exact ok
 
-#print axioms fastRowsLe
 end Uniform2754.SideEval.Wide.Thinning

@@ -53,7 +53,6 @@ theorem Bill.groupedMarker (p : Bill t q m) (M : ℕ → ℚ≥0) (L c b : ℕ) 
   rw [e]
   exact groupedDot A L c b route pos (by omega)
 
-#print axioms Bill.groupedMarker
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

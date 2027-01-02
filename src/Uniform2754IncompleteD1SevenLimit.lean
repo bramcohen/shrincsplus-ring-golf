@@ -64,7 +64,6 @@ theorem sevenLimit (r : Row) (s : State) (a : ℕ) (ha : 4 < a) :
     simp [sevenEnd,hi.ne']
   exact youngLimit (youngLimit endAt r 6) r 5 s a ha
 
-#print axioms sevenLimit
 end LoadFamily
 end Prefix
 end

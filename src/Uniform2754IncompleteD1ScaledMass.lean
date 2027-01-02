@@ -51,5 +51,4 @@ theorem strictMassDigit {q w : ℕ} (x : ℕ → ℕ) (cap : q.factorial < 2^w)
     exact massTerm h.le le _
   · rw [if_neg (by omega : ¬ q+j-k < q),if_neg h,mul_zero,mul_zero]
 
-#print axioms strictMassDigit
 end Uniform2754.SideEval.Wide.Thinning

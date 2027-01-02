@@ -84,10 +84,4 @@ theorem sound {u c q : ℕ} (hu : 1 < u) (hc : c ≤ q) (hq : q ≤ 28)
       field_simp
     _ ≤ _ := (div_le_iff₀ (by positivity)).mpr (by exact_mod_cast hn)
 
-#print axioms denPos
-#print axioms basisEq
-#print axioms blendPos
-#print axioms unitEq
-#print axioms blendEq
-#print axioms sound
 end Uniform2754.D1.Fresh.Round2752

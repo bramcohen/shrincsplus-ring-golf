@@ -76,10 +76,6 @@ theorem pair_age (poolMem : i ∈ candidates (rowFor k n j) t B d a)
     split <;> split at old <;> omega
   · simp [oldEnough]
 
-#print axioms directPin_price
-#print axioms pairPin_price
-#print axioms direct_age
-#print axioms pair_age
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

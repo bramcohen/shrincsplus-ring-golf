@@ -57,8 +57,6 @@ theorem shortChecked {u : ℕ} (hu : u = 16 ∨ u = 32 ∨ u = 64) (z : ℕ × �
     exact ceilDiv_bound _ (by positivity)
   simp
 
-#print axioms shortAnchor
-#print axioms shortChecked
 end LoadFamily
 end Prefix
 end

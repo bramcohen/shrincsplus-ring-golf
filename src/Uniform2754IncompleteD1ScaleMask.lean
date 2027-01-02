@@ -35,5 +35,4 @@ theorem fieldScaleVec {w b n : ℕ} (f m : ℕ → ℕ)
   rw [out k (by omega),zero_mul]
   positivity
 
-#print axioms fieldScaleVec
 end Uniform2754.SideEval.Wide.Thinning

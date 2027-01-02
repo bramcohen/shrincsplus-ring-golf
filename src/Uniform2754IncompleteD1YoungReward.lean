@@ -40,7 +40,6 @@ theorem youngReward {r : Row} {z : ℕ × ℕ} {t k D i : ℕ} {f : State → �
   rw [if_neg zero]
   rfl
 
-#print axioms youngReward
 end LoadFamily
 end Prefix
 end

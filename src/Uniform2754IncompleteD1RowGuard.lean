@@ -30,6 +30,4 @@ theorem rowRoom {w q work x : ℕ} (small : Below w (2^work) x)
     (small (i*(2*q+1)+k)).le)) ?_
   simp
 
-#print axioms rowsGuardEq
-#print axioms rowRoom
 end Uniform2754.SideEval.Wide.Thinning

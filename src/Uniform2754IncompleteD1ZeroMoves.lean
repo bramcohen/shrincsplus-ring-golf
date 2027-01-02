@@ -41,7 +41,6 @@ theorem sparseEnvelope {β : Type} [DecidableEq β] (H : Finset β)
     (fun _ _ => Frame.envelope_nn _ _) ?_ (bound s hs)
   exact fun d hd => ⟨(covered s hs d hd).1,min_le_right _ _⟩
 
-#print axioms sparseEnvelope
 end LoadFamily
 end Prefix
 end

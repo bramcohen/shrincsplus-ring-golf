@@ -36,7 +36,6 @@ theorem selectPay (r : Row) (t : ℕ) (f : State → ℚ) (s : State)
     simp [needsProbe] at no
     rw [probePayZero _ _ _ _ _ (by omega) (by rw [center]; omega),mul_zero,mul_zero]
 
-#print axioms selectPay
 end LoadFamily
 end Prefix
 end

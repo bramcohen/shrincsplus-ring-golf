@@ -59,7 +59,6 @@ theorem earlyReward {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64) (last : 0
   norm_num
   ring
 
-#print axioms earlyReward
 end LoadFamily
 end Prefix
 end

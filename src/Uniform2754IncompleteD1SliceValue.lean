@@ -40,7 +40,6 @@ theorem sliceValue {r : Row} {w b c data : ℕ} (last : 4 ≤ r.last)
   rw [phase] at le
   exact le.trans (binValue _ _ _)
 
-#print axioms sliceValue
 end LoadFamily
 end Prefix
 end

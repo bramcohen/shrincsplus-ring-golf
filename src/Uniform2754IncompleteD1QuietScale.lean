@@ -28,8 +28,6 @@ theorem quietMix (k d : ℕ) (hk : k ≤ 28) (f : ℕ → ℚ) (g : ℕ → ℕ)
   rw [h,quietExponentSucc,quietScale _ _ _ hk,div_mul_eq_mul_div,div_div,←pow_add,
     div_mul_eq_mul_div]
 
-#print axioms quietScale
-#print axioms quietMix
 end LoadFamily
 end Prefix
 end

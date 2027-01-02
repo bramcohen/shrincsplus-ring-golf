@@ -58,8 +58,6 @@ theorem idlePhysical (h : Legal k x y tr) (le : t ≤ j) (noneAt : atTime tr t =
   rw [noneAt,←test,←pending,←survive,←eq]
   rcases cases' with e|e <;> simp [e,joined]
 
-#print axioms idleFacts
-#print axioms idlePhysical
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

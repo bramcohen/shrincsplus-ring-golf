@@ -53,8 +53,6 @@ theorem closeRoutes {r : Row} {t : ℕ} (cl : closing r t = true)
   intro d _
   rw [Nat.cast_mul,mul_div_assoc,mul_assoc]
 
-#print axioms openRoutes
-#print axioms closeRoutes
 end LoadFamily
 end Prefix
 end

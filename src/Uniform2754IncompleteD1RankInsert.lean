@@ -60,8 +60,6 @@ theorem insertMaskEq (m : ℕ) {ms : List ℕ} {n : ℕ} (size : ms.length ≤ n
       rw [encodeMod lt,encodeDiv lt,e]
       rfl
 
-#print axioms insertMaskEq
-#print axioms decodeEncode
 end LoadFamily
 end Prefix
 end

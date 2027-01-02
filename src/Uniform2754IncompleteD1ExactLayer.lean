@@ -73,7 +73,6 @@ theorem ExactProof.bound (p : ExactProof k price z q) :
   rw [first_node] at h
   simpa only [Node.charge,rootNode,allowance,first,one_mul] using h
 
-#print axioms ExactProof.bound
 end Frame
 end Prefix
 end

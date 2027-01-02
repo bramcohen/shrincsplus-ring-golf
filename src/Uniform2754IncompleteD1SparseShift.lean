@@ -23,5 +23,4 @@ theorem sparseShiftEq (w t n x : ℕ) (p : ℕ → ℕ) :
   next h => rw [h,mul_zero]
   rfl
 
-#print axioms sparseShiftEq
 end Uniform2754.D1.Fresh

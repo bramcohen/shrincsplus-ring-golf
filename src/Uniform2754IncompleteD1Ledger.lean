@@ -35,7 +35,4 @@ theorem ofCells (charge : Fin 28 → Fin 44 → Fin 3 → ℚ)
   simp only [div_eq_mul_inv, ← sum_mul, ← Nat.cast_sum]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast fits i) (by norm_num)
 
-#print axioms ofCells
-#print axioms allowanceSum
-#print axioms total
 end Uniform2754.D1

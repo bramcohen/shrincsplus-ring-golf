@@ -45,7 +45,6 @@ theorem middleMove {r : Row} {b t k D i : ℕ} {f : State → ℚ}
   rw [if_neg zero]
   rfl
 
-#print axioms middleMove
 end LoadFamily
 end Prefix
 end

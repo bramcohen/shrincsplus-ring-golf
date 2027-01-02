@@ -114,6 +114,4 @@ theorem coverage (L : Nat) (lo : 1 ≤ L) (hi : L ≤ 6) :
       a.cap == 28 && a.h == 10-Nat.clog 2 (i.val+1)) = true := by decide +kernel
   simpa only [Nat.sub_add_cancel lo] using all ⟨L-1,by omega⟩
 
-#print axioms coverage
-#print axioms Checked.get
 end Uniform2754.D1

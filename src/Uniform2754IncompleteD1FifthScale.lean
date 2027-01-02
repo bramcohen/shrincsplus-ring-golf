@@ -40,8 +40,6 @@ theorem fifthPairScale (fee v i : ℕ) (hi : i ≤ 28) (a : ℚ) :
     div_eq_div_iff (by positivity) (by positivity),mul_assoc _ ((2:ℚ)^(28-i)),
     ←pow_add,show 28-i+(i+96+78) = 202 by omega]
 
-#print axioms fifthMix
-#print axioms fifthPairScale
 end LoadFamily
 end Prefix
 end

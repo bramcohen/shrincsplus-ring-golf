@@ -54,7 +54,6 @@ theorem closeStep {r : Row} {t : ℕ} (close : closing r t = true)
   exact congrArg ((choose n a:ℚ) * ·)
     (closeThin close f s mem (Nat.le_of_lt_succ (List.mem_range.mp ha)) size)
 
-#print axioms closeStep
 end LoadFamily
 end Prefix
 end

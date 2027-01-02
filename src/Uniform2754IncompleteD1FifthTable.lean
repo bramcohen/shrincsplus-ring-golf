@@ -26,8 +26,6 @@ theorem fifthZero {u : ℕ} (hu : u = 16 ∨ u = 32 ∨ u = 64) :
     digit 272 0 (fifthData u) = 0 := by
   rcases hu with rfl|rfl|rfl <;> decide +kernel
 
-#print axioms fifthTable
-#print axioms fifthZero
 end LoadFamily
 end Prefix
 end

@@ -13,7 +13,6 @@ open OrbitLimits
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 namespace Stem.D1
 
-
 open Layout LateCount.Full.Alive LateCount.Full.Alive.Prefix
 variable {q : ℕ} {j : Fin 44}
 
@@ -65,7 +64,6 @@ theorem finalStored (k : Fin 3) (a : RouteCase q j) (u : Finset (Fin q))
     · simp [waiting_done] at wait
   exact storedBound (idle i h) (hit i) _
 
-#print axioms finalStored
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

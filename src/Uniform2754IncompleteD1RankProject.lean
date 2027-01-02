@@ -77,7 +77,6 @@ theorem projectKeyEq (d n x : ℕ) :
     · simpa [h,projected] using q.trans (p.cons _)
     · simpa [Nat.beq_eq,h,e] using r
 
-#print axioms projectKeyEq
 end LoadFamily
 end Prefix
 end

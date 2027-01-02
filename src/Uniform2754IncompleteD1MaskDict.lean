@@ -361,5 +361,4 @@ def maskDict : ℕ → ℕ → List Marks
 
 theorem maskRoot : maskDict 0 0 = [{}] := by decide +kernel
 
-#print axioms maskRoot
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.LoadFamily

@@ -67,9 +67,6 @@ theorem pinBound (P : Ticket → Prop) (H : Conditions n) (x : Ticket)
     refine bound.trans (le_of_eq ?_)
     ring
 
-#print axioms pinBound
-#print axioms spentPos
-#print axioms releasedNN
 end LoadFamily
 end Prefix
 end

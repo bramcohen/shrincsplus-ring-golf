@@ -53,8 +53,6 @@ theorem pairRate (inv : Inventory r t s B d) (a b : Bool) :
   rw [←restSize inv hi b]
   exact pool_rates inv (erase_subset _ _) _ _
 
-#print axioms candidate_iff
-#print axioms pairRate
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

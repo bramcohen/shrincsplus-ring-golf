@@ -26,7 +26,6 @@ theorem fourthChecked {u data : ℕ} (hu : u = 16 ∨ u = 32 ∨ u = 64)
     exact ceilDiv_bound _ (by positivity)
   simp
 
-#print axioms fourthChecked
 end LoadFamily
 end Prefix
 end

@@ -64,8 +64,6 @@ theorem lanesScale (ok : ClassLanes w x u f) (m : ℕ) :
   rw [each]
   split <;> simp
 
-#print axioms lanesAdd
-#print axioms lanesScale
 end LoadFamily
 end Prefix
 end

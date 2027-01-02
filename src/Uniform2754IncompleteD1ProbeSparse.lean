@@ -41,7 +41,6 @@ theorem sparseProbeEq (r : Row) (t k h a : ℕ) (test : Check) (w cols x i : ℕ
   intro l hl
   rw [probeShortRateEq _ _ _ _ _ _ _ _ (dictLength (Nat.mod_lt _ (by decide)) ha (mem_range.mp hl))]
 
-#print axioms sparseProbeEq
 end LoadFamily
 end Prefix
 end

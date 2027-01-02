@@ -54,7 +54,6 @@ theorem seedChecked (u : ℕ) : seedCheck u (seedLoads u) = true := by
 theorem seedLoaded {r : Row} (mem : r.lanes ∈ seedLoads r.width) : seedFits r 448 = true :=
   List.all_eq_true.mp (seedChecked r.width) _ mem
 
-#print axioms seedLoaded
 end LoadFamily
 end Prefix
 end

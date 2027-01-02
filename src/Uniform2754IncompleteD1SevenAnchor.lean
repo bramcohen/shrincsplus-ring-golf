@@ -31,7 +31,6 @@ theorem sevenChecked {u w : ℕ} {book : SevenBook}
     ring
   simp [good]
 
-#print axioms sevenChecked
 end LoadFamily
 end Prefix
 end

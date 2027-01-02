@@ -45,7 +45,6 @@ theorem quietReward {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64)
     List.sum_nil,add_zero]
   rfl
 
-#print axioms quietReward
 end LoadFamily
 end Prefix
 end

@@ -63,5 +63,4 @@ theorem scatterShiftDigit (w n bits down up x d : ℕ) :
   intro j _
   rw [if_neg (by omega)]
 
-#print axioms scatterShiftDigit
 end Uniform2754.D1.Fresh

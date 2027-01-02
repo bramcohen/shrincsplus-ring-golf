@@ -51,7 +51,6 @@ theorem LiveFrame.storedNext (le : t ≤ j.val) (p : h.requiresMove a c x y b)
   exact chosenRelease (x:=dummy x'.1) (y:=fun i => dummy (y' i).1) (tr:=b')
     rel (h.dummyHit a c p hit i) le mem disc big awardEq
 
-#print axioms LiveFrame.storedNext
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

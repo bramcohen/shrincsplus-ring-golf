@@ -57,7 +57,6 @@ theorem moveCap {r : Row} {t i base mode : ℕ} {s : State} {v : Move}
   obtain ⟨a,_,h⟩ := List.mem_flatMap.mp direct
   exact activationCap h
 
-#print axioms moveCap
 end LoadFamily
 end Prefix
 end

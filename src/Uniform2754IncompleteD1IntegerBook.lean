@@ -45,7 +45,6 @@ def momentWord (i : Fin 28) (A : ℚ≥0) (a : ℕ) (cost : ℕ × ℕ → ℕ) 
     MomentFields i j k A a :=
   ⟨B.price,cost,w,scale,pos,room,fun z _ => B.checked z,round,fields⟩
 
-#print axioms momentWord
 end IntegerBook
 end Stem.D1
 end

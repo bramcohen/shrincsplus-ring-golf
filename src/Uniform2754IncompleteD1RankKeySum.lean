@@ -56,7 +56,6 @@ theorem numericQuoteEq {b : ℕ} (hb : b ≤ 2) (key : ℕ) :
   rw [e,if_neg (by simpa [Nat.beq_eq] using h)]
   rfl
 
-#print axioms numericQuoteEq
 end LoadFamily
 end Prefix
 end

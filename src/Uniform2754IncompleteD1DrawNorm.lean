@@ -26,5 +26,4 @@ theorem drawNorm {w q n d c b x : ℕ} (small : q ≤ 28) (pad : b+10 ≤ w)
       slotNorm,slotNorm,mul_left_comm]
   exact mul_zero _
 
-#print axioms drawNorm
 end Uniform2754.D1.Fresh

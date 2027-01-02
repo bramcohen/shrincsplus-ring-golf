@@ -34,7 +34,6 @@ theorem youngScalar (q c a w d D n : ℕ) (z : ℕ × ℕ) (hd : d ≤ 132) :
     field_simp
   simp [h]
 
-#print axioms youngScalar
 end LoadFamily
 end Prefix
 end

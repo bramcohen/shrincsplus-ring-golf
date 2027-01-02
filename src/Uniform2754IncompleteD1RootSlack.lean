@@ -57,7 +57,6 @@ theorem trimRoot {n : ℕ} (hn : 0 < n) {x : ℚ≥0} (hx : Large x) :
   unfold Terminal.tier
   split_ifs <;> decide
 
-#print axioms trimRoot
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

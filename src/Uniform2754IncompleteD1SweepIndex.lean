@@ -63,8 +63,6 @@ theorem hitIff {d l y i : ℤ} (pos : 0 ≤ l) (lo : l ≤ i) (hi : i < y+d) (z 
   · rename_i off
     simp [off]
 
-#print axioms next
-#print axioms hitIff
 end SweepIndex
 end Stem.D1
 end

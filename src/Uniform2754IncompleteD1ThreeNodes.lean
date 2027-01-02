@@ -46,7 +46,6 @@ theorem ThreeNodes.chordBound {g : ℤ} {b : ℕ} {gap : ℤ} {c r : ℕ} {need 
   · exact seven
   · exact h.eight
 
-#print axioms ThreeNodes.chordBound
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

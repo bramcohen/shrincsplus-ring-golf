@@ -41,5 +41,4 @@ theorem columnEq (n t a : ℕ) (ht : t < 4) :
   rw [column,extractLowEq _ _ _ (by decide)]
   exact same fun i _ => field a i t ht
 
-#print axioms columnEq
 end Uniform2754.SideEval.Wide.RankColumn

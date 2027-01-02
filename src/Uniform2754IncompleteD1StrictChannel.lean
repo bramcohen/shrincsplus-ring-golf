@@ -33,7 +33,6 @@ theorem partialAt (k : ℕ) {f g : ℕ → ℚ} (h : ∀ j < k, f j = g j) :
     partialBinomial k f = partialBinomial k g := by
   exact sum_congr rfl fun j hj => congrArg ((k.choose j:ℚ) * ·) (h j (mem_range.mp hj))
 
-#print axioms partialChannel
 end LoadFamily
 end Prefix
 end

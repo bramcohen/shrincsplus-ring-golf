@@ -73,7 +73,6 @@ theorem countLimit (b fail : ℕ) (ms : List ℕ) :
   change _ ≤ 16 * N
   omega
 
-#print axioms countLimit
 end LoadFamily
 end Prefix
 end

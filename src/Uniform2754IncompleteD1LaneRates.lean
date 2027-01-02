@@ -52,8 +52,6 @@ theorem pairRatio (r : Row) (s : State) (q : ℕ) (a b : Bool) :
   cases a <;> cases b <;>
     simp [State.slots,atLoad, _root_.Uniform2754.D1.Fresh.draw,secondSlots,pairFactor,Nat.descFactorial_succ,mul_comm]
 
-#print axioms totalFlat
-#print axioms pairRatio
 end LoadFamily
 end Prefix
 end

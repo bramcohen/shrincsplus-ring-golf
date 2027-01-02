@@ -34,7 +34,6 @@ theorem cachedQuoteEq (t : ℕ) (last : Bool) (ms : List ℕ) :
 
 def quoteKey (b key : ℕ) := cachedQuote b (key%16) (decodeMasks 7 (key/16))
 
-#print axioms cachedQuoteEq
 end LoadFamily
 end Prefix
 end

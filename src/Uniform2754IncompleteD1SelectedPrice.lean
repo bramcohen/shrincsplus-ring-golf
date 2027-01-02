@@ -33,5 +33,4 @@ theorem selectedPopulation {I : Type} {s : Finset I} {w : I → Term}
   rw [←populationFactor ok]
   exact checked a ha ca
 
-#print axioms selectedPopulation
 end Uniform2754.D1.Fresh

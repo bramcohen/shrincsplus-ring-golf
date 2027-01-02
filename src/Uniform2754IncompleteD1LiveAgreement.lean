@@ -46,8 +46,6 @@ theorem LiveFrame.recover (p : h.requiresMove a c x y b)
     h.requiresMove a c x' y' b' :=
   childRecover p pos holds (h.site p.1.2.1.1 holds.1.1 t le_rfl)
 
-#print axioms LiveFrame.sameNext
-#print axioms LiveFrame.recover
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

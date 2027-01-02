@@ -58,6 +58,5 @@ theorem checkedRead {b k n w x t : ℕ} {p : ℕ → Scatter} {routes : ℕ → 
   intro j hj
   rw [checkedMatrix hb room ok (mem_range.mp hj)]
 
-#print axioms checkedRead
 end Scatter
 end Uniform2754.D1.Fresh

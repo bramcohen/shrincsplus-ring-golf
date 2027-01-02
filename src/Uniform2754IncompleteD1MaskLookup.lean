@@ -49,7 +49,6 @@ theorem payment {w x b : ℕ} (hw : 0 < w) (hb : b ≤ w) (src : _root_.Uniform2
   apply congrArg List.sum
   exact List.map_congr_left (lookup j (mem_range.mp hj) z)
 
-#print axioms payment
 end MaskLookup
 end LoadFamily
 end Prefix

@@ -26,5 +26,4 @@ theorem fullSound {q w s r t a b x : ℕ} {cost : ℕ × ℕ → ℕ}
   rw [funext hp,classFoldEq,classFoldEq]
   exact ⟨ok.1,auditSound ht hb hr ha ok.2⟩
 
-#print axioms fullSound
 end Uniform2754.D1.Fresh

@@ -35,5 +35,4 @@ theorem startIncoming {q u k j : ℕ} (hq : q ≤ 28) (hu : u = 16 ∨ u = 32 �
     _ = _ := by
       rw [mul_right_comm (2^k) (firstMass _ _ _ _),←pow_add,Nat.add_sub_of_le (by omega : k ≤ 176)]
 
-#print axioms startIncoming
 end Uniform2754.SideEval.Wide.Thinning

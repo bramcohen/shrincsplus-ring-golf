@@ -47,7 +47,6 @@ theorem agreeNext (legal : Legal k x y b) (law : Legal k x' y' b')
     exact mem_union.mpr (.inr hi)
   rw [observed_next,observed_next,touch,dates]
 
-#print axioms agreeNext
 end LoadFamily
 end Prefix
 end

@@ -35,6 +35,4 @@ theorem transfer (u : ℚ) (q Q k c : ℕ) (hk : k ≤ c) (hc : c ≤ Q) :
     basis u q k * ratio q Q k c * ((Q-k).descFactorial (c-k) : ℚ) = basis u q c := by
   rw [mul_assoc,ratio_apply _ _ _ _ hc,←reset _ _ _ _ hk]
 
-#print axioms ratio_extend
-#print axioms transfer
 end Uniform2754.D1.Fresh

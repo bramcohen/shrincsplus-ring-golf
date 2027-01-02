@@ -42,7 +42,6 @@ theorem eighthRowEq (r : Row) : eighthRow r = laneSeven r := by
   funext w s
   simp only [eighthRow,eq,fastLastFold,laneFold]
 
-#print axioms eighthRowEq
 end LoadFamily
 end Prefix
 end

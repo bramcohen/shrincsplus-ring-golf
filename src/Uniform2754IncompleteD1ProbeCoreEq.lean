@@ -21,7 +21,6 @@ theorem fastProbeDot (r : Row) (t k h a : ℕ) (test : Check) (w cols x i : ℕ)
     fastProbe r t k h a test w cols x i = probeDot r t k h a test w cols x i := by
   rw [fastProbeEq,sparseProbeEq _ _ _ _ _ _ _ _ _ _ ha]
 
-#print axioms fastProbeDot
 end LoadFamily
 end Prefix
 end

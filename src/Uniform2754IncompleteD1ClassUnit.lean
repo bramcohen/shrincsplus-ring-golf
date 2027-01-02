@@ -41,7 +41,6 @@ theorem lanesUnit (w h : ℕ) (small : h < 4) :
   rw [digitOneBit ok,if_neg (by omega : 4*a+i ≠ h)]
   simp
 
-#print axioms lanesUnit
 end LoadFamily
 end Prefix
 end

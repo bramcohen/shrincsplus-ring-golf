@@ -39,7 +39,6 @@ theorem seedIdleSum {r : Row} {b w : ℕ} (ok : seedFits r b = true)
   exact congrArg (· / (2:ℚ)^28) (seedSplit ok hq pad (Nat.le_of_lt_succ (mem_range.mp hj)) hc
     (fun bit => f (quietState c j bit [])))
 
-#print axioms seedIdleSum
 end LoadFamily
 end Prefix
 end

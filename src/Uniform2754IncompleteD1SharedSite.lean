@@ -36,7 +36,6 @@ theorem LiveFrame.targets (v : LiveFrame k j z t u) {c : Bool}
   have dir : (Event.path k x).dir t = (Event.path k y).dir t := hx.2.trans hy.2.symm
   simp only [directSite,LateCount.Full.Alive.Prefix.pairSite,Sibling,dir,v.site hx.1 hy.1 t le_rfl,and_self]
 
-#print axioms LiveFrame.targets
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

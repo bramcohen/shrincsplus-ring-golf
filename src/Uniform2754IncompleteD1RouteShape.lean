@@ -31,7 +31,6 @@ theorem dictLength {phase a i : ℕ} (hp : phase < 4) (ha : a ≤ activeLimit ph
     simp [List.getD,hi]
   exact beq_iff_eq.mp (List.all_eq_true.mp (dictShape hp ha) _ mem)
 
-#print axioms dictLength
 end LoadFamily
 end Prefix
 end

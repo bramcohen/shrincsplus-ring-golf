@@ -48,8 +48,6 @@ theorem doublePhysical (h : atTime tr t = some (.inr p)) (pend : s.pending = que
         (flag (p bit)) (flag (p (!bit))) := by
   simp [physicalMove,paired,decision,addedAt,h,←pend,descriptor,joined,doubleMove]
 
-#print axioms directPhysical
-#print axioms doublePhysical
 end LoadFamily
 end Prefix
 end

@@ -33,6 +33,4 @@ theorem auditSound {w q p s r t a b x : ℕ} {R A : ℚ}
     div_le_iff₀ (by positivity),div_le_iff₀ (by positivity),mul_right_comm _ (b : ℚ)]
   exact_mod_cast h
 
-#print axioms auditAt
-#print axioms auditSound
 end Uniform2754.D1.Fresh

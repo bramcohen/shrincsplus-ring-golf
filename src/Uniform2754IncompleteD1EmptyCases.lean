@@ -21,6 +21,5 @@ def emptyCases : List (Fin 28 × Fin 44 × Fin 3) :=
 
 theorem casesChecked : ∀ x ∈ emptyCases, emptyRow x.1 x.2.1 x.2.2 := by decide +kernel
 
-#print axioms casesChecked
 end Stem.D1
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

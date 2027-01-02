@@ -50,7 +50,6 @@ theorem eighthEndEq {r : Row} (hl : r.last = 8) (z : ℕ × ℕ) :
     field_simp
   simp
 
-#print axioms eighthEndEq
 end LoadFamily
 end Prefix
 end

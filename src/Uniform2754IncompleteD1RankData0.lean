@@ -16,5 +16,4 @@ theorem rankLookup0 (i m : Nat) (hi : i < wordCount 0) (hm : m < 16) :
     lookup packedRank0 i m = below 0 (_root_.Alias29.Alphabet.word (alphabet 0) i) m :=
   lookupEq rankTable0 i m hi hm
 
-#print axioms rankLookup0
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.LoadFamily

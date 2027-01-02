@@ -60,5 +60,4 @@ theorem discountSlots (states : ℕ → State)
       (done _).mpr ⟨t,(slot_late r a b).1,by omega,by omega,.inl (mem_filter.mp ht).2.1⟩⟩
   exact (card_image_of_injOn inj).symm.le.trans ((card_le_card sub).trans (slotsBound s))
 
-#print axioms discountSlots
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

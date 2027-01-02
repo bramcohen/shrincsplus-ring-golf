@@ -44,7 +44,6 @@ theorem emptyCovered (book : hasPrices) {i : Fin 28} {j : Fin 44} {k : Fin 3}
 theorem nine (book : hasPrices) : ∀ x ∈ emptyCases, Covered book x.1 x.2.1 x.2.2 :=
   fun x hx => emptyCovered book (casesChecked x hx)
 
-#print axioms nine
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

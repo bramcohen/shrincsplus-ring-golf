@@ -52,5 +52,4 @@ theorem survivorRead {w n k b x : ℕ} (pad : k+b ≤ w) (src : Below w (2^b) x)
     (fun i => (cap i).trans_le (Nat.pow_le_pow_right (by decide) pad))]
   exact ⟨rfl,cap d⟩
 
-#print axioms survivorRead
 end Uniform2754.D1.Fresh

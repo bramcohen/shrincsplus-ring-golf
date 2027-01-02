@@ -24,7 +24,6 @@ def seedRows (r : Row) :=
   (List.range (r.lanes+1)).flatMap fun c =>
     (List.range (r.lanes+1)).flatMap (seedEntry r c)
 
-#print axioms seedRows
 end LoadFamily
 end Prefix
 end

@@ -34,7 +34,6 @@ theorem eighthPackEq (r : Row) (w : ℕ) :
     LaneValue w (eighthPack r w) (eighthPack r 0) (eighthKernel r) :=
   laneFoldEq (laneFoldEq (laneFoldEq (eighthLastEq r w) r 7) r 6) r 5
 
-#print axioms eighthPackEq
 end LoadFamily
 end Prefix
 end

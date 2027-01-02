@@ -51,7 +51,6 @@ theorem recoverTurn (ready : readyPair k t H K p) (h : Event.turn x' t = Event.t
     simp only [realized]
     rw [eq,h,left,right]
 
-#print axioms recoverTurn
 end LoadFamily
 end Prefix
 end

@@ -70,7 +70,4 @@ theorem Factors.list {I : Type} (l : List I) (v : I → ℕ → ℚ)
     simp only [List.map_cons,List.sum_cons]
     exact (h x (by simp)).add (ih fun i hi => h i (List.mem_cons_of_mem _ hi))
 
-#print axioms Factors.release
-#print axioms Factors.advance
-#print axioms Factors.list
 end Uniform2754.D1.Fresh

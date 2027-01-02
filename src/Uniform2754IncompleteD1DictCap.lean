@@ -36,8 +36,6 @@ theorem rateCapacity {n b w : ℕ} (hn : n ≤ 89) (hw : b + 65 ≤ w) :
     _ = 2^(b+65) := (Nat.pow_add _ _ _).symm
     _ ≤ _ := Nat.pow_le_pow_right (by decide) hw
 
-#print axioms dictCap
-#print axioms rateCapacity
 end LoadFamily
 end Prefix
 end

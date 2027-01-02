@@ -62,8 +62,5 @@ def install (monoRoot : ∀ n, Monotone (R.up n)) (rho : ℕ → ℚ≥0) (fallb
     rw [if_neg ha]
     exact fallback.checked b a e hb he
 
-#print axioms install
-#print axioms price_le
-#print axioms shared
 end
 end Uniform2754.IncompleteRows.EndBands2752

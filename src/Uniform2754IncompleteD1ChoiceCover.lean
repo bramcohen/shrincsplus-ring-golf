@@ -59,7 +59,6 @@ theorem choiceCover (inv : Inventory r t s B d) (nn : 0 ≤ w)
   exact activationCover price m i next a direct (fun eq age b =>
     doubleCover price m next a b inv nn (fun l o => D (.pair l o)) (two ne eq a b age))
 
-#print axioms choiceCover
 end LoadFamily
 end Prefix
 end

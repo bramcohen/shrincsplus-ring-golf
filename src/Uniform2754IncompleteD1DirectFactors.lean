@@ -59,7 +59,6 @@ theorem directFactor (h : represents r c F) (flat : uniformAt r t s)
   intro q _
   rw [directPart,if_neg (show ¬oldEnough (atLoad r q) t a 9 = true from age)]
 
-#print axioms directFactor
 end LoadFamily
 end Prefix
 end

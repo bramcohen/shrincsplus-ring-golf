@@ -41,6 +41,5 @@ theorem scatterPay {b k n w x t : ℕ} {p : ℕ → Scatter} {routes : ℕ → L
   intro d _
   rw [←mul_assoc,mul_comm (digit w j x : ℚ)]
 
-#print axioms scatterPay
 end Scatter
 end Uniform2754.D1.Fresh

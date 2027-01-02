@@ -58,9 +58,6 @@ theorem eventLanes (m : matchesChoice k t x y b c) :
     ext i
     cases Event.turn x t <;> simp [affected,or_comm]
 
-#print axioms pinsFixed
-#print axioms pinsOff
-#print axioms eventLanes
 end LoadFamily
 end Prefix
 end

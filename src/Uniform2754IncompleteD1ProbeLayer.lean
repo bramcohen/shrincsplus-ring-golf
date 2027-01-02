@@ -53,7 +53,6 @@ theorem probeLayer {r : Row} {t : ℕ} (op : closing r t = false)
     (probeOut r t f s h n ms mass) (fun v mem _ => probeOutEq op cl f s h j n ms mass v mem)
   simpa only [beq_eq_false_iff_ne.mpr early,Bool.false_and,Bool.false_eq_true,if_false] using eq
 
-#print axioms probeLayer
 end LoadFamily
 end Prefix
 end

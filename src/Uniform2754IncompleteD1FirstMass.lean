@@ -54,9 +54,6 @@ theorem firstStepEq {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64) (last : 0
   apply sum_congr rfl
   exact fun j _ => congrArg ((k.choose j : ℚ) * ·) (earlyReward lo hi last f k j)
 
-#print axioms firstRatio
-#print axioms firstStepEq
-
 def firstEval (r : Row) (f : State → ℚ) :=
   (∑ k ∈ range (r.lanes+1), ∑ j ∈ range (k+1),
     (firstPaid r k j : ℚ) * f (firstTarget r k j)) / r.lanes.factorial
@@ -90,7 +87,6 @@ theorem firstPass {r : Row} (hq : r.lanes ≤ 28) (hu : r.width = 16 ∨ r.width
       (Nat.le_of_lt_succ (mem_range.mp hj)) h) (nn (firstTarget r k j)))
   ring
 
-#print axioms firstPass
 end LoadFamily
 end Prefix
 end

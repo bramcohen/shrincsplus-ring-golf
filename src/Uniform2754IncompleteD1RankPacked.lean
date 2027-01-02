@@ -43,7 +43,6 @@ theorem packedCostEq (b : ℕ) (ms : List ℕ) : packedCost b ms = maskCost b ms
     exact of_decide_eq_true (List.all_eq_true.mp h.2 _ (List.mem_filter.mp (p.mem_iff.mp hm)).1)
   rfl
 
-#print axioms packedCostEq
 end LoadFamily
 end Prefix
 end

@@ -13,15 +13,11 @@ def route2_0_skip_4_0 : RouteAudit :=
 
 theorem route2_0_skip_4_0_ok : route2_0_skip_4_0.valid = true := by decide +kernel
 
-#print axioms route2_0_skip_4_0_ok
-
 def route2_0_join_4_0 : RouteAudit :=
   ⟨maskDict 2 0, maskDict 3 1, 2, 4, 0, .join,
     [⟨127,0,46,1⟩,⟨128,0,48,1⟩]⟩
 
 theorem route2_0_join_4_0_ok : route2_0_join_4_0.valid = true := by decide +kernel
-
-#print axioms route2_0_join_4_0_ok
 
 def route2_0_leave_4_0 : RouteAudit :=
   ⟨maskDict 2 0, maskDict 3 0, 2, 4, 0, .leave,
@@ -29,15 +25,11 @@ def route2_0_leave_4_0 : RouteAudit :=
 
 theorem route2_0_leave_4_0_ok : route2_0_leave_4_0.valid = true := by decide +kernel
 
-#print axioms route2_0_leave_4_0_ok
-
 def route2_0_old_0_0 : RouteAudit :=
   ⟨maskDict 2 0, maskDict 3 0, 2, 0, 0, .old,
     [⟨31,0,0,1⟩,⟨32,0,2,1⟩,⟨64,0,4,1⟩,⟨128,0,10,1⟩]⟩
 
 theorem route2_0_old_0_0_ok : route2_0_old_0_0.valid = true := by decide +kernel
-
-#print axioms route2_0_old_0_0_ok
 
 def route2_0_old_1_0 : RouteAudit :=
   ⟨maskDict 2 0, maskDict 3 1, 2, 1, 0, .old,
@@ -45,22 +37,16 @@ def route2_0_old_1_0 : RouteAudit :=
 
 theorem route2_0_old_1_0_ok : route2_0_old_1_0.valid = true := by decide +kernel
 
-#print axioms route2_0_old_1_0_ok
-
 def route2_0_old_2_0 : RouteAudit :=
   ⟨maskDict 2 0, maskDict 3 2, 2, 2, 0, .old,
     [⟨255,0,59,1⟩]⟩
 
 theorem route2_0_old_2_0_ok : route2_0_old_2_0.valid = true := by decide +kernel
 
-#print axioms route2_0_old_2_0_ok
-
 def route2_0_old_3_0 : RouteAudit :=
   ⟨maskDict 2 0, maskDict 3 3, 2, 3, 0, .old,
     [⟨255,0,36,1⟩]⟩
 
 theorem route2_0_old_3_0_ok : route2_0_old_3_0.valid = true := by decide +kernel
-
-#print axioms route2_0_old_3_0_ok
 
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.LoadFamily

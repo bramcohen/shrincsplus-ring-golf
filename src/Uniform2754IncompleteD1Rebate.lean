@@ -79,8 +79,6 @@ theorem decodedRelease (k : Fin 3) (j : ℕ) (x : Ticket) (y : Bucket q) (r : Fi
   intro a
   split_ifs <;> positivity
 
-#print axioms decodedRelease
-
 def firstDate (j : ℕ) := j/4*4 - (if j%4 < 2 then 12 else 8)
 
 theorem baseWindow (j r : ℕ) :
@@ -125,7 +123,6 @@ theorem baseSummary (j : ℕ) (r : Fin q → ℕ) (s : Finset (Fin q))
     card_sdiff_of_subset (subset_univ _),card_univ,Fintype.card_fin,card_empty]
   rfl
 
-#print axioms baseSummary
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

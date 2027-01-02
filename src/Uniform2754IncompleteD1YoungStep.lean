@@ -53,7 +53,6 @@ theorem youngStepEq {r : Row} {z : ℕ × ℕ} {t k D : ℕ} {f : State → ℚ}
   exact youngReward hl ht small ih s flags group (quietMarks s m)
     (show m.active.length ≤ j+m.active.length by omega) (by omega) hi v mem
 
-#print axioms youngStepEq
 end LoadFamily
 end Prefix
 end

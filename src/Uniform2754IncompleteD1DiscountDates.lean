@@ -93,8 +93,6 @@ theorem discountedCase (k : Fin 3) (a : RouteCase q j)
   obtain ⟨s,sub,card,hi,hit⟩ := rebateWitness k a legal states seen
   exact ⟨s,sub,card,hit,fun d => padRebate k a s sub _ hi (min_le_left _ _) d⟩
 
-#print axioms discountedCase
-#print axioms rebateWitness
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

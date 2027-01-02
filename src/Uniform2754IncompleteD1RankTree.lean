@@ -41,5 +41,4 @@ theorem auditEq {f : ℕ → ℕ} {w d start n x : ℕ}
         ←pow_add,←Nat.add_mul,Nat.add_sub_of_le (by omega : n/2 ≤ i)] at h
       exact h
 
-#print axioms auditEq
 end Uniform2754.SideEval.Wide.RankColumn

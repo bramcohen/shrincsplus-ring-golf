@@ -44,8 +44,6 @@ theorem balance (pos : ∀ i, 1 ≤ F i) (ne : ∀ l o, c = .pair l o → l ≠ 
   rw [←eq,updatedFees,turnDiscount,choiceBalance _ _ _ _ ne,payment,←mul_assoc]
   exact mul_le_mul_of_nonneg_right cap (releasedNN _ _ _ _)
 
-#print axioms balance
-#print axioms updatedOff
 end LoadFamily
 end Prefix
 end

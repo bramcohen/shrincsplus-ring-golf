@@ -42,7 +42,6 @@ theorem maskBatch (p : Price) (r : Row) (t : ℕ) (f : State → ℚ) (s : State
     intro i _
     exact mul_left_comm _ _ _
 
-#print axioms maskBatch
 end LoadFamily
 end Prefix
 end

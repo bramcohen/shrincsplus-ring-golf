@@ -40,7 +40,6 @@ theorem groupBound (short : j.val ≤ 27) (q : ℕ) (hq : q ≤ 28)
     groupMass k j q z ≤ selectedPrice (Event.width k) z.1 q (plan j k) (B.price z) :=
   (B.classBound short z).bound hq hz
 
-#print axioms groupBound
 end ForwardBook
 end Stem.D1
 end

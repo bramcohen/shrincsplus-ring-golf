@@ -43,7 +43,6 @@ theorem openLayer {r : Row} {t : ℕ} (op : closing r t = false)
   by_contra ne
   exact oldRequires early (by dsimp [s] at *; omega) move old
 
-#print axioms openLayer
 end LoadFamily
 end Prefix
 end

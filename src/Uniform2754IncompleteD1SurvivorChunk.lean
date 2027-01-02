@@ -46,7 +46,6 @@ theorem countListEq {w k b count : ℕ} (pad : k+b ≤ w) (le : k ≤ count)
     rw [Parcel.expandEq pad le ph f p (src p List.mem_cons_self),
       ih (fun q h => src q (List.mem_cons_of_mem _ h))]
 
-#print axioms countListEq
 end LoadFamily
 end Prefix
 end

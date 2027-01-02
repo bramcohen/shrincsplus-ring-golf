@@ -46,5 +46,4 @@ theorem thinRead {w n k b x : ℕ} (pad : k+b+1 ≤ w) (src : Below w (2^b) x) :
   rw [if_neg (by omega),if_pos (by omega),Uniform2754.SideEval.Wide.digitHigh
     (Nat.mod_lt _ (by positivity)) (by omega),Nat.choose_eq_zero_of_lt gt,zero_mul,zero_add]
 
-#print axioms thinRead
 end Uniform2754.D1.Fresh

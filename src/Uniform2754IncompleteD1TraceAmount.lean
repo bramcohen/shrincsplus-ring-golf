@@ -41,7 +41,6 @@ theorem momentTrace (j : Fin 44) (k : Fin 3) (i : Fin 28) (d : ℕ) :
   rw [historyMoment,←historySum]
   exact mul_le_mul_of_nonneg_right (rawTrace j k _ d) (pow_nonneg (scalePositive k j).le d)
 
-#print axioms momentTrace
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

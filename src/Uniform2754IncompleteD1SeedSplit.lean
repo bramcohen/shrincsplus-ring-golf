@@ -46,7 +46,6 @@ theorem seedSplit {r : Row} {b w : ℕ} (ok : seedFits r b = true)
   have zero (k : ℕ) : quietBit 4 k 0 j = 0 := if_neg (by omega : ¬(j = k ∧ k ≤ 3))
   simp only [x,zero,seedDiag,if_neg small,Nat.cast_zero,zero_mul,sub_zero,add_zero]
 
-#print axioms seedSplit
 end LoadFamily
 end Prefix
 end

@@ -31,7 +31,6 @@ theorem rootBound (price : Price) (r : Row) (z : ℕ × ℕ)
   rw [←eq q h]
   exact rootMono _ (familyLe price r z (r.last+1) q)
 
-#print axioms rootBound
 end LoadFamily
 end Prefix
 end

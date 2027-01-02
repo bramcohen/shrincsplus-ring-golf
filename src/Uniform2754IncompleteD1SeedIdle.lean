@@ -29,7 +29,6 @@ theorem seedIdleTerm {r : Row} {b w : ℕ} (ok : seedFits r b = true)
   rw [pow]
   field_simp
 
-#print axioms seedIdleTerm
 end LoadFamily
 end Prefix
 end

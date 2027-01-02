@@ -48,7 +48,6 @@ theorem splitTotal (lo : 1 ≤ q) :
   simp only [splitLength p M lo,sum_add_distrib,byCount,areaTotal]
   rw [sum_comm]
 
-#print axioms splitTotal
 end Bill
 end Stem.D1
 end

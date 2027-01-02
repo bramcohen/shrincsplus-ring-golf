@@ -31,8 +31,4 @@ theorem ampPooled (i : Fin 28) (k : Fin 3) :
 theorem shortRateExact : ∀ k : Fin 3, degreeScale k.val 2 / 2048 =
     (↑(16*2^k.val : ℕ) : ℚ) / (↑(2048*(16*2^k.val-1) : ℕ) : ℚ) := by decide +kernel
 
-#print axioms ampDenPos
-#print axioms ampExact
-#print axioms ampPooled
-#print axioms shortRateExact
 end Uniform2754.D1.Fresh

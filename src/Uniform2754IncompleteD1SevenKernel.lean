@@ -30,7 +30,6 @@ def youngStep (r : Row) (t : ℕ) (g : State → ℕ → ℕ) (s : State) (a : �
 
 def sevenKernel (r : Row) := youngStep r 5 (youngStep r 6 (sevenEnd r))
 
-#print axioms sevenKernel
 end LoadFamily
 end Prefix
 end

@@ -53,8 +53,6 @@ theorem doubleSum (inv : Inventory r t s B d) (nn : ∀ z, 0 ≤ f z)
   apply div_le_div_of_nonneg_right _ (by positivity)
   exact_mod_cast pairRate inv a b
 
-#print axioms directSum
-#print axioms doubleSum
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

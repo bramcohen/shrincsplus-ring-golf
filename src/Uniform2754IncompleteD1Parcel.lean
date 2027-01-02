@@ -43,7 +43,6 @@ theorem openParcelEq (r : Row) (t : ℕ) (s : State) (a h j w x : ℕ) (v : Move
         ((v.weight : ℚ) / 2^v.shift * openOut r t f s a h w x v) := by
   exact factorShift le _ _ (openOut r t f s a h w x v)
 
-#print axioms openParcelEq
 end LoadFamily
 end Prefix
 end

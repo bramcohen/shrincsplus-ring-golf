@@ -50,8 +50,6 @@ theorem pairCovers {i o : Fin n} (ne : i ≠ o) {y : Fin n → Ticket} (h : hist
   · simp
   · simp [Ne.symm ne]
 
-#print axioms pairBudget
-#print axioms pairCovers
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

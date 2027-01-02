@@ -67,7 +67,6 @@ def runReady (r : Row) (w b : ℕ) : ℕ → List PackedRow → Bool
   | n+1, xs => dateReady r (r.last-n) w b xs &&
       runReady r w b n (dateRows r (r.last-n) w xs)
 
-#print axioms runReady
 end LoadFamily
 end Prefix
 end

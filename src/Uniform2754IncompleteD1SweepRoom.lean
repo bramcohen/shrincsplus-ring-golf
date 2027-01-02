@@ -39,7 +39,6 @@ theorem roomChecked {w n k x y a : ℕ} (s : ℕ) (hw : 0 < w) (hk : k ≤ w)
     (size : 2^k + (2^k + a * 2^k) ≤ 2^w) : Room w s x a y :=
   roomOfBounds s ((guardIff hw hk).mp hx).2 ((guardIff hw hk).mp hy).2 size
 
-#print axioms roomChecked
 end SweepWord
 end Stem.D1
 end

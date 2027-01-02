@@ -45,7 +45,5 @@ theorem Covers.price (h : Covers M A q c x) (pos : 0 < A)
   rw [div_le_iff₀ (pow_pos hp d),div_mul_eq_mul_div,le_div_iff₀ pos]
   exact h p lo hi d (by have := mem_range.mp hd; omega)
 
-#print axioms Covers.step
-#print axioms Covers.price
 end
 end Uniform2754.D1.Packed

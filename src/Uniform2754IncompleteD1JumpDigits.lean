@@ -37,7 +37,6 @@ theorem jumpDigit {w d k b x n : ℕ} (pos : 0 < w) (hk : k ≤ 28)
   rw [jumpUnit w pos]
   split <;> simp
 
-#print axioms jumpDigit
 end LoadFamily
 end Prefix
 end

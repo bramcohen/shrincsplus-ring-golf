@@ -39,7 +39,6 @@ theorem youngMovesEq {t : ℕ} (ht : t < 8) (r : Row) (s : State) (i : ℕ)
   | cons m ms ih =>
     rw [List.flatMap_cons,List.flatMap_cons,List.sum_append,List.sum_append,ih,youngModeEq ht]
 
-#print axioms youngMovesEq
 end LoadFamily
 end Prefix
 end

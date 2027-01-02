@@ -36,7 +36,6 @@ theorem splitProduct (r : Row) (t q : ℕ) (s : ℕ → State) (m : ℕ → ℕ)
   exact mem_biUnion.mpr ⟨k,mem_range.mpr (Nat.lt_succ_of_le hk),
     List.mem_toFinset.mpr (List.mem_map.mpr ⟨v,hv,rfl⟩)⟩
 
-#print axioms splitProduct
 end LoadFamily
 end Prefix
 end

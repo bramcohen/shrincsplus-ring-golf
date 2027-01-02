@@ -68,9 +68,6 @@ theorem jumpReady {q u : ℕ} (hq : q ≤ 28) (hu : u = 16 ∨ u = 32 ∨ u = 64
     exact jump64
   exact jumpFitsRoom (jumpAllEq all q (Nat.lt_succ_of_le hq)) k (Nat.lt_succ_of_le hk)
 
-#print axioms jumpReady
-#print axioms jumpFitsRoom
-#print axioms jump16
 end LoadFamily
 end Prefix
 end

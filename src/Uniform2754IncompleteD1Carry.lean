@@ -14,7 +14,6 @@ open OrbitLimits
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 namespace Stem.D1
 
-
 open LateCount.Full.Alive LateCount.Full.Alive.Prefix
 variable {q j : ℕ} {k : Fin 3} {x : Ticket} {y : Fin q → Ticket} {tr : Trace q j}
 variable {r t fee : ℕ} {d : ℤ} {H : Ticket → Prop} {i : Fin q}
@@ -62,8 +61,6 @@ theorem carryStored {G : Fin q → Ticket → Prop} {cost : Fin q → ℕ}
   rw [observed_next,observedAt,if_neg idle]
   exact (old i (fun h => idle (mem_union.mpr (.inl h)))).weaken (fun h => carriedSet keep h)
 
-#print axioms carryStored
-#print axioms chosenRelease
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

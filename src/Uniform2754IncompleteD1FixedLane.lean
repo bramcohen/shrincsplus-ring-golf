@@ -39,8 +39,6 @@ theorem FixedAt.release (h : FixedAt k (t+1) H) (hit : H y)
   rw [h.same v y hv hit]
   exact site
 
-#print axioms FixedAt.direct
-#print axioms FixedAt.release
 end LoadFamily
 end Prefix
 end

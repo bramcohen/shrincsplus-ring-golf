@@ -42,7 +42,6 @@ def youngMoves (r : Row) (t : ℕ) (s : State) (i : ℕ) :=
 theorem youngCount (r : Row) (t : ℕ) (s : State) (i c : ℕ) :
     youngMoves r t {s with count := c} i = youngMoves r t s i := rfl
 
-#print axioms youngCount
 end LoadFamily
 end Prefix
 end

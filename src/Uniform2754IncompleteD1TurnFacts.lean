@@ -57,8 +57,6 @@ theorem turnFacts (e : Frame.Exposure k t u)
   rw [marks,←kept]
   rfl
 
-#print axioms turnFacts
-#print axioms turnCount
 end LoadFamily
 end Prefix
 end

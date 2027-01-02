@@ -271,6 +271,4 @@ theorem totalCells (charge : Fin 28 → Fin 44 → Fin 3 → ℚ)
     (∑ i, (∑ j, ∑ k, charge i j k) * 10^6) ≤ 50813 / 100 :=
   ofCells charge cells check fits
 
-#print axioms fits
-#print axioms totalCells
 end Uniform2754.D1

@@ -28,5 +28,4 @@ theorem estimateLe {q n shift x : ℕ} (hq : q ≤ 28) (hd : shift ≤ 176)
       2^shift * mass q (field 704 q (estimate q n shift x) i) j :=
   fastRowsLe hq (Nat.pow_le_pow_right (by decide) hd) ok hi hj
 
-#print axioms estimateLe
 end Uniform2754.SideEval.Wide.Thinning

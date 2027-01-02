@@ -48,7 +48,6 @@ theorem fits (lo : 1 ≤ q) (W : ℚ≥0) {a r b target : ℕ}
   refine (mul_le_mul_of_nonneg_right (p.scaled M lo W forest tail) zero_le).trans ?_
   exact_mod_cast budget
 
-#print axioms fits
 end Bill
 end Stem.D1
 end

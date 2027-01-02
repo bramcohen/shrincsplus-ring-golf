@@ -49,7 +49,6 @@ theorem routeNumberSpec {a k h : ℕ} (maxA : a ≤ 4) (le : a ≤ k) (keep : h 
       min_eq_right (by omega : 4 ≤ k)]
     omega
 
-#print axioms routeNumberSpec
 end LoadFamily
 end Prefix
 end

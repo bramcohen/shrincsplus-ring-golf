@@ -46,7 +46,6 @@ theorem closeLayer {r : Row} {t : ℕ} (cl : closing r t = true)
     (bound j (Nat.le_of_lt_succ (mem_range.mp hj)))]
   rfl
 
-#print axioms closeLayer
 end LoadFamily
 end Prefix
 end

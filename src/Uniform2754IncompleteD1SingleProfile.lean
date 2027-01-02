@@ -40,6 +40,4 @@ def singleAudit (u q data w r t a b x : ℕ) :=
   decide ((1 + singleSum u q data (fun _ => 1)) * 9^q < 2^w) &&
   auditDegrees w q (singleSum u q data (singleProfile q w)) (upperScale u q) r t a b x (q+1)
 
-#print axioms singleSumEq
-#print axioms singleRoomEq
 end Uniform2754.D1.Fresh

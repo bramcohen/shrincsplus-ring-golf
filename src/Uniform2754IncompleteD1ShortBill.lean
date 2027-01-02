@@ -63,7 +63,6 @@ theorem shortEvalEq {u q : ℕ} (hq : q ≤ 28) (z : ℕ × ℕ) :
     simp [shortBill,mem_range,ite_div]
   simp [shortBill,hb,Ne.symm hb]
 
-#print axioms shortEvalEq
 end LoadFamily
 end Prefix
 end

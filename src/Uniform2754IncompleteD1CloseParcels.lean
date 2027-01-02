@@ -48,7 +48,6 @@ theorem closedParcelsEq {r : Row} {t : ℕ} (cl : closing r t = true)
   intro v hv
   exact closedParcelEq cl s a j w x v f (by omega) (uniformShift cap hv)
 
-#print axioms closedParcelsEq
 end LoadFamily
 end Prefix
 end

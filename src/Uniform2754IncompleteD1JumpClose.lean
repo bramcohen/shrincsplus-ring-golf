@@ -53,7 +53,6 @@ theorem jumpClose {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64)
     ring
   rw [scalar]
 
-#print axioms jumpClose
 end LoadFamily
 end Prefix
 end

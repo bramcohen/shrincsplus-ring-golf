@@ -37,8 +37,6 @@ theorem anchoredMoments (k : Fin 3) (j : Fin 44) (short : j.val ≤ 27) (i : Fin
   anchorMoments k j i prices cost w scale hs room
     (fun z hz => anchoredClass k j short z _ (checked z hz)) round d
 
-#print axioms anchoredClass
-#print axioms anchoredMoments
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

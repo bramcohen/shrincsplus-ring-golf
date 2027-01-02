@@ -50,9 +50,6 @@ theorem exchangeBinomial {α : Type} (xs : List α) (n : ℕ) (g : α → ℕ �
   | cons x xs ih =>
     simp only [List.map_cons,List.sum_cons,ih,binomial_add]
 
-#print axioms groupParts
-#print axioms exchangeBinomial
-#print axioms partLength
 end LoadFamily
 end Prefix
 end

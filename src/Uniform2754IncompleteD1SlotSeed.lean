@@ -35,7 +35,6 @@ theorem seedDigit {r : Row} {w : ℕ} (ok : seedFits r w = true)
   simp only [seedFits,List.all_eq_true,List.mem_range,decide_eq_true_eq] at ok
   exact fun j hj => ok j hj k (Nat.lt_succ_of_le hk)
 
-#print axioms seedDigit
 end LoadFamily
 end Prefix
 end

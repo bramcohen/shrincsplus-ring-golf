@@ -66,8 +66,6 @@ theorem rankMiddle {t : ℕ} (lo : 8 ≤ t) (hi : t < 32) (last : Bool) (xs : Li
   rw [show (8+t%4)/4 = 2 by omega,show (8+t%4)%4 = t%4 by omega,
     rankAtBlock (b:=t/4) (by omega) (by omega),w]
 
-#print axioms rankMiddle
-#print axioms rankSorted
 end LoadFamily
 end Prefix
 end

@@ -53,7 +53,6 @@ theorem splitUnique {s : State} {bit : ℕ}
   rw [Nat.eq_zero_of_le_zero ha,zero_add]
   exact (splitSame hm).2
 
-#print axioms splitUnique
 end LoadFamily
 end Prefix
 end

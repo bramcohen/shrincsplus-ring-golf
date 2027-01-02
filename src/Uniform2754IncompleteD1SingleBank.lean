@@ -193,5 +193,4 @@ theorem firstBank (i : Fin 28) (k : Fin 3) (h : firstLoad k ≤ i.val+1) :
   · exact Single64.check27
   · exact Single64.check28
 
-#print axioms firstBank
 end Uniform2754.D1.Fresh

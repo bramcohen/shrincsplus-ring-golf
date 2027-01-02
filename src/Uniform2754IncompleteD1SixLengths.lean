@@ -45,7 +45,6 @@ theorem sixLengths (le : c ≤ q) :
   simp only [useForest,Bool.and_eq_true,decide_eq_true_eq] at live
   omega
 
-#print axioms sixLengths
 end Schedule
 end Stem.D1
 end

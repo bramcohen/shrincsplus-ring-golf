@@ -68,7 +68,6 @@ theorem fastSevenEq {r : Row} {data : ℕ} (ok : sixReady r data) :
   rw [fastSeven,sevenCachedEq ok]
   rfl
 
-#print axioms fastSevenEq
 end LoadFamily
 end Prefix
 end

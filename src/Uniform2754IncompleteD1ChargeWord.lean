@@ -52,5 +52,4 @@ theorem chargeDigit {n w : ℕ} {amount : ℕ → ℕ} {label : ℕ → ℕ × �
   rw [jumpUnit w pos]
   split <;> simp
 
-#print axioms chargeDigit
 end Uniform2754.D1.Fresh

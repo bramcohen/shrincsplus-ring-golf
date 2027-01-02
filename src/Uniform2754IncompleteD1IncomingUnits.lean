@@ -64,8 +64,6 @@ theorem sentBound (price : Price) (r : Row) (t : ℕ) (s : State) (w : ℕ)
     · exact unitsBound _ _ _ _ _ _
     · simp
 
-#print axioms initialUnitsBound
-#print axioms sentBound
 end LoadFamily
 end Prefix
 end

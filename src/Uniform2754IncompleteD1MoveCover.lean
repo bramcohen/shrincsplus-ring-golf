@@ -64,8 +64,6 @@ theorem freshCover (each : t ≠ r.last → ∀ a, childCover t V (D a)
   intro f _
   simp only [activationSum,beq_iff_eq,if_neg last,le_refl]
 
-#print axioms activationCover
-#print axioms freshCover
 end LoadFamily
 end Prefix
 end

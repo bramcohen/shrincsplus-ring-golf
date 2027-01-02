@@ -74,9 +74,6 @@ theorem illegalZero (k : Fin 3) (a : RouteCase q j) (h : ¬validRoute k a) :
   unfold validRoute at h
   rw [if_neg h,zero_div,zero_div]
 
-#print axioms bestDiscount
-#print axioms bestFee
-#print axioms bestBelow
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

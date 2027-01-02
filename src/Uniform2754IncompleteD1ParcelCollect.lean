@@ -39,7 +39,6 @@ theorem collectLe {w k s B : ℕ} (hw : 0 < w) (hk : k+s ≤ w)
   rw [←((groupPerm xs).map (Parcel.value phase w f)).sum_eq]
   exact packGroupsLe hw hk phase f nn _ (fun p hp => src p ((groupPerm xs).mem_iff.mp hp)) ok
 
-#print axioms collectLe
 end LoadFamily
 end Prefix
 end

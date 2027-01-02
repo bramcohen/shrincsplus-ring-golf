@@ -70,9 +70,6 @@ theorem quietFinal {r : Row} (last : r.last ≤ 3) (pos : 0 < r.last)
   rw [quietFinalMasks]
   rfl
 
-#print axioms quietFinal
-#print axioms quietFirst
-#print axioms quietFinalMasks
 end LoadFamily
 end Prefix
 end

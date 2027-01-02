@@ -50,8 +50,6 @@ theorem PackedRow.emitBelow {r : Row} {t w b : ℕ} {x : PackedRow}
     rw [if_neg h] at mem
     exact openParcelCap (Bool.eq_false_iff.mpr h) ha le (by omega) src mem
 
-#print axioms PackedRow.emitEq
-#print axioms PackedRow.emitBelow
 end LoadFamily
 end Prefix
 end

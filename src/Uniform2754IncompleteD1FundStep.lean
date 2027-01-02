@@ -53,7 +53,6 @@ theorem successorBudget (p : h.requiresMove a c x y b) {fee : Fin q → ℕ}
   exact feeCap (F:=h.funds.fee) fund.budget step.balance
     (spentPos _ fund.positive c) (paymentNN _ _ _) nn ((accrued_nn _ _ _).trans fund.rank.rank.cost)
 
-#print axioms successorBudget
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

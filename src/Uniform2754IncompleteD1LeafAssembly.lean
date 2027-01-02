@@ -40,7 +40,6 @@ theorem physicalLeaves.turns (p : physicalLeaves k j q z) : physicalTurns k j q 
   rw [h.view.size,act,kept,survivors_card,eq]
   exact law.last
 
-#print axioms physicalLeaves.turns
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

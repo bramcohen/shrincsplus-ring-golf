@@ -13,7 +13,6 @@ open OrbitLimits
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 namespace Stem.D1
 
-
 open LateCount.Full.Alive LateCount.Full.Alive.Prefix LateCount.Full.Alive.RankMask
 variable {q : ℕ} {j : Fin 44}
 
@@ -50,8 +49,6 @@ theorem massBill (k : Fin 3) (j : Fin 44) (q : ℕ) (z : ℕ × ℕ) :
   rw [groupMass,sum_filter]
   exact cancelMean (fun a : RouteCase q j => if groupIndex k a = z then bestCharge k a else 0)
 
-#print axioms massBill
-#print axioms rawNN
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

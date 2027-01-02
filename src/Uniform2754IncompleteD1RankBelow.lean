@@ -37,7 +37,6 @@ theorem fastBelowEq (b z mask : ℕ) : fastBelow b z mask = below b z mask := by
   rw [eq]
   rfl
 
-#print axioms fastBelowEq
 end LoadFamily
 end Prefix
 end

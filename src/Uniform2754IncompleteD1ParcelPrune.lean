@@ -30,7 +30,6 @@ theorem keepSum (phase w : ℕ) (f : State → ℚ) (xs : List Parcel) :
     · simp [hp,discardZero phase w f p hp,ih]
     simp [hp,ih]
 
-#print axioms keepSum
 end LoadFamily
 end Prefix
 end

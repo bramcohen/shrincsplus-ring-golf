@@ -31,7 +31,6 @@ def decodeMasks : ℕ → ℕ → List ℕ
 
 def evalKey (b key : ℕ) := runTotal b (decodeMasks 8 key)
 
-#print axioms runTotalEq
 end LoadFamily
 end Prefix
 end

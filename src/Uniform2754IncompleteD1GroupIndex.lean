@@ -82,9 +82,6 @@ theorem momentGroups (k : Fin 3) (j : Fin 44) (i : Fin 28) (cost : ℕ × ℕ �
     (classes (i.val+1)) cost (classRates (i.val+1)) _ _ _ hs (classSize _)
     room (groupIndex k) (groupMem k) mass d (fun _ => le_rfl)
 
-#print axioms momentGroups
-#print axioms groupFee
-#print axioms groupMem
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

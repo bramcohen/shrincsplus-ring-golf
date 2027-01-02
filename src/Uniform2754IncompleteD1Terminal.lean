@@ -14,7 +14,6 @@ open OrbitLimits
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 namespace Stem.D1
 
-
 open LateCount.Full.Alive LateCount.Full.Alive.Prefix LateCount.Full.Alive.RankMask Layout
 variable {q : ℕ} {j : Fin 44} {k : Fin 3} {a : RouteCase q j} {z : ℕ × ℕ}
 variable {s : LateCount.Full.Alive.Prefix.State} {μ : Fin q → ℕ} {p : ℚ}
@@ -72,8 +71,6 @@ theorem rawTerminal (pos : 0 < rawCharge k a z)
   exact mul_le_mul_of_nonneg_right ((accrued_final _ _).trans core.rank.cost)
     (prod_nonneg fun i _ => zero_le_one.trans (releaseLarge _ _ _ _ _))
 
-#print axioms rawTerminal
-#print axioms rawPositive
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

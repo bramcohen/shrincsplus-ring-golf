@@ -51,7 +51,6 @@ theorem sevenReadEq {r : Row} {book : SevenBook} {j mode : ℕ} {s : State}
   · simp [sevenRead,le,ok zero _ le]
   simp [sevenRead,le,sevenLimit r s _ (by omega : 4 < b-c)]
 
-#print axioms sevenReadEq
 end LoadFamily
 end Prefix
 end

@@ -53,8 +53,6 @@ theorem LiveFrame.dummyHit (p : h.requiresMove a c x y b) (p' : h.requiresMove a
   rw [pinsEq same (show Event.turn x t = Event.turn (dummy x'.1) t from dir)]
   exact pinsHit law lanes _ m
 
-#print axioms LiveFrame.actualMove
-#print axioms LiveFrame.dummyHit
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

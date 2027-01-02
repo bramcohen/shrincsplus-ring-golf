@@ -59,7 +59,6 @@ theorem fastRankEq (b fail : ℕ) (masks : List ℕ) :
   intro i hi
   simp only [Function.comp_apply,indexedBelowEq (List.mem_range.mp hi)]
 
-#print axioms fastRankEq
 end LoadFamily
 end Prefix
 end

@@ -39,5 +39,4 @@ theorem thinClipRead {w n k b : ℕ} {x : ℕ → ℕ} (pad : k+b+1 ≤ w)
   rw [thinClipEq,←vecDigit,digitVec bound (by omega)]
   exact (thinHornerRead pad src).2 j d hd
 
-#print axioms thinClipRead
 end Uniform2754.D1.Fresh

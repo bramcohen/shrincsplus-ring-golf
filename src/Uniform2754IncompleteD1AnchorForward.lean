@@ -84,8 +84,6 @@ theorem bound (z : ℕ × ℕ) : anchorCost price r z ≤ A.charge z := by
       (fun s hs => by rw [payout,if_neg (fun e => none ⟨s,hs,e⟩)])
     exact (mul_le_mul_of_nonneg_left le nn).trans (mul_zero _).le
 
-#print axioms push
-#print axioms bound
 end AnchorForward
 end LoadFamily
 end Prefix

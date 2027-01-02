@@ -51,10 +51,6 @@ theorem choiceBalance (F : Fin n → ℕ) (r : Row) (t : ℕ) (s : State)
     rw [choiceFees,spent,replaceTwo F (ne l o rfl)]
     simp [released]
 
-#print axioms choiceBalance
-#print axioms waitingOff
-#print axioms choiceOff
-#print axioms spentSame
 end LoadFamily
 end Prefix
 end

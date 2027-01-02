@@ -49,7 +49,6 @@ theorem openModeSum {r : Row} {t : ℕ} (op : closing r t = false)
   rw [if_neg (by simp [hp.2])] at eq
   exact eq
 
-#print axioms openModeSum
 end LoadFamily
 end Prefix
 end

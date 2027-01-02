@@ -33,7 +33,6 @@ theorem closeDict {r : Row} {t : ℕ} (cl : closing r t = true)
     rw [moveRateEq]
     exact priceLimit _ _ _
 
-#print axioms closeDict
 end LoadFamily
 end Prefix
 end

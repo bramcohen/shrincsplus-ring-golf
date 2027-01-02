@@ -19,5 +19,4 @@ theorem singleSound {u q data w r t a b x : ℕ} (hq : q ≤ 28)
   rw [singleRoomEq u q data hq,singleSumEq u q data hq profile,funext hp]
   exact ⟨ok.1,auditSound ht hb hr ha ok.2⟩
 
-#print axioms singleSound
 end Uniform2754.D1.Fresh

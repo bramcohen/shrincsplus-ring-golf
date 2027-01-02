@@ -43,7 +43,6 @@ theorem keyPay (p : Price) (r : Row) (t : ℕ) (f : State → ℚ) (s : State) (
         (maskPay p r t f (target r t s {} v))).sum := by
   rw [routedPay,keyRoutes]
 
-#print axioms keyPay
 end LoadFamily
 end Prefix
 end

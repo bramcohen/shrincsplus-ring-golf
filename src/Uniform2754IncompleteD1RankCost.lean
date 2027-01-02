@@ -35,5 +35,4 @@ theorem totalCostEq {n : ℕ} (lo : 0 < n) (hi : n ≤ 2048)
   intro m hm
   exact subdigit _ _ _ (small m hm)
 
-#print axioms totalCostEq
 end Uniform2754.SideEval.Wide.RankColumn

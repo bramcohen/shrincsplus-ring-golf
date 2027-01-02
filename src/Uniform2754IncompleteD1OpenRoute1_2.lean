@@ -13,15 +13,11 @@ def route1_2_skip_4_0 : RouteAudit :=
 
 theorem route1_2_skip_4_0_ok : route1_2_skip_4_0.valid = true := by decide +kernel
 
-#print axioms route1_2_skip_4_0_ok
-
 def route1_2_join_4_0 : RouteAudit :=
   ⟨maskDict 1 2, maskDict 2 1, 1, 4, 0, .join,
     [⟨1,0,8,1⟩]⟩
 
 theorem route1_2_join_4_0_ok : route1_2_join_4_0.valid = true := by decide +kernel
-
-#print axioms route1_2_join_4_0_ok
 
 def route1_2_leave_4_0 : RouteAudit :=
   ⟨maskDict 1 2, maskDict 2 0, 1, 4, 0, .leave,
@@ -29,15 +25,11 @@ def route1_2_leave_4_0 : RouteAudit :=
 
 theorem route1_2_leave_4_0_ok : route1_2_leave_4_0.valid = true := by decide +kernel
 
-#print axioms route1_2_leave_4_0_ok
-
 def route1_2_skip_4_1 : RouteAudit :=
   ⟨maskDict 1 2, maskDict 2 1, 1, 4, 1, .skip,
     [⟨1,0,1,2⟩]⟩
 
 theorem route1_2_skip_4_1_ok : route1_2_skip_4_1.valid = true := by decide +kernel
-
-#print axioms route1_2_skip_4_1_ok
 
 def route1_2_join_4_1 : RouteAudit :=
   ⟨maskDict 1 2, maskDict 2 2, 1, 4, 1, .join,
@@ -45,15 +37,11 @@ def route1_2_join_4_1 : RouteAudit :=
 
 theorem route1_2_join_4_1_ok : route1_2_join_4_1.valid = true := by decide +kernel
 
-#print axioms route1_2_join_4_1_ok
-
 def route1_2_leave_4_1 : RouteAudit :=
   ⟨maskDict 1 2, maskDict 2 1, 1, 4, 1, .leave,
     [⟨1,0,4,2⟩]⟩
 
 theorem route1_2_leave_4_1_ok : route1_2_leave_4_1.valid = true := by decide +kernel
-
-#print axioms route1_2_leave_4_1_ok
 
 def route1_2_skip_4_2 : RouteAudit :=
   ⟨maskDict 1 2, maskDict 2 2, 1, 4, 2, .skip,
@@ -61,15 +49,11 @@ def route1_2_skip_4_2 : RouteAudit :=
 
 theorem route1_2_skip_4_2_ok : route1_2_skip_4_2.valid = true := by decide +kernel
 
-#print axioms route1_2_skip_4_2_ok
-
 def route1_2_join_4_2 : RouteAudit :=
   ⟨maskDict 1 2, maskDict 2 3, 1, 4, 2, .join,
     [⟨1,0,2,1⟩]⟩
 
 theorem route1_2_join_4_2_ok : route1_2_join_4_2.valid = true := by decide +kernel
-
-#print axioms route1_2_join_4_2_ok
 
 def route1_2_leave_4_2 : RouteAudit :=
   ⟨maskDict 1 2, maskDict 2 2, 1, 4, 2, .leave,
@@ -77,22 +61,16 @@ def route1_2_leave_4_2 : RouteAudit :=
 
 theorem route1_2_leave_4_2_ok : route1_2_leave_4_2.valid = true := by decide +kernel
 
-#print axioms route1_2_leave_4_2_ok
-
 def route1_2_old_2_2 : RouteAudit :=
   ⟨maskDict 1 2, maskDict 2 2, 1, 2, 2, .old,
     [⟨1,0,10,1⟩]⟩
 
 theorem route1_2_old_2_2_ok : route1_2_old_2_2.valid = true := by decide +kernel
 
-#print axioms route1_2_old_2_2_ok
-
 def route1_2_old_3_2 : RouteAudit :=
   ⟨maskDict 1 2, maskDict 2 3, 1, 3, 2, .old,
     [⟨1,0,7,1⟩]⟩
 
 theorem route1_2_old_3_2_ok : route1_2_old_3_2.valid = true := by decide +kernel
-
-#print axioms route1_2_old_3_2_ok
 
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.LoadFamily

@@ -40,5 +40,4 @@ theorem drawRead {w q n d c b x : ℕ} (small : q ≤ 28) (pad : b+10 ≤ w)
     rw [oldWordRead (by omega) (by omega) pad src fit h o ho,rem]
   rfl
 
-#print axioms drawRead
 end Uniform2754.D1.Fresh

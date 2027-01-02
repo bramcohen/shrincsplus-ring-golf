@@ -35,5 +35,4 @@ theorem product (m : ℕ → ℕ) (cap : q.factorial < 2^w)
     (fun k => kernel w q <<< (k*w)) w small,thin,mul_sum]
   exact sum_congr rfl fun k hk => shifted cap (Nat.le_of_lt_succ (mem_range.mp hk)) j (m k)
 
-#print axioms product
 end Uniform2754.SideEval.Wide.Thinning

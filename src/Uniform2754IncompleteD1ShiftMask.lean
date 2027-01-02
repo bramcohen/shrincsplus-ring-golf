@@ -33,5 +33,4 @@ theorem shiftMaskEq {w t : ℕ} (hw : 0 < w) (ht : 0 < t) (n h j : ℕ) :
     rw [Nat.sub_eq_zero_of_le (by omega : i ≤ h)]
     simp
 
-#print axioms shiftMaskEq
 end Uniform2754.D1.Fresh

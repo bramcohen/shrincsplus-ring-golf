@@ -30,5 +30,4 @@ theorem scaledLe {w n x y c : ℕ} (hw : 0 < w) (h : fieldsLe w n x (c*y) = true
   rw [←scaleLane small]
   exact fieldsLeSound hw h i
 
-#print axioms scaledLe
 end Uniform2754.SideEval.Wide.Thinning

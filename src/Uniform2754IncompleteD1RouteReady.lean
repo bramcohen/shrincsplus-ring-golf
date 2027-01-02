@@ -40,8 +40,6 @@ theorem bankOpen {r : Row} {t : ℕ} (op : closing r t = false)
   exact (openCell (t%4) a (routeNumber a s.center h v.check)).applyOpen op p f s h v
     rfl bucket sel check (openCellValid hp ha hi) hw hb src cap
 
-#print axioms nextLimit
-#print axioms bankOpen
 end LoadFamily
 end Prefix
 end

@@ -49,7 +49,6 @@ theorem splitByDestination {r : Row} {t : ℕ} {s : State} (m : Marks)
   have h := shiftCap pos hv
   omega
 
-#print axioms splitByDestination
 end LoadFamily
 end Prefix
 end

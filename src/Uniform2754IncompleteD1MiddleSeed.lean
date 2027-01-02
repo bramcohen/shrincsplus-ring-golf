@@ -58,7 +58,6 @@ theorem middleStep {r : Row} (start : r.start = 0) (block : 4 < r.block)
     exact middleReward start block last p f c k _ rfl
   rfl
 
-#print axioms middleStep
 end LoadFamily
 end Prefix
 end

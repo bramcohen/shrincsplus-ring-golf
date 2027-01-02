@@ -14,7 +14,6 @@ open OrbitLimits
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 namespace Stem.D1
 
-
 open LateCount.Full.Alive LateCount.Full.Alive.Prefix
 variable {q : ℕ} {j : Fin 44} {k : Fin 3} {a : RouteCase q j} {z : ℕ × ℕ}
 variable {w : Funding q} {u : LateCount.Full.Alive.Prefix.Frame q j.val}
@@ -57,8 +56,6 @@ theorem supportedDone (ok : supported k j z (j.val+1) u)
     split <;> norm_num
   exact (h x y u.prefixTrace pos ⟨px,hy,fun _ _ => rfl⟩).terminal pos
 
-#print axioms supportedDone
-#print axioms supportedStart
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

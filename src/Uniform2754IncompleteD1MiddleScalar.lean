@@ -27,7 +27,6 @@ theorem middleScalar (q c b a w d D price n : ℕ) (hd : d ≤ 132) :
     field_simp
   simp [h]
 
-#print axioms middleScalar
 end LoadFamily
 end Prefix
 end

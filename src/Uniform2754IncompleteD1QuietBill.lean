@@ -56,7 +56,6 @@ theorem quietEvalEq {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64)
     simp [quietBill,mem_range,ite_div]
   simp [quietBill,hb,Ne.symm hb]
 
-#print axioms quietEvalEq
 end LoadFamily
 end Prefix
 end

@@ -41,7 +41,6 @@ theorem seedFit {r : Row} {w b : ℕ} (last : 4 ≤ r.last)
   refine List.mem_flatMap.mpr ⟨c,List.mem_range.mpr (Nat.lt_succ_of_le hc),?_⟩
   exact List.mem_flatMap.mpr ⟨i,List.mem_range.mpr (Nat.lt_succ_of_le hi),hp⟩
 
-#print axioms seedFit
 end LoadFamily
 end Prefix
 end

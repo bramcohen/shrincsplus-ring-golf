@@ -39,7 +39,6 @@ theorem invoice (book : hasPrices)
   rw [dif_pos (And.intro hj hi)]
   exact (ok i j k hj hi).choose_spec
 
-#print axioms invoice
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

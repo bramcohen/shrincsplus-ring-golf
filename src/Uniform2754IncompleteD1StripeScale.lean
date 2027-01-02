@@ -49,5 +49,4 @@ theorem stripeRead {w t b x : ℕ} (ht : 0 < t) (pad : b+5 ≤ w)
     exact weightedLaneSum _ _ y w (fun d => (cap d).trans_le (Nat.pow_le_pow_right (by decide) pad)) i
   exact ⟨fun i => by rw [rd]; exact cap i, fun i => (rd i).trans (val i)⟩
 
-#print axioms stripeRead
 end Uniform2754.D1.Fresh

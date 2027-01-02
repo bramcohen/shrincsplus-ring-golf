@@ -77,8 +77,6 @@ def LiveFrame.first (k : Fin 3) (j : Fin 44) (z : ℕ × ℕ)
   rw [owner,←fixed_eq k o]
   exact hy.symm
 
-#print axioms LiveFrame.support
-#print axioms LiveFrame.first
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

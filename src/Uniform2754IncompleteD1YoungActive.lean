@@ -43,7 +43,6 @@ theorem youngActive {t : ℕ} (ht : t < 8) (r : Row) (s : State) (i next w : ℕ
     exact (drawListOne _ _ _ _ _ _ _ _ _ _).symm
   rw [if_neg (by omega),decide_eq_true (by omega : n-1 > 0),Bool.and_true]
 
-#print axioms youngActive
 end LoadFamily
 end Prefix
 end

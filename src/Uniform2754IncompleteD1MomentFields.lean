@@ -51,7 +51,6 @@ theorem MomentFields.bound {i : Fin 28} {j : Fin 44} {k : Fin 3} {A : ℚ≥0} {
   rw [show i.val-1-t = i.val+1-(t+2) by omega]
   exact x.boundAt short _ (by omega)
 
-#print axioms MomentFields.bound
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

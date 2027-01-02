@@ -203,11 +203,6 @@ theorem checkedInvoiceHat' {Mhat : Fin 44 → Fin 3 → Fin 28 → ℕ → ℚ�
     obtain ⟨x, s⟩ := input i j k a l e
     exact ⟨ofHat x, s⟩
 
-#print axioms cells_capped
-#print axioms directAt
-#print axioms invoiceAt
-#print axioms checkedInvoiceHatAt
-#print axioms checkedInvoiceHat'
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

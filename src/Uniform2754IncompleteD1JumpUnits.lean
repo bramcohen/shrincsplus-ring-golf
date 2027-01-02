@@ -48,8 +48,6 @@ theorem jumpUnitsBound {q i : ℕ} (hi : i ≤ q) (word : ℕ) :
   change v ≤ den * ((v + den - 1) / den)
   omega
 
-#print axioms jumpAbove
-#print axioms jumpUnitsBound
 end LoadFamily
 end Prefix
 end

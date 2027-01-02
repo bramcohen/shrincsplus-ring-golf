@@ -30,6 +30,4 @@ theorem Shape.add {c : ℕ} {f g : ℕ → ℚ} (a : Shape c f) (b : Shape c g) 
   intro i j hi le
   linarith [a.convex i j hi le,b.convex i j hi le]
 
-#print axioms Shape.product
-#print axioms drawAll
 end Uniform2754.D1.Fresh

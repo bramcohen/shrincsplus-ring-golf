@@ -60,7 +60,6 @@ theorem strictParcelsEq {r : Row} {t : ℕ} (op : closing r t = false)
   intro j hj
   rw [openMoveShift (by have := mem_range.mp hj; omega)]
 
-#print axioms strictParcelsEq
 end LoadFamily
 end Prefix
 end

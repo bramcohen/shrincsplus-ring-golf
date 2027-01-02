@@ -43,7 +43,6 @@ theorem probeShort {r : Row} {t : ℕ} (cl : closing r t = true)
   rw [probePayZero _ _ _ _ _ (by have := mt mem_range.mpr off; omega)
     (Or.inr (Or.inr large)),mul_zero]
 
-#print axioms probeShort
 end LoadFamily
 end Prefix
 end

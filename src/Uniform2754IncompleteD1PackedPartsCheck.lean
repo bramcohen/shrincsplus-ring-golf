@@ -39,7 +39,6 @@ theorem partRowsEq {r : Row} {w b c : ℕ} {ps : List SlicePart}
   rw [sliceRows,←ok.1,List.flatMap_assoc]
   rfl
 
-#print axioms partRowsEq
 end LoadFamily
 end Prefix
 end

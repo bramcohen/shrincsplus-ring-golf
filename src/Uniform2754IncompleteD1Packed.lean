@@ -60,6 +60,4 @@ theorem bumpBound (m y p : Nat) (hp : 0 < p) :
   rw [Nat.mul_comm _ p]
   omega
 
-#print axioms nextFee
-#print axioms bumpBound
 end Uniform2754.D1.Packed

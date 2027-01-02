@@ -37,7 +37,6 @@ theorem lookupEq {b x : ℕ} (ok : tableCheck b x = true)
     show (i*16+m)%16 = m by omega,fastBelowEq] at h
   exact h.symm
 
-#print axioms lookupEq
 end LoadFamily
 end Prefix
 end

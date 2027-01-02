@@ -39,7 +39,6 @@ theorem chordZero (r : ℕ) {z : ℕ → ℚ≥0} (zero : ∀ e, z e = 0) :
     rw [zero hi,zero_pow h,mul_zero,gridZero]
   exact endStep _ _ _ _
 
-#print axioms chordZero
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

@@ -38,5 +38,4 @@ theorem upperExact {u q c : ℕ} (hu : 1 < u) (hq : q ≤ 28) (hc : c ≤ q) (ca
     mul_comm (upperCost _ _ _ _ : ℚ) _,base]
   ac_rfl
 
-#print axioms upperExact
 end Uniform2754.D1.Fresh

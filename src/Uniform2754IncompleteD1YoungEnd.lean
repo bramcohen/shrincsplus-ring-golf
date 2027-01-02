@@ -52,8 +52,6 @@ theorem youngEndEq (r : Row) (s : State) (eq : s.reset r r.last = s)
     field_simp
   simp [h]
 
-#print axioms classEnd
-#print axioms youngEndEq
 end LoadFamily
 end Prefix
 end

@@ -72,8 +72,6 @@ theorem doublePrice (next : ℕ) (a b : Bool) (inner outer : ℕ) :
   simp only [unit,Nat.cast_pow,Nat.cast_ofNat]
   ring
 
-#print axioms directPrice
-#print axioms doublePrice
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

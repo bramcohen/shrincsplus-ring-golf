@@ -64,8 +64,6 @@ def passAfterFirst (r : Row) (hq : r.lanes ≤ 28)
     | zero => exact (firstPass hq hu last f nn).trans ((firstMatrixLe r f nn).trans (start f nn))
     | succ t => exact progress (t+1) (by omega) ht f nn
 
-#print axioms passAfterFirst
-#print axioms firstMatrixLe
 end LoadFamily
 end Prefix
 end

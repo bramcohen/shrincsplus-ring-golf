@@ -58,7 +58,6 @@ theorem busyGap (F : Fin n → ℕ) (legal : Legal k x y b)
     rw [←h]
     exact pairFeeGap h hit both.1 both.2 nz
 
-#print axioms busyGap
 end LoadFamily
 end Prefix
 end

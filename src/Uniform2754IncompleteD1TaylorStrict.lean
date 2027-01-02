@@ -72,7 +72,4 @@ theorem strictProduct {q w : ℕ} (m : ℕ → ℕ) (cap : q.factorial < 2^w)
     exact single h.le le _
   · rw [if_neg (by omega : ¬ q+j-k < q),if_neg h,mul_zero,mul_zero]
 
-#print axioms strictProduct
-#print axioms kernelSplit
-#print axioms thinSplit
 end Uniform2754.SideEval.Wide.Thinning

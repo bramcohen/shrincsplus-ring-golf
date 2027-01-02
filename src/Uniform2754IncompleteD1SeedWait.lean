@@ -43,7 +43,6 @@ theorem seedWaitEq {r : Row} {b w : ℕ} (ok : seedFits r b = true) (pad : b+124
     rw [Nat.descFactorial_eq_zero_iff_lt.mpr (by omega : r.lanes-c < 2)]
     simp
 
-#print axioms seedWaitEq
 end LoadFamily
 end Prefix
 end

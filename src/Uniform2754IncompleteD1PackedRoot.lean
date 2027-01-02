@@ -25,7 +25,6 @@ theorem PackedRow.rootEq (w : ℕ) (f : State → ℚ) (p : PackedRow) :
     have empty : maskDict 0 (a+1) = [] := by rw [maskDict] <;> omega
     simp [empty]
 
-#print axioms PackedRow.rootEq
 end LoadFamily
 end Prefix
 end

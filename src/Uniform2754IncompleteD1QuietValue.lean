@@ -46,8 +46,6 @@ theorem quietValueEq {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64)
     intro i hi
     exact ih (carry.next t hi) (hi.trans hk) (by omega) (by omega)
 
-#print axioms quietQuoteEq
-#print axioms quietValueEq
 end LoadFamily
 end Prefix
 end

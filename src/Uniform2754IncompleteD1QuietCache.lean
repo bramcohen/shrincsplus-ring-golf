@@ -66,7 +66,6 @@ theorem quietCacheSound {u q d cache data n : ℕ} (test : quietCacheTest d cach
     rw [←eq]
     exact ok.2
 
-#print axioms quietCacheSound
 end LoadFamily
 end Prefix
 end

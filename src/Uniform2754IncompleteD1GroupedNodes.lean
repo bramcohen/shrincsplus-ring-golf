@@ -48,7 +48,6 @@ theorem groupedNodes (q t L c b r : ℕ) (pos : 0 < c) (hb : b ≤ Secondary.hei
   rw [max_eq_left (sum_nonneg fun j _ => nn j)]
   exact sum_congr rfl fun j _ => max_eq_left (nn j)
 
-#print axioms groupedNodes
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

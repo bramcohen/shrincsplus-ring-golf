@@ -61,8 +61,6 @@ theorem waitingMode (x : Ticket) (y : Fin n â†’ Ticket) (tr : Trace n j) (t : â„
         simp only [waitingAt,h]
         exact realized_mode l h
 
-#print axioms waitingMode
-#print axioms exposureRoot
 end LoadFamily
 end Prefix
 end

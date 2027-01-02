@@ -46,7 +46,6 @@ theorem routeLimit (r : Row) (t k h : ℕ) (test : Check) (m : Marks) (i : ℕ)
     (Nat.choose_le_two_pow _ _).trans (Nat.pow_le_pow_right (by decide) small)
   exact Nat.mul_le_mul_right (2^52) le
 
-#print axioms routeLimit
 end LoadFamily
 end Prefix
 end

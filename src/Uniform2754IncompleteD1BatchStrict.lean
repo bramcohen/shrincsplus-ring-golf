@@ -44,5 +44,4 @@ theorem batchScaled {α : Type} (s : Finset α) (m : α → ℕ → ℕ) (w : α
   simp only [mass,mul_assoc,←mul_sum]
   exact Nat.mul_le_mul_left _ (cover k hk pos)
 
-#print axioms batchScaled
 end Uniform2754.SideEval.Wide.Thinning

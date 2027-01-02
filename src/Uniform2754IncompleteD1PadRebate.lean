@@ -57,7 +57,6 @@ theorem padRebate (k : Fin 3) (a : RouteCase q j) (s : Finset (Fin q))
   rw [(profileEncoded _ _ room).value]
   positivity
 
-#print axioms padRebate
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

@@ -57,9 +57,6 @@ theorem actionAllowance {weightBefore weightAfter cost charge w : ℚ}
   unfold actionValue
   field_simp
 
-#print axioms feeBudget
-#print axioms actionAllowance
-#print axioms replaceTwo
 end LoadFamily
 end Prefix
 end

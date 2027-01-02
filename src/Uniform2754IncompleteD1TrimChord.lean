@@ -53,7 +53,6 @@ theorem trimChord {ι : Type} (s : Finset ι) (r : ℕ) (z : ι → ℕ → ℚ�
   apply step
   split_ifs <;> norm_num <;> omega
 
-#print axioms trimChord
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

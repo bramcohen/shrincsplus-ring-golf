@@ -28,7 +28,6 @@ theorem slicedSingle {r : Row} {w b prices : ℕ} (hq : r.lanes = 28)
   rw [←eq]
   exact slicedChecked hq.le hu short last data (fun i hi => ok i (hi.trans hq.le)) z
 
-#print axioms slicedSingle
 end LoadFamily
 end Prefix
 end

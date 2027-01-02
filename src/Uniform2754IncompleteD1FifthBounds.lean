@@ -39,7 +39,4 @@ theorem fifthBounds (i : Fin 28) (k : Fin 3) (h : 4 ≤ i.val+1)
   rw [rate]
   exact singleSound (by omega : i.val+1 ≤ 28) ht (ampDenPos k) (shortRateExact k) (ampPooled i k) profile hp (fifthBank i k h)
 
-#print axioms fifthPlan
-#print axioms fifthPrices
-#print axioms fifthBounds
 end Uniform2754.D1.Fresh

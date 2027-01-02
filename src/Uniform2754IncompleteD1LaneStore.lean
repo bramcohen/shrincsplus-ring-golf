@@ -62,8 +62,6 @@ theorem LaneStore.ofTest {d : LaneStore} {w : ℕ} {f : ℕ → State → ℕ}
     (ok : ∀ i < d.size, d.test w f i = true) : d.valid w f := by
   simpa only [valid,test,Bool.and_eq_true,beq_iff_eq] using ok
 
-#print axioms LaneStore.lookupEq
-#print axioms LaneStore.ofTest
 end LoadFamily
 end Prefix
 end

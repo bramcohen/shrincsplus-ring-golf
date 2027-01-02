@@ -37,7 +37,6 @@ theorem closeProduct {r : Row} {t : ℕ} (close : closing r t = true)
   exact mem_biUnion.mpr ⟨k,mem_range.mpr (Nat.lt_succ_of_le hk),
     List.mem_toFinset.mpr (List.mem_map.mpr ⟨v,hv,rfl⟩)⟩
 
-#print axioms closeProduct
 end LoadFamily
 end Prefix
 end

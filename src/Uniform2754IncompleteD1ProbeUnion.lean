@@ -49,7 +49,6 @@ theorem routeGeneric (r : Row) (t k h : ℕ) (test : Check) (m : Marks)
   | nil => simp
   | cons z zs ih => rw [List.map_cons,List.sum_cons,ih,List.length_cons,Nat.succ_mul,Nat.add_comm]
 
-#print axioms routeGeneric
 end LoadFamily
 end Prefix
 end

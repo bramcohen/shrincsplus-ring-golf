@@ -55,6 +55,4 @@ theorem verifyJoin {f : ℕ → ℕ} {d n x : ℕ} (h : 1 < n)
   rw [verify,if_neg (Nat.not_le_of_lt h),Bool.and_eq_true]
   exact ⟨lo,hi⟩
 
-#print axioms verifyJoin
-#print axioms queryEq
 end Uniform2754.SideEval.Wide.RankColumn

@@ -45,5 +45,4 @@ theorem lessEq (n t a d : ℕ) (ht : t < 4) (hd : d < 16) :
   intro i _
   split <;> rfl
 
-#print axioms lessEq
 end Uniform2754.SideEval.Wide.RankColumn

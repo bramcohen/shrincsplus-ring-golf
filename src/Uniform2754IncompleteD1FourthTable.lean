@@ -21,7 +21,6 @@ theorem fourthTable {u : ℕ} (hu : u = 16 ∨ u = 32 ∨ u = 64) :
   · exact fourthCheck32
   · exact fourthCheck64
 
-#print axioms fourthTable
 end LoadFamily
 end Prefix
 end

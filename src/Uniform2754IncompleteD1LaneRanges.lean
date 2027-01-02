@@ -31,8 +31,6 @@ theorem checked (ok : d.batch w f 0 d.size = true) : d.valid w f := by
 
 end LaneStore
 
-#print axioms LaneStore.append
-#print axioms LaneStore.checked
 end LoadFamily
 end Prefix
 end

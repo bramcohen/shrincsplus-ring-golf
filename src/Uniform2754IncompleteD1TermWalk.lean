@@ -74,9 +74,6 @@ theorem countTerms {n w : ℕ} (le : c ≤ q)
   rw [s.sixLengths book M hi le]
   exact walk.terms
 
-#print axioms countTerms
-#print axioms Walk.terms
-#print axioms pricedPiece
 end Schedule
 end Stem.D1
 end

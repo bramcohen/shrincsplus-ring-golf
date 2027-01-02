@@ -31,7 +31,6 @@ theorem laneEightReady {r : Row} {w : ℕ} {d e l : LaneStore} (hd : d.valid w (
   rw [laneFiveEq hd he] at hl
   exact hl
 
-#print axioms laneEightReady
 end LoadFamily
 end Prefix
 end

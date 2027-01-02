@@ -41,8 +41,6 @@ theorem splitStep (r : Row) (t : ℕ) (f : State → ℚ) (s source : State)
   intro m _
   rw [listBinomial]
 
-#print axioms splitStep
-#print axioms splitShift
 end LoadFamily
 end Prefix
 end

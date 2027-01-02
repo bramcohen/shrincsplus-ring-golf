@@ -132,12 +132,6 @@ theorem markerWords {amount : ℕ → ℕ → ℚ≥0}
     exact (h L c live within).sound (by have := live.2.2.1; omega)
   exact le_rfl
 
-#print axioms Quote.sound
-#print axioms markerWords
-#print axioms sixPrice
-#print axioms sixNode
-#print axioms Bounds.three
-#print axioms grouped
 end Stem.D1.At2752.MarkerPair
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

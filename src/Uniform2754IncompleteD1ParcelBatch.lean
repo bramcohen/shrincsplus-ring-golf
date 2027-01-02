@@ -47,7 +47,6 @@ theorem packGroupLe {w k s B : ℕ} (hw : 0 < w) (hk : k+s ≤ w)
     · exact ⟨rfl,rfl⟩
     exact of_decide_eq_true (List.all_eq_true.mp ok.1 _ hm)
 
-#print axioms packGroupLe
 end LoadFamily
 end Prefix
 end

@@ -42,7 +42,6 @@ theorem releasedProfile {q : ℕ} (r base fee : Fin q → ℚ)
   intro i
   rcases tier i with e|e|e|e <;> rw [e] <;> norm_num
 
-#print axioms releasedProfile
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

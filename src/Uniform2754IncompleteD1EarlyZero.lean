@@ -51,7 +51,6 @@ theorem earlyActivation {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64)
     contradiction
   contradiction
 
-#print axioms earlyActivation
 end LoadFamily
 end Prefix
 end

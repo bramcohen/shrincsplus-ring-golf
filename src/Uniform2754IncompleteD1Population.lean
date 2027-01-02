@@ -61,6 +61,4 @@ theorem populationUpper (ok : ∀ i ∈ s, (w i).valid c) (hu : 1 < u)
   apply priceUpper hu (populationShape ok) hc hr
   rwa [←populationFactor ok]
 
-#print axioms populationBound
-#print axioms populationUpper
 end Uniform2754.D1.Fresh

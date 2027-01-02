@@ -32,7 +32,6 @@ theorem sliceField {r : Row} {w b c data : ℕ} (ok : sliceOK r w b c data = tru
   simp only [sliceOK,Bool.and_eq_true,decide_eq_true_eq,beq_iff_eq] at ok
   rw [←ok.2,binWordEq _ _ ok.1.2]
 
-#print axioms sliceField
 end LoadFamily
 end Prefix
 end

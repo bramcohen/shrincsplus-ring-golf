@@ -58,8 +58,6 @@ def demoCheck : CellCheckHat demoHat 3 10 0 where
 theorem demoMarkers : MarkerWords demoSchedule (fun _ _ => 0) 4 11 (Layout.minAge 0 11) :=
   markerWords_noForest (fun _ => rfl) _ _ _ _
 
-#print axioms demoCheck
-#print axioms demoMarkers
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

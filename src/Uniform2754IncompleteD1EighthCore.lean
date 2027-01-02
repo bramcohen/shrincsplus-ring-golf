@@ -35,7 +35,6 @@ theorem eighthCap (r : Row) (z : ℕ × ℕ) :
   rw [eighthKernel,same]
   rfl
 
-#print axioms eighthCap
 end LoadFamily
 end Prefix
 end

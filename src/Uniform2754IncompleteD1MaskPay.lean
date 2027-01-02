@@ -47,8 +47,6 @@ theorem exchangeLists {α β : Type} (xs : List α) (ys : List β) (g : α → �
       simp only [List.map_cons,List.sum_cons] at ih ⊢
       rw [←add_assoc,add_right_comm _ ((ys.map (g x)).sum),add_assoc,ih]
 
-#print axioms maskPaySum
-#print axioms exchangeLists
 end LoadFamily
 end Prefix
 end

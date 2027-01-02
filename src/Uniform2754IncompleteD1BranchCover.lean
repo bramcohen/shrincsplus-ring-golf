@@ -61,8 +61,6 @@ theorem turnCover (e : Frame.Exposure k t u) (price : Price) (q : Tariff n j)
     (fun z h => (hl z h).2.2)
   exact ⟨kids,ok,fun x y b h => hit x y b h.1 h.2,pay⟩
 
-#print axioms modeCover
-#print axioms turnCover
 end LoadFamily
 end Prefix
 end

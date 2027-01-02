@@ -57,8 +57,6 @@ def table (ok : a.valid = true) : MaskLookup a.source.length a.paths where
     exact ok.1.2
   inside := fun i hi m hm => (a.found ok i hi m hm).1
 
-#print axioms found
-#print axioms table
 end RouteAudit
 end LoadFamily
 end Prefix

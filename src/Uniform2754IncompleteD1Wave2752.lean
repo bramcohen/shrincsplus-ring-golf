@@ -96,10 +96,5 @@ theorem early (W : Stored.Waves) (b : ℕ) (hb : b = 28 ∨ b = 32)
   apply le_of_eq
   field_simp
 
-#print axioms powers
-#print axioms grid_le
-#print axioms weight_le
-#print axioms scalar_eq
-#print axioms early
 end
 end Uniform2754.IncompleteRows.Wave2752

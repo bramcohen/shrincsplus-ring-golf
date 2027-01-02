@@ -108,7 +108,6 @@ theorem bound (M : ℕ → ℚ≥0) (lo : 4 ≤ q) (hi : q ≤ 28) (time : 1 ≤
   rw [mul_one]
   exact le_rfl
 
-#print axioms bound
 end Bill
 end Stem.D1
 end

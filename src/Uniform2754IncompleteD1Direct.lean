@@ -43,8 +43,6 @@ theorem direct (p : Plans) (check : Within p) : totalCost gapRows ≤ 50813 / 10
   rw [mul_zero,zero_mul]
   positivity
 
-#print axioms exactPaid
-#print axioms direct
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

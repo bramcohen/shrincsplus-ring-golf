@@ -35,7 +35,6 @@ theorem allLeaves (each : ∀ c, childCover t V (requirement e z q c)
   simp only [leafCost,pinRate,released,moveFor,l,r,mul_one,doubleCharge,rate,GoalSite.distance]
   exact le_rfl
 
-#print axioms allLeaves
 end LoadFamily
 end Prefix
 end

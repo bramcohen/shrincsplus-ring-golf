@@ -55,9 +55,6 @@ theorem caseSummary (k : Fin 3) (a : RouteCase q j) (paid : Finset (Fin q))
   rw [releasedCounts,baseSummary _ _ _ sub] at h
   exact h
 
-#print axioms caseSummary
-#print axioms releasedSize
-#print axioms caseFee
 section
 
 variable {i : Fin 28} {k : Fin 3} {n : ℕ}
@@ -104,7 +101,6 @@ def ReleaseTable.table (T : ReleaseTable i j k n) : RouteTable i j k n where
     rw [T.counted a,T.rebated a] at h
     exact h
 
-#print axioms ReleaseTable.table
 end
 end Stem.D1
 end

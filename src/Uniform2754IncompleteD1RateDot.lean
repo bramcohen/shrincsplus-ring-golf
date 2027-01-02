@@ -53,6 +53,4 @@ theorem sparseRateDotEq {w n x b : ℕ} (rate : ℕ → ℕ) (hw : 0 < w) (hb : 
   intro i _
   by_cases h : digit w i x = 0 <;> simp [h]
 
-#print axioms sparseRateDotEq
-#print axioms rateDotEq
 end Uniform2754.D1.Fresh

@@ -43,7 +43,6 @@ theorem splitChannels {α : Type} (A : Finset α) (r : Row) (t q : ℕ)
   rw [splitShift (by omega : j + split.active.length < (s k).center)]
   exact localEq k le zero (by omega) _
 
-#print axioms splitChannels
 end LoadFamily
 end Prefix
 end

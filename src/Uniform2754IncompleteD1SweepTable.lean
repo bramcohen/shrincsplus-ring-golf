@@ -60,7 +60,6 @@ theorem root (c : ℕ) (hc : c ≤ C) (need : Bool) (r : ℕ)
   rw [Forest.replay,zero_add]
   exact sum_le_sum fun z hz => liftBound (hw z) (T.bound hw c hc _ _ (live z hz) _) r
 
-#print axioms root
 end SweepTable
 end Stem.D1
 end

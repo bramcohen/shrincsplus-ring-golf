@@ -39,7 +39,4 @@ theorem fourthBounds (i : Fin 28) (k : Fin 3) (h : 4 ≤ i.val+1)
   rw [rate]
   exact fullSound ht (ampDenPos k) (shortRateExact k) (ampPooled i k) profile hp (fourthBank i k h)
 
-#print axioms fourthPlan
-#print axioms fourthPrices
-#print axioms fourthBounds
 end Uniform2754.D1.Fresh

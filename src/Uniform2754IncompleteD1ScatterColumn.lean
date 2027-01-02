@@ -41,6 +41,5 @@ theorem columnDigit {b k : ℕ} (hb : 0 < b) (p : ℕ → Scatter)
   rw [edgeDigit hb,route]
   split <;> simp
 
-#print axioms columnDigit
 end Scatter
 end Uniform2754.D1.Fresh

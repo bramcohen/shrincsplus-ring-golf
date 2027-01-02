@@ -48,7 +48,6 @@ theorem jumpValue {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64)
     exact congrArg ((k.choose i : ℚ) * ·)
       (ih (carry.next (3-(d+1)) le) (le.trans hk) (by omega))
 
-#print axioms jumpValue
 end LoadFamily
 end Prefix
 end

@@ -38,5 +38,4 @@ theorem audit28 {q n den x y : ℕ} (hq : q ≤ 28) (hd : den ≤ 2^176)
   · exact lt_of_le_of_lt fac (by decide)
   · exact lt_of_le_of_lt (Nat.mul_le_mul_right _ (Nat.mul_le_mul hd fac)) (by decide)
 
-#print axioms audit28
 end Uniform2754.SideEval.Wide.Thinning

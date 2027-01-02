@@ -49,8 +49,6 @@ theorem lastIdle (r : Row) (f : State → ℚ) (s : State) (free : s.pending = f
   norm_num
   ring
 
-#print axioms lastIdle
-#print axioms lastDiagonal
 end LoadFamily
 end Prefix
 end

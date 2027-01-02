@@ -48,7 +48,6 @@ theorem packedProbeLayer {r : Row} {t : ℕ} (op : closing r t = false)
   intro v _
   rw [eq]
 
-#print axioms packedProbeLayer
 end LoadFamily
 end Prefix
 end

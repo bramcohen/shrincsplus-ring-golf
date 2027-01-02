@@ -65,7 +65,6 @@ theorem groupPerm (xs : List Parcel) : (groupParcels xs).flatten.Perm xs := by
   rw [groupParcels,flattenParcels]
   exact parcelRadixPerm _ _
 
-#print axioms groupPerm
 end LoadFamily
 end Prefix
 end

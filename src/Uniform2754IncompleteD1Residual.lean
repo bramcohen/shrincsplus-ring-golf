@@ -58,7 +58,6 @@ theorem areaResidual {q t h w : ℕ} (lo : 4 ≤ q) (hi : q ≤ 28)
   rw [show 45-(t+h)+1 = 46-(t+h) by omega, show 45-(45-(t+h)) = t+h by omega] at a
   exact a
 
-#print axioms areaResidual
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

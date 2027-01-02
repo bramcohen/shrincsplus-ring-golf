@@ -32,8 +32,6 @@ theorem closeScale {d : ℕ} (h : d ≤ 128) (c m x : ℕ) (z : ℚ) :
       rw [mul_div_cancel₀ _ nz]
     _ = _ := by ac_rfl
 
-#print axioms rootValue
-#print axioms closeScale
 end LoadFamily
 end Prefix
 end

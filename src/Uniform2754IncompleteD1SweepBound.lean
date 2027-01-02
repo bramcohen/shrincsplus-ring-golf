@@ -68,7 +68,6 @@ theorem sweepCeiling {g d l y : ℤ} {b : ℕ} (hl : 0 ≤ l) (w : Spot → ℚ)
     rw [sweepSkip e]
     exact h.trans (down i hi (by omega))
 
-#print axioms sweepCeiling
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

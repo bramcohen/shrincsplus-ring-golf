@@ -44,7 +44,6 @@ theorem probeDotEq (r : Row) (t k h a : ℕ) (test : Check)
   rw [shiftDotEq _ src cap lim d hd]
   exact sum_congr rfl fun _ _ => mul_comm _ _
 
-#print axioms probeDotEq
 end LoadFamily
 end Prefix
 end

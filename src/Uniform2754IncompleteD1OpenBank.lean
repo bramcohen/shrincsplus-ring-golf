@@ -200,5 +200,4 @@ theorem openCellValid {phase a i : ℕ} (hp : phase < 3) (ha : a ≤ activeLimit
     · exact cell2_3 i hi
     · exact cell2_4 i hi
 
-#print axioms openCellValid
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.LoadFamily

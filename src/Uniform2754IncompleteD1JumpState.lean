@@ -50,8 +50,6 @@ theorem jumpTarget {r : Row} (hl : 4 ≤ r.last) {t : ℕ} (ht : t ≤ 3)
     off,decide_false,Bool.false_and]
   by_cases h : t = 3 <;> simp [h,quietIdle,jumpOut,jumpState,quietState]
 
-#print axioms jumpTarget
-#print axioms jumpReset
 end LoadFamily
 end Prefix
 end

@@ -34,6 +34,5 @@ theorem pathFacts (legal : Legal k x y tr) (t : ℕ) :
     exact entry.reset.advance entry.time _ _ (observation_cover _ _ _ _ _)
       step.busyCount step.added
 
-#print axioms pathFacts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

@@ -50,7 +50,6 @@ theorem shortPayout (u q k j : ℕ) (hq : q ≤ 28) (hk : 0 < k) (z : ℕ × ℕ
   exact (lastDiagonal _ _ _ _ reset size).trans (by
     rw [lastIdle _ _ _ rfl,payout,shortClass _ _ _ _ hk,shortRateEq u q]; rfl)
 
-#print axioms shortPayout
 end LoadFamily
 end Prefix
 end

@@ -39,7 +39,6 @@ theorem survivorsPadded {w n k b x count : ℕ} (pad : k+b ≤ w) (src : Below w
   intro i hi
   rw [survivorField pad src j i (mem_range.mp hi),if_neg (mt mem_range.mpr hj),Nat.cast_zero,zero_mul]
 
-#print axioms survivorsPadded
 end LoadFamily
 end Prefix
 end

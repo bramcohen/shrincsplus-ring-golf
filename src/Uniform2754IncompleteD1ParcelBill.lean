@@ -37,7 +37,6 @@ theorem parcelBill {w k s B : ℕ} (hw : 0 < w) (hk : k+s ≤ w)
   simpa only [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat] using
     (Nat.cast_le (α := ℚ)).mpr bound
 
-#print axioms parcelBill
 end LoadFamily
 end Prefix
 end

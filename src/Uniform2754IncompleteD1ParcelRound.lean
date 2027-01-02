@@ -32,7 +32,6 @@ theorem parcelRound {w n k s B : ℕ} (hw : 0 < w) (hk : k+s ≤ w)
   exact rowCeilSum hw hk univ (fun j => (xs.get j).factor) (fun j => (xs.get j).word)
     (fun j _ => src _ (List.get_mem xs j)) room i hi
 
-#print axioms parcelRound
 end LoadFamily
 end Prefix
 end

@@ -51,7 +51,6 @@ theorem jumpLookup {table : ℕ → ℕ} (h : jumpTest table 33 = true)
   rw [ok.2]
   exact jumpDigit (by decide) hj (by have := ok.1; omega) i hi
 
-#print axioms jumpLookup
 end LoadFamily
 end Prefix
 end

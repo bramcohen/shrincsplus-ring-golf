@@ -42,7 +42,6 @@ theorem closeRowSum {r : Row} {t : ℕ} (cl : closing r t = true)
     rw [Nat.cast_mul,mul_assoc]
     rfl
 
-#print axioms closeRowSum
 end LoadFamily
 end Prefix
 end

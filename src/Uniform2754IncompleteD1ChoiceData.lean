@@ -49,8 +49,6 @@ theorem caseScale (price : Price) (f : State → ℚ) :
         (z.kept \ e.marked.toFinset).card (z.mode e.waiting) := by
   simp only [caseBudget,branchCost,TurnCase.cost,turnScale,turnMarks,mul_assoc]
 
-#print axioms caseScale
-#print axioms marksFor_eq
 end LoadFamily
 end Prefix
 end

@@ -42,5 +42,4 @@ theorem stripeKeep {w t : ℕ} (hw : 0 < w) (ht : 0 < t) (n : ℕ) (allow : ℕ 
   rw [digitHigh (vecBound room) (by omega : n*t ≤ i)]
   simp [h]
 
-#print axioms stripeKeep
 end Uniform2754.D1.Fresh

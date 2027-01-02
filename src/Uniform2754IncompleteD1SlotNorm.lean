@@ -40,6 +40,4 @@ theorem freshNormRead {w q n d c : ℕ} (hw : 0 < w) (hd : d < n) (hc : c ≤ q)
     exact eq.symm
   simp [slotNorm]
 
-#print axioms freshNormRead
-#print axioms resetNorm
 end Uniform2754.D1.Fresh

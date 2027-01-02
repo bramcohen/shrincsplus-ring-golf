@@ -33,5 +33,4 @@ theorem startVerified {q u : ℕ} (hq : q ≤ 28) (hu : u = 16 ∨ u = 32 ∨ u 
   · exact startAllEq start32 _ (Nat.lt_succ_of_le hq)
   · exact startAllEq start64 _ (Nat.lt_succ_of_le hq)
 
-#print axioms startVerified
 end Uniform2754.SideEval.Wide.Thinning

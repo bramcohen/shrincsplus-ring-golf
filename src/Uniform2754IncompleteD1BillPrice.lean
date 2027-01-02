@@ -55,8 +55,6 @@ theorem ceiling (up : ∀ d ≤ q, M d ≤ N d) (t m L c : ℕ)
     exact best.trans (mul_le_mul_of_nonneg_left (premiumMono up _ _) zero_le)
   exact zero_le
 
-#print axioms missing
-#print axioms ceiling
 end Schedule
 end Stem.D1
 end

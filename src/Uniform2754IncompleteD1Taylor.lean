@@ -45,5 +45,4 @@ theorem shifted (cap : q.factorial < 2^w) (le : k ≤ q) (j m : ℕ) :
   · rw [if_neg (by omega : ¬ q+j-k ≤ q),Nat.choose_eq_zero_of_lt (by omega : k < j)]
     simp
 
-#print axioms shifted
 end Uniform2754.SideEval.Wide.Thinning

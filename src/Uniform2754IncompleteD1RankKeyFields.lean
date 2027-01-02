@@ -43,9 +43,6 @@ theorem signBitEq (d : ℕ) (h : d < 16) :
     signBit d = (-1 : ℤ)^((List.range 4).filter (fun i => d.testBit i)).length := by
   interval_cases d <;> decide
 
-#print axioms signBitEq
-#print axioms keyLengthEq
-#print axioms keyUnionEq
 end LoadFamily
 end Prefix
 end

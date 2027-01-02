@@ -40,6 +40,5 @@ theorem inputsOne_sound {M : ℕ → ℚ≥0} {A : ℚ≥0} {q : ℕ} {F : ℕ �
       rw [add_zero] at t
       exact t
 
-#print axioms inputsOne_sound
 end
 end Uniform2754.D1.Packed

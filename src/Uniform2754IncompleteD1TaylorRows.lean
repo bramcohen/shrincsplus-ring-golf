@@ -57,7 +57,4 @@ theorem readStrict {w q n i : ℕ} (m : ℕ → ℕ → ℕ) (hi : i < n)
     rw [kernelSplit]; exact Nat.le_add_right _ _)]
   exact strictProduct _ cap (h i hi).room j
 
-#print axioms readRows
-#print axioms readStrict
-#print axioms rowAt
 end Uniform2754.SideEval.Wide.Thinning

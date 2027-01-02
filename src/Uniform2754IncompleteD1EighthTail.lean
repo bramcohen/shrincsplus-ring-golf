@@ -33,8 +33,6 @@ theorem eighthStart {u w : ℕ} (hu : u = 16 ∨ u = 32 ∨ u = 64) (pad : 572 �
   have mem : 28 ∈ seedLoads u := by rcases hu with e|e|e <;> rw [e] <;> decide
   exact middleStart (r:=⟨u,28,8⟩) le_rfl (by change 8 ≤ 13; decide) hu le_rfl mem pad z
 
-#print axioms eighthTailEq
-#print axioms eighthStart
 end LoadFamily
 end Prefix
 end

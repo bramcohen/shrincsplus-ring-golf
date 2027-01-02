@@ -48,5 +48,4 @@ theorem rowCeilSum {α : Type} {w n k s B : ℕ} (hw : 0 < w) (hk : k+s ≤ w)
   rw [weightedLaneSum A a x w bound]
   exact cap d
 
-#print axioms rowCeilSum
 end Uniform2754.D1.Fresh

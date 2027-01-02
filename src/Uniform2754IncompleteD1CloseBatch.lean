@@ -46,7 +46,6 @@ theorem closeBatch {α : Type} (A : Finset α) {r : Row} {t q : ℕ}
   exact batchCharge A x (fun a k => numeratorAt r t (after a k) y) hq (by decide : 128 ≤ 176)
     ok (inside y hy) (input y hy) (fun j => f (addState j y)) (fun j => nn _)
 
-#print axioms closeBatch
 end LoadFamily
 end Prefix
 end

@@ -51,7 +51,6 @@ theorem seedPairRead {r : Row} {b w : ℕ} (ok : seedFits r b = true) (pad : b+1
   · rw [sh.2]
   rw [mul_zero]
 
-#print axioms seedPairRead
 end LoadFamily
 end Prefix
 end

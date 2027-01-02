@@ -38,7 +38,6 @@ theorem terminalTarget (r : Row) (s : State) (extra w : ℕ) (he : s.pending = f
       Nat.testBit_or,b₁,b₂,b₃,bne_iff_ne.mpr h]
   simp [finalClass,highCount,target,terminalMove,terminalClass,a,b,terminalFlag,hp,Nat.testBit_or,b₁,b₂,b₃]
 
-#print axioms terminalTarget
 end LoadFamily
 end Prefix
 end

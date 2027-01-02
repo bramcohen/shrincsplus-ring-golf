@@ -31,6 +31,4 @@ theorem firstBounds (i : Fin 28) (k : Fin 3) (h : firstLoad k ≤ i.val+1)
   exact singleSound (by omega : i.val+1 ≤ 28) ht (ampDenPos k)
     (shortRateExact k) (ampPooled i k) profile hp (firstBank i k h)
 
-#print axioms firstActive
-#print axioms firstBounds
 end Uniform2754.D1.Fresh

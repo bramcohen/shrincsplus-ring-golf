@@ -141,10 +141,6 @@ theorem areaWords (a : Schedule) (ad : ℕ → ℚ≥0) (cap : ℕ → ℕ → �
   refine Subtype.mk_le_mk.mpr (max_le_max ?_ le_rfl)
   exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left tot sc) (pow_pos hx r).le
 
-#print axioms rateOne
-#print axioms unitAge
-#print axioms laneCaps
-#print axioms areaWords
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

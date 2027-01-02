@@ -46,6 +46,4 @@ theorem freshBelow {w t n a b x : ℕ} (src : Below w (2^b) x) :
     Below w (2^b) (freshShift w t n a x) :=
   (keepBelow src _).shift (by positivity) _
 
-#print axioms freshRead
-#print axioms freshBelow
 end Uniform2754.D1.Fresh

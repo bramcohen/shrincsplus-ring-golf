@@ -138,16 +138,5 @@ theorem transfer (rho : ℕ → ℚ≥0) (b : ℕ) (h : p ≤ q) (G : Vec End �
   exact ⟨M, Vle_trans (word_le h rho 0 true false _) first, N,
     Vle_trans (pay_le h _) last, tail⟩
 
-#print axioms lin_le
-#print axioms mul_le
-#print axioms repair_le
-#print axioms fresh_le
-#print axioms push_le
-#print axioms dist_le
-#print axioms table_le
-#print axioms word_le
-#print axioms pay_le
-#print axioms seed_le
-#print axioms transfer
 end
 end Uniform2754.IncompleteRows.EndBands2752

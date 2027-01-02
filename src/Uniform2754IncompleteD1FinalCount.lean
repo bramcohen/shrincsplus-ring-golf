@@ -58,7 +58,6 @@ theorem pathCount (k : Fin 3) (a : RouteCase q j)
     (stateFor k a (j.val+1)).count = (recent k a).card :=
   finalCount k a (pathFacts legal (j.val+1)).1
 
-#print axioms pathCount
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

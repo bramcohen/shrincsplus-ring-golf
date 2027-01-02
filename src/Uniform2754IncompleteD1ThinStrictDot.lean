@@ -43,7 +43,6 @@ theorem strictPackedDot {w q n i : ℕ} (m : ℕ → ℕ → ℕ) (hi : i < n)
     mul_pos (Nat.cast_pos.mpr (Nat.factorial_pos _)) (Nat.cast_pos.mpr (Nat.factorial_pos _))
   rw [readStrict m hi h cap,Nat.cast_mul,Nat.cast_mul,mul_div_cancel_left₀ _ pos.ne']
 
-#print axioms strictPackedDot
 end LoadFamily
 end Prefix
 end

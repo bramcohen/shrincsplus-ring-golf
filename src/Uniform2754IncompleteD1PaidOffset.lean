@@ -60,7 +60,6 @@ theorem singleGap (F : Fin n → ℕ) (m : matchesChoice k t x y b c)
     rw [updatedFees,choiceFees,replaceFee,if_pos rfl,e.status]
     exact directFeeGap _ _ _ _ _ _ nz
 
-#print axioms singleGap
 end LoadFamily
 end Prefix
 end

@@ -42,5 +42,4 @@ theorem fastFreshEq (w t n a x : ℕ) :
   have ok (i : ℕ) : i+a < t ↔ i < t-a := by omega
   simp only [fastFresh,freshShift,stripeMask,decide_eq_true_eq,ok,lowFields w _ t (Nat.sub_le t a)]
 
-#print axioms fastFreshEq
 end Uniform2754.D1.Fresh

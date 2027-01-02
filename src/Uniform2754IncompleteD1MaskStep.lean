@@ -34,7 +34,6 @@ theorem maskStep (p : Price) (r : Row) (t : ℕ) (f : State → ℚ) (source : S
   funext j
   exact maskModesEq p r t f s m h j
 
-#print axioms maskStep
 end LoadFamily
 end Prefix
 end

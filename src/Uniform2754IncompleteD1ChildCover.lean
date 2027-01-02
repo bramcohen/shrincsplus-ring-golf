@@ -71,8 +71,6 @@ theorem childCover.collect {I : Type} [DecidableEq I] (A : Finset I) (d : I → 
     intro f _
     rw [sum_insert ha]
 
-#print axioms childCover.collect
-#print axioms childCover.single
 end LoadFamily
 end Prefix
 end

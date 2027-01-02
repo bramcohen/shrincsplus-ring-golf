@@ -25,5 +25,4 @@ theorem fastDrawEq {w : ℕ} (hw : 0 < w) (q n h a o x : ℕ) :
     fastDraw w q n h a o x = drawWord w q n h a o x := by
   simp only [fastDraw,fastSlotEq hw (Nat.succ_pos q),fastFreshEq,drawWord,oldWord,pairScale]
 
-#print axioms fastDrawEq
 end Uniform2754.D1.Fresh

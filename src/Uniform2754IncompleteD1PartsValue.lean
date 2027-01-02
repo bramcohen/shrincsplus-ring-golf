@@ -52,8 +52,6 @@ theorem partsFit {r : Row} {w b c : ℕ} {ps : List SlicePart} (last : 4 ≤ r.l
   intro x hx
   exact List.mem_flatMap.mpr ⟨i,hm,hx⟩
 
-#print axioms partsValue
-#print axioms partsFit
 end LoadFamily
 end Prefix
 end

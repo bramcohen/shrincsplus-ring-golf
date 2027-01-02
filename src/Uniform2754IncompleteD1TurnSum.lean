@@ -52,7 +52,6 @@ theorem branchSum (hi : t < 46) (ready : ∀ b ∈ K, Exposed k t (H b))
   unfold branchCost
   rw [kept_eq hz]
 
-#print axioms branchSum
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

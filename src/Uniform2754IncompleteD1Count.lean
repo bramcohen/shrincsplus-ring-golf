@@ -45,9 +45,6 @@ theorem Charge.total (a : Charge m q L h c) (M : ℕ → ℚ≥0)
   · rw [short h,mul_zero,mul_zero]
   exact mul_le_mul_of_nonneg_right (a.bound (by omega) M) zero_le
 
-#print axioms rated
-#print axioms unrated
-#print axioms Charge.total
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

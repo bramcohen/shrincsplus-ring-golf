@@ -50,7 +50,6 @@ theorem fifthEval {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64) (hl : r.las
     split <;> simp
   simp
 
-#print axioms fifthEval
 end LoadFamily
 end Prefix
 end

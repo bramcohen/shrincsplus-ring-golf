@@ -52,7 +52,6 @@ theorem doubleFactor (h : represents r c F) (flat : uniformAt r t s)
   have ht : ¬oldEnough (atLoad r q) t b 8 = true := age
   simp [doublePart,ht]
 
-#print axioms doubleFactor
 end LoadFamily
 end Prefix
 end

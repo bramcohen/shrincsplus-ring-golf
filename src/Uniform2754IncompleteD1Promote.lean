@@ -64,7 +64,6 @@ theorem promote (hq : q ≤ 28) (le : t ≤ j.val) (short : j.val ≤ 27) (p : h
   have same := h.sameNext a c le p hit
   exact ⟨pay.2 _ _ _ hit,activeEq'.trans same.activeEq,wait.trans same.waitEq,same.datesEq⟩
 
-#print axioms promote
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

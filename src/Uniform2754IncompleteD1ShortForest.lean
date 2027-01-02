@@ -76,7 +76,6 @@ theorem shortRoot (w : Spot → ℚ) (small : 16*d ≤ 5*size b) {L c : ℕ}
     replay L b d w c (-1) 0 true r = 0 :=
   tooShort w small c 0 (by omega) _ _ _ _ (by simp) (by omega) (by omega)
 
-#print axioms shortRoot
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

@@ -29,7 +29,6 @@ theorem sevenTailEq {r : Row} (hl : r.last = 7) (z : ℕ × ℕ) :
   have next := youngStepEq (k:=30) hl (Or.inr (rfl : 6 = 6)) (by decide) fin
   exact youngStepEq (k:=28) hl (Or.inl (rfl : 5 = 5)) (by decide) next
 
-#print axioms sevenTailEq
 end LoadFamily
 end Prefix
 end

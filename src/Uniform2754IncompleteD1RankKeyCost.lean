@@ -52,7 +52,6 @@ theorem keyCostEq {b : ℕ} (hb : b ≤ 2) (d n x : ℕ) (hn : n ≤ 8) :
   rw [maskCostPerm b perm]
   rfl
 
-#print axioms keyCostEq
 end LoadFamily
 end Prefix
 end

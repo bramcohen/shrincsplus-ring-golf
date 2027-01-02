@@ -60,7 +60,6 @@ theorem checkedInvoice (book : hasPrices)
   obtain ⟨x⟩ := input i j k active lo h
   exact x.cover
 
-#print axioms checkedInvoice
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

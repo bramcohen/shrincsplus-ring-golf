@@ -78,7 +78,4 @@ theorem priceUpper {u : ℚ} (hu : 1 < u) (h : Shape c f)
   rw [le_div_iff₀ (basisPos hu (hc.trans hr)),mul_comm]
   exact high
 
-#print axioms priceUpper
-#print axioms priceBetween
-#print axioms Shape.sum
 end Uniform2754.D1.Fresh

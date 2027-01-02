@@ -71,7 +71,6 @@ def bill (a : Schedule) (book : hasPrices) (M : ℕ → ℚ≥0)
     intro L r
     split <;> first | assumption | exact zero_lt_one
 
-#print axioms bill
 end Schedule
 end Stem.D1
 end

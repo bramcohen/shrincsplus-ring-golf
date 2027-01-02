@@ -35,5 +35,4 @@ theorem atDiagonal {q u i j : ℕ} (ok : startReady q u = true) (hi : i ≤ q) (
       digitVec room (by omega : i-1 < q+1),if_neg (by omega : j ≠ i)]
     exact digitHigh (n:=1) (by simpa using small (i-1) (by omega)) (by omega)
 
-#print axioms atDiagonal
 end Uniform2754.SideEval.Wide.Thinning

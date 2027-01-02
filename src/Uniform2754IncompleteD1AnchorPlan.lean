@@ -53,7 +53,4 @@ theorem bracketSpec (q : ℕ) (le : q ≤ 28) (l : List ℕ) :
         · simp [e]
         exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ e)
 
-#print axioms bracketSpec
-#print axioms planCount
-#print axioms anchorLoad
 end Uniform2754.D1.Fresh

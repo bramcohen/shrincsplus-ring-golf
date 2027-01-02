@@ -50,7 +50,6 @@ theorem oneUpdated (e : Frame.Exposure k t u) (z : TurnCase n) (c : Choice n)
     split <;> decide
   | pair l o => exact oneReplace (oneReplace h l (le_refl 1)) o (le_refl 1)
 
-#print axioms oneUpdated
 end LoadFamily
 end Prefix
 end

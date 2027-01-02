@@ -72,8 +72,6 @@ theorem pairList (S : Finset (Fin n)) (w : WaitingPair n) (f : TurnCase n → �
       sumBits (fun c => sumBits fun d => sumBits fun e => f ⟨S,c,d,e⟩) := by
   simp [turnList,sumBits,add_assoc]
 
-#print axioms pairList
-#print axioms soloList
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

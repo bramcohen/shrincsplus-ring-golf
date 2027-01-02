@@ -56,8 +56,6 @@ theorem PhysicalCover.proof (p : PhysicalCover k j q z) :
   rw [counts.busy,counts.count]
   exact card_le_card (book_sub _ _ _)
 
-#print axioms PhysicalCover.proof
-#print axioms afterReset.next
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

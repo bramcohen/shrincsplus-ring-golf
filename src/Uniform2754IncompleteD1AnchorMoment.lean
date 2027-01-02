@@ -14,7 +14,6 @@ open OrbitLimits
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 namespace Stem.D1
 
-
 open Layout _root_.Uniform2754.D1.Fresh
 
 /-- The input from the population-dependent prefix calculation. Only the
@@ -49,7 +48,6 @@ theorem anchorMoments (k : Fin 3) (j : Fin 44) (i : Fin 28)
   intro z hz
   exact (mul_le_mul_of_nonneg_right ((proof z hz).bound i.isLt hz) hs).trans (round z hz)
 
-#print axioms anchorMoments
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

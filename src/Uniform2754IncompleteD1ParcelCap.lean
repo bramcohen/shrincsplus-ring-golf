@@ -46,7 +46,6 @@ theorem openParcelCap {r : Row} {t : ℕ} (op : closing r t = false)
   dsimp only [openParcel,RouteAudit.run]
   exact scatterCap _ ((guardIff (by omega) (by omega)).mp src).2 pad valid.1.1
 
-#print axioms openParcelCap
 end LoadFamily
 end Prefix
 end

@@ -40,8 +40,6 @@ theorem runCostEq {n x k y : ℕ} (ok : expand 9 n x = (k,y)) (lo : 0 < k)
   rw [runCost,expandEq,ok,totalCost,rowSumEq _ _ _ _ _ lo hi]
   rfl
 
-#print axioms runCostEq
-
 def decZ6 (s : String) : ℕ :=
   (s.toList.foldl (fun (p : ℕ × ℕ) ch =>
     let v := ch.toNat

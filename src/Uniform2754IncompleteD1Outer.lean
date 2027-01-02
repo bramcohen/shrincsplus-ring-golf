@@ -59,6 +59,5 @@ theorem checked (lo : 1 ≤ q) (h : Inputs M A q F (q-1) a r) (pos : 0 < A) :
   rw [show q-1+2 = q+1 by omega]
   exact initial _ _ _
 
-#print axioms checked
 end
 end Uniform2754.D1.Packed

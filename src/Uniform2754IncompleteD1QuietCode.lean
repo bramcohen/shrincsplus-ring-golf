@@ -65,8 +65,6 @@ theorem QuietCode.decode {xs : List ℕ} {x n : ℕ} (h : QuietCode xs x n) (hn 
   rw [decodeEncode hn good]
   exact perm
 
-#print axioms QuietCode.extend
-#print axioms QuietCode.decode
 end LoadFamily
 end Prefix
 end

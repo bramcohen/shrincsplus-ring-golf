@@ -15,7 +15,6 @@ open OrbitLimits
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 namespace Stem.D1
 
-
 open LateCount.Full.Alive LateCount.Full.Alive.Prefix
 variable {q t : â„•} {j : Fin 44} {k : Fin 3} {a : RouteCase q j}
 variable {w w' : Funding q} {u v : LateCount.Full.Alive.Prefix.Frame q j.val}
@@ -62,7 +61,6 @@ theorem Funded.advance (h : Funded k a w t u) (legal : validRoute k a) (le : t â
     rw [same,fee]
     exact carryStored (a:=w.pick) (b:=w'.pick) h.stored keep obs
 
-#print axioms Funded.advance
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

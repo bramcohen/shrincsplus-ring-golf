@@ -39,7 +39,6 @@ theorem applyOpen {r : Row} {t : ℕ} (op : closing r t = false)
   have e : a.dest.getD ((a.table ok).index m) {} = m.sort := (a.found ok i hi m hm).2
   simp only [maskPay,op,Bool.false_eq_true,if_false,e]
 
-#print axioms applyOpen
 end RouteAudit
 end LoadFamily
 end Prefix

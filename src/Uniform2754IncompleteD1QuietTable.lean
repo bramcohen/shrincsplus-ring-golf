@@ -30,7 +30,6 @@ theorem quietTable {u last : ℕ} (hu : u = 16 ∨ u = 32 ∨ u = 64) (hl : last
   · exact quietCheck64_2
   · exact quietCheck64_3
 
-#print axioms quietTable
 end LoadFamily
 end Prefix
 end

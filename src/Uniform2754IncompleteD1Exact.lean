@@ -131,7 +131,6 @@ theorem checked (M : ℕ → ℚ≥0) (lo : 4 ≤ q) (hi : q ≤ 28) (L : ℕ) (
     exact (div_le_iff₀ (pow_pos (p.xpos L r) r)).mp (partBound _)
 end Plan
 
-#print axioms Plan.checked
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

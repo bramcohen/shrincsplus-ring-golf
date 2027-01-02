@@ -42,7 +42,6 @@ theorem paidBills (p : Bills) (check : ∀ (i : Fin 28) (j : Fin 44) (k : Fin 3)
       (Nat.succ_le_succ rangeJ.2) _
   exact NNRat.cast_le.mpr le
 
-#print axioms paidBills
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

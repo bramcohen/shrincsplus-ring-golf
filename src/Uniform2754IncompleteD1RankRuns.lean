@@ -46,6 +46,4 @@ theorem scoreAppend (f : ℕ → ℕ) (u v : ℕ × ℕ) :
       Nat.div_eq_of_lt (Nat.mod_lt _ (by positivity)),zero_add]
     rfl
 
-#print axioms scoreAppend
-#print axioms scoreLeaf
 end Uniform2754.SideEval.Wide.RankColumn

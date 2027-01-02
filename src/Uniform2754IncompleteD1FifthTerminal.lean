@@ -73,8 +73,6 @@ theorem fifthWaitEnd {r : Row} (hl : r.last = 5) (c i : ℕ) (hi : i ≤ 28) (z 
     rfl
   rw [terminalStep r s _ reset size hi,cl,amt]
 
-#print axioms fifthIdleEnd
-#print axioms fifthWaitEnd
 end LoadFamily
 end Prefix
 end

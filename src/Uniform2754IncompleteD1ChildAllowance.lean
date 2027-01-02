@@ -57,8 +57,6 @@ theorem childAllowance (F d : Fin n → ℕ) (x : Ticket) (b : Trace n j)
   simp only [leafCost,turnScale,payment,r]
   ring
 
-#print axioms childAllowance
-#print axioms leafNN
 end LoadFamily
 end Prefix
 end

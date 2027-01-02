@@ -60,7 +60,6 @@ theorem successorStep (le : t ≤ j.val) (p : h.requiresMove a c x y b)
   rw [move,mark]
   rfl
 
-#print axioms successorStep
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

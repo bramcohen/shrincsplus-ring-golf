@@ -63,8 +63,6 @@ theorem routePrice (k : Fin 3) (j : Fin 44) (tr : Trace q j.val)
   · exact mul_comm _ _
   simp
 
-#print axioms routeNonneg
-#print axioms routePrice
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

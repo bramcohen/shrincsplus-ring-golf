@@ -52,7 +52,6 @@ theorem bound (d : ℕ) (hd : d ≤ i.val+1) :
     univ T.weight T.profile _ _ _ T.positive.le (fun b _ => T.size b)
     T.room T.group (fun _ => mem_univ _) (fun b _ => T.mass b) d (fun _ => le_rfl)
 
-#print axioms bound
 end RouteTable
 end Stem.D1
 end

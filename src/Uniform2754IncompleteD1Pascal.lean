@@ -51,8 +51,6 @@ theorem listBinomial (n : ℕ) (f : ℕ → ℚ) :
   rw [←List.sum_toFinset _ List.nodup_range,eq]
   simp only [choose_eq,binomial]
 
-#print axioms splitBinomial
-#print axioms listBinomial
 end LoadFamily
 end Prefix
 end

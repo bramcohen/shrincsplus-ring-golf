@@ -31,7 +31,6 @@ theorem sevenStart {u w : ℕ} (hu : u = 16 ∨ u = 32 ∨ u = 64) (pad : 572 �
   rw [seedAdvance ok pad hu le_rfl (by decide : 4 < 7) (by decide : 7 < 8)] at next
   exact next
 
-#print axioms sevenStart
 end LoadFamily
 end Prefix
 end

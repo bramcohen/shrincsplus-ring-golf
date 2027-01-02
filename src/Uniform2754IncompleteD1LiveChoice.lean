@@ -41,7 +41,6 @@ theorem LiveFrame.eligible (le : t ≤ j.val)
   intro i off
   exact ⟨h.funds.fee i,dormantDummy (j:=j) (fund.stored i off).1,hit.2.1.2.1 i⟩
 
-#print axioms LiveFrame.eligible
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

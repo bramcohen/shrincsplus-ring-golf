@@ -44,7 +44,6 @@ theorem slotAnchor {r : Row} {w : ℕ} (ok : seedFits r w = true) (hq : r.lanes 
   rw [←slotStart ok]
   exact jumpAnchor hq hu short last z
 
-#print axioms slotAnchor
 end LoadFamily
 end Prefix
 end

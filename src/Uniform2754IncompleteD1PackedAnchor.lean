@@ -34,7 +34,6 @@ theorem packedChecked {r : Row} {w b : ℕ} (hq : r.lanes ≤ 28)
   refine (div_le_div_of_nonneg_right le (by positivity : (0:ℚ) ≤ r.lanes.factorial)).trans ?_
   exact ceilDiv_bound _ (Nat.factorial_pos _)
 
-#print axioms packedChecked
 end LoadFamily
 end Prefix
 end

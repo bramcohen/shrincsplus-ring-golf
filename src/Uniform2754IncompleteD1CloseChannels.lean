@@ -46,7 +46,6 @@ theorem closeChannels {α : Type} (A : Finset α)
   rw [closingShift (by omega : j < (after k).center)]
   exact localEq k le zero (by omega) _
 
-#print axioms closeChannels
 end LoadFamily
 end Prefix
 end

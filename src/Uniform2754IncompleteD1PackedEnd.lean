@@ -25,7 +25,6 @@ theorem packedClassEq (w : ℕ) (xs : List PackedRow) (z : ℕ × ℕ) :
     simp only [packedClass,List.map_cons,value_cons,dateValue,List.sum_cons,PackedRow.rootEq] at ih ⊢
     rw [ih]
 
-#print axioms packedClassEq
 end LoadFamily
 end Prefix
 end

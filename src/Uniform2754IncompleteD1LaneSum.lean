@@ -18,5 +18,4 @@ theorem weightedLaneSum {α : Type} (s : Finset α) (a x : α → ℕ) (w : ℕ)
     rw [eq,Nat.add_comm]
     exact room i
 
-#print axioms weightedLaneSum
 end Uniform2754.SideEval.Wide

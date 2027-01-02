@@ -15,7 +15,6 @@ open OrbitLimits
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 namespace Stem.D1
 
-
 open LateCount.Full.Alive LateCount.Full.Alive.Prefix
 variable {q : ℕ} {j : Fin 44}
 
@@ -77,7 +76,6 @@ theorem fundedRoot (k : Fin 3) (o : Fin (Event.width k)) (S : Finset (Fin q))
       exact False.elim (Nat.lt_irrefl _ rel.pos)
   · simp [initialFunding,LateCount.Full.Alive.Prefix.Frame.first]
 
-#print axioms fundedRoot
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

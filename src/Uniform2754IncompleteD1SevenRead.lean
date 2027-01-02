@@ -43,7 +43,6 @@ theorem sevenIdleScale {r : Row} {book : SevenBook} {j b : ℕ}
     exact ready.marked j hj (by by_contra gt; simp [seedDiag,gt] at ne))]
   by_cases good : min b 1 = h <;> simp [good,sevenIdle,add_div]
 
-#print axioms sevenIdleScale
 end LoadFamily
 end Prefix
 end

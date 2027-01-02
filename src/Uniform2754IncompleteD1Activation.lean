@@ -74,7 +74,6 @@ theorem activationSum :
   exact congrArg List.sum (List.map_congr_left (fun a _ =>
     activationPrice price r t f s m i _ mode a))
 
-#print axioms activationSum
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

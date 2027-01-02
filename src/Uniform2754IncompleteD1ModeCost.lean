@@ -53,8 +53,6 @@ theorem pendingCost (p : s.pending = true) (b : Bool) :
   rw [pair_average,←modeDecomposition,p]
   rfl
 
-#print axioms pendingCost
-#print axioms noPairCost
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

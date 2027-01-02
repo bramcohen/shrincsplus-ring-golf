@@ -52,8 +52,6 @@ theorem jumpPaidDigit {table : ℕ → ℕ} (ok : jumpTest table 33 = true)
   · exact Nat.le_of_lt (Nat.mod_lt _ (by positivity))
   exact Nat.zero_le _
 
-#print axioms jumpWideDigit
-#print axioms jumpPaidDigit
 end LoadFamily
 end Prefix
 end

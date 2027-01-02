@@ -46,5 +46,4 @@ theorem fieldScaleEq {w b : ℕ} {mask f : ℕ → ℕ} (m : fieldMasks w b mask
           Nat.mod_eq_of_lt (show digit w k x < 2^w from Nat.mod_lt _ (by positivity)),one_mul]
     rw [fieldScale,affineLane (fun k => (eq k).trans_lt (room k)),eq]
 
-#print axioms fieldScaleEq
 end Uniform2754.SideEval.Wide.Thinning

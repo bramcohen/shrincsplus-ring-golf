@@ -61,7 +61,6 @@ theorem familyCover (p : ExactProof k price z q) (ok : regular p) :
   rw [first_node] at h
   simpa only [Nat.sub_zero,Node.charge,rootNode,Frame.allowance,Frame.first,one_mul] using h
 
-#print axioms familyCover
 end LoadFamily
 end Prefix
 end

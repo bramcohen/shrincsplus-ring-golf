@@ -42,7 +42,6 @@ theorem packedParts (M : ℕ → ℚ≥0) (A : ℚ≥0) (q : ℕ) (F : ℕ → �
       rw [e,_root_.Uniform2754.SideEval.Wide.digit,add_mul,one_mul,pow_add,← Nat.div_div_eq_div_mul] at h
       exact h
 
-#print axioms packedParts
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

@@ -40,7 +40,6 @@ def physicalEnvelope (short : j.val ≤ 27) (charges : ℕ → ℚ)
   envelope k j short z rankPrice charges
     (fun n le mem => (physicalFromTurns (physical n le mem)).proof) checked
 
-#print axioms physicalEnvelope
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

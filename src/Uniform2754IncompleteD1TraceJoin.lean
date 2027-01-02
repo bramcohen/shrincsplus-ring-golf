@@ -50,9 +50,6 @@ theorem nextAgrees {a : Trace n j} (h : agrees t a b) (h' : agrees (t+1) b b') :
   · exact h' _ (by simp)
   rfl
 
-#print axioms sameAction
-#print axioms extendAgrees
-#print axioms nextAgrees
 end LoadFamily
 end Prefix
 end

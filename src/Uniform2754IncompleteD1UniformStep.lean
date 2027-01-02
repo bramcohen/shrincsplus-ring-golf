@@ -38,7 +38,6 @@ theorem uniformStep {r : Row} {t : ℕ} (early : t < r.last) (p : Price) (f : St
   simp only [afterThin,beq_eq_false_iff_ne.mpr early.ne,Bool.false_and,Bool.false_eq_true,
     if_false,quietMarks,n]
 
-#print axioms uniformStep
 end LoadFamily
 end Prefix
 end

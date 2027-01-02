@@ -49,7 +49,6 @@ theorem splitBatch {α : Type} (A : Finset α) (r : Row) (t q : ℕ) (hq : q ≤
   rw [length a ha]
   rfl
 
-#print axioms splitBatch
 end LoadFamily
 end Prefix
 end

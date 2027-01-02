@@ -51,8 +51,6 @@ def receiver (p : Option (WaitingPair n)) (direct : Option (Fin n)) :=
   | none => direct
   | some w => some w.outer
 
-#print axioms matchingRebate
-#print axioms pickFacts
 end LoadFamily
 end Prefix
 end

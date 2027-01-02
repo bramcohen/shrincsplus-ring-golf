@@ -63,7 +63,6 @@ theorem fourthEval {r : Row} (hl : r.last = 4) (hq : r.lanes ≤ 28) (z : ℕ ×
     rw [fourthTerm,if_neg (hz i)]
   simp [hb,mem_range,zero]
 
-#print axioms fourthEval
 end LoadFamily
 end Prefix
 end

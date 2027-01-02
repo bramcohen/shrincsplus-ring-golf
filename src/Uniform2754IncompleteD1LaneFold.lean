@@ -32,7 +32,6 @@ theorem laneFoldEq {w : ℕ} {x u : State → ℕ} {g : ℕ × ℕ → State →
   intro v _
   exact laneTermEq ok r t s (masks m) v
 
-#print axioms laneFoldEq
 end LoadFamily
 end Prefix
 end

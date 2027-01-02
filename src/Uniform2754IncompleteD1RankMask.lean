@@ -54,5 +54,4 @@ theorem keepEq (n a z mask : ℕ) (ts : List ℕ) (ht : ∀ t ∈ ts, t < 4) :
     cases acceptsAt z mask t (word a i) <;>
       cases ts.all (fun j => acceptsAt z mask j (word a i)) <;> rfl
 
-#print axioms keepEq
 end Uniform2754.SideEval.Wide.RankColumn

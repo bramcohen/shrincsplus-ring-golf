@@ -52,8 +52,4 @@ theorem quietBounds (i : Fin 28) (k : Fin 3) (last : ℕ)
   exact singleSound (by omega : i.val+1 ≤ 28) ht (ampDenPos k)
     (shortRateExact k) (ampPooled i k) profile hp (quietBank i k last hl h)
 
-#print axioms quietActiveLoad
-#print axioms quietPlan
-#print axioms quietPrices
-#print axioms quietBounds
 end Uniform2754.D1.Fresh

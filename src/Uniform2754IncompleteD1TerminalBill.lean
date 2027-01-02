@@ -28,7 +28,6 @@ theorem terminalStep (r : Row) (s source : State) (eq : source.reset r r.last = 
     terminalScale _ _ _ hi,terminalUnits,rankOracleEq,Nat.cast_mul,Nat.cast_mul,
     Nat.cast_pow,Nat.cast_ofNat]
 
-#print axioms terminalStep
 end LoadFamily
 end Prefix
 end

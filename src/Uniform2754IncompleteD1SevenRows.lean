@@ -36,7 +36,6 @@ theorem sevenRows {r : Row} {cache data : ℕ} (ok : sixReady r cache)
   intro j hj a ha
   exact (rows j hj a (by omega)).2
 
-#print axioms sevenRows
 end LoadFamily
 end Prefix
 end

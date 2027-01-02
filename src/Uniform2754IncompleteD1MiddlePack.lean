@@ -40,7 +40,6 @@ theorem laneTermEq (ok : LaneValue w x u g) (r : Row) (t : ℕ)
     (v.weight * 2^(132-v.shift) * middleRate r t s m v)
   simpa only [mul_ite,mul_zero] using eq
 
-#print axioms laneTermEq
 end LoadFamily
 end Prefix
 end

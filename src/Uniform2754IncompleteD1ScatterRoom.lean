@@ -43,6 +43,5 @@ theorem guardedRead {w n k x b : ℕ} (p : ℕ → Scatter)
     digit w d (packed w n k p x) = ∑ j ∈ range n, matrix k p j d * digit w j x := by
   exact packedRead p ((guardIff hw hb).mp ok).2 (by positivity) room d
 
-#print axioms guardedRead
 end Scatter
 end Uniform2754.D1.Fresh

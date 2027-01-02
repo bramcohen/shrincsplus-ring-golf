@@ -80,8 +80,6 @@ theorem pinsHit (legal : Legal k x y b) (h : history H y)
       exact ⟨h _,left⟩
     exact h _
 
-#print axioms pinsHit
-#print axioms pinsSub
 end LoadFamily
 end Prefix
 end

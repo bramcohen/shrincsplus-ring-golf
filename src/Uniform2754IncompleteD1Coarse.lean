@@ -69,7 +69,6 @@ theorem replaySplit (g d : ℤ) (b : ℕ) (w : Spot → ℚ)
     rw [if_neg age]
     simp [show z.1+1 = b+1 by omega]
 
-#print axioms replaySplit
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

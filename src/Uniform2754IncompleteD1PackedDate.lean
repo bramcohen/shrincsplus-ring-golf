@@ -39,7 +39,6 @@ theorem dateRowsLe {r : Row} {t w b : ℕ} {xs : List PackedRow}
   obtain ⟨x,hx,mem⟩ := List.mem_flatMap.mp (List.mem_filter.mp hp).1
   exact PackedRow.emitBelow pad (List.all_eq_true.mp ready x hx) mem
 
-#print axioms dateRowsLe
 end LoadFamily
 end Prefix
 end

@@ -28,7 +28,6 @@ theorem maskRateEq (date t : ℕ) (last : Bool) (k : ℕ) (check : Check) (m : M
   rw [maskRate,closedMarks,updateBucket m k]
   simp only [routeSortEq]
 
-#print axioms maskRateEq
 end LoadFamily
 end Prefix
 end

@@ -47,9 +47,6 @@ theorem QuietCarry.finish (h : QuietCarry k b x n xs) (t : ℕ) :
   unfold nextLen quietBit
   split_ifs <;> omega
 
-#print axioms quietStart
-#print axioms QuietCarry.next
-#print axioms QuietCarry.finish
 end LoadFamily
 end Prefix
 end

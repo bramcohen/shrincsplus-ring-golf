@@ -55,9 +55,6 @@ theorem routeTarget (r : Row) (t : ℕ) (s : State) (m part : Marks) (v : Move) 
   simp only [target,routeUpdated]
   rfl
 
-#print axioms routeTarget
-#print axioms maskedReset
-#print axioms maskedMoves
 end LoadFamily
 end Prefix
 end

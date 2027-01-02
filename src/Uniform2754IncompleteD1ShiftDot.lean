@@ -37,5 +37,4 @@ theorem shiftDotEq {w t n x b limit : ℕ} (p : ℕ → ℕ)
   rw [weightedLaneSum _ _ _ w room]
   simp only [innerDigit hd]
 
-#print axioms shiftDotEq
 end Uniform2754.D1.Fresh

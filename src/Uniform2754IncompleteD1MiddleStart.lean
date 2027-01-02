@@ -40,7 +40,6 @@ theorem middleStart {r : Row} {w : ℕ} (early : 8 ≤ r.last) (late : r.last �
       (by change 7 < 8; decide)] at next
   exact next
 
-#print axioms middleStart
 end LoadFamily
 end Prefix
 end

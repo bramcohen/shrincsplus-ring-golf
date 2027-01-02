@@ -41,7 +41,6 @@ theorem partsSingle {r : Row} {w b prices : ℕ} (hq : r.lanes = 28)
   rw [←eq]
   exact partsChecked hq.le hu short last data (fun i hi => ok i (hi.trans hq.le)) z
 
-#print axioms partsSingle
 end LoadFamily
 end Prefix
 end

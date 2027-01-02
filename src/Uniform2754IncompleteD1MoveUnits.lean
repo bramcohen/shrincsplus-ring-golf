@@ -51,7 +51,6 @@ theorem survivorUnits (r : Row) (t : ℕ) (s : State) (hi : s.center ≤ 28) (f 
   have cap := moveCap mem
   rw [reward,moveUnitsEq _ _ _ _ _ _ (by omega)]
 
-#print axioms survivorUnits
 end LoadFamily
 end Prefix
 end

@@ -39,8 +39,6 @@ theorem childRecover {s : State} {factor : ℚ} (p : requirement e z q c x y b)
   exact ⟨dem,recoverChoice site dir action p.2
     (H:=z.lanes e.waiting u.H e.activeSet t) hy⟩
 
-#print axioms childHit
-#print axioms childRecover
 end LoadFamily
 end Prefix
 end

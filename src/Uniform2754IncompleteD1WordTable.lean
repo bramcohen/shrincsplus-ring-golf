@@ -72,7 +72,6 @@ def WordTable.table {g d : ℤ} {b : ℕ} {p : Spot → ℚ} {C : ℕ} (T : Word
     rw [eq,cutRead T.stride hc]
     exact SweepWord.paid h T.scale (T.price z (mem_filter.mp hz).1) c r
 
-#print axioms WordTable.table
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

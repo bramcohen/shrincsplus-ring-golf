@@ -109,13 +109,6 @@ theorem fromBank {cost : ℕ → Bool → ℚ} (bank : Bank cost) (data : Certif
   rw [eq]
   exact checkedCaps bank b i j _ active lo
 
-#print axioms heights
-#print axioms baseOne
-#print axioms priceOne
-#print axioms pointPos
-#print axioms activeLengths
-#print axioms checkedCaps
-#print axioms fromBank
 end Stem.D1.At2752
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

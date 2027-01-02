@@ -59,7 +59,6 @@ theorem closeByDestination {r : Row} {t : ℕ} {s : State}
     · intro y _ ne
       simp only [if_neg (Ne.symm ne),Nat.cast_zero,zero_mul]
 
-#print axioms closeByDestination
 end LoadFamily
 end Prefix
 end

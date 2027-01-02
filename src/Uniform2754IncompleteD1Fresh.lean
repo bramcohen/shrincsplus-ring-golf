@@ -39,6 +39,4 @@ theorem reset (u : ℚ) (q c k : ℕ) (hk : k ≤ c) :
     basis u q c = basis u q k * ((q-k).descFactorial (c-k) : ℚ) := by
   rw [extend,Nat.add_sub_of_le hk]
 
-#print axioms seed
-#print axioms reset
 end Uniform2754.D1.Fresh

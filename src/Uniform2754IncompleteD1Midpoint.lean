@@ -73,7 +73,6 @@ theorem midNode (g : ℤ) (b : ℕ) (gap : ℤ) (c r : ℕ) (need : Bool) :
     (fun i _ => midPrice i.1) c (-1) 0 need r
   simpa only [rawNode,replayScale,show 2-1 = (1:ℕ) by decide,pow_one] using h.bound
 
-#print axioms midNode
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

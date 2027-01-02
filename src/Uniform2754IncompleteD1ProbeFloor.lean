@@ -54,7 +54,6 @@ theorem uniformFloor {r : Row} {t i : ℕ} {s : State} {v : Move} (early : t ≠
   obtain ⟨a,_,h⟩ := List.mem_flatMap.mp active
   exact activationFloor (by omega) h
 
-#print axioms uniformFloor
 end LoadFamily
 end Prefix
 end

@@ -70,8 +70,6 @@ theorem jumpPass {table : ℕ → ℕ} (ok : jumpTest table 33 = true) {r : Row}
   exact_mod_cast jumpUnitsBound (Nat.le_of_lt_succ (mem_range.mp hi'))
     (jumpPaidWord table r.width r.lanes k)
 
-#print axioms jumpPass
-#print axioms jumpPaidSum
 end LoadFamily
 end Prefix
 end

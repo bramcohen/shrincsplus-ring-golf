@@ -41,8 +41,6 @@ theorem activeSmall {i : Fin n} (mem : i ∈ active k x y b t)
   cases e : Event.turn (y i) t <;> cases f : Event.turn x t <;>
     simp [e,f,priorFee,Bool.toNat] at nz ⊢
 
-#print axioms waitingGap
-#print axioms activeSmall
 end LoadFamily
 end Prefix
 end

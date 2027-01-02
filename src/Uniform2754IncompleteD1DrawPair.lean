@@ -41,7 +41,6 @@ theorem drawPair (small : r.lanes ≤ 28) (pad : b+10 ≤ w)
     slotNorm,slotNorm,mul_mul_mul_comm (s.slots r a) _ (secondSlots r s a e),both]
   ac_rfl
 
-#print axioms drawPair
 end LoadFamily
 end Prefix
 end

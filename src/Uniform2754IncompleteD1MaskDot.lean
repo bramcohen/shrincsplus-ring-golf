@@ -33,7 +33,6 @@ theorem maskDot (p : Price) (r : Row) (t : ℕ) (f : State → ℚ) (source : St
   intro l _
   exact mul_left_comm _ _ _
 
-#print axioms maskDot
 end LoadFamily
 end Prefix
 end

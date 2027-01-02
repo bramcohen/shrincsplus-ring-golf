@@ -16,5 +16,4 @@ theorem innerDigit {d t : ℕ} (hd : d < t) (w i x : ℕ) :
   rw [show digit (t*w) i x = x / 2^(i*(t*w)) % 2^(t*w) from rfl,
     ←vecDigit,digitVec bound hd,digit,digit,Nat.div_div_eq_div_mul,←pow_add,Nat.add_mul,Nat.mul_assoc]
 
-#print axioms innerDigit
 end Uniform2754.D1.Fresh

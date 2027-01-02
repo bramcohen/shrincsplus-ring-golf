@@ -40,7 +40,6 @@ theorem seedEq (r : Row) (w : ℕ) (f : State → ℚ)
   exact (seedEntryEq r c i w f (fit c (Nat.le_of_lt_succ (mem_range.mp hc)) i
     (Nat.le_of_lt_succ (mem_range.mp hi)))).symm
 
-#print axioms seedEq
 end LoadFamily
 end Prefix
 end

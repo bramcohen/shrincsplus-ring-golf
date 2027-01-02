@@ -37,7 +37,6 @@ theorem seedAdvance {r : Row} {b w : ℕ} (ok : seedFits r b = true) (pad : b+12
     div_mul_eq_mul_div]
   rfl
 
-#print axioms seedAdvance
 end LoadFamily
 end Prefix
 end

@@ -75,10 +75,5 @@ theorem end_closed (p : ℕ → ℚ≥0) (x : ℚ≥0) (A B : Law)
   intro S hs
   rw [end_zeta p x A B S (mem_range.mp hs)]
 
-#print axioms mark_succ
-#print axioms plain_step
-#print axioms share_succ
-#print axioms end_zeta
-#print axioms end_closed
 end
 end Uniform2754.IncompleteEndFold.Zeta2752

@@ -44,9 +44,6 @@ theorem sameActive (touch : touched k x y b t = touched k x' y' b' t)
   · rw [central,central,(fixed i mem).same _ _ (hy i) (hy' i),site]
   simp [mem]
 
-#print axioms nextFixed
-#print axioms sameTouched
-#print axioms sameActive
 end LoadFamily
 end Prefix
 end

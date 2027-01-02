@@ -54,6 +54,5 @@ theorem packedDigit {w n k : ℕ} (p : ℕ → Scatter) (x : ℕ)
   rw [scatterDot]
   exact room i
 
-#print axioms packedDigit
 end Scatter
 end Uniform2754.D1.Fresh

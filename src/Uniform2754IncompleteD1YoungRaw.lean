@@ -35,8 +35,6 @@ theorem drawListOne (next d w e : ℕ) (p same : Bool) (near far inner : ℕ) (f
       ((drawList next d w e p false near far inner 0).map (takeFee f)).sum := by
   cases same <;> simp [drawList,takeFee]
 
-#print axioms drawListScale
-#print axioms drawListOne
 end LoadFamily
 end Prefix
 end

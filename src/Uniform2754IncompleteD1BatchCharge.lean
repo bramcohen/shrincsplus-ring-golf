@@ -32,5 +32,4 @@ theorem batchCharge {α : Type} (s : Finset α) (m : α → ℕ → ℕ) (w : α
   rw [←sum_mul,←Nat.cast_sum,←mul_assoc,←mul_div_assoc,mul_one]
   exact mul_le_mul_of_nonneg_right ((div_le_iff₀ (by positivity)).mpr le) (nn j)
 
-#print axioms batchCharge
 end Uniform2754.SideEval.Wide.Thinning

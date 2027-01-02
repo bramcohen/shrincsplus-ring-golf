@@ -38,7 +38,6 @@ theorem chooseCount (book : hasPrices) (M : ℕ → ℚ≥0) (m t : ℕ)
     (min_le_right (35-t) _) (le.trans hi) wid m q
   exact ⟨x,fun h => (few h).elim,hx⟩
 
-#print axioms chooseCount
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

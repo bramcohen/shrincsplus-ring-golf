@@ -33,7 +33,6 @@ theorem drawPush (q c b a : ℕ) :
   rw [if_neg h,mul_zero]
   split <;> split <;> first | omega | simp
 
-#print axioms drawPush
 end LoadFamily
 end Prefix
 end

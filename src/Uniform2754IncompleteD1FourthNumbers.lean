@@ -53,8 +53,6 @@ theorem fourthEntry {u q data n : ℕ} (ok : fourthAudit u q data n = true)
 def fourthCap (q data : ℕ) (z : ℕ × ℕ) :=
   if z.1 ≤ q ∧ z.2 ≤ 1 then digit 272 (2*z.1+z.2) data else 0
 
-#print axioms fourthEntry
-#print axioms fourthStep
 end LoadFamily
 end Prefix
 end

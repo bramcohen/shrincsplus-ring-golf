@@ -360,8 +360,6 @@ comparison and the combined cell certificates at the generated caps. -/
 theorem bound (data : Certificates cost) : totalCost gapRows ≤ 54113/100 :=
   fromBank bank data
 
-#print axioms bank
-#print axioms bound
 end Stem.D1.At2752
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

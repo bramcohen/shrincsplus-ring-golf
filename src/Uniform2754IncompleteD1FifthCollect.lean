@@ -32,7 +32,6 @@ theorem fifthCollect (q a b : ℕ) (ha : a ≤ q) (stay wait : ℕ → ℚ) :
   have ne (c : ℕ) : c+2 ≠ a := by omega
   simp [ne,h]
 
-#print axioms fifthCollect
 end LoadFamily
 end Prefix
 end

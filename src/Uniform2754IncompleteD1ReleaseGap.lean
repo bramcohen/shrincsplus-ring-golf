@@ -31,7 +31,6 @@ theorem releasedGap (F : Fin n → ℕ) (legal : Legal k x y b)
   · exact busyGap F legal act wait eq m busyMem nz
   exact singleGap F m single nz
 
-#print axioms releasedGap
 end LoadFamily
 end Prefix
 end

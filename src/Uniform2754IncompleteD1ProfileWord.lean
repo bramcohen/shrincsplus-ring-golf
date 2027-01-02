@@ -53,7 +53,6 @@ theorem profileDigit {q : ℕ} (hq : q ≤ 28) {j : Fin 44} {k : Fin 3} {x : Tic
   rw [profileOf,tierSize _ _ (rateTier z),card_univ,Fintype.card_fin]
   exact (Nat.pow_le_pow_right (by decide : 0 < 9) hq).trans_lt (by decide)
 
-#print axioms profileDigit
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

@@ -37,8 +37,6 @@ theorem sameHelpers (h : Legal k x y b) (h' : Legal k x' y' b')
     rw [sends,sends,tr]
   simp only [calendar,test,act,send]
 
-#print axioms sameHelpers
-#print axioms sameWaiting
 end LoadFamily
 end Prefix
 end

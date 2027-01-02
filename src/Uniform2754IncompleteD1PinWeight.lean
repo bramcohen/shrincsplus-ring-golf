@@ -72,8 +72,6 @@ theorem doubleWeight (P : Ticket → Prop) {r s fee cost : ℕ} (ne : i ≠ o)
   rw [replaceLane,if_neg ne.symm]
   exact second
 
-#print axioms directWeight
-#print axioms doubleWeight
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

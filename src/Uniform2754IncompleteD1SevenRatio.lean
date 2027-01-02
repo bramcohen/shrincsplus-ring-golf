@@ -36,7 +36,6 @@ theorem sevenScale {q b : ℕ} (c h x y : ℕ) (hb : b ≤ q) :
     by_cases le : c ≤ b <;> simp [good,le,div_eq_mul_inv]
   simp [good]
 
-#print axioms sevenScale
 end LoadFamily
 end Prefix
 end

@@ -38,5 +38,4 @@ theorem scaledDigit {w q n i : ℕ} (x : ℕ → ℕ → ℕ) (hi : i < n)
   rw [←sum_mul]
   exact lt_of_le_of_lt (Nat.mul_le_mul_left _ (Nat.le_mul_of_pos_left _ (Nat.succ_pos q))) (h i hi)
 
-#print axioms scaledDigit
 end Uniform2754.SideEval.Wide.Thinning

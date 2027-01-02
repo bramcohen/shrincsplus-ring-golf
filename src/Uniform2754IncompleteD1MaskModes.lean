@@ -50,7 +50,6 @@ theorem maskModesEq (p : Price) (r : Row) (t : ℕ) (f : State → ℚ) (s : Sta
   intro v _
   exact maskPaySum _ _ _ _ _ _ _ _
 
-#print axioms maskModesEq
 end LoadFamily
 end Prefix
 end

@@ -48,8 +48,6 @@ theorem lanesList {α : Type} (l : List α) (x u : α → ℕ) (f : α → ℕ �
     simp only [List.map_cons,List.sum_cons]
     exact lanesAdd (ok v (by simp)) (ih (fun j hj => ok j (by simp [hj])))
 
-#print axioms lanesShift
-#print axioms lanesList
 end LoadFamily
 end Prefix
 end

@@ -54,5 +54,4 @@ theorem thinHornerRead {w n k b : ℕ} {x : ℕ → ℕ} (pad : k+b+1 ≤ w)
   exact sum_congr rfl fun i hi =>
     (thinRead (by have := mem_range.mp hi; omega) (src i (mem_range.mp hi))).2 j d hd
 
-#print axioms thinHornerRead
 end Uniform2754.D1.Fresh

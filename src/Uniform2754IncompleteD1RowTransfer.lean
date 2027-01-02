@@ -33,5 +33,4 @@ theorem transferLe {w q n i j den y : ℕ} (hw : 0 < w) (x : ℕ → ℕ → ℕ
     ←massFactor hj (fun k => digit w (i*(2*q+1)+k) y),mul_left_comm den] at le
   exact Nat.le_of_mul_le_mul_left le (Nat.factorial_pos _)
 
-#print axioms transferLe
 end Uniform2754.SideEval.Wide.Thinning

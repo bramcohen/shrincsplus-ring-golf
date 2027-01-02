@@ -41,7 +41,6 @@ theorem historyMoment (j : Fin 44) (k : Fin 3) (i : Fin 28) (d : ℕ) :
   rw [moments,castPacked,allMoment,←historySum]
   simp only [scaledMoment,avg,←sum_mul,div_mul_eq_mul_div]
 
-#print axioms historyMoment
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

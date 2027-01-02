@@ -37,8 +37,6 @@ theorem feeRestore (n : ℕ) (f : Move → ℚ) (v : Move) :
     takeFee f (restoreSlots n v) = (n.descFactorial v.added : ℚ) * takeFee f v := by
   simp only [takeFee,restoreSlots,Nat.cast_mul,mul_assoc]
 
-#print axioms youngTotal
-#print axioms youngOld
 end LoadFamily
 end Prefix
 end

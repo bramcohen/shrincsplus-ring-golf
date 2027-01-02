@@ -53,8 +53,6 @@ theorem jumpDotNext {k : ℕ} (pos : 0 < k) (hk : k ≤ 28) (d b x n : ℕ) (f :
   intro j _
   simp only [mul_assoc]
 
-#print axioms jumpDotBase
-#print axioms jumpDotNext
 end LoadFamily
 end Prefix
 end

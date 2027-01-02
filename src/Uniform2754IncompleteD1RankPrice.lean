@@ -32,7 +32,6 @@ theorem canonicalPrice (t : ℕ) (last : Bool) (masks : List ℕ) :
     exact (rankMiddle h.1 h.2 _ _).symm
   rfl
 
-#print axioms canonicalPrice
 end LoadFamily
 end Prefix
 end

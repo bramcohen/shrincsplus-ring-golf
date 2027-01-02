@@ -30,7 +30,6 @@ theorem fastProbeOld (r : Row) (t k h a : ℕ) (test : Check) (m : Marks) (i : �
         (fun z => probePrice r (t+1) i z.sort)).sum := by
   simp only [fastProbePrice,if_neg (by omega : ¬ (i < 2 ∧ (test = .old → h = a))),routeSortedEq]
 
-#print axioms fastProbeOld
 end LoadFamily
 end Prefix
 end

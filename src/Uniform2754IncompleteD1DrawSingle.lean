@@ -36,7 +36,6 @@ theorem drawSingle (small : r.lanes ≤ 28) (pad : b+10 ≤ w)
     Bool.not_true,Bool.not_false,if_true,Bool.false_eq_true,if_false,
     Nat.descFactorial_zero,Nat.descFactorial_one,one_mul] <;> ac_rfl
 
-#print axioms drawSingle
 end LoadFamily
 end Prefix
 end

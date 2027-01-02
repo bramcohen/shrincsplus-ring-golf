@@ -37,7 +37,6 @@ theorem cutRead {w s S C x c r : ℕ} (hs : C < s) (hc : c ≤ C) :
     rw [cutDigit _ _ _ _ e]
   · rfl
 
-#print axioms cutRead
 end SweepWord
 end Stem.D1
 end

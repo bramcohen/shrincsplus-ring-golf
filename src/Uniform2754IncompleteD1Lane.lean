@@ -34,5 +34,4 @@ theorem appendDigit (h : ∀ i, digit w i x ≤ b) (room : b + a*b < 2^w) (j : N
   rw [affineLane (y:=x <<< (1*w)) (fun i => Nat.lt_of_le_of_lt (Nat.add_le_add (h i) (Nat.mul_le_mul_left a (s i))) room),
     shiftDigit]
 
-#print axioms appendDigit
 end Uniform2754.SideEval.Wide

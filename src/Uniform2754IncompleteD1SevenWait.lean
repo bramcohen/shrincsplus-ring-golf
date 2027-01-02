@@ -33,7 +33,6 @@ theorem sevenWaitScale {r : Row} {book : SevenBook} {j b : ℕ}
   rename_i out
   simp [sevenRead,show ¬(c+2 ≤ b) by omega]
 
-#print axioms sevenWaitScale
 end LoadFamily
 end Prefix
 end

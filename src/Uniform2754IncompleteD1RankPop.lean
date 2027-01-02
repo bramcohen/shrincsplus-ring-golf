@@ -43,5 +43,4 @@ theorem popEq {n : ℕ} (pos : 0 < n) (small : n < 2^16) (f : ℕ → ℕ)
   rw [shiftDigit,if_pos (by omega : i ≤ n-1),onesEq _ _ (by decide),
     digitVec (by intros; decide) (by omega : n-1-i < n),mul_one]
 
-#print axioms popEq
 end Uniform2754.SideEval.Wide.RankColumn

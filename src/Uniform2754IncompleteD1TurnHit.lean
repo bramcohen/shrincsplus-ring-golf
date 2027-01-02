@@ -56,9 +56,6 @@ theorem realized_mode (l : Bool → Fin n) (h : atTime tr t = some (.inr l)) :
   rw [modeOf,h]
   rfl
 
-#print axioms realized_mem
-#print axioms realized_hit
-#print axioms realized_mode
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

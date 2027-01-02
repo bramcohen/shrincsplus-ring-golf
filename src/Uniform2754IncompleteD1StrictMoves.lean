@@ -53,7 +53,6 @@ theorem shiftCap {r : Row} {t : ℕ} {s : State} {v : Move} (pos : 0 < s.center)
     · contradiction
   exact activeShiftCap pos active
 
-#print axioms shiftCap
 end LoadFamily
 end Prefix
 end

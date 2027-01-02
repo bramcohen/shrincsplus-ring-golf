@@ -60,8 +60,6 @@ theorem oldRequires {r : Row} {t i base mode : ℕ} {s : State} (early : t ≠ r
     · contradiction
   exact notOld less active
 
-#print axioms splitClass
-#print axioms oldRequires
 end LoadFamily
 end Prefix
 end

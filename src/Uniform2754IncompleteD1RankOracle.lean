@@ -48,8 +48,6 @@ theorem rankAtKeyEq {t : ℕ} (ht : t < 32) (last : Bool) (x : ℕ) :
     exact (rankMiddle h.1 h.2 _ _).symm
   rfl
 
-#print axioms rankAtKeyEq
-#print axioms rankOracleEq
 end LoadFamily
 end Prefix
 end

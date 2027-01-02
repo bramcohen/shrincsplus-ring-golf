@@ -42,8 +42,6 @@ theorem coverTurns (k : Fin 3) (j : Fin 44) (short : j.val ≤ 27)
     (q : ℕ) (hq : q ≤ 28) (z : ℕ × ℕ) : physicalTurns k j q z :=
   (constructChildren k j short q hq z).leaves.turns
 
-#print axioms constructChildren
-#print axioms coverTurns
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

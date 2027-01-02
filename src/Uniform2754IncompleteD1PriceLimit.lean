@@ -34,7 +34,6 @@ theorem priceLimit (t : ℕ) (last : Bool) (ms : List ℕ) :
   change (rankCount b fail ms).toNat * unit + d - 1 < 2^52 * d + d
   omega
 
-#print axioms priceLimit
 end LoadFamily
 end Prefix
 end

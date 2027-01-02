@@ -52,8 +52,6 @@ theorem fifthIdleEq {r : Row} (lo : 4 < r.last) (hi : r.last < 8)
   norm_num
   ring
 
-#print axioms fifthExtraEq
-#print axioms fifthIdleEq
 end LoadFamily
 end Prefix
 end

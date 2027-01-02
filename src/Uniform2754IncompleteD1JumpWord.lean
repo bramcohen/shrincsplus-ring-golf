@@ -48,7 +48,6 @@ theorem jumpWordEq (B d k b x n : ℕ) (hk : k ≤ 28) :
     simp only [←mul_assoc]
     rw [mul_right_comm]
 
-#print axioms jumpWordEq
 end LoadFamily
 end Prefix
 end

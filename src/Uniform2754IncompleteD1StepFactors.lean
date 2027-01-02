@@ -59,7 +59,6 @@ theorem stepFactor (h : represents r c F) (short : r.last ≤ 27)
   intro a _
   exact (thinFactor h flat price m a).scale (by positivity)
 
-#print axioms stepFactor
 end LoadFamily
 end Prefix
 end

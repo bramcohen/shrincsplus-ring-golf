@@ -354,11 +354,6 @@ theorem markerWords_noForest {a : Schedule} (nf : ∀ L, a.forest L = false)
     decide_eq_true_eq] at e
   exact h.2.1 e.2
 
-#print axioms fitsWitness
-#print axioms priceAt_chosen
-#print axioms CellCheckHat.cover
-#print axioms checkedInvoiceHat
-#print axioms markerWords_noForest
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

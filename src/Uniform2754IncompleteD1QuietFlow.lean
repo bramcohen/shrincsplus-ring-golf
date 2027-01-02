@@ -37,7 +37,6 @@ theorem quietFlow {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64)
   norm_num
   ring
 
-#print axioms quietFlow
 end LoadFamily
 end Prefix
 end

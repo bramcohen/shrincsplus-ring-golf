@@ -31,7 +31,6 @@ theorem partitionCount (m : Marks) (h : ℕ) :
     omega
   simp [f,mem_range,Nat.choose_eq_zero_of_lt (by omega : m.active.length < h)]
 
-#print axioms partitionCount
 end LoadFamily
 end Prefix
 end

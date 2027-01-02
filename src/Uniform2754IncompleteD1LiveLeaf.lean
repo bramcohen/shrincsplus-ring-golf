@@ -59,7 +59,6 @@ theorem actualChildren.leaves (children : actualChildren k j q z) :
     (fun _ _ hx hy => h.site hx hy t le_rfl)
     (fun _ _ _ => h.legalMove a c) (fun _ _ _ => h.dormant a c) (children t le u h a c)
 
-#print axioms actualChildren.leaves
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

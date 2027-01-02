@@ -37,7 +37,6 @@ theorem quietChecked {u d data : ℕ} (hu : u = 16 ∨ u = 32 ∨ u = 64)
     exact ceilDiv_bound _ (by positivity)
   simp
 
-#print axioms quietChecked
 end LoadFamily
 end Prefix
 end

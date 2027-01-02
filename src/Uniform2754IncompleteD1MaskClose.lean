@@ -53,7 +53,6 @@ theorem closeUniform {r : Row} {t : ℕ} (cl : closing r t = true)
   intro v _
   exact closeMasked cl _ _ _ _
 
-#print axioms closeUniform
 end LoadFamily
 end Prefix
 end

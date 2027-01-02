@@ -53,7 +53,6 @@ theorem fourthPayout {r : Row} (hl : r.last = 4) (k i : ℕ) (z : ℕ × ℕ) :
   rw [lastDiagonal _ _ _ _ reset size,lastIdle _ _ _ rfl,payout,fourthClass hl,fourthRateEq hl k]
   rfl
 
-#print axioms fourthPayout
 end LoadFamily
 end Prefix
 end

@@ -55,7 +55,6 @@ theorem probeExact (date t : ℕ) (last : Bool) (k : ℕ) (test : Check)
       have big : k > 3 := by omega
       simp [probeRate,maskRateEq,Marks.update,big]
 
-#print axioms probeExact
 end LoadFamily
 end Prefix
 end

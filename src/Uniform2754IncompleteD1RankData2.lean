@@ -48,5 +48,4 @@ theorem rankLookup2 (i m : Nat) (hi : i < wordCount 2) (hm : m < 16) :
     lookup packedRank2 i m = below 2 (_root_.Alias29.Alphabet.word (alphabet 2) i) m :=
   lookupEq rankTable2 i m hi hm
 
-#print axioms rankLookup2
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.LoadFamily

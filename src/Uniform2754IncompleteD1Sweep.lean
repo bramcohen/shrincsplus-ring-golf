@@ -78,7 +78,6 @@ theorem sweepStep {g d l y : ℤ} {b : ℕ} {z : Spot} (hl : 0 ≤ l)
   rw [sweepPeel hl hz edge,sum_insert]
   simp [sweepMoves,edge]
 
-#print axioms sweepStep
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

@@ -30,7 +30,6 @@ theorem plannedStart {j : Fin 44} (short : j.val ≤ 27) (last : 4 ≤ j.val) (k
     decide +kernel
   exact slotAnchor (seedFitsMono ok pad) (anchorLoad j k q mem) (widths k) short last z
 
-#print axioms plannedStart
 end LoadFamily
 end Prefix
 end

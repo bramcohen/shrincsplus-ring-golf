@@ -38,6 +38,4 @@ theorem singleFoldEq (q : ℕ) (f : ℕ × ℕ → ℕ) (support : ∀ c h, h �
     conv => rhs; rw [foldNat]
     simp [foldNat,support]
 
-#print axioms classFoldEq
-#print axioms singleFoldEq
 end Uniform2754.D1.Fresh

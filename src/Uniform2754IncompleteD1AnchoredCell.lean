@@ -27,7 +27,6 @@ def anchoredCell {book : hasPrices} {i : Fin 28} {j : Fin 44} {k : Fin 3}
     CellCheck book i j k :=
   ⟨s,a,r,b,packedParts _ _ _ _ _ _ _ (fields.bound active.2) terms,area,fits⟩
 
-#print axioms anchoredCell
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

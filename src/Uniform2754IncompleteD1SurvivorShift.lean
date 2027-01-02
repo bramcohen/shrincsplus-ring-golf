@@ -57,7 +57,6 @@ theorem closingShift {s : State} {j : ℕ} (hj : j < s.center)
   rw [movesShift hj,List.map_map]
   rfl
 
-#print axioms closingShift
 end LoadFamily
 end Prefix
 end

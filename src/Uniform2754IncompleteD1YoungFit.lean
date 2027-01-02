@@ -41,8 +41,6 @@ theorem youngRangeOf {r : Row} {t i : ℕ} {s : State} {v : Move}
     simp [youngRange]; omega
   contradiction
 
-#print axioms youngRangeOf
-
 theorem youngFit {r : Row} {t i : ℕ} {s : State} {v : Move}
     (early : t ≠ r.last) (mem : v ∈ youngMoves r t s i)
     (m : Marks) (bound : m.active.length ≤ i) :
@@ -62,7 +60,6 @@ theorem youngFit {r : Row} {t i : ℕ} {s : State} {v : Move}
     simp only [List.length_append,List.length_map,List.length_replicate]
     omega
 
-#print axioms youngFit
 end LoadFamily
 end Prefix
 end

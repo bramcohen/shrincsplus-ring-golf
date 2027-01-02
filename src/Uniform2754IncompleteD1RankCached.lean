@@ -51,7 +51,6 @@ theorem cachedCostEq (b : ℕ) (ms : List ℕ) :
     rw [cachedProductEq h.1,runTotalEq h.1]
   rfl
 
-#print axioms cachedCostEq
 end LoadFamily
 end Prefix
 end

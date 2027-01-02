@@ -54,7 +54,6 @@ theorem makeView (legal : Legal k x y b) (core : Core k x y b t u.state μ p)
   unfold State.reset
   split <;> exact core.center
 
-#print axioms makeView
 end LoadFamily
 end Prefix
 end

@@ -51,7 +51,6 @@ theorem closeReward {r : Row} {t : ℕ} (close : closing r t = true)
   simp only [reward,amount,multiplier,target,close,if_true,updated]
   rw [eq]
 
-#print axioms closeReward
 end LoadFamily
 end Prefix
 end

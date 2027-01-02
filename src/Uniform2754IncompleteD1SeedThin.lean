@@ -32,7 +32,6 @@ theorem seedThinRead {r : Row} {b w : ℕ} (ok : seedFits r b = true)
   have eq := thinHornerRead (n:=r.lanes+1) (by omega) src
   exact ⟨eq.1,fun j c hc => eq.2 j c (Nat.lt_succ_of_le hc)⟩
 
-#print axioms seedThinRead
 end LoadFamily
 end Prefix
 end

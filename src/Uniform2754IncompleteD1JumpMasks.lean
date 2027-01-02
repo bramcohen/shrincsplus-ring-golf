@@ -42,7 +42,6 @@ theorem jumpMasks (r : Row) (c : ℕ) {k b x n i : ℕ} {xs : List ℕ}
   unfold nextLen
   split <;> omega
 
-#print axioms jumpMasks
 end LoadFamily
 end Prefix
 end

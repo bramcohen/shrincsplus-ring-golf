@@ -39,8 +39,6 @@ theorem quietExponentSucc (d : ℕ) : quietExponent (d+1) = quietExponent d + 28
   unfold quietExponent
   omega
 
-#print axioms fastBinomialEq
-#print axioms quietExponentSucc
 end LoadFamily
 end Prefix
 end

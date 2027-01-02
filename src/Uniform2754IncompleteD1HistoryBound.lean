@@ -66,7 +66,6 @@ theorem historyBound {α : Type} [DecidableEq α] (s : Finset α) (cost : α →
     (fun a => div_nonneg (weightNN a.2.val) (by positivity)) s cost v _ w scale hs
     size room place inside weight d fit
 
-#print axioms historyBound
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

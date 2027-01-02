@@ -37,6 +37,4 @@ theorem upperPrices {u q : ℕ} (hu : 1 < u) (hq : q ≤ 28)
     have hc := mem_range.mp (mem_product.mp (mem_filter.mp hz).1).1
     exact (upperExact hu hq (Nat.le_of_lt_succ hc) (cap z)).le
 
-#print axioms upperPrices
-#print axioms shortPlan
 end Uniform2754.D1.Fresh

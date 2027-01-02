@@ -43,8 +43,6 @@ theorem jumpAnchor {r : Row} (hq : r.lanes ≤ 28)
   exact jumpPass jumpTableEq (by omega) (by omega) hq short last _
     (MassPass.nn rankPrice r z (r.last-3)) (jumpReady hq hu)
 
-#print axioms jumpAnchor
-#print axioms jumpRest
 end LoadFamily
 end Prefix
 end

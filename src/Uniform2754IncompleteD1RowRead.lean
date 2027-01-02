@@ -30,5 +30,4 @@ theorem maskDigit {w q n i j : ℕ} (hw : 0 < w) (hi : i < n) (hj : j ≤ q) :
   rw [←nestedDigit (by omega : j < 2*q+1),rowMask,mul_comm (ones _ n),digitSeed width hi room,
     digitSeed hw (by omega) low]
 
-#print axioms maskDigit
 end Uniform2754.SideEval.Wide.Thinning

@@ -13,15 +13,11 @@ def route1_1_skip_4_0 : RouteAudit :=
 
 theorem route1_1_skip_4_0_ok : route1_1_skip_4_0.valid = true := by decide +kernel
 
-#print axioms route1_1_skip_4_0_ok
-
 def route1_1_join_4_0 : RouteAudit :=
   ⟨maskDict 1 1, maskDict 2 1, 1, 4, 0, .join,
     [⟨1,0,7,1⟩]⟩
 
 theorem route1_1_join_4_0_ok : route1_1_join_4_0.valid = true := by decide +kernel
-
-#print axioms route1_1_join_4_0_ok
 
 def route1_1_leave_4_0 : RouteAudit :=
   ⟨maskDict 1 1, maskDict 2 0, 1, 4, 0, .leave,
@@ -29,15 +25,11 @@ def route1_1_leave_4_0 : RouteAudit :=
 
 theorem route1_1_leave_4_0_ok : route1_1_leave_4_0.valid = true := by decide +kernel
 
-#print axioms route1_1_leave_4_0_ok
-
 def route1_1_skip_4_1 : RouteAudit :=
   ⟨maskDict 1 1, maskDict 2 1, 1, 4, 1, .skip,
     [⟨1,0,0,1⟩]⟩
 
 theorem route1_1_skip_4_1_ok : route1_1_skip_4_1.valid = true := by decide +kernel
-
-#print axioms route1_1_skip_4_1_ok
 
 def route1_1_join_4_1 : RouteAudit :=
   ⟨maskDict 1 1, maskDict 2 2, 1, 4, 1, .join,
@@ -45,15 +37,11 @@ def route1_1_join_4_1 : RouteAudit :=
 
 theorem route1_1_join_4_1_ok : route1_1_join_4_1.valid = true := by decide +kernel
 
-#print axioms route1_1_join_4_1_ok
-
 def route1_1_leave_4_1 : RouteAudit :=
   ⟨maskDict 1 1, maskDict 2 1, 1, 4, 1, .leave,
     [⟨1,0,5,1⟩]⟩
 
 theorem route1_1_leave_4_1_ok : route1_1_leave_4_1.valid = true := by decide +kernel
-
-#print axioms route1_1_leave_4_1_ok
 
 def route1_1_old_1_1 : RouteAudit :=
   ⟨maskDict 1 1, maskDict 2 1, 1, 1, 1, .old,
@@ -61,22 +49,16 @@ def route1_1_old_1_1 : RouteAudit :=
 
 theorem route1_1_old_1_1_ok : route1_1_old_1_1.valid = true := by decide +kernel
 
-#print axioms route1_1_old_1_1_ok
-
 def route1_1_old_2_1 : RouteAudit :=
   ⟨maskDict 1 1, maskDict 2 2, 1, 2, 1, .old,
     [⟨1,0,9,1⟩]⟩
 
 theorem route1_1_old_2_1_ok : route1_1_old_2_1.valid = true := by decide +kernel
 
-#print axioms route1_1_old_2_1_ok
-
 def route1_1_old_3_1 : RouteAudit :=
   ⟨maskDict 1 1, maskDict 2 3, 1, 3, 1, .old,
     [⟨1,0,6,1⟩]⟩
 
 theorem route1_1_old_3_1_ok : route1_1_old_3_1.valid = true := by decide +kernel
-
-#print axioms route1_1_old_3_1_ok
 
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.LoadFamily

@@ -34,5 +34,4 @@ theorem oldHorner {w n k b : ℕ} {x : ℕ → ℕ} (pad : k+b+1 ≤ w)
   rw [mul_sum,mul_sum,←sum_add_distrib]
   exact sum_congr rfl fun i hi => oldSlot i j c _ (support i (mem_range.mp hi))
 
-#print axioms oldHorner
 end Uniform2754.D1.Fresh

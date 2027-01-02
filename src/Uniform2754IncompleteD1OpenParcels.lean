@@ -40,7 +40,6 @@ theorem openParcelsEq {r : Row} {t : ℕ} (op : closing r t = false)
   intro v hv
   exact openParcelEq r t s a h j w x v f (uniformShift cap hv)
 
-#print axioms openParcelsEq
 end LoadFamily
 end Prefix
 end

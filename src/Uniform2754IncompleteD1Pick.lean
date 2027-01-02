@@ -66,8 +66,6 @@ theorem cheapest (book : Checked _root_.Uniform2754.D1.prices) (M : ℕ → ℚ�
   rw [bill]
   exact best e (mem_filter.mpr ⟨List.mem_toFinset.mpr he,ok⟩)
 
-#print axioms priced
-#print axioms cheapest
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

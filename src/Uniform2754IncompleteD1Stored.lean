@@ -34,7 +34,6 @@ theorem stored (j : Fin 44) (k : Fin 3) (i : Fin 28) :
   storedOf j k (Nat.succ_pos i.val) (Layout.allRows j k (Nat.succ_pos i.val))
     (Layout.allMoment j k (Nat.succ_pos i.val))
 
-#print axioms stored
 end Stem.D1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Assembly

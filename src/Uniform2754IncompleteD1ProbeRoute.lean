@@ -42,7 +42,6 @@ theorem routeProbeEq {r : Row} {t : ℕ} (op : closing r t = false)
   simp only [op,Bool.false_eq_true,if_false]
   exact pullPriceEq cl f _ _ fit
 
-#print axioms routeProbeEq
 end LoadFamily
 end Prefix
 end

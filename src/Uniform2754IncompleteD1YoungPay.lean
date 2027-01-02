@@ -34,7 +34,6 @@ theorem youngPay {t : ℕ} (ht : t < 8) (p : Price) (r : Row) (f : State → ℚ
   intro v _
   exact feeRestore _ _ _
 
-#print axioms youngPay
 end LoadFamily
 end Prefix
 end

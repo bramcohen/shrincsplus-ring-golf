@@ -35,7 +35,6 @@ theorem fifthStep {r : Row} (lo : 1 < r.width) (hi : r.width ≤ 64)
   congr 1
   simp [binomial,mem_range]
 
-#print axioms fifthStep
 end LoadFamily
 end Prefix
 end

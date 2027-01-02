@@ -86,7 +86,6 @@ def dyadic (g : ℤ) (b : ℕ) : SweepIndex g b where
       exact ⟨(slotsMem _).mpr ⟨ok.1,ok.2.1,ok.2.2.1⟩,ok.2.2.2⟩
     · contradiction
 
-#print axioms dyadic
 end SweepIndex
 end Stem.D1
 end
