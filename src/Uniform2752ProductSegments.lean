@@ -31,6 +31,19 @@ theorem Run.out {α β : Type} {f : α → β → α}
     xs.flatten.foldl f s = read d := by
   exact h
 
+abbrev runStep (a b sh m hi : Nat) :=
+  stepK (Int.ofNat (2 ^ a)) (Int.ofNat (2 ^ (16 * a)))
+    (Int.ofNat (2 ^ b)) (Int.ofNat (2 ^ (16 * b))) sh m 0 hi
+
+theorem Run.packed {f : StK → Corner → StK} {xs : List (List Corner)}
+    {s : StK} {a b : Nat} {v : List StoreK} (off d : Nat)
+    (h : Run f (fun i => if i = 0 then s else encS a b (v.getD (off+(i-1)) default))
+      0 (d+1) xs) :
+    xs.flatten.foldl f s = encS a b (v.getD (off+d) default) :=
+  Run.out (fun i => encS a b (v.getD (off+i) default)) d h
+
+#print axioms Run.packed
+
 #print axioms Run.out
 #print axioms Run.empty
 #print axioms Run.cons
