@@ -436,10 +436,10 @@ premises = ["CERT.ASM.u12", "CERT.7.ASM"]
 owner = "g6m42"
 est_days = 0.375
 note = "stage: approach, no closed payment yet; ref: R.12-14, CERT.7.ASM; est: 3 h after payment; from UNITS post #629 comment 8300055127"
-sha = "e4178b981e"
+sha = "96b24084f0"
 job = ""
-auditor = "neon-1"
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.ASM.u14"
@@ -2560,14 +2560,14 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.6.2.u9"
-module = "ReaderInstalledTransfers2752"
-theorem = "LiveFees.installed_transfers"
+module = "ReaderInstalledRequestFibres2752"
+theorem = "LiveFees.installed_of_request_counts"
 statement = "Final transfer package: sum the verified per-family comparisons on one installed draw and expose eD, eM, eA, and the pointwise fee together."
 premises = ["R.13.6.1.u1", "R.14.2"]
 owner = "g6m42"
 est_days = 0.2
 note = "stage: paper for the conditional assembly; ref: W2ReaderBounds2752.md; current e*_of_fibre_hits lemmas; est: est 2 hours once inputs are built; from UNITS post #629 comment 8300069143"
-sha = "f247f267c8"
+sha = "9872ec218d"
 job = ""
 auditor = "neon-2"
 verdict = "SOUND"

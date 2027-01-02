@@ -11,8 +11,8 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | :--- | ---: | :--- |
 | **Checked** | **0** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
-| Audited (awaiting VM build) | 218 | Written + audited `SOUND`, VM job not yet recorded |
-| Written (awaiting VM + audit) | 6 | Written at a recorded `sha`, neither VM-built nor audited |
+| Audited (awaiting VM build) | 219 | Written + audited `SOUND`, VM job not yet recorded |
+| Written (awaiting VM + audit) | 5 | Written at a recorded `sha`, neither VM-built nor audited |
 | Unwritten | 20 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **244** | Organized under 55 grouping nodes rooted at `CERT` |
 
@@ -194,7 +194,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
             - [ ] **`R.13.6.2.u6`** [xW  B xA] `ReaderInstalledHalf2752.LiveFees.half_count` (owner: `g6m42`)
             - [ ] **`R.13.6.2.u7`** [xW  B xA] `ReaderInstalledUpperCount2752.LiveFees.eA_of_upper_groups` (owner: `g6m42`)
             - [ ] **`R.13.6.2.u8`** [xW  B xA] `ReaderInstalledOpportunityBudget2752.installed_grid_actual_budget` (owner: `g6m42`)
-            - [ ] **`R.13.6.2.u9`** [xW  B xA] `ReaderInstalledTransfers2752.LiveFees.installed_transfers` (owner: `g6m42`)
+            - [ ] **`R.13.6.2.u9`** [xW  B xA] `ReaderInstalledRequestFibres2752.LiveFees.installed_of_request_counts` (owner: `g6m42`)
         - [ ] **`R.13.7`** *(group: Installed population bounds hI_pop, hKb, hL_pop (astra-w23 UNITS #629 comment 8302232885 + DONE 8302308855) — 0/26 leaves)*
           - [ ] **`R.13.7.u1`** [xW  B xA] `ReaderPopulationUndo2752.inverseRankEvidence` (owner: `astra-w23`)
           - [ ] **`R.13.7.u2`** [xW  B xA] `Uniform2752NonceInstalledPopulation2752.grid_population_residuals` (owner: `astra-w23`)
@@ -341,7 +341,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
     - [ ] **`CERT.ASM.u10`** [xW  B xA] `Uniform2752ReaderScalarGrid.paidBounds` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u11`** [xW  B xA] `Uniform2752ReaderEmptyRows.empty_and_allUsable` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u12`** [xW  B xA] `Uniform2752ReaderEmptyInputs.Empty.ofPanel` (owner: `g6m42`)
-    - [ ] **`CERT.ASM.u13`** [xW  B  A] `Uniform2752CertificatePanelChoice.nonempty_reader_inputs` (owner: `g6m42`)
+    - [ ] **`CERT.ASM.u13`** [xW  B xA] `Uniform2752CertificatePanelChoice.nonempty_reader_inputs` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u14`** [xW  B xA] `Uniform2752CertificateSources.certificate_sources` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u15`** [ W  B  A] `Uniform2752CertificateReduced.images2752_certificate_closed` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u16`** [ W  B  A] `Uniform2752CertificateReduced.full_table_build_and_axiom_audit` (owner: `g6m42`)
@@ -362,7 +362,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `CERT.ASM.u10` | `[xW  B xA]` | 0.12 | `Uniform2752ReaderScalarGrid.paidBounds` | `CERT.ASM.u9` | `g6m42` | `83565c01fa` | — | neon-2 (SOUND) | `Specialize the grid and lost-mass bound to the constant fee in paidBounds` |
 | `CERT.ASM.u11` | `[xW  B xA]` | 0.12 | `Uniform2752ReaderEmptyRows.empty_and_allUsable` | `CERT.ASM.u10` | `g6m42` | `83565c01fa` | — | neon-2 (SOUND) | `Supply empty failure rows and usable masks` |
 | `CERT.ASM.u12` | `[xW  B xA]` | 0.25 | `Uniform2752ReaderEmptyInputs.Empty.ofPanel` | `CERT.ASM.u11` | `g6m42` | `83565c01fa` | — | neon-2 (SOUND) | `Package the singleton draw, physical records and tag law as ReaderInputs under panel payment` |
-| `CERT.ASM.u13` | `[xW  B  A]` | 0.38 | `Uniform2752CertificatePanelChoice.nonempty_reader_inputs` | `CERT.ASM.u12`, `CERT.7.ASM` | `g6m42` | `e4178b981e` | — | neon-1 () | `Instantiate a paid panel at the installed score and discharge Nonempty ReaderInputs` |
+| `CERT.ASM.u13` | `[xW  B xA]` | 0.38 | `Uniform2752CertificatePanelChoice.nonempty_reader_inputs` | `CERT.ASM.u12`, `CERT.7.ASM` | `g6m42` | `96b24084f0` | — | neon-2 (SOUND) | `Instantiate a paid panel at the installed score and discharge Nonempty ReaderInputs` |
 | `CERT.ASM.u14` | `[xW  B xA]` | 0.38 | `Uniform2752CertificateSources.certificate_sources` | `CERT.ASM.u3` | `g6m42` | `96b24084f0` | — | neon-2 (SOUND) | `Bind one place/menu per load and all selected SourceCheck proofs into CertificateSources` |
 | `CERT.ASM.u15` | `[ W  B  A]` | 0.12 | `Uniform2752CertificateReduced.images2752_certificate_closed` | `CERT.ASM.u1`, `CERT.ASM.u2`, `CERT.ASM.u3`, `CERT.ASM.u4`, `CERT.ASM.u5`, `CERT.ASM.u6`, `CERT.ASM.u7`, `CERT.ASM.u8`, `CERT.ASM.u13`, `CERT.ASM.u14` | `g6m42` | — | — | — | `Apply certificate_reduced without arguments left open and package ∃ C at 502029` |
 | `CERT.ASM.u16` | `[ W  B  A]` | 0.25 | `Uniform2752CertificateReduced.full_table_build_and_axiom_audit` | `CERT.ASM.u15` | `g6m42` | — | — | — | `Full-table build of the closed root and axiom audit` |
@@ -512,7 +512,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `R.13.6.2.u6` | `[xW  B xA]` | 0.60 | `ReaderInstalledHalf2752.LiveFees.half_count` | `R.13.6.1.u1`, `R.14.2` | `g6m42` | `9dd92c1b93` | — | neon-2 (SOUND) | `Half middle opportunities: preserve the ordered eligibility tests and selected side, then prove the winning and nonempty-request pullbacks for eM on the same draw.` |
 | `R.13.6.2.u7` | `[xW  B xA]` | 0.50 | `ReaderInstalledUpperCount2752.LiveFees.eA_of_upper_groups` | `R.13.6.1.u1`, `R.14.2` | `g6m42` | `b87f20c620` | — | neon-2 (SOUND) | `Upper opportunities: freeze the fresh upper chain cell and availability test on the installed fibre; prove the live-operand count and assemble eA against the actual bid fees.` |
 | `R.13.6.2.u8` | `[xW  B xA]` | 0.50 | `ReaderInstalledOpportunityBudget2752.installed_grid_actual_budget` | `R.13.6.1.u1`, `R.14.2` | `g6m42` | `7f84fd33fd` | — | neon-2 (SOUND) | `Fee alignment and pointwise budget: identify the opportunity bid fee sum with the actual tagged suffix fee and account for the first-state and padding charges; prove the replacement row budget including unusable rows.` |
-| `R.13.6.2.u9` | `[xW  B xA]` | 0.20 | `ReaderInstalledTransfers2752.LiveFees.installed_transfers` | `R.13.6.1.u1`, `R.14.2` | `g6m42` | `f247f267c8` | — | neon-2 (SOUND) | `Final transfer package: sum the verified per-family comparisons on one installed draw and expose eD, eM, eA, and the pointwise fee together.` |
+| `R.13.6.2.u9` | `[xW  B xA]` | 0.20 | `ReaderInstalledRequestFibres2752.LiveFees.installed_of_request_counts` | `R.13.6.1.u1`, `R.14.2` | `g6m42` | `9872ec218d` | — | neon-2 (SOUND) | `Final transfer package: sum the verified per-family comparisons on one installed draw and expose eD, eM, eA, and the pointwise fee together.` |
 | `R.13.7.u1` | `[xW  B xA]` | 0.12 | `ReaderPopulationUndo2752.inverseRankEvidence` | `R.13.1`, `R.13.4.3`, `R.13.6.2.u1`, `R.13.6.2.u2`, `R.13.6.2.u3`, `R.13.6.2.u4`, `R.13.6.2.u5`, `R.13.6.2.u6`, `R.13.6.2.u7`, `R.13.6.2.u8`, `R.13.6.2.u9`, `R.14.2` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Direct agreement, upper basis and rank evidence for inverse-keep rows` |
 | `R.13.7.u2` | `[xW  B xA]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.grid_population_residuals` | `R.13.7.u1` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Issue and per-row charge bounds on one installed grid` |
 | `R.13.7.u3` | `[xW  B xA]` | 0.12 | `ReaderLinkChronology2752.Schedule.backward` | `R.13.7.u2` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Predictable first reads and prescribed-word hits` |
