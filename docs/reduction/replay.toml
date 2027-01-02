@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[size_families_2752]
+note = "SizeFamilies2752.md"
+needs = ["git"]
+commits = ["e14a14b9617168f9055f850be9b8a6d0be7b5c2f"]
+line_count = 3
+sha256 = "071a8444ca95698c31c78d4e19338464c19948f3d0ac396796e79793b9e7558a"
