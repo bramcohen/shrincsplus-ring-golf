@@ -191,3 +191,23 @@ The two samples add 38.48 measured CPU s together. The current bundle
 retains literal suppliers, so the reverted change contributes zero to
 the current time forecast.
 [Paired kernel-on diagnostics](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8298025424).
+
+The second InteriorBandTicks codec, at 46d4f934, produced kernel-equal
+data for all 75 earlier tables. Including the standalone decoder build,
+the measured arm64 macOS pair took 23.18 to 21.59 s wall and 9.85 to
+10.57 CPU s. The ledger adds 1 estimated serial CPU second for this
+codec revision. [Exact table comparisons](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8298275837).
+
+At b3f58998, the SweepWaveBooks data pair used 27.52 and 32.59
+measured CPU s on arm64 macOS, with the same cap inputs. The
+SweepSelectionCert ratio pair used 1.50 and 8.25 CPU s and passed a
+kernel equality check for all 166 data rows. The two observed data
+increases sum to 11.82 CPU s. The ledger rounds that to 12 estimated
+serial CPU s. The subsequent cc69f994 revert restores the literal
+ColumnsTargets and RetainedFrontGaps sources. The reverted Gaps
+regeneration was still running at a measured 356 s elapsed sample.
+Its literal data body built in 2.54 s. The diagnostic was stopped
+after the revert, and the current ledger assigns zero added time to
+that reverted body. Full proof builds and packed replay remain open.
+[Sweep and ratio pairs](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8299028383)
+[Gaps diagnostic and revert](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8299072054).
