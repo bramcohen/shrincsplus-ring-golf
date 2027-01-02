@@ -15,6 +15,7 @@ open ShrincsGolfCandidate.S2795.Wire (unpackWord)
 open SignerLog (image sub)
 open Signer.Scan (TFixed)
 open SignerLog.Scan.CapBootRange (either)
+open SignerLog.Scan.TargetStages (startup)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.Loop (History)
@@ -135,11 +136,18 @@ theorem fixed_of_trace_prefix {h : Hash} {stop : MachineState → Prop}
       rw [evaluated_ordinary_step h n op step, execute_ordinary n op step, calls_map]
       exact ⟨state, halt, queried.trans (by simpa only [List.nil_append] using tail.1.symm)⟩
 
-/-- The live installed signer issues only tree packets and its seed before the first scan cut. -/
-theorem entryGap_installed {D : Finset Query} (sk : SecretKey) (m : Message)
+/-- The exact first ready prefix, with the query tags and its boot-state identity. -/
+theorem installed_first_scan_trace {D : Finset Query} (sk : SecretKey) (m : Message)
     (i : ℕ) (j : Level) (g : D → BitVec 256)
     (live : liveAt sub sk (treeK sk) (markK sk) i ((m, g) : Sample D) = some j) :
-    EntryGap sk (topTree sk) m (treeF sk) (markF sk) g := by
+    ∃ (p : Alias29.Images.FieldTree.Node × Alias29.Images.FieldTree.Node) (T : ℕ),
+      evalWithAnswerFn (hashOf ((m, g) : Sample D)) (topTree sk) = some p ∧
+      runOpen sub sk ((m, g) : Sample D) T ∧
+      readyOf sub sk (treeK sk) (markK sk) ((m, g) : Sample D) 0 0
+        (runState sub sk ((m, g) : Sample D) T) ∧
+      (T < CYCLE_LIMIT → runState sub sk ((m, g) : Sample D) T =
+        evalWithAnswerFn (hashOf ((m, g) : Sample D)) (startup sk m)) ∧
+      ∀ q ∈ callsG sk m g T, q = SaltWire.seed (zM sk m) ∨ unpackWord q.2 0 ≠ 3 := by
   let x : Sample D := (m, g)
   let h := hashOf x
   let z := LogCap.tailEntry sk m
@@ -181,23 +189,45 @@ theorem entryGap_installed {D : Finset Query} (sk : SecretKey) (m : Message)
       intro tagEq
       simp [TreeQuery.tag, tagEq] at packet
     · exact Or.inl seed
-  by_cases room : T < CYCLE_LIMIT
-  · have treeEq : treeK sk x = t := (keyed_top_state sk x).trans topEq.symm
-    have markEq : markK sk x = Signer.TopTokens.mark p := by rw [markK_eq, picked]
-    obtain ⟨l, r⟩ := Top.root_small h sk picked
-    have ready : LogCap.Ready z t h (Signer.TopTokens.mark p) 0 0 (LogCap.firstScan u) :=
-      LogCap.boot_ready frame.state frame.counter frame.paid
-        ⟨frame.bitmap, SignerLog.Scan.logInv_nil frame.log⟩
-        ⟨frame.saved, frame.table, frame.tokens.tokens, frame.path, frame.high, frame.seed, frame.counts,
-          ⟨p, ⟨rfl, frame.identity⟩, frame.tokens, Top.quotient_lt l, Top.quotient_lt r⟩, span.pads⟩
-    refine entryGap_of_ready_prefix sk (topTree sk) m (treeF sk) (markF sk) g T room run.2.1 ?_ tags
-    change LogCap.Ready z (treeK sk x) h (markK sk x) 0 0 (runState sub sk x T)
-    have fixedState : runState sub sk x T = LogCap.firstScan u := run.1
-    rw [treeEq, markEq, fixedState]
+  have treeEq : treeK sk x = t := (keyed_top_state sk x).trans topEq.symm
+  have markEq : markK sk x = Signer.TopTokens.mark p := by rw [markK_eq, picked]
+  obtain ⟨l, r⟩ := Top.root_small h sk picked
+  have ready : LogCap.Ready z t h (Signer.TopTokens.mark p) 0 0 (LogCap.firstScan u) :=
+    LogCap.boot_ready frame.state frame.counter frame.paid
+      ⟨frame.bitmap, SignerLog.Scan.logInv_nil frame.log⟩
+      ⟨frame.saved, frame.table, frame.tokens.tokens, frame.path, frame.high, frame.seed, frame.counts,
+        ⟨p, ⟨rfl, frame.identity⟩, frame.tokens, Top.quotient_lt l, Top.quotient_lt r⟩, span.pads⟩
+  have fixedState : runState sub sk x T = LogCap.firstScan u := run.1
+  refine ⟨p,T,picked,run.2.1,?_,?_,tags⟩
+  · change LogCap.Ready z (treeK sk x) h (markK sk x) 0 0 (runState sub sk x T)
+    rw [treeEq,markEq,fixedState]
     exact ready
-  · intro n₀ j₀ cut q hq
-    have le : n₀ ≤ T := (Cuts.cutAt_spec cut).1.le.trans (Nat.le_of_not_gt room)
-    exact tags q ((calls_execute_mono h image z le).subset hq)
+  · intro room
+    have bootAtFull := pre.finish (.inl (Or.inl stop)) (show total ≤ CYCLE_LIMIT by
+      change total + 33 < CYCLE_LIMIT at room
+      omega)
+    have state : (evalWithAnswerFn h (LogCap.bothRun sk m)).1 = u :=
+      congrArg Prod.fst bootAtFull
+    have ticks : (evalWithAnswerFn h (LogCap.bothRun sk m)).2.steps = total :=
+      congrArg Prod.snd bootAtFull
+    have first := LogCap.startup_eq_first (h := h) (sk := sk) (m := m)
+      (by rw [state]; exact stop) (by rw [ticks]; exact room.le)
+      (by rw [state]; exact frame.state) (by rw [state]; exact frame.counter)
+      (by rw [state]; exact frame.paid)
+    exact fixedState.trans ((congrArg LogCap.firstScan state).symm.trans first.symm)
+
+/-- The live installed signer issues only tree packets and its seed before the first scan cut. -/
+theorem entryGap_installed {D : Finset Query} (sk : SecretKey) (m : Message)
+    (i : ℕ) (j : Level) (g : D → BitVec 256)
+    (live : liveAt sub sk (treeK sk) (markK sk) i ((m, g) : Sample D) = some j) :
+    EntryGap sk (topTree sk) m (treeF sk) (markF sk) g := by
+  obtain ⟨_,T,_,openAt,ready,_,tags⟩ := installed_first_scan_trace sk m i j g live
+  by_cases room : T < CYCLE_LIMIT
+  · exact entryGap_of_ready_prefix sk (topTree sk) m (treeF sk) (markF sk) g T room openAt ready tags
+  · intro n j cut q hq
+    have le : n ≤ T := (Cuts.cutAt_spec cut).1.le.trans (Nat.le_of_not_gt room)
+    exact tags q ((calls_execute_mono (hashOf ((m, g) : Sample D)) image
+      (LogCap.tailEntry sk m) le).subset hq)
 
 theorem ordinary_prefix {h : Hash} {s t : MachineState} {n c : ℕ}
     (steps : Steps image s n c t) :
@@ -308,6 +338,7 @@ theorem stepAt_of_live_skip {D : Finset Query} (sk : SecretKey) (m : Message)
 #print axioms live_root_selected
 #print axioms seedSeen_on_live
 #print axioms fixed_of_trace_prefix
+#print axioms installed_first_scan_trace
 #print axioms entryGap_installed
 #print axioms ordinary_prefix
 #print axioms fixed_segment_trace

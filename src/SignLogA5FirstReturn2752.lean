@@ -38,8 +38,8 @@ theorem TopAgreement.ofCalls (hit : (evalWithAnswerFn h (topCall sk m)).1.getReg
   intro q hq
   exact SignerLog.Scan.TargetStages.root_calls_common h sk q hq
 
-theorem TopAgreement.returned (agree : TopAgreement sk m h p) :
-    ∃ t, Returned sk m h p t := by
+theorem TopAgreement.returnedAtTop (agree : TopAgreement sk m h p) :
+    Returned sk m h p (evalWithAnswerFn h (topCall sk m)).1 := by
   obtain ⟨r,t,n,first,walk,cap,path,_⟩ := pricedReturn sk m h
   obtain ⟨boot,top,qs,tr,stopTrace⟩ := dualTrace path
   have room : n ≤ CYCLE_LIMIT := cap.trans (by decide +kernel)
@@ -52,7 +52,12 @@ theorem TopAgreement.returned (agree : TopAgreement sk m h p) :
   rw [list] at safe
   obtain ⟨chosen,log,words,span,_⟩ := jointHit sk m h r t n first walk cap boot hit
   rw [pair] at chosen
-  exact ⟨t,walk.2.1,hit,chosen,pair,log,words,span,n,qs,by omega,boot,tr,safe⟩
+  rw [state]
+  exact ⟨walk.2.1,hit,chosen,pair,log,words,span,n,qs,by omega,boot,tr,safe⟩
+
+theorem TopAgreement.returned (agree : TopAgreement sk m h p) :
+    ∃ t, Returned sk m h p t :=
+  ⟨_, agree.returnedAtTop⟩
 
 theorem actualCoverOfAgreement (agree : ∀ h p,
     evalWithAnswerFn h (root scanFull sk) = some p → TopAgreement sk m h p) :
@@ -60,6 +65,7 @@ theorem actualCoverOfAgreement (agree : ∀ h p,
   actualCoverOfReturned fun h p pair => (agree h p pair).returned
 
 #print axioms TopAgreement.ofCalls
+#print axioms TopAgreement.returnedAtTop
 #print axioms TopAgreement.returned
 #print axioms actualCoverOfAgreement
 end
