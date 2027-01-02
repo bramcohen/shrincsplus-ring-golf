@@ -364,8 +364,8 @@ above.
 
 There is a cleaner probabilistic interface than trying to recover an
 old-square fact from the installed `oldShort` predicate. The example at
-the start of this note proves that implication false. Instead define a
-new predicate, recursively on the *installed* model construction, whose
+the start of this note proves that implication false. Define a new
+predicate, recursively on the *installed* model construction, whose
 local charged clause is:
 
 ```text
@@ -400,13 +400,29 @@ the child covers at depth one. `Cover.upper` then gives an `Upper`
 bound for this new root predicate. `Root.Good` separately excludes
 its local clause.
 
-This argument is an independent `Upper` event, rather than a
-strengthening of the existing `Upper k M.rootOldShortSlot` theorem.
-The latter only covers local enlarged-output shortages, so merely
-unpacking its existential fixed-site family would not price the
-counterexample. The new event retains the actual node-to-site
-association through the construction proof. It may reuse the `Cover`
-combinators without changing their statements.
+For the final budget, strengthen this to **one combined event**. At a
+charged node let `ExtendedBad` be the disjunction of its installed
+`oldShort` predicate and `SquareBad`, including the corresponding
+combined child events. The two local clauses imply shortage at the
+same `joinNodeFixedSite`: `joinNode_fixed_short` handles local
+enlarged-output deficiency, and
+`joinNode_fixed_short_of_old_square` handles old-square deficiency.
+The existing `tracked_join` proof and the square proof therefore use
+the same `Cover.node` witness and the same left/right list positions.
+At the root take `rootOldShortSlot ∨ SquareBadRoot`; both local root
+clauses use the `top` fixed site of `root_upper`. A single
+`Cover.upper` proof prices their union with the original `Upper`
+allowance. Charging `SquareBad` by a second independent `Upper.bound`
+would double that allowance and might not fit the certificate budget.
+The combined event also projects to the old `rootOldShortSlot` event,
+so any existing use of its upper estimate can use the stronger
+estimate without a second charge.
+
+Merely unpacking the old theorem `Upper k M.rootOldShortSlot` cannot
+price the counterexample: its event excludes old-square failures
+with enough enlarged output. The combined construction retains the
+actual node-to-site association and may reuse `Cover` without
+changing its statements.
 
 On the complement of `SquareBad`, root goodness first gives
 successful evaluation at every installed node. The absence of the
