@@ -104,5 +104,4 @@ theorem part0 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 0) :
     exact Runs.before (n:=2) (run0 code s hp ho) rfl rfl rfl (by decide) (by decide) (part12 code _ hp')
   · rw [(flow0 base s).2 h]
     exact Runs.before (n:=112) (run0 code s hp ho) rfl rfl rfl (by decide) (by decide) (part1 code _ hp' rfl rfl)
-#print axioms part0
 end Alias29.Images.Check

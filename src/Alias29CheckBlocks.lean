@@ -269,5 +269,4 @@ theorem ret12 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 92) 
     rw [relocate];rfl
   have ht := ShrincsGolfCandidate.S2795.Machine.Base.Steps.of_ret code 93 (by decide +kernel) t hpc
   exact hs.trans ht
-#print axioms ret11
 end Alias29.Images.Check

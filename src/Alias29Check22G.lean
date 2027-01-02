@@ -23,7 +23,6 @@ theorem result :
   rw [← finishTwoStagesFast_eq 16 22 0 v9 c9 V9 C9,
       ← finishTwoStagesFast_eq 16 22 16 v9 c9 V9 C9]
   decide +kernel
-#print axioms result
 
 namespace W32
 theorem VX : v9 = uniform 32 22 9 := V9
@@ -40,7 +39,6 @@ theorem result :
   rw [← finishTwoStagesFast_eq 32 22 0 v9 c9 VX CX,
       ← finishTwoStagesFast_eq 32 22 16 v9 c9 VX CX]
   decide +kernel
-#print axioms result
 end W32
 
 namespace W64
@@ -58,7 +56,6 @@ theorem result :
   rw [← finishTwoStagesFast_eq 64 22 0 v9 c9 VX CX,
       ← finishTwoStagesFast_eq 64 22 16 v9 c9 VX CX]
   decide +kernel
-#print axioms result
 end W64
 
 end Alias29.Integer.Alias29Check22
