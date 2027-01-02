@@ -3016,3 +3016,10 @@ needs = ["git"]
 commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
 line_count = 5
 sha256 = "b26dbe1ee8f2158a7ff63531e9363535302443ba54002020d3ffa653205168be"
+
+[size_balance_endpoint_2752]
+note = "SizeBalanceBlocks2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 4
+sha256 = "6ea1873689382bb63c80834336480dcd5898fcdef4843f0a8fa77c46dc57995b"

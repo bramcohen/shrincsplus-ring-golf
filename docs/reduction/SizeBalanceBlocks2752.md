@@ -79,3 +79,48 @@ weightedLateTicksAt fixes its final ceiling at 1199570944 ticks.
 Both would need generalized consumers. The existing pairwise source
 checks or their live equivalent remain necessary for the joint bound.
 This route overlaps RP-2 in full. No bytes are added to the plan.
+
+## Stress test with a shared opening page
+
+A common bound on normalized states can be much weaker than a
+common bound on the weighted fees. To see the distinction, fix
+a late block ending at m and set U(n) = 2^(38n-151) for n ≥ 7.
+Let P(n,k) denote the nonnegative opening page evaluated on origin k.
+Suppose a single nonnegative X satisfies P(n,k) ≤ U(n) X(k)
+for all n in the block and k ≤ n. Suppose further that
+
+    U(m) sum_{k=0..m} choose(m,k) (u-1)^(m-k) X(k) ≤ Six.numerator(m).
+
+Both assumptions are gaps. Under them, multiply the opening sum
+at n by (2^38 (u-1))^(m-n). The factor 2^(38(m-n)) changes U(n)
+to U(m), and the other factor changes each power to (u-1)^(m-k).
+Increasing choose(n,k) to choose(m,k) and adding the nonnegative
+missing terms gives the displayed upper bound. Use this bound
+divided by the multiplier, then apply the original weight and
+directFee divisor for n. Take the ceiling at the end.
+
+Run `python3 -IB docs/reduction/scripts/size_balance_endpoint_2752.py`.
+The script reproduces all 66 original late ticks for singleton
+intervals. Measured with these conditional interval prices and the
+same retained model, 32 blocks are needed. The best 31 cost an
+additional 49591674257/163840000 μG, above the available room.
+The best 32 cost 180252363903/655360000 μG, with seven retained
+and 25 late blocks. At L = 1326 the late premium alone can be at most
+192,872,249 ticks. The 24-block late optimum costs 195,974,276 ticks
+and the 25-block optimum costs 166,991,343 ticks.
+
+For a concrete obstacle, suppose one scaled the width-64 bound
+at n = 11 by an extra factor while using m = 28. For the rerated
+upper bound to meet the maximum tick ceiling over loads 7 through
+28, this factor could be at most about 0.00030729, measured by
+inverting the exact fee inequality. This is a condition on the
+sufficient bound, not a necessity for the actual row. Keeping
+separate opening sums may be cheaper than forcing a common endpoint.
+
+In the existing APIs, retain_natural already accepts arbitrary
+direct and terminal ceilings. The identity pooled_split likewise
+precedes the fixed cap in pooledFitTicks. These provide entry points
+for the two generalized totals. On the joint side, joint_of_rows
+takes a variable total N, so exactTotal can still supply 4271 times
+2^19 before division by 2^20. No changes to the final balance
+inequality are needed.
