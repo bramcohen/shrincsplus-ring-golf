@@ -66,3 +66,16 @@ unit-4 decoder gap is to map the first native unread call to an
 each reached prefix. Unit 5 must then align that site with the
 completed model slot. Neither gap is discharged by the generic
 trace exhaustion theorem alone.
+
+## A sufficient condition for site freshness
+
+At a reached prefix, `CausalOrdinalTrace.requestPrefix` says every
+packet already in the prefix has a recorded answer in the current
+known table. Suppose a decoder is stable on those packet/site pairs
+at this table, and suppose two packets that decode to the same site
+at this table must be equal. If the next unread packet decoded to an
+earlier site, stability and site uniqueness would identify it with
+an earlier packet. This contradicts the `none` answer supplied by
+`nextUnread_spec`. Thus the site is fresh. The proof is generic and
+does not assert stability or uniqueness for the physical signer;
+their installed tip, join and root cases are part of unit 5.
