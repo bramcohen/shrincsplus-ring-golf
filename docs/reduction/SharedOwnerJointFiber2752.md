@@ -48,6 +48,20 @@ probabilities are *joint* for a uniform application of
 `stage_joint_succ_fail_split`; (F) is equivalent to the physical
 failure probability by `ex_fst` because its indicator ignores `y`.
 
+The exact transfer from the unread-table expectation of
+`owner_joint_cylinder_le` to (O) uses
+`expect_joint_cylinder_le` with index type `Unit`. Take the sole
+site set `S`, its observed values `v`, and the partition
+`E(g) ↔ ∃ _ : Unit, Cyl S v g`, obtained from the reached-cylinder
+identity. The disjointness premise is trivial for `Unit`. Use the
+local integrand
+`F(g,y) = if P(g) ∧ G(g,y) then R^K(g) else 0` and the
+constant bound
+`zWidth(w) · multiplier(0)/10^10`. The coupling supplies the
+local bound after `mergeCyl`; the `Unit` sum reduces to the
+constant times `Pr(E)`. This transfer requires no claim that the
+auxiliary tape's good event is physical-only.
+
 Apply `stage_joint_succ_fail_split` with terminal values `(1,0)`.
 The left side simplifies by `ex_fst` to the physical weighted pass
 moment. Its coefficient is
