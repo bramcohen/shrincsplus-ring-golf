@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Eval
 import Uniform2752LargeFirstWindow
 import Uniform2752InteriorFoldBookCaps
 import Alias29WaveNumbers
@@ -20,4 +21,16 @@ theorem checked_windows {K C : ℕ → ℕ} {q : ℕ} (ok : checkWindows K C q =
   exact of_decide_eq_true (List.all_eq_true.mp a h b)
 
 #print axioms checked_windows
+
+def decXs (s : String) : List (List ℕ × List ℕ) :=
+  (s.splitOn ";").flatMap fun part =>
+    match part.splitOn "." with
+    | [c, h, ds] =>
+      let h0 := h.toNat!
+      let row := (ds.toList.foldl (fun (p : ℕ × List ℕ) ch =>
+        let nxt := p.1 - (16 + (ch.toNat - 48))
+        (nxt, nxt :: p.2)) (h0, [h0])).2.reverse
+      List.replicate c.toNat! ([], row)
+    | _ => []
+
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

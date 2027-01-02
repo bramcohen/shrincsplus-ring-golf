@@ -10,4 +10,12 @@ def row : Nat → Nat → List Nat
     (m <<< (z%256)) :: row n (z >>> (9+b))
 
 def ledger (xs : List (Nat × Nat)) := xs.map fun p => row p.1 p.2
+
+def b90 (s : String) : Nat :=
+  s.toList.foldl (fun acc ch =>
+    let v := ch.toNat
+    let d := if v < 44 then v - 35 else if v < 92 then v - 36 else v - 37
+    acc * 90 + d) 0
+
+def ledgerB90 (xs : List (Nat × String)) := xs.map fun p => row p.1 (b90 p.2)
 end ShrinkRolling2752
