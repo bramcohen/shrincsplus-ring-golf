@@ -121,3 +121,76 @@ new provider to retire that dependency. This route is
 within RP-1 and has no separate low/late numerical margin
 or size credit until verified.
 [Generic duty boundary](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8296313991) · [Warm dependency cut](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8296293671)
+
+## The signed local coefficients are nonnegative on the needed domain
+
+The signed expansion above can be checked symbolically without
+charging positive-part excess. Fix width u, date b, mask m,
+and a local count triple (k,total,t), with t≤total and t=0
+when b<2. Realize the counts on the index type
+
+```text
+Fin k ⊕ Fin t ⊕ Fin (total-t).
+```
+
+Assign centered status to the first block, released at date
+b−2 with fixed other fields to the second block, and pending
+status to the third. Let S consist of the last two blocks.
+Then `(live g).card = k` and S has size total. If b≥2 the
+second block is exactly its intersection with `layer b 2 g`.
+If b<2 the second block is empty and that layer is empty.
+The last block belongs to `old g b` because pending is
+neither centered nor released. Thus S is a subset of the
+eligible set, and the layer-two intersection has size t.
+
+Invoke `markSliceEq` on this artificial realization.
+Its hypotheses require only the eligible subset, so the
+proof does not assume a physical `Well` trace for those
+chosen statuses. The exact result is the sum of `whenPaid`
+times F at outgoing (j,z) pairs. Every `whenPaid` is
+nonnegative: it is zero on the disallowed branch and
+`unitNonneg` gives nonnegativity otherwise. This gives an
+exact nonnegative linear functional in F. Equivalently, each
+collected coefficient is nonnegative by applying the equality
+to the indicator of its outgoing pair. The construction is a
+proof witness and does not need to be enumerated by the
+numeric evaluator.
+
+In `planned`, total is the sum of the layer-two, layer-three
+and old scan counts, and its parameter t in `pairedMixed`
+is the layer-two count. Thus t≤total. At dates 0 and 1,
+require the layer-two count and its marked count to be zero.
+This holds at date 0 on every `lossInitial` origin, which
+also has zero layer-one count and mark count. The advance
+to date 1 takes the old layer-one count and mark count into
+the two layer-two fields, by `Counts.advance` and
+`Marked.step`. The dual scan at either early date therefore
+has only t=0. At later dates the first count condition alone
+suffices. This invariant covers the actual root evaluations,
+including all abstract successors addressed by the scans.
+
+Consequently, for a nonnegative deck the inner clamps and the
+outer `max 0` in `lossRoll` agree with their arguments on
+this domain. The inner signed sum is now known to be
+nonnegative when the continuations are nonnegative. To
+prove additivity on two nonnegative decks, induct backward
+from the terminal value. Use linearity of the collected
+pair coefficients, then the nonnegative scans above them,
+and finally addition of the two local charges. The same
+early-age conditions hold for each successor where needed.
+At the root `lossInitial` satisfies these conditions for
+every origin in `rootMix`.
+
+In particular, let E3 and E4 be the original pointwise
+restricted forms of one nonnegative deck E. Their sum
+agrees with E at every date because `dueAt` chooses exactly
+one of three or four. Apply root additivity and then
+linearity of the outer weighted root sums. The sum of the
+two band contributions to `dutyPrice E` is exactly the
+single unrestricted evaluation of the deck, with the same
+positive weights and scale. Keep the two bands in the
+physical `Due` proof. The single-pass equality is for
+the numerical price, so it does not combine or weaken the
+two physical first-loss comparisons. This may save
+duplicated recurrence work. It adds no byte credit until
+the measured producer is selected.
