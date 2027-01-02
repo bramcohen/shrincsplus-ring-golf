@@ -30,16 +30,29 @@ namespace ReturnChoice.Source
 variable {V : Type} {D : Finset Query} {s : Source V} {l r : Receipt}
   {w v : Trial Empty} {m n : Message} {z y : Signature size} {q : TicketRow.Key}
 
-theorem Receipt.At.commonTop (al : l.At s w m q z) (ar : r.At s v n q y)
-    (left : s.Reached D w m z) (right : s.Reached D v n y)
+theorem Receipt.At.commonTopAcross {t : Source V}
+    (al : l.At s w m q z) (ar : r.At t v n q y)
+    (left : s.Reached D w m z) (right : t.Reached D v n y)
     (hb : Bank.book ⊆ D)
-    (pack : s.menu.chainPacket = (UpperWalk.undo s.raw s.hash D).packet hb) :
+    (packL : s.menu.chainPacket = (UpperWalk.undo s.raw s.hash D).packet hb)
+    (packR : t.menu.chainPacket = (UpperWalk.undo t.raw t.hash D).packet hb)
+    (mix : TopReplay.mixed s.raw s.hash = TopReplay.mixed t.raw t.hash) :
     evalWithAnswerFn l.x.h (Top.leaves l.x.sk) =
       evalWithAnswerFn r.x.h (Top.leaves r.x.sk) := by
   obtain ⟨_,_,lc,_,_,_,_,_,la,_,lk⟩ := left.fit
   obtain ⟨_,_,rc,_,_,_,_,_,ra,_,rk⟩ := right.fit
   rw [al.hash,al.sk,ar.hash,ar.sk]
-  exact (TopReplay.trueLeaf la lk hb lc pack).trans (TopReplay.trueLeaf ra rk hb rc pack).symm
+  have one := TopReplay.trueLeaf la lk hb lc packL
+  rw [mix] at one
+  exact one.trans (TopReplay.trueLeaf ra rk hb rc packR).symm
+
+theorem Receipt.At.commonTop (al : l.At s w m q z) (ar : r.At s v n q y)
+    (left : s.Reached D w m z) (right : s.Reached D v n y)
+    (hb : Bank.book ⊆ D)
+    (pack : s.menu.chainPacket = (UpperWalk.undo s.raw s.hash D).packet hb) :
+    evalWithAnswerFn l.x.h (Top.leaves l.x.sk) =
+      evalWithAnswerFn r.x.h (Top.leaves r.x.sk) :=
+  al.commonTopAcross ar left right hb pack pack rfl
 
 theorem Receipt.topPosition (l : Receipt) :
     ((l.stop .ht2).getMem 0x1100).toNat = l.x.p.2.2.2.val :=
@@ -79,6 +92,7 @@ theorem Receipt.At.topSelected (al : l.At s w m q z) (ar : r.At s v n q y)
     ∀ i, i < 22 → selectedWords .ht2 (l.stop .ht2) (r.stop .ht2) i :=
   (al.shared ar).topMarks (al.commonTop ar left right hb pack) pl pr
 
+#print axioms Receipt.At.commonTopAcross
 #print axioms Receipt.At.commonTop
 #print axioms Receipt.topPosition
 #print axioms Receipt.Shared.topMarks
