@@ -4,7 +4,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-REV = "88ee91298dc6f8443810062c3e03c8d9e41db4dd"
+REV = "de82979ca1e6658b249be6a1d42ff5d1b10794d1"
 
 
 def read(path):
