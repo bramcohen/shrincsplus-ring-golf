@@ -25,7 +25,7 @@ open Uniform2752.Digest.Payment (held)
 open Uniform2752.Reader.PaidCylinder (paidBase)
 open Uniform2752.Reuse.Mask (layoutDeep)
 open Uniform2752.Reuse.Mask.LogRows
-  (clearAt mem_keep_decisions_iff ownerCarry)
+  (clearAt mem_keep_decisions_iff ownerCarry scanInput tau)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior
   (decoded decoded_live_frames observedWords frameLive frameDecoder Payload rowDecisions
     carry_shift shift)
@@ -415,6 +415,16 @@ theorem normalized_placed_eq_of_top_triples {D : Finset Query} {coin : Draw}
   unfold TopReplay.normalized
   rw [← scan,run]
 
+theorem normalized_placed_eq_of_reference_scanInput {coin : Draw}
+    (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    (reference : Top.triples
+        (evalWithAnswerFn (TopReplay.mixed u.raw (u.reference (bank a Q))) (layerLeaves 0 3 0)) =
+      scanInput (tau (bank a Q) 3 0 (shift a Q seed u.posteriorOrdinary))) :
+    TopReplay.normalized u.raw (u.placed (bank a Q)) =
+      TopReplay.normalized u.raw (u.reference (bank a Q)) :=
+  normalized_placed_eq_of_top_triples u (bank a Q)
+    ((placed_top_triples_eq_scanInput a Q u seed).trans reference.symm)
+
 theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (domain a Q) coin)
     (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
     (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
@@ -462,6 +472,7 @@ theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (do
 
 #print axioms placed_frame_word
 #print axioms normalized_placed_eq_of_top_triples
+#print axioms normalized_placed_eq_of_reference_scanInput
 #print axioms placed_digest_live_frame_eq_at_firstPick
 
 theorem service_candidate_frame {coin : Draw} (u : Snapshot (domain a Q) coin)

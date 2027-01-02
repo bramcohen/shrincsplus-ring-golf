@@ -237,6 +237,22 @@ theorem inputLeaves_eq_shifted_scanInput (a : Adversary SignerLog.sub.sizes) (Q 
       x (l := 3) (by decide)).tree (t := 0) (by omega) (by decide)
   exact walk_triples x T leaf (htN 3) 0 [] (by decide) listed
 
+theorem placed_top_triples_eq_scanInput (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords) :
+    Top.triples (evalWithAnswerFn (mixed u.raw (u.placed (bank a Q))) (layerLeaves 0 3 0)) =
+      scanInput (tau (bank a Q) 3 0 (shift a Q seed u.posteriorOrdinary)) := by
+  have coeff : CoeffAt 0 u.raw (u.placed (bank a Q)) := by
+    intro b
+    rw [Uniform2752.Reader.PM.UpperWalk.placedAt u (bank a Q) b,
+      Uniform2752.Reader.PM.UpperWalk.rawAt]
+  have sch : Scheduled u.raw (u.placed (bank a Q)) (u.placed (bank a Q)) := by
+    intro q seen k kind
+    rfl
+  have tags := inputLeaves_eq_shifted_scanInput a Q u seed coeff sch
+    (fun i j => undo_placed_endpoint u (bank a Q) 3 0 (by decide) (by decide) i j)
+  rw [inputLeaves,leavesEval_scheduled coeff sch] at tags
+  exact tags
+
 theorem reached_paid_clear_carry_of_direct (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
@@ -572,6 +588,7 @@ theorem bounded_halt_of_owner_offer {x : Paid} {u v t : MachineState} {n : ℕ}
   exact ⟨T,n+k,pre.trans tail,by omega,halt,salt⟩
 
 #print axioms inputLeaves_eq_shifted_scanInput
+#print axioms placed_top_triples_eq_scanInput
 #print axioms reached_paid_clear_carry_of_direct
 #print axioms reached_paid_clear_carry
 #print axioms metered_firstShot_ringCut_of_direct_clear
