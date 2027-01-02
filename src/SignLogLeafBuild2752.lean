@@ -122,9 +122,11 @@ structure Built (l : Layer) (h : Hash) (s t : MachineState) : Prop where
 
 /-- The entry PC and stack pointer suffice. The installed run can use any
 return link, so use zero and then relink its steps and group cuts. -/
-theorem build (h : Hash) (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0) :
+theorem build_exact (h : Hash) (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0) :
     ∃ t tr k o, Trace h s t tr k o ∧ tr.length = blocks l ∧
-      o + 130 * tr.length ≤ LowerLeaf.All.cycleBound l ∧ Built l h s t := by
+      o + 130 * tr.length ≤ LowerLeaf.All.cycleBound l ∧ Built l h s t ∧
+      ∃ v c, Exact h (s.setReg .x1 0) v k c (blocks l) ∧
+        relink (s.getReg .x1) (s.setReg .x1 0) = s ∧ t = relink (s.getReg .x1) v := by
   let a := s.setReg .x1 0
   let r := s.getReg .x1
   have here : Inside l a := .inl (by change body l s.pc = true; rw [pc]; cases l <;> decide)
@@ -137,7 +139,8 @@ theorem build (h : Hash) (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0) :
   obtain ⟨t,k,c,run,price,out⟩ := LowerLeaf.All.build (s := a) h pc sp
   obtain ⟨_,tr,o,trace,len,charge⟩ := inv.trace r run
   rw [start] at trace
-  refine ⟨_,_,_,_,trace,len,by omega,?_,rfl,out.stack,out.fixed,⟨t,out,rfl⟩,?_⟩
+  refine ⟨_,_,_,_,trace,len,by omega,
+    ⟨?_,rfl,out.stack,out.fixed,⟨t,out,rfl⟩,?_⟩,t,c,run,start,rfl⟩
   · have stop : t.pc = 0 := by rw [out.pc, inv.1]; decide
     change (if t.pc = 0 then r &&& ~~~1#64 else t.pc) = _
     rw [if_pos stop]
@@ -148,10 +151,17 @@ theorem build (h : Hash) (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0) :
     rw [start] at first
     exact ⟨v,w,ready,group,first,middle,(part iw r z).2,keep,stored.values,stored.marks⟩
 
+theorem build (h : Hash) (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0) :
+    ∃ t tr k o, Trace h s t tr k o ∧ tr.length = blocks l ∧
+      o + 130 * tr.length ≤ LowerLeaf.All.cycleBound l ∧ Built l h s t := by
+  obtain ⟨t,tr,k,o,trace,len,cost,out,_⟩ := build_exact h pc sp
+  exact ⟨t,tr,k,o,trace,len,cost,out⟩
+
 #print axioms Trace.runs
 #print axioms Trace.prefix
 #print axioms Trace.fixed
 #print axioms Trace.one
 #print axioms Invariant.trace
+#print axioms build_exact
 #print axioms build
 end Alias29.U2752.SignerLog.Leaf
