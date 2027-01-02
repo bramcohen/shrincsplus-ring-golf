@@ -100,7 +100,7 @@ theorem listedAt {h : Height} {K : Slot h → Prop} {z : Slot h} {s u : MachineS
   refine ⟨path.1,_,path.2.1,?_⟩
   intro q mem
   obtain ⟨o,t,i,k,born,eq⟩ := calls q mem
-  exact ⟨path.2.2 q mem,.inr ⟨o,t,i,k,z,born,live,eq⟩⟩
+  exact ⟨(path.2.2 q mem).1,.inr ⟨o,t,i,k,z,born,live,eq⟩⟩
 
 #print axioms insertCalls
 #print axioms rankPacket

@@ -88,10 +88,10 @@ theorem newCode : Walk.Placed image blocks :=
 theorem quiet {n c : ℕ} (p : Uniform2752.Digest.Place) (q : Hash)
     (run : Steps Signer.image s n c t) (check : Walk.ownerCheck blocks n s.pc)
     (out : ¬ Direct.inside Issue.OwnerExit.windows t.pc) :
-    good q Issue.ownerStop (.leaf p) s t n := by
+    Chain.Listed p q s t n [] := by
   have steps := Walk.ownerSteps oldCode newCode check run le_rfl
   have path := drySteps (Issue.OwnerExit.stopped q steps out) steps
-  exact ⟨path.1,[],path.2,by simp⟩
+  exact ⟨path.1,path.2,by simp⟩
 
 #print axioms copy
 #print axioms stable

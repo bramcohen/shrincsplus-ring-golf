@@ -409,7 +409,7 @@ theorem resume {d : Place} (e : Entry s p f a n) (back : Back q s u v p f a n)
   have stop : ¬ Direct.inside Issue.OwnerExit.windows t.pc := by
     rw [pc]
     rcases e.site with rfl|rfl|rfl <;> decide
-  exact ⟨t,Sides.quiet q d run stop,done,out,pc⟩
+  exact ⟨t,(Sides.quiet q d run stop).goodPath,done,out,pc⟩
 end
 
 #print axioms resume

@@ -60,7 +60,7 @@ theorem completeBorn (q : Hash) (tag : Chain.Header p hdr)
   have post := Cache.otherSlots cold out
   have kept : ∀ y ∈ L, Cache.Unchanged s u y :=
     fun y hy => Cache.joinCell (pre.body y hy) (post y hy)
-  refine ⟨u,v,run,run',(same.fill cold out out' (Cache.smallSpec _ _ _ _ _ _) md).1,?_,pu,pv,hu,hv,lu,lv,flagA,flagB⟩
+  refine ⟨u,v,run.goodPath,run'.goodPath,(same.fill cold out out' (Cache.smallSpec _ _ _ _ _ _) md).1,?_,pu,pv,hu,hv,lu,lv,flagA,flagB⟩
 
   refine Cache.Growth.fresh _ (QuarterPath.copy hu.mem a.ho) kept ?_
   intro start old

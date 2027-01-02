@@ -25,7 +25,7 @@ theorem GoodAt.singleton {K : Slot h → Prop} {q : Query}
   refine ⟨path.1,[q],path.2.1,?_⟩
   intro a mem
   obtain rfl := List.mem_singleton.mp mem
-  exact ⟨path.2.2 _ mem,.inl pub⟩
+  exact ⟨(path.2.2 _ mem).1,.inl pub⟩
 
 theorem GoodAt.offerHit {L : Finset (Slot h)} {l : Tree} {ans : BitVec 256}
     (pair : Paired L s t) (done : Done l s i ans) (loc : OfferAt p t)

@@ -77,9 +77,9 @@ private theorem Advanced.copy (a : Advanced g j s t) (valid : Valid g) (hi : j <
 
 theorem quiet {n c : ℕ} (q : Hash) (p : Place) (steps : Steps image s n c t)
     (out : ¬ Direct.inside Issue.OwnerExit.windows t.pc) :
-    good q ownerStop (.leaf p) s t n := by
+    Chain.Listed p q s t n [] := by
   have dry := drySteps (Issue.OwnerExit.stopped q steps out) steps
-  exact ⟨dry.1,[],dry.2,by simp⟩
+  exact Chain.Listed.empty dry.1 dry.2
 
 private theorem finish {a : MachineState} {n : ℕ} (q : Hash) (hi : j < 2)
     (pre : Steps image s 12 15 a) (test : Probe.Tested g j s a)
@@ -88,7 +88,7 @@ private theorem finish {a : MachineState} {n : ℕ} (q : Hash) (hi : j < 2)
   obtain ⟨t,steps,pc,c,m,w⟩ := Probe.advanceSide arr.pc arr.side hi
   have first := quiet q p pre (by rw [test.pc,Probe.target]; split <;> decide)
   have last := quiet q p steps (by rw [pc]; split <;> decide)
-  exact ⟨t,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ first path) last,
+  exact ⟨t,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ first.goodPath path) last.goodPath,
     ⟨pc,c,⟨a,test.write,fun z hz => (congrFun m z).trans (arr.frame z hz)⟩,
       w.trans (arr.regs.trans test.regs)⟩,m⟩
 end

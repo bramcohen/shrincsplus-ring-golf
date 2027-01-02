@@ -77,8 +77,8 @@ theorem runBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
     rcases casesTwo with rfl|rfl
     · exact ⟨o,k,owner.symm,hx,x₁,(kept _ hx).root.symm⟩
     · exact ⟨o,j,owner.symm,hy,y₁,(kept _ hy).root.symm⟩
-  refine ⟨u,v,29+m+50,M,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ first left) one,
-    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ second right) two,
+  refine ⟨u,v,29+m+50,M,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ first.goodPath left) one.goodPath,
+    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ second.goodPath right) two.goodPath,
     ⟨post.move (X.keep e.valid M) (Y.keep e'.valid M),
       ⟨l,r,back e A U X,back e' B V Y,eq⟩,x,hx,y,hy,dx,dy,x₁,x₂,y₁,y₂⟩,
     ⟨l,r,back e A U X,back e' B V Y,eq,g0.trans g1,rootRead,kept⟩,sub,by omega⟩

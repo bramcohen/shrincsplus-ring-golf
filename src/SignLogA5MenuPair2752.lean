@@ -101,15 +101,15 @@ theorem root (q : Hash) (valid : Valid g) (pos : OfferAt p s) (pc : s.pc = 0x6f6
     (left : s.getWord32 (g.link 0) = l.truncate 32)
     (right : s.getWord32 (g.link 1) = r.truncate 32)
     (exit : ¬ Direct.inside Issue.OwnerExit.windows (s.getMem 0x1928 &&& ~~~1#64)) :
-    ∃ t, good q ownerStop (.leaf p) s t 50 ∧ Answer g s t (q (query s g l r)) := by
+    ∃ t, Chain.Listed p q s t 50 [query s g l r] ∧ Answer g s t (q (query s g l r)) := by
   obtain ⟨u,pre,op,atCall,reg,mem,w⟩ := Stores.Cached.root_packet_walk pc valid ready hl hr left right
   have before := Walk.ownerSteps oldCode newCode
     (show Walk.ownerCheck rootBlocks 23 s.pc by rw [pc]; decide +kernel) pre le_rfl
   have placed : CodeAt image 0x6f60 Stores.Cached.rootCode := newCode.1
   have ecall := (CodeAt.fetch_at placed 23 _ rfl u atCall).trans decode_ecall
-  have call : good q ownerStop (.leaf p) u (writeHash u (q (query s g l r))) 1 := by
+  have call : Chain.Listed p q u (writeHash u (q (query s g l r))) 1 [query s g l r] := by
     rw [← op.input]
-    exact goodHash (by unfold ownerStop; rw [atCall]; decide) ecall op.mode op.valid
+    exact Chain.Listed.hash (by unfold ownerStop; rw [atCall]; decide) ecall op.mode op.valid
       (by rw [op.input]; exact rootChecked pos g l r)
   obtain ⟨t,post,done,x27⟩ := Stores.Cached.answer_walk atCall valid reg (q (query s g l r))
   have start : (writeHash u (q (query s g l r))).pc = 0x6fc0 := congrArg (· + 4) atCall
@@ -119,7 +119,7 @@ theorem root (q : Hash) (valid : Valid g) (pos : OfferAt p s) (pc : s.pc = 0x6f6
   have ret := done.pc.trans (congrArg (· &&& ~~~1#64) (mem _ (.inl (by decide))))
   have first := quiet q p before (by rw [atCall]; decide)
   have last := quiet q p after (by rw [ret]; exact exit)
-  exact ⟨t,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ first call) last,
+  exact ⟨t,(first.trans call).trans last,
     ret,done.ports,done.regs.trans mem.saved,done.root,done.position.trans (mem _ (.inl (by decide))),
     fun z hz away => (done.frame z hz away).trans (mem z hz),
     done.x26.trans w.x26,x27.trans w.x27⟩
@@ -258,8 +258,8 @@ theorem run (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
   obtain ⟨v,two,Y⟩ := root q e'.valid rightPos V.pc V.ready hl hr V.left V.right (exit e' B V)
   obtain ⟨x₁,y₁⟩ := selectors e A U
   obtain ⟨x₂,y₂⟩ := selectors e' B V
-  refine ⟨u,v,29+m+50,M,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ first left) one,
-    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ second right) two,
+  refine ⟨u,v,29+m+50,M,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ first.goodPath left) one.goodPath,
+    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ second.goodPath right) two.goodPath,
     ⟨post.move (X.keep e.valid M) (Y.keep e'.valid M),
       ⟨l,r,back e A U X,back e' B V Y,?_⟩,x,hx,y,hy,dx,dy,x₁,x₂,y₁,y₂⟩,sub,by omega⟩
   unfold Alias29.U2752.Signer.OwnerMenu.reply Stores.Menu.rootRequest

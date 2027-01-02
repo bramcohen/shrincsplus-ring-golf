@@ -79,7 +79,7 @@ private theorem finish {a : MachineState} {n : ℕ} (q : Hash) (hi : j < 2)
   obtain ⟨t,steps,pc,c,m,w⟩ := Probe.advanceSide arr.pc arr.side hi
   have first := quiet q p pre (by rw [test.pc,Probe.target]; split <;> decide)
   have last := quiet q p steps (by rw [pc]; split <;> decide)
-  exact ⟨t,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ first path) last,
+  exact ⟨t,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ first.goodPath path) last.goodPath,
     ⟨pc,c,⟨a,test.write,fun z hz => (congrFun m z).trans (arr.frame z hz)⟩,
       w.trans (arr.regs.trans test.regs)⟩,m⟩
 end

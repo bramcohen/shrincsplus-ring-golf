@@ -57,16 +57,16 @@ theorem joinRun (r : Live o i k hdr s) (hp : s.pc = pc 61)
 theorem call (q : Hash) (tag : Chain.Header p hdr)
     (r : Live o i k hdr s) (hp : s.pc = pc 61)
     (hd : degree s 0 ≤ 7) (cx : Cell o i x) (cy : Cell o i y) (pts : Points o i k s x y) :
-    ∃ u t, good q ownerStop (.leaf p) s t 254 ∧ t.pc = 0x6f50 ∧ Hold o i s t ∧
+    ∃ u t, Chain.Listed p q s t 254 (Chain.requests q u hdr (parent o i) 0) ∧ t.pc = 0x6f50 ∧ Hold o i s t ∧
       Points o i k t x y ∧ u.mem = s.mem ∧ u.getReg .x6 = x ∧ u.getReg .x7 = y ∧
       Alias29.U2752.Signer.MenuChain.Done u t hdr (half o i k) (Alias29.U2752.Signer.MenuChain.spec q u hdr (parent o i) (degree s 0) 0) := by
   obtain ⟨u,run,hold,ready,l,r',mem,ret⟩ := joinRun r hp hd cx cy pts
   have pre := QuarterPath.quiet p q run (by rw [hp]; decide +kernel) (by rw [ready.pc]; decide)
-  obtain ⟨t,post,out⟩ := Chain.run q ready tag (by rw [Chain.Link,ret]; decide)
+  obtain ⟨t,post,out⟩ := Chain.runListed q ready tag (by rw [Chain.Link,ret]; decide)
   have c := half_cell r.ho r.hi r.hk
   have link : t.getMem (links o i k) = s.getMem (links o i k) :=
     out.links.trans (congrFun mem _)
-  exact ⟨u,t,goodTrans _ _ _ _ _ _ _ _ pre post,out.pc.trans ret,
+  exact ⟨u,t,pre.trans post,out.pc.trans ret,
     hold.trans (after_call c ready.ports out),by rw [Points,link]; exact pts,mem,l,r',out⟩
 end Join
 
@@ -104,7 +104,7 @@ theorem complete (q : Hash) (tag : Chain.Header p hdr)
       s.getMem (half o.val i.val k.val+48) from congrFun mw _,
       show z.getMem (half o.val i.val k.val+48) = t.getMem (half o.val i.val k.val+48) from congrFun mz _]
     exact linkMeta ptsA ptsB hl hr
-  exact ⟨u,v,run,run',(same.fillAcross cold out out' eq (Cache.smallSpec _ _ _ _ _ _)
+  exact ⟨u,v,run.goodPath,run'.goodPath,(same.fillAcross cold out out' eq (Cache.smallSpec _ _ _ _ _ _)
       (Cache.smallSpec _ _ _ _ _ _) md).1,pu,pv,hu,hv,lu,lv,flagA,flagB⟩
 
 #print axioms joinRun

@@ -27,7 +27,7 @@ structure Begin (o i k : ℕ) (s t : MachineState) : Prop where
 
 theorem beginRun {a b c : ℕ} (q : Hash) (p : Place) (hp : s.pc = pc 0)
     (r : Input a b c s) (key : s.getReg .x8 = w c) :
-    ∃ t, good q ownerStop (.leaf p) s t 9 ∧ Begin a b c s t := by
+    ∃ t, Chain.Listed p q s t 9 [] ∧ Begin a b c s t := by
   have a := symRun_sound Signer.MenuMiss.init (here 0 9 (by decide)) s hp (by
     simp only [Result.obligs,Signer.MenuMiss.init.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,r.state,r.src]
     decide)
@@ -95,8 +95,8 @@ theorem fillBoth (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
       (by rw [hc.mem.degree_eq,A.frame.degree_eq]; exact hd 0 (by decide)) hl hr lc ld
   have price := Cache.consume free
   refine ⟨u,v,9+len+254,insert (halfSlot o i k) N,
-    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre one) post,
-    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre' two) post',
+    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre.goodPath one) post,
+    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre'.goodPath two) post',
     cert,fun _ hx => Finset.mem_insert.mpr (.inr (sub hx)),Finset.mem_insert_self _ _,by omega,
     finishedHalf A (hc.trans hu) pu lu fu,finishedHalf B (he.trans hv) pv ?_ fv⟩
   rw [left,right,commonNonce data.high k.isLt (show 0 < 2 by decide),

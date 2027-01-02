@@ -28,7 +28,7 @@ structure Test (o i k j n : ℕ) (hdr : Word) (s t : MachineState) : Prop where
 
 theorem turn (q : Hash) (p : Place) (r : Live o i k hdr s)
     (hp : s.pc = pc (9+26*j)) (hj : j < 2) (key : nonce s k j = n) (hn : n < 5) :
-    ∃ t, good q ownerStop (.leaf p) s t 11 ∧ Test o i k j n hdr s t := by
+    ∃ t, Chain.Listed p q s t 11 [] ∧ Test o i k j n hdr s t := by
   obtain ⟨a,ea,pa,key',ha,ma⟩ := Signer.MenuMiss.load hp r hj
   rw [key] at key'
   obtain ⟨eb,pb,pos,dst,key'',hb,mb⟩ := index pa (r.keep ha) hj key'
@@ -67,7 +67,7 @@ structure Arm (o i k j n : ℕ) (hdr : Word) (s t : MachineState) : Prop where
 
 theorem arm (q : Hash) (p : Place) (r : Quarter o i k j n hdr s)
     (hp : s.pc = pc (20+26*j)) (hd : degree s 1 ≤ 7) :
-    ∃ t, good q ownerStop (.leaf p) s t 15 ∧ Arm o i k j n hdr s t := by
+    ∃ t, Chain.Listed p q s t 15 [] ∧ Arm o i k j n hdr s t := by
   obtain ⟨b,eb,pb,rb,hb,_,low,off⟩ := save r hp
   have db : degree b 1 ≤ 7 := by rw [hb.mem.degree_eq]; exact hd
   obtain ⟨t,ec,ready,ret,hc,mc,left,right⟩ := launchQuarter rb pb db
@@ -167,7 +167,7 @@ theorem coldRun (q : Hash) {p : Place} (tag : Chain.Header p hdr)
   obtain ⟨u,pre,l⟩ := arm q p left lp hd
   obtain ⟨v,pre',r⟩ := arm q p right rp (data.degrees 1 (by decide))
   obtain ⟨a,b,post,post',rest⟩ := fill q tag data cache cold left right l r
-  exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre post,goodTrans _ _ _ _ _ _ _ _ pre' post',rest⟩
+  exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre.goodPath post,goodTrans _ _ _ _ _ _ _ _ pre'.goodPath post',rest⟩
 end
 
 #print axioms coldRun

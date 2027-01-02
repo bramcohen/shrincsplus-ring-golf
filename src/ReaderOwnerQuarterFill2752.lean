@@ -52,7 +52,7 @@ private theorem fillBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
   have eq := Chain.sameSpec (s := u) (t := v) q hdr (serial o.val i.val j.val) (degree s 1) n.val
     (by rw [l.left,r.left]; exact xl) (by rw [l.right,r.right]; exact xr)
   obtain ⟨a,pathA,outA⟩ := Chain.run q l.ready tag (l.dryLink j.isLt)
-  obtain ⟨b,pathB,outB⟩ := Chain.run q r.ready tag (r.dryLink j.isLt)
+  obtain ⟨b,pathB,outB⟩ := Chain.runListed q r.ready tag (r.dryLink j.isLt)
   obtain ⟨pa,ha,ma⟩ := l.finish left outA
   obtain ⟨pb,hb,mb⟩ := r.finish right outB
   rw [data.degrees 1 (by decide),eq] at outB
@@ -60,7 +60,7 @@ private theorem fillBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
   have cert := stage.fill cold outA outB (Cache.smallSpec _ _ _ _ _ _) (meta l r)
   have pre := Cache.Keep.coldStore (t := u) cold (by rw [quarterAddr]; exact l.away)
   have post := Cache.otherSlots cold outA
-  refine ⟨a,b,pathA,pathB,cert.1,?_,pa,pb,ha,hb,ma,mb⟩
+  refine ⟨a,b,pathA,pathB.goodPath,cert.1,?_,pa,pb,ha,hb,ma,mb⟩
   refine Cache.Growth.fresh _ (copy ha.mem left.ho)
     (fun y hy => Cache.joinCell (pre.body y hy) (post y hy)) ?_
   intro start old
@@ -81,7 +81,7 @@ theorem coldRunBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
   obtain ⟨u,pre,l⟩ := arm q p left lp hd
   obtain ⟨v,pre',r⟩ := arm q p right rp (by rw [data.degrees 1 (by decide)]; exact hd)
   obtain ⟨a,b,post,post',rest⟩ := fillBorn q tag data cache cold left right l r
-  exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre post,goodTrans _ _ _ _ _ _ _ _ pre' post',rest⟩
+  exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre.goodPath post,goodTrans _ _ _ _ _ _ _ _ pre'.goodPath post',rest⟩
 
 #print axioms fillBorn
 #print axioms coldRunBorn

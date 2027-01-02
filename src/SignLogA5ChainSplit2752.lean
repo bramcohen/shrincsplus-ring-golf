@@ -10,7 +10,7 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open ShrincsGolfCandidate.S2795.Wire (query_word)
 open Signer.MenuChain (Path Triple query packet Prepared)
 open Uniform2752.Digest (Place)
-open Issue (ownerStop)
+open Issue (ownerStop Prefix TracePrefix)
 set_option maxRecDepth 24000
 set_option maxHeartbeats 3000000
 
@@ -95,10 +95,10 @@ theorem newCode : Walk.Placed image blocks :=
 theorem quiet (p : Place) (q : Hash) (run : Steps Signer.image s n c t)
     (check : Walk.ownerCheck blocks m s.pc) (le : n ≤ m)
     (out : ¬ Direct.inside Issue.OwnerExit.windows t.pc) :
-    good q ownerStop (.leaf p) s t n := by
+    Listed p q s t n [] := by
   have steps := Walk.ownerSteps oldCode newCode check run le
   have dry := drySteps (Issue.OwnerExit.stopped q steps out) steps
-  exact ⟨dry.1,[],dry.2,by simp⟩
+  exact ⟨dry.1,dry.2,by simp⟩
 
 theorem replay {hdr tag : Word} {x y : Triple} {k : ℕ}
     (a : Path q s n 1 c t) (prep : Steps Signer.image s m d u)
@@ -108,7 +108,7 @@ theorem replay {hdr tag : Word} {x y : Triple} {k : ℕ}
     (stop : ¬ Direct.inside Issue.OwnerExit.windows u.pc) (go : ¬ ownerStop u)
     (len : n = m+1+k) (post : Walk.ownerCheck blocks k (u.pc+4))
     (out : ¬ Direct.inside Issue.OwnerExit.windows t.pc) :
-    good q ownerStop (.leaf p) s t n := by
+    Listed p q s t n [query hdr tag x y] := by
   obtain ⟨w,i,j,f,g,before,old,mode,valid,after,eq⟩ := single a rfl
   obtain ⟨same,count⟩ := sameCall before prep old op
   subst w i
@@ -117,9 +117,11 @@ theorem replay {hdr tag : Word} {x y : Triple} {k : ℕ}
     exact checkedQuery h
   have pre := quiet p q before start le_rfl stop
   have last := quiet p q after (m := k) post (by omega) out
-  rw [eq]
-  exact goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre
-    (goodHash go op' mode valid key)) last
+  have call : Listed p q u (writeHash u (q (hashInput u))) 1 [hashInput u] :=
+    Listed.hash go op' mode valid key
+  have path := (pre.trans call).trans last
+  rw [eq,← packet.input]
+  exact path
 
 #print axioms single
 #print axioms sameCall
