@@ -36800,6 +36800,7 @@ globs = [
   "SignLogCapMomentPaidHTPassPadding2752",
   "SignLogCapMomentPaidInitialTrace2752",
   "SignLogCapMomentPaidScanOverlap2752",
+  "SignLogCapMomentPaidPrefixStop2752",
   "SignLogCapMomentSharedHTNoReady2752",
   "ReaderColumnMaskOnly2752",
   "SignLogCapWalkEdgePair2752",

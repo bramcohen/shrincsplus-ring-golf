@@ -1,4 +1,4 @@
-import SignLogCapMomentPaidLastHTMiss2752
+import SignLogCapMomentPaidScanOverlap2752
 import SignLogRingWalk2752
 
 /-! The scan-free padding at the concrete following state of an HT pass.
@@ -50,7 +50,7 @@ private theorem execute_calls_le_steps (im : Image) (h : Hash) (n : ℕ) :
       · rw [execute_ordinary n fetched stepped, calls_map]
         exact (ih t).trans (Nat.le_succ _)
 
-private theorem ht_builder_padding {old decoded s : MachineState} {p : Place} {l : Layer} {n k : ℕ}
+theorem ht_builder_padding {old decoded s : MachineState} {p : Place} {l : Layer} {n k : ℕ}
     (next : Request extra old decoded p n k l s) (h : Hash) (entry : MachineState) :
     ∃ fuel ≥ 13, ∀ q ∈ calls h (execute image fuel s), q ∉ Set.range (message entry) := by
   obtain ⟨_,_,qs,_,_,_,trace,len,allow⟩ := built_with_counted_permissions next h
@@ -87,9 +87,9 @@ theorem ht_handoff_padding {old decoded s : MachineState} {p : Place} {l : Layer
   | ht1 => exact ht_builder_padding (l := .ht0) next h entry
   | ht2 => exact ht_builder_padding (l := .ht1) next h entry
 
-/-- A scan-free physical handoff with a scan-free following prefix excludes all
-Ready candidates from its start through the actual handoff time. -/
-theorem no_ready_through_timed_handoff {D : Finset Query} (sk : SecretKey)
+/-- A padded handoff excludes a Ready whose query would fall in its trace,
+including preparation that overlaps its start. -/
+theorem no_ready_through_overlapping_handoff {D : Finset Query} (sk : SecretKey)
     (tree : Price.Sample D → MachineState) (mark : Price.Sample D → Mark) {x : Price.Sample D}
     {a : ℕ} {u : MachineState} {qs : List Query} (live : Price.runOpen sub sk x a)
     (path : TimedCalls (Price.hashOf x) image (Price.runState sub sk x a) u qs)
@@ -97,7 +97,7 @@ theorem no_ready_through_timed_handoff {D : Finset Query} (sk : SecretKey)
     (padding : ∃ k ≥ 13, ∀ q ∈ calls (Price.hashOf x) (execute image k u),
       q ∉ Set.range (message (Price.entryOf sub sk x))) :
     ∃ b, a ≤ b ∧ Price.runOpen sub sk x b ∧ Price.runState sub sk x b = u ∧
-      ∀ r i j, a ≤ r → r ≤ b → ¬ Price.readyOf sub sk tree mark x i j (Price.runState sub sk x r) := by
+      ∀ r i j, a ≤ r + 12 → r ≤ b → ¬ Price.readyOf sub sk tree mark x i j (Price.runState sub sk x r) := by
   obtain ⟨n,⟨openEnd,endState⟩,requests⟩ := path
   obtain ⟨k,klo,pad_off⟩ := padding
   have eq : Price.runAt sub sk x (a+n) =
@@ -115,10 +115,9 @@ theorem no_ready_through_timed_handoff {D : Finset Query} (sk : SecretKey)
     rw [eq]
     exact endState
   refine ⟨a+n,Nat.le_add_right _ _,ob,sb,?_⟩
-  intro r i j ar rb ready
-  have op := ready_run_open sk tree mark ready
-  refine Price.no_ready_in_scan_free_prefix sk tree mark (u := a+n+k) live ar
-    (by omega) ?_ op ready
+  intro r i j ar rb
+  refine Price.no_ready_overlapping_scan_free_prefix sk tree mark (u := a+n+k) live ar
+    (by omega) ?_
   intro q mem
   change q ∈ calls (Price.hashOf x) (execute image (a+n+k-a) (Price.runState sub sk x a)) at mem
   rw [show a+n+k-a = k+n by omega, requests k, List.mem_append] at mem
@@ -142,8 +141,8 @@ theorem last_ht_request_stop_window {D : Finset Query} (sk : SecretKey)
   rcases report.tag with hit | miss
   · obtain ⟨u,next,tables,path,_⟩ := handoff hit
     have pad := ht_handoff_padding next (Price.hashOf x) (Price.entryOf sub sk x)
-    obtain ⟨b,ab,openEnd,state,quiet⟩ := no_ready_through_timed_handoff sk tree mark live path off pad
-    refine ⟨b,ab,openEnd,.inl ?_,fun r lo hi => quiet r (i+1) 14 lo hi⟩
+    obtain ⟨b,ab,openEnd,state,quiet⟩ := no_ready_through_overlapping_handoff sk tree mark live path off pad
+    refine ⟨b,ab,openEnd,.inl ?_,fun r lo hi => quiet r (i+1) 14 (by omega) hi⟩
     rw [state]
     exact ⟨next,tables⟩
   · have back := lower_back scan req report atReport
@@ -157,7 +156,7 @@ theorem last_ht_request_stop_window {D : Finset Query} (sk : SecretKey)
     exact pc
 
 #print axioms ht_handoff_padding
-#print axioms no_ready_through_timed_handoff
+#print axioms no_ready_through_overlapping_handoff
 #print axioms last_ht_request_stop_window
 
 end Alias29.U2752.LogCap
