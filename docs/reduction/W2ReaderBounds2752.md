@@ -271,6 +271,12 @@ allow the existing `budget_of_kinds` theorem to bound the
 analytic row total. The row-7 comparison still needs the
 same-index check on the physical suffix, and the population
 inequalities still need the tests' conditional laws.
+`Uniform2752ReaderDeepLaw.miss_position` relates the input
+rate test to the old price indexed by the output cell.
+In a unary call the input degree is one higher. A pair
+call starts below row 45 and uses a degree-zero child.
+The relation makes the existing `deep_law` price exactly
+the selected kind's charge on any supplied uniform class.
 At a step without an opportunity, the analytic row is zero
 and its fee is zero. For a selected kind, every analytic row
 fee is at most `floorQ`. Thus nonnegativity of the actual
