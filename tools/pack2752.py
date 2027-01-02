@@ -107,6 +107,8 @@ def main():
     ap.add_argument('--skip-r1', action='store_true')
     ap.add_argument('--skip-open-compact', action='store_true',
                     help='Skip RS-18 adjacent plain-open compaction post-pass on emitted pack files')
+    ap.add_argument('--skip-lemma-rewrite', action='store_true',
+                    help='Skip v7 theorem->lemma rewrite in transitive-Mathlib pack files')
     ap.add_argument('--post-shorten-names', action='store_true',
                     help='Run experimental RS-17 post-pass namespace/theorem name shortening (requires kernel-on rebuild check)')
     ap.add_argument('--summary-json', type=Path, help='Optional JSON summary output path')
@@ -646,6 +648,103 @@ def main():
                 'elapsed_s': round(r5_dt, 2),
             }
             print(f"[R5 open-cmp]   {r5_before:,} -> {r5_after:,} B (delta {r5_after - r5_before:+,} B, {r5_merged:,} merges) in {r5_dt:.1f}s", flush=True)
+
+        # R5b (v7): rewrite line-leading `theorem` -> `lemma` in pack files that transitively import `Mathlib`
+        if not getattr(args, 'skip_lemma_rewrite', False):
+            import MinSyntaxR1 as MS1
+            t_r5b = time.perf_counter()
+            pack_dir = (args.out_dir / 'ShrincsGolfCandidate') if args.emit_venue else args.out_dir
+            pfiles = sorted(pack_dir.glob('*.lean'))
+            # Build transitive import graph over pack files to find which transitively import `Mathlib`
+            imp_map: dict[str, set[str]] = {}
+            has_mathlib: set[str] = set()
+            for pf in pfiles:
+                stem = pf.stem
+                imps: set[str] = set()
+                for ln in pf.read_text(encoding='utf-8').splitlines():
+                    if ln.startswith('import '):
+                        for tok in ln.split()[1:]:
+                            if tok == 'Mathlib' or tok.startswith('Mathlib.Tactic.Lemma'):
+                                has_mathlib.add(stem)
+                            elif tok.startswith('ShrincsGolfCandidate.'):
+                                imps.add(tok.split('.', 1)[1])
+                            else:
+                                imps.add(tok)
+                    elif ln and not ln.startswith('--') and not ln.startswith('/-'):
+                        break
+                imp_map[stem] = imps
+            changed = True
+            while changed:
+                changed = False
+                for stem, imps in imp_map.items():
+                    if stem not in has_mathlib and any(i in has_mathlib for i in imps):
+                        has_mathlib.add(stem)
+                        changed = True
+
+            r5b_before = r5b_after = r5b_count = 0
+            MODS = frozenset({'private', 'protected', 'noncomputable'})
+            for pf in pfiles:
+                src_txt = pf.read_text(encoding='utf-8')
+                b0 = len(src_txt.encode('utf-8'))
+                r5b_before += b0
+                if pf.stem not in has_mathlib:
+                    r5b_after += b0
+                    continue
+                toks = MS1.tokenize_lean(src_txt)
+                out_toks = []
+                at_line_head = True
+                in_attr = 0
+                replaced = 0
+                for tk, tv in toks:
+                    if tk == 'nl':
+                        at_line_head = True
+                        in_attr = 0
+                        out_toks.append(tv)
+                        continue
+                    if at_line_head:
+                        if tk == 'ws' or tk == 'comment':
+                            out_toks.append(tv)
+                            continue
+                        if tk == 'op' and tv == '@':
+                            in_attr = 1
+                            out_toks.append(tv)
+                            continue
+                        if in_attr > 0:
+                            if tk == 'op' and tv == '[':
+                                in_attr += 1
+                            elif tk == 'op' and tv == ']':
+                                in_attr -= 1
+                                if in_attr == 1:
+                                    in_attr = 0
+                            out_toks.append(tv)
+                            continue
+                        if tk == 'ident' and tv in MODS:
+                            out_toks.append(tv)
+                            continue
+                        if tk == 'ident' and tv == 'theorem':
+                            out_toks.append('lemma')
+                            replaced += 1
+                            at_line_head = False
+                            continue
+                        at_line_head = False
+                    out_toks.append(tv)
+                if replaced > 0:
+                    new_txt = ''.join(out_toks)
+                    pf.write_text(new_txt, encoding='utf-8')
+                    r5b_after += len(new_txt.encode('utf-8'))
+                    r5b_count += replaced
+                else:
+                    r5b_after += b0
+            r5b_dt = time.perf_counter() - t_r5b
+            metrics['stages']['r5b_lemma_rewrite'] = {
+                'mathlib_pack_files': len(has_mathlib),
+                'bytes_before': r5b_before,
+                'bytes_after': r5b_after,
+                'delta_bytes': r5b_after - r5b_before,
+                'rewrites': r5b_count,
+                'elapsed_s': round(r5b_dt, 2),
+            }
+            print(f"[R5b lemma]     {r5b_before:,} -> {r5b_after:,} B (delta {r5b_after - r5b_before:+,} B, {r5b_count:,} rewrites in {len(has_mathlib)}/{len(pfiles)} Mathlib packs) in {r5b_dt:.1f}s", flush=True)
 
         # RS-17 (opt-in): experimental post-pass namespace/theorem shortening preserving root statement
         if args.post_shorten_names:

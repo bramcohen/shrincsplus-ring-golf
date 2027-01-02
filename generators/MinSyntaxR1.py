@@ -398,6 +398,11 @@ def minify_source(
                         continue
                     if prev_k == 'op' and prev_t in SAFE_BINOP and (next_k in SAFE_BEFORE_ASSIGN or next_t in SAFE_OPEN):
                         continue
+                    # R1 v7: drop spaces around single `:` (never adjacent to string literals or other ops)
+                    if next_k == 'op' and next_t == ':' and (prev_k in ('ident', 'num', 'qident', 'char') or prev_t in SAFE_CLOSE):
+                        continue
+                    if prev_k == 'op' and prev_t == ':' and (next_k in ('ident', 'num', 'qident', 'char') or next_t in SAFE_OPEN):
+                        continue
                     tight.append((k, t))
                 else:
                     tight.append((k, t))
