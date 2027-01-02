@@ -75,6 +75,136 @@ def tipCallsH (l : Layer) (I : Inputs) (h : Hash) (H : Heap) : List Query :=
   TopHash.packet (tipWordsH l I H) ::
     extraH l (tipHeaderH l I H) I.tree (h (TopHash.packet (tipWordsH l I H)))
 
+section TipAddress
+open ShrincsGolfCandidate.S2795.Wire (query_word unpackWord)
+open ShrincsGolfCandidate.S2795.Machine.Base (nat_lor_eq_add_of_shift)
+
+def tipBaseKind (l : Layer) : ℕ := choose l 0x100 0x1100 0x2100
+
+private def tipCallKind (l : Layer) (again : Bool) : ℕ :=
+  tipBaseKind l + if again then 2048 else 0
+
+private theorem tipCallKind_lt (l : Layer) (again : Bool) : tipCallKind l again < 2 ^ 16 := by
+  cases l <;> cases again <;> decide
+
+private theorem leaf_index_lt_1024 (l : Layer) {frame : ℕ} (leaf : count l / 2 ≤ frame)
+    (bound : frame < count l) : LowerFrames.leafIndex l frame < 1024 := by
+  have size := LowerFrames.leafIndex_lt leaf bound
+  have maximum := LowerFrames.count_le l
+  omega
+
+private theorem leaf_index_injective (l : Layer) {x y : ℕ}
+    (xleaf : count l / 2 ≤ x) (xbound : x < count l)
+    (yleaf : count l / 2 ≤ y) (ybound : y < count l)
+    (eq : LowerFrames.leafIndex l x = LowerFrames.leafIndex l y) : x = y := by
+  cases l <;> simp only [LowerFrames.leafIndex, LowerFrames.cut, count, choose] at * <;>
+    split_ifs at eq <;> omega
+
+theorem tip_header_low40 (l : Layer) (I : Inputs) (H : Heap)
+    (leaf : count l / 2 ≤ H.active) (bound : H.active < count l)
+    (rank : H.top.recs.length < 128) :
+    (tipHeaderH l I H).toNat % 2 ^ 40 =
+      tipBaseKind l + LowerFrames.leafIndex l H.active * 2 ^ 16 + H.top.recs.length * 2 ^ 33 := by
+  let index := LowerFrames.leafIndex l H.active
+  let next := H.top.recs.length
+  let kind := tipBaseKind l
+  have indexSmall : index < 1024 := leaf_index_lt_1024 l leaf bound
+  have nextSmall : next < 128 := rank
+  have kindSmall : kind < 2 ^ 16 := by cases l <;> decide
+  have baseHeader : LowerFrames.header l H.active (LowerFrames.origin l H.active)
+      (LowerFrames.level l H.active) = (w index <<< (16 : ℕ)) ||| w kind := by
+    unfold LowerFrames.header
+    rw [if_neg (not_lt_of_ge leaf), LowerFrames.leaf_index leaf bound]
+    cases l <;> rfl
+  have high40 (a : ℕ) : (a * 2 ^ 40 % 2 ^ 64) % 2 ^ 40 = 0 := by omega
+  have high41 (a : ℕ) : (a * 2 ^ 41 % 2 ^ 64) % 2 ^ 40 = 0 := by omega
+  have high42 (a : ℕ) : (a * 2 ^ 42 % 2 ^ 64) % 2 ^ 40 = 0 := by omega
+  have indexBits : (index % 2 ^ 64 * 2 ^ 16 % 2 ^ 64) % 2 ^ 40 = index * 2 ^ 16 := by omega
+  have kindBits : (kind % 2 ^ 64) % 2 ^ 40 = kind := by omega
+  have rankBits : (next % 2 ^ 64 * 2 ^ 33 % 2 ^ 64) % 2 ^ 40 = next * 2 ^ 33 := by omega
+  change (tipHeaderH l I H).toNat % 2 ^ 40 = kind + index * 2 ^ 16 + next * 2 ^ 33
+  unfold tipHeaderH
+  rw [baseHeader]
+  change (((w index <<< (16 : ℕ)) ||| w kind) ||| (w next <<< (33 : ℕ)) |||
+    (I.triple (tipLeaf l H) 2 <<< (40 : ℕ)) ||| (I.triple (tipLeaf l H) 5 <<< (41 : ℕ)) |||
+    (I.triple (tipLeaf l H) 8 <<< (42 : ℕ))).toNat % 2 ^ 40 =
+      kind + index * 2 ^ 16 + next * 2 ^ 33
+  simp only [BitVec.toNat_or, BitVec.toNat_shiftLeft, Nat.or_mod_two_pow, Nat.shiftLeft_eq,
+    w, BitVec.toNat_ofNat, high40, high41, high42, Nat.or_zero, indexBits, kindBits, rankBits]
+  have low : (index * 2 ^ 16 ||| kind) = kind + index * 2 ^ 16 := by
+    rw [Nat.or_comm]
+    simpa only [Nat.shiftLeft_eq] using
+      (nat_lor_eq_add_of_shift (a := kind) (b := index) (k := 16) kindSmall)
+  rw [low]
+  simpa only [Nat.shiftLeft_eq] using
+    (nat_lor_eq_add_of_shift (a := kind + index * 2 ^ 16) (b := next) (k := 33) (by omega))
+
+private theorem second_tip_tag_value (header : Word) :
+    (Signer.Scan.Attached.Route.LowerCall.Tip.tag header).toNat =
+      header.toNat % 2 ^ 40 + 2048 := by
+  rw [Signer.Scan.Attached.Route.LowerCall.Tip.tag, BitVec.toNat_add,
+    BitVec.toNat_ushiftRight, BitVec.toNat_shiftLeft, Nat.shiftRight_eq_div_pow, Nat.shiftLeft_eq]
+  change ((header.toNat * 2 ^ 24 % 2 ^ 64) / 2 ^ 24 + 2048) % 2 ^ 64 =
+    header.toNat % 2 ^ 40 + 2048
+  omega
+
+/-- The first packet, or the dependent second packet formed from the first answer. -/
+def lowerTipPacket (l : Layer) (I : Inputs) (H : Heap) (again : Bool) (answer : BitVec 256) : Query :=
+  if again then Signer.Scan.Attached.Route.LowerCall.Tip.query (tipHeaderH l I H) I.tree answer
+  else TopHash.packet (tipWordsH l I H)
+
+private def tipWord40 (q : Query) : ℕ := (unpackWord q.2 0).toNat % 2 ^ 40
+
+private theorem lower_tip_word40 (l : Layer) (I : Inputs) (H : Heap) (again : Bool)
+    (answer : BitVec 256) (leaf : count l / 2 ≤ H.active) (bound : H.active < count l)
+    (rank : H.top.recs.length < 128) :
+    tipWord40 (lowerTipPacket l I H again answer) =
+      tipCallKind l again + LowerFrames.leafIndex l H.active * 2 ^ 16 + H.top.recs.length * 2 ^ 33 := by
+  have fields := tip_header_low40 l I H leaf bound rank
+  cases again with
+  | false =>
+    change (unpackWord (TopHash.packet (tipWordsH l I H)).2 0).toNat % 2 ^ 40 = _
+    rw [TopHash.packet, query_word 1 (by decide) _ (by decide)]
+    exact fields
+  | true =>
+    change (unpackWord (Signer.Scan.Attached.Route.LowerCall.Tip.query
+      (tipHeaderH l I H) I.tree answer).2 0).toNat % 2 ^ 40 = _
+    rw [Signer.Scan.Attached.Route.LowerCall.Tip.query, query_word 1 (by decide) _ (by decide)]
+    change (Signer.Scan.Attached.Route.LowerCall.Tip.tag (tipHeaderH l I H)).toNat % 2 ^ 40 = _
+    rw [second_tip_tag_value, fields]
+    have indexSmall := leaf_index_lt_1024 l leaf bound
+    have kindSmall : tipBaseKind l + 2048 < 2 ^ 16 := tipCallKind_lt l true
+    rw [Nat.mod_eq_of_lt (by omega)]
+    change tipBaseKind l + LowerFrames.leafIndex l H.active * 2 ^ 16 + H.top.recs.length * 2 ^ 33 +
+      2048 = (tipBaseKind l + 2048) + LowerFrames.leafIndex l H.active * 2 ^ 16 +
+        H.top.recs.length * 2 ^ 33
+    omega
+
+/-- Lower-tip packet equality fixes the physical frame, ordinal, and first/second tag. -/
+theorem lower_tip_packet_injective (l : Layer) {I J : Inputs} {H G : Heap} {again again' : Bool}
+    {answer answer' : BitVec 256} (hLeaf : count l / 2 ≤ H.active) (hBound : H.active < count l)
+    (hRank : H.top.recs.length < 128) (gLeaf : count l / 2 ≤ G.active) (gBound : G.active < count l)
+    (gRank : G.top.recs.length < 128)
+    (eq : lowerTipPacket l I H again answer = lowerTipPacket l J G again' answer') :
+    H.active = G.active ∧ H.top.recs.length = G.top.recs.length ∧ again = again' := by
+  have word := congrArg tipWord40 eq
+  rw [lower_tip_word40 l I H again answer hLeaf hBound hRank,
+    lower_tip_word40 l J G again' answer' gLeaf gBound gRank] at word
+  have kind1 := tipCallKind_lt l again
+  have kind2 := tipCallKind_lt l again'
+  have index1 := leaf_index_lt_1024 l hLeaf hBound
+  have index2 := leaf_index_lt_1024 l gLeaf gBound
+  have sameKind : tipCallKind l again = tipCallKind l again' := by omega
+  have samePhase : again = again' := by
+    cases l <;> cases again <;> cases again' <;>
+      simp [tipCallKind, tipBaseKind, choose] at sameKind ⊢
+  have sameIndex : LowerFrames.leafIndex l H.active = LowerFrames.leafIndex l G.active := by omega
+  exact ⟨leaf_index_injective l hLeaf hBound gLeaf gBound sameIndex, by omega, samePhase⟩
+
+#print axioms tip_header_low40
+#print axioms lower_tip_packet_injective
+end TipAddress
+
 theorem extraCalls_eq (l : Layer) (u : MachineState) (a : BitVec 256) :
     SignerLog.Scan.PathWindow.extraCalls l u a = extraH l (u.getReg .x9) (u.getMem 0x2008) a := by
   cases l <;> rfl
