@@ -7,6 +7,8 @@ import Uniform2752NonceDirectGate
 import SignLogRetainedTopQuery2752
 import Uniform2752NonceBuilderSchedule
 import Uniform2752NonceBuilderAcross
+import Uniform2752NonceBuilderShared
+import Uniform2752NonceMemberCarry
 
 /-! Compare the actual signing top pair and the cleaned posterior carry. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
@@ -28,16 +30,21 @@ open Alias29.U2752.MaskClasses
 open Alias29.U2752.OfferClass (offerOf offerWords)
 open Alias29.U2752.PacketClassifier (classifyQuery classify_chain)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Packets (w0)
-open Alias29.U2752.LogHeap.Logical.Traverse (PaidRow heapPaid)
+open Alias29.U2752.LogHeap.Logical.Traverse (PaidRow heapPaid treeNumber)
 open Alias29.U2752.Signer.Scan.Attached (Layer resultPC)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (TaggedLeaf)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (TaggedLeaf Paid Launch)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (Search input result)
+open Alias29.U2752.SignerLog.Scan.TargetStages (readTarget rowIndex successPC)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (treeRun)
+open Alias29.U2752.Signer.Scan.Attached.Route (row)
+open Uniform2752.CountScreen (newCT)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.TopChain (oneBlock)
 open Alias29.U2752.LogHeap.Logical (source)
 open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open Uniform2752.Digest (Place)
 open Uniform2752.GiveUp.LogRows (addr)
 open Uniform2752.GiveUp.LogRows.Orders.UpperModel (index)
-open Uniform2752.Reader.PaidCylinder (PaidCell seenMap matches_seenMap)
+open Uniform2752.Reader.PaidCylinder (PaidCell seenMap matches_seenMap paidHit paid_record_with_rows)
 open Uniform2752.Reuse.Mask.LogRows
   (Cylinders endpoint leaves project q_end stop storesTri tau threeWords)
 open Uniform2752.Reader.QuarterShift (phiShift phiShift_off_quarter)
@@ -515,6 +522,47 @@ theorem matches_paid_shift_of_fitted (a : Adversary SignerLog.sub.sizes) (Q : �
     (show DirectGate.Fixed (r.menu s.menu s.hash) from fixed)
     (paidRow_direct (trace j.val.val hj))).symm
 
+theorem paid_record_of_fitted_search (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
+    (fit : src.Fits (domain a Q) trial) (ref : src.hash = u.reference (bank a Q))
+    (fixed : DirectGate.Fixed src.menu)
+    {x : Paid} {d w before caller out : MachineState} {l : Layer}
+    (launch : Launch x d w)
+    (search : Search x d w l (input x l) before caller out) (one : out.getReg .x10 = 1)
+    (sameHash : x.h = trial.h) (coeff : CoeffAt x.sk src.raw x.h)
+    (sch : Scheduled src.raw src.hash x.h)
+    (c : Fin (newCT (layerNumber l).succ.val)) (target : readTarget caller = c.val)
+    (endpoints : ∀ (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      let q := q_end (layerNumber l).val (treeNumber x.p l) i j
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).reference
+        (bank a Q) q = u.reference (bank a Q) q) :
+    let tag := tau (bank a Q) (layerNumber l).val (treeNumber x.p l)
+      (shift a Q seed u.posteriorOrdinary)
+    ∃ qs b,
+      paidHit (D := domain a Q) x.p l tag c (seenMap (domain a Q) x.p l x.h qs) b ∧
+      Cylinders.matchesBlock (seenMap (domain a Q) x.p l x.h qs)
+        (fun j => shift a Q seed u.posteriorOrdinary j.val) ∧
+      ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
+        (result x l).2.2 = (b i).val % newCT (layerNumber l).val := by
+  intro tag
+  obtain ⟨skEq,treeEq,treeBound⟩ := (search.actualStage one).builderInputs
+  obtain ⟨v,bs,_,build,_⟩ := search.entry.commonBuild launch x.h
+  have tagged : TaggedLeaf x.h l caller tag := by
+    have physical := PhysicalTerminal.taggedLeaf_of_builder a Q u seed build skEq coeff sch
+      (by rw [treeEq]; exact treeBound)
+      (fun i j => by simpa only [treeEq] using endpoints i j)
+    simpa only [tag, treeEq] using physical
+  obtain ⟨_,handed⟩ := search.carry (search.tag.mpr one)
+  obtain ⟨_,tree,_⟩ := handed.tree
+  obtain ⟨qs,b,trace,record,outgoing⟩ :=
+    paid_record_with_rows (bank a Q) x.p l tag c launch search.entry rfl target tagged tree.pc
+  refine ⟨qs,b,record,?_,?_⟩
+  · rw [sameHash]
+    exact matches_paid_shift_of_fitted a Q u seed src fit ref fixed qs trace
+  · intro i hi
+    exact handed.step.1.symm.trans (outgoing i hi)
+
 theorem clean_pair_reference {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
     (hb : Bank.book ⊆ D) :
     normalized u.raw (extend D ∅ (cleanTab u.posteriorOrdinary)) =
@@ -539,7 +587,7 @@ theorem source_pair_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 #print axioms taggedLeaf_of_reference_endpoints
 #print axioms PhysicalTerminal.taggedLeaf_of_builder
 #print axioms matches_paid_shift_iff
-#print axioms matches_paid_shift_of_fitted
+#print axioms paid_record_of_fitted_search
 
 end
 end Uniform2752.Reader.Prep.Measure.Snapshot
