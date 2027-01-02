@@ -1,0 +1,83 @@
+# Compare completed catalogue packets with a physical signing prefix
+
+Fix the builder observation and the installed lower-stage inputs it
+produces. Start the comparison at the resulting fixed search state.
+Distinguish the ordinal answer array, indexed by record rank, from a
+hash table, indexed by packets. A join's packet at a given rank
+depends on the child labels. Changing a word at one rank in a hash
+table independently of the packets would therefore be unjustified.
+
+## Complete the packets in dependency order
+
+Given an array on the **installed** site set, define a list of packet
+and answer pairs. At a tip, the first packet is fixed by the inputs,
+frame and rank. In a two-hash tip, form the second packet using the
+first-slot word, and decode the final label from the second-slot
+word. Next, at each join take the two completed child lists in
+alternating discovery order, and use the operand pair at the output
+ordinal to form the join packet. Match that packet to the word in the
+join output slot and decode its label. At the root, bind the priced
+offer words to the root packets in the same order.
+
+This construction requires enough matches for every rank for which
+it emits a join packet. It can stop at the count of available
+matches, provided the resulting lists meet the catalogue's actual
+minimum sizes. Installed HT0 and the priced HT0 have different
+widths, so an installed completion also needs words for any extra
+installed ranks that the construction uses. The old prefixes are
+the projection used for the price.
+
+A sufficient condition for this completed packet list to define a
+function is packet distinctness. More generally it suffices that
+equal packets in the list have equal words. For joins and the root,
+the two child lists must be duplicate free to infer distinct
+operands from distinct discovery positions. For tips, the rank
+header separates positions within either packet kind, and the packet
+tags separate the kinds. The remaining address comparison separates
+frames and distinguishes root offers from data calls. The abstract
+upper packet injectivity theorem is another route once the
+constructed atoms have been identified.
+
+Define the completed hash to return the assigned word for a packet
+present in this list and the original hash otherwise. The agreement
+condition makes the result independent of which occurrence of a
+packet is used. This construction puts no constraint on original
+hash values at unconsumed packets.
+
+## Agreement along the physical tape
+
+For a physical call, suppose the decoded rank agrees with the
+completed rank and the completed packet at that rank is the physical
+packet. On a first read the ordinal exchange identifies that rank's
+word with the physical answer. On a reread, use the same packet's
+earliest occurrence and its previously established agreement. For
+a physical packet outside the completion, the completed hash agrees
+by definition. A fixed builder packet that must retain its value
+can use the latter argument once its disjointness has been proved.
+
+The rank and packet identities must be maintained in execution
+order. At a tip, identify the first packet by its header and use
+agreement at that earlier packet when forming the second. At an
+internal frame, maintain that its realized list is a prefix of its
+completed list. With the cursor's remaining partner order, the next
+emitted operands are the operands at the next completed rank. The
+frame/operand packet identity then gives agreement for that call and
+extends the prefix after a successful insertion. At the root use the
+same ordered-discovery invariant. A refused insertion does not
+extend a realized list. Its answer still needs a defined site if the
+coupling covers that read.
+
+At any fixed raw fuel, agreement on every packet in the actual call
+list transfers both the call list and the entire evaluated result,
+including the compression count and unfinished endpoint. This
+follows by induction on the oracle computation. At a query bind,
+the first packet is identical and the answers agree, so the two
+runs select the same continuation. For a `TimedCalls` witness,
+specialize its decomposition to zero residual fuel and apply this
+argument at the witness's fuel. The comparison does not require
+agreement after the endpoint.
+
+This gives the replay transfer once the inductive rank and packet
+identities are proved. It does not infer compatibility of all
+completed packets from the ordinal exchange, whose value equality
+only covers consumed sites.
