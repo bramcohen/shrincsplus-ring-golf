@@ -117,3 +117,53 @@ The original direct budget must be checked on the resulting
 weighted openings. Endpoint monotonicity proves an upper
 bound but does not determine its price. There is no booked
 byte or μG improvement. No Lean was run.
+
+## Numerical screen with separate fine pages
+
+I evaluated all loads from 11 through 28 with the Python model
+at `3c6b03246fcb4370ace06f8b7f796e4f4f17affb` and bank
+pin `2a3215ed5d`. For each chosen interval, compute the
+maximal normalized pool invoice at every active index and
+stage. Use the last load's pooled row backward from stage
+ten and round the normalized charge upward once. Compute
+the fine pages separately at the actual load, giving them
+that block's pool page at stages two through ten. Keep the
+published ticks at loads one through ten and the fixed
+projection and incomplete allowances.
+
+I cross-checked the full-interval 522-entry shared pool
+against a second invoice implementation. At a pooled
+terminal cell the remaining count is `r=n-k`, so the
+terminal lookup uses `min(n,k+d+r)=n` throughout its
+sum. That implementation reads the same pool word at
+`(s,n-s)`, uses per-date prefix maxima for the mass
+bound, and builds only the pool projections. The two
+shared pool arrays agree byte for byte as serialized
+integer data. The SHA-256 is
+`ac4907047faf1b147ddbd0dbf834b41593431f895437908780dc0c7a0c8242d1`.
+
+The common cap is an aggregate result. Some individual
+modeled fees exceed their old published row caps. To use
+this proof need the companion aggregation with new row
+allowances, not the old fixed per-row comparison. Separate
+fine computations remain in the checker. Correspondence
+to Lean, transition support, re-elaboration and kernel
+resource measurements remain open. No venue package was
+generated.
+
+| Pool intervals | Suffix pool keys | Total direct ticks | Late allowance including fixed projection and incomplete |
+| :--- | ---: | ---: | ---: |
+| [11,28] | 522 | 834,891,728 | 1248.636909 μG |
+| [11,14], [15,18], [19,23], [24,28] | 1,566 | 705,921,435 | 1125.641253 μG |
+
+The single interval needs a looser internal late allowance.
+It fits the previously proposed cap of 1326 with 81,121,080
+ticks of room. The four intervals fit the published
+direct allowance 723,140,559 with **17,219,124 ticks**
+remaining. Their suffix pool key count is
+(2·9·(15+19+24+29)=1,566), against 6,642 if stored
+separately. Neither comparison uses new venue data or a
+weakened endpoint. The direct opening profile test in
+`LateLoadScaledPages2752.md` used the original fine and
+pool model. Reusing those profile literals with the new
+pooled inputs would need a new price check.
