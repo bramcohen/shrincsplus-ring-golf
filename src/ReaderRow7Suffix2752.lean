@@ -23,7 +23,8 @@ while preserving `LiveFees.installedFee` and `LiveFees.installed_budget` unchang
 
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (castQ floorQ biasFactor)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (floorQ biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
 open Short2755.Primary.RootGame.Alias29.External.Stopped (signal)
 open Short2755.Primary.RootGame.Alias29.External.Projection (frame)
@@ -40,7 +41,7 @@ open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
 open _root_.Uniform2752.Reader.ForwardLeaves (forwardLeaves tagInputs2752)
 open _root_.Uniform2752.Reader.SourceObservation (gridTag gridObs gridRow)
 open _root_.Uniform2752.Reader.ConcretePopulation (ConcretePopulationSpec)
-open _root_.Uniform2752.Reader.ConcreteKernel (matchedPerm2752 matchedPerm2752_spec oldEligible)
+open _root_.Uniform2752.Reader.KernelMatch (matchedPerm2752 matchedPerm2752_spec oldEligible)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -52,6 +53,9 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeter
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
   (Tp LiveKind rowFee ind h2_2752 h3_2752 Form)
+open Uniform2754.Compiler (real)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
+  (GridData gridServiceP gridDestP gridIEP key Run IGen StepsOff HitDQ HitUp)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (Machine Installed)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -87,13 +91,15 @@ theorem row11_ticks_eq_zero : (actionTable2752 11).k = 0 := by decide +kernel
 
 /-- The set of suffix indices classified into a charged `LiveKind` by `r6Kind`. -/
 def r6ActiveSet {Ω V : Type} [Fintype Ω] {Q : ℕ} {D : Finset Query}
-    (B : Draw Ω Empty V (Q - 6) D) (GD : GridData B) (ω : {ω : Ω // B.usable ω}) :
+    (B : CappedGrid.Draw Ω Empty V (Q - 6) D)
+    (GD : GridData images2752.sizes Empty V {ω : Ω // B.usable ω}) (ω : {ω : Ω // B.usable ω}) :
     Finset ℕ :=
   (Finset.range (Q - 6)).filter (fun n => (LiveFees.r6Kind B GD ω n).isSome)
 
 /-- `rowFee (r6Row B GD ω) (Q - 6) ≤ |r6ActiveSet B GD ω| * floorQ`. Unconditional. -/
 theorem rowFee_r6Row_le_card_floorQ {Ω V : Type} [Fintype Ω] {Q : ℕ} {D : Finset Query}
-    (B : Draw Ω Empty V (Q - 6) D) (GD : GridData B) (ω : {ω : Ω // B.usable ω}) :
+    (B : CappedGrid.Draw Ω Empty V (Q - 6) D)
+    (GD : GridData images2752.sizes Empty V {ω : Ω // B.usable ω}) (ω : {ω : Ω // B.usable ω}) :
     rowFee (LiveFees.r6Row B GD ω) (Q - 6) ≤
       ((r6ActiveSet B GD ω).card : ℚ) * floorQ := by
   unfold rowFee r6ActiveSet
@@ -301,7 +307,7 @@ theorem usable_tag_of_fresh_some
         (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
+          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → _root_.Uniform2752.Reader.Prep.Draw}
     {proj : TagLeafProjection (tagInputs2752 (domain a Q)
       (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
@@ -317,17 +323,17 @@ theorem usable_tag_of_fresh_some
   intro hnone hu
   have hspec := (matchedPerm2752_spec (ConcretePopulationSpec.F a Q input)
     (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q) (Fin S.dk.N)
-    S.fresh' S.same' (gridRow (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q) Q
+    S.fresh' S.same' (gridRow (F := ConcretePopulationSpec.F a Q input) (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q) Q
       (Fin S.dk.N) S.P i.1)).2
   have hfr : S.fresh' (matchedPerm2752 (ConcretePopulationSpec.F a Q input)
       (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q) (Fin S.dk.N)
-      S.fresh' S.same' (gridRow (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q) Q
+      S.fresh' S.same' (gridRow (F := ConcretePopulationSpec.F a Q input) (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q) Q
         (Fin S.dk.N) S.P i.1)) = true := by
     rw [hspec, oldEligible, decide_eq_true_eq]
     exact hu
   have hsome := h_fresh_some _ hfr
   change S.tagRow_fresh (matchedPerm2752 _ _ _ _ _ S.fresh' S.same'
-    (gridRow _ _ _ _ _ S.P i.1)) = none at hnone
+    (gridRow (F := ConcretePopulationSpec.F a Q input) _ _ _ _ _ S.P i.1)) = none at hnone
   rw [hnone] at hsome
   exact Bool.false_ne_true hsome
 
@@ -340,7 +346,7 @@ theorem η_off_of_usable
         (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
+          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → _root_.Uniform2752.Reader.Prep.Draw}
     {proj : TagLeafProjection (tagInputs2752 (domain a Q)
       (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
@@ -374,7 +380,7 @@ def remainingReaderHypotheses_of_row7_winner
         (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
+          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → _root_.Uniform2752.Reader.Prep.Draw}
     {proj : TagLeafProjection (tagInputs2752 (domain a Q)
       (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))

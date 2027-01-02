@@ -78,8 +78,8 @@ theorem offerStartAcross {s t : Member F T a D R} {p r : P}
   obtain ⟨y,place,ey,carry⟩ := ex.moveAway rel
   rw [raw] at ey
   refine ⟨?_,y,place.trans pos,ey⟩
-  change ownerStartAt input r (offerCarry s r) = ownerStartAt input r (offerCarry t r)
-  apply congrArg (ownerStartAt input r)
+  change jointOwnerStartAt input r (offerCarry s r) = jointOwnerStartAt input r (offerCarry t r)
+  apply congrArg (jointOwnerStartAt input r)
   apply Fin.ext
   have left := offerCarry_eq (t := s) ex
   have right := offerCarry_eq (t := t) ey
