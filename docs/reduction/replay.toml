@@ -2908,3 +2908,16 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon2LateWeightedEndSideCheckBGAudit2752]
+note = "Carbon2LateWeightedEndSideCheckBGAudit2752.md"
+needs = ["git"]
+commits = [
+  "a91fb1afec1c899cc867be4a0abf0f5caf9bfba1",
+  "015d75d0fd5dee8d21d657d2c429a38a655145a7",
+  "9322373923abc7047fd9478fe78c034097daedb2",
+]
+lines = [
+  "a91fb1afec SOUND files=9 deleted_subleaf=187 dangling_refs=0 import_reachable=9 raw_delta=-23704 ; 015d75d0fd SOUND files=1 cached_entries=128 dangling_refs=0 import_reachable=1 raw_delta=-15820 closure_raw_delta=-15820",
+  "9322373923 SOUND files=133 steps_ok=220 finish2_ok=66 deleted_zt=440 dangling_refs=0 import_reachable=133 raw_delta=-36601",
+]
