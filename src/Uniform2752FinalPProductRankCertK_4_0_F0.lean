@@ -13,7 +13,7 @@ set_option Elab.async false
 set_option maxHeartbeats 0
 set_option maxRecDepth 64000
 private abbrev St := stepK (Int.ofNat (2 ^ 144)) (Int.ofNat (2 ^ (16 * 144))) (Int.ofNat (2 ^ 2144)) (Int.ofNat (2 ^ (16 * 2144))) 4 0 0 8
-private abbrev E (i : Nat) := encS 144 2144 (SK_4_0.getD i default)
+private noncomputable abbrev E (i : Nat) := encS 144 2144 (SK_4_0.getD i default)
 
 theorem foldK_4_0_0 :
     CK_4_0_3.foldl St
