@@ -3,6 +3,7 @@ import SignLogCapWalkInit2752
 import SignLogCapWalkEdgePair2752
 import SignLogCapWalkEdgeRoot2752
 import SignLogCapWalkEdgeBack2752
+import SignLogCapWalkEdgeOffer2752
 
 /-! Universal owner walk for CertificateInputs2752. -/
 namespace Alias29.U2752.LogCap.OwnerWalk
@@ -82,9 +83,14 @@ theorem walk_at_top_of_edges (initial : InitialLive) (offer : OfferEdge) :
   exact ⟨LivePlus (initialState SignerLog.sub .sign x) tree h mark fs i j p,
     initial source start, progress_plus offer⟩
 
-theorem walk_with_initial (offer : OfferEdge) :
+theorem offerEdge_installed : OfferEdge := by
+  intro z tree entry u h mark fs i j step p a b xs cursor
+  intro table degree phys ret regs cut ok
+  exact edge_atOffer_paid_and_empty table degree phys ret regs cut ok
+
+theorem walk_with_initial :
     ∀ h x, Reserve.WalkAtTop h x :=
-  walk_at_top_of_edges (fun src st => live_at_initial_and_budget_hook src st) offer
+  walk_at_top_of_edges (fun src st => live_at_initial_and_budget_hook src st) offerEdge_installed
 
 #print axioms walk_at_top_of_edges
 #print axioms walk_with_initial
