@@ -96,13 +96,14 @@ set_option exponentiation.threshold 400000
 
 def {prefix}Data{b} : Nat := (eval% rankFields "{encoded_fields(fields)}")"""]
 
-    def split(n):
-        if n <= limit:
-            return ["  decide +kernel"]
-        k = n//2
-        return [f"  refine verifyJoin (n := {n}) (by decide) ?_ ?_"] + split(k) + split(n-k)
-
-    proof = "\n".join(split(size))
+    # Use the same split depth on both halves. Rounding the larger half
+    # up keeps every leaf at or below the kernel evaluation limit.
+    width = size
+    levels = 0
+    while width > limit:
+        levels += 1
+        width = (width + 1) // 2
+    proof = "  " + "refine verifyJoin (by decide) ?_ ?_ <;> " * levels + "decide +kernel"
     parts.append(f"""theorem {prefix}Valid{b} :
     verify ({oracle} {b}) {depth} {size} {prefix}Data{b} = true := by
 {proof}

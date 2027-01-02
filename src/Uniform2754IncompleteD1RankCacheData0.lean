@@ -13,21 +13,7 @@ def cacheData0 : Nat := (eval% rankFields "/p$6#^7%6#X7%0#Fv6#X9%0#;v0#_w0#/,6#D
 
 theorem cacheValid0 :
     verify (evalKey 0) 6 61 cacheData0 = true := by
-  refine verifyJoin (n := 61) (by decide) ?_ ?_
-  refine verifyJoin (n := 30) (by decide) ?_ ?_
-  refine verifyJoin (n := 15) (by decide) ?_ ?_
-  decide +kernel
-  decide +kernel
-  refine verifyJoin (n := 15) (by decide) ?_ ?_
-  decide +kernel
-  decide +kernel
-  refine verifyJoin (n := 31) (by decide) ?_ ?_
-  refine verifyJoin (n := 15) (by decide) ?_ ?_
-  decide +kernel
-  decide +kernel
-  refine verifyJoin (n := 16) (by decide) ?_ ?_
-  decide +kernel
-  decide +kernel
+  refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> decide +kernel
 
 def cacheValue0 (key : Nat) := query (evalKey 0) key 6 61 cacheData0
 
