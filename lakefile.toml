@@ -4311,6 +4311,7 @@ globs = [
   "ReaderPopulationGates2752",
   "ReaderResidual2752",
   "ReaderSignal2752",
+  "ReaderSignedPayment2752",
   "ReaderSupply2752",
   "ReaderUpperCells2752",
   "Recover",
