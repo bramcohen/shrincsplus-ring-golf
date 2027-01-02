@@ -2,6 +2,7 @@ import Uniform2752InteriorJointFirstDispatch
 import Uniform2752InteriorJointCross
 import Uniform2752InteriorJointRankAtoms
 import Uniform2752InteriorJointTailLaw
+import Uniform2752InteriorJointTailExact
 import Uniform2752InteriorBandRates
 import Uniform2752InteriorBandTariffCheck
 import Uniform2752InteriorBandTransportCheck
@@ -401,6 +402,62 @@ def rawCoreStep (M : Uniform2752InteriorBandMatrix.MatIn)
     (if t_side then ab.2 else ab.1) * Dated.mk.scale).sum
   (num : ℚ) / (foldDen : ℚ)
 
+private def tailStepDen (b : ℕ) (T : Uniform2752InteriorBandCore.TailIn)
+    (c_in m_arr : ℕ) : ℕ :=
+  let n := Short2755.Primary.RootGame.Alias29.Paths.radix (bookOf b)
+  let f := if T.force ≠ 0 then 1 else 0
+  n * (16 * n) ^ (c_in + m_arr + f) * (2 * coreK.b * coreK.u) ^ m_arr *
+    Uniform2752InteriorBandCore.fact m_arr * (2 ^ 88) ^ 4
+
+/-- The raw tail denominator times the entering scale is the rank count
+times the exact integer divisor and the four slot scales. -/
+theorem tailStepDen_scaled (b : ℕ) (T : Uniform2752InteriorBandCore.TailIn)
+    (c_in m_arr : ℕ) :
+    let n := Short2755.Primary.RootGame.Alias29.Paths.radix (bookOf b)
+    let f := if T.force ≠ 0 then 1 else 0
+    tailStepDen b T c_in m_arr * 16 ^ (c_in - T.k) =
+      n ^ (c_in + m_arr + f + 1) *
+        Uniform2752InteriorBandCore.Exact.tailDiv coreK T c_in m_arr f * (2 ^ 88) ^ 4 := by
+  intro n f
+  rw [Uniform2752InteriorBandCore.Exact.tailDiv, show coreK.ratio = 16 from rfl]
+  change n * (16 * n) ^ (c_in + m_arr + f) * (2 * coreK.b * coreK.u) ^ m_arr *
+      Uniform2752InteriorBandCore.fact m_arr * (2 ^ 88) ^ 4 * 16 ^ (c_in - T.k) =
+    n ^ (c_in + m_arr + f + 1) *
+      (16 ^ (c_in + m_arr + f) * 16 ^ (c_in - T.k) * (2 * coreK.b * coreK.u) ^ m_arr *
+        Uniform2752InteriorBandCore.fact m_arr) * (2 ^ 88) ^ 4
+  rw [Nat.mul_pow 16 n, Nat.pow_succ n (c_in + m_arr + f)]
+  ac_rfl
+
+/-- Every occurrence in the canonical tail loops has an exact integer
+scale in the installed mass. -/
+theorem buildTailIn_tailDiv_dvd (k : Fin 3) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) (b flag force c_in m_arr : ℕ)
+    (hc : c_in < min ((buildTailIn k c prev R b flag force).before + 1) 29)
+    (hm : m_arr < if (buildTailIn k c prev R b flag force).support ≠ 0
+      then 15 - (if force ≠ 0 then 1 else 0) else 1) :
+    Uniform2752InteriorBandCore.Exact.tailDiv coreK (buildTailIn k c prev R b flag force)
+      c_in m_arr (if force ≠ 0 then 1 else 0) ∣ coreK.mass := by
+  let T := buildTailIn k c prev R b flag force
+  have shape : 28 ≤ T.k ∨
+      (T.before ≤ 18 ∧ 7 ≤ T.k) ∨ (T.before ≤ 12 ∧ 4 ≤ T.k) := by
+    change 28 ≤ bookK b ∨ (bookBefore b ≤ 18 ∧ 7 ≤ bookK b) ∨
+      (bookBefore b ≤ 12 ∧ 4 ≤ bookK b)
+    unfold bookBefore bookK Boundary.centers
+    split_ifs <;> omega
+  change c_in < min (T.before + 1) 29 at hc
+  have ranges := Nat.lt_min.mp hc
+  have hc' : c_in ≤ 28 := by omega
+  have ht : c_in ≤ T.before := by omega
+  have hm' : m_arr + (if force ≠ 0 then 1 else 0) ≤ 14 := by
+    change m_arr < if T.support ≠ 0 then 15 - (if force ≠ 0 then 1 else 0) else 1 at hm
+    by_cases support : T.support ≠ 0 <;> by_cases forced : force ≠ 0 <;>
+      simp only [support, forced, if_true, if_false] at hm ⊢ <;> omega
+  exact Uniform2752InteriorBandCore.Exact.tailDivides coreK T (by decide) rfl rfl rfl
+    shape c_in m_arr (if force ≠ 0 then 1 else 0) hc' ht hm'
+
+#print axioms tailStepDen_scaled
+#print axioms buildTailIn_tailDiv_dvd
+
 /-- Unscaled tail step weight at `(b, M, T, c_in, c_out, m_adm, t_side)`. -/
 def rawTailStep (b : ℕ) (M : Uniform2752InteriorBandMatrix.MatIn)
     (T : Uniform2752InteriorBandCore.TailIn)
@@ -411,17 +468,13 @@ def rawTailStep (b : ℕ) (M : Uniform2752InteriorBandMatrix.MatIn)
     let ms := if T.support ≠ 0 then 15 - forced else 1
     let cap := M.slots.foldl (fun p s => p * max Dated.mk.cost s.fee) 1
     let p_rem := M.sites.foldl max 0 - Dated.mk.u * min c_in T.k
-    let n := Short2755.Primary.RootGame.Alias29.Paths.radix (bookOf b)
     ((List.range ms).map fun m_arr =>
       if (T.k ≤ c_in ∨ coreK.small ≤ m_arr) ∧ c_out ≤ c_in + m_arr + forced then
         let d_exit := c_in + m_arr + forced - c_out
         if d_exit ≤ T.hi ∧ decide (T.lo = 0 ∨ T.lo < d_exit) = m_adm then
           let ql := tailMaskCounts M b T.support T.force c_in m_arr c_out
           let cnt := if t_side then ql.2 else ql.1
-          let den_m := n * (16 * n) ^ (c_in + m_arr + forced) *
-            (2 * coreK.b * coreK.u) ^ m_arr *
-            Uniform2752InteriorBandCore.fact m_arr * (2 ^ 88) ^ 4
-          ((cnt * p_rem ^ m_arr * cap : ℕ) : ℚ) / (den_m : ℚ)
+          ((cnt * p_rem ^ m_arr * cap : ℕ) : ℚ) / (tailStepDen b T c_in m_arr : ℚ)
         else 0
       else 0).sum
 
