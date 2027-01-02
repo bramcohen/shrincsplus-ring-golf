@@ -49,7 +49,7 @@ def measure(base, pack, pin):
     return {m: len(pack.rp.HEADER.sub(b"", s)) for m, s in sizes.items()}
 
 
-def analyze(edges, raw, bodies):
+def analyze(edges, raw, bodies, source=SOURCE):
     def closure(roots, blocked=()):
         seen = set()
         todo = list(roots)
@@ -64,7 +64,10 @@ def analyze(edges, raw, bodies):
         print(name, len(nodes), sum(raw[m] for m in nodes), sum(bodies.get(m, 0) for m in nodes))
 
     full = closure(old.ROOTS)
-    assert len(full) == 15507 and sum(raw.values()) == 63642480
+    if source == SOURCE:
+        assert len(full) == 15507 and sum(raw.values()) == 63642480
+    else:
+        assert len(full) == 15509 and sum(raw.values()) == 62763901
     assert bodies.keys() - full == {"Base85Codec2752"}
     row("baseline", full)
     direct = "LateDirectChecked"
@@ -158,7 +161,7 @@ def analyze(edges, raw, bodies):
             todo.extend(parents[m])
     assert len(downstream) == 655
     import decl_shake as shake
-    loader = shake.SourceLoader(SOURCE, None)
+    loader = shake.SourceLoader(source, None)
     try:
         loader.available_modules()
         for m in sorted(downstream):
@@ -187,6 +190,22 @@ def analyze(edges, raw, bodies):
                  (not test.endswith("Cell") or re.fullmatch(r"[0-9]+_[0-9]+Step.*", m[len(test):]))}
         row(test, nodes)
         print("survive", len(nodes & bodies.keys()))
+
+    if source != SOURCE:
+        fast = name("S1bCheckFast")
+        pair = name("InteriorPairFastEval2752")
+        support = [name("RetainedFrontWalkFast"), name("RetainedFrontUnivMenuAll")]
+        for label, initial in (("H", set(old.PROVIDERS["H"])), ("five", base)):
+            current = closure(old.ROOTS, initial)
+            assert [m for m in current if fast in edges[m]] == [pair]
+            blocked = initial | {fast}
+            for tag, extra in (("slow", []), ("front", support),
+                               ("front-split", support + [name("RetainedFrontMenuBridge"),
+                                                         name("Uniform2752FrontSplit")]),
+                               ("check", [name("Uniform2752S1bCheck")])):
+                after = closure(list(old.ROOTS)+extra, blocked)
+                row(label+"-"+tag, current - after)
+                row(label+"-"+tag+"-total", full - after)
 
     families = "Warm Radius Late Repair Rim Ordered Ordinary Outside".split()
     reserve = ("LateWeighted LateDirect Late22 WarmProofTraceStream RimArithmetic "
@@ -225,7 +244,7 @@ def analyze(edges, raw, bodies):
         scenario("joint-proofs", ["LocalFourJoint", "LocalFourRetained"])
 
 
-def main(pin=PACKER):
+def main(pin=PACKER, source=SOURCE):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         for name in ("tools/pack2752", "tools/decl_shake", "generators/MinSyntaxR1",
@@ -237,10 +256,10 @@ def main(pin=PACKER):
         import pack2752
         subprocess.run([sys.executable, "-IB", str(root / "tools/decl_shake.py"),
                         "--roots", *old.ROOTS, "--root-decls", *DECLS, "--out-dir",
-                        str(root / "r4"), "--json", "--git-ref", SOURCE],
+                        str(root / "r4"), "--json", "--git-ref", source],
                        stdout=subprocess.DEVNULL, check=True)
-        old.PIN = SOURCE
-        analyze(*old.inventory(), measure(root / "r4/src", pack2752, pin))
+        old.PIN = source
+        analyze(*old.inventory(), measure(root / "r4/src", pack2752, pin), source)
 
 
 if __name__ == "__main__":

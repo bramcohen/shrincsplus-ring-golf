@@ -478,3 +478,100 @@ instead, with an illustrative 10000 packed bytes for local
 proofs, contribute 542287 bytes. Do not add the two. In
 particular these estimates are for the same source as RT-14b.
 No application to a later bundle is assumed.
+
+## RT-14c at the next bundle tip
+
+Run `python3 -IB docs/reduction/scripts/size_provider_rt14c_2752.py`
+at a checkout containing 802e8935756ad70416af909034c2728daa70eaa7
+and the same v8 packer as above. The two-root graph now contains
+15509 modules and 62763901 raw bytes. These are measurements.
+The earlier matched table is a control on different sources.
+
+### Why the scalar pool changes
+
+Compare 23bac36403 with 802e893575 using git diff on
+`src/Uniform2752FinalPProductCell*Data.lean`. All 37 changed
+files replace a self-reference in the private abbreviation r0
+with the corresponding receipt0 declaration. In the R4 outputs
+the 312 step modules previously absent now account for 1031523
+bytes in total, measured by file length. C1cProto adds another
+56419 bytes. The repaired references must be retained. A forecast
+based on the absence of those step modules would be stale.
+
+### Why the Heavy pool changes
+
+The new import from InteriorPairFastEval2752 to S1bCheckFast
+reaches 742 modules that previously left with H. H alone now
+exposes only 438 modules, measured by the same import graph.
+The replay checks the sole remaining parent of S1bCheckFast
+both after H alone and after the five cuts. For the following
+sensitivity tests first remove that edge. The slow option returns
+nothing. The front option returns RetainedFrontWalkFast and
+RetainedFrontUnivMenuAll. The split option additionally returns
+RetainedFrontMenuBridge and FrontSplit. The check option instead
+returns S1bCheck. All these names have the Uniform2752 prefix.
+
+Measured R1 body counts before replacement costs are as follows.
+The generated codec is excluded. The starting total is 43934767
+bytes. L, B, K and C independently expose 5292414, 1734239,
+1243968 and 1231117 bytes respectively. Of C, the 312 step modules
+account for 680290 bytes. The five with the three returns expose
+8437389 bytes. T and U together expose 614092 bytes. The warm
+alternative exposes 1540763 bytes after the five.
+
+| Imports for the pair evaluator | H modules lost | H bytes | All five bytes |
+| --- | ---: | ---: | ---: |
+| Existing | 438 | 1326223 | 12898356 |
+| Check | 445 | 1370875 | 12943008 |
+| Split | 1081 | 2914077 | 14486210 |
+| Front | 1088 | 2916492 | 14488625 |
+| Slow | 1180 | 3243461 | 14815594 |
+
+For the split option, keep the existing sieveCacheFast and
+coverCache computation. Extract the array construction through
+suffix_HRef_fast from CheckFrontFast. For the extra term that
+theorem uses CheckFront.extraMatQ, extraSuffixAtQ and
+range3_ite_addQ. The main term uses main_total_arr.
+The extra term uses extraMatUnivQ_eq, reducing the table lookup
+to extraRef_eq_univMenu and totalVec_getD. No use of
+checkFrontLoad or of the selection and transport checks is
+needed in the displayed proof. The 25 pair modules can continue
+to instantiate pairBound_of_cached with the same tables.
+
+For scale, measure the raw source as UTF-8 byte spans at the
+RT-14c pin, including the start and excluding the end. From
+`namespace CheckFrontFast` to `/-- Hoisted per-load front-sieve checker`
+in S1bCheckFast gives 11532 bytes. In S1bCheck the spans
+`def cellVecsQ` to `theorem extraMatQ_eq` and
+`def extraSuffixAtQ` to `theorem suffix_HRefQ_eq` give 586 and
+708 bytes. Together they are 12826 raw bytes. Additional imports,
+namespace and option headers and any auxiliary definitions
+must still be priced. The split and front rows do not establish
+that those imports suffice.
+
+The slow version can substitute sieveCache at the source and
+remove the call to sieveCacheFast_eq in the proof. The old
+equality is a check on the mathematical result. It does not
+guarantee that evaluation at all 25 loads fits the time and
+memory gates. Estimated cost to the certificate bound is zero
+μG for either implementation of the same cache. Lean elaboration,
+actual packed size and kernel costs remain gaps.
+
+### Sensitivity at the RT-14c boundary
+
+Keep the same three scenarios and use the measured unmodified
+R5b/R1 ratio 40670265/44983288 as the estimated conversion factor.
+The shared pool is 2070395 body bytes. Low, middle and high then
+give estimated net savings of 1913081, 4254525 and 6502376 bytes.
+The middle leaves 2861308 bytes before assembly growth.
+
+At that midpoint the additional warm cut gives an estimated
+793033 bytes after the earlier 600000-byte allowance. A front
+split can contribute only if Heavy also changes. Apply the
+middle Heavy fraction of 62.5% to the additional 1587854 body
+bytes. Apply the same conversion, round down, then allow 20000
+packed bytes for the shared code, including overhead beyond the
+12826 raw bytes identified above. This gives 877256 bytes.
+Using both estimates leaves 1191019 bytes plus any assembly
+growth. These calculations do not include the optional R6
+diagnostic or count the lag and window alternative a second time.

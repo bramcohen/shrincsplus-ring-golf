@@ -222,3 +222,53 @@ Applying the escape procedure separately at each boundary added
 error. After both diagnostics the gap was 6287446 bytes. Relative
 to the escaped v6 run this saved 2445181 bytes. These figures do
 not show that the packed sources elaborate or pass the comparator.
+
+## RT-14c on bundle e
+
+The measured source is the tip returned by git ls-remote for
+bramcohen/bundle-0101e at the time of the run. Keep the v8 checkout
+`99ac71164ce3a1eff964f6b0e448caccaaee939e` and the checker above.
+Use a new OUTPUT. No overlay, escape or matcher change is needed
+for this measurement through R5b.
+
+```sh
+python3 -u -IB tools/pack2752.py --mode s2 \
+  --git-ref 802e8935756ad70416af909034c2728daa70eaa7 \
+  --roots Uniform2752CertificateReduced --root-decls certificate_reduced \
+  --venue-cert-decl Uniform2752Certificate2752.certificate_reduced \
+  --emit-venue --out-dir "$OUTPUT/venue" --summary-json "$OUTPUT/summary.json"
+python3 -EB "$VENUE/verifier/check_submission.py" "$OUTPUT/venue"
+```
+
+| Measured stage | Bytes |
+| --- | ---: |
+| Two-root input | 62763901 |
+| R4 | 53283668 |
+| R3 | 53212614 |
+| R1 | 44983288 |
+| R2 including venue files | 42145104 |
+| R5c including venue files | 40841539 |
+| Adjacent opens including venue files | 40811259 |
+| R5b including venue files | 40670265 |
+
+The pinned checker measured **40670265 bytes and 553 entries**.
+Only the 33554432-byte limit failed. The gap is 7115833 bytes.
+The largest R2 file was ReaderPack41E104 at 1616334 bytes.
+R5c changed 536 files, adjacent open compaction made 6056 merges
+and R5b rewrote 70497 declarations.
+
+Compared to the same v8 R5b boundary on RT-14b, this is an
+increase of 493629 bytes despite 878579 fewer raw bytes.
+SizeProviderOverlap2752.md gives the change in reachable receipts.
+There was no extra subtraction for the older name pass or for
+any separately measured source change.
+
+For comparison only, run the separate MATCHER command above on
+this output. ReaderPack41E549.lean line 23 now declares the
+root as a lemma. The compatible matcher verified the unchanged
+807-byte statement within the pass, SHA-256
+`bb3282436b9975f75e31668e2d80d4c8c955a0fb59d619513b028a068c97f581`.
+The pinned checker measured 40336683 bytes and 553 entries, with
+only the size error. This leaves 6782251 bytes to remove. The
+333582-byte improvement is conditional on the matcher change.
+Neither run checked elaboration, kernel time or the comparator.
