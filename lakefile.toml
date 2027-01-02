@@ -40855,6 +40855,7 @@ globs = [
   "Uniform2752InteriorJointFirstDispatch",
   "Uniform2752InteriorJointFirstIndices",
   "Uniform2752InteriorJointFixed",
+  "Uniform2752InteriorJointFlagOps",
   "Uniform2752InteriorJointFlagProjection",
   "Uniform2752InteriorJointFloor",
   "Uniform2752InteriorJointForestPins",
