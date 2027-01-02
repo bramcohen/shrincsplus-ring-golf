@@ -1,4 +1,4 @@
-import Uniform2752InteriorJointCrossSum
+import Uniform2752InteriorJointFeeCore
 
 /-! JointEntryFees2752. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated

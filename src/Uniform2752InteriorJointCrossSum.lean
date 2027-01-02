@@ -1,4 +1,5 @@
 import Uniform2752InteriorJointCross
+import Uniform2752InteriorJointFeeCore
 
 /-! JointCrossSum2752. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated
@@ -6,9 +7,6 @@ open Uniform2752InteriorBandMatrix Uniform2752InteriorBandValue
 noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
-def localFee (den n h : ℕ) (m : Bool) (xs : List (ℕ × Entry)) :=
-  fees den h m ((xs.filter fun p => p.1 == n).map Prod.snd)
-
 def addPair (p q : Pair) : Pair := ⟨p.left+q.left,p.right+q.right⟩
 
 def sumPairs {α : Type} (f : α → Pair) : List α → Pair
@@ -45,8 +43,6 @@ theorem sumFits {α : Type} (den n h : ℕ) (m : Bool) (xs : List α)
   | cons x xs ih =>
     rw [sumPairs,List.flatMap_cons,localAppend]
     exact addFits (each x (by simp)) (ih (fun y hy => each y (by simp [hy])))
-
-def matrixCap (M : MatIn) := M.slots.foldl (fun p s => p * max mk.cost s.fee) 1
 
 theorem crossSum (den n h : ℕ) (m : Bool) (M : MatIn) (S : Finset Pair)
     (C : CoreRow → Pair) (T : TailRow → Pair)

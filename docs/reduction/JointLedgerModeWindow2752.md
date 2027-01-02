@@ -75,3 +75,75 @@ tag. This yields the local tail fee bound without proving an exact
 normalization and guard alignment, the core-row fee decomposition,
 and the sum through `Dated.crossOccurrences`. This is not yet a
 completed `RawPaid` proof.
+
+### Active tail summand and compressed indices
+
+The following is a worked equality for one summand, conditional on the
+guards in `rawTailStep` and on positive denominators. Let
+`M = opMatIn k c prev R b f mode` and
+`T = opTailIn k c prev R b f mode`, fix entering count `a`, arrival count
+`m`, and exit count `z`, and put
+
+`ql = tailMaskCounts M b T.support T.force a m z`,
+`P = M.sites.foldl max 0 - Dated.mk.u * min a T.k`,
+`C = matrixCap M`, `H = 16^(z-T.l)`, and
+`D = radix b^(a+m+(if T.force ≠ 0 then 1 else 0)+1) *
+tailDiv coreK T a m (if T.force ≠ 0 then 1 else 0)`.
+
+For either component `v` of `ql`, the summand after boundary scaling is
+
+`(v*C*P^m : ℚ) / tailStepDen b T a m *
+  (Boundary.scale (b+1) z / Boundary.scale b a)`.
+
+The definitions `Boundary.scale b a = 16^(a-T.k)` and
+`Boundary.scale (b+1) z = H` hold because `buildTailIn` sets
+`T.k = Boundary.centers b` and `T.l = Boundary.centers (b+1)`.
+`bookOf_radix_eq` replaces the book radix by `radix b` in
+`tailStepDen_scaled`, giving
+`tailStepDen b T a m * 16^(a-T.k) = D*(2^88)^4`.
+As `foldDen = coreK.mass*(2^88)^4` and `coreK.mass > 0`, rational
+cancellation identifies the scaled summand exactly with the corresponding
+component of
+`tailCharge foldDen D coreK.mass H (ql.1*C*P^m) (ql.2*C*P^m)`.
+No numerical inequality is used in this equality.
+
+The row coordinates also match definitionally:
+`Boundary.index b a = min a T.k` and
+`Boundary.index (b+1) z = min z T.l`. The `atKey` conclusion of
+`tailCountsFits` therefore has the compressed entering and exit indices
+used by `tailQuiet` and `tailLoud`, provided its occurrence tag and the
+`rawTailStep` guards have been matched to the emitted tail row. That
+guard-to-row correspondence and the finite aggregation are still gaps.
+
+## Tail-payment package split
+
+Approach: move the existing constant `mk` from `Uniform2752InteriorJointDated`,
+and `localFee` and `matrixCap` from `Uniform2752InteriorJointCrossSum`, into a
+small imported module based on `Uniform2752InteriorJointGather`. Make `Dated`
+and `CrossSum` import that module, and make `EntryFees` import it directly. The
+definitions and their names remain unchanged. `PiecePay` and `TailFits` then
+avoid the unrelated `Cross -> Ends` import chain. `TailCountsFit` uses no
+declaration from `RawWindow`, so drop that import. This changes imports and
+the location of three definitions, not the tail-payment argument or theorem
+statement.
+
+Measured before the split with `python3 tools/build.py --source-size` on
+`0bdfd9a17f992439770e18aa2a8ab7eaa9a2fb14`: `TailCountsFit` has 5,362
+source entries and 15,983,205 bytes; `RawWindow` has 5,353 entries;
+`TailFits` has 4,693; `PiecePay` has 4,669; `EntryFees` has 4,666;
+`CrossSum` has 4,665. `Gather` has 9 entries and 44,695 bytes. The
+4,600-entry path passes through `CrossSum -> Cross -> Ends`.
+
+Estimate before editing: `TailFits` and `TailCountsFit` should each fall below
+the 1,000-entry source gate after this split; the actual figures must be
+measured again. The worked argument is definitional: all three moved definitions
+retain their exact bodies and namespace, while the proofs in `EntryFees`,
+`PiecePay`, `TailFits`, and `TailCountsFit` retain their existing statements.
+There is no new mathematical lemma or certificate claim in this packaging step.
+
+Measured after the split with the same command in the working tree:
+`TailCountsFit` has 768 entries, 2,769,552 bytes, and 763 local modules;
+`TailFits` has 767 entries and 2,767,057 bytes; `PiecePay` has 14 entries;
+`EntryFees` has 11 entries; the new `FeeCore` has 10 entries. These are
+source-plan measurements, not a Lean kernel result. `CrossSum` remains a
+larger 4,666-entry root because it still needs `Cross` and `Ends`.

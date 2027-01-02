@@ -1,4 +1,3 @@
-import Uniform2752InteriorJointRawWindow
 import Uniform2752InteriorJointTailFits
 
 /-! Pay for an exact two-color tail count directly, without a sideSum conversion. -/
