@@ -126,6 +126,32 @@ theorem paidNodeAt_of_record {D : Finset Query} {p : Place} {l : Layer}
   exact paidTerminalNode_agree witness selected
     (fun j x y hx hy => ((Classical.choose_spec found).2 j x hx).symm.trans (matchR j y hy))
 
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Launch Entry TaggedLeaf)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (rowIndex readTarget successPC)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Issue (treeRun)
+open _root_.Alias29.U2752.Signer.Scan.Attached.Route (row)
+open _root_.Uniform2752.GiveUp.LogRows (addr)
+open _root_.Uniform2752.Reuse.Mask.LogRows (fullBlock)
+
+/-- A successful installed paid tip supplies an actual matched-record node. -/
+theorem paidNodeAt_of_installed_tip {D : Finset Query} (hb : Bank.book ⊆ D)
+    (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val))
+    {x : Paid} {d w u o : MachineState} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y u o)
+    (same : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
+    (carry : readTarget o = c.val) (tag : TaggedLeaf x.h l o t)
+    (hit : (treeRun x.h u l).1.pc = successPC l)
+    (v : PaidCell D p l → Ans) (all : fullBlock v x.h)
+    (i : Fin (leaves (layerNumber l).val)) (rowEq : row x.p l = i.val) :
+    ∃ node, paidNodeAt p l t c v i.val = some node := by
+  obtain ⟨r,b,_,matchR,tip⟩ :=
+    paid_covers_with_tip hb p l t c launch entry same carry tag hit v all
+  obtain ⟨z,pairs,k,kEntry,_,_,_,_,_,_,terminal,_⟩ := tip i rowEq
+  exact ⟨_, paidNodeAt_of_record v terminal matchR⟩
+
+#print axioms paidNodeAt_of_installed_tip
+
 variable {D : Finset Query} (hb : Bank.book ⊆ D) (input : Input legacy2752.sizes .sign)
     (y : D → Ans)
 
