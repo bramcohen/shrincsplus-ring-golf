@@ -6,47 +6,50 @@ set_option maxRecDepth 65000
 set_option maxHeartbeats 500000000
 set_option exponentiation.threshold 2000000
 
-theorem x16range : Pass ((tape 16).range rates 16 1 12) 8192 := .add .first (by decide +kernel)
+private abbrev R (u b : Nat) := Pass ((tape u).range rates u b 12)
+private abbrev Q (u b : Nat) := PagePass (tape u) rates u b 12
 
-theorem x16ok : PagePass (tape 16) rates 16 1 12 := ⟨x16range,by decide +kernel⟩
-theorem b2range : Pass ((tape 16).range rates 16 2 12) 8192 := .add .first (by decide +kernel)
+theorem x16range : R 16 1 8192 := .add .first (by decide +kernel)
 
-theorem b2ok : PagePass (tape 16) rates 16 2 12 := ⟨b2range,by decide +kernel⟩
-theorem b3range : Pass ((tape 16).range rates 16 3 12) 8192 := .add .first (by decide +kernel)
+theorem x16ok : Q 16 1 := ⟨x16range,by decide +kernel⟩
+theorem b2range : R 16 2 8192 := .add .first (by decide +kernel)
 
-theorem b3ok : PagePass (tape 16) rates 16 3 12 := ⟨b3range,by decide +kernel⟩
-theorem b4range_0 : Pass ((tape 16).range rates 16 4 12) 400 := .add .first (by decide +kernel)
-theorem b4range_1 : Pass ((tape 16).range rates 16 4 12) 800 := .add b4range_0 (by decide +kernel)
-theorem b4range : Pass ((tape 16).range rates 16 4 12) 8192 := .add b4range_1 (by decide +kernel)
+theorem b2ok : Q 16 2 := ⟨b2range,by decide +kernel⟩
+theorem b3range : R 16 3 8192 := .add .first (by decide +kernel)
 
-theorem b4ok : PagePass (tape 16) rates 16 4 12 := ⟨b4range,by decide +kernel⟩
-theorem b5range : Pass ((tape 16).range rates 16 5 12) 8192 := .add .first (by decide +kernel)
+theorem b3ok : Q 16 3 := ⟨b3range,by decide +kernel⟩
+theorem b4range_0 : R 16 4 400 := .add .first (by decide +kernel)
+theorem b4range_1 : R 16 4 800 := .add b4range_0 (by decide +kernel)
+theorem b4range : R 16 4 8192 := .add b4range_1 (by decide +kernel)
 
-theorem b5ok : PagePass (tape 16) rates 16 5 12 := ⟨b5range,by decide +kernel⟩
-theorem b6range_0 : Pass ((tape 16).range rates 16 6 12) 400 := .add .first (by decide +kernel)
-theorem b6range_1 : Pass ((tape 16).range rates 16 6 12) 800 := .add b6range_0 (by decide +kernel)
-theorem b6range : Pass ((tape 16).range rates 16 6 12) 8192 := .add b6range_1 (by decide +kernel)
+theorem b4ok : Q 16 4 := ⟨b4range,by decide +kernel⟩
+theorem b5range : R 16 5 8192 := .add .first (by decide +kernel)
 
-theorem b6ok : PagePass (tape 16) rates 16 6 12 := ⟨b6range,by decide +kernel⟩
-theorem b7range : Pass ((tape 16).range rates 16 7 12) 8192 := .add .first (by decide +kernel)
+theorem b5ok : Q 16 5 := ⟨b5range,by decide +kernel⟩
+theorem b6range_0 : R 16 6 400 := .add .first (by decide +kernel)
+theorem b6range_1 : R 16 6 800 := .add b6range_0 (by decide +kernel)
+theorem b6range : R 16 6 8192 := .add b6range_1 (by decide +kernel)
 
-theorem b7ok : PagePass (tape 16) rates 16 7 12 := ⟨b7range,by decide +kernel⟩
-theorem b8range_0 : Pass ((tape 16).range rates 16 8 12) 400 := .add .first (by decide +kernel)
-theorem b8range_1 : Pass ((tape 16).range rates 16 8 12) 800 := .add b8range_0 (by decide +kernel)
-theorem b8range : Pass ((tape 16).range rates 16 8 12) 8192 := .add b8range_1 (by decide +kernel)
+theorem b6ok : Q 16 6 := ⟨b6range,by decide +kernel⟩
+theorem b7range : R 16 7 8192 := .add .first (by decide +kernel)
 
-theorem b8ok : PagePass (tape 16) rates 16 8 12 := ⟨b8range,by decide +kernel⟩
-theorem b9range : Pass ((tape 16).range rates 16 9 12) 8192 := .add .first (by decide +kernel)
+theorem b7ok : Q 16 7 := ⟨b7range,by decide +kernel⟩
+theorem b8range_0 : R 16 8 400 := .add .first (by decide +kernel)
+theorem b8range_1 : R 16 8 800 := .add b8range_0 (by decide +kernel)
+theorem b8range : R 16 8 8192 := .add b8range_1 (by decide +kernel)
 
-theorem b9ok : PagePass (tape 16) rates 16 9 12 := ⟨b9range,by decide +kernel⟩
-theorem b10range : Pass ((tape 16).range rates 16 10 12) 8192 := .add .first (by decide +kernel)
+theorem b8ok : Q 16 8 := ⟨b8range,by decide +kernel⟩
+theorem b9range : R 16 9 8192 := .add .first (by decide +kernel)
 
-theorem b10ok : PagePass (tape 16) rates 16 10 12 := ⟨b10range,by decide +kernel⟩
-theorem x32range : Pass ((tape 32).range rates 32 1 12) 8192 := .add .first (by decide +kernel)
+theorem b9ok : Q 16 9 := ⟨b9range,by decide +kernel⟩
+theorem b10range : R 16 10 8192 := .add .first (by decide +kernel)
 
-theorem x32ok : PagePass (tape 32) rates 32 1 12 := ⟨x32range,by decide +kernel⟩
-theorem x64range : Pass ((tape 64).range rates 64 1 12) 8192 := .add .first (by decide +kernel)
+theorem b10ok : Q 16 10 := ⟨b10range,by decide +kernel⟩
+theorem x32range : R 32 1 8192 := .add .first (by decide +kernel)
 
-theorem x64ok : PagePass (tape 64) rates 64 1 12 := ⟨x64range,by decide +kernel⟩
+theorem x32ok : Q 32 1 := ⟨x32range,by decide +kernel⟩
+theorem x64range : R 64 1 8192 := .add .first (by decide +kernel)
+
+theorem x64ok : Q 64 1 := ⟨x64range,by decide +kernel⟩
 
 end Uniform2754.LateProduct.Fast.Bank.Run.Shared.N12
