@@ -1,3 +1,4 @@
+import Signing2755
 import Fraction
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Rat.Defs
@@ -7,25 +8,9 @@ namespace Alt131
 set_option maxHeartbeats 8000000
 set_option exponentiation.threshold 500000
 open ShrincsGolfCandidate.S2795.FracCodec
+export Signing2755 (slot ZR BUDGET_SIGN T_MSG K_MSG N deep L w B ER O1 O3 RAW W1 W2 W3 fM foldBad badCnt coef2 Z1 Z3 Z npos base Q1 Q2 Q3 acc X HB ls LMAX dblN prf tree opC sibC residue top_roundtrip)
 def coef (w L V : Nat) : Nat := ((2^(160*w) - 1) / (2^160 - 1)) ^ L / 2^(160*V) % 2^160
-def slot : Nat → Nat | 0 => 25 | 1 => 30 | _ => 36
-def ZR : ℚ := 1 + 29613885/10^13
-def BUDGET_SIGN : Nat := 3744996
 def A : Nat := 131
-def T_MSG : Nat := 108098
-def K_MSG : Nat := 4002
-def N : Nat → Nat | 0 => 512 | 1 => 992 | 2 => 512 | _ => 412
-def deep : Nat → Nat | 0 => 512 | 1 => 960 | 2 => 512 | _ => 312
-def L : Nat → Nat | 0 => 21 | 1 => 22 | 2 => 21 | _ => 22
-def w : Nat → Nat | 0 => 54 | 1 => 43 | 2 => 54 | _ => 43
-def B : Nat → Nat | 0 => 19 | 1 => 23 | 2 => 28 | _ => 34
-def ER : Nat → Nat | 0 => 33 | 1 => 38 | _ => 44
-def O1 : Nat := 39
-def O3 : Nat := 135
-def RAW : Nat := 81
-def W1 : Nat := 50
-def W2 : Nat := 62
-def W3 : Nat := 63
 def V : Nat → Nat | 0 => 435 | 1 => 396 | 2 => 435 | _ => 396
 def NX : Nat → Nat | 0 => 3200990800998976256042389329134010 | 1 => 3133848225165727269093951078903182 | 2 => 3200990800998976256042389329134010 | _ => 3133848225165727269093951078903182
 def NS : Nat → Nat | 0 => 3175861515109864899717998550155069 | 1 => 3089883506632881413298038410816853 | 2 => 3175861515109864899717998550155069 | _ => 3089883506632881413298038410816853
@@ -36,17 +21,6 @@ def SrN : Nat → Nat | 0 => 11938438556 | 1 => 12003181686 | 2 => 11938438556 |
 def mF : Nat := CR 0 + 100
 def mT (l : Nat) : Nat := CR (l+1) + 100
 theorem counts : ∀ l < 4, coef (w l) (L l) (V l) = NX l := by decide +kernel
-/-- Number of folded pairs (`foldM`). -/
-def fM (l : Nat) : Nat := (L l - 3 + 1) / 2
-/-- Failing 3-chain digit triples for staggered offsets 0, 3, 6 mod `m`. -/
-def foldBad (m d0 d1 d2 : Nat) : Bool :=
-  !((3 ≤ d0 || m - 3 ≤ d2 || m ≤ d1) && (3 ≤ d1 || 6 ≤ d0 || m ≤ d2) && (m - 6 ≤ d2 || m - 3 ≤ d1 || m ≤ d0))
-def badCnt (m a : Nat) : Nat :=
-  ((List.range m).map fun d0 => ((List.range m).map fun d1 =>
-    if d0 + d1 ≤ a ∧ a - d0 - d1 < m ∧ foldBad m d0 d1 (a - d0 - d1) = true then 1 else 0).sum).sum
-/-- Words of 3 failing absorbing digits and `n` digits below `w` with digit sum `v`. -/
-def coef2 (m w n v : Nat) : Nat :=
-  (((List.range (3 * m)).map fun a => badCnt m a * 2^(160*a)).sum * ((2^(160*w) - 1) / (2^160 - 1)) ^ n) / 2^(160*v) % 2^160
 theorem rule_counts : ∀ l < 4, fM l < w l - 1 ∧ ((List.range 3).map fun j => (L l - 3).choose j * coef2 (fM l) (w l - 1) (L l - 3 - j) (V l - j*(w l - 1))).sum + NS l =
   ((List.range 3).map fun j => (L l).choose j * coef (w l - 1) (L l - j) (V l - j*(w l - 1))).sum := by decide +kernel
 def KH : Nat := 2^24 / A
@@ -60,21 +34,6 @@ theorem room : ∀ l < 3, B (l+1) + 10 ≤ ER l ∧ 2^144 ≤ KH * NS (l+1) * 57
 theorem room0 : mF * (KH * NS 0) ≤ 24 * 2^144 ∧ B 0 + 12 ≤ 31 ∧ 2^144 ≤ KH * NS 0 * 57000 ∧ KH * NS 0 * 44900 ≤ 2^144 := by decide +kernel
 /-- `Sheet.skips`, `BudFLeaf:79` -/
 theorem skips : ∀ l < 4, (NX l - NS l) * 10^7 ≤ q l * NX l ∧ NS l ≤ NX l := by decide +kernel
-
-
-def Z1 : Nat := 5 * deep 1 + 6 * (N 1 - deep 1)
-def Z3 : Nat := 5 * deep 3 + 6 * (N 3 - deep 3)
-def Z : Nat := 2^18 * Z1 * Z3
-def npos : Nat → Nat
-  | 0 => 2^18 * (deep 1 * deep 3)
-  | 1 => 2^18 * (deep 1 * (N 3 - deep 3) + (N 1 - deep 1) * deep 3)
-  | _ => 2^18 * ((N 1 - deep 1) * (N 3 - deep 3))
-/-- The powers of two in `Z1` and `Z3` go to the raw bits. -/
-def base : Nat := O1 * O3 * 255*255*255
-def Q1 : Nat := 2^W1 / base
-def Q2 : Nat := 2^W2 / 255^6
-def Q3 : Nat := 2^W3 / 255^6
-def acc : ℚ := (2^RAW * base * 255^12 * (Q2 * K_MSG) : Nat) / 2^256
 
 def pL (l : Nat) : ℚ := 1/2^B l + (q l / 10^7)^14
 def rad (extra top x y : Nat) :=
@@ -95,10 +54,6 @@ theorem dimensions : K_MSG = Q1*Q3/T_MSG ∧ A*2^120 ≤ 5*2^19*T_MSG*509*2^80 �
 def ws : List (Nat × Nat × Nat × Nat) := [(394675, 1, 11243, 1609060154152), (748889, 3, 3270, 1148367941360), (802447, 3, 7019, 1345745649753), (813282, 3, 7777, 1389600723358), (603641, 2, 9486, 1493792222807), (955770, 4, 1367, 1059537800349), (606391, 2, 9679, 1506039153653), (154, 0, 11, 1000465478114), (817538, 3, 8075, 1407230724159), (1594618, 6, 13317, 1756623702732), (2138261, 9, 2220, 1098471962597), (2046345, 8, 12170, 1673417991921), (1128, 0, 79, 1003347792755), (939, 0, 66, 1002796120742), (1128, 0, 79, 1003347792755), (887840, 3, 12996, 1732929412861)]
 def U : List Nat := [17924101466, 18000828868, 18078215888, 18156271072, 18235003111, 18314420851, 18394533289, 18475349583, 18556879051, 18639131178, 18722115616, 18805842190, 18890320904, 18975561939, 19061575663, 19148372632, 19235963596, 19324359502, 19413571500, 19503610946, 19594489407, 19686218669, 19778810722, 19872274511, 19966000402, 19946823521, 1000000]
 def ab : List Nat := [12561471628347, 600287, 1856747799431461, 12830276780791, 96925067116]
-def X : Nat → Nat | 0 => 31696 | 1 => 35113 | 2 => 34446 | 3 => 12306 | 4 => 17429 | 5 => 18219 | _ => 20798
-def HB : Nat → Nat | 0 => 124152 | 1 => 153384 | 2 => 146200 | _ => 95356
-def ls : List (List Nat) := [[7668, 1473, 966, 404, 201, 112, 92], [7860, 1495, 979, 411, 206, 116, 72, 63], [9318, 2294, 1193, 450, 216, 120, 99], [7183, 1492, 543, 274, 134, 115, 112], [6477, 1915, 1083, 156, 75]]
-def LMAX : Nat := 9318
 def H1 : Nat := 135
 def PSUB : Nat := 33
 def c : ℚ := (2^59 + A : Nat) / (A * 2^179 : Nat)
@@ -117,13 +72,8 @@ theorem matched_charge : (∀ i < 5, ∀ d < 9, (ls.getD i []).getD d 0 ≤ LMAX
 def groups : Nat := 2^28 * ((N 0 + 11) / 12) + 2^18 * ((N 1 + 11) / 12) + 2^9 * ((N 2 + 11) / 12) + (N 3 + 11) / 12
 /-- A full group has 12 leaves, 13 calls and 25 coefficients. -/
 theorem bias : PF < A * 2^121 ∧ 264 < PF ∧ PF^25 * 2^126 ≤ 2^(256*13) ∧ groups * 2^89 * 2 ≤ 2^126 := by decide +kernel
-def dblN (_ : Nat) : Nat := 1
-def prf (n : Nat) := n+(n+11)/12
-def tree (l : Nat) : Nat := N l * (L l * (w l - 1) + 1 + dblN l) + prf (N l) + (N l - 2)
 def tr9 (c : List Nat) (n : Nat) : Nat := ((List.range c.length).map fun j => c.getD j 0 * 2^(j+1)).sum + 2*n - 2
 def FS (u : Nat) : Nat := u - 2 + u*(tr9 [5,6,8,8] 16 + 1) + min (16*u) 512 * tr9 [6,7,7,4] 16 + (2049*293+512*7) + 512*146
-def opC : Nat := L 3 * 7
-def sibC (l : Nat) : Nat := L l * (w l - 1) + 1 + dblN l + 13
 def rows : List Nat := [tree 3 + X 3, FS 16 + 1 + X 4, FS 32 + 1 + X 5, FS 64 + 1 + X 6, tree 0 + X 0, tree 1 + X 1, tree 2 + X 2, opC,
   HB 3 + mF + 1, tree 0 + HB 0 + mT 0 + 1, tree 1 + HB 1 + mT 1 + 1, tree 2 + HB 2 + mT 2 + 1, sibC 0, sibC 1, sibC 2, FS 64 + 1 + HB 3]
 
@@ -147,21 +97,5 @@ theorem level : Uq 26 = 1 ∧ ∀ j < 26, ZR * ((1-acc) * Uq j + acc * ((j*(6/Z3
    (j*(6/Z3)*(6/Z1)/512 : ℚ) * (z 15 * (k 2 + k 3 * Uq (j+1))))) ≤ Uq j := by decide +kernel
 
 theorem moment_lt : z 0 * ZR * Uq 0 < 2^16 := by decide +kernel
--- Matched low 19 bits and the residue in the public key, as in #850.
-def residue (x y : Nat) := (x / 524288 + y / 524288) % 5
-theorem top_roundtrip (x y h t : Nat) (matchLow : x % 524288 = y % 524288)
-    (_pos : 0 < t) :
-    let pk := residue x y + 5*(h%(2^128/5))
-    let u := x / 524288 / 5
-    let restored := u / t * t + u % t
-    pk < 2^128 ∧
-      (restored*5 + (pk%5 + 5 - y/524288%5)%5)*524288 + y%524288 = x := by
-  dsimp only
-  rw [Nat.mul_comm (_ / t) t, Nat.div_add_mod]
-  unfold residue
-  omega
 
-#print axioms packed
-#print axioms level
-#print axioms moment_lt
 end Alt131
