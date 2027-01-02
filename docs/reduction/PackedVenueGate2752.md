@@ -89,6 +89,22 @@ rewrites produced it. Local rewrite tests help diagnose build breakage.
 The full verifier checks the pinned statement and its trusted dependency
 cone, and the manifest equality covers the candidate's definition hole.
 
+## Reference for this project
+
+The [project checklist][checklist] selects `Alias29.U2752.images2752` at
+`C = 502029`. The expected signature size is 2,752 and the total algorithm
+size is 190,832. The [layout][layout] gives message, secret key, public key,
+and signature offsets of 48, 0, 32, and 80. The expected image sizes are
+2,856 bytes for key generation, 72,984 for signing, and 114,992 for
+verification. These values are input checks for the reference extraction.
+
+The [existing exporter][export] already writes the six byte streams in
+separate files, with little-endian 32-bit words. Its packed-side counterpart
+must target `ShrincsGolf.Challenge.submission`. Extract a fresh reference
+from the approved image commit. The last [legacy checksum update][legacy]
+used `Signer.image`, the 72,816-byte signer. The current
+[`images2752`][current] uses `SignerLog.image` instead.
+
 [policy]: https://github.com/Layr-Labs/shrincs.golf/blob/1803805f94703c83f68110b5fda3eb326ce41557/verifier/check_submission.py
 [verify]: https://github.com/Layr-Labs/shrincs.golf/blob/1803805f94703c83f68110b5fda3eb326ce41557/verifier/verify.py#L173-L237
 [pin]: https://github.com/Layr-Labs/shrincs.golf/blob/1803805f94703c83f68110b5fda3eb326ce41557/verifier/setup_tools.sh
@@ -98,3 +114,8 @@ cone, and the manifest equality covers the candidate's definition hole.
 [parameters]: https://github.com/Layr-Labs/shrincs.golf/blob/1803805f94703c83f68110b5fda3eb326ce41557/ShrincsGolf/Parameters.lean#L85-L95
 [machine]: https://github.com/Layr-Labs/shrincs.golf/blob/1803805f94703c83f68110b5fda3eb326ce41557/ShrincsGolf/Riscv.lean#L20-L24
 [programs]: https://github.com/Layr-Labs/shrincs.golf/blob/1803805f94703c83f68110b5fda3eb326ce41557/ShrincsGolf/Programs.lean#L7-L16
+[checklist]: ../CHECKLIST.md
+[layout]: ../../src/Admission2752.lean
+[export]: ../../tools/export_images2752.lean
+[legacy]: https://github.com/bramcohen/shrincsplus-ring-golf/blob/20f7c28df/src/Images2752.lean#L13-L19
+[current]: ../../src/Images2752.lean
