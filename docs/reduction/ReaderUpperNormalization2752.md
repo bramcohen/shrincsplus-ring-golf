@@ -87,3 +87,45 @@ semantics still require the endpoint comparison above and the
 matching paid owner and acceptance fields at the installed winner.
 The existing build jobs check the earlier formal interfaces and
 cannot discharge those semantic equalities by themselves.
+
+## The fixed canonical-endpoint permutation
+
+This is the endpoint adapter of g6r7's ReaderChainNormalize2752 paper
+at ba2710f5b6b154c33a2bb4ab019b53755a0e4678 (#680). Use endpoints
+indexed by a layer in Fin 4, a tree in Fin (treesL l), a leaf in
+Fin (leaves l), and j in Fin 3. The class of its q_end is
+idxL l n i (18 + l % 2 + j) (stop l). In classify_chain the tree,
+leaf and column bounds remove the three modular reductions.
+The class predicate then holds by the layer, tree and leaf bounds,
+by the three column choices, and by stop l + 1 < widthL l c.
+
+In each layer its class has the form
+
+    start l + n * perTree l + i * perLeaf l + a_l + b_l * j.
+
+The constants for the last three terms are as follows.
+
+| Layer | perLeaf | a_l | b_l |
+| --- | ---: | ---: | ---: |
+| 0 | 1113 | 1006 | 53 |
+| 1 | 924 | 839 | 42 |
+| 2 | 1113 | 1006 | 53 |
+| 3 | 923 | 838 | 42 |
+
+For layer 3 the offset of any one of these columns includes the
+shorter column zero. In every row the last residual, at j = 2,
+is perLeaf l - 1. Thus these classes lie in the appropriate
+successive leaf, tree and layer intervals, and all are below total.
+Equality recovers the layer, tree and leaf by those intervals,
+then j by the positive factor b_l.
+
+For a query of one of the endpoint classes, swap the corresponding
+endpoint with the distinguished query of that class. Otherwise leave
+the query alone. The endpoints of each swap share a class, and both
+are in D. The class is therefore preserved under this coordinate
+map and the second application uses the identical swap. This is an
+involution. At an endpoint it returns the distinguished query, so
+precomposing the table N(h) with this map gives the required feedAt
+value at q_end. The map fixes message queries and cannot send an
+unframed coordinate into the message set, so this additional
+coordinate permutation also commutes with message splicing.
