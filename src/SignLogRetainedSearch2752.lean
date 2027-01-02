@@ -12,6 +12,8 @@ set_option maxHeartbeats 2400000
 open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64
 open Issue (ownerStop haltRun)
 open Issue.Opening (log_not_issued)
+open Alias29.U2752.LogCap (HasCounts)
+open SignerLog.Scan (Succeeds)
 variable {x : Paid} {d w z a b s i u : MachineState} {y : ℕ}
 
 theorem Live.Hit.selected (hit : Live.Hit x a b i)
@@ -23,19 +25,31 @@ theorem Live.Hit.selected (hit : Live.Hit x a b i)
   obtain ⟨C,_⟩ := view.writeTable eq paid launch head
   exact (C.records front keep).selected front launch keep
 
-theorem Launch.ownerSelected (launch : Launch x d w) (paid : PaidKept x)
-    (ready : nextReady x d w .ht0 y u)
-    (yes : (evalWithAnswerFn x.h (owner x.v x.r x.a x.p y)).2 = some ()) :
-    ∃ i, CapIssue.Arrived u x.h i ∧
-      CapIssue.SelectedAt x.entry x.h x.m (CapIssue.packetKey x.h x.roots) x.n i := by
-  obtain ⟨z,a,b,f,rows⟩ := firstSeeksWithRows launch ready
-  have tail := Live.pairedSeeksHit f rows launch (startupBanksOfPaid x).2
+/-- Use one owner pair for both the stopped driver and physical issuance. -/
+theorem ownerResultsOfPair (f : Front x d w y u z a b) (launch : Launch x d w)
+    (paid : PaidKept x) (ready : nextReady x d w .ht0 y u)
+    (tail : pairBudgetFor (Live.SuccessAt x a b) x.h x.p a b 666311421
+      (CYCLE_LIMIT - 33688580)) :
+    (finished x.h ownerStop (.leaf x.p) (model x y) ∧
+      ((evalWithAnswerFn x.h (owner x.v x.r x.a x.p y)).2 = some () →
+        Succeeds image x.h u (700000359+1)) ∧
+      ((evalWithAnswerFn x.h (owner x.v x.r x.a x.p y)).2 = none →
+        Miss u (haltRun x.h u).1 .owner (haltRun x.h u).2.steps 700000359 ∧
+        HasCounts (haltRun x.h u).1 ∧ BankFrom x.old (haltRun x.h u).1)) ∧
+    ((evalWithAnswerFn x.h (owner x.v x.r x.a x.p y)).2 = some () →
+      ∃ i, CapIssue.Arrived u x.h i ∧
+        CapIssue.SelectedAt x.entry x.h x.m (CapIssue.packetKey x.h x.roots) x.n i) := by
   obtain ⟨i,left,il⟩ := f.left
   obtain ⟨j,path,jl⟩ := f.permittedRun
   have room : 33688580 ≤ CYCLE_LIMIT := by decide
   have both := goodTrans x.h ownerStop (.leaf x.p) _ _ _ _ _ f.jump path
   have pair : pairBudgetFor (Live.SuccessAt x a b) x.h x.p z (model x y) 700000000 CYCLE_LIMIT :=
     tail.prepend left f.lower f.counts f.kept both (by omega) (by omega)
+  have counted : pairBudget x.h x.p z (model x y) 700000000 CYCLE_LIMIT :=
+    pair.mono (fun _ hit => hit.1)
+  refine ⟨ownerBodyFromPair (v := x.v) (r := x.r) (a := x.a) (p := x.p) (y := y)
+    f.pre f.frame f.table f.topBank counted, ?_⟩
+  intro yes
   obtain ⟨m,v,n,r,real,right,alt⟩ := pair
   rcases alt with ⟨success,_,_,_⟩ | ⟨k,l,_,cut,_,_,_,_,_,bound⟩
   · exact ⟨m,CapIssue.arrived_of_prefix (f.pre.trans real),success.2.selected f launch ready paid⟩
@@ -48,7 +62,17 @@ theorem Launch.ownerSelected (launch : Launch x d w) (paid : PaidKept x)
     rw [state,log_not_issued endState pc] at got
     contradiction
 
+theorem Launch.ownerSelected (launch : Launch x d w) (paid : PaidKept x)
+    (ready : nextReady x d w .ht0 y u)
+    (yes : (evalWithAnswerFn x.h (owner x.v x.r x.a x.p y)).2 = some ()) :
+    ∃ i, CapIssue.Arrived u x.h i ∧
+      CapIssue.SelectedAt x.entry x.h x.m (CapIssue.packetKey x.h x.roots) x.n i := by
+  obtain ⟨z,a,b,f,rows⟩ := firstSeeksWithRows launch ready
+  have tail := Live.pairedSeeksHit f rows launch (startupBanksOfPaid x).2
+  exact (ownerResultsOfPair f launch paid ready tail).2 yes
+
 #print axioms Live.Hit.selected
+#print axioms ownerResultsOfPair
 #print axioms Launch.ownerSelected
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

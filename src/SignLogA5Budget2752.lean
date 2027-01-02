@@ -213,6 +213,15 @@ def pairBudgetFor (P : MachineState → Prop) (h : Hash) (p : Place) (s t : Mach
 
 abbrev pairBudget := pairBudgetFor Typed
 
+theorem pairBudgetFor.mono {P Q : MachineState → Prop} {h : Hash} {p : Place}
+    {s t : MachineState} {L R : ℕ} (pair : pairBudgetFor P h p s t L R)
+    (map : ∀ u, P u → Q u) : pairBudgetFor Q h p s t L R := by
+  obtain ⟨u, w, i, j, left, right, outcome⟩ := pair
+  refine ⟨u, w, i, j, left, right, ?_⟩
+  rcases outcome with ⟨success, typed, cost, room⟩ | retry
+  · exact .inl ⟨map u success, typed, cost, room⟩
+  · exact .inr retry
+
 theorem pairBudgetFor.prepend {P : MachineState → Prop} {h : Hash} {p : Place} {s t a b : MachineState}
     {i j L R M N : ℕ} (tail : pairBudgetFor P h p a b L R)
     (left : Prefix image h ownerStop s a i) (fr : LowerFrame s a) (cf : countFrame s a) (kept : Kept s a)
@@ -243,5 +252,6 @@ theorem ownerBodyFromSeeks {x : Paid} {d w u s a b : MachineState} {y : ℕ}
     front.pre front.frame front.table front.topBank pair
 end
 
+#print axioms pairBudgetFor.mono
 #print axioms ownerBodyFromSeeks
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
