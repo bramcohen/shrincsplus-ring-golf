@@ -1,5 +1,6 @@
 import SignAdaptiveMoment2752
 import SignLogCapMomentScanFrozen2752
+import SignLogCapMomentSeedLive2752
 
 /-! FreshScanDomain2752. -/
 namespace Alias29.U2752.LogCap.Price
@@ -31,8 +32,6 @@ structure ScanInputs where
     EntryGap sk (Top.root Top.scanFull sk) m tree0 mark0 h
   step : ∀ m i, i < 2^25 → ∀ j h, (atMessage sk tree0 mark0 m).live i h = some j →
     StepGap sk (Top.root Top.scanFull sk) m tree0 mark0 h
-  seed : ∀ m i, i < 2^25 → ∀ j h, (atMessage sk tree0 mark0 m).live i h = some j →
-    SeedSeen sk (Top.root Top.scanFull sk) m tree0 mark0 i h
   stages : ∀ m i, i < 2^25 → ∀ j h, (atMessage sk tree0 mark0 m).live i h = some j →
     ∀ w, AtWidth sk (Top.root Top.scanFull sk) m tree0 mark0
       (scan_mem sk (baseDomain sk) m) i j h w
@@ -46,7 +45,7 @@ theorem scan_laws (x : ScanInputs sk tree0 mark0) (m : Message) :
   intro i hi j
   exact hfresh_installed sk m tree0 mark0 (scan_mem sk (baseDomain sk) m)
     i j (sign_cover sk m) (x.entry m i hi j) (x.step m i hi j)
-    (x.seed m i hi j) (x.stages m i hi j)
+    (fun g hl => seedSeen_on_live sk m tree0 mark0 i j g hl) (x.stages m i hi j)
 
 #print axioms scan_laws
 
