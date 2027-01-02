@@ -91,6 +91,20 @@ theorem OfferCreditClock.ordinal {l : Layer} {I : Inputs} {initial : ℕ}
   have charge := clock n o read
   omega
 
+/-- The physical credit at the ECALL determines the zero-based offer index. -/
+theorem OfferCreditClock.ecall_ordinal {l : Layer} {I : Inputs} {initial : ℕ}
+    {offers : List (NativeOffer l I)} (clock : OfferCreditClock initial offers)
+    {n : ℕ} {o : NativeOffer l I} (read : offers[n]? = some o)
+    (h : Hash) (env : Signer.Scan.Attached.Route.LowerCall.Environment l o.state)
+    (pos : 0 < slots o.state) :
+    ∃ u cycles, ShrincsGolfCandidate.M167_2832.Machine.Rv.Steps
+        SignerLog.image o.state 40 cycles u ∧
+      Alias29.U2752.Issued.QueryAt SignerLog.image o.packet u ∧
+      initial - (slots u + 1) = n := by
+  obtain ⟨u,cycles,run,ask,credit⟩ :=
+    SignerLog.Scan.Offers.root_ecall_credit h o.hit env pos
+  exact ⟨u,cycles,run,ask,by rw [credit]; exact clock.ordinal read⟩
+
 /-- The exact native search from the round entry to its offer. -/
 structure NativeOfferRound (l : Layer) (I : Inputs) (h : Hash) (H : Heap) where
   start : MachineState

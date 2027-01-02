@@ -112,6 +112,20 @@ theorem Called.packet_run (call : Called h s t) (base : s.getReg .x2 = 0x18d0) :
     · cases h <;> rfl
     · cases h <;> rfl
 
+private theorem packet_frame (h : Tree) (t : MachineState) (p : Word)
+    (away : p.toNat < 0x4000 ∨ 0x4060 ≤ p.toNat) :
+    (packet h t).getMem p = t.getMem p := by
+  apply Result.toState_getMem_frame
+  cases h <;> simp only [packed,pack1.res,pack2.res,pack3.res,List.mem_cons,List.not_mem_nil,or_false] <;>
+    rintro x (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;>
+    simp only [Addr.eval] <;> rintro rfl <;> exact absurd away (by decide)
+
+theorem count_packet (h : Tree) (t : MachineState) :
+    count (packet h t) = count t := by
+  change extractWord32 ((packet h t).getMem 0xb2010) 0 =
+    extractWord32 (t.getMem 0xb2010) 0
+  rw [packet_frame h t _ (by decide)]
+
 private theorem answer_frame (h : Tree) (t : MachineState) (a : BitVec 256) (p : Word)
     (away : p.toNat < 0x4000 ∨ 0x4060 ≤ p.toNat) :
     (answer h t a).getMem p = t.getMem p := by
@@ -121,10 +135,7 @@ private theorem answer_frame (h : Tree) (t : MachineState) (a : BitVec 256) (p :
     MachineState.getMem_setMem_ne (by rintro rfl; exact absurd away (by decide)),
     MachineState.getMem_setMem_ne (by rintro rfl; exact absurd away (by decide)),
     MachineState.getMem_setMem_ne (by rintro rfl; exact absurd away (by decide))]
-  apply Result.toState_getMem_frame
-  cases h <;> simp only [packed,pack1.res,pack2.res,pack3.res,List.mem_cons,List.not_mem_nil,or_false] <;>
-    rintro x (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;>
-    simp only [Addr.eval] <;> rintro rfl <;> exact absurd away (by decide)
+  exact packet_frame h t p away
 
 structure Answered (h : Tree) (s u : MachineState) (a : BitVec 256) : Prop where
   pc : u.pc = h.entry

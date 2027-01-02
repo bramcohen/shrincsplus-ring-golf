@@ -9,7 +9,9 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Attached (Layer resultPC)
 open Attached.Route.LowerCall (parent link)
-open Stores.UpperOffer (Tree Pair regs count code packetCode packet query answer Called Answered)
+open Stores.UpperOffer (Tree Pair regs count code packetCode packet query answer Called Answered
+  count_packet)
+open Alias29.U2752.Issued (QueryAt)
 open TargetStages (stop)
 open TargetStages.Issue (Prefix TracePrefix)
 set_option autoImplicit false
@@ -50,6 +52,24 @@ theorem setup (pc : s.pc = (parent l).base) (ctrl : s.getReg .x3 = 0xb2000)
   have a := (Walk.shorter l (before_old l) (before_new l) first pre le_rfl).1
   obtain ⟨b,q⟩ := Walk.shorter l (before_old l) (before_new l) ok run le_rfl
   exact ⟨t,(a.trans b).of_eq rfl cost.symm,combine quiet q,called⟩
+
+/-- At the HASH instruction the offer has already consumed one slot. -/
+theorem priced_enter_ecall (pc : s.pc = (parent l).base) (ctrl : s.getReg .x3 = 0xb2000)
+    (sp : s.getReg .x2 = 0x18d0) (pos : 0 < slots s) (pair : Pair (regs s)) :
+    ∃ u, Steps image s 39 39 u ∧ QueryAt image (query (parent l) s) u ∧
+      slots u + 1 = slots s := by
+  have more : count s ≠ 0 := by
+    intro zero
+    unfold slots at pos
+    rw [zero] at pos
+    exact absurd pos (by decide)
+  obtain ⟨t,pre,_,called⟩ := setup pc ctrl more pair
+  obtain ⟨pack,asked⟩ := called.packet_run sp
+  refine ⟨_,pre.trans pack,asked,?_⟩
+  unfold slots at pos ⊢
+  rw [count_packet,called.debit,BitVec.toNat_sub_of_le (show (1 : BitVec 32) ≤ count s from pos),
+    show (1 : BitVec 32).toNat = 1 from rfl]
+  omega
 
 theorem priced_enter (h : Hash) (pc : s.pc = (parent l).base) (ctrl : s.getReg .x3 = 0xb2000)
     (sp : s.getReg .x2 = 0x18d0) (more : count s ≠ 0) (pair : Pair (regs s)) :

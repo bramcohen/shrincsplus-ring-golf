@@ -6,6 +6,7 @@ import SignLogHeapResumeSeek2752
 callback witness through the synchronized comparison. -/
 namespace Alias29.U2752.SignerLog.Scan.Offers
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
 open Alias29.U2752.Signer.Scan
 open Attached (Layer resultPC)
 open Attached.Route.LowerCall (parent Preserved Environment Again slots)
@@ -15,6 +16,7 @@ open Uniform2752.CountScreen (layer)
 open Uniform2752.CountScreen.Draw (accept)
 open Alias29.U2752.LogHeap.Logical (Inputs Heap RootHit AtSeek Same Side
   query_congr query_eq again_seek)
+open Alias29.U2752.Issued (QueryAt)
 open TargetStages (stop)
 open TargetStages.Issue (Prefix TracePrefix)
 open TargetStages.Retry.A5 (BankFrame)
@@ -59,6 +61,25 @@ theorem rootAction (h : Hash) (hit : RootHit l I H s) (env : Environment l s)
   rw [query_congr (parent l) same] at tr
   exact ⟨u,t,1+k,same,pc,eu,more,p.trans path,q.trans tr,price,by omega,
     frame.trans keep,fun a lo hi => (banks a lo hi).trans (same.mem a),out⟩
+
+/-- The root hit reaches its offer ECALL after one jump and the callback setup. -/
+theorem root_ecall_credit (h : Hash) (hit : RootHit l I H s) (env : Environment l s)
+    (pos : 0 < slots s) :
+    ∃ u cycles, Steps image s 40 cycles u ∧ QueryAt image (query (parent l) s) u ∧
+      slots u + 1 = slots s := by
+  obtain ⟨v,jump,pc,rg,mem⟩ := hit.jump
+  have same : Same v s := ⟨rg,mem⟩
+  have credit : slots v = slots s := by
+    unfold slots count
+    rw [same.word32]
+  have snap : regs v = regs s := by unfold regs; simp only [rg]
+  obtain ⟨u,pre,ask,debit⟩ := priced_enter_ecall pc
+    ((rg _).trans hit.real.regs.control) ((rg _).trans env.state)
+    (by rw [credit]; exact pos) (by rw [snap]; exact hit.pair)
+  obtain ⟨path,trace⟩ := jump.sound h
+  obtain ⟨_,move⟩ := recover path trace
+  rw [query_congr (parent l) same] at ask
+  exact ⟨u,_,move.trans pre,ask,debit.trans credit⟩
 
 /-- The physical callback reports status one precisely for a screened draw at its carry. -/
 theorem screened_offer_status (l : Layer) (s : MachineState) (a : BitVec 256) :
