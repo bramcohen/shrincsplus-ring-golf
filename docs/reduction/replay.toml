@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3Rs26RoundTripAudit2752]
+note = "Carbon3Rs26RoundTripAudit2752.md"
+lines = [
+  "RA-49RS26 files=8 data_files=7 defs_verified=9 total_bits=681876 mismatches=0 forbidden_hits=0",
+  "RA-49Bytes raw_before=221791 raw_after=122648 raw_delta=-99143 s2_r3r1_before=154201 s2_r3r1_after=118682 s2_r3r1_delta=-35519",
+]
