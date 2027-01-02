@@ -211,3 +211,29 @@ at q. This is a direct local transfer, with premises on the
 same scheduled query. The stored-state proof supplies
 the membership and class for the execution's endpoint
 query and the three matching memory limbs.
+
+## HT3 block values after normalization
+
+The first-carry calculation in ReaderCanonicalTopTriples2752
+compares the normalized table with the machine hash on the
+HT3 traversal block. For a bank coordinate q in J_HT3, its
+packet class is one of htLeafFirst, htLeafAgain or htMerkle,
+all at layer 3 and tree 0. The chain catalogue clsK is none
+on each of these kinds. Both the upper undo and the endpoint
+swap therefore fix q.
+
+These kinds satisfy Physical.treeKind. By Physical.class_cell
+the low byte of the packet is 0 or 4. The low byte of a
+quarter query is 231. Thus the quarter permutation also fixes
+q. In particular normalizedShift at q equals the ordinary
+table at q, which equals its extension at q by bank membership.
+
+In the HT3 first-carry application the endpoint equality in
+ReaderCanonicalTopTriples2752 is exactly normalizedShift_endpoint
+at (3,0,i,j). The degree column 18 + 3 % 2 + j is 19 + j.
+Separately, agreement between the ordinary and machine hashes
+at an HT3 coordinate transfers to the normalized table by
+the preceding block identity. The machine agreement needs
+to hold only for coordinates called by the selected fullPass,
+as in paidBase_covers. A property of the ordinary hash on those
+calls and the top-leaf evaluation are still required.
