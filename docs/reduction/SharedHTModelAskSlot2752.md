@@ -40,6 +40,34 @@ identify a native packet or a physical site. The exact two-block
 offset is read directly from `RootModel.T`, `eL` and `eR` in
 `SignLogCapNondraw2752.lean`; no run-time or memory figure is claimed.
 
+For fixed completed words, the model also cannot ask the same packet
+at two different slots. `RootModel.always_fresh` excludes a repeated
+packet at any earlier slot. Given two slots, compare their indices;
+one is earlier unless the indices are equal. Applying freshness at
+the later slot proves equality. This is the injectivity needed to
+invert the completed model query schedule into a packet-to-slot map.
+The step is conditional on using the same completed word array for
+both requests. Matching that array to the physical execution is still
+the installed ordinal gap.
+
+Define `packetSlot` by choosing a slot whose `ask` equals a packet,
+if one exists. Slot uniqueness makes this choice equal to every slot
+that asks that packet. Conversely, a `some` slot returned by this map
+really asks its input packet, so two packets mapped to the same slot
+are equal. This supplies a fixed, injective packet-to-site map for the
+model schedule. Its option value is `none` on packets outside that
+schedule; the physical tip, join and root proof must show that every
+fresh read being priced is in the schedule.
+
+For the nondraw portion, combine this inverse with the cylinder
+trace: if every next unread physical packet lies in the domain and
+equals `M.ask j words` for some completed slot `j`, `packetSlot_at`
+tags it and `packetSlot_unique` supplies the static decoder's
+injectivity. The generic cylinder theorem then gives a complete
+fresh-call trace. This is a conditional adapter, not the missing
+physical packet comparison. Root offers use a separate draw site
+array and require their own packet-to-site inverse.
+
 In a replay under the completed catalogue, the physical tip
 header supplies the installed rank. For a double tip the earlier
 read already identified the scratch word, so the second packet
