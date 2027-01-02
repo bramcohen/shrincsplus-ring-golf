@@ -943,11 +943,11 @@ theorem stage3_slice_is_cylinder {α : Type} {top : OracleComp HashSpec α} {m :
     have hkind := (kindAt_fresh_iff s sk tree mark i (m, g) w).mpr hphys
     exact ⟨hkey, htr.trans hstar.2.1, hlive, hkind.1, hkind.2, hga⟩
 
-/-- **Theorem 2.3 (`post_setup_subcylinders`)**: partitioning a cylinder `Cyl S₀ v₀` by a
+/-- **Theorem 2.3 (`post_setup_subcylinders_of_prefix`)**: partitioning a cylinder `Cyl S₀ v₀` by a
 stopping time `tEntry` and its revealed prefix `transcriptBefore` yields exact coordinate
 sub-cylinders `Cyl (S₀ ∪ domTr tr_setup) v_pre` on which `runState` at `tEntry` is constant
 and the block difference decomposes as `≤ setup_s + (runBlocks tEnd - runBlocks tEntry)`. -/
-theorem post_setup_subcylinders {m : Message}
+theorem post_setup_subcylinders_of_prefix {m : Message}
     {S₀ : Finset D} {v₀ : S₀ → BitVec 256}
     (hcov : ∀ n g, n ≤ CYCLE_LIMIT → ∀ q ∈ readBefore s sk m n g, q ∈ D)
     (tStart tEntry tEnd : (D → BitVec 256) → Fin (CYCLE_LIMIT + 1))
@@ -957,7 +957,7 @@ theorem post_setup_subcylinders {m : Message}
     (hsetup_le : ∀ g, Cyl S₀ v₀ g →
       runBlocks s sk (m, g) (tEntry g).val - runBlocks s sk (m, g) (tStart g).val ≤ setup_s)
     (hstop_entry : ∀ g₁ g₂, Cyl S₀ v₀ g₁ → Cyl S₀ v₀ g₂ →
-      runAt s sk (m, g₁) (tEntry g₁).val = runAt s sk (m, g₂) (tEntry g₁).val →
+      (∀ k ≤ (tEntry g₁).val, runAt s sk (m, g₁) k = runAt s sk (m, g₂) k) →
       tEntry g₂ = tEntry g₁)
     {n_entry : Fin (CYCLE_LIMIT + 1)} {tr_setup : Tr D} {g₁ : D → BitVec 256}
     (hg₁ : Cyl S₀ v₀ g₁ ∧ tEntry g₁ = n_entry ∧
@@ -995,7 +995,10 @@ theorem post_setup_subcylinders {m : Message}
         exact hcyl ⟨q, Finset.mem_union_right _
           (by rw [htr₁, mem_domTr_transcriptBefore]; exact hq)⟩
       have hrr := runAt_and_readBefore_eq_of_agree s sk m (hcov _ g₁ hN) hagree le_rfl
-      have hte : tEntry g = tEntry g₁ := hstop_entry g₁ g hg₁.1 hc0 hrr.1.symm
+      have stopPrefix (k : ℕ) (hk : k ≤ (tEntry g₁).val) :
+          runAt s sk (m, g₁) k = runAt s sk (m, g) k :=
+        (runAt_and_readBefore_eq_of_agree s sk m (hcov _ g₁ hN) hagree hk).1.symm
+      have hte : tEntry g = tEntry g₁ := hstop_entry g₁ g hg₁.1 hc0 stopPrefix
       have htr : transcriptBefore s sk m (tEntry g).val g = tr_setup := by
         rw [hte, ← hg₁.2.2]
         funext q
@@ -1021,6 +1024,33 @@ theorem post_setup_subcylinders {m : Message}
     have hm2 := runBlocks_mono s sk (m, g) (htEnd_ge g hc0)
     have hsb := hsetup_le g hc0
     omega
+
+/-- The endpoint-based stopping premise implies the prefix-based one. -/
+theorem post_setup_subcylinders {m : Message}
+    {S₀ : Finset D} {v₀ : S₀ → BitVec 256}
+    (hcov : ∀ n g, n ≤ CYCLE_LIMIT → ∀ q ∈ readBefore s sk m n g, q ∈ D)
+    (tStart tEntry tEnd : (D → BitVec 256) → Fin (CYCLE_LIMIT + 1))
+    (setup_s : ℕ)
+    (htEntry_ge : ∀ g, Cyl S₀ v₀ g → (tStart g).val ≤ (tEntry g).val)
+    (htEnd_ge : ∀ g, Cyl S₀ v₀ g → (tEntry g).val ≤ (tEnd g).val)
+    (hsetup_le : ∀ g, Cyl S₀ v₀ g →
+      runBlocks s sk (m, g) (tEntry g).val - runBlocks s sk (m, g) (tStart g).val ≤ setup_s)
+    (hstop_entry : ∀ g₁ g₂, Cyl S₀ v₀ g₁ → Cyl S₀ v₀ g₂ →
+      runAt s sk (m, g₁) (tEntry g₁).val = runAt s sk (m, g₂) (tEntry g₁).val →
+      tEntry g₂ = tEntry g₁)
+    {n_entry : Fin (CYCLE_LIMIT + 1)} {tr_setup : Tr D} {g₁ : D → BitVec 256}
+    (hg₁ : Cyl S₀ v₀ g₁ ∧ tEntry g₁ = n_entry ∧
+      transcriptBefore s sk m (tEntry g₁).val g₁ = tr_setup) :
+    let S_pre := S₀ ∪ domTr tr_setup
+    let v_pre : S_pre → BitVec 256 := fun q => g₁ q.val
+    (∀ g, (Cyl S₀ v₀ g ∧ tEntry g = n_entry ∧
+        transcriptBefore s sk m (tEntry g).val g = tr_setup) ↔ Cyl S_pre v_pre g) ∧
+    (∀ g, Cyl S_pre v_pre g →
+      runState s sk (m, g) (tEntry g).val = runState s sk (m, g₁) (tEntry g₁).val ∧
+      runBlocks s sk (m, g) (tEnd g).val - runBlocks s sk (m, g) (tStart g).val ≤
+        setup_s + (runBlocks s sk (m, g) (tEnd g).val - runBlocks s sk (m, g) (tEntry g).val)) :=
+  post_setup_subcylinders_of_prefix s sk hcov tStart tEntry tEnd setup_s htEntry_ge htEnd_ge hsetup_le
+    (fun g₁ g₂ h₁ h₂ hprefix => hstop_entry g₁ g₂ h₁ h₂ (hprefix _ le_rfl)) hg₁
 
 /-! ## 3. Site-indexed adaptive exchange bijection `ordinalCoupleEquiv` -/
 
@@ -1316,6 +1346,7 @@ theorem expect_ordinal_coupled_le {Q I : Type}
 #print axioms fiber_is_cylinder_1
 #print axioms fiber_is_cylinder_2
 #print axioms stage3_slice_is_cylinder
+#print axioms post_setup_subcylinders_of_prefix
 #print axioms post_setup_subcylinders
 #print axioms ordinalCouple_active_eq
 #print axioms ordinalUncouple_ordinalCouple
