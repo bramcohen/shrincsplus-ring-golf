@@ -2546,17 +2546,17 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.6.2.u8"
-module = "ReaderRowCharges2752"
-theorem = "TBD-u8"
+module = "ReaderInstalledOpportunityBudget2752"
+theorem = "installed_grid_actual_budget"
 statement = "Fee alignment and pointwise budget: identify the opportunity bid fee sum with the actual tagged suffix fee and account for the first-state and padding charges; prove the replacement row budget including unusable rows."
 premises = ["R.13.6.1.u1", "R.14.2"]
 owner = "g6m42"
 est_days = 0.5
 note = "stage: approach; ref: Account.paid, ReaderFee.path_budget and PhysicalTag.fee_eq; est: est 3–4 hours; from UNITS post #629 comment 8300069143"
-sha = ""
+sha = "7f84fd33fd"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.6.2.u9"

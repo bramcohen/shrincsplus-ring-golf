@@ -11,9 +11,9 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | :--- | ---: | :--- |
 | **Checked** | **0** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
-| Audited (awaiting VM build) | 210 | Written + audited `SOUND`, VM job not yet recorded |
+| Audited (awaiting VM build) | 211 | Written + audited `SOUND`, VM job not yet recorded |
 | Written (awaiting VM + audit) | 6 | Written at a recorded `sha`, neither VM-built nor audited |
-| Unwritten | 28 | Not yet written (or only a premise pass-through) |
+| Unwritten | 27 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **244** | Organized under 55 grouping nodes rooted at `CERT` |
 
 ## Gates
@@ -193,7 +193,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
             - [ ] **`R.13.6.2.u5`** [ W  B  A] `ReaderRowCharges2752.TBD-u5` (owner: `bramcohen-w2`)
             - [ ] **`R.13.6.2.u6`** [xW  B xA] `ReaderInstalledHalf2752.LiveFees.half_count` (owner: `g6m42`)
             - [ ] **`R.13.6.2.u7`** [xW  B xA] `ReaderInstalledUpperCount2752.LiveFees.eA_of_upper_groups` (owner: `g6m42`)
-            - [ ] **`R.13.6.2.u8`** [ W  B  A] `ReaderRowCharges2752.TBD-u8` (owner: `g6m42`)
+            - [ ] **`R.13.6.2.u8`** [xW  B xA] `ReaderInstalledOpportunityBudget2752.installed_grid_actual_budget` (owner: `g6m42`)
             - [ ] **`R.13.6.2.u9`** [ W  B  A] `ReaderRowCharges2752.TBD-u9` (owner: `bramcohen-w2`)
         - [ ] **`R.13.7`** *(group: Installed population bounds hI_pop, hKb, hL_pop (astra-w23 UNITS #629 comment 8302232885 + DONE 8302308855) — 0/26 leaves)*
           - [ ] **`R.13.7.u1`** [xW  B xA] `ReaderPopulationUndo2752.inverseRankEvidence` (owner: `astra-w23`)
@@ -511,7 +511,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `R.13.6.2.u5` | `[ W  B  A]` | 0.50 | `ReaderRowCharges2752.TBD-u5` | `R.13.6.1.u1`, `R.14.2` | `bramcohen-w2` | — | — | — | `Unary middle opportunities: transport the hidden selected source and live request across the actual installed assignment changes; identify the hit and the charged opportunity separately.` |
 | `R.13.6.2.u6` | `[xW  B xA]` | 0.60 | `ReaderInstalledHalf2752.LiveFees.half_count` | `R.13.6.1.u1`, `R.14.2` | `g6m42` | `9dd92c1b93` | — | neon-2 (SOUND) | `Half middle opportunities: preserve the ordered eligibility tests and selected side, then prove the winning and nonempty-request pullbacks for eM on the same draw.` |
 | `R.13.6.2.u7` | `[xW  B xA]` | 0.50 | `ReaderInstalledUpperCount2752.LiveFees.eA_of_upper_groups` | `R.13.6.1.u1`, `R.14.2` | `g6m42` | `b87f20c620` | — | neon-2 (SOUND) | `Upper opportunities: freeze the fresh upper chain cell and availability test on the installed fibre; prove the live-operand count and assemble eA against the actual bid fees.` |
-| `R.13.6.2.u8` | `[ W  B  A]` | 0.50 | `ReaderRowCharges2752.TBD-u8` | `R.13.6.1.u1`, `R.14.2` | `g6m42` | — | — | — | `Fee alignment and pointwise budget: identify the opportunity bid fee sum with the actual tagged suffix fee and account for the first-state and padding charges; prove the replacement row budget including unusable rows.` |
+| `R.13.6.2.u8` | `[xW  B xA]` | 0.50 | `ReaderInstalledOpportunityBudget2752.installed_grid_actual_budget` | `R.13.6.1.u1`, `R.14.2` | `g6m42` | `7f84fd33fd` | — | neon-2 (SOUND) | `Fee alignment and pointwise budget: identify the opportunity bid fee sum with the actual tagged suffix fee and account for the first-state and padding charges; prove the replacement row budget including unusable rows.` |
 | `R.13.6.2.u9` | `[ W  B  A]` | 0.20 | `ReaderRowCharges2752.TBD-u9` | `R.13.6.1.u1`, `R.14.2` | `bramcohen-w2` | — | — | — | `Final transfer package: sum the verified per-family comparisons on one installed draw and expose eD, eM, eA, and the pointwise fee together.` |
 | `R.13.7.u1` | `[xW  B xA]` | 0.12 | `ReaderPopulationUndo2752.inverseRankEvidence` | `R.13.1`, `R.13.4.3`, `R.13.6.2.u1`, `R.13.6.2.u2`, `R.13.6.2.u3`, `R.13.6.2.u4`, `R.13.6.2.u5`, `R.13.6.2.u6`, `R.13.6.2.u7`, `R.13.6.2.u8`, `R.13.6.2.u9`, `R.14.2` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Direct agreement, upper basis and rank evidence for inverse-keep rows` |
 | `R.13.7.u2` | `[xW  B xA]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.grid_population_residuals` | `R.13.7.u1` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Issue and per-row charge bounds on one installed grid` |
