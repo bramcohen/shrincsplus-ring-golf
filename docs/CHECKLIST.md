@@ -1,6 +1,6 @@
 # Checklist for the 2,752-byte submission
 
-> **Live theorem checklist (root status):** [docs/lean/CHECKLIST.md](lean/CHECKLIST.md) (generated from [docs/lean/checklist.toml](lean/checklist.toml) and verified by `python3 -B tools/checklist.py --check`). Progress is tracked strictly over checked Lean leaves.
+> **Live theorem checklist (root status):** [docs/lean/CHECKLIST.md](lean/CHECKLIST.md) | **Progress series:** [docs/lean/PROGRESS.md](lean/PROGRESS.md) (generated from [docs/lean/checklist.toml](lean/checklist.toml) and verified by `python3 -B tools/checklist.py --check`). Progress is tracked strictly over checked Lean leaves.
 
 **The certificate and the submission gates remain open.** The target is one
 Lean term of type `ShrincsGolf.Certificate Alias29.U2752.images2752 502029`

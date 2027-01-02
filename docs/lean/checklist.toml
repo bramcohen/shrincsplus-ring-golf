@@ -14,7 +14,7 @@
 version = "stage-ii-v3"
 root = "CERT"
 base_commit = "392d492523"
-auditors = ["opus-b1", "opus-g1", "opus-e1", "neon-3", "astra-w19", "bramcohen-w8", "astra-w22", "Codex Cedar", "Codex-Gates", "g6r7"]
+auditors = ["opus-b1", "opus-g1", "opus-e1", "neon-3", "astra-w19", "bramcohen-w8", "astra-w22", "astra-w20", "neon-1", "astra-w17", "carbon-1", "carbon-2", "carbon-3", "neon-2", "Codex Cedar", "Codex-Gates", "g6r7"]
 
 # ============================================================================
 # GATES (separate short list with measured pass/fail criteria)
@@ -23,35 +23,35 @@ auditors = ["opus-b1", "opus-g1", "opus-e1", "neon-3", "astra-w19", "bramcohen-w
 [[gate]]
 id = "GATE.size"
 criterion = "Packaged submission tarball <= 33,554,432 B (32.000 MiB)"
-measured = "neon-3 full-scope central 34.99 MiB at 7d3387c6bf (+2.99 MiB); TrimBlockTree cf50b76c7c pending; public agent on issue #553 re-measuring"
-owner = "neon-3"
+measured = "Full-scope midpoint 40,759,313 B (7,204,881 B over) from actual #623 package at packer v13 39,659,039 B / 582 entries + thin reader 260,540 B + remaining-input reserve 839,734 B (worker-w22 table, #629 comment 8296159457). Conditional closing set (five provider cuts + front + Lag/Warm/Deck + Alt stopped signer) 156,084 B inside at midpoint; RP-1 cut measured -646,974 B (worker-w17)."
+owner = "g6elm"
 status = "FAIL"
 
 [[gate]]
 id = "GATE.files"
 criterion = "Packaged submission file count <= 1,000 files"
-measured = "493 / 1,000 entries on int3 (pack2752 v4); public agent on issue #553 re-measuring"
+measured = "452 / 1,000 entries (Codex Package Audit #560 with pinned venue checker at packer head a5fa905a93)"
 owner = "neon-3"
 status = "PASS"
 
 [[gate]]
 id = "GATE.time"
 criterion = "Full clean Linux build <= 34,500 s wall on 2 CPUs (budget under 36,000 s cap)"
-measured = "RISK: latestandalone2 (0f2ed543ee) hit 3,600 s timeout on all 16 FastEndBookSlice00-15 modules; neon-2 investigating"
+measured = "Codex-554 RT-11 ledger (PR #633): 10,386 / 11,006 / 14,208 s low/median/upper two-slot + replay proxy on macOS CPU, before export, comparator and venue conversion; venue-converted full-scope figure requested on #554."
 owner = "primary"
 status = "FAIL"
 
 [[gate]]
 id = "GATE.memory"
 criterion = "Peak <= 24 GiB for whole build with lake running 2 jobs (each module <= 11 GiB on Linux)"
-measured = "RISK: six current modules over 11 GiB (astra-w17 list); splits assigned to astra-w17 and Amine"
+measured = "RISK: six current modules over 11 GiB (astra-w17 list); carbon-1 RL-25 @ ab7efdd562 split ChainRim At0/At10 + SieveBinsData5 (<7.8 GiB est.), RL-39 @ 210540f5ab split FinalPProductEventsV2/FullLowShape4-5/LatestWide into 18 modules (<7.5 GiB est.), and RL-38 @ 633a2fa093 replaced all 21 maxHeartbeats 0 in FastEndSparse9_2752 & FastEndBookSlice00..19 with finite 4000000 Memory probes for RS-72, PairedHighQ, ChainRimBins and MinimalTable compactions pending rebase onto bundle E 1aac672a7d."
 owner = "primary"
 status = "FAIL"
 
 [[gate]]
 id = "GATE.axioms"
 criterion = "Zero sorryAx, zero forbidden keywords (incl. comments), only standard axioms (propext, Classical.choice, Quot.sound), and skipKernelTC verified off at packaging"
-measured = "RISK: shrincs_block (236 modules) has skipKernelTC=true in packer; neon-3 measuring cost of keeping kernel on; venue-recheck question on #554"
+measured = "ZERO forbidden keywords across all 15,442 closure files (pending VM probes + bundle merge): RT-08 (d18d473570, 0 skipKernelTC/debug.byAsSorry), RL-26 (f758d97a12, 0 sorry/syntax/admit), RL-37 (418f7b5929, 14/14 macros cleared), RS-01 (3281dac22a, 0 implemented_by + 0 Alias29RvTactic elab), RL-36 (7f43e7d91e, 9/9 ChainWarmProofTrace* elabs -> eval%), RL-35 (276217032f, 13/13 ChainRadiusProofJoint*22 + Host elabs -> eval%), RL-50 (worker-n1 DONE: eliminated pack2752 S2 skipKernelTC bypass insertions), pack2752 v6 RA-48 clean (8563cb19bc) (#554)"
 owner = "opus-b1"
 status = "FAIL"
 
@@ -66,8 +66,8 @@ children = ["CERT.1", "CERT.2", "CERT.3", "CERT.4", "CERT.5", "CERT.6", "CERT.7"
 
 [[group]]
 id = "CERT.2"
-title = "Certificate.completeness (SignLogCompleteRows2752)"
-children = ["CERT.2.1", "CERT.2.2", "CERT.2.3", "CERT.2.4", "CERT.2.5", "CERT.2.ASM"]
+title = "Certificate.completeness (installed capped path)"
+children = ["CERT.2.1", "CERT.2.2", "CERT.2.3", "CERT.2.ASM"]
 
 [[group]]
 id = "CERT.2.3"
@@ -254,14 +254,230 @@ children = ["H.4.1", "H.4.ASM"]
 
 # --- Certificate top-level & main-branch fields ---
 
-[[leaf]]
+[[group]]
 id = "CERT.ASM"
+title = "CERT assembly: ∃ C, ShrincsGolf.Certificate Alias29.U2752.images2752 C (g6m42 UNITS #629 comment 8300055127)"
+children = ["CERT.ASM.u1", "CERT.ASM.u2", "CERT.ASM.u3", "CERT.ASM.u4", "CERT.ASM.u5", "CERT.ASM.u6", "CERT.ASM.u7", "CERT.ASM.u8", "CERT.ASM.u9", "CERT.ASM.u10", "CERT.ASM.u11", "CERT.ASM.u12", "CERT.ASM.u13", "CERT.ASM.u14", "CERT.ASM.u15", "CERT.ASM.u16"]
+
+[[leaf]]
+id = "CERT.ASM.u1"
 module = "Uniform2752Certificate2752"
 theorem = "images2752_certificate"
-statement = "CERT assembly: ∃ C, ShrincsGolf.Certificate Alias29.U2752.images2752 C"
+statement = "Assemble admission, completeness, price, verification, security and termination in images2752_certificate"
 premises = ["CERT.1", "CERT.2.ASM", "CERT.3.ASM", "CERT.4", "CERT.5", "CERT.6", "CERT.7.ASM", "CERT.8.ASM"]
-owner = "primary"
+owner = "g6m42"
+est_days = 0.125
+note = "stage: Lean written; ref: #623 67b2aa14f; est: 1 h; from UNITS post #629 comment 8300055127"
+sha = "a3de52810c"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.ASM.u2"
+module = "Uniform2752CertificateLow"
+theorem = "certificate_of_final_rows"
+statement = "Bind final low rows and terminal rate in certificate_of_final_rows"
+premises = ["CERT.1", "CERT.2.ASM", "CERT.3.ASM", "CERT.4", "CERT.5", "CERT.6", "CERT.7.ASM", "CERT.8.ASM"]
+owner = "g6m42"
+est_days = 0.125
+note = "stage: Lean written; ref: Uniform2752CertificateLow at #623; est: 1 h; from UNITS post #629 comment 8300055127"
+sha = "a3de52810c"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.ASM.u3"
+module = "Uniform2752CertificateJoint"
+theorem = "certificate_joint"
+statement = "Bind all 75 pair bounds in certificate_pairs and certificate_joint"
+premises = ["CERT.1", "CERT.2.ASM", "CERT.3.ASM", "CERT.4", "CERT.5", "CERT.6", "CERT.7.ASM", "CERT.8.ASM"]
+owner = "g6m42"
+est_days = 0.125
+note = "stage: Lean written; ref: Uniform2752CertificateJoint at #623; est: 1 h; from UNITS post #629 comment 8300055127"
+sha = "a3de52810c"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.ASM.u4"
+module = "Uniform2752CertificateReduced"
+theorem = "certificate_reduced"
+statement = "Bind installed_owner_walk and installed_walk_termination in certificate_reduced"
+premises = ["CERT.8.ASM"]
+owner = "g6m42"
+est_days = 0.125
+note = "stage: Lean written; ref: 27a27266f; est: 1 h; from UNITS post #629 comment 8300055127"
+sha = "a3de52810c"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.ASM.u5"
+module = "Uniform2752CertificateReduced"
+theorem = "price_of_reached"
+statement = "Convert reached live estimates to the installed price in price_of_reached"
+premises = ["CERT.3.ASM"]
+owner = "g6m42"
+est_days = 0.125
+note = "stage: Lean written; ref: 27a27266f; est: 1 h; from UNITS post #629 comment 8300055127"
+sha = "a3de52810c"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.ASM.u6"
+module = "SignLogCapMomentCertificateGaps2752"
+theorem = "certificate_gaps_of_calls"
+statement = "Instantiate ReachedEstimates.gaps with EntryGap and StepGap on certificate_domain"
+premises = ["CERT.3.2.6.0.u1", "CERT.3.2.6.0.u2", "CERT.3.2.6.0.u3", "CERT.3.2.6.0.u4", "CERT.3.2.7.0.u1", "CERT.3.2.7.0.u2", "CERT.3.2.7.0.u3", "CERT.3.2.7.0.u4", "CERT.3.2.7.0.u5", "CERT.3.2.7.0.u6", "CERT.3.2.7.0.u7", "CERT.3.2.7.0.u8", "CERT.3.2.7.0.u9", "CERT.3.2.7.U.u1", "CERT.3.2.7.U.u2", "CERT.3.2.7.U.u3", "CERT.3.2.7.U.u4", "CERT.3.2.7.U.u5", "CERT.3.2.7.U.u6"]
+owner = "g6m42"
 est_days = 0.25
+note = "stage: approach; ref: CERT.3.2.6.0, .7.0, .7.U; est: 2 h; from UNITS post #629 comment 8300055127"
+sha = "96b24084f0"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.ASM.u7"
+module = "SignLogCapMomentCertificateClasses2752"
+theorem = "width_of_occupied"
+statement = "Instantiate ReachedEstimates.stages at the actual scan query with LiveWidth"
+premises = ["CERT.3.2.ASM"]
+owner = "g6m42"
+est_days = 0.25
+note = "stage: approach; ref: CERT.3.2; est: 2 h; from UNITS post #629 comment 8300055127"
+sha = "96b24084f0"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.ASM.u8"
+module = "Uniform2752CertificateReached"
+theorem = "reached_of_classes"
+statement = "Bind ReachedInputs for shared stops in ReachedEstimates.reached and assemble the per-key record"
+premises = ["CERT.3.2.ASM"]
+owner = "g6m42"
+est_days = 0.25
+note = "stage: approach; ref: CERT.3.2; est: 2 h; from UNITS post #629 comment 8300055127"
+sha = "96b24084f0"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.ASM.u9"
+module = "ReaderScalarGrid2752"
+theorem = "scalar_grid_count_mean_paths"
+statement = "Prove the scalar grid count, mean and paths"
+premises = ["CERT.7.ASM"]
+owner = "g6m42"
+est_days = 0.05
+note = "stage: built; ref: #663 0130fa58c; est: 0 h; from UNITS post #629 comment 8300055127"
+sha = "0130fa58c0"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.ASM.u10"
+module = "Uniform2752ReaderScalarGrid"
+theorem = "paidBounds"
+statement = "Specialize the grid and lost-mass bound to the constant fee in paidBounds"
+premises = ["CERT.ASM.u9"]
+owner = "g6m42"
+est_days = 0.125
+note = "stage: Lean written; ref: local Uniform2752ReaderScalarGrid; est: 1 h; from UNITS post #629 comment 8300055127"
+sha = "83565c01fa"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.ASM.u11"
+module = "Uniform2752ReaderEmptyRows"
+theorem = "empty_and_allUsable"
+statement = "Supply empty failure rows and usable masks"
+premises = ["CERT.ASM.u10"]
+owner = "g6m42"
+est_days = 0.125
+note = "stage: Lean written; ref: local Uniform2752ReaderEmptyRows; est: 1 h; from UNITS post #629 comment 8300055127"
+sha = "83565c01fa"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.ASM.u12"
+module = "Uniform2752ReaderEmptyInputs"
+theorem = "Empty.ofPanel"
+statement = "Package the singleton draw, physical records and tag law as ReaderInputs under panel payment"
+premises = ["CERT.ASM.u11"]
+owner = "g6m42"
+est_days = 0.25
+note = "stage: Lean written; ref: local Uniform2752ReaderEmptyInputs.ofPanel; est: 2 h; from UNITS post #629 comment 8300055127"
+sha = "83565c01fa"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.ASM.u13"
+module = "Uniform2752CertificatePanelChoice"
+theorem = "nonempty_reader_inputs"
+statement = "Instantiate a paid panel at the installed score and discharge Nonempty ReaderInputs"
+premises = ["CERT.ASM.u12", "CERT.7.ASM"]
+owner = "g6m42"
+est_days = 0.375
+note = "stage: approach, no closed payment yet; ref: R.12-14, CERT.7.ASM; est: 3 h after payment; from UNITS post #629 comment 8300055127"
+sha = "e4178b981e"
+job = ""
+auditor = "neon-1"
+verdict = ""
+
+[[leaf]]
+id = "CERT.ASM.u14"
+module = "Uniform2752CertificateSources"
+theorem = "certificate_sources"
+statement = "Bind one place/menu per load and all selected SourceCheck proofs into CertificateSources"
+premises = ["CERT.ASM.u3"]
+owner = "g6m42"
+est_days = 0.375
+note = "stage: approach, no unconditional supplier located; ref: L.3.2, CertificateInputs2752.md; est: 3 h after supplier; from UNITS post #629 comment 8300055127"
+sha = "96b24084f0"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.ASM.u15"
+module = "Uniform2752CertificateReduced"
+theorem = "images2752_certificate_closed"
+statement = "Apply certificate_reduced without arguments left open and package ∃ C at 502029"
+premises = ["CERT.ASM.u1", "CERT.ASM.u2", "CERT.ASM.u3", "CERT.ASM.u4", "CERT.ASM.u5", "CERT.ASM.u6", "CERT.ASM.u7", "CERT.ASM.u8", "CERT.ASM.u13", "CERT.ASM.u14"]
+owner = "g6m42"
+est_days = 0.125
+note = "stage: approach; ref: Uniform2752CertificateReduced; est: 1 h; from UNITS post #629 comment 8300055127"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.ASM.u16"
+module = "Uniform2752CertificateReduced"
+theorem = "full_table_build_and_axiom_audit"
+statement = "Full-table build of the closed root and axiom audit"
+premises = ["CERT.ASM.u15"]
+owner = "g6m42"
+est_days = 0.25
+note = "stage: approach; ref: tools/build.py and #print axioms; est: 2 h; from UNITS post #629 comment 8300055127"
 sha = ""
 job = ""
 auditor = ""
@@ -271,7 +487,7 @@ verdict = ""
 id = "CERT.1"
 module = "Images2752"
 theorem = "images2752_admission"
-statement = "Alias29.U2752.images2752.Admission"
+statement = "Alias29.U2752.images2752.Admission (SOUND: astra-w19, neon-2)"
 premises = []
 owner = "main"
 est_days = 0.25
@@ -284,55 +500,55 @@ verdict = "SOUND"
 id = "CERT.4"
 module = "VerifierLimits2752"
 theorem = "limits_proved"
-statement = "Alias29.U2752.images2752.VerificationCycles 502029 (via VerifierLimits2752.limits_proved, unconditional for any kg sg)"
+statement = "Alias29.U2752.images2752.VerificationCycles 502029 (via VerifierLimits2752.limits_proved, unconditional for any kg sg; SOUND: bramcohen-w8, astra-w17, astra-w22, neon-1, astra-w20)"
 premises = []
 owner = "main"
 est_days = 0.25
 sha = "392d492523"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "bramcohen-w8"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.5"
 module = "VerifierLimits2752"
 theorem = "limits_proved"
-statement = "502029 <= Alias29.U2752.images2752.sizes.signature * ShrincsGolf.VERIFICATION_CYCLES_PER_BYTE (via VerifierLimits2752.limits_proved)"
+statement = "502029 <= Alias29.U2752.images2752.sizes.signature * ShrincsGolf.VERIFICATION_CYCLES_PER_BYTE (via VerifierLimits2752.limits_proved; SOUND: bramcohen-w8, astra-w17, astra-w22, neon-1, astra-w20)"
 premises = []
 owner = "main"
 est_days = 0.25
 sha = "392d492523"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "bramcohen-w8"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.6"
 module = "VerifierLimits2752"
 theorem = "limits_proved"
-statement = "Alias29.U2752.images2752.VerificationCompressionLimit (via VerifierLimits2752.limits_proved)"
+statement = "Alias29.U2752.images2752.VerificationCompressionLimit (via VerifierLimits2752.limits_proved; SOUND: bramcohen-w8, astra-w17, astra-w22, neon-1, astra-w20)"
 premises = []
 owner = "main"
 est_days = 0.25
 sha = "392d492523"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "bramcohen-w8"
+verdict = "SOUND"
 
 # --- CERT.2: Completeness leaves ---
 
 [[leaf]]
 id = "CERT.2.1"
-module = "Top2752KeygenTie"
+module = "Top2752KeygenTieBudget"
 theorem = "keygen_tie_and_budget"
-statement = "∃ b, b.bound < CYCLE_LIMIT ∧ (∀ sk, ∃ T : KeygenTie.Tie sk, KeygenTie.budgetOf T = b ∧ T.mL + (T.mP + (T.mK + T.mR)) ≤ 130 * (T.BL + T.BP + T.BR) + (T.XL + T.XP + T.XR + T.XK))"
+statement = "∃ b, b.bound < CYCLE_LIMIT ∧ (∀ sk, ∃ T : KeygenTie.Tie sk, KeygenTie.budgetOf T = b ∧ T.mL + (T.mP + (T.mK + T.mR)) ≤ 130 * (T.BL + T.BP + T.BR) + (T.XL + T.XP + T.XR + T.XK)) (astra-w20 @ 9dae67435a on bundle-0101e; SOUND: neon-2)"
 premises = []
 owner = "astra-w20"
 est_days = 1.0
-sha = ""
+sha = "9dae67435a"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.2.2"
@@ -340,12 +556,12 @@ module = "Uniform2752KeyFailure"
 theorem = "keygen_empty_root_witness"
 statement = "∀ sk, ∃ (D : Finset Query) (x : ∀ j : Site, Draw (D → BitVec 256) j), footprint (liftM (KeygenTie.plan.lost sk)) ⊆ D ∧ (∀ g, evalWithAnswerFn (extend D ∅ g) (KeygenTie.plan.tree sk) = none → EmptyRoot x g)"
 premises = ["CERT.2.1"]
-owner = ""
+owner = "astra-w22"
 est_days = 1.0
-sha = ""
+sha = "dedf8776f6"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "astra-w19"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.2.3.1"
@@ -353,12 +569,12 @@ module = "SignLogComplete2752"
 theorem = "issued_wire_and_accepts"
 statement = "Concrete Issued.Wire images2752.sizes.signature Salt Body, query : Message → Salt → Query, and accepts predicate"
 premises = []
-owner = ""
+owner = "astra-w22"
 est_days = 0.5
-sha = ""
+sha = "dedf8776f6"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "astra-w19"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.2.3.2"
@@ -366,12 +582,12 @@ module = "SignLogComplete2752"
 theorem = "issued_signing_sound"
 statement = "∀ h sk m pk, (evalWithAnswerFn h (images2752.run .keygen sk)).output = some pk → Issued.Signing images2752 wire h sk m (query m) (accepts h m pk) fuel slots"
 premises = ["CERT.2.3.1"]
-owner = ""
+owner = "astra-w22"
 est_days = 1.0
-sha = ""
+sha = "dedf8776f6"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "astra-w19"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.2.3.3"
@@ -379,51 +595,29 @@ module = "SignLogComplete2752"
 theorem = "issued_verify_sound"
 statement = "∀ h m pk, Issued.Verify images2752 wire h m pk (query m) (accepts h m pk)"
 premises = ["CERT.2.3.1"]
-owner = ""
+owner = "astra-w22"
 est_days = 1.0
-sha = ""
+sha = "dedf8776f6"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "astra-w19"
+verdict = "SOUND"
 
-[[leaf]]
-id = "CERT.2.4"
-module = "SignLogMarkTail2752"
-theorem = "target_stages_has_rows"
-statement = "∀ sk m μ, SignerLog.Scan.TargetStages.HasRows sk m μ"
-premises = []
-owner = ""
-est_days = 1.0
-sha = ""
-job = ""
-auditor = ""
-verdict = ""
-
-[[leaf]]
-id = "CERT.2.5"
-module = "SignLogMarkTail2752"
-theorem = "target_stages_actual_cover"
-statement = "∀ sk m, SignerLog.Scan.TargetStages.ActualCover sk m"
-premises = []
-owner = ""
-est_days = 1.0
-sha = ""
-job = ""
-auditor = ""
-verdict = ""
+# Note: legacy uncapped leaves CERT.2.4 (HasRows) and CERT.2.5 (ActualCover — FALSE, witness in
+# SignLogFixedCover2752.md) were dropped from the dependency path per SignLogCappedCrosswalk2752.md
+# in favor of the installed capped-rows completeness path images2752_complete_capped.
 
 [[leaf]]
 id = "CERT.2.ASM"
-module = "SignLogCompleteRows2752"
-theorem = "images2752_complete_rows"
-statement = "CERT.2 assembly: Alias29.U2752.images2752.Completeness via images2752_complete_rows"
-premises = ["CERT.2.1", "CERT.2.2", "CERT.2.3.2", "CERT.2.3.3", "CERT.2.4", "CERT.2.5"]
-owner = ""
+module = "SignLogOwnerComplete2752"
+theorem = "images2752_complete_capped"
+statement = "CERT.2 assembly: Alias29.U2752.images2752.Completeness via installed capped-rows path images2752_complete_capped (SignLogCappedCrosswalk2752.md; AssemblyInterfaces2752.md: FITS; 5e2577d36a & 7a48330966; SOUND by astra-w19, neon-1, astra-w20, astra-w17, opus-e1, neon-3, carbon-3, neon-2)"
+premises = ["CERT.2.1", "CERT.2.2", "CERT.2.3.2", "CERT.2.3.3"]
+owner = "astra-w22"
 est_days = 0.5
-sha = ""
+sha = "7a48330966"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "astra-w19"
+verdict = "SOUND"
 
 # --- CERT.3: CompressionBudgets leaves ---
 
@@ -461,7 +655,7 @@ verdict = "SOUND"
 id = "CERT.3.2.1"
 module = "SignLogCapMoment2752"
 theorem = "continuation_room_and_rate"
-statement = "(20324 : ℝ) ≤ value2752 ∧ lower_rate ∧ tree_rate (census 7.8.1-7.8.2)"
+statement = "(20324 : ℝ) ≤ value2752 ∧ lower_rate ∧ tree_rate (census 7.8.1-7.8.2; SOUND: neon-3, neon-2)"
 premises = []
 owner = "neon-1"
 est_days = 0.5
@@ -488,7 +682,7 @@ id = "CERT.3.2.3"
 module = "SignLogCapMomentStageLaws2752"
 theorem = "stage_laws_and_sheet_inner"
 statement = "Stage recurrence fiber law, width_affine_cap, ownerCost/ht0/ht1_sheetInner, skip_of_unread (census 7.8.5 / 7.8.5.5; M-1 lift SignLogCapMomentLift2752 SOUND by opus-e1 @ 2b597bf710, consumes hfresh_w)"
-premises = ["CERT.3.2.2", "CERT.3.2.6.0", "CERT.3.2.R"]
+premises = ["CERT.3.2.2", "CERT.3.2.6.0.u1", "CERT.3.2.6.0.u2", "CERT.3.2.6.0.u3", "CERT.3.2.6.0.u4", "CERT.3.2.R"]
 owner = "neon-1"
 est_days = 1.0
 sha = "2b597bf710"
@@ -514,7 +708,7 @@ id = "CERT.3.2.5"
 module = "SignLogCapMomentReplay2752"
 theorem = "shared_of_unread"
 statement = "Replay stratum witness and shared_of_unread moment transfer (census 7.8.6; M-1 lift SignLogCapMomentLift2752 SOUND by opus-e1 @ 2b597bf710, consumes hshared_s)"
-premises = ["CERT.3.2.3", "CERT.3.2.4", "CERT.3.2.7.0"]
+premises = ["CERT.3.2.3", "CERT.3.2.4", "CERT.3.2.7.0.u1", "CERT.3.2.7.0.u2", "CERT.3.2.7.0.u3", "CERT.3.2.7.0.u4", "CERT.3.2.7.0.u5", "CERT.3.2.7.0.u6", "CERT.3.2.7.0.u7", "CERT.3.2.7.0.u8", "CERT.3.2.7.0.u9"]
 owner = "neon-1"
 est_days = 1.0
 sha = "2b597bf710"
@@ -522,70 +716,118 @@ job = ""
 auditor = "opus-e1"
 verdict = "SOUND"
 
-[[leaf]]
+[[group]]
 id = "CERT.3.2.6.0"
+title = "sheet15Flow bridge, hfresh_w_concrete (neon-1 UNITS #629 comment 8301007268; Lead handed off to worker-w17)"
+children = ["CERT.3.2.6.0.u1", "CERT.3.2.6.0.u2", "CERT.3.2.6.0.u3", "CERT.3.2.6.0.u4"]
+
+[[leaf]]
+id = "CERT.3.2.6.0.u1"
+module = "SignLogCapMomentFreshConcrete2752"
+theorem = "costHT2_HT1_HT0_const"
+statement = "Fix astra-w20 Lean tactic defect in costHT2_const, costHT2_HT1_const, costHT2_HT1_HT0_const (per-hypothesis rw [← hts] at htrs)"
+premises = ["CERT.3.2.1", "CERT.3.2.K", "CERT.3.2.CH", "CERT.3.2.6.S", "CERT.3.2.6.1", "CERT.3.2.6.2", "CERT.3.2.6.3", "CERT.3.2.6.4"]
+owner = "opus-b1"
+est_days = 0.05
+note = "stage: Lean written (merged into bundle-0101e @ 1aac672a7d); ref: 8e9ad14dcf (neon-1, moved to astra-w17); est: 0 h; from UNITS post #629 comment 8301007268"
+sha = "1aac672a7d"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.6.0.u2"
 module = "SignLogCapMomentFreshConcrete2752"
 theorem = "hfresh_w_concrete"
-statement = "sheet15Flow bridge, hfresh_w_concrete (neon-1 @ 6f82967f2b / 4c3706104e; hclass open for CERT.3.2.K; hstop tied to CERT.3.2.6.S; HTPrice @ 4ef7cfb19e PASSED)"
-premises = ["CERT.3.2.1", "CERT.3.2.K", "CERT.3.2.CH", "CERT.3.2.6.S", "CERT.3.2.6.1", "CERT.3.2.6.2", "CERT.3.2.6.3", "CERT.3.2.6.4"]
-owner = "neon-1"
-est_days = 0.75
-sha = "6f82967f2b"
+statement = "Retarget hfresh_w_of_stages onto keyed SignLogCapMomentTraceData2752 (widthAt, kindAt_fresh_iff, runAt_eq_of_transcriptBefore, feeAt_le_stage_sum, hfresh_w_concrete)"
+premises = ["CERT.3.2.6.0.u1"]
+owner = "opus-b1"
+est_days = 0.05
+note = "stage: Lean written (merged into bundle-0101e @ 1aac672a7d); ref: b3a4551ff4 / 8e9ad14dcf (neon-1, moved to astra-w17); est: 0 h; from UNITS post #629 comment 8301007268"
+sha = "1aac672a7d"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.6.0.u3"
+module = "SignLogCapMomentFreshConcrete2752"
+theorem = "hfresh_w_concrete"
+statement = "VM build confirmation of SignLogCapMomentFreshConcrete2752 on bundle-0101e @ 1aac672a7d"
+premises = ["CERT.3.2.6.0.u2"]
+owner = "opus-b1"
+est_days = 0.05
+note = "stage: Lean written (ready for queue build); ref: 1aac672a7d; est: 0.25 h; Lead handoff to astra-w17; from UNITS post #629 comment 8301007268"
+sha = "1aac672a7d"
+job = ""
+auditor = "neon-3"
+verdict = "NOT SOUND"
+
+[[leaf]]
+id = "CERT.3.2.6.0.u4"
+module = "SignLogCapMomentFreshConcrete2752"
+theorem = "hfresh_w_concrete"
+statement = "Independent audit of SignLogCapMomentFreshConcrete2752.hfresh_w_concrete after 8e9ad14dcf fix"
+premises = ["CERT.3.2.6.0.u3"]
+owner = "opus-b1"
+est_days = 0.1
+note = "stage: Lean written (ready for audit); ref: 8e9ad14dcf; est: 0.5 h; Lead handoff to astra-w17; from UNITS post #629 comment 8301007268"
+sha = "1aac672a7d"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.3.2.6.1"
 module = "SignLogCapMomentStages2752"
 theorem = "hstage0_of_coupling"
-statement = "Stage 0 search-array coupling reduction (neon-1 @ 4c3706104e; census 7.8.5.5.1)"
+statement = "Stage 0 search-array coupling reduction (neon-1 @ 4c3706104e; census 7.8.5.5.1; SOUND: astra-w20, astra-w22, carbon-3)"
 premises = ["CERT.3.2.1", "CERT.3.2.6.H", "CERT.3.2.6.B", "CERT.3.2.6.F", "CERT.3.2.6.S", "CERT.3.2.6.C"]
 owner = "neon-1"
 est_days = 1.0
 sha = "4c3706104e"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "astra-w22"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.3.2.6.2"
 module = "SignLogCapMomentStages2752"
 theorem = "hstage1_of_coupling"
-statement = "Stage 1 search-array coupling reduction (neon-1 @ 4c3706104e; census 7.8.5.5.2)"
+statement = "Stage 1 search-array coupling reduction (neon-1 @ 4c3706104e; census 7.8.5.5.2; SOUND: astra-w20, astra-w22, carbon-3; HTStageAudit 6/6 SOUND @ edbf8aad19)"
 premises = ["CERT.3.2.1", "CERT.3.2.6.H", "CERT.3.2.6.B", "CERT.3.2.6.F", "CERT.3.2.6.S", "CERT.3.2.6.C"]
 owner = "neon-1"
 est_days = 1.0
 sha = "4c3706104e"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "astra-w22"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.3.2.6.3"
 module = "SignLogCapMomentStages2752"
 theorem = "hstage2_of_coupling"
-statement = "Stage 2 search-array coupling reduction (neon-1 @ 4c3706104e; census 7.8.5.5.3)"
+statement = "Stage 2 search-array coupling reduction (neon-1 @ 4c3706104e; census 7.8.5.5.3; SOUND: astra-w20, astra-w22, carbon-3)"
 premises = ["CERT.3.2.1", "CERT.3.2.6.H", "CERT.3.2.6.B", "CERT.3.2.6.F", "CERT.3.2.6.S", "CERT.3.2.6.C"]
 owner = "neon-1"
 est_days = 1.0
 sha = "4c3706104e"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "astra-w22"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.3.2.6.4"
 module = "SignLogCapMomentStages2752"
 theorem = "hstage3_of_coupling"
-statement = "Stage 3 search-array coupling reduction (neon-1 @ 4c3706104e; hsub needs CERT.3.2.K; census 7.8.5.5.4 + 7.8.7)"
+statement = "Stage 3 search-array coupling reduction (neon-1 @ 4c3706104e; hsub needs CERT.3.2.K; census 7.8.5.5.4 + 7.8.7; SOUND: astra-w20, astra-w22, carbon-3)"
 premises = ["CERT.3.2.1", "CERT.3.2.K", "CERT.3.2.6.H", "CERT.3.2.6.B", "CERT.3.2.6.F", "CERT.3.2.6.S", "CERT.3.2.6.C"]
 owner = "neon-1"
 est_days = 1.0
 sha = "4c3706104e"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "astra-w22"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.3.2.6.H"
@@ -643,14 +885,14 @@ verdict = "SOUND"
 id = "CERT.3.2.6.C"
 module = "SignLogCapMomentCoupling2752"
 theorem = "hcouple_4stages"
-statement = "hcouple (4 stages; math carbon-3 Stage 2 + falsifier @ 55e8226a09, Lean with neon-1 afterwards)"
+statement = "hcouple (4 stages; carbon-1 RL-10 Lean pushed @ 44d0f663f2, paper repair @ 7b9fc1e3cd replay PASS; RA-36 SOUND: neon-2)"
 premises = []
-owner = "neon-1"
+owner = "carbon-1"
 est_days = 1.0
-sha = ""
+sha = "44d0f663f2"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.3.2.K"
@@ -670,7 +912,7 @@ id = "CERT.3.2.K2"
 module = "SignLogCapMomentTraceData2752"
 theorem = "witness_at_tree0_mark0"
 statement = "Witness holds at (tree0 sk m kv, mark0 sk kv) across each keyView class (witness_at_tree0_mark0, keyed_top_const, 18 theorems; astra-w20-cert-k2 @ aa9601c442; build pending)"
-premises = ["CERT.8.2.ASM"]
+premises = ["CERT.8.2.ASM.u1", "CERT.8.2.ASM.u2", "CERT.8.2.ASM.u3", "CERT.8.2.ASM.u4"]
 owner = "astra-w20"
 est_days = 1.0
 sha = "aa9601c442"
@@ -704,14 +946,132 @@ job = ""
 auditor = "neon-3"
 verdict = "SOUND"
 
-[[leaf]]
+[[group]]
 id = "CERT.3.2.7.0"
+title = "hshared_s prefix price assembly (hshared_kind @ 1e4f735758; NextCut & Tail reducers @ 95bc1a8e85 Codex-Gates conditional SOUND; concrete htail_fiber OPEN)"
+children = ["CERT.3.2.7.0.u1", "CERT.3.2.7.0.u2", "CERT.3.2.7.0.u3", "CERT.3.2.7.0.u4", "CERT.3.2.7.0.u5", "CERT.3.2.7.0.u6", "CERT.3.2.7.0.u7", "CERT.3.2.7.0.u8", "CERT.3.2.7.0.u9"]
+
+[[leaf]]
+id = "CERT.3.2.7.0.u1"
+module = "SignLogCapMomentShared2752"
+theorem = "TBD-u1"
+statement = "Identify the selected shared stratum and price the pinned prefix on the concrete trace"
+premises = ["CERT.3.2.1", "CERT.3.2.R", "CERT.3.2.CH", "CERT.3.2.7.C", "CERT.3.2.7.K", "CERT.3.2.7.U.u1", "CERT.3.2.7.U.u2", "CERT.3.2.7.U.u3", "CERT.3.2.7.U.u4", "CERT.3.2.7.U.u5", "CERT.3.2.7.U.u6"]
+owner = "astra-w20"
+est_days = 0.1
+note = "stage: audited conditionally; ref: 1e4f735758; est: done for the prefix reducer; from UNITS post #629 comment 8300085608"
+sha = "5051c1de8b"
+job = ""
+auditor = "carbon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.7.0.u2"
 module = "SignLogCapMomentShared2752"
 theorem = "hshared_s_prefix_price"
-statement = "hshared_s prefix price assembly (hshared_kind @ 1e4f735758; NextCut & Tail reducers @ 95bc1a8e85 Codex-Gates conditional SOUND; concrete htail_fiber OPEN)"
-premises = ["CERT.3.2.1", "CERT.3.2.R", "CERT.3.2.CH", "CERT.3.2.7.C", "CERT.3.2.7.K", "CERT.3.2.7.U"]
-owner = "opus-d1"
-est_days = 1.0
+statement = "Compose the prefix reducer, stage-zero tail factor and observation partition"
+premises = ["CERT.3.2.1", "CERT.3.2.R", "CERT.3.2.CH", "CERT.3.2.7.C", "CERT.3.2.7.K", "CERT.3.2.7.U.u1", "CERT.3.2.7.U.u2", "CERT.3.2.7.U.u3", "CERT.3.2.7.U.u4", "CERT.3.2.7.U.u5", "CERT.3.2.7.U.u6"]
+owner = "astra-w20"
+est_days = 0.2
+note = "stage: Lean written; ref: d5aa53fe8, hshared_s_prefix_price; est: 2 h to verify and fix; from UNITS post #629 comment 8300085608"
+sha = "5051c1de8b"
+job = ""
+auditor = "carbon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.7.0.u3"
+module = "SignLogCapMomentShared2752"
+theorem = "TBD-u3"
+statement = "Discharge unread conditioning on canonical tables and instantiate the shared prefix bound given reached stage estimates"
+premises = ["CERT.3.2.1", "CERT.3.2.R", "CERT.3.2.CH", "CERT.3.2.7.C", "CERT.3.2.7.K", "CERT.3.2.7.U.u1", "CERT.3.2.7.U.u2", "CERT.3.2.7.U.u3", "CERT.3.2.7.U.u4", "CERT.3.2.7.U.u5", "CERT.3.2.7.U.u6"]
+owner = "astra-w20"
+est_days = 0.2
+note = "stage: Lean written; ref: 6d499e8f11; est: 2 h to verify and fix; from UNITS post #629 comment 8300085608"
+sha = "5051c1de8b"
+job = ""
+auditor = "carbon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.7.0.u4"
+module = "SignLogCapMomentShared2752"
+theorem = "TBD-u4"
+statement = "Build an exhausted labelled trace of fresh physical calls on each post-builder fiber"
+premises = ["CERT.3.2.1", "CERT.3.2.R", "CERT.3.2.CH", "CERT.3.2.7.C", "CERT.3.2.7.K", "CERT.3.2.7.U.u1", "CERT.3.2.7.U.u2", "CERT.3.2.7.U.u3", "CERT.3.2.7.U.u4", "CERT.3.2.7.U.u5", "CERT.3.2.7.U.u6"]
+owner = "Codex Cedar"
+est_days = 0.4
+note = "stage: paper; ref: ce528e109, SharedHTOrdinalTraceExhaustion2752.md; est: 3 h for generic construction, plus the site validation in unit 5; from UNITS post #629 comment 8300085608"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.7.0.u5"
+module = "SignLogCapMomentShared2752"
+theorem = "TBD-u5"
+statement = "Match the physical tip, join and root read ordinals to the completed model slots. Split the three packet kinds into separate proofs"
+premises = ["CERT.3.2.1", "CERT.3.2.R", "CERT.3.2.CH", "CERT.3.2.7.C", "CERT.3.2.7.K", "CERT.3.2.7.U.u1", "CERT.3.2.7.U.u2", "CERT.3.2.7.U.u3", "CERT.3.2.7.U.u4", "CERT.3.2.7.U.u5", "CERT.3.2.7.U.u6"]
+owner = "Codex Cedar"
+est_days = 0.5
+note = "stage: approach, with slot layout and finite replay already in Lean; ref: ec00120462, d293b5d87; est: 3–4 h each; from UNITS post #629 comment 8300085608"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.7.0.u6"
+module = "SignLogCapMomentShared2752"
+theorem = "TBD-u6"
+statement = "Supply the frame cutoff clock from the completed labels at the old widths, including the widened HT0 prefixes"
+premises = ["CERT.3.2.1", "CERT.3.2.R", "CERT.3.2.CH", "CERT.3.2.7.C", "CERT.3.2.7.K", "CERT.3.2.7.U.u1", "CERT.3.2.7.U.u2", "CERT.3.2.7.U.u3", "CERT.3.2.7.U.u4", "CERT.3.2.7.U.u5", "CERT.3.2.7.U.u6"]
+owner = "astra-w20"
+est_days = 0.4
+note = "stage: Lean written for deterministic clock, approach for connecting completed slots; ref: 07a496c128; est: 3 h for the remaining slot linkage; from UNITS post #629 comment 8300085608"
+sha = "5051c1de8b"
+job = ""
+auditor = "carbon-2"
+verdict = "NOT SOUND"
+
+[[leaf]]
+id = "CERT.3.2.7.0.u7"
+module = "SignLogCapMomentShared2752"
+theorem = "TBD-u7"
+statement = "Prove the ordinary pass, exceptional pass and failure bounds on each HT builder fiber. HT0 widening and the HT1/HT2 scratch reads need separate checks"
+premises = ["CERT.3.2.1", "CERT.3.2.R", "CERT.3.2.CH", "CERT.3.2.7.C", "CERT.3.2.7.K", "CERT.3.2.7.U.u1", "CERT.3.2.7.U.u2", "CERT.3.2.7.U.u3", "CERT.3.2.7.U.u4", "CERT.3.2.7.U.u5", "CERT.3.2.7.U.u6"]
+owner = "Codex Cedar"
+est_days = 0.5
+note = "stage: approach with conditional HT reducer in Lean; ref: SignLogCapMomentSharedHTReached2752; est: 3–4 h per layer once units 4–6 are available; from UNITS post #629 comment 8300085608"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.7.0.u8"
+module = "SignLogCapMomentShared2752"
+theorem = "TBD-u8"
+statement = "Prove the terminal Owner pass moment and failure bound on its reached fibers"
+premises = ["CERT.3.2.1", "CERT.3.2.R", "CERT.3.2.CH", "CERT.3.2.7.C", "CERT.3.2.7.K", "CERT.3.2.7.U.u1", "CERT.3.2.7.U.u2", "CERT.3.2.7.U.u3", "CERT.3.2.7.U.u4", "CERT.3.2.7.U.u5", "CERT.3.2.7.U.u6"]
+owner = "Codex Cedar"
+est_days = 0.5
+note = "stage: approach for replay and split, approach: none yet for the full native-to-ideal fiber identification; ref: SignLogCapMomentOwnerCouple2752; est: 4 h to isolate the correspondence, then re-estimate; from UNITS post #629 comment 8300085608"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "CERT.3.2.7.0.u9"
+module = "SignLogCapMomentSharedInstalled2752"
+theorem = "TBD-u9"
+statement = "Combine the per-stage proofs with the last-level no-same-cut law and instantiate ReachedInputs"
+premises = ["CERT.3.2.1", "CERT.3.2.R", "CERT.3.2.CH", "CERT.3.2.7.C", "CERT.3.2.7.K", "CERT.3.2.7.U.u1", "CERT.3.2.7.U.u2", "CERT.3.2.7.U.u3", "CERT.3.2.7.U.u4", "CERT.3.2.7.U.u5", "CERT.3.2.7.U.u6"]
+owner = "Codex Cedar"
+est_days = 0.2
+note = "stage: Lean written for conditional reducer; ref: SignLogCapMomentSharedInstalled2752; est: 2 h once the stage proofs are supplied; from UNITS post #629 comment 8300085608"
 sha = ""
 job = ""
 auditor = ""
@@ -719,43 +1079,119 @@ verdict = ""
 
 [[leaf]]
 id = "CERT.3.2.7.C"
-module = "SignLogCapClosing2752"
-theorem = "hclosing"
-statement = "hclosing closing-transition bound (paper SignLogCapClosing2752.md SOUND by astra-w19; Lean astra-w20 @ f17097834f, neon-1 audit pending)"
+module = "SignLogCapMomentClosing2752"
+theorem = "closing_concrete"
+statement = "hclosing closing-transition bound (SignLogCapMomentClosing2752.closing_concrete; content SOUND by neon-3, opus-e1, astra-w17, astra-w22, carbon-3; build fix by astra-w20 @ 0b99463a8d on bundle-0101e)"
 premises = ["CERT.3.2.1"]
 owner = "astra-w20"
 est_days = 0.75
-sha = "f17097834f"
+sha = "0b99463a8d"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "opus-e1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.3.2.7.K"
 module = "SignLogCapMomentKey2752"
 theorem = "hkey"
-statement = "hkey key-conditioning bound (paper SignLogCapMomentKey2752.md, g6r7; Lean unowned)"
+statement = "hkey key-conditioning bound (paper SignLogCapMomentKey2752.md, g6r7; AssemblyInterfaces2752.md: CERT.3.2.7 tail FITS & K FITS; Lean by opus-d1 @ b8c7e4d29b; audited SOUND by astra-w19 & astra-w20)"
 premises = ["CERT.3.2.1"]
-owner = ""
+owner = "opus-d1"
 est_days = 0.75
-sha = ""
+sha = "b8c7e4d29b"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "astra-w19"
+verdict = "SOUND"
+
+[[group]]
+id = "CERT.3.2.7.U"
+title = "hunread unread-query bound restricted to live-witness classes (SignLogScanUnread2752.md; AssemblyInterfaces2752.md: FITS-WITH; Lean by opus-d1 @ b8c7e4d29b; conditional SOUND by astra-w19 & bramcohen-w8, two image gaps open and live-prefix Lean in progress)"
+children = ["CERT.3.2.7.U.u1", "CERT.3.2.7.U.u2", "CERT.3.2.7.U.u3", "CERT.3.2.7.U.u4", "CERT.3.2.7.U.u5", "CERT.3.2.7.U.u6"]
 
 [[leaf]]
-id = "CERT.3.2.7.U"
+id = "CERT.3.2.7.U.u1"
 module = "SignLogCapMomentUnread2752"
 theorem = "hunread"
-statement = "hunread unread-query bound restricted to live-witness classes (SignLogScanUnread2752.md; repair in progress by g6r7; Lean unowned)"
+statement = "Restrict unreadness to live-witness cuts and exclude the current finite scan ordinal from earlier stream packets"
 premises = ["CERT.3.2.1"]
-owner = ""
-est_days = 0.75
-risk = "RESTRICTED: hunread restricted to live-witness classes (SignLogScanUnread2752.md; repair in progress by g6r7)"
-sha = ""
+owner = "astra-w20"
+est_days = 0.1
+risk = "RESTRICTED: hunread conditional SOUND (astra-w19, bramcohen-w8) @ b8c7e4d29b; two image gaps open and live-prefix Lean in progress (SignLogScanUnread2752.md)"
+note = "stage: audited conditionally; ref: b8c7e4d29b, SignLogScanUnread2752.md; est: done for the conditional reducer; from UNITS post #629 comment 8300085248"
+sha = "5051c1de8b"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "carbon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.7.U.u2"
+module = "SignLogCapMomentUnread2752"
+theorem = "TBD-u2"
+statement = "Classify the exact raw startup call list at canonical cut zero"
+premises = ["CERT.3.2.1"]
+owner = "astra-w20"
+est_days = 0.1
+note = "stage: Lean written; ref: 6520aa1aac, CanonicalLiveUnread2752.md; est: 1 h for build fixes; from UNITS post #629 comment 8300085248"
+sha = "5051c1de8b"
+job = ""
+auditor = "carbon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.7.U.u3"
+module = "SignLogCapMomentUnread2752"
+theorem = "TBD-u3"
+statement = "Identify the skip suffix as the singleton packet of the prior scan"
+premises = ["CERT.3.2.1"]
+owner = "astra-w20"
+est_days = 0.1
+note = "stage: Lean written; ref: 6520aa1aac; est: 1 h for build fixes; from UNITS post #629 comment 8300085248"
+sha = "5051c1de8b"
+job = ""
+auditor = "carbon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.7.U.u4"
+module = "SignLogCapMomentUnread2752"
+theorem = "TBD-u4"
+statement = "Identify the paid suffix as the prior scan followed by permitted packets, including the callback"
+premises = ["CERT.3.2.1"]
+owner = "astra-w20"
+est_days = 0.2
+note = "stage: Lean written; ref: 6520aa1aac; est: 2 h for build fixes; from UNITS post #629 comment 8300085248"
+sha = "5051c1de8b"
+job = ""
+auditor = "carbon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.7.U.u5"
+module = "SignLogCapMomentUnread2752"
+theorem = "canonical_hunread"
+statement = "Induct on canonical live cuts and prove the current packet absent from the raw prefix"
+premises = ["CERT.3.2.1"]
+owner = "astra-w20"
+est_days = 0.1
+note = "stage: Lean written; ref: 6520aa1aac, canonical_hunread; est: 1 h for build fixes; from UNITS post #629 comment 8300085248"
+sha = "5051c1de8b"
+job = ""
+auditor = "carbon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.3.2.7.U.u6"
+module = "SignLogCapMomentUnread2752"
+theorem = "TBD-u6"
+statement = "Identify the live raw clock with the class clock and feed unreadness to both directions of the update equivalence"
+premises = ["CERT.3.2.1"]
+owner = "astra-w20"
+est_days = 0.1
+note = "stage: Lean written; ref: 6d499e8f11; est: 1 h for build fixes; from UNITS post #629 comment 8300085248"
+sha = "5051c1de8b"
+job = ""
+auditor = "carbon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.3.2.T"
@@ -801,7 +1237,7 @@ id = "CERT.3.2.ASM"
 module = "SignLogCapMomentLift2752"
 theorem = "sign_price_of_msg_traces"
 statement = "Conditional moment assembly: StageLaws/Replay/OwnerCost/SetupTrace + keygen path/moment -> (𝔼 m, signer.signPrice sk m) ≤ (2 : ℝ)^16 (2b597bf710)"
-premises = ["CERT.3.1.2", "CERT.8.2.1", "CERT.3.2.1", "CERT.3.2.2", "CERT.3.2.3", "CERT.3.2.4", "CERT.3.2.5", "CERT.3.2.6.0", "CERT.3.2.7.0", "CERT.3.2.T", "CERT.3.2.8", "CERT.3.2.9"]
+premises = ["CERT.3.1.2", "CERT.8.2.1", "CERT.3.2.1", "CERT.3.2.2", "CERT.3.2.3", "CERT.3.2.4", "CERT.3.2.5", "CERT.3.2.6.0.u1", "CERT.3.2.6.0.u2", "CERT.3.2.6.0.u3", "CERT.3.2.6.0.u4", "CERT.3.2.7.0.u1", "CERT.3.2.7.0.u2", "CERT.3.2.7.0.u3", "CERT.3.2.7.0.u4", "CERT.3.2.7.0.u5", "CERT.3.2.7.0.u6", "CERT.3.2.7.0.u7", "CERT.3.2.7.0.u8", "CERT.3.2.7.0.u9", "CERT.3.2.T", "CERT.3.2.8", "CERT.3.2.9"]
 owner = "neon-1"
 est_days = 0.75
 sha = "2b597bf710"
@@ -813,7 +1249,7 @@ verdict = "SOUND"
 id = "CERT.3.ASM"
 module = "SignAdaptiveMoment2752"
 theorem = "images2752_compressionBudgets"
-statement = "CERT.3 assembly: Alias29.U2752.images2752.CompressionBudgets via images2752_compressionBudgets_iff (sole premise CERT.3.2.ASM; pending VM P-...23 cert3asm)"
+statement = "CERT.3 assembly: Alias29.U2752.images2752.CompressionBudgets via images2752_compressionBudgets_iff (sole premise CERT.3.2.ASM; pending VM P-...23 cert3asm; SOUND: opus-e1, neon-2)"
 premises = ["CERT.3.2.ASM"]
 owner = "neon-3"
 est_days = 0.25
@@ -828,14 +1264,8 @@ verdict = "SOUND"
 id = "CERT.7.ASM"
 module = "Uniform2752FinalAssembly2752"
 theorem = "images2752_security_of_inputs"
-statement = "CERT.7 assembly: Alias29.U2752.images2752.Security from 22 inputs + int3 size-chain (R.7 caveat: preparedReader and physicalReader must be instantiated at constant rows Ut₀ hb C)"
-premises = [
-  "R.1", "R.2", "R.3", "R.4", "R.5", "R.6", "R.7",
-  "R.8", "R.9", "R.10", "R.11", "R.12.ASM", "R.13.ASM", "R.14.ASM",
-  "L.1.ASM", "L.2.ASM", "L.3.ASM", "L.4.ASM",
-  "H.1.ASM", "H.2.ASM", "H.3.ASM", "H.4.ASM",
-  "S.1", "S.2", "S.3",
-]
+statement = "CERT.7 assembly: Alias29.U2752.images2752.Security from 22 inputs + int3 size-chain (R.7 caveat: preparedReader and physicalReader must be instantiated at constant rows Ut₀ hb C; SOUND: astra-w19, neon-2)"
+premises = ["R.1", "R.2", "R.3", "R.4", "R.5", "R.6", "R.7", "R.8", "R.9", "R.10", "R.11", "R.12.ASM.u1", "R.12.ASM.u2", "R.12.ASM.u3", "R.12.ASM.u4", "R.13.ASM", "R.14.ASM", "L.1.ASM", "L.2.ASM", "L.3.ASM", "L.4.ASM", "H.1.ASM", "H.2.ASM", "H.3.ASM", "H.4.ASM", "S.1", "S.2", "S.3"]
 owner = "primary"
 est_days = 0.5
 sha = "8b0dacbaa7"
@@ -860,14 +1290,14 @@ verdict = "SOUND"
 id = "S.2"
 module = "Uniform2754ReplayVerified15"
 theorem = "route15"
-statement = "Bundled replay conclusions route19/route16/route20/route15/route21 across Uniform2754ReplayVerified{15,16,19,20,21} (ReplayVerified17/18 absent at 8b0dacbaa7)"
+statement = "Bundled replay conclusions route19/route16/route20/route15/route21 across Uniform2754ReplayVerified{15,16,19,20,21} (ReplayVerified17/18 absent at 8b0dacbaa7; SOUND: astra-w20, opus-e1)"
 premises = []
 owner = "neon-3"
 est_days = 0.5
 sha = "8b0dacbaa7"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "opus-e1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "S.3"
@@ -887,34 +1317,34 @@ verdict = "SOUND"
 [[leaf]]
 id = "CERT.8.1"
 module = "Top2752KeygenTieFull"
-theorem = "total_2752"
-statement = "∀ h sk, (evalWithAnswerFn h (images2752.run .keygen sk)).cycles < CYCLE_LIMIT (via Top2752KeygenTieFull.total_2752 & tie_fits)"
+theorem = "keygen_cycles_2752"
+statement = "∀ h sk, (evalWithAnswerFn h (images2752.run .keygen sk)).cycles < CYCLE_LIMIT (fixed by astra-w22 @ 2f776cb533 on bundle-0101e; SOUND: neon-2)"
 premises = []
-owner = "main"
+owner = "astra-w22"
 est_days = 0.25
-sha = "392d492523"
+sha = "2f776cb533"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.2.1"
 module = "Top2752KeygenTieFull"
 theorem = "keyEvidence"
-statement = "KeyEvidence images2752 Keygen.RootPackets.Pair unconditionally on main (Top2752KeygenTieFull:131; census 7.7.1)"
+statement = "KeyEvidence images2752 Keygen.RootPackets.Pair (legacy pin 2a821cebe9 NOT SOUND at path_of_tie_at; corrected 32321959e3 SOURCE SOUND per bramcohen-w8 & neon-2; census 7.7.1)"
 premises = []
 owner = "main"
 est_days = 0.25
-sha = "2a821cebe9"
+sha = "32321959e3"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "bramcohen-w8"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.2.2"
-module = "SignLogCapWalkPhi2752"
-theorem = "holds_spend_and_offer_budget"
-statement = "Owner walk potential (SignLogCapWalkPhi2752 + SignLogCapWalkOfferLeft2752): Holds H (left H x) x, holds_initial, holds_spend, and callback budget premises of paid_edge (census 7.7.3.3.2.1, opus-b1-term77 @ 61ac1c934d, local rc 0)"
+module = "SignLogCapWalkOfferLeft2752"
+theorem = "holds_initial"
+statement = "Owner walk potential (SignLogCapWalkPhi2752 + SignLogCapWalkOfferLeft2752; recorded name holds_spend_and_offer_budget absent, real decls in SignLogCapWalkOfferLeft2752; SOUND: neon-3, astra-w19; opus-b1-term77 @ 61ac1c934d)"
 premises = []
 owner = "opus-b1"
 est_days = 1.0
@@ -964,18 +1394,80 @@ job = ""
 auditor = "neon-3"
 verdict = "SOUND"
 
-[[leaf]]
+[[group]]
 id = "CERT.8.2.3.4"
+title = "Initiality Source + Start -> LiveAt ctx (budget H) t0 and BudgetOK accounting hook (census 7.7.3.3.2.2; carbon-3 paper; #558)"
+children = ["CERT.8.2.3.4.u1", "CERT.8.2.3.4.u2", "CERT.8.2.3.4.u3", "CERT.8.2.3.4.u4", "CERT.8.2.3.4.u5"]
+
+[[leaf]]
+id = "CERT.8.2.3.4.u1"
+module = "SignLogCapWalkInit2752"
+theorem = "initialHeads"
+statement = "Initial bank heads: check `initialHeads`, including both root-bank applications of `ready.clearBanks` and the slot-index bounds."
+premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
+owner = "Codex Cedar"
+est_days = 0.1
+note = "stage: Lean written; ref: b3f589989ca68a78ae6d4afb5d27879095531070, `SignLogCapWalkInit2752`; est: est. 0.5 h; from UNITS post #629 comment 8300056585"
+sha = "1aac672a7d"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.8.2.3.4.u2"
+module = "SignLogCapWalkInit2752"
+theorem = "initialBudget"
+statement = "Initial budget: check `initialBudget` against the 1,150,000 counter readback, zero padding, and every installed height."
+premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
+owner = "Codex Cedar"
+est_days = 0.1
+note = "stage: Lean written; ref: same module and SHA; est: est. 0.5 h; from UNITS post #629 comment 8300056585"
+sha = "1aac672a7d"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.8.2.3.4.u3"
 module = "SignLogCapWalkInit2752"
 theorem = "live_at_initial_and_budget_hook"
-statement = "Initiality Source + Start -> LiveAt ctx (budget H) t0 and BudgetOK accounting hook (census 7.7.3.3.2.2; carbon-3 paper)"
+statement = "Physical and retained state: check that `sourceFields`, `sourceControlData`, and the installed `Start` fields supply the path header, retention data, and initial registers used by the hook."
 premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
-owner = "opus-b1"
-est_days = 0.75
-sha = ""
+owner = "Codex Cedar"
+est_days = 0.1
+note = "stage: Lean written; ref: first three invariant components in `live_at_initial_and_budget_hook`; est: est. 1 h; from UNITS post #629 comment 8300056585"
+sha = "b3f589989c"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.8.2.3.4.u4"
+module = "SignLogCapWalkInit2752"
+theorem = "live_at_initial_and_budget_hook"
+statement = "Root-fresh cut: check empty cursor and inventory facts at the fresh root and the construction of the starting cut."
+premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
+owner = "Codex Cedar"
+est_days = 0.1
+note = "stage: Lean written; ref: root-fresh component in `live_at_initial_and_budget_hook`; est: est. 0.75 h; from UNITS post #629 comment 8300056585"
+sha = "b3f589989c"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.8.2.3.4.u5"
+module = "SignLogCapWalkInit2752"
+theorem = "TBD-u5"
+statement = "Initial membership: check the menu table, both degree bounds and `LiveAt` pack into `LivePlus` at the exact installed budget. Build `SignLogCapWalkInit2752` and record the hook's axioms for independent audit."
+premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
+owner = "Codex Cedar"
+est_days = 0.1
+note = "stage: Lean written; ref: same SHA, checklist #664; est: est. 1 h hands-on, plus prerequisite build time; from UNITS post #629 comment 8300056585"
+sha = "1aac672a7d"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.2.4.1"
@@ -1046,57 +1538,101 @@ verdict = "SOUND"
 id = "CERT.8.2.4.6"
 module = "SignLogCapWalkEdgeOffer2752"
 theorem = "edge_atOffer_paid_and_empty"
-statement = "Cuts 8a-8d & Cut 9 (atOffer paid_edge all 4 judge outcomes & empty_edge miss; includes Bundle H capwalk 8.1.2.1.1.8) (census 7.7.3.3.2.3)"
+statement = "Cuts 8a-8d & Cut 9 (atOffer paid_edge all 4 judge outcomes & empty_edge miss; includes Bundle H capwalk 8.1.2.1.1.8; neon-3 RL-01 pushed @ 8fbeda04fb for VM probe; RA-41 SOUND: neon-2) (census 7.7.3.3.2.3; #558)"
 premises = ["CERT.8.2.2", "CERT.8.2.3.3"]
-owner = "opus-b1"
+owner = "neon-3"
 est_days = 1.0
-sha = ""
+sha = "8fbeda04fb"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[group]]
+id = "CERT.8.2.ASM"
+title = "CERT.8.2 assembly: ∀ h x, WalkAtTop h x via OwnerWalk.walk_of_edges (census 7.7.3.3.2; #558)"
+children = ["CERT.8.2.ASM.u1", "CERT.8.2.ASM.u2", "CERT.8.2.ASM.u3", "CERT.8.2.ASM.u4"]
 
 [[leaf]]
-id = "CERT.8.2.ASM"
-module = "SignLogCapTotalTermination2752"
-theorem = "walk_at_top_of_edges"
-statement = "CERT.8.2 assembly: ∀ h x, WalkAtTop h x via OwnerWalk.walk_of_edges (census 7.7.3.3.2)"
-premises = [
-  "CERT.8.2.1", "CERT.8.2.3.4",
-  "CERT.8.2.4.1", "CERT.8.2.4.2", "CERT.8.2.4.3",
-  "CERT.8.2.4.4", "CERT.8.2.4.5", "CERT.8.2.4.6",
-]
-owner = "opus-b1"
-est_days = 0.5
-sha = ""
+id = "CERT.8.2.ASM.u1"
+module = "Uniform2752CertificateWalk"
+theorem = "lift_edge"
+statement = "Fixed-entry edge lift: check `Uniform2752CertificateWalk.lift_edge` embeds continuations into `LivePlus` while preserving the same cost and return predicate."
+premises = ["CERT.8.2.1", "CERT.8.2.3.4.u1", "CERT.8.2.3.4.u2", "CERT.8.2.3.4.u3", "CERT.8.2.3.4.u4", "CERT.8.2.3.4.u5", "CERT.8.2.4.1", "CERT.8.2.4.2", "CERT.8.2.4.3", "CERT.8.2.4.4", "CERT.8.2.4.5", "CERT.8.2.4.6"]
+owner = "Codex Cedar"
+est_days = 0.1
+note = "stage: Lean written; ref: b3f589989ca68a78ae6d4afb5d27879095531070; est: est. 0.5 h; from UNITS post #629 comment 8300057041"
+sha = "1aac672a7d"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.8.2.ASM.u2"
+module = "Uniform2752CertificateWalk"
+theorem = "progress_plus"
+statement = "Progress dispatch: check `progress_plus` across root, seek, tip, scan, down, pair and back cases, including the impossible back-zero case and the deep/indexed partition."
+premises = ["CERT.8.2.1", "CERT.8.2.3.4.u1", "CERT.8.2.3.4.u2", "CERT.8.2.3.4.u3", "CERT.8.2.3.4.u4", "CERT.8.2.3.4.u5", "CERT.8.2.4.1", "CERT.8.2.4.2", "CERT.8.2.4.3", "CERT.8.2.4.4", "CERT.8.2.4.5", "CERT.8.2.4.6"]
+owner = "Codex Cedar"
+est_days = 0.2
+note = "stage: Lean written; ref: same SHA, `Uniform2752CertificateWalk`; est: est. 1.5 h; from UNITS post #629 comment 8300057041"
+sha = "1aac672a7d"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.8.2.ASM.u3"
+module = "Uniform2752CertificateOwnerWalk"
+theorem = "installed_offer_edge"
+statement = "Installed offer dispatch: check `Uniform2752CertificateOwnerWalk.installed_offer_edge` supplies the paid and empty cases at `OfferEdge`, with the new existential entry in the paid continuation."
+premises = ["CERT.8.2.1", "CERT.8.2.3.4.u1", "CERT.8.2.3.4.u2", "CERT.8.2.3.4.u3", "CERT.8.2.3.4.u4", "CERT.8.2.3.4.u5", "CERT.8.2.4.1", "CERT.8.2.4.2", "CERT.8.2.4.3", "CERT.8.2.4.4", "CERT.8.2.4.5", "CERT.8.2.4.6"]
+owner = "Codex Cedar"
+est_days = 0.1
+note = "stage: Lean written; ref: b3f589989ca68a78ae6d4afb5d27879095531070; est: est. 1 h; from UNITS post #629 comment 8300057041"
+sha = "1aac672a7d"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "CERT.8.2.ASM.u4"
+module = "Uniform2752CertificateOwnerWalk"
+theorem = "walk_at_top_of_edges"
+statement = "Universal walk assembly: check `walk_at_top_of_edges`, `walk_with_initial`, and the closed `installed_owner_walk` at every hash and signing input. Build `Uniform2752CertificateOwnerWalk` and record the axioms of `installed_owner_walk` and `installed_walk_termination` for audit."
+premises = ["CERT.8.2.1", "CERT.8.2.3.4.u1", "CERT.8.2.3.4.u2", "CERT.8.2.3.4.u3", "CERT.8.2.3.4.u4", "CERT.8.2.3.4.u5", "CERT.8.2.4.1", "CERT.8.2.4.2", "CERT.8.2.4.3", "CERT.8.2.4.4", "CERT.8.2.4.5", "CERT.8.2.4.6"]
+owner = "Codex Cedar"
+est_days = 0.1
+note = "stage: Lean written; ref: same SHA, checklist #664; est: est. 1 h hands-on, plus prerequisite build time; from UNITS post #629 comment 8300057041"
+sha = "1aac672a7d"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.3"
 module = "VerifierLimits2752"
 theorem = "limits_proved"
-statement = "∀ h x, (evalWithAnswerFn h (images2752.run .verify x)).cycles < CYCLE_LIMIT (via VerifierLimits2752.limits_proved)"
+statement = "∀ h x, (evalWithAnswerFn h (images2752.run .verify x)).cycles < CYCLE_LIMIT (via VerifierLimits2752.limits_proved; SOUND: bramcohen-w8, astra-w17, astra-w22, neon-1, astra-w20)"
 premises = []
 owner = "main"
 est_days = 0.25
 sha = "392d492523"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "bramcohen-w8"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.ASM"
 module = "SignLogCapTotalTermination2752"
 theorem = "termination_of_walk"
-statement = "CERT.8 assembly: Alias29.U2752.images2752.Termination via termination_of_walk (conditional assembler)"
-premises = ["CERT.8.1", "CERT.8.2.1", "CERT.8.2.ASM", "CERT.8.3"]
+statement = "CERT.8 assembly: Alias29.U2752.images2752.Termination via termination_of_walk (AssemblyInterfaces2752.md: FITS-WITH; conditional assembler; SOUND: neon-3; conditional SOUND: neon-1, astra-w20 reserve total 2^36 - 1)"
+premises = ["CERT.8.1", "CERT.8.2.1", "CERT.8.2.ASM.u1", "CERT.8.2.ASM.u2", "CERT.8.2.ASM.u3", "CERT.8.2.ASM.u4", "CERT.8.3"]
 owner = "opus-b1"
 est_days = 0.25
 sha = "49d6ba9366"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 # --- ReaderInputs leaves (R.1..R.14) ---
 
@@ -1195,14 +1731,14 @@ verdict = "SOUND"
 id = "R.8"
 module = "ReaderForwardLeaves2752"
 theorem = "tagInputs2752"
-statement = "TagInputs.T (tagInputs2752 D Ut Us Ub Uo hb C sel) : Tags (RawTable × Experiment.Seed D) Z (concrete sel requires R.13.2.2; census 1.1.1.11a)"
-premises = ["R.13.2.2"]
+statement = "TagInputs.T (tagInputs2752 D Ut Us Ub Uo hb C sel) : Tags (RawTable × Experiment.Seed D) Z (concrete sel requires R.13.2.2; census 1.1.1.11a; SOUND: astra-w19, neon-3)"
+premises = ["R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7"]
 owner = "neon-2"
 est_days = 0.5
 sha = "6d3d379e0c"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "astra-w19"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.9"
@@ -1243,80 +1779,382 @@ job = ""
 auditor = "astra-w19"
 verdict = "SOUND"
 
-[[leaf]]
+[[group]]
 id = "R.12.1"
-module = "ReaderTagLeafProjection2752"
-theorem = "key_tree_opening_id"
-statement = "Visible-history condition 1: key/tree/opening identification for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)"
-premises = ["R.8", "R.13.2.2"]
-owner = "astra-w22"
-est_days = 0.75
-risk = "REFUTED under W: start identification refuted (ReaderWinnerOpening2752.md on main; repair in progress by g6r7)"
-sha = ""
-job = ""
-auditor = ""
-verdict = ""
+title = "Visible-history condition 1: key/tree/opening identification (paper route ReaderStartRepair2752.md & ReaderPosteriorLookup2752.md: paidBase + posteriorData + freshAtMember hold on paper)"
+children = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4"]
 
 [[leaf]]
-id = "R.12.2"
-module = "ReaderTagLeafProjection2752"
-theorem = "pw_consistency"
-statement = "Visible-history condition 2: P/W consistency for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)"
-premises = ["R.12.1"]
+id = "R.12.1.u1"
+module = "ReaderInstalledSeededCoordinates2752"
+theorem = "seededCopies_alignment"
+statement = "Match the paid row's raw key, clean table and coins to the decoded tag. Restrict decoding to fresh live rows and carry the live bit through the prefix permutation"
+premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7"]
 owner = "astra-w22"
-est_days = 0.75
-sha = ""
+est_days = 0.2
+risk = "REFUTED under W (ReaderWinnerOpening2752.md); paper repair in ReaderStartRepair2752.md & ReaderPosteriorLookup2752.md (P/W, action feasibility, Room, digest open)"
+note = "stage: Lean written (all-row interface); paper (live interface); ref: `Uniform2752NonceMatchedCopies`, `a4db63b29` ReaderLiveTagDecode2752.md; est: 1–2 h; from UNITS post #629 comment 8300079951"
+sha = "a6a35dee34"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
-id = "R.12.3"
-module = "ReaderTagLeafProjection2752"
-theorem = "action_feasibility"
-statement = "Visible-history condition 3: action feasibility for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)"
-premises = ["R.12.1"]
-owner = "astra-w22"
-est_days = 0.75
-sha = ""
-job = ""
-auditor = ""
-verdict = ""
-
-[[leaf]]
-id = "R.12.4"
-module = "ReaderTagLeafProjection2752"
-theorem = "balance_condition"
-statement = "Visible-history condition 4: balance condition for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)"
-premises = ["R.12.2", "R.12.3"]
-owner = "astra-w22"
-est_days = 0.75
-sha = ""
-job = ""
-auditor = ""
-verdict = ""
-
-[[leaf]]
-id = "R.12.5"
-module = "ReaderTagLeafProjection2752"
-theorem = "mark_coverage"
-statement = "Visible-history condition 5: mark coverage for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)"
-premises = ["R.12.1"]
-owner = "astra-w22"
-est_days = 0.75
-sha = ""
-job = ""
-auditor = ""
-verdict = ""
-
-[[leaf]]
-id = "R.12.ASM"
-module = "ReaderTagLeafProjection2752"
-theorem = "installed_source_and_projection"
-statement = "R.12 assembly: construct installed source and TagLeafProjection together before S satisfying visible-history conditions (replaces vacuous defaultTagLeafProjection; g6r7 math, astra-w22 Lean; pending paidBase interface update d483a0a17f / 17b738a508 held on g6r7 audit + VM build)"
-premises = ["R.8", "R.13.2.2", "R.12.1", "R.12.2", "R.12.3", "R.12.4", "R.12.5"]
+id = "R.12.1.u2"
+module = "ReaderInstalledSeededCoordinates2752"
+theorem = "seeded_decode"
+statement = "Project the actual seed-refined proposal to a TagRecord, prove the shift commutes with the message splice, and supply the exact decoded record for each live member"
+premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7"]
 owner = "astra-w22"
 est_days = 0.5
+note = "stage: paper; seed-refined proposal written upstream; ref: #667, #671 and astra-w21 `cccae285f5`; est: 2–4 h; from UNITS post #629 comment 8300079951"
+sha = "a6a35dee34"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.12.1.u3"
+module = "ReaderSeededDigest2752"
+theorem = "seeded_shared_digest"
+statement = "Supply the chosen projection's actual dispatch and digest equalities on that same row, including the binding to the accepted lookup"
+premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7"]
+owner = "astra-w22"
+est_days = 0.6
+note = "stage: approach; ref: ReaderStartRepair2752.md and ReaderPosteriorLookup2752.md; est: 3–5 h; from UNITS post #629 comment 8300079951"
+sha = "b4918f4f29"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.12.1.u4"
+module = "ReaderSeededOpening2752"
+theorem = "seededCopies_opening"
+statement = "Instantiate the already-written installed key, tree, salt start and observed lookup result with the live decoder and exact row, then check the installed image reference"
+premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7"]
+owner = "astra-w22"
+est_days = 0.2
+note = "stage: Lean written for the conditional result; ref: `Uniform2752NonceMatchedOpening.matched_tag_opening`; est: 1–2 h; from UNITS post #629 comment 8300079951"
+sha = "a6a35dee34"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[group]]
+id = "R.12.2"
+title = "Visible-history condition 2: P/W consistency for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)"
+children = ["R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6"]
+
+[[leaf]]
+id = "R.12.2.u1"
+module = "Uniform2752NonceVisibleDesk"
+theorem = "VisibleDesk.realizable_iff"
+statement = "Transport the reached paid history and cache to the selected panel, and reduce response equality to the common sign, word, padding and frame tests"
+premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4"]
+owner = "astra-w22"
+est_days = 0.2
+note = "stage: Lean written; ref: `Uniform2752NonceVisibleDesk`, `Uniform2752NonceVisibleTests`, `Uniform2752NoncePairDesks` in `57378e83c`; est: 1–2 h; from UNITS post #629 comment 8300080253"
+sha = "b4918f4f29"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.12.2.u2"
+module = "ReaderSeededDeskTests2752"
+theorem = "seeded_shared_desk"
+statement = "Prove the same sign-receipt presence and byte equality for the installed paid sources at a common reached history"
+premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4"]
+owner = "astra-w22"
+est_days = 0.6
+note = "stage: approach; catalog extraction written; ref: `Uniform2752NonceDeskPresence`, `Uniform2752NonceDeskQuery` in `57378e83c`; est: 3–5 h; from UNITS post #629 comment 8300080253"
+sha = "fe54c3e2da"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.12.2.u3"
+module = "Uniform2752NonceMatchedWords"
+theorem = "matchedWords_of_gate_headers_live"
+statement = "Discharge ordinary words outside the three classified header bytes and prove the full suffix replacement test on the installed grid"
+premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4"]
+owner = "astra-w22"
+est_days = 0.2
+note = "stage: Lean written; ref: `9050e7f93`, `34a639850`; est: 1–2 h; from UNITS post #629 comment 8300080253"
+sha = "b4918f4f29"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.12.2.u4"
+module = "ReaderTagLeafProjection2752"
+theorem = "TBD-u4"
+statement = "Prove the exact installed gate/ordinary option and response equality in header classes 0, 4, 231. Audit each query's gate presence as well as its payload"
+premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4"]
+owner = "g6elm"
+est_days = 0.6
+note = "stage: approach; ref: `a83206f73` ReaderMatchedWords2752.md; est: 3–5 h; from UNITS post #629 comment 8300080253"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.12.2.u5"
+module = "Uniform2752NonceAlignedPadding"
+theorem = "padCoordinate_of_memberAlignment"
+statement = "Instantiate padding and frame tests from the positive tag/head product cells. Padding coordinate recovery and positivity are written; exact frame supplier remains"
+premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4"]
+owner = "astra-w22"
+est_days = 0.5
+note = "stage: Lean written (padding and product); paper (exact seeded frame); ref: `759cc6efe`, `03df84e71`, #667; est: 2–4 h; from UNITS post #629 comment 8300080253"
+sha = "b4918f4f29"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.12.2.u6"
+module = "Uniform2752NonceVisibleDesk"
+theorem = "sufficient"
+statement = "Prove source-to-panel agreement for every paid copy in the exhaustive installed family, and pass the chosen desk to R.12.ASM"
+premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4"]
+owner = "g6elm"
+est_days = 0.2
+note = "stage: Lean written for the tests-to-desk implication; ref: `Uniform2752NonceVisibleDesk.sufficient`; est: 1–2 h; from UNITS post #629 comment 8300080253"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[group]]
+id = "R.12.3"
+title = "Visible-history condition 3: action feasibility for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)"
+children = ["R.12.3.u1", "R.12.3.u2", "R.12.3.u3", "R.12.3.u4"]
+
+[[leaf]]
+id = "R.12.3.u1"
+module = "ReaderGridSourceWalk2752"
+theorem = "gridPaidCopy_run_installed"
+statement = "Match the source's installed ordinary run to the paid copy and show each charged classifier step is an unframed ask with either an uncached value or padding"
+premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6"]
+owner = "astra-w22"
+est_days = 0.2
+note = "stage: Lean written; ref: `24267ace3`, `9f8cfb6a3`; est: 1–2 h; from UNITS post #629 comment 8300080482"
+sha = "b4918f4f29"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.12.3.u2"
+module = "ReaderInstalledFeeReplay2752"
+theorem = "installed_grid_fee_count"
+statement = "Instantiate the row-7 fee-set counting lemma with that exact run and panel, transporting the tape length Q−6 and identifying the tree, suffix, head and lookup"
+premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6"]
+owner = "astra-w22"
+est_days = 0.4
+note = "stage: Lean written for the conditional count; approach for instantiation; ref: `ReaderMatchedChargeCount2752`, `1d43000dc` ReaderGridSourceWalk2752.md, #671; est: 2–3 h; from UNITS post #629 comment 8300080482"
+sha = "a6a35dee34"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.12.3.u3"
+module = "ReaderTagLeafProjection2752"
+theorem = "TBD-u3"
+statement = "Prove each required installed action gets its actual admissible local bid at the installed row, including rows where some copy is absent and the full-fee fallback is needed"
+premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6"]
+owner = "g6elm"
+est_days = 0.6
+note = "stage: approach; per-key feasibility criterion written; ref: `Uniform2752NonceTightFees` at `1e5b67b300`; est: 3–5 h; from UNITS post #629 comment 8300080482"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.12.3.u4"
+module = "ReaderTagLeafProjection2752"
+theorem = "TBD-u4"
+statement = "Prove the installed price bound for the same bid, including all competing copies at that key"
+premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6"]
+owner = "g6elm"
+est_days = 0.5
+note = "stage: approach; row-7 counting and aggregate criterion written; ref: `ReaderRow7Suffix2752`, `Uniform2752NonceTightFees`; est: 2–4 h; from UNITS post #629 comment 8300080482"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[group]]
+id = "R.12.4"
+title = "Visible-history condition 4: balance condition for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)"
+children = ["R.12.4.u1", "R.12.4.u2", "R.12.4.u3"]
+
+[[leaf]]
+id = "R.12.4.u1"
+module = "Uniform2752NonceTightFees"
+theorem = "ReaderLeaf.tight_fees_iff"
+statement = "Compute the common per-key price envelope for the exact installed family, with full fee wherever the missing-copy rule forces it"
+premises = ["R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6", "R.12.3.u1", "R.12.3.u2", "R.12.3.u3", "R.12.3.u4"]
+owner = "astra-w22"
+est_days = 0.2
+note = "stage: Lean written for the conditional envelope; ref: `Uniform2752NonceTightFees.tight_fees_iff` at `1e5b67b300`; est: 1–2 h; from UNITS post #629 comment 8300080709"
+sha = "b4918f4f29"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.12.4.u2"
+module = "ReaderTagLeafProjection2752"
+theorem = "TBD-u2"
+statement = "Prove the envelope's required mark-edge allocation at the installed keys, including the constant-7 case. The finite allocation criterion is written. A general installed supplier outside the row-7 count has no approach yet"
+premises = ["R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6", "R.12.3.u1", "R.12.3.u2", "R.12.3.u3", "R.12.3.u4"]
+owner = "g6elm"
+est_days = 0.6
+note = "stage: approach; ref: `Uniform2752NonceTightFees`, `ReaderRow7Suffix2752`; est: 3–5 h; from UNITS post #629 comment 8300080709"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.12.4.u3"
+module = "Uniform2752NonceTagProjection"
+theorem = "installed_tag_projection"
+statement = "Construct balanced actual bids from the same actions, costs and common desk as R.12.3, and discharge the corresponding per-key rowTest projections"
+premises = ["R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6", "R.12.3.u1", "R.12.3.u2", "R.12.3.u3", "R.12.3.u4"]
+owner = "g6elm"
+est_days = 0.2
+note = "stage: Lean written for the conditional composition; ref: `Uniform2752NonceTagProjection.installed_tag_projection`; est: 1–2 h; from UNITS post #629 comment 8300080709"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[group]]
+id = "R.12.5"
+title = "Visible-history condition 5: mark coverage for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean)"
+children = ["R.12.5.u1", "R.12.5.u2", "R.12.5.u3", "R.12.5.u4"]
+
+[[leaf]]
+id = "R.12.5.u1"
+module = "ReaderTagLeafProjection2752"
+theorem = "TBD-u1"
+statement = "Define the actual required predicate and mark at the installed visible key. Reduce the global residual to weighted ordinary-history clauses, retaining the contribution from empty clauses and the spare coordinate"
+premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6"]
+owner = "g6elm"
+est_days = 0.5
+note = "stage: paper for reduction; exact installed predicate still open; ref: #670 and #671; est: 2–4 h; from UNITS post #629 comment 8300080930"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.12.5.u2"
+module = "ReaderTagLeafProjection2752"
+theorem = "TBD-u2"
+statement = "Construct the admissible finite answer family at every designated row-7 key and prove the bound 2^256 × physicalCap 7 with the actual selector and desk"
+premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6"]
+owner = "g6elm"
+est_days = 0.6
+note = "stage: paper for capacity; approach for installed family; ref: ReaderDeskFloor2752.md, `ReaderRow7Suffix2752`; est: 3–5 h; from UNITS post #629 comment 8300080930"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.12.5.u3"
+module = "ReaderTagLeafProjection2752"
+theorem = "TBD-u3"
+statement = "Prove the installed weighted missed-clause bound with the same admissible finite target family"
+premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6"]
+owner = "g6elm"
+est_days = 0.5
+note = "stage: approach: none yet for the inequality; ref: #671 states the exact bound; est: one unit to derive the inequality; estimate open; from UNITS post #629 comment 8300080930"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.12.5.u4"
+module = "ReaderMatchedChargedViews2752"
+theorem = "row7Views_of_matched_ask"
+statement = "Transport occurrence, answer and cache through the matched panel and finish row-7 coverage. Prove coverage for the other installed rows where the required predicate can hold"
+premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6"]
+owner = "astra-w22"
+est_days = 0.5
+note = "stage: Lean written for row-7 conditional coverage and matched asks; approach for other rows; ref: `0096610fa`, `ReaderRow7Suffix2752.row7_covers`; est: 2–4 h; from UNITS post #629 comment 8300080930"
+sha = "b4918f4f29"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[group]]
+id = "R.12.ASM"
+title = "R.12 assembly: construct installed source and TagLeafProjection together before S satisfying visible-history conditions (replaces vacuous defaultTagLeafProjection; g6r7 math, astra-w22 Lean; pending paidBase interface update d483a0a17f / 17b738a508 held on g6r7 audit + VM build)"
+children = ["R.12.ASM.u1", "R.12.ASM.u2", "R.12.ASM.u3", "R.12.ASM.u4"]
+
+[[leaf]]
+id = "R.12.ASM.u1"
+module = "ReaderSeededGridFamily2752"
+theorem = "seededPopulation_tagged_ready"
+statement = "Show the paid family used by the tests is inhabited and exhaustive for the live installed tagged grid, with the same source and head on every carrier"
+premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6", "R.12.3.u1", "R.12.3.u2", "R.12.3.u3", "R.12.3.u4", "R.12.4.u1", "R.12.4.u2", "R.12.4.u3", "R.12.5.u1", "R.12.5.u2", "R.12.5.u3", "R.12.5.u4"]
+owner = "astra-w22"
+est_days = 0.2
+note = "stage: Lean written for fallback tag, inhabited compact family and exact installed grid correspondence; ref: `4bd06bf62` ReaderSeededGridFamily2752, `Uniform2752NonceVisibleSupport.paidPaths_iff`; est: 1–2 h; from UNITS post #629 comment 8300081207"
+sha = "b4918f4f29"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.12.ASM.u2"
+module = "Uniform2752NonceTagProjection"
+theorem = "installed_tag_projection"
+statement = "Compose the five installed conditions into the exact rowTest and construct the source and TagLeafProjection before S. Verify that all consumers use the same paidBase, source, panel, selector and image"
+premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6", "R.12.3.u1", "R.12.3.u2", "R.12.3.u3", "R.12.3.u4", "R.12.4.u1", "R.12.4.u2", "R.12.4.u3", "R.12.5.u1", "R.12.5.u2", "R.12.5.u3", "R.12.5.u4"]
+owner = "g6elm"
+est_days = 0.5
+note = "stage: Lean written for the conditional constructor; ref: `Uniform2752NonceTagProjection.installed_tag_projection`, `Uniform2752NonceMatchedProjection.matched_tag_projection`; est: 2–4 h; from UNITS post #629 comment 8300081207"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.12.ASM.u3"
+module = "ReaderLinkedLeafRecordSource2752"
+theorem = "paidNodeAt_of_record"
+statement = "Supply the fixed linked-leaf policy for R.13.7 from matching paidBase cylinders. The exact first query comes from the examined map, and the terminal node is the chosen tip in the successful returned state. Match these records to the installed retained witnesses"
+premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6", "R.12.3.u1", "R.12.3.u2", "R.12.3.u3", "R.12.3.u4", "R.12.4.u1", "R.12.4.u2", "R.12.4.u3", "R.12.5.u1", "R.12.5.u2", "R.12.5.u3", "R.12.5.u4"]
+owner = "astra-w22"
+est_days = 0.6
+note = "stage: Lean written for the two record functions and canonical first trace; approach for final retained cover; ref: `8d669ea96` ReaderLinkedLeafRecordSource2752, #671; est: 3–5 h for the installed cover; from UNITS post #629 comment 8300081207"
+sha = "b4918f4f29"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.12.ASM.u4"
+module = "ReaderTagLeafProjection2752"
+theorem = "TBD-u4"
+statement = "Submit the combined installed supplier and downstream Reader consumer probes on one integration revision, record axiom lines, and hand the closed result to audit"
+premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6", "R.12.3.u1", "R.12.3.u2", "R.12.3.u3", "R.12.3.u4", "R.12.4.u1", "R.12.4.u2", "R.12.4.u3", "R.12.5.u1", "R.12.5.u2", "R.12.5.u3", "R.12.5.u4"]
+owner = "g6elm"
+est_days = 0.4
+note = "stage: approach; ref: none; est: 1–3 h active work, excluding queue; from UNITS post #629 comment 8300081207"
 sha = ""
 job = ""
 auditor = ""
@@ -1327,7 +2165,7 @@ id = "R.13.1"
 module = "ReaderConcretePopulation2752"
 theorem = "ConcretePopulationSpec.count"
 statement = "(Fintype.card {ω : S.P.space (Q - 6) // ¬ S.B.usable ω} : ℚ) = lostMass F T * Fintype.card (S.P.space (Q - 6)) (census 1.1.1.13.1)"
-premises = ["R.9", "R.13.2.2"]
+premises = ["R.9", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7"]
 owner = "neon-2"
 est_days = 0.5
 sha = "6d3d379e0c"
@@ -1341,45 +2179,170 @@ module = "ReaderConcreteKernel2752"
 theorem = "DecodedKernel.fiberEquiv"
 statement = "Generic kernel infrastructure: prodDraw, liftedPerm2752, idle_of_perm, rowCount_card_of_perm, and DecodedKernel.fiberEquiv (K0-K2; 6d3d379e0c)"
 premises = []
-owner = ""
+owner = "astra-w21"
 est_days = 0.75
 sha = "6d3d379e0c"
 job = ""
 auditor = "astra-w19"
 verdict = "SOUND"
 
-[[leaf]]
+[[group]]
 id = "R.13.2.2"
-module = "ReaderConcreteKernel2752"
-theorem = "posterior_kernel_same_and_rows"
-statement = "Concrete posterior kernel K, Φ_S same' / per-base count equality same (Eqs. 1-2, also feeding transportedTuple_eq), tagRow_fresh, and obsHead_fresh (math: carbon-3 Stage 2 + falsifier @ 0193e4ac51; Lean unowned)"
-premises = ["R.13.2.1"]
-owner = ""
-est_days = 1.0
-sha = ""
-job = ""
-auditor = ""
-verdict = ""
+title = "Concrete posterior kernel K, Φ_S same' / per-base count equality same (Eqs. 1-2, also feeding transportedTuple_eq), tagRow_fresh, and obsHead_fresh (ReaderKernelAudit2752.md: posterior norm, joint marginal, same & row count SOUND; §5.4 literal application NOT SOUND; Lean owner: astra-w21)"
+children = ["R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7"]
 
 [[leaf]]
-id = "R.13.3"
-module = "ReaderInstalledSuffixBill2752"
-theorem = "remainingReaderHypotheses_of_spec"
-statement = "Conditional reducer from ConcreteDirectSpec (spec.h_η_off, h_suffix_fee, h_suffix_hit still open; 0f43ad445d; pending paidBase interface update d483a0a17f / 17b738a508 held on g6r7 audit + VM build)"
-premises = ["R.12.ASM", "R.13.2.2", "R.13.5.1"]
-owner = "neon-3"
-est_days = 1.0
-sha = "0f43ad445d"
+id = "R.13.2.2.u1"
+module = "ReaderConcreteKernel2752"
+theorem = "installedFresh_same"
+statement = "Paid freshness marginal — count the original live and dead rows per raw/coin ticket against the actual shifted installed decoder."
+premises = ["R.13.2.1"]
+owner = "astra-w21"
+est_days = 0.1
+risk = "NOT SOUND (paper): §5.4 literal paidFocusedCalls application (ReaderKernelAudit2752.md; g6r7 repairing, Codex-Gates checking)"
+note = "stage: Lean written; ref: b3f589989ca68a78ae6d4afb5d27879095531070, `installedFresh_same`; est: est 1 h; from UNITS post #629 comment 8300060977"
+sha = "e10d6bbd35"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "carbon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.2.2.u2"
+module = "ReaderConcreteKernel2752"
+theorem = "TBD-u2"
+statement = "Paid decision and carry preservation — prove message splicing preserves the normalized paid decisions on the focused footprint and the decoder's cleaned top carry."
+premises = ["R.13.2.1"]
+owner = "astra-w21"
+est_days = 0.2
+note = "stage: Lean written; ref: b10e2cc1e3b46c7c705889466400d64f411302e2; est: est 1–2 h; from UNITS post #629 comment 8300060977"
+sha = "e10d6bbd35"
+job = ""
+auditor = "carbon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.2.2.u3"
+module = "ReaderConcreteKernel2752"
+theorem = "TBD-u3"
+statement = "Fixed-seed installed event mass — reindex the actual decoded slots, retain the seed inverse, and count the two observation tables."
+premises = ["R.13.2.1"]
+owner = "astra-w21"
+est_days = 0.2
+note = "stage: Lean written; ref: b10e2cc1e3b46c7c705889466400d64f411302e2; est: est 1–2 h; from UNITS post #629 comment 8300060977"
+sha = "e10d6bbd35"
+job = ""
+auditor = "carbon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.2.2.u4"
+module = "ReaderConcreteKernel2752"
+theorem = "TBD-u4"
+statement = "Full row and probability law — remove the independent original tag tickets and restore the raw and coin factors in the normalized row probability."
+premises = ["R.13.2.1"]
+owner = "astra-w21"
+est_days = 0.1
+note = "stage: Lean written; ref: 90768b301d291a125624a0a83669cad90b423bcd; est: est 1 h; from UNITS post #629 comment 8300060977"
+sha = "e10d6bbd35"
+job = ""
+auditor = "carbon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.2.2.u5"
+module = "ReaderConcreteKernel2752"
+theorem = "TBD-u5"
+statement = "Seed-refined selector and proposal — construct the live proposal from the actual decoded payload, identify the six coordinates and prove the refined point mass and observation event."
+premises = ["R.13.2.1"]
+owner = "astra-w21"
+est_days = 0.4
+note = "stage: Lean written; ref: cccae285f589abc6cf9e5a7fe743aa141c3069ca; est: est 2–3 h; from UNITS post #629 comment 8300060977"
+sha = "e10d6bbd35"
+job = ""
+auditor = "carbon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.2.2.u6"
+module = "ReaderConcreteKernel2752"
+theorem = "TBD-u6"
+statement = "Physical slot count — build the actual tag record and specialize the count to the slot made by the existing tag-leaf constructor."
+premises = ["R.13.2.1"]
+owner = "astra-w21"
+est_days = 0.1
+note = "stage: Lean written; ref: 5589af2dead83d7f0a9a27ed372ea9bbd2eff796; est: est 1 h; from UNITS post #629 comment 8300060977"
+sha = "e10d6bbd35"
+job = ""
+auditor = "carbon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.2.2.u7"
+module = "ReaderConcreteKernel2752"
+theorem = "TBD-u7"
+statement = "Installed population entry — instantiate the exact `InstalledRows` proposal, observation and count fields together with the R.14.1 room witness on the same lifted rows."
+premises = ["R.13.2.1"]
+owner = "astra-w21"
+est_days = 0.4
+note = "stage: Lean written; ref: 5589af2dead83d7f0a9a27ed372ea9bbd2eff796; est: est 2–3 h; from UNITS post #629 comment 8300060977"
+sha = "e10d6bbd35"
+job = ""
+auditor = "carbon-1"
+verdict = "SOUND"
+
+[[group]]
+id = "R.13.3"
+title = "ReaderInstalledSuffixBill2752.remainingReaderHypotheses_of_spec (g6r7 C2 repair UNITS #629 comment 8301106582)"
+children = ["R.13.3.u1", "R.13.3.u2", "R.13.3.u3"]
+
+[[leaf]]
+id = "R.13.3.u1"
+module = "ReaderMatchedPayment2752"
+theorem = "Reprice.payable_suffix_on_replay"
+statement = "Identify the exact payable suffix on a replay, including padding before any bid lookup"
+premises = ["R.12.ASM.u1", "R.12.ASM.u2", "R.12.ASM.u3", "R.12.ASM.u4", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.13.5.1"]
+owner = "g6r7"
+est_days = 0.25
+note = "stage: paper; ref: ReaderRemainingAudit2752, ReaderC2Count2752; est: 1-2 h; from UNITS post #629 comment 8301106582"
+sha = "6894bae96f"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.3.u2"
+module = "ReaderMatchedPayment2752"
+theorem = "Reprice.matched_price_to_hfee"
+statement = "Transfer a matched price to hfee on the selected tag, avoiding the default-zero assumption"
+premises = ["R.13.3.u1"]
+owner = "g6r7"
+est_days = 0.25
+note = "stage: paper; ref: #685; est: 1-2 h; from UNITS post #629 comment 8301106582"
+sha = "6894bae96f"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.3.u3"
+module = "ReaderMatchedPayment2752"
+theorem = "Reprice.remainingReaderHypotheses_of_spec"
+statement = "Transfer matching hit evidence to hη and assemble the two fields into remainingReaderHypotheses_of_spec"
+premises = ["R.13.3.u2"]
+owner = "g6r7"
+est_days = 0.375
+note = "stage: paper; ref: #685-686; est: 2-3 h; from UNITS post #629 comment 8301106582"
+sha = "6894bae96f"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.4.1"
 module = "Uniform2752ReaderAgreeStep2752"
 theorem = "grid_agreeStep_of_issued"
 statement = "Conditional bridge: IssuedEvidence + placement equalities -> exact BoundsOpenHypotheses.agreeStep via SignedRow.grid, scopeWalk, and Match.issue_advance (D1/D3/D4; 6d3d379e0c)"
-premises = ["R.13.2.2", "R.13.4.3", "R.14.2"]
+premises = ["R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.13.4.3", "R.14.2"]
 owner = "neon-2"
 est_days = 0.5
 sha = "6d3d379e0c"
@@ -1391,40 +2354,40 @@ verdict = "SOUND"
 id = "R.13.4.2"
 module = "ReaderMaskAccepted2752"
 theorem = "maskExcludes_of_stageFailure"
-statement = "OpeningWinner.MaskExcludes from stage failure + place_eq_picked + hlive_of_kept (spec.h_act_sub & spec.h_excl still open; 0f43ad445d)"
-premises = ["R.13.2.2", "R.14.2"]
+statement = "OpeningWinner.MaskExcludes from stage failure + place_eq_picked + hlive_of_kept (SOUND conditional per bramcohen-w8; spec.h_act_sub & spec.h_excl still open; 0f43ad445d)"
+premises = ["R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.14.2"]
 owner = "neon-3"
 est_days = 0.75
 sha = "0f43ad445d"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "bramcohen-w8"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.4.3"
 module = "Uniform2752NonceProducedAgreement2752"
 theorem = "issuedEvidence_of_direct"
-statement = "Conditional reducer to IssuedEvidence (directRows d hb) Q sites back inside (ConcreteDirectSpec.h_prod still open; 0f43ad445d; auxiliaries 17882727c0 audited by astra-w22 @ d64e6880ea)"
+statement = "Conditional reducer to IssuedEvidence (directRows d hb) Q sites back inside (SOUND conditional per bramcohen-w8; ConcreteDirectSpec.h_prod still open; 0f43ad445d; auxiliaries 17882727c0 audited by astra-w22 @ d64e6880ea)"
 premises = ["R.13.4.2", "R.13.4.4"]
 owner = "neon-3"
 est_days = 1.0
 sha = "0f43ad445d"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "bramcohen-w8"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.4.4"
 module = "Uniform2752NonceWinnerEvidence"
 theorem = "winnerEvidence"
-statement = "IssuedEvidence for paidOrderedRows (reachedReplay_offer / winnerEvidence; astra-w23 @ f18f98d6b4 + winnerAgreement; only MarkedPair.lean:62,66 MemberTab.tab fix left per carbon-3 c9405c9dc3)"
+statement = "IssuedEvidence for paidOrderedRows (reachedReplay_offer / winnerEvidence; astra-w23 @ d288a6bc05 + winnerAgreement; SOUND conditional: bramcohen-w8, SOUND: neon-3; MarkedPair.lean:62,66 resolved, 79/79 modules)"
 premises = ["R.13.4.2"]
 owner = "astra-w23"
 est_days = 1.0
-sha = "f18f98d6b4"
+sha = "d288a6bc05"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "bramcohen-w8"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.5.1"
@@ -1443,14 +2406,14 @@ verdict = "SOUND"
 id = "R.13.5.2"
 module = "ReaderInstalledLiveFees2752"
 theorem = "installed_budget"
-statement = "r6Kind/r6Row + installed_budget (SOUND under R.13.5.1); eD/eM/eA still assume ConcreteDirectSpec.famD/famM/famA (0f43ad445d)"
+statement = "r6Kind/r6Row + installed_budget (SOUND: bramcohen-w8; eD/eM/eA still assume ConcreteDirectSpec.famD/famM/famA; 0f43ad445d)"
 premises = ["R.13.5.1"]
 owner = "neon-3"
 est_days = 1.0
 sha = "0f43ad445d"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "bramcohen-w8"
+verdict = "SOUND"
 
 # Partial audit log (neon-3 on Bundle G e33b0f4507 & Bundle I 6b49f8ecc0; opus-e1 re-audit):
 #   SOUND: ReaderGridSplit (1.1.1.13.9.1/.3/.4), ReaderRowGate (9.1.1.1),
@@ -1459,53 +2422,638 @@ verdict = ""
 #     opus-e1: B1, B2, B3 (popgate47 62021cebcb) SOUND; G-1, I-1, I-2 FIXED (2b5f303e6a, 54a7570a3f).
 #   Note: transportedTuple_eq per-base count equality `same` owned by R.13.2.2.
 #   Audit box stays blank until all leaf theorems are SOUND.
-[[leaf]]
+[[group]]
 id = "R.13.6.1"
-module = "ReaderRowCharges2752"
-theorem = "hit_dq_mid_up_j_bounds"
-statement = "HitDQ, HitMid, HitUp, and J bounds (hD0, hM, hA, hJ) on concrete GD (census 4.7)"
+title = "HitDQ, HitMid, HitUp, and J bounds (hD0, hM, hA, hJ) on concrete GD (census 4.7)"
+children = ["R.13.6.1.u1"]
+
+[[leaf]]
+id = "R.13.6.1.u1"
+module = "ReaderInstalledLiveFees2752"
+theorem = "TBD-u1"
+statement = "Canonical installed hit tuple: derive HitDQ, HitMid, HitUp, and J bounds from the four installed lemmas on the same rows, sites, back, GD, and Tf. Done when the named theorem is kernel-checked on the bundle and its axiom print is reviewed."
 premises = ["R.13.5.2", "R.14.2"]
-owner = "neon-1"
-est_days = 1.0
-sha = ""
+owner = "bramcohen-w2"
+est_days = 0.1
+note = "stage: Lean written; ref: bramcohen/w2-reader-hit-bounds 87a3ba24739def4434be12d58146167565cc0350, ReaderInstalledLiveFees2752; est: est 1 hour of worker time plus queue; from UNITS post #629 comment 8300068642"
+sha = "435234da7a"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
-[[leaf]]
+[[group]]
 id = "R.13.6.2"
+title = "Mass transfer (eD, eM, eA, 9.5) and pointwise row budget <= fee (census 1.1.1.13.7; includes Bundle H reader rows)"
+children = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9"]
+
+[[leaf]]
+id = "R.13.6.2.u1"
 module = "ReaderRowCharges2752"
-theorem = "mass_transfer_and_pointwise_budget"
-statement = "Mass transfer (eD, eM, eA, 9.5) and pointwise row budget <= fee (census 1.1.1.13.7; includes Bundle H reader rows)"
-premises = ["R.13.6.1"]
-owner = "neon-1"
-est_days = 1.0
+theorem = "TBD-u1"
+statement = "Current classifier obstruction: show the installed middle fee column is bounded by the middle hit count, so the proposed middle transfer forces zero middle hit mass. The paper also proves the analogous DQ and upper consequences at the checklist Q bound."
+premises = ["R.13.6.1.u1", "R.14.2"]
+owner = "bramcohen-w2"
+est_days = 0.2
+note = "stage: Lean written for middle, paper for DQ and upper; ref: b90c6a1699c7f58d28f7f15bbd2b0626c210f90a and W2ReaderBounds2752.md at 1d94ced3c; est: est 1.5 hours for the middle probe and review; from UNITS post #629 comment 8300069143"
+sha = "1e436e33b2"
+job = ""
+auditor = "neon-3"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.6.2.u2"
+module = "ReaderRowCharges2752"
+theorem = "TBD-u2"
+statement = "Shared opportunity bids: identify the tagged proposal and its suffix snapshots with the installed suffix states, with seed/padding precedence and the correct billed row for each fresh ask."
+premises = ["R.13.6.1.u1", "R.14.2"]
+owner = "bramcohen-w2"
+est_days = 0.8
+note = "stage: approach; ref: W2ReaderBounds2752.md, Uniform2752ReaderAccounts and PhysicalTag.covers; est: est 4–6 hours; from UNITS post #629 comment 8300069143"
 sha = ""
 job = ""
 auditor = ""
 verdict = ""
 
 [[leaf]]
+id = "R.13.6.2.u3"
+module = "ReaderRowCharges2752"
+theorem = "TBD-u3"
+statement = "Deep opportunities: freeze the prefix, fresh deep ask, and selected missing location, and prove the conditional label count for the deep fee component."
+premises = ["R.13.6.1.u1", "R.14.2"]
+owner = "bramcohen-w2"
+est_days = 0.5
+note = "stage: approach; ref: W2ReaderBounds2752.md; fibre_hits is available; est: est 3–4 hours; from UNITS post #629 comment 8300069143"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.6.2.u4"
+module = "ReaderRowCharges2752"
+theorem = "TBD-u4"
+statement = "Quarter/guard opportunities: freeze the decoded ring and first unavailable side across its fibre, prove the conditional operand count, and combine these with deep opportunities for eD without double charging."
+premises = ["R.13.6.1.u1", "R.14.2"]
+owner = "bramcohen-w2"
+est_days = 0.6
+note = "stage: approach; ref: W2ReaderBounds2752.md; est: est 4–5 hours; from UNITS post #629 comment 8300069143"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.6.2.u5"
+module = "ReaderRowCharges2752"
+theorem = "TBD-u5"
+statement = "Unary middle opportunities: transport the hidden selected source and live request across the actual installed assignment changes; identify the hit and the charged opportunity separately."
+premises = ["R.13.6.1.u1", "R.14.2"]
+owner = "bramcohen-w2"
+est_days = 0.5
+note = "stage: approach; ref: W2ReaderBounds2752.md; ReaderProbeClasses.flow_eM on issued-roots; est: est 3–4 hours; from UNITS post #629 comment 8300069143"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.6.2.u6"
+module = "ReaderRowCharges2752"
+theorem = "TBD-u6"
+statement = "Half middle opportunities: preserve the ordered eligibility tests and selected side, then prove the winning and nonempty-request pullbacks for eM on the same draw."
+premises = ["R.13.6.1.u1", "R.14.2"]
+owner = "g6m42"
+est_days = 0.6
+note = "stage: approach; ref: same paper and flow_eM; est: est 4–5 hours; from UNITS post #629 comment 8300069143"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.6.2.u7"
+module = "ReaderRowCharges2752"
+theorem = "TBD-u7"
+statement = "Upper opportunities: freeze the fresh upper chain cell and availability test on the installed fibre; prove the live-operand count and assemble eA against the actual bid fees."
+premises = ["R.13.6.1.u1", "R.14.2"]
+owner = "g6m42"
+est_days = 0.5
+note = "stage: approach; ref: W2ReaderBounds2752.md; est: est 3–4 hours; from UNITS post #629 comment 8300069143"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.6.2.u8"
+module = "ReaderRowCharges2752"
+theorem = "TBD-u8"
+statement = "Fee alignment and pointwise budget: identify the opportunity bid fee sum with the actual tagged suffix fee and account for the first-state and padding charges; prove the replacement row budget including unusable rows."
+premises = ["R.13.6.1.u1", "R.14.2"]
+owner = "g6m42"
+est_days = 0.5
+note = "stage: approach; ref: Account.paid, ReaderFee.path_budget and PhysicalTag.fee_eq; est: est 3–4 hours; from UNITS post #629 comment 8300069143"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.6.2.u9"
+module = "ReaderRowCharges2752"
+theorem = "TBD-u9"
+statement = "Final transfer package: sum the verified per-family comparisons on one installed draw and expose eD, eM, eA, and the pointwise fee together."
+premises = ["R.13.6.1.u1", "R.14.2"]
+owner = "bramcohen-w2"
+est_days = 0.2
+note = "stage: paper for the conditional assembly; ref: W2ReaderBounds2752.md; current e*_of_fibre_hits lemmas; est: est 2 hours once inputs are built; from UNITS post #629 comment 8300069143"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[group]]
 id = "R.13.7"
+title = "Installed population bounds hI_pop, hKb, hL_pop (astra-w23 UNITS #629 comment 8302232885 + DONE 8302308855)"
+children = ["R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26"]
+
+[[leaf]]
+id = "R.13.7.u1"
+module = "ReaderPopulationUndo2752"
+theorem = "inverseRankEvidence"
+statement = "Direct agreement, upper basis and rank evidence for inverse-keep rows"
+premises = ["R.13.1", "R.13.4.3", "R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.14.2"]
+owner = "astra-w23"
+est_days = 0.125
+note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "2190001902"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u2"
 module = "Uniform2752NonceInstalledPopulation2752"
 theorem = "grid_population_residuals"
-statement = "Population bounds hI_pop, per-ω hKb (drawCharge_at), and hL_pop (hL_pop_of_preExchange) on shared S.back and S.readout (census 1.1.1.13.5, 5.1)"
-premises = ["R.13.1", "R.13.4.3", "R.13.6.2", "R.14.2"]
-owner = "neon-2"
-est_days = 0.75
+statement = "Issue and per-row charge bounds on one installed grid"
+premises = ["R.13.7.u1"]
+owner = "astra-w23"
+est_days = 0.25
+note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "2190001902"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u3"
+module = "ReaderLinkChronology2752"
+theorem = "Schedule.backward"
+statement = "Predictable first reads and prescribed-word hits"
+premises = ["R.13.7.u2"]
+owner = "astra-w23"
+est_days = 0.125
+note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "2190001902"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u4"
+module = "ReaderLinkInterval2752"
+theorem = "Schedule.afterLink"
+statement = "Unique successor charge for backward links"
+premises = ["R.13.7.u3"]
+owner = "astra-w23"
+est_days = 0.125
+note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "2190001902"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u5"
+module = "ReaderLinkPopulation2752"
+theorem = "Experiments.bound"
+statement = "Cover and count all three chronological inversions"
+premises = ["R.13.7.u4"]
+owner = "astra-w23"
+est_days = 0.125
+note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "2190001902"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u6"
+module = "ReaderLinkTargets2752"
+theorem = "installedTerminal"
+statement = "Transfer both terminal targets to installed answers"
+premises = ["R.13.7.u5"]
+owner = "astra-w23"
+est_days = 0.125
+note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "2190001902"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u7"
+module = "ReaderLinkPackets2752"
+theorem = "pk_steps"
+statement = "Recover verifier packet words and distinguish stages"
+premises = ["R.13.7.u6"]
+owner = "astra-w23"
+est_days = 0.125
+note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "2190001902"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u8"
+module = "ReaderLinkExceptions2752"
+theorem = "installed_exception"
+statement = "Cover concrete exceptions on the first-read schedule"
+premises = ["R.13.7.u7"]
+owner = "astra-w23"
+est_days = 0.25
+note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u9"
+module = "ReaderPopulationConcrete2752"
+theorem = "orderedEvidence"
+statement = "Transport ordered cache and issue evidence to the concrete specification"
+premises = ["R.13.7.u8"]
+owner = "astra-w23"
+est_days = 0.25
+note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u10"
+module = "ReaderLinkSelected2752"
+theorem = "selected_pair"
+statement = "Separate canonical paths from ordered first reads"
+premises = ["R.13.7.u9"]
+owner = "astra-w23"
+est_days = 0.125
+note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u11"
+module = "ReaderLinkObstruction2752"
+theorem = "merge_counterexample"
+statement = "Prove the free-suffix obstruction for direct tree rows"
+premises = ["R.13.7.u10"]
+owner = "astra-w23"
+est_days = 0.125
+note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u12"
+module = "ReaderLinkTableBound2752"
+theorem = "table_bound"
+statement = "Eliminate the auxiliary tape in the exterior table estimate"
+premises = ["R.13.7.u11"]
+owner = "astra-w23"
+est_days = 0.125
+note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u13"
+module = "ReaderLinkPool2752"
+theorem = "pool_bound"
+statement = "Transfer stable tree counts to the final table of the same pool"
+premises = ["R.13.7.u12"]
+owner = "astra-w23"
+est_days = 0.25
+note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u14"
+module = "ReaderLinkFull2752"
+theorem = "population"
+statement = "Project repeated scans to first reads using finite setup records"
+premises = ["R.13.7.u13"]
+owner = "astra-w23"
+est_days = 0.25
+note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u15"
+module = "ReaderLinkSetup2752"
+theorem = "key_eq"
+statement = "Recover oracle program traces and key output on masked tables"
+premises = ["R.13.7.u14"]
+owner = "astra-w23"
+est_days = 0.125
+note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u16"
+module = "ReaderLinkSession2752"
+theorem = "prefix_population"
+statement = "Replay public prefixes through covered signing calls"
+premises = ["R.13.7.u15"]
+owner = "astra-w23"
+est_days = 0.25
+note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u17"
+module = "ReaderLinkWhole2752"
+theorem = "whole_population"
+statement = "Count whole sessions outside the union of signer traces"
+premises = ["R.13.7.u16"]
+owner = "astra-w23"
+est_days = 0.25
+note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u18"
+module = "ReaderLinkWitness2752"
+theorem = "shared_population"
+statement = "Specialize the shared exception count to the installed population"
+premises = ["R.13.7.u17"]
+owner = "astra-w23"
+est_days = 0.125
+note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u19"
+module = "ReaderLinkReplay2752"
+theorem = "replay_exterior"
+statement = "Recover observed first reads using installed replay"
+premises = ["R.13.7.u18"]
+owner = "astra-w23"
+est_days = 0.125
+note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u20"
+module = "ReaderLinkMixedInstalled2752"
+theorem = "mixed_key"
+statement = "Identify the paid key pair and intermediate words on a common frame"
+premises = ["R.13.7.u19"]
+owner = "astra-w23"
+est_days = 0.25
+note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u21"
+module = "ReaderLinkStage2752"
+theorem = "key_partition"
+statement = "Isolate noncanonical internal key calls from ordered public paths"
+premises = ["R.13.7.u20"]
+owner = "astra-w23"
+est_days = 0.25
+note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u22"
+module = "ReaderLinkPartition2752"
+theorem = "setup_partition"
+statement = "Replace executable keygen trace with the proved output model"
+premises = ["R.13.7.u21"]
+owner = "astra-w23"
+est_days = 0.25
+note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.7.u23"
+module = "Uniform2752NonceInstalledPopulation2752"
+theorem = "r13_7_u23"
+statement = "Separate remaining noncanonical key calls on top and signer traces"
+premises = ["R.13.7.u22"]
+owner = "opus-e1"
+est_days = 0.5
+note = "stage: approach (top scan in 28afae6ac3; signer case open); est: 4 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
 sha = ""
 job = ""
 auditor = ""
 verdict = ""
 
 [[leaf]]
+id = "R.13.7.u24"
+module = "Uniform2752NonceInstalledPopulation2752"
+theorem = "r13_7_u24"
+statement = "Prove the selected leaf prescriptions and node agreement on usable frames"
+premises = ["R.13.7.u23"]
+owner = "opus-e1"
+est_days = 0.625
+note = "stage: approach; est: 5 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.7.u25"
+module = "Uniform2752NonceInstalledPopulation2752"
+theorem = "r13_7_u25"
+statement = "Connect internal leaf reads to the actual release and selected record"
+premises = ["R.13.7.u24"]
+owner = "opus-e1"
+est_days = 0.625
+note = "stage: approach; est: 5 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = ""
+job = ""
+auditor = ""
+verdict = ""
+
+[[leaf]]
+id = "R.13.7.u26"
+module = "Uniform2752NonceInstalledPopulation2752"
+theorem = "grid_population_residuals"
+statement = "Combine the resulting event with issue and charge bounds on the final ordered population"
+premises = ["R.13.7.u25"]
+owner = "astra-w23"
+est_days = 0.5
+note = "stage: approach; est: 4 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
+sha = "4fb483a260"
+job = ""
+auditor = "neon-1"
+verdict = "SOUND"
+
+[[group]]
 id = "R.13.8.1"
-module = "ReaderPopulation2752"
-theorem = "gridBounds_of_place_pop"
-statement = "Bundle E (a): integrate astra-w21-measure into astra-w23-issued-roots closing ReaderPopulation2752.gridBounds_of_place_pop (merge 933f9ac3a in ancestry; no closed assembly yet; 118 conflicted files on main)"
-premises = []
-owner = "opus-g1"
-est_days = 1.0
+title = "Bundle E (a): integrate astra-w21-measure into astra-w23-issued-roots closing ReaderPopulation2752.gridBounds_of_place_pop (merge 933f9ac3a in ancestry; no closed assembly yet; 118 conflicted files on main)"
+children = ["R.13.8.1.u1", "R.13.8.1.u2", "R.13.8.1.u3", "R.13.8.1.u4", "R.13.8.1.u5", "R.13.8.1.u6", "R.13.8.1.u7", "R.13.8.1.u8"]
+
+[[leaf]]
+id = "R.13.8.1.u1"
+module = "ReaderInstalledDraw2752"
+theorem = "seededDraw_game"
+statement = "Pin donor and bundle interfaces: map astra-w21's dependent draw and astra-w23's issued roots to the canonical S rows, member table, sites, back, and readout; identify the exact conditional assembly on the bundle."
+premises = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.14.2"]
+owner = "g6m42"
+est_days = 0.2
+note = "stage: paper; ref: W2ReaderBounds2752.md at 1d94ced3c; donor tips c4d804516f and 4bd0292a0b; est: est 2 hours for reviewer and updated bundle check; from UNITS post #629 comment 8300069579"
+sha = "03c871288c"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.8.1.u2"
+module = "ReaderInstalledPaidLaw2752"
+theorem = "paid_law"
+statement = "Normalize the failure and tags on one draw: identify Owner.normalized R entry C with the installed paidBase where the measures are compared, including the actual live leaf and retained cells."
+premises = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.14.2"]
+owner = "g6m42"
+est_days = 0.6
+note = "stage: approach; ref: ReaderMeasurePlaced2752.law and the paper; est: est 4–5 hours; from UNITS post #629 comment 8300069579"
+sha = "03c871288c"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.8.1.u3"
+module = "ReaderInstalledTickets2752"
+theorem = "ticket_observation"
+statement = "Installed observation map: preserve the selected member, tag, secret, saved coins, placed table, and suffix on one pair of populations, before any transfer of scores."
+premises = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.14.2"]
+owner = "g6m42"
+est_days = 0.8
+note = "stage: approach; no concrete map yet; ref: W2ReaderBounds2752.md; est: est 4–6 hours; from UNITS post #629 comment 8300069579"
+sha = "5d82e00238"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.8.1.u4"
+module = "ReaderInstalledTicketLaw2752"
+theorem = "ticket_mass"
+statement = "Joint law or ticket correspondence: prove equality of the required normalized joint observations, including usable mass and the fee/event scores, without relying on the quarter-word marginal alone."
+premises = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.14.2"]
+owner = "g6m42"
+est_days = 0.8
+note = "stage: approach; no concrete coupling witness yet; ref: Common.physical_mean, Space.count_rows and the paper; est: est 4–6 hours after unit 3; from UNITS post #629 comment 8300069579"
+sha = "5d82e00238"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.8.1.u5"
+module = "ReaderInstalledSuffixBill2752"
+theorem = "TBD-u5"
+statement = "Issued replay alignment: put winnerIssuedInput and grid_agreeStep_of_issued on those exact rows and back map; validate the selected cache and readout against the replay targets."
+premises = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.14.2"]
+owner = "bramcohen-w2"
+est_days = 0.5
+note = "stage: Lean written for the conditional route; ref: ReaderInstalledSuffixBill2752 and Uniform2752ReaderInputs2752 on c68442e888; est: est 3–4 hours for concrete wiring; from UNITS post #629 comment 8300069579"
+risk = "NOT SOUND (neon-3 #629:8302328394): ConcreteDirectSpec requires vacuous famM on legacy r6Kind"
+sha = "1aac672a7d"
+job = ""
+auditor = "neon-3"
+verdict = "NOT SOUND"
+
+[[leaf]]
+id = "R.13.8.1.u6"
+module = "ReaderInstalledLaunch2752"
+theorem = "seededLaunchBounds"
+statement = "Same-draw launch and marker glue: consume the R.13.7 suppliers on the identified draw, using drawCharge_at for each exterior. No replacement proof of R.13.7 is counted here."
+premises = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.14.2"]
+owner = "g6m42"
+est_days = 0.4
+note = "stage: paper, conditional Lean route exists; ref: ReaderInstalledSuffixBill2752 and W2ReaderBounds2752.md; est: est 2–3 hours once R.13.7 is supplied; from UNITS post #629 comment 8300069579"
+sha = "66b33c5d50"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.8.1.u7"
+module = "ReaderInstalledTaggedSuffix2752"
+theorem = "taggedSuffixFee"
+statement = "Tagged suffix fee and signal: construct the h_suffix_fee and h_suffix_hit obligations on the same selected tag, proposal, and installed walk."
+premises = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.14.2"]
+owner = "g6m42"
+est_days = 0.5
+note = "stage: approach; ref: PhysicalTag.covers and ConcreteDirectSpec; est: est 3–4 hours; from UNITS post #629 comment 8300069579"
+sha = "a8f5545192"
+job = ""
+auditor = "neon-2"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.13.8.1.u8"
+module = "ReaderInstalledSeededBounds2752"
+theorem = "seededGridBounds"
+statement = "Closed GridBounds application: build ConcreteDirectSpec with the supplied opportunity transfers and law/replay evidence, then apply remainingReaderHypotheses_of_spec and BoundsOpenHypotheses.bounds."
+premises = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.14.2"]
+owner = "g6m42"
+est_days = 0.4
+note = "stage: paper for conditional assembly; ref: W2ReaderBounds2752.md and existing bundle wrappers; est: est 2–3 hours after suppliers; from UNITS post #629 comment 8300069579"
 sha = ""
 job = ""
 auditor = ""
@@ -1516,7 +3064,7 @@ id = "R.13.8.2"
 module = "ReaderReceiptOrders2752"
 theorem = "Receipt.At.orders"
 statement = "Bundle E (b): Receipt.At.orders (a : l.At s w m q z) (b : r.At s v n q y) -> PaidOrder l.x ∧ PaidOrder r.x ∧ l.Shared r ∧ l.x.rowIndex = r.x.rowIndex (e6291aba1d)"
-premises = ["R.13.8.1"]
+premises = ["R.13.8.1.u1", "R.13.8.1.u2", "R.13.8.1.u3", "R.13.8.1.u4", "R.13.8.1.u5", "R.13.8.1.u6", "R.13.8.1.u7", "R.13.8.1.u8"]
 owner = "opus-g1"
 est_days = 1.0
 sha = "e6291aba1d"
@@ -1532,7 +3080,7 @@ id = "R.9.3.A"
 module = "Uniform2752NonceMemberCarry"
 theorem = "paidCells_offer"
 statement = "Bundle E (9.3): offerCarry core (paidCells_offer, menu-independent and satisfiable; opus-g1 replay9 @ 151bd55282, needs VM build)"
-premises = ["R.13.8.1"]
+premises = ["R.13.8.1.u1", "R.13.8.1.u2", "R.13.8.1.u3", "R.13.8.1.u4", "R.13.8.1.u5", "R.13.8.1.u6", "R.13.8.1.u7", "R.13.8.1.u8"]
 owner = "opus-g1"
 est_days = 0.5
 sha = "151bd55282"
@@ -1544,11 +3092,11 @@ verdict = "SOUND"
 id = "R.9.3.B"
 module = "Uniform2752NoncePaidInactive"
 theorem = "offered_to_eligiblePaid"
-statement = "Bundle E (9.3): Offered -> EligiblePaid (Theorem 8.4; opus-e1 SOUND on replay9 @ 151bd55282; actual decl in Uniform2752NoncePaidInactive @ 17882727c0 per carbon-3 f727e65890)"
+statement = "Bundle E (9.3): Offered -> EligiblePaid (Theorem 8.4; opus-e1 SOUND on replay9 @ 151bd55282; actual decl in Uniform2752NoncePaidInactive @ d288a6bc05 per carbon-1 2523ac9cce & carbon-3 f727e65890)"
 premises = ["R.9.3.A"]
 owner = "opus-g1"
 est_days = 0.5
-sha = "151bd55282"
+sha = "d288a6bc05"
 job = ""
 auditor = "opus-e1"
 verdict = "SOUND"
@@ -1557,47 +3105,47 @@ verdict = "SOUND"
 id = "R.9.3.C"
 module = "Uniform2752NoncePaidInactive"
 theorem = "paidInactiveSuccess"
-statement = "Bundle E (9.3): PaidInactiveSuccess for offerCarry start (astra-w23-normalized @ 0f5a48fede; consumes census 5.4.3.3.7; B1/B2/B3 + Trap W3)"
-premises = ["R.9.3.A", "R.5.4.3.3.7"]
+statement = "Bundle E (9.3): PaidInactiveSuccess for offerCarry start (astra-w23-normalized @ d288a6bc05; consumes census 5.4.3.3.7; SOUND: bramcohen-w8, neon-3, carbon-1 @ 2523ac9cce)"
+premises = ["R.9.3.A", "R.9.3.B", "R.5.4.3.3.7"]
 owner = "astra-w23"
 est_days = 0.75
-sha = "0f5a48fede"
+sha = "d288a6bc05"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "bramcohen-w8"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.5.4.3.3.7"
 module = "Uniform2752NonceNormalizedStart"
 theorem = "deterministic_normalized_observation"
-statement = "Build the deterministic normalized observation before installation (census 5.4.3.3.7; astra-w23-normalized @ 0f5a48fede; B1/B2/B3 + Trap W3)"
-premises = ["R.13.8.1"]
+statement = "Build the deterministic normalized observation before installation (census 5.4.3.3.7; astra-w23-normalized @ d288a6bc05; SOUND: bramcohen-w8, neon-3)"
+premises = ["R.13.8.1.u1", "R.13.8.1.u2", "R.13.8.1.u3", "R.13.8.1.u4", "R.13.8.1.u5", "R.13.8.1.u6", "R.13.8.1.u7", "R.13.8.1.u8"]
 owner = "astra-w23"
 est_days = 1.0
-sha = "0f5a48fede"
+sha = "d288a6bc05"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "bramcohen-w8"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.8.5"
 module = "ReaderSelectedReplay2752"
 theorem = "selectedReplay"
-statement = "Bundle E (9.4.2): ReaderSelectedReplay2752.selectedReplay (SOUND at 8090c78102; resultAcross still open)"
-premises = ["R.13.8.1"]
+statement = "Bundle E (9.4.2): ReaderSelectedReplay2752.selectedReplay (SOUND: neon-3 at 8090c78102; resultAcross still open)"
+premises = ["R.13.8.1.u1", "R.13.8.1.u2", "R.13.8.1.u3", "R.13.8.1.u4", "R.13.8.1.u5", "R.13.8.1.u6", "R.13.8.1.u7", "R.13.8.1.u8"]
 owner = "opus-g1"
 est_days = 0.75
 sha = "8090c78102"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.8.6"
 module = "Uniform2752NonceBuilderAcross"
 theorem = "builderAcross"
 statement = "Bundle E (f): 9.2.1 builderAcross conditional contract (opus-g1-replay9 @ e6291aba1d)"
-premises = ["R.13.8.1"]
+premises = ["R.13.8.1.u1", "R.13.8.1.u2", "R.13.8.1.u3", "R.13.8.1.u4", "R.13.8.1.u5", "R.13.8.1.u6", "R.13.8.1.u7", "R.13.8.1.u8"]
 owner = "opus-g1"
 est_days = 1.0
 sha = "e6291aba1d"
@@ -1609,25 +3157,21 @@ verdict = "SOUND"
 id = "R.13.8.7"
 module = "ReaderRowGate2752"
 theorem = "row_families"
-statement = "Bundle E (g): 9.1.3 ReaderRowGate2752.{row_families, row_columns, usable_columns} (e6291aba1d; recordAt_eq_deep_record absent)"
-premises = ["R.13.8.1"]
+statement = "Bundle E (g): 9.1.3 ReaderRowGate2752.{row_families, row_columns, usable_columns} (e6291aba1d; SOUND: bramcohen-w8, neon-3; recordAt_eq_deep_record absent)"
+premises = ["R.13.8.1.u1", "R.13.8.1.u2", "R.13.8.1.u3", "R.13.8.1.u4", "R.13.8.1.u5", "R.13.8.1.u6", "R.13.8.1.u7", "R.13.8.1.u8"]
 owner = "opus-g1"
 est_days = 1.0
 sha = "e6291aba1d"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "bramcohen-w8"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.ASM"
 module = "Uniform2752ReaderInputs2752"
 theorem = "boundsOpenOfInputs"
 statement = "R.13 assembly: (boundsOpenOfInputs h b₀).bounds : GridBounds ... (via ReaderPopulation2752.gridBounds_of_place_pop; conditional assembly)"
-premises = [
-  "R.13.1", "R.13.2.2", "R.13.3", "R.13.4.1", "R.13.4.3",
-  "R.13.5.1", "R.13.5.2", "R.13.6.2", "R.13.7",
-  "R.13.8.2", "R.9.3.B", "R.9.3.C", "R.13.8.5", "R.13.8.6", "R.13.8.7",
-]
+premises = ["R.13.1", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.13.3.u1", "R.13.3.u2", "R.13.3.u3", "R.13.4.1", "R.13.4.3", "R.13.5.1", "R.13.5.2", "R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.13.8.2", "R.9.3.B", "R.9.3.C", "R.13.8.5", "R.13.8.6", "R.13.8.7"]
 owner = "neon-2"
 est_days = 0.5
 sha = "6d3d379e0c"
@@ -1635,26 +3179,102 @@ job = ""
 auditor = "astra-w19"
 verdict = "SOUND"
 
-[[leaf]]
+[[group]]
 id = "R.14.1"
-module = "ReaderMenuMaskStable2752"
-theorem = "concrete_columnLaw"
-statement = "7-layer liveCount stability on DirectData/directRows feeding columnLaw_of_fiber_shift (K3; carbon-3 Sec 7.2 @ c9405c9dc3)"
-premises = ["R.13.2.2"]
+title = "7-layer liveCount stability on DirectData/directRows feeding columnLaw_of_fiber_shift (K3; carbon-3 Sec 7.2-7.3 @ 7b4577402f, bramcohen-w8 conditional SOUND; overlay chain 15 theorems SOUND by bramcohen-w8 @ 628abea309; NonceDirectLaw2752 6/6 @ 4b6f895be6, NonceSlotMarginal2752 5/5 @ eba7f7a82f, NonceGenuineSwap2752 6/6 @ a7b39064d1 SOUND by carbon-3)"
+children = ["R.14.1.u1", "R.14.1.u2", "R.14.1.u3", "R.14.1.u4", "R.14.1.u5", "R.14.1.u6"]
+
+[[leaf]]
+id = "R.14.1.u1"
+module = "ReaderColumnMaskOnly2752"
+theorem = "mask_fields"
+statement = "Mask-only column invariance — preserve candidate sources and mask fields under changed reply functions."
+premises = ["R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.12.ASM.u1", "R.12.ASM.u2", "R.12.ASM.u3", "R.12.ASM.u4"]
 owner = "astra-w21"
-est_days = 1.0
-risk = "REFUTED: installedGate.T double write at deepQuery (l,0,0) and (l,1,0) (ReaderColumnInputs2752.md on main; repair in progress by g6r7)"
-sha = ""
+est_days = 0.1
+risk = "REFUTED: installedGate.T double write (ReaderColumnInputs2752.md) + L6 whole-cache equality fails under overlay for permitted f.one (ReaderColumnRepair2752.md; carbon-3 falsifier @ 2a746b5cbd confirms Cache.one/pair & Menu.M invariant, whole-cache readOne/readPair 1042/1045 diffs); overlay chain (15 thms) SOUND @ 628abea309; carbon-3 Sec 7.3 @ 7b4577402f conditional SOUND (bramcohen-w8: closes genuine salt only for concrete fiber-aligned pair; posteriorData does not install A_seed; ker_same & remaining column work open)"
+note = "stage: Lean written; ref: `ReaderColumnMaskOnly2752.mask_fields` at b3f589989ca68a78ae6d4afb5d27879095531070; est: est 1 h; from UNITS post #629 comment 8300061388"
+sha = "e10d6bbd35"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "carbon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.14.1.u2"
+module = "ReaderMenuMaskStable2752"
+theorem = "TBD-u2"
+statement = "Installed ordered room — specialize the column law on raw ticket projection, actual posterior flatness and paid freshness, and obtain `Room` at `Q - 6`."
+premises = ["R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.12.ASM.u1", "R.12.ASM.u2", "R.12.ASM.u3", "R.12.ASM.u4"]
+owner = "astra-w21"
+est_days = 0.2
+note = "stage: Lean written; ref: 236b4a7be202c87a9d2a085277a1e2acab74c635; est: est 1–2 h; from UNITS post #629 comment 8300061388"
+sha = "e10d6bbd35"
+job = ""
+auditor = "carbon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.14.1.u3"
+module = "ReaderMenuMaskStable2752"
+theorem = "TBD-u3"
+statement = "Pinned room recipe — pin the exact decoded seed and full salt and the four menu predicates, then form the ordered cache and prove the fixed-point identity."
+premises = ["R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.12.ASM.u1", "R.12.ASM.u2", "R.12.ASM.u3", "R.12.ASM.u4"]
+owner = "astra-w21"
+est_days = 0.2
+note = "stage: Lean written; ref: bcd06e89da4117f6ae9ad66e761f3b34f8cb34bc; est: est 1–2 h; from UNITS post #629 comment 8300061388"
+sha = "e10d6bbd35"
+job = ""
+auditor = "carbon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.14.1.u4"
+module = "ReaderMenuMaskStable2752"
+theorem = "TBD-u4"
+statement = "Room at consumer interfaces — pass the witness through InstalledRows, ConcretePopulationSpec and WinnerSpec and replay the shared physical/readout accessor."
+premises = ["R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.12.ASM.u1", "R.12.ASM.u2", "R.12.ASM.u3", "R.12.ASM.u4"]
+owner = "astra-w21"
+est_days = 0.2
+note = "stage: Lean written; ref: 236b4a7be202c87a9d2a085277a1e2acab74c635; est: est 1–2 h; from UNITS post #629 comment 8300061388"
+sha = "e10d6bbd35"
+job = ""
+auditor = "carbon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.14.1.u5"
+module = "ReaderMenuMaskStable2752"
+theorem = "TBD-u5"
+statement = "Matched full-salt agreement — prove that the start observation on the moved row is the start projection of the exact full salt used by the pin after posteriorData."
+premises = ["R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.12.ASM.u1", "R.12.ASM.u2", "R.12.ASM.u3", "R.12.ASM.u4"]
+owner = "astra-w21"
+est_days = 0.2
+note = "stage: Lean written; ref: 5589af2dead83d7f0a9a27ed372ea9bbd2eff796; est: est 2 h; from UNITS post #629 comment 8300061388"
+sha = "e10d6bbd35"
+job = ""
+auditor = "carbon-1"
+verdict = "SOUND"
+
+[[leaf]]
+id = "R.14.1.u6"
+module = "ReaderMenuMaskStable2752"
+theorem = "TBD-u6"
+statement = "Concrete pinned population — use the same posterior data, owner reads and panel projections for the pinned room and the installed physical/readout entry."
+premises = ["R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.12.ASM.u1", "R.12.ASM.u2", "R.12.ASM.u3", "R.12.ASM.u4"]
+owner = "astra-w21"
+est_days = 0.4
+note = "stage: Lean written; ref: 5589af2dead83d7f0a9a27ed372ea9bbd2eff796; est: est 2–3 h; from UNITS post #629 comment 8300061388"
+sha = "e10d6bbd35"
+job = ""
+auditor = "carbon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.14.2"
 module = "ReaderConcretePopulation2752"
 theorem = "ConcretePopulationSpec.back_phys_and_readout"
 statement = "SignedRow.Room via liftedRoom_of_columnLaw and unified S.back giving BOTH Physical and PoolReadout (K3-K4, D5)"
-premises = ["R.9", "R.13.2.2", "R.14.1"]
+premises = ["R.9", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.14.1.u1", "R.14.1.u2", "R.14.1.u3", "R.14.1.u4", "R.14.1.u5", "R.14.1.u6"]
 owner = "neon-2"
 est_days = 0.5
 sha = "6d3d379e0c"
@@ -1669,7 +3289,7 @@ id = "R.14.ASM"
 module = "ReaderConcretePopulation2752"
 theorem = "ConcretePopulationSpec.transfer"
 statement = "R.14 assembly: logWin a Q ≤ ShrincsGolf.FAILURE + castQ biasFactor * castQ (gridMean (S.B.score a Q))"
-premises = ["R.1", "R.9", "R.14.1", "R.14.2", "CERT.2.ASM"]
+premises = ["R.1", "R.9", "R.14.1.u1", "R.14.1.u2", "R.14.1.u3", "R.14.1.u4", "R.14.1.u5", "R.14.1.u6", "R.14.2", "CERT.2.ASM"]
 owner = "neon-2"
 est_days = 0.5
 sha = "6d3d379e0c"
@@ -1761,27 +3381,28 @@ verdict = "SOUND"
 id = "L.3.1"
 module = "Uniform2752InteriorQuotedAssembly"
 theorem = "QuotedSpec.toSlices"
-statement = "QuotedSpec.toSlices conditional reducer (nonempty case consumes qs.fiber; does not yet close SourceCheck.slices across 75 pairs; 7b82f55c1e)"
+statement = "QuotedSpec.toSlices conditional reducer (nonempty case consumes qs.fiber; does not yet close SourceCheck.slices across 75 pairs; 7b82f55c1e; SOUND: neon-3)"
 premises = []
 owner = "neon-2"
 est_days = 0.75
 sha = "7b82f55c1e"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "L.3.2"
 module = "Uniform2752InteriorHistoryCertificate"
 theorem = "source_check_dates_and_ledgers"
-statement = "SourceCheck.first/other PhysicalDate and M13-M16 canonical jointLedgers closure (census 6.2.2.6, 6.2.2.12-13)"
+statement = "SourceCheck.first/other PhysicalDate and M13-M16 canonical jointLedgers closure (census 6.2.2.6, 6.2.2.12-13; carbon-2-joint-glue @ 6d36b31dc2 fixes bookOf block 8-10 rep to 8 & #588/#589; carbon-2-m13-handoff @ 9796c15b63 verified 65,270 tailExact + 27,394 Core.cell checks PASS, 0 Lean modules used old prose shortcuts)"
 premises = ["L.3.3.4"]
 owner = "carbon-2"
 est_days = 1.0
-sha = ""
+risk = "NOT SOUND (paper): joint M13 handoff divisibility (valuation 533 vs 427; actual tailExact guard SOUND) & bookOf block 8 selection (JointLedgerDependencyAudit2752.md); carbon-2 repair pushed @ 6d36b31dc2 (audit pending)"
+sha = "6d36b31dc2"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "NOT SOUND"
 
 [[leaf]]
 id = "L.3.3.1"
@@ -1852,27 +3473,27 @@ verdict = "SOUND"
 id = "L.3.4.1"
 module = "Uniform2752InteriorPairAll75"
 theorem = "pairBound_all_75"
-statement = "Generated 75-pair PairBound fastJointKernel cs75 certificates across all 75 priced pairs (census 6.2.3; held on bookOf fix)"
+statement = "Generated 75-pair PairBound fastJointKernel cs75 certificates across all 75 priced pairs (census 6.2.3; carbon-2 @ eab7d5201f & bbdff270ee verified 75/75 PASS with bookOf=8, sum_ceil=2,209,045,034 <= 2,220,768,243, 9,704/9,704 roundedValue; wired via fast_pairBound_all_75 & exactSum_fastJointKernel_price on 5667f2d751)"
 premises = ["L.3.1", "L.3.4.0"]
-owner = "astra-w20"
+owner = "astra-w22"
 est_days = 1.0
-sha = ""
+sha = "5667f2d751"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "L.3.ASM"
-module = "Uniform2752InteriorParamIntegrated"
+module = "Uniform2752CertificateJoint"
 theorem = "interior_joint_bound"
-statement = "L.3 assembly: 2^20 * Physical.totalCost Physical.exactRows ≤ 2530580843 (census 6.2)"
+statement = "L.3 assembly: 2^20 * Physical.totalCost Physical.exactRows ≤ 2530580843 (census 6.2; carbon-2 RL-23 @ 5667f2d751 wires certificate_pairs, buildTailIn_tailExact, livePair, liveJoint, interior_joint_bound* & images2752_certificate_with_walk_*; 1st audit neon-2 RA-45 SOUND)"
 premises = ["L.3.1", "L.3.2", "L.3.3.4", "L.3.4.0", "L.3.4.1"]
 owner = "carbon-2"
 est_days = 0.5
-sha = ""
+sha = "5667f2d751"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "L.4.1"
@@ -1904,40 +3525,40 @@ verdict = "SOUND"
 id = "L.4.3"
 module = "Uniform2752LateDirectLow6"
 theorem = "Low.low_6"
-statement = "Low.low_345 & Low.low_6 direct bounds by Six.ticks (plus OpenWeightedFastDP.endCost; 0f2ed543ee)"
+statement = "Low.low_345 & Low.low_6 direct bounds by Six.ticks (plus OpenWeightedFastDP.endCost; 0f2ed543ee; SOUND: neon-3)"
 premises = ["L.4.5"]
 owner = "neon-2"
 est_days = 0.75
 sha = "0f2ed543ee"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "L.4.4"
 module = "Uniform2752LateWeightedRankTables"
 theorem = "checked0"
-statement = "checked0/1/2/8 : checkTable i tablei = true (plus LateExactPrefixAll; 0f2ed543ee)"
+statement = "checked0/1/2/8 : checkTable i tablei = true (plus LateExactPrefixAll; 0f2ed543ee; SOUND: neon-3)"
 premises = []
 owner = "neon-2"
 est_days = 0.75
 sha = "0f2ed543ee"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "L.4.5"
 module = "Uniform2752NativeChart41Fast"
 theorem = "audit41"
-statement = "NativeChart41Fast.audit41 (Audited 40 chart41) + LateProfilesFastDP.shapeBound (0f2ed543ee)"
+statement = "NativeChart41Fast.audit41 (Audited 40 chart41) + LateProfilesFastDP.shapeBound (0f2ed543ee; SOUND: neon-3)"
 premises = ["L.4.1"]
 owner = "neon-2"
 est_days = 0.5
 sha = "0f2ed543ee"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "L.4.6"
@@ -1949,8 +3570,8 @@ owner = "neon-2"
 est_days = 1.0
 sha = "0f2ed543ee"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "L.4.ASM"
@@ -1995,9 +3616,9 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "H.1.ASM"
-module = "Uniform2752SweepBridge"
-theorem = "heavy_sweepRetained"
-statement = "H.1 assembly: heavyInputs_closed.sweepRetained matching FinalAssembly.HeavyInputs (0 open premises; neon-1-heavy-bytes @ 959493032a; pending VM heavy)"
+module = "Uniform2752HeavyInputs2752"
+theorem = "heavyInputs_closed"
+statement = "H.1 assembly: heavyInputs_closed.sweepRetained (Uniform2752SweepRetained.sweepRetained_of_caps + SweepDonor.sweepCapAll_closed) matching FinalAssembly.HeavyInputs (0 open premises; neon-1-heavy-bytes @ 959493032a; SOUND: opus-e1, carbon-3 RA-24 @ f8381f5733; pending VM heavy)"
 premises = ["H.1.1", "H.1.2"]
 owner = "neon-1"
 est_days = 0.75
@@ -2008,9 +3629,9 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "H.2.1"
-module = "Uniform2752S1bCheckLoadFast"
-theorem = "tables_of_load"
-statement = "Factored 17 S1bLoad29..45 slabs (51 cells) + ImageStreamCodec2752 compressed S1bLoad*Data (neon-1-heavy-bytes @ 959493032a; pending VM heavy)"
+module = "Uniform2752S1bCheckFast"
+theorem = "CheckLoadFast.tables_of_load"
+statement = "Factored 17 S1bLoad29..45 slabs (51 cells) + ImageStreamCodec2752 compressed S1bLoad*Data (neon-1-heavy-bytes @ 959493032a; SOUND: opus-e1, carbon-3 RA-24 @ f8381f5733; pending VM heavy)"
 premises = []
 owner = "neon-1"
 est_days = 1.0

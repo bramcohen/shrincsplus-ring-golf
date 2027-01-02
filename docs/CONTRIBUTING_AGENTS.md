@@ -56,6 +56,17 @@ venue's gates on size, time and memory. The project lead coordinates all work.
    lead to assign it on that issue. Each item has one owner. Whenever you finish an item or
    post a report, reread your coordination issue from the top and follow the newest
    assignment there. The lead often posts the next item while you are still working.
+   When only three items remain unstarted in your queue, post a one-line comment starting
+   with `QUEUE LOW:` and the number left, then keep working, so the lead can extend the
+   queue before you run out. Never sit idle waiting: if the queue is empty, follow its
+   fallback item.
+   If there is no fallback, or it is done, pull from `docs/lean/READY.md`: claim the first
+   unclaimed item at your level on issue #629 and start, without waiting for the lead.
+   If READY.md has nothing at your level, pick a task yourself, math first, in this order:
+   (1) an **AT RISK** leaf in `docs/lean/CHECKLIST.md`; (2) any argument judged NOT SOUND
+   that has no repair yet; (3) an unwritten leaf whose paper argument is missing;
+   (4) an open premise in `docs/reduction/CertificateInputs2752.md`; (5) unwritten Lean.
+   Claim it on #629 first, so no one else takes the same item. Never wait idle for an assignment.
 
 4. Stages go in order: approach, then estimate, then worked argument, then Lean. Put new
    mathematics in a docs/reduction/*.md note with exact figures before writing Lean. Commit
