@@ -52,30 +52,30 @@ def projectMenu (caps : List Nat) (ps : List Profile) : Menu :=
 def projectRows (caps : List Nat) (U : List UnivRow) : List Row :=
   mergeRows (U.map fun r => (projectMenu caps r.1, r.2)) []
 
+private theorem projectRows_cons (f : Menu → Nat) (caps : List Nat)
+    (x : UnivRow) (xs : List UnivRow) :
+    total f (projectRows caps (x :: xs)) =
+      f (projectMenu caps x.1) * x.2 + total f (projectRows caps xs) := by
+  simp only [projectRows, List.map_cons, mergeRows]
+  rw [mergeRows_total, mergeRows_total, add_total]
+  simp only [total, List.map_nil, List.sum_nil, Nat.add_zero]
+  rw [Nat.mul_comm x.2 (f (projectMenu caps x.1))]
+  ac_rfl
+
 private theorem projectRows_addUnivRow (f : Menu → Nat) (caps : List Nat) (x : UnivRow) :
     ∀ (U : List UnivRow),
       total f (projectRows caps (addUnivRow x U)) =
         f (projectMenu caps x.1) * x.2 + total f (projectRows caps U)
-  | [] => by
-    simp only [addUnivRow, projectRows, List.map_cons, List.map_nil, mergeRows, addRow,
-      total, List.sum_cons, List.sum_nil, Nat.add_zero]
+  | [] => by rw [addUnivRow, projectRows_cons]
   | y :: ys => by
-    simp only [addUnivRow]
+    rw [addUnivRow]
     by_cases h : (y.1 == x.1) = true
-    · rw [if_pos h]
+    · rw [if_pos h, projectRows_cons, projectRows_cons]
       have heq : y.1 = x.1 := beq_iff_eq.mp h
-      simp only [projectRows, List.map_cons, mergeRows]
-      rw [mergeRows_total, mergeRows_total, add_total, add_total]
-      simp only [total, List.map_nil, List.sum_nil, Nat.add_zero, heq, Nat.mul_add]
-      omega
-    · rw [if_neg h]
-      simp only [projectRows, List.map_cons, mergeRows]
-      rw [mergeRows_total, add_total]
-      have ih := projectRows_addUnivRow f caps x ys
-      simp only [projectRows] at ih
-      rw [ih, mergeRows_total, add_total]
-      simp only [total, List.map_nil, List.sum_nil, Nat.add_zero]
-      omega
+      simp only [heq, Nat.mul_add]
+      ac_rfl
+    · rw [if_neg h, projectRows_cons, projectRows_cons, projectRows_addUnivRow f caps x ys]
+      ac_rfl
 
 private theorem projectRows_mergeUnivRows (f : Menu → Nat) (caps : List Nat) :
     ∀ (A B : List UnivRow),
@@ -84,15 +84,8 @@ private theorem projectRows_mergeUnivRows (f : Menu → Nat) (caps : List Nat) :
   | [], B => by simp [mergeUnivRows, projectRows, mergeRows, total]
   | x :: xs, B => by
     rw [mergeUnivRows, projectRows_mergeUnivRows f caps xs (addUnivRow x B),
-      projectRows_addUnivRow f caps x B]
-    have hcons : total f (projectRows caps (x :: xs)) =
-        f (projectMenu caps x.1) * x.2 + total f (projectRows caps xs) := by
-      simp only [projectRows, List.map_cons, mergeRows]
-      rw [mergeRows_total, add_total]
-      simp only [total, List.map_nil, List.sum_nil, Nat.add_zero]
-      omega
-    rw [hcons]
-    omega
+      projectRows_addUnivRow f caps x B, projectRows_cons]
+    ac_rfl
 
 theorem projectRows_leafUniv_total (q r : Nat) (caps : List Nat) (m h : Nat) (hmh : m ≤ h)
     (E : List (BinKey × Profile)) :
@@ -113,6 +106,7 @@ theorem projectRows_leafUniv_total (q r : Nat) (caps : List Nat) (m h : Nat) (hm
   by_cases hk : (k.2.1.length == m) = true
   · rw [if_pos hk, if_pos hk]
     unfold projectMenu rawProfiles
+    apply congrArg (fun n => k.2.2.2.2 * k.2.2.1 * n)
     refine mxOf_congr q r m _ _ (fun z => ?_) (h - m)
     rw [mem_dedup]
     simp only [List.mem_map, mem_dedup]

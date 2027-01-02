@@ -1,0 +1,20 @@
+import Uniform2752RetainedFrontUniversalMenus
+
+/-! One cached universal menu column for the retained front sieve. -/
+namespace Uniform2752RetainedFrontUniversalMenus
+open Uniform2752RetainedFrontMenuBridge
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 0
+set_option maxRecDepth 200000
+
+open FastLit in
+noncomputable def univMenuCol10 : List (List UnivRow) := eval%
+  computeUnivCol candidates 10
+
+theorem univMenuCol10_eq :
+    computeUnivCol candidates 10 = univMenuCol10 := by
+  decide +kernel
+
+#print axioms univMenuCol10_eq
+end Uniform2752RetainedFrontUniversalMenus

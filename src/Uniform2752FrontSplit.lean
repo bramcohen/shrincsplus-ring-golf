@@ -8,6 +8,7 @@ import Uniform2752FrontSlice
 
 namespace Uniform2752FrontSplit
 open Uniform2752InteriorBandSieveUpperRef Uniform2752InteriorBandSieveExtraGroup
+open Uniform2752InteriorBandSieveShortRef (capsOf)
 set_option autoImplicit false
 
 abbrev Splits := List (Nat × Nat)
