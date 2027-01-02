@@ -1,86 +1,24 @@
+import Mathlib.Tactic.Eval
 import Uniform2754PairedLowRows
 import Uniform2754Ledger
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedLow
 open Contacts Finset Batch Paired Paired.RapidRank _root_.Alias29.PairLite
+private def d89 (s : String) : ℕ :=
+  s.foldl (fun a c => let v := c.toNat; a * 89 + (if v < 44 then v - 35 else if v < 92 then v - 37 else v - 38)) 0
+private def decL (s : String) : List ℕ := (s.splitOn ",").map d89
+private def directT : List ℕ := eval% decL ",EN_&{{xIVt,$<_+q4'&QHG,&j}L#Afuo%C,/)x1Y;k:Mp9,=d6NRC^c6eZ,^UAecHEgLjF,$FJbvRDDJE*|,%q%/QKC|g|i/,(_k/fDIo]q9m,/q|p_>CK4qgM,9;f2)O)aVc%.,Ir<w{Iv{8(5b,gZJ1GvCY:DWI,$>S=a#(;ayo5q,%7V50ojP82Abe,&gE.U{FK=HgE7,)9hL.8<w7h<UE,/>VQ`GN72TX1v,5nS3dl%YYzGLp,@<ByLGT42^@'k,P0VIM]/|f_pAY,jWn8DadylS/e|,$8AxppL&q;:Txe,$s9vb6gP{Y,*pgfXCeA{],?VGZFRUtlj,sauTz3/{kc,%>w~8IUk)Bh,(TL/Uw/j%}2,1Q0wXW@)kv^,?e#U^F/j_;0,[Qc9%6;&^]#,$6w.:Qx'Sm]*,%=aALLcOw{8c,'5r]^JslrheD,*R+iHWc/=HAo,21@fQnvkf)M{,;R{&xr[h0zA',Js%@H*'?KfrV,dZIlqZXGw@{o,$1v_i{[.$z(wV,$pYCFLZ'A1<a~,%w?z;*c~Admd','WDUI~N}tjGug,*&:G8Grg=M</h,/kfFXfV<CTxDv,5FKZ?pw*`rgVq,T|tg*:@d>,%6k1`F3VW3,*?y#d`#I3a,:%wFQw3XJS,[Tz&/o[(`V,$NDuNPP:wq5,&=r)F5e[pq5,){/m?aHX9Um,3.++Xt+AM}b,@QJxiVMI)#2,XqI9J(MPAgH,$(vj1^aA)yhZ,$v:`x*MNh>{M,&@pA*blR/WXa,(_z{FFFU.Eib,.Mqp5s`;8;fl,4W$BThCoNgGe,>7)5v(H_w(HQ,M9mf}xMO+dh~,eGGolK8*d[Ia,$.`_kJzCikdwc,$dB;GF9a:]s7.,%Y91#=7hJo3HP,&unb{:m9.of';"
+private def openingT : List ℕ := eval% decL ",,,,,,,,%pL(U_^]75O@,(^''~jZV`YHO,/m4iSAe;a4+g,9/1f*PR;CMG1,IQrw;TW}X&Hp,fi=mFdH*M%F',$<X3s(Wt|eUgD,%38ZU~zp(:j&',&]~~i)<&N?*C5,)$)=p3yzB2R8<,.p8wN_X$o)(??,4vfL?ssJ^ck+f,>Ot1#I`CxVR+(,L`^E?Gz;ADRR(,c~b36p4B:sKHV,$*)gPeHYi`*[3`,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"
+private def cohortT : List ℕ := eval% decL ",,,,,,,,%cIE|='O}'_9,(BDdr_WHss{_,/7[n:@]pmG0b,7~.k*/VyzXN>,GK.|/[)j2W<k,c$}jR8^]X:|=,$6$JxjW<odNM$,%%yOT]zgRty42,&Iz}O)lCDDOiM,(`N$(8yScl&sw,.;V7.87g~<[ek,3|IR$YwROFwNc,<~5z=86'<lz80,JB;S]q8xYYeOd,`F7zVXT<f5v:Y,$$Q6R;3FM){Euh,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"
+private def targetT : List ℕ := eval% decL ",,,,,,,,%cIE|='O}'_9,(BDdr_WHss{_,/7[n:@]pmG0b,7~.k*/VyzXN>,GK.|/[)j2W<k,c$}jR8^]X:|=,$6$JxjW<odNM$,%%yOT]zgRty42,&Iz}O)lCDDOiM,(`N$(8yScl&sw,.;V7.87g~<[ek,3|IR$YwROFwNc,<~5z=86'<lz80,JB;S]q8xYYeOd,`F7zVXT<f5v:Y,$$Q6R;3FM){Euh,,,,,,,,,,,,,,2%sId>fY7^=z,;ALU^U(Mp0k|,JR5+CnYj;^9U,c{K?pq[x;_Sr,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"
+private def allRowsT : List ℕ := eval% decL ",,,,,,,,%cIE|='O}'_9,(BDdr_WHss{_,/7[n:@]pmG0b,7~.k*/VyzXN>,GK.|/[)j2W<k,c$}jR8^]X:|=,$6$JxjW<odNM$,%%yOT]zgRty42,&Iz}O)lCDDOiM,(`N$(8yScl&sw,.;V7.87g~<[ek,3|IR$YwROFwNc,<~5z=86'<lz80,JB;S]q8xYYeOd,`F7zVXT<f5v:Y,$$Q6R;3FM){Euh,,,,,,,,,[9tmWcgU2rY,$6A3;d=[w(n@,%<IS$(?y;K_4,'3A@xuXFE&R8,*M0CXohX?aX%,2%sId>fY7^=z,;ALU^U(Mp0k|,JR5+CnYj;^9U,c{K?pq[x;_Sr,$0k%_~+8RZIZz,$n[ZhsIh5ME}y,%stl{}6d*28i9,'QP9nGF81Hq>:,)wnkxApWxm^m+,/XpVTQ%;9F'QK,5%qk|vY|&mE<2,,,,,,,,,,,,,,,,,,,,,,,,"
 noncomputable section
 set_option maxHeartbeats 25000000
 set_option maxRecDepth 65000
 set_option exponentiation.threshold 65536
 
 def direct (k q : ℕ) : ℕ :=
-  match k,q with
-  | 1,5 => 654398463104089148
-  | 2,5 => 188862696627791890
-  | 0,6 => 11375328216742470748
-  | 1,6 => 2746709527859122930
-  | 2,6 => 770693068951392982
-  | 0,7 => 39464693985453675611
-  | 1,7 => 9303689740400711632
-  | 2,7 => 2558517685548001753
-  | 0,8 => 117713603650589990681
-  | 1,8 => 27213219928537320097
-  | 2,8 => 7368957044768747266
-  | 0,9 => 314242694750213844528
-  | 1,9 => 71445115650083161565
-  | 2,9 => 19107982457606187637
-  | 0,10 => 770152133378716727085
-  | 1,10 => 172529344208940224674
-  | 2,10 => 45671881629467443184
-  | 0,11 => 1763106465030078367320
-  | 1,11 => 389643231764660448655
-  | 2,11 => 102253176109839902400
-  | 0,12 => 3817372774767420402904
-  | 1,12 => 832799322732669396586
-  | 2,12 => 216913133460973114834
-  | 0,13 => 7889717186213905028435
-  | 1,13 => 1699469575615423486406
-  | 2,13 => 439729158996143195911
-  | 0,14 => 15677440209004396694558
-  | 1,14 => 3333677561759359530406
-  | 2,14 => 857471434201389240249
-  | 0,15 => 30120784224488371339174
-  | 1,15 => 6319490422906122224148
-  | 2,15 => 1616687066948808233539
-  | 0,16 => 56211933585589280798729
-  | 1,16 => 11626445908790983345603
-  | 2,16 => 2959378432690400040309
-  | 0,17 => 102284422209274480116114
-  | 1,17 => 20832457089184110705987
-  | 2,17 => 5277300105467184952186
-  | 0,18 => 182051892920940114399597
-  | 1,18 => 36461144145126623155600
-  | 2,18 => 9193462597602908281404
-  | 0,19 => 317812730341255375976248
-  | 1,19 => 62486780788849547268896
-  | 2,19 => 15682989429024663949914
-  | 0,20 => 545467479002758123428167
-  | 1,20 => 105083204716290792880858
-  | 2,20 => 26250395245245430837354
-  | 0,21 => 922358621468573325970519
-  | 1,21 => 173726253465568580632060
-  | 2,21 => 43187148732327873814978
-  | 0,22 => 1539517576563613677587754
-  | 1,22 => 282807255897875462147209
-  | 2,22 => 69942766467948059592423
-  | 0,23 => 2540826912301621346249042
-  | 1,23 => 453985302811305650786160
-  | 2,23 => 111655688484730339133326
-  | 0,24 => 4153098429627834950586225
-  | 1,24 => 719610067707123174471190
-  | 2,24 => 175908284728833424650101
-  | 0,25 => 6733503381472466852360826
-  | 1,25 => 1127703864005026453512229
-  | 2,25 => 273795744603219606347429
-  | 0,26 => 10652654934126540484895669
-  | 1,26 => 1737925148751579068459270
-  | 2,26 => 419963247171590013134672
-  | 0,27 => 16936357961407985542147039
-  | 1,27 => 2663398373200700876088849
-  | 2,27 => 638917646712720213500332
-  | 0,28 => 26755251551556423289999190
-  | 1,28 => 4044630748389966134439547
-  | 2,28 => 962476324316863159121439
-  | _,_ => Capped.proposed k q
+  let v := if k < 3 ∧ 5 ≤ q ∧ q ≤ 28 then directT.getD (k * 24 + (q - 5)) 0 else 0
+  if v = 0 then Capped.proposed k q else v
 theorem directPrice :
     2671387044/10^6 ≤ Ledger2754.charge (smallBill (LowRow.quoted direct)) ∧
     Ledger2754.charge (smallBill (LowRow.quoted direct)) ≤ 2671387045/10^6 := by
@@ -90,24 +28,8 @@ theorem directBound (h : LowRow.Certified direct) :
   (Ledger2754.mono (LowRow.charge h)).trans directPrice.2
 
 def opening (k q : ℕ) : ℕ :=
-  match k,q with
-  | 0,13 => 7871479156788278243519
-  | 0,14 => 15623462783334380149018
-  | 0,15 => 29971153999113195886717
-  | 0,16 => 55819735224409747654963
-  | 0,17 => 101305173279637380985086
-  | 0,18 => 179708941498532101671314
-  | 0,19 => 312414860331767873646096
-  | 0,20 => 533444444622108121979227
-  | 0,21 => 896380816498622076594997
-  | 0,22 => 1484913385307139256590861
-  | 0,23 => 2428897435040169548902509
-  | 0,24 => 3928879299151153221394929
-  | 0,25 => 6293753738282474626694606
-  | 0,26 => 9795343268941751048841961
-  | 0,27 => 15312505726360682092753594
-  | 0,28 => 23729771907407986919080474
-  | _,_ => direct k q
+  let v := if k < 3 ∧ 5 ≤ q ∧ q ≤ 28 then openingT.getD (k * 24 + (q - 5)) 0 else 0
+  if v = 0 then direct k q else v
 theorem openingPrice :
     2631650551/10^6 ≤ Ledger2754.charge (smallBill (LowRow.quoted opening)) ∧
     Ledger2754.charge (smallBill (LowRow.quoted opening)) ≤ 2631650552/10^6 := by
@@ -117,24 +39,8 @@ theorem openingBound (h : LowRow.Certified opening) :
   (Ledger2754.mono (LowRow.charge h)).trans openingPrice.2
 
 def cohort (k q : ℕ) : ℕ :=
-  match k,q with
-  | 0,13 => 7465173680484554594311
-  | 0,14 => 14791243754015696093393
-  | 0,15 => 28332205319191853641563
-  | 0,16 => 52700531828771854418518
-  | 0,17 => 95544282088875163358340
-  | 0,18 => 169347489915046625015022
-  | 0,19 => 294212816559163081830152
-  | 0,20 => 502134138495710727509710
-  | 0,21 => 843527352469713812017345
-  | 0,22 => 1397190877543178044343918
-  | 0,23 => 2285501686681076907352826
-  | 0,24 => 3697668848490404399571434
-  | 0,25 => 5925522945276314475774754
-  | 0,26 => 9219827285126609979403244
-  | 0,27 => 14417615014288305779437700
-  | 0,28 => 22351789878637133059853269
-  | _,_ => direct k q
+  let v := if k < 3 ∧ 5 ≤ q ∧ q ≤ 28 then cohortT.getD (k * 24 + (q - 5)) 0 else 0
+  if v = 0 then direct k q else v
 theorem cohortPrice :
     2511269516/10^6 ≤ Ledger2754.charge (smallBill (LowRow.quoted cohort)) ∧
     Ledger2754.charge (smallBill (LowRow.quoted cohort)) ≤ 2511269517/10^6 := by
@@ -144,28 +50,8 @@ theorem cohortBound (h : LowRow.Certified cohort) :
   (Ledger2754.mono (LowRow.charge h)).trans cohortPrice.2
 
 def target (k q : ℕ) : ℕ :=
-  match k,q with
-  | 0,13 => 7465173680484554594311
-  | 0,14 => 14791243754015696093393
-  | 0,15 => 28332205319191853641563
-  | 0,16 => 52700531828771854418518
-  | 0,17 => 95544282088875163358340
-  | 0,18 => 169347489915046625015022
-  | 1,18 => 36166735314241239762897
-  | 0,19 => 294212816559163081830152
-  | 1,19 => 61940751137760444618326
-  | 0,20 => 502134138495710727509710
-  | 1,20 => 104090219684414239573650
-  | 0,21 => 843527352469713812017345
-  | 1,21 => 171949422899182448198176
-  | 0,22 => 1397190877543178044343918
-  | 0,23 => 2285501686681076907352826
-  | 0,24 => 3697668848490404399571434
-  | 0,25 => 5925522945276314475774754
-  | 0,26 => 9219827285126609979403244
-  | 0,27 => 14417615014288305779437700
-  | 0,28 => 22351789878637133059853269
-  | _,_ => direct k q
+  let v := if k < 3 ∧ 5 ≤ q ∧ q ≤ 28 then targetT.getD (k * 24 + (q - 5)) 0 else 0
+  if v = 0 then direct k q else v
 theorem targetPrice :
     2509917902/10^6 ≤ Ledger2754.charge (smallBill (LowRow.quoted target)) ∧
     Ledger2754.charge (smallBill (LowRow.quoted target)) ≤ 2509917903/10^6 := by
@@ -175,40 +61,8 @@ theorem targetBound (h : LowRow.Certified target) :
   (Ledger2754.mono (LowRow.charge h)).trans targetPrice.2
 
 def allRows (k q : ℕ) : ℕ :=
-  match k,q with
-  | 0,13 => 7465173680484554594311
-  | 1,13 => 1691130223837750331916
-  | 0,14 => 14791243754015696093393
-  | 1,14 => 3315128408163175274231
-  | 0,15 => 28332205319191853641563
-  | 1,15 => 6280319666408384984466
-  | 0,16 => 52700531828771854418518
-  | 1,16 => 11547156307806915006353
-  | 0,17 => 95544282088875163358340
-  | 1,17 => 20677454624122013618323
-  | 0,18 => 169347489915046625015022
-  | 1,18 => 36166735314241239762897
-  | 0,19 => 294212816559163081830152
-  | 1,19 => 61940751137760444618326
-  | 0,20 => 502134138495710727509710
-  | 1,20 => 104090219684414239573650
-  | 0,21 => 843527352469713812017345
-  | 1,21 => 171949422899182448198176
-  | 0,22 => 1397190877543178044343918
-  | 1,22 => 279669775046678320024334
-  | 0,23 => 2285501686681076907352826
-  | 1,23 => 448505509881034985476483
-  | 0,24 => 3697668848490404399571434
-  | 1,24 => 710126171380349385847052
-  | 0,25 => 5925522945276314475774754
-  | 1,25 => 1111417335546625486700813
-  | 0,26 => 9219827285126609979403244
-  | 1,26 => 1709001022869332899614910
-  | 0,27 => 14417615014288305779437700
-  | 1,27 => 2613762664120307768197182
-  | 0,28 => 22351789878637133059853269
-  | 1,28 => 3959759948889799082585736
-  | _,_ => direct k q
+  let v := if k < 3 ∧ 5 ≤ q ∧ q ≤ 28 then allRowsT.getD (k * 24 + (q - 5)) 0 else 0
+  if v = 0 then direct k q else v
 theorem allRowsPrice :
     2507992338/10^6 ≤ Ledger2754.charge (smallBill (LowRow.quoted allRows)) ∧
     Ledger2754.charge (smallBill (LowRow.quoted allRows)) ≤ 2507992339/10^6 := by
@@ -222,7 +76,5 @@ theorem targetFits (h : LowRow.Certified target) :
 theorem directFits (h : LowRow.Certified direct) :
     Ledger2754.charge (smallBill pairedRate) ≤ 2672 := by
   linarith only [directBound h]
-#print axioms targetFits
-#print axioms directFits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedLow

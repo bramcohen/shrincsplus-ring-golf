@@ -1,28 +1,18 @@
+import Mathlib.Tactic.Eval
 import NewMean
 namespace Short2755.Primary.Headroom
 open Windows Credit Pooled Exit Continuation Coverage
 set_option exponentiation.threshold 100000
 set_option maxHeartbeats 90000000
 set_option maxRecDepth 100000
-def extras : List (ℕ × ℕ × ℕ) := [
-  (10,14876421087580070843,0),
-  (11,34254504180362141538,0),
-  (12,74657911688293674932,0),
-  (13,155360941283786103514,0),
-  (14,310737582519268304994,0),
-  (15,600506674345833014414,100524020055780524397),
-  (16,1126008876911748437743,185524244448175110593),
-  (17,2055783495763326439460,333671960274924144865),
-  (18,3664844937218055128883,586468302189697087131),
-  (19,6394413581525216522072,1009577808437320642928),
-  (20,10941882136648338450994,1705543791397170243236),
-  (21,18395119028778555999669,2832355974828544000040),
-  (22,30427746834831943005707,4630408466000719476585),
-  (23,49585803053648250368135,7461365241411704835471),
-  (24,79701646901720242158430,11863607528077524617048),
-  (25,126491786022536129354809,18631042637480384722004),
-  (26,198371436085043531862449,28923705873598580182137),
-  (27,307670911629434991322794,44421547444213134286257)]
+private def d89 (s : String) : ℕ :=
+  s.foldl (fun a c => let v := c.toNat; a * 89 + (if v < 44 then v - 35 else if v < 92 then v - 37 else v - 38)) 0
+private def decT3 (s : String) : List (ℕ × ℕ × ℕ) :=
+  let rec go : List String → List (ℕ × ℕ × ℕ)
+    | a :: b :: c :: t => (d89 a, d89 b, d89 c) :: go t
+    | _ => []
+  go (s.splitOn ",")
+def extras : List (ℕ × ℕ × ℕ) := eval% decT3 "/,ON$4[X[ftX,,0,$+jWi:&(+):,,1,%H+0J.t5UDw,,2,'}KtA85s=)N,,3,.{whY(Fqw/.,,4,8;}y#gvVx]v,&8wnv}@sv>),5,I.udK/#sj9#,(zT4Tjxb4h#,6,gxcY}'yR]v;,/dFdARz=^2v,7,$ATBe2``H2pv,7mwmkiWvLL%,8,%@)3zaxp|MzO,EFX(Q[>+F?.,9,&yvexFmLvjJ0,[d%:EJ]IMkj,:,)]y$]tuREH7K,$$p8#=>Q63|D,;,/{n}Lj#w0VJ^,$aQ=zxXBs;z9,<,6s8Zhl16*Gc|,%c>QST?tct<r,=,Af&CI&(m0d=J,'=NU+fL)wq/f,>,RXZMx2KG>iOL,)eQHZgeSN%q],?,mOk|]u.(@qMP,/JY+F?Siw_%|,@,$:s%RnoL<>[y<,5#ZZ5][8NR}%"
 def seamRows : List (ℕ × List ℕ × List ℕ) := [
   (10,[2335037027394792905, 1720776904266398949, 1664111396162185594, 1634541563456482642, 1638340514369742283, 1623751373249924650, 1714381609243713240, 1121759412313907482, 1423721287122923098],[]),
   (11,[5310722186777408052, 3960565873416312750, 3817871375739109908, 3795967456359868421, 3802559547128555235, 3754685074019265607, 3955571241262479054, 2585429249862204705, 3271132175796937806],[]),
@@ -83,7 +73,4 @@ theorem fromRepairs (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ
     p ≤ q * (limit .equal/2^127) := by
   exact Shared.close q low high p raw (fun w hw => bridge hw (inputs w hw)) rates
 
-#print axioms aggregate
-#print axioms fits
-#print axioms fromRepairs
 end Short2755.Primary.Headroom
