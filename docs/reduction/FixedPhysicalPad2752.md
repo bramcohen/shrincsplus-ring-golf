@@ -1,5 +1,7 @@
 # Recommended fixed physical padding pilot
 
+If RS-10b lands, use [LateAfterRegen2752](LateAfterRegen2752.md) instead.
+
 Use this as the entry point for the paper route on the post-RS-08
 inventory at 696ed294df502255cfa79f193d2b179be496ce18. This selection
 supersedes the separate frame-only optimizations. It keeps the outer

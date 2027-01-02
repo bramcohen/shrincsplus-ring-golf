@@ -1,4 +1,4 @@
-"""Recheck one fixed joint schedule independently of the pricing optimizers."""
+"""Recheck fixed joint schedules independently of the pricing optimizers."""
 import re
 import subprocess
 import sys
@@ -70,7 +70,7 @@ def sweep_cost():
     return sum(map(ceil, groups.values()))
 
 
-def late_cost():
+def late_cost(loads=LATE):
     direct = read("LateDirectSixFees").split("def ticks")[1]
     rows = [list(map(int, x.split(","))) for x in re.findall(r"=> \[([0-9,\n ]+)\]", direct)]
     assert list(map(len, rows)) == [28]*3 and sum(map(sum, rows)) == 723140559
@@ -86,18 +86,18 @@ def late_cost():
     total = 384789314
     for k, u in enumerate(WIDTHS):
         for n in range(3, 29):
-            m = next_load(LATE, n)
+            m = next_load(loads, n)
             charge = rows[k][m-1] + sum(cells.get((j, k, m), 0) for j in range(32, 40))
             total += ceil(charge * W[u, n] / W[u, m] * Fraction(512, 511)**(m-n))
     return total
 
 
-def inventory():
+def inventory(loads=LATE, include_early=True):
     early = {f"src/Uniform2752S1bLoad{n}{suffix}.lean" for n in range(29, 46)
              if n not in EARLY for suffix in ("", "Data")}
-    late = {f"src/LateDirect{stem}{n}.lean" for n in range(7, 29) if n not in LATE
+    late = {f"src/LateDirect{stem}{n}.lean" for n in range(7, 29) if n not in loads
             for stem in ("Frames", "Ready", "State", "Dates", "Charges")}
-    paths = early | late
+    paths = early | late if include_early else late
     sizes = {line.split()[4]: int(line.split()[3]) for line in
              git("ls-tree", "-rl", PIN, "--", *sorted(paths)).decode().splitlines()}
     assert set(sizes) == paths
@@ -114,3 +114,26 @@ if __name__ == "__main__":
     assert inventory() == (69, 1945423)
     print("early+middle, sweep, heavy, late ticks:", early, sweep, heavy, late)
     print("named files, raw bytes:", inventory())
+
+    regen = "91cd900c12892b6633534bf934c7b8ee60e1f3d6"
+    assert not git("diff", "--name-only", regen+"^", regen, "--", "src/LateDirect*")
+    old = [f"src/Uniform2752S1bLoad{n}{suffix}.lean" for n in range(29, 46)
+           if n not in EARLY for suffix in ("", "Data")]
+    assert not git("diff", "--name-only", PIN, regen+"^", "--", *old)
+    blobs = git("ls-tree", "-rl", regen, "--", *old).splitlines()
+    assert len(blobs) == 14 and sum(int(x.split()[3]) for x in blobs) == 79211
+    assert inventory(LATE, False) == (55, 876585)
+    base = 388974387 + 9256927 + 21242 + 114961936
+    assert base + sweep <= heavy
+    for sw, loads, expected in [
+        (sweep, (11,14,16,18,20,22,24,26,28), (1620208477, 71286, 65, 1012955)),
+        (1199707+4037459+47150, (7,11,13,15,17,19,21,23,25,28),
+         (1626416044, 9279461, 60, 1016355)),
+    ]:
+        d = base + sw
+        assert d <= 644188467
+        price = late_cost(loads)
+        slack = 5584610697 - d - T*(1136 + Fraction(4271, 2)) - price
+        result = (price, slack, *inventory(loads, False))
+        assert result == expected
+        print("deep, late, slack, files, raw bytes:", d, *result)

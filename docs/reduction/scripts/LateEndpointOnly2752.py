@@ -21,7 +21,7 @@ for m in range(7,29):
         charge+=sum(ceil(Y[u,m]*W[u,n]/W[u,m]*F(512,511)**(m-n))
                     for u in (16,32,64))
         opts.extend((price+charge,size+sizes[m],path+(m,))
-                    for price,size,path in front.get(n-1,()) if price+charge<=1446*T)
+                    for price,size,path in front.get(n-1,()) if price+charge<=1560*T)
     keep=[]
     for p,s,cuts in sorted(opts):
         if not keep or s<keep[-1][1]:
@@ -34,3 +34,10 @@ for D,Fcap in [(624509691,1136),(624509691,1250),(609093949,1250),(518498808,125
         cap=min(cap,1440*T)
     p,s,cuts=min((x for x in front[28] if x[0]<=cap),key=lambda x:x[1])
     print(D,Fcap,p,sum(sizes)-s,cuts,int(cap-p))
+
+# With the column exchange and RS-10b, keep all original S1b loads.
+for sweep in (5284316, 20700058):
+    D=518498808-5284316+sweep
+    cap=5584610697-D-T*(1136+F(4271,2))
+    p,s,cuts=min((x for x in front[28] if x[0]<=cap),key=lambda x:x[1])
+    print('keep S1b',D,p,sum(sizes)-s,cuts,int(cap-p))
