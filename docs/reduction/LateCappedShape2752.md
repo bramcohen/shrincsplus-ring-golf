@@ -109,3 +109,40 @@ implementation. Pool state, origins, indexing metadata,
 bit size, dependent per-load checks and temporary kernel
 values are outside the table. No booked byte savings or
 Lean build.
+
+## Composition with exact tag erasure
+
+The tag-erasure quotient in `LateShapeBounds2752.md` at
+`6abb36245f4d123e8819f99da78313bd55306241` composes
+with the capped index. For a fixed load, first apply the
+tag quotient with its concrete invoice premise. Then encode
+the aged count coordinate. The latter step is injective on
+concrete count coordinates at that load, so an established
+tag equality continues to justify one local check per
+tag class. Capping must be decided after testing eligibility
+in decoded coordinates. At page ten use the existing
+terminal key `(k,r)`, and code `r=n-k` as a cap in
+that separate key space. Pool and noneligible fine entries
+can still share their terminal key at the same load. The
+eligible detailed windows retain their complete coordinates.
+
+Extending the forward shape screen with those exact quotient
+rules and pool indices gives these numbers. There are three
+width copies of page one and one suffix copy. Openings are
+excluded.
+
+| Loads | Separate keys after tag erasure | Raw union after tag erasure | Coded union after tag erasure |
+| :--- | ---: | ---: | ---: |
+| 28 only | 101,368 | 101,368 | 101,368 |
+| 7 through 9 | 139,522 | 68,730 | 60,450 |
+| 7 through 17 | 698,066 | 136,466 | 77,326 |
+| 18 through 28 | 997,226 | 164,916 | 101,368 |
+| 7 through 28 | 1,695,292 | 229,812 | 101,368 |
+
+At load 28 the count of 101,368 agrees with g6r7's
+101,563 after allowing 36 additional page-one keys in
+each width and restoring its 29 openings per width. On
+the full group, pages two through ten in the coded union
+have the same counts as load 28. The same caveats on
+per-load comparisons, transition support and the invoice
+premise apply.
