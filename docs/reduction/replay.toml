@@ -2912,3 +2912,7 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[InteriorBinsGenerate2752]
+note = "InteriorBinsGenerate2752.md"
+lines = ["102 keys, 2658 gap groups, 13680 column entries", "33951 low rows, 156588 column entries d07ce2f0a324b787994a2fba34fed220632c209134687449cde15d815f13e098"]
