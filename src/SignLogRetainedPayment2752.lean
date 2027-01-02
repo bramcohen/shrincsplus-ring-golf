@@ -1,6 +1,6 @@
 import SignLogCapBridge2752
 import SignLogCapIssueCaller2752
-import SignLogRetainedRefusal2752
+import SignLogRetainedPaidVisit2752
 import SignLogRetainedSearch2752
 
 /-! See SignLogRetainedIssue2752.md. -/
@@ -15,26 +15,6 @@ open Signer.Scan.Attached (Layer)
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 3400000
-
-theorem arrivedTree (h : Hash) (s : MachineState) (l : Layer) :
-    Arrived s h (treeRun h s l).1 :=
-  CapIssue.stopped image h (stop l) CYCLE_LIMIT s
-
-theorem arrivedRun (h : Hash) (s : MachineState) (f : Stage) :
-    Arrived s h (runPrefix h s f).1 := by
-  let u := (treeRun h s .ht2).1
-  let v := (treeRun h u .ht1).1
-  let z := (treeRun h v .ht0).1
-  have one := arrivedTree h s .ht2
-  have two := one.trans (arrivedTree h u .ht1)
-  have three := two.trans (arrivedTree h v .ht0)
-  have four : Arrived z h (haltRun h z).1 :=
-    CapIssue.stopped image h (fun t => t.pc = 0x8ce8 ∨ t.pc = 0x136c) CYCLE_LIMIT z
-  cases f with
-  | third => exact one
-  | second => exact two
-  | first => exact three
-  | owner => exact three.trans four
 
 theorem successStages {T : Stages ℕ Unit} {h : Hash} {p : Place}
     (ok : T.outcome h p = .inr ()) :
@@ -87,27 +67,19 @@ theorem Launch.successPath {x : Paid} {d w : MachineState}
   have refl : Arrived i x.h i := .next rfl
   exact (pre.trans reached).continueWith (CapIssue.selected_path i selected refl)
 
+theorem legacyOpenPaidLaunch : OpenPaidLaunch := by
+  intro x d w paid launch
+  obtain ⟨reached,compared,bank⟩ := launchVisitFrom launch
+  exact ⟨reached,compared,bank,launch.successPath paid⟩
+
 theorem PaidKept.issuePath {x : Paid} (paid : PaidKept x) :
     Issued.Path x.h image True (fun s =>
       KeptReady x.entry x.tree x.h (Signer.TopTokens.mark x.roots) (x.i+1) (x.j+1) s ∨
-      HaltResult x.entry x.h x.m (packetKey x.h x.roots) x.n s) x.t := by
-  obtain ⟨d,w,n,c,steps,_,_,launch⟩ :=
-    LogCap.BootProof.physicalLaunchGoal x paid.bankFrom.small
-  refine .steps steps ?_
-  let T := (program x.v).S x.r x.a
-  cases out : T.outcome x.h x.p with
-  | inr unit =>
-    cases unit
-    exact (launch.successPath paid out).bind fun _ good => .next (.inr good)
-  | inl f =>
-    obtain ⟨_,⟨_,agree,counts⟩,bank⟩ := launchVisitFrom launch
-    have keep := paid.bankFrom.move (bank f out).kept
-    have back := LogCap.retryIssued x.scan launch.request agree out (counts f out) keep
-    exact (arrivedRun x.h w f).continueWith (back.bind fun _ again => .next (.inl again))
+      HaltResult x.entry x.h x.m (packetKey x.h x.roots) x.n s) x.t :=
+  paidIssueOfOpen legacyOpenPaidLaunch paid
 
-#print axioms arrivedTree
-#print axioms arrivedRun
 #print axioms successStages
 #print axioms Launch.successPath
+#print axioms legacyOpenPaidLaunch
 #print axioms PaidKept.issuePath
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
