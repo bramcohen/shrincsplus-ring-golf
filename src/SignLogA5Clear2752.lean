@@ -19,8 +19,8 @@ set_option maxHeartbeats 2000000
 variable {s t : MachineState} {d : Nat}
 
 
-open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Quiet good goodTrans)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (ownerStop)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Quiet GoodBlocks)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix ownerStop)
 open Uniform2752.Digest (Place)
 
 def ExtraFrame (s t : MachineState) : Prop :=
@@ -31,7 +31,16 @@ theorem ExtraFrame.trans {u : MachineState} (f : ExtraFrame s t) (g : ExtraFrame
     ExtraFrame s u := fun q hq => (g q hq).trans (f q hq)
 
 def RowTrace (h : Hash) (p : Place) (d : ℕ) (s t : MachineState) : Prop :=
-  ∃ i, good h ownerStop (.leaf p) s t i ∧ i ≤ price d 44 + 32853187
+  ∃ i, GoodBlocks h ownerStop (.leaf p) s t i (price d 44) ∧ i ≤ price d 44 + 32853187
+
+theorem RowTrace.extendDry {h : Hash} {p : Place} {u : MachineState} {i : ℕ}
+    (rows : RowTrace h p d s t) (path : Prefix SignerLog.image h ownerStop t u i)
+    (dry : TracePrefix h ownerStop t u i []) :
+    ∃ j, GoodBlocks h ownerStop (.leaf p) s u j (price d 44) ∧
+      j ≤ price d 44 + 32853187 + i := by
+  obtain ⟨n,trace,le⟩ := rows
+  exact ⟨n+i,by simpa only [Nat.add_zero] using trace.trans (GoodBlocks.dry path dry),
+    Nat.add_le_add_right le i⟩
 
 private theorem safeRetryWord {a : Word} (ha : RetryWord a) : Safe a := by
   rcases ha with small|high
@@ -109,13 +118,13 @@ theorem rowsTracedWithCopy {p : Place} {v u : MachineState} {k : ℕ} (h : Hash)
     refine last.trans ((frame a (by unfold Safe; omega)).trans (r.outside a ?_ ?_ (by omega)))
     · rintro rfl; exact absurd ha (by decide)
     · rintro rfl; exact absurd ha (by decide)
-  · obtain ⟨i,trace,le⟩ := rows.trace p hdr
-    have beginPath : good h ownerStop (.leaf p) s v k :=
-      ⟨first.dry.1,[],first.dry.2,by simp⟩
-    have endPath : good h ownerStop (.leaf p) u t (457+80*2^d) :=
-      ⟨copy.dry.1,[],copy.dry.2,by simp⟩
-    exact ⟨_,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ beginPath trace) endPath,
-      by omega⟩
+  · obtain ⟨i,trace,le⟩ := rows.priced p hdr
+    have beginPath : GoodBlocks h ownerStop (.leaf p) s v k 0 :=
+      .dry first.dry.1 first.dry.2
+    have endPath : GoodBlocks h ownerStop (.leaf p) u t (457+80*2^d) 0 :=
+      .dry copy.dry.1 copy.dry.2
+    refine ⟨_,?_,by omega⟩
+    simpa only [Nat.zero_add,Nat.add_zero] using (beginPath.trans trace).trans endPath
 
 theorem rowsTraced {p : Place} {v u : MachineState} {k : ℕ} (h : Hash) (lo : 4 ≤ d) (hi : d ≤ 6)
     (pre : Metadata h s v k) (hdr : RowHeader v p) (rows : Stamped h v u (price d 44) (allowance 44 (price d 44)))

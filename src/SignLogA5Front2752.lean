@@ -66,9 +66,16 @@ structure Front (x : Paid) (d w : MachineState) (y : ℕ) (u s a b : MachineStat
     j ≤ 33688579
   initial : InitialPair (height x.p) a b
   counts : countFrame s a
-  actualTrace : ∃ i, good x.h ownerStop (.leaf x.p) s a i ∧ i ≤ 33688579
+  fixedTape : ∃ i,
+    GoodBlocks x.h ownerStop (.leaf x.p) s a i (RingRows.price (height x.p).value.toNat 44) ∧
+    i ≤ 33688579
   left : ∃ i, Prefix image x.h ownerStop s a i ∧ i ≤ 33688579
   right : ∃ j, Prefix image x.h ownerStop ((model x y).setPC 0x69cc) b j ∧ j ≤ 33688579
+
+theorem Front.actualTrace {s a b : MachineState} (front : Front x d w y u s a b) :
+    ∃ i, good x.h ownerStop (.leaf x.p) s a i ∧ i ≤ 33688579 := by
+  obtain ⟨i,path,le⟩ := front.fixedTape
+  exact ⟨i,path.good,le⟩
 
 theorem firstSeeks (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) :
     ∃ s a b, Front x d w y u s a b := by
@@ -97,7 +104,7 @@ theorem firstSeeks (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) :
     salt,goodJump _ _ _ rfl,run,traced.frame,
     .of_frame (fun q hq => traced.high q ((by decide : 0x800000 ≤ 0x830000).trans hq.1)),
     traced.high,traced.high.top top.small,
-    ?_,traced.fresh,traced.headers,traced.fields,traced.high.next bank,traced.trace,run.initial,?_,traced.actual,⟨i,left,by omega⟩,j,right,by omega⟩
+    ?_,traced.fresh,traced.headers,traced.fields,traced.high.next bank,traced.trace,run.initial,?_,traced.actualBlocks,⟨i,left,by omega⟩,j,right,by omega⟩
   · intro q hq
     have lo : 0x70678 ≤ q.toNat := by omega
     refine (traced.modelHigh q hq).trans ?_

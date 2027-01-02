@@ -59,7 +59,7 @@ theorem firstSeeksForward (launch : Launch x d w) (ready : nextReady x d w .ht0 
     salt,forwardJump _ _ _ rfl,run,traced.frame,
     .of_frame (fun q hq => traced.high q ((by decide : 0x800000 ≤ 0x830000).trans hq.1)),
     traced.high,traced.high.top top.small,
-    ?_,traced.fresh,traced.headers,traced.fields,traced.high.next bank,traced.trace,run.initial,?_,traced.actual,⟨i,left,by omega⟩,j,right,by omega⟩,log⟩
+    ?_,traced.fresh,traced.headers,traced.fields,traced.high.next bank,traced.trace,run.initial,?_,traced.actualBlocks,⟨i,left,by omega⟩,j,right,by omega⟩,log⟩
   · intro q hq
     have lo : 0x70678 ≤ q.toNat := by omega
     refine (traced.modelHigh q hq).trans ?_

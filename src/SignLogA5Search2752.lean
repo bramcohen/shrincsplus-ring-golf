@@ -35,8 +35,16 @@ structure TracedSearch (h : Hash) (p : Place) (a : BitVec 256) (sa : Salt)
   headers : Stores.Owner.LogRows.JoinHeaders.Installed (height p) u ∧
     Stores.Owner.LogRows.JoinHeaders.Installed (height p) v
   fields : ∀ k, RingFields k u
-  actual : ∃ i, good h ownerStop (.leaf p) s u i ∧ i ≤ 33688579
+  actualBlocks : ∃ i,
+    GoodBlocks h ownerStop (.leaf p) s u i (RingRows.price (height p).value.toNat 44) ∧
+    i ≤ 33688579
   trace : ∃ j, good h ownerStop (.leaf p) t v j ∧ j ≤ 33688579
+
+theorem TracedSearch.actual {h : Hash} {p : Place} {a : BitVec 256} {sa : Salt}
+    {s t u v : MachineState} (run : TracedSearch h p a sa s t u v) :
+    ∃ i, good h ownerStop (.leaf p) s u i ∧ i ≤ 33688579 := by
+  obtain ⟨i,path,le⟩ := run.actualBlocks
+  exact ⟨i,path.good,le⟩
 
 section
 variable {s t u v old dec entry : MachineState} {n k d : ℕ} {sa : Salt} {p : Place} {a : BitVec 256}
@@ -63,10 +71,10 @@ theorem tracedSearch (ring : Ring retryExtra old dec p n k s) (primed : Primed p
   have labels : SameLabels (height p).value.toNat x y := data.label
   have full := extra.trans ex
   have price := RingRows.LogCharge.price_bound lo hi
-  obtain ⟨ib,tb,lb⟩ := physical
-  have out : good h ownerStop (.leaf p) x u ia := ⟨da.1,[],da.2,by simp⟩
-  have actual : ∃ k, good h ownerStop (.leaf p) s u k ∧ k ≤ 33688579 :=
-    ⟨_,goodTrans _ _ _ _ _ _ _ _ tb out,by omega⟩
+  obtain ⟨ib,tb,lb⟩ := physical.extendDry da.1 da.2
+  have actual : ∃ k,
+      GoodBlocks h ownerStop (.leaf p) s u k (RingRows.price (height p).value.toNat 44) ∧
+      k ≤ 33688579 := ⟨ib,tb,by omega⟩
   obtain ⟨i,tr,il⟩ := trace
   have post : good h ownerStop (.leaf p) y v j := ⟨dry.1,[],dry.2,by simp⟩
   have keptFields (k : Fin 4) : RingFields k u := by
@@ -77,7 +85,7 @@ theorem tracedSearch (ring : Ring retryExtra old dec p n k s) (primed : Primed p
     primed.seek fv.ready fv.storage,fix.move ku.inputs kv.inputs,labels.move hi ku kv⟩,
     seekFrame fu full,fun q hq => full q (.inr (.inr hq)),
     fun q hq => (modelExtra.trans mex) q (.inr (.inr hq)),⟨lc,rc⟩,⟨lh,rh⟩,keptFields,actual,_,
-    goodTrans _ _ _ _ _ _ _ _ tr post,by omega⟩
+    goodTrans _ _ _ _ _ _ _ _ tr.good post,by omega⟩
   intro i hi j hj
   rw [fv.ready.records i hi,fu.ready.records i hi,eq.byte_eq i hi j hj]
 

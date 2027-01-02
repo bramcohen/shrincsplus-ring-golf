@@ -19,6 +19,33 @@ def good (h : Hash) (C : MachineState → Prop) (a : Uniform2752.Reuse.Mask.Addr
   Prefix image h C s t e ∧
   ∃ zs, TracePrefix h C s t e zs ∧ ∀ q ∈ zs, permitted a q
 
+/-- A permitted prefix with the exact compression charge of its own tape. -/
+def GoodBlocks (h : Hash) (C : MachineState → Prop) (a : Uniform2752.Reuse.Mask.Addr)
+    (s t : MachineState) (e b : ℕ) : Prop :=
+  Prefix image h C s t e ∧ ∃ qs, TracePrefix h C s t e qs ∧
+    (∀ q ∈ qs, permitted a q) ∧ (qs.map Query.blocks).sum = b
+
+theorem GoodBlocks.good {h : Hash} {C : MachineState → Prop} {a : Uniform2752.Reuse.Mask.Addr}
+    {s t : MachineState} {e b : ℕ} (run : GoodBlocks h C a s t e b) :
+    good h C a s t e := by
+  obtain ⟨path,qs,trace,allowed,_⟩ := run
+  exact ⟨path,qs,trace,allowed⟩
+
+theorem GoodBlocks.dry {h : Hash} {C : MachineState → Prop} {a : Uniform2752.Reuse.Mask.Addr}
+    {s t : MachineState} {e : ℕ} (path : Prefix image h C s t e)
+    (trace : TracePrefix h C s t e []) : GoodBlocks h C a s t e 0 :=
+  ⟨path,[],trace,by simp,rfl⟩
+
+theorem GoodBlocks.trans {h : Hash} {C : MachineState → Prop} {a : Uniform2752.Reuse.Mask.Addr}
+    {s t u : MachineState} {i j b c : ℕ} (first : GoodBlocks h C a s t i b)
+    (next : GoodBlocks h C a t u j c) : GoodBlocks h C a s u (i+j) (b+c) := by
+  obtain ⟨path,qs,tape,allowed,price⟩ := first
+  obtain ⟨rest,rs,tail,permit,cost⟩ := next
+  refine ⟨path.trans rest,qs ++ rs,tape.trans tail,?_,?_⟩
+  · intro q mem
+    exact (List.mem_append.mp mem).elim (allowed q) (permit q)
+  · rw [List.map_append,List.sum_append,price,cost]
+
 def finished (h : Hash) (C : MachineState → Prop) (a : Uniform2752.Reuse.Mask.Addr)
     (s : MachineState) : Prop :=
   ∃ t e, good h C a s t e ∧ Endpoint image C t ∧ e ≤ CYCLE_LIMIT

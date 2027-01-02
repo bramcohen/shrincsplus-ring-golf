@@ -9,13 +9,13 @@ namespace Alias29.U2752.Signer.Scan.RingRows
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open ShrincsGolfCandidate.S2795.Wire (query_word)
+open ShrincsGolfCandidate.S2795.Wire (query_word mkQuery_blocks)
 open Alias29.U2752.SignerLog
 open Alias29.U2752.SignerLog.Scan (retryExtra packed_pos)
 open Alias29.U2752.SignerLog.Scan.TargetStages (permitted)
 open Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow (Charge short_run window verified)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (good goodTrans goodHash drySteps goodRefl)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix ownerStop)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (good GoodBlocks drySteps)
 open Uniform2752.Digest (Place)
 set_option autoImplicit false
 set_option maxRecDepth 20000
@@ -29,32 +29,37 @@ def RowHeader (s : MachineState) (p : Place) : Prop :=
 structure Stamped (h : Hash) (s t : MachineState) (b o : ℕ) : Prop where
   bill : Charge h s t b o
   frame : Frame s t
-  trace : ∀ p, RowHeader s p → ∃ i, good h ownerStop (.leaf p) s t i ∧ i ≤ b+o
+  priced : ∀ p, RowHeader s p → ∃ i, GoodBlocks h ownerStop (.leaf p) s t i b ∧ i ≤ b+o
+
+theorem Stamped.trace (run : Stamped h s t b o) (p : Place) (hdr : RowHeader s p) :
+    ∃ i, good h ownerStop (.leaf p) s t i ∧ i ≤ b+o := by
+  obtain ⟨i,path,le⟩ := run.priced p hdr
+  exact ⟨i,path.good,le⟩
 
 theorem Stamped.trans (a : Stamped h s t b o) (z : Stamped h t u c d) :
     Stamped h s u (b+c) (o+d) := by
   refine ⟨a.bill.trans z.bill,a.frame.trans z.frame,?_⟩
   intro p hdr
   have next : RowHeader t p := by rw [RowHeader,a.frame 4096 (by decide)]; exact hdr
-  obtain ⟨i,x,ix⟩ := a.trace p hdr
-  obtain ⟨j,y,jy⟩ := z.trace p next
-  exact ⟨_,goodTrans _ _ _ _ _ _ _ _ x y,by omega⟩
+  obtain ⟨i,x,ix⟩ := a.priced p hdr
+  obtain ⟨j,y,jy⟩ := z.priced p next
+  exact ⟨_,x.trans y,by omega⟩
 
 theorem Stamped.weaken (a : Stamped h s t b o) (more : o ≤ d) : Stamped h s t b d := by
   refine ⟨a.bill.weaken more,a.frame,?_⟩
   intro p hdr
-  obtain ⟨i,x,le⟩ := a.trace p hdr
+  obtain ⟨i,x,le⟩ := a.priced p hdr
   exact ⟨i,x,by omega⟩
 
 theorem Stamped.refl (h : Hash) (s : MachineState) : Stamped h s s 0 0 :=
-  ⟨⟨fun _ ok => .next ok,0,Prefix.refl,le_rfl⟩,fun _ _ => rfl,fun _ _ => ⟨0,goodRefl,le_rfl⟩⟩
+  ⟨⟨fun _ ok => .next ok,0,Prefix.refl,le_rfl⟩,fun _ _ => rfl,fun _ _ => ⟨0,GoodBlocks.dry Prefix.refl TracePrefix.refl,le_rfl⟩⟩
 
 theorem Stamped.ordinary (h : Hash) (run : Steps Signer.image s n c t)
     (low : 0x6a8c ≤ s.pc.toNat) (high : s.pc.toNat ≤ 0x6cf8) (lim : n ≤ 40) (le : n ≤ c)
     (fr : Frame s t) : Stamped h s t 0 c := by
   obtain ⟨path,pre⟩ := short_run h run low (by omega) lim
   exact ⟨Charge.ordinary h run low high lim le,fr,
-    fun _ _ => ⟨n,⟨pre,[],(drySteps pre path).2,by simp⟩,by omega⟩⟩
+    fun _ _ => ⟨n,GoodBlocks.dry pre (drySteps pre path).2,by omega⟩⟩
 
 theorem Stamped.steps (h : Hash) (run : Steps Signer.image s n n t)
     (low : 0x6a8c ≤ s.pc.toNat) (high : s.pc.toNat ≤ 0x6cf8) (lim : n ≤ 40)
@@ -72,17 +77,22 @@ theorem Stamped.hash (h : Hash) (op : fetch Signer.image s = some (.base .ECALL)
   have valid : hashArgumentsValid s = true := by
     rw [hashArgumentsValid,port.input,port.len,port.output]
     decide
-  refine ⟨1,goodHash go same port.mode valid ?_,le_rfl⟩
+  refine ⟨1,⟨Prefix.hash go same port.mode valid,[hashInput s],
+    TracePrefix.hash go same port.mode valid,?_,?_⟩,le_rfl⟩
   let words := fun i => s.getMem (4096 + w (8*i))
   have packet := hashInput_eq_mkQuery s 4096 1 le_rfl words port.input port.len
     (by decide) (by decide) (fun _ _ => rfl)
-  rw [packet]
-  apply Alias29.U2752.SignerLog.Scan.TargetStages.Packets.ring_permitted p rfl
-  all_goals
-    rw [Alias29.U2752.SignerLog.Scan.TargetStages.Packets.w0,query_word 1 le_rfl words (by decide)]
-    have eq : (words 0).toNat = 256 * Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p + 231 := hdr
-    rw [eq]
-    omega
+  · intro q mem
+    rw [List.mem_singleton] at mem
+    rw [mem,packet]
+    apply Alias29.U2752.SignerLog.Scan.TargetStages.Packets.ring_permitted p rfl
+    all_goals
+      rw [Alias29.U2752.SignerLog.Scan.TargetStages.Packets.w0,query_word 1 le_rfl words (by decide)]
+      have eq : (words 0).toNat = 256 * Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p + 231 := hdr
+      rw [eq]
+      omega
+  · simpa only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Nat.add_zero,packet]
+      using mkQuery_blocks 1 le_rfl words
 
 theorem installedHeader {p : Place} (hdr : Stores.RingMeta.Ordinary s t)
     (pos : (s.getMem 4320).toNat = Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p) : RowHeader t p := by

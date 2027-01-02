@@ -10,13 +10,23 @@ open Alias29.Contest.SaltWire (message)
 open Alias29.U2752.LogCap (HasCounts permitted_off_message)
 open Alias29.U2752.LogCap.Price (TimedCalls)
 open Alias29.U2752.Retained (Kept)
-open Alias29.U2752.Signer.Scan.Attached.Route (Ring)
+open Alias29.U2752.Signer.Scan.Attached.Route (Ring height)
 open Alias29.U2752.Signer.Scan (retryExtra)
 open Issue (Prefix ownerStop)
 open Issue.Opening (Typed)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 3500000
+
+/-- The fixed block price is carried by the same tape that reaches the first seek. -/
+theorem Front.owner_fixed_timed {x : Paid} {d w u s a b : MachineState} {y : ℕ}
+    (front : Front x d w y u s a b) :
+    ∃ qs : List Query, TimedCalls x.h image s a qs ∧
+      (∀ q ∈ qs, permitted (.leaf x.p) q) ∧
+      (qs.map Query.blocks).sum = Alias29.U2752.Signer.Scan.RingRows.price (height x.p).value.toNat 44 := by
+  obtain ⟨i,receipt,_⟩ := front.fixedTape
+  obtain ⟨path,qs,trace,allowed,blocks⟩ := receipt
+  exact ⟨qs,TimedCalls.of_stopped path trace,allowed,blocks⟩
 
 /-- Preserve the physical query list and its exact endpoint through both outcomes. -/
 theorem Front.owner_timed_stop {x : Paid} {d w u s a b : MachineState} {y : ℕ}

@@ -51,10 +51,10 @@ theorem forwardSearch (ring : Ring retryExtra old dec p n k s) (primed : Primed 
   have labels : SameLabels (height p).value.toNat x y := data.label
   have full := extra.trans ex
   have price := RingRows.LogCharge.price_bound lo hi
-  obtain ⟨ib,tb,lb⟩ := physical
-  have out : good h ownerStop (.leaf p) x u ia := ⟨da.1,[],da.2,by simp⟩
-  have actual : ∃ k, good h ownerStop (.leaf p) s u k ∧ k ≤ 33688579 :=
-    ⟨_,goodTrans _ _ _ _ _ _ _ _ tb out,by omega⟩
+  obtain ⟨ib,tb,lb⟩ := physical.extendDry da.1 da.2
+  have actual : ∃ k,
+      GoodBlocks h ownerStop (.leaf p) s u k (RingRows.price (height p).value.toNat 44) ∧
+      k ≤ 33688579 := ⟨ib,tb,by omega⟩
   obtain ⟨i,tr,il⟩ := trace
   have post : good h ownerStop (.leaf p) y v j := ⟨dry.1,[],dry.2,by simp⟩
   have keptFields (k : Fin 4) : RingFields k u := by
@@ -65,7 +65,7 @@ theorem forwardSearch (ring : Ring retryExtra old dec p n k s) (primed : Primed 
     primed.seek fv.ready fv.storage,fix.move ku.inputs kv.inputs,labels.move hi ku kv⟩,
     seekFrame fu full,fun q hq => full q (.inr (.inr hq)),
     fun q hq => (modelExtra.trans mex) q (.inr (.inr hq)),⟨lc,rc⟩,⟨lh,rh⟩,keptFields,actual,_,
-    goodTrans _ _ _ _ _ _ _ _ tr post,by omega⟩,low,x,log,ku⟩
+    goodTrans _ _ _ _ _ _ _ _ tr.good post,by omega⟩,low,x,log,ku⟩
   intro i hi j hj
   rw [fv.ready.records i hi,fu.ready.records i hi,eq.byte_eq i hi j hj]
 
