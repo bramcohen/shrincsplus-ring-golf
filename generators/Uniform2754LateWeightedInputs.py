@@ -12,13 +12,18 @@ from pathlib import Path
 import platform
 import re
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 from Uniform2754LateWeightedShare import ceiling, groups, read_plans
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "tools"))
+from pooled_loads import read_bank
+
 SRC = HERE.parent / "src"
 CORE = (SRC / "Alias29Pooled.lean").read_text()
+BANKS = [read_bank(CORE, k) for k in range(3)]
 WALK = (SRC / "Uniform2754LateWeightedWalk.lean").read_text()
 
 
@@ -52,8 +57,7 @@ def amounts(j, n):
 
 
 def scale(k, n):
-    bank = re.search(rf"if k = {k} then \[([0-9, ]+)\]", CORE)[1]
-    pooled = int(bank.split(",")[n])
+    pooled = BANKS[k][n]
     positions = (960 * 312, 960 * 100 + 32 * 312, 32 * 100)[k]
     return Fraction(positions * 2**18 * pooled * 10**6 * 2**20, 2**200)
 
