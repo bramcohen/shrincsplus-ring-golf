@@ -49,11 +49,13 @@ import Uniform2754LatePrefixTurns
 Topological 1-file bundle of the 119 pure-code `Uniform2754LateExact*` modules
 (excluding `Uniform2754LateExactPrefixFold`, already in `src/`), zero tables. -/
 
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
+
 section -- Uniform2754LateExactPrefixModes
 /-! Average the three fresh bits before charging a continuation. The
 continuation may depend on service, departure or joining, but the identity
 holds for either value of the previous target bit. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open PairPrice
 
 def pairMode (a c d : Bool) : ℕ :=
@@ -93,14 +95,14 @@ theorem pair_fees (a c d e : Bool) :
     charge false a c d e = charge true a c d e * priorFee (delta a (!a) e c) := by
   simp [charge]
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixSlots
 /-! Charge a group of slots by allowing a bounded number to have stale
 observations. The second helper of a pair uses the same bound on a
 smaller pool. No independence of slot classes is needed. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {I : Type}
 
@@ -164,14 +166,14 @@ theorem ordered_pairs [DecidableEq I] (p q : Finset I) (f g : I → ℕ)
   rw [←mul_sum]
   exact Nat.mul_le_mul_left _ (second i hi)
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixPool
 /-! Counted lanes consist of the busy lanes and those with an
 observation strictly after the last reset. Only idle lanes can be
 activated, and the stale cap applies to every subpool of fresh lanes. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {n : ℕ} {r : Row} {s : State} {t : ℕ}
 
@@ -232,13 +234,13 @@ theorem pool_rates (h : Inventory r t s B d)
   · rintro rfl
     exact le_trans (card_le_card (filter_subset_filter _ sub)) h.few
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixReset
 /-! At the recent-window boundary only busy lanes remain counted.
 The other lanes that were ever used are covered by the stored group. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {n t : ℕ} {r : Row} {s : State} {B : Finset (Fin n)} {d : Fin n → ℕ}
 
@@ -283,13 +285,13 @@ theorem phase_next (r : Row) (t : ℕ) : entryPhase r (t+1) = phase r t := by
   unfold entryPhase phase
   split_ifs <;> omega
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixLinear
 /-! Separate the transition list of a source state from its incoming
 integer weight. Rounding occurs only after multiplication by this weight. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 
 def scaleMove (w : Nat) (v : Move) := {v with weight := w * v.weight}
 
@@ -359,13 +361,13 @@ theorem edges_expand (price : Price) (r : Row) (t : Nat) (s : State) (w : Nat) :
   rw [scale_moves, List.flatMap_map, List.flatMap_map]
   rfl
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixFoldLaw
 /-! State aggregation preserves every linear valuation. A per-state
 one-step inequality suffices for the complete forward computation. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 
 def value (f : State → ℚ) (l : Layer) : ℚ :=
   (l.map fun v => (v.2 : ℚ) * f v.1).sum
@@ -444,12 +446,12 @@ theorem forward (price : Price) (r : Row) (a h m : Nat) (f : Nat → State → �
   rw [value_terminal, Nat.cast_zero, zero_add]
   exact endBound
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixRound
 /-! Arithmetic of the integer prefix fold. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 
 theorem choose_eq (n i : ℕ) : choose n i = n.choose i := by
   induction i with
@@ -491,13 +493,13 @@ theorem emit_bound (a d p : ℕ) :
   exact_mod_cast
     ceilDiv_bound (a*p) (d:=2^d*2^48) (by positivity)
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixStep
 /-! Each rational step is bounded by the integer implementation on
 every nonnegative continuation. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 
 def updated (t : ℕ) (s : State) (m : Marks) (v : Move) :=
   m.update s.center (2^(t%4)) v.check
@@ -579,13 +581,13 @@ theorem step_bound (price : Price) (r : Row) (t : ℕ) (s : State) (w : ℕ)
     rw [List.map_cons,List.sum_cons,mul_add,List.flatMap_cons,plus]
     exact add_le_add (transition_bound price r t s w d f nn) ih
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixInventory
 /-! An activation adds precisely the newly counted lanes. New pending
 pairs count immediately even though they are observed a date later. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {n t : ℕ} {r : Row} {s : State} {B N A T : Finset (Fin n)} {d : Fin n → ℕ}
 
@@ -639,13 +641,10 @@ theorem Inventory.advance (h : Inventory r t s B d) (time : ∀ i, d i ≤ t)
     · exact le_rfl
     · exact Nat.le_succ_of_le (time i)
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
-section -- Uniform2754LateExactPrefixObserve
-/-! Busy lanes are active or pending. A single use adds an observation
-now, and a pair adds two pending positions for the next date. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
+section
 open Contacts Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -655,6 +654,10 @@ variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
 
 namespace Prefix.Exact
+
+section -- Uniform2754LateExactPrefixObserve
+/-! Busy lanes are active or pending. A single use adds an observation
+now, and a pair adds two pending positions for the next date. -/
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n}
 
 def waiting (tr : Trace n j) (t : ℕ) := univ.filter fun i => pending tr i t
@@ -712,25 +715,11 @@ theorem active_zero (k : Fin 3) (x : Ticket) (y : Fin n → Ticket) (tr : Trace 
   simp only [active,mem_filter,live,seen,true_and,mem_univ]
   change (⟨(Event.owner k (y i)).val,_⟩ : Site) = ⟨(Event.owner k x).val,_⟩ ↔ _
   simp only [Fin.ext_iff]
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixAvoid
 /-! Previously busy lanes can move only a small distance at their
 next exposure. They cannot supply a new pair on that date. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n}
 
 theorem pending_small (h : Legal k x y tr) (hit : pending tr i t) :
@@ -785,25 +774,11 @@ theorem busy_disjoint (h : Legal k x y tr) (t : ℕ) :
   apply disjoint_left.mpr
   intro i hi hw
   exact (pending_small h (mem_filter.mp hw).2).1 (mem_active.mp hi).2
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixUses
 /-! Read the pool of newly activated lanes from the current action
 and identify the pending lanes at the next date. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n}
 
 theorem singles_iff : i ∈ singles tr t ↔ ∃ z, atTime tr t = some (.inl (i,z)) := by
@@ -858,25 +833,11 @@ theorem Legal.inactive (h : Legal k x y tr) (hi : i ∈ newUses tr t) :
 theorem waiting_done (tr : Trace n j) : waiting tr (j+1) = ∅ := by
   ext i
   simp [waiting_iff,atTime]
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixSurvive
 /-! Identify the survivor set by the fresh directions, and split the
 next active set into survivors and the two sorts of possible joins. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n}
 
 def survivors (k : Fin 3) (x : Ticket) (y : Fin n → Ticket) (tr : Trace n j) (t : ℕ) :=
@@ -917,25 +878,11 @@ theorem next_union (k : Fin 3) (x : Ticket) (y : Fin n → Ticket) (tr : Trace n
   rw [active_next,touched,busy,mem_union,mem_union,mem_union,mem_union,survivor_iff,
     joins,joins,mem_filter,mem_filter]
   tauto
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixPairJoin
 /-! On a pending date only the inner helper can join. Its join and
 the presence of service are exactly the two predicates on the mode. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 open PairPrice
 variable {y : Fin n → Ticket} {tr : Trace n j} {p : Bool → Fin n} {u : Fin j}
 
@@ -1000,25 +947,11 @@ theorem pending_joins (h : Legal k x y tr) (e : tr u = some (.inr p)) :
     rcases casesZ with rfl|rfl
     · exact mode (inner.mp onSite)
     · exact outer onSite
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixPhysicalMode
 /-! Interpret all pending modes at a natural date, including date zero
 and dates without a pair. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j}
 
 def paired (tr : Trace n j) (t : ℕ) : Bool :=
@@ -1082,16 +1015,16 @@ theorem mode_spec (h : Legal k x y tr) (t : ℕ) :
 theorem busy_size (h : Legal k x y tr) (t : ℕ) :
     (busy k x y tr t).card = (active k x y tr t).card + 2*(queued tr t).toNat := by
   rw [busy,card_union_of_disjoint (busy_disjoint h t),(mode_spec h t).1]
+end
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixSplit
 /-! The list fold over marks equals the powerset fold over their distinct
 lane identities, including when several lanes carry the same mask. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {I M : Type} [DecidableEq I] [AddCommMonoid M]
 
@@ -1139,13 +1072,13 @@ theorem split_sum (mask : I → ℕ) (l : List I) (hl : l.Nodup) (f : Marks → 
     have off : i ∉ T := fun h => nm (mem_powerset.mp ht h)
     simp only [partitionMarks,if_neg off,mem_insert_self,if_true,partition_insert mask T no]
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixPermute
 /-! Permuting a list of masks can always be realized by permuting the
 underlying lane identities, even if several masks coincide. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {I : Type}
 
@@ -1201,13 +1134,13 @@ theorem compact_lanes (mask : I → ℕ) (l : List I) (hl : l.Nodup) :
     obtain ⟨u,rfl⟩ := List.mem_iff_get.mp mem
     exact off ⟨⟨u.val,by simp⟩,rfl⟩
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixRegistry
 /-! A lane label occurs at most once among active and retired masks.
 The inactive list stays disjoint from the current active set. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {I : Type} {K S : Finset I} {μ : I → ℕ} {m : Marks}
 
@@ -1285,13 +1218,13 @@ theorem Tracks.thin (h : Tracks K μ m a r) (sub : S ⊆ K) :
       · exact List.mem_append.mpr (.inl (List.mem_filter.mp f).1)
       · exact List.mem_append.mpr (.inr f)
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixOld
 /-! Group tests mark all current survivors. Existing anonymous lanes
 are appended once and become named for the rest of the block. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {I : Type} [DecidableEq I] {K : Finset I} {μ : I → ℕ} {m : Marks}
 
@@ -1348,13 +1281,13 @@ theorem Registry.old (h : Registry K μ m) (small : K.card ≤ 3) (u : ℕ) :
       exact h.marked i (List.mem_append.mpr (.inr ((List.mem_append.mp hi).resolve_left
         (mt (all i).mp e))))
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixRegister
 /-! A new direct send uses one previously unmarked lane. A pending
 lane joining without a send adds no mark. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {I : Type} [DecidableEq I] {K : Finset I} {μ : I → ℕ} {m : Marks}
 variable {i : I} {b : ℕ}
@@ -1417,13 +1350,13 @@ theorem Registry.send (h : Registry K μ m) (off : i ∉ K) (clear : μ i = 0)
       simp only [List.mem_append,List.mem_cons] at hj ⊢
       tauto
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixTests
 /-! The local cases for a trace. The pending inner lane can join on
 any of the cases, after the rank decision has already been made. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {n : ℕ}
 
@@ -1466,13 +1399,10 @@ theorem RankAction.record (h : RankAction μ K k d H L) (t : ℕ) (r : Registry 
     exact (r.send off clear nz k).2
   | grow act i clear off ih => exact ih.grow (by simp [groupMask,off,clear])
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
-section -- Uniform2754LateExactPrefixAction
-/-! Recover the test and the marked cohort from a physical action,
-before adjoining any pending inner helper. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
+section
 open Contacts Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -1482,6 +1412,10 @@ variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
 
 namespace Prefix.Exact
+
+section -- Uniform2754LateExactPrefixAction
+/-! Recover the test and the marked cohort from a physical action,
+before adjoining any pending inner helper. -/
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n} {μ : Fin n → ℕ}
 
 def cohort (k : Fin 3) (x : Ticket) (y : Fin n → Ticket) (tr : Trace n j) (t : ℕ)
@@ -1549,25 +1483,11 @@ theorem cohort_direct (h : Legal k x y tr) (u : Fin j) (z : Bool) (e : tr u = so
       exact stepDiff _ _ bad
     simp [helper,ne]
     exact .skip
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixDecision
 /-! Read the recurrence's test choice from the physical trace. A final
 test is compulsory even when there was pending service on that date. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {μ : Fin n → ℕ}
 
 def decision (k : Fin 3) (x : Ticket) (y : Fin n → Ticket) (tr : Trace n j) (t : ℕ) :=
@@ -1609,16 +1529,16 @@ theorem Legal.decision (h : Legal k x y tr) (le : t ≤ j)
         by_contra bad
         simp [atTime,bad] at e
       exact cohort_skip empty (by simp [groupTest,lt.ne,e])
+end
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixBackward
 /-! The binomial initial distribution followed by rational continuation
 values is bounded by the output of the integer forward fold. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 variable (price : Price) (r : Row) (a h m : ℕ)
 
 def back : ℕ → State → ℚ
@@ -1673,13 +1593,12 @@ theorem backward (pos : 0 < r.width) :
   (root_bound r pos _ (back_nn price r a h m _)).trans
     (div_le_div_of_nonneg_right (future_bound price r a h m) (by positivity))
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixOwner
 /-! The initial binomial law by conditioning on the exact set of
 owner matches. The target ticket can be fixed throughout. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 open Contacts Batch Finset PhysicalRanks
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -1763,13 +1682,12 @@ theorem root_eq (j : ℕ) (f : State → ℚ) :
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixAccrue
 /-! Pay for a rank block exactly once, on its last observed date.
 Blocks beyond the horizon have probability at most one. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset Contacts RankMask
 open scoped Classical
 noncomputable section
@@ -1837,13 +1755,13 @@ theorem accrued_next (r : Row) {t : ℕ} (le : t ≤ r.last) (b : Fin 11) (eq : 
     rw [skip (by simp [closing]; tauto),mul_one]
 
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixQuote
 /-! Integer rank price for the forward fold, with the target fixed for
 all four dates. Repeated masks use one factor per eligible lane. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open _root_.Alias29.Alphabet
 
 def wordCount (b : Nat) := if b < 2 then 255 else if b < 8 then 1445 else 2025
@@ -1877,14 +1795,14 @@ def rankPrice (t : Nat) (last : Bool) (masks : List Nat) : Nat :=
   let fail := if last then 2^(t%4) else 0
   ceilDiv ((rankCount b fail masks).toNat * unit) (wordCount b ^ (masks.length+1))
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixCount
 /-! The executable mask score counts assignments to the marked lanes.
 The alphabet is a list with multiplicity. All sums over words are sums
 over indices, even when distinct indices encode the same four digits. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset _root_.Alias29.Alphabet
 open scoped Classical
 set_option maxHeartbeats 1800000
@@ -1960,13 +1878,13 @@ theorem rankCount_eq (b fail : ℕ) (l : List ℕ) :
   rw [below_eq, dates_and, dates_or]
   rfl
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixRankBound
 /-! The fold may remove unmarked lanes before computing a block price.
 Rank probabilities are then bounded by the integer price divided by 2^48. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset Contacts RankMask
 open scoped Classical
 noncomputable section
@@ -2040,14 +1958,14 @@ theorem compact_price (t : ℕ) (last : Bool) (l : List ℕ) :
     exact_mod_cast le
 
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixCompile
 /-! If eligible lanes are represented by a compact list, the date
 constraints can be read from the union of its masks. A forbidden date
 with no eligible lanes always fails, hence needs no test. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset Contacts RankMask
 open scoped Classical
 noncomputable section
@@ -2102,13 +2020,10 @@ theorem compact_test (t : ℕ) (last : Bool) (l : List ℕ) (R E : Finset (Fin 4
   · split_ifs <;> norm_num
 
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
-section -- Uniform2754LateExactPrefixBlockPrice
-/-! Charge the rank tests of a completed block against the price of its
-compact list of nonempty masks. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
+section
 open Contacts Finset RankMask
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -2118,6 +2033,10 @@ variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
 
 namespace Prefix.Exact
+
+section -- Uniform2754LateExactPrefixBlockPrice
+/-! Charge the rank tests of a completed block against the price of its
+compact list of nonempty masks. -/
 variable {y : Fin n → Ticket} {tr : Trace n j} {u t : ℕ}
 
 theorem helper_time {i : Fin n} (h : i ∈ (calendar k x y tr).helpers u) :
@@ -2171,25 +2090,11 @@ theorem block_price (b : Fin 11) (eq : b.val = t/4)
     rw [←copy] at h
     have info := helper_time (mem_filter.mp h).2
     exact mem_filter.mpr ⟨mem_univ _,info.2.2 ((last_date (k:=k) b s eq le close).mp onDate)⟩
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixBlockStep
 /-! Maintain the accumulated rank factor from one frame to the next.
 The lane witness is needed only when a block closes. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset RankMask
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 
 def Compiled (q : Tests (Fin n)) (b : Fin 11) (m : Marks) :=
   ∃ (l : List (Fin n)) (μ : Fin n → ℕ), l.Nodup ∧
@@ -2222,25 +2127,11 @@ theorem rank_step (k : Fin 3) (x : Ticket) (y : Fin n → Ticket) (tr : Trace n 
     unfold multiplier
     dsimp only
     rw [if_neg (by simpa only [no] using Bool.false_ne_true : ¬closing r t = true)]
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixMaskTime
 /-! A running mask contains exactly those tests already made in this
 four-date block. It is cleared when the block closes. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset RankMask
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {c : Calendar (Fin n)} {μ : Fin n → ℕ} {b : Fin 11} {t : ℕ} {m : Marks}
 
 def Current (c : Calendar (Fin n)) (b : Fin 11) (t : ℕ) (μ : Fin n → ℕ) :=
@@ -2283,25 +2174,11 @@ theorem Current.compile {K : Finset (Fin n)} (h : Current c b (t+1) μ)
   · intro i no
     exact r.absent i (fun e => no (List.mem_append.mpr (.inl e)))
       (fun e => no (List.mem_append.mpr (.inr e)))
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixRankAdvance
 /-! Propagate both the label masks and the paid rank product through
 one physical action. The result is uniform in the future trace. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset RankMask
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {μ : Fin n → ℕ}
 variable {K L H : Finset (Fin n)} {t : ℕ} {m : Marks}
 
@@ -2352,16 +2229,13 @@ theorem rank_advance (hj : j < 44) (le : t ≤ j) (s : State) (v : Move)
     simp only [closing,Bool.or_eq_true,beq_iff_eq] at close
     unfold date at *
     omega
+end
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
-section -- Uniform2754LateExactPrefixPoints
-/-! Both the initial and the reactivation bounds fit the integer point
-rates used in the transition fold. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
+section
 open Contacts Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -2370,6 +2244,10 @@ set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
 namespace Prefix.Exact
+
+section -- Uniform2754LateExactPrefixPoints
+/-! Both the initial and the reactivation bounds fit the integer point
+rates used in the transition fold. -/
 
 def rate (k : Fin 3) (t : ℕ) (g : GoalSite) (virgin : Bool) : ℚ :=
   (point (Event.width k) t g.distance virgin : ℚ) / unit
@@ -2426,25 +2304,12 @@ theorem reactivation (k : Fin 3) {r t : ℕ} (lo : 1 ≤ r) (time : r ≤ t) (hi
   rw [zero]
   exact mul_nonneg (probNN _) (mul_nonneg (Nat.cast_nonneg _)
     (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)))
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixPin
 /-! Pinning an inactive lane to a service site leaves the current turn
 unseen. The return price is charged against the previous release fee.
 A positive point event must also satisfy the minimum return age. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-namespace Prefix.Exact
 variable {r t : ℕ} {H : Ticket → Prop}
 
 def pin (k : Fin 3) (t : ℕ) (H : Ticket → Prop) (s : Site) (y : Ticket) :=
@@ -2502,17 +2367,13 @@ theorem Release.price (h : Release k w r H d) (time : r ≤ t) (hi : t ≤ 46)
     rw [zero]
     exact mul_nonneg (probNN _) (mul_nonneg (Nat.cast_nonneg _)
       (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)))
+end
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
-section -- Uniform2754LateExactPrefixDormant
-/-! Pay a new point probability from a dormant lane's stored fee.
-A discounted release cannot return before the horizon, so it is
-safe to keep only one unit for that release. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
+section
 open Contacts Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -2522,6 +2383,11 @@ variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
 
 namespace Prefix.Exact
+
+section -- Uniform2754LateExactPrefixDormant
+/-! Pay a new point probability from a dormant lane's stored fee.
+A discounted release cannot return before the horizon, so it is
+safe to keep only one unit for that release. -/
 variable {t r fee : ℕ} {H : Ticket → Prop} {s : Site} {g : GoalSite}
 
 inductive Dormant (k : Fin 3) (x : Ticket) (j : ℕ) (H : Ticket → Prop) : ℕ → ℕ → Prop where
@@ -2576,26 +2442,12 @@ theorem Dormant.price (h : Dormant k x j H r fee) (time : r ≤ t) (le : t ≤ j
     rw [zero]
     exact mul_nonneg (probNN _) (mul_nonneg (Nat.cast_nonneg _)
       (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)))
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixReuse
 /-! A direct reactivation reaches its goal at the current date,
 whereas a pair reaches it one date later. In both cases the old
 release precedes the current block. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {i : Fin n} {t r fee : ℕ}
 variable {H : Ticket → Prop}
 
@@ -2631,25 +2483,11 @@ theorem Legal.reuse (h : Legal k x y tr) (mem : i ∈ newUses tr t)
   · have age := Prefix.Exact.Legal.pair_age h pair old hy le pos
     obtain ⟨u,p,z,e,_⟩ := (mem_filter.mp pair).2
     omega
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixMarkAge
 /-! Every nonzero mask belongs to a lane observed in the current block.
 This connects the release date comparison to the absence of a prior mark. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n}
 
 theorem test_observed (h : i ∈ (calendar k x y tr).helpers t) :
@@ -2693,25 +2531,11 @@ theorem Legal.clear (h : Legal k x y tr) {μ : Fin n → ℕ}
   have gt := age i nz
   have le : observed k x y tr t i ≤ t := (lastObs_bound _ _ _).1
   exact gt.not_ge (Prefix.Exact.Legal.reuse h use d hy le (by omega)).2
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixWaiting
 /-! A pending observation is charged at its own date. The two new
 waiting lanes carry no old marks into that date. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n}
 variable {μ : Fin n → ℕ} {H : Finset (Fin n)}
 
@@ -2763,25 +2587,11 @@ theorem RankAction.pendingJoins {K L : Finset (Fin n)} {d : Check} {count : ℕ}
     obtain ⟨mem,s⟩ := insert_subset_iff.mp sub
     rw [union_insert]
     exact (ih s).grow i (clear i mem) (Prefix.Exact.Legal.wait_unmarked h mem)
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixRankState
 /-! Maintain the rank component of a physical prefix. Each step may
 choose a particular listing of the active lane identities. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ}
 
@@ -2826,25 +2636,11 @@ theorem Ranked.advance (z : Ranked k x y tr t s μ p) (legal : Legal k x y tr) (
   unfold multiplier
   dsimp only
   split <;> positivity
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixCore
 /-! The count and rank part of the invariant, evaluated at any
 positive completion of the current prefix. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ}
 
@@ -2908,25 +2704,11 @@ theorem Core.advance (z : Core k x y tr t s μ p) (h : Legal k x y tr)
   · rw [observed_next]
     exact z.counts.reset.advance z.counts.time _ v (observation_cover _ _ _ _ _)
       ok.busyCount ok.added
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixSizes
 /-! The pending and direct join contributions to the next center
 count are disjoint. New uses are charged by the fresh lane indicators. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n} {p : Bool → Fin n}
 
 def freshAt (k : Fin 3) (x : Ticket) (y : Fin n → Ticket) (tr : Trace n j) (t : ℕ)
@@ -2978,25 +2760,11 @@ theorem center_next (h : Legal k x y tr) (t : ℕ) :
   rw [next_union,union_right_comm,card_union_of_disjoint,card_union_of_disjoint]
   · exact Disjoint.mono a b (busy_disjoint h t)
   · exact Disjoint.mono (union_subset_union a b) c off.symm
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixSingleJoin
 /-! The only direct action that increases the center count is a
 centered send. An idle or pair date has no new direct observation. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ}
 
 def joined (d : Check) : ℕ := if d = .join then 1 else 0
@@ -3033,25 +2801,11 @@ theorem direct_joins (h : Legal k x y tr) (t : ℕ) :
           rw [Path.follows] at bad
           exact stepDiff _ _ bad
         simp [off,joined]
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixPhysicalMove
 /-! The unweighted move descriptor associated with a physical completion.
 The integer weights are applied when summing over possible choices. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ}
 
 def descriptor (i mode : ℕ) (pending : Bool) (d : Check) (pair : Bool)
@@ -3104,25 +2858,11 @@ theorem legal_advance (z : Core k x y tr t s μ p) (h : Legal k x y tr)
       (advanceMask r t ((calendar k x y tr).helpers t) μ)
       (p * multiplier rankPrice r t S m v) :=
   z.advance h hj le rest ids _ (accurate_move h t)
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixGap
 /-! Read a signed local displacement from the two child sites. It is
 unique whenever the lane is observed, including on a pending date. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 open PairPrice
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n}
 
@@ -3175,26 +2915,12 @@ theorem service_gap (h : Legal k x y tr) {u : Fin j} {z : Bool}
       Event.turn (y i) u.val = serviceBit (Event.turn x u.val) z far := by
   obtain ⟨far,site,bit,lift⟩ := serves_pin _ _ _ _ (h.single u i z e).2.2
   exact ⟨far,gap_eq (by rw [direct_size]; split_ifs <;> decide) lift,site,bit⟩
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixSticky
 /-! A late nonzero release cannot be superseded by a later observation.
 The bound uses geometry of the full route, independently of the choice
 of history events in the proof tree. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t r : ℕ} {i : Fin n}
 
 theorem gap_site {v : Ticket} (nz : gap k x v r ≠ 0) :
@@ -3252,25 +2978,11 @@ theorem late_observation (h : Legal k x y tr) (le : t ≤ j) (late : j ≤ t+8)
   subst t
   obtain ⟨small,site⟩ := gap_site nz
   exact nz ((centered_lift small site).mp (mem_active.mp ha).2)
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixOffset
 /-! Convert the physical displacement to the signed release-frame
 coordinate used by the census. Reflection preserves the fee. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n}
 
 theorem touched_gap (h : Legal k x y tr) (hit : i ∈ touched k x y tr t) :
@@ -3315,16 +3027,16 @@ theorem signed_site {v : Ticket} (j : ℕ)
   unfold shifted Geometry.same at site
   cases e : (Event.path k x).dir j <;>
     simp [FrameOf.atSite,releaseFrame,Geometry.orient,Geometry.size,Geometry.same,signedGap,e] <;> omega
+end
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixFlags
 /-! Track block flags by witnesses, and translate their final bounds
 through the two truncations used in packing a profile. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 
 def slot (r : Row) (t : ℕ) := (t + 12 - r.block) / 4
 
@@ -3369,13 +3081,13 @@ theorem compatible_pack (r : Row) (s : State) (n recent x y z w : ℕ)
   simp only [compatible, Bool.and_eq_true,beq_iff_eq,decide_eq_true_eq]
   split <;> omega
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixSignals
 /-! Interpret flags as existential witnesses. A new discount is legal
 only on dates t ≥ last − 8 and only in an unflagged block. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 variable {r : Row} {s : State} {t : ℕ} {E W : ℕ → Prop}
 
 def Signals (r : Row) (t : ℕ) (s : State) (E W : ℕ → Prop) :=
@@ -3437,14 +3149,10 @@ theorem Signals.disjoint (h : Signals r t s E W) (le : t ≤ r.last)
   rw [no] at flag
   contradiction
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
-section -- Uniform2754LateExactPrefixWork
-/-! A present-block flag means that at least one lane was observed
-or was selected to become pending. A pending selection advances to a
-real observation by the horizon. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
+section
 open Contacts Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -3454,6 +3162,11 @@ variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
 
 namespace Prefix.Exact
+
+section -- Uniform2754LateExactPrefixWork
+/-! A present-block flag means that at least one lane was observed
+or was selected to become pending. A pending selection advances to a
+real observation by the horizon. -/
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 
 def working (k : Fin 3) (x : Ticket) (y : Fin n → Ticket) (tr : Trace n j) (t : ℕ) :=
@@ -3504,25 +3217,11 @@ theorem working_observed (w : working k x y tr t) :
         (lastObs_bound _ _ _).2.2 (t+2) (by omega) (mem_touched.mp hit)
       omega
   · exact .inr (by omega)
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixExtra
 /-! The extra-release bit records a displacement of magnitude at least
 two, from either a pending outer lane or a direct alternate send. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n}
 
 def extraAt (k : Fin 3) (x : Ticket) (y : Fin n → Ticket) (tr : Trace n j) (t : ℕ) :=
@@ -3587,16 +3286,16 @@ theorem move_extra (h : Legal k x y tr) (t : ℕ) :
         cases e : queued tr t <;> simp [e] at pos ⊢
     · obtain ⟨u,z,rfl,e⟩ := (mem_filter.mp single).2
       exact .inr ((single_extra h e).mp big)
+end
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixFlagEnd
 /-! Terminal interpretation of the flags. An earlier flag records that
 there was an extra, even if its lane was subsequently reactivated. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 variable {r : Row} {s : State} {E W : ℕ → Prop}
 
 theorem Signals.older (h : Signals r (r.last+1) s E W) (lo : 12 ≤ r.last)
@@ -3628,13 +3327,13 @@ theorem Signals.current (h : Signals r (r.last+1) s E W) (sub : ∀ u, E u → W
     obtain ⟨st,eq,_⟩ := slot_late r lt late
     exact ⟨u,st,by omega,eq.mpr le,.inr ⟨le,w⟩⟩
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixPack
 /-! A profile may lose older extras, but releases in the last eight
 transitions are permanent. Translate this sandwich to compatibility. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open scoped Classical
 noncomputable section
 
@@ -3688,13 +3387,12 @@ theorem Signals.pack (h : Signals r (r.last+1) s E W) (lo : 12 ≤ r.last)
   · exact Nat.zero_le _
 
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixTail
 /-! Interpret the final flags using the last observation of each lane.
 An old flag can outlive its release. On the compulsory dates it cannot. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 open Contacts Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -3758,13 +3456,12 @@ theorem Recorded.last (h : Recorded k x y tr (j+1) s) :
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixWindows
 /-! The recent count splits over disjoint windows of final releases.
 Companions are counted in the current block only. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {n : ℕ} {C R : Finset (Fin n)} {d : Fin n → ℕ} {r : Row}
 
@@ -3811,13 +3508,10 @@ theorem recent_eq (lanes : ∀ i, i ∈ R ↔ i ∉ C ∧ 0 < d i)
   rw [←book_current lanes up,Row.start]
   split <;> omega
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
-section -- Uniform2754LateExactPrefixCompatible
-/-! Translate the count and signal invariant into the compatibility
-test of the integer fold, using the exact final release data. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
+section
 open Contacts Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -3827,6 +3521,10 @@ variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
 
 namespace Prefix.Exact
+
+section -- Uniform2754LateExactPrefixCompatible
+/-! Translate the count and signal invariant into the compatibility
+test of the integer fold, using the exact final release data. -/
 variable {y : Fin n → Ticket} {tr : Trace n j} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
 
@@ -3876,26 +3574,12 @@ theorem final_compatible (legal : Legal k x y tr) (lo : 12 ≤ j)
       (observed k x y tr (j+1)))
   exact Signals.pack (r:=rowFor k n j) flags lo (fun _ => final_sub)
     (fun _ => final_late legal) n _ _ (final_count c) bound (final_now c flags)
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixDiscounts
 /-! An injected family of discounts. Store the final observation date
 of each discounted lane. The permanence lemma makes this independent
 of every future choice. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {s : State} {t : ℕ} {D : Finset (Fin n)}
 variable {i : Fin n}
 
@@ -3948,26 +3632,12 @@ theorem Discounts.current (d : Discounts k x y tr t D) (le : t ≤ j+1) (mem : i
   have ub : observed k x y tr t i ≤ observed k x y tr (j+1) i := lastObs_mono _ _ le
   have lb : u+1 ≤ observed k x y tr t i := (lastObs_bound _ _ _).2.2 _ lt (mem_touched.mp hit)
   omega
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixAccount
 /-! Account for each lane's release fee while it remains inactive.
 A pending lane has already spent its old fee, even though the new
 release will only be observed on the following date. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {D D' : Finset (Fin n)}
 variable {i : Fin n}
 
@@ -4016,16 +3686,16 @@ theorem account (h : Legal k x y tr)
   · intro i hi; rw [owed_busy _ hi,Nat.cast_one]
   · intro i hi; rw [owed_next h _ hi]
   · intro i hi; rw [owed_carry same hi]
+end
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixNested
 /-! Rearrange the Bellman operator in the same order as exposure of the
 survivor set and of the pending pair. Pull out binomial multiplicities. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 
 theorem mul_list_sum (q : ℚ) (l : List ℚ) :
     q * l.sum = (l.map (q * ·)).sum := by
@@ -4095,13 +3765,13 @@ theorem step_nested (source : State) (eq : source.reset r t = s) :
   rw [List.map_map]
   exact moves_scale_sum price r t f s _ _ _ _
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixUnitReward
 /-! Normalize the Bellman summands so that the pending-pair average
 and per-site probabilities can be applied outside the continuation. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 
 def unitMove (v : Move) : Move := {v with weight := 1,shift := 0}
 
@@ -4149,13 +3819,13 @@ theorem norm_pair (k w a b : ℕ) :
   field_simp
   ring
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixBudgets
 /-! Budgets for the three direct outcomes and for ordered pairs.
 The two visits have the same continuation and share one summand. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 variable (s : State) (next : ℕ)
 
 def visitMove (a : Bool) := Move.mk next false a.toNat s.pending .skip 1 0 true
@@ -4204,13 +3874,13 @@ theorem pair_sum (inner outer w : ℕ) (a c : Bool) :
   rw [norm_pair,mul_assoc]
   rfl
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixActivate
 /-! Decomposition of the fresh and counted branches of activation,
 including the age checks and the pool adjustment for an ordered pair. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 
 def sumTwo (f : Bool → ℚ) := f false + f true
 
@@ -4273,13 +3943,12 @@ theorem activate_sum (i next w : ℕ) (a : Bool) :
       · simp
     · simp
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixBox
 /-! Price a route sum on full tickets, partitioned into independent
 target and helper events. The target directions are still fresh. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 open Contacts Batch Finset RankMask
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -4376,14 +4045,12 @@ theorem box_root (B : Bill n) (j : ℕ) (f : State → ℚ)
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixTree
 /-! Propagate a weighted cover of route histories through the recurrence.
 Labels can branch and overlap. Conditions on each node are products of a
 target event and one helper event per lane. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 open Contacts Batch Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -4452,13 +4119,11 @@ def rootNode (k : Fin 3) (B : Bill n) (o : Fin (Event.width k)) (S : Finset (Fin
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixFrame
 /-! Charge a node only for completions agreeing with its trace prefix.
 A local witness for each positive completion suffices for a list cover. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 open Contacts Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -4521,13 +4186,12 @@ theorem first_node (k : Fin 3) (o : Fin (Event.width k)) (S : Finset (Fin n)) :
 end Frame
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixPropagate
 /-! A local cover and a one-step inequality on every nonnegative
 continuation suffice for the complete rational recurrence. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 structure RouteLaw (price : Price) (r : Row) (a h m : ℕ) (C : Type) (charge : C → ℚ) (cap : C → (State → ℚ) → ℚ) where
   valid : ℕ → C → Prop
   finish : ∀ u, valid (r.last+1) u → charge u ≤ cap u (terminal r a h m)
@@ -4565,11 +4229,10 @@ theorem RouteLaw.bound (L : RouteLaw price r a h m C charge cap) {t : ℕ} (ht :
   L.propagate (future price r a h m) (fun t => back_nn price r a h m (r.last+1-t))
     (by rw [future,Nat.sub_self,back]) (fun _ => future_step price r a h m) ht u valid
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixIntegral
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 open Contacts Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -4593,13 +4256,11 @@ theorem RouteLaw.integral (k : Fin 3) (j : ℕ)
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixInduction
 /-! Induction on the number of dates remaining. Only completions
 with a positive tariff need a witness for the next step. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 open Contacts Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -4655,13 +4316,12 @@ theorem Proof.bound (p : Proof k price a h m q) :
 end Frame
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixModeBudget
 /-! Isolate the conditional budget after thinning and resolving any
 pending pair. A terminal step has no fresh activations. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 
 def idleMove (s : State) (next : ℕ) (test : Check) :=
   Move.mk next false 0 s.pending test 1 0 false
@@ -4714,13 +4374,13 @@ theorem moves_sum (i mode : ℕ) :
     · rw [norm_two,scale]
       exact congrArg sumTwo (funext fun a => activate_sum _ _ _ _ _ _ _ _ _ a)
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixDraw
 /-! The target chooses a bit every time. Pending helpers supply two
 additional bits on precisely those dates where a pair is due. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open PairPrice
 
 structure Draw where
@@ -4770,13 +4430,13 @@ theorem draw_sum (pending discount a : Bool) (f : ℕ → ℚ) :
     simp only [draws,if_true,sum_bind,List.map_cons,List.map_nil,
       List.sum_cons,List.sum_nil,add_zero,Draw.weight,Draw.mode,Draw.charge,sumBits,add_div,div_mul_eq_mul_div]
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixDrawFold
 /-! Once a survivor set is fixed, expose the target bit and the
 pending helpers before choosing any fresh lanes. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 
 variable (price : Price) (r : Row) (t : ℕ) (f : State → ℚ) (s : State)
   (m : Marks) (i : ℕ) (a : Bool)
@@ -4812,14 +4472,13 @@ theorem draw_fold (split : Marks) (d : ℕ) (size : d + split.active.length = i)
   · simp
   · exact draw_budget _ _ _ _ _ _ _ _
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixMarked
 /-! The thinning sum used in the executable recurrence, obtained from
 fresh ticket bits. The list of marked identities may be ordered by mask
 without any assumption that their masks are distinct. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 open Contacts Batch Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -4870,13 +4529,11 @@ theorem marked_thinning (H : Fin n → Ticket → Prop) (K : Finset (Fin n))
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixPhysical
 /-! Undo the binomial grouping and the thinning denominator. This
 identity holds for either target bit, before averaging pending lanes. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 open Contacts Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -4911,13 +4568,12 @@ theorem physical_step (price : Price) (r : Row) (f : State → ℚ) (source s : 
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixPlans
 /-! An explicit list of physical choices for one date. Place the
 inner helper first, then remove it before selecting the outer helper. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 noncomputable section
 variable {n : ℕ}
@@ -4988,12 +4644,12 @@ theorem plan_nn (d : Fin n → ℕ) (F : Move → ℚ) (nn : ∀ v, 0 ≤ F v) (
   cases p <;> simp only [Plan.mass,unitRate] <;> (try split_ifs) <;> positivity
 
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixDirectSum
 /-! Sum both direction choices at both direct sites over a pool. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {n : ℕ} (r : Row) (t : ℕ) (s : State) (m mode : ℕ)
 variable (d : Fin n → ℕ) (F : Move → ℚ)
@@ -5043,12 +4699,12 @@ theorem direct_pool (P : Finset (Fin n)) (a : Bool) (nn : ∀ v, 0 ≤ F v)
     (F (visitMove s next a)) (F (leaveMove next a)) (F (joinMove s next a)) near lo hi
     (nn _) (nn _) (nn _)
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixPairSum
 /-! Bound the ordered pair sum in integer point units before scaling. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {n : ℕ} (r : Row) (t : ℕ) (s : State) (m mode : ℕ)
 variable (d : Fin n → ℕ) (F : Move → ℚ)
@@ -5075,13 +4731,13 @@ theorem pair_pool (P : Bool → Finset (Fin n)) (a c : Bool) (nn : ∀ v, 0 ≤ 
   rw [Nat.cast_mul,unitRate,unitRate]
   exact le_of_eq (by ring)
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixPools
 /-! Pay the ordered pair totals from the inventory, even after
 removal of the first helper from the second pool. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {n : ℕ} {r : Row} {t : ℕ} {s : State} {B : Finset (Fin n)} {d : Fin n → ℕ}
 
@@ -5119,12 +4775,12 @@ theorem pairs_bound (h : Inventory r t s B d) (m mode : ℕ) (a c : Bool)
   rw [←rest_size h c mem]
   exact pool_rates h (erase_subset _ _) _ _
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
 section -- Uniform2754LateExactPrefixPlanBound
 /-! Sum over the enumerated physical choices for fixed thinning and service. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {n : ℕ} {r : Row} {t : ℕ} {s : State} {B : Finset (Fin n)} {d : Fin n → ℕ}
 variable (h : Inventory r t s B d) (m mode : ℕ) (F : Move → ℚ) (nn : ∀ v, 0 ≤ F v)
@@ -5172,13 +4828,10 @@ theorem plans_bound :
   rw [List.map_append,List.sum_append]
   exact add_le_add (le_of_eq idle) (two_bound _ _ _ (additions_bound h m mode F nn))
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
-section -- Uniform2754LateExactPrefixOptions
-/-! Group one day's choices by survivor set, then by fresh bits.
-Each plan pays the rate for its specific lanes. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
+section
 open Contacts Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -5188,6 +4841,10 @@ variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
 
 namespace Prefix.Exact
+
+section -- Uniform2754LateExactPrefixOptions
+/-! Group one day's choices by survivor set, then by fresh bits.
+Each plan pays the rate for its specific lanes. -/
 structure Choice (n : ℕ) where
   keep : Finset (Fin n)
   draw : Draw
@@ -5229,25 +4886,11 @@ theorem options_bound (inv : Inventory r t s B d) (S : Finset (Fin n))
   have paid := mul_le_mul_of_nonneg_left le (draw_weight s.pending (rebate r t s) a b)
   rw [mul_list_sum,List.map_map] at paid
   exact paid
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixChoiceSum
 /-! A single comparison for the full list of physical choices.
 The thinning denominator can be taken outside the remaining average. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {r : Row} {t : ℕ} {s : State} {B : Finset (Fin n)} {d : Fin n → ℕ}
 
 theorem choices_bound (inv : Inventory r t s B d) (a : Bool)
@@ -5267,15 +4910,15 @@ theorem choices_bound (inv : Inventory r t s B d) (a : Bool)
   rw [prescribe_prob H K hi ready]
   exact mul_le_mul_of_nonneg_left (options_bound a inv S μ l hl price f nn)
     (mul_nonneg (probNN _) (by positivity))
+end
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixMembership
 /-! Membership criteria for the enumerated plans. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+namespace Prefix.Exact
 open Finset
 variable {n : ℕ} {r : Row} {t : ℕ} {s : State} {B : Finset (Fin n)} {d : Fin n → ℕ}
 variable {m mode : ℕ} {a c : Bool} {i u : Fin n}
@@ -5322,12 +4965,10 @@ theorem pair_plan (h : Inventory r t s B d) (lt : t < r.last) (stay : m = s.cent
   exact List.mem_flatMap.mpr ⟨i,mem_toList.mpr mem,
     List.mem_map.mpr ⟨u,mem_toList.mpr rest,rfl⟩⟩
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact
+end Prefix.Exact
 end
 
-section -- Uniform2754LateExactPrefixEligible
-/-! A new use belongs to the indicated pool and meets its age test. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
+section
 open Contacts Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -5337,6 +4978,9 @@ variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
 
 namespace Prefix.Exact
+
+section -- Uniform2754LateExactPrefixEligible
+/-! A new use belongs to the indicated pool and meets its age test. -/
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
 
@@ -5373,25 +5017,11 @@ theorem enabled_use (z : Core k x y tr t s μ p) (h : Legal k x y tr)
     simp only [enabled,Bool.false_or,decide_eq_true_eq]
     split at gap <;> split <;> omega
   · rfl
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixIdlePlan
 /-! The idle branch records the old cohort exactly on dates where
 it must supply a rank test. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
 
@@ -5419,24 +5049,10 @@ theorem idle_logic (h : Legal k x y tr) (le : t ≤ j) (e : atTime tr t = none)
     have hit := h.idle ⟨t,lt⟩ (by simpa [atTime,lt] using e) f
     simp [hit.ne_empty]
   · cases q : queued tr t <;> simp [q,idleCheck,decision,e,rowFor,center,pend,freeEq,survivors_card]
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixSelection
 /-! Select a plan from the action and the site of a direct helper. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
 
@@ -5476,24 +5092,10 @@ theorem actual_service (h : Legal k x y tr) {v : Bool} (e : atTime tr t = some (
     rw [←Int.natAbs_eq_zero,direct_size]
     cases v <;> cases f <;> simp
   · contradiction
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixSelected
 /-! Every legal selection is listed. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
 
@@ -5529,24 +5131,10 @@ theorem selected_mem (z : Core k x y tr t s μ p) (h : Legal k x y tr)
       intro eq
       have ne := pair_injective h ⟨t,lt⟩ l choice eq
       cases a : Event.turn x t <;> simp [a] at ne
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixSelectedMove
 /-! The selected move has exactly the physical descriptor. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
 
@@ -5569,24 +5157,10 @@ theorem selected_move (h : Legal k x y tr) (le : t ≤ j)
         simp [Plan.move,joined,visitMove,leaveMove,joinMove,pend]
     | inr l =>
       simp [selection,e,physicalMove,paired,addedAt,descriptor,decision,Plan.move,joined,pairMove,pend]
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixDue
 /-! Recover the pending pair and read the three bits for a choice. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
 
@@ -5664,25 +5238,11 @@ theorem actual_draw (x : Ticket) (y : Fin n → Ticket) (tr : Trace n j) (t : �
       cases atTime tr u with
       | none => rfl
       | some a => cases a <;> rfl
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixPicked
 /-! Every positive completion determines one physical choice.
 Its action and unweighted transition are recoverable from that choice. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
 
@@ -5739,25 +5299,11 @@ theorem picked_move (h : Legal k x y tr) (le : t ≤ j)
     (picked k x y tr t).move (rowFor k n j) t s (previous x t) = physicalMove k x y tr t := by
   simp only [Choice.move,picked,pend,(actual_draw x y tr t).2.2]
   exact selected_move h le center pend
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixDiscountOff
 /-! Previously discounted lanes are disjoint from this date's
 observations. Only a new discount affects the current release product. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {D : Finset (Fin n)} {i : Fin n}
 
 theorem Discounts.off (h : Discounts k x y tr t D) (le : t ≤ j) (mem : i ∈ D) :
@@ -5795,25 +5341,11 @@ theorem active_unit (A : Finset (Fin n)) (hit : i ∈ active k x y tr t) :
   rcases b (Event.turn (y i) t) (Event.turn x t) with e|e
   · simp [priorFee,e]
   · simp [e]
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixWaive
 /-! Reserve the rebate for the outer pending lane when a pair is
 due. A direct alternate departure can use it on an unpaired date. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
 
@@ -5901,26 +5433,12 @@ theorem Discounts.next (d : Discounts k x y tr t D) (legal : Legal k x y tr)
   obtain ⟨paid,hit,big⟩ := waived_spec legal b m
   rw [e,union_comm,singleton_union]
   exact d.add legal st le paid hit big
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixSample
 /-! At a node the positive completions share a count, a rank
 register, and an account for dormant lanes. Only sites needed for
 the next exposure are required to be fixed. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 structure Sample (n j : ℕ) where
   x : Ticket
   y : Fin n → Ticket
@@ -5991,25 +5509,11 @@ theorem Same.busy_eq (e : Same k t w v) (hw : w.hit q t u) (hv : v.hit q t u) :
   have eq : waiting w.tr t = waiting v.tr t := by
     ext i; simp only [due_wait,hits_due hw hv]
   rw [busy,busy,eq,e.center]
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixLanes
 /-! Identify the final follower and release sets directly from the
 last observed date. The signed displacement uses the release frame. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
 
@@ -6059,25 +5563,11 @@ theorem decoded_lane (legal : Legal k x y tr) (hit : i ∈ (decode k x y tr).R) 
   rw [eq] at ne
   have nz := mt (centered_lift small site).mpr ne
   simp [Pat.r,Pat.d,read_off off,eq,disp,nz]
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixDecodedCost
 /-! The decoded cost waives the largest fee in each block. The
 transition only waives one eligible fee, which suffices for an upper bound. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
 
@@ -6136,24 +5626,10 @@ theorem decoded_cost (h : Legal k x y tr) {D : Finset (Fin n)}
     have m : i ∈ P.R := decoded_R.mpr ⟨hit,Nat.pos_of_ne_zero z⟩
     have yes : i ∈ D := Classical.byContradiction fun no => miss (mem_sdiff.mpr ⟨m,no⟩)
     simp [owed,yes]
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixLabel
 /-! Match the decoded profile to the final counters and flags. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
 
@@ -6215,10 +5691,10 @@ theorem decoded_label (h : Legal k x y tr) :
   unfold windowBit present
   simp only [Nat.reduceSub,Nat.reduceMul,Nat.sub_zero]
   first | rfl | congr 3 <;> split_ifs <;> first | rfl | contradiction
+end
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixMass
@@ -6226,7 +5702,6 @@ section -- Uniform2754LateExactPrefixMass
 Projected profile mass. The integer numerator is shared across all
 subsequent uses of one profile. The cap is included exactly once.
 -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 noncomputable section
 
 def exactPrefixRow (k : Fin 3) (n j : ℕ) : Prefix.Exact.Row := ⟨16 * 2^k.val, n, j⟩
@@ -6236,13 +5711,9 @@ def exactPrefixMass (k : Fin 3) (n j : ℕ) (p : Profile) : ℚ :=
     p.recent p.high p.mid : ℚ) / 2^256)
 
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
-section -- Uniform2754LateExactPrefixTariff
-/-! Plug the rank-averaged fee into the frame induction. Only legal
-completions with the specified label require a positive allowance. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
+section
 open Contacts Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -6252,6 +5723,10 @@ variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
 
 namespace Prefix.Exact
+
+section -- Uniform2754LateExactPrefixTariff
+/-! Plug the rank-averaged fee into the frame induction. Only legal
+completions with the specified label require a positive allowance. -/
 open RankMask Batch Return.OrbitBill
 
 def tariff (k : Fin 3) (p : Profile) : Tariff n j :=
@@ -6292,25 +5767,11 @@ theorem of_induction (k : Fin 3) (hn : 0 < n) (hj : j < 44) (p : Profile)
   refine (census_trace k hn hj p).trans (mul_le_mul_of_nonneg_left ?_ (Load.capPos _))
   rw [trace_on_tickets]
   exact proof.bound
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixTerminal
 /-! At the last date the actual fee is covered by the unwaived lane
 fees and the accrued rank product. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
 
@@ -6330,24 +5791,10 @@ theorem terminal_price (lo : 12 ≤ j) (P : Profile) {D : Finset (Fin n)}
     prod_nonneg fun b _ => (piece_bounds _ b).1
   exact mul_le_mul (decoded_cost legal disc) ((accrued_final _ _).trans z.rank.cost)
     hs (prod_nonneg fun i _ => Nat.cast_nonneg _)
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixFirstFrame
 /-! Establish both endpoints of the induction on product frames. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -6421,25 +5868,11 @@ theorem valid_done (lo : 12 ≤ j) (P : Profile)
     rw [facts.paid]
     exact terminal_price lo P facts.core facts.flags facts.disc pos
   · exact le_trans (le_of_not_gt pos) (mul_nonneg ok.1 (by unfold terminal; split <;> norm_num))
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixCut
 /-! A refinement fixes the target turn, fixes the site and turn of
 every observed lane, and fixes the parent sites of the new pair. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -6502,25 +5935,11 @@ theorem cut_look {a : Ticket} (h : w.cut k t u.H i a)
       Event.turn a t = Event.turn (w.y i) t := by
   rw [Sample.cut,if_pos mem] at h
   exact ⟨h.1.2,h.2⟩
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixRefine
 /-! A refined box is specified by one representative completion.
 Every completion in the box has the same new sites on the observed lanes. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -6589,25 +6008,11 @@ theorem Refines.fixed (e : Refines k t u w v) (hw : w.hit q t u)
     rw [busy,(e.same hw hv z).center.symm,e.new_wait] at hit
     have m := (mem_union.mp hit).imp_left fun u => (active_next.mp u).1
     exact (cut_site ha m).trans (cut_site (e.lanes i) m).symm
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixCoherent
 /-! The fee of an off-center lane is fixed by its last observed
 displacement. No condition on a subsequently unobserved site is needed. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -6684,25 +6089,11 @@ theorem Refines.rest (z : Stable k q t u μ p D) (hw : w.hit q t u) (hv : v.hit 
           fun m => (mem_union.mp m).elim off hit)
     rw [cut_off out',owed_carry eq out,observed_next,observedAt,if_neg hit]
     exact (z.localFacts v hv).rest i (fun m => out (mem_union_left _ m))
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixCutProb
 /-! The old busy lanes supply independent bits. All changes outside
 the busy and newly activated lanes have unit likelihood ratio. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -6751,25 +6142,11 @@ theorem cut_probability (z : Stable k q t u μ p D) (hw : w.hit q t u) (h : w.le
   · rw [busy_cut (z.localFacts w hw) a,turnExact (z.lanes i) hi]
     simp [f,A,a]
   · simpa [f,A,Prefix.Exact.Legal.inactive legal b] using on i b
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixPendingCost
 /-! The pending pair pays exactly the two factors used in the
 direction average. The outer offset is always nonzero. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
 
@@ -6822,25 +6199,11 @@ theorem pending_cost (h : Legal k x y tr) (t : ℕ) (b : Bool) :
     rw [pair_gap h p,pair_gap h p]
     simp only [Draw.charge,drawAt,e,Option.isSome_some,if_true]
     rfl
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixDirectCost
 /-! Extract the raw pin probability from each plan and pay for
 new releases from the two types of transition fees. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
 
@@ -6902,25 +6265,11 @@ theorem release_product (h : Legal k x y tr) (t : ℕ) (b : Bool) :
     exact disjoint_left.mpr fun i hb hs => Prefix.Exact.Legal.inactive h (mem_union_left _ hs) hb
   rw [←Nat.cast_prod,touched,prod_union dis,busy,prod_union (busy_disjoint h t),
     prod_eq_one (fun _ hi => active_unit _ hi),one_mul,pending_cost h,single_cost h,Nat.cast_mul]
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixPinPrice
 /-! For newly used lanes charge a point rate to the previous
 account. A single also specifies one direction. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -6980,26 +6329,12 @@ theorem single_pin_price (z : LocalFacts k t u μ p D w) (h : Legal k w.x w.y w.
   simp only [selection,e,Plan.raw,mul_assoc,←mul_div_assoc,mul_one]
   unfold laneRate far
   split <;> rfl
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixSamePick
 /-! Completions selecting the same physical choice are covered by
 one representative. Active lanes are specified by the survivor set,
 the others by the ordered service bits and the selected sites. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -7058,25 +6393,11 @@ theorem pick_pending (h : Legal k v.x v.y v.tr) (g : Legal k w.x w.y w.tr)
   rw [exact_pair_site h ((pick_action eq).trans e),exact_pair_site g e]
   unfold pairSite Sibling
   rw [same,bit]
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixChild
 /-! Use one refined product frame for each realized choice. The
 representative supplies its trace prefix and the new account balance. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -7143,25 +6464,11 @@ theorem nextRank_nn (nn : 0 ≤ p) : 0 ≤ nextRank k t u μ p l w := by
 theorem nextDiscount_ok (z : LocalFacts k t u μ p D w) (g : Legal k w.x w.y w.tr) (le : t ≤ j) :
     Discounts k w.x w.y w.tr (t+1) (nextDiscount k t u D w) :=
   z.disc.next g (Signals.reset z.flags) le
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixRepresent
 /-! Only realized choices need child frames. Keep one representative
 for each occurrence in the list and charge it at most once. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -7212,25 +6519,11 @@ theorem offered_mem (z : Stable k q t u μ p D) (hw : w.hit q t u) (hv : v.hit q
   have b := z.localFacts v hv
   rw [offered,e.busy_eq hw hv,e.dates,e.center,←a.fixed.last _ hv.2.1]
   exact picked_mem b.core h (b.resting hv) le
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixDistribution
 /-! A common charge for all representatives of a fixed choice.
 Summing these charges uses the enumerated transition budget. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -7272,25 +6565,11 @@ theorem charge_sum (z : Stable k q t u μ p D) (hw : w.hit q t u)
   refine le_trans total (le_of_eq ?_)
   unfold Frame.allowance weight
   ring
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixResult
 /-! The positive completions of a refinement select the same
 survivor set, pending bits and plan as the representative. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -7372,25 +6651,11 @@ theorem Refines.helpers_eq (g : Legal k w.x w.y w.tr) (h : Legal k v.x v.y v.tr)
       (mode_spec h t).2.1,(mode_spec g t).2.1,mode,←due_queued,←hits_due hw hv]
   have send : sends v.tr t = sends w.tr t := by funext i; unfold sends; rw [e.action]
   simp only [calendar,test,←center,send]
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixChildFacts
 /-! Transport the local state update across the positive completions
 of the representative's refined box. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -7447,25 +6712,11 @@ theorem child_facts (sound : SoundTrace k q) (hj : j < 44) (le : t ≤ j)
     have fees := owed_eq self next (e.same hw hv z)
       (e.coincide z hw hv (ok.2 w v hw hv)) (nextDiscount k t u D w)
     simp only [childFrame,fees]
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixValidChild
 /-! Stability of the account, active set and rank register does not
 depend on which representative was used to build the child. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -7498,25 +6749,11 @@ theorem valid_child (sound : SoundTrace k q) (hj : j < 44) (le : t ≤ j)
     dsimp only
     intro pos
     exact (bg i pos).symm.trans (cg i pos)
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixFrameCover
 /-! Choose one representative per realized choice and cover every
 positive completion of the parent. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -7547,25 +6784,11 @@ theorem children_cover (sound : SoundTrace k q) (le : t ≤ j)
   have e := pick_refines z hb hv eq.symm h (sound b hb.1)
   refine ⟨childFrame k t u μ p D l b,?_,e.target,e.lanes,e.trace⟩
   exact List.mem_map.mpr ⟨b,List.mem_flatMap.mpr ⟨_,mem,bm⟩,rfl⟩
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixNewPrice
 /-! Factor out the product of the old fees for exactly the lanes
 awakened by the new action. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -7626,25 +6849,11 @@ theorem new_price (z : Stable k q t u μ p D) (hw : w.hit q t u)
           have pay := pair_pin_price facts h hj lt e (!c)
           have diff : (!c) ≠ Event.turn w.x t := by unfold c; cases Event.turn w.x t <;> decide
           simpa only [f,g,if_neg ne.symm,if_neg diff] using pay
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixPayLaw
 /-! Cancel the cost of each newly activated lane against its old
 account and divide by two for every exposed bit. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -7710,25 +6919,11 @@ theorem child_pay (z : Stable k q t u μ p D) (hw : w.hit q t u)
   · exact nn _
   · exact pay
   · exact balance
-
-end Prefix.Exact
-end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixFrameStep
 /-! Sum the representative bounds and discharge the one-step
 obligation of the frame induction. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
-open Contacts Finset
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
-noncomputable section
-set_option maxHeartbeats 3000000
-variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
-
-namespace Prefix.Exact
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
 
@@ -7774,16 +6969,15 @@ theorem frame_step (sound : SoundTrace k q) (hj : j < 44)
       rw [List.map_nil,List.sum_nil]
       exact mul_nonneg (mul_nonneg (probNN _) (probNN _))
         (mul_nonneg ok.1.1 (step_nn _ _ _ f nn _))
+end
 
 end Prefix.Exact
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactPrefixBound
 /-! Unconditional prefix certificate for the projected census.
 The recurrence does not need an upper bound on the lane count. -/
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 open Contacts Finset
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
@@ -7811,7 +7005,6 @@ def certificate (k : Fin 3) (hj : j < 44) (lo : 12 ≤ j) (p : Profile) :
 end Prefix.Exact
 
 end
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
 end
 
 section -- Uniform2754LateExactWeightedTerminal
@@ -7821,7 +7014,7 @@ The weights of the live endpoint classes `(a, h, z)` that are compatible with a 
 Proof: compatible indices have `a = s.count`, `h` in a window of width at most one and `z` at most
 `extra`; injectivity of `(a, h, z)` turns the sum into a sum over the window times the `z` range. -/
 
-namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
+namespace Prefix.Exact.Weighted
 
 open Finset
 
@@ -7965,5 +7158,7 @@ theorem terminal_bound {I : Type} (S : Finset I) (a h z : I → ℕ) (w : I → 
       exact ⟨h1, h2, h3, h4⟩)
 
 
-end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
+end Prefix.Exact.Weighted
 end
+
+end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive
