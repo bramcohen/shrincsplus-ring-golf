@@ -25,10 +25,10 @@ open Reserve (rank suffix)
 variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {x : Paid} {a b : MachineState}
   {B M : ℕ}
 
-structure Both (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) (s t : MachineState) : Prop where
+structure BothFor (D : MenuRelation) (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) (s t : MachineState) : Prop where
   origins : Origins x h A c L s
   ok : Sound A c L s t
-  ctx : Context h x.p s t
+  ctx : ContextFor D h x.p s t
   dir : Directory A c s t
   heads : HeadRoom s
   left : Active h s c
@@ -40,9 +40,9 @@ structure Both (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) (s t : Machi
   twins : t.getReg .x26 = s.getReg .x26
   more : Stores.OwnerOffer.count s ≠ 0
 
-structure Seeking (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
+structure SeekingFor (D : MenuRelation) (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
     (s t : MachineState) (j : ℕ) : Prop where
-  both : Both x A c L s t
+  both : BothFor D x A c L s t
   lo : 1 ≤ j
   hi : j < 2*h.count
   pc : s.pc = h.seek
@@ -52,9 +52,9 @@ structure Seeking (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
   spine : Spine h c s t j
   rest : Resting h A c s t 0
 
-structure NewRow (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
+structure NewRowFor (D : MenuRelation) (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
     (s t : MachineState) (j n : ℕ) : Prop where
-  both : Both x A c L s t
+  both : BothFor D x A c L s t
   deep : 1 < j
   hi : j < h.count
   room : endAt s j < limitAt s j
@@ -66,11 +66,20 @@ structure NewRow (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
   spine : Spine h c s t j
   rest : Resting h A c s t j
 
-inductive Boundary (x : Paid) (h : Height) (s t : MachineState) : ℕ → Prop where
-  | seek {A c : ℕ → ℕ} {L : Finset (Slot h)} {j : ℕ} (atNode : Seeking x A c L s t j) :
-      Boundary x h s t (rank A c L s j)
-  | fresh {A c : ℕ → ℕ} {L : Finset (Slot h)} {j n : ℕ} (row : NewRow x A c L s t j n) :
-      Boundary x h s t (rank A c L s j + suffix n 0)
+abbrev Both (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) :=
+  BothFor MenuData x A c L
+abbrev Seeking (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) :=
+  SeekingFor MenuData x A c L
+abbrev NewRow (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h)) :=
+  NewRowFor MenuData x A c L
+
+inductive BoundaryFor (D : MenuRelation) (x : Paid) (h : Height) (s t : MachineState) : ℕ → Prop where
+  | seek {A c : ℕ → ℕ} {L : Finset (Slot h)} {j : ℕ} (atNode : SeekingFor D x A c L s t j) :
+      BoundaryFor D x h s t (rank A c L s j)
+  | fresh {A c : ℕ → ℕ} {L : Finset (Slot h)} {j n : ℕ} (row : NewRowFor D x A c L s t j n) :
+      BoundaryFor D x h s t (rank A c L s j + suffix n 0)
+
+abbrev Boundary := BoundaryFor MenuData
 
 def Within (x : Paid) (a b s t : MachineState) (B : ℕ) :=
   pairBudgetFor (SuccessAt x a b) x.h x.p s t (B+40*slots s+credit s) (B+40*slots s+credit t)
@@ -300,9 +309,9 @@ theorem scanControl (a : Control x s) (f : Deep.Outcome h s u j n k result) (bou
   ⟨(f.change.regs .x3 (by decide)).trans a.ctrl,
     (f.change.outside bound _ (by decide)).trans a.link⟩
 
-theorem Both.scan (w : Both x A c L s t) (lo : 1 < j) (hi : j < h.count)
+theorem BothFor.scan {D : MenuRelation} [MenuMoves D] (w : BothFor D x A c L s t) (lo : 1 < j) (hi : j < h.count)
     (f : Deep.Outcome h s u j n k result) (g : Deep.Outcome h t v j n k result) :
-    Both x A c L u v := by
+    BothFor D x A c L u v := by
   have := width h
   have bound : j < 128 := by omega
   have a := scanUpdate bound f.change
@@ -311,7 +320,7 @@ theorem Both.scan (w : Both x A c L s t) (lo : 1 < j) (hi : j < h.count)
     ⟨w.ok.book.scan lo.le hi f g,
     w.ok.fit.transport w.ok.book.left (fun z hz => f.change.outside bound z (by omega))⟩,
     ⟨w.ctx.desc.move (Transfer.scan bound f.change) (Transfer.scan bound g.change),
-      w.ctx.data.move (scanCopy f bound) (scanCopy g bound)⟩,
+      MenuMoves.move w.ctx.data (scanCopy f bound) (scanCopy g bound)⟩,
     w.dir.scan w.ok.book.left bound f.change g.change,headUpdate w.heads a,
     f.active w.left lo.le hi,g.active w.right lo.le hi,w.space.update a,w.other.update b,
     scanControl w.ctrl f bound,scanControl w.ctrl' g bound,?_,?_⟩
@@ -319,6 +328,8 @@ theorem Both.scan (w : Both x A c L s t) (lo : 1 < j) (hi : j < h.count)
     have right : v.getReg .x26 = t.getReg .x26 := g.change.regs .x26 (by decide)
     exact right.trans (w.twins.trans left.symm)
   · rw [(f.stable bound).quiet.number]; exact w.more
+
+#print axioms BothFor.scan
 
 theorem scanRoom (a : Update s u j 0) (room : endAt s j < limitAt s j) :
     endAt u j < limitAt u j := by
