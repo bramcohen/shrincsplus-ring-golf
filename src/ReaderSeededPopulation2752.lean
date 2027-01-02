@@ -11,6 +11,7 @@ open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
 open _root_.Alias29.U2754.Images (Bank)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec
   (F tg installedFresh_same InstalledRows installedPopulation installedPinnedRoom)
+open _root_.Uniform2752.Reader.ConcreteKernel (liftedPerm2752_raw)
 open _root_.Uniform2752.Reader.KernelMatch (matchedPerm2752 matchedPerm2752_fresh_live)
 open _root_.Uniform2752.Reader.SourceObservation (stripPrefix gridRow gridTag)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
@@ -48,6 +49,28 @@ def seededMemberTab : MemberTab (SeededMember a Q input) (domain a Q) :=
 def movedRow (u : SeededMember a Q input) : SeededRows a Q input :=
   freshAtMember (F a Q input) (seededTags a Q input) a (domain a Q) Q
     (Fin (decoded a Q input).N) (rowFresh a Q input) (seededSame a Q input) u
+
+theorem movedRow_raw (u : SeededMember a Q input) :
+    (movedRow a Q input u).2.1.1 = u.val.2.1.1 := by
+  unfold movedRow freshAtMember
+  exact liftedPerm2752_raw (F a Q input) (seededTags a Q input) a (domain a Q) Q
+    (Fin (decoded a Q input).N) (rowFresh a Q input) (seededSame a Q input) u.val
+
+theorem movedRow_selected_coordinates (u : SeededMember a Q input)
+    (b : (seededTags a Q input).B)
+    (selected : proposal a Q input (movedRow a Q input u) = some b) :
+    letI := seededMemberTab a Q input
+    let key := tagData a Q input b
+    key.raw = u.val.2.1.1 ∧ key.seed = (rowValue a Q input (movedRow a Q input u)).1 ∧
+      key.target = spliceMsg (normalizedShift a Q key.raw key.seed (MemberTab.tab u))
+        (rowValue a Q input (movedRow a Q input u)).2.2.2.1 := by
+  let e := movedRow a Q input u
+  let key := tagData a Q input b
+  obtain ⟨raw, _, table, _, _, seed⟩ := (proposal_eq_some_iff a Q input e b).mp selected
+  refine ⟨raw.symm.trans (movedRow_raw a Q input u), seed.symm, ?_⟩
+  change key.target = spliceMsg (normalizedShift a Q key.raw key.seed e.2.2.1)
+    (rowValue a Q input e).2.2.2.1
+  rw [← table, rowSpliced, rowShifted, raw, seed]
 
 theorem movedRow_fresh (u : SeededMember a Q input) :
     rowFresh a Q input (movedRow a Q input u) = true := by
@@ -183,6 +206,8 @@ theorem seeded_winner_usable_tag (complete : SignerLog.sub.Completeness) :
   rw [← moved] at absent
   simp [fresh, tagged] at absent
 
+#print axioms movedRow_raw
+#print axioms movedRow_selected_coordinates
 #print axioms movedRow_fresh
 #print axioms movedRow_proposal
 #print axioms movedRow_frame

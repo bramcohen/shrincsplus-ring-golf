@@ -10,11 +10,13 @@ open ShrincsGolf
 open _root_.Alias29.U2752 (SignerLog legacy2752)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
 open _root_.Alias29.U2752.Signer.Scan.Attached (Layer)
+open _root_.Alias29.U2752.LogHeap.Logical.Traverse (treeNumber)
+open _root_.Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open _root_.Alias29.U2752.MaskClasses (row2752)
 open _root_.Alias29.U2754.Images (Bank RawTable)
 open _root_.Alias29.Contest (extend)
 open _root_.Uniform2752.Reuse.Mask (Addr layoutDeep)
-open _root_.Uniform2752.Reuse.Mask.LogRows (J_HT3 Uo₀ endpoint_fixed fullBlock ownerCarry top_fixed)
+open _root_.Uniform2752.Reuse.Mask.LogRows (J_HT3 Uo₀ endpoint endpoint_fixed fullBlock leaves ownerCarry stop top_fixed)
 open _root_.Uniform2752.Reader.PM (Nonces quarter_book packets mask tupleCells)
 open _root_.Uniform2752.Reader.QuarterShift
   (deepZeros phiShift_off_quarter phiShift_at_zero zeroMenu)
@@ -24,6 +26,7 @@ open _root_.Uniform2752.Reader.FocusedOwner (E focus)
 open _root_.Uniform2752.Reader.Prep.Measure.Owner (At at_iff first on_row reads zeroExit)
 open _root_.Uniform2752.Reader.PaidCylinder (PaidCell paidBase)
 open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt)
+open _root_.Uniform2752.Reader.PlaceLayers (idxL treesL)
 open Uniform2754.Calls.Wire (Ring widen)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low deepQuery)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter packed ring_inj)
@@ -138,6 +141,29 @@ theorem normalizedSpliced_endpoint (raw : RawTable) (h : Tables (domain a Q))
     endpoint_fixed (bank a Q) e.1.val e.2.1.val e.1.isLt e.2.2.1 e.2.2.2
   rw [spliceMsg, dif_neg (fixed_off_msg _ fixed)]
   exact normalizedShift_endpoint a Q raw h s e
+
+theorem paid_treeNumber_lt (p : P) (l : Layer) :
+    treeNumber p l < treesL (layerNumber l).val := by
+  have branch := p.2.1.isLt
+  have suffix := p.2.2.1.isLt
+  have top := p.2.2.2.isLt
+  cases l <;> simp [treeNumber, treesL, layerNumber] <;> omega
+
+theorem normalizedSpliced_top_word (raw : RawTable) (h : Tables (domain a Q))
+    (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256) (i : Fin (leaves 3)) (j : Fin 3) :
+    spliceMsg (normalizedShift a Q raw s h) dummy (endpoint (bank a Q) 3 0 i j) =
+      feedAt raw (extend (domain a Q) ∅ h) (idxL 3 0 i.val (19+j.val) (stop 3)) :=
+  normalizedSpliced_endpoint a Q raw h s dummy ⟨3, 0, i, j⟩
+
+theorem normalizedSpliced_lower_word (raw : RawTable) (h : Tables (domain a Q))
+    (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256) (p : P) (l : Layer)
+    (i : Fin (leaves (layerNumber l).val)) (j : Fin 3) :
+    let L := (layerNumber l).val
+    let n := treeNumber p l
+    spliceMsg (normalizedShift a Q raw s h) dummy (endpoint (bank a Q) L n i j) =
+      feedAt raw (extend (domain a Q) ∅ h) (idxL L n i.val (18+L%2+j.val) (stop L)) :=
+  normalizedSpliced_endpoint a Q raw h s dummy
+    ⟨(layerNumber l).castSucc, ⟨treeNumber p l, paid_treeNumber_lt p l⟩, i, j⟩
 
 theorem normalizedSpliced_top_block (raw : RawTable) (h : Tables (domain a Q))
     (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256) (actual : Hash)
@@ -267,6 +293,9 @@ theorem normalizedShift_paid_owner_succeeds (input : Input legacy2752.sizes .sig
 #print axioms deepZeros_eq_ordinary
 #print axioms normalizedShift_splice_on_row
 #print axioms normalizedSpliced_endpoint
+#print axioms paid_treeNumber_lt
+#print axioms normalizedSpliced_top_word
+#print axioms normalizedSpliced_lower_word
 #print axioms normalizedSpliced_top_block
 #print axioms normalizedSpliced_lower_block
 #print axioms normalizedSpliced_public_word
