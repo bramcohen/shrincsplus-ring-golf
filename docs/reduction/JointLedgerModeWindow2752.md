@@ -134,6 +134,14 @@ forces both quiet and loud counts to zero, using the already proved
 has no physical tail charge. The Lean proof of this guard equivalence,
 including the zero-coefficient and out-of-range cases, remains open.
 
+For the polynomial-length sublemma, the approach is to prove that `step`
+adds exactly one entry to a nonempty list, then induct twice over `repeated`.
+The initial `[1]` or `step [1]` determines the force offset. Estimated Lean
+work is fewer than 60 proof lines in the existing `TailStep` and `TailLaw`
+modules. Measured before this edit with `tools/build.py --source-size`:
+`TailStep` has 4/1,000 entries and 25,002 bytes; `TailLaw` has 751/1,000
+entries and 2,713,434 bytes. These are source closures, not kernel passes.
+
 ## Tail-payment package split
 
 Approach: move the existing constant `mk` from `Uniform2752InteriorJointDated`,
