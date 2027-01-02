@@ -1,4 +1,4 @@
-import Uniform2754OutsideTripleDepleteWholeTable
+import Uniform2754OutsideStoredDepleteWholeTable
 import Uniform2754OutsideTripleRepairPivot
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair
 open Finset Contacts Batch _root_.Short2755.Primary.RootGame.Alias29.Geometry

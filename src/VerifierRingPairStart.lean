@@ -12,8 +12,21 @@ set_option autoImplicit false
 set_option maxRecDepth 15000
 set_option maxHeartbeats 750000
 
-shrincs_block startPair := symRun {} (part 65 11) (pc 65) 11
-shrincs_block inject := symRun {} (part 76 1) (pc 76) 1
+abbrev startPair.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x9) (.c 26#64))
+  let e1 : E := (.ld (.reg .x8))
+  let e2 : E := (.un (.ld .hu 0) e1)
+  let e3 : E := (.bin .sll e2 (.c 14#64))
+  let e4 : E := (.bin .add e0 e3)
+  let e5 : E := (.bin .add e4 (.c 0x100#64))
+  let e6 : E := (.un (.ld .bu 5) e1)
+  let e7 : E := (.bin .sll e6 (.c 8#64))
+  let e8 : E := (.bin .add e5 e7)
+  ⟨⟨{ RegFile.init with r6 := (.c 1#64), r7 := e8, r28 := e8, r29 := e5 }, [], [.valid ⟨(some (.reg .x8)), 5#64⟩ 1, .align8 (.reg .x8), .valid ⟨(some (.reg .x8)), 0#64⟩ 2]⟩, (.ite .ne (.reg .x9) (.c 1#64) (.c 0x1a94#64) (.c 0x1a90#64)), .branch, 11, 11⟩
+theorem startPair : (symRun {} (part 65 11) (pc 65) 11) = some startPair.res := by rfl
+abbrev inject.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r7 := (.bin .or (.reg .x7) (.reg .x30)) }, [], []⟩, (.c 0x1a94#64), .fuel, 1, 1⟩
+theorem inject : (symRun {} (part 76 1) (pc 76) 1) = some inject.res := by rfl
 
 structure Ports (s : MachineState) : Prop where
   radix : s.getReg .x3 = 131

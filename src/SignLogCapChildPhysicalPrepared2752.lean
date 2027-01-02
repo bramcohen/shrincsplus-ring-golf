@@ -45,10 +45,11 @@ theorem physicalPrepared (src : Source z tr g mark fs i j p s)
     (credit : 1150000 ≤ LogCap.OwnerPass.slots t)
     (pre : Prefix SignerLog.image g ownerStop origin t n)
     (cost : n + (initial (height p).value.toNat).phi ≤ 700000000) :
-    Prepared g veto (answer g p 0) (((memoryData src start tips old).root.rootOf g).order 0) origin := by
+    Prepared g veto (Alias29.U2752.SignerLog.Scan.OfferWire.answer g p 0) (((memoryData src start tips old).root.rootOf g).order 0) origin := by
   let m := memoryData src start tips old
   exact installedPrepared src start m.rowModel m.root good m.left m.right choices carry ctx
     credit ok pre cost
 
 end
+#print axioms physicalPrepared
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed

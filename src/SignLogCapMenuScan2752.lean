@@ -1,3 +1,4 @@
+import SignLogCapWalkWindow2752
 import SignLogCapMenuStub2752
 
 /-! See docs/reduction/SignLogCapChildMenu2752.md. Retain the installed
@@ -80,6 +81,67 @@ private theorem highTest (hc : CodeAt image p code) (pc : s.pc = atPC p 13)
   intro i hr
   cases i <;> first | exact absurd (by decide) hr | rfl
 
+/-- All ordinary instructions in these windows cost one cycle.
+Keep the stopped prefix for existing clients and the exact cost
+for LogCapOwnerMeter2752.md. -/
+structure UnitRun (q : Hash) (s t : MachineState) (n : Nat) : Prop where
+  prefixRun : Prefix SignerLog.image q ownerStop s t n
+  steps : Steps SignerLog.image s n n t
+
+theorem UnitRun.trans {q : Hash} {u : MachineState} {j : Nat}
+    (x : UnitRun q s t n) (y : UnitRun q t u j) : UnitRun q s u (n+j) :=
+  ⟨x.prefixRun.trans y.prefixRun,x.steps.trans y.steps⟩
+
+open SignerLog.Scan.TargetStages.Issue.Menu (Checked)
+
+theorem block7 (site : OwnerMenu.Site p) (q : Hash) (pc : s.pc = atPC p 7)
+    (run : Steps image s 3 3 t) : UnitRun q s t 3 := by
+  have ok : Checked (atPC p 7).toNat 3 := by
+    rcases site with rfl | rfl | rfl <;> unfold Checked <;> decide +kernel
+  exact ⟨site.cut7 q pc run,ok.transfer run (by rw [pc]) (by rw [pc])⟩
+
+theorem block10 (site : OwnerMenu.Site p) (q : Hash) (pc : s.pc = atPC p 10)
+    (run : Steps image s 1 1 t) : UnitRun q s t 1 := by
+  have ok : Checked (atPC p 10).toNat 1 := by
+    rcases site with rfl | rfl | rfl <;> unfold Checked <;> decide +kernel
+  exact ⟨site.cut10 q pc run,ok.transfer run (by rw [pc]) (by rw [pc])⟩
+
+theorem block11 (site : OwnerMenu.Site p) (q : Hash) (pc : s.pc = atPC p 11)
+    (run : Steps image s 2 2 t) : UnitRun q s t 2 := by
+  have ok : Checked (atPC p 11).toNat 2 := by
+    rcases site with rfl | rfl | rfl <;> unfold Checked <;> decide +kernel
+  exact ⟨site.cut11 q pc run,ok.transfer run (by rw [pc]) (by rw [pc])⟩
+
+theorem block13 (site : OwnerMenu.Site p) (q : Hash) (pc : s.pc = atPC p 13)
+    (run : Steps image s 2 2 t) : UnitRun q s t 2 := by
+  have ok : Checked (atPC p 13).toNat 2 := by
+    rcases site with rfl | rfl | rfl <;> unfold Checked <;> decide +kernel
+  exact ⟨site.cut13 q pc run,ok.transfer run (by rw [pc]) (by rw [pc])⟩
+
+theorem block15 (site : OwnerMenu.Site p) (q : Hash) (pc : s.pc = atPC p 15)
+    (run : Steps image s 4 4 t) : UnitRun q s t 4 := by
+  have ok : Checked (atPC p 15).toNat 4 := by
+    rcases site with rfl | rfl | rfl <;> unfold Checked <;> decide +kernel
+  exact ⟨site.cut15 q pc run,ok.transfer run (by rw [pc]) (by rw [pc])⟩
+
+theorem block19 (site : OwnerMenu.Site p) (q : Hash) (pc : s.pc = atPC p 19)
+    (run : Steps image s 2 2 t) : UnitRun q s t 2 := by
+  have ok : Checked (atPC p 19).toNat 2 := by
+    rcases site with rfl | rfl | rfl <;> unfold Checked <;> decide +kernel
+  exact ⟨site.cut19 q pc run,ok.transfer run (by rw [pc]) (by rw [pc])⟩
+
+theorem block21 (site : OwnerMenu.Site p) (q : Hash) (pc : s.pc = atPC p 21)
+    (run : Steps image s 3 3 t) : UnitRun q s t 3 := by
+  have ok : Checked (atPC p 21).toNat 3 := by
+    rcases site with rfl | rfl | rfl <;> unfold Checked <;> decide +kernel
+  exact ⟨site.cut21 q pc run,ok.transfer run (by rw [pc]) (by rw [pc])⟩
+
+theorem block24 (site : OwnerMenu.Site p) (q : Hash) (pc : s.pc = atPC p 24)
+    (run : Steps image s 1 1 t) : UnitRun q s t 1 := by
+  have ok : Checked (atPC p 24).toNat 1 := by
+    rcases site with rfl | rfl | rfl <;> unfold Checked <;> decide +kernel
+  exact ⟨site.cut24 q pc run,ok.transfer run (by rw [pc]) (by rw [pc])⟩
+
 private theorem probe (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image p code) (pc : s.pc = atPC p 10)
     (ptr : s.getReg .x9 = w a) (stop : s.getReg .x8 = w (a+32*(n+1)))
     (al : a%8 = 0) (ok : a+32*(n+1)+32 ≤ 2^24)
@@ -145,6 +207,49 @@ private theorem skip (hc : CodeAt image p code) (pc : s.pc = atPC p 19)
   intro r hr
   cases r <;> first | exact absurd (by decide) hr | rfl
 
+theorem scanUnit (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image p code) (pc : s.pc = atPC p 10)
+    (ptr : s.getReg .x9 = w a) (stop : s.getReg .x8 = w (a+32*n))
+    (al : a%8 = 0) (ok : a+32*n+32 ≤ 2^24)
+    (l : s.getReg .x15 = lo) (h : s.getReg .x16 = hi) :
+    let r := search s.mem lo hi a n
+    ∃ t, UnitRun q s t r.cost ∧ t.pc = atPC p 21 ∧
+      RegsPreserved [.x9,.x18,.x26] s t ∧ t.getReg .x26 = flag s r.found ∧
+      t.mem = (mark s (a+32*n) r.found).mem := by
+  induction n generalizing a s with
+  | zero => exact ⟨_,block10 site q pc (test hc pc ptr stop ok),rfl,fun _ _ => MachineState.getReg_setPC,rfl,rfl⟩
+  | succ n ih =>
+    obtain ⟨u, ops, jump, keep, mem⟩ := probe q site hc pc ptr stop al ok l h
+    have cur := (keep .x9 (by decide)).trans ptr
+    have dst := (keep .x8 (by decide)).trans stop
+    dsimp only
+    rw [search]
+    by_cases eq : Same s.mem a lo hi
+    · rw [if_pos eq] at jump ⊢
+      obtain ⟨t, run, done, regs, found, mark'⟩ := hit hc jump cur dst
+        ⟨by omega, by omega⟩ ⟨by omega, by omega⟩
+      rw [probeCost, if_pos eq.1] at ops
+      exact ⟨t,ops.trans (block15 site q jump run),done,keep.trans regs (by decide) (by decide),
+        found,mark'.trans (mark_congr mem _ _)⟩
+    · rw [if_neg eq] at jump ⊢
+      obtain ⟨v, more, next, regs, cur', mem'⟩ := skip hc jump cur
+      have r : RegsPreserved [.x9,.x18] s v := keep.trans regs (by decide) (by decide)
+      have plus' : a+32+32*n = a+32*(n+1) := by omega
+      have stop' : v.getReg .x8 = w (a+32+32*n) := by
+        rw [plus']
+        exact (r _ (by decide)).trans stop
+      obtain ⟨t, run, done, regs', found, mark'⟩ := ih next cur' stop'
+        (by omega) (by omega) ((r _ (by decide)).trans l) ((r _ (by decide)).trans h)
+      have e := mem'.trans mem
+      rw [e] at run found mark'
+      rw [plus'] at mark'
+      refine ⟨t,(ops.trans (block19 site q jump more)).trans run,done,
+        r.trans regs' (by decide) (fun _ hr => hr),?_,mark'.trans (mark_congr e _ _)⟩
+      rw [found]
+      dsimp only
+      cases (search s.mem lo hi (a+32) n).found with
+      | none => exact r .x26 (by decide)
+      | some _ => rfl
+
 theorem scanPrefix (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image p code) (pc : s.pc = atPC p 10)
     (ptr : s.getReg .x9 = w a) (stop : s.getReg .x8 = w (a+32*n))
     (al : a%8 = 0) (ok : a+32*n+32 ≤ 2^24)
@@ -188,4 +293,17 @@ theorem scanPrefix (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image p cod
       | none => exact r .x26 (by decide)
       | some _ => rfl
 
+theorem scanPrefix (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image p code) (pc : s.pc = atPC p 10)
+    (ptr : s.getReg .x9 = w a) (stop : s.getReg .x8 = w (a+32*n))
+    (al : a%8 = 0) (ok : a+32*n+32 ≤ 2^24)
+    (l : s.getReg .x15 = lo) (h : s.getReg .x16 = hi) :
+    let r := search s.mem lo hi a n
+    ∃ t, Prefix SignerLog.image q ownerStop s t r.cost ∧ t.pc = atPC p 21 ∧
+      RegsPreserved [.x9,.x18,.x26] s t ∧ t.getReg .x26 = flag s r.found ∧
+      t.mem = (mark s (a+32*n) r.found).mem := by
+  obtain ⟨t,run,pc,regs,flag,mem⟩ := scanUnit q site hc pc ptr stop al ok l h
+  exact ⟨t,run.prefixRun,pc,regs,flag,mem⟩
+
+#print axioms scanUnit
+#print axioms scanPrefix
 end Alias29.U2752.Signer.OwnerTip.Installed

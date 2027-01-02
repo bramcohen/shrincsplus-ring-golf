@@ -13,13 +13,32 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 1600000
 
 section
-shrincs_block mode := symRun {} (HT3.part 40 3) 0x1000 3
-shrincs_block strip := symRun {} (HT3.part 43 3) 0x1000 3
-shrincs_block check := symRun {} (HT3.part 47 1) 0x1000 1
-shrincs_block scale := symRun {} (HT3.part 48 8) 0x1000 8
-shrincs_block call2 := symRun {} [jump .ht2] 0x1cf0 1
-shrincs_block call1 := symRun {} [jump .ht1] 0x1e94 1
-shrincs_block call0 := symRun {} [jump .ht0] 0x1fdc 1
+abbrev mode.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 0xffffffffffffffff#64))
+  let e1 : E := (.bin .and e0 (.reg .x12))
+  ⟨⟨{ RegFile.init with r23 := e1 }, [], []⟩, (.ite .eq e1 (.c 0#64) (.c 0x1018#64) (.c 0x100c#64)), .branch, 3, 3⟩
+theorem mode : (symRun {} (HT3.part 40 3) 0x1000 3) = some mode.res := by rfl
+abbrev strip.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r11 := (.bin .srl (.bin .sll (.reg .x11) (.c 8#64)) (.c 8#64)), r24 := (.bin .srl (.reg .x11) (.c 56#64)) }, [], []⟩, (.c 0x100c#64), .fuel, 3, 3⟩
+theorem strip : (symRun {} (HT3.part 43 3) 0x1000 3) = some strip.res := by rfl
+abbrev check.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .eq (.reg .x23) (.c 0#64) (.c 0x1024#64) (.c 0x1004#64)), .branch, 1, 1⟩
+theorem check : (symRun {} (HT3.part 47 1) 0x1000 1) = some check.res := by rfl
+abbrev scale.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .mul (.reg .x10) (.c 131#64))
+  let e1 : E := (.bin .add e0 (.reg .x24))
+  let e2 : E := (.bin .sltu e1 (.reg .x24))
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := (.c 131#64), r10 := e1, r11 := (.bin .add (.bin .add (.bin .mul (.reg .x11) (.c 131#64)) (.bin .mulhu (.reg .x10) (.c 131#64))) e2) }, [], []⟩, (.c 0x1020#64), .fuel, 8, 17⟩
+theorem scale : (symRun {} (HT3.part 48 8) 0x1000 8) = some scale.res := by rfl
+abbrev call2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.c 0x1cf4#64) }, [], []⟩, (.c 0x151c#64), .jump, 1, 1⟩
+theorem call2 : (symRun {} [jump .ht2] 0x1cf0 1) = some call2.res := by rfl
+abbrev call1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.c 0x1e98#64) }, [], []⟩, (.c 0x151c#64), .jump, 1, 1⟩
+theorem call1 : (symRun {} [jump .ht1] 0x1e94 1) = some call1.res := by rfl
+abbrev call0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.c 0x1fe0#64) }, [], []⟩, (.c 0x151c#64), .jump, 1, 1⟩
+theorem call0 : (symRun {} [jump .ht0] 0x1fdc 1) = some call0.res := by rfl
 
 variable {l : Layer} {s t : MachineState} {x y w f : Word}
 
@@ -154,8 +173,12 @@ private theorem loadMod (pc : s.pc = descend l + 36) (hi : i < 9)
     LoadKind.width,if_pos valid,pc]
   cases l <;> rfl
 
-shrincs_block testLast := symRun {} (HT3.part 37 2) 0x1e70 2
-shrincs_block useOne := symRun {} (HT3.part 39 1) 0x1e78 1
+abbrev testLast.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r7 := (.c 1#64) }, [], []⟩, (.ite .ne (.reg .x20) (.c 1#64) (.c 0x1e7c#64) (.c 0x1e78#64)), .branch, 2, 2⟩
+theorem testLast : (symRun {} (HT3.part 37 2) 0x1e70 2) = some testLast.res := by rfl
+abbrev useOne.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r12 := (.c 1#64) }, [], []⟩, (.c 0x1e7c#64), .fuel, 1, 1⟩
+theorem useOne : (symRun {} (HT3.part 39 1) 0x1e78 1) = some useOne.res := by rfl
 
 private theorem last (pc : s.pc = descend l + 40) (hj : j < 9)
     (mask : s.getReg .x20 = word (2^j)) (entry : s.getReg .x12 = modAt l s i) :

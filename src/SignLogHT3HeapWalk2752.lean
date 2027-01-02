@@ -53,7 +53,9 @@ theorem walk (code : HT3.Matched.Blocks im b) (rc : TopCall.Code im b)
   · rintro t outcome _ ⟨ro,extra⟩ _
     rcases outcome with ⟨a,c⟩|x
     · obtain ⟨_,regs,mem,terminal⟩ := ro
-      have offer : Offer b E t (some (a,c)) := ⟨start.kept.fill regs mem,terminal,fun _ => extra⟩
+      have offer : Offer b E t (some (a,c)) :=
+        ⟨start.kept.fill regs mem,terminal,fun _ => ⟨extra.1,extra.2.1,extra.2.2.1,extra.2.2.2.1⟩,
+          fun _ h => by cases h; exact extra.2.2.2.2⟩
       obtain ⟨u,k,path,bound,done⟩ := offer.finish rc
       refine (SimRun.of_steps_val _ path).conseq (bound.trans (le_trans (by decide : 10 ≤ 412807026) (Nat.le_add_left _ _))) ?_
       rintro _ _ _ ⟨rfl,rfl,rfl⟩ _

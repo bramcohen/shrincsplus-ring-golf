@@ -58,4 +58,8 @@ theorem Prepared.failure (ready : Prepared h p l c f xs s) (size : xs.length ≤
   | true => rfl
   | false => exact absurd (ready.success size e) miss
 
+#print axioms win_room
+#print axioms Prepared.success
+#print axioms Prepared.failure
+
 end Alias29.U2752.SignerLog.Scan.Offers

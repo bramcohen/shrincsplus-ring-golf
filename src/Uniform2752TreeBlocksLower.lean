@@ -21,7 +21,7 @@ The two `ht_tree` branches with no block in `Alias29TreeBlocks` / `Alias29TreeSt
 * `trE_spec` (words 34 to 39, six steps): from `pc = m.base + 0x88` to `pc = m.base + 0xcc`; registers outside `[x5, x10, x11, x12]` and all memory unchanged; `x5 = 0x1360`, and `x10`, `x11`, `x12` are the words at `0x1360`, `0x1368`, `0x1370` of the start state.
 * `trG_spec` (word 42, one step): from `pc = m.base + 0xa8` to `pc = m.base + 0xac`; only `x13` changes, to the word at `M + 112` of the start state, which is `slotA (1 + htChainOff l)` under `MetaR`.
 
-**Does the block macro cut a branch?** No: the macro `shrincs_block` runs a segment of straight code, and `symRun` evaluates a closing `jal x0` (its relocation lemma `execInstrBr_reloc` covers `JAL .x0`), so `b34 := segment 34 6` contains the jump and `r.pc.eval` is `4096 + 20 + 48 = 4164`, which is word 51. The branches themselves (words 33 and 41) are the one-word and two-word blocks `b33` and `b40` of `trD_spec` and `trF_spec`; the segments here start at the branch targets, so no segment boundary cuts a branch.
+**Does the block command cut a branch?** No: the command `shrincs_block` runs a segment of straight code, and `symRun` evaluates a closing `jal x0` (its relocation lemma `execInstrBr_reloc` covers `JAL .x0`), so `b34 := segment 34 6` contains the jump and `r.pc.eval` is `4096 + 20 + 48 = 4164`, which is word 51. The branches themselves (words 33 and 41) are the one-word and two-word blocks `b33` and `b40` of `trD_spec` and `trF_spec`; the segments here start at the branch targets, so no segment boundary cuts a branch.
 
 **Joint satisfiability.** `trE_spec` has the premises `pc = m.base + 0x88` (reached from `trD_spec` when `i = pr`); the addresses `0x1360 .. 0x1378` are 8-aligned and below the memory size, so the three loads are valid at every state. `trG_spec` has `pc = m.base + 0xa8` (reached from `trF_spec` when `i = op`) and the metadata premises `M % 8 = 0`, `M + 128 ≤ MEMORY_BYTES` of `trH_spec`. -/
 set_option autoImplicit false
@@ -46,7 +46,7 @@ theorem trE_spec (s : MachineState) (hpc : s.pc = m.base + 0x88#64) :
   refine ⟨_, symRun_reloc b34 rfl (CodeAt_sub (code m) 34 6 (by decide)) s hpc ?_,
     bv_reloc_off _ _ _ _ (by simp [b34.res, E.eval]), SymState.regsPreserved rfl s _, SymState.memEq_of_nil rfl s _, ?_, ?_, ?_, ?_⟩
   · simp only [Result.obligs, b34.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval]
-    first | oblw | decide
+    first | (repeat' with_reducible apply And.intro; all_goals first | exact True.intro | (apply accessValid_of_nat <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega) | (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)) | decide
   all_goals
     simp only [SymState.toState_getReg, b34.res, RegFile.get, E.eval, BinOp.eval]
     try (first | rfl | decide)
@@ -60,7 +60,7 @@ theorem trG_spec (s : MachineState) (hpc : s.pc = m.base + 0xa8#64) (h : TreeReg
   refine ⟨_, symRun_reloc b42 rfl (CodeAt_sub (code m) 42 1 (by decide)) s hpc ?_,
     bv_reloc_off _ _ _ _ (by simp [b42.res, E.eval]), SymState.regsPreserved rfl s _, SymState.memEq_of_nil rfl s _, ?_⟩
   · simp only [Result.obligs, b42.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, h.r21]
-    oblw
+    (repeat' with_reducible apply And.intro; all_goals first | exact True.intro | (apply accessValid_of_nat <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega) | (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega))
   · simp only [SymState.toState_getReg, b42.res, RegFile.get, E.eval, BinOp.eval, h.r21, hm.m112]
 
 end

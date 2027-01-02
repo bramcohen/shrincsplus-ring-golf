@@ -8,7 +8,7 @@ import Uniform2752FinalPProductCell13_16StepD
 import Uniform2752FinalPProductCell13_16StepE1
 import Uniform2752FinalPProductCell13_16StepE
 import Uniform2752FinalPProductCell13_16StepF
-import Uniform2752FinalPProductCell13_16StepG
+import Uniform2752FinalPProductGBankQ13Guard
 import Uniform2752FinalPProductEBank
 
 /-!
@@ -35,8 +35,31 @@ namespace Uniform2754.ChainDetailed.Product.Cell13_16
 set_option Elab.async false
 open Uniform2754.ChainDetailed.Product.CellCommon
 open Uniform2754.ChainDetailed.Product.SharedEBank
+open Uniform2754.ChainDetailed.Product.GBankQ13
 open Short2755.Primary.RootGame
 open Short2755.Primary.RootGame.Alias29
+
+abbrev gBankQ13_eq : gBankQ13 = buildGuardFeeBank 13 := GBankQ13Guard.gBankQ13_eq
+
+abbrev guard_ok : checkRange 0 2002 (checkGuardAt 13 stateBankCell gBankQ13 bank11_13_16) = true :=
+  GBankQ13Guard.guard_ok
+
+theorem wf_ok_all (j : ℕ) (hj : j ≤ 11) :
+    checkRange 0 2002 (checkWellFormedAt 13 stateBankCell j (bankAt13_16 j)) = true := by
+  rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | j
+  · exact wf_ok_0
+  · exact wf_ok_1
+  · exact wf_ok_2
+  · exact wf_ok_3
+  · exact wf_ok_4
+  · exact wf_ok_5
+  · exact wf_ok_6
+  · exact wf_ok_7
+  · exact wf_ok_8
+  · exact wf_ok_9
+  · exact wf_ok_10
+  · exact GBankQ13Guard.wf_ok_11
+  · omega
 
 theorem step_ok_all (j : ℕ) (hj : j < 11) :
     checkRange 0 2002 (checkStepAt 13 16 9 rad13_16 quota13_16

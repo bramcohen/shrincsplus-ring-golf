@@ -1,4 +1,4 @@
-import Uniform2754ChainRepairOuterLinear
+import Uniform2754ChainRepairOuterCore
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open Finset Contacts Cover Batch
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry

@@ -5,47 +5,47 @@ set_option maxRecDepth 30000
 set_option exponentiation.threshold 32768
 
 def family := init book64_1_0 book64_1_2
-def r0 : Row := warmRow 64 1 20 0
+def r0 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 0)
 theorem p0 : rowOK family 20 0 r0 = true := by decide +kernel
-def r1 : Row := warmRow 64 1 20 1
+def r1 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 1)
 theorem p1 : rowOK family 20 1 r1 = true := by decide +kernel
-def r2 : Row := warmRow 64 1 20 2
+def r2 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 2)
 theorem p2 : rowOK family 20 2 r2 = true := by decide +kernel
-def r3 : Row := warmRow 64 1 20 3
+def r3 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 3)
 theorem p3 : rowOK family 20 3 r3 = true := by decide +kernel
-def r4 : Row := warmRow 64 1 20 4
+def r4 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 4)
 theorem p4 : rowOK family 20 4 r4 = true := by decide +kernel
-def r5 : Row := warmRow 64 1 20 5
+def r5 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 5)
 theorem p5 : rowOK family 20 5 r5 = true := by decide +kernel
-def r6 : Row := warmRow 64 1 20 6
+def r6 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 6)
 theorem p6 : rowOK family 20 6 r6 = true := by decide +kernel
-def r7 : Row := warmRow 64 1 20 7
+def r7 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 7)
 theorem p7 : rowOK family 20 7 r7 = true := by decide +kernel
-def r8 : Row := warmRow 64 1 20 8
+def r8 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 8)
 theorem p8 : rowOK family 20 8 r8 = true := by decide +kernel
-def r9 : Row := warmRow 64 1 20 9
+def r9 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 9)
 theorem p9 : rowOK family 20 9 r9 = true := by decide +kernel
-def r10 : Row := warmRow 64 1 20 10
+def r10 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 10)
 theorem p10 : rowOK family 20 10 r10 = true := by decide +kernel
-def r11 : Row := warmRow 64 1 20 11
+def r11 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 11)
 theorem p11 : rowOK family 20 11 r11 = true := by decide +kernel
-def r12 : Row := warmRow 64 1 20 12
+def r12 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 12)
 theorem p12 : rowOK family 20 12 r12 = true := by decide +kernel
-def r13 : Row := warmRow 64 1 20 13
+def r13 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 13)
 theorem p13 : rowOK family 20 13 r13 = true := by decide +kernel
-def r14 : Row := warmRow 64 1 20 14
+def r14 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 14)
 theorem p14 : rowOK family 20 14 r14 = true := by decide +kernel
-def r15 : Row := warmRow 64 1 20 15
+def r15 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 15)
 theorem p15 : rowOK family 20 15 r15 = true := by decide +kernel
-def r16 : Row := warmRow 64 1 20 16
+def r16 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 16)
 theorem p16 : rowOK family 20 16 r16 = true := by decide +kernel
-def r17 : Row := warmRow 64 1 20 17
+def r17 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 17)
 theorem p17 : rowOK family 20 17 r17 = true := by decide +kernel
-def r18 : Row := warmRow 64 1 20 18
+def r18 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 18)
 theorem p18 : rowOK family 20 18 r18 = true := by decide +kernel
-def r19 : Row := warmRow 64 1 20 19
+def r19 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 19)
 theorem p19 : rowOK family 20 19 r19 = true := by decide +kernel
-def r20 : Row := warmRow 64 1 20 20
+def r20 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 20 20)
 theorem p20 : rowOK family 20 20 r20 = true := by decide +kernel
 def sheet : Sheet := (put 20 r20 (put 19 r19 (put 18 r18 (put 17 r17 (put 16 r16 (put 15 r15 (put 14 r14 (put 13 r13 (put 12 r12 (put 11 r11 (put 10 r10 (put 9 r9 (put 8 r8 (put 7 r7 (put 6 r6 (put 5 r5 (put 4 r4 (put 3 r3 (put 2 r2 (put 1 r1 (put 0 r0 (fun _ _ => 0))))))))))))))))))))))
 theorem bounds : layerOK (init book64_1_0 book64_1_2) 20 sheet := by

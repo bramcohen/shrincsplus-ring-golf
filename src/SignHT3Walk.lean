@@ -12,9 +12,15 @@ set_option autoImplicit false
 set_option maxRecDepth 14000
 set_option maxHeartbeats 1300000
 
-shrincs_block testLast := symRun {} (part 37 2) 0x1bdc 2
-shrincs_block useOne := symRun {} (part 39 1) 0x1be4 1
-shrincs_block put := symRun {} (part 56 3) 0x1c28 3
+abbrev testLast.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r7 := (.c 1#64) }, [], []⟩, (.ite .ne (.reg .x20) (.c 1#64) (.c 0x1be8#64) (.c 0x1be4#64)), .branch, 2, 2⟩
+theorem testLast : (symRun {} (part 37 2) 0x1bdc 2) = some testLast.res := by rfl
+abbrev useOne.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r12 := (.c 1#64) }, [], []⟩, (.c 0x1be8#64), .fuel, 1, 1⟩
+theorem useOne : (symRun {} (part 39 1) 0x1be4 1) = some useOne.res := by rfl
+abbrev put.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r22 := (.bin .add (.reg .x22) (.c 0xffffffffffffffe8#64)) }, [(⟨(some (.reg .x22)), 0xfffffffffffffff0#64⟩, (.reg .x11)), (⟨(some (.reg .x22)), 0xffffffffffffffe8#64⟩, (.reg .x10))], [.valid ⟨(some (.reg .x22)), 0xfffffffffffffff0#64⟩ 8, .valid ⟨(some (.reg .x22)), 0xffffffffffffffe8#64⟩ 8]⟩, (.c 0x1c34#64), .fuel, 3, 3⟩
+theorem put : (symRun {} (part 56 3) 0x1c28 3) = some put.res := by rfl
 
 def tab (i : Nat) := word (0xffb362 + 2*i)
 def dst (i : Nat) := word (0x710e0 - 24*i)

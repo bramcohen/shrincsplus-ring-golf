@@ -97,7 +97,13 @@ theorem written (dst : s.getReg .x12 = 4160) (a : BitVec 256) :
     simp only [MachineState.getMem_setPC,MachineState.writeWords]
     repeat' rw [MachineState.getMem_setMem_ne (by rintro rfl; exact absurd hp (by decide))]
 
-shrincs_block loadReply := symRun {} (part 125 11) (pc 125) 11
+abbrev loadReply.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 16#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .remu e1 (.reg .x3))
+  let e3 : E := (.bin .sll e2 (.c 57#64))
+  ⟨⟨{ RegFile.init with r3 := (.c 131#64), r6 := e2, r7 := e3, r13 := (.ld (.reg .x12)), r14 := (.bin .or (.bin .srl (.bin .sll (.ld (.bin .add (.reg .x12) (.c 8#64))) (.c 7#64)) (.c 7#64)) e3), r15 := (.bin .srl e2 (.c 7#64)) }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.ite .ltu (.reg .x29) (.reg .x28) (.c 0x1b10#64) (.c 0x1b80#64)), .branch, 11, 14⟩
+theorem loadReply : (symRun {} (part 125 11) (pc 125) 11) = some loadReply.res := by rfl
 
 /-- Consume the three reply words used by the image. The branch is
 unsigned and compares the base and the already decremented serial. -/

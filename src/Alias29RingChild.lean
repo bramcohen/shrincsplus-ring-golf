@@ -10,13 +10,33 @@ open Dp (MemEqOutside)
 set_option linter.unusedSimpArgs false
 open ShrincsGolfCandidate.S2795.Scheme
 
-shrincs_block selectBody := symRun {} (part 91 3) (pc 91) 60
-shrincs_block loadSeed := symRun {} (part 94 6) (pc 94) 60
-shrincs_block selectLeft := symRun {} (part 119 2) (pc 119) 60
-shrincs_block modLeft := symRun {} (part 121 1) (pc 121) 60
-shrincs_block selectRight := symRun {} (part 122 2) (pc 122) 60
-shrincs_block modRight := symRun {} (part 124 1) (pc 124) 60
-shrincs_block loadPair := symRun {} (part 125 11) (pc 125) 60
+abbrev selectBody.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.bin .add (.bin .sll (.reg .x22) (.c 14#64)) (.reg .x27)) }, [], []⟩, (.ite .eq (.reg .x31) (.c 0#64) (.c 0x306c#64) (.c 0x3008#64)), .branch, 3, 3⟩
+theorem selectBody : (symRun {} (part 91 3) (pc 91) 60) = some selectBody.res := by rfl
+abbrev loadSeed.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 0x2300#64), r13 := (.ld (.c 16#64)), r14 := (.ld (.c 24#64)), r15 := (.c 0#64), r28 := (.bin .add (.reg .x4) (.c 0x2300#64)) }, [], []⟩, (.c 0x3020#64), .endOfCode, 6, 6⟩
+theorem loadSeed : (symRun {} (part 94 6) (pc 94) 60) = some loadSeed.res := by rfl
+abbrev selectLeft.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x22) (.c 1#64))
+  ⟨⟨{ RegFile.init with r6 := e0 }, [], []⟩, (.ite .ltu e0 (.reg .x23) (.c 0x3078#64) (.c 0x3074#64)), .branch, 2, 2⟩
+theorem selectLeft : (symRun {} (part 119 2) (pc 119) 60) = some selectLeft.res := by rfl
+abbrev modLeft.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.bin .sub (.reg .x6) (.reg .x23)) }, [], []⟩, (.c 0x3078#64), .endOfCode, 1, 1⟩
+theorem modLeft : (symRun {} (part 121 1) (pc 121) 60) = some modLeft.res := by rfl
+abbrev selectRight.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x6) (.c 1#64))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .ltu e0 (.reg .x23) (.c 0x3084#64) (.c 0x3080#64)), .branch, 2, 2⟩
+theorem selectRight : (symRun {} (part 122 2) (pc 122) 60) = some selectRight.res := by rfl
+abbrev modRight.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r7 := (.bin .sub (.reg .x7) (.reg .x23)) }, [], []⟩, (.c 0x3084#64), .endOfCode, 1, 1⟩
+theorem modRight : (symRun {} (part 124 1) (pc 124) 60) = some modRight.res := by rfl
+abbrev loadPair.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x6) (.c 5#64))
+  let e1 : E := (.bin .add (.reg .x19) e0)
+  let e2 : E := (.bin .sll (.reg .x7) (.c 5#64))
+  let e3 : E := (.bin .add (.reg .x19) e2)
+  ⟨⟨{ RegFile.init with r6 := e1, r7 := e3, r13 := (.ld e1), r14 := (.ld (.bin .add e1 (.c 8#64))), r15 := (.ld (.bin .add e1 (.c 16#64))), r16 := (.ld e3), r17 := (.ld (.bin .add e3 (.c 8#64))), r18 := (.ld (.bin .add e3 (.c 16#64))), r28 := (.bin .add (.reg .x4) (.reg .x24)) }, [], [.valid ⟨(some e3), 16#64⟩ 8, .valid ⟨(some e3), 8#64⟩ 8, .valid ⟨(some e3), 0#64⟩ 8, .valid ⟨(some e1), 16#64⟩ 8, .valid ⟨(some e1), 8#64⟩ 8, .valid ⟨(some e1), 0#64⟩ 8]⟩, (.c 0x30b0#64), .endOfCode, 11, 11⟩
+theorem loadPair : (symRun {} (part 125 11) (pc 125) 60) = some loadPair.res := by rfl
 
 def tmp := [Reg.x6,.x7]
 theorem norm {z : Nat} {v : Word} (lt : z < 4098) (h : v = BitVec.ofNat 64 z) :

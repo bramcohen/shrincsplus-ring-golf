@@ -11,11 +11,21 @@ set_option autoImplicit false
 set_option maxRecDepth 14000
 set_option maxHeartbeats 950000
 
-shrincs_block carry := symRun {} (part 63 3) 0x1c44 3
-shrincs_block store := symRun {} (part 66 5) 0x1c50 5
-shrincs_block nonce := symRun {} (part 71 1) 0x1c64 1
-shrincs_block finish := symRun {} (part 72 5) 0x1c68 5
-shrincs_block invoke := symRun {} (part 77 3) 0x1c7c 3
+abbrev carry.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.c 0x1c50#64), r12 := (.c 0xd808#64) }, [], []⟩, (.c 0x151c#64), .jump, 3, 3⟩
+theorem carry : (symRun {} (part 63 3) 0x1c44 3) = some carry.res := by rfl
+abbrev store.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r7 := (.c 0x70d68#64) }, [(⟨(some (.reg .x2)), 32#64⟩, (.reg .x12)), (⟨none, 0x70d70#64⟩, (.reg .x11)), (⟨none, 0x70d68#64⟩, (.reg .x10))], [.valid ⟨(some (.reg .x2)), 32#64⟩ 8]⟩, (.c 0x1c64#64), .fuel, 5, 5⟩
+theorem store : (symRun {} (part 66 5) 0x1c50 5) = some store.res := by rfl
+abbrev nonce.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r7 := (.un (.ld .wu 0) (.ld (.bin .add (.reg .x17) (.c 16#64)))) }, [], [.align8 (.reg .x17), .valid ⟨(some (.reg .x17)), 16#64⟩ 4]⟩, (.c 0x1c68#64), .fuel, 1, 1⟩
+theorem nonce : (symRun {} (part 71 1) 0x1c64 1) = some nonce.res := by rfl
+abbrev finish.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r8 := (.c 0x70cd8#64) }, [(⟨(some (.reg .x2)), 40#64⟩, (.c 0#64)), (⟨(some (.reg .x2)), 56#64⟩, (.reg .x22)), (⟨none, 0x70cd8#64⟩, (.reg .x7))], [.valid ⟨(some (.reg .x2)), 40#64⟩ 8, .valid ⟨(some (.reg .x2)), 56#64⟩ 8]⟩, (.c 0x1c7c#64), .fuel, 5, 5⟩
+theorem finish : (symRun {} (part 72 5) 0x1c68 5) = some finish.res := by rfl
+abbrev invoke.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.c 0x1c88#64), r11 := (.bin .srl (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff810#64))) (.c 28#64)) }, [], [.valid ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ 8]⟩, (.c 0x4d18#64), .jump, 3, 3⟩
+theorem invoke : (symRun {} (part 77 3) 0x1c7c 3) = some invoke.res := by rfl
 
 variable {s t : MachineState} {r : Nat} {m d : Word}
 

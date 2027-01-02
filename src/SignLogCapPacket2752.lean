@@ -46,7 +46,7 @@ theorem fields (coords : Stores.Decoded d p) (mem : ∀ q, Fields q → s.getMem
     · exact coords.slot
     · exact coords.row
 
-private theorem tag (p : Place) (i : Fin 4) :
+theorem tag (p : Place) (i : Fin 4) :
     (BitVec.ofNat 64 (digit p i) <<< (12 : Nat)) ||| BitVec.ofNat 64 (4+256*i.val) =
       BitVec.ofNat 64 (digit p i * 4096 + (4+256*i.val)) := by
   have bound := digit_bound p i
@@ -59,7 +59,7 @@ private theorem tag (p : Place) (i : Fin 4) :
     Nat.or_comm,nat_lor_eq_add_of_shift (by omega)]
   omega
 
-private theorem shifted (f : FieldsAt s p) (i : Fin 4) :
+theorem shifted (f : FieldsAt s p) (i : Fin 4) :
     s.getMem 4320 >>> ([9,19,28,37] : List ℕ)[i.val]'(by change i.val < 4; exact i.isLt) =
       BitVec.ofNat 64 (upperDigits p i) := by
   apply BitVec.eq_of_toNat_eq
@@ -91,7 +91,7 @@ theorem owner (f : FieldsAt s p) (a : Limbs s x) :
   | 5 => exact a.right1
   | _+6 => rfl
 
-theorem lower (f : FieldsAt s (basePlace p l)) (a : Limbs s x) :
+theorem lower_at (f : FieldsAt s p) (a : Limbs s x) :
     Stores.UpperOffer.query (parent l) s = OfferClass.packet (rowIndex l).val
       (digit p (rowIndex l)) (upperDigits p (rowIndex l)) (payload (pack x)) := by
   rw [payload_pack]
@@ -114,4 +114,15 @@ theorem lower (f : FieldsAt s (basePlace p l)) (a : Limbs s x) :
   | 5 => exact a.right1
   | _+6 => rfl
 
+theorem lower (f : FieldsAt s (basePlace p l)) (a : Limbs s x) :
+    Stores.UpperOffer.query (parent l) s = OfferClass.packet (rowIndex l).val
+      (digit p (rowIndex l)) (upperDigits p (rowIndex l)) (payload (pack x)) := by
+  cases l <;> exact lower_at f a
+
+#print axioms fields
+#print axioms tag
+#print axioms shifted
+#print axioms owner
+#print axioms lower_at
+#print axioms lower
 end Alias29.U2752.SignerLog.Scan.OfferWire

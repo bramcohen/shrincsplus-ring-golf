@@ -11,8 +11,8 @@ theorem peakAt_eq {n u c j : Nat} (o : Bool) (hj : j ≤ n) :
   have h : j < n+1 := Nat.lt_succ_of_le hj
   simp [peakAt,List.getD,h]
 
-def terminalCheck (n u c : Nat) : Bool :=
-  let good := Axis.check Dot.pack fastH (peakAt n u c) n u c
+def terminalCheck (C : Witness) (n u c : Nat) : Bool :=
+  let good := Axis.check C Dot.pack fastH (peakAt n u c) n u c
   (List.range (n+1)).all fun k => good false k && good true k
 
 end Uniform2754.LateProduct

@@ -12,12 +12,30 @@ set_option maxHeartbeats 1100000
 
 variable {s t : MachineState}
 
-shrincs_block enter := symRun {} (part 91 3) (pc 91) 3
-shrincs_block left := symRun {} (part 119 2) (pc 119) 2
-shrincs_block cutLeft := symRun {} (part 121 1) (pc 121) 1
-shrincs_block right := symRun {} (part 122 2) (pc 122) 2
-shrincs_block cutRight := symRun {} (part 124 1) (pc 124) 1
-shrincs_block gather := symRun {} (part 125 11) (pc 125) 11
+abbrev enter.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.bin .add (.bin .sll (.reg .x22) (.c 14#64)) (.reg .x27)) }, [], []⟩, (.ite .eq (.reg .x31) (.c 0#64) (.c 0x6b6c#64) (.c 0x6b08#64)), .branch, 3, 3⟩
+theorem enter : (symRun {} (part 91 3) (pc 91) 3) = some enter.res := by rfl
+abbrev left.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x22) (.c 1#64))
+  ⟨⟨{ RegFile.init with r6 := e0 }, [], []⟩, (.ite .ltu e0 (.reg .x23) (.c 0x6b78#64) (.c 0x6b74#64)), .branch, 2, 2⟩
+theorem left : (symRun {} (part 119 2) (pc 119) 2) = some left.res := by rfl
+abbrev cutLeft.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.bin .sub (.reg .x6) (.reg .x23)) }, [], []⟩, (.c 0x6b78#64), .fuel, 1, 1⟩
+theorem cutLeft : (symRun {} (part 121 1) (pc 121) 1) = some cutLeft.res := by rfl
+abbrev right.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x6) (.c 1#64))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .ltu e0 (.reg .x23) (.c 0x6b84#64) (.c 0x6b80#64)), .branch, 2, 2⟩
+theorem right : (symRun {} (part 122 2) (pc 122) 2) = some right.res := by rfl
+abbrev cutRight.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r7 := (.bin .sub (.reg .x7) (.reg .x23)) }, [], []⟩, (.c 0x6b84#64), .fuel, 1, 1⟩
+theorem cutRight : (symRun {} (part 124 1) (pc 124) 1) = some cutRight.res := by rfl
+abbrev gather.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x6) (.c 5#64))
+  let e1 : E := (.bin .add (.reg .x19) e0)
+  let e2 : E := (.bin .sll (.reg .x7) (.c 5#64))
+  let e3 : E := (.bin .add (.reg .x19) e2)
+  ⟨⟨{ RegFile.init with r6 := e1, r7 := e3, r13 := (.ld e1), r14 := (.ld (.bin .add e1 (.c 8#64))), r15 := (.ld (.bin .add e1 (.c 16#64))), r16 := (.ld e3), r17 := (.ld (.bin .add e3 (.c 8#64))), r18 := (.ld (.bin .add e3 (.c 16#64))), r28 := (.bin .add (.reg .x4) (.reg .x24)) }, [], [.valid ⟨(some e3), 16#64⟩ 8, .valid ⟨(some e3), 8#64⟩ 8, .valid ⟨(some e3), 0#64⟩ 8, .valid ⟨(some e1), 16#64⟩ 8, .valid ⟨(some e1), 8#64⟩ 8, .valid ⟨(some e1), 0#64⟩ 8]⟩, (.c 0x6bb0#64), .fuel, 11, 11⟩
+theorem gather : (symRun {} (part 125 11) (pc 125) 11) = some gather.res := by rfl
 
 def reduce (v : Word) := if v.ult 2049#64 then v else v-2049#64
 

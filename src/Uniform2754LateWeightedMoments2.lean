@@ -1,5 +1,5 @@
 import Uniform2754LateWeightedCache
-import Uniform2754LateWeightedTable2
+import Uniform2752LateWeightedRankTables
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 

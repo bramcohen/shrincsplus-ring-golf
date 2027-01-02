@@ -1,4 +1,4 @@
-import Uniform2754ChainRadiusProofJointBase22
+import Uniform2754ChainRadiusProofJointRows22
 import Uniform2754ChainRadiusProofJointFold22
 import Uniform2754ChainRadiusProofJointLate22x2Small
 import Uniform2754ChainRadiusProofJointLate22x2Big

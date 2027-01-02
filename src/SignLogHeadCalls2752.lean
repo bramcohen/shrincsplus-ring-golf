@@ -79,12 +79,20 @@ theorem append_child (pc : s.pc = appendPC l) (valid : accessValid (s.getReg .x4
 
 theorem scan_dest (out : Scan.Result (scanning l s) t) :
     (Scan.partner s = 0 → t.pc = advancePC l) ∧ (Scan.partner s ≠ 0 → t.pc = pairPC l) := by
-  exact ⟨fun z => (out.advance z).1.trans (by rw [show (scanning l s).getReg .x1 = scanPC l + 4 from rfl]; cases l <;> decide),
-    fun nz => (out.pair nz).1.trans (by rw [show (scanning l s).getReg .x1 = scanPC l + 4 from rfl]; cases l <;> decide)⟩
+  have link : (scanning l s).getReg .x1 = scanPC l + 4 := by
+    rw [scanning, MachineState.getReg_setPC, MachineState.getReg_setReg_eq (by decide)]
+  exact ⟨fun z => (out.advance z).1.trans (by rw [link]; cases l <;> decide),
+    fun nz => (out.pair nz).1.trans (by rw [link]; cases l <;> decide)⟩
 
 theorem append_dest (out : Append.Outcome (Append.loaded (appending l s)) t d xs 256) :
     (Append.Accept s xs 256 → t.pc = tagPC l) ∧ (¬ Append.Accept s xs 256 → t.pc = missPC l) := by
-  exact ⟨fun ok => (out.saved ok).1.trans (by rw [show (Append.loaded (appending l s)).getReg .x1 = appendPC l + 4 from rfl]; cases l <;> decide),
-    fun bad => (out.miss bad).1.trans (by rw [show (Append.loaded (appending l s)).getReg .x1 = appendPC l + 4 from rfl]; cases l <;> decide)⟩
+  have link : (Append.loaded (appending l s)).getReg .x1 = appendPC l + 4 := by
+    rw [Append.loaded, MachineState.getReg_setPC,
+      MachineState.getReg_setReg_ne _ Reg.x9 Reg.x1 _ (by decide),
+      appending, MachineState.getReg_setPC, MachineState.getReg_setReg_eq (by decide)]
+  exact ⟨fun ok => (out.saved ok).1.trans (by rw [link]; cases l <;> decide),
+    fun bad => (out.miss bad).1.trans (by rw [link]; cases l <;> decide)⟩
 
+#print axioms scan_dest
+#print axioms append_dest
 end Alias29.U2752.LogHeads

@@ -5,7 +5,8 @@ set_option maxRecDepth 600000
 set_option maxHeartbeats 600000000
 set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
-@[irreducible] def data : List Tree := earlyTables 16 14
+open Suggest in
+@[irreducible] def data : List Tree := eval% Suggest.eval 16 14 (14 < 7)
 def a0 := stopAt 14
 theorem A0 : a0 = phase 16 14 0 := rfl
 def b0 := fun k => uniform 16 14 0 k

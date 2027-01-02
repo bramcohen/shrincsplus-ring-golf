@@ -19,11 +19,10 @@ def isolated (slot t : Nat) (big : Bool) : Array Nat :=
   let (ops,_) := expanded slot big false
   ((Array.range 23).mapM (fun n => largeCompute ops ops.size n (order slot t))).run' {}
 
-elab "isolatedLong " s:num t:num : term => do
-  let lo := isolated s.getNat t.getNat false
-  let hi := isolated s.getNat t.getNat true
-  let vals := (List.range 23).map fun i => Lean.mkNatLit (if i≤12 then lo[i]! else hi[i]!)
-  return ← Lean.Meta.mkListLit (Lean.mkConst `Nat) vals
+def isolatedLongList (s t : Nat) : List Nat :=
+  let lo := isolated s t false
+  let hi := isolated s t true
+  (List.range 23).map fun i => if i ≤ 12 then lo[i]! else hi[i]!
 
 def exactSingle (slot t : Nat) (xs : List Nat) :=
   ∀ n : Fin 23, single slot t 1 n.val < 2^1440 ∧

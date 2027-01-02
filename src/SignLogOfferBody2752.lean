@@ -83,4 +83,5 @@ theorem body (hash : Hash) : Offers.Body z hash := by
   obtain ⟨p,q⟩ := walk.run.sound hash
   exact ⟨t,d,p,q,walk.bound.trans le,decision⟩
 
+#print axioms afterAnswer
 end Alias29.U2752.SignerLog.Scan.OfferPath

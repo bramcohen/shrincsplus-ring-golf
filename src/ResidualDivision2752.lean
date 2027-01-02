@@ -119,7 +119,15 @@ def code : List (BitVec 32) := [0x04000893] ++ body ++ [0xfc089ce3]
 
 def clobber : List Reg := [.x10, .x11, .x15, .x16, .x17]
 
-shrincs_block bodyRun := symRun {} body 0x1000#64 11
+abbrev bodyRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x11) (.reg .x11))
+  let e1 : E := (.bin .srl (.reg .x10) (.c 63#64))
+  let e2 : E := (.bin .add e0 e1)
+  let e3 : E := (.bin .sltu e2 (.reg .x12))
+  let e4 : E := (.bin .add e3 (.c 0xffffffffffffffff#64))
+  let e5 : E := (.bin .and e4 (.reg .x12))
+  ⟨⟨{ RegFile.init with r10 := (.bin .sub (.bin .add (.reg .x10) (.reg .x10)) e4), r11 := (.bin .sub e2 e5), r15 := e4, r16 := e5, r17 := (.bin .add (.reg .x17) (.c 0xffffffffffffffff#64)) }, [], []⟩, (.c 0x1028#64), .endOfCode, 10, 10⟩
+theorem bodyRun : (symRun {} body 0x1000#64 11) = some bodyRun.res := by rfl
 
 private def updated (s : MachineState) (base : Word) :=
   bodyRun.res.st.toState s (base + 44#64)

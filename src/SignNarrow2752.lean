@@ -27,8 +27,16 @@ private theorem setup_at : CodeAt image 4372 setupCode :=
 private theorem body_at : CodeAt image 4400 bodyCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block setup := symRun {} setupCode 4372#64 7
-shrincs_block body := symRun {} bodyCode 4400#64 9
+abbrev setup.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r3 := (.c 0x26200#64), r4 := (.c 0x240b0#64), r5 := (.c 0x27200#64), r6 := (.c 0x18e#64) }, [], []⟩, (.c 0x1130#64), .fuel, 7, 7⟩
+theorem setup : (symRun {} setupCode 4372#64 7) = some setup.res := by rfl
+abbrev body.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x6) (.c 0xffffffffffffffff#64))
+  let e1 : E := (.ld (.reg .x3))
+  let e2 : E := (.ld (.reg .x4))
+  let e3 : E := (.bin .sub e1 e2)
+  ⟨⟨{ RegFile.init with r3 := (.bin .add (.reg .x3) (.c 8#64)), r4 := (.bin .add (.reg .x4) (.c 8#64)), r5 := (.bin .add (.reg .x5) (.c 8#64)), r6 := e0, r7 := e3, r8 := e2 }, [(⟨(some (.reg .x5)), 0#64⟩, e3)], [.valid ⟨(some (.reg .x5)), 0#64⟩ 8, .valid ⟨(some (.reg .x4)), 0#64⟩ 8, .valid ⟨(some (.reg .x3)), 0#64⟩ 8]⟩, (.ite .ne e0 (.c 0#64) (.c 0x1130#64) (.c 0x1154#64)), .branch, 9, 9⟩
+theorem body : (symRun {} bodyCode 4400#64 9) = some body.res := by rfl
 
 def addr (base i : Nat) := BitVec.ofNat 64 (base + 8 * i)
 

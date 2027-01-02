@@ -83,4 +83,5 @@ theorem finishScreen (l : Layer) (atPC : entry.pc = entryPC l) (base : entry.get
       ⟨link',link',b.trans out.base,?_,f⟩⟩
     rw [UpperScreen.answer,if_neg yes,if_neg more]; rfl
 
+#print axioms finishScreen
 end Alias29.U2752.SignerLog.Scan.OfferPath

@@ -68,7 +68,7 @@ theorem walk (code : Matched.Blocks im b) (pc : s.pc = loc b 324)
     cases dest with
     | again here live count drop => exact ih here live (by omega)
     | done here ready fields => exact filter code here ready fields fuel
-    | request here pair live right =>
+    | request here pair live right _ =>
       have drop := TopBatch.Next.next_col (i := i) right
       exact request code here pair h live (fun _ _ next cur => ih next cur (by omega))
 

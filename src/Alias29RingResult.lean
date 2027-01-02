@@ -66,7 +66,7 @@ theorem keep (h : Reply s hdr i k t a c) {v : MachineState} (r : RegsPreserved o
 
 theorem donePair (h : Reply s hdr 158 21 t a c) (rad : s.getReg .x3 = 131#64) :
     ∃ v, Steps Sign.image t 10 13 v ∧ Captured s hdr false 32 34 v (chainNodeOf a) (c.add ⟨10,13,0,0⟩) := by
-  have m := run 158 10 getPair (by decide) t h.pos (by rp getPair.res;rw [h.port.dst];decide)
+  have m := run 158 10 getPair (by decide) t h.pos (by simp only [Result.toState_getMem, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, Result.toState_getReg, RegFile.get, memEval, getPair.res, and_true, true_and];rw [h.port.dst];decide)
   obtain ⟨u,w,z⟩ := keep h (v:=getPair.res.toState t)
     (SymState.regsPreserved rfl _ _) (SymState.memEq_of_nil rfl _ _)
   have r := (h.regs .x3 (by decide)).trans rad
@@ -76,7 +76,7 @@ theorem donePair (h : Reply s hdr 158 21 t a c) (rad : s.getReg .x3 = 131#64) :
     h.port.dst,h.lo,h.mid,h.high,r,x,y,b]
 theorem doneOne {wide : Bool} (h : Reply s hdr 183 13 t a c) (rad : s.getReg .x3 = radix wide) :
     ∃ v, Steps Sign.image t 10 13 v ∧ Captured s hdr false 24 26 v (nextVal wide a) (c.add ⟨10,13,0,0⟩) := by
-  have m := run 183 10 getOne (by decide) t h.pos (by rp getOne.res;rw [h.port.dst];decide)
+  have m := run 183 10 getOne (by decide) t h.pos (by simp only [Result.toState_getMem, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, Result.toState_getReg, RegFile.get, memEval, getOne.res, and_true, true_and];rw [h.port.dst];decide)
   obtain ⟨u,w,z⟩ := keep h (v:=getOne.res.toState t)
     (SymState.regsPreserved rfl _ _) (SymState.memEq_of_nil rfl _ _)
   have r := (h.regs .x3 (by decide)).trans rad
@@ -87,7 +87,7 @@ theorem doneOne {wide : Bool} (h : Reply s hdr 183 13 t a c) (rad : s.getReg .x3
     h.port.dst,h.lo,h.mid,h.high,r,x,y,b]
 theorem doneSeed (h : Reply s hdr 114 13 t a c) :
     ∃ v, Steps Sign.image t 5 5 v ∧ Captured s hdr true 19 18 v (seedVal a) (c.add ⟨5,5,0,0⟩) := by
-  have m := run 114 10 getSeed (by decide) t h.pos (by rp getSeed.res;rw [h.port.dst];decide)
+  have m := run 114 10 getSeed (by decide) t h.pos (by simp only [Result.toState_getMem, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, Result.toState_getReg, RegFile.get, memEval, getSeed.res, and_true, true_and];rw [h.port.dst];decide)
   obtain ⟨u,w,z⟩ := keep h (v:=getSeed.res.toState t)
     (SymState.regsPreserved rfl _ _) (SymState.memEq_of_nil rfl _ _)
   refine ⟨_,m,rfl,u,w,z,rfl,?_,by rw [h.cost];rfl⟩

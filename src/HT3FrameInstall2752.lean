@@ -10,12 +10,34 @@ set_option autoImplicit false
 set_option maxRecDepth 5500
 set_option maxHeartbeats 850000
 
-shrincs_block install := symRun {} (part 72 20) (pc 72) 20
-shrincs_block parentNode := symRun {} (part 92 11) (pc 92) 11
-shrincs_block tip := symRun {} (part 103 4) (pc 103) 4
-shrincs_block short := symRun {} (part 107 1) (pc 107) 1
-shrincs_block triples := symRun {} (part 108 9) (pc 108) 9
-shrincs_block closeRow := symRun {} (part 117 5) (pc 117) 5
+abbrev install.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x18) (.c 5#64))
+  let e1 : E := (.bin .add (.reg .x9) e0)
+  let e2 : E := (.bin .add e1 e0)
+  let e3 : E := (.bin .sll (.reg .x18) (.c 2#64))
+  let e4 : E := (.bin .add e2 e3)
+  let e5 : E := (.bin .srl (.reg .x8) (.c 1#64))
+  let e6 : E := (.bin .sll e5 (.c 6#64))
+  let e7 : E := (.bin .add e6 (.c 0x92000#64))
+  ⟨⟨{ RegFile.init with r9 := (.bin .add e4 e3), r19 := e7, r20 := (.c 0x92000#64) }, [(⟨(some (.reg .x4)), 24#64⟩, (.c 0#64)), (⟨(some (.reg .x4)), 16#64⟩, (.bin (.st .w 4) (.ld (.bin .add (.reg .x4) (.c 16#64))) e7)), (⟨(some (.reg .x4)), 56#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 56#64))) e4)), (⟨(some (.reg .x4)), 48#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 48#64))) e2) e2)), (⟨(some (.reg .x4)), 8#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 8#64))) e1) (.reg .x17))), (⟨(some (.reg .x4)), 0#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (.reg .x4)) (.reg .x9)) (.reg .x9)))], [.valid ⟨(some (.reg .x4)), 24#64⟩ 8, .valid ⟨(some (.reg .x4)), 20#64⟩ 4, .valid ⟨(some (.reg .x4)), 56#64⟩ 4, .valid ⟨(some (.reg .x4)), 52#64⟩ 4, .valid ⟨(some (.reg .x4)), 48#64⟩ 4, .valid ⟨(some (.reg .x4)), 12#64⟩ 4, .valid ⟨(some (.reg .x4)), 8#64⟩ 4, .valid ⟨(some (.reg .x4)), 4#64⟩ 4, .align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 0#64⟩ 4]⟩, (.ite .eq (.reg .x17) (.c 0#64) (.c 0x119c#64) (.c 0x1170#64)), .branch, 20, 20⟩
+theorem install : (symRun {} (part 72 20) (pc 72) 20) = some install.res := by rfl
+abbrev parentNode.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r19 := (.bin .or (.bin .or (.bin .sll (.bin .sub (.reg .x8) (.reg .x13)) (.c 16#64)) (.bin .sll (.reg .x14) (.c 28#64))) (.c 0x3200#64)), r20 := (.c 0x3200#64) }, [(⟨(some (.reg .x4)), 16#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 16#64))) (.bin .add (.bin .sll (.reg .x8) (.c 7#64)) (.reg .x20))))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 16#64⟩ 4]⟩, (.c 0x11d4#64), .jump, 11, 11⟩
+theorem parentNode : (symRun {} (part 92 11) (pc 92) 11) = some parentNode.res := by rfl
+abbrev tip.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r19 := (.bin .sub (.reg .x8) (.reg .x13)), r20 := (.c 0x200#64) }, [(⟨(some (.reg .x4)), 16#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 16#64))) (.c 0#64)))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 16#64⟩ 4]⟩, (.ite .geu (.reg .x8) (.c 0x200#64) (.c 0x11b0#64) (.c 0x11ac#64)), .branch, 4, 4⟩
+theorem tip : (symRun {} (part 103 4) (pc 103) 4) = some tip.res := by rfl
+abbrev short.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r19 := (.bin .add (.reg .x8) (.c 0xffffffffffffff9c#64)) }, [], []⟩, (.c 0x11b0#64), .fuel, 1, 1⟩
+theorem short : (symRun {} (part 107 1) (pc 107) 1) = some short.res := by rfl
+abbrev triples.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r19 := (.bin .or (.bin .sll (.reg .x19) (.c 16#64)) (.c 0x3100#64)), r20 := (.c 0x3100#64), r21 := (.c 0x80000#64) }, [(⟨(some (.reg .x4)), 40#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 40#64))) (.bin .add (.bin .mul (.c 72#64) (.reg .x19)) (.c 0x80000#64))))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 40#64⟩ 4]⟩, (.c 0x11d4#64), .fuel, 9, 12⟩
+theorem triples : (symRun {} (part 108 9) (pc 108) 9) = some triples.res := by rfl
+abbrev closeRow.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x8) (.c 1#64))
+  let e1 : E := (.bin .sltu e0 (.c 0x338#64))
+  ⟨⟨{ RegFile.init with r4 := (.bin .add (.reg .x4) (.c 64#64)), r8 := e0, r19 := e1 }, [(⟨(some (.reg .x4)), 32#64⟩, (.reg .x19))], [.valid ⟨(some (.reg .x4)), 32#64⟩ 8]⟩, (.ite .ne e1 (.c 0#64) (.c 0x101c#64) (.c 0x11e8#64)), .branch, 5, 5⟩
+theorem closeRow : (symRun {} (part 117 5) (pc 117) 5) = some closeRow.res := by rfl
 
 abbrev w (n : Nat) := BitVec.ofNat 64 n
 def addr (j : Nat) := w (0x92000 + 64*j)

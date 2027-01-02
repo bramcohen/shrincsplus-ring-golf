@@ -5,31 +5,31 @@ set_option maxRecDepth 30000
 set_option exponentiation.threshold 32768
 
 def family := check book16_7_0 book16_7_2
-def r0 : Row := warmRow 16 7 12 0
+def r0 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 12 0)
 theorem p0 : rowOK family 12 0 r0 = true := by decide +kernel
-def r1 : Row := warmRow 16 7 12 1
+def r1 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 12 1)
 theorem p1 : rowOK family 12 1 r1 = true := by decide +kernel
-def r2 : Row := warmRow 16 7 12 2
+def r2 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 12 2)
 theorem p2 : rowOK family 12 2 r2 = true := by decide +kernel
-def r3 : Row := warmRow 16 7 12 3
+def r3 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 12 3)
 theorem p3 : rowOK family 12 3 r3 = true := by decide +kernel
-def r4 : Row := warmRow 16 7 12 4
+def r4 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 12 4)
 theorem p4 : rowOK family 12 4 r4 = true := by decide +kernel
-def r5 : Row := warmRow 16 7 12 5
+def r5 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 12 5)
 theorem p5 : rowOK family 12 5 r5 = true := by decide +kernel
-def r6 : Row := warmRow 16 7 12 6
+def r6 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 12 6)
 theorem p6 : rowOK family 12 6 r6 = true := by decide +kernel
-def r7 : Row := warmRow 16 7 12 7
+def r7 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 12 7)
 theorem p7 : rowOK family 12 7 r7 = true := by decide +kernel
-def r8 : Row := warmRow 16 7 12 8
+def r8 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 12 8)
 theorem p8 : rowOK family 12 8 r8 = true := by decide +kernel
-def r9 : Row := warmRow 16 7 12 9
+def r9 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 12 9)
 theorem p9 : rowOK family 12 9 r9 = true := by decide +kernel
-def r10 : Row := warmRow 16 7 12 10
+def r10 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 12 10)
 theorem p10 : rowOK family 12 10 r10 = true := by decide +kernel
-def r11 : Row := warmRow 16 7 12 11
+def r11 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 12 11)
 theorem p11 : rowOK family 12 11 r11 = true := by decide +kernel
-def r12 : Row := warmRow 16 7 12 12
+def r12 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 12 12)
 theorem p12 : rowOK family 12 12 r12 = true := by decide +kernel
 def sheet : Sheet := (put 12 r12 (put 11 r11 (put 10 r10 (put 9 r9 (put 8 r8 (put 7 r7 (put 6 r6 (put 5 r5 (put 4 r4 (put 3 r3 (put 2 r2 (put 1 r1 (put 0 r0 (fun _ _ => 0))))))))))))))
 theorem bounds : layerOK (check book16_7_0 book16_7_2) 12 sheet := by

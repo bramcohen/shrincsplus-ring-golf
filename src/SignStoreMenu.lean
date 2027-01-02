@@ -13,9 +13,16 @@ set_option maxHeartbeats 1800000
 def setupCode : List (BitVec 32) := [0x00080337, 0x00dd1393, 0x007303b3]
 def loopCode : List (BitVec 32) := [0x02033c23, 0x04030313, 0xfe736ce3]
 def endCode : List (BitVec 32) := [0x3c00006f]
-shrincs_block setup := symRun {} setupCode 0x6d8c#64 3
-shrincs_block turn := symRun {} loopCode 0x6d98#64 3
-shrincs_block finish := symRun {} endCode 0x6da4#64 1
+abbrev setup.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 0x80000#64), r7 := (.bin .add (.bin .sll (.reg .x26) (.c 13#64)) (.c 0x80000#64)) }, [], []⟩, (.c 0x6d98#64), .fuel, 3, 3⟩
+theorem setup : (symRun {} setupCode 0x6d8c#64 3) = some setup.res := by rfl
+abbrev turn.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x6) (.c 64#64))
+  ⟨⟨{ RegFile.init with r6 := e0 }, [(⟨(some (.reg .x6)), 56#64⟩, (.c 0#64))], [.valid ⟨(some (.reg .x6)), 56#64⟩ 8]⟩, (.ite .ltu e0 (.reg .x7) (.c 0x6d98#64) (.c 0x6da4#64)), .branch, 3, 3⟩
+theorem turn : (symRun {} loopCode 0x6d98#64 3) = some turn.res := by rfl
+abbrev finish.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0x7164#64), .jump, 1, 1⟩
+theorem finish : (symRun {} endCode 0x6da4#64 1) = some finish.res := by rfl
 
 private theorem code_at : CodeAt image 0x6d8c (setupCode ++ loopCode ++ endCode) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

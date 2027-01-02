@@ -2,13 +2,14 @@ import Uniform2752FinalPProductCell15_32Defs
 import Uniform2752FinalPProductCell15_32StepA
 import Uniform2752FinalPProductCell15_32StepB2
 import Uniform2752FinalPProductCell15_32StepC1
-import Uniform2752FinalPProductCell15_32StepC
-import Uniform2752FinalPProductCell15_32StepD1
-import Uniform2752FinalPProductCell15_32StepD
-import Uniform2752FinalPProductCell15_32StepE1
-import Uniform2752FinalPProductCell15_32StepE
-import Uniform2752FinalPProductCell15_32StepF
-import Uniform2752FinalPProductCell15_32StepG
+import Uniform2752FinalPProductCell15_16StepC
+import Uniform2752FinalPProductCell15_16StepD1
+import Uniform2752FinalPProductCell15_16StepD
+import Uniform2752FinalPProductCell15_16StepE1
+import Uniform2752FinalPProductCell15_16StepE
+import Uniform2752FinalPProductCell15_16StepF
+import Uniform2752FinalPProductGBankQ15Guard
+import Uniform2752FinalPProductC1cProto
 import Uniform2752FinalPProductEBank
 
 /-!
@@ -35,8 +36,63 @@ namespace Uniform2754.ChainDetailed.Product.Cell15_32
 set_option Elab.async false
 open Uniform2754.ChainDetailed.Product.CellCommon
 open Uniform2754.ChainDetailed.Product.SharedEBank
+open Uniform2754.ChainDetailed.Product.GBankQ15
 open Short2755.Primary.RootGame
 open Short2755.Primary.RootGame.Alias29
+
+abbrev gBankQ15_eq : gBankQ15 = buildGuardFeeBank 15 := GBankQ15Guard.gBankQ15_eq
+
+abbrev guard_ok : checkRange 0 2002 (checkGuardAt 15 stateBankCell gBankQ15 bank11_15_32) = true :=
+  GBankQ15Guard.guard_ok
+
+theorem wf_ok_all (j : ℕ) (hj : j ≤ 11) :
+    checkRange 0 2002 (checkWellFormedAt 15 stateBankCell j (bankAt15_32 j)) = true := by
+  rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | j
+  · exact wf_ok_0
+  · exact wf_ok_1
+  · exact wf_ok_2
+  · exact wf_ok_3
+  · exact wf_ok_4
+  · exact Cell15_16.wf_ok_5
+  · exact Cell15_16.wf_ok_6
+  · exact Cell15_16.wf_ok_7
+  · exact Cell15_16.wf_ok_8
+  · exact Cell15_16.wf_ok_9
+  · exact Cell15_16.wf_ok_10
+  · exact GBankQ15Guard.wf_ok_11
+  · omega
+
+private theorem rad5_eq : checkRadEqAtBlock 15 Cell15_16.rad15_16 rad15_32 5 = true := by decide +kernel
+private theorem rad6_eq : checkRadEqAtBlock 15 Cell15_16.rad15_16 rad15_32 6 = true := by decide +kernel
+private theorem rad7_eq : checkRadEqAtBlock 15 Cell15_16.rad15_16 rad15_32 7 = true := by decide +kernel
+private theorem rad8_eq : checkRadEqAtBlock 15 Cell15_16.rad15_16 rad15_32 8 = true := by decide +kernel
+private theorem rad9_eq : checkRadEqAtBlock 15 Cell15_16.rad15_16 rad15_32 9 = true := by decide +kernel
+private theorem rad10_eq : checkRadEqAtBlock 15 Cell15_16.rad15_16 rad15_32 10 = true := by decide +kernel
+
+private theorem step_block_5 :
+    checkRange 0 2002 (checkStepAt 15 32 9 rad15_32 quota15_32
+      stateBankCell sharedEBank panelOnes panelMask 5 bank5_15_32 bank6_15_32) = true :=
+  checkStepAt_congr_rad_quota (by decide : 5 ≤ 5) rad5_eq rfl rfl Cell15_16.step_block_5
+private theorem step_block_6 :
+    checkRange 0 2002 (checkStepAt 15 32 9 rad15_32 quota15_32
+      stateBankCell sharedEBank panelOnes panelMask 6 bank6_15_32 bank7_15_32) = true :=
+  checkStepAt_congr_rad_quota (by decide : 5 ≤ 6) rad6_eq rfl rfl Cell15_16.step_block_6
+private theorem step_block_7 :
+    checkRange 0 2002 (checkStepAt 15 32 9 rad15_32 quota15_32
+      stateBankCell sharedEBank panelOnes panelMask 7 bank7_15_32 bank8_15_32) = true :=
+  checkStepAt_congr_rad_quota (by decide : 5 ≤ 7) rad7_eq rfl rfl Cell15_16.step_block_7
+private theorem step_block_8 :
+    checkRange 0 2002 (checkStepAt 15 32 9 rad15_32 quota15_32
+      stateBankCell sharedEBank panelOnes panelMask 8 bank8_15_32 bank9_15_32) = true :=
+  checkStepAt_congr_rad_quota (by decide : 5 ≤ 8) rad8_eq rfl rfl Cell15_16.step_block_8
+private theorem step_block_9 :
+    checkRange 0 2002 (checkStepAt 15 32 9 rad15_32 quota15_32
+      stateBankCell sharedEBank panelOnes panelMask 9 bank9_15_32 bank10_15_32) = true :=
+  checkStepAt_congr_rad_quota (by decide : 5 ≤ 9) rad9_eq rfl rfl Cell15_16.step_block_9
+private theorem step_block_10 :
+    checkRange 0 2002 (checkStepAt 15 32 9 rad15_32 quota15_32
+      stateBankCell sharedEBank panelOnes panelMask 10 bank10_15_32 bank11_15_32) = true :=
+  checkStepAt_congr_rad_quota (by decide : 5 ≤ 10) rad10_eq rfl rfl Cell15_16.step_block_10
 
 theorem step_ok_all (j : ℕ) (hj : j < 11) :
     checkRange 0 2002 (checkStepAt 15 32 9 rad15_32 quota15_32

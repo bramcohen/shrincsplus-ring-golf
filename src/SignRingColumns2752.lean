@@ -68,7 +68,10 @@ theorem Site.keep (r : Site d j i n s) (f : Hold s t) : Site d j i n t := by
   · rw [f.mem _ (by decide),r.height]
   · rw [f.reg _ (by decide),f.reg _ (by decide)]; exact r.choice
 
-shrincs_block save := symRun {} (part 203 6) (pc 203) 6
+abbrev save.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x22) (.c 1#64))
+  ⟨⟨{ RegFile.init with r20 := (.bin .add (.reg .x20) (.c 32#64)), r22 := e0 }, [(⟨(some (.reg .x20)), 16#64⟩, (.reg .x15)), (⟨(some (.reg .x20)), 8#64⟩, (.reg .x14)), (⟨(some (.reg .x20)), 0#64⟩, (.reg .x13))], [.valid ⟨(some (.reg .x20)), 16#64⟩ 8, .valid ⟨(some (.reg .x20)), 8#64⟩ 8, .valid ⟨(some (.reg .x20)), 0#64⟩ 8]⟩, (.ite .ltu e0 (.reg .x21) (.c 0x6afc#64) (.c 0x6cd4#64)), .branch, 6, 6⟩
+theorem save : (symRun {} (part 203 6) (pc 203) 6) = some save.res := by rfl
 
 theorem commit (hp : s.pc = pc 203) (r : Site d j i n s) (hi : i < width d j) :
     ∃ t, Steps image s 6 6 t ∧ t.pc = (if i+1 < width d j then pc 91 else pc 209) ∧

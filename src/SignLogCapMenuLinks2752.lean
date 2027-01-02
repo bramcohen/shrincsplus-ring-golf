@@ -19,12 +19,12 @@ open LogHeads.Bucket.Site.ChildInsert (Key Certified halfValue)
 def choice (g : Args) (s : MachineState) (i : Nat) := (s.getByte (g.table i)).toNat
 
 def Halves (q : Hash) (entry s u : MachineState) (g : Args) :=
-  ∀ i, i < 2 → Certified u (ptr g s i) (halfValue q entry g.owner.toNat i (choice g s i))
-    (u.getMem (ptr g s i + 48)) ∧ LogHeads.Bucket.Site.ChildInsert.CacheSlot (ptr g s i) ∧
-    u.getMem (ptr g s i + 56) ≠ 0
+  ∀ i, i < 2 → Certified u (Cached.ptr g s i) (halfValue q entry g.owner.toNat i (choice g s i))
+    (u.getMem (Cached.ptr g s i + 48)) ∧ LogHeads.Bucket.Site.ChildInsert.CacheSlot (Cached.ptr g s i) ∧
+    u.getMem (Cached.ptr g s i + 56) ≠ 0
 
 theorem halvesOfFlags (v : Valid g) (b : Bounds g s) (act : g.owner.toNat < 2^(entry.getMem 4376).toNat) (ok : CacheOK q entry u)
-    (flags : ∀ i, i < 2 → u.getMem (ptr g s i+56) ≠ 0) : Halves q entry s u g := by
+    (flags : ∀ i, i < 2 → u.getMem (Cached.ptr g s i+56) ≠ 0) : Halves q entry s u g := by
   intro i hi
   have live := flags i hi
   rw [selected v hi] at live ⊢
@@ -34,7 +34,7 @@ theorem halvesOfFlags (v : Valid g) (b : Bounds g s) (act : g.owner.toNat < 2^(e
 theorem linked (pc : s.pc = 0x6da8) (p : Ports s) (v : Valid (Cached.args s))
     (bounds : Bounds (Cached.args s) s) (frozen : Frozen entry s) (act : (Cached.args s).owner.toNat < 2^(entry.getMem 4376).toNat) (cache : CacheOK q entry s) :
     ∃ u n, n ≤ 1656 ∧ Prefix SignerLog.image q ownerStop s u n ∧
-      RootSetup (Cached.args s) s u ∧ CacheOK q entry u ∧ Retained s u ∧
+      RootSetup (Cached.args s) s u ∧ CacheOK q entry u ∧ LogHeads.Bucket.Site.ChildInsert.Retained s u ∧
       Halves q entry s u (Cached.args s) := by
   let g := Cached.args s
   obtain ⟨a,r,pa,ca,sa,ma,xa⟩ := Cached.prepare_walk pc p
@@ -62,7 +62,7 @@ theorem linked (pc : s.pc = 0x6da8) (p : Ports s) (v : Valid (Cached.args s))
   obtain rfl | rfl : i = 0 ∨ i = 1 := by omega
   · rw [f.ptr v (by decide)] at left
     have slot := half_slot v.owner (show 0 < 2 by decide) (bounds.half_index 0 (by decide))
-    have valid : LogHeads.Bucket.Site.ChildInsert.CacheSlot (ptr g s 0) := by
+    have valid : LogHeads.Bucket.Site.ChildInsert.CacheSlot (Cached.ptr g s 0) := by
       rw [selected v (by decide)]
       exact slot
     rw [kt _ valid left 56 (by decide)]
@@ -75,11 +75,14 @@ theorem run (pc : s.pc = 0x6da8) (p : Ports s) (v : Valid (Cached.args s))
     ∃ u t n, n ≤ 1706 ∧ Prefix SignerLog.image q ownerStop s t n ∧
       u.pc = 0x6f60 ∧ u.getMem 4320 = entry.getMem 4320 ∧ Halves q entry s u (Cached.args s) ∧
       Returned (Cached.args s) s t ∧ Cached.Root (Cached.args s) (q (rootRequest (Cached.args s) s u)) t ∧
-      t.getReg .x27 = s.getReg .x27 ∧ CacheOK q entry t ∧ Retained s t ∧ Silent u t := by
+      t.getReg .x27 = s.getReg .x27 ∧ CacheOK q entry t ∧ LogHeads.Bucket.Site.ChildInsert.Retained s t ∧ Silent u t := by
   obtain ⟨u,n,cost,pre,ready,ok,keep,halves⟩ := linked pc p v bounds frozen act cache
   obtain ⟨t,post,out,root,divisor,mem⟩ := ready.finish v q
   have st := Silent.outside mem
   exact ⟨u,t,n+50,by omega,pre.trans post,ready.pc,(ready.position v).trans
     (frozen _ (.inl (by decide))),halves,out,root,divisor,st.cache ok,keep.trans st.keep,st⟩
 
+#print axioms halvesOfFlags
+#print axioms linked
+#print axioms run
 end Alias29.U2752.Signer.Scan.Stores.Menu.Physical

@@ -1,6 +1,6 @@
 import Uniform2752JoinLeafDetChain
 
-/-! LeafDet, part two: from one leaf to the whole leaf run, and the named input `LeafDet`.
+/-! LeafDet, part two: from one leaf to the whole leaf run, through batch and cut comparisons.
 
 * `leaf_entry`: the five entry instructions of a leaf keep x4 and x27.  Their first one loads
   through the stack pointer, which the trace does not record; the load succeeded, so its access
@@ -9,7 +9,7 @@ import Uniform2752JoinLeafDetChain
   words to its triple (the coefficient table is `AtLeaf.values`, a function of the replies).
 * `batch_agree`, `cut_agree`: the same through the rest of the group (`Batch.frame`) and the
   later groups (`Stored`).
-* `leafDet`: the named input.  With `LeafFlags`, `leafFunction` now holds outright. -/
+The final `leafDet` application is in Uniform2752JoinLeafDet. -/
 
 namespace Alias29.U2752.LowerLeaf
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
@@ -186,62 +186,3 @@ theorem cut_agree {s1 s2 t1 t2 : MachineState} (c1 : CutJ l h tree s1 t1 g)
 #print axioms result_agree
 #print axioms cut_agree
 end Alias29.U2752.LowerLeaf
-
-namespace Alias29.U2752.Signer.Scan.Attached.Route.LowerCall
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open ShrincsGolfCandidate.S2795.Machine.Base
-open Uniform2752.Digest (Place)
-open Uniform2752.JoinHeap
-open Signer.Scan.Attached.Route.LowerCall.Tip.JoinTip (layer)
-set_option autoImplicit false
-
-/-- **LeafDet.** -/
-theorem leafDet (seed : BitVec 128) (q : Hash) (p : Place) (l : Layer) : LeafDet seed q p l := by
-  intro s1 u1 s2 u2 E1 L1 E2 L2 j lo hi a ha
-  obtain ⟨a1,k1,c1,lf1,-,-,b1⟩ := L1
-  obtain ⟨a2,k2,c2,lf2,-,-,b2⟩ := L2
-  have tr1 : a1.getReg .x11 = treeWord p l := (lf1.kept _ (by decide)).trans E1.tree
-  have tr2 : a2.getReg .x11 = treeWord p l := (lf2.kept _ (by decide)).trans E2.tree
-  have key : a1.getMem 24 ++ a1.getMem 16 = a2.getMem 24 ++ a2.getMem 16 := by
-    rw [lf1.mem _ (by decide) (by decide),lf1.mem _ (by decide) (by decide),
-      lf2.mem _ (by decide) (by decide),lf2.mem _ (by decide) (by decide),E1.key,E2.key]
-  have hf := leaf_small lo hi
-  obtain ⟨f, hfe⟩ : ∃ f, f = leaf (layer l) j := ⟨_, rfl⟩
-  rw [← hfe] at hf
-  have hg : f/12 < LowerLeaf.groups l := by
-    cases l <;> simp only [LowerLeaf.count, LowerLeaf.groups] at hf ⊢ <;> omega
-  have hs : f%12 < LowerLeaf.size l (f/12) := by
-    cases l <;> simp only [LowerLeaf.count, LowerLeaf.size] at hf ⊢ <;> omega
-  have cut1 := b1.cuts (f/12) hg
-  have cut2 := b2.cuts (f/12) hg
-  rw [tr1] at cut1
-  rw [tr2] at cut2
-  have base : JoinSweep.tripleBase l j = LeafMark.triples (12*(f/12) + f%12) := by
-    rw [JoinSweep.tripleBase, ← hfe, LeafMark.triples, Nat.div_add_mod]
-  have word (o : Nat) (ho : o < 9) :
-      u1.getMem (JoinSweep.tripleBase l j + BitVec.ofNat 64 (8*o)) =
-        u2.getMem (JoinSweep.tripleBase l j + BitVec.ofNat 64 (8*o)) := by
-    rw [base]
-    exact LowerLeaf.cut_agree cut1 cut2 key (f%12) hs o ho
-  simp only [triple9,List.mem_cons,List.not_mem_nil,or_false] at ha
-  rcases ha with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  · have := word 0 (by decide)
-    rwa [show BitVec.ofNat 64 (8*0) = 0 from rfl,LowerLeaf.add0] at this
-  · exact word 1 (by decide)
-  · exact word 2 (by decide)
-  · exact word 3 (by decide)
-  · exact word 4 (by decide)
-  · exact word 5 (by decide)
-  · exact word 6 (by decide)
-  · exact word 7 (by decide)
-  · exact word 8 (by decide)
-
-/-- With `LeafFlags`, one preparation describes every leaf run. -/
-theorem leafFunction' (seed : BitVec 128) (q : Hash) (p : Place) (l : Layer) :
-    LeafFunction seed q p l :=
-  leafFunction (leafDet seed q p l) (leafFlags seed q p l)
-
-#print axioms leafDet
-#print axioms leafFunction'
-end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall

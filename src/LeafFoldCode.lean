@@ -59,18 +59,56 @@ theorem left_at (m : Mode) : CodeAt m.image (site m 144) leftCode := part m 33 1
 theorem right_at (m : Mode) : CodeAt m.image (site m 192) rightCode := part m 45 8 (by decide)
 theorem pad_at (m : Mode) : CodeAt m.image (site m 224) padCode := part m 53 2 (by decide)
 
-shrincs_block early := symRun {} firstCode 0x1000 5
-shrincs_block middle := symRun {} middleCode 0x1000 3
-shrincs_block late := symRun {} lateCode 0x1000 2
-shrincs_block decStep := symRun {} decCode 0x1000 1
-shrincs_block test := symRun {} testCode 0x1000 2
-shrincs_block flip := symRun {} flipCode 0x1000 4
-shrincs_block finalPair := symRun {} lastCode 0x1000 2
-shrincs_block rotate := symRun {} rotateCode 0x1000 12
-shrincs_block shift := symRun {} shiftCode 0x1000 2
-shrincs_block loadLeft := symRun {noAlias := true} leftCode 0x1000 12
-shrincs_block loadRight := symRun {noAlias := true} rightCode 0x1000 8
-shrincs_block pad := symRun {} padCode 0x1000 2
+abbrev early.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x9) (.c 0xfffffffffffffff3#64))
+  let e1 : E := (.bin .sltu e0 (.c 4#64))
+  ⟨⟨{ RegFile.init with r20 := e0, r21 := (.bin .sub (.c 41#64) (.reg .x29)), r22 := e1 }, [], []⟩, (.ite .ne e1 (.c 0#64) (.c 0x104c#64) (.c 0x1014#64)), .branch, 5, 5⟩
+theorem early : (symRun {} firstCode 0x1000 5) = some early.res := by rfl
+abbrev middle.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sltu (.reg .x20) (.c 6#64))
+  ⟨⟨{ RegFile.init with r21 := (.bin .add (.reg .x21) (.c 0xfffffffffffffffe#64)), r22 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x1018#64) (.c 0x100c#64)), .branch, 3, 3⟩
+theorem middle : (symRun {} middleCode 0x1000 3) = some middle.res := by rfl
+abbrev late.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r22 := (.c 0xfffffffffffffffe#64) }, [], []⟩, (.ite .eq (.reg .x21) (.c 0xfffffffffffffffe#64) (.c 0x1024#64) (.c 0x1008#64)), .branch, 2, 2⟩
+theorem late : (symRun {} lateCode 0x1000 2) = some late.res := by rfl
+abbrev decStep.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r21 := (.bin .add (.reg .x21) (.c 0xffffffffffffffff#64)) }, [], []⟩, (.c 0x1004#64), .fuel, 1, 1⟩
+theorem decStep : (symRun {} decCode 0x1000 1) = some decStep.res := by rfl
+abbrev test.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .srl (.reg .x21) (.c 63#64))
+  ⟨⟨{ RegFile.init with r22 := e0 }, [], []⟩, (.ite .eq e0 (.c 0#64) (.c 0x1020#64) (.c 0x1008#64)), .branch, 2, 2⟩
+theorem test : (symRun {} testCode 0x1000 2) = some test.res := by rfl
+abbrev flip.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r21 := (.bin .add (.bin .and (.bin .add (.reg .x21) (.reg .x20)) (.c 1#64)) (.c 7#64)) }, [], []⟩, (.c 0x1048#64), .jump, 4, 4⟩
+theorem flip : (symRun {} flipCode 0x1000 4) = some flip.res := by rfl
+abbrev finalPair.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r21 := (.c 9#64) }, [], []⟩, (.c 0x1038#64), .jump, 2, 2⟩
+theorem finalPair : (symRun {} lastCode 0x1000 2) = some finalPair.res := by rfl
+abbrev rotate.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x20) (.c 2#64))
+  ⟨⟨{ RegFile.init with r20 := e0, r21 := (.bin .sll (.bin .remu (.bin .add (.reg .x21) (.bin .and (.bin .srl (.c 0x630315420#64) e0) (.c 15#64))) (.c 7#64)) (.c 1#64)), r22 := (.c 7#64) }, [], []⟩, (.c 0x1038#64), .jump, 12, 15⟩
+theorem rotate : (symRun {} rotateCode 0x1000 12) = some rotate.res := by rfl
+abbrev shift.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r21 := (.bin .add (.bin .sll (.reg .x21) (.c 1#64)) (.c 0xffffffffffffffff#64)) }, [], []⟩, (.c 0x1008#64), .fuel, 2, 2⟩
+theorem shift : (symRun {} shiftCode 0x1000 2) = some shift.res := by rfl
+abbrev loadLeft.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .mul (.c 24#64) (.reg .x21))
+  let e1 : E := (.bin .add e0 (.reg .x28))
+  let e2 : E := (.bin .add e1 (.c 16#64))
+  let e3 : E := (.ld e2)
+  let e4 : E := (.bin .sll e3 (.c 1#64))
+  let e5 : E := (.bin .add (.reg .x21) (.c 0xfffffffffffffff4#64))
+  ⟨⟨{ RegFile.init with r15 := (.bin .or (.reg .x15) e4), r20 := e4, r21 := e5, r22 := e1 }, [(⟨(some (.reg .x10)), 40#64⟩, (.ld (.bin .add e1 (.c 8#64)))), (⟨(some (.reg .x10)), 32#64⟩, (.ld e1))], [.ne ⟨(some e1), 16#64⟩ ⟨(some (.reg .x10)), 32#64⟩, .ne ⟨(some e1), 16#64⟩ ⟨(some (.reg .x10)), 40#64⟩, .valid ⟨(some e1), 16#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .ne ⟨(some e1), 8#64⟩ ⟨(some (.reg .x10)), 32#64⟩, .valid ⟨(some e1), 8#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .valid ⟨(some e1), 0#64⟩ 8]⟩, (.ite .eq e5 (.c 0#64) (.c 0x1050#64) (.c 0x1030#64)), .branch, 12, 15⟩
+theorem loadLeft : (symRun {noAlias := true} leftCode 0x1000 12) = some loadLeft.res := by rfl
+abbrev loadRight.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x22) (.c 40#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .sll e1 (.c 2#64))
+  ⟨⟨{ RegFile.init with r15 := (.bin .or (.reg .x15) e2), r20 := e2 }, [(⟨(some (.reg .x10)), 56#64⟩, (.ld (.bin .add (.reg .x22) (.c 32#64)))), (⟨(some (.reg .x10)), 48#64⟩, (.ld (.bin .add (.reg .x22) (.c 24#64))))], [.ne ⟨(some (.reg .x22)), 40#64⟩ ⟨(some (.reg .x10)), 48#64⟩, .ne ⟨(some (.reg .x22)), 40#64⟩ ⟨(some (.reg .x10)), 56#64⟩, .valid ⟨(some (.reg .x22)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 56#64⟩ 8, .ne ⟨(some (.reg .x22)), 32#64⟩ ⟨(some (.reg .x10)), 48#64⟩, .valid ⟨(some (.reg .x22)), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x22)), 24#64⟩ 8]⟩, (.c 0x1028#64), .jump, 8, 8⟩
+theorem loadRight : (symRun {noAlias := true} rightCode 0x1000 8) = some loadRight.res := by rfl
+abbrev pad.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8]⟩, (.c 0x1008#64), .fuel, 2, 2⟩
+theorem pad : (symRun {} padCode 0x1000 2) = some pad.res := by rfl
 
 #print axioms first_at
 #print axioms pad_at

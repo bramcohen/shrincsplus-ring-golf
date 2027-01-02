@@ -25,9 +25,19 @@ private theorem count_at : CodeAt image 0x22b0 countCode :=
 private theorem check_at : CodeAt image 0x22c8 checkCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block setup := symRun {} setupCode 0x229c 5
-shrincs_block count := symRun {} countCode 0x22b0 6
-shrincs_block check := symRun {} checkCode 0x22c8 2
+abbrev setup.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.reg .x31), r13 := (.c 0x42000#64), r14 := (.c 0#64), r15 := (.c 53#64), r16 := (.c 21#64) }, [], []⟩, (.c 0x22b0#64), .fuel, 5, 5⟩
+theorem setup : (symRun {} setupCode 0x229c 5) = some setup.res := by rfl
+abbrev count.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x13))
+  let e1 : E := (.bin .sltu e0 (.reg .x15))
+  let e2 : E := (.bin .add (.reg .x16) (.c 0xffffffffffffffff#64))
+  ⟨⟨{ RegFile.init with r6 := e1, r13 := (.bin .add (.reg .x13) (.c 8#64)), r14 := (.bin .add (.reg .x14) e1), r16 := e2 }, [], [.valid ⟨(some (.reg .x13)), 0#64⟩ 8]⟩, (.ite .ne e2 (.c 0#64) (.c 0x22b0#64) (.c 0x22c8#64)), .branch, 6, 6⟩
+theorem count : (symRun {} countCode 0x22b0 6) = some count.res := by rfl
+abbrev check.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sltu (.reg .x14) (.c 19#64))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x262c#64) (.c 0x22d0#64)), .branch, 2, 2⟩
+theorem check : (symRun {} checkCode 0x22c8 2) = some check.res := by rfl
 
 def below (d : Nat → Nat) : Nat → Nat
   | 0 => 0
@@ -152,9 +162,19 @@ private theorem mask_at : CodeAt image 0x261c maskCode :=
 private theorem refuse_at : CodeAt image 0x262c refuseCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block reset := symRun {} resetCode 0x22d0 1
-shrincs_block maskCheck := symRun {} maskCode 0x261c 2
-shrincs_block refuse := symRun {} refuseCode 0x262c 5
+abbrev reset.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r14 := (.c 0#64) }, [], []⟩, (.c 0x22d4#64), .fuel, 1, 1⟩
+theorem reset : (symRun {} resetCode 0x22d0 1) = some reset.res := by rfl
+abbrev maskCheck.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r7 := (.c 0x1ff#64) }, [], []⟩, (.ite .ne (.reg .x14) (.c 0x1ff#64) (.c 0x262c#64) (.c 0x2624#64)), .branch, 2, 2⟩
+theorem maskCheck : (symRun {} maskCode 0x261c 2) = some maskCheck.res := by rfl
+abbrev refuse.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 40#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .add e1 (.c 1#64))
+  let e3 : E := (.bin .sltu e2 (.c 14#64))
+  ⟨⟨{ RegFile.init with r7 := e3 }, [(⟨(some (.reg .x2)), 40#64⟩, e2)], [.valid ⟨(some (.reg .x2)), 40#64⟩ 8]⟩, (.ite .ne e3 (.c 0#64) (.c 0x2214#64) (.c 0x2640#64)), .branch, 5, 5⟩
+theorem refuse : (symRun {} refuseCode 0x262c 5) = some refuse.res := by rfl
 
 theorem screen (atPC : entry.pc = 0x229c) :
     ∃ t, Steps image entry (screeningCost (digits entry)) (screeningCost (digits entry)) t ∧

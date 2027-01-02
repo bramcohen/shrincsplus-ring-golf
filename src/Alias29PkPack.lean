@@ -72,12 +72,50 @@ theorem outside {st : SymState} (s : MachineState) (p : Word)
   rw [e] at h1
   omega
 
-shrincs_block p47 := symRun ⟨true⟩ (part 47 11) 0x1000#64 60
-shrincs_block p58 := symRun ⟨true⟩ (part 58 9) 0x1000#64 60
-shrincs_block p67 := symRun ⟨true⟩ (part 67 5) 0x1000#64 60
-shrincs_block p72 := symRun ⟨true⟩ (part 72 3) 0x1000#64 60
-shrincs_block p75 := symRun ⟨true⟩ (part 75 2) 0x1000#64 60
-shrincs_block p77 := symRun ⟨true⟩ (part 77 5) 0x1000#64 60
+abbrev p47.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 8#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .add (.reg .x12) (.c 24#64))
+  let e3 : E := (.ld e2)
+  let e4 : E := (.bin .add e1 e3)
+  let e5 : E := (.ld (.reg .x12))
+  let e6 : E := (.bin .add (.reg .x12) (.c 16#64))
+  let e7 : E := (.ld e6)
+  let e8 : E := (.bin .add e5 e7)
+  let e9 : E := (.bin .sltu e8 e7)
+  let e10 : E := (.bin .add e4 e9)
+  let e11 : E := (.bin .sltu e10 e9)
+  ⟨⟨{ RegFile.init with r6 := e11, r13 := e8, r14 := e10, r15 := (.bin .add (.bin .sltu e4 e3) e11), r16 := e7, r17 := e3 }, [], [.valid ⟨(some (.reg .x12)), 24#64⟩ 8, .valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x102c#64), .endOfCode, 11, 11⟩
+theorem p47 : (symRun ⟨true⟩ (part 47 11) 0x1000#64 60) = some p47.res := by rfl
+abbrev p58.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .mul (.reg .x14) (.reg .x21))
+  let e1 : E := (.bin .mulhu (.reg .x13) (.reg .x21))
+  let e2 : E := (.bin .add e0 e1)
+  let e3 : E := (.bin .sltu e2 e1)
+  let e4 : E := (.bin .mulhu (.reg .x14) (.reg .x21))
+  ⟨⟨{ RegFile.init with r6 := e3, r7 := e4, r13 := (.bin .mul (.reg .x13) (.reg .x21)), r14 := e2, r15 := (.bin .add (.bin .add (.bin .mul (.reg .x15) (.reg .x21)) e4) e3) }, [], []⟩, (.c 0x1024#64), .endOfCode, 9, 24⟩
+theorem p58 : (symRun ⟨true⟩ (part 58 9) 0x1000#64 60) = some p58.res := by rfl
+abbrev p67.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x13) (.reg .x15))
+  let e1 : E := (.bin .sltu e0 (.reg .x15))
+  let e2 : E := (.bin .add (.reg .x14) e1)
+  let e3 : E := (.bin .sltu e2 e1)
+  ⟨⟨{ RegFile.init with r6 := e3, r13 := (.bin .add e0 e3), r14 := e2 }, [], []⟩, (.c 0x1014#64), .endOfCode, 5, 5⟩
+theorem p67 : (symRun ⟨true⟩ (part 67 5) 0x1000#64 60) = some p67.res := by rfl
+abbrev p72.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .and (.reg .x13) (.reg .x14))
+  let e1 : E := (.bin .add e0 (.c 1#64))
+  ⟨⟨{ RegFile.init with r6 := e1 }, [], []⟩, (.ite .ne e1 (.c 0#64) (.c 0x1014#64) (.c 0x100c#64)), .branch, 3, 3⟩
+theorem p72 : (symRun ⟨true⟩ (part 72 3) 0x1000#64 60) = some p72.res := by rfl
+abbrev p75.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.c 0#64), r14 := (.c 0#64) }, [], []⟩, (.c 0x1008#64), .endOfCode, 2, 2⟩
+theorem p75 : (symRun ⟨true⟩ (part 75 2) 0x1000#64 60) = some p75.res := by rfl
+abbrev p77.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x13) (.reg .x20))
+  let e1 : E := (.bin .sltu e0 (.reg .x20))
+  let e2 : E := (.bin .add (.reg .x14) e1)
+  ⟨⟨{ RegFile.init with r6 := e1, r13 := e0, r14 := e2 }, [(⟨(some (.reg .x12)), 8#64⟩, e2), (⟨(some (.reg .x12)), 0#64⟩, e0)], [.valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x1014#64), .endOfCode, 5, 5⟩
+theorem p77 : (symRun ⟨true⟩ (part 77 5) 0x1000#64 60) = some p77.res := by rfl
 
 abbrev regs : List Reg := [.x6,.x7,.x13,.x14,.x15,.x16,.x17]
 abbrev triple (s : MachineState) : Nat :=

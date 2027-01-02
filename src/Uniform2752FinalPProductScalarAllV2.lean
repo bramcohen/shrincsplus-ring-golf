@@ -39,9 +39,6 @@ noncomputable section
 /-- Backward scalar continuation table `valT` for each of the 40 Product cells. -/
 def productValT (k : Fin 3) (i : Fin 28) : ℕ → ℕ → ℕ :=
   match k.val, i.val with
-  | 0, 5 => valT_6_16
-  | 0, 6 => valT_7_16
-  | 0, 7 => valT_8_16
   | 0, 8 => valT_9_16
   | 0, 9 => valT_10_16
   | 0, 10 => valT_11_16
@@ -61,9 +58,6 @@ def productValT (k : Fin 3) (i : Fin 28) : ℕ → ℕ → ℕ :=
   | 0, 24 => valT_25_16
   | 0, 25 => valT_26_16
   | 0, 26 => valT_27_16
-  | 1, 8 => valT_9_32
-  | 1, 9 => valT_10_32
-  | 1, 10 => valT_11_32
   | 1, 11 => valT_12_32
   | 1, 12 => valT_13_32
   | 1, 13 => valT_14_32
@@ -78,15 +72,11 @@ def productValT (k : Fin 3) (i : Fin 28) : ℕ → ℕ → ℕ :=
   | 1, 22 => valT_23_32
   | 1, 23 => valT_24_32
   | 1, 24 => valT_25_32
-  | 1, 25 => valT_26_32
   | _, _ => fun _ _ => 0
 
 /-- Escape-radius table `rad` for each of the 40 Product cells. -/
 def productRad (k : Fin 3) (i : Fin 28) : ℕ → ℕ → ℕ → ℕ :=
   match k.val, i.val with
-  | 0, 5 => Cell6_16.rad6_16
-  | 0, 6 => Cell7_16.rad7_16
-  | 0, 7 => Cell8_16.rad8_16
   | 0, 8 => Cell9_16.rad9_16
   | 0, 9 => Cell10_16.rad10_16
   | 0, 10 => Cell11_16.rad11_16
@@ -106,9 +96,6 @@ def productRad (k : Fin 3) (i : Fin 28) : ℕ → ℕ → ℕ → ℕ :=
   | 0, 24 => Cell25_16.rad25_16
   | 0, 25 => Cell26_16.rad26_16
   | 0, 26 => Cell27_16.rad27_16
-  | 1, 8 => Cell9_32.rad9_32
-  | 1, 9 => Cell10_32.rad10_32
-  | 1, 10 => Cell11_32.rad11_32
   | 1, 11 => Cell12_32.rad12_32
   | 1, 12 => Cell13_32.rad13_32
   | 1, 13 => Cell14_32.rad14_32
@@ -123,7 +110,6 @@ def productRad (k : Fin 3) (i : Fin 28) : ℕ → ℕ → ℕ → ℕ :=
   | 1, 22 => Cell23_32.rad23_32
   | 1, 23 => Cell24_32.rad24_32
   | 1, 24 => Cell25_32.rad25_32
-  | 1, 25 => Cell26_32.rad26_32
   | _, _ => fun _ _ _ => 0
 
 /-- `checkCellScalar = true` uniformly across all 40 Product cells. -/
@@ -135,14 +121,14 @@ theorem productCellScalar_ok (k : Fin 3) (i : Fin 28) (h : (k, i) ∉ alignedCel
   rcases i with ⟨iv, hiv⟩
   rcases kv with _ | _ | _ | kv
   · rcases iv with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | iv
-    · exfalso; change (0 = 0 ∧ 5 ≤ 0 ∧ 0 ≤ 26) ∨ (0 = 1 ∧ 8 ≤ 0 ∧ 0 ≤ 25) at hp; omega
-    · exfalso; change (0 = 0 ∧ 5 ≤ 1 ∧ 1 ≤ 26) ∨ (0 = 1 ∧ 8 ≤ 1 ∧ 1 ≤ 25) at hp; omega
-    · exfalso; change (0 = 0 ∧ 5 ≤ 2 ∧ 2 ≤ 26) ∨ (0 = 1 ∧ 8 ≤ 2 ∧ 2 ≤ 25) at hp; omega
-    · exfalso; change (0 = 0 ∧ 5 ≤ 3 ∧ 3 ≤ 26) ∨ (0 = 1 ∧ 8 ≤ 3 ∧ 3 ≤ 25) at hp; omega
-    · exfalso; change (0 = 0 ∧ 5 ≤ 4 ∧ 4 ≤ 26) ∨ (0 = 1 ∧ 8 ≤ 4 ∧ 4 ≤ 25) at hp; omega
-    · exact cellScalar_ok_6_16
-    · exact cellScalar_ok_7_16
-    · exact cellScalar_ok_8_16
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exact cellScalar_ok_9_16
     · exact cellScalar_ok_10_16
     · exact cellScalar_ok_11_16
@@ -162,20 +148,20 @@ theorem productCellScalar_ok (k : Fin 3) (i : Fin 28) (h : (k, i) ∉ alignedCel
     · exact cellScalar_ok_25_16
     · exact cellScalar_ok_26_16
     · exact cellScalar_ok_27_16
-    · exfalso; change (0 = 0 ∧ 5 ≤ 27 ∧ 27 ≤ 26) ∨ (0 = 1 ∧ 8 ≤ 27 ∧ 27 ≤ 25) at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; omega
   · rcases iv with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | iv
-    · exfalso; change (1 = 0 ∧ 5 ≤ 0 ∧ 0 ≤ 26) ∨ (1 = 1 ∧ 8 ≤ 0 ∧ 0 ≤ 25) at hp; omega
-    · exfalso; change (1 = 0 ∧ 5 ≤ 1 ∧ 1 ≤ 26) ∨ (1 = 1 ∧ 8 ≤ 1 ∧ 1 ≤ 25) at hp; omega
-    · exfalso; change (1 = 0 ∧ 5 ≤ 2 ∧ 2 ≤ 26) ∨ (1 = 1 ∧ 8 ≤ 2 ∧ 2 ≤ 25) at hp; omega
-    · exfalso; change (1 = 0 ∧ 5 ≤ 3 ∧ 3 ≤ 26) ∨ (1 = 1 ∧ 8 ≤ 3 ∧ 3 ≤ 25) at hp; omega
-    · exfalso; change (1 = 0 ∧ 5 ≤ 4 ∧ 4 ≤ 26) ∨ (1 = 1 ∧ 8 ≤ 4 ∧ 4 ≤ 25) at hp; omega
-    · exfalso; change (1 = 0 ∧ 5 ≤ 5 ∧ 5 ≤ 26) ∨ (1 = 1 ∧ 8 ≤ 5 ∧ 5 ≤ 25) at hp; omega
-    · exfalso; change (1 = 0 ∧ 5 ≤ 6 ∧ 6 ≤ 26) ∨ (1 = 1 ∧ 8 ≤ 6 ∧ 6 ≤ 25) at hp; omega
-    · exfalso; change (1 = 0 ∧ 5 ≤ 7 ∧ 7 ≤ 26) ∨ (1 = 1 ∧ 8 ≤ 7 ∧ 7 ≤ 25) at hp; omega
-    · exact cellScalar_ok_9_32
-    · exact cellScalar_ok_10_32
-    · exact cellScalar_ok_11_32
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exact cellScalar_ok_12_32
     · exact cellScalar_ok_13_32
     · exact cellScalar_ok_14_32
@@ -190,11 +176,11 @@ theorem productCellScalar_ok (k : Fin 3) (i : Fin 28) (h : (k, i) ∉ alignedCel
     · exact cellScalar_ok_23_32
     · exact cellScalar_ok_24_32
     · exact cellScalar_ok_25_32
-    · exact cellScalar_ok_26_32
-    · exfalso; change (1 = 0 ∧ 5 ≤ 26 ∧ 26 ≤ 26) ∨ (1 = 1 ∧ 8 ≤ 26 ∧ 26 ≤ 25) at hp; omega
-    · exfalso; change (1 = 0 ∧ 5 ≤ 27 ∧ 27 ≤ 26) ∨ (1 = 1 ∧ 8 ≤ 27 ∧ 27 ≤ 25) at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
+    · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
     · exfalso; omega
-  · exfalso; change (2 = 0 ∧ 5 ≤ iv ∧ iv ≤ 26) ∨ (2 = 1 ∧ 8 ≤ iv ∧ iv ≤ 25) at hp; omega
+  · exfalso; unfold isProductCell at hp; dsimp only at hp; omega
   · exfalso; omega
 
 /-- Full-degree `Spill.Radius` (`cut = 28`) against `productRad k i` across all 40 Product cells. -/

@@ -24,8 +24,16 @@ private theorem seed_at : CodeAt image 0x1154 seedCode :=
 private theorem finish_at : CodeAt image 0x11a4 finishCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block prepare := symRun {} seedCode 0x1154 20
-shrincs_block finish := symRun {} finishCode 0x11a4 10
+abbrev prepare.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x1040#64) }, [(⟨none, 0x1038#64⟩, (.c 0#64)), (⟨none, 0x1030#64⟩, (.ld (.c 72#64))), (⟨none, 0x1028#64⟩, (.ld (.c 64#64))), (⟨none, 0x1020#64⟩, (.ld (.c 56#64))), (⟨none, 0x1018#64⟩, (.ld (.c 48#64))), (⟨none, 0x1010#64⟩, (.ld (.c 8#64))), (⟨none, 0x1008#64⟩, (.ld (.c 0#64))), (⟨none, 0x1000#64⟩, (.c 2#64))], []⟩, (.c 0x11a0#64), .ecall, 19, 19⟩
+theorem prepare : (symRun {} seedCode 0x1154 20) = some prepare.res := by rfl
+abbrev finish.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.c 0x1040#64))
+  let e1 : E := (.ld (.c 0x1048#64))
+  let e2 : E := (.bin .sll e1 (.c 36#64))
+  let e3 : E := (.bin .srl e2 (.c 36#64))
+  ⟨⟨{ RegFile.init with r5 := (.c 3#64), r8 := e0, r9 := e3, r10 := (.c 0x1000#64), r18 := (.c 0#64) }, [(⟨(some (.reg .x2)), 24#64⟩, e3), (⟨(some (.reg .x2)), 16#64⟩, e0), (⟨none, 0x1000#64⟩, (.c 3#64))], [.valid ⟨(some (.reg .x2)), 24#64⟩ 8, .valid ⟨(some (.reg .x2)), 16#64⟩ 8]⟩, (.c 0x11cc#64), .fuel, 10, 10⟩
+theorem finish : (symRun {} finishCode 0x11a4 10) = some finish.res := by rfl
 
 def request (s : MachineState) := prepare.res.toState s
 def reply (s : MachineState) (a : BitVec 256) := writeHash (request s) a

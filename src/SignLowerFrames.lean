@@ -31,8 +31,13 @@ def lists (l : Layer) : Nat → Word
   | 0 => 0xc0000
   | j+1 => advance l j (lists l j)
 
-shrincs_block check0 := symRun {} (part .ht0 7 2) (pc .ht0 7) 2
-shrincs_block update0 := symRun {} (part .ht0 9 2) (pc .ht0 9) 2
+abbrev check0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x13) (.c 1#64))
+  ⟨⟨{ RegFile.init with r15 := e0 }, [], []⟩, (.ite .ne (.reg .x8) e0 (.c 0x37ac#64) (.c 0x37a4#64)), .branch, 2, 2⟩
+theorem check0 : (symRun {} (part .ht0 7 2) (pc .ht0 7) 2) = some check0.res := by rfl
+abbrev update0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.reg .x15), r14 := (.bin .add (.reg .x14) (.c 0xffffffffffffffff#64)) }, [], []⟩, (.c 0x37ac#64), .fuel, 2, 2⟩
+theorem update0 : (symRun {} (part .ht0 9 2) (pc .ht0 9) 2) = some update0.res := by rfl
 
 def checkDepth (l : Layer) : Result :=
   { check0.res with
@@ -215,12 +220,24 @@ structure Exit (l : Layer) (s t : MachineState) : Prop where
   kept : RegsPreserved clobber s t
   heap : Heap l (length l) s t
 
-shrincs_block begin0 := symRun {} (part .ht0 0 7) (pc .ht0 0) 7
-shrincs_block begin1 := symRun {} (part .ht1 0 7) (pc .ht1 0) 7
-shrincs_block begin2 := symRun {} (part .ht2 0 7) (pc .ht2 0) 7
-shrincs_block seek0 := symRun {} (part .ht0 111 6) (pc .ht0 111) 6
-shrincs_block seek1 := symRun {} (part .ht1 123 6) (pc .ht1 123) 6
-shrincs_block seek2 := symRun {} (part .ht2 113 6) (pc .ht2 113) 6
+abbrev begin0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.c 0x92040#64), r6 := (.c 0x92040#64), r8 := (.c 1#64), r9 := (.c 0xc0000#64), r13 := (.c 1#64), r14 := (.c 8#64) }, [], []⟩, (.c 0x379c#64), .fuel, 7, 7⟩
+theorem begin0 : (symRun {} (part .ht0 0 7) (pc .ht0 0) 7) = some begin0.res := by rfl
+abbrev begin1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.c 0x92040#64), r6 := (.c 0x92040#64), r8 := (.c 1#64), r9 := (.c 0xc0000#64), r13 := (.c 1#64), r14 := (.c 9#64) }, [], []⟩, (.c 0x4240#64), .fuel, 7, 7⟩
+theorem begin1 : (symRun {} (part .ht1 0 7) (pc .ht1 0) 7) = some begin1.res := by rfl
+abbrev begin2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.c 0x92040#64), r6 := (.c 0x92040#64), r8 := (.c 1#64), r9 := (.c 0xc0000#64), r13 := (.c 1#64), r14 := (.c 8#64) }, [], []⟩, (.c 0x4d6c#64), .fuel, 7, 7⟩
+theorem begin2 : (symRun {} (part .ht2 0 7) (pc .ht2 0) 7) = some begin2.res := by rfl
+abbrev seek0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.reg .x6), r7 := (.c 0#64), r26 := (.c 0#64), r27 := (.c 131#64), r28 := (.c 0xa1fc0#64) }, [], []⟩, (.c 0x3954#64), .fuel, 6, 6⟩
+theorem seek0 : (symRun {} (part .ht0 111 6) (pc .ht0 111) 6) = some seek0.res := by rfl
+abbrev seek1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.reg .x6), r7 := (.c 0#64), r26 := (.c 0#64), r27 := (.c 131#64), r28 := (.c 0xb0fc0#64) }, [], []⟩, (.c 0x4428#64), .fuel, 6, 6⟩
+theorem seek1 : (symRun {} (part .ht1 123 6) (pc .ht1 123) 6) = some seek1.res := by rfl
+abbrev seek2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.reg .x6), r7 := (.c 0#64), r26 := (.c 0#64), r27 := (.c 131#64), r28 := (.c 0xa1fc0#64) }, [], []⟩, (.c 0x4f2c#64), .fuel, 6, 6⟩
+theorem seek2 : (symRun {} (part .ht2 113 6) (pc .ht2 113) 6) = some seek2.res := by rfl
 
 def init (l : Layer) := choose l begin0.res begin1.res begin2.res
 def seek (l : Layer) := choose l seek0.res seek1.res seek2.res

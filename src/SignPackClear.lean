@@ -20,7 +20,10 @@ theorem sig_at : CodeAt program 0x6248 loop :=
 theorem acc_at : CodeAt program 0x6260 loop :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block zero := symRun {} loop 4096 3
+abbrev zero.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x11) (.c 8#64))
+  ⟨⟨{ RegFile.init with r11 := e0 }, [(⟨(some (.reg .x11)), 0#64⟩, (.c 0#64))], [.valid ⟨(some (.reg .x11)), 0#64⟩ 8]⟩, (.ite .ne e0 (.reg .x12) (.c 0x1000#64) (.c 0x100c#64)), .branch, 3, 3⟩
+theorem zero : (symRun {} loop 4096 3) = some zero.res := by rfl
 
 def cursor (s : MachineState) := s.getReg .x11
 def limit (s : MachineState) := s.getReg .x12

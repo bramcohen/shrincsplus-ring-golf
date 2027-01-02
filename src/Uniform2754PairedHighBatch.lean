@@ -1,4 +1,4 @@
-import Uniform2754PairedHighKernel
+import Uniform2754PairedHighDirect
 namespace Alias29.PairLite.Tape.P2Kernel
 open FastRows
 set_option maxHeartbeats 170000000

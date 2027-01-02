@@ -23,8 +23,12 @@ open LayerDraw (part partAt)
 def prevTier : Later → Tier | .afterFour => .first | .afterSix => .middle
 def nextTier : Later → Tier | .afterFour => .middle | .afterSix => .last
 
-shrincs_block middle := symRun {} (part 478 1) 10088 1
-shrincs_block last := symRun {} (part 572 1) 10464 1
+abbrev middle.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r3 := (.bin .add (.reg .x3) (.c 2#64)) }, [], []⟩, (.c 0x276c#64), .fuel, 1, 1⟩
+theorem middle : (symRun {} (part 478 1) 10088 1) = some middle.res := by rfl
+abbrev last.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r3 := (.bin .add (.reg .x3) (.c 3#64)) }, [], []⟩, (.c 0x28e4#64), .fuel, 1, 1⟩
+theorem last : (symRun {} (part 572 1) 10464 1) = some last.res := by rfl
 
 variable {s u w z : MachineState} {l : Fin 4} {v : Draw.Entry l.val} {ys : Ends}
 

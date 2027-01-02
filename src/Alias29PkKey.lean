@@ -29,14 +29,28 @@ abbrev PK (k : Nat) : Word := 0x1000#64 + BitVec.ofNat 64 (4 * k)
 theorem blk {cfg : Config} {k len fuel : Nat} {r : Result} (hrun : symRun cfg ((CODE_kg_start.drop k).take len) (PK k) fuel = some r) (h : k + len ≤ 34)
     (s : MachineState) (hpc : s.pc = PK k) (ho : r.obligs s) : Steps Keygen.image s r.steps r.cycles (r.toState s) :=
   symRun_sound hrun (CodeAt.sub Sections.keygen_CODE_kg_start_at k len h) s hpc ho
-shrincs_block k0 := symRun {} ((CODE_kg_start.drop 0).take 8) (PK 0) 40
-shrincs_block k8 := symRun {} ((CODE_kg_start.drop 8).take 2) (PK 8) 40
-shrincs_block k10 := symRun ⟨true⟩ ((CODE_kg_start.drop 10).take 6) (PK 10) 40
-shrincs_block k16 := symRun {} ((CODE_kg_start.drop 16).take 11) (PK 16) 40
-shrincs_block k27 := symRun {} ((CODE_kg_start.drop 27).take 1) (PK 27) 40
-shrincs_block k28 := symRun ⟨true⟩ ((CODE_kg_start.drop 28).take 5) (PK 28) 40
+abbrev k0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.c 0x1020#64), r10 := (.c 3#64), r11 := (.c 0#64), r12 := (.c 0x50000#64), r13 := (.c 0xffffffffffffffff#64), r14 := (.c 0xffffffffffffffff#64), r15 := (.reg .x2), r16 := (.bin .add (.reg .x2) (.c 128#64)) }, [], []⟩, (.c 0x209c#64), .jump, 8, 8⟩
+theorem k0 : (symRun {} ((CODE_kg_start.drop 0).take 8) (PK 0) 40) = some k0.res := by rfl
+abbrev k8.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.c 0x50000#64) }, [], []⟩, (.ite .ne (.reg .x10) (.c 0#64) (.c 0x1040#64) (.c 0x1028#64)), .branch, 2, 2⟩
+theorem k8 : (symRun {} ((CODE_kg_start.drop 8).take 2) (PK 8) 40) = some k8.res := by rfl
+abbrev k10.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x5)), 112#64⟩, (.c 0#64)), (⟨(some (.reg .x5)), 104#64⟩, (.c 0#64)), (⟨(some (.reg .x5)), 96#64⟩, (.c 0#64)), (⟨(some (.reg .x5)), 80#64⟩, (.c 0#64)), (⟨(some (.reg .x5)), 72#64⟩, (.c 0#64)), (⟨(some (.reg .x5)), 64#64⟩, (.c 0#64))], [.valid ⟨(some (.reg .x5)), 112#64⟩ 8, .valid ⟨(some (.reg .x5)), 104#64⟩ 8, .valid ⟨(some (.reg .x5)), 96#64⟩ 8, .valid ⟨(some (.reg .x5)), 80#64⟩ 8, .valid ⟨(some (.reg .x5)), 72#64⟩ 8, .valid ⟨(some (.reg .x5)), 64#64⟩ 8]⟩, (.c 0x1040#64), .endOfCode, 6, 6⟩
+theorem k10 : (symRun ⟨true⟩ ((CODE_kg_start.drop 10).take 6) (PK 10) 40) = some k10.res := by rfl
+abbrev k16.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.c 0x106c#64), r10 := (.c 0x80003200#64), r11 := (.c 0#64), r12 := (.ld (.bin .add (.reg .x5) (.c 64#64))), r13 := (.ld (.bin .add (.reg .x5) (.c 72#64))), r14 := (.ld (.bin .add (.reg .x5) (.c 80#64))), r15 := (.ld (.bin .add (.reg .x5) (.c 96#64))), r16 := (.ld (.bin .add (.reg .x5) (.c 104#64))), r17 := (.ld (.bin .add (.reg .x5) (.c 112#64))) }, [], [.valid ⟨(some (.reg .x5)), 112#64⟩ 8, .valid ⟨(some (.reg .x5)), 104#64⟩ 8, .valid ⟨(some (.reg .x5)), 96#64⟩ 8, .valid ⟨(some (.reg .x5)), 80#64⟩ 8, .valid ⟨(some (.reg .x5)), 72#64⟩ 8, .valid ⟨(some (.reg .x5)), 64#64⟩ 8]⟩, (.c 0x1b18#64), .jump, 11, 11⟩
+theorem k16 : (symRun {} ((CODE_kg_start.drop 16).take 11) (PK 16) 40) = some k16.res := by rfl
+abbrev k27.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0x23e4#64), .jump, 1, 1⟩
+theorem k27 : (symRun {} ((CODE_kg_start.drop 27).take 1) (PK 27) 40) = some k27.res := by rfl
+abbrev k28.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.c 1#64), r10 := (.c 0#64) }, [(⟨none, 40#64⟩, (.ld (.bin .add (.reg .x12) (.c 8#64)))), (⟨none, 32#64⟩, (.reg .x5))], [.ne ⟨(some (.reg .x12)), 8#64⟩ ⟨none, 32#64⟩, .valid ⟨(some (.reg .x12)), 8#64⟩ 8]⟩, (.c 0x1084#64), .endOfCode, 5, 5⟩
+theorem k28 : (symRun ⟨true⟩ ((CODE_kg_start.drop 28).take 5) (PK 28) 40) = some k28.res := by rfl
 
-shrincs_block k82 := symRun ⟨true⟩ ((CODE_kg_root.drop 82).take 2) (Pk.pc Keygen.PC_CODE_kg_root 82) 40
+abbrev k82.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.ld (.reg .x12)) }, [], [.valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x1070#64), .jump, 2, 2⟩
+theorem k82 : (symRun ⟨true⟩ ((CODE_kg_root.drop 82).take 2) (Pk.pc Keygen.PC_CODE_kg_root 82) 40) = some k82.res := by rfl
 
 theorem finish (s : MachineState) (pk : PublicKey) (hp : s.pc = Pk.pc Keygen.PC_CODE_kg_root 82)
     (h12 : s.getReg .x12 = ADDR_HOUT) (hk : PackedAt s pk) :

@@ -1,8 +1,8 @@
-import Uniform2754PairedLowQ6Half
+import Uniform2754PairedLowQ6S3
 import Uniform2754PairedLowSix
 import Uniform2754PairedLowCacheEq
 import Uniform2754PairedLowQ6Prefix
-import Uniform2754PairedLowQ6Check
+import Uniform2754PairedLowQ6S6
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedLow
 open Contacts Batch Paired Paired.RapidRank _root_.Alias29.PairLite Tape.P1 Tape.P1.Q6M6
 noncomputable section

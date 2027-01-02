@@ -43,10 +43,46 @@ def reduce (a : Triple) (d : Word) : Word × Triple :=
 def madd (a : Triple) (x : Word) (b : Triple) (d : Word) := reduce (product a x b) d
 def maddRegs : List Reg := [.x13,.x14,.x15,.x20,.x21,.x22,.x25]
 
-shrincs_block mulPart := symRun {} (maddCode.take 16) 0x1000 16
-shrincs_block splitPart := symRun {} ((maddCode.drop 16).take 18) 0x1000 18
-shrincs_block fixPart := symRun {} ((maddCode.drop 34).take 5) 0x1000 5
-shrincs_block packPart := symRun {} ((maddCode.drop 40).take 5) 0x1000 5
+abbrev mulPart.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .mul (.reg .x13) (.reg .x19))
+  let e1 : E := (.bin .add e0 (.reg .x16))
+  let e2 : E := (.bin .mul (.reg .x14) (.reg .x19))
+  let e3 : E := (.bin .add e2 (.reg .x17))
+  let e4 : E := (.bin .mulhu (.reg .x13) (.reg .x19))
+  let e5 : E := (.bin .sltu e1 (.reg .x16))
+  let e6 : E := (.bin .add e4 e5)
+  let e7 : E := (.bin .add e3 e6)
+  let e8 : E := (.bin .sltu e7 e6)
+  ⟨⟨{ RegFile.init with r13 := e1, r14 := e7, r15 := (.bin .add (.bin .add (.bin .add (.bin .add (.bin .mul (.reg .x15) (.reg .x19)) (.bin .mulhu (.reg .x14) (.reg .x19))) (.reg .x18)) (.bin .sltu e3 (.reg .x17))) e8), r20 := e6, r21 := e8 }, [], []⟩, (.c 0x1040#64), .fuel, 16, 31⟩
+theorem mulPart : (symRun {} (maddCode.take 16) 0x1000 16) = some mulPart.res := by rfl
+abbrev splitPart.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x15) (.c 7#64))
+  let e1 : E := (.bin .srl (.reg .x14) (.c 57#64))
+  let e2 : E := (.bin .or e0 e1)
+  let e3 : E := (.bin .divu e2 (.reg .x26))
+  let e4 : E := (.bin .sll e3 (.c 5#64))
+  let e5 : E := (.bin .add e4 e3)
+  let e6 : E := (.bin .add (.reg .x13) e5)
+  let e7 : E := (.bin .sll (.reg .x14) (.c 7#64))
+  let e8 : E := (.bin .srl e7 (.c 7#64))
+  let e9 : E := (.bin .sltu e6 e5)
+  let e10 : E := (.bin .add e8 e9)
+  let e11 : E := (.bin .remu e2 (.reg .x26))
+  let e12 : E := (.bin .add e6 (.c 33#64))
+  let e13 : E := (.bin .sltu e12 e6)
+  let e14 : E := (.bin .add e10 e13)
+  let e15 : E := (.bin .srl e14 (.c 57#64))
+  let e16 : E := (.bin .add e15 e11)
+  ⟨⟨{ RegFile.init with r13 := e6, r14 := e10, r15 := e11, r20 := e12, r21 := e14, r22 := e16, r25 := e3 }, [], []⟩, (.ite .ltu e16 (.reg .x26) (.c 0x1060#64) (.c 0x1048#64)), .branch, 18, 24⟩
+theorem splitPart : (symRun {} ((maddCode.drop 16).take 18) 0x1000 18) = some splitPart.res := by rfl
+abbrev fixPart.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.reg .x20), r14 := (.bin .srl (.bin .sll (.reg .x21) (.c 7#64)) (.c 7#64)), r15 := (.c 0#64), r25 := (.bin .add (.reg .x25) (.c 1#64)) }, [], []⟩, (.c 0x1014#64), .fuel, 5, 5⟩
+theorem fixPart : (symRun {} ((maddCode.drop 34).take 5) 0x1000 5) = some fixPart.res := by rfl
+abbrev packPart.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x15) (.c 57#64))
+  let e1 : E := (.bin .srl (.reg .x14) (.c 57#64))
+  ⟨⟨{ RegFile.init with r14 := (.bin .add (.reg .x14) e0), r15 := (.bin .srl (.bin .add (.reg .x15) e1) (.c 7#64)), r20 := e0, r21 := e1 }, [], []⟩, (.c 0x1014#64), .fuel, 5, 5⟩
+theorem packPart : (symRun {} ((maddCode.drop 40).take 5) 0x1000 5) = some packPart.res := by rfl
 
 variable {sign : Bool} {site : Site} {s : MachineState}
 

@@ -33,7 +33,7 @@ private theorem init (hc : CodeAt image p code) (pc : s.pc = atPC p 7)
 private theorem advance (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image p code) (pc : s.pc = atPC p 21)
     (ptr : s.getReg .x8 = w b) (frame : s.getReg .x4 = w f)
     (ok : Valid (f+4)) (room : b+32 ≤ 2^24) :
-    ∃ t, Prefix SignerLog.image q ownerStop s t (exitCost s) ∧ t.pc = dispatch s p ∧
+    ∃ t, UnitRun q s t (exitCost s) ∧ t.pc = dispatch s p ∧
       RegsPreserved [.x8] s t ∧ t.getReg .x8 = w (b+32) ∧
       t.mem = (store s (f+4) (b+32)).mem := by
   have move := nextPC hc 21 (inst := .ADDI .x8 .x8 32)
@@ -58,7 +58,7 @@ private theorem advance (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image 
   split
   · next h =>
     rw [if_pos h] at branch
-    exact ⟨_, site.cut21 q pc ((move.trans put).trans branch),rfl,fun r hr => kept r hr,rfl,rfl⟩
+    exact ⟨_, block21 site q pc ((move.trans put).trans branch),rfl,fun r hr => kept r hr,rfl,rfl⟩
   · next h =>
     rw [if_neg h] at branch
     let y := v.setPC (atPC p 24)
@@ -66,7 +66,7 @@ private theorem advance (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image 
       refine single hc 24 (inst := .JAL .x0 (-356)) rfl ?_ rfl rfl
       change some (y.setPC (atPC p 24 + signExtend21 (-356))) = _
       unfold atPC seekPC; rw [BitVec.add_assoc,BitVec.sub_eq_add_neg]; rfl
-    exact ⟨_, (site.cut21 q pc ((move.trans put).trans branch)).trans (site.cut24 q rfl jump),rfl,fun r hr => kept r hr,rfl,rfl⟩
+    exact ⟨_, (block21 site q pc ((move.trans put).trans branch)).trans (block24 site q rfl jump),rfl,fun r hr => kept r hr,rfl,rfl⟩
 
 private theorem store_congr (e : t.mem = s.mem) (a v : Nat) :
     (store t a v).mem = (store s a v).mem := by
@@ -79,14 +79,14 @@ private theorem older (s : MachineState) (al : a%8 = 0) (ok : a+32*n+32 ≤ 2^24
   exact (mem_other _ _ ⟨by omega,by omega⟩ z (by omega)).trans
     (mem_other _ _ ⟨by omega,by omega⟩ z (by omega))
 
-theorem finishPrefix (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image p code) (r : Returned s p f a n) :
-    ∃ t, Prefix SignerLog.image q ownerStop s t (cost s a n) ∧ Done s t p f a n := by
+theorem finishUnit (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image p code) (r : Returned s p f a n) :
+    ∃ t, UnitRun q s t (cost s a n) ∧ Done s t p f a n := by
   have al := r.records
   have sep := r.apart
   have room := r.room
   have fa := r.align
   obtain ⟨u, first, begin', keep, mem⟩ := init hc r.pc r.dst (by omega) room
-  have scan' := scanPrefix q site hc begin' ((keep _ (by decide)).trans r.start)
+  have scan' := scanUnit q site hc begin' ((keep _ (by decide)).trans r.start)
     ((keep _ (by decide)).trans r.dst) al room (keep _ (by decide)) (keep _ (by decide))
   have same : search u.mem (s.getReg .x15) (s.getReg .x16) a n = lookup s a n := by
     rw [mem]
@@ -103,11 +103,25 @@ theorem finishPrefix (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image p c
   unfold exitCost at last
   unfold dispatch at done
   rw [branch] at last done
-  refine ⟨t,((site.cut7 q r.pc first).trans middle).trans last,done,both.trans rest (by decide) (by decide),
+  refine ⟨t,((block7 site q r.pc first).trans middle).trans last,done,both.trans rest (by decide) (by decide),
     dst,?_,result.trans (store_congr (mem'.trans (mark_congr mem _ _)) _ _)⟩
   rw [rest _ (by decide), twins]
   cases (lookup s a n).found with
   | none => exact keep .x26 (by decide)
   | some _ => rfl
 
+theorem finishPrefix (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image p code) (r : Returned s p f a n) :
+    ∃ t, Prefix SignerLog.image q ownerStop s t (cost s a n) ∧ Done s t p f a n := by
+  obtain ⟨t,run,done⟩ := finishUnit q site hc r
+  exact ⟨t,run.prefixRun,done⟩
+
+#print axioms finishUnit
+
+theorem finishPrefix (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image p code) (r : Returned s p f a n) :
+    ∃ t, Prefix SignerLog.image q ownerStop s t (cost s a n) ∧ Done s t p f a n := by
+  obtain ⟨t,run,done⟩ := finishUnit q site hc r
+  exact ⟨t,run.prefixRun,done⟩
+
+#print axioms finishPrefix
+#print axioms finishPrefix
 end Alias29.U2752.Signer.OwnerTip.Installed

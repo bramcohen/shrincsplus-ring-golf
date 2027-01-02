@@ -29,7 +29,7 @@ private theorem topCode : HT3.WalkCode (slice 0x151c topBand) :=
 private theorem topSite : CodeAt image 0x151c topBand :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-private theorem heap {tree v : MachineState} (data : SavedPath.Data tree v) (p : Place) :
+theorem heap {tree v : MachineState} (data : SavedPath.Data tree v) (p : Place) :
     SavedPath.Data tree (canonical v p) := by
   apply data.transfer
   intro x hx
@@ -95,4 +95,9 @@ theorem top_prepared {ι : Type} {h : Hash} {c : Fin (newCT (parent .ht2).idx)}
   obtain ⟨t,j,pre,lim,req,tab,out⟩ := top_request input ready h zero
   exact ⟨t,_,_,_,_,j,pre,by omega,req,tab,body t req tab out⟩
 
+#print axioms topCode
+#print axioms topSite
+#print axioms heap
+#print axioms top_request
+#print axioms top_prepared
 end Alias29.U2752.SignerLog.Scan.Offers.Reentry

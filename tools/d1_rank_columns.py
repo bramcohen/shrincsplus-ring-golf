@@ -3,6 +3,7 @@
 import argparse
 import re
 from collections import Counter
+from itertools import product
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1] / "src"
@@ -10,13 +11,38 @@ NAMESPACE = "Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.L
 ALPHABETS = (("top", 255), ("second", 255), ("middle", 1445))
 
 
-def table(name, length):
-    source = (SRC / "Alias29Alphabet.lean").read_text()
+def alphabet_words(name, length, src=SRC):
+    """Read literal alphabets or expand AlphabetRuns2752.keys in Lean list order."""
+    source = (src / "Alias29Alphabet.lean").read_text()
     match = re.search(rf"^def {name} : Nat := 0x([0-9a-fA-F]+)$", source, re.M)
-    if not match:
+    if match:
+        packed = int(match[1], 16)
+        if packed.bit_length() > 16 * length:
+            raise ValueError(f"oversized alphabet {name}")
+        return [(packed >> (16 * i)) & 65535 for i in range(length)]
+    if not re.search(rf"^def {name} : Nat := Runs\.{name}$", source, re.M):
         raise ValueError(f"missing alphabet {name}")
-    packed = int(match[1], 16)
-    words = [(packed >> (16 * i)) & 65535 for i in range(length)]
+
+    runs = (src / "AlphabetRuns2752.lean").read_text()
+    match = re.search(rf"^def {name} : Nat := \(eval% packWords \(expand "
+                      r"\(keys (\d+) (\d+)\) 0x([0-9a-fA-F]+)\)\)$", runs, re.M)
+    if not match:
+        raise ValueError(f"missing run encoding for {name}")
+    cap, total, counts = int(match[1]), int(match[2]), int(match[3], 16)
+    words = []
+    for i, j, k in product(range(cap + 1), repeat=3):
+        last = total - i - j - k
+        if 0 <= last <= cap:
+            word = i + 16*j + 256*k + 4096*last
+            words.extend([word] * (counts & 7))
+            counts >>= 3
+    if counts or len(words) != length:
+        raise ValueError(f"invalid runs for {name}, expected {length} words, got {len(words)}")
+    return words
+
+
+def table(name, length):
+    words = alphabet_words(name, length)
     freq = Counter(words)
     rows = {}
     for z in freq:
@@ -36,7 +62,7 @@ def table(name, length):
 
 
 def certificate(b, data):
-    if b != 2:
+    if b not in (2, 8):
         return f"theorem rankTable{b} : tableCheck {b} packedRank{b} = true := by decide +kernel"
 
     # Separate kernel reductions keep the cache bounded on the larger alphabet.

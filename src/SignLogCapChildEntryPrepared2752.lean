@@ -51,10 +51,11 @@ theorem entryPrepared (src : Source z tr g mark fs i j p s)
     (salt : SaltWords sa s) (ring : RingFields (PathWire.profile p) t)
     (pre : Prefix SignerLog.image g ownerStop origin t n)
     (cost : n + (initial (height p).value.toNat).phi ≤ 700000000) :
-    Prepared g veto (answer g p 0) (((memoryData src start tips old).root.rootOf g).order 0) origin := by
+    Prepared g veto (Alias29.U2752.SignerLog.Scan.OfferWire.answer g p 0) (((memoryData src start tips old).root.rootOf g).order 0) origin := by
   obtain ⟨slots,carry⟩ := debit start
   exact physicalPrepared src start tips old good ok choices (carry.trans target)
     (entryContext src start buf salt ring) slots.ge pre cost
 
 end
+#print axioms entryPrepared
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed

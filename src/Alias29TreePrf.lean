@@ -43,8 +43,13 @@ theorem joinAns_limb : ∀ (as : List (BitVec 256)) (j i : Nat), j < as.length �
 
 private def cfP1 : List (BitVec 32) := (coefsC.drop 39).take 1
 private def cfP2 : List (BitVec 32) := (coefsC.drop 41).take 5
-shrincs_block cfSymP1 := symRun {} cfP1 0x1000#64 30
-shrincs_block cfSymP2 := symRun {} cfP2 0x1000#64 30
+abbrev cfSymP1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x16)), 0#64⟩, (.reg .x6))], [.valid ⟨(some (.reg .x16)), 0#64⟩ 8]⟩, (.c 0x1004#64), .endOfCode, 1, 1⟩
+theorem cfSymP1 : (symRun {} cfP1 0x1000#64 30) = some cfSymP1.res := by rfl
+abbrev cfSymP2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x13) (.c 0xffffffffffffffff#64))
+  ⟨⟨{ RegFile.init with r6 := (.bin .add (.reg .x6) (.reg .x7)), r9 := (.bin .add (.reg .x12) (.c 24#64)), r12 := (.bin .add (.reg .x12) (.c 32#64)), r13 := e0 }, [], []⟩, (.ite .ge e0 (.c 0#64) (.c 0xff8#64) (.c 0x1014#64)), .branch, 5, 5⟩
+theorem cfSymP2 : (symRun {} cfP2 0x1000#64 30) = some cfSymP2.res := by rfl
 private theorem cfIndP1 : allPcIndep cfP1 = true := rfl
 private theorem cfIndP2 : allPcIndep cfP2 = true := rfl
 

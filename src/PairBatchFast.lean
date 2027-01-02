@@ -1,4 +1,5 @@
 import PairCompute
+import Mathlib.Tactic.Eval
 /-! A kernel-friendly form of `block` for the `PairBatch` checks.
 
 `fastBlock` rewrites `block m n` to the same double sum in which `code` is computed from 60
@@ -85,4 +86,24 @@ theorem fastTwoEq (x y : Triple) : twoCodes x y = fastTwo x y := by
 theorem fastBlock (m n : Mask) : block m n = ((wr.map fun p => (p.2, fastCode m p.1)).map fun p => p.1 *
     ((wr.map fun q => (q.2, fastCode n q.1)).map fun q => q.1 * fastTwo p.2 q.2).sum).sum := by
   simp only [fastBlockCode, fastTwoEq]
+
+def proposal (m n : Mask) : ℕ :=
+  let l := wr.map fun p => (p.2, fastCode m p.1)
+  let r := wr.map fun q => (q.2, fastCode n q.1)
+  (l.map fun p => p.1 * (r.map fun q => q.1 * fastTwo p.2 q.2).sum).sum
+
+theorem proposal_eq (m n : Mask) : block m n = proposal m n :=
+  fastBlock m n
+
+#print axioms proposal_eq
+#print axioms fastKey
+#print axioms fastPackSel
+#print axioms fastPackFalse
+#print axioms fastAboveAt
+#print axioms fastCodeEq
+#print axioms fastBounds
+#print axioms fastCoded
+#print axioms fastBlockCode
+#print axioms fastTwoEq
+#print axioms fastBlock
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

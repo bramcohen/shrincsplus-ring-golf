@@ -72,7 +72,7 @@ theorem which (x : Batch q) (z : ℕ) (j) (hj : j ∈ starts D p c x z) :
   · simp at h
   exact (by assumption : c∉D) (mem_singleton.mp h ▸ n)
 
-theorem admit (x : Batch q) (z n : ℕ) (hn : n<4194304) (j : Fin q)
+theorem admitBatch (x : Batch q) (z n : ℕ) (hn : n<4194304) (j : Fin q)
     (a : supplies (n/2048) (origins D p c x j))
     (hz : flippedEnd (n/64)=z) (hs : ∃ k, close (n/2048) (origins D p c x k))
     (small : origins D p c x j<2048) :
@@ -111,7 +111,7 @@ theorem admit (x : Batch q) (z n : ℕ) (hn : n<4194304) (j : Fin q)
   rw [alt] at hk x7
   exact Or.inr ⟨x7,k,fun e => neq (by rw [e]),hk⟩
 #print axioms poolSize
-#print axioms admit
+#print axioms admitBatch
 end Early
 end Window
 end

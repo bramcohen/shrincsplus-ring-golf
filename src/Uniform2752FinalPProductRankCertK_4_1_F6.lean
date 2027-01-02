@@ -1,59 +1,23 @@
 import Uniform2752FinalPProductRankCertK_4_1_D
 import Uniform2752FinalPProductRankCertKGroups4
-
-/-! Statement and proofs; built by the lead before landing.
-
-New module (no old counterpart): fold checks `foldK_4_1_r` for runs r = 36..41 of the packed
-certificate for `checkShapeSlice 4 1 0 7`: folding `stepK` over the run's corner pieces from the
-packed state before the run gives the packed state after it (`decide +kernel`). -/
-set_option autoImplicit false
+import Uniform2752ProductSegments
 
 namespace Uniform2754.ChainDetailed.Product.RankCert
-
+set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 0
 set_option maxRecDepth 64000
 
-theorem foldK_4_1_36 :
-    CK_4_7_4.foldl (stepK (Int.ofNat (2 ^ 144)) (Int.ofNat (2 ^ (16 * 144))) (Int.ofNat (2 ^ 2368)) (Int.ofNat (2 ^ (16 * 2368))) 4 1 0 7) ((encS 144 2368 (SK_4_1.getD 35 default))) =
-    encS 144 2368 (SK_4_1.getD 36 default) := by
-  rw [foldl_stepK_eq_groups, withGroups_pos 4 1 (by decide), cgK_4_7_4]
-  decide +kernel
-#print axioms foldK_4_1_36
+theorem blockK_4_1_6 :
+    [CK_4_7_4, CK_4_8_0, CK_4_8_1, CK_4_8_2, CK_4_8_3, CK_4_9_0].flatten.foldl
+      (stepK (Int.ofNat (2 ^ 144)) (Int.ofNat (2 ^ (16 * 144))) (Int.ofNat (2 ^ 2368)) (Int.ofNat (2 ^ (16 * 2368))) 4 1 0 7)
+      (encS 144 2368 (SK_4_1.getD 35 default)) = encS 144 2368 (SK_4_1.getD 41 default) := by
+  refine Run.out (fun i => encS 144 2368 (SK_4_1.getD (36+i) default)) 5 ?_
+  refine Run.cons ?_ (Run.cons ?_ (Run.cons ?_ (Run.cons ?_ (Run.cons ?_ (Run.cons ?_ (Run.empty _))))))
+  all_goals
+    rw [foldl_stepK_eq_groups, withGroups_pos 4 1 (by decide)]
+    simp only [cgK_4_7_4, cgK_4_8_0, cgK_4_8_1, cgK_4_8_2, cgK_4_8_3, cgK_4_9_0]
+    decide +kernel
 
-theorem foldK_4_1_37 :
-    CK_4_8_0.foldl (stepK (Int.ofNat (2 ^ 144)) (Int.ofNat (2 ^ (16 * 144))) (Int.ofNat (2 ^ 2368)) (Int.ofNat (2 ^ (16 * 2368))) 4 1 0 7) ((encS 144 2368 (SK_4_1.getD 36 default))) =
-    encS 144 2368 (SK_4_1.getD 37 default) := by
-  rw [foldl_stepK_eq_groups, withGroups_pos 4 1 (by decide), cgK_4_8_0]
-  decide +kernel
-#print axioms foldK_4_1_37
-
-theorem foldK_4_1_38 :
-    CK_4_8_1.foldl (stepK (Int.ofNat (2 ^ 144)) (Int.ofNat (2 ^ (16 * 144))) (Int.ofNat (2 ^ 2368)) (Int.ofNat (2 ^ (16 * 2368))) 4 1 0 7) ((encS 144 2368 (SK_4_1.getD 37 default))) =
-    encS 144 2368 (SK_4_1.getD 38 default) := by
-  rw [foldl_stepK_eq_groups, withGroups_pos 4 1 (by decide), cgK_4_8_1]
-  decide +kernel
-#print axioms foldK_4_1_38
-
-theorem foldK_4_1_39 :
-    CK_4_8_2.foldl (stepK (Int.ofNat (2 ^ 144)) (Int.ofNat (2 ^ (16 * 144))) (Int.ofNat (2 ^ 2368)) (Int.ofNat (2 ^ (16 * 2368))) 4 1 0 7) ((encS 144 2368 (SK_4_1.getD 38 default))) =
-    encS 144 2368 (SK_4_1.getD 39 default) := by
-  rw [foldl_stepK_eq_groups, withGroups_pos 4 1 (by decide), cgK_4_8_2]
-  decide +kernel
-#print axioms foldK_4_1_39
-
-theorem foldK_4_1_40 :
-    CK_4_8_3.foldl (stepK (Int.ofNat (2 ^ 144)) (Int.ofNat (2 ^ (16 * 144))) (Int.ofNat (2 ^ 2368)) (Int.ofNat (2 ^ (16 * 2368))) 4 1 0 7) ((encS 144 2368 (SK_4_1.getD 39 default))) =
-    encS 144 2368 (SK_4_1.getD 40 default) := by
-  rw [foldl_stepK_eq_groups, withGroups_pos 4 1 (by decide), cgK_4_8_3]
-  decide +kernel
-#print axioms foldK_4_1_40
-
-theorem foldK_4_1_41 :
-    CK_4_9_0.foldl (stepK (Int.ofNat (2 ^ 144)) (Int.ofNat (2 ^ (16 * 144))) (Int.ofNat (2 ^ 2368)) (Int.ofNat (2 ^ (16 * 2368))) 4 1 0 7) ((encS 144 2368 (SK_4_1.getD 40 default))) =
-    encS 144 2368 (SK_4_1.getD 41 default) := by
-  rw [foldl_stepK_eq_groups, withGroups_pos 4 1 (by decide), cgK_4_9_0]
-  decide +kernel
-#print axioms foldK_4_1_41
-
+#print axioms blockK_4_1_6
 end Uniform2754.ChainDetailed.Product.RankCert

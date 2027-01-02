@@ -72,7 +72,18 @@ structure Loaded (s t : MachineState) (i : Nat) : Prop where
   regs : RegsPreserved [.x6,.x13,.x14,.x15,.x20,.x21,.x22,.x28,.x29] s t
   mem : ∀ p, t.getMem p = s.getMem p
 
-shrincs_block load := symRun {} (part 136 15) (pc 136) 15
+abbrev load.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x8))
+  let e1 : E := (.un (.ld .bu 6) e0)
+  let e2 : E := (.bin .sll e1 (.c 8#64))
+  let e3 : E := (.bin .sll (.reg .x9) (.c 26#64))
+  let e4 : E := (.un (.ld .hu 2) e0)
+  let e5 : E := (.bin .sll e4 (.c 14#64))
+  let e6 : E := (.bin .add e3 e5)
+  let e7 : E := (.bin .add e6 (.c 0x100#64))
+  let e8 : E := (.bin .add e7 e2)
+  ⟨⟨{ RegFile.init with r6 := e2, r13 := (.ld (.reg .x19)), r14 := (.ld (.bin .add (.reg .x19) (.c 8#64))), r15 := (.ld (.bin .add (.reg .x19) (.c 16#64))), r20 := (.reg .x13), r21 := (.reg .x14), r22 := (.reg .x15), r28 := e8, r29 := e7 }, [], [.valid ⟨(some (.reg .x8)), 6#64⟩ 1, .align8 (.reg .x8), .valid ⟨(some (.reg .x8)), 2#64⟩ 2, .valid ⟨(some (.reg .x19)), 16#64⟩ 8, .valid ⟨(some (.reg .x19)), 8#64⟩ 8, .valid ⟨(some (.reg .x19)), 0#64⟩ 8]⟩, (.ite .eq e8 e7 (.c 0x1c20#64) (.c 0x1bbc#64)), .branch, 15, 15⟩
+theorem load : (symRun {} (part 136 15) (pc 136) 15) = some load.res := by rfl
 
 private theorem valid : ∀ j : Fin 46,
     accessValid (slot j.val + 6) 1 = true ∧ (slot j.val).toNat % 8 = 0 ∧

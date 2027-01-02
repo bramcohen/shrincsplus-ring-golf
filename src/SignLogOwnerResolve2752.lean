@@ -23,7 +23,7 @@ variable {h : Tree} {s u t : MachineState} {a : BitVec 256}
 
 private theorem finish (r : Returned h s u a) (exit : Exit h s t a)
     (state : t.getReg .x2 = u.getReg .x2) (restore : regs t = saved u)
-    (mem : ∀ p, p ≠ 0x2008 → t.getMem p = u.getMem p) : Stores.OwnerOffer.Callback.Done h s t a := by
+    (mem : ∀ p, p ≠ 0x2008 → t.getMem p = u.getMem p) : Callback.Done h s t a := by
   refine ⟨exit,state.trans r.state,restore.trans r.spill,(mem _ (by decide)).trans r.pad,
     ?_,?_,fun p hp ne => (mem _ ne).trans (r.frame _ hp)⟩
   · intro yes i
@@ -58,7 +58,7 @@ private theorem same {p : Word} (eq : t.mem = u.mem) (_ : p ≠ 0x2008) :
 
 theorem ordinary_return (r : Returned h s u a) (ra : s.getMem 0x100000 = h.link)
     (valid : Pair (regs s)) (choices : Callback.status s a = 0 ∨ Callback.status s a = 1) :
-    ∃ t k, Moved u t k ∧ k ≤ 25 ∧ Stores.OwnerOffer.Callback.Done h s t a := by
+    ∃ t k, Moved u t k ∧ k ≤ 25 ∧ Callback.Done h s t a := by
   have link := (r.frame 0x100000 (by unfold Away Stores.OwnerOffer.Outside; decide)).trans ra
   rcases choices with no|yes
   · by_cases none : count s - 1 = 0
@@ -83,10 +83,9 @@ theorem ordinary_return (r : Returned h s u a) (ra : s.getMem 0x100000 = h.link)
       exact ⟨_,_,select_run r.pc x10 (by rw [r.spill]; exact twins) e le,
         by rw [le]; split <;> decide,finish r (.select yes twins ⟨p,x⟩ (transferred r valid o)) b g (fun _ => same m)⟩
 
-theorem stopped_return {k : ℕ} (g : Hash) (run : Moved u t k) (done : Stores.OwnerOffer.Callback.Done h s t a) :
+theorem stopped_return {k : ℕ} (g : Hash) (run : Moved u t k) (done : Callback.Done h s t a) :
     Prefix image g ownerStop u t k := by
-  obtain ⟨_,steps⟩ := run
-  apply TargetStages.Issue.OwnerExit.stopped g steps
+  apply TargetStages.Issue.OwnerExit.stopped g run
   cases done.exit with
   | stop _ back | last _ _ back | veto _ _ back | select _ _ back _ =>
     rw [back.1]; cases h <;> decide

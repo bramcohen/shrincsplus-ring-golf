@@ -5,15 +5,15 @@ set_option maxRecDepth 30000
 set_option exponentiation.threshold 32768
 
 def family := check book16_7_0 book16_7_2
-def r0 : Row := warmRow 16 7 4 0
+def r0 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 4 0)
 theorem p0 : rowOK family 4 0 r0 = true := by decide +kernel
-def r1 : Row := warmRow 16 7 4 1
+def r1 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 4 1)
 theorem p1 : rowOK family 4 1 r1 = true := by decide +kernel
-def r2 : Row := warmRow 16 7 4 2
+def r2 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 4 2)
 theorem p2 : rowOK family 4 2 r2 = true := by decide +kernel
-def r3 : Row := warmRow 16 7 4 3
+def r3 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 4 3)
 theorem p3 : rowOK family 4 3 r3 = true := by decide +kernel
-def r4 : Row := warmRow 16 7 4 4
+def r4 : Row := Proposal.fromList (eval% Proposal.estimateRow 16 7 4 4)
 theorem p4 : rowOK family 4 4 r4 = true := by decide +kernel
 def sheet : Sheet := (put 4 r4 (put 3 r3 (put 2 r2 (put 1 r1 (put 0 r0 (fun _ _ => 0))))))
 theorem bounds : layerOK (check book16_7_0 book16_7_2) 4 sheet := by

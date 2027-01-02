@@ -101,9 +101,7 @@ theorem Returned.boot (d : Returned sk m h p tree) :
   have state : (evalWithAnswerFn h (bothRun sk m)).1 = u := congrArg Prod.fst reached
   have ticks : (evalWithAnswerFn h (bothRun sk m)).2.steps = total := congrArg Prod.snd reached
   have list : calls h (bothRun sk m) = qs ++ [seed (tailEntry sk m)] := by
-    have finished := logs.finish (.refl _) done small
-    simp only [List.nil_append,List.append_nil] at finished
-    exact finished
+    simpa only [List.nil_append,List.append_nil] using! logs.finish (.refl _) done small
   rw [state,ticks,list]
   refine ⟨frame,budget,?_,span⟩
   intro q hq

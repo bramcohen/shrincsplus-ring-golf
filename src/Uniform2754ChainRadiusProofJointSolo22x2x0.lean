@@ -4,7 +4,7 @@ set_option maxHeartbeats 240000000
 set_option maxRecDepth 40000
 set_option exponentiation.threshold 1500000
 
-def solo2x0 : List Nat := isolatedLong 2 0
+def solo2x0 : List Nat := eval% isolatedLongList 2 0
 
 theorem cert2x0 : exactSingle 2 0 solo2x0 := by
   unfold exactSingle

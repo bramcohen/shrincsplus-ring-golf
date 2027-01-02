@@ -1,5 +1,4 @@
 import Uniform2754ChainRadiusProofJointFee22
-import Lean.Elab.Term
 import Lean.Meta.AppBuilder
 namespace RadiusMini.Bias
 set_option maxHeartbeats 150000000
@@ -69,6 +68,4 @@ def guessed (k : Nat) : List Nat :=
   let ys := allFactors false
   (List.range (15-k)).map fun e => estimateAt xs k e + estimateAt ys k e
 
-elab "bias22Prices " k:num : term => do
-  return ← Lean.Meta.mkListLit (Lean.mkConst `Nat) ((guessed k.getNat).map Lean.mkNatLit)
 end RadiusMini.Bias

@@ -15,7 +15,12 @@ variable {s t : MachineState}
 
 variable {d j n : Nat}
 
-shrincs_block swap := symRun {} (part 209 9) (pc 209) 9
+abbrev swap.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x21) (.c 5#64))
+  let e1 : E := (.bin .sub (.reg .x20) e0)
+  let e2 : E := (.bin .add (.reg .x9) (.c 0xffffffffffffffff#64))
+  ⟨⟨{ RegFile.init with r6 := e1, r8 := (.bin .add (.reg .x8) (.c 0xfffffffffffffff8#64)), r9 := e2, r19 := e1, r20 := (.reg .x19), r25 := (.c 2#64), r30 := (.bin .add (.reg .x30) (.c 0xffffffffffffffe0#64)) }, [], []⟩, (.ite .geu e2 (.c 2#64) (.c 0x6a8c#64) (.c 0x6cf8#64)), .branch, 9, 9⟩
+theorem swap : (symRun {} (part 209 9) (pc 209) 9) = some swap.res := by rfl
 
 theorem finish (hp : s.pc = pc 209) (hj : j < 45)
     (r : Site d (j+1) (width d (j+1)) n s) :

@@ -1,12 +1,11 @@
+import Uniform2754ChainScalarProofEg
 import Uniform2754ChainScalarProofKernel
 namespace Uniform2754.ChainScalarProof
 open Short2755.Primary.RootGame.Alias29.Reentry.Partial Finset
 set_option maxHeartbeats 5000000
 set_option maxRecDepth 22000
 
-theorem xp : 0 < x := by decide +kernel
 
-def eg (a : ℚ) (n : ℕ) : ℚ := a^n / n.factorial
 
 theorem merge (a b : ℚ) (n : ℕ) :
     ∑ k ∈ range (n+1), eg a k * eg b (n-k) = eg (a+b) n := by

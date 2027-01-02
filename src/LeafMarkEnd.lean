@@ -17,8 +17,20 @@ private theorem end_at (m : Mode) : CodeAt m.image m.endpoint (ending m) := by
   | keygen => exact CodeAt.sub (tail_at .keygen) 19 9 (by decide)
   | sign => exact CodeAt.sub (tail_at .sign) 19 9 (by decide)
 
-shrincs_block endK := symRun {} (ending .keygen) 6632 9
-shrincs_block endS := symRun {} (ending .sign) 24796 9
+abbrev endK.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x9) (.c 1#64))
+  let e1 : E := (.bin .sltu e0 (.c 22#64))
+  let e2 : E := (.bin .mul (.c 24#64) (.reg .x9))
+  let e3 : E := (.bin .add e2 (.reg .x28))
+  ⟨⟨{ RegFile.init with r9 := e0, r20 := e1 }, [(⟨(some e3), 16#64⟩, (.reg .x15)), (⟨(some e3), 8#64⟩, (.reg .x14)), (⟨(some e3), 0#64⟩, (.reg .x13))], [.valid ⟨(some e3), 16#64⟩ 8, .valid ⟨(some e3), 8#64⟩ 8, .valid ⟨(some e3), 0#64⟩ 8]⟩, (.ite .ne e1 (.c 0#64) (.c 0x1844#64) (.c 0x1a0c#64)), .branch, 9, 12⟩
+theorem endK : (symRun {} (ending .keygen) 6632 9) = some endK.res := by rfl
+abbrev endS.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x9) (.c 1#64))
+  let e1 : E := (.bin .sltu e0 (.c 22#64))
+  let e2 : E := (.bin .mul (.c 24#64) (.reg .x9))
+  let e3 : E := (.bin .add e2 (.reg .x28))
+  ⟨⟨{ RegFile.init with r9 := e0, r20 := e1 }, [(⟨(some e3), 16#64⟩, (.reg .x15)), (⟨(some e3), 8#64⟩, (.reg .x14)), (⟨(some e3), 0#64⟩, (.reg .x13))], [.valid ⟨(some e3), 16#64⟩ 8, .valid ⟨(some e3), 8#64⟩ 8, .valid ⟨(some e3), 0#64⟩ 8]⟩, (.ite .ne e1 (.c 0#64) (.c 0x5f24#64) (.c 0x6100#64)), .branch, 9, 12⟩
+theorem endS : (symRun {} (ending .sign) 24796 9) = some endS.res := by rfl
 
 def finishing : Mode → Result | .keygen => endK.res | .sign => endS.res
 

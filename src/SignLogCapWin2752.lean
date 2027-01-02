@@ -96,4 +96,7 @@ theorem winning (env : Environment l s) (start : Stop p l s)
       rw [done.pad]
       exact rest
 
+#print axioms debit_slots
+#print axioms winning
+
 end Alias29.U2752.SignerLog.Scan.Offers

@@ -66,9 +66,18 @@ theorem limb_math (Y : Nat) : (Y / 2 ^ 64 % P_F * 2 ^ 64 + Y % 2 ^ 64) % P_F = Y
 private def cfL1 : List (BitVec 32) := (coefsC.drop 54).take 2
 private def cfL2 : List (BitVec 32) := (coefsC.drop 57).take 3
 private def cfL3 : List (BitVec 32) := (coefsC.drop 61).take 4
-shrincs_block cfSymL1 := symRun {} cfL1 0x1000#64 30
-shrincs_block cfSymL2 := symRun {} cfL2 0x1000#64 30
-shrincs_block cfSymL3 := symRun {} cfL3 0x1000#64 30
+abbrev cfSymL1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x21))
+  ⟨⟨{ RegFile.init with r14 := (.bin .srl e0 (.c 32#64)), r22 := e0 }, [], [.valid ⟨(some (.reg .x21)), 0#64⟩ 8]⟩, (.c 0x1008#64), .endOfCode, 2, 2⟩
+theorem cfSymL1 : (symRun {} cfL1 0x1000#64 30) = some cfSymL1.res := by rfl
+abbrev cfSymL2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r14 := (.bin .srl (.bin .sll (.reg .x22) (.c 32#64)) (.c 32#64)), r23 := (.bin .sll (.reg .x17) (.c 32#64)) }, [], []⟩, (.c 0x100c#64), .endOfCode, 3, 3⟩
+theorem cfSymL2 : (symRun {} cfL2 0x1000#64 30) = some cfSymL2.res := by rfl
+abbrev cfSymL3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x21) (.c 0xfffffffffffffff8#64))
+  let e1 : E := (.bin .or (.reg .x23) (.reg .x17))
+  ⟨⟨{ RegFile.init with r21 := e0, r23 := e1 }, [(⟨(some (.reg .x21)), 0#64⟩, e1)], [.valid ⟨(some (.reg .x21)), 0#64⟩ 8]⟩, (.ite .geu e0 (.reg .x18) (.c 0xfe4#64) (.c 0x1010#64)), .branch, 4, 4⟩
+theorem cfSymL3 : (symRun {} cfL3 0x1000#64 30) = some cfSymL3.res := by rfl
 private theorem cfInd1 : allPcIndep cfL1 = true := rfl
 private theorem cfInd2 : allPcIndep cfL2 = true := rfl
 private theorem cfInd3 : allPcIndep cfL3 = true := rfl
@@ -241,8 +250,13 @@ theorem cf_limbs {image : Image} {b p : Word} (hm : CodeAt image b mulmodC) (hc 
 
 private def cfD1 : List (BitVec 32) := (coefsC.drop 46).take 8
 private def cfD2 : List (BitVec 32) := (coefsC.drop 65).take 5
-shrincs_block cfSymD1 := symRun {} cfD1 0x1000#64 30
-shrincs_block cfSymD2 := symRun {} cfD2 0x1000#64 30
+abbrev cfSymD1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r10 := (.c 0#64), r11 := (.c 0#64), r12 := (.c 0#64), r13 := (.c 0x100000000#64), r15 := (.c 0#64), r16 := (.c 0#64), r21 := (.reg .x9) }, [], []⟩, (.c 0x1020#64), .endOfCode, 8, 8⟩
+theorem cfSymD1 : (symRun {} cfD1 0x1000#64 30) = some cfSymD1.res := by rfl
+abbrev cfSymD2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x19) (.c 32#64))
+  ⟨⟨{ RegFile.init with r19 := e0 }, [(⟨(some (.reg .x19)), 16#64⟩, (.reg .x12)), (⟨(some (.reg .x19)), 8#64⟩, (.reg .x11)), (⟨(some (.reg .x19)), 0#64⟩, (.reg .x10))], [.valid ⟨(some (.reg .x19)), 16#64⟩ 8, .valid ⟨(some (.reg .x19)), 8#64⟩ 8, .valid ⟨(some (.reg .x19)), 0#64⟩ 8]⟩, (.ite .ltu e0 (.reg .x20) (.c 0xfb4#64) (.c 0x1014#64)), .branch, 5, 5⟩
+theorem cfSymD2 : (symRun {} cfD2 0x1000#64 30) = some cfSymD2.res := by rfl
 private theorem cfIndD1 : allPcIndep cfD1 = true := rfl
 private theorem cfIndD2 : allPcIndep cfD2 = true := rfl
 
@@ -278,7 +292,7 @@ theorem cf_dig {image : Image} {b p : Word} (hm : CodeAt image b mulmodC) (hc : 
   have s3 := symRun_reloc cfSymD2 cfIndD2 (CodeAt.sub hc 65 5 (by decide)) t2 p2 (by
     simp only [Result.obligs, cfSymD2.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, e19]
     have hMB : 0x200000 ≤ MEMORY_BYTES := by decide
-    refine ⟨?_, ?_, ?_⟩ <;> lane_acc)
+    refine ⟨?_, ?_, ?_⟩ <;> (apply accessValid_of_nat <;> simp only [wadd, wof] <;> omega))
   have eg : BitVec.ofNat 64 (A + 32 * k) + 32#64 = BitVec.ofNat 64 (A + 32 * (k + 1)) := bv_ofNat_add _ 32
   have hmem : ∀ q3 m, (∀ i < 3, m ≠ BitVec.ofNat 64 (A + 32 * k + 8 * i)) → (cfSymD2.res.st.toState t2 q3).getMem m = t2.getMem m := by
     intro q3 m hm

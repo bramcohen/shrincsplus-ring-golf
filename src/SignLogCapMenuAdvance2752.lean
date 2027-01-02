@@ -18,20 +18,20 @@ variable {s t u entry : MachineState} {g : Args} {i : Nat} {q : Hash}
 theorem advance (pc : s.pc = 0x6e00) (v : Valid g) (b : Bounds g s) (hi : i < 2)
     (c : Cached.Side g i s) (frozen : Frozen entry s) (act : g.owner.toNat < 2^(entry.getMem 4376).toNat) (cache : CacheOK q entry s) :
     ∃ t n, n ≤ 817 ∧ Prefix SignerLog.image q ownerStop s t n ∧ Advanced g i s t ∧
-      CacheOK q entry t ∧ Retained s t ∧ t.getMem (ptr g s i + 56) ≠ 0 := by
+      CacheOK q entry t ∧ LogHeads.Bucket.Site.ChildInsert.Retained s t ∧ t.getMem (Cached.ptr g s i + 56) ≠ 0 := by
   obtain ⟨a,ea,pa,ca,w,x,y,xa⟩ := Cached.side_walk pc v c hi
   have pre := SignerLog.Scan.TargetStages.Issue.Menu.Front.side.run q ea
     (by rw [pc]; decide) (by rw [pc]; decide)
   have sa := silent v hi w
   let k := (s.getByte (g.table i)).toNat
   have hk : k < 25 := b.half_index i hi
-  have addr : ptr g s i = MenuMiss.half g.owner.toNat i k := selected v hi s
+  have addr : Cached.ptr g s i = MenuMiss.half g.owner.toNat i k := selected v hi s
   have slot := half_slot v.owner hi hk
-  have flag : a.getMem (ptr g s i+56) = s.getMem (ptr g s i+56) := by
+  have flag : a.getMem (Cached.ptr g s i+56) = s.getMem (Cached.ptr g s i+56) := by
     rw [addr]; exact sa.flags _ slot
   have route : ∃ u n, n ≤ 801 ∧ Prefix SignerLog.image q ownerStop a u n ∧ u.pc = 0x6f50 ∧
       Cached.Side g i u ∧ MenuMiss.FrameAt g.owner.toNat i a u ∧ Cached.WalkRegs a u ∧
-      CacheOK q entry u ∧ Retained a u ∧ u.getMem (ptr g s i + 56) ≠ 0 := by
+      CacheOK q entry u ∧ LogHeads.Bucket.Site.ChildInsert.Retained a u ∧ u.getMem (Cached.ptr g s i + 56) ≠ 0 := by
     split at pa
     next cold =>
       have r : MenuMiss.Input g.owner.toNat i k a :=
@@ -57,4 +57,5 @@ theorem advance (pc : s.pc = 0x6e00) (v : Valid g) (b : Bounds g s) (hi : i < 2)
   intro z hz
   exact (congrFun m z).trans (f z hz)
 
+#print axioms advance
 end Alias29.U2752.Signer.Scan.Stores.Menu.Physical

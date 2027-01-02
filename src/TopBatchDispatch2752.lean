@@ -18,7 +18,9 @@ def combine (p : Word) := atPC p 18
 def miss (p : Word) := atPC p 76
 
 private def batchCode := (code.drop 1).take 3
-shrincs_block batch := symRun {} batchCode 4096#64 3
+abbrev batch.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.reg .x28), r7 := (.c 1#64) }, [], []⟩, (.c 0xd80#64), .jump, 3, 3⟩
+theorem batch : (symRun {} batchCode 4096#64 3) = some batch.res := by rfl
 
 /-- Restart the traversal at the last list in the heap. -/
 theorem restart (hc : CodeAt im p code) (pc : s.pc = atPC p 1) :

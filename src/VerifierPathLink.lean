@@ -13,7 +13,9 @@ set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
 
-shrincs_block saveCursor := symRun {} (draw.take 2) 8188 2
+abbrev saveCursor.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r10 := (.c 0x1000#64) }, [(⟨none, 0x1130#64⟩, (.reg .x24))], []⟩, (.c 0x2004#64), .fuel, 2, 2⟩
+theorem saveCursor : (symRun {} (draw.take 2) 8188 2) = some saveCursor.res := by rfl
 
 variable {s t u v : MachineState} {k l : Fin 4} {sig : Wire.Sig2752 k}
 

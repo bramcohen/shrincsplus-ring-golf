@@ -62,7 +62,9 @@ theorem Current.write (cur : Current s t) (l : Marked s u p a) (r : Marked t v q
 
 theorem Lane.large (slot : Room p) (lane : Lane p a) : 4192 ≤ a.toNat := by
   unfold Room at slot
-  rcases lane with rfl|rfl|rfl <;> rw [BitVec.toNat_add] <;> omega
+  rcases lane with rfl|rfl|rfl <;>
+    simp only [BitVec.toNat_add,show (0 : Word).toNat = 0 by rfl,
+      show (8 : Word).toNat = 8 by rfl,show (16 : Word).toNat = 16 by rfl] <;> omega
 
 #print axioms Retain.trans
 #print axioms Value.through

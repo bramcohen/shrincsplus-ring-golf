@@ -1,4 +1,4 @@
-import Uniform2754OutsideTripleOverlapUnits
+import Uniform2754OutsideStoredOverlapUnits
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Units
 open Finset Contacts Batch

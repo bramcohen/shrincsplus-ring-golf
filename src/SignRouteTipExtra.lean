@@ -48,7 +48,14 @@ private theorem code_at (more : l ≠ .ht0) : CodeAt image (tipPC l + 124) secon
   · exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
   · exact (more rfl).elim
 
-shrincs_block extra := symRun {noAlias := true} secondCode (tipPC .ht1 + 124) 16
+abbrev extra.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 24#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .sll (.reg .x9) (.c 24#64))
+  let e3 : E := (.bin .srl e2 (.c 24#64))
+  let e4 : E := (.bin .add e3 (.c 0x800#64))
+  ⟨⟨{ RegFile.init with r8 := e1, r9 := e4 }, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 40#64⟩, e1), (⟨(some (.reg .x10)), 32#64⟩, (.ld (.bin .add (.reg .x12) (.c 16#64)))), (⟨(some (.reg .x10)), 24#64⟩, (.ld (.bin .add (.reg .x12) (.c 8#64)))), (⟨(some (.reg .x10)), 16#64⟩, (.ld (.reg .x12))), (⟨(some (.reg .x10)), 0#64⟩, e4)], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .ne ⟨(some (.reg .x12)), 24#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .ne ⟨(some (.reg .x12)), 24#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .ne ⟨(some (.reg .x12)), 24#64⟩ ⟨(some (.reg .x10)), 24#64⟩, .ne ⟨(some (.reg .x12)), 24#64⟩ ⟨(some (.reg .x10)), 32#64⟩, .valid ⟨(some (.reg .x12)), 24#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .ne ⟨(some (.reg .x12)), 16#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .ne ⟨(some (.reg .x12)), 16#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .ne ⟨(some (.reg .x12)), 16#64⟩ ⟨(some (.reg .x10)), 24#64⟩, .valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .ne ⟨(some (.reg .x12)), 8#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .ne ⟨(some (.reg .x12)), 8#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x10)), 16#64⟩ 8, .ne ⟨(some (.reg .x12)), 0#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .valid ⟨(some (.reg .x12)), 0#64⟩ 8, .valid ⟨(some (.reg .x10)), 0#64⟩ 8]⟩, (.c 0x45e4#64), .ecall, 15, 15⟩
+theorem extra : (symRun {noAlias := true} secondCode (tipPC .ht1 + 124) 16) = some extra.res := by rfl
 
 def pack (l : Layer) := { extra.res with pc := .c (tipPC l + 184) }
 def packet (l : Layer) (s : MachineState) := (pack l).toState s

@@ -10,10 +10,19 @@ set_option autoImplicit false
 set_option maxRecDepth 7000
 set_option maxHeartbeats 1200000
 
-shrincs_block beginHeap := symRun {} (part 0 7) (pc 0) 7
-shrincs_block checkDepth := symRun {} (part 7 2) (pc 7) 2
-shrincs_block newDepth := symRun {} (part 9 2) (pc 9) 2
-shrincs_block seek := symRun {} (part 122 6) (pc 122) 6
+abbrev beginHeap.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.c 0x92040#64), r6 := (.c 0x92040#64), r8 := (.c 1#64), r9 := (.c 0xc0000#64), r13 := (.c 1#64), r14 := (.c 8#64) }, [], []⟩, (.c 0x101c#64), .fuel, 7, 7⟩
+theorem beginHeap : (symRun {} (part 0 7) (pc 0) 7) = some beginHeap.res := by rfl
+abbrev checkDepth.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x13) (.c 1#64))
+  ⟨⟨{ RegFile.init with r15 := e0 }, [], []⟩, (.ite .ne (.reg .x8) e0 (.c 0x102c#64) (.c 0x1024#64)), .branch, 2, 2⟩
+theorem checkDepth : (symRun {} (part 7 2) (pc 7) 2) = some checkDepth.res := by rfl
+abbrev newDepth.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.reg .x15), r14 := (.bin .add (.reg .x14) (.c 0xffffffffffffffff#64)) }, [], []⟩, (.c 0x102c#64), .fuel, 2, 2⟩
+theorem newDepth : (symRun {} (part 9 2) (pc 9) 2) = some newDepth.res := by rfl
+abbrev seek.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.reg .x6), r7 := (.c 0#64), r26 := (.c 0#64), r27 := (.c 131#64), r28 := (.c 0x9edc0#64) }, [], []⟩, (.c 0x1200#64), .fuel, 6, 6⟩
+theorem seek : (symRun {} (part 122 6) (pc 122) 6) = some seek.res := by rfl
 
 def origin (j : Nat) := w (2 ^ Nat.log2 j)
 def level (j : Nat) := 8#64 - w (Nat.log2 j)

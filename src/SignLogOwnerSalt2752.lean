@@ -59,6 +59,7 @@ theorem SaltWords.eq (x : SaltWords sa s) (y : SaltWords sa t) :
   rw [x.pad,y.pad,x.lo,y.lo,x.hi,y.hi]
 
 #print axioms salt_initial
+#print axioms installed_salt
 #print axioms salt_start
 #print axioms SaltWords.seek
 #print axioms SaltWords.eq

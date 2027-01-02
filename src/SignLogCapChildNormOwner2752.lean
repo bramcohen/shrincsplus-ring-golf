@@ -31,7 +31,7 @@ theorem normalizedPrepared
     (choices : Signer.OwnerMenu.Choices t) (ring : RingFields (PathWire.profile p) t)
     (pre : Prefix SignerLog.image g ownerStop (ownerStart boot sa a p veto.val) t n)
     (cost : n + (initial (height p).value.toNat).phi ≤ 700000000) :
-    Prepared g veto (answer g p 0) ((model.root.rootOf g).order 0)
+    Prepared g veto (Alias29.U2752.SignerLog.Scan.OfferWire.answer g p 0) ((model.root.rootOf g).order 0)
       (ownerStart boot sa a p veto.val) := by
   have carry : (t.getMem 0x18f0).toNat = veto.val := by
     rw [seek.ready.saved 0x18f0 (by decide) (by decide) (by decide)]
@@ -49,7 +49,7 @@ theorem normalizedOwner (g : Hash) (tab : Signer.HalfDecode.Table boot)
         let model : Data (height p) g t := ⟨pos,tips,old⟩
         (model.root.rootOf g).Good 0 → ¬ model.root.ovfOf g →
         Signer.OwnerMenu.Choices t → RingFields (PathWire.profile p) t →
-        Prepared g veto (answer g p 0) ((model.root.rootOf g).order 0)
+        Prepared g veto (Alias29.U2752.SignerLog.Scan.OfferWire.answer g p 0) ((model.root.rootOf g).order 0)
           (ownerStart boot sa a p veto.val) := by
   obtain ⟨t,n,seek,inst,pre,cost⟩ := normPrefix g rfl init
   have f := (normControl (normTable tab sa a p veto.val) (normFields boot sa veto.val pick) seek).2
@@ -57,4 +57,6 @@ theorem normalizedOwner (g : Hash) (tab : Signer.HalfDecode.Table boot)
   intro tips old model good ok choices ring
   exact normalizedPrepared tab pick init seek inst model good ok choices ring pre cost
 
+#print axioms normalizedPrepared
+#print axioms normalizedOwner
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed

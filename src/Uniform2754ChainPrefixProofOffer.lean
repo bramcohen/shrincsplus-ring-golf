@@ -1,4 +1,4 @@
-import Uniform2754ChainPrefixProofAggregate
+import Uniform2754ChainPrefixProofPooledCore
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.PooledRows
 open Finset Contacts Batch
 open scoped Classical

@@ -26,9 +26,24 @@ def packetCode (h : Tree) : List (BitVec 32) :=
 private theorem packet_at (h : Tree) : CodeAt image h.callback (packetCode h) := by
   cases h <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block pack1 := symRun {noAlias := true} (packetCode .one) 0x2648#64 18
-shrincs_block pack2 := symRun {noAlias := true} (packetCode .two) 0x2c10#64 18
-shrincs_block pack3 := symRun {noAlias := true} (packetCode .three) 0x316c#64 18
+abbrev pack1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 0xfffffffffffff810#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .srl e1 (.c 19#64))
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := e2, r10 := (.c 0x4000#64), r11 := (.c 64#64), r12 := (.c 0x4040#64) }, [(⟨none, 0x4038#64⟩, (.c 0#64)), (⟨none, 0x4030#64⟩, (.c 0#64)), (⟨none, 0x4028#64⟩, (.reg .x16)), (⟨none, 0x4020#64⟩, (.reg .x15)), (⟨none, 0x4018#64⟩, (.reg .x13)), (⟨none, 0x4010#64⟩, (.reg .x12)), (⟨none, 0x4008#64⟩, e2), (⟨none, 0x4000#64⟩, (.bin .or (.bin .sll (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff820#64))) (.c 12#64)) (.c 0x104#64)))], [.ne ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ ⟨none, 0x4000#64⟩, .valid ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffff820#64⟩ 8]⟩, (.c 0x268c#64), .ecall, 17, 17⟩
+theorem pack1 : (symRun {noAlias := true} (packetCode .one) 0x2648#64 18) = some pack1.res := by rfl
+abbrev pack2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 0xfffffffffffff810#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .srl e1 (.c 28#64))
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := e2, r10 := (.c 0x4000#64), r11 := (.c 64#64), r12 := (.c 0x4040#64) }, [(⟨none, 0x4038#64⟩, (.c 0#64)), (⟨none, 0x4030#64⟩, (.c 0#64)), (⟨none, 0x4028#64⟩, (.reg .x16)), (⟨none, 0x4020#64⟩, (.reg .x15)), (⟨none, 0x4018#64⟩, (.reg .x13)), (⟨none, 0x4010#64⟩, (.reg .x12)), (⟨none, 0x4008#64⟩, e2), (⟨none, 0x4000#64⟩, (.bin .or (.bin .sll (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff828#64))) (.c 12#64)) (.c 0x204#64)))], [.ne ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ ⟨none, 0x4000#64⟩, .valid ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffff828#64⟩ 8]⟩, (.c 0x2c54#64), .ecall, 17, 17⟩
+theorem pack2 : (symRun {noAlias := true} (packetCode .two) 0x2c10#64 18) = some pack2.res := by rfl
+abbrev pack3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 0xfffffffffffff810#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .srl e1 (.c 37#64))
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := e2, r10 := (.c 0x4000#64), r11 := (.c 64#64), r12 := (.c 0x4040#64) }, [(⟨none, 0x4038#64⟩, (.c 0#64)), (⟨none, 0x4030#64⟩, (.c 0#64)), (⟨none, 0x4028#64⟩, (.reg .x16)), (⟨none, 0x4020#64⟩, (.reg .x15)), (⟨none, 0x4018#64⟩, (.reg .x13)), (⟨none, 0x4010#64⟩, (.reg .x12)), (⟨none, 0x4008#64⟩, e2), (⟨none, 0x4000#64⟩, (.bin .or (.bin .sll (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff830#64))) (.c 12#64)) (.c 0x304#64)))], [.ne ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ ⟨none, 0x4000#64⟩, .valid ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffff830#64⟩ 8]⟩, (.c 0x31b0#64), .ecall, 17, 17⟩
+theorem pack3 : (symRun {noAlias := true} (packetCode .three) 0x316c#64 18) = some pack3.res := by rfl
 
 def packed : Tree → Result
   | .one => pack1.res | .two => pack2.res | .three => pack3.res
@@ -97,6 +112,20 @@ theorem Called.packet_run (call : Called h s t) (base : s.getReg .x2 = 0x18d0) :
     · cases h <;> rfl
     · cases h <;> rfl
 
+private theorem packet_frame (h : Tree) (t : MachineState) (p : Word)
+    (away : p.toNat < 0x4000 ∨ 0x4060 ≤ p.toNat) :
+    (packet h t).getMem p = t.getMem p := by
+  apply Result.toState_getMem_frame
+  cases h <;> simp only [packed,pack1.res,pack2.res,pack3.res,List.mem_cons,List.not_mem_nil,or_false] <;>
+    rintro x (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;>
+    simp only [Addr.eval] <;> rintro rfl <;> exact absurd away (by decide)
+
+theorem count_packet (h : Tree) (t : MachineState) :
+    count (packet h t) = count t := by
+  change extractWord32 ((packet h t).getMem 0xb2010) 0 =
+    extractWord32 (t.getMem 0xb2010) 0
+  rw [packet_frame h t _ (by decide)]
+
 private theorem answer_frame (h : Tree) (t : MachineState) (a : BitVec 256) (p : Word)
     (away : p.toNat < 0x4000 ∨ 0x4060 ≤ p.toNat) :
     (answer h t a).getMem p = t.getMem p := by
@@ -106,10 +135,7 @@ private theorem answer_frame (h : Tree) (t : MachineState) (a : BitVec 256) (p :
     MachineState.getMem_setMem_ne (by rintro rfl; exact absurd away (by decide)),
     MachineState.getMem_setMem_ne (by rintro rfl; exact absurd away (by decide)),
     MachineState.getMem_setMem_ne (by rintro rfl; exact absurd away (by decide))]
-  apply Result.toState_getMem_frame
-  cases h <;> simp only [packed,pack1.res,pack2.res,pack3.res,List.mem_cons,List.not_mem_nil,or_false] <;>
-    rintro x (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;>
-    simp only [Addr.eval] <;> rintro rfl <;> exact absurd away (by decide)
+  exact packet_frame h t p away
 
 structure Answered (h : Tree) (s u : MachineState) (a : BitVec 256) : Prop where
   pc : u.pc = h.entry

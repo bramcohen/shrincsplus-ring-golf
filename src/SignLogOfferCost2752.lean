@@ -51,13 +51,14 @@ private theorem ordinary_of_empty (cost : observe image h cut n s = (t,n))
           rw [one] at done
           have tail : observe image h cut n v = (t,n) := by
             apply Prod.ext
-            · have first := congrArg Prod.fst done
-              exact first
+            · have e := congrArg Prod.fst done; exact e
             · have e : 1 + (observe image h cut n v).2 = n+1 := congrArg Prod.snd done
               change (observe image h cut n v).2 = n
               omega
           obtain ⟨c,run⟩ := ih tail empty
           exact ⟨_,.step op act run⟩
+
+#print axioms ordinary_of_empty
 
 theorem recover (path : Prefix image h cut s t n) (trace : TracePrefix h cut s t n []) :
     ∃ c, Steps image s n c t := by

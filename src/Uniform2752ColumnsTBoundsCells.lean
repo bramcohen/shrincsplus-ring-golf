@@ -7,7 +7,7 @@ Statement first.
 * `Reentry.CellDataV.tbounds`: for any `CellDataV k i`, `meanRoot ≤ m`, `∑ⱼ wⱼ · Phi a b Lⱼ 2 ≤ h` and
   `feeRoot ≤ f` give `ScalarCell.TBounds k i m h f` (from `hfeeAt` at `0`, `W/4 = (1/2)²·W`,
   `W = (1/2)⁰·W`, with `CellDataV.lane` and `root_fee_env`).
-* `Columns.readout_<k>_<i>` (33 kernel checks): the three readouts of the Product cell at its checked
+* `Columns.readout_<k>_<i>` (from 33 exact kernel checks including nonzero lanes): the three readouts of the Product cell at its checked
   page are at most `tgt33 k i`.
 * `Columns.tbounds_of_rootCostV`: the 99 `TBounds` statements `hT` of `security_2752_targets`, from the
   NAMED INPUT `rc : ∀ k i, chosen k i → RootCostV k i` (Columns §3, root comparison against the
@@ -75,401 +75,352 @@ def Readout (k : Fin 3) (i : Fin 28) (t : ℚ × ℚ × ℚ) : Prop :=
   (∑ j : Fin (i.val + 1), CellCommon.wRoot (Event.width k) (i.val + 1) j *
       Reentry.Phi (CellCommon.aOf k) (CellCommon.bOf k) (productL k i j) 0) ≤ t.2.2
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_8 :
-  (∑ j : Fin 9, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 9 j * productL ⟨0, by decide⟩ ⟨8, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨8, by decide⟩).1 ∧
-  (∑ j : Fin 9, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 9 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨8, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨8, by decide⟩).2.1 ∧
-  (∑ j : Fin 9, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 9 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨8, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨8, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨8, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+def ExactReadout (k : Fin 3) (i : Fin 28) : Prop :=
+  (∑ j : Fin (i.val + 1), CellCommon.wRoot (Event.width k) (i.val + 1) j *
+      productL k i j 0) = (tgt33 k i).1 ∧
+  (∑ j : Fin (i.val + 1), CellCommon.wRoot (Event.width k) (i.val + 1) j *
+      Reentry.Phi (CellCommon.aOf k) (CellCommon.bOf k) (productL k i j) 2) =
+        (tgt33 k i).2.1 ∧
+  (∑ j : Fin (i.val + 1), CellCommon.wRoot (Event.width k) (i.val + 1) j *
+      Reentry.Phi (CellCommon.aOf k) (CellCommon.bOf k) (productL k i j) 0) =
+        (tgt33 k i).2.2 ∧
+  productL k i ⟨0, Nat.zero_lt_succ _⟩ 0 ≠ 0
 
-theorem readout_0_8 : Readout ⟨0, by decide⟩ ⟨8, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨8, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+theorem ExactReadout.bound {k : Fin 3} {i : Fin 28} (h : ExactReadout k i) :
+    Readout k i (tgt33 k i) :=
+  ⟨le_of_eq h.1, le_of_eq h.2.1, le_of_eq h.2.2.1⟩
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_9 :
-  (∑ j : Fin 10, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 10 j * productL ⟨0, by decide⟩ ⟨9, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨9, by decide⟩).1 ∧
-  (∑ j : Fin 10, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 10 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨9, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨9, by decide⟩).2.1 ∧
-  (∑ j : Fin 10, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 10 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨9, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨9, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨9, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+#print axioms ExactReadout.bound
 
-theorem readout_0_9 : Readout ⟨0, by decide⟩ ⟨9, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨9, by decide⟩) := by
-  unfold Readout
+theorem readoutEq_0_8 : ExactReadout ⟨0, by decide⟩ ⟨8, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_10 :
-  (∑ j : Fin 11, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 11 j * productL ⟨0, by decide⟩ ⟨10, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨10, by decide⟩).1 ∧
-  (∑ j : Fin 11, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 11 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨10, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨10, by decide⟩).2.1 ∧
-  (∑ j : Fin 11, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 11 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨10, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨10, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨10, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+theorem readout_0_8 : Readout ⟨0, by decide⟩ ⟨8, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨8, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_8
 
-theorem readout_0_10 : Readout ⟨0, by decide⟩ ⟨10, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨10, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+#print axioms readoutEq_0_8
+#print axioms readout_0_8
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_11 :
-  (∑ j : Fin 12, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 12 j * productL ⟨0, by decide⟩ ⟨11, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨11, by decide⟩).1 ∧
-  (∑ j : Fin 12, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 12 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨11, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨11, by decide⟩).2.1 ∧
-  (∑ j : Fin 12, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 12 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨11, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨11, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨11, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+theorem readoutEq_0_9 : ExactReadout ⟨0, by decide⟩ ⟨9, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-theorem readout_0_11 : Readout ⟨0, by decide⟩ ⟨11, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨11, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+theorem readout_0_9 : Readout ⟨0, by decide⟩ ⟨9, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨9, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_9
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_12 :
-  (∑ j : Fin 13, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 13 j * productL ⟨0, by decide⟩ ⟨12, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨12, by decide⟩).1 ∧
-  (∑ j : Fin 13, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 13 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨12, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨12, by decide⟩).2.1 ∧
-  (∑ j : Fin 13, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 13 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨12, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨12, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨12, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+#print axioms readoutEq_0_9
+#print axioms readout_0_9
 
-theorem readout_0_12 : Readout ⟨0, by decide⟩ ⟨12, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨12, by decide⟩) := by
-  unfold Readout
+theorem readoutEq_0_10 : ExactReadout ⟨0, by decide⟩ ⟨10, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_13 :
-  (∑ j : Fin 14, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 14 j * productL ⟨0, by decide⟩ ⟨13, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨13, by decide⟩).1 ∧
-  (∑ j : Fin 14, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 14 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨13, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨13, by decide⟩).2.1 ∧
-  (∑ j : Fin 14, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 14 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨13, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨13, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨13, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+theorem readout_0_10 : Readout ⟨0, by decide⟩ ⟨10, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨10, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_10
 
-theorem readout_0_13 : Readout ⟨0, by decide⟩ ⟨13, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨13, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+#print axioms readoutEq_0_10
+#print axioms readout_0_10
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_14 :
-  (∑ j : Fin 15, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 15 j * productL ⟨0, by decide⟩ ⟨14, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨14, by decide⟩).1 ∧
-  (∑ j : Fin 15, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 15 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨14, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨14, by decide⟩).2.1 ∧
-  (∑ j : Fin 15, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 15 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨14, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨14, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨14, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+theorem readoutEq_0_11 : ExactReadout ⟨0, by decide⟩ ⟨11, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-theorem readout_0_14 : Readout ⟨0, by decide⟩ ⟨14, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨14, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+theorem readout_0_11 : Readout ⟨0, by decide⟩ ⟨11, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨11, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_11
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_15 :
-  (∑ j : Fin 16, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 16 j * productL ⟨0, by decide⟩ ⟨15, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨15, by decide⟩).1 ∧
-  (∑ j : Fin 16, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 16 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨15, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨15, by decide⟩).2.1 ∧
-  (∑ j : Fin 16, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 16 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨15, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨15, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨15, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+#print axioms readoutEq_0_11
+#print axioms readout_0_11
 
-theorem readout_0_15 : Readout ⟨0, by decide⟩ ⟨15, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨15, by decide⟩) := by
-  unfold Readout
+theorem readoutEq_0_12 : ExactReadout ⟨0, by decide⟩ ⟨12, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_16 :
-  (∑ j : Fin 17, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 17 j * productL ⟨0, by decide⟩ ⟨16, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨16, by decide⟩).1 ∧
-  (∑ j : Fin 17, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 17 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨16, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨16, by decide⟩).2.1 ∧
-  (∑ j : Fin 17, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 17 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨16, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨16, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨16, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+theorem readout_0_12 : Readout ⟨0, by decide⟩ ⟨12, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨12, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_12
 
-theorem readout_0_16 : Readout ⟨0, by decide⟩ ⟨16, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨16, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+#print axioms readoutEq_0_12
+#print axioms readout_0_12
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_17 :
-  (∑ j : Fin 18, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 18 j * productL ⟨0, by decide⟩ ⟨17, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨17, by decide⟩).1 ∧
-  (∑ j : Fin 18, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 18 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨17, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨17, by decide⟩).2.1 ∧
-  (∑ j : Fin 18, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 18 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨17, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨17, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨17, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+theorem readoutEq_0_13 : ExactReadout ⟨0, by decide⟩ ⟨13, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-theorem readout_0_17 : Readout ⟨0, by decide⟩ ⟨17, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨17, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+theorem readout_0_13 : Readout ⟨0, by decide⟩ ⟨13, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨13, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_13
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_18 :
-  (∑ j : Fin 19, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 19 j * productL ⟨0, by decide⟩ ⟨18, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨18, by decide⟩).1 ∧
-  (∑ j : Fin 19, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 19 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨18, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨18, by decide⟩).2.1 ∧
-  (∑ j : Fin 19, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 19 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨18, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨18, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨18, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+#print axioms readoutEq_0_13
+#print axioms readout_0_13
 
-theorem readout_0_18 : Readout ⟨0, by decide⟩ ⟨18, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨18, by decide⟩) := by
-  unfold Readout
+theorem readoutEq_0_14 : ExactReadout ⟨0, by decide⟩ ⟨14, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_19 :
-  (∑ j : Fin 20, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 20 j * productL ⟨0, by decide⟩ ⟨19, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨19, by decide⟩).1 ∧
-  (∑ j : Fin 20, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 20 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨19, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨19, by decide⟩).2.1 ∧
-  (∑ j : Fin 20, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 20 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨19, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨19, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨19, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+theorem readout_0_14 : Readout ⟨0, by decide⟩ ⟨14, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨14, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_14
 
-theorem readout_0_19 : Readout ⟨0, by decide⟩ ⟨19, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨19, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+#print axioms readoutEq_0_14
+#print axioms readout_0_14
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_20 :
-  (∑ j : Fin 21, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 21 j * productL ⟨0, by decide⟩ ⟨20, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨20, by decide⟩).1 ∧
-  (∑ j : Fin 21, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 21 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨20, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨20, by decide⟩).2.1 ∧
-  (∑ j : Fin 21, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 21 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨20, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨20, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨20, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+theorem readoutEq_0_15 : ExactReadout ⟨0, by decide⟩ ⟨15, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-theorem readout_0_20 : Readout ⟨0, by decide⟩ ⟨20, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨20, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+theorem readout_0_15 : Readout ⟨0, by decide⟩ ⟨15, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨15, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_15
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_21 :
-  (∑ j : Fin 22, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 22 j * productL ⟨0, by decide⟩ ⟨21, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨21, by decide⟩).1 ∧
-  (∑ j : Fin 22, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 22 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨21, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨21, by decide⟩).2.1 ∧
-  (∑ j : Fin 22, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 22 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨21, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨21, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨21, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+#print axioms readoutEq_0_15
+#print axioms readout_0_15
 
-theorem readout_0_21 : Readout ⟨0, by decide⟩ ⟨21, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨21, by decide⟩) := by
-  unfold Readout
+theorem readoutEq_0_16 : ExactReadout ⟨0, by decide⟩ ⟨16, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_22 :
-  (∑ j : Fin 23, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 23 j * productL ⟨0, by decide⟩ ⟨22, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨22, by decide⟩).1 ∧
-  (∑ j : Fin 23, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 23 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨22, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨22, by decide⟩).2.1 ∧
-  (∑ j : Fin 23, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 23 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨22, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨22, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨22, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+theorem readout_0_16 : Readout ⟨0, by decide⟩ ⟨16, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨16, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_16
 
-theorem readout_0_22 : Readout ⟨0, by decide⟩ ⟨22, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨22, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+#print axioms readoutEq_0_16
+#print axioms readout_0_16
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_23 :
-  (∑ j : Fin 24, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 24 j * productL ⟨0, by decide⟩ ⟨23, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨23, by decide⟩).1 ∧
-  (∑ j : Fin 24, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 24 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨23, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨23, by decide⟩).2.1 ∧
-  (∑ j : Fin 24, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 24 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨23, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨23, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨23, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+theorem readoutEq_0_17 : ExactReadout ⟨0, by decide⟩ ⟨17, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-theorem readout_0_23 : Readout ⟨0, by decide⟩ ⟨23, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨23, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+theorem readout_0_17 : Readout ⟨0, by decide⟩ ⟨17, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨17, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_17
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_24 :
-  (∑ j : Fin 25, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 25 j * productL ⟨0, by decide⟩ ⟨24, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨24, by decide⟩).1 ∧
-  (∑ j : Fin 25, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 25 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨24, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨24, by decide⟩).2.1 ∧
-  (∑ j : Fin 25, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 25 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨24, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨24, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨24, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+#print axioms readoutEq_0_17
+#print axioms readout_0_17
 
-theorem readout_0_24 : Readout ⟨0, by decide⟩ ⟨24, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨24, by decide⟩) := by
-  unfold Readout
+theorem readoutEq_0_18 : ExactReadout ⟨0, by decide⟩ ⟨18, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_25 :
-  (∑ j : Fin 26, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 26 j * productL ⟨0, by decide⟩ ⟨25, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨25, by decide⟩).1 ∧
-  (∑ j : Fin 26, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 26 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨25, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨25, by decide⟩).2.1 ∧
-  (∑ j : Fin 26, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 26 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨25, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨25, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨25, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+theorem readout_0_18 : Readout ⟨0, by decide⟩ ⟨18, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨18, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_18
 
-theorem readout_0_25 : Readout ⟨0, by decide⟩ ⟨25, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨25, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+#print axioms readoutEq_0_18
+#print axioms readout_0_18
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_0_26 :
-  (∑ j : Fin 27, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 27 j * productL ⟨0, by decide⟩ ⟨26, by decide⟩ j 0) = (tgt33 ⟨0, by decide⟩ ⟨26, by decide⟩).1 ∧
-  (∑ j : Fin 27, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 27 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨26, by decide⟩ j) 2) = (tgt33 ⟨0, by decide⟩ ⟨26, by decide⟩).2.1 ∧
-  (∑ j : Fin 27, CellCommon.wRoot (Event.width ⟨0, by decide⟩) 27 j * Reentry.Phi (CellCommon.aOf ⟨0, by decide⟩) (CellCommon.bOf ⟨0, by decide⟩) (productL ⟨0, by decide⟩ ⟨26, by decide⟩ j) 0) = (tgt33 ⟨0, by decide⟩ ⟨26, by decide⟩).2.2 ∧
-  productL ⟨0, by decide⟩ ⟨26, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+theorem readoutEq_0_19 : ExactReadout ⟨0, by decide⟩ ⟨19, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-theorem readout_0_26 : Readout ⟨0, by decide⟩ ⟨26, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨26, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+theorem readout_0_19 : Readout ⟨0, by decide⟩ ⟨19, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨19, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_19
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_1_11 :
-  (∑ j : Fin 12, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 12 j * productL ⟨1, by decide⟩ ⟨11, by decide⟩ j 0) = (tgt33 ⟨1, by decide⟩ ⟨11, by decide⟩).1 ∧
-  (∑ j : Fin 12, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 12 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨11, by decide⟩ j) 2) = (tgt33 ⟨1, by decide⟩ ⟨11, by decide⟩).2.1 ∧
-  (∑ j : Fin 12, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 12 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨11, by decide⟩ j) 0) = (tgt33 ⟨1, by decide⟩ ⟨11, by decide⟩).2.2 ∧
-  productL ⟨1, by decide⟩ ⟨11, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+#print axioms readoutEq_0_19
+#print axioms readout_0_19
 
-theorem readout_1_11 : Readout ⟨1, by decide⟩ ⟨11, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨11, by decide⟩) := by
-  unfold Readout
+theorem readoutEq_0_20 : ExactReadout ⟨0, by decide⟩ ⟨20, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_1_12 :
-  (∑ j : Fin 13, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 13 j * productL ⟨1, by decide⟩ ⟨12, by decide⟩ j 0) = (tgt33 ⟨1, by decide⟩ ⟨12, by decide⟩).1 ∧
-  (∑ j : Fin 13, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 13 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨12, by decide⟩ j) 2) = (tgt33 ⟨1, by decide⟩ ⟨12, by decide⟩).2.1 ∧
-  (∑ j : Fin 13, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 13 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨12, by decide⟩ j) 0) = (tgt33 ⟨1, by decide⟩ ⟨12, by decide⟩).2.2 ∧
-  productL ⟨1, by decide⟩ ⟨12, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+theorem readout_0_20 : Readout ⟨0, by decide⟩ ⟨20, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨20, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_20
 
-theorem readout_1_12 : Readout ⟨1, by decide⟩ ⟨12, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨12, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+#print axioms readoutEq_0_20
+#print axioms readout_0_20
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_1_13 :
-  (∑ j : Fin 14, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 14 j * productL ⟨1, by decide⟩ ⟨13, by decide⟩ j 0) = (tgt33 ⟨1, by decide⟩ ⟨13, by decide⟩).1 ∧
-  (∑ j : Fin 14, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 14 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨13, by decide⟩ j) 2) = (tgt33 ⟨1, by decide⟩ ⟨13, by decide⟩).2.1 ∧
-  (∑ j : Fin 14, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 14 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨13, by decide⟩ j) 0) = (tgt33 ⟨1, by decide⟩ ⟨13, by decide⟩).2.2 ∧
-  productL ⟨1, by decide⟩ ⟨13, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+theorem readoutEq_0_21 : ExactReadout ⟨0, by decide⟩ ⟨21, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-theorem readout_1_13 : Readout ⟨1, by decide⟩ ⟨13, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨13, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+theorem readout_0_21 : Readout ⟨0, by decide⟩ ⟨21, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨21, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_21
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_1_14 :
-  (∑ j : Fin 15, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 15 j * productL ⟨1, by decide⟩ ⟨14, by decide⟩ j 0) = (tgt33 ⟨1, by decide⟩ ⟨14, by decide⟩).1 ∧
-  (∑ j : Fin 15, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 15 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨14, by decide⟩ j) 2) = (tgt33 ⟨1, by decide⟩ ⟨14, by decide⟩).2.1 ∧
-  (∑ j : Fin 15, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 15 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨14, by decide⟩ j) 0) = (tgt33 ⟨1, by decide⟩ ⟨14, by decide⟩).2.2 ∧
-  productL ⟨1, by decide⟩ ⟨14, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+#print axioms readoutEq_0_21
+#print axioms readout_0_21
 
-theorem readout_1_14 : Readout ⟨1, by decide⟩ ⟨14, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨14, by decide⟩) := by
-  unfold Readout
+theorem readoutEq_0_22 : ExactReadout ⟨0, by decide⟩ ⟨22, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_1_15 :
-  (∑ j : Fin 16, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 16 j * productL ⟨1, by decide⟩ ⟨15, by decide⟩ j 0) = (tgt33 ⟨1, by decide⟩ ⟨15, by decide⟩).1 ∧
-  (∑ j : Fin 16, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 16 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨15, by decide⟩ j) 2) = (tgt33 ⟨1, by decide⟩ ⟨15, by decide⟩).2.1 ∧
-  (∑ j : Fin 16, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 16 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨15, by decide⟩ j) 0) = (tgt33 ⟨1, by decide⟩ ⟨15, by decide⟩).2.2 ∧
-  productL ⟨1, by decide⟩ ⟨15, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
-  decide +kernel
+theorem readout_0_22 : Readout ⟨0, by decide⟩ ⟨22, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨22, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_22
 
-theorem readout_1_15 : Readout ⟨1, by decide⟩ ⟨15, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨15, by decide⟩) := by
-  unfold Readout
-  decide +kernel
+#print axioms readoutEq_0_22
+#print axioms readout_0_22
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_1_16 :
-  (∑ j : Fin 17, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 17 j * productL ⟨1, by decide⟩ ⟨16, by decide⟩ j 0) = (tgt33 ⟨1, by decide⟩ ⟨16, by decide⟩).1 ∧
-  (∑ j : Fin 17, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 17 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨16, by decide⟩ j) 2) = (tgt33 ⟨1, by decide⟩ ⟨16, by decide⟩).2.1 ∧
-  (∑ j : Fin 17, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 17 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨16, by decide⟩ j) 0) = (tgt33 ⟨1, by decide⟩ ⟨16, by decide⟩).2.2 ∧
-  productL ⟨1, by decide⟩ ⟨16, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+theorem readoutEq_0_23 : ExactReadout ⟨0, by decide⟩ ⟨23, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
+
+theorem readout_0_23 : Readout ⟨0, by decide⟩ ⟨23, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨23, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_23
 
-theorem readout_1_16 : Readout ⟨1, by decide⟩ ⟨16, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨16, by decide⟩) := by
-  unfold Readout
+#print axioms readoutEq_0_23
+#print axioms readout_0_23
+
+theorem readoutEq_0_24 : ExactReadout ⟨0, by decide⟩ ⟨24, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
+
+theorem readout_0_24 : Readout ⟨0, by decide⟩ ⟨24, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨24, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_24
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_1_17 :
-  (∑ j : Fin 18, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 18 j * productL ⟨1, by decide⟩ ⟨17, by decide⟩ j 0) = (tgt33 ⟨1, by decide⟩ ⟨17, by decide⟩).1 ∧
-  (∑ j : Fin 18, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 18 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨17, by decide⟩ j) 2) = (tgt33 ⟨1, by decide⟩ ⟨17, by decide⟩).2.1 ∧
-  (∑ j : Fin 18, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 18 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨17, by decide⟩ j) 0) = (tgt33 ⟨1, by decide⟩ ⟨17, by decide⟩).2.2 ∧
-  productL ⟨1, by decide⟩ ⟨17, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+#print axioms readoutEq_0_24
+#print axioms readout_0_24
+
+theorem readoutEq_0_25 : ExactReadout ⟨0, by decide⟩ ⟨25, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
+
+theorem readout_0_25 : Readout ⟨0, by decide⟩ ⟨25, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨25, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_25
 
-theorem readout_1_17 : Readout ⟨1, by decide⟩ ⟨17, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨17, by decide⟩) := by
-  unfold Readout
+#print axioms readoutEq_0_25
+#print axioms readout_0_25
+
+theorem readoutEq_0_26 : ExactReadout ⟨0, by decide⟩ ⟨26, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
+
+theorem readout_0_26 : Readout ⟨0, by decide⟩ ⟨26, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨26, by decide⟩) :=
+  ExactReadout.bound readoutEq_0_26
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_1_18 :
-  (∑ j : Fin 19, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 19 j * productL ⟨1, by decide⟩ ⟨18, by decide⟩ j 0) = (tgt33 ⟨1, by decide⟩ ⟨18, by decide⟩).1 ∧
-  (∑ j : Fin 19, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 19 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨18, by decide⟩ j) 2) = (tgt33 ⟨1, by decide⟩ ⟨18, by decide⟩).2.1 ∧
-  (∑ j : Fin 19, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 19 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨18, by decide⟩ j) 0) = (tgt33 ⟨1, by decide⟩ ⟨18, by decide⟩).2.2 ∧
-  productL ⟨1, by decide⟩ ⟨18, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+#print axioms readoutEq_0_26
+#print axioms readout_0_26
+
+theorem readoutEq_1_11 : ExactReadout ⟨1, by decide⟩ ⟨11, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
+
+theorem readout_1_11 : Readout ⟨1, by decide⟩ ⟨11, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨11, by decide⟩) :=
+  ExactReadout.bound readoutEq_1_11
 
-theorem readout_1_18 : Readout ⟨1, by decide⟩ ⟨18, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨18, by decide⟩) := by
-  unfold Readout
+#print axioms readoutEq_1_11
+#print axioms readout_1_11
+
+theorem readoutEq_1_12 : ExactReadout ⟨1, by decide⟩ ⟨12, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
+
+theorem readout_1_12 : Readout ⟨1, by decide⟩ ⟨12, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨12, by decide⟩) :=
+  ExactReadout.bound readoutEq_1_12
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_1_19 :
-  (∑ j : Fin 20, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 20 j * productL ⟨1, by decide⟩ ⟨19, by decide⟩ j 0) = (tgt33 ⟨1, by decide⟩ ⟨19, by decide⟩).1 ∧
-  (∑ j : Fin 20, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 20 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨19, by decide⟩ j) 2) = (tgt33 ⟨1, by decide⟩ ⟨19, by decide⟩).2.1 ∧
-  (∑ j : Fin 20, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 20 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨19, by decide⟩ j) 0) = (tgt33 ⟨1, by decide⟩ ⟨19, by decide⟩).2.2 ∧
-  productL ⟨1, by decide⟩ ⟨19, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+#print axioms readoutEq_1_12
+#print axioms readout_1_12
+
+theorem readoutEq_1_13 : ExactReadout ⟨1, by decide⟩ ⟨13, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
+
+theorem readout_1_13 : Readout ⟨1, by decide⟩ ⟨13, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨13, by decide⟩) :=
+  ExactReadout.bound readoutEq_1_13
 
-theorem readout_1_19 : Readout ⟨1, by decide⟩ ⟨19, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨19, by decide⟩) := by
-  unfold Readout
+#print axioms readoutEq_1_13
+#print axioms readout_1_13
+
+theorem readoutEq_1_14 : ExactReadout ⟨1, by decide⟩ ⟨14, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
+
+theorem readout_1_14 : Readout ⟨1, by decide⟩ ⟨14, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨14, by decide⟩) :=
+  ExactReadout.bound readoutEq_1_14
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_1_20 :
-  (∑ j : Fin 21, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 21 j * productL ⟨1, by decide⟩ ⟨20, by decide⟩ j 0) = (tgt33 ⟨1, by decide⟩ ⟨20, by decide⟩).1 ∧
-  (∑ j : Fin 21, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 21 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨20, by decide⟩ j) 2) = (tgt33 ⟨1, by decide⟩ ⟨20, by decide⟩).2.1 ∧
-  (∑ j : Fin 21, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 21 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨20, by decide⟩ j) 0) = (tgt33 ⟨1, by decide⟩ ⟨20, by decide⟩).2.2 ∧
-  productL ⟨1, by decide⟩ ⟨20, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+#print axioms readoutEq_1_14
+#print axioms readout_1_14
+
+theorem readoutEq_1_15 : ExactReadout ⟨1, by decide⟩ ⟨15, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
+
+theorem readout_1_15 : Readout ⟨1, by decide⟩ ⟨15, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨15, by decide⟩) :=
+  ExactReadout.bound readoutEq_1_15
+
+#print axioms readoutEq_1_15
+#print axioms readout_1_15
 
-theorem readout_1_20 : Readout ⟨1, by decide⟩ ⟨20, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨20, by decide⟩) := by
-  unfold Readout
+theorem readoutEq_1_16 : ExactReadout ⟨1, by decide⟩ ⟨16, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_1_21 :
-  (∑ j : Fin 22, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 22 j * productL ⟨1, by decide⟩ ⟨21, by decide⟩ j 0) = (tgt33 ⟨1, by decide⟩ ⟨21, by decide⟩).1 ∧
-  (∑ j : Fin 22, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 22 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨21, by decide⟩ j) 2) = (tgt33 ⟨1, by decide⟩ ⟨21, by decide⟩).2.1 ∧
-  (∑ j : Fin 22, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 22 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨21, by decide⟩ j) 0) = (tgt33 ⟨1, by decide⟩ ⟨21, by decide⟩).2.2 ∧
-  productL ⟨1, by decide⟩ ⟨21, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+theorem readout_1_16 : Readout ⟨1, by decide⟩ ⟨16, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨16, by decide⟩) :=
+  ExactReadout.bound readoutEq_1_16
+
+#print axioms readoutEq_1_16
+#print axioms readout_1_16
+
+theorem readoutEq_1_17 : ExactReadout ⟨1, by decide⟩ ⟨17, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
+
+theorem readout_1_17 : Readout ⟨1, by decide⟩ ⟨17, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨17, by decide⟩) :=
+  ExactReadout.bound readoutEq_1_17
+
+#print axioms readoutEq_1_17
+#print axioms readout_1_17
 
-theorem readout_1_21 : Readout ⟨1, by decide⟩ ⟨21, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨21, by decide⟩) := by
-  unfold Readout
+theorem readoutEq_1_18 : ExactReadout ⟨1, by decide⟩ ⟨18, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_1_22 :
-  (∑ j : Fin 23, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 23 j * productL ⟨1, by decide⟩ ⟨22, by decide⟩ j 0) = (tgt33 ⟨1, by decide⟩ ⟨22, by decide⟩).1 ∧
-  (∑ j : Fin 23, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 23 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨22, by decide⟩ j) 2) = (tgt33 ⟨1, by decide⟩ ⟨22, by decide⟩).2.1 ∧
-  (∑ j : Fin 23, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 23 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨22, by decide⟩ j) 0) = (tgt33 ⟨1, by decide⟩ ⟨22, by decide⟩).2.2 ∧
-  productL ⟨1, by decide⟩ ⟨22, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+theorem readout_1_18 : Readout ⟨1, by decide⟩ ⟨18, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨18, by decide⟩) :=
+  ExactReadout.bound readoutEq_1_18
+
+#print axioms readoutEq_1_18
+#print axioms readout_1_18
+
+theorem readoutEq_1_19 : ExactReadout ⟨1, by decide⟩ ⟨19, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
 
-theorem readout_1_22 : Readout ⟨1, by decide⟩ ⟨22, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨22, by decide⟩) := by
-  unfold Readout
+theorem readout_1_19 : Readout ⟨1, by decide⟩ ⟨19, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨19, by decide⟩) :=
+  ExactReadout.bound readoutEq_1_19
+
+#print axioms readoutEq_1_19
+#print axioms readout_1_19
+
+theorem readoutEq_1_20 : ExactReadout ⟨1, by decide⟩ ⟨20, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
+
+theorem readout_1_20 : Readout ⟨1, by decide⟩ ⟨20, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨20, by decide⟩) :=
+  ExactReadout.bound readoutEq_1_20
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_1_23 :
-  (∑ j : Fin 24, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 24 j * productL ⟨1, by decide⟩ ⟨23, by decide⟩ j 0) = (tgt33 ⟨1, by decide⟩ ⟨23, by decide⟩).1 ∧
-  (∑ j : Fin 24, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 24 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨23, by decide⟩ j) 2) = (tgt33 ⟨1, by decide⟩ ⟨23, by decide⟩).2.1 ∧
-  (∑ j : Fin 24, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 24 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨23, by decide⟩ j) 0) = (tgt33 ⟨1, by decide⟩ ⟨23, by decide⟩).2.2 ∧
-  productL ⟨1, by decide⟩ ⟨23, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+#print axioms readoutEq_1_20
+#print axioms readout_1_20
+
+theorem readoutEq_1_21 : ExactReadout ⟨1, by decide⟩ ⟨21, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
+
+theorem readout_1_21 : Readout ⟨1, by decide⟩ ⟨21, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨21, by decide⟩) :=
+  ExactReadout.bound readoutEq_1_21
 
-theorem readout_1_23 : Readout ⟨1, by decide⟩ ⟨23, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨23, by decide⟩) := by
-  unfold Readout
+#print axioms readoutEq_1_21
+#print axioms readout_1_21
+
+theorem readoutEq_1_22 : ExactReadout ⟨1, by decide⟩ ⟨22, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
+
+theorem readout_1_22 : Readout ⟨1, by decide⟩ ⟨22, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨22, by decide⟩) :=
+  ExactReadout.bound readoutEq_1_22
 
-/-- Non-vacuity: the three readouts EQUAL `tgt33` and the first root lane is nonzero. -/
-theorem readoutEq_1_24 :
-  (∑ j : Fin 25, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 25 j * productL ⟨1, by decide⟩ ⟨24, by decide⟩ j 0) = (tgt33 ⟨1, by decide⟩ ⟨24, by decide⟩).1 ∧
-  (∑ j : Fin 25, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 25 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨24, by decide⟩ j) 2) = (tgt33 ⟨1, by decide⟩ ⟨24, by decide⟩).2.1 ∧
-  (∑ j : Fin 25, CellCommon.wRoot (Event.width ⟨1, by decide⟩) 25 j * Reentry.Phi (CellCommon.aOf ⟨1, by decide⟩) (CellCommon.bOf ⟨1, by decide⟩) (productL ⟨1, by decide⟩ ⟨24, by decide⟩ j) 0) = (tgt33 ⟨1, by decide⟩ ⟨24, by decide⟩).2.2 ∧
-  productL ⟨1, by decide⟩ ⟨24, by decide⟩ ⟨0, by decide⟩ 0 ≠ 0 := by
+#print axioms readoutEq_1_22
+#print axioms readout_1_22
+
+theorem readoutEq_1_23 : ExactReadout ⟨1, by decide⟩ ⟨23, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
+
+theorem readout_1_23 : Readout ⟨1, by decide⟩ ⟨23, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨23, by decide⟩) :=
+  ExactReadout.bound readoutEq_1_23
 
-theorem readout_1_24 : Readout ⟨1, by decide⟩ ⟨24, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨24, by decide⟩) := by
-  unfold Readout
+#print axioms readoutEq_1_23
+#print axioms readout_1_23
+
+theorem readoutEq_1_24 : ExactReadout ⟨1, by decide⟩ ⟨24, by decide⟩ := by
+  unfold ExactReadout
   decide +kernel
+
+theorem readout_1_24 : Readout ⟨1, by decide⟩ ⟨24, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨24, by decide⟩) :=
+  ExactReadout.bound readoutEq_1_24
+
+#print axioms readoutEq_1_24
+#print axioms readout_1_24
 
 theorem readout (k : Fin 3) (i : Fin 28) (h : chosen k i) : Readout k i (tgt33 k i) := by
   rcases k with ⟨kv, hk⟩
@@ -522,7 +473,6 @@ theorem tbounds_of_rootCostV (rc : ∀ k i, chosen k i → RootCostV k i) :
   (productCellDataVV2 k i (chosen_not_aligned h) (rc k i h)).tbounds r.1 r.2.1 r.2.2
 
 #print axioms readout
-#print axioms readoutEq_0_8
 #print axioms tbounds_of_rootCostV
 end
 end Uniform2754.ChainDetailed.Product.Columns

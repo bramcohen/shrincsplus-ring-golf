@@ -72,7 +72,10 @@ private theorem nextStep (h : Site b i) (pc : s.pc = loc b (i+58))
     show loc b 0 = b from BitVec.add_zero b,
     show loc b (i+58)+4 = loc b (i+59) from shift 1]
 
-shrincs_block saveEnd := symRun {} ((TopTwins.code.drop 11).take 2) 4096 2
+abbrev saveEnd.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x8) (.c 32#64))
+  ⟨⟨{ RegFile.init with r16 := e0 }, [(⟨(some (.reg .x4)), 0#64⟩, (.bin (.st .w 4) (.ld (.reg .x4)) e0))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 4#64⟩ 4]⟩, (.c 0x1008#64), .fuel, 2, 2⟩
+theorem saveEnd : (symRun {} ((TopTwins.code.drop 11).take 2) 4096 2) = some saveEnd.res := by rfl
 
 structure Written (b : Word) (i : Nat) (s t : MachineState) : Prop where
   pc : t.pc = destination b i (s.getReg .x7)

@@ -88,6 +88,9 @@ theorem finish_run (pc : s.pc = front h) (ctrl : s.getReg .x3 = 0x100000)
       rcases hx with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide
     rw [← saved]
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hx
+    have free : x ∉ LogHeads.changed := by
+      rcases hx with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide
+    refine Eq.trans ?_ (regs x free)
     rcases hx with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> cases h <;> rfl
   refine ⟨t,(first.trans middle).trans last,?_,?_,?_,cleared,inv.after_clear cleared⟩
   · refine ⟨?_,(same .x3 (by decide)).trans ?_,(same .x4 (by decide)).trans ?_,

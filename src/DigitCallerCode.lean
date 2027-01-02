@@ -61,8 +61,13 @@ private theorem access {a : Nat} (aligned : a % 8 = 0) (fits : a + 8 ≤ MEMORY_
     rw [bv_ofNat_toNat_of_lt (by omega)]
     assumption
 
-shrincs_block readRun := symRun {} ((code.drop 1).take 2) 4096#64 2
-shrincs_block saveRun := symRun {} ((code.drop 16).take 5) 4096#64 5
+abbrev readRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r8 := (.ld (.reg .x19)), r16 := (.ld (.bin .add (.reg .x19) (.c 8#64))) }, [], [.valid ⟨(some (.reg .x19)), 8#64⟩ 8, .valid ⟨(some (.reg .x19)), 0#64⟩ 8]⟩, (.c 0x1008#64), .fuel, 2, 2⟩
+theorem readRun : (symRun {} ((code.drop 1).take 2) 4096#64 2) = some readRun.res := by rfl
+abbrev saveRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x21) (.c 0xffffffffffffffff#64))
+  ⟨⟨{ RegFile.init with r19 := (.bin .add (.reg .x19) (.c 16#64)), r20 := (.bin .add (.reg .x20) (.c 8#64)), r21 := e0 }, [(⟨(some (.reg .x20)), 0#64⟩, (.reg .x18))], [.valid ⟨(some (.reg .x20)), 0#64⟩ 8]⟩, (.ite .ne e0 (.c 0#64) (.c 0xfc4#64) (.c 0x1014#64)), .branch, 5, 5⟩
+theorem saveRun : (symRun {} ((code.drop 16).take 5) 4096#64 5) = some saveRun.res := by rfl
 
 theorem read (hc : CodeAt im pc code) (here : s.pc = pc + 4#64)
     (ptr : s.getReg .x19 = BitVec.ofNat 64 desc)

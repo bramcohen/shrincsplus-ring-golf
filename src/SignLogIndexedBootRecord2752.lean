@@ -1,5 +1,6 @@
 import SignLogCapBootFront2752
 import SignTopTokens
+import SignSelectedSetup
 
 /-! See docs/reduction/SignLogIndexedBootProof2752.md. -/
 namespace Alias29.U2752.LogCap
@@ -20,6 +21,7 @@ structure BootFrame (entry tree : MachineState) (h : Hash) (p : Node × Node)
   saved : Saved entry h s
   table : Alias29.Images.Hot.Table s
   tokens : Stored s p
+  identity : chosenPair tree = p
   path : SavedPath.Data tree s
   high : ∀ x : Word, 0xff6000 ≤ x.toNat → s.getMem x = entry.getMem x
   seed : ∀ x : Word, x = 16 ∨ x = 24 → s.getMem x = entry.getMem x

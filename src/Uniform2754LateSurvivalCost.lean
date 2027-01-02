@@ -13,7 +13,7 @@ holds an extra with `|d| ≠ 2` and 2 otherwise, and
   `cost = (∏ i ∈ R, priorFee (d i)) / ∏ β ∈ blocks with an extra, blockFee β`   (`cost_eq`).
 
 The cost therefore factors over the 4-date blocks of release dates, which is what lets the block
-kernel carry it one window at a time.  No `sorry`.
+kernel carry it one window at a time.  Complete proof.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 open Contacts Batch Finset Return.OrbitBill

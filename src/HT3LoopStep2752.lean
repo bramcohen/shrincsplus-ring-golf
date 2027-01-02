@@ -16,6 +16,10 @@ set_option maxHeartbeats 1400000
 variable {im : Image} {b : Word} {s t : MachineState} {g : Layout}
 variable {p m n i j : Nat} {xs : Items}
 
+/-- Equality at the actual issue site. See SignLogRetainedBatchTrace2752.md. -/
+def SameLabels (t : MachineState) : Prop :=
+  TopCombine.read t (t.getReg .x17 + 24) = TopCombine.read t (t.getReg .x18 + 24)
+
 inductive Branch (b : Word) (g : Layout) (p m n : Nat) (xs : Items) (i j : Nat)
     (t : MachineState) : Items → Prop where
   | again {ys : Items} {i' j' : Nat} (here : t.pc = loc b 324)
@@ -25,7 +29,7 @@ inductive Branch (b : Word) (g : Layout) (p m n : Nat) (xs : Items) (i j : Nat)
       (fields : Fields g p m n t) :
       Branch b g p m n xs i j t ys
   | request (here : t.pc = loc b 240) (pair : TopHash.PairReady t)
-      (live : Live g p m n t xs i (j+1)) (right : j < g.n) :
+      (live : Live g p m n t xs i (j+1)) (right : j < g.n) (tags : SameLabels t) :
       Branch b g p m n xs i j t xs
 
 theorem step (c : Matched.Blocks im b) (pc : s.pc = loc b 324)
@@ -67,8 +71,17 @@ theorem step (c : Matched.Blocks im b) (pc : s.pc = loc b 324)
         ⟨state.fields.ports,state.cur.ready.ctl.ne,(state.table h).1.space.nodeFrame,
           by rw [fixed .x17 (by decide),query.left]; exact v.fields.left i v.cur.row,
           by rw [fixed .x18 (by decide),query.right]; exact v.fields.right j live⟩
+      have tags : SameLabels t := by
+        have equal := query.equal
+        simp only [TopCombine.label,TopCombine.pointed,v.cur.left,v.cur.right,BitVec.add_zero,
+          TopBatch.word_read s (g.row i),TopBatch.word_read s (g.col j)] at equal
+        have memEq : t.mem = s.mem := same.trans query.mem
+        have reread (p : Word) : TopCombine.read t p = TopCombine.read s p := by
+          simp only [TopCombine.read,MachineState.getWord32,MachineState.getMem,memEq]
+        rw [SameLabels,fixed .x17 (by decide),fixed .x18 (by decide),query.left,query.right]
+        simpa only [reread] using equal
       exact ⟨t,xs,_,all,by omega,.issue live query none,kept,ordinary frame,
-        .request exit pair state live⟩
+        .request exit pair state live tags⟩
     · subst k
       have ready := TopBatch.Next.appended cur start lt fixed save
       have frame : TopBatch.Next.Frame g s t :=

@@ -19,7 +19,9 @@ open Alias29.Images.Pk (allClob)
 
 set_option maxRecDepth 8000
 
-shrincs_block l6 := symRun {} ((CODE_ms_search.drop 57).take 2) 0x1000#64 9
+abbrev l6.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 1#64) }, [], []⟩, (.ite .eq (.reg .x8) (.c 1#64) (.c 0x1028#64) (.c 0x1008#64)), .branch, 2, 2⟩
+theorem l6 : (symRun {} ((CODE_ms_search.drop 57).take 2) 0x1000#64 9) = some l6.res := by rfl
 
 variable {image : Image} {b : Word} {T : Tab} {c : Ctx}
 

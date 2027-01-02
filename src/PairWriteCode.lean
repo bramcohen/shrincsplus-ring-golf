@@ -83,9 +83,29 @@ def padded : List (BitVec 32) := [
 
 def block (pad : Bool) := if pad then padded else full
 
-shrincs_block initRun := symRun {} setup 0x1000#64 6
-shrincs_block fullRun := symRun {} full 0x1000#64 16
-shrincs_block padRun := symRun {} padded 0x1000#64 14
+abbrev initRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r20 := (.c 0x1610#64), r21 := (.c 0x3600#64), r22 := (.reg .x24) }, [], []⟩, (.c 0x1014#64), .endOfCode, 5, 5⟩
+theorem initRun : (symRun {} setup 0x1000#64 6) = some initRun.res := by rfl
+abbrev fullRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x20))
+  let e1 : E := (.bin .add (.reg .x20) (.c 8#64))
+  let e2 : E := (.ld e1)
+  let e3 : E := (.bin .add (.reg .x20) (.c 16#64))
+  let e4 : E := (.ld e3)
+  let e5 : E := (.bin .add (.reg .x20) (.c 24#64))
+  let e6 : E := (.ld e5)
+  let e7 : E := (.bin .and (.reg .x22) (.c 3#64))
+  let e8 : E := (.bin .sll e7 (.c 41#64))
+  ⟨⟨{ RegFile.init with r17 := e0, r18 := e2, r19 := e4, r20 := (.bin .add (.reg .x20) (.c 32#64)), r21 := (.bin .add (.reg .x21) (.c 72#64)), r22 := (.bin .srl (.reg .x22) (.c 2#64)), r23 := e6, r28 := e8 }, [(⟨(some (.reg .x21)), 64#64⟩, e6), (⟨(some (.reg .x21)), 56#64⟩, e4), (⟨(some (.reg .x21)), 48#64⟩, e2), (⟨(some (.reg .x21)), 40#64⟩, e0), (⟨(some (.reg .x21)), 16#64⟩, (.reg .x14)), (⟨(some (.reg .x21)), 0#64⟩, e8)], [.valid ⟨(some (.reg .x21)), 64#64⟩ 8, .valid ⟨(some (.reg .x21)), 56#64⟩ 8, .valid ⟨(some (.reg .x21)), 48#64⟩ 8, .valid ⟨(some (.reg .x21)), 40#64⟩ 8, .valid ⟨(some (.reg .x21)), 16#64⟩ 8, .valid ⟨(some (.reg .x21)), 0#64⟩ 8, .valid ⟨(some (.reg .x20)), 24#64⟩ 8, .valid ⟨(some (.reg .x20)), 16#64⟩ 8, .valid ⟨(some (.reg .x20)), 8#64⟩ 8, .valid ⟨(some (.reg .x20)), 0#64⟩ 8]⟩, (.c 0x103c#64), .endOfCode, 15, 15⟩
+theorem fullRun : (symRun {} full 0x1000#64 16) = some fullRun.res := by rfl
+abbrev padRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x20))
+  let e1 : E := (.bin .add (.reg .x20) (.c 8#64))
+  let e2 : E := (.ld e1)
+  let e3 : E := (.bin .and (.reg .x22) (.c 1#64))
+  let e4 : E := (.bin .sll e3 (.c 41#64))
+  ⟨⟨{ RegFile.init with r17 := e0, r18 := e2, r20 := (.bin .add (.reg .x20) (.c 16#64)), r21 := (.bin .add (.reg .x21) (.c 72#64)), r22 := (.bin .srl (.reg .x22) (.c 1#64)), r28 := e4 }, [(⟨(some (.reg .x21)), 64#64⟩, (.c 0#64)), (⟨(some (.reg .x21)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x21)), 48#64⟩, e2), (⟨(some (.reg .x21)), 40#64⟩, e0), (⟨(some (.reg .x21)), 16#64⟩, (.reg .x14)), (⟨(some (.reg .x21)), 0#64⟩, e4)], [.valid ⟨(some (.reg .x21)), 64#64⟩ 8, .valid ⟨(some (.reg .x21)), 56#64⟩ 8, .valid ⟨(some (.reg .x21)), 48#64⟩ 8, .valid ⟨(some (.reg .x21)), 40#64⟩ 8, .valid ⟨(some (.reg .x21)), 16#64⟩ 8, .valid ⟨(some (.reg .x21)), 0#64⟩ 8, .valid ⟨(some (.reg .x20)), 8#64⟩ 8, .valid ⟨(some (.reg .x20)), 0#64⟩ 8]⟩, (.c 0x1034#64), .endOfCode, 13, 13⟩
+theorem padRun : (symRun {} padded 0x1000#64 14) = some padRun.res := by rfl
 
 def written (s : MachineState) (pad : Bool) :=
   let st := if pad then padRun.res.st else fullRun.res.st

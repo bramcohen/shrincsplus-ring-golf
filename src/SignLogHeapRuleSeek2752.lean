@@ -76,6 +76,30 @@ def SeekEnd (l : Layer) (I : Inputs) (H : Heap) (t : MachineState) : SeekCase �
 
 variable {l : Layer} {I : Inputs} {H : Heap} {s t u : MachineState} {j k m : ℕ}
 
+/-- The aligned gap after the frame array and before the first record array.
+See SignLogHeadFrame2752 §1. -/
+def HeadFrame (s t : MachineState) : Prop :=
+  ∀ q : Word, 0xb1000 ≤ q.toNat → q.toNat + 8 ≤ 0xc0000 →
+    q.toNat % 8 = 0 → t.getMem q = s.getMem q
+
+theorem HeadFrame.of_mem (e : t.mem = s.mem) : HeadFrame s t := by
+  intro q _ _ _
+  simp only [MachineState.getMem,e]
+
+theorem HeadFrame.trans (a : HeadFrame s t) (b : HeadFrame t u) : HeadFrame s u :=
+  fun q lo hi al => (b q lo hi al).trans (a q lo hi al)
+
+theorem HeadFrame.saved (p : HeadFrame s t) :
+    t.getMem 0xb2000 = s.getMem 0xb2000 ∧
+    t.getMem 0xb2008 = s.getMem 0xb2008 ∧
+    t.getMem 0xb2010 = s.getMem 0xb2010 :=
+  ⟨p 0xb2000 (by decide) (by decide) (by decide),p 0xb2008 (by decide) (by decide) (by decide),
+    p 0xb2010 (by decide) (by decide) (by decide)⟩
+
+#print axioms HeadFrame.of_mem
+#print axioms HeadFrame.trans
+#print axioms HeadFrame.saved
+
 theorem Quiet.trans' {cut : MachineState → Prop} (a : Quiet SignerLog.image cut s t k)
     (b : Quiet SignerLog.image cut t u m) : Quiet SignerLog.image cut s u (k+m) := by
   induction a with

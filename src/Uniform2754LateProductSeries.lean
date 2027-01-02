@@ -15,20 +15,20 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 16000
 set_option exponentiation.threshold 1024
 
-def stepCost (n u c b : ℕ) : Cost := fun i k =>
-  (costAt (costs n u c) b i k : ℚ) / 2^212
+def stepCost (C : Witness) (n u c b : ℕ) : Cost := fun i k =>
+  (costAt C b i k : ℚ) / 2^212
 
-structure SeriesChecks (n u c : ℕ) : Prop where
-  setup : setupOK n u c = true
+structure SeriesChecks (C : Witness) (n u c : ℕ) : Prop where
+  setup : setupOK C n u c = true
   proof : ∃ A : Fast.Bank, Fast.ValidRates A ∧
-    (∀ b, 1 ≤ b → b < 8 → ∀ i k, k ≤ n → fullOK (Fast.run A) n u c b i k = true) ∧
-    ∀ k ≤ n, firstOK (Fast.zero A) n u c k = true
+    (∀ b, 1 ≤ b → b < 8 → ∀ i k, k ≤ n → fullOK C (Fast.run A) n u c b i k = true) ∧
+    ∀ k ≤ n, firstOK C (Fast.zero A) n u c k = true
 
-theorem SeriesChecks.ofRows {n u c : ℕ} {A : Fast.Bank}
-    (valid : Fast.ValidRates A) (checks : Fast.RowChecks A n u c) : SeriesChecks n u c :=
+theorem SeriesChecks.ofRows {C : Witness} {n u c : ℕ} {A : Fast.Bank}
+    (valid : Fast.ValidRates A) (checks : Fast.RowChecks A C n u c) : SeriesChecks C n u c :=
   ⟨checks.setup, A, valid, checks.rows, checks.initial⟩
 
-theorem SeriesChecks.terminal_setup {n u c : ℕ} (checks : SeriesChecks n u c) :
+theorem SeriesChecks.terminal_setup {C : Witness} {n u c : ℕ} (checks : SeriesChecks C n u c) :
     bankOK (proposed n u c 8) ∧
       (factorsToRates (finalFactors (proposed n u c 8)) u 8).plain.fits := by
   have ok := checks.setup
@@ -93,15 +93,15 @@ private theorem sum_cells (f : ℕ → ℕ) (n : ℕ) :
   | zero => simp [addCells]
   | succ n ih => rw [addCells, ih, sum_range_succ]
 
-private theorem average_price {n u c : ℕ} (hu : Width u) (h : priceOK n u c (costs n u c)) :
-    average n u (stepCost n u c 0 false) ≤ ((price n u c : ℚ)+1)/2^192 := by
+private theorem average_price {C : Witness} {n u c : ℕ} (hu : Width u) (h : priceOK n u c C) :
+    average n u (stepCost C n u c 0 false) ≤ ((price n u c : ℚ)+1)/2^192 := by
   have up : 0 < u := by rcases hu with rfl | rfl | rfl <;> decide
-  have he : average n u (stepCost n u c 0 false) =
-      (totalCost n u (costs n u c) : ℚ) / 2^212 / (u:ℚ)^n := by
+  have he : average n u (stepCost C n u c 0 false) =
+      (totalCost n u C : ℚ) / 2^212 / (u:ℚ)^n := by
     simp only [average, stepCost, totalCost, sum_cells, Nat.cast_sum, Nat.cast_mul,
       Nat.cast_pow, sum_div, mul_div_assoc]
   rw [he]
-  have hp : (totalCost n u (costs n u c) : ℚ) ≤
+  have hp : (totalCost n u C : ℚ) ≤
       ((price n u c : ℚ)+1) * ((u:ℚ)^n * 2^20) := by
     unfold priceOK at h
     exact_mod_cast h
@@ -110,9 +110,9 @@ private theorem average_price {n u c : ℕ} (hu : Width u) (h : priceOK n u c (c
   field_simp
   norm_num
 
-theorem series_start {n u c S : ℕ} {T : Packed.Page} (hu : Width u) (hn : n ≤ 28)
-    (_lo : 7 ≤ n) (_hc : c < 2) (hs : 2^212 ≤ S) (checks : SeriesChecks n u c)
-    (last : Dominated n S (proposed n u c 8).bank (stepCost n u c 8) T.detailed) :
+theorem series_start {C : Witness} {n u c S : ℕ} {T : Packed.Page} (hu : Width u) (hn : n ≤ 28)
+    (_lo : 7 ≤ n) (_hc : c < 2) (hs : 2^212 ≤ S) (checks : SeriesChecks C n u c)
+    (last : Dominated n S (proposed n u c 8).bank (stepCost C n u c 8) T.detailed) :
     starting u n false (decode S (atBlock u n 8 (allFine n) T 0).detailed) ≤
       ((price n u c : ℚ)+1)/2^192 := by
   have ok := checks.setup
@@ -122,7 +122,7 @@ theorem series_start {n u c S : ℕ} {T : Packed.Page} (hu : Width u) (hn : n �
   obtain ⟨A, valid, rows, initial⟩ := checks.proof
   have spec : KernelSpec K := ⟨subtotal_eq, K_lt⟩
   refine le_trans (root_le (B := fun b => (proposed n u c b).bank)
-    (C := stepCost n u c) (T := T) spec hu hn (lt_of_lt_of_le (by positivity) hs) ?_ last)
+    (C := stepCost C n u c) (T := T) spec hu hn (lt_of_lt_of_le (by positivity) hs) ?_ last)
     (average_price hu priceOK')
   constructor
   · intro b h hb
@@ -137,10 +137,10 @@ theorem series_start {n u c S : ℕ} {T : Packed.Page} (hu : Width u) (hn : n �
     positivity
   · intro b h hb i k hk
     obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : b ≠ 0)
-    exact checked_row (C := costs n u c) valid hu hn hk hb h hs (links j (by omega)).2
+    exact checked_row (C := C) valid hu hn hk hb h hs (links j (by omega)).2
       (rows _ h hb i k hk)
   · intro k hk
-    exact checked_start (C := costs n u c) (a := proposed n u c 1) valid hu hn hk hs
+    exact checked_start (C := C) (a := proposed n u c 1) valid hu hn hk hs
       (initial k hk)
 
 #print axioms series_start

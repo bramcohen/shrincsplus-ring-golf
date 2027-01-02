@@ -6,67 +6,67 @@ set_option maxRecDepth 30000
 set_option exponentiation.threshold 32768
 
 def family := init book16_1_0 book16_1_2
-def v0 := warmRate 16 1 20 0 0
+def v0 := eval% Proposal.estimate 16 1 20 0 0
 def r0 : Row := fun _ => v0
 theorem p0 : rowOK family 20 0 r0 = true := flatRow a16 b16 20 0 v0 (by decide +kernel)
-def v1 := warmRate 16 1 20 1 0
+def v1 := eval% Proposal.estimate 16 1 20 1 0
 def r1 : Row := fun _ => v1
 theorem p1 : rowOK family 20 1 r1 = true := flatRow a16 b16 20 1 v1 (by decide +kernel)
-def v2 := warmRate 16 1 20 2 0
+def v2 := eval% Proposal.estimate 16 1 20 2 0
 def r2 : Row := fun _ => v2
 theorem p2 : rowOK family 20 2 r2 = true := flatRow a16 b16 20 2 v2 (by decide +kernel)
-def v3 := warmRate 16 1 20 3 0
+def v3 := eval% Proposal.estimate 16 1 20 3 0
 def r3 : Row := fun _ => v3
 theorem p3 : rowOK family 20 3 r3 = true := flatRow a16 b16 20 3 v3 (by decide +kernel)
-def v4 := warmRate 16 1 20 4 0
+def v4 := eval% Proposal.estimate 16 1 20 4 0
 def r4 : Row := fun _ => v4
 theorem p4 : rowOK family 20 4 r4 = true := flatRow a16 b16 20 4 v4 (by decide +kernel)
-def v5 := warmRate 16 1 20 5 0
+def v5 := eval% Proposal.estimate 16 1 20 5 0
 def r5 : Row := fun _ => v5
 theorem p5 : rowOK family 20 5 r5 = true := flatRow a16 b16 20 5 v5 (by decide +kernel)
-def v6 := warmRate 16 1 20 6 0
+def v6 := eval% Proposal.estimate 16 1 20 6 0
 def r6 : Row := fun _ => v6
 theorem p6 : rowOK family 20 6 r6 = true := flatRow a16 b16 20 6 v6 (by decide +kernel)
-def v7 := warmRate 16 1 20 7 0
+def v7 := eval% Proposal.estimate 16 1 20 7 0
 def r7 : Row := fun _ => v7
 theorem p7 : rowOK family 20 7 r7 = true := flatRow a16 b16 20 7 v7 (by decide +kernel)
-def v8 := warmRate 16 1 20 8 0
+def v8 := eval% Proposal.estimate 16 1 20 8 0
 def r8 : Row := fun _ => v8
 theorem p8 : rowOK family 20 8 r8 = true := flatRow a16 b16 20 8 v8 (by decide +kernel)
-def v9 := warmRate 16 1 20 9 0
+def v9 := eval% Proposal.estimate 16 1 20 9 0
 def r9 : Row := fun _ => v9
 theorem p9 : rowOK family 20 9 r9 = true := flatRow a16 b16 20 9 v9 (by decide +kernel)
-def v10 := warmRate 16 1 20 10 0
+def v10 := eval% Proposal.estimate 16 1 20 10 0
 def r10 : Row := fun _ => v10
 theorem p10 : rowOK family 20 10 r10 = true := flatRow a16 b16 20 10 v10 (by decide +kernel)
-def v11 := warmRate 16 1 20 11 0
+def v11 := eval% Proposal.estimate 16 1 20 11 0
 def r11 : Row := fun _ => v11
 theorem p11 : rowOK family 20 11 r11 = true := flatRow a16 b16 20 11 v11 (by decide +kernel)
-def v12 := warmRate 16 1 20 12 0
+def v12 := eval% Proposal.estimate 16 1 20 12 0
 def r12 : Row := fun _ => v12
 theorem p12 : rowOK family 20 12 r12 = true := flatRow a16 b16 20 12 v12 (by decide +kernel)
-def v13 := warmRate 16 1 20 13 0
+def v13 := eval% Proposal.estimate 16 1 20 13 0
 def r13 : Row := fun _ => v13
 theorem p13 : rowOK family 20 13 r13 = true := flatRow a16 b16 20 13 v13 (by decide +kernel)
-def v14 := warmRate 16 1 20 14 0
+def v14 := eval% Proposal.estimate 16 1 20 14 0
 def r14 : Row := fun _ => v14
 theorem p14 : rowOK family 20 14 r14 = true := flatRow a16 b16 20 14 v14 (by decide +kernel)
-def v15 := warmRate 16 1 20 15 0
+def v15 := eval% Proposal.estimate 16 1 20 15 0
 def r15 : Row := fun _ => v15
 theorem p15 : rowOK family 20 15 r15 = true := flatRow a16 b16 20 15 v15 (by decide +kernel)
-def v16 := warmRate 16 1 20 16 0
+def v16 := eval% Proposal.estimate 16 1 20 16 0
 def r16 : Row := fun _ => v16
 theorem p16 : rowOK family 20 16 r16 = true := flatRow a16 b16 20 16 v16 (by decide +kernel)
-def v17 := warmRate 16 1 20 17 0
+def v17 := eval% Proposal.estimate 16 1 20 17 0
 def r17 : Row := fun _ => v17
 theorem p17 : rowOK family 20 17 r17 = true := flatRow a16 b16 20 17 v17 (by decide +kernel)
-def v18 := warmRate 16 1 20 18 0
+def v18 := eval% Proposal.estimate 16 1 20 18 0
 def r18 : Row := fun _ => v18
 theorem p18 : rowOK family 20 18 r18 = true := flatRow a16 b16 20 18 v18 (by decide +kernel)
-def v19 := warmRate 16 1 20 19 0
+def v19 := eval% Proposal.estimate 16 1 20 19 0
 def r19 : Row := fun _ => v19
 theorem p19 : rowOK family 20 19 r19 = true := flatRow a16 b16 20 19 v19 (by decide +kernel)
-def v20 := warmRate 16 1 20 20 0
+def v20 := eval% Proposal.estimate 16 1 20 20 0
 def r20 : Row := fun _ => v20
 theorem p20 : rowOK family 20 20 r20 = true := flatRow a16 b16 20 20 v20 (by decide +kernel)
 def sheet : Sheet := (put 20 r20 (put 19 r19 (put 18 r18 (put 17 r17 (put 16 r16 (put 15 r15 (put 14 r14 (put 13 r13 (put 12 r12 (put 11 r11 (put 10 r10 (put 9 r9 (put 8 r8 (put 7 r7 (put 6 r6 (put 5 r5 (put 4 r4 (put 3 r3 (put 2 r2 (put 1 r1 (put 0 r0 (fun _ _ => 0))))))))))))))))))))))

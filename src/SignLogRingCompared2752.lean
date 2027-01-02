@@ -7,6 +7,7 @@ import SignLogHigh2752
 run and its normalized owner jump. See SignLogRingComparison2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
 open Alias29.U2752.Signer.Scan
 open Alias29.Contest.SaltWire (Salt)
 open Uniform2752 Uniform2752.GiveUp

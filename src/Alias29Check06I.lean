@@ -5,7 +5,8 @@ set_option maxRecDepth 65000
 set_option maxHeartbeats 90000000
 set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
-def data : List Tree := suggestTables 16 6
+open Suggest in
+def data : List Tree := eval% Suggest.eval 16 6 (6 < 7)
 def a0 := stopAt 6
 theorem A0 : a0 = phase 16 6 0 := rfl
 def b0 := fun k => uniform 16 6 0 k

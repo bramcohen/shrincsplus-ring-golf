@@ -15,15 +15,33 @@ set_option maxRecDepth 19000
 set_option maxHeartbeats 1900000
 
 private def selector (l : Layer) := (markDispatch l).drop 1
-shrincs_block sel0 := symRun {} (selector .ht0) 4096#64 2
-shrincs_block sel1 := symRun {} (selector .ht1) 4096#64 2
+abbrev sel0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sltu (.reg .x9) (.c 12#64))
+  ⟨⟨{ RegFile.init with r20 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x10d0#64) (.c 0x1008#64)), .branch, 2, 2⟩
+theorem sel0 : (symRun {} (selector .ht0) 4096#64 2) = some sel0.res := by rfl
+abbrev sel1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sltu (.reg .x9) (.c 13#64))
+  ⟨⟨{ RegFile.init with r20 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x10e4#64) (.c 0x1008#64)), .branch, 2, 2⟩
+theorem sel1 : (symRun {} (selector .ht1) 4096#64 2) = some sel1.res := by rfl
 private def sel : Layer → Result | .ht1 => sel1.res | _ => sel0.res
 
 private def post : Layer → List (BitVec 32)
   | .ht1 => LeafMark.postCode .sign
   | _ => LeafMark.postCode .keygen
-shrincs_block back0 := symRun {} (post .ht0) 4096#64 11
-shrincs_block back1 := symRun {} (post .ht1) 4096#64 11
+abbrev back0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 16#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .remu e1 (.reg .x26))
+  let e3 : E := (.bin .sll e2 (.c 57#64))
+  ⟨⟨{ RegFile.init with r13 := (.ld (.reg .x12)), r14 := (.bin .or (.bin .srl (.bin .sll (.ld (.bin .add (.reg .x12) (.c 8#64))) (.c 7#64)) (.c 7#64)) e3), r15 := (.bin .srl e2 (.c 7#64)), r20 := e3, r29 := (.bin .add (.reg .x29) (.c 1#64)) }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0xef8#64), .jump, 11, 14⟩
+theorem back0 : (symRun {} (post .ht0) 4096#64 11) = some back0.res := by rfl
+abbrev back1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 16#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .remu e1 (.reg .x26))
+  let e3 : E := (.bin .sll e2 (.c 57#64))
+  ⟨⟨{ RegFile.init with r13 := (.ld (.reg .x12)), r14 := (.bin .or (.bin .srl (.bin .sll (.ld (.bin .add (.reg .x12) (.c 8#64))) (.c 7#64)) (.c 7#64)) e3), r15 := (.bin .srl e2 (.c 7#64)), r20 := e3, r29 := (.bin .add (.reg .x29) (.c 1#64)) }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0xee4#64), .jump, 11, 14⟩
+theorem back1 : (symRun {} (post .ht1) 4096#64 11) = some back1.res := by rfl
 private def back : Layer → Result | .ht1 => back1.res | _ => back0.res
 
 def hashCode (l : Layer) := LeafMark.headerCode ++ [0x73] ++ post l

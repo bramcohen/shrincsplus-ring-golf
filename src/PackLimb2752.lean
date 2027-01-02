@@ -23,7 +23,14 @@ theorem code_at : CodeAt image 27032 code :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
 def body := (code.drop 2).take 8
-shrincs_block bodyRun := symRun {} body 27040#64 8
+abbrev bodyRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x16))
+  let e1 : E := (.bin .mulhu e0 (.reg .x7))
+  let e2 : E := (.bin .mul e0 (.reg .x7))
+  let e3 : E := (.bin .add e2 (.reg .x14))
+  let e4 : E := (.bin .sltu e3 e2)
+  ⟨⟨{ RegFile.init with r14 := (.bin .add e1 e4), r16 := (.bin .add (.reg .x16) (.c 8#64)), r17 := e0, r18 := e2, r19 := e1, r20 := e3, r21 := e4 }, [(⟨(some (.reg .x16)), 0#64⟩, e3)], [.valid ⟨(some (.reg .x16)), 0#64⟩ 8]⟩, (.c 0x69c0#64), .fuel, 8, 14⟩
+theorem bodyRun : (symRun {} body 27040#64 8) = some bodyRun.res := by rfl
 
 def clobbered : List Reg := [.x14,.x16,.x17,.x18,.x19,.x20,.x21]
 

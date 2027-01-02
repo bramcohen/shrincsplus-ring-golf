@@ -187,8 +187,7 @@ theorem vectorEq (p : Fin 44) (d q : ℕ) : vector p d q=early p d q := by
   field_simp
 #print axioms vectorEq
 
-open _root_.Alias29.FastEnd (book8 bookOk result8 resultEq8 previous memoB memoBOk
-  tails tailFn tailPass memoSigns passSigns)
+open _root_.Alias29.FastEnd (book8 bookOk result8 resultEq8 previous previousEq)
 open _root_.Alias29
 
 def final8 (a b : ℕ) := (result8 a b:ℚ) / fullDen8 a b
@@ -201,7 +200,7 @@ theorem final8Eq : final8=table8 := by
 
 theorem final4Eq : final4=Coins.Forty.due := by
   funext a b
-  rw [final4,previous,memoB.sound _ memoBOk,tailFn,tails.sound _ tailPass,memoSigns.sound _ passSigns]
+  rw [final4,previousEq]
   exact end4Eq book8 bookOk a b
 
 def fastBase (p : Fin 44) (a r q : ℕ) :=

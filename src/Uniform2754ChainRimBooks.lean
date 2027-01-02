@@ -1,9 +1,9 @@
-import Uniform2754ChainRimHistU16B0N0
+import Uniform2754ChainRimBinsU16B0N0
 import Uniform2754ChainRimHistU16B1N0
 import Uniform2754ChainRimHistU32B1N0
 import Uniform2754ChainRimHistU64B1N0
 import Uniform2754ChainRimHistU16B7N0
-import Uniform2754ChainRimHistU16B0N2
+import Uniform2754ChainRimBinsU16B0N2
 import Uniform2754ChainRimHistU16B1N2
 import Uniform2754ChainRimHistU32B1N2
 import Uniform2754ChainRimHistU64B1N2

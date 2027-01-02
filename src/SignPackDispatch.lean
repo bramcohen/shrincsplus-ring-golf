@@ -12,9 +12,15 @@ set_option maxHeartbeats 2500000
 
 variable {s t u : MachineState} {pc : Word} {n : Nat}
 
-shrincs_block first := symRun {} (words 0x626c 3) 4096 3
-shrincs_block second := symRun {} (words 0x63d4 2) 4096 2
-shrincs_block third := symRun {} (words 0x6538 2) 4096 2
+abbrev first.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 104#64), r9 := (.c 0#64) }, [], []⟩, (.ite .ne (.reg .x10) (.c 0#64) (.c 0x1168#64) (.c 0x100c#64)), .branch, 3, 3⟩
+theorem first : (symRun {} (words 0x626c 3) 4096 3) = some first.res := by rfl
+abbrev second.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r9 := (.c 1#64) }, [], []⟩, (.ite .ne (.reg .x10) (.c 1#64) (.c 0x1164#64) (.c 0x1008#64)), .branch, 2, 2⟩
+theorem second : (symRun {} (words 0x63d4 2) 4096 2) = some second.res := by rfl
+abbrev third.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r9 := (.c 2#64) }, [], []⟩, (.ite .ne (.reg .x10) (.c 2#64) (.c 0x1168#64) (.c 0x1008#64)), .branch, 2, 2⟩
+theorem third : (symRun {} (words 0x6538 2) 4096 2) = some third.res := by rfl
 
 theorem firstSteps (p : s.pc = 0x626c) :
     Steps program s 3 3 (first.res.st.toState s

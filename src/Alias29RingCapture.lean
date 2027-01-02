@@ -10,13 +10,28 @@ open Dp (MemEqOutside)
 set_option linter.unusedSimpArgs false
 open ShrincsGolfCandidate.S2795.Scheme
 
-shrincs_block checkSib := symRun {} (part 193 1) (pc 193) 60
-shrincs_block setSib := symRun {} (part 194 3) (pc 194) 60
-shrincs_block checkGuard := symRun {} (part 197 1) (pc 197) 60
-shrincs_block setGuard := symRun {} (part 198 4) (pc 198) 60
-shrincs_block loopCond := symRun {} (part 202 1) (pc 202) 60
-shrincs_block advance := symRun {} (part 168 1) (pc 168) 60
-shrincs_block commit := symRun {} (part 203 6) (pc 203) 60
+abbrev checkSib.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x28) (.reg .x29) (.c 0x31a4#64) (.c 0x3198#64)), .branch, 1, 1⟩
+theorem checkSib : (symRun {} (part 193 1) (pc 193) 60) = some checkSib.res := by rfl
+abbrev setSib.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x30)), 16#64⟩, (.reg .x15)), (⟨(some (.reg .x30)), 8#64⟩, (.reg .x14)), (⟨(some (.reg .x30)), 0#64⟩, (.reg .x13))], [.valid ⟨(some (.reg .x30)), 16#64⟩ 8, .valid ⟨(some (.reg .x30)), 8#64⟩ 8, .valid ⟨(some (.reg .x30)), 0#64⟩ 8]⟩, (.c 0x31a4#64), .endOfCode, 3, 3⟩
+theorem setSib : (symRun {} (part 194 3) (pc 194) 60) = some setSib.res := by rfl
+abbrev checkGuard.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x28) (.reg .x31) (.c 0x31b8#64) (.c 0x31a8#64)), .branch, 1, 1⟩
+theorem checkGuard : (symRun {} (part 197 1) (pc 197) 60) = some checkGuard.res := by rfl
+abbrev setGuard.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 0x2000#64) }, [(⟨none, 0x2010#64⟩, (.reg .x15)), (⟨none, 0x2008#64⟩, (.reg .x14)), (⟨none, 0x2000#64⟩, (.reg .x13))], []⟩, (.c 0x31b8#64), .endOfCode, 4, 4⟩
+theorem setGuard : (symRun {} (part 198 4) (pc 198) 60) = some setGuard.res := by rfl
+abbrev loopCond.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ltu (.reg .x4) (.reg .x28) (.c 0x3130#64) (.c 0x31bc#64)), .branch, 1, 1⟩
+theorem loopCond : (symRun {} (part 202 1) (pc 202) 60) = some loopCond.res := by rfl
+abbrev advance.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r28 := (.bin .add (.reg .x28) (.c 0xffffffffffffff00#64)) }, [], []⟩, (.c 0x3134#64), .endOfCode, 1, 1⟩
+theorem advance : (symRun {} (part 168 1) (pc 168) 60) = some advance.res := by rfl
+abbrev commit.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x22) (.c 1#64))
+  ⟨⟨{ RegFile.init with r20 := (.bin .add (.reg .x20) (.c 32#64)), r22 := e0 }, [(⟨(some (.reg .x20)), 16#64⟩, (.reg .x15)), (⟨(some (.reg .x20)), 8#64⟩, (.reg .x14)), (⟨(some (.reg .x20)), 0#64⟩, (.reg .x13))], [.valid ⟨(some (.reg .x20)), 16#64⟩ 8, .valid ⟨(some (.reg .x20)), 8#64⟩ 8, .valid ⟨(some (.reg .x20)), 0#64⟩ 8]⟩, (.ite .ltu e0 (.reg .x21) (.c 0x2ffc#64) (.c 0x31d4#64)), .branch, 6, 6⟩
+theorem commit : (symRun {} (part 203 6) (pc 203) 60) = some commit.res := by rfl
 
 def Valid (a : Nat) := a % 8 = 0 ∧ a + 24 ≤ 2^24
 def AtNode (s : MachineState) (a : Nat) (x : Node) := NodeAt s (BitVec.ofNat 64 a) x
@@ -63,7 +78,7 @@ theorem sibling (hp : s.pc = pc 193) (w : s.getReg .x30 = BitVec.ofNat 64 a)
     have f := run 194 3 setSib (by decide) _ p (by
       have ww : (checkSib.res.toState s).getReg .x30 = BitVec.ofNat 64 a := w
       obtain ⟨i,j⟩ := v
-      rp setSib.res
+      simp only [Result.toState_getMem, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, Result.toState_getReg, RegFile.get, memEval, setSib.res, and_true, true_and]
       simp only [checkSib.res,E.eval,w,bv_ofNat_add,BitVec.add_zero]
       exact ⟨Pre.accN0 (by omega) (by omega),Pre.accN0 (by omega) (by omega),Pre.accN0 (by omega) (by omega)⟩)
     refine ⟨_,_,e.trans f,by decide,rfl,?_,valueWrite b v ?_⟩

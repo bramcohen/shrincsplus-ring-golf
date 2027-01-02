@@ -4,142 +4,142 @@ set_option maxRecDepth 44000
 set_option maxHeartbeats 300000000
 set_option exponentiation.threshold 1500000
 
-def mixed9x0x2 := rapidBatch22 9 0 2
+def mixed9x0x2 := eval% rapidQuotes 9 0 2
 theorem mixed9x0x2_ok : ∀ y : Fin 1, ∀ γ : Fin 7,
     fusedValid 9 0 2 y.val γ.val mixed9x0x2[y.val*7+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x0x3 := rapidBatch22 9 0 3
+def mixed9x0x3 := eval% rapidQuotes 9 0 3
 theorem mixed9x0x3_ok : ∀ y : Fin 1, ∀ γ : Fin 6,
     fusedValid 9 0 3 y.val γ.val mixed9x0x3[y.val*6+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x0x4 := rapidBatch22 9 0 4
+def mixed9x0x4 := eval% rapidQuotes 9 0 4
 theorem mixed9x0x4_ok : ∀ y : Fin 1, ∀ γ : Fin 5,
     fusedValid 9 0 4 y.val γ.val mixed9x0x4[y.val*5+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x0x5 := rapidBatch22 9 0 5
+def mixed9x0x5 := eval% rapidQuotes 9 0 5
 theorem mixed9x0x5_ok : ∀ y : Fin 1, ∀ γ : Fin 4,
     fusedValid 9 0 5 y.val γ.val mixed9x0x5[y.val*4+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x0x6 := rapidBatch22 9 0 6
+def mixed9x0x6 := eval% rapidQuotes 9 0 6
 theorem mixed9x0x6_ok : ∀ y : Fin 1, ∀ γ : Fin 3,
     fusedValid 9 0 6 y.val γ.val mixed9x0x6[y.val*3+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x0x7 := rapidBatch22 9 0 7
+def mixed9x0x7 := eval% rapidQuotes 9 0 7
 theorem mixed9x0x7_ok : ∀ y : Fin 1, ∀ γ : Fin 2,
     fusedValid 9 0 7 y.val γ.val mixed9x0x7[y.val*2+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x0x8 := rapidBatch22 9 0 8
+def mixed9x0x8 := eval% rapidQuotes 9 0 8
 theorem mixed9x0x8_ok : ∀ y : Fin 1, ∀ γ : Fin 1,
     fusedValid 9 0 8 y.val γ.val mixed9x0x8[y.val*1+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x1x2 := rapidBatch22 9 1 2
+def mixed9x1x2 := eval% rapidQuotes 9 1 2
 theorem mixed9x1x2_ok : ∀ y : Fin 2, ∀ γ : Fin 6,
     fusedValid 9 1 2 y.val γ.val mixed9x1x2[y.val*6+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x1x3 := rapidBatch22 9 1 3
+def mixed9x1x3 := eval% rapidQuotes 9 1 3
 theorem mixed9x1x3_ok : ∀ y : Fin 2, ∀ γ : Fin 5,
     fusedValid 9 1 3 y.val γ.val mixed9x1x3[y.val*5+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x1x4 := rapidBatch22 9 1 4
+def mixed9x1x4 := eval% rapidQuotes 9 1 4
 theorem mixed9x1x4_ok : ∀ y : Fin 2, ∀ γ : Fin 4,
     fusedValid 9 1 4 y.val γ.val mixed9x1x4[y.val*4+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x1x5 := rapidBatch22 9 1 5
+def mixed9x1x5 := eval% rapidQuotes 9 1 5
 theorem mixed9x1x5_ok : ∀ y : Fin 2, ∀ γ : Fin 3,
     fusedValid 9 1 5 y.val γ.val mixed9x1x5[y.val*3+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x1x6 := rapidBatch22 9 1 6
+def mixed9x1x6 := eval% rapidQuotes 9 1 6
 theorem mixed9x1x6_ok : ∀ y : Fin 2, ∀ γ : Fin 2,
     fusedValid 9 1 6 y.val γ.val mixed9x1x6[y.val*2+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x1x7 := rapidBatch22 9 1 7
+def mixed9x1x7 := eval% rapidQuotes 9 1 7
 theorem mixed9x1x7_ok : ∀ y : Fin 2, ∀ γ : Fin 1,
     fusedValid 9 1 7 y.val γ.val mixed9x1x7[y.val*1+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x2x2 := rapidBatch22 9 2 2
+def mixed9x2x2 := eval% rapidQuotes 9 2 2
 theorem mixed9x2x2_ok : ∀ y : Fin 3, ∀ γ : Fin 5,
     fusedValid 9 2 2 y.val γ.val mixed9x2x2[y.val*5+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x2x3 := rapidBatch22 9 2 3
+def mixed9x2x3 := eval% rapidQuotes 9 2 3
 theorem mixed9x2x3_ok : ∀ y : Fin 3, ∀ γ : Fin 4,
     fusedValid 9 2 3 y.val γ.val mixed9x2x3[y.val*4+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x2x4 := rapidBatch22 9 2 4
+def mixed9x2x4 := eval% rapidQuotes 9 2 4
 theorem mixed9x2x4_ok : ∀ y : Fin 3, ∀ γ : Fin 3,
     fusedValid 9 2 4 y.val γ.val mixed9x2x4[y.val*3+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x2x5 := rapidBatch22 9 2 5
+def mixed9x2x5 := eval% rapidQuotes 9 2 5
 theorem mixed9x2x5_ok : ∀ y : Fin 3, ∀ γ : Fin 2,
     fusedValid 9 2 5 y.val γ.val mixed9x2x5[y.val*2+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x2x6 := rapidBatch22 9 2 6
+def mixed9x2x6 := eval% rapidQuotes 9 2 6
 theorem mixed9x2x6_ok : ∀ y : Fin 3, ∀ γ : Fin 1,
     fusedValid 9 2 6 y.val γ.val mixed9x2x6[y.val*1+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x3x2 := rapidBatch22 9 3 2
+def mixed9x3x2 := eval% rapidQuotes 9 3 2
 theorem mixed9x3x2_ok : ∀ y : Fin 4, ∀ γ : Fin 4,
     fusedValid 9 3 2 y.val γ.val mixed9x3x2[y.val*4+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x3x3 := rapidBatch22 9 3 3
+def mixed9x3x3 := eval% rapidQuotes 9 3 3
 theorem mixed9x3x3_ok : ∀ y : Fin 4, ∀ γ : Fin 3,
     fusedValid 9 3 3 y.val γ.val mixed9x3x3[y.val*3+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x3x4 := rapidBatch22 9 3 4
+def mixed9x3x4 := eval% rapidQuotes 9 3 4
 theorem mixed9x3x4_ok : ∀ y : Fin 4, ∀ γ : Fin 2,
     fusedValid 9 3 4 y.val γ.val mixed9x3x4[y.val*2+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x3x5 := rapidBatch22 9 3 5
+def mixed9x3x5 := eval% rapidQuotes 9 3 5
 theorem mixed9x3x5_ok : ∀ y : Fin 4, ∀ γ : Fin 1,
     fusedValid 9 3 5 y.val γ.val mixed9x3x5[y.val*1+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x4x2 := rapidBatch22 9 4 2
+def mixed9x4x2 := eval% rapidQuotes 9 4 2
 theorem mixed9x4x2_ok : ∀ y : Fin 5, ∀ γ : Fin 3,
     fusedValid 9 4 2 y.val γ.val mixed9x4x2[y.val*3+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x4x3 := rapidBatch22 9 4 3
+def mixed9x4x3 := eval% rapidQuotes 9 4 3
 theorem mixed9x4x3_ok : ∀ y : Fin 5, ∀ γ : Fin 2,
     fusedValid 9 4 3 y.val γ.val mixed9x4x3[y.val*2+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x4x4 := rapidBatch22 9 4 4
+def mixed9x4x4 := eval% rapidQuotes 9 4 4
 theorem mixed9x4x4_ok : ∀ y : Fin 5, ∀ γ : Fin 1,
     fusedValid 9 4 4 y.val γ.val mixed9x4x4[y.val*1+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x5x2 := rapidBatch22 9 5 2
+def mixed9x5x2 := eval% rapidQuotes 9 5 2
 theorem mixed9x5x2_ok : ∀ y : Fin 6, ∀ γ : Fin 2,
     fusedValid 9 5 2 y.val γ.val mixed9x5x2[y.val*2+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x5x3 := rapidBatch22 9 5 3
+def mixed9x5x3 := eval% rapidQuotes 9 5 3
 theorem mixed9x5x3_ok : ∀ y : Fin 6, ∀ γ : Fin 1,
     fusedValid 9 5 3 y.val γ.val mixed9x5x3[y.val*1+γ.val]! := by
   unfold fusedValid
   decide +kernel
-def mixed9x6x2 := rapidBatch22 9 6 2
+def mixed9x6x2 := eval% rapidQuotes 9 6 2
 theorem mixed9x6x2_ok : ∀ y : Fin 7, ∀ γ : Fin 1,
     fusedValid 9 6 2 y.val γ.val mixed9x6x2[y.val*1+γ.val]! := by
   unfold fusedValid

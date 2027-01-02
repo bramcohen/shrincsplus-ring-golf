@@ -11,11 +11,23 @@ open Uniform2752.Rank.WordScan
 set_option autoImplicit false
 set_option maxRecDepth 6000
 
-shrincs_block initRun := symRun {} (code.take 4) 4096#64 4
-shrincs_block testRun := symRun {} ((code.drop 5).take 2) 4096#64 2
-shrincs_block skipRun := symRun {} ((code.drop 7).take 4) 4096#64 4
-shrincs_block doneRun := symRun {} ((code.drop 12).take 1) 4096#64 1
-shrincs_block defaultRun := symRun {} ((code.drop 11).take 2) 4096#64 2
+abbrev initRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r15 := (.bin .add (.reg .x8) (.bin .sll (.reg .x13) (.c 3#64))), r18 := (.c 0#64) }, [], []⟩, (.ite .eq (.reg .x16) (.c 0#64) (.c 0x102c#64) (.c 0x1010#64)), .branch, 4, 4⟩
+theorem initRun : (symRun {} (code.take 4) 4096#64 4) = some initRun.res := by rfl
+abbrev testRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x15))
+  ⟨⟨{ RegFile.init with r17 := e0 }, [], [.valid ⟨(some (.reg .x15)), 0#64⟩ 8]⟩, (.ite .ltu (.reg .x10) e0 (.c 0x101c#64) (.c 0x1008#64)), .branch, 2, 2⟩
+theorem testRun : (symRun {} ((code.drop 5).take 2) 4096#64 2) = some testRun.res := by rfl
+abbrev skipRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x18) (.c 1#64))
+  ⟨⟨{ RegFile.init with r10 := (.bin .sub (.reg .x10) (.reg .x17)), r15 := (.bin .add (.reg .x15) (.c 0xfffffffffffffff8#64)), r18 := e0 }, [], []⟩, (.ite .ne e0 (.reg .x16) (.c 0xff4#64) (.c 0x1010#64)), .branch, 4, 4⟩
+theorem skipRun : (symRun {} ((code.drop 7).take 4) 4096#64 4) = some skipRun.res := by rfl
+abbrev doneRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.bin .sub (.reg .x13) (.reg .x18)) }, [], []⟩, (.c 0x1004#64), .fuel, 1, 1⟩
+theorem doneRun : (symRun {} ((code.drop 12).take 1) 4096#64 1) = some doneRun.res := by rfl
+abbrev defaultRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.bin .sub (.reg .x13) (.reg .x16)), r18 := (.reg .x16) }, [], []⟩, (.c 0x1008#64), .fuel, 2, 2⟩
+theorem defaultRun : (symRun {} ((code.drop 11).take 2) 4096#64 2) = some defaultRun.res := by rfl
 
 variable {im : Image} {s u : MachineState} {a k : Nat} {t : Table} {v d r c : W}
 

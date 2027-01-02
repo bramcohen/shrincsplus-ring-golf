@@ -23,7 +23,7 @@ theorem first_exact {entry tree s : MachineState} {h : Hash} {mark : Mark}
     (path : Signer.Scan.SavedPath.Data tree s)
     (high : ∀ x : Word, 0xff6000 ≤ x.toNat → s.getMem x = entry.getMem x)
     (seed : ∀ x : Word, x = 16 ∨ x = 24 → s.getMem x = entry.getMem x)
-    (stored : StoredRoot s mark) (pads : PadZero s) :
+    (stored : StoredRoot tree s mark) (pads : PadZero s) :
     ∃ t, ExitLink SignerLog.image h s t 33 ∧ ScanAt entry tree h mark [] 0 0 t := by
   have paid : (s.getMem 0x18d8).toNat = 0 := by rw [d.paid]; rfl
   have run := resume_steps installed d.pc d.state (i := 0) (j := 0)

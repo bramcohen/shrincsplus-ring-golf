@@ -46,7 +46,7 @@ theorem after_clear (h : Hash) (a : Parameters s) (r : AtClear d.value.toNat s u
     exact tree.seek.pc
   have pre := Issue.OwnerExit.stopped h run (by rw [endpc]; cases d <;> decide)
   have cost : Charge h v t 0 (d.total+390) :=
-    ⟨fun post ok => .steps run (.next ok),_,pre,by omega⟩
+    ⟨fun post ok => .steps (o := 0) run (.next ok),_,pre,by omega⟩
   exact ⟨t,(prep.trans cost).weaken (by cases d <;> decide),
     search_start a ⟨u,r,start⟩ out,installed start out⟩
 

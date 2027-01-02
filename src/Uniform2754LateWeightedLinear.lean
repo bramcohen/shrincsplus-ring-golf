@@ -1,4 +1,4 @@
-import Uniform2754LateExactPrefixBackward
+import Uniform2752LateExactPrefixAll
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-! Move a linear combination of terminal profile costs through the unrounded

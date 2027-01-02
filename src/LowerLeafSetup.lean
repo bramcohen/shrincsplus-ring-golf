@@ -40,8 +40,20 @@ theorem code_at (l : Layer) : CodeAt Signer.image (base l) (code l) := by
 
 private def groupCode (l : Layer) := ((code l).drop 7).take 9
 private def fullCode := TreeLeaf.code.drop 16 |>.take 1
-shrincs_block group512 := symRun {} (groupCode .ht0) 0x1000 9
-shrincs_block group992 := symRun {} (groupCode .ht1) 0x1000 9
+abbrev group512.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sub (.c 0x200#64) (.reg .x4))
+  let e1 : E := (.bin .remu (.reg .x4) (.c 12#64))
+  let e2 : E := (.bin .add e0 e1)
+  let e3 : E := (.bin .sltu e2 (.c 12#64))
+  ⟨⟨{ RegFile.init with r6 := (.bin .divu (.reg .x4) (.c 12#64)), r7 := e2, r8 := e3, r27 := e1 }, [], []⟩, (.ite .ne e3 (.c 0#64) (.c 0x1028#64) (.c 0x1024#64)), .branch, 9, 15⟩
+theorem group512 : (symRun {} (groupCode .ht0) 0x1000 9) = some group512.res := by rfl
+abbrev group992.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sub (.c 0x3e0#64) (.reg .x4))
+  let e1 : E := (.bin .remu (.reg .x4) (.c 12#64))
+  let e2 : E := (.bin .add e0 e1)
+  let e3 : E := (.bin .sltu e2 (.c 12#64))
+  ⟨⟨{ RegFile.init with r6 := (.bin .divu (.reg .x4) (.c 12#64)), r7 := e2, r8 := e3, r27 := e1 }, [], []⟩, (.ite .ne e3 (.c 0#64) (.c 0x1028#64) (.c 0x1024#64)), .branch, 9, 15⟩
+theorem group992 : (symRun {} (groupCode .ht1) 0x1000 9) = some group992.res := by rfl
 
 def groupBlock : Layer → Result | .ht1 => group992.res | _ => group512.res
 

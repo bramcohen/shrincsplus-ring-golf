@@ -2900,6 +2900,10 @@ missing = "Requires the owner and landing trees and planned inventory."
 note = "IssuedRoots2752.md"
 missing = "Requires the RoleComparison module report and count inventory"
 
+[RetainedTablesFront2752]
+note = "RetainedTablesFront2752.md"
+lines = ["pw0_max_bits=276 menus=2938 col_weights=7949 splits420=796 splits266=519 cases=288+324 fronts=38+21"]
+
 [SignLogFixedCover2752]
 note = "SignLogFixedCover2752.md"
 needs = ["c++"]

@@ -73,5 +73,7 @@ theorem OwnerMachine.local_order {hdr : Header D 0 p b c}
   exact order.loss (v := evalWithAnswerFn g (launch sk m)) (p := p) (r := sa) (a := a)
     (target := ((S sk m sa a).r1 ref p).2.2) init pre zero size room bad
 
+#print axioms owner_miss
+#print axioms OwnerMachine.local_order
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages

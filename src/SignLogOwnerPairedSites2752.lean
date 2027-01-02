@@ -17,18 +17,18 @@ variable {h : Height} {s t : MachineState} {xs : List Word} {q : Word}
 theorem both_appends (pc : s.pc = h.seek+528) (other : t.pc = h.seek+528)
     (l : Indexed (appending h s) xs q) (r : Indexed (appending h t) xs q)
     (a : Candidates (appending h s) (appending h t) xs) :
-    ∃ u v i j, Steps image s i i u ∧ Steps image t j j v ∧ i ≤ 2568 ∧ j ≤ 2568 ∧
-      Appended (loaded (appending h s)) (loaded (appending h t)) u v q xs ∧
+    ∃ u v i j, Steps SignerLog.image s i i u ∧ Steps SignerLog.image t j j v ∧ i ≤ 2568 ∧ j ≤ 2568 ∧
+      Appended (LogHeads.Append.loaded (appending h s)) (LogHeads.Append.loaded (appending h t)) u v q xs ∧
       (Accept s xs 256 → u.pc = h.seek+576) ∧ (¬ Accept s xs 256 → u.pc = h.miss) := by
   obtain ⟨u,v,i,j,first,second,li,rj,out⟩ := paired_entry a l r
-  exact ⟨u,v,_,_,(call_append pc).trans first,(call_append other).trans second,
+  exact ⟨u,v,1+i,1+j,(call_append pc).trans first,(call_append other).trans second,
     by omega,by omega,out,append_return out.left⟩
 
 theorem both_scans (pc : s.pc = h.seek+152) (other : t.pc = h.seek+152)
     (l : LogHeads.Scan.Ready (scanning h s)) (r : LogHeads.Scan.Ready (scanning h t))
     (node : t.getReg .x4 = s.getReg .x4)
     (a : Chain s (selected s) xs q) (b : Chain t (selected t) xs q) :
-    ∃ u v i j, Steps image s i i u ∧ Steps image t j j v ∧ i ≤ 14 ∧ j ≤ 14 ∧
+    ∃ u v i j, Steps SignerLog.image s i i u ∧ Steps SignerLog.image t j j v ∧ i ≤ 14 ∧ j ≤ 14 ∧
       Scanned (scanning h s) (scanning h t) u v xs ∧
       u.pc = (if xs = [] then h.seek+204 else h.seek+176) := by
   have left : Chain (scanning h s) (selected (scanning h s)) xs q :=
@@ -36,13 +36,15 @@ theorem both_scans (pc : s.pc = h.seek+152) (other : t.pc = h.seek+152)
   have right : Chain (scanning h t) (selected (scanning h t)) xs q :=
     b.keep (t := scanning h t) rfl
   obtain ⟨u,v,i,j,first,second,li,rj,out⟩ := paired_scan l r rfl node left right
-  refine ⟨u,v,_,_,(call_scan pc).trans first,(call_scan other).trans second,
+  refine ⟨u,v,1+i,1+j,(call_scan pc).trans first,(call_scan other).trans second,
     by omega,by omega,out,?_⟩
+  have link : (scanning h s).getReg .x1 = h.seek+152+4 := by
+    rw [scanning,MachineState.getReg_setPC,MachineState.getReg_setReg_eq (by decide)]
   cases xs with
-  | nil => exact (exhausted left out.left).1.trans (by cases h <;> rfl)
+  | nil => exact (exhausted left out.left).1.trans (by rw [link]; cases h <;> decide)
   | cons p ps =>
     rw [if_neg (show p::ps ≠ [] by simp)]
-    exact (found left out.left).1.trans (by cases h <;> rfl)
+    exact (found left out.left).1.trans (by rw [link]; cases h <;> decide)
 
 #print axioms both_appends
 #print axioms both_scans

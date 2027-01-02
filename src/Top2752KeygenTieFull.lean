@@ -124,6 +124,12 @@ theorem total_2752 (h : Hash) (sk : SecretKey) :
     ∃ pk, (evalWithAnswerFn h (images2752.run .keygen sk)).output = some pk :=
   ⟨_, ((path_of_tie_at (tie sk) rfl (tie_hm sk)).run (tie_fits sk) h).1⟩
 
+theorem keygen_cycles_2752 (h : Hash) (sk : SecretKey) :
+    (evalWithAnswerFn h (images2752.run .keygen sk)).cycles < CYCLE_LIMIT :=
+  lt_of_le_of_lt
+    (((path_of_tie_at (tie sk) rfl (tie_hm sk)).run (tie_fits sk) h).2.2.2.2)
+    (tie_fits sk)
+
 theorem off_lost_2752 (lost : SecretKey → OracleComp HashSpec Bool) :
     ∀ (h : Hash) (sk : SecretKey), evalWithAnswerFn h (lost sk) = false →
       ∃ pk, (evalWithAnswerFn h (images2752.run .keygen sk)).output = some pk :=
@@ -137,6 +143,7 @@ noncomputable def keyEvidence : KeyEvidence images2752 Keygen.RootPackets.Pair :
 #print axioms tie_fits
 #print axioms moment_2752
 #print axioms total_2752
+#print axioms keygen_cycles_2752
 #print axioms off_lost_2752
 #print axioms keyEvidence
 

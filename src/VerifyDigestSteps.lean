@@ -1,5 +1,5 @@
 import Alias29Reloc
-import Alias29RvTactic
+import Alias29RvPath
 import SaltBlockSteps
 
 /-! A relocatable, single-block verifier digest. The two salt words
@@ -23,7 +23,9 @@ def prep : List (BitVec 32) :=
 
 def code := prep ++ [0x00000073]
 
-shrincs_block setup := symRun {} prep 0x1000 17
+abbrev setup.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x1040#64) }, [(⟨none, 0x1038#64⟩, (.c 0#64)), (⟨none, 0x1030#64⟩, (.ld (.c 72#64))), (⟨none, 0x1028#64⟩, (.ld (.c 64#64))), (⟨none, 0x1020#64⟩, (.ld (.c 56#64))), (⟨none, 0x1018#64⟩, (.ld (.c 48#64))), (⟨none, 0x1010#64⟩, (.reg .x9)), (⟨none, 0x1008#64⟩, (.reg .x8)), (⟨none, 0x1000#64⟩, (.c 3#64))], []⟩, (.c 0x1044#64), .fuel, 17, 17⟩
+theorem setup : (symRun {} prep 0x1000 17) = some setup.res := by rfl
 
 def atHash (s : MachineState) := setup.res.st.toState s (s.pc + 68)
 

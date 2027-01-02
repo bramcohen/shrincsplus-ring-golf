@@ -1,4 +1,4 @@
-import Uniform2754OutsideTripleInteriorWidth
+import Uniform2754OutsideStoredInteriorWidth
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Narrow
 open Finset
 open scoped Classical

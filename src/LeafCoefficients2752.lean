@@ -32,8 +32,13 @@ def OutsideCoeffs (a : Word) := OutsideAnswers a ∧ (a.toNat < 0x5000 ∨ 0x525
 
 private def clearCode := (coefCode false).take 4
 private def storeCode := ((coefCode false).drop 9).take 6
-shrincs_block clearPart := symRun {} clearCode 0x1000 4
-shrincs_block storePart := symRun {} storeCode 0x1000 6
+abbrev clearPart.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.c 0#64), r14 := (.c 0#64), r15 := (.c 0#64), r28 := (.reg .x12) }, [], []⟩, (.c 0x1010#64), .fuel, 4, 4⟩
+theorem clearPart : (symRun {} clearCode 0x1000 4) = some clearPart.res := by rfl
+abbrev storePart.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x30) (.c 0xffffffffffffffff#64))
+  ⟨⟨{ RegFile.init with r8 := (.bin .add (.reg .x8) (.c 24#64)), r30 := e0 }, [(⟨(some (.reg .x8)), 16#64⟩, (.reg .x15)), (⟨(some (.reg .x8)), 8#64⟩, (.reg .x14)), (⟨(some (.reg .x8)), 0#64⟩, (.reg .x13))], [.valid ⟨(some (.reg .x8)), 16#64⟩ 8, .valid ⟨(some (.reg .x8)), 8#64⟩ 8, .valid ⟨(some (.reg .x8)), 0#64⟩ 8]⟩, (.ite .ne e0 (.c 0#64) (.c 0xfdc#64) (.c 0x1018#64)), .branch, 6, 6⟩
+theorem storePart : (symRun {} storeCode 0x1000 6) = some storePart.res := by rfl
 
 variable {sign : Bool} {site : Site} {s : MachineState} {i n k : Nat}
 

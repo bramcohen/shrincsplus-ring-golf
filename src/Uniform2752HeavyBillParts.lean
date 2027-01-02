@@ -1,6 +1,6 @@
 import Uniform2752LargeSweep
 import Uniform2752SpillWire
-import Uniform2754PairedHighDuoSchedule
+import Uniform2754PairedHighDuoSchedulePacked2752
 
 /-!
 # `hH1` from the deep-row inputs

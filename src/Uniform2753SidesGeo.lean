@@ -1,4 +1,4 @@
-import Uniform2753OpenJoin
+import Uniform2753OpenCore
 import Uniform2753SidesData
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp

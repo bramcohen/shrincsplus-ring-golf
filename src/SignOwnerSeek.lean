@@ -27,10 +27,37 @@ theorem Site.shared (site : Site base) : Shared Signer.image base := Or.inr (Or.
 
 def slice (i n : Nat) := (ownerCode.drop i).take n
 
-shrincs_block room := symRun {} (slice 1 3) 0x1000 3
-shrincs_block left := symRun {} (slice 45 3) 0x1000 3
-shrincs_block right := symRun {} (slice 48 3) 0x1000 3
-shrincs_block lengths := symRun {} (slice 55 9) 0x1000 9
+abbrev room.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x4))
+  let e1 : E := (.un (.ld .wu 4) e0)
+  let e2 : E := (.bin .add (.reg .x4) (.c 8#64))
+  let e3 : E := (.ld e2)
+  let e4 : E := (.un (.ld .wu 0) e3)
+  ⟨⟨{ RegFile.init with r8 := e1, r9 := e4 }, [], [.valid ⟨(some (.reg .x4)), 8#64⟩ 4, .align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 4#64⟩ 4]⟩, (.ite .geu e1 e4 (.c 0x1254#64) (.c 0x100c#64)), .branch, 3, 3⟩
+theorem room : (symRun {} (slice 1 3) 0x1000 3) = some room.res := by rfl
+abbrev left.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r17 := (.reg .x20), r18 := (.bin .add (.reg .x16) (.c 0xffffffffffffffe0#64)) }, [], []⟩, (.c 0x10b4#64), .jump, 3, 3⟩
+theorem left : (symRun {} (slice 45 3) 0x1000 3) = some left.res := by rfl
+abbrev right.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r17 := (.bin .add (.reg .x16) (.c 0xffffffffffffffe0#64)), r18 := (.reg .x20) }, [], []⟩, (.c 0x10a8#64), .jump, 3, 3⟩
+theorem right : (symRun {} (slice 48 3) 0x1000 3) = some right.res := by rfl
+abbrev lengths.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x8))
+  let e1 : E := (.un (.ld .wu 0) e0)
+  let e2 : E := (.bin .add (.reg .x8) (.c 40#64))
+  let e3 : E := (.ld e2)
+  let e4 : E := (.un (.ld .wu 4) e3)
+  let e5 : E := (.bin .sub e4 e1)
+  let e6 : E := (.bin .add (.reg .x9) (.c 40#64))
+  let e7 : E := (.ld e6)
+  let e8 : E := (.un (.ld .wu 4) e7)
+  let e9 : E := (.bin .add e5 e8)
+  let e10 : E := (.ld (.reg .x9))
+  let e11 : E := (.un (.ld .wu 0) e10)
+  let e12 : E := (.bin .sub e9 e11)
+  let e13 : E := (.bin .srl e12 (.c 5#64))
+  ⟨⟨{ RegFile.init with r16 := e1, r20 := e13, r21 := e11 }, [], [.valid ⟨(some (.reg .x9)), 0#64⟩ 4, .align8 (.reg .x9), .valid ⟨(some (.reg .x9)), 44#64⟩ 4, .valid ⟨(some (.reg .x8)), 44#64⟩ 4, .align8 (.reg .x8), .valid ⟨(some (.reg .x8)), 0#64⟩ 4]⟩, (.ite .geu (.reg .x13) e13 (.c 0x117c#64) (.c 0x1024#64)), .branch, 9, 9⟩
+theorem lengths : (symRun {} (slice 55 9) 0x1000 9) = some lengths.res := by rfl
 
 private theorem Site.run (site : Site base)
     (run : symRun {} (slice i n) 0x1000 n = some r)

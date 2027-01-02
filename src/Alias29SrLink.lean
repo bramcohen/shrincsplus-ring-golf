@@ -154,9 +154,44 @@ theorem Lnk.spec {f B eb bt j : Nat} {es : List PEnt} {L : List Nat} {s t : Mach
 
 /-! ### `ms_link` -/
 
-shrincs_block lk1 := symRun {} (CODE_ms_link.take 15) 0x1000#64 15
-shrincs_block lk2 := symRun {} ((CODE_ms_link.drop 15).take 2) 0x1000#64 2
-shrincs_block lk3 := symRun { noAlias := true } ((CODE_ms_link.drop 18).take 14) 0x1000#64 14
+abbrev lk1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x10) (.c 1#64))
+  let e1 : E := (.bin .add e0 (.reg .x10))
+  let e2 : E := (.bin .sll e1 (.c 3#64))
+  let e3 : E := (.bin .add (.reg .x13) e2)
+  let e4 : E := (.bin .add (.reg .x9) (.c 40#64))
+  let e5 : E := (.ld e4)
+  let e6 : E := (.bin .sll (.reg .x8) e5)
+  let e7 : E := (.bin .add e6 (.reg .x15))
+  let e8 : E := (.ld e3)
+  let e9 : E := (.bin .and e8 (.reg .x31))
+  let e10 : E := (.bin .sll e9 (.c 3#64))
+  let e11 : E := (.bin .add e7 e10)
+  let e12 : E := (.ld e11)
+  let e13 : E := (.bin .add (.reg .x10) (.c 1#64))
+  ⟨⟨{ RegFile.init with r5 := e3, r6 := e11, r7 := e12, r10 := e13, r29 := (.bin .sll e13 (.c 32#64)), r30 := e10 }, [], [.valid ⟨(some e11), 0#64⟩ 8, .valid ⟨(some (.reg .x9)), 40#64⟩ 8, .valid ⟨(some e3), 0#64⟩ 8]⟩, (.ite .ne e12 (.c 0#64) (.c 0x1048#64) (.c 0x103c#64)), .branch, 15, 15⟩
+theorem lk1 : (symRun {} (CODE_ms_link.take 15) 0x1000#64 15) = some lk1.res := by rfl
+abbrev lk2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .or (.reg .x29) (.reg .x10))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [(⟨(some (.reg .x6)), 0#64⟩, e0)], [.valid ⟨(some (.reg .x6)), 0#64⟩ 8]⟩, (.c 0x1008#64), .fuel, 2, 2⟩
+theorem lk2 : (symRun {} ((CODE_ms_link.drop 15).take 2) 0x1000#64 2) = some lk2.res := by rfl
+abbrev lk3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .srl (.reg .x7) (.c 32#64))
+  let e1 : E := (.bin .add e0 (.c 0xffffffffffffffff#64))
+  let e2 : E := (.bin .sll e1 (.c 1#64))
+  let e3 : E := (.bin .add e2 e0)
+  let e4 : E := (.bin .add e3 (.c 0xffffffffffffffff#64))
+  let e5 : E := (.bin .sll e4 (.c 3#64))
+  let e6 : E := (.bin .add (.reg .x13) e5)
+  let e7 : E := (.bin .sll (.reg .x7) (.c 32#64))
+  let e8 : E := (.bin .srl e7 (.c 32#64))
+  let e9 : E := (.bin .or e8 (.reg .x29))
+  let e10 : E := (.bin .sll (.reg .x10) (.reg .x14))
+  let e11 : E := (.bin .add e6 (.c 16#64))
+  let e12 : E := (.ld e11)
+  let e13 : E := (.bin .or e12 e10)
+  ⟨⟨{ RegFile.init with r5 := e6, r7 := e9, r10 := e10, r28 := e13 }, [(⟨(some (.reg .x6)), 0#64⟩, e9), (⟨(some e6), 16#64⟩, e13)], [.valid ⟨(some (.reg .x6)), 0#64⟩ 8, .valid ⟨(some e6), 16#64⟩ 8]⟩, (.c 0x1038#64), .fuel, 14, 14⟩
+theorem lk3 : (symRun { noAlias := true } ((CODE_ms_link.drop 18).take 14) 0x1000#64 14) = some lk3.res := by rfl
 
 theorem lo0_toNat (v : Node) : (nodeLo0 v).toNat = v.toNat % 2 ^ 64 := by unfold nodeLo0; rw [BitVec.extractLsb'_toNat]; simp
 

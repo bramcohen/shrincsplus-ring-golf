@@ -12,7 +12,13 @@ set_option autoImplicit false
 set_option maxRecDepth 15000
 set_option maxHeartbeats 750000
 
-shrincs_block readPair := symRun {} (part 99 9) (pc 99) 9
+abbrev readPair.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 16#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .remu e1 (.reg .x3))
+  let e3 : E := (.bin .sll e2 (.c 57#64))
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e3, r13 := (.ld (.reg .x12)), r14 := (.bin .or (.bin .srl (.bin .sll (.ld (.bin .add (.reg .x12) (.c 8#64))) (.c 7#64)) (.c 7#64)) e3), r15 := (.bin .srl e2 (.c 7#64)) }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x1b10#64), .fuel, 9, 12⟩
+theorem readPair : (symRun {} (part 99 9) (pc 99) 9) = some readPair.res := by rfl
 
 def decode (a : BitVec 256) : Label :=
   let digit := rv64_remu (a.extractLsb' 128 64) 131

@@ -24,17 +24,17 @@ These are the capacities of partner tests and deep twin comparisons.
 There are I = 24500 indexed slots, M = 1150000 offers, and 14 possible
 draws. The following bounds include unsuccessful production.
 
-    blocks   = 2F + 49L + M
+    blocks   = (F − L) + 49L + M = F + 48L + M
     ordinary = 4Q + 7T + 2560 I + 764 F + 2630 L + 206 M + 65536 × 14
 
 | H | F | L | Q | T | blocks | ordinary |
 |---|---:|---:|---:|---:|---:|---:|
-| 4 | 54916 | 9856 | 23224848 | 23209640 | 1742776 | 623781480 |
-| 5 | 56420 | 8768 | 21600368 | 21584408 | 1692472 | 604194552 |
-| 6 | 63620 | 13504 | 21918688 | 21899128 | 1938936 | 625627352 |
+| 4 | 54916 | 9856 | 23224848 | 23209640 | 1678004 | 623781480 |
+| 5 | 56420 | 8768 | 21600368 | 21584408 | 1627284 | 604194552 |
+| 6 | 63620 | 13504 | 21918688 | 21899128 | 1861812 | 625627352 |
 
 Even the independent maxima with T weakened to Q fit the walk's
-1938936 blocks and 655300207 ordinary, with 15168175 ordinary left.
+1938936 blocks and 655300207 ordinary, with 77124 blocks and 15168175 ordinary left.
 The [arithmetic check](scripts/LogCapOwnerMeter2752.py) evaluates the
 three rows and the local inequalities. It does not check code windows.
 
@@ -180,11 +180,28 @@ following decomposition.
   reads the certified links. Keep links of already live cells,
   including when both sides reference the same quarter. This proof
   needs neither a successful menu label nor distinct tip values.
-* In addition to the menu, allow two blocks per nonroot production.
-  The internal match has one pair hash and the tip root is already
-  included in the menu. The pending depth-one append is counted as
-  production even on overflow or equality. All other hash calls
-  in the walk are issued at offers.
+* Each internal production issues one pair hash. The packet setup
+  and answer have no other ECALL. See `OwnerMatched2752.lean`,
+  `fixed`, for the 13-step preparation and the one-block equality
+  at the actual query. Transfer the pair windows onto the capped
+  image only up to the append dispatch. Its changes concern the
+  ordinary insertion and miss path. The indexed append tests and
+  writes memory without issuing. Charge the pending pair hash to
+  the next unoccupied internal slot even when the append fails.
+  Each successful insertion advances END. A failed one ends the
+  run. Thus there are at most F − L internal productions.
+* A tip has no pair hash after the menu. In
+  `SignLogCapMenuRoot2752.lean` the root uses 23 preparation words,
+  the request at 0x6fbc, and 26 answer words. This one request is
+  the final block in 49. `OwnerTipScan2752.lean` uses ordinary
+  instructions to probe older records and set flags. Every menu
+  invocation belongs to its own tip slot, so at most L are issued.
+* Issue the callback block only on the positive-debit path. Neither
+  the full branch, directory overflow, twin, nor empty debit
+  adds a call. Summing the three disjoint kinds of ECALL gives
+  F + 48L + M ≤ 63620 + 48 × 13504 + 1150000 = 1861812.
+  Weaken once to the walk interface. The 77124 extra blocks
+  remain available inside that interface.
 
 For the linear ordinary work let N count productions including such a
 pending attempt. There are at most F. In every finite prefix, the only

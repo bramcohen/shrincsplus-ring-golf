@@ -16,10 +16,20 @@ def select5 : Code := [0x00500393, 0x0c740463]
 def select6 : Code := [0x00600393, 0x16740c63]
 def invalid : Code := [0x9e4fa06f]
 
-shrincs_block four := symRun {} select4 0x7164#64 5
-shrincs_block five := symRun {} select5 0x7178#64 2
-shrincs_block six := symRun {} select6 0x7180#64 2
-shrincs_block bad := symRun {} invalid 0x7188#64 1
+abbrev four.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 0xfffffffffffff848#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r7 := (.c 4#64), r8 := e1, r11 := (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff810#64))) }, [(⟨(some (.reg .x2)), 40#64⟩, (.c 0#64))], [.valid ⟨(some (.reg .x2)), 0xfffffffffffff848#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ 8, .valid ⟨(some (.reg .x2)), 40#64⟩ 8]⟩, (.ite .eq e1 (.c 4#64) (.c 0x718c#64) (.c 0x7178#64)), .branch, 5, 5⟩
+theorem four : (symRun {} select4 0x7164#64 5) = some four.res := by rfl
+abbrev five.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r7 := (.c 5#64) }, [], []⟩, (.ite .eq (.reg .x8) (.c 5#64) (.c 0x7244#64) (.c 0x7180#64)), .branch, 2, 2⟩
+theorem five : (symRun {} select5 0x7178#64 2) = some five.res := by rfl
+abbrev six.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r7 := (.c 6#64) }, [], []⟩, (.ite .eq (.reg .x8) (.c 6#64) (.c 0x72fc#64) (.c 0x7188#64)), .branch, 2, 2⟩
+theorem six : (symRun {} select6 0x7180#64 2) = some six.res := by rfl
+abbrev bad.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0x136c#64), .jump, 1, 1⟩
+theorem bad : (symRun {} invalid 0x7188#64 1) = some bad.res := by rfl
 
 private theorem select_at : CodeAt image 0x7164 (select4 ++ select5 ++ select6 ++ invalid) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

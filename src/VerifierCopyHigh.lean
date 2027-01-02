@@ -25,8 +25,13 @@ theorem copy_at : CodeAt image 5856 copyHigh :=
 def setupCode := copyHigh.take 8
 def advanceCode := (copyHigh.drop 10).take 3
 
-shrincs_block setup := symRun {} setupCode 5856 8
-shrincs_block advance := symRun {} advanceCode 5896 3
+abbrev setup.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.c 0xa45#64), r6 := (.c 0x6000#64), r7 := (.c 0xb10#64), r11 := (.c 0x60c8#64), r31 := (.c 0x6000#64) }, [], []⟩, (.c 0x1700#64), .fuel, 8, 8⟩
+theorem setup : (symRun {} setupCode 5856 8) = some setup.res := by rfl
+abbrev advance.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x5) (.c 1#64))
+  ⟨⟨{ RegFile.init with r5 := e0, r6 := (.bin .add (.reg .x6) (.c 1#64)) }, [], []⟩, (.ite .ltu e0 (.reg .x7) (.c 0x1700#64) (.c 0x1714#64)), .branch, 3, 3⟩
+theorem advance : (symRun {} advanceCode 5896 3) = some advance.res := by rfl
 
 def src (i : Nat) := BitVec.ofNat 64 (2629+i)
 def dst (i : Nat) := BitVec.ofNat 64 (0x6000+i)

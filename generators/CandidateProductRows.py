@@ -2,8 +2,7 @@
 from collections import Counter, defaultdict
 from hashlib import sha256
 from itertools import accumulate, product
-from pathlib import Path
-import re
+from tools.d1_rank_columns import alphabet_words
 
 SHAPES = (("top", 255, 4), ("second", 255, 3), ("second", 255, 2),
           ("second", 255, 1), ("middle", 1445, 0), ("last", 2025, 0))
@@ -20,10 +19,8 @@ U = 1 << BIN_BITS
 
 def corners(shape):
     name, size, _ = SHAPES[shape]
-    source = (Path(__file__).resolve().parents[1] / "src/Alias29Alphabet.lean").read_text()
-    bank, = re.findall(rf"def {name} : Nat := 0x([0-9a-fA-F]+)", source)
-    value = int(bank, 16)
-    words = [tuple((value >> (16*i + 4*d)) & 15 for d in range(4)) for i in range(size)]
+    words = [tuple((word >> (4*d)) & 15 for d in range(4))
+             for word in alphabet_words(name, size)]
     end = tuple(max(col) + 1 for col in zip(*words))
     # One bit per labelled word, including repeats. Each day admits a prefix
     # of digit values; intersect day sets to count any half-open window.

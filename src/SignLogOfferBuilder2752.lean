@@ -45,7 +45,7 @@ theorem builder_span (req : Request LogCap.extra old decoded p n k l s) (h : Has
   have pc : u.pc = LowerLeaf.base l := by rw [lead.pc]; cases l <;> rfl
   have sp := (lead.kept .x2 (by decide)).trans req.base
   obtain ⟨v,qs,j,o,path,calls,trace,len,cap,_,cost,built⟩ := Leaf.build_prefix h pc sp
-  refine ⟨u,v,lead,built,?_,4+j,qs,front.trans path,empty.trans calls,by omega⟩
+  refine ⟨u,v,lead,built,?_,4+j,qs,front.trans path,empty.trans calls,by omega,fun _ _ => trivial⟩
   have seg := trace.fixed.bind (final := fun w => w = v) (b' := 0) (o' := 0)
     (fun w e => FixedSegment.next (Eq.symm (show v = w from e)))
   refine .steps run (seg.weaken len.le ?_)
@@ -64,4 +64,5 @@ theorem request_span (req : Request LogCap.extra old decoded p n k l s)
   rw [← a,← b,Nat.add_sub_cancel]
   cases l <;> exact first.thenSpan last
 
+#print axioms entry_prefix
 end Alias29.U2752.SignerLog.Scan.Offers

@@ -842,6 +842,16 @@ theorem onMiss_lost {A : Type} (d : Keygen.Plan A) (f : Node × Node → A) (sk 
     (fun i _ _ => draws_lost_aligned d sk i g)
     ((bDedup_root_miss _ _).mp hroot_none)
 
+/-- The two-pass keygen plan supplies its own finite domain and empty-root draws. -/
+theorem keygen_empty_root_witness (sk : SecretKey) :
+    ∃ (D : Finset Query) (x : ∀ j : Site, Draw (D → BitVec 256) j),
+      footprint (liftM (KeygenTie.plan.lost sk) : OracleComp World Bool) ⊆ D ∧
+      (∀ g, evalWithAnswerFn (extend D ∅ g) (KeygenTie.plan.tree sk) = none →
+        EmptyRoot x g) :=
+  ⟨D_lost KeygenTie.plan sk, draws_lost KeygenTie.plan sk,
+    covers_lost KeygenTie.plan sk,
+    onMiss_lost KeygenTie.plan KeygenTie.narrow sk (KeygenTie.model sk)⟩
+
 /-- `Plan.lost_bound` for any plan whose tree is a map of `Top.root scanFull sk`. -/
 theorem plan_lost_bound {A : Type} (d : Keygen.Plan A) (f : Node × Node → A) (sk : SecretKey)
     (hmodel : d.tree sk = Option.map f <$> Alias29.U2752.Top.root scanFull sk) :
@@ -896,6 +906,7 @@ def keygenTie_evidence_split (s : Submission)
 #print axioms Alias29.U2752.Top.open3_fullPass_ok
 #print axioms draws_lost_aligned
 #print axioms onMiss_lost
+#print axioms keygen_empty_root_witness
 #print axioms plan_lost_bound
 #print axioms keygenTie_lost_bound
 #print axioms keygenTie_evidence_direct

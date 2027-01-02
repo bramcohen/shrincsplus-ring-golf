@@ -24,20 +24,8 @@ namespace Narrow
 
 variable [Fact (RankStepHoldsNarrow sharedEBank)]
 
-theorem rootCostV_9_32 : Columns.RootCostV 1 ⟨8, by decide⟩ :=
-  rootCostV_of_quota 1 ⟨8, by decide⟩
-    ((not_mem_alignedCells_iff _ _).mpr (by unfold isProductCell; decide))
-    Cell9_32.quota9_32 quota9_32_ok rfl G9_32_bankG
 
-theorem rootCostV_10_32 : Columns.RootCostV 1 ⟨9, by decide⟩ :=
-  rootCostV_of_quota 1 ⟨9, by decide⟩
-    ((not_mem_alignedCells_iff _ _).mpr (by unfold isProductCell; decide))
-    Cell10_32.quota10_32 quota10_32_ok rfl G10_32_bankG
 
-theorem rootCostV_11_32 : Columns.RootCostV 1 ⟨10, by decide⟩ :=
-  rootCostV_of_quota 1 ⟨10, by decide⟩
-    ((not_mem_alignedCells_iff _ _).mpr (by unfold isProductCell; decide))
-    Cell11_32.quota11_32 quota11_32_ok rfl G11_32_bankG
 
 theorem rootCostV_12_32 : Columns.RootCostV 1 ⟨11, by decide⟩ :=
   rootCostV_of_quota 1 ⟨11, by decide⟩
@@ -109,14 +97,7 @@ theorem rootCostV_25_32 : Columns.RootCostV 1 ⟨24, by decide⟩ :=
     ((not_mem_alignedCells_iff _ _).mpr (by unfold isProductCell; decide))
     Cell25_32.quota25_32 quota25_32_ok rfl G25_32_bankG
 
-theorem rootCostV_26_32 : Columns.RootCostV 1 ⟨25, by decide⟩ :=
-  rootCostV_of_quota 1 ⟨25, by decide⟩
-    ((not_mem_alignedCells_iff _ _).mpr (by unfold isProductCell; decide))
-    Cell26_32.quota26_32 quota26_32_ok rfl G26_32_bankG
 
-#print axioms rootCostV_9_32
-#print axioms rootCostV_10_32
-#print axioms rootCostV_11_32
 #print axioms rootCostV_12_32
 #print axioms rootCostV_13_32
 #print axioms rootCostV_14_32
@@ -131,7 +112,6 @@ theorem rootCostV_26_32 : Columns.RootCostV 1 ⟨25, by decide⟩ :=
 #print axioms rootCostV_23_32
 #print axioms rootCostV_24_32
 #print axioms rootCostV_25_32
-#print axioms rootCostV_26_32
 
 end Narrow
 end StepsR

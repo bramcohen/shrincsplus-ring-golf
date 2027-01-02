@@ -1,0 +1,89 @@
+import R9aSearchTipCut2752
+import SignLogA5TipReturn2752
+
+/-! See R9aTraversal2752.md. -/
+namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open Alias29.U2752.Signer.Scan
+open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
+open Cache (Slot Paired addrOf)
+open Signer.OwnerTip (w read small)
+open WordMem
+set_option autoImplicit false
+set_option maxRecDepth 24000
+set_option maxHeartbeats 2400000
+
+open Uniform2752.Digest (Place)
+open Attached.Route (height)
+open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.Heap (width)
+open TopSeek (word)
+
+variable {h : Height} {s t u v : MachineState} {j i k n : ℕ} {p : Place}
+
+open Stores.Owner.Heap (Active)
+open Alias29.U2752.LogCap.OwnerPass (slots credit)
+open Reserve (rank suffix)
+variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {x : Duo} {a b : MachineState}
+  {B M : ℕ}
+variable {result : Option ℕ} {r : ℕ} {l o : MachineState}
+open Stores.Owner.Lazy (source)
+
+theorem tipReturnAcross (f : Starting x a b) (held : Held a b s t)
+    (old : BothAcross x A c L s t) (leaf : h.count ≤ j) (hi : j < 2*h.count)
+    (left : AtTip h c s j) (right : AtTip h c t j)
+    (spine : Spine h c s t j) (rest : Resting h A c s t 0) :
+    ∃ u v len M, OwnerWalk x.h x.p s t u v len ∧ BoundaryAcross x h u v M ∧
+      M+(6+len) ≤ rank A c L s j := by
+  have size : 3 < h.count := by cases h <;> decide
+  have la := f.offers.1.move held.left
+  have lb := f.offers.2.move held.right
+  obtain ⟨u,v,len,K,walk,book,out,_,cost⟩ :=
+    old.ok.book.tipRun x.h old.ctx.data la lb leaf hi left right old.twins
+  obtain ⟨_,_,one,two,_⟩ := out.calls
+  have l := left.finishAcross old.ok.book.left leaf hi old.ctrl one
+  have r := right.finishAcross old.ok.book.right leaf hi old.ctrl' two
+  have next : BothAcross x A (bump c j 1) K u v := by
+    refine ⟨⟨book,old.ok.fit.tip old.ok.book.left leaf hi left one⟩,
+      ⟨old.ctx.desc.tip old.ok.book walk leaf hi left right la lb out,old.ctx.data.move l.copy r.copy⟩,
+      old.dir.tip old.ctx.desc old.ok.book la walk leaf hi left right out,
+      headUpdate old.heads l.update,l.active,r.active,old.space.update l.update,
+      old.other.update r.update,l.control,r.control,out.flag,?_⟩
+    rw [walk.left.quiet.number]; exact old.more
+  obtain ⟨m,src,prev,wait⟩ := spine.pop (by omega)
+  have after := prev.returnTo src l.update r.update
+  have idle := (rest.skip j).returnTo src l.update r.update (by intro lt; omega)
+  have fresh := next.fresh (by omega : 1 < j/2) (wait.supplied src l.update r.update)
+    after idle l.pc r.pc (by rw [l.ptr,← src]) (by rw [r.ptr,← src])
+  exact ⟨u,v,len,_,walk,.fresh fresh,
+    Reserve.rankTip leaf hi old.left.toInventory left.room wait.left src l.update cost A⟩
+
+theorem SeekingAcross.tip (a' : SeekingAcross x A c L s t j)
+    (leaf : h.count ≤ j) (room : endAt s j < limitAt s j)
+    (f : Starting x a b) (held : Held a b s t)
+    (ih : SmallerAcross x h a b (rank A c L s j)) : WithinAcross x s t (rank A c L s j) := by
+  have old := a'.both
+  have free := old.room a'.lo a'.hi room
+  obtain ⟨i,run,pc,ptr,one⟩ := tipTest old.left a'.pc a'.ptr leaf a'.hi room
+  obtain ⟨o,run',pc',ptr',two⟩ := tipTest old.right a'.pc' a'.ptr' leaf a'.hi free
+  have enter := staticWalkAcross x run run' one two (by rw [pc]; cases h <;> decide) (pc'.trans pc.symm)
+  have here := enter.held held
+  have now := old.same one two
+  have left : AtTip h c i j :=
+    ⟨now.left,now.space,menuParams f.run.pair.first here.left,pc,ptr,by
+      simpa only [(sameFrames one two c j).finish,(sameFrames one two c j).limit] using room⟩
+  have right : AtTip h c o j :=
+    ⟨now.right,now.other,menuParams f.run.pair.second here.right,pc',ptr',now.room a'.lo a'.hi left.room⟩
+  obtain ⟨u,v,len,M,walk,cut,cost⟩ := tipReturnAcross f here now leaf a'.hi left right
+    (a'.spine.move (fun i _ _ _ => sameFrames one two c i))
+    (a'.rest.move (fun i _ _ _ => sameFrames one two c i))
+  rw [Reserve.rankSame (sameUpdate one)] at cost
+  have next := ih (by omega : M < rank A c L s j) (walk.held here) cut
+  exact (next.prepend (B := M+len) walk le_rfl).prepend enter (by omega)
+
+#print axioms tipReturnAcross
+#print axioms SeekingAcross.tip
+end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

@@ -1,6 +1,6 @@
 import Uniform2754PairedLowCompare
 import Uniform2754PairedLowOpening
-import Uniform2754PairedLowVector
+import Uniform2754PairedLowSixRow
 namespace Alias29.PairLite.Tape.P1.Compact
 open FastRows
 abbrev Table := Nat → Nat → Bool → Nat × Nat

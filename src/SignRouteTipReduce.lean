@@ -37,9 +37,20 @@ private theorem tail_at (l : Layer) : CodeAt image (finalPC l) (tailCode l) := b
 private theorem reduce_at (l : Layer) : CodeAt image (reducePC l) reduceCode := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block short := symRun {} (tailCode .ht0) (finalPC .ht0) 3
-shrincs_block long := symRun {} (tailCode .ht1) (finalPC .ht1) 3
-shrincs_block reduce := symRun {} reduceCode 0x1000 10
+abbrev short.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r18 := (.c 0#64), r19 := (.c 56#64) }, [], []⟩, (.c 0x3b1c#64), .jump, 3, 3⟩
+theorem short : (symRun {} (tailCode .ht0) (finalPC .ht0) 3) = some short.res := by rfl
+abbrev long.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r18 := (.c 0#64), r19 := (.c 55#64) }, [], []⟩, (.c 0x4630#64), .jump, 3, 3⟩
+theorem long : (symRun {} (tailCode .ht1) (finalPC .ht1) 3) = some long.res := by rfl
+abbrev reduce.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 8#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .sub (.c 64#64) (.reg .x19))
+  let e3 : E := (.bin .sll e1 e2)
+  let e4 : E := (.bin .srl e3 e2)
+  ⟨⟨{ RegFile.init with r13 := (.ld (.reg .x12)), r14 := e4, r15 := (.bin .or (.bin .sll (.bin .remu (.ld (.bin .add (.reg .x12) (.c 16#64))) (.reg .x27)) (.reg .x19)) e4), r16 := e2 }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x1028#64), .fuel, 10, 13⟩
+theorem reduce : (symRun {} reduceCode 0x1000 10) = some reduce.res := by rfl
 
 def tail (l : Layer) :=
   { (choose l short.res long.res long.res) with pc := .c (reducePC l) }
