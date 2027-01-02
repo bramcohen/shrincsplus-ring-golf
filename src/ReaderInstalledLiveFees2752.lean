@@ -801,6 +801,63 @@ theorem installed_budget (hΔ : GD.Δ = B.layer) (ω : Ω) (a' s' : Half) :
     rw [dif_neg hu, dif_neg hu, dif_neg hu, dif_neg hu, dif_neg hu, dif_neg hu]
     norm_num
 
+def dqStepFee (kind : Option LiveKind) : ℚ :=
+  Uniform2754.Menu.m * ind (kind = some .deep) + rateV * ind (kind = some .guard) +
+    floorQ * ind (kind = some .low)
+
+def dqStepHit (i : ℕ) (ω : Ω) : Prop := ∃ hu : B.usable ω,
+  HitDQ (GD.Δ ⟨ω, hu⟩) (B.labels ⟨ω, hu⟩) (B.tree ⟨ω, hu⟩) (B.suffix ⟨ω, hu⟩)
+    (GD.Q ⟨ω, hu⟩) (GD.zavail ⟨ω, hu⟩) i
+
+/-- Sum the per-step deep and quarter comparisons against one opportunity fee at each step. -/
+theorem eD_of_opportunity_step_bounds
+    (step : ∀ i < Q - 6,
+      (∑ ω : Ω, ind (dqStepHit B GD i ω)) ≤ ∑ ω : Ω, dqStepFee (opportunityAt B GD ω i)) :
+    (∑ ω : Ω, installedD0 B GD ω 0 0) ≤ ∑ ω : Ω, liveH0 (opportunityAt B GD ω) (Q - 6) := by
+  calc
+    (∑ ω : Ω, installedD0 B GD ω 0 0) ≤ ∑ ω : Ω, ∑ i ∈ range (Q - 6), ind (dqStepHit B GD i ω) := by
+      refine sum_le_sum fun ω _ => ?_
+      by_cases hu : B.usable ω
+      · rw [installedD0, dif_pos hu]
+        by_cases event : ∃ i < Q - 6,
+            HitDQ (GD.Δ ⟨ω, hu⟩) (B.labels ⟨ω, hu⟩) (B.tree ⟨ω, hu⟩) (B.suffix ⟨ω, hu⟩)
+              (GD.Q ⟨ω, hu⟩) (GD.zavail ⟨ω, hu⟩) i
+        · obtain ⟨i, hi, win⟩ := event
+          exact (ind_le_one_of _ (dqStepHit B GD i ω) (fun _ => ⟨hu, win⟩)).trans
+            (single_le_sum (fun j _ => ind_nonneg (dqStepHit B GD j ω)) (mem_range.mpr hi))
+        · rw [ind, if_neg event]
+          exact sum_nonneg fun j _ => ind_nonneg (dqStepHit B GD j ω)
+      · rw [installedD0, dif_neg hu]
+        exact sum_nonneg fun j _ => ind_nonneg (dqStepHit B GD j ω)
+    _ = ∑ i ∈ range (Q - 6), ∑ ω : Ω, ind (dqStepHit B GD i ω) := sum_comm
+    _ ≤ ∑ i ∈ range (Q - 6), ∑ ω : Ω, dqStepFee (opportunityAt B GD ω i) :=
+      sum_le_sum fun i hi => step i (mem_range.mp hi)
+    _ = ∑ ω : Ω, liveH0 (opportunityAt B GD ω) (Q - 6) := by
+      rw [sum_comm]
+      simp only [dqStepFee, liveH0, kindCount, sum_add_distrib, mul_sum]
+
+/-- A group at one suffix step pays only its own deep or quarter charge. -/
+theorem eD_of_opportunity_groups {C : ℕ → Type} [∀ i, Fintype (C i)]
+    (group : ∀ i, Ω → C i) (price : ∀ i, C i → ℚ)
+    (funds : ∀ i < Q - 6, ∀ ω, price i (group i ω) ≤ dqStepFee (opportunityAt B GD ω i))
+    (count : ∀ i < Q - 6, ∀ c : C i,
+      let s := univ.filter (fun ω => group i ω = c)
+      ((s.filter (dqStepHit B GD i)).card : ℚ) ≤ s.card * price i c) :
+    (∑ ω : Ω, installedD0 B GD ω 0 0) ≤ ∑ ω : Ω, liveH0 (opportunityAt B GD ω) (Q - 6) := by
+  apply eD_of_opportunity_step_bounds B GD
+  intro i hi
+  rw [← sum_fiberwise (s := univ) (g := group i),
+    ← sum_fiberwise (s := univ) (g := group i) (f := fun ω => dqStepFee (opportunityAt B GD ω i))]
+  refine sum_le_sum fun c _ => ?_
+  have paid := sum_le_sum (s := univ.filter (fun ω => group i ω = c))
+    (f := fun _ => price i c) (g := fun ω => dqStepFee (opportunityAt B GD ω i)) (fun ω mem => by
+      rw [← (mem_filter.mp mem).2]
+      exact funds i hi ω)
+  rw [show (∑ ω ∈ univ.filter (fun ω => group i ω = c), ind (dqStepHit B GD i ω)) =
+    (((univ.filter (fun ω => group i ω = c)).filter (dqStepHit B GD i)).card : ℚ) by
+      rw [← sum_boole] <;> rfl]
+  exact (count i hi c).trans (by simpa only [sum_const, nsmul_eq_mul] using paid)
+
 /-- Audit D5 (`R.13.5.2`, `R.13.6.2`): proves `eD` by applying `ReaderLiveFees2752.fibre_hits`
 per location `l` and `ReaderLiveFees2752.eD_of` / `union_hits3`. -/
 theorem eD_of_fibre_hits {L : Type} [Fintype L]
@@ -971,6 +1028,8 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
 #print axioms installed_z0
 #print axioms installed_j0
 #print axioms installed_budget
+#print axioms eD_of_opportunity_step_bounds
+#print axioms eD_of_opportunity_groups
 #print axioms eD_of_fibre_hits
 #print axioms eM_of_fibre_hits
 #print axioms eA_of_fibre_hits
