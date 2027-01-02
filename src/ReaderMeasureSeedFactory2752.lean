@@ -33,6 +33,10 @@ structure SeedFactory (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
   extra : coin.I → ↥(domain a Q) → Prop
   service : Snapshot (domain a Q) coin → ServiceRecord (domain a Q) V
 
+/-- Complete the original retained table before installing the raw bank. -/
+def Snapshot.posteriorOrdinary {D : Finset Query} {coin : Draw} (u : Snapshot D coin) : Tables D :=
+  fun d => (u.retained d).getD 0
+
 namespace SeedFactory
 variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
     {input : Input legacy2752.sizes .sign} {coin : Draw} {V : Type}
@@ -69,15 +73,15 @@ private def paidPolicy (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 private def guardedPolicy (c : coin.I) : Policy (domain a Q) :=
   ({ paidPolicy a Q input with extra := f.extra c }).guard
 
-/-- The original paid test and the posterior test at the installed
-reference have different inputs, and retain their respective reads. -/
+/-- Retain the paid test and the posterior reads from both table views. -/
 def retained (raw : RawTable) (c : coin.I) (x : Tables (domain a Q)) (d : ↥(domain a Q)) : Prop :=
   focusedFoot (f.guardedPolicy c) E x d ∨
+    seedFoot a Q input raw (f.seed c) (f.extra c) x d ∨
     seedFoot a Q input raw (f.seed c) (f.extra c) (normalize a Q raw x) d
 
 def record (i : (base (domain a Q) coin).I) : Snapshot (domain a Q) coin :=
   ⟨i.1.1, i.2.1, fun d =>
-    if f.retained i.1.1 i.2.1 i.2.2 d then some (normalize a Q i.1.1 i.2.2 d) else none⟩
+    if f.retained i.1.1 i.2.1 i.2.2 d then some (i.2.2 d) else none⟩
 
 theorem record_eq (i : (base (domain a Q) coin).I) (y : Tables (domain a Q))
     (same : ∀ d, f.retained i.1.1 i.2.1 i.2.2 d → i.2.2 d = y d) :
@@ -87,34 +91,46 @@ theorem record_eq (i : (base (domain a Q) coin).I) (y : Tables (domain a Q))
   let x := i.2.2
   have ordinary := focusedFoot_same (f.guardedPolicy c) E x y
     (fun d hd => same d (.inl hd))
+  have original := (seedFoot_laws a Q input raw (f.seed c) (f.extra c)
+    (h := x) (g := y) (fun d hd => same d (.inr (.inl hd)))).2.1
   have normSame (d : ↥(domain a Q)) (hd : seedFoot a Q input raw (f.seed c) (f.extra c) (normalize a Q raw x) d) :
       normalize a Q raw x d = normalize a Q raw y d :=
-    normalize_at (a := a) (Q := Q) raw x y d (fun _ => same d (.inr hd))
+    normalize_at (a := a) (Q := Q) raw x y d (fun _ => same d (.inr (.inr hd)))
   have shifted := (seedFoot_laws a Q input raw (f.seed c) (f.extra c) normSame).2.1
   have stable : f.retained raw c x = f.retained raw c y := by
     unfold retained
-    rw [ordinary, shifted]
+    rw [ordinary, original, shifted]
   change Snapshot.mk raw c _ = Snapshot.mk raw c _
   apply congrArg (Snapshot.mk raw c)
   funext d
-  change (if f.retained raw c x d then some (normalize a Q raw x d) else none) =
-    (if f.retained raw c y d then some (normalize a Q raw y d) else none)
+  change (if f.retained raw c x d then some (x d) else none) =
+    (if f.retained raw c y d then some (y d) else none)
   rw [← stable]
   by_cases keep : f.retained raw c x d
-  · rw [if_pos keep, if_pos keep, normalize_at (a := a) (Q := Q) raw x y d (fun _ => same d keep)]
+  · rw [if_pos keep, if_pos keep, same d keep]
   · rw [if_neg keep, if_neg keep]
+
+theorem ordinary_agrees (i : (base (domain a Q) coin).I) (d : ↥(domain a Q))
+    (keep : f.retained i.1.1 i.2.1 i.2.2 d) :
+    (f.record i).posteriorOrdinary d = i.2.2 d := by
+  change ((if f.retained i.1.1 i.2.1 i.2.2 d then some (i.2.2 d) else none).getD 0) = _
+  exact congrArg (fun v : Option Ans => v.getD 0) (if_pos keep)
 
 theorem reference_agrees (i : (base (domain a Q) coin).I) (d : ↥(domain a Q))
     (keep : f.retained i.1.1 i.2.1 i.2.2 d) :
     (f.record i).reference (bank a Q) d.val = normalize a Q i.1.1 i.2.2 d := by
   unfold Snapshot.reference Snapshot.installed Proposal.input
   simp only [Alias29.U2752.Coupled.fillFree, dif_pos d.property]
-  apply normalize_at (a := a) (Q := Q)
-  intro off
-  change ((if f.retained i.1.1 i.2.1 i.2.2 d then
-    some (normalize a Q i.1.1 i.2.2 d) else none).getD 0) = i.2.2 d
-  rw [if_pos keep]
-  exact Alias29.U2754.Images.untouched _ _ _ i.1.1 i.2.2 d off
+  exact normalize_at (a := a) (Q := Q) i.1.1 (f.record i).posteriorOrdinary i.2.2 d
+    (fun _ => f.ordinary_agrees i d keep)
+
+theorem ordinary_kernel (i : (base (domain a Q) coin).I) (x : Payload)
+    (seed : x.1 = f.seed i.2.1) :
+    kernel a Q input i.1.1 i.2.2 x = kernel a Q input i.1.1 (f.record i).posteriorOrdinary x := by
+  have same : ∀ d, seedFoot a Q input i.1.1 (f.seed i.2.1) (f.extra i.2.1) i.2.2 d →
+      i.2.2 d = (f.record i).posteriorOrdinary d :=
+    fun d keep => (f.ordinary_agrees i d (.inr (.inl keep))).symm
+  exact (seedFoot_laws a Q input i.1.1 (f.seed i.2.1) (f.extra i.2.1) same).2.2 x seed
 
 theorem reference_kernel (i : (base (domain a Q) coin).I) (x : Payload)
     (seed : x.1 = f.seed i.2.1) :
@@ -123,7 +139,7 @@ theorem reference_kernel (i : (base (domain a Q) coin).I) (x : Payload)
   have same : ∀ d, seedFoot a Q input i.1.1 (f.seed i.2.1) (f.extra i.2.1)
       (normalize a Q i.1.1 i.2.2) d →
       normalize a Q i.1.1 i.2.2 d = (f.record i).reference (bank a Q) d.val :=
-    fun d keep => (f.reference_agrees i d (.inr keep)).symm
+    fun d keep => (f.reference_agrees i d (.inr (.inr keep))).symm
   exact (seedFoot_laws a Q input i.1.1 (f.seed i.2.1) (f.extra i.2.1) same).2.2 x seed
 
 private def core : Factory (domain a Q) coin V := ⟨paidPolicy a Q input, f.service⟩
@@ -133,7 +149,7 @@ def direct : Direct (domain a Q) coin (↥(domain a Q)) V := f.core.directWith f
 theorem protects (i : f.direct.Index) (d : ↥(domain a Q))
     (keep : f.retained i.1.1.1 i.1.2.1 i.1.2.2 d) :
     f.core.sendWith f.record i d = none := by
-  have held : (f.record i.1).retained d = some (normalize a Q i.1.1.1 i.1.2.2 d) :=
+  have held : (f.record i.1).retained d = some (i.1.2.2 d) :=
     if_pos keep
   simp [Factory.sendWith, Factory.forward, held]
 
@@ -151,6 +167,7 @@ theorem paidRows (n : ℕ) :
     (fun d keep => (f.placement.routes.untouched n b d (f.protects i d (.inl keep))).symm)
 
 #print axioms record_eq
+#print axioms ordinary_kernel
 #print axioms reference_kernel
 #print axioms paidRows
 
@@ -208,20 +225,20 @@ def rankTransport (f : SeedFactory a Q input (coin a Q input) Supplier.Var)
     (i : (base (domain a Q) (coin a Q input)).I)
     (seed : f.seed i.2.1 = i.2.1.1.1) : Equiv.Perm (Rank a Q input) :=
   Marginal.seedSaltRankTransport (decoded a Q input) (flat a Q input)
-    i.1.1 (SeedFactory.normalize a Q i.1.1 i.2.2)
-    (fun d => (f.record i).reference (bank a Q) d.val) i.2.1.1
-    (fun j => (f.reference_kernel i _ ((congrArg Prod.fst j.property).trans seed.symm)).symm)
+    i.1.1 i.2.2
+    (f.record i).posteriorOrdinary i.2.1.1
+    (fun j => (f.ordinary_kernel i _ ((congrArg Prod.fst j.property).trans seed.symm)).symm)
 
 theorem rankTransport_decode (f : SeedFactory a Q input (coin a Q input) Supplier.Var)
     (i : (base (domain a Q) (coin a Q input)).I)
     (seed : f.seed i.2.1 = i.2.1.1.1) (r : Rank a Q input) :
-    decode a Q input i.1.1 (fun d => (f.record i).reference (bank a Q) d.val)
+    decode a Q input i.1.1 (f.record i).posteriorOrdinary
         (i.2.1.1, rankTransport a Q input f i seed r) =
-      decode a Q input i.1.1 (SeedFactory.normalize a Q i.1.1 i.2.2) (i.2.1.1, r) :=
+      decode a Q input i.1.1 i.2.2 (i.2.1.1, r) :=
   Marginal.seedSaltRankTransport_dec (decoded a Q input) (flat a Q input)
-    i.1.1 (SeedFactory.normalize a Q i.1.1 i.2.2)
-    (fun d => (f.record i).reference (bank a Q) d.val) i.2.1.1
-    (fun j => (f.reference_kernel i _ ((congrArg Prod.fst j.property).trans seed.symm)).symm) r
+    i.1.1 i.2.2
+    (f.record i).posteriorOrdinary i.2.1.1
+    (fun j => (f.ordinary_kernel i _ ((congrArg Prod.fst j.property).trans seed.symm)).symm) r
 
 private def zeroRank : Rank a Q input :=
   (Marginal.slots (decoded a Q input) (flat a Q input) 0 (fun _ => 0)
@@ -250,14 +267,14 @@ theorem realign_weight (i : SourceIndex a Q input) :
 
 theorem realign_decode
     (independent : ∀ (i : SourceIndex a Q input) (r : Rank a Q input),
-      (f.record ⟨i.1, (i.2.1.1, r), i.2.2⟩).reference (bank a Q) =
-        (f.record i).reference (bank a Q))
+      (f.record ⟨i.1, (i.2.1.1, r), i.2.2⟩).posteriorOrdinary =
+        (f.record i).posteriorOrdinary)
     (i : SourceIndex a Q input) :
     let j := realign a Q input f seed i
-    decode a Q input j.1.1 (fun d => (f.record j).reference (bank a Q) d.val) j.2.1 =
-      decode a Q input i.1.1 (SeedFactory.normalize a Q i.1.1 i.2.2) i.2.1 := by
+    decode a Q input j.1.1 (f.record j).posteriorOrdinary j.2.1 =
+      decode a Q input i.1.1 i.2.2 i.2.1 := by
   change decode a Q input i.1.1
-    (fun d => (f.record ⟨i.1, (i.2.1.1, _), i.2.2⟩).reference (bank a Q) d.val)
+    (f.record ⟨i.1, (i.2.1.1, _), i.2.2⟩).posteriorOrdinary
     (i.2.1.1, fibrePerm a Q input f seed i.1 i.2.1.1 i.2.2 i.2.1.2) = _
   rw [independent i _, ← independent i (zeroRank a Q input)]
   exact rankTransport_decode a Q input f
@@ -270,7 +287,7 @@ variable (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
     (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
 
 def row (u : Snapshot (domain a Q) (coin a Q input)) : SignedRow Supplier.Var :=
-  let payload := decode a Q input u.raw (fun d => u.reference (bank a Q) d.val) u.privateCoin
+  let payload := decode a Q input u.raw u.posteriorOrdinary u.privateCoin
   Snapshot.posteriorRowWith a Q input u payload owner baseMenu game shell tree rule
 
 def factory (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
@@ -297,6 +314,17 @@ theorem factory_reference_congr
     (f.record ⟨i.1, (i.2.1.1, r), i.2.2⟩).reference (bank a Q) =
       (f.record i).reference (bank a Q) := rfl
 
+theorem factory_ordinary_congr
+    (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
+    (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
+    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
+    (complete : Snapshot (domain a Q) (coin a Q input) → Column →
+      Tables (domain a Q) → Tables (domain a Q))
+    (i : (base (domain a Q) (coin a Q input)).I) (r : Rank a Q input) :
+    let f := factory a Q input owner baseMenu game shell tree rule extra target bid complete
+    (f.record ⟨i.1, (i.2.1.1, r), i.2.2⟩).posteriorOrdinary =
+      (f.record i).posteriorOrdinary := rfl
+
 theorem factory_address
     (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
     (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
@@ -315,6 +343,7 @@ theorem factory_address
 #print axioms rankTransport_decode
 #print axioms realign_weight
 #print axioms realign_decode
+#print axioms factory_ordinary_congr
 #print axioms factory_reference_congr
 #print axioms factory_address
 
