@@ -1,6 +1,7 @@
 import Uniform2752InteriorJointFirstDispatch
 import Uniform2752InteriorJointCross
 import Uniform2752InteriorJointRankAtoms
+import Uniform2752InteriorJointTailLaw
 import Uniform2752InteriorBandRates
 import Uniform2752InteriorBandTariffCheck
 import Uniform2752InteriorBandTransportCheck
@@ -329,6 +330,66 @@ def tailMaskCounts (M : Uniform2752InteriorBandMatrix.MatIn)
   else
     let q := fsAllowed.getD req 0
     (q, tot - q)
+
+private theorem getD_zero_le_sum (xs : List ℕ) (i : ℕ) : xs.getD i 0 ≤ xs.sum := by
+  induction xs generalizing i with
+  | nil => simp
+  | cons x xs ih =>
+    cases i with
+    | zero => simp
+    | succ i =>
+      simp only [List.getD_cons_succ, List.sum_cons]
+      exact (ih i).trans (Nat.le_add_left _ _)
+
+private theorem keepMasks_sum_le (req base : ℕ) (xs : List ℕ) :
+    ((xs.zipIdx base).map (fun p => if p.2 &&& req = 0 then 0 else p.1)).sum ≤ xs.sum := by
+  induction xs generalizing base with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.zipIdx_cons, List.map_cons, List.sum_cons]
+    have tail := ih (base + 1)
+    split <;> omega
+
+private theorem maskPartition_total (last : Bool) (req : ℕ) (xs : List ℕ) :
+    let pair := if last then (xs.sum, 0) else (xs.getD req 0, xs.sum - xs.getD req 0)
+    pair.1 + pair.2 = xs.sum := by
+  cases last
+  · exact Nat.add_sub_of_le (getD_zero_le_sum xs req)
+  · exact Nat.add_zero _
+
+/-- The quiet and loud tail counts together are bounded by the exact
+unfiltered coefficient for the physical block and exit count. -/
+theorem tailMaskCounts_sum_le (M : Uniform2752InteriorBandMatrix.MatIn)
+    (b sup force c_in m_arr c_out : ℕ) (hf : force ≤ 4) :
+    let ql := tailMaskCounts M b sup force c_in m_arr c_out
+    let inp := buildMaskIn b sup force
+    ql.1 + ql.2 ≤
+      Short2755.Primary.RootGame.Alias29.Paths.radix b ^
+        (c_in + m_arr + Uniform2752InteriorBandCore.Exact.forced inp + 1) *
+        (Uniform2752InteriorBandCore.Exact.tailPoly inp c_in m_arr).getD c_out 0 := by
+  let ys := Uniform2752InteriorBandCore.Exact.counts c_out (blockAtoms b sup force c_in m_arr)
+  let xs := Uniform2752InteriorBandCore.Exact.tab (Uniform2752InteriorBandCore.Exact.mass ys 15)
+  let req := Uniform2752InteriorBandMatrix.required M
+  let kept := if req = 0 then xs else xs.zipIdx.map fun p => if p.2 &&& req = 0 then 0 else p.1
+  have retained : kept.sum ≤ xs.sum := by
+    dsimp only [kept]
+    split
+    · exact Nat.le_refl _
+    · exact keepMasks_sum_le req 0 xs
+  have total : xs.sum = _ := Uniform2752InteriorBandCore.Exact.conserve ys
+  rw [total] at retained
+  let inp := buildMaskIn b sup force
+  let bound := Short2755.Primary.RootGame.Alias29.Paths.radix b ^
+      (c_in + m_arr + Uniform2752InteriorBandCore.Exact.forced inp + 1) *
+      (Uniform2752InteriorBandCore.Exact.tailPoly inp c_in m_arr).getD c_out 0
+  have physical : Uniform2752InteriorBandCore.Exact.mass ys 0 0 = bound := by
+    dsimp only [ys]
+    rw [blockAtoms_at_block]
+    exact Uniform2752InteriorBandCore.Exact.tailLaw (buildMaskIn b sup force) b c_in m_arr c_out hf
+  rw [physical] at retained
+  exact (maskPartition_total M.last req kept).le.trans retained
+
+#print axioms tailMaskCounts_sum_le
 
 /-- Unscaled core step weight at `(c_in, c_out, m_adm, t_side)` (zero for `c_in ≥ M.k`). -/
 def rawCoreStep (M : Uniform2752InteriorBandMatrix.MatIn)
