@@ -1,4 +1,4 @@
-import Uniform2754OrdinaryHistoryProbeSignedBlend
+import Uniform2754OrdinaryHistoryProbeSignedOwner
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
 open Finset Contacts Cover Batch Paths
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
@@ -7,6 +7,109 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
+section
+namespace Signed
+variable {X B : Type} [Fintype X] [DecidableEq B]
+variable (hit : X → Finset B) (d : X)
+
+variable {I : Type} (A : Finset I) (v : I → ℚ)
+def merge (p : I → X → ℚ) (x : X) := ∑ i ∈ A,v i * p i x
+theorem mergeMass (p : I → X → ℚ) :
+    (∑ x,merge A v p x) = ∑ i ∈ A,v i * ∑ x,p i x := by
+  simp only [merge,mul_sum]
+  rw [sum_comm]
+
+theorem mergeLift {p q : I → X → ℚ} (low : ∀ i ∈ A,0 ≤ v i)
+    (e : ∀ i ∈ A,Lift d (p i) (q i)) :
+    Lift d (merge A v p) (merge A v q) := by
+  constructor
+  · intro x
+    exact sum_nonneg fun i hi => mul_nonneg (low i hi) ((e i hi).1 x)
+  rw [mergeMass,mergeMass]
+  exact ⟨sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (e i hi).2.1 (low i hi),
+    fun x h => sum_le_sum fun i hi =>
+      mul_le_mul_of_nonneg_left ((e i hi).2.2 x h) (low i hi)⟩
+
+variable [DecidableEq X]
+
+theorem mergeAdjust (b : X → ℚ) (a : I → ℚ × ℚ) :
+    merge A v (fun i => adjust d b (a i)) =
+    adjust d b (∑ i ∈ A,v i*(a i).1,∑ i ∈ A,v i*(a i).2) := by
+  funext x
+  by_cases h : x=d <;> simp [merge,adjust,h,mul_add,sum_add_distrib,sum_mul,mul_assoc]
+
+theorem mergeEval (p : I → X → ℚ) (L : List (X → ℚ)) (S : Finset B) :
+    eval hit (merge A v p :: L) S = ∑ i ∈ A,v i * eval hit (p i :: L) S := by
+  simp only [eval,merge,sum_mul,mul_sum,mul_assoc]
+  rw [sum_comm]
+#print axioms mergeLift
+#print axioms mergeAdjust
+#print axioms mergeEval
+end Signed
+end
+
+section
+namespace Seam
+open Reentry.Partial Reentry.Partial.Flex Reentry.Partial.Flex.Wide.History2754.Witness.Repeated
+open PhysicalRanks Paired
+
+structure Blend {X : Type} (I : Type) (p : X → Path) (w : Path) where
+  choices : Finset I
+  pay : I → ℚ
+  low : ∀ i ∈ choices,0 ≤ pay i
+  row : I → Account p w
+
+namespace Blend
+local instance : DecidableEq Probe := Classical.typeDecidableEq Probe
+variable {J X I : Type} [Fintype J] [DecidableEq J] {w : Path} {p : X → Path}
+    (j0 : J) (v : J → ℚ)
+
+def source (a : Blend I p w) : Leaf w J → ℚ :=
+  Signed.merge a.choices a.pay (fun i => (a.row i).source j0 v)
+def M (a : Blend I p w) : ℚ := ∑ i ∈ a.choices,a.pay i * (a.row i).M
+def b (a : Blend I p w) : ℚ := ∑ i ∈ a.choices,a.pay i * (a.row i).A true
+def price (a : Blend I p w) : Leaf w J → ℚ :=
+  Signed.tag none j0 v (table (entire w) 1033 a.M a.b)
+def fees (a : Blend I p w) : ℚ × ℚ := (a.M-12*a.b,a.b)
+
+theorem positive (a : Blend I p w) : 0 ≤ a.b :=
+  sum_nonneg fun i hi => mul_nonneg (a.low i hi) ((a.row i).law.base.low true)
+
+theorem adjustPrice (a : Blend I p w) :
+    a.price j0 v = Signed.adjust (none,j0) (delta j0 v w) (fees a) := by
+  funext x
+  rcases x with ⟨_|x,j⟩
+  · by_cases e : j=j0
+    · subst j
+      simp only [price,Signed.tag,table,Signed.signed,model,Signed.conditional,
+        Signed.adjust,delta,homogeneous,fees,if_true]
+      ring
+    simp [price,Signed.tag,table,Signed.signed,model,Signed.conditional,
+      Signed.adjust,delta,homogeneous,fees,e]
+  simp [price,Signed.tag,table,Signed.signed,model,Signed.conditional,
+    Signed.adjust,delta,homogeneous,fees]
+  ring
+
+
+theorem priceEq (a : Blend I p w) :
+    price j0 v a = Signed.merge a.choices a.pay (fun i => (a.row i).price j0 v) := by
+  simp_rw [Seam.adjustPrice j0 v,adjustPrice j0 v]
+  rw [Signed.mergeAdjust]
+  congr 1
+  refine Prod.ext ?_ rfl
+  simp only [fees,weights,M,b,mul_sub,sum_sub_distrib,mul_sum]
+  congr 1
+  exact sum_congr rfl fun i _ => by ring
+
+theorem lift (tot : ∑ j,v j=1) (low : ∀ j,0 ≤ v j) (a : Blend I p w) :
+    Signed.Lift (none,j0) (a.source j0 v) (a.price j0 v) := by
+  rw [priceEq]
+  exact Signed.mergeLift (none,j0) a.choices a.pay a.low
+    (fun i _ => (a.row i).lift j0 v tot low)
+#print axioms lift
+end Blend
+end Seam
+end
 
 namespace Seam
 open Reentry.Partial Reentry.Partial.Flex Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

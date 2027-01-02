@@ -1,4 +1,4 @@
-import Uniform2754OrdinaryHistoryProbePickReal
+import Uniform2754OrdinaryHistoryProbePickFixed
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
 open Finset Contacts Cover Batch Paths
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
@@ -7,6 +7,77 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
+section
+section
+namespace Seam.Assignment
+open Reentry.Partial Reentry.Partial.Flex Reentry.Partial.Flex.Wide.History2754
+open Reentry.Partial.Flex.Wide.History2754.Draws
+variable {H : Type} [Fintype H] [DecidableEq H]
+
+variable {n : ℕ} {A B : Chart} (u : A.D ↪ H) (t : B.D ↪ H) (labels : Fin n → H)
+abbrev PairBid := Option Wide.Ticket × Option Wide.Ticket
+abbrev Pick (A B : Chart) := (A.D → Wide.Ticket) × (B.D → Wide.Ticket)
+def picks (A B : Chart) := Fintype.piFinset A.menu ×ˢ Fintype.piFinset B.menu
+def projected (p : Pick A B) (k : Fin n) : PairBid :=
+  (writeAt u p.1 (labels k),writeAt t p.2 (labels k))
+
+theorem projectInj (early : ∀ i,∃ k,labels k=u i) (late : ∀ i,∃ k,labels k=t i) :
+    Function.Injective (projected (A:=A) (B:=B) u t labels) := by
+  intro p r h
+  apply Prod.ext
+  · funext i
+    obtain ⟨k,e⟩ := early i
+    have eq := congrArg Prod.fst (congrFun h k)
+    simpa only [projected,e,own,Option.some.injEq] using eq
+  funext i
+  obtain ⟨k,e⟩ := late i
+  have eq := congrArg Prod.snd (congrFun h k)
+  simpa only [projected,e,own,Option.some.injEq] using eq
+
+#print axioms projectInj
+end Seam.Assignment
+end
+
+namespace Seam.PhysicalSum
+open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
+
+open Pool Pool.BidRow
+variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
+
+open Reentry.Uniform2754.HighSource.Rolling
+variable [Fintype N] [DecidableEq N]
+
+
+open Assignment
+variable {H D : Type} [Fintype H] [DecidableEq H] [Fintype D]
+  {start : H → Choice} {b : H → Run} {A B : Chart}
+
+theorem packetDirect (v : Vector11 → ℚ) (low : ∀ j,0 ≤ v j)
+    (C : N → Center.Row p w) (a : Fin n → BidRow PairBid p w q) (labels : Fin n → H)
+    (f : Job D H) (y : Named D A.D B.D start b)
+    (early : ∀ i,∃ k,labels k=(Assignment.front start b y).2 i)
+    (late : ∀ i,∃ k,labels k=back start b y i)
+    (member : ∀ e ∈ picks A B,∀ k,
+      projected (A:=A) (B:=B) (Assignment.front start b y).2 (back start b y) labels e k ∈ (a k).choices)
+    (bound : ∀ e ∈ picks A B,
+      f (Assignment.front start b y).1 (writeAt (Assignment.front start b y).2 e.1) (writeAt (back start b y) e.2) ≤
+      fixed v C a (projected (A:=A) (B:=B) (Assignment.front start b y).2 (back start b y) labels e)) :
+    packet start b A B f y ≤ direct v C a := by
+  let Y := projected (A:=A) (B:=B) (Assignment.front start b y).2 (back start b y) labels
+  rw [byChoice]
+  trans ∑ i ∈ (picks A B).image Y, fixed v C a i
+  · rw [sum_image (projectInj (A:=A) (B:=B) _ _ _ early late).injOn]
+    have h := sum_le_sum bound
+    rw [picks,sum_product] at h
+    exact h
+  refine sum_le_sum_of_subset_of_nonneg ?_ (fun i hi _ => fixedLow v low C a hi)
+  intro i hi
+  obtain ⟨e,he,rfl⟩ := mem_image.mp hi
+  exact Fintype.mem_piFinset.mpr (member e he)
+
+#print axioms packetDirect
+end Seam.PhysicalSum
+end
 
 namespace Seam.Assignment
 open Reentry.Partial Reentry.Partial.Flex Reentry.Partial.Flex.Wide.History2754

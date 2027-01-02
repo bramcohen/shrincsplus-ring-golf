@@ -1,13 +1,148 @@
-import Uniform2754OrdinaryHistorySource
+import Uniform2754OrdinaryHistoryNamed
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
 open Finset Contacts Cover Batch Paths
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
-open _root_.Alias29.Digest (Ticket)
-open scoped Classical
 noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
+section
+section
+open scoped Classical
+def turned (f : FrameOf) (p : Path) (t n : ℕ) : Bits n :=
+  fun i => f.turnBit (p.dir (t+i.val))
 
+theorem unturn (f : FrameOf) (b : Bool) : f.turnBit (f.turnBit b) = b := by
+  cases h : f.reverse <;> simp [FrameOf.turnBit,h]
+
+theorem flight {f : FrameOf} {p : Path} {a t x : ℕ}
+    (start : f.atSite a (p.site t) x) (n : ℕ) :
+    f.atSite (a+n) (p.site (t+n)) (↑(x*2^n+encode n (turned f p t n) : ℕ)) := by
+  induction n with
+  | zero => simpa [encode] using start
+  | succ n ih =>
+    have e := f.stepSite ih (f.turnBit (p.dir (t+n)))
+    rw [unturn,←p.follows] at e
+    rw [←Nat.add_assoc,←Nat.add_assoc,encode]
+    change f.atSite _ _ (↑(x*2^(n+1)+(2*encode n (turned f p t n) +
+      (f.turnBit (p.dir (t+n))).toNat):ℕ))
+    rw [show x*2^(n+1)+(2*encode n (turned f p t n)+(f.turnBit (p.dir (t+n))).toNat)
+       = 2*(x*2^n+encode n (turned f p t n))+(f.turnBit (p.dir (t+n))).toNat by ring]
+    push_cast at e ⊢
+    exact e
+
+def index (f : FrameOf) (p : Path) (t n : ℕ) : Fin (2^n) :=
+  ⟨encode n (turned f p t n),small ..⟩
+
+theorem landing {f : FrameOf} {p : Path} {a t x y n : ℕ}
+    (start : f.atSite a (p.site t) x)
+    (stop : f.atSite (a+n) (p.site (t+n)) y) (hy : y < 2049) :
+    (x*2^n + (index f p t n).val)%2049 = y := by
+  have v := (flight start n).symm.trans stop
+  change ((↑(x*2^n + (index f p t n).val : ℕ) : ℤ)%2049 = (y : ℤ)%2049) at v
+  omega
+
+variable {X : Type} {f : FrameOf} {p : X → Path} {S T : Finset X} {a t x y n : ℕ} {M : ℚ}
+
+theorem flightSparse (old : Sparse p blank S t M) (sub : T ⊆ S)
+    (start : ∀ i ∈ T,f.atSite a ((p i).site t) x)
+    (stop : ∀ i ∈ T,f.atSite (a+n) ((p i).site (t+n)) y)
+    (hy : y < 2049) (endtime : t+n ≤ 44) :
+    Sparse p blank T (t+n) (M * hit x n y) := by
+  intro U u e
+  unfold hit
+  rw [←mul_div_assoc,le_div_iff₀ (by positivity),mul_assoc,←pow_add,
+    show 44-(t+n)+n=44-t by omega,mul_comm M]
+  refine groupCount (fun i => index f (p i) t n) U _ (fun i h =>
+    mem_filter.mpr ⟨mem_univ _,landing (start i (u h)) (stop i (u h)) hy⟩) M _ ?_
+  intro V v eq
+  apply old V (v.trans (u.trans sub))
+  intro i hi j hj
+  refine ⟨rfl,?_⟩
+  intro l h h'
+  by_cases b : l < t+n
+  · have q := faithful n (congrArg Fin.val (eq i hi j hj))
+    have w := congrFun q (⟨l-t,by omega⟩ : Fin n)
+    change f.turnBit ((p i).dir (t+(l-t))) = f.turnBit ((p j).dir (t+(l-t))) at w
+    simpa only [unturn,Nat.add_sub_of_le h] using congrArg f.turnBit w
+  exact (e i (v hi) j (v hj)).2 l (by omega) h'
+
+#print axioms flightSparse
+end
+
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
+def level (a c : ℕ) : Fin 3 → ℕ := ![a,1,c+1]
+def startSite (c bit : ℕ) : Fin 3 → ℕ := ![1024,1025,(1024+2^c)*2+bit]
+
+theorem namesStart {j n k} {a : Bucket n} {r : Ticket} {v : Names n}
+    (h : pins j k a r v) :
+    let f := firstFrame k r j
+    let p := fun i => Event.path k (a (v.2 i))
+    let bit := f.turnBit ((p 2).dir (j+1+near v.1))
+    ∀ i,f.atSite (level (far v.1) (near v.1) i)
+      ((p i).site (j+1+level (far v.1) (near v.1) i)) (startSite (near v.1) bit.toNat i) := by
+  intro f p bit i
+  obtain ⟨_,⟨_,_,l⟩,⟨_,_,m⟩,⟨_,_,n⟩⟩ := h
+  fin_cases i
+  · rw [add_zero] at l;exact l
+  · exact m
+  have e : f.atSite (near v.1) ((p 2).site (j+1+near v.1)) (1024+size (near v.1)) := n
+  have q := f.stepSite e bit
+  rw [show f.turnBit bit=(p 2).dir (j+1+near v.1) from unturn ..,←Path.follows] at q
+  change f.atSite (near v.1+1) ((p 2).site (j+1+(near v.1+1)))
+    (↑((1024+2^near v.1)*2+bit.toNat : ℕ))
+  rw [←Nat.add_assoc]
+  unfold size at q
+  push_cast
+  rw [mul_comm _ (2:ℤ)]
+  exact q
+
+variable {X : Type} {f : FrameOf} {p : X → Path} {S T : Finset X}
+    {a c d age bit t y : ℕ} {M : ℚ}
+
+theorem exactHead (h : valid a c) (l : legal d bit y) (i : Fin 3)
+    (old : Sparse p blank S (t+level a c i) M) (sub : T ⊆ S)
+    (start : ∀ j ∈ T,f.atSite (level a c i) ((p j).site (t+level a c i)) (startSite c bit i))
+    (stop : ∀ j ∈ T,f.atSite d ((p j).site (t+d)) y)
+    (limit : t+d ≤ 44) :
+    Sparse p blank T (t+d) (M * endpoint a c d bit y i) := by
+  have le : level a c i ≤ d := by
+    have lo := l.1
+    have ha := h.1
+    have hc := h.2.1
+    fin_cases i
+    · exact show a ≤ d by omega
+    · exact show 1 ≤ d by omega
+    exact show c+1 ≤ d by omega
+  have e : level a c i+(d-level a c i)=d := by omega
+  have v : t+level a c i+(d-level a c i)=t+d := by omega
+  have b := flightSparse (n:=d-level a c i) (y:=y) old sub start
+    (fun j hj => by rw [e,v];exact stop j hj) l.2.2.1 (by omega)
+  rw [v] at b
+  fin_cases i
+  · exact b
+  · exact b
+  exact b
+
+theorem headFamily (h : valid a c) (l : legal d bit y) (lo : age ≤ d) (limit : t+d ≤ 44)
+    (f : FrameOf) (p : X → Path) :
+    ∃ w ∈ choices a c (clip age),∀ (i : Fin 3) (S T : Finset X) (M : ℚ),
+      Sparse p blank S (t+level a c i) M → T ⊆ S →
+      (∀ j ∈ T,f.atSite (level a c i) ((p j).site (t+level a c i)) (startSite c bit i)) →
+      (∀ j ∈ T,f.atSite d ((p j).site (t+d)) y) →
+      Sparse p blank T (t+d) (M * charge w i) := by
+  obtain ⟨w,hw,e⟩ := quotedPoint h lo l
+  refine ⟨w,hw,?_⟩
+  intro i S T M old sub start stop
+  exact sparseMono p (exactHead h l i old sub start stop limit) (Subset.refl _)
+    (mul_le_mul_of_nonneg_left (e i).2 (sparseNonneg p old))
+
+#print axioms namesStart
+#print axioms headFamily
+end
+
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
 theorem anchor (k : Fin 3) (r : Ticket) (j : ℕ) :
     (firstFrame k r j).atSite 0 ((Event.path k r).site (j+1)) 1 := by
   rw [Path.follows]
