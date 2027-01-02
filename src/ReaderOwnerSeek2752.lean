@@ -17,7 +17,7 @@ open Stores.RingMeta (SameInputs digitAt)
 open Attached.Route (height)
 open RingRows.LogCharge (AtClear ExtraFrame price_bound)
 open RowWindow (Charge)
-open Retry.A5 (Quiet extraInstalled emptyChoices)
+open Retry.A5 (FreshCounters Quiet extraInstalled emptyChoices)
 open Issue (Prefix ownerStop)
 set_option autoImplicit false
 set_option maxRecDepth 22000
@@ -30,10 +30,11 @@ def InstalledCut (d : Height) (t : MachineState) :=
     v.getReg .x11 = v.getMem 4320 ∧ Stores.Owner.LogRows.Ready d v t ∧
     Steps image v (d.cost+390) (d.cost+390) t
 
-theorem seekInstalled {s u : MachineState} {d : Height}
+theorem seekInstalledWithHeaders {s u : MachineState} {d : Height}
     (h : Hash) (a : Parameters s) (r : AtClear d.value.toNat s u) :
     ∃ t, Charge h u t 0 28099 ∧ SearchStart d s t ∧ KeptCopy u t ∧
-      ExtraFrame u t ∧ InstalledCut d t := by
+      ExtraFrame u t ∧ InstalledCut d t ∧ FreshCounters t ∧
+      Stores.Owner.LogRows.JoinHeaders.Installed d t := by
   have lim : d.count ≤ 64 := by cases d <;> decide
   have count : (u.getReg .x26).toNat = d.count := by rw [r.owners]; cases d <;> decide
   obtain ⟨v,prep,pc,stack,mem,flags⟩ :=
@@ -49,8 +50,18 @@ theorem seekInstalled {s u : MachineState} {d : Height}
   have both := prep.trans (Quiet.ofSteps run pre)
   have cost : 4+384*d.count+(d.total+390) ≤ 28099 := by cases d <;> decide
   have seek := search_start a ⟨u,r,start⟩ out
-  exact ⟨t,both.bill.weaken cost,seek,installed start out,extraInstalled start out,
-    w,entry,base,ready.link.symm.trans seek.ready.link,pos,ready,steps⟩
+  have facts := Stores.Owner.LogRows.Counters.dispatchFacts start.pc start.stack start.depth run
+  have cut : InstalledCut d t :=
+    ⟨w,entry,base,ready.link.symm.trans seek.ready.link,pos,ready,steps⟩
+  exact ⟨t, both.bill.weaken cost, seek, installed start out, extraInstalled start out, cut,
+    ⟨facts.1, Stores.Owner.LogRows.Counters.dispatchPad out⟩, facts.2⟩
+
+theorem seekInstalled {s u : MachineState} {d : Height}
+    (h : Hash) (a : Parameters s) (r : AtClear d.value.toNat s u) :
+    ∃ t, Charge h u t 0 28099 ∧ SearchStart d s t ∧ KeptCopy u t ∧
+      ExtraFrame u t ∧ InstalledCut d t := by
+  obtain ⟨t, bill, seek, kept, frame, cut, _, _⟩ := seekInstalledWithHeaders h a r
+  exact ⟨t, bill, seek, kept, frame, cut⟩
 
 variable {input : ShrincsGolf.Input legacy2752.sizes .sign}
     {v : MachineState} {mark : Mark} {a : BitVec 256} {p : Place}
@@ -112,6 +123,7 @@ theorem FixedBoot.seek (boot : FixedBoot input v) (h : Hash) (sa : Salt) (target
         ((decode_above v sa a p q (by omega)).trans (high q lower)))
 
 #print axioms seekInstalled
+#print axioms seekInstalledWithHeaders
 #print axioms startPosition
 #print axioms FixedBoot.seek
 end Alias29.U2752.SignerLog.Scan.TargetStages.Isolated
