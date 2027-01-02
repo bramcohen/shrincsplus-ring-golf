@@ -41,7 +41,8 @@ variable {I : Type} (xs : I → PaidCopy (Member F T a D R) B (Q - 6))
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log (TagLeafProjection)
 
-open Short2755.Windows (castQ floorQ)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (floorQ)
 open _root_.Alias29.Contest (Programs)
 open _root_.Alias29.U2752 (images2752)
 open ReaderService.MarkCapacity
