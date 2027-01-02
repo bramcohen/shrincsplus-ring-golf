@@ -45,6 +45,62 @@ theorem columnIndex {p : P} {t : Fin 6} (S : Finset (Rank p t))
   simp only [column,List.get_eq_getElem,List.getElem_map]
   rfl
 
+theorem column_length_le {p : P} {t : Fin 6} (S : Finset (Rank p t))
+    (v : Rank p t → Alphabet) : (column S v).length ≤ 25 := by
+  obtain ⟨e, _⟩ := columnIndex S v
+  have size : (column S v).length ≤ (width p).length t := by
+    simpa only [Rank, Fintype.card_fin] using Fintype.card_le_of_injective e e.injective
+  have cap (w : Width) (r : Fin 6) : w.length r ≤ 25 := by
+    revert r
+    cases w <;> decide +kernel
+  exact size.trans (cap (width p) t)
+
+/-- Replacing the chosen rank by an allowed label preserves distinctness and the exclusion set. -/
+theorem column_update_excluded {p : P} {t : Fin 6} (S : Finset (Rank p t))
+    (v : Rank p t → Alphabet) (i : Rank p t) (hi : i ∈ S) (w : Alphabet)
+    (nodup : (column S v).Nodup)
+    (allowed : wireLabel w ∉ (column S v).toFinset.erase (wireLabel (v i))) :
+    (column S (Function.update v i w)).Nodup ∧
+      (column S (Function.update v i w)).toFinset.erase (wireLabel w) =
+        (column S v).toFinset.erase (wireLabel (v i)) := by
+  have memcol (f : Rank p t → Alphabet) (a : Lab) :
+      a ∈ (column S f).toFinset ↔ ∃ j ∈ S, wireLabel (f j) = a := by
+    simp only [List.mem_toFinset, column, List.mem_map, Finset.mem_sort]
+  have injective {j k : Rank p t} (hj : j ∈ S) (hk : k ∈ S)
+      (eq : wireLabel (v j) = wireLabel (v k)) : j = k := by
+    unfold column at nodup
+    exact List.inj_on_of_nodup_map nodup ((Finset.mem_sort _).mpr hj) ((Finset.mem_sort _).mpr hk) eq
+  have other {j : Rank p t} (hj : j ∈ S) (ji : j ≠ i) :
+      wireLabel (v j) ∈ (column S v).toFinset.erase (wireLabel (v i)) :=
+    Finset.mem_erase.mpr ⟨fun eq => ji (injective hj hi eq), (memcol v _).mpr ⟨j, hj, rfl⟩⟩
+  constructor
+  · unfold column
+    refine (List.nodup_map_iff_inj_on (S.sort_nodup (· ≤ ·))).mpr ?_
+    intro j hj k hk eq
+    have hjS := (Finset.mem_sort _).mp hj
+    have hkS := (Finset.mem_sort _).mp hk
+    by_cases ji : j = i <;> by_cases ki : k = i
+    · exact ji.trans ki.symm
+    · rw [ji, Function.update_self, Function.update_of_ne ki] at eq
+      exact (allowed (eq.symm ▸ other hkS ki)).elim
+    · rw [ki, Function.update_of_ne ji, Function.update_self] at eq
+      exact (allowed (eq ▸ other hjS ji)).elim
+    · rw [Function.update_of_ne ji, Function.update_of_ne ki] at eq
+      exact injective hjS hkS eq
+  · ext a
+    simp only [Finset.mem_erase, memcol]
+    constructor
+    · rintro ⟨different, j, hj, eq⟩
+      have ji : j ≠ i := by
+        rintro rfl
+        exact different (by simpa only [Function.update_self] using eq.symm)
+      rw [Function.update_of_ne ji] at eq
+      exact ⟨fun chosen => ji (injective hj hi (eq.trans chosen)), j, hj, eq⟩
+    · rintro ⟨different, j, hj, eq⟩
+      have ji : j ≠ i := fun same => different (eq.symm.trans (congrArg (wireLabel ∘ v) same))
+      refine ⟨fun e => allowed (eq.trans e ▸ other hj ji), j, hj, ?_⟩
+      simpa only [Function.update_of_ne ji] using eq
+
 theorem columnEq {p : P} {t : Fin 6} {S T : Finset (Rank p t)}
     {v w : Rank p t → Alphabet} (same : S = T)
     (eq : ∀ i ∈ S, v i = w i) : column S v = column T w := by
@@ -86,6 +142,14 @@ def lookup (R : Table) (L : Vectors) (s : Slot) : List Lab × Option Lab :=
   if h : ∃ p : P, s.p = widen (packed p) then observe (R h.choose) (L h.choose) s
   else ([],none)
 
+theorem lookup_length_le (R : Table) (L : Vectors) (s : Slot) :
+    (lookup R L s).1.length ≤ 25 := by
+  unfold lookup
+  split
+  · unfold observe
+    split <;> first | exact column_length_le _ _ | simp
+  · simp
+
 variable {p : P} {R : Table} {r a : Snapshot p}
     {s : Slot} {c : Block.Column p}
 
@@ -111,6 +175,27 @@ theorem chosenMem (L : Vectors) (yes : R p = some r) (cov : r.Covered)
   obtain ⟨i,eq,h⟩ := r.pickExists cov c.owner c.sector
   refine ⟨_,?_,presentMem L yes pos dec i h⟩
   simp only [lookupAt R L pos,yes,observe,dec,eq,Option.map_some]
+
+/-- Change the chosen label of an observed column while preserving the other labels. -/
+theorem lookup_update_chosen (L L' : Vectors) (yes : R p = some r) (pos : s.p = widen (packed p))
+    (dec : Block.decode p s = some c) (i : Rank p c.sector) (w : Alphabet)
+    (pick : r.pick c.owner c.sector = some i) (present : r.present c.owner c.sector i)
+    (update : L' p c.owner c.sector c.step = Function.update (L p c.owner c.sector c.step) i w)
+    (nodup : (lookup R L s).1.Nodup)
+    (allowed : wireLabel w ∉ (lookup R L s).1.toFinset.erase (wireLabel (L p c.owner c.sector c.step i))) :
+    (lookup R L' s).2 = some (wireLabel w) ∧ (lookup R L' s).1.Nodup ∧
+      (lookup R L' s).1.toFinset.erase (wireLabel w) =
+        (lookup R L s).1.toFinset.erase (wireLabel (L p c.owner c.sector c.step i)) := by
+  let S := live r c.owner c.sector
+  let v := L p c.owner c.sector c.step
+  have inside : i ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, present⟩
+  have old : (lookup R L s).1 = column S v := by
+    simp [lookupAt R L pos, yes, observe, dec, S, v]
+  have new : lookup R L' s = (column S (Function.update v i w), some (wireLabel w)) := by
+    simp [lookupAt R L' pos, yes, observe, dec, pick, update, S, v]
+  rw [old] at nodup allowed
+  rw [new, old]
+  exact ⟨rfl, column_update_excluded S v i inside w nodup allowed⟩
 
 theorem observeEq {l m : Width.Labels (width p) Alphabet} (cov : r.Covered)
     (sets : ∀ o t, live r o t = live a o t) (picks : ∀ o t, r.pick o t = a.pick o t)
@@ -141,13 +226,17 @@ theorem extract {b : Cache} (L : Vectors) (yes : R p = some r)
   | some x => exact Or.inr ⟨x.owner,x.sector,x.step,live r x.owner x.sector,rfl⟩
 
 #print axioms lookupAt
+#print axioms lookup_length_le
 #print axioms presentMem
 #print axioms chosenMem
+#print axioms lookup_update_chosen
 #print axioms observeEq
 #print axioms extract
 end Ordered
 
 #print axioms columnIndex
+#print axioms column_length_le
+#print axioms column_update_excluded
 #print axioms columnEq
 #print axioms columnRanks
 end
