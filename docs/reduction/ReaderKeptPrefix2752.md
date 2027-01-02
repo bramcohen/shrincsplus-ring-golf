@@ -258,3 +258,31 @@ simultaneously for every salt and message. The placed keep prefix proof
 is unchanged. The prior on selectors here is the one for this decoder.
 Transferring the remaining installed proof and its cost bounds to this
 posterior is a gap. No equality of posterior distributions is inferred.
+
+## Freezing a placed posterior slot
+
+Use the same retained cells at the sampled seed. The estimated extra
+cell count is zero, since the shifted focused footprint is already a
+disjunct of seedFoot. Runtime and proof size are unmeasured.
+
+Here is the exact argument. The deep footprint fixes the swap, so
+agreement on the pullback of the shifted focused footprint gives
+Replacement on the shifted tables. Its endpoints give identical scan
+inputs. On HT3 the two restrictions either agree everywhere or match
+the same successful partial assignment. In the first case every call
+of fullPass is in HT3, hence both reference evaluations coincide by
+agreement on calls. In the second case use the launch hash witnessing
+the assignment. Every call under that hash has a recorded answer in
+topRead, and both restrictions match that answer. On these cells the
+shifted tables are their reference hashes. Both evaluations therefore
+equal the witness evaluation, including the option result. Mapping the
+pair proves equality of normalized placed scans in either case.
+
+The shifted decisions and all message observations are already fixed
+by seedFoot. Substitution now fixes the placed posterior weight at each
+payload with this seed. The seed and salt marginal supplies equal rank
+spaces. On each fixed label, equal payload weights give equal fiber
+counts, so the existing rank transport permutes ranks preserving the
+decoded payload. This is a statement about the placed kernel across
+freezing. Identification with the old kernel is unnecessary here.
+The remaining installed service and cost transfer are still gaps.
