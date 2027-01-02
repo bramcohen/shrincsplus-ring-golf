@@ -1,17 +1,133 @@
+import Uniform2752WalkGuardFit
+import Uniform2752WalkGuardRowEnough
+import Uniform2752WalkGuardAgeBounds
+import Uniform2752WalkGuardReindex
+import Uniform2752WalkGuardSpillTotal
+import Uniform2752WalkGuardOutLow
+import Uniform2752WalkGuardInputLow
+import Uniform2752WalkGuardRemBound
+import Uniform2752WalkGuardWsumK
+import Uniform2752WalkGuardRowCard
+import Uniform2752WalkGuardMass
 import Uniform2752WalkGuardLiveReject
-import Uniform2752WalkGuardOutLowAll
-import Uniform2752WalkGuardSpillAll
 import Uniform2752WalkGuardUpSum
-import Uniform2752WalkGuardTestMass
-
-/-! Statement and proofs; built by the lead before landing.
-
-WalkGuard, §4.2 of the note Uniform2754WorkerThreeWalkGuard: the step bound
-`M_{j+1} ≤ M_j + 2^80` (`mass_next_all`) and the induction that closes the mass below `2^192`
-(`mass_all`, `tests_all`), with no assumption on the weights above column 9. The fee guard of
-every row comes from `enough_of_mass`; the columns above 9 spill all of inequality (2)
-(`spill_all`) and feed no fee row (`out_low'`), and `lowSum' + highSum' ≤ 2^500` at every column. -/
 namespace WarmCore.Intake.Light
+section
+open Finset Token
+
+theorem enough_of_mass (s : Setup) (j : Nat) (hq : s.q ≤ 28) (hu : s.u = 16 ∨ s.u = 32 ∨ s.u = 64)
+    (hm : mass s j < 2 ^ 192) (hcube : ∀ k, k ≤ 28 → CubeAt (s.stage j) k) :
+    ∀ o ∈ rowsAt s.q, o.1 ≤ 9 →
+      Flow.enough (Flow.sample (s.state j) s.q (Setup.age s.u j).1 (Setup.age s.u j).2)
+        (bounds (s.stage j)) o.1 o.2.1 o.2.2.1 o.2.2.2.1 o.2.2.2.2 = true := by
+  intro o ho h9
+  obtain ⟨ha, ha2, hb⟩ := age_bounds s.u j hu
+  simp only [rowsAt, Finset.mem_filter, Finset.mem_product, Finset.mem_range] at ho
+  exact row_enough s j _ _ (s.stage j) hq ha ha2 hb hm hcube o.1 o.2.1 o.2.2.1 o.2.2.2.1
+    o.2.2.2.2 h9 (by omega) (by omega) (by omega)
+
+theorem test_of_mass (s : Setup) (j : Nat) (hq : s.q ≤ 28) (hu : s.u = 16 ∨ s.u = 32 ∨ s.u = 64)
+    (hm : mass s j < 2 ^ 192) (hcube : ∀ k, k ≤ 28 → CubeAt (s.stage j) k) :
+    s.test j = true := by
+  obtain ⟨ha, ha2, hb⟩ := age_bounds s.u j hu
+  unfold Setup.test guards
+  simp only [List.all_eq_true, List.mem_range, Bool.and_eq_true, Bool.or_eq_true,
+    decide_eq_true_eq]
+  intro l hl i hi g hg F hF G hG
+  refine ⟨fit_of_mass s j l i g F G _ _ hq (by omega) (by omega) (by omega) ha ha2 hb hm, ?_⟩
+  by_cases h9 : 9 < l
+  · exact Or.inl h9
+  · exact Or.inr (row_enough s j _ _ (s.stage j) hq ha ha2 hb hm hcube l i g F G (by omega)
+      (by omega) (by omega) (by omega))
+end
+section
+open Finset Token
+
+/-- The spill share of inequality (2): the high part for `l ≤ 9`, all of it above. -/
+def highSum' (V : WarmCore.Cube) (q l : Nat) : Nat := if l ≤ 9 then highSum V q l else 2 ^ 500
+
+theorem spill_big (q l W : Nat) (hl : 9 < l) (hl' : l ≤ q) (hq : q ≤ 28) (V : WarmCore.Cube)
+    (hcube : CubeAt V l) :
+    ∑ j ∈ range (q + 1), (∑ h ∈ range (min (q - l) 2 + 1), ∑ y ∈ range (q - l - min (q - l) 2 + 1),
+      (if h + y < 26 ∧ j ≤ l + (h + y) then
+        W * share (q - l) h y * (if 9 < l + (h + y) then top V l (h + y) j else 0) else 0)) ≤
+      W * 2 ^ 500 := by
+  refine Nat.le_trans (Nat.le_of_eq ?_) (proj_col q l W hl' hq V hcube)
+  apply Finset.sum_congr rfl
+  intro j _
+  apply Finset.sum_congr rfl
+  intro h _
+  apply Finset.sum_congr rfl
+  intro y _
+  have h9 : 9 < l + (h + y) := by omega
+  simp only [h9, if_true]
+
+theorem spill_all (q : Nat) (V : WarmCore.Cube) (w : Nat → Nat) (hq : q ≤ 28)
+    (hcube : ∀ l, l ≤ 28 → CubeAt V l) :
+    ∑ j ∈ range (q + 1), spill q V w j ≤ ∑ l ∈ range (q + 1), w l * highSum' V q l := by
+  by_cases hq9 : 9 < q
+  · unfold spill
+    simp only [show ¬ q ≤ 9 by omega, if_false, addN_eq]
+    rw [Finset.sum_comm]
+    apply Finset.sum_le_sum
+    intro l hl
+    have hl' := Finset.mem_range.mp hl
+    by_cases h9 : l ≤ 9
+    · simp only [highSum', h9, if_true]
+      exact spill_col q l (w l) h9 hq9 hq V (by omega)
+    · simp only [highSum', h9, if_false]
+      exact spill_big q l (w l) (by omega) (by omega) hq V (hcube l (by omega))
+  · unfold spill
+    simp only [show q ≤ 9 by omega, if_true]
+    simp
+end
+section
+open Finset Token
+
+/-- The low part of inequality (2) for the columns that feed fees, and none above column 9. -/
+def lowSum' (A : WarmCore.Cube) (q k : Nat) : Nat := if k ≤ 9 then lowSum A q k else 0
+
+theorem out_low' (s : Setup) (j a b : Nat) (A : WarmCore.Cube) (hq : s.q ≤ 28)
+    (ha : 1 ≤ a) (ha2 : a ≤ 2016) (hb : b ≤ 2 * a) (hm : mass s j < 2 ^ 192)
+    (hcube : ∀ k, k ≤ 28 → CubeAt A k) :
+    ∑ o ∈ rowsAt s.q, (if o.1 ≤ 9 then
+        Intake.dot o.1 (Intake.entries (Flow.sample (s.state j) s.q a b) o.1 o.2.1 o.2.2.1
+          o.2.2.2.1 o.2.2.2.2) (bounds A o.1)
+      else 0) ≤
+      accumulate (fun k => gross (eligible (s.state j)) s.q k * lowSum' A s.q k) (s.q + 1) +
+        2 ^ 17 * (2 ^ 58 * 2 ^ 500) := by
+  refine Nat.le_trans (out_sum_le s.q (Flow.sample (s.state j) s.q a b) A hq) ?_
+  rw [← sum_prod_filter (rowsAt s.q) (stepsAt s.q) (fun ι st => ι.1 + st.1 ≤ s.q)
+    (fun ι st => charge (Flow.sample (s.state j) s.q a b) A (ι, st))]
+  have per : ∀ ι ∈ rowsAt s.q,
+      ∑ st ∈ (stepsAt s.q).filter (fun st => ι.1 + st.1 ≤ s.q),
+        charge (Flow.sample (s.state j) s.q a b) A (ι, st) ≤
+      wsum (s.state j) s.q ι.1 ι.2.1 ι.2.2.1 ι.2.2.2.1 ι.2.2.2.2 * lowSum' A s.q ι.1 +
+        2 ^ 58 * 2 ^ 500 := by
+    rintro ⟨k, i, g0, F, G0⟩ hι
+    have hι' := hι
+    simp only [rowsAt, Finset.mem_filter, Finset.mem_product, Finset.mem_range] at hι'
+    have hkq : k ≤ 28 := by omega
+    by_cases hk : k ≤ 9
+    · have h1 := input_sum_low (s.state j) A s.q a b k i g0 F G0 hq hι ha (by omega)
+        (fit_of_mass s j k i g0 F G0 a b hq (by omega) (by omega) (by omega) ha ha2 hb hm)
+        (hcube k hkq)
+      have h2 := rem_le A s.q k g0 G0 hk hq (by omega) (by omega) (hcube k hkq)
+      have e : lowSum' A s.q k = lowSum A s.q k := by simp [lowSum', hk]
+      rw [e]
+      exact Nat.le_trans h1 (Nat.add_le_add_left h2 _)
+    · refine Nat.le_trans (Nat.le_of_eq ?_) (Nat.zero_le _)
+      apply Finset.sum_eq_zero
+      rintro ⟨n, t, h⟩ _
+      simp only [charge]
+      rw [if_neg (by omega)]
+  refine Nat.le_trans (Finset.sum_le_sum per) ?_
+  rw [Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul]
+  have hw := wsum_regroup (s.state j) s.q (lowSum' A s.q)
+  have hc := rowsAt_card s.q hq
+  exact Nat.add_le_add hw (Nat.mul_le_mul_right _ hc)
+end
+section
 open Finset Token
 
 theorem low_high_le (A : WarmCore.Cube) (q k : Nat) (hq : q ≤ 28) (hk : k ≤ 28)
@@ -119,9 +235,5 @@ theorem tests_all (s : Setup) (hq : s.q ≤ 28) (hu : s.u = 16 ∨ s.u = 32 ∨ 
     generalize (2 : Nat) ^ 192 = D at *
     omega
   exact test_of_mass s j hq hu hm (hcube j hj)
-
-#print axioms low_high_le
-#print axioms mass_next_all
-#print axioms mass_all
-#print axioms tests_all
+end
 end WarmCore.Intake.Light

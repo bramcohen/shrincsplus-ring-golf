@@ -1,19 +1,57 @@
+import Uniform2754ChainWarmProofTraceLight
 import Uniform2752WalkGuardFeed
 import Uniform2752WalkGuardCubeTerm
-import Uniform2752WalkGuardDotBound
 import Uniform2752WalkGuardFit
 import Uniform2752WalkGuardMass
-
-/-! Statement and proofs; built by the lead before landing.
-
-WalkGuard, §3.3 of the note Uniform2754WorkerThreeWalkGuard: the fee guard `Flow.enough` for every
-required output row. For a setup `s`, a step `j` with `mass s j < 2^192`, the age pair `(a,b)` with
-`1 ≤ a ≤ 2016`, `b ≤ 2a`, and a cube `M` obeying (2) at every `k ≤ 28`, every valid output row
-`(l,i,g,F,G)` with `l ≤ 9` has `Flow.enough (Flow.sample (s.state j) s.q a b) (bounds M) l i g F G = true`
-(`row_enough`). Each feed term times its packet bound is at most `2^192·P + 2^50·P` (`feed_term_le`:
-`feed_le`, the row weight at most the mass, `cube_term` for `C·4^n·bound ≤ P`, `cube_term_one`,
-`mult_le`); there are fewer than 100 terms, and `200·(2^192+2^50)·2^500 + 2^500 < 2^1024`. -/
 namespace WarmCore.Intake.Light
+section
+open Token
+
+theorem acc_le_const (f : Nat → Nat) (B n : Nat) (h : ∀ j, j < n → f j ≤ B) :
+    accumulate f n ≤ n * B := by
+  induction n with
+  | zero => simp [accumulate]
+  | succ n ih =>
+    rw [accumulate]
+    have h1 := ih (fun j hj => h j (by omega))
+    have h2 := h n (by omega)
+    have e : (n+1) * B = n * B + B := by rw [Nat.add_mul, Nat.one_mul]
+    omega
+
+theorem acc_mul_right (f : Nat → Nat) (m n : Nat) :
+    accumulate (fun x => f x * m) n = accumulate f n * m := by
+  induction n with
+  | zero => simp [accumulate]
+  | succ n ih => rw [accumulate, accumulate, ih, Nat.add_mul]
+
+theorem dot_le_const (l : Nat) (W A : WarmCore.Sheet) (B : Nat)
+    (h : ∀ n, n ≤ l → ∀ t, t ≤ n → W n t * A n t ≤ B) :
+    Intake.dot l W A ≤ (l+1) * ((l+1) * B) := by
+  unfold Intake.dot
+  have step : ∀ n, n < l+1 →
+      accumulate (fun t => W n t * A n t) (n+1) ≤ (l+1) * B := by
+    intro n hn
+    have h1 := acc_le_const (fun t => W n t * A n t) B (n+1)
+      (fun t ht => h n (by omega) t (by omega))
+    exact Nat.le_trans h1 (Nat.mul_le_mul_right _ (by omega))
+  exact acc_le_const _ _ (l+1) step
+
+theorem entries_mul_le (v : Intake.Samples) (l i g F G n t a B : Nat)
+    (h : ∀ h', h' ≤ min t 1 → Intake.feed v l i g F G n t h' * a ≤ B) :
+    Intake.entries v l i g F G n t * a ≤ 2 * B := by
+  unfold Intake.entries
+  rw [← acc_mul_right]
+  have h1 := acc_le_const (fun x => Intake.feed v l i g F G n t x * a) B (min t 1 + 1)
+    (fun j hj => h j (by omega))
+  exact Nat.le_trans h1 (Nat.mul_le_mul_right _ (by omega))
+
+theorem enough_of_dot (V : Intake.Samples) (A : WarmCore.Cube) (l i g F G : Nat)
+    (h : Intake.dot l (Intake.entries V l i g F G) (A l) + 2^500 ≤ large) :
+    Flow.enough V A l i g F G = true := by
+  unfold Flow.enough
+  exact decide_eq_true h
+end
+section
 open Token
 set_option exponentiation.threshold 65536
 
@@ -127,9 +165,5 @@ theorem row_enough (s : Setup) (j a b : Nat) (M : WarmCore.Cube) (hq : s.q ≤ 2
     unfold large
     decide +kernel
   exact Nat.le_trans (Nat.add_le_add_right (Nat.le_trans hent h10) _) hnum
-
-#print axioms wsum_acc
-#print axioms mult_le
-#print axioms feed_term_le
-#print axioms row_enough
+end
 end WarmCore.Intake.Light

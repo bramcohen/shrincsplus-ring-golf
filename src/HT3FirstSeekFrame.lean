@@ -1,8 +1,17 @@
 import HT3WorkspaceFrame
+import HT3FirstReturn2752
 import HT3FirstEntry2752
-import HT3FirstParentFrame
-
 namespace Alias29.U2752.HT3.Launch
+section
+open RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+
+theorem CallerFrame.firstParent {u w : MachineState} (p : FirstEntry.Parent u w) :
+    CallerFrame u w :=
+  fun _ b => p.keep _ (b.frame (j := 512) (by decide)) (b.cursor (j := 256) (by decide))
+end
+section
 open RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
@@ -21,5 +30,5 @@ theorem CallerFrame.firstSeek {t u w : MachineState} (above : FirstEntry.AboveRe
     (below : FirstEntry.BelowHeap t u) (parent : FirstEntry.Parent u w) : CallerFrame t w :=
   (CallerFrame.of_entry above below).trans (CallerFrame.firstParent parent)
 end
-#print axioms CallerFrame.firstSeek
+end
 end Alias29.U2752.HT3.Launch

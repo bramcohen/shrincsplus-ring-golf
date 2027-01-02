@@ -1,15 +1,23 @@
+import Uniform2752WalkGuardOutLow
 import Uniform2752WalkGuardProjTotal
-import Uniform2752WalkGuardSpillSplit
-
-/-! Statement and proofs; built by the lead before landing.
-
-WalkGuard, §4.2 of the note Uniform2754WorkerThreeWalkGuard: the live entries spill to the later
-columns by `spill`, but only through the degrees `n = h + y` with `9 < l + n`. Summed over all
-targets `j`, one live column `l ≤ 9` of weight `W` contributes at most `W · highSum V q l`, the
-high part of inequality (2) (`spill_col`); hence `spill_total`:
-`∑_{j ≤ q} spill q V w j ≤ ∑_{l ≤ q} w l · highSum V q l` when the weight vanishes above column
-9 (the clipped state keeps only `k + i ≤ 9`). -/
 namespace WarmCore.Intake.Light
+section
+open Finset Token
+
+/-- The part of inequality (2) with `k + n > 9`. -/
+def highSum (A : WarmCore.Cube) (q k : Nat) : Nat :=
+  ∑ n ∈ Ico (min (9 - k) (q - k) + 1) (min 25 (28 - k) + 1),
+    (28 - k).choose n * 4 ^ n * packetSum A k n
+
+theorem low_add_high (A : WarmCore.Cube) (q k : Nat) (hq : q ≤ 28) (hk : k ≤ 28)
+    (hcube : CubeAt A k) : lowSum A q k + highSum A q k ≤ 2 ^ 500 := by
+  have h := hcube
+  simp only [CubeAt, cubeSum, acc_eq, comb_eq] at h
+  refine Nat.le_trans (Nat.le_of_eq ?_) h
+  unfold lowSum highSum
+  exact Finset.sum_range_add_sum_Ico _ (by omega)
+end
+section
 open Finset Token
 
 theorem spill_col (q l W : Nat) (hl : l ≤ 9) (hq9 : 9 < q) (hq : q ≤ 28) (V : WarmCore.Cube)
@@ -103,7 +111,5 @@ theorem spill_total (q : Nat) (V : WarmCore.Cube) (w : Nat → Nat) (hq : q ≤ 
     intro j _
     refine Finset.sum_eq_zero (fun h _ => Finset.sum_eq_zero (fun y _ => ?_))
     simp
-
-#print axioms spill_col
-#print axioms spill_total
+end
 end WarmCore.Intake.Light
