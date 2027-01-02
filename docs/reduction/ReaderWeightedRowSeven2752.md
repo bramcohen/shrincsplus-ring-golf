@@ -1,11 +1,11 @@
-# A common capacity constrained family for row seven
+# An optimal admissible family for row seven
 
 ## Approach and estimate
 
-Minimize the discarded assignment weight over actual admissible
-answer families. The estimate is one additional Lean module.
-The objective is the upper bound from ReaderWeightedClauseTail2752,
-not the number of missed copies itself.
+Minimize the actual missed count over all admissible answer
+families. The estimate is one Lean module. Optimizing only the
+discarded assignment weight can lose a copy that has another
+eligible answer outside the chosen assignment.
 
 ## Worked argument
 
@@ -14,20 +14,28 @@ at row 7 is 2^256 times physicalCap 7. The empty predicate
 satisfies it at every key. Keys include histories of unbounded
 length, so taking a finite product over all keys is unjustified.
 
-Instead form the image of the finite copy type under pick.
-Each admissible family retains a subset of this image. Filter
-the powerset by existence of a realizing admissible family.
-This is nonempty by the empty predicate. Charge each member
-of the image outside a subset its entire fibre weight, including
-the none fibre. A minimizer exists by finiteness. Choose a
-realizing family. Its cost agrees term by term with that subset
-cost, since each summation index already belongs to the image.
-It follows that its cost is no larger than the cost for every
-admissible competitor, including competitors varying just one
-key. Filtering the finite answer universe by the chosen predicate
+Form the predicate on natural numbers that a count is realized
+by some admissible family on the whole grid. This predicate
+has a witness from the empty family. Choose the least natural
+witness and one realizing family. For any admissible competitor,
+its count witnesses the same predicate, so the chosen count is
+no larger. The discarded-weight bound for the competitor now
+bounds the chosen count, even if some assignment choices would
+have been poor for the chosen family.
+
+Filtering the finite answer universe by the chosen predicate
 at each key gives the exact bound by definition. Pass those same
 sets to the installed grid test and use membership equivalence
 to preserve the covered predicate.
 
-The matching premise of the installed fee comparison and the
-quantitative upper bound for the minimum remain gaps.
+## Population normalization
+
+The exact constants come from ReaderGridPPop2752 and Windows93.
+The two half coordinates have cardinalities 2^128. Summing the
+indicator on the full product gives the cardinality of the
+filtered set. Since floorQ is 1 / 2^128, the two factors cancel
+its square. Hence the required hL_pop estimate for the installed
+family holds if and only if some admissible competitor misses
+at most 6 times (Q minus 6) times the size of the carrier.
+The existence of a competitor satisfying this last inequality
+is a gap. Selecting the optimum alone does not imply the bound.

@@ -1,43 +1,7 @@
 import ReaderWeightedClauseTail2752
 import ReaderSharedGridPrice2752
 
-/-! ReaderWeightedRowSeven2752.md. Minimize over the observed finite support. -/
-namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior.ClauseTail
-open Finset
-open scoped Classical
-noncomputable section
-set_option autoImplicit false
-
-theorem minimum {X Y B : Type} [Fintype X] (clause : X → Y → Prop)
-    (weight : X → ℚ) (keep : B → Y → Prop) (valid : B → Prop)
-    (possible : ∃ b, valid b) :
-    ∃ b, valid b ∧ ∀ c, valid c →
-      discarded clause (keep b) weight ≤ discarded clause (keep c) weight := by
-  let support := univ.image (pick clause)
-  let mask := fun b => support.filter (retained (keep b))
-  let feasible := support.powerset.filter (fun s => ∃ b, valid b ∧ mask b = s)
-  have mem (b : B) (hb : valid b) : mask b ∈ feasible :=
-    mem_filter.mpr ⟨mem_powerset.mpr (filter_subset _ _), b, hb, rfl⟩
-  obtain ⟨b,hb⟩ := possible
-  have ne : feasible.Nonempty := ⟨_, mem b hb⟩
-  let cost := fun s : Finset (Option Y) => ∑ p ∈ support,
-    if p ∈ s then (0 : ℚ) else ∑ i ∈ univ.filter (fun i => pick clause i = p), weight i
-  have eq (c : B) : cost (mask c) = discarded clause (keep c) weight := by
-    unfold cost discarded
-    apply sum_congr rfl
-    intro p hp
-    simp only [mask, mem_filter, hp, true_and]
-  obtain ⟨s, hs, best⟩ := feasible.exists_min_image cost ne
-  obtain ⟨c, hc, rfl⟩ := (mem_filter.mp hs).2
-  refine ⟨c, hc, ?_⟩
-  intro d hd
-  rw [← eq c, ← eq d]
-  exact best _ (mem d hd)
-
-#print axioms minimum
-end
-end Uniform2752.Reader.ConcreteKernel.InstalledPosterior.ClauseTail
-
+/-! ReaderWeightedRowSeven2752.md. Minimize the actual number of misses. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 
 open ShrincsGolf Finset
@@ -90,12 +54,31 @@ local notation "silentMass" => fun i => if terminalSignal a Q input b₀ desks i
 local notation "tailCost" => fun L : Key → Answer → Prop =>
   ClauseTail.discarded (copyClause a Q input b₀ desks seven) (fun p => L p.1 p.2) silentMass
 
+local notation "BaseGrid" => PairGrid (S.P.space (Q - 6))
+local notation "candidate" => launchCandidate a Q input b₀ desks d f menu point complete
+
+def sevenMiss (L : Key → Answer → Prop) (z : BaseGrid) : Prop :=
+  (∃ live : S.B.usable z.1, candidate ⟨z,live⟩) ∧
+    ¬ gridCovered a Q input b₀ desks d f menu point complete seven L z
+
+local notation "miss" => sevenMiss a Q input b₀ desks d f menu point complete
+
+def sevenMissCount (L : Key → Answer → Prop) : ℕ :=
+  (univ.filter (miss L)).card
+
+local notation "countAt" => sevenMissCount a Q input b₀ desks d f menu point complete
+
 theorem shared_seven_minimum :
     ∃ L : Key → Answer → Prop, Admissible seven L ∧
-      ∀ U, Admissible seven U → (tailCost) L ≤ (tailCost) U := by
-  exact ClauseTail.minimum (copyClause a Q input b₀ desks seven) silentMass
-    (fun (L : Key → Answer → Prop) p => L p.1 p.2) (Admissible seven)
-    ⟨fun _ _ => False, fun _ => FitsRow.empty 7⟩
+      ∀ U, Admissible seven U → countAt L ≤ countAt U := by
+  let realizes := fun n : ℕ => ∃ L : Key → Answer → Prop, Admissible seven L ∧ countAt L = n
+  have possible : ∃ n, realizes n :=
+    ⟨_,fun _ _ => False,fun _ => FitsRow.empty 7,rfl⟩
+  obtain ⟨L,fit,eq⟩ := Nat.find_spec possible
+  refine ⟨L,fit,?_⟩
+  intro U valid
+  rw [eq]
+  exact Nat.find_min' possible ⟨U,valid,rfl⟩
 
 def sharedSevenTargets : Key → Answer → Prop :=
   (shared_seven_minimum a Q input b₀ desks d f menu point complete).choose
@@ -126,8 +109,6 @@ theorem shared_seven_test (hQ : 6 ≤ Q)
   rw [eq] at test
   exact test
 
-local notation "BaseGrid" => PairGrid (S.P.space (Q - 6))
-local notation "candidate" => launchCandidate a Q input b₀ desks d f menu point complete
 
 theorem shared_seven_competitor (U : Key → Answer → Prop) (fit : Admissible seven U) :
     let marked := gridCovered a Q input b₀ desks d f menu point complete seven chosen
@@ -135,9 +116,47 @@ theorem shared_seven_competitor (U : Key → Answer → Prop) (fit : Admissible 
       (∃ live : S.B.usable z.1, candidate ⟨z,live⟩) ∧ ¬ marked z).card : ℚ) ≤
       (tailCost) U := by
   intro marked
-  exact le_trans (weighted_clause_tail a Q input b₀ desks d f menu point complete seven chosen)
-    ((shared_seven_minimum a Q input b₀ desks d f menu point complete).choose_spec.2 U fit)
+  have opt : countAt chosen ≤ countAt U :=
+    (shared_seven_minimum a Q input b₀ desks d f menu point complete).choose_spec.2 U fit
+  exact le_trans (Nat.cast_le.mpr opt)
+    (weighted_clause_tail a Q input b₀ desks d f menu point complete seven U)
 
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ind)
+
+theorem shared_seven_population_count (L : Key → Answer → Prop) :
+    (∑ ω : S.P.space (Q - 6), ∑ x : Fin (2^128), ∑ y : Fin (2^128),
+      ind (miss L (ω,x,y))) = (countAt L : ℚ) := by
+  calc
+    _ = ∑ z : BaseGrid, ind (miss L z) := by
+      simp only [Fintype.sum_prod_type]
+    _ = _ := by
+      unfold ind
+      rw [← sum_filter]
+      simp only [sevenMissCount, sum_const, nsmul_eq_mul, mul_one]
+
+theorem shared_seven_population_iff :
+    (∑ ω : S.P.space (Q - 6), ∑ x : Fin (2^128), ∑ y : Fin (2^128),
+      ind (miss chosen (ω,x,y))) ≤
+        ((Fintype.card (S.P.space (Q - 6)) : ℚ) * (2^128 * 2^128)) *
+          (6 * ((Q - 6 : ℕ) : ℚ) * floorQ^2) ↔
+    ∃ L : Key → Answer → Prop, Admissible seven L ∧
+      countAt L ≤ 6 * (Q - 6) * Fintype.card (S.P.space (Q - 6)) := by
+  have scale (m n : ℕ) :
+      ((m : ℚ) * (2^128 * 2^128)) * (6 * (n : ℚ) * floorQ^2) =
+      ((6 * n * m : ℕ) : ℚ) := by
+    push_cast
+    unfold floorQ
+    ring
+  rw [shared_seven_population_count, scale, Nat.cast_le]
+  constructor
+  · exact fun h => ⟨chosen, shared_seven_fit a Q input b₀ desks d f menu point complete, h⟩
+  · rintro ⟨L,fit,cap⟩
+    have opt : countAt chosen ≤ countAt L :=
+      (shared_seven_minimum a Q input b₀ desks d f menu point complete).choose_spec.2 L fit
+    exact opt.trans cap
+
+#print axioms shared_seven_population_count
+#print axioms shared_seven_population_iff
 #print axioms shared_seven_minimum
 #print axioms shared_seven_fit
 #print axioms shared_seven_capacity
