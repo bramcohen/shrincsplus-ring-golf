@@ -141,12 +141,13 @@ theorem trail_move {p : Place} {pairs : Signer.Scan.Lower.Pairs} (tr : Trail p l
   obtain ⟨tl,tr',⟨tc,ts,tn⟩,tz⟩ := tr
   exact ⟨e17.trans tl,e18.trans tr',⟨tc,ts,fun j hj => (children_move (link j hj)).trans (tn j hj)⟩,tz⟩
 
-theorem opp (r₁ : RootHit l I H t) (r₂ : RootHit l J H u) (lk : Links l H)
+theorem opp_with_chosen (r₁ : RootHit l I H t) (r₂ : RootHit l J H u) (lk : Links l H)
     (vt : View t v) (wu : View u x) (p : Place) :
     ∃ a, Trail p l a v ∧ Trail p l a x ∧
       SignerLog.Scan.TargetStages.Retry.SameCells l p v x a ∧
-      Signer.Scan.Lower.label (Signer.Scan.Attached.lower l) (Signer.Scan.Attached.Route.row p l) a v =
-        Signer.Scan.Lower.label (Signer.Scan.Attached.lower l) (Signer.Scan.Attached.Route.row p l) a x := by
+      let ptr := Signer.Scan.Lower.chosen (Signer.Scan.Attached.lower l)
+        (Signer.Scan.Attached.Route.row p l) 0 a
+      v.getMem ptr = x.getMem ptr ∧ v.getMem (ptr + 8) = x.getMem (ptr + 8) := by
   have tr := trail_pairs p r₁ lk
   obtain ⟨e17,e18⟩ := Traverse.RootHit.same r₁ r₂
   have lv : ∀ j, j < Signer.Scan.Attached.Route.depth p l →
@@ -189,14 +190,29 @@ theorem opp (r₁ : RootHit l I H t) (r₂ : RootHit l J H u) (lk : Links l H)
       x.getMem (Signer.Scan.Lower.sibling (Signer.Scan.Attached.lower l)
       (Signer.Scan.Attached.Route.row p l) 0 (pairsOf l p t) + 8) :=
     wv.2.1.trans (wt.2.1.trans wx.2.1.symm)
+  obtain ⟨ic,sc⟩ := chosen_slot r₁ lk p (j := 0) (Nat.zero_le _)
+  have chosenV := view_words r₁.real vt sc
+  have chosenX := view_words r₂.real wu sc
+  have chosenW := words_eq r₁.real r₂.real sc
   refine ⟨pairsOf l p t,tv,tx,⟨?_,?_,?_,lo,hi⟩,?_⟩
   · exact vt.1.trans (e17.trans wu.1.symm)
   · exact vt.2.1.trans (e18.trans wu.2.1.symm)
   · intro j hj
     exact (lv j hj).trans (lx j hj).symm
-  · unfold Signer.Scan.Lower.label
-    simp only
-    rw [lo,hi]
+  · exact ⟨chosenV.1.trans (chosenW.1.trans chosenX.1.symm),
+      chosenV.2.1.trans (chosenW.2.1.trans chosenX.2.1.symm)⟩
 
+theorem opp (r₁ : RootHit l I H t) (r₂ : RootHit l J H u) (lk : Links l H)
+    (vt : View t v) (wu : View u x) (p : Place) :
+    ∃ a, Trail p l a v ∧ Trail p l a x ∧
+      SignerLog.Scan.TargetStages.Retry.SameCells l p v x a ∧
+      Signer.Scan.Lower.label (Signer.Scan.Attached.lower l) (Signer.Scan.Attached.Route.row p l) a v =
+        Signer.Scan.Lower.label (Signer.Scan.Attached.lower l) (Signer.Scan.Attached.Route.row p l) a x := by
+  obtain ⟨a,tv,tx,same,_,_⟩ := opp_with_chosen r₁ r₂ lk vt wu p
+  refine ⟨a,tv,tx,same,?_⟩
+  unfold Signer.Scan.Lower.label
+  rw [same.lo,same.hi]
+
+#print axioms opp_with_chosen
 #print axioms opp
 end Alias29.U2752.LogHeap.Logical

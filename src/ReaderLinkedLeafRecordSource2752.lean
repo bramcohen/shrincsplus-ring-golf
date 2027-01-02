@@ -102,7 +102,7 @@ private def firstAt {D : Finset Query} {A : Type} {R : RowLayout D A} {a : A}
     if ∃ j : R.J a, (R.block a j).val = q ∧ (r j).isSome then some q else none
   else none
 
-private def nodeAt {D : Finset Query} (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+def paidNodeAt {D : Finset Query} (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
     (c : Fin (newCT (layerNumber l).succ.val)) (v : PaidCell D p l → Ans) (leaf : ℕ) : Option (BitVec 129) :=
   if j : leaf < leaves (layerNumber l).val then
     if hit : ∃ e : (PaidCell D p l → Option Ans) × Opp (layerNumber l).val,
@@ -110,6 +110,21 @@ private def nodeAt {D : Finset Query} (p : Place) (l : Layer) (t : Tri (layerNum
       some (Classical.choose (paidHit_terminalNode (Classical.choose_spec hit).1 ⟨leaf,j⟩))
     else none
   else none
+
+theorem paidNodeAt_of_record {D : Finset Query} {p : Place} {l : Layer}
+    {t : Tri (layerNumber l).val} {c : Fin (newCT (layerNumber l).succ.val)}
+    {r : PaidCell D p l → Option Ans} {b : Opp (layerNumber l).val}
+    {i : Fin (leaves (layerNumber l).val)} {node : BitVec 129} (v : PaidCell D p l → Ans)
+    (selected : PaidTerminalNode p l t c r b i node) (matchR : Cylinders.matchesBlock r v) :
+    paidNodeAt p l t c v i.val = some node := by
+  have found : ∃ e : (PaidCell D p l → Option Ans) × Opp (layerNumber l).val,
+      paidHit p l t c e.1 e.2 ∧ Cylinders.matchesBlock e.1 v :=
+    ⟨(r,b),selected.hit,matchR⟩
+  rw [paidNodeAt, dif_pos i.isLt, dif_pos found]
+  apply congrArg some
+  have witness := Classical.choose_spec (paidHit_terminalNode (Classical.choose_spec found).1 i)
+  exact paidTerminalNode_agree witness selected
+    (fun j x y hx hy => ((Classical.choose_spec found).2 j x hx).symm.trans (matchR j y hy))
 
 variable {D : Finset Query} (hb : Bank.book ⊆ D) (input : Input legacy2752.sizes .sign)
     (y : D → Ans)
@@ -139,13 +154,13 @@ def paidLeafNode (layer tree leaf : ℕ) : Option (BitVec 129) :=
     if ht : tree < 412 then
       let d : Fin 412 := ⟨tree,ht⟩
       ((top hb (paidBase hb input)).tag hb d y).bind fun data =>
-        nodeAt (0,0,0,d) .ht2 data.2.1 data.2.2 (fun j => y j.val) leaf
+        paidNodeAt (0,0,0,d) .ht2 data.2.1 data.2.2 (fun j => y j.val) leaf
     else none
   else if layer = 1 then
     if ht : tree < 512 * 412 then
       let s := suffixAt tree ht
       ((suffix hb (paidBase hb input)).tag hb s y).bind fun data =>
-        nodeAt (0,0,s) .ht1 data.2.1 data.2.2 (fun j => y j.val) leaf
+        paidNodeAt (0,0,s) .ht1 data.2.1 data.2.2 (fun j => y j.val) leaf
     else none
   else none
 
@@ -164,6 +179,7 @@ theorem leaf_node_of_low (l : Fin 4) (w : BitVec 256) (value : Fin (2 ^ 128))
 
 #print axioms paidLeafFirst
 #print axioms paidLeafNode
+#print axioms paidNodeAt_of_record
 #print axioms leaf_node_of_low
 end
 end Uniform2752.Reader.PaidCylinder
