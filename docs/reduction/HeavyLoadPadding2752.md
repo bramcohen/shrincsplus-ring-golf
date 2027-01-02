@@ -5,6 +5,17 @@ The target is the existing Heavy inequality at 713.58 μG. The extension
 lemma, the revised row supplier and the final arithmetic in Lean are gaps.
 This note gives no credit toward a verified package.
 
+## Interaction with RS-10b
+
+**Credit zero incremental bytes if RS-10b is used.** At
+91cd900c12892b6633534bf934c7b8ee60e1f3d6 the seven pairs below total
+79,211 raw bytes, including 31,618 bytes for the Data files, measured by
+summing the 14 Git blob sizes in the src tree. The shared buildLoadBundle
+generator stays reachable via the other loads. Raw and S2 bytes are
+different units. The earlier estimate below applies only to the assembly
+without regeneration. Keep this route as a fallback if regeneration
+exceeds the time or memory gates, or as an option for reducing load checks.
+
 ## What would leave the package
 
 Retain the original first and middle estimates at loads 29 through 45
