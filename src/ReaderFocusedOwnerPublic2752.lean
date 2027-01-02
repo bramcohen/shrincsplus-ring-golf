@@ -17,7 +17,7 @@ open Stores.OwnerOffer.Callback (Back)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (result)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry focusedEntry_spec focusedEntry_localSeek)
-open Alias29.U2754.Images (Bank request untouched)
+open Alias29.U2754.Images (Bank RawTable request untouched)
 open Alias29.Images.Tree (seed128)
 open Alias29.Contest (extend)
 open Uniform2752.Digest (Place)
@@ -325,19 +325,23 @@ theorem ownerExitOne_of_fitted_observed_offer (a : Adversary SignerLog.sub.sizes
   ownerExitOne_of_observed_offer_of_direct a Q I u seed src fit
     (fun q _ => congrFun ref q) fixed offer sameHash
 
+private theorem ordinaryZeros_eq_of_deep_reads {h g : Hash} (S : Loc → BitVec 256) (p : Place)
+    (deep : ∀ d : DCell, h (deepQuery d) = g (deepQuery d)) :
+    ordinaryZeros S h p = ordinaryZeros S g p := by
+  have labels : U S h = U S g := by
+    apply labels_eq S h g
+    intro l _ _
+    exact deep (l, operands (U S h) l)
+  unfold ordinaryZeros
+  rw [labels]
+
 private theorem owner_rank_reads_eq {h g : Hash} (S : Loc → BitVec 256) (p : Place)
     (deep : ∀ d : DCell, h (deepQuery d) = g (deepQuery d))
     (ring : ∀ r : Ring, h (ringQuery r) = g (ringQuery r)) :
     vectorAt p (ordinaryZeros S h p) h = vectorAt p (ordinaryZeros S g p) g ∧
       ∀ r : Ring, Ordered.focused p (ordinaryZeros S h p) h (ringQuery r) =
         Ordered.focused p (ordinaryZeros S g p) g (ringQuery r) := by
-  have labels : U S h = U S g := by
-    apply labels_eq S h g
-    intro l _ _
-    exact deep (l, operands (U S h) l)
-  have zeros : ordinaryZeros S h p = ordinaryZeros S g p := by
-    unfold ordinaryZeros
-    rw [labels]
+  have zeros := ordinaryZeros_eq_of_deep_reads S p deep
   constructor
   · rw [zeros]
     unfold vectorAt
@@ -350,6 +354,72 @@ private theorem owner_rank_reads_eq {h g : Hash} (S : Loc → BitVec 256) (p : P
     · split
       · exact ring r
       · rfl
+
+theorem undo_placed_owner_requests {D : Finset Query}
+    (I : Input legacy2752.sizes .sign) (raw : RawTable) (H : Hash) (hb : Bank.book ⊆ D)
+    (owner : SignedRow.PointOwner) :
+    let g := (Uniform2752.Reader.PM.UpperWalk.undo raw H D).placed hb
+    let Y := SignedRow.PointOwner.offers I owner raw g
+    let Z := SignedRow.PointOwner.offers I owner raw H
+    Y.table g = Z.table H ∧ Y.requests g = Z.requests H ∧ Y.quarter g = Z.quarter H := by
+  intro g Y Z
+  have read (q : Query) (one : q.1 = 0) (low : q.2.toNat % 256 ≠ 1) : g q = H q := by
+    refine undo_placed_read_off_coefficients raw H hb ⟨q,hb (Bank.included one)⟩ ?_
+    intro a eq
+    have tag := request_low (seed128 0) a
+    rw [eq] at tag
+    exact low tag
+  have direct (q : Query) (hq : DirectGate.Direct q) : g q = H q := by
+    apply read q hq.1
+    rcases hq.2.1 with four | zero <;> omega
+  have scheduled : TopReplay.Scheduled raw H g := by
+    intro q seen k kind
+    exact Uniform2752.Reader.PM.UpperWalk.undoPlaced raw H hb q k kind
+  have same : Y = Z := SignedRow.PointOwner.offers_eq I owner scheduled direct
+  rw [same]
+  have deep (d : DCell) : g (deepQuery d) = H (deepQuery d) := by
+    apply read _ rfl
+    have low : (deepQuery d).2.toNat % 256 = 231 := by
+      simp only [deepQuery,BitVec.toNat_ofNat]
+      change (cellVal d % 2^512) % 256 = 231
+      rw [Nat.mod_mod_of_dvd _ (by decide : 256 ∣ 2^512)]
+      exact deep_low d
+    omega
+  have ring (r : Ring) : g (ringQuery r) = H (ringQuery r) := by
+    apply read _ rfl
+    have low : (ringQuery r).2.toNat % 256 = 231 := by
+      simpa only [ringQuery,BitVec.toNat_ofNat,Nat.mod_eq_of_lt r.bound] using ring_low r
+    omega
+  have zeros (p : Place) := ordinaryZeros_eq_of_deep_reads Z.seed p deep
+  have vectors : Z.vector g = Z.vector H := by
+    funext p
+    exact (owner_rank_reads_eq Z.seed p deep ring).1
+  have focus (p : Place) :
+      Ordered.focused p (ordinaryZeros Z.seed g p) g =
+        Ordered.focused p (ordinaryZeros Z.seed H p) H := by
+    funext q
+    rw [zeros p]
+    unfold Ordered.focused
+    split
+    · exact ring _
+    · split
+      next supported =>
+        rcases supported with pub | ⟨r,_,_,rfl⟩
+        · exact direct q pub.1
+        · exact ring r
+      · rfl
+  have tables : Z.table g = Z.table H := by
+    funext p
+    unfold SignedRow.PointOwner.table Ordered.observed
+    have vector : vectorAt p (ordinaryZeros Z.seed g p) g =
+        vectorAt p (ordinaryZeros Z.seed H p) H := congrFun vectors p
+    rw [focus p,vector]
+  have requests : Z.requests g = Z.requests H := by
+    unfold SignedRow.PointOwner.requests
+    rw [tables,vectors]
+  refine ⟨tables,requests,?_⟩
+  funext r
+  simp only [SignedRow.PointOwner.quarter,requests,tables,zeros]
 
 theorem ownerExitOne_of_active_observation_of_reads (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
@@ -691,6 +761,7 @@ theorem posteriorPlacedWins_iff_shiftedKeep_at_firstPick
 #print axioms posteriorPlacedWins_iff_shiftedKeep_at_firstPick
 #print axioms posteriorPlacedWins_mem_shiftedKeep
 #print axioms reached_mem_shiftedKeep_of_reads
+#print axioms undo_placed_owner_requests
 #print axioms ownerExitOne_of_active_observation_of_reads
 #print axioms ownerExitOne_of_observed_offer_of_direct
 #print axioms posteriorPlacedWins_of_active_clear_firstShot
