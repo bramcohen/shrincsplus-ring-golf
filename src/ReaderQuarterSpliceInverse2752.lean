@@ -22,14 +22,14 @@ set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 2400000
 
-private theorem messageCoordinate_low {q : Query} (held : q ∈ msgCoordinates) :
+theorem messageCoordinate_low {q : Query} (held : q ∈ msgCoordinates) :
     q.2.toNat % 256 = 3 := by
   unfold msgCoordinates at held
   obtain ⟨rm, _, eq⟩ := Finset.mem_image.mp held
   rw [← eq]
   exact msg_low rm.2 rm.1
 
-private theorem deepQuery_off_message (c : DCell) : deepQuery c ∉ msgCoordinates := by
+theorem deepQuery_off_message (c : DCell) : deepQuery c ∉ msgCoordinates := by
   have fits : cellVal c < 2 ^ 512 := (Bottom.packet _ _ _ _ _ _).isLt
   intro held
   have low := messageCoordinate_low held
@@ -92,6 +92,8 @@ theorem phiShift_spliced_inverse :
     phiShift D book S (spliceMsg (phiShift D book S h) dummy) = spliceMsg h dummy := by
   rw [phiShift_spliceMsg, phiShift_involutive D book S h]
 
+#print axioms messageCoordinate_low
+#print axioms deepQuery_off_message
 #print axioms deepZeros_spliceMsg
 #print axioms phiShift_spliceMsg
 #print axioms phiShift_spliced_inverse
