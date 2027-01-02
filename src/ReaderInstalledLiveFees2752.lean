@@ -25,6 +25,7 @@ open ShrincsGolf OracleComp
 open Uniform2754.Compiler
 open Uniform2754.Menu.Transport.QueueSite
 open Uniform2754.Menu.Transport.QueueSite.Layout
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeter (actionTable2752)
 open Short2755.Primary.RootGame.FitsCert (P)
 open Short2755.Windows (floorQ)
 open CappedWriter (Trial size programs)
@@ -142,6 +143,27 @@ theorem opportunity_budget (ω : {ω : Ω // B.usable ω}) :
   refine budget_of_kinds (opportunityKind B GD ω) (opportunityRow B GD ω) (Q - 6) ?_
   intro i _ k hk
   simp [opportunityRow, hk]
+
+/-- Compare the analytic rows to the fees of a walk paying for the same eligible asks. -/
+theorem opportunity_rowFee_le (ω : {ω : Ω // B.usable ω}) (fee : ℕ → ℚ)
+    (nonneg : ∀ i < Q - 6, 0 ≤ fee i)
+    (paid : ∀ i < Q - 6, ∀ q es,
+      Ask (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i q es →
+      frame q = none → (q = starQuery ∨ cached q es = none) → floorQ ≤ fee i) :
+    rowFee (opportunityRow B GD ω) (Q - 6) ≤ ∑ i ∈ range (Q - 6), fee i := by
+  unfold rowFee
+  refine sum_le_sum fun i mem => ?_
+  have hi := mem_range.mp mem
+  cases hk : opportunityKind B GD ω i with
+  | none =>
+      rw [show opportunityRow B GD ω i = 0 by simp [opportunityRow, hk]]
+      change (0 : ℚ) ≤ fee i
+      exact nonneg i hi
+  | some k =>
+      rw [show opportunityRow B GD ω i = k.row by simp [opportunityRow, hk]]
+      obtain ⟨q, es, ask, plain, eligible⟩ := opportunity_eligible_ask B GD ω i k hk
+      have bound : (actionTable2752 k.row).fee ≤ floorQ := by cases k <;> decide +kernel
+      exact bound.trans (paid i hi q es ask plain eligible)
 
 /-- Every classified step takes `k.row`. Unconditional (0 open premises). -/
 theorem r6_kind_row (ω : {ω : Ω // B.usable ω}) (i : ℕ) (_hi : i < Q - 6) (k : LiveKind)
@@ -435,6 +457,7 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
 #print axioms r6_kind_row
 #print axioms opportunity_eligible_ask
 #print axioms opportunity_budget
+#print axioms opportunity_rowFee_le
 #print axioms not_form_starQuery
 #print axioms not_first_of_star
 #print axioms installed_hJ

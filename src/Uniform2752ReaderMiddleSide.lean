@@ -57,6 +57,14 @@ theorem hiddenRequest_hit (M : MData D) (hid : History sz → D → Prop) (es : 
   obtain ⟨j, h, hidden⟩ := selected_hit_hidden M hid es r hit
   exact ⟨j, by simp [hiddenRequest, Option.filter, h, hidden]⟩
 
+/-- The request is unchanged when the prefix observations and selectors agree. -/
+theorem hiddenRequest_congr {M N : MData D} {h h' : History sz → D → Prop}
+    {es es' : History sz} (r : Ring) (kind : M.kind r = N.kind r)
+    (unary : M.selU r = N.selU r) (half : M.sel r = N.sel r)
+    (excluded : M.E = N.E) (hidden : h es = h' es') :
+    hiddenRequest M h es r = hiddenRequest N h' es' r := by
+  simp only [hiddenRequest, selected, MData.Elig, kind, unary, half, excluded, hidden]
+
 variable {W B : Type} [Fintype D] [DecidableEq D] [Fintype B]
 
 theorem selected_law (s : Finset W) (event : W → Prop)
@@ -86,6 +94,7 @@ theorem selected_law (s : Finset W) (event : W → Prop)
 #print axioms selected_hit_hidden
 #print axioms selected_hit
 #print axioms hiddenRequest_hit
+#print axioms hiddenRequest_congr
 
 end
 end Uniform2754.Compiler.Tape.ReaderService.Account
