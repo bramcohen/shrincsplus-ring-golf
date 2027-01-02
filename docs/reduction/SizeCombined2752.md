@@ -83,3 +83,74 @@ The different R1 name maps preclude comparing statement text across
 versions. Solution.lean and claim.json matched within each run.
 These are source measurements only. Neither package meets the size
 limit. Full elaboration and comparator checks are open.
+
+## RT-14b on the integrated bundle
+
+Use the source commit directly. No patch from the temporary tree,
+replacement literal, or separate reduction from the earlier table
+is applied. Run in a checkout of packer v6 at
+`9827e241a3f2d25f0b2534c849b8c5f6a145e379` containing the source
+commit in its object database. Set OUTPUT to a fresh directory
+and VENUE to the pinned venue checkout.
+
+```sh
+python3 -IB tools/pack2752.py --mode s2 \
+  --git-ref 23bac364036feb0ddd7edc2f722462835f25f7e6 \
+  --roots Uniform2752CertificateReduced --root-decls certificate_reduced \
+  --venue-cert-decl Uniform2752Certificate2752.certificate_reduced \
+  --emit-venue --post-shorten-names \
+  --out-dir "$OUTPUT/venue" --summary-json "$OUTPUT/summary.json"
+python3 -EB "$VENUE/verifier/check_submission.py" "$OUTPUT/venue"
+```
+
+The venue mode adds Images2752 and its three declarations to the
+roots. v6 already runs the adjacent-open pass and the command
+enables name shortening. Measure the emitted directory after
+both passes, including Solution.lean and claim.json, since a
+previous intermediate count need not have their final sizes.
+
+To check overlap, compare the src blob IDs from git ls-tree -r
+at 561069c34d, d51bc9e062 and 23bac36403. Of the 174 paths
+changed between the first two trees, the bundle has 41 matching
+the second tree, 128 matching neither tree, four still matching
+the first tree and one absent (LateDirectCodec.lean). These are
+measured path counts. A change of blob does not establish whether
+a particular saving survives. In particular, do not deduct RS-08
+again or add the standalone name and syntax savings.
+
+### RT-14b measured results
+
+| Stage | Bytes |
+| --- | ---: |
+| Input reachable from both roots | 63642480 |
+| R4 | 52430094 |
+| R3 | 52291726 |
+| R1 | 45097338 |
+| R2 including venue files | 42718399 |
+| R5 including venue files | 42662669 |
+| R6 as emitted | 42286924 |
+| Separate diagnostic with escaped literals | 42287059 |
+
+Through R6 these are packer measurements. The R5 diagnostic omits
+867 bytes in venue files, so use the full input count to R6 for
+that row. R6 recorded an unchanged 827-byte root statement with
+SHA-256 f14f9f5ec8b637bf7f0f6f64bd5ee10c408181c0017672f8ccc9d9edea43b22d.
+
+The pinned checker (check_submission.py SHA-256
+421e7333407b8298d80257d354b3d0c5b26474ee303134e71e1fc2048842636f)
+measured **42286924 bytes, 560 entries, 8732492 bytes above
+33554432** on the emitted tree. It also reported unclosed block
+comments in ReaderPack41E142 and ReaderPack41E169. Example string
+prefixes in those files match Uniform2754ChainWarmProofTraceStream32Q18S1
+and Uniform2754ChainWarmProofTraceStream64Q19S5 respectively
+by literal search at the source pin.
+
+For a like-for-like comparison with RT-14, apply the separate
+`--escape` mode described above. Measured by that script, 36
+literals in nine files grew by 135 bytes. Running the same checker
+on that copy gave 42287059 bytes and 560 entries, with only the
+size error. The gap is 8732627 bytes. This diagnostic is 5346230
+bytes smaller than the corresponding 47633289-byte RT-14 result.
+It is not a measurement of any later hotfix commit. These checks
+do not establish Lean elaboration, kernel acceptance or comparator
+success.
