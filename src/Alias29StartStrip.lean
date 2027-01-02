@@ -26,7 +26,7 @@ abbrev PC_SG_strip := 17356#64
 def CODE_SG_strip := window Hot.packed 3315 7
 theorem codeAt_SG_strip : CodeAt Sign.image PC_SG_strip CODE_SG_strip :=
   codeWindow Sign.image PC_SG_strip Hot.packed 3322 3315 7
-    (by simp only [Sign.image, Sign.code, Hot.packed]) rfl (by decide) (by decide)
+    Hot.hotWords rfl (by decide) (by decide)
 /-- A node without its 19 low bits, in two registers. -/
 theorem shr19 {nd : Node} : nodeLo0 nd >>> 19 ||| nodeLo1 nd <<< 45 = BitVec.ofNat 64 (nd.toNat / 2 ^ 19) ∧
     nodeLo1 nd >>> 19 = BitVec.ofNat 64 (nd.toNat / 2 ^ 19 / 2 ^ 64) := by
