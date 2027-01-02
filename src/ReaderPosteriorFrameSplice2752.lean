@@ -28,7 +28,11 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank messages)
 open Short2755.Primary.RootGame.Counter92 (Salt)
-open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
+open Short2755.Primary.RootGame.Alias29.External.Projection (msg msg_inj)
+open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (usable)
+open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754.Physical (decoderP)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (quietScan)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling.DirectColumn
   (SeedWords)
@@ -150,6 +154,87 @@ theorem observedWords_splice (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
       w ⟨msg rm.1 rm.2, Finset.mem_image.mpr ⟨rm, Finset.mem_univ _, rfl⟩⟩ :=
   dif_pos (Finset.mem_image.mpr ⟨rm, Finset.mem_univ _, rfl⟩)
 
+def frameIndex : (Salt × Message) ≃ ↥msgCoordinates := by
+  let index (t : Salt × Message) : ↥msgCoordinates :=
+    ⟨msg t.1 t.2, Finset.mem_image.mpr ⟨t, Finset.mem_univ _, rfl⟩⟩
+  refine Equiv.ofBijective index ⟨?_, ?_⟩
+  · intro a b eq
+    exact Prod.ext (msg_inj (congrArg Subtype.val eq)).1 (msg_inj (congrArg Subtype.val eq)).2
+  · intro d
+    obtain ⟨p, _, eq⟩ := Finset.mem_image.mp d.property
+    exact ⟨p, Subtype.ext eq⟩
+
+def frameWords : (↥msgCoordinates → BitVec 256) ≃ (Salt × Message → BitVec 256) :=
+  Equiv.arrowCongr frameIndex.symm (Equiv.refl _)
+
+section ActualKernel
+
+variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+
+def frameLive (h : Tables (domain a Q)) (seed : SeedWords) : Bool :=
+  decide (usable (rowDecisions a Q input h seed))
+
+def frameDecoder (raw : RawTable) (h : Tables (domain a Q)) (seed : SeedWords) :=
+  decoderP point2752 (quietScan (carryOfTop raw (shift a Q seed h))) (rowDecisions a Q input h seed)
+
+theorem frameDecoder_splice (raw : RawTable) (h : Tables (domain a Q))
+    (w : ↥msgCoordinates → BitVec 256) (seed : SeedWords) :
+    frameDecoder a Q input raw (spliceMsg h w) seed = frameDecoder a Q input raw h seed := by
+  simp only [frameDecoder, carry_shift, carry_splice, rowDecisions_splice]
+
+theorem kernel_frame_sum (raw : RawTable) (h : Tables (domain a Q)) (x : Payload) :
+    (∑ w : ↥msgCoordinates → BitVec 256, kernel a Q input raw (spliceMsg h w) x) =
+      (Fintype.card (BitVec 256) : ℚ) ^ Fintype.card (Salt × Message) *
+        priorProductWt (frameLive a Q input h) (frameDecoder a Q input raw h) x := by
+  have weight (w : ↥msgCoordinates → BitVec 256) :
+      kernel a Q input raw (spliceMsg h w) x =
+        posteriorProductWt (frameLive a Q input h) (frameDecoder a Q input raw h) (frameWords w) x := by
+    change posteriorProductWt (frameLive a Q input (spliceMsg h w))
+      (frameDecoder a Q input raw (spliceMsg h w)) (observedWords a Q (spliceMsg h w)) x = _
+    have hl : frameLive a Q input (spliceMsg h w) = frameLive a Q input h := by
+      funext seed
+      simp only [frameLive, rowDecisions_splice]
+    have hd := funext (frameDecoder_splice a Q input raw h w)
+    have words : observedWords a Q (spliceMsg h w) = frameWords w :=
+      funext (observedWords_splice a Q h w)
+    rw [hl, hd, words]
+  simp_rw [weight]
+  rw [Equiv.sum_comp frameWords]
+  exact posteriorProductWt_frame_sum _ _ x
+
+theorem decoded_positive (raw : RawTable) (h : Tables (domain a Q))
+    (i : Fin (decoded a Q input).N) :
+    0 < kernel a Q input raw h ((decoded a Q input).dec raw h i) := by
+  let dk := decoded a Q input
+  let x := dk.dec raw h i
+  letI : Nonempty {j : Fin dk.N // dk.dec raw h j = x} := ⟨⟨i, rfl⟩⟩
+  have card : (0 : ℚ) < Fintype.card {j : Fin dk.N // dk.dec raw h j = x} := by positivity
+  rw [dk.count] at card
+  change 0 < kernel a Q input raw h x
+  by_contra! nonpos
+  exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg dk.N) nonpos)) card
+
+theorem decoded_live_frames (raw : RawTable) (h : Tables (domain a Q))
+    (i : Fin (decoded a Q input).N)
+    (on : frameLive a Q input h ((decoded a Q input).dec raw h i).1 = true) :
+    let x := (decoded a Q input).dec raw h i
+    ∃ fib, x.2.2.2.2 = some fib ∧ ∀ k : Salt × Message,
+      fib (k, frameDecoder a Q input raw h x.1 (observedWords a Q h k)) = observedWords a Q h k :=
+  posteriorProductWt_live (frameLive a Q input h) (frameDecoder a Q input raw h)
+    (observedWords a Q h) _ on (decoded_positive a Q input raw h i)
+
+theorem decoded_inactive_frame (raw : RawTable) (h : Tables (domain a Q))
+    (i : Fin (decoded a Q input).N)
+    (off : frameLive a Q input h ((decoded a Q input).dec raw h i).1 = false) :
+    ((decoded a Q input).dec raw h i).2.2.2.2 = none :=
+  posteriorProductWt_inactive (frameLive a Q input h) (frameDecoder a Q input raw h)
+    (observedWords a Q h) _ off (decoded_positive a Q input raw h i)
+
+end ActualKernel
+
+#print axioms kernel_frame_sum
+#print axioms decoded_live_frames
+#print axioms decoded_inactive_frame
 #print axioms rowDecisions_splice
 #print axioms observedWords_splice
 

@@ -173,6 +173,15 @@ theorem posteriorWt_frame_sum (dec : BitVec 256 → Option Answer) (f : FibTab) 
   unfold sfWeight
   rw [Fintype.prod_prod_type]
 
+theorem posteriorWt_selected (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) (f : FibTab)
+    (positive : 0 < posteriorWt dec words f) (k : Salt × Message) :
+    f (k, dec (words k)) = words k := by
+  by_contra miss
+  have zero : posteriorFactor dec words (k, dec (words k)) (f (k, dec (words k))) = 0 := by
+    simp [posteriorFactor, miss]
+  exact (ne_of_gt positive) (Finset.prod_eq_zero (mem_univ (k, dec (words k))) zero)
+
 private def posteriorOptionWt (live : Bool) (dec : BitVec 256 → Option Answer)
     (words : Salt × Message → BitVec 256) : Option FibTab → ℚ
   | none => if live then 0 else 1
@@ -199,6 +208,48 @@ def posteriorProductWt (U : S → Bool)
   ((Fintype.card S : ℚ) * (Fintype.card A : ℚ) *
     (Fintype.card K : ℚ) * (Fintype.card X : ℚ))⁻¹ *
   posteriorOptionWt (U x.1) (dec x.1) words x.2.2.2.2
+
+def priorProductWt (U : S → Bool) (dec : S → BitVec 256 → Option Answer)
+    (x : S × A × K × X × Option FibTab) : ℚ :=
+  ((Fintype.card S : ℚ) * (Fintype.card A : ℚ) *
+    (Fintype.card K : ℚ) * (Fintype.card X : ℚ))⁻¹ *
+  match x.2.2.2.2 with
+  | none => if U x.1 then 0 else 1
+  | some f => if U x.1 then sfWeight (dec x.1) f else 0
+
+theorem posteriorProductWt_frame_sum (U : S → Bool) (dec : S → BitVec 256 → Option Answer)
+    (x : S × A × K × X × Option FibTab) :
+    (∑ words : Salt × Message → BitVec 256, posteriorProductWt U dec words x) =
+      (Fintype.card (BitVec 256) : ℚ) ^ Fintype.card (Salt × Message) * priorProductWt U dec x := by
+  rcases x with ⟨s, a, k, x, option⟩
+  unfold posteriorProductWt priorProductWt
+  rw [← Finset.mul_sum]
+  cases live : U s <;> cases option <;>
+    simp [posteriorOptionWt, live, posteriorWt_frame_sum, Fintype.card_fun, Nat.cast_pow] <;> ring
+
+theorem posteriorProductWt_inactive (U : S → Bool) (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) (x : S × A × K × X × Option FibTab)
+    (off : U x.1 = false) (positive : 0 < posteriorProductWt U dec words x) :
+    x.2.2.2.2 = none := by
+  rcases x with ⟨s, a, k, x, o⟩
+  cases o
+  · rfl
+  · simp [posteriorProductWt, posteriorOptionWt, off] at positive
+
+theorem posteriorProductWt_live (U : S → Bool) (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) (x : S × A × K × X × Option FibTab)
+    (on : U x.1 = true) (positive : 0 < posteriorProductWt U dec words x) :
+    ∃ f, x.2.2.2.2 = some f ∧ ∀ k, f (k, dec x.1 (words k)) = words k := by
+  rcases x with ⟨s, a, k, x, o⟩
+  cases o with
+  | none => simp [posteriorProductWt, posteriorOptionWt, on] at positive
+  | some f =>
+    refine ⟨f, rfl, posteriorWt_selected (dec s) words f ?_⟩
+    by_contra! nonpos
+    have scale : 0 ≤ ((Fintype.card S : ℚ) * (Fintype.card A : ℚ) *
+      (Fintype.card K : ℚ) * (Fintype.card X : ℚ))⁻¹ := by positivity
+    exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos scale nonpos))
+      (by simpa [posteriorProductWt, posteriorOptionWt, on] using positive)
 
 theorem posteriorProductWt_nonneg (U : S → Bool)
     (dec : S → BitVec 256 → Option Answer)
@@ -302,6 +353,9 @@ theorem start_fiber_card (r : Salt) :
 #print axioms posteriorWt_nonneg
 #print axioms posteriorWt_sum_one
 #print axioms posteriorWt_frame_sum
+#print axioms posteriorProductWt_frame_sum
+#print axioms posteriorProductWt_live
+#print axioms posteriorProductWt_inactive
 #print axioms posteriorProductWt_nonneg
 #print axioms posteriorProductWt_seed_salt_mass
 #print axioms posteriorProductWt_sum_one
