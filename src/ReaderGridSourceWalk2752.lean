@@ -98,7 +98,36 @@ theorem gridPaidCopy_replay_installed
   exact (c.run_eq_of_replies target stop sign fresh stop le_rfl).trans
     (gridPaidCopy_run_installed d hb sites tagRow obsHead game g back stop)
 
+/-- Compare two installed rows directly at the reached replies before the tested step. -/
+theorem installed_pair_run_eq
+    (back : LocalPool (Rows T a D (Tp (min 4 (Q - 2)) × R)) D (Q - 6) → Half → Half → Tables D)
+    (ω ω' : {w // (installedDraw (directRows d hb) Q sites back).usable w}) (stop : ℕ) :
+    let B := installedDraw (directRows d hb) Q sites back
+    let GD := WalkGates.installedGridData (directRows d hb) Q sites back
+    let source := gridServiceP GD.Δ B.suffix ω
+    let target := gridServiceP GD.Δ B.suffix ω'
+    let path := Run source (B.tree ω) (B.labels ω)
+    B.tree ω = B.tree ω' →
+    (∀ i < stop, ∀ m k es rel, path i = ((Raw.sign m k, es), rel) →
+      target.sign es m emptyView = source.sign es m emptyView) →
+    (∀ i < stop, ∀ q k es rel, path i = ((Raw.ask q k, es), rel) → cached q es = none →
+      target.answer es q emptyView = source.answer es q emptyView) →
+    Run target (B.tree ω') (B.labels ω') stop = path stop := by
+  intro B GD source target path tree sign fresh
+  have left : B.labels ω = Desk.labels := by
+    funext i
+    exact i.1.elim
+  have right : B.labels ω' = Desk.labels := by
+    funext i
+    exact i.1.elim
+  change Run target (B.tree ω') (B.labels ω') stop = Run source (B.tree ω) (B.labels ω) stop
+  rw [← tree, left, right]
+  have pathEq : path = Run source (B.tree ω) Desk.labels := congrArg (Run source (B.tree ω)) left
+  rw [pathEq] at sign fresh
+  exact Copy.service_run_eq_of_replies source target (B.tree ω) stop sign fresh stop le_rfl
+
 #print axioms gridPaidCopy_run_installed
 #print axioms gridPaidCopy_replay_installed
+#print axioms installed_pair_run_eq
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow

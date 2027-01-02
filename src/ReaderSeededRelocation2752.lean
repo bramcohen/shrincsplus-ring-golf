@@ -5,6 +5,7 @@ import ReaderInstalledWalkGates2752
 /-! Realize a relocated decoder ticket in the installed member population. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
+open Uniform2754.Compiler (History)
 open _root_.Alias29.Contest (extend)
 open _root_.Alias29.U2752 (SignerLog legacy2752)
 open _root_.Alias29.U2752.SignerLog.CapIssue (packetKey)
@@ -18,12 +19,14 @@ open _root_.Uniform2752.Reader.PM (mask quarter_book)
 open _root_.Uniform2752.Reader.QuarterShift
   (realignAfterDeep realignAfterDeep_off_quarter realignAfterDeep_restore)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
-  (DCell Lab Tp deepAt deepQuery miss ringQuery ring_shape shape_disj)
+  (DCell Lab Tp deepAt deepQuery deepRule miss ringQuery ring_shape shape_disj)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (class_cell isQuarter)
 open Uniform2754.Menu.Transport.QueueSite (Loc)
+open Uniform2754.Menu.Transport.QueueSite.Layout
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (size)
 open Uniform2754.Compiler.Tape.ReaderService.Account (UniformOn deepOperand)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (U available available_congr_of_issued_salts base extend_refillDeepTable form grantHide grantHideEq
+  (Menu U available available_congr_of_issued_salts base extend_refillDeepTable form grantHide grantHideEq
     key_eq_of_upper_reads
     labels_eq labels_refillDeep labels_refillDeepSeed msg_low operands ordinaryZeros packet proto refillDeep
     refillDeep_at_packet refillDeep_off_deep refillDeep_restore refillDeepSeed refillDeepTable relocateDeepQuery
@@ -39,7 +42,8 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
     orderedCache orderedTable ordinaryHash ordinaryVector pinnedOffers)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay (normalized)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.WalkGates
-  (installedGridData installedWithMember installedWithMember_coordinates installed_requests_eq)
+  (deep_rule_eq_of_label_change installedGridData installedWithMember installedWithMember_coordinates
+    installed_requests_eq)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
@@ -290,6 +294,31 @@ theorem refillAligned_reply_of_other (S : SeedWords) (before : Tables (domain a 
   rw [same, hash]
   exact reply_refillDeep_of_other S H l word nonseed out r other
 
+/-- Earlier deep calls have the same rule after aligned refill while the varied word is unavailable. -/
+theorem refillAligned_deep_rule {V V' : Type} (d : Menu V) (d' : Menu V')
+    (S : SeedWords) (before : Tables (domain a Q)) (l : Loc) (word : BitVec 256)
+    (nonseed : form l ≠ .seed) (out : form l ≠ .out) (es : History size) (c : DCell)
+    (cap : ∀ j : Bottom.Row, d.cap j.val = (Bottom.cap j).val)
+    (cap' : ∀ j : Bottom.Row, d'.cap j.val = (Bottom.cap j).val) :
+    let D := domain a Q
+    let H := extend D ∅ before
+    let A := extend D ∅ (refillAligned a Q S before l word)
+    d.release H es = d'.release A es → d.release H es l = false →
+      deepRule (d.layer S H) es c = deepRule (d'.layer S A) es c := by
+  intro D H A release hidden
+  let after := refillDeepTable S before l word
+  have afterHash : extend D ∅ after = refillDeep S H l word :=
+    extend_refillDeepTable (fun c => bank a Q (Bank.included rfl)) S before l word out
+  have labels : U S A = Function.update (U S H) l (deepOperand l word.toFin) := by
+    calc
+      U S A = U S (extend D ∅ after) := realignDeepLabels (bank a Q) S S before after
+      _ = _ := by
+        rw [afterHash]
+        exact labels_refillDeep S H l word nonseed out
+  exact deep_rule_eq_of_label_change d d' out es labels
+    (fun r other => refillAligned_reply_of_other a Q S before l r word nonseed out other)
+    cap cap' release hidden c
+
 private theorem refillAligned_word (S : SeedWords) (before : Tables (domain a Q))
     (l : Loc) (word : BitVec 256) (nonseed : form l ≠ .seed) (out : form l ≠ .out) :
     let D := domain a Q
@@ -488,6 +517,7 @@ theorem installedNonseedRefill (d : DirectData (SeededMember a Q input))
 #print axioms refillTable_realign_restore
 #print axioms word_law_of_realign_refill
 #print axioms refillAligned_reply_of_other
+#print axioms refillAligned_deep_rule
 #print axioms pinnedCache_realign
 #print axioms ordinaryGrant_realign
 #print axioms compiledTree_realign
