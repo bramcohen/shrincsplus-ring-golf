@@ -1,13 +1,35 @@
 import ShrinkExactRows2752
 import Uniform2754PairedLowProfile17B7OK
-import Uniform2754PairedLowProfile28B7H0
-import Uniform2754PairedLowProfile28B7H2
-import Uniform2754PairedLowProfile28B7H4
+import Uniform2754PairedLowProfile28B7
 namespace Alias29.PairLite.Tape.P1.Compact.Profile28B7
 open FastRows
-set_option maxRecDepth 66000
-set_option maxHeartbeats 400000000
 set_option exponentiation.threshold 750000
+set_option maxHeartbeats 400000000
+set_option maxRecDepth 66000
+section
+theorem highOK4 : ∀ (k : Fin 2) (d : Fin 29) (i : Bool),
+    17 < k.val+4+d.val → k.val+4+d.val ≤ 28 →
+    coversMatrix 16 7 (k.val+4) d.val i (high (k.val+4) d.val i).1
+      (high (k.val+4) d.val i).2 = true := by decide +kernel
+#print axioms highOK4
+end
+
+section
+theorem highOK2 : ∀ (k : Fin 2) (d : Fin 29) (i : Bool),
+    17 < k.val+2+d.val → k.val+2+d.val ≤ 28 →
+    coversMatrix 16 7 (k.val+2) d.val i (high (k.val+2) d.val i).1
+      (high (k.val+2) d.val i).2 = true := by decide +kernel
+#print axioms highOK2
+end
+
+section
+theorem highOK0 : ∀ (k : Fin 2) (d : Fin 29) (i : Bool),
+    17 < k.val+0+d.val → k.val+0+d.val ≤ 28 →
+    coversMatrix 16 7 (k.val+0) d.val i (high (k.val+0) d.val i).1
+      (high (k.val+0) d.val i).2 = true := by decide +kernel
+#print axioms highOK0
+end
+
 theorem checked : Verified 7 28 9 data := by
   apply exactData_extend high Profile17B7.checked
   intro k d i late hn
