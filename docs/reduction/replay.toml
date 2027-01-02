@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3Ra47EvalRegenAudit2752]
+note = "Carbon3Ra47EvalRegenAudit2752.md"
+lines = [
+  "RA47_LATE22_OK files=4 arms=112 raw_before=1687092 raw_after=25576 raw_delta=-1661516 r3r1_delta=-861936",
+  "RA47_RS11_OK files=33 look_checks=2709 raw_before=2068462 raw_after=49288 raw_delta=-2019174 r3r1_delta=-2019097 total_raw_delta=-3680690",
+]
