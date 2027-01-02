@@ -36,6 +36,46 @@ set_option autoImplicit false
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 23000
 
+namespace FrameDigest
+
+open _root_.Alias29.Images.FieldTree (Node)
+open _root_.Alias29.U2752.Signer (TopTokens)
+open _root_.Uniform2752.Digest (good layout)
+open _root_.Uniform2752.Digest.Fitted (good_iff layout_eq)
+open _root_.Short2755.Primary.RootGame.Alias29 (Draw2754P)
+open _root_.Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval
+  (point2752)
+
+def pairCarry (pair : Node × Node) : _root_.Alias29.U2754.DigestP.Carry point2752 :=
+  fun s _ _ _ _ => ⟨_root_.Alias29.U2752.Top.markFor pair s.2.2.2.val,
+    _root_.Alias29.U2752.Top.token_lt _⟩
+
+theorem check_iff_pick (pair : Node × Node)
+    (m : _root_.Short2755.Primary.RootGame.Alias29.Census.Mask (Fin 512)) (w : BitVec 256) :
+    Draw2754P.check point2752 m (pairCarry pair) w.toFin = true ↔
+      ∃ s, pick (TopTokens.mark pair) w = some s ∧ s ∈ m.allowed := by
+  by_cases h : good w
+  · have hb := (good_iff w).mp h
+    change _root_.Alias29.U2754.DigestP.good point2752
+      (_root_.Alias29.U2754.DigestP.limbs w.toFin) at hb
+    simp only [Draw2754P.check, pick, dif_pos h, dif_pos hb, layout_eq,
+      decide_eq_true_eq]
+    generalize layout (⟨w,h⟩ : _root_.Uniform2752.Digest.Accepted) = v
+    rcases v with ⟨⟨s,q,z,r,k,j⟩,t⟩
+    change (s ∈ m.allowed ∧ t = TopTokens.mark pair ⟨s,q,z,r,k,j⟩) ↔
+      ∃ u, (if t = TopTokens.mark pair ⟨s,q,z,r,k,j⟩ then some s else none) =
+        some u ∧ u ∈ m.allowed
+    by_cases ht : t = TopTokens.mark pair ⟨s,q,z,r,k,j⟩
+    · simp only [ht, and_true, if_pos, Option.some.injEq]
+      exact ⟨fun hs => ⟨s,rfl,hs⟩, fun ⟨_,e,hu⟩ => e.symm ▸ hu⟩
+    · simp [ht]
+  · have hb : ¬ _root_.Alias29.U2754.DigestP.good point2752
+        (_root_.Alias29.U2754.DigestP.limbs w.toFin) :=
+      fun e => h ((good_iff w).mpr e)
+    simp [Draw2754P.check, pick, h, hb]
+
+end FrameDigest
+
 private theorem screened_shape {A : Type} (f : A → Bool) (x : A) :
     screened f x = none ∨ screened f x = some x := by
   unfold screened
