@@ -64,11 +64,7 @@ theorem V10 : v10 = uniform 16 19 10 := cached _ _ _ w10 B10
 theorem C10 : c10 = phase 16 19 10 := cached _ _ _ q10 A10
 theorem A11 : a11 = phase 16 19 11 := phaseNext 16 19 10 _ _ V10 C10
 theorem B11 : b11 = uniform 16 19 11 := by unfold b11; rw [V10];rfl
-theorem values : runWith 16 19 0 b11 a11 = 196108001149639779755874208559230723685933543964 ∧ runWith 16 19 16 b11 a11 = 105589467023548632672201567906058890095845653339 := by decide +kernel
-theorem result : finishAt 16 19 0 = 196108001149639779755874208559230723685933543964 ∧ finishAt 16 19 16 = 105589467023548632672201567906058890095845653339 := by
-  rw [finishWith _ _ 0 _ _ B11 A11,finishWith _ _ 16 _ _ B11 A11]
-  exact values
-#print axioms result
+theorem result : finishAt 16 19 0 = 196108001149639779755874208559230723685933543964 ∧ finishAt 16 19 16 = 105589467023548632672201567906058890095845653339 := finOf B11 A11
 namespace W32
 theorem VX : v9 = uniform 32 19 9 := V9
 theorem CX : c9 = phase 32 19 9 := C9
@@ -76,11 +72,7 @@ theorem FH : f10 = phase 32 19 10 := phaseNext 32 19 9 _ _ V9 C9
 theorem GH : g10 = uniform 32 19 10 := by unfold g10; rw [VX];rfl
 theorem FK : f11 = phase 32 19 11 := phaseNext 32 19 10 _ _ GH FH
 theorem GK : g11 = uniform 32 19 11 := by unfold g11; rw [GH];rfl
-theorem values : runWith 32 19 0 g11 f11 = 22410198581412159262200257131991791294670331983315087 ∧ runWith 32 19 16 g11 f11 = 11169700547677667002246314447697254921606798186606291 := by decide +kernel
-theorem result : finishAt 32 19 0 = 22410198581412159262200257131991791294670331983315087 ∧ finishAt 32 19 16 = 11169700547677667002246314447697254921606798186606291 := by
-  rw [finishWith _ _ 0 _ _ GK FK,finishWith _ _ 16 _ _ GK FK]
-  exact values
-#print axioms result
+theorem result : finishAt 32 19 0 = 22410198581412159262200257131991791294670331983315087 ∧ finishAt 32 19 16 = 11169700547677667002246314447697254921606798186606291 := finOf GK FK
 end W32
 namespace W64
 theorem VX : v9 = uniform 64 19 9 := V9
@@ -89,10 +81,6 @@ theorem FH : f10 = phase 64 19 10 := phaseNext 64 19 9 _ _ V9 C9
 theorem GH : g10 = uniform 64 19 10 := by unfold g10; rw [VX];rfl
 theorem FK : f11 = phase 64 19 11 := phaseNext 64 19 10 _ _ GH FH
 theorem GK : g11 = uniform 64 19 11 := by unfold g11; rw [GH];rfl
-theorem values : runWith 64 19 0 g11 f11 = 2998010356444848574719862721021637799030422455054796911964 ∧ runWith 64 19 16 g11 f11 = 1413333624151201988422759085922985014403346713548367735209 := by decide +kernel
-theorem result : finishAt 64 19 0 = 2998010356444848574719862721021637799030422455054796911964 ∧ finishAt 64 19 16 = 1413333624151201988422759085922985014403346713548367735209 := by
-  rw [finishWith _ _ 0 _ _ GK FK,finishWith _ _ 16 _ _ GK FK]
-  exact values
-#print axioms result
+theorem result : finishAt 64 19 0 = 2998010356444848574719862721021637799030422455054796911964 ∧ finishAt 64 19 16 = 1413333624151201988422759085922985014403346713548367735209 := finOf GK FK
 end W64
 end Alias29.Integer.Recover.Load19
