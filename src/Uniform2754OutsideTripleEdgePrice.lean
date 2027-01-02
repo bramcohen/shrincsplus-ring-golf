@@ -2,6 +2,7 @@ import Uniform2754OutsideTripleEdgeBound
 import Uniform2754OutsideTripleEdgeWindow
 import Uniform2754OutsideTripleResidualSplit
 import Uniform2754OutsideTripleMajorGate
+import Uniform2754OutsideTripleEdgeLate
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Edge
 open Finset Contacts Batch Tensor Repair Paths Window
 open _root_.Alias29.Digest (Ticket)
@@ -74,9 +75,6 @@ theorem checked : tableCost (edgeRow 0) ≤ 9199/10^9 := by
     simp only [edgeRow,first,ok,h,t,true_and,if_false,if_true]
     exact (Major.zero (j:=0) (k:=k) (not_le.mp t)).le
   simp [edgeRow,first,h]
-
-def late : ℚ := ∑ j : Fin 44,
-  if 32 ≤ j.val then smallBill (occurrenceCost (deepAt j.val)) else 0
 
 theorem edgeSplit : outsideEdge = tableCost (edgeRow 0) + late := by
   unfold outsideEdge late

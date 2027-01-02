@@ -1,4 +1,5 @@
 import Uniform2752PhysicalFour
+import Uniform2754OutsideTripleEdgeLate
 
 /-! Physical low-charge bounds from a supplied retained-mass bound. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical
@@ -10,9 +11,6 @@ set_option autoImplicit false
 
 /-- The interior budget: the cost of the exact rows. -/
 def interiorSum : ℚ := ∑ i, cost exactRows i
-
-/-- The late edge in the scale of the budget. -/
-def lateSum : ℚ := Edge.late * 10^6
 
 /-- The paired charge plus the small deep charge. -/
 def lowCharge (S : Ledger2752.Sheet) : ℚ :=
