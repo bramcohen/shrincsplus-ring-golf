@@ -90,3 +90,28 @@ The replacement changes only the *conditional input type*. It does
 not prove the physical (H), (B), or (F), nor the request selector and
 good-domain comparison needed for (O). Those are the remaining
 installed Owner obligations on the reached fibers.
+
+## Defect union on the same joint space
+
+The existing numeric lemmas `hbad_of_four_defects` and
+`hfail_01_of_five_defects` are polymorphic in the finite sample type.
+Instantiate that type with `X × OwnerAux w`, the event with
+`E'(x,y) := E(x)`, the pass with `P'(x,y) := P(x)`, and good with
+`G(x,y)`. For bad mass, cover `E' ∧ P' ∧ ¬G` by loss, bucket,
+veto, or miss. For failure, cover `E' ∧ ¬P'` by loss, bucket,
+veto, new-offer miss, or the extra shortage-and-miss event. The
+five probability inputs are conditional on the **same** joint
+cylinder as the ordinary price.
+
+The two union lemmas give the required joint (B) and (F), because
+`Pr_{X×OwnerAux w}(E') = Pr_X(E)` by `ex_fst`. This is a direct
+route from the installed event decomposition to the joint price
+interface. The probabilistic bound for the extra Owner failure term
+is `stageBadQ(0)/8192`; marginal bounds of
+`Pr(shortage) ≤ 1/8192` and `Pr(miss) ≤ stageBadQ(0)` do **not**
+imply their product. On a uniform 8,192-point space with the same
+single point causing both events, each marginal and their
+intersection are `1/8192`, which exceeds `1/8192²`. Use the disjoint
+ideal-coordinate product and `shortage_miss_intersection` only after
+establishing the requisite independent factorization inside the
+reached cylinder.
