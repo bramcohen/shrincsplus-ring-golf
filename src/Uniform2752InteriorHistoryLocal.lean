@@ -37,8 +37,10 @@ theorem single_exit {j i x s z : ℕ} {triple guard : Bool}
     norm_num at cap
     exact max_le (by linarith) zero_le_one
   · rw [max_eq_right (sub_nonpos.mpr (not_lt.mp big))]
-    unfold exitUnit
-    split <;> norm_num
+    by_cases inside : 12 ≤ s-j ∧ s-j < (if triple then 14 else 18)
+    · rw [exitUnit,if_pos inside]
+      exact zero_le_one
+    · simpa only [exitUnit,if_neg inside] using (le_refl (0 : ℚ))
 
 theorem extra_sum {Λ : Type} [Fintype Λ] {a e : Λ → ℚ} {A unit : ℚ}
     (main : ∑ l, a l ≤ A) (l₀ : Λ) (only : ∀ l, l ≠ l₀ → e l = 0)
