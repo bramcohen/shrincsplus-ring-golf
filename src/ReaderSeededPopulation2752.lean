@@ -11,8 +11,8 @@ open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
 open _root_.Alias29.U2754.Images (Bank)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec
   (F tg installedFresh_same InstalledRows installedPopulation installedPinnedRoom)
-open _root_.Uniform2752.Reader.KernelMatch (matchedPerm2752_fresh_live)
-open _root_.Uniform2752.Reader.SourceObservation (stripPrefix)
+open _root_.Uniform2752.Reader.KernelMatch (matchedPerm2752 matchedPerm2752_fresh_live)
+open _root_.Uniform2752.Reader.SourceObservation (stripPrefix gridRow gridTag)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
@@ -21,7 +21,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
 open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.Alias29.External (Game)
 open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (gameAt)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid gameAt)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log (slots)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -159,6 +159,30 @@ theorem seeded_winner_fields (complete : SignerLog.sub.Completeness) (u : Seeded
       r.signing.game = seededGame a Q input desks b₀ e :=
   seeded_ordered_fields a Q input desks b₀ d f menu u
 
+/-- A usable carrier supplies a proposal on the seed-refined winner population. -/
+theorem seeded_winner_usable_tag (complete : SignerLog.sub.Completeness) :
+    let S := seededPopulation a Q input desks b₀ d f menu point complete
+    let ordered := seeded_population_ordered a Q input desks b₀ d f menu point complete
+    let V := S.winnerSpec (pinnedReads f) ordered
+    ∀ i : PairGrid (V.P.space (Q - 6)),
+      letI : Nonempty (Fin V.dk.N) := V.neFin
+      gridTag (seededTags a Q input) a (domain a Q) Q (Fin V.dk.N) V.P V.tagRow i = none →
+        ¬ V.B.usable i.1 := by
+  intro S ordered V i _ absent usable
+  let T := seededTags a Q input
+  let R := Fin (decoded a Q input).N
+  let u : SeededMember a Q input := ⟨(V.P.flatten (Q - 6) i.1).1.1, usable⟩
+  let y := matchedPerm2752 (F a Q input) T a (domain a Q) R
+    (rowFresh a Q input) (seededSame a Q input) (gridRow T a (domain a Q) Q R V.P i.1)
+  have moved : movedRow a Q input u = y := by
+    unfold movedRow freshAtMember y
+    rw [liftedPerm2752_row] <;> rfl
+  have fresh := movedRow_fresh a Q input u
+  obtain ⟨b, tagged⟩ := movedRow_proposal a Q input u
+  change (if rowFresh a Q input y then proposal a Q input y else none) = none at absent
+  rw [← moved] at absent
+  simp [fresh, tagged] at absent
+
 #print axioms movedRow_fresh
 #print axioms movedRow_proposal
 #print axioms movedRow_frame
@@ -169,5 +193,6 @@ theorem seeded_winner_fields (complete : SignerLog.sub.Completeness) (u : Seeded
 #print axioms seededPopulation
 #print axioms seeded_population_ordered
 #print axioms seeded_winner_fields
+#print axioms seeded_winner_usable_tag
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior
