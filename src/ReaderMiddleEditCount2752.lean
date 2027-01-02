@@ -14,23 +14,25 @@ set_option exponentiation.threshold 10000
 def allowedWords (E : Finset Label) : Finset Answer :=
   univ.filter fun t => label t ∉ E
 
-theorem allowedWords_mass (E : Finset Label) :
-    ((allowedWords E).card : ℚ) / 2^256 = norm E := by
-  have maps : Set.MapsTo label (↑(allowedWords E) : Set Answer) (↑(univ \ E) : Set Label) := by
-    intro t ht
-    change t ∈ allowedWords E at ht
-    change label t ∈ univ \ E
-    exact mem_sdiff.mpr ⟨mem_univ _, (mem_filter.mp ht).2⟩
-  have count := card_eq_sum_card_fiberwise (s := allowedWords E) (t := univ \ E)
-    (f := label) maps
+private theorem restricted_fibres {A X : Type} [Fintype A] [Fintype X] [DecidableEq X]
+    (f : A → X) (E : Finset X) (den : ℚ) :
+    ((univ.filter (fun t => f t ∉ E)).card : ℚ) / den =
+      ∑ x ∈ univ \ E, ((univ.filter (fun t => f t = x)).card : ℚ) / den := by
+  let s := univ.filter (fun t => f t ∉ E)
+  have count := card_eq_sum_card_fiberwise (s := s) (t := univ \ E)
+    (f := f) (fun t ht => mem_sdiff.mpr ⟨mem_univ (f t), (mem_filter.mp ht).2⟩)
+  change (s.card : ℚ) / den = _
   rw [count, Nat.cast_sum, sum_div]
-  unfold norm
   refine sum_congr rfl fun x hx => ?_
-  have eq : (allowedWords E).filter (fun t => label t = x) = fiber x := by
+  have eq : s.filter (fun t => f t = x) = univ.filter (fun t => f t = x) := by
     ext t
-    simp only [allowedWords, fiber, mem_filter, mem_univ, true_and]
-    exact and_iff_right_of_imp fun h => h.symm ▸ (mem_sdiff.mp hx).2
-  exact congrArg (fun s : Finset Answer => (s.card : ℚ) / 2^256) eq
+    simp only [s, mem_filter, mem_univ, true_and]
+    exact and_iff_right_of_imp fun h => by rw [h]; exact (mem_sdiff.mp hx).2
+  rw [eq]
+
+theorem allowedWords_mass (E : Finset Label) :
+    ((allowedWords E).card : ℚ) / 2^256 = norm E :=
+  restricted_fibres label E (2^256)
 
 theorem edit_bound {W : Type} (wins paid : Finset W) (excluded : W → Finset Label)
     (accepted : W → Finset Answer) (word : W → Answer) (edit undo : W → Answer → W)
