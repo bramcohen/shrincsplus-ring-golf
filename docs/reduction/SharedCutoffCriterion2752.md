@@ -146,6 +146,22 @@ precise root bridge needed before descending to the fixed-site
 shortage certificates. It uses only the bound on the initial demand;
 it does not assert that an arbitrary larger demand is supplied.
 
+The local lemma can be transcribed in the namespace of
+`SignLogOrders2752.lean` as follows:
+
+```lean
+theorem root_old_square_supply (x : Root) (i : Fin 4)
+    (good : x.Good i) {T : ℕ} (small : T ≤ (data i.val).offers) :
+    T ≤ (disc x.agree x.left x.right (2 * oldWidth i.val)).length := by
+  have count : (data i.val).offers ≤
+      (disc x.agree x.left x.right (2 * oldWidth i.val)).length := by
+    simpa only [Root.draws, List.length_map] using good.2.2
+  exact small.trans count
+```
+
+This statement is about the stopped `Root` lists. Applying it to the
+underlying child lists additionally uses the prefix argument above.
+
 ## Rank-to-residue bridge at one child
 
 The needed prefix agreement has a short local proof once the model
