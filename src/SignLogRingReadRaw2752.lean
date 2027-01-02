@@ -27,10 +27,19 @@ theorem pairRead (h : Hash) (p : Port s) :
   rw [readPairValue q,pairPacket p pad]
   rfl
 
+def seedRegs (h : Hash) (v : MachineState) : Node :=
+  regs (readSeed.res.toState (answer h (seed.res.toState v)))
+
+structure SeedPort (s v : MachineState) (i j : ℕ) : Prop where
+  port : Port v
+  base : v.getReg .x4 = w (initial i j)
+  frame : Frame s v
+
 structure ColumnStart (h : Hash) (s t : MachineState) (i j n : ℕ) : Prop where
   off : OffPacket s t
   rad : s.getReg .x31 = 0 → t.getReg .x3 = s.getReg .x3
   seed : s.getReg .x31 ≠ 0 → t.getReg .x3 = 135
+  fresh : s.getReg .x31 ≠ 0 → ∃ v, SeedPort s v i j ∧ regs t = seedRegs h v
   pair : s.getReg .x31 = 0 → ∃ v, Gathered i (enter.res.toState s) v ∧
     v.getReg .x28 = w (initial i j+256*n) ∧ PairRead h v t
 

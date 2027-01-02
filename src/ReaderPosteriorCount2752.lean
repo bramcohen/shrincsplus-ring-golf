@@ -33,6 +33,21 @@ theorem DecodedKernel.projected_count (dk : DecodedKernel ker)
     Finset.mul_sum]
   simp only [dk.count]
 
+theorem DecodedKernel.event_count (dk : DecodedKernel ker)
+    (b : B) (h : Tables D) (event : X → Prop) :
+    (Fintype.card {s : Fin dk.N // event (dk.dec b h s)} : ℚ) =
+      (dk.N : ℚ) * ∑ x : {x : X // event x.val}, ker b h x.val := by
+  let test := fun x => decide (event x)
+  let slots :
+      {s : Fin dk.N // event (dk.dec b h s)} ≃
+        {s : Fin dk.N // test (dk.dec b h s) = true} :=
+    (Equiv.refl (Fin dk.N)).subtypeEquiv fun _ => by simp [test]
+  let outputs : {x : X // test x = true} ≃ {x : X // event x.val} :=
+    (Equiv.refl X).subtypeEquiv fun _ => by simp [test]
+  rw [Fintype.card_congr slots, dk.projected_count b h test true]
+  congr 1
+  exact Fintype.sum_equiv outputs _ _ fun _ => rfl
+
 /-- Uniform seed fibers and a permutation for each seed preserve the table count. -/
 theorem DecodedKernel.shifted_table_count [Nonempty S] (dk : DecodedKernel ker)
     (b : B) (seed : X → S) (shift : S → Equiv.Perm (Tables D))
@@ -200,12 +215,11 @@ theorem tickets_uniform_right {I Y : Type} [Fintype I] [Fintype Y] [Nonempty Y]
       Fintype.card (Tickets w) * Fintype.card {y : Y // good y = l} :=
   tickets_uniform_right_equiv (Equiv.refl _) p nonneg one _ (fun _ => rfl) good l
 
-open Uniform2752.Reader.Prep (Root)
 open Uniform2752.Reader.ForwardLeaves (forwardLeaves)
 open Uniform2752.Reuse.Mask.LogRows (Calls)
 
 private theorem rawSecret_prior (r : RawTable) (sk : SecretKey) :
-    Root.prior unpackCoefficients (r, sk) =
+    _root_.Uniform2752.Reader.Prep.Root.prior unpackCoefficients (r, sk) =
       rawMass unpackCoefficients r / Fintype.card SecretKey := by
   have layouts : (univ.image unpackCoefficients).Nonempty :=
     ⟨unpackCoefficients r, mem_image_of_mem unpackCoefficients (mem_univ r)⟩
@@ -216,7 +230,7 @@ private theorem rawSecret_prior (r : RawTable) (sk : SecretKey) :
   have hf : ((univ.filter fun z => unpackCoefficients z = unpackCoefficients r).card : ℚ) ≠ 0 := by
     exact_mod_cast (card_pos.mpr fiber).ne'
   have hs : (Fintype.card SecretKey : ℚ) ≠ 0 := by positivity
-  unfold Root.prior Root.layouts Root.fibre rawMass
+  unfold _root_.Uniform2752.Reader.Prep.Root.prior _root_.Uniform2752.Reader.Prep.Root.layouts _root_.Uniform2752.Reader.Prep.Root.fibre rawMass
   field_simp [hl, hf, hs] <;> ring
 
 /-- The table in the forward leaf is uniform independently of its raw and secret fields. -/
@@ -229,7 +243,7 @@ theorem forward_ticket_table_count (D : Finset Query)
       Fintype.card (Tickets L.p) *
         Fintype.card {y : Tables D // good y = l} := by
   let I := (RawTable × SecretKey) × Unit
-  let p : I → ℚ := fun z => Root.prior unpackCoefficients z.1
+  let p : I → ℚ := fun z => _root_.Uniform2752.Reader.Prep.Root.prior unpackCoefficients z.1
   let index : (forwardLeaves D hb C).1 ≃ I × Tables D :=
     { toFun := fun z => ((z.1, z.2.1), z.2.2)
       invFun := fun z => ⟨z.1.1, z.1.2, z.2⟩
@@ -237,33 +251,32 @@ theorem forward_ticket_table_count (D : Finset Query)
       right_inv := fun _ => rfl }
   have mass : ∑ z : I, p z = 1 := by
     have at_raw (r : RawTable) :
-        (∑ sk : SecretKey, Root.prior unpackCoefficients (r, sk)) =
+        (∑ sk : SecretKey, _root_.Uniform2752.Reader.Prep.Root.prior unpackCoefficients (r, sk)) =
           rawMass unpackCoefficients r := by
       have hc : (Fintype.card SecretKey : ℚ) ≠ 0 := by positivity
       simp only [rawSecret_prior, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       field_simp [hc] <;> ring
-    change (∑ z : (RawTable × SecretKey) × Unit, Root.prior unpackCoefficients z.1) = 1
+    change (∑ z : (RawTable × SecretKey) × Unit, _root_.Uniform2752.Reader.Prep.Root.prior unpackCoefficients z.1) = 1
     rw [Fintype.sum_prod_type]
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_unit, nsmul_eq_mul,
       Nat.cast_one, one_mul]
     rw [Fintype.sum_prod_type]
     simp only [at_raw, raw_one]
   refine tickets_uniform_right_equiv index p
-    (fun z => (Root.prior_pos unpackCoefficients z.1).le) mass
+    (fun z => (_root_.Uniform2752.Reader.Prep.Root.prior_pos unpackCoefficients z.1).le) mass
     (forwardLeaves D hb C).2.2.p ?_ good l
   intro z
-  change Root.prior unpackCoefficients z.1 * 1 * (1 / (Fintype.card (Tables D) : ℚ)) =
-    Root.prior unpackCoefficients z.1 / (Fintype.card (Tables D) : ℚ)
+  change _root_.Uniform2752.Reader.Prep.Root.prior unpackCoefficients z.1 * 1 * (1 / (Fintype.card (Tables D) : ℚ)) =
+    _root_.Uniform2752.Reader.Prep.Root.prior unpackCoefficients z.1 / (Fintype.card (Tables D) : ℚ)
   ring
 
 open Uniform2752.Reader.Prep (Draw Leaves)
 open Uniform2752.Reader.ForwardLeaves (tagInputs2752)
 open Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀ at_key)
-open _root_.Alias29.U2754.Images (Bank)
 
 /-- The old tag eligibility count on the forward rows with a fixed raw and coin base. -/
 theorem forward_old_base_card
-    (D : Finset Query) (hb : Bank.book ⊆ D) (C : Calls D)
+    (D : Finset Query) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (C : Calls D)
     (sel : (forwardLeaves D hb C).2.2.LiveLeaf
       (fun k => usable (Uniform2752.Reuse.Mask.LogRows.failure hb C k)) → Draw)
     (a : Adversary SignerLog.sub.sizes) (R : Type) [Fintype R]
@@ -299,6 +312,23 @@ theorem forward_old_base_card
   exact congrArg (fun n : ℕ => n * Fintype.card R)
     (forward_ticket_table_count D hb C bit l)
 
+/-- The fixed raw ticket determines the table permutation in each base fiber. -/
+theorem fresh_decoded_base_card_by_raw [Nonempty S]
+    {kernel : RawTable → Tables D → X → ℚ} (dk : DecodedKernel kernel)
+    (seed : X → S) (shift : RawTable → S → Equiv.Perm (Tables D))
+    (good : Tables D → Bool)
+    (marginal : ∀ raw h y,
+      (Fintype.card {s : Fin dk.N // seed (dk.dec raw h s) = y} : ℚ) =
+        (dk.N : ℚ) / Fintype.card S)
+    (b : PosteriorBase a) (l : Bool) :
+    Fintype.card {e : Rows T a D (Fin dk.N) //
+      rowBase T a D (Fin dk.N) e = b ∧
+      good (shift e.2.1.1 (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1) = l} =
+      Fintype.card (Tickets T.p) * Fintype.card {h : Tables D // good h = l} * dk.N := by
+  rw [fresh_base_factor T a D (Fin dk.N)
+    (fun r h s => good (shift r (seed (dk.dec r h s)) h)) b l,
+    dk.shifted_table_count b.1.1 seed (shift b.1.1) good l (marginal b.1.1), Nat.mul_assoc]
+
 /-- Eq. (2) on the reader rows, given the decoder's uniform seed marginal. -/
 theorem fresh_decoded_base_card [Nonempty S]
     {kernel : RawTable → Tables D → X → ℚ} (dk : DecodedKernel kernel)
@@ -311,10 +341,8 @@ theorem fresh_decoded_base_card [Nonempty S]
     Fintype.card {e : Rows T a D (Fin dk.N) //
       rowBase T a D (Fin dk.N) e = b ∧
       good (shift (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1) = l} =
-      Fintype.card (Tickets T.p) * Fintype.card {h : Tables D // good h = l} * dk.N := by
-  rw [fresh_base_factor T a D (Fin dk.N)
-    (fun r h s => good (shift (seed (dk.dec r h s)) h)) b l,
-    dk.shifted_table_count b.1.1 seed shift good l (marginal b.1.1), Nat.mul_assoc]
+      Fintype.card (Tickets T.p) * Fintype.card {h : Tables D // good h = l} * dk.N :=
+  fresh_decoded_base_card_by_raw T a D dk seed (fun _ => shift) good marginal b l
 
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
 open Uniform2752.Reader.SourceObservation (stripPrefix)
@@ -366,6 +394,7 @@ theorem same_prefixed_of_same (Q : ℕ) (F : J → Failures)
 
 end RowFactors
 
+#print axioms DecodedKernel.event_count
 #print axioms DecodedKernel.projected_count
 #print axioms DecodedKernel.shifted_table_count
 #print axioms old_base_factor
@@ -373,6 +402,7 @@ end RowFactors
 #print axioms tickets_uniform_right
 #print axioms forward_ticket_table_count
 #print axioms forward_old_base_card
+#print axioms fresh_decoded_base_card_by_raw
 #print axioms fresh_decoded_base_card
 #print axioms prefixed_base_factor
 #print axioms same_prefixed_of_same

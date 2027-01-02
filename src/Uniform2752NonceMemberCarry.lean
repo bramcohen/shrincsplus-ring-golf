@@ -36,7 +36,7 @@ namespace ReturnChoice.Source
 variable {V : Type} {D : Finset Query} {s : Source V} {l : Receipt}
   {w : Trial Empty} {m : Message} {z : Signature size} {q : TicketRow.Key}
 open Uniform2752.Reader.PlaceLayers (layerLeaves)
-open _root_.Alias29.U2752.Signer.Scan.Top.Mem.SignerHeap (topFields inputLeaves)
+open _root_.Alias29.U2752.Top.Mem.SignerHeap (topFields inputLeaves)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Launch ReturnedOffer)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (RingCut Search)
 
@@ -112,7 +112,7 @@ theorem EligiblePaid.carry_lt {raw : RawTable} {h : Hash} (ex : EligiblePaid raw
   obtain ⟨_,_,a⟩ := search.aligned
   rcases a with ⟨zero,_⟩ | ⟨_,_,_,_,_,bx,cx,_⟩
   · exact absurd (zero.symm.trans one) (by decide)
-  · rw [Payment.selectedResult bx cx]
+  · rw [_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.selectedResult bx cx]
     exact BitVec.isLt _
 
 #print axioms ringSearches
@@ -132,17 +132,16 @@ variable [MemberTab (Member F T a D R) D]
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Physical (Slot)
-open Count (Snapshot Ordered)
+open Count (Snapshot)
 
 open _root_.Alias29.U2752 (legacy2752)
-open _root_.Alias29.U2752.Signer.Scan (Stores)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (PaidKept LocalSeek Payment localStart)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (PaidKept LocalSeek localStart)
 open ReturnChoice.Source (Receipt paidReceipt)
 
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open _root_.Alias29.U2752 (legacy2752)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (PaidKept Payment)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (PaidKept)
 open ReturnChoice.Source (Receipt)
 
 /-- One carry word per member and place, read off any eligible paid run at that place. It
@@ -150,12 +149,12 @@ depends only on the member's raw table and ordinary hash, so no OwnerInputs (and
 it. Census 9.3, docs/reduction/Carbon3ReachedPaidCells.md §8.2 (offerCarry). -/
 def offerCarry (t : Member F T a D R) (p : P) : Fin (2^64) :=
   if e : ∃ x : Paid, x.p = p ∧ ReturnChoice.Source.EligiblePaid t.val.2.1.1 (ordinaryHash t) x then
-    ⟨(Payment.result e.choose .ht0).2.2, e.choose_spec.2.carry_lt⟩
+    ⟨(_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.result e.choose .ht0).2.2, e.choose_spec.2.carry_lt⟩
   else 0
 
 theorem offerCarry_eq {t : Member F T a D R} {x : Paid}
     (ex : ReturnChoice.Source.EligiblePaid t.val.2.1.1 (ordinaryHash t) x) :
-    (offerCarry t x.p).val = (Payment.result x .ht0).2.2 := by
+    (offerCarry t x.p).val = (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.result x .ht0).2.2 := by
   have e : ∃ y : Paid, y.p = x.p ∧ ReturnChoice.Source.EligiblePaid t.val.2.1.1 (ordinaryHash t) y :=
     ⟨x,rfl,ex⟩
   unfold offerCarry

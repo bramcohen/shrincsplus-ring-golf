@@ -26,7 +26,7 @@ theorem trackedReads {x : Paid} {y : ℕ} {g : Hash} {L : Finset (Slot (height x
   refine ⟨data.high,data.degrees,?_,?_⟩
   · intro c d u w H j' n l r tag key left right
     have base : MixedData (height x.p) a b s v :=
-      ⟨copyLabels _ hist.copy,data.right,data.high,data.degrees⟩
+      ⟨copyLabels (height x.p) hist.copy,data.right,data.high,data.degrees⟩
     have eq := key.symm.trans (commonNonce l.tableHigh k.isLt j'.isLt)
     rcases show j' = 0 ∨ j' = 1 by omega with rfl|rfl
     · exact (mixedArm rows start tag same (base.move l r) own ht ix false n
@@ -42,8 +42,7 @@ theorem trackedReads {x : Paid} {y : ℕ} {g : Hash} {L : Finset (Slot (height x
 
 #print axioms trackedReads
 
-open _root_.Alias29.U2752.Signer (OwnerMenu)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Sides tipLimit)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (tipLimit)
 
 theorem trackedProbe {x : Paid} {y : ℕ} {g : Hash} {L : Finset (Slot (height x.p))}
     {a a₀ b s v : MachineState} (rows : OrdinaryRows x a) (hist : History x.h x.p a L s)
@@ -51,9 +50,9 @@ theorem trackedProbe {x : Paid} {y : ℕ} {g : Hash} {L : Finset (Slot (height x
     (same : vectorAt x.p (physicalZeros x.sk x.h x.p) x.h =
       vectorAt x.p (Ordered.canonical x.p) g)
     {w : MachineState} {pc : BitVec 64} {F B N : ℕ}
-    (entry : OwnerMenu.Entry w pc F B N) (limit : N < tipLimit (height x.p))
+    (entry : _root_.Alias29.U2752.Signer.OwnerMenu.Entry w pc F B N) (limit : N < tipLimit (height x.p))
     (o : Fin (height x.p).count) :
-    Sides.TrackedProbe x.h g x.p (OwnerMenu.args w F B N) o L s v := by
+    _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Sides.TrackedProbe x.h g x.p (_root_.Alias29.U2752.Signer.OwnerMenu.args w F B N) o L s v := by
   intro M c d l r grow i k key
   have next := grow.advance hist
   obtain ⟨bound,sq⟩ := mixedSide rows next entry limit (snapshotSize x.p) i k key

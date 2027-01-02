@@ -57,16 +57,36 @@ theorem PrefixCells.step (prev : PrefixCells h d j n i s u)
         have eq := cur.parent (prev.guard.trans z)
         rw [same,prev.frame 4096 (by decide)] at eq
         exact eq
+      · intro nz
+        obtain ⟨v,p,out⟩ := cur.fresh (fun e => nz (prev.guard.symm.trans e))
+        rw [prev.frame 4096 (by decide)] at out
+        exact ⟨v,⟨p.port,p.base,prev.frame.trans p.frame⟩,out⟩
       · intro m hm k hk hit
         have eq := cur.read m hm k hk (prev.test.mpr hit)
         rw [prev.frame 4096 (by decide),capRad,prev.guard] at eq
         exact eq
+      · intro X parent fresh follows m hm k hk hit
+        refine cur.paint X ?_ ?_ ?_ m hm k hk (prev.test.mpr hit)
+        · intro z
+          rw [prev.frame 4096 (by decide),same]
+          exact parent (prev.guard.symm.trans z)
+        · intro nz v port
+          exact fresh (fun e => nz (prev.guard.trans e)) v
+            ⟨port.port,port.base,prev.frame.trans port.frame⟩
+        · have rad : capRad u n = capRad s n := by
+            funext q
+            rw [capRad,capRad,prev.guard]
+          rw [prev.frame 4096 (by decide),rad]
+          exact follows
     · have lt : c < i := by omega
       have old := prev.data c lt
       have same := way.preserve hi zero (lt.trans hi) (.inl ⟨rfl,lt⟩)
       constructor
       · intro z
         exact (old.parent z).trans same.symm
+      · intro nz
+        obtain ⟨v,p,out⟩ := old.fresh nz
+        exact ⟨v,p,out.trans same.symm⟩
       · intro m hm k hk hit
         have unchanged : atWord t (cell m) = atWord u (cell m) := by
           apply free m hm
@@ -75,6 +95,14 @@ theorem PrefixCells.step (prev : PrefixCells h d j n i s u)
             (target.tag_unique hit (prev.test.mp yes))
         rw [unchanged,same]
         exact old.read m hm k hk hit
+      · intro X parent fresh follows m hm k hk hit
+        have unchanged : atWord t (cell m) = atWord u (cell m) := by
+          apply free m hm
+          intro r hr yes
+          exact serial_ne hi hj lt (hk.trans_lt hn) (hr.trans_lt hn)
+            (target.tag_unique hit (prev.test.mp yes))
+        rw [unchanged]
+        exact old.paint X parent fresh follows m hm k hk hit
   · intro m hm no
     exact (free m hm (fun k hk yes => no i (by omega) k hk (prev.test.mp yes))).trans
       (prev.keep m hm (fun c hc => no c (by omega)))

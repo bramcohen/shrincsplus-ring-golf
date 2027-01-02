@@ -1,6 +1,7 @@
 import SignLogLowerReturnLoop2752
 import SignLogLowerReturnPermit2752
 import SignLogPathCut2752
+import SignLogUpperQueries2752
 
 /-! Sidecar `PaidRow` trace strengthening (`1.1.1.{5,6,7}.8.4.1`, zero edits to
 `SignLogPacketClass2752`) and positive-offset `pc ≠ resultPC l` along
@@ -13,16 +14,18 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open ShrincsGolfCandidate.S2795.Wire (query_word)
 open Alias29.U2752.Signer.Scan
 open Alias29.U2752.Signer.Scan.Attached (Layer lower callPC resultPC pathPC out)
-open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall (Preserved parent parentDigit)
-open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.LowerFrames (count choose)
+open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall (Preserved parent)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (parentDigit)
+open Alias29.U2752.LowerFrames (count choose)
 open Alias29.U2752.Signer.Scan.Stores.OwnerOffer (query words)
 open Alias29.U2752.SignerLog (image)
 open Alias29.U2752.SignerLog.Scan.TargetStages (addr stop successPC)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Packets
-  (w0 w1 tree_row offer_words offer_addr offer_class ht_offer orElse_none orElse_some)
+  (w0 w1 classify_of tree_row offer_words offer_addr offer_class ht_offer orElse_none orElse_some)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix TreePath)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Entry)
-open Alias29.U2752.MaskClasses (row2752 treeAddr kindRow classify_of)
+open Alias29.U2752.MaskClasses (row2752 kindRow)
+open Uniform2752.Reuse.Mask (treeAddr)
 open Uniform2752.Digest (Place)
 open Uniform2752.GiveUp.LogRows (digit_bound upperDigits)
 open scoped Classical
@@ -101,7 +104,7 @@ private theorem tipLowPaid {l : Layer} {H : Heap} (I : Inputs)
     (tipHeaderH l I H).toNat % 65536 = 4096 * choose l 0 1 2 + 256 * 1 := by
   rw [tipHeaderH, dropHighPaid _ _ 42 (by decide), dropHighPaid _ _ 41 (by decide),
     dropHighPaid _ _ 40 (by decide), dropHighPaid _ _ 33 (by decide),
-    Attached.Route.LowerCall.LowerFrames.header, if_neg (Nat.not_lt.mpr leaf),
+    Alias29.U2752.LowerFrames.header, if_neg (Nat.not_lt.mpr leaf),
     BitVec.or_comm, dropHighPaid _ _ 16 (by decide)]
   cases l <;> rfl
 
@@ -144,7 +147,7 @@ theorem phasePaid (p : Place) (l : Layer) (I : Inputs) (h : Hash)
     rw [queries, List.mem_singleton] at mem
     subst q
     apply treePacketPaid p l (pairWord l I H li ri) tree 2 (.inr (.inr rfl))
-    rw [pairWord, Attached.Route.LowerCall.LowerFrames.header, if_pos real.join,
+    rw [pairWord, Alias29.U2752.LowerFrames.header, if_pos real.join,
       BitVec.or_comm _ (choose l _ _ _), ← BitVec.or_assoc,
       dropHighPaid _ _ 28 (by decide), dropHighPaid _ _ 16 (by decide)]
     cases l <;> rfl
@@ -168,6 +171,101 @@ theorem trailPaid {l : Layer} {I : Inputs} {h : Hash} {Inv : Heap → Ledger →
     exact paidJoin (phasePaid p l I h c s tree real.1.1)
       (trailPaid B p tree n (succ l I h c) u nextReal smaller)
 
+open _root_.Uniform2752.GiveUp.LogRows.Orders.UpperModel (Atom)
+open Upper (Loaded load layerNumber first_query)
+open _root_.Alias29.U2752.PacketClassifier (classifyQuery classifyWords)
+
+def FirstHeader (q : Query) : Prop :=
+  w0 q % 256 = 0 ∧ w0 q / 256 % 16 = 1
+
+theorem firstHeader_of_classify {q : Query} {l t j : ℕ}
+    (eq : classifyQuery q = .htLeafFirst l t j) : FirstHeader q := by
+  unfold classifyQuery at eq
+  split at eq
+  · cases eq
+  · split at eq
+    · cases eq
+    · change classifyWords (w0 q) (w1 q) = _ at eq
+      unfold classifyWords at eq
+      repeat' split at eq
+      all_goals first | contradiction | (constructor <;> omega)
+
+def FirstPackets (p : Place) (l : Layer) (I : Inputs) (qs : List Query) : Prop :=
+  ∀ q ∈ qs, FirstHeader q →
+    ∃ (j : Fin 1024) (n : Fin 8), q = (Atom.first j n).query (load I) (layerNumber l) p
+
+theorem firstPackets_append {p : Place} {l : Layer} {I : Inputs} {xs ys : List Query}
+    (left : FirstPackets p l I xs) (right : FirstPackets p l I ys) :
+    FirstPackets p l I (xs ++ ys) := by
+  intro q mem h
+  exact (List.mem_append.mp mem).elim (fun x => left q x h) (fun y => right q y h)
+
+private theorem packet_word_zero (w : ℕ → Word) :
+    w0 (Attached.Route.LowerCall.TopHash.packet w) = (w 0).toNat := by
+  unfold w0 Attached.Route.LowerCall.TopHash.packet
+  rw [query_word 1 le_rfl w (by decide)]
+
+private theorem not_first_kind {q : Query} {k n : ℕ}
+    (low : w0 q % 65536 = 4096 * n + 256 * k) (small : k < 16) (other : k ≠ 1) :
+    ¬ FirstHeader q := by
+  rintro ⟨_, first⟩
+  have h := Nat.mod_add_div (w0 q) 65536
+  omega
+
+theorem phaseFirst {p : Place} {l : Layer} {I : Inputs} (loaded : Loaded l I p)
+    (h : Hash) (c : Config) (s : MachineState) (real : PhaseReal l I (RootHit l I) c s) :
+    FirstPackets p l I (queries l I h c) := by
+  obtain ⟨H, phase, L⟩ := c
+  cases phase with
+  | tip =>
+    obtain ⟨here,pc,seek⟩ := real
+    let atTip := TipAt.of_case here pc seek
+    intro q mem header
+    rw [queries, tipCallsH, List.mem_cons] at mem
+    rcases mem with rfl | rest
+    · exact ⟨Upper.leaf atTip, Upper.nonce atTip, first_query loaded atTip⟩
+    · have low := tipLowPaid I atTip.tip
+      cases l with
+      | ht0 => cases rest
+      | ht1 | ht2 =>
+        rw [extraH, List.mem_singleton] at rest
+        subst q
+        apply False.elim
+        apply not_first_kind (n := _) (k := 9) _ (by decide) (by decide) header
+        change w0 (Attached.Route.LowerCall.TopHash.packet (Attached.Route.LowerCall.Tip.words _ _ _)) % 65536 = _
+        rw [packet_word_zero]
+        exact extraLowPaid _ _ (by decide) low
+  | matched li ri =>
+    change MatchAt l I H s li ri at real
+    intro q mem header
+    rw [queries, List.mem_singleton] at mem
+    subst q
+    apply False.elim
+    apply not_first_kind (n := choose l 0 1 2) (k := 2) _ (by decide) (by decide) header
+    rw [pairQuery, packet_word_zero, pairWord, Alias29.U2752.LowerFrames.header,
+      if_pos real.join, BitVec.or_comm _ (choose l _ _ _), ← BitVec.or_assoc,
+      dropHighPaid _ _ 28 (by decide), dropHighPaid _ _ 16 (by decide)]
+    cases l <;> rfl
+  | _ => intro q mem; cases mem
+
+theorem trailFirst {p : Place} {l : Layer} {I : Inputs} {h : Hash} {Inv : Heap → Ledger → Prop}
+    (B : Books l Inv) (loaded : Loaded l I p) :
+    ∀ (n : ℕ) (c : Config) (s : MachineState),
+      taggedReal l I Inv c s →
+      (∀ m < n, ((succ l I h)^[m] c).phase ≠ .stopped) →
+      FirstPackets p l I (trail l I h c n)
+  | 0, _, _, _, _ => fun _ mem => by cases mem
+  | n + 1, c, s, real, early => by
+    obtain ⟨u, _, nextReal, _, _, _⟩ :=
+      taggedStep l I h Inv c s B real.1 (early 0 (Nat.zero_lt_succ n))
+    have smaller : ∀ m < n, ((succ l I h)^[m] (succ l I h c)).phase ≠ .stopped := by
+      intro m hm
+      rw [← Function.iterate_succ_apply]
+      exact early (m + 1) (Nat.succ_lt_succ hm)
+    rw [trail]
+    exact firstPackets_append (phaseFirst loaded h c s real.1.1)
+      (trailFirst B loaded n (succ l I h c) u nextReal smaller)
+
 theorem offer_paid {q : Query} (p : Place) (l : Layer) (one : q.1 = 0)
     (word0 : w0 q = Uniform2752.GiveUp.LogRows.digit p (parentDigit l) * 4096 +
       (4 + 256 * (parentDigit l).val))
@@ -183,20 +281,32 @@ theorem offer_paid {q : Query} (p : Place) (l : Layer) (one : q.1 = 0)
 def PaidOffersAt (p : Place) (l : Layer) (s : MachineState) : Prop :=
   ∀ t, Preserved s t → PaidRow p l (query (parent l) t)
 
+private theorem entry_callback_word_zero {x : Paid} {d w u s t : MachineState}
+    {l : Layer} {y : ℕ} (entry : Entry x d w l y u s) (fr : Preserved s t) :
+    w0 (query (parent l) t) = Uniform2752.GiveUp.LogRows.digit x.p (parentDigit l) * 4096 +
+      (4 + 256 * (parentDigit l).val) := by
+  have lim := digit_bound x.p (parentDigit l)
+  have tag : (parent l).tag.toNat = 4 + 256 * (parentDigit l).val := by cases l <;> decide
+  have small : 4 + 256 * (parentDigit l).val < 2 ^ 12 := by cases l <;> decide
+  rw [w0, query, query_word 1 le_rfl _ (by decide), words, BitVec.toNat_or,
+    BitVec.toNat_shiftLeft, entry.callbackDigit fr, Nat.shiftLeft_eq,
+    Nat.mod_eq_of_lt (by omega), tag]
+  rw [← Nat.shiftLeft_eq, ← Nat.shiftLeft_add_eq_or_of_lt small]
+  rfl
+
 theorem entry_callbackPaid {x : Paid} {d w u s t : MachineState} {l : Layer} {y : ℕ}
     (entry : Entry x d w l y u s) (fr : Preserved s t) :
     PaidRow x.p l (query (parent l) t) := by
-  apply offer_paid x.p l rfl
-  · have lim := digit_bound x.p (parentDigit l)
-    have tag : (parent l).tag.toNat = 4 + 256 * (parentDigit l).val := by cases l <;> decide
-    have small : 4 + 256 * (parentDigit l).val < 2 ^ 12 := by cases l <;> decide
-    rw [w0, query, query_word 1 le_rfl _ (by decide), words, BitVec.toNat_or,
-      BitVec.toNat_shiftLeft, entry.callbackDigit fr, Nat.shiftLeft_eq,
-      Nat.mod_eq_of_lt (by omega), tag]
-    rw [← Nat.shiftLeft_eq, ← Nat.shiftLeft_add_eq_or_of_lt small]
-    rfl
-  · rw [w1, query, query_word 1 le_rfl _ (by decide), words]
-    exact entry.callbackUpper fr
+  apply offer_paid x.p l rfl (entry_callback_word_zero entry fr)
+  rw [w1, query, query_word 1 le_rfl _ (by decide), words]
+  exact entry.callbackUpper fr
+
+theorem entry_callbackNotFirst {x : Paid} {d w u s t : MachineState} {l : Layer} {y : ℕ}
+    (entry : Entry x d w l y u s) (fr : Preserved s t) :
+    ¬ FirstHeader (query (parent l) t) := by
+  rintro ⟨low,_⟩
+  rw [entry_callback_word_zero entry fr] at low
+  omega
 
 def PaidTogether (p : Place) (l : Layer) (I : Inputs) (h : Hash) (H : Heap)
     (s : MachineState) : Prop :=
@@ -204,12 +314,19 @@ def PaidTogether (p : Place) (l : Layer) (I : Inputs) (h : Hash) (H : Heap)
     ∀ b, AtSeek l I H b → Caller l I b → Side l s b →
       ∃ v, FinishRun l I h H b tag qs v
 
-theorem togetherPaid {p : Place} {l : Layer} {I : Inputs} {H : Heap} {s : MachineState}
+def PaidTogetherFirst (p : Place) (l : Layer) (I : Inputs) (h : Hash) (H : Heap)
+    (s : MachineState) : Prop :=
+  ∃ tag qs t, ValidTag l I h tag ∧ FinishRun l I h H s tag qs t ∧ heapPaid p l qs ∧
+    (Loaded l I p → (∀ u, Preserved s u → ¬ FirstHeader (query (parent l) u)) → FirstPackets p l I qs) ∧
+    ∀ b, AtSeek l I H b → Caller l I b → Side l s b →
+      ∃ v, FinishRun l I h H b tag qs v
+
+theorem togetherPaid_with_first {p : Place} {l : Layer} {I : Inputs} {H : Heap} {s : MachineState}
     (h : Hash) (tree : I.tree.toNat = treeNumber p l)
     (at0 : AtSeek l I H s) (cs : Caller l I s) (permit : PaidOffersAt p l s)
     (shape : Shape l H none) (one : H.active = 1) (links : Links l H)
     (made : Produced l I H) (archive : Archive l I h H) :
-    PaidTogether p l I h H s := by
+    PaidTogetherFirst p l I h H s := by
   obtain ⟨n, charge, _⟩ := commonSeek (L := L₀) h (books_true l) at0 trivial shape one links
   let start : Config := ⟨H, .seek, L₀⟩
   let last := (succ l I h)^[n] start
@@ -221,11 +338,14 @@ theorem togetherPaid {p : Place} {l : Layer} {I : Inputs} {H : Heap} {s : Machin
   have paidQs : heapPaid p l qs :=
     trailPaid (books_true l) p tree n start s ⟨⟨at0, trivial, shape⟩, by intro e; cases e⟩
       charge.early
+  have firstQs (loaded : Loaded l I p) : FirstPackets p l I qs :=
+    trailFirst (books_true l) loaded n start s ⟨⟨at0, trivial, shape⟩, by intro e; cases e⟩
+      charge.early
   obtain ⟨t, k, r⟩ := run s at0 cs
   by_cases active : last.H.active = 1
   case neg =>
     obtain ⟨v, done⟩ := r.fail cost active
-    refine ⟨none, qs, v, trivial, done, paidQs, ?_⟩
+    refine ⟨none, qs, v, trivial, done, paidQs, fun loaded _ => firstQs loaded, ?_⟩
     intro b seek cb _
     obtain ⟨y, i, other⟩ := run b seek cb
     exact other.fail cost active
@@ -238,6 +358,14 @@ theorem togetherPaid {p : Place} {l : Layer} {I : Inputs} {H : Heap} {s : Machin
     have eq := List.mem_singleton.mp mem
     subst q
     exact permit t r.transfer.frame
+  have firstCalls (loaded : Loaded l I p)
+      (noOffer : ∀ u, Preserved s u → ¬ FirstHeader (query (parent l) u)) :
+      FirstPackets p l I calls := by
+    apply firstPackets_append (firstQs loaded)
+    intro q mem header
+    have eq := List.mem_singleton.mp mem
+    subst q
+    exact (noOffer t r.transfer.frame header).elim
   have lk : Links l last.H := charge.links
   have mine := (pairedTurn p lk hit hit act act (Side.refl l t)).2.1
   have peer (b : MachineState) (seek : AtSeek l I H b) (cb : Caller l I b) (sd : Side l s b) :
@@ -260,7 +388,7 @@ theorem togetherPaid {p : Place} {l : Layer} {I : Inputs} {H : Heap} {s : Machin
       split_ifs at mode <;> cases mode
       · exact trivial
       · exact ⟨built, saved⟩
-    refine ⟨tag, calls, v, valid, r.finish cost active act mine, ok, ?_⟩
+    refine ⟨tag, calls, v, valid, r.finish cost active act mine, ok, firstCalls, ?_⟩
     intro b seek cb sd
     obtain ⟨y, i, c, z, m, other, rh, action, eq, resp, _⟩ := peer b seek cb sd
     rw [mode] at resp
@@ -272,19 +400,32 @@ theorem togetherPaid {p : Place} {l : Layer} {I : Inputs} {H : Heap} {s : Machin
     have first := r.repeatAt cost hit act mine
     have nextPermit : PaidOffersAt p l v := fun w fr =>
       permit w (first.frame.trans fr)
-    obtain ⟨tag, rs, w, valid, tail, paidTail, models⟩ :=
-      togetherPaid h tree first.seek first.caller nextPermit hit.shape active lk built saved
-    refine ⟨tag, calls ++ rs, w, valid, first.append tail, paidJoin ok paidTail, ?_⟩
-    intro b seek cb sd
-    obtain ⟨y, i, c, z, m, other, rh, action, eq, resp, nextSide⟩ := peer b seek cb sd
-    rw [mode] at resp
-    have step := other.repeatAt cost rh action resp
-    obtain ⟨w', tail'⟩ := models z step.seek step.caller (nextSide mode)
-    unfold calls
-    rw [eq]
-    exact ⟨w', step.append tail'⟩
+    obtain ⟨tag, rs, w, valid, tail, paidTail, firstTail, models⟩ :=
+      togetherPaid_with_first h tree first.seek first.caller nextPermit hit.shape active lk built saved
+    refine ⟨tag, calls ++ rs, w, valid, first.append tail, paidJoin ok paidTail, ?_, ?_⟩
+    · intro loaded noOffer
+      exact firstPackets_append (firstCalls loaded noOffer)
+        (firstTail loaded fun u fr => noOffer u (first.frame.trans fr))
+    · intro b seek cb sd
+      obtain ⟨y, i, c, z, m, other, rh, action, eq, resp, nextSide⟩ := peer b seek cb sd
+      rw [mode] at resp
+      have step := other.repeatAt cost rh action resp
+      obtain ⟨w', tail'⟩ := models z step.seek step.caller (nextSide mode)
+      unfold calls
+      rw [eq]
+      exact ⟨w', step.append tail'⟩
 termination_by slots s
 decreasing_by exact first.smaller
+
+theorem togetherPaid {p : Place} {l : Layer} {I : Inputs} {H : Heap} {s : MachineState}
+    (h : Hash) (tree : I.tree.toNat = treeNumber p l)
+    (at0 : AtSeek l I H s) (cs : Caller l I s) (permit : PaidOffersAt p l s)
+    (shape : Shape l H none) (one : H.active = 1) (links : Links l H)
+    (made : Produced l I H) (archive : Archive l I h H) :
+    PaidTogether p l I h H s := by
+  obtain ⟨tag,qs,t,valid,run,paid,_,peer⟩ :=
+    togetherPaid_with_first h tree at0 cs permit shape one links made archive
+  exact ⟨tag,qs,t,valid,run,paid,peer⟩
 
 /-! ### 2. Dry continuation avoids `resultPC l` at positive offsets (`1.1.1.{5,6,7}.8.4.2`) -/
 
@@ -438,6 +579,11 @@ theorem cut_avoids_result {l : Layer} {r k : ℕ} {pairs : Lower.Pairs} {s : Mac
 #print axioms trailPaid
 #print axioms offer_paid
 #print axioms entry_callbackPaid
+#print axioms firstHeader_of_classify
+#print axioms phaseFirst
+#print axioms trailFirst
+#print axioms entry_callbackNotFirst
+#print axioms togetherPaid_with_first
 #print axioms togetherPaid
 #print axioms cut_avoids_result
 end Alias29.U2752.LogHeap.Logical.Traverse

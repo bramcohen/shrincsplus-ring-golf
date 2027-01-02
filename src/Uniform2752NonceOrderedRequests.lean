@@ -46,6 +46,33 @@ def cache : Cache where
   readOne := one
   readPair := two
 
+/-- The excluded labels in an ordered cache form a finite set of size at most 24. -/
+theorem excluded_card (j : Var) :
+    ∃ E : Finset Lab, (E : Set Lab) = (cache R L one two).excluded j ∧ E.card ≤ 24 := by
+  let c := cache R L one two
+  change ∃ E : Finset Lab, (E : Set Lab) = c.excluded j ∧ E.card ≤ 24
+  cases j with
+  | none =>
+      refine ⟨∅, ?_, by simp⟩
+      ext x
+      simp [Cache.excluded]
+  | some s =>
+      by_cases valid : c.valid s.val
+      · let E := (c.labels s.val).toFinset.erase (c.value (some s))
+        refine ⟨E, ?_, ?_⟩
+        · ext x
+          simp [E, Cache.excluded, valid, and_comm]
+        · have hv := valid
+          obtain ⟨_, a, ha, hm⟩ := hv
+          have chosen : c.value (some s) ∈ (c.labels s.val).toFinset := by
+            simp [Cache.value, valid, ha, hm]
+          have size : (c.labels s.val).toFinset.card ≤ 25 :=
+            (List.toFinset_card_le _).trans (lookup_length_le R L s.val)
+          simpa only [E, Finset.card_erase_of_mem chosen] using Nat.sub_le_sub_right size 1
+      · refine ⟨∅, ?_, by simp⟩
+        ext x
+        simp [Cache.excluded, valid]
+
 theorem unary_mem (s : Slot) (pos : 0 < s.degree) (x : (cache R L one two).Idx s) :
     x ∈ (cache R L one two).unary s := by
   simp [cache,pos]
@@ -102,6 +129,7 @@ theorem pairMember (vis : m.visits = (cache R L one two).examined)
     ((binary_iff R L one two _ _ u v).mpr linked) rfl rfl
 
 #print axioms unary_mem
+#print axioms excluded_card
 #print axioms binary_iff
 #print axioms isSelected
 #print axioms pairMember

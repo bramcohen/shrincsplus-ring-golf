@@ -22,6 +22,31 @@ theorem cell_inj : Function.Injective cellVal := by
   simp only [Bottom.packet] at eq
   exact Prod.ext rfl (Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega)))
 
+/-- A decoded deep call with a missing input is disjoint from the seed
+forms, independently of the submitted operand's correctness. -/
+theorem not_form_of_deep_miss {sz : Sizes} {K : Type} (Δ : Deep sz K)
+    {q : Query} {c : DCell} {es : History sz} {location : Loc} {operand : Lab}
+    (decoded : deepAt Δ q = some c) (missing : miss Δ es c = some (location, operand)) :
+    ¬ Form q := by
+  have word := (deepAt_some Δ decoded).2.2
+  have byte : q.2.toNat % 256 = 231 := word ▸ deep_low c
+  rintro (salt | coef | bottom)
+  · have mod_eq : q.2.toNat % 2^64 % 256 = q.2.toNat % 256 :=
+      Nat.mod_mod_of_dvd _ (by norm_num)
+    rw [salt.2.1, byte] at mod_eq
+    omega
+  · rw [coef.2.1] at byte
+    omega
+  · obtain ⟨_, p, i, x, y, word_seed⟩ := bottom
+    let seed : DCell := ((p, Bottom.row45, i, ⟨35, by decide⟩), x, y)
+    have same : c = seed := cell_inj (word.trans word_seed.symm)
+    subst c
+    by_cases site : Δ.siteOK Bottom.row45 i
+    · have k : kind Δ seed.1 = .seed := by simp [kind, seed, site, Bottom.row45]
+      simp [miss, k] at missing
+    · have k : kind Δ seed.1 = .out := by simp [kind, seed, site]
+      simp [miss, k] at missing
+
 theorem encode_eq (c : DCell) : cellVal c = (deepQuery c).2.toNat := by
   have bound : cellVal c < 2^512 := (Bottom.packet _ _ _ _ _ _).isLt
   change cellVal c = (BitVec.ofNat 512 (cellVal c)).toNat
@@ -66,6 +91,7 @@ theorem seed_gen (sk : SecretKey) (l : Loc) (seed : form l = .seed) :
     omega
 
 #print axioms cell_inj
+#print axioms not_form_of_deep_miss
 #print axioms encode_eq
 #print axioms decode
 #print axioms seed_indices
