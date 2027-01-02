@@ -11,6 +11,10 @@ theorem cells_append (p : cells x y c a = true) (q : cells x y c b = true) :
   unfold cells at *
   rw [List.all_append, p, q]
 
+theorem ca {x y : Values} {c : Nat} {a b : List Nat}
+    (p : cells x y c a = true) (q : cells x y c b = true) :
+    cells x y c (a ++ b) = true := cells_append p q
+
 theorem panel_cons (p : row x y c (N+1-c) = true) (q : panel x y N a = true) :
     panel x y N (c :: a) = true := by
   unfold panel at *
