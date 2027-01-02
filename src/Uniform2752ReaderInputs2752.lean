@@ -52,9 +52,9 @@ open Short2755.Primary.RootGame.Alias29.External.Stopped (signal)
 open _root_.Alias29.TableRun (erun)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (RawTable Bank)
+open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Alias29.U2754.DigestP (Carry)
-open _root_.Alias29.U2752 (images2752 SignerLog legacy2752)
+open _root_.Alias29.U2752 (images2752 legacy2752)
 open _root_.Alias29.Contest (machinePrograms)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask
@@ -78,8 +78,6 @@ open Uniform2754.Compiler (Raw real)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
   (Tp ind GridData gridServiceP gridDestP gridIEP key Run IsSign
    IGen ILaunch StepsOff HitDQ HitMid HitUp J readerGamma readerGamma')
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (Supplier)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
   (runTrial IssuedEvidence directScan)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
@@ -145,13 +143,13 @@ def TagLeafProjection.leaf {B : Type} (proj : TagLeafProjection B) (b : B) : Rea
 /-- `panels` induced by a `TagLeafProjection`. -/
 def TagLeafProjection.panels {Z : Type} [Fintype Z] (D : Finset ShrincsGolf.Query)
     (T : Tags (RawTable × Experiment.Seed D) Z) (proj : TagLeafProjection T.B) :
-    T.B → PhysicalTag SignerLog.sub.sizes Empty :=
+    T.B → PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty :=
   panels D T proj.leaf
 
 /-- `panels_service` for any `TagLeafProjection`, discharging `s.Four`, `s.Calm`, and `service = some s`. -/
 theorem TagLeafProjection.panels_service {Z : Type} [Fintype Z] (D : Finset ShrincsGolf.Query)
     (T : Tags (RawTable × Experiment.Seed D) Z) (proj : TagLeafProjection T.B)
-    (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ) (b₀ b : T.B) :
+    (a : ShrincsGolf.Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (b₀ b : T.B) :
     ∃ s, (slots T a Q (proj.panels D T) b₀ (some b)).service = some s ∧ s.Four ∧ s.Calm :=
   panels_service D T proj.leaf a Q b₀ b
 
@@ -179,7 +177,7 @@ def defaultTagLeafProjection (B : Type) : TagLeafProjection B where
 
 Only `(3)` (`4.4/4.5` `GridData`, walk/scan/agreeStep, and residual inequalities) remains here. -/
 structure RemainingReaderHypotheses
-    (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (a : ShrincsGolf.Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (sel : (forwardLeaves (domain a Q) (bank a Q)
         (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -245,7 +243,7 @@ structure RemainingReaderHypotheses
             otherBad := false }
   /-- Installed `GridData` placement pinned to `S.B`, step-agreement `IssuedEvidence` (`D4`),
   and residual inequalities on `S.P.space (Q - 6)`. -/
-  GD : GridData images2752.sizes Empty Supplier.Var {ω : S.P.space (Q - 6) // S.B.usable ω}
+  GD : GridData images2752.sizes Empty _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier.Var {ω : S.P.space (Q - 6) // S.B.usable ω}
   Tf : {ω : S.P.space (Q - 6) // S.B.usable ω} → Fin (2 ^ 128) → Fin (2 ^ 128) →
     ShrincsGolf.Query → BitVec 256
   hΔ : GD.Δ = S.B.layer
@@ -336,7 +334,7 @@ structure RemainingReaderHypotheses
 /-- Assemble `BoundsOpenHypotheses` on `Ω := S.P.space (Q - 6)` using `N1` (`tagInputs2752`),
 `N7` (`gridTag`, `gridObs`, `observation_count_le`, `suffix_bill`), and `K0–K4` (`ConcretePopulationSpec`). -/
 def boundsOpenOfInputs
-    {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
+    {a : ShrincsGolf.Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
     {sel : (forwardLeaves (domain a Q) (bank a Q)
         (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -390,7 +388,7 @@ def boundsOpenOfInputs
           (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
           (paidBase (bank a Q) input) sel).hu
         S.tagRow S.obsHead (S.rowCount b₀) S.hRows b y
-    V := Supplier.Var
+    V := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier.Var
     GD := h.GD
     Tf := h.Tf
     dω := S.B.suffix
@@ -447,7 +445,7 @@ def boundsOpenOfInputs
 `N7` (`observation_count_le` + `suffix_bill`), `K0–K4` (`ConcretePopulationSpec`), and
 `BoundsOpenHypotheses.bounds`. -/
 def logReaderOfInputs
-    (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (a : ShrincsGolf.Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (low : 380724 ≤ Q) (hi : Q - 2 ≤ 2 ^ 127)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (sel : (forwardLeaves (domain a Q) (bank a Q)
