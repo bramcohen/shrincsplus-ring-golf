@@ -611,6 +611,15 @@ private theorem child_rank_injective {A : Type} {width frame : ℕ} {f : A → �
   · exact False.elim ((ne_of_lt (below a)) (congrArg Prod.fst eq).symm)
   · exact congrArg Sum.inr (inj eq)
 
+private theorem shape_child_frames_nodup {m n cap frame : ℕ} {l r : Shape}
+    (distinct : ((shapeHeapRows frame (.join m n cap l r)).map Prod.fst).Nodup) :
+    (((shapeHeapRows (2 * frame) l).map Prod.fst) ++
+      ((shapeHeapRows (2 * frame + 1) r).map Prod.fst)).Nodup := by
+  have tail := (List.nodup_cons.mp (show (frame ::
+    ((shapeHeapRows (2 * frame) l ++ shapeHeapRows (2 * frame + 1) r).map Prod.fst)).Nodup
+      from distinct)).2
+  simpa only [List.map_append] using tail
+
 theorem treeSiteFrameRank_injective :
     ∀ (sh : Shape) (frame : ℕ), 1 ≤ frame → stageChildWidths sh = true →
       ((shapeHeapRows frame sh).map Prod.fst).Nodup →
@@ -618,13 +627,8 @@ theorem treeSiteFrameRank_injective :
   | .leaf _, _, _, _, _ => fun site _ _ => site.elim
   | .join m n cap l r, frame, positive, valid, distinct => by
     obtain ⟨_, _, leftValid, rightValid⟩ := child_widths_of_join valid
-    have both : (((shapeHeapRows (2 * frame) l).map Prod.fst) ++
-        ((shapeHeapRows (2 * frame + 1) r).map Prod.fst)).Nodup := by
-      simpa only [shapeHeapRows, List.map_cons, List.map_append, List.nodup_cons] using
-        (List.nodup_cons.mp (show (frame ::
-          ((shapeHeapRows (2 * frame) l ++ shapeHeapRows (2 * frame + 1) r).map Prod.fst)).Nodup
-          from distinct)).2
-    obtain ⟨leftDistinct, rightDistinct, separate⟩ := List.nodup_append.mp both
+    obtain ⟨leftDistinct, rightDistinct, separate⟩ :=
+      List.nodup_append.mp (shape_child_frames_nodup distinct)
     let leftRank := Sum.elim (fun k : Fin n => (2 * frame, k.val)) (treeSiteFrameRank (2 * frame) l)
     let rightRank := Sum.elim (fun k : Fin n => (2 * frame + 1, k.val))
       (treeSiteFrameRank (2 * frame + 1) r)
@@ -670,12 +674,16 @@ private theorem frame_range_nodup (frame n : ℕ) : (List.range' frame n).Nodup 
     rw [List.range'_succ, List.nodup_cons]
     exact ⟨fun bad => by have bounds := List.mem_range'_1.mp bad; omega, ih _⟩
 
-/-- The price sites embed into the installed output frame/rank pairs. -/
-theorem installed_treeSiteFrameRank_injective (l : Layer) :
-    Function.Injective (treeSiteFrameRank 1 (lowerStageShape l)) := by
-  apply treeSiteFrameRank_injective _ _ le_rfl (installed_stage_child_widths l)
+private theorem installed_shape_frames_nodup (l : Layer) :
+    ((shapeHeapRows 1 (lowerStageShape l)).map Prod.fst).Nodup := by
   apply ((installed_stage_shape_rows_perm l).map Prod.fst).nodup_iff.mpr
   simpa [installedHeapRows, List.map_map, Function.comp_def] using frame_range_nodup 1 (count l - 1)
+
+/-- The price sites embed into the installed output frame/rank pairs. -/
+theorem installed_treeSiteFrameRank_injective (l : Layer) :
+    Function.Injective (treeSiteFrameRank 1 (lowerStageShape l)) :=
+  treeSiteFrameRank_injective _ _ le_rfl (installed_stage_child_widths l)
+    (installed_shape_frames_nodup l)
 
 /-- The installed output index, with scratch and offer slots kept separate. -/
 abbrev InstalledOutputRank (l : Layer) :=
@@ -708,6 +716,122 @@ noncomputable def installedTreeSiteEquiv (l : Layer) : TreeSite (lowerStageShape
 #print axioms installedTreeSiteEquiv
 #print axioms treeSiteFrameRank_row
 #print axioms installed_treeSiteFrameRank_exists
+
+/-- The installed-style frame and rank of an independent scratch word at a leaf. -/
+def leafScratchFrameRank : (frame : ℕ) → (sh : Shape) → LeafScratchSite sh → ℕ × ℕ
+  | frame, .leaf _, k => (frame, k.val)
+  | frame, .join _ _ _ l _, .inl site => leafScratchFrameRank (2 * frame) l site
+  | frame, .join _ _ _ _ r, .inr site => leafScratchFrameRank (2 * frame + 1) r site
+
+private theorem leafScratchFrameRank_row :
+    ∀ (sh : Shape) (frame : ℕ) (site : LeafScratchSite sh),
+      let pair := leafScratchFrameRank frame sh site
+      ∃ cap, (pair.1, 0, cap) ∈ shapeHeapRows frame sh ∧ pair.2 < cap
+  | .leaf cap, _, k => ⟨cap, List.mem_cons_self .., k.isLt⟩
+  | .join _ _ _ l _, frame, .inl site => by
+    obtain ⟨cap, row, fits⟩ := leafScratchFrameRank_row l (2 * frame) site
+    exact ⟨cap, List.mem_cons_of_mem _ (List.mem_append_left _ row), fits⟩
+  | .join _ _ _ _ r, frame, .inr site => by
+    obtain ⟨cap, row, fits⟩ := leafScratchFrameRank_row r (2 * frame + 1) site
+    exact ⟨cap, List.mem_cons_of_mem _ (List.mem_append_right _ row), fits⟩
+
+private def positiveJoinModuli : Shape → Bool
+  | .leaf _ => true
+  | .join m _ _ l r => decide (0 < m) && positiveJoinModuli l && positiveJoinModuli r
+
+private theorem installed_positive_join_moduli (l : Layer) : positiveJoinModuli (lowerStageShape l) = true := by
+  cases l <;> decide +kernel
+
+private theorem leafScratchFrameRank_exists {j k cap : ℕ} (sh : Shape) (frame : ℕ)
+    (valid : positiveJoinModuli sh = true)
+    (row : (j, 0, cap) ∈ shapeHeapRows frame sh) (fits : k < cap) :
+    ∃ site, leafScratchFrameRank frame sh site = (j, k) := by
+  induction sh generalizing frame with
+  | leaf width =>
+    have eq : (j, 0, cap) = (frame, 0, width) := List.mem_singleton.mp row
+    have id : j = frame := congrArg Prod.fst eq
+    have widthEq : cap = width := congrArg (fun r : ℕ × ℕ × ℕ => r.2.2) eq
+    exact ⟨⟨k, widthEq ▸ fits⟩, Prod.ext id.symm rfl⟩
+  | join m n width l r ihL ihR =>
+    have good : 0 < m ∧ positiveJoinModuli l = true ∧ positiveJoinModuli r = true := by
+      simpa only [positiveJoinModuli, Bool.and_eq_true, decide_eq_true_eq, and_assoc] using valid
+    change (j, 0, cap) ∈ (frame, m, if frame = 1 then 0 else width) ::
+      (shapeHeapRows (2 * frame) l ++ shapeHeapRows (2 * frame + 1) r) at row
+    rcases List.mem_cons.mp row with same | below
+    · exact absurd (congrArg (fun row : ℕ × ℕ × ℕ => row.2.1) same).symm (ne_of_gt good.1)
+    rcases List.mem_append.mp below with left | right
+    · obtain ⟨site, eq⟩ : ∃ site, leafScratchFrameRank (2 * frame) l site = (j, k) := by
+        apply ihL (2 * frame) good.2.1 left <;> assumption
+      exact ⟨Sum.inl site, eq⟩
+    · obtain ⟨site, eq⟩ : ∃ site, leafScratchFrameRank (2 * frame + 1) r site = (j, k) := by
+        apply ihR (2 * frame + 1) good.2.2 right <;> assumption
+      exact ⟨Sum.inr site, eq⟩
+
+private theorem leafScratchFrameRank_injective :
+    ∀ (sh : Shape) (frame : ℕ), ((shapeHeapRows frame sh).map Prod.fst).Nodup →
+      Function.Injective (leafScratchFrameRank frame sh)
+  | .leaf width, _, _ => fun _ _ eq => Fin.ext (congrArg Prod.snd eq)
+  | .join m n cap l r, frame, distinct => by
+    obtain ⟨leftDistinct, rightDistinct, separate⟩ :=
+      List.nodup_append.mp (shape_child_frames_nodup distinct)
+    change Function.Injective (Sum.elim (leafScratchFrameRank (2 * frame) l)
+      (leafScratchFrameRank (2 * frame + 1) r))
+    refine (leafScratchFrameRank_injective l (2 * frame) leftDistinct).sumElim
+      (leafScratchFrameRank_injective r (2 * frame + 1) rightDistinct) ?_
+    intro left right eq
+    obtain ⟨_, lrow, _⟩ := leafScratchFrameRank_row l (2 * frame) left
+    obtain ⟨_, rrow, _⟩ := leafScratchFrameRank_row r (2 * frame + 1) right
+    exact separate _ (List.mem_map.mpr ⟨_, lrow, rfl⟩) _
+      (List.mem_map.mpr ⟨_, rrow, rfl⟩) (congrArg Prod.fst eq)
+
+/-- Physical scratch slots are the installed rank intervals at the tip frames. -/
+abbrev InstalledScratchRank (l : Layer) :=
+  {p : ℕ × ℕ // count l / 2 ≤ p.1 ∧ p.1 < count l ∧ p.2 < LogHeap.capacity l p.1}
+
+private theorem installed_leaf_mod_zero (l : Layer) {j : ℕ} (leaf : count l / 2 ≤ j) :
+    LogHeap.modulus l j = 0 := by
+  cases l <;> simp only [count, choose] at leaf <;>
+    simp (disch := omega) only [LogHeap.modulus, LogHeap.schedule, if_pos, if_neg]
+
+private theorem installed_leafScratchFrameRank_bounds (l : Layer) (site : LeafScratchSite (lowerStageShape l)) :
+    let p := leafScratchFrameRank 1 (lowerStageShape l) site
+    count l / 2 ≤ p.1 ∧ p.1 < count l ∧ p.2 < LogHeap.capacity l p.1 := by
+  intro p
+  obtain ⟨cap, row, rank⟩ := leafScratchFrameRank_row (lowerStageShape l) 1 site
+  have installed := (installed_stage_shape_rows_perm l).mem_iff.mp row
+  obtain ⟨j, frame, eq⟩ := List.mem_map.mp installed
+  have id : j = p.1 := congrArg Prod.fst eq
+  have tag : LogHeap.modulus l j = 0 := congrArg (fun t : ℕ × ℕ × ℕ => t.2.1) eq
+  have capacity : LogHeap.capacity l j = cap := congrArg (fun t : ℕ × ℕ × ℕ => t.2.2) eq
+  have bounds := List.mem_range'_1.mp frame
+  have leaf := (LogHeap.tip_test l j).mp (by rw [tag] <;> rfl)
+  exact ⟨by omega, by omega, by simpa only [← id, capacity] using rank⟩
+
+private theorem installed_leafScratchFrameRank_exists (l : Layer) {j k : ℕ}
+    (leaf : count l / 2 ≤ j) (frame : j < count l) (rank : k < LogHeap.capacity l j) :
+    ∃ site, leafScratchFrameRank 1 (lowerStageShape l) site = (j, k) := by
+  have nonzero : 1 ≤ j := by
+    have large := LogHeap.Logical.count_big l
+    omega
+  have member : j ∈ List.range' 1 (count l - 1) := List.mem_range'_1.mpr ⟨nonzero, by omega⟩
+  have row : (j, 0, LogHeap.capacity l j) ∈ installedHeapRows l :=
+    List.mem_map.mpr ⟨j, member, by rw [installed_leaf_mod_zero l leaf]⟩
+  exact leafScratchFrameRank_exists (lowerStageShape l) 1 (installed_positive_join_moduli l)
+    ((installed_stage_shape_rows_perm l).mem_iff.mpr row) rank
+
+/-- The scratch factor used by double tips is indexed exactly by installed tip frame ranks. -/
+noncomputable def installedLeafScratchEquiv (l : Layer) :
+    LeafScratchSite (lowerStageShape l) ≃ InstalledScratchRank l :=
+  Equiv.ofBijective (fun site => ⟨leafScratchFrameRank 1 (lowerStageShape l) site,
+    installed_leafScratchFrameRank_bounds l site⟩)
+    ⟨fun _ _ eq => leafScratchFrameRank_injective _ _ (installed_shape_frames_nodup l)
+        (congrArg Subtype.val eq),
+      fun rank => by
+        obtain ⟨site, eq⟩ := installed_leafScratchFrameRank_exists l rank.property.1
+          rank.property.2.1 rank.property.2.2
+        exact ⟨site, Subtype.ext eq⟩⟩
+
+#print axioms installedLeafScratchEquiv
 
 theorem installed_tip_parent_mod_one (l : Layer) {j : ℕ}
     (leaf : count l / 2 ≤ j) (bound : j < count l) : LogHeap.modulus l (j / 2) = 1 := by
