@@ -21,8 +21,16 @@ def stream (col : Nat) :=
   (candidates.filter fun p => colOfA arcsL p == col).flatMap emit
 
 theorem source_eq : entries = candidates.flatMap emit := by
-  simp only [entries, shortSets_eq, gapOf, gap_eq, delete_eq, colOf_eq, feeOf_eq,
-    profile_eq, arcs_eq, candidates, emit]
+  have selected : (shortSets.filter fun p => !(p.length == 3 && gapOf p == 0)) =
+      candidates := by
+    unfold candidates
+    simp only [shortSets_eq, gapOf, gap_eq, arcs_eq]
+  unfold entries
+  rw [selected]
+  apply congrArg (fun f : List Nat → List (BinKey × Profile) => candidates.flatMap f)
+  funext p
+  unfold emit
+  simp only [delete_eq, colOf_eq, feeOf_eq, profile_eq, arcs_eq]
 
 theorem emit_filter (p : List Nat) (col : Nat) :
     (emit p).filter (fun e => e.1.2.2.2.1 == col) =

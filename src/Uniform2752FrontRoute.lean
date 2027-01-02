@@ -51,7 +51,7 @@ theorem routed_eq (G : α → List β → Nat) (code : α → Nat)
       have hs := scatter_tag code n (e :: es)
       rw [List.map_cons] at hs
       rw [List.map_cons, routed, hs, splitSum]
-      exact congrArg₂ Nat.add (ih _) (ih _)
+      exact congr (congrArg Nat.add (ih _)) (ih _)
 
 theorem extra_routed (code : BinKey → Nat) (n q r : Nat)
     (caps : List Nat) (i h col : Nat) :
