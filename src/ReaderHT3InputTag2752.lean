@@ -16,6 +16,7 @@ open Alias29.U2752.LogHeap.Logical.Traverse (treeNumber)
 open Uniform2752.Reader.PaidCylinder (paidBase)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial size)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (issuedKey)
 open Alias29.U2752.Top.Mem.SignerHeap (inputLeaves)
 open Alias29.Images.FieldTree (Node chainNodeOf startOf)
 open Alias29.Images.Tree (htN)
@@ -235,8 +236,8 @@ theorem reached_paid_clear_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
         (bank a Q) q = u.reference (bank a Q) q) :
     let y := shift a Q seed u.posteriorOrdinary
     let C := paidBase (bank a Q) I
-    ∃ (r : ReturnChoice.Source.Receipt) q (b : Opp 0),
-      r.At src trial m q z ∧ ReturnChoice.Source.Traced r ∧ PaidKept r.x ∧ OrdinaryRows r.x r.a ∧
+    ∃ (r : ReturnChoice.Source.Receipt) (b : Opp 0),
+      r.At src trial m (issuedKey trial m z) z ∧ ReturnChoice.Source.Traced r ∧ PaidKept r.x ∧ OrdinaryRows r.x r.a ∧
       rec0 (bank a Q) C (trial.place m z).2 y = some b ∧
       clearAt (bank a Q) C (trial.place m z) y ∧
       (ownerCarry (bank a Q) C (trial.place m z) y).val = (result r.x .ht0).2.2 := by
@@ -253,7 +254,7 @@ theorem reached_paid_clear_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     paid_receipt_cascade a Q I u seed src reached.fit ref fixed launch cut atQ.hash coeff schedule
       (fun l i j => by simpa only [atQ.place] using sameLower l i j) b₃ initial carry₃
   rw [atQ.place] at selected clear carry
-  exact ⟨r,_,b,atQ,trace,kept,rows,selected,clear,carry⟩
+  exact ⟨r,b,atQ,trace,kept,rows,selected,clear,carry⟩
 
 #print axioms inputLeaves_eq_shifted_scanInput
 #print axioms reached_paid_clear_carry

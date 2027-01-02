@@ -3,6 +3,7 @@ import Uniform2752NonceMixedReached
 import Uniform2752NonceNormalizedStart
 import Uniform2752NonceOwnerActive
 import ReaderInstalledRead2752
+import ReaderMeasureMask2752
 
 /-! Fit the exact public reads of the reached owner to the shifted focused hash. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
@@ -19,13 +20,17 @@ open Alias29.U2754.Images (Bank request untouched)
 open Alias29.Images.Tree (seed128)
 open Alias29.Contest (extend)
 open Uniform2752.Digest (Place)
-open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (shift)
+open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (shift rowDecisions)
 open Uniform2752.Reader.FocusedOwner (E focus)
 open Uniform2752.Reader.PM (quarter_book mask Nonces packets tupleCells packetRow)
 open Uniform2752.Reader.PaidCylinder (paidBase)
 open Uniform2752.Reader.QuarterShift (phiShift phiShift_off_quarter phiShift_at_zero deepZeros)
 open Uniform2752.Reuse.Mask (layoutDeep)
-open Uniform2752.Reuse.Mask.LogRows (ownerCarry)
+open Uniform2752.Reuse.Mask.LogRows (ownerCarry clearAt mem_keep_decisions_iff leaves q_end)
+open Alias29.U2752.Signer.Scan.Attached (Layer)
+open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
+open Alias29.U2752.LogHeap.Logical.Traverse (treeNumber)
+open Short2755.Primary.RootGame.Alias29.Census (keep)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low DCell deepQuery deep_low cellVal)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter packed ring_inj)
 open Uniform2754.Calls.Wire (Ring widen)
@@ -39,7 +44,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
   (Ordered vectorAt physicalZeros)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered
   (publicAt canonical atOne)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial size)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling.DirectColumn
   (SeedWords)
@@ -331,12 +336,49 @@ theorem ownerExitOne_of_active_observation (a : Adversary SignerLog.sub.sizes) (
   rw [ref]
   exact (shiftedOwner_dependency a Q u seed sameSeed x.p o t i k).symm
 
+theorem reached_mem_shiftedKeep (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
+    {m : Message} {z : Signature size}
+    (reached : src.Reached (domain a Q) trial m z)
+    (ref : src.hash = u.reference (bank a Q)) (fixed : DirectGate.Fixed src.menu)
+    (pack : src.menu.chainPacket =
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).packet (bank a Q))
+    (sameTop : ∀ (i : Fin (leaves 3)) (j : Fin 3),
+      let q := q_end 3 0 i j
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).reference
+        (bank a Q) q = u.reference (bank a Q) q)
+    (sameLower : ∀ (l : Layer) (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      let q := q_end (layerNumber l).val (treeNumber (trial.place m z) l) i j
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).reference
+        (bank a Q) q = u.reference (bank a Q) q)
+    (sameSeed : ∀ l, form l = .seed → seed l = src.seed l)
+    (obs : src.ReachedObservation (domain a Q)) :
+    let d := rowDecisions a Q I u.posteriorOrdinary seed
+    trial.place m z ∈ keep d.leaf d.branch d.suffix d.top := by
+  intro d
+  let y := shift a Q seed u.posteriorOrdinary
+  let C := paidBase (bank a Q) I
+  obtain ⟨r,_,atQ,trace,paid,_,_,clear,carry⟩ :=
+    reached_paid_clear_carry a Q I u seed reached ref fixed pack sameTop sameLower
+  have source := obs trial m z reached _ rfl r atQ
+    (ReturnChoice.Source.Receipt.callsOf trace) paid (atQ.active reached)
+  have actualCarry : (ownerCarry (bank a Q) C r.x.p y).val = (result r.x .ht0).2.2 := by
+    rw [atQ.place]
+    exact carry
+  have owner := ownerExitOne_of_active_observation a Q I u seed src reached.fit ref fixed sameSeed
+    r.offer atQ.sk atQ.hash source actualCarry
+  exact (mem_keep_decisions_iff (bank a Q) C y (trial.place m z)).2
+    ⟨clear,by simpa only [atQ.place] using owner⟩
+
 #print axioms focused_public_eq_of_fitted
 #print axioms shiftedZeros_eq_ordinary
 #print axioms shiftedOwner_dependency
 #print axioms ownerExitOne_of_fitted_offer
 #print axioms ownerExitOne_of_fitted_observed_offer
 #print axioms ownerExitOne_of_active_observation
+#print axioms reached_mem_shiftedKeep
 
 end
 end Uniform2752.Reader.Prep.Measure.Snapshot
