@@ -8,12 +8,13 @@ open ShrincsGolf
 open _root_.Alias29.U2752 (SignerLog legacy2752 images2752 images2752_complete_capped)
 open _root_.Alias29.U2754.Images (RawTable)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open Uniform2754.Compiler.Tape
 open Uniform2754.Compiler.Channel Uniform2754.Compiler.Channel.Live
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
-  (sites trials)
+  (bank sites trials)
 open ReaderService
 open scoped Classical
 
@@ -57,6 +58,25 @@ theorem installed_seven_reader (hQ : 6 ≤ Q) :
       (policy := policy) (fun _ => rfl)
   · exact exact_seven_result a Q input b₀ p base f menu point complete matched test
 
+theorem installed_seven_from_rows (hQ : 6 ≤ Q) :
+    ∃ (t : SeededMember a Q input) (menu : Menu Supplier.Var) (point : PointOwner),
+      point.Fits (ordinaryHash t) menu ∧
+    ∃ (b₀ : T.B) (p : T.B → Desk images2752.sizes),
+      let S := seededSharedPopulation a Q input p b₀ base f menu point complete
+      letI := S.memberTab
+      IssuedEvidence S.rows Q (sites a Q) S.back (trials a Q) ∧
+      AtDraw S.rows Q (sites a Q) S.back (trials a Q) ∧
+      deskMatchesGrid a Q input b₀ p base f menu point complete ∧
+      sevenGridTest a Q input b₀ p base f menu point complete ∧
+      liveProjectionResult a Q input b₀ p base f menu point complete := by
+  letI := seededMemberTab a Q input
+  let P := paidGridTemplate (Q := Q) d (bank a Q) (sites a Q)
+  obtain ⟨i⟩ := seeded_index_nonempty a Q input P
+  let m := (compiled (orderedRows d f (bank a Q)) Q i.1).menu
+  exact ⟨i.1,m,pointAt d f i.1,pointAt_fits d f (bank a Q) Q i.1,
+    installed_seven_reader a Q input d f m (pointAt d f i.1) policy hQ⟩
+
+#print axioms installed_seven_from_rows
 #print axioms installed_seven_reader
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior
