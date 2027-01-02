@@ -20,7 +20,7 @@ theorem shifted_eq (u b q : Nat) (w : State) :
   funext r
   let d := (blockMass w u b q 1 1).log2 + 1
   have h : (block w u b q).eval 1 < 2^d := by
-    rw [block_eval]
+    rw [block_eval, one_pow]
     exact Nat.lt_log2_self
   have e := packed_digit r _ _ h
   rw [block_eval, block_coeff, ← pow_mul (2 : Nat) d r, ← Nat.shiftRight_eq_div_pow] at e
