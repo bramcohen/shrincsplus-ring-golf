@@ -35,7 +35,7 @@ private def fallsThrough : Micro → Bool
   | _ => false
 
 private theorem scanEntry_flow : ∀ k : Fin 12,
-    ((decodeInstruction (scanEntryCode[k.val]'(by have := k.isLt; exact this))).bind
+    ((decodeInstruction (scanEntryCode[k.val]'(Nat.lt_succ_of_lt k.isLt))).bind
       classify).any fallsThrough = true := by decide +kernel
 
 private theorem scanEntry_next {s t : MachineState} {k : Nat} {op : Instruction}
@@ -60,7 +60,8 @@ private theorem scanEntry_next {s t : MachineState} {k : Nat} {op : Instruction}
         split at step
         · cases step; rfl
         · cases step
-    rw [next, pc, Nat.mul_succ, BitVec.ofNat_add, BitVec.add_assoc] <;> rfl
+    rw [next, pc, Nat.mul_succ, BitVec.ofNat_add, BitVec.add_assoc]
+    rfl
 
 /-- Ordinary execution from the scan entry stops at or before the scan HASH.
 See `docs/reduction/SignLogSkipCut2752.md`. -/
@@ -204,7 +205,7 @@ theorem scan_skip_run (d : ScanAt entry tree h mark fs i j s)
   have call := LogCap.call d
   refine ⟨n+13,142+c,t,by omega,cut,?_,?_⟩
   · rw [show n+13 = n+1+12 by omega, call.execute h n]
-    change (evalWithAnswerFn h (Riscv.execute im n _)).charge 142 1 = _
+    change (evalWithAnswerFn h (Riscv.execute im n (reply s (h (SaltWire.index entry h i))))).charge 142 1 = _
     rw [steps_at_end tail h]
     rfl
   · intro k pos early
