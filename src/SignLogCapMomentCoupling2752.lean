@@ -5,9 +5,10 @@ See StageCouplingSplit2752. -/
 namespace Alias29.U2752.LogCap.Price
 open ShrincsGolf Alias29.Contest Alias29.SearchCost
 open ShrincsGolfCandidate.Match ShrincsGolfCandidate.Match.Shp
+open Alias29.Shortage (Ans Node)
 open Uniform2752.SignSheet15 (stageCap stageLimit)
 open Uniform2752.Trees (Shape ht0 ht1 ht2)
-open Uniform2754.Calls (Width Half Quarter Band shape Fair)
+open Uniform2754.Calls (Width Half Quarter Band shape Fair Tape Expanded)
 open Finset
 open scoped BigOperators
 noncomputable section
@@ -247,6 +248,63 @@ theorem installed_owner_ranks_card (w : Width) :
 theorem installed_ht0_ranks_card : Fintype.card InstalledHT0Ranks = 1198224 := by
   simp only [InstalledHT0Ranks, Fintype.card_sum, Fintype.card_fin, tree_site_card] <;> decide +kernel
 
+private def arrangeExpandedOwner (w : Width) :
+    ((ExpandedOwnerSite w → Ans) × Tape Node Ans w) ≃
+      (((OwnerSite w → Ans) × Tape Node Ans w) × ((Half w → Ans) × (Quarter w → Ans))) :=
+  let Index := (OwnerSite w → Ans)
+  let Bands := (Half w → Ans) × (Quarter w → Ans)
+  let Spares := Tape Node Ans w
+  let split : (ExpandedOwnerSite w → Ans) ≃ Index × Bands :=
+    (Equiv.sumArrowEquivProdArrow (OwnerSite w) (Half w ⊕ Quarter w) Ans).trans
+      (Equiv.prodCongr (Equiv.refl Index) (Equiv.sumArrowEquivProdArrow (Half w) (Quarter w) Ans))
+  let rearrange : (Index × Bands) × Spares ≃ (Index × Spares) × Bands :=
+    { toFun := fun p => ((p.1.1, p.2), p.1.2)
+      invFun := fun p => ((p.1.1, p.2), p.1.2)
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+  (Equiv.prodCongr split (Equiv.refl Spares)).trans rearrange
+
+def installedOwnerPriceTape (w : Width) :
+    ((InstalledOwnerRanks w → Ans) × Tape Node Ans w) → Expanded Node Ans w :=
+  Prod.map (embedOwnerTape w) id ∘ arrangeExpandedOwner w ∘
+    Prod.map (fun words => words ∘ ownerRankEmbedding w) id
+
+theorem installed_owner_price_tape_fair (w : Width) : Fair (installedOwnerPriceTape w) := by
+  let Bands := (Half w → Ans) × (Quarter w → Ans)
+  have old := (owner_old_projection_fair (V := Ans) w).prod
+    (Fair.equiv (Equiv.refl (Tape Node Ans w)))
+  have embedded := (fair_embedOwnerTape w).prod (Fair.equiv (Equiv.refl Bands))
+  exact (old.comp (Fair.equiv (arrangeExpandedOwner w))).comp embedded
+
+def treeOfferEquiv (sh : Shape) (offers : ℕ) :
+    ((TreeSite sh ⊕ Fin offers) → BitVec 256) ≃ (AnsTree sh × (Fin offers → BitVec 256)) :=
+  (Equiv.sumArrowEquivProdArrow (TreeSite sh) (Fin offers) (BitVec 256)).trans
+    (Equiv.prodCongr (ansTreeEquiv sh) (Equiv.refl _))
+
+theorem ht0_price_arrays_fair :
+    Fair (fun words : InstalledHT0Ranks → BitVec 256 =>
+      treeOfferEquiv ht0 ht0.out (words ∘ ht0RankEmbedding)) :=
+  ht0_old_projection_fair.comp (Fair.equiv (treeOfferEquiv ht0 ht0.out))
+
+instance instDecidableEqLeafScratchSite : ∀ sh : Shape, DecidableEq (LeafScratchSite sh)
+  | .leaf w => inferInstanceAs (DecidableEq (Fin w))
+  | .join _ _ _ l r => by
+    haveI := instDecidableEqLeafScratchSite l
+    haveI := instDecidableEqLeafScratchSite r
+    exact inferInstanceAs (DecidableEq (LeafScratchSite l ⊕ LeafScratchSite r))
+
+abbrev DoubleTipRanks (sh : Shape) (offers : ℕ) :=
+  TreeSite sh ⊕ LeafScratchSite sh ⊕ Fin offers
+
+def doubleTipPriceEmbedding (sh : Shape) (offers : ℕ) :
+    (TreeSite sh ⊕ Fin offers) ↪ DoubleTipRanks sh offers :=
+  sumRanks (Function.Embedding.refl _) ⟨Sum.inr, fun _ _ eq => Sum.inr.inj eq⟩
+
+theorem double_tip_price_arrays_fair (sh : Shape) (offers : ℕ) :
+    Fair (fun words : DoubleTipRanks sh offers → BitVec 256 =>
+      treeOfferEquiv sh offers (words ∘ doubleTipPriceEmbedding sh offers)) :=
+  (Fair.restrict (doubleTipPriceEmbedding sh offers)).comp (Fair.equiv (treeOfferEquiv sh offers))
+
 section JointCylinders
 variable {D : Finset Query} {A Y : Type} [Fintype A] [Fintype Y] [Nonempty Y]
     (E : (D → BitVec 256) → Prop)
@@ -317,6 +375,9 @@ theorem expect_joint_ordinal_coupled_le {Q I Spare : Type}
 #print axioms ht0_old_projection_fair
 #print axioms installed_owner_ranks_card
 #print axioms installed_ht0_ranks_card
+#print axioms installed_owner_price_tape_fair
+#print axioms ht0_price_arrays_fair
+#print axioms double_tip_price_arrays_fair
 #print axioms expect_joint_cylinder_partition
 #print axioms expect_joint_cylinder_le
 #print axioms expect_joint_ordinal_coupled_le
