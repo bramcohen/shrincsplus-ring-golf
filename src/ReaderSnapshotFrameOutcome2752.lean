@@ -28,7 +28,8 @@ open Uniform2752.Reuse.Mask.LogRows
   (clearAt mem_keep_decisions_iff ownerCarry scanInput tau)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior
   (decoded decoded_live_frames observedWords frameLive frameDecoder Payload rowDecisions
-    carry_shift shift)
+    carry_shift shift observedWords_splice rowDecisions_splice frameDecoder_splice frameWords)
+open Uniform2752.Reader.ConcreteKernel (msgCoordinates spliceMsg)
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Panel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -507,6 +508,63 @@ theorem placed_digest_live_frame_iff_capped_visit {coin : Draw} (u : Snapshot (d
     exact ⟨posteriorPlacedWins_mem_shiftedKeep a Q input u x owner menu p,
       fun kept => wins_iff_capped_visit.mpr (trace p hit kept)⟩
 
+theorem off_window_frame_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
+    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (k : Salt × Message) (goodWord bad : BitVec 256)
+    (live : frameLive a Q input u.posteriorOrdinary x.1 = true)
+    (accepted : frameDecoder a Q input u.raw u.posteriorOrdinary x.1 goodWord =
+      some goodWord.toFin) (invalid : ¬ Uniform2752.Digest.good bad)
+    (outside : ∀ (m : Message) (i : ℕ), i < 2^25 →
+      (sourceSaltAt (posteriorPlacedSourceWith a Q input u x owner menu) m i, m) ≠ k) :
+    ∃ v : Snapshot (domain a Q) coin, v.raw = u.raw ∧ v.privateCoin = u.privateCoin ∧
+      frameLive a Q input v.posteriorOrdinary x.1 = true ∧
+      (let r := posteriorPlacedRowWith a Q input v x owner menu game shell tree rule
+       r.signing.digest r.menu (v.placed (bank a Q)) k = none ∧
+         frameDecoder a Q input v.raw v.posteriorOrdinary x.1
+           (observedWords a Q v.posteriorOrdinary k) = some goodWord.toFin) := by
+  let lookup : Salt × Message → BitVec 256 := fun j => if j = k then goodWord else bad
+  let words := frameWords.symm lookup
+  let v : Snapshot (domain a Q) coin :=
+    ⟨u.raw, u.privateCoin, fun d =>
+      if mem : d.val ∈ msgCoordinates then some (words ⟨d.val, mem⟩) else u.retained d⟩
+  have ordinary : v.posteriorOrdinary = spliceMsg u.posteriorOrdinary words := by
+    funext d
+    by_cases mem : d.val ∈ msgCoordinates <;> simp [v, Snapshot.posteriorOrdinary, spliceMsg, mem]
+  have frames (j : Salt × Message) : observedWords a Q v.posteriorOrdinary j = lookup j := by
+    rw [ordinary, observedWords_splice]
+    change frameWords words j = lookup j
+    exact congrFun (frameWords.apply_symm_apply lookup) j
+  let src := posteriorPlacedSourceWith a Q input v x owner menu
+  have absent (p : Place) : ¬ src.Wins (domain a Q) p := by
+    apply not_wins_of_no_canonical_pick
+    intro m i room
+    let j : Salt × Message := (sourceSaltAt src m i, m)
+    have different : j ≠ k := outside m i room
+    change pick (TopTokens.mark src.pair) (v.placed (bank a Q) (msg j.1 j.2)) ≠ some p
+    rw [placed_frame_word a Q v j, frames j]
+    simp [lookup, different, pick, invalid]
+  refine ⟨v, rfl, rfl, ?_, ?_⟩
+  · unfold frameLive at live ⊢
+    rw [ordinary, rowDecisions_splice]
+    exact live
+  · let r := posteriorPlacedRowWith a Q input v x owner menu game shell tree rule
+    change r.signing.digest r.menu (v.placed (bank a Q)) k = none ∧
+      frameDecoder a Q input v.raw v.posteriorOrdinary x.1
+        (observedWords a Q v.posteriorOrdinary k) = some goodWord.toFin
+    constructor
+    · cases result : r.signing.digest r.menu (v.placed (bank a Q)) k with
+      | none => rfl
+      | some value =>
+        have hit : (r.signing.digest r.menu (v.placed (bank a Q)) k).isSome = true := by
+          simp [result]
+        obtain ⟨p, _, win⟩ :=
+          (FrameDigest.signing_isSome_iff_pick r.signing r.menu (v.placed (bank a Q)) k).mp hit
+        exact (absent p win).elim
+    · rw [frames k, ordinary, frameDecoder_splice]
+      simpa [v, lookup] using accepted
+
 theorem placed_digest_live_frame_eq_after_digest_misses {coin : Draw} (u : Snapshot (domain a Q) coin)
     (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
     (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
@@ -564,6 +622,7 @@ theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (do
 #print axioms normalized_placed_eq_canonicalTagTopPair
 #print axioms placed_digest_live_frame_iff_at_pick
 #print axioms placed_digest_live_frame_iff_capped_visit
+#print axioms off_window_frame_mismatch
 #print axioms placed_digest_live_frame_eq_after_digest_misses
 #print axioms placed_digest_live_frame_eq_at_firstPick
 
