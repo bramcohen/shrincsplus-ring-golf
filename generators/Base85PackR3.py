@@ -15,9 +15,9 @@ from pathlib import Path
 ALPHABET = (
     ''.join(chr(c) for c in range(35, 45))
     + ''.join(chr(c) for c in range(46, 92))
-    + ''.join(chr(c) for c in range(93, 122))
+    + ''.join(chr(c) for c in range(93, 127))
 )
-assert len(ALPHABET) == 85 and '"' not in ALPHABET and '\\' not in ALPHABET and '-' not in ALPHABET
+assert len(ALPHABET) == 90 and '"' not in ALPHABET and '\\' not in ALPHABET and '-' not in ALPHABET
 
 HEX_RE = re.compile(r'\b0[xX]([0-9a-fA-F]+)\b')
 DEC_RE = re.compile(r'[1-9][0-9]{24,}')
@@ -28,7 +28,7 @@ def encode_b85(n: int) -> str:
         return ''
     chars = []
     while n > 0:
-        n, r = divmod(n, 85)
+        n, r = divmod(n, 90)
         chars.append(ALPHABET[r])
     chars.reverse()
     return ''.join(chars)
@@ -39,7 +39,7 @@ def decode_b85(s: str) -> int:
     for ch in s:
         v = ord(ch)
         d = v - 35 if v < 45 else (v - 36 if v < 92 else v - 37)
-        acc = acc * 85 + d
+        acc = acc * 90 + d
     return acc
 
 
@@ -68,7 +68,7 @@ def _in_pure_nat_decl(src: str, pos: int) -> bool:
     return False
 
 
-def pack_hex_literals(src: str, *, min_hex_digits: int = 32, codec_call: str = 'b85n') -> tuple[str, int, int]:
+def pack_hex_literals(src: str, *, min_hex_digits: int = 16, codec_call: str = 'q_') -> tuple[str, int, int]:
     """Replace hex literals with >= min_hex_digits hex chars outside comments/strings."""
     # Only replace when the replacement is strictly shorter than the original literal.
     allow_dec = not bool(re.search(r"\b(?:norm_num|linarith|nlinarith|cast_ofNat)\b", src))

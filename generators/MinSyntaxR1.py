@@ -23,7 +23,7 @@ LEAN_KEYWORDS = frozenset({
     'postfix', 'declare_syntax_cat', 'let', 'have', 'show', 'suffices', 'fun', 'match',
     'with', 'if', 'then', 'else', 'do', 'return', 'for', 'in', 'unless', 'try', 'catch',
     'finally', 'by', 'calc', 'at', 'from', 'as', 'using', 'generalizing', 'reverting',
-    'renaming', 'hiding', 'only', 'true', 'false', 'Type', 'Prop', 'b85n', 'Sort', 'Nat', 'Int',
+    'renaming', 'hiding', 'only', 'true', 'false', 'Type', 'Prop', 'b85n', 'q_', 'Sort', 'Nat', 'Int',
     'Bool', 'String', 'Char', 'List', 'Array', 'Option', 'Unit', 'Empty', 'Prod', 'Sum',
     'Sigma', 'Subtype', 'Fin', 'BitVec', 'UInt8', 'UInt16', 'UInt32', 'UInt64', 'USize',
     'Decidable', 'DecidableEq', 'BEq', 'Hashable', 'Repr', 'ToString', 'Inhabited',

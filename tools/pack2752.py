@@ -100,8 +100,8 @@ def main():
                          '(default: Alias29.U2752.images2752_certificate)')
     ap.add_argument('--strict-venue', action='store_true',
                     help='Fail if any required Solution.lean export is missing from packed helpers')
-    ap.add_argument('--min-hex-digits', type=int, default=32,
-                    help='Minimum hex digits for R3 Base-85 replacement (default: 32)')
+    ap.add_argument('--min-hex-digits', type=int, default=16,
+                    help='Minimum hex digits for R3 Base-90 replacement (default: 16)')
     ap.add_argument('--skip-r4', action='store_true')
     ap.add_argument('--skip-r3', action='store_true')
     ap.add_argument('--skip-r1', action='store_true')
