@@ -14,7 +14,7 @@ open Alias29.U2752.MaskClasses (row2752)
 open Stores.OwnerOffer.Callback (Back)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (result)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry focusedEntry_spec)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry focusedEntry_spec focusedEntry_localSeek)
 open Alias29.U2754.Images (Bank request untouched)
 open Alias29.Images.Tree (seed128)
 open Alias29.Contest (extend)
@@ -286,11 +286,57 @@ theorem ownerExitOne_of_fitted_observed_offer (a : Adversary SignerLog.sub.sizes
   change Owner.first Owner.zeroExit g b
   exact ⟨n,atN.1⟩
 
+theorem ownerExitOne_of_active_observation (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
+    (fit : src.Fits (domain a Q) trial) (ref : src.hash = u.reference (bank a Q))
+    (fixed : DirectGate.Fixed src.menu)
+    (sameSeed : ∀ l, form l = .seed → seed l = src.seed l)
+    {x : Paid} {v t : MachineState} (offer : ReturnedOffer x v t)
+    (sameKey : x.sk = trial.sk) (sameHash : x.h = trial.h)
+    (active : src.ActiveObservation x.p (result x .ht0).2.2) :
+    let y := shift a Q seed u.posteriorOrdinary
+    let C := paidBase (bank a Q) I
+    let c := ownerCarry (bank a Q) C x.p y
+    c.val = (result x .ht0).2.2 →
+    C.ownerExitOne x.p c (fun j => y ((layoutDeep (domain a Q)).leaf.block x.p j)) := by
+  intro y C c carry
+  let b := focusedEntry I x.p c
+  have seek : LocalSeek x.p (result x .ht0).2.2 b := by
+    rw [← carry]
+    exact focusedEntry_localSeek I x.p c
+  obtain ⟨_,_,_,_,_,_,_,high,_,_⟩ := focusedEntry_spec I x.p c
+  obtain ⟨s,input,U,e,start,sourceHigh,ordinary,seen⟩ := active
+  obtain ⟨original,real,paid⟩ := Count.snapshotOfReturned offer
+  have fitted := fit
+  obtain ⟨_,_,_,_,_,_,_,f,att,_,keep⟩ := fitted
+  rw [← sameKey] at att
+  rw [← sameHash] at keep
+  have seen' : ∀ o t i, e.present o t i →
+      ExaminedRank (f.menu src.menu src.hash) src.seed src.hash x.p o t i := seen
+  have physical := Ordered.activeObserved att keep (bank a Q)
+    (show DirectGate.Fixed (f.menu src.menu src.hash) from fixed) ordinary True.intro seen'
+  have sourcePresent := (mixedAlignment paid real start sourceHigh physical).1
+  refine ownerExitOne_of_fitted_observed_offer a Q I u seed src fit ref fixed offer sameHash seek ?_
+  intro r measured o t i k present
+  have measuredPresent := (mixedAlignment paid real seek high measured).1
+  have listed : e.present o t i := by
+    rw [← sourcePresent,measuredPresent]
+    exact present
+  have dependency := Ordered.dependencyEq (a := e)
+    (fun o t d i mem => examinedVector att keep (bank a Q) (seen' o t i mem) d) listed k
+  rw [dependency]
+  refine (Ordered.focusedRank att keep (bank a Q) (seen' o t i listed) k).trans ?_
+  rw [ref]
+  exact (shiftedOwner_dependency a Q u seed sameSeed x.p o t i k).symm
+
 #print axioms focused_public_eq_of_fitted
 #print axioms shiftedZeros_eq_ordinary
 #print axioms shiftedOwner_dependency
 #print axioms ownerExitOne_of_fitted_offer
 #print axioms ownerExitOne_of_fitted_observed_offer
+#print axioms ownerExitOne_of_active_observation
 
 end
 end Uniform2752.Reader.Prep.Measure.Snapshot
