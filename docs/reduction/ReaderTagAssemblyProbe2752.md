@@ -61,6 +61,41 @@ its matching record premise. A direct consumer theorem must invoke
 can be marked assembled. These conditions must be supplied by
 the final consumer or remain explicit.
 
+## A physical consumer of the matched record
+
+`Uniform2752.Reader.PaidCylinder.paid_covers_with_tip` already gives a
+non-vacuous next step. From a launched physical paid entry, a tagged
+leaf, a successful tree run, and a complete answer block it returns
+`r,b` with `Cylinders.matchesBlock r v`; at the selected row it also
+returns a concrete `PaidTerminalNode p l t c r b i value`. Applying
+`paidNodeAt_of_record v` to that terminal node and matching block
+gives `paidNodeAt p l t c v i.val = some value`. This uses the
+physical source theorem and the linked-record theorem on the *same*
+`r,b,v`, so it is stronger than merely importing their modules.
+
+The exact Lean theorem to add in `Uniform2752.Reader.PaidCylinder` is:
+
+```lean
+theorem paidNodeAt_of_installed_tip {D : Finset Query} (hb : Bank.book ⊆ D)
+    (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val))
+    {x : Paid} {d w u o : MachineState} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y u o)
+    (same : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
+    (carry : readTarget o = c.val) (tag : TaggedLeaf x.h l o t)
+    (hit : (treeRun x.h u l).1.pc = successPC l)
+    (v : PaidCell D p l → Ans) (all : fullBlock v x.h)
+    (i : Fin (leaves (layerNumber l).val)) (row : row x.p l = i.val) :
+    ∃ node, paidNodeAt p l t c v i.val = some node
+```
+
+Destruct `paid_covers_with_tip` to obtain `r,b,matchR,atTip`, then
+destruct `atTip i row` to obtain its `PaidTerminalNode` witness and
+apply `paidNodeAt_of_record v terminal matchR`. No choice of an
+unrelated record is introduced. This theorem still does not identify
+the node with `KeptHead.node_eq_of_result` or prove the final Reader
+policy equality; those are later assembly obligations.
+
 The probe branch at `f7c5a800b6a6ca0a5072bf9badc13b17298e115e`
 diverged before the green base `309123b2b06c5275088acba98cb81a3dffbef1b3`.
 An integration revision should contain the current green base and
