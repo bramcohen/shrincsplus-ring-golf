@@ -121,3 +121,34 @@ reached-table agreement supply the unread coordinate, and
 physical classification is proved. Builder or refused packets that
 fit neither branch are still a named gap; no such classification is
 asserted here.
+
+## Native root-offer packet equality
+
+The physical offer query is `UpperOffer.query (parent l) state`, whose
+eight-word layout is measured by inspection of the exact `words`
+definition in `SignUpperOfferHash`: word 0 is the leaf
+memory word shifted by 12 and combined with tag `4 + 256 *
+(parent l).idx`; word 1 is the position memory word shifted by the
+tree's `shift`; words 2 through 5 are the two 128-bit child values
+read through registers `x17` and `x18`; words 6 and 7 are zero.
+The completed query is `completedOfferPacket l p x` with header
+`rowIndex l`, `digit p (rowIndex l)`, `upperDigits p (rowIndex l)`,
+and four limbs `payload x`. The definition of `rowIndex` identifies
+its value with `(parent l).idx`.
+
+The exact remaining comparisons are the leaf memory value with
+`digit p (rowIndex l)`, the shifted position with `upperDigits p
+(rowIndex l)`, and the four native child memory words with `payload
+x`. The `2^52` bound is measured by inspection of `digit_bound`;
+it puts the leaf below the no-overflow threshold, so its shift
+does not overflow 64 bits; its low 12 bits do not overlap the tag.
+`RootHit.occupied_ordered_ranks` identifies the child pointers as
+`recAddr l 2 li` and `recAddr l 3 ri`. `RootChildValues.tags` and the
+realized heap then have to identify the corresponding two labels
+with the four words. Choosing `x := Orders.pack (leftLabel,
+rightLabel)` gives those limbs by `payload_pack`. This is the
+packet identity that should feed the root-offer branch of the
+native site decoder. The reached-stage `Place` alignment and these
+memory equalities are still open physical obligations; distinctness
+of offers alone does not imply them. No run-time or probability
+estimate is asserted by this decomposition.
