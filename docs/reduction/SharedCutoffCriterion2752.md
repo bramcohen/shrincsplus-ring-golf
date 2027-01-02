@@ -453,6 +453,35 @@ and the root order prefix, but its conclusion does not name each
 installed model subtree's output list at frame `j`. The proof path
 already constructs those lists. In `SignLogUpperNodes2752`, a
 `Part l I h j ys` contains a table with `M j = ys`.
+
+The first exact, local strengthening is at the root. In
+`SignLogUpperRootLists2752`, with the same inputs as `root_lists`,
+one can prove:
+
+```lean
+theorem root_lists_with_children [DecidableEq Q]
+    (T : RootModel Q Label k) (z : Q → Ans)
+    (mod : LogHeap.modulus l 1 = rowMod k.val)
+    (idLabel : ∀ x, T.toLabel x = x)
+    (left : AtTree l I h z 2 T.left)
+    (right : AtTree l I h z 3 T.right)
+    (good : (T.rootOf z).Good k) (safe : ¬ T.ovfOf z) :
+    ∃ L R M,
+      T.left.evalPhys z = some L ∧
+      T.right.evalPhys z = some R ∧
+      M 2 = L ∧ M 3 = R ∧ Catalog l I h M ∧
+      (T.rootOf z).order k <+: (line l M 1).allPairs.map pack
+```
+
+The current `root_lists` proof already obtains `L,R,hl,hr` from
+`T.good_descendants`, then `M,ml,mr,all` from
+`parts_root (left L hl) (right R hr)`. Retain `hl,hr,ml,mr` in the
+output tuple. The existing `catalog_of_nodes` and order-prefix
+arguments supply the final two conjuncts unchanged. This theorem
+does not assert identities at every descendant; that requires a
+stronger `AtTree`/`Part` invariant. It does establish the two root
+child catalogue identities needed for the initial old-square bridge.
+
 `Part.tip` sets this equality directly. `Part.join` builds
 `stitch j ys L R`: its value at `j` is `ys`, while
 `stitch_left` and `stitch_right` preserve every descendant value
