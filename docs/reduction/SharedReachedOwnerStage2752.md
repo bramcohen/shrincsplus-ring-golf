@@ -298,6 +298,24 @@ the no-earlier-ring property required above. The existing broad
 also transports later execution, so it cannot alone supply this
 specialized exclusion.
 
+### Selected width is the physical Owner width
+
+The width-matching side condition can be discharged independently
+of the first-ring problem. Suppose
+`selectPhys (mark x) (fsAt ... i x) (scanReply ... i x) = some p`.
+`Uniform2752.GiveUp.Phys.selectPhys_some` supplies both
+`PhysSelect.pick (mark x) (scanReply ... i x) = some p` and
+`¬ PhysSelect.excluded (fsAt ... i x) p`. Expanding
+`physKind` and `PhysSelect.kind`, the first fact substitutes `p`;
+expanding `PhysSelect.kindOf`, the second rules out `.skip`.
+Its remaining branches are `.fresh (width p)` and
+`.shared k (width p)` for some stratum `k`. By the definition of
+`widthAt`, **both** give `widthAt ... i x = width p`.
+No assumption that the kind is shared is needed. The only further
+work in the Owner adapter is matching the selected `p` to the
+`Paid.p` used by the native hard-price tape; the width equality
+then follows from this general selected-place lemma.
+
 Then `owner_hard_pow_le` bounds `R^K` by
 `zWidth(w) · priceQ(1250000)` throughout the cylinder. Split the
 successful moment into `G` and `¬G`, use the ordinary moment on
