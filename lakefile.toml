@@ -36921,6 +36921,7 @@ globs = [
   "SignLogCapMomentSharedHTNoReady2752",
   "SignLogCapMomentSharedHTPrice2752",
   "SignLogCapMomentSharedHTReached2752",
+  "SignLogCapMomentSharedHTStageCases2752",
   "SignLogCapMomentSharedHTTapeBlocks2752",
   "SignLogCapMomentSharedHistoryRows2752",
   "SignLogCapMomentSharedImmediate2752",

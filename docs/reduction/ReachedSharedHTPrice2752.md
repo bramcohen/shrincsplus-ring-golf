@@ -37,3 +37,26 @@ the corresponding stage coefficients because `n < s.val`.
 
 This leaves the ordinal cost witness and the two defect mass bounds for HT,
 the separate Owner estimates, and the level-14 local successor exclusion.
+
+## Exact stage split for the pending physical bounds
+
+The installed shared stage has `s : Fin 3` and `n < s.val`.
+Consequently `s.val - n` is either `1` or `2`; this is exact
+natural-number arithmetic from `s.isLt` and `n < s.val`, with no
+probabilistic estimate. The first case selects the HT0 one-cylinder
+ordinary theorem, and the second selects HT1. The numerical constants
+in their successful-cost premises are **measured by reading the exact
+Lean statements** in `SignLogCapMomentSharedHTPrice2752.lean`: HT0
+uses `570411` fixed blocks and `898520` offers; HT1 uses `917683`
+fixed blocks and `1090041` offers. These are source constants, not
+machine timing or memory measurements.
+
+For each case the remaining worked implication is: identify the
+physical `pass` event and actual block `cost` with the oracle-coupled
+tree and offer tape; show its successful cost is at most the stated
+fixed charge plus `triesUsed` plus `WShape`; apply the corresponding
+one-cylinder ordinary theorem; then supply the two separate defect
+mass bounds to `installed_shared_ht_prices`. The installed hard cap
+and `FailC ↔ ¬ PassC` are already proved there. The physical ordinal
+request, successful-cost comparison, and both defect mass bounds are
+named gaps; this stage split alone does not assert any of them.
