@@ -9,7 +9,7 @@ fixed record itself, and does not include discarded examinations.
 
 ## Select the record on the paid member's ordinary table
 
-For the installed member u use y(q) = (MemberTab.tab u q).toFin
+For the installed member u use y(q) = MemberTab.tab u q
 on the installed domain. Use C = paidBase at the same signing input
 and bank. For layer 2 the tree number t determines d : Fin 412;
 for layer 1 division by 512 and its remainder give the two fields
