@@ -44,6 +44,10 @@ private theorem summ_zero (n : Nat) : summ (fun _ => 0) n = 0 := by
   | zero => rfl
   | succ n ih => simp [summ, ih]
 
+private theorem summ_eq_zero {f : Nat → Nat} {n : Nat} (h : ∀ i < n, f i = 0) :
+    summ f n = 0 :=
+  (summ_congr h).trans (summ_zero n)
+
 private theorem summ_add (f g : Nat → Nat) (n : Nat) :
     summ (fun i => f i + g i) n = summ f n + summ g n := by
   induction n with
@@ -132,23 +136,11 @@ private theorem pascal_mul (n k : Nat) :
         · have hz2 : pascal n (n + 1) = 0 := pascal_eq_zero_of_lt (by omega)
           have hz3 : pascal n (n + 2) = 0 := pascal_eq_zero_of_lt (by omega)
           simp [pascal, hz2, hz3]
-      · have h1 := ih k
-        have h2 := ih (k + 1)
-        have hsub : n - k = (n - (k + 1)) + 1 := by omega
+      · have hsub : n - k = (n - (k + 1)) + 1 := by omega
         simp only [pascal]
-        calc
-          (pascal n k + pascal n (k + 1)) * (n - k)
-              = pascal n k * (n - k) + pascal n (k + 1) * (n - k) := Nat.add_mul _ _ _
-          _ = pascal n (k + 1) * (k + 1) + pascal n (k + 1) * ((n - (k + 1)) + 1) := by
-                rw [h1, hsub]
-          _ = pascal n (k + 1) * (k + 2) + pascal n (k + 1) * (n - (k + 1)) := by
-                rw [Nat.mul_add, Nat.mul_one]
-                have : pascal n (k + 1) * (k + 1) + pascal n (k + 1) =
-                    pascal n (k + 1) * (k + 2) := by
-                  rw [Nat.mul_succ]
-                omega
-          _ = pascal n (k + 1) * (k + 2) + pascal n (k + 2) * (k + 2) := by rw [h2]
-          _ = (pascal n (k + 1) + pascal n (k + 2)) * (k + 2) := (Nat.add_mul _ _ _).symm
+        rw [Nat.add_mul, ih k, hsub, Nat.mul_add, Nat.mul_one, ih (k + 1),
+          Nat.add_mul, Nat.mul_succ (pascal n (k + 1)) (k + 1)]
+        ac_rfl
 
 private theorem choose_eq_pascal (n k : Nat) : choose n k = pascal n k := by
   induction k with
@@ -166,29 +158,29 @@ def SBank.get {α : Type} : SBank α → Nat → α
   | .leaf v, _ => v
   | .bit l r, idx => if idx % 2 == 0 then l.get (idx / 2) else r.get (idx / 2)
 
-def forceNat {β : Type} (x : Nat) (k : Nat → β) : β := canon x k
+private def forceNat {β : Type} (x : Nat) (k : Nat → β) : β := canon x k
 
 private theorem forceNat_eq {β : Type} (x : Nat) (k : Nat → β) : forceNat x k = k x :=
   canon_eq x k
 
-def strictLeaf {α : Type} (force : α → (α → SBank α) → SBank α) (x : α) : SBank α :=
+private def strictLeaf {α : Type} (force : α → (α → SBank α) → SBank α) (x : α) : SBank α :=
   force x SBank.leaf
 
-def strictBit {α : Type} (force : α → (α → SBank α) → SBank α) (l r : SBank α) : SBank α :=
+private def strictBit {α : Type} (force : α → (α → SBank α) → SBank α) (l r : SBank α) : SBank α :=
   match l, r with
   | .leaf xl, .leaf xr => force xl fun xl' => force xr fun xr' => .bit (.leaf xl') (.leaf xr')
   | .leaf xl, .bit rl rr => force xl fun xl' => .bit (.leaf xl') (.bit rl rr)
   | .bit ll lr, .leaf xr => force xr fun xr' => .bit (.bit ll lr) (.leaf xr')
   | .bit ll lr, .bit rl rr => .bit (.bit ll lr) (.bit rl rr)
 
-def buildStrict {α : Type} (force : α → (α → SBank α) → SBank α)
+private def buildStrict {α : Type} (force : α → (α → SBank α) → SBank α)
     (f : Nat → α) : Nat → Nat → Nat → SBank α
   | 0, base, _ => strictLeaf force (f base)
   | d + 1, base, stride =>
       strictBit force (buildStrict force f d base (2 * stride))
                       (buildStrict force f d (base + stride) (2 * stride))
 
-def withStrict {α β : Type} (force : α → (α → β) → β)
+private def withStrict {α β : Type} (force : α → (α → β) → β)
     (b : SBank α) (k : SBank α → β) : β :=
   match b with
   | .leaf x => force x fun x' => k (.leaf x')
@@ -243,6 +235,41 @@ private theorem buildStrict_get0 {α : Type} (force : α → (α → SBank α) �
     (buildStrict force f d 0 1).get idx = f idx := by
   rw [buildStrict_get force hforce f d 0 1 idx h]
   simp
+
+private theorem buildStrict_congr {α : Type} (force : α → (α → SBank α) → SBank α)
+    (hforce : ∀ x k, force x k = k x) (f g : Nat → α) :
+    ∀ (d base stride : Nat), (∀ idx < 2 ^ d, f (base + stride * idx) = g (base + stride * idx)) →
+      buildStrict force f d base stride = buildStrict force g d base stride
+  | 0, base, _, h => by
+    simpa only [buildStrict, strictLeaf_eq force hforce, Nat.mul_zero, Nat.add_zero]
+      using congrArg SBank.leaf (h 0 (by decide))
+  | d + 1, base, stride, h => by
+    simp only [buildStrict, strictBit_eq force hforce]
+    have hpow : 2 ^ (d + 1) = 2 * 2 ^ d := by rw [Nat.pow_succ, Nat.mul_comm]
+    refine congrArg₂ SBank.bit
+      (buildStrict_congr force hforce f g d base (2 * stride) fun idx hi => ?_)
+      (buildStrict_congr force hforce f g d (base + stride) (2 * stride) fun idx hi => ?_)
+    · have heq : base + 2 * stride * idx = base + stride * (2 * idx) := by ac_rfl
+      rw [heq]; exact h (2 * idx) (by omega)
+    · have heq : base + stride + 2 * stride * idx = base + stride * (2 * idx + 1) := by
+        rw [Nat.mul_add, Nat.mul_one]; ac_rfl
+      rw [heq]; exact h (2 * idx + 1) (by omega)
+
+private theorem unpack2 {x y m : Nat} (hy : y < m) :
+    (x * m + y) % m = y ∧ (x * m + y) / m = x := ⟨by omega, by omega⟩
+
+private theorem unpack3 {x y z m1 m2 : Nat} (hy : y < m1) (hz : z < m2) :
+    ((x * m1 + y) * m2 + z) % m2 = z ∧ ((x * m1 + y) * m2 + z) / m2 = x * m1 + y ∧
+    (x * m1 + y) % m1 = y ∧ (x * m1 + y) / m1 = x :=
+  ⟨by omega, by omega, by omega, by omega⟩
+
+private theorem summ_le_mul {f : Nat → Nat} {n B : Nat} (hf : ∀ i < n, f i ≤ B) :
+    summ f n ≤ n * B := by
+  induction n with
+  | zero => simp [summ]
+  | succ n ih =>
+    simp only [summ, Nat.succ_mul]
+    exact Nat.add_le_add (ih fun i hi => hf i (by omega)) (hf n (by omega))
 
 /-! ## 3. Base-`R` polynomial engine (`trinom_eq` and `fastPolyCoef_eq`) -/
 
@@ -315,67 +342,47 @@ private def eval2D (P : Nat → Nat → Nat) (A C : Nat) : Nat :=
 private theorem eval2D_eq_eval1R (P : Nat → Nat → Nat) (A C : Nat) (hA : A < 29) :
     eval2D P A C =
       eval1R (fun idx => if idx % 29 ≤ A then P (idx % 29) (idx / 29) else 0) (29 * (C + 1)) := by
+  have hrow (c m : Nat) (hm : m ≤ 29) :
+      summ (fun idx => (if idx % 29 ≤ A then P (idx % 29) (idx / 29) else 0) * R ^ idx) (29 * c + m) =
+        summ (fun idx => (if idx % 29 ≤ A then P (idx % 29) (idx / 29) else 0) * R ^ idx) (29 * c) +
+        summ (fun a => P a c * R ^ (a + 29 * c)) (min m (A + 1)) := by
+    induction m with
+    | zero => simp [summ]
+    | succ m ihm =>
+      rw [show 29 * c + (m + 1) = (29 * c + m) + 1 by omega, summ, ihm (by omega)]
+      have hmod : (29 * c + m) % 29 = m := by rw [Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
+      have hdiv : (29 * c + m) / 29 = c := by
+        rw [Nat.mul_add_div (by decide : 0 < 29), Nat.div_eq_of_lt (by omega), Nat.add_zero]
+      by_cases hma : m ≤ A
+      · rw [show min (m + 1) (A + 1) = m + 1 by omega, show min m (A + 1) = m by omega,
+          summ, hmod, hdiv, if_pos hma, Nat.add_assoc, Nat.add_comm (29 * c) m]
+      · rw [show min (m + 1) (A + 1) = A + 1 by omega, show min m (A + 1) = A + 1 by omega,
+          hmod, if_neg hma, Nat.zero_mul, Nat.add_zero]
   induction C with
   | zero =>
-    simp only [eval2D, eval1R, summ, Nat.zero_add, Nat.mul_zero, Nat.add_zero, Nat.mul_one]
-    have hsplit : ∀ m, m ≤ 29 →
-        summ (fun idx => (if idx % 29 ≤ A then P (idx % 29) (idx / 29) else 0) * R ^ idx) m =
-        summ (fun a => P a 0 * R ^ a) (min m (A + 1)) := by
-      intro m hm
-      induction m with
-      | zero => simp [summ]
-      | succ m ihm =>
-        simp only [summ, ihm (by omega)]
-        have hmod : m % 29 = m := Nat.mod_eq_of_lt (by omega)
-        have hdiv : m / 29 = 0 := Nat.div_eq_of_lt (by omega)
-        by_cases hma : m ≤ A
-        · rw [show min (m + 1) (A + 1) = m + 1 by omega, show min m (A + 1) = m by omega,
-            summ, hmod, hdiv, if_pos hma]
-        · rw [show min (m + 1) (A + 1) = A + 1 by omega, show min m (A + 1) = A + 1 by omega,
-            hmod, if_neg hma, Nat.zero_mul, Nat.add_zero]
-    rw [hsplit 29 (Nat.le_refl 29), show min 29 (A + 1) = A + 1 by omega]
+    unfold eval2D eval1R
+    simpa only [summ, Nat.zero_add, Nat.mul_zero, Nat.mul_one,
+      show min 29 (A + 1) = A + 1 by omega] using (hrow 0 29 (Nat.le_refl 29)).symm
   | succ C ih =>
     simp only [eval2D, summ] at ih ⊢
-    rw [ih]
-    have hmul : 29 * (C + 2) = 29 * (C + 1) + 29 := by omega
-    rw [eval1R, hmul]
-    have hadd : ∀ m, m ≤ 29 →
-        summ (fun idx => (if idx % 29 ≤ A then P (idx % 29) (idx / 29) else 0) * R ^ idx)
-          (29 * (C + 1) + m) =
-        summ (fun idx => (if idx % 29 ≤ A then P (idx % 29) (idx / 29) else 0) * R ^ idx)
-          (29 * (C + 1)) +
-        summ (fun a => P a (C + 1) * R ^ (a + 29 * (C + 1))) (min m (A + 1)) := by
-      intro m hm
-      induction m with
-      | zero => simp [summ]
-      | succ m ihm =>
-        have hstep : 29 * (C + 1) + (m + 1) = (29 * (C + 1) + m) + 1 := by omega
-        rw [hstep, summ, ihm (by omega)]
-        have hmod : (29 * (C + 1) + m) % 29 = m := by
-          rw [Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
-        have hdiv : (29 * (C + 1) + m) / 29 = C + 1 := by
-          rw [Nat.mul_add_div (by decide : 0 < 29), Nat.div_eq_of_lt (by omega), Nat.add_zero]
-        by_cases hma : m ≤ A
-        · rw [show min (m + 1) (A + 1) = m + 1 by omega, show min m (A + 1) = m by omega,
-            summ, hmod, hdiv, if_pos hma, Nat.add_assoc, Nat.add_comm (29 * (C + 1)) m]
-        · rw [show min (m + 1) (A + 1) = A + 1 by omega, show min m (A + 1) = A + 1 by omega,
-            hmod, if_neg hma, Nat.zero_mul, Nat.add_zero]
-    rw [hadd 29 (Nat.le_refl 29), show min 29 (A + 1) = A + 1 by omega]
+    rw [ih, eval1R, show 29 * (C + 2) = 29 * (C + 1) + 29 by omega,
+      hrow (C + 1) 29 (Nat.le_refl 29), show min 29 (A + 1) = A + 1 by omega]
     rfl
+
+private theorem eval1R_trunc_lt {P : Nat → Nat → Nat} {A C : Nat}
+    (hR : ∀ i ≤ A, ∀ j ≤ C, P i j < R) :
+    ∀ idx < 29 * (C + 1), (if idx % 29 ≤ A then P (idx % 29) (idx / 29) else 0) < R := by
+  intro idx hidx
+  by_cases h : idx % 29 ≤ A
+  · rw [if_pos h]; exact hR _ h _ (by omega)
+  · rw [if_neg h]; exact R_pos
 
 private theorem coef_eval2D {P : Nat → Nat → Nat} {A C a c : Nat}
     (hA : A < 29) (hR : ∀ i ≤ A, ∀ j ≤ C, P i j < R)
     (ha : a ≤ A) (hc : c ≤ C) :
     coef (eval2D P A C) a c = P a c := by
   unfold coef
-  rw [eval2D_eq_eval1R P A C hA]
-  have hQ : ∀ idx < 29 * (C + 1),
-      (if idx % 29 ≤ A then P (idx % 29) (idx / 29) else 0) < R := by
-    intro idx hidx
-    by_cases h : idx % 29 ≤ A
-    · rw [if_pos h]; exact hR (idx % 29) h (idx / 29) (by omega)
-    · rw [if_neg h]; exact R_pos
-  rw [coef_eval1R hQ (by omega)]
+  rw [eval2D_eq_eval1R P A C hA, coef_eval1R (eval1R_trunc_lt hR) (by omega)]
   have hmod : (a + 29 * c) % 29 = a := by
     rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (by omega)]
   have hdiv : (a + 29 * c) / 29 = c := by
@@ -391,9 +398,8 @@ private theorem eval2D_mul_Y (P : Nat → Nat → Nat) (A C w : Nat)
   have h1 : summ (fun c => summ (fun a => P a c * R ^ (a + 29 * c)) (A + 1)) (C + 1) =
       summ (fun c => summ (fun a => P a c * R ^ (a + 29 * c)) (A + 1)) (C + 2) := by
     simp only [summ]
-    have hz : summ (fun a => P a (C + 1) * R ^ (a + 29 * (C + 1))) (A + 1) = 0 := by
-      rw [← summ_zero (A + 1)]
-      exact summ_congr fun a ha => by rw [hC a (by omega), Nat.zero_mul]
+    have hz : summ (fun a => P a (C + 1) * R ^ (a + 29 * (C + 1))) (A + 1) = 0 :=
+      summ_eq_zero fun a ha => by rw [hC a (by omega), Nat.zero_mul]
     rw [hz, Nat.add_zero]
   have h2 : summ (fun c => summ (fun a => P a c * R ^ (a + 29 * c)) (A + 1)) (C + 1) * (w * R ^ 29) =
       summ (fun c => summ (fun a => (if c = 0 then 0 else w * P a (c - 1)) * R ^ (a + 29 * c))
@@ -404,13 +410,7 @@ private theorem eval2D_mul_Y (P : Nat → Nat → Nat) (A C w : Nat)
       refine summ_congr fun c _ => ?_
       rw [← summ_mul_right]
       refine summ_congr fun a _ => ?_
-      calc
-        P a c * R ^ (a + 29 * c) * (w * R ^ 29)
-            = w * P a c * (R ^ (a + 29 * c) * R ^ 29) := by
-                rw [Nat.mul_assoc, Nat.mul_comm (R ^ (a + 29 * c)), ← Nat.mul_assoc,
-                  Nat.mul_comm (P a c) w, Nat.mul_assoc]
-        _ = w * P a c * R ^ (a + 29 * (c + 1)) := by
-              rw [← Nat.pow_add, show a + 29 * c + 29 = a + 29 * (c + 1) by omega]
+      rw [show a + 29 * (c + 1) = (a + 29 * c) + 29 by omega, Nat.pow_add]; ac_rfl
     rw [hinner, ← summ_shift_one
       (fun c => summ (fun a => w * P a c * R ^ (a + 29 * (c + 1))) (A + 1)) (C + 1)]
     refine summ_congr fun c _ => ?_
@@ -451,13 +451,7 @@ private theorem eval2D_mul_pair (P : Nat → Nat → Nat) (A C w : Nat)
       have hinner : summ (fun a => P a c * R ^ (a + 29 * c) * (w * R)) (A + 1) =
           summ (fun a => w * P a c * R ^ ((a + 1) + 29 * c)) (A + 1) := by
         refine summ_congr fun a _ => ?_
-        calc
-          P a c * R ^ (a + 29 * c) * (w * R)
-              = w * P a c * (R ^ (a + 29 * c) * R) := by
-                  rw [Nat.mul_assoc, Nat.mul_comm (R ^ (a + 29 * c)), ← Nat.mul_assoc,
-                    Nat.mul_comm (P a c) w, Nat.mul_assoc]
-          _ = w * P a c * R ^ ((a + 1) + 29 * c) := by
-                rw [← Nat.pow_succ, show a + 29 * c + 1 = (a + 1) + 29 * c by omega]
+        rw [show (a + 1) + 29 * c = (a + 29 * c) + 1 by omega, Nat.pow_succ]; ac_rfl
       rw [hinner, ← summ_shift_one (fun a => w * P a c * R ^ ((a + 1) + 29 * c)) (A + 1)]
       refine summ_congr fun a _ => ?_
       cases a with
@@ -466,14 +460,13 @@ private theorem eval2D_mul_pair (P : Nat → Nat → Nat) (A C w : Nat)
     rw [hpad]
     simp only [summ]
     have hz : summ (fun a => (if a = 0 then 0 else w * P (a - 1) (C + 1)) * R ^ (a + 29 * (C + 1)))
-        (A + 2) = 0 := by
-      rw [← summ_zero (A + 2)]
-      refine summ_congr fun a ha => ?_
-      cases a with
-      | zero => simp
-      | succ a =>
-        simp only [Nat.succ_ne_zero, ↓reduceIte, Nat.add_sub_cancel]
-        rw [hC a (by omega), Nat.mul_zero, Nat.zero_mul]
+        (A + 2) = 0 :=
+      summ_eq_zero fun a ha => by
+        cases a with
+        | zero => simp
+        | succ a =>
+          simp only [Nat.succ_ne_zero, ↓reduceIte, Nat.add_sub_cancel]
+          rw [hC a (by omega), Nat.mul_zero, Nat.zero_mul]
     rw [hz, Nat.add_zero]
   rw [h1, h2]
   unfold eval2D
@@ -600,11 +593,11 @@ private theorem pascal_le_two_pow (n k : Nat) : pascal n k ≤ 2 ^ n := by
       simp only [pascal, Nat.pow_succ, Nat.mul_two]
       exact Nat.add_le_add (ih k) (ih (k + 1))
 
-def trinom (N a c : Nat) : Nat :=
+private def trinom (N a c : Nat) : Nat :=
   if N ≤ 28 ∧ a + c ≤ N then choose N (a + c) * choose (a + c) a
   else coef (pair 1 ^ N) a c
 
-theorem trinom_eq (N a c : Nat) (hac : a + c ≤ N) :
+private theorem trinom_eq (N a c : Nat) (hac : a + c ≤ N) :
     trinom N a c = coef (pair 1 ^ N) a c := by
   unfold trinom
   by_cases hN : N ≤ 28
@@ -627,7 +620,7 @@ theorem trinom_eq (N a c : Nat) (hac : a + c ≤ N) :
 
 /-! ### 3.1 Univariate 7-scalar `step7` and `fastPolyCoef_eq` -/
 
-def step7 (wt : Nat) (c : List Nat) : List Nat :=
+private def step7 (wt : Nat) (c : List Nat) : List Nat :=
   let c0 := c.getD 0 0; let c1 := c.getD 1 0; let c2 := c.getD 2 0
   let c3 := c.getD 3 0; let c4 := c.getD 4 0; let c5 := c.getD 5 0; let c6 := c.getD 6 0
   [c0, c1 + wt * c0, c2 + wt * c1, c3 + wt * c2, c4 + wt * c3, c5 + wt * c4, c6 + wt * c5]
@@ -705,15 +698,12 @@ private theorem eval2D_conv_pow_Y (beta alpha : Nat → Nat) (A C w k : Nat)
   | zero => simp
   | succ k ih =>
     rw [Nat.pow_succ, ← Nat.mul_assoc]
-    have hzero : ∀ a ≤ A, conv2D beta alpha a (A + C + 1) = 0 := by
-      intro a ha
-      unfold conv2D
-      rw [← summ_zero (A + C + 2)]
-      refine summ_congr fun r hr => ?_
-      by_cases hrc : r > C
-      · rw [hbeta r hrc, Nat.zero_mul]
-      · unfold alphaPoly
-        rw [halpha (a + (A + C + 1 - r)) (by omega), Nat.zero_mul, Nat.mul_zero]
+    have hzero : ∀ a ≤ A, conv2D beta alpha a (A + C + 1) = 0 := fun a _ =>
+      summ_eq_zero fun r _ => by
+        by_cases hrc : r > C
+        · rw [hbeta r hrc, Nat.zero_mul]
+        · unfold alphaPoly
+          rw [halpha (a + (A + C + 1 - r)) (by omega), Nat.zero_mul, Nat.mul_zero]
     rw [eval2D_mul_Y (conv2D beta alpha) A (A + C) w hzero]
     have hstep : eval2D (fun a c => conv2D beta alpha a c +
         if c = 0 then 0 else w * conv2D beta alpha a (c - 1)) A (A + C + 1) =
@@ -728,7 +718,7 @@ private theorem eval2D_conv_pow_Y (beta alpha : Nat → Nat) (A C w k : Nat)
     rw [ih (stepN w beta) (C + 1) hbeta',
       (Nat.iterate_succ_apply (stepN w) k beta).symm, show A + (C + 1) + k = A + C + (k + 1) by omega]
 
-def fastPolyCoef (n y z ty tz p D a c : Nat) : Nat :=
+private def fastPolyCoef (n y z ty tz p D a c : Nat) : Nat :=
   if ty ≤ y ∧ tz ≤ z ∧ n + y + z ≤ 28 ∧ p ≤ 2048 ∧ D ≤ 131072 * 63 ∧ a + c ≤ 6 then
     let alpha := Nat.iterate (step7 p) n
       (Nat.iterate (step7 (D / 1024)) tz (Nat.iterate (step7 (D / 2048)) (z - tz) [1,0,0,0,0,0,0]))
@@ -737,7 +727,7 @@ def fastPolyCoef (n y z ty tz p D a c : Nat) : Nat :=
     summ (fun r => beta.getD r 0 * alpha.getD (a + c - r) 0 * choose (a + c - r) a) (c + 1)
   else coef (poly n y z ty tz p D) a c
 
-theorem fastPolyCoef_eq (n y z ty tz p D a c : Nat) :
+private theorem fastPolyCoef_eq (n y z ty tz p D a c : Nat) :
     fastPolyCoef n y z ty tz p D a c = coef (poly n y z ty tz p D) a c := by
   unfold fastPolyCoef
   by_cases hdom : ty ≤ y ∧ tz ≤ z ∧ n + y + z ≤ 28 ∧ p ≤ 2048 ∧ D ≤ 131072 * 63 ∧ a + c ≤ 6
@@ -804,39 +794,22 @@ theorem fastPolyCoef_eq (n y z ty tz p D a c : Nat) :
       rw [hy2, show z + n + (y - ty) + ty = z + n + y by omega]
     have hRbound : ∀ i ≤ z + n, ∀ j ≤ z + n + y, conv2D b2 a3 i j < R := by
       intro i hi j hj
-      have huB : ∀ m, unitF m ≤ 1 := fun m => by cases m <;> simp [unitF]
-      have ha1B : ∀ m, a1 m ≤ (1 + 8064) ^ (z - tz) * 1 := fun m =>
-        (iter_stepN_bound d1 1 (z - tz) unitF huB m).trans
-          (Nat.mul_le_mul_right 1 (Nat.pow_le_pow_left (by omega) _))
+      have stepPow {w e k : Nat} {f : Nat → Nat}
+          (hw : 1 + w ≤ 1 + 8064) (hf : ∀ m, f m ≤ (1 + 8064) ^ e) :
+          ∀ m, Nat.iterate (stepN w) k f m ≤ (1 + 8064) ^ (e + k) := fun m => by
+        refine (iter_stepN_bound w ((1 + 8064) ^ e) k f hf m).trans ?_
+        rw [Nat.pow_add, Nat.mul_comm ((1 + 8064) ^ e)]
+        exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_left hw k)
+      have huB : ∀ m, unitF m ≤ (1 + 8064) ^ 0 := fun m => by cases m <;> simp [unitF]
+      have ha1B := stepPow (w := d1) (k := z - tz) (by omega) huB
       have ha2B : ∀ m, a2 m ≤ (1 + 8064) ^ z := by
-        intro m
-        have h := iter_stepN_bound d2 ((1 + 8064) ^ (z - tz) * 1) tz a1 ha1B m
-        rw [Nat.mul_one] at h
-        refine h.trans ?_
-        have := Nat.mul_le_mul_right ((1 + 8064) ^ (z - tz))
-          (Nat.pow_le_pow_left (by omega : 1 + d2 ≤ 1 + 8064) tz)
-        rw [← Nat.pow_add, show tz + (z - tz) = z by omega] at this
-        exact this
-      have ha3B : ∀ m, a3 m ≤ (1 + 8064) ^ (z + n) := by
-        intro m
-        have h := iter_stepN_bound p ((1 + 8064) ^ z) n a2 ha2B m
-        refine h.trans ?_
-        have := Nat.mul_le_mul_right ((1 + 8064) ^ z)
-          (Nat.pow_le_pow_left (by omega : 1 + p ≤ 1 + 8064) n)
-        rw [← Nat.pow_add, Nat.add_comm n z] at this
-        exact this
-      have hb1B : ∀ m, b1 m ≤ (1 + 8064) ^ (y - ty) * 1 := fun m =>
-        (iter_stepN_bound d1 1 (y - ty) unitF huB m).trans
-          (Nat.mul_le_mul_right 1 (Nat.pow_le_pow_left (by omega) _))
+        simpa only [a2, show 0 + (z - tz) + tz = z by omega] using
+          stepPow (w := d2) (k := tz) (by omega) ha1B
+      have ha3B : ∀ m, a3 m ≤ (1 + 8064) ^ (z + n) :=
+        stepPow (w := p) (k := n) (by omega) ha2B
       have hb2B : ∀ m, b2 m ≤ (1 + 8064) ^ y := by
-        intro m
-        have h := iter_stepN_bound d2 ((1 + 8064) ^ (y - ty) * 1) ty b1 hb1B m
-        rw [Nat.mul_one] at h
-        refine h.trans ?_
-        have := Nat.mul_le_mul_right ((1 + 8064) ^ (y - ty))
-          (Nat.pow_le_pow_left (by omega : 1 + d2 ≤ 1 + 8064) ty)
-        rw [← Nat.pow_add, show ty + (y - ty) = y by omega] at this
-        exact this
+        simpa only [b2, show 0 + (y - ty) + ty = y by omega] using
+          stepPow (w := d2) (k := ty) (by omega) (stepPow (w := d1) (k := y - ty) (by omega) huB)
       unfold conv2D alphaPoly
       have hterm : ∀ r < j + 1,
           b2 r * (a3 (i + (j - r)) * pascal (i + (j - r)) i) ≤
@@ -852,33 +825,19 @@ theorem fastPolyCoef_eq (n y z ty tz p D a c : Nat) :
           _ ≤ (1 + 8064) ^ 28 * 2 ^ 56 := by
                 rw [← Nat.pow_add]
                 exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide) (by omega))
-      have hsum : ∀ m, (∀ r < m, b2 r * (a3 (i + (j - r)) * pascal (i + (j - r)) i) ≤
-            (1 + 8064) ^ 28 * 2 ^ 56) →
-          summ (fun r => b2 r * (a3 (i + (j - r)) * pascal (i + (j - r)) i)) m ≤
-            m * ((1 + 8064) ^ 28 * 2 ^ 56) := by
-        intro m hm
-        induction m with
-        | zero => simp [summ]
-        | succ m ihm =>
-          simp only [summ, Nat.succ_mul]
-          exact Nat.add_le_add (ihm fun r hr => hm r (by omega)) (hm m (by omega))
       have hfin : (j + 1) * ((1 + 8064) ^ 28 * 2 ^ 56) ≤ 29 * ((1 + 8064) ^ 28 * 2 ^ 56) :=
         Nat.mul_le_mul_right _ (by omega)
       have hlt : 29 * ((1 + 8064) ^ 28 * 2 ^ 56) < R := by
-        have h1 : 1 + 8064 ≤ 2 ^ 13 := by decide
-        have h2 : (1 + 8064) ^ 28 ≤ (2 ^ 13) ^ 28 := Nat.pow_le_pow_left h1 28
+        have h2 : (1 + 8064) ^ 28 ≤ (2 ^ 13) ^ 28 := Nat.pow_le_pow_left (by decide) 28
         rw [← Nat.pow_mul] at h2
-        have h3 : 29 < 2 ^ 5 := by decide
-        have hpos : 0 < 2 ^ (13 * 28) * 2 ^ 56 :=
-          Nat.mul_pos (Nat.pow_pos (by decide)) (Nat.pow_pos (by decide))
         have h4 : 29 * ((1 + 8064) ^ 28 * 2 ^ 56) < 2 ^ 5 * (2 ^ (13 * 28) * 2 ^ 56) :=
           Nat.lt_of_le_of_lt (Nat.mul_le_mul_left 29 (Nat.mul_le_mul_right _ h2))
-            (Nat.mul_lt_mul_of_pos_right h3 hpos)
-        have h5 : 2 ^ 5 * (2 ^ (13 * 28) * 2 ^ 56) < R := by
-          rw [← Nat.pow_add, ← Nat.pow_add, R]
-          exact Nat.pow_lt_pow_right (by decide) (by decide)
-        exact Nat.lt_trans h4 h5
-      exact Nat.lt_of_le_of_lt ((hsum (j + 1) hterm).trans hfin) hlt
+            (Nat.mul_lt_mul_of_pos_right (by decide : 29 < 2 ^ 5)
+              (Nat.mul_pos (Nat.pow_pos (by decide)) (Nat.pow_pos (by decide))))
+        refine Nat.lt_trans h4 ?_
+        rw [← Nat.pow_add, ← Nat.pow_add, R]
+        exact Nat.pow_lt_pow_right (by decide) (by decide)
+      exact Nat.lt_of_le_of_lt ((summ_le_mul hterm).trans hfin) hlt
     have hget0 : ∀ i ≤ 6, ([1, 0, 0, 0, 0, 0, 0] : List Nat).getD i 0 = unitF i := by
       intro i hi
       match i with
@@ -894,14 +853,8 @@ theorem fastPolyCoef_eq (n y z ty tz p D a c : Nat) :
       refine summ_congr fun r hr => ?_
       rw [hgb2 r (by omega), hga3 (a + c - r) (by omega), choose_eq_pascal,
         show a + (c - r) = a + c - r by omega, Nat.mul_assoc]
-    · have hzero_lhs : summ (fun r => (Nat.iterate (step7 d2) ty
-          (Nat.iterate (step7 d1) (y - ty) [1,0,0,0,0,0,0])).getD r 0 *
-          (Nat.iterate (step7 p) n (Nat.iterate (step7 d2) tz
-            (Nat.iterate (step7 d1) (z - tz) [1,0,0,0,0,0,0]))).getD (a + c - r) 0 *
-          choose (a + c - r) a) (c + 1) = 0 := by
-        rw [← summ_zero (c + 1)]
-        refine summ_congr fun r hr => ?_
-        rw [hgb2 r (by omega), hga3 (a + c - r) (by omega)]
+    · refine Eq.trans (b := 0) (summ_eq_zero fun r hr => ?_) ?_
+      · rw [hgb2 r (by omega), hga3 (a + c - r) (by omega)]
         by_cases h1 : a > z + n
         · by_cases h2 : a + c - r > z + n
           · rw [ha3_supp _ h2, Nat.mul_zero, Nat.zero_mul]
@@ -909,43 +862,25 @@ theorem fastPolyCoef_eq (n y z ty tz p D a c : Nat) :
         · have h2 : c > z + n + y := by omega
           by_cases hr' : r > y
           · have hb2_supp : ∀ m > y, b2 m = 0 := by
-              have h := hiter_supp d2 ty (y - ty) b1 hb1_supp
-              have : y - ty + ty = y := by omega
-              simpa [b2, this] using h
+              simpa [b2, show y - ty + ty = y by omega] using hiter_supp d2 ty (y - ty) b1 hb1_supp
             rw [hb2_supp r hr', Nat.zero_mul, Nat.zero_mul]
           · rw [ha3_supp (a + c - r) (by omega), Nat.mul_zero, Nat.zero_mul]
-      have hzero_rhs : coef (poly n y z ty tz p D) a c = 0 := by
-        rw [hpoly_eq]
-        unfold coef
+      · symm
+        rw [hpoly_eq]; unfold coef
         rw [eval2D_eq_eval1R _ (z + n) (z + n + y) (by omega)]
+        have hQ := eval1R_trunc_lt hRbound
         by_cases hk : a + 29 * c < 29 * (z + n + y + 1)
-        · have hQ : ∀ idx < 29 * (z + n + y + 1),
-              (if idx % 29 ≤ z + n then conv2D b2 a3 (idx % 29) (idx / 29) else 0) < R := by
-            intro idx hidx
-            by_cases h : idx % 29 ≤ z + n
-            · rw [if_pos h]; exact hRbound _ h _ (by omega)
-            · rw [if_neg h]; exact R_pos
-          rw [coef_eval1R hQ hk]
-          have hmod : (a + 29 * c) % 29 = a := by
-            rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (by omega)]
-          rw [hmod, if_neg (by omega)]
+        · rw [coef_eval1R hQ hk, Nat.add_mul_mod_self_left,
+            Nat.mod_eq_of_lt (by omega : a < 29), if_neg (by omega)]
         · rw [Nat.shiftRight_eq_div_pow, show 2 ^ (720 * (a + 29 * c)) = R ^ (a + 29 * c) by
-            rw [R, ← Nat.pow_mul]]
-          have hlt : eval1R (fun idx => if idx % 29 ≤ z + n then
-              conv2D b2 a3 (idx % 29) (idx / 29) else 0) (29 * (z + n + y + 1)) <
-              R ^ (a + 29 * c) := by
-            refine Nat.lt_of_lt_of_le (eval1R_lt ?_) (Nat.pow_le_pow_right R_pos (by omega))
-            intro idx hidx
-            by_cases h : idx % 29 ≤ z + n
-            · rw [if_pos h]; exact hRbound _ h _ (by omega)
-            · rw [if_neg h]; exact R_pos
-          rw [Nat.div_eq_of_lt hlt, Nat.zero_mod]
-      exact hzero_lhs.trans hzero_rhs.symm
+            rw [R, ← Nat.pow_mul],
+            Nat.div_eq_of_lt (Nat.lt_of_lt_of_le (eval1R_lt hQ)
+              (Nat.pow_le_pow_right R_pos (by omega))), Nat.zero_mod]
   · rw [if_neg hdom]
 
 /-! ## 4. `C3a` fast `broad` and `certifyBroadFast` -/
 
-def broadAtFast (u q j k : Nat) (uBank : SBank Nat) : Nat :=
+private def broadAtFast (u q j k : Nat) (uBank : SBank Nat) : Nat :=
   let s := start u j
   let N := q - k
   summ (fun c => summ (fun a =>
@@ -1011,7 +946,7 @@ structure StageItem where
   M : Nat
   deriving Inhabited
 
-def forceItem {β : Type} (it : StageItem) (k : StageItem → β) : β :=
+private def forceItem {β : Type} (it : StageItem) (k : StageItem → β) : β :=
   match it with
   | ⟨isS, sc, a, c, g, e, m⟩ =>
     canon sc fun sc' => canon a fun a' => canon c fun c' =>
@@ -1034,7 +969,7 @@ structure PrefixRec where
   V : Nat
   deriving Inhabited
 
-def forcePrefix {β : Type} (r : PrefixRec) (k : PrefixRec → β) : β :=
+private def forcePrefix {β : Type} (r : PrefixRec) (k : PrefixRec → β) : β :=
   match r with
   | ⟨v, d, z, h, o, l, j, vp⟩ =>
     canon d fun d' => canon z fun z' => canon h fun h' =>
@@ -1046,14 +981,14 @@ private theorem forcePrefix_eq {β : Type} (r : PrefixRec) (k : PrefixRec → β
   rcases r with ⟨v, d, z, h, o, l, j, vp⟩
   simp [forcePrefix, canon_eq]
 
-def forcePrefixBank {β : Type} (b : SBank PrefixRec) (k : SBank PrefixRec → β) : β :=
+private def forcePrefixBank {β : Type} (b : SBank PrefixRec) (k : SBank PrefixRec → β) : β :=
   withStrict forcePrefix b k
 
 private theorem forcePrefixBank_eq {β : Type} (b : SBank PrefixRec) (k : SBank PrefixRec → β) :
     forcePrefixBank b k = k b :=
   withStrict_eq forcePrefix forcePrefix_eq b k
 
-def maskFlat11 : Nat :=
+private def maskFlat11 : Nat :=
   summ (fun i => (S - 1) * (S * S) ^ i) 11
 
 private theorem S_pos : 0 < S := Nat.pow_pos (by decide : 0 < 2)
@@ -1148,13 +1083,7 @@ private theorem mod_SS_sub_one (e : Nat → Nat) (n : Nat) :
 private theorem summ_e_lt_SS_sub_one {e : Nat → Nat} {n : Nat} (hn : n ≤ 11)
     (he : ∀ i < n, e i < S) :
     summ e n < S * S - 1 := by
-  have hle : summ e n ≤ n * S := by
-    induction n with
-    | zero => simp [summ]
-    | succ n ih =>
-      simp only [summ, Nat.succ_mul]
-      exact Nat.add_le_add (ih (by omega) (fun i hi => he i (by omega)))
-        (Nat.le_of_lt (he n (by omega)))
+  have hle : summ e n ≤ n * S := summ_le_mul fun i hi => Nat.le_of_lt (he i hi)
   have h11 : 11 * S < S * S - 1 := by
     have h12 : 12 ≤ S := by
       have : 2 ^ 4 ≤ 2 ^ 192 := Nat.pow_le_pow_right (by decide) (by decide)
@@ -1212,7 +1141,7 @@ private theorem ceil_mul_two_eq (m h : Nat) :
       rw [hm, hh]; rw [Nat.add_mul, Nat.mul_add, Nat.mul_add]; omega
     refine ⟨by omega, ⟨2 * (m / 2) * (h / 2) + m / 2 + h / 2 + 1, by omega⟩⟩
 
-def makeStageItem (b s k a c i : Nat) : StageItem :=
+private def makeStageItem (b s k a c i : Nat) : StageItem :=
   if k + a + c ≥ 7 ∨ k = 0 ∨ i = 0 then
     ⟨true, scalar b s k a c i, 0, 0, 0, 0, 0⟩
   else
@@ -1223,9 +1152,9 @@ def makeStageItem (b s k a c i : Nat) : StageItem :=
     let M := summ (fun r => (C >>> (W * r)) % B) 12
     ⟨false, 0, A, C, G, exc, M⟩
 
-def itemIdx (k a c i : Nat) : Nat := ((k * 8 + a) * 8 + c) * 8 + i
+private def itemIdx (k a c i : Nat) : Nat := ((k * 8 + a) * 8 + c) * 8 + i
 
-def buildStageItems (b s : Nat) : SBank StageItem :=
+private def buildStageItems (b s : Nat) : SBank StageItem :=
   buildStrict forceItem (fun idx =>
     let i := idx % 8
     let r1 := idx / 8
@@ -1241,18 +1170,13 @@ private theorem buildStageItems_get (b s k a c i : Nat)
     (hbl : blocked s a c = false) :
     (buildStageItems b s).get (itemIdx k a c i) = makeStageItem b s k a c i := by
   unfold buildStageItems itemIdx
-  have hlt : ((k * 8 + a) * 8 + c) * 8 + i < 2 ^ 12 := by omega
-  rw [buildStrict_get0 forceItem forceItem_eq _ 12 _ hlt]
-  have h1 : (((k * 8 + a) * 8 + c) * 8 + i) % 8 = i := by omega
-  have h2 : (((k * 8 + a) * 8 + c) * 8 + i) / 8 = (k * 8 + a) * 8 + c := by omega
-  have h3 : ((k * 8 + a) * 8 + c) % 8 = c := by omega
-  have h4 : ((k * 8 + a) * 8 + c) / 8 = k * 8 + a := by omega
-  have h5 : (k * 8 + a) % 8 = a := by omega
-  have h6 : (k * 8 + a) / 8 = k := by omega
+  rw [buildStrict_get0 forceItem forceItem_eq _ 12 _ (by omega)]
+  rcases unpack2 (x := (k * 8 + a) * 8 + c) (by omega : i < 8) with ⟨h1, h2⟩
+  rcases unpack3 (x := k) (by omega : a < 8) (by omega : c < 8) with ⟨h3, h4, h5, h6⟩
   simp only [h1, h2, h3, h4, h5, h6, hbl]
   rw [if_neg (by omega)]
 
-def edgeParts (it : StageItem) (j k a c i : Nat) (f : Nat → Nat) :
+private def edgeParts (it : StageItem) (j k a c i : Nat) (f : Nat → Nat) :
     Nat × Nat × Nat × Nat × Nat :=
   let w := f 0
   let val := w % B
@@ -1288,7 +1212,7 @@ private theorem edge_eq_parts (j b s k a c i m : Nat) (f : Nat → Nat) :
       · rw [Nat.mul_assoc, Nat.mul_assoc]
       · rfl
 
-def buildPrefixRec (items : SBank StageItem) (j b s k a c x rem tx tz : Nat)
+private def buildPrefixRec (items : SBank StageItem) (j b s k a c x rem tx tz : Nat)
     (F : Nat → Nat) : PrefixRec :=
   let t := k + a + c
   let rec loop : Nat → PrefixRec
@@ -1305,7 +1229,7 @@ def buildPrefixRec (items : SBank StageItem) (j b s k a c x rem tx tz : Nat)
          acc.L + li, acc.J + ji, acc.V + vi * (S * S) ^ i'⟩
   loop (t + 1)
 
-def evalGroupFromRec (r : PrefixRec) (m : Nat) : Triple :=
+private def evalGroupFromRec (r : PrefixRec) (m : Nat) : Triple :=
   let eCorr := (((m % S) * r.V) &&& maskFlat11) % (S * S - 1)
   ⟨(m * r.D + eCorr) / S,
    m * r.Z + (m * r.H + (m % 2) * r.O) / 2,
@@ -1348,6 +1272,19 @@ private theorem evalGroupFromRec_eq (items : SBank StageItem) (j b s k a c x rem
   unfold buildPrefixRec evalGroupFromRec
   dsimp only
   rw [hloop (t + 1) (Nat.le_refl _)]
+  have sumDiv (D : Nat) (f r g : Nat → Nat)
+      (hstep : ∀ n, g n = (m * f n + r n) / D ∧ D ∣ (m * f n + r n)) (n : Nat) :
+      (m * summ f n + summ r n) / D = summ g n ∧ D ∣ (m * summ f n + summ r n) := by
+    induction n with
+    | zero => simp [summ]
+    | succ n ih =>
+      obtain ⟨ih_eq, ih_dvd⟩ := ih
+      obtain ⟨step_eq, step_dvd⟩ := hstep n
+      have hrew : m * summ f (n + 1) + summ r (n + 1) =
+          (m * summ f n + summ r n) + (m * f n + r n) := by
+        simp only [summ, Nat.mul_add]; omega
+      rw [hrew, summ, Nat.add_div_of_dvd_right step_dvd, ih_eq, step_eq]
+      exact ⟨rfl, Nat.dvd_add ih_dvd step_dvd⟩
   have hflat : (m * summ di (t + 1) +
       (((m % S) * summ (fun i => vi i * (S * S) ^ i) (t + 1)) &&& maskFlat11) % (S * S - 1)) / S =
       summ (fun i => ceil (di i * m) S) (t + 1) := by
@@ -1355,50 +1292,19 @@ private theorem evalGroupFromRec_eq (items : SBank StageItem) (j b s k a c x rem
         summ (fun i => ((m % S) * vi i) * (S * S) ^ i) (t + 1) := by
       rw [← summ_mul_left]
       exact summ_congr fun i _ => (Nat.mul_assoc _ _ _).symm
-    have hlt_x : ∀ i < t + 1, (m % S) * vi i < S * S := by
-      intro i _
-      have h1 : m % S < S := Nat.mod_lt m S_pos
-      have h2 : vi i < S := Nat.mod_lt _ S_pos
-      exact Nat.mul_lt_mul_of_lt_of_lt h1 h2
+    have hlt_x : ∀ i < t + 1, (m % S) * vi i < S * S := fun i _ =>
+      Nat.mul_lt_mul_of_lt_of_lt (Nat.mod_lt m S_pos) (Nat.mod_lt _ S_pos)
     rw [hmulV, maskFlat11, land_maskFlat (by omega) hlt_x, mod_SS_sub_one,
       Nat.mod_eq_of_lt (summ_e_lt_SS_sub_one (by omega) (fun i _ => Nat.mod_lt _ S_pos))]
-    have hsum : ∀ n, (m * summ di n + summ (fun i => ((m % S) * vi i) % S) n) / S =
-        summ (fun i => ceil (di i * m) S) n ∧
-        S ∣ (m * summ di n + summ (fun i => ((m % S) * vi i) % S) n) := by
-      intro n
-      induction n with
-      | zero => simp [summ]
-      | succ n ih =>
-        obtain ⟨ih_eq, ih_dvd⟩ := ih
-        obtain ⟨step_eq, step_dvd⟩ := ceil_mul_S_eq m (di n)
-        have hrew : m * summ di (n + 1) + summ (fun i => ((m % S) * vi i) % S) (n + 1) =
-            (m * summ di n + summ (fun i => ((m % S) * vi i) % S) n) +
-            (m * di n + ((m % S) * vi n) % S) := by
-          simp only [summ, Nat.mul_add]; omega
-        rw [hrew, summ, Nat.add_div_of_dvd_right step_dvd, ih_eq, step_eq]
-        exact ⟨rfl, Nat.dvd_add ih_dvd step_dvd⟩
-    exact (hsum (t + 1)).1
+    exact (sumDiv S di (fun i => ((m % S) * vi i) % S) (fun i => ceil (di i * m) S)
+      (fun n => ceil_mul_S_eq m (di n)) (t + 1)).1
   have hzero : m * summ zi (t + 1) +
       (m * summ hi (t + 1) + (m % 2) * summ (fun i => hi i % 2) (t + 1)) / 2 =
       summ (fun i => m * zi i + ceil (m * hi i) 2) (t + 1) := by
-    rw [← summ_mul_left, summ_add]
-    congr 1
-    have hsum : ∀ n, (m * summ hi n + (m % 2) * summ (fun i => hi i % 2) n) / 2 =
-        summ (fun i => ceil (m * hi i) 2) n ∧
-        2 ∣ (m * summ hi n + (m % 2) * summ (fun i => hi i % 2) n) := by
-      intro n
-      induction n with
-      | zero => simp [summ]
-      | succ n ih =>
-        obtain ⟨ih_eq, ih_dvd⟩ := ih
-        obtain ⟨step_eq, step_dvd⟩ := ceil_mul_two_eq m (hi n)
-        have hrew : m * summ hi (n + 1) + (m % 2) * summ (fun i => hi i % 2) (n + 1) =
-            (m * summ hi n + (m % 2) * summ (fun i => hi i % 2) n) +
-            (m * hi n + (m % 2) * (hi n % 2)) := by
-          simp only [summ, Nat.mul_add]; omega
-        rw [hrew, summ, Nat.add_div_of_dvd_right step_dvd, ih_eq, step_eq]
-        exact ⟨rfl, Nat.dvd_add ih_dvd step_dvd⟩
-    exact (hsum (t + 1)).1
+    rw [← summ_mul_left, summ_add, ← summ_mul_left (m % 2)]
+    exact congrArg (summ (fun i => m * zi i) (t + 1) + ·)
+      (sumDiv 2 hi (fun i => (m % 2) * (hi i % 2)) (fun i => ceil (m * hi i) 2)
+        (fun n => ceil_mul_two_eq m (hi n)) (t + 1)).1
   have hmany : m * summ li (t + 1) + ((m + 1) / 2) * summ ji (t + 1) =
       summ (fun i => m * li i + ceil m 2 * ji i) (t + 1) := by
     rw [← summ_mul_left, ← summ_mul_left, ← summ_add]
@@ -1417,9 +1323,9 @@ private theorem evalGroupFromRec_eq (items : SBank StageItem) (j b s k a c x rem
 
 /-! ## 6. Stage banks (`ptBank`, `rareBank`, `optStopBank`, `prefBanks`) & `certifyFast` -/
 
-def ptIdx (k a c : Nat) : Nat := (k * 8 + a) * 8 + c
+private def ptIdx (k a c : Nat) : Nat := (k * 8 + a) * 8 + c
 
-def buildPlainTailBank (b s q : Nat) (U : Nat → Nat) : SBank Nat :=
+private def buildPlainTailBank (b s q : Nat) (U : Nat → Nat) : SBank Nat :=
   buildStrict forceNat (fun idx =>
     let c := idx % 8
     let r1 := idx / 8
@@ -1433,14 +1339,11 @@ private theorem buildPlainTailBank_get (b s q : Nat) (U : Nat → Nat) (k a c : 
     (buildPlainTailBank b s q U).get (ptIdx k a c) = plainTail b s k a c U := by
   unfold buildPlainTailBank ptIdx
   rw [buildStrict_get0 forceNat forceNat_eq _ 10 _ (by omega)]
-  have h1 : ((k * 8 + a) * 8 + c) % 8 = c := by omega
-  have h2 : ((k * 8 + a) * 8 + c) / 8 = k * 8 + a := by omega
-  have h3 : (k * 8 + a) % 8 = a := by omega
-  have h4 : (k * 8 + a) / 8 = k := by omega
+  rcases unpack3 (x := k) (by omega : a < 8) (by omega : c < 8) with ⟨h1, h2, h3, h4⟩
   simp only [h1, h2, h3, h4, hbl]
   rw [if_neg (by omega)]
 
-def fastRare (u q j k : Nat) (uBank : SBank Nat) : Nat :=
+private def fastRare (u q j k : Nat) (uBank : SBank Nat) : Nat :=
   let s := start u j
   let N := q - k
   if N < 7 then 0
@@ -1466,9 +1369,9 @@ private theorem fastRare_eq (u q j k : Nat) (U : Nat → Nat) (uBank : SBank Nat
       congr 2
       exact plainTail_congr _ _ _ _ _ fun i hi => by rw [hU i (by omega), memo_eq]
 
-def stopIdx (k sxy z tz : Nat) : Nat := ((k * 11 + sxy) * 11 + z) * 2 + tz
+private def stopIdx (k sxy z tz : Nat) : Nat := ((k * 11 + sxy) * 11 + z) * 2 + tz
 
-def buildStopBank (q : Nat) : SBank Nat :=
+private def buildStopBank (q : Nat) : SBank Nat :=
   buildStrict forceNat (fun idx =>
     let tz := idx % 2
     let r1 := idx / 2
@@ -1485,17 +1388,12 @@ private theorem buildStopBank_get (q k x y z tz : Nat)
       terminal 16 q k (q - k - x - y - z) z tz := by
   unfold buildStopBank stopIdx
   rw [buildStrict_get0 forceNat forceNat_eq _ 12 _ (by omega)]
-  have h1 : (((k * 11 + (x + y)) * 11 + z) * 2 + tz) % 2 = tz := by omega
-  have h2 : (((k * 11 + (x + y)) * 11 + z) * 2 + tz) / 2 = (k * 11 + (x + y)) * 11 + z := by omega
-  have h3 : ((k * 11 + (x + y)) * 11 + z) % 11 = z := by omega
-  have h4 : ((k * 11 + (x + y)) * 11 + z) / 11 = k * 11 + (x + y) := by omega
-  have h5 : (k * 11 + (x + y)) % 11 = x + y := by omega
-  have h6 : (k * 11 + (x + y)) / 11 = k := by omega
+  rcases unpack2 (x := (k * 11 + (x + y)) * 11 + z) (by omega : tz < 2) with ⟨h1, h2⟩
+  rcases unpack3 (x := k) (by omega : x + y < 11) (by omega : z < 11) with ⟨h3, h4, h5, h6⟩
   simp only [h1, h2, h3, h4, h5, h6]
-  rw [if_neg (by omega)]
-  congr 1; omega
+  rw [if_neg (by omega)]; congr 1; omega
 
-def lookupStop (q : Nat) (sBank : SBank Nat) (v : Nat) : Nat :=
+private def lookupStop (q : Nat) (sBank : SBank Nat) (v : Nat) : Nat :=
   unfoldKey (fun k x y z _ _ tz =>
     if k + (x + y) + z ≤ 10 ∧ k + (x + y) + z ≤ q ∧ tz ≤ z ∧ tz ≤ 1 then
       sBank.get (stopIdx k (x + y) z tz)
@@ -1513,7 +1411,7 @@ private theorem lookupStop_eq (q : Nat) (v : Nat) :
     exact buildStopBank_get q _ _ _ _ _ h.1 h.2.1 h.2.2.1 h.2.2.2
   · rw [if_neg h]
 
-def withOptStopBank {β : Type} (d q : Nat) (F : Nat → Nat) (k : (Nat → Nat) → β) : β :=
+private def withOptStopBank {β : Type} (d q : Nat) (F : Nat → Nat) (k : (Nat → Nat) → β) : β :=
   if d = 0 then
     withStrict forceNat (buildStopBank q) fun sBank => k (lookupStop q sBank)
   else k (memo F)
@@ -1531,15 +1429,15 @@ private theorem withOptStopBank_eq {β : Type} (u d q : Nat) (F : Nat → Nat)
     rfl
   · rw [if_neg hd]
 
-def prefInnerDepth (j : Nat) : Nat :=
+private def prefInnerDepth (j : Nat) : Nat :=
   if j ≤ 8 then 7 else if j = 9 then 8 else 9
 
-def prefInnerIdx (j x rem tx tz : Nat) : Nat :=
+private def prefInnerIdx (j x rem tx tz : Nat) : Nat :=
   if j ≤ 8 then x * 11 + rem
   else if j = 9 then (x * 11 + rem) * 2 + tx
   else ((x * 11 + rem) * 2 + tx) * 2 + tz
 
-def buildPrefInner (items : SBank StageItem) (j b s k a c : Nat) (F : Nat → Nat) : SBank PrefixRec :=
+private def buildPrefInner (items : SBank StageItem) (j b s k a c : Nat) (F : Nat → Nat) : SBank PrefixRec :=
   let t := k + a + c
   buildStrict forcePrefix (fun idx =>
     let (x, rem, tx, tz) :=
@@ -1561,49 +1459,29 @@ private theorem buildPrefInner_get (items : SBank StageItem) (j b s k a c x rem 
     (buildPrefInner items j b s k a c F).get (prefInnerIdx j x rem tx tz) =
       buildPrefixRec items j b s k a c x rem tx tz F := by
   unfold buildPrefInner prefInnerIdx prefInnerDepth
+  rcases unpack2 (x := x) (by omega : rem < 11) with ⟨hr1, hr2⟩
   by_cases hj8 : j ≤ 8
-  · simp only [hj8, ↓reduceIte]
-    have htx0 : tx = 0 := by
-      have : ¬ (j = 9 ∨ j ≥ 10) := by omega
-      simp [this] at htxB; omega
-    have htz0 : tz = 0 := by
-      have : ¬ (j ≥ 10) := by omega
-      simp [this] at htzB; omega
-    subst htx0; subst htz0
+  · have htx0 : tx = 0 := by simp [show ¬ (j = 9 ∨ j ≥ 10) by omega] at htxB; omega
+    have htz0 : tz = 0 := by simp [show ¬ (j ≥ 10) by omega] at htzB; omega
+    subst htx0; subst htz0; simp only [hj8, ↓reduceIte]
     rw [buildStrict_get0 forcePrefix forcePrefix_eq _ 7 _ (by omega)]
-    have h1 : (x * 11 + rem) / 11 = x := by omega
-    have h2 : (x * 11 + rem) % 11 = rem := by omega
-    simp only [hj8, ↓reduceIte, h1, h2]
-    rw [if_neg (by omega)]
+    simp only [hj8, ↓reduceIte, hr1, hr2]; rw [if_neg (by omega)]
   · by_cases hj9 : j = 9
-    · simp only [hj8, hj9, ↓reduceIte]
-      have htz0 : tz = 0 := by
-        have : ¬ (j ≥ 10) := by omega
-        simp [this] at htzB; omega
-      have htx1 : tx ≤ 1 := by simp [hj9] at htxB; exact htxB
-      subst htz0
+    · have htz0 : tz = 0 := by simp [show ¬ (j ≥ 10) by omega] at htzB; omega
+      have htx1 : tx ≤ 1 := by simpa [hj9] using htxB
+      subst htz0; simp only [hj8, hj9, ↓reduceIte]
       rw [buildStrict_get0 forcePrefix forcePrefix_eq _ 8 _ (by omega)]
-      have h1 : ((x * 11 + rem) * 2 + tx) / 2 = x * 11 + rem := by omega
-      have h2 : ((x * 11 + rem) * 2 + tx) % 2 = tx := by omega
-      have h3 : (x * 11 + rem) / 11 = x := by omega
-      have h4 : (x * 11 + rem) % 11 = rem := by omega
-      simp only [hj8, hj9, ↓reduceIte, h1, h2, h3, h4]
-      rw [if_neg (by omega)]
+      rcases unpack2 (x := x * 11 + rem) (by omega : tx < 2) with ⟨h1, h2⟩
+      simp only [hj8, hj9, ↓reduceIte, h1, h2, hr1, hr2]; rw [if_neg (by omega)]
     · have hj10 : j ≥ 10 := by omega
-      have htx1 : tx ≤ 1 := by simp [hj10] at htxB; exact htxB
-      have htz1 : tz ≤ 1 := by simp [hj10] at htzB; exact htzB
+      have htx1 : tx ≤ 1 := by simpa [hj10] using htxB
+      have htz1 : tz ≤ 1 := by simpa [hj10] using htzB
       simp only [hj8, hj9, ↓reduceIte]
       rw [buildStrict_get0 forcePrefix forcePrefix_eq _ 9 _ (by omega)]
-      have h1 : (((x * 11 + rem) * 2 + tx) * 2 + tz) / 2 = (x * 11 + rem) * 2 + tx := by omega
-      have h2 : (((x * 11 + rem) * 2 + tx) * 2 + tz) % 2 = tz := by omega
-      have h3 : ((x * 11 + rem) * 2 + tx) / 2 = x * 11 + rem := by omega
-      have h4 : ((x * 11 + rem) * 2 + tx) % 2 = tx := by omega
-      have h5 : (x * 11 + rem) / 11 = x := by omega
-      have h6 : (x * 11 + rem) % 11 = rem := by omega
-      simp only [hj8, hj9, ↓reduceIte, h1, h2, h3, h4, h5, h6]
-      rw [if_neg (by omega)]
+      rcases unpack3 (x := x * 11 + rem) (by omega : tx < 2) (by omega : tz < 2) with ⟨h1, h2, h3, h4⟩
+      simp only [hj8, hj9, ↓reduceIte, h1, h2, h3, h4, hr1, hr2]; rw [if_neg (by omega)]
 
-def buildPrefBanks (items : SBank StageItem) (j b s : Nat) (F : Nat → Nat) :
+private def buildPrefBanks (items : SBank StageItem) (j b s : Nat) (F : Nat → Nat) :
     SBank (SBank PrefixRec) :=
   buildStrict forcePrefixBank (fun idx =>
     let c := idx % 8
@@ -1618,14 +1496,10 @@ private theorem buildPrefBanks_get (items : SBank StageItem) (j b s k a c : Nat)
     (buildPrefBanks items j b s F).get (ptIdx k a c) = buildPrefInner items j b s k a c F := by
   unfold buildPrefBanks ptIdx
   rw [buildStrict_get0 forcePrefixBank forcePrefixBank_eq _ 10 _ (by omega)]
-  have h1 : ((k * 8 + a) * 8 + c) % 8 = c := by omega
-  have h2 : ((k * 8 + a) * 8 + c) / 8 = k * 8 + a := by omega
-  have h3 : (k * 8 + a) % 8 = a := by omega
-  have h4 : (k * 8 + a) / 8 = k := by omega
-  simp only [h1, h2, h3, h4, hbl]
-  rw [if_neg (by omega)]
+  rcases unpack3 (x := k) (by omega : a < 8) (by omega : c < 8) with ⟨h1, h2, h3, h4⟩
+  simp only [h1, h2, h3, h4, hbl]; rw [if_neg (by omega)]
 
-def fastStepWithBanks (u q j : Nat) (U F : Nat → Nat)
+private def fastStepWithBanks (u q j : Nat) (U F : Nat → Nat)
     (ptBank rareBank : SBank Nat) (prefBanks : SBank (SBank PrefixRec))
     (k x y z tx ty tz : Nat) : Nat :=
   let D := den u j
@@ -1665,11 +1539,11 @@ private theorem fastStepWithBanks_eq (u q j : Nat) (U F : Nat → Nat) (hq : q <
       fastStep u q j k x y z tx ty tz (memo U) (memo F) := by
   dsimp only
   unfold fastStepWithBanks fastStep
-  have huBank : ∀ i < 32, (buildStrict forceNat U 5 0 1).get i = U i :=
+  let uB := buildStrict forceNat U 5 0 1
+  have huBank : ∀ i < 32, uB.get i = U i :=
     fun i hi => buildStrict_get0 forceNat forceNat_eq U 5 i hi
   have hbusy : (if k ≤ 10 then (buildStrict forceNat
-      (fun kk => if kk ≤ q then fastRare u q j kk (buildStrict forceNat U 5 0 1)
-                 else rare u q j kk (memo U)) 4 0 1).get k
+      (fun kk => if kk ≤ q then fastRare u q j kk uB else rare u q j kk (memo U)) 4 0 1).get k
       else rare u q j k (memo U)) = rare u q j k (memo U) := by
     by_cases hk10 : k ≤ 10
     · rw [if_pos hk10, buildStrict_get0 forceNat forceNat_eq _ 4 k (by omega)]
@@ -1713,7 +1587,7 @@ private theorem fastStepWithBanks_eq (u q j : Nat) (U F : Nat → Nat) (hq : q <
       · rw [if_neg hpref]
         rfl
 
-def fastAtWithBanks (u q j : Nat) (U F : Nat → Nat)
+private def fastAtWithBanks (u q j : Nat) (U F : Nat → Nat)
     (ptBank rareBank : SBank Nat) (prefBanks : SBank (SBank PrefixRec)) : Nat → Nat :=
   unfoldKey fun k x y z tx ty tz =>
     canon k fun k => canon x fun x => canon y fun y => canon z fun z =>
@@ -1760,7 +1634,7 @@ theorem certifyFast (u q d : Nat) (U F : Nat → Nat) (tTree : Tree)
 
 /-! ## 7. Two-stage finalizer (`finishTwoStagesFast` and `finishTwoStagesFast_eq`) -/
 
-def buildF10Bank (u q : Nat) (U9 F9 : Nat → Nat)
+private def buildF10Bank (u q : Nat) (U9 F9 : Nat → Nat)
     (ptBank1 rareBank1 : SBank Nat) (prefBanks1 : SBank (SBank PrefixRec)) : SBank Nat :=
   buildStrict forceNat (fun idx =>
     let x := idx % 11
@@ -1775,12 +1649,10 @@ private theorem buildF10Bank_get (u q : Nat) (U9 F9 : Nat → Nat)
       fastStepWithBanks u q 1 U9 F9 ptBank1 rareBank1 prefBanks1 i x 0 0 0 0 0 := by
   unfold buildF10Bank
   rw [buildStrict_get0 forceNat forceNat_eq _ 7 _ (by omega)]
-  have h1 : (i * 11 + x) % 11 = x := by omega
-  have h2 : (i * 11 + x) / 11 = i := by omega
-  simp only [h1, h2]
-  rw [if_neg (by omega)]
+  rcases unpack2 (x := i) (by omega : x < 11) with ⟨h1, h2⟩
+  simp only [h1, h2]; rw [if_neg (by omega)]
 
-def lookupF10 (f10Bank : SBank Nat) (f10Fallback : Nat → Nat) (v : Nat) : Nat :=
+private def lookupF10 (f10Bank : SBank Nat) (f10Fallback : Nat → Nat) (v : Nat) : Nat :=
   unfoldKey (fun i x y z tx ty tz =>
     if i + x ≤ 10 ∧ y = 0 ∧ z = 0 ∧ tx = 0 ∧ ty = 0 ∧ tz = 0 then
       f10Bank.get (i * 11 + x)
@@ -1810,7 +1682,7 @@ def finishTwoStagesFast (u q r : Nat) (U9 F9 : Nat → Nat) : Nat :=
       summ (fun k =>
         let val :=
           if k ≥ 11 then merge (broadAtFast u q 0 k g10Bank)
-          else fastStepWithBanks u q 0 g10Bank.get f10Fn ptBank0 rareBank0 prefBanks0 k 0 0 0 0 0
+          else fastStepWithBanks u q 0 g10Bank.get f10Fn ptBank0 rareBank0 prefBanks0 k 0 0 0 0 0 0
         choose q k * (u - 1) ^ (q - k) * ((val >>> (W * r)) % B)) (q + 1)
 
 private theorem uniform_eq_16 (u q d : Nat) (hd : d ≤ 9) :
@@ -1833,12 +1705,31 @@ private theorem phase_eq_16 (u q d : Nat) (hd : d ≤ 9) :
   cases d with
   | zero => rfl
   | succ d =>
-    simp only [phase]
-    have h1 : firstWidth u (10 - d) = 16 := by unfold firstWidth; simp [show ¬ (10 - d ≤ 1) by omega]
-    have h2 : firstWidth u (11 - d) = 16 := by unfold firstWidth; simp [show ¬ (11 - d ≤ 1) by omega]
-    have h3 : firstWidth 16 (10 - d) = 16 := by unfold firstWidth; simp [show ¬ (10 - d ≤ 1) by omega]
-    have h4 : firstWidth 16 (11 - d) = 16 := by unfold firstWidth; simp [show ¬ (11 - d ≤ 1) by omega]
-    rw [h1, h2, h3, h4]
+    have fw (w m : Nat) (h : ¬ m ≤ 1) : firstWidth w m = 16 := by unfold firstWidth; simp [h]
+    simp only [phase, fw _ (10 - d) (by omega), fw _ (11 - d) (by omega)]
+
+private theorem fastStep0_U_irrel (u q k : Nat) (hk : k ≤ 10) (U1 U2 F : Nat → Nat)
+    (ptB rareB : SBank Nat) (prefB : SBank (SBank PrefixRec)) :
+    fastStepWithBanks u q 0 U1 F ptB rareB prefB k 0 0 0 0 0 0 =
+      fastStepWithBanks u q 0 U2 F ptB rareB prefB k 0 0 0 0 0 0 := by
+  unfold fastStepWithBanks
+  simp only [hk, ↓reduceIte]
+  congr 1; congr 1
+  refine total3_congr fun c hc => total3_congr fun a ha => ?_
+  have hs4 : start u 0 = 4 := rfl
+  have hc0 : c = 0 := by simp [hs4] at hc; omega
+  have ha0 : a = 0 := by simp [hs4] at ha; omega
+  subst hc0; subst ha0
+  by_cases hskip : fastPolyCoef (q - k - 0 - 0 - 0) 0 0 0 0 (num u 0) (den u 0) 0 0 = 0 ∨
+      blocked (start u 0) 0 0 = true
+  · simp [hskip]
+  · simp only [hskip, ↓reduceIte]
+    have htail : ¬ (k + 0 + 0 + 0 + min 0 (q - (k + 0 + 0) - 0) ≥ 11) := by omega
+    have hpref : 0 + 0 ≤ 6 ∧ 0 ≤ 0 ∧
+        min 0 (min 0 (q - (k + 0 + 0) - 0)) ≤ min 0 (q - (k + 0 + 0) - 0) ∧
+        0 ≤ (if 0 = 9 ∨ 0 ≥ 10 then 1 else 0) ∧
+        min 0 (min 0 (q - (k + 0 + 0) - 0)) ≤ (if 0 ≥ 10 then 1 else 0) := by omega
+    simp only [htail, ↓reduceIte, hpref]
 
 theorem finishTwoStagesFast_eq (u q r : Nat) (U9 F9 : Nat → Nat)
     (hU : U9 = uniform u q 9) (hF : F9 = phase u q 9) :
@@ -1875,32 +1766,30 @@ theorem finishTwoStagesFast_eq (u q r : Nat) (U9 F9 : Nat → Nat)
       withStrict_eq forceNat forceNat_eq,
       withStrict_eq forceNat forceNat_eq,
       withStrict_eq forcePrefixBank forcePrefixBank_eq]
-    have hu9 : ∀ i < 32, (buildStrict forceNat U9 5 0 1).get i = U9 i :=
+    let u9B := buildStrict forceNat U9 5 0 1
+    let g10B := buildStrict forceNat g10 5 0 1
+    have hu9 : ∀ i < 32, u9B.get i = U9 i :=
       fun i hi => buildStrict_get0 forceNat forceNat_eq U9 5 i hi
     have hg10Bank : ∀ i < 32, (buildStrict forceNat
-        (fun k => if k ≤ q then broadAtFast u q 1 k (buildStrict forceNat U9 5 0 1)
-                  else broad u q 1 k (memo U9)) 5 0 1).get i = g10 i := by
+        (fun k => if k ≤ q then broadAtFast u q 1 k u9B else broad u q 1 k (memo U9)) 5 0 1).get i = g10 i := by
       intro i hi
       rw [buildStrict_get0 forceNat forceNat_eq _ 5 i hi]
       by_cases hik : i ≤ q
       · rw [if_pos hik]; exact broadAtFast_eq u q 1 i U9 _ (by omega) hik hu9
       · rw [if_neg hik]
     have hf10Eq : lookupF10 (buildF10Bank u q (memo U9) (memo F9)
-        (buildPlainTailBank (shape 1) (start u 1) q (buildStrict forceNat U9 5 0 1).get)
-        (buildStrict forceNat (fun kk => if kk ≤ q then fastRare u q 1 kk (buildStrict forceNat U9 5 0 1)
-          else rare u q 1 kk (memo U9)) 4 0 1)
+        (buildPlainTailBank (shape 1) (start u 1) q u9B.get)
+        (buildStrict forceNat (fun kk => if kk ≤ q then fastRare u q 1 kk u9B else rare u q 1 kk (memo U9)) 4 0 1)
         (buildPrefBanks (buildStageItems (shape 1) (start u 1)) 1 (shape 1) (start u 1) (memo F9)))
         f10 = memo f10 := by
-      funext v
-      rw [memo_eq]
-      unfold lookupF10 unfoldKey
+      funext v; rw [memo_eq]; unfold lookupF10 unfoldKey
       by_cases hv : v % 32 + v / 32 % 32 ≤ 10 ∧ v / 1024 % 32 = 0 ∧ v / 32768 % 32 = 0 ∧
           v / 1048576 % 2 = 0 ∧ v / 2097152 % 2 = 0 ∧ v / 4194304 % 2 = 0
       · rw [if_pos hv, buildF10Bank_get u q _ _ _ _ _ _ _ hv.1]
-        have hfw1 : firstWidth u (10 - 9) = u := by simp [firstWidth]
         have hf10v : f10 v = fastStep u q 1 (v % 32) (v / 32 % 32) 0 0 0 0 0 (memo U9) (memo F9) := by
           unfold f10 uncached fastAt unfoldKey
-          simp only [hfw1, canon_eq, hv.2.1, hv.2.2.1, hv.2.2.2.1, hv.2.2.2.2.1, hv.2.2.2.2.2]
+          simp only [show firstWidth u (10 - 9) = u by simp [firstWidth], canon_eq,
+            hv.2.1, hv.2.2.1, hv.2.2.2.1, hv.2.2.2.2.1, hv.2.2.2.2.2]
         rw [hf10v]
         exact fastStepWithBanks_eq u q 1 U9 F9 (by omega) (v % 32) (v / 32 % 32) 0 0 0 0 0
       · rw [if_neg hv]
@@ -1909,131 +1798,35 @@ theorem finishTwoStagesFast_eq (u q r : Nat) (U9 F9 : Nat → Nat)
     congr 2
     by_cases hk11 : k ≥ 11
     · rw [if_pos hk11, if_pos hk11]
-      congr 1
-      exact broadAtFast_eq u q 0 k g10 _ (by omega) (by omega) hg10Bank
+      exact congrArg merge (broadAtFast_eq u q 0 k g10 _ (by omega) (by omega) hg10Bank)
     · rw [if_neg hk11, if_neg hk11, memo_eq]
       have hf11k : f11 k = fastStep u q 0 k 0 0 0 0 0 0 (memo g10) (memo f10) := by
         unfold f11 uncached fastAt unfoldKey
-        have hfw0 : firstWidth u (10 - 10) = u := by simp [firstWidth]
-        have hk32 : k % 32 = k := Nat.mod_eq_of_lt (by omega)
-        have hd1 : k / 32 = 0 := Nat.div_eq_of_lt (by omega)
-        have hd2 : k / 1024 = 0 := Nat.div_eq_of_lt (by omega)
-        have hd3 : k / 32768 = 0 := Nat.div_eq_of_lt (by omega)
-        have hd4 : k / 1048576 = 0 := Nat.div_eq_of_lt (by omega)
-        have hd5 : k / 2097152 = 0 := Nat.div_eq_of_lt (by omega)
-        have hd6 : k / 4194304 = 0 := Nat.div_eq_of_lt (by omega)
-        simp only [hfw0, canon_eq, hk32, hd1, hd2, hd3, hd4, hd5, hd6, Nat.zero_mod]
+        simp only [show firstWidth u (10 - 10) = u by simp [firstWidth], canon_eq,
+          Nat.mod_eq_of_lt (by omega : k < 32), Nat.div_eq_of_lt (by omega : k < 32),
+          Nat.div_eq_of_lt (by omega : k < 1024), Nat.div_eq_of_lt (by omega : k < 32768),
+          Nat.div_eq_of_lt (by omega : k < 1048576), Nat.div_eq_of_lt (by omega : k < 2097152),
+          Nat.div_eq_of_lt (by omega : k < 4194304), Nat.zero_mod]
       rw [hf11k, hf10Eq]
-      -- Connect g10Bank.get to (buildStrict forceNat g10 5 0 1).get via hg10Bank
-      have hbank_eq : (buildStrict forceNat
-          (fun k => if k ≤ q then broadAtFast u q 1 k (buildStrict forceNat U9 5 0 1)
-                    else broad u q 1 k (memo U9)) 5 0 1) =
-          buildStrict forceNat g10 5 0 1 := by
-        have aux : ∀ d base stride, (∀ idx < 2 ^ d, base + stride * idx < 32) →
-            buildStrict forceNat (fun k => if k ≤ q then broadAtFast u q 1 k (buildStrict forceNat U9 5 0 1)
-              else broad u q 1 k (memo U9)) d base stride =
-            buildStrict forceNat g10 d base stride := by
-          intro d
-          induction d with
-          | zero =>
-            intro base stride hlt
-            simp only [buildStrict, strictLeaf_eq forceNat forceNat_eq]
-            congr 1
-            have hb : base < 32 := by simpa using hlt 0 (by decide)
-            by_cases hbq : base ≤ q
-            · rw [if_pos hbq]; exact broadAtFast_eq u q 1 base U9 _ (by omega) hbq hu9
-            · rw [if_neg hbq]
-          | succ d ih =>
-            intro base stride hlt
-            simp only [buildStrict, strictBit_eq forceNat forceNat_eq]
-            have hpow : 2 ^ (d + 1) = 2 * 2 ^ d := by rw [Nat.pow_succ, Nat.mul_comm]
-            congr 1
-            · exact ih base (2 * stride) fun idx hidx => by
-                have := hlt (2 * idx) (by omega)
-                rw [Nat.mul_assoc]
-                exact this
-            · exact ih (base + stride) (2 * stride) fun idx hidx => by
-                have := hlt (2 * idx + 1) (by omega)
-                have : base + stride + 2 * stride * idx = base + stride * (2 * idx + 1) := by
-                  rw [Nat.mul_add, Nat.mul_one, Nat.mul_comm 2 stride, Nat.mul_assoc]; omega
-                rw [this]
-                exact this
-        exact aux 5 0 1 fun idx hidx => by simpa using hidx
+      have hbank_eq : buildStrict forceNat
+          (fun k => if k ≤ q then broadAtFast u q 1 k u9B else broad u q 1 k (memo U9)) 5 0 1 = g10B :=
+        buildStrict_congr forceNat forceNat_eq _ g10 5 0 1 fun idx hidx => by
+          dsimp only; rw [Nat.zero_add, Nat.one_mul]
+          by_cases hbq : idx ≤ q
+          · rw [if_pos hbq]; exact broadAtFast_eq u q 1 idx U9 _ (by omega) hbq hu9
+          · rw [if_neg hbq]
       rw [hbank_eq]
-      have hrare0 : (buildStrict forceNat (fun kk => if kk ≤ q then
-            fastRare u q 0 kk (buildStrict forceNat g10 5 0 1)
-            else rare u q 0 kk (buildStrict forceNat g10 5 0 1).get) 4 0 1) =
-          buildStrict forceNat (fun kk => if kk ≤ q then
-            fastRare u q 0 kk (buildStrict forceNat g10 5 0 1)
-            else rare u q 0 kk (memo g10)) 4 0 1 := by
-        have aux : ∀ d base stride, (∀ idx < 2 ^ d, base + stride * idx < 16) →
-            buildStrict forceNat (fun kk => if kk ≤ q then
-              fastRare u q 0 kk (buildStrict forceNat g10 5 0 1)
-              else rare u q 0 kk (buildStrict forceNat g10 5 0 1).get) d base stride =
-            buildStrict forceNat (fun kk => if kk ≤ q then
-              fastRare u q 0 kk (buildStrict forceNat g10 5 0 1)
-              else rare u q 0 kk (memo g10)) d base stride := by
-          intro d
-          induction d with
-          | zero =>
-            intro base stride hlt
-            simp only [buildStrict, strictLeaf_eq forceNat forceNat_eq]
-            congr 1
-            by_cases hbq : base ≤ q
-            · rw [if_pos hbq, if_pos hbq]
-            · rw [if_neg hbq, if_neg hbq]
-              have hlt7 : q - base < 7 := by omega
-              simp [rare, hlt7]
-          | succ d ih =>
-            intro base stride hlt
-            simp only [buildStrict, strictBit_eq forceNat forceNat_eq]
-            have hpow : 2 ^ (d + 1) = 2 * 2 ^ d := by rw [Nat.pow_succ, Nat.mul_comm]
-            congr 1
-            · exact ih base (2 * stride) fun idx hidx => by
-                have := hlt (2 * idx) (by omega); rw [Nat.mul_assoc]; exact this
-            · exact ih (base + stride) (2 * stride) fun idx hidx => by
-                have := hlt (2 * idx + 1) (by omega)
-                have : base + stride + 2 * stride * idx = base + stride * (2 * idx + 1) := by
-                  rw [Nat.mul_add, Nat.mul_one, Nat.mul_comm 2 stride, Nat.mul_assoc]; omega
-                rw [this]; exact this
-        exact aux 4 0 1 fun idx hidx => by simpa using hidx
-      rw [hrare0]
-      have hfast0 := fastStepWithBanks_eq u q 0 g10 f10 (by omega) k 0 0 0 0 0
-      -- In fastStepWithBanks, U is only used when k > 10 or t0 > q, neither holds here!
-      have hU_unused : fastStepWithBanks u q 0 (buildStrict forceNat g10 5 0 1).get (memo f10)
-          (buildPlainTailBank (shape 0) (start u 0) q (buildStrict forceNat g10 5 0 1).get)
-          (buildStrict forceNat (fun kk => if kk ≤ q then
-            fastRare u q 0 kk (buildStrict forceNat g10 5 0 1)
-            else rare u q 0 kk (memo g10)) 4 0 1)
-          (buildPrefBanks (buildStageItems (shape 0) (start u 0)) 0 (shape 0) (start u 0) (memo f10))
-          k 0 0 0 0 0 =
-        fastStepWithBanks u q 0 (memo g10) (memo f10)
-          (buildPlainTailBank (shape 0) (start u 0) q (buildStrict forceNat g10 5 0 1).get)
-          (buildStrict forceNat (fun kk => if kk ≤ q then
-            fastRare u q 0 kk (buildStrict forceNat g10 5 0 1)
-            else rare u q 0 kk (memo g10)) 4 0 1)
-          (buildPrefBanks (buildStageItems (shape 0) (start u 0)) 0 (shape 0) (start u 0) (memo f10))
-          k 0 0 0 0 0 := by
-        unfold fastStepWithBanks
-        simp only [show k ≤ 10 by omega, ↓reduceIte]
-        congr 1; congr 1
-        refine total3_congr fun c hc => total3_congr fun a ha => ?_
-        have hs4 : start u 0 = 4 := rfl
-        have hc0 : c = 0 := by simp [hs4] at hc; omega
-        have ha0 : a = 0 := by simp [hs4] at ha; omega
-        subst hc0; subst ha0
-        by_cases hskip : fastPolyCoef (q - k - 0 - 0 - 0) 0 0 0 0 (num u 0) (den u 0) 0 0 = 0 ∨
-            blocked (start u 0) 0 0 = true
-        · simp [hskip]
-        · simp only [hskip, ↓reduceIte]
-          have htail : ¬ (k + 0 + 0 + 0 + min 0 (q - (k + 0 + 0) - 0) ≥ 11) := by omega
-          have hpref : 0 + 0 ≤ 6 ∧ 0 ≤ 0 ∧
-              min 0 (min 0 (q - (k + 0 + 0) - 0)) ≤ min 0 (q - (k + 0 + 0) - 0) ∧
-              0 ≤ (if 0 = 9 ∨ 0 ≥ 10 then 1 else 0) ∧
-              min 0 (min 0 (q - (k + 0 + 0) - 0)) ≤ (if 0 ≥ 10 then 1 else 0) := by omega
-          simp only [htail, ↓reduceIte, hpref]
-      rw [hU_unused]
-      exact hfast0
+      have hrare0 : buildStrict forceNat
+          (fun kk => if kk ≤ q then fastRare u q 0 kk g10B else rare u q 0 kk g10B.get) 4 0 1 =
+          buildStrict forceNat
+            (fun kk => if kk ≤ q then fastRare u q 0 kk g10B else rare u q 0 kk (memo g10)) 4 0 1 :=
+        buildStrict_congr forceNat forceNat_eq _ _ 4 0 1 fun idx hidx => by
+          dsimp only; rw [Nat.zero_add, Nat.one_mul]
+          by_cases hbq : idx ≤ q
+          · simp only [hbq, ↓reduceIte]
+          · simp only [hbq, ↓reduceIte, rare, show q - idx < 7 by omega]
+      rw [hrare0, fastStep0_U_irrel u q k (by omega) g10B.get (memo g10)]
+      exact fastStepWithBanks_eq u q 0 g10 f10 (by omega) k 0 0 0 0 0 0
 
 
 end CheckFast
