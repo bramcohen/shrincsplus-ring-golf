@@ -36,7 +36,7 @@ read of an unseen tree cell cannot be justified by cache_true alone.
 
 Take the key generation setup and use treeAt on the public key
 recomputed from the frame, with the pool basis coins. By key_eq
-and PoolReadout.coinsAt and secretAt this is the actual padded
+and PoolReadout.tapeAt and secretAt this is the actual padded
 tree. Apply Exposure.population to the simulated scan without
 conditioning on agreement. Any event witnessed by the corresponding
 first reads on the real session before disagreement inherits this
