@@ -9,34 +9,21 @@ set_option synthInstance.maxHeartbeats 250000
 set_option exponentiation.threshold 10000
 
 namespace Uniform2752.Reader.ConcretePopulation
-open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (castQ biasFactor)
-open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
-open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
-open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (RawTable Bank)
+open Finset ShrincsGolf
+open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (usable)
 open _root_.Alias29.U2752 (SignerLog legacy2752)
-open _root_.Uniform2752.Reader.Prep (Draw Tags)
+open _root_.Uniform2752.Reader.Prep (Draw)
 open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
 open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
 open _root_.Uniform2752.Reader.ForwardLeaves (forwardLeaves tagInputs2752)
-open _root_.Uniform2752.Reader.KernelMatch (rowBase oldEligible)
-open _root_.Uniform2752.Reader.ConcreteKernel
-  (DecodedKernel liftedMemberTab2752 liftedMove2752 tagRow_of_perm obsHead_of_perm
-   idle_of_perm rowCount_card_of_perm)
-open _root_.Uniform2752.Reader.MenuMaskStable
-  (replaceTableSlot columnLaw_of_fiber_shift liftedRoom_of_columnLaw)
-open _root_.Uniform2752.Reader.SourceObservation (gridTag)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PhysicalTag)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
-open scoped ENNReal Classical BigOperators
+open scoped Classical
 noncomputable section
 
 namespace ConcretePopulationSpec
@@ -59,25 +46,13 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
   (S : ConcretePopulationSpec a Q input sel panels)
 
 
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ind)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ind Run)
 open Short2755.Windows (floorQ)
 open LinkReadout
-open _root_.Alias29.U2752.Verifier.Leaf (Packet)
-open _root_.Alias29.U2752 (LeafAnswer)
 open _root_.Alias29.Images
 set_option synthInstance.maxSize 35000
-
-
-
 open Uniform2754.Compiler
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
-  (Run gridServiceP Nfree N0 N1 key)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (past first_ask)
-open _root_.Alias29.Contest (machinePrograms)
-open _root_.Alias29.U2752 (images2752)
-
-
-open Uniform2754.Menu.Transport.QueueSite Uniform2754.Menu.Transport.QueueSite.Layout
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (past)
 open Exposure
 
 def exteriorService (w : S.P.space (Q-6)) :=
