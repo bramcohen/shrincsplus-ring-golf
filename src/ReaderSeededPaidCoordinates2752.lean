@@ -10,6 +10,7 @@ open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
 open _root_.Alias29.U2754.Images (installationSeed request)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Isolated
   (focusedEntry focusedEntry_local focusedEntry_spec)
+open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (installedPinnedRoom)
 open _root_.Uniform2752.CountScreen (newCT)
 open _root_.Uniform2752.Reuse.Mask.LogRows (decisions)
 open _root_.Uniform2752.Reader.PaidCylinder
@@ -20,12 +21,13 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
   (Menu ordinaryZeros trialSites)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier (Var)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
-  (bank domain)
+  (bank domain sites)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source
   (RingBackground)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
   (DirectData OwnerInputs PaidDrawCoordinates SharedTestsAtDraw jointOwnerStartAt
-   jointOwnerStartAt_of_lt offerCarry sharedTests_of_paidCoordinates)
+   PointOwner Room directRows jointOwnerStartAt_of_lt offerCarry offerInputs orderedData
+   pinnedReads room_iff_of_columns sharedData sharedTests_of_paidCoordinates)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.BankHistory (acceptedAt)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Half)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -115,6 +117,29 @@ theorem seededSharedTests
     (seededPaidTable a Q input b₀) (seededPaidCoordinates a Q input b₀ desks d f menu)
     sites back inside
 
+theorem seededSharedRoom (point : PointOwner) :
+    letI := seededMemberTab a Q input
+    Room (directRows (sharedData input (seededPinnedData a Q input desks b₀ d menu) (pinnedReads f)
+      (bank a Q) Q (seededPaidTag a Q input b₀) (seededPaidAccepted a Q input)) (bank a Q))
+      Q (sites a Q) := by
+  letI := seededMemberTab a Q input
+  let data := seededPinnedData a Q input desks b₀ d menu
+  let owners := pinnedReads f
+  let shared := sharedData input data owners (bank a Q) Q
+    (seededPaidTag a Q input b₀) (seededPaidAccepted a Q input)
+  let ordered := orderedData data (offerInputs input owners)
+  have sameRoom := room_iff_of_columns Q (sites a Q)
+    (directRows shared (bank a Q)) (directRows ordered (bank a Q))
+    (fun _ _ _ => by
+      funext q
+      rfl)
+    (fun _ _ _ => by
+      funext q
+      rfl)
+  exact sameRoom.mpr ((installedPinnedRoom (a := a) (Q := Q) (input := input)
+    (sel := seededSelector a Q input) point menu (seededPosteriorData a Q input desks b₀ d) owners).1)
+
+#print axioms seededSharedRoom
 #print axioms seededPaidTag
 #print axioms seededPaidTag_selected
 #print axioms seededPaidAccepted
