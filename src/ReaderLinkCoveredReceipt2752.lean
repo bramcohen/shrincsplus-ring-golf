@@ -143,7 +143,7 @@ theorem covered_receipt {x : A5.Paid} {d u before caller : MachineState} {y : �
       S.coveredRecord w i j (seenMap (domain a Q) p L x.h qs) ∧
       ∀ f : Fin (leaves (layerNumber L).val), row x.p L = f.val →
         readTarget (treeRun x.h before L).1 = (b f).val % newCT (layerNumber L).val := by
-  obtain ⟨qs,b,_,ok,⟨s,z,n,m,pre,tr,room⟩,out⟩ :=
+  obtain ⟨qs,b,_,ok,⟨s,z,n,m,pre,tr,room⟩,_,out⟩ :=
     paid_record_with_trace (bank a Q) p L t c launch entry same carry tag hit
   refine ⟨qs,b,ok,?_,out⟩
   intro q ans present
