@@ -1,5 +1,8 @@
 import ReaderConcreteKernel2752
 import ReaderMeasureMask2752
+import ReaderFocusedFoot2752
+import ReaderPosteriorWeights2752
+import Uniform2752NoncePaidBase
 
 /-! Fiber counts for the shifted reader table. See ReaderPosteriorStatements2752. -/
 namespace Uniform2752.Reader.ConcreteKernel
@@ -73,6 +76,44 @@ theorem DecodedKernel.shifted_table_count [Nonempty S] (dk : DecodedKernel ker)
       simp only [marginal, Finset.sum_const, nsmul_eq_mul, Finset.card_univ,
         count, Nat.cast_mul]
       field_simp [positive] <;> ring
+
+
+open _root_.Alias29.Digest (Answer)
+open Short2755.Primary.RootGame.Counter92 (Salt)
+open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab)
+
+/-- Summing the existing seed-and-salt law over salts supplies the uniform
+seed marginal at the original table. -/
+theorem DecodedKernel.posterior_seed_card
+    {B S A K X : Type} [Fintype B] [Fintype S] [Fintype A] [Fintype K] [Fintype X]
+    [Nonempty S] [Nonempty A] [Nonempty K] [Nonempty X] {D : Finset Query}
+    (U : B → Tables D → S → Bool)
+    (dec : B → Tables D → S → BitVec 256 → Option Answer)
+    (words : B → Tables D → Salt × Message → BitVec 256)
+    (dk : DecodedKernel (fun b h (x : S × A × K × X × Option FibTab) =>
+      posteriorProductWt (U b h) (dec b h) (words b h) x))
+    (b : B) (h : Tables D) (y : S) :
+    (Fintype.card {s : Fin dk.N // (dk.dec b h s).1 = y} : ℚ) =
+      (dk.N : ℚ) / Fintype.card S := by
+  let fiber : {x : S × A × K × X × Option FibTab // x.1 = y} ≃
+      A × K × X × Option FibTab :=
+    { toFun := fun x => x.val.2
+      invFun := fun z => ⟨(y, z), rfl⟩
+      left_inv := by rintro ⟨⟨s, z⟩, rfl⟩; rfl
+      right_inv := fun _ => rfl }
+  let wt := posteriorProductWt (U b h) (dec b h) (words b h)
+  have mass : (∑ x : {x : S × A × K × X × Option FibTab // x.1 = y}, wt x.val) =
+      ∑ a : A, ∑ z : K × X × Option FibTab, wt (y, a, z) := by
+    rw [← Fintype.sum_prod_type]
+    exact Fintype.sum_equiv fiber _ _ (by rintro ⟨⟨s, z⟩, rfl⟩; rfl)
+  rw [dk.projected_count b h Prod.fst y]
+  change (dk.N : ℚ) * (∑ x : {x : S × A × K × X × Option FibTab // x.1 = y}, wt x.val) = _
+  rw [mass]
+  simp_rw [wt, posteriorProductWt_seed_salt_mass, Finset.sum_const, nsmul_eq_mul,
+    Finset.card_univ]
+  have hS : (Fintype.card S : ℚ) ≠ 0 := by positivity
+  have hA : (Fintype.card A : ℚ) ≠ 0 := by positivity
+  field_simp [hS, hA] <;> ring
 
 section RowFactors
 open _root_.Alias29.U2752
@@ -364,9 +405,76 @@ theorem same_prefixed_of_same (Q : ℕ) (F : J → Failures)
       oldEligible F T a D R (stripPrefix T a D Q R e).1 = l} = _
   rw [prefixed_base_factor, prefixed_base_factor, same]
 
+
+open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
+open Uniform2752.Reader.PaidCylinder (paidBase)
+open Uniform2752.Reader.Prep.Measure (Policy)
+open Uniform2752.Reader.Prep.Measure.Owner (zeroExit)
+open Uniform2752.Reader.FocusedOwner (E)
+open Uniform2752.Reader.FocusedFoot (focusedCalls focusedFoot focused_replace focusedFoot_same)
+open Uniform2752.Reuse.Mask.LogRows (Replacement decisions failure)
+
+def paidFootPolicy {D : Finset Query} (hb : Bank.book ⊆ D)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign) : Policy D :=
+  ⟨hb, paidBase hb input, zeroExit, focusedEntry input, fun _ => False⟩
+
+theorem paidFootPolicy_calls {D : Finset Query} (hb : Bank.book ⊆ D)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    let policy := paidFootPolicy hb input
+    focusedCalls E policy.retry policy.entry policy.calls = paidBase hb input := rfl
+
+/-- Agreement on the installed paid footprint preserves the failure mask and the footprint. -/
+theorem paid_replacement {D : Finset Query} (hb : Bank.book ⊆ D)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign) (x y : Tables D)
+    (same : ∀ d, focusedFoot (paidFootPolicy hb input) E x d → x d = y d) :
+    Replacement hb (paidBase hb input) x y ∧
+      focusedFoot (paidFootPolicy hb input) E x = focusedFoot (paidFootPolicy hb input) E y := by
+  have repl := focused_replace (paidFootPolicy hb input) E x y same
+  rw [paidFootPolicy_calls hb input] at repl
+  exact ⟨repl, focusedFoot_same (paidFootPolicy hb input) E x y same⟩
+
+theorem paid_failure_eq {D : Finset Query} (hb : Bank.book ⊆ D)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign) (x y : Tables D)
+    (same : ∀ d, focusedFoot (paidFootPolicy hb input) E x d → x d = y d)
+    (r r' : RawTable) (sk sk' : SecretKey) :
+    failure hb (paidBase hb input) (r, sk, x) =
+      failure hb (paidBase hb input) (r', sk', y) :=
+  (paid_replacement hb input x y same).1.same_failure r r' sk sk'
+
+/-- The constant paid-call tag wrappers and a uniformly decoded shift give
+the same eligibility count for each raw and coin base, at either bit. -/
+theorem paid_decoded_same [Nonempty S]
+    (D : Finset Query) (hb : Bank.book ⊆ D)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (sel : (forwardLeaves D hb (paidBase hb input)).2.2.LiveLeaf
+      (fun k => usable (failure hb (paidBase hb input) k)) → Draw)
+    (a : Adversary SignerLog.sub.sizes)
+    {kernel : RawTable → Tables D → X → ℚ} (dk : DecodedKernel kernel)
+    (seed : X → S) (shift : S → Equiv.Perm (Tables D))
+    (marginal : ∀ raw h y,
+      (Fintype.card {s : Fin dk.N // seed (dk.dec raw h s) = y} : ℚ) =
+        (dk.N : ℚ) / Fintype.card S)
+    (b : PosteriorBase a) (l : Bool) :
+    let C := paidBase hb input
+    let T := (tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
+      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel).T
+    Fintype.card {e : Rows T a D (Fin dk.N) //
+      rowBase T a D (Fin dk.N) e = b ∧ oldEligible (failure hb C) T a D (Fin dk.N) e = l} =
+    Fintype.card {e : Rows T a D (Fin dk.N) //
+      rowBase T a D (Fin dk.N) e = b ∧
+      decide (usable (decisions hb C
+        (shift (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1))) = l} := by
+  let C := paidBase hb input
+  let T := (tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
+    (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel).T
+  let good := fun h : Tables D => decide (usable (decisions hb C h))
+  exact (forward_old_base_card D hb C sel a (Fin dk.N) b l).trans
+    (fresh_decoded_base_card T a D dk seed shift good marginal b l).symm
+
 end RowFactors
 
 #print axioms DecodedKernel.projected_count
+#print axioms DecodedKernel.posterior_seed_card
 #print axioms DecodedKernel.shifted_table_count
 #print axioms old_base_factor
 #print axioms fresh_base_factor
@@ -376,5 +484,8 @@ end RowFactors
 #print axioms fresh_decoded_base_card
 #print axioms prefixed_base_factor
 #print axioms same_prefixed_of_same
+#print axioms paid_replacement
+#print axioms paid_failure_eq
+#print axioms paid_decoded_same
 end
 end Uniform2752.Reader.ConcreteKernel
