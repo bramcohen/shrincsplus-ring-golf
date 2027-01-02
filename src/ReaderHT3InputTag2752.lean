@@ -1179,6 +1179,89 @@ theorem wins_at_capped_visit {V : Type} {src : ReturnChoice.Source V}
   wins_of_active_capped_winner fit m i p (pre.issues active selected win) pre.bankHistory.past
     (selectPhys_some selected).1 win owner
 
+open Alias29.U2752.SignerLog.CapIssue (dispatch_banked)
+open Alias29.U2752.SignerLog.CapIssue.Writer (from_result live_cut)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (ScanB paidSplit)
+open Alias29.U2752.SignerLog.Scan (failedStage)
+open Alias29.U2752.LogCap.BootProof (Returned physicalBootGoal topAgreement)
+
+private theorem capped_prefix_of_signing_halt
+    (trial : Trial Empty) (m : Message) (pair : Node × Node)
+    (height : trial.P.h = 197) (token : trial.P.T = 75723)
+    {tree T : MachineState}
+    (top : evalWithAnswerFn trial.h (Top.root Top.scanFull trial.sk) = some pair)
+    (boot : Returned trial.sk m trial.h pair tree)
+    (run : Arrived (tailEntry trial.sk m) trial.h T) (halt : Halt im T)
+    {sig : Signature size}
+    (buf : readOutput SignerLog.sub.sizes SignerLog.sub.layout .sign T = sig)
+    (fuel : ℕ) {i j : ℕ} {fs : History Place} {s : MachineState}
+    (bound : i+fuel = 2^25) (arrive : Arrived (tailEntry trial.sk m) trial.h s)
+    (scan : ScanB (tailEntry trial.sk m) tree trial.h (mark pair) fs i j s)
+    (pre : CappedVisitPrefix trial m pair i j fs) :
+    ∃ (k l : ℕ) (history : History Place),
+      CappedVisitPrefix trial m pair k l history ∧ Active k l ∧
+        selectPhys (mark pair) history (answer (tailEntry trial.sk m) trial.h k) =
+          some (trial.place m sig) ∧
+        evalWithAnswerFn trial.h (visit trial.sk m (saltAt (tailEntry trial.sk m) trial.h k)
+          (answer (tailEntry trial.sk m) trial.h k) (trial.place m sig)) = Sum.inr () := by
+  induction fuel generalizing i j fs s with
+  | zero =>
+    have live := scan.1.live.2
+    omega
+  | succ n ih =>
+    have hi : i < 2^25 := by omega
+    obtain ⟨_,_,u,step,_,route⟩ := dispatch_banked scan
+    have here := arrive.scan scan.1 step
+    rcases route with ⟨miss,cut⟩ | ⟨p,selected,pay⟩
+    · exact ih (by omega) here (live_cut here run halt cut) (.skip pre scan.1.live miss)
+    change selectPhys (mark pair) fs (answer (tailEntry trial.sk m) trial.h i) = some p at selected
+    obtain ⟨_,_,start,front⟩ := boot.arrivedBank top
+    let x : Paid := ⟨trial.sk,m,trial.h,pair,tree,fs,i,j,s,u,p,top,boot,front,start,scan.1,selected,pay⟩
+    rcases paidSplit x scan.2 with ⟨row,t,failed,bad⟩ | ⟨v,t,offer⟩
+    · have receipt := failed
+      obtain ⟨path,back,zero,bank,_⟩ := failed
+      obtain ⟨e,again,cut⟩ := back.zero_banked Alias29.U2752.LogCap.installed bank zero
+      have atE := (here.trans path).trans again
+      have next := live_cut atE run halt cut
+      exact ih (i := i+1) (by omega) atE next
+        (.fail pre scan.1.live selected (failedStage row) bad
+          (fun q eq => ⟨x,row,t,rfl,rfl,rfl,rfl,here,receipt,bad,eq⟩))
+    · obtain ⟨_,_,_,_,salt⟩ := from_offer run halt (here.trans offer.arrived) offer.offer
+      rw [buf] at salt
+      have place := selectedPlace trial height token hi selected salt
+      exact ⟨i,j,fs,pre,scan.1.live,by simpa only [place] using selected,
+        by simpa only [place] using offer.visitSuccess⟩
+
+theorem wins_iff_capped_visit {V : Type} {src : ReturnChoice.Source V}
+    {D : Finset Query} {p : Place} :
+    src.Wins D p ↔
+      ∃ (trial : Trial Empty) (m : Message) (i j : ℕ) (fs : History Place),
+        src.Fits D trial ∧ src.menu.active p ∧ CappedVisitPrefix trial m src.pair i j fs ∧
+          Active i j ∧
+          selectPhys (mark src.pair) fs (answer (tailEntry trial.sk m) trial.h i) = some p ∧
+          evalWithAnswerFn trial.h (visit trial.sk m (saltAt (tailEntry trial.sk m) trial.h i)
+            (answer (tailEntry trial.sk m) trial.h i) p) = Sum.inr () := by
+  constructor
+  · rintro ⟨trial,m,sig,reached,place⟩
+    have fit := reached.fit
+    have height : trial.P.h = 197 := by rw [fit.1] <;> rfl
+    have token : trial.P.T = 75723 := by rw [fit.1] <;> rfl
+    have top := fit.2.2.2.1
+    obtain ⟨T,_,_,_,run,halt,buf,_,_⟩ := from_result physicalBootGoal reached.out
+    obtain ⟨tree,boot⟩ := (topAgreement trial.sk m trial.h src.pair top).returned
+    obtain ⟨arrive,scan,_,_⟩ := boot.arrivedBank top
+    obtain ⟨i,j,fs,pre,live,selected,win⟩ :=
+      capped_prefix_of_signing_halt trial m src.pair height token top boot run halt buf
+        (2^25) (i := 0) rfl arrive scan .start
+    have owner : src.menu.active p := by
+      rw [← place,← fit.2.1]
+      exact reached.kept
+    exact ⟨trial,m,i,j,fs,fit,owner,pre,live,by simpa only [place] using selected,
+      by simpa only [place] using win⟩
+  · rintro ⟨trial,m,i,j,fs,fit,owner,pre,live,selected,win⟩
+    exact wins_at_capped_visit fit pre live selected win owner
+
+#print axioms wins_iff_capped_visit
 #print axioms CappedVisitPrefix.bankHistory
 #print axioms CappedVisitPrefix.stopped_eq
 #print axioms CappedVisitPrefix.issues
