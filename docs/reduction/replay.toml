@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3Neon3RimReducedAudit2752]
+note = "Carbon3Neon3RimReducedAudit2752.md"
+lines = [
+  "AUDIT_B4C6422803_OK files=7 defs=572 eval_defs=572 hex_defs=0 raw_before=132420 raw_after=29989 raw_delta=-102431",
+  "AUDIT_FED2F94B24_OK files=15 defs=1144 eval_defs=932 hex_defs=212 dangling_r_refs=0 raw_before=259454 raw_after=64302 raw_delta=-195152",
+]
