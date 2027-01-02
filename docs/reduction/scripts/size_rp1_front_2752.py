@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path(__file__).parent))
 from size_rp1_closing_2752 import header_imports
 from size_signer_joint_2752 import ALT, CONTROL
+from size_provider_overlap_2752 import PROVIDERS
 
 PRIOR = "67b2aa14f06284452d3ff3cbed9b126e04490182"
 CERT = "c405ed2e7afccde9384fca29cbc6f64ece9d6d5d"
@@ -47,13 +48,27 @@ def repair(source):
 
 def overlay(base, paths, change, env):
     git("read-tree", base, env=env)
-    entries = []
-    for path in sorted(paths):
-        old = git("show", base + ":" + path).decode()
-        new = change(path, old)
-        if new != old:
-            oid = git("hash-object", "-w", "--stdin", data=new.encode()).decode().strip()
-            entries.append(f"100644 {oid}\t{path}\n")
+    changed = []
+    with TemporaryDirectory() as work:
+        names = []
+        with subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE,
+                              stdout=subprocess.PIPE) as proc:
+            for path in sorted(paths):
+                proc.stdin.write(f"{base}:{path}\n".encode())
+                proc.stdin.flush()
+                _, kind, length = proc.stdout.readline().split()
+                assert kind == b"blob"
+                old = proc.stdout.read(int(length)).decode()
+                assert proc.stdout.read(1) == b"\n"
+                new = change(path, old)
+                if new != old:
+                    target = Path(work) / str(len(changed))
+                    target.write_bytes(new.encode())
+                    names.append(str(target))
+                    changed.append(path)
+            proc.stdin.close()
+        ids = git("hash-object", "-w", "--no-filters", *names).decode().splitlines()
+    entries = [f"100644 {oid}\t{path}\n" for oid, path in zip(ids, changed, strict=True)]
     git("update-index", "--index-info", data="".join(entries).encode(), env=env)
     return git("write-tree", env=env).decode().strip(), len(entries)
 
@@ -110,12 +125,12 @@ def compare(base, front, proc):
         assert proc.stdout.read(1) == b"\n"
         return len(data), tuple(header_imports(data.decode()))
 
-    def reach(blobs, roots):
+    def reach(blobs, roots, blocked=()):
         todo = list(roots)
         result = {}
         while todo:
             m = todo.pop()
-            if m in blobs and m not in result:
+            if m in blobs and m not in blocked and m not in result:
                 result[m], deps = read(blobs[m])
                 todo.extend(deps)
         return result
@@ -132,12 +147,35 @@ def compare(base, front, proc):
         heavy = {m: blobs[m] for m in full if "Heavy" in m}
         assert "Uniform2752HeavyInputs2752" in heavy
         print("heavy", len(heavy), sum(full[m] for m in heavy))
-        return full, evaluator, heavy
+        cuts = {}
+        for mask in ("H", "LBKC", "HLBKC"):
+            blocked = {m for letter in mask for m in PROVIDERS[letter]}
+            assert blocked <= full.keys()
+            after = reach(blobs, CONTROL | ALT, blocked)
+            cuts[mask] = after
+            print(mask, "omit", len(full)-len(after), sum(full.values())-sum(after.values()),
+                  "live", *(int(m in after) for m in ("Uniform2752S1bCheckFast",
+                  "Uniform2752S1bEvalGen2752", "Uniform2752RetainedFrontSieveFast")))
+        return full, evaluator, heavy, cuts
 
-    a, x, h = measure(base)
-    b, y, k = measure(front)
+    a, x, h, c = measure(base)
+    b, y, k, d = measure(front)
     assert h == k
-    for name, before, after in (("full", a, b), ("evaluator", x, y)):
+    for mask in ("H", "HLBKC"):
+        prior = mask.removeprefix("H")
+        old = c[prior] if prior else a
+        new = d[prior] if prior else b
+        left = old.keys() - c[mask].keys()
+        right = new.keys() - d[mask].keys()
+        assert left <= right
+        print(mask, "marginal", len(left), sum(old[m] for m in left),
+              len(right), sum(new[m] for m in right))
+        more = right - left
+        print(mask, "additional", len(more), sum(new[m] for m in more),
+              "from evaluator", len(more & (x.keys()-y.keys())))
+    for name, before, after in (("full", a, b), ("evaluator", x, y),
+                                ("without-H", c["H"], d["H"]),
+                                ("without-five", c["HLBKC"], d["HLBKC"])):
         lost = before.keys() - after.keys()
         added = after.keys() - before.keys()
         print(name, len(before), sum(before.values()), len(after), sum(after.values()))

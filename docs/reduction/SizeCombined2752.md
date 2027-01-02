@@ -585,12 +585,15 @@ The checker counted entries in the emitted directory.
 | 0d45856518 owner sum, exactly 9016e1756c | 52,536,351 | 44,260,755 | 39,216,859 | 581 | 5,662,427 |
 | 6b701cfe52 Warm values | 52,537,661 | 44,261,969 | 39,216,876 | 581 | 5,662,444 |
 | 9e222c91ca low consumers | 52,536,412 | 44,261,540 | 39,215,816 | 581 | 5,661,384 |
+| d495f8e947 late charge | 52,536,063 | 44,262,002 | 39,215,946 | 581 | 5,661,514 |
 
 The two packages at 1775d3c2a0 and 13fc94fdb7 with the installed
 proof are byte-identical by `diff -qr`. The older Warm import
 saves no packed bytes. The Warm values split costs 17 B and
 the low consumer split saves 1,060 B, for a combined saving
-of 1,043 B beyond the owner sum.
+of 1,043 B beyond the owner sum. The subsequent late charge
+split adds 130 B on these roots, leaving a measured 646,844 B
+saving compared with the corrected control.
 
 Through the owner sum, savings are 838,881 B after declaration shaking,
 724,849 B at R1 and 645,931 B in the package. The latter
@@ -884,3 +887,26 @@ then 39,110,005 B in 578 entries. Its only checker error is size.
 This adds 12,037 B at R4, 7,300 B at R1 and 6,314 B packed
 relative to the control. The 58-file front diff and the
 248-file header experiment are separate comparisons.
+
+#### Conditional Heavy dependency comparison
+
+The same script also omits HeavyInputs2752 from the header
+graph, either alone or after removing the L, B, K and C roots
+listed in size_provider_overlap_2752. It reports the marginal
+loss of reachable modules and source bytes from omitting H in
+each case. The three live flags after each omission indicate
+S1bCheckFast, S1bEvalGen2752 and RetainedFrontSieveFast.
+
+| Other omissions | Before front, modules | Before front, B | After front, modules | After front, B |
+|---|---:|---:|---:|---:|
+| None | 438 | 1,657,562 | 1,081 | 3,957,752 |
+| L, B, K, C | 1,011 | 4,018,977 | 1,654 | 6,319,167 |
+
+Measured by header_imports, in both comparisons the extra 643
+modules total 2,300,190 B on the newer tree. All 643 are among
+the evaluator's lost imports. With H omitted the full source
+shrinks by 2,286,817 B after including the front changes.
+S1bCheckFast remains reachable before the split and drops out
+after it. Restoring an import of the old checker can restore its
+dependencies. This screen assumes no such imported replacements
+and prices neither their proofs nor the resulting packed graph.
