@@ -341,6 +341,79 @@ theorem stored_node_suffix (s : Tail) (t : Tri 1) (c : Fin (newCT 2))
 #print axioms stored_node_top
 #print axioms stored_node_suffix
 
+
+section RowAgreement
+attribute [local semireducible] layoutDeep
+variable (z : D → Ans)
+
+def RowAgreement (layer tree : ℕ) : Prop :=
+  ∀ f n,
+    paidLeafFirst hb input y layer tree f n = paidLeafFirst hb input z layer tree f n ∧
+    (∀ q, paidLeafFirst hb input y layer tree f n = some q →
+      ∃ d : D, d.val = q ∧ y d = z d) ∧
+    paidLeafNode hb input y layer tree f = paidLeafNode hb input z layer tree f
+
+theorem agree_top (d : Fin 412) (t : Tri 2) (c : Fin (newCT 3))
+    (r : PaidCell D (0,0,0,d) .ht2 → Option Ans) (b : Opp 2)
+    (tagY : (top hb (paidBase hb input)).tag hb d y = some (d,t,c))
+    (tagZ : (top hb (paidBase hb input)).tag hb d z = some (d,t,c))
+    (ok : paidHit (0,0,0,d) .ht2 t c r b)
+    (my : Cylinders.matchesBlock r (fun j => y j.val))
+    (mz : Cylinders.matchesBlock r (fun j => z j.val)) :
+    RowAgreement hb input y z 2 d.val := by
+  have ry : topRecord hb input y d = some (t,r,b) :=
+    (top hb (paidBase hb input)).chosenRecord_of_success hb (paidBase hb input).ht2 d y
+      tagY ok my
+  have rz : topRecord hb input z d = some (t,r,b) :=
+    (top hb (paidBase hb input)).chosenRecord_of_success hb (paidBase hb input).ht2 d z
+      tagZ ok mz
+  intro f n
+  refine ⟨?_,?_,?_⟩
+  · simp only [paidLeafFirst,if_true,dif_pos d.isLt,ry,rz]
+  · intro q hit
+    simp only [paidLeafFirst,if_true,dif_pos d.isLt,ry] at hit
+    obtain ⟨j,eq,x,hx⟩ := firstAt_support (R := (layoutDeep D).top) (a := d)
+      2 (0,0,0,d) t r b f n q hit
+    exact ⟨j.val,eq,(my j x hx).trans (mz j x hx).symm⟩
+  · simp only [paidLeafNode,if_true,dif_pos d.isLt,tagY,tagZ,Option.bind_some]
+    exact nodeAt_transfer (0,0,0,d) .ht2 t c (fun j => y j.val) (fun j => z j.val) f ok my
+      (fun j x h => (mz j x h).trans (my j x h).symm)
+
+#print axioms agree_top
+
+theorem agree_suffix (s : Tail) (t : Tri 1) (c : Fin (newCT 2))
+    (r : PaidCell D (0,0,s) .ht1 → Option Ans) (b : Opp 1)
+    (tagY : (suffix hb (paidBase hb input)).tag hb s y = some (s,t,c))
+    (tagZ : (suffix hb (paidBase hb input)).tag hb s z = some (s,t,c))
+    (ok : paidHit (0,0,s) .ht1 t c r b)
+    (my : Cylinders.matchesBlock r (fun j => y j.val))
+    (mz : Cylinders.matchesBlock r (fun j => z j.val)) :
+    RowAgreement hb input y z 1 (s.1.val + 512*s.2.val) := by
+  have ry : suffixRecord hb input y s = some (t,r,b) :=
+    (suffix hb (paidBase hb input)).chosenRecord_of_success hb (paidBase hb input).ht1 s y
+      tagY ok my
+  have rz : suffixRecord hb input z s = some (t,r,b) :=
+    (suffix hb (paidBase hb input)).chosenRecord_of_success hb (paidBase hb input).ht1 s z
+      tagZ ok mz
+  have small : s.1.val + 512*s.2.val < 512*412 := by omega
+  have inverse : suffixAt _ small = s := by
+    apply Prod.ext <;> apply Fin.ext <;> simp only [suffixAt] <;> omega
+  intro f n
+  refine ⟨?_,?_,?_⟩
+  · simp only [paidLeafFirst,show (1 : ℕ) ≠ 2 by decide,if_false,if_true,dif_pos small,inverse,ry,rz]
+  · intro q hit
+    simp only [paidLeafFirst,show (1 : ℕ) ≠ 2 by decide,if_false,if_true,dif_pos small,inverse,ry] at hit
+    obtain ⟨j,eq,x,hx⟩ := firstAt_support (R := (layoutDeep D).suffix) (a := s)
+      1 (0,0,s) t r b f n q hit
+    exact ⟨j.val,eq,(my j x hx).trans (mz j x hx).symm⟩
+  · simp only [paidLeafNode,show (1 : ℕ) ≠ 2 by decide,if_false,if_true,dif_pos small,inverse,tagY,tagZ,Option.bind_some]
+    exact nodeAt_transfer (0,0,s) .ht1 t c (fun j => y j.val) (fun j => z j.val) f ok my
+      (fun j x h => (mz j x h).trans (my j x h).symm)
+
+#print axioms agree_suffix
+
+end RowAgreement
+
 theorem leaf_node_of_low (l : Fin 4) (w : BitVec 256) (value : Fin (2 ^ 128))
     (low : (LeafAnswer.node l w).toNat % 2 ^ 128 = value.val) :
     BitVec.ofNat 129 value.val = LeafAnswer.node l w := by
