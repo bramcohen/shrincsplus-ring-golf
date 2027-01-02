@@ -41,6 +41,8 @@ theorem shared_owner_start_or_stop {D : Finset Query} (sk : SecretKey)
   by_cases zero : s.val = 0
   · have candidate := shared_prefix_hit sk top m i tree0 mark0 j s live
     have prefix : hitAt sk tree mark s i j.val x t := by
+      have t0 : t = e 0 g := by simp only [t, zero]
+      rw [t0]
       change hitAt sk tree mark s i j.val x (prefTime sk tree mark s i x)
       unfold prefTime
       rw [live]
