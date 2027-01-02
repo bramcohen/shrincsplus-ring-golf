@@ -46,7 +46,7 @@ theorem trE_spec (s : MachineState) (hpc : s.pc = m.base + 0x88#64) :
   refine ⟨_, symRun_reloc b34 rfl (CodeAt_sub (code m) 34 6 (by decide)) s hpc ?_,
     bv_reloc_off _ _ _ _ (by simp [b34.res, E.eval]), SymState.regsPreserved rfl s _, SymState.memEq_of_nil rfl s _, ?_, ?_, ?_, ?_⟩
   · simp only [Result.obligs, b34.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval]
-    first | (repeat' with_reducible apply And.intro; all_goals first | exact True.intro | (apply accessValid_of_nat <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega) | (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)) | decide
+    first | ((repeat' with_reducible apply And.intro); all_goals first | exact True.intro | (apply accessValid_of_nat <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega) | (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)) | decide
   all_goals
     simp only [SymState.toState_getReg, b34.res, RegFile.get, E.eval, BinOp.eval]
     try (first | rfl | decide)
@@ -60,7 +60,7 @@ theorem trG_spec (s : MachineState) (hpc : s.pc = m.base + 0xa8#64) (h : TreeReg
   refine ⟨_, symRun_reloc b42 rfl (CodeAt_sub (code m) 42 1 (by decide)) s hpc ?_,
     bv_reloc_off _ _ _ _ (by simp [b42.res, E.eval]), SymState.regsPreserved rfl s _, SymState.memEq_of_nil rfl s _, ?_⟩
   · simp only [Result.obligs, b42.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, h.r21]
-    (repeat' with_reducible apply And.intro; all_goals first | exact True.intro | (apply accessValid_of_nat <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega) | (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega))
+    ((repeat' with_reducible apply And.intro); all_goals first | exact True.intro | (apply accessValid_of_nat <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega) | (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega))
   · simp only [SymState.toState_getReg, b42.res, RegFile.get, E.eval, BinOp.eval, h.r21, hm.m112]
 
 end
