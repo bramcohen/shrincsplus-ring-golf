@@ -19,7 +19,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 22000
 
-private theorem returnPrefix {h : Hash} {cut : MachineState → Prop}
+theorem returnPrefix {h : Hash} {cut : MachineState → Prop}
     {s t : MachineState} {n : Nat} {qs : List Query}
     (live : LivePath SignerLog.image h s t n)
     (pref : Prefix SignerLog.image h cut s t n)
@@ -78,8 +78,8 @@ private theorem top_exit_packed (sk : SecretKey) (m : Message) (h : Hash)
     obtain ⟨back, span⟩ := BootProof.top_of_front out.pc chosen kept
     exact BootProof.packed_of_top_back back (fun _ => ⟨same, e, span⟩)
 
-/-- The stopped signer path retains every top-tree query in order, including on a miss. -/
-theorem top_call_trace_with_boot (sk : SecretKey) (m : Message) (h : Hash) :
+/-- The stopped top trace with the selected pair and boot span on a hit. -/
+theorem top_call_trace_data (sk : SecretKey) (m : Message) (h : Hash) :
     let z := initialState SignerLog.sub .sign (sk, m)
     ∃ (t : MachineState) (n : Nat), t.pc = 0x1010 ∧
       t = (evalWithAnswerFn h (BootProof.topCall sk m)).1 ∧
@@ -87,7 +87,7 @@ theorem top_call_trace_with_boot (sk : SecretKey) (m : Message) (h : Hash) :
       Path h topCut (Signer.Entry.treeState z) t n (calls h (topTree sk)) ∧
       (evalWithAnswerFn h (topTree sk) = none → t.getReg .x10 = 0) ∧
       (∀ p, evalWithAnswerFn h (topTree sk) = some p →
-        t.getReg .x10 ≠ 0 ∧
+        t.getReg .x10 ≠ 0 ∧ Signer.Scan.chosenPair t = p ∧ BootSpan z t ∧
           ∃ u k, TracePrefix h topCut (t.setPC 0x1018) u k [SaltWire.seed z]) ∧
       PackedTopBack z t
         (match evalWithAnswerFn h (topTree sk) with
@@ -114,7 +114,28 @@ theorem top_call_trace_with_boot (sk : SecretKey) (m : Message) (h : Hash) :
   obtain ⟨_, _, log, words⟩ := back.hit hit
   obtain ⟨u, k, _, _, trace, _, _⟩ :=
     BootProof.from_choice (input := (sk, m)) h chosen identity log words span
-  exact ⟨hit, u, k + 3619, trace⟩
+  exact ⟨hit, identity, span, u, k + 3619, trace⟩
+
+/-- The stopped signer path retains every top-tree query in order, including on a miss. -/
+theorem top_call_trace_with_boot (sk : SecretKey) (m : Message) (h : Hash) :
+    let z := initialState SignerLog.sub .sign (sk, m)
+    ∃ (t : MachineState) (n : Nat), t.pc = 0x1010 ∧
+      t = (evalWithAnswerFn h (BootProof.topCall sk m)).1 ∧
+      calls h (BootProof.topCall sk m) = calls h (topTree sk) ∧
+      Path h topCut (Signer.Entry.treeState z) t n (calls h (topTree sk)) ∧
+      (evalWithAnswerFn h (topTree sk) = none → t.getReg .x10 = 0) ∧
+      (∀ p, evalWithAnswerFn h (topTree sk) = some p →
+        t.getReg .x10 ≠ 0 ∧
+          ∃ u k, TracePrefix h topCut (t.setPC 0x1018) u k [SaltWire.seed z]) ∧
+      PackedTopBack z t
+        (match evalWithAnswerFn h (topTree sk) with
+         | some p => Signer.TopTokens.mark p
+         | none => fun _ => 0) t := by
+  obtain ⟨t, n, pc, same, callsEq, path, miss, success, packed⟩ := top_call_trace_data sk m h
+  refine ⟨t, n, pc, same, callsEq, path, miss, ?_, packed⟩
+  intro p picked
+  obtain ⟨hit, _, _, seedTrace⟩ := success p picked
+  exact ⟨hit, seedTrace⟩
 
 theorem top_call_trace (sk : SecretKey) (m : Message) (h : Hash) :
     let z := initialState SignerLog.sub .sign (sk, m)
@@ -156,6 +177,7 @@ theorem keyed_top_packed (sk : SecretKey) {D : Finset Query} (x : Sample D) :
 #print axioms keyed_top_packed
 #print axioms returnPrefix
 #print axioms walk_fuel
+#print axioms top_call_trace_data
 #print axioms top_call_trace_with_boot
 #print axioms top_call_trace
 #print axioms topCall_calls_eq
