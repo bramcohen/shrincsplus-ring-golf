@@ -167,3 +167,28 @@ gives the same conclusion. Thus the earlier normalized endpoint
 and Direct background block identities hold for spliced Y as
 stated. This aligns the table used by both tests with the one
 used to construct the enriched tag.
+
+## Specialization to a seeded member and its selected tag
+
+The lifted matching permutation preserves the raw field by
+liftedPerm2752_raw, and stripPrefix preserves that projection by
+definition. Therefore the raw input of movedRow u is the raw
+ticket of u. MemberTab for the seeded member is the table of
+that moved row. If the row proposes b, TagEvent identifies the
+raw ticket, decoded seed and rowSpliced with the fields of
+tagData b. Consequently its target is the normalized and spliced
+table at the raw ticket and ordinary member table, using the
+seed stored in the tag. The discarded dummy is the row's decoded
+message assignment. All of the shared-draw word fields above
+can be supplied after this one equality.
+
+For the upper endpoint fields, the three treeNumber formulas
+are bounded by treesL at their own layer. At HT2 the tree is
+the top index below 412. At HT1 the tree is c + 512*d with
+c < 512 and d < 412. At HT0 the tree is b + 1024*(c+512*d)
+with b < 992 and the same suffix bound. These are exactly the
+three bounds in the builder replay, and use only the place,
+not a separate witness of reaching the builder. Use this to
+instantiate normalizedSpliced_endpoint for each lower layer;
+the HT3 endpoint uses tree zero and the column simplifies to
+19 plus its slot.
