@@ -29,3 +29,41 @@ inside `n < Gather.size M` and `h ≤ M.l`. Outside this window the
 tail filters have no entering index matching `n`, so their sums vanish.
 The finite in-window fee comparisons remain open. This mode argument
 does not claim `LedgerTests jointLedgers` or a closed security certificate.
+
+## Per-occurrence tail normalization for the remaining comparison
+
+Fix an active tail summand with entering count `c_in`, arrival count `m`,
+exit count `c_out`, and the canonical `M` and `T`. Put `Q,L` equal to
+`tailMaskCounts M b T.support T.force c_in m c_out`, `P` equal to
+`M.sites.foldl max 0 - Dated.mk.u * min c_in T.k`, and `C` equal to the
+slot-fee product `matrixCap M`. The actual summand in `rawTailStep` is
+`Q*C*P^m/tailStepDen` on the quiet side and the analogous `L` term on
+the loud side. Its external scale is
+
+`Boundary.scale (b+1) c_out / Boundary.scale b c_in`
+`= 16^(c_out-T.l) / 16^(c_in-T.k)`.
+
+The already written `tailStepDen_scaled` identifies
+`tailStepDen * 16^(c_in-T.k)` with
+`D * (2^88)^4`, where
+`D = radix b^(c_in+m+forced+1) * tailDiv coreK T c_in m forced`.
+The book transport makes `radix (bookOf b) = radix b`.
+Since `foldDen = coreK.mass * (2^88)^4`, rational cancellation shows
+that the scaled two-color summand is exactly `Dated.tailCharge foldDen
+D coreK.mass (16^(c_out-T.l)) (Q*C*P^m) (L*C*P^m)`.
+These are exact algebraic identities. The equality of the two count
+presentations and their aggregation are still Lean gaps.
+
+For `Dated.tailFits`, use mask price `C*P^m` on allowed masks and zero
+on forbidden masks. The allowed test is `required M = 0` or the mask
+index has a nonzero bitwise intersection with `required M`. Route all
+allowed masks to quiet when `M.last`; otherwise route precisely mask
+`required M` to quiet and the others to loud. The required count
+identity is that `Exact.sideSum` with these choices equals `Q*C*P^m`
+and `L*C*P^m`. `blockAtoms_at_block` supplies the physical rank
+population, and `tailMaskCounts_sum_le` already bounds the total
+unpriced count by the exact tail coefficient. The remaining
+per-occurrence `Fits` proof must also align `occurrencesRows` with
+`M.tail`, prove the core-row fee decomposition, and sum both kinds of
+rows through `Dated.crossOccurrences`. These are named open obligations,
+not a completed `RawPaid` proof.
