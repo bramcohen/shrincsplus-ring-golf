@@ -267,3 +267,16 @@ same joint start. Equality of the higher propositions follows
 by existential congruence over x, and the two observed calls
 then agree. This produces every field of ReceiptAgreement for
 the same pinned data as the paid draw coordinates.
+
+## Issued evidence on the common catalog
+
+Specialize issuedEvidence_of_sharedTests to seededPinnedData,
+seededPaidTag and seededPaidAccepted. The site, background table
+and trial-domain premises are those of the same installed draw.
+PopulationScope.messages supplies the message coverage.
+seededSharedTests supplies the prefix tests, and
+seededSharedKeyBytes supplies equality of reached receipts at
+a common issued key. Thus IssuedEvidence holds for the direct
+rows of sharedData at these arguments. It is a statement about
+that exact catalog and accepted set, so using it for a different
+population still requires a comparison of the row constructions.
