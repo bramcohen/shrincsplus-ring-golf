@@ -4,6 +4,14 @@
 [RetainRearBridge2752]
 note = "RetainRearBridge2752.md"
 lines = ["60 height/radius entries, 1020 padding checks, 1656 invoices"]
+
+[shared_payloads_2752]
+note = "SharedPayloads2752.md"
+needs = ["git"]
+commits = ["dd59349ef4b655f73d1dc12736acd291f0cee5bd", "7ef50ea66b5ac3973b73333dbfe71e46e1a0d645"]
+line_count = 10
+sha256 = "122b66e1734b0cd0b916e7faba6b5de071b39d96be3568c989d7e7db793e6b45"
+
 [RetainedFrontSieve2752]
 note = "RetainedFrontSieve2752.md"
 missing = "the per-rate and case modules are not yet all in src"
