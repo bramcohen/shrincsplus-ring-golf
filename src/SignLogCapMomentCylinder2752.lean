@@ -1052,6 +1052,64 @@ theorem post_setup_subcylinders {m : Message}
   post_setup_subcylinders_of_prefix s sk hcov tStart tEntry tEnd setup_s htEntry_ge htEnd_ge hsetup_le
     (fun g₁ g₂ h₁ h₂ hprefix => hstop_entry g₁ g₂ h₁ h₂ (hprefix _ le_rfl)) hg₁
 
+/-- The realized entry observations give a disjoint finite partition of the base cylinder. -/
+theorem post_setup_partition_of_prefix {m : Message}
+    {S₀ : Finset D} {v₀ : S₀ → BitVec 256}
+    (hcov : ∀ n g, n ≤ CYCLE_LIMIT → ∀ q ∈ readBefore s sk m n g, q ∈ D)
+    (tStart tEntry tEnd : (D → BitVec 256) → Fin (CYCLE_LIMIT + 1))
+    (setup_s : ℕ)
+    (htEntry_ge : ∀ g, Cyl S₀ v₀ g → (tStart g).val ≤ (tEntry g).val)
+    (htEnd_ge : ∀ g, Cyl S₀ v₀ g → (tEntry g).val ≤ (tEnd g).val)
+    (hsetup_le : ∀ g, Cyl S₀ v₀ g →
+      runBlocks s sk (m, g) (tEntry g).val - runBlocks s sk (m, g) (tStart g).val ≤ setup_s)
+    (hstop_entry : ∀ g₁ g₂, Cyl S₀ v₀ g₁ → Cyl S₀ v₀ g₂ →
+      (∀ k ≤ (tEntry g₁).val, runAt s sk (m, g₁) k = runAt s sk (m, g₂) k) →
+      tEntry g₂ = tEntry g₁) :
+    let observe (g : D → BitVec 256) :=
+      (tEntry g, transcriptBefore s sk m (tEntry g).val g)
+    let Entry := {a : Fin (CYCLE_LIMIT + 1) × Tr D // ∃ g, Cyl S₀ v₀ g ∧ observe g = a}
+    ∃ (sites : Entry → Finset D) (values : ∀ a, sites a → BitVec 256)
+      (entryState : Entry → MachineState),
+      (∀ a g, Cyl (sites a) (values a) g ↔ Cyl S₀ v₀ g ∧ observe g = a.val) ∧
+      (∀ g, Cyl S₀ v₀ g ↔ ∃ a, Cyl (sites a) (values a) g) ∧
+      (∀ a b g, Cyl (sites a) (values a) g → Cyl (sites b) (values b) g → a = b) ∧
+      (∀ a g, Cyl (sites a) (values a) g →
+        runState s sk (m, g) (tEntry g).val = entryState a ∧
+        runBlocks s sk (m, g) (tEnd g).val - runBlocks s sk (m, g) (tStart g).val ≤
+          setup_s + (runBlocks s sk (m, g) (tEnd g).val - runBlocks s sk (m, g) (tEntry g).val)) := by
+  intro observe Entry
+  let rep (a : Entry) : D → BitVec 256 := Classical.choose a.property
+  have repObs (a : Entry) : Cyl S₀ v₀ (rep a) ∧ observe (rep a) = a.val :=
+    Classical.choose_spec a.property
+  let sites (a : Entry) := S₀ ∪ domTr a.val.2
+  let values (a : Entry) (q : sites a) := rep a q.val
+  let entryState (a : Entry) := runState s sk (m, rep a) (tEntry (rep a)).val
+  have slice (a : Entry) :=
+    post_setup_subcylinders_of_prefix s sk hcov tStart tEntry tEnd setup_s
+      htEntry_ge htEnd_ge hsetup_le hstop_entry
+      (g₁ := rep a) (n_entry := a.val.1) (tr_setup := a.val.2)
+      ⟨(repObs a).1, congrArg Prod.fst (repObs a).2, congrArg Prod.snd (repObs a).2⟩
+  have identifies (a : Entry) (g : D → BitVec 256) :
+      Cyl (sites a) (values a) g ↔ Cyl S₀ v₀ g ∧ observe g = a.val := by
+    constructor
+    · intro same
+      obtain ⟨base, time, trace⟩ := ((slice a).1 g).mpr same
+      exact ⟨base, Prod.ext time trace⟩
+    · rintro ⟨base, eq⟩
+      exact ((slice a).1 g).mp ⟨base, congrArg Prod.fst eq, congrArg Prod.snd eq⟩
+  refine ⟨sites, values, entryState, identifies, ?_, ?_, ?_⟩
+  · intro g
+    constructor
+    · intro base
+      let a : Entry := ⟨observe g, ⟨g, base, rfl⟩⟩
+      exact ⟨a, (identifies a g).mpr ⟨base, rfl⟩⟩
+    · rintro ⟨a, same⟩
+      exact ((identifies a g).mp same).1
+  · intro a b g ha hb
+    exact Subtype.ext (((identifies a g).mp ha).2.symm.trans ((identifies b g).mp hb).2)
+  · intro a g same
+    exact (slice a).2 g same
+
 /-! ## 3. Site-indexed adaptive exchange bijection `ordinalCoupleEquiv` -/
 
 /-- State of the `T`-step adaptive exchange loop. -/
@@ -1348,6 +1406,7 @@ theorem expect_ordinal_coupled_le {Q I : Type}
 #print axioms stage3_slice_is_cylinder
 #print axioms post_setup_subcylinders_of_prefix
 #print axioms post_setup_subcylinders
+#print axioms post_setup_partition_of_prefix
 #print axioms ordinalCouple_active_eq
 #print axioms ordinalUncouple_ordinalCouple
 #print axioms ordinalCoupleEquiv
