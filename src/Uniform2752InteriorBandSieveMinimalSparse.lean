@@ -157,24 +157,25 @@ scoped instance (priority := high) natToExpr : ToExpr Nat where
   toExpr n := mkRawNatLit n
 end FastLit
 
-def unpackMinimalAll (metaBytes valBytes : Array Nat) : List (List (Nat × Nat)) := Id.run do
-  let mut mp := 0
-  let mut vp := 0
-  let mut out : Array (List (Nat × Nat)) := #[]
-  for _ in [:21] do
-    let n := metaBytes.getD mp 0 + 256 * metaBytes.getD (mp + 1) 0
-    mp := mp + 2
-    let mut pairs : Array (Nat × Nat) := Array.mkEmpty n
-    for _ in [:n] do
-      let k := metaBytes.getD mp 0 + 256 * metaBytes.getD (mp + 1) 0
-      let vl := metaBytes.getD (mp + 2) 0
-      mp := mp + 3
-      let mut v := 0
-      for j in [:vl] do
-        v := v + (valBytes.getD (vp + j) 0 <<< (8 * j))
-      vp := vp + vl
-      pairs := pairs.push (k, v)
-    out := out.push pairs.toList
-  return out.toList
+/-- Unpack a `FW`-bit-packed `Nat` into strictly decreasing `(idx, count)` pairs. -/
+def unpackMinimalNat (n : Nat) : List (Nat × Nat) :=
+  let mask := 2 ^ FW - 1
+  let rec go (cur idx : Nat) (acc : List (Nat × Nat)) : List (Nat × Nat) :=
+    if h : cur = 0 then acc
+    else
+      let v := cur &&& mask
+      let acc' := if v == 0 then acc else (idx, v) :: acc
+      go (cur >>> FW) (idx + 1) acc'
+  termination_by cur
+  decreasing_by
+    simp only [Nat.shiftRight_eq_div_pow, FW]
+    exact Nat.div_lt_self (Nat.pos_of_ne_zero h) (by decide)
+  go n 0 []
+
+/-- Build all 21 sparse tables `(a1 ∈ 0..6, e ∈ 0..2)` directly from `rootTri z1 a1` for `eval%`. -/
+def buildMinimalAll (z1 : Nat) : List (List (Nat × Nat)) :=
+  (List.range 7).flatMap fun a1 =>
+    let tri := rootTri z1 a1
+    (List.range 3).map fun e => unpackMinimalNat (pick e tri)
 
 end Uniform2752InteriorBandSieveMinimalSparse
