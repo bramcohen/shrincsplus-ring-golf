@@ -73,6 +73,65 @@ theorem shared_owner_joint_price_at_width {X Y : Type}
         (stageBadQ 0 : ℝ) (stageFailQ 0 : ℝ)
         le_rfl zero_le_one positive ordinary major bad fail
 
+/-- Sum the joint estimates over the actual selected Owner widths. -/
+theorem shared_owner_joint_fiber_prices {X Y : Type}
+    [Fintype X] [Fintype Y] [Nonempty Y]
+    (width : X → Width) (E pass : X → Prop) (cost : X → ℕ)
+    (input : ∀ w, SharedOwnerJointFiberInputs w
+      (fun x => E x ∧ width x = w) pass cost (Y := Y)) :
+    ((𝔼 x : X, if E x ∧ pass x then blockRate BUDGET_SIGN ^ cost x else 0) ≤
+      sharedWidthCap * (ownerCoeffA0Q : ℝ) *
+        (𝔼 x : X, if E x then (1 : ℝ) else 0)) ∧
+    ((𝔼 x : X, if E x ∧ ¬ pass x then blockRate BUDGET_SIGN ^ cost x else 0) ≤
+      sharedWidthCap * (ownerCoeffF0Q : ℝ) *
+        (𝔼 x : X, if E x then (1 : ℝ) else 0)) := by
+  letI : Fintype Width := instFintypeWidth
+  have aggregate (P : X → Prop) (M : ℝ)
+      (localBound : ∀ w,
+        (𝔼 x : X, if (E x ∧ width x = w) ∧ P x then
+          blockRate BUDGET_SIGN ^ cost x else 0) ≤
+          M * (𝔼 x : X, if E x ∧ width x = w then (1 : ℝ) else 0)) :
+      (𝔼 x : X, if E x ∧ P x then blockRate BUDGET_SIGN ^ cost x else 0) ≤
+        M * (𝔼 x : X, if E x then (1 : ℝ) else 0) := by
+    rw [mul_comm M]
+    apply expect_le_of_fibers width
+    intro w
+    have charge :
+        (𝔼 x : X, if width x = w then
+          (if E x ∧ P x then blockRate BUDGET_SIGN ^ cost x else 0) else 0) =
+        (𝔼 x : X, if (E x ∧ width x = w) ∧ P x then
+          blockRate BUDGET_SIGN ^ cost x else 0) := by
+      refine Finset.expect_congr rfl fun x _ => ?_
+      by_cases eq : width x = w <;> simp [eq]
+    have mass :
+        (𝔼 x : X, if width x = w then (if E x then (1 : ℝ) else 0) else 0) =
+        (𝔼 x : X, if E x ∧ width x = w then (1 : ℝ) else 0) := by
+      refine Finset.expect_congr rfl fun x _ => ?_
+      by_cases eq : width x = w <;> simp [eq]
+    rw [charge, mass, mul_comm _ M]
+    exact localBound w
+  have passNonneg : (0 : ℝ) ≤ (ownerCoeffA0Q : ℝ) := by
+    exact_mod_cast (show (0 : ℚ) ≤ ownerCoeffA0Q by decide +kernel)
+  have failNonneg : (0 : ℝ) ≤ (ownerCoeffF0Q : ℝ) := by
+    exact_mod_cast (show (0 : ℚ) ≤ ownerCoeffF0Q by decide +kernel)
+  have massNonneg (w : Width) :
+      0 ≤ 𝔼 x : X, if E x ∧ width x = w then (1 : ℝ) else 0 :=
+    Finset.expect_nonneg fun x _ => by split_ifs <;> norm_num
+  constructor
+  · apply aggregate
+    intro w
+    exact (shared_owner_joint_price_at_width w _ pass cost (input w)).1.trans
+      (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (zWidth_le_sharedWidthCap w) passNonneg)
+        (massNonneg w))
+  · apply aggregate
+    intro w
+    exact (shared_owner_joint_price_at_width w _ pass cost (input w)).2.trans
+      (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (zWidth_le_sharedWidthCap w) failNonneg)
+        (massNonneg w))
+
 #print axioms shared_owner_joint_price_at_width
+#print axioms shared_owner_joint_fiber_prices
 end
 end Alias29.U2752.LogCap.Price
