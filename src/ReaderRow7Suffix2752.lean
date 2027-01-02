@@ -4,9 +4,7 @@ import ReaderInstalledSuffixBill2752
 
 Transcribes the row-7 priced-desk reduction (`docs/reduction/ReaderDeskCases2752.md` #602,
 `docs/reduction/ReaderSuffixBillAudit2752.md` §3.1) into `PhysicalTag.covers` and
-`ReaderInstalledSuffixBill2752.remainingReaderHypotheses_of_winner`, discharging all four
-`R.13.3` suffix obligations (`h_usable_tag`, `h_η_off`, `h_suffix_fee`, `h_suffix_hit`)
-while preserving `LiveFees.installedFee` and `LiveFees.installed_budget` unchanged:
+`ReaderInstalledSuffixBill2752.remainingReaderHypotheses_of_winner`, reducing the suffix fee and hit obligations to a step count and visible marking:
 
 1. `liveKind_fee_le_floorQ` & `rowFee_r6Row_le_card_floorQ`: every classified `LiveKind`
    step has `(actionTable2752 k.row).k = 1` and `(actionTable2752 k.row).fee ≤ floorQ`, so
@@ -15,9 +13,7 @@ while preserving `LiveFees.installedFee` and `LiveFees.installed_budget` unchang
    every suffix step has `usesAt ≤ 1` (`usesAt - 1 = 0`, discharging `link`/`saved`/`once`
    via `Fin.elim0`), `rateSum ≥ |row7FeeSet| * floorQ`, and row-7 capacity
    `|L es r| ≤ 2^256 * physicalCap 7` plus visible-key membership discharges `s.marked g u`.
-3. `usable_tag_of_fresh_some` & `η_off_of_usable`: discharge `h_usable_tag` and `h_η_off`
-   from `∀ e, V.fresh' e = true → (V.tagRow_fresh e).isSome` and `¬ V.B.usable → ¬ η_ev`.
-4. `remainingReaderHypotheses_of_row7_winner`: assembles `RemainingReaderHypotheses` from
+3. `remainingReaderHypotheses_of_row7_winner`: assembles `RemainingReaderHypotheses` from
    the reduced step-count and visible-mark obligations.
 -/
 
@@ -87,13 +83,13 @@ theorem row11_ticks_eq_zero : (actionTable2752 11).k = 0 := by decide +kernel
 
 /-- The set of suffix indices classified into a charged `LiveKind` by `r6Kind`. -/
 def r6ActiveSet {Ω V : Type} [Fintype Ω] {Q : ℕ} {D : Finset Query}
-    (B : Draw Ω Empty V (Q - 6) D) (GD : GridData B) (ω : {ω : Ω // B.usable ω}) :
+    (B : Draw Ω Empty V (Q - 6) D) (GD : GridData images2752.sizes Empty V {ω : Ω // B.usable ω}) (ω : {ω : Ω // B.usable ω}) :
     Finset ℕ :=
   (Finset.range (Q - 6)).filter (fun n => (LiveFees.r6Kind B GD ω n).isSome)
 
 /-- `rowFee (r6Row B GD ω) (Q - 6) ≤ |r6ActiveSet B GD ω| * floorQ`. Unconditional. -/
 theorem rowFee_r6Row_le_card_floorQ {Ω V : Type} [Fintype Ω] {Q : ℕ} {D : Finset Query}
-    (B : Draw Ω Empty V (Q - 6) D) (GD : GridData B) (ω : {ω : Ω // B.usable ω}) :
+    (B : Draw Ω Empty V (Q - 6) D) (GD : GridData images2752.sizes Empty V {ω : Ω // B.usable ω}) (ω : {ω : Ω // B.usable ω}) :
     rowFee (LiveFees.r6Row B GD ω) (Q - 6) ≤
       ((r6ActiveSet B GD ω).card : ℚ) * floorQ := by
   unfold rowFee r6ActiveSet
@@ -121,6 +117,19 @@ def isRow7FeeSnap {sz : Sizes} {K : Type} : Snapshot sz K → Prop
   | some ((.ask r _, es), _) =>
       (frame r).isSome = false ∧ (r = padding ∨ (cached r es).isSome = false)
   | _ => False
+
+theorem isRow7FeeSnap_iff_chargedSnap {sz : Sizes} {K : Type} (s : Snapshot sz K) :
+    isRow7FeeSnap s ↔ LiveFees.chargedSnap s := by
+  rcases s with _ | ⟨⟨node, es⟩, rel⟩
+  · rfl
+  cases node with
+  | done _ => rfl
+  | sign _ _ => rfl
+  | ask q _ =>
+    cases hf : frame q <;> cases hc : cached q es <;>
+      simp [isRow7FeeSnap, LiveFees.chargedSnap, hf, hc]
+
+#print axioms isRow7FeeSnap_iff_chargedSnap
 
 /-- A `Snapshot` invokes the desk's free row-7 bid iff it is an unframed non-padding
 uncached non-`Form` `ask r`. -/

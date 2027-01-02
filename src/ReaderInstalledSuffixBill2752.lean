@@ -1,6 +1,6 @@
 import Uniform2752ReaderInputs2752
 import Uniform2752NonceWinnerConcrete
-import ReaderInstalledLiveFees2752
+import ReaderInstalledChargedAsks2752
 import Uniform2752NonceCounted
 import Uniform2752ReaderBill
 
@@ -267,10 +267,40 @@ structure ConcreteDirectSpec
     (∑ d : Tp (Q - 6), ind (PairEv e a' s' v u d)) ≤
       floorQ ^ 2 * (h2_2752 + 3 * h3_2752) * (Fintype.card (Tp (Q - 6)) : ℚ)
 
+/-- The physical installed fee is bounded by the number of charged packets. -/
+theorem installed_rowFee_le_chargedCount
+    {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
+    {input : ShrincsGolf.Input legacy2752.sizes .sign}
+    {sel : (forwardLeaves (domain a Q) (bank a Q)
+        (paidBase (bank a Q) input)).2.2.LiveLeaf
+      (fun k => usable (productFail (L2752 (domain a Q))
+        (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
+          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
+          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
+          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
+    {proj : TagLeafProjection (tagInputs2752 (domain a Q)
+      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
+      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
+      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
+      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
+      (paidBase (bank a Q) input) sel).T.B}
+    (S : ConcretePopulationSpec a Q input sel (proj.panels (domain a Q) _))
+    (ω : {ω // S.B.usable ω}) :
+    letI := S.memberTab
+    let GD := WalkGates.installedGridData S.rows Q (sites a Q) S.back
+    rowFee (LiveFees.r6Row S.B GD ω) (Q - 6) ≤
+      ((LiveFees.chargedAsks S.B GD ω).card : ℚ) * floorQ := by
+  letI := S.memberTab
+  let GD := WalkGates.installedGridData S.rows Q (sites a Q) S.back
+  change rowFee (LiveFees.r6Row S.B GD ω) (Q - 6) ≤
+    ((LiveFees.chargedAsks S.B GD ω).card : ℚ) * floorQ
+  apply LiveFees.rowFee_le_chargedCount S.B GD ω
+  intro q mem
+  rcases WalkGates.installed_upper_low S.rows Q (sites a Q) S.back ω q mem with h | h <;> omega
+
 /-- Assembles `RemainingReaderHypotheses a Q input sel proj S` from `ConcreteDirectSpec`, genuinely
 proving D2 (`release_pair`), D5 (`fibre_hits`/`eD_of`), D6 (concrete `r6Kind`/`r6Row`, `hJ`,
-`budget`), and D7 (`hL_pop_of_preExchange`). Remaining open items D1/D3/D4/D8 wait on `carbon-2`
-§4 as documented in the header. -/
+`budget`), and D7 (`hL_pop_of_preExchange`). The suffix comparison and visible-hit inputs are still supplied by the caller. -/
 def remainingReaderHypotheses_of_spec
     {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
     {low : 380724 ≤ Q} {hi : Q - 2 ≤ 2 ^ 127}
@@ -640,6 +670,7 @@ def winnerDirectSpecOfRelease
 end WinnerInputs
 
 #print axioms usableEta_eq_of_usable
+#print axioms installed_rowFee_le_chargedCount
 #print axioms winnerIssuedInput
 #print axioms winnerDirectSpec
 #print axioms winnerDirectSpecOfRelease
