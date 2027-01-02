@@ -170,3 +170,17 @@ Among its direct imports, `Uniform2752InteriorJointFirstDispatch` has
 checker out of `LedgerBuild` would leave the selected rate computation
 behind these imports. A smaller standalone pilot needs a cut through the
 rate inputs as well; this is an open packaging task, not a checked proof.
+
+Measured again with `python3 tools/build.py --source-size` on the Cedar
+tail branch at `0d7400ba65a7bac0a992ea34e6d9340b2e814b71`, the
+direct rate-input imports have these
+standalone closures: `Uniform2752InteriorBandRates` 4/1,000 entries,
+`Uniform2752InteriorBandTariffCheck` 4, the two transport checks 3 and 4,
+`Uniform2752InteriorBandWaveCoverage` 1,965, and
+`Uniform2752InteriorJointFirstDispatch` 5,321. These are static source
+counts, not kernel timings. `bandRatesInputs` uses `Wave.coverage` from
+the 1,965-entry path and the case/cap interface behind `FirstDispatch`.
+Moving the current definition unchanged into a new checker module would
+therefore still fail the 1,000-entry source gate. Any smaller checker
+must first supply a smaller, proved path to those exact inputs; a bare
+literal replacement would introduce a new equality obligation.
