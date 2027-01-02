@@ -6096,6 +6096,7 @@ globs = [
   "SignLogTripleAgree2752",
   "SignLogTwins2752",
   "SignLogUntilPrefix2752",
+  "SignLogVisit2752",
   "SignLogWalk2752",
   "SignLogWeightedRates2752",
   "SignLogWrite2752",

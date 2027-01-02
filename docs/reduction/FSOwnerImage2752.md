@@ -385,6 +385,19 @@ theorem feePaid (live : Live' z h mark inv' (n+1) (k+1) st s)
 theorem paidOnly : PaidOnly' z h mark inv' model
 ```
 
+[The paid visit decision](../../src/SignLogVisit2752.lean)
+uses the same hidden hash and history as `bridgePhys`.
+`Live'.seen` shows that one tape update restores every salt answer
+through the current index. It puts no constraint on later tape
+entries. Under `LocalStep`, `Live'.selected_visit` identifies the
+decision with the visit on the actual hash. A failed visit prepends
+its stage and keeps the updated tape. A successful one issues.
+
+`paid_of_visits` reduces the machine obligation to these two
+outcomes. It still needs locality, a fee covering the salt, and the
+execution from the paying PC with the remaining allowance. It
+does not derive the visit fee from an average.
+
 Bind model to the hidden hash of h and matching input. For
 feeSkip require the same live counters and actual read, or prove
 the overlay identity for arbitrary tape answers. updated is the
