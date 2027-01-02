@@ -3,7 +3,6 @@ import Alias29Fetch
 namespace Alias29.Images.Hot
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open S
 set_option maxRecDepth 6000
 set_option maxHeartbeats 3500000
 
@@ -22,13 +21,13 @@ abbrev p0 := 0x11b8#64
 def c0 := window packed 110 12
 theorem at0 : CodeAt Sign.image p0 c0 :=
   codeWindow Sign.image p0 packed 3322 110 12 hotWords rfl (by decide) (by decide)
-abbrev b0.res : Result :=
-  let e0 := (zA (zR .x8) (zR .x18))
-  let e1 := (zT e0 (zR .x8))
-  let e2 := (zA (zR .x9) e1)
-  let e3 := (zL e2 (zC 36))
-  let e4 := (zG e3 (zC 36))
-  ⟨⟨{ RegFile.init with r5 := (zC 0), r6 := e0, r7 := e4, r10 := (zC 0x1000), r11 := (zC 64), r12 := (zC 0x1040) }, [((zZ 0x1010), e4), ((zZ 0x1008), e0)], []⟩, (zC 0x11e4), .ecall, 11, 11⟩
+abbrev b0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x8) (.reg .x18))
+  let e1 : E := (.bin .sltu e0 (.reg .x8))
+  let e2 : E := (.bin .add (.reg .x9) e1)
+  let e3 : E := (.bin .sll e2 (.c 36#64))
+  let e4 : E := (.bin .srl e3 (.c 36#64))
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := e0, r7 := e4, r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x1040#64) }, [(⟨none, 0x1010#64⟩, e4), (⟨none, 0x1008#64⟩, e0)], []⟩, (.c 0x11e4#64), .ecall, 11, 11⟩
 theorem b0 : (symRun {} c0 p0 13) = some b0.res := by rfl
 theorem run0 (s : MachineState) (hp : s.pc = p0) (ho : b0.res.obligs s) :
     Steps Sign.image s 11 11 (b0.res.toState s) :=
@@ -38,11 +37,11 @@ abbrev p1 := 0x11e8#64
 def c1 := window packed 122 3
 theorem at1 : CodeAt Sign.image p1 c1 :=
   codeWindow Sign.image p1 packed 3322 122 3 hotWords rfl (by decide) (by decide)
-abbrev b1.res : Result :=
-  let e0 := (zA (zR .x12) (zC 8))
-  let e1 := (.ld e0)
-  let e2 := (zG e1 (zC 14))
-  ⟨⟨{ RegFile.init with r6 := e2 }, [], [zV .x12 8]⟩, (.ite .geu e2 (zR .x3) (zC 0x1344) (zC 0x11f4)), .branch, 3, 3⟩
+abbrev b1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 8#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .srl e1 (.c 14#64))
+  ⟨⟨{ RegFile.init with r6 := e2 }, [], [.valid ⟨(some (.reg .x12)), 8#64⟩ 8]⟩, (.ite .geu e2 (.reg .x3) (.c 0x1344#64) (.c 0x11f4#64)), .branch, 3, 3⟩
 theorem b1 : (symRun {} c1 p1 4) = some b1.res := by rfl
 theorem run1 (s : MachineState) (hp : s.pc = p1) (ho : b1.res.obligs s) :
     Steps Sign.image s 3 3 (b1.res.toState s) :=
@@ -54,11 +53,11 @@ abbrev p2 := 0x11f4#64
 def c2 := window packed 125 3
 theorem at2 : CodeAt Sign.image p2 c2 :=
   codeWindow Sign.image p2 packed 3322 125 3 hotWords rfl (by decide) (by decide)
-abbrev b2.res : Result :=
-  let e0 := (zA (zR .x12) (zC 16))
-  let e1 := (.ld e0)
-  let e2 := (zG e1 (zC 2))
-  ⟨⟨{ RegFile.init with r7 := e2 }, [], [zV .x12 16]⟩, (.ite .geu e2 (zR .x4) (zC 0x1344) (zC 0x1200)), .branch, 3, 3⟩
+abbrev b2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 16#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .srl e1 (.c 2#64))
+  ⟨⟨{ RegFile.init with r7 := e2 }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8]⟩, (.ite .geu e2 (.reg .x4) (.c 0x1344#64) (.c 0x1200#64)), .branch, 3, 3⟩
 theorem b2 : (symRun {} c2 p2 4) = some b2.res := by rfl
 theorem run2 (s : MachineState) (hp : s.pc = p2) (ho : b2.res.obligs s) :
     Steps Sign.image s 3 3 (b2.res.toState s) :=
@@ -70,11 +69,11 @@ abbrev p3 := 0x1200#64
 def c3 := window packed 128 3
 theorem at3 : CodeAt Sign.image p3 c3 :=
   codeWindow Sign.image p3 packed 3322 128 3 hotWords rfl (by decide) (by decide)
-abbrev b3.res : Result :=
-  let e0 := (zA (zR .x12) (zC 24))
-  let e1 := (.ld e0)
-  let e2 := (zG e1 (zC 1))
-  ⟨⟨{ RegFile.init with r28 := e2 }, [], [zV .x12 24]⟩, (.ite .geu e2 (zR .x13) (zC 0x1344) (zC 0x120c)), .branch, 3, 3⟩
+abbrev b3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 24#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .srl e1 (.c 1#64))
+  ⟨⟨{ RegFile.init with r28 := e2 }, [], [.valid ⟨(some (.reg .x12)), 24#64⟩ 8]⟩, (.ite .geu e2 (.reg .x13) (.c 0x1344#64) (.c 0x120c#64)), .branch, 3, 3⟩
 theorem b3 : (symRun {} c3 p3 4) = some b3.res := by rfl
 theorem run3 (s : MachineState) (hp : s.pc = p3) (ho : b3.res.obligs s) :
     Steps Sign.image s 3 3 (b3.res.toState s) :=
@@ -86,12 +85,12 @@ abbrev p4 := 0x120c#64
 def c4 := window packed 131 5
 theorem at4 : CodeAt Sign.image p4 c4 :=
   codeWindow Sign.image p4 packed 3322 131 5 hotWords rfl (by decide) (by decide)
-abbrev b4.res : Result :=
-  let e0 := (.bin .divu (zR .x6) (zR .x14))
-  let e1 := (zU e0 (zR .x16))
-  let e2 := (.bin .divu (zR .x28) (zR .x15))
-  let e3 := (zA e1 e2)
-  ⟨⟨{ RegFile.init with r7 := e3, r28 := e2 }, [], []⟩, (.ite .geu e3 (zR .x17) (zC 0x1344) (zC 0x1220)), .branch, 5, 14⟩
+abbrev b4.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .divu (.reg .x6) (.reg .x14))
+  let e1 : E := (.bin .mul e0 (.reg .x16))
+  let e2 : E := (.bin .divu (.reg .x28) (.reg .x15))
+  let e3 : E := (.bin .add e1 e2)
+  ⟨⟨{ RegFile.init with r7 := e3, r28 := e2 }, [], []⟩, (.ite .geu e3 (.reg .x17) (.c 0x1344#64) (.c 0x1220#64)), .branch, 5, 14⟩
 theorem b4 : (symRun {} c4 p4 6) = some b4.res := by rfl
 theorem run4 (s : MachineState) (hp : s.pc = p4) (ho : b4.res.obligs s) :
     Steps Sign.image s 5 14 (b4.res.toState s) :=
@@ -103,8 +102,8 @@ abbrev p5 := 0x1220#64
 def c5 := window packed 136 8
 theorem at5 : CodeAt Sign.image p5 c5 :=
   codeWindow Sign.image p5 packed 3322 136 8 hotWords rfl (by decide) (by decide)
-abbrev b5.res : Result :=
-  ⟨⟨{ RegFile.init with r6 := (zA (zL (.bin .remu (zR .x6) (zR .x26)) (zC 2)) (zR .x1)), r11 := (.bin .remu (zR .x7) (zR .x24)), r28 := (zU (.bin .remu (.bin .divu (zR .x7) (zR .x24)) (zC 29)) (zR .x25)), r29 := (zC 29) }, [], []⟩, (zC 0x1240), .endOfCode, 8, 23⟩
+abbrev b5.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.bin .add (.bin .sll (.bin .remu (.reg .x6) (.reg .x26)) (.c 2#64)) (.reg .x1)), r11 := (.bin .remu (.reg .x7) (.reg .x24)), r28 := (.bin .mul (.bin .remu (.bin .divu (.reg .x7) (.reg .x24)) (.c 29#64)) (.reg .x25)), r29 := (.c 29#64) }, [], []⟩, (.c 0x1240#64), .endOfCode, 8, 23⟩
 theorem b5 : (symRun {} c5 p5 9) = some b5.res := by rfl
 theorem run5 (s : MachineState) (hp : s.pc = p5) (ho : b5.res.obligs s) :
     Steps Sign.image s 8 23 (b5.res.toState s) :=
@@ -133,17 +132,17 @@ abbrev p7 := 0x1244#64
 def c7 := window packed 145 12
 theorem at7 : CodeAt Sign.image p7 c7 :=
   codeWindow Sign.image p7 packed 3322 145 12 hotWords rfl (by decide) (by decide)
-abbrev b7.res : Result :=
-  let e0 := (.ld (zR .x12))
-  let e1 := (zG e0 (zC 25))
-  let e2 := (zN e1 (zC 15))
-  let e3 := (zU e2 (zR .x27))
-  let e4 := (zA (zR .x28) (zR .x6))
-  let e5 := (zG e0 (zC 18))
-  let e6 := (zN e5 (zC 127))
-  let e7 := (zA e4 e6)
-  let e8 := (zA e7 e3)
-  ⟨⟨{ RegFile.init with r6 := e3, r7 := e0, r28 := e8, r29 := (zC 0xd4ce200) }, [], [zV .x12 0]⟩, (.ite .ltu e8 (zC 0xd4ce200) (zC 0x12c8) (zC 0x1274)), .branch, 12, 15⟩
+abbrev b7.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x12))
+  let e1 : E := (.bin .srl e0 (.c 25#64))
+  let e2 : E := (.bin .and e1 (.c 15#64))
+  let e3 : E := (.bin .mul e2 (.reg .x27))
+  let e4 : E := (.bin .add (.reg .x28) (.reg .x6))
+  let e5 : E := (.bin .srl e0 (.c 18#64))
+  let e6 : E := (.bin .and e5 (.c 127#64))
+  let e7 : E := (.bin .add e4 e6)
+  let e8 : E := (.bin .add e7 e3)
+  ⟨⟨{ RegFile.init with r6 := e3, r7 := e0, r28 := e8, r29 := (.c 0xd4ce200#64) }, [], [.valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.ite .ltu e8 (.c 0xd4ce200#64) (.c 0x12c8#64) (.c 0x1274#64)), .branch, 12, 15⟩
 theorem b7 : (symRun {} c7 p7 13) = some b7.res := by rfl
 theorem run7 (s : MachineState) (hp : s.pc = p7) (ho : b7.res.obligs s) :
     Steps Sign.image s 12 15 (b7.res.toState s) :=
@@ -155,9 +154,9 @@ abbrev p8 := 0x1274#64
 def c8 := window packed 157 4
 theorem at8 : CodeAt Sign.image p8 c8 :=
   codeWindow Sign.image p8 packed 3322 157 4 hotWords rfl (by decide) (by decide)
-abbrev b8.res : Result :=
-  let e0 := (zS (zR .x28) (zR .x29))
-  ⟨⟨{ RegFile.init with r28 := e0, r29 := (zC 0x7cec00) }, [], []⟩, (.ite .ltu e0 (zC 0x7cec00) (zC 0x12b8) (zC 0x1284)), .branch, 4, 4⟩
+abbrev b8.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sub (.reg .x28) (.reg .x29))
+  ⟨⟨{ RegFile.init with r28 := e0, r29 := (.c 0x7cec00#64) }, [], []⟩, (.ite .ltu e0 (.c 0x7cec00#64) (.c 0x12b8#64) (.c 0x1284#64)), .branch, 4, 4⟩
 theorem b8 : (symRun {} c8 p8 5) = some b8.res := by rfl
 theorem run8 (s : MachineState) (hp : s.pc = p8) (ho : b8.res.obligs s) :
     Steps Sign.image s 4 4 (b8.res.toState s) :=
@@ -169,9 +168,9 @@ abbrev p9 := 0x1284#64
 def c9 := window packed 161 4
 theorem at9 : CodeAt Sign.image p9 c9 :=
   codeWindow Sign.image p9 packed 3322 161 4 hotWords rfl (by decide) (by decide)
-abbrev b9.res : Result :=
-  let e0 := (zS (zR .x28) (zR .x29))
-  ⟨⟨{ RegFile.init with r28 := e0, r29 := (zC 0x4b12c00) }, [], []⟩, (.ite .ltu e0 (zC 0x4b12c00) (zC 0x12a8) (zC 0x1294)), .branch, 4, 4⟩
+abbrev b9.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sub (.reg .x28) (.reg .x29))
+  ⟨⟨{ RegFile.init with r28 := e0, r29 := (.c 0x4b12c00#64) }, [], []⟩, (.ite .ltu e0 (.c 0x4b12c00#64) (.c 0x12a8#64) (.c 0x1294#64)), .branch, 4, 4⟩
 theorem b9 : (symRun {} c9 p9 5) = some b9.res := by rfl
 theorem run9 (s : MachineState) (hp : s.pc = p9) (ho : b9.res.obligs s) :
     Steps Sign.image s 4 4 (b9.res.toState s) :=
@@ -183,8 +182,8 @@ abbrev p10 := 0x1294#64
 def c10 := window packed 165 5
 theorem at10 : CodeAt Sign.image p10 c10 :=
   codeWindow Sign.image p10 packed 3322 165 5 hotWords rfl (by decide) (by decide)
-abbrev b10.res : Result :=
-  ⟨⟨{ RegFile.init with r6 := (zC 0x6780), r12 := (zC 0x138), r28 := (zS (zR .x28) (zR .x29)) }, [], []⟩, (zC 0x12d8), .jump, 5, 5⟩
+abbrev b10.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 0x6780#64), r12 := (.c 0x138#64), r28 := (.bin .sub (.reg .x28) (.reg .x29)) }, [], []⟩, (.c 0x12d8#64), .jump, 5, 5⟩
 theorem b10 : (symRun {} c10 p10 6) = some b10.res := by rfl
 theorem run10 (s : MachineState) (hp : s.pc = p10) (ho : b10.res.obligs s) :
     Steps Sign.image s 5 5 (b10.res.toState s) :=
@@ -194,8 +193,8 @@ abbrev p11 := 0x12a8#64
 def c11 := window packed 170 4
 theorem at11 : CodeAt Sign.image p11 c11 :=
   codeWindow Sign.image p11 packed 3322 170 4 hotWords rfl (by decide) (by decide)
-abbrev b11.res : Result :=
-  ⟨⟨{ RegFile.init with r6 := (zC 0xc0300), r12 := (zC 0x138) }, [], []⟩, (zC 0x12d8), .jump, 4, 4⟩
+abbrev b11.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 0xc0300#64), r12 := (.c 0x138#64) }, [], []⟩, (.c 0x12d8#64), .jump, 4, 4⟩
 theorem b11 : (symRun {} c11 p11 5) = some b11.res := by rfl
 theorem run11 (s : MachineState) (hp : s.pc = p11) (ho : b11.res.obligs s) :
     Steps Sign.image s 4 4 (b11.res.toState s) :=
@@ -205,8 +204,8 @@ abbrev p12 := 0x12b8#64
 def c12 := window packed 174 4
 theorem at12 : CodeAt Sign.image p12 c12 :=
   codeWindow Sign.image p12 packed 3322 174 4 hotWords rfl (by decide) (by decide)
-abbrev b12.res : Result :=
-  ⟨⟨{ RegFile.init with r6 := (zC 0x6680), r12 := (zC 0) }, [], []⟩, (zC 0x12d8), .jump, 4, 4⟩
+abbrev b12.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 0x6680#64), r12 := (.c 0#64) }, [], []⟩, (.c 0x12d8#64), .jump, 4, 4⟩
 theorem b12 : (symRun {} c12 p12 5) = some b12.res := by rfl
 theorem run12 (s : MachineState) (hp : s.pc = p12) (ho : b12.res.obligs s) :
     Steps Sign.image s 4 4 (b12.res.toState s) :=
@@ -216,8 +215,8 @@ abbrev p13 := 0x12c8#64
 def c13 := window packed 178 4
 theorem at13 : CodeAt Sign.image p13 c13 :=
   codeWindow Sign.image p13 packed 3322 178 4 hotWords rfl (by decide) (by decide)
-abbrev b13.res : Result :=
-  ⟨⟨{ RegFile.init with r6 := (zC 0xae9c0), r12 := (zC 0) }, [], []⟩, (zC 0x12d8), .jump, 4, 4⟩
+abbrev b13.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 0xae9c0#64), r12 := (.c 0#64) }, [], []⟩, (.c 0x12d8#64), .jump, 4, 4⟩
 theorem b13 : (symRun {} c13 p13 5) = some b13.res := by rfl
 theorem run13 (s : MachineState) (hp : s.pc = p13) (ho : b13.res.obligs s) :
     Steps Sign.image s 4 4 (b13.res.toState s) :=
@@ -227,11 +226,11 @@ abbrev p14 := 0x12d8#64
 def c14 := window packed 182 4
 theorem at14 : CodeAt Sign.image p14 c14 :=
   codeWindow Sign.image p14 packed 3322 182 4 hotWords rfl (by decide) (by decide)
-abbrev b14.res : Result :=
-  let e0 := (.bin .divu (zR .x28) (zR .x6))
-  let e1 := (zA (zR .x12) e0)
-  let e2 := (zG e1 (zC 8))
-  ⟨⟨{ RegFile.init with r6 := e2, r12 := e1 }, [], []⟩, (.ite .ne e2 (zC 0) (zC 0x12f0) (zC 0x12e8)), .branch, 4, 7⟩
+abbrev b14.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .divu (.reg .x28) (.reg .x6))
+  let e1 : E := (.bin .add (.reg .x12) e0)
+  let e2 : E := (.bin .srl e1 (.c 8#64))
+  ⟨⟨{ RegFile.init with r6 := e2, r12 := e1 }, [], []⟩, (.ite .ne e2 (.c 0#64) (.c 0x12f0#64) (.c 0x12e8#64)), .branch, 4, 7⟩
 theorem b14 : (symRun {} c14 p14 5) = some b14.res := by rfl
 theorem run14 (s : MachineState) (hp : s.pc = p14) (ho : b14.res.obligs s) :
     Steps Sign.image s 4 7 (b14.res.toState s) :=
@@ -243,8 +242,8 @@ abbrev p15 := 0x12e8#64
 def c15 := window packed 186 1
 theorem at15 : CodeAt Sign.image p15 c15 :=
   codeWindow Sign.image p15 packed 3322 186 1 hotWords rfl (by decide) (by decide)
-abbrev b15.res : Result :=
-  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (zR .x11) (zR .x23) (zC 0x1344) (zC 0x12ec)), .branch, 1, 1⟩
+abbrev b15.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x11) (.reg .x23) (.c 0x1344#64) (.c 0x12ec#64)), .branch, 1, 1⟩
 theorem b15 : (symRun {} c15 p15 2) = some b15.res := by rfl
 theorem run15 (s : MachineState) (hp : s.pc = p15) (ho : b15.res.obligs s) :
     Steps Sign.image s 1 1 (b15.res.toState s) :=
@@ -256,8 +255,8 @@ abbrev p16 := 0x12ec#64
 def c16 := window packed 187 1
 theorem at16 : CodeAt Sign.image p16 c16 :=
   codeWindow Sign.image p16 packed 3322 187 1 hotWords rfl (by decide) (by decide)
-abbrev b16.res : Result :=
-  ⟨⟨RegFile.init, [], []⟩, (zC 0x12f4), .jump, 1, 1⟩
+abbrev b16.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0x12f4#64), .jump, 1, 1⟩
 theorem b16 : (symRun {} c16 p16 2) = some b16.res := by rfl
 theorem run16 (s : MachineState) (hp : s.pc = p16) (ho : b16.res.obligs s) :
     Steps Sign.image s 1 1 (b16.res.toState s) :=
@@ -267,8 +266,8 @@ abbrev p17 := 0x12f0#64
 def c17 := window packed 188 1
 theorem at17 : CodeAt Sign.image p17 c17 :=
   codeWindow Sign.image p17 packed 3322 188 1 hotWords rfl (by decide) (by decide)
-abbrev b17.res : Result :=
-  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (zR .x11) (zR .x22) (zC 0x1344) (zC 0x12f4)), .branch, 1, 1⟩
+abbrev b17.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x11) (.reg .x22) (.c 0x1344#64) (.c 0x12f4#64)), .branch, 1, 1⟩
 theorem b17 : (symRun {} c17 p17 2) = some b17.res := by rfl
 theorem run17 (s : MachineState) (hp : s.pc = p17) (ho : b17.res.obligs s) :
     Steps Sign.image s 1 1 (b17.res.toState s) :=
@@ -280,14 +279,14 @@ abbrev p18 := 0x12f4#64
 def c18 := window packed 189 8
 theorem at18 : CodeAt Sign.image p18 c18 :=
   codeWindow Sign.image p18 packed 3322 189 8 hotWords rfl (by decide) (by decide)
-abbrev b18.res : Result :=
-  let e0 := (zG (zR .x12) (zC 6))
-  let e1 := (zL e0 (zC 3))
-  let e2 := (zA e1 (zC 0x60000))
-  let e3 := (.ld e2)
-  let e4 := (zG e3 (zR .x12))
-  let e5 := (zN e4 (zC 1))
-  ⟨⟨{ RegFile.init with r6 := e5, r28 := (zC 0x60000) }, [], [.valid ⟨(some e1), 0x60000#64⟩ 8]⟩, (.ite .ne e5 (zC 0) (zC 0x1344) (zC 0x1314)), .branch, 8, 8⟩
+abbrev b18.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .srl (.reg .x12) (.c 6#64))
+  let e1 : E := (.bin .sll e0 (.c 3#64))
+  let e2 : E := (.bin .add e1 (.c 0x60000#64))
+  let e3 : E := (.ld e2)
+  let e4 : E := (.bin .srl e3 (.reg .x12))
+  let e5 : E := (.bin .and e4 (.c 1#64))
+  ⟨⟨{ RegFile.init with r6 := e5, r28 := (.c 0x60000#64) }, [], [.valid ⟨(some e1), 0x60000#64⟩ 8]⟩, (.ite .ne e5 (.c 0#64) (.c 0x1344#64) (.c 0x1314#64)), .branch, 8, 8⟩
 theorem b18 : (symRun {} c18 p18 9) = some b18.res := by rfl
 theorem run18 (s : MachineState) (hp : s.pc = p18) (ho : b18.res.obligs s) :
     Steps Sign.image s 8 8 (b18.res.toState s) :=
@@ -299,18 +298,18 @@ abbrev p19 := 0x1314#64
 def c19 := window packed 197 12
 theorem at19 : CodeAt Sign.image p19 c19 :=
   codeWindow Sign.image p19 packed 3322 197 12 hotWords rfl (by decide) (by decide)
-abbrev b19.res : Result :=
-  let e0 := (zL (zR .x12) (zC 9))
-  let e1 := (zG (zR .x7) (zC 9))
-  let e2 := (zN e1 (zC 0x1ff))
-  let e3 := (zO e0 e2)
-  let e4 := (zG e3 (zC 6))
-  let e5 := (zL e4 (zC 3))
-  let e6 := (zA e5 (zC 0x61000))
-  let e7 := (.ld e6)
-  let e8 := (zG e7 e3)
-  let e9 := (zN e8 (zC 1))
-  ⟨⟨{ RegFile.init with r6 := e9, r7 := (zC 0x61000), r29 := e3 }, [], [.valid ⟨(some e5), 0x61000#64⟩ 8]⟩, (.ite .eq e9 (zC 0) (zC 0x1354) (zC 0x1344)), .branch, 12, 12⟩
+abbrev b19.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x12) (.c 9#64))
+  let e1 : E := (.bin .srl (.reg .x7) (.c 9#64))
+  let e2 : E := (.bin .and e1 (.c 0x1ff#64))
+  let e3 : E := (.bin .or e0 e2)
+  let e4 : E := (.bin .srl e3 (.c 6#64))
+  let e5 : E := (.bin .sll e4 (.c 3#64))
+  let e6 : E := (.bin .add e5 (.c 0x61000#64))
+  let e7 : E := (.ld e6)
+  let e8 : E := (.bin .srl e7 e3)
+  let e9 : E := (.bin .and e8 (.c 1#64))
+  ⟨⟨{ RegFile.init with r6 := e9, r7 := (.c 0x61000#64), r29 := e3 }, [], [.valid ⟨(some e5), 0x61000#64⟩ 8]⟩, (.ite .eq e9 (.c 0#64) (.c 0x1354#64) (.c 0x1344#64)), .branch, 12, 12⟩
 theorem b19 : (symRun {} c19 p19 13) = some b19.res := by rfl
 theorem run19 (s : MachineState) (hp : s.pc = p19) (ho : b19.res.obligs s) :
     Steps Sign.image s 12 12 (b19.res.toState s) :=
@@ -322,9 +321,9 @@ abbrev p20 := 0x1344#64
 def c20 := window packed 209 2
 theorem at20 : CodeAt Sign.image p20 c20 :=
   codeWindow Sign.image p20 packed 3322 209 2 hotWords rfl (by decide) (by decide)
-abbrev b20.res : Result :=
-  let e0 := (zA (zR .x18) (zC 1))
-  ⟨⟨{ RegFile.init with r18 := e0 }, [], []⟩, (.ite .ltu e0 (zR .x19) (zC 0x11b8) (zC 0x134c)), .branch, 2, 2⟩
+abbrev b20.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x18) (.c 1#64))
+  ⟨⟨{ RegFile.init with r18 := e0 }, [], []⟩, (.ite .ltu e0 (.reg .x19) (.c 0x11b8#64) (.c 0x134c#64)), .branch, 2, 2⟩
 theorem b20 : (symRun {} c20 p20 3) = some b20.res := by rfl
 theorem run20 (s : MachineState) (hp : s.pc = p20) (ho : b20.res.obligs s) :
     Steps Sign.image s 2 2 (b20.res.toState s) :=
@@ -336,8 +335,8 @@ abbrev p21 := 0x134c#64
 def c21 := window packed 211 1
 theorem at21 : CodeAt Sign.image p21 c21 :=
   codeWindow Sign.image p21 packed 3322 211 1 hotWords rfl (by decide) (by decide)
-abbrev b21.res : Result :=
-  ⟨⟨RegFile.init, [], []⟩, (zC 0x1350), .jump, 1, 1⟩
+abbrev b21.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0x1350#64), .jump, 1, 1⟩
 theorem b21 : (symRun {} c21 p21 2) = some b21.res := by rfl
 theorem run21 (s : MachineState) (hp : s.pc = p21) (ho : b21.res.obligs s) :
     Steps Sign.image s 1 1 (b21.res.toState s) :=

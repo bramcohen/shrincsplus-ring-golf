@@ -6,7 +6,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 def CODE_divmod_128_64 := unpack 32 18 Sections.CODE_divmod_128_64
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open S
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
 /-! ### 2. Exact 128/64-bit Division (`divmod_128_64`, 18 insns, `0 < d < 2^63`) -/
@@ -17,24 +16,24 @@ private def dm128Sub  : List (BitVec 32) := (CODE_divmod_128_64.drop 10).take 2
 private def dm128Tail : List (BitVec 32) := (CODE_divmod_128_64.drop 12).take 2
 private def dm128Fin  : List (BitVec 32) := (CODE_divmod_128_64.drop 14).take 3
 
-abbrev dm128InitSym.res : Result :=
-  ⟨⟨{ RegFile.init with r5 := (.bin .remu (zR .x11) (zR .x12)), r6 := (zC 0), r7 := (zC 64), r13 := (.bin .divu (zR .x11) (zR .x12)) }, [], []⟩, (zC 0x1010), .endOfCode, 4, 10⟩
+abbrev dm128InitSym.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.bin .remu (.reg .x11) (.reg .x12)), r6 := (.c 0#64), r7 := (.c 64#64), r13 := (.bin .divu (.reg .x11) (.reg .x12)) }, [], []⟩, (.c 0x1010#64), .endOfCode, 4, 10⟩
 theorem dm128InitSym : (symRun {} dm128Init 0x1000#64 8) = some dm128InitSym.res := by rfl
-abbrev dm128PreSym.res : Result :=
-  let e0 := (zL (zR .x5) (zC 1))
-  let e1 := (zG (zR .x10) (zC 63))
-  let e2 := (zO e0 e1)
-  ⟨⟨{ RegFile.init with r5 := e2, r6 := (zL (zR .x6) (zC 1)), r10 := (zL (zR .x10) (zC 1)), r28 := e1 }, [], []⟩, (.ite .ltu e2 (zR .x12) (zC 0x1020) (zC 0x1018)), .branch, 6, 6⟩
+abbrev dm128PreSym.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x5) (.c 1#64))
+  let e1 : E := (.bin .srl (.reg .x10) (.c 63#64))
+  let e2 : E := (.bin .or e0 e1)
+  ⟨⟨{ RegFile.init with r5 := e2, r6 := (.bin .sll (.reg .x6) (.c 1#64)), r10 := (.bin .sll (.reg .x10) (.c 1#64)), r28 := e1 }, [], []⟩, (.ite .ltu e2 (.reg .x12) (.c 0x1020#64) (.c 0x1018#64)), .branch, 6, 6⟩
 theorem dm128PreSym : (symRun {} dm128Pre  0x1000#64 10) = some dm128PreSym.res := by rfl
-abbrev dm128SubSym.res : Result :=
-  ⟨⟨{ RegFile.init with r5 := (zS (zR .x5) (zR .x12)), r6 := (zO (zR .x6) (zC 1)) }, [], []⟩, (zC 0x1008), .endOfCode, 2, 2⟩
+abbrev dm128SubSym.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.bin .sub (.reg .x5) (.reg .x12)), r6 := (.bin .or (.reg .x6) (.c 1#64)) }, [], []⟩, (.c 0x1008#64), .endOfCode, 2, 2⟩
 theorem dm128SubSym : (symRun {} dm128Sub  0x1000#64 6) = some dm128SubSym.res := by rfl
-abbrev dm128TailSym.res : Result :=
-  let e0 := (zA (zR .x7) (zC 0xffffffffffffffff))
-  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .ne e0 (zC 0) (zC 0xfe0) (zC 0x1008)), .branch, 2, 2⟩
+abbrev dm128TailSym.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x7) (.c 0xffffffffffffffff#64))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0xfe0#64) (.c 0x1008#64)), .branch, 2, 2⟩
 theorem dm128TailSym : (symRun {} dm128Tail 0x1000#64 6) = some dm128TailSym.res := by rfl
-abbrev dm128FinSym.res : Result :=
-  ⟨⟨{ RegFile.init with r10 := (zR .x6), r11 := (zR .x13), r12 := (zR .x5) }, [], []⟩, (zC 0x100c), .endOfCode, 3, 3⟩
+abbrev dm128FinSym.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r10 := (.reg .x6), r11 := (.reg .x13), r12 := (.reg .x5) }, [], []⟩, (.c 0x100c#64), .endOfCode, 3, 3⟩
 theorem dm128FinSym : (symRun {} dm128Fin  0x1000#64 6) = some dm128FinSym.res := by rfl
 
 private theorem dm128IndepInit : allPcIndep dm128Init = true := rfl

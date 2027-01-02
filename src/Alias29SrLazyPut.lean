@@ -16,7 +16,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.S2795 ShrincsGolfCandidate.S2795.Wire
 open ShrincsGolfCandidate.S2795.Scheme (hQuery)
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open S
 open Alias29.Images.Dp Alias29.Images.Startup
 open Alias29.Images.Pk (allClob hashBufRange)
 open ShrincsGolfCandidate.S2795.Machine.Base Alias29.Images.FieldTree Alias29.Images.FieldTree
@@ -24,17 +23,17 @@ open Alias29.Images.FieldTree Alias29.Images.Dp
 
 set_option maxRecDepth 8000
 
-abbrev lpA.res : Result :=
-  ⟨⟨{ RegFile.init with r6 := (zC 1) }, [], []⟩, (.ite .eq (zR .x8) (zC 1) (zC 0x1028) (zC 0x1008)), .branch, 2, 2⟩
+abbrev lpA.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 1#64) }, [], []⟩, (.ite .eq (.reg .x8) (.c 1#64) (.c 0x1028#64) (.c 0x1008#64)), .branch, 2, 2⟩
 theorem lpA : (symRun {} ((CODE_ms_search.drop 57).take 2) 0x1000#64 2) = some lpA.res := by rfl
-abbrev lpB.res : Result :=
-  ⟨⟨RegFile.init, [], []⟩, (zC 0x100c), .jump, 1, 1⟩
+abbrev lpB.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0x100c#64), .jump, 1, 1⟩
 theorem lpB : (symRun {} ((CODE_ms_search.drop 60).take 1) 0x1000#64 1) = some lpB.res := by rfl
-abbrev lpC.res : Result :=
-  ⟨⟨{ RegFile.init with r10 := (zA (zR .x25) (zC 0xffffffffffffffff)) }, [], []⟩, (zC 0x1004), .fuel, 1, 1⟩
+abbrev lpC.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r10 := (.bin .add (.reg .x25) (.c 0xffffffffffffffff#64)) }, [], []⟩, (.c 0x1004#64), .fuel, 1, 1⟩
 theorem lpC : (symRun {} ((CODE_ms_search.drop 64).take 1) 0x1000#64 1) = some lpC.res := by rfl
-abbrev lpD.res : Result :=
-  ⟨⟨RegFile.init, [], []⟩, (zC 0xfb8), .jump, 1, 1⟩
+abbrev lpD.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0xfb8#64), .jump, 1, 1⟩
 theorem lpD : (symRun {} ((CODE_ms_search.drop 66).take 1) 0x1000#64 1) = some lpD.res := by rfl
 
 variable {image : Image} {b : Word} {T : Tab} {c : Ctx}
