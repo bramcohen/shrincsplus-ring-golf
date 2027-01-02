@@ -3503,8 +3503,8 @@ statement = "dpSecond_eq & dpFull_eq over FastEndBook2752 (sparse9 speedup pushe
 premises = []
 owner = "neon-3"
 est_days = 0.75
-sha = "115270e05d"
-job = ""
+sha = "4c317b7991"
+job = "20270102T101809-g6m42-g8-fastend"
 auditor = "neon-2"
 verdict = "SOUND"
 
