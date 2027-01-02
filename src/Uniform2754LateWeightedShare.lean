@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Eval
 import Uniform2754LateWeightedInitial
 
 /-! At fixed width and date, a plan checked at a larger load also supplies
@@ -100,5 +101,64 @@ theorem Shared.apply {I : Type} {A : Factors} {r : Row} {u : ℕ}
     (mul_le_mul_of_nonneg_left pay ok.c)
 
 #print axioms Shared.apply
+
+instance : Lean.ToExpr Recipe where
+  toTypeExpr := .const ``Recipe []
+  toExpr p := Lean.mkApp3 (.const ``Recipe.mk [])
+    (Lean.mkRawNatLit p.excess) (Lean.mkRawNatLit p.tail) (Lean.mkRawNatLit p.data)
+
+private def b90Nat (s : String) (tz : Nat) : Nat :=
+  (s.foldl (fun acc c =>
+    let n := c.toNat
+    let d := if n > 92 then n - 37 else if n > 44 then n - 36 else n - 35
+    acc * 90 + d) 0) <<< tz
+
+def decodeRecipes (s : String) : List Recipe :=
+  (s.splitOn " ").filterMap fun tok =>
+    match tok.splitOn "," with
+    | [a, b, tz, d] => some ⟨a.toNat!, b.toNat!, b90Nat d tz.toNat!⟩
+    | _ => none
+
+def chainGrid (A : Factors) (r : Row) : ℕ → List Recipe → Table × F
+  | _, [] => (Table.last, F.ofN 1)
+  | t, P :: Ps =>
+    let (D, _) := chainGrid A r (t + 1) Ps
+    (P.grid A r t D, P.nextRatio A r t)
+
+def stepOK (A : Factors) (r : Row) (Ps : List Recipe) (t : ℕ) : Bool :=
+  match Ps.drop t with
+  | [] => true
+  | P :: rest =>
+    let (D, prev) := chainGrid A r (t + 1) rest
+    P.check A r t D prev
+
+theorem suffix_of_steps (A : Factors) (r : Row) (Ps : List Recipe)
+    (hlen : Ps.length = r.last + 1)
+    (hck : ∀ t : Fin Ps.length, stepOK A r Ps t.val = true) :
+    Suffix A r 0 (chainGrid A r 0 Ps).1 (chainGrid A r 0 Ps).2 := by
+  suffices ∀ (k : ℕ) (hk : k ≤ Ps.length),
+      Suffix A r (Ps.length - k) (chainGrid A r (Ps.length - k) (Ps.drop (Ps.length - k))).1
+        (chainGrid A r (Ps.length - k) (Ps.drop (Ps.length - k))).2 by
+    simpa using this Ps.length le_rfl
+  intro k hk
+  induction k with
+  | zero =>
+    rw [Nat.sub_zero, List.drop_length, hlen]
+    exact Suffix.last A r
+  | succ k ih =>
+    have hlt : Ps.length - (k + 1) < Ps.length := by omega
+    have hdrop : Ps.drop (Ps.length - (k + 1)) =
+        Ps[Ps.length - (k + 1)] :: Ps.drop (Ps.length - k) := by
+      rw [show Ps.length - k = Ps.length - (k + 1) + 1 by omega]
+      exact List.drop_eq_getElem_cons hlt
+    have hprev := ih (by omega)
+    have hstep := hck ⟨Ps.length - (k + 1), hlt⟩
+    rw [stepOK, hdrop] at hstep
+    rw [hdrop, chainGrid]
+    have heq : Ps.length - (k + 1) + 1 = Ps.length - k := by omega
+    rw [heq] at hstep ⊢
+    exact Suffix.extend Ps[Ps.length - (k + 1)] (by omega) hprev hstep
+
+#print axioms suffix_of_steps
 end Fast
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
