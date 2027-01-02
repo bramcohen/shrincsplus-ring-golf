@@ -142,6 +142,32 @@ modules. Measured before this edit with `tools/build.py --source-size`:
 `TailStep` has 4/1,000 entries and 25,002 bytes; `TailLaw` has 751/1,000
 entries and 2,713,434 bytes. These are source closures, not kernel passes.
 
+### Core-row payment comparison
+
+For a core row `r = (a,z,t,row)` of the canonical `M`, `buildMatIn` takes
+its core from `Core.core` with input `k = M.k`. The latter enumerates its
+entering coordinate from `List.range M.k`, and emits only tags zero and
+one. Thus the needed row facts are `a < M.k` and `t ≤ 1`; their Lean
+extraction from the nested `foldlM` is still a gap. In particular,
+`Boundary.index b a = min a M.k = a` and the entering boundary scale is
+`16^(a-M.k) = 1`.
+
+Fix a matching raw core term with exit `z` and tag `t`. Its quiet or loud
+numerator is the corresponding component of
+`split Dated.mk M a z row`, times `Dated.mk.scale`. The denominator is
+`foldDen`. Boundary scaling multiplies by `16^(z-M.l)` because the
+entering scale is one and `M.l = Boundary.centers (b+1)`. This is exactly
+the component of `coreFee foldDen ... M a z t row`, whose `coreScale M z`
+is `16^(z-M.l) * Dated.mk.scale`. The fee gate selects compressed indices
+`n=a`, `h=min z M.l` and Boolean tag `m` with `m.toNat=t`.
+
+The remaining finite core argument must partition the filter in
+`rawCoreStep` by `(a,z,t)`, sum those component equalities, and identify
+the corresponding `coreParts` entries in `coreEntries`. Together with
+the tail occurrence aggregation, that would supply the in-window
+`Fits` premise of `canonical_raw_window_iff`. Neither list partition nor
+`RawPaid` is yet a Lean theorem on this branch.
+
 ## Tail-payment package split
 
 Approach: move the existing constant `mk` from `Uniform2752InteriorJointDated`,
