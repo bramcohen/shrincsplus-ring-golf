@@ -75,3 +75,40 @@ The invoice constant is still checked for
 the selected degree. Count the common and
 degree-specific terms separately in a
 future kernel control.
+
+## A smaller proved support by forward generation
+
+Start with all exact root origins. For each
+page before ten take the union of the
+following destinations from its current
+states. For a fine source, enumerate every
+admitted low grade d with d ≤ n−k−x and
+d < cut, then all s ≤ k+d, both output
+bits and both raised tags. Insert the exact
+next destination with j = k+d. In the
+fine high branch enumerate cut ≤ d ≤ n−k,
+all s ≤ k+d and both bits, inserting the
+pool destinations. For a pool source use
+the same high enumeration with cutoff zero.
+These rules are finite, and every positive
+term lies in the enumerated set by the rate
+length, cut and deck-sum domains. Induction
+from the root establishes coverage. No
+selection based on a sampled visit is used.
+
+Evaluating those finite shape rules, the
+7/8 union has 9, 180, 1,136, 6,932 and then
+7,716 states from page four onward. Thus the
+frontier sees at most 7,716 states in this
+union, before using any zero deck entries.
+For the degree-eleven control the total
+counts are 12, 310, 1,628 and then 9,956 from
+page three onward. The pool counts are
+0, 2 and then 24 from page two onward.
+These counts are the mathematical domain
+of the explicitly described generator.
+The Lean coverage theorem still needs the
+induction on that generator. An interval
+option that adds destinations outside the
+original degree supports must enlarge
+these sets accordingly.
