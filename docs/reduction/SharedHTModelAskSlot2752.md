@@ -144,3 +144,14 @@ offer packet by `upperAtom_ne_completedOffer`. The remaining model
 step is to show that this atom occurs in `M.ask` at the reached
 completed slot. This separates physical packet decoding from the
 harder frontier/ordinal argument; no numerical estimate is involved.
+
+For that intermediate classifier, define `atomPacketIndex q` by
+choosing an atom whose `Atom.query (load I) (layerNumber l) p`
+equals `q`, if one exists, and returning `none` otherwise.
+`Atom.query_inj` makes every choice equal to a supplied matching
+atom. A returned atom emits the query, and one returned atom cannot
+label two different queries. For a completed offer packet the index
+is `none`: any chosen atom would contradict
+`upperAtom_ne_completedOffer`. These are exact inverse laws. They
+do not prove that a physical native call is a tip or join, or that
+the decoded atom lies in the completed `model.ask` schedule.
