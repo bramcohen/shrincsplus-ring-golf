@@ -57,9 +57,11 @@ open Uniform2754.Calls.Wire (widen)
 open _root_.Uniform2752.Digest (Accepted)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.RowRead (active other)
 open _root_.Alias29.U2752.Verifier (Forward)
+open _root_.Alias29.U2752.Verifier.RingDigits (rankOf routeOf)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
-  (ReadsLowSlot)
+  (ReadsLowSlot lowSlot lowSlot_update_of_unread)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (packed)
+open _root_.Alias29.Digest (Ticket)
 open DirectColumn (SeedWords)
 open scoped Classical
 noncomputable section
@@ -551,6 +553,121 @@ theorem issuedLowSlot_available (A : Accepted) (p : P) (H : Hash) (es : History 
       rw [row]
       exact deg.trans mateDegEq
 
+/-- With matching seed and route fields, the signer and the ticket use the same active site. -/
+theorem ticket_column_eq (A : Accepted) (k : Fin 3) (t : Ticket)
+    (seed : Forward.seed A = (Short2755.Primary.RootGame.Alias29.Event.owner k t).val)
+    (route : Forward.route A = t.1.2.val) (j : ℕ) :
+    Forward.column (Forward.seed A) (Forward.route A) j =
+      ((Short2755.Primary.RootGame.Alias29.Event.path k t).site j).val := by
+  induction j with
+  | zero => exact seed
+  | succ j ih =>
+    rw [Forward.column, ih, route]
+    let dir := Forward.direction t.1.2.val j
+    have small : dir < 2 := Forward.direction_lt t.1.2.val j
+    have bit : (Short2755.Primary.RootGame.Alias29.Event.turn t j).toNat = dir := by
+      change (decide (dir = 1)).toNat = dir
+      by_cases one : dir = 1
+      · simp [one]
+      · have zero : dir = 0 := by omega
+        simp [zero]
+    change (2 * ((Short2755.Primary.RootGame.Alias29.Event.path k t).site j).val + dir) % 2049 =
+      (step ((Short2755.Primary.RootGame.Alias29.Event.path k t).site j)
+        (Short2755.Primary.RootGame.Alias29.Event.turn t j)).val
+    rw [step, bit]
+
+/-- The lower sibling site is the complementary turn of that same ticket path. -/
+theorem ticket_sibling_eq (A : Accepted) (k : Fin 3) (t : Ticket)
+    (seed : Forward.seed A = (Short2755.Primary.RootGame.Alias29.Event.owner k t).val)
+    (route : Forward.route A = t.1.2.val) (j : ℕ) :
+    other A j = (step ((Short2755.Primary.RootGame.Alias29.Event.path k t).site j)
+      (!(Short2755.Primary.RootGame.Alias29.Event.turn t j))).val := by
+  unfold other Forward.sibling
+  rw [ticket_column_eq A k t seed route, route]
+  let dir := Forward.direction t.1.2.val j
+  have small : dir < 2 := Forward.direction_lt t.1.2.val j
+  have bit : (!(Short2755.Primary.RootGame.Alias29.Event.turn t j)).toNat = 1 - dir := by
+    change (!(decide (dir = 1))).toNat = 1 - dir
+    by_cases one : dir = 1
+    · simp [one]
+    · have zero : dir = 0 := by omega
+      simp [zero]
+  rw [step, bit]
+
+theorem accepted_read_ticket (A : Accepted) :
+    (Short2755.Primary.RootGame.Alias29.Draw2754P.read point2752 A.val.toFin).2 = (routeOf A, rankOf A) := by
+  have good : _root_.Alias29.U2754.DigestP.good point2752 (_root_.Alias29.U2754.DigestP.limbs A.val.toFin) :=
+    A.property
+  rw [Short2755.Primary.RootGame.Alias29.Draw2754P.read, dif_pos good]
+  rfl
+
+private theorem ordinary_ticket_digit (t : Ticket) (j : ℕ) (below : j < 44) :
+    _root_.Alias29.U2752.Verifier.RingDigits.digit (_root_.Alias29.Alphabet.decode t.2) j =
+      Short2755.Primary.RootGame.Alias29.Event.digits t j := by
+  let k : Fin 11 := ⟨j / 4, by omega⟩
+  have atGroup (g : Fin 11) :
+      _root_.Alias29.U2752.Verifier.RingDigits.symbol (_root_.Alias29.Alphabet.decode t.2) g.val =
+      _root_.Alias29.Alphabet.word (Short2755.Primary.RootGame.Alias29.Paths.lookup g.val)
+        ((Short2755.Primary.RootGame.Alias29.Paths.splitRanks t.2).1 g).val := by
+    fin_cases g <;> rfl
+  rw [_root_.Alias29.U2752.Verifier.RingDigits.digit, if_neg (by omega),
+    Short2755.Primary.RootGame.Alias29.Event.digits,
+    Short2755.Primary.RootGame.Alias29.Paths.ordinaryAt _ j k rfl]
+  exact congrArg (fun w => _root_.Alias29.Alphabet.digit w (j % 4)) (atGroup k)
+
+private theorem guard_ticket_digit (t : Ticket) :
+    let v := Short2755.Primary.RootGame.Alias29.Event.last t
+    let w := _root_.Alias29.U2752.Verifier.RingDigits.digit (_root_.Alias29.Alphabet.decode t.2)
+    w 44 = v.a ∧ w 45 = v.b ∧ w 46 = v.c := by
+  exact Short2755.Primary.RootGame.Alias29.PhysicalRanks.correctWord
+    (Short2755.Primary.RootGame.Alias29.Paths.splitRanks t.2).2
+
+/-- For the ticket read from the accepted digest, matching the owner depth identifies all low slots. -/
+theorem issuedAcceptedLowSlot_available (A : Accepted) (p : P) (H : Hash) (es : History size)
+    (profile : P → Fin 3) (cap : ℕ → ℕ) (i : ℕ) (l : Loc)
+    (range : i = 1 ∨ 4 ≤ i ∧ i < 48) (depth : Forward.depth A = 4 + (profile p).val)
+    (issued : (Short2755.Primary.RootGame.Alias29.Draw2754P.read point2752 A.val.toFin).2 ∈
+      tickets point2752 H es p)
+    (read : ReadsLowSlot A (widen (packed p)) i l) : available point2752 H profile cap es l = true := by
+  let t : ↥(tickets point2752 H es p) := ⟨_, issued⟩
+  have fields : t.val = (routeOf A, rankOf A) := accepted_read_ticket A
+  have seed : Forward.seed A = (Short2755.Primary.RootGame.Alias29.Event.owner (profile p) t.val).val := by
+    simp only [Forward.seed, Short2755.Primary.RootGame.Alias29.Event.owner,
+      Short2755.Primary.RootGame.Alias29.Event.width, fields, depth, pow_add] <;> rfl
+  have route : Forward.route A = t.val.1.2.val := by simp only [Forward.route, fields]
+  have values (j : ℕ) : Forward.value A j =
+      _root_.Alias29.U2752.Verifier.RingDigits.digit (_root_.Alias29.Alphabet.decode t.val.2) j := by
+    simp only [Forward.value, fields]
+  obtain ⟨at44, at45, at46⟩ := guard_ticket_digit t.val
+  apply issuedLowSlot_available A p H es profile cap i l range t _ _ read
+  · intro _
+    refine ⟨ticket_column_eq A (profile p) t.val seed route 46, ?_⟩
+    rw [values 46, at46, leafDeg, Nat.add_comm]
+  · intro notGuard
+    refine ⟨ticket_sibling_eq A (profile p) t.val seed route (i - 2), ?_⟩
+    rw [values, mateDeg]
+    by_cases below : i - 2 < 44
+    · rw [if_pos below]
+      exact ordinary_ticket_digit t.val (i - 2) below
+    · rw [if_neg below]
+      by_cases last : i - 2 = 44
+      · rw [if_pos last, last]
+        exact at44
+      · rw [if_neg last, show i - 2 = 45 by omega]
+        exact at45
+
+/-- A lower slot of an issued digest cannot read a location still unavailable after issuance. -/
+theorem issuedAcceptedLowSlot_update (A : Accepted) (p : P) (H : Hash) (es : History size)
+    (profile : P → Fin 3) (cap : ℕ → ℕ) (i : ℕ) (l : Loc) (u : Loc → Lab) (value : Lab)
+    (range : i = 1 ∨ 4 ≤ i ∧ i < 48) (depth : Forward.depth A = 4 + (profile p).val)
+    (issued : (Short2755.Primary.RootGame.Alias29.Draw2754P.read point2752 A.val.toFin).2 ∈
+      tickets point2752 H es p) (hidden : available point2752 H profile cap es l = false) :
+    lowSlot A (widen (packed p)) u i = lowSlot A (widen (packed p)) (Function.update u l value) i := by
+  apply lowSlot_update_of_unread
+  intro read
+  have seen := issuedAcceptedLowSlot_available A p H es profile cap i l range depth issued read
+  rw [hidden] at seen <;> contradiction
+
 #print axioms memberOfFreshRow
 #print axioms movedRow_memberOfFreshRow
 #print axioms movedRow_base
@@ -567,5 +684,10 @@ theorem issuedLowSlot_available (A : Accepted) (p : P) (H : Hash) (es : History 
 #print axioms compiledTree_realign
 #print axioms installedNonseedRefill
 #print axioms issuedLowSlot_available
+#print axioms ticket_column_eq
+#print axioms ticket_sibling_eq
+#print axioms accepted_read_ticket
+#print axioms issuedAcceptedLowSlot_available
+#print axioms issuedAcceptedLowSlot_update
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior

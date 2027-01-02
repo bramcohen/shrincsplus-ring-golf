@@ -58,8 +58,8 @@ theorem Receipt.At.lowWordsAcross_of_slots {t : Source V}
     (left : s.Fits D w) (right : t.Fits D v) (hb : Bank.book ⊆ D)
     (rl : OrdinaryRows l.x l.a) (rr : OrdinaryRows r.x r.a) (same : l.Shared r)
     (i : ℕ) (range : i = 1 ∨ 4 ≤ i ∧ i < 48)
-    (slot : Count.lowSlot r.a (widen (packed r.x.p)) (U s.seed s.hash) i =
-      Count.lowSlot r.a (widen (packed r.x.p)) (U t.seed t.hash) i) : threeWords l.v r.v (addr i) := by
+    (slot : Count.lowSlot r.r.a (widen (packed r.x.p)) (U s.seed s.hash) i =
+      Count.lowSlot r.r.a (widen (packed r.x.p)) (U t.seed t.hash) i) : threeWords l.v r.v (addr i) := by
   have a := Count.lowSaved l.r rl l.held.left i range
   have b := Count.lowSaved r.r rr r.held.left i range
   rw [al.allLabels left hb,same.place,same.accepted] at a
