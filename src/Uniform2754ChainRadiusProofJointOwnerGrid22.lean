@@ -27,8 +27,6 @@ set_option maxRecDepth 32000
 set_option maxHeartbeats 1600000
 set_option exponentiation.threshold 1500000
 
-def gridUnit := 1000000*2^320
-
 def gridWord (W : FullGrid) (m : Mask) (b s A : ℕ) : OwnerFee :=
   fun p t bit D k => if D ≤ 1 then 0 else
     W b s p D (if bit then t else t-1) (A-t-k) * dScale D m

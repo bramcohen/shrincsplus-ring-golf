@@ -1,4 +1,5 @@
-import Uniform2754ChainRadiusProofJointOwnerFlag22
+import Uniform2754ChainRadiusProofJointOwnerProfileCore
+import Uniform2754ChainRadiusProofJointHotPaid
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired

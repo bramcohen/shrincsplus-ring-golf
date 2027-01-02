@@ -1,3 +1,4 @@
+import Uniform2754ChainRadiusProofJointOwnerPriceCore
 import Uniform2754ChainRadiusProofJointOwnerWidths22
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 open Finset Contacts Cover Batch Paths
@@ -25,23 +26,6 @@ open Paired.Duty
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 32000
 set_option exponentiation.threshold 1500000
-
-theorem ownerSum (b A : ℕ) (freq : Code → ℕ) (I : Finset Mask)
-    (V : Mask → ℕ) (F : Mask → OwnerFee) :
-    (∑ m ∈ I,V m * ownerPrice b A freq (F m)) =
-      ownerPrice b A freq (fun p t a D k => ∑ m ∈ I,V m * F m p t a D k) := by
-  simp only [ownerPrice,mul_sum]
-  rw [sum_comm]
-  refine sum_congr rfl fun p _ => ?_
-  rw [sum_comm]
-  refine sum_congr rfl fun t _ => ?_
-  rw [sum_comm]
-  refine sum_congr rfl fun D _ => ?_
-  rw [sum_comm]
-  refine sum_congr rfl fun k _ => ?_
-  simp only [←sum_add_distrib,mul_sum]
-  refine sum_congr rfl fun m _ => ?_
-  ring
 
 def rateMask (V : Mask → ℕ) (D : ℕ) :=
   ∑ m ∈ Paired.Duty.selected 0 false false, V m * dScale D m
