@@ -54,5 +54,5 @@ reads the starting counter at seek and leaves its setup value separate.
 A selection retains `Issued`, the returned child values and the typed
 records at the winning offer and its return. A full frame retains the
 owner context, actual saturated index, prepared heap and records at word
-offset 150. This leaves execution of that handler open, including the
-case where a descendant fills before the right child of the root.
+offset 150. [The full handler](SignerOwnerFull.md) continues from this
+state, including when a descendant fills before the right child of the root.
