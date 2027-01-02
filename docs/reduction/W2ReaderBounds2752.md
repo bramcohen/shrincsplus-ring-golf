@@ -199,6 +199,42 @@ marginals and different equality-event probabilities.
 `ReaderMeasureSpace2752.md` already records the analogous
 joint-law requirement for the installed completion.
 
+### What can be transported by a population mean
+
+The measure branch already provides more than normalization.
+`Space.count_rows` converts weighted exterior mass to a count
+on its own ticket rows. `discarded` identifies the unusable
+count for its own prepared tags. `Common.physical_mean`
+works for any score of its fine index and destination table.
+`Direct.Placement.law` relates the mask and the uniform free
+fibre on the same draw, under its retained-coordinate witness.
+Its failure function uses `Owner.normalized R entry C`;
+the bundle uses `paidBase (bank a Q) input`. The equality of
+these decisions on the identified keys is one of the checks
+needed for the pushforward.
+
+A sufficient comparison for population-average obligations is
+equality of the joint law of the observations used by their
+scores. If every score factors through one shared observation,
+apply the equality to the indicator or rational fee function
+on that observation. The results are normalized means.
+Multiplying both sides by the positive cardinality of the
+*target* exterior–column population recovers its aggregate
+inequalities. This step needs no equality of the two population
+cardinalities. It does need the same constant discarded mass
+and the same tag-weight and slot observations wherever they
+occur on the right side.
+
+The per-exterior `hKb` premise is different. A joint mean
+identity alone provides its sum, and the target theorem
+expects an inequality with the exterior fixed. On the
+installed side use `WalkGates.drawCharge_at` with `CopyData`
+for each target cell, as the conditional assembly already
+does. Transporting an average back to each exterior would
+require a separate conditional-law argument. Likewise
+`grid_agreeStep_of_issued` uses the actual paired trial and
+cannot be supplied by equality in distribution.
+
 The bundle constructions above name the needed interfaces,
 but they do not supply this joint identification or the
 concrete opportunity families. Completing the closed
