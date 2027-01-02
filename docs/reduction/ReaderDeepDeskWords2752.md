@@ -55,3 +55,35 @@ words. The remaining inputs are therefore the quarter and middle
 answer comparisons on successful decodes, the middle decode
 comparison and the recorded predicate comparison on members.
 These inputs are gaps until proved for the installed population.
+
+## Discharging the family comparisons
+
+Use the same selected tag twice. The receipt agreement at the
+pinned owner inputs gives equality of the ordered tables and of
+the vectors. The two extra read functions are identically zero
+by pinnedReads. These are precisely the four inputs to the
+ordered cache, hence the caches agree. The quarter examination
+predicate uses this cache, that table and the ordinary zero
+labels. Those labels are projections of U at the same positions,
+so label equality identifies the examinations. Pinning makes the
+original recorded and examined predicates common. The added
+recorded cells depend only on the cache and the fixed direct
+predicate.
+
+The examined data and activity are cache projections. In the
+middle family the only remaining dependence on the background
+is paint at a ring query, always low byte 231. Thus the middle
+data, including the decoder, coincide. The hidden predicate on
+this history uses the same cache and the already compared
+grantHide. Replacing these in the candidate search preserves
+the selected option. The quarter data use common labels,
+activity, examination and ring words. Their two release tests
+agree by the reached-grant result. Thus all four family tests
+apply. The measured source counts are not needed for this
+argument. The estimate is one further Lean module.
+
+The common result is equality in the option type before fallback.
+This proves uniqueness of OptionalWordAt, including absence.
+Apply words_of_optional to obtain compatibility. The desk theorem
+still has a gap for a general release function. Its upper queries
+require release to factor through the raw table and coins.

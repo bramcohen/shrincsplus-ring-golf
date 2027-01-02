@@ -118,7 +118,7 @@ local notation "select" => fun b => (seededRecord a Q input b).selector
 
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (deepAt Form gateOther rule)
 
-theorem seeded_ring_words_of_other
+theorem seeded_ring_options_of_other
     (b : (seededTags a Q input).B) (E : List (Entry images2752.sizes))
     (q : Query) (low : q.2.toNat % 256 = 231) :
     letI := seededMemberTab a Q input
@@ -132,10 +132,9 @@ theorem seeded_ring_words_of_other
       deepAt (r.menu.layer r.seed (ordinaryHash i.1)) q = none → ¬ Form q →
       gateOther (r.menu.four r.seed (ordinaryHash i.1)) (ordinaryHash i.1) es q emptyView =
         gateOther (s.menu.four s.seed (ordinaryHash j.1)) (ordinaryHash j.1) fs q emptyView) →
-    Compatible (WordAt copies b E q) := by
+    UniqueAt (OptionalWordAt copies b E q) := by
   intro inst rows other
   letI := seededMemberTab a Q input
-  apply words_of_optional
   rintro left right ⟨_,_,i,es,fi,ti,ei,rfl⟩ ⟨_,_,j,fs,fj,tj,ej,rfl⟩
   have same : tags i.1 = tags j.1 :=
     (seeded_copy_selected_tag a Q input b₀ desks i.1 i.2).symm.trans
@@ -152,7 +151,7 @@ theorem seeded_ring_words_of_other
     omega
   have grant : r.menu.release (ordinaryHash i.1) es = s.menu.release (ordinaryHash j.1) fs :=
     (seeded_shared_fresh_grants a Q input b₀ desks d f menu i j es fs q
-      data.profile data.cap fi fj (ei.trans ej.symm)).1
+      d.profile d.cap fi fj (ei.trans ej.symm)).1
   change rule (r.menu.layer r.seed (ordinaryHash i.1)) es q emptyView =
     rule (s.menu.layer s.seed (ordinaryHash j.1)) fs q emptyView
   rw [← seed]
@@ -162,6 +161,6 @@ theorem seeded_ring_words_of_other
   rw [← seed] at gates
   exact gates
 
-#print axioms seeded_ring_words_of_other
+#print axioms seeded_ring_options_of_other
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior
