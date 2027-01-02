@@ -258,6 +258,8 @@ theorem free_probability {z i : ℕ} (h : i ≤ z) (b : Bool) :
     exact Fin.ext same
   refine (avg_transport (oriented b (z+1))
     (fun w => if free h w then (1 : ℚ) else 0)).trans ?_
+  change (avg (fun w : Bits (z+1) =>
+    if (fun j : Fin (i+1) => w (f j)) = seen i then (1 : ℚ) else 0)) = _
   have restrict := avg_restrict f inj (fun w => if w = seen i then (1 : ℚ) else 0)
   refine (avg_instance.trans restrict).trans ?_
   exact avg_instance.trans (avg_prescribed (seen i))
