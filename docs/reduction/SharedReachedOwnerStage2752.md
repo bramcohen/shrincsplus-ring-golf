@@ -188,6 +188,22 @@ rewrite the scheduled state to the canonical handoff state and call
 `shared_owner_block_cap_of_handoff`. A later candidate endpoint
 without first-occurrence does not provide this equality.
 
+There is a concrete place to retain the witness. In
+`canonical_shared_physical_windows`, the successful `.ht0` call to
+`lower_physical_window` returns an `after0` disjunction. Its success
+branch contains the actual time `b0`, the endpoint state `t`, a
+`Prefix image paid.h (PathWindow.nextStop .ht0) s t`, and
+`nextReady paid d w .ht0 ... s`. The current theorem discards
+`after0` with `_` when it assembles the three observed windows. A
+new Owner-specific version can return this success branch together
+with its original `paid`, `launch`, and `BankFrom`. The unresolved
+comparison is then sharply local: show the scheduled time
+`e s.val` equals this physical `b0` on a reached pass path. The
+existing time-bound proof only gives `e s.val ≤ b0`; equality needs
+exclusion of an earlier `.ht0` `StageEnd` or cut in that physical
+window. `quietC` addresses the cut, but a row-local first-handoff
+lemma is needed to exclude an earlier ring at PC `0x69cc`.
+
 Then `owner_hard_pow_le` bounds `R^K` by
 `zWidth(w) · priceQ(1250000)` throughout the cylinder. Split the
 successful moment into `G` and `¬G`, use the ordinary moment on
