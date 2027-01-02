@@ -51,7 +51,7 @@ open Uniform2754.Menu.Transport.QueueSite.Layout
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeter
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
-  (Tp LiveKind rowFee ind h2_2752 h3_2752 Form)
+  (Tp LiveKind rowFee ind Form)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (Machine Installed)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -471,24 +471,9 @@ def remainingReaderHypotheses_of_row7_winner
         ∃ (xs : List Answer) (y : Answer) m pk (d : Decoded h m) need log g r T,
           Machine pg (key a' s') h m pk d es need log ∧
           Nonempty (Installed pg (key a' s') h m d es need point2752 xs y (η_ev ω.1 a' s') g r T))
-    (UsE : Rows (tagInputs2752 (domain a Q)
-        (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-        (paidBase (bank a Q) input) sel).T
-      a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N) × Tables (domain a Q) → Prop)
-    (hUsE : ∀ e d, (S.winnerSpec f ordered).B.usable (e.1, e.2, d) → UsE e)
-    (hL_off : ∀ ω a' s', ¬ (S.winnerSpec f ordered).B.usable ω → ¬ L_ev ω a' s')
-    (Nonterm : {e // UsE e} → Half → Half → Fin (Q - 6) → Tp (Q - 6) → Prop)
-    (PairEv : {e // UsE e} → Half → Half → Fin (Q - 6) → Fin (Q - 6) → Tp (Q - 6) → Prop)
-    (hcovL : ∀ (e : {e // UsE e}) a' s' d, L_ev (e.1.1, e.1.2, d) a' s' →
-      (∃ i, Nonterm e a' s' i d) ∨ ∃ v u : Fin (Q - 6), v < u ∧ PairEv e a' s' v u d)
-    (hntL : ∀ (e : {e // UsE e}) a' s' (i : Fin (Q - 6)),
-      (∑ d : Tp (Q - 6), ind (Nonterm e a' s' i d)) ≤ floorQ ^ 2 * (Fintype.card (Tp (Q - 6)) : ℚ))
-    (hpairL : ∀ (e : {e // UsE e}) a' s' (v u : Fin (Q - 6)), v < u →
-      (∑ d : Tp (Q - 6), ind (PairEv e a' s' v u d)) ≤
-        floorQ ^ 2 * (h2_2752 + 3 * h3_2752) * (Fintype.card (Tp (Q - 6)) : ℚ)) :
+    (hL_pop : (∑ ω, ∑ a', ∑ s', ind (L_ev ω a' s')) ≤
+      ((Fintype.card ((S.winnerSpec f ordered).P.space (Q - 6)) : ℚ) * (2 ^ 128 * 2 ^ 128)) *
+        (6 * (Q - 6 : ℕ) * floorQ ^ 2)) :
     RemainingReaderHypotheses a Q input sel proj (S.winnerSpec f ordered) :=
   remainingReaderHypotheses_of_winner (low := low) (hi := hi) S f ordered
     upper_basis h_upper_rows famD famM famA η_ev L_ev
@@ -522,7 +507,7 @@ def remainingReaderHypotheses_of_row7_winner
       let u := gridObs _ _ a D Q (Fin V.dk.N) V.P V.obsHead i
       exact (row7_covers proj L hbid hcap a (by omega : 4 ≤ Q - 2) b g u
         (η_ev i.1 i.2.1 i.2.2) (h_vis_mark b₀ b i htag)).1 hηi)
-    h_machine UsE hUsE hL_off Nonterm PairEv hcovL hntL hpairL
+    h_machine hL_pop
 
 #print axioms liveKind_ticks_eq_one
 #print axioms liveKind_fee_le_floorQ

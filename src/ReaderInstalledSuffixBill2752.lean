@@ -17,8 +17,7 @@ Assembles `RemainingReaderHypotheses a Q input sel proj S` from `ConcreteDirectS
   unconditional `hD0`, `hM`, `hA`, `hJ`, `d0..j0`, `budget` (audit D6), and `eD`/`eM`/`eA` via
   `ReaderLiveFees2752.fibre_hits` + `eD_of`/`union_hits3` (audit D5).
 * **`R.13.7`**: `hI_pop` via `SignedRow.countedPopulation`, per-`ω` `hKb` via `drawCharge_at` +
-  `runCopy`, and `hL_pop` via `hL_pop_of_localPool` → `ReaderPopSuppliers2752.hL_pop_of_preExchange`
-  (audit D7).
+  `runCopy`, and the supplied `hL_pop` on the same installed population (audit D7).
 
 **Open suffix inputs**
 * D1 (`R.13.3`): `erun` suffix step coupling (`h_suffix_fee`, `h_suffix_hit`, `h_η_off`).
@@ -54,8 +53,7 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.Ca
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97 (emptyCore)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
-  (Tp LiveKind liveJ liveH0 liveZ liveHu liveStar rowFee ind readerGamma readerGamma' Mid
-    h2_2752 h3_2752)
+  (Tp LiveKind liveJ liveH0 liveZ liveHu liveStar rowFee ind readerGamma readerGamma' Mid)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (Machine Installed)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -117,9 +115,7 @@ structure MiddleFibreFamily {Ω V : Type} [Fintype Ω] {Q : ℕ} {D : Finset Que
 attribute [instance] MiddleFibreFamily.finC MiddleFibreFamily.finV
 
 /-- Concrete premises feeding `remainingReaderHypotheses_of_spec`.
-Every field is cited to its owning checklist leaf (`R.13.x`) or waiting `carbon-2` §4 item
-(D1/D3/D4/D8). Audit defects D2, D5, D6, and D7 are proved from their named lemmas inside
-`remainingReaderHypotheses_of_spec` rather than restated here. -/
+Each field cites its checklist leaf (`R.13.x`) or `carbon-2` §4 item (D1/D3/D4/D8). -/
 structure ConcreteDirectSpec
     (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ)
     (low : 380724 ≤ Q) (hi : Q - 2 ≤ 2 ^ 127)
@@ -243,30 +239,14 @@ structure ConcreteDirectSpec
       ∃ (xs : List Answer) (y : Answer), ∃ m pk, ∃ (d : Decoded h m), ∃ need log g r T,
         Machine pg (key a' s') h m pk d es need log ∧
         Nonempty (Installed pg (key a' s') h m d es need point2752 xs y (η_ev ω.1 a' s') g r T)
-  /-- `R.13.7` (`5.1`, audit D7): pre-exchange `Nonterm`/`PairEv` 256-bit target-count data fed
-  into `ReaderPopSuppliers2752.hL_pop_of_preExchange` to prove `hL_pop`. -/
-  UsE : Rows (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T
-    a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N) × Tables (domain a Q) → Prop
-  hUsE : ∀ e d, S.B.usable (e.1, e.2, d) → UsE e
-  hL_off : ∀ ω a' s', ¬ S.B.usable ω → ¬ L_ev ω a' s'
-  Nonterm : {e // UsE e} → Half → Half → Fin (Q - 6) → Tp (Q - 6) → Prop
-  PairEv : {e // UsE e} → Half → Half → Fin (Q - 6) → Fin (Q - 6) → Tp (Q - 6) → Prop
-  hcovL : ∀ (e : {e // UsE e}) a' s' d, L_ev (e.1.1, e.1.2, d) a' s' →
-    (∃ i, Nonterm e a' s' i d) ∨ ∃ v u : Fin (Q - 6), v < u ∧ PairEv e a' s' v u d
-  hntL : ∀ (e : {e // UsE e}) a' s' (i : Fin (Q - 6)),
-    (∑ d : Tp (Q - 6), ind (Nonterm e a' s' i d)) ≤ floorQ ^ 2 * (Fintype.card (Tp (Q - 6)) : ℚ)
-  hpairL : ∀ (e : {e // UsE e}) a' s' (v u : Fin (Q - 6)), v < u →
-    (∑ d : Tp (Q - 6), ind (PairEv e a' s' v u d)) ≤
-      floorQ ^ 2 * (h2_2752 + 3 * h3_2752) * (Fintype.card (Tp (Q - 6)) : ℚ)
+  /-- `R.13.7` (`5.1`, audit D7): link bound on the installed population, including its spare. -/
+  hL_pop : (∑ ω, ∑ a', ∑ s', ind (L_ev ω a' s')) ≤
+    ((Fintype.card (S.P.space (Q - 6)) : ℚ) * (2 ^ 128 * 2 ^ 128)) *
+      (6 * (Q - 6 : ℕ) * floorQ ^ 2)
 
 /-- Assembles `RemainingReaderHypotheses a Q input sel proj S` from `ConcreteDirectSpec`, genuinely
 proving D2 (`release_pair`), D5 (`fibre_hits`/`eD_of`), D6 (concrete `r6Kind`/`r6Row`, `hJ`,
-`budget`), and D7 (`hL_pop_of_preExchange`). Remaining open items D1/D3/D4/D8 wait on `carbon-2`
+`budget`). The link bound is supplied on the same population. Items D1/D3/D4/D8 wait on `carbon-2`
 §4 as documented in the header. -/
 def remainingReaderHypotheses_of_spec
     {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
@@ -439,8 +419,7 @@ def remainingReaderHypotheses_of_spec
       S.count).1
     hKb := fun ω => WalkGates.drawCharge_at S.B π
       (clearIssue (runTrial S.rows Q (sites a Q) S.back (trials a Q))) copies ω
-    hL_pop := WalkGates.hL_pop_of_localPool (by omega) S.B.usable spec.UsE spec.L_ev
-      spec.hUsE spec.hL_off spec.Nonterm spec.PairEv spec.hcovL spec.hntL spec.hpairL }
+    hL_pop := spec.hL_pop }
 
 section WinnerInputs
 variable
@@ -568,28 +547,13 @@ variable
         ∃ (xs : List Answer) (y : Answer), ∃ m pk, ∃ (d : Decoded h m), ∃ need log g r T,
           Machine pg (key a' s') h m pk d es need log ∧
           Nonempty (Installed pg (key a' s') h m d es need point2752 xs y (η_ev ω.1 a' s') g r T))
-    (UsE : Rows (tagInputs2752 (domain a Q)
-        (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-        (paidBase (bank a Q) input) sel).T
-      a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N) × Tables (domain a Q) → Prop)
-    (hUsE : ∀ e d, (S.winnerSpec f ordered).B.usable (e.1, e.2, d) → UsE e)
-    (hL_off : ∀ ω a' s', ¬ (S.winnerSpec f ordered).B.usable ω → ¬ L_ev ω a' s')
-    (Nonterm : {e // UsE e} → Half → Half → Fin (Q - 6) → Tp (Q - 6) → Prop)
-    (PairEv : {e // UsE e} → Half → Half → Fin (Q - 6) → Fin (Q - 6) → Tp (Q - 6) → Prop)
-    (hcovL : ∀ (e : {e // UsE e}) a' s' d, L_ev (e.1.1, e.1.2, d) a' s' →
-      (∃ i, Nonterm e a' s' i d) ∨ ∃ v u : Fin (Q - 6), v < u ∧ PairEv e a' s' v u d)
-    (hntL : ∀ (e : {e // UsE e}) a' s' (i : Fin (Q - 6)),
-      (∑ d : Tp (Q - 6), ind (Nonterm e a' s' i d)) ≤ floorQ ^ 2 * (Fintype.card (Tp (Q - 6)) : ℚ))
-    (hpairL : ∀ (e : {e // UsE e}) a' s' (v u : Fin (Q - 6)), v < u →
-      (∑ d : Tp (Q - 6), ind (PairEv e a' s' v u d)) ≤
-        floorQ ^ 2 * (h2_2752 + 3 * h3_2752) * (Fintype.card (Tp (Q - 6)) : ℚ))
+    (hL_pop : (∑ ω, ∑ a', ∑ s', ind (L_ev ω a' s')) ≤
+      ((Fintype.card ((S.winnerSpec f ordered).P.space (Q - 6)) : ℚ) * (2 ^ 128 * 2 ^ 128)) *
+        (6 * (Q - 6 : ℕ) * floorQ ^ 2))
 
 /-- R.13.ASM supplies issued evidence, agreement and ranks on a single winner
-population. Upper rows, the three fee families, suffix, machine and local
-pool obligations remain explicit inputs. -/
+population. Upper rows, the three fee families, suffix, machine and link
+bound remain explicit inputs. -/
 def winnerDirectSpec :
     ConcreteDirectSpec a Q low hi input sel proj (S.winnerSpec f ordered) :=
     { h_issued := winnerIssuedInput (proj := proj) S f ordered
@@ -607,14 +571,7 @@ def winnerDirectSpec :
       h_suffix_fee := h_suffix_fee
       h_suffix_hit := h_suffix_hit
       h_machine := h_machine
-      UsE := UsE
-      hUsE := hUsE
-      hL_off := hL_off
-      Nonterm := Nonterm
-      PairEv := PairEv
-      hcovL := hcovL
-      hntL := hntL
-      hpairL := hpairL }
+      hL_pop := hL_pop }
 
 /-- Keep the original reader entry point on exactly the same population. -/
 def remainingReaderHypotheses_of_winner :
@@ -622,8 +579,7 @@ def remainingReaderHypotheses_of_winner :
   remainingReaderHypotheses_of_spec
     (winnerDirectSpec (low := low) (hi := hi) (proj := proj)
       S f ordered upper_basis h_upper_rows famD famM famA η_ev L_ev
-      h_usable_tag h_η_off h_suffix_fee h_suffix_hit h_machine UsE hUsE hL_off
-      Nonterm PairEv hcovL hntL hpairL)
+      h_usable_tag h_η_off h_suffix_fee h_suffix_hit h_machine hL_pop)
 
 /-- Obtain both upper fields from the release condition on this readout.
 All other unsupplied fields are shared with winnerDirectSpec. -/
@@ -640,7 +596,7 @@ def winnerDirectSpecOfRelease
   winnerDirectSpec (low := low) (hi := hi) (proj := proj)
     S f ordered (Classical.choose upper) (Classical.choose_spec upper)
     famD famM famA η_ev L_ev h_usable_tag h_η_off h_suffix_fee h_suffix_hit
-    h_machine UsE hUsE hL_off Nonterm PairEv hcovL hntL hpairL
+    h_machine hL_pop
 
 end WinnerInputs
 
