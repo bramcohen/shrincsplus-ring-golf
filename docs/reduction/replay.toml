@@ -2908,3 +2908,12 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon2Alias29CheckLoadAudit2752]
+note = "Carbon2Alias29CheckLoadAudit2752.md"
+needs = ["git"]
+commits = ["da35d985b9da0f160e28c00381eaf861ae6dd447", "2771a4bab0d02a3c6e66a1e5d2092f838e2bc1ec"]
+lines = [
+  "da35d985b9 NOT_SOUND files=23 sizeAll_ok=22 broken_reachable_mods=8 broken_reachable_refs=264 broken_total_mods=30 broken_total_refs=528",
+  "2771a4bab0 NOT_SOUND files=7 sizeAll_ok=7 reachable_sizes_mods=7 broken_reachable_mods=6 broken_reachable_refs=84 broken_total_mods=6 broken_total_refs=84",
+]
