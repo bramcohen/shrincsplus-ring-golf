@@ -850,5 +850,13 @@ def cellTable6_16Of {C : Type} [Fintype C]
 def cellTable6_16 (Cst : Reentry.PPage) : Reentry.CellTableC 0 5 :=
   cellTable6_16FromReceipt receipt6_16 Cst
 
+#print axioms wf_ok_all
+#print axioms step_ok_all
+#print axioms guard_ok
+#print axioms gBank6_16_eq
+#print axioms eBank6_16_eq
+#print axioms receipt6_16
+#print axioms cellTable6_16Of
+#print axioms cellTable6_16
 end
 end Uniform2754.ChainDetailed.Product.Cell6_16
