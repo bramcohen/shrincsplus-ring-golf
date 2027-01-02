@@ -94,14 +94,17 @@ theorem boot_before_scan (order : bootStop (evalWithAnswerFn h (bothRun sk m)).1
   have e := p.finish (.inl order) room
   exact Prod.mk.inj e
 
-theorem startup_first (order : bootStop (evalWithAnswerFn h (bothRun sk m)).1)
+theorem startup_first_with_path (order : bootStop (evalWithAnswerFn h (bothRun sk m)).1)
     (room : (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ CYCLE_LIMIT)
     (state : (bootRun sk m h).1.getReg .x2 = 0x18d0)
     (ix : (bootRun sk m h).1.getMem 0x18d0 = 0)
     (paid : (bootRun sk m h).1.getMem 0x18d8 = 0) :
     evalWithAnswerFn h (startup sk m) = firstScan (bootRun sk m h).1 ∧
     frontSteps sk m h = (bootRun sk m h).2.steps + 33 ∧
-    calls h (startup sk m) = calls h (bothRun sk m) := by
+    calls h (startup sk m) = calls h (bothRun sk m) ∧
+    Prefix image h scanStop (tailEntry sk m) (evalWithAnswerFn h (startup sk m)) (frontSteps sk m h) ∧
+    TracePrefix h scanStop (tailEntry sk m) (evalWithAnswerFn h (startup sk m))
+      (frontSteps sk m h) (calls h (startup sk m)) := by
   obtain ⟨same,cost⟩ := boot_before_scan order (by omega)
   have pc : bootStop (bootRun sk m h).1 := same.symm ▸ order
   obtain ⟨r,z⟩ := scan_suffix h pc state ix paid
@@ -114,11 +117,35 @@ theorem startup_first (order : bootStop (evalWithAnswerFn h (bothRun sk m)).1)
   rw [← same,← cost] at first
   rw [← cost] at room
   have last : scanStop (firstScan (bootRun sk m h).1) := rfl
-  have eq := (first.1.trans r).finish (.inl last) room
-  have trace := (first.2.trans z).finish (.refl _) last room
-  rw [startup,evalWithAnswerFn_bind,evalWithAnswerFn_pure,calls_bind,calls_pure,List.append_nil]
-  rw [List.append_nil] at trace
-  exact ⟨congrArg Prod.fst eq,congrArg Prod.snd eq,trace⟩
+  have path := first.1.trans r
+  have tape := first.2.trans z
+  have eq := path.finish (.inl last) room
+  have traced := tape.finish (.refl _) last room
+  have state' : evalWithAnswerFn h (startup sk m) = firstScan (bootRun sk m h).1 := by
+    unfold startup
+    rw [evalWithAnswerFn_bind,evalWithAnswerFn_pure]
+    exact congrArg Prod.fst eq
+  have steps' : frontSteps sk m h = (bootRun sk m h).2.steps + 33 := congrArg Prod.snd eq
+  have calls' : calls h (startup sk m) = calls h (bothRun sk m) := by
+    unfold startup
+    rw [calls_bind,calls_pure,List.append_nil]
+    simpa only [List.append_nil] using traced
+  refine ⟨state',steps',calls',?_,?_⟩
+  · rw [state',steps']
+    exact path
+  · rw [state',steps',calls']
+    simpa only [List.append_nil] using tape
+
+theorem startup_first (order : bootStop (evalWithAnswerFn h (bothRun sk m)).1)
+    (room : (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ CYCLE_LIMIT)
+    (state : (bootRun sk m h).1.getReg .x2 = 0x18d0)
+    (ix : (bootRun sk m h).1.getMem 0x18d0 = 0)
+    (paid : (bootRun sk m h).1.getMem 0x18d8 = 0) :
+    evalWithAnswerFn h (startup sk m) = firstScan (bootRun sk m h).1 ∧
+    frontSteps sk m h = (bootRun sk m h).2.steps + 33 ∧
+    calls h (startup sk m) = calls h (bothRun sk m) := by
+  obtain ⟨state',steps,calls,_,_⟩ := startup_first_with_path order room state ix paid
+  exact ⟨state',steps,calls⟩
 
 theorem boot_front {tree : MachineState} {mark : Uniform2752.Digest.Mark}
     (order : bootStop (evalWithAnswerFn h (bothRun sk m)).1)

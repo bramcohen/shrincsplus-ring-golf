@@ -67,9 +67,11 @@ private theorem sim_identity (p : OracleComp HashSpec Execution) :
   | query_bind _ _ ih => exact .query_bind ih
 
 /-- A stopped prefix using all of its fuel reaches the same state in raw execution. -/
-theorem of_stopped {cut : MachineState → Prop} {n : ℕ}
+theorem of_stopped_at_length {cut : MachineState → Prop} {n : ℕ}
     (path : Prefix SignerLog.image h cut s t n) (trace : TracePrefix h cut s t n qs) :
-    TimedCalls h SignerLog.image s t qs := by
+    ((evalWithAnswerFn h (execute SignerLog.image n s)).exit = .unfinished ∧
+      (evalWithAnswerFn h (execute SignerLog.image n s)).state = t) ∧
+    ∀ fuel, calls h (execute SignerLog.image (fuel+n) s) = qs ++ calls h (execute SignerLog.image fuel t) := by
   let e := evalWithAnswerFn h (selfRunUntil SignerLog.image cut n s)
   have timing := path 0
   rw [Nat.zero_add] at timing
@@ -88,7 +90,12 @@ theorem of_stopped {cut : MachineState → Prop} {n : ℕ}
     (evalWithAnswerFn h (execute SignerLog.image n s)).exit =
       (evalWithAnswerFn h (execute SignerLog.image (n - e.2.steps) e.1)).exit at aligned
   rw [count, Nat.sub_self, endState, evaluated_execute_zero] at aligned
-  exact ⟨n,⟨aligned.2,aligned.1⟩,raw_calls_of_stopped_prefix path trace⟩
+  exact ⟨⟨aligned.2,aligned.1⟩,raw_calls_of_stopped_prefix path trace⟩
+
+theorem of_stopped {cut : MachineState → Prop} {n : ℕ}
+    (path : Prefix SignerLog.image h cut s t n) (trace : TracePrefix h cut s t n qs) :
+    TimedCalls h SignerLog.image s t qs :=
+  ⟨n,of_stopped_at_length path trace⟩
 
 end TimedCalls
 
