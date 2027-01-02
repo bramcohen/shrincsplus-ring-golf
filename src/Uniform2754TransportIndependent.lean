@@ -1,11 +1,115 @@
-import Uniform2754TransportExternalLaw
+import Uniform2754TransportRebaseRun
 import Uniform2754TransportQueueSiteBaseHistory
 namespace Uniform2754.Menu.Transport.QueueSite.Layout
 open Finset Uniform2754.Calls
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 1600000
 set_option exponentiation.threshold 550
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 5000
+section
+section
+def Earlier (k : Cell) : Prop := ∀ b i, quarterCell b i ≠ k
+
+def External {A : Type} (f : Table → A) : Prop :=
+  ∀ T U, (∀ k, Earlier k → T k = U k) → f T = f U
+
+theorem earlier_byte {k : Cell} (h : k.val % 256 ≠ 231) : Earlier k := by
+  intro b i e
+  subst k
+  apply h
+  simp only [quarterCell,Wire.Ring.packet]
+  omega
+
+theorem earlier_row {k : Cell} (h : 2 ≤ (k.val / 2^90) % 64) : Earlier k := by
+  intro b i e
+  subst k
+  simp only [quarterCell,Wire.Ring.packet,Wire.Ring.serial,Wire.quarter] at h
+  change 2 ≤ ((231 + i.1.val * 2^8 + ((7+1) * 2^8 + i.2.1.val * 2^14 +
+    1 * 2^26 + i.2.2.val * 2^32) * 2^64 +
+    (encode (b i.1 i.2.1 true)).val * 2^254 +
+    (encode (b i.1 i.2.1 false)).val * 2^383) / 2^90) % 64 at h
+  omega
+
+theorem preserved {A : Type} {f : Table → A} (hf : External f) (b c : Base) (T : Table) :
+    f (changeBase b c T) = f T := by
+  apply hf
+  intro k hk
+  exact congrArg T (switch_other b c hk)
+
+variable (f g : Table → Base) (hf : External f) (hg : External g)
+
+include hf hg in
+theorem double : Function.Involutive (fun T => changeBase (f T) (g T) T) := by
+  intro T
+  dsimp only
+  rw [preserved hf,preserved hg]
+  exact (changeBase (f T) (g T)).left_inv T
+
+def exchange (hf : External f) (hg : External g) : Table ≃ Table :=
+  (double f g hf hg).toPerm
+
+variable {K A : Type} [DecidableEq K] (w : Layout K)
+include hf hg in
+theorem exchange_run (T : Table) (d : Driver K A) (n : ℕ) (cur : Cursor K A) :
+    w.drive (g (exchange f g hf hg T)) (exchange f g hf hg T) d n cur =
+      w.drive (f T) T d n cur := by
+  change w.drive (g (changeBase (f T) (g T) T)) (changeBase (f T) (g T) T) d n cur = _
+  rw [preserved hg]
+  exact w.rebase_drive _ _ _ _ _ _
+
+#print axioms exchange_run
+#print axioms earlier_row
+end
+
+inductive Input (A : Type) where
+  | done (v : A)
+  | query (key : Cell) (early : Earlier key) (next : Answer → Input A)
+
+namespace Input
+variable {B : Type}
+def eval (T : Table) : Input B → B
+  | .done v => v
+  | .query k _ follow => eval T (follow (T k))
+
+theorem external (u : Input B) : External (fun T => eval T u) := by
+  intro T U same
+  induction u with
+  | done => rfl
+  | query k h follow ih =>
+    simp only [eval,same k h,ih]
+end Input
+
+variable {K A B : Type} [DecidableEq K] (w : Layout K)
+  (f g : Table → Base) (hf : External f) (hg : External g)
+  (pre : Table → B) (hp : External pre)
+  (d : B → Driver K A) (n : B → ℕ) (cur : B → Cursor K A)
+
+def sample (T : Table) := (pre T,w.drive (f T) T (d (pre T)) (n (pre T)) (cur (pre T)))
+
+include hf hg hp in
+theorem exchanged (T : Table) :
+    w.sample g pre d n cur (exchange f g hf hg T) = w.sample f pre d n cur T := by
+  have h : pre (exchange f g hf hg T) = pre T := preserved hp (f T) (g T) T
+  unfold sample
+  rw [h,w.exchange_run f g hf hg]
+
+include hf hg hp in
+theorem same_mass (weight : B × Option (Cursor K A) → ℚ) :
+    (∑ T, weight (w.sample f pre d n cur T)) =
+    (∑ T, weight (w.sample g pre d n cur T)) := by
+  apply Fintype.sum_equiv (exchange f g hf hg)
+  intro T
+  rw [w.exchanged f g hf hg pre hp]
+
+theorem fixed_input (u : Input Base) (b : Base) (p : Input B)
+    (weight : B × Option (Cursor K A) → ℚ) :
+    (∑ T, weight (w.sample (fun t => Input.eval t u) (fun t => Input.eval t p) d n cur T)) =
+    (∑ T, weight (w.sample (fun _ => b) (fun t => Input.eval t p) d n cur T)) :=
+  w.same_mass _ _ u.external (fun _ _ _ => rfl) _ p.external d n cur weight
+
+#print axioms fixed_input
+end
 
 /-- The private table region includes both ring rows and the owner-root calls. -/
 def LocalKey (k : Cell) :=
