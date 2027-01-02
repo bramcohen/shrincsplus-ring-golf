@@ -371,3 +371,41 @@ with the same source-size command in the working tree: `FeeCore` remains
 14/1,000 entries and is 59,587 bytes. The new sum theorem is a source
 proof awaiting a shared VM kernel check. The canonical instantiation and
 tail cover remain gaps.
+
+### Exact tail-loop index bridge
+
+Approach: identify the ranges of `upperPair` with the occurrence list
+before exchanging its sums. This is a definitional arithmetic step, not
+a numerical table check. For `T = buildTailIn k c prev R b f force`, its
+`before` field is `bookBefore b`. Unfolding the three branches of
+`bookBefore` and `Dated.before` gives, exactly for every natural `b`,
+
+`min (T.before + 1) 29 = Dated.before b + 1`.
+
+At `b = 0`, both sides are 29; at `b = 1`, both are 19; at every other
+`b`, both are 13. These are exact evaluations of the definitions, not
+measurements. Thus the entering `List.range` in `occurrences` covers
+precisely the entering `Finset.range` used by `upperPair`. The exit
+range in `tailQuiet` and `tailLoud` is `Finset.range (T.after + 1)`;
+the occurrence emitter uses
+`List.range (min (T.after + 1) (tailPoly B a m).length)`.
+The written source length formula says membership in the polynomial
+range is equivalent to the raw guard
+`z ≤ a + m + forced B`. The remaining outer conditions of
+`rawTailStep` are the same entering and exit range guards.
+
+For fixed entering `a`, arrival `m`, and exit `z` in these ranges,
+`emitted` is present exactly when its coefficient is nonzero and
+`a + m + forced B - z ≤ T.hi`. The latter is the raw inner exit guard.
+The emitted tag is the same Boolean test of `T.lo` and the exit gap
+used by `rawTailStep`. If the coefficient is zero, the existing
+`tailMaskCounts_sum_le` gives `quiet + loud ≤ 0`, so both raw count
+components vanish; omitting that occurrence does not change the price.
+This last application requires the canonical force bound
+`T.force ≤ 4`, supplied by `modeForceFree_fst_le`.
+
+Estimated Lean work is one branch calculation for the entering range,
+one `tailPoly_length` rewrite for the exit guard, and one zero-count
+lemma before the finite sum exchange. The source length theorem and
+force bound still await their relevant shared VM verdicts. The full
+sum exchange, normalization, and `RawPaid` remain open.
