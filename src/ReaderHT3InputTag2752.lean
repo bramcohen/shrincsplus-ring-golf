@@ -7,7 +7,6 @@ import Uniform2752NonceObservedOffer
 import Uniform2752NonceBankPay
 import Uniform2752NonceOwnerActive
 import ReaderWriterReceipt2752
-import InstructionCyclesPositive
 
 /-! Recover the physical HT3 input list from the exact fitted endpoint replies. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
@@ -16,7 +15,7 @@ open ShrincsGolf ShrincsGolf.Riscv OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
 open Alias29.U2752 (Top Signer SignerLog legacy2752)
 open Alias29.U2752.Signer.Scan.Attached (Layer)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid PaidKept OrdinaryRows Launch FirstTrial firstPaidArrived_with_dispatch firstHash HasOffer ReturnedOffer firstSeeksWithRows packed)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid PaidKept OrdinaryRows Launch FirstTrial firstPaidArrived_with_dispatch scan_steps_le_cycles firstHash HasOffer ReturnedOffer firstSeeksWithRows packed)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (RingCut result)
 open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open Alias29.U2752.LogCap (tailEntry)
@@ -608,14 +607,6 @@ def executeTerminal (image : Image) (h : Hash) (fuel : ℕ) (s : MachineState) :
   let run := evalWithAnswerFn h (Riscv.execute image fuel s)
   (run.exit, run.state)
 
-private theorem ordinary_steps_le_cycles {image : Image} {s t : MachineState} {n c : ℕ}
-    (path : Steps image s n c t) : n ≤ c := by
-  induction path with
-  | refl => exact Nat.le_refl _
-  | @step s t u i k c fetch next rest ih =>
-    have positive := instructionCycles_pos i
-    omega
-
 theorem executeTerminal_steps {image : Image} {h : Hash} {s t : MachineState} {n c : ℕ}
     (path : Steps image s n c t) (fuel : ℕ) :
     executeTerminal image h (fuel + n) s = executeTerminal image h fuel t := by
@@ -681,7 +672,7 @@ theorem execute_at_first_paid {x : Paid} (origin : x.old = x.v)
       executeTerminal im x.h CYCLE_LIMIT x.entry =
         executeTerminal im x.h (CYCLE_LIMIT - spent) x.t := by
   obtain ⟨n,c,run,price⟩ := dispatch
-  have dispatchSteps := ordinary_steps_le_cycles run
+  have dispatchSteps := scan_steps_le_cycles run
   let front := LogCap.frontSteps x.sk x.m x.h
   have frontRoom : front ≤ 4416150000 := x.frontSteps_le
   have frontEq : x.old =
