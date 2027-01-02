@@ -1,40 +1,155 @@
-import Uniform2754ChainWarmProofBulkF1
-import Uniform2754ChainWarmProofBulkF2
-import Uniform2754ChainWarmProofBulkF3
-import Uniform2754ChainWarmProofBulkF4
-import Uniform2754ChainWarmProofBulkF5
-import Uniform2754ChainWarmProofBulkF6
+import Uniform2754ChainWarmProofBulk
 import Uniform2754ChainWarmProofBulkF7
 import Uniform2754ChainWarmProofBulkF8
 import Uniform2754ChainWarmProofBulkF9
-import Uniform2754ChainWarmProofBulkF10
-import Uniform2754ChainWarmProofBulkF11
-import Uniform2754ChainWarmProofBulkF12
-import Uniform2754ChainWarmProofBulkF13
-import Uniform2754ChainWarmProofBulkF14
-import Uniform2754ChainWarmProofBulkF15
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight
 open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
 open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
-noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
-
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
-
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.PackedRow.MenuDP
 open PhysicalSum.ChainRim (guide)
 open PhysicalSum.ChainRim.Temperature (jointValid Current)
-
-set_option maxHeartbeats 2000000
-set_option maxRecDepth 26000
-set_option exponentiation.threshold 65536
 open Wide.History2754.Draws
+noncomputable section
+set_option exponentiation.threshold 65536
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 26000
+section
+namespace Bulk
+
+theorem front6 : Front 1 (masked 6) := by
+  have h : masked 6 = ({1,2} : Mask) := by decide +kernel
+  rw [h]
+  unfold Front
+  decide +kernel
+end Bulk
+end
+
+section
+namespace Bulk
+
+theorem front5 : Front 0 (masked 5) := by
+  have h : masked 5 = ({0,2} : Mask) := by decide +kernel
+  rw [h]
+  unfold Front
+  decide +kernel
+end Bulk
+end
+
+section
+namespace Bulk
+
+theorem front4 : Front 2 (masked 4) := by
+  have h : masked 4 = ({2} : Mask) := by decide +kernel
+  rw [h]
+  unfold Front
+  decide +kernel
+end Bulk
+end
+
+section
+namespace Bulk
+
+theorem front3 : Front 0 (masked 3) := by
+  have h : masked 3 = ({0,1} : Mask) := by decide +kernel
+  rw [h]
+  unfold Front
+  decide +kernel
+end Bulk
+end
+
+section
+namespace Bulk
+
+theorem front2 : Front 1 (masked 2) := by
+  have h : masked 2 = ({1} : Mask) := by decide +kernel
+  rw [h]
+  unfold Front
+  decide +kernel
+end Bulk
+end
+
+section
+namespace Bulk
+
+theorem front15 : Front 0 (masked 15) := by
+  have h : masked 15 = ({0,1,2,3} : Mask) := by decide +kernel
+  rw [h]
+  unfold Front
+  decide +kernel
+end Bulk
+end
+
+section
+namespace Bulk
+
+theorem front14 : Front 1 (masked 14) := by
+  have h : masked 14 = ({1,2,3} : Mask) := by decide +kernel
+  rw [h]
+  unfold Front
+  decide +kernel
+end Bulk
+end
+
+section
+namespace Bulk
+
+theorem front13 : Front 0 (masked 13) := by
+  have h : masked 13 = ({0,2,3} : Mask) := by decide +kernel
+  rw [h]
+  unfold Front
+  decide +kernel
+end Bulk
+end
+
+section
+namespace Bulk
+
+theorem front12 : Front 2 (masked 12) := by
+  have h : masked 12 = ({2,3} : Mask) := by decide +kernel
+  rw [h]
+  unfold Front
+  decide +kernel
+end Bulk
+end
+
+section
+namespace Bulk
+
+theorem front11 : Front 0 (masked 11) := by
+  have h : masked 11 = ({0,1,3} : Mask) := by decide +kernel
+  rw [h]
+  unfold Front
+  decide +kernel
+end Bulk
+end
+
+section
+namespace Bulk
+
+theorem front10 : Front 1 (masked 10) := by
+  have h : masked 10 = ({1,3} : Mask) := by decide +kernel
+  rw [h]
+  unfold Front
+  decide +kernel
+end Bulk
+end
+
+section
+namespace Bulk
+
+theorem front1 : Front 0 (masked 1) := by
+  have h : masked 1 = ({0} : Mask) := by decide +kernel
+  rw [h]
+  unfold Front
+  decide +kernel
+end Bulk
+end
 
 namespace Bulk
 
@@ -68,6 +183,6 @@ theorem frontMenu (d : Fin 4) (m : Mask) (h : m ∈ Bands.first d) : Front d m :
   rw [←maskSlot_ok m] at h ⊢
   obtain ⟨e, rfl⟩ := ordering (maskSlot m) d h
   exact fronts _ e
-
-#print axioms frontMenu
-
+end Bulk
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight

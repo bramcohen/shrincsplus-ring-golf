@@ -1,11 +1,8 @@
 import Uniform2754ChainWarmProofFourCore
-import Uniform2754ChainWarmProofFourVerify0
+import Uniform2754ChainWarmProofFourRates
 import Uniform2754ChainWarmProofFourRootRates
-import Uniform2754ChainWarmProofFourEndpoints
-import Uniform2754ChainWarmProofFourOdds
+import Uniform2754ChainWarmProofFour
 import Uniform2754ChainWarmProofFourOddsB
-import Uniform2754ChainWarmProofFourEvens
-import Uniform2754ChainWarmProofFourG4At2
 import Uniform2754ChainWarmProofFourRearChecks
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight
 open Finset Contacts Cover Batch Paths
@@ -13,22 +10,510 @@ open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired
 open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
-noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
-
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
-
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.PackedRow.MenuDP
 open PhysicalSum.ChainRim (guide)
 open PhysicalSum.ChainRim.Temperature (jointValid Current)
-
-set_option maxHeartbeats 2000000
-set_option maxRecDepth 26000
-set_option exponentiation.threshold 65536
 open Wide.History2754.Draws
+noncomputable section
+set_option exponentiation.threshold 65536
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 26000
+section
+namespace FourPool
+theorem rate0L0 : ∀ n j : Fin 5, 0+n.val ≤ 4 → j.val ≤ 0+n.val →
+    majorant (A3 (Event.width 0)) 0 0 n.val j.val = tab 0 0 n.val j.val := by decide +kernel
+theorem rate0L1 : ∀ n j : Fin 5, 1+n.val ≤ 4 → j.val ≤ 1+n.val →
+    majorant (A3 (Event.width 0)) 0 1 n.val j.val = tab 0 1 n.val j.val := by decide +kernel
+theorem rate0L2 : ∀ n j : Fin 5, 2+n.val ≤ 4 → j.val ≤ 2+n.val →
+    majorant (A3 (Event.width 0)) 0 2 n.val j.val = tab 0 2 n.val j.val := by decide +kernel
+theorem rate0L3 : ∀ n j : Fin 5, 3+n.val ≤ 4 → j.val ≤ 3+n.val →
+    majorant (A3 (Event.width 0)) 0 3 n.val j.val = tab 0 3 n.val j.val := by decide +kernel
+theorem rate0L4 : ∀ n j : Fin 5, 4+n.val ≤ 4 → j.val ≤ 4+n.val →
+    majorant (A3 (Event.width 0)) 0 4 n.val j.val = tab 0 4 n.val j.val := by decide +kernel
+end FourPool
+end
+
+section
+namespace FourPool
+theorem front1 : Front 0 (masked 1) := by
+  have z : masked 1 = ({0} : Mask) := by decide +kernel
+  rw [z]
+  have tab : ∀ a h : Fin 5,h.val ≤ a.val →
+      frontRow 4 0 0 ({0} : Mask) false a.val h.val ≤ upF ({0} : Mask).card a.val h.val := by decide +kernel
+  intro c a h hh
+  have stable (x : ℕ) (m : Mask) : frontRow 4 0 x m false = frontRow 4 0 0 m false := by
+    funext a h
+    simp only [frontRow,show ¬(13 ≤ 4 ∧ false = true) by decide,if_false,initialRows,
+      show (2:ℕ)^((0:Fin 4).val+1)-2=0 by decide,Nat.mul_zero]
+  rw [stable c.val]
+  exact tab a h hh
+#print axioms front1
+theorem front3 : Front 0 (masked 3) := by
+  have z : masked 3 = ({0,1} : Mask) := by decide +kernel
+  rw [z]
+  have tab : ∀ a h : Fin 5,h.val ≤ a.val →
+      frontRow 4 0 0 ({0,1} : Mask) false a.val h.val ≤ upF ({0,1} : Mask).card a.val h.val := by decide +kernel
+  intro c a h hh
+  have stable (x : ℕ) (m : Mask) : frontRow 4 0 x m false = frontRow 4 0 0 m false := by
+    funext a h
+    simp only [frontRow,show ¬(13 ≤ 4 ∧ false = true) by decide,if_false,initialRows,
+      show (2:ℕ)^((0:Fin 4).val+1)-2=0 by decide,Nat.mul_zero]
+  rw [stable c.val]
+  exact tab a h hh
+#print axioms front3
+theorem front5 : Front 0 (masked 5) := by
+  have z : masked 5 = ({0,2} : Mask) := by decide +kernel
+  rw [z]
+  have tab : ∀ a h : Fin 5,h.val ≤ a.val →
+      frontRow 4 0 0 ({0,2} : Mask) false a.val h.val ≤ upF ({0,2} : Mask).card a.val h.val := by decide +kernel
+  intro c a h hh
+  have stable (x : ℕ) (m : Mask) : frontRow 4 0 x m false = frontRow 4 0 0 m false := by
+    funext a h
+    simp only [frontRow,show ¬(13 ≤ 4 ∧ false = true) by decide,if_false,initialRows,
+      show (2:ℕ)^((0:Fin 4).val+1)-2=0 by decide,Nat.mul_zero]
+  rw [stable c.val]
+  exact tab a h hh
+#print axioms front5
+theorem front7 : Front 0 (masked 7) := by
+  have z : masked 7 = ({0,1,2} : Mask) := by decide +kernel
+  rw [z]
+  have tab : ∀ a h : Fin 5,h.val ≤ a.val →
+      frontRow 4 0 0 ({0,1,2} : Mask) false a.val h.val ≤ upF ({0,1,2} : Mask).card a.val h.val := by decide +kernel
+  intro c a h hh
+  have stable (x : ℕ) (m : Mask) : frontRow 4 0 x m false = frontRow 4 0 0 m false := by
+    funext a h
+    simp only [frontRow,show ¬(13 ≤ 4 ∧ false = true) by decide,if_false,initialRows,
+      show (2:ℕ)^((0:Fin 4).val+1)-2=0 by decide,Nat.mul_zero]
+  rw [stable c.val]
+  exact tab a h hh
+end FourPool
+end
+
+section
+namespace FourPool
+
+theorem rear4At2 : Rear 2 (masked 4) := by
+  have h : masked 4 = ({2} : Mask) := by decide +kernel
+  rw [h]
+  unfold Rear
+  simp [backRow,finalRows,Wide.History2754.firstLoss,PhysicalSum.ChainRim.PackedRow.MenuDP.menuSlots]
+  decide +kernel
+end FourPool
+end
+
+section
+namespace FourPool
+theorem front2C0 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 0 (masked 2) false a.val h.val ≤ upF (masked 2).card a.val h.val := by
+  have z : masked 2 = ({1} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front2C1 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 1 (masked 2) false a.val h.val ≤ upF (masked 2).card a.val h.val := by
+  have z : masked 2 = ({1} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front2C2 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 2 (masked 2) false a.val h.val ≤ upF (masked 2).card a.val h.val := by
+  have z : masked 2 = ({1} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front2C3 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 3 (masked 2) false a.val h.val ≤ upF (masked 2).card a.val h.val := by
+  have z : masked 2 = ({1} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front2C4 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 4 (masked 2) false a.val h.val ≤ upF (masked 2).card a.val h.val := by
+  have z : masked 2 = ({1} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front2 : Front 1 (masked 2) := by
+  intro c a h hh
+  fin_cases c
+  · exact front2C0 a h hh
+  · exact front2C1 a h hh
+  · exact front2C2 a h hh
+  · exact front2C3 a h hh
+  · exact front2C4 a h hh
+#print axioms front2
+theorem front4C0 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 2 0 (masked 4) false a.val h.val ≤ upF (masked 4).card a.val h.val := by
+  have z : masked 4 = ({2} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front4C1 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 2 1 (masked 4) false a.val h.val ≤ upF (masked 4).card a.val h.val := by
+  have z : masked 4 = ({2} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front4C2 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 2 2 (masked 4) false a.val h.val ≤ upF (masked 4).card a.val h.val := by
+  have z : masked 4 = ({2} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front4C3 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 2 3 (masked 4) false a.val h.val ≤ upF (masked 4).card a.val h.val := by
+  have z : masked 4 = ({2} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front4C4 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 2 4 (masked 4) false a.val h.val ≤ upF (masked 4).card a.val h.val := by
+  have z : masked 4 = ({2} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front4 : Front 2 (masked 4) := by
+  intro c a h hh
+  fin_cases c
+  · exact front4C0 a h hh
+  · exact front4C1 a h hh
+  · exact front4C2 a h hh
+  · exact front4C3 a h hh
+  · exact front4C4 a h hh
+#print axioms front4
+theorem front6C0 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 0 (masked 6) false a.val h.val ≤ upF (masked 6).card a.val h.val := by
+  have z : masked 6 = ({1,2} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front6C1 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 1 (masked 6) false a.val h.val ≤ upF (masked 6).card a.val h.val := by
+  have z : masked 6 = ({1,2} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front6C2 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 2 (masked 6) false a.val h.val ≤ upF (masked 6).card a.val h.val := by
+  have z : masked 6 = ({1,2} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front6C3 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 3 (masked 6) false a.val h.val ≤ upF (masked 6).card a.val h.val := by
+  have z : masked 6 = ({1,2} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front6C4 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 4 (masked 6) false a.val h.val ≤ upF (masked 6).card a.val h.val := by
+  have z : masked 6 = ({1,2} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front6 : Front 1 (masked 6) := by
+  intro c a h hh
+  fin_cases c
+  · exact front6C0 a h hh
+  · exact front6C1 a h hh
+  · exact front6C2 a h hh
+  · exact front6C3 a h hh
+  · exact front6C4 a h hh
+#print axioms front6
+theorem front8C0 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 3 0 (masked 8) false a.val h.val ≤ upF (masked 8).card a.val h.val := by
+  have z : masked 8 = ({3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front8C1 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 3 1 (masked 8) false a.val h.val ≤ upF (masked 8).card a.val h.val := by
+  have z : masked 8 = ({3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front8C2 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 3 2 (masked 8) false a.val h.val ≤ upF (masked 8).card a.val h.val := by
+  have z : masked 8 = ({3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front8C3 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 3 3 (masked 8) false a.val h.val ≤ upF (masked 8).card a.val h.val := by
+  have z : masked 8 = ({3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front8C4 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 3 4 (masked 8) false a.val h.val ≤ upF (masked 8).card a.val h.val := by
+  have z : masked 8 = ({3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front8 : Front 3 (masked 8) := by
+  intro c a h hh
+  fin_cases c
+  · exact front8C0 a h hh
+  · exact front8C1 a h hh
+  · exact front8C2 a h hh
+  · exact front8C3 a h hh
+  · exact front8C4 a h hh
+#print axioms front8
+theorem front10C0 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 0 (masked 10) false a.val h.val ≤ upF (masked 10).card a.val h.val := by
+  have z : masked 10 = ({1,3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front10C1 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 1 (masked 10) false a.val h.val ≤ upF (masked 10).card a.val h.val := by
+  have z : masked 10 = ({1,3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front10C2 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 2 (masked 10) false a.val h.val ≤ upF (masked 10).card a.val h.val := by
+  have z : masked 10 = ({1,3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front10C3 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 3 (masked 10) false a.val h.val ≤ upF (masked 10).card a.val h.val := by
+  have z : masked 10 = ({1,3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front10C4 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 4 (masked 10) false a.val h.val ≤ upF (masked 10).card a.val h.val := by
+  have z : masked 10 = ({1,3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front10 : Front 1 (masked 10) := by
+  intro c a h hh
+  fin_cases c
+  · exact front10C0 a h hh
+  · exact front10C1 a h hh
+  · exact front10C2 a h hh
+  · exact front10C3 a h hh
+  · exact front10C4 a h hh
+#print axioms front10
+theorem front12C0 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 2 0 (masked 12) false a.val h.val ≤ upF (masked 12).card a.val h.val := by
+  have z : masked 12 = ({2,3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front12C1 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 2 1 (masked 12) false a.val h.val ≤ upF (masked 12).card a.val h.val := by
+  have z : masked 12 = ({2,3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front12C2 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 2 2 (masked 12) false a.val h.val ≤ upF (masked 12).card a.val h.val := by
+  have z : masked 12 = ({2,3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front12C3 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 2 3 (masked 12) false a.val h.val ≤ upF (masked 12).card a.val h.val := by
+  have z : masked 12 = ({2,3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front12C4 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 2 4 (masked 12) false a.val h.val ≤ upF (masked 12).card a.val h.val := by
+  have z : masked 12 = ({2,3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front12 : Front 2 (masked 12) := by
+  intro c a h hh
+  fin_cases c
+  · exact front12C0 a h hh
+  · exact front12C1 a h hh
+  · exact front12C2 a h hh
+  · exact front12C3 a h hh
+  · exact front12C4 a h hh
+#print axioms front12
+theorem front14C0 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 0 (masked 14) false a.val h.val ≤ upF (masked 14).card a.val h.val := by
+  have z : masked 14 = ({1,2,3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front14C1 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 1 (masked 14) false a.val h.val ≤ upF (masked 14).card a.val h.val := by
+  have z : masked 14 = ({1,2,3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front14C2 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 2 (masked 14) false a.val h.val ≤ upF (masked 14).card a.val h.val := by
+  have z : masked 14 = ({1,2,3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front14C3 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 3 (masked 14) false a.val h.val ≤ upF (masked 14).card a.val h.val := by
+  have z : masked 14 = ({1,2,3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front14C4 : ∀ a h : Fin 5,h.val ≤ a.val →
+    frontRow 4 1 4 (masked 14) false a.val h.val ≤ upF (masked 14).card a.val h.val := by
+  have z : masked 14 = ({1,2,3} : Mask) := by decide +kernel
+  rw [z]
+  decide +kernel
+
+theorem front14 : Front 1 (masked 14) := by
+  intro c a h hh
+  fin_cases c
+  · exact front14C0 a h hh
+  · exact front14C1 a h hh
+  · exact front14C2 a h hh
+  · exact front14C3 a h hh
+  · exact front14C4 a h hh
+end FourPool
+end
+
+section
+namespace FourPool
+
+def thin (d : Fin 4) (l : ℕ) :=
+  ∑ m ∈ Bands.first d, banded (4-l) (min (4-l) 2) fun n =>
+    if 2 < l+n then 0 else ∑ v ∈ range (l+n+1),
+      peak n (fun t => A3 16 7 m l n t v false + A3 16 7 m l n t v true) *
+        max 0 (panel (l+n) v m.card)
+
+theorem thinEq (d : Fin 4) (l : ℕ) : startQ4 d l = thin d l := by
+  unfold startQ4 thin
+  apply sum_congr rfl
+  intro m _
+  apply congrArg (banded _ _)
+  funext n
+  split
+  · rename_i hn
+    have z : ∀ v f,panel (l+n) v f = 0 := by
+      intro v f
+      unfold panel
+      split <;> first | rfl | omega
+    simp [z]
+  rfl
+
+theorem checkThin : ∀ i : Fin 3, ∀ d : Fin 4, ∀ l : Fin 5,
+    max 0 (thin d l.val) ≤ cutoffQ4 i 0 l.val := by decide +kernel
+
+theorem initialCheck : ∀ i,localStart i := by
+  intro i d l
+  rw [thinEq]
+  exact checkThin i d l
+
+theorem billQ4 : finalInvoice ≤ 37353309 / 10^9 := by decide +kernel
+
+
+theorem panel00At1 : tail 0 0 1 ≤ panel 0 0 1 := by decide +kernel
+theorem panel00At2 : tail 0 0 2 ≤ panel 0 0 2 := by decide +kernel
+theorem panel00At3 : tail 0 0 3 ≤ panel 0 0 3 := by decide +kernel
+theorem panel00At4 : tail 0 0 4 ≤ panel 0 0 4 := by decide +kernel
+theorem panel00 : ∀ f : Fin 4, tail 0 0 (f.val+1) ≤ panel 0 0 (f.val+1) := by
+  intro f
+  fin_cases f
+  · exact panel00At1
+  · exact panel00At2
+  · exact panel00At3
+  · exact panel00At4
+
+theorem panel10At1 : tail 1 0 1 ≤ panel 1 0 1 := by decide +kernel
+theorem panel10At2 : tail 1 0 2 ≤ panel 1 0 2 := by decide +kernel
+theorem panel10At3 : tail 1 0 3 ≤ panel 1 0 3 := by decide +kernel
+theorem panel10At4 : tail 1 0 4 ≤ panel 1 0 4 := by decide +kernel
+theorem panel10 : ∀ f : Fin 4, tail 1 0 (f.val+1) ≤ panel 1 0 (f.val+1) := by
+  intro f
+  fin_cases f
+  · exact panel10At1
+  · exact panel10At2
+  · exact panel10At3
+  · exact panel10At4
+
+theorem panel11At1 : tail 1 1 1 ≤ panel 1 1 1 := by decide +kernel
+theorem panel11At2 : tail 1 1 2 ≤ panel 1 1 2 := by decide +kernel
+theorem panel11At3 : tail 1 1 3 ≤ panel 1 1 3 := by decide +kernel
+theorem panel11At4 : tail 1 1 4 ≤ panel 1 1 4 := by decide +kernel
+theorem panel11 : ∀ f : Fin 4, tail 1 1 (f.val+1) ≤ panel 1 1 (f.val+1) := by
+  intro f
+  fin_cases f
+  · exact panel11At1
+  · exact panel11At2
+  · exact panel11At3
+  · exact panel11At4
+
+theorem panel20At1 : tail 2 0 1 ≤ panel 2 0 1 := by decide +kernel
+theorem panel20At2 : tail 2 0 2 ≤ panel 2 0 2 := by decide +kernel
+theorem panel20At3 : tail 2 0 3 ≤ panel 2 0 3 := by decide +kernel
+theorem panel20At4 : tail 2 0 4 ≤ panel 2 0 4 := by decide +kernel
+theorem panel20 : ∀ f : Fin 4, tail 2 0 (f.val+1) ≤ panel 2 0 (f.val+1) := by
+  intro f
+  fin_cases f
+  · exact panel20At1
+  · exact panel20At2
+  · exact panel20At3
+  · exact panel20At4
+
+theorem panel21At1 : tail 2 1 1 ≤ panel 2 1 1 := by decide +kernel
+theorem panel21At2 : tail 2 1 2 ≤ panel 2 1 2 := by decide +kernel
+theorem panel21At3 : tail 2 1 3 ≤ panel 2 1 3 := by decide +kernel
+theorem panel21At4 : tail 2 1 4 ≤ panel 2 1 4 := by decide +kernel
+theorem panel21 : ∀ f : Fin 4, tail 2 1 (f.val+1) ≤ panel 2 1 (f.val+1) := by
+  intro f
+  fin_cases f
+  · exact panel21At1
+  · exact panel21At2
+  · exact panel21At3
+  · exact panel21At4
+
+theorem panel22At1 : tail 2 2 1 ≤ panel 2 2 1 := by decide +kernel
+theorem panel22At2 : tail 2 2 2 ≤ panel 2 2 2 := by decide +kernel
+theorem panel22At3 : tail 2 2 3 ≤ panel 2 2 3 := by decide +kernel
+theorem panel22At4 : tail 2 2 4 ≤ panel 2 2 4 := by decide +kernel
+theorem panel22 : ∀ f : Fin 4, tail 2 2 (f.val+1) ≤ panel 2 2 (f.val+1) := by
+  intro f
+  fin_cases f
+  · exact panel22At1
+  · exact panel22At2
+  · exact panel22At3
+  · exact panel22At4
+
+
+theorem panelChecks : PanelChecks := by
+  intro c hc v hv f lf hf
+  let x : Fin 4 := ⟨f-1,by omega⟩
+  have fx : f = x.val+1 := by dsimp [x]; omega
+  rw [fx]
+  by_cases h : 2 < c
+  · have z : tail c v (x.val+1) = 0 := by
+      unfold tail banded lift scan
+      have e : ∀ n, 2 < c+n := fun _ => by omega
+      simp only [if_pos (e _),mul_zero,sum_const_zero]
+    rw [z]
+    interval_cases c <;> simp [panel]
+  interval_cases c
+  · have : v = 0 := by omega
+    subst v
+    exact panel00 x
+  · interval_cases v
+    · exact panel10 x
+    · exact panel11 x
+  interval_cases v
+  · exact panel20 x
+  · exact panel21 x
+  · exact panel22 x
+end FourPool
+end
 
 namespace FourPool
 
@@ -224,7 +709,6 @@ theorem checkedQ4 :
 
 theorem loadFour : Tight.Witness (2^500) 3 (37353309/10^9) :=
   ⟨poolPolicy,checkedQ4⟩
-
-#print axioms checkedQ4
-#print axioms loadFour
-
+end FourPool
+end
+end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight
