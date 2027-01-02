@@ -115,6 +115,64 @@ theorem posteriorWt_sum_one (dec : BitVec 256 → Option Answer)
   rw [← Fintype.prod_sum (posteriorFactor dec words)]
   simp only [posteriorFactor_sum_one, Finset.prod_const_one]
 
+private def rowPosterior (dec : BitVec 256 → Option Answer) (f : Option Answer → BitVec 256)
+    (word : BitVec 256) : ℚ :=
+  ∏ o : Option Answer, if o = dec word then
+    if word = f o then 1 else 0
+  else unifFiberWt dec o (f o)
+
+private theorem rowPosterior_sum (dec : BitVec 256 → Option Answer)
+    (f : Option Answer → BitVec 256) :
+    (∑ word : BitVec 256, rowPosterior dec f word) =
+      (Fintype.card (BitVec 256) : ℚ) * ∏ o : Option Answer, unifFiberWt dec o (f o) := by
+  let prior (o : Option Answer) := unifFiberWt dec o (f o)
+  let rest (o : Option Answer) := ∏ p ∈ univ.erase o, prior p
+  let fibre (o : Option Answer) := univ.filter (fun word => dec word = o)
+  have atOption (o : Option Answer) (w : BitVec 256) (hw : dec w = o) :
+      rowPosterior dec f w = (if w = f o then 1 else 0) * rest o := by
+    unfold rowPosterior
+    rw [hw, ← Finset.mul_prod_erase _ _ (mem_univ o), if_pos rfl]
+    apply congrArg (fun q : ℚ => (if w = f o then 1 else 0) * q)
+    refine prod_congr rfl fun p hp => ?_
+    exact if_neg (ne_of_mem_erase hp)
+  have grouped (o : Option Answer) :
+      (∑ w ∈ fibre o, rowPosterior dec f w) =
+        ((fibre o).card : ℚ) * (∏ p, prior p) := by
+    calc
+      _ = ∑ w ∈ fibre o, if w = f o then rest o else 0 := by
+        refine sum_congr rfl fun w hw => ?_
+        rw [atOption o w (mem_filter.mp hw).2, ite_mul, one_mul, zero_mul]
+      _ = (if dec (f o) = o then 1 else 0) * rest o := by
+        simp only [sum_ite_eq', fibre, mem_filter, mem_univ, true_and, ite_mul, one_mul, zero_mul]
+      _ = _ := by
+        rw [← fiber_card_mul_unifFiberWt, mul_assoc]
+        exact congrArg (fun q : ℚ => ((fibre o).card : ℚ) * q)
+          (Finset.mul_prod_erase univ prior (mem_univ o))
+  have cards : (∑ o, (fibre o).card) = Fintype.card (BitVec 256) := by
+    have h := Finset.sum_fiberwise (s := (univ : Finset (BitVec 256))) (g := dec)
+      (f := fun _ => (1 : ℕ))
+    simpa only [fibre, Finset.sum_const, nsmul_eq_mul, mul_one, card_univ] using h
+  rw [← Finset.sum_fiberwise (s := univ) (g := dec), show
+    (∑ o, ∑ w ∈ fibre o, rowPosterior dec f w) =
+      ∑ o, ((fibre o).card : ℚ) * ∏ p, prior p from sum_congr rfl fun o _ => grouped o,
+    ← sum_mul, ← Nat.cast_sum, cards]
+
+/-- Averaging over independent observed frame words recovers the candidate prior. -/
+theorem posteriorWt_frame_sum (dec : BitVec 256 → Option Answer) (f : FibTab) :
+    (∑ words : Salt × Message → BitVec 256, posteriorWt dec words f) =
+      (Fintype.card (BitVec 256) : ℚ) ^ Fintype.card (Salt × Message) * sfWeight dec f := by
+  have product (words : Salt × Message → BitVec 256) :
+      posteriorWt dec words f = ∏ k : Salt × Message, rowPosterior dec (fun o => f (k, o)) (words k) := by
+    unfold posteriorWt rowPosterior
+    rw [Fintype.prod_prod_type]
+    simp only [posteriorFactor, eq_comm]
+  simp_rw [product]
+  rw [← Fintype.prod_sum (fun k word => rowPosterior dec (fun o => f (k, o)) word)]
+  simp_rw [rowPosterior_sum]
+  rw [Finset.prod_mul_distrib, Finset.prod_const, card_univ]
+  unfold sfWeight
+  rw [Fintype.prod_prod_type]
+
 private def posteriorOptionWt (live : Bool) (dec : BitVec 256 → Option Answer)
     (words : Salt × Message → BitVec 256) : Option FibTab → ℚ
   | none => if live then 0 else 1
@@ -243,6 +301,7 @@ theorem start_fiber_card (r : Salt) :
 #print axioms sfDraw
 #print axioms posteriorWt_nonneg
 #print axioms posteriorWt_sum_one
+#print axioms posteriorWt_frame_sum
 #print axioms posteriorProductWt_nonneg
 #print axioms posteriorProductWt_seed_salt_mass
 #print axioms posteriorProductWt_sum_one
