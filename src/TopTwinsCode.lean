@@ -106,7 +106,7 @@ theorem testSteps_shared (block : ScanAt im base) (pc : s.pc = base) :
   have run := symRun_reloc test rfl (CodeAt.sub block 0 1 (by decide)) s
     (pc.trans (BitVec.add_zero _).symm) trivial
   have tgt : test.res.pc.eval s = if s.getReg .x16 = s.getReg .x8 then 4140 else 4100 := by
-    simp only [test.res, E.eval, CmpOp.eval, beq_iff_eq]
+    simp only [E.eval, CmpOp.eval, beq_iff_eq]
     rfl
   rw [tgt] at run
   by_cases e : s.getReg .x16 = s.getReg .x8
@@ -127,7 +127,7 @@ theorem Ready.lowSteps_shared (h : Ready s n) (block : ScanAt im base) (pc : s.p
       (base + if s.getMem (s.getReg .x16) ≠ s.getReg .x13 then 36 else 12)) := by
   have run := symRun_reloc low rfl (CodeAt.sub block 1 2 (by decide)) s pc h.validLow
   have tgt : low.res.pc.eval s = if s.getMem (s.getReg .x16) ≠ s.getReg .x13 then 4128 else 4104 := by
-    simp only [low.res, E.eval, CmpOp.eval, bne_iff_ne]
+    simp only [E.eval, CmpOp.eval, bne_iff_ne]
     rfl
   rw [tgt] at run
   by_cases e : s.getMem (s.getReg .x16) ≠ s.getReg .x13
@@ -149,7 +149,7 @@ theorem Ready.highSteps_shared (h : Ready s n) (block : ScanAt im base) (pc : s.
   have run := symRun_reloc high rfl (CodeAt.sub block 3 2 (by decide)) s pc h.validHigh
   have tgt : high.res.pc.eval s =
       if s.getMem (s.getReg .x16 + 8) ≠ s.getReg .x15 then 4120 else 4104 := by
-    simp only [high.res, E.eval, CmpOp.eval, bne_iff_ne]
+    simp only [E.eval, CmpOp.eval, bne_iff_ne]
     rfl
   rw [tgt] at run
   by_cases e : s.getMem (s.getReg .x16 + 8) ≠ s.getReg .x15
@@ -168,23 +168,44 @@ theorem Ready.highSteps (h : Ready s n) (block : CodeAt im base code) (pc : s.pc
 theorem Ready.markSteps_shared (h : Ready s (n+1)) (block : ScanAt im base) (pc : s.pc = base+20) :
     Steps im s 4 4 (mark.res.st.toState s (base+44)) := by
   have run := symRun_reloc mark rfl (CodeAt.sub block 5 4 (by decide)) s pc h.validMark
-  rw [bv_reloc_off _ _ _ 44 (by simp [mark.res, E.eval])] at run
+  rw [bv_reloc_off _ _ _ 44 (by simp [E.eval])] at run
   exact run
 
 theorem Ready.markSteps (h : Ready s (n+1)) (block : CodeAt im base code) (pc : s.pc = base+20) :
     Steps im s 4 4 (mark.res.st.toState s (base+44)) :=
   h.markSteps_shared (scanAt block) pc
 
+private theorem olderAt (block : ScanAt im base) :
+    CodeAt im (base + 36) ((code.drop 9).take 2) := by
+  have sub := CodeAt.sub block 9 2 (by decide)
+  rw [List.drop_take, List.take_take] at sub
+  exact sub
+
+private theorem olderIndependent : allPcIndep ((code.drop 9).take 2) = true := rfl
+
+private theorem evalConst (s : MachineState) (v : Word) :
+    E.eval s (.c v) = v := by simp only [E.eval]
+
+private theorem olderOffset (base : Word) :
+    0xfdc#64 + ((base + 36) - 0x1000#64) = base :=
+  (bv_reloc_off base 36 0xfdc#64 0#64 (by rfl)).trans (BitVec.add_zero base)
+
+private theorem olderTarget (s : MachineState) (base : Word) :
+    older.res.pc.eval s + ((base + 36) - 0x1000#64) = base :=
+  (congrArg (fun x : Word => x + ((base + 36) - 0x1000#64))
+    (evalConst s 0xfdc#64)).trans (olderOffset base)
+
 theorem olderSteps_shared (block : ScanAt im base) (pc : s.pc = base+36) :
     Steps im s 2 2 (older.res.st.toState s base) := by
-  have run := symRun_reloc older rfl (CodeAt.sub block 9 2 (by decide)) s pc trivial
-  rw [bv_reloc_off _ _ _ 0#64 (by simp [older.res, E.eval]), BitVec.add_zero] at run
-  exact run
+  have run := symRun_reloc older olderIndependent (olderAt block) s pc trivial
+  exact Eq.mp (congrArg (fun dest => Steps im s 2 2 (older.res.st.toState s dest))
+    (olderTarget s base)) run
 
 theorem olderSteps (block : CodeAt im base code) (pc : s.pc = base+36) :
     Steps im s 2 2 (older.res.st.toState s base) :=
   olderSteps_shared (scanAt block) pc
 
+#print axioms olderSteps_shared
 #print axioms keygen
 #print axioms signer
 #print axioms Ready.markSteps
