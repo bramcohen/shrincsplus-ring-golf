@@ -1,5 +1,5 @@
 import ReaderPopulationUndo2752
-import ReaderLinkPrepared2752
+import ReaderLinkCarrier2752
 import Uniform2752NonceCounted
 import Uniform2752NonceCacheGrid
 
@@ -99,8 +99,14 @@ theorem grid_issue_residuals
     exact fun ω => WalkGates.drawCharge_at B π (clearIssue tr) copies ω
 
 theorem grid_population_residuals
-    (X : LinkReadout.Experiments (Rows T a (domain a Q) R × Tables (domain a Q)) (Q-6))
-    (cap : Q-6 ≤ 2^127) (ε : ℚ)
+    (L : carrier (directRows (inverseOrdered a Q input d f policy) (bank a Q)) Q (sites a Q) →
+      Half → Half → Prop)
+    (link :
+      let rs := directRows (inverseOrdered a Q input d f policy) (bank a Q)
+      (∑ o, ∑ i, ∑ j, ind (L o i j)) ≤
+        ((Fintype.card (carrier rs Q (sites a Q)) : ℚ) * (2^128 * 2^128)) *
+          (6 * ((Q-6 : ℕ) : ℚ) * floorQ^2))
+    (ε : ℚ)
     (mass :
       let rs := directRows (inverseOrdered a Q input d f policy) (bank a Q)
       let B := installedDraw rs Q (sites a Q) back
@@ -120,16 +126,14 @@ theorem grid_population_residuals
       (∑ i : Half, ∑ j : Half, drawStars B ω i j) +
       119808 * (∑ i : Half, ∑ j : Half, drawMids B ω i j) +
       3115008 * 2^40 * ((2^128 : ℕ) * (2^128 : ℕ) : ℚ) * ind (¬ B.usable ω)) ∧
-    (∑ o, ∑ i, ∑ j, ind (X.event B.usable o i j)) ≤
+    (∑ o, ∑ i, ∑ j, ind (L o i j)) ≤
       ((Fintype.card (carrier rs Q (sites a Q)) : ℚ) * (2^128 * 2^128)) *
         (6 * ((Q-6 : ℕ) : ℚ) * floorQ^2) := by
   have h := grid_issue_residuals a Q input d f policy back u ε mass
-  exact ⟨h.1,h.2,X.bound _ cap⟩
+  exact ⟨h.1,h.2,link⟩
 
 theorem grid_service_residuals
-    (P : LinkReadout.Preparation.Family
-      (installedDraw (directRows (inverseOrdered a Q input d f policy) (bank a Q))
-        Q (sites a Q) back).usable)
+    (records : Member F T a (domain a Q) R → Half → Half → LinkReadout.Records)
     (cap : Q-6 ≤ 2^127) (ε : ℚ)
     (mass :
       let rs := directRows (inverseOrdered a Q input d f policy) (bank a Q)
@@ -150,11 +154,13 @@ theorem grid_service_residuals
       (∑ i : Half, ∑ j : Half, drawStars B ω i j) +
       119808 * (∑ i : Half, ∑ j : Half, drawMids B ω i j) +
       3115008 * 2^40 * ((2^128 : ℕ) * (2^128 : ℕ) : ℚ) * ind (¬ B.usable ω)) ∧
-    (∑ o, ∑ i, ∑ j, ind (LinkReadout.Preparation.event B.usable P o i j)) ≤
+    (∑ o, ∑ i, ∑ j, ind (LinkReadout.Expanded.event
+      (plan (compiled rs Q) (sites a Q)) records o i j)) ≤
       ((Fintype.card (carrier rs Q (sites a Q)) : ℚ) * (2^128 * 2^128)) *
         (6 * ((Q-6 : ℕ) : ℚ) * floorQ^2) := by
   have h := grid_issue_residuals a Q input d f policy back u ε mass
-  exact ⟨h.1,h.2,LinkReadout.Preparation.bound _ P cap⟩
+  exact ⟨h.1,h.2,LinkReadout.Expanded.bound
+    (plan (compiled (directRows (inverseOrdered a Q input d f policy) (bank a Q)) Q) (sites a Q)) records cap⟩
 
 #print axioms grid_issue_residuals
 #print axioms grid_service_residuals
