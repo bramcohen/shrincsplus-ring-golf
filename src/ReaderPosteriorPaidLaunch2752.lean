@@ -96,7 +96,7 @@ theorem posterior_paid_of_keep
   have tagged := inputLeaves_eq_shifted_scanInput a Q u payload.1 coeff sch
     (fun i j => undo_trueReplies_endpoint u (bank a Q) _ words 3 0 (by decide) (by decide) i j)
   obtain ⟨b,initial,target⟩ :=
-    top_record_of_fitted_launch a Q I u payload.1 src fit rfl fixed launch sameHash tagged
+    top_record_of_fitted_launch a Q I u payload.1 src fit (ReaderAgreement.refl _) fixed launch sameHash tagged
   have bound (l : Layer) : treeNumber x.p l < treesL (layerNumber l).val := by
     have := x.p.2.1.isLt
     have := x.p.2.2.1.isLt

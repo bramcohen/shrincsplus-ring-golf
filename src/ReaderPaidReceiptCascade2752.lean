@@ -34,7 +34,7 @@ theorem top_record_of_fitted_launch (a : Adversary SignerLog.sub.sizes) (Q : ℕ
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
-    (fit : src.Fits (domain a Q) trial) (ref : src.hash = u.reference (bank a Q))
+    (fit : src.Fits (domain a Q) trial) (ref : ReaderAgreement src.hash (u.reference (bank a Q)))
     (fixed : DirectGate.Fixed src.menu)
     {x : Paid} {d w : MachineState} (launch : Launch x d w) (sameHash : x.h = trial.h)
     (tagged : inputLeaves x.h x.sk = scanInput
@@ -45,7 +45,7 @@ theorem top_record_of_fitted_launch (a : Adversary SignerLog.sub.sizes) (Q : ℕ
   let y := shift a Q seed u.posteriorOrdinary
   have agree (j : J_HT3 (domain a Q)) : y j.val = x.h j.val.val := by
     rw [show y j.val = u.reference (bank a Q) j.val.val from shift_topCell_eq_reference a Q u seed j,
-      ← ref, sameHash]
+      ← ref.direct _ (topCell_direct j), sameHash]
     obtain ⟨_,_,_,_,_,_,_,r,attached,_,keep⟩ := fit
     exact (DirectGate.read attached keep (bank a Q)
       (show DirectGate.Fixed (r.menu src.menu src.hash) from fixed) (topCell_direct j)).symm
@@ -57,7 +57,7 @@ theorem paid_receipt_cascade (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
-    (fit : src.Fits (domain a Q) trial) (ref : src.hash = u.reference (bank a Q))
+    (fit : src.Fits (domain a Q) trial) (ref : ReaderAgreement src.hash (u.reference (bank a Q)))
     (fixed : DirectGate.Fixed src.menu)
     {x : Paid} {d w ring : MachineState} (launch : Launch x d w)
     (cut : RingCut x d w ring)

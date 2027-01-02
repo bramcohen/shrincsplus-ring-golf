@@ -142,7 +142,7 @@ theorem posterior_hasOffer_of_first
   have agree : ∀ q, publicAt x.p q → g q = x.h q := by
     intro q pub
     rw [first.hash,firstHash_off (lowAway q (byteAway pub.1.2.1))]
-    exact focused_public_eq_of_fitted a Q u payload.1 src fit rfl menuFit.fixed pub
+    exact focused_public_eq_of_fitted a Q u payload.1 src fit (ReaderAgreement.refl _) menuFit.fixed pub
   obtain ⟨_,_,_,_,_,_,_,f,att,_,kept⟩ := fit
   have vec := inactiveVector att kept (bank a Q)
     (show ¬ (f.menu src.menu src.hash).active x.p from active)

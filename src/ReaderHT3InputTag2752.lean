@@ -223,7 +223,7 @@ theorem reached_paid_clear_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
     {m : Message} {z : Signature size}
     (reached : src.Reached (domain a Q) trial m z)
-    (ref : src.hash = u.reference (bank a Q)) (fixed : DirectGate.Fixed src.menu)
+    (ref : ReaderAgreement src.hash (u.reference (bank a Q))) (fixed : DirectGate.Fixed src.menu)
     (pack : src.menu.chainPacket =
       (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).packet (bank a Q))
     (sameTop : ∀ (i : Fin (leaves 3)) (j : Fin 3),

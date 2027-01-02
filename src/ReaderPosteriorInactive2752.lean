@@ -89,7 +89,7 @@ theorem posterior_returned_of_keep
   have agree : ∀ q, publicAt x.p q → g q = x.h q := by
     intro q pub
     rw [sameHash]
-    exact focused_public_eq_of_fitted a Q u payload.1 src fit rfl menuFit.fixed pub
+    exact focused_public_eq_of_fitted a Q u payload.1 src fit (ReaderAgreement.refl _) menuFit.fixed pub
   obtain ⟨_,_,_,_,_,_,_,f,att,_,kept⟩ := fit
   rw [← sameKey] at att
   rw [← sameHash] at kept

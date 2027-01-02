@@ -124,6 +124,41 @@ private theorem reference_off_requests {D : Finset Query} {coin : Draw}
   rw [u.reference_eq_extend hb, extend, dif_pos q.property]
   exact untouched (seed128 0) D (Snapshot.cover hb 0) u.raw u.posteriorOrdinary q off
 
+-- ReaderUndoAgreement2752. Only direct reads and low byte 231 are needed.
+structure ReaderAgreement (H h : Hash) : Prop where
+  direct : ∀ q, DirectGate.Direct q → H q = h q
+  packet : ∀ q : Query, q.1 = 0 → q.2.toNat % 256 = 231 → H q = h q
+
+theorem ReaderAgreement.refl (H : Hash) : ReaderAgreement H H :=
+  ⟨fun _ _ => rfl, fun _ _ _ => rfl⟩
+
+theorem undo_agreement {D : Finset Query} (hb : Bank.book ⊆ D) (raw : RawTable) (H : Hash) :
+    ReaderAgreement H ((Uniform2752.Reader.PM.UpperWalk.undo raw H D).reference hb) := by
+  let u := Uniform2752.Reader.PM.UpperWalk.undo raw H D
+  have read (q : Query) (zero : q.1 = 0) (low : q.2.toNat % 256 ≠ 1)
+      (off : cls q = none) : H q = u.reference hb q := by
+    let d : ↥D := ⟨q,hb (Bank.included zero)⟩
+    have away : ∀ b, request (seed128 0) b ≠ d.val := by
+      intro b eq
+      change request (seed128 0) b = q at eq
+      exact low (eq ▸ request_low (seed128 0) b)
+    refine Eq.trans ?_ (u.reference_off_requests hb d away).symm
+    change H q = H (Uniform2752.Reader.PM.UpperWalk.unmove raw H q)
+    rw [Uniform2752.Reader.PM.UpperWalk.unmove,off]
+  constructor
+  · intro q dir
+    exact read q dir.1 (by rcases dir.2.1 with h | h <;> omega) dir.2.2
+  · intro q zero low
+    apply read q zero (by omega)
+    apply cls_none
+    intro l t lf c st eq
+    have kind : Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical.chainKind
+        (classifyQuery q) := by rw [eq]; trivial
+    rcases (class_cell (q := q) (.inl kind)).2 with ⟨bad,_⟩ | ⟨bad,_⟩ <;> omega
+
+#print axioms ReaderAgreement.refl
+#print axioms undo_agreement
+
 theorem reference_on_row {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
     (hb : Bank.book ⊆ D) (q : ↥D) {a : Uniform2752.Reuse.Mask.Addr}
     (row : row2752 q.val = some a) : u.reference hb q.val = u.posteriorOrdinary q := by
@@ -623,13 +658,13 @@ theorem matches_paid_shift_of_fitted (a : Adversary SignerLog.sub.sizes) (Q : �
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (s : ReturnChoice.Source V) {w : Trial Empty}
     (fit : s.Fits (domain a Q) w)
-    (ref : s.hash = u.reference (bank a Q)) (fixed : DirectGate.Fixed s.menu)
+    (ref : ReaderAgreement s.hash (u.reference (bank a Q))) (fixed : DirectGate.Fixed s.menu)
     {p target : Place} {l : Layer} (qs : List Query) (trace : heapPaid p l qs) :
     Cylinders.matchesBlock (seenMap (domain a Q) target l w.h qs)
       (fun j => shift a Q seed u.posteriorOrdinary j.val) := by
   apply (matches_paid_shift_iff a Q u seed target l w.h qs).mpr
   intro j hj
-  rw [← ref]
+  rw [← ref.direct _ (paidRow_direct (trace j.val.val hj))]
   obtain ⟨_,_,_,_,_,_,_,r,attached,_,keep⟩ := fit
   exact (DirectGate.read attached keep (bank a Q)
     (show DirectGate.Fixed (r.menu s.menu s.hash) from fixed)
@@ -638,7 +673,7 @@ theorem matches_paid_shift_of_fitted (a : Adversary SignerLog.sub.sizes) (Q : �
 theorem paid_record_of_fitted_search (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
-    (fit : src.Fits (domain a Q) trial) (ref : src.hash = u.reference (bank a Q))
+    (fit : src.Fits (domain a Q) trial) (ref : ReaderAgreement src.hash (u.reference (bank a Q)))
     (fixed : DirectGate.Fixed src.menu)
     {x : Paid} {d w before caller out : MachineState} {l : Layer}
     (launch : Launch x d w)
