@@ -85,7 +85,7 @@ theorem roundOffers_Oe13_16 : roundOffers Oe13_16 = O13_16 :=
 
 theorem receipt0_13_16 : Receipt 13 V13_16 O13_16 G13_16 :=
   receiptOfCellChecks rfl checkRankInv9_ok wf_ok_all step_ok_all guard_ok
-private abbrev r0 := r0
+private abbrev r0 := receipt0_13_16
 
 theorem hOe13_16 : OffersOK 13 Oe13_16 :=
   offersOK_of_receipt r0

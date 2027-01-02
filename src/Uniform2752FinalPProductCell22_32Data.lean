@@ -118,7 +118,7 @@ theorem roundOffers_Oe22_32 : roundOffers Oe22_32 = O22_32 :=
 
 theorem receipt0_22_32 : Receipt 22 V22_32 O22_32 G22_32 :=
   receiptOfCellChecks rfl checkRankInv9_ok wf_ok_all step_ok_all guard_ok
-private abbrev r0 := r0
+private abbrev r0 := receipt0_22_32
 
 theorem hOe22_32 : OffersOK 22 Oe22_32 :=
   offersOK_of_receipt r0

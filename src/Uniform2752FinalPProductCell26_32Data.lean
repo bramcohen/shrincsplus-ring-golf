@@ -62,7 +62,7 @@ theorem roundOffers_Oe26_32 : roundOffers Oe26_32 = O26_32 :=
 
 theorem receipt0_26_32 : Receipt 26 V26_32 O26_32 G26_32 :=
   receiptOfCellChecks rfl checkRankInv9_ok wf_ok_all step_ok_all guard_ok
-private abbrev r0 := r0
+private abbrev r0 := receipt0_26_32
 
 theorem hOe26_32 : OffersOK 26 Oe26_32 :=
   offersOK_of_receipt r0
