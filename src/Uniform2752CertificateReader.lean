@@ -1,4 +1,5 @@
 import ReaderPosteriorCount2752
+import Uniform2752NonceInstalledPosterior
 import Uniform2752NoncePinnedReads
 import Uniform2752NonceWinnerSpec
 import Uniform2752NonceSixBill
@@ -194,6 +195,31 @@ theorem certificate_same {X Y : Type} [Fintype X] [Fintype Y] [Nonempty Y]
     dk seed shift good marginal b l).symm
 
 #print axioms certificate_same
+
+/-- The paid freshness field for the installed posterior, using the seed
+decoded at the row's original table. -/
+def installedFresh
+    (e : Rows (tg a Q input sel).T a (domain a Q)
+      (Fin (InstalledPosterior.decoded a Q input).N)) : Bool :=
+  let dk := InstalledPosterior.decoded a Q input
+  decide (usable (InstalledPosterior.rowDecisions a Q input e.2.2.1
+    (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2).1))
+
+/-- The per-base count for the exact decoder and freshness field above. -/
+theorem installedFresh_same (b : PosteriorBase a) (l : Bool) :
+    let T := (tg a Q input sel).T
+    let D := domain a Q
+    let R := Fin (InstalledPosterior.decoded a Q input).N
+    Fintype.card {e : Rows T a D R // rowBase T a D R e = b ∧
+      oldEligible (F a Q input) T a D R e = l} =
+    Fintype.card {e : Rows T a D R // rowBase T a D R e = b ∧
+      installedFresh (input := input) (sel := sel) e = l} :=
+  certificate_same (input := input) (sel := sel)
+    (InstalledPosterior.decoded a Q input) Prod.fst (InstalledPosterior.shift a Q)
+    (InstalledPosterior.seed_count a Q input) b l
+
+#print axioms installedFresh
+#print axioms installedFresh_same
 
 variable
     (f : OwnerInputs (Member (F a Q input) (tg a Q input sel).T a (domain a Q)

@@ -53,6 +53,9 @@ name = "ShrincsGolf"
 srcDir = "src"
 roots = ["ShrincsGolf"]
 globs = [
+  "Uniform2752NonceInstalledPosterior",
+  "Uniform2752NonceInstalledRows2752",
+  "Uniform2752NonceInstalledWinner",
   "Active",
   "ActiveCells",
   "Actual",
@@ -29915,6 +29918,9 @@ name = "Uniform2754"
 srcDir = "src"
 roots = ["Uniform2754Roots"]
 globs = [
+  "Uniform2752NonceInstalledPosterior",
+  "Uniform2752NonceInstalledRows2752",
+  "Uniform2752NonceInstalledWinner",
   "Active",
   "ActiveCells",
   "Actual",
