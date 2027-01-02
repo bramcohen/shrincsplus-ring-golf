@@ -118,8 +118,9 @@ theorem factory_address
     (complete : Snapshot (domain a Q) (coin a Q input) → Column →
       Tables (domain a Q) → Tables (domain a Q))
     (u : Snapshot (domain a Q) (coin a Q input)) :
-    (factory a Q input owner baseMenu game shell tree rule extra target bid complete).core.address u =
-      target u := by
+    (u.moved (bank a Q)).trans
+      ((factory a Q input owner baseMenu game shell tree rule extra target bid complete).service u).rebase =
+        target u := by
   change (u.moved (bank a Q)).trans ((u.moved (bank a Q)).symm.trans (target u)) = target u
   apply Equiv.ext
   intro d
@@ -159,6 +160,68 @@ theorem factory_readback (u : Snapshot (domain a Q) (coin a Q input))
       u.raw u.posteriorOrdinary u.privateCoin.1).symm u.privateCoin.2).val
     owner baseMenu game shell tree rule on
 
+open Alias29.Shortage (Ans)
+open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (seedFoot seedFoot_observations)
+
+theorem inactive_no_selector (u : Snapshot (domain a Q) (coin a Q input))
+    (off : frameLive a Q input u.posteriorOrdinary u.privateCoin.1.1 = false) :
+    (decode a Q input u.raw u.posteriorOrdinary u.privateCoin).2.2.2.2 = none := by
+  have eq : (decode a Q input u.raw u.posteriorOrdinary u.privateCoin).1 =
+      u.privateCoin.1.1 := congrArg Prod.fst
+    (decode_label a Q input u.raw u.posteriorOrdinary u.privateCoin)
+  rw [← eq] at off
+  let j := ((Marginal.rank (decoded a Q input) (flat a Q input)
+      u.raw u.posteriorOrdinary u.privateCoin.1).symm u.privateCoin.2).val
+  exact posteriorProductWt_inactive (frameLive a Q input u.posteriorOrdinary)
+    (decoder a Q input u.raw u.posteriorOrdinary) (observedWords a Q u.posteriorOrdinary)
+    ((decoded a Q input).dec u.raw u.posteriorOrdinary j) off
+    (decoded_positive a Q input u.raw u.posteriorOrdinary j)
+
+/-- Every physical write preserves the sampled decisions and the observed words. -/
+theorem written_snapshot (f : SeedFactory a Q input (coin a Q input) Supplier.Var)
+    (i : f.direct.pad.Index) (v : Query → Ans) :
+    frameLive a Q input (f.writtenOrdinary i v) (f.seed i.1.2.1) =
+      frameLive a Q input (f.record i.1).posteriorOrdinary (f.seed i.1.2.1) ∧
+    observedWords a Q (f.writtenOrdinary i v) =
+      observedWords a Q (f.record i.1).posteriorOrdinary := by
+  have same : ∀ d, seedFoot a Q input i.1.1.1 (f.seed i.1.2.1) (f.extra i.1.2.1) i.1.2.2 d →
+      i.1.2.2 d = (f.record i.1).posteriorOrdinary d :=
+    fun d keep => (f.ordinary_agrees i.1 d (.inr (.inl keep))).symm
+  obtain ⟨rows,_,words⟩ := seedFoot_observations a Q input i.1.1.1
+    (f.seed i.1.2.1) (f.extra i.1.2.1) same
+  obtain ⟨writeRows,_,writeWords⟩ := f.written_observations i v
+  refine ⟨?_,writeWords.trans words⟩
+  unfold frameLive
+  simp only [writeRows,rows]
+
+theorem written_cases :
+    let f := factory a Q input owner baseMenu game shell tree rule extra target bid complete
+    ∀ (i : f.direct.pad.Index) (v : Query → Ans),
+      let u := f.record i.1
+      let h := f.writtenOrdinary i v
+      let x := decode a Q input u.raw u.posteriorOrdinary u.privateCoin
+      let src := posteriorPlacedSourceWith a Q input u x owner baseMenu
+      let r := row a Q input owner baseMenu game shell tree rule u
+      (frameLive a Q input h u.privateCoin.1.1 = false ∧ x.2.2.2.2 = none) ∨
+      (frameLive a Q input h u.privateCoin.1.1 = true ∧
+        src.PrefixMask (domain a Q) r.signing.accepted ∧
+        ∀ k : Salt × Message, (f.service u).sites.selector (k,(f.service u).options k) =
+          observedWords a Q h k) := by
+  intro f i v u h x src r
+  obtain ⟨liveEq,wordsEq⟩ := written_snapshot a Q input f i v
+  change frameLive a Q input h u.privateCoin.1.1 =
+    frameLive a Q input u.posteriorOrdinary u.privateCoin.1.1 at liveEq
+  change observedWords a Q h = observedWords a Q u.posteriorOrdinary at wordsEq
+  rw [liveEq,wordsEq]
+  cases live : frameLive a Q input u.posteriorOrdinary u.privateCoin.1.1 with
+  | false => exact .inl ⟨rfl,inactive_no_selector a Q input u live⟩
+  | true =>
+    exact .inr ⟨rfl,factory_readback a Q input owner baseMenu game shell tree rule
+      extra target bid complete u live⟩
+
+#print axioms inactive_no_selector
+#print axioms written_snapshot
+#print axioms written_cases
 #print axioms realign_weight
 #print axioms factory_decode
 #print axioms factory_address
