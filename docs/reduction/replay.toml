@@ -2908,3 +2908,7 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3HeavyAudit2752]
+note = "Carbon3HeavyAudit2752.md"
+lines = ["H1_SWEEP_OK triples=624 arrival_sep=88400 guard_sep=524256 excluded_s35=2", "H2_S1B_OK codec_tests=6 front_slots=168 concrete_checks=27744"]
