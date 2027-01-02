@@ -1,12 +1,12 @@
 import SignLogA5Cover2752
 import SignLogIndexedBootReturned2752
+import SignLogTopCall2752
 
 /-! The residual three model facts at the first HT3 return.
 See SignLogA5FirstReturn2752.md. -/
 namespace Alias29.U2752.LogCap.BootProof
 open ShrincsGolf RiscvZkvm.Rv64 OracleComp
 open Alias29.Images.FieldTree (Node)
-open Alias29.U2752.KeygenPath (selfRunUntil)
 open Alias29.U2752.Top (root scanFull)
 open SignerLog (image sub)
 open SignerLog.HT3Clear (returnedPC dualTrace)
@@ -17,9 +17,6 @@ open Uniform2752.GiveUp.Phys.LogCapTail (CapActualCover)
 noncomputable section
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
-
-def topCall (sk : SecretKey) (m : Message) :=
-  selfRunUntil image returnedPC CYCLE_LIMIT (Signer.Entry.treeState (tailEntry sk m))
 
 def TopAgreement (sk : SecretKey) (m : Message) (h : Hash) (p : Node × Node) : Prop :=
   let t := (evalWithAnswerFn h (topCall sk m)).1

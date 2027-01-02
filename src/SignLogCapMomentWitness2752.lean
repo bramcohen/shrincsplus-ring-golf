@@ -1,5 +1,5 @@
 import SignLogCapMomentTraceData2752
-import SignLogA5FirstReturn2752
+import SignLogTopCall2752
 
 /-! The keyed top state and mark for CERT.3.2.K2.
 See docs/reduction/KeyedTopWitness2752.md. -/
