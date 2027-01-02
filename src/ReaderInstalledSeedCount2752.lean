@@ -5,9 +5,8 @@ import ReaderInstalledSeedProbability2752
 See ReaderPosteriorSeedEvent2752. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open _root_.Alias29.U2752 (SignerLog legacy2752)
-open _root_.Alias29.U2754.Images (Bank RawTable unpackCoefficients)
-open _root_.Uniform2752.Reader.Prep (Root)
+open _root_.Alias29.U2752 (legacy2752)
+open _root_.Alias29.U2754.Images (RawTable unpackCoefficients)
 open _root_.Uniform2752.Reader.ForwardLeaves (forwardLeaves forwardLeaves_pos)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (C F tg)
 open _root_.Uniform2752.Reuse.Mask.LogRows (decisions)
@@ -27,10 +26,10 @@ set_option autoImplicit false
 set_option maxHeartbeats 4400000
 set_option maxRecDepth 24000
 set_option exponentiation.threshold 10000
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
 private theorem prior_eq (raw : RawTable) (sk : SecretKey) :
-    Root.prior unpackCoefficients (raw, sk) =
+    _root_.Uniform2752.Reader.Prep.Root.prior unpackCoefficients (raw, sk) =
       rawMass unpackCoefficients raw / Fintype.card SecretKey := by
   have layouts : (univ.image unpackCoefficients).Nonempty :=
     ⟨unpackCoefficients raw, mem_image_of_mem unpackCoefficients (mem_univ raw)⟩
@@ -41,17 +40,17 @@ private theorem prior_eq (raw : RawTable) (sk : SecretKey) :
   have hf : ((univ.filter fun z => unpackCoefficients z = unpackCoefficients raw).card : ℚ) ≠ 0 := by
     exact_mod_cast (card_pos.mpr fiber).ne'
   have hs : (Fintype.card SecretKey : ℚ) ≠ 0 := by positivity
-  unfold Root.prior Root.layouts Root.fibre rawMass
+  unfold _root_.Uniform2752.Reader.Prep.Root.prior _root_.Uniform2752.Reader.Prep.Root.layouts _root_.Uniform2752.Reader.Prep.Root.fibre rawMass
   field_simp [hl, hf, hs] <;> ring
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
     (b : (seededTags a Q input).B)
 
 theorem seeded_tag_mass :
     let key := tagData a Q input b
     (seededTags a Q input).w b = seedTagMass a Q input key.raw key.target key.sk key.fiber key.coin := by
   let key := tagData a Q input b
-  change (Root.prior unpackCoefficients (key.raw, key.sk) * 1 *
+  change (_root_.Uniform2752.Reader.Prep.Root.prior unpackCoefficients (key.raw, key.sk) * 1 *
     (1 / (Fintype.card (Tables (domain a Q)) : ℚ))) *
     (((coinSample a).law.wt key.coin * sfWeight (targetDecoder a Q input key.raw key.target) key.fiber) *
       (Fintype.card SeedWords : ℚ)⁻¹) = _

@@ -6,7 +6,7 @@ import ReaderWriterLaunch2752
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 
 open ShrincsGolf Finset
-open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
+open _root_.Alias29.U2752 (legacy2752 images2752)
 open _root_.Alias29.U2754.Digest (Answer)
 open _root_.Alias29.Contest (machinePrograms)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (F)
@@ -30,11 +30,11 @@ set_option maxHeartbeats 4200000
 set_option maxRecDepth 25000
 set_option synthInstance.maxHeartbeats 220000
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
     (b₀ : (seededTags a Q input).B)
     (desks : (seededTags a Q input).B → ReaderService.Desk images2752.sizes)
     (d : DirectData (SeededMember a Q input)) (f : OwnerInputs (SeededMember a Q input))
-    (menu : Menu Supplier.Var) (point : PointOwner) (complete : SignerLog.sub.Completeness)
+    (menu : Menu Supplier.Var) (point : PointOwner) (complete : _root_.Alias29.U2752.SignerLog.sub.Completeness)
 
 local notation "S" => seededSharedPopulation a Q input desks b₀ d f menu point complete
 local notation "T" => seededTags a Q input

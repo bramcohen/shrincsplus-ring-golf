@@ -6,8 +6,7 @@ import Uniform2752NonceWinnerSpec
 /-! See ReaderSeededOpening2752.md. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
-open _root_.Alias29.U2754.Images (Bank)
+open _root_.Alias29.U2752 (legacy2752 images2752)
 open _root_.Uniform2752.Reader.PM (quarter_book)
 open Uniform2754.Compiler.Tape
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
@@ -25,9 +24,9 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 4800000
 set_option synthInstance.maxHeartbeats 220000
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
     (b₀ : (seededTags a Q input).B)
     (desks : (seededTags a Q input).B → ReaderService.Desk images2752.sizes)
 
@@ -48,7 +47,7 @@ def seededWinnerData : DirectData (SeededMember a Q input) :=
   letI := seededMemberTab a Q input
   winnerOrdered input (seededOrderedData a Q input desks b₀ d f menu) (pinnedReads f) (bank a Q) Q
 
-theorem seededWinner_data (point : PointOwner) (complete : SignerLog.sub.Completeness) :
+theorem seededWinner_data (point : PointOwner) (complete : _root_.Alias29.U2752.SignerLog.sub.Completeness) :
     let S := seededPopulation a Q input desks b₀ d f menu point complete
     (S.winnerSpec (pinnedReads f) (seeded_population_ordered a Q input desks b₀ d f menu point complete)).d =
       seededWinnerData a Q input b₀ desks d f menu := rfl

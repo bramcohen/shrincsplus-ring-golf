@@ -25,7 +25,6 @@ set_option exponentiation.threshold 10000
 
 namespace Uniform2752.Reader.ConcreteKernel
 open Finset ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid)
@@ -57,7 +56,7 @@ def prodDraw (d₁ d₂ : Draw) : Draw where
 section LiftedPerm
 variable {J Z : Type} [Fintype Z] [DecidableEq J]
   (F : J → Failures) (T : Tags J Z)
-  (a : Adversary SignerLog.sub.sizes) (D : Finset Query)
+  (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (D : Finset Query)
   (Q : ℕ) (R' : Type) [Fintype R']
   (fresh' : Rows T a D R' → Bool)
   (same' : ∀ b l,

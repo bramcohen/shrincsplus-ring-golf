@@ -12,7 +12,6 @@ noncomputable section
 namespace Uniform2752.Reader.PaidCylinder
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.Shortage (Ans)
-open Alias29.U2754.Images (Bank)
 open Alias29.U2752 (legacy2752)
 open Alias29.U2752.Signer.Scan
 open Alias29.U2752.Signer.Scan.Attached (Layer lower resultPC)
@@ -284,12 +283,12 @@ private theorem taggedInputs_bit {l : Layer} {p : Place} {t : Tri (layerNumber l
     omega
   exact (Nat.mod_le _ _).trans_lt hdiv
 
-private theorem paidCell_of_paidRow {D : Finset Query} (hb : Bank.book ⊆ D)
+private theorem paidCell_of_paidRow {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     {p y : Place} {l : Layer}
     (same : addr (rowIndex l).val y = addr (rowIndex l).val p)
     {q : Query} (hq : PaidRow y l q) :
     ∃ j : PaidCell D p l, j.val.val = q := by
-  have hmem : q ∈ D := hb (Bank.included hq.1)
+  have hmem : q ∈ D := hb (_root_.Alias29.U2754.Images.Bank.included hq.1)
   have hrow : row2752 q = some (addr (index (layerNumber l)).val p) := by
     rw [hq.2, judgeIndex_eq_rowIndex, index_eq_rowIndex, same]
   exact ⟨⟨⟨q, hmem⟩, hrow⟩, rfl⟩
@@ -590,7 +589,7 @@ theorem paid_separate {D : Finset Query} (p : Place) (l : Layer)
     have heq := (full.result hroom).1
     exact bad₂ ((congrArg MachineState.pc heq).trans treeCut.pc)
 
-theorem paid_covers_with_tip {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem paid_covers_with_tip {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
     (c : Fin (newCT (layerNumber l).succ.val))
     {x : Paid} {d w u o : MachineState} {y : ℕ}
@@ -697,7 +696,7 @@ theorem paid_covers_with_tip {D : Finset Query} (hb : Bank.book ⊆ D)
       have hdiv : Lower.divisor (lower l) = newCT (layerNumber l).val := by cases l <;> rfl
       rw [hdiv]
 
-theorem paid_covers {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem paid_covers {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
     (c : Fin (newCT (layerNumber l).succ.val))
     {x : Paid} {d w u o : MachineState} {y : ℕ}
@@ -748,28 +747,28 @@ theorem paidFocusedCalls_visits {D : Finset Query} (base : Calls D)
   branch _ _ _ _ z := z
 
 /-- Unconditional `Reader.ft` on the shared `paidFocusedCalls`. -/
-def reader_ft {D : Finset Query} (hb : Bank.book ⊆ D) (base : Calls D)
+def reader_ft {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (base : Calls D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (t : Fin 412) (x : D → Ans) :
     UpperFacts (Ut₀ hb (paidFocusedCalls base input)) t x 3 :=
   recordedTop _ hb (paidFocusedCalls_visits base input).records t x
 
 /-- Unconditional `Reader.fs` on the shared `paidFocusedCalls`. -/
-def reader_fs {D : Finset Query} (hb : Bank.book ⊆ D) (base : Calls D)
+def reader_fs {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (base : Calls D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (s : Tail) (x : D → Ans) :
     UpperFacts (Us₀ hb (paidFocusedCalls base input)) s x 2 :=
   recordedSuffix _ hb (paidFocusedCalls_visits base input).records s x
 
 /-- Unconditional `Reader.fb` on the shared `paidFocusedCalls`. -/
-def reader_fb {D : Finset Query} (hb : Bank.book ⊆ D) (base : Calls D)
+def reader_fb {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (base : Calls D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (b : Branch) (x : D → Ans) :
     UpperFacts (Ub₀ hb (paidFocusedCalls base input)) b x 1 :=
   recordedBranch _ hb (paidFocusedCalls_visits base input).records b x
 
 /-- Unconditional `Reader.fo` on the exact same shared `paidFocusedCalls`. -/
-def reader_fo {D : Finset Query} (hb : Bank.book ⊆ D) (base : Calls D)
+def reader_fo {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (base : Calls D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (p : Place) (x : D → Ans) :
     OwnerFacts (Uo₀ hb (paidFocusedCalls base input)) p x := by

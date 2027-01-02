@@ -83,7 +83,6 @@ open _root_.Alias29.Contest (machinePrograms)
 open _root_.Alias29.TableRun
 open Short2755.Primary.RootGame.Alias29.External (Game config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (opening)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (Suffix)
 open Uniform2754.Compiler.Tape
 open Uniform2754.Compiler.Channel Uniform2754.Compiler.Channel.Live
 open ReaderService ReaderService.VisibleDesk ReaderService.MarkCapacity
@@ -176,23 +175,23 @@ theorem matched_visibleFunds {q : ℕ} {B : Type}
     (r : IndexAt images2752.sizes → Fin 14) (target : IndexAt images2752.sizes → Answer → Prop)
     (j : Fin (q - 4)) (alive : live (c.path j.val)) :
     funds leaf.desk r target (leaf.stream (machinePrograms images2752) a q g u) u.2.2
-      (Suffix.idx j).val = visibleBalance r (c.entries (c.path j.val).1.2) := by
+      (_root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.idx j).val = visibleBalance r (c.entries (c.path j.val).1.2) := by
   let pg := machinePrograms images2752
   let v := leaf.stream pg a q g u
   let tagged := (leaf.assign r (fun _ _ => False)).physical
   let svc := tagged.tag pg a q
   have reset := svc.reset (tagged.calm pg a) hq u.2.2 (svc.cleanCore g u)
-  have suffix := Suffix.state_tail svc.policy u.2.2 v reset j.val j.isLt.le
-  have views : Suffix.tailView v = leaf.physical.walkViews pg a g u :=
+  have suffix := _root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.state_tail svc.policy u.2.2 v reset j.val j.isLt.le
+  have views : _root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.tailView v = leaf.physical.walkViews pg a g u :=
     tagged.views_eq pg a g u
-  rw [funds_eq leaf.desk r target v u.2.2 (fun _ _ => False) _ (Suffix.idx j).isLt.le]
+  rw [funds_eq leaf.desk r target v u.2.2 (fun _ _ => False) _ (_root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.idx j).isLt.le]
   calc
     _ = balance padding (proposal leaf.desk r (fun _ _ => False))
-          (leaf.physical.walkViews pg a g u) Desk.labels (Suffix.tailTape u.2.2) j.val := by
-        change (Suffix.state svc.policy u.2.2 v (4 + j.val)).2 = _
+          (leaf.physical.walkViews pg a g u) Desk.labels (_root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.tailTape u.2.2) j.val := by
+        change (_root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.state svc.policy u.2.2 v (4 + j.val)).2 = _
         rw [suffix, views] <;> rfl
     _ = _ := matched_visibleBalance a leaf g u c matched tree tape digest lookup
-      r (Suffix.tailTape u.2.2) j.val j.isLt.le alive
+      r (_root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.tailTape u.2.2) j.val j.isLt.le alive
 
 #print axioms matched_visibleFunds
 end

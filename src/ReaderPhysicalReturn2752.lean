@@ -148,7 +148,6 @@ namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.
 open ShrincsGolf RiscvZkvm.Rv64
 open Short2755.Primary.RootGame.FitsCert (P)
 open _root_.Alias29.U2752.Signer.Scan.Reveal.Opening (Row)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (Issue)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Reached)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live (ownerHalf)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Hot addrOf halfSlot)
@@ -180,7 +179,7 @@ theorem Snapshot.returnRun (real : r.Realized sk q) :
   exact eq
 
 theorem Snapshot.returnOfRealized (real : r.Realized sk q) :
-    ∃ i, r.Returns i ∧ Issue.Opening.Typed i := by
+    ∃ i, r.Returns i ∧ _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening.Typed i := by
   obtain ⟨_,_,i,_,_,_,_,reach,out⟩ := Snapshot.returnRun real
   exact ⟨i,out,reach.typed⟩
 
@@ -198,8 +197,8 @@ theorem Vectors.controlOfReturn {a b : Reading p}
   Vectors.controlOfFlags left right (x.same y)
 
 open _root_.Alias29.U2752.SignerLog (image)
-open Issue (Prefix TracePrefix ownerStop)
-open Issue.Opening (Typed)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix ownerStop)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening (Typed)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (typedOnCommon)
 
 theorem Vectors.controlOfTraces {a b : Reading p} {j start : MachineState}

@@ -19,7 +19,7 @@ set_option maxRecDepth 22000
 
 namespace TicketRow
 
-theorem pack_salt_eq {r : TicketRow} {q : Key} {z : Signature SignerLog.sub.sizes}
+theorem pack_salt_eq {r : TicketRow} {q : Key} {z : Signature _root_.Alias29.U2752.SignerLog.sub.sizes}
     (ok : r.pack q = some z) : Signer.IssueWire.wire.salt z = q.1 := by
   unfold pack render at ok
   split at ok
@@ -99,7 +99,6 @@ open ShrincsGolf
 open _root_.Alias29.U2752
 open _root_.Alias29.U2752.Signer.IssueWire (wire)
 open _root_.Alias29.U2752.Signer.TopTokens (mark)
-open _root_.Alias29.U2754.Images (Bank)
 open _root_.Uniform2752.Digest (pick)
 open _root_.Uniform2752.Digest.Payment (held)
 open Short2755.Primary.RootGame.Alias29.External (config)
@@ -118,7 +117,7 @@ noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 23000
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
 namespace Signing
 
@@ -166,7 +165,7 @@ namespace SignedRow
 variable {J Z R : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} [Fintype R] {D : Finset Query}
     [MemberTab (Member F T a D R) D] {Q : ℕ} {B : Type}
-    (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆ D)
+    (d : DirectData (Member F T a D R)) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
 
 theorem ordinary_issued_key (x : PaidCopy (Member F T a D R) B (Q - 6))
     (same : (paidCopy d hb Q x).lookup =
@@ -231,7 +230,7 @@ end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Instal
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 
 open ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
+open _root_.Alias29.U2752 (legacy2752 images2752)
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -244,7 +243,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 3800000
 
 theorem seeded_shared_reached_tickets
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+    (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
     (b₀ : (seededTags a Q input).B)
     (desks : (seededTags a Q input).B → Uniform2754.Compiler.Tape.ReaderService.Desk images2752.sizes)
     (d : DirectData (SeededMember a Q input)) (f : OwnerInputs (SeededMember a Q input))

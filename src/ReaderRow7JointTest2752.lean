@@ -17,7 +17,7 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
   (row7FeeSet rowFee_r6Row_le_card_floorQ)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
-open _root_.Alias29.U2754.Images (Bank request)
+open _root_.Alias29.U2754.Images (request)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Uniform2752.Reader.SourceObservation (gridObs)
 open ReaderService ReaderService.VisibleDesk
@@ -28,13 +28,13 @@ set_option maxRecDepth 25000
 set_option maxHeartbeats 3300000
 set_option synthInstance.maxSize 35000
 set_option synthInstance.maxHeartbeats 200000
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
 theorem installed_grid_fee_le_row7
     {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {D : Finset Query} {R : Type} [Fintype R] {Q : ℕ}
     [MemberTab (Member F T a D (Tp (min 4 (Q - 2)) × R)) D]
-    (d : DirectData (Member F T a D (Tp (min 4 (Q - 2)) × R))) (hb : Bank.book ⊆ D)
+    (d : DirectData (Member F T a D (Tp (min 4 (Q - 2)) × R))) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (hQ : 6 ≤ Q) (tagRow : Rows T a D R → Option T.B)
     (obsHead : Rows T a D R → Starts × DigTab) (game : T.B → Game _root_.Alias29.Digest.Answer)

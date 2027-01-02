@@ -7,7 +7,6 @@ import Uniform2752ReaderPanels
 /-! The pointwise installed decoder identity of ReaderDecoderProjection2752.md. -/
 namespace Uniform2752.Reader.DecoderProjection
 open _root_.Alias29.Images.FieldTree (Node)
-open _root_.Alias29.U2752 (Top)
 open _root_.Alias29.U2752.Signer.TopTokens (mark)
 open _root_.Alias29.U2754
 open _root_.Short2755.Primary.RootGame.Alias29
@@ -28,7 +27,7 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 3700000
 
 def pairCarry (pair : Node × Node) : DigestP.Carry point2752 :=
-  fun p _ _ _ _ => ⟨Top.markFor pair p.2.2.2.val, Top.token_lt _⟩
+  fun p _ _ _ _ => ⟨_root_.Alias29.U2752.Top.markFor pair p.2.2.2.val, _root_.Alias29.U2752.Top.token_lt _⟩
 
 private theorem order_token (u : DigestP.X × DigestP.X ×
     _root_.Alias29.U2754.MapP.Output point2752.h × DigestP.Aux point2752) :

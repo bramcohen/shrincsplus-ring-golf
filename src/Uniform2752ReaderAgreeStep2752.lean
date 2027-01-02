@@ -34,7 +34,7 @@ open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Alias29.Contest (extend machinePrograms)
-open _root_.Alias29.U2754.Images (Bank RawTable request)
+open _root_.Alias29.U2754.Images (RawTable request)
 open _root_.Alias29.U2752 (images2752)
 open scoped Classical
 noncomputable section
@@ -59,7 +59,7 @@ variable [MemberTab (Member F T a D R) D]
 with `B := installedDraw rows Q sites back`, lifted from `SignedRow.advance` (`selector = none`)
 via `SignedRow.grid` (`OnDraw`) and `scopeWalk` (`TrialScope` transport). -/
 theorem grid_agreeStep_of_issued
-    (hb : Bank.book ⊆ D) (messages : ∀ r m, msg r m ∈ D)
+    (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (messages : ∀ r m, msg r m ∈ D)
     (top : ∀ ω i j, scanAt rows Q sites back ω i j)
     (data : IssuedEvidence rows Q sites back inside)
     (GD : GridData images2752.sizes Empty V

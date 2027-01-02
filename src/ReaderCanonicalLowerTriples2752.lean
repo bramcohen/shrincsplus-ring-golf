@@ -8,8 +8,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open _root_.Alias29.Images.FieldTree (Node)
 open _root_.Alias29.Images.Tree (seed128)
 open _root_.Alias29.Shortage (Ans)
-open _root_.Alias29.U2754.Images (RawTable Bank)
-open _root_.Alias29.U2752.Signer.Scan (HT3)
+open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Alias29.U2752.Signer.Scan.Attached (Layer)
 open _root_.Alias29.U2752.LogHeap.Logical (source)
 open _root_.Alias29.U2752.LogHeap.Logical.Traverse (treeNumber)
@@ -35,21 +34,21 @@ private theorem sourceOffset (l : Layer) (j b : Fin 3) :
 
 private theorem endpointWords (X : Node) :
     (X.extractLsb' 0 64).toNat + 2^64 * (X.extractLsb' 64 64).toNat +
-      2^128 * (HT3.word (PairWrite.high X)).toNat = X.toNat := by
+      2^128 * (_root_.Alias29.U2752.Signer.Scan.HT3.word (PairWrite.high X)).toNat = X.toNat := by
   have top : PairWrite.high X = X.toNat / 2^128 := by
     have room := X.isLt
     unfold PairWrite.high
     rw [BitVec.getLsbD, Nat.testBit_eq_decide_div_mod_eq]
     simp only [decide_eq_true_eq]
     split <;> omega
-  have word : (HT3.word (PairWrite.high X)).toNat = X.toNat / 2^128 := by
+  have word : (_root_.Alias29.U2752.Signer.Scan.HT3.word (PairWrite.high X)).toNat = X.toNat / 2^128 := by
     change (BitVec.ofNat 64 (PairWrite.high X)).toNat = _
     rw [top, BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by have := X.isLt; omega)]
   rw [word]
   simp only [BitVec.toNat_extractLsb', Nat.pow_zero, Nat.div_one]
   omega
 
-theorem Builder.canonicalStores {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem Builder.canonicalStores {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     {l : Layer} {h H : Hash} {raw : RawTable} {sk : SecretKey} {o v : MachineState}
     {qs : List Query} (build : Builder h l o v qs)
     (seed : seedWords o = seed128 sk)
@@ -102,7 +101,7 @@ theorem Builder.canonicalStores {D : Finset Query} (hb : Bank.book ⊆ D)
   rw [ref, code]
   exact canonicalLeafEndpoint hb raw H Y L n (by cases l <;> decide) tree i j (word i j)
 
-theorem Entry.canonicalBuilder {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem Entry.canonicalBuilder {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     {x : Paid} {d w u o : MachineState} {l : Layer} {y : ℕ}
     (entry : Entry x d w l y u o) {raw : RawTable} {H : Hash}
     (coeff : CoeffAt x.sk raw x.h) (schedule : Scheduled raw H x.h) (Y : D → Ans)

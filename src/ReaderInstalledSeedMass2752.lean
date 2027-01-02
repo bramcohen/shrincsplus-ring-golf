@@ -4,7 +4,7 @@ import ReaderPosteriorPaid2752
 /-! Fixed-seed mass for the installed posterior. See ReaderPosteriorSeedEvent2752. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open Finset ShrincsGolf
-open _root_.Alias29.U2752 (legacy2752 SignerLog)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Alias29.Digest (Answer)
 open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
@@ -29,7 +29,7 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 24000
 set_option exponentiation.threshold 10000
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
 def targetDecoder (raw : RawTable) (h : Tables (domain a Q)) :=

@@ -8,7 +8,7 @@ namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 
 open ShrincsGolf
 open _root_.Alias29.Contest (extend)
-open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
+open _root_.Alias29.U2752 (legacy2752 images2752)
 open _root_.Alias29.U2752.Signer.TopTokens (mark)
 open _root_.Uniform2752.Digest (pick)
 open _root_.Uniform2752.Digest.Payment (held)
@@ -21,7 +21,6 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (bank domain messages)
-open _root_.Alias29.U2754.Images (Bank)
 open scoped Classical
 
 noncomputable section
@@ -29,9 +28,9 @@ set_option autoImplicit false
 set_option maxHeartbeats 4200000
 set_option maxRecDepth 26000
 set_option synthInstance.maxHeartbeats 220000
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
     (b₀ : (seededTags a Q input).B)
     (desks : (seededTags a Q input).B → Uniform2754.Compiler.Tape.ReaderService.Desk images2752.sizes)
 

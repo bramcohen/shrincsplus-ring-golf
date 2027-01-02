@@ -16,7 +16,6 @@ open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Alias29.Shortage (Ans)
 open _root_.Alias29.U2754.Images
 open _root_.Alias29.U2752 (legacy2752)
-open _root_.Alias29.U2752.Signer.Scan (Stores)
 open _root_.Alias29.U2752.Signer.TopTokens (mark)
 open _root_.Alias29.U2752.LogCap (tailEntry answer)
 open _root_.Alias29.U2752.LogCap.BootProof (physicalLaunchGoal)
@@ -30,7 +29,7 @@ open _root_.Uniform2752.Reader.PaidCylinder
    paidOwnerExit_of_observed blockedPaidRejected)
 open ReturnChoice.Source (RingBackground winnerOf firstVector)
 open ReturnChoice.Source.ReplayVisits (makeShot blocked_first_no_offer)
-open Count (Ordered vectorAt physicalZeros Snapshot)
+open Count (vectorAt physicalZeros Snapshot)
 open BankHistory (acceptedAt picked)
 open scoped Classical
 noncomputable section
@@ -63,7 +62,7 @@ structure PaidDrawCoordinates : Prop where
     (atMember t).hash (paidOwnerHash p (Y t))
   seek : ∀ p (c : Fin (newCT 0)), LocalSeek p c.val (focusedEntry input p c)
   high : ∀ p (c : Fin (newCT 0)),
-    Stores.Menu.High (initialState legacy2752 .sign input) (focusedEntry input p c)
+    _root_.Alias29.U2752.Signer.Scan.Stores.Menu.High (initialState legacy2752 .sign input) (focusedEntry input p c)
   start : ∀ t p (c : Fin (newCT 0)), (offerCarry t p).val = c.val →
     offer.start t p = focusedEntry input p c
 
@@ -86,7 +85,7 @@ private theorem winningMask {t : Member F T a D R} {w : Trial Empty} {m : Messag
   have start := coord.start t p c value
   have live : (orderedCache d offer t).active p := atKey.active reach
   obtain ⟨e,entry⟩ := live.1
-  have observed : Ordered.observed p (ordinaryZeros (atMember t).seed (atMember t).hash p)
+  have observed : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed p (ordinaryZeros (atMember t).seed (atMember t).hash p)
       (atMember t).hash (offer.start t p) (offer.higher t p) = some e := entry
   rw [start] at observed
   have exit := paidOwnerExit_of_observed hb input (Y t) (coord.words t p) observed
@@ -121,10 +120,10 @@ theorem sharedTests_of_paidCoordinates :
   let c := ((Uo₀ hb calls).t x.p (Y t)).2
   have ordinary := directInactiveVectorAtDraw shared hb Q sites back inside z ok p off
   have vec : vectorAt x.p (physicalZeros x.sk x.h x.p) x.h =
-      vectorAt x.p (Ordered.canonical x.p) (paidOwnerHash x.p (Y t)) := by
+      vectorAt x.p (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.canonical x.p) (paidOwnerHash x.p (Y t)) := by
     rw [trial.key,trial.hash,trial.place]
     exact (firstVector w.sk m w.h word p).trans (ordinary.trans (coord.words t p).vector.symm)
-  have pub : ∀ q, Ordered.publicAt x.p q → paidOwnerHash x.p (Y t) q = x.h q :=
+  have pub : ∀ q, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicAt x.p q → paidOwnerHash x.p (Y t) q = x.h q :=
     fun q h => ((coord.words t x.p).publicWord q h).trans (bg.2.2.2 q h.1).symm
   have reject := blockedPaidRejected hb input (Y t) launch (.steps steps (.next rfl))
     bg (coord.upper t x bg) noOffer (coord.seek x.p c) (coord.high x.p c) vec pub

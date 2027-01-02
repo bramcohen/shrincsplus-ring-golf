@@ -47,13 +47,13 @@ open Channel Channel.Live
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open Short2755.Primary.RootGame.Alias29.External (Game config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab opening frame)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (ReaderLeaf Suffix)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (ReaderLeaf)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
   (row7FeeSet r6ActiveSet row7FeeSet_card_of_matched rowFee_opportunity_le_matched
     row7FreeSet snapVisibleKey row7Mark_of_matched_ask row7Views_of_matched_ask row7_proposed_fee_eq)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
-open _root_.Alias29.U2754.Images (Bank request)
+open _root_.Alias29.U2754.Images (request)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Uniform2752.Reader.SourceObservation (gridObs gridPrefix joinTape joinTape_tail)
 open ReaderService ReaderService.VisibleDesk
@@ -66,22 +66,22 @@ set_option maxRecDepth 24000
 set_option maxHeartbeats 3200000
 set_option synthInstance.maxSize 35000
 set_option synthInstance.maxHeartbeats 200000
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
 private theorem panelSuffix_joinTape (Q : ℕ) (hQ : 6 ≤ Q)
     (p : Tp (min 4 (Q - 2))) (s : Tp (Q - 6)) (j : Fin (Q - 2 - 4)) :
     Panel.suffix (joinTape Q p s) j = s ⟨j.val,by omega⟩ := by
   change BitVec.ofFin ((joinTape Q p s) ⟨j.val + 4,by omega⟩) = _
-  have idx : (⟨j.val + 4,by omega⟩ : Fin (Q - 2)) = Suffix.idx j :=
+  have idx : (⟨j.val + 4,by omega⟩ : Fin (Q - 2)) = _root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.idx j :=
     Fin.ext (Nat.add_comm _ _)
   rw [idx]
-  change BitVec.ofFin (Suffix.tailTape (joinTape Q p s) j) = _
+  change BitVec.ofFin (_root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.tailTape (joinTape Q p s) j) = _
   rw [joinTape_tail Q hQ p s] <;> rfl
 
 variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {D : Finset Query} {R : Type} [Fintype R] {Q : ℕ}
     [MemberTab (Member F T a D (Tp (min 4 (Q - 2)) × R)) D]
-    (d : DirectData (Member F T a D (Tp (min 4 (Q - 2)) × R))) (hb : Bank.book ⊆ D)
+    (d : DirectData (Member F T a D (Tp (min 4 (Q - 2)) × R))) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
 
 theorem installed_grid_copy_coordinates (hQ : 6 ≤ Q)
@@ -211,7 +211,7 @@ theorem installed_grid_mark_of_ask (hQ : 6 ≤ Q)
     (tapeAt c.tape es).toFin ∈ target (c.entries es) r →
     j ∈ row7FreeSet leaf.physical a x.game y ∧
       let key := snapVisibleKey (leaf.physical.walkViews (machinePrograms images2752) a x.game y j)
-      y.2.2 (Suffix.idx j) ∈ target key.1 key.2 := by
+      y.2.2 (_root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.idx j) ∈ target key.1 key.2 := by
   intro x c y B GD tree matchDesk ask fr np miss nf mem
   have len : Q - 6 = (Q - 2) - 4 := by omega
   let c' : Copy size T.B ((Q - 2) - 4) := len ▸ c

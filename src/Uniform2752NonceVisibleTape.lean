@@ -147,7 +147,6 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.Ca
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open _root_.Uniform2752.Reader.Prep (Tags)
-open _root_.Alias29.U2754.Images (Bank)
 open ReaderService.VisibleDesk
 open scoped Classical
 
@@ -158,7 +157,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     [MemberTab (Member F T a D R) D] {B I : Type} {Q : ℕ}
 
-theorem paidCopiesAllTapes (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆ D)
+theorem paidCopiesAllTapes (d : DirectData (Member F T a D R)) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (xs : I → PaidCopy (Member F T a D R) B (Q - 6)) :
     AllTapes (fun z : I × Tp (Q - 6) => paidCopy d hb Q { xs z.1 with suffix := z.2 }) := by
   rintro ⟨i,_⟩ tape

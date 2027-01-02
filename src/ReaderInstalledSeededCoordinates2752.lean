@@ -7,7 +7,7 @@ import Uniform2752NonceAlignedPadding
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
 open _root_.Alias29.Contest (extend)
-open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
+open _root_.Alias29.U2752 (legacy2752 images2752)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (F)
 open _root_.Uniform2752.Reader.PM (quarter_book)
 open _root_.Uniform2752.Reader.QuarterShift (phiShift phiShiftEquiv)
@@ -31,7 +31,7 @@ set_option maxHeartbeats 4800000
 set_option maxRecDepth 24000
 set_option synthInstance.maxHeartbeats 220000
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
 
 def seededLabel (b₀ : (seededTags a Q input).B) (e : SeededRows a Q input) :=
   (proposal a Q input e).getD b₀

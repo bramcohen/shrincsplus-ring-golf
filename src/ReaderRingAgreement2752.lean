@@ -78,8 +78,8 @@ end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Instal
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 
 open ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
-open _root_.Alias29.U2754.Images (Bank RawTable)
+open _root_.Alias29.U2752 (legacy2752 images2752)
+open _root_.Alias29.U2754.Images (RawTable)
 open Short2755.Primary.RootGame.Alias29.External (config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins frame frame_eq frame_msg msg opening)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -98,9 +98,9 @@ set_option autoImplicit false
 set_option maxHeartbeats 4200000
 set_option maxRecDepth 26000
 set_option synthInstance.maxHeartbeats 220000
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
     (b₀ : (seededTags a Q input).B)
     (desks : (seededTags a Q input).B → Desk images2752.sizes)
     (d : DirectData (SeededMember a Q input)) (f : OwnerInputs (SeededMember a Q input))

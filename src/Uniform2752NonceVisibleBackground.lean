@@ -12,7 +12,6 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.Ca
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open _root_.Uniform2752.Reader.Prep (Tags)
-open _root_.Alias29.U2754.Images (Bank)
 open _root_.Alias29.Contest (extend)
 open _root_.Uniform2752.Reader.ConcreteKernel (cleanTab)
 open Physical (isQuarter)
@@ -25,7 +24,7 @@ set_option maxRecDepth 22000
 set_option maxHeartbeats 2800000
 set_option synthInstance.maxSize 35000
 set_option synthInstance.maxHeartbeats 200000
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
 def EditedOrGatedHeader (q : Query) : Prop :=
   q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 3 ∨
@@ -72,7 +71,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     [MemberTab (Member F T a D R) D] {Q : ℕ} {B I : Type}
     {xs : I → PaidCopy (Member F T a D R) B (Q - 6)} {tags : B → TagRecord D}
-    (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆ D)
+    (d : DirectData (Member F T a D R)) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
 
 theorem ordinaryRule_of_ungated (x : PaidCopy (Member F T a D R) B (Q - 6))
     (es : History size) (q : Query) (zero : q.2.toNat % 256 ≠ 0)

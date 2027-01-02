@@ -11,7 +11,6 @@ open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
-open _root_.Alias29.U2754.Images (Bank)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Uniform2752.Reader.SourceObservation (gridPrefix gridRow gridSuffix gridTag)
 open ReaderService.VisibleDesk
@@ -95,7 +94,7 @@ theorem gridPaidCopy_withTape (obsHead : Rows T a D R → Starts × DigTab)
 variable [MemberTab (Member F T a D (Tp (min 4 (Q - 2)) × R)) D]
 
 theorem taggedGrid_allTapes
-    (d : DirectData (Member F T a D (Tp (min 4 (Q - 2)) × R))) (hb : Bank.book ⊆ D)
+    (d : DirectData (Member F T a D (Tp (min 4 (Q - 2)) × R))) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (obsHead : Rows T a D R → Starts × DigTab) (game : T.B → Game _root_.Alias29.Digest.Answer) :
     AllTapes (fun g : TaggedPaidGrid (Q := Q) P tagRow => paidCopy d hb Q (gridPaidCopy P tagRow obsHead game g)) := by
   intro g tape

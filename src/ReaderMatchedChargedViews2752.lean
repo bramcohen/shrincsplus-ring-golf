@@ -8,7 +8,6 @@ namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.L
 open ShrincsGolf
 open _root_.Alias29.U2752 (images2752)
 open _root_.Alias29.U2754.Digest (Answer)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (Suffix)
 open _root_.Alias29.Contest (machinePrograms)
 open _root_.Alias29.TableRun
 open Short2755.Primary.RootGame.Alias29.External (Game config)
@@ -130,7 +129,7 @@ private theorem matched_snapshot_ask (eligible : isRow7FeeSnap snap ∨ isRow7Fr
 include tapeEq in
 theorem matched_ask_tape_word {r : Query} {es : Uniform2754.Compiler.History images2752.sizes}
     (ask : Ask c.source c.tree Desk.labels j.val r es) :
-    tapeAt c.tape es = BitVec.ofFin (u.2.2 (Suffix.idx j)) := by
+    tapeAt c.tape es = BitVec.ofFin (u.2.2 (_root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.idx j)) := by
   obtain ⟨k,rel,path⟩ := ask
   have running : live (c.path j.val) := by
     rw [path]
@@ -142,8 +141,8 @@ theorem matched_ask_tape_word {r : Query} {es : Uniform2754.Compiler.History ima
   have index : (⟨es.length,bound⟩ : Fin (q - 4)) = j := Fin.ext length
   rw [tapeAt, dif_pos bound, index, ← tapeEq]
   change BitVec.ofFin (u.2.2 ⟨j.val + 4, by omega⟩) =
-    BitVec.ofFin (u.2.2 (Suffix.idx j))
-  rw [show (⟨j.val + 4, by omega⟩ : Fin q) = Suffix.idx j from
+    BitVec.ofFin (u.2.2 (_root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.idx j))
+  rw [show (⟨j.val + 4, by omega⟩ : Fin q) = _root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.idx j from
     Fin.ext (Nat.add_comm _ _)]
 
 include hMatches treeEq tapeEq digestEq lookupEq in
@@ -170,7 +169,7 @@ theorem matched_row7FreeSet_iff :
       ∃ r es, Ask c.source c.tree Desk.labels j.val r es ∧
         frame r = none ∧ r ≠ padding ∧ cached r es = none ∧ ¬ Form r ∧
         snapVisibleKey snap = (c.entries es,r) ∧
-        tapeAt c.tape es = BitVec.ofFin (u.2.2 (Suffix.idx j)) := by
+        tapeAt c.tape es = BitVec.ofFin (u.2.2 (_root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.idx j)) := by
   constructor
   · intro held
     have free : isRow7FreeSnap snap := (Finset.mem_filter.mp held).2
@@ -200,13 +199,13 @@ theorem row7Mark_of_matched_ask {q : ℕ} {B : Type}
     (mem : (tapeAt c.tape es).toFin ∈ L (c.entries es) r) :
     j ∈ row7FreeSet leaf.physical a g u ∧
       let key := snapVisibleKey (leaf.physical.walkViews (machinePrograms images2752) a g u j)
-      u.2.2 (Suffix.idx j) ∈ L key.1 key.2 := by
+      u.2.2 (_root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.idx j) ∈ L key.1 key.2 := by
   have spec := row7Views_of_matched_ask a leaf g u c hMatches treeEq tapeEq digestEq lookupEq j ask
   have word := matched_ask_tape_word u c tapeEq j ask
   refine ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ j,spec.2.1.mpr ⟨fr,np,miss,nf⟩⟩,?_⟩
   dsimp only
   rw [spec.2.2]
-  have keyWord : (tapeAt c.tape es).toFin = u.2.2 (Suffix.idx j) := by
+  have keyWord : (tapeAt c.tape es).toFin = u.2.2 (_root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.idx j) := by
     apply Fin.ext
     exact congrArg BitVec.toNat word
   rw [← keyWord]

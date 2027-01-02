@@ -5,8 +5,8 @@ import Uniform2752CertificateReader
 See ReaderPosteriorSeedEvent2752. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open Finset ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog legacy2752)
-open _root_.Alias29.U2754.Images (Bank RawTable)
+open _root_.Alias29.U2752 (legacy2752)
+open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Uniform2752.Reader.Prep (Draw Leaves)
 open _root_.Uniform2752.Reader.ForwardLeaves (forwardLeaves forwardLeaves_pos)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (C F tg installedFresh)
@@ -25,7 +25,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 4400000
 set_option maxRecDepth 24000
 set_option exponentiation.threshold 10000
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
 private def seedDraw : Draw where
   I := SeedWords
@@ -35,7 +35,7 @@ private def seedDraw : Draw where
     simp only [sum_const, nsmul_eq_mul, card_univ]
     exact mul_inv_cancel₀ (by positivity)
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
 
 def seededSelector
     (l : (forwardLeaves (domain a Q) (bank a Q) (C a Q input)).2.2.LiveLeaf

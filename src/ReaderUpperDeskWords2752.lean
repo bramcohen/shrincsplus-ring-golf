@@ -14,7 +14,6 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.Ca
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Uniform2752.Reader.PlaceLayers (cls)
-open _root_.Alias29.U2754.Images (Bank)
 open ReaderService ReaderService.VisibleDesk
 open scoped Classical
 
@@ -23,7 +22,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 3800000
 set_option maxRecDepth 24000
 set_option synthInstance.maxHeartbeats 220000
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
 namespace Menu
 variable {V : Type} (d : Menu V) (S : Loc → BitVec 256) (h : Hash)
@@ -124,7 +123,7 @@ namespace SignedRow
 variable {J Z R : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} [Fintype R] {D : Finset Query}
     [MemberTab (Member F T a D R) D] {Q : ℕ}
-    (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆ D)
+    (d : DirectData (Member F T a D R)) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
 
 theorem compiled_chain_packet (t : Member F T a D R) :
     (compiled (directRows d hb) Q t).menu.chainPacket =

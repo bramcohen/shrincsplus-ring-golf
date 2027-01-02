@@ -8,7 +8,7 @@ open Finset ShrincsGolf
 open _root_.Alias29.Contest (extend)
 open _root_.Alias29.Images.Tree (htN)
 open _root_.Alias29.U2752.PacketClassifier (classify_chain)
-open _root_.Alias29.U2754.Images (Bank RawTable)
+open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Uniform2752.Reader.PlaceLayers
   (allSched allSched_cls base chainsL cls clsK idxL offL perLeaf perTree plainL start total treesL widthL)
 open _root_.Uniform2752.Reader.PM.UpperWalk (bank feedAt step)
@@ -22,7 +22,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 4800000
 set_option maxRecDepth 24000
 set_option exponentiation.threshold 10000
-attribute [local irreducible] Bank.book allSched
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book allSched
 
 abbrev EndpointIndex := Σ l : Fin 4, Fin (treesL l.val) × Fin (leaves l.val) × Fin 3
 
@@ -73,7 +73,7 @@ theorem endpointClass_injective : Function.Injective endpointClass := by
       subst j'
       rfl
 
-variable {D : Finset Query} (hb : Bank.book ⊆ D)
+variable {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
 
 def endpointAt (e : EndpointIndex) : ↥D :=
   endpoint hb e.1.val e.2.1.val e.2.2.1 e.2.2.2

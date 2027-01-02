@@ -49,7 +49,7 @@ open Uniform2754.Menu.Transport.QueueSite
 open Uniform2754.Menu.Transport.QueueSite.Layout
 open Uniform2754.Calls.Wire (Ring)
 open Channel Channel.Live
-open Count (Ordered physicalZeros vectorAt shot_iff)
+open Count (physicalZeros vectorAt shot_iff)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (HasOffer observedOffer)
 
 theorem firstVector (sk : SecretKey) (m : Message) (h : Hash) (a : BitVec 256) (p : P) :
@@ -91,7 +91,7 @@ theorem Reached.activeFirst {u : Paid} {a : BitVec 256} {p : P}
   obtain ⟨_,_,_,_,_,_,_,f,att,_,keep⟩ := reach.fit
   have seen' : ∀ o t i, e.present o t i →
       ExaminedRank (f.menu s.menu s.hash) s.seed s.hash u.p o t i := seen
-  have yes := Ordered.activeObserved att keep hb fixed ok True.intro seen'
+  have yes := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.activeObserved att keep hb fixed ok True.intro seen'
   obtain ⟨d,t,j,launch,cut⟩ := eligible.1
   refine observedOffer launch cut start high ?_ ?_ yes
   · rw [trial.key,trial.hash]

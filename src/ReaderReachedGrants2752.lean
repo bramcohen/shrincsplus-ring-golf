@@ -9,7 +9,7 @@ open Uniform2754.Compiler.Tape.ReaderService.VisibleDesk
 open Uniform2754.Menu.Transport.QueueSite.Layout
 
 open ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
+open _root_.Alias29.U2752 (legacy2752 images2752)
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -22,7 +22,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 3800000
 
 theorem seeded_shared_reached_grants
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+    (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
     (b₀ : (seededTags a Q input).B)
     (desks : (seededTags a Q input).B → Uniform2754.Compiler.Tape.ReaderService.Desk images2752.sizes)
     (d : DirectData (SeededMember a Q input)) (f : OwnerInputs (SeededMember a Q input))
@@ -52,7 +52,7 @@ theorem seeded_shared_reached_grants
     rw [sets]
 
 theorem seeded_shared_fresh_grants
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+    (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
     (b₀ : (seededTags a Q input).B)
     (desks : (seededTags a Q input).B → Uniform2754.Compiler.Tape.ReaderService.Desk images2752.sizes)
     (d : DirectData (SeededMember a Q input)) (f : OwnerInputs (SeededMember a Q input))

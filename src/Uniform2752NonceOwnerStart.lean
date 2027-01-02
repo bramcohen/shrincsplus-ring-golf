@@ -34,11 +34,10 @@ variable [MemberTab (Member F T a D R) D]
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Physical (Slot)
-open Count (Snapshot Ordered)
+open Count (Snapshot)
 
 open _root_.Alias29.U2752 (legacy2752)
-open _root_.Alias29.U2752.Signer.Scan (Stores)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (PaidKept LocalSeek Payment localStart)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (PaidKept LocalSeek localStart)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Isolated
   (focusedEntry focusedEntry_local focusedEntry_spec)
 open _root_.Uniform2752.CountScreen (newCT)
@@ -51,7 +50,7 @@ def ownerStartAt (p : P) (k : Fin (2^64)) : MachineState :=
 
 theorem ownerStartAt_spec (p : P) (k : Fin (2^64)) :
     LocalSeek p k.val (ownerStartAt input p k) ∧
-    Stores.Menu.High (initialState legacy2752 .sign input) (ownerStartAt input p k) ∧
+    _root_.Alias29.U2752.Signer.Scan.Stores.Menu.High (initialState legacy2752 .sign input) (ownerStartAt input p k) ∧
     (ownerStartAt input p k).getMem 5120 = 0 :=
   (localStart p k.val k.isLt input).choose_spec
 
@@ -66,7 +65,7 @@ theorem jointOwnerStartAt_of_lt (p : P) (k : Fin (2^64)) (bound : k.val < newCT 
 
 theorem jointOwnerStartAt_spec (p : P) (k : Fin (2^64)) :
     LocalSeek p k.val (jointOwnerStartAt input p k) ∧
-    Stores.Menu.High (initialState legacy2752 .sign input) (jointOwnerStartAt input p k) := by
+    _root_.Alias29.U2752.Signer.Scan.Stores.Menu.High (initialState legacy2752 .sign input) (jointOwnerStartAt input p k) := by
   by_cases bound : k.val < newCT 0
   · rw [jointOwnerStartAt_of_lt input p k bound]
     obtain ⟨_, _, _, _, _, _, _, high, _, _⟩ :=
@@ -89,7 +88,7 @@ def ReachedCarry : Prop :=
   ∀ (w : Trial Empty) m z, s.Reached D w m z →
     ∀ q, q = issuedKey w m z → ∀ l : Receipt, l.At s w m q z →
     l.Calls → PaidKept l.x → s.menu.active l.x.p →
-      (k t l.x.p).val = (Payment.result l.x .ht0).2.2
+      (k t l.x.p).val = (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.result l.x .ht0).2.2
 
 theorem reachedStart_iff :
     ReachedStart d (f.withCarry input k) hb Q t ↔ ReachedCarry input d f k hb Q t := by

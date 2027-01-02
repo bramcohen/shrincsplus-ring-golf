@@ -4,7 +4,7 @@ import ReaderPosteriorCount2752
 /-! Exact event cardinality for the installed decoder. See ReaderPosteriorSeedEvent2752. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open Finset ShrincsGolf
-open _root_.Alias29.U2752 (legacy2752 SignerLog)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
 open _root_.Uniform2752.Reuse.Mask.LogRows (decisions)
@@ -93,7 +93,7 @@ theorem table_event_fraction {B X : Type} [Fintype B] [Fintype X]
   have tables : (Fintype.card (Tables D) : ℚ) ≠ 0 := by positivity
   field_simp [slots, tables] <;> ring
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
 variable (raw : RawTable) (target : Tables (domain a Q)) (sk : SecretKey)

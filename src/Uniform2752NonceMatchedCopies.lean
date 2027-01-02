@@ -10,7 +10,6 @@ set_option exponentiation.threshold 10000
 
 namespace Uniform2752.Reader.ConcreteKernel
 open Finset ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid)
@@ -26,14 +25,13 @@ open scoped Classical BigOperators
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
 open Short2755.Primary.RootGame.Alias29.External (Game)
-open _root_.Alias29.U2754.Images (Bank)
 open _root_.Alias29.U2752 (legacy2752)
 noncomputable section
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
 variable {J Z : Type} [Fintype Z] [DecidableEq J]
   (F : J → Failures) (T : Tags J Z)
-  (a : Adversary SignerLog.sub.sizes) (D : Finset Query)
+  (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (D : Finset Query)
   (Q : ℕ) (R' : Type) [Fintype R']
   (fresh' : Rows T a D R' → Bool)
   (same' : ∀ b l,

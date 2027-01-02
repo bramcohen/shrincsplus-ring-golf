@@ -4,7 +4,6 @@ import Uniform2752NoncePrefixMask
 /-! Installed acceptance as four row tests. See ReaderInstalledMaskTests2752.md. -/
 namespace Uniform2752.Reuse.Mask.LogRows
 open ShrincsGolf Alias29.Shortage (Ans)
-open _root_.Alias29.U2754.Images (Bank)
 open Short2755.Primary.RootGame.FitsCert (P)
 open Short2755.Primary.RootGame.Alias29.Census (keep)
 open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.BankHistory (acceptedAt)
@@ -13,9 +12,9 @@ noncomputable section
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2300000
-attribute [local irreducible] layoutDeep Bank.book
+attribute [local irreducible] layoutDeep _root_.Alias29.U2754.Images.Bank.book
 
-variable {D : Finset Query} (hb : Bank.book ⊆ D) (C : Calls D)
+variable {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (C : Calls D)
 
 def ownerExitAt (p : P) (Y : D → Ans) : Prop :=
   C.ownerExitOne p ((Uo₀ hb C).t p Y).2 (fun j => Y ((layoutDeep D).leaf.block p j))
@@ -52,7 +51,6 @@ open ShrincsGolf Uniform2752.Reader.PM
 open CappedWriter (Trial size)
 open Short2755.Primary.RootGame.FitsCert (P)
 open _root_.Alias29.Shortage (Ans)
-open _root_.Alias29.U2754.Images (Bank)
 open _root_.Alias29.U2752
 open _root_.Alias29.U2752.LogCap (tailEntry saltAt)
 open _root_.Uniform2752.Reuse.Mask.LogRows
@@ -64,7 +62,7 @@ set_option maxHeartbeats 2300000
 namespace ReturnChoice.Source
 theorem prefixTests_of_rows {V : Type} {D : Finset Query} {s : Source V}
     {w : Trial Empty} {m : Message} {y : Signature size} {i : ℕ}
-    (hb : Bank.book ⊆ D) (C : Calls D) (Y : D → Ans)
+    (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (C : Calls D) (Y : D → Ans)
     (hi : i < 2^25) (salt : Signer.IssueWire.wire.salt y = saltAt (tailEntry w.sk m) w.h i)
     (hit : picked w m s.pair i = some (w.place m y)) (past : Earlier w m s.pair i)
     (win : let p := w.place m y

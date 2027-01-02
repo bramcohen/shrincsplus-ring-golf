@@ -13,13 +13,13 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.Ca
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Alias29.U2754.Images
-open _root_.Alias29.U2752 (legacy2752 Top)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Alias29.U2752.LogCap (tailEntry answer)
 open _root_.Alias29.U2752.Signer.TopTokens (mark)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid FirstTrial HasOffer Payment)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid FirstTrial HasOffer)
 open _root_.Alias29.Images.FieldTree (Node)
 open _root_.Uniform2752.Digest (pick)
-open Count (Ordered shot_iff)
+open Count (shot_iff)
 open BankHistory (Blocked)
 open scoped Classical
 noncomputable section
@@ -35,7 +35,7 @@ namespace ReturnChoice.Source.ReplayVisits
 theorem blocked_first_no_offer {w : Trial Empty} {m : Message} {x : Paid}
     {pair : Node × Node} {p : P} {a : BitVec 256}
     (trial : FirstTrial x w.sk m w.h pair a p)
-    (top : evalWithAnswerFn w.h (Top.root Top.scanFull w.sk) = some pair)
+    (top : evalWithAnswerFn w.h (_root_.Alias29.U2752.Top.root _root_.Alias29.U2752.Top.scanFull w.sk) = some pair)
     (hit : pick (mark pair) a = some p) (blocked : Blocked w m pair p) : ¬ HasOffer x := by
   intro offered
   have visits := (normalizedShot trial top hit x.r).mp ((shot_iff trial.place).mp offered)
@@ -71,8 +71,8 @@ theorem ordered_active_prefix (t : Member F T a D R) :
   have live : (orderedCache d F₀ t).active p := active
   obtain ⟨e,observed⟩ := live.1
   have higher : F₀.higher t p := by
-    unfold orderedTable Ordered.observed at observed
-    obtain ⟨_,ok,_⟩ := Ordered.checkedSome observed
+    unfold orderedTable _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed at observed
+    obtain ⟨_,ok,_⟩ := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.checkedSome observed
     exact ok.2.1
   obtain ⟨v,pos,eligible⟩ := higher
   have fixed := directFixed data hb Q t
@@ -83,7 +83,7 @@ theorem ordered_active_prefix (t : Member F T a D R) :
   obtain ⟨r,yes⟩ := atPlace.1
   obtain ⟨seek,high⟩ := jointOwnerStartAt_spec input x.p (offerCarry t x.p)
   rw [offerCarry_eq paid] at seek
-  have obs : s.ActiveObservation x.p (Payment.result x .ht0).2.2 :=
+  have obs : s.ActiveObservation x.p (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.result x .ht0).2.2 :=
     ⟨F₀.start t x.p,input,F₀.higher t x.p,r,seek,high,yes,
       orderedExamined d F₀ hb Q t x.p atPlace yes⟩
   exact impossible (reach.activeFirst hb fixed trial paid obs)

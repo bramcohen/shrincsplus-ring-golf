@@ -6,7 +6,7 @@ import Uniform2752MaskFirstFacts
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
 open _root_.Alias29.Digest (Answer)
-open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
+open _root_.Alias29.U2752 (legacy2752 images2752)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (C F tg)
 open _root_.Uniform2752.Reader.KernelMatch (matchedPerm2752)
 open _root_.Uniform2752.Reader.PaidCylinder (paidBase_ft paidBase_fs paidBase_fb paidBase_fo)
@@ -34,7 +34,7 @@ set_option maxHeartbeats 4800000
 set_option maxRecDepth 24000
 set_option synthInstance.maxHeartbeats 220000
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
 
 theorem seeded_laws : Laws (avgKeys nu (original (domain a Q))) (F a Q input) :=
   law_of_facts
@@ -144,7 +144,7 @@ theorem seededCopies_grid (g : SeededGrid a Q input P) :
     Option.getD_some]
 
 variable (d : DirectData (SeededMember a Q input)) (f : OwnerInputs (SeededMember a Q input))
-    (menu : Menu Supplier.Var) (point : PointOwner) (complete : SignerLog.sub.Completeness)
+    (menu : Menu Supplier.Var) (point : PointOwner) (complete : _root_.Alias29.U2752.SignerLog.sub.Completeness)
 
 theorem seededPopulation_tagRow :
     (seededPopulation a Q input desks b₀ d f menu point complete).tagRow = seededGridTag a Q input := by
