@@ -34648,6 +34648,7 @@ globs = [
   "PairWriteSpan",
   "PairWriteSteps",
   "PairWriteTier",
+  "PairedDigits2752",
   "Partial",
   "Partition",
   "PathExtract2752",
