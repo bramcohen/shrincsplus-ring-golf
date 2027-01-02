@@ -60,6 +60,28 @@ def analyze(edges, roots, raw, bodies):
             omit = [selected] + ([module(boundary)] if boundary else [])
             row(tag+"-"+(boundary or "unchanged"), extra, omit)
 
+    payment = [selected, module("RetainedPayment")]
+    common = outer + other + [module("S11Complete")]
+    # Compare boundaries at the same payment cut. The subset probes keep
+    # the named suppliers, not the missing conversion to capped rows.
+    for tag, names in [
+        ("installed", ["InstalledRows"]),
+        ("owner", ["InstalledOwner"]),
+        ("both-numbers", ["InstalledOwner", "UpperNumber"]),
+        ("machine", ["InstalledMachine"]),
+        ("execution", ["UpperExecution"]),
+        ("full", ["S11Owner"]),
+        ("live", ["CapWalkLive"]),
+        ("child-source", ["CapChildSource"]),
+        ("child-prepared", ["CapChildOwnerPrepared"]),
+        ("debit", ["CapChildDebitReadback"]),
+    ]:
+        supplies = common + [module(n) for n in names]
+        row("rows-"+tag, supplies, payment)
+        row("walk-"+tag, supplies + [module("CapWalkInit")], payment)
+    for n in ("UpperExecution", "UpperReplay", "UpperBandMixed", "CapRowBoot", "CapRetain", "CapTopEnter"):
+        row("replace-"+n, common + [module("S11Owner")], payment + [module(n)])
+
 
 if __name__ == "__main__":
     joint.run([("alt", joint.CONTROL | joint.ALT)], analyze)

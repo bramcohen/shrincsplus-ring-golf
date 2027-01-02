@@ -1360,3 +1360,64 @@ path therefore cannot be removed by dropping JoinedHit alone.
 All these proofs, the consistency of the new imports, and the cost
 of checking the common trace are gaps. The estimate assumes +0 μG
 with exactly the existing physical and probabilistic bounds.
+
+#### How much of the capped-row conversion fits?
+
+The rows and walk probes in the same retry replay start from
+the RetainedPayment replacement with S11Complete. The 836,205
+restored R1 body B in that case are included in both measured
+columns. Each margin is estimated as above. The final pair of
+columns also keeps CapWalkInit.
+
+| Existing row supplier | Restored R1 B | Margin B | With walk R1 B | Margin B |
+|---|---:|---:|---:|---:|
+| None | 836,205 | +262,718 | 1,884,999 | −431,807 |
+| InstalledRows | 877,176 | +235,587 | 1,901,142 | −442,497 |
+| InstalledOwner | 1,008,071 | +148,906 | 1,937,688 | −466,698 |
+| InstalledOwner and UpperNumber | 1,039,914 | +127,820 | 1,969,531 | −487,785 |
+| InstalledMachine | 1,063,265 | +112,356 | 1,992,458 | −502,967 |
+| UpperExecution | 1,305,835 | −48,277 | 2,157,731 | −612,413 |
+| S11Owner | 1,309,896 | −50,966 | 2,161,792 | −615,102 |
+
+The marginal S11Owner and CapWalkInit sets measure 473,691 and
+1,048,794 B with 196,898 B shared by inclusion and exclusion.
+Keeping InstalledMachine alone shares 119,601 B with CapWalkInit.
+Removing only the final walk hook cannot suffice. Even with no
+row supplier added, CapWalkLive, CapChildSource and
+CapChildOwnerPrepared individually leave estimated deficits of
+280,642, 275,240 and 353,652 B. CapChildDebitReadback alone
+restores only 8,247 measured bytes beyond the payment case.
+
+The first interface to try is InstalledMachine.rows_of_machine.
+For each covered finite domain, assignment, successful root pair
+and picked place, prove OwnerAt on reaching row zero and UpperAt
+on reaching each of the other three rows. MachineRows.installed
+already handles the four cases. Both premises are conditional on
+reach for the original assignment. Their conclusions concern
+every assignment v to the local coordinates, subject to goodness
+and no overflow. Neither follows from one installed trace.
+
+For the owner, fix a width in the declared set {16, 32, 64},
+a load and a carry before v is chosen. Supply ReadyOrder on the
+masked hash for the response and owner start in OwnerAt. Its
+works proof uses prepared_loss and response_mask. For an upper
+row, fix the load and the carry function of the nondraw coordinates
+before v. Supply HTReady on the resulting tree order. UpperAt.works
+uses the existing model events and HTReady.loss. This keeps the
+loss comparison and the event estimates unchanged. It still needs
+a proof relating the local queries to the physical order across
+all v. This is a gap even if common launch and payment are available.
+
+Going one step lower to InstalledOwner plus UpperNumber frees
+only 15,464 estimated packed B relative to InstalledMachine.
+It requires a separate upper Works proof. In particular the
+no-loss condition in Works with the declared bound 14 must
+rule out localFailure under the modified hash against the same
+reference. Going higher to the old upper proof instead exceeds
+the allowance. Replacing just CapRowBoot under S11Owner leaves
+an estimated 6,509 B. Retaining the rest would still require
+row_prepared_of_ready, which uses both ordinary and top reentry.
+Replacing UpperReplay instead leaves an estimated 37,688 B
+and requires a new fixed_inputs and raw_agree path. These
+substitutions overlap and are alternative estimates. No savings
+are booked for them or for the two unproved machine premises.
