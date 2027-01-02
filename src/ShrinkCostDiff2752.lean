@@ -12,4 +12,9 @@ def loop : Nat → Nat → Nat → Nat → Nat → Nat → List Nat
     v :: loop n v x ((i+1)%8) w (s >>> w)
 
 def read (n z : Nat) := loop n (2^64) (2^64) 0 0 z
+
+def decB89 (s : String) : Nat :=
+  s.toList.foldl (fun a c => a * 89 + (let n := c.toNat; if n < 44 then n - 35 else if n < 92 then n - 37 else n - 38)) 0
+
+def readB89 (n : Nat) (s : String) := read n (decB89 s)
 end ShrinkCostDiff2752
