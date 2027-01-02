@@ -4,7 +4,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-REV = "27341783c60aa3360b87c3141d1f3752393939a9"
+REV = "88ee91298dc6f8443810062c3e03c8d9e41db4dd"
 
 
 def read(path):
@@ -13,6 +13,11 @@ def read(path):
 
 lake = read("lakefile.toml")
 exports = {
+    "SeededOpening": ["seededCopies_opening", "seeded_tag_projection"],
+    "SeededSharedPopulation": ["seededSharedAtDraw_of_tape", "seededShared_gridTag"],
+    "SharedGridPrice": ["shared_grid_fee_le_row7", "shared_grid_row7Test"],
+    "PopGate47_": ["gridBounds_of_installedDraw", "hL_pop_of_template"],
+    "Row7Suffix": ["row7_covers", "rowFee_r6Row_le_card_floorQ"],
     "ReachedGrants": ["seeded_shared_fresh_grants"],
     "DeepDeskWords": ["seeded_ring_options_of_other"],
     "RingFamily": ["ring_other_of_cells"],
