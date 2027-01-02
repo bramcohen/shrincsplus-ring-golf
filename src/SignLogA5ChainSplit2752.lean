@@ -76,6 +76,16 @@ theorem allowed {hdr tag : Word} {x y : Triple} (h : Header p hdr) :
     rw [Packets.w0,query,query_word 1 le_rfl _ (by decide),packet]
     omega
 
+theorem checkedQuery {hdr tag : Word} {x y : Triple} (h : Header p hdr) :
+    ownerChecked (.leaf p) (query hdr tag x y) := by
+  refine checkedRing (allowed h) ?_
+  change Packets.w0 (query hdr tag x y) % 256 = 231
+  rw [Packets.w0,query,query_word 1 le_rfl _ (by decide),packet]
+  unfold Header at h
+  omega
+
+#print axioms checkedQuery
+
 def blocks : Walk.Blocks := [(28712,Signer.MenuChain.code)]
 
 theorem oldCode : Walk.Placed Signer.image blocks := ⟨Signer.MenuChain.code_at,trivial⟩
@@ -102,7 +112,9 @@ theorem replay {hdr tag : Word} {x y : Triple} {k : ℕ}
   obtain ⟨w,i,j,f,g,before,old,mode,valid,after,eq⟩ := single a rfl
   obtain ⟨same,count⟩ := sameCall before prep old op
   subst w i
-  have key : permitted (.leaf p) (hashInput u) := by rw [packet.input]; exact allowed h
+  have key : ownerChecked (.leaf p) (hashInput u) := by
+    rw [packet.input]
+    exact checkedQuery h
   have pre := quiet p q before start le_rfl stop
   have last := quiet p q after (m := k) post (by omega) out
   rw [eq]

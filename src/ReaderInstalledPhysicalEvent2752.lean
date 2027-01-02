@@ -61,7 +61,7 @@ theorem good.masked (run : good h ownerStop (.leaf p) s t n) :
   refine (Issue.replay (h₂ := mask p h) pre tr ?_).1
   intro q mem
   unfold mask projected
-  exact if_pos (allowed q mem)
+  exact if_pos (allowed q mem).1
 
 theorem physicalEvent (pre : good h ownerStop (.leaf p) s u i)
     (same : pad u = pad s) (credit : slots u = slots s)

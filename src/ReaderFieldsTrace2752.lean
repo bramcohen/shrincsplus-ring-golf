@@ -34,7 +34,7 @@ theorem TracedSearch.lowRun
   obtain ⟨_,first,_⟩ := f.trace
   obtain ⟨path,qs,tr,allowed⟩ := goodTrans _ _ _ _ _ _ _ _ first tail
   obtain ⟨fixed,offer⟩ := f.modelOffer init k second
-  exact ⟨qs,⟨⟨t,w,_,_,_,path,tr,offer,fixed⟩⟩,allowed⟩
+  exact ⟨qs,⟨⟨t,w,_,_,_,path,tr,offer,fixed⟩⟩,fun q mem => (allowed q mem).1⟩
 
 theorem Front.lowRun {d u r : MachineState} (f : Front x d r y u z a b)
     (init : nextBank .ht0 x.v) (k : Held a b s t) (second : ChosenOffer x t w)
@@ -44,7 +44,7 @@ theorem Front.lowRun {d u r : MachineState} (f : Front x d r y u z a b)
   obtain ⟨_,first,_⟩ := f.permittedRun
   obtain ⟨path,qs,tr,allowed⟩ := goodTrans _ _ _ _ _ _ _ _ first tail
   obtain ⟨fixed,offer⟩ := f.modelOffer init k second
-  exact ⟨qs,⟨⟨t,w,_,_,_,path,tr,offer,fixed⟩⟩,allowed⟩
+  exact ⟨qs,⟨⟨t,w,_,_,_,path,tr,offer,fixed⟩⟩,fun q mem => (allowed q mem).1⟩
 
 theorem common_except_seed {h g : Hash} {qs rs : List Query} {p : Place}
     (allowed : ∀ q ∈ qs, permitted (.leaf p) q) (exception : Query → Prop)

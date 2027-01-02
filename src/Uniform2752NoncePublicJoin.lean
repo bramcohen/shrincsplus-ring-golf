@@ -61,9 +61,9 @@ theorem Sound.publicMatch (ok : Sound A c L s t) (oracle : Hash) (pos : Place) {
   rw [eq,answers tag' place] at two second
   have twins := ok.book.twins l.hit.ptr z.hit.ptr posRow upper first second
   subst q
-  have allowed : permitted (.leaf pos) (request t) := by
+  have allowed : ownerChecked (.leaf pos) (request t) := by
     rw [eq]
-    exact joinAllowed tag' place
+    exact joinChecked tag' place
   refine ⟨u,v,⟨one.stable,two.stable,⟨i,⟨path,[request s],physicalTrace,by
       intro q hq
       rw [List.mem_singleton] at hq
@@ -74,7 +74,7 @@ theorem Sound.publicMatch (ok : Sound A c L s t) (oracle : Hash) (pos : Place) {
   intro query mem
   rw [List.mem_singleton] at mem
   rw [mem]
-  exact allowed
+  exact allowed.1
 
 #print axioms Sound.publicMatch
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

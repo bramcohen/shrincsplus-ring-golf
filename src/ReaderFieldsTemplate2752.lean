@@ -64,7 +64,7 @@ theorem equal_seek {g : Hash} {start u v : MachineState} {len : ℕ}
   obtain ⟨pl,qs,tl,al⟩ := left
   obtain ⟨pr,rs,tr,_⟩ := right
   obtain ⟨⟨l,_⟩,⟨r,_⟩⟩ := Issue.replay_glue pl tl pr tr
-    (fun q hq _ => same q (al q hq))
+    (fun q hq _ => same q (al q hq).1)
   exact congrArg Prod.fst ((l 0).symm.trans (r 0))
 
 #print axioms paidFromTemplate

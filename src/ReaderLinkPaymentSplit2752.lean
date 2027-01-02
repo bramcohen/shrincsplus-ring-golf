@@ -40,7 +40,7 @@ theorem callerRing (launch : Launch x d w) (cut : RingCut x d w u)
   obtain ⟨t,v,i,j,left,right,alt⟩ := f.receipts launch ready rows
   have rt : recurs image x.h q t := by
     obtain ⟨path,qs,tr,ok⟩ := left
-    exact throughTrace path tr (fun mem => upper x.p ((ok q mem).2 _ rowQ)) read
+    exact throughTrace path tr (fun mem => upper x.p ((ok q mem).1.2 _ rowQ)) read
   rcases alt with ⟨⟨q,n,m,pre,post,_,sel⟩,_⟩ |
     ⟨k,l,⟨c,eq⟩,other,sp,fr,cf,kept,_,room⟩
   · exact .inr ⟨q,t,⟨d,w,u,s,a,b,launch,cut,f,n,m,pre,post,sel⟩,rt⟩

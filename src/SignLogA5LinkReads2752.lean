@@ -327,9 +327,9 @@ theorem Context.childPair (ctx : Context h p s t) (ok : Sound A c L s t) (oracle
   obtain ⟨v,path',trace,two⟩ := childEntry oracle z.layout z.hit.ptr child other z.hit.pc
     (matchReady z.hit z.row lo z.before.ports) right
   rw [eq] at two
-  have allowed : permitted (.leaf p) (request t) := by
+  have allowed : ownerChecked (.leaf p) (request t) := by
     rw [eq]
-    refine joinAllowed ?_ f.left.tree
+    refine joinChecked ?_ f.left.tree
     rw [TopHash.header,l.hit.ptr,header]
     exact Stores.Owner.LogRows.JoinHeaders.residue (Stores.Owner.LogRows.JoinHeaders.plan h) hi (by omega)
   have walk : OwnerWalk oracle p s t u v 42 := by
@@ -538,5 +538,6 @@ theorem LinkedAt.tagged (l : LinkedAt s u q a) (min : 0x104000 ≤ b) (max : b+3
   exact id
 end
 
+#print axioms Context.childPair
 #print axioms LinkedAt.tagged
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

@@ -250,6 +250,17 @@ theorem joinAllowed {pos : Place} (tag : (TopHash.header s).toNat % 4096 = 1536)
   rw [Packets.w1,request,TopHash.packet,query_word 1 le_rfl _ (by decide),TopHash.pairWords]
   exact tree
 
+theorem joinChecked {pos : Place} (tag : (TopHash.header s).toNat % 4096 = 1536)
+    (tree : (s.getMem 0x2008).toNat = Packets.pos pos) : ownerChecked (.leaf pos) (request s) := by
+  have low : Packets.w0 (request s) % 4096 = 1536 := by
+    rw [Packets.w0,request,TopHash.packet,query_word 1 le_rfl _ (by decide),TopHash.pairWords]
+    exact tag
+  refine ⟨joinAllowed tag tree,fun _ => ?_⟩
+  unfold Packets.w0 at low
+  constructor <;> omega
+
+#print axioms joinChecked
+
 theorem ownerSeek (h : Height) : (rootTree h).seek = h.seek := by cases h <;> rfl
 
 theorem matchWalk (oracle : Hash) (pc : s.pc = loc h.seek 90)
@@ -441,9 +452,9 @@ theorem Sound.matchPair (ok : Sound A c L s t) (oracle : Hash) (pos : Place)
   rw [eq] at two second
   have twins := ok.book.twins l.hit.ptr z.hit.ptr (by omega) (by omega) first second
   subst q
-  have allowed : permitted (.leaf pos) (request t) := by
+  have allowed : ownerChecked (.leaf pos) (request t) := by
     rw [eq]
-    exact joinAllowed (by rw [TopHash.header,l.hit.ptr,tag]) place
+    exact joinChecked (by rw [TopHash.header,l.hit.ptr,tag]) place
   refine ⟨u,v,⟨one.stable,two.stable,⟨i,⟨path,[request s],physicalTrace,by
       intro q hq
       rw [List.mem_singleton] at hq

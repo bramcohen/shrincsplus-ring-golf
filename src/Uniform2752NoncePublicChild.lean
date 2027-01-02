@@ -72,9 +72,9 @@ theorem ContextFor.publicChild {D : MenuRelation} [MenuMoves D]
     rw [TopHash.header,l.hit.ptr,header]
     exact Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.residue (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.plan h) hi pos
   rw [eq,answers tag f.left.tree] at two
-  have allowed : permitted (.leaf p) (request t) := by
+  have allowed : ownerChecked (.leaf p) (request t) := by
     rw [eq]
-    exact joinAllowed tag f.left.tree
+    exact joinChecked tag f.left.tree
   have walk : PublicWalk oracle g p s t u v 42 := by
     refine ⟨one.stable,two.stable,⟨42,⟨path,[request s],physicalTrace,by
       intro q hq
@@ -85,7 +85,7 @@ theorem ContextFor.publicChild {D : MenuRelation} [MenuMoves D]
     intro query mem
     rw [List.mem_singleton] at mem
     rw [mem]
-    exact allowed
+    exact allowed.1
   obtain ⟨pos,al,_,bound⟩ := one.position
   refine ⟨u,v,walk,one,two,ok.pending one two l.space z.space,
     ⟨ctx.desc.move one.transfer two.transfer,MenuMoves.move ctx.data one.copy two.copy⟩,

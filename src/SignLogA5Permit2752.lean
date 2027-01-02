@@ -13,10 +13,24 @@ set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
 noncomputable section
 
+open ShrincsGolfCandidate.S2795.Wire (unpackWord)
+open Alias29.U2752.MaskClasses (row2752)
+
+/-- Retain the non-key header check on rowless owner packets. -/
+def ownerChecked (a : Uniform2752.Reuse.Mask.Addr) (q : Query) : Prop :=
+  permitted a q ∧ (row2752 q = none →
+    (unpackWord q.2 0).toNat % 4096 ≠ 512 ∧ (unpackWord q.2 0).toNat % 4096 ≠ 2560)
+
+theorem checkedRing {a : Uniform2752.Reuse.Mask.Addr} {q : Query}
+    (ok : permitted a q) (tag : (unpackWord q.2 0).toNat % 256 = 231) : ownerChecked a q :=
+  ⟨ok,fun _ => by constructor <;> omega⟩
+
+#print axioms checkedRing
+
 def good (h : Hash) (C : MachineState → Prop) (a : Uniform2752.Reuse.Mask.Addr)
     (s t : MachineState) (e : ℕ) : Prop :=
   Prefix image h C s t e ∧
-  ∃ zs, TracePrefix h C s t e zs ∧ ∀ q ∈ zs, permitted a q
+  ∃ zs, TracePrefix h C s t e zs ∧ ∀ q ∈ zs, ownerChecked a q
 
 def finished (h : Hash) (C : MachineState → Prop) (a : Uniform2752.Reuse.Mask.Addr)
     (s : MachineState) : Prop :=
@@ -41,7 +55,7 @@ theorem goodOrdinary {i : Instruction} (go : ¬ C s)
 
 theorem goodHash (go : ¬ C s) (op : fetch image s = some (.base .ECALL))
     (mode : s.getReg .x5 = 0) (valid : hashArgumentsValid s = true)
-    (ok : permitted a (hashInput s)) :
+    (ok : ownerChecked a (hashInput s)) :
     good h C a s (writeHash s (h (hashInput s))) 1 :=
   ⟨Prefix.hash go op mode valid,[hashInput s],TracePrefix.hash go op mode valid,
     by simpa using ok⟩
@@ -67,7 +81,7 @@ theorem goodFinish : ∀ h C a s, finished h C a s →
   have eq := tr (CYCLE_LIMIT-e)
   rw [Nat.sub_add_cancel room,endpointCalls done,List.append_nil] at eq
   rw [eq]
-  exact ok
+  exact fun q mem => (ok q mem).1
 
 theorem goodLoop {h : Hash} {C : MachineState → Prop} {a : Uniform2752.Reuse.Mask.Addr}
     (P : ℕ → MachineState → ℕ → Prop)

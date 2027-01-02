@@ -41,14 +41,23 @@ private theorem lowPosition (x y : Word) :
   rw [BitVec.toNat_setWidth,BitVec.toNat_setWidth] at out
   exact out
 
-theorem allowed (pos : OfferAt p s) (g : Args) (l r : Word) :
-    permitted (.leaf p) (query s g l r) := by
+theorem rootChecked (pos : OfferAt p s) (g : Args) (l r : Word) :
+    ownerChecked (.leaf p) (query s g l r) := by
   have w : Packets.w0 (query s g l r) % 4096 = 1280 := by
     rw [Packets.w0,query,query_word 1 le_rfl _ (by decide),words]
     exact lowTag s l r
-  apply Packets.root_permitted p rfl (by omega) (by omega)
-  rw [Packets.w1,query,query_word 1 le_rfl _ (by decide),words,lowPosition,pos.pos,
-    Nat.mod_eq_of_lt (Packets.pos_lt p)]
+  refine ⟨?_,fun _ => ?_⟩
+  · apply Packets.root_permitted p rfl (by omega) (by omega)
+    rw [Packets.w1,query,query_word 1 le_rfl _ (by decide),words,lowPosition,pos.pos,
+      Nat.mod_eq_of_lt (Packets.pos_lt p)]
+  · change Packets.w0 (query s g l r) % 4096 ≠ 512 ∧ Packets.w0 (query s g l r) % 4096 ≠ 2560
+    constructor <;> omega
+
+theorem allowed (pos : OfferAt p s) (g : Args) (l r : Word) :
+    permitted (.leaf p) (query s g l r) := (rootChecked pos g l r).1
+
+#print axioms rootChecked
+#print axioms allowed
 
 theorem common (la : OfferAt p s) (lb : OfferAt p t) (pair : Paired L s t)
     {x y : Slot h} (a : x ∈ L) (b : y ∈ L) (g : Args) :
@@ -101,7 +110,7 @@ theorem root (q : Hash) (valid : Valid g) (pos : OfferAt p s) (pc : s.pc = 0x6f6
   have call : good q ownerStop (.leaf p) u (writeHash u (q (query s g l r))) 1 := by
     rw [← op.input]
     exact goodHash (by unfold ownerStop; rw [atCall]; decide) ecall op.mode op.valid
-      (by rw [op.input]; exact allowed pos g l r)
+      (by rw [op.input]; exact rootChecked pos g l r)
   obtain ⟨t,post,done,x27⟩ := Stores.Cached.answer_walk atCall valid reg (q (query s g l r))
   have start : (writeHash u (q (query s g l r))).pc = 0x6fc0 := congrArg (· + 4) atCall
   have after := Walk.ownerSteps oldCode newCode
@@ -257,5 +266,6 @@ theorem run (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
   rw [x₁,y₁,x₂,y₂,same,req]
 end
 
+#print axioms root
 #print axioms run
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Sides

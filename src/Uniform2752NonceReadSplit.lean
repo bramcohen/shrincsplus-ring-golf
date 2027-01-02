@@ -34,7 +34,7 @@ theorem ownerReads {i : ℕ} (path : good x.h ownerStop (.leaf x.p) s t i)
   refine throughTrace pre tr ?_ read
   obtain ⟨j,rfl⟩ := del
   intro mem
-  have eq := (ok _ mem).2 _ (packetRow p zeros j)
+  have eq := (ok _ mem).1.2 _ (packetRow p zeros j)
   cases eq
   exact ne rfl
 

@@ -183,7 +183,7 @@ theorem modelTraceOfRealized {a : Reading p} (real : a.2.2.Realized a.1 a.2.1) :
   obtain ⟨x,j,key,hsh,pos,out,⟨typed,n,⟨path,qs,trace,allowed⟩,_⟩,ret⟩ := Snapshot.peerReturn real
   rw [hsh] at path trace
   rw [pos] at allowed
-  exact ⟨modelEntry x,qs,⟨x,key,hsh,pos,rfl,out⟩,allowed,j,n,ret,typed,path,trace⟩
+  exact ⟨modelEntry x,qs,⟨x,key,hsh,pos,rfl,out⟩,fun q mem => (allowed q mem).1,j,n,ret,typed,path,trace⟩
 
 theorem Vectors.controlOfModel {a b : Reading p} {start : MachineState} {qs rs : List Query}
     (left : a.2.2.Realized a.1 a.2.1) (right : b.2.2.Realized b.1 b.2.1)

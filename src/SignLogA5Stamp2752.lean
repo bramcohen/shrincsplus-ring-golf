@@ -15,7 +15,7 @@ open Alias29.U2752.SignerLog.Scan (retryExtra packed_pos)
 open Alias29.U2752.SignerLog.Scan.TargetStages (Packets)
 open Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow (Charge short_run window verified)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (good goodTrans goodHash drySteps goodRefl)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (good goodTrans goodHash checkedRing drySteps goodRefl)
 open Uniform2752.Digest (Place)
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
@@ -76,9 +76,9 @@ theorem Stamped.hash (h : Hash) (op : fetch Signer.image s = some (.base .ECALL)
   have packet := hashInput_eq_mkQuery s 4096 1 le_rfl words port.input port.len
     (by decide) (by decide) (fun _ _ => rfl)
   rw [packet]
-  apply Packets.ring_permitted p rfl
+  refine checkedRing (Packets.ring_permitted p rfl ?_ ?_) ?_
   all_goals
-    rw [Packets.w0,query_word 1 le_rfl words (by decide)]
+    simp only [Packets.w0,query_word 1 le_rfl words (by decide)]
     have eq : (words 0).toNat = 256 * Packets.pos p + 231 := hdr
     rw [eq]
     omega

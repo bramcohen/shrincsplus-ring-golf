@@ -42,7 +42,7 @@ theorem Shot.trace (shot : Shot x a) : ∃ qs, ModelTrace a (modelEntry x) qs :=
   obtain ⟨j,⟨typed,n,⟨path,qs,trace,allowed⟩,_⟩,ret⟩ := shot.paid.peer shot.place
   rw [shot.hash] at path trace
   rw [shot.place] at allowed
-  exact ⟨qs,⟨x,shot.key,shot.hash,shot.place,rfl,shot.success⟩,allowed,j,n,ret,typed,path,trace⟩
+  exact ⟨qs,⟨x,shot.key,shot.hash,shot.place,rfl,shot.success⟩,fun q mem => (allowed q mem).1,j,n,ret,typed,path,trace⟩
 
 theorem Shot.control (left : Shot x a) (right : Shot y b)
     (key : x.sk = y.sk) (msg : x.m = y.m) (idx : x.i = y.i)

@@ -23,13 +23,32 @@ def GoodAt (p : Place) (g : Hash) {h : Height} (K : Slot h → Prop)
     permitted (.leaf p) q ∧
     Ordered.tracked (vectorAt p (Ordered.canonical p) g) K q
 
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low)
+open ShrincsGolfCandidate.S2795.Wire (unpackWord)
+
+theorem checkedDependency {a : Uniform2752.Reuse.Mask.Addr}
+    (r : Uniform2754.Calls.Wire.Ring) (ok : permitted a (ringQuery r)) :
+    ownerChecked a (ringQuery r) := by
+  apply checkedRing ok
+  have low : (ringQuery r).2.toNat % 256 = 231 := by
+    simp only [ringQuery,BitVec.toNat_ofNat,Nat.mod_eq_of_lt r.bound,ring_low]
+  simp only [unpackWord,BitVec.extractLsb'_toNat,Nat.mul_zero,Nat.shiftRight_zero]
+  omega
+
+#print axioms checkedDependency
+
 namespace GoodAt
 variable {h : Height} {K L : Slot h → Prop} {p : Place} {g : Hash}
     {s t u : MachineState} {n m : ℕ}
 
 theorem forget (a : GoodAt p g K s t n) : good g ownerStop (.leaf p) s t n := by
   obtain ⟨path,qs,tr,all⟩ := a
-  exact ⟨path,qs,tr,fun q mem => (all q mem).1⟩
+  refine ⟨path,qs,tr,?_⟩
+  intro q mem
+  obtain ⟨ok,pub|⟨o,t,i,k,z,born,live,eq⟩⟩ := all q mem
+  · exact ⟨ok,fun none => by rw [pub.2] at none; cases none⟩
+  · subst q
+    exact checkedDependency _ ok
 
 theorem mono (a : GoodAt p g K s t n) (inc : ∀ z, K z → L z) : GoodAt p g L s t n := by
   obtain ⟨path,qs,tr,all⟩ := a

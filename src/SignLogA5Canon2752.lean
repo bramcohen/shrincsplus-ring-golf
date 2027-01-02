@@ -16,7 +16,7 @@ variable {h : Hash} {C : MachineState → Prop} {a : Addr}
 
 theorem goodIff :
     good h C a s t e ↔
-      Prefix image h C s t e ∧ Canon.Good image C h (permitted a) s e := by
+      Prefix image h C s t e ∧ Canon.Good image C h (ownerChecked a) s e := by
   constructor
   · rintro ⟨path,zs,tr,allowed⟩
     have eq := tr 0
@@ -38,9 +38,9 @@ theorem goodIff :
     exact splitAt
 
 theorem goodOfBound {b : ℕ} (path : Prefix image h C s t e) (room : e ≤ b)
-    (allowed : Canon.Good image C h (permitted a) s b) :
+    (allowed : Canon.Good image C h (ownerChecked a) s b) :
     good h C a s t e := by
-  have longer : Canon.Good image C h (permitted a) s (e + (b-e)) := by
+  have longer : Canon.Good image C h (ownerChecked a) s (e + (b-e)) := by
     rw [Nat.add_sub_of_le room]
     exact allowed
   exact goodIff.mpr ⟨path,(Canon.good_of_split (n := e) (k := b-e) longer).1⟩

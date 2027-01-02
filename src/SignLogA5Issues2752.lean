@@ -17,8 +17,8 @@ variable {h : Hash} {C : MachineState → Prop} {a : Uniform2752.Reuse.Mask.Addr
   {s t : MachineState} {e : ℕ}
 
 theorem oneIff :
-    Canon.Good image C h (permitted a) s 1 ↔
-      (Issues C s → permitted a (hashInput s)) := by
+    Canon.Good image C h (ownerChecked a) s 1 ↔
+      (Issues C s → ownerChecked a (hashInput s)) := by
   constructor
   · rintro ok ⟨go,op,mode,valid⟩
     apply ok
@@ -32,9 +32,9 @@ theorem oneIff :
     · exact Canon.ordinary_good go op step
 
 theorem canonAtIff :
-    Canon.Good image C h (permitted a) s e ↔
+    Canon.Good image C h (ownerChecked a) s e ↔
       ∀ i < e, Issues C (Canon.E image C h s i) →
-        permitted a (hashInput (Canon.E image C h s i)) := by
+        ownerChecked a (hashInput (Canon.E image C h s i)) := by
   constructor
   · intro ok i hi
     have eq : e = i + (1 + (e-i-1)) := by omega
@@ -55,7 +55,7 @@ theorem canonAtIff :
 theorem goodAtIff (path : Prefix image h C s t e) :
     good h C a s t e ↔
       ∀ i < e, Issues C (Canon.E image C h s i) →
-        permitted a (hashInput (Canon.E image C h s i)) := by
+        ownerChecked a (hashInput (Canon.E image C h s i)) := by
   rw [goodIff,canonAtIff,and_iff_right path]
 
 #print axioms oneIff

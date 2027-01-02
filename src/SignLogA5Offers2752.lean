@@ -46,6 +46,19 @@ theorem OfferAt.allowed (a : OfferAt p s) : permitted (.leaf p) (query s) := by
     change _ = p.2.1.val + 1024 * (p.2.2.1.val + 512 * p.2.2.2.val)
     omega
 
+theorem OfferAt.checked (a : OfferAt p s) : ownerChecked (.leaf p) (query s) := by
+  have lim := p.1.isLt
+  have low : Packets.w0 (query s) = p.1.val * 4096 + 4 := by
+    rw [Packets.w0,query,query_word 1 le_rfl _ (by decide),words,BitVec.toNat_or,
+      BitVec.toNat_shiftLeft,a.tag,Nat.shiftLeft_eq,Nat.mod_eq_of_lt (by omega)]
+    change (p.1.val * 2^12 ||| 4) = p.1.val * 4096 + 4
+    rw [← Nat.shiftLeft_eq,← Nat.shiftLeft_add_eq_or_of_lt (show 4 < 2^12 by decide)]
+    rfl
+  refine ⟨a.allowed,fun _ => ?_⟩
+  unfold Packets.w0 at low
+  constructor <;> omega
+
+#print axioms OfferAt.checked
 #print axioms OfferAt.move
 #print axioms Front.offers
 #print axioms OfferAt.allowed
@@ -89,7 +102,7 @@ theorem enterGood (loc : OfferAt p s) (h : Hash) (pc : s.pc = l.base)
   have go : ¬ ownerStop (packet t) := by unfold ownerStop; rw [atHash]; decide
   have fetchCall : fetch image (packet t) = some (.base .ECALL) :=
     (CodeAt.fetch_at words 17 0x73 rfl _ atHash).trans rfl
-  have valid := loc.allowed
+  have valid := loc.checked
   have ask := goodHash (h := h) (a := .leaf p) go fetchCall op.mode op.valid
     (by rw [op.input]; exact valid)
   rw [op.input] at ask
