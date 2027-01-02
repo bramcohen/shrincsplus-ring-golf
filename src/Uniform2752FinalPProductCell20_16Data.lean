@@ -85,7 +85,7 @@ theorem roundOffers_Oe20_16 : roundOffers Oe20_16 = O20_16 :=
 
 theorem receipt0_20_16 : Receipt 20 V20_16 O20_16 G20_16 :=
   receiptOfCellChecks rfl checkRankInv9_ok wf_ok_all step_ok_all guard_ok
-private abbrev r0 := r0
+private abbrev r0 := receipt0_20_16
 
 theorem hOe20_16 : OffersOK 20 Oe20_16 :=
   offersOK_of_receipt r0

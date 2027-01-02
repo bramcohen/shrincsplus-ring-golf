@@ -12,62 +12,20 @@ set_option exponentiation.threshold 65536
 private noncomputable def sieveQ_17 : List (List (List ℕ)) := sieveCacheFast 17
 private def coverQ_17 : List ℕ := coverCache 17
 
-private theorem pair_cached_0_17 :
-    0xc4317f85c2b8d84456bd345c2f600ee850b50eb3622882bf838aa9869b74fda6425b7b7f21 * pairYList (fastJointKernelCached sieveQ_17 coverQ_17) 0 17 ≤
-    cs75 0 17 * (0x1247e8fbf900000000000000000000000000000 * ((16 * 2 ^ (0 : Fin 3).val) ^ 17 * 2 ^ 200)) := by
-  decide +kernel
-
-theorem pair_nat_0_17 :
-    0xc4317f85c2b8d84456bd345c2f600ee850b50eb3622882bf838aa9869b74fda6425b7b7f21 * pairY fastJointKernel 0 17 ≤
-    cs75 0 17 * (0x1247e8fbf900000000000000000000000000000 * ((16 * 2 ^ (0 : Fin 3).val) ^ 17 * 2 ^ 200)) := by
-  rw [pairY_fastJointKernelCached_eq 0 17]
-  exact pair_cached_0_17
-
 theorem pair_0_17 :
     W 0 17 * ((pairY (Dated.kernel (supplyOf jointLedgers)) 0 17 : ℚ) /
       ((16 * 2 ^ (0 : Fin 3).val : ℚ) ^ 17 * 2 ^ 200)) ≤ (cs75 0 17 : ℚ) :=
-  pairBound_of_nat 0 17
-    0xc4317f85c2b8d84456bd345c2f600ee850b50eb3622882bf838aa9869b74fda6425b7b7f21
-    0x1247e8fbf900000000000000000000000000000
-    (by decide) weight_0_17 pair_nat_0_17
-
-private theorem pair_cached_1_17 :
-    0x11d675db2d95edf907d01af44d4f3b50a716b60072f34ccc9e5256e8acce168e04ae9c0475 * pairYList (fastJointKernelCached sieveQ_17 coverQ_17) 1 17 ≤
-    cs75 1 17 * (0x248fd1f7f20000000000000000000000000000 * ((16 * 2 ^ (1 : Fin 3).val) ^ 17 * 2 ^ 200)) := by
-  decide +kernel
-
-theorem pair_nat_1_17 :
-    0x11d675db2d95edf907d01af44d4f3b50a716b60072f34ccc9e5256e8acce168e04ae9c0475 * pairY fastJointKernel 1 17 ≤
-    cs75 1 17 * (0x248fd1f7f20000000000000000000000000000 * ((16 * 2 ^ (1 : Fin 3).val) ^ 17 * 2 ^ 200)) := by
-  rw [pairY_fastJointKernelCached_eq 1 17]
-  exact pair_cached_1_17
+  pairBound_of_cached 0 17 0xc4317f85c2b8d84456bd345c2f600ee850b50eb3622882bf838aa9869b74fda6425b7b7f21 0x1247e8fbf900000000000000000000000000000 sieveQ_17 coverQ_17 rfl rfl (by decide) weight_0_17 (by decide +kernel)
 
 theorem pair_1_17 :
     W 1 17 * ((pairY (Dated.kernel (supplyOf jointLedgers)) 1 17 : ℚ) /
       ((16 * 2 ^ (1 : Fin 3).val : ℚ) ^ 17 * 2 ^ 200)) ≤ (cs75 1 17 : ℚ) :=
-  pairBound_of_nat 1 17
-    0x11d675db2d95edf907d01af44d4f3b50a716b60072f34ccc9e5256e8acce168e04ae9c0475
-    0x248fd1f7f20000000000000000000000000000
-    (by decide) weight_1_17 pair_nat_1_17
-
-private theorem pair_cached_2_17 :
-    0x49bf99c0f91906976e8073ef864d28c4f71a2545d99b73c003401ab10a9817d82f10d7a95 * pairYList (fastJointKernelCached sieveQ_17 coverQ_17) 2 17 ≤
-    cs75 2 17 * (0x1247e8fbf900000000000000000000000000000 * ((16 * 2 ^ (2 : Fin 3).val) ^ 17 * 2 ^ 200)) := by
-  decide +kernel
-
-theorem pair_nat_2_17 :
-    0x49bf99c0f91906976e8073ef864d28c4f71a2545d99b73c003401ab10a9817d82f10d7a95 * pairY fastJointKernel 2 17 ≤
-    cs75 2 17 * (0x1247e8fbf900000000000000000000000000000 * ((16 * 2 ^ (2 : Fin 3).val) ^ 17 * 2 ^ 200)) := by
-  rw [pairY_fastJointKernelCached_eq 2 17]
-  exact pair_cached_2_17
+  pairBound_of_cached 1 17 0x11d675db2d95edf907d01af44d4f3b50a716b60072f34ccc9e5256e8acce168e04ae9c0475 0x248fd1f7f20000000000000000000000000000 sieveQ_17 coverQ_17 rfl rfl (by decide) weight_1_17 (by decide +kernel)
 
 theorem pair_2_17 :
     W 2 17 * ((pairY (Dated.kernel (supplyOf jointLedgers)) 2 17 : ℚ) /
       ((16 * 2 ^ (2 : Fin 3).val : ℚ) ^ 17 * 2 ^ 200)) ≤ (cs75 2 17 : ℚ) :=
-  pairBound_of_nat 2 17
-    0x49bf99c0f91906976e8073ef864d28c4f71a2545d99b73c003401ab10a9817d82f10d7a95
-    0x1247e8fbf900000000000000000000000000000
-    (by decide) weight_2_17 pair_nat_2_17
+  pairBound_of_cached 2 17 0x49bf99c0f91906976e8073ef864d28c4f71a2545d99b73c003401ab10a9817d82f10d7a95 0x1247e8fbf900000000000000000000000000000 sieveQ_17 coverQ_17 rfl rfl (by decide) weight_2_17 (by decide +kernel)
 
 #print axioms pair_0_17
 #print axioms pair_1_17

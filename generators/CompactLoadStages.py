@@ -42,9 +42,9 @@ def compact_file(path: Path) -> tuple[int, int, str | None, set[str]]:
         m_r = re.search(r"Tree\.join _ \S+ (\S+) (\S+)", thms[1][2])
         assert m_l and m_r, path.name
         proof = f"Tree.join4 _ _ {m_l.group(1)} {m_l.group(2)} {m_r.group(1)} {m_r.group(2)}"
-    elif dec == 0 and joins == 7:
-        # 8 leaf args from the 4 bottom joins (indices 0, 1, 3, 4)
-        bottom = [t[2] for t in thms if not any(n in t[2] for n in dropped)]
+    elif dec == 0 and joins in (5, 7):
+        # 8 leaf args from the 4 bottom joins
+        bottom = [t[2] for t in thms[:-1] if not any(tok in dropped for tok in re.findall(r"\bq\d+[LR]*\b", t[2]))]
         assert len(bottom) == 4, (path.name, len(bottom))
         args = []
         for b in bottom:
@@ -92,16 +92,27 @@ def main():
             kept_finals.add(fn)
         all_dropped |= dr
 
-    # Verify ZERO references to any dropped theorem in ANY Uniform2754Load*.lean file!
-    bad_refs = 0
-    for p in sorted(SRC_DIR.glob("Uniform2754Load*.lean")):
+    # Strict per-file import-export verification: every q* ref in any Load*Stage* file
+    # must be defined in that file or exported by one of its direct imports!
+    exports_by_mod: dict[str, set[str]] = {}
+    for p in targets:
         txt = p.read_text()
-        for tok in re.findall(r"\bq\d+[LR]{2,}\b", txt):
-            if tok in all_dropped and tok not in kept_finals:
-                print("BAD REF:", p.name, tok)
-                bad_refs += 1
-    assert bad_refs == 0, f"{bad_refs} broken refs!"
-    print(f"Compacted {len(targets)} Load*Stage* files: {tot_old:,} -> {tot_new:,} B ({tot_new - tot_old:+,} B, {100*(tot_new-tot_old)/tot_old:.1f}%), dropped {len(all_dropped):,} intermediate thms, 0 broken refs!")
+        exports_by_mod[p.stem] = set(re.findall(r"^theorem (\S+)", txt, re.M))
+
+    bad_refs = 0
+    for p in targets:
+        txt = p.read_text()
+        imps = [ln.split()[1] for ln in txt.splitlines() if ln.startswith("import ")]
+        avail = set(exports_by_mod[p.stem])
+        for imp in imps:
+            avail |= exports_by_mod.get(imp, set())
+        for m in re.finditer(r"^theorem \S+ : [^\n]+ := ([^\n]+)", txt, re.M):
+            for tok in re.findall(r"\bq\d+[LR]*\b", m.group(1)):
+                if tok not in avail:
+                    print("DANGLING REF:", p.name, tok)
+                    bad_refs += 1
+    assert bad_refs == 0, f"{bad_refs} dangling per-file refs!"
+    print(f"Compacted {len(targets)} Load*Stage* files: {tot_old:,} -> {tot_new:,} B ({tot_new - tot_old:+,} B, {100*(tot_new-tot_old)/tot_old:.1f}%), dropped {len(all_dropped):,} intermediate thms, 0 per-file dangling refs!")
 
 
 if __name__ == "__main__":

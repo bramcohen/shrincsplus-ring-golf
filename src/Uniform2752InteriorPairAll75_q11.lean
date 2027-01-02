@@ -12,62 +12,20 @@ set_option exponentiation.threshold 65536
 private noncomputable def sieveQ_11 : List (List (List ℕ)) := sieveCacheFast 11
 private def coverQ_11 : List ℕ := coverCache 11
 
-private theorem pair_cached_0_11 :
-    0xdb70ea71d404cc2bcf7c5b09758a4219370b1ea71790552a80da014c2c00805f3e71e600ff * pairYList (fastJointKernelCached sieveQ_11 coverQ_11) 0 11 ≤
-    cs75 0 11 * (0x248fd1f7f20000000000000000000000000000 * ((16 * 2 ^ (0 : Fin 3).val) ^ 11 * 2 ^ 200)) := by
-  decide +kernel
-
-theorem pair_nat_0_11 :
-    0xdb70ea71d404cc2bcf7c5b09758a4219370b1ea71790552a80da014c2c00805f3e71e600ff * pairY fastJointKernel 0 11 ≤
-    cs75 0 11 * (0x248fd1f7f20000000000000000000000000000 * ((16 * 2 ^ (0 : Fin 3).val) ^ 11 * 2 ^ 200)) := by
-  rw [pairY_fastJointKernelCached_eq 0 11]
-  exact pair_cached_0_11
-
 theorem pair_0_11 :
     W 0 11 * ((pairY (Dated.kernel (supplyOf jointLedgers)) 0 11 : ℚ) /
       ((16 * 2 ^ (0 : Fin 3).val : ℚ) ^ 11 * 2 ^ 200)) ≤ (cs75 0 11 : ℚ) :=
-  pairBound_of_nat 0 11
-    0xdb70ea71d404cc2bcf7c5b09758a4219370b1ea71790552a80da014c2c00805f3e71e600ff
-    0x248fd1f7f20000000000000000000000000000
-    (by decide) weight_0_11 pair_nat_0_11
-
-private theorem pair_cached_1_11 :
-    0xb388d3cb922214eb6ef5d67bd47911c83812ee181722c938045af167c7043451639cc1a98f * pairYList (fastJointKernelCached sieveQ_11 coverQ_11) 1 11 ≤
-    cs75 1 11 * (0x491fa3efe40000000000000000000000000000 * ((16 * 2 ^ (1 : Fin 3).val) ^ 11 * 2 ^ 200)) := by
-  decide +kernel
-
-theorem pair_nat_1_11 :
-    0xb388d3cb922214eb6ef5d67bd47911c83812ee181722c938045af167c7043451639cc1a98f * pairY fastJointKernel 1 11 ≤
-    cs75 1 11 * (0x491fa3efe40000000000000000000000000000 * ((16 * 2 ^ (1 : Fin 3).val) ^ 11 * 2 ^ 200)) := by
-  rw [pairY_fastJointKernelCached_eq 1 11]
-  exact pair_cached_1_11
+  pairBound_of_cached 0 11 0xdb70ea71d404cc2bcf7c5b09758a4219370b1ea71790552a80da014c2c00805f3e71e600ff 0x248fd1f7f20000000000000000000000000000 sieveQ_11 coverQ_11 rfl rfl (by decide) weight_0_11 (by decide +kernel)
 
 theorem pair_1_11 :
     W 1 11 * ((pairY (Dated.kernel (supplyOf jointLedgers)) 1 11 : ℚ) /
       ((16 * 2 ^ (1 : Fin 3).val : ℚ) ^ 11 * 2 ^ 200)) ≤ (cs75 1 11 : ℚ) :=
-  pairBound_of_nat 1 11
-    0xb388d3cb922214eb6ef5d67bd47911c83812ee181722c938045af167c7043451639cc1a98f
-    0x491fa3efe40000000000000000000000000000
-    (by decide) weight_1_11 pair_nat_1_11
-
-private theorem pair_cached_2_11 :
-    0x15e22081d0d148affa8ebe807e2493121cc26931dcd2192e8f6ce725b0d5d077b196d5a6ad * pairYList (fastJointKernelCached sieveQ_11 coverQ_11) 2 11 ≤
-    cs75 2 11 * (0x1247e8fbf900000000000000000000000000000 * ((16 * 2 ^ (2 : Fin 3).val) ^ 11 * 2 ^ 200)) := by
-  decide +kernel
-
-theorem pair_nat_2_11 :
-    0x15e22081d0d148affa8ebe807e2493121cc26931dcd2192e8f6ce725b0d5d077b196d5a6ad * pairY fastJointKernel 2 11 ≤
-    cs75 2 11 * (0x1247e8fbf900000000000000000000000000000 * ((16 * 2 ^ (2 : Fin 3).val) ^ 11 * 2 ^ 200)) := by
-  rw [pairY_fastJointKernelCached_eq 2 11]
-  exact pair_cached_2_11
+  pairBound_of_cached 1 11 0xb388d3cb922214eb6ef5d67bd47911c83812ee181722c938045af167c7043451639cc1a98f 0x491fa3efe40000000000000000000000000000 sieveQ_11 coverQ_11 rfl rfl (by decide) weight_1_11 (by decide +kernel)
 
 theorem pair_2_11 :
     W 2 11 * ((pairY (Dated.kernel (supplyOf jointLedgers)) 2 11 : ℚ) /
       ((16 * 2 ^ (2 : Fin 3).val : ℚ) ^ 11 * 2 ^ 200)) ≤ (cs75 2 11 : ℚ) :=
-  pairBound_of_nat 2 11
-    0x15e22081d0d148affa8ebe807e2493121cc26931dcd2192e8f6ce725b0d5d077b196d5a6ad
-    0x1247e8fbf900000000000000000000000000000
-    (by decide) weight_2_11 pair_nat_2_11
+  pairBound_of_cached 2 11 0x15e22081d0d148affa8ebe807e2493121cc26931dcd2192e8f6ce725b0d5d077b196d5a6ad 0x1247e8fbf900000000000000000000000000000 sieveQ_11 coverQ_11 rfl rfl (by decide) weight_2_11 (by decide +kernel)
 
 #print axioms pair_0_11
 #print axioms pair_1_11
