@@ -51,7 +51,12 @@ abbrev Ok (q m : Nat) (B : Rates) : Prop :=
 abbrev K (m : Nat) (B : Rates) (lo n : Nat)
     (h : MaskColumns.fitsSlice m B lo n = true := by decide +kernel) :
     MaskColumns.fitsSlice m B lo n = true := h
-abbrev M {m : Nat} {B : Rates} {lo a b : Nat} := @MaskColumns.fits_merge m B lo a b
+theorem M {m : Nat} {B : Rates} {lo a lo2 b c : Nat}
+    (ha : MaskColumns.fitsSlice m B lo a = true)
+    (hb : MaskColumns.fitsSlice m B lo2 b = true)
+    (hlo : lo + a = lo2 := by rfl) (hc : a + b = c := by rfl) :
+    MaskColumns.fitsSlice m B lo c = true :=
+  hc ▸ MaskColumns.fits_merge ha (hlo ▸ hb)
 abbrev mkRes (q m : Nat) (B : Rates) : Rates :=
   layer q B (MaskColumns.offers m B) (MaskColumns.enormous B q)
 theorem ok_of (q m : Nat) (B : Rates)
