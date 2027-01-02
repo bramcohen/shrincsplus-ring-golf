@@ -2908,3 +2908,8 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[pack_adjacent_opens]
+note = "PackedOpenHeaders2752.md"
+args = ["--self-check"]
+lines = ["Adjacent open replay: 6 cases passed"]
