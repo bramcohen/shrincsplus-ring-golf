@@ -34829,6 +34829,7 @@ globs = [
   "ReadBufferWrite",
   "ReadOutputWrite",
   "ReaderActiveWriter2752",
+  "ReaderColumnMaskOnly2752",
   "ReaderCommonOperands2752",
   "ReaderConcreteKernel2752",
   "ReaderConcretePopulation2752",

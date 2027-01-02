@@ -32,7 +32,7 @@ set_option synthInstance.maxHeartbeats 200000
 
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open _root_.Uniform2752.Reader.KernelMatch (rowBase oldEligible)
-open _root_.Uniform2752.Reader.ConcreteKernel (liftedMove2752 liftedMove2752_coin)
+open _root_.Uniform2752.Reader.ConcreteKernel (liftedMove2752 liftedMove2752_coin liftedPerm2752 liftedPerm2752_coin)
 variable {J Z : Type} [Fintype Z] [DecidableEq J]
     (T : Tags J Z) (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {B Y : Type} [Fintype B] [Fintype Y]
@@ -68,6 +68,22 @@ theorem liftedRoom
     (liftedMove2752 F T a D Q (Fin dk.N) fresh same)
     (liftedMove2752_coin F T a D Q (Fin dk.N) fresh same) mask fixed
 
+include flat stable safe in
+theorem liftedColumnLaw
+    (mask : ∀ i j u,
+      let e := liftedMove2752 F T a D Q (Fin dk.N) fresh same u
+      M i j (unshuffle T a _ dk.N e).1 (decoded T a _ dk base e) e.2.2.1 =
+        P.mask i j D u)
+    (fixed : ∀ i j u q, ¬ P.mask i j D u q →
+      let e := liftedMove2752 F T a D Q (Fin dk.N) fresh same u
+      physical (key i j) (sites (key i j)) e.2.1.1 (joinWords (decoded T a _ dk base e))
+        e.2.2.1 q = P.fixedTable i j D u q) :
+    Nonempty (ColumnLaw P (coinAt T a D _) (originalAt T a D _ installationSeed sites)) :=
+  movedColumnLaw T a (Tp (min 4 (Q - 2))) dk flat base sites M stable safe P
+    (liftedPerm2752 F T a D Q (Fin dk.N) fresh same)
+    (liftedPerm2752_coin F T a D Q (Fin dk.N) fresh same) mask fixed
+
+#print axioms liftedColumnLaw
 #print axioms liftedRoom
 end DirectColumn
 end
