@@ -23,7 +23,8 @@ open Alias29.U2752.SignerLog.Scan.TargetStages.Packets
   (w0 w1 tree_row offer_words offer_addr offer_class ht_offer orElse_none orElse_some)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix TreePath)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Entry)
-open Alias29.U2752.MaskClasses (row2752 treeAddr kindRow classify_of)
+open Alias29.U2752.MaskClasses (row2752 kindRow)
+open Uniform2752.Reuse.Mask (treeAddr)
 open Uniform2752.Digest (Place)
 open Uniform2752.GiveUp.LogRows (digit_bound upperDigits)
 open scoped Classical
