@@ -122,11 +122,12 @@ def seedFoot (raw : RawTable) (seed : SeedWords) (extra : ↥(domain a Q) → Pr
       cellSwap (quarter_book (bank a Q)) (deepZeros (domain a Q) seed h) q = d) ∨
     cleanTopFoot raw h d ∨ d.val ∈ msgCoordinates
 
-private theorem seedFoot_data (raw : RawTable) (seed : SeedWords) (extra : ↥(domain a Q) → Prop)
+theorem seedFoot_data (raw : RawTable) (seed : SeedWords) (extra : ↥(domain a Q) → Prop)
     {h g : Tables (domain a Q)}
     (same : ∀ d, seedFoot a Q input raw seed extra h d → h d = g d) :
     Replacement (bank a Q) (paidBase (bank a Q) input) h g ∧
     seedFoot a Q input raw seed extra h = seedFoot a Q input raw seed extra g ∧
+    Replacement (bank a Q) (paidBase (bank a Q) input) (shift a Q seed h) (shift a Q seed g) ∧
     rowDecisions a Q input h seed = rowDecisions a Q input g seed ∧
     carryOfTop raw h = carryOfTop raw g ∧ observedWords a Q h = observedWords a Q g := by
   let p := guardedPaid a Q input extra
@@ -151,7 +152,7 @@ private theorem seedFoot_data (raw : RawTable) (seed : SeedWords) (extra : ↥(d
     let d : ↥(domain a Q) := ⟨msg rm.1 rm.2, messages a Q rm.1 rm.2⟩
     change h d = g d
     exact same d (.inr (.inr (.inr (.inr (Finset.mem_image.mpr ⟨rm, Finset.mem_univ _, rfl⟩)))))
-  refine ⟨focused_replace p E h g ordinary, ?_, shiftMask.mask_eq, carry, words⟩
+  refine ⟨focused_replace p E h g ordinary, ?_, shiftMask, shiftMask.mask_eq, carry, words⟩
   · unfold seedFoot
     change (fun d => focusedFoot p E h d ∨ deepFoot seed h d ∨
       (∃ q, focusedFoot p E (shift a Q seed h) q ∧
@@ -168,7 +169,7 @@ theorem seedFoot_observations (raw : RawTable) (seed : SeedWords) (extra : ↥(d
     (same : ∀ d, seedFoot a Q input raw seed extra h d → h d = g d) :
     rowDecisions a Q input h seed = rowDecisions a Q input g seed ∧
     carryOfTop raw h = carryOfTop raw g ∧ observedWords a Q h = observedWords a Q g :=
-  (seedFoot_data a Q input raw seed extra same).2.2
+  (seedFoot_data a Q input raw seed extra same).2.2.2
 
 theorem seedFoot_laws (raw : RawTable) (seed : SeedWords) (extra : ↥(domain a Q) → Prop)
     {h g : Tables (domain a Q)}
@@ -176,7 +177,7 @@ theorem seedFoot_laws (raw : RawTable) (seed : SeedWords) (extra : ↥(domain a 
     Replacement (bank a Q) (paidBase (bank a Q) input) h g ∧
     seedFoot a Q input raw seed extra h = seedFoot a Q input raw seed extra g ∧
     ∀ x : Payload, x.1 = seed → kernel a Q input raw h x = kernel a Q input raw g x := by
-  obtain ⟨paid, retained, decisions, carry, words⟩ := seedFoot_data a Q input raw seed extra same
+  obtain ⟨paid, retained, _, decisions, carry, words⟩ := seedFoot_data a Q input raw seed extra same
   refine ⟨paid, retained, fun x hx => kernel_congr a Q input raw x ?_ carry words⟩
   simpa only [hx] using decisions
 
