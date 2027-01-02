@@ -1,10 +1,25 @@
+import Uniform2754OutsideTripleTensorPrice
 import Uniform2754OutsideTripleWindowBill
-import Uniform2754OutsideTripleWindowNumber
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window
+noncomputable section
+open Finset Contacts Batch
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 18000
+set_option exponentiation.threshold 4096
+
+def reduction (j n : ℕ) : ℚ := if j ≤ 10 then 678/1000000 + 2*n/2047 else 1
+
+def bill : Rates := fun k i =>
+  ((i.val+1).descFactorial 3:ℚ) *
+    (Load.unitCap k * ∑ j, pointCap j k * reduction j.val (i.val+1)) *
+    (2050/2048)^3 * guardOnly (i.val+1)
+
+theorem numeric : tableCost bill * 10^6 ≤ 237771042470956699707790501892 := by decide +kernel
+end
+noncomputable section
 open Finset Contacts Batch Paths Returns Tensor
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
-noncomputable section
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 18000
 
@@ -109,7 +124,5 @@ theorem billBound : totalOrdered ≤ tableCost bill := by
 
 theorem checked : totalOrdered * 10^6 ≤ 237771042470956699707790501892 :=
   (mul_le_mul_of_nonneg_right billBound (by norm_num : (0:ℚ) ≤ 10^6)).trans numeric
-
-#print axioms checked
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window
