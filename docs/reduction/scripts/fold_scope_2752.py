@@ -1,4 +1,4 @@
-"""Replay RA-70 and RA-72 on the exact parent and child sources. No Lean invocation."""
+"""Replay RA-70, RA-72 and RS-87 v2 on the exact parent and child sources. No Lean invocation."""
 from collections import Counter, defaultdict
 from functools import lru_cache
 import re
@@ -8,11 +8,14 @@ PINS = (
     "7e8b574a24999f9fb3d7d6c597705b9b1317e00d",
     "9bcac41550a842d4e17a516f672f1189b9380fa9",
 )
+WARM = "0dd7c9474a26c58fdd0add68316785377bf3d171"
 MORE = (
+    # Keep the rank fold at index 1.
     "ffd41a34ce1152ca799f1c5510f1681cdca1beb7",
     "494f90257f87ecc2937d377b7a6d8bcc8ba86025",
     "0c73d5a2090e29f9d4cafafd745954fb72800d3f",
     "0b8a146fbf30427cdeaaf19d9abbab069a1227c2",
+    WARM,
 )
 LIMITS = {"maxHeartbeats", "maxRecDepth"}
 
@@ -49,7 +52,7 @@ def compact_context(source):
                   lambda m: m[0].replace("\n", " "), source, flags=re.M)
 
 
-def body(source, compact=False):
+def body(source, compact=False, implicit_end=False):
     # Recognize only the column-zero commands used in these two diffs.
     # Local options ending in "in" stay in the text they govern.
     if compact:
@@ -80,7 +83,8 @@ def body(source, compact=False):
             context = (line, tuple(filter(None, names)), bindings, noncomp,
                        sorted((k, v) for k, v in options.items() if k not in LIMITS))
             rows.append((context, {k: int(v) for k, v in options.items() if k in LIMITS}))
-    assert not stack
+    # A pre-fold stream may use EOF to close its outer scopes.
+    assert implicit_end or not stack
     return rows
 
 
@@ -155,13 +159,17 @@ def check(pin):
         rows = body(after[host], compact)
         positions = {}
         for mod in sorted(members):
-            old = body(before[mod], compact)
+            old = body(before[mod], compact, implicit_end=pin == WARM)
             # Private identifiers must not gain occurrences in sibling text.
             for name in re.findall(r"^private (?:theorem|lemma|def) (\w+)", before[mod], re.M):
                 word = re.compile(r"\b" + name + r"\b")
                 left, right = before[mod], after[host]
                 if compact:
                     left, right = map(compact_context, (left, right))
+                if pin == WARM:
+                    # Encoded table strings can contain private names such as k2.
+                    assert all('\\' not in x for x in (left, right))
+                    left, right = [re.sub('"[^"\\n]*"', "", x) for x in (left, right)]
                 assert len(word.findall(left)) == len(word.findall(right)), (host, name)
                 stats["private"] += 1
             keys = [key for key, _ in old]

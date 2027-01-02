@@ -110,3 +110,30 @@ The replay checks the exact exception set and keeps the
 positive-limit checks for the other changes. A timeout has
 not been established. The shared build probe targets the five
 KCorners hosts at this pin.
+
+## RS-87 v2 — stream and late modules
+
+The fold at `0dd7c9474a26c58fdd0add68316785377bf3d171` preserves
+the checked body lines, but its parent already has missing
+stream exports. The integration verdict is conditional on the
+caller repairs and a successful build.
+
+Measured by the same replay, 445 files become 98 hosts and
+347 stubs. Of the stubs, 340 have one direct importer, six
+have two and one has three. All importers are internal to
+the corresponding group. The replay found 355 internal
+imports in dependency order, 12,492 preserved body lines,
+2,001 lines under changed resource limits and 718 private
+name checks. The axiom print count falls from 390 to 238.
+
+For this revision the original files can close scopes at
+end of file. Every new host must close them explicitly.
+The private-name count excludes string contents because
+the encoded data can contain names such as `k2`. The body
+comparison still checks the strings verbatim.
+
+The original light sweep and replay callers refer to
+`fineAt0` through `fineAt5` and private `h0` proofs.
+The alternative stream repair on this layout is
+`dcd6ce24707c7e3dc0bff35bec4e4b369d4d752c`.
+The fold comparison here concerns its parent only.
