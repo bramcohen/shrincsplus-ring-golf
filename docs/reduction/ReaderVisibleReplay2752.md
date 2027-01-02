@@ -32,6 +32,52 @@ Only tree equality is needed from that lemma. Use projected P A for
 the actual bids. This update preserves the tree and scan. Equivalently
 take the final projection's own leaves with their own bid fields.
 
+## Building the index before the population
+
+One need not start with an inhabitant of ConcretePopulationSpec.
+Fix the common paidBase input and selector, giving F and tg by the
+abbreviations in ReaderConcretePopulation2752. Use the installed
+decoder, freshness permutation and lifted member table. Fix the
+prospective rows and let P be their plan at the trial sites as in
+the definition of V.P. No back, projection agreement, physical
+witness or source-count proof is needed to form this template.
+
+Apply SignLogInstalledGridCount2752.ready_nonempty at P.aux and n
+with tg.rep_tags. For Laws use law_of_facts on the four constant
+raw/secret wrappers, supplying paidBase_ft, paidBase_fs, paidBase_fb
+and paidBase_fo after introducing the ignored arguments. The
+auxiliary product is inhabited by zero prefix, slot zero using
+dk.hN, zero table and P.hasSpare. This gives an element of Live
+for the template before any choice of desk. In particular there
+is no need to infer inhabitation from the proposed tag count.
+
+Take I = Member × Tp n with the lifted row type of the indexing
+above. Project (P.link n).symm to its first and last fields. This
+gives an inhabitant of I and is surjective, since given (t,d) one
+may apply P.link n to (t,zeroTable,anySpare,d). For a prospective
+tag family define the proposed label only on fresh rows with its
+success proof. Every freshAtMember t has this proof by the argument
+below. Equivalently use the first live element to totalize the label
+off support once the fresh proposal has been supplied.
+
+The copy indexed by (t,d) has exactly the fields of matchedCopies
+with H = obsHead_fresh, G the active game of the proposed label
+and suffix d. Indeed freshAtMember_head identifies the head,
+liftedPerm2752_row the label, and Template.link the suffix. The
+prefix for paidAtom is the prefix of t.val. Hence every live grid
+index gives that copy, and every such copy occurs. For a different
+prospective template on the same member type use its own link with
+the same projection to I. Only the member and suffix are used to
+index the tests. The ordinary service must still be computed on
+the very rows used in the final run, including the winner update.
+
+This proves the Nonempty premise of paidPaths_iff and justifies
+using I for the pointwise signs, words, padding, frame and replay
+tests. For population counts keep multiplicity. Each (t,d) has
+one preimage for every pair of auxiliary table and spare, before
+adding halves. The machine obstruction can depend on these fields,
+so sum the obstruction indicators over that fibre.
+
 ## Supplying tree equality from #667
 
 Suppose the proposal and observation fields are those of #667.
