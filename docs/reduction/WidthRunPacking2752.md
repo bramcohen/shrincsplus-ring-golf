@@ -57,3 +57,8 @@ Generate those checks against the built module with the script's
 `--lean` flag. All 20 distinct partitions elaborated in an isolated test
 using the original slice definition and the two existing bridge lemmas as
 parameters. This leaves project elaboration and resource limits open.
+
+The bundle merge at fd9c27ff7 uses a colon in place of the hyphen in
+the dictionary, payloads and radix alphabet. That substitution preserves
+each digit index. The repeated replay and isolated kernel check measured
+the same digest and all 198 equalities again.

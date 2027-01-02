@@ -26,6 +26,31 @@ def parse_emitted_raw_rad(defs_txt, q, u):
     return out
 
 
+def parse_packed_rad(defs_txt):
+    """Decode independently using the character ranges of the Lean decoder."""
+    def number(word):
+        if not word:
+            raise ValueError("empty radius field")
+        n = 0
+        for c in map(ord, word):
+            if c in (44, 45, 92) or not 35 <= c <= 126:
+                raise ValueError("invalid radius digit")
+            n = 89 * n + c - (35 if c < 44 else 37 if c < 92 else 38)
+        return n
+
+    fields = defs_txt.split('eval% buildRawRadBank "', 1)[1].split('"', 1)[0].split(',')
+    idx = 0
+    table = {}
+    for delta, value in zip(fields[::2], fields[1::2], strict=True):
+        idx += number(delta)
+        jk, m = divmod(idx, 32)
+        j, k = divmod(jk, 9)
+        if j > 10 or (j, k, m) in table:
+            raise ValueError("invalid radius coordinate")
+        table[j, k, m] = number(value)
+    return table
+
+
 class TestCandidateProductCells(unittest.TestCase):
     def test_batch_coverage_and_active_manifest(self):
         # Verify BATCH_SPECS a46..a52 partition all 39 remaining Product cells and loads 7..27.
@@ -191,6 +216,9 @@ class TestCandidateProductCells(unittest.TestCase):
                 defs_txt = raw[f"src/Uniform2752FinalPProductCell{tag}Defs.lean"].decode()
             self.assertIn(f"def radBank{q}_{u} : NatBank :=", defs_txt)
             sample_k3, sample_val = nz_m_ge_5[0]
+            if "eval% buildRawRadBank" in defs_txt:
+                self.assertEqual(parse_packed_rad(defs_txt), emitted)
+                defs_txt = "\n".join(pcells._literal_rad_cases(f"{q}_{u}", emitted))
             self.assertIn(f"| {sample_k3[2]} => 0x{sample_val:x}", defs_txt)
             self.assertEqual(parse_emitted_raw_rad(defs_txt, q, u), emitted)
 

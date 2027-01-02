@@ -2880,13 +2880,11 @@ def _step_fast_slices_for_block(store, j):
     return slices
 
 
-def _emit_rad_bank_defs(tag, rad_map):
-    """Emit 3-level nested rawRad{tag}, depth-12 eval% radBank{tag}, and O(1) rad{tag}."""
+def _literal_rad_cases(tag, rad_map):
     by_j = defaultdict(lambda: defaultdict(list))
     for (j, k, m), val in sorted(rad_map.items()):
         by_j[j][k].append((m, val))
     lines = [
-        f"/-- 244-bit scalar escape radii `radius[j, k, m]` (`k ≤ 8`, all `m ≤ q - k`) at `{tag}`. -/",
         f"def rawRad{tag} (j k m : ℕ) : ℕ :=",
         "  match j with",
     ]
@@ -2901,6 +2899,59 @@ def _emit_rad_bank_defs(tag, rad_map):
             lines.append("          | _ => 0")
         lines.append("      | _ => 0")
     lines.append("  | _ => 0")
+    return lines
+
+
+def _packed_rad_cases(tag, rad_map):
+    """Reproduce the six direct banks using deltas of the flattened coordinates."""
+    alphabet = "".join(chr(i) for i in range(35, 127) if i not in (44, 45, 92))
+
+    def digits(n):
+        if n < 0:
+            raise ValueError("negative bank digit input")
+        out = []
+        while True:
+            n, d = divmod(n, 89)
+            out.append(alphabet[d])
+            if not n:
+                return "".join(reversed(out))
+
+    prev = 0
+    fields = []
+    for (j, k, m), value in sorted(rad_map.items()):
+        if not (0 <= j <= 10 and 0 <= k <= 8 and 0 <= m < 32):
+            raise ValueError(f"invalid radius index {(j, k, m)}")
+        idx = (j * 9 + k) * 32 + m
+        fields.extend((digits(idx - prev), digits(value)))
+        prev = idx
+    payload = ",".join(fields)
+    return f"""private def decB89 (s : String) : ℕ :=
+  s.toList.foldl (fun a c => a * 89 + (let n := c.toNat; if n < 44 then n - 35 else if n < 92 then n - 37 else n - 38)) 0
+
+private def decPairs : ℕ → List String → List (ℕ × ℕ)
+  | prev, dk :: v :: rest => let k := prev + decB89 dk; (k, decB89 v) :: decPairs k rest
+  | _, _ => []
+
+private def buildRawRadBank (s : String) : NatBank :=
+  let tbl := decPairs 0 (s.splitOn ",")
+  NatBank.build (fun idx => match tbl.find? (fun p => p.1 == idx) with | some p => p.2 | none => 0) 12 0 1
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private def rawRadBank : NatBank := eval% buildRawRadBank "{payload}"
+
+def rawRad{tag} (j k m : ℕ) : ℕ :=
+  if j ≤ 10 ∧ k ≤ 8 ∧ m < 32 then rawRadBank.get ((j * 9 + k) * 32 + m) else 0""".splitlines()
+
+
+def _emit_rad_bank_defs(tag, rad_map):
+    """Emit the raw radii, depth-12 bank and constant-time lookup."""
+    cases = (_packed_rad_cases if tag in {"7_16", "8_16", "9_32", "10_32", "11_32", "26_32"}
+             else _literal_rad_cases)
+    lines = [
+        f"/-- 244-bit scalar escape radii `radius[j, k, m]` (`k ≤ 8`, all `m ≤ q - k`) at `{tag}`. -/",
+        *cases(tag, rad_map),
+    ]
     lines += [
         "",
         f"def radLeaf{tag} (idx : ℕ) : ℕ :=",

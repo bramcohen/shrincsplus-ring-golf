@@ -51,3 +51,11 @@ Regeneration via tools/d1_bundle.py verified the six generated source
 digests and changed four staged output digests. Repeat with a fresh output
 directory and compare sorted SHA-256 lines in its src directory with
 docs/d1_bundle.sha256. Full dependent proof elaboration remains open.
+
+The upstream run table at fd9c27ff7 uses a separate radix-64 stream.
+Its 89-character alphabet excludes comma, hyphen and backslash from
+ASCII 35 through 126. Values 0 through 63 encode literal digits. Values
+64 through 88 encode runs of 2 through 26 zeros. The generator splits
+longer runs at 26 and uses a literal for a final single zero. Measured
+by running the three D1 generators in comparison mode, the run source
+and all six cache and price sources match.

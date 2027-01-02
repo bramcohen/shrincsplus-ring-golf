@@ -47,3 +47,29 @@ theorem b16 : flat book16_1_2 = true := by decide +kernel
 theorem a32 : flat book32_1_0 = true := by decide +kernel
 theorem b32 : flat book32_1_2 = true := by decide +kernel
 #print axioms flatRow
+
+def flatSheet : List Nat → Sheet
+  | [] => fun _ _ => 0
+  | v :: vs => put vs.length (fun _ => v) (flatSheet vs)
+
+def flatChecks (a b : Book) (q : Nat) : List Nat → Bool
+  | [] => true
+  | v :: vs => init a b v q (q - vs.length) vs.length 0 && flatChecks a b q vs
+
+theorem flatLayer_aux {a b : Book} (ha : flat a = true) (hb : flat b = true) (q : Nat) :
+    ∀ (vs : List Nat), flatChecks a b q vs = true →
+      allBefore (fun n row => rowOK (init a b) q n row = true) vs.length (flatSheet vs)
+  | [], _ => nilOK _ _
+  | v :: vs, h => by
+    simp only [flatChecks, Bool.and_eq_true] at h
+    exact addOK (flatRow ha hb q vs.length v h.1) (flatLayer_aux ha hb q vs h.2)
+
+theorem flatLayer {a b : Book} (ha : flat a = true) (hb : flat b = true)
+    (q : Nat) (vs : List Nat) (hlen : vs.length = q + 1)
+    (hok : flatChecks a b q vs = true) :
+    layerOK (init a b) q (flatSheet vs) := by
+  unfold layerOK
+  rw [← hlen]
+  exact flatLayer_aux ha hb q vs hok
+
+#print axioms flatLayer

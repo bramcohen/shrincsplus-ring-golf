@@ -5,57 +5,57 @@ set_option maxHeartbeats 50000000
 set_option maxRecDepth 30000
 
 theorem priceR38K1N11 : packedReceipt 38 1 10 5537 10713 6256
-    (eval% d90 "?Ux*.;A5ZRcZ{g0p{{k@88BoIvH<v[)vYHa") (eval% d90 ")VJ#zE(CfL?mwKzL'q&vXc_>XAO~") (eval% d90 "e^B)smj2cH2U>YF%<[h<T@#.)Y;=") 2 = true := by decide +kernel
+    (eval% d90 "M>a~%H46Tj=[A`vR5xf1CEaNY17Ao=|Wj%d") (eval% d90 "+sMWtQuYJ9TZ`vGtrebi[CC{p~W@") (eval% d90 "}HFd}_zT@ca_#PnwDTH44|;~@%JW") 2 = true := by decide +kernel
 
 theorem priceR38K1N12 : packedReceipt 38 1 11 5537 10713 6256
-    (eval% d90 "DbqI_@`YeunjT/=~E(hG8l|oaox-rl3M=z7J4YB") (eval% d90 "'OZ+PC}u>xPuy{/jj6)DB@}8MC@7>O") (eval% d90 "s[G+dUVC`Jk5sIIs0[*yx&$-iN3l") 2 = true := by decide +kernel
+    (eval% d90 "V|}F;zap%d*5b?f8f$Ua|d^T)z}O'A$LYmG[k;x") (eval% d90 ")6qm.V&%R0;UUPXNG=gx)>h'IWdzUj") (eval% d90 "$6?T1oLe$f_]wxNp}R&k_xgnR%_1r") 2 = true := by decide +kernel
 
 theorem priceR38K1N13 : packedReceipt 38 1 12 5537 10713 6256
-    (eval% d90 "9a%z'VR/.H_)E;P;Z|RQ/em4UHT#fOt3j`[q9^x#)a#") (eval% d90 "&(uK#Ppzq4`&?qg{KBFh9KNxydnNn$|M") (eval% d90 "$';`6UQouDIHUGPx8>=J3^%PD1|]Y") 3 = true := by decide +kernel
+    (eval% d90 "G_2<:04@xB|EBC~jqBPN11g%6r5WNW(TWB<fZEl2)kJ") (eval% d90 "'Bi[ep6XG|O.^1e2neV7:v=R4J0bC$kS") (eval% d90 "$KMT2iUEY>*.#4jQe*sS;`WytQ8Lk") 3 = true := by decide +kernel
 
 theorem priceR38K1N14 : packedReceipt 38 1 13 5537 10713 6256
-    (eval% d90 ".Wk{yg%CgfT+R9nRqe:cdvg@eP-C>~V#8(.oDwLMUs/'.nB") (eval% d90 "%+YYKd_uqN)e)ZVMUm0Ie^ze@:P/FqN?MI") (eval% d90 "$9_|SvPB{vL&jD9v39'PMySzPdF<o") 6 = true := by decide +kernel
+    (eval% d90 "6b^8E;pYka3]@~pZ([EB}yf;b_|t*BP7w@{c>O'p6S0K{8b") (eval% d90 "&%`MV2A*VBdld3pe.Zlq82Z7dG3(Sl_mto") (eval% d90 "$c|S+#UIAmECZGD}(;.]yZt(osuv@") 6 = true := by decide +kernel
 
 theorem priceR38K1N15 : packedReceipt 38 1 14 5537 10713 6256
-    (eval% d90 "'95u9~rSepWA@r{pvsh$nf?g-JS`UAMmKMX=u2^R^*M*)n1t`]a") (eval% d90 "$Jwn6nt2V'LRxyJcRLv+'R&DCf~_iW%ZdHdA") (eval% d90 "$Ls8NdGXnQ6/t#QD?>`5UbH#~+l{s") 11 = true := by decide +kernel
+    (eval% d90 "*I(9b6z?3VuDiKJy~g9p2mna_HJJF0e1d?Bbcm4~'5<:[@L.0QY") (eval% d90 "%/Q>fujI;}9*`H[7w3SpSHV|GM/*qk7DJ;bY") (eval% d90 "$}ze=1/@.%TiN.Xx&v]OQ>F.c9Svz") 11 = true := by decide +kernel
 
 theorem priceR38K1N16 : packedReceipt 38 1 15 5537 10713 6256
-    (eval% d90 "$NY+v(ws([;6YIGQf1s};~-VnfS=qEkQY9]L*[)z?iS1uQa1R-`FQB#") (eval% d90 "}/Lr}v96S1k|H(@X/}@m;V@bH?8_2GIKT~*f1") (eval% d90 "$b}Ee}uk|*wa|nFP6pTVl&5e`WQ;w") 18 = true := by decide +kernel
+    (eval% d90 "%ceUQ}#$_e|~y>M6G_VUwKyO_Oqn$ga>b2l80mW3VDH6Gfk5d+gvJB]") (eval% d90 "$Oj+FdJbrha[]A=EhXLfw9bHqL?Y]NGVm`i'3.") (eval% d90 "%@QI$;q}8*~.4{<_$KSlYNaIf|o:Y") 18 = true := by decide +kernel
 
 theorem priceR38K1N17 : packedReceipt 38 1 16 5537 10713 6256
-    (eval% d90 "ML?TNI_=-0xd5WGukuaNF`7>l3wXzdh#JN;Qrpz)yT+3T7}C_w&vmT5[4a") (eval% d90 "a9kb5}Ol]]|??*K1;C._$dHeYaI76/RsCq{i4ol") (eval% d90 "$z)J@H~'w2fvgr({nw>)(m&%R{x/r") 26 = true := by decide +kernel
+    (eval% d90 "tE&naJ9t:=>2GoypGN's(/S1Kb:?~c;`ozMK6|N@p}0sHM?}_?9+$fF<2T") (eval% d90 "$&.WF<bXLMoik6R$$F'`dLhPs7OwBsaw)V9;7e=x") (eval% d90 "%`e|e8#GoDr7jI$[Y2i3?DR[&@i[#") 26 = true := by decide +kernel
 
 theorem priceR38K1N18 : packedReceipt 38 1 17 5537 10713 6256
-    (eval% d90 "/v|6{4.$ry-T)EnM>:)Q~]BnwUw7mZWHnU2$MS6LhNYgNtfisqfB8fl7f2;oYB") (eval% d90 "M48=G1DuIl4x+[4IJh=MtLr~{-|jL@<kXQl~S$O4*") (eval% d90 "%87LhP7%HHga-qrj6c_3pX}_lXUC5") 31 = true := by decide +kernel
+    (eval% d90 "<Uee7+)kTU>[#g:u_q.h4R;2[t#>j&}937R#'uaEG<LxBP0SAj#raE@#Diyp3o") (eval% d90 "fGB0xZ;jNs+{a|+A4A?u&$mi2Dpo4PA<sc[lk)sLR") (eval% d90 "&&es{bX=ls{JV|9yRD&_4cM^YT$~O") 31 = true := by decide +kernel
 
 theorem priceR38K1N19 : packedReceipt 38 1 18 5537 10713 6256
-    (eval% d90 "&5cs3s-Dq]+El^d==1tHgWl{&Dt8%F#{1{`&'60-B)W|Kqe0P<x:Lme=7qe+%BHIB#") (eval% d90 "@1Q7m*I<bZ}_28uyympGbf56dBfcvY7VkLMe<[V&L0`") (eval% d90 "%SPY.QagsFnOH~cSzbK}dg#Ouh)iG") 34 = true := by decide +kernel
+    (eval% d90 ")[3SYL7]8`:(n#Oz?aA2dRX~/x0~9H`m:X=|f[ND[W@_h<(9M=(4cX7s:.rUKhBqLC") (eval% d90 "R#`]T*g9Vk_dZ(k4Hb}jl|vF+_%wzIOya8RB#9TJ'k[") (eval% d90 "&MZ_k%Wf8zI{cN|eW]vM}]ibgn<dh") 34 = true := by decide +kernel
 
 theorem priceR38K1N20 : packedReceipt 38 1 19 5537 10713 6256
-    (eval% d90 "NBotKI~%_K`u_]EM7o)(ENKKfIY+O_OsdfFbj62vWA%UuX9Yj.ld=/kt-bRTCtB#") (eval% d90 ".ceTD^)G9Wjud9tBplwW?w?N#xK8cuCN>4td_|WM") (eval% d90 "%q~&=|/.I9GT3?0{ng60R2'iiUB^k") 34 = true := by decide +kernel
+    (eval% d90 "{ZZ+s4&Ts{R)2'ldoj1D022z2#7M<d0}'bQmD=a14z=PwL]EiN4XT:6l.`S9lgV[") (eval% d90 "5TzjL8%=]%p5NJkJ#CA)U$CIi2coOu43;VP86+a(") (eval% d90 "&vOwlrAmsYutouu<GvAwHw|l)|F@%") 34 = true := by decide +kernel
 
 theorem priceR38K1N21 : packedReceipt 38 1 20 5537 10713 6256
-    (eval% d90 "85LroO?5JmF@fYzopYHKx:FnNL#:eyqPU^V0X9h<kg(CLi6mwVFnv+A:b^JRL4u##") (eval% d90 "16vRBo;I_80N_uh~ADt~CN^n/H8@pL]i6S[`p.~") (eval% d90 "&6k(0VREN7MuPumZ0bUk7T4F%TL+h") 32 = true := by decide +kernel
+    (eval% d90 "N>=(}W$aJ.7EVw$p~L0v4?Uecp%(0s3W_JUUsA'E>+bH;<aXMf30`WJ^(Kw`u/=<F") (eval% d90 "96Y={ao/'X3R.J$K<=(SU:hsm~7.GG0IWzK]3a}") (eval% d90 "'GNH[*;6h^VtDJk*O9ZtxKzOX&%?q") 32 = true := by decide +kernel
 
 theorem priceR38K1N22 : packedReceipt 38 1 21 5537 10713 6256
-    (eval% d90 "4W}*R]AqXR:[C*XMaW5;nBsjaGs__Az^pAzliwMq4ut+IEBwHq_WZD{wz~_X<##") (eval% d90 "@<?';OUeJ_[duf(-fGiwzUf|on)_]vh]@d/") (eval% d90 "&Xy}mQqeLR8.qTbOpq;~)Hk<lA[pS") 28 = true := by decide +kernel
+    (eval% d90 "F1[eF>M@Wk~&JNh1YDJG?Gdn#ZzoHX^%0g=}|F|6Vvcy;2QCWfpU$p_?)Qm3*L*") (eval% d90 "NBi?G+1XKpg(x8nQ:C`Db1RNGi6>WC<MwMZ") (eval% d90 "'v`v)NVInJpz>wla:Uc15OuollK<v") 28 = true := by decide +kernel
 
 theorem priceR38K1N23 : packedReceipt 38 1 22 5537 10713 6256
-    (eval% d90 "E(v=.vx9-tug3UUDx^Ed=MtAK?J`mON&#r~sdmPm<lW<+?y2d*RCMh]=U(w##") (eval% d90 "$]x@3iVLLhf[_)6oh6nraS<y`|JU$b)t") (eval% d90 "&~W8}::3jF;Skk(6@xd0FB:-fN{d}") 24 = true := by decide +kernel
+    (eval% d90 "f_?%TBAX'tcue2zFyV%Qz;<39A<pAmehkiSNuaTMg2v/z=Kx'Q=czf_n*kaXX") (eval% d90 "%@K_dv*OYsY]Ow{[U|.VE<C'5g0kK@[N") (eval% d90 "(N5AfRtw~^8Sh]e)oxl%YxV#cd?w>") 24 = true := by decide +kernel
 
 theorem priceR38K1N24 : packedReceipt 38 1 23 5537 10713 6256
-    (eval% d90 "%.4kJ?)IZgQ'r]iAu8=l&shX~4b(+cD*c<_*D^v/{bv[T;(Oh6{)UBKJwa##") (eval% d90 "<L}RyFMue4.Stu'K0K`XR'R_)hTI") (eval% d90 "'Jg=:COu7d`)rR1~~sV;LX;EA5voO") 20 = true := by decide +kernel
+    (eval% d90 "'*ZN^iF?Wk@7J.6JR1|XC7.Xao9p=;N@gSEv%d{e&w<<IJK+y`6`IE^gU9@}") (eval% d90 "F(yyhOEg^)m8;aaB0i^uU$jc+>q'") (eval% d90 ")(1b7Z5UYSl}dJ2/T@}5gD{L7;?Ci") 20 = true := by decide +kernel
 
 theorem priceR38K1N25 : packedReceipt 38 1 24 5537 10713 6256
-    (eval% d90 "-5cklLQhoJ;zy3Y5ue+:Z{S0%S%.nhcY6.PQ0gzJ+uONsmZA3xZ{L3N##") (eval% d90 "&*);f%j~BWLTI7kxe=|l_#%A") (eval% d90 "'uScL^bsYzovZF<waSa8bY[zBUc~m") 16 = true := by decide +kernel
+    (eval% d90 "66:?s5:]@DwwE+?hX{J%[d]msz:oX0zz|*{R0Nl.2Yi4_hSF_;.qw>lj?") (eval% d90 "&}=fI<gX9~+b;BTE5*F2Sz*~") (eval% d90 ")c`)j:LoWgjP?^t;w<RL'7_+O7&i_") 16 = true := by decide +kernel
 
 theorem priceR38K1N26 : packedReceipt 38 1 25 5537 10713 6256
-    (eval% d90 "$JWvmnH5G0r9r6WKqT&)P'KuF%Kl}j4+~8pYJpx%PtJ-<kZ.}oQP)0##") (eval% d90 "$9~{C+#}$32p'1)8D7a;h") (eval% d90 "(G&/+Hs:#l.M)>yU^GFR>ZabY_}$h") 12 = true := by decide +kernel
+    (eval% d90 "%_);F(>YmEe[rE3nVT>G1bF%a7kdy|]21bO6K;/RlHkV7+bUdB#1&K|Q") (eval% d90 "$VPOd5RV3'>~sw{:3sZgW") (eval% d90 "*EohjPMqr?[IPeOz.CoMz2{_s5Fy_") 12 = true := by decide +kernel
 
 theorem priceR38K1N27 : packedReceipt 38 1 26 5537 10713 6256
-    (eval% d90 "4_2w=&+b>Q0WQ:{.|i(hLuQ)F$X:jT#6Zp@A}wr4szf%6&4b?CVm##") (eval% d90 "Ie4@/2b]FaS*]_AnM") (eval% d90 "(wB?jae5:W*/K8p)-5u7aK^0H^r6u") 9 = true := by decide +kernel
+    (eval% d90 "C+PYn+b}tw^q*QiYk0x*q2[+P{~Kj01L|Ef?q~rbY=?L:$TI>?Qow@") (eval% d90 "R+PxZ)Og'kF5U=r1k") (eval% d90 "+*l'?:%E|e3vp0QaB:5W./Q@bOE{t") 9 = true := by decide +kernel
 
 theorem priceR38K1N28 : packedReceipt 38 1 27 5537 10713 6256
-    (eval% d90 "${4(^]{pJB|O@C|924H0[[OhFLohd`K_Hw%8sd<gm~[HPlM{6a##") 3256308812552971116487217 (eval% d90 ")NS*`J~#(w2-|J@F(=PP6{/L']#g0") 6 = true := by decide +kernel
+    (eval% d90 "&N$f5.M=(4WAS1=}+S&Bd8D]=]PVMW}a;0AQ;/rlhoo76/4/bd68") 3256308812552971116487217 (eval% d90 "+q_LhO]V{.8XPbN9F]a'z$HF%#I/6") 6 = true := by decide +kernel
 
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

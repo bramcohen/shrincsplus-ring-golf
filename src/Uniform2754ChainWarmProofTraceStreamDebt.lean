@@ -1,4 +1,5 @@
 import Uniform2754ChainWarmProofTraceStreamSupport
+import Mathlib.Tactic.Eval
 
 namespace WarmCore.Intake.Light.Stream
 open Token
@@ -56,3 +57,31 @@ theorem mapEq {f : Nat → Nat} {v : List Nat} {q : Nat}
 
 #print axioms pinned
 #print axioms mapEq
+
+def b90Step (acc : Nat × List Nat) (c : Char) : Nat × List Nat :=
+  let n := c.toNat
+  if n == 126 then (0, acc.1 :: acc.2)
+  else
+    let d := if n < 92 then n - 35 else n - 36
+    (acc.1 * 90 + d, acc.2)
+
+def b90List (s : String) : List Nat :=
+  let r := s.foldl b90Step (0, [])
+  (r.1 :: r.2).reverse
+
+theorem stepSaved {s : Setup} {n : Nat} {w : Occupancy} {debt : Nat → Nat}
+    (cached : Bank) {fine : List Nat} (closed spent : List Nat)
+    (h : Saved s n w debt)
+    (hf : (List.range (s.q + 1)).map (gross (eligible w) s.q) = fine)
+    (hq : 9 ≤ s.q)
+    (hrows : (List.range (s.q + 1)).all (part s n w cached) = true)
+    (hc : (List.range (s.q + 1)).map
+      (gross (reject (clip s.late (patch s.q (s.rank n w) cached))
+        (patch s.q (s.rank n w) cached)) s.q) = closed)
+    (ht : (List.range (s.q + 1)).map
+      (pin s n w (patch s.q (s.rank n w) cached) debt fine closed) = spent) :
+    Saved s (n + 1) (clip s.late (patch s.q (s.rank n w) cached))
+      (cache (pin s n w (patch s.q (s.rank n w) cached) debt fine closed) s.q spent) :=
+  pinned (advance h hq hrows) hf hc ht
+
+#print axioms stepSaved

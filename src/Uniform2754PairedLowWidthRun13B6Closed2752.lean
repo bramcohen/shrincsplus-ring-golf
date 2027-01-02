@@ -11,7 +11,7 @@ set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
 def source := WidthRun13B7.result
 def raw := trimStage Profile17B7.data 13 8 6 source
-def mask : Nat := (eval% MaskColumns.widthMask "1k{U1YY#@-e^HRg0IkB#z2IV<kfb1fp^+VB>Cz8HeUnaMH&1@uHY3_`}L6XB}K7eZYjMtVR+@Sqd1-Z*%mhzo$$Scm%NJ-1FoY-<#>vtb4ubh!y{BN1RO1YUF~l#k(Ts-6hEr+egBQBq_D_0yFrauXuhASFl{U{Z>(d&V>;0")
+def mask : Nat := (eval% MaskColumns.widthMask "1k{U1YY#@:e^HRg0IkB#z2IV<kfb1fp^+VB>Cz8HeUnaMH&1@uHY3_`}L6XB}K7eZYjMtVR+@Sqd1:Z*%mhzo$$Scm%NJ:1FoY:<#>vtb4ubh!y{BN1RO1YUF~l#k(Ts:6hEr+egBQBq_D_0yFrauXuhASFl{U{Z>(d&V>;0")
 def offers : Columns := MaskColumns.offers mask raw
 def enormous := MaskColumns.enormous raw 13
 def result := layer 13 raw offers enormous

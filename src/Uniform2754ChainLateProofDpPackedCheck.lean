@@ -52,6 +52,6 @@ end
 def d90 (s : String) : ℕ :=
   s.toList.foldl (fun acc ch =>
     let v := ch.toNat
-    let d := if v < 44 then v - 35 else if v < 92 then v - 36 else v - 37
-    acc * 90 + d) 0
+    let d := if v < 44 then v - 35 else if v < 92 then v - 37 else v - 38
+    acc * 89 + d) 0
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

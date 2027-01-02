@@ -10,7 +10,7 @@ set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
 def source := memo (fastFinish 25)
 def raw := trimStage Profile28B9.data 25 8 10 source
-def mask : Nat := (eval% MaskColumns.widthMask "c+H;4!)Y*`HN9ol+}&b}J>%8O%b{sK%mv?3j#C9O?eE_`m-(=U-^r6%b=+~`wD`qsfb{EtjlJ(`-~(6duLng;`EH!<-DlRDQx0iCcC}T)hduVtW((o=oK=Lghc-=(h0S@ye^7uvgUT+I^8")
+def mask : Nat := (eval% MaskColumns.widthMask "c+H;4!)Y*`HN9ol+}&b}J>%8O%b{sK%mv?3j#C9O?eE_`m:(=U:^r6%b=+~`wD`qsfb{EtjlJ(`:~(6duLng;`EH!<:DlRDQx0iCcC}T)hduVtW((o=oK=Lghc:=(h0S@ye^7uvgUT+I^8")
 def offers : Columns := MaskColumns.offers mask raw
 def enormous := MaskColumns.enormous raw 25
 def result := layer 25 raw offers enormous

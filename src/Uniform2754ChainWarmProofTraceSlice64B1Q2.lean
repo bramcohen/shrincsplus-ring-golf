@@ -1,18 +1,10 @@
 import Uniform2754ChainWarmProofTraceQuote
 namespace WarmCore.Slice64B1Q2
-set_option maxHeartbeats 100000000
+set_option maxHeartbeats 20000000
 set_option maxRecDepth 30000
 set_option exponentiation.threshold 32768
-
-def family := init book64_1_0 book64_1_2
-def r0 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 2 0)
-theorem p0 : rowOK family 2 0 r0 = true := by decide +kernel
-def r1 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 2 1)
-theorem p1 : rowOK family 2 1 r1 = true := by decide +kernel
-def r2 : Row := Proposal.fromList (eval% Proposal.estimateRow 64 1 2 2)
-theorem p2 : rowOK family 2 2 r2 = true := by decide +kernel
-def sheet : Sheet := (put 2 r2 (put 1 r1 (put 0 r0 (fun _ _ => 0))))
-theorem bounds : layerOK (init book64_1_0 book64_1_2) 2 sheet := by
-  unfold layerOK sheet
-  exact (addOK p2 (addOK p1 (addOK p0 (nilOK _ _))))
+def rows : List (List Nat) := eval% Proposal.estimateRows 64 1 2
+def sheet : Sheet := rowSheet rows
+theorem bounds : layerOK (init book64_1_0 book64_1_2) 2 sheet :=
+  rowsLayer (init book64_1_0 book64_1_2) 2 rows rfl (by decide +kernel)
 #print axioms bounds

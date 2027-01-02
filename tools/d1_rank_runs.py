@@ -19,14 +19,14 @@ def runs(name, length):
 
 def encode_runs(blocks):
     """Emit low six-bit digits with a single character for each zero run."""
-    alphabet = ''.join(chr(i) for i in range(35, 127) if i not in (44, 92))
+    alphabet = ''.join(chr(i) for i in range(35, 127) if i not in (44, 45, 92))
     x = int(''.join(blocks), 16)
     chars = []
     while x:
         x, digit = divmod(x, 64)
         if digit == 0:
             count = 1
-            while count < 27 and x % 64 == 0:
+            while count < 26 and x % 64 == 0:
                 x //= 64
                 count += 1
             if count > 1:

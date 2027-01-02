@@ -5,7 +5,7 @@ import hashlib
 from pathlib import Path
 import re
 
-ABC = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+-;<=>?@^_`{|}~'
+ABC = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+:;<=>?@^_`{|}~'
 SRC = Path(__file__).resolve().parents[3] / 'src'
 
 
