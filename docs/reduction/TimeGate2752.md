@@ -142,18 +142,25 @@ remain separate measurements.
 All seven RS-28 aggregation data-only pairs passed at 4a2c4889
 on arm64 Linux. Their measured serial wall times were 86.67 s literal and
 36.37 s regenerated, with process CPU of 86.17 and 36.02 s. These
-probes omit only the final tab_ok theorem. The kernel-on builds of
-complete AggData0 and AggData6 also passed.
+probes omit only the final tab_ok theorem. All seven full modules also
+passed with tab_ok and kernel checking on.
 
-| Full module | Measured literal CPU s | Measured regenerated CPU s | Measured regenerated peak RSS KiB |
+| Full supplier | Measured literal CPU s | Measured regenerated CPU s | Measured regenerated peak RSS KiB |
 |---|---:|---:|---:|
 | AggData0 | 495.87 | 101.67 | 5,072,140 |
+| AggData1 | 78.46 | 60.01 | 3,476,580 |
+| AggData2 | 72.89 | 67.20 | 4,080,756 |
+| AggData3 | 72.04 | 96.01 | 4,679,356 |
+| AggData4 | 141.12 | 119.11 | 4,978,964 |
+| AggData5 | 79.94 | 73.09 | 5,139,336 |
 | AggData6 | 95.00 | 181.43 | 5,124,764 |
+| Seven-module sum and peak | 1,035.32 | 698.52 | 5,139,336 |
 
-The seven data bodies carry zero added CPU time at planning precision.
-The slower Data6 proof adds 86.43 measured CPU s, rounded to an estimated
-87 s for the ledger. The five other proof builds and packed replay remain
-unmeasured. [Complete Data0 and Data6 builds](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8297226429)
+The complete source family measured 336.80 fewer serial CPU seconds.
+The two slower modules, Data3 and Data6, add 110.40 CPU s combined. The
+conservative time ledger rounds the measured increases to 111 estimated
+serial CPU s. Full packed replay and venue scheduler time are unmeasured.
+[All seven full comparisons](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8297834378)
 [All seven data pairs](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8297299767).
 
 FrontAll22 built in 51.45 s literal and 43.55 s regenerated on the same
