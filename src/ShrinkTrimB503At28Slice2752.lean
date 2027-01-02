@@ -9,38 +9,24 @@ set_option maxHeartbeats 32000000
 set_option maxRecDepth 30000
 set_option exponentiation.threshold 4096
 
-set_option profiler true in
-theorem r28h0 : Direct.cells ClosedLate34.TrimTree503At0N426.answer (Cap.lookup 3 34 Early34.grid (0, 3)) 28 [0, 1, 2, 3] = true := by
-  decide +kernel
-#print axioms r28h0
-set_option profiler true in
-theorem r28h4 : Direct.cells ClosedLate34.TrimTree503At0N426.answer (Cap.lookup 3 34 Early34.grid (0, 3)) 28 [4] = true := by
-  decide +kernel
-#print axioms r28h4
+private abbrev C := Direct.cells ClosedLate34.TrimTree503At0N426.answer (Cap.lookup 3 34 Early34.grid (0, 3))
+private theorem r28h0 : C 28 [0, 1, 2, 3] = true := by decide +kernel
+private theorem r28h4 : C 28 [4] = true := by decide +kernel
 theorem r28 : Direct.row ClosedLate34.TrimTree503At0N426.answer (Cap.lookup 3 34 Early34.grid (0, 3)) 28 5 = true :=
   Direct.cells_append (r28h0) r28h4
 #print axioms r28
 
-set_option profiler true in
-theorem r29h0 : Direct.cells ClosedLate34.TrimTree503At0N426.answer (Cap.lookup 3 34 Early34.grid (0, 3)) 29 [0, 1, 2, 3] = true := by
-  decide +kernel
-#print axioms r29h0
+private theorem r29h0 : C 29 [0, 1, 2, 3] = true := by decide +kernel
 theorem r29 : Direct.row ClosedLate34.TrimTree503At0N426.answer (Cap.lookup 3 34 Early34.grid (0, 3)) 29 4 = true :=
   r29h0
 #print axioms r29
 
-set_option profiler true in
-theorem r30h0 : Direct.cells ClosedLate34.TrimTree503At0N426.answer (Cap.lookup 3 34 Early34.grid (0, 3)) 30 [0, 1, 2] = true := by
-  decide +kernel
-#print axioms r30h0
+private theorem r30h0 : C 30 [0, 1, 2] = true := by decide +kernel
 theorem r30 : Direct.row ClosedLate34.TrimTree503At0N426.answer (Cap.lookup 3 34 Early34.grid (0, 3)) 30 3 = true :=
   r30h0
 #print axioms r30
 
-set_option profiler true in
-theorem r31h0 : Direct.cells ClosedLate34.TrimTree503At0N426.answer (Cap.lookup 3 34 Early34.grid (0, 3)) 31 [0, 1] = true := by
-  decide +kernel
-#print axioms r31h0
+private theorem r31h0 : C 31 [0, 1] = true := by decide +kernel
 theorem r31 : Direct.row ClosedLate34.TrimTree503At0N426.answer (Cap.lookup 3 34 Early34.grid (0, 3)) 31 2 = true :=
   r31h0
 #print axioms r31

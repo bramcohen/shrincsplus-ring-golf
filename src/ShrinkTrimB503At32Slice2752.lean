@@ -9,10 +9,8 @@ set_option maxHeartbeats 32000000
 set_option maxRecDepth 30000
 set_option exponentiation.threshold 4096
 
-set_option profiler true in
-theorem r32h0 : Direct.cells ClosedLate34.TrimTree503At0N426.answer (Cap.lookup 3 34 Early34.grid (0, 3)) 32 [0] = true := by
-  decide +kernel
-#print axioms r32h0
+private abbrev C := Direct.cells ClosedLate34.TrimTree503At0N426.answer (Cap.lookup 3 34 Early34.grid (0, 3))
+private theorem r32h0 : C 32 [0] = true := by decide +kernel
 theorem r32 : Direct.row ClosedLate34.TrimTree503At0N426.answer (Cap.lookup 3 34 Early34.grid (0, 3)) 32 1 = true :=
   r32h0
 #print axioms r32
