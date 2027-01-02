@@ -54,7 +54,7 @@ variable {D : Finset Query} (sk : SecretKey) {α : Type} (top : OracleComp HashS
     (j : Level) (s : Fin 3)
 
 /-- The shared prefix has a candidate endpoint supplied by the installed row proofs. -/
-private theorem shared_prefix_hit {g : D → BitVec 256}
+theorem shared_prefix_hit {g : D → BitVec 256}
     (live : liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i (m, g) = some j) :
     ∃ t, cutTime sub sk (readyOf sub sk (keyedView tree0 top) (keyedView mark0 top)) i (m, g) ≤ t ∧
       hitAt sk (keyedView tree0 top) (keyedView mark0 top) s i j.val (m, g) t := by
@@ -333,6 +333,7 @@ theorem shared_stage_cylinder (c : K D) (n : ℕ) {g g' : D → BitVec 256}
 #print axioms Chain.firstAfter_agree_of_run
 #print axioms Chain.stageEnd_agree_of_run
 #print axioms shared_kap_eq_of_reveals
+#print axioms shared_prefix_hit
 #print axioms shared_prefix_agree
 
 end
