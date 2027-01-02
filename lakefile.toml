@@ -36809,6 +36809,7 @@ globs = [
   "SignLogCapMomentSharedNativeReplay2752",
   "SignLogCapMomentNextUnread2752",
   "SignLogCapMomentCausalOrdinal2752",
+  "SignLogCapMomentNativeUnreadState2752",
   "SignLogCapMomentSharedHTCap2752",
   "SignLogCapMomentSharedHTPrice2752",
   "SignLogCapMomentSharedBuilderPrices2752",
