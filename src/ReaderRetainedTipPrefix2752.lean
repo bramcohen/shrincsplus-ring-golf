@@ -13,7 +13,15 @@ open Alias29.U2752.LogHeap.Logical.Traverse (cut_avoids_result)
 open Alias29.U2752.SignerLog (image)
 open Issue (Prefix Endpoint)
 open _root_.Uniform2752.Reader.Prep.Measure.Owner (prefix_unique)
-open _root_.Uniform2752.Reader.PaidCylinder (picked_zero_pair leaf_node_of_low)
+open _root_.Uniform2752.Reader.PaidCylinder
+  (picked_zero_pair leaf_node_of_low PaidCell paidNodeAt paidNodeAt_of_record paid_covers_with_tip)
+open _root_.Alias29.Shortage (Ans)
+open _root_.Alias29.U2754.Images (Bank)
+open _root_.Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (rowIndex readTarget successPC)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Issue (treeRun)
+open _root_.Uniform2752.CountScreen (newCT)
+open _root_.Uniform2752.Reuse.Mask.LogRows (Tri leaves fullBlock)
 open Verifier.Reference.Selected (tipPacket)
 open scoped Classical
 
@@ -128,8 +136,36 @@ theorem KeptHead.node_eq_of_result (head : KeptHead r) {l : Layer} {t : MachineS
   rw [BitVec.extractLsb'_toNat, Nat.shiftRight_zero, packNat] at numeric
   exact (leaf_node_of_low (wireIndex l) answer ⟨value,fits⟩ numeric).symm
 
+/-- The matched paid node is the retained selected answer when the post-entry state
+is the retained layer start. -/
+theorem KeptHead.paidNodeAt_eq_of_entry {D : Finset Query} (hb : Bank.book ⊆ D)
+    (head : KeptHead r) (l : Layer) (tagValue : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val))
+    {u o : MachineState} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y u o)
+    (start : o = r.lowerStart l)
+    (carry : readTarget o = c.val) (tag : TaggedLeaf x.h l o tagValue)
+    (hit : (treeRun x.h u l).1.pc = successPC l)
+    (v : PaidCell D x.p l → Ans) (all : fullBlock v x.h)
+    (q : Fin (leaves (layerNumber l).val)) (rowEq : row x.p l = q.val)
+    (Y : Fin 4 → PairWrite.Ends) (triples : r.triples Y) :
+    paidNodeAt x.p l tagValue c v q.val =
+      some (LeafAnswer.node (wireIndex l)
+        (evalWithAnswerFn x.h
+          (tipPacket r.a r.wire (wireIndex l) (Y (wireIndex l))).run)) := by
+  obtain ⟨record, bids, _, matchR, atTip⟩ :=
+    paid_covers_with_tip hb x.p l tagValue c launch entry rfl carry tag hit v all
+  obtain ⟨result, pairs, k, kEntry, _, fromEntry, pc, one, args, picked, terminal, _⟩ :=
+    atTip q rowEq
+  have fromRetained : Prefix image x.h (stop l) (r.lowerStart l) result kEntry := by
+    simpa only [← start] using fromEntry
+  have answerEq := head.node_eq_of_result fromRetained args pc one picked Y triples
+  have paidEq := paidNodeAt_of_record v terminal matchR
+  simpa only [rowEq, answerEq] using paidEq
+
 #print axioms selectedResult_eq
 #print axioms StageReturn.selectedInputs
 #print axioms KeptHead.callback_eq_of_result
 #print axioms KeptHead.node_eq_of_result
+#print axioms KeptHead.paidNodeAt_eq_of_entry
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
