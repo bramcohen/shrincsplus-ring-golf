@@ -4,6 +4,7 @@ import SignLogPacketClass2752
 /-! Packet permissions at each heap phase. See SignLogA5Packets2752.md. -/
 namespace Alias29.U2752.LogHeap.Logical.Traverse
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open Alias29.Contest.SaltWire (message)
 open scoped Classical
 open Signer.Scan.Attached (Layer)
 open SignerLog.Scan.TargetStages (permitted)
@@ -66,14 +67,29 @@ private theorem treePacket (p : Place) (l : Layer) (w : ℕ → Word)
   | ht1 => exact suffix_permitted p rfl tag typ lay one
   | ht0 => exact branch_permitted p rfl tag typ lay one
 
+private theorem lowerHeaderLow (l : Layer) (j : ℕ) (first level : Word) :
+    (LowerFrames.header l j first level).toNat % 65536 =
+      4096 * choose l 0 1 2 + 256 * (if j < count l / 2 then 2 else 1) := by
+  unfold LowerFrames.header
+  by_cases inner : j < count l / 2
+  · simp only [if_pos inner]
+    rw [BitVec.or_comm _ (choose l _ _ _), ← BitVec.or_assoc,
+      dropHigh _ _ 28 (by decide), dropHigh _ _ 16 (by decide)]
+    cases l <;> rfl
+  · simp only [if_neg inner]
+    rw [BitVec.or_comm, dropHigh _ _ 16 (by decide)]
+    cases l <;> rfl
+
+private theorem tipHeaderLow (l : Layer) (I : Inputs) (H : Heap) :
+    (tipHeaderH l I H).toNat % 65536 =
+      4096 * choose l 0 1 2 + 256 * (if H.active < count l / 2 then 2 else 1) := by
+  rw [tipHeaderH, dropHigh _ _ 42 (by decide), dropHigh _ _ 41 (by decide),
+    dropHigh _ _ 40 (by decide), dropHigh _ _ 33 (by decide), lowerHeaderLow]
+
 private theorem tipLow {l : Layer} {H : Heap} (I : Inputs)
     (leaf : count l / 2 ≤ H.active) :
     (tipHeaderH l I H).toNat % 65536 = 4096 * choose l 0 1 2 + 256*1 := by
-  rw [tipHeaderH,dropHigh _ _ 42 (by decide),dropHigh _ _ 41 (by decide),
-    dropHigh _ _ 40 (by decide),dropHigh _ _ 33 (by decide),
-    LowerFrames.header,if_neg (Nat.not_lt.mpr leaf),BitVec.or_comm,
-    dropHigh _ _ 16 (by decide)]
-  cases l <;> rfl
+  rw [tipHeaderLow, if_neg (Nat.not_lt.mpr leaf)]
 
 private theorem extraLow (x : Word) (d : ℕ) (small : d ≤ 2)
     (low : x.toNat % 65536 = 4096*d + 256*1) :
@@ -113,10 +129,65 @@ theorem phaseAllowed (p : Place) (l : Layer) (I : Inputs) (h : Hash)
     rw [queries,List.mem_singleton] at mem
     subst q
     apply treePacket p l (pairWord l I H li ri) tree 2 (.inr (.inr rfl))
-    rw [pairWord,LowerFrames.header,if_pos real.join,BitVec.or_comm _ (choose l _ _ _),
-      ← BitVec.or_assoc,dropHigh _ _ 28 (by decide),dropHigh _ _ 16 (by decide)]
-    cases l <;> rfl
+    rw [pairWord, lowerHeaderLow, if_pos real.join]
   | _ => intro q mem; cases mem
 
+private theorem extraLowByte (x : Word) (low : x.toNat % 256 = 0) :
+    (Tip.tag x).toNat % 256 = 0 := by
+  rw [Tip.tag, BitVec.toNat_add, BitVec.toNat_ushiftRight, BitVec.toNat_shiftLeft,
+    Nat.shiftLeft_eq, Nat.shiftRight_eq_div_pow, show (2048 : Word).toNat = 2048 by rfl]
+  omega
+
+private theorem packetLowByte (words : ℕ → Word) (low : (words 0).toNat % 256 = 0) :
+    w0 (TopHash.packet words) % 256 = 0 := by
+  unfold w0 TopHash.packet
+  rw [query_word 1 le_rfl words (by decide)]
+  exact low
+
+/-- Every deterministic search query has the non-message packet tag. -/
+theorem search_query_low_byte (l : Layer) (I : Inputs) (h : Hash) (c : Config) :
+    ∀ q ∈ queries l I h c, w0 q % 256 = 0 := by
+  obtain ⟨H,phase,L⟩ := c
+  cases phase with
+  | tip =>
+    have low16 := tipHeaderLow l I H
+    have low : (tipHeaderH l I H).toNat % 256 = 0 := by omega
+    intro q mem
+    rw [queries, tipCallsH, List.mem_cons] at mem
+    rcases mem with rfl | rest
+    · exact packetLowByte (tipWordsH l I H) low
+    · cases l with
+      | ht0 => cases rest
+      | ht1 | ht2 =>
+        rw [extraH, List.mem_singleton] at rest
+        subst q
+        exact packetLowByte _ (extraLowByte _ low)
+  | matched li ri =>
+    intro q mem
+    rw [queries, List.mem_singleton] at mem
+    subst q
+    have low := lowerHeaderLow l H.active (LowerFrames.origin l H.active) (LowerFrames.level l H.active)
+    exact packetLowByte (pairWord l I H li ri) (by change (LowerFrames.header l _ _ _).toNat % 256 = 0; omega)
+  | _ => intro q mem; cases mem
+
+/-- The whole deterministic tree search avoids every scan message. -/
+theorem search_trail_off_message (l : Layer) (I : Inputs) (h : Hash) (entry : MachineState)
+    (c : Config) (n : ℕ) : ∀ q ∈ trail l I h c n, q ∉ Set.range (message entry) := by
+  induction n generalizing c with
+  | zero => intro q mem; cases mem
+  | succ n ih =>
+    intro q mem
+    rw [trail, List.mem_append] at mem
+    rcases mem with now | later
+    · rintro ⟨sa, eq⟩
+      have low := search_query_low_byte l I h c q now
+      have tag := Uniform2752.GiveUp.LogRows.message_tag entry sa
+      rw [eq] at tag
+      change w0 q = 3 at tag
+      omega
+    · exact ih _ q later
+
 #print axioms phaseAllowed
+#print axioms search_query_low_byte
+#print axioms search_trail_off_message
 end Alias29.U2752.LogHeap.Logical.Traverse
