@@ -149,6 +149,44 @@ For the low and upper terms use the analogous
 the bundle does not obtain them simply by changing the
 classifier.
 
+### Locating the outcome in each family test
+
+The family definitions give a precise starting point for the
+missing opportunity map. In each row below, keep the same fresh
+ask at the same installed suffix index. Separate the opportunity
+conditions from the last equality in the hit test.
+
+| Family | Conditions on the opportunity | Equality counted inside the fibre |
+| --- | --- | --- |
+| Deep | `deepAt` returns the cell and `miss` returns a location and candidate label | That label equals `Δ.U` at the returned location |
+| Quarter | `Q.decode` returns the ring and the availability test selects its first unavailable side | The selected operand equals `Q.Z` at that side |
+| Middle, unary | `M.decode` returns the ring, `selU` selects a source, and the source is hidden | The operand equals `M.val` at the selected source |
+| Middle, half | The decoded ring and the ordered eligibility tests choose the left or right source | The chosen operand equals `M.val` there |
+| Upper | The query is an upper cell and a chain query, with its live word unavailable | `U.liveOp q = U.liveLab q` |
+
+The implications from a hit to the corresponding conditions
+follow from `DeepEvent`, `QData.Hit`, `MData.Hit`, and
+`UData.Hit`. This table does not assert that the conditions are
+constant on the necessary fibres. That proof must preserve the
+prefix history, request, selected location or source, and the
+relevant availability and eligibility tests while the counted
+coordinate varies. The opportunity classes must also match
+the actual bid rows, including the precedence at seed and
+padding indices. The three hit implications alone provide
+neither priority disjointness nor the physical fee identity.
+
+In the bundle the physical tag takes its classifier from
+`TagLeafProjection.desk` through `ReaderLeaf.physical`.
+`Uniform2752ReaderPanels.panels_cls` exposes the proposal as
+`seedBid desk.quote`. `PhysicalTag.covers` then supplies the
+suffix fee and mark transfer from the actual walk views, with
+explicit prefix links, cost, and event premises. Thus the
+concrete opportunity and fee comparison belongs at the
+chosen desk and shared suffix, before constructing
+`ConcreteDirectSpec`. The fact that
+`defaultTagLeafProjection` can use an inactive bid is another
+reason an arbitrary projection cannot supply this comparison.
+
 ## R.13.8.1. Which population must be shared
 
 `ReaderPopulation2752.gridBounds_of_place_pop` is an implication.
