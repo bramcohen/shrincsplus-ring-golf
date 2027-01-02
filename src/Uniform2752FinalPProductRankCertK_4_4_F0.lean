@@ -19,5 +19,4 @@ theorem blockK_4_4_0 :
     simp only [cgK_4_0_0, cgK_4_0_1, cgK_4_0_2, cgK_4_0_3, cgK_4_1_0, cgK_4_1_1]
     decide +kernel
 
-#print axioms blockK_4_4_0
 end Uniform2754.ChainDetailed.Product.RankCert
