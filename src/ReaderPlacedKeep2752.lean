@@ -7,7 +7,8 @@ import Uniform2752NonceReplayVisits
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 Finset
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
+open _root_.Alias29.U2752.SignerLog renaming sub → signSub
 open Alias29.U2752.Signer.Scan
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (result RingCut)
@@ -23,12 +24,12 @@ open Alias29.U2752.Signer.Scan.Attached (Layer)
 open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open Alias29.U2752.LogHeap.Logical.Traverse (treeNumber)
 open Short2755.Primary.RootGame.Alias29.Census (keep)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (Count)
+
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
-  (Ordered vectorAt physicalZeros)
+  (vectorAt physicalZeros)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered
   (publicAt canonical)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial size)
@@ -41,7 +42,7 @@ set_option maxHeartbeats 2900000
 open ReturnChoice.Source (RingBackground EligiblePaid firstVector lowAway byteAway)
 
 theorem placed_paid_of_background
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (a : Adversary signSub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     {x : Paid} {d w : MachineState} (launch : Launch x d w) (arr : Arrived x.t x.h w)
     (bg : RingBackground u.raw (u.placed (bank a Q)) x)
@@ -78,7 +79,7 @@ theorem placed_paid_of_background
 #print axioms placed_paid_of_background
 
 theorem placed_hasOffer_of_first
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (a : Adversary signSub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
     {trial : Trial Empty}
@@ -140,7 +141,7 @@ theorem placed_hasOffer_of_first
 open ReturnChoice.Source.ReplayVisits (makeShot normalizedShot notBlocked)
 
 theorem placed_keep_prefixMask
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (a : Adversary signSub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
     let d := rowDecisions a Q I u.posteriorOrdinary payload.1
@@ -156,11 +157,11 @@ theorem placed_keep_prefixMask
   obtain ⟨x,first⟩ := makeShot top hit m
   have win := placed_hasOffer_of_first a Q I u payload owner baseMenu reach first
     (by rw [first.place]; exact mem)
-  have success := (normalizedShot first top hit x.r).mp ((Count.shot_iff first.place).mp win)
+  have success := (normalizedShot first top hit x.r).mp ((_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.shot_iff first.place).mp win)
   exact notBlocked hit success blocked
 
 open OracleComp
-open Alias29.U2752.Signer (TopTokens)
+open _root_.Alias29.U2752.Signer.TopTokens renaming mark → tokenMark
 open Alias29.Digest (Answer)
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Panel)
@@ -169,11 +170,11 @@ open Short2755.Primary.RootGame.Alias29.External (Game)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior
   (observedWords frameLive frameDecoder)
 
-theorem placed_keep_readback (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem placed_keep_readback (a : Adversary signSub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign) {coin : Draw} (u : Snapshot (domain a Q) coin)
     (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
     (live : frameLive a Q I u.posteriorOrdinary x.1 = true) :
     let src := posteriorPlacedSourceWith a Q I u x owner menu
     let old := posteriorSourceWith a Q I u x owner menu
@@ -181,7 +182,7 @@ theorem placed_keep_readback (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     let f := rowDecisions a Q I u.posteriorOrdinary x.1
     let A := fun p => p ∈ FrameDigest.keep f
     let service : Signing := { r.signing with accepted := A }
-    TopTokens.mark src.pair = TopTokens.mark old.pair →
+    tokenMark src.pair = tokenMark old.pair →
     src.PrefixMask (domain a Q) A ∧
       ∀ k : Salt × Message, service.digest r.menu (u.placed (bank a Q)) k =
         frameDecoder a Q I u.raw u.posteriorOrdinary x.1

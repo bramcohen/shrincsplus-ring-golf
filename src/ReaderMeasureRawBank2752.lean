@@ -8,7 +8,8 @@ namespace Uniform2752.Reader.Prep.Measure.SeedFactory
 
 open ShrincsGolf
 open Alias29.Images.Tree (seed128)
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
+open _root_.Alias29.U2752.SignerLog renaming sub → signSub
 open Alias29.U2754.Images (Address RawTable gather gather_bij install read_installed request select)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (key request_gen)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
@@ -23,7 +24,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 24000
 
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary signSub.sizes} {Q : ℕ}
     {input : Input legacy2752.sizes .sign} {coin : Draw} {V : Type}
     (f : SeedFactory a Q input coin V)
 
@@ -47,7 +48,7 @@ theorem cell_raw (n : ℕ) (ω : f.direct.pad.common.Rows n) (i j : Fin (2^128))
   rw [← f.direct.pad.common.cell_key n ω i j]
   exact f.book_raw n (f.direct.pad.book.space.cell n ω (i, j))
 
-private theorem coverInstalled (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (sk : SecretKey)
+private theorem coverInstalled (a : Adversary signSub.sizes) (Q : ℕ) (sk : SecretKey)
     (p : Address) : request (installationSeed sk) p ∈ domain a Q := by
   rw [← seedEq sk]
   exact Snapshot.cover (bank a Q) sk p

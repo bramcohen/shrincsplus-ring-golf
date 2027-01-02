@@ -4,7 +4,8 @@ import ReaderMeasureSeedFactory2752
 namespace Uniform2752.Reader.Prep.Measure.PrivateCoinBook
 
 open ShrincsGolf Finset
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
+open _root_.Alias29.U2752.SignerLog renaming sub → signSub
 open Alias29.U2754.Images (RawTable install request unpackCoefficients)
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Bid Entry Panel)
@@ -26,7 +27,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 28000
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary signSub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
 abbrev Ticket := Tickets (coinSample a).law.wt
@@ -102,8 +103,8 @@ structure RowInputs where
   owner : SignedRow.PointOwner
   menu : Menu Supplier.Var
   game : Game _root_.Alias29.Digest.Answer
-  shell : Panel SignerLog.sub.sizes Empty
-  tree : Raw SignerLog.sub.sizes Bool
+  shell : Panel signSub.sizes Empty
+  tree : Raw signSub.sizes Bool
   rule : ReturnChoice.Source.ReceiptRule
 
 def row (rows : Snapshot (domain a Q) (coin a Q input) → Coins → RowInputs) (u : Snapshot (domain a Q) (coin a Q input)) :
@@ -115,7 +116,7 @@ def row (rows : Snapshot (domain a Q) (coin a Q input) → Coins → RowInputs) 
 def factory (rows : Snapshot (domain a Q) (coin a Q input) → Coins → RowInputs)
     (extra : Ticket a → (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
     (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
-    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
+    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry signSub.sizes) → Query → Bid)
     (complete : Snapshot (domain a Q) (coin a Q input) → Column →
       Tables (domain a Q) → Tables (domain a Q)) :
     SeedFactory a Q input (coin a Q input) Supplier.Var where
@@ -128,7 +129,7 @@ def factory (rows : Snapshot (domain a Q) (coin a Q input) → Coins → RowInpu
 theorem factory_ordinary_congr (rows : Snapshot (domain a Q) (coin a Q input) → Coins → RowInputs)
     (extra : Ticket a → (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
     (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
-    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
+    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry signSub.sizes) → Query → Bid)
     (complete : Snapshot (domain a Q) (coin a Q input) → Column →
       Tables (domain a Q) → Tables (domain a Q))
     (i : Source a Q input) (r : SeedSaltBook.Rank a Q input) :

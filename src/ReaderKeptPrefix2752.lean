@@ -6,14 +6,14 @@ namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf OracleComp
 open Alias29.Images.Tree (seed128)
-open Alias29.U2752 (legacy2752 SignerLog Top)
-open Alias29.U2752.Signer (TopTokens)
-open Alias29.U2754.Images (Bank)
+open Alias29.U2752 (legacy2752)
+open _root_.Alias29.U2752.SignerLog renaming sub → signSub
+open _root_.Alias29.U2752.Signer.TopTokens renaming mark → tokenMark
+
 open Uniform2752.Reader.Program (queryList)
 open Uniform2752.Reader.PlaceLayers (layerLeaves)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (TopReplay)
+
 
 open Alias29.Contest (extend)
 open Alias29.Digest (Answer)
@@ -34,7 +34,8 @@ open Uniform2752.Reader.ConcreteKernel (msgCoordinates spliceMsg cleanTab cleanT
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Panel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (Signing SignedRow Menu Supplier ReturnChoice msg_low)
+  (Signing SignedRow Menu msg_low)
+open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier renaming Var → SupplierVar
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay (seedEq)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank messages)
@@ -53,13 +54,13 @@ noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 23000
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary signSub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 open Uniform2752.Digest (Place)
 open FrameDigest (picked)
 
 theorem placed_wins_iff_kept_prefix {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var) (p : Place) :
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar) (p : Place) :
     let src := posteriorPlacedSourceWith a Q input u x owner menu
     let f := rowDecisions a Q input u.posteriorOrdinary x.1
     src.Wins (domain a Q) p ↔ p ∈ FrameDigest.keep f ∧ ReachesPaid src (domain a Q) p := by
@@ -78,9 +79,9 @@ theorem placed_wins_iff_kept_prefix {coin : Draw} (u : Snapshot (domain a Q) coi
       eligible (by simpa only [place] using active)
 
 theorem placed_digest_live_frame_iff_kept_prefix {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message)
     (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
     let src := posteriorPlacedSourceWith a Q input u x owner menu
@@ -88,7 +89,7 @@ theorem placed_digest_live_frame_iff_kept_prefix {coin : Draw} (u : Snapshot (do
     let r := posteriorPlacedRowWith a Q input u x owner menu game shell tree rule
     let w := observedWords a Q u.posteriorOrdinary k
     let f := rowDecisions a Q input u.posteriorOrdinary x.1
-    TopTokens.mark src.pair = TopTokens.mark old.pair →
+    tokenMark src.pair = tokenMark old.pair →
     (r.signing.digest r.menu (u.placed (bank a Q)) k =
       frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w ↔
       ∀ p, picked r.signing.pair w p → p ∈ FrameDigest.keep f → ReachesPaid src (domain a Q) p) := by
@@ -102,7 +103,7 @@ theorem placed_digest_live_frame_iff_kept_prefix {coin : Draw} (u : Snapshot (do
     exact ⟨And.left, fun kept => ⟨kept, reached p hit kept⟩⟩
 
 theorem placed_before_observed {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var) (p : Place) :
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar) (p : Place) :
     let src := posteriorPlacedSourceWith a Q input u x owner menu
     src.Before (domain a Q) p →
       ∃ k, picked src.pair (observedWords a Q u.posteriorOrdinary k) p := by
@@ -114,15 +115,15 @@ theorem placed_before_observed {coin : Draw} (u : Snapshot (domain a Q) coin)
   exact (fitted_pickAt_eq reach.fit m (lt.trans room)).symm.trans hit
 
 theorem placed_prefix_readback_iff {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
     let src := posteriorPlacedSourceWith a Q input u x owner menu
     let old := posteriorSourceWith a Q input u x owner menu
     let r := posteriorPlacedRowWith a Q input u x owner menu game shell tree rule
     let f := rowDecisions a Q input u.posteriorOrdinary x.1
-    TopTokens.mark src.pair = TopTokens.mark old.pair →
+    tokenMark src.pair = tokenMark old.pair →
     ((∃ A, src.PrefixMask (domain a Q) A ∧
       ∀ k : Salt × Message,
         let service : Signing := { r.signing with accepted := A }
@@ -144,7 +145,7 @@ theorem placed_prefix_readback_iff {coin : Draw} (u : Snapshot (domain a Q) coin
     exact (placed_mask_digest_iff_at_pick a Q input u x owner menu game shell tree
       rule (fun p => p ∈ FrameDigest.keep f) k live marks).mpr (fun _ _ => Iff.rfl)
 
-theorem prefixMask_of_no_wins {V : Type} (src : ReturnChoice.Source V)
+theorem prefixMask_of_no_wins {V : Type} (src : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source V)
     (D : Finset Query) (absent : ∀ p, ¬ src.Wins D p) (A : Place → Prop) :
     src.PrefixMask D A := by
   refine ⟨fun p win => (absent p win).elim,?_⟩
