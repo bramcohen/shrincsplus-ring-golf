@@ -105,3 +105,44 @@ RS-33 adds no `decValT` execution in the tracked closure. The seven new calls
 lie outside both reduced roots. The RS-43 and RS-44 regeneration edits are
 also outside those roots at bundle 2cb6ad174fc5acab1938b7bd9471c03c752ab2ff,
 so the direct time ledger assigns them zero. [Reach checks](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8296547380).
+
+The four Late22 replacements at fd9c27ff721fab7e5b86e1c5c6ff03b93525a128 and
+the literal versions both passed in their 13-module Linux closures. The
+four edited modules measured 118.40 to 97.01 s of serial wall time and
+117.84 to 96.37 s of process CPU time. Peak process RSS for the edited
+modules was 1,293,452 to 1,294,016 KiB. The largest positive CPU difference
+among the four was 0.74 s, so the planning ledger adds 1 estimated serial
+CPU second. The other prerequisite timings varied between the two runs.
+[Completed kernel-on pairs](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8296905120).
+
+The following measurements isolate data regeneration on arm64 macOS using
+Lean 4.33.1, one thread and BSD time. For a shared decoder, the regenerated
+total includes one compile of its module.
+
+| Data group | Measured literal CPU s | Measured regenerated CPU s | Estimated added serial CPU s |
+|---|---:|---:|---:|
+| LateWeighted Costs and Moments, 187 calls | 29.88 | 16.50 | 0 |
+| InteriorBandTicks, 75 calls | 28.31 | 11.95 | 0 |
+| LateWeightedShare, 50 recipe lists | 21.38 | 3.43 | 0 |
+| RS-58 Nat numerals and Params banks | 5.10 | 5.41 | 1 |
+| PairedLowProfile17/28B7/9, 837 calls | 4.35 | 4.82 | 1 |
+
+The RS-58 Params timing uses the layout repair merged at
+a3d2054b8cc674f88edcbda2550be2e799a9fddd. The preceding bundle's instance
+failed to parse with the pinned Lean. The repaired isolated module
+elaborated the original 132 encoded banks. The PairedLowProfile inputs
+were matched numerically against the aligned old literals. These pairs
+provide no schedule savings credit. The dependent proof builds and replay
+remain separate measurements.
+[LateWeighted Costs and Moments](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8296775772)
+[InteriorBandTicks and LateWeightedShare](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8296945511)
+[RS-58](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8296837161)
+[PairedLowProfile](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8296991119).
+
+RS-28 aggregation data-only pairs passed at 4a2c4889 on arm64 Linux.
+AggData0 measured 19.10 to 5.90 s wall and 18.86 to 5.89 s process CPU.
+AggData6 measured 16.36 to 6.41 s wall and 16.30 to 6.32 s process CPU.
+These probes omit only the final tab_ok theorem. The two measured data
+bodies carry zero added time at planning precision, and the full kernel
+proof and replay remain separate measurements.
+[Paired aggregation data](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8297001667).
