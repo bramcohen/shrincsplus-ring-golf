@@ -1,6 +1,8 @@
 import ReaderHT3InputTag2752
 import Uniform2752NonceMixedReached
 import Uniform2752NonceNormalizedStart
+import Uniform2752NonceOwnerActive
+import ReaderInstalledRead2752
 
 /-! Fit the exact public reads of the reached owner to the shifted focused hash. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
@@ -12,18 +14,21 @@ open Stores.OwnerOffer.Callback (Back)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (result)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry focusedEntry_spec)
-open Alias29.U2754.Images (Bank)
+open Alias29.U2754.Images (Bank request untouched)
+open Alias29.Images.Tree (seed128)
+open Alias29.Contest (extend)
 open Uniform2752.Digest (Place)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (shift)
 open Uniform2752.Reader.FocusedOwner (E focus)
-open Uniform2752.Reader.PM (quarter_book)
+open Uniform2752.Reader.PM (quarter_book mask)
 open Uniform2752.Reader.PaidCylinder (paidBase)
-open Uniform2752.Reader.QuarterShift (phiShift phiShift_off_quarter)
+open Uniform2752.Reader.QuarterShift (phiShift phiShift_off_quarter deepZeros)
 open Uniform2752.Reuse.Mask (layoutDeep)
 open Uniform2752.Reuse.Mask.LogRows (ownerCarry)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low DCell deepQuery deep_low cellVal)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+open Uniform2754.Menu.Transport.QueueSite (Loc)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
@@ -34,6 +39,8 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling.DirectColumn
   (SeedWords)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+  (request_low)
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
@@ -73,6 +80,42 @@ theorem focused_public_eq_of_fitted (a : Adversary SignerLog.sub.sizes) (Q : ℕ
       obtain ⟨_,_,_,_,_,_,_,r,attached,_,keep⟩ := fit
       exact (DirectGate.read attached keep (bank a Q)
         (show DirectGate.Fixed (r.menu src.menu src.hash) from fixed) pub.1).symm
+
+private theorem reference_on_deep {D : Finset Query} {coin : Draw}
+    (u : Snapshot D coin) (hb : Bank.book ⊆ D) (d : DCell) :
+    u.reference hb (deepQuery d) = u.posteriorOrdinary ⟨deepQuery d,hb (Bank.included rfl)⟩ := by
+  let q : ↥D := ⟨deepQuery d,hb (Bank.included rfl)⟩
+  have low : (deepQuery d).2.toNat % 256 = 231 := by
+    simp only [deepQuery,BitVec.toNat_ofNat]
+    change (cellVal d % 2^512) % 256 = 231
+    rw [Nat.mod_mod_of_dvd _ (by decide : 256 ∣ 2^512)]
+    exact deep_low d
+  have off : ∀ i, request (seed128 0) i ≠ q.val := by
+    intro i eq
+    have tag := request_low (seed128 0) i
+    change request (seed128 0) i = deepQuery d at eq
+    rw [eq,low] at tag
+    omega
+  change u.reference hb q.val = u.posteriorOrdinary q
+  rw [u.reference_eq_extend hb,extend,dif_pos q.property]
+  exact untouched (seed128 0) D (Snapshot.cover hb 0) u.raw u.posteriorOrdinary q off
+
+theorem shiftedZeros_eq_ordinary {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
+    (hb : Bank.book ⊆ D) (seed : SeedWords) {S : Loc → BitVec 256}
+    (sameSeed : ∀ l, form l = .seed → seed l = S l) (p : Place) :
+    deepZeros D seed u.posteriorOrdinary p = ordinaryZeros S (u.reference hb) p := by
+  let h := extend D ∅ (mask u.posteriorOrdinary)
+  have labels : U seed h = U S (u.reference hb) := by
+    refine (seed_congr seed S h sameSeed).trans (labels_eq S h _ ?_)
+    intro l _ _
+    let d : DCell := (l, operands (U S h) l)
+    have mem : deepQuery d ∈ D := hb (Bank.included rfl)
+    change h (deepQuery d) = u.reference hb (deepQuery d)
+    rw [show h (deepQuery d) = mask u.posteriorOrdinary ⟨deepQuery d,mem⟩ from
+      by simp only [h,extend,dif_pos mem], mask_deep_query]
+    exact (reference_on_deep u hb d).symm
+  unfold deepZeros ordinaryZeros
+  rw [show U seed (extend D ∅ (mask u.posteriorOrdinary)) = U S (u.reference hb) from labels]
 
 theorem ownerExitOne_of_fitted_offer (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
@@ -148,6 +191,7 @@ theorem ownerExitOne_of_fitted_observed_offer (a : Adversary SignerLog.sub.sizes
   exact ⟨n,atN.1⟩
 
 #print axioms focused_public_eq_of_fitted
+#print axioms shiftedZeros_eq_ordinary
 #print axioms ownerExitOne_of_fitted_offer
 #print axioms ownerExitOne_of_fitted_observed_offer
 
