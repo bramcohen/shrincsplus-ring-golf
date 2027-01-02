@@ -5,7 +5,7 @@ namespace Uniform2752.Reader.Prep.Measure.PrivateCoinBook
 
 open ShrincsGolf Finset
 open Alias29.U2752 (legacy2752 SignerLog)
-open Alias29.U2754.Images (RawTable unpackCoefficients)
+open Alias29.U2754.Images (RawTable install request unpackCoefficients)
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Bid Entry Panel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -17,7 +17,7 @@ open Short2755.Primary.RootGame.Alias29.External (Game)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables coinSample)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
-  (Pool Tickets rawMass raw_nn raw_one tickets_mean tickets_pos prodMean)
+  (Pool Tickets rawMass raw_nn raw_one tickets_mean tickets_pos prodMean source privateTape)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling.DirectColumn
   (SeedWords SaltWords)
 open scoped Classical BigOperators
@@ -188,6 +188,20 @@ theorem measured_source_mean (f : SeedFactory a Q input (coin a Q input) Supplie
   exact congrArg (fun p => (base _ (coin a Q input)).wt i * G i.1.1 i.2.2 i.2.1.1 p)
     (realign_decode a Q input f seed independent i)
 
+/-- The source law for the actual installed column and private signing coins. -/
+theorem installed_source_mean (σ : SecretKey → BitVec 128)
+    (sites : ∀ sk b, request (σ sk) b ∈ domain a Q)
+    (sk : SecretKey) (G : Tables (domain a Q) → Coins → ℚ) :
+    (∑ i : Source a Q input, (base _ (coin a Q input)).wt i *
+      G (install (σ sk) (domain a Q) (sites sk) i.1.1 i.2.2)
+        ((coinSample a).out i.2.1.1.1)) =
+      𝔼 t : Pool a (domain a Q) (Fin (decoded a Q input).N),
+        G (source a (domain a Q) _ σ sites sk t) (privateTape a (domain a Q) _ t) := by
+  let test (r : RawTable) (h : Tables (domain a Q)) (c : Ticket a) (_ : Payload) :=
+    G (install (σ sk) (domain a Q) (sites sk) r h) ((coinSample a).out c.1)
+  exact (early_slot_mean a Q input test).trans (installed_pool_mean a Q input test).symm
+
+#print axioms installed_source_mean
 #print axioms realign_decode
 #print axioms factory_ordinary_congr
 #print axioms installed_pool_mean
