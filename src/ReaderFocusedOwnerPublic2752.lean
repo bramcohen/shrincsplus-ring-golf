@@ -419,7 +419,7 @@ theorem posteriorWins_mem_shiftedKeep_of_trueReplies
     exact undo_trueReplies_endpoint u (bank a Q) _ words 3 0 (by decide) (by decide) i j
   · intro l i j
     exact undo_trueReplies_endpoint u (bank a Q) _ words (layerNumber l).val (treeNumber p l)
-      (layerNumber l).isLt (bound l) i j
+      ((layerNumber l).isLt.trans (by decide)) (bound l) i j
 
 #print axioms focused_public_eq_of_fitted
 #print axioms shiftedZeros_eq_ordinary
