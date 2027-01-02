@@ -2908,3 +2908,8 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[pack_syntax_2752]
+note = "PackSyntax2752.md"
+line_count = 30
+sha256 = "611be9c0c682ba7c4b37e9ae81a35f45f79dbef1c2d9e8fbf8036473b8e399a7"

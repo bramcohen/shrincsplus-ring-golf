@@ -13,6 +13,7 @@ from collections import Counter
 from pathlib import Path
 
 LEAN_KEYWORDS = frozenset({
+    'GL', 'bif', 'mut', 'to',  # Short parser tokens in the pinned environment.
     'import', 'module', 'prelude', 'private', 'protected', 'noncomputable', 'unsafe',
     'partial', 'meta', 'mutual', 'end', 'section', 'namespace', 'open', 'export',
     'universe', 'universes', 'variable', 'variables', 'attribute', 'local', 'scoped',
@@ -323,6 +324,45 @@ SAFE_BINOP = frozenset({
 })
 
 
+# Lean 4.33.1, Parser.getTokenTable after importing Mathlib and ShrincsGolf.
+# Keep a separator if tightening could extend an operator, e.g. ≤ + if
+# starts with the signed comparison token ≤i. Include prefixes of longer
+# notations whose final bracket may itself lose a preceding space.
+TOKEN_CONTINUATIONS = {
+    '≤': 'imsᵐᵥᶠ₀₁',
+    '=': 'ᵐᵥᶠₐₛ',
+    '→': '[gorᴬᴸᵃᵈᵐ₀₁ₐₑₒₗₘₙₚₛₜ𝒄',
+    '∧': 'ₑ',
+    '+': 'ᵥ',
+    '++': 'ₛ',
+    '*': 'ᵖ',
+    ':': 'ₐₛ',
+    ':=': 'ₐₛ',
+    '::': 'ₛₘᵥᵣ',
+}
+TOKEN_SUFFIXES = {'Category*', 'Sort*', 'Type*', 'ℕ+', 'ℝ*'}
+
+
+def would_join_token(left: str, right: str, following: str = '') -> bool:
+    if not left or not right:
+        return False
+    if right[0] in TOKEN_CONTINUATIONS.get(left, ''):
+        return True
+    if left == '=' and right in ('o', 'O', 'Θ'):
+        return following == '['
+    if left == '→':
+        if right.startswith(('Co', 'CO', 'bᵢ', 'qᵢ')):
+            return True
+        if right in ('b', 'q'):
+            return following == 'ᵢ'
+        if right in ('L', 'SL') and following in ('⋆', 'ₚ'):
+            return True
+        return right in ('A', 'L', 'SL', 'SWOT', 'WOT') and following == '['
+    if left == '[' and right.startswith(('MOD', 'PMOD', 'SMOD', 'ZMOD')):
+        return True
+    return right in ('*', '+') and left + right in TOKEN_SUFFIXES
+
+
 def minify_source(
     src: str,
     rename_map: dict[str, str],
@@ -382,6 +422,10 @@ def minify_source(
                 if k == 'ws':
                     prev_k, prev_t = tight[-1] if tight else (None, '')
                     next_k, next_t = collapsed[idx + 1] if idx + 1 < len(collapsed) else (None, '')
+                    following = collapsed[idx + 2][1] if idx + 2 < len(collapsed) else ''
+                    if would_join_token(prev_t, next_t, following):
+                        tight.append((k, t))
+                        continue
                     if prev_k in ('ident', 'num') and next_k in ('ident', 'num'):
                         tight.append((k, t))
                         continue
@@ -420,7 +464,12 @@ def minify_source(
         if len(block) <= 1:
             for ind, txt in block:
                 out_lines.append(' ' * ind + txt)
-        elif has_bullet:
+        elif has_bullet or any(
+            '{' in txt and txt.count('{') > txt.count('}') and ':=' in txt
+            for _, txt in block
+        ):
+            # In a multiline record, following fields may line up with
+            # the first field after "{ " or "with ". Keep relative columns.
             min_nz = min((ind for ind, _ in block if ind > 0), default=0)
             shift = max(0, min_nz - 1)
             for ind, txt in block:
