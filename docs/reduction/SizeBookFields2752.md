@@ -63,3 +63,30 @@ The net raw saving is 170,792 B. Running tools/build.py --check-imports
 on Uniform2752LargeFirstBooks and Uniform2752SweepSelectionCert
 reported 3,323 modules, 110 external imports, zero unresolved imports
 and zero excluded-table references. Full elaboration is still open.
+
+## Paired staging experiment
+
+The separate book encoding by neon-2 at
+`c49b01e21d4a2e9f43ee329d2cab34458030e72d` uses runs of duplicate
+rows and small differences. To compare on one base, pass
+`--paired DIR` to the same script to generate CheckPairedBooks2752.
+The original `--pilot DIR` also generates CheckRatioArray2752.
+Build both with tools/build.py. Both passed on Lean 4.33.1.
+The former uses that commit's decoder and compressed strings for
+the book checks. The latter checks the full ordered list obtained
+by projecting all six fields from the newly constructed array.
+
+With both revisions available, `--stage NEW_DIR` writes the 17
+books, their helper and the new ratio module to an absent path.
+The script checks that all original book sources agree across the
+two bases and the proof suffix starting at ratios_ok is unchanged.
+The emitted ratio module was also compared with the output of the
+modified generator in the integration draft using cmp. They match.
+
+Measured by summing UTF-8 source lengths across these 19 files,
+the paired staging tree weighs 46,845 B against 231,249 B, saving
+184,404 B. This replaces the earlier estimate for this combination.
+The new ratio module weighs 4,678 B versus 25,322 B at the paired
+revision, saving an additional 20,644 B relative to that version.
+The two book encodings are alternatives. No packed savings are
+credited. Full consumer builds and generator integration remain open.

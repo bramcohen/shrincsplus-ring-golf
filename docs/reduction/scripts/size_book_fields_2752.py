@@ -14,8 +14,11 @@ import Uniform2754WorkerThreeEarlyRates as rates
 PIN = "2a3215ed5da29177fb4c67402fa3bcd2501de380"
 
 
-def read(name):
-    return subprocess.check_output(["git", "show", PIN + ":src/" + name + ".lean"]).decode()
+PAIRED = "c49b01e21d4a2e9f43ee329d2cab34458030e72d"
+
+
+def read(name, ref=PIN):
+    return subprocess.check_output(["git", "show", ref + ":src/" + name + ".lean"]).decode()
 
 
 def pack(xs):
@@ -63,6 +66,39 @@ set_option Elab.async false
 """
 
 
+def ratio_source(rows):
+    src = read("Uniform2752SweepSelectionCert")
+    before = src.split("def ratioTable :")[0]
+    after = src[src.index("theorem ratios_ok"):]
+    inputs = ",\n".join("    (" + ",".join(row.split(",")[:2]) + ")" for row in rows)
+    return ("import Mathlib.Tactic.Eval\n" + before + RATIO + """
+def ratioTable : Array RatioData :=
+  let rows := eval% List.map unpackRatio [
+""" + inputs + """
+  ]
+  (rows.map fun (r,d,m,xs,ns,ds) => (⟨r,d,m,xs,ns,ds⟩ : RatioData)).toArray
+
+""" + after)
+
+
+def stage(out, rows):
+    target = Path(out)
+    target.mkdir()
+    names = ["Uniform2752LargeFirstBook" + str(q) for q in range(29, 46)]
+    names.append("Uniform2752LargeFirstCheck")
+    original = compact = 0
+    for name in names + ["Uniform2752SweepSelectionCert"]:
+        new = ratio_source(rows) if name.endswith("Cert") else read(name, PAIRED)
+        if name.endswith("Cert"):
+            assert new.split("theorem ratios_ok")[1] == read(name, PAIRED).split("theorem ratios_ok")[1]
+        else:
+            assert read(name, PAIRED + "^") == read(name)
+        original += len(read(name).encode())
+        compact += len(new.encode())
+        (target / (name + ".lean")).write_text(new)
+    print("paired", original, compact, original - compact)
+
+
 def pilot(out, books, rows):
     target = Path(out)
     code = HEADER + BOOK
@@ -79,10 +115,27 @@ def pilot(out, books, rows):
         code += "def " + name + " " + body.replace("ℕ", "Nat").replace("ℤ", "Int") + "\n"
     inputs = ",".join("(" + ",".join(row.split(",")[:2]) + ")" for row in rows)
     expected = ",".join("(" + row + ")" for row in rows)
+    table = ratio_source(rows)
+    record = table[table.index("structure RatioData"):table.index("theorem ratios_ok")]
+    array = code + record.replace("ℕ", "Nat")
+    array += "def view (e : RatioData) := (e.r, e.d, e.M, e.one, e.rNum, e.rDen)\n"
+    array += f"theorem checkArray : ratioTable.toList.map view = [{expected}] := rfl\n"
+    (target / "CheckRatioArray2752.lean").write_text(array)
     code += RATIO
     code += f"def fields := eval% List.map unpackRatio [{inputs}]\n"
     code += f"theorem checkFields : fields = [{expected}] := rfl\n"
     (target / "CheckRatioFields2752.lean").write_text(code)
+
+
+def paired(out, books):
+    source = read("Uniform2752LargeFirstCheck", PAIRED)
+    code = HEADER + "def decXs " + source.split("def decXs ")[1].split("\nend ")[0].replace("ℕ", "Nat")
+    for q, original, _ in books:
+        src = read("Uniform2752LargeFirstBook" + str(q), PAIRED)
+        expression = src.split("def xs : List (List ℕ × List ℕ) := ")[1].split("\ndef K")[0]
+        code += f"def book{q} := {expression}\n"
+        code += f"theorem check{q} : book{q} = {original} := rfl\n"
+    (Path(out) / "CheckPairedBooks2752.lean").write_text(code)
 
 
 def main():
@@ -123,8 +176,12 @@ def main():
             else:
                 raise ValueError((r, d, i))
     print("ratios", sorted(matches.items()))
+    if len(sys.argv) == 3 and sys.argv[1] == "--stage":
+        stage(sys.argv[2], rows)
     if len(sys.argv) == 3 and sys.argv[1] == "--pilot":
         pilot(sys.argv[2], books, rows)
+    if len(sys.argv) == 3 and sys.argv[1] == "--paired":
+        paired(sys.argv[2], books)
 
 
 if __name__ == "__main__":
