@@ -1,14 +1,86 @@
+import Uniform2752InteriorBandEndsProfile
+import Uniform2752InteriorBandSmallEnds
 import Uniform2752InteriorBandArcWalk
-import Uniform2752InteriorBandProfileCol
 
-/-! Decode the five fields used by the minimal-set recurrence.
-A right endpoint comes from the final arc and the left endpoint
-from the first. The empty suffix remembers the previous age. -/
 namespace Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Profile
 open Finset Direct
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
+
+
+theorem ends {S : Finset Arc} (valid : S ⊆ arcs) :
+    Small.eta ((Ico (0:ℤ) 512).filter fun z => z.toNat / 4 ∉ covered S) =
+      (if tag far S = 0 then 1 else 0) + (if tag near S = 0 then 1 else 0) := by
+  have l : 0 ∈ covered S ↔ ∃ x ∈ S, far x := by
+    rw [covered,mem_biUnion]
+    refine exists_congr fun x => and_congr_right fun hx => ?_
+    obtain ⟨a,_,lt⟩ := edge x (valid hx)
+    rw [cells,mem_Ico,a]
+    omega
+  have r : 127 ∈ covered S ↔ ∃ x ∈ S, near x := by
+    rw [covered,mem_biUnion]
+    refine exists_congr fun x => and_congr_right fun hx => ?_
+    obtain ⟨_,a,lt⟩ := edge x (valid hx)
+    have up : hi x ≤ 128 := min_le_left _ _
+    rw [cells,mem_Ico,a]
+    omega
+  norm_num [Small.eta,zero,l,r,show (511:ℤ).toNat / 4 = 127 by decide]
+
+theorem kept (f : Arc → Prop) (side : f = far ∨ f = near) (S : Finset Arc) :
+    tag f (retained S) = tag f S := by
+  have eq : (retained S).filter f = S.filter f := by
+    ext x
+    simp only [retained,mem_filter]
+    refine ⟨fun h => ⟨h.1.1,h.2⟩,fun h => ⟨⟨h.1,?_⟩,h.2⟩⟩
+    intro hi
+    rcases side with rfl|rfl
+    · exact hi.2.1.ne' h.2
+    exact hi.2.2.ne h.2
+  rw [tag,eq,tag]
+
+def early (S : Finset Arc) : Fin 3 := S.inf fun x => ⟨min 2 x.1.val, by omega⟩
+
+def col (S : Finset Arc) := 7 * (early S).val + tag near S
+
+theorem early_iff (S : Finset Arc) (j : Fin 3) :
+    j ≤ early S ↔ ∀ x ∈ S, j.val ≤ x.1.val := by
+  rw [early,Finset.le_inf_iff]
+  refine forall_congr' fun x => forall_congr' fun _ => ?_
+  change j.val ≤ min 2 x.1.val ↔ _
+  omega
+
+theorem early_kept (S : Finset Arc) : early (retained S) = early S := by
+  apply le_antisymm
+  · rw [early_iff]
+    intro x hx
+    by_cases h : interior x
+    · have := h.1
+      omega
+    exact (early_iff _ _).mp le_rfl x (mem_filter.mpr ⟨hx,h⟩)
+  rw [early_iff]
+  exact fun x hx => (early_iff S _).mp le_rfl x (mem_filter.mp hx).1
+
+theorem col_kept (S : Finset Arc) : col (retained S) = col S := by
+  rw [col,early_kept,kept near (Or.inr rfl),col]
+
+theorem col_erase (S E : Finset Arc) (inside : ∀ x ∈ E, interior x) :
+    col (S \ E) = col S := by
+  rw [← col_kept (S \ E),preserve S inside,col_kept]
+
+theorem tag_bound {S : Finset Arc} (m : Minimal S) (valid : S ⊆ arcs) :
+    tag near S < 7 := by
+  by_cases h : ∃ x ∈ S, near x
+  · obtain ⟨x,hx,a⟩ := h
+    rw [present m valid (Or.inr rfl) hx a]
+    omega
+  rw [(zero _ _).mpr h]
+  decide
+
+theorem col_bound {S : Finset Arc} (m : Minimal S) (valid : S ⊆ arcs) : col S < 21 := by
+  unfold col
+  have := tag_bound m valid
+  omega
 
 structure Key where
   m : ℕ
@@ -75,6 +147,5 @@ theorem read_eq (xs : List Arc) (r k : ℕ) (valid : ∀ x ∈ xs, x ∈ arcs)
     simp only [push,gapWalk,List.length_cons,if_neg lt.ne,noLeft,zero_add,
       (edge x hx).1,(edge x hx).2.1,add_comm]
 
-#print axioms read_eq
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Profile

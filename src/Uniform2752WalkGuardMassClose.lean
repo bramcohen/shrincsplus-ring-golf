@@ -1,18 +1,40 @@
+import Uniform2752WalkGuardFit
+import Uniform2752WalkGuardRowEnough
+import Uniform2752WalkGuardAgeBounds
+import Uniform2752WalkGuardReindex
 import Uniform2752WalkGuardLiveReject
 import Uniform2752WalkGuardOutLowAll
 import Uniform2752WalkGuardSpillAll
 import Uniform2752WalkGuardUpSum
-import Uniform2752WalkGuardTestMass
 
-/-! Statement and proofs; built by the lead before landing.
-
-WalkGuard, §4.2 of the note Uniform2754WorkerThreeWalkGuard: the step bound
-`M_{j+1} ≤ M_j + 2^80` (`mass_next_all`) and the induction that closes the mass below `2^192`
-(`mass_all`, `tests_all`), with no assumption on the weights above column 9. The fee guard of
-every row comes from `enough_of_mass`; the columns above 9 spill all of inequality (2)
-(`spill_all`) and feed no fee row (`out_low'`), and `lowSum' + highSum' ≤ 2^500` at every column. -/
 namespace WarmCore.Intake.Light
 open Finset Token
+
+
+theorem enough_of_mass (s : Setup) (j : Nat) (hq : s.q ≤ 28) (hu : s.u = 16 ∨ s.u = 32 ∨ s.u = 64)
+    (hm : mass s j < 2 ^ 192) (hcube : ∀ k, k ≤ 28 → CubeAt (s.stage j) k) :
+    ∀ o ∈ rowsAt s.q, o.1 ≤ 9 →
+      Flow.enough (Flow.sample (s.state j) s.q (Setup.age s.u j).1 (Setup.age s.u j).2)
+        (bounds (s.stage j)) o.1 o.2.1 o.2.2.1 o.2.2.2.1 o.2.2.2.2 = true := by
+  intro o ho h9
+  obtain ⟨ha, ha2, hb⟩ := age_bounds s.u j hu
+  simp only [rowsAt, Finset.mem_filter, Finset.mem_product, Finset.mem_range] at ho
+  exact row_enough s j _ _ (s.stage j) hq ha ha2 hb hm hcube o.1 o.2.1 o.2.2.1 o.2.2.2.1
+    o.2.2.2.2 h9 (by omega) (by omega) (by omega)
+
+theorem test_of_mass (s : Setup) (j : Nat) (hq : s.q ≤ 28) (hu : s.u = 16 ∨ s.u = 32 ∨ s.u = 64)
+    (hm : mass s j < 2 ^ 192) (hcube : ∀ k, k ≤ 28 → CubeAt (s.stage j) k) :
+    s.test j = true := by
+  obtain ⟨ha, ha2, hb⟩ := age_bounds s.u j hu
+  unfold Setup.test guards
+  simp only [List.all_eq_true, List.mem_range, Bool.and_eq_true, Bool.or_eq_true,
+    decide_eq_true_eq]
+  intro l hl i hi g hg F hF G hG
+  refine ⟨fit_of_mass s j l i g F G _ _ hq (by omega) (by omega) (by omega) ha ha2 hb hm, ?_⟩
+  by_cases h9 : 9 < l
+  · exact Or.inl h9
+  · exact Or.inr (row_enough s j _ _ (s.stage j) hq ha ha2 hb hm hcube l i g F G (by omega)
+      (by omega) (by omega) (by omega))
 
 theorem low_high_le (A : WarmCore.Cube) (q k : Nat) (hq : q ≤ 28) (hk : k ≤ 28)
     (hcube : CubeAt A k) : lowSum' A q k + highSum' A q k ≤ 2 ^ 500 := by
@@ -120,8 +142,4 @@ theorem tests_all (s : Setup) (hq : s.q ≤ 28) (hu : s.u = 16 ∨ s.u = 32 ∨ 
     omega
   exact test_of_mass s j hq hu hm (hcube j hj)
 
-#print axioms low_high_le
-#print axioms mass_next_all
-#print axioms mass_all
-#print axioms tests_all
 end WarmCore.Intake.Light

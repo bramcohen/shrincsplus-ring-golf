@@ -1,17 +1,44 @@
-import Uniform2752WalkGuardHTerm
+import Uniform2752WalkGuardFeed
 import Uniform2752WalkGuardCube16B1
 import Uniform2752WalkGuardSample
 
-/-! Statement and proofs; built by the lead before landing.
-
-WalkGuard, §3.2 of the note Uniform2754WorkerThreeWalkGuard: everything one input row
-`(k,i,g₀,F,G₀)` contributes at a fixed entrant count `n`. With `S_t` the feed multipliers summed
-over `h`, the sample value `s_t = Flow.sample … (n-t)` (independent of `h`) and the packet bound
-`β_t = Packet.bound (A (k+n) n t) (k+n)`,
-`∑_{t ≤ n} S_t s_t β_t ≤ wsum · C(q-k-i, n) 4^n · packetSum A k n + ∑_{t ≤ n} S_t β_t`
-(`input_term`): the exact term of (4) before the sum over `n`, plus one multiplier per ceiling. -/
 namespace WarmCore.Intake.Light
 open Polynomial Token
+
+
+theorem mult_sum_le (G0 g0 t : Nat) :
+    accumulate (fun h => comb G0 h * 4 ^ h * (comb (g0 - G0) (t - h) * 2 ^ (t - h)))
+        (min t 1 + 1) ≤
+      ((1 + 4 * X : ℕ[X]) ^ G0 * (1 + 2 * X) ^ (g0 - G0)).coeff t := by
+  rw [coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, acc_eq]
+  have hsub : Finset.range (min t 1 + 1) ⊆ Finset.range (t + 1) :=
+    fun x hx => Finset.mem_range.mpr (by have := Finset.mem_range.mp hx; omega)
+  refine Nat.le_trans ?_ (Finset.sum_le_sum_of_subset hsub)
+  apply Nat.le_of_eq
+  apply Finset.sum_congr rfl
+  intro h _
+  simp only [coeff_four_pow, coeff_two_pow, comb_eq]
+
+theorem hsum_le (W : Occupancy) (q a b k i g0 F G0 n : Nat) (hG : G0 ≤ g0) (hb : b ≤ 4 * a)
+    (hp : k + i + g0 ≤ q) :
+    ∑ t ∈ Finset.range (n + 1),
+        accumulate (fun h => comb G0 h * 4 ^ h * (comb (g0 - G0) (t - h) * 2 ^ (t - h)))
+          (min t 1 + 1) * (foldPoly W q a b k i g0 F G0).coeff (n - t) ≤
+      wsum W q k i g0 F G0 * (a ^ (q - (k + i + g0)) * ((q - (k + i)).choose n * 4 ^ n)) := by
+  refine Nat.le_trans ?_ (fold_dom W q a b k i g0 F G0 n hG hb hp)
+  rw [coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  exact Finset.sum_le_sum (fun t _ => Nat.mul_le_mul_right _ (mult_sum_le G0 g0 t))
+
+theorem hterm_le (W : Occupancy) (q a b k i g0 F G0 n t : Nat) (hG : G0 ≤ g0) (hb : b ≤ 4 * a)
+    (hp : k + i + g0 ≤ q) (ht : t ≤ n) :
+    accumulate (fun h => comb G0 h * 4 ^ h * (comb (g0 - G0) (t - h) * 2 ^ (t - h)))
+          (min t 1 + 1) * (foldPoly W q a b k i g0 F G0).coeff (n - t) ≤
+      wsum W q k i g0 F G0 * (a ^ (q - (k + i + g0)) * ((q - (k + i)).choose n * 4 ^ n)) := by
+  refine Nat.le_trans ?_ (hsum_le W q a b k i g0 F G0 n hG hb hp)
+  exact Finset.single_le_sum (f := fun t => accumulate
+      (fun h => comb G0 h * 4 ^ h * (comb (g0 - G0) (t - h) * 2 ^ (t - h)))
+        (min t 1 + 1) * (foldPoly W q a b k i g0 F G0).coeff (n - t))
+    (fun _ _ => Nat.zero_le _) (Finset.mem_range.mpr (by omega))
 
 theorem input_term (W : Occupancy) (A : WarmCore.Cube) (q a b k i g0 F G0 n : Nat)
     (ha : 1 ≤ a) (hG : G0 ≤ g0) (hb : b ≤ 4 * a) (hp : k + i + g0 ≤ q)
@@ -58,5 +85,4 @@ theorem input_term (W : Occupancy) (A : WarmCore.Cube) (q a b k i g0 F G0 n : Na
   calc S * s * β ≤ (w * X + S) * β := Nat.mul_le_mul_right _ h4
     _ = w * X * β + S * β := Nat.add_mul _ _ _
 
-#print axioms input_term
 end WarmCore.Intake.Light

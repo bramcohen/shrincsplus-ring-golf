@@ -1,4 +1,4 @@
-import HeavyStreamResume2752
+import HeavyStreamPair2752
 import HeavySharedRun2752
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix
@@ -6,9 +6,35 @@ open Finset
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
-set_option maxHeartbeats 1300000
 
 namespace ClosePool.Stream
+
+set_option maxHeartbeats 1300000
+
+def resume (r : Row) (cut T : ℕ) (a : Snapshot) : ℕ → Snapshot
+  | 0 => a
+  | 1 => tick r cut T a
+  | d+2 =>
+    if (T+d)%4 = 2 ∧ T+d < r.last then
+      pair r (T+d) cut (resume r cut T a d)
+    else tick r cut (T+d+1) (resume r cut T a (d+1))
+
+theorem resume_eq (r : Row) (cut T d : ℕ) {a : Snapshot} (h : a = run r cut T) :
+    resume r cut T a d = run r cut (T+d) := by
+  subst a
+  induction d using Nat.strongRecOn with
+  | ind d ih =>
+    match d with
+    | 0 => rfl
+    | 1 => rfl
+    | d+2 =>
+      rw [resume]
+      split
+      · rename_i e
+        rw [pair_eq _ _ _ _ e.1 e.2,ih d (by omega)]
+        rfl
+      rw [ih (d+1) (by omega)]
+      rfl
 
 theorem same_step {r s : Row} {t : ℕ} (h : Shared.Sync r s t) (cut : ℕ) (a : Snapshot) :
     tick r cut t a = tick s cut t a := by
@@ -29,9 +55,6 @@ theorem same_run {r s : Row} {T : ℕ} (cut : ℕ) (width : r.width = s.width)
       rw [run,run s,ih (by omega),same_step h]
   exact go T le_rfl
 
-
-#print axioms same_step
-#print axioms same_run
 end ClosePool.Stream
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

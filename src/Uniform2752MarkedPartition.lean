@@ -1,7 +1,6 @@
-import Uniform2752MarkedSurvivors
+import Uniform2752MarkedLabels
 
 set_option autoImplicit false
-set_option maxRecDepth 12000
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand
 open Finset Contacts Paths Batch
@@ -10,6 +9,25 @@ open scoped Classical
 noncomputable section
 
 variable {q : ℕ}
+
+set_option maxRecDepth 12000
+
+def survivors (k : Fin 3) (a : Bucket q) (r : Ticket) (b : Fin 9) :=
+  (centers k a r b 4).card
+
+def departures (k : Fin 3) (a : Bucket q) (r : Ticket) (b : Fin 9) :=
+  ∑ i ∈ range 4, (centers k a r b i \ centers k a r b (i+1)).card
+
+theorem exit_balance (k : Fin 3) (a : Bucket q) (r : Ticket) (b : Fin 9) :
+    entering (physical k q) a r b + arrivals (physical k q) a r b =
+      survivors k a r b + departures k a r b := by
+  rw [entering_eq,arrivals_eq]
+  exact flow (centers k a r b) (central_run _ _ _) 4 le_rfl
+
+theorem adjusted_eq (k : Fin 3) (a : Bucket q) (r : Ticket) (b : Fin 9) :
+    adjusted k a r b (survivors k a r b) = departures k a r b -
+      (if k.val = 0 ∧ b.val = 0 then 2 else 0) := by
+  rw [adjusted,exit_balance,Nat.add_sub_cancel_left]
 
 def retained (k : Fin 3) (sweep : Bool) (a : Bucket q) (r : Ticket) : Prop :=
   if sweep then sweepAllowed (physical k q) a r else allowed (physical k q) a r
@@ -52,6 +70,5 @@ theorem capped_middle (k : Fin 3) (extra : Bool) {w t : ℚ} (hw : 0 ≤ w)
   rw [date_partition k extra,mul_sum]
   exact (sum_le_sum localCap).trans budget
 
-#print axioms capped_middle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

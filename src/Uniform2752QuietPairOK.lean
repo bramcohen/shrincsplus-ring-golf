@@ -1,27 +1,58 @@
-import Uniform2752QuietUnion
+import Uniform2752QuietModes
 import Uniform2752QuietPair
 import Uniform2752QuietBound
 import Uniform2752QuietAllSlots
-
-/-! Statement and proofs; built by the lead before landing.
-
-New module (no old counterpart): the coupled pair of a valid witness satisfies `PairOK` at the pair rows.
-Statement first. For `A B : Fin 4 → Prefix4 k → Finset (Core k)`, `m : Fin 4` and `CoupledPair4 k z 11 (A m) (B m)`:
-`pairOK_coupled`: `PairOK (routeOf k) c A B (fun _ => 2^40) (fun _ => 39/40 * (width k - 1) * 2^44) (fun _ => 0) (fun _ => 1/2048) (fun _ => 0)
-  (fun _ => 5/9984) m` at the guard site `c = (fromRoute (coreWord k z)).site 44`.
-The slices of `A m` are pairwise disjoint (`coupled_disjoint`), the second members have `Bounds` at `(0, 1/2048)` and card at most `2^40`
-(`pair_row_snd`, the sparse card bound of `prefix_row`), and the union of the first members has the quiet row `(0, 5/9984)` with its
-card bound (`coupled_union_quiet`, `quietHistoryCard_eleven_proved`).
-The hypotheses are jointly satisfiable (a single off-root helper pair). -/
 
 namespace Uniform2754.ChainDetailed.Product
 open Finset Short2755.Primary.RootGame Short2755.Primary.RootGame.Alias29
 open Reentry Contacts Paths PhysicalRanks
 open scoped Classical BigOperators NNRat
 set_option autoImplicit false
+noncomputable section
+
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 8000
-noncomputable section
+
+theorem coupled_disjoint (k : Fin 3) (z : Reentry.Core k)
+    (A B : Reentry.Prefix4 k → Finset (Reentry.Core k)) (hC : CoupledPair4 k z 11 A B) :
+    Set.PairwiseDisjoint (↑(univ : Finset (Reentry.Prefix4 k))) A := by
+  intro p₁ _ p₂ _ hne
+  refine Finset.disjoint_left.mpr fun x hx₁ hx₂ => hne ?_
+  have e₁ := (hC.2 p₁).2.2.2.1 x hx₁
+  have e₂ := (hC.2 p₂).2.2.2.1 x hx₂
+  exact Prod.ext (e₁.1.symm.trans e₂.1) (e₁.2.1.symm.trans e₂.2.1)
+
+theorem coupled_union_card (k : Fin 3) (z : Reentry.Core k)
+    (A B : Reentry.Prefix4 k → Finset (Reentry.Core k)) (hC : CoupledPair4 k z 11 A B) :
+    (univ.biUnion A).card = ∑ p₄ : Reentry.Prefix4 k, (A p₄).card :=
+  card_biUnion (coupled_disjoint k z A B hC)
+
+theorem coupled_union_quiet (k : Fin 3) (z : Reentry.Core k)
+    (A B : Reentry.Prefix4 k → Finset (Reentry.Core k)) (hC : CoupledPair4 k z 11 A B) :
+    QuietHistory k z 11 (univ.biUnion A) := by
+  obtain ⟨p₀, hpA, _⟩ := hC.1
+  have hU_ne : (univ.biUnion A).Nonempty := by
+    obtain ⟨x₀, hx₀⟩ := hpA
+    exact ⟨x₀, mem_biUnion.mpr ⟨p₀, mem_univ p₀, hx₀⟩⟩
+  refine ⟨hU_ne, Reentry.injectionSparse (Reentry.routeOf k) ?_, ?_⟩
+  · intro x _ y _ hfst hdir
+    exact (Reentry.canonical k).2 x y hfst hdir
+  · intro x hx
+    obtain ⟨p₄, _, hxp⟩ := mem_biUnion.mp hx
+    have hx_prop := (hC.2 p₄).2.2.2.1 x hxp
+    have hp_ne : p₄.1 ≠ z.1 := by
+      intro heq
+      rw [((hC.2 p₄).1 heq).1] at hxp
+      exact notMem_empty x hxp
+    exact ⟨hx_prop.1.trans_ne hp_ne, hx_prop.2.2.1, hx_prop.2.2.2⟩
+
+theorem coupled_union_row (k : Fin 3) (z : Reentry.Core k)
+    (A B : Reentry.Prefix4 k → Finset (Reentry.Core k)) (hC : CoupledPair4 k z 11 A B) :
+    Bounds ((fromRoute (Reentry.coreWord k z)).site 44)
+      (distribution (Reentry.routeOf k) (univ.biUnion A)
+        (39 / 40 * ((Event.width k - 1 : ℕ) : ℚ) * 2 ^ 44) ((fromRoute (Reentry.coreWord k z)).site 44))
+      0 (5 / 9984) :=
+  quiet_row k z _ (coupled_union_quiet k z A B hC)
 
 theorem sparse_card_le (k : Fin 3) (S : Finset (Reentry.Core k))
     (hs : Reentry.Sparse (Reentry.routeOf k) (Reentry.blank : Reentry.Core k → Unit) S 4 ((2 : ℚ) ^ 40)) :
@@ -48,7 +79,5 @@ theorem pairOK_coupled (k : Fin 3) (z : Reentry.Core k)
   · exact fun p => pair_row_snd k z (A m) (B m) hC p
   · exact coupled_union_row k z (A m) (B m) hC
 
-#print axioms sparse_card_le
-#print axioms pairOK_coupled
 end
 end Uniform2754.ChainDetailed.Product

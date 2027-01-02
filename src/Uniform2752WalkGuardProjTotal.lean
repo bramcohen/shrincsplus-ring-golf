@@ -1,17 +1,45 @@
-import Uniform2752WalkGuardTopSum
+import Uniform2752WalkGuardSums
+import Uniform2752WalkGuardCube16B1
 import Uniform2752WalkGuardShare
 import Uniform2752WalkGuardReindex
 
-/-! Statement and proofs; built by the lead before landing.
-
-WalkGuard, §4.2 of the note Uniform2754WorkerThreeWalkGuard: the old entries are projected to the
-later columns by `projection`. Summed over all targets `j`, one source column `l` of weight `w l`
-contributes at most `w l · 2^500`: the targets add up to `packetSum V l n` through `top_sum_le`, the
-splitting of the `n = h + y` degrees is bounded by `share_sum_le`, and the sum over `n` is
-inequality (2) at `l` (`proj_col`). Hence `proj_total`:
-`∑_{j ≤ q} projection q 26 V w j ≤ (∑_{l ≤ q} w l) · 2^500`. -/
 namespace WarmCore.Intake.Light
 open Finset Token
+
+
+theorem peakN_le (f : Nat → Nat) (m : Nat) : peakN f m ≤ ∑ t ∈ range m, f t := by
+  induction m with
+  | zero => simp [peakN]
+  | succ m ih =>
+    rw [peakN, Finset.sum_range_succ]
+    exact Nat.max_le.mpr ⟨Nat.le_trans ih (Nat.le_add_right _ _), Nat.le_add_left _ _⟩
+
+theorem bound_eq_sum (v L : Nat) :
+    WarmCore.Packet.bound v L =
+      ∑ j ∈ range (L + 1), (amount v (2 * j) + (if j = L then 0 else amount v (2 * j + 1))) := by
+  unfold WarmCore.Packet.bound WarmCore.Packet.entries
+  simp only [acc_eq, one_pow, mul_one]
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro j _
+  by_cases hj : j = L
+  · simp [hj]
+  · simp [hj]
+
+theorem top_sum_le (D : WarmCore.Cube) (l n : Nat) :
+    ∑ j ∈ range (l + n + 1), top D l n j ≤ packetSum D l n := by
+  have h1 : ∀ j, top D l n j ≤ ∑ t ∈ range (n + 1),
+      (amount (D (l + n) n t) (2 * j) +
+        (if j = l + n then 0 else amount (D (l + n) n t) (2 * j + 1))) := fun j =>
+    peakN_le _ _
+  refine Nat.le_trans (Finset.sum_le_sum (fun j _ => h1 j)) ?_
+  rw [Finset.sum_comm]
+  unfold packetSum
+  rw [acc_eq]
+  apply Nat.le_of_eq
+  apply Finset.sum_congr rfl
+  intro t _
+  rw [bound_eq_sum]
 
 theorem addN_eq (f : Nat → Nat) (n : Nat) : addN f n = ∑ i ∈ range n, f i := by
   induction n with
@@ -118,6 +146,4 @@ theorem proj_total (q : Nat) (V : WarmCore.Cube) (w : Nat → Nat) (hq : q ≤ 2
   have hl' := Finset.mem_range.mp hl
   exact proj_col q l (w l) (by omega) hq V (hcube l (by omega))
 
-#print axioms proj_col
-#print axioms proj_total
 end WarmCore.Intake.Light
