@@ -43,3 +43,44 @@ half-step does contain T pairs. For example C = 1, xs =
 [0,1], ys = [1,0], equality as predicate and T = 1 give
 no match in the old square and a match after drawing the
 second left item. The hypothesis cannot be removed.
+
+## Lift the old-square comparison through the priced HT tree
+
+At a widened join, restrict its child tape to the earlier
+ranks of each of its two sides. The lists from Salt.left
+and Salt.right on that restriction are the corresponding
+widened lists truncated to the old width: evaluate each
+list at an index below the old width and use Fin.castLE to
+read the same tape value. In particular their match predicate
+uses the same residue values at every retained rank.
+
+Define the restriction of a widened ResTree recursively.
+At a leaf the tree value is unit. At a join take the
+two-side tape restriction just described and restrict each
+child subtree. The modulus is unchanged at every node.
+
+Use the following old-demand invariant on an old shape,
+its restricted residue tree, and the demanded output count T.
+At a leaf require T within its old cap. At a join require
+T within the old output cap and T matches in its old square.
+If s is its old reach, require the same invariant for the
+left demand (s+1)/2 and right demand s/2. This is a
+predicate on the old projected data and the demand, with
+no test of future installed draws.
+
+On this invariant, WShape wt of the widened tree equals
+WShape wt of the old restricted tree. Induct on the old
+shape, generalizing the widened residue tree and T. At a
+leaf both costs are (wt−1)T. At a join the old-square
+comparison makes both replays stop at the same reach s.
+Their child demands therefore agree. The two induction
+hypotheses identify the child costs, and adding the same
+local s finishes the equality. A root offer count added
+to this cost can be kept fixed up to the old offer horizon.
+
+This comparison is for the ideal logical traversal. The
+installed simulation needs to identify those same logical
+prefixes and to account for callback or terminal blocks
+separately. On any good-success outcome the old-demand
+invariant must be established before replacing the enlarged
+cost by the old price integrand.
