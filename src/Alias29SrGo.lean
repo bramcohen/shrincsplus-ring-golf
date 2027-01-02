@@ -26,18 +26,54 @@ set_option linter.unusedSimpArgs false
 
 abbrev bG (i n : Nat) : List (BitVec 32) := (CODE_ms_go.drop i).take n
 
-shrincs_block kGj67 := symRun {} (bS 67 1) 0x1000#64 1
-shrincs_block kGj82 := symRun {} (bS 82 1) 0x1000#64 1
-shrincs_block kGj116 := symRun {} (bS 116 1) 0x1000#64 1
-shrincs_block kGj312 := symRun {} (bS 312 1) 0x1000#64 1
-shrincs_block kGa0 := symRun {} (bG 0 2) 0x1000#64 9
-shrincs_block kGa4 := symRun {} (bG 4 3) 0x1000#64 9
-shrincs_block kGa8 := symRun {} (bG 8 3) 0x1000#64 9
-shrincs_block kGa12 := symRun {} (bG 12 2) 0x1000#64 9
-shrincs_block kGb2 := symRun {} (bG 2 2) 0x1000#64 2
-shrincs_block kGb7 := symRun {} (bG 7 1) 0x1000#64 1
-shrincs_block kGb11 := symRun {} (bG 11 1) 0x1000#64 1
-shrincs_block kGb14 := symRun {} (bG 14 2) 0x1000#64 2
+abbrev kGj67.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0xeb4#64), .jump, 1, 1⟩
+theorem kGj67 : (symRun {} (bS 67 1) 0x1000#64 1) = some kGj67.res := by rfl
+abbrev kGj82.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0xe98#64), .jump, 1, 1⟩
+theorem kGj82 : (symRun {} (bS 82 1) 0x1000#64 1) = some kGj82.res := by rfl
+abbrev kGj116.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0xe00#64), .jump, 1, 1⟩
+theorem kGj116 : (symRun {} (bS 116 1) 0x1000#64 1) = some kGj116.res := by rfl
+abbrev kGj312.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0xb10#64), .jump, 1, 1⟩
+theorem kGj312 : (symRun {} (bS 312 1) 0x1000#64 1) = some kGj312.res := by rfl
+abbrev kGa0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x9) (.c 24#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r5 := e1 }, [], [.valid ⟨(some (.reg .x9)), 24#64⟩ 8]⟩, (.ite .ne e1 (.c 0#64) (.c 0xff0#64) (.c 0x1008#64)), .branch, 2, 2⟩
+theorem kGa0 : (symRun {} (bG 0 2) 0x1000#64 9) = some kGa0.res := by rfl
+abbrev kGa4.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 104#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .add e1 (.c 24#64))
+  let e3 : E := (.ld e2)
+  ⟨⟨{ RegFile.init with r5 := e3, r9 := e1 }, [], [.valid ⟨(some e1), 24#64⟩ 8, .valid ⟨(some (.reg .x2)), 104#64⟩ 8]⟩, (.ite .ne e3 (.c 0#64) (.c 0xfe4#64) (.c 0x100c#64)), .branch, 3, 3⟩
+theorem kGa4 : (symRun {} (bG 4 3) 0x1000#64 9) = some kGa4.res := by rfl
+abbrev kGa8.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 104#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .add e1 (.c 24#64))
+  let e3 : E := (.ld e2)
+  ⟨⟨{ RegFile.init with r5 := e3, r9 := e1 }, [], [.valid ⟨(some e1), 24#64⟩ 8, .valid ⟨(some (.reg .x2)), 104#64⟩ 8]⟩, (.ite .ne e3 (.c 0#64) (.c 0xfd8#64) (.c 0x100c#64)), .branch, 3, 3⟩
+theorem kGa8 : (symRun {} (bG 8 3) 0x1000#64 9) = some kGa8.res := by rfl
+abbrev kGa12.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x9) (.c 24#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r5 := e1 }, [], [.valid ⟨(some (.reg .x9)), 24#64⟩ 8]⟩, (.ite .ne e1 (.c 0#64) (.c 0xfcc#64) (.c 0x1008#64)), .branch, 2, 2⟩
+theorem kGa12 : (symRun {} (bG 12 2) 0x1000#64 9) = some kGa12.res := by rfl
+abbrev kGb2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x19)), 88#64⟩, (.reg .x10))], [.valid ⟨(some (.reg .x19)), 88#64⟩ 8]⟩, (.c 0x1148#64), .jump, 2, 2⟩
+theorem kGb2 : (symRun {} (bG 2 2) 0x1000#64 2) = some kGb2.res := by rfl
+abbrev kGb7.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0x11f8#64), .jump, 1, 1⟩
+theorem kGb7 : (symRun {} (bG 7 1) 0x1000#64 1) = some kGb7.res := by rfl
+abbrev kGb11.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0x1160#64), .jump, 1, 1⟩
+theorem kGb11 : (symRun {} (bG 11 1) 0x1000#64 1) = some kGb11.res := by rfl
+abbrev kGb14.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.ld (.bin .add (.reg .x9) (.c 104#64))) }, [], [.valid ⟨(some (.reg .x9)), 104#64⟩ 8]⟩, (.c 0x14ec#64), .jump, 2, 2⟩
+theorem kGb14 : (symRun {} (bG 14 2) 0x1000#64 2) = some kGb14.res := by rfl
 
 variable {image : Image} {b : Word}
 
@@ -85,14 +121,14 @@ private theorem a0 (hc : SrAt image b) (s : MachineState) (hpc : s.pc = ad (b - 
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kGa0 rfl (hc.atG 0 2 (by decide)) s hpc (by simp only [Result.obligs, kGa0.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact h0), ?_, SymState.regsPreserved rfl s _⟩,
     SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [kGa0.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kGa0.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 private theorem a12 (hc : SrAt image b) (s : MachineState) (hpc : s.pc = ad (b - 80#64) 16) (h0 : Ok (s.getReg .x9 + 24#64)) :
     ∃ t, Stp image (b - 80#64) 2 (if s.getMem (s.getReg .x9 + 24#64) = 0#64 then 18 else 3) [.x5] s t ∧
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kGa12 rfl (hc.atG 12 2 (by decide)) s hpc (by simp only [Result.obligs, kGa12.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact h0), ?_, SymState.regsPreserved rfl s _⟩,
     SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [kGa12.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kGa12.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 private theorem a4 (hc : SrAt image b) (s : MachineState) (hpc : s.pc = ad (b - 80#64) 8) (h0 : Ok (s.getReg .x2 + 104#64)) (h1 : Ok (s.getMem (s.getReg .x2 + 104#64) + 24#64)) :
     ∃ t, Stp image (b - 80#64) 3 (if s.getMem (s.getMem (s.getReg .x2 + 104#64) + 24#64) = 0#64 then 11 else 1) [.x5, .x9] s t ∧
@@ -100,7 +136,7 @@ private theorem a4 (hc : SrAt image b) (s : MachineState) (hpc : s.pc = ad (b - 
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kGa4 rfl (hc.atG 4 3 (by decide)) s hpc (by simp only [Result.obligs, kGa4.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact ⟨h1, h0⟩), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [kGa4.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kGa4.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 private theorem a8 (hc : SrAt image b) (s : MachineState) (hpc : s.pc = ad (b - 80#64) 12) (h0 : Ok (s.getReg .x2 + 104#64)) (h1 : Ok (s.getMem (s.getReg .x2 + 104#64) + 24#64)) :
     ∃ t, Stp image (b - 80#64) 3 (if s.getMem (s.getMem (s.getReg .x2 + 104#64) + 24#64) = 0#64 then 15 else 2) [.x5, .x9] s t ∧
@@ -108,7 +144,7 @@ private theorem a8 (hc : SrAt image b) (s : MachineState) (hpc : s.pc = ad (b - 
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kGa8 rfl (hc.atG 8 3 (by decide)) s hpc (by simp only [Result.obligs, kGa8.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact ⟨h1, h0⟩), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [kGa8.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kGa8.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 private theorem b2 (hc : SrAt image b) (s : MachineState) (hpc : s.pc = ad (b - 80#64) 6) (h0 : Ok (s.getReg .x19 + 88#64)) :
     ∃ t, Stp image (b - 80#64) 2 88 [] s t ∧

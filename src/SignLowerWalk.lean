@@ -30,9 +30,19 @@ private theorem dst_sub (hk : k < 32) : dst k + 0xffffffffffffffe8#64 = dst (k+1
 private theorem dst_inc (hk : k < 32) : dst k + 0xfffffffffffffff0#64 = dst (k+1) + 8 := by
   rw [← dst_sub hk,BitVec.add_assoc]; rfl
 
-shrincs_block write := symRun {} (HT3.part 56 3) 0x1000 3
-shrincs_block follow := symRun {} (HT3.part 59 3 ++ [0xf81ff06f]) 0x1000 4
-shrincs_block next1 := symRun {} (HT3.part 59 3 ++ [0xf75ff06f]) 0x1000 4
+abbrev write.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r22 := (.bin .add (.reg .x22) (.c 0xffffffffffffffe8#64)) }, [(⟨(some (.reg .x22)), 0xfffffffffffffff0#64⟩, (.reg .x11)), (⟨(some (.reg .x22)), 0xffffffffffffffe8#64⟩, (.reg .x10))], [.valid ⟨(some (.reg .x22)), 0xfffffffffffffff0#64⟩ 8, .valid ⟨(some (.reg .x22)), 0xffffffffffffffe8#64⟩ 8]⟩, (.c 0x100c#64), .fuel, 3, 3⟩
+theorem write : (symRun {} (HT3.part 56 3) 0x1000 3) = some write.res := by rfl
+abbrev follow.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x17) (.c 16#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r17 := (.un (.ld .wu 0) e1), r18 := (.un (.ld .wu 4) e1), r21 := (.bin .add (.reg .x21) (.c 2#64)) }, [], [.valid ⟨(some (.reg .x17)), 16#64⟩ 4, .align8 (.reg .x17), .valid ⟨(some (.reg .x17)), 20#64⟩ 4]⟩, (.c 0xf8c#64), .jump, 4, 4⟩
+theorem follow : (symRun {} (HT3.part 59 3 ++ [0xf81ff06f]) 0x1000 4) = some follow.res := by rfl
+abbrev next1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x17) (.c 16#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r17 := (.un (.ld .wu 0) e1), r18 := (.un (.ld .wu 4) e1), r21 := (.bin .add (.reg .x21) (.c 2#64)) }, [], [.valid ⟨(some (.reg .x17)), 16#64⟩ 4, .align8 (.reg .x17), .valid ⟨(some (.reg .x17)), 20#64⟩ 4]⟩, (.c 0xf80#64), .jump, 4, 4⟩
+theorem next1 : (symRun {} (HT3.part 59 3 ++ [0xf75ff06f]) 0x1000 4) = some next1.res := by rfl
 
 def record (l : Layer) (r i j : Nat) (p : Pairs) (s : MachineState) :=
   encoded (s.getMem (sibling l r (j+1) p)) (s.getMem (sibling l r (j+1) p+8))

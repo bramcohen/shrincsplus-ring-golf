@@ -12,11 +12,21 @@ set_option maxHeartbeats 1100000
 
 variable {s t : MachineState}
 
-shrincs_block cmpPath := symRun {} (part 193 1) (pc 193) 1
-shrincs_block putPath := symRun {} (part 194 3) (pc 194) 3
-shrincs_block cmpGuard := symRun {} (part 197 1) (pc 197) 1
-shrincs_block putGuard := symRun {} (part 198 4) (pc 198) 4
-shrincs_block cmpLoop := symRun {} (part 202 1) (pc 202) 1
+abbrev cmpPath.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x28) (.reg .x29) (.c 0x6ca4#64) (.c 0x6c98#64)), .branch, 1, 1⟩
+theorem cmpPath : (symRun {} (part 193 1) (pc 193) 1) = some cmpPath.res := by rfl
+abbrev putPath.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x30)), 16#64⟩, (.reg .x15)), (⟨(some (.reg .x30)), 8#64⟩, (.reg .x14)), (⟨(some (.reg .x30)), 0#64⟩, (.reg .x13))], [.valid ⟨(some (.reg .x30)), 16#64⟩ 8, .valid ⟨(some (.reg .x30)), 8#64⟩ 8, .valid ⟨(some (.reg .x30)), 0#64⟩ 8]⟩, (.c 0x6ca4#64), .fuel, 3, 3⟩
+theorem putPath : (symRun {} (part 194 3) (pc 194) 3) = some putPath.res := by rfl
+abbrev cmpGuard.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x28) (.reg .x31) (.c 0x6cb8#64) (.c 0x6ca8#64)), .branch, 1, 1⟩
+theorem cmpGuard : (symRun {} (part 197 1) (pc 197) 1) = some cmpGuard.res := by rfl
+abbrev putGuard.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 0x2000#64) }, [(⟨none, 0x2010#64⟩, (.reg .x15)), (⟨none, 0x2008#64⟩, (.reg .x14)), (⟨none, 0x2000#64⟩, (.reg .x13))], []⟩, (.c 0x6cb8#64), .fuel, 4, 4⟩
+theorem putGuard : (symRun {} (part 198 4) (pc 198) 4) = some putGuard.res := by rfl
+abbrev cmpLoop.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ltu (.reg .x4) (.reg .x28) (.c 0x6c30#64) (.c 0x6cbc#64)), .branch, 1, 1⟩
+theorem cmpLoop : (symRun {} (part 202 1) (pc 202) 1) = some cmpLoop.res := by rfl
 
 /-- Room for the three 64-bit limbs, in the path area or either row. -/
 def Room (a : Word) := a.toNat % 8 = 0 ∧

@@ -14,8 +14,13 @@ set_option autoImplicit false
 set_option maxRecDepth 12000
 set_option maxHeartbeats 1200000
 
-shrincs_block parity := symRun {} (part 354 2) 9592 2
-shrincs_block raiseLimit := symRun {} (part 369 1) 9652 1
+abbrev parity.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .and (.reg .x3) (.c 1#64))
+  ⟨⟨{ RegFile.init with r5 := e0 }, [], []⟩, (.ite .eq e0 (.c 0#64) (.c 0x25b4#64) (.c 0x2580#64)), .branch, 2, 2⟩
+theorem parity : (symRun {} (part 354 2) 9592 2) = some parity.res := by rfl
+abbrev raiseLimit.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r3 := (.bin .add (.reg .x3) (.c 4#64)) }, [], []⟩, (.c 0x25b8#64), .fuel, 1, 1⟩
+theorem raiseLimit : (symRun {} (part 369 1) 9652 1) = some raiseLimit.res := by rfl
 
 def extra (l : Fin 4) := if oddRow l then 1 else 0
 def cost (l : Fin 4) := cycles l 0 + 2

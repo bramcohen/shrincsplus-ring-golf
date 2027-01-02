@@ -182,10 +182,10 @@ theorem scan_run_b (c : CodeAt im base TopSeek.code) (pc : s.pc = loc base 24) {
       refine ⟨?_, ?_⟩ <;> rw [slot_toNat (by omega)]
       · omega
       · rw [show MEMORY_BYTES = 16777216 from rfl]; omega)
-    have memw (p : Word) : w.getMem p = s.getMem p := by
+    have (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl) (p : Word) : w.getMem p = s.getMem p := by
       unfold MachineState.getMem; rw [kw.mem]; exact memv p
     have lblW (p : Word) : TopSeek.label w p = BitVec.ofNat 64 (half s (p + 24) 0) := by
-      rw [label_half, half, half, memw]
+      rw [label_half, half, half, (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl)]
     have x21 : w.getReg .x21 = BitVec.ofNat 64 (half s (slotAt D (t / 2) + 24) 0) := by
       rw [w21, drawE, label_half, half, half, memv]
     have x4w : w.getReg .x4 = addr P := by rw [w4, x4v]
@@ -213,7 +213,7 @@ theorem scan_run_b (c : CodeAt im base TopSeek.code) (pc : s.pc = loc base 24) {
     rw [bnd]
     rcases res with ⟨no, upc, wr⟩ | ⟨i, hi, no, hit, upc, wr, u17, u18⟩
     · refine ⟨wr.frame.trans x4w, regsU wr.regs, fun p hp => ?_, Or.inl ⟨upc, ?_, ?_, ?_⟩⟩
-      · rw [wr.keep p (by rw [stA]; exact hp), memw]
+      · rw [wr.keep p (by rw [stA]; exact hp), (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl)]
       · intro m h1 h2; exact skipped _ no m h1 (by omega)
       · rw [stepOf, half, ← stA, wr.stored, TopSeek.incWord, stA,
           (WordMem.extractWord32_replaceWord32_other _ _).2,
@@ -227,11 +227,11 @@ theorem scan_run_b (c : CodeAt im base TopSeek.code) (pc : s.pc = loc base 24) {
         rfl
     · refine ⟨wr.frame.trans x4w, regsU wr.regs, fun p hp => ?_, Or.inr ⟨k + i, by omega, by omega,
         ?_, fun m h1 h2 => skipped _ no m h1 (by omega), upc, ?_, ?_, ?_, ?_⟩⟩
-      · rw [wr.keep p (by rw [stA]; exact hp), memw]
+      · rw [wr.keep p (by rw [stA]; exact hp), (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl)]
       · rw [x21, slotW, lblW] at hit
         exact (ofNat_half_inj hit).symm
       · rw [stepOf, half, ← stA, wr.stored, (WordMem.extractWord32_replaceWord32_other _ _).2, stA,
-          memw]
+          (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl)]
         rfl
       · rw [curOf, half, ← stA, wr.stored, (WordMem.extractWord32_replaceWord32_same _ _).2, slotW,
           show (32 : Word) = BitVec.ofNat 64 (32 * 1) from rfl, slot_add,

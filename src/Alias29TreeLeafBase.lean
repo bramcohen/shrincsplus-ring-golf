@@ -84,10 +84,6 @@ theorem piece {image : Image} {b off off' : Word} {code : List (BitVec 32)} (h :
 
 /-! ### Memory outside some ranges -/
 
-/-- Split `∀ rng ∈ [..], ..` and let `omega` finish. -/
-macro "mout" : tactic => `(tactic| (
-  simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, BitVec.toNat_add, BitVec.toNat_ofNat] at *
-  omega))
 
 theorem memOut_trans {r₁ r₂ r : List (Nat × Nat)} {s t u : MachineState} (h₁ : MemEqOutside r₁ s t) (h₂ : MemEqOutside r₂ t u)
     (e₁ : ∀ a : Word, (∀ rng ∈ r, a.toNat < rng.1 ∨ rng.2 ≤ a.toNat) → ∀ rng ∈ r₁, a.toNat < rng.1 ∨ rng.2 ≤ a.toNat)

@@ -162,10 +162,26 @@ theorem side_at : CodeAt image 0x6e00 sideCode := CodeAt.sub first_at 22 12 (by 
 theorem next_at : CodeAt image 0x6f50 nextCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block enter := symRun {} enterCode 0x6da8#64 22
-shrincs_block index := symRun {} ((sideCode.drop 1).take 8) 0x6e04#64 8
-shrincs_block check := symRun {} ((sideCode.drop 10).take 2) 0x6e28#64 2
-shrincs_block advance := symRun {} nextCode 0x6f50#64 4
+abbrev enter.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r3 := (.c 131#64), r6 := (.c 0xffb400#64), r9 := (.reg .x14), r19 := (.bin .add (.bin .sll (.reg .x14) (.c 13#64)) (.c 0x80000#64)), r20 := (.reg .x8), r21 := (.c 0#64), r25 := (.bin .add (.bin .srl (.reg .x13) (.c 4#64)) (.c 0xffb400#64)) }, [(⟨(some (.reg .x2)), 168#64⟩, (.reg .x31)), (⟨(some (.reg .x2)), 160#64⟩, (.reg .x30)), (⟨(some (.reg .x2)), 152#64⟩, (.reg .x29)), (⟨(some (.reg .x2)), 144#64⟩, (.reg .x28)), (⟨(some (.reg .x2)), 136#64⟩, (.reg .x9)), (⟨(some (.reg .x2)), 128#64⟩, (.reg .x8)), (⟨(some (.reg .x2)), 120#64⟩, (.reg .x7)), (⟨(some (.reg .x2)), 112#64⟩, (.reg .x6)), (⟨(some (.reg .x2)), 104#64⟩, (.reg .x4)), (⟨(some (.reg .x2)), 96#64⟩, (.reg .x3)), (⟨(some (.reg .x2)), 88#64⟩, (.reg .x1))], [.valid ⟨(some (.reg .x2)), 168#64⟩ 8, .valid ⟨(some (.reg .x2)), 160#64⟩ 8, .valid ⟨(some (.reg .x2)), 152#64⟩ 8, .valid ⟨(some (.reg .x2)), 144#64⟩ 8, .valid ⟨(some (.reg .x2)), 136#64⟩ 8, .valid ⟨(some (.reg .x2)), 128#64⟩ 8, .valid ⟨(some (.reg .x2)), 120#64⟩ 8, .valid ⟨(some (.reg .x2)), 112#64⟩ 8, .valid ⟨(some (.reg .x2)), 104#64⟩ 8, .valid ⟨(some (.reg .x2)), 96#64⟩ 8, .valid ⟨(some (.reg .x2)), 88#64⟩ 8]⟩, (.c 0x6e00#64), .fuel, 22, 22⟩
+theorem enter : (symRun {} enterCode 0x6da8#64 22) = some enter.res := by rfl
+abbrev index.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .mul (.c 25#64) (.reg .x21))
+  let e1 : E := (.bin .add e0 (.reg .x8))
+  let e2 : E := (.bin .add e1 (.c 20#64))
+  let e3 : E := (.bin .sll e2 (.c 6#64))
+  ⟨⟨{ RegFile.init with r6 := e3, r7 := (.bin .add (.reg .x20) (.bin .sll (.reg .x21) (.c 2#64))), r31 := (.bin .add (.reg .x19) e3) }, [], []⟩, (.c 0x6e24#64), .fuel, 8, 11⟩
+theorem index : (symRun {} ((sideCode.drop 1).take 8) 0x6e04#64 8) = some index.res := by rfl
+abbrev check.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x31) (.c 56#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r6 := e1 }, [], [.valid ⟨(some (.reg .x31)), 56#64⟩ 8]⟩, (.ite .ne e1 (.c 0#64) (.c 0x6f50#64) (.c 0x6e30#64)), .branch, 2, 2⟩
+theorem check : (symRun {} ((sideCode.drop 10).take 2) 0x6e28#64 2) = some check.res := by rfl
+abbrev advance.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x21) (.c 1#64))
+  let e1 : E := (.bin .sltu e0 (.c 2#64))
+  ⟨⟨{ RegFile.init with r6 := e1, r21 := e0, r25 := (.bin .add (.reg .x25) (.c 1#64)) }, [], []⟩, (.ite .ne e1 (.c 0#64) (.c 0x6e00#64) (.c 0x6f60#64)), .branch, 4, 4⟩
+theorem advance : (symRun {} nextCode 0x6f50#64 4) = some advance.res := by rfl
 
 variable {s : MachineState}
 

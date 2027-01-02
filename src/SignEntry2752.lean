@@ -24,7 +24,9 @@ private theorem startup_at :
     CodeAt image 0x1000 (callCode ++ [0x00051463, 0x3580006f]) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block setup := symRun {} callCode 0x1000 4
+abbrev setup.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.c 0x1010#64), r2 := (.c 0x18d0#64), r11 := (.c 0#64) }, [], []⟩, (.c 0x5808#64), .jump, 4, 4⟩
+theorem setup : (symRun {} callCode 0x1000 4) = some setup.res := by rfl
 
 def treeState (s : MachineState) := setup.res.toState s
 
