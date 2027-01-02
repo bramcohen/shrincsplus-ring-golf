@@ -1,12 +1,201 @@
-import Uniform2752LargeFirstReadTransportOffer
+import Uniform2752LargeFirstReadTransportStart
+import Uniform2752LargeFirstReadCellPoint
+import Uniform2752LargeSweepIncoming
+import Uniform2752LargeFirstReadPhysicalPort
+import Uniform2752RetainedPrefixLeg
+import Uniform2752RetainedPrefixWitness
+import Uniform2752LargeFirstReadMenuDensity
+import Uniform2752LargeFirstReadPaidSum
 import Uniform2752LargeFirstReadMenuQuote
 import Uniform2752LargeFirstReadTransportPath
-
 namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff
+noncomputable section
 open Finset SweepMatrix Contacts Paths Cases Refresh Retained.Prefix
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
+set_option autoImplicit false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 10000
+
+open Contacts.Sieve.Columns Contacts.Sieve.Columns.Fanout Retained
+namespace Board
+
+open _root_.Short2755.Primary.RootGame.Alias29.Geometry (same size)
+open Fanout Donor
+
+theorem fiber_reach {x n y : ℕ} (h : (fiber x n y).Nonempty) :
+    Geometry.reaches x n y := by
+  obtain ⟨u,hu⟩ := h
+  have eq := (mem_filter.mp hu).2
+  unfold endpoint at eq
+  refine ⟨encode n u,Int.natCast_nonneg _,?_,?_⟩
+  · unfold size
+    exact_mod_cast small n u
+  unfold same size
+  rw [mul_comm]
+  have sameN : (x*2^n+encode n u)%2049 = y%2049 := by rw [← eq,Nat.mod_mod]
+  exact_mod_cast sameN
+
+theorem cell_origin (w : Path) (s : ℕ) (k : Key) :
+    same (cellPoint w s k).2
+      (size k.1.val * (4*(w.site s).val + 3*(!w.dir s).toNat) + 1024 + k.2.val) := by
+  let a := 4*(w.site s).val + 3*(!w.dir s).toNat
+  have outer : outerChild w s = a % 2049 := by
+    unfold a outerChild
+    cases w.dir s <;> rfl
+  have eq : (cellPoint w s k).2 % 2049 = (2^k.1.val * a + 1024 + k.2.val) % 2049 := by
+    change markerSite w s k.1.val k.2.val % 2049 = _
+    rw [markerSite,Nat.mod_mod,outer,mul_comm (a % 2049)]
+    exact ((Nat.ModEq.refl _).mul (Nat.mod_mod a 2049 : a % 2049 ≡ a [MOD 2049])).add_right
+      1024 |>.add_right k.2.val
+  unfold same size
+  unfold a at eq
+  exact_mod_cast eq
+
+end Board
+end
 noncomputable section
+open Finset SweepMatrix Contacts Paths Cases Refresh Retained.Prefix
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
+set_option autoImplicit false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 10000
+
+open Contacts.Sieve.Columns Contacts.Sieve.Columns.Fanout Retained
+namespace Board
+
+open Donor Fanout
+open Contacts.BandSites (directRate outerRate)
+
+theorem scaled_delta (d : Leg) (nz : d.delta ≠ 0) :
+    2048 * d.delta = (2 : ℚ)^(11-d.lag) - 1 := by
+  have pos : 1 ≤ (2 : ℕ)^(11-d.lag) := Nat.one_le_pow _ _ (by decide)
+  rw [d.exact_charge nz,lagCharge,Nat.cast_sub pos]
+  push_cast
+  ring
+
+theorem direct_delta (d : Leg) (g : Bool) (n : ℕ) (lag : d.lag = n)
+    (lo : (if g then 9 else 10 : ℕ) ≤ n) : 2048 * d.delta ≤ directRate g n := by
+  by_cases nz : d.delta = 0
+  · rw [nz,mul_zero]
+    unfold directRate
+    split_ifs <;> norm_num
+  have hi : n ≤ 10 := by
+    have edge := (d.support nz).2.1
+    unfold Leg.lag at lag
+    omega
+  rw [scaled_delta d nz,lag]
+  cases g <;> simp only [Bool.false_eq_true,if_false,if_true] at lo <;>
+    interval_cases n <;> norm_num [directRate]
+
+theorem outer_delta (d : Leg) (g : Bool) (n : ℕ) (lag : d.lag = n-1)
+    (lo : (if g then 9 else 10 : ℕ) ≤ n) : 2048 * d.delta ≤ outerRate g n := by
+  by_cases nz : d.delta = 0
+  · rw [nz,mul_zero]
+    unfold outerRate
+    split_ifs <;> norm_num
+  have hi : n ≤ 11 := by
+    have edge := (d.support nz).2.1
+    unfold Leg.lag at lag
+    omega
+  rw [scaled_delta d nz,lag]
+  cases g <;> simp only [Bool.false_eq_true,if_false,if_true] at lo <;>
+    interval_cases n <;> norm_num [outerRate]
+
+end Board
+end
+noncomputable section
+open Finset SweepMatrix Contacts Paths Cases Refresh Retained.Prefix
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
+set_option autoImplicit false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 10000
+
+open Contacts.Sieve.Columns Contacts.Sieve.Columns.Fanout Retained
+namespace Board
+
+open Donor Fanout
+
+def pointLeg (v : Interval) (y : ℕ × ℕ) := leg (atPoint y.1 y.2) v
+
+theorem cell_delta (w : Path) (v : Interval) (s : ℕ) (k : Key)
+    (valid : k ∈ Refresh.retainedPool s) :
+    2048 * (pointLeg v (cellPoint w s k)).delta ≤
+      Fanout.entry (v.start-s) ((wireTarget w).relative v.start v.src (v.start-s)) k := by
+  let d := pointLeg v (cellPoint w s k)
+  by_cases nz : d.delta = 0
+  · change 2048 * d.delta ≤ _
+    rw [nz,mul_zero]
+    exact entry_nonneg ..
+  obtain ⟨a,b,h⟩ := d.support nz
+  change s+2+k.1.val < v.start at a
+  change v.start ≤ s+2+k.1.val+10 at b
+  have lag : d.lag = v.start-(s+2+k.1.val) := rfl
+  have reach : Geometry.reaches (cellPoint w s k).2 d.lag v.src := fiber_reach h
+  have hit := Fanout.reachable reach (cell_origin w s k)
+  have loc : Fanout.hit d.lag k.2.val ((wireTarget w).relative v.start v.src (v.start-s)) := by
+    unfold Contacts.Sieve.Columns.Target.relative
+    rw [show v.start-(v.start-s) = s by omega,
+      show v.start-s-2 = k.1.val + d.lag by omega]
+    exact hit
+  have ok : k.2.val ≤ 2^k.1.val := (mem_filter.mp valid).2.1
+  change 2048 * d.delta ≤ _
+  rw [scaled_delta d nz,Fanout.entry]
+  rw [show v.start-s-(k.1.val+2) = d.lag by omega,
+    if_pos ⟨ok,by omega,by omega,loc⟩]
+
+theorem port_delta (w : Path) (v : Interval) (s : ℕ) (g : Bool)
+    (lo : (if g then 9 else 10 : ℕ) ≤ v.start-s) (p : Port) (hp : openPort s p) :
+    2048 * (pointLeg v (portPoint w s p)).delta ≤
+      Fanout.factor g (v.start-s) ((wireTarget w).relative v.start v.src (v.start-s)) p := by
+  rcases p with (_|_)|k
+  · exact direct_delta (pointLeg v (portPoint w s (.inl false))) g (v.start-s) rfl lo
+  · refine outer_delta (pointLeg v (portPoint w s (.inl true))) g (v.start-s) ?_ lo
+    change v.start-(s+1) = v.start-s-1
+    omega
+  exact cell_delta w v s k hp
+
+end Board
+end
+noncomputable section
+open Finset SweepMatrix Contacts Paths Cases Refresh Retained.Prefix
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
+set_option autoImplicit false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 10000
+
+open Contacts.Sieve.Columns Contacts.Sieve.Columns.Fanout Retained
+namespace Board
+
+open Fanout Uniform2752InteriorBandTariff
+
+theorem offer_bound (w : Path) (j : ℕ) (T : ℕ → Terms) (A : ℕ → Prices)
+    (v : Interval) (s : ℕ) (g : Bool) (hi : s < 36) (reach : reaches s g v)
+    (nn : ∀ i, 0 ≤ A s i) :
+    offer (menuDomain w j T) (density w j T A) v s ≤
+      gross (A s) g (v.start-s) ((wireTarget w).relative v.start v.src (v.start-s)) := by
+  have lo : (if g then 9 else 10 : ℕ) ≤ v.start-s := by
+    have h := reach.1
+    omega
+  unfold offer
+  simp only [menuDomain,if_pos hi,increment,density]
+  change 2048 * (∑ y ∈ portSet w s, portPrice w s (A s) y * (pointLeg v y).delta) ≤ _
+  rw [port_sum w s (A s) (fun y => (pointLeg v y).delta),mul_sum,gross_eq]
+  refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg (filter_subset (openPort s) univ)
+    (fun p _ _ => mul_nonneg (nn _) (Fanout.nonneg _ _ _ p)))
+  refine sum_le_sum fun p hp => ?_
+  rw [mul_left_comm]
+  exact mul_le_mul_of_nonneg_left (port_delta w v s g lo p (mem_filter.mp hp).2) (nn _)
+
+end Board
+end
+noncomputable section
+open Finset SweepMatrix Contacts Paths Cases Refresh Retained.Prefix
+open _root_.Alias29.Digest (Ticket)
+open scoped Classical
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 10000
@@ -46,10 +235,6 @@ theorem wire_positive (e j : ℕ) (b : Bool) (t l f n : ℕ) (i : Fin 10) :
   unfold pricesAt vector
   exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
 
-#print axioms paying_info
-#print axioms paying_prices
-#print axioms paying_injective
-#print axioms wire_positive
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff
