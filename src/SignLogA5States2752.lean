@@ -90,6 +90,20 @@ inductive Boundary (x : Paid) (h : Height) (s t : MachineState) : ℕ → Prop w
   | fresh {A c : ℕ → ℕ} {L : Finset (Slot h)} {j n : ℕ} (row : NewRow x A c L s t j n) :
       Boundary x h s t (rank A c L s j + suffix n 0)
 
+theorem blockAllowance_keep (update : Update s u j n) (offers : slots u = slots s) :
+    blockAllowance c L u = blockAllowance c L s := by
+  rw [blockAllowance,blockAllowance,Reserve.slotCredit_same update,offers]
+
+inductive BlockBoundary (x : Paid) (h : Height) (s t : MachineState) : ℕ → ℕ → Prop where
+  | seek {A c : ℕ → ℕ} {L : Finset (Slot h)} {j : ℕ} (atNode : Seeking x A c L s t j) :
+      BlockBoundary x h s t (rank A c L s j) (blockAllowance c L s)
+  | fresh {A c : ℕ → ℕ} {L : Finset (Slot h)} {j n : ℕ} (row : NewRow x A c L s t j n) :
+      BlockBoundary x h s t (rank A c L s j + suffix n 0) (blockAllowance c L s)
+
+def BlockSmaller (x : Paid) (h : Height) (a b : MachineState) (B : ℕ) : Prop :=
+  ∀ {s t M C}, M < B → Held a b s t → BlockBoundary x h s t M C →
+    OwnerBlockRun (SuccessAt x a b) x.h x.p s C
+
 def Within (x : Paid) (a b s t : MachineState) (B : ℕ) :=
   pairBudgetFor (SuccessAt x a b) x.h x.p s t (B+40*slots s+credit s) (B+40*slots s+credit t)
 

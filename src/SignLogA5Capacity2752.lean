@@ -77,6 +77,21 @@ theorem Seeking.full (node : Seeking x A c L s t j) (eq : h = height x.p)
   refine Within.prepend (M := 7) ?_ walk (by omega)
   exact heapMiss x.h x.p one two (by omega) (by omega)
 
+theorem Seeking.fullBlocks (node : Seeking x A c L s t j) (eq : h = height x.p)
+    (lo : 1 < j) (done : limitAt s j ≤ endAt s j) : OwnerBlockRun (SuccessAt x a b) x.h x.p s (blockAllowance c L s) := by
+  have w := node.both
+  obtain ⟨u,l,kept,one⟩ := fullMiss eq w.left w.ctrl node.pc node.ptr lo node.hi done
+  have out : ¬ Direct.inside Issue.OwnerExit.windows u.pc := by
+    rw [one.pc]
+    generalize x.caller = tree
+    cases tree <;> decide
+  have dry := drySteps (Issue.OwnerExit.stopped x.h l out) l
+  have frame : HeapOnly s u := fun q _ => congrFun kept.mem q
+  have tail := one.blockRun (P := SuccessAt x a b) x.h x.p
+  have whole := tail.prepend (GoodBlocks.dry dry.1 dry.2)
+    frame.stable.region.lower frame.stable.quiet.tables frame.stable.kept
+  exact whole.weaken (by omega)
+
 #print axioms staticWalk
 #print axioms keptControl
 #print axioms fullMiss

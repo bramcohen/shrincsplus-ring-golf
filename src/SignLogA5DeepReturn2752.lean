@@ -70,6 +70,38 @@ theorem MatchCut.deepReturn (cut : MatchCut x A c L s t j n k r) (deep : 4 ≤ j
   have le : rank A (bump c j 1) L u (j/2) + suffix m 0 < B := by omega
   exact (ih le (walk.held held) (.fresh next)).prepend walk cost
 
+theorem MatchCut.deepBlocks (cut : MatchCut x A c L s t j n k r) (deep : 4 ≤ j)
+    (held : Held a b s t) (ih : BlockSmaller x h a b B) (less : rank A c L s j - 40 < B) :
+    OwnerBlockRun (SuccessAt x a b) x.h x.p s (blockAllowance c L s) := by
+  have w := cut.both
+  obtain ⟨b₁,b₂,l,z⟩ := cut.rows
+  obtain ⟨u,v,walk,⟨_,tape,_⟩,ok,left,right,write,twins,desc⟩ :=
+    w.ctx.desc.matchPair w.ok x.h l z deep cut.hi cut.draw cut.room w.twins
+  have both : Both x A (bump c j 1) L u v := by
+    refine ⟨w.origins.deep w.ctx.desc.left l cut.draw write,ok,⟨desc,w.ctx.data.move left.copy right.copy⟩,
+      w.dir.deep w.ctx.desc w.space w.other deep left right,headUpdate w.heads left.update,
+      left.active,right.active,left.space,right.space,left.control w.ctrl,right.control w.ctrl',
+      twins,?_⟩
+    rw [walk.left.quiet.number]; exact w.more
+  obtain ⟨m,src,prev,last⟩ := cut.spine.pop cut.deep
+  have next := both.fresh (by omega : 1 < j/2) (last.supplied src left.update right.update)
+    (prev.returnTo src left.update right.update)
+    (cut.rest.returnTo src left.update right.update
+      (fun hi => deepRest left right ok.book cut.deep hi cut.draw))
+    left.pc right.pc (by rw [left.ptr,← src]) (by rw [right.ptr,← src])
+  have saved := l.hit.saved (Deep.rowLink h l.row)
+  have cost := Reserve.chargeDeep w.ok.book.left ok.book.left deep cut.hi cut.draw
+    saved.1 saved.2 left cut.room last.left src L
+  have le : rank A (bump c j 1) L u (j/2) + suffix m 0 < B := by omega
+  have paid : blockAllowance (bump c j 1) L u + 1 = blockAllowance c L s := by
+    simpa only [Nat.zero_add] using
+      blockAllowance_append w.left.toInventory (by omega : 1 ≤ j) (by omega : j < 2*h.count)
+        cut.room left.update (Nat.add_zero (Cache.blockCredit L))
+        (congrArg BitVec.toNat walk.left.quiet.number)
+  have tail := (ih le (walk.held held) (.fresh next)).prependWalk walk tape
+  rw [Nat.add_comm 1,paid] at tail
+  exact tail
+
 #print axioms Returned.control
 #print axioms Both.fresh
 #print axioms MatchCut.deepReturn

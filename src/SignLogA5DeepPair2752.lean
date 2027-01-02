@@ -63,14 +63,21 @@ theorem Outcome.dest (a : Outcome h s u j n k p) :
   | none => exact (show Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Advanced h (linked h s) u j n k from a).pc
   | some i => exact (show Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Hit h (linked h s) u j n k i from a).pc
 
+theorem pairDry (q : Hash) (d : Place) {len : ℕ} (hi : j < 128)
+    (l : Steps image s len len u) (r : Steps image t len len v)
+    (x : Outcome h s u j n k p) (y : Outcome h t v j n k p) :
+    OwnerWalk q d s t u v len ∧ Dry q s u len := by
+  have outside : ¬ Direct.inside Issue.OwnerExit.windows u.pc := by
+    rw [x.dest]
+    split <;> cases h <;> decide
+  exact ⟨OwnerWalk.ordinary q d (x.stable hi) (y.stable hi) l r le_rfl le_rfl outside
+    (y.dest.trans x.dest.symm),drySteps (Issue.OwnerExit.stopped q l outside) l⟩
+
 theorem pair (q : Hash) (d : Place) {len : ℕ} (hi : j < 128)
     (l : Steps image s len len u) (r : Steps image t len len v)
     (x : Outcome h s u j n k p) (y : Outcome h t v j n k p) :
-    OwnerWalk q d s t u v len := by
-  refine OwnerWalk.ordinary q d (x.stable hi) (y.stable hi) l r le_rfl le_rfl ?_
-    (y.dest.trans x.dest.symm)
-  rw [x.dest]
-  split <;> cases h <;> decide
+    OwnerWalk q d s t u v len :=
+  (pairDry q d hi l r x y).1
 
 structure Ready (h : Height) (s : MachineState) (j n : ℕ) : Prop where
   row : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n 0
@@ -80,12 +87,13 @@ structure Ready (h : Height) (s : MachineState) (j n : ℕ) : Prop where
 
 theorem freshPair (q : Hash) (d : Place) (l : Ready h s j n) (r : Ready h t j n)
     (deep : 1 < j) (same : Agree s t j n 0) :
-    ∃ u v p, OwnerWalk q d s t u v (19+price n 0 p) ∧ Plan s j n 0 p ∧
+    ∃ u v p, OwnerWalk q d s t u v (19+price n 0 p) ∧ Dry q s u (19+price n 0 p) ∧ Plan s j n 0 p ∧
       Outcome h s u j n 0 p ∧ Outcome h t v j n 0 p := by
   obtain ⟨p,plan⟩ := choose s j n 0
   obtain ⟨u,a,x⟩ := fresh l.row deep l.pc l.child l.link plan
   obtain ⟨v,b,y⟩ := fresh r.row deep r.pc r.child r.link (plan.move same)
-  exact ⟨u,v,p,pair q d (by have := l.row.high; omega) a b x y,plan,x,y⟩
+  obtain ⟨walk,dry⟩ := pairDry q d (by have := l.row.high; omega) a b x y
+  exact ⟨u,v,p,walk,dry,plan,x,y⟩
 
 structure Pending (h : Height) (s : MachineState) (j n k : ℕ) : Prop where
   row : Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Row s j n k
@@ -96,12 +104,13 @@ structure Pending (h : Height) (s : MachineState) (j n k : ℕ) : Prop where
 
 theorem pendingPair (q : Hash) (d : Place) (l : Pending h s j n k) (r : Pending h t j n k)
     (deep : 1 < j) (same : Agree s t j n k) :
-    ∃ u v p, OwnerWalk q d s t u v (Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.tests j+22+price n k p) ∧ Plan s j n k p ∧
+    ∃ u v p, OwnerWalk q d s t u v (Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.tests j+22+price n k p) ∧ Dry q s u (Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.tests j+22+price n k p) ∧ Plan s j n k p ∧
       Outcome h s u j n k p ∧ Outcome h t v j n k p := by
   obtain ⟨p,plan⟩ := choose s j n k
   obtain ⟨u,a,x⟩ := suspended l.row deep l.pc l.ptr l.room l.saved plan
   obtain ⟨v,b,y⟩ := suspended r.row deep r.pc r.ptr r.room r.saved (plan.move same)
-  exact ⟨u,v,p,pair q d (by have := l.row.high; omega) a b x y,plan,x,y⟩
+  obtain ⟨walk,dry⟩ := pairDry q d (by have := l.row.high; omega) a b x y
+  exact ⟨u,v,p,walk,dry,plan,x,y⟩
 
 #print axioms Plan.move
 #print axioms Outcome.change

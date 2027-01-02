@@ -81,6 +81,30 @@ theorem Seeking.descend (atNode : Seeking x A c L s t j) (hi : j < h.count)
       atNode.rest.move (fun i _ _ _ => sameFrames f g c i)⟩
   exact ih.walk held walk (.seek next) (Reserve.rankDescend (sameUpdate f) lo hi A c L n) (by omega)
 
+theorem Seeking.descendBlocks (atNode : Seeking x A c L s t j) (hi : j < h.count)
+    (room : j = 1 ∨ endAt s j < limitAt s j)
+    (l : Waiting s c j n) (r : Waiting t c j n)
+    (ih : BlockSmaller x h a b (rank A c L s j)) (held : Held a b s t) :
+    OwnerBlockRun (SuccessAt x a b) x.h x.p s (blockAllowance c L s) := by
+  have lo := atNode.lo
+  have w := atNode.both
+  obtain ⟨one,two⟩ := w.openAt lo atNode.hi room
+  obtain ⟨u,go,pc,ptr,f⟩ := First.descendRun (w.left.node lo hi l.step) atNode.pc atNode.ptr one l.cursor
+  obtain ⟨v,go',pc',ptr',g⟩ := First.descendRun (w.right.node lo hi r.step) atNode.pc' atNode.ptr' two r.cursor
+  have out : ¬ Direct.inside Issue.OwnerExit.windows u.pc := by rw [pc]; cases h <;> decide
+  have walk := staticWalk x go go' f g out (pc'.trans pc.symm)
+  have dry := drySteps (Issue.OwnerExit.stopped x.h go out) go
+  have spine := atNode.spine.push (n := n) ⟨lo,hi,room,l,r⟩
+  have next : Seeking x A c L u v (source j n) :=
+    ⟨w.same f g,by unfold source; omega,by unfold source; omega,pc,pc',ptr,ptr',
+      spine.move (fun i _ _ _ => sameFrames f g c i),
+      atNode.rest.move (fun i _ _ _ => sameFrames f g c i)⟩
+  have charge := Reserve.rankDescend (sameUpdate f) lo hi A c L n
+  have less : rank A c L u (source j n) < rank A c L s j := by omega
+  have tail := ih less (walk.held held) (.seek next)
+  rw [blockAllowance_keep (sameUpdate f) (congrArg BitVec.toNat walk.left.quiet.number)] at tail
+  exact tail.prependDry walk dry
+
 #print axioms sameFrames
 #print axioms sameUpdate
 #print axioms Both.same

@@ -92,6 +92,35 @@ theorem Seeking.tip (a' : Seeking x A c L s t j)
   have next := ih (by dsimp [M]; omega : M < rank A c L s j) (walk.held here) (.fresh cut)
   exact (next.prepend (B := M+len) walk le_rfl).prepend enter (by dsimp [M]; omega)
 
+theorem Seeking.tipBlocks (a' : Seeking x A c L s t j)
+    (leaf : h.count ≤ j) (room : endAt s j < limitAt s j)
+    (f : Front x d w target y z a b) (held : Held a b s t)
+    (ih : BlockSmaller x h a b (rank A c L s j)) : OwnerBlockRun (SuccessAt x a b) x.h x.p s (blockAllowance c L s) := by
+  have old := a'.both
+  have free := old.room a'.lo a'.hi room
+  obtain ⟨i,run,pc,ptr,one⟩ := tipTest old.left a'.pc a'.ptr leaf a'.hi room
+  obtain ⟨o,run',pc',ptr',two⟩ := tipTest old.right a'.pc' a'.ptr' leaf a'.hi free
+  have out : ¬ Direct.inside Issue.OwnerExit.windows i.pc := by rw [pc]; cases h <;> decide
+  have enter := staticWalk x run run' one two out (pc'.trans pc.symm)
+  have dry := drySteps (Issue.OwnerExit.stopped x.h run out) run
+  have here := enter.held held
+  have now := old.same one two
+  have left : AtTip h c i j :=
+    ⟨now.left,now.space,menuParams f.pair.first here.left,pc,ptr,by
+      simpa only [(sameFrames one two c j).finish,(sameFrames one two c j).limit] using room⟩
+  have right : AtTip h c o j :=
+    ⟨now.right,now.other,menuParams f.pair.second here.right,pc',ptr',now.room a'.lo a'.hi left.room⟩
+  obtain ⟨u,v,len,K,fills,parent,walk,trace,paid,cut,cost⟩ := tipReturn f here now leaf a'.hi left right
+    (a'.spine.move (fun i _ _ _ => sameFrames one two c i))
+    (a'.rest.move (fun i _ _ _ => sameFrames one two c i))
+  rw [Reserve.rankSame (sameUpdate one)] at cost
+  have less : rank A (bump c j 1) K u (j/2) + suffix parent 0 < rank A c L s j := by omega
+  have next := ih less (walk.held here) (.fresh cut)
+  have bound := next.prependWalk walk trace
+  rw [Nat.add_comm (fills+1),paid] at bound
+  rw [blockAllowance_keep (sameUpdate one) (congrArg BitVec.toNat enter.left.quiet.number)] at bound
+  exact bound.prependDry enter dry
+
 #print axioms tipReturn
 #print axioms Seeking.tip
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

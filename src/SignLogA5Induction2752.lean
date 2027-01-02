@@ -66,6 +66,44 @@ theorem pairedSeeks (f : Front x d w target y z a b) (rows : OrdinaryRows x a) (
   · exact .inl ⟨good.1,other,cost,room⟩
   · exact .inr miss
 
+theorem Seeking.runBlocks (atNode : Seeking x A c L s t j) (f : Front x d w target y z a b)
+    (launch : Launch x d w) (init : nextBank .ht0 x.v) (eq : h = height x.p)
+    (held : Held a b s t) (ih : BlockSmaller x h a b (rank A c L s j)) :
+    OwnerBlockRun (SuccessAt x a b) x.h x.p s (blockAllowance c L s) := by
+  have lo := atNode.lo
+  have size : 3 < h.count := by cases h <;> decide
+  by_cases room : j = 1 ∨ endAt s j < limitAt s j
+  · by_cases inner : j < h.count
+    · cases atNode.rest j lo inner (by omega) with
+      | idle l r => exact atNode.descendBlocks inner room l r ih held
+      | paused deep draw seen l r =>
+        exact atNode.pausedBlocks inner room deep draw seen l r held ih (handleMatchBlocks f launch init eq ih)
+    · exact atNode.tipBlocks (by omega) (by omega) f held ih
+  · exact atNode.fullBlocks eq (by omega) (by omega)
+
+
+theorem searchBlocks (f : Front x d w target y z a b) (launch : Launch x d w)
+    (init : nextBank .ht0 x.v) (eq : h = height x.p) (B : ℕ) :
+    ∀ {s t C}, Held a b s t → BlockBoundary x h s t B C →
+      OwnerBlockRun (SuccessAt x a b) x.h x.p s C := by
+  induction B using Nat.strong_induction_on with
+  | h B ih =>
+    intro s t C held cut
+    have earlier : BlockSmaller x h a b B := by
+      intro s t M C lt keep next
+      exact ih M lt keep next
+    cases cut with
+    | seek node => exact node.runBlocks f launch init eq held earlier
+    | fresh row => exact row.runBlocks held earlier (handleMatchBlocks f launch init eq earlier)
+
+theorem pairedSeeksBlocks (f : Front x d w target y z a b) (rows : OrdinaryRows x a)
+    (launch : Launch x d w) (init : nextBank .ht0 x.v) :
+    OwnerBlockRun (SuccessAt x a b) x.h x.p a
+      (blockAllowance (fun _ => 0) (∅ : Finset (Slot (height x.p))) a) :=
+  searchBlocks f launch init rfl _ f.held (.seek (startSeek f rows))
+
+#print axioms pairedSeeksBlocks
+
 #print axioms pairedSeeksHit
 #print axioms Seeking.run
 #print axioms progress
