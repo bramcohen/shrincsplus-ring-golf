@@ -1,5 +1,5 @@
-import Mathlib.Tactic.Eval
 import Uniform2754ChainRadiusProofJointPilot22
+import Mathlib.Tactic.Eval
 import Uniform2754ChainRadiusProofJointPropose22
 namespace RadiusMini.Propose
 open WarmMini
@@ -28,10 +28,8 @@ def frontWord (n : Nat) :=
   let one := front1ops B
   Id.run ((compute zero zero.size n 419).run' {}) +
     if n=0 then 0 else WarmMini.coeff * ((1024+2*B)*Id.run ((compute one one.size (n-1) 179).run' {}))
-def allFront22 : List Nat := (List.range 23).map frontWord
-
-/-- The 23 proposals are each checked by firstGuard below. -/
-def frontWords : List Nat := eval% allFront22
+/-- `frontWord n` for `n < 23`, written out; `firstOK` checks each entry by `decide +kernel`. -/
+def frontWords : List Nat := eval% (List.range 23).map frontWord
 def firstValue (n : Nat) := frontWords[n]?.getD 0
 def firstGuard (n : Nat) := Pilot22.pay 1 n < 2^(64*n+32) ∧
   Pilot22.pay (2^(64*n+32)) n = firstValue n
