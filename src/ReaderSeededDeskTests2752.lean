@@ -35,8 +35,8 @@ variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752
     (menu : Menu Supplier.Var)
 
 local notation "base" => seededPinnedData a Q input desks b₀ d menu
-local notation "tags" => seededPaidTag a Q input
-local notation "mask" => seededPaidMask a Q input
+local notation "tags" => seededPaidTag a Q input b₀
+local notation "mask" => seededPaidAccepted a Q input
 local notation "data" => sharedData input base (pinnedReads f) (bank a Q) Q tags mask
 local notation "family" => seededCopies a Q input b₀ desks
 local notation "copies" => fun i => paidCopy data (bank a Q) Q (family i)

@@ -36,25 +36,23 @@ variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752
     (desks : (seededTags a Q input).B → Uniform2754.Compiler.Tape.ReaderService.Desk images2752.sizes)
 
 theorem seeded_copy_selected_tag (t : SeededMember a Q input) (s : Tp (Q - 6)) :
-    (seededCopies a Q input b₀ desks (t,s)).tag = seededPaidTag a Q input t := by
-  change seededLabel a Q input b₀ (movedRow a Q input t) = seededPaidTag a Q input t
-  simp only [seededLabel, seededPaidTag_spec, Option.getD_some]
+    (seededCopies a Q input b₀ desks (t,s)).tag = seededPaidTag a Q input b₀ t := rfl
 
 include b₀ desks in
 theorem seeded_shared_digest
     (d : DirectData (SeededMember a Q input)) (f : OwnerInputs (SeededMember a Q input))
     (t : SeededMember a Q input) :
     letI := seededMemberTab a Q input
-    let d' := sharedData input d f (bank a Q) Q (seededPaidTag a Q input) (seededPaidMask a Q input)
+    let d' := sharedData input d f (bank a Q) Q (seededPaidTag a Q input b₀) (seededPaidAccepted a Q input)
     let r := directRows d' (bank a Q) t
     r.signing.digest r.menu (ordinaryHash t) = (obsHead a Q input (movedRow a Q input t)).2 := by
   intro _ d' r
   letI := seededMemberTab a Q input
   let e := movedRow a Q input t
-  let b := seededPaidTag a Q input t
+  let b := seededPaidTag a Q input b₀ t
   let key := tagData a Q input b
   let i : SeededMember a Q input × Tp (Q - 6) := (t,fun _ => 0)
-  have picked : proposal a Q input e = some b := seededPaidTag_spec a Q input t
+  have picked : proposal a Q input e = some b := seededPaidTag_selected a Q input b₀ t
   obtain ⟨raw,_,table,_,_,_⟩ := (proposal_eq_some_iff a Q input e b).mp picked
   have pair := (member_key d' (bank a Q) Q (seededCopies a Q input b₀ desks)
     (seededRecord a Q input) (seededCopies_originalAlignment a Q input b₀ desks) i).1
@@ -63,8 +61,8 @@ theorem seeded_shared_digest
   have carry : normalizedCarry a Q key.raw key.target = pairCarry r.signing.pair :=
     (show normalizedCarry a Q key.raw key.target = pairCarry (seededRecord a Q input b).pair from rfl).trans
       (congrArg pairCarry pair)
-  have accept : r.signing.accepted = seededPaidMask a Q input b :=
-    shared_accepted input d f (bank a Q) Q (seededPaidTag a Q input) (seededPaidMask a Q input) t
+  have accept : r.signing.accepted = seededPaidAccepted a Q input b :=
+    shared_accepted input d f (bank a Q) Q (seededPaidTag a Q input b₀) (seededPaidAccepted a Q input) t
   have decoder : targetDecoder a Q input e.2.1.1 (rowShifted a Q input e) =
       targetDecoder a Q input key.raw key.target := by
     calc
@@ -88,8 +86,8 @@ theorem seeded_shared_lookup
     (menu : Menu Supplier.Var) (t : SeededMember a Q input) (s : Tp (Q - 6)) :
     letI := seededMemberTab a Q input
     let base := seededPinnedData a Q input desks b₀ d menu
-    let data := sharedData input base (pinnedReads f) (bank a Q) Q (seededPaidTag a Q input)
-      (seededPaidMask a Q input)
+    let data := sharedData input base (pinnedReads f) (bank a Q) Q (seededPaidTag a Q input b₀)
+      (seededPaidAccepted a Q input)
     let r := directRows data (bank a Q) t
     let x := seededCopies a Q input b₀ desks (t,s)
     opening (config r.signing.game) (starts r.signing.salt)

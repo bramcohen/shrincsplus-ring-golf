@@ -80,21 +80,35 @@ theorem offered_to_eligiblePaid (hb : Bank.book ⊆ D) (Q : ℕ)
 
 #print axioms offered_to_eligiblePaid
 
-theorem paidInactiveSuccessOfObservation (hb : Bank.book ⊆ D) (Q : ℕ)
+theorem inactiveSuccessOfObservation (hb : Bank.book ⊆ D) (Q : ℕ)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
     (inside : trialSites a Q ⊆ D) (obs : NormalizedOffer input) :
-    PaidInactiveSuccess d (offerInputs input f) hb Q sites back inside := by
-  unfold PaidInactiveSuccess
+    let rs := directRows d hb
+    ∀ (z : carrier rs Q sites × Half × Half)
+      (ok : (installedDraw rs Q sites back).usable z.1) (p : P),
+      let t := indexAt rs Q sites back ⟨z.1,ok⟩
+      let w := runTrial rs Q sites back inside z
+      ¬ (rs t).menu.active p → Offered w.sk w.h p →
+        ∃ r, Ordered.observed p (Count.physicalZeros w.sk w.h p) w.h
+          ((offerInputs input f).start t p) ((offerInputs input f).higher t p) = some r := by
   intro rs z ok p t w _ out
   obtain ⟨x,v,u,sk,hash,rfl,ret,el⟩ := offered_to_eligiblePaid
-    (paidOrderedData d (offerInputs input f) hb Q) hb Q sites back inside z ok p out
+    d hb Q sites back inside z ok p out
   obtain ⟨seek,high⟩ := jointOwnerStartAt_spec input x.p (offerCarry t x.p)
   rw [offerCarry_eq el] at seek
   have up : (offerInputs input f).higher t x.p := ⟨x,rfl,el⟩
   have hit := obs x v u _ ret seek high _ up
   rw [sk,hash] at hit
   exact hit
+
+theorem paidInactiveSuccessOfObservation (hb : Bank.book ⊆ D) (Q : ℕ)
+    (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
+    (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
+    (inside : trialSites a Q ⊆ D) (obs : NormalizedOffer input) :
+    PaidInactiveSuccess d (offerInputs input f) hb Q sites back inside :=
+  inactiveSuccessOfObservation input (paidOrderedData d (offerInputs input f) hb Q) f
+    hb Q sites back inside obs
 
 theorem paidInactiveSuccess (hb : Bank.book ⊆ D) (Q : ℕ)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
@@ -104,6 +118,7 @@ theorem paidInactiveSuccess (hb : Bank.book ⊆ D) (Q : ℕ)
   paidInactiveSuccessOfObservation input d f hb Q sites back inside
     (deterministic_normalized_observation input)
 
+#print axioms inactiveSuccessOfObservation
 #print axioms paidInactiveSuccessOfObservation
 #print axioms paidInactiveSuccess
 end SignedRow
