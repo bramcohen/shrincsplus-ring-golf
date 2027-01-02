@@ -910,3 +910,35 @@ S1bCheckFast remains reachable before the split and drops out
 after it. Restoring an import of the old checker can restore its
 dependencies. This screen assumes no such imported replacements
 and prices neither their proofs nor the resulting packed graph.
+
+#### Cost of preserving parser tokens and record layout
+
+Keep the inferred-header projection described above, tree
+`fe2a48ca852176ba01eb641c0af254fd643b150e`, the extra Reader
+roots and the guarded v13 packer. Apply the shaker and minifier
+changes from #689 to the corresponding functions in that packer,
+retaining the v13 delimiter rules and frozen-name guards. The
+first patch uses `b08807f9f4ed191a4fe31435730950ae7800bb25`.
+The intermediate run changes only the indentation branch on top
+of that patch. The final run includes the narrower token tests
+in `9d34de203b53fb9294aeb7995e7308911c80039b`.
+
+All figures below are measured bytes from the stage summaries
+and the pinned submission checker. Each submission has 578
+entries and fails the size check alone.
+
+| Changes | R4 | R1 | R2 | Final |
+|---|---:|---:|---:|---:|
+| Control | 52,177,469 | 43,934,027 | 41,294,867 | 39,104,505 |
+| Local opens and broad token tests | 52,176,669 | 43,945,118 | 41,305,386 | 39,115,091 |
+| Also preserve record layout | 52,176,669 | 43,948,926 | 41,309,194 | 39,118,899 |
+| Narrow token tests | 52,176,669 | 43,941,227 | 41,301,495 | 39,111,721 |
+
+The final change costs 7,216 B against the control. It leaves
+5,557,289 B over the cap. Counting lines in the packed candidate
+sources gives 98 bare `open in` and three `namespace GL` lines
+before, zero of either after. The literal pattern `≤[ims]` occurs
+3,390 times before and twice after. Both remaining matches also
+occur in the source projection, in Uniform2754HighSourceTop at
+line 53 and Alias29ContactsPairTape at line 45. These counts
+measure text changes. Full elaboration remains a gap.
