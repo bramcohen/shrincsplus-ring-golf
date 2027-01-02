@@ -189,14 +189,14 @@ theorem seeded_winner_usable_tag (complete : SignerLog.sub.Completeness) :
     let V := S.winnerSpec (pinnedReads f) ordered
     ∀ i : PairGrid (V.P.space (Q - 6)),
       letI : Nonempty (Fin V.dk.N) := V.neFin
-      gridTag (seededTags a Q input) a (domain a Q) Q (Fin V.dk.N) V.P V.tagRow i = none →
+      gridTag (F := F a Q input) (seededTags a Q input) a (domain a Q) Q (Fin V.dk.N) V.P V.tagRow i = none →
         ¬ V.B.usable i.1 := by
   intro S ordered V i _ absent usable
   let T := seededTags a Q input
   let R := Fin (decoded a Q input).N
   let u : SeededMember a Q input := ⟨(V.P.flatten (Q - 6) i.1).1.1, usable⟩
   let y := matchedPerm2752 (F a Q input) T a (domain a Q) R
-    (rowFresh a Q input) (seededSame a Q input) (gridRow T a (domain a Q) Q R V.P i.1)
+    (rowFresh a Q input) (seededSame a Q input) (gridRow (F := F a Q input) T a (domain a Q) Q R V.P i.1)
   have moved : movedRow a Q input u = y := by
     unfold movedRow freshAtMember y
     rw [liftedPerm2752_row] <;> rfl

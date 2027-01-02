@@ -54,7 +54,7 @@ theorem sharedAtDrawOfRelease {E : Type} [Fintype E] [Nonempty R] {keys : ProbCo
   have grid : ReadoutGrid rows Q sites back inside hb u :=
     cacheGrid rows Q sites back inside (fun z => (u.index z).1) hb messages
       (directScan shared hb Q sites back)
-      (Physical.destination PoolReadout.split PoolReadout.identity PoolReadout.shuffle
+      (_root_.Uniform2752.Reader.PM.destination PoolReadout.split PoolReadout.identity PoolReadout.shuffle
         PoolReadout.seed (PoolReadout.cover sites) PoolReadout.raw u.index)
       PoolReadout.secret u.destinationAt u.secretAt u.commonCoins loc issued
   have offers : InactiveOffers shared hb Q sites back inside :=
