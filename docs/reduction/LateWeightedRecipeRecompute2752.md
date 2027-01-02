@@ -86,6 +86,19 @@ passed, because some coefficients in `z*T(c)−T(c+1)`
 have mixed signs. The old receipt gives no automatic
 numerator credit to the recomputed cells.
 
+For a concrete growth example, take a = z = 1 and a
+constant tail `V(j) = 1` for j ≥ 5. The old column
+`(16,16,16,0,2,1,1,…)` passes all five growth checks.
+The coefficients of `32*(T(c)−T(c+1))` at positions
+c,…,c+6 are `(1,4,5,0,−5,−4,−1)`. Start the repair
+from the weakly smaller column `(16,16,16,0,0,1,1,…)`.
+At c=4 it raises V(4) to one. At c=3 the inequality is
+`V(3)+4*V(4) ≥ 5`, so it then raises V(3) to one,
+above the old value zero. This example tests the growth
+system alone and refutes pointwise monotonicity of the
+greedy repair. The original cap must be checked on the
+actual weighted recipe.
+
 ## Cost and cut ownership
 
 The reported neon compaction of all 50 reachable
