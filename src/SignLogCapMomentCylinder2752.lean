@@ -1328,13 +1328,17 @@ theorem ordinalCouple_of_replayed_prefix {State Q I : Type} [DecidableEq Q] [Dec
     induction t with
     | zero =>
       intro _
-      exact ⟨start.symm, rfl, fun _ h => False.elim (List.not_mem_nil h),
-        fun _ h => False.elim (List.not_mem_nil h)⟩
+      refine ⟨start.symm, rfl, ?_, ?_⟩
+      · intro q used
+        cases used
+      · intro i used
+        cases used
     | succ t ih =>
       intro ht
       have lt : t < len := Nat.lt_of_succ_le ht
       have prior := ih (Nat.le_of_lt lt)
       obtain ⟨req, unusedQ, unusedI⟩ := fresh t lt prior
+      have reqPair : request t (before t).hist = some ((site t).1, (site t).2) := req
       have zEq : (before t).z (site t).1 = z₀ (site t).1 :=
         (coupleRun_unused request z₀ ω₀ t).1 _ unusedQ
       have step : before (t + 1) =
@@ -1345,7 +1349,7 @@ theorem ordinalCouple_of_replayed_prefix {State Q I : Type} [DecidableEq Q] [Dec
             usedI := (site t).2 :: (before t).usedI
             stopped := false } := by
         change coupleStep request t (before t) = _
-        simp [coupleStep, prior.2.1, req, unusedQ, unusedI, zEq]
+        simp [coupleStep, prior.2.1, reqPair, unusedQ, unusedI, zEq]
       refine ⟨?_, ?_, ?_, ?_⟩
       · change (before (t + 1)).hist.foldl advance initial = state (t + 1)
         rw [step]
