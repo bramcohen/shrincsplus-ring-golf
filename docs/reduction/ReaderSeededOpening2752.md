@@ -22,6 +22,14 @@ point of the game. The active slot's service still uses the chosen desk.
 
 ## The observed opening
 
+The original seeded_ordered_fields proof used reflexivity for the
+full symbolic salt word. Its source expression is a writeStart of the
+decoded word at its own start. Apply writeNat and start, then rewrite
+the modular start value with ZMod.val_natCast. Commuting the product
+puts it in the order of Nat.div_add_mod. BitVec.eq_of_toNat_eq gives
+the word equality, and starts is the original head by this equality.
+The seed and game fields remain definitional.
+
 For each paid index i, let u = i.1 and e = movedRow u.
 The game and the start of `d₀.row u` are those of
 `seededOrdered_fields`. The winner update changes accepted, the
