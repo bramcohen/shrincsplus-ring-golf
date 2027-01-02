@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterTrial
+import Uniform2754TransportBottomDriverOuterRefresh
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
 open Windows RateAudit Finset Counter92
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -21,6 +21,40 @@ open Projection
 namespace Fresh
 
 open Wide.Scan2754
+section
+variable {f : Failures} (h : usable f) (t : Carry)
+def trial (x : ℕ → Answer) : ℕ → Wide.Scan2754.Cache → ℕ → ℚ
+  | 0,_,_ => 0
+  | _+1,_,0 => 0
+  | n+1,s,k+1 =>
+    if Wide.Scan2754.good (Wide.data h) t (x 0) then 1
+    else trial (fun i => x (i+1)) n (Wide.Scan2754.next h t s k (x 0)).1 (Wide.Scan2754.next h t s k (x 0)).2
+theorem trial_eq (x y : ℕ → Answer) (n : ℕ) (s : Wide.Scan2754.Cache) (k : ℕ)
+    (eq : ∀ i < n, x i = y i) : trial h t x n s k = trial h t y n s k := by
+  induction n generalizing x y s k with
+  | zero => rfl
+  | succ n ih =>
+    cases k with
+    | zero => rfl
+    | succ k =>
+      rw [trial,trial,eq 0 (by omega)]
+      split
+      · rfl
+      · exact ih _ _ _ _ (fun i hi => eq _ (by omega))
+theorem trial_binary (x : ℕ → Answer) (n : ℕ) (s : Wide.Scan2754.Cache) (k : ℕ) :
+    trial h t x n s k = 0 ∨ trial h t x n s k = 1 := by
+  induction n generalizing x s k with
+  | zero => exact Or.inl rfl
+  | succ n ih =>
+    cases k with
+    | zero => exact Or.inl rfl
+    | succ k =>
+      rw [trial]
+      split
+      · exact Or.inr rfl
+      · exact ih _ _ _
+end
+
 variable {f : Failures} (h : usable f) (t : Carry)
 theorem trial_mean (index : ℕ → Salt) (n : ℕ) (s : Wide.Scan2754.Cache) (k : ℕ)
     (inj : ∀ i < n, ∀ j < n, index i = index j → i = j) :
@@ -56,8 +90,6 @@ theorem trial_mean (index : ℕ → Salt) (n : ℕ) (s : Wide.Scan2754.Cache) (k
       · simp only [post,e,if_true,umean_const,add_zero]
       · simp only [post,e,Bool.false_eq_true,if_false,zero_add]
         exact ih shift _ _ same
-#print axioms trial_mean
-
 end Fresh
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

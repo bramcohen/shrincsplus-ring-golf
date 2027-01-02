@@ -1,4 +1,5 @@
-import Uniform2754TransportBottomDriverReplayFees
+import Uniform2754TransportBottomDriverRegion
+import Uniform2754TransportBottomDriverRecoveredStates
 namespace Uniform2754.Compiler.Tape
 open ShrincsGolf
 open Uniform2754.Menu (Answer Label)
@@ -10,6 +11,83 @@ noncomputable section
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 7000
 set_option exponentiation.threshold 550
+section
+section
+variable {sz : Sizes} {K A D : Type} {n : ℕ}
+
+variable (w : Layout K) (a : K → Accepted) (u : Setup K A)
+    (draw : Layout.Output K → Label → Menu.Extra) (s : Service sz (K × Coord))
+    (pg : Raw sz Bool) (g : Gate sz (K × Coord)) (d : Tape n)
+open Channel
+abbrev Snapshot (sz : Sizes) (K : Type) := Option (RunState sz (K × Coord))
+def feeAt : Snapshot sz K → ℚ
+  | none => 0
+  | some z => if (w.firstOperand (w.build a u).excluded z.2 (request z.1)).isSome
+      then Menu.Transport.Probe.ceiling else 0
+
+def outputAt (i : Fin n) : Snapshot sz K → Prop
+  | none => False
+  | some z => ∃ q, observation w a u g z = some q ∧ protectedHit w a q (d i)
+
+theorem fee_eq (i : Fin n) :
+    debit w a u draw s pg g d i.val =
+      feeAt w a u (observe (walk w a u draw s pg g d i.val)) := by
+  unfold debit Action.rent Menu.Transport.Probe.rent
+  have he : Action.live w (w.build a u).excluded (action w a u draw s pg g d i.val)
+      (original (w.build a u)) ↔ (w.firstOperand (w.build a u).excluded (walk w a u draw s pg g d i.val).2
+      (request (walk w a u draw s pg g d i.val).1)).isSome := Iff.rfl
+  rw [if_congr he rfl rfl]
+  generalize walk w a u draw s pg g d i.val = z
+  rcases z with ⟨⟨t,es⟩,r⟩
+  cases t with
+  | done b => exact if_neg (silent w _ r)
+  | ask | sign => rfl
+
+theorem output_eq (i : Fin n) :
+    strike w a u draw s pg g d i ↔
+      outputAt w a u g d i (observe (walk w a u draw s pg g d i.val)) := by
+  unfold strike
+  generalize walk w a u draw s pg g d i.val = z
+  rcases z with ⟨⟨t,es⟩,r⟩
+  cases t with
+  | done b => simp [observation,observe,outputAt]
+  | ask | sign => rfl
+end
+
+variable {sz : Sizes} {K A D : Type} {n : ℕ}
+
+variable (w : Layout K) (a : K → Accepted) (u : Setup K A)
+    (draw : Layout.Output K → Label → Menu.Extra) (s : Service sz (K × Coord))
+    (pg : Raw sz Bool) (g : Gate sz (K × Coord)) (d : Tape n)
+open Channel
+open Short2755.Primary.RootGame.Alias29.External.Projection (Dig DigTab Starts frame opening)
+open _root_.Alias29.TableRun
+variable (c : Channel sz (K × Coord)) (δ : Dig) (r : Starts) (T : DigTab)
+def rebuilt (f : CoreState) (n : ℕ) :=
+  states (original (w.build a u))
+    (c.responding frame (fun z => digestAt f z.1 z.2) (signedAt f)) pg n
+theorem replay_fees (L : ℕ) (safe : pg.Safe L) (b : CoreState) (ok : TInv δ r T b)
+    (source : install w a u draw (taped s g d) = c.responding frame T (opening δ r T)) :
+    let f := c.ending δ r T (original (w.build a u)) pg [] (fun _ => false) n L b
+    let reads := rebuilt w a u pg c f n
+    (∑ i : Fin n, debit w a u draw s pg g d i.val) = (∑ i, feeAt w a u (reads i)) ∧
+    survival w a u draw s pg g d n = flag (∀ i, ¬outputAt w a u g d i (reads i)) := by
+  have eq := c.states_from_terminal δ r T (original (w.build a u)) pg n L safe b ok
+  dsimp only at eq ⊢
+  unfold rebuilt
+  rw [eq,← source]
+  constructor
+  · exact Finset.sum_congr rfl (fun i _ => fee_eq w a u draw s pg g d i)
+  · unfold survival
+    apply congrArg flag
+    apply propext
+    constructor
+    · intro h i
+      exact mt (output_eq w a u draw s pg g d i).mpr (h i i.isLt)
+    · intro h i _
+      exact mt (output_eq w a u draw s pg g d i).mp (h i)
+end
+
 variable {sz : Sizes} {K A D : Type} {n : ℕ}
 
 variable (w : Layout K) (a : K → Accepted) (u : Setup K A)
@@ -42,6 +120,5 @@ theorem source_wrapped (decode : Query → Option (Salt × Message)) :
   funext es q v
   unfold aux
   cases decode q <;> rfl
-#print axioms source_wrapped
 end
 end Uniform2754.Compiler.Tape

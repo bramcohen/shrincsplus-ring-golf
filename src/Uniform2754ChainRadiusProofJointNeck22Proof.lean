@@ -78,213 +78,77 @@ theorem quoteRow (z h : ℕ) (hp : 0 < h)
   | 2 => rfl
   | _+3 => rfl
 
-theorem price2 (n : ℕ) :
-    fee L B (costs big s 2 n) = (132096+512*B) := by
-  have eq : costs big s 2 0 = ⟨132096,512,0,0⟩ := by
-    fin_cases s <;> cases big <;> apply ticketEq <;> decide +kernel
-  have same : costs big s 2 n = costs big s 2 0 := by
-    unfold costs payAt
-    split <;> rfl
-  rw [same,eq]
-  simp [fee]
+private theorem mkP (h a b : ℕ)
+    (eq : costs big s h 0 = ⟨a,b,0,0⟩ := by fin_cases s <;> cases big <;> apply ticketEq <;> decide +kernel) (n : ℕ) :
+    fee L B (costs big s h n) = a+b*B := by
+  have same : costs big s h n = costs big s h 0 := by unfold costs payAt; split <;> rfl
+  rw [same,eq]; simp [fee]
+
+private theorem mkV (h prev : ℕ) {z p0 s0 : ℕ} {prevR : ℕ → ℕ → ℕ → ℕ}
+    (hs0 : s ≠ 0) (hp : ∀ n, fee L B (costs big s h n) = p0) (hprev : Real L B big s prev prevR)
+    (hs : ∀ b k g, ∑ i ∈ (shape big s).bands h, fee L B (costs big s i (g i)) = s0)
+    (hlo : (shape big s).down h = prev := by fin_cases s <;> cases big <;> decide +kernel)
+    (hpos : 0 < h := by decide) (hlt : prev < h := by decide)
+    (hz : ∀ k, opcode 22 (4+s.val) h k = ((z >>> (2*(k-1)))%4) := by intro k; fin_cases s <;> first | exact (hs0 rfl).elim | rfl) :
+    Real L B big s h (WarmMini.row z h p0 s0 prevR) := by
+  refine realizeRow hpos (by rw [hlo]; exact hlt) (fun _ => rfl) hp (quoteRow big s z h hpos hz) hs ?_
+  rw [hlo]; exact hprev
+
+theorem price2 := mkP L B big s 2 132096 512
 
 theorem valid2 (hs : s ≠ 0) : Real L B big s 2 (WarmMini.Neck22.d2 B) := by
-  have lo : (shape big s).down 2 = 0 := by fin_cases s <;> cases big <;> decide +kernel
-  unfold Real WarmMini.Neck22.d2
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price2 L B big s) (quoteRow big s _ _ (by decide) ?_) ?_ ?_
-  · intro k
-    fin_cases s
-    · exact (hs rfl).elim
-    all_goals rfl
-  · intro b k g
-    have bands : (shape big s).bands 2 = ({2} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
-    rw [bands,Finset.sum_singleton]
-    simp only [price2 L B big s]
-  · rw [lo]
-    exact emptyRow L B big s
+  unfold WarmMini.Neck22.d2; exact mkV L B big s 2 0 hs (price2 L B big s) (emptyRow L B big s) fun _ _ _ => by
+    have h : (shape big s).bands 2 = ({2} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
+    rw [h,Finset.sum_singleton]; simp only [price2 L B big s]
 
-theorem price6 (n : ℕ) :
-    fee L B (costs big s 6 n) = (66560+256*B) := by
-  have eq : costs big s 6 0 = ⟨66560,256,0,0⟩ := by
-    fin_cases s <;> cases big <;> apply ticketEq <;> decide +kernel
-  have same : costs big s 6 n = costs big s 6 0 := by
-    unfold costs payAt
-    split <;> rfl
-  rw [same,eq]
-  simp [fee]
+theorem price6 := mkP L B big s 6 66560 256
 
 theorem valid6 (hs : s ≠ 0) : Real L B big s 6 (WarmMini.Neck22.d6 B) := by
-  have lo : (shape big s).down 6 = 2 := by fin_cases s <;> cases big <;> decide +kernel
-  unfold Real WarmMini.Neck22.d6
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price6 L B big s) (quoteRow big s _ _ (by decide) ?_) ?_ ?_
-  · intro k
-    fin_cases s
-    · exact (hs rfl).elim
-    all_goals rfl
-  · intro b k g
-    have bands : (shape big s).bands 6 = ({2,6} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price2 L B big s,price6 L B big s]
-  · rw [lo]
-    exact valid2 L B big s hs
+  unfold WarmMini.Neck22.d6; exact mkV L B big s 6 2 hs (price6 L B big s) (valid2 L B big s hs) fun _ _ _ => by
+    have h : (shape big s).bands 6 = ({2,6} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price2 L B big s,price6 L B big s]
 
-theorem price14 (n : ℕ) :
-    fee L B (costs big s 14 n) = (33792+128*B) := by
-  have eq : costs big s 14 0 = ⟨33792,128,0,0⟩ := by
-    fin_cases s <;> cases big <;> apply ticketEq <;> decide +kernel
-  have same : costs big s 14 n = costs big s 14 0 := by
-    unfold costs payAt
-    split <;> rfl
-  rw [same,eq]
-  simp [fee]
+theorem price14 := mkP L B big s 14 33792 128
 
 theorem valid14 (hs : s ≠ 0) : Real L B big s 14 (WarmMini.Neck22.d14 B) := by
-  have lo : (shape big s).down 14 = 6 := by fin_cases s <;> cases big <;> decide +kernel
-  unfold Real WarmMini.Neck22.d14
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price14 L B big s) (quoteRow big s _ _ (by decide) ?_) ?_ ?_
-  · intro k
-    fin_cases s
-    · exact (hs rfl).elim
-    all_goals rfl
-  · intro b k g
-    have bands : (shape big s).bands 14 = ({2,6,14} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price2 L B big s,price6 L B big s,price14 L B big s,add_assoc]
-  · rw [lo]
-    exact valid6 L B big s hs
+  unfold WarmMini.Neck22.d14; exact mkV L B big s 14 6 hs (price14 L B big s) (valid6 L B big s hs) fun _ _ _ => by
+    have h : (shape big s).bands 14 = ({2,6,14} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price2 L B big s,price6 L B big s,price14 L B big s,add_assoc]
 
-theorem price30 (n : ℕ) :
-    fee L B (costs big s 30 n) = (17408+64*B) := by
-  have eq : costs big s 30 0 = ⟨17408,64,0,0⟩ := by
-    fin_cases s <;> cases big <;> apply ticketEq <;> decide +kernel
-  have same : costs big s 30 n = costs big s 30 0 := by
-    unfold costs payAt
-    split <;> rfl
-  rw [same,eq]
-  simp [fee]
+theorem price30 := mkP L B big s 30 17408 64
 
 theorem valid30 (hs : s ≠ 0) : Real L B big s 30 (WarmMini.Neck22.d30 B) := by
-  have lo : (shape big s).down 30 = 14 := by fin_cases s <;> cases big <;> decide +kernel
-  unfold Real WarmMini.Neck22.d30
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price30 L B big s) (quoteRow big s _ _ (by decide) ?_) ?_ ?_
-  · intro k
-    fin_cases s
-    · exact (hs rfl).elim
-    all_goals rfl
-  · intro b k g
-    have bands : (shape big s).bands 30 = ({2,6,14,30} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price2 L B big s,price6 L B big s,price14 L B big s,price30 L B big s,add_assoc]
-  · rw [lo]
-    exact valid14 L B big s hs
+  unfold WarmMini.Neck22.d30; exact mkV L B big s 30 14 hs (price30 L B big s) (valid14 L B big s hs) fun _ _ _ => by
+    have h : (shape big s).bands 30 = ({2,6,14,30} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price2 L B big s,price6 L B big s,price14 L B big s,price30 L B big s,add_assoc]
 
-theorem price62 (n : ℕ) :
-    fee L B (costs big s 62 n) = (9216+32*B) := by
-  have eq : costs big s 62 0 = ⟨9216,32,0,0⟩ := by
-    fin_cases s <;> cases big <;> apply ticketEq <;> decide +kernel
-  have same : costs big s 62 n = costs big s 62 0 := by
-    unfold costs payAt
-    split <;> rfl
-  rw [same,eq]
-  simp [fee]
+theorem price62 := mkP L B big s 62 9216 32
 
 theorem valid62 (hs : s ≠ 0) : Real L B big s 62 (WarmMini.Neck22.d62 B) := by
-  have lo : (shape big s).down 62 = 30 := by fin_cases s <;> cases big <;> decide +kernel
-  unfold Real WarmMini.Neck22.d62
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price62 L B big s) (quoteRow big s _ _ (by decide) ?_) ?_ ?_
-  · intro k
-    fin_cases s
-    · exact (hs rfl).elim
-    all_goals rfl
-  · intro b k g
-    have bands : (shape big s).bands 62 = ({2,6,14,30,62} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price2 L B big s,price6 L B big s,price14 L B big s,price30 L B big s,price62 L B big s,add_assoc]
-  · rw [lo]
-    exact valid30 L B big s hs
+  unfold WarmMini.Neck22.d62; exact mkV L B big s 62 30 hs (price62 L B big s) (valid30 L B big s hs) fun _ _ _ => by
+    have h : (shape big s).bands 62 = ({2,6,14,30,62} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price2 L B big s,price6 L B big s,price14 L B big s,price30 L B big s,price62 L B big s,add_assoc]
 
-theorem price126 (n : ℕ) :
-    fee L B (costs big s 126 n) = (5120+16*B) := by
-  have eq : costs big s 126 0 = ⟨5120,16,0,0⟩ := by
-    fin_cases s <;> cases big <;> apply ticketEq <;> decide +kernel
-  have same : costs big s 126 n = costs big s 126 0 := by
-    unfold costs payAt
-    split <;> rfl
-  rw [same,eq]
-  simp [fee]
+theorem price126 := mkP L B big s 126 5120 16
 
 theorem valid126 (hs : s ≠ 0) : Real L B big s 126 (WarmMini.Neck22.d126 B) := by
-  have lo : (shape big s).down 126 = 62 := by fin_cases s <;> cases big <;> decide +kernel
-  unfold Real WarmMini.Neck22.d126
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price126 L B big s) (quoteRow big s _ _ (by decide) ?_) ?_ ?_
-  · intro k
-    fin_cases s
-    · exact (hs rfl).elim
-    all_goals rfl
-  · intro b k g
-    have bands : (shape big s).bands 126 = ({2,6,14,30,62,126} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price2 L B big s,price6 L B big s,price14 L B big s,price30 L B big s,price62 L B big s,price126 L B big s,add_assoc]
-  · rw [lo]
-    exact valid62 L B big s hs
+  unfold WarmMini.Neck22.d126; exact mkV L B big s 126 62 hs (price126 L B big s) (valid62 L B big s hs) fun _ _ _ => by
+    have h : (shape big s).bands 126 = ({2,6,14,30,62,126} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price2 L B big s,price6 L B big s,price14 L B big s,price30 L B big s,price62 L B big s,price126 L B big s,add_assoc]
 
-theorem price254 (n : ℕ) :
-    fee L B (costs big s 254 n) = (3072+8*B) := by
-  have eq : costs big s 254 0 = ⟨3072,8,0,0⟩ := by
-    fin_cases s <;> cases big <;> apply ticketEq <;> decide +kernel
-  have same : costs big s 254 n = costs big s 254 0 := by
-    unfold costs payAt
-    split <;> rfl
-  rw [same,eq]
-  simp [fee]
+theorem price254 := mkP L B big s 254 3072 8
 
 theorem valid254 (hs : s ≠ 0) : Real L B big s 254 (WarmMini.Neck22.d254 B) := by
-  have lo : (shape big s).down 254 = 126 := by fin_cases s <;> cases big <;> decide +kernel
-  unfold Real WarmMini.Neck22.d254
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price254 L B big s) (quoteRow big s _ _ (by decide) ?_) ?_ ?_
-  · intro k
-    fin_cases s
-    · exact (hs rfl).elim
-    all_goals rfl
-  · intro b k g
-    have bands : (shape big s).bands 254 = ({2,6,14,30,62,126,254} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price2 L B big s,price6 L B big s,price14 L B big s,price30 L B big s,price62 L B big s,price126 L B big s,price254 L B big s,add_assoc]
-  · rw [lo]
-    exact valid126 L B big s hs
+  unfold WarmMini.Neck22.d254; exact mkV L B big s 254 126 hs (price254 L B big s) (valid126 L B big s hs) fun _ _ _ => by
+    have h : (shape big s).bands 254 = ({2,6,14,30,62,126,254} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price2 L B big s,price6 L B big s,price14 L B big s,price30 L B big s,price62 L B big s,price126 L B big s,price254 L B big s,add_assoc]
 
-theorem price510 (n : ℕ) :
-    fee L B (costs big s 510 n) = (1024+2*B) := by
-  have eq : costs big s 510 0 = ⟨1024,2,0,0⟩ := by
-    fin_cases s <;> cases big <;> apply ticketEq <;> decide +kernel
-  have same : costs big s 510 n = costs big s 510 0 := by
-    unfold costs payAt
-    split <;> rfl
-  rw [same,eq]
-  simp [fee]
+theorem price510 := mkP L B big s 510 1024 2
 
 theorem valid510 (hs : s ≠ 0) : Real L B big s 510 (WarmMini.Neck22.d510 B) := by
-  have lo : (shape big s).down 510 = 254 := by fin_cases s <;> cases big <;> decide +kernel
-  unfold Real WarmMini.Neck22.d510
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price510 L B big s) (quoteRow big s _ _ (by decide) ?_) ?_ ?_
-  · intro k
-    fin_cases s
-    · exact (hs rfl).elim
-    all_goals rfl
-  · intro b k g
-    have bands : (shape big s).bands 510 = ({2,6,14,30,62,126,254,510} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price2 L B big s,price6 L B big s,price14 L B big s,price30 L B big s,price62 L B big s,price126 L B big s,price254 L B big s,price510 L B big s,add_assoc]
-  · rw [lo]
-    exact valid254 L B big s hs
+  unfold WarmMini.Neck22.d510; exact mkV L B big s 510 254 hs (price510 L B big s) (valid254 L B big s hs) fun _ _ _ => by
+    have h : (shape big s).bands 510 = ({2,6,14,30,62,126,254,510} : Finset ℕ) := by fin_cases s <;> cases big <;> decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price2 L B big s,price6 L B big s,price14 L B big s,price30 L B big s,price62 L B big s,price126 L B big s,price254 L B big s,price510 L B big s,add_assoc]
 
 def earlyCard := Join.cards (fun _ => 8)
   (fun i => Wide.demand 22 (Ordinary2754.cap 22) 28 i 8 - 22 * (2^(i.val+1)-2))

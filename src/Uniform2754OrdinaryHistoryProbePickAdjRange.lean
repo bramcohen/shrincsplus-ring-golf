@@ -1,4 +1,4 @@
-import Uniform2754OrdinaryHistoryProbePickAdjEntry
+import Uniform2754OrdinaryHistoryProbePickAdjDot
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
 open Finset Contacts Cover Batch Paths
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
@@ -10,6 +10,32 @@ set_option maxRecDepth 14000
 
 namespace Seam.Assignment
 open Signed
+
+section
+abbrev Vectors := List (ℚ × ℚ)
+
+theorem mixCat (A B : Vectors) (f : ℕ → ℚ) (i : ℕ) :
+    mix (A ++ B) f i = mix A (mix B f) i := by
+  induction A generalizing i with
+  | nil => rfl
+  | cons a A ih => simp only [List.cons_append,mix,ih]
+
+def entry (d e s R r : ℕ) (cs : List Block) (Y : Vectors) (X : ℕ → Vectors)
+    (f : ℕ → ℚ) (h : ℕ) :=
+  let D := d + (e-r)
+  ((h.choose r * e.descFactorial r * D.factorial * R.descFactorial s : ℕ) : ℚ) *
+    aggregate cs (fun a k => if a=D then dot Y.length (coeff Y)
+      (mix (X k) f) (h-r) else 0)
+
+theorem adjEntry (A Y : Vectors) (X : ℕ → Vectors) (e s R r : ℕ) (cs : List Block)
+    (f : ℕ → ℚ) :
+    mix A (bill A.length e s R r cs (fun i k => mix (Y ++ X k) f i)) 0 =
+    ∑ h ∈ range (A.length+1),coeff A h * entry A.length e s R r cs Y X f h := by
+  rw [mixDot,dot]
+  apply sum_congr rfl
+  intro h _
+  simp only [Nat.zero_add,entry,bill,mixCat,mixDot Y]
+end
 
 variable {D G N W : Type} [Fintype D] [Fintype G] [Fintype N] [Fintype W]
     [DecidableEq D] [DecidableEq G] [DecidableEq N] [DecidableEq W]
@@ -43,9 +69,6 @@ theorem capacity (d e s n m r : ℕ) (h : feasible d e s n m r) :
   unfold channel
   by_cases p : d>12 ∨ e>12 <;> by_cases t : s>3 <;>
     simp only [if_pos,if_neg,p,t,↓reduceIte] <;> omega
-
-#print axioms feasibleSide
-#print axioms capacity
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -47,34 +47,34 @@ private def s1 := s2.step P 31
 private def s0 := s1.step P 32
 
 def ceiling10 : ℕ := 1147203286600277312273147573546695633514326767594652041216
-theorem bound10 : Shared factors (atLoad row 10) ceiling10 := s0.b 10 ceiling10
+theorem bound10 := s0.b 10 ceiling10
 
 def ceiling11 : ℕ := 1425728821121685012319647279111573388276060761513293097652
-theorem bound11 : Shared factors (atLoad row 11) ceiling11 := s0.b 11 ceiling11
+theorem bound11 := s0.b 11 ceiling11
 
 def ceiling12 : ℕ := 1741672897493952651393568961051284613939487483898944035491
-theorem bound12 : Shared factors (atLoad row 12) ceiling12 := s0.b 12 ceiling12
+theorem bound12 := s0.b 12 ceiling12
 
 def ceiling13 : ℕ := 2097015335328538382467369894505707336928967166432507588084
-theorem bound13 : Shared factors (atLoad row 13) ceiling13 := s0.b 13 ceiling13
+theorem bound13 := s0.b 13 ceiling13
 
 def ceiling14 : ℕ := 2493756626259456215993303711160881638780330886717893982777
-theorem bound14 : Shared factors (atLoad row 14) ceiling14 := s0.b 14 ceiling14
+theorem bound14 := s0.b 14 ceiling14
 
 def ceiling15 : ℕ := 2933917903696635263403707259178066706599013883733943119648
-theorem bound15 : Shared factors (atLoad row 15) ceiling15 := s0.b 15 ceiling15
+theorem bound15 := s0.b 15 ceiling15
 
 def ceiling16 : ℕ := 3419541056376320600641066741905377734279943658231464839110
-theorem bound16 : Shared factors (atLoad row 16) ceiling16 := s0.b 16 ceiling16
+theorem bound16 := s0.b 16 ceiling16
 
 def ceiling17 : ℕ := 3952688982947767314625528469506296056320637462742993891792
-theorem bound17 : Shared factors (atLoad row 17) ceiling17 := s0.b 17 ceiling17
+theorem bound17 := s0.b 17 ceiling17
 
 def ceiling18 : ℕ := 4535445984876898330717977297886555937746324106339767723996
-theorem bound18 : Shared factors (atLoad row 18) ceiling18 := s0.b 18 ceiling18
+theorem bound18 := s0.b 18 ceiling18
 
 def ceiling19 : ℕ := 5169918295002412698628069015265326642248881383001426647403
-theorem bound19 : Shared factors (atLoad row 19) ceiling19 := s0.b 19 ceiling19
+theorem bound19 := s0.b 19 ceiling19
 
 end Fast.ShareR32K1N19
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

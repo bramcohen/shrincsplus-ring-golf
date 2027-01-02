@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterMeterSwap
+import Uniform2754TransportBottomDriverOuterMeterQuote
 namespace Uniform2754.Compiler.Tape
 open ShrincsGolf OracleComp OracleSpec
 open _root_.Alias29.Contest
@@ -29,6 +29,33 @@ open scoped ENNReal
 namespace Outer
 namespace Joint
 namespace Services
+section
+variable {E I : Type} [Fintype E] [Fintype I]
+    (ξ : Law E) (u : E → Supply) (emit : E → Starts → DigTab → I)
+def mean (v : I → Table → ℚ) := (inputs ξ u emit).ev fun i => (counting Table).ev (v i)
+theorem mean_nn {X : Type} [Fintype X] (μ : Law X) (v : X → ℚ)
+    (h : ∀ x, 0 ≤ v x) : 0 ≤ μ.ev v := sum_nonneg fun x _ => mul_nonneg (μ.pos x) (h x)
+theorem commute {A B X : Type} [Fintype X] (μ : Law X) (p : ProbComp A) (q : ProbComp B)
+    (f : X → A → B → ℝ≥0∞) :
+    (expectedValue p fun a => expectedValue q fun b => avg μ fun x => f x a b) =
+      avg μ (fun x => expectedValue p fun a => expectedValue q fun b => f x a b) := by
+  rw [avg_ev]
+  apply congrArg (expectedValue p)
+  funext a
+  rw [avg_ev]
+theorem mean_swap (v : I → Table → ℚ) (h : ∀ i U, 0 ≤ v i U) :
+    ENNReal.ofReal (mean ξ u emit v : ℝ) =
+      avg ξ (fun e => avg (counting Table) fun U =>
+        expectedValue (tab (fun (_ : Message) => (u e).salt)) fun r =>
+          expectedValue (tab (fun (_ : Salt × Message) => (u e).answer)) fun H =>
+            ENNReal.ofReal (v (emit e r H) U : ℝ)) := by
+  rw [mean,←avg_nonneg _ _ (fun i => mean_nn _ _ (h i)),inputs_avg]
+  apply congrArg (avg ξ)
+  funext e
+  rw [←commute]
+  simp only [avg_nonneg (counting Table) _ (h _)]
+end
+
 variable {E I : Type} [Fintype E] [Fintype I]
     (ξ : Law E) (u : E → Supply) (emit : E → Starts → DigTab → I)
     (a : E → Table → Engine) (g : E → DigGame) (Q L : ℕ) (w : Windows.Row)
@@ -70,7 +97,6 @@ theorem line_cost (m : I → Table → ℚ) (p : Priced u emit a g Q L m) :
   rw [p.salt e]
   exact (a e U).reader_bound (g e) U Q L w (p.safe e U) (p.quiet e) (u e).answer
     (p.distribution e) (fun r H => m (emit e r H) U) (p.caps e U)
-#print axioms line_cost
 end Services
 end Joint
 end Outer

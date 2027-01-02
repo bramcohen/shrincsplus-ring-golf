@@ -25,24 +25,8 @@ def thresholds : List ℕ := [180, 181, 182, 183, 184, 185, 186, 187, 190, 193, 
 private theorem threshold_dates : (List.range 36).all (fun s =>
     thresholds.contains ((Wave.coverage 40 Wave.cap40 Q40.u Q40.d).getD s 0)) = true := by
   decide +kernel
-private theorem words180 : Sieve.Later.Words.complete TK 40 180 = true := by decide +kernel
-private theorem words181 : Sieve.Later.Words.complete TK 40 181 = true := by decide +kernel
-private theorem words182 : Sieve.Later.Words.complete TK 40 182 = true := by decide +kernel
-private theorem words183 : Sieve.Later.Words.complete TK 40 183 = true := by decide +kernel
-private theorem words184 : Sieve.Later.Words.complete TK 40 184 = true := by decide +kernel
-private theorem words185 : Sieve.Later.Words.complete TK 40 185 = true := by decide +kernel
-private theorem words186 : Sieve.Later.Words.complete TK 40 186 = true := by decide +kernel
-private theorem words187 : Sieve.Later.Words.complete TK 40 187 = true := by decide +kernel
-private theorem words190 : Sieve.Later.Words.complete TK 40 190 = true := by decide +kernel
-private theorem words193 : Sieve.Later.Words.complete TK 40 193 = true := by decide +kernel
-private theorem words197 : Sieve.Later.Words.complete TK 40 197 = true := by decide +kernel
-private theorem words202 : Sieve.Later.Words.complete TK 40 202 = true := by decide +kernel
-private theorem words206 : Sieve.Later.Words.complete TK 40 206 = true := by decide +kernel
-private theorem words211 : Sieve.Later.Words.complete TK 40 211 = true := by decide +kernel
-private theorem words214 : Sieve.Later.Words.complete TK 40 214 = true := by decide +kernel
-private theorem words216 : Sieve.Later.Words.complete TK 40 216 = true := by decide +kernel
-private theorem threshold_words : thresholds.all (Sieve.Later.Words.complete TK 40) = true := by
-  simp only [thresholds, List.all_cons, List.all_nil, words180, words181, words182, words183, words184, words185, words186, words187, words190, words193, words197, words202, words206, words211, words214, words216, Bool.and_self]
+private theorem threshold_words : thresholds.all (Sieve.Later.Words.complete TK 40) = true :=
+  all_c4 (all_c4 (all_c4 (all_c4 all_nil)))
 theorem words_complete (s : ℕ) (hs : s < 36) :
     Sieve.Later.Words.complete TK 40 ((Wave.coverage 40 Wave.cap40 Q40.u Q40.d).getD s 0) = true := by
   apply List.all_eq_true.mp threshold_words
@@ -61,8 +45,4 @@ def cellDataOf (k : Fin 3) : CellData := cellDataFrom fronts loadBundle.2.2 k
 def earlyOf (k : Fin 3) : List Retained.Compact.Item := earlyFrom 40 loadBundle.2.2 k
 def middleOf (k : Fin 3) : List Retained.Compact.Item := middleFrom 40 loadBundle.2.2 k
 
-#print axioms caps_K
-#print axioms words_complete
-#print axioms wave_valid
-#print axioms cyclic_book
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Load40

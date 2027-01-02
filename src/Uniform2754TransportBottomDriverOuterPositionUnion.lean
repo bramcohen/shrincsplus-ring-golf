@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterPositionLoss
+import Uniform2754TransportBottomDriverOuterPositionConditional
 namespace Uniform2754.Compiler.Tape
 open ShrincsGolf OracleComp OracleSpec
 open _root_.Alias29.Contest
@@ -28,6 +28,39 @@ open OracleComp.EvalDist
 open scoped ENNReal
 namespace Outer
 namespace Joint
+section
+variable {P : Type} [Fintype P] [DecidableEq P] {Q : ℕ} (ok : P → Finset Table)
+    (z : P → (P → Table) → Charge Q) (blank : Table)
+def failure (d : Charge Q) (T : Table) :=
+  Lost d.m d.pos d.key d.policy d.fuel d.again d.fs d.pg d.tp d.adv Q d.setup d.sk d.oracle T
+def binary (d : Charge Q) : Charge Q := { d with
+  f T := if failure d T then 1 else 0
+  one T := by split <;> decide
+  lost T h := by
+    split at h
+    · assumption
+    exact (lt_irrefl _ h).elim
+}
+def anyLoss (r : P → Table) : Prop := ∃ p, r p ∈ ok p ∧ failure (fixed z blank p r) (r p)
+def batch (p : P) (r : P → Table) := binary (z p r)
+theorem loss_covered (r : P → Table) :
+    (if anyLoss ok z blank r then (1:ℚ) else 0) ≤
+      ∑ p, localCost ok (batch z) blank p r := by
+  have nn (p : P) : 0 ≤ localCost ok (batch z) blank p r := by
+    simp only [localCost,fixed,batch,binary]
+    split
+    · split <;> decide
+    exact le_rfl
+  split
+  · rename_i h
+    obtain ⟨p,hp,fail⟩ := h
+    refine le_trans ?_ (single_le_sum (f:=fun p => localCost ok (batch z) blank p r) (fun p _ => nn p) (mem_univ p))
+    simp only [localCost,if_pos hp]
+    change 1 ≤ if failure (fixed z blank p r) (r p) then (1:ℚ) else 0
+    rw [if_pos fail]
+  exact sum_nonneg (fun p _ => nn p)
+end
+
 variable {P : Type} [Fintype P] [DecidableEq P] {Q : ℕ} (ok : P → Finset Table)
     (z : P → (P → Table) → Charge Q) (blank : Table)
 theorem union_billed (fallback : (P → Table) → Fin (Q-2) → Action.Pair)
@@ -42,7 +75,6 @@ theorem union_billed (fallback : (P → Table) → Fin (Q-2) → Action.Pair)
   refine billed ok (batch z) blank fallback k aligned event rest ?_ distinct agree
   intro r h
   exact (cover r h).trans (add_le_add (add_le_add (loss_covered ok z blank r) le_rfl) le_rfl)
-#print axioms union_billed
 end Joint
 end Outer
 end
