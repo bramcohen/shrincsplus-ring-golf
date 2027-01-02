@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignUpperOfferCall
 import EvaluatedHashStep
 import IssuedPaths
@@ -26,23 +27,23 @@ def packetCode (h : Tree) : List (BitVec 32) :=
 private theorem packet_at (h : Tree) : CodeAt image h.callback (packetCode h) := by
   cases h <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-abbrev pack1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x2) (.c 0xfffffffffffff810#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.bin .srl e1 (.c 19#64))
-  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := e2, r10 := (.c 0x4000#64), r11 := (.c 64#64), r12 := (.c 0x4040#64) }, [(⟨none, 0x4038#64⟩, (.c 0#64)), (⟨none, 0x4030#64⟩, (.c 0#64)), (⟨none, 0x4028#64⟩, (.reg .x16)), (⟨none, 0x4020#64⟩, (.reg .x15)), (⟨none, 0x4018#64⟩, (.reg .x13)), (⟨none, 0x4010#64⟩, (.reg .x12)), (⟨none, 0x4008#64⟩, e2), (⟨none, 0x4000#64⟩, (.bin .or (.bin .sll (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff820#64))) (.c 12#64)) (.c 0x104#64)))], [.ne ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ ⟨none, 0x4000#64⟩, .valid ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffff820#64⟩ 8]⟩, (.c 0x268c#64), .ecall, 17, 17⟩
+abbrev pack1.res : Result :=
+  let e0 := (bA (eR .x2) (eC 0xfffffffffffff810))
+  let e1 := (.ld e0)
+  let e2 := (bR e1 (eC 19))
+  ⟨⟨{ RegFile.init with r5 := (eC 0), r6 := e2, r10 := (eC 0x4000), r11 := (eC 64), r12 := (eC 0x4040) }, [(⟨none, 0x4038#64⟩, (eC 0)), (⟨none, 0x4030#64⟩, (eC 0)), (⟨none, 0x4028#64⟩, (eR .x16)), (⟨none, 0x4020#64⟩, (eR .x15)), (⟨none, 0x4018#64⟩, (eR .x13)), (⟨none, 0x4010#64⟩, (eR .x12)), (⟨none, 0x4008#64⟩, e2), (⟨none, 0x4000#64⟩, (bO (bL (.ld (bA (eR .x2) (eC 0xfffffffffffff820))) (eC 12)) (eC 0x104)))], [.ne (mA .x2 0xfffffffffffff810) ⟨none, 0x4000#64⟩, .valid (mA .x2 0xfffffffffffff810) 8, .valid (mA .x2 0xfffffffffffff820) 8]⟩, (eC 0x268c), .ecall, 17, 17⟩
 theorem pack1 : (symRun {noAlias := true} (packetCode .one) 0x2648#64 18) = some pack1.res := by rfl
-abbrev pack2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x2) (.c 0xfffffffffffff810#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.bin .srl e1 (.c 28#64))
-  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := e2, r10 := (.c 0x4000#64), r11 := (.c 64#64), r12 := (.c 0x4040#64) }, [(⟨none, 0x4038#64⟩, (.c 0#64)), (⟨none, 0x4030#64⟩, (.c 0#64)), (⟨none, 0x4028#64⟩, (.reg .x16)), (⟨none, 0x4020#64⟩, (.reg .x15)), (⟨none, 0x4018#64⟩, (.reg .x13)), (⟨none, 0x4010#64⟩, (.reg .x12)), (⟨none, 0x4008#64⟩, e2), (⟨none, 0x4000#64⟩, (.bin .or (.bin .sll (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff828#64))) (.c 12#64)) (.c 0x204#64)))], [.ne ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ ⟨none, 0x4000#64⟩, .valid ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffff828#64⟩ 8]⟩, (.c 0x2c54#64), .ecall, 17, 17⟩
+abbrev pack2.res : Result :=
+  let e0 := (bA (eR .x2) (eC 0xfffffffffffff810))
+  let e1 := (.ld e0)
+  let e2 := (bR e1 (eC 28))
+  ⟨⟨{ RegFile.init with r5 := (eC 0), r6 := e2, r10 := (eC 0x4000), r11 := (eC 64), r12 := (eC 0x4040) }, [(⟨none, 0x4038#64⟩, (eC 0)), (⟨none, 0x4030#64⟩, (eC 0)), (⟨none, 0x4028#64⟩, (eR .x16)), (⟨none, 0x4020#64⟩, (eR .x15)), (⟨none, 0x4018#64⟩, (eR .x13)), (⟨none, 0x4010#64⟩, (eR .x12)), (⟨none, 0x4008#64⟩, e2), (⟨none, 0x4000#64⟩, (bO (bL (.ld (bA (eR .x2) (eC 0xfffffffffffff828))) (eC 12)) (eC 0x204)))], [.ne (mA .x2 0xfffffffffffff810) ⟨none, 0x4000#64⟩, .valid (mA .x2 0xfffffffffffff810) 8, .valid (mA .x2 0xfffffffffffff828) 8]⟩, (eC 0x2c54), .ecall, 17, 17⟩
 theorem pack2 : (symRun {noAlias := true} (packetCode .two) 0x2c10#64 18) = some pack2.res := by rfl
-abbrev pack3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x2) (.c 0xfffffffffffff810#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.bin .srl e1 (.c 37#64))
-  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := e2, r10 := (.c 0x4000#64), r11 := (.c 64#64), r12 := (.c 0x4040#64) }, [(⟨none, 0x4038#64⟩, (.c 0#64)), (⟨none, 0x4030#64⟩, (.c 0#64)), (⟨none, 0x4028#64⟩, (.reg .x16)), (⟨none, 0x4020#64⟩, (.reg .x15)), (⟨none, 0x4018#64⟩, (.reg .x13)), (⟨none, 0x4010#64⟩, (.reg .x12)), (⟨none, 0x4008#64⟩, e2), (⟨none, 0x4000#64⟩, (.bin .or (.bin .sll (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff830#64))) (.c 12#64)) (.c 0x304#64)))], [.ne ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ ⟨none, 0x4000#64⟩, .valid ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffff830#64⟩ 8]⟩, (.c 0x31b0#64), .ecall, 17, 17⟩
+abbrev pack3.res : Result :=
+  let e0 := (bA (eR .x2) (eC 0xfffffffffffff810))
+  let e1 := (.ld e0)
+  let e2 := (bR e1 (eC 37))
+  ⟨⟨{ RegFile.init with r5 := (eC 0), r6 := e2, r10 := (eC 0x4000), r11 := (eC 64), r12 := (eC 0x4040) }, [(⟨none, 0x4038#64⟩, (eC 0)), (⟨none, 0x4030#64⟩, (eC 0)), (⟨none, 0x4028#64⟩, (eR .x16)), (⟨none, 0x4020#64⟩, (eR .x15)), (⟨none, 0x4018#64⟩, (eR .x13)), (⟨none, 0x4010#64⟩, (eR .x12)), (⟨none, 0x4008#64⟩, e2), (⟨none, 0x4000#64⟩, (bO (bL (.ld (bA (eR .x2) (eC 0xfffffffffffff830))) (eC 12)) (eC 0x304)))], [.ne (mA .x2 0xfffffffffffff810) ⟨none, 0x4000#64⟩, .valid (mA .x2 0xfffffffffffff810) 8, .valid (mA .x2 0xfffffffffffff830) 8]⟩, (eC 0x31b0), .ecall, 17, 17⟩
 theorem pack3 : (symRun {noAlias := true} (packetCode .three) 0x316c#64 18) = some pack3.res := by rfl
 
 def packed : Tree → Result

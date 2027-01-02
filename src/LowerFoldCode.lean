@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import LowerLeafSetup
 import LeafFoldCode
 
@@ -82,37 +83,37 @@ theorem right_at (l : Layer) :
   all_goals exact part _ 43 7 (by decide)
 theorem pad_at : CodeAt image (site .ht1 53) padCode := part .ht1 53 2 (by decide)
 
-abbrev evenEarly.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x9) (.c 0xfffffffffffffff4#64))
-  let e1 : E := (.bin .sltu e0 (.c 4#64))
-  ⟨⟨{ RegFile.init with r20 := e0, r21 := (.bin .sub (.c 52#64) (.reg .x29)), r22 := e1 }, [], []⟩, (.ite .ne e1 (.c 0#64) (.c 0x104c#64) (.c 0x1014#64)), .branch, 5, 5⟩
+abbrev evenEarly.res : Result :=
+  let e0 := (bA (eR .x9) (eC 0xfffffffffffffff4))
+  let e1 := (.bin .sltu e0 (eC 4))
+  ⟨⟨{ RegFile.init with r20 := e0, r21 := (bS (eC 52) (eR .x29)), r22 := e1 }, [], []⟩, (.ite .ne e1 (eC 0) (eC 0x104c) (eC 0x1014)), .branch, 5, 5⟩
 theorem evenEarly : (symRun {} firstEven 0x1000 5) = some evenEarly.res := by rfl
-abbrev evenFlip.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r21 := (.bin .add (.bin .and (.bin .add (.reg .x21) (.reg .x20)) (.c 1#64)) (.c 6#64)) }, [], []⟩, (.c 0x1048#64), .jump, 4, 4⟩
+abbrev evenFlip.res : Result :=
+  ⟨⟨{ RegFile.init with r21 := (bA (bN (bA (eR .x21) (eR .x20)) (eC 1)) (eC 6)) }, [], []⟩, (eC 0x1048), .jump, 4, 4⟩
 theorem evenFlip : (symRun {} flipEven 0x1000 4) = some evenFlip.res := by rfl
-abbrev evenLast.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r21 := (.c 8#64) }, [], []⟩, (.c 0x1038#64), .jump, 2, 2⟩
+abbrev evenLast.res : Result :=
+  ⟨⟨{ RegFile.init with r21 := (eC 8) }, [], []⟩, (eC 0x1038), .jump, 2, 2⟩
 theorem evenLast : (symRun {} lastEven 0x1000 2) = some evenLast.res := by rfl
-abbrev evenRotate.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x20) (.c 2#64))
-  ⟨⟨{ RegFile.init with r20 := e0, r21 := (.bin .sll (.bin .remu (.bin .add (.reg .x21) (.bin .and (.bin .srl (.c 0x420415320#64) e0) (.c 15#64))) (.c 6#64)) (.c 1#64)), r22 := (.c 6#64) }, [], []⟩, (.c 0x1038#64), .jump, 12, 15⟩
+abbrev evenRotate.res : Result :=
+  let e0 := (bL (eR .x20) (eC 2))
+  ⟨⟨{ RegFile.init with r20 := e0, r21 := (bL (.bin .remu (bA (eR .x21) (bN (bR (eC 0x420415320) e0) (eC 15))) (eC 6)) (eC 1)), r22 := (eC 6) }, [], []⟩, (eC 0x1038), .jump, 12, 15⟩
 theorem evenRotate : (symRun {} rotateEven 0x1000 12) = some evenRotate.res := by rfl
-abbrev evenShift.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r21 := (.bin .sll (.reg .x21) (.c 1#64)) }, [], []⟩, (.c 0x1008#64), .fuel, 2, 2⟩
+abbrev evenShift.res : Result :=
+  ⟨⟨{ RegFile.init with r21 := (bL (eR .x21) (eC 1)) }, [], []⟩, (eC 0x1008), .fuel, 2, 2⟩
 theorem evenShift : (symRun {} shiftEven 0x1000 2) = some evenShift.res := by rfl
-abbrev evenLeft.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .mul (.c 24#64) (.reg .x21))
-  let e1 : E := (.bin .add e0 (.reg .x28))
-  let e2 : E := (.bin .add e1 (.c 16#64))
-  let e3 : E := (.ld e2)
-  let e4 : E := (.bin .sll e3 (.c 1#64))
-  ⟨⟨{ RegFile.init with r15 := (.bin .or (.reg .x15) e4), r20 := e4, r22 := e1 }, [(⟨(some (.reg .x10)), 40#64⟩, (.ld (.bin .add e1 (.c 8#64)))), (⟨(some (.reg .x10)), 32#64⟩, (.ld e1))], [.ne ⟨(some e1), 16#64⟩ ⟨(some (.reg .x10)), 32#64⟩, .ne ⟨(some e1), 16#64⟩ ⟨(some (.reg .x10)), 40#64⟩, .valid ⟨(some e1), 16#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .ne ⟨(some e1), 8#64⟩ ⟨(some (.reg .x10)), 32#64⟩, .valid ⟨(some e1), 8#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .valid ⟨(some e1), 0#64⟩ 8]⟩, (.c 0x1028#64), .fuel, 10, 13⟩
+abbrev evenLeft.res : Result :=
+  let e0 := (bM (eC 24) (eR .x21))
+  let e1 := (bA e0 (eR .x28))
+  let e2 := (bA e1 (eC 16))
+  let e3 := (.ld e2)
+  let e4 := (bL e3 (eC 1))
+  ⟨⟨{ RegFile.init with r15 := (bO (eR .x15) e4), r20 := e4, r22 := e1 }, [((mA .x10 40), (.ld (bA e1 (eC 8)))), ((mA .x10 32), (.ld e1))], [.ne ⟨(some e1), 16#64⟩ (mA .x10 32), .ne ⟨(some e1), 16#64⟩ (mA .x10 40), .valid ⟨(some e1), 16#64⟩ 8, .valid (mA .x10 40) 8, .ne ⟨(some e1), 8#64⟩ (mA .x10 32), .valid ⟨(some e1), 8#64⟩ 8, .valid (mA .x10 32) 8, .valid ⟨(some e1), 0#64⟩ 8]⟩, (eC 0x1028), .fuel, 10, 13⟩
 theorem evenLeft : (symRun { noAlias := true } (leftCode.take 10) 0x1000 10) = some evenLeft.res := by rfl
-abbrev evenRight.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x22) (.c 40#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.bin .sll e1 (.c 2#64))
-  ⟨⟨{ RegFile.init with r15 := (.bin .or (.reg .x15) e2), r20 := e2 }, [(⟨(some (.reg .x10)), 56#64⟩, (.ld (.bin .add (.reg .x22) (.c 32#64)))), (⟨(some (.reg .x10)), 48#64⟩, (.ld (.bin .add (.reg .x22) (.c 24#64))))], [.ne ⟨(some (.reg .x22)), 40#64⟩ ⟨(some (.reg .x10)), 48#64⟩, .ne ⟨(some (.reg .x22)), 40#64⟩ ⟨(some (.reg .x10)), 56#64⟩, .valid ⟨(some (.reg .x22)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 56#64⟩ 8, .ne ⟨(some (.reg .x22)), 32#64⟩ ⟨(some (.reg .x10)), 48#64⟩, .valid ⟨(some (.reg .x22)), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x22)), 24#64⟩ 8]⟩, (.c 0x101c#64), .fuel, 7, 7⟩
+abbrev evenRight.res : Result :=
+  let e0 := (bA (eR .x22) (eC 40))
+  let e1 := (.ld e0)
+  let e2 := (bL e1 (eC 2))
+  ⟨⟨{ RegFile.init with r15 := (bO (eR .x15) e2), r20 := e2 }, [((mA .x10 56), (.ld (bA (eR .x22) (eC 32)))), ((mA .x10 48), (.ld (bA (eR .x22) (eC 24))))], [.ne (mA .x22 40) (mA .x10 48), .ne (mA .x22 40) (mA .x10 56), .valid (mA .x22 40) 8, .valid (mA .x10 56) 8, .ne (mA .x22 32) (mA .x10 48), .valid (mA .x22 32) 8, .valid (mA .x10 48) 8, .valid (mA .x22 24) 8]⟩, (eC 0x101c), .fuel, 7, 7⟩
 theorem evenRight : (symRun { noAlias := true } (rightCode.take 7) 0x1000 7) = some evenRight.res := by rfl
 
 #print axioms at_code

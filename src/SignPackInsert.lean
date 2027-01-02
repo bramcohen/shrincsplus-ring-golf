@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignStoreFrame
 
 /-! Low-strip insertion in the actual 2,752-byte signer. The aligned
@@ -39,24 +40,24 @@ def spillCode : List (BitVec 32) :=
 def pairCode : List (BitVec 32) :=
   [0x0008bb03, 0x012b6b33, 0x0168b023, 0x0088bb03, 0x013b6b33, 0x0168b423]
 
-abbrev setup.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sub (.reg .x4) (.reg .x6))
-  let e1 : E := (.bin .and e0 (.c 63#64))
-  ⟨⟨{ RegFile.init with r4 := e0, r16 := e1, r17 := (.bin .sll (.bin .srl e0 (.c 6#64)) (.c 3#64)), r18 := (.bin .sll (.reg .x11) e1), r19 := (.bin .sll (.reg .x12) e1) }, [], []⟩, (.ite .eq e1 (.c 0#64) (.c 0x6980#64) (.c 0x6964#64)), .branch, 7, 7⟩
+abbrev setup.res : Result :=
+  let e0 := (bS (eR .x4) (eR .x6))
+  let e1 := (bN e0 (eC 63))
+  ⟨⟨{ RegFile.init with r4 := e0, r16 := e1, r17 := (bL (bR e0 (eC 6)) (eC 3)), r18 := (bL (eR .x11) e1), r19 := (bL (eR .x12) e1) }, [], []⟩, (.ite .eq e1 (eC 0) (eC 0x6980) (eC 0x6964)), .branch, 7, 7⟩
 theorem setup : (symRun {} setupCode 0x6948#64 7) = some setup.res := by rfl
-abbrev spill.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sub (.c 0#64) (.reg .x16))
-  let e1 : E := (.bin .srl (.reg .x12) e0)
-  let e2 : E := (.bin .add (.reg .x17) (.c 16#64))
-  let e3 : E := (.ld e2)
-  let e4 : E := (.bin .or e3 e1)
-  ⟨⟨{ RegFile.init with r19 := (.bin .or (.reg .x19) (.bin .srl (.reg .x11) e0)), r20 := e0, r21 := e1, r22 := e4 }, [(⟨(some (.reg .x17)), 16#64⟩, e4)], [.valid ⟨(some (.reg .x17)), 16#64⟩ 8]⟩, (.c 0x6980#64), .fuel, 7, 7⟩
+abbrev spill.res : Result :=
+  let e0 := (bS (eC 0) (eR .x16))
+  let e1 := (bR (eR .x12) e0)
+  let e2 := (bA (eR .x17) (eC 16))
+  let e3 := (.ld e2)
+  let e4 := (bO e3 e1)
+  ⟨⟨{ RegFile.init with r19 := (bO (eR .x19) (bR (eR .x11) e0)), r20 := e0, r21 := e1, r22 := e4 }, [((mA .x17 16), e4)], [.valid (mA .x17 16) 8]⟩, (eC 0x6980), .fuel, 7, 7⟩
 theorem spill : (symRun {} spillCode 0x6964#64 7) = some spill.res := by rfl
-abbrev pair.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x17) (.c 8#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.bin .or e1 (.reg .x19))
-  ⟨⟨{ RegFile.init with r22 := e2 }, [(⟨(some (.reg .x17)), 8#64⟩, e2), (⟨(some (.reg .x17)), 0#64⟩, (.bin .or (.ld (.reg .x17)) (.reg .x18)))], [.valid ⟨(some (.reg .x17)), 8#64⟩ 8, .valid ⟨(some (.reg .x17)), 0#64⟩ 8]⟩, (.c 0x6998#64), .fuel, 6, 6⟩
+abbrev pair.res : Result :=
+  let e0 := (bA (eR .x17) (eC 8))
+  let e1 := (.ld e0)
+  let e2 := (bO e1 (eR .x19))
+  ⟨⟨{ RegFile.init with r22 := e2 }, [((mA .x17 8), e2), ((mA .x17 0), (bO (.ld (eR .x17)) (eR .x18)))], [.valid (mA .x17 8) 8, .valid (mA .x17 0) 8]⟩, (eC 0x6998), .fuel, 6, 6⟩
 theorem pair : (symRun {} pairCode 0x6980#64 6) = some pair.res := by rfl
 
 private theorem code_at : CodeAt image 0x6948 (setupCode ++ spillCode ++ pairCode) :=

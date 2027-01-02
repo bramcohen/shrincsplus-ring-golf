@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierRingPairPacket
 
 /-! The single binary HASH and reduction on a verifier owner row.
@@ -12,12 +13,12 @@ set_option autoImplicit false
 set_option maxRecDepth 15000
 set_option maxHeartbeats 750000
 
-abbrev readPair.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x12) (.c 16#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.bin .remu e1 (.reg .x3))
-  let e3 : E := (.bin .sll e2 (.c 57#64))
-  ⟨⟨{ RegFile.init with r6 := e2, r7 := e3, r13 := (.ld (.reg .x12)), r14 := (.bin .or (.bin .srl (.bin .sll (.ld (.bin .add (.reg .x12) (.c 8#64))) (.c 7#64)) (.c 7#64)) e3), r15 := (.bin .srl e2 (.c 7#64)) }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x1b10#64), .fuel, 9, 12⟩
+abbrev readPair.res : Result :=
+  let e0 := (bA (eR .x12) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.bin .remu e1 (eR .x3))
+  let e3 := (bL e2 (eC 57))
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e3, r13 := (.ld (eR .x12)), r14 := (bO (bR (bL (.ld (bA (eR .x12) (eC 8))) (eC 7)) (eC 7)) e3), r15 := (bR e2 (eC 7)) }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x1b10), .fuel, 9, 12⟩
 theorem readPair : (symRun {} (part 99 9) (pc 99) 9) = some readPair.res := by rfl
 
 def decode (a : BitVec 256) : Label :=

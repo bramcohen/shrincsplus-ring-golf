@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import CoverageWords
 import Alias29StartBase
 
@@ -53,22 +54,22 @@ def finish : List (BitVec 32) := [0x00667633, 0x00664633, 0x00163613]
 /-- BNE x7,x0,-44 at index 15. RET at index 19. -/
 def code := setup ++ body ++ [0xfc039ae3] ++ finish ++ [0x00008067]
 
-abbrev initRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r5 := (.ld (.reg .x10)), r6 := (.ld (.bin .add (.reg .x10) (.c 8#64))), r7 := (.c 9#64), r12 := (.c 0#64) }, [], [.valid ⟨(some (.reg .x10)), 8#64⟩ 8, .valid ⟨(some (.reg .x10)), 0#64⟩ 8]⟩, (.c 0x1010#64), .endOfCode, 4, 4⟩
+abbrev initRun.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (.ld (eR .x10)), r6 := (.ld (bA (eR .x10) (eC 8))), r7 := (eC 9), r12 := (eC 0) }, [], [.valid (mA .x10 8) 8, .valid (mA .x10 0) 8]⟩, (eC 0x1010), .endOfCode, 4, 4⟩
 theorem initRun : (symRun {} setup 0x1000#64 5) = some initRun.res := by rfl
-abbrev digitRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x10) (.c 16#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.ld (.reg .x11))
-  let e3 : E := (.bin .add e2 (.c 0xfffffffffffffff6#64))
-  let e4 : E := (.bin .sra e3 (.c 63#64))
-  let e5 : E := (.bin .and e3 e4)
-  let e6 : E := (.bin .mul e5 (.reg .x5))
-  let e7 : E := (.bin .add e1 e6)
-  ⟨⟨{ RegFile.init with r7 := (.bin .add (.reg .x7) (.c 0xffffffffffffffff#64)), r10 := (.bin .add (.reg .x10) (.c 8#64)), r11 := (.bin .add (.reg .x11) (.c 8#64)), r12 := (.bin .or (.reg .x12) e7), r13 := e7, r14 := e1, r15 := e4 }, [], [.valid ⟨(some (.reg .x10)), 16#64⟩ 8, .valid ⟨(some (.reg .x11)), 0#64⟩ 8]⟩, (.c 0x102c#64), .endOfCode, 11, 14⟩
+abbrev digitRun.res : Result :=
+  let e0 := (bA (eR .x10) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.ld (eR .x11))
+  let e3 := (bA e2 (eC 0xfffffffffffffff6))
+  let e4 := (.bin .sra e3 (eC 63))
+  let e5 := (bN e3 e4)
+  let e6 := (bM e5 (eR .x5))
+  let e7 := (bA e1 e6)
+  ⟨⟨{ RegFile.init with r7 := (bA (eR .x7) (eC 0xffffffffffffffff)), r10 := (bA (eR .x10) (eC 8)), r11 := (bA (eR .x11) (eC 8)), r12 := (bO (eR .x12) e7), r13 := e7, r14 := e1, r15 := e4 }, [], [.valid (mA .x10 16) 8, .valid (mA .x11 0) 8]⟩, (eC 0x102c), .endOfCode, 11, 14⟩
 theorem digitRun : (symRun {} body 0x1000#64 12) = some digitRun.res := by rfl
-abbrev outRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r12 := (.bin .sltu (.bin .xor (.bin .and (.reg .x12) (.reg .x6)) (.reg .x6)) (.c 1#64)) }, [], []⟩, (.c 0x100c#64), .endOfCode, 3, 3⟩
+abbrev outRun.res : Result :=
+  ⟨⟨{ RegFile.init with r12 := (.bin .sltu (bX (bN (eR .x12) (eR .x6)) (eR .x6)) (eC 1)) }, [], []⟩, (eC 0x100c), .endOfCode, 3, 3⟩
 theorem outRun : (symRun {} finish 0x1000#64 4) = some outRun.res := by rfl
 
 theorem counts : initRun.res.steps = 4 ∧ initRun.res.cycles = 4 ∧

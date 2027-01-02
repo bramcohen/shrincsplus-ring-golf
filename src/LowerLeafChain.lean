@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import LowerLeafConversion
 
 /-! Load the selected-leaf index, evaluate the polynomial at each
@@ -42,26 +43,26 @@ theorem leaf_at (l : Layer) : CodeAt Signer.image (leafPC l) (leafCode l) := by
 theorem packet_at (l : Layer) : CodeAt Signer.image (chainPC l + 60) (packetCode l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-abbrev leaf0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r6 := (.bin .sub (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff818#64))) (.reg .x4)), r9 := (.c 0#64), r24 := (.c 0x800000#64), r28 := (.c 0x6000#64) }, [], [.valid ⟨(some (.reg .x2)), 0xfffffffffffff818#64⟩ 8]⟩, (.c 0x3f10#64), .fuel, 5, 5⟩
+abbrev leaf0.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (bS (.ld (bA (eR .x2) (eC 0xfffffffffffff818))) (eR .x4)), r9 := (eC 0), r24 := (eC 0x800000), r28 := (eC 0x6000) }, [], [.valid (mA .x2 0xfffffffffffff818) 8]⟩, (eC 0x3f10), .fuel, 5, 5⟩
 theorem leaf0 : (symRun {} (leafCode .ht0) 0x3efc 5) = some leaf0.res := by rfl
-abbrev leaf1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r6 := (.bin .sub (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff820#64))) (.reg .x4)), r9 := (.c 0#64), r24 := (.c 0x810000#64), r28 := (.c 0x6000#64) }, [], [.valid ⟨(some (.reg .x2)), 0xfffffffffffff820#64⟩ 8]⟩, (.c 0x4a28#64), .fuel, 5, 5⟩
+abbrev leaf1.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (bS (.ld (bA (eR .x2) (eC 0xfffffffffffff820))) (eR .x4)), r9 := (eC 0), r24 := (eC 0x810000), r28 := (eC 0x6000) }, [], [.valid (mA .x2 0xfffffffffffff820) 8]⟩, (eC 0x4a28), .fuel, 5, 5⟩
 theorem leaf1 : (symRun {} (leafCode .ht1) 0x4a14 5) = some leaf1.res := by rfl
-abbrev leaf2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r6 := (.bin .sub (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff828#64))) (.reg .x4)), r9 := (.c 0#64), r24 := (.c 0x820000#64), r28 := (.c 0x6000#64) }, [], [.valid ⟨(some (.reg .x2)), 0xfffffffffffff828#64⟩ 8]⟩, (.c 0x552c#64), .fuel, 5, 5⟩
+abbrev leaf2.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (bS (.ld (bA (eR .x2) (eC 0xfffffffffffff828))) (eR .x4)), r9 := (eC 0), r24 := (eC 0x820000), r28 := (eC 0x6000) }, [], [.valid (mA .x2 0xfffffffffffff828) 8]⟩, (eC 0x552c), .fuel, 5, 5⟩
 theorem leaf2 : (symRun {} (leafCode .ht2) 0x5518 5) = some leaf2.res := by rfl
-abbrev pkt0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x9) (.c 28#64))
-  ⟨⟨{ RegFile.init with r20 := e0, r23 := (.c 53#64), r29 := (.c 0#64), r30 := (.bin .or (.bin .or (.bin .sll (.reg .x4) (.c 16#64)) (.c 0#64)) e0) }, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 40#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8]⟩, (.c 0x3f78#64), .fuel, 11, 11⟩
+abbrev pkt0.res : Result :=
+  let e0 := (bL (eR .x9) (eC 28))
+  ⟨⟨{ RegFile.init with r20 := e0, r23 := (eC 53), r29 := (eC 0), r30 := (bO (bO (bL (eR .x4) (eC 16)) (eC 0)) e0) }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 40), (eC 0)), ((mA .x10 32), (eC 0))], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8]⟩, (eC 0x3f78), .fuel, 11, 11⟩
 theorem pkt0 : (symRun {} (packetCode .ht0) 0x3f4c 11) = some pkt0.res := by rfl
-abbrev pkt1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x9) (.c 28#64))
-  ⟨⟨{ RegFile.init with r20 := e0, r23 := (.c 42#64), r29 := (.c 0#64), r30 := (.bin .or (.bin .or (.bin .sll (.reg .x4) (.c 16#64)) (.c 0x1000#64)) e0) }, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 40#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8]⟩, (.c 0x4a90#64), .fuel, 11, 11⟩
+abbrev pkt1.res : Result :=
+  let e0 := (bL (eR .x9) (eC 28))
+  ⟨⟨{ RegFile.init with r20 := e0, r23 := (eC 42), r29 := (eC 0), r30 := (bO (bO (bL (eR .x4) (eC 16)) (eC 0x1000)) e0) }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 40), (eC 0)), ((mA .x10 32), (eC 0))], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8]⟩, (eC 0x4a90), .fuel, 11, 11⟩
 theorem pkt1 : (symRun {} (packetCode .ht1) 0x4a64 11) = some pkt1.res := by rfl
-abbrev pkt2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x9) (.c 28#64))
-  ⟨⟨{ RegFile.init with r20 := e0, r23 := (.c 53#64), r29 := (.c 0#64), r30 := (.bin .or (.bin .or (.bin .sll (.reg .x4) (.c 16#64)) (.c 0x2000#64)) e0) }, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 40#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8]⟩, (.c 0x5594#64), .fuel, 11, 11⟩
+abbrev pkt2.res : Result :=
+  let e0 := (bL (eR .x9) (eC 28))
+  ⟨⟨{ RegFile.init with r20 := e0, r23 := (eC 53), r29 := (eC 0), r30 := (bO (bO (bL (eR .x4) (eC 16)) (eC 0x2000)) e0) }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 40), (eC 0)), ((mA .x10 32), (eC 0))], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8]⟩, (eC 0x5594), .fuel, 11, 11⟩
 theorem pkt2 : (symRun {} (packetCode .ht2) 0x5568 11) = some pkt2.res := by rfl
 
 private def leafResult : Layer → Result | .ht0 => leaf0.res | .ht1 => leaf1.res | .ht2 => leaf2.res
