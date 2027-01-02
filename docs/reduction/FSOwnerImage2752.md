@@ -224,18 +224,30 @@ Otherwise it reloads the saved values and enters the next scan.
 These cases also explain why an unconditional next-state lemma
 at 0x1450 would be false.
 
-[Scan.retry_segment'](../../src/SignLogJoin2752.lean) checks the
-retry join on `SignerLog.image` with zero HASH blocks. The ordinary
-cycle bounds from 0x1450 are 6 when the paid slots run out,
-35 when there is a slot but no salt left, and 32 on a live resume.
-The first case needs no saved salt index. Only the live case needs
-the restored data and history. Its packet rewrite preserves the
-count and the tracked log entries.
+[Scan.retry_segment'](../../src/SignLogJoin2752.lean) and
+`Live'.retryJoin` describe the earlier 26-visit signer. Its bounds
+from 0x1450 were 6 cycles at slot exhaustion, 35 at salt exhaustion
+and 32 on a live resume.
 
-`Live'.retryJoin` supplies that data from the previous scan, the
-updated bitmap and log invariants, the saved retry words and the
-two counters. It installs the failed stage and refreshed salt in
-the next state. The caller still supplies the transition to 0x1450.
+### Failure and refusal on the capped signer
+
+[LogCap.ScanAt.failed](../../src/SignLogFailed2752.lean) joins the
+history write to the retry decision on the installed capped signer.
+The previous scan has `fs.length = j < 15`, so the 26-entry log has
+room. The caller supplies the salt tape prefix, the advanced paid
+count, the salt index if a slot remains, valid count tables and
+preservation of the saved words and history through the failure site.
+
+The retry rejects if `j+1 ≥ 15` or `(i+1) + 2^21*(j+1) ≥ 2^25`.
+Otherwise the next scan has indices `i+1, j+1`, both history
+representations for `(p,f) :: fs` and a tape extended with answer
+`i`. The bound is 53 ordinary cycles, allowing 13 for the write,
+37 through the retry guard and 3 for rejection.
+
+`LogCap.ScanAt.refused` starts at any of the six local status-four
+cuts in §1. Its bound is `9 + r.extra + 40` ordinary cycles.
+Neither path uses a HASH. Reaching these cuts from the paid prologue
+remains a separate obligation.
 
 ## 4. Paid path and actual charge
 

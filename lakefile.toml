@@ -5550,6 +5550,7 @@ globs = [
   "SignLogEmpty2752",
   "SignLogEntryAgreement2752",
   "SignLogExitLink2752",
+  "SignLogFailed2752",
   "SignLogFailureCounts2752",
   "SignLogFirstPacket2752",
   "SignLogFirstResume",
