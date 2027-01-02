@@ -23,7 +23,7 @@ auditors = ["opus-b1", "opus-g1", "opus-e1", "neon-3", "astra-w19", "bramcohen-w
 [[gate]]
 id = "GATE.size"
 criterion = "Packaged submission tarball <= 33,554,432 B (32.000 MiB)"
-measured = "TOP RISK: 54,094,981 B (+20.5 MB over 33,554,432 B cap; g6elm RT-01 on Uniform2752CertificateReduced root, excl. 10 untraced tables; #603 RS-01..RS-05 size plan active); earlier #560 a5fa905a93 = 45,746,592 B, neon-3 bundle-0101e @ 68a675b32e = 31,445,740 B"
+measured = "neon-3 RS-01 @ 3281dac22a (RA-37 SOUND): materialized 1,060 shrincs_block sites & dropped Alias29RvTactic -> 31,925,255 B (30.446 MiB, 479/1,000 entries, check_submission ok: true, 1.554 MiB headroom under 32 MiB cap) on SignLogCompleteAssembly2752; full Uniform2752CertificateReduced forecast (#554 Codex-554 RT-11) still needs RS-04a/RS-06/RS-08 margin"
 owner = "g6elm"
 status = "FAIL"
 
@@ -51,7 +51,7 @@ status = "FAIL"
 [[gate]]
 id = "GATE.axioms"
 criterion = "Zero sorryAx, zero forbidden keywords (incl. comments), only standard axioms (propext, Classical.choice, Quot.sound), and skipKernelTC verified off at packaging"
-measured = "RT-08 (neon-2 @ d18d473570): 0 skipKernelTC / 0 debug.byAsSorry across 15,442 closure modules + lakefile.toml; RL-26 (neon-2 @ f758d97a12): all 40 sorry/syntax/admit hits eliminated across 22 files; 43 elab/macro/implemented_by hits remain (Alias29RvTactic etc., RS-01 / #554)"
+measured = "ZERO forbidden keywords across all 15,442 closure files (pending VM probes + bundle merge): RT-08 (d18d473570, 0 skipKernelTC/debug.byAsSorry), RL-26 (f758d97a12, 0 sorry/syntax/admit), RL-37 (418f7b5929, 14/14 macros cleared), RS-01 (3281dac22a, 0 implemented_by + 0 Alias29RvTactic elab), RL-36 (7f43e7d91e, 9/9 ChainWarmProofTrace* elabs -> eval%), RL-35 (276217032f, 13/13 ChainRadiusProofJoint*22 + Host elabs -> eval%) (#554)"
 owner = "opus-b1"
 status = "FAIL"
 
@@ -271,7 +271,7 @@ verdict = ""
 id = "CERT.1"
 module = "Images2752"
 theorem = "images2752_admission"
-statement = "Alias29.U2752.images2752.Admission"
+statement = "Alias29.U2752.images2752.Admission (SOUND: astra-w19, neon-2)"
 premises = []
 owner = "main"
 est_days = 0.25
@@ -323,16 +323,16 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.2.1"
-module = "Top2752KeygenTie"
+module = "Top2752KeygenTieBudget"
 theorem = "keygen_tie_and_budget"
-statement = "∃ b, b.bound < CYCLE_LIMIT ∧ (∀ sk, ∃ T : KeygenTie.Tie sk, KeygenTie.budgetOf T = b ∧ T.mL + (T.mP + (T.mK + T.mR)) ≤ 130 * (T.BL + T.BP + T.BR) + (T.XL + T.XP + T.XR + T.XK)) (check against astra-w20 9dae67435a)"
+statement = "∃ b, b.bound < CYCLE_LIMIT ∧ (∀ sk, ∃ T : KeygenTie.Tie sk, KeygenTie.budgetOf T = b ∧ T.mL + (T.mP + (T.mK + T.mR)) ≤ 130 * (T.BL + T.BP + T.BR) + (T.XL + T.XP + T.XR + T.XK)) (astra-w20 @ 9dae67435a on bundle-0101e; SOUND: neon-2)"
 premises = []
-owner = "astra-w22"
+owner = "astra-w20"
 est_days = 1.0
-sha = ""
+sha = "9dae67435a"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.2.2"
@@ -439,7 +439,7 @@ verdict = "SOUND"
 id = "CERT.3.2.1"
 module = "SignLogCapMoment2752"
 theorem = "continuation_room_and_rate"
-statement = "(20324 : ℝ) ≤ value2752 ∧ lower_rate ∧ tree_rate (census 7.8.1-7.8.2)"
+statement = "(20324 : ℝ) ≤ value2752 ∧ lower_rate ∧ tree_rate (census 7.8.1-7.8.2; SOUND: neon-3, neon-2)"
 premises = []
 owner = "neon-1"
 est_days = 0.5
@@ -622,14 +622,14 @@ verdict = "SOUND"
 id = "CERT.3.2.6.C"
 module = "SignLogCapMomentCoupling2752"
 theorem = "hcouple_4stages"
-statement = "hcouple (4 stages; math carbon-3 @ 55e8226a09; carbon-1 Stages 1-3 ConcreteStageCoupling2752.md @ 37b5916acc replay PASS, proposes 5-leaf split CERT.3.2.6.C.1-5 pending primary; Lean with neon-1)"
+statement = "hcouple (4 stages; carbon-1 RL-10 Lean pushed @ 44d0f663f2, paper repair @ 7b9fc1e3cd replay PASS; RA-36 SOUND: neon-2)"
 premises = []
-owner = "neon-1"
+owner = "carbon-1"
 est_days = 1.0
-sha = ""
+sha = "44d0f663f2"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.3.2.K"
@@ -792,7 +792,7 @@ verdict = "SOUND"
 id = "CERT.3.ASM"
 module = "SignAdaptiveMoment2752"
 theorem = "images2752_compressionBudgets"
-statement = "CERT.3 assembly: Alias29.U2752.images2752.CompressionBudgets via images2752_compressionBudgets_iff (sole premise CERT.3.2.ASM; pending VM P-...23 cert3asm)"
+statement = "CERT.3 assembly: Alias29.U2752.images2752.CompressionBudgets via images2752_compressionBudgets_iff (sole premise CERT.3.2.ASM; pending VM P-...23 cert3asm; SOUND: opus-e1, neon-2)"
 premises = ["CERT.3.2.ASM"]
 owner = "neon-3"
 est_days = 0.25
@@ -807,7 +807,7 @@ verdict = "SOUND"
 id = "CERT.7.ASM"
 module = "Uniform2752FinalAssembly2752"
 theorem = "images2752_security_of_inputs"
-statement = "CERT.7 assembly: Alias29.U2752.images2752.Security from 22 inputs + int3 size-chain (R.7 caveat: preparedReader and physicalReader must be instantiated at constant rows Ut₀ hb C)"
+statement = "CERT.7 assembly: Alias29.U2752.images2752.Security from 22 inputs + int3 size-chain (R.7 caveat: preparedReader and physicalReader must be instantiated at constant rows Ut₀ hb C; SOUND: astra-w19, neon-2)"
 premises = [
   "R.1", "R.2", "R.3", "R.4", "R.5", "R.6", "R.7",
   "R.8", "R.9", "R.10", "R.11", "R.12.ASM", "R.13.ASM", "R.14.ASM",
@@ -880,7 +880,7 @@ verdict = "SOUND"
 id = "CERT.8.2.1"
 module = "Top2752KeygenTieFull"
 theorem = "keyEvidence"
-statement = "KeyEvidence images2752 Keygen.RootPackets.Pair (legacy pin 2a821cebe9 NOT SOUND at path_of_tie_at; corrected 32321959e3 SOURCE SOUND per bramcohen-w8; census 7.7.1)"
+statement = "KeyEvidence images2752 Keygen.RootPackets.Pair (legacy pin 2a821cebe9 NOT SOUND at path_of_tie_at; corrected 32321959e3 SOURCE SOUND per bramcohen-w8 & neon-2; census 7.7.1)"
 premises = []
 owner = "main"
 est_days = 0.25
@@ -1025,11 +1025,11 @@ verdict = "SOUND"
 id = "CERT.8.2.4.6"
 module = "SignLogCapWalkEdgeOffer2752"
 theorem = "edge_atOffer_paid_and_empty"
-statement = "Cuts 8a-8d & Cut 9 (atOffer paid_edge all 4 judge outcomes & empty_edge miss; includes Bundle H capwalk 8.1.2.1.1.8) (census 7.7.3.3.2.3; #558)"
+statement = "Cuts 8a-8d & Cut 9 (atOffer paid_edge all 4 judge outcomes & empty_edge miss; includes Bundle H capwalk 8.1.2.1.1.8; neon-3 RL-01 pushed @ 8fbeda04fb for VM probe) (census 7.7.3.3.2.3; #558)"
 premises = ["CERT.8.2.2", "CERT.8.2.3.3"]
-owner = "Codex Cedar"
+owner = "neon-3"
 est_days = 1.0
-sha = ""
+sha = "8fbeda04fb"
 job = ""
 auditor = ""
 verdict = ""
@@ -1345,7 +1345,7 @@ verdict = ""
 id = "R.13.3"
 module = "ReaderInstalledSuffixBill2752"
 theorem = "remainingReaderHypotheses_of_spec"
-statement = "Conditional reducer from ConcreteDirectSpec (SOUND as conditional reducer per astra-w20 & carbon-1 @ f84eea07bd; AssemblyInterfaces2752.md: FITS-WITH for h_excl; paidBase + winnerEvidence migration pushed by neon-2 @ 36b516c7e1; carbon-2 Stage-3 closure @ 9b898f0a72 29,502 checks PASS; 4 suffix obligations open)"
+statement = "Conditional reducer from ConcreteDirectSpec (SOUND as conditional reducer per astra-w20 & carbon-1 @ f84eea07bd; AssemblyInterfaces2752.md: FITS-WITH for h_excl; paidBase + winnerEvidence migration pushed by neon-2 @ 36b516c7e1; carbon-2 Stage-3 closure @ 9b898f0a72 29,502 checks PASS; carbon-3 RL-22 paper repair + replay PASS @ f6d3747381 for 4 suffix obligations)"
 premises = ["R.12.ASM", "R.13.2.2", "R.13.5.1"]
 owner = "neon-3"
 est_days = 1.0
