@@ -46,17 +46,19 @@ def AtTree (l : Layer) (I : Inputs) (h : Hash) (z : Q → Ans) (j : ℕ)
     (T : TreeModel Q Label) : Prop :=
   ∀ ys, T.evalPhys z = some ys → Part l I h j ys
 
-theorem root_lists [DecidableEq Q] (T : RootModel Q Label k) (z : Q → Ans)
+theorem root_lists_with_children [DecidableEq Q] (T : RootModel Q Label k) (z : Q → Ans)
     (mod : LogHeap.modulus l 1 = rowMod k.val) (idLabel : ∀ x, T.toLabel x = x)
     (left : AtTree l I h z 2 T.left) (right : AtTree l I h z 3 T.right)
     (good : (T.rootOf z).Good k) (safe : ¬ T.ovfOf z) :
-    ∃ M, Catalog l I h M ∧ (T.rootOf z).order k <+: (line l M 1).allPairs.map pack := by
+    ∃ L R M, T.left.evalPhys z = some L ∧ T.right.evalPhys z = some R ∧
+      M 2 = L ∧ M 3 = R ∧ Catalog l I h M ∧
+      (T.rootOf z).order k <+: (line l M 1).allPairs.map pack := by
   obtain ⟨L,R,hl,hr,_,_,_,_,_,_,_,_,_,_,_,_,_,order,_,_⟩ := T.good_descendants z good
   obtain ⟨M,ml,mr,all⟩ := parts_root (left L hl) (right R hr)
   have ident (xs : List Label) : xs.map T.toLabel = xs := by
     have eq : (fun x => T.toLabel x) = id := funext idLabel
     rw [show (⇑T.toLabel) = id from eq,List.map_id]
-  refine ⟨M,catalog_of_nodes all ?_,?_⟩
+  refine ⟨L,R,M,hl,hr,ml,mr,catalog_of_nodes all ?_,?_⟩
   · intro j child m
     have one : j / 2 = 1 := by omega
     rw [one,mod]
@@ -72,7 +74,17 @@ theorem root_lists [DecidableEq Q] (T : RootModel Q Label k) (z : Q → Ans)
     rw [eq,order,ident,ident]
     exact List.take_prefix _ _
 
+theorem root_lists [DecidableEq Q] (T : RootModel Q Label k) (z : Q → Ans)
+    (mod : LogHeap.modulus l 1 = rowMod k.val) (idLabel : ∀ x, T.toLabel x = x)
+    (left : AtTree l I h z 2 T.left) (right : AtTree l I h z 3 T.right)
+    (good : (T.rootOf z).Good k) (safe : ¬ T.ovfOf z) :
+    ∃ M, Catalog l I h M ∧ (T.rootOf z).order k <+: (line l M 1).allPairs.map pack := by
+  obtain ⟨_, _, M, _, _, _, _, catalog, prefix⟩ :=
+    root_lists_with_children T z mod idLabel left right good safe
+  exact ⟨M, catalog, prefix⟩
+
 #print axioms agrees_eq
 #print axioms root_test
+#print axioms root_lists_with_children
 #print axioms root_lists
 end Alias29.U2752.LogHeap.Logical.Upper
