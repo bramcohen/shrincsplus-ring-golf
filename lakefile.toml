@@ -4312,6 +4312,7 @@ globs = [
   "ReaderResidual2752",
   "ReaderSignal2752",
   "ReaderSupply2752",
+  "ReaderTickThresholds2752",
   "ReaderUpperCells2752",
   "Recover",
   "RecoverFinish",
