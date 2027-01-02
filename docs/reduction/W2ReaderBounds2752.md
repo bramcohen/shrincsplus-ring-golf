@@ -283,6 +283,10 @@ fee is at most `floorQ`. Thus nonnegativity of the actual
 fees and payment of at least `floorQ` at every eligible ask
 are sufficient to compare the analytic row total to the
 actual fee sum term by term.
+The old seed and padding charges carry over to this
+classifier. A `First` snapshot is an unframed, uncached
+form request, and `starQuery` is disjoint from `Form`.
+Every padding snapshot selects `.suffix`, including repeats.
 
 For the six kinds used by the current classifier, the source
 provides a route to that exclusion. At one step all witnesses
@@ -297,6 +301,14 @@ case a `Salt` or `Coef` form conflicts with byte 231. A
 `Bottom.packet_indices_eq`, so `kind` is seed or out and
 `miss` cannot have returned a location. Thus the checks can
 be made before comparing any operand with its hidden value.
+In particular a `HitMid` supplies the middle decoding and
+a hidden request. The packet shape gives an unframed,
+nonpadding call outside `Form` and the deep domain. The
+installed quarter and middle decoders are disjoint by
+`Physical.separate`. Thus the classifier selects `.middle`
+on that hit. Summing over steps on the aligned installed
+grid bounds `drawMids` by the opportunity count. The
+factor `readerGamma` still comes from a population law.
 
 The mark still uses the visible key
 `(tag, snapVisibleKey view)`. `Desk.bid` receives the stripped,
