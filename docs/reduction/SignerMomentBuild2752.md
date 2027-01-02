@@ -1,7 +1,7 @@
 # Canonical unreadness and shared prefix build list
 
 Use the modules in each row together with tools/build.py on
-`g6elm/moment-be102` at `9c7975826b594d64631b161e307e03a9a6fec2b9`.
+`g6elm/moment-be102` at `2c59fc499d35f5dea11f179c4cab7d1dfa753c52`.
 The source for comparison is the shared sheet audit revision
 `5051c1de8b29e2decace029414ad4035a3c19ab0`.
 
@@ -28,14 +28,20 @@ from Uniform2752.Asked. The map and query bind lemmas are in the
 surrounding LogCap.Price namespace. The check also verifies each
 module's registration in the Uniform2754 library.
 
-The replay also compares three dependencies along the boot proof
-import path. Measured by comparing source files, PaidCanonicalBoot
-and SeedLive match the audit exactly. In TopTrace the import of
-SignLogHT3LeafReturned2752 replaces SignLogHT3LeafEntry2752 so
-both consumers can use `BootProof.top_of_front`. LeafReturned itself
-imports LeafEntry.
+The replay compares four more dependencies byte for byte after
+applying the following changes to the audit sources.
 
-The replay checks only the listed modules and those three dependencies. The integration uses
+* PaidCanonicalBoot uses `topPrefix` in place of the local name `prefix`.
+* PaidHTPassPadding uses `metadataRun` in place of `meta`.
+* TopTrace imports SignLogHT3LeafReturned2752 to supply
+  `BootProof.top_of_front` to both TopTrace and PaidCanonicalBoot.
+  LeafReturned itself imports the previous dependency, LeafEntry.
+* SeedLive is unchanged.
+
+The replay counts three occurrences of each renamed local in its
+audit source and checks that the resulting file matches exactly.
+
+The integration uses
 the earlier bank interfaces at
 `88d45a0c7e7235f73bdd2f5118c690a354c8db7e` with the green adaptations
 of the canonical scan. The physical Owner extensions belong to a
