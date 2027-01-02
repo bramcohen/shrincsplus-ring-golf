@@ -4,6 +4,8 @@ import SignLogCapBootFront2752
 import SignLogCapBootSpan2752
 import SignLogOwnerFront2752
 import SignLogTargetTail2752
+import SignLogStoppedLink2752
+import RunOutputFailure
 
 /-! See SignLogRetainedStops2752.md. -/
 namespace Alias29.U2752.LogCap
