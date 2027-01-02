@@ -1,24 +1,208 @@
-import SignLogHT3JoinSnap2752
-
-/-!
-The mode-one control paths at a join `f` (docs/reduction/SignLogHT3WalkReturnPlan2752.md,
-"Join phase design", events 1, 2 and 4).
-
-* `JAt.full` : a full join reaches `loc 159` in 4 steps.
-* `JAt.fresh` : with no saved cursor, either `batch_draw` finds the draw done and reaches
-  `loc 159` in 25 steps, or the range at `loc 24` starts at partner 0 after 26 steps.
-* `JAt.live` : with a saved cursor at partner `i`, the range starts at partner `i` after 15 steps.
-* `JAt.advance` : from `loc 51` the advance returns to the seek in 4 steps with STEP one higher
-  and no cursor.
--/
-set_option autoImplicit false
+import SignLogHT3JoinMem2752
+import SignLogHT3WalkMatchInsert2752
+import SignLogHT3BatchTipEvent2752
+import SignLogHT3JoinRead2752
+import SignLogHT3JoinDispatch2752
+import SignLogHT3JoinOk2752
 
 namespace Alias29.U2752.SignerLog.HT3Walk
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open TopSeek (loc Span Kept word)
+section
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open TopSeek (loc Span)
+variable {im : Image} {b : Word} {q u : MachineState} {M : Nat → Nat} {c st : Nat → Nat}
+  {cur : Nat → Word} {f x p : Nat}
 
+theorem inList_done (heap : HeapUpTo f q u c st cur) (mem : JMem q u f c) {k i : Nat} {y : Word}
+    (fk : f < k) (hk : k < 824) (eq : y.toNat = listStart q k + 32 * i) (room : i < c k) :
+    InList u k y :=
+  ⟨i, by rw [heap.start k (by omega) hk]; exact eq,
+    by rw [heap.start k (by omega) hk]; have := (mem.ends k fk hk).1; omega⟩
+
+theorem match_one (seekCode : CodeAt im b TopSeek.code)
+    (tips : CodeAt im (TopSeek.loc b 65) TopHash.code)
+    (twins : CodeAt im (TopSeek.loc b 65 + 308) TopTwins.code)
+    (shape : Shape q M) (heap : HeapUpTo f q u c st cur) (mem : JMem q u f c)
+    (top : ∀ j, 2 ≤ j → j < 824 → listStart q j + 72 * cap j ≤ 2^24)
+    (ports : TopHash.Ports u) (x6 : u.getReg .x6 = frame 1) (mode : u.getReg .x7 = 1)
+    (pc : u.pc = loc b 43) (at43 : MatchAt q u f x p)
+    (lo : 2 ≤ f) (hf : f < 412) (room : c f < cap f)
+    (hd : x / 2 < c (drawChild f x)) (hq1 : 1 ≤ p) (hq : p ≤ c (otherChild f x)) (hash : Hash) :
+    ∃ v kk, FixedSegment im hash (Eq v) u 1 (5 + (60 + kk)) ∧ kk ≤ 7 * c f + 8 ∧
+      v.pc = b ∧ v.getReg .x4 = frame f ∧
+      (∀ i, i ∉ storeScratch → i ∉ TopSeek.scratch → v.getReg i = u.getReg i) ∧
+      HeapUpTo f q v (Function.update c f (c f + 1)) st (Function.update cur f (u.getReg .x16)) ∧
+      LazyKeep q u v f := by
+  have d2 : f < drawChild f x := by unfold drawChild; omega
+  have d3 : drawChild f x < 824 := by unfold drawChild; omega
+  have o2 : f < otherChild f x := by unfold otherChild; omega
+  have o3 : otherChild f x < 824 := by unfold otherChild; omega
+  have dcap := mem.bound _ d2 d3
+  have ocap := mem.bound _ o2 o3
+  have olo := shape.listLo _ (by omega) o3
+  have otop := shape.listTop _ (by omega) o3
+
+  obtain ⟨t, run, tpc, w, x17, x18⟩ :=
+    TopSeek.matched seekCode pc (by rw [at43.ptr]; exact frame_span (by omega))
+  have x16small : (u.getReg .x16).toNat < 2^32 := by rw [at43.cursor]; omega
+  have ht : HeapUpTo f q t c st (Function.update cur f (u.getReg .x16)) := by
+    have := heap.after_cursor at43.ptr (by omega) hf w
+    rwa [ptr_truncate x16small] at this
+  have sa := stateAddr_frame (s := u) at43.ptr
+  have keepT : LazyKeep q u t f := fun a _ h24 _ _ => w.keep a (by rw [sa]; exact h24)
+  have tr (i : Reg) (hi : i ∉ TopSeek.scratch) : t.getReg i = u.getReg i := w.regs i hi
+  have ptrT : t.getReg .x4 = frame f := by rw [w.frame, at43.ptr]
+
+  have inT {k : Nat} {y : Word} (fk : f < k) (hk : k < 824) (h : InList u k y) : InList t k y := by
+    have e : t.getMem (frame k) = u.getMem (frame k) := w.keep _ (by
+      rw [sa]; exact agree_write (by omega) (.inr ⟨k, hk, rfl⟩))
+    obtain ⟨i, a1, a2⟩ := h
+    exact ⟨i, by unfold listStart at a1 ⊢; rw [e]; exact a1,
+      by unfold listStart listEnd at a2 ⊢; rw [e]; exact a2⟩
+  have prev : (u.getReg .x16 - 32).toNat = listStart q (otherChild f x) + 32 * (p - 1) := by
+    rw [BitVec.toNat_sub, show (32 : Word).toNat = 32 from rfl, at43.cursor]
+    omega
+  have inDraw : InList t (drawChild f x) (u.getReg .x20) :=
+    inT d2 d3 (inList_done heap mem d2 d3 at43.drawn hd)
+  have inOther : InList t (otherChild f x) (u.getReg .x16 - 32) :=
+    inT o2 o3 (inList_done heap mem o2 o3 prev (by omega))
+  have sides : InList t (2*f) (t.getReg .x17) ∧ InList t (2*f+1) (t.getReg .x18) := by
+    rw [x17, x18]
+    rcases Nat.mod_two_eq_zero_or_one x with h | h
+    · have z : (u.getReg .x14 != 0) = false := by
+        have : u.getReg .x14 = 0 := by
+          apply BitVec.eq_of_toNat_eq; rw [at43.side, h]; rfl
+        rw [this]; rfl
+      simp only [z, Bool.false_eq_true, if_false]
+      have e1 : drawChild f x = 2*f := by unfold drawChild; omega
+      have e2 : otherChild f x = 2*f+1 := by unfold otherChild; omega
+      rw [e1] at inDraw; rw [e2] at inOther
+      exact ⟨inDraw, inOther⟩
+    · have z : (u.getReg .x14 != 0) = true := by
+        have : u.getReg .x14 ≠ 0 := by
+          intro e; have := congrArg BitVec.toNat e; rw [at43.side, h] at this; exact absurd this (by decide)
+        simpa using this
+      simp only [z, if_true]
+      have e1 : drawChild f x = 2*f+1 := by unfold drawChild; omega
+      have e2 : otherChild f x = 2*f := by unfold otherChild; omega
+      rw [e1] at inDraw; rw [e2] at inOther
+      exact ⟨inOther, inDraw⟩
+  have span16 {k : Nat} {y : Word} (fk : f < k) (k3 : k < 824) (h : InList t k y) :
+      TopHash.Span y 16 := by
+    obtain ⟨i, eq, rm⟩ := h
+    have := shape.listLo k (by omega) k3
+    have := shape.listAlign k (by omega) k3
+    have := shape.listTop k (by omega) k3
+    have := ht.start k (by omega) k3
+    have e : t.getMem (frame k) = u.getMem (frame k) := w.keep _ (by
+      rw [sa]; exact agree_write (by omega) (.inr ⟨k, k3, rfl⟩))
+    have le : listEnd t k ≤ listStart q k + 64 * cap k := by
+      unfold listEnd; rw [e]; exact (mem.ends k fk k3).2
+    have := top k (by omega) k3
+    exact ⟨by omega, by unfold MEMORY_BYTES; omega, by omega⟩
+
+  obtain ⟨space, fit, modEq, aligned, entries, slotRoom, fa, before, nodeSpan⟩ :=
+    ht.store_inputs shape ptrT lo le_rfl (by omega) room
+  have portsT : TopHash.Ports t := by
+    obtain ⟨a1, a2, a3, a4, a5⟩ := ports
+    exact ⟨(tr .x5 (by decide)).trans a1, (tr .x10 (by decide)).trans a2,
+      (tr .x11 (by decide)).trans a3, (tr .x12 (by decide)).trans a4,
+      (tr .x27 (by decide)).trans a5⟩
+  have nonroot : t.getReg .x4 ≠ t.getReg .x6 := by
+    rw [ptrT, tr .x6 (by decide), x6]; intro e; have := congrArg BitVec.toNat e
+    rw [frame_nat (by omega), frame_nat (by decide)] at this; omega
+  have ready : TopHash.PairReady t :=
+    ⟨portsT, nonroot, nodeSpan, span16 (by omega) (by omega) sides.1,
+      span16 (by omega) (by omega) sides.2⟩
+  obtain ⟨u1, v, kk, path, hkk, exit, vpc, saved⟩ :=
+    pair_insert tips twins (by rw [tpc, loc_pair]) ready space fit modEq aligned entries
+      slotRoom fa before hash
+  have store : Store t t u1 v (c f) (TopSeek.loc b 65 + 308) :=
+    ⟨rfl, rfl, ⟨_, _, _, _, saved⟩, exit⟩
+  have hv := ht.after_store shape ptrT lo le_rfl (by omega) room store
+  have memKeep := store_mem' ht shape ptrT lo le_rfl (by omega) room store
+  have regs (i : Reg) (hi : i ∉ storeScratch) : v.getReg i = t.getReg i :=
+    Store.regs ⟨RegsPreserved.refl _ _, rfl⟩ saved exit i hi
+  refine ⟨v, kk, FixedSegment.steps run path.fixed, hkk, ?_, ?_, ?_, hv,
+    keepT.trans fun a h1 _ h3 h4 => memKeep a h1 h3 h4⟩
+  · rw [vpc, tr .x7 (by decide), mode, target_one]
+  · rw [exit.regs .x4 (by decide)]
+    obtain ⟨p, parsed, _, entry⟩ := saved
+    rw [entry.kept .x4 (by decide), parsed.regs .x4 (by decide), ptrT]
+  · intro i h1 h2; rw [regs i h1, tr i h2]
+end
+section
+open RiscvZkvm.Rv64
+def jkept : List Reg := [.x2, .x3, .x5, .x6, .x10, .x11, .x12, .x27]
+
+theorem jkept_kept : ∀ i ∈ jkept, i ∈ kept := by decide
+
+structure JAt (b : Word) (r : MachineState) (M : Nat → Nat) (pcv : Word) (f : Nat)
+    (c st : Nat → Nat) (cur : Nat → Word) (q s : MachineState) : Prop where
+  pc : s.pc = pcv
+  mode : s.getReg .x7 = 1
+  ptr : s.getReg .x4 = frame f
+  lo : 2 ≤ f
+  hi : f < 412
+  heap : HeapUpTo f q s c st cur
+  shape : Shape q M
+  apart : ∀ j k, 2 ≤ j → j < k → k < 824 → listStart q j + 72 * cap j ≤ listStart q k
+  top : ∀ j, 2 ≤ j → j < 824 → listStart q j + 72 * cap j ≤ 2^24
+  above : ∀ j, 2 ≤ j → j < 824 → 0xc0000 ≤ listStart q j
+  mem : JMem q s f c
+  regs : ∀ i ∈ jkept, s.getReg i = r.getReg i
+  rootReg : r.getReg .x6 = frame 1
+  ports : TopHash.Ports r
+  start : ∀ j, 1 ≤ j → j < 824 → listStart q j = listStart r j
+  free : ¬ Written q 0xb2000
+  link : q.getMem 0xb2000 = r.getMem 0xb2000
+  stepOk : ∀ j, 2 ≤ j → j ≤ f → st j ≤ stepCap j
+  curOk : ∀ j, 2 ≤ j → j ≤ f → CurOk r c st cur j
+  low : ∀ j, 2 ≤ j → j < f → LowOk st cur j
+
+variable {b : Word} {r q s t : MachineState} {M : Nat → Nat} {pcv pcv' : Word} {f : Nat}
+variable {c st c' st' : Nat → Nat} {cur cur' : Nat → Word}
+
+theorem JAt.portsS (h : JAt b r M pcv f c st cur q s) : TopHash.Ports s := by
+  obtain ⟨a1, a2, a3, a4, a5⟩ := h.ports
+  exact ⟨(h.regs .x5 (by simp [jkept])).trans a1, (h.regs .x10 (by simp [jkept])).trans a2,
+    (h.regs .x11 (by simp [jkept])).trans a3, (h.regs .x12 (by simp [jkept])).trans a4,
+    (h.regs .x27 (by simp [jkept])).trans a5⟩
+
+theorem JAt.x6 (h : JAt b r M pcv f c st cur q s) : s.getReg .x6 = frame 1 :=
+  (h.regs .x6 (by simp [jkept])).trans h.rootReg
+
+theorem JAt.move (h : JAt b r M pcv f c st cur q s) (pc : t.pc = pcv')
+    (heap : HeapUpTo f q t c' st' cur') (keep : LazyKeep q s t f)
+    (regs : ∀ i, i ∈ jkept → t.getReg i = s.getReg i) (x7 : t.getReg .x7 = s.getReg .x7)
+    (ptr : t.getReg .x4 = frame f) (same : ∀ j, f < j → c' j = c j)
+    (stepOk : ∀ j, 2 ≤ j → j ≤ f → st' j ≤ stepCap j)
+    (curOk : ∀ j, 2 ≤ j → j ≤ f → CurOk r c' st' cur' j)
+    (stOff : ∀ j, j ≠ f → st' j = st j) (curOff : ∀ j, j ≠ f → cur' j = cur j) :
+    JAt b r M pcv' f c' st' cur' q t :=
+  ⟨pc, x7.trans h.mode, ptr, h.lo, h.hi, heap, h.shape, h.apart, h.top, h.above,
+    h.mem.move keep h.shape h.apart h.top h.lo (by have := h.hi; omega) same,
+    fun i hi => (regs i hi).trans (h.regs i hi), h.rootReg, h.ports, h.start, h.free, h.link,
+    stepOk, curOk, fun j a b' => by
+      have l := h.low j a b'; unfold LowOk at l ⊢
+      rw [stOff j (by omega), curOff j (by omega)]; exact l⟩
+
+theorem curOk_other {j : Nat} (h : CurOk r c st cur j) (hj : j < f)
+    (sc : ∀ k, f ≤ k → c k ≤ c' k) (eq : ∀ k, k < f → c' k = c k)
+    (ss : st' j = st j) (cc : cur' j = cur j) : CurOk r c' st' cur' j := by
+  intro hy
+  rw [cc] at hy
+  obtain ⟨lt, i, i1, i2, i3, e⟩ := h hy
+  refine ⟨by rw [ss]; exact lt, i, i1, by rw [ss]; exact i2, ?_, by rw [cc, ss]; exact e⟩
+  rw [ss]
+  by_cases o : otherChild j (st j) < f
+  · rw [eq _ o]; exact i3
+  · exact i3.trans (sc _ (by omega))
+end
+section
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open TopSeek (loc Span Kept word)
 variable {im : Image} {b : Word} {r q s u : MachineState} {M : Nat → Nat} {pcv pcv' : Word} {f : Nat}
 variable {c st : Nat → Nat} {cur : Nat → Word}
 
@@ -39,7 +223,6 @@ theorem JAt.kept_move (h : JAt b r M pcv f c st cur q s) (keep : Kept s u) (pc :
     (fun i hi => keep.regs i (kept_safe (jkept_kept i hi))) (keep.regs .x7 (by decide)) ptr (fun _ _ => rfl)
     h.stepOk h.curOk (fun _ _ => rfl) (fun _ _ => rfl)
 
-/-- The frame words of `f` at the seek. -/
 structure FrameWords (q s : MachineState) (f : Nat) (c st : Nat → Nat) (cur : Nat → Word) : Prop where
   span : Span (frame f) 64
   nr : frame f ≠ s.getReg .x6
@@ -169,10 +352,9 @@ theorem JAt.advance (code : CodeAt im b TopSeek.code) (h : JAt b r M b f c st cu
     · subst e; intro hy; rw [Function.update_self] at hy; exact absurd rfl hy
     · exact curOk_other (f := f) (h.curOk j a b') (by omega) (fun _ _ => le_rfl) (fun _ _ => rfl)
         (Function.update_of_ne e _ _) (Function.update_of_ne e _ _)
-
+end
 #print axioms JAt.full
 #print axioms JAt.fresh
 #print axioms JAt.live
 #print axioms JAt.advance
-
 end Alias29.U2752.SignerLog.HT3Walk

@@ -4,7 +4,7 @@ import HT3DiscloseRecords
 stage at PC 0x1e00, including the call-free oracle simulation. -/
 
 namespace Alias29.U2752.Signer.HT3Disclose
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images.FieldTree (Node)
@@ -12,7 +12,6 @@ open Alias29.U2752.Top (Leaf)
 open Uniform2752.Visit.HT3 (disclose3 disclose3M)
 open Uniform2752.CountScreen (newNX)
 open Scan
-set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 900000
 

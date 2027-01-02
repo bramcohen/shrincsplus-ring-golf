@@ -5,7 +5,6 @@ import InstructionCyclesPositive
 namespace Alias29.U2752.SignerLog.HT3Return
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-set_option autoImplicit false
 
 /-- Only instruction sources must avoid the return PC. -/
 inductive LivePath (im : Image) (h : Hash) : MachineState → MachineState → Nat → Prop where

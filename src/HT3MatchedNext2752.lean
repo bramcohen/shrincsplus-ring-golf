@@ -11,7 +11,6 @@ open TopCombine (loc)
 open TopHash
 open TopBatch (read w small Items)
 open TopBatch.Next (Cursor Ready Trace Exit)
-set_option autoImplicit false
 set_option maxRecDepth 6500
 set_option maxHeartbeats 1200000
 

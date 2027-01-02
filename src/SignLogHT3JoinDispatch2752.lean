@@ -1,19 +1,6 @@
 import SignLogHT3WalkLiveEvent2752
 import SignLogHT3WalkDraw2752
 
-/-!
-The mode-one draw path at a join (docs/reduction/SignLogHT3WalkReturnPlan2752.md,
-"Join phase design", events 1 and 2). Heap-free control flow.
-
-* `fresh_dispatch` : the seek of a nonroot join that has room, no saved cursor and mode one
-  reaches `batch_draw` (`loc 55`) in 16 steps, with the children in x8/x9 by the STEP bit.
-* `draw_long` : at `loc 24` in mode one, a draw past the drawn child's COMPLETE goes to
-  advance (`loc 51`) in 11 steps.
-* `draw_scan_one` : otherwise the range is clipped (`TopSeek.clipped`) and the partner loop runs:
-  `rowCost + 1 + k` steps to advance or to `matched` (`loc 43`).
--/
-set_option autoImplicit false
-
 namespace Alias29.U2752.SignerLog.HT3Walk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -33,33 +20,14 @@ theorem fresh_dispatch (code : CodeAt im b TopSeek.code) (pc : s.pc = b)
       t.getReg .x8 = frame (2*j + 1 - (word s (frame j) 24).toNat % 2) ∧
       t.getReg .x13 = word s (frame j) 24 ∧
       t.getReg .x14 = TopSeek.side (word s (frame j) 24) := by
-  have rootF : TopSeek.root s = false := by
-    rw [TopSeek.root, ptr]; simpa using nr
-  have fullF : TopSeek.full s = false := by
-    unfold TopSeek.full TopSeek.field; rw [ptr, space]; rfl
-  have ne : frame (2*j) ≠ 0 := by
-    intro e; have := congrArg BitVec.toNat e; rw [frame_nat (by omega)] at this; simp at this
-  have tipF : TopSeek.tip s = false := by
-    rw [TopSeek.tip, TopSeek.field, ptr, left]; simpa using ne
-  obtain ⟨a, visit, here, frm, keep⟩ := TopSeek.seek code pc (ptr.symm ▸ span)
-  simp only [TopSeek.seekPC, TopSeek.seekCost, rootF, fullF, tipF, Bool.false_eq_true,
-    if_false] at visit here
-  have same (k : Nat) : TopSeek.field a k = word s (frame j) k := by
-    rw [TopSeek.field, frm, ptr, word, word, MachineState.getMem, MachineState.getMem, keep.mem]
-  obtain ⟨t, run, next, out⟩ := TopSeek.join code here (by rw [frm, ptr]; exact span)
-  have liveF : TopSeek.live a = false := by
-    rw [TopSeek.live, same, cursor]; rfl
+  obtain ⟨a, t, visit, keep, same, run, next, kp, fx4, x9, x8, x13, x14, _⟩ :=
+    join_dispatch_raw code pc ptr nr hj span space left
+  have liveF : TopSeek.live a = false := by rw [TopSeek.live, same, cursor]; rfl
   have batchT : TopSeek.batch a = true := by
     rw [TopSeek.batch, keep.regs .x7 (by decide)]; exact bne_iff_ne.mpr mode
   simp only [TopSeek.joinCost, TopSeek.joinPC, liveF, batchT, Bool.false_eq_true, if_false,
     if_true] at run next
-  have fr := out.frame
-  simp only [liveF, batchT, Bool.false_or, if_true] at fr
-  refine ⟨t, visit.trans run, next, keep.trans out.toKept, by rw [fr, frm, ptr], ?_, ?_, ?_, ?_⟩
-  · rw [out.drawn, TopSeek.draw, same, same, left, child_frame hj]
-  · rw [out.partner, TopSeek.other, same, same, left, other_frame hj]
-  · rw [out.step, same]
-  · rw [out.bit, same]
+  exact ⟨t, visit.trans run, next, kp, fx4 (by simp [batchT]), x9, x8, x13, x14⟩
 
 theorem draw_long (c : CodeAt im b TopSeek.code) (pc : s.pc = loc b 24) (mode : s.getReg .x7 ≠ 0)
     (p : Span (s.getReg .x8) 64) (d : Span (s.getReg .x9) 64) (big : TopSeek.long s = true) :
@@ -87,41 +55,14 @@ theorem draw_scan_one (c : CodeAt im b TopSeek.code) (pc : s.pc = loc b 24)
           ∀ i', i' < i →
             label s (s.getReg .x16 + BitVec.ofNat 64 (32*i')) ≠ label s (TopSeek.current s))) := by
   have bt : TopSeek.batch s = true := bne_iff_ne.mpr mode
-  obtain ⟨a, run1, apc, rng⟩ := TopSeek.range c pc p d
-  have pc38 : TopSeek.rowPC s = 38 := by
-    simp only [TopSeek.rowPC, bt, small, Bool.true_and, Bool.false_eq_true, if_false]
   have rc : TopSeek.rowCost s ≤ 14 := by
     simp only [TopSeek.rowCost, bt, small, if_true, Bool.false_eq_true, if_false]; split_ifs <;> omega
-  rw [pc38] at apc
-  have stop : a.getReg .x22 = TopSeek.clipped s := rng.stop
-  obtain ⟨u, run2, upc, keep2, x4u, x13u, x14u, x16u, x20u, x21u, x22u⟩ :=
-    TopSeek.scan c apc (by rw [rng.drawPtr]; exact valid)
-  have mem : u.mem = s.mem := keep2.mem.trans rng.mem
-  have lab (q : Word) : label u q = label s q := by
-    simp only [label, TopSeek.word, MachineState.getMem, mem]
-  have lab1 (q : Word) : label a q = label s q := by
-    simp only [label, TopSeek.word, MachineState.getMem, rng.mem]
-  have x16 : u.getReg .x16 = s.getReg .x16 := x16u.trans rng.cursor
-  obtain ⟨t, k, run3, cur, out⟩ := scan_loop c m u upc
-    (by rw [x22u, stop, x16]; exact lim) (by rw [x16]; exact slots)
-  have x21 : u.getReg .x21 = label s (TopSeek.current s) := by
-    rw [x21u, lab1, rng.drawPtr]
-  refine ⟨t, k, (run1.trans run2).trans run3, rng.toKept.trans (keep2.trans cur.toKept), rc,
-    ?_, ?_, ?_, ?_, ?_⟩
-  · rw [cur.frame, x4u, rng.frame]
-  · rw [cur.step, x13u, rng.step]
-  · rw [cur.side, x14u, rng.side]
-  · rw [cur.draw, x20u, rng.drawPtr]
-  · rcases out with ⟨tpc, hk⟩ | ⟨tpc, i, hi, hk, x16t, li, first⟩
-    · exact .inl ⟨tpc, hk⟩
-    · refine .inr ⟨tpc, i, hi, hk, by rw [x16t, x16], ?_, ?_⟩
-      · rw [← x21, ← lab, ← x16]; exact li
-      · intro i' h
-        have f := first i' h
-        rw [x21, lab, x16] at f; exact f
+  obtain ⟨t, k, run, kp, rest⟩ := draw_scan_of c pc p d
+    (by simp only [TopSeek.rowPC, bt, small, Bool.true_and, Bool.false_eq_true, if_false])
+    valid m lim slots
+  exact ⟨t, k, run, kp, rc, rest⟩
 
 #print axioms fresh_dispatch
 #print axioms draw_long
 #print axioms draw_scan_one
-
 end Alias29.U2752.SignerLog.HT3Walk

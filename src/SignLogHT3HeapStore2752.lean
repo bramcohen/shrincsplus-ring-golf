@@ -3,11 +3,10 @@ import SignLogHT3WalkRecords2752
 
 /-! See SignLogHT3HeapReturn2752 and SignLogHT3HeapCost2752. -/
 namespace Alias29.U2752.Top.Mem.SignerHeap
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open HT3.Frames (addr lists capacity)
 open SignerLog.HT3Walk (InList Lists Records listStart listEnd frame)
-set_option autoImplicit false
 set_option maxHeartbeats 650000
 
 variable {s : MachineState} {H : Heap} {j c i : Nat} {es : List Ent}

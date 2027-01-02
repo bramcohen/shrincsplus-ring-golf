@@ -7,10 +7,8 @@ namespace Alias29.U2752.HT3.Loop
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open TopBatch (Items read Valid w small)
-open TopCombine (loc)
+open TopBatch (Items)
 open Signer.Scan.Attached.Route.LowerCall.Batch (InMemory steps_outside hash_outside mem_of_halves)
-set_option autoImplicit false
 set_option maxRecDepth 8500
 set_option maxHeartbeats 1500000
 

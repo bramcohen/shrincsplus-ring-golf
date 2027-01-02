@@ -9,7 +9,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open LeafMark (Runs)
 open PaidSign (Piece)
-set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1200000
 

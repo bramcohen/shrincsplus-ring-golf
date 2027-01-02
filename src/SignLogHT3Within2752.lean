@@ -10,9 +10,8 @@ namespace Alias29.U2752.SignerLog.HT3Clear
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open HT3.FirstEntry (words Stored)
+open HT3.FirstEntry (Stored)
 open HT3.Launch (payload_eq)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 

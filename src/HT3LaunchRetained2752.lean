@@ -11,7 +11,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open FirstEntry (words Stored Parent AboveRecord)
 open LeafMark (Runs)
-set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1600000
 

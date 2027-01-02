@@ -12,7 +12,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open TopCombine (First NoRows)
 open TopBatch (prepared)
 open Signer (image)
-set_option autoImplicit false
 set_option maxRecDepth 7000
 set_option maxHeartbeats 1200000
 

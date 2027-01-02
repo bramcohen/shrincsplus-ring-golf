@@ -5,9 +5,8 @@ import Top2752ScanFinished
 
 /-! See SignLogHT3HeapReturn2752 and SignLogHT3HeapCost2752. -/
 namespace Alias29.U2752.Top.Mem.SignerHeap
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open RiscvZkvm.Rv64
 open ShrincsGolfCandidate.S2795.Machine.Base
-set_option autoImplicit false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 8000
 
