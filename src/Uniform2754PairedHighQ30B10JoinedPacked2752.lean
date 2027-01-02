@@ -24,29 +24,28 @@ theorem complete : StageBound 16 10 30 8 (fastFinish 30) output := by
     · exact local4
     · exact local5
   · intro k hk f hf
-    interval_cases k <;> interval_cases f
-    · rw [← Mass.fastEq]; exact tail0f0
-    · rw [← Mass.fastEq]; exact tail0f1
-    · rw [← Mass.fastEq]; exact tail0f2
-    · rw [← Mass.fastEq]; exact tail1f0
-    · rw [← Mass.fastEq]; exact tail1f1
-    · rw [← Mass.fastEq]; exact tail1f2
-    · rw [← Mass.fastEq]; exact tail2f0
-    · rw [← Mass.fastEq]; exact tail2f1
-    · rw [← Mass.fastEq]; exact tail2f2
-    · rw [← Mass.fastEq]; exact tail3f0
-    · rw [← Mass.fastEq]; exact tail3f1
-    · rw [← Mass.fastEq]; exact tail3f2
-    · rw [← Mass.fastEq]; exact tail4f0
-    · rw [← Mass.fastEq]; exact tail4f1
-    · rw [← Mass.fastEq]; exact tail4f2
-    · rw [← Mass.fastEq]; exact tail5f0
-    · rw [← Mass.fastEq]; exact tail5f1
-    · rw [← Mass.fastEq]; exact tail5f2
+    interval_cases k <;> interval_cases f <;> rw [← Mass.fastEq]
+    · exact tail0f0
+    · exact tail0f1
+    · exact tail0f2
+    · exact tail1f0
+    · exact tail1f1
+    · exact tail1f2
+    · exact tail2f0
+    · exact tail2f1
+    · exact tail2f2
+    · exact tail3f0
+    · exact tail3f1
+    · exact tail3f2
+    · exact tail4f0
+    · exact tail4f1
+    · exact tail4f2
+    · exact tail5f0
+    · exact tail5f1
+    · exact tail5f2
   · intro f hf
     interval_cases f
     · exact broad0
     · exact broad1
     · exact broad2
-#print axioms complete
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q30B10

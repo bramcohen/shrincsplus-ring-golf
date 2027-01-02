@@ -5,10 +5,8 @@ namespace Alias29.PairLite.Tape.P2Kernel.Tile.Q30B3
 set_option maxHeartbeats 460000000
 set_option maxRecDepth 96000
 set_option exponentiation.threshold 1100000
-theorem t3f1 : Mass.checkFast 16 3 Q30B4.output tails 3 1 8 20 = true := by decide +kernel
-theorem t3f2 : Mass.checkFast 16 3 Q30B4.output tails 3 2 8 20 = true := by decide +kernel
+private abbrev T (f : Nat) := Mass.checkFast 16 3 Q30B4.output tails 3 f 8 20 = true
+theorem t3f1 : T 1 := by decide +kernel
+theorem t3f2 : T 2 := by decide +kernel
 theorem pair3 : checkPair 16 3 30 8 Q30B4.output output tails 3 = true := by decide +kernel
-#print axioms t3f1
-#print axioms t3f2
-#print axioms pair3
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q30B3

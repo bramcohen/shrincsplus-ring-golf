@@ -5,8 +5,7 @@ namespace Alias29.PairLite.Tape.P2Kernel.Tile.Q44B2
 set_option maxHeartbeats 460000000
 set_option maxRecDepth 96000
 set_option exponentiation.threshold 1100000
-theorem w1 : runHit (sharedBroad 16 2 44 Q44B3.output) wideWord 0 45 1 = true := by decide +kernel
-theorem w2 : runHit (sharedBroad 16 2 44 Q44B3.output) wideWord 0 45 2 = true := by decide +kernel
-#print axioms w1
-#print axioms w2
+private abbrev B (i : Nat) := runHit (sharedBroad 16 2 44 Q44B3.output) wideWord 0 45 i = true
+theorem w1 : B 1 := by decide +kernel
+theorem w2 : B 2 := by decide +kernel
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q44B2
