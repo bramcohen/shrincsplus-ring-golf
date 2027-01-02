@@ -10,7 +10,7 @@ open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (F tg)
 open _root_.Uniform2752.Reader.ConcreteKernel (freshAtMember liftedPerm2752_row)
 open _root_.Uniform2752.Reader.KernelMatch (matchedPerm2752)
 open _root_.Uniform2752.Reader.SourceObservation (gridRow gridTag)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed (Menu)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed (Menu starts)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier (Var)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (bank domain messages sites trials)
@@ -18,7 +18,8 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
   (AtDraw ChainReleaseLocal DirectData IssuedEvidence OwnerInputs PointOwner indexAt pinnedReads sharedAtDrawOfRelease
    sharedData sharedRelease_of_tape)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid gameAt)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log (slots)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
 open CappedWriter (size)
@@ -43,6 +44,25 @@ def seededSharedPopulation :=
     d := sharedData input (seededPinnedData a Q input desks b₀ d menu) (pinnedReads f)
       (bank a Q) Q (seededPaidTag a Q input b₀) (seededPaidAccepted a Q input)
     orderedRoom := seededSharedRoom a Q input b₀ desks d f menu point }
+
+theorem seededShared_row_fields (t : SeededMember a Q input) :
+    let S := seededSharedPopulation a Q input desks b₀ d f menu point complete
+    let r := S.rows t
+    let e := movedRow a Q input t
+    r.seed = (rowValue a Q input e).1 ∧
+      r.signing.salt = (rowValue a Q input e).2.1 ∧
+      starts r.signing.salt = (obsHead a Q input e).1 ∧
+      r.signing.game = seededGame a Q input desks b₀ e :=
+  seeded_ordered_fields a Q input desks b₀ d f menu t
+
+theorem seededShared_game_at_tag (t : SeededMember a Q input) :
+    let S := seededSharedPopulation a Q input desks b₀ d f menu point complete
+    let tg := tg a Q input (seededSelector a Q input)
+    let z := slots tg.T a Q (seededPanels a Q input desks) b₀
+    (S.rows t).signing.game = gameAt (F a Q input) tg.T Q z tg.hu (seededPaidTag a Q input b₀ t) := by
+  exact (seededShared_row_fields a Q input desks b₀ d f menu point complete t).2.2.2.trans
+    (seededGame_of_proposal a Q input desks b₀ (movedRow a Q input t)
+      (seededPaidTag a Q input b₀ t) (seededPaidTag_selected a Q input b₀ t))
 
 theorem seededSharedPopulation_issued :
     let S := seededSharedPopulation a Q input desks b₀ d f menu point complete
@@ -106,6 +126,8 @@ theorem seededShared_gridTag :
 #print axioms seededShared_gridTag
 #print axioms seededSharedAtDraw_of_tape
 #print axioms seededSharedPopulation
+#print axioms seededShared_row_fields
+#print axioms seededShared_game_at_tag
 #print axioms seededSharedPopulation_issued
 #print axioms seededSharedAtDraw
 end
