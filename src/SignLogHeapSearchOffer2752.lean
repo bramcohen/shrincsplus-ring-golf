@@ -46,20 +46,21 @@ set_option maxHeartbeats 4000000
 variable {l : Layer} {I : Inputs} {h : Hash} {p : Place}
 
 /-- The frame of one search: saved words, `Safe` words, the pad word, and its loop span. -/
-def SearchFrame (h : Hash) (l : Layer) (s t : MachineState) (qs : List Query) (d : ℕ) : Prop :=
+def SearchFrame (h : Hash) (l : Layer) (s t : MachineState) (qs : List Query) (d : ℕ)
+    (allowed : Query → Prop := fun _ => True) : Prop :=
   t.getMem 0xb2000 = s.getMem 0xb2000 ∧ t.getMem 0xb2008 = s.getMem 0xb2008 ∧
     t.getMem 0xb2010 = s.getMem 0xb2010 ∧ Preserved s t ∧ t.getMem 0x18f8 = s.getMem 0x18f8 ∧
-    Span h l s t (qs.map (·.blocks)).sum d ((qs.map (·.blocks)).sum + d)
+    Span h l s t (qs.map (·.blocks)).sum d ((qs.map (·.blocks)).sum + d) allowed
 
 def ledger0 : Ledger := ⟨0,0,0,0,0⟩
 
 /-- The named input: framed deterministic runs from a root seek. -/
-def FramedRuns (l : Layer) (I : Inputs) (h : Hash) : Prop :=
+def FramedRuns (l : Layer) (I : Inputs) (h : Hash) (allowed : Query → Prop := fun _ => True) : Prop :=
   ∀ (H : Heap) (s : MachineState), AtSeek l I H s → Shape l H none →
     ∃ n t d, ((succ l I h)^[n] ⟨H,.seek,ledger0⟩).phase = .stopped ∧
       (∀ m < n, ((succ l I h)^[m] ⟨H,.seek,ledger0⟩).phase ≠ .stopped) ∧
       Outcome l I ((succ l I h)^[n] ⟨H,.seek,ledger0⟩).H t ∧
-      SearchFrame h l s t (trail l I h ⟨H,.seek,ledger0⟩ n) d ∧
+      SearchFrame h l s t (trail l I h ⟨H,.seek,ledger0⟩ n) d allowed ∧
       d + ledger0.steps ≤ ((succ l I h)^[n] ⟨H,.seek,ledger0⟩).L.steps
 
 theorem query_blocks (c : Config) : ∀ q ∈ queries l I h c, q.blocks = 1 := by
@@ -124,11 +125,12 @@ theorem quiet_steps {im : Image} {cut : MachineState → Prop} {s t : MachineSta
     exact ⟨_,.step op act run,by omega,by omega⟩
 
 theorem quiet_span {s t : MachineState} {k : ℕ}
-    (q : SignerLog.Scan.PathWindow.Quiet SignerLog.image (SignerLog.Scan.TargetStages.stop l) s t k) :
-    ∃ c, Span h l s t 0 c (0 + c) ∧ c ≤ 4 * k := by
+    (q : SignerLog.Scan.PathWindow.Quiet SignerLog.image (SignerLog.Scan.TargetStages.stop l) s t k)
+    (allowed : Query → Prop := fun _ => True) :
+    ∃ c, Span h l s t 0 c (0 + c) allowed ∧ c ≤ 4 * k := by
   obtain ⟨c,run,lo,hi⟩ := quiet_steps q
   obtain ⟨pre,tr⟩ := q.sound h
-  refine ⟨c,⟨?_,k,[],pre,tr,by omega⟩,hi⟩
+  refine ⟨c,⟨?_,k,[],pre,tr,by omega,fun _ mem => by cases mem⟩,hi⟩
   have := FixedSegment.steps run (FixedSegment.next (image := SignerLog.image) (h := h)
     (post := fun w => w = t) rfl)
   simpa using this
@@ -151,7 +153,8 @@ theorem debit_slots {u v : MachineState} (ag : Again h l u v) (pos : 0 < slots u
     show (1 : BitVec 32).toNat = 1 from rfl]
   omega
 
-theorem offerSearch (fr : FramedRuns l I h) : Search h p l (Ready l I) := by
+theorem offerSearch {allowed : Query → Prop} (fr : FramedRuns l I h allowed) :
+    Search h p l (Ready l I) allowed := by
   rintro s b o ⟨H,at0,sh,lk,one,tree,pos,hb,ho⟩ env
   obtain ⟨n,t,d,stop,live,out,⟨w0,w8,w10,pres,pd,span⟩,dle⟩ := fr H s at0 sh
   set c : Config := ⟨H,.seek,ledger0⟩
@@ -171,7 +174,7 @@ theorem offerSearch (fr : FramedRuns l I h) : Search h p l (Ready l I) := by
     rcases out with ⟨_,mp,_⟩ | rh
     · rw [mp] at pc; exact absurd pc (by cases l <;> decide)
     · exact trail_of_links p rh LK)
-  obtain ⟨cq,qspan,cqle⟩ := quiet_span (h := h) q
+  obtain ⟨cq,qspan,cqle⟩ := quiet_span (h := h) (allowed := allowed) q
   have whole := span.thenSpan qspan
   have xs : t.getReg .x2 = 0x18d0 := by
     rcases out with ⟨re,_,_⟩ | rh

@@ -35,7 +35,7 @@ end Cuts
 variable {D : Finset Query} (sk : SecretKey)
     (tree : Sample D → MachineState) (mark : Sample D → Mark)
 
-private theorem live_succ_level_choice {i : ℕ} {j k : Level} {x : Sample D}
+theorem live_succ_level_choice {i : ℕ} {j k : Level} {x : Sample D}
     (live : liveAt sub sk tree mark i x = some j)
     (next : liveAt sub sk tree mark (i + 1) x = some k) :
     k = j ∨ k.val = j.val + 1 := by

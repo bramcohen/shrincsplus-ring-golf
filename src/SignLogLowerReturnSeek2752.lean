@@ -22,13 +22,18 @@ structure SeekStop (l : Layer) (I : Inputs) (h : Hash) (Inv : Heap → Ledger �
   early : ∀ m < n, ((succ l I h)^[m] c).phase ≠ .stopped
   kept : Inv ((succ l I h)^[n] c).H ((succ l I h)^[n] c).L
   links : Links l ((succ l I h)^[n] c).H
-  allowed : ∀ p : Place, I.tree.toNat = treeNumber p l → heapAllowed p l (trail l I h c n)
+  rows : ∀ p : Place, I.tree.toNat = treeNumber p l → HeapRows p l (trail l I h c n)
   length : (trail l I h c n).length ≤ 2 * freeSlots l c.H
   space : (trail l I h c n).length + 2 * freeSlots l ((succ l I h)^[n] c).H ≤
     2 * freeSlots l c.H + (if ((succ l I h)^[n] c).H.active = 1 then 0 else 2)
   cost : ((succ l I h)^[n] c).L.steps + potential l ((succ l I h)^[n] c).H ≤
     c.L.steps + potential l c.H + 58 +
       (if ((succ l I h)^[n] c).H.active = 1 then 0 else 12 * 320 + 2627)
+
+theorem SeekStop.allowed {Inv : Heap → Ledger → Prop} {c : Config} {n : ℕ}
+    (stop : SeekStop l I h Inv c n) (p : Place) (tree : I.tree.toNat = treeNumber p l) :
+    heapAllowed p l (trail l I h c n) :=
+  (stop.rows p tree).allowed
 
 def SeekRun (l : Layer) (I : Inputs) (h : Hash) (Inv : Heap → Ledger → Prop)
     (c : Config) (n : ℕ) (s : MachineState) : Prop :=

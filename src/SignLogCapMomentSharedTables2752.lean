@@ -43,17 +43,10 @@ structure SharedInputs (i : ℕ) (j : Level) where
         (onTables sk tree0 mark0 m).live i g = some j) →
     TailEstimates sk m tree0 mark0 i j c s (slope s * cap s + offset s)
 
-theorem shared_on_tables (i : ℕ) (hi : i < 2^25) (j : Level)
+theorem shared_on_tables_of_unread (i : ℕ) (hi : i < 2^25) (j : Level)
     (done : images2752.Termination)
     (cover : footprint (liftM (sub.run .sign (sk,m)) : OracleComp World _) ⊆ D)
-    (entry : ∀ g : D → BitVec 256,
-      liveAt sub sk (keyedView tree0 (Top.root Top.scanFull sk))
-        (keyedView mark0 (Top.root Top.scanFull sk)) i ((m, g) : Sample D) = some j →
-      EntryGap sk (Top.root Top.scanFull sk) m tree0 mark0 g)
-    (step : ∀ g : D → BitVec 256,
-      liveAt sub sk (keyedView tree0 (Top.root Top.scanFull sk))
-        (keyedView mark0 (Top.root Top.scanFull sk)) i ((m, g) : Sample D) = some j →
-      StepGap sk (Top.root Top.scanFull sk) m tree0 mark0 g)
+    (unread : LiveCutUnread sk m tree0 mark0 i j)
     (x : SharedInputs sk m tree0 mark0 i j) :
     let t := onTables sk tree0 mark0 m
     part sheet15Flow t i j .shared ≤ weight t i j * sheet15Flow.shared j := by
@@ -69,12 +62,30 @@ theorem shared_on_tables (i : ℕ) (hi : i < 2^25) (j : Level)
     (rate15 : ℝ) sharedPrefixPrice x.slope x.offset x.cap x.mean
     ((zero_le_one.trans (blockRate_one _)).trans (le_of_lt blockRate_lt_rate15))
     sharedPrefixPrice_nonneg x.hs x.hu x.hz x.hy
-    (live_class_update sk m tree0 mark0 i j entry step q valid)
+    (live_class_update_of_unread sk m tree0 mark0 i j unread q valid)
     (cut_hconst i j) (cut_hlive i j)
     (fun c s hex => shared_tail_price sk m tree0 mark0 i hi j c s _ q valid (x.tails c s hex))
     x.scalar
 
+theorem shared_on_tables (i : ℕ) (hi : i < 2^25) (j : Level)
+    (done : images2752.Termination)
+    (cover : footprint (liftM (sub.run .sign (sk,m)) : OracleComp World _) ⊆ D)
+    (entry : ∀ g : D → BitVec 256,
+      liveAt sub sk (keyedView tree0 (Top.root Top.scanFull sk))
+        (keyedView mark0 (Top.root Top.scanFull sk)) i ((m, g) : Sample D) = some j →
+      EntryGap sk (Top.root Top.scanFull sk) m tree0 mark0 g)
+    (step : ∀ g : D → BitVec 256,
+      liveAt sub sk (keyedView tree0 (Top.root Top.scanFull sk))
+        (keyedView mark0 (Top.root Top.scanFull sk)) i ((m, g) : Sample D) = some j →
+      StepGap sk (Top.root Top.scanFull sk) m tree0 mark0 g)
+    (x : SharedInputs sk m tree0 mark0 i j) :
+    let t := onTables sk tree0 mark0 m
+    part sheet15Flow t i j .shared ≤ weight t i j * sheet15Flow.shared j := by
+  exact shared_on_tables_of_unread sk m tree0 mark0 i hi j done cover
+    (fun g live => hunread_of_gaps (entry g live) (step g live) live) x
+
 #print axioms shared_on_tables
+#print axioms shared_on_tables_of_unread
 
 end FreshCut
 end

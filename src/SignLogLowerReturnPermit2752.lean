@@ -9,6 +9,7 @@ open Attached (Layer)
 open Attached.Route.LowerCall (parent Safe Preserved)
 open Stores.UpperOffer (words query)
 open Alias29.U2752.LogHeap.Logical.Traverse (judgeIndex heapAllowed)
+open Alias29.U2752.MaskClasses (row2752)
 open Uniform2752.Digest (Place)
 open Uniform2752.GiveUp.LogRows (digit upperDigits digit_bound)
 open ShrincsGolfCandidate.S2795.Wire (query_word)
@@ -49,20 +50,30 @@ theorem Entry.callbackUpper (entry : Entry x d w l y u s) (fr : Attached.Route.L
   cases l <;> simp only [parent,Stores.UpperOffer.Tree.shift,Keys.pos,parentDigit,judgeIndex,
     upperDigits] <;> omega
 
-theorem Entry.callbackAllowed (entry : Entry x d w l y u s) (fr : Attached.Route.LowerCall.Preserved s t) :
-    permitted (addr (judgeIndex l) x.p) (query (parent l) t) := by
-  apply Packets.offer_permitted x.p (parentDigit l) rfl
-  · have lim := digit_bound x.p (parentDigit l)
+theorem Entry.callbackClass (entry : Entry x d w l y u s) (fr : Attached.Route.LowerCall.Preserved s t) :
+    permitted (addr (judgeIndex l) x.p) (query (parent l) t) ∧
+      row2752 (query (parent l) t) = some (addr (judgeIndex l) x.p) := by
+  have word0 : Packets.w0 (query (parent l) t) =
+      digit x.p (parentDigit l) * 4096 + (4 + 256 * (parentDigit l).val) := by
+    have lim := digit_bound x.p (parentDigit l)
     have tag : (parent l).tag.toNat = 4 + 256 * (parentDigit l).val := by cases l <;> decide
     have small : 4 + 256 * (parentDigit l).val < 2^12 := by cases l <;> decide
     rw [Packets.w0,query,query_word 1 le_rfl _ (by decide),words,BitVec.toNat_or,
       BitVec.toNat_shiftLeft,entry.callbackDigit fr,Nat.shiftLeft_eq,Nat.mod_eq_of_lt (by omega),tag]
     rw [← Nat.shiftLeft_eq,← Nat.shiftLeft_add_eq_or_of_lt small]
     rfl
-  · rw [Packets.w1,query,query_word 1 le_rfl _ (by decide),words]
+  have word1 : Packets.w1 (query (parent l) t) = upperDigits x.p (parentDigit l) := by
+    rw [Packets.w1,query,query_word 1 le_rfl _ (by decide),words]
     exact entry.callbackUpper fr
+  exact ⟨Packets.offer_permitted x.p (parentDigit l) rfl word0 word1,
+    Packets.offer_row x.p (parentDigit l) rfl word0 word1⟩
+
+theorem Entry.callbackAllowed (entry : Entry x d w l y u s) (fr : Attached.Route.LowerCall.Preserved s t) :
+    permitted (addr (judgeIndex l) x.p) (query (parent l) t) :=
+  (entry.callbackClass fr).1
 
 #print axioms Entry.callbackDigit
 #print axioms Entry.callbackUpper
+#print axioms Entry.callbackClass
 #print axioms Entry.callbackAllowed
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
