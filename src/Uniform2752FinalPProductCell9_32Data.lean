@@ -62,13 +62,14 @@ theorem roundOffers_Oe9_32 : roundOffers Oe9_32 = O9_32 :=
 
 theorem receipt0_9_32 : Receipt 9 V9_32 O9_32 G9_32 :=
   receiptOfCellChecks rfl checkRankInv9_ok wf_ok_all step_ok_all guard_ok
+private abbrev r0 := r0
 
 theorem hOe9_32 : OffersOK 9 Oe9_32 :=
-  offersOK_of_receipt (receipt0_9_32 : Receipt 9 V9_32 (offersOf 9 32 rad9_32 quota9_32 sharedEBank) G9_32)
+  offersOK_of_receipt r0
 
 /-- Complete exact-pinned `Receipt` instance for Product cell `(q, u) = (9, 32)`. -/
 theorem receipt9_32 : Receipt 9 V9_32 (roundOffers Oe9_32) G9_32 :=
-  receiptExactOf (receipt0_9_32 : Receipt 9 V9_32 (offersOf 9 32 rad9_32 quota9_32 sharedEBank) G9_32)
+  receiptExactOf r0
 
 /-- Generic `Reentry.CellTableCV2 1 8` for Product cell `(9, 32)`,
     parameterized by `(C, ν, Z, hZ)` and the status-(c) OPEN scalar root bound
@@ -78,14 +79,14 @@ def cellTableV2_9_32Of {C : Type} [Fintype C]
     (Z : Fin 9 → C → ℚ) (hZ : ∀ j c, 0 ≤ Z j c)
     (hscalar : ScalarRootBound 1 ν Z L9_32) :
     Reentry.CellTableCV2 1 8 :=
-  cellTableV2Ge9OfReceipt 1 8 scalar0_9_32 (receipt0_9_32 : Receipt 9 V9_32 (offersOf 9 32 rad9_32 quota9_32 sharedEBank) G9_32) ν Z hZ hscalar
+  cellTableV2Ge9OfReceipt 1 8 scalar0_9_32 r0 ν Z hZ hscalar
 
 /-- Concrete `Reentry.CellTableCV2 1 8` for Product cell `(9, 32)`,
     taking status-(c) OPEN `hscalar : ScalarRootBound 1 (νCell 1) (ZCell 1) L9_32`. -/
 def cellTableV2_9_32
     (hscalar : ScalarRootBound 1 (νCell 1) (ZCell 1) L9_32) :
     Reentry.CellTableCV2 1 8 :=
-  cellTableV2Ge9FromReceipt 1 8 scalar0_9_32 (receipt0_9_32 : Receipt 9 V9_32 (offersOf 9 32 rad9_32 quota9_32 sharedEBank) G9_32) hscalar
+  cellTableV2Ge9FromReceipt 1 8 scalar0_9_32 r0 hscalar
 
 /-- Projected `Reentry.CellTableC 1 8` with `Cst := CstPhysV2 1 9 Oe9_32`. -/
 def cellTable9_32
@@ -93,12 +94,5 @@ def cellTable9_32
     Reentry.CellTableC 1 8 :=
   (cellTableV2_9_32 hscalar).toC
 
-#print axioms step_ok_all
-#print axioms roundOffers_Oe9_32
-#print axioms hOe9_32
-#print axioms receipt9_32
-#print axioms cellTableV2_9_32Of
-#print axioms cellTableV2_9_32
-#print axioms cellTable9_32
 end
 end Uniform2754.ChainDetailed.Product.Cell9_32
