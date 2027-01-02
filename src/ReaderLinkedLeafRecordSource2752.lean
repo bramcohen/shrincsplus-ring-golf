@@ -66,6 +66,37 @@ theorem chosenRecord_of_success {t : Tri l} {c : Fin (newCT (l + 1))}
     ⟨ok,matchR⟩
   simp only [chosenRecord, tagged, Option.bind_eq_bind, Option.bind_some, eq, Option.pure_def]
 
+theorem chosenRecord_transfer (y' : D → Ans)
+    (tag : s.tag hb a y = s.tag hb a y')
+    {t : Tri l} {r : R.J a → Option Ans} {o : Opp l}
+    (hit : s.chosenRecord hb C a y = some (t,r,o))
+    (same : ∀ j x, r j = some x → y' (R.block a j) = y (R.block a j)) :
+    s.chosenRecord hb C a y' = some (t,r,o) := by
+  unfold chosenRecord at hit ⊢
+  rw [← tag]
+  cases ht : s.tag hb a y with
+  | none => simp [ht] at hit
+  | some z =>
+    rw [ht] at hit
+    simp only [Option.bind_eq_bind,Option.bind_some] at hit ⊢
+    let B := (C a).successes z.2.1 z.2.2
+    cases he : B.matchedRecord (fun j => y (R.block a j)) with
+    | none =>
+      dsimp only [B] at he
+      simp [he] at hit
+    | some e =>
+      have ok := (B.matchedRecord_eq_some_iff _ e).mp he
+      dsimp only [B] at he
+      rw [he] at hit
+      have eq : (z.2.1,e.1,e.2) = (t,r,o) := Option.some.inj hit
+      have er : e.1 = r := congrArg (fun d => d.2.1) eq
+      have target := (B.matchedRecord_eq_some_iff (fun j => y' (R.block a j)) e).mpr
+        ⟨ok.1,fun j x h => (same j x (er ▸ h)).trans (ok.2 j x h)⟩
+      dsimp only [B] at target
+      rw [target]
+      exact hit
+
+#print axioms chosenRecord_transfer
 #print axioms chosenRecord_of_success
 end Step
 end
@@ -102,6 +133,25 @@ private def firstAt {D : Finset Query} {A : Type} {R : RowLayout D A} {a : A}
     if ∃ j : R.J a, (R.block a j).val = q ∧ (r j).isSome then some q else none
   else none
 
+theorem firstAt_support {D : Finset Query} {A : Type} {R : RowLayout D A} {a : A}
+    (k : Fin 3) (p : Place) (t : Tri k.val) (r : R.J a → Option Ans) (b : Opp k.val)
+    (leaf nonce : ℕ) (q : Query)
+    (hit : firstAt (R := R) (a := a) k p (some (t,r,b)) leaf nonce = some q) :
+    ∃ j : R.J a, (R.block a j).val = q ∧ ∃ x, r j = some x := by
+  simp only [firstAt,Option.bind_eq_bind,Option.bind_some] at hit
+  split at hit
+  · split at hit
+    · rename_i h
+      obtain ⟨j,hj,hx⟩ := h
+      refine ⟨j,hj.trans (Option.some.inj hit),?_⟩
+      cases he : r j with
+      | none => simp [he] at hx
+      | some x => exact ⟨x,rfl⟩
+    · cases hit
+  · cases hit
+
+#print axioms firstAt_support
+
 private def nodeAt {D : Finset Query} (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
     (c : Fin (newCT (layerNumber l).succ.val)) (v : PaidCell D p l → Ans) (leaf : ℕ) : Option (BitVec 129) :=
   if j : leaf < leaves (layerNumber l).val then
@@ -110,6 +160,43 @@ private def nodeAt {D : Finset Query} (p : Place) (l : Layer) (t : Tri (layerNum
       some (Classical.choose (paidHit_terminalNode (Classical.choose_spec hit).1 ⟨leaf,j⟩))
     else none
   else none
+
+theorem nodeAt_transfer {D : Finset Query} (p : Place) (l : Layer)
+    (t : Tri (layerNumber l).val) (c : Fin (newCT (layerNumber l).succ.val))
+    (v v' : PaidCell D p l → Ans) (leaf : ℕ)
+    {r : PaidCell D p l → Option Ans} {b : Opp (layerNumber l).val}
+    (ok : paidHit p l t c r b) (matchV : Cylinders.matchesBlock r v)
+    (same : ∀ j x, r j = some x → v' j = v j) :
+    nodeAt p l t c v leaf = nodeAt p l t c v' leaf := by
+  have other : Cylinders.matchesBlock r v' :=
+    fun j x h => (same j x h).trans (matchV j x h)
+  let E := (PaidCell D p l → Option Ans) × Opp (layerNumber l).val
+  have atTable : ∀ w : PaidCell D p l → Ans, Cylinders.matchesBlock r w →
+      ∃ e : E, paidHit p l t c e.1 e.2 ∧ Cylinders.matchesBlock e.1 w :=
+    fun _ h => ⟨(r,b),ok,h⟩
+  have unique : ∀ (w : PaidCell D p l → Ans) (h : Cylinders.matchesBlock r w),
+      Classical.choose (atTable w h) = (r,b) := by
+    intro w h
+    have spec := Classical.choose_spec (atTable w h)
+    obtain ⟨hr,hb⟩ := paid_common p l t c _ _ _ _ spec.1 ok
+      (fun j x y hx hy => (spec.2 j x hx).symm.trans (h j y hy))
+    exact Prod.ext hr hb
+  unfold nodeAt
+  by_cases hl : leaf < leaves (layerNumber l).val
+  · rw [dif_pos hl,dif_pos hl,dif_pos (atTable v matchV),dif_pos (atTable v' other)]
+    have congrNode : ∀ (e f : E) (h : paidHit p l t c e.1 e.2)
+        (k : paidHit p l t c f.1 f.2), e = f →
+        Classical.choose (paidHit_terminalNode h ⟨leaf,hl⟩) =
+        Classical.choose (paidHit_terminalNode k ⟨leaf,hl⟩) := by
+      intro e f h k eq
+      cases eq
+      rfl
+    exact congrArg some (congrNode _ _ (Classical.choose_spec (atTable v matchV)).1
+      (Classical.choose_spec (atTable v' other)).1
+      ((unique v matchV).trans (unique v' other).symm))
+  · simp only [dif_neg hl]
+
+#print axioms nodeAt_transfer
 
 variable {D : Finset Query} (hb : Bank.book ⊆ D) (input : Input legacy2752.sizes .sign)
     (y : D → Ans)
