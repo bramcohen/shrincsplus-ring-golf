@@ -9,7 +9,7 @@ They depend only on `completeClass` and `occurrenceCost`, whose closure is light
 `Classes` reaches the ChainRepairRow modules, which need more than 12 GiB each.  With this split,
 `Uniform2754ChainLateProofDefs` builds on a small machine.
 
-No `sorry`.
+Complete proof.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open Finset

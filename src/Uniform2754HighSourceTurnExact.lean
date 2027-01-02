@@ -1,6 +1,6 @@
 import Uniform2754HighSourceExposure
 /-!
-`turnExact` (amine-s1).  DRAFT, UNTESTED (not built).  No `sorry`.
+`turnExact` (amine-s1).  DRAFT, UNTESTED (not built).  Complete proof.
 
 The fresh-bit EQUALITY the companion row needs: if `Hi` does not look at the direction bit `t` (`Exposed k t Hi`), exactly half of `Hi` has bit `t` equal to `c`.
 Proof: overwriting bit `t` by its complement (`Wide.replace` with one bit) is an involution of `Ticket` preserving `Hi` and flipping `Event.turn · t`, so the two halves have equal size.
