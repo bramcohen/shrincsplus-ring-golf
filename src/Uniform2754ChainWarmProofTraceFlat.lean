@@ -73,7 +73,7 @@ theorem flatLayer {a b : Book} (ha : flat a = true) (hb : flat b = true)
   exact flatLayer_aux ha hb q vs hok
 
 theorem flatLayerOK {a b : Book} (ha : flat a = true) (hb : flat b = true)
-    (q : Nat) (vs : List Nat) (hlen : vs.length = q + 1 := rfl)
+    (q : Nat) (vs : List Nat) (hlen : vs.length = q + 1 := by rfl)
     (hok : flatChecks a b q vs = true := by decide +kernel) :
     layerOK (init a b) q (flatSheet vs) := flatLayer ha hb q vs hlen hok
 

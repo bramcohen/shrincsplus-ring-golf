@@ -6,4 +6,4 @@ set_option maxRecDepth 30000
 set_option exponentiation.threshold 32768
 private def r := eval% Proposal.estimateFlat 32 1 5
 def sheet := flatSheet r
-theorem bounds := flatLayerOK a32 b32 5 r
+theorem bounds : layerOK (init book32_1_0 book32_1_2) 5 sheet := flatLayerOK a32 b32 5 r

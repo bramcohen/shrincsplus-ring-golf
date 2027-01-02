@@ -5,4 +5,4 @@ set_option maxRecDepth 30000
 set_option exponentiation.threshold 32768
 private def r := eval% Proposal.estimateRows 16 7 19
 def sheet := rowSheet r
-theorem bounds := rowsLayerOK c7 19 r
+theorem bounds : layerOK c7 19 sheet := rowsLayerOK c7 19 r
