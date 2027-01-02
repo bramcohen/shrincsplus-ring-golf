@@ -13,7 +13,69 @@ def amountData0 : Nat := eval% decZ6 "X?Y[T65Kl5h^9SI#_dK$k'$gUQ)Rc@'I.kE'hX?Y[T
 
 theorem amountValid0 :
     verify (numericQuote 0) 8 156 amountData0 = true := by
-  refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> decide +kernel
+  refine verifyJoin (n := 156) (by decide) ?_ ?_
+  refine verifyJoin (n := 78) (by decide) ?_ ?_
+  refine verifyJoin (n := 39) (by decide) ?_ ?_
+  refine verifyJoin (n := 19) (by decide) ?_ ?_
+  refine verifyJoin (n := 9) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 10) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 20) (by decide) ?_ ?_
+  refine verifyJoin (n := 10) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 10) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 39) (by decide) ?_ ?_
+  refine verifyJoin (n := 19) (by decide) ?_ ?_
+  refine verifyJoin (n := 9) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 10) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 20) (by decide) ?_ ?_
+  refine verifyJoin (n := 10) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 10) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 78) (by decide) ?_ ?_
+  refine verifyJoin (n := 39) (by decide) ?_ ?_
+  refine verifyJoin (n := 19) (by decide) ?_ ?_
+  refine verifyJoin (n := 9) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 10) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 20) (by decide) ?_ ?_
+  refine verifyJoin (n := 10) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 10) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 39) (by decide) ?_ ?_
+  refine verifyJoin (n := 19) (by decide) ?_ ?_
+  refine verifyJoin (n := 9) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 10) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 20) (by decide) ?_ ?_
+  refine verifyJoin (n := 10) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 10) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
 
 def amountValue0 (key : Nat) := query (numericQuote 0) key 8 156 amountData0
 
