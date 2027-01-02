@@ -1308,6 +1308,96 @@ theorem not_wins_of_no_canonical_pick {V : Type} {src : ReturnChoice.Source V}
 #print axioms execute_through_stopped_run
 #print axioms execute_through_prefix
 
+/-- RL-12.7. Every active prefix has a banked scan, even with prior failures.
+The induction only follows the actual dispatch and the recorded visit results. -/
+theorem CappedVisitPrefix.scan {trial : Trial Empty} {m : Message} {pair : Node × Node}
+    {i j : ℕ} {fs : History Place} {tree : MachineState}
+    (pre : CappedVisitPrefix trial m pair i j fs)
+    (top : evalWithAnswerFn trial.h (Top.root Top.scanFull trial.sk) = some pair)
+    (boot : Returned trial.sk m trial.h pair tree) (live : Active i j) :
+    ∃ s, ScanB (tailEntry trial.sk m) tree trial.h (mark pair) fs i j s := by
+  induction pre with
+  | start =>
+    obtain ⟨_,scan,_,_⟩ := boot.arrivedBank top
+    exact ⟨_,scan⟩
+  | @skip i j fs pre before miss ih =>
+    obtain ⟨s,scan⟩ := ih before
+    obtain ⟨_,_,u,_,_,route⟩ := dispatch_banked scan
+    rcases route with ⟨_,cut⟩ | ⟨p,chosen,_⟩
+    · exact ⟨u,Or.resolve_right cut (fun closed => closed.1 live)⟩
+    · exact absurd (miss.symm.trans chosen) (by simp)
+  | @fail i j fs p pre before selected stage failed blocked ih =>
+    obtain ⟨s,scan⟩ := ih before
+    obtain ⟨_,_,u,_,_,route⟩ := dispatch_banked scan
+    rcases route with ⟨miss,_⟩ | ⟨q,chosen,pay⟩
+    · exact absurd (selected.symm.trans miss) (by simp)
+    have eq : p = q := Option.some.inj (selected.symm.trans chosen)
+    subst q
+    obtain ⟨_,_,start,front⟩ := boot.arrivedBank top
+    let x : Paid := ⟨trial.sk,m,trial.h,pair,tree,fs,i,j,s,u,p,top,boot,front,start,scan.1,selected,pay⟩
+    have outcome : evalWithAnswerFn x.h (visit x.sk x.m x.r x.a x.p) = Sum.inl stage := failed
+    rcases paidSplit x scan.2 with ⟨row,t,receipt,bad⟩ | ⟨_,_,offer⟩
+    · have same : stage = failedStage row := Sum.inl.inj (outcome.symm.trans bad)
+      subst stage
+      obtain ⟨_,back,zero,bank,_⟩ := receipt
+      obtain ⟨e,_,cut⟩ := back.zero_banked Alias29.U2752.LogCap.installed bank zero
+      exact ⟨e,Or.resolve_right cut (fun closed => closed.1 live)⟩
+    · exact absurd (outcome.symm.trans offer.visitSuccess) (by simp)
+
+/-- A fitted and selected active caller. No terminal visit result is assumed. -/
+def ReachesPaid {V : Type} (src : ReturnChoice.Source V) (D : Finset Query) (p : Place) : Prop :=
+  ∃ (trial : Trial Empty) (m : Message) (i j : ℕ) (fs : History Place),
+    src.Fits D trial ∧ src.menu.active p ∧ CappedVisitPrefix trial m src.pair i j fs ∧
+    Active i j ∧
+    selectPhys (mark src.pair) fs (answer (tailEntry trial.sk m) trial.h i) = some p
+
+theorem reachesPaid_of_wins {V : Type} {src : ReturnChoice.Source V}
+    {D : Finset Query} {p : Place} (win : src.Wins D p) : ReachesPaid src D p := by
+  obtain ⟨trial,m,i,j,fs,fit,owner,pre,live,selected,_⟩ := wins_iff_capped_visit.mp win
+  exact ⟨trial,m,i,j,fs,fit,owner,pre,live,selected⟩
+
+/-- Clear measured data and a matched active observation determine the
+last visit even when the fitted prefix contains earlier paid failures. -/
+theorem placed_wins_of_reachesPaid (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {V : Type} (src : ReturnChoice.Source V)
+    (raw : src.raw = u.raw) (placed : src.hash = u.placed (bank a Q))
+    (fixed : DirectGate.Fixed src.menu)
+    (packet : src.menu.chainPacket = u.packet (bank a Q))
+    (p : Place)
+    (clear : clearAt (bank a Q) (paidBase (bank a Q) I) p
+      (shift a Q seed u.posteriorOrdinary))
+    (reached : ReachesPaid src (domain a Q) p)
+    (observed : src.menu.active p → ∀ x : Paid, x.p = p →
+      ReturnChoice.Source.EligiblePaid src.raw src.hash x →
+        src.ActiveObservation x.p (result x .ht0).2.2) :
+    src.Wins (domain a Q) p := by
+  obtain ⟨trial,m,i,j,fs,fit,owner,pre,live,selected⟩ := reached
+  have top := fit.2.2.2.1
+  obtain ⟨tree,boot⟩ := (topAgreement trial.sk m trial.h src.pair top).returned
+  obtain ⟨s,scan⟩ := pre.scan top boot live
+  obtain ⟨_,_,t,_,_,route⟩ := dispatch_banked scan
+  rcases route with ⟨miss,_⟩ | ⟨q,chosen,pay⟩
+  · exact absurd (selected.symm.trans miss) (by simp)
+  have eq : p = q := Option.some.inj (selected.symm.trans chosen)
+  subst q
+  obtain ⟨_,_,start,front⟩ := boot.arrivedBank top
+  let x : Paid :=
+    ⟨trial.sk,m,trial.h,src.pair,tree,fs,i,j,s,t,p,top,boot,front,start,scan.1,selected,pay⟩
+  obtain ⟨direct,pack,upper,lower⟩ := placed_source_read_alignment a Q u src raw placed packet p
+  obtain ⟨_,_,_,_,_,_,_,launch,cut,eligible,_⟩ :=
+    ringCut_of_paid_direct_clear a Q I u seed src trial fit direct fixed pack upper
+      (x := x) rfl rfl scan.2 lower clear
+  obtain ⟨_,_,offer,_,_⟩ :=
+    bounded_offer_of_ringCut_and_activeObservation a Q fit fixed launch cut rfl rfl
+      (observed owner x rfl eligible)
+  exact wins_at_capped_visit fit pre live selected offer.visitSuccess owner
+
+#print axioms CappedVisitPrefix.scan
+#print axioms reachesPaid_of_wins
+#print axioms placed_wins_of_reachesPaid
+
 end ExecutePrefix
 
 #print axioms bounded_offer_of_ringCut_and_activeObservation
