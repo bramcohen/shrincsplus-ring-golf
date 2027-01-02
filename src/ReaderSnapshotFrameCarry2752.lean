@@ -5,6 +5,7 @@ import ReaderPaidCylinder2752
 import Uniform2752NonceAwayVector
 import Uniform2752NonceDirectGate
 import SignLogRetainedTopQuery2752
+import Uniform2752NonceBuilderSchedule
 
 /-! Compare the actual signing top pair and the cleaned posterior carry. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
@@ -49,7 +50,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
-  (normalized mixed scan scanTags treeList)
+  (normalized mixed scan scanTags treeList Scheduled)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
@@ -223,6 +224,48 @@ theorem terminal_placed (sk : SecretKey) (l n : ℕ)
   terminal_placed_of_zero_occurs sk l n hl hn i j y q
     (endpoint_zero_occurs sk l n hl hn i j) seen tag
 
+theorem placed_mixed_walk {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
+    (hb : Bank.book ⊆ D) :
+    queryList (u.placed hb) (allTrees 0) =
+      queryList (mixed u.raw (u.placed hb)) (allTrees 0) := by
+  apply Uniform2752.Reader.PM.UpperWalk.onList
+  intro q seen
+  rcases Uniform2752.Reader.PM.UpperWalk.listed _ (Uniform2752.Reader.PM.UpperWalk.allowed 0) (u.placed hb) q seen with
+    ⟨k,tag⟩ | ⟨addr,rfl⟩
+  · rw [mixed, Uniform2752.Reader.PM.UpperWalk.mix, tag] <;> rfl
+  · have off : cls (request (seed128 0) addr) = none :=
+      cls_prfL false addr.1.1.val addr.1.2.1.val addr.1.2.2.val addr.2.val (seed128 0)
+    simpa only [mixed, Uniform2752.Reader.PM.UpperWalk.mix, off, Option.isSome_none, Bool.false_eq_true, if_false]
+      using Uniform2752.Reader.PM.UpperWalk.placedAt u hb addr
+
+theorem scheduled_terminal_of_placed {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
+    (hb : Bank.book ⊆ D) {physical : Hash}
+    (sch : Scheduled u.raw (u.placed hb) physical)
+    (l n : ℕ) (hl : l < 4) (hn : n < treesL l) (i : Fin (leaves l)) (j : Fin 3)
+    {q : Query} (seen : q ∈ queryList (mixed u.raw (u.placed hb)) (allTrees 0))
+    (tag : cls q = some (endpointClass l n i j)) :
+    physical q = u.reference hb (q_end l n i j) := by
+  have onPlaced : q ∈ queryList (u.placed hb) (allTrees 0) := by
+    rwa [placed_mixed_walk u hb]
+  exact (sch q seen _ tag).trans
+    (terminal_placed 0 l n hl hn i j (u.reference hb) q onPlaced tag)
+
+theorem scheduled_terminal_of_undo {D : Finset Query} (hb : Bank.book ⊆ D)
+    {raw : RawTable} {H physical : Hash} (sch : Scheduled raw H physical)
+    (l n : ℕ) (hl : l < 4) (hn : n < treesL l) (i : Fin (leaves l)) (j : Fin 3)
+    {q : Query} (seen : q ∈ queryList (mixed raw H) (allTrees 0))
+    (tag : cls q = some (endpointClass l n i j)) :
+    physical q = (Uniform2752.Reader.PM.UpperWalk.undo raw H D).reference hb (q_end l n i j) := by
+  let u := Uniform2752.Reader.PM.UpperWalk.undo raw H D
+  have onPlaced : q ∈ queryList (u.placed hb) (allTrees 0) := by
+    rw [Uniform2752.Reader.PM.UpperWalk.sameWalk]
+    exact seen
+  calc
+    physical q = H q := sch q seen _ tag
+    _ = u.placed hb q := (Uniform2752.Reader.PM.UpperWalk.undoPlaced raw H hb q _ tag).symm
+    _ = u.reference hb (q_end l n i j) :=
+      terminal_placed 0 l n hl hn i j (u.reference hb) q onPlaced tag
+
 theorem shift_endpoint_eq_reference (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
     (l n : ℕ) (hl : l < 4) (i : Fin (leaves l)) (j : Fin 3) :
@@ -370,6 +413,8 @@ theorem source_pair_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 #print axioms normalized_install
 #print axioms source_pair_carry
 #print axioms terminal_placed
+#print axioms scheduled_terminal_of_placed
+#print axioms scheduled_terminal_of_undo
 #print axioms taggedLeaf_of_reference_endpoints
 #print axioms matches_paid_shift_iff
 #print axioms matches_paid_shift_of_fitted
