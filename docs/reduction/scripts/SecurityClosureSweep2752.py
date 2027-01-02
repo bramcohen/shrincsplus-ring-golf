@@ -15,9 +15,9 @@ REV = "87924eee01dd9416a1625140ab46e374455db805"
 ROOTS = ["SecurityClose2752", "Uniform2752CertificateReduced", "SignLogCompleteAssembly2752"]
 
 
-def graph():
+def graph(revision):
     tree = subprocess.check_output(
-        ["git", "ls-tree", "-r", REV, "src"], cwd=ROOT, text=True)
+        ["git", "ls-tree", "-r", revision, "src"], cwd=ROOT, text=True)
     blobs = {path[4:-5].replace("/", "."): sha
              for line in tree.splitlines() for _, _, sha, path in [line.split(None, 3)]
              if path.endswith(".lean")}
@@ -81,7 +81,9 @@ def plan(queue, edges, hashes, blobs, order):
               for m, oid in [line.split("|")] if m in edges and blobs[m] == oid}
     # Avoid re-running the already isolated hour-long table timeouts and
     # the two DP memory failures while their owners are repairing them.
-    skip = failed | {m for m in edges if m.startswith("Uniform2752InteriorBandSieveBinsData")}
+    skip = set(failed)
+    if "Uniform2752InteriorBandSieveBinsData5Rows" in edges:
+        skip.update(m for m in edges if m.startswith("Uniform2752InteriorBandSieveBinsData"))
     skip.update(["Uniform2752SidesFastDP1", "Uniform2752SidesFastDP2"])
     ready = set()
     for m in order:
@@ -104,8 +106,11 @@ def plan(queue, edges, hashes, blobs, order):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--queue", type=Path)
+    parser.add_argument("--revision", default=REV, help="full green-base commit hash")
     args = parser.parse_args()
-    edges, hashes, blobs = graph()
+    if len(args.revision) != 40 or any(c not in "0123456789abcdef" for c in args.revision):
+        parser.error("supply a full lowercase commit hash")
+    edges, hashes, blobs = graph(args.revision)
     order = list(TopologicalSorter(edges).static_order())
     print("local imports", sum(map(len, edges.values())))
     if args.queue:

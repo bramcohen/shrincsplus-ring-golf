@@ -43,3 +43,12 @@ remaining set. Every other unverified module in this set is reachable
 from a selected one because the graph is finite and acyclic. Probe lines
 contain at most six targets each. A module skipped because its import
 failed remains unverified.
+
+## After the literal table repair
+
+Supply `--revision 17bcf6624d93cbfc9878737281ee295f191e1374` to measure the
+next integration commit. The same traversal gives 7,840, 14,606 and 14,607
+cumulative modules, with 27,856 local imports. This version has retired
+Data5Rows and the block modules. The sieve inputs are eligible for probing
+again. The first three groups selected on the preceding revision have no
+dependency on any of the changed tables.
