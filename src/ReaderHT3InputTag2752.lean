@@ -538,6 +538,80 @@ theorem execute_at_first_paid {x : Paid} (origin : x.old = x.v)
   exact ⟨front+13+n,ceiling,(start.trans (by rw [budget]; exact prep)).trans
     (hash.trans (executeTerminal_steps run remaining))⟩
 
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (allowance)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (HandedAt)
+open ShrincsGolfCandidate.S2795.Machine.Base (execute_halt)
+
+private theorem execute_across_handoff {x : Paid} {d w u s t v z : MachineState}
+    {l : Layer} {y target : ℕ} (hand : HandedAt x d w l y u s t target v z) :
+    ∃ n ≤ allowance l, ∀ fuel,
+      executeTerminal im x.h (fuel+n) u = executeTerminal im x.h fuel v := by
+  obtain ⟨k,entry,budget⟩ := hand.search.entry.pre
+  obtain ⟨i,search,price⟩ := hand.search.path
+  obtain ⟨j,tree,room⟩ := hand.tree
+  have path := (entry.trans search).trans tree.path
+  exact ⟨k+i+j,by omega,fun fuel => execute_through_prefix path fuel⟩
+
+theorem execute_across_ringCut {x : Paid} {d w v : MachineState} (cut : RingCut x d w v) :
+    ∃ n ≤ 2093000913, ∀ fuel,
+      executeTerminal im x.h (fuel+n) w = executeTerminal im x.h fuel v := by
+  obtain ⟨u,s,t,z,chain,low⟩ := cut
+  cases chain with
+  | low chain mid =>
+    cases chain with
+    | mid chain top =>
+      cases chain with
+      | top _ =>
+        obtain ⟨n2,b2,step2⟩ := execute_across_handoff top
+        obtain ⟨n1,b1,step1⟩ := execute_across_handoff mid
+        obtain ⟨n0,b0,step0⟩ := execute_across_handoff low
+        change n2 ≤ 721000000 at b2
+        change n1 ≤ 698000567 at b1
+        change n0 ≤ 674000346 at b0
+        refine ⟨n2+n1+n0,by omega,?_⟩
+        intro fuel
+        rw [show fuel + (n2+n1+n0) = ((fuel+n0)+n1)+n2 by omega,
+          step2 ((fuel+n0)+n1),step1 (fuel+n0),step0 fuel]
+
+theorem first_paid_output_of_bounded_halt {x : Paid} {d w v T : MachineState}
+    {f n k c : ℕ}
+    (first : executeTerminal im x.h CYCLE_LIMIT x.entry =
+      executeTerminal im x.h (CYCLE_LIMIT - f) x.t)
+    (bootRoom : f ≤ 4416150426)
+    (launch : Steps im x.t n c w) (launchRoom : n ≤ 5833)
+    (cut : RingCut x d w v)
+    (tail : Prefix SignerLog.image x.h ownerStop v T k) (ownerRoom : k ≤ 700000359)
+    (halt : Halt im T) :
+    (evalWithAnswerFn x.h (SignerLog.sub.run .sign (x.sk,x.m))).output =
+      some (readOutput SignerLog.sub.sizes SignerLog.sub.layout .sign T) := by
+  obtain ⟨j,upperRoom,upper⟩ := execute_across_ringCut cut
+  have enough : f+n+j+k+1 ≤ CYCLE_LIMIT := by
+    have limit : 7209157532 ≤ CYCLE_LIMIT := by decide +kernel
+    omega
+  let fuel := CYCLE_LIMIT - (f+n+j+k)
+  have budget : CYCLE_LIMIT - f = ((fuel+k)+j)+n := by
+    dsimp only [fuel]
+    omega
+  have advance := executeTerminal_steps (h := x.h) launch ((fuel+k)+j)
+  have suffix : executeTerminal im x.h (fuel+k) v = executeTerminal im x.h fuel T :=
+    execute_through_prefix tail fuel
+  have endPath := (first.trans (by rw [budget]; exact advance)).trans
+    ((upper (fuel+k)).trans suffix)
+  have endHalt : executeTerminal im x.h fuel T = (.success,T) := by
+    obtain ⟨r,eq⟩ : ∃ r, fuel = r+1 := ⟨fuel-1,by dsimp only [fuel]; omega⟩
+    unfold executeTerminal
+    rw [eq,execute_halt r halt.op halt.mode,evalWithAnswerFn_pure,if_pos halt.code]
+  have terminal := endPath.trans endHalt
+  have code : (evalWithAnswerFn x.h (Riscv.execute (SignerLog.sub.image .sign)
+      CYCLE_LIMIT (initialState SignerLog.sub .sign (x.sk,x.m)))).exit = .success :=
+    congrArg Prod.fst terminal
+  have state : (evalWithAnswerFn x.h (Riscv.execute (SignerLog.sub.image .sign)
+      CYCLE_LIMIT (initialState SignerLog.sub .sign (x.sk,x.m)))).state = T :=
+    congrArg Prod.snd terminal
+  rw [Submission.run_output_of_success SignerLog.sub x.h .sign (x.sk,x.m) code,state]
+
+#print axioms execute_across_ringCut
+#print axioms first_paid_output_of_bounded_halt
 #print axioms executeTerminal_steps
 #print axioms executeTerminal_hash
 #print axioms execute_at_first_paid
