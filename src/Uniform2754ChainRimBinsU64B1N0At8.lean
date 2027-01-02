@@ -7,89 +7,41 @@ set_option maxHeartbeats 14000000
 set_option maxRecDepth 16000
 namespace Slot8
 private def x := eval% buildHistogram 64 1 0 8 255
-private def f := fastRank 64 1 0 (fun i => Nat.testBit 8 i.val) x.1 x.2.1 7
-private theorem s0 : slice f 0 80 = true := by decide +kernel
-private theorem s1 : slice f 80 80 = true := by decide +kernel
-private theorem s2 : slice f 160 80 = true := by decide +kernel
-private theorem s3 : slice f 240 15 = true := by decide +kernel
-private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
 def bucket : Bucket := ⟨7,x.1,x.2.1,x.2.2⟩
-theorem ready : bucket.Good 64 1 0 8 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
+theorem ready : bucket.Good 64 1 0 8 := by apply Bucket.good_of_4 <;> decide +kernel
 end Slot8
 namespace Slot9
 private def x := eval% buildHistogram 64 1 0 9 255
-private def f := fastRank 64 1 0 (fun i => Nat.testBit 9 i.val) x.1 x.2.1 43
-private theorem s0 : slice f 0 80 = true := by decide +kernel
-private theorem s1 : slice f 80 80 = true := by decide +kernel
-private theorem s2 : slice f 160 80 = true := by decide +kernel
-private theorem s3 : slice f 240 15 = true := by decide +kernel
-private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
 def bucket : Bucket := ⟨43,x.1,x.2.1,x.2.2⟩
-theorem ready : bucket.Good 64 1 0 9 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
+theorem ready : bucket.Good 64 1 0 9 := by apply Bucket.good_of_4 <;> decide +kernel
 end Slot9
 namespace Slot10
 private def x := eval% buildHistogram 64 1 0 10 255
-private def f := fastRank 64 1 0 (fun i => Nat.testBit 10 i.val) x.1 x.2.1 43
-private theorem s0 : slice f 0 80 = true := by decide +kernel
-private theorem s1 : slice f 80 80 = true := by decide +kernel
-private theorem s2 : slice f 160 80 = true := by decide +kernel
-private theorem s3 : slice f 240 15 = true := by decide +kernel
-private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
 def bucket : Bucket := ⟨43,x.1,x.2.1,x.2.2⟩
-theorem ready : bucket.Good 64 1 0 10 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
+theorem ready : bucket.Good 64 1 0 10 := by apply Bucket.good_of_4 <;> decide +kernel
 end Slot10
 namespace Slot11
 private def x := eval% buildHistogram 64 1 0 11 255
-private def f := fastRank 64 1 0 (fun i => Nat.testBit 11 i.val) x.1 x.2.1 93
-private theorem s0 : slice f 0 80 = true := by decide +kernel
-private theorem s1 : slice f 80 80 = true := by decide +kernel
-private theorem s2 : slice f 160 80 = true := by decide +kernel
-private theorem s3 : slice f 240 15 = true := by decide +kernel
-private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
 def bucket : Bucket := ⟨93,x.1,x.2.1,x.2.2⟩
-theorem ready : bucket.Good 64 1 0 11 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
+theorem ready : bucket.Good 64 1 0 11 := by apply Bucket.good_of_4 <;> decide +kernel
 end Slot11
 namespace Slot12
 private def x := eval% buildHistogram 64 1 0 12 255
-private def f := fastRank 64 1 0 (fun i => Nat.testBit 12 i.val) x.1 x.2.1 37
-private theorem s0 : slice f 0 80 = true := by decide +kernel
-private theorem s1 : slice f 80 80 = true := by decide +kernel
-private theorem s2 : slice f 160 80 = true := by decide +kernel
-private theorem s3 : slice f 240 15 = true := by decide +kernel
-private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
 def bucket : Bucket := ⟨37,x.1,x.2.1,x.2.2⟩
-theorem ready : bucket.Good 64 1 0 12 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
+theorem ready : bucket.Good 64 1 0 12 := by apply Bucket.good_of_4 <;> decide +kernel
 end Slot12
 namespace Slot13
 private def x := eval% buildHistogram 64 1 0 13 255
-private def f := fastRank 64 1 0 (fun i => Nat.testBit 13 i.val) x.1 x.2.1 150
-private theorem s0 : slice f 0 80 = true := by decide +kernel
-private theorem s1 : slice f 80 80 = true := by decide +kernel
-private theorem s2 : slice f 160 80 = true := by decide +kernel
-private theorem s3 : slice f 240 15 = true := by decide +kernel
-private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
 def bucket : Bucket := ⟨150,x.1,x.2.1,x.2.2⟩
-theorem ready : bucket.Good 64 1 0 13 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
+theorem ready : bucket.Good 64 1 0 13 := by apply Bucket.good_of_4 <;> decide +kernel
 end Slot13
 namespace Slot14
 private def x := eval% buildHistogram 64 1 0 14 255
-private def f := fastRank 64 1 0 (fun i => Nat.testBit 14 i.val) x.1 x.2.1 108
-private theorem s0 : slice f 0 80 = true := by decide +kernel
-private theorem s1 : slice f 80 80 = true := by decide +kernel
-private theorem s2 : slice f 160 80 = true := by decide +kernel
-private theorem s3 : slice f 240 15 = true := by decide +kernel
-private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
 def bucket : Bucket := ⟨108,x.1,x.2.1,x.2.2⟩
-theorem ready : bucket.Good 64 1 0 14 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
+theorem ready : bucket.Good 64 1 0 14 := by apply Bucket.good_of_4 <;> decide +kernel
 end Slot14
 namespace Slot15
 private def x := eval% buildHistogram 64 1 0 15 255
-private def f := fastRank 64 1 0 (fun i => Nat.testBit 15 i.val) x.1 x.2.1 37
-private theorem s0 : slice f 0 80 = true := by decide +kernel
-private theorem s1 : slice f 80 80 = true := by decide +kernel
-private theorem s2 : slice f 160 80 = true := by decide +kernel
-private theorem s3 : slice f 240 15 = true := by decide +kernel
-private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
 def bucket : Bucket := ⟨37,x.1,x.2.1,x.2.2⟩
-theorem ready : bucket.Good 64 1 0 15 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
+theorem ready : bucket.Good 64 1 0 15 := by apply Bucket.good_of_4 <;> decide +kernel
 end Slot15
