@@ -4,6 +4,7 @@ import Uniform2752CertificateLive
 /-! OwnerWalkBundle2752. -/
 namespace Uniform2752Certificate2752
 open ShrincsGolf Alias29.U2752 Alias29.U2752.LogCap.Price
+open Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold
 open Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P
 open OracleComp Alias29.Contest Classical

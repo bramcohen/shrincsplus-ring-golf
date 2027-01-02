@@ -4,6 +4,7 @@ import Uniform2752CertificateReduced
 /-! CertificateLiveAssembly2752. -/
 namespace Uniform2752Certificate2752
 open ShrincsGolf Alias29.U2752 Alias29.U2752.LogCap.Price
+open Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold
 open Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P
 open OracleComp Alias29.Contest Classical
@@ -40,7 +41,7 @@ theorem images2752_certificate_of_live
     (x : ∀ sk, FreshCut.LiveEstimates (D := certificate_domain sk) sk (treeF sk) (markF sk))
     (reader : ∀ (a : ShrincsGolf.Adversary images2752.sizes) (Q : ℕ),
       380724 ≤ Q → Q - 2 ≤ 2^127 → Nonempty (ReaderCharge.Log.ReaderInputs a Q))
-    (data : CertificateSources) (pairs : CertificatePairs)
+    (data : CertificateSources) (_pairs : CertificatePairs)
     (offer : LogCap.OwnerWalk.OfferEdge) :
     ShrincsGolf.Certificate images2752 502029 := by
   have done : images2752.Termination :=
@@ -50,10 +51,53 @@ theorem images2752_certificate_of_live
   exact certificate_reduced sheet15Flow installedSegments setup_certificate_live
     (fun sk m => (laws sk m).1.skip)
     (fun sk m => (laws sk m).1.ht2)
-    (fun sk m => (laws sk m).2) reader data pairs offer
+    (fun sk m => (laws sk m).2) reader data offer
+
+/-- Live certificate assembly with `L.3.4.1` (`CertificatePairs`) discharged via `L.3.ASM`. -/
+theorem images2752_certificate_of_live_and_pairs
+    (x : ∀ sk, FreshCut.LiveEstimates (D := certificate_domain sk) sk (treeF sk) (markF sk))
+    (reader : ∀ (a : ShrincsGolf.Adversary images2752.sizes) (Q : ℕ),
+      380724 ≤ Q → Q - 2 ≤ 2^127 → Nonempty (ReaderCharge.Log.ReaderInputs a Q))
+    (data : CertificateSources)
+    (offer : LogCap.OwnerWalk.OfferEdge) :
+    ShrincsGolf.Certificate images2752 502029 :=
+  images2752_certificate_of_live x reader data certificate_pairs offer
+
+/-- Live certificate assembly via `L.3.ASM` `LiveChecks` (`interior_joint_bound_of_live`). -/
+theorem images2752_certificate_of_live_checks
+    (x : ∀ sk, FreshCut.LiveEstimates (D := certificate_domain sk) sk (treeF sk) (markF sk))
+    (reader : ∀ (a : ShrincsGolf.Adversary images2752.sizes) (Q : ℕ),
+      380724 ≤ Q → Q - 2 ≤ 2^127 → Nonempty (ReaderCharge.Log.ReaderInputs a Q))
+    (checks : LiveChecks (Bands.Dated.kernel (supplyOf jointLedgers)))
+    (offer : LogCap.OwnerWalk.OfferEdge) :
+    ShrincsGolf.Certificate images2752 502029 := by
+  have walked := LogCap.OwnerWalk.walk_with_initial offer
+  have done : images2752.Termination :=
+    LogCap.Reserve.termination_of_walk KeygenTie.keyEvidence walked
+  have laws := fun sk => certificate_live_stages sk done (x sk)
+  exact certificate_of_final_rows
+    (price_of_sheet sheet15Flow (fun sk m => (installedSegments sk m).trace) setup_certificate_live
+      (fun sk m i _ => (installedSegments sk m).frozen sheet15Flow i)
+      (fun sk m => (laws sk m).1.skip)
+      (fun sk m => (laws sk m).1.ht2)
+      (fun sk m => (laws sk m).2))
+    reader (interior_joint_bound_of_live checks) walked
+
+/-- Live certificate assembly via canonical `jointLedgers` (`LedgerTests jointLedgers`). -/
+theorem images2752_certificate_of_live_ledgers
+    (x : ∀ sk, FreshCut.LiveEstimates (D := certificate_domain sk) sk (treeF sk) (markF sk))
+    (reader : ∀ (a : ShrincsGolf.Adversary images2752.sizes) (Q : ℕ),
+      380724 ≤ Q → Q - 2 ≤ 2^127 → Nonempty (ReaderCharge.Log.ReaderInputs a Q))
+    (tests : LedgerTests jointLedgers)
+    (offer : LogCap.OwnerWalk.OfferEdge) :
+    ShrincsGolf.Certificate images2752 502029 :=
+  images2752_certificate_of_live_checks x reader (liveOfFixed (fixedOfLedgers tests)) offer
 
 #print axioms sign_subset_certificate
 #print axioms setup_certificate_live
 #print axioms certificate_live_stages
 #print axioms images2752_certificate_of_live
+#print axioms images2752_certificate_of_live_and_pairs
+#print axioms images2752_certificate_of_live_checks
+#print axioms images2752_certificate_of_live_ledgers
 end Uniform2752Certificate2752
