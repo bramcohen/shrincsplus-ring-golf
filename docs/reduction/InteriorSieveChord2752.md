@@ -102,3 +102,60 @@ actual nonnegative weight to the final budget. The chord lemma
 gives no bound on that excess. The short-path columns also have a
 separate witness family, so savings in the main terms do not imply
 that the short-path columns will be dropped.
+
+## Exact regrouping and numerical screen
+
+For a key `(M,eta)`, let `G` be its full possible gap set before
+the rate-independent feasibility filters for a particular load and
+cap. At positive source age, send each low row `u` to the least
+`v ∈ G` with `u ≤ v`, if it exists. For every `g ∈ G`,
+`u ≤ g` iff `v ≤ g`. This remains true when only a subset of
+`G` supplies a tail at a particular rate. Therefore `bestAt`
+is the exact same rounded vector in both rows. Add the coefficients
+in each class and distribute that common vector over the resulting
+sum. When no `v` exists, the vector is zero. At age zero keep the
+coefficient at its own row if it is in `G` and omit it otherwise,
+since `bestZero` requires equality with a gap. This regrouping
+does not move a ceiling across any sum.
+
+Replaying the reference `bins(i)` for all 34 source ages, the exact
+gap-ceiling grouping changes 33,951 low rows to 32,509 and 156,588
+column entries to 152,002. The coefficients take 1,679,620 unsigned
+varint bytes before grouping and 1,620,985 after grouping. This
+59 KB uncompressed reduction overlaps the existing exact bin
+regeneration and is smaller than the size target that motivated
+RS-22.
+
+For a fixed finite rate window another exact equivalence is equality
+of the full rounded best vector at every rate in the window. Zero
+vectors throughout the window can be omitted. Grouping by that
+equivalence gives the following diagnostic counts. A per-window
+table would duplicate common data across windows, and the counts
+exclude the profile identifiers and proof.
+
+| Load | Rate window | Active coefficient entries | Grouped coefficient entries |
+|---:|:---|---:|---:|
+| 7 | 12–21 | 751 | 353 |
+| 17 | 20–29 | 35,144 | 18,323 |
+| 28 | 39–50 | 116,469 | 57,923 |
+| 35 | 58–69 | 148,426 | 66,728 |
+
+The lossy aggregate test summed coefficients within a region and
+multiplied them by the componentwise largest rounded vector in
+that region. It included the unchanged exact short-path terms.
+Moving all valid low rows into one region inflated the worst
+sieve component by factors of 2,466,017, 339,393, 43,553 and
+6,154 at `(q,r) = (7,16), (17,24), (28,45), (35,64)`.
+Regions of four gap units still inflated the worst component by
+2.270, 1.236, 1.330 and 1.256 respectively, with 18 of 21
+components strictly increased in each sample. These are
+diagnostic rates, so the ratios do not bound the impact on
+the final weighted budget. Two-unit regions were exact in the
+screen. Every endpoint in the large-gap enumeration is even,
+every deletion length is even, and truncated subtraction preserves
+evenness, so these regions contain at most one occupied low row.
+
+The exact region results give a possible implementation only if
+the aggregate generator or another proof eliminates the retained
+original coefficient inputs. The lossy screen does not establish
+any safe tariff replacement.
