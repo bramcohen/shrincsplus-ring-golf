@@ -25,7 +25,6 @@ namespace Alias29.U2752.LogHeap.Logical
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Attached (Layer)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
-set_option autoImplicit false
 
 /-- Phase rules with determined successors. -/
 structure DetPhases (l : Layer) (h : Hash) where

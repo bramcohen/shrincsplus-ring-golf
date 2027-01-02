@@ -11,7 +11,6 @@ open Cached (Args Valid)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open SignerLog.Scan.TargetStages.Issue.Menu.Root (packet request answer)
 open LogCap.OwnerWalk (Leg)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1800000
 
@@ -34,5 +33,4 @@ theorem RootSetup.charge (ready : RootSetup g s u) (v : Valid g)
   rw [eq]
   exact (x.trans y).trans z
 
-#print axioms RootSetup.charge
 end Alias29.U2752.Signer.Scan.Stores.Menu

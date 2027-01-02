@@ -6,7 +6,6 @@ allowances. No equality of hash answers is assumed. See LogCapOwnerMeter2752.md.
 namespace Alias29.U2752.LogCap.OwnerWalk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open SignerLog (image)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1800000
 
@@ -46,5 +45,4 @@ theorem follow (progress : ∀ x t, live x t → Edge h done live x t)
       · exact (FixedSegment.next exit).weaken (Nat.zero_le _) (Nat.zero_le _)
       · exact ih more (by omega)
 
-#print axioms follow
 end Alias29.U2752.LogCap.OwnerWalk

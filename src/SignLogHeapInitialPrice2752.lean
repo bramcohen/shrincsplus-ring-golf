@@ -5,10 +5,9 @@ import SignLogOfferSupply2752
 
 /-! The initial offer price, including installation. See SignLogOfferSlack2752.md. -/
 namespace Alias29.U2752.LogHeap.Logical.Traverse
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open RiscvZkvm.Rv64
 open Signer.Scan.Attached (Layer)
 open LowerFrames (count)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 
@@ -80,9 +79,4 @@ theorem initial_search_room (l : Layer) :
   have room := SignerLog.Scan.Offers.initial_room l
   omega
 
-#print axioms twinTriangles
-#print axioms twinAllowance_le
-#print axioms searchPriceCore
-#print axioms emptyPrice
-#print axioms initial_search_room
 end Alias29.U2752.LogHeap.Logical.Traverse

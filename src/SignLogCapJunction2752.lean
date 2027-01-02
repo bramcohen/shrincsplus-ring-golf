@@ -9,7 +9,6 @@ open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open SignerLog.Scan.OfferWire (Limbs)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 

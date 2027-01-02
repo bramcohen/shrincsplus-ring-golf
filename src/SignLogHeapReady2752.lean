@@ -3,14 +3,12 @@ import SignLogPortFields2752
 
 /-! See docs/reduction/SignLogHeadSeek2752.md. -/
 namespace Alias29.U2752.LogHeap
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open SignerLog.Scan.PathWindow (slice slice_at slice_run Quiet)
 open LowerFrames (choose w pc start count count_le addr base addr_nat cut bias leaf header links
   position origin level seekPC length length_eq low high aligned valid)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2600000
 

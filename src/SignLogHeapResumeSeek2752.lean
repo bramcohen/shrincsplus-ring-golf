@@ -24,9 +24,8 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
 open Signer.Scan.Attached.Route.LowerCall (parent Again)
 open Signer.Scan.Stores.UpperOffer (regs)
-open LowerFrames (choose w count addr base addr_nat seekPC length resumePC)
+open LowerFrames (choose w count addr base addr_nat)
 open LogHeads.Append (Chain pointer)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
 

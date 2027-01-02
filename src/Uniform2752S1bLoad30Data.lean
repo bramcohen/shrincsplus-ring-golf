@@ -25,19 +25,8 @@ def thresholds : List ℕ := [204, 205, 206, 207, 209, 212, 215, 219, 223, 224, 
 private theorem threshold_dates : (List.range 36).all (fun s =>
     thresholds.contains ((Wave.coverage 30 Wave.cap30 Q30.u Q30.d).getD s 0)) = true := by
   decide +kernel
-private theorem words204 : Sieve.Later.Words.complete TK 30 204 = true := by decide +kernel
-private theorem words205 : Sieve.Later.Words.complete TK 30 205 = true := by decide +kernel
-private theorem words206 : Sieve.Later.Words.complete TK 30 206 = true := by decide +kernel
-private theorem words207 : Sieve.Later.Words.complete TK 30 207 = true := by decide +kernel
-private theorem words209 : Sieve.Later.Words.complete TK 30 209 = true := by decide +kernel
-private theorem words212 : Sieve.Later.Words.complete TK 30 212 = true := by decide +kernel
-private theorem words215 : Sieve.Later.Words.complete TK 30 215 = true := by decide +kernel
-private theorem words219 : Sieve.Later.Words.complete TK 30 219 = true := by decide +kernel
-private theorem words223 : Sieve.Later.Words.complete TK 30 223 = true := by decide +kernel
-private theorem words224 : Sieve.Later.Words.complete TK 30 224 = true := by decide +kernel
-private theorem words226 : Sieve.Later.Words.complete TK 30 226 = true := by decide +kernel
-private theorem threshold_words : thresholds.all (Sieve.Later.Words.complete TK 30) = true := by
-  simp only [thresholds, List.all_cons, List.all_nil, words204, words205, words206, words207, words209, words212, words215, words219, words223, words224, words226, Bool.and_self]
+private theorem threshold_words : thresholds.all (Sieve.Later.Words.complete TK 30) = true :=
+  all_cons (all_cons (all_cons (all_c4 (all_c4 all_nil))))
 theorem words_complete (s : ℕ) (hs : s < 36) :
     Sieve.Later.Words.complete TK 30 ((Wave.coverage 30 Wave.cap30 Q30.u Q30.d).getD s 0) = true := by
   apply List.all_eq_true.mp threshold_words
@@ -56,8 +45,4 @@ def cellDataOf (k : Fin 3) : CellData := cellDataFrom fronts loadBundle.2.2 k
 def earlyOf (k : Fin 3) : List Retained.Compact.Item := earlyFrom 30 loadBundle.2.2 k
 def middleOf (k : Fin 3) : List Retained.Compact.Item := middleFrom 30 loadBundle.2.2 k
 
-#print axioms caps_K
-#print axioms words_complete
-#print axioms wave_valid
-#print axioms cyclic_book
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Load30

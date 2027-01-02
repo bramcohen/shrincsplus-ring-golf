@@ -2,8 +2,7 @@ import SignLogCapTermination2752
 
 /-! See docs/reduction/SignLogCapRows2752.md. -/
 namespace Alias29.U2752.LogCap
-open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64
-set_option autoImplicit false
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 set_option maxRecDepth 12000
 
 variable {im : Image} {h : Hash} {t : MachineState}
@@ -48,8 +47,4 @@ theorem local_of_rows {s : Submission} {x : Input s.sizes .sign} {ready pay : In
     fun i j t ht => (scan i j t ht).weaken le_rfl (by decide),
     fun i j t ht => (rows i j t ht).paid,reject⟩
 
-#print axioms continueRow
-#print axioms Rows.exact_cost
-#print axioms Rows.paid
-#print axioms local_of_rows
 end Alias29.U2752.LogCap

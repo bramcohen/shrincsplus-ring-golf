@@ -35,13 +35,12 @@ Everything here is a definition or follows from one. There are no hypotheses.
 -/
 
 namespace Alias29.U2752.LogHeap.Logical
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
 open LowerFrames (choose w count addr leaf header origin level seekPC)
 open LogHeads.Append (Chain)
-set_option autoImplicit false
 
 /-- One 32-byte record. -/
 structure Rec where

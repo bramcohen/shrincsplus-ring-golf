@@ -21,10 +21,8 @@ the length below 256, `Appended.label_lt` gives the label bound).
 -/
 
 namespace Alias29.U2752.LogHeap.Logical
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open RiscvZkvm.Rv64
 open Signer.Scan.Attached (Layer)
-open LowerFrames (count)
-set_option autoImplicit false
 
 variable {l : Layer} {H : Heap} {li ri : ℕ} {v : BitVec 256}
 

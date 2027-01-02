@@ -9,15 +9,12 @@ extra conclusion in the `row` case. No hypotheses beyond `AtSeek`.
 -/
 
 namespace Alias29.U2752.LogHeap.Logical
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (choose w count addr base addr_nat seekPC)
-open SignerLog.Scan.PathWindow (slice slice_at)
-open SignerLog.Scan.PathWindow (slice_run Quiet)
-open TopSeek (Span Kept Children loc word_eq_getWord32)
-set_option autoImplicit false
+open LowerFrames (count addr seekPC)
+open TopSeek (loc)
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
 
@@ -33,24 +30,6 @@ structure RowRegs (H : Heap) (t : MachineState) : Prop where
   step : t.getReg .x13 = (BitVec.ofNat 32 H.top.step).zeroExtend 64
   side : t.getReg .x14 = TopSeek.side ((BitVec.ofNat 32 H.top.step).zeroExtend 64)
   cursor : t.getReg .x16 = H.top.cur.zeroExtend 64
-
-private theorem left_nat (a : ℕ) (ha : a < 1984) :
-    ((w a <<< (7 : Nat)) + 0x92000 : Word).toNat = 598016 + 128 * a := by
-  rw [BitVec.toNat_add,BitVec.toNat_shiftLeft,w,BitVec.toNat_ofNat,Nat.shiftLeft_eq,
-    Nat.mod_eq_of_lt (show a < 2^64 by omega)]
-  change (a * 2^7 % 2^64 + 0x92000) % 2^64 = _
-  omega
-
-private theorem offset_nat (st : ℕ) :
-    (TopSeek.offset ((BitVec.ofNat 32 st).zeroExtend 64)).toNat = 64 * (st % 2) := by
-  have e : TopSeek.side ((BitVec.ofNat 32 st).zeroExtend 64) = BitVec.ofNat 64 (st % 2) := by
-    apply BitVec.eq_of_toNat_eq
-    rw [TopSeek.side,BitVec.toNat_and,BitVec.toNat_ofNat,show (1 : Word).toNat = 1 from rfl,
-      Nat.and_one_is_mod]
-    simp only [BitVec.zeroExtend,BitVec.toNat_setWidth,BitVec.toNat_ofNat]
-    omega
-  rw [TopSeek.offset,e,BitVec.toNat_shiftLeft,BitVec.toNat_ofNat,Nat.shiftLeft_eq]
-  omega
 
 theorem side_nat (st : ℕ) :
     TopSeek.side ((BitVec.ofNat 32 st).zeroExtend 64) = BitVec.ofNat 64 (st % 2) := by
@@ -120,8 +99,6 @@ private theorem join_regs (a : Here l I H s) (pc : s.pc = loc (seekPC l) 6)
       (if H.top.cur ≠ 0 then SeekEnd l I H t .row ∧ RowRegs H t else SeekEnd l I H t .descend) := by
   obtain ⟨t,pl,_,out⟩ := join_regs_head a pc inner
   exact ⟨t,pl,out⟩
-
-#print axioms join_regs
 
 /-- Phase rule 1 with the row registers. -/
 theorem seek_rule_regs_frame (at0 : AtSeek l I H s) :
@@ -196,16 +173,10 @@ theorem seek_rule_regs_head (at0 : AtSeek l I H s) :
   obtain ⟨t,pl,mem,out⟩ := seek_rule_regs_frame at0
   exact ⟨t,pl,mem.1,out⟩
 
-#print axioms seek_rule_regs_frame
-
 theorem seek_rule_regs (at0 : AtSeek l I H s) :
     ∃ t, Plain l s t (seekSteps l H) ∧ SeekEnd l I H t (seekCase l H) ∧
       (seekCase l H = .row → RowRegs H t) := by
   obtain ⟨t,pl,_,out⟩ := seek_rule_regs_head at0
   exact ⟨t,pl,out⟩
-
-#print axioms join_regs_head
-#print axioms seek_rule_regs_head
-#print axioms seek_rule_regs
 
 end Alias29.U2752.LogHeap.Logical

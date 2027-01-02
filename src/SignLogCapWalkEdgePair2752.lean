@@ -18,14 +18,13 @@ open Signer.Scan.Stores.Owner.LogRows (childLayout remaining parentMod)
 open Signer.Scan.Stores.OwnerOffer (Entry count)
 open Signer.Scan.Attached.Route (height)
 open LogHeads.Bucket (Site)
-open LogHeads.Bucket.Site (ChildReady ControlMemory Inserted head)
+open LogHeads.Bucket.Site (head)
 open LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen Layout PairMemory
   slotsF tipsL testsQ probesT cutKey cutTag cutKept cutReg pending decoded rowTag)
 open OwnerMatched (request)
 open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
 open OwnerStart (Retry Returned)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
 
@@ -819,6 +818,4 @@ theorem edge_pair_indexed
       (by unfold Budget.fuel Budget.blocks Ticket.fee; omega) ?_
     exact legAll.path.imp (fun _ eq => .inl (eq ▸ retExit))
 
-#print axioms edge_pair_deep
-#print axioms edge_pair_indexed
 end Alias29.U2752.LogCap.OwnerWalk

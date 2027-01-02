@@ -15,13 +15,12 @@ open Uniform2752.GiveUp.LogRows (digit upperDigits payload)
 open Uniform2752.GiveUp.LogRows.Orders (Index Root pack)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.GiveUp.LogRows.Orders.Stream (Model Rounds Complete)
-open TargetStages (rowIndex basePlace)
+open TargetStages (basePlace)
 open TargetStages.Issue (Prefix ownerStop)
 open LogCap.OwnerPass (AtPair Heap Handle Prepared slots pad)
 open Stores.OwnerOffer (Tree)
 open Alias29.Shortage (Ans)
 noncomputable section
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 

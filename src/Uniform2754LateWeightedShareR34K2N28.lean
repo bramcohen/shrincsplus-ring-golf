@@ -49,61 +49,61 @@ private def s1 := s2.step P 33
 private def s0 := s1.step P 34
 
 def ceiling10 : ℕ := 250116305909435715292822037536847887996379336073420688448
-theorem bound10 : Shared factors (atLoad row 10) ceiling10 := s0.b 10 ceiling10
+theorem bound10 := s0.b 10 ceiling10
 
 def ceiling11 : ℕ := 302114341630764513630621212357100916777933347338551485163
-theorem bound11 : Shared factors (atLoad row 11) ceiling11 := s0.b 11 ceiling11
+theorem bound11 := s0.b 11 ceiling11
 
 def ceiling12 : ℕ := 359499153310022972956552832975966382499534354399999575696
-theorem bound12 : Shared factors (atLoad row 12) ceiling12 := s0.b 12 ceiling12
+theorem bound12 := s0.b 12 ceiling12
 
 def ceiling13 : ℕ := 422392674610861919982718939400039933398589625847100114708
-theorem bound13 : Shared factors (atLoad row 13) ceiling13 := s0.b 13 ceiling13
+theorem bound13 := s0.b 13 ceiling13
 
 def ceiling14 : ℕ := 490917367814117220140435685658991424877917404210172019413
-theorem bound14 : Shared factors (atLoad row 14) ceiling14 := s0.b 14 ceiling14
+theorem bound14 := s0.b 14 ceiling14
 
 def ceiling15 : ℕ := 565196207876132353750885811947585118403532103985134718305
-theorem bound15 : Shared factors (atLoad row 15) ceiling15 := s0.b 15 ceiling15
+theorem bound15 := s0.b 15 ceiling15
 
 def ceiling16 : ℕ := 645352667824025730879708693963761893022551544716344511933
-theorem bound16 : Shared factors (atLoad row 16) ceiling16 := s0.b 16 ceiling16
+theorem bound16 := s0.b 16 ceiling16
 
 def ceiling17 : ℕ := 731510705469429374653898152964314047081422687274309965383
-theorem bound17 : Shared factors (atLoad row 17) ceiling17 := s0.b 17 ceiling17
+theorem bound17 := s0.b 17 ceiling17
 
 def ceiling18 : ℕ := 823794751422275385952377319740950614442012645624342387987
-theorem bound18 : Shared factors (atLoad row 18) ceiling18 := s0.b 18 ceiling18
+theorem bound18 := s0.b 18 ceiling18
 
 def ceiling19 : ℕ := 922329698386272515580446813527470149445555362032181340421
-theorem bound19 : Shared factors (atLoad row 19) ceiling19 := s0.b 19 ceiling19
+theorem bound19 := s0.b 19 ceiling19
 
 def ceiling20 : ℕ := 1027240891717796458640579157159319060770496174847228996345
-theorem bound20 : Shared factors (atLoad row 20) ceiling20 := s0.b 20 ceiling20
+theorem bound20 := s0.b 20 ceiling20
 
 def ceiling21 : ℕ := 1138654121230013421415635206413132816479563282830608302858
-theorem bound21 : Shared factors (atLoad row 21) ceiling21 := s0.b 21 ceiling21
+theorem bound21 := s0.b 21 ceiling21
 
 def ceiling22 : ℕ := 1256695614224166390782579208670441831180609494346350315005
-theorem bound22 : Shared factors (atLoad row 22) ceiling22 := s0.b 22 ceiling22
+theorem bound22 := s0.b 22 ceiling22
 
 def ceiling23 : ℕ := 1381492029730076681830518007135215091641576042098426284845
-theorem bound23 : Shared factors (atLoad row 23) ceiling23 := s0.b 23 ceiling23
+theorem bound23 := s0.b 23 ceiling23
 
 def ceiling24 : ℕ := 1513170453938049096858745419816115729509615068588416703811
-theorem bound24 : Shared factors (atLoad row 24) ceiling24 := s0.b 24 ceiling24
+theorem bound24 := s0.b 24 ceiling24
 
 def ceiling25 : ℕ := 1651858396804516767505695610589332142121222228777383946038
-theorem bound25 : Shared factors (atLoad row 25) ceiling25 := s0.b 25 ceiling25
+theorem bound25 := s0.b 25 ceiling25
 
 def ceiling26 : ℕ := 1797683789813920863287046920209820467219448588160101092490
-theorem bound26 : Shared factors (atLoad row 26) ceiling26 := s0.b 26 ceiling26
+theorem bound26 := s0.b 26 ceiling26
 
 def ceiling27 : ℕ := 1950774984879490248165719372594606948281770515260690495073
-theorem bound27 : Shared factors (atLoad row 27) ceiling27 := s0.b 27 ceiling27
+theorem bound27 := s0.b 27 ceiling27
 
 def ceiling28 : ℕ := 2111260754365766287142120023089622197072033375091420535134
-theorem bound28 : Shared factors (atLoad row 28) ceiling28 := s0.b 28 ceiling28
+theorem bound28 := s0.b 28 ceiling28
 
 end Fast.ShareR34K2N28
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

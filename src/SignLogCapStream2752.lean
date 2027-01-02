@@ -3,7 +3,6 @@ import SignLogOrders2752
 /-! See docs/reduction/SignLogCapStream2752.md. -/
 namespace Uniform2752.GiveUp.LogRows.Orders.Stream
 open ShrincsGolfCandidate.Match (disc newp)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 

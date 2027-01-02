@@ -3,7 +3,7 @@ import SignLogCapLowerEnd2752
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
 namespace Alias29.U2752.LogHeap.Meter
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
@@ -11,7 +11,6 @@ open Signer.Scan.Attached.Route.LowerCall
 open LowerFrames (seekPC)
 open LogHeads (tagPC)
 open LogHeads.Append (pointer)
-set_option autoImplicit false
 set_option maxRecDepth 21000
 set_option maxHeartbeats 2000000
 
@@ -47,6 +46,4 @@ theorem tag_finish (pc : s.pc = tagPC l) (mode : s.getReg .x7 = 0)
   exact ⟨t,run,by rw [out.pc,OwnerMatched.destination,mode,if_pos rfl],
     out,a.above same,b.above same⟩
 
-#print axioms Resident.above
-#print axioms tag_finish
 end Alias29.U2752.LogHeap.Meter

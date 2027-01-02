@@ -4,16 +4,13 @@ import SignLogCapState2752
 import SignLogHeadRequest2752
 
 /-! See docs/reduction/SignLogCapNormalize2752.md. -/
-set_option autoImplicit false
 namespace Alias29.U2752.Signer.Scan.Stores.Normalized
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open ShrincsGolfCandidate.S2795.Wire (unpackWord query_word)
 open Alias29.Contest Alias29.SignRetry Alias29.Images
 open Uniform2752 Uniform2752.GiveUp
 open Uniform2752.Digest (Mark Place)
-open Alias29.U2752.SignerLog.History (im)
 set_option maxRecDepth 24000
 set_option maxHeartbeats 3000000
 attribute [local irreducible] SaltWire.index SaltWire.hide
@@ -27,7 +24,6 @@ private theorem coordinates (d : MachineState) :
       v.getMem 4352 = d.getReg .x12 ∧ v.getMem 4328 = d.getMem 4160 &&& 511 ∧
     v.getMem 4320 = packCoords (d.getMem 4160 &&& 511) (d.getReg .x16) (d.getReg .x13) (d.getReg .x12) :=
   ⟨rfl,rfl,rfl,rfl,rfl⟩
-
 
 private theorem profile_writes (base : u.getReg .x2 = 0x18d0)
     (col : u.getMem 4336 = BitVec.ofNat 64 p.2.1.val)
@@ -80,11 +76,6 @@ theorem zero_first (base : t.getReg .x2 = 0x18d0) (args : Arguments t a p)
   · exact ⟨⟨args.row,args.slot⟩,args.valid,args.token,args.column⟩
   · rw [raw,low]
 
-#print axioms coordinates
-#print axioms profile_writes
-#print axioms finish_profile
-#print axioms decoded_body
-#print axioms zero_first
 end Alias29.U2752.Signer.Scan.Stores.Normalized
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages
@@ -166,10 +157,5 @@ theorem canonical_saved {v : MachineState} (input : ShrincsGolf.Input sub.sizes 
     Attached.Route.Saved LogCap.extra d d p (2^25-1) 25 d ∧ allCounts (Bitmap.mem d) :=
   savedDecoded input high ix paid tab p (canonical_coords v p zero)
 
-#print axioms canonical_coords
-#print axioms count_frame
-#print axioms before_install
-#print axioms savedDecoded
-#print axioms canonical_saved
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages

@@ -13,7 +13,517 @@ def amountData2 : Nat := (eval% rankFields "T3z7TIdk?%T#WSZa@rU$T#z7TIdk?%T$z7TI
 
 theorem amountValid2 :
     verify (numericQuote 2) 11 1598 amountData2 = true := by
-  refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> decide +kernel
+  refine verifyJoin (n := 1598) (by decide) ?_ ?_
+  refine verifyJoin (n := 799) (by decide) ?_ ?_
+  refine verifyJoin (n := 399) (by decide) ?_ ?_
+  refine verifyJoin (n := 199) (by decide) ?_ ?_
+  refine verifyJoin (n := 99) (by decide) ?_ ?_
+  refine verifyJoin (n := 49) (by decide) ?_ ?_
+  refine verifyJoin (n := 24) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 100) (by decide) ?_ ?_
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 200) (by decide) ?_ ?_
+  refine verifyJoin (n := 100) (by decide) ?_ ?_
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 100) (by decide) ?_ ?_
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 400) (by decide) ?_ ?_
+  refine verifyJoin (n := 200) (by decide) ?_ ?_
+  refine verifyJoin (n := 100) (by decide) ?_ ?_
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 100) (by decide) ?_ ?_
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 200) (by decide) ?_ ?_
+  refine verifyJoin (n := 100) (by decide) ?_ ?_
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 100) (by decide) ?_ ?_
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 799) (by decide) ?_ ?_
+  refine verifyJoin (n := 399) (by decide) ?_ ?_
+  refine verifyJoin (n := 199) (by decide) ?_ ?_
+  refine verifyJoin (n := 99) (by decide) ?_ ?_
+  refine verifyJoin (n := 49) (by decide) ?_ ?_
+  refine verifyJoin (n := 24) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 100) (by decide) ?_ ?_
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 200) (by decide) ?_ ?_
+  refine verifyJoin (n := 100) (by decide) ?_ ?_
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 100) (by decide) ?_ ?_
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 400) (by decide) ?_ ?_
+  refine verifyJoin (n := 200) (by decide) ?_ ?_
+  refine verifyJoin (n := 100) (by decide) ?_ ?_
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 100) (by decide) ?_ ?_
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 200) (by decide) ?_ ?_
+  refine verifyJoin (n := 100) (by decide) ?_ ?_
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 100) (by decide) ?_ ?_
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 50) (by decide) ?_ ?_
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 25) (by decide) ?_ ?_
+  refine verifyJoin (n := 12) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 13) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
 
 def amountValue2 (key : Nat) := query (numericQuote 2) key 11 1598 amountData2
 

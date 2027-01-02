@@ -9,7 +9,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
 open LowerFrames (count w)
 open LogHeads.Append (Node)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1500000
 
@@ -102,9 +101,4 @@ theorem Room.fits (a : Room l j p) (hi : j < count l) :
     rw [eq,show (0 : Word).toNat = 0 by rfl] at link
     omega
 
-#print axioms monotone
-#print axioms fresh
-#print axioms room_live
-#print axioms Room.node
-#print axioms Room.fits
 end Alias29.U2752.LogHeap.Meter

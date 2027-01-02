@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterPositionTrace
+import Uniform2754TransportBottomDriverOuterPositionUnion
 namespace Uniform2754.Compiler.Tape
 open ShrincsGolf OracleComp OracleSpec
 open _root_.Alias29.Contest
@@ -29,6 +29,103 @@ open scoped ENNReal
 namespace Outer
 namespace Joint
 namespace Adaptive
+section
+section
+variable {P : Type} [Fintype P] [DecidableEq P] {n : ℕ} (ok : P → Finset Table)
+    (z : P → (P → Table) → Config) (blank : Table) (d : Tape n)
+def frozen (p : P) (r : P → Table) := z p (Function.update r p blank)
+def amount (p : P) (r : P → Table) :=
+  if r p ∈ ok p then (frozen z blank p r).guesses d (r p) else 0
+def rent (p : P) (r : P → Table) :=
+  if r p ∈ ok p then (frozen z blank p r).expense d (r p) else 0
+def Contains (p : P) (r : P → Table) : Prop :=
+  r p ∈ ok p ∧ 1 ≤ (frozen z blank p r).guesses d (r p)
+def loss (r : P → Table) : ℚ := if ∃ p, Contains ok z blank d p r then 1 else 0
+theorem atMost (k : P → Prop) (aligned : ∀ p r, (z p r).good = ok p) :
+    (counting (P → Table)).ev (only ok k (loss ok z blank d)) ≤
+      (counting (P → Table)).ev (only ok k fun r => ∑ p, rent ok z blank d p r) := by
+  refine aggregate ok k (amount ok z blank d) (rent ok z blank d) ?_ ?_ _ _ ?_ (fun _ _ => le_rfl)
+  · intro p r h
+    simp only [amount,rent,if_neg h,le_refl]
+  · intro p r
+    have h := (frozen z blank p r).adapt d
+    have good : (frozen z blank p r).good = ok p := aligned p _
+    rw [good] at h
+    refine le_trans (le_of_eq ?_) (le_trans h (le_of_eq ?_))
+    · apply sum_congr rfl
+      intro T ht
+      simp only [amount,frozen,Function.update_self,Function.update_idem,if_pos ht]
+    · apply sum_congr rfl
+      intro T ht
+      simp only [rent,frozen,Function.update_self,Function.update_idem,if_pos ht]
+  intro r _
+  have nn (p : P) : 0 ≤ amount ok z blank d p r := by
+    unfold amount
+    split
+    · rename_i hp
+      have good : (frozen z blank p r).good = ok p := aligned p _
+      rw [←good] at hp
+      simp only [Config.good,successes,mem_filter,mem_univ,true_and] at hp
+      obtain ⟨out,h⟩ := hp
+      rw [Config.guess_eq _ _ _ out h]
+      exact Action.positive _ _ _ _ _
+    exact le_rfl
+  unfold loss
+  split
+  · rename_i h
+    obtain ⟨p,hp,fail⟩ := h
+    refine le_trans ?_ (single_le_sum (f:=fun p => amount ok z blank d p r) (fun p _ => nn p) (mem_univ p))
+    rw [amount,if_pos hp]
+    exact fail
+  exact sum_nonneg (fun p _ => nn p)
+end
+
+variable {P : Type} [Fintype P] [DecidableEq P] {n : ℕ} (ok : P → Finset Table)
+    (z : P → (P → Table) → Config) (blank : Table) (d : Tape n)
+
+variable (c : Config) (T : Table) (i : Fin n)
+def probe (a : ℕ) : Prop :=
+  ∃ y, ∃ h : c.actual T c.fuel y,
+    let w := c.layout
+    let m := c.menus T y h
+    let u := c.study T y h
+    let t := w.build m u
+    let act := c.tests d T y h (physicalDraw w m u T) i
+    Action.live w t.excluded act (original t) ∧ (act.view (original t)).2 = a
+theorem belongs (a : ℕ) (h : probe d c T i a) : locus a = Uniform2754.Calls.Wire.widen c.pos := by
+  obtain ⟨y,g,live,eq⟩ := h
+  rw [←eq]
+  exact positioned c.m c.pos _ _ _ live
+theorem atPrice (price : Fin n → ℚ) (nn : ∀ i, 0 ≤ price i)
+    (paid : ∀ i a, probe d c T i a → Probe.ceiling ≤ price i) :
+    c.expense d T ≤ ∑ i, price i := by
+  unfold Config.expense Config.get
+  split
+  · rename_i h
+    apply sum_le_sum
+    intro j _
+    unfold Action.rent Probe.rent
+    split
+    · rename_i act
+      exact paid j _ ⟨h.choose,h.choose_spec,act,rfl⟩
+    exact nn j
+  exact sum_nonneg (fun j _ => nn j)
+def debit (p : P) (r : P → Table) (i : Fin n) : Prop :=
+  r p ∈ ok p ∧ ∃ a, probe d (frozen z blank p r) (r p) i a
+def SameTrace (r : P → Table) (trace : Fin n → ℕ) : Prop :=
+  ∀ p, r p ∈ ok p → ∀ i a, probe d (frozen z blank p r) (r p) i a → a = trace i
+theorem unique (r : P → Table) (trace : Fin n → ℕ) (same : SameTrace ok z blank d r trace)
+    (distinct : Function.Injective fun p => (frozen z blank p r).pos)
+    (p q : P) (j : Fin n) (hp : debit ok z blank d p r j) (hq : debit ok z blank d q r j) :
+    p = q := by
+  obtain ⟨fp,a,ha⟩ := hp
+  obtain ⟨fq,b,hb⟩ := hq
+  have eq := (same p fp j a ha).trans (same q fq j b hb).symm
+  have h := (belongs _ _ _ _ _ ha).symm.trans ((congrArg locus eq).trans (belongs _ _ _ _ _ hb))
+  have he := congrArg Fin.val h
+  exact distinct (Fin.ext he)
+end
+
 variable {P : Type} [Fintype P] [DecidableEq P] {n : ℕ} (ok : P → Finset Table)
     (z : P → (P → Table) → Config) (blank : Table) (d : Tape n)
 
@@ -68,7 +165,6 @@ theorem adaptive_mean (k : P → Prop) (aligned : ∀ p r, (z p r).good = ok p)
     obtain ⟨trace,same⟩ := traces r h
     exact togetherAt ok z blank d r trace same (distinct r)
   exact le_rfl
-#print axioms adaptive_mean
 end Adaptive
 end Joint
 end Outer

@@ -9,7 +9,6 @@ open Signer.MenuChain (Triple load)
 open Signer.Scan.Stores
 open Signer.OwnerMenu (args reply)
 open ShrincsGolfCandidate.S2795.Wire (mkQuery)
-set_option autoImplicit false
 
 def tipWords (position owner : Word) (l r : Triple) : Nat → Word
   | 0 => (l.hi <<< (40 : Nat)) ||| (r.hi <<< (41 : Nat)) ||| 1280

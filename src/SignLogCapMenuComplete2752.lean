@@ -13,13 +13,12 @@ open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen Silent Retained tipStored tipValue)
 open Menu.Physical (Halves choice)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 1800000
 
 variable {s t u v entry : MachineState} {p : Word} {f a n : Nat} {q : Hash}
 
-private theorem resultPrefix (e : Entry s p f a n) (b : Back q s u v p f a n)
+theorem resultPrefix (e : Entry s p f a n) (b : Back q s u v p f a n)
     (d : OwnerTip.Done v t p f a n) : Result q s u t p f a n := by
   have lo := e.frame_lo
   have hi := e.room
@@ -94,6 +93,21 @@ private theorem resultPrefix (e : Entry s p f a n) (b : Back q s u v p f a n)
   · intro z out sep away old
     exact (keep z sep (by omega) old).trans (b.mem z out (by omega))
 
+theorem tipSilent (e : Entry s p f a n) (back : Back q s u v p f a n)
+    (done : OwnerTip.Done v t p f a n) : Silent v t := by
+  apply Silent.outside
+  intro z _ hi
+  have start := e.list_lo
+  have frame := e.frame_lo
+  have room := e.room
+  have sep := e.apart
+  apply done.frame back.toReturned z
+  · rintro rfl; rw [small (by omega)] at hi; omega
+  · rintro rfl; rw [small (by omega)] at hi; omega
+  · intro i found eq
+    have range := search_found found
+    rw [eq,small (by omega)] at hi
+    omega
 
 theorem menuPrefix (e : Entry s p f a n) (frozen : Frozen entry s) (act : (args s f a n).owner.toNat < 2^(entry.getMem 4376).toNat) (cache : CacheOK q entry s) :
     ∃ u t b, b ≤ 7*n+1722 ∧ Prefix SignerLog.image q ownerStop s t b ∧ u.pc = 0x6f60 ∧
@@ -101,24 +115,7 @@ theorem menuPrefix (e : Entry s p f a n) (frozen : Frozen entry s) (act : (args 
       Result q s u t p f a n ∧ CacheOK q entry t ∧ Retained s t ∧ Silent u t := by
   obtain ⟨u,v,b,bound,pre,pc,pos,halves,back,ok,keep,postMenu⟩ := frontPrefix e frozen act cache
   obtain ⟨t,post,done⟩ := Installed.finishPrefix q e.site e.site.code_at back.toReturned
-  have silent : Silent v t := by
-    apply Silent.outside
-    intro z _ hi
-    have start := e.list_lo
-    have frame := e.frame_lo
-    have room := e.room
-    have sep := e.apart
-    apply done.frame back.toReturned z
-    · rintro rfl
-      rw [small (by omega)] at hi
-      omega
-    · rintro rfl
-      rw [small (by omega)] at hi
-      omega
-    · intro i found eq
-      have range := search_found found
-      rw [eq,small (by omega)] at hi
-      omega
+  have silent := tipSilent e back done
   have cost : OwnerTip.cost v a n ≤ 7*n+9 := cost_bound
   exact ⟨u,t,b+OwnerTip.cost v a n,by omega,pre.trans post,pc,pos,halves,resultPrefix e back done,
     silent.cache ok,keep.trans silent.keep,postMenu.trans silent⟩

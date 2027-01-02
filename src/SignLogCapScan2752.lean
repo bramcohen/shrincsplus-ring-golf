@@ -11,21 +11,17 @@ open Alias29.U2752.SignerLog.History (select' select'_some check')
 open Alias29.U2752.SignerLog.Keys (LogInv)
 open Uniform2752.Digest (Place)
 open Uniform2752.Loop (History)
-set_option autoImplicit false
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open ShrincsGolfCandidate.S2795.Wire (unpackWord)
 open Alias29.Contest.SaltWire Alias29.Contest.SaltWire.Machine
-open Alias29.Contest.SaltWire.Machine.Example (scanCode)
 open Alias29.Images
-open Alias29.U2754.Digest (limbs chunks base p)
-open DigestGate (v z combine ticks nextPC)
-open Uniform2752.Digest (Mark good)
+open Alias29.U2754.Digest (base p)
+open DigestGate (v ticks nextPC)
+open Uniform2752.Digest (Mark)
 open Alias29.U2752.SignerLog.History (im)
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1600000
-
 
 attribute [local irreducible] Alias29.Contest.SaltWire.index Alias29.Contest.SaltWire.hide
 variable {entry tree s t : MachineState} {h : Hash} {i j : ℕ} {mark : Mark} {place : Place}
@@ -168,8 +164,4 @@ theorem history (ready : ScanAt entry tree h mark fs i j s)
         (keep _ (by decide)).trans args.valid, (keep _ (by decide)).trans args.token,
         (keep _ (by decide)).trans args.column⟩⟩
 
-#print axioms call
-#print axioms route
-#print axioms coordinates
-#print axioms history
 end Alias29.U2752.LogCap

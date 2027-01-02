@@ -2,10 +2,9 @@ import SignLogCapBankBase2752
 
 /-! See docs/reduction/SignLogCapPick2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open TopSeek (field draw other side offset Span)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 

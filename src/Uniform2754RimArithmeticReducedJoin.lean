@@ -15,6 +15,16 @@ theorem glue {B : Book} {L : List Job} {A : ℕ} {T : Moments} {c h : ℕ}
   unfold chunk at *
   rw [batch_add,Nat.zero_add,u,v]
 
+theorem glue4 {B : Book} {L : List Job} {A : ℕ} {T : Moments} {c0 c1 c2 c3 h : ℕ}
+    (n m : ℕ) {a0 a1 a2 a3 b0 b1 b2 b3 : ℤ}
+    (u : chunk B L A T c0 h 0 n = a0 ∧ chunk B L A T c1 h 0 n = a1 ∧
+         chunk B L A T c2 h 0 n = a2 ∧ chunk B L A T c3 h 0 n = a3)
+    (v : chunk B L A T c0 h n m = b0 ∧ chunk B L A T c1 h n m = b1 ∧
+         chunk B L A T c2 h n m = b2 ∧ chunk B L A T c3 h n m = b3) :
+    chunk B L A T c0 h 0 (n+m) = a0+b0 ∧ chunk B L A T c1 h 0 (n+m) = a1+b1 ∧
+    chunk B L A T c2 h 0 (n+m) = a2+b2 ∧ chunk B L A T c3 h 0 (n+m) = a3+b3 :=
+  ⟨glue n m u.1 v.1, glue n m u.2.1 v.2.1, glue n m u.2.2.1 v.2.2.1, glue n m u.2.2.2 v.2.2.2⟩
+
 theorem finish {H : ℕ} (P : Bank H) (S : Bank (H-2)) {B : Book}
     {L : List Job} {u : Cut} {A : ℕ} {T T' : Moments} {c h n : ℕ} {v : ℤ}
     (e : jobs P S u = L) (len : L.length = n) (et : T = T')

@@ -34,7 +34,6 @@ open ShrincsGolfCandidate.Match (pr)
 open Finset BigOperators
 open scoped Classical
 noncomputable section
-set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 16000
 
@@ -253,18 +252,6 @@ theorem fiber_shared_le {D : Finset Query} {T : Type}
       (𝔼 h : D → BitVec 256, if τ h = c then (1 : ℝ) else 0) *
         ((fs.length * strat i : ℚ) : ℝ) :=
   fiber_pred_le τ c q₀ hinv _ _ (shared_le mark fs i)
-
-#print axioms beforeScanList_nil
-#print axioms beforeScanList_append
-#print axioms beforeScanList_mono
-#print axioms beforeScanList_step
-#print axioms beforeScanList_induction
-#print axioms scan_not_before
-#print axioms scan_not_mem_before
-#print axioms expect_fiber_unread
-#print axioms fiber_skip_le
-#print axioms fiber_fresh_le
-#print axioms fiber_shared_le
 
 end
 end Alias29.U2752.LogCap.Price

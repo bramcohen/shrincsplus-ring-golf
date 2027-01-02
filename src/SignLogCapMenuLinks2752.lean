@@ -8,7 +8,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Cached (Args Valid Ports ptr)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open LogHeads.Bucket.Site.ChildInsert (Frozen Silent Retained CacheOK half_slot)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1600000
 
@@ -82,7 +81,4 @@ theorem run (pc : s.pc = 0x6da8) (p : Ports s) (v : Valid (Cached.args s))
   exact ⟨u,t,n+50,by omega,pre.trans post,ready.pc,(ready.position v).trans
     (frozen _ (.inl (by decide))),halves,out,root,divisor,st.cache ok,keep.trans st.keep,st⟩
 
-#print axioms halvesOfFlags
-#print axioms linked
-#print axioms run
 end Alias29.U2752.Signer.Scan.Stores.Menu.Physical

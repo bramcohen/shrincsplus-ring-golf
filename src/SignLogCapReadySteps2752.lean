@@ -4,12 +4,11 @@ import SignLogCapChildSteps2752
 /-! See docs/reduction/SignLogCapChildInsert2752.md, "Interface at the next seek". -/
 namespace Alias29.U2752.LogHeads.Bucket.Site
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open Signer.Scan.Stores.OwnerOffer (Tree query)
-open Signer.Scan.Stores.OwnerOffer.Callback (status)
+open Signer.Scan.Stores.OwnerOffer (Tree)
 open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
-open SignerLog.Scan.OfferWire (ownerModel owner_heap answer)
-open LogCap.OwnerPass (Context Selection pad slots Handle Prepared)
+open SignerLog.Scan.OfferWire (ownerModel answer)
+open LogCap.OwnerPass (pad slots Handle Prepared)
 open Uniform2752.GiveUp.LogRows.Orders (Root RootModel width stopStep)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
@@ -17,7 +16,6 @@ open Uniform2752.CountScreen (newCT)
 open Alias29.Contest.SaltWire (Salt)
 open Alias29.Shortage (Ans)
 noncomputable section
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 
@@ -60,16 +58,8 @@ theorem physical_owner_ready {Q V : Type} [DecidableEq Q] (M : RootModel Q V 0)
       Point l p c a sa 0 s ∧ X 0 s b)
     (callback : Handle h l (selectedAt h p a sa)) (pre : Prefix image h ownerStop start s n)
     (zero : pad s = 0) (credit : 1150000 ≤ slots s) (work : n+b ≤ 700000000) :
-    Prepared h c (answer h p 0) ((M.rootOf z).order 0) start := by
-  obtain ⟨ls,rs,left,right,lsize,rsize,lists⟩ := physical_lists M z good ok
-  obtain ⟨Y,steps,point,data⟩ := body ls rs left right lsize rsize
-  have init : Checkpoint h l p c a sa Y 0 (s,b) := ⟨s,0,b,.refl,by simp,rfl,rfl,point,data⟩
-  have run := ((steps.draws lists).dispatch lists).complete (s := (s,b)) clear_owner
-    lists.agree (by rw [Nat.min_eq_left (Nat.zero_le _)]; exact init)
-  have size : ((M.rootOf z).order 0).length ≤ 1150000 := by
-    rw [Root.order,List.length_take]
-    exact Nat.min_le_left _ _
-  exact (owner_heap (p := p)).prepare callback run pre zero (size.trans credit) work size
+    Prepared h c (answer h p 0) ((M.rootOf z).order 0) start :=
+  physical_owner_of M z good ok (fun steps lists => steps.draws lists) body callback pre zero credit work
 
 end
 end Alias29.U2752.LogHeads.Bucket.Site

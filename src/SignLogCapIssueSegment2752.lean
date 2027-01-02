@@ -4,9 +4,8 @@ import VerificationFixedHash
 /-! Keep the successful stop of a closed segment and the prefix to its state.
 See SignLogCapIssueRows2752.md. -/
 namespace Alias29.U2752.SignerLog.CapIssue
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open SignerLog.History (im)
-set_option autoImplicit false
 set_option maxRecDepth 12000
 set_option maxHeartbeats 1600000
 
@@ -61,7 +60,4 @@ theorem first_cut (run : FixedSegment im h P s b o)
     exact past.continueWith (go t past ok)
   · exact fixed_path run (Issued.Path.next rfl) go (hit found)
 
-#print axioms closed_path
-#print axioms fixed_path
-#print axioms first_cut
 end Alias29.U2752.SignerLog.CapIssue

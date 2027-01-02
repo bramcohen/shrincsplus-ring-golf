@@ -3,8 +3,7 @@ import SignLogCapMenuInputs2752
 /-! See docs/reduction/SignLogCapMenuRebase2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open Signer.MenuMiss (nonce left right)
-set_option autoImplicit false
+open Signer.MenuMiss (left right)
 set_option maxHeartbeats 1600000
 
 namespace MenuSame

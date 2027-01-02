@@ -4,9 +4,8 @@ import VerifierLimits2752
 
 /-! See docs/reduction/SignLogCapSubmission2752.md. -/
 namespace Alias29.U2752.LogCap
-open ShrincsGolf ShrincsGolf.Riscv OracleComp
+open ShrincsGolf OracleComp
 open SignerLog (sub)
-set_option autoImplicit false
 set_option maxRecDepth 12000
 
 theorem verify_terminates (h : Hash) (x : ShrincsGolf.Input sub.sizes .verify) :
@@ -28,8 +27,4 @@ theorem evidence_termination {A : Type} (key : KeyEvidence images2752 A)
     (sign : ∀ h (x : ShrincsGolf.Input sub.sizes .sign), Local sub h x) : sub.Termination :=
   sub_termination key.path key.fits sign
 
-#print axioms verify_terminates
-#print axioms sub_termination
-#print axioms reference_termination
-#print axioms evidence_termination
 end Alias29.U2752.LogCap

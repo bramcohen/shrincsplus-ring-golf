@@ -18,11 +18,10 @@ first stop of `search_det`.
 -/
 
 namespace Alias29.U2752.LogHeap.Logical.Traverse
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-set_option autoImplicit false
 set_option maxHeartbeats 2000000
 
 variable {l : Layer} {I : Inputs} {H : Heap} {h₁ h₂ : Hash}
@@ -135,5 +134,4 @@ theorem two_hash (c : Config) {n₁ n₂ : ℕ}
   obtain ⟨a,b⟩ := up n₁ le_rfl le_rfl
   exact ⟨rfl,b,a⟩
 
-#print axioms two_hash
 end Alias29.U2752.LogHeap.Logical.Traverse

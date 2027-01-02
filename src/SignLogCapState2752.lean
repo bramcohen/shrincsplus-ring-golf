@@ -16,7 +16,6 @@ open Uniform2752 Uniform2752.GiveUp
 open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
 open SignerLog.Scan (Both)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1400000
 attribute [local irreducible] SaltWire.index SaltWire.hide
@@ -116,9 +115,4 @@ theorem StableWord.away {x : Word} (hx : StableWord x) :
   · decide
   · have := pack.bounds; omega
 
-#print axioms Ready.active
-#print axioms Pay.active
-#print axioms Carry.of_counts
-#print axioms Carry.transfer
-#print axioms StableWord.away
 end Alias29.U2752.LogCap

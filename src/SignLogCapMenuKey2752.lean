@@ -6,7 +6,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.MenuChain (Triple load)
 open Signer.MenuMiss (quarter half menu row serial degree header nonce)
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-set_option autoImplicit false
 set_option maxHeartbeats 1200000
 
 inductive Key where

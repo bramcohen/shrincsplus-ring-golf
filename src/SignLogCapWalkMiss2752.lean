@@ -4,14 +4,13 @@ import SignLogOwnerBack2752
 /-! Three ways to return a miss without any further hash call.
 See LogCapOwnerMeter2752.md. -/
 namespace Alias29.U2752.LogCap.OwnerWalk
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Stores.OwnerOffer
 open SignerLog (image)
 open SignerLog.Scan
 open OwnerPass
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 variable {l : Tree} {s : MachineState}
@@ -54,7 +53,4 @@ theorem refused (pc : s.pc = l.pc 22) (four : s.getReg .x10 = 4)
   have last : Steps image u 4 4 t := .step (branch_new pos) step run
   exact ⟨t,pre.trans last,out.back,out.zero,out.stack.trans f.state,out.mem.trans f.mem⟩
 
-#print axioms miss
-#print axioms empty_debit
-#print axioms refused
 end Alias29.U2752.LogCap.OwnerWalk

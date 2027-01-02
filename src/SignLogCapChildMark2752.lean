@@ -5,10 +5,9 @@ import SignOwnerFields
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Signer.MenuChain (Triple load walk unpack absorb)
+open Signer.MenuChain (Triple load walk unpack)
 open Signer.Scan.OwnerCodec (bytes)
 open Signer.Scan.Reveal.Opening (record)
-set_option autoImplicit false
 set_option maxHeartbeats 1400000
 
 def MarkBound (v : Triple) := v.lo.toNat + v.mid.toNat * 2^64 + v.hi.toNat * 2^128 < 2^121 * 131

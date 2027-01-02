@@ -8,7 +8,6 @@ open Alias29.U2752.Signer.Scan
 open Attached (Layer)
 open Attached.Route.LowerCall (parent)
 open TargetStages.Issue (Prefix)
-set_option autoImplicit false
 
 variable {l : Layer} {s t u : MachineState} {h : Hash}
 

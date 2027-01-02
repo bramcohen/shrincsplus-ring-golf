@@ -1,49 +1,123 @@
+import SignLogHeapResumeSeek2752
+import SignPathDispatch
 import SignLogHeapOfferSync2752
-import SignLogHeapRouteWalk2752
 import SignMenuRouteFrame
 
-/-!
-Child links of the lower heap and the caller's trail at a root hit (`SignLogHeapBounded2752.md`
-§4, from bramcohen/w2-traversal-fix).
-
-* `Slot l H j a`: `a` is the address of an occupied slot of frame `j` (`2 ≤ j < count l`).
-* `Links l H`: every record of an internal frame `j` (`2 ≤ j < count l / 2`) names a slot of
-  frame `2j` in its left word and a slot of frame `2j+1` in its right word.
-* `links_zero`: the empty start heap `H₀` has `Links`.
-* `Slot.entry`: a slot is an offer entry (`0xc0000 ≤ a`, `a + 32 ≤ 2^24`, 8-aligned).
-* `rec_children`: `Lower.children` at a record reads its left and right words.
-* `slot_children`: under `Realizes` and `Links`, the children of a slot of an internal frame
-  `j` are slots of frames `2j` and `2j+1`.
-* `RootHit.root_slots`: at a root hit `x17` is a slot of frame 2 and `x18` a slot of frame 3.
-* `pairsOf`, `trail_pairs`, `pairs_slots`: the explicit pairs, their trail and that every
-  member of a pair at a level `≤ depth` is a slot.
-* `trail_of_links`: at a root hit with `Links`, every place has a child trail
-  (`∃ pairs, Trail p l pairs t`). No veto or count hypothesis is used.
-
-The hypotheses are jointly satisfiable: `links_zero` gives `Links` at `H₀`, and root hits of
-heaps with `Links` are the ends of the searches of `SignLogHeapSearchDet2752`. Preservation of
-`Links` by the search steps (`linksStepGoal`) is a separate module.
--/
-
 namespace Alias29.U2752.LogHeap.Logical
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+set_option maxRecDepth 22000
+set_option maxHeartbeats 2000000
+
+section
+open Signer.Scan.Attached (Layer)
+open LowerFrames (choose count)
+def walk (l : Layer) (r j : ℕ) : ℕ :=
+  (2 ^ (Signer.Scan.Lower.depth (Signer.Scan.Attached.lower l) r + 1) +
+    Signer.Scan.Lower.route (Signer.Scan.Attached.lower l) r) / 2 ^ j
+
+theorem depth_route (l : Layer) {r : ℕ} (hr : r < leaves l) :
+    (Signer.Scan.Lower.depth (Signer.Scan.Attached.lower l) r = 8 ∧
+        Signer.Scan.Lower.route (Signer.Scan.Attached.lower l) r < 512 ∧
+        (count l = 1024 ∨ (count l = 1984 ∧ 480 ≤ Signer.Scan.Lower.route (Signer.Scan.Attached.lower l) r))) ∨
+      (Signer.Scan.Lower.depth (Signer.Scan.Attached.lower l) r = 9 ∧
+        Signer.Scan.Lower.route (Signer.Scan.Attached.lower l) r < 960 ∧ count l = 1984) := by
+  cases l
+  · simp only [leaves,choose] at hr
+    exact .inl ⟨rfl,hr,.inl rfl⟩
+  · simp only [leaves,choose] at hr
+    by_cases h : r < 960
+    · refine .inr ⟨?_,?_,rfl⟩
+      · simp only [Signer.Scan.Lower.depth,Signer.Scan.Lower.byLayer,Signer.Scan.Attached.lower,
+          if_pos h]
+      · simp only [Signer.Scan.Lower.route,Signer.Scan.Lower.byLayer,Signer.Scan.Attached.lower,
+          if_pos h]
+        exact h
+    · refine .inl ⟨?_,?_,.inr ⟨rfl,?_⟩⟩
+      · simp only [Signer.Scan.Lower.depth,Signer.Scan.Lower.byLayer,Signer.Scan.Attached.lower,
+          if_neg h]
+      · simp only [Signer.Scan.Lower.route,Signer.Scan.Lower.byLayer,Signer.Scan.Attached.lower,
+          if_neg h]
+        omega
+      · simp only [Signer.Scan.Lower.route,Signer.Scan.Lower.byLayer,Signer.Scan.Attached.lower,
+          if_neg h]
+        omega
+  · simp only [leaves,choose] at hr
+    exact .inl ⟨rfl,hr,.inl rfl⟩
+
+theorem route_lt (l : Layer) {r : ℕ} (hr : r < leaves l) :
+    Signer.Scan.Lower.route (Signer.Scan.Attached.lower l) r <
+      2 ^ (Signer.Scan.Lower.depth (Signer.Scan.Attached.lower l) r + 1) := by
+  rcases depth_route l hr with ⟨d,rt,_⟩ | ⟨d,rt,_⟩ <;> rw [d] <;> omega
+
+theorem walk_top (l : Layer) {r : ℕ} (hr : r < leaves l) :
+    walk l r (Signer.Scan.Lower.depth (Signer.Scan.Attached.lower l) r) =
+      2 + Signer.Scan.Lower.route (Signer.Scan.Attached.lower l) r /
+        2 ^ Signer.Scan.Lower.depth (Signer.Scan.Attached.lower l) r ∧
+    Signer.Scan.Lower.route (Signer.Scan.Attached.lower l) r /
+        2 ^ Signer.Scan.Lower.depth (Signer.Scan.Attached.lower l) r < 2 := by
+  unfold walk
+  rcases depth_route l hr with ⟨d,rt,_⟩ | ⟨d,rt,_⟩ <;> rw [d] <;> omega
+
+theorem walk_succ (l : Layer) (r j : ℕ) :
+    walk l r j = 2 * walk l r (j+1) +
+      (2 ^ (Signer.Scan.Lower.depth (Signer.Scan.Attached.lower l) r + 1) +
+        Signer.Scan.Lower.route (Signer.Scan.Attached.lower l) r) / 2 ^ j % 2 := by
+  unfold walk
+  rw [show 2 ^ (j+1) = 2 ^ j * 2 from pow_succ 2 j,← Nat.div_div_eq_div_mul]
+  omega
+
+theorem walk_bit (l : Layer) {r j : ℕ} (hj : j ≤ Signer.Scan.Lower.depth (Signer.Scan.Attached.lower l) r) :
+    (2 ^ (Signer.Scan.Lower.depth (Signer.Scan.Attached.lower l) r + 1) +
+        Signer.Scan.Lower.route (Signer.Scan.Attached.lower l) r) / 2 ^ j % 2 =
+      Signer.Scan.Lower.route (Signer.Scan.Attached.lower l) r / 2 ^ j % 2 := by
+  obtain ⟨m,hm⟩ : ∃ m, Signer.Scan.Lower.depth (Signer.Scan.Attached.lower l) r + 1 = j + 1 + m :=
+    ⟨_,(Nat.add_sub_cancel' (by omega)).symm⟩
+  rw [hm,show 2 ^ (j + 1 + m) = (2 * 2 ^ m) * 2 ^ j by rw [pow_add,pow_succ]; ring,
+    Nat.add_comm,Nat.add_mul_div_right _ _ (by positivity)]
+  omega
+
+theorem walk_le (l : Layer) (r : ℕ) {i j : ℕ} (h : i ≤ j) : walk l r j ≤ walk l r i := by
+  unfold walk
+  obtain ⟨m,rfl⟩ : ∃ m, j = i + m := ⟨j - i,by omega⟩
+  rw [show 2 ^ (i+m) = 2 ^ i * 2 ^ m from pow_add 2 i m,← Nat.div_div_eq_div_mul]
+  exact Nat.div_le_self _ _
+
+theorem walk_internal (l : Layer) {r j : ℕ} (hr : r < leaves l) (lo : 1 ≤ j)
+    (hi : j ≤ Signer.Scan.Lower.depth (Signer.Scan.Attached.lower l) r) :
+    2 ≤ walk l r j ∧ walk l r j < count l / 2 := by
+  have top := (walk_top l hr).1
+  have up := walk_le l r hi
+  have one := walk_le l r lo
+  rw [top] at up
+  refine ⟨le_trans (Nat.le_add_right 2 _) up,?_⟩
+  refine lt_of_le_of_lt one ?_
+  unfold walk
+  rcases depth_route l hr with ⟨d,rt,c⟩ | ⟨d,rt,c⟩ <;> rw [d]
+  · rcases c with c | ⟨c,_⟩ <;> rw [c] <;> omega
+  · rw [c]; omega
+
+theorem walk_tip (l : Layer) {r : ℕ} (hr : r < leaves l) :
+    count l / 2 ≤ walk l r 0 ∧ walk l r 0 < count l := by
+  unfold walk
+  rcases depth_route l hr with ⟨d,rt,c⟩ | ⟨d,rt,c⟩ <;> rw [d]
+  · rcases c with c | ⟨c,lo⟩ <;> rw [c] <;> omega
+  · rw [c]; omega
+end
+
+section
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
 open Signer.Scan.Attached.Route.LowerCall (Trail)
-open LowerFrames (choose w count addr base)
+open LowerFrames (count)
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
-set_option maxRecDepth 22000
-set_option maxHeartbeats 2000000
-
 variable {l : Layer} {I : Inputs} {H : Heap} {t : MachineState}
 
-/-- `a` is the address of an occupied slot of frame `j`. -/
+
 def Slot (l : Layer) (H : Heap) (j : ℕ) (a : Word) : Prop :=
   2 ≤ j ∧ j < count l ∧ ∃ k, k < (H.frame j).recs.length ∧ a = recAddr l j k
 
-/-- Every record of an internal frame names slots of its two child frames. -/
+
 def Links (l : Layer) (H : Heap) : Prop :=
   ∀ j, 2 ≤ j → j < count l / 2 → ∀ r ∈ (H.frame j).recs,
     Slot l H (2*j) (r.left.zeroExtend 64) ∧ Slot l H (2*j+1) (r.right.zeroExtend 64)
@@ -128,7 +202,7 @@ theorem bit_zero_iff {R j : ℕ} (hR : R < 2^64) (hj : j < 64) :
   rw [Nat.and_two_pow,Nat.testBit_eq_decide_div_mod_eq]
   rcases Nat.mod_two_eq_zero_or_one (R / 2^j) with h | h <;> simp [h]
 
-/-- The pairs along the route of `p`, from the root operands down. -/
+
 def chain (l : Layer) (p : Place) (t : MachineState) : ℕ → Word × Word
   | 0 => (t.getReg .x17,t.getReg .x18)
   | i+1 => Signer.Scan.Lower.children t
@@ -201,7 +275,7 @@ theorem chain_slots (r : RootHit l I H t) (lk : Links l H) (p : Place) :
     rw [hm]
     exact this
 
-/-- The pairs of the trail at `t`: level `j` is `chain` at `depth − j`. -/
+
 def pairsOf (l : Layer) (p : Place) (t : MachineState) : Signer.Scan.Lower.Pairs :=
   fun j => chain l p t (Signer.Scan.Attached.Route.depth p l - j)
 
@@ -265,6 +339,6 @@ theorem trail_pairs (p : Place) (r : RootHit l I H t) (lk : Links l H) :
 
 theorem trail_of_links (p : Place) (r : RootHit l I H t) (lk : Links l H) :
     ∃ pairs, Trail p l pairs t := ⟨_,trail_pairs p r lk⟩
+end
 
-#print axioms trail_pairs
 end Alias29.U2752.LogHeap.Logical

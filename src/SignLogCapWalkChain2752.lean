@@ -7,7 +7,6 @@ namespace Alias29.U2752.LogCap.OwnerWalk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open SignerLog (image)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 open SignerLog.Scan.TargetStages.Issue
@@ -33,6 +32,4 @@ theorem chain_path (path : Signer.MenuChain.Path q s n b c t)
     have h := (by_path first (by omega)).2
     exact (ih (by omega)).trans (jh (by omega))
 
-#print axioms chain_steps
-#print axioms chain_path
 end Alias29.U2752.LogCap.OwnerWalk

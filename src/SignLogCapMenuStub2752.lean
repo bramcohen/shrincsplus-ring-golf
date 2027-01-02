@@ -8,7 +8,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open SignerLog.Scan.TargetStages.Issue.Menu (Checked)
 open OwnerTip (atPC)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1600000
 

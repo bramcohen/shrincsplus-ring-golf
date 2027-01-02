@@ -3,11 +3,10 @@ import SignReject
 
 /-! See docs/reduction/SignLogCapGuard2752.md. -/
 namespace Alias29.U2752.LogCap
-open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan (exitCode restoreCode restore restored halt)
-set_option autoImplicit false
 set_option maxRecDepth 12000
 set_option maxHeartbeats 1300000
 
@@ -77,9 +76,4 @@ theorem reject (code : CodeAt im 0x1360 exitCode) (h : Hash)
     (CodeAt.fetch_at code 5 _ rfl _ endpc).trans rfl
   exact .steps run (.closed (.stop last rfl))
 
-#print axioms guard_step
-#print axioms skip_steps
-#print axioms restore_steps
-#print axioms guard_cut
-#print axioms reject
 end Alias29.U2752.LogCap

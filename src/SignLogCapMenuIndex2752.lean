@@ -7,7 +7,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open SignerLog.Scan.TargetStages.Issue.Menu.Front (first second)
 open LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen Silent Retained half_slot)
-set_option autoImplicit false
 set_option maxRecDepth 14000
 set_option maxHeartbeats 1300000
 

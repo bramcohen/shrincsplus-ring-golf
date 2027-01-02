@@ -6,21 +6,14 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (count cut addr)
-open Uniform2752.JoinLabel (divisor)
-set_option autoImplicit false
+open LowerFrames (count addr)
 set_option maxRecDepth 23000
 set_option maxHeartbeats 2300000
 
-open LowerFrames (leaf_index)
-open LogHeads.Append (pointer)
-open LowerFrames (base addr_nat count_le w)
+open LowerFrames (base count_le)
 open TopSeek.Deep (Changed)
-open TopSeek (stateAddr incWord)
+open TopSeek (stateAddr)
 open WordMem
-open LowerFrames (seekPC tipPC)
-open LogHeads.FreshDraw (RootFresh)
-open Uniform2752.Digest (Place)
 variable {l : Layer} {a : Account} {s t : MachineState} {i d step : Nat}
 
 open Signer.Scan.Attached.Route.LowerCall (Safe Again)
@@ -76,8 +69,4 @@ theorem Core.root_step (c : Core l a s) (e : ExceptRoot s t)
   refine ⟨c.toSettings.move (rs := .x1 :: TopSeek.scratch) regs
     (by intro z; cases z <;> decide),c.frames.root_step e,c.arena.root e⟩
 
-#print axioms pass_change
-#print axioms AllRows.resume
-#print axioms AllRows.root_step
-#print axioms Core.root_step
 end Alias29.U2752.LogHeap.Meter

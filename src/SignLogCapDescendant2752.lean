@@ -50,7 +50,6 @@ open ShrincsGolfCandidate.Match (disc newp disc_nodup disc_prefix)
 open scoped Classical
 
 noncomputable section
-set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 16000
 
@@ -774,34 +773,6 @@ theorem good_descendants [DecidableEq Q] (z : Q → Ans) (hg : (M.rootOf z).Good
     fun j hj => nodup_getElem_not_mem_take hndR hj⟩
 
 end RootModel
-
-#print axioms take_add_one_eq_snoc
-#print axioms nodup_getElem_not_mem_take
-#print axioms nodup_ne_prior
-#print axioms TreeModel.unchanged_evalPhys_length
-#print axioms TreeModel.singleTip_evalPhys_eq_some
-#print axioms TreeModel.singleTip_prefix_eq
-#print axioms TreeModel.singleTip_fresh_at
-#print axioms TreeModel.doubleTip_evalPhys_eq_some
-#print axioms TreeModel.doubleTip_prefix_eq
-#print axioms TreeModel.doubleTip_fresh_at
-#print axioms TreeModel.unaryStep_evalPhys_eq_some
-#print axioms TreeModel.unaryStep_take_eq
-#print axioms TreeModel.unaryStep_descendant
-#print axioms TreeModel.unaryStep_fresh_at
-#print axioms TreeModel.joinNode_evalPhys_eq_some
-#print axioms TreeModel.joinNode_descendant
-#print axioms TreeModel.joinNode_fresh_at
-#print axioms stopStep_cases
-#print axioms joinNode_halfStep_even
-#print axioms joinNode_halfStep_odd
-#print axioms joinNode_prefix_at_halfStep
-#print axioms emitHalfStep_le
-#print axioms le_disc_emitHalfStep
-#print axioms disc_lt_of_lt_emitHalfStep
-#print axioms joinNode_lazy_demand_decomp
-#print axioms RootModel.not_ovf_prefix_bucket_le
-#print axioms RootModel.good_descendants
 
 end
 end Uniform2752.GiveUp.LogRows.Orders

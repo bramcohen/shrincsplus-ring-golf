@@ -40,9 +40,8 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (choose w count addr base addr_nat seekPC)
-open TopSeek (Span loc stateAddr incWord current clipped slot)
-set_option autoImplicit false
+open LowerFrames (w count addr seekPC)
+open TopSeek (loc stateAddr incWord current clipped slot)
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
 
@@ -204,7 +203,6 @@ theorem remaining_advanced (ha : 1 ≤ H.active) (hc : H.active < count l / 2)
   · unfold Heap.advanced; rw [restate_frame,if_neg e]
   · unfold Heap.advanced; rw [restate_recs]
   · unfold Heap.advanced; rw [restate_frame,if_pos rfl]; rfl
-
 
 /-- The end of the partner range of the active row: `STEP/2 + STEP mod 2`. -/
 def Heap.rowEnd (H : Heap) : ℕ := H.top.step / 2 + H.top.step % 2

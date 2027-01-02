@@ -13,7 +13,6 @@ open SignerLog.History (im)
 open KeygenPath (selfRunUntil)
 open Signer.TopTokens (mark)
 noncomputable section
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 
@@ -58,7 +57,5 @@ theorem issue_key {b : Keygen.Budget}
     rw [pair_key (run sk) fits key pair]
     exact ⟨fun t a => t = tree ∧ a = mark p,.inr ⟨tree,mark p,⟨rfl,rfl⟩,start⟩,visit⟩
 
-#print axioms pair_key
-#print axioms issue_key
 end
 end Alias29.U2752.SignerLog.CapIssue

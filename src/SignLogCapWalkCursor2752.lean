@@ -4,7 +4,6 @@ import SignLogCapWalkBudget2752
 The last batch need not finish. See LogCapOwnerMeter2752.md. -/
 namespace Alias29.U2752.LogCap.OwnerWalk
 open LogHeads.Bucket.Site.ChildInsert
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1800000
 
@@ -51,10 +50,4 @@ theorem twins_bound {n probes c : Nat} (room : n < c) (work : probes ≤ n) :
   apply Nat.le_trans first
   exact Nat.div_le_div_right (Nat.mul_le_mul room (Nat.sub_le_sub_right room 1))
 
-#print axioms tested_scan
-#print axioms tested_advance
-#print axioms tested_bound
-#print axioms tested_idle
-#print axioms twins_step
-#print axioms twins_bound
 end Alias29.U2752.LogCap.OwnerWalk

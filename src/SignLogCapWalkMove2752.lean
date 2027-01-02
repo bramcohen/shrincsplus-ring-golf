@@ -9,7 +9,6 @@ open Signer.Scan.Stores.Owner
 open Signer.Scan.Stores.Owner.LogRows (childLayout)
 open LogHeads.Bucket.Site (ChildReady Fixed fixedAddr)
 open LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen frameSilent readyStep)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 
@@ -43,6 +42,4 @@ theorem Store.kept (a : Store h s c) (same : TopSeek.Kept s t)
     (frameSilent (fixed.framePool ((childLayout h).used_pool c))).cache cache⟩
   exact fun r hr => same.regs _ (fun bad => hr (List.mem_cons_of_mem _ bad))
 
-#print axioms Store.cursor
-#print axioms Store.kept
 end Alias29.U2752.LogCap.OwnerWalk
