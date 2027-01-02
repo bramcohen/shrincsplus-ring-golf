@@ -584,7 +584,7 @@ theorem normalized_top_pairs_eq_of_message_splice {coin : Draw}
     rw [(Uniform2752.Reader.FocusedFoot.queryList_and_eval_eq scan _ _ agree).2]
 
 theorem exists_off_window_frame {V : Type} (src : ReturnChoice.Source V) (m : Message) :
-    ∃ k : Salt × Message, ∀ n : Message, ∀ i : ℕ, i < 2^25 →
+    ∃ k : Salt × Message, k.2 = m ∧ ∀ n : Message, ∀ i : ℕ, i < 2^25 →
       (sourceSaltAt src n i, n) ≠ k := by
   let window : Finset Salt :=
     (Finset.range (2^25)).image (fun i => sourceSaltAt src m i)
@@ -601,7 +601,7 @@ theorem exists_off_window_frame {V : Type} (src : ReturnChoice.Source V) (m : Me
       simp [Salt]
     omega
   obtain ⟨salt, gap⟩ := gap
-  refine ⟨(salt,m), ?_⟩
+  refine ⟨(salt,m), rfl, ?_⟩
   intro n i room equal
   have names : n = m := congrArg Prod.snd equal
   subst n
