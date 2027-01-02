@@ -196,8 +196,8 @@ private theorem ans_of_candWord {sz : Sizes} (M : MData V) (h : Hash) (cw : Cand
       ⟨c.1, List.mem_map.mpr ⟨c, mem, rfl⟩, accept.1, accept.2⟩
     simp [visible, cw r c mem accept.1]
 
-private abbrev installedMiddle :=
-  Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.middle
+private abbrev installedMiddle (h : Hash) (M : MData V) : MData V :=
+  Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.middle h M
 
 /-- The measured examined data and the installed middle agree at every
 observable field, including the first unhidden matching reply. -/
