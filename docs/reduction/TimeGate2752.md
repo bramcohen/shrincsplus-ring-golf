@@ -139,10 +139,32 @@ remain separate measurements.
 [RS-58](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8296837161)
 [PairedLowProfile](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8296991119).
 
-RS-28 aggregation data-only pairs passed at 4a2c4889 on arm64 Linux.
-AggData0 measured 19.10 to 5.90 s wall and 18.86 to 5.89 s process CPU.
-AggData6 measured 16.36 to 6.41 s wall and 16.30 to 6.32 s process CPU.
-These probes omit only the final tab_ok theorem. The two measured data
-bodies carry zero added time at planning precision, and the full kernel
-proof and replay remain separate measurements.
-[Paired aggregation data](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8297001667).
+All seven RS-28 aggregation data-only pairs passed at 4a2c4889
+on arm64 Linux. Their measured serial wall times were 86.67 s literal and
+36.37 s regenerated, with process CPU of 86.17 and 36.02 s. These
+probes omit only the final tab_ok theorem. The kernel-on builds of
+complete AggData0 and AggData6 also passed.
+
+| Full module | Measured literal CPU s | Measured regenerated CPU s | Measured regenerated peak RSS KiB |
+|---|---:|---:|---:|
+| AggData0 | 495.87 | 101.67 | 5,072,140 |
+| AggData6 | 95.00 | 181.43 | 5,124,764 |
+
+The seven data bodies carry zero added CPU time at planning precision.
+The slower Data6 proof adds 86.43 measured CPU s, rounded to an estimated
+87 s for the ledger. The five other proof builds and packed replay remain
+unmeasured. [Complete Data0 and Data6 builds](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8297226429)
+[All seven data pairs](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8297299767).
+
+FrontAll22 built in 51.45 s literal and 43.55 s regenerated on the same
+Linux toolchain, with 51.03 and 42.66 CPU s respectively. Peak process RSS
+was 2,130,704 and 2,167,164 KiB. The build ledger charges zero added time
+for this observed module. [Matched FrontAll22 builds](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8297095311).
+
+The 58 regenerated data definitions in the twelve reached LowTables
+modules measured 47.97 s literal and 5.39 s regenerated CPU, including the
+one-time decoder compile. This isolated arm64 macOS test uses the
+three-field record layouts and the historical Row name. It establishes
+an isolated decoder allowance of zero at planning precision. The
+integrated imports, kernel proofs and packed replay remain separate.
+[LowTables data timing](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8297196474).
