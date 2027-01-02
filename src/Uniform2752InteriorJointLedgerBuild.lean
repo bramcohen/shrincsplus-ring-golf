@@ -3,6 +3,8 @@ import Uniform2752InteriorJointCross
 import Uniform2752InteriorJointRankAtoms
 import Uniform2752InteriorJointTailLaw
 import Uniform2752InteriorJointTailExact
+import Uniform2752InteriorJointWeightScale
+import Uniform2752InteriorJointCoreEmit
 import Uniform2752InteriorBandRates
 import Uniform2752InteriorBandTariffCheck
 import Uniform2752InteriorBandTransportCheck
@@ -146,24 +148,26 @@ def buildTailIn (k : Fin 3) (c : Case) (prev : ℕ)
   let lo := if prev = 0 then 0 else exitCap k (c.1, prev, c.2.2) b
   ⟨bookK b, bookL b, bookBefore b, bookAfter b, sup, force, hi, lo⟩
 
-def buildMatIn (k : Fin 3) (c : Case) (prev : ℕ)
-    (R : Uniform2752InteriorBandRates.Rates) (b f force free : ℕ) :
-    Uniform2752InteriorBandMatrix.MatIn :=
-  let book := bookOf b
-  let sites := blockSites R b f
-  let slots := blockSlots R b f
+def buildMaskTabs (b force : ℕ) (sites : List ℕ) : List Uniform2752InteriorBandCore.MaskTab :=
   let sup := supportBits sites
-  let hi := exitCap k c b
-  let lo := if prev = 0 then 0 else exitCap k (c.1, prev, c.2.2) b
-  let P := bookProfiles book
   let mkTab := fun d =>
-    (Uniform2752InteriorBandCore.masks coreK P (buildMaskIn b sup d)).getD []
-  let tabs := if force ≠ 0 then
+    (Uniform2752InteriorBandCore.masks coreK (bookProfiles (bookOf b)) (buildMaskIn b sup d)).getD []
+  if force ≠ 0 then
     (List.range 5).map fun d => if d = force then mkTab force else []
   else
     mkTab 0 :: (List.range 4).map fun i => if sites.getD i 0 ≠ 0 then mkTab (i + 1) else []
-  let core := (Uniform2752InteriorBandCore.core coreK
-    ⟨bookK b, bookAfter b, sites, force, hi, lo, tabs⟩).getD []
+
+def buildCoreIn (b force hi lo : ℕ) (sites : List ℕ) : Uniform2752InteriorBandCore.CoreIn :=
+  ⟨bookK b, bookAfter b, sites, force, hi, lo, buildMaskTabs b force sites⟩
+
+def buildMatIn (k : Fin 3) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) (b f force free : ℕ) :
+    Uniform2752InteriorBandMatrix.MatIn :=
+  let sites := blockSites R b f
+  let slots := blockSlots R b f
+  let hi := exitCap k c b
+  let lo := if prev = 0 then 0 else exitCap k (c.1, prev, c.2.2) b
+  let core := (Uniform2752InteriorBandCore.core coreK (buildCoreIn b force hi lo sites)).getD []
   let tail := Uniform2752InteriorBandCore.tail coreK (buildTailIn k c prev R b f force)
   { k := bookK b
     l := bookL b
@@ -379,6 +383,205 @@ theorem canonicalMaskPrice_bound (b sup force c i h : ℕ) (hf : force ≤ 4) (h
       ac_rfl
 
 #print axioms canonicalMaskPrice_bound
+
+/-- The original mask-table read inherits the scalar price bound at
+every arrival index the core fold can request. -/
+theorem canonicalMaskRead_bound (b sup force c h i : ℕ) (hf : force ≤ 4) (hi : i < 5) :
+    (((Uniform2752InteriorBandCore.masks coreK (bookProfiles (bookOf b)) (buildMaskIn b sup force)).getD
+      []).get c h i).2 ≤
+      Uniform2752InteriorBandValue.cdiv (2 ^ 320) (1024 ^ i * Uniform2752InteriorBandCore.fact i) + 16 := by
+  rw [buildMaskIn_mask_eq b sup force hf]
+  simp only [Option.getD_some, Uniform2752InteriorBandCore.Exact.ideal_get]
+  split
+  · exact canonicalMaskPrice_bound b sup force c i h hf hi
+  · exact Nat.zero_le _
+
+#print axioms canonicalMaskRead_bound
+
+private def maskSumBudget (i : ℕ) : ℕ :=
+  Uniform2752InteriorBandValue.cdiv (2 ^ 320) (1024 ^ i * Uniform2752InteriorBandCore.fact i) + 16
+
+theorem buildMaskTabs_read_le (b force day c h i : ℕ) (sites : List ℕ) (hi : i < 5) :
+    (((buildMaskTabs b force sites).getD day []).get c h i).2 ≤ maskSumBudget i := by
+  unfold buildMaskTabs
+  dsimp only
+  by_cases forced : force ≠ 0
+  · rw [if_pos forced, Uniform2752InteriorBandCore.Exact.getD_map_range]
+    by_cases hday : day < 5
+    · rw [if_pos hday]
+      by_cases same : day = force
+      · rw [if_pos same]
+        exact canonicalMaskRead_bound b (supportBits sites) force c h i (by omega) hi
+      · rw [if_neg same]
+        exact Nat.zero_le _
+    · rw [if_neg hday]
+      exact Nat.zero_le _
+  · rw [if_neg forced]
+    cases day with
+    | zero =>
+      rw [List.getD_cons_zero]
+      exact canonicalMaskRead_bound b (supportBits sites) 0 c h i (by decide) hi
+    | succ j =>
+      rw [List.getD_cons_succ, Uniform2752InteriorBandCore.Exact.getD_map_range]
+      by_cases hj : j < 4
+      · rw [if_pos hj]
+        by_cases site : sites.getD j 0 ≠ 0
+        · rw [if_pos site]
+          exact canonicalMaskRead_bound b (supportBits sites) (j + 1) c h i (by omega) hi
+        · rw [if_neg site]
+          exact Nat.zero_le _
+      · rw [if_neg hj]
+        exact Nat.zero_le _
+
+private def forcedRowBudget (m : ℕ) : ℕ :=
+  coreK.den * 8192 ^ m * maskSumBudget m
+
+private def plainRowBudget : ℕ → ℕ
+  | 0 => coreK.den * maskSumBudget 0
+  | i + 1 => 4 * (coreK.den * 8192 ^ (i + 1) / (4096 * (i + 1))) * maskSumBudget i
+
+private def coreRowBudget (m : ℕ) : ℕ := max (forcedRowBudget m) (plainRowBudget m)
+
+theorem coreRowBudget_sum_lt :
+    ((List.range 5).map coreRowBudget).sum < 2 ^ coreK.field := by
+  decide +kernel
+
+#print axioms buildMaskTabs_read_le
+#print axioms coreRowBudget_sum_lt
+
+private theorem sumMap_le_map {α : Type} (xs : List α) (p q : α → ℕ)
+    (each : ∀ x ∈ xs, p x ≤ q x) : (xs.map p).sum ≤ (xs.map q).sum := by
+  induction xs with
+  | nil => exact Nat.le_refl _
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons]
+    exact Nat.add_le_add (each x (List.mem_cons_self ..))
+      (ih (fun y hy => each y (List.mem_cons_of_mem _ hy)))
+
+private theorem sumMap_const {α : Type} (xs : List α) (d : ℕ) :
+    (xs.map (fun _ => d)).sum = xs.length * d := by
+  induction xs with
+  | nil => exact (Nat.zero_mul _).symm
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons, ih, List.length_cons, Nat.succ_mul]
+    exact Nat.add_comm _ _
+
+private theorem coreWeightRow_le (b force c h m : ℕ) (sites : List ℕ) (hm : m < 5)
+    (length : sites.length ≤ 4) (siteCap : ∀ s ∈ sites, s ≤ 262144) :
+    let C := buildCoreIn b force 0 0 sites
+    ((((Uniform2752InteriorBandCore.weights coreK sites c force).getD m []).map fun w =>
+      w.2.2 * ((C.tabs.getD w.1 []).get c h w.2.1).2)).sum ≤ coreRowBudget m := by
+  let P := sites.foldl max 0
+  have cap : P ≤ coreK.u * 8192 := by
+    change sites.foldl max 0 ≤ 262144
+    apply List.foldlRecOn
+    · exact Nat.zero_le _
+    · exact fun a ha s hs => Nat.max_le.mpr ⟨ha, siteCap s hs⟩
+  have scale := Uniform2752InteriorBandCore.Exact.scaleOfShape coreK rfl rfl rfl rfl rfl
+  let f := fun w : Uniform2752InteriorBandCore.Weight =>
+    w.2.2 * (((buildMaskTabs b force sites).getD w.1 []).get c h w.2.1).2
+  change (((Uniform2752InteriorBandCore.weights coreK sites c force).getD m []).map f).sum ≤ coreRowBudget m
+  rw [Uniform2752InteriorBandCore.Exact.weightRows]
+  by_cases hf : force ≠ 0
+  · have harrival : m < coreK.arrivals := by
+      change m < 14
+      omega
+    rw [if_pos hf, Uniform2752InteriorBandCore.Exact.getD_map_range, if_pos harrival]
+    have weight := Uniform2752InteriorBandCore.Exact.compulsoryPrice_le coreK P c m 8192
+      scale harrival cap
+    have mask := buildMaskTabs_read_le b force force c h m sites hm
+    calc
+      _ ≤ forcedRowBudget m := by
+        simpa only [Uniform2752InteriorBandCore.Exact.forcedRow, List.map_cons, List.map_nil,
+          List.sum_cons, List.sum_nil, Nat.add_zero, f, forcedRowBudget] using Nat.mul_le_mul weight mask
+      _ ≤ _ := Nat.le_max_left _ _
+  · rw [if_neg hf]
+    cases m with
+    | zero =>
+      rw [List.getD_cons_zero]
+      have mask := buildMaskTabs_read_le b force 0 c h 0 sites (by decide)
+      calc
+        _ ≤ plainRowBudget 0 := by
+          simpa only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero,
+            f, plainRowBudget] using Nat.mul_le_mul_left coreK.den mask
+        _ ≤ _ := Nat.le_max_right _ _
+    | succ i =>
+      have harrival : i < coreK.arrivals := by
+        change i < 14
+        omega
+      rw [List.getD_cons_succ, Uniform2752InteriorBandCore.Exact.getD_map_range, if_pos harrival]
+      let entries := sites.zipIdx.filter (fun p => c * coreK.u < p.1)
+      let bound := coreK.den * 8192 ^ (i + 1) / (4096 * (i + 1))
+      let term := fun p : ℕ × ℕ =>
+        Uniform2752InteriorBandCore.Exact.extraPrice coreK P c i p.1 *
+          (((buildMaskTabs b force sites).getD (p.2 + 1) []).get c h i).2
+      change (entries.map term).sum ≤ coreRowBudget (i + 1)
+      have count : entries.length ≤ 4 :=
+        (List.length_filter_le _ _).trans (by simpa only [List.length_zipIdx] using length)
+      have each (p : ℕ × ℕ) (hp : p ∈ entries) : term p ≤ bound * maskSumBudget i := by
+        have site := siteCap p.1 (List.fst_mem_of_mem_zipIdx (List.mem_filter.mp hp).1)
+        have weight : Uniform2752InteriorBandCore.Exact.extraPrice coreK P c i p.1 ≤ bound := by
+          apply (Nat.le_div_iff_mul_le (by omega : 0 < 4096 * (i + 1))).mpr
+          exact Uniform2752InteriorBandCore.Exact.extraPrice_mul_le coreK P c i p.1 8192
+            scale harrival cap site
+        exact Nat.mul_le_mul weight (buildMaskTabs_read_le b force (p.2 + 1) c h i sites (by omega))
+      calc
+        (entries.map term).sum ≤ (entries.map (fun _ => bound * maskSumBudget i)).sum :=
+          sumMap_le_map entries _ _ each
+        _ = entries.length * (bound * maskSumBudget i) := sumMap_const _ _
+        _ ≤ 4 * (bound * maskSumBudget i) := Nat.mul_le_mul_right _ count
+        _ = plainRowBudget (i + 1) := (Nat.mul_assoc _ _ _).symm
+        _ ≤ _ := Nat.le_max_right _ _
+
+/-- Every checked cell fits when the four installed site prices satisfy
+the explicit cap. -/
+theorem buildCoreIn_cell_lt (b force hi lo c h : ℕ) (sites : List ℕ)
+    (length : sites.length ≤ 4) (siteCap : ∀ s ∈ sites, s ≤ 262144) :
+    (Uniform2752InteriorBandCore.Exact.checkedCell coreK (buildCoreIn b force hi lo sites) c h).2.2 <
+      2 ^ coreK.field := by
+  let C := buildCoreIn b force hi lo sites
+  let active := Uniform2752InteriorBandCore.Exact.activeCount coreK C
+  let ws := Uniform2752InteriorBandCore.weights coreK sites c force
+  let f := if force ≠ 0 then 1 else 0
+  let term := fun m =>
+    if h ≤ m + c + f ∧ m + c + f ≤ h + hi then
+      ((((ws.take active).getD m []).map fun w =>
+        w.2.2 * ((C.tabs.getD w.1 []).get c h w.2.1).2)).sum
+    else 0
+  have eq : (Uniform2752InteriorBandCore.Exact.checkedCell coreK C c h).2.2 =
+      ((List.range active).map term).sum :=
+    Uniform2752InteriorBandCore.Exact.cell_packingSum coreK C (ws.take active) c h
+  have cutoff : active = 5 ∨ active = 1 := by
+    change (if sites.any (· ≠ 0) then 5 else 1) = 5 ∨ (if sites.any (· ≠ 0) then 5 else 1) = 1
+    split <;> simp
+  have each (m : ℕ) (hm : m ∈ List.range active) : term m ≤ coreRowBudget m := by
+    have hm' := List.mem_range.mp hm
+    have h5 : m < 5 := by rcases cutoff with h | h <;> omega
+    have read : (ws.take active).getD m [] = ws.getD m [] := by
+      simp only [List.getD_eq_getElem?_getD, List.getElem?_take_of_lt hm']
+    unfold term
+    split
+    · rw [read]
+      exact coreWeightRow_le b force c h m sites h5 length siteCap
+    · exact Nat.zero_le _
+  rw [eq]
+  refine (sumMap_le_map (List.range active) term coreRowBudget each).trans_lt ?_
+  rcases cutoff with h | h
+  · simpa only [h] using coreRowBudget_sum_lt
+  · rw [h]
+    decide +kernel
+
+/-- The core output is present under the explicit site cap. It is the
+same list of rows emitted by the original guarded fold. -/
+theorem buildCoreIn_exists (b force hi lo : ℕ) (sites : List ℕ)
+    (length : sites.length ≤ 4) (siteCap : ∀ s ∈ sites, s ≤ 262144) :
+    ∃ rows, Uniform2752InteriorBandCore.core coreK (buildCoreIn b force hi lo sites) = some rows := by
+  refine ⟨_, (Uniform2752InteriorBandCore.Exact.coreSuccess coreK _ _).mpr ⟨?_, rfl⟩⟩
+  intro c _ h _
+  exact buildCoreIn_cell_lt b force hi lo c h sites length siteCap
+
+#print axioms buildCoreIn_cell_lt
+#print axioms buildCoreIn_exists
 
 /-- Exact `(quietCount, loudCount)` partition of the 16-mask survivor table at `c_out`;
     by `Exact.conserve`, `qCount + lCount ≤ n^(1 + c_in + m_arr + forced) * v_poly[c_out]`. -/

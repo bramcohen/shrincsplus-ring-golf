@@ -96,6 +96,35 @@ def ideal (K : Consts) (M : MaskIn) (X : Nat → Nat → List Atom) : MaskTab :=
     (List.range (exits M c m)).map fun h =>
       price K M c m (tab (mass (counts h (X c m)) 15))
 
+theorem getD_map_range {α : Type} (f : Nat → α) (n i : Nat) (z : α) :
+    ((List.range n).map f).getD i z = if i < n then f i else z := by
+  by_cases hi : i < n
+  · simp only [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hi,
+      Option.map_some, Option.getD_some, if_pos hi]
+  · have hn : (List.range n)[i]? = none :=
+      List.getElem?_eq_none (by simpa only [List.length_range] using Nat.le_of_not_gt hi)
+    simp only [List.getD_eq_getElem?_getD, List.getElem?_map, hn,
+      Option.map_none, Option.getD_none, if_neg hi]
+
+/-- A read of the ideal mask table either returns the exact price entry
+or follows the original zero default outside the three ranges. -/
+theorem ideal_get (K : Consts) (M : MaskIn) (X : Nat → Nat → List Atom) (c h i : Nat) :
+    (ideal K M X).get c h i =
+      if c < M.k ∧ i < size K M ∧ h < exits M c i then
+        price K M c i (tab (mass (counts h (X c i)) 15))
+      else (0,0) := by
+  unfold ideal MaskTab.get
+  rw [getD_map_range]
+  by_cases hc : c < M.k
+  · rw [if_pos hc, getD_map_range]
+    by_cases hi : i < size K M
+    · rw [if_pos hi, getD_map_range]
+      simp only [hc, hi, true_and]
+    · simp only [if_neg hi, List.getD_nil, hi, false_and, and_false, if_false]
+  · simp only [if_neg hc, List.getD_nil, hc, false_and, if_false]
+
+#print axioms ideal_get
+
 theorem maskSound (K : Consts) (P : Profiles) (M : MaskIn)
     (X : Nat → Nat → List Atom) (ok : Presented K P M X) :
     masks K P M = some (ideal K M X) := by

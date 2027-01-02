@@ -43,6 +43,35 @@ theorem extraScale (K : Consts) (P c i p : Nat) (ok : Scale K) (hi : i < K.arriv
       ac_rfl
     _ = _ := by
       rw [Nat.div_mul_cancel (ok.exactDiv i hi), ← Nat.pow_add, Nat.sub_add_cancel hi, ok.den]
+theorem compulsoryPrice_le (K : Consts) (P c i R : Nat) (ok : Scale K)
+    (hi : i < K.arrivals) (hP : P ≤ K.u * R) :
+    compulsoryPrice K P c i ≤ K.den * R ^ i := by
+  apply Nat.le_of_mul_le_mul_right _ (Nat.pow_pos ok.u)
+  rw [compulsoryScale K P c i ok hi]
+  calc
+    fall P c K.u 0 i * K.den ≤ (K.u * R) ^ i * K.den :=
+      Nat.mul_le_mul_right _ (fall_le_pow P c K.u 0 i _ hP)
+    _ = (K.den * R ^ i) * K.u ^ i := by
+      rw [Nat.mul_pow]
+      ac_rfl
+
+theorem extraPrice_mul_le (K : Consts) (P c i p R : Nat) (ok : Scale K)
+    (hi : i < K.arrivals) (hP : P ≤ K.u * R) (hp : p ≤ K.u * R) :
+    extraPrice K P c i p * (2 * K.b * (i + 1)) ≤ K.den * R ^ (i + 1) := by
+  apply Nat.le_of_mul_le_mul_right _ (Nat.pow_pos ok.u)
+  rw [Nat.mul_assoc (extraPrice K P c i p), extraScale K P c i p ok hi]
+  calc
+    (p - c * K.u) * fall P c K.u 1 i * K.den ≤
+        (K.u * R) * (K.u * R) ^ i * K.den :=
+      Nat.mul_le_mul_right _ (Nat.mul_le_mul ((Nat.sub_le _ _).trans hp)
+        (fall_le_pow P c K.u 1 i _ hP))
+    _ = (K.den * R ^ (i + 1)) * K.u ^ (i + 1) := by
+      rw [← Nat.pow_succ' (K.u * R) i, Nat.mul_pow]
+      ac_rfl
+
+#print axioms compulsoryPrice_le
+#print axioms extraPrice_mul_le
+
 #print axioms scaleOfShape
 #print axioms compulsoryScale
 #print axioms extraScale
