@@ -84,4 +84,5 @@ theorem grid {Ω : Type} [Fintype Ω] (P U : Ω → Half → Half → Prop) (n :
 
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Allocation
 
+#print axioms Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Allocation.allocate
 #print axioms Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Allocation.grid
