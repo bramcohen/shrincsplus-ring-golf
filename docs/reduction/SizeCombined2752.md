@@ -434,9 +434,10 @@ ChainWarmFour, JointShiftDeck and JointMonotone, in that order.
 | 9016e1756c, installed proof | 14,879 | 61,576,260 | 0 | 0 | +8 | +8 |
 | 6b701cfe52, Warm values | 14,881 | 61,577,589 | 0 | 2,118 | −789 | +1,329 |
 | 9e222c91ca, low consumers | 14,883 | 61,578,492 | 0 | 5,867 | −4,964 | +903 |
+| d495f8e947, late charge | 14,885 | 61,579,318 | 0 | 1,085 | −259 | +826 |
 
 These are measured source bytes against the previous row. The
-total decrease is 1,178,925 B. The invoice step removes 125 modules.
+total decrease is 1,178,099 B. The invoice step removes 125 modules.
 The second step removes just ChainWarmFour from this closure.
 The third changes the statements and their use while preserving
 the dependency set. The fourth removes three modules and adds
@@ -470,6 +471,15 @@ price, which imports the deck value. Omitting RetainAssembly
 alone drops six modules totaling 16,648 B but keeps all five
 watched Shift modules. These are separate source experiments,
 with no charge for replacement proofs and no additive credit.
+
+At both 9e222c91ca and d495f8e947, omitting LateDirectLow345
+and LateDirectLow6 removes three modules totaling 14,829 B.
+LatePort is their sole direct importer. Omitting LatePort alone
+removes 961 modules totaling 6,313,444 B including those three.
+These are measured source cuts with no replacement charge.
+At the later pin LateCap remains reachable via LocalFourHM1Caps
+even when LatePort is absent. Splitting off the arithmetic
+comparison does not discharge any part of the charge bound.
 
 #### Matched package measurements
 
@@ -762,3 +772,62 @@ unique_bank and jobs_initial contain only propext.
 python3 -IB tools/build.py Uniform2754RimArithmeticScaleBanksClosed2752
 python3 -IB tools/build.py Uniform2754RimArithmeticScaleJobsClosed2752
 ```
+
+#### Cost of retaining the repaired fold
+
+Starting at 1a85147e7290e24831826b183890c0e15991d675, reapply
+the src diff from c78f8f14f. In the following host files the
+common prefix is Uniform2754ChainRepair.
+
+* Evidence, GapBoundedCell, GapPackage, GapPartialFactor,
+  GapRanked, GapWholeTable, Ledger, PostBill, Single and Tariff
+  have isolated binder continuations. After a standalone
+  section or end, if the next nonblank line is an indented
+  binder starting with an opening brace, replace the indentation
+  with the word variable followed by one space.
+* LaneAdd, Moment and Quoted have incomplete open commands.
+  Complete the common Transition list ending in many bucket
+  with a space and `uncovered started charge bucketHit StatePrice)`.
+  Delete every isolated indented line containing that suffix,
+  including its line break.
+
+The measured diagnostic tree is 163fc9c2e4feb4eea0b506441ab0d3f4e05bba4d.
+Using Lean.Parser.testParseFile in a Lean 4.33.1 environment
+with Mathlib imported, all 13 originals failed and all 13
+repairs parsed. A second pass on all 71 files changed by the fold
+parsed the 27 hosts and 44 import stubs. This checks syntax only. The measured import
+closure of the repaired hosts on 1aac672a7 contains 2,277 modules
+with no missing imports or excluded tables according to
+tools/build.py --check-imports. Full kernel checking remains open.
+
+Measured with the same Reader roots, R4 is 52,136,513 B, R1
+is 43,900,706 B and the package is 39,069,607 B in 578 entries.
+The checker reports only the size excess. Relative to the
+reversal this saves 26,640 B at R4, 25,250 B at R1 and just
+2,349 B in the package. This is below the project's 10 KB
+packed threshold.
+
+#### Certificate branch after the D1 conflict resolution
+
+Merge c405ed2e7afccde9384fca29cbc6f64ece9d6d5d with
+9e222c91ca42e6ec69a8d804cfa31f3c4dae6bbd using git merge-tree.
+The measured result is 61a7f95ae6626330bc4d969d89ef7dc7e4c6c184.
+Apply the same 13 host edits. The resulting tree
+5fbf179c82cfaae53630a209680f16c9f283c94e differs from
+163fc9c2e4feb4eea0b506441ab0d3f4e05bba4d only in the six
+D1 rank cache and price data files. Reverse the same 55-file
+RP-1 source diff to obtain the matched control
+a0439cec33f45e80a352ab302382cd2d4d221702. This keeps the
+Rim proof correction. The [separate parser failures](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8300351624)
+reported on the certificate branch are still open on these trees.
+
+| Source | R4 B | R1 B | Packed B | Entries | Over 32 MiB, B |
+|---|---:|---:|---:|---:|---:|
+| c405ed2e7 with corrected references and hosts | 52,996,982 | 44,643,713 | 39,734,440 | 584 | 6,180,008 |
+| Through 9e222c91ca | 52,178,620 | 43,934,367 | 39,103,268 | 578 | 5,548,836 |
+
+Measured with the same guarded packer, the saving is 631,172 B.
+The six D1 changes add 33,661 B to the RP-1 package compared
+with the earlier corrected fold. Both packages fail only size
+in the static checker. The source parser failures are not
+covered by that check.

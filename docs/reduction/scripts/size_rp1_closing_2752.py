@@ -19,6 +19,7 @@ STAGES = [
     ("rim", "9016e1756c17d8729bb82883a879a02b7c47cee1"),
     ("values", "6b701cfe5232bfffaf0531237486db42ace897b7"),
     ("low", "9e222c91ca42e6ec69a8d804cfa31f3c4dae6bbd"),
+    ("late", "d495f8e9472d8c28cd465693013f74269a6f9bc1"),
 ]
 ROOTS = ["Uniform2752CertificateReduced", "Images2752"]
 WATCH = ["Uniform2754OutsideTripleOwnerKeepTotal", "Uniform2752ChainWarmFour",
@@ -106,6 +107,18 @@ def main():
                           sum(sizes.values())-sum(after.values()),
                           *(int(prefix+s in after) for s in
                             ("Deck", "DeckValue", "Row", "Roll", "ForwardPrice")))
+            if tag in ("low", "late"):
+                port = "Uniform2752LatePort"
+                lows = ("Uniform2752LateDirectLow345", "Uniform2752LateDirectLow6")
+                cap = "Uniform2752LateCap"
+                for m in (port, *lows, cap):
+                    print(tag, "parents", m, int(m in sizes),
+                          *sorted(q for q in sizes if m in read(blobs[q])[1]))
+                for targets in (lows, (port,), (port, *lows)):
+                    after = closure(blobs, read, omit=set(targets))
+                    print(tag, "detach", *targets, len(sizes)-len(after),
+                          sum(sizes.values())-sum(after.values()),
+                          *(int(m in after) for m in (*lows, cap)))
             previous = sizes
         reader.stdin.close()
 
