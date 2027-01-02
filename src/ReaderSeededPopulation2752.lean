@@ -1,0 +1,136 @@
+import ReaderInstalledSeedPanels2752
+import Uniform2752NonceInstalledWinner
+import Uniform2752NoncePosteriorMatched
+
+/-! Seed-refined count and Room on the same installed member data. -/
+namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
+open Finset ShrincsGolf Uniform2754.Compiler
+open _root_.Alias29.Digest (Answer)
+open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
+open _root_.Alias29.U2754.Images (Bank)
+open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec
+  (F tg installedFresh_same InstalledRows installedPopulation installedPinnedRoom)
+open _root_.Uniform2752.Reader.KernelMatch (matchedPerm2752_fresh_live)
+open _root_.Uniform2752.Reader.SourceObservation (stripPrefix)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
+  (domain bank)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
+open Short2755.Primary.RootGame.Alias29.External (Game)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (gameAt)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log (slots)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 4800000
+set_option maxRecDepth 24000
+set_option synthInstance.maxHeartbeats 220000
+attribute [local irreducible] Bank.book
+
+variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+
+abbrev SeededMember :=
+  Member (F a Q input) (seededTags a Q input) a (domain a Q)
+    (Tp (min 4 (Q - 2)) × Fin (decoded a Q input).N)
+
+abbrev seededSame := installedFresh_same (input := input) (sel := seededSelector a Q input)
+
+def seededMemberTab : MemberTab (SeededMember a Q input) (domain a Q) :=
+  liftedMemberTab2752 (F a Q input) (seededTags a Q input) a (domain a Q) Q
+    (Fin (decoded a Q input).N) (rowFresh a Q input) (seededSame a Q input)
+
+def movedRow (u : SeededMember a Q input) : SeededRows a Q input :=
+  freshAtMember (F a Q input) (seededTags a Q input) a (domain a Q) Q
+    (Fin (decoded a Q input).N) (rowFresh a Q input) (seededSame a Q input) u
+
+theorem movedRow_fresh (u : SeededMember a Q input) :
+    rowFresh a Q input (movedRow a Q input u) = true := by
+  let T := seededTags a Q input
+  let R := Fin (decoded a Q input).N
+  let k : Member (F a Q input) T a (domain a Q) R :=
+    ⟨(stripPrefix T a (domain a Q) Q R u.val).1, u.property⟩
+  rw [movedRow, freshAtMember, liftedPerm2752_row]
+  exact matchedPerm2752_fresh_live (F a Q input) T a (domain a Q) R
+    (rowFresh a Q input) (seededSame a Q input) k
+
+theorem movedRow_proposal (u : SeededMember a Q input) :
+    ∃ b, proposal a Q input (movedRow a Q input u) = some b := by
+  have fresh := movedRow_fresh a Q input u
+  obtain ⟨fib, atFiber, _⟩ := row_live_fiber a Q input (movedRow a Q input u) fresh
+  exact ⟨_, proposal_of_fiber a Q input (movedRow a Q input u) fib fresh atFiber⟩
+
+theorem movedLabel_eq (u : SeededMember a Q input) :
+    DirectColumn.movedLabel (seededTags a Q input) a Q (decoded a Q input)
+      (fun t => t.2.1.1) (F a Q input) (rowFresh a Q input) (seededSame a Q input) u =
+      ((rowValue a Q input (movedRow a Q input u)).1,
+        (rowValue a Q input (movedRow a Q input u)).2.1) := rfl
+
+variable (desks : (seededTags a Q input).B → ReaderService.Desk images2752.sizes)
+  (b₀ : (seededTags a Q input).B)
+
+def seededGame (e : SeededRows a Q input) : Game Answer :=
+  let tg := tg a Q input (seededSelector a Q input)
+  let z := slots tg.T a Q (seededPanels a Q input desks) b₀
+  gameAt (F a Q input) tg.T Q z tg.hu ((proposal a Q input e).getD b₀)
+
+variable (d : DirectData (SeededMember a Q input)) (f : OwnerInputs (SeededMember a Q input))
+  (menu : Menu Supplier.Var)
+
+def seededPosteriorData : DirectData (SeededMember a Q input) :=
+  letI := seededMemberTab a Q input
+  posteriorData d (movedRow a Q input) (obsHead a Q input) (fun e => (rowValue a Q input e).2.1)
+    (seededGame a Q input desks b₀)
+
+def seededPinnedData : DirectData (SeededMember a Q input) :=
+  DirectColumn.pinData (seededTags a Q input) a Q (decoded a Q input)
+    (fun t => t.2.1.1) (F a Q input) (rowFresh a Q input) (seededSame a Q input)
+    menu (seededPosteriorData a Q input desks b₀ d)
+
+def seededOrderedData : DirectData (SeededMember a Q input) :=
+  letI := seededMemberTab a Q input
+  pinnedBase input (seededPinnedData a Q input desks b₀ d menu) f
+
+theorem seeded_ordered_fields (u : SeededMember a Q input) :
+    let r := (seededOrderedData a Q input desks b₀ d f menu).row u
+    let e := movedRow a Q input u
+    r.seed = (rowValue a Q input e).1 ∧
+      r.signing.salt = (rowValue a Q input e).2.1 ∧
+      starts r.signing.salt = (obsHead a Q input e).1 ∧
+      r.signing.game = seededGame a Q input desks b₀ e :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+variable (point : PointOwner)
+
+def seededInstalledRows (complete : SignerLog.sub.Completeness) :
+    InstalledRows a Q input (seededSelector a Q input) (seededPanels a Q input desks) where
+  d := seededOrderedData a Q input desks b₀ d f menu
+  orderedRoom := (installedPinnedRoom (a := a) (Q := Q) (input := input)
+    (sel := seededSelector a Q input) point menu (seededPosteriorData a Q input desks b₀ d)
+    (pinnedReads f)).1
+  proposal := proposal a Q input
+  obsHead_fresh := obsHead a Q input
+  activeCount := fun b => seeded_panels_count a Q input desks b b
+  complete := complete
+
+def seededPopulation (complete : SignerLog.sub.Completeness) :=
+  installedPopulation (seededInstalledRows a Q input desks b₀ d f menu point complete)
+
+theorem seeded_population_ordered (complete : SignerLog.sub.Completeness) :
+    let S := seededPopulation a Q input desks b₀ d f menu point complete
+    letI := S.memberTab
+    pinnedBase input S.d f = S.d :=
+  (installedPinnedRoom (a := a) (Q := Q) (input := input)
+    (sel := seededSelector a Q input) point menu (seededPosteriorData a Q input desks b₀ d)
+    (pinnedReads f)).2
+
+#print axioms movedRow_fresh
+#print axioms movedRow_proposal
+#print axioms movedLabel_eq
+#print axioms seeded_ordered_fields
+#print axioms seededInstalledRows
+#print axioms seeded_population_ordered
+end
+end Uniform2752.Reader.ConcreteKernel.InstalledPosterior
