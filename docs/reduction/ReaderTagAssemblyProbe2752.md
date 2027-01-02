@@ -230,8 +230,9 @@ does not identify their witness states without a uniqueness theorem.
 The joint construction is the correct installed supplier interface.
 
 The probe branch at `f7c5a800b6a6ca0a5072bf9badc13b17298e115e`
-diverged before the green base `309123b2b06c5275088acba98cb81a3dffbef1b3`.
-An integration revision should contain the current green base and
-the written supplier and consumer sources. A queue check on the
-old branch can be used diagnostically but cannot certify the later
-green integration revision.
+diverged before the former green base `309123b2b06c5275088acba98cb81a3dffbef1b3`.
+The Reader integration branch merged the new green base
+`90500873eea4f47685d113e02d703c30bc468c7b` at
+`85c73e79442581c18a6161fc05480ff3b604337b`. A queue check on
+an earlier source SHA is useful for diagnostics, but the final audit
+requires the theorem on a green-based integration revision.
