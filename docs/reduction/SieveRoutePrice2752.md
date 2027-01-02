@@ -1,7 +1,7 @@
 # RS-22 and RP-2. Price for the size plan
 
 **Credit zero bytes to the sieve route.** The pre-regeneration gross
-estimate overlaps RS-08 and the exact front consumer. Keep the installed
+estimate overlaps RS-11 (116bc0ac0) and the exact front consumer. Keep the installed
 route. This note prices alternative proofs only.
 
 ## Shared state and coverage
