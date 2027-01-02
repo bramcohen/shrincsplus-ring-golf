@@ -127,3 +127,19 @@ bound at each checked cell. This gives an explicit `some` of the
 original emitted rows, under the site cap. It removes the need to
 guess whether the core computation's outer `getD []` discarded a
 failed table. The installed `bandRates` cap remains the named premise.
+
+## Finite checking of the remaining installed site premise
+
+A load/width check iterates the two classes and dates below 28, keeping
+exactly the dates of the installed class. For each such date it iterates
+the exit caps for the selected menu. The existing `mem_cases` theorem
+identifies this finite traversal with the installed case set. Each case
+computes the same `bandRates` as the ledger and checks the four arrival
+vectors. A row outside either array bound defaults to zero, so a
+successful check gives the block-local site cap including both defaults.
+
+The full certificate would need one successful check per load/width
+pair, or a common analytical supplier. A single selected-case check
+is the first kernel cost probe. Estimated remaining time is 2–4 worker
+hours to measure and shard the finite checks, plus queue and kernel
+time. No rate cap or full-closure timing is claimed by these adapters.

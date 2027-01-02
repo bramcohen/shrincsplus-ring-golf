@@ -583,6 +583,79 @@ theorem buildCoreIn_exists (b force hi lo : ℕ) (sites : List ℕ)
 #print axioms buildCoreIn_cell_lt
 #print axioms buildCoreIn_exists
 
+/-- All entries of the installed rate object fit the explicit site cap. -/
+def ArrivalSitesCap (R : Uniform2752InteriorBandRates.Rates) : Prop :=
+  ∀ row ∈ R.arrivals, ∀ site ∈ row, site ≤ 262144
+
+/-- The check looks only at the arrival values read by the canonical core. -/
+def checkArrivalSites (R : Uniform2752InteriorBandRates.Rates) : Bool :=
+  R.arrivals.all fun row => row.all fun site => decide (site ≤ 262144)
+
+theorem checkArrivalSites_sound (R : Uniform2752InteriorBandRates.Rates)
+    (h : checkArrivalSites R = true) : ArrivalSitesCap R := by
+  intro row hrow site hsite
+  exact of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp h row hrow) site hsite)
+
+private theorem blockSites_length (R : Uniform2752InteriorBandRates.Rates) (b f : ℕ) :
+    (blockSites R b f).length = 4 := by simp [blockSites]
+
+theorem blockSites_le_of_arrivals (R : Uniform2752InteriorBandRates.Rates) (b f : ℕ)
+    (cap : ArrivalSitesCap R) : ∀ site ∈ blockSites R b f, site ≤ 262144 := by
+  intro site hs
+  obtain ⟨j, _, rfl⟩ := List.mem_map.mp hs
+  let rows := R.arrivals[f / 2]?
+  change ((R.arrivals.getD (f / 2) []).getD (4 * b + j) 0) ≤ 262144
+  simp only [List.getD_eq_getElem?_getD]
+  change ((rows.getD [])[4 * b + j]?).getD 0 ≤ 262144
+  cases hr : rows with
+  | none => simp
+  | some row =>
+    have hrow : row ∈ R.arrivals := List.mem_of_getElem? hr
+    change (row[4 * b + j]?).getD 0 ≤ 262144
+    cases hv : row[4 * b + j]? with
+    | none => simp
+    | some value => exact cap row hrow value (List.mem_of_getElem? hv)
+
+/-- A checked rate object gives a successful core computation in the
+canonical matrix. -/
+theorem buildMatIn_core_present (k : Fin 3) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) (b f force free : ℕ) (cap : ArrivalSitesCap R) :
+    ∃ rows,
+      Uniform2752InteriorBandCore.core coreK
+        (buildCoreIn b force (exitCap k c b)
+          (if prev = 0 then 0 else exitCap k (c.1, prev, c.2.2) b) (blockSites R b f)) = some rows ∧
+      (buildMatIn k c prev R b f force free).core = rows := by
+  obtain ⟨rows, ok⟩ := buildCoreIn_exists b force (exitCap k c b)
+    (if prev = 0 then 0 else exitCap k (c.1, prev, c.2.2) b) (blockSites R b f)
+    (blockSites_length R b f).le (blockSites_le_of_arrivals R b f cap)
+  refine ⟨rows, ok, ?_⟩
+  unfold buildMatIn
+  dsimp only
+  simp only [ok, Option.getD_some]
+
+/-- Finite check of the rate cap across precisely the selected cases of
+one width and load pair. -/
+def checkSitesPair (k : Fin 3) (q : ℕ) : Bool :=
+  [false, true].all fun t =>
+    (List.range 28).all fun j =>
+      if j ∈ dates k t then
+        (caps q (selected k q t j)).all fun e => checkArrivalSites (bandRates k q (t,e,j))
+      else true
+
+theorem checkSitesPair_sound (k : Fin 3) (q : ℕ) (ok : checkSitesPair k q = true) :
+    ∀ c ∈ cases selected k q, ArrivalSitesCap (bandRates k q c) := by
+  rintro ⟨t, e, j⟩ hc
+  obtain ⟨date, cap⟩ := mem_cases.mp hc
+  have jlt : j < 28 := (Finset.mem_Ico.mp (by simpa only [dates] using date)).2
+  have ht : t ∈ [false, true] := by cases t <;> simp
+  have atClass := List.all_eq_true.mp ok t ht
+  have atDate := List.all_eq_true.mp atClass j (List.mem_range.mpr jlt)
+  rw [if_pos date] at atDate
+  exact checkArrivalSites_sound _ (List.all_eq_true.mp atDate e cap)
+
+#print axioms buildMatIn_core_present
+#print axioms checkSitesPair_sound
+
 /-- Exact `(quietCount, loudCount)` partition of the 16-mask survivor table at `c_out`;
     by `Exact.conserve`, `qCount + lCount ≤ n^(1 + c_in + m_arr + forced) * v_poly[c_out]`. -/
 def tailMaskCounts (M : Uniform2752InteriorBandMatrix.MatIn)
