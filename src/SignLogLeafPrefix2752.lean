@@ -34,39 +34,41 @@ theorem Inside.no_stop (here : Inside l s) (r : Word) :
   rintro (e|e|e) <;> rw [e] at range <;> cases l <;> exact absurd range (by decide)
 
 private theorem single (a : Steps image s 1 c t)
-    (go : ¬ stop l s) (h : Hash) :
-    Prefix image h (stop l) s t 1 ∧ TracePrefix h (stop l) s t 1 [] := by
+    {cut : MachineState → Prop} (go : ¬ cut s) (h : Hash) :
+    Prefix image h cut s t 1 ∧ TracePrefix h cut s t 1 [] := by
   cases a with
   | step op step rest =>
     cases rest
     exact ⟨.ordinary go op step,.ordinary go op step⟩
 
-theorem Invariant.ordinary_prefix (inv : Invariant l s) (r : Word) (h : Hash)
+theorem Invariant.ordinary_prefix_avoiding (inv : Invariant l s) (r : Word) (h : Hash)
+    {cut : MachineState → Prop} (avoid : ∀ u, Inside l u → ¬ cut (relink r u))
     (run : Steps Signer.image s k c t) :
-    Prefix image h (stop l) (relink r s) (relink r t) k ∧
-      TracePrefix h (stop l) (relink r s) (relink r t) k [] := by
+    Prefix image h cut (relink r s) (relink r t) k ∧
+      TracePrefix h cut (relink r s) (relink r t) k [] := by
   induction run with
   | refl => exact ⟨.refl,.refl⟩
   | @step s u t i n cost op step _ ih =>
     have here := (inv.fetched op).2.1
     obtain ⟨next,part⟩ := inv.steps r (.step op step (.refl _))
-    obtain ⟨a,b⟩ := single part (here.no_stop r) h
+    obtain ⟨a,b⟩ := single part (avoid _ here) h
     obtain ⟨x,y⟩ := ih next
     rw [Nat.add_comm n 1]
     exact ⟨a.trans x,b.trans y⟩
 
-theorem Invariant.both (inv : Invariant l s) (r : Word) (run : Exact h s t k c b) :
-    Invariant l t ∧ Prefix image h (stop l) (relink r s) (relink r t) k ∧
+theorem Invariant.both_avoiding (inv : Invariant l s) (r : Word)
+    {cut : MachineState → Prop} (avoid : ∀ u, Inside l u → ¬ cut (relink r u)) (run : Exact h s t k c b) :
+    Invariant l t ∧ Prefix image h cut (relink r s) (relink r t) k ∧
     ∃ qs o, Trace h (relink r s) (relink r t) qs k o ∧
-      TracePrefix h (stop l) (relink r s) (relink r t) k qs ∧
+      TracePrefix h cut (relink r s) (relink r t) k qs ∧
       qs.length = b ∧ c = o + 130*b := by
   induction run with
   | steps st =>
     obtain ⟨next,part⟩ := inv.steps r st
-    obtain ⟨x,y⟩ := inv.ordinary_prefix r h st
+    obtain ⟨x,y⟩ := inv.ordinary_prefix_avoiding r h avoid st
     exact ⟨next,x,_,_,.steps part,y,rfl,rfl⟩
   | @hash s op mode valid one =>
-    have go := (inv.fetched op).2.1.no_stop r
+    have go := avoid _ (inv.fetched op).2.1
     obtain ⟨next,ask,eq⟩ := inv.hash r (h (hashInput s)) op mode valid
     have x := Prefix.hash (h := h) go ask.op ask.mode ask.valid
     have y := TracePrefix.hash (h := h) go ask.op ask.mode ask.valid
@@ -77,6 +79,19 @@ theorem Invariant.both (inv : Invariant l s) (r : Word) (run : Exact h s t k c b
     obtain ⟨mid,f,_,_,x,u,a,j⟩ := first inv
     obtain ⟨next,g,_,_,y,v,d,k⟩ := last mid
     exact ⟨next,f.trans g,_,_,x.trans y,u.trans v,by rw [List.length_append,a,d],by omega⟩
+
+theorem Invariant.ordinary_prefix (inv : Invariant l s) (r : Word) (h : Hash)
+    (run : Steps Signer.image s k c t) :
+    Prefix image h (stop l) (relink r s) (relink r t) k ∧
+      TracePrefix h (stop l) (relink r s) (relink r t) k [] :=
+  inv.ordinary_prefix_avoiding r h (fun _ here => here.no_stop r) run
+
+theorem Invariant.both (inv : Invariant l s) (r : Word) (run : Exact h s t k c b) :
+    Invariant l t ∧ Prefix image h (stop l) (relink r s) (relink r t) k ∧
+    ∃ qs o, Trace h (relink r s) (relink r t) qs k o ∧
+      TracePrefix h (stop l) (relink r s) (relink r t) k qs ∧
+      qs.length = b ∧ c = o + 130*b :=
+  inv.both_avoiding r (fun _ here => here.no_stop r) run
 
 private theorem linked_part (inv : Invariant l s) (r : Word) (seg : LowerLeaf.All.Segment h s t) :
     Invariant l t ∧ Segment h (relink r s) (relink r t) := by
@@ -116,5 +131,7 @@ theorem build_prefix (h : Hash) (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0
     exact ⟨v,w,ready,group,first,middle,(linked_part iw r z).2,keep,stored.values,stored.marks⟩
 
 #print axioms Inside.no_stop
+#print axioms Invariant.ordinary_prefix_avoiding
+#print axioms Invariant.both_avoiding
 #print axioms build_prefix
 end Alias29.U2752.SignerLog.Leaf

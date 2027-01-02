@@ -1,6 +1,7 @@
 import SignLogLeafBuild2752
 import SignLowerStartup
 import SignMenuRoute2752
+import SignLogSlice2752
 
 /-! See docs/reduction/SignLogCapBuilder2752.md. -/
 namespace Alias29.U2752.LogCap
@@ -10,6 +11,7 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer treePC resultPC)
 open Signer.Scan.Attached.Route (Report Request)
 open SignerLog (image)
+open SignerLog.Scan.PathWindow (Quiet slice slice_at slice_run)
 open LowerLeaf.All (blocks)
 open Uniform2752.Digest (Place)
 set_option maxRecDepth 20000
@@ -39,20 +41,34 @@ private def launch (l : Layer) : List (BitVec 32) :=
 
 variable {l : Layer} {s t : MachineState} {h : Hash} {A : Word → Prop} {p : Place}
 
-theorem enter (pc : s.pc = treePC l) :
-    ∃ t, Steps image s 4 4 t ∧ LowerFrames.Leaf l (s.getReg .x1) s t := by
+theorem enter_quiet {guard : MachineState → Prop} (pc : s.pc = treePC l)
+    (safe : ∀ u : MachineState, (treePC l).toNat ≤ u.pc.toNat →
+      u.pc.toNat < (treePC l).toNat + 16 → ¬ guard u) :
+    ∃ t, Steps image s 4 4 t ∧ Quiet image guard s t 4 ∧
+      LowerFrames.Leaf l (s.getReg .x1) s t := by
   have code : CodeAt image (treePC l) (launch l) := by
     cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
   have run : symRun {} (launch l) (treePC l) 4 = some (LowerFrames.enter l) := by
     cases l <;> rfl
   have mem (a : Word) : ((LowerFrames.enter l).toState s).getMem a =
       if a = 0xb2008 then s.getReg .x11 else if a = 0xb2000 then s.getReg .x1 else s.getMem a := rfl
-  refine ⟨_,symRun_sound run code s pc True.intro,rfl,rfl,rfl,?_,?_,?_,
+  have sliced : CodeAt (slice (treePC l) (launch l)) (treePC l) (launch l) := by
+    cases l <;> exact slice_at (by decide) (by decide) (by decide)
+  obtain ⟨steps, quiet⟩ := slice_run code
+    (fun u lo hi => safe u lo hi) (symRun_sound run sliced s pc True.intro)
+  refine ⟨_,steps,quiet,rfl,rfl,rfl,?_,?_,?_,
     SymState.regsPreserved (st := (LowerFrames.enter l).st) rfl s _⟩
   · rw [mem,if_neg (by decide),if_pos rfl]
   · rw [mem,if_pos rfl]
   · intro a h1 h2
     rw [mem,if_neg h2,if_neg h1]
+
+theorem enter (pc : s.pc = treePC l) :
+    ∃ t, Steps image s 4 4 t ∧ LowerFrames.Leaf l (s.getReg .x1) s t := by
+  obtain ⟨t, steps, _, entry⟩ := enter_quiet (guard := fun _ => False) pc (fun _ _ _ h => h)
+  exact ⟨t, steps, entry⟩
+
+#print axioms enter_quiet
 
 def SearchRun (h : Hash) (A : Word → Prop) (p : Place) (l : Layer) (s : MachineState) : Prop :=
   ∀ u v, LowerFrames.Leaf l (resultPC l) s u → SignerLog.Leaf.Built l h u v →
