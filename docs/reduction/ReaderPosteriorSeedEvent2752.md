@@ -132,3 +132,28 @@ tag, and the unchanged message words and salt starts give the required
 observation. For the slot form the physical slot input and paid failure
 must supply the same decoder used at the target. The configured initial
 start distribution is the uniform draw on the existing salt type.
+
+## Concrete selector and proposal
+
+Use the paid base and forward leaves from the installed population.
+At a live leaf with key $(u,k,t)$, form the product of the existing
+positive coin draw, the positive fiber draw at the target decoder for
+$(u,t)$, and the uniform seed draw. Their product with the leaf weight
+defines the tag. The six stored coordinates determine the leaf and
+selector values, since the only other leaf field is unit and the
+positivity and liveness evidence is propositional. The leaf weight is
+the raw point mass times the uniform key and ordinary-table masses.
+Thus the tag point mass is exactly the one used by the full row count.
+
+Use the actual decoded payload for the row proposal. At a fresh row,
+the decoded slot itself witnesses positive multiplicity in the fiber
+of its payload, so the kernel mass of that payload is positive.
+Consequently the live branch contains a fiber and that fiber has
+positive selector weight. Splice preservation gives the same
+decoder at the proposed target table. The coin ticket witnesses
+positive coin weight, and every seed is in the uniform draw. These
+facts construct the unique live tag with the six row coordinates.
+Define the row observation by applying the shifted-table decoder
+to the ordinary message words and projecting the actual salt starts.
+For the slot form, only the independent physical slot input alignment
+remains as a hypothesis.
