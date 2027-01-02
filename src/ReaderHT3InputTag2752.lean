@@ -380,7 +380,7 @@ private theorem ringCut_of_paid_direct_clear (a : Adversary SignerLog.sub.sizes)
   have tagged := inputLeaves_eq_shifted_scanInput a Q u seed physicalCoeff physicalSchedule sameTop
   obtain ⟨b₃,initial,target⟩ :=
     top_record_of_launch_of_direct a Q I u seed launch matched tagged
-  obtain ⟨_,v,cut,carry⟩ :=
+  obtain ⟨_,v,_,cut,carry⟩ :=
     clear_paid_ringCut a Q I u seed launch (.steps steps (.next rfl))
       physicalCoeff physicalSchedule matched sameLower initial target clear
   have leaves := trueLeaf attach keep (bank a Q) coeff pack

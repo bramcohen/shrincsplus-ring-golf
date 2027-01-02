@@ -356,6 +356,46 @@ private theorem owner_rank_reads_eq {h g : Hash} (S : Loc → BitVec 256) (p : P
       · exact ring r
       · rfl
 
+theorem reference_shiftedOwner_vector (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords) (p : Place) :
+    let h := u.reference (bank a Q)
+    let g := focusedOwnerHash p (shift a Q seed u.posteriorOrdinary)
+    vectorAt p (canonical p) g = vectorAt p (ordinaryZeros seed h p) h := by
+  intro h g
+  let z := ordinaryZeros seed h p
+  let f := Ordered.focused p z h
+  have same : Count.LeafStable p (fun r => g (ringQuery r)) (fun r => f (ringQuery r)) :=
+    fun r pos low => shiftedOwner_middle (S := seed) a Q u seed p r pos low
+  have tuple : (fun i => g (ringQuery (packets p (canonical p) i))) =
+      (fun i => f (ringQuery (packets p (canonical p) i))) :=
+    funext (shiftedOwner_quarter (S := seed) a Q u seed (fun _ _ => rfl) p)
+  refine Eq.trans (b := vectorAt p (canonical p) f) ?_ (Ordered.focusedVector z h)
+  rw [vectorAt,vectorAt,Count.leafLabels same,tuple]
+
+#print axioms reference_shiftedOwner_vector
+
+theorem placed_shiftedOwner_vector (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords) (p : Place) :
+    let h := u.placed (bank a Q)
+    let g := focusedOwnerHash p (shift a Q seed u.posteriorOrdinary)
+    vectorAt p (ordinaryZeros seed h p) h = vectorAt p (canonical p) g := by
+  intro h g
+  have deep (d : DCell) : h (deepQuery d) = u.reference (bank a Q) (deepQuery d) := by
+    have low : (deepQuery d).2.toNat % 256 = 231 := by
+      simp only [deepQuery,BitVec.toNat_ofNat]
+      change (cellVal d % 2^512) % 256 = 231
+      rw [Nat.mod_mod_of_dvd _ (by decide : 256 ∣ 2^512)]
+      exact deep_low d
+    exact placed_eq_reference_of_other_byte u (bank a Q) (by omega) (by omega)
+  have ring (r : Ring) : h (ringQuery r) = u.reference (bank a Q) (ringQuery r) := by
+    have low : (ringQuery r).2.toNat % 256 = 231 := by
+      simpa only [ringQuery,BitVec.toNat_ofNat,Nat.mod_eq_of_lt r.bound] using ring_low r
+    exact placed_eq_reference_of_other_byte u (bank a Q) (by omega) (by omega)
+  exact (owner_rank_reads_eq seed p deep ring).1.trans
+    (reference_shiftedOwner_vector a Q u seed p).symm
+
+#print axioms placed_shiftedOwner_vector
+
 theorem undo_placed_owner_requests {D : Finset Query}
     (I : Input legacy2752.sizes .sign) (raw : RawTable) (H : Hash) (hb : Bank.book ⊆ D)
     (owner : SignedRow.PointOwner) :
