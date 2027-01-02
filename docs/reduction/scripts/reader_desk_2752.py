@@ -1,0 +1,32 @@
+"""Check the pinned reader exports and build registration without running Lean."""
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+REV = "31a375f81a07b9a62aa29fc2f7279df4d54a7fe4"
+
+
+def read(path):
+    return subprocess.check_output(["git", "show", f"{REV}:{path}"], cwd=ROOT, text=True)
+
+
+lake = read("lakefile.toml")
+exports = {
+    "ReachedGrants": ["seeded_shared_fresh_grants"],
+    "DeepDeskWords": ["seeded_ring_options_of_other"],
+    "RingFamily": ["ring_other_of_cells"],
+    "RingAgreement": ["seeded_shared_ring_options", "seeded_shared_common_desk"],
+    "WeightedClauseTail": ["bound", "weighted_clause_tail"],
+}
+for stem, names in exports.items():
+    module = f"Reader{stem}2752"
+    source = read(f"src/{module}.lean")
+    if lake.count(f'"{module}"') != 2:
+        raise ValueError(module)
+    for name in names:
+        for prefix in ["theorem", "#print axioms"]:
+            if not re.search(rf"^{prefix} {name}\b", source, re.MULTILINE):
+                raise ValueError(f"{module} missing {prefix} {name}")
+print("registered modules", len(exports), "selected declarations with axiom commands",
+      sum(map(len, exports.values())))

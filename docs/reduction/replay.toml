@@ -2908,3 +2908,9 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[reader_desk_2752]
+note = "ReaderDeepDeskWords2752.md"
+needs = ["git"]
+commits = ["31a375f81a07b9a62aa29fc2f7279df4d54a7fe4"]
+lines = ["registered modules 5 selected declarations with axiom commands 7"]
