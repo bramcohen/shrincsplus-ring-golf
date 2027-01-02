@@ -88,11 +88,12 @@ def LowerOfferSplit (x : Paid) (l : Layer) (s : MachineState) (f : Hash)
       (offers : List (NativeOffer l I)),
     qs = pre ++ search ∧ Builder f l s b pre ∧ (∀ q ∈ pre, common q) ∧ HeapRows x.p l search ∧
     NativeOfferTape l I f H₀ search offers ∧ NativeOfferStatuses l I f (readTarget s) tag offers ∧
+    (∀ o ∈ offers, Preserved s o.state) ∧
     (tag.isSome = true ↔ t.getReg .x10 = 1)
 
 theorem LowerOfferSplit.classified (split : LowerOfferSplit x l s h t qs) :
     LowerPacketSplit x l s h qs := by
-  obtain ⟨b,pre,search,_,_,_,eq,build,common,rows,_,_,_⟩ := split
+  obtain ⟨b,pre,search,_,_,_,eq,build,common,rows,_,_,_,_⟩ := split
   exact ⟨b,pre,search,eq,build,common,rows⟩
 
 def LowerReturnsWithOffers (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
@@ -111,7 +112,7 @@ theorem lowerReturnsWithOffersOfRecords (bounds : RecordBounds x.p l) :
   obtain ⟨a,j,setup,empty,price,ready⟩ := build.setupSeek shared entry.counts
   obtain ⟨cs,room⟩ := ready.caller shared entry.req.pad
   have permit : OffersAt x.p l a := fun z fr => entry.callbackAllowed (ready.frame.trans fr)
-  obtain ⟨tag,rs,v,offers,valid,run,ok,labelled,receipts,judges,models⟩ :=
+  obtain ⟨tag,rs,v,offers,valid,run,ok,labelled,receipts,judges,frames,models⟩ :=
     together_with_judged_offers (P := fun q => row2752 q = some (addr (judgeIndex l) x.p))
       f tree ready.seek cs permit (shape_zero l) rfl (links_zero l) .empty zeroArchive
       (fun _ e => e) (fun _ fr => (entry.callbackClass (ready.frame.trans fr)).2)
@@ -136,7 +137,8 @@ theorem lowerReturnsWithOffersOfRecords (bounds : RecordBounds x.p l) :
   refine ⟨v,_,qs ++ rs,path.trans (setup.trans search),actual,?_,rep,frame,
     (entry.top.move build.retained).extend banks,
     allowJoin allow ok,aligned,⟨t,qs,rs,I,tag,offers,rfl,build,generic,
-      fun q hq => ⟨ok q hq,labelled q hq⟩,receipts,judges,flag⟩⟩
+      fun q hq => ⟨ok q hq,labelled q hq⟩,receipts,judges,
+      fun o mem => ready.frame.trans (frames o mem),flag⟩⟩
   have enough := Retry.request_room x.p l
   unfold Retry.allowance
   omega

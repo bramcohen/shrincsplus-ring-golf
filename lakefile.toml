@@ -36804,6 +36804,7 @@ globs = [
   "SignLogCapMomentRootOfferPayloads2752",
   "SignLogCapMomentNativeTreeCharge2752",
   "SignLogCapMomentScreenedOfferClock2752",
+  "SignLogCapMomentNativeOfferPrediction2752",
   "SignLogCapMomentTreeDemandClock2752",
   "SignLogCapMomentSharedBuilderCyl2752",
   "SignLogCapMomentBuilderQueryCut2752",
