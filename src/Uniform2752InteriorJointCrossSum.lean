@@ -19,21 +19,6 @@ theorem addFits {a b : Allowance} {p q : Pair} (hp : Fits p a) (hq : Fits q b) :
   rcases hq with ⟨l',r',t'⟩
   constructor <;> simp only [addPair,plus] <;> linarith
 
-private theorem feeAppend (den h : ℕ) (m : Bool) (xs ys : List Entry) :
-    fees den h m (xs ++ ys) = plus (fees den h m xs) (fees den h m ys) := by
-  induction xs with
-  | nil => cases e : fees den h m ys <;> simp [fees,plus,e]
-  | cons x xs ih =>
-    rw [List.cons_append,fees,fees den h m (x::xs),ih]
-    split
-    · exact (Gather.plusAssoc ..).symm
-    · rfl
-
-theorem localAppend (den n h : ℕ) (m : Bool) (xs ys : List (ℕ × Entry)) :
-    localFee den n h m (xs ++ ys) =
-      plus (localFee den n h m xs) (localFee den n h m ys) := by
-  simp only [localFee,List.filter_append,List.map_append,feeAppend]
-
 theorem sumFits {α : Type} (den n h : ℕ) (m : Bool) (xs : List α)
     (f : α → Pair) (parts : α → List (ℕ × Entry))
     (each : ∀ x ∈ xs, Fits (f x) (localFee den n h m (parts x))) :
@@ -67,7 +52,6 @@ theorem crossSum (den n h : ℕ) (m : Bool) (M : MatIn) (S : Finset Pair)
     exact fitsBelow ⟨(empty bad p hp).1,(empty bad q hq).2⟩ z
 
 #print axioms addFits
-#print axioms localAppend
 #print axioms sumFits
 #print axioms crossSum
 end

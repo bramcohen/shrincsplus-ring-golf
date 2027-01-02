@@ -13,5 +13,22 @@ def localFee (den n h : ℕ) (m : Bool) (xs : List (ℕ × Entry)) :=
 
 def matrixCap (M : MatIn) := M.slots.foldl (fun p s => p * max mk.cost s.fee) 1
 
+private theorem feeAppend (den h : ℕ) (m : Bool) (xs ys : List Entry) :
+    fees den h m (xs ++ ys) = plus (fees den h m xs) (fees den h m ys) := by
+  induction xs with
+  | nil => cases e : fees den h m ys <;> simp [fees,plus,e]
+  | cons x xs ih =>
+    rw [List.cons_append,fees,fees den h m (x::xs),ih]
+    split
+    · exact (Gather.plusAssoc ..).symm
+    · rfl
+
+theorem localAppend (den n h : ℕ) (m : Bool) (xs ys : List (ℕ × Entry)) :
+    localFee den n h m (xs ++ ys) =
+      plus (localFee den n h m xs) (localFee den n h m ys) := by
+  simp only [localFee,List.filter_append,List.map_append,feeAppend]
+
+#print axioms localAppend
+
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated
