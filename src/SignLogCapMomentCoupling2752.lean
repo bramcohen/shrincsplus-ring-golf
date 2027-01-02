@@ -302,6 +302,62 @@ theorem stage_residues_project (minimum : ℕ → ℕ) :
       · exact stage_residues_project minimum (depth + 1) r
           (fun i => words (Sum.inr (Sum.inr i)))
 
+/-- Assemble the residue tape of an old square from its left and right word slots. -/
+def rankResidueTape {n total m : ℕ} (positive : 0 < m)
+    (left right : Fin n ↪ Fin total) (words : Fin total → Ans) :
+    Uniform2752.Salt.Tape n (Fin m) :=
+  Sum.elim (fun k => resMod m positive (words (left k)))
+    (fun k => resMod m positive (words (right k)))
+
+/-- An old rank square's discovery length equals the fixed-site match count. -/
+theorem disc_rank_residues_eq_cntS {n total m : ℕ} (positive : 0 < m)
+    (left right : Fin n ↪ Fin total) (words : Fin total → Ans) :
+    letI : Nonempty (Fin m) := ⟨⟨0, positive⟩⟩
+    let tape := rankResidueTape positive left right words
+    (disc Uniform2752.Salt.same (Uniform2752.Salt.left tape)
+      (Uniform2752.Salt.right tape) (2 * n)).length =
+      cntS (Uniform2752.CapRowBounds.label120 m) (univ.map left) (univ.map right) words := by
+  letI : Nonempty (Fin m) := ⟨⟨0, positive⟩⟩
+  let tape := rankResidueTape positive left right words
+  change (disc Uniform2752.Salt.same (Uniform2752.Salt.left tape)
+    (Uniform2752.Salt.right tape) (2 * n)).length = _
+  have test (a b : Ans) :
+      Uniform2752.Salt.same (resMod m positive a) (resMod m positive b) =
+        decide (Uniform2752.CapRowBounds.label120 m a = Uniform2752.CapRowBounds.label120 m b) := by
+    apply Bool.eq_iff_iff.mpr
+    simp only [Uniform2752.Salt.same, decide_eq_true_eq]
+    exact ⟨fun eq => congrArg Fin.val eq, Fin.ext⟩
+  refine Uniform2752.GiveUp.LogRows.Orders.disc_length_eq_cntS
+    Uniform2752.Salt.same (Uniform2752.CapRowBounds.label120 m) (resMod m positive)
+    (resMod m positive) test left right words (Uniform2752.Salt.left tape)
+    (Uniform2752.Salt.right tape) (by simp [Uniform2752.Salt.left])
+    (by simp [Uniform2752.Salt.right]) ?_ ?_
+  · intro k hk
+    simp [Uniform2752.Salt.left, Uniform2752.Salt.row, tape, rankResidueTape, hk]
+  · intro k hk
+    simp [Uniform2752.Salt.right, Uniform2752.Salt.row, tape, rankResidueTape, hk]
+
+/-- The full modulus-one square supplies every output cap at most its area. -/
+theorem full_old_square_mod_one {n cap : ℕ} (tape : Uniform2752.Salt.Tape n (Fin 1))
+    (fits : cap ≤ n * n) :
+    cap ≤ (disc Uniform2752.Salt.same (Uniform2752.Salt.left tape)
+      (Uniform2752.Salt.right tape) (2 * n)).length := by
+  let xs := Uniform2752.Salt.left tape
+  let ys := Uniform2752.Salt.right tape
+  have hx : xs.length = n := by simp [xs, Uniform2752.Salt.left]
+  have hy : ys.length = n := by simp [ys, Uniform2752.Salt.right]
+  have test : Uniform2752.Salt.same (R := Fin 1) = fun _ _ => true := by
+    funext a b
+    simp [Uniform2752.Salt.same, Subsingleton.elim a b]
+  have stop : Uniform2752.GiveUp.LogRows.Orders.stopStep xs ys = 2 * n := by
+    unfold Uniform2752.GiveUp.LogRows.Orders.stopStep
+    rw [hx, hy, Nat.min_eq_left (by omega)]
+  have full := Uniform2752.GiveUp.LogRows.Orders.disc_mod_one_full xs ys hx hy fits
+  rw [stop] at full
+  change cap ≤ (disc Uniform2752.Salt.same xs ys (2 * n)).length
+  rw [test, ← full]
+  exact List.length_take_le' _ _
+
 /-- Every old join square supplies its full old output cap. -/
 def FullOldSquares : (sh : Shape) → ResTree sh → Prop
   | .leaf _, _ => True
@@ -548,6 +604,8 @@ theorem expect_joint_ordinal_coupled_le {Q I Spare : Type}
 #print axioms ht0_old_projection_fair
 #print axioms WShape_grow_eq_of_old_demand
 #print axioms stage_residues_project
+#print axioms disc_rank_residues_eq_cntS
+#print axioms full_old_square_mod_one
 #print axioms oldDemand_of_full_old_squares
 #print axioms ht0_ideal_cost_eq_of_full_old_squares
 #print axioms installed_owner_ranks_card
