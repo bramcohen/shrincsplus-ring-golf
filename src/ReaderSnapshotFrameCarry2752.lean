@@ -4,6 +4,7 @@ import SignLogInstalledGridBackground2752
 import ReaderPaidCylinder2752
 import Uniform2752NonceAwayVector
 import Uniform2752NonceDirectGate
+import SignLogRetainedTopQuery2752
 
 /-! Compare the actual signing top pair and the cleaned posterior carry. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
@@ -16,7 +17,8 @@ open Alias29.Images.Tree (seed128 htN)
 open Alias29.U2754.Images (Address Bank RawTable install request untouched)
 open Uniform2752.Reader.PlaceLayers
   (cls clsK cls_none cls_prfL idxL treesL treesL_le chainsL widthL plainL allSched
-    allSched_occurrence allSched_zero_occurs_iff allTrees all_placed)
+    allSched_occurrence allSched_zero_occurs_iff allTrees all_placed allTrees_step_zero_mem
+    pairL stepL)
 open Uniform2752.Reader.PlaceTop (classify_prf)
 open Uniform2752.Reader.Program (queryList)
 open Alias29.U2752.MaskClasses
@@ -27,6 +29,7 @@ open Alias29.U2752.SignerLog.Scan.TargetStages.Packets (w0)
 open Alias29.U2752.LogHeap.Logical.Traverse (PaidRow heapPaid)
 open Alias29.U2752.Signer.Scan.Attached (Layer resultPC)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (TaggedLeaf)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.TopChain (oneBlock)
 open Alias29.U2752.LogHeap.Logical (source)
 open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open Uniform2752.Digest (Place)
@@ -152,6 +155,54 @@ theorem cls_endpoint (l n : ℕ) (hl : l < 4) (hn : n < treesL l)
   rw [Nat.mod_eq_of_lt nh, Nat.mod_eq_of_lt i4096, Nat.mod_eq_of_lt c32]
   exact if_pos ⟨hl,hn,ih,cc,step⟩
 
+private theorem getD_zero_replicate (c k : ℕ) :
+    (List.replicate c (0 : Node)).getD k 0 = 0 := by
+  induction c generalizing k with
+  | zero => cases k <;> rfl
+  | succ c ih =>
+    cases k with
+    | zero => rfl
+    | succ k =>
+      change (List.replicate c (0 : Node)).getD k 0 = 0
+      exact ih k
+
+theorem zero_step_eq_endpoint (l n : ℕ) (i : Fin (leaves l)) (j : Fin 3) :
+    stepL l n i.val (18 + l % 2 + j.val) (stop l)
+      (List.replicate (18 + l % 2 + j.val) 0) 0 = q_end l n i j := by
+  let c := 18 + l % 2 + j.val
+  have folded : ¬ c < plainL l := by
+    unfold plainL
+    split <;> (dsimp [c]; omega)
+  have zeroPair : pairL l c (stop l) (List.replicate c 0) = (0,0) := by
+    simp only [pairL, Alias29.U2752.VerifyChains.Fold.fromList,
+      Alias29.U2752.VerifyChains.Fold.table, getD_zero_replicate, ite_self]
+  change stepL l n i.val c (stop l) (List.replicate c 0) 0 = q_end l n i j
+  rw [stepL, if_neg folded, zeroPair]
+  unfold wireFold wireCircuit q_end Alias29.U2752.ChainDigit.Address.query
+  apply oneBlock
+  intro w hw
+  interval_cases w <;> first
+    | rfl
+    | simp [c, packHdr0, hiMaskOf, nodeHiBit, nodesPayloadWord, nodeLo0, nodeLo1,
+        Alias29.U2752.ChainDigit.Address.words, Alias29.U2752.ChainDigit.Address.low,
+        Alias29.U2752.ChainDigit.high] <;> ac_rfl
+
+theorem endpoint_zero_occurs (sk : SecretKey) (l n : ℕ)
+    (hl : l < 4) (hn : n < treesL l) (i : Fin (leaves l)) (j : Fin 3) :
+    q_end l n i j ∈ queryList (fun _ => 0) (allTrees sk) := by
+  let c := 18 + l % 2 + j.val
+  have jlt := j.isLt
+  have hf : i.val < htN l := by
+    have hi := i.isLt
+    interval_cases l <;> exact hi
+  have hc : c < chainsL l := by
+    interval_cases l <;> norm_num [c, chainsL, plainL] <;> omega
+  have pos : 0 < stop l := by unfold stop; split <;> omega
+  have step : stop l < widthL l c - 1 := by
+    interval_cases l <;> simp [stop, widthL, c] <;> omega
+  rw [← zero_step_eq_endpoint l n i j]
+  exact allTrees_step_zero_mem sk l n i.val c (stop l) hl hn hf hc pos step
+
 theorem terminal_placed_of_zero_occurs (sk : SecretKey) (l n : ℕ)
     (hl : l < 4) (hn : n < treesL l) (i : Fin (leaves l)) (j : Fin 3)
     (y : Hash) (q : Query)
@@ -162,6 +213,15 @@ theorem terminal_placed_of_zero_occurs (sk : SecretKey) (l n : ℕ)
   obtain ⟨_,canonical⟩ := (allSched_zero_occurs_iff sk (cls_endpoint l n hl hn i j)).mp zeroSeen
   obtain ⟨bound,physical⟩ := allSched_occurrence sk _ seen tag
   rw [← physical, all_placed sk y _ bound, canonical]
+
+theorem terminal_placed (sk : SecretKey) (l n : ℕ)
+    (hl : l < 4) (hn : n < treesL l) (i : Fin (leaves l)) (j : Fin 3)
+    (y : Hash) (q : Query)
+    (seen : q ∈ queryList ((allSched sk).placeUpTo (allSched sk).n y) (allTrees sk))
+    (tag : cls q = some (endpointClass l n i j)) :
+    (allSched sk).placeUpTo (allSched sk).n y q = y (q_end l n i j) :=
+  terminal_placed_of_zero_occurs sk l n hl hn i j y q
+    (endpoint_zero_occurs sk l n hl hn i j) seen tag
 
 theorem shift_endpoint_eq_reference (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
@@ -309,7 +369,7 @@ theorem source_pair_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 
 #print axioms normalized_install
 #print axioms source_pair_carry
-#print axioms terminal_placed_of_zero_occurs
+#print axioms terminal_placed
 #print axioms taggedLeaf_of_reference_endpoints
 #print axioms matches_paid_shift_iff
 #print axioms matches_paid_shift_of_fitted
