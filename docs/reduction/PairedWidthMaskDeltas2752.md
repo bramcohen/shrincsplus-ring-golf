@@ -30,3 +30,35 @@ digest is
 `8c660fcb0238049f780a06d673a5422a22d852cafd2a67b0551e8a255ac34cc5`.
 These are source-level counts. The submission reduction depends on
 whether the pinned S2 root retains the masks.
+
+## Pinned S2 measurement of the integrated candidate
+
+The final R4 stage at `561069c34d` retains 364 WidthRun modules
+and all 198 explicit masks. The earlier scan of a flattened
+venue was not sufficient to determine source retention.
+
+The independently implemented candidate at
+`7bf6c202a29a3010760c2eb7cb601f5d60ee3f98` uses cube
+compression and shares slice proofs. Apply exactly the
+223-file source patch from that commit to the pinned
+`561069c34d` source. Repack the baseline and the trial with
+packer `3bcb09729`, root `Uniform2752CertificateReduced`,
+and the same venue export `Uniform2752Certificate2752.certificate_reduced`.
+
+| S2 venue | Regular-file bytes | Venue entries | Largest file |
+|:--|--:|--:|--:|
+| Reference | 54,093,672 | 681 | 2,095,740 |
+| WidthRun candidate | 53,959,523 | 681 | 2,095,740 |
+
+The measured saving is **134,149 bytes**. The candidate remains
+20,405,091 bytes above the 32 MiB cap. The directory byte sums
+agree with the packer JSON, and the claim file is byte-identical.
+The source-time delta codec above is a separate candidate and
+earns no additional savings.
+
+The package fingerprints are
+`77f999e73014f22530d7f140e109e5b237a8aa9973993fca0ddf652757e7ed34`
+and
+`42d5e16e642db8bf278ffadd0a6381fabdc81552ad2148a839dea4fe8958ac7c`.
+This is the pinned packer's size measurement. Kernel acceptance by
+the venue checker is still to be verified.
