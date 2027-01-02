@@ -295,3 +295,19 @@ scratch. The physical `stepReq` still must issue the installed
 model's causal queries in their actual order and connect those
 ordinal answers to the completed hash. The projection formula alone
 does not prove that dynamic coupling.
+
+For transcription, the reusable finite-product lemma has this exact
+mathematical statement for the project answer type `Ans`:
+
+```lean
+theorem expect_restrict_embedding {I J : Type} [Fintype I] [Fintype J]
+    (e : J ↪ I) (F : (J → Ans) → ℝ) :
+    (𝔼 ω : I → Ans, F (ω ∘ e)) = (𝔼 η : J → Ans, F η)
+```
+
+Split `I` into the image of `e` and its complement. Reindex the
+uniform function space by the resulting equivalence
+`(I → Ans) ≃ (J → Ans) × (complement → Ans)`, then apply the
+project's `ex_equiv` and `ex_fst` lemmas. No independence assertion
+about the physical query addresses is used in this finite-product
+calculation; that assertion belongs in the ordinal coupling.
