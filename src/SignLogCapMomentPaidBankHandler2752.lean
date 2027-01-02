@@ -58,10 +58,12 @@ theorem PaidHandlerStop.prepend {x : Paid} {l : Layer} {s t : MachineState} {qs 
     · exact .inl ⟨issued,VisitedQueries.prepend allowed (Nat.zero_le _) visits⟩
     · exact .inr ⟨f,failed,rank.trans (Nat.sub_le _ _),VisitedQueries.prepend allowed rank visits⟩
 
-theorem a5_lower_paid_handler {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
+theorem a5_lower_failure_timed {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
     (launch : Launch x d w) (entry : Entry x d w l y u s)
     (miss : (evalWithAnswerFn x.h (run x.v l y (baseAt x.p l))).1.pc ≠ successPC l) :
-    PaidHandlerStop x (judgeIndex l) s := by
+    ∃ (t : MachineState) (qs : List Query), TimedCalls x.h image s t qs ∧
+      heapAllowed x.p l qs ∧ (∀ q ∈ qs, q ∉ Set.range (message x.entry)) ∧
+      PaidFailure x (failedStage (LogCap.lowerRow l)) t := by
   obtain ⟨t,qs,report,frame,bank,aligned,trace,allowed,off⟩ := a5_report_timed launch entry x.h
   have zero : t.getReg .x10 = 0 := by
     rcases aligned with ⟨zero,_⟩ | ⟨_,_,_,_,_,left,_⟩
@@ -84,7 +86,14 @@ theorem a5_lower_paid_handler {x : Paid} {d w u s : MachineState} {l : Layer} {y
       back.both.frame (fun q _ => keep q),back.carry.transfer (fun q _ => keep q),
       bank.extend (fun q _ _ => keep q)⟩
     rw [keep,back.paid]
-  have number : failureRow (failedStage row) = judgeIndex l := by cases l <;> rfl
+  exact ⟨v,qs,tape,allowed,off,failed⟩
+
+theorem a5_lower_paid_handler {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y u s)
+    (miss : (evalWithAnswerFn x.h (run x.v l y (baseAt x.p l))).1.pc ≠ successPC l) :
+    PaidHandlerStop x (judgeIndex l) s := by
+  obtain ⟨v,qs,tape,allowed,off,failed⟩ := a5_lower_failure_timed launch entry miss
+  have number : failureRow (failedStage (LogCap.lowerRow l)) = judgeIndex l := by cases l <;> rfl
   refine ⟨v,qs,tape,off,.inr ⟨_,failed,number.le,?_⟩⟩
   exact fun q hq => ⟨judgeIndex l,number.le,le_rfl,allowed q hq⟩
 

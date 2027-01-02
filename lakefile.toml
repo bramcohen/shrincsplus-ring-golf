@@ -36793,6 +36793,8 @@ globs = [
   "SignLogCapMomentSharedKeyedNoSame2752",
   "SignLogCapMomentSharedHistoryRows2752",
   "SignLogCapMomentCutQueries2752",
+  "SignLogCapMomentSharedObservation2752",
+  "SignLogCapMomentSharedPhysicalWindows2752",
   "SignLogCapMomentSharedHTCap2752",
   "SignLogCapMomentSharedHTPrice2752",
   "SignLogCapMomentSharedHTReached2752",
