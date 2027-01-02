@@ -26,12 +26,16 @@ in `SignLogCapMomentWitness2752`.
 
 Move `Alias29.U2752.LogCap.BootProof.topCall` into a thin module importing
 `SignEntry2752`, `SignLogImage2752`, and `Uniform2752KeygenLaunch`.
-The replacement body is the same machine run, with the two transparent
-definitions expanded:
+Move the unchanged `SignerLog.HT3Clear.returnedPC` definition into that
+module as well. The top trace needs the predicate, and importing the old
+first-cut module just for it returns a boot proof subtree. The first-cut
+module can import the thin definition under the same name.
+The replacement body is the same machine run, with the initial-state
+helper expanded:
 
 ```lean
 noncomputable def topCall (sk : SecretKey) (m : Message) :=
-  KeygenPath.selfRunUntil SignerLog.image (fun s => s.pc = 0x1010)
+  KeygenPath.selfRunUntil SignerLog.image SignerLog.HT3Clear.returnedPC
     CYCLE_LIMIT (Signer.Entry.treeState (initialState SignerLog.sub .sign (sk, m)))
 ```
 
