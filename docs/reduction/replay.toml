@@ -2908,3 +2908,7 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3KeygenTieAudit2752]
+note = "Carbon3KeygenTieAudit2752.md"
+lines = ["RA44_BUDGET_OK max_bound=64336038871 cycle_limit=68719476736 headroom=4383437865", "RA44_STEP_OK ref_bound=168398747 min_step_slack=6148962647 sk_samples=20"]
