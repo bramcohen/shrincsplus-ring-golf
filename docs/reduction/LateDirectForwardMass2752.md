@@ -111,3 +111,35 @@ change to the advertised claim if the
 original numerator check passes. No
 numerical slack, source saving, or kernel
 acceptance is claimed by this proof alone.
+
+## A separate rounding screen
+
+For the 66 existing load bounds in
+LateDirectReady7 through LateDirectReady28,
+integer comparison gives
+
+    N ≥ 2^h · M · u^n,
+
+with h = 109, 107 and 105 at widths
+16, 32 and 64 respectively. This compares
+the original numerator to the root-only
+one-tick allowance. It does not measure
+slack after the frontier term.
+
+A checked upper bound R_b on the sum of
+each normalized coefficient row gives
+total m_(b+1) at most R_b times total
+m_b. Thus only the product bounds
+on R_b are needed to price the accumulated
+rounding part. The row sum can use the
+continuation calculation at a page with
+every entry one and with the exact
+normalization. It needs no candidate
+continuation data. For a crude example,
+if all eight row sums are at most 2^14,
+the total rounding part is at most
+2^102 · M · u^n in original numerator
+units, using 1+12/M ≤ 2. This is a
+conditional estimate. It neither proves
+such a row bound nor establishes the
+combined frontier and rounding check.
