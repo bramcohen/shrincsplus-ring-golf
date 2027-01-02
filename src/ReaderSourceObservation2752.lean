@@ -23,7 +23,6 @@ set_option exponentiation.threshold 10000
 
 namespace Uniform2752.Reader.SourceObservation
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open _root_.Alias29.U2752 (SignerLog)
 open _root_.Alias29.U2754.Digest (Answer)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
@@ -33,7 +32,7 @@ open _root_.Alias29.TableRun (erun)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab tab)
 open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
-  (PairGrid ReaderAtom atomLaw gameAt optionsAt Slot ServiceTag Suffix)
+  (PairGrid ReaderAtom atomLaw gameAt optionsAt Slot ServiceTag)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97 (emptyCore)
@@ -80,11 +79,11 @@ def tapeSplitEquiv (Q : ℕ) :
       exact congrArg d (Fin.ext (by omega))
 
 theorem joinTape_tail (Q : ℕ) (hQ : 6 ≤ Q) (p : Tp (min 4 (Q - 2))) (s : Tp (Q - 6)) :
-    Suffix.tailTape (joinTape Q p s) = fun j : Fin ((Q - 2) - 4) => s ⟨j.val, by omega⟩ := by
+    _root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.tailTape (joinTape Q p s) = fun j : Fin ((Q - 2) - 4) => s ⟨j.val, by omega⟩ := by
   funext j
   have hmin : min 4 (Q - 2) = 4 := by omega
   have hnot : ¬ (4 + j.val < min 4 (Q - 2)) := by omega
-  simp only [Suffix.tailTape, Suffix.idx, joinTape, dif_neg hnot]
+  simp only [_root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.tailTape, _root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.idx, joinTape, dif_neg hnot]
   exact congrArg s (Fin.ext (by omega))
 
 /-! ## 2. Point probability factorization of `atomLaw` -/
@@ -120,7 +119,7 @@ theorem atomLaw_point {q : ℕ} (g : Game Answer) (dd : ProbComp (Option Answer)
 section ObservationCount
 variable {J Z K V : Type} [Fintype Z] [DecidableEq J]
   (F : J → Failures) (T : Tags J Z)
-  (a : Adversary SignerLog.sub.sizes) (D : Finset Query)
+  (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (D : Finset Query)
   (Q : ℕ) (R' : Type) [Fintype R'] [Nonempty R']
   (P : Template K V (eligible F T a D (Tp (min 4 (Q - 2)) × R')))
 
