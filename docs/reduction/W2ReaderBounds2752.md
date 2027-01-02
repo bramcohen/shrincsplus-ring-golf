@@ -251,6 +251,18 @@ locations. Quarter and middle use the packet shape from
 or an explicit charging rule at any overlapping branch, still
 have to be proved for the full schedule.
 
+The historical `ReaderLiveCounts2752.md` at `4bd0292a0b` §5
+identifies the two special deep rates by the input location
+returned by `miss`. A row-45 degree-35 input is `.low`, and
+a row-45 degree-34 input is `.guard`. Other deep inputs and
+quarter inputs use `.deep`. For upper chain packets, step
+zero uses `.upperS` and later steps use `.upperI`. These
+tests select a price before the operand comparison. They
+allow the existing `budget_of_kinds` theorem to bound the
+analytic row total. The row-7 comparison still needs the
+same-index check on the physical suffix, and the population
+inequalities still need the tests' conditional laws.
+
 For the six kinds used by the current classifier, the source
 provides a route to that exclusion. At one step all witnesses
 must use the same query, by equality of their `Run` states.
