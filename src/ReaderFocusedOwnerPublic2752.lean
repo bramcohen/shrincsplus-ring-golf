@@ -25,6 +25,7 @@ open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (shift rowDecisions Pa
 open Uniform2752.Reader.FocusedOwner (E focus)
 open Uniform2752.Reader.PM (quarter_book mask Nonces packets tupleCells packetRow)
 open Uniform2752.Reader.PaidCylinder (paidBase)
+open Uniform2752.Reader.PlaceLayers (allSched total treesL)
 open Uniform2752.Reader.QuarterShift (phiShift phiShift_off_quarter phiShift_at_zero deepZeros)
 open Uniform2752.Reuse.Mask (layoutDeep)
 open Uniform2752.Reuse.Mask.LogRows (ownerCarry clearAt mem_keep_decisions_iff leaves q_end)
@@ -398,6 +399,28 @@ theorem posteriorWins_mem_shiftedKeep (a : Adversary SignerLog.sub.sizes) (Q : �
     (fun l i j => by simpa only [place] using sameLower l i j) (fun _ _ => rfl)
     (posteriorSourceWith_reachedObservation a Q I u payload owner baseMenu pack)
 
+theorem posteriorWins_mem_shiftedKeep_of_trueReplies
+    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (p : Place)
+    (words : ∀ k < total, u.reference (bank a Q) ((allSched 0).tp k (u.placed (bank a Q))) =
+      u.placed (bank a Q) ((allSched 0).tp k (u.placed (bank a Q))))
+    (win : (posteriorSourceWith a Q I u payload owner baseMenu).Wins (domain a Q) p) :
+    let d := rowDecisions a Q I u.posteriorOrdinary payload.1
+    p ∈ keep d.leaf d.branch d.suffix d.top := by
+  have bound (l : Layer) : treeNumber p l < treesL (layerNumber l).val := by
+    have := p.2.1.isLt
+    have := p.2.2.1.isLt
+    have := p.2.2.2.isLt
+    cases l <;> simp [treeNumber,treesL,layerNumber] <;> omega
+  have pack := packet_eq_undo_of_trueReplies u (bank a Q) (u.reference (bank a Q)) words
+  refine posteriorWins_mem_shiftedKeep a Q I u payload owner baseMenu p pack ?_ ?_ win
+  · intro i j
+    exact undo_trueReplies_endpoint u (bank a Q) _ words 3 0 (by decide) (by decide) i j
+  · intro l i j
+    exact undo_trueReplies_endpoint u (bank a Q) _ words (layerNumber l).val (treeNumber p l)
+      (layerNumber l).isLt (bound l) i j
+
 #print axioms focused_public_eq_of_fitted
 #print axioms shiftedZeros_eq_ordinary
 #print axioms shiftedOwner_dependency
@@ -406,6 +429,7 @@ theorem posteriorWins_mem_shiftedKeep (a : Adversary SignerLog.sub.sizes) (Q : �
 #print axioms ownerExitOne_of_active_observation
 #print axioms reached_mem_shiftedKeep
 #print axioms posteriorWins_mem_shiftedKeep
+#print axioms posteriorWins_mem_shiftedKeep_of_trueReplies
 
 end
 end Uniform2752.Reader.Prep.Measure.Snapshot
