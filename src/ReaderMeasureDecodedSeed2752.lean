@@ -7,7 +7,7 @@ namespace Uniform2752.Reader.Prep.Measure.InstalledSeedMarginal
 open ShrincsGolf Finset
 open Alias29.U2754.Images (Address RawTable install request)
 open Uniform2752.Reader.PM (replaceAt at_entry)
-open Uniform2754.Menu.Transport.QueueSite (Loc)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Loc)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (deepQuery deep_low)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
   (form seedCell cell_inj encode_eq saltQuery salt_value)

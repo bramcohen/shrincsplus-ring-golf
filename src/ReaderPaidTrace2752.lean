@@ -13,7 +13,8 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open ShrincsGolfCandidate.S2795.Wire (query_word)
 open Alias29.U2752.Signer.Scan
 open Alias29.U2752.Signer.Scan.Attached (Layer lower callPC resultPC pathPC out)
-open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall (Preserved parent parentDigit)
+open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall (Preserved parent)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (parentDigit)
 open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.LowerFrames (count choose)
 open Alias29.U2752.Signer.Scan.Stores.OwnerOffer (query words)
 open Alias29.U2752.SignerLog (image)
