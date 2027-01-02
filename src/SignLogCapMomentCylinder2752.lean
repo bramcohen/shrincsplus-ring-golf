@@ -412,15 +412,9 @@ structure StageTraceCyl {α : Type} (top : OracleComp HashSpec α) (m : Message)
     keyRead top (m, g₁) = keyRead top (m, g₂) ∧
     (∀ q : D, (q : Query) ∈ keyRead top (m, g₁) → q ∈ S_key)
   hkey_const : ∀ g, Cyl S_key v_key g → tree (m, g) = tree₀ ∧ mark (m, g) = mark₀
-  hscanAt_local : ∀ k ≤ i, ∀ n ≤ CYCLE_LIMIT, ∀ g₁ g₂,
-    Cyl S_key v_key g₁ → Cyl S_key v_key g₂ →
-    runAt s sk (m, g₁) n = runAt s sk (m, g₂) n →
-    (∀ l fs, LogCap.ScanAt (entryOf s sk (m, g₁)) (tree (m, g₁)) (hashOf (m, g₁))
-        (mark (m, g₁)) fs k l (runState s sk (m, g₁) n) ↔
-      LogCap.ScanAt (entryOf s sk (m, g₂)) (tree (m, g₂)) (hashOf (m, g₂))
-        (mark (m, g₂)) fs k l (runState s sk (m, g₂) n))
-  hscanQuery_key : ∀ g₁ g₂, Cyl S_key v_key g₁ → Cyl S_key v_key g₂ →
-    scanQuery s sk i (m, g₁) = scanQuery s sk i (m, g₂)
+  hseed_seen : ∀ g, Cyl S_key v_key g → liveAt s sk tree mark i (m, g) = some j →
+    let seed := SaltWire.seed (entryOf s sk (m, g))
+    seed ∉ D ∨ seed ∈ readAt s sk tree mark i (m, g) ∨ seed ∈ keyRead top (m, g)
   hscan_in_tScan : ∀ g, Cyl S_key v_key g → liveAt s sk tree mark i (m, g) = some j →
     scanQuery s sk i (m, g) ∈ readBefore s sk m (st.tScan g).val g
   hscan_time : ∀ g, Cyl S_key v_key g → liveAt s sk tree mark i (m, g) = some j →
@@ -449,20 +443,25 @@ private theorem readyOf_local {α : Type} {top : OracleComp HashSpec α} {m : Me
     {tree₀ : MachineState} {mark₀ : Mark} {st : StageTimes D}
     {succ3 succ2 succ1 : (D → BitVec 256) → Prop}
     (H : StageTraceCyl s sk tree mark top m i j S_key v_key tree₀ mark₀ st succ3 succ2 succ1)
-    {k : ℕ} (hk : k ≤ i) {n : ℕ} (hn : n ≤ CYCLE_LIMIT) {g₁ g₂ : D → BitVec 256}
-    (hk1 : Cyl S_key v_key g₁) (hk2 : Cyl S_key v_key g₂)
-    (hrun : runAt s sk (m, g₁) n = runAt s sk (m, g₂) n) (l : ℕ) :
+    {n : ℕ} {g₁ g₂ : D → BitVec 256} (hk1 : Cyl S_key v_key g₁) (hk2 : Cyl S_key v_key g₂)
+    (seed : @Eq (BitVec 256) (hashOf (m, g₁) (SaltWire.seed (entryOf s sk (m, g₁))))
+      (hashOf (m, g₂) (SaltWire.seed (entryOf s sk (m, g₁)))))
+    (hrun : runAt s sk (m, g₁) n = runAt s sk (m, g₂) n) (k l : ℕ) :
     readyOf s sk tree mark (m, g₁) k l (runState s sk (m, g₁) n) ↔
       readyOf s sk tree mark (m, g₂) k l (runState s sk (m, g₂) n) := by
-  unfold readyOf LogCap.Ready
-  exact exists_congr fun fs => H.hscanAt_local k hk n hn g₁ g₂ hk1 hk2 hrun l fs
+  have state : runState s sk (m, g₁) n = runState s sk (m, g₂) n :=
+    congrArg Riscv.Execution.state hrun
+  obtain ⟨tree1, mark1⟩ := H.hkey_const g₁ hk1
+  obtain ⟨tree2, mark2⟩ := H.hkey_const g₂ hk2
+  simp only [readyOf, LogCap.Ready, entryOf, tree1, tree2, mark1, mark2, state]
+  exact exists_congr fun _ => ⟨scanAt_congr seed, scanAt_congr seed.symm⟩
 
 private theorem cuts_agree_of_runAt {α : Type} {top : OracleComp HashSpec α} {m : Message} {i : ℕ} {j : Level}
     {S_key : Finset D} {v_key : S_key → BitVec 256}
     {tree₀ : MachineState} {mark₀ : Mark} {st : StageTimes D}
     {succ3 succ2 succ1 : (D → BitVec 256) → Prop}
     (H : StageTraceCyl s sk tree mark top m i j S_key v_key tree₀ mark₀ st succ3 succ2 succ1)
-    {N : ℕ} (hN : N ≤ CYCLE_LIMIT) {g₁ g₂ : D → BitVec 256}
+    {N : ℕ} {g₁ g₂ : D → BitVec 256}
     (hk1 : Cyl S_key v_key g₁) (hk2 : Cyl S_key v_key g₂)
     (hrun : ∀ n ≤ N, runAt s sk (m, g₂) n = runAt s sk (m, g₁) n)
     (hread : ∀ n ≤ N, readBefore s sk m n g₂ = readBefore s sk m n g₁)
@@ -473,7 +472,23 @@ private theorem cuts_agree_of_runAt {α : Type} {top : OracleComp HashSpec α} {
       cutTime s sk (readyOf s sk tree mark) i (m, g₁) ∧
     liveAt s sk tree mark i (m, g₂) = some j ∧
     transcript s sk tree mark top i (m, g₂) = transcript s sk tree mark top i (m, g₁) ∧
-    fsAt s sk tree mark i (m, g₂) = fsAt s sk tree mark i (m, g₁) := by
+    fsAt s sk tree mark i (m, g₂) = fsAt s sk tree mark i (m, g₁) ∧
+    scanQuery s sk i (m, g₂) = scanQuery s sk i (m, g₁) := by
+  let q := SaltWire.seed (entryOf s sk (m, g₁))
+  obtain ⟨hkr_eq, hkr_sub⟩ := H.hkey_read g₁ g₂ hk1 hk2
+  have seed : @Eq (BitVec 256) (hashOf (m, g₁) q) (hashOf (m, g₂) q) := by
+    rcases H.hseed_seen g₁ hk1 hlive1 with outside | seen | keyed
+    · rw [hashOf_out outside, hashOf_out outside]
+    · have hmem : q ∈ readBefore s sk m N g₁ :=
+        readBefore_subset_of_le s sk m hcut_le g₁ q seen
+      by_cases inside : q ∈ D
+      · simpa only [hashOf, extend, dif_pos inside] using (hagree_N ⟨q, inside⟩ hmem).symm
+      · rw [hashOf_out inside, hashOf_out inside]
+    · by_cases inside : q ∈ D
+      · have keyMember : (⟨q, inside⟩ : D) ∈ S_key := hkr_sub ⟨q, inside⟩ keyed
+        simpa only [hashOf, extend, dif_pos inside] using
+          (hk1 ⟨⟨q, inside⟩, keyMember⟩).trans (hk2 ⟨⟨q, inside⟩, keyMember⟩).symm
+      · rw [hashOf_out inside, hashOf_out inside]
   have hcut_eq : ∀ k ≤ i, ∀ n_k j_k,
       Cuts.cutAt (readyOf s sk tree mark (m, g₁)) (runOpen s sk (m, g₁))
         (runState s sk (m, g₁)) CYCLE_LIMIT k = some (n_k, j_k) →
@@ -496,15 +511,13 @@ private theorem cuts_agree_of_runAt {α : Type} {top : OracleComp HashSpec α} {
             readyOf s sk tree mark (m, g₂) 0 0 (runState s sk (m, g₂) r) := by
           refine ⟨Nat.find h1, hspec.1, ?_, ?_⟩
           · unfold runOpen; rw [hrun _ hn₀]; exact hspec.2.1
-          · exact (readyOf_local s sk tree mark H h0 (hn₀.trans hN) hk1 hk2
-              (hrun _ hn₀).symm 0).mp hspec.2.2
+          · exact (readyOf_local s sk tree mark H hk1 hk2 seed (hrun _ hn₀).symm 0 0).mp hspec.2.2
         rw [dif_pos h2]
         have hfind : Nat.find h2 = Nat.find h1 := by
           apply le_antisymm
           · exact Nat.find_min' h2 ⟨hspec.1,
               by unfold runOpen; rw [hrun _ hn₀]; exact hspec.2.1,
-              (readyOf_local s sk tree mark H h0 (hn₀.trans hN) hk1 hk2
-                (hrun _ hn₀).symm 0).mp hspec.2.2⟩
+              (readyOf_local s sk tree mark H hk1 hk2 seed (hrun _ hn₀).symm 0 0).mp hspec.2.2⟩
           · by_contra hlt
             push_neg at hlt
             have hs2 := Nat.find_spec h2
@@ -513,8 +526,7 @@ private theorem cuts_agree_of_runAt {α : Type} {top : OracleComp HashSpec α} {
                 readyOf s sk tree mark (m, g₁) 0 0 (runState s sk (m, g₁) (Nat.find h2)) :=
               ⟨hs2.1,
                by unfold runOpen at hs2 ⊢; rw [← hrun _ hrN]; exact hs2.2.1,
-               (readyOf_local s sk tree mark H h0 (hrN.trans hN) hk1 hk2
-                 (hrun _ hrN).symm 0).mpr hs2.2.2⟩
+               (readyOf_local s sk tree mark H hk1 hk2 seed (hrun _ hrN).symm 0 0).mpr hs2.2.2⟩
             exact hmin _ hlt hr1
         rw [hfind]
       · cases hc
@@ -542,18 +554,16 @@ private theorem cuts_agree_of_runAt {α : Type} {top : OracleComp HashSpec α} {
             refine ⟨Nat.find h1, hspec.1, hspec.2.1, ?_, ?_⟩
             · unfold runOpen; rw [hrun _ hn']; exact hspec.2.2.1
             · rcases hspec.2.2.2 with hl | hr
-              · exact Or.inl ((readyOf_local s sk tree mark H hk (hn'.trans hN) hk1 hk2
-                  (hrun _ hn').symm j_prev).mp hl)
-              · exact Or.inr ((readyOf_local s sk tree mark H hk (hn'.trans hN) hk1 hk2
-                  (hrun _ hn').symm (j_prev + 1)).mp hr)
+              · exact Or.inl ((readyOf_local s sk tree mark H hk1 hk2 seed (hrun _ hn').symm (k + 1) j_prev).mp hl)
+              · exact Or.inr ((readyOf_local s sk tree mark H hk1 hk2 seed (hrun _ hn').symm (k + 1) (j_prev + 1)).mp hr)
           rw [dif_pos h2]
           have hfind : Nat.find h2 = Nat.find h1 := by
             apply le_antisymm
             · exact Nat.find_min' h2 ⟨hspec.1, hspec.2.1,
                 by unfold runOpen; rw [hrun _ hn']; exact hspec.2.2.1,
                 hspec.2.2.2.imp
-                  (readyOf_local s sk tree mark H hk (hn'.trans hN) hk1 hk2 (hrun _ hn').symm j_prev).mp
-                  (readyOf_local s sk tree mark H hk (hn'.trans hN) hk1 hk2 (hrun _ hn').symm (j_prev + 1)).mp⟩
+                  (readyOf_local s sk tree mark H hk1 hk2 seed (hrun _ hn').symm (k + 1) j_prev).mp
+                  (readyOf_local s sk tree mark H hk1 hk2 seed (hrun _ hn').symm (k + 1) (j_prev + 1)).mp⟩
             · by_contra hlt
               push_neg at hlt
               have hs2 := Nat.find_spec h2
@@ -561,11 +571,10 @@ private theorem cuts_agree_of_runAt {α : Type} {top : OracleComp HashSpec α} {
               exact Nat.find_min h1 hlt ⟨hs2.1, hs2.2.1,
                 by unfold runOpen at hs2 ⊢; rw [← hrun _ hrN]; exact hs2.2.2.1,
                 hs2.2.2.2.imp
-                  (readyOf_local s sk tree mark H hk (hrN.trans hN) hk1 hk2 (hrun _ hrN).symm j_prev).mpr
-                  (readyOf_local s sk tree mark H hk (hrN.trans hN) hk1 hk2 (hrun _ hrN).symm (j_prev + 1)).mpr⟩
+                  (readyOf_local s sk tree mark H hk1 hk2 seed (hrun _ hrN).symm (k + 1) j_prev).mpr
+                  (readyOf_local s sk tree mark H hk1 hk2 seed (hrun _ hrN).symm (k + 1) (j_prev + 1)).mpr⟩
           rw [hfind]
-          have hiff := readyOf_local s sk tree mark H hk (hn'.trans hN) hk1 hk2
-            (hrun _ hn').symm j_prev
+          have hiff := readyOf_local s sk tree mark H hk1 hk2 seed (hrun _ hn').symm (k + 1) j_prev
           by_cases hj : readyOf s sk tree mark (m, g₁) (k + 1) j_prev
               (runState s sk (m, g₁) (Nat.find h1))
           · rw [if_pos hj, if_pos (hiff.mp hj)]
@@ -655,7 +664,6 @@ private theorem cuts_agree_of_runAt {α : Type} {top : OracleComp HashSpec α} {
     rw [hcutTime_eq]
     exact hread _ hcut_le
   have htr_i : transcript s sk tree mark top i (m, g₂) = transcript s sk tree mark top i (m, g₁) := by
-    obtain ⟨hkr_eq, hkr_sub⟩ := H.hkey_read g₁ g₂ hk1 hk2
     funext q
     unfold transcript
     rw [hread_i, ← hkr_eq]
@@ -669,20 +677,22 @@ private theorem cuts_agree_of_runAt {α : Type} {top : OracleComp HashSpec α} {
         exact congrArg some ((hk2 ⟨q, hqS⟩).trans (hk1 ⟨q, hqS⟩).symm)
     · rw [if_neg hq, if_neg hq]
   have hfs_i : fsAt s sk tree mark i (m, g₂) = fsAt s sk tree mark i (m, g₁) := by
-    unfold fsAt
-    rw [hlive_i, hlive1]
-    have hscan_eq : ∀ fs,
-        LogCap.ScanAt (entryOf s sk (m, g₂)) (tree (m, g₂)) (hashOf (m, g₂))
-          (mark (m, g₂)) fs i j.val (cutState s sk tree mark i (m, g₂)) ↔
-        LogCap.ScanAt (entryOf s sk (m, g₁)) (tree (m, g₁)) (hashOf (m, g₁))
-          (mark (m, g₁)) fs i j.val (cutState s sk tree mark i (m, g₁)) := by
-      intro fs
+    have seedFn : seedHash s sk (m, g₂) = seedHash s sk (m, g₁) :=
+      funext fun _ => seed.symm
+    have state : cutState s sk tree mark i (m, g₂) = cutState s sk tree mark i (m, g₁) := by
       unfold cutState
       rw [hcutTime_eq]
-      exact (H.hscanAt_local i le_rfl _ (hcut_le.trans hN) g₁ g₂ hk1 hk2
-        (hrun _ hcut_le).symm j.val fs).symm
-    simp only [hscan_eq]
-  exact ⟨hcutTime_eq, hlive_i, htr_i, hfs_i⟩
+      exact congrArg Riscv.Execution.state (hrun _ hcut_le)
+    obtain ⟨tree1, mark1⟩ := H.hkey_const g₁ hk1
+    obtain ⟨tree2, mark2⟩ := H.hkey_const g₂ hk2
+    simp only [fsAt, hlive_i, hlive1, seedFn, state, tree1, tree2, mark1, mark2, entryOf]
+  have scan : scanQuery s sk i (m, g₂) = scanQuery s sk i (m, g₁) := by
+    change SaltWire.index (entryOf s sk (m, g₁)) (hashOf (m, g₂)) i =
+      SaltWire.index (entryOf s sk (m, g₁)) (hashOf (m, g₁)) i
+    unfold SaltWire.index
+    rw [show hashOf (m, g₂) (SaltWire.seed (entryOf s sk (m, g₁))) =
+      hashOf (m, g₁) (SaltWire.seed (entryOf s sk (m, g₁))) from seed.symm]
+  exact ⟨hcutTime_eq, hlive_i, htr_i, hfs_i, scan⟩
 
 /-- **Theorem 2.2(1) — Stage 2 (`fiber_is_cylinder_2`)**: every nonempty post-HT2 fiber
 `F₂ = { g | Cyl S_key v_key g ∧ E₂' g }` is an exact coordinate cylinder `Cyl S₂ v₂`. -/
@@ -742,7 +752,7 @@ theorem fiber_is_cylinder_2 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       (show cutTime s sk (readyOf s sk tree mark) i (m, g_star) ≤ (st.tScan g_star).val by
         rw [H.hscan_time g_star hstar.1 hstar.2.2.2.1]
         omega).trans htScan_le
-    obtain ⟨hcut, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
+    obtain ⟨hcut, hlive, htr, hfs, hscan⟩ := cuts_agree_of_runAt s sk tree mark H hstar.1 hkey
       (fun n hn => (hrun_read n hn).1) (fun n hn => (hrun_read n hn).2)
       hagree hstar.2.2.2.1 hcut_le
     have htScan_eq : st.tScan g = st.tScan g_star := by
@@ -769,15 +779,13 @@ theorem fiber_is_cylinder_2 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       unfold physKind scanReply
       have hmk : mark (m, g) = mark (m, g_star) :=
         (H.hkey_const g hkey).2.trans (H.hkey_const g_star hstar.1).2.symm
-      have hsq : scanQuery s sk i (m, g) = scanQuery s sk i (m, g_star) :=
-        H.hscanQuery_key g g_star hkey hstar.1
       have hsq_mem : scanQuery s sk i (m, g_star) ∈ readBefore s sk m (st.tHT2 g_star).val g_star :=
         readBefore_subset_of_le s sk m htScan_le g_star _
           (H.hscan_in_tScan g_star hstar.1 hstar.2.2.2.1)
       have hsqD : scanQuery s sk i (m, g_star) ∈ D := H.hcov _ g_star hN _ hsq_mem
       have hrep : hashOf (m, g) (scanQuery s sk i (m, g)) =
           hashOf (m, g_star) (scanQuery s sk i (m, g_star)) := by
-        rw [hsq]
+        rw [hscan]
         simp only [hashOf, extend, dif_pos hsqD, hagree ⟨_, hsqD⟩ hsq_mem]
       rw [hmk, hfs, hrep]
     have hkind : kindAt s sk tree mark i (m, g) = .fresh ∧
@@ -849,7 +857,7 @@ theorem fiber_is_cylinder_1 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       (show cutTime s sk (readyOf s sk tree mark) i (m, g_star) ≤ (st.tScan g_star).val by
         rw [H.hscan_time g_star hstar.1 hstar.2.2.2.1]
         omega).trans htScan_le
-    obtain ⟨hcut, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
+    obtain ⟨hcut, hlive, htr, hfs, hscan⟩ := cuts_agree_of_runAt s sk tree mark H hstar.1 hkey
       (fun n hn => (hrun_read n hn).1) (fun n hn => (hrun_read n hn).2)
       hagree hstar.2.2.2.1 hcut_le
     have htScan_eq : st.tScan g = st.tScan g_star := by
@@ -879,15 +887,13 @@ theorem fiber_is_cylinder_1 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       unfold physKind scanReply
       have hmk : mark (m, g) = mark (m, g_star) :=
         (H.hkey_const g hkey).2.trans (H.hkey_const g_star hstar.1).2.symm
-      have hsq : scanQuery s sk i (m, g) = scanQuery s sk i (m, g_star) :=
-        H.hscanQuery_key g g_star hkey hstar.1
       have hsq_mem : scanQuery s sk i (m, g_star) ∈ readBefore s sk m (st.tHT1 g_star).val g_star :=
         readBefore_subset_of_le s sk m htScan_le g_star _
           (H.hscan_in_tScan g_star hstar.1 hstar.2.2.2.1)
       have hsqD : scanQuery s sk i (m, g_star) ∈ D := H.hcov _ g_star hN _ hsq_mem
       have hrep : hashOf (m, g) (scanQuery s sk i (m, g)) =
           hashOf (m, g_star) (scanQuery s sk i (m, g_star)) := by
-        rw [hsq]
+        rw [hscan]
         simp only [hashOf, extend, dif_pos hsqD, hagree ⟨_, hsqD⟩ hsq_mem]
       rw [hmk, hfs, hrep]
     have hkind : kindAt s sk tree mark i (m, g) = .fresh ∧
@@ -966,7 +972,7 @@ theorem fiber_is_cylinder_0 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       (show cutTime s sk (readyOf s sk tree mark) i (m, g_star) ≤ (st.tScan g_star).val by
         rw [H.hscan_time g_star hstar.1 hstar.2.2.2.1]
         omega).trans htScan_le
-    obtain ⟨hcut, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
+    obtain ⟨hcut, hlive, htr, hfs, hscan⟩ := cuts_agree_of_runAt s sk tree mark H hstar.1 hkey
       (fun n hn => (hrun_read n hn).1) (fun n hn => (hrun_read n hn).2)
       hagree hstar.2.2.2.1 hcut_le
     have htScan_eq : st.tScan g = st.tScan g_star := by
@@ -1000,15 +1006,13 @@ theorem fiber_is_cylinder_0 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       unfold physKind scanReply
       have hmk : mark (m, g) = mark (m, g_star) :=
         (H.hkey_const g hkey).2.trans (H.hkey_const g_star hstar.1).2.symm
-      have hsq : scanQuery s sk i (m, g) = scanQuery s sk i (m, g_star) :=
-        H.hscanQuery_key g g_star hkey hstar.1
       have hsq_mem : scanQuery s sk i (m, g_star) ∈ readBefore s sk m (st.tHT0 g_star).val g_star :=
         readBefore_subset_of_le s sk m htScan_le g_star _
           (H.hscan_in_tScan g_star hstar.1 hstar.2.2.2.1)
       have hsqD : scanQuery s sk i (m, g_star) ∈ D := H.hcov _ g_star hN _ hsq_mem
       have hrep : hashOf (m, g) (scanQuery s sk i (m, g)) =
           hashOf (m, g_star) (scanQuery s sk i (m, g_star)) := by
-        rw [hsq]
+        rw [hscan]
         simp only [hashOf, extend, dif_pos hsqD, hagree ⟨_, hsqD⟩ hsq_mem]
       rw [hmk, hfs, hrep]
     have hkind : kindAt s sk tree mark i (m, g) = .fresh ∧
@@ -1091,7 +1095,7 @@ theorem stage3_slice_is_cylinder {α : Type} {top : OracleComp HashSpec α} {m :
         runAt s sk (m, g) n = runAt s sk (m, g_star) n ∧
         readBefore s sk m n g = readBefore s sk m n g_star := fun n hn =>
       runAt_and_readBefore_eq_of_agree s sk m (H.hcov _ g_star hN) hagree hn
-    obtain ⟨_, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
+    obtain ⟨_, hlive, htr, hfs, hscan⟩ := cuts_agree_of_runAt s sk tree mark H hstar.1 hkey
       (fun n hn => (hrun_read n hn).1) (fun n hn => (hrun_read n hn).2)
       hagree hstar.2.2.1 le_rfl
     have hga : g q₀ = a := by
@@ -1101,7 +1105,7 @@ theorem stage3_slice_is_cylinder {α : Type} {top : OracleComp HashSpec α} {m :
       unfold physKind scanReply
       have hmk : mark (m, g) = mark₀ := (H.hkey_const g hkey).2
       have hsq : scanQuery s sk i (m, g) = q₀.val :=
-        (H.hscanQuery_key g g_star hkey hstar.1).trans hq₀
+        hscan.trans hq₀
       rw [hmk, hfs, hsq]
       simp only [hashOf, extend, dif_pos q₀.property, hga]
       exact ha
