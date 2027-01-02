@@ -13,28 +13,37 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
 open _root_.Alias29.U2752.Signer.Scan.Attached (Layer)
 open _root_.Alias29.U2752.LogHeap.Logical.Traverse (treeNumber)
 open _root_.Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
-open _root_.Alias29.U2752.MaskClasses (row2752)
+open _root_.Alias29.U2752.MaskClasses (inG row2752 htOfKind placeOf)
+open _root_.Alias29.U2752.OfferClass (offerWords)
+open _root_.Alias29.U2752.PacketClassifier (classifyQuery classifyWords)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets (classify_of row_none w0 w1)
 open _root_.Alias29.U2754.Images (Bank RawTable)
 open _root_.Alias29.Contest (extend)
 open _root_.Uniform2752.Reuse.Mask (Addr layoutDeep)
-open _root_.Uniform2752.Reuse.Mask.LogRows (J_HT3 Uo₀ endpoint endpoint_fixed fullBlock leaves ownerCarry stop top_fixed)
+open _root_.Uniform2752.Reuse.Mask.LogRows
+  (J_HT3 Replacement Uo₀ endpoint endpoint_fixed fullBlock leaves ownerCarry stop top_fixed)
 open _root_.Uniform2752.Reader.PM (Nonces quarter_book packets mask tupleCells)
 open _root_.Uniform2752.Reader.QuarterShift
-  (deepZeros deepZeros_mask phiShift_off_quarter phiShift_at_zero zeroMenu realignAfterDeep
-    realignAfterDeep_mask realignAfterDeep_off_quarter realignAfterDeep_placed_word)
+  (deepZeros deepZeros_mask phiShift phiShift_off_quarter phiShift_at_zero zeroMenu realignAfterDeep
+    realignAfterDeep_mask realignAfterDeep_off_quarter realignAfterDeep_placed_word
+    realignAfterDeep_normalized_quarter)
 open _root_.Uniform2752.Reader.ConcreteKernel.UpperNormalization
-  (EndpointIndex canonicalEquiv canonical_unclassified endpointAt endpointClass)
+  (EndpointIndex canonicalEquiv canonical_unclassified endpointAt endpointClass endpointSwap
+    endpointSwap_class)
 open _root_.Uniform2752.Reader.FocusedOwner (E focus)
+open _root_.Uniform2752.Reader.FocusedFoot (focusedFoot focused_replace)
 open _root_.Uniform2752.Reader.Prep.Measure.Owner (At at_iff first on_row reads zeroExit)
 open _root_.Uniform2752.Reader.PaidCylinder (PaidCell paidBase PaidOwnerWords)
-open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt)
-open _root_.Uniform2752.Reader.PlaceLayers (idxL treesL)
+open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt mix movedClass rawRef sameMove unmove)
+open _root_.Uniform2752.Reader.PlaceLayers (cls idxL treesL)
+open ShrincsGolfCandidate.S2795.Wire (unpackWord)
 open Uniform2754.Calls.Wire (Ring widen)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
-  (ringQuery ring_low deepQuery deepAt deepAt_some deep_low shape_disj ring_shape)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter packed ring_inj)
+  (ringQuery ring_low deepQuery deepAt deepAt_some deep_low deep_row shape_disj ring_shape)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical
+  (actualUpper class_cell isQuarter packed ring_inj word_zero)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (U base labels_eq mask_deep_query operands ordinaryZeros packet)
+  (U base key_eq_of_upper_reads labels_eq mask_deep_query operands ordinaryZeros packet)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (bank domain)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
@@ -131,6 +140,60 @@ theorem paidOwnerWords_realign {D : Finset Query} (hb : Bank.book ⊆ D)
         (placed.trans oldQuarter).symm
     exact old.trans sameQuarter
 
+private theorem deep_off_of_low (S : SeedWords) (H : Hash) {q : Query}
+    (low : q.2.toNat % 256 ≠ 231) : deepAt (base S H) q = none := by
+  cases decoded : deepAt (base S H) q with
+  | none => rfl
+  | some c => exact (low ((congrArg (· % 256) (deepAt_some (base S H) decoded).2.2).symm.trans
+      (deep_low c))).elim
+
+private theorem deep_packet_kind (S : SeedWords) (H : Hash) {q : Query} {c}
+    (decoded : deepAt (base S H) q = some c) :
+    w0 q % 256 = 231 ∧ q.1 = 0 ∧ classifyWords (w0 q) (w1 q) = .other := by
+  obtain ⟨_, single, addr⟩ := deepAt_some (base S H) decoded
+  have low := deep_low c
+  have row := deep_row c
+  rw [addr] at low row
+  have tag : w0 q % 256 = 231 := by
+    change (unpackWord q.2 0).toNat % 256 = 231
+    rw [word_zero, Nat.mod_mod_of_dvd _ (by decide : 256 ∣ 2^64)]
+    exact low
+  have upper : 2 ≤ w1 q / 2^26 % 64 := by
+    change 2 ≤ (unpackWord q.2 1).toNat / 2^26 % 64
+    simp only [unpackWord, BitVec.extractLsb'_toNat, Nat.shiftRight_eq_div_pow]
+    have bits : q.2.toNat / 2^64 / 2^26 % 64 = q.2.toNat / 2^90 % 64 := by
+      rw [Nat.div_div_eq_div_mul] <;> rfl
+    change 2 ≤ (q.2.toNat / 2^64 % 2^64) / 2^26 % 64
+    rw [← Nat.mod_mul_right_div_self,
+      Nat.mod_mod_of_dvd _ (by decide : 2^26 * 64 ∣ 2^64), Nat.mod_mul_right_div_self, bits]
+    exact row
+  refine ⟨tag, single, ?_⟩
+  unfold classifyWords
+  dsimp only
+  rw [if_pos tag, if_neg (fun h => Nat.ne_of_gt upper h.2),
+    if_neg (fun h => by have := h.2; omega), if_neg (fun h => Nat.not_lt_of_ge upper h.2.2)]
+
+private theorem deep_off_of_row (S : SeedWords) (H : Hash) {q : Query} {v : Addr}
+    (row : row2752 q = some v) : deepAt (base S H) q = none := by
+  cases decoded : deepAt (base S H) q with
+  | none => rfl
+  | some c =>
+    obtain ⟨tag, single, kind⟩ := deep_packet_kind S H decoded
+    have absent := row_none single (by omega : w0 q ≠ 3) (by rw [kind]; rfl)
+      (by simp [offerWords, tag]) (by rw [kind]; rfl)
+    rw [row] at absent
+    cases absent
+
+private theorem deep_off_of_fixed {D : Finset Query} (S : SeedWords) (H : Hash) (q : D)
+    (fixed : q ∈ (layoutDeep D).fixed) : deepAt (base S H) q.val = none := by
+  cases decoded : deepAt (base S H) q.val with
+  | none => rfl
+  | some c =>
+    obtain ⟨tag, single, kind⟩ := deep_packet_kind S H decoded
+    change inG (classifyQuery q.val) at fixed
+    rw [classify_of single (by omega : w0 q.val ≠ 3), kind] at fixed
+    exact fixed.elim
+
 private theorem paid_owner_at {D : Finset Query} (y : Tables D) (p : P) (q : D)
     (row : row2752 q.val = some (.leaf p)) (kept : E p q.val) :
     _root_.Uniform2752.Reader.Prep.Measure.Owner.extend p (focus E p (fun j => y ((layoutDeep D).leaf.block p j))) q.val = y q := by
@@ -189,6 +252,132 @@ private theorem allowed_shape {p : P} (L : Width.Labels (width p) Alphabet)
         omega
 
 variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+
+/-- The normalized paid table agrees outside the original deep packet set. -/
+theorem normalizedShift_realign (raw : RawTable) (S S' : SeedWords)
+    (before after : Tables (domain a Q))
+    (agree : ∀ q : ↥(domain a Q),
+      deepAt (base S (extend (domain a Q) ∅ before)) q.val = none → after q = before q)
+    (q : ↥(domain a Q)) (off : deepAt (base S (extend (domain a Q) ∅ before)) q.val = none) :
+    let aligned := realignAfterDeep (domain a Q) (quarter_book (bank a Q)) S S' before after
+    normalizedShift a Q raw S before q = normalizedShift a Q raw S' aligned q := by
+  intro aligned
+  let D := domain a Q
+  let book := quarter_book (bank a Q)
+  let B := extend D ∅ before
+  let x := shift a Q S before
+  let y := shift a Q S' aligned
+  let X := extend D ∅ x
+  let Y := extend D ∅ y
+  have shifted (d : ↥D) (safe : deepAt (base S B) d.val = none) : x d = y d := by
+    by_cases quarter : ∃ r, isQuarter r ∧ ringQuery r = d.val
+    · have quarterKept (e : ↥D) (h : ∃ r, isQuarter r ∧ ringQuery r = e.val) : after e = before e := by
+        obtain ⟨r, _, eq⟩ := h
+        apply agree e
+        change deepAt (base S B) e.val = none
+        rw [← eq]
+        exact (shape_disj (base S B) (ring_shape r)).1
+      exact (realignAfterDeep_normalized_quarter D book S S' before after quarterKept d quarter).symm
+    · change phiShift D book S before d = phiShift D book S' aligned d
+      rw [phiShift_off_quarter D book S before d quarter,
+        phiShift_off_quarter D book S' aligned d quarter,
+        realignAfterDeep_off_quarter D book S S' before after d quarter]
+      exact (agree d safe).symm
+  have atClass (p : Query) {k : ℕ} (ck : cls p = some k) : X p = Y p := by
+    have someClass : (cls p).isSome = true := by simp [ck]
+    have tag := ((actualUpper (fun _ => False)).parsed p someClass).2
+    have safe : deepAt (base S B) p = none := by
+      apply deep_off_of_low S B
+      rcases tag with ⟨low, _, _⟩ | ⟨low, _⟩ <;> omega
+    by_cases inside : p ∈ D
+    · simpa only [X, Y, extend, dif_pos inside] using shifted ⟨p, inside⟩ safe
+    · simp only [X, Y, extend, dif_neg inside]
+  have mixed : mix (rawRef raw) X = mix (rawRef raw) Y := by
+    funext p
+    cases ck : cls p with
+    | none => simp [mix, ck]
+    | some k => simpa [mix, ck] using atClass p ck
+  cases ck : cls q.val with
+  | none =>
+    change canonicalEquiv (bank a Q) raw x q = canonicalEquiv (bank a Q) raw y q
+    rw [canonical_unclassified (bank a Q) raw x q ck, canonical_unclassified (bank a Q) raw y q ck]
+    exact shifted q off
+  | some k =>
+    let d := endpointSwap (bank a Q) q
+    have atD : cls d.val = some k := (endpointSwap_class (bank a Q) q).trans ck
+    have moved : cls (unmove raw X d.val) = some k := by
+      rw [sameMove raw X (bank a Q) d.val]
+      exact movedClass raw X (bank a Q) d.val k atD
+    have same : unmove raw X d.val = unmove raw Y d.val := by
+      simp only [unmove, atD, mixed]
+    change X (unmove raw X d.val) = Y (unmove raw Y d.val)
+    rw [← same]
+    exact atClass _ moved
+
+/-- Deep relocation with quarter realignment keeps the focused paid decisions. -/
+theorem rowDecisions_realign (input : Input legacy2752.sizes .sign) (raw : RawTable)
+    (S S' : SeedWords) (before after : Tables (domain a Q))
+    (agree : ∀ q : ↥(domain a Q),
+      deepAt (base S (extend (domain a Q) ∅ before)) q.val = none → after q = before q) :
+    let aligned := realignAfterDeep (domain a Q) (quarter_book (bank a Q)) S S' before after
+    rowDecisions a Q input raw before S = rowDecisions a Q input raw aligned S' := by
+  intro aligned
+  let D := domain a Q
+  let hb := bank a Q
+  let H := extend D ∅ before
+  let x := normalizedShift a Q raw S before
+  let y := normalizedShift a Q raw S' aligned
+  have same (d : ↥D) (held : focusedFoot (posteriorPaidPolicy hb input) E x d) : x d = y d := by
+    apply normalizedShift_realign a Q raw S S' before after agree d
+    rcases held with extra | chain | top | layer₂ | layer₁ | layer₀ | owner
+    · exact extra.elim
+    · obtain ⟨l, n, hl, i, j, rfl⟩ := chain
+      exact deep_off_of_fixed S H _ (endpoint_fixed hb l n hl i j)
+    · obtain ⟨j, rfl, _⟩ := top
+      exact deep_off_of_fixed S H _ (top_fixed j)
+    · obtain ⟨_, _, _, _, j, rfl, _⟩ := layer₂
+      exact deep_off_of_row S H j.property
+    · obtain ⟨_, _, _, _, j, rfl, _⟩ := layer₁
+      exact deep_off_of_row S H j.property
+    · obtain ⟨_, _, _, _, j, rfl, _⟩ := layer₀
+      exact deep_off_of_row S H j.property
+    · obtain ⟨p, _, j, rfl, _, _⟩ := owner
+      exact deep_off_of_row S H j.property
+  have replacement : Replacement hb (paidBase hb input) x y :=
+    focused_replace (posteriorPaidPolicy hb input) E x y same
+  exact replacement.mask_eq
+
+/-- Equal paid decisions, carry and message words pair the decoded tickets after realignment. -/
+def decoded_fiber_realign (input : Input legacy2752.sizes .sign) (raw : RawTable)
+    (before after : Tables (domain a Q)) (x y : Payload) (tail : x.2 = y.2)
+    (agree : ∀ q : ↥(domain a Q),
+      deepAt (base x.1 (extend (domain a Q) ∅ before)) q.val = none → after q = before q) :
+    let aligned := realignAfterDeep (domain a Q) (quarter_book (bank a Q)) x.1 y.1 before after
+    {j : Fin (decoded a Q input).N // (decoded a Q input).dec raw before j = x} ≃
+      {j : Fin (decoded a Q input).N // (decoded a Q input).dec raw aligned j = y} := by
+  intro aligned
+  let D := domain a Q
+  let H := extend D ∅ before
+  let G := extend D ∅ aligned
+  have physical (q : Query) (low : q.2.toNat % 256 ≠ 231) : H q = G q := by
+    by_cases inside : q ∈ D
+    · let d : ↥D := ⟨q, inside⟩
+      have offQuarter : ¬ ∃ r, isQuarter r ∧ ringQuery r = d.val := by
+        rintro ⟨r, _, eq⟩
+        change ringQuery r = q at eq
+        rw [← eq] at low
+        simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound, ring_low] at low <;> omega
+      have same := (realignAfterDeep_off_quarter D (quarter_book (bank a Q)) x.1 y.1 before after d
+        offQuarter).trans (agree d (deep_off_of_low x.1 H low))
+      simpa only [H, G, extend, dif_pos inside] using same.symm
+    · simp only [H, G, extend, dif_neg inside]
+  have upper := (key_eq_of_upper_reads raw H G (fun q kind => by
+    apply physical q
+    rcases (class_cell kind).2 with ⟨low, _, _⟩ | ⟨low, _⟩ <;> omega)).1
+  exact decoded_fiber_congr_payload a Q input raw tail
+    (rowDecisions_realign a Q input raw x.1 y.1 before after agree)
+    (carryOfTop_eq_of_normalized raw upper)
+    (observedWords_eq a Q (fun q _ low => physical q (by omega)))
 
 theorem normalizedShift_splice_on_row (raw : RawTable) (h : Tables (domain a Q))
     (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256)
@@ -356,6 +545,9 @@ theorem normalizedShift_paid_owner_succeeds (input : Input legacy2752.sizes .sig
 
 #print axioms deepZeros_eq_ordinary
 #print axioms paidOwnerWords_realign
+#print axioms normalizedShift_realign
+#print axioms rowDecisions_realign
+#print axioms decoded_fiber_realign
 #print axioms normalizedShift_splice_on_row
 #print axioms normalizedSpliced_endpoint
 #print axioms paid_treeNumber_lt
