@@ -260,6 +260,41 @@ Importing the historical merge wholesale would introduce
 unrelated source reconciliation work without proving the
 population identification.
 
+### Seed-refined count and inverse-keep residuals
+
+`ReaderSeededPopulation2752` at `723d816b1` supplies the
+seed-refined count and ordered `Room` on one installed member
+table. `seededPopulation` is a `ConcretePopulationSpec`, so
+the downstream construction has a canonical `S.rows`,
+`S.back`, and `S.readout`. This construction still takes the
+desk family, direct data, owner inputs, menu, point owner,
+and signer completeness as arguments.
+
+`Uniform2752NonceInstalledPopulation2752` at `bb96733c3`
+supplies `grid_population_residuals` on the rows of
+`inverseOrdered a Q input d f policy`, with a `PoolReadout`
+indexed by the same `back`. It uses `countedPopulation` for
+the launch inequality, `WalkGates.drawCharge_at` for the
+pointwise marker inequality, and an explicit
+`LinkReadout.Experiments` for the chronological estimate.
+The launch bound also takes the nonusable mass identity on
+those same rows.
+
+The two constructors use different definitions for member
+data. The seeded constructor orders the posterior-adjusted,
+column-pinned data with `pinnedOffers`. The inverse constructor
+installs the tape policy, replaces `accepted` with `undoKeep`,
+and orders the result with `offerInputs` and the paid reached
+catalog. `seeded_population_ordered` proves idempotence under
+`pinnedBase`, so it cannot by itself identify these rows or
+their gates. A direct integration can retain the seeded data
+and prove the inverse evidence on it, or use the inverse data
+and establish `Room` and the seeded observation identities for
+those resulting rows. Either route must give the launch,
+marker, and chronological suppliers on the final `S.back` and
+`S.readout`, and connect the chronological experiment to the
+installed link event.
+
 ### What can be transported by a population mean
 
 The measure branch already provides more than normalization.
