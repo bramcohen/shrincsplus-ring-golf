@@ -160,3 +160,8 @@ the looser comparison. Three arguments in order, `guardrows`,
 from the private regeneration, check input hashes, exact agreement
 of all 32 group weights with the public formula, row coverage, the
 two rational bands and both rounding conventions.
+
+The [replay manifest](replay.toml) uses the public template check
+for 32 pairs and 128 zero cells. It requires no private inputs.
+
+    python3 -I -B tools/replay_notes.py deep_other_2752

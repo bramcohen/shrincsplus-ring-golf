@@ -1419,6 +1419,215 @@ args = ["--build-grid"]
 line_count = 200
 sha256 = "a737b639c491762688706cd2ee287db70f1b1589a1dc80d04d2f508cea747bcd"
 
+[ThreeQuiet2752]
+note = "ThreeQuiet2752.md"
+lines = ["miss 8 cut 12 second word 16 through 19", "far Used 18 sites [1024, 0]"]
+
+[warm_stages_2752]
+note = "WarmStages2752.md"
+commits = ["1ecf9bd5f05e00d09c48de9f48f07e205d7d12d0"]
+lines = ["vectors 1423392970 outputs 469118013", "shared inner, starting outer, ordinary outer, total 41691805 203444202 1223086735 1468222742"]
+
+[d1_book_sources_2752]
+note = "D1Book2752.md"
+lines = ["Uniform2754IncompleteD1Catalog matches 5823 bytes", "Uniform2754OutsideTripleEdgeTable matches 55901 bytes"]
+
+[deep_other_2752]
+note = "DeepOther2752.md"
+lines = ["templates agree for 32 pairs, zero cells 128"]
+
+[d1_book_proofs_2752]
+note = "D1Book2752.md"
+lines = ["105 proof modules, bytes 1858457"]
+
+[d1_book_replay_2752]
+note = "D1Book2752.md"
+# Each job checks its totals before printing one line with a variable CPU time.
+line_count = 51
+
+[CompleteBand2752]
+note = "CompleteBand2752.md"
+args = ["22"]
+lines = ["load 22 36538353 37935237 1396884"]
+
+[RetainedTerminal2752]
+note = "RetainedTerminal2752.md"
+lines = ["selected masks 113 scalar cases 579135 above cutoff 43937", "billionths of a micro-unit 103713903664 balance 13865002336"]
+
+[KeygenCallFloor2752]
+note = "KeygenCallFloor2752.md"
+lines = ["tree calls 380723, through first parent 380724", "step bounds keygen 29276448, signer 31226440"]
+
+[ReaderTop2752]
+note = "ReaderTop2752.md"
+lines = ["Four-read credit exceeds the debit by more than 2^-209"]
+
+[d1_anchors_2752]
+note = "D1Anchors2752.md"
+lines = [
+    "anchors 129 9134 712a4c60155e6a295991c27b3d8100c2eec83bfb1008acd20c0663eeefaa040c",
+    "moments 25500 b6ff1d972b60a9894927e93f3e2b5b400c4f7bffa37d511f5581afae4d7d3600",
+]
+
+[test_d1_anchors_2752]
+note = "D1Anchors2752.md"
+stream = "stderr"
+lines = ["OK"]
+
+[ReaderExchange2752]
+note = "ReaderExchange2752.md"
+lines = [
+    "2 initial positions, 512 joint atoms each, chain placement and exchange pass",
+    "1024 joint atoms, uniform with spare tape, both conditional checks pass",
+]
+[BandBalance2752]
+note = "BandBalance2752.md"
+lines = [
+    "unscaled ticks 2530580843 additional whole ticks available 94319457",
+    "scaled joint 2624212334191/1048576000 margin under band cap 687966609/1048576000",
+]
+[BandSieve2752]
+note = "BandSieve2752.md"
+lines = [
+    "160 endpoints, 9704 bands, 91292378880888 additional millionths of a tick",
+    "total ticks rounded up 2621873222",
+]
+[RetainCost2752]
+note = "RetainCost2752.md"
+lines = [
+    "base states 17923932",
+    "terminal calls 11349556590028320",
+]
+[LargeSums2752]
+note = "LargeSums2752.md"
+lines = [
+    "Using published sweep, baseline, bracket and final rows",
+    "direct ticks 518498808 H1 millionths of a micro-unit 594094891",
+]
+[RetainReplay2752]
+note = "RetainReplay2752.md"
+commits = ["1ecf9bd5f05e00d09c48de9f48f07e205d7d12d0"]
+lines = [
+    "Slope and grouped panel checks passed",
+    "small allowance 65841676077 large remaining 1262444420259",
+]
+[BandGuardClosed2752]
+note = "BandGuardClosed2752.md"
+lines = ["7808 target and missing-mask checks passed"]
+
+[BandCover2752]
+note = "BandCover2752.md"
+lines = ["25 loads, 3 triples, 15360 center/exit checks, 512 terminal words passed"]
+[BandRebalance2752]
+note = "BandRebalance2752.md"
+lines = [
+    "safe F 1444.624425888 delta 381.996337441 after prefix 277.948337441 Fold tick margin 13237670",
+    "safe F 1394.359705924 delta 331.731617477 after prefix 227.683617477 Fold tick margin -39468709",
+]
+[d1_marker_pair_2752]
+note = "D1MarkerPair2752.md"
+lines = ["5927004 ef12e2d8be2fb26f88f7e06d921227d194f733670862798a211a2a463593251d"]
+
+[RetainInputs2752]
+note = "RetainDelta2752.md"
+args = ["moments"]
+line_count = 1
+
+[RetainLanes2752]
+note = "RetainDelta2752.md"
+missing = "NumPy and a writable export directory shared with the native RetainDelta2752 run"
+
+[RetainDirect2752]
+note = "RetainDelta2752.md"
+missing = "the generated menus and native lane arrays from the RetainDelta2752 export directory"
+
+[RetainSum2752]
+note = "RetainDelta2752.md"
+missing = "the lo, hi and small output files from the directed RetainDelta2752 runs and RetainDirect2752"
+
+[BandAffine2752]
+note = "BandAffine2752.md"
+line_count = 3
+sha256 = "162ea82d0f2937f93753f3f4eb06e93b851492565aab22747c714fa26f644845"
+[BandPacked2752]
+note = "BandPacked2752.md"
+lines = ["balance excess 231/250000000 low charge margin 400038996943/5209500000000"]
+
+[ReaderFirstPass2752]
+note = "ReaderFirstPass2752.md"
+lines = ["6 trees, 2 supplier sides, 6 sequences each passed"]
+
+[RetainObligations2752]
+note = "RetainObligations2752.md"
+lines = [
+    "D, T, F, packed room (before fee) 1072498194000 103713903664 1176212097664 218147608260",
+    "D, T, F, packed room (before fee) 1113229407783 105096406426 1218325814209 176033891715",
+]
+[RetainAudit2752]
+note = "RetainJoint2752.md"
+missing = "the full menus file generated by RetainInputs2752 for the RetainDelta2752 comparison"
+
+[RetainJoint2752]
+note = "RetainJoint2752.md"
+missing = "the directed hi output of the native RetainDelta2752 run"
+
+[d1_end_zeta_2752]
+note = "D1EndZeta2752.md"
+lines = ["marked word identities passed"]
+[d1_round_2752]
+note = "D1Round2752.md"
+lines = ["34425 class checks"]
+
+[WalkPort2752]
+note = "WalkPort2752.md"
+lines = ["q=6..28: 69 widths, 162 late pairs, 23 loads, 103713886858 billionths"]
+
+[BandPairs2752]
+note = "BandPort2752.md"
+missing = "the four affine parts generated by Uniform2754WorkerThreeInteriorCheap"
+
+[RetainJointPort2752]
+note = "RetainJointPort2752.md"
+lines = ["Dyadic and terminal tables checked, 26 direct and 23 Walk inputs"]
+
+[RetainJointTables2752]
+note = "Ledger2752.md"
+missing = "the directed hi output of the native RetainDelta2752 run"
+
+[RetainSource2752]
+note = "RetainSource2752.md"
+lines = ["26 direct, 69 width, 162 stage pairs (4050 storage comparisons)"]
+
+[Uniform2754WorkerThreeHighTerminal2752]
+note = "Uniform2754WorkerThreeHighTerminal2752.md"
+lines = ["Degree comparisons 174624", "Final rows 408 ticks 108970753 room 5991183"]
+
+[Uniform2754WorkerThreeSplitAudit2752]
+note = "Uniform2754WorkerThreeSplitAudit2752.md"
+lines = ["Interior pairs 75 old 2530580843 pooled affine 2224520771 saved 4904", "Conditional balances 4 late ticks 1198008721 M1 at cap 108096324908263/10419000000"]
+
+[d1_area_bands_2752]
+note = "D1AreaBands2752.md"
+line_count = 4
+sha256 = "35fbd2493d9cc402f41d5f001b7eb581c37c7d588e36666229a48fd3430f2316"
+
+[d1_wave_2752]
+note = "D1Wave2752.md"
+line_count = 1
+sha256 = "feb80b6c5c31de2963e6fdacaedcd88317004c25cded8538ba62cc3e0e7d8588"
+
+[RetainGrid2752]
+note = "RetainGrid2752.md"
+missing = "the --grid output stream of the native RetainGrouped2752 run"
+
+[RetainGrouped2752]
+note = "RetainGrouped2752.md"
+lines = ["single deletions by degree 59160", "packed products 429"]
+
+[d1_fields_2752]
+note = "D1Fields2752.md"
+lines = ["synthetic 1500 93000 25500"]
+
 [Uniform2752InteriorSlab]
 note = "Uniform2752InteriorFrozen.md"
 # With no plan argument the prototype checks the four examples in the note.
