@@ -42,8 +42,9 @@ theorem ask_unique_slot {Q V : Type} {i : Fin 4} (M : RootModel Q V i)
 
 /-- Invert the fixed completed-word query schedule where it is defined. -/
 def packetSlot {Q V : Type} {i : Fin 4} (M : RootModel Q V i)
-    (words : Fin M.T → Ans) (q : Q) : Option (Fin M.T) :=
-  if h : ∃ j, M.ask j words = some q then some (Classical.choose h) else none
+    (words : Fin M.T → Ans) (q : Q) : Option (Fin M.T) := by
+  classical
+  exact if h : ∃ j, M.ask j words = some q then some (Classical.choose h) else none
 
 theorem packetSlot_at {Q V : Type} {i : Fin 4} (M : RootModel Q V i)
     (words : Fin M.T → Ans) (j : Fin M.T) (q : Q)
