@@ -314,3 +314,28 @@ Measured source plan after writing the one-column modules:
 `Uniform2752RetainedFrontSieveFast` has 127/1,000 source entries and
 493,659/33,554,432 bytes (`python3 tools/build.py --source-size` on the
 working tree). These figures do not establish that any new column passes Lean.
+
+### One-column namespace repair
+
+Measured on the shared VM at `b38e5b1c9bb66e1b1c6fdfc94622ce3cbf97a87c`,
+job `20270102T155030-Codex-Cedar-front-col0` reused 92 modules,
+failed two, and peaked at 1,666 MiB. The direct error in
+`Uniform2752RetainedFrontUnivMenuCol0` is that `candidates` is not in
+scope. It is defined in `Uniform2752FrontBuckets`; the importing
+`Uniform2752RetainedFrontUniversalMenus` opens that namespace for its
+own file, which does not open it in a downstream column file. The
+subsequent `sorryAx` report is caused by that failed elaboration and
+is not a proof verdict.
+
+Approach: open only `Uniform2752FrontBuckets.candidates` in each of the
+21 independent column files. This resolves the same unqualified
+reference in both the `eval%` value and its kernel equality. Estimated
+edit size is one import-scope line per column, with no mathematical or
+theorem-statement change. A rerun of one column must pass before
+estimating the cost of all 21. The full front and consumers remain open.
+
+Measured after the selective opens with
+`python3 tools/build.py --source-size`: the column-zero closure has
+93/1,000 entries and 424,072/33,554,432 bytes; the full
+`RetainedFrontSieveFast` closure has 127 entries and 494,865 bytes.
+These are static source plans, not successful kernel checks.
