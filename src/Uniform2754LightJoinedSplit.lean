@@ -1,4 +1,4 @@
-import Uniform2754ChainRadiusProofJointShiftLightJoined
+import Uniform2754ChainRadiusProofJointShiftLightJoinedRows
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex Paired
