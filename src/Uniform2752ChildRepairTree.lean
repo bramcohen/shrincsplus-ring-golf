@@ -34,7 +34,7 @@ open ShrincsGolfCandidate.Match Finset BigOperators
 open scoped Classical
 
 def mkLine (a b c : ℕ) : Line := ⟨a, b, c⟩
-def mkRow (a b c : ℕ) : Row := ⟨a, b, c⟩
+def mkRow (a b c : ℕ) : PrefixRow := ⟨a, b, c⟩
 
 instance : Lean.ToExpr Line where
   toExpr
@@ -42,11 +42,11 @@ instance : Lean.ToExpr Line where
       Lean.mkApp3 (Lean.mkConst ``mkLine) (Lean.mkRawNatLit a) (Lean.mkRawNatLit b) (Lean.mkRawNatLit c)
   toTypeExpr := Lean.mkConst ``Line
 
-instance : Lean.ToExpr Row where
+instance : Lean.ToExpr PrefixRow where
   toExpr
     | ⟨a, b, c⟩ =>
       Lean.mkApp3 (Lean.mkConst ``mkRow) (Lean.mkRawNatLit a) (Lean.mkRawNatLit b) (Lean.mkRawNatLit c)
-  toTypeExpr := Lean.mkConst ``Row
+  toTypeExpr := Lean.mkConst ``PrefixRow
 
 def decB89 (s : String) : ℕ :=
   s.toList.foldl (fun a c => a * 89 + (let n := c.toNat; if n < 44 then n - 35 else if n < 92 then n - 37 else n - 38)) 0
@@ -70,13 +70,13 @@ def decLDGo (pa pb pc : ℕ) : List String → List Line
 def decLD (s : String) : List Line :=
   if s == "" then [] else decLDGo 0 0 0 (s.splitOn ",")
 
-def decRDGo (pa pb pc : ℕ) : List String → List Row
+def decRDGo (pa pb pc : ℕ) : List String → List PrefixRow
   | sa :: sb :: sc :: rest =>
       let a := unzig pa (decB89 sa); let b := unzig pb (decB89 sb); let c := unzig pc (decB89 sc)
       ⟨a, b, c⟩ :: decRDGo a b c rest
   | _ => []
 
-def decRD (s : String) : List Row :=
+def decRD (s : String) : List PrefixRow :=
   if s == "" then [] else decRDGo 0 0 0 (s.splitOn ",")
 
 noncomputable section
@@ -134,7 +134,7 @@ theorem classic {z : ℝ} {zn wt C n b : ℕ} {l r : Uniform2752.Trees.Shape} {A
 
 /-- With no lines, the rows check passes only for an empty row list and `n = p`
 (`n = 0` from `p = 0`): each row needs `ix < ls.length = 0`. -/
-theorem rowsOKd_nil_lines {S m extra n p y : ℕ} {d : ℕ → ℕ} {rs : List Row}
+theorem rowsOKd_nil_lines {S m extra n p y : ℕ} {d : ℕ → ℕ} {rs : List PrefixRow}
     (ok : rowsOKd S [] m d extra n p y rs = true) : rs = [] ∧ n = p := by
   cases rs with
   | nil => simp [rowsOKd] at ok; exact ⟨rfl, ok.symm⟩
@@ -155,7 +155,7 @@ lines `ls`, per-line overheads `ds` (`d i = ds.getD i 0`, each at least `h0`), r
 inductive Cert where
   | tip (n : ℕ) (A : List ℕ)
   | classic (b C n : ℕ) (vs : List ℕ) (l r : Cert)
-  | linear (m C n base extra h0 : ℕ) (ks : List ℕ) (ls : List Line) (ds : List ℕ) (rs : List Row)
+  | linear (m C n base extra h0 : ℕ) (ks : List ℕ) (ls : List Line) (ds : List ℕ) (rs : List PrefixRow)
       (l r : Cert)
 
 namespace Cert
