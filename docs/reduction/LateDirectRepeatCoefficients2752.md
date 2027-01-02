@@ -92,3 +92,42 @@ and the surviving source are still open.
 This is an equality of existing rates
 and operators with no change to the final
 bound or any additional byte claim.
+
+## Share normalized coefficients across degrees
+
+Packed.branchEq leaves a terminal denominator
+depending on b and k+e+l, independent of the
+ambient degree. Thus two normalized rate
+multisets at different degrees give the same
+coefficient vector when the deck, k, input
+bit and cutoff agree. Each degree still uses
+its own successor map and invoice. For the
+suffix blocks the cutoff 11−k is already
+independent of degree.
+
+Using the same earlier shaped families for
+all degrees 7 through 28 gives 294,256 fine
+states per suffix block before degree
+sharing. There are 112,578 distinct
+degree-key pairs, or 39,226 multiset keys
+after removing degree from the coefficient
+key. For each key, sum 4(k+d+1) over the
+admitted grades d, using the rate-list length
+and the cutoff. The grouped position count
+drops from 26,819,080 per suffix operator
+across separate degree checks to 9,259,832
+across shared keys. This counts potential
+coefficients before zero pruning and does
+not count the work to construct each entry.
+
+One execution order processes the same
+block across multiple degrees. Form one
+vector per key, check the corresponding
+rows of all degrees using their own
+successor pages, then discard the vector.
+Batching fewer degrees holds fewer adjacent
+pages at the cost of additional vector
+generation. Reuse between repeated blocks
+requires its own cache lifetime. No grouped
+dot product can be skipped merely because
+the coefficients were produced together.
