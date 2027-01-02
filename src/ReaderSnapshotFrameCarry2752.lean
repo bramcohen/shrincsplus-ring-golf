@@ -870,7 +870,7 @@ theorem fitted_entry_success_of_matched (a : Adversary SignerLog.sub.sizes) (Q :
     (record : paidHit p l
       (tau (bank a Q) (layerNumber l).val (treeNumber x.p l) (shift a Q seed u.posteriorOrdinary))
       c r b)
-    (matches : Cylinders.matchesBlock r (fun j => shift a Q seed u.posteriorOrdinary j.val)) :
+    (matchedBlock : Cylinders.matchesBlock r (fun j => shift a Q seed u.posteriorOrdinary j.val)) :
     (treeRun x.h before l).1.pc = successPC l ∧
     ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
       readTarget (treeRun x.h before l).1 = (b i).val % newCT (layerNumber l).val := by
@@ -884,7 +884,7 @@ theorem fitted_entry_success_of_matched (a : Adversary SignerLog.sub.sizes) (Q :
   intro j value reply
   obtain ⟨q,paid⟩ := record.reply_paidRow reply
   exact (direct _ (paidRow_direct paid)).trans
-    ((shift_paidCell_eq_reference a Q u seed j).symm.trans (matches j value reply))
+    ((shift_paidCell_eq_reference a Q u seed j).symm.trans (matchedBlock j value reply))
 
 theorem fitted_entry_record_of_noMiss (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
