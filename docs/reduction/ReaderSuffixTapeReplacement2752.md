@@ -79,6 +79,40 @@ channel's enlarged history the same equality follows from
 new word when the desk observation is the atom
 `paidAtom Q xs pre` of the updated copy. This proves the
 fallback equality for that atom including the four reserved
-launches. The application to the concrete reader still needs to
-identify its selected observation with that atom and prove the
-cross-copy consistency predicates.
+launches.
+
+## Identify the matched copy observation
+
+Take the concrete `P = S.P` and the pair grid index `i` with
+`hu : S.B.usable i.1`. Define the following data, using the same
+`fresh'` and `same'` as `S`.
+
+```text
+z := (P.link (Q - 6)).symm ⟨i.1, hu⟩
+t := z.1
+y := freshAtMember F T a D Q R' fresh' same' t
+pre := (stripPrefix T a D Q R' t.val).2
+suf := z.2.2.2
+```
+
+Reduction gives `t.val = (P.flatten (Q - 6) i.1).1.1`.
+The definitions of `gridRow`, `gridPrefix` and `gridSuffix`
+therefore reduce to the stripped member, `pre` and `suf`.
+For `H := S.obsHead_fresh`, apply `freshAtMember_head` to
+identify `H y` with `S.obsHead (gridRow … i.1)`. Unfolding
+`gridObs` then gives the tuple
+`((H y).1, (H y).2, joinTape Q pre suf)`. This is the
+`paidAtom` for the matched copy built from `(t, suf)` in
+`Uniform2752NonceMatchedCopies` at 67952c9964. The same
+calculation applies after replacing the suffix coordinate.
+
+For tags use `liftedPerm2752_row` under `S.tagRow_fresh`.
+Unfolding `tagRow_of_perm` gives
+`gridTag … S.tagRow i = S.tagRow_fresh y`. An observed equation
+`gridTag … S.tagRow i = some b` therefore identifies the tag with
+`b` in the freshly matched row. A global matched copy labeling must
+agree with `S.tagRow_fresh` on those present rows.
+
+These identities supply the argument to `Panel.suffix` and the
+visible tag in the read test. The installed signer digest equality
+and cross-copy consistency predicates remain separate inputs.
