@@ -135,6 +135,20 @@ def slot (s : Setup) (n : Nat) (w : Occupancy) (cached : Bank) (l i : Nat) :=
 def part (s : Setup) (n : Nat) (w : Occupancy) (cached : Bank) (l : Nat) :=
   (List.range (s.q-l+1)).all (slot s n w cached l)
 
+theorem allChunk {p : Nat → Bool} {x y : List Nat}
+    (a : x.all p = true) (b : y.all p = true) :
+    (x ++ y).all p = true := by
+  simp only [List.all_append, a, b, Bool.and_self]
+
+theorem mapChunk {f : Nat → Nat} {x y z : List Nat}
+    (a : x.map f = z.take x.length)
+    (b : y.map f = z.drop x.length) :
+    (x ++ y).map f = z := by
+  rw [List.map_append, a, b, List.take_append_drop]
+
+#print axioms allChunk
+#print axioms mapChunk
+
 theorem advance {s : Setup} {n : Nat} {w : Occupancy} {debt : Nat → Nat} {cached : Bank}
     (h : Saved s n w debt) (hq : 9 ≤ s.q)
     (ok : (List.range (s.q+1)).all (part s n w cached) = true) :
