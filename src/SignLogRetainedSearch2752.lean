@@ -30,15 +30,9 @@ theorem Launch.ownerSelected (launch : Launch x d w) (paid : PaidKept x)
       CapIssue.SelectedAt x.entry x.h x.m (CapIssue.packetKey x.h x.roots) x.n i := by
   obtain ⟨z,a,b,f,rows⟩ := firstSeeksWithRows launch ready
   have tail := Live.pairedSeeksHit f rows launch (startupBanksOfPaid x).2
-  obtain ⟨i,left,il⟩ := f.left
-  obtain ⟨j,path,jl⟩ := f.permittedRun
-  have room : 33688580 ≤ CYCLE_LIMIT := by decide
-  have both := goodTrans x.h ownerStop (.leaf x.p) _ _ _ _ _ f.jump path
-  have pair : pairBudgetFor (Live.SuccessAt x a b) x.h x.p z (model x y) 700000000 CYCLE_LIMIT :=
-    tail.prepend left f.lower f.counts f.kept both (by omega) (by omega)
-  obtain ⟨m,v,n,r,real,right,alt⟩ := pair
+  obtain ⟨m,v,n,r,real,right,alt⟩ := f.prependBudget tail
   rcases alt with ⟨success,_,_,_⟩ | ⟨k,l,_,cut,_,_,_,_,_,bound⟩
-  · exact ⟨m,CapIssue.arrived_of_prefix (f.pre.trans real),success.2.selected f launch ready paid⟩
+  · exact ⟨m,CapIssue.arrived_of_prefix (f.pre.trans real.1),success.2.selected f launch ready paid⟩
   · obtain ⟨endState,stop,_,pc,_,_,_⟩ := ownerCut x.h v l cut
     have last : Issue.Endpoint image ownerStop endState := .inl (.inl pc)
     have got := Issue.owner_issue (h := x.h) (v := x.v) (r := x.r) (a := x.a)

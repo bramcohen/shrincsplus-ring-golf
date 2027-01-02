@@ -32,16 +32,16 @@ theorem OfferAgreement.step {P : MachineState → Prop} {l : Tree} {s u : Machin
   have kept : Retained.Kept s t :=
     .of_frame (fun q hq => fr.high q ((by decide : 0x800000 ≤ 0x830000).trans hq.1))
   rcases agree.paired first second with ⟨cut,cut'⟩ | ⟨done,done',hit | resume⟩
-  · exact ⟨t,v,i,j,path.1,other,.inr ⟨49,49,cut,cut',sp,fr.lower,fr.counts,kept,
+  · exact ⟨t,v,i,j,path,other,.inr ⟨49,49,cut,cut',sp,fr.lower,fr.counts,kept,
       by omega,by omega⟩⟩
   · obtain ⟨a,b⟩ := select t v done done' hit.1 hit.2
-    exact ⟨t,v,i,j,path.1,other,.inl ⟨a,b,by omega,by omega⟩⟩
+    exact ⟨t,v,i,j,path,other,.inl ⟨a,b,by omega,by omega⟩⟩
   · obtain ⟨back,back',zero⟩ := resume
     obtain ⟨cost,dec,lim⟩ := creditResume left done zero small li cheap
     have cost' := (creditResume right done' ((agree.statusEq h).trans zero) small' rj cheap').1
     obtain ⟨number,pads⟩ := agree.after done done'
     have tail := again t v done done' back back' dec lim number pads
-    exact tail.prepend path.1 fr.lower fr.counts kept other (by omega) (by omega)
+    exact tail.prepend path fr.lower fr.counts kept other (by omega) (by omega)
 
 #print axioms OfferAgreement.step
 end Alias29.U2752.LogCap.OwnerPass

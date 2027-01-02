@@ -35,7 +35,7 @@ theorem heapMiss {P : MachineState → Prop} (h : Hash) (p : Place) (left : Miss
   obtain ⟨u,dry,back,sp,mem⟩ := left.dry h
   obtain ⟨v,path,other,_,_⟩ := right.dry h
   have f : HeapOnly s u := fun q _ => congrFun mem q
-  exact ⟨u,v,3,3,dry.1,⟨path.1,[],path.2,by simp⟩,
+  exact ⟨u,v,3,3,⟨dry.1,[],dry.2,by simp⟩,⟨path.1,[],path.2,by simp⟩,
     .inr ⟨49,49,retryOfBack back,retryOfBack other,sp,f.stable.region.lower,
       f.stable.quiet.tables,f.stable.kept,ml,mr⟩⟩
 

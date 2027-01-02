@@ -70,7 +70,7 @@ theorem ReturnedOffer.pairedHit {x : Paid} {v t : MachineState}
   obtain ⟨_,start,_⟩ := f.left
   obtain ⟨m,j,_,_,real,right,alt⟩ := Live.pairedSeeksHit f rows launch (startupBanksOfPaid x).2
   rcases alt with ⟨success,typedRight,_,budget⟩ | ⟨k,_,retry,_⟩
-  · have pathTo := (f.pre.trans start).trans real
+  · have pathTo := (f.pre.trans start).trans real.1
     obtain ⟨e,_,tail,_,last,_⟩ := packed x.h m success.1
     have eq := sameOwnerEnd full endpoint (pathTo.trans tail) last
     subst e
@@ -79,12 +79,12 @@ theorem ReturnedOffer.pairedHit {x : Paid} {v t : MachineState}
     have modelPath := goodTrans x.h ownerStop (.leaf x.p) _ _ _ _ _ initial right
     exact ⟨a,b,m,j,success.2,⟨typedRight,_,modelPath,by
       have room : 33688580 ≤ CYCLE_LIMIT := by decide
-      omega⟩,⟨_,real⟩,join cut.facts.1 (arrived_of_prefix pathTo),
+      omega⟩,⟨_,real.1⟩,join cut.facts.1 (arrived_of_prefix pathTo),
       success.1,(typedUnique pathTo ((front.pre.trans pre).trans post) success.1 typed).1,
       endState,_,_,endpoint,tail,pack⟩
   · obtain ⟨stop,tail,_,pc,_⟩ := ownerCut x.h m k retry
     have last : Endpoint image ownerStop stop := .inl (.inl pc)
-    have eq := sameOwnerEnd full endpoint (((f.pre.trans start).trans real).trans tail) last
+    have eq := sameOwnerEnd full endpoint (((f.pre.trans start).trans real.1).trans tail) last
     rw [eq,log_not_issued stop pc] at yes
     contradiction
 

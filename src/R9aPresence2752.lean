@@ -43,7 +43,7 @@ theorem Starting.present (start : Starting x u w)
     simp only [eq,yes,if_true,Option.isSome_some]
   · obtain ⟨n,pre,lim⟩ := start.run.left
     obtain ⟨t,last,_,pc,_,_,_⟩ := ownerCut x.h l k cut
-    have eq := (Issue.owner_result (pre.trans (left.trans last)) (.inl (.inl pc)) (by omega)).1
+    have eq := (Issue.owner_result (pre.trans (left.1.trans last)) (.inl (.inl pc)) (by omega)).1
     unfold owner at first
     rw [evalWithAnswerFn_bind,evalWithAnswerFn_pure] at first
     change (if issued (haltRun x.h (ownerStart x.v x.sa x.a x.p x.y)).1
