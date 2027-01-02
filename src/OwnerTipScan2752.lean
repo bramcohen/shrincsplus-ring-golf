@@ -11,7 +11,7 @@ set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 750000
 
-variable {s t : MachineState} {p lo hi : Word} {a b n : Nat}
+variable {im : Image} {s t : MachineState} {p lo hi : Word} {a b n : Nat}
 
 def Same (m : Word → Word) (a : Nat) (lo hi : Word) :=
   m (w a) = lo ∧ m (w (a+8)) = hi
@@ -42,10 +42,10 @@ theorem mark_congr (e : t.mem = s.mem) (b : Nat) (m : Option Nat) :
   cases m <;> simp only [mark,store,MachineState.setWord32,MachineState.setMem,
     MachineState.getMem,e]
 
-private theorem test (hc : CodeAt image p code) (pc : s.pc = atPC p 10)
+private theorem test (hc : CodeAt im p code) (pc : s.pc = atPC p 10)
     (ptr : s.getReg .x9 = w a) (stop : s.getReg .x8 = w (a+32*n))
     (ok : a+32*n+32 ≤ 2^24) :
-    Steps image s 1 1 (s.setPC (if n = 0 then atPC p 21 else atPC p 11)) := by
+    Steps im s 1 1 (s.setPC (if n = 0 then atPC p 21 else atPC p 11)) := by
   refine single hc 10 (inst := .BEQ .x9 .x8 44) pc ?_ rfl rfl
   have eq : s.getReg .x9 = s.getReg .x8 ↔ n = 0 := by
     rw [ptr,stop,← BitVec.toNat_inj,bv_ofNat_toNat_of_lt (by omega),
@@ -68,15 +68,15 @@ private theorem loadWord (s : MachineState) {k : Nat} (off : BitVec 12)
     Micro.exec,ptr,delta,bv_ofNat_add,LoadKind.width,if_pos valid]
   rfl
 
-private theorem lowTest (hc : CodeAt image p code) (pc : s.pc = atPC p 11)
+private theorem lowTest (hc : CodeAt im p code) (pc : s.pc = atPC p 11)
     (ptr : s.getReg .x9 = w a) (al : a%8 = 0) (ok : a+32 ≤ 2^24)
     (l : s.getReg .x15 = lo) :
-    ∃ t, Steps image s 2 2 t ∧ t.pc = (if s.getMem (w a) = lo then atPC p 13 else atPC p 19) ∧
+    ∃ t, Steps im s 2 2 t ∧ t.pc = (if s.getMem (w a) = lo then atPC p 13 else atPC p 19) ∧
       RegsPreserved [.x18] s t ∧ t.mem = s.mem := by
   have load := nextPC hc 11 pc
     (loadWord s (k := 0) 0 ptr rfl al (by omega)) rfl rfl
   let u := (s.setReg .x18 (s.getMem (w a))).setPC (atPC p 12)
-  have branch : Steps image u 1 1
+  have branch : Steps im u 1 1
       (u.setPC (if s.getMem (w a) = lo then atPC p 13 else atPC p 19)) := by
     refine single hc 12 (inst := .BNE .x18 .x15 28) rfl ?_ rfl rfl
     rw [classify_sound (m := .branch .ne .x18 .x15 28) rfl, Micro.exec, CmpOp.eval,
@@ -88,15 +88,15 @@ private theorem lowTest (hc : CodeAt image p code) (pc : s.pc = atPC p 11)
   intro i h
   cases i <;> first | exact absurd (by decide) h | rfl
 
-private theorem highTest (hc : CodeAt image p code) (pc : s.pc = atPC p 13)
+private theorem highTest (hc : CodeAt im p code) (pc : s.pc = atPC p 13)
     (ptr : s.getReg .x9 = w a) (al : a%8 = 0) (ok : a+32 ≤ 2^24)
     (h : s.getReg .x16 = hi) :
-    ∃ t, Steps image s 2 2 t ∧ t.pc = (if s.getMem (w (a+8)) = hi then atPC p 15 else atPC p 19) ∧
+    ∃ t, Steps im s 2 2 t ∧ t.pc = (if s.getMem (w (a+8)) = hi then atPC p 15 else atPC p 19) ∧
       RegsPreserved [.x18] s t ∧ t.mem = s.mem := by
   have load := nextPC hc 13 pc
     (loadWord s (k := 8) 8 ptr rfl (by omega) (by omega)) rfl rfl
   let u := (s.setReg .x18 (s.getMem (w (a+8)))).setPC (atPC p 14)
-  have branch : Steps image u 1 1
+  have branch : Steps im u 1 1
       (u.setPC (if s.getMem (w (a+8)) = hi then atPC p 15 else atPC p 19)) := by
     refine single hc 14 (inst := .BNE .x18 .x16 20) rfl ?_ rfl rfl
     rw [classify_sound (m := .branch .ne .x18 .x16 20) rfl, Micro.exec, CmpOp.eval,
@@ -108,12 +108,12 @@ private theorem highTest (hc : CodeAt image p code) (pc : s.pc = atPC p 13)
   intro i hr
   cases i <;> first | exact absurd (by decide) hr | rfl
 
-private theorem probe (hc : CodeAt image p code) (pc : s.pc = atPC p 10)
+private theorem probe (hc : CodeAt im p code) (pc : s.pc = atPC p 10)
     (ptr : s.getReg .x9 = w a) (stop : s.getReg .x8 = w (a+32*(n+1)))
     (al : a%8 = 0) (ok : a+32*(n+1)+32 ≤ 2^24)
     (l : s.getReg .x15 = lo) (h : s.getReg .x16 = hi) :
     let k := probeCost s.mem a lo
-    ∃ t, Steps image s k k t ∧ t.pc = (if Same s.mem a lo hi then atPC p 15 else atPC p 19) ∧
+    ∃ t, Steps im s k k t ∧ t.pc = (if Same s.mem a lo hi then atPC p 15 else atPC p 19) ∧
       RegsPreserved [.x18] s t ∧ t.mem = s.mem := by
   have start := test hc pc ptr stop ok
   obtain ⟨t, low, jump, regs, mem⟩ :=
@@ -134,10 +134,10 @@ private theorem probe (hc : CodeAt image p code) (pc : s.pc = atPC p 10)
   · rw [if_neg eq] at jump ⊢
     exact ⟨t,start.trans low,jump.trans (if_neg (fun yes => eq yes.1)).symm,kept,mem⟩
 
-private theorem hit (hc : CodeAt image p code) (pc : s.pc = atPC p 15)
+private theorem hit (hc : CodeAt im p code) (pc : s.pc = atPC p 15)
     (old : s.getReg .x9 = w a) (dst : s.getReg .x8 = w b)
     (ha : Valid (a+28)) (hb : Valid (b+28)) :
-    ∃ t, Steps image s 4 4 t ∧ t.pc = atPC p 21 ∧ RegsPreserved [.x26] s t ∧
+    ∃ t, Steps im s 4 4 t ∧ t.pc = atPC p 21 ∧ RegsPreserved [.x26] s t ∧
       t.getReg .x26 = 1 ∧ t.mem = (mark s b (some a)).mem := by
   have one := nextPC hc 15 (inst := .ADDI .x26 .x0 1)
     (t := s.setReg .x26 1) pc rfl rfl rfl
@@ -146,7 +146,7 @@ private theorem hit (hc : CodeAt image p code) (pc : s.pc = atPC p 15)
   let v := (store u (a+28) 1).setPC (atPC p 17)
   have last := nextPC hc 17 (s := v) rfl (save v .x8 .x26 28 dst (k := 28) rfl hb) rfl rfl
   let y := (store v (b+28) 1).setPC (atPC p 18)
-  have jump : Steps image y 1 1 (y.setPC (atPC p 21)) := by
+  have jump : Steps im y 1 1 (y.setPC (atPC p 21)) := by
     refine single hc 18 (inst := .JAL .x0 12) rfl ?_ rfl rfl
     change some (y.setPC (atPC p 18 + signExtend21 12)) = _
     unfold atPC; rw [BitVec.add_assoc]; rfl
@@ -154,16 +154,16 @@ private theorem hit (hc : CodeAt image p code) (pc : s.pc = atPC p 15)
   intro r hr
   cases r <;> first | exact absurd (by decide) hr | rfl
 
-private theorem skip (hc : CodeAt image p code) (pc : s.pc = atPC p 19)
+private theorem skip (hc : CodeAt im p code) (pc : s.pc = atPC p 19)
     (ptr : s.getReg .x9 = w a) :
-    ∃ t, Steps image s 2 2 t ∧ t.pc = atPC p 10 ∧ RegsPreserved [.x9] s t ∧
+    ∃ t, Steps im s 2 2 t ∧ t.pc = atPC p 10 ∧ RegsPreserved [.x9] s t ∧
       t.getReg .x9 = w (a+32) ∧ t.mem = s.mem := by
   have move := nextPC hc 19 (inst := .ADDI .x9 .x9 32)
     (t := s.setReg .x9 (w (a+32))) pc (by
       rw [classify_sound (m := .alu .x9 .add (.reg .x9) (.imm (w 32))) rfl, Micro.exec,
         Src.eval, Src.eval, BinOp.eval,ptr,bv_ofNat_add]) rfl rfl
   let u := (s.setReg .x9 (w (a+32))).setPC (atPC p 20)
-  have back : Steps image u 1 1 (u.setPC (atPC p 10)) := by
+  have back : Steps im u 1 1 (u.setPC (atPC p 10)) := by
     refine single hc 20 (inst := .JAL .x0 (-40)) rfl ?_ rfl rfl
     change some (u.setPC (atPC p 20 + signExtend21 (-40))) = _
     unfold atPC; rw [BitVec.add_assoc]; rfl
@@ -175,12 +175,12 @@ def flag (s : MachineState) : Option Nat → Word
   | none => s.getReg .x26
   | some _ => 1
 
-theorem scan (hc : CodeAt image p code) (pc : s.pc = atPC p 10)
+theorem scan (hc : CodeAt im p code) (pc : s.pc = atPC p 10)
     (ptr : s.getReg .x9 = w a) (stop : s.getReg .x8 = w (a+32*n))
     (al : a%8 = 0) (ok : a+32*n+32 ≤ 2^24)
     (l : s.getReg .x15 = lo) (h : s.getReg .x16 = hi) :
     let r := search s.mem lo hi a n
-    ∃ t, Steps image s r.cost r.cost t ∧ t.pc = atPC p 21 ∧
+    ∃ t, Steps im s r.cost r.cost t ∧ t.pc = atPC p 21 ∧
       RegsPreserved [.x9,.x18,.x26] s t ∧ t.getReg .x26 = flag s r.found ∧
       t.mem = (mark s (a+32*n) r.found).mem := by
   induction n generalizing a s with

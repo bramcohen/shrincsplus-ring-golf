@@ -64,6 +64,16 @@ Here is why there are no further debits.
   query. Even a non-power-of-two modulus would only change the
   arithmetic. The HT calls before the owner entry have separate
   charges.
+* On the failure-log image,
+  [OwnerDraw.around](../../src/SignLogOwnerTip2752.lean) gives the
+  same ordered queries and block budget as the menu trace. At each
+  of the three heights the call takes seven ordinary steps. On
+  return, labeling the new tip, checking n older entries for a
+  twin and advancing END take at most 7n + 9 more. The stores
+  preserve memory below the frame. For frames at 0x101000 or
+  above, this includes the failure log. The menu trace and its return
+  convention are hypotheses.
+
 * [OfferReady.dispatch](../../src/SignOwnerOfferRoute.lean) and
   [issued_bounded](../../src/SignOwnerOfferRun.lean) debit one
   exactly on issuance, including refused draws, a veto, and the

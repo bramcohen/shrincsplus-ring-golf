@@ -5865,6 +5865,7 @@ globs = [
   "SignLogOwnerStored2752",
   "SignLogOwnerTableStep2752",
   "SignLogOwnerTerminal2752",
+  "SignLogOwnerTip2752",
   "SignLogOwnerTransport2752",
   "SignLogOwnerTraversal2752",
   "SignLogOwnerTreeStart2752",

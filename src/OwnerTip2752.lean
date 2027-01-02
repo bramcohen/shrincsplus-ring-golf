@@ -11,7 +11,7 @@ set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 750000
 
-variable {s t : MachineState} {p : Word} {a b f n k v : Nat}
+variable {im : Image} {s t : MachineState} {p : Word} {a b f n k v : Nat}
 
 theorem small (h : n ≤ 2^24) : (w n).toNat = n :=
   bv_ofNat_toNat_of_lt (by omega)
@@ -43,9 +43,9 @@ def byte (s : MachineState) := (s.getReg .x15 &&& 255#64).toNat
 
 def label (s : MachineState) (b : Nat) := store (store s (b+24) (byte s)) (b+28) 0
 
-private theorem init (hc : CodeAt image p code) (pc : s.pc = atPC p 7)
+private theorem init (hc : CodeAt im p code) (pc : s.pc = atPC p 7)
     (ptr : s.getReg .x8 = w b) (al : b%8 = 0) (ok : b+32 ≤ 2^24) :
-    ∃ t, Steps image s 3 3 t ∧ t.pc = atPC p 10 ∧
+    ∃ t, Steps im s 3 3 t ∧ t.pc = atPC p 10 ∧
       RegsPreserved [.x18] s t ∧ t.mem = (label s b).mem := by
   have mask := nextPC hc 7 (inst := .ANDI .x18 .x15 255)
     (t := s.setReg .x18 (s.getReg .x15 &&& 255#64)) pc rfl rfl rfl
@@ -67,10 +67,10 @@ def dispatch (s : MachineState) (p : Word) :=
 
 def exitCost (s : MachineState) := if s.getReg .x7 = 0 then 3 else 4
 
-private theorem advance (hc : CodeAt image p code) (pc : s.pc = atPC p 21)
+private theorem advance (hc : CodeAt im p code) (pc : s.pc = atPC p 21)
     (ptr : s.getReg .x8 = w b) (frame : s.getReg .x4 = w f)
     (ok : Valid (f+4)) (room : b+32 ≤ 2^24) :
-    ∃ t, Steps image s (exitCost s) (exitCost s) t ∧ t.pc = dispatch s p ∧
+    ∃ t, Steps im s (exitCost s) (exitCost s) t ∧ t.pc = dispatch s p ∧
       RegsPreserved [.x8] s t ∧ t.getReg .x8 = w (b+32) ∧
       t.mem = (store s (f+4) (b+32)).mem := by
   have move := nextPC hc 21 (inst := .ADDI .x8 .x8 32)
@@ -81,7 +81,7 @@ private theorem advance (hc : CodeAt image p code) (pc : s.pc = atPC p 21)
   have put := nextPC hc 22 (s := u) rfl (save u .x4 .x8 4 frame (k := 4) rfl ok) rfl rfl
   rw [show u.getReg .x8 = w (b+32) from rfl,small room] at put
   let v := (store u (f+4) (b+32)).setPC (atPC p 23)
-  have branch : Steps image v 1 1 (v.setPC (if s.getReg .x7 = 0 then resumePC p else atPC p 24)) := by
+  have branch : Steps im v 1 1 (v.setPC (if s.getReg .x7 = 0 then resumePC p else atPC p 24)) := by
     refine single hc 23 (inst := .BEQ .x7 .x0 (-280)) rfl ?_ rfl rfl
     rw [classify_sound (m := .branch .eq .x7 .x0 (-280)) rfl, Micro.exec,CmpOp.eval,
       show v.pc = atPC p 23 from rfl, plus, if_congr beq_iff_eq rfl rfl,
@@ -99,7 +99,7 @@ private theorem advance (hc : CodeAt image p code) (pc : s.pc = atPC p 21)
   · next h =>
     rw [if_neg h] at branch
     let y := v.setPC (atPC p 24)
-    have jump : Steps image y 1 1 (y.setPC (seekPC p)) := by
+    have jump : Steps im y 1 1 (y.setPC (seekPC p)) := by
       refine single hc 24 (inst := .JAL .x0 (-356)) rfl ?_ rfl rfl
       change some (y.setPC (atPC p 24 + signExtend21 (-356))) = _
       unfold atPC seekPC; rw [BitVec.add_assoc,BitVec.sub_eq_add_neg]; rfl
@@ -159,8 +159,8 @@ private theorem older (s : MachineState) (al : a%8 = 0) (ok : a+32*n+32 ≤ 2^24
 
 /-- From the menu return through the updated END and the branch to resume
 or seek. The initial x26 is carried through if no match is found. -/
-theorem finish (hc : CodeAt image p code) (r : Returned s p f a n) :
-    ∃ t, Steps image s (cost s a n) (cost s a n) t ∧ Done s t p f a n := by
+theorem finish (hc : CodeAt im p code) (r : Returned s p f a n) :
+    ∃ t, Steps im s (cost s a n) (cost s a n) t ∧ Done s t p f a n := by
   have al := r.records
   have sep := r.apart
   have room := r.room
