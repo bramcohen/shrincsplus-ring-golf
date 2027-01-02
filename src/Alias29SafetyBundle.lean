@@ -19,14 +19,6 @@ structure SizeBundle (q : ℕ) : Prop where
   a : safeAt q 16 10
   b : safeAt q 32 10
   c : safeAt q 64 10
-theorem bundleOf {q : ℕ}
-    (h : safeAt q 16 1 ∧ safeAt q 16 2 ∧ safeAt q 16 3 ∧ safeAt q 16 4 ∧
-         safeAt q 16 5 ∧ safeAt q 16 6 ∧ safeAt q 16 7 ∧ safeAt q 16 8 ∧
-         safeAt q 16 9 ∧ safeAt q 16 10 ∧ safeAt q 32 10 ∧ safeAt q 64 10) :
-    SizeBundle q :=
-  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1,
-   h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.1,
-   h.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2⟩
 theorem bundleVerified {q u : ℕ} (h : SizeBundle q) (hu : Width u) : VerifiedSize u q := by
   intro j hl hh
   by_cases e : j=1
