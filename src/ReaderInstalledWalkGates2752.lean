@@ -125,6 +125,16 @@ def installedGridData :
   rs ω := ((SignedRow.installedDraw rows Q sites back).gate ω 0 0).rs
   us ω := ((SignedRow.installedDraw rows Q sites back).gate ω 0 0).us
 
+theorem installed_upper_low
+    (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
+    (q : Query) (mem : q ∈ ((installedGridData rows Q sites back).U ω).cells) :
+    q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 4 := by
+  change q ∈ (((SignedRow.installedDraw rows Q sites back).gate ω 0 0).U).cells at mem
+  rw [(SignedRow.gateFields rows Q sites back ω 0 0).2.2] at mem
+  exact Physical.upper_low _ _ q mem
+
+#print axioms installed_upper_low
+
 /-- Canonical table family `Tf` paired with `installedGridData` (`R.13.5.1`). -/
 def installedTf
     (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})

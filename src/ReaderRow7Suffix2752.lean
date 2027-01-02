@@ -4,9 +4,7 @@ import ReaderInstalledSuffixBill2752
 
 Transcribes the row-7 priced-desk reduction (`docs/reduction/ReaderDeskCases2752.md` #602,
 `docs/reduction/ReaderSuffixBillAudit2752.md` §3.1) into `PhysicalTag.covers` and
-`ReaderInstalledSuffixBill2752.remainingReaderHypotheses_of_winner`, discharging all four
-`R.13.3` suffix obligations (`h_usable_tag`, `h_η_off`, `h_suffix_fee`, `h_suffix_hit`)
-while preserving `LiveFees.installedFee` and `LiveFees.installed_budget` unchanged:
+`ReaderInstalledSuffixBill2752.remainingReaderHypotheses_of_winner`, reducing the suffix fee and hit obligations to a step count and visible marking:
 
 1. `liveKind_fee_le_floorQ` & `rowFee_r6Row_le_card_floorQ`: every classified `LiveKind`
    step has `(actionTable2752 k.row).k = 1` and `(actionTable2752 k.row).fee ≤ floorQ`, so
@@ -15,9 +13,7 @@ while preserving `LiveFees.installedFee` and `LiveFees.installed_budget` unchang
    every suffix step has `usesAt ≤ 1` (`usesAt - 1 = 0`, discharging `link`/`saved`/`once`
    via `Fin.elim0`), `rateSum ≥ |row7FeeSet| * floorQ`, and row-7 capacity
    `|L es r| ≤ 2^256 * physicalCap 7` plus visible-key membership discharges `s.marked g u`.
-3. `usable_tag_of_fresh_some` & `η_off_of_usable`: discharge `h_usable_tag` and `h_η_off`
-   from `∀ e, V.fresh' e = true → (V.tagRow_fresh e).isSome` and `¬ V.B.usable → ¬ η_ev`.
-4. `remainingReaderHypotheses_of_row7_winner`: assembles `RemainingReaderHypotheses` from
+3. `remainingReaderHypotheses_of_row7_winner`: assembles `RemainingReaderHypotheses` from
    the reduced step-count and visible-mark obligations.
 -/
 
@@ -87,13 +83,13 @@ theorem row11_ticks_eq_zero : (actionTable2752 11).k = 0 := by decide +kernel
 
 /-- The set of suffix indices classified into a charged `LiveKind` by `r6Kind`. -/
 def r6ActiveSet {Ω V : Type} [Fintype Ω] {Q : ℕ} {D : Finset Query}
-    (B : Draw Ω Empty V (Q - 6) D) (GD : GridData B) (ω : {ω : Ω // B.usable ω}) :
+    (B : Draw Ω Empty V (Q - 6) D) (GD : GridData images2752.sizes Empty V {ω : Ω // B.usable ω}) (ω : {ω : Ω // B.usable ω}) :
     Finset ℕ :=
   (Finset.range (Q - 6)).filter (fun n => (LiveFees.r6Kind B GD ω n).isSome)
 
 /-- `rowFee (r6Row B GD ω) (Q - 6) ≤ |r6ActiveSet B GD ω| * floorQ`. Unconditional. -/
 theorem rowFee_r6Row_le_card_floorQ {Ω V : Type} [Fintype Ω] {Q : ℕ} {D : Finset Query}
-    (B : Draw Ω Empty V (Q - 6) D) (GD : GridData B) (ω : {ω : Ω // B.usable ω}) :
+    (B : Draw Ω Empty V (Q - 6) D) (GD : GridData images2752.sizes Empty V {ω : Ω // B.usable ω}) (ω : {ω : Ω // B.usable ω}) :
     rowFee (LiveFees.r6Row B GD ω) (Q - 6) ≤
       ((r6ActiveSet B GD ω).card : ℚ) * floorQ := by
   unfold rowFee r6ActiveSet
@@ -121,6 +117,19 @@ def isRow7FeeSnap {sz : Sizes} {K : Type} : Snapshot sz K → Prop
   | some ((.ask r _, es), _) =>
       (frame r).isSome = false ∧ (r = padding ∨ (cached r es).isSome = false)
   | _ => False
+
+theorem isRow7FeeSnap_iff_chargedSnap {sz : Sizes} {K : Type} (s : Snapshot sz K) :
+    isRow7FeeSnap s ↔ LiveFees.chargedSnap s := by
+  rcases s with _ | ⟨⟨node, es⟩, rel⟩
+  · rfl
+  cases node with
+  | done _ => rfl
+  | sign _ _ => rfl
+  | ask q _ =>
+    cases hf : frame q <;> cases hc : cached q es <;>
+      simp [isRow7FeeSnap, LiveFees.chargedSnap, hf, hc]
+
+#print axioms isRow7FeeSnap_iff_chargedSnap
 
 /-- A `Snapshot` invokes the desk's free row-7 bid iff it is an unframed non-padding
 uncached non-`Form` `ask r`. -/
@@ -312,7 +321,7 @@ theorem usable_tag_of_fresh_some
     (h_fresh_some : ∀ e, S.fresh' e = true → (S.tagRow_fresh e).isSome = true)
     (i : ReaderCharge.PairGrid (S.P.space (Q - 6))) :
     letI : Nonempty (Fin S.dk.N) := S.neFin
-    gridTag _ _ a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i = none → ¬ S.B.usable i.1 := by
+    gridTag _ a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i = none → ¬ S.B.usable i.1 := by
   letI : Nonempty (Fin S.dk.N) := S.neFin
   intro hnone hu
   have hspec := (matchedPerm2752_spec (ConcretePopulationSpec.F a Q input)
@@ -353,7 +362,7 @@ theorem η_off_of_usable
     (h_η_usable : ∀ ω a' s', ¬ S.B.usable ω → ¬ η_ev ω a' s')
     (i : ReaderCharge.PairGrid (S.P.space (Q - 6))) :
     letI : Nonempty (Fin S.dk.N) := S.neFin
-    gridTag _ _ a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i = none →
+    gridTag _ a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i = none →
       ¬ η_ev i.1 i.2.1 i.2.2 :=
   fun hnone => h_η_usable i.1 i.2.1 i.2.2 (usable_tag_of_fresh_some S h_fresh_some i hnone)
 
@@ -361,8 +370,7 @@ theorem η_off_of_usable
 
 /-- Discharges all four `R.13.3` suffix obligations (`h_usable_tag`, `h_η_off`,
 `h_suffix_fee`, `h_suffix_hit`) in `remainingReaderHypotheses_of_winner` from a uniform
-row-7 priced desk (`hbid`, `hcap`), non-`none` fresh tags (`h_fresh_some`), usable-gated
-`η_ev` (`h_η_usable`), step-count dominance (`h_step_count`), and visible-key mark
+row-7 priced desk (`hbid`, `hcap`), step-count dominance (`h_step_count`), and visible-key mark
 coverage (`h_vis_mark`). -/
 def remainingReaderHypotheses_of_row7_winner
     {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
@@ -421,9 +429,6 @@ def remainingReaderHypotheses_of_row7_winner
       List (Entry images2752.sizes) → Query → Finset Answer)
     (hbid : ∀ b es r, (proj.desk b).bid es r = ⟨7, true, fun w => w ∈ L b es r⟩)
     (hcap : ∀ b es r, ((L b es r).card : ℚ) ≤ 2 ^ 256 * physicalCap 7)
-    (h_fresh_some : ∀ e, (S.winnerSpec f ordered).fresh' e = true →
-      ((S.winnerSpec f ordered).tagRow_fresh e).isSome = true)
-    (h_η_usable : ∀ ω a' s', ¬ (S.winnerSpec f ordered).B.usable ω → ¬ η_ev ω a' s')
     (h_step_count : ∀ b₀ b (i : ReaderCharge.PairGrid ((S.winnerSpec f ordered).P.space (Q - 6)))
         (hu : (S.winnerSpec f ordered).B.usable i.1),
       let V := S.winnerSpec f ordered
@@ -434,8 +439,8 @@ def remainingReaderHypotheses_of_row7_winner
       let F := ConcretePopulationSpec.F a Q input
       let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
       letI : Nonempty (Fin V.dk.N) := V.neFin
-      let u := gridObs _ _ a D Q (Fin V.dk.N) V.P V.obsHead i
-      gridTag _ _ a D Q (Fin V.dk.N) V.P V.tagRow i = some b →
+      let u := gridObs _ a D Q (Fin V.dk.N) V.P V.obsHead i
+      gridTag _ a D Q (Fin V.dk.N) V.P V.tagRow i = some b →
         (r6ActiveSet V.B GD ⟨i.1, hu⟩).card ≤
           (row7FeeSet (proj.panels D tg.T b) a g u).card)
     (h_vis_mark : ∀ b₀ b (i : ReaderCharge.PairGrid ((S.winnerSpec f ordered).P.space (Q - 6))),
@@ -446,8 +451,8 @@ def remainingReaderHypotheses_of_row7_winner
       let p := proj.panels D tg.T b
       let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
       letI : Nonempty (Fin V.dk.N) := V.neFin
-      let u := gridObs _ _ a D Q (Fin V.dk.N) V.P V.obsHead i
-      gridTag _ _ a D Q (Fin V.dk.N) V.P V.tagRow i = some b →
+      let u := gridObs _ a D Q (Fin V.dk.N) V.P V.obsHead i
+      gridTag _ a D Q (Fin V.dk.N) V.P V.tagRow i = some b →
         η_ev i.1 i.2.1 i.2.2 →
           signal g ((p.tag (machinePrograms images2752) a (Q - 2)).terminalCore g u) ∨
             ∃ j ∈ row7FreeSet p a g u,
@@ -492,8 +497,6 @@ def remainingReaderHypotheses_of_row7_winner
     RemainingReaderHypotheses a Q input sel proj (S.winnerSpec f ordered) :=
   remainingReaderHypotheses_of_winner (low := low) (hi := hi) S f ordered
     upper_basis h_upper_rows famD famM famA η_ev L_ev
-    (usable_tag_of_fresh_some (S.winnerSpec f ordered) h_fresh_some)
-    (η_off_of_usable (S.winnerSpec f ordered) η_ev h_fresh_some h_η_usable)
     (fun b₀ b i hu htag => by
       let V := S.winnerSpec f ordered
       letI := V.memberTab
@@ -503,7 +506,7 @@ def remainingReaderHypotheses_of_row7_winner
       let F := ConcretePopulationSpec.F a Q input
       let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
       letI : Nonempty (Fin V.dk.N) := V.neFin
-      let u := gridObs _ _ a D Q (Fin V.dk.N) V.P V.obsHead i
+      let u := gridObs _ a D Q (Fin V.dk.N) V.P V.obsHead i
       have hcov := (row7_covers proj L hbid hcap a (by omega : 4 ≤ Q - 2) b g u
         (η_ev i.1 i.2.1 i.2.2) (h_vis_mark b₀ b i htag)).2
       have hcnt : ((r6ActiveSet V.B GD ⟨i.1, hu⟩).card : ℚ) ≤
@@ -519,7 +522,7 @@ def remainingReaderHypotheses_of_row7_winner
       let F := ConcretePopulationSpec.F a Q input
       let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
       letI : Nonempty (Fin V.dk.N) := V.neFin
-      let u := gridObs _ _ a D Q (Fin V.dk.N) V.P V.obsHead i
+      let u := gridObs _ a D Q (Fin V.dk.N) V.P V.obsHead i
       exact (row7_covers proj L hbid hcap a (by omega : 4 ≤ Q - 2) b g u
         (η_ev i.1 i.2.1 i.2.2) (h_vis_mark b₀ b i htag)).1 hηi)
     h_machine UsE hUsE hL_off Nonterm PairEv hcovL hntL hpairL

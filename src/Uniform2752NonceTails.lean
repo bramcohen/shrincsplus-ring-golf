@@ -64,7 +64,10 @@ theorem preimageTail (X : ℕ → Z → ℕ) (k : ℕ) (hk : k ≤ 15)
       have r : rate (j+1) = 65/64 * rate j := by unfold rate; rw [pow_succ]; ring
       rw [r]
       exact mul_le_mul_of_nonneg_right (peelRate lo up) (Nat.cast_nonneg _)
-  apply expCount (fun z => rate 0 * X k z) (rate k) 4095 _ (loop k le_rfl 0 (by omega))
+  rw [← filter_congr_decidable univ (fun z => 2^20 < X k z)
+    (fun z => Classical.propDecidable (2^20 < X k z))]
+  apply expCount (fun z => rate 0 * X k z) (rate k) 4095
+    (fun z => 2^20 < X k z) (loop k le_rfl 0 (by omega))
   intro z hz
   have h : (2:ℝ)^20 ≤ X k z := by exact_mod_cast hz.le
   have r : rate 0 = 1/256 := by norm_num [rate]
@@ -74,7 +77,9 @@ theorem preimageTail (X : ℕ → Z → ℕ) (k : ℕ) (hk : k ≤ 15)
 theorem occupancyTail (X : Z → ℕ)
     (moment : (∑ z, exp (X z)) ≤ Fintype.card Z * exp 6) :
     ((univ.filter (fun z => 2048 < X z)).card : ℝ) ≤ (Fintype.card Z : ℝ) / 2^2042 := by
-  apply expCount (fun z => X z) 6 2042 _ moment
+  rw [← filter_congr_decidable univ (fun z => 2048 < X z)
+    (fun z => Classical.propDecidable (2048 < X z))]
+  apply expCount (fun z => X z) 6 2042 (fun z => 2048 < X z) moment
   intro z hz
   exact_mod_cast (show 6 + 2042 ≤ X z by omega)
 
