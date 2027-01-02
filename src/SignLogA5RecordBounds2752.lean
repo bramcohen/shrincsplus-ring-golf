@@ -6,9 +6,8 @@ namespace Alias29.U2752.LogHeap.Logical.Traverse
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Signer.Scan (HT3 Lower)
 open Signer.Scan.Attached (Layer lower)
-open Signer.Scan.Attached.Route (row depth HeadTrail LowerCall row_bound)
+open Signer.Scan.Attached.Route (row depth HeadTrail row_bound)
 open SignerLog.Scan.TargetStages.Retry.A5 (wireIndex)
 open LowerFrames (w count)
 open Uniform2752.Digest (Place)
@@ -18,15 +17,15 @@ set_option maxHeartbeats 2600000
 variable {l : Layer} {I : Inputs} {H G : Heap} {s t : MachineState} {j : ℕ}
 
 def RecordOK (l : Layer) (j : ℕ) (r : Rec) : Prop :=
-  HT3.value r.lo r.hi < 131 * 2^120 ∧
+  _root_.Alias29.U2752.Signer.Scan.HT3.value r.lo r.hi < 131 * 2^120 ∧
     (count l / 2 ≤ j → r.left.toNat < Wire.leafNonceR (wireIndex l) ∧
-      HT3.value r.lo r.hi < 131 * 2^HeadTrail.width (wireIndex l))
+      _root_.Alias29.U2752.Signer.Scan.HT3.value r.lo r.hi < 131 * 2^HeadTrail.width (wireIndex l))
 
 def RecordsOK (l : Layer) (H : Heap) : Prop :=
   ∀ j, ∀ r ∈ (H.frame j).recs, RecordOK l j r
 
 theorem packed_bound (a x y : Word) (d : ℕ) (hd : d = 55 ∨ d = 56) :
-    HT3.value a ((rv64_remu y 131 <<< d) ||| ((x <<< (64-d)) >>> (64-d))) <
+    _root_.Alias29.U2752.Signer.Scan.HT3.value a ((rv64_remu y 131 <<< d) ||| ((x <<< (64-d)) >>> (64-d))) <
       131 * 2^(64+d) := by
   have md : ((x <<< (64-d)) >>> (64-d)).toNat < 2^d := by
     rw [bv_shl_shr_toNat x (64-d) (by omega), show 64 - (64-d) = d by omega]
@@ -36,7 +35,7 @@ theorem packed_bound (a x y : Word) (d : ℕ) (hd : d = 55 ∨ d = 56) :
     rw [dg, Nat.shiftLeft_eq]
     rcases hd with rfl | rfl <;> omega
   have low : a.toNat < 2^64 := a.isLt
-  rw [HT3.value, BitVec.or_comm, BitVec.toNat_or, BitVec.toNat_shiftLeft,
+  rw [_root_.Alias29.U2752.Signer.Scan.HT3.value, BitVec.or_comm, BitVec.toNat_or, BitVec.toNat_shiftLeft,
     Nat.mod_eq_of_lt small, nat_lor_eq_add_of_shift md, dg]
   rcases hd with rfl | rfl <;> omega
 
@@ -55,10 +54,10 @@ theorem tip_payload (a : TipAt l I H s) (v : BitVec 256) (lab flag : BitVec 32) 
       Nat.mod_eq_of_lt (by omega : H.top.recs.length < 2^64),
       Nat.mod_eq_of_lt (by omega : H.top.recs.length < 2^32)]
     exact room
-  have d : LowerCall.Tip.bits l = 55 ∨ LowerCall.Tip.bits l = 56 := by cases l <;> decide
+  have d : _root_.Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.bits l = 55 ∨ _root_.Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.bits l = 56 := by cases l <;> decide
   have labBound := packed_bound (v.extractLsb' 0 64) (v.extractLsb' 64 64)
-    (v.extractLsb' 128 64) (LowerCall.Tip.bits l) d
-  have eq : HeadTrail.width (wireIndex l) = 64 + LowerCall.Tip.bits l := by cases l <;> rfl
+    (v.extractLsb' 128 64) (_root_.Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.bits l) d
+  have eq : HeadTrail.width (wireIndex l) = 64 + _root_.Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.bits l := by cases l <;> rfl
   refine ⟨lt_of_lt_of_le labBound ?_, fun _ => ⟨nonce, ?_⟩⟩
   · exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) (by omega))
   · rw [eq]
@@ -175,16 +174,16 @@ theorem Produced.records (made : Produced l I G) : RecordsOK l G := by
 /-- Read the same slot through the selected return, including its +16 word. -/
 theorem read_payload (ok : RecordsOK l H) (hit : RootHit l I H s) (vt : View s t)
     {a : Word} (slot : Slot l H j a) :
-    HT3.value (t.getMem a) (t.getMem (a+8)) < 131 * 2^120 ∧
-      (count l / 2 ≤ j → (Lower.nonce t a).toNat < Wire.leafNonceR (wireIndex l) ∧
-        HT3.value (t.getMem a) (t.getMem (a+8)) <
+    _root_.Alias29.U2752.Signer.Scan.HT3.value (t.getMem a) (t.getMem (a+8)) < 131 * 2^120 ∧
+      (count l / 2 ≤ j → (_root_.Alias29.U2752.Signer.Scan.Lower.nonce t a).toNat < Wire.leafNonceR (wireIndex l) ∧
+        _root_.Alias29.U2752.Signer.Scan.HT3.value (t.getMem a) (t.getMem (a+8)) <
           131 * 2^HeadTrail.width (wireIndex l)) := by
   obtain ⟨q, mem, atq, al, fit⟩ := slot.rec hit.real
   obtain ⟨lo, hi, child⟩ := view_words hit.real vt slot
-  have nonce : Lower.nonce s a = q.left.zeroExtend 64 :=
+  have nonce : _root_.Alias29.U2752.Signer.Scan.Lower.nonce s a = q.left.zeroExtend 64 :=
     congrArg Prod.fst (rec_children al fit atq)
-  have same : Lower.nonce t a = Lower.nonce s a := by
-    rw [Lower.nonce, Lower.nonce, child]
+  have same : _root_.Alias29.U2752.Signer.Scan.Lower.nonce t a = _root_.Alias29.U2752.Signer.Scan.Lower.nonce s a := by
+    rw [_root_.Alias29.U2752.Signer.Scan.Lower.nonce, _root_.Alias29.U2752.Signer.Scan.Lower.nonce, child]
   rw [lo, hi, atq.lo, atq.hi, same, nonce, BitVec.zeroExtend_eq_setWidth,
     BitVec.toNat_setWidth_of_le (by decide)]
   exact ok j q mem
@@ -192,9 +191,9 @@ theorem read_payload (ok : RecordsOK l H) (hit : RootHit l I H s) (vt : View s t
 /-- At the bottom both children are tips. This includes short HT1. -/
 theorem bottom_slots (hit : RootHit l I H s) (lk : Links l H) (p : Place) :
     (∃ i, count l / 2 ≤ i ∧ Slot l H i
-      (Lower.chosen (lower l) (row p l) 0 (pairsOf l p s))) ∧
+      (_root_.Alias29.U2752.Signer.Scan.Lower.chosen (lower l) (row p l) 0 (pairsOf l p s))) ∧
     (∃ i, count l / 2 ≤ i ∧ Slot l H i
-      (Lower.sibling (lower l) (row p l) 0 (pairsOf l p s))) := by
+      (_root_.Alias29.U2752.Signer.Scan.Lower.sibling (lower l) (row p l) 0 (pairsOf l p s))) := by
   have hr : row p l < leaves l := by rw [leaves_limit]; exact row_bound p l
   have tip := (walk_tip l hr).1
   have even : count l / 2 % 2 = 0 := by cases l <;> decide
@@ -204,7 +203,7 @@ theorem bottom_slots (hit : RootHit l I H s) (lk : Links l H) (p : Place) :
   rw [show depth p l + 1 - depth p l = 1 by omega] at cs
   have one : ∃ i, count l / 2 ≤ i ∧ Slot l H i (pairsOf l p s 0).1 := ⟨_, low, cs.1⟩
   have two : ∃ i, count l / 2 ≤ i ∧ Slot l H i (pairsOf l p s 0).2 := ⟨_, Nat.le_trans low (Nat.le_succ _), cs.2⟩
-  unfold Lower.chosen Lower.sibling
+  unfold _root_.Alias29.U2752.Signer.Scan.Lower.chosen _root_.Alias29.U2752.Signer.Scan.Lower.sibling
   split_ifs
   · exact ⟨one,two⟩
   · exact ⟨two,one⟩
