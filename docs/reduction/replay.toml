@@ -2908,3 +2908,20 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon2RA67Audit2752]
+note = "Carbon2RA67Audit2752.md"
+needs = ["git"]
+commits = [
+  "1aac672a7dab871296b68ac87e17e75f8b93ef83",
+  "d40c587259616979cd21abb4cdb1f17dbb5dccd5",
+  "de44efa25e27aa5909bd3f71da4f125a440e3482",
+  "bd06b462b724531aa4557aa5b3c3f97f58e39595",
+  "750f91cd0a22635f22de7e484d6e55839a5a9322",
+  "2bc4021fc2be1db61e4f231ea6bf91ef9d0591eb",
+  "b2cc6cc719b03a1af6b3c2124aa543357a8d5264",
+]
+lines = [
+  "d40c587259 SOUND files=389 hosts=85 stubs=304 raw=-109764 r1=-102112 ; de44efa25e SOUND files=181 hosts=70 stubs=111 raw=-36622 r1=-36485 ; bd06b462b7 SOUND files=141 hosts=45 stubs=96 raw=-34635 r1=-34165",
+  "750f91cd0a SOUND files=682 hosts=124 stubs=558 raw=-120817 r1=-107541 ; 2bc4021fc2 SOUND files=256 hosts=70 stubs=186 raw=-55747 r1=-55389 ; b2cc6cc719 SOUND files=92 hosts=36 stubs=56 raw=-16524 r1=-16344 ; union6 overlaps=0 cycles=0 live_delta=-1311",
+]
