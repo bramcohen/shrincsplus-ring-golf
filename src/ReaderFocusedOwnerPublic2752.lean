@@ -10,6 +10,7 @@ namespace Uniform2752.Reader.Prep.Measure.Snapshot
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 Finset
 open Alias29.U2752 (legacy2752 SignerLog)
 open Alias29.U2752.Signer.Scan
+open Alias29.U2752.MaskClasses (row2752)
 open Stores.OwnerOffer.Callback (Back)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (result)
@@ -20,13 +21,16 @@ open Alias29.Contest (extend)
 open Uniform2752.Digest (Place)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (shift)
 open Uniform2752.Reader.FocusedOwner (E focus)
-open Uniform2752.Reader.PM (quarter_book mask)
+open Uniform2752.Reader.PM (quarter_book mask Nonces packets tupleCells packetRow)
 open Uniform2752.Reader.PaidCylinder (paidBase)
-open Uniform2752.Reader.QuarterShift (phiShift phiShift_off_quarter deepZeros)
+open Uniform2752.Reader.QuarterShift (phiShift phiShift_off_quarter phiShift_at_zero deepZeros)
 open Uniform2752.Reuse.Mask (layoutDeep)
 open Uniform2752.Reuse.Mask.LogRows (ownerCarry)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low DCell deepQuery deep_low cellVal)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter packed ring_inj)
+open Uniform2754.Calls.Wire (Ring widen)
+open Uniform2752.GiveUp.LogRows.Orders.OwnerModel (Atom)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (Count)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Menu.Transport.QueueSite (Loc)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
@@ -117,6 +121,98 @@ theorem shiftedZeros_eq_ordinary {D : Finset Query} {coin : Draw} (u : Snapshot 
   unfold deepZeros ordinaryZeros
   rw [show U seed (extend D ∅ (mask u.posteriorOrdinary)) = U S (u.reference hb) from labels]
 
+private theorem focusedOwnerHash_on_cell {D : Finset Query} (y : Tables D) (p : Place)
+    (d : ↥D) (row : row2752 d.val = some (.leaf p)) (kept : E p d.val) :
+    focusedOwnerHash p y d.val = y d := by
+  let j : (layoutDeep D).leaf.J p := ⟨d,row⟩
+  have coord : ((layoutDeep D).leaf.block p j).val = d.val := rfl
+  unfold focusedOwnerHash
+  rw [← coord,Owner.on_row,focus,coord,if_pos kept] <;> rfl
+
+private theorem shiftedOwner_middle (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    (p : Place) (r : Ring) (pos : r.p = widen (packed p))
+    (low : r.row = 0 ∨ r.degree.val < 7) {S : Loc → BitVec 256} :
+    focusedOwnerHash p (shift a Q seed u.posteriorOrdinary) (ringQuery r) =
+      Ordered.focused p (ordinaryZeros S (u.reference (bank a Q)) p)
+        (u.reference (bank a Q)) (ringQuery r) := by
+  let d : ↥(domain a Q) := ⟨ringQuery r,bank a Q (Bank.included rfl)⟩
+  have row : row2752 (ringQuery r) = some (.leaf p) := by
+    obtain ⟨P,j,i,e,n,x,y⟩ := r
+    change P = widen (packed p) at pos
+    subst P
+    exact Atom.row p (.ring j i e n x y)
+  have off : ¬ ∃ s, isQuarter s ∧ ringQuery s = ringQuery r := by
+    rintro ⟨s,quarter,same⟩
+    have eq := ring_inj same
+    subst s
+    rcases low with row0 | deg
+    · exact (show (0 : Fin 2).val ≠ 1 by decide) ((congrArg Fin.val row0).symm.trans quarter.2.1)
+    · exact (Nat.ne_of_lt deg) quarter.2.2
+  calc
+    focusedOwnerHash p (shift a Q seed u.posteriorOrdinary) (ringQuery r) =
+        shift a Q seed u.posteriorOrdinary d :=
+      focusedOwnerHash_on_cell _ p d row (.inl off)
+    _ = u.posteriorOrdinary d :=
+      phiShift_off_quarter _ (quarter_book (bank a Q)) _ _ d off
+    _ = u.reference (bank a Q) (ringQuery r) := (u.reference_on_row (bank a Q) d row).symm
+    _ = Ordered.focused p (ordinaryZeros S (u.reference (bank a Q)) p)
+        (u.reference (bank a Q)) (ringQuery r) :=
+      (Ordered.focusedSame _ _ (.inr ⟨r,pos,low,rfl⟩)).symm
+
+private theorem shiftedOwner_quarter (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {S : Loc → BitVec 256} (sameSeed : ∀ l, form l = .seed → seed l = S l)
+    (p : Place) (j : Nonces p) :
+    focusedOwnerHash p (shift a Q seed u.posteriorOrdinary)
+        (ringQuery (packets p (canonical p) j)) =
+      Ordered.focused p (ordinaryZeros S (u.reference (bank a Q)) p)
+        (u.reference (bank a Q)) (ringQuery (packets p (canonical p) j)) := by
+  let book := quarter_book (bank a Q)
+  let d := tupleCells book p (canonical p) j
+  let z := deepZeros (domain a Q) seed u.posteriorOrdinary p
+  let e := tupleCells book p z j
+  have base : row2752 d.val = some (.leaf p) := packetRow p (canonical p) j
+  have moved : row2752 e.val = some (.leaf p) := packetRow p z j
+  calc
+    focusedOwnerHash p (shift a Q seed u.posteriorOrdinary)
+        (ringQuery (packets p (canonical p) j)) = shift a Q seed u.posteriorOrdinary d :=
+      focusedOwnerHash_on_cell _ p d base (.inr ⟨j,rfl⟩)
+    _ = u.posteriorOrdinary e := phiShift_at_zero _ book seed _ p j
+    _ = u.reference (bank a Q) (ringQuery (packets p z j)) :=
+      (u.reference_on_row (bank a Q) e moved).symm
+    _ = Ordered.focused p (ordinaryZeros S (u.reference (bank a Q)) p)
+        (u.reference (bank a Q)) (ringQuery (packets p (canonical p) j)) := by
+      rw [show z = ordinaryZeros S (u.reference (bank a Q)) p from
+        shiftedZeros_eq_ordinary u (bank a Q) seed sameSeed p,Ordered.focusedQuarter]
+
+theorem shiftedOwner_dependency (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {S : Loc → BitVec 256} (sameSeed : ∀ l, form l = .seed → seed l = S l)
+    (p : Place) (o : Count.Owner p) (t : Fin 6) (i : Count.Rank p t) (k : Option (Fin 7)) :
+    let h := u.reference (bank a Q)
+    let z := ordinaryZeros S h p
+    let r := Ordered.dependency (vectorAt p z h) o t i k
+    focusedOwnerHash p (shift a Q seed u.posteriorOrdinary) (ringQuery r) =
+      Ordered.focused p z h (ringQuery r) := by
+  intro h z r
+  dsimp only [r,Ordered.dependency]
+  by_cases lt : t.val < 2
+  · rw [dif_pos lt]
+    cases k with
+    | none => exact shiftedOwner_middle a Q u seed p _ rfl (.inl rfl)
+    | some d =>
+      apply shiftedOwner_middle a Q u seed p _ rfl
+      exact .inl rfl
+  · rw [dif_neg lt]
+    cases k with
+    | none => exact shiftedOwner_quarter a Q u seed sameSeed p _
+    | some d =>
+      apply shiftedOwner_middle a Q u seed p _ rfl
+      right
+      change 6-d.val < 7
+      omega
+
 theorem ownerExitOne_of_fitted_offer (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
@@ -192,6 +288,7 @@ theorem ownerExitOne_of_fitted_observed_offer (a : Adversary SignerLog.sub.sizes
 
 #print axioms focused_public_eq_of_fitted
 #print axioms shiftedZeros_eq_ordinary
+#print axioms shiftedOwner_dependency
 #print axioms ownerExitOne_of_fitted_offer
 #print axioms ownerExitOne_of_fitted_observed_offer
 
