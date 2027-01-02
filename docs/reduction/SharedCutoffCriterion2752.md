@@ -142,6 +142,19 @@ the installed combinators and is not a field of an arbitrary
 `TreeModel`. It removes the separate success assumption in the
 conditional shortage route once `Root.Good` is established.
 
+`UpperModel.Kit` is a structure with an opaque `build` function, not
+an inductive syntax tree. Thus the last induction must follow the
+definitions of `single`, `double`, `square`, `charged`, `upgrade`, and
+the concrete `htZero`/`htOne`/`htTwo` expressions. A reusable
+companion certificate can pair each `Kit` with its tree shape, the
+recursive site-slot injection, and the assertion that success of
+its `build` output entails success of the installed child models.
+The `pair` constructor composes two certificates by inspecting the
+two child `evalSlot` matches; `upgrade` passes the certificate
+through unchanged. Proving a generic statement for arbitrary
+`Kit` from its current four fields is too strong: those fields do
+not record its internal child decomposition.
+
 ## Root square from `Root.Good`
 
 The root is a separate first case of this induction. In
