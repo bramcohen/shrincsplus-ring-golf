@@ -1,9 +1,81 @@
 import ReaderConcretePopulation2752
 import ReaderMeasureLawBridge2752
+import ReaderMeasureFocusedOwner2752
 import Uniform2752ReaderTags
 
 /-! The common discarded proportion of the measured and installed reader
 populations. See ReaderMeasuredIssued2752. -/
+
+namespace Uniform2752.Reader.PaidCylinder
+
+open ShrincsGolf
+open Alias29.Shortage (Ans)
+open Alias29.U2752 (legacy2752)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
+open Alias29.U2754.Images (Bank)
+open Uniform2752.Digest (Place)
+open Uniform2752.Reuse.Mask
+open Uniform2752.Reuse.Mask.LogRows
+open Uniform2752.Reader.Prep.Measure
+open Uniform2752.Reader.FocusedOwner (E focus)
+open Short2755.Primary.RootGame.CellChoice.Build.KeyTail
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 24000
+attribute [local irreducible] layoutDeep
+
+/-- Erased reads of a live focused owner already have zero value in the
+full row, on tables where its upper rows are clear. -/
+def paidReadAgreement {D : Finset Query} (hb : Bank.book ⊆ D)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign) : Prop :=
+  ∀ (x : D → Ans) (p : Place), clearAt hb (paidBase hb input) p x →
+    let v : Owner.Row D p := fun j => x ((layoutDeep D).leaf.block p j)
+    let h := Owner.extend p (focus E p v)
+    let s := focusedEntry input p (ownerCarry hb (paidBase hb input) p x)
+    ∀ i, Owner.Live Owner.zeroExit h s i →
+      ∀ q ∈ Owner.reads h s i, ¬ E p q → Owner.extend p v q = 0
+
+theorem failure_normalized_paidBase_of_readAgreement {D : Finset Query} (hb : Bank.book ⊆ D)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign) (readsAgree : paidReadAgreement hb input) :
+    failure hb (Owner.normalized Owner.zeroExit (focusedEntry input) (paidBase hb input)) =
+      failure hb (paidBase hb input) := by
+  funext k
+  rcases k with ⟨raw, sk, x⟩
+  simp only [at_key]
+  let C := paidBase hb input
+  let N := Owner.normalized Owner.zeroExit (focusedEntry input) C
+  change decisions hb N x = decisions hb C x
+  have leaf : (decisions hb N x).leaf = (decisions hb C x).leaf := by
+    ext p
+    simp only [decisions, mem_leafField]
+    let v : Owner.Row D p := fun j => x ((layoutDeep D).leaf.block p j)
+    let h := Owner.extend p (focus E p v)
+    let g := Owner.extend p v
+    let s := focusedEntry input p (ownerCarry hb C p x)
+    change (clearAt hb C p x ∧ ¬ (p = p ∧ Owner.first Owner.zeroExit g s)) ↔
+      (clearAt hb C p x ∧ ¬ (p = p ∧ Owner.first Owner.zeroExit h s))
+    apply and_congr_right
+    intro clear
+    have retained : Owner.Retained Owner.zeroExit h g s := by
+      intro i live q read
+      change Owner.extend p (Owner.focus E p v) q = Owner.extend p v q
+      rw [Owner.focused]
+      by_cases inFocus : E p q
+      · rw [if_pos inFocus]
+      · rw [if_neg inFocus]
+        exact (readsAgree x p clear i live q read inFocus).symm
+    have exit := Owner.first_retained Owner.zeroExit retained
+    exact not_congr (and_congr Iff.rfl exit.symm)
+  exact congrArg
+    (fun l => Failures.mk l (decisions hb C x).branch (decisions hb C x).suffix
+      (decisions hb C x).top) leaf
+
+#print axioms failure_normalized_paidBase_of_readAgreement
+
+end
+end Uniform2752.Reader.PaidCylinder
 
 namespace Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec
 
@@ -32,9 +104,9 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
       (fun k => usable (F a Q input k)) → Draw}
     {panels : (tg a Q input sel).T.B → PhysicalTag SignerLog.sub.sizes Empty}
 
-theorem measuredIssuedDiscarded (S : ConcretePopulationSpec a Q input sel panels)
+theorem measuredIssuedDiscarded_of_failure (S : ConcretePopulationSpec a Q input sel panels)
     {coin : Draw} {V : Type} (f : Factory (domain a Q) coin V) (n : ℕ)
-    (same : f.policy.norm = C a Q input)
+    (hF : failure f.policy.hb f.policy.norm = F a Q input)
     (choose : (projected coin (fullTree (domain a Q) coin) f.direct.pad.book n
         f.placement.routes.copies).LiveLeaf
       (fun k => usable (failure f.policy.hb f.policy.norm k)) → Draw) :
@@ -47,7 +119,6 @@ theorem measuredIssuedDiscarded (S : ConcretePopulationSpec a Q input sel panels
   let on := active f.policy.hb f.policy.norm coin tree B n
   let Tm := tags f.policy.hb f.policy.norm coin tree B n f.placement.routes.copies choose
   have measured := f.popgate_count n choose
-  have hF : failure f.policy.hb f.policy.norm = F a Q input := by rw [same] <;> rfl
   have eq : lostMass (failure f.policy.hb f.policy.norm) Tm =
       lostMass (F a Q input) (tg a Q input sel).T :=
     (congrArg (fun F₀ => lostMass F₀ Tm) hF).trans
@@ -60,6 +131,18 @@ theorem measuredIssuedDiscarded (S : ConcretePopulationSpec a Q input sel panels
   change (Fintype.card {ω // ¬ on ω} : ℚ) * Fintype.card (S.P.space (Q - 6)) =
     (Fintype.card {ω : S.P.space (Q - 6) // ¬ S.B.usable ω} : ℚ) * Fintype.card (B.space.Rows n)
   rw [count, S.count, eq] <;> ring
+
+theorem measuredIssuedDiscarded (S : ConcretePopulationSpec a Q input sel panels)
+    {coin : Draw} {V : Type} (f : Factory (domain a Q) coin V) (n : ℕ)
+    (same : f.policy.norm = C a Q input)
+    (choose : (projected coin (fullTree (domain a Q) coin) f.direct.pad.book n
+        f.placement.routes.copies).LiveLeaf
+      (fun k => usable (failure f.policy.hb f.policy.norm k)) → Draw) :
+    let B := f.direct.pad.book
+    let on := active f.policy.hb f.policy.norm coin (fullTree (domain a Q) coin) B n
+    (Fintype.card {ω // ¬ on ω} : ℚ) * Fintype.card (S.P.space (Q - 6)) =
+      (Fintype.card {ω : S.P.space (Q - 6) // ¬ S.B.usable ω} : ℚ) * Fintype.card (B.space.Rows n) := by
+  exact measuredIssuedDiscarded_of_failure S f n (by rw [same] <;> rfl) choose
 
 #print axioms measuredIssuedDiscarded
 
