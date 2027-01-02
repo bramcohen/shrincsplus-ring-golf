@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierAbsorbMemory
 
 /-! The three copies share the 76 instructions from the first
@@ -44,9 +45,27 @@ def markCode := [mv 30 0] ++ Verifier.mark
 def setupCode := ChainDigit.setup ++ [ld 8 9 0,addi 9 9 8] ++ FoldRound.Cursor.init
 def saveCode := ChainDigit.finish ++ Verifier.save ++ [Verifier.branch 6 25 3 (-75)]
 
-shrincs_block markRun := symRun {} markCode 0x1000#64 21
-shrincs_block setupRun := symRun { noAlias := true } setupCode 0x1000#64 21
-shrincs_block saveRun := symRun {} saveCode 0x1000#64 12
+abbrev markRun.res : Result :=
+  let e0 := (bA (eR .x4) (eC 80))
+  let e1 := (.ld e0)
+  let e2 := (bL (eR .x25) (eC 5))
+  let e3 := (bA e1 e2)
+  let e4 := (bL (eR .x25) (eC 3))
+  let e5 := (bA e4 (eC 0x4000))
+  let e6 := (.ld e5)
+  ⟨⟨{ RegFile.init with r10 := (.ld e3), r11 := (.ld (bA e3 (eC 8))), r12 := (.ld (bA e3 (eC 16))), r13 := (bO (bO (bL (eR .x1) (eC 12)) (bL (eR .x26) (eC 16))) (bL (eR .x25) (eC 28))), r14 := (eR .x27), r15 := (bS (bS (.ld (bA (eR .x4) (eC 48))) (.bin .sltu (eR .x25) (eC 0))) e6), r16 := e6, r17 := e4, r18 := e5, r30 := (eC 0) }, [], [.valid ⟨(some e4), 0x4000#64⟩ 8, .valid (mA .x4 48) 8, .valid ⟨(some e3), 16#64⟩ 8, .valid ⟨(some e3), 8#64⟩ 8, .valid ⟨(some e3), 0#64⟩ 8, .valid (mA .x4 80) 8]⟩, (eC 0x1054), .fuel, 21, 21⟩
+theorem markRun : (symRun {} markCode 0x1000#64 21) = some markRun.res := by rfl
+abbrev setupRun.res : Result :=
+  let e0 := (.ld (eR .x9))
+  let e1 := (bL (eR .x15) (eC 33))
+  ⟨⟨{ RegFile.init with r5 := (eC 0), r6 := (eR .x10), r7 := (eR .x11), r8 := e0, r9 := (bA (eR .x9) (eC 8)), r10 := (eC 0x1000), r11 := (eC 64), r12 := (eC 0x1040), r13 := (bA (eR .x13) e1), r16 := (bA e0 (bL (eR .x16) (eC 1))), r17 := e1, r29 := (eC 131), r30 := (eC 0x200000000), r31 := (eR .x12) }, [(⟨none, 0x1038#64⟩, (eC 0)), (⟨none, 0x1030#64⟩, (eC 0)), (⟨none, 0x1028#64⟩, (eC 0)), (⟨none, 0x1020#64⟩, (eC 0)), (⟨none, 0x1008#64⟩, (eR .x14))], [.ne (mA .x9 0) ⟨none, 0x1008#64⟩, .ne (mA .x9 0) ⟨none, 0x1020#64⟩, .ne (mA .x9 0) ⟨none, 0x1028#64⟩, .ne (mA .x9 0) ⟨none, 0x1030#64⟩, .ne (mA .x9 0) ⟨none, 0x1038#64⟩, .valid (mA .x9 0) 8]⟩, (eC 0x1054), .fuel, 21, 21⟩
+theorem setupRun : (symRun { noAlias := true } setupCode 0x1000#64 21) = some setupRun.res := by rfl
+abbrev saveRun.res : Result :=
+  let e0 := (bL (eR .x25) (eC 4))
+  let e1 := (bL (eR .x31) (eR .x25))
+  let e2 := (bA (eR .x25) (eC 1))
+  ⟨⟨{ RegFile.init with r5 := (bA e0 (eC 0x1000)), r6 := e1, r10 := (eR .x6), r11 := (eR .x7), r12 := (eR .x31), r24 := (bO (eR .x24) e1), r25 := e2 }, [(⟨(some e0), 0x1618#64⟩, (eR .x7)), (⟨(some e0), 0x1610#64⟩, (eR .x6))], [.valid ⟨(some e0), 0x1618#64⟩ 8, .valid ⟨(some e0), 0x1610#64⟩ 8]⟩, (.ite .ltu e2 (eR .x3) (eC 0xf00) (eC 0x1030)), .branch, 12, 12⟩
+theorem saveRun : (symRun {} saveCode 0x1000#64 12) = some saveRun.res := by rfl
 
 theorem markAt (g : Tier) : CodeAt image g.pc markCode := by
   cases g

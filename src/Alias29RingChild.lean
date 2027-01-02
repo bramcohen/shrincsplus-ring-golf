@@ -2,6 +2,7 @@ import Alias29RingBody
 namespace Alias29.Images.Ring
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base
 set_option maxHeartbeats 210000
 set_option maxRecDepth 4200
@@ -10,13 +11,33 @@ open Dp (MemEqOutside)
 set_option linter.unusedSimpArgs false
 open ShrincsGolfCandidate.S2795.Scheme
 
-shrincs_block selectBody := symRun {} (part 91 3) (pc 91) 60
-shrincs_block loadSeed := symRun {} (part 94 6) (pc 94) 60
-shrincs_block selectLeft := symRun {} (part 119 2) (pc 119) 60
-shrincs_block modLeft := symRun {} (part 121 1) (pc 121) 60
-shrincs_block selectRight := symRun {} (part 122 2) (pc 122) 60
-shrincs_block modRight := symRun {} (part 124 1) (pc 124) 60
-shrincs_block loadPair := symRun {} (part 125 11) (pc 125) 60
+abbrev selectBody.res : Result :=
+  ⟨⟨{ RegFile.init with r4 := (zA (zL (zR .x22) (zC 14)) (zR .x27)) }, [], []⟩, (.ite .eq (zR .x31) (zC 0) (zC 0x306c) (zC 0x3008)), .branch, 3, 3⟩
+theorem selectBody : (symRun {} (part 91 3) (pc 91) 60) = some selectBody.res := by rfl
+abbrev loadSeed.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (zC 0x2300), r13 := (.ld (zC 16)), r14 := (.ld (zC 24)), r15 := (zC 0), r28 := (zA (zR .x4) (zC 0x2300)) }, [], []⟩, (zC 0x3020), .endOfCode, 6, 6⟩
+theorem loadSeed : (symRun {} (part 94 6) (pc 94) 60) = some loadSeed.res := by rfl
+abbrev selectLeft.res : Result :=
+  let e0 := (zL (zR .x22) (zC 1))
+  ⟨⟨{ RegFile.init with r6 := e0 }, [], []⟩, (.ite .ltu e0 (zR .x23) (zC 0x3078) (zC 0x3074)), .branch, 2, 2⟩
+theorem selectLeft : (symRun {} (part 119 2) (pc 119) 60) = some selectLeft.res := by rfl
+abbrev modLeft.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (zS (zR .x6) (zR .x23)) }, [], []⟩, (zC 0x3078), .endOfCode, 1, 1⟩
+theorem modLeft : (symRun {} (part 121 1) (pc 121) 60) = some modLeft.res := by rfl
+abbrev selectRight.res : Result :=
+  let e0 := (zA (zR .x6) (zC 1))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .ltu e0 (zR .x23) (zC 0x3084) (zC 0x3080)), .branch, 2, 2⟩
+theorem selectRight : (symRun {} (part 122 2) (pc 122) 60) = some selectRight.res := by rfl
+abbrev modRight.res : Result :=
+  ⟨⟨{ RegFile.init with r7 := (zS (zR .x7) (zR .x23)) }, [], []⟩, (zC 0x3084), .endOfCode, 1, 1⟩
+theorem modRight : (symRun {} (part 124 1) (pc 124) 60) = some modRight.res := by rfl
+abbrev loadPair.res : Result :=
+  let e0 := (zL (zR .x6) (zC 5))
+  let e1 := (zA (zR .x19) e0)
+  let e2 := (zL (zR .x7) (zC 5))
+  let e3 := (zA (zR .x19) e2)
+  ⟨⟨{ RegFile.init with r6 := e1, r7 := e3, r13 := (.ld e1), r14 := (.ld (zA e1 (zC 8))), r15 := (.ld (zA e1 (zC 16))), r16 := (.ld e3), r17 := (.ld (zA e3 (zC 8))), r18 := (.ld (zA e3 (zC 16))), r28 := (zA (zR .x4) (zR .x24)) }, [], [.valid ⟨(some e3), 16#64⟩ 8, .valid ⟨(some e3), 8#64⟩ 8, .valid ⟨(some e3), 0#64⟩ 8, .valid ⟨(some e1), 16#64⟩ 8, .valid ⟨(some e1), 8#64⟩ 8, .valid ⟨(some e1), 0#64⟩ 8]⟩, (zC 0x30b0), .endOfCode, 11, 11⟩
+theorem loadPair : (symRun {} (part 125 11) (pc 125) 60) = some loadPair.res := by rfl
 
 def tmp := [Reg.x6,.x7]
 theorem norm {z : Nat} {v : Word} (lt : z < 4098) (h : v = BitVec.ofNat 64 z) :

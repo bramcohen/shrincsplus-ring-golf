@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerificationLeafPacket
 
 /-! The conditional second call. The first ECALL writes its four
@@ -24,8 +25,16 @@ def edit : List (BitVec 32) := [0x00053383, 0x01839393, 0x0183d393,
 
 def code : List (BitVec 32) := [0x73] ++ selectBit ++ [0x02030463] ++ edit ++ [0x73]
 
-shrincs_block choose := symRun {} selectBit 0x1000#64 4
-shrincs_block fixup := symRun {} edit 0x1000#64 9
+abbrev choose.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (bN (bR (eC 6) (eR .x8)) (eC 1)) }, [], []⟩, (eC 0x100c), .endOfCode, 3, 3⟩
+theorem choose : (symRun {} selectBit 0x1000#64 4) = some choose.res := by rfl
+abbrev fixup.res : Result :=
+  let e0 := (.ld (eR .x10))
+  let e1 := (bL e0 (eC 24))
+  let e2 := (bR e1 (eC 24))
+  let e3 := (bA e2 (eC 0x800))
+  ⟨⟨{ RegFile.init with r7 := e3 }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 0), e3)], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 0) 8]⟩, (eC 0x1020), .endOfCode, 8, 8⟩
+theorem fixup : (symRun {} edit 0x1000#64 9) = some fixup.res := by rfl
 
 theorem counts : code.length = 14 ∧ choose.res.steps = 3 ∧ choose.res.cycles = 3 ∧
     fixup.res.steps = 8 ∧ fixup.res.cycles = 8 := ⟨rfl,rfl,rfl,rfl,rfl⟩

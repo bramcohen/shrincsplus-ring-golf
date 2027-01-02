@@ -12,7 +12,6 @@ open Signer.Scan.Attached.Route (Request Report Following Frame)
 open Signer.Scan.Attached.Route.LowerCall (Preserved)
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.Loop (History)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 2000000
 

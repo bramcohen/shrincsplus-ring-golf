@@ -1,4 +1,4 @@
-import TrioLatestFinish
+import FaceWide
 import SiblingPool
 import TwinKernel
 import LatePairs
@@ -47,7 +47,7 @@ theorem pulseInteractions :
     linarith only [u,v,w]
   have hk : keep = lawTrim := rfl
   rw [hk] at bound
-  exact add_le_add le_rfl (bound.trans (add_le_add le_rfl (Window.Latest.chargeLatest.trans (add_le_add complementAll le_rfl))))
+  exact add_le_add le_rfl (bound.trans (add_le_add le_rfl (Window.Latest.chargeThree.trans (add_le_add complementAll le_rfl))))
 #print axioms pulseInteractions
 end
 end Short2755.Primary.FullGuard

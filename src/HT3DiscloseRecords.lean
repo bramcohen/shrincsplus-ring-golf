@@ -5,11 +5,10 @@ import SignPackValidBounds
 /-! The 22 output records are the machine packer's inputs 112 to 133. -/
 
 namespace Alias29.U2752.Signer.HT3Disclose
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open RiscvZkvm.Rv64
 open ShrincsGolfCandidate.S2795.Machine.Base (nat_lor_eq_add_of_shift)
 open Alias29.Images.FieldTree (Node nodeLo0 nodeLo1 nodeHiBit NodeAt)
 open Scan
-set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 900000
 

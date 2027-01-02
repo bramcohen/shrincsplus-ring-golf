@@ -101,7 +101,7 @@ theorem top_label (i : Top.Site) (width : w = 119 ∨ w = 120) (a : BitVec 129) 
 
 set_option maxRecDepth 6000 in
 set_option maxHeartbeats 3000000 in
-/-- All HT3 positions except heap indices 8 through 15 admit a
+/-- All HT3 positions except heap indices 8 through 15 allow a
 one-word mask. The exceptional level uses a six-bit label. -/
 theorem top_modulus : ∀ i : Top.Site,
     let j := i.val + 1

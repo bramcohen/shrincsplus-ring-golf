@@ -1,4 +1,4 @@
-import Uniform2754OutsideTripleInteriorPacked
+import Uniform2754OutsideStoredInteriorPacked
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair
 open Finset Contacts Batch
 noncomputable section

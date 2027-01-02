@@ -2,6 +2,7 @@ import Alias29Hot
 namespace Alias29.Images.Hot
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 set_option maxRecDepth 5000
 set_option maxHeartbeats 500000
 def Ready (s : MachineState) :=
@@ -12,7 +13,9 @@ abbrev initPC := 0x1144#64
 def preload := window packed 81 29
 theorem preloadAt : CodeAt Sign.image initPC preload :=
   codeWindow Sign.image initPC packed 3322 81 29 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
-shrincs_block boot := symRun {} preload initPC 30
+abbrev boot.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (zC 0xff6000), r3 := (.ld (zC 0xfffc70)), r4 := (.ld (zC 0xfffc78)), r5 := (zC 3), r6 := (zC 0xfffc70), r10 := (zC 0x1000), r13 := (.ld (zC 0xfffca8)), r14 := (.ld (zC 0xfffc80)), r15 := (.ld (zC 0xfffc88)), r16 := (.ld (zC 0xfffc90)), r17 := (.ld (zC 0xfffc98)), r24 := (.ld (zC 0xfffca0)), r25 := (zC 0xa48800), r26 := (zC 0x1491), r27 := (zC 0x1380) }, [((zZ 0x1038), (zC 0)), ((zZ 0x1030), (.ld (zC 72))), ((zZ 0x1028), (.ld (zC 64))), ((zZ 0x1020), (.ld (zC 56))), ((zZ 0x1018), (.ld (zC 48))), ((zZ 0x1000), (zC 3))], []⟩, (zC 0x11b8), .endOfCode, 29, 29⟩
+theorem boot : (symRun {} preload initPC 30) = some boot.res := by rfl
 theorem setup (s : MachineState) (h : s.pc = initPC) :
     Steps Sign.image s 29 29 (boot.res.toState s) ∧ Ready (boot.res.toState s) :=
   ⟨symRun_sound boot preloadAt s h True.intro,rfl,rfl,rfl,rfl,rfl⟩

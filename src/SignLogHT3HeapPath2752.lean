@@ -5,13 +5,12 @@ import SignEntry2752
 
 /-! See SignLogHT3HeapReturnFrame2752 and SignLogHT3LeafSeek2752. -/
 namespace Alias29.U2752.Top.Mem.SignerHeap
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64 OracleComp
 open SignerLog (image)
 open SignerLog.HT3Return (Path topCut top_blocks top_call top_priced)
 open Uniform2752.Asked (calls)
 open Signer.Scan (chosenPair Chosen)
 open Signer.TopTokens (mark)
-set_option autoImplicit false
 set_option maxRecDepth 9000
 set_option maxHeartbeats 950000
 

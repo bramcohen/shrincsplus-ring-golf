@@ -26,7 +26,9 @@ private def pc (l : Layer) := loc (seekPC l) (LowerSeek.matchedIndex (seekPC l))
 private theorem edge (l : Layer) : CodeAt image (pc l) [0x24620063] := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block rootBranch := symRun {} [0x24620063] 0x1000 1
+abbrev rootBranch.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .eq (.reg .x4) (.reg .x6) (.c 0x1240#64) (.c 0x1004#64)), .branch, 1, 1⟩
+theorem rootBranch : (symRun {} [0x24620063] 0x1000 1) = some rootBranch.res := by rfl
 
 /-- The BEQ at the matched label adds 576 bytes for every layer. -/
 private theorem jump (hp : s.pc = loc (seekPC l) (LowerSeek.matchedIndex (seekPC l)))

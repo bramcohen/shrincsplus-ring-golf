@@ -1,3 +1,5 @@
+import Lean.ToExpr
+import ImageStreamCodec2752
 import Uniform2752InteriorBandSieveBinsPack
 
 /-!
@@ -54,5 +56,78 @@ theorem bins_of_good (i : Nat) (rows : Rows) (h : good i rows) (M eta' low col :
   rw [bins_row i M eta' low col hi hM heta hcol hlow, h3, W2_eq, encW_eq 288 129 _ h1,
     field 129 288 _ (fun t _ => look_lt t _ (Nat.pow_pos (by decide)) _ h2) low hlow]
   rfl
+
+namespace FastLit
+open Lean
+scoped instance (priority := high) natToExpr : ToExpr Nat where
+  toTypeExpr := .const ``Nat []
+  toExpr n := mkRawNatLit n
+end FastLit
+
+def unpackBinsRows (metaBytes valBytes : Array Nat) : Rows := Id.run do
+  let nRows := metaBytes.getD 0 0
+  let mut mp := 1
+  let mut vp := 0
+  let mut rowsOut : Array (Nat × Nat × List (Nat × List (Nat × Nat))) := Array.mkEmpty nRows
+  for _ in [:nRows] do
+    let M := metaBytes.getD mp 0
+    let eta := metaBytes.getD (mp + 1) 0
+    let nGs := metaBytes.getD (mp + 2) 0
+    mp := mp + 3
+    let mut gsOut : Array (Nat × List (Nat × Nat)) := Array.mkEmpty nGs
+    for _ in [:nGs] do
+      let g := metaBytes.getD mp 0
+      let nPairs := metaBytes.getD (mp + 1) 0
+      mp := mp + 2
+      let mut pairsOut : Array (Nat × Nat) := Array.mkEmpty nPairs
+      for _ in [:nPairs] do
+        let col := metaBytes.getD mp 0
+        let vl := metaBytes.getD (mp + 1) 0
+        mp := mp + 2
+        let mut v := 0
+        for j in [:vl] do
+          v := v + (valBytes.getD (vp + j) 0 <<< (8 * j))
+        vp := vp + vl
+        pairsOut := pairsOut.push (col, v)
+      gsOut := gsOut.push (g, pairsOut.toList)
+    rowsOut := rowsOut.push (M, eta, gsOut.toList)
+  return rowsOut.toList
+
+/-- Compute `bins(i)` `Rows` directly from `rowN` for `eval%` materialization. -/
+def buildBinsRows (i : Nat) : Rows :=
+  (List.range 34).flatMap fun M =>
+    (List.range 3).filterMap fun eta' =>
+      let cols := (List.range 21).map fun col => rowN i M eta' col
+      let lows := (List.range 129).reverse.filterMap fun low =>
+        let series := (List.range 21).filterMap fun col =>
+          let v := (cols.getD col 0 >>> (288 * low)) % (2 ^ 288)
+          if v == 0 then none else some (col, v)
+        if series.isEmpty then none else some (low, series)
+      if lows.isEmpty then none else some (M, eta', lows)
+
+theorem good_of_9 (i : Nat) (rows : Rows)
+    (h00 : goodE i rows 0 0 = true := by decide +kernel)
+    (h01 : goodE i rows 0 1 = true := by decide +kernel)
+    (h02 : goodE i rows 0 2 = true := by decide +kernel)
+    (h10 : goodE i rows 1 0 = true := by decide +kernel)
+    (h11 : goodE i rows 1 1 = true := by decide +kernel)
+    (h12 : goodE i rows 1 2 = true := by decide +kernel)
+    (h20 : goodE i rows 2 0 = true := by decide +kernel)
+    (h21 : goodE i rows 2 1 = true := by decide +kernel)
+    (h22 : goodE i rows 2 2 = true := by decide +kernel) :
+    good i rows := by
+  intro eta' he part hp
+  match eta', part with
+  | 0, 0 => exact h00
+  | 0, 1 => exact h01
+  | 0, 2 => exact h02
+  | 1, 0 => exact h10
+  | 1, 1 => exact h11
+  | 1, 2 => exact h12
+  | 2, 0 => exact h20
+  | 2, 1 => exact h21
+  | 2, 2 => exact h22
+  | _ + 3, _ => omega
+  | _, _ + 3 => omega
 
 end Uniform2752InteriorBandSieveBinsTab

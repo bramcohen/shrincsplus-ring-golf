@@ -16,8 +16,8 @@ on the 37 `q ≥ 9` Product cells and full-degree `ChainBins.Spill.Radius` (`cut
   `Spill.template s k m i = fullLow s k m i` for all `k + m ≤ 28` and `i ≤ k + m` at base `2 ^ 768`;
 * `fullDenom`, `exactRad`, `checkBlockStep`, `selected_exactRad_le`, `checkCellRadii`,
   `checkCellScalar`, and `fullRadius_of_cellScalar`:
-  pointwise-in-`i` common-denominator integer verification of the backward scalar induction
-  `T_j(k) ≥ max_{0 ≤ w ≤ q - k} ∑_m C_w(m) Y_j(k, m, i) T_{j+1}(i)` from the terminal
+  common-denominator integer verification of the backward scalar induction
+  `T_j(k) ≥ max_{0 ≤ w ≤ q - k} ∑_m C_w(m) ∑_i Y_j(k, m, i) T_{j+1}(i)` from the terminal
   unadjusted guard bound `ChainGuard.seed k (q - k)` (`T_11(k)`), plus full-degree radius bounds
   `Spill.Radius (Event.width k) b s (111 / 100) (T (b + 1)) (fun m => rad b k' m / 2 ^ 244) 28`
   for `k' ≤ 8`;
@@ -253,28 +253,28 @@ def rowDotInt (fullLow : Uniform2754.Small.Packed.Low) (u b q k' w idx : ℕ) : 
   Uniform2754.Small.Packed.totalN (fun m =>
     selWeightInt p d_rate N w m * yInt fullLow u b q k' m idx) (N + 1)
 
-/-- Fast memoized backward-step check at `(u, b, q, k')` using precomputed `yMat` and `cMat` lists. -/
+/-- Sum the continuation once for each number of activations. -/
+def survivorTotals (fullLow : Uniform2754.Small.Packed.Low) (u b q k' : ℕ)
+    (nextT : ℕ → ℕ) : List ℕ :=
+  List.ofFn (n := q - k' + 1) fun m =>
+    Uniform2754.Small.Packed.totalN
+      (fun idx => yInt fullLow u b q k' m.val idx * nextT idx) (q + 1)
+
+/-- Both activation counts use the same choice of w for all survivors. -/
+def selectorBill (p d N w : ℕ) (F : List ℕ) : ℕ :=
+  Uniform2754.Small.Packed.totalN (fun i =>
+    Uniform2754.Small.Packed.totalN (fun j =>
+      selPairInt p d N w i j * F.getD (i + j) 0) (N - w + 1)) (w + 1)
+
 def checkRowStep (fullLow : Uniform2754.Small.Packed.Low)
     (u b q : ℕ) (curT nextT : ℕ → ℕ) (k' : ℕ) : Bool :=
   let N := q - k'
   let p := Uniform2754.Small.Packed.num u b
-  let d_rate := Uniform2754.Small.Packed.den u b
-  let yMat : List (List ℕ) :=
-    List.ofFn (n := N + 1) fun m =>
-      List.ofFn (n := q + 1) fun idx =>
-        yInt fullLow u b q k' m.val idx.val
-  let cMat : List (List ℕ) :=
-    List.ofFn (n := N + 1) fun w =>
-      List.ofFn (n := N + 1) fun m =>
-        selWeightInt p d_rate N w.val m.val
-  let pMax (idx : ℕ) : ℕ :=
-    maxOverW (fun w =>
-      let cw := cMat.getD w []
-      Uniform2754.Small.Packed.totalN
-        (fun m => cw.getD m 0 * (yMat.getD m []).getD idx 0) (N + 1)) N
-  natLeBool
-    (Uniform2754.Small.Packed.totalN (fun idx => pMax idx * nextT idx) (q + 1))
-    (curT k' * (d_rate ^ N * 111 ^ N * yCommonDen u b q k'))
+  let d := Uniform2754.Small.Packed.den u b
+  let F := survivorTotals fullLow u b q k' nextT
+  (List.range (N + 1)).all fun w =>
+    natLeBool (selectorBill p d N w F)
+      (curT k' * (d ^ N * 111 ^ N * yCommonDen u b q k'))
 
 /-- Backward-step check across all `0 ≤ k' ≤ q` at block `b`. -/
 def checkBlockStep (fullLow : Uniform2754.Small.Packed.Low)
@@ -1042,61 +1042,12 @@ theorem selected_exactRad_le (fullLow : Uniform2754.Small.Packed.Low)
   have hk_mem : k' ∈ List.range (q + 1) := List.mem_range.mpr (Nat.lt_succ_of_le hk')
   have hrow : checkRowStep fullLow u b q (valT b) (valT (b + 1)) k' = true :=
     List.all_eq_true.mp hblk k' hk_mem
-  unfold checkRowStep at hrow
-  let yMat : List (List ℕ) :=
-    List.ofFn (n := N + 1) fun m =>
-      List.ofFn (n := q + 1) fun idx =>
-        yInt fullLow u b q k' m.val idx.val
-  let cMat : List (List ℕ) :=
-    List.ofFn (n := N + 1) fun w' =>
-      List.ofFn (n := N + 1) fun m =>
-        selWeightInt p d_rate N w'.val m.val
-  let fastDot (w' idx : ℕ) : ℕ :=
-    let cw := cMat.getD w' []
-    Uniform2754.Small.Packed.totalN
-      (fun m => cw.getD m 0 * (yMat.getD m []).getD idx 0) (N + 1)
-  let pMax (idx : ℕ) : ℕ := maxOverW (fun w' => fastDot w' idx) N
-  have hcap_nat :
-      Uniform2754.Small.Packed.totalN (fun idx => pMax idx * valT (b + 1) idx) (q + 1) ≤
-        valT b k' * (d_rate ^ N * 111 ^ N * yCommonDen u b q k') :=
-    natLeBool_iff.mp hrow
-  have hfast_eq : ∀ idx : ℕ, idx ≤ q → fastDot w idx = rowDotInt fullLow u b q k' w idx := by
-    intro idx hidx
-    unfold rowDotInt
-    change Uniform2754.Small.Packed.totalN
-        (fun m => (cMat.getD w []).getD m 0 * (yMat.getD m []).getD idx 0) (N + 1) =
-      Uniform2754.Small.Packed.totalN
-        (fun m => selWeightInt p d_rate N w m * yInt fullLow u b q k' m idx) (N + 1)
-    rw [Uniform2754.Small.Packed.totalNeq, Uniform2754.Small.Packed.totalNeq]
-    refine Finset.sum_congr rfl fun m hm => ?_
-    have hm_lt : m < N + 1 := Finset.mem_range.mp hm
-    have hidx_lt : idx < q + 1 := Nat.lt_succ_of_le hidx
-    have hcw : (cMat.getD w []).getD m 0 = selWeightInt p d_rate N w m := by
-      change ((List.ofFn (n := N + 1) fun w' =>
-          List.ofFn (n := N + 1) fun m' =>
-            selWeightInt p d_rate N w'.val m'.val).getD w []).getD m 0 = _
-      rw [getD_ofFn_eq _ _ (Nat.lt_succ_of_le hw), getD_ofFn_eq _ _ hm_lt]
-    have hym : (yMat.getD m []).getD idx 0 = yInt fullLow u b q k' m idx := by
-      change ((List.ofFn (n := N + 1) fun m' =>
-          List.ofFn (n := q + 1) fun idx' =>
-            yInt fullLow u b q k' m'.val idx'.val).getD m []).getD idx 0 = _
-      rw [getD_ofFn_eq _ _ hm_lt, getD_ofFn_eq _ _ hidx_lt]
-    rw [hcw, hym]
-  have hw_le_pMax :
-      (∑ idx ∈ Finset.range (q + 1), rowDotInt fullLow u b q k' w idx * valT (b + 1) idx) ≤
-        valT b k' * (d_rate ^ N * 111 ^ N * yCommonDen u b q k') := by
-    have h1 :
-        (∑ idx ∈ Finset.range (q + 1), rowDotInt fullLow u b q k' w idx * valT (b + 1) idx) ≤
-          ∑ idx ∈ Finset.range (q + 1), pMax idx * valT (b + 1) idx := by
-      refine Finset.sum_le_sum fun idx hidx => ?_
-      have hle : idx ≤ q := Nat.le_of_lt_succ (Finset.mem_range.mp hidx)
-      rw [← hfast_eq idx hle]
-      exact Nat.mul_le_mul_right (valT (b + 1) idx) (le_maxOverW (fun w' => fastDot w' idx) hw)
-    have hcap_sum :
-        (∑ idx ∈ Finset.range (q + 1), pMax idx * valT (b + 1) idx) ≤
-          valT b k' * (d_rate ^ N * 111 ^ N * yCommonDen u b q k') := by
-      rwa [Uniform2754.Small.Packed.totalNeq] at hcap_nat
-    exact h1.trans hcap_sum
+  let F := survivorTotals fullLow u b q k' (valT (b + 1))
+  have hw_mem : w ∈ List.range (N + 1) := List.mem_range.mpr (Nat.lt_succ_of_le hw)
+  have hbill : selectorBill p d_rate N w F ≤
+      valT b k' * (d_rate ^ N * 111 ^ N * yCommonDen u b q k') := by
+    unfold checkRowStep at hrow
+    exact natLeBool_iff.mp (List.all_eq_true.mp hrow w hw_mem)
   let W_scale : ℚ := (d_rate : ℚ) ^ N * (100 : ℚ) ^ w * (111 : ℚ) ^ (N - w)
   let Y_den : ℚ := (yCommonDen u b q k' : ℚ)
   have hW_pos : 0 < W_scale := by
@@ -1111,8 +1062,7 @@ theorem selected_exactRad_le (fullLow : Uniform2754.Small.Packed.Low)
       Uniform2754.Small.selected (Reentry.ChainBins.Group.rFee u b) 4 N w
         (exactRad fullLow valT u b k') *
         (W_scale * Y_den * (2 ^ 244 : ℚ)) =
-      ((∑ idx ∈ Finset.range (q + 1),
-        rowDotInt fullLow u b q k' w idx * valT (b + 1) idx : ℕ) : ℚ) := by
+      (selectorBill p d_rate N w F : ℚ) := by
     rw [hrf]
     unfold Uniform2754.Small.selected
     have hex_rw : ∀ i ∈ Finset.range (w + 1), ∀ j ∈ Finset.range (N - w + 1),
@@ -1168,38 +1118,15 @@ theorem selected_exactRad_le (fullLow : Uniform2754.Small.Packed.Low)
       refine Finset.sum_congr rfl fun i hi => ?_
       rw [Finset.sum_mul]
       exact Finset.sum_congr rfl fun j hj => hex_rw i hi j hj
-    rw [hsum1,
-      ← sum_selWeightInt_eq p d_rate N w hw (fun m =>
-        ∑ idx ∈ Finset.range (q + 1),
-          (yInt fullLow u b q k' m idx : ℚ) * (valT (b + 1) idx : ℚ))]
-    have hswap :
-        (∑ m ∈ Finset.range (N + 1),
-          (selWeightInt p d_rate N w m : ℚ) *
-            ∑ idx ∈ Finset.range (q + 1),
-              (yInt fullLow u b q k' m idx : ℚ) * (valT (b + 1) idx : ℚ)) =
-        ∑ idx ∈ Finset.range (q + 1),
-          (∑ m ∈ Finset.range (N + 1),
-            (selWeightInt p d_rate N w m : ℚ) * (yInt fullLow u b q k' m idx : ℚ)) *
-            (valT (b + 1) idx : ℚ) := by
-      have h1 : ∀ m ∈ Finset.range (N + 1),
-          (selWeightInt p d_rate N w m : ℚ) *
-            (∑ idx ∈ Finset.range (q + 1),
-              (yInt fullLow u b q k' m idx : ℚ) * (valT (b + 1) idx : ℚ)) =
-          ∑ idx ∈ Finset.range (q + 1),
-            ((selWeightInt p d_rate N w m : ℚ) * (yInt fullLow u b q k' m idx : ℚ)) *
-              (valT (b + 1) idx : ℚ) := by
-        intro m _
-        rw [Finset.mul_sum]
-        exact Finset.sum_congr rfl fun _ _ => (mul_assoc _ _ _).symm
-      rw [Finset.sum_congr rfl h1, Finset.sum_comm]
-      exact Finset.sum_congr rfl fun idx _ => (Finset.sum_mul _ _ _).symm
-    rw [hswap]
-    push_cast
-    refine Finset.sum_congr rfl fun idx _ => ?_
-    unfold rowDotInt
-    rw [Uniform2754.Small.Packed.totalNeq]
-    push_cast
-    rfl
+    rw [hsum1]
+    simp only [selectorBill, Uniform2754.Small.Packed.totalNeq, Nat.cast_sum, Nat.cast_mul]
+    refine Finset.sum_congr rfl fun i hi => Finset.sum_congr rfl fun j hj => ?_
+    have hi' := Finset.mem_range.mp hi
+    have hj' := Finset.mem_range.mp hj
+    have hij : i + j < q - k' + 1 := by omega
+    dsimp only [F, survivorTotals]
+    rw [getD_ofFn_eq _ _ hij, Uniform2754.Small.Packed.totalNeq]
+    simp only [Nat.cast_sum, Nat.cast_mul]
   have hrhs_eq :
       (((valT b k' : ℚ) / (2 ^ 244 : ℚ)) * ((111 : ℚ) / 100) ^ w) *
         (W_scale * Y_den * (2 ^ 244 : ℚ)) =
@@ -1227,7 +1154,7 @@ theorem selected_exactRad_le (fullLow : Uniform2754.Small.Packed.Low)
             (yCommonDen u b q k' : ℚ)) := by
             rw [h111_add]; ring
   rw [hlhs_eq, hrhs_eq]
-  exact_mod_cast hw_le_pMax
+  exact_mod_cast hbill
 
 /-- Full-rank `Spill.Radius` (`cut = 28`) against `exactRad`: holds for every `s : Fin q → Kind`
     at `q ≤ 28`, with no `k + m ≤ 8` cutoff. -/

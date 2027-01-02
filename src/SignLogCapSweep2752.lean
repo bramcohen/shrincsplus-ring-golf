@@ -10,7 +10,6 @@ open Uniform2752.GiveUp.LogRows.Orders.Stream (Model Run Complete)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open SignerLog (image)
 noncomputable section
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 

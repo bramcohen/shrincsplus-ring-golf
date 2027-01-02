@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import LeafPlacement2752
 
 /-! Word-level operation of the two HT3 multiply-add sites, including
@@ -43,10 +44,46 @@ def reduce (a : Triple) (d : Word) : Word × Triple :=
 def madd (a : Triple) (x : Word) (b : Triple) (d : Word) := reduce (product a x b) d
 def maddRegs : List Reg := [.x13,.x14,.x15,.x20,.x21,.x22,.x25]
 
-shrincs_block mulPart := symRun {} (maddCode.take 16) 0x1000 16
-shrincs_block splitPart := symRun {} ((maddCode.drop 16).take 18) 0x1000 18
-shrincs_block fixPart := symRun {} ((maddCode.drop 34).take 5) 0x1000 5
-shrincs_block packPart := symRun {} ((maddCode.drop 40).take 5) 0x1000 5
+abbrev mulPart.res : Result :=
+  let e0 := (bM (eR .x13) (eR .x19))
+  let e1 := (bA e0 (eR .x16))
+  let e2 := (bM (eR .x14) (eR .x19))
+  let e3 := (bA e2 (eR .x17))
+  let e4 := (.bin .mulhu (eR .x13) (eR .x19))
+  let e5 := (.bin .sltu e1 (eR .x16))
+  let e6 := (bA e4 e5)
+  let e7 := (bA e3 e6)
+  let e8 := (.bin .sltu e7 e6)
+  ⟨⟨{ RegFile.init with r13 := e1, r14 := e7, r15 := (bA (bA (bA (bA (bM (eR .x15) (eR .x19)) (.bin .mulhu (eR .x14) (eR .x19))) (eR .x18)) (.bin .sltu e3 (eR .x17))) e8), r20 := e6, r21 := e8 }, [], []⟩, (eC 0x1040), .fuel, 16, 31⟩
+theorem mulPart : (symRun {} (maddCode.take 16) 0x1000 16) = some mulPart.res := by rfl
+abbrev splitPart.res : Result :=
+  let e0 := (bL (eR .x15) (eC 7))
+  let e1 := (bR (eR .x14) (eC 57))
+  let e2 := (bO e0 e1)
+  let e3 := (.bin .divu e2 (eR .x26))
+  let e4 := (bL e3 (eC 5))
+  let e5 := (bA e4 e3)
+  let e6 := (bA (eR .x13) e5)
+  let e7 := (bL (eR .x14) (eC 7))
+  let e8 := (bR e7 (eC 7))
+  let e9 := (.bin .sltu e6 e5)
+  let e10 := (bA e8 e9)
+  let e11 := (.bin .remu e2 (eR .x26))
+  let e12 := (bA e6 (eC 33))
+  let e13 := (.bin .sltu e12 e6)
+  let e14 := (bA e10 e13)
+  let e15 := (bR e14 (eC 57))
+  let e16 := (bA e15 e11)
+  ⟨⟨{ RegFile.init with r13 := e6, r14 := e10, r15 := e11, r20 := e12, r21 := e14, r22 := e16, r25 := e3 }, [], []⟩, (.ite .ltu e16 (eR .x26) (eC 0x1060) (eC 0x1048)), .branch, 18, 24⟩
+theorem splitPart : (symRun {} ((maddCode.drop 16).take 18) 0x1000 18) = some splitPart.res := by rfl
+abbrev fixPart.res : Result :=
+  ⟨⟨{ RegFile.init with r13 := (eR .x20), r14 := (bR (bL (eR .x21) (eC 7)) (eC 7)), r15 := (eC 0), r25 := (bA (eR .x25) (eC 1)) }, [], []⟩, (eC 0x1014), .fuel, 5, 5⟩
+theorem fixPart : (symRun {} ((maddCode.drop 34).take 5) 0x1000 5) = some fixPart.res := by rfl
+abbrev packPart.res : Result :=
+  let e0 := (bL (eR .x15) (eC 57))
+  let e1 := (bR (eR .x14) (eC 57))
+  ⟨⟨{ RegFile.init with r14 := (bA (eR .x14) e0), r15 := (bR (bA (eR .x15) e1) (eC 7)), r20 := e0, r21 := e1 }, [], []⟩, (eC 0x1014), .fuel, 5, 5⟩
+theorem packPart : (symRun {} ((maddCode.drop 40).take 5) 0x1000 5) = some packPart.res := by rfl
 
 variable {sign : Bool} {site : Site} {s : MachineState}
 

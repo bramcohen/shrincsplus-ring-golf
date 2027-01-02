@@ -1,4 +1,5 @@
-import Uniform2754TransportBottomDriverMiddleGroups
+import Uniform2754TransportBottomDriverGroups
+import Uniform2754TransportBottomDriverMiddleBlock
 import Uniform2754TransportBottomDriverMiddleMap
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
 open Windows RateAudit Finset Counter92
@@ -23,6 +24,39 @@ open Stopped.Reader (avg avg_mono avg_nonneg tables Reward Ready quote_ev)
 open ShrincsGolf (Message)
 open _root_.Uniform2754.Compiler (Tape)
 open _root_.Uniform2754.Compiler.Tape (MiddleBlock fair)
+section
+variable {C : Type} [Fintype C]
+    (ν : Law C) (g : C → Game Answer) (A : C → Adv Salt Message Answer)
+    (q L : ℕ) (w : Row) (amount : ℚ)
+
+structure MiddleGroups where
+  J : Type
+  finite : Fintype J
+  outer : @Law J finite
+  block : J → MiddleBlock q L w
+  ix : J → Tape q → C
+  separate : ∀ f : C → ℚ, ν.ev f = outer.ev (fun j => (fair q).ev (fun t => f (ix j t)))
+  same : ∀ j t, g (ix j t) = (block j).game
+  driver : ∀ j t, A (ix j t) = (block j).player t
+  covered : ENNReal.ofReal (amount:ℝ) ≤ @avg J finite outer (fun j => (block j).tableBill)
+
+theorem middle_group_le (p : MiddleGroups ν g A q L w amount) :
+    amount ≤ ν.ev (fun i => quote q (g i) (A i) L w) := by
+  let := p.finite
+  let f := fun i => quote q (g i) (A i) L w
+  have pos (i) : 0 ≤ f i := nonneg q L w _ _
+  have all : 0 ≤ ν.ev f := sum_nonneg fun i _ => mul_nonneg (ν.pos i) (pos i)
+  have bound : ENNReal.ofReal (amount:ℝ) ≤ ENNReal.ofReal (ν.ev f:ℝ) := by
+    rw [p.separate,←avg_nonneg p.outer (fun j => (fair q).ev fun i => f (p.ix j i)) (fun j => sum_nonneg
+      (fun i _ => mul_nonneg ((fair q).pos i) (pos (p.ix j i))))]
+    refine p.covered.trans (avg_mono _ ?_)
+    intro j
+    rw [←avg_nonneg (fair q) (fun t => f (p.ix j t)) (fun t => pos _)]
+    simp only [f,p.same,p.driver]
+    exact (p.block j).charged_le
+  exact Rat.cast_le.mp ((ENNReal.ofReal_le_ofReal_iff (Rat.cast_nonneg.mpr all)).mp bound)
+end
+
 variable {C : Type} [Fintype C]
     (ν : Law C) (g : C → Game Answer) (A : C → Adv Salt Message Answer)
     (Q L : ℕ) (w : Row)
@@ -55,7 +89,6 @@ theorem indexed_le (p : IndexGroups ν g A Q L w μ b side) :
   apply Rat.cast_le.mpr
   rw [mean_parts μ b p.tag]
   exact sub_le_iff_le_add.mpr (add_le_add le_rfl p.residual)
-#print axioms indexed_le
 end Split
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

@@ -55,5 +55,8 @@ theorem marked_install (good : evalWithAnswerFn (extend D ∅ u) (markedLost sk 
     ((LogRows.place (LogRows.R D k.val p)).install u v,tape)).outside q off).trans
       (LogRows.extend_out u v away)
 
+#print axioms key_eval
+#print axioms marked_paint
+#print axioms marked_install
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages

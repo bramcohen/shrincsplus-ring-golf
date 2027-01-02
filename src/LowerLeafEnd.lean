@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import LowerLeafStore
 
 /-! Endpoint writes and dispatch to either the next Horner loop or
@@ -19,9 +20,27 @@ def ending (l : Layer) : List (BitVec 32) := LeafMark.endCode.take 7 ++
 theorem end_at (l : Layer) : CodeAt Signer.image (endpointPC l) (ending l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block end0 := symRun {} (ending .ht0) 0x40ac 9
-shrincs_block end1 := symRun {} (ending .ht1) 0x4bd8 9
-shrincs_block end2 := symRun {} (ending .ht2) 0x56c8 9
+abbrev end0.res : Result :=
+  let e0 := (bA (eR .x9) (eC 1))
+  let e1 := (.bin .sltu e0 (eC 21))
+  let e2 := (bM (eC 24) (eR .x9))
+  let e3 := (bA e2 (eR .x28))
+  ⟨⟨{ RegFile.init with r9 := e0, r20 := e1 }, [(⟨(some e3), 16#64⟩, (eR .x15)), (⟨(some e3), 8#64⟩, (eR .x14)), (⟨(some e3), 0#64⟩, (eR .x13))], [.valid ⟨(some e3), 16#64⟩ 8, .valid ⟨(some e3), 8#64⟩ 8, .valid ⟨(some e3), 0#64⟩ 8]⟩, (.ite .ne e1 (eC 0) (eC 0x3f10) (eC 0x40d0)), .branch, 9, 12⟩
+theorem end0 : (symRun {} (ending .ht0) 0x40ac 9) = some end0.res := by rfl
+abbrev end1.res : Result :=
+  let e0 := (bA (eR .x9) (eC 1))
+  let e1 := (.bin .sltu e0 (eC 22))
+  let e2 := (bM (eC 24) (eR .x9))
+  let e3 := (bA e2 (eR .x28))
+  ⟨⟨{ RegFile.init with r9 := e0, r20 := e1 }, [(⟨(some e3), 16#64⟩, (eR .x15)), (⟨(some e3), 8#64⟩, (eR .x14)), (⟨(some e3), 0#64⟩, (eR .x13))], [.valid ⟨(some e3), 16#64⟩ 8, .valid ⟨(some e3), 8#64⟩ 8, .valid ⟨(some e3), 0#64⟩ 8]⟩, (.ite .ne e1 (eC 0) (eC 0x4a28) (eC 0x4bfc)), .branch, 9, 12⟩
+theorem end1 : (symRun {} (ending .ht1) 0x4bd8 9) = some end1.res := by rfl
+abbrev end2.res : Result :=
+  let e0 := (bA (eR .x9) (eC 1))
+  let e1 := (.bin .sltu e0 (eC 21))
+  let e2 := (bM (eC 24) (eR .x9))
+  let e3 := (bA e2 (eR .x28))
+  ⟨⟨{ RegFile.init with r9 := e0, r20 := e1 }, [(⟨(some e3), 16#64⟩, (eR .x15)), (⟨(some e3), 8#64⟩, (eR .x14)), (⟨(some e3), 0#64⟩, (eR .x13))], [.valid ⟨(some e3), 16#64⟩ 8, .valid ⟨(some e3), 8#64⟩ 8, .valid ⟨(some e3), 0#64⟩ 8]⟩, (.ite .ne e1 (eC 0) (eC 0x552c) (eC 0x56ec)), .branch, 9, 12⟩
+theorem end2 : (symRun {} (ending .ht2) 0x56c8 9) = some end2.res := by rfl
 
 def finishing : Layer → Result | .ht0 => end0.res | .ht1 => end1.res | .ht2 => end2.res
 

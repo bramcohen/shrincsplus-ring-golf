@@ -2,10 +2,9 @@ import SignLogCapChildChains2752
 
 /-! See docs/reduction/SignLogCapChildInsert2752.md, "Storage and the tip case". -/
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.MenuChain (Triple load Done)
 open Signer.MenuMiss (quarter half menu)
-set_option autoImplicit false
 
 def CacheSlot (p : Word) :=
   0x80000 ≤ p.toNat ∧ p.toNat + 64 ≤ 0x100000 ∧ p.toNat % 64 = 0

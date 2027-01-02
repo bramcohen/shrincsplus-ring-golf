@@ -4,11 +4,10 @@ import SignLogHT3HeapOffer2752
 
 /-! See SignLogHT3HeapReturn2752, SignLogHT3BatchDescent2752 and SignLogHT3HeapCost2752. -/
 namespace Alias29.U2752.Top.Mem.SignerHeap
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open HT3.Frames (addr)
-set_option autoImplicit false
 set_option maxHeartbeats 950000
 set_option maxRecDepth 9000
 
@@ -53,7 +52,9 @@ theorem walk (code : HT3.Matched.Blocks im b) (rc : TopCall.Code im b)
   · rintro t outcome _ ⟨ro,extra⟩ _
     rcases outcome with ⟨a,c⟩|x
     · obtain ⟨_,regs,mem,terminal⟩ := ro
-      have offer : Offer b E t (some (a,c)) := ⟨start.kept.fill regs mem,terminal,fun _ => extra⟩
+      have offer : Offer b E t (some (a,c)) :=
+        ⟨start.kept.fill regs mem,terminal,fun _ => ⟨extra.1,extra.2.1,extra.2.2.1,extra.2.2.2.1⟩,
+          fun _ h => by cases h; exact extra.2.2.2.2⟩
       obtain ⟨u,k,path,bound,done⟩ := offer.finish rc
       refine (SimRun.of_steps_val _ path).conseq (bound.trans (le_trans (by decide : 10 ≤ 412807026) (Nat.le_add_left _ _))) ?_
       rintro _ _ _ ⟨rfl,rfl,rfl⟩ _

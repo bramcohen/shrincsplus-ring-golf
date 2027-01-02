@@ -5,10 +5,9 @@ import TopSeekCode
 
 The seek dispatch keeps the heap frames installed by the HT3 frame writer. -/
 namespace Alias29.U2752.HT3.Frames
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-set_option autoImplicit false
 
 theorem Heap.kept {p : Word} {s t v : MachineState} (e : Exit p s t) (k : TopSeek.Kept t v) :
     Heap 823 s v := by

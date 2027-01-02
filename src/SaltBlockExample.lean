@@ -1,5 +1,6 @@
+import SymIrAbbrev2752
 import SaltBlockSteps
-import Alias29RvTactic
+import Alias29RvPath
 import InputLayout2752
 
 /-! A worked example of the two HASH prefixes. The instructions here are
@@ -35,9 +36,16 @@ def scanCode : List (BitVec 32) :=
   [0x00001537, 0x04000593, 0x04050613, 0x012402b3, 0x00553423, 0x0082b2b3,
    0x005482b3, 0x02429293, 0x0242d293, 0x00553823, 0x00000293, 0x00000073]
 
-shrincs_block seedBlock := symRun {} seedCode 0x1000 20
-shrincs_block setupBlock := symRun {} setupCode 0x1050 8
-shrincs_block scanBlock := symRun {} scanCode 0x1070 12
+abbrev seedBlock.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (eC 0), r10 := (eC 0x1000), r11 := (eC 64), r12 := (eC 0x1040) }, [(⟨none, 0x1038#64⟩, (eC 0)), (⟨none, 0x1030#64⟩, (.ld (eC 72))), (⟨none, 0x1028#64⟩, (.ld (eC 64))), (⟨none, 0x1020#64⟩, (.ld (eC 56))), (⟨none, 0x1018#64⟩, (.ld (eC 48))), (⟨none, 0x1010#64⟩, (.ld (eC 8))), (⟨none, 0x1008#64⟩, (.ld (eC 0))), (⟨none, 0x1000#64⟩, (eC 2))], []⟩, (eC 0x104c), .ecall, 19, 19⟩
+theorem seedBlock : (symRun {} seedCode 0x1000 20) = some seedBlock.res := by rfl
+abbrev setupBlock.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (eC 3), r8 := (.ld (eC 0x1040)), r9 := (bR (bL (.ld (eC 0x1048)) (eC 36)) (eC 36)), r10 := (eC 0x1000), r18 := (eC 0) }, [(⟨none, 0x1000#64⟩, (eC 3))], []⟩, (eC 0x1070), .fuel, 8, 8⟩
+theorem setupBlock : (symRun {} setupCode 0x1050 8) = some setupBlock.res := by rfl
+abbrev scanBlock.res : Result :=
+  let e0 := (bA (eR .x8) (eR .x18))
+  ⟨⟨{ RegFile.init with r5 := (eC 0), r10 := (eC 0x1000), r11 := (eC 64), r12 := (eC 0x1040) }, [(⟨none, 0x1010#64⟩, (bR (bL (bA (eR .x9) (.bin .sltu e0 (eR .x8))) (eC 36)) (eC 36))), (⟨none, 0x1008#64⟩, e0)], []⟩, (eC 0x109c), .ecall, 11, 11⟩
+theorem scanBlock : (symRun {} scanCode 0x1070 12) = some scanBlock.res := by rfl
 
 variable {im : Image} {entry s : MachineState} {h : Hash} {i : Nat}
 

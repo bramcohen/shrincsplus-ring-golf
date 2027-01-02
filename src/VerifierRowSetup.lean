@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierForward2752
 
 /-! The sibling half of a verifier ring row. At PC 7040 the current
@@ -72,7 +73,18 @@ structure Loaded (s t : MachineState) (i : Nat) : Prop where
   regs : RegsPreserved [.x6,.x13,.x14,.x15,.x20,.x21,.x22,.x28,.x29] s t
   mem : ∀ p, t.getMem p = s.getMem p
 
-shrincs_block load := symRun {} (part 136 15) (pc 136) 15
+abbrev load.res : Result :=
+  let e0 := (.ld (eR .x8))
+  let e1 := (.un (.ld .bu 6) e0)
+  let e2 := (bL e1 (eC 8))
+  let e3 := (bL (eR .x9) (eC 26))
+  let e4 := (.un (.ld .hu 2) e0)
+  let e5 := (bL e4 (eC 14))
+  let e6 := (bA e3 e5)
+  let e7 := (bA e6 (eC 0x100))
+  let e8 := (bA e7 e2)
+  ⟨⟨{ RegFile.init with r6 := e2, r13 := (.ld (eR .x19)), r14 := (.ld (bA (eR .x19) (eC 8))), r15 := (.ld (bA (eR .x19) (eC 16))), r20 := (eR .x13), r21 := (eR .x14), r22 := (eR .x15), r28 := e8, r29 := e7 }, [], [.valid (mA .x8 6) 1, .align8 (eR .x8), .valid (mA .x8 2) 2, .valid (mA .x19 16) 8, .valid (mA .x19 8) 8, .valid (mA .x19 0) 8]⟩, (.ite .eq e8 e7 (eC 0x1c20) (eC 0x1bbc)), .branch, 15, 15⟩
+theorem load : (symRun {} (part 136 15) (pc 136) 15) = some load.res := by rfl
 
 private theorem valid : ∀ j : Fin 46,
     accessValid (slot j.val + 6) 1 = true ∧ (slot j.val).toNat % 8 = 0 ∧

@@ -32,26 +32,23 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan.Attached (Layer)
 open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall
-open LowerFrames (tipPC seekPC cut addr w)
+open LowerFrames (seekPC addr w)
 open TargetStages (stop)
 open TargetStages.Issue (Prefix TracePrefix)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 4000000
 
 open TopSeek (loc)
 open Tip (matched codeBase)
-open TopHash (pairState pairWords PairReady)
+open TopHash (pairState PairReady)
 open OwnerMatched (at_entry request)
-open TopTwins (charge endWord)
-open LogHeads (Agree appending appendPC tagPC)
-open Uniform2752.JoinLabel (Fits divisor)
+open LogHeads (appending appendPC)
 
 variable {l : Layer} {s : MachineState} {n m : Nat}
 
 /-- The matched pair at a root child when the helper misses: pair call, reply, store head,
 helper call, bucket walk, return to the miss word. END is not advanced. -/
-theorem root_miss (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
+theorem root_miss_paid (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
     (pair : PairReady s) (table : HT3.Matched.Table s n m)
     (near : TopHash.parent s = s.getReg .x6) (low : 0x2060 ≤ (s.getReg .x4).toNat)
     {xs : List Word} {d : Word}
@@ -63,9 +60,9 @@ theorem root_miss (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
     (dup : 256 ≤ xs.length ∨ ∃ p ∈ xs, Far s p ∧ Far s (p + 8) ∧
       s.getMem p = (h (request s)).extractLsb' 0 64 ∧ s.getMem (p + 8) = TopHash.high (h (request s))) :
     ∃ t k, Prefix image h (stop l) s t k ∧ TracePrefix h (stop l) s t k [request s] ∧
-      k ≤ 2616 ∧ t.pc = LogHeads.missPC l ∧ LogHeap.Logical.Keeps s t ∧
+      k ≤ 2616 ∧ FixedSegment image h (Eq t) s (request s).blocks 2627 ∧ t.pc = LogHeads.missPC l ∧ LogHeap.Logical.Keeps s t ∧
       t.getMem 0x2008 = s.getMem 0x2008 ∧
-      ∀ z : Word, 0x2060 ≤ z.toNat →
+      ∀ z : Word, (z.toNat < 0x2000 ∨ 0x2060 ≤ z.toNat) →
         (z.toNat < (TopHash.slot s).toNat ∨ (TopHash.slot s).toNat + 32 ≤ z.toNat) →
         t.getMem z = s.getMem z := by
   let a := h (request s)
@@ -74,7 +71,7 @@ theorem root_miss (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
   let y := TopHash.pairResult s base a
   let w := TopHash.headed y base
   let A := appending l w
-  obtain ⟨p,q⟩ := pair_call' h pc pair
+  obtain ⟨p,q,paid⟩ := pair_call_paid h pc pair
   obtain ⟨run,next,data⟩ := pair.reply_shared (Tip.site l).pair (pc.trans at_entry.symm) a
   obtain ⟨space,yslot,ymod⟩ := table.space.move data.toFrame
   have pos : z.pc = loc (seekPC l) (matched l+14) := by
@@ -116,11 +113,11 @@ theorem root_miss (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
   have before := table.space.nodeBefore
   have hb := table.before
   have dhi := table.space.dest.hi
-  have vmem (z : Word) (hi : 0x2060 ≤ z.toNat)
+  have vmem (z : Word) (hi : z.toNat < 0x2000 ∨ 0x2060 ≤ z.toNat)
       (last : z.toNat < (TopHash.slot s).toNat ∨ (TopHash.slot s).toNat + 32 ≤ z.toNat) :
       w.getMem z = s.getMem z := by
     change (LogHeads.oldNext l w).getMem z = _
-    rw [entry.mem _ (by rw [ppos]; exact last), parsed.mem z (.inr hi)]
+    rw [entry.mem _ (by rw [ppos]; exact last), parsed.mem z hi]
   -- the helper's inputs
   have v20 : accessValid (A.getReg .x4 + 20) 4 = true := by
     rw [Ax4]; exact table.space.nodeFrame.valid 20 4 (by decide) (by decide) (by decide)
@@ -159,7 +156,7 @@ theorem root_miss (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
     rw [pt, sh]
   have keepW (zq : Word) (g : Far s (alignToDword zq)) : A.getWord32 zq = s.getWord32 zq := by
     rw [WordMem.getWord32_eq, WordMem.getWord32_eq,
-      show A.getMem (alignToDword zq) = w.getMem (alignToDword zq) from rfl, vmem _ g.1 g.2]
+      show A.getMem (alignToDword zq) = w.getMem (alignToDword zq) from rfl, vmem _ (.inr g.1) g.2]
   have chainA : LogHeads.Append.Chain A (LogHeads.Append.bucket A) xs d := by
     rw [bucketEq]
     exact LogHeap.Logical.Chain.keep_word chain (fun zq => Far s (alignToDword zq)) cells.1 cells.2 keepW
@@ -173,7 +170,7 @@ theorem root_miss (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
         show (LogHeads.Append.loaded A).getMem (p+8) = w.getMem (p+8) from rfl,
         show (LogHeads.Append.loaded A).getReg .x13 = (LogHeads.oldNext l w).getReg .x13 from rfl,
         show (LogHeads.Append.loaded A).getReg .x15 = (LogHeads.oldNext l w).getReg .x15 from rfl,
-        fr.low, fr.highWord, vmem p f0.1 f0.2, vmem (p+8) f8.1 f8.2] at diff
+        fr.low, fr.highWord, vmem p (.inr f0.1) f0.2, vmem (p+8) (.inr f8.1) f8.2] at diff
       rcases diff with q|q
       · exact q e0
       · exact q e8
@@ -198,7 +195,7 @@ theorem root_miss (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
   have s1 := slice_run (LogHeads.StoreSite.head_new l) c1 (space.head (slice_at (by cases l <;> decide)
     (by cases l <;> decide) (by cases l <;> decide)) next)
   have s2 := slice_run (LogHeads.StoreSite.jal_site l) c2 (LogHeads.StoreSite.call_slice hp)
-  obtain ⟨t1,kh,hrun,_,hexact,out⟩ := LogHeads.Append.indexed_exact (s := A) helper_entry helper_site
+  obtain ⟨t1,kh,hrun,hkh,hexact,out⟩ := LogHeads.Append.indexed_exact (s := A) helper_entry helper_site
     rfl v20 v8 near' chainA
   have s3 := slice_run helper_at c3 hrun
   obtain ⟨t1pc,t1mem⟩ := out.miss bad
@@ -226,8 +223,9 @@ theorem root_miss (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
   obtain ⟨x,y2⟩ := (LogHeads.StoreSite.Quiet.join (LogHeads.StoreSite.Quiet.join (LogHeads.StoreSite.Quiet.join q1 s1.2) s2.2) s3.2).sound h
   have t1m (z : Word) : t1.getMem z = w.getMem z := by
     unfold MachineState.getMem; rw [t1mem]; rfl
-  refine ⟨t1,_,p.trans x,q.trans y2,?_,?_,?_,?_,?_⟩
+  refine ⟨t1,_,p.trans x,q.trans y2,?_,?_,?_,?_,?_,?_⟩
   · omega
+  · exact fixed_tail paid (((r1.trans s1.1).trans s2.1).trans s3.1) (by omega)
   · rw [t1pc, show (LogHeads.Append.loaded A).getReg .x1 = appendPC l + 4 from
       LogHeads.appending_x1 (l := l) (w := w)]
     cases l <;> decide
@@ -246,6 +244,26 @@ theorem root_miss (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
     rw [t1m]
     exact vmem z hi last
 
+theorem root_miss (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
+    (pair : PairReady s) (table : HT3.Matched.Table s n m)
+    (near : TopHash.parent s = s.getReg .x6) (low : 0x2060 ≤ (s.getReg .x4).toNat)
+    {xs : List Word} {d : Word}
+    (chain : LogHeads.Append.Chain s (LogHeads.Append.pointer s (s.getReg .x4 + 8) +
+      BitVec.ofNat 64 (4 * ((h (request s)).toNat % 2^120 % m))) xs d)
+    (cells : Far s (alignToDword (LogHeads.Append.pointer s (s.getReg .x4 + 8) +
+      BitVec.ofNat 64 (4 * ((h (request s)).toNat % 2^120 % m)))) ∧
+      ∀ p ∈ xs, Far s (alignToDword (p + 28)))
+    (dup : 256 ≤ xs.length ∨ ∃ p ∈ xs, Far s p ∧ Far s (p + 8) ∧
+      s.getMem p = (h (request s)).extractLsb' 0 64 ∧ s.getMem (p + 8) = TopHash.high (h (request s))) :
+    ∃ t k, Prefix image h (stop l) s t k ∧ TracePrefix h (stop l) s t k [request s] ∧
+      k ≤ 2616 ∧ t.pc = LogHeads.missPC l ∧ LogHeap.Logical.Keeps s t ∧
+      t.getMem 0x2008 = s.getMem 0x2008 ∧
+      ∀ z : Word, 0x2060 ≤ z.toNat →
+        (z.toNat < (TopHash.slot s).toNat ∨ (TopHash.slot s).toNat + 32 ≤ z.toNat) →
+        t.getMem z = s.getMem z := by
+  obtain ⟨t,k,p,q,b,_,pos,r,m,g⟩ := root_miss_paid h pc pair table near low chain cells dup
+  exact ⟨t,k,p,q,b,pos,r,m,fun z hi => g z (.inr hi)⟩
+
 end Alias29.U2752.SignerLog.Scan.PathWindow.Matched
 
 namespace Alias29.U2752.LogHeap.Logical
@@ -253,10 +271,9 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (choose w count addr base addr_nat seekPC)
-open TopSeek (Span loc)
+open LowerFrames (w count addr base seekPC)
+open TopSeek (loc)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 3000000
 
@@ -372,7 +389,7 @@ theorem MatchAt.realizes_keep (a : MatchAt l I H s li ri)
 
 /-- Phase rule 5 at a root child when the helper misses: the bucket of the reply holds 256
 records or one with the reply's limbs. The run ends at the miss word, still realizing `H`. -/
-theorem MatchAt.run_miss (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
+theorem MatchAt.run_miss_frame (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
     (dup : 256 ≤ (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length ∨
       ∃ k, k < H.top.recs.length ∧
         (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).tag = BitVec.ofNat 32 (H.label l (h (pairQuery l I H li ri))) ∧
@@ -380,7 +397,7 @@ theorem MatchAt.run_miss (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.a
         (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).hi = TopHash.high (h (pairQuery l I H li ri))) :
     ∃ t k, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
       TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
-      k ≤ 2616 ∧ Realizes l I H t ∧ t.pc = LogHeads.missPC l := by
+      Traverse.StepFrame h s t [pairQuery l I H li ri] 2627 ∧ k ≤ 2616 ∧ Realizes l I H t ∧ t.pc = LogHeads.missPC l := by
   have rq := a.request
   let v := h (pairQuery l I H li ri)
   have hv : @Eq (BitVec 256) (h (OwnerMatched.request s)) (h (pairQuery l I H li ri)) := by rw [rq]
@@ -464,11 +481,47 @@ theorem MatchAt.run_miss (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.a
         refine ⟨?_,?_⟩
         · rw [hv,rc.lo,← glo]; exact elo
         · rw [hv,rc.hi,← glo]; exact ehi
-  obtain ⟨t,k,pre,trace,cost,tpc,same,tree,keep⟩ :=
-    SignerLog.Scan.PathWindow.Matched.root_miss (l := l) h a.pc a.ready a.table near a.low_frame
+  obtain ⟨t,k,pre,trace,cost,paid,tpc,same,tree,keep⟩ :=
+    SignerLog.Scan.PathWindow.Matched.root_miss_paid (l := l) h a.pc a.ready a.table near a.low_frame
       chain' cells dup'
-  rw [rq] at trace
-  refine ⟨t,k,pre,trace,cost,a.realizes_keep (fun z lo out => keep z lo (by rw [slotN]; exact out))
+  rw [rq] at trace paid
+  have hf : HeadFrame s t := by
+    intro q lo hi _
+    have base := lists_low hA.le
+    exact keep q (by omega) (.inl (by rw [slotN]; omega))
+  have sm : Traverse.SearchMemory s t := by
+    intro z hz
+    have base := lists_low hA.le
+    have room := a.room
+    have bank := Traverse.list_bank (l := l) (j := H.active + 1) hA
+    rw [list_step hA] at bank
+    exact keep z (by omega) (by rw [slotN]; omega)
+  refine ⟨t,k,pre,trace,Traverse.StepFrame.of_run hf sm
+    (by simpa [Traverse.queryBlocks] using paid),cost,a.realizes_keep (fun z lo out => keep z (.inr lo) (by rw [slotN]; exact out))
     tree same,tpc⟩
+
+theorem MatchAt.run_miss_head (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
+    (dup : 256 ≤ (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length ∨
+      ∃ k, k < H.top.recs.length ∧
+        (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).tag = BitVec.ofNat 32 (H.label l (h (pairQuery l I H li ri))) ∧
+        (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).lo = (h (pairQuery l I H li ri)).extractLsb' 0 64 ∧
+        (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).hi = TopHash.high (h (pairQuery l I H li ri))) :
+    ∃ t k, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
+      HeadFrame s t ∧ k ≤ 2616 ∧ Realizes l I H t ∧ t.pc = LogHeads.missPC l := by
+  obtain ⟨t,k,p,q,f,r⟩ := a.run_miss_frame one h dup
+  exact ⟨t,k,p,q,f.1,r⟩
+
+theorem MatchAt.run_miss (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
+    (dup : 256 ≤ (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length ∨
+      ∃ k, k < H.top.recs.length ∧
+        (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).tag = BitVec.ofNat 32 (H.label l (h (pairQuery l I H li ri))) ∧
+        (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).lo = (h (pairQuery l I H li ri)).extractLsb' 0 64 ∧
+        (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).hi = TopHash.high (h (pairQuery l I H li ri))) :
+    ∃ t k, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
+      k ≤ 2616 ∧ Realizes l I H t ∧ t.pc = LogHeads.missPC l := by
+  obtain ⟨t,k,pre,tr,_,rest⟩ := a.run_miss_head one h dup
+  exact ⟨t,k,pre,tr,rest⟩
 
 end Alias29.U2752.LogHeap.Logical

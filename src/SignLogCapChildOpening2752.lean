@@ -10,9 +10,8 @@ open Signer.Scan
 open Signer.Scan.Stores.Cached (Args Valid)
 open Signer.Scan.Stores.Menu (Bounds)
 open Signer.MenuMiss (nonce quarter_cell)
-open Reveal.Opening (Row half quarter record)
+open Reveal.Opening (Row half quarter)
 open Attached.Route.HeadTrail (Opening)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1600000
 
@@ -28,7 +27,7 @@ theorem CacheOK.nonceBound (ok : CacheOK q entry t) {o : Fin 64} {i j : Fin 2} {
   rw [low,BitVec.truncate_eq_setWidth,BitVec.toNat_setWidth,Signer.MenuMiss.w,BitVec.toNat_ofNat]
   omega
 
-theorem CacheOK.opening (ok : CacheOK q entry t) (v : Valid g) (bounds : Bounds g s) (act : g.owner.toNat < 2^(entry.getMem 4376).toNat)
+theorem CacheOK.opening (ok : CacheOK q entry t) (v : Signer.Scan.Stores.Cached.Valid g) (bounds : Bounds g s) (act : g.owner.toNat < 2^(entry.getMem 4376).toNat)
     (hx : t.getReg .x17 = g.dest)
     (hl : t.getWord32 (g.link 0) = (Stores.Cached.ptr g s 0).truncate 32)
     (hr : t.getWord32 (g.link 1) = (Stores.Cached.ptr g s 1).truncate 32)

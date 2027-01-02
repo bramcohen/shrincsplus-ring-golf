@@ -5,11 +5,10 @@ import Alias29TreeDouble
 already determined by the ideal endpoints of leaf eight. -/
 
 namespace Alias29.U2752.HT3.Launch
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1400000
 

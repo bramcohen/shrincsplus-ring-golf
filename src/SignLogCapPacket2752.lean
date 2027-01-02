@@ -7,7 +7,7 @@ import Alias29StartBase
 
 /-! See docs/reduction/SignLogCapPacket2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.OfferWire
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.S2795.Machine.Base (nat_lor_eq_add_of_shift)
 open Alias29.U2752.Signer.Scan
 open Attached (Layer)
@@ -17,7 +17,6 @@ open TargetStages (rowIndex basePlace)
 open Uniform2752.Digest (Place)
 open Uniform2752.GiveUp.LogRows (digit upperDigits digit_bound upper_bound payload)
 open Uniform2752.GiveUp.LogRows.Orders (Label wire pack payload_pack)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 
@@ -46,7 +45,7 @@ theorem fields (coords : Stores.Decoded d p) (mem : ∀ q, Fields q → s.getMem
     · exact coords.slot
     · exact coords.row
 
-private theorem tag (p : Place) (i : Fin 4) :
+theorem tag (p : Place) (i : Fin 4) :
     (BitVec.ofNat 64 (digit p i) <<< (12 : Nat)) ||| BitVec.ofNat 64 (4+256*i.val) =
       BitVec.ofNat 64 (digit p i * 4096 + (4+256*i.val)) := by
   have bound := digit_bound p i
@@ -59,7 +58,7 @@ private theorem tag (p : Place) (i : Fin 4) :
     Nat.or_comm,nat_lor_eq_add_of_shift (by omega)]
   omega
 
-private theorem shifted (f : FieldsAt s p) (i : Fin 4) :
+theorem shifted (f : FieldsAt s p) (i : Fin 4) :
     s.getMem 4320 >>> ([9,19,28,37] : List ℕ)[i.val]'(by change i.val < 4; exact i.isLt) =
       BitVec.ofNat 64 (upperDigits p i) := by
   apply BitVec.eq_of_toNat_eq

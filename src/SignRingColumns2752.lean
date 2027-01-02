@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignRingLaunch2752
 
 /-! Commit the three limbs at the current row pointer, then advance
@@ -68,7 +69,10 @@ theorem Site.keep (r : Site d j i n s) (f : Hold s t) : Site d j i n t := by
   · rw [f.mem _ (by decide),r.height]
   · rw [f.reg _ (by decide),f.reg _ (by decide)]; exact r.choice
 
-shrincs_block save := symRun {} (part 203 6) (pc 203) 6
+abbrev save.res : Result :=
+  let e0 := (bA (eR .x22) (eC 1))
+  ⟨⟨{ RegFile.init with r20 := (bA (eR .x20) (eC 32)), r22 := e0 }, [((mA .x20 16), (eR .x15)), ((mA .x20 8), (eR .x14)), ((mA .x20 0), (eR .x13))], [.valid (mA .x20 16) 8, .valid (mA .x20 8) 8, .valid (mA .x20 0) 8]⟩, (.ite .ltu e0 (eR .x21) (eC 0x6afc) (eC 0x6cd4)), .branch, 6, 6⟩
+theorem save : (symRun {} (part 203 6) (pc 203) 6) = some save.res := by rfl
 
 theorem commit (hp : s.pc = pc 203) (r : Site d j i n s) (hi : i < width d j) :
     ∃ t, Steps image s 6 6 t ∧ t.pc = (if i+1 < width d j then pc 91 else pc 209) ∧

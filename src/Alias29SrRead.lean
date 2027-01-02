@@ -12,6 +12,7 @@ namespace Alias29.Images.FieldTree.Sr
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.S2795 ShrincsGolfCandidate.S2795.Wire
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open Alias29.Images.Dp Alias29.Images.Startup
 open Alias29.Images.Pk (allClob hashBufRange)
 open ShrincsGolfCandidate.S2795.Machine.Base Alias29.Images.FieldTree Alias29.Images.Dp
@@ -20,11 +21,38 @@ set_option maxRecDepth 8000
 
 variable {image : Image} {b : Word} {T : Tab}
 
-shrincs_block rd1 := symRun { noAlias := true } (CODE_ms_read.take 2) 0x1000#64 2
-shrincs_block rd2 := symRun {} ((CODE_ms_read.drop 3).take 2) 0x1000#64 2
-shrincs_block rd3 := symRun {} ((CODE_ms_read.drop 5).take 1) 0x1000#64 1
-shrincs_block rd4 := symRun {} ((CODE_ms_read.drop 6).take 2) 0x1000#64 2
-shrincs_block rd5 := symRun { noAlias := true } ((CODE_ms_read.drop 9).take 20) 0x1000#64 20
+abbrev rd1.res : Result :=
+  ⟨⟨RegFile.init, [((zM .x2 112), (zR .x10)), ((zM .x2 136), (zR .x1))], [zV .x2 112, zV .x2 136]⟩, (zC 0x1008), .fuel, 2, 2⟩
+theorem rd1 : (symRun { noAlias := true } (CODE_ms_read.take 2) 0x1000#64 2) = some rd1.res := by rfl
+abbrev rd2.res : Result :=
+  ⟨⟨{ RegFile.init with r31 := (zR .x23) }, [], []⟩, (.ite .geu (zR .x8) (zR .x20) (zC 0x100c) (zC 0x1008)), .branch, 2, 2⟩
+theorem rd2 : (symRun {} ((CODE_ms_read.drop 3).take 2) 0x1000#64 2) = some rd2.res := by rfl
+abbrev rd3.res : Result :=
+  ⟨⟨{ RegFile.init with r31 := (.ld (zA (zR .x9) (zC 24))) }, [], [zV .x9 24]⟩, (zC 0x1004), .fuel, 1, 1⟩
+theorem rd3 : (symRun {} ((CODE_ms_read.drop 5).take 1) 0x1000#64 1) = some rd3.res := by rfl
+abbrev rd4.res : Result :=
+  ⟨⟨{ RegFile.init with r14 := (zC 32), r15 := (.ld (zA (zR .x9) (zC 32))) }, [], [zV .x9 32]⟩, (zC 0x1008), .fuel, 2, 2⟩
+theorem rd4 : (symRun {} ((CODE_ms_read.drop 6).take 2) 0x1000#64 2) = some rd4.res := by rfl
+abbrev rd5.res : Result :=
+  let e0 := (zX (zR .x8) (zC 1))
+  let e1 := (zA (zR .x9) (zC 40))
+  let e2 := (.ld e1)
+  let e3 := (zL e0 e2)
+  let e4 := (zA e3 (zR .x15))
+  let e5 := (zA e4 (zR .x30))
+  let e6 := (.ld e5)
+  let e7 := (zL e6 (zC 32))
+  let e8 := (zG e7 (zC 32))
+  let e9 := (zG (zR .x8) (zC 1))
+  let e10 := (zL e9 (zC 5))
+  let e11 := (zA (zR .x22) e10)
+  let e12 := (zA e11 (zC 8))
+  let e13 := (.ld e12)
+  let e14 := (zA e13 (zC 1))
+  let e15 := (zA (zR .x2) (zC 112))
+  let e16 := (.ld e15)
+  ⟨⟨{ RegFile.init with r1 := (.ld (zA (zR .x2) (zC 136))), r5 := e8, r6 := e14, r7 := e16, r8 := e9, r9 := (zA (zR .x9) (zC 0xffffffffffffffc0)), r24 := e11, r25 := (.ld e11) }, [(⟨(some e11), 24#64⟩, e8), (⟨(some e11), 16#64⟩, e16), (⟨(some e11), 8#64⟩, e14)], [.ne (zM .x2 136) ⟨(some e11), 8#64⟩, .ne (zM .x2 136) ⟨(some e11), 16#64⟩, .ne (zM .x2 136) ⟨(some e11), 24#64⟩, zV .x2 136, .valid ⟨(some e11), 0#64⟩ 8, .valid ⟨(some e11), 24#64⟩ 8, .valid ⟨(some e11), 16#64⟩ 8, .valid ⟨(some e11), 8#64⟩ 8, zV .x2 112, .valid ⟨(some e5), 0#64⟩ 8, zV .x9 40]⟩, (zC 0x1050), .fuel, 20, 20⟩
+theorem rd5 : (symRun { noAlias := true } ((CODE_ms_read.drop 9).take 20) 0x1000#64 20) = some rd5.res := by rfl
 
 theorem NodeK.congr {s t : MachineState} {i rd : Nat} {es : List PEnt} (h : NodeK T s i rd es) (h0 : t.getMem (BitVec.ofNat 64 (Tab.sa i)) = s.getMem (BitVec.ofNat 64 (Tab.sa i)))
     (h1 : Eqr s t (T.eb i) (T.eb i + 24 * es.length)) (h2 : Eqr s t (T.lb i) (T.lb i + 8 * 2 ^ T.bt i)) : NodeK T t i rd es :=
@@ -138,7 +166,7 @@ theorem read_specB (hc : SrAt image b) (h : TabOK T) : ReadSpecB image b T := by
   -- mask, field, bucket base
   obtain ⟨s4, n4, hn4, t4, x31, M4⟩ : ∃ u n, n ≤ 3 ∧ Stp image (ad b 601) n 6 [.x31] s3 u ∧ u.getReg .x31 = BitVec.ofNat 64 (2 ^ T.bt c - 1) ∧ ∀ a, u.getMem a = s1.getMem a := by
     obtain ⟨u, hu, u31, mu⟩ : ∃ u, Stp image (ad b 601) 2 (if (s3.getReg .x8).toNat < (s3.getReg .x20).toNat then 5 else 6) [.x31] s3 u ∧ u.getReg .x31 = s3.getReg .x23 ∧ ∀ a, u.getMem a = s3.getMem a :=
-      ⟨_, ⟨symRun_reloc rd2 rfl (CodeAt.sub hc.read 3 2 (by decide)) s3 q3 (by trivial), by rw [SymState.toState_pc]; dsimp only [rd2.res, E.eval]; exact pcF (by sr_c) rfl rfl,
+      ⟨_, ⟨symRun_reloc rd2 rfl (CodeAt.sub hc.read 3 2 (by decide)) s3 q3 (by trivial), by rw [SymState.toState_pc]; dsimp only [rd2.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl,
         SymState.regsPreserved rfl s3 _⟩, rfl, fun a => rfl⟩
     rw [k3 _ (by decide), k3 _ (by decide), hA.1, hE.s4, tn (by omega), tn (by omega)] at hu
     have hb := (h.bt c n1).2.2

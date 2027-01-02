@@ -9,15 +9,13 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan.Stores.OwnerOffer (Tree)
 open TargetStages.Issue (Prefix TracePrefix ownerStop)
 open TopSeek (loc)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
-open TopHash (pairState pairWords PairReady)
-open OwnerMatched (at_entry request)
-open TopTwins (charge endWord)
+open TopHash (PairReady)
+open OwnerMatched (request)
 open LogHeads (Agree)
-open Matched (restore restore_agree)
+open Matched (restore_agree)
 variable {l : Tree} {s t u : MachineState} {n m : Nat} {h : Hash}
 
 /-- The nonroot match on the installed image with the sharper exit. -/

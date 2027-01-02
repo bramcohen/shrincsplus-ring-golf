@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignPackHigh
 
 /-! Packer status returns, the actual call, and the two terminal paths
@@ -22,8 +23,12 @@ private theorem call_at : CodeAt image 0x74a4 callCode := CodeAt.sub caller_at 0
 private theorem check_at : CodeAt image 0x74ac checkCode := CodeAt.sub caller_at 2 2 (by decide)
 private theorem exit_at : CodeAt image 0x74b4 exitCode := CodeAt.sub caller_at 4 3 (by decide)
 
-shrincs_block call := symRun {} callCode 0x74a4 2
-shrincs_block success := symRun {} exitCode 0x74b4 3
+abbrev call.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x74ac), r10 := (.ld (bA (eR .x2) (eC 48))) }, [], [.valid (mA .x2 48) 8]⟩, (eC 0x621c), .jump, 2, 2⟩
+theorem call : (symRun {} callCode 0x74a4 2) = some call.res := by rfl
+abbrev success.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (eC 1), r10 := (eC 0) }, [], []⟩, (eC 0x74bc), .ecall, 2, 2⟩
+theorem success : (symRun {} exitCode 0x74b4 3) = some success.res := by rfl
 
 variable {s t : MachineState}
 

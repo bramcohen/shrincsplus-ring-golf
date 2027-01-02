@@ -6,6 +6,7 @@ namespace Alias29.Images.Startup
 open ShrincsGolfCandidate.S2795.Machine.Base
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
 def callerClob : List Reg :=
@@ -40,8 +41,12 @@ theorem shr19 {nd : Node} : nodeLo0 nd >>> 19 ||| nodeLo1 nd <<< 45 = BitVec.ofN
     omega
   · rw [BitVec.toNat_ushiftRight, e1, Nat.shiftRight_eq_div_pow, BitVec.toNat_ofNat]; omega
 
-shrincs_block stripIn := symRun {} ((CODE_SG_strip.drop 0).take 4) (PC_SG_strip + BitVec.ofNat 64 (4*0)) 60
-shrincs_block stripOut := symRun {} ((CODE_SG_strip.drop 4).take 3) (PC_SG_strip + BitVec.ofNat 64 (4*4)) 60
+abbrev stripIn.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (zC 0x43dc), r5 := (zC 5), r12 := (zU (zR .x12) (zC 5)), r17 := (zR .x1) }, [], []⟩, (zC 0x2644), .jump, 4, 7⟩
+theorem stripIn : (symRun {} ((CODE_SG_strip.drop 0).take 4) (PC_SG_strip + BitVec.ofNat 64 (4*0)) 60) = some stripIn.res := by rfl
+abbrev stripOut.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (zC 5), r12 := (.bin .divu (zR .x12) (zC 5)) }, [], []⟩, (zN (zR .x17) (zC 0xfffffffffffffffe)), .jump, 3, 6⟩
+theorem stripOut : (symRun {} ((CODE_SG_strip.drop 4).take 3) (PC_SG_strip + BitVec.ofNat 64 (4*4)) 60) = some stripOut.res := by rfl
 
 /-- The wrapper keeps the caller's return address in x17 across divmod. -/
 theorem strip_run (s : MachineState) (hp : s.pc = PC_SG_strip) {x : Nat} (hx : x < 2 ^ 128)

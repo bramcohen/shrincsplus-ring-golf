@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import DigitScanCode
 
 /-! §3.4. One relocatable half-decoder. Each descriptor contains an
@@ -61,8 +62,13 @@ private theorem access {a : Nat} (aligned : a % 8 = 0) (fits : a + 8 ≤ MEMORY_
     rw [bv_ofNat_toNat_of_lt (by omega)]
     assumption
 
-shrincs_block readRun := symRun {} ((code.drop 1).take 2) 4096#64 2
-shrincs_block saveRun := symRun {} ((code.drop 16).take 5) 4096#64 5
+abbrev readRun.res : Result :=
+  ⟨⟨{ RegFile.init with r8 := (.ld (eR .x19)), r16 := (.ld (bA (eR .x19) (eC 8))) }, [], [.valid (mA .x19 8) 8, .valid (mA .x19 0) 8]⟩, (eC 0x1008), .fuel, 2, 2⟩
+theorem readRun : (symRun {} ((code.drop 1).take 2) 4096#64 2) = some readRun.res := by rfl
+abbrev saveRun.res : Result :=
+  let e0 := (bA (eR .x21) (eC 0xffffffffffffffff))
+  ⟨⟨{ RegFile.init with r19 := (bA (eR .x19) (eC 16)), r20 := (bA (eR .x20) (eC 8)), r21 := e0 }, [((mA .x20 0), (eR .x18))], [.valid (mA .x20 0) 8]⟩, (.ite .ne e0 (eC 0) (eC 0xfc4) (eC 0x1014)), .branch, 5, 5⟩
+theorem saveRun : (symRun {} ((code.drop 16).take 5) 4096#64 5) = some saveRun.res := by rfl
 
 theorem read (hc : CodeAt im pc code) (here : s.pc = pc + 4#64)
     (ptr : s.getReg .x19 = BitVec.ofNat 64 desc)

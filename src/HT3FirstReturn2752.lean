@@ -13,7 +13,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open ShrincsGolfCandidate.S2795.Scheme (hQuery)
 open TopSeek
 open Frames (addr)
-set_option autoImplicit false
 set_option maxRecDepth 8000
 set_option maxHeartbeats 1200000
 

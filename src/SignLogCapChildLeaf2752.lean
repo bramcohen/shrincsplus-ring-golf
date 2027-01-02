@@ -8,7 +8,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Scan Scan.Stores OwnerTip
 open LogHeads.Bucket.Site
 open LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen decoded limbs payload_bound)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 1600000
 

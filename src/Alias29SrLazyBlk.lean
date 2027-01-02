@@ -22,6 +22,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.S2795 ShrincsGolfCandidate.S2795.Wire
 open ShrincsGolfCandidate.S2795.Scheme (hQuery)
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open Alias29.Images.Dp Alias29.Images.Startup
 open Alias29.Images.Pk (allClob hashBufRange)
 open ShrincsGolfCandidate.S2795.Machine.Base Alias29.Images.FieldTree Alias29.Images.FieldTree
@@ -209,11 +210,30 @@ open Alias29.Images.Pk (allClob)
 
 set_option maxRecDepth 8000
 
-shrincs_block l1 := symRun {} ((CODE_ms_search.drop 42).take 4) 0x1000#64 9
-shrincs_block l2 := symRun {} ((CODE_ms_search.drop 46).take 2) 0x1000#64 9
-shrincs_block l3 := symRun {} ((CODE_ms_search.drop 48).take 2) 0x1000#64 9
-shrincs_block l4 := symRun {} ((CODE_ms_search.drop 50).take 6) 0x1000#64 9
-shrincs_block l5 := symRun {} ((CODE_ms_search.drop 61).take 1) 0x1000#64 9
+abbrev l1.res : Result :=
+  let e0 := (zL (zR .x8) (zC 5))
+  let e1 := (zA (zR .x22) e0)
+  ⟨⟨{ RegFile.init with r5 := e0, r24 := e1, r25 := (.ld e1) }, [], [.valid ⟨(some e1), 0#64⟩ 8]⟩, (.ite .geu (zR .x8) (zR .x20) (zC 0x104c) (zC 0x1010)), .branch, 4, 4⟩
+theorem l1 : (symRun {} ((CODE_ms_search.drop 42).take 4) 0x1000#64 9) = some l1.res := by rfl
+abbrev l2.res : Result :=
+  let e0 := (zA (zR .x9) (zC 16))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r6 := e1 }, [], [zV .x9 16]⟩, (.ite .geu (zR .x25) e1 (zC 0x1118) (zC 0x1008)), .branch, 2, 2⟩
+theorem l2 : (symRun {} ((CODE_ms_search.drop 46).take 2) 0x1000#64 9) = some l2.res := by rfl
+abbrev l3.res : Result :=
+  let e0 := (zA (zR .x24) (zC 24))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r7 := e1 }, [], [zV .x24 24]⟩, (.ite .ne e1 (zC 0) (zC 0x1020) (zC 0x1008)), .branch, 2, 2⟩
+theorem l3 : (symRun {} ((CODE_ms_search.drop 48).take 2) 0x1000#64 9) = some l3.res := by rfl
+abbrev l4.res : Result :=
+  let e0 := (zA (zR .x24) (zC 8))
+  let e1 := (.ld e0)
+  let e2 := (zN e1 (zC 1))
+  ⟨⟨{ RegFile.init with r5 := e2, r8 := (zA (zL (zR .x8) (zC 1)) e2), r9 := (zA (zR .x9) (zC 64)) }, [], [zV .x24 8]⟩, (zC 0xfe0), .jump, 6, 6⟩
+theorem l4 : (symRun {} ((CODE_ms_search.drop 50).take 6) 0x1000#64 9) = some l4.res := by rfl
+abbrev l5.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .geu (zR .x25) (zR .x21) (zC 0x10dc) (zC 0x1004)), .branch, 1, 1⟩
+theorem l5 : (symRun {} ((CODE_ms_search.drop 61).take 1) 0x1000#64 9) = some l5.res := by rfl
 
 variable {image : Image} {b : Word} {T : Tab} {c : Ctx} {s : MachineState}
 

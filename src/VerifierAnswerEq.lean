@@ -10,7 +10,7 @@ and `h (msg c m) : Id (HashSpec.Range (msg c m))`. Written as `answer h input = 
 takes its type from the left side. The kernel must then show
 `Range (msg (salt …) m) ≡ Range (msg c m)`. Both sides have the head `Range`, so it compares the
 arguments first, unfolding `msg`, `mkQuery`, `words` and `packWords` on symbolic data, and runs
-out of memory. The statement alone, with proof `sorry`, exceeds 16 GB.
+out of memory. The statement alone, even without a proof body, exceeds 16 GB.
 At `BitVec 256` each side reduces to `BitVec 256` by unfolding `Range` (`HashSpec = ofFn fun _ =>
 BitVec 256`). The `rw` motive `fun x => h (msg x m) = h (msg c m)` is then also checked at
 `BitVec 256`. A term proof through `Eq.trans` with `answer_def` puts the `Range` type back and

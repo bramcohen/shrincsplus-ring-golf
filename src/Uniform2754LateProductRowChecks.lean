@@ -4,10 +4,10 @@ import Uniform2754LateProductSetup
 /-! Finite checks independent of the proof that the packed rates are adequate. -/
 namespace Uniform2754.LateProduct.Fast
 
-structure RowChecks (A : Bank) (n u c : ℕ) : Prop where
-  setup : setupOK n u c = true
-  rows : ∀ b, 1 ≤ b → b < 8 → ∀ i k, k ≤ n → fullOK (run A) n u c b i k = true
-  initial : ∀ k ≤ n, firstOK (zero A) n u c k = true
+structure RowChecks (A : Bank) (C : Witness) (n u c : ℕ) : Prop where
+  setup : setupOK C n u c = true
+  rows : ∀ b, 1 ≤ b → b < 8 → ∀ i k, k ≤ n → fullOK C (run A) n u c b i k = true
+  initial : ∀ k ≤ n, firstOK C (zero A) n u c k = true
 
 def allK (n : ℕ) (f : ℕ → Bool) := (List.range (n+1)).all f
 

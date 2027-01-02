@@ -11,25 +11,21 @@ theorem cell09w16 : LiteralProof 0 8 := by
     unfold baseFits
     intro i h k; omega
   · exact _root_.Alias29.Integer.Alias29Check09.result
-#print axioms cell09w16
 theorem cell09w32 : LiteralProof 1 8 := by
   constructor
   · change baseFits 32 9
     unfold baseFits
     intro i h k; omega
   · exact _root_.Alias29.Integer.Alias29Check09.W32.result
-#print axioms cell09w32
 theorem cell09w64 : LiteralProof 2 8 := by
   constructor
   · change baseFits 64 9
     unfold baseFits
     intro i h k; omega
   · exact _root_.Alias29.Integer.Alias29Check09.W64.result
-#print axioms cell09w64
 theorem load09 (k : Fin 3) : LiteralProof k 8 := by
   fin_cases k
   · exact cell09w16
   · exact cell09w32
   · exact cell09w64
-#print axioms load09
 end Short2755.Primary.RootGame.Alias29.Reentry

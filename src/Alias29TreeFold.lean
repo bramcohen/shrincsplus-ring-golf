@@ -4,6 +4,7 @@ import Alias29TreeCoefRun
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base Startup Dp
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
@@ -180,19 +181,67 @@ def rfAdd : List (BitVec 32) := (CODE_run_fold.drop 72).take 1
 def rfEnd : List (BitVec 32) := (CODE_run_fold.drop 73).take 2
 def rfFin : List (BitVec 32) := (CODE_run_fold.drop 75).take 3
 
-shrincs_block rfHeadS := symRun {} rfHead 0x1000#64 8
-shrincs_block rfSelS := symRun {} rfSel 0x1000#64 4
-shrincs_block rfIniS := symRun {} rfIni 0x1000#64 8
-shrincs_block rfPairS := symRun { noAlias := true } rfPair 0x1000#64 20
-shrincs_block rfBeqS := symRun {} rfBeq 0x1000#64 4
-shrincs_block rfSetS := symRun {} rfSet 0x1000#64 30
-shrincs_block rfPreS := symRun {} rfPre 0x1000#64 10
-shrincs_block rfPostS := symRun {} rfPost 0x1000#64 16
-shrincs_block rfAddS := symRun {} rfAdd 0x1000#64 4
-shrincs_block rfEndS := symRun {} rfEnd 0x1000#64 4
-shrincs_block rfFinS := symRun {} rfFin 0x1000#64 6
+abbrev rfHeadS.res : Result :=
+  let e0 := (zG (zR .x13) (zC 28))
+  let e1 := (zG (zR .x13) (zC 12))
+  let e2 := (zN e1 (zC 1))
+  let e3 := (zA e2 (zC 18))
+  ⟨⟨{ RegFile.init with r5 := e0, r6 := e2, r7 := e3 }, [], []⟩, (.ite .ltu e0 e3 (zC 0x113c) (zC 0x1014)), .branch, 5, 5⟩
+theorem rfHeadS : (symRun {} rfHead 0x1000#64 8) = some rfHeadS.res := by rfl
+abbrev rfSelS.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (zR .x5) (zR .x7) (zC 0x105c) (zC 0x1004)), .branch, 1, 1⟩
+theorem rfSelS : (symRun {} rfSel 0x1000#64 4) = some rfSelS.res := by rfl
+abbrev rfIniS.res : Result :=
+  ⟨⟨{ RegFile.init with r7 := (zC 0x3600), r28 := (zC 0x1000), r29 := (zA (zR .x6) (zC 9)), r30 := (zR .x24) }, [], []⟩, (zC 0x1014), .endOfCode, 5, 5⟩
+theorem rfIniS : (symRun {} rfIni 0x1000#64 8) = some rfIniS.res := by rfl
+abbrev rfPairS.res : Result :=
+  let e0 := (zA (zR .x29) (zC 0xffffffffffffffff))
+  let e1 := (zA (zR .x28) (zC 0x628))
+  let e2 := (.ld e1)
+  ⟨⟨{ RegFile.init with r7 := (zA (zR .x7) (zC 72)), r28 := (zA (zR .x28) (zC 32)), r29 := e0, r30 := (zG (zR .x30) (zC 2)), r31 := e2 }, [((zM .x7 64), e2), ((zM .x7 56), (.ld (zA (zR .x28) (zC 0x620)))), ((zM .x7 48), (.ld (zA (zR .x28) (zC 0x618)))), ((zM .x7 40), (.ld (zA (zR .x28) (zC 0x610)))), ((zM .x7 16), (zR .x14)), ((zM .x7 0), (zL (zN (zR .x30) (zC 3)) (zC 41)))], [zV .x7 64, .ne (zM .x28 0x628) (zM .x7 0), .ne (zM .x28 0x628) (zM .x7 16), .ne (zM .x28 0x628) (zM .x7 40), .ne (zM .x28 0x628) (zM .x7 48), .ne (zM .x28 0x628) (zM .x7 56), zV .x28 0x628, zV .x7 56, .ne (zM .x28 0x620) (zM .x7 0), .ne (zM .x28 0x620) (zM .x7 16), .ne (zM .x28 0x620) (zM .x7 40), .ne (zM .x28 0x620) (zM .x7 48), zV .x28 0x620, zV .x7 48, .ne (zM .x28 0x618) (zM .x7 0), .ne (zM .x28 0x618) (zM .x7 16), .ne (zM .x28 0x618) (zM .x7 40), zV .x28 0x618, zV .x7 40, .ne (zM .x28 0x610) (zM .x7 0), .ne (zM .x28 0x610) (zM .x7 16), zV .x28 0x610, zV .x7 16, zV .x7 0]⟩, (.ite .ne e0 (zC 0) (zC 0x1000) (zC 0x1044)), .branch, 17, 17⟩
+theorem rfPairS : (symRun { noAlias := true } rfPair 0x1000#64 20) = some rfPairS.res := by rfl
+abbrev rfBeqS.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .eq (zR .x16) (zC 0) (zC 0x10c8) (zC 0x1004)), .branch, 1, 1⟩
+theorem rfBeqS : (symRun {} rfBeq 0x1000#64 4) = some rfBeqS.res := by rfl
+abbrev rfSetS.res : Result :=
+  let e0 := (zL (zR .x5) (zC 1))
+  let e1 := (zA e0 (zR .x5))
+  let e2 := (zA e1 (zC 34))
+  let e3 := (zS e2 (zR .x15))
+  let e4 := (zA (zR .x6) (zC 9))
+  let e5 := (.bin .remu e3 e4)
+  ⟨⟨{ RegFile.init with r5 := (zC 0), r7 := (zC 0x200000000), r10 := (zA (zU e5 (zC 72)) (zC 0x3608)), r11 := (zC 64), r12 := (zC 0x1040), r13 := (zO (zR .x13) (zL (zR .x15) (zC 33))), r14 := (zC 131), r15 := (zU e4 (zC 72)), r17 := (zC 0x3608), r28 := (zR .x10), r29 := (zR .x11), r30 := (zR .x12), r31 := e5 }, [], []⟩, (zC 0x105c), .endOfCode, 23, 32⟩
+theorem rfSetS : (symRun {} rfSet 0x1000#64 30) = some rfSetS.res := by rfl
+abbrev rfPreS.res : Result :=
+  let e0 := (zA (zR .x10) (zC 0xfffffffffffffff8))
+  let e1 := (.ld e0)
+  let e2 := (zL (zR .x30) (zC 40))
+  let e3 := (zO e1 e2)
+  let e4 := (zO e3 (zR .x13))
+  ⟨⟨{ RegFile.init with r6 := e4, r31 := e2 }, [((zM .x10 24), (zR .x29)), ((zM .x10 16), (zR .x28)), ((zM .x10 0), e4)], [zV .x10 24, zV .x10 16, zV .x10 0, zV .x10 0xfffffffffffffff8]⟩, (zC 0x101c), .endOfCode, 7, 7⟩
+theorem rfPreS : (symRun {} rfPre 0x1000#64 10) = some rfPreS.res := by rfl
+abbrev rfPostS.res : Result :=
+  let e0 := (zA (zR .x12) (zC 16))
+  let e1 := (.ld e0)
+  let e2 := (.bin .remu e1 (zR .x14))
+  let e3 := (zL e2 (zC 57))
+  ⟨⟨{ RegFile.init with r6 := e3, r13 := (zA (zR .x13) (zR .x7)), r16 := (zA (zR .x16) (zC 0xffffffffffffffff)), r28 := (.ld (zR .x12)), r29 := (zO (zG (zL (.ld (zA (zR .x12) (zC 8))) (zC 7)) (zC 7)) e3), r30 := (zG e2 (zC 7)) }, [], [zV .x12 16, zV .x12 8, zV .x12 0]⟩, (.ite .ne (zR .x10) (zR .x17) (zC 0x1034) (zC 0x1030)), .branch, 12, 15⟩
+theorem rfPostS : (symRun {} rfPost 0x1000#64 16) = some rfPostS.res := by rfl
+abbrev rfAddS.res : Result :=
+  ⟨⟨{ RegFile.init with r10 := (zA (zR .x10) (zR .x15)) }, [], []⟩, (zC 0x1004), .endOfCode, 1, 1⟩
+theorem rfAddS : (symRun {} rfAdd 0x1000#64 4) = some rfAddS.res := by rfl
+abbrev rfEndS.res : Result :=
+  ⟨⟨{ RegFile.init with r10 := (zA (zR .x10) (zC 0xffffffffffffffb8)) }, [], []⟩, (.ite .ne (zR .x16) (zC 0) (zC 0xfac) (zC 0x1008)), .branch, 2, 2⟩
+theorem rfEndS : (symRun {} rfEnd 0x1000#64 4) = some rfEndS.res := by rfl
+abbrev rfFinS.res : Result :=
+  ⟨⟨{ RegFile.init with r10 := (zR .x28), r11 := (zR .x29), r12 := (zR .x30) }, [], []⟩, (zC 0x100c), .endOfCode, 3, 3⟩
+theorem rfFinS : (symRun {} rfFin 0x1000#64 6) = some rfFinS.res := by rfl
 def fbBody : List (BitVec 32) := CODE_fold_buf.take 6
-shrincs_block fbS := symRun {} fbBody 0x1000#64 10
+abbrev fbS.res : Result :=
+  let e0 := (zL (zR .x10) (zC 4))
+  let e1 := (zA (zR .x10) (zC 0xfffffffffffffffd))
+  ⟨⟨{ RegFile.init with r5 := (zA e0 (zC 0x1000)), r6 := e1, r10 := (zA e0 (zC 0x15d0)), r24 := (zG (zR .x24) e1) }, [], []⟩, (zC 0x1018), .endOfCode, 6, 6⟩
+theorem fbS : (symRun {} fbBody 0x1000#64 10) = some fbS.res := by rfl
 /-! ### `fold_go`, `fold_buf` -/
 
 theorem foldGo_of {image : Image} {b rc : Word} (h : FoldAt image b rc) : FoldGo image b rc := by

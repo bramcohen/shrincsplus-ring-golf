@@ -47,11 +47,11 @@ theorem witnessed_point2752_36cRecords (A : Set (Fin 3 × Fin 28))
     (D : ∀ k i, (k,i) ∉ A → Reentry.CellData k i)
     {a' dd : ℚ}
     (total : a'+dd ≤ 21150) (hd : dd ≤ 1150)
-    (hm : Draw2754P.ratio point2752 * tableCost (Uniform2754.ChainDetailed.qMeanS A D) ≤ 40000/10^6)
-    (hr : Draw2754P.ratio point2752 * tableCost (Uniform2754.ChainDetailed.qFeeS A D) +
+    (hm : Draw2754P.ratio point2752 * tableCost (Uniform2754.ChainDetailed.ScalarStore.qMeanS A D) ≤ 40000/10^6)
+    (hr : Draw2754P.ratio point2752 * tableCost (Uniform2754.ChainDetailed.ScalarStore.qFeeS A D) +
       (30980811/151000000000000 : ℚ) ≤ a'/10^6)
     (hh : Draw2754P.ratio point2752 * (largeBill coreHeavy + 92/10^6 + 2/10^16) ≤ dd/10^6)
-    (c : ℚ) (hcol : Draw2754P.ratio point2752 * Reentry.tableCost (Uniform2754.ChainDetailed.quoteDiagS A D) ≤ c)
+    (c : ℚ) (hcol : Draw2754P.ratio point2752 * Reentry.tableCost (Uniform2754.ChainDetailed.ScalarStore.quoteDiagS A D) ≤ c)
     (hc : c ≤ (36/100 * 19573)/10^6)
     (low : 3 ≤ Q)
     (env : ∀ k h, Short2755.Primary.RootGame.Alias29.External.Strong2754.Fresh.Kept.EnvironmentP (ξ k) point2752 (p k) (fail k) (x k) (a k) (amount k) (raw k) (b k) h)

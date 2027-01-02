@@ -1,79 +1,14 @@
 import Uniform2754ChainWarmProofTraceStream16Q17S2
 import Uniform2754ChainWarmProofTraceStreamDebt
 namespace WarmCore.Intake.Light.Stream.Stream16Q17
-set_option maxHeartbeats 300000000
+set_option maxHeartbeats 40000000
 set_option maxRecDepth 35000
 set_option exponentiation.threshold 65536
-
-def cached3 : Bank := warmStage 16 17 1 4400205352908925007059617 3 cached2
-def r3 := patch s.q (s.rank 3 w3) cached3
-def w4 := clip s.late r3
-def kept3 := [664985593442998834996120794856245450662529973759,94672721289909775215099581995377688074609802776,3099517170093669487080633145589506536768889000,24234914790720406835561024967245591826293749,95632493024195459600802840525871724609180,236264776988764497309230325144644445274,403779434878673525565747530476520768,504210638464451103277977354631922,474297263331353682350563994429,316402457907803335181039827,0,0,0,0,0,0,0,0]
-def low3 := [363859641542875185481441968,355704054658253516722277498,345734560505790622611467107,361020022815769562317205922,188830826902426278457369183,209926703460659370872711504,102634014992174374040873724,64650030150006034928122065,25400961879349853128320296,227034399211658782124515,0,0,0,0,0,0,0,0]
-def wild4 := [43264048757345739344487600372811845,11873547187397462965079321505786370,737598158145276149628782506023452,42400645670643920809051733559449,5651732760311515527721956478310,734739833764298030686275537121,68779714390047061218347858383,4509399504512998297756494225,215371959425076509117516528,4985499163382225990474806,50964997743795941542078,41576095150351979697,26073436557512607,12346069212814,4273504829,1021033,152,2]
-def bill3 := pin s 3 w3 r3 d3 kept3 low3
-def d4 := cache bill3 s.q wild4
-
-theorem check3L0 : List.all [0] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L1 : List.all [1] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L2 : List.all [2] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L3 : List.all [3] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L4 : List.all [4] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L5 : List.all [5] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L6 : List.all [6] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L7 : List.all [7] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L8 : List.all [8] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L9 : List.all [9] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L10 : List.all [10] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L11 : List.all [11] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L12 : List.all [12] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L13 : List.all [13] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L14 : List.all [14] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L15 : List.all [15] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L16 : List.all [16] (part s 3 w3 cached3) = true := by decide +kernel
-theorem check3L17 : List.all [17] (part s 3 w3 cached3) = true := by decide +kernel
-theorem rows3 : (List.range (s.q+1)).all (part s 3 w3 cached3) = true := by
-  rw [show List.range (s.q+1) = ([0] ++ [1] ++ [2] ++ [3] ++ [4] ++ [5] ++ [6] ++ [7] ++ [8] ++ [9] ++ [10] ++ [11] ++ [12] ++ [13] ++ [14] ++ [15] ++ [16] ++ [17]) by decide +kernel]
-  simp only [List.all_append,check3L0,check3L1,check3L2,check3L3,check3L4,check3L5,check3L6,check3L7,check3L8,check3L9,check3L10,check3L11,check3L12,check3L13,check3L14,check3L15,check3L16,check3L17,Bool.and_self]
-theorem fineAt3Block0 : List.map (gross (eligible w3) s.q) [0,1] = (kept3.drop 0).take 2 := by decide +kernel
-theorem fineAt3Block1 : List.map (gross (eligible w3) s.q) [2,3] = (kept3.drop 2).take 2 := by decide +kernel
-theorem fineAt3Block2 : List.map (gross (eligible w3) s.q) [4,5] = (kept3.drop 4).take 2 := by decide +kernel
-theorem fineAt3Block3 : List.map (gross (eligible w3) s.q) [6,7] = (kept3.drop 6).take 2 := by decide +kernel
-theorem fineAt3Block4 : List.map (gross (eligible w3) s.q) [8,9] = (kept3.drop 8).take 2 := by decide +kernel
-theorem fineAt3Block5 : List.map (gross (eligible w3) s.q) [10,11] = (kept3.drop 10).take 2 := by decide +kernel
-theorem fineAt3Block6 : List.map (gross (eligible w3) s.q) [12,13] = (kept3.drop 12).take 2 := by decide +kernel
-theorem fineAt3Block7 : List.map (gross (eligible w3) s.q) [14,15] = (kept3.drop 14).take 2 := by decide +kernel
-theorem fineAt3Block8 : List.map (gross (eligible w3) s.q) [16,17] = (kept3.drop 16).take 2 := by decide +kernel
-theorem fineAt3 : (List.range (s.q+1)).map (gross (eligible w3) s.q) = kept3 := by
-  rw [show List.range (s.q+1) = ([0,1] ++ [2,3] ++ [4,5] ++ [6,7] ++ [8,9] ++ [10,11] ++ [12,13] ++ [14,15] ++ [16,17]) by decide +kernel]
-  simp only [List.map_append,fineAt3Block0,fineAt3Block1,fineAt3Block2,fineAt3Block3,fineAt3Block4,fineAt3Block5,fineAt3Block6,fineAt3Block7,fineAt3Block8]
-  decide +kernel
-theorem lowAt3Block0 : List.map (gross (reject w4 r3) s.q) [0,1] = (low3.drop 0).take 2 := by decide +kernel
-theorem lowAt3Block1 : List.map (gross (reject w4 r3) s.q) [2,3] = (low3.drop 2).take 2 := by decide +kernel
-theorem lowAt3Block2 : List.map (gross (reject w4 r3) s.q) [4,5] = (low3.drop 4).take 2 := by decide +kernel
-theorem lowAt3Block3 : List.map (gross (reject w4 r3) s.q) [6,7] = (low3.drop 6).take 2 := by decide +kernel
-theorem lowAt3Block4 : List.map (gross (reject w4 r3) s.q) [8,9] = (low3.drop 8).take 2 := by decide +kernel
-theorem lowAt3Block5 : List.map (gross (reject w4 r3) s.q) [10,11] = (low3.drop 10).take 2 := by decide +kernel
-theorem lowAt3Block6 : List.map (gross (reject w4 r3) s.q) [12,13] = (low3.drop 12).take 2 := by decide +kernel
-theorem lowAt3Block7 : List.map (gross (reject w4 r3) s.q) [14,15] = (low3.drop 14).take 2 := by decide +kernel
-theorem lowAt3Block8 : List.map (gross (reject w4 r3) s.q) [16,17] = (low3.drop 16).take 2 := by decide +kernel
-theorem lowAt3 : (List.range (s.q+1)).map (gross (reject w4 r3) s.q) = low3 := by
-  rw [show List.range (s.q+1) = ([0,1] ++ [2,3] ++ [4,5] ++ [6,7] ++ [8,9] ++ [10,11] ++ [12,13] ++ [14,15] ++ [16,17]) by decide +kernel]
-  simp only [List.map_append,lowAt3Block0,lowAt3Block1,lowAt3Block2,lowAt3Block3,lowAt3Block4,lowAt3Block5,lowAt3Block6,lowAt3Block7,lowAt3Block8]
-  decide +kernel
-theorem billAt3Block0 : List.map (bill3) [0,1] = (wild4.drop 0).take 2 := by decide +kernel
-theorem billAt3Block1 : List.map (bill3) [2,3] = (wild4.drop 2).take 2 := by decide +kernel
-theorem billAt3Block2 : List.map (bill3) [4,5] = (wild4.drop 4).take 2 := by decide +kernel
-theorem billAt3Block3 : List.map (bill3) [6,7] = (wild4.drop 6).take 2 := by decide +kernel
-theorem billAt3Block4 : List.map (bill3) [8,9] = (wild4.drop 8).take 2 := by decide +kernel
-theorem billAt3Block5 : List.map (bill3) [10,11] = (wild4.drop 10).take 2 := by decide +kernel
-theorem billAt3Block6 : List.map (bill3) [12,13] = (wild4.drop 12).take 2 := by decide +kernel
-theorem billAt3Block7 : List.map (bill3) [14,15] = (wild4.drop 14).take 2 := by decide +kernel
-theorem billAt3Block8 : List.map (bill3) [16,17] = (wild4.drop 16).take 2 := by decide +kernel
-theorem billAt3 : (List.range (s.q+1)).map (bill3) = wild4 := by
-  rw [show List.range (s.q+1) = ([0,1] ++ [2,3] ++ [4,5] ++ [6,7] ++ [8,9] ++ [10,11] ++ [12,13] ++ [14,15] ++ [16,17]) by decide +kernel]
-  simp only [List.map_append,billAt3Block0,billAt3Block1,billAt3Block2,billAt3Block3,billAt3Block4,billAt3Block5,billAt3Block6,billAt3Block7,billAt3Block8]
-  decide +kernel
-theorem h4 : Saved s 4 w4 d4 :=
-  pinned (advance h3 (by decide) rows3) fineAt3 lowAt3 billAt3
-#print axioms h4
+def cached3Grid : Proposal.Grid := eval% Proposal.stageGrid 16 17 1 4400205352908925007059617 3 cached2Grid
+private def c3 := Proposal.retrieve cached3Grid
+def w4 := nextW s 3 w3 c3
+private def k3 : List Nat := eval% b90List ".u1|c,AQLxSf#?rb9Grb[qf>}~$U.[nqzUWo;wAq@F`VV`BCg^O~'RL6u+=nk=SQPj{b[s%daI>>~&1(C_=,rCNw1r8Yx.nf,KY{~$,Ciw8Xy:(jfQgI,s{|q@e~9[iSr]1wL(V7O2=#cq?R~&=hjNVAz$$:?N8)?QzV~DSh:.Cp^8Gm#S9/tu~%eJNKJ4pmouI3L=H~2G%kW$R<?hBo+F~~~~~~~~"
+private def l3 : List Nat := eval% b90List "4U3HqwpCcM>kjT~441^Y}9{P&MBO7~3ek;6uOQ:g_0Oq~4Ia5*l@WX<P4Ac~+XRu5CEWLsvP%y~,TxTN*u5{EoHw/~'`Sw9BF)X(rLov~%xgq.8v9`%0b)s~$1ow`zG@KULZ%[~vm#p>2t3d+ff~~~~~~~~"
+private def z4 : List Nat := eval% b90List "CDmio:&At*E6yX=6%X~+Z5RK[EtWqMm=QLVvs~SY/z)6|Ybv:wJ8V8c~%fQ`Ki*9&}LEb_U`<~DLnY3i*MAKAK[s)_~'7UFilkhpV{`1V+Z~G1t5vO<up7LV7cF~%?0FO@@pN^e2CL+~,k|a7qlYyxo8XN~84M@3piZ*,r22~6DL1P#PdXl6G~$A`L;4#B{y^~)[NZ}MUlE~<oyJ|T`~i,{n5~$Ku=~$d~%"
+def d4 := nextD s 3 w3 c3 d3 k3 l3 z4
+theorem h4 : Saved s 4 w4 d4 := mkH s 3 w3 c3 d3 k3 l3 z4 h3

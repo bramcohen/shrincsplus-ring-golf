@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import Alias29StartBase
 
 /-! §3.4. Public RV64 blocks for constructing the fixed words of
@@ -83,9 +84,29 @@ def padded : List (BitVec 32) := [
 
 def block (pad : Bool) := if pad then padded else full
 
-shrincs_block initRun := symRun {} setup 0x1000#64 6
-shrincs_block fullRun := symRun {} full 0x1000#64 16
-shrincs_block padRun := symRun {} padded 0x1000#64 14
+abbrev initRun.res : Result :=
+  ⟨⟨{ RegFile.init with r20 := (eC 0x1610), r21 := (eC 0x3600), r22 := (eR .x24) }, [], []⟩, (eC 0x1014), .endOfCode, 5, 5⟩
+theorem initRun : (symRun {} setup 0x1000#64 6) = some initRun.res := by rfl
+abbrev fullRun.res : Result :=
+  let e0 := (.ld (eR .x20))
+  let e1 := (bA (eR .x20) (eC 8))
+  let e2 := (.ld e1)
+  let e3 := (bA (eR .x20) (eC 16))
+  let e4 := (.ld e3)
+  let e5 := (bA (eR .x20) (eC 24))
+  let e6 := (.ld e5)
+  let e7 := (bN (eR .x22) (eC 3))
+  let e8 := (bL e7 (eC 41))
+  ⟨⟨{ RegFile.init with r17 := e0, r18 := e2, r19 := e4, r20 := (bA (eR .x20) (eC 32)), r21 := (bA (eR .x21) (eC 72)), r22 := (bR (eR .x22) (eC 2)), r23 := e6, r28 := e8 }, [((mA .x21 64), e6), ((mA .x21 56), e4), ((mA .x21 48), e2), ((mA .x21 40), e0), ((mA .x21 16), (eR .x14)), ((mA .x21 0), e8)], [.valid (mA .x21 64) 8, .valid (mA .x21 56) 8, .valid (mA .x21 48) 8, .valid (mA .x21 40) 8, .valid (mA .x21 16) 8, .valid (mA .x21 0) 8, .valid (mA .x20 24) 8, .valid (mA .x20 16) 8, .valid (mA .x20 8) 8, .valid (mA .x20 0) 8]⟩, (eC 0x103c), .endOfCode, 15, 15⟩
+theorem fullRun : (symRun {} full 0x1000#64 16) = some fullRun.res := by rfl
+abbrev padRun.res : Result :=
+  let e0 := (.ld (eR .x20))
+  let e1 := (bA (eR .x20) (eC 8))
+  let e2 := (.ld e1)
+  let e3 := (bN (eR .x22) (eC 1))
+  let e4 := (bL e3 (eC 41))
+  ⟨⟨{ RegFile.init with r17 := e0, r18 := e2, r20 := (bA (eR .x20) (eC 16)), r21 := (bA (eR .x21) (eC 72)), r22 := (bR (eR .x22) (eC 1)), r28 := e4 }, [((mA .x21 64), (eC 0)), ((mA .x21 56), (eC 0)), ((mA .x21 48), e2), ((mA .x21 40), e0), ((mA .x21 16), (eR .x14)), ((mA .x21 0), e4)], [.valid (mA .x21 64) 8, .valid (mA .x21 56) 8, .valid (mA .x21 48) 8, .valid (mA .x21 40) 8, .valid (mA .x21 16) 8, .valid (mA .x21 0) 8, .valid (mA .x20 8) 8, .valid (mA .x20 0) 8]⟩, (eC 0x1034), .endOfCode, 13, 13⟩
+theorem padRun : (symRun {} padded 0x1000#64 14) = some padRun.res := by rfl
 
 def written (s : MachineState) (pad : Bool) :=
   let st := if pad then padRun.res.st else fullRun.res.st

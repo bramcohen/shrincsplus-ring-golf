@@ -1,0 +1,11 @@
+# R2 packet domains and injectivity
+
+There are two distinct payload widths in [ReaderShortListsLog2752](ReaderShortListsLog2752.md) §2. The ring and owner root arguments have type OwnerModel.Endpoint = Fin (2^129). Internal heap merges use Orders.Label = Fin (2^128).
+
+Applying MaskClasses.joinPacket to arbitrary 129-bit operands is false as an injectivity claim. With h = i = p = y = 0, both x = 0 and x = 2^128 produce the same eight words. The right shift by 64 followed by BitVec.ofNat 64 drops bit 128. This is why the model uses separate encodings.
+
+* For an owner ring call Wire.Ring.packet puts y at bits 254 through 382 and x at bits 383 through 511. Wire.Ring.unique in [Uniform2754CallsAddress](../../src/Uniform2754CallsAddress.lean) recovers the complete record. For a tip, Wire.Root.packet places the high bits of x and y at 40 and 41 and the low 128 bits at offsets 128 and 256. Wire.Root.unique recovers both parts. The bounds keep the whole encoding below 2^512. [SignLogOwnerAtom2752](../../src/SignLogOwnerAtom2752.lean) Atom.read and Atom.query_inj lift both identities to the one-block query type, also separating ring, tip and merge. The specializations ring_pair_inj and tip_pair_inj below are obtained by applying that injection and then constructor injectivity.
+* The tip decoder in [SignLogOwnerModel2752](../../src/SignLogOwnerModel2752.lean) uses wideDec followed by shrink, with shrink_widen giving labelDec. Thus all subsequent heap joins use pairs of 128-bit labels. MaskClasses.join_match identifies the eight-word payload with Wire.upper on these widened labels. Alternatively recover x and y directly from the four words at indices 2 through 5 using query_word. Each second limb is below 2^64 before truncation since its operand is below 2^128. Reassembling the limbs recovers each label. This gives join_pair_inj without a hypothesis on the header.
+* For the upper trees, [SignLogUpperAtom2752](../../src/SignLogUpperAtom2752.lean) Atom.query_inj handles the three disjoint packet kinds. R3uBlock2752.paidEmbedding uses this theorem and the exclusion of draws by the first word.
+
+The query equalities here concern packet encoders. Identifying each instruction-level owner request with its prescribed atom during the owner execution remains part of the owner traversal proof.

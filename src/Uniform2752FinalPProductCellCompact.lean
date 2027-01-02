@@ -161,6 +161,80 @@ theorem PairBank.eq_build_of_navOK (f : ℕ → ℕ × ℕ) (d k n : ℕ) (t : P
   rw [PairBank.navOK_get n 0 h i (Nat.zero_le i) (by omega), hn]
   simp
 
+/-- Boolean check that subtrees `i, i + 1, ..., i + n - 1` at depth `k` equal `g`. -/
+def PairBank.navEqRange (t : PairBank) (k : ℕ) (g : ℕ → PairBank) : ℕ → ℕ → Bool
+  | _, 0 => true
+  | i, n + 1 => decide (t.nav k i = g i) && PairBank.navEqRange t k g (i + 1) n
+
+theorem PairBank.navEqRange_sound {t : PairBank} {k : ℕ} {g : ℕ → PairBank} :
+    ∀ (n i : ℕ), PairBank.navEqRange t k g i n = true →
+      ∀ j, i ≤ j → j < i + n → t.nav k j = g j
+  | 0, _, _, j, h1, h2 => by omega
+  | n + 1, i, h, j, h1, h2 => by
+      simp only [PairBank.navEqRange, Bool.and_eq_true, decide_eq_true_eq] at h
+      by_cases hj : j = i
+      · subst hj; exact h.1
+      · exact PairBank.navEqRange_sound n (i + 1) h.2 j (by omega) (by omega)
+
+theorem PairBank.navEqRange_append {t : PairBank} {k : ℕ} {g : ℕ → PairBank} :
+    ∀ (m n i : ℕ), PairBank.navEqRange t k g i m = true →
+      PairBank.navEqRange t k g (i + m) n = true →
+      PairBank.navEqRange t k g i (m + n) = true
+  | 0, n, i, _, h2 => by simpa using h2
+  | m + 1, n, i, h1, h2 => by
+      rw [Nat.succ_add]
+      simp only [PairBank.navEqRange, Bool.and_eq_true] at h1 ⊢
+      refine ⟨h1.1, ?_⟩
+      have h2' : PairBank.navEqRange t k g (i + 1 + m) n = true := by
+        simpa [Nat.add_assoc, Nat.add_comm 1 m] using h2
+      exact PairBank.navEqRange_append m n (i + 1) h1.2 h2'
+
+theorem PairBank.navEqRange_join4 {t : PairBank} {k : ℕ} {g : ℕ → PairBank}
+    (i m : ℕ)
+    (h0 : PairBank.navEqRange t k g i m = true)
+    (h1 : PairBank.navEqRange t k g (i + m) m = true)
+    (h2 : PairBank.navEqRange t k g (i + 2 * m) m = true)
+    (h3 : PairBank.navEqRange t k g (i + 3 * m) m = true) :
+    PairBank.navEqRange t k g i (4 * m) = true := by
+  have h01 : PairBank.navEqRange t k g i (2 * m) = true := by
+    simpa [Nat.two_mul] using PairBank.navEqRange_append m m i h0 h1
+  have h23 : PairBank.navEqRange t k g (i + 2 * m) (2 * m) = true := by
+    have h3' : PairBank.navEqRange t k g (i + 2 * m + m) m = true := by
+      rw [show i + 2 * m + m = i + 3 * m by omega]; exact h3
+    simpa [Nat.two_mul] using PairBank.navEqRange_append m m (i + 2 * m) h2 h3'
+  have h0123 := PairBank.navEqRange_append (2 * m) (2 * m) i h01 h23
+  rw [show 2 * m + 2 * m = 4 * m by omega] at h0123
+  exact h0123
+
+theorem PairBank.navEqRange_join8 {t : PairBank} {k : ℕ} {g : ℕ → PairBank}
+    (i m : ℕ)
+    (h0 : PairBank.navEqRange t k g i m = true)
+    (h1 : PairBank.navEqRange t k g (i + m) m = true)
+    (h2 : PairBank.navEqRange t k g (i + 2 * m) m = true)
+    (h3 : PairBank.navEqRange t k g (i + 3 * m) m = true)
+    (h4 : PairBank.navEqRange t k g (i + 4 * m) m = true)
+    (h5 : PairBank.navEqRange t k g (i + 5 * m) m = true)
+    (h6 : PairBank.navEqRange t k g (i + 6 * m) m = true)
+    (h7 : PairBank.navEqRange t k g (i + 7 * m) m = true) :
+    PairBank.navEqRange t k g i (8 * m) = true := by
+  have a := PairBank.navEqRange_join4 i m h0 h1 h2 h3
+  have b : PairBank.navEqRange t k g (i + 4 * m) (4 * m) = true :=
+    PairBank.navEqRange_join4 (i + 4 * m) m h4
+      (by rw [show i + 4 * m + m = i + 5 * m by omega]; exact h5)
+      (by rw [show i + 4 * m + 2 * m = i + 6 * m by omega]; exact h6)
+      (by rw [show i + 4 * m + 3 * m = i + 7 * m by omega]; exact h7)
+  have ab := PairBank.navEqRange_append (4 * m) (4 * m) i a b
+  rw [show 4 * m + 4 * m = 8 * m by omega] at ab
+  exact ab
+
+theorem PairBank.eq_build_of_navEqRange (f : ℕ → ℕ × ℕ) (d k n : ℕ) (t : PairBank)
+    (hn : n = 2 ^ k) (hc : t.canonTop k = true)
+    (h : PairBank.navEqRange t k (fun i => PairBank.build f d i n) 0 n = true) :
+    t = PairBank.build f (d + k) 0 1 := by
+  refine PairBank.eq_build_of_nav f d k t 0 1 hc fun i hi => ?_
+  rw [PairBank.navEqRange_sound n 0 h i (Nat.zero_le i) (by omega), hn]
+  simp
+
 /-! ### Subtrees of a `NatBank` -/
 
 def NatBank.nav : NatBank → ℕ → ℕ → NatBank

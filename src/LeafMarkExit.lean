@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import LeafMarkCode
 
 /-! After the last endpoint, copy the last three 24-byte records and
@@ -20,7 +21,11 @@ theorem copy_at (m : Mode) : CodeAt m.image m.tailPC copyCode := by
   | keygen => exact CodeAt.sub (tail_at .keygen) 28 21 (by decide)
   | sign => exact CodeAt.sub (tail_at .sign) 28 21 (by decide)
 
-shrincs_block copy := symRun {noAlias := true} copyCode 0x1000 21
+abbrev copy.res : Result :=
+  let e0 := (bA (eR .x28) (eC 0x208))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r3 := (bA (eR .x3) (eC 72)), r4 := (bA (eR .x4) (eC 1)), r20 := e1, r27 := (bA (eR .x27) (eC 1)) }, [((mA .x3 64), e1), ((mA .x3 56), (.ld (bA (eR .x28) (eC 0x200)))), ((mA .x3 48), (.ld (bA (eR .x28) (eC 0x1f8)))), ((mA .x3 40), (.ld (bA (eR .x28) (eC 0x1f0)))), ((mA .x3 32), (.ld (bA (eR .x28) (eC 0x1e8)))), ((mA .x3 24), (.ld (bA (eR .x28) (eC 0x1e0)))), ((mA .x3 16), (.ld (bA (eR .x28) (eC 0x1d8)))), ((mA .x3 8), (.ld (bA (eR .x28) (eC 0x1d0)))), ((mA .x3 0), (.ld (bA (eR .x28) (eC 0x1c8))))], [.valid (mA .x3 64) 8, .ne (mA .x28 0x208) (mA .x3 0), .ne (mA .x28 0x208) (mA .x3 8), .ne (mA .x28 0x208) (mA .x3 16), .ne (mA .x28 0x208) (mA .x3 24), .ne (mA .x28 0x208) (mA .x3 32), .ne (mA .x28 0x208) (mA .x3 40), .ne (mA .x28 0x208) (mA .x3 48), .ne (mA .x28 0x208) (mA .x3 56), .valid (mA .x28 0x208) 8, .valid (mA .x3 56) 8, .ne (mA .x28 0x200) (mA .x3 0), .ne (mA .x28 0x200) (mA .x3 8), .ne (mA .x28 0x200) (mA .x3 16), .ne (mA .x28 0x200) (mA .x3 24), .ne (mA .x28 0x200) (mA .x3 32), .ne (mA .x28 0x200) (mA .x3 40), .ne (mA .x28 0x200) (mA .x3 48), .valid (mA .x28 0x200) 8, .valid (mA .x3 48) 8, .ne (mA .x28 0x1f8) (mA .x3 0), .ne (mA .x28 0x1f8) (mA .x3 8), .ne (mA .x28 0x1f8) (mA .x3 16), .ne (mA .x28 0x1f8) (mA .x3 24), .ne (mA .x28 0x1f8) (mA .x3 32), .ne (mA .x28 0x1f8) (mA .x3 40), .valid (mA .x28 0x1f8) 8, .valid (mA .x3 40) 8, .ne (mA .x28 0x1f0) (mA .x3 0), .ne (mA .x28 0x1f0) (mA .x3 8), .ne (mA .x28 0x1f0) (mA .x3 16), .ne (mA .x28 0x1f0) (mA .x3 24), .ne (mA .x28 0x1f0) (mA .x3 32), .valid (mA .x28 0x1f0) 8, .valid (mA .x3 32) 8, .ne (mA .x28 0x1e8) (mA .x3 0), .ne (mA .x28 0x1e8) (mA .x3 8), .ne (mA .x28 0x1e8) (mA .x3 16), .ne (mA .x28 0x1e8) (mA .x3 24), .valid (mA .x28 0x1e8) 8, .valid (mA .x3 24) 8, .ne (mA .x28 0x1e0) (mA .x3 0), .ne (mA .x28 0x1e0) (mA .x3 8), .ne (mA .x28 0x1e0) (mA .x3 16), .valid (mA .x28 0x1e0) 8, .valid (mA .x3 16) 8, .ne (mA .x28 0x1d8) (mA .x3 0), .ne (mA .x28 0x1d8) (mA .x3 8), .valid (mA .x28 0x1d8) 8, .valid (mA .x3 8) 8, .ne (mA .x28 0x1d0) (mA .x3 0), .valid (mA .x28 0x1d0) 8, .valid (mA .x3 0) 8, .valid (mA .x28 0x1c8) 8]⟩, (eC 0x1054), .fuel, 21, 21⟩
+theorem copy : (symRun {noAlias := true} copyCode 0x1000 21) = some copy.res := by rfl
 
 theorem triples_nat (hf : f < 412) : (triples f).toNat = 0x80000 + 72*f :=
   Nat.mod_eq_of_lt (by omega)

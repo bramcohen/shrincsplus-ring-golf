@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignLowerPacket
 import SignRingRun2752
 
@@ -48,7 +49,14 @@ private theorem code_at (more : l ≠ .ht0) : CodeAt image (tipPC l + 124) secon
   · exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
   · exact (more rfl).elim
 
-shrincs_block extra := symRun {noAlias := true} secondCode (tipPC .ht1 + 124) 16
+abbrev extra.res : Result :=
+  let e0 := (bA (eR .x12) (eC 24))
+  let e1 := (.ld e0)
+  let e2 := (bL (eR .x9) (eC 24))
+  let e3 := (bR e2 (eC 24))
+  let e4 := (bA e3 (eC 0x800))
+  ⟨⟨{ RegFile.init with r8 := e1, r9 := e4 }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 40), e1), ((mA .x10 32), (.ld (bA (eR .x12) (eC 16)))), ((mA .x10 24), (.ld (bA (eR .x12) (eC 8)))), ((mA .x10 16), (.ld (eR .x12))), ((mA .x10 0), e4)], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .ne (mA .x12 24) (mA .x10 0), .ne (mA .x12 24) (mA .x10 16), .ne (mA .x12 24) (mA .x10 24), .ne (mA .x12 24) (mA .x10 32), .valid (mA .x12 24) 8, .valid (mA .x10 32) 8, .ne (mA .x12 16) (mA .x10 0), .ne (mA .x12 16) (mA .x10 16), .ne (mA .x12 16) (mA .x10 24), .valid (mA .x12 16) 8, .valid (mA .x10 24) 8, .ne (mA .x12 8) (mA .x10 0), .ne (mA .x12 8) (mA .x10 16), .valid (mA .x12 8) 8, .valid (mA .x10 16) 8, .ne (mA .x12 0) (mA .x10 0), .valid (mA .x12 0) 8, .valid (mA .x10 0) 8]⟩, (eC 0x45e4), .ecall, 15, 15⟩
+theorem extra : (symRun {noAlias := true} secondCode (tipPC .ht1 + 124) 16) = some extra.res := by rfl
 
 def pack (l : Layer) := { extra.res with pc := .c (tipPC l + 184) }
 def packet (l : Layer) (s : MachineState) := (pack l).toState s

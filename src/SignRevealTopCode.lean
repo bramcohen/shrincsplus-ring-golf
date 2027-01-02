@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignReveal
 
 /-! Retained marks in the 2,752-byte signer's HT3 reveal. The first
@@ -21,9 +22,31 @@ def copyCode : List (BitVec 32) :=
   [0x00923823, 0x00441413, 0x00540433, 0x00043483, 0x00923023, 0x00843483,
    0x00923423, 0x00818193, 0x01820213, 0x00461413, 0x008282b3, 0x00261413,
    0x008585b3, 0xfff30313, 0xfa0310e3]
-shrincs_block setup := symRun {} setupCode 0x1d68#64 13
-shrincs_block index := symRun {} indexCode 0x1d9c#64 9
-shrincs_block copy := symRun { noAlias := true } copyCode 0x1dc4#64 15
+abbrev setup.res : Result :=
+  let e0 := (bA (eR .x2) (eC 0xfffffffffffff830))
+  let e1 := (.ld e0)
+  let e2 := (bM e1 (eC 0x3b1))
+  let e3 := (bL e2 (eC 4))
+  let e4 := (bL e2 (eC 2))
+  ⟨⟨{ RegFile.init with r3 := (eC 0x42000), r4 := (eC 0x70a80), r5 := (bA e3 (eC 0x830000)), r6 := (eC 22), r7 := e4, r8 := e3, r11 := (bA e4 (eC 0xe40000)) }, [], [.valid (mA .x2 0xfffffffffffff830) 8]⟩, (eC 0x1d9c), .fuel, 13, 16⟩
+theorem setup : (symRun {} setupCode 0x1d68#64 13) = some setup.res := by rfl
+abbrev index.res : Result :=
+  let e0 := (bA (eR .x6) (eC 0xffffffffffffffea))
+  let e1 := (.bin .sltu e0 (eC 1))
+  let e2 := (bS (eC 42) e1)
+  let e3 := (.ld (eR .x3))
+  let e4 := (bS e2 e3)
+  ⟨⟨{ RegFile.init with r8 := e4, r9 := (bA (bL e4 (eC 2)) (eR .x11)), r12 := (bA e2 (eC 1)) }, [], [.valid (mA .x3 0) 8]⟩, (eC 0x1dc0), .fuel, 9, 9⟩
+theorem index : (symRun {} indexCode 0x1d9c#64 9) = some index.res := by rfl
+abbrev copy.res : Result :=
+  let e0 := (bA (eR .x6) (eC 0xffffffffffffffff))
+  let e1 := (bL (eR .x12) (eC 2))
+  let e2 := (bL (eR .x8) (eC 4))
+  let e3 := (bA e2 (eR .x5))
+  let e4 := (bA e3 (eC 8))
+  let e5 := (.ld e4)
+  ⟨⟨{ RegFile.init with r3 := (bA (eR .x3) (eC 8)), r4 := (bA (eR .x4) (eC 24)), r5 := (bA (eR .x5) (bL (eR .x12) (eC 4))), r6 := e0, r8 := e1, r9 := e5, r11 := (bA (eR .x11) e1) }, [((mA .x4 8), e5), ((mA .x4 0), (.ld e3)), ((mA .x4 16), (eR .x9))], [.valid (mA .x4 8) 8, .ne ⟨(some e3), 8#64⟩ (mA .x4 16), .ne ⟨(some e3), 8#64⟩ (mA .x4 0), .valid ⟨(some e3), 8#64⟩ 8, .valid (mA .x4 0) 8, .ne ⟨(some e3), 0#64⟩ (mA .x4 16), .valid ⟨(some e3), 0#64⟩ 8, .valid (mA .x4 16) 8]⟩, (.ite .ne e0 (eC 0) (eC 0x1d9c) (eC 0x1e00)), .branch, 15, 15⟩
+theorem copy : (symRun { noAlias := true } copyCode 0x1dc4#64 15) = some copy.res := by rfl
 
 theorem code_at : CodeAt image 0x1d68 (setupCode ++ indexCode ++ [0x0004e483] ++ copyCode) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

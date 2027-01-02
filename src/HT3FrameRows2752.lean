@@ -1,4 +1,4 @@
-import Alias29RvTactic
+import Alias29RvPath
 import Alias29StartBase
 import KeygenImage2752
 import SignImage2752
@@ -11,7 +11,6 @@ namespace Alias29.U2752.HT3.Frames
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-set_option autoImplicit false
 set_option maxRecDepth 7500
 set_option maxHeartbeats 1200000
 

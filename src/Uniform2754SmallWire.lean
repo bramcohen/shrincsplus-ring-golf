@@ -1,4 +1,4 @@
-import Uniform2754SmallBase
+import Uniform2754SmallSeed
 import Uniform2754SmallFinish
 import Uniform2754ChainBinsPacked
 import Uniform2754ChainGuardLast

@@ -23,15 +23,14 @@ Adaptive fresh-query slot coupling and low-bit projections discharging `CapEvent
 
 namespace Uniform2752.GiveUp.LogRows.Orders
 
-open ShrincsGolf RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64
 open Alias29.Contest Alias29.Contest.SaltWire
 open Alias29.Shortage (Ans)
 open Alias29.SearchCost (lost)
 open Alias29.U2752.OfferClass (packet)
-open Uniform2754.Calls.Digest (Stage)
 open Uniform2754.Shortage (profile loss bill bill16 bill32 bill64)
 open Uniform2752.SignRows (Stages)
-open Uniform2752.CountScreen (data newCT)
+open Uniform2752.CountScreen (newCT)
 open Uniform2752.JoinTails (Fixed Site exponent)
 open Uniform2752.CapRowBounds (Oold Ncap Lcap deltaCap enlargedShortCap CappedFirstPass
   rowMod rowChildCap label120 row_bucket_overflow_le loss_le_Lcap)
@@ -41,7 +40,6 @@ open Finset
 open scoped Classical
 
 noncomputable section
-set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 16000
 
@@ -540,26 +538,6 @@ theorem capReached_of_events {D : Finset Query} {i : Fin 4} {p : Digest.Place} {
             ((root z).order i) 14 = true) :
     CapReached h s S n x a u :=
   supply
-
-#print axioms stepSwap_involutive
-#print axioms coupleEquiv_fresh
-#print axioms pr_coupled_le
-#print axioms slot_projected
-#print axioms RepeatsCap.bound
-#print axioms slot_repeatsCap
-#print axioms slot_repeats
-#print axioms slot_join
-#print axioms slot_upper
-#print axioms slot_miss124
-#print axioms slot_bucket_le
-#print axioms owner_Lcap_bound
-#print axioms ht0_Lcap_bound
-#print axioms upper_unchanged_Lcap_bound
-#print axioms owner_coupled_capEvents
-#print axioms ht0_coupled_capEvents
-#print axioms upper_unchanged_coupled_capEvents
-#print axioms capLocal_of_events
-#print axioms capReached_of_events
 
 end
 end Uniform2752.GiveUp.LogRows.Orders

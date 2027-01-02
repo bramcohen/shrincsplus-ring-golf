@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignLowerRows
 
 /-! Common frame fields, child and triple links, and the final
@@ -46,7 +47,17 @@ theorem aligned (hj : j < 1984) {a : Word} (ha : a = addr j) : a.toNat % 8 = 0 :
   rw [ha,addr_nat (Nat.le_of_lt hj),base]
   omega
 
-shrincs_block install := symRun {} (part .ht0 63 20) (pc .ht0 63) 20
+abbrev install.res : Result :=
+  let e0 := (bL (eR .x18) (eC 5))
+  let e1 := (bA (eR .x9) e0)
+  let e2 := (bA e1 e0)
+  let e3 := (bL (eR .x18) (eC 2))
+  let e4 := (bA e2 e3)
+  let e5 := (bR (eR .x8) (eC 1))
+  let e6 := (bL e5 (eC 6))
+  let e7 := (bA e6 (eC 0x92000))
+  ⟨⟨{ RegFile.init with r9 := (bA e4 e3), r19 := e7, r20 := (eC 0x92000) }, [((mA .x4 24), (eC 0)), ((mA .x4 16), (.bin (.st .w 4) (.ld (bA (eR .x4) (eC 16))) e7)), ((mA .x4 56), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 56))) e4)), ((mA .x4 48), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 48))) e2) e2)), ((mA .x4 8), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 8))) e1) (eR .x17))), ((mA .x4 0), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (eR .x4)) (eR .x9)) (eR .x9)))], [.valid (mA .x4 24) 8, .valid (mA .x4 20) 4, .valid (mA .x4 56) 4, .valid (mA .x4 52) 4, .valid (mA .x4 48) 4, .valid (mA .x4 12) 4, .valid (mA .x4 8) 4, .valid (mA .x4 4) 4, .align8 (eR .x4), .valid (mA .x4 0) 4]⟩, (.ite .eq (eR .x17) (eC 0) (eC 0x38f4) (eC 0x38cc)), .branch, 20, 20⟩
+theorem install : (symRun {} (part .ht0 63 20) (pc .ht0 63) 20) = some install.res := by rfl
 
 def put (l : Layer) : Result :=
   { install.res with
@@ -97,12 +108,24 @@ def links (l : Layer) (j : Nat) (first off old : Word) : Word :=
   else if off = 40#64 then low old (72 * leaf l j first + 0x80000)
   else if off = 16#64 then low old 0 else old
 
-shrincs_block tip0 := symRun {} (part .ht0 93 4) (pc .ht0 93) 4
-shrincs_block tip1 := symRun {} (part .ht1 104 4) (pc .ht1 104) 4
-shrincs_block tip2 := symRun {} (part .ht2 94 4) (pc .ht2 94) 4
-shrincs_block short0 := symRun {} (part .ht0 97 1) (pc .ht0 97) 1
-shrincs_block short1 := symRun {} (part .ht1 108 1) (pc .ht1 108) 1
-shrincs_block short2 := symRun {} (part .ht2 98 1) (pc .ht2 98) 1
+abbrev tip0.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bS (eR .x8) (eR .x13)), r20 := (eC 0x200) }, [((mA .x4 16), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 16))) (eC 0)))], [.align8 (eR .x4), .valid (mA .x4 16) 4]⟩, (.ite .geu (eR .x8) (eC 0x200) (eC 0x3908) (eC 0x3904)), .branch, 4, 4⟩
+theorem tip0 : (symRun {} (part .ht0 93 4) (pc .ht0 93) 4) = some tip0.res := by rfl
+abbrev tip1.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bS (eR .x8) (eR .x13)), r20 := (eC 0x400) }, [((mA .x4 16), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 16))) (eC 0)))], [.align8 (eR .x4), .valid (mA .x4 16) 4]⟩, (.ite .geu (eR .x8) (eC 0x400) (eC 0x43d8) (eC 0x43d4)), .branch, 4, 4⟩
+theorem tip1 : (symRun {} (part .ht1 104 4) (pc .ht1 104) 4) = some tip1.res := by rfl
+abbrev tip2.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bS (eR .x8) (eR .x13)), r20 := (eC 0x200) }, [((mA .x4 16), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 16))) (eC 0)))], [.align8 (eR .x4), .valid (mA .x4 16) 4]⟩, (.ite .geu (eR .x8) (eC 0x200) (eC 0x4edc) (eC 0x4ed8)), .branch, 4, 4⟩
+theorem tip2 : (symRun {} (part .ht2 94 4) (pc .ht2 94) 4) = some tip2.res := by rfl
+abbrev short0.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (eR .x8) }, [], []⟩, (eC 0x3908), .fuel, 1, 1⟩
+theorem short0 : (symRun {} (part .ht0 97 1) (pc .ht0 97) 1) = some short0.res := by rfl
+abbrev short1.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bA (eR .x8) (eC 0xffffffffffffffe0)) }, [], []⟩, (eC 0x43d8), .fuel, 1, 1⟩
+theorem short1 : (symRun {} (part .ht1 108 1) (pc .ht1 108) 1) = some short1.res := by rfl
+abbrev short2.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (eR .x8) }, [], []⟩, (eC 0x4edc), .fuel, 1, 1⟩
+theorem short2 : (symRun {} (part .ht2 98 1) (pc .ht2 98) 1) = some short2.res := by rfl
 
 def tip (l : Layer) := choose l tip0.res tip1.res tip2.res
 def short (l : Layer) := choose l short0.res short1.res short2.res

@@ -3,6 +3,7 @@ import Alias29TreeDouble
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base Startup Dp
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
@@ -45,10 +46,24 @@ def dbA : List (BitVec 32) := (dblC0.drop 0).take 4
 def dbB : List (BitVec 32) := (dblC1.drop 0).take 22
 def dbC : List (BitVec 32) := (dblC1.drop 23).take 1
 def dbD : List (BitVec 32) := (dblC2.drop 0).take 5
-shrincs_block dbAS := symRun {} dbA 0x1000#64 30
-shrincs_block dbBS := symRun { noAlias := true } dbB 0x1000#64 60
-shrincs_block dbCS := symRun {} dbC 0x1000#64 30
-shrincs_block dbDS := symRun {} dbD 0x1000#64 30
+abbrev dbAS.res : Result :=
+  let e0 := (zG (zC 15) (zR .x8))
+  let e1 := (zN e0 (zC 1))
+  ⟨⟨{ RegFile.init with r5 := e1 }, [], []⟩, (.ite .ne e1 (zC 0) (zC 0x1014) (zC 0x1010)), .branch, 4, 4⟩
+theorem dbAS : (symRun {} dbA 0x1000#64 30) = some dbAS.res := by rfl
+abbrev dbBS.res : Result :=
+  let e0 := (.ld (zC 0x1058))
+  let e1 := (zL (zR .x18) (zC 16))
+  ⟨⟨{ RegFile.init with r5 := (zC 0), r6 := e0, r7 := e1, r11 := (zC 64), r12 := (zC 0x1040) }, [((zM .x10 56), (zC 0)), ((zM .x10 48), (zC 0)), ((zM .x10 40), e0), ((zM .x10 32), (.ld (zC 0x1050))), ((zM .x10 24), (.ld (zC 0x1048))), ((zM .x10 16), (.ld (zC 0x1040))), ((zM .x10 8), (zR .x9)), ((zM .x10 0), (zO (zL (zO (zL (zR .x8) (zC 4)) (zC 9)) (zC 8)) e1))], [zV .x10 56, zV .x10 48, zV .x10 40, .ne (zZ 0x1058) (zM .x10 0), .ne (zZ 0x1058) (zM .x10 8), .ne (zZ 0x1058) (zM .x10 16), .ne (zZ 0x1058) (zM .x10 24), .ne (zZ 0x1058) (zM .x10 32), zV .x10 32, .ne (zZ 0x1050) (zM .x10 0), .ne (zZ 0x1050) (zM .x10 8), .ne (zZ 0x1050) (zM .x10 16), .ne (zZ 0x1050) (zM .x10 24), zV .x10 24, .ne (zZ 0x1048) (zM .x10 0), .ne (zZ 0x1048) (zM .x10 8), .ne (zZ 0x1048) (zM .x10 16), zV .x10 16, .ne (zZ 0x1040) (zM .x10 0), .ne (zZ 0x1040) (zM .x10 8), zV .x10 8, zV .x10 0]⟩, (zC 0x1058), .endOfCode, 22, 22⟩
+theorem dbBS : (symRun { noAlias := true } dbB 0x1000#64 60) = some dbBS.res := by rfl
+abbrev dbCS.res : Result :=
+  ⟨⟨{ RegFile.init with r28 := (zR .x1) }, [], []⟩, (zC 0x1004), .endOfCode, 1, 1⟩
+theorem dbCS : (symRun {} dbC 0x1000#64 30) = some dbCS.res := by rfl
+abbrev dbDS.res : Result :=
+  let e0 := (zG (zR .x11) (zC 56))
+  let e1 := (zL e0 (zC 55))
+  ⟨⟨{ RegFile.init with r6 := e1, r11 := (zO (zG (zL (zR .x11) (zC 9)) (zC 9)) e1) }, [], []⟩, (zC 0x1014), .endOfCode, 5, 5⟩
+theorem dbDS : (symRun {} dbD 0x1000#64 30) = some dbDS.res := by rfl
 
 section
 variable {image : Image} {T : TreeEnt} (hT : DoubleAt image T)

@@ -55,8 +55,10 @@ theorem Indexed.congr (a : Indexed l s t) (mem : u.mem = t.mem) : Indexed l s u 
 theorem Indexed.heap (a : Indexed l s t) :
     ∃ v, Heap l (length l) v t ∧ LogHeads.Cleared (heads l 2) (heads l 3) 64 s v := by
   obtain ⟨u,h,c⟩ := a.cleared
-  let v : MachineState := { s with mem := (fun b =>
-    if (b.toNat < LowerFrames.base 1 ∨ LowerFrames.base (length l + 1) ≤ b.toNat) then t.getMem b else s.getMem b) }
+  let memory (b : Word) : Word :=
+    if (b.toNat < LowerFrames.base 1 ∨ LowerFrames.base (length l + 1) ≤ b.toNat)
+    then t.getMem b else s.getMem b
+  let v : MachineState := { s with mem := memory }
   have above (i : Nat) (hi : i < 64) (b : Word)
       (hb : b = LogHeads.slot (heads l 2) i ∨ b = LogHeads.slot (heads l 3) i) :
       LowerFrames.base (length l + 1) ≤ b.toNat := by
@@ -68,7 +70,8 @@ theorem Indexed.heap (a : Indexed l s t) :
     rcases hb with rfl | rfl <;> apply big <;> cases l <;> decide +kernel
   refine ⟨v,⟨?_,?_⟩,?_,?_⟩
   · intro b hb
-    change t.getMem b = if b.toNat < LowerFrames.base 1 ∨ LowerFrames.base (length l + 1) ≤ b.toNat then t.getMem b else s.getMem b
+    change t.getMem b = memory b
+    unfold memory
     exact (if_pos hb).symm
   · intro i lo hi off ho
     have n := LowerFrames.count_le l
@@ -95,4 +98,6 @@ theorem Indexed.read (a : Indexed l s t) (j : Nat) (lo : 1 ≤ j) (hi : j < coun
   obtain ⟨_,h,_⟩ := a.heap
   exact h.readback j lo hi
 
+#print axioms Indexed.heap
+#print axioms Indexed.read
 end Alias29.U2752.LogHeap

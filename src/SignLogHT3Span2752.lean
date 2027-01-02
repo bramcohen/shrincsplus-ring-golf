@@ -1,3 +1,5 @@
+import LeafAllCallCaller
+import HT3FirstSeekFrame
 import SignHT3LegacyCode2752
 import LeafAllReturnedSpanLow
 import SignLogHT3Bounds2752
@@ -10,9 +12,8 @@ namespace Alias29.U2752.SignerLog.HT3Clear
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open HT3.FirstEntry (words Stored)
+open HT3.FirstEntry (Stored)
 open HT3.Launch (payload_eq)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
@@ -52,12 +53,18 @@ end SpanRun
 open SpanRun
 variable {s : MachineState}
 
-theorem bounded_signer_span {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getReg .x11 = 0)
+def BootSafe (q : Word) : Prop :=
+  q.toNat < 0x2000 ∨ (0x6210 ≤ q.toNat ∧ q.toNat < 0x80000) ∨ 0xff6000 ≤ q.toNat
+
+def BootCaller (s t : MachineState) : Prop :=
+  ∀ q, BootSafe q → t.getMem q = s.getMem q
+
+theorem bounded_signer_caller {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getReg .x11 = 0)
     (key : readBuffer s 0 32 = sk) (h : Hash) :
     ∃ w i j, Within h s i ∧ LeafMark.Runs .sign h s w i j 380724 ∧
       i ≤ 31226465 ∧ j ≤ 89047877 ∧
       HT3.Launch.Loaded .sign h (sk.extractLsb' 128 128) (s.getReg .x1) (s.getReg .x2) w ∧
-      ∀ q : Word, 0x70010 ≤ q.toNat → q.toNat < 0x710e0 → w.getMem q = s.getMem q := by
+      BootCaller s w := by
   obtain ⟨v,entry,out⟩ := call.call pc
   obtain ⟨front,beginRun⟩ := restrict_run (h := h) (s := s) (t := v) (k := 4) (c := 4) (b := 0)
     (by intro fuel; rw [entry.execute,evalWithAnswerFn_map])
@@ -66,7 +73,7 @@ theorem bounded_signer_span {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getR
   have inner := HT3Builder.within h out.pc index
   have ret : t.pc = 0x5808 + 0x10 := by rw [d.pc,out.ra]; rfl
   obtain ⟨i,j,hi,hj,run⟩ := HT3.FirstEntry.exact_run_ranges call ret tip first
-  obtain ⟨u,path,here,record,_,below⟩ := TreeLeaf.fixed_prefix
+  obtain ⟨u,path,here,record,above,below⟩ := TreeLeaf.fixed_prefix
     (cost := ⟨i,j,1,1⟩) (P := fun u a => u.pc = 0x5b40+308 ∧ Stored t u a ∧
       HT3.FirstEntry.AboveRecord t u ∧ HT3.FirstEntry.BelowHeap t u) run h
   obtain ⟨w,k,last,le,atSeek,done⟩ :=
@@ -84,9 +91,22 @@ theorem bounded_signer_span {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getR
     saved,v,t,u,x,y,z,d,hx,hy,hz,same,?_,done⟩,?_⟩
   · rw [← same]
     exact record
-  · intro q lo hi
-    refine (done.keep q ?_ ?_).trans ((below q (.inr ⟨by omega,by omega⟩)).trans
-      ((LeafAll.returned_span_low d lo hi).trans (out.frame q ?_ ?_))) <;>
-      rintro rfl <;> exact absurd hi (by decide)
+  · intro q safe
+    apply Eq.trans _ (LeafAll.call_caller out d safe)
+    apply HT3.Launch.CallerFrame.firstSeek above below done
+    unfold BootSafe at safe
+    unfold HT3.Launch.CallerAddr
+    omega
 
+theorem bounded_signer_span {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getReg .x11 = 0)
+    (key : readBuffer s 0 32 = sk) (h : Hash) :
+    ∃ w i j, Within h s i ∧ LeafMark.Runs .sign h s w i j 380724 ∧
+      i ≤ 31226465 ∧ j ≤ 89047877 ∧
+      HT3.Launch.Loaded .sign h (sk.extractLsb' 128 128) (s.getReg .x1) (s.getReg .x2) w ∧
+      ∀ q : Word, 0x70010 ≤ q.toNat → q.toNat < 0x710e0 → w.getMem q = s.getMem q := by
+  obtain ⟨w,i,j,a,b,c,d,e,f⟩ := bounded_signer_caller pc zero key h
+  exact ⟨w,i,j,a,b,c,d,e,fun q lo hi => f q (.inr (.inl (by omega)))⟩
+
+#print axioms bounded_signer_caller
+#print axioms bounded_signer_span
 end Alias29.U2752.SignerLog.HT3Clear

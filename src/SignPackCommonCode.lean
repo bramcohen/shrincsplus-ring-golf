@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignGateCode
 
 /-! The common schedule of digit calls in generators/pack_image_2752.py.
@@ -99,7 +100,10 @@ theorem call {s : MachineState} (i : Nat) (hi : i < 144) (pc : s.pc = (site i).p
 
 def branchCode : List (BitVec 32) := [0xfff48493, 0xfe049ce3]
 theorem branch_at : CodeAt image 0x6894 branchCode := CodeAt.sub code_at 38 2 (by decide)
-shrincs_block branch := symRun {} branchCode 0x6894 2
+abbrev branch.res : Result :=
+  let e0 := (bA (eR .x9) (eC 0xffffffffffffffff))
+  ⟨⟨{ RegFile.init with r9 := e0 }, [], []⟩, (.ite .ne e0 (eC 0) (eC 0x6890) (eC 0x689c)), .branch, 2, 2⟩
+theorem branch : (symRun {} branchCode 0x6894 2) = some branch.res := by rfl
 
 #print axioms call
 end Alias29.U2752.Signer.PackCommon

@@ -1,6 +1,5 @@
 import Uniform2754ChainWarmProofTraceTable
-import Lean.Elab.Term
-import Lean.Meta.AppBuilder
+import Mathlib.Tactic.Eval
 
 /- Each literal is proposed during elaboration. Theorems about its value use
    ordinary kernel reduction of rowOK against the original books. -/
@@ -45,13 +44,50 @@ def estimate (u b q n t : Nat) : Nat := Id.run do
           value := value + (encode (digit (r+a) j - digit (s+p) j) (2*d) <<< (35*(ix+1)))
   return value
 
-elab "warmRate " u:num b:num q:num n:num t:num : term => do
-  return Lean.mkNatLit (estimate u.getNat b.getNat q.getNat n.getNat t.getNat)
-
 def fromList (xs : List Nat) : Row := fun i => xs.getD i 0
 
-elab "warmRow " u:num b:num q:num n:num : term => do
-  let xs := (List.range (n.getNat+1)).map fun i =>
-    Lean.mkNatLit (estimate u.getNat b.getNat q.getNat n.getNat i)
-  let values ← Lean.Meta.mkListLit (Lean.mkConst ``Nat) xs
-  return Lean.mkApp (Lean.mkConst ``fromList) values
+def estimateRow (u b q n : Nat) : List Nat :=
+  (List.range (n + 1)).map (estimate u b q n)
+
+def estimateFlat (u b q : Nat) : List Nat :=
+  (List.range (q + 1)).map fun n => estimate u b q (q - n) 0
+
+def estimateRows (u b q : Nat) : List (List Nat) :=
+  (List.range (q + 1)).map fun n => estimateRow u b q (q - n)
+
+end WarmCore.Proposal
+
+namespace WarmCore
+
+def rowSheet : List (List Nat) → Sheet
+  | [] => fun _ _ => 0
+  | row :: rows => put rows.length (Proposal.fromList row) (rowSheet rows)
+
+def rowsOK (f : Shape) (q : Nat) : List (List Nat) → Bool
+  | [] => true
+  | row :: rows => rowOK f q rows.length (Proposal.fromList row) && rowsOK f q rows
+
+theorem rowsLayer_aux (f : Shape) (q : Nat) :
+    ∀ (rows : List (List Nat)), rowsOK f q rows = true →
+      allBefore (fun n row => rowOK f q n row = true) rows.length (rowSheet rows)
+  | [], _ => nilOK _ _
+  | row :: rows, h => by
+    simp only [rowsOK, Bool.and_eq_true] at h
+    exact addOK h.1 (rowsLayer_aux f q rows h.2)
+
+theorem rowsLayer (f : Shape) (q : Nat) (rows : List (List Nat))
+    (hlen : rows.length = q + 1) (hok : rowsOK f q rows = true) :
+    layerOK f q (rowSheet rows) := by
+  unfold layerOK
+  rw [← hlen]
+  exact rowsLayer_aux f q rows hok
+
+theorem rowsLayerOK (f : Shape) (q : Nat) (rows : List (List Nat))
+    (hlen : rows.length = q + 1 := rfl) (hok : rowsOK f q rows = true := by decide +kernel) :
+    layerOK f q (rowSheet rows) := rowsLayer f q rows hlen hok
+abbrev c7 : Shape := check book16_7_0 book16_7_2
+abbrev c8 : Shape := last book16_8_1
+abbrev c64 : Shape := init book64_1_0 book64_1_2
+
+#print axioms rowsLayer
+end WarmCore

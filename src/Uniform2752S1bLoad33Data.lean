@@ -1,0 +1,48 @@
+import Uniform2752LargeFirstBook33
+import Uniform2752InteriorBandTariffCheck
+import Uniform2752InteriorBandPolyCover
+import Uniform2752InteriorBandWaveCoverage
+import Alias29WaveNumbers
+import Uniform2752S1bEvalGen2752
+
+/-! `C5+.2` load-slab data for `q = 33` (all 3 widths `k = 0, 1, 2`), regenerated via `eval%`. -/
+namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Load33
+open Contacts Contacts.Sieve Contacts.Sieve.Small.FirstBooks Retained.Compact
+open Uniform2752InteriorBandTariffCheck (TK)
+open Uniform2752InteriorBandSieveUpperRef
+open Short2755.Primary.RootGame.Alias29.Reentry.LargePort
+open Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b
+open Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.EvalGen
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 200000
+set_option exponentiation.threshold 1400
+
+def capsQ : List Nat := [343, 475, 739, 1267, 2323]
+theorem caps_K : capsOf 33 Q33.K = capsQ := by decide +kernel
+def thresholds : List ℕ := [197, 198, 199, 200, 201, 202, 205, 208, 211, 215, 219, 221, 223]
+private theorem threshold_dates : (List.range 36).all (fun s =>
+    thresholds.contains ((Wave.coverage 33 Wave.cap33 Q33.u Q33.d).getD s 0)) = true := by
+  decide +kernel
+private theorem threshold_words : thresholds.all (Sieve.Later.Words.complete TK 33) = true :=
+  all_cons (all_c4 (all_c4 (all_c4 all_nil)))
+theorem words_complete (s : ℕ) (hs : s < 36) :
+    Sieve.Later.Words.complete TK 33 ((Wave.coverage 33 Wave.cap33 Q33.u Q33.d).getD s 0) = true := by
+  apply List.all_eq_true.mp threshold_words
+  exact List.contains_iff_mem.mp (List.all_eq_true.mp threshold_dates s (List.mem_range.mpr hs))
+theorem wave_valid : Wave.valid 33 Wave.cap33 := Wave.valid33
+theorem cyclic_book : Wave.Cyclic.Book 33 Wave.cap33 Q33.u Q33.d := Wave.Cyclic.witnessed Q33.scans_ok
+
+set_option maxHeartbeats 40000000 in
+open scoped Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.EvalGen.FastLit in
+private def loadBundle : LoadBundle := eval%
+  buildLoadBundle 33 capsQ (Wave.coverage 33 Wave.cap33 Q33.u Q33.d) thresholds [[40,5,50,635,6,7,70,637,79],[50,635,70,637],[364,50,635,70,637],[364,50,635,70,637],[364,50,635,70,637],[364,50,635,70,637],[364,50,635,70,637],[50,70,637],[712,67,68,7],[67,68,7,637],[5734,67,7,637],[5734,67,7,637],[5734,67,7,637]]
+
+def slotSplits : List (List (List (Nat × Nat))) := loadBundle.1
+def fronts : List Nat := loadBundle.2.1
+def cellDataOf (k : Fin 3) : CellData := cellDataFrom fronts loadBundle.2.2 k
+def earlyOf (k : Fin 3) : List Retained.Compact.Item := earlyFrom 33 loadBundle.2.2 k
+def middleOf (k : Fin 3) : List Retained.Compact.Item := middleFrom 33 loadBundle.2.2 k
+
+end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Load33

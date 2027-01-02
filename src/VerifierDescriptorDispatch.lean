@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierDivide2752
 import VerifierCombine2752
 
@@ -18,7 +19,11 @@ def dispatchCode := (unpack.drop 84).take 8
 theorem dispatch_at : CodeAt image 6192 dispatchCode :=
   CodeAt.sub CopyHigh.unpack_at 84 8 (by decide +kernel)
 
-shrincs_block selectRow := symRun {} dispatchCode 6192 8
+abbrev selectRow.res : Result :=
+  let e0 := (.ld (eC 0x1128))
+  let e1 := (bM e0 (eC 0x480))
+  ⟨⟨{ RegFile.init with r5 := e1, r6 := (eC 0x480), r12 := (bA (eR .x12) e1), r13 := (eC 0x5000), r14 := (eC 0x5480) }, [], []⟩, (eC 0x1850), .fuel, 8, 11⟩
+theorem selectRow : (symRun {} dispatchCode 6192 8) = some selectRow.res := by rfl
 
 /-- The last fixed descriptor leaves x12 pointing to the start of
 the path table. The chosen row has its own output cursor and limit. -/

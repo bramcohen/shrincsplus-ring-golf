@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import LeafChain2752
 import LeafCoefficients2752
 
@@ -23,8 +24,13 @@ structure LeafExit (s t : MachineState) (sign : Bool) : Prop where
   ends : t.getReg .x28 = 0x6000
   ptrs : sign = true → t.getReg .x24 = base (s.getReg .x4) ∧ t.getReg .x6 = extra (s.getReg .x4)
 
-shrincs_block leafK := symRun {} (leafCode false) 6204 2
-shrincs_block leafS := symRun {} (leafCode true) 24316 10
+abbrev leafK.res : Result :=
+  ⟨⟨{ RegFile.init with r9 := (eC 0), r28 := (eC 0x6000) }, [], []⟩, (eC 0x1844), .fuel, 2, 2⟩
+theorem leafK : (symRun {} (leafCode false) 6204 2) = some leafK.res := by rfl
+abbrev leafS.res : Result :=
+  let e0 := (bM (eC 0x3b1) (eR .x4))
+  ⟨⟨{ RegFile.init with r6 := (bA (bL e0 (eC 2)) (eC 0xe40000)), r9 := (eC 0), r20 := (eC 0xe40000), r24 := (bA (bL e0 (eC 4)) (eC 0x830000)), r28 := (eC 0x6000) }, [], []⟩, (eC 0x5f24), .fuel, 10, 13⟩
+theorem leafS : (symRun {} (leafCode true) 24316 10) = some leafS.res := by rfl
 
 variable {sign : Bool} {s t : MachineState}
 

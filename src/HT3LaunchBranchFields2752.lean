@@ -3,13 +3,12 @@ import HT3LaunchParentFields2752
 /-! Recover the fields for descending through frames 128 and 257
 from the installed frame table and the first return to seek. -/
 namespace Alias29.U2752.HT3.Launch
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Frames (addr)
 open TopSeek (word word_eq_getWord32)
 open LeafMark (Mode)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1600000
 

@@ -27,7 +27,7 @@ theorem from_counts {prev : MachineState} (built : Signer.Counts.Done prev s)
     (d : Counted z (mark p) s) (initial : BeforeSeed z z)
     (zero : s.getMem LOG = 0) (saved : SavedPath.Data tree s)
     (words : ∀ x : Word, x = 16 ∨ x = 24 → s.getMem x = z.getMem x)
-    (tokens : Stored s p) (span : BootSpan z s) (h : Hash) :
+    (tokens : Stored s p) (identity : chosenPair tree = p) (span : BootSpan z s) (h : Hash) :
     ∃ u, Prefix image h either s u 3619 ∧ TracePrefix h either s u 3619 [seed z] ∧
       BootFrame z tree h p u ∧ BootSpan z u := by
   obtain ⟨t,run,narrow⟩ := NarrowRun.run d.pc
@@ -68,16 +68,15 @@ theorem from_counts {prev : MachineState} (built : Signer.Counts.Done prev s)
   have record : Stored u p := by
     apply keep_tokens tokens
     intro q lo hi
-    have ne : q ≠ 0x18e0 ∧ q ≠ 0x18e8 := by
-      constructor <;> rintro rfl <;> exact absurd hi (by decide)
-    exact (ready.frame q (by omega) ne.1 ne.2).trans (keep q (by omega))
+    exact (ready.frame q (by omega) (by rintro rfl; exact absurd hi (by decide))
+      (by rintro rfl; exact absurd hi (by decide))).trans (keep q (by omega))
   have here : SignerLog.Scan.CapBootRange.Inside s :=
     SignerLog.Scan.CapBootRange.start (by rw [d.pc]; decide)
-  obtain ⟨beforeSeed,trace⟩ := (SignerLog.Scan.CapBootRange.ordinary here run).sound h
+  obtain ⟨pathRun,trace⟩ := (SignerLog.Scan.CapBootRange.ordinary here run).sound h
   obtain ⟨last,calls⟩ := seed_span pc base pre h
-  refine ⟨u,beforeSeed.trans last,trace.trans calls,
+  refine ⟨u,pathRun.trans last,trace.trans calls,
     ⟨ready.pc,ready.state,ix,paid,log,ready.bitmap pre.bitmap,ready.saved pre.limits,
-      ready.table pre.table,record,data,high,low,
+      ready.table pre.table,record,identity,data,high,low,
       allCounts.from_rows built narrow (fun x hx => ready.high x (by omega))⟩,?_⟩
   intro x lo hi
   exact (ready.high x (by omega)).trans ((keep x (by omega)).trans (span x lo hi))
@@ -99,14 +98,14 @@ theorem from_choice {input : ShrincsGolf.Input sub.sizes .sign} (h : Hash)
   have data : SavedPath.Data tree s :=
     ⟨saved,(PathData.loaded input).transfer fun x lo _ =>
       counts.frame x (.inr (.inr (by omega)))⟩
-  obtain ⟨u,beforeSeed,trace,out,kept⟩ := from_counts built counts (BeforeSeed.initial input)
+  obtain ⟨u,pathRun,trace,out,kept⟩ := from_counts built counts (BeforeSeed.initial input)
     ((frame LOG (by decide)).trans zero) data
     (fun x hx => (frame x (.inl (by rcases hx with rfl|rfl <;> decide))).trans (words x hx))
-    tokens (fun x lo hi => (frame x (.inr (by omega))).trans (span x lo hi)) h
+    tokens pair (fun x lo hi => (frame x (.inr (by omega))).trans (span x lo hi)) h
   have here : SignerLog.Scan.CapBootRange.Inside (tree.setPC 0x1018) :=
     SignerLog.Scan.CapBootRange.start (by change SignerLog.Scan.CapBootRange.body 0x1018 = true; decide)
   obtain ⟨first,quiet⟩ := (SignerLog.Scan.CapBootRange.ordinary here run).sound h
-  exact ⟨u,j,cap,first.trans beforeSeed,quiet.trans trace,out,kept⟩
+  exact ⟨u,j,cap,first.trans pathRun,quiet.trans trace,out,kept⟩
 
 #print axioms from_counts
 #print axioms from_choice

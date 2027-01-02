@@ -6,23 +6,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base Startup Dp
 set_option maxRecDepth 6400
 set_option linter.unusedSimpArgs false
-macro "natw" loc:(Lean.Parser.Tactic.location)? : tactic => `(tactic|
-  simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] $(loc)?)
-
-/-- Obligations of a block once the registers are rewritten: valid accesses and different addresses. -/
-macro "oblw" : tactic => `(tactic| (
-  repeat' with_reducible apply And.intro
-  all_goals first
-    | exact True.intro
-    | (apply accessValid_of_nat <;> natw <;> omega)
-    | (intro h; have h' := congrArg BitVec.toNat h; natw at h'; omega)))
-
-/-- Read back from a list of stores. -/
-macro "memw" : tactic => `(tactic| (
-  repeat first
-    | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; natw; (try omega); done))
-    | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; natw at h'; omega))
-  try rfl))
 
 theorem shl_ofNat (n k : Nat) : (BitVec.ofNat 64 n <<< k : Word) = BitVec.ofNat 64 (n * 2 ^ k) := by
   apply BitVec.eq_of_toNat_eq
@@ -125,7 +108,7 @@ theorem trC_spec (s : MachineState) (hpc : s.pc = m.base + 0x6c#64) (h : TreeReg
   refine ⟨_, symRun_reloc b27 rfl (CodeAt_sub (code m) 27 5 (by decide)) s hpc ?_,
     bv_reloc_off _ _ _ _ (by simp [b27.res, E.eval]), SymState.regsPreserved rfl s _, SymState.memEq_of_nil rfl s _, h.r8, h.r9, ?_, ?_, ?_⟩
   · simp only [Result.obligs, b27.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, h.r21]
-    oblw
+    (repeat' with_reducible apply And.intro; all_goals first | exact True.intro | (apply accessValid_of_nat <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega) | (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega))
   · simp only [SymState.toState_getReg, b27.res, RegFile.get, E.eval, BinOp.eval, h.r21, hm.m8]
   all_goals
     simp only [SymState.toState_getReg, b27.res, RegFile.get, E.eval, BinOp.eval, h23]
@@ -159,7 +142,7 @@ theorem trH_spec (s : MachineState) (hpc : s.pc = m.base + 0xac#64) (h : TreeReg
   refine ⟨_, symRun_reloc b43 rfl (CodeAt_sub (code m) 43 7 (by decide)) s hpc ?_,
     bv_reloc_off _ _ _ _ (by simp [b43.res, E.eval]), SymState.regsPreserved rfl s _, SymState.memEq_of_nil rfl s _, h.r8, h.r9, h.r22, ?_, ?_, rfl⟩
   · simp only [Result.obligs, b43.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, h.r21]
-    oblw
+    (repeat' with_reducible apply And.intro; all_goals first | exact True.intro | (apply accessValid_of_nat <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega) | (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega))
   · simp only [SymState.toState_getReg, b43.res, RegFile.get, E.eval, BinOp.eval, h.r21, hm.m24]
   · simp only [SymState.toState_getReg, b43.res, RegFile.get, E.eval, BinOp.eval, h.r21, hm.m32]
     interval_cases l <;> decide
@@ -173,7 +156,7 @@ theorem trR_spec (s : MachineState) (hpc : s.pc = m.base + 0xcc#64) (h : TreeReg
   refine ⟨_, symRun_reloc b51 rfl (CodeAt_sub (code m) 51 5 (by decide)) s hpc ?_,
     bv_reloc_off _ _ _ _ (by simp [b51.res, E.eval]), SymState.regsPreserved rfl s _, SymState.memEq_of_nil rfl s _, h.r22, ?_, rfl, rfl, rfl⟩
   · simp only [Result.obligs, b51.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, h.r21]
-    oblw
+    (repeat' with_reducible apply And.intro; all_goals first | exact True.intro | (apply accessValid_of_nat <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega) | (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega))
   · simp only [SymState.toState_getReg, b51.res, RegFile.get, E.eval, BinOp.eval, h.r21, hm.m104]
 
 /-- Heap slot of leaf `i`. -/
@@ -198,18 +181,18 @@ theorem trS_spec (s : MachineState) (hpc : s.pc = m.base + 0xe4#64) (h : TreeReg
   generalize leafSlot l i = q at *
   refine ⟨_, symRun_reloc b57 rfl (CodeAt_sub (code m) 57 13 (by decide)) s hpc ?_, ?_, SymState.regsPreserved rfl s _, ?_, ?_, ?_, ?_, ?_⟩
   · simp only [Result.obligs, b57.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, h.r21, h.r18, h10, h11, hm.m0, e1, e2]
-    oblw
+    (repeat' with_reducible apply And.intro; all_goals first | exact True.intro | (apply accessValid_of_nat <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega) | (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega))
   · simp only [SymState.toState_pc, b57.res, E.eval, CmpOp.eval, BinOp.eval, h.r22, h.r21, hm.m8, e4, ult_ofNat (show i + 1 < 2 ^ 64 by omega) (show htN l < 2 ^ 64 by omega)]
     by_cases h0 : i + 1 < htN l <;> simp only [h0, decide_true, decide_false, if_true, if_false, Bool.false_eq_true] <;> exact bv_reloc_off _ _ _ _ rfl
   · apply Pk.SymState.memEqOutside s _
     intro kv hkv a ha
     simp only [b57.res, List.mem_cons, List.not_mem_nil, or_false] at hkv
     have ha' := ha _ List.mem_cons_self
-    rcases hkv with rfl | rfl | rfl <;> simp only [Addr.eval, E.eval, BinOp.eval, h.r21, h.r18, h10, h11, hm.m0, e1, e2] <;> rintro rfl <;> natw at ha' <;> omega
+    rcases hkv with rfl | rfl | rfl <;> simp only [Addr.eval, E.eval, BinOp.eval, h.r21, h.r18, h10, h11, hm.m0, e1, e2] <;> rintro rfl <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at ha' <;> omega
   · exact (congrArg (· + 1#64) h.r22).trans e4
   all_goals
     simp only [SymState.toState_getMem, b57.res, memEval, Addr.eval, E.eval, BinOp.eval, h.r21, h.r18, h10, h11, hm.m0, e1, e2, BitVec.add_zero]
-    memw
+    (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl)
 
 
 end

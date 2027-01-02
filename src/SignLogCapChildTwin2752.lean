@@ -14,7 +14,6 @@ open Signer.OwnerTip (w read search_none_iff)
 open Signer.OwnerMenu (reply plan Result)
 open Uniform2752.GiveUp.LogRows.Orders (nodup_ne_prior)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-set_option autoImplicit false
 
 theorem limbs (x : BitVec 256) : Encodes (decoded x) (Cached.low x) (Cached.high x) := by
   have eq := Cached.value_parent x

@@ -3,13 +3,12 @@ import SignLowerStartup
 
 /-! See docs/reduction/SignLogHeadInstall2752.md. -/
 namespace Alias29.U2752.LogHeap
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open SignerLog.Scan.PathWindow (slice slice_at slice_run Quiet)
+open SignerLog.Scan.PathWindow (slice slice_at)
 open LowerFrames (choose w start atRow pc count count_le)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2600000
 

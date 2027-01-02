@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignOwnerPathCode
 
 /-! The owner rows contain only powers of two. Both branches around
@@ -51,9 +52,15 @@ private theorem loadMod (pc : s.pc = descend l + 32) (hi : i ≤ top l)
     LoadKind.width,if_pos valid,pc,← table i hi]
   cases l <;> rfl
 
-shrincs_block call4 := symRun {} [jump .h4] 0x71f4 1
-shrincs_block call5 := symRun {} [jump .h5] 0x72ac 1
-shrincs_block call6 := symRun {} [jump .h6] 0x7364 1
+abbrev call4.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x71f8) }, [], []⟩, (eC 0x151c), .jump, 1, 1⟩
+theorem call4 : (symRun {} [jump .h4] 0x71f4 1) = some call4.res := by rfl
+abbrev call5.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x72b0) }, [], []⟩, (eC 0x151c), .jump, 1, 1⟩
+theorem call5 : (symRun {} [jump .h5] 0x72ac 1) = some call5.res := by rfl
+abbrev call6.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x7368) }, [], []⟩, (eC 0x151c), .jump, 1, 1⟩
+theorem call6 : (symRun {} [jump .h6] 0x7364 1) = some call6.res := by rfl
 
 private theorem invoke (pc : s.pc = atOp l 6) :
     ∃ t, Steps image s 1 1 t ∧ t.pc = 0x151c ∧ t.getReg .x1 = atOp l 7 ∧ regs t = regs s ∧

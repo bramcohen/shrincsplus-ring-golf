@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierDivideSpan
 import VerifierCombine2752
 
@@ -46,7 +47,9 @@ theorem ring_at : CodeAt image 6496 ring := by
   · decide +kernel
   · decide +kernel
 
-shrincs_block deny := symRun {} reject 6484 3
+abbrev deny.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (eC 1), r10 := (eC 1) }, [], []⟩, (eC 0x195c), .ecall, 2, 2⟩
+theorem deny : (symRun {} reject 6484 3) = some deny.res := by rfl
 
 structure Rejected (s t : MachineState) : Prop where
   steps : Steps image s 3 3 t

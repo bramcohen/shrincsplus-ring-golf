@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import Images2752
 
 /-! Shared HT3 hash code in the keygen and signing images. Offsets in
@@ -20,11 +21,52 @@ theorem keygen : CodeAt (images2752.image .keygen) 0x1480 code :=
 theorem signer : CodeAt (images2752.image .sign) 0x5b40 code :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block tip := symRun {noAlias := true} (code.take 30) 4096 30
-shrincs_block pair := symRun {noAlias := true} ((code.drop 35).take 12) 4096 12
-shrincs_block tipTail := symRun {} ((code.drop 31).take 3) 4096 3
-shrincs_block pairTail := symRun {} ((code.drop 48).take 1) 4096 1
-shrincs_block reduce := symRun {} ((code.drop 49).take 10) 4096 10
+abbrev tip.res : Result :=
+  let e0 := (bA (eR .x4) (eC 40))
+  let e1 := (.ld e0)
+  let e2 := (.un (.ld .wu 0) e1)
+  let e3 := (bA (eR .x4) (eC 32))
+  let e4 := (.ld e3)
+  let e5 := (.ld (eR .x4))
+  let e6 := (.un (.ld .wu 4) e5)
+  let e7 := (.un (.ld .wu 0) e5)
+  let e8 := (bS e6 e7)
+  let e9 := (bR e8 (eC 5))
+  let e10 := (bL e9 (eC 33))
+  let e11 := (bO e4 e10)
+  let e12 := (bA e2 (eC 16))
+  let e13 := (.ld e12)
+  let e14 := (bL e13 (eC 40))
+  let e15 := (bO e11 e14)
+  let e16 := (bA e2 (eC 40))
+  let e17 := (.ld e16)
+  let e18 := (bL e17 (eC 41))
+  let e19 := (bO e15 e18)
+  let e20 := (bA e2 (eC 64))
+  let e21 := (.ld e20)
+  let e22 := (bL e21 (eC 42))
+  let e23 := (bO e19 e22)
+  ⟨⟨{ RegFile.init with r8 := e2, r9 := e23, r13 := e22, r17 := e9, r18 := e10 }, [((mA .x10 0), e23), ((mA .x10 56), (.ld (bA e2 (eC 56)))), ((mA .x10 48), (.ld (bA e2 (eC 48)))), ((mA .x10 40), (.ld (bA e2 (eC 32)))), ((mA .x10 32), (.ld (bA e2 (eC 24)))), ((mA .x10 24), (.ld (bA e2 (eC 8)))), ((mA .x10 16), (.ld e2))], [.valid (mA .x10 0) 8, .ne ⟨(some e2), 64#64⟩ (mA .x10 16), .ne ⟨(some e2), 64#64⟩ (mA .x10 24), .ne ⟨(some e2), 64#64⟩ (mA .x10 32), .ne ⟨(some e2), 64#64⟩ (mA .x10 40), .ne ⟨(some e2), 64#64⟩ (mA .x10 48), .ne ⟨(some e2), 64#64⟩ (mA .x10 56), .valid ⟨(some e2), 64#64⟩ 8, .valid (mA .x10 56) 8, .ne ⟨(some e2), 56#64⟩ (mA .x10 16), .ne ⟨(some e2), 56#64⟩ (mA .x10 24), .ne ⟨(some e2), 56#64⟩ (mA .x10 32), .ne ⟨(some e2), 56#64⟩ (mA .x10 40), .ne ⟨(some e2), 56#64⟩ (mA .x10 48), .valid ⟨(some e2), 56#64⟩ 8, .valid (mA .x10 48) 8, .ne ⟨(some e2), 48#64⟩ (mA .x10 16), .ne ⟨(some e2), 48#64⟩ (mA .x10 24), .ne ⟨(some e2), 48#64⟩ (mA .x10 32), .ne ⟨(some e2), 48#64⟩ (mA .x10 40), .valid ⟨(some e2), 48#64⟩ 8, .ne ⟨(some e2), 40#64⟩ (mA .x10 16), .ne ⟨(some e2), 40#64⟩ (mA .x10 24), .ne ⟨(some e2), 40#64⟩ (mA .x10 32), .ne ⟨(some e2), 40#64⟩ (mA .x10 40), .valid ⟨(some e2), 40#64⟩ 8, .valid (mA .x10 40) 8, .ne ⟨(some e2), 32#64⟩ (mA .x10 16), .ne ⟨(some e2), 32#64⟩ (mA .x10 24), .ne ⟨(some e2), 32#64⟩ (mA .x10 32), .valid ⟨(some e2), 32#64⟩ 8, .valid (mA .x10 32) 8, .ne ⟨(some e2), 24#64⟩ (mA .x10 16), .ne ⟨(some e2), 24#64⟩ (mA .x10 24), .valid ⟨(some e2), 24#64⟩ 8, .ne ⟨(some e2), 16#64⟩ (mA .x10 16), .ne ⟨(some e2), 16#64⟩ (mA .x10 24), .valid ⟨(some e2), 16#64⟩ 8, .valid (mA .x10 24) 8, .ne ⟨(some e2), 8#64⟩ (mA .x10 16), .valid ⟨(some e2), 8#64⟩ 8, .valid (mA .x10 16) 8, .valid ⟨(some e2), 0#64⟩ 8, .valid (mA .x4 0) 4, .valid (mA .x4 4) 4, .valid (mA .x4 32) 8, .align8 (eR .x4), .valid (mA .x4 40) 4]⟩, (eC 0x1078), .fuel, 30, 30⟩
+theorem tip : (symRun {noAlias := true} (code.take 30) 4096 30) = some tip.res := by rfl
+abbrev pair.res : Result :=
+  let e0 := (bA (eR .x18) (eC 8))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r8 := e1 }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 40), e1), ((mA .x10 32), (.ld (eR .x18))), ((mA .x10 24), (.ld (bA (eR .x17) (eC 8)))), ((mA .x10 16), (.ld (eR .x17))), ((mA .x10 0), (.ld (bA (eR .x4) (eC 32))))], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .ne (mA .x18 8) (mA .x10 0), .ne (mA .x18 8) (mA .x10 16), .ne (mA .x18 8) (mA .x10 24), .ne (mA .x18 8) (mA .x10 32), .valid (mA .x18 8) 8, .valid (mA .x10 32) 8, .ne (mA .x18 0) (mA .x10 0), .ne (mA .x18 0) (mA .x10 16), .ne (mA .x18 0) (mA .x10 24), .valid (mA .x18 0) 8, .valid (mA .x10 24) 8, .ne (mA .x17 8) (mA .x10 0), .ne (mA .x17 8) (mA .x10 16), .valid (mA .x17 8) 8, .valid (mA .x10 16) 8, .ne (mA .x17 0) (mA .x10 0), .valid (mA .x17 0) 8, .valid (mA .x10 0) 8, .valid (mA .x4 32) 8]⟩, (eC 0x1030), .fuel, 12, 12⟩
+theorem pair : (symRun {noAlias := true} ((code.drop 35).take 12) 4096 12) = some pair.res := by rfl
+abbrev tipTail.res : Result :=
+  ⟨⟨{ RegFile.init with r18 := (eC 0), r19 := (eC 56) }, [], []⟩, (eC 0x1048), .jump, 3, 3⟩
+theorem tipTail : (symRun {} ((code.drop 31).take 3) 4096 3) = some tipTail.res := by rfl
+abbrev pairTail.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (eC 56) }, [], []⟩, (eC 0x1004), .fuel, 1, 1⟩
+theorem pairTail : (symRun {} ((code.drop 48).take 1) 4096 1) = some pairTail.res := by rfl
+abbrev reduce.res : Result :=
+  let e0 := (bA (eR .x12) (eC 8))
+  let e1 := (.ld e0)
+  let e2 := (bS (eC 64) (eR .x19))
+  let e3 := (bL e1 e2)
+  let e4 := (bR e3 e2)
+  ⟨⟨{ RegFile.init with r13 := (.ld (eR .x12)), r14 := e4, r15 := (bO (bL (.bin .remu (.ld (bA (eR .x12) (eC 16))) (eR .x27)) (eR .x19)) e4), r16 := e2 }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x1028), .fuel, 10, 13⟩
+theorem reduce : (symRun {} ((code.drop 49).take 10) 4096 10) = some reduce.res := by rfl
 
 /-- A source region of the tree, aligned and disjoint from the packet
 and reply at 0x2000..0x205f. -/

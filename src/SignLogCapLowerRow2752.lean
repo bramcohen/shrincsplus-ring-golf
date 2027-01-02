@@ -2,11 +2,10 @@ import SignLogCapLowerRange2752
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
 namespace Alias29.U2752.TopSeek.Deep
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 
@@ -51,5 +50,4 @@ theorem row (pc : s.pc = loc (LowerFrames.seekPC l) 24) (a : RowReady s n) :
     rw [show 13+c = 18+4*(i+1) by omega] at all
     exact ⟨t,i+1,all,hi,.inr ⟨i,hi,rfl,dest,out,x,y⟩⟩
 
-#print axioms row
 end Alias29.U2752.TopSeek.Deep

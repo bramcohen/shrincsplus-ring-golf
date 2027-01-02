@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import MenuChainSpec2752
 
 /-! Executable owner-menu chain from 0x7028 through the return at 0x7160. -/
@@ -32,12 +33,51 @@ theorem code_at : CodeAt image 28712 code :=
 
 def part (k n : Nat) := (code.drop k).take n
 
-shrincs_block pairPrep := symRun {} (part 0 31) 28712#64 31
-shrincs_block pairRead := symRun {} (part 32 12) 28840#64 12
-shrincs_block unaryPrep := symRun {} (part 44 14) 28888#64 14
-shrincs_block unaryRead := symRun {} (part 59 10) 28948#64 10
-shrincs_block saveMark := symRun {} (part 70 3) 28992#64 3
-shrincs_block finish := symRun {} (part 74 5) 29008#64 5
+abbrev pairPrep.res : Result :=
+  let e0 := (bA (eR .x6) (eC 8))
+  let e1 := (.ld e0)
+  let e2 := (bR e1 (eC 1))
+  let e3 := (bA (eR .x6) (eC 16))
+  let e4 := (.ld e3)
+  let e5 := (bL e4 (eC 63))
+  let e6 := (bO e2 e5)
+  let e7 := (.ld (eR .x6))
+  let e8 := (.ld (eR .x7))
+  let e9 := (bA (eR .x7) (eC 8))
+  let e10 := (.ld e9)
+  let e11 := (bA (eR .x7) (eC 16))
+  let e12 := (.ld e11)
+  let e13 := (bA (eR .x4) (eR .x24))
+  let e14 := (bA e13 (eC 0x700))
+  ⟨⟨{ RegFile.init with r6 := e6, r7 := e5, r13 := e7, r14 := e1, r15 := e4, r16 := e8, r17 := e10, r18 := e12, r24 := (bA (eR .x24) (eC 0x700)), r28 := e14, r29 := (bA (eR .x4) (eR .x23)), r30 := (bA (eR .x22) (eC 24)) }, [((mA .x10 56), e6), ((mA .x10 48), (bO (bR e7 (eC 1)) (bL e1 (eC 63)))), ((mA .x10 40), (bO (bO (bR e10 (eC 2)) (bL e12 (eC 62))) (bL e7 (eC 63)))), ((mA .x10 32), (bO (bR e8 (eC 2)) (bL e10 (eC 62)))), ((mA .x10 24), (bL e8 (eC 62))), ((mA .x10 8), e14)], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8, .valid (mA .x10 24) 8, .valid (mA .x10 8) 8, .valid (mA .x7 16) 8, .valid (mA .x7 8) 8, .valid (mA .x7 0) 8, .valid (mA .x6 16) 8, .valid (mA .x6 8) 8, .valid (mA .x6 0) 8]⟩, (eC 0x70a4), .fuel, 31, 31⟩
+theorem pairPrep : (symRun {} (part 0 31) 28712#64 31) = some pairPrep.res := by rfl
+abbrev pairRead.res : Result :=
+  let e0 := (bA (eR .x12) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.bin .remu e1 (eR .x3))
+  let e3 := (bL e2 (eC 57))
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e3, r13 := (.ld (eR .x12)), r14 := (bO (bR (bL (.ld (bA (eR .x12) (eC 8))) (eC 7)) (eC 7)) e3), r15 := (bR e2 (eC 7)), r28 := (bR (bL (eR .x28) (eC 32)) (eC 32)) }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x713c), .jump, 12, 15⟩
+theorem pairRead : (symRun {} (part 32 12) 28840#64 12) = some pairRead.res := by rfl
+abbrev unaryPrep.res : Result :=
+  let e0 := (bR (eR .x14) (eC 1))
+  let e1 := (bL (eR .x15) (eC 63))
+  let e2 := (bO e0 e1)
+  let e3 := (bA (eR .x28) (eC 0xffffffffffffff00))
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1, r28 := e3 }, [((mA .x10 56), e2), ((mA .x10 48), (bO (bR (eR .x13) (eC 1)) (bL (eR .x14) (eC 63)))), ((mA .x10 40), (bL (eR .x13) (eC 63))), ((mA .x10 32), (eC 0)), ((mA .x10 24), (eC 0)), ((mA .x10 8), e3)], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8, .valid (mA .x10 24) 8, .valid (mA .x10 8) 8]⟩, (eC 0x7110), .fuel, 14, 14⟩
+theorem unaryPrep : (symRun {} (part 44 14) 28888#64 14) = some unaryPrep.res := by rfl
+abbrev unaryRead.res : Result :=
+  let e0 := (bA (eR .x12) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.bin .remu e1 (eR .x3))
+  let e3 := (bL e2 (eC 57))
+  ⟨⟨{ RegFile.init with r3 := (eC 131), r6 := e2, r7 := e3, r13 := (.ld (eR .x12)), r14 := (bO (bR (bL (.ld (bA (eR .x12) (eC 8))) (eC 7)) (eC 7)) e3), r15 := (bR e2 (eC 7)) }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x713c), .fuel, 10, 13⟩
+theorem unaryRead : (symRun {} (part 59 10) 28948#64 10) = some unaryRead.res := by rfl
+abbrev saveMark.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x30)), 16#64⟩, (.reg .x15)), (⟨(some (.reg .x30)), 8#64⟩, (.reg .x14)), (⟨(some (.reg .x30)), 0#64⟩, (.reg .x13))], [.valid ⟨(some (.reg .x30)), 16#64⟩ 8, .valid ⟨(some (.reg .x30)), 8#64⟩ 8, .valid ⟨(some (.reg .x30)), 0#64⟩ 8]⟩, (.c 0x714c#64), .fuel, 3, 3⟩
+theorem saveMark : (symRun {} (part 70 3) 28992#64 3) = some saveMark.res := by rfl
+abbrev finish.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x22)), 56#64⟩, (.reg .x3)), (⟨(some (.reg .x22)), 16#64⟩, (.reg .x15)), (⟨(some (.reg .x22)), 8#64⟩, (.reg .x14)), (⟨(some (.reg .x22)), 0#64⟩, (.reg .x13))], [.valid ⟨(some (.reg .x22)), 56#64⟩ 8, .valid ⟨(some (.reg .x22)), 16#64⟩ 8, .valid ⟨(some (.reg .x22)), 8#64⟩ 8, .valid ⟨(some (.reg .x22)), 0#64⟩ 8]⟩, (.bin .and (.reg .x1) (.c 0xfffffffffffffffe#64)), .jump, 5, 5⟩
+theorem finish : (symRun {} (part 74 5) 29008#64 5) = some finish.res := by rfl
 
 variable {s t : MachineState} {hdr p : Word} {base d nonce n : Nat}
 

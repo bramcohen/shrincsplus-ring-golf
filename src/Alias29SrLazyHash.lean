@@ -5,6 +5,7 @@ set_option linter.unusedSimpArgs false
 namespace Alias29.Images.FieldTree.Sr
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base Dp
 open ShrincsGolfCandidate.S2795.Wire ShrincsGolfCandidate.S2795.Scheme
 theorem jumpStep {image : Image} {s : MachineState} {off : BitVec 21}
@@ -35,13 +36,33 @@ open Alias29.Images.FieldTree (call_step)
 
 set_option maxRecDepth 8000
 
-shrincs_block hS := symRun {} ((CODE_ms_hjoin.drop 0).take 1) 0x1000#64 1
-shrincs_block hJ := symRun {} ((CODE_ms_hjoin.drop 1).take 10) 0x1000#64 10
-shrincs_block hR := symRun {} ((CODE_ms_hjoin.drop 13).take 1) 0x1000#64 1
-shrincs_block hT' := symRun {} ((CODE_ms_htip.drop 1).take 10) 0x1000#64 10
-shrincs_block hU := symRun {} ((CODE_ms_htip.drop 11).take 5) 0x1000#64 5
-shrincs_block hV := symRun {} ((CODE_ms_htip.drop 16).take 4) 0x1000#64 4
-shrincs_block hW := symRun {} ((CODE_ms_htip.drop 20).take 1) 0x1000#64 1
+abbrev hS.res : Result :=
+  ⟨⟨RegFile.init, [((zM .x2 120), (zR .x1))], [zV .x2 120]⟩, (zC 0x1004), .fuel, 1, 1⟩
+theorem hS : (symRun {} ((CODE_ms_hjoin.drop 0).take 1) 0x1000#64 1) = some hS.res := by rfl
+abbrev hJ.res : Result :=
+  let e0 := (zA (zR .x9) (zC 48))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r5 := e1, r10 := (zA (zL (zR .x8) (zC 16)) e1), r11 := (zR .x18), r12 := (.ld (zR .x10)), r13 := (.ld (zA (zR .x10) (zC 8))), r14 := (zC 0), r15 := (.ld (zR .x11)), r16 := (.ld (zA (zR .x11) (zC 8))), r17 := (zC 0) }, [], [zV .x9 48, zV .x11 8, zV .x11 0, zV .x10 8, zV .x10 0]⟩, (zC 0x1028), .fuel, 10, 10⟩
+theorem hJ : (symRun {} ((CODE_ms_hjoin.drop 1).take 10) 0x1000#64 10) = some hJ.res := by rfl
+abbrev hR.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (.ld (zA (zR .x2) (zC 120))) }, [], [zV .x2 120]⟩, (zC 0x1004), .fuel, 1, 1⟩
+theorem hR : (symRun {} ((CODE_ms_hjoin.drop 13).take 1) 0x1000#64 1) = some hR.res := by rfl
+abbrev hT'.res : Result :=
+  let e0 := (zL (zR .x8) (zC 6))
+  let e1 := (zA (zR .x19) e0)
+  ⟨⟨{ RegFile.init with r6 := e1, r10 := (.ld (zA (zR .x9) (zC 48))), r12 := (.ld e1), r13 := (.ld (zA e1 (zC 8))), r14 := (.ld (zA e1 (zC 16))), r15 := (.ld (zA e1 (zC 32))), r16 := (.ld (zA e1 (zC 40))), r17 := (.ld (zA e1 (zC 48))) }, [], [zV .x9 48, .valid ⟨(some e1), 48#64⟩ 8, .valid ⟨(some e1), 40#64⟩ 8, .valid ⟨(some e1), 32#64⟩ 8, .valid ⟨(some e1), 16#64⟩ 8, .valid ⟨(some e1), 8#64⟩ 8, .valid ⟨(some e1), 0#64⟩ 8]⟩, (.ite .ne (zR .x23) (zC 0) (zC 0x103c) (zC 0x1028)), .branch, 10, 10⟩
+theorem hT' : (symRun {} ((CODE_ms_htip.drop 1).take 10) 0x1000#64 10) = some hT'.res := by rfl
+abbrev hU.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (zL (zA (zL (zR .x25) (zC 17)) (zR .x8)) (zC 16)), r11 := (zR .x18) }, [], []⟩, (zC 0x1024), .jump, 5, 5⟩
+theorem hU : (symRun {} ((CODE_ms_htip.drop 11).take 5) 0x1000#64 5) = some hU.res := by rfl
+abbrev hV.res : Result :=
+  let e0 := (zS (zR .x8) (zR .x20))
+  let e1 := (zL e0 (zC 48))
+  ⟨⟨{ RegFile.init with r6 := (zL (zR .x25) (zC 16)), r7 := e1, r11 := (zO (zR .x18) e1) }, [], []⟩, (zC 0x1010), .fuel, 4, 4⟩
+theorem hV : (symRun {} ((CODE_ms_htip.drop 16).take 4) 0x1000#64 4) = some hV.res := by rfl
+abbrev hW.res : Result :=
+  ⟨⟨{ RegFile.init with r10 := (zA (zR .x10) (zR .x6)) }, [], []⟩, (zC 0x1004), .fuel, 1, 1⟩
+theorem hW : (symRun {} ((CODE_ms_htip.drop 20).take 1) 0x1000#64 1) = some hW.res := by rfl
 
 variable {image : Image} {b : Word} {T : Tab}
 

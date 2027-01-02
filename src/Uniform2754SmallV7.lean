@@ -1,0 +1,13 @@
+import ShrinkSmallSeries2752
+namespace Uniform2754.Small.Packed.Series.Q7
+open FastList
+set_option Elab.async false
+set_option maxHeartbeats 120000000
+set_option maxRecDepth 30000
+set_option exponentiation.threshold 60000
+private def ws : List Nat := eval% buildSmallWords 7 0x100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000003316c8cf4525078cab8c0207383e23961300b35deed8c73f2b54c720cf36d000132f7e5e1ebca5e2385d9da0debba73a553dbd3eedd2f36e9c2a3b856e2ae00000b91430729e713cb73272c231758f22b7baec5c7bf04f94997191cbd3f520000000dcb3308bf9ef15ec311de4ecac08437eb828eb314ae2e117b20ad3390
+def val : ℕ → ℕ → ℕ := valOfList ws
+def v := lookup val
+theorem verified (u b : ℕ) (hu : u=16 ∨ u=32 ∨ u=64) (hb : b<11) :
+    test low 7 v u b = true := verifiedOf 7 val hu hb
+end Uniform2754.Small.Packed.Series.Q7

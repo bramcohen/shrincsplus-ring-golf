@@ -1,6 +1,5 @@
 import Uniform2752FinalPProductReceipt
 import Uniform2752QuietModelBank
-import Uniform2752FinalPProductCell6_16Guard
 
 /-!
 # `Product.Model` depends on the guard table only on its support
@@ -38,12 +37,5 @@ theorem Model.congr_supported {q : ℕ} {O : Offers} {G G' : Mix.State → ℕ �
     Model q O G' Cst :=
   M.congr_supported_le (fun s hs r hr => (h s hs r hr).le)
 
-theorem model_bank_6_16 (k : Fin 3) (Oe : ExactOffers) (hO : OffersOK 6 Oe) :
-    Model 6 (roundOffers Oe) Cell6_16.G6_16 (CstPhysV2 k 6 Oe) :=
-  (modelRecurV2_bank k 6 Oe hO).congr_supported
-    (fun _ hs r hr => (Cell6_16.G6_16_supported hs r hr).symm)
 
-#print axioms Model.congr_supported_le
-#print axioms Model.congr_supported
-#print axioms model_bank_6_16
 end Uniform2754.ChainDetailed.Product

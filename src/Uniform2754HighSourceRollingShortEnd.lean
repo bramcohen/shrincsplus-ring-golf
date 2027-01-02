@@ -1,5 +1,5 @@
 import Uniform2754HighSourceRollingShortPhysical
-import Uniform2754HighSourceRollingSparseBook
+import Uniform2754HighSourceEncodedSparseBook
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
 open Finset Contacts Cover Batch Paths

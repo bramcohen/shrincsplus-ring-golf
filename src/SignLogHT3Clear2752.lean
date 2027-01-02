@@ -1,3 +1,4 @@
+import Images2752
 import SignLogTreeClear
 import EvaluatedExecuteSplit
 import LeafMarkPlain
@@ -6,7 +7,6 @@ import LeafMarkPlain
 namespace Alias29.U2752.SignerLog.HT3Clear
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1600000
 

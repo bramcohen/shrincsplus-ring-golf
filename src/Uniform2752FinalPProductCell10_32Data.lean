@@ -62,13 +62,14 @@ theorem roundOffers_Oe10_32 : roundOffers Oe10_32 = O10_32 :=
 
 theorem receipt0_10_32 : Receipt 10 V10_32 O10_32 G10_32 :=
   receiptOfCellChecks rfl checkRankInv9_ok wf_ok_all step_ok_all guard_ok
+private abbrev r0 := receipt0_10_32
 
 theorem hOe10_32 : OffersOK 10 Oe10_32 :=
-  offersOK_of_receipt (receipt0_10_32 : Receipt 10 V10_32 (offersOf 10 32 rad10_32 quota10_32 sharedEBank) G10_32)
+  offersOK_of_receipt r0
 
 /-- Complete exact-pinned `Receipt` instance for Product cell `(q, u) = (10, 32)`. -/
 theorem receipt10_32 : Receipt 10 V10_32 (roundOffers Oe10_32) G10_32 :=
-  receiptExactOf (receipt0_10_32 : Receipt 10 V10_32 (offersOf 10 32 rad10_32 quota10_32 sharedEBank) G10_32)
+  receiptExactOf r0
 
 /-- Generic `Reentry.CellTableCV2 1 9` for Product cell `(10, 32)`,
     parameterized by `(C, ν, Z, hZ)` and the status-(c) OPEN scalar root bound
@@ -78,14 +79,14 @@ def cellTableV2_10_32Of {C : Type} [Fintype C]
     (Z : Fin 10 → C → ℚ) (hZ : ∀ j c, 0 ≤ Z j c)
     (hscalar : ScalarRootBound 1 ν Z L10_32) :
     Reentry.CellTableCV2 1 9 :=
-  cellTableV2Ge9OfReceipt 1 9 scalar0_10_32 (receipt0_10_32 : Receipt 10 V10_32 (offersOf 10 32 rad10_32 quota10_32 sharedEBank) G10_32) ν Z hZ hscalar
+  cellTableV2Ge9OfReceipt 1 9 scalar0_10_32 r0 ν Z hZ hscalar
 
 /-- Concrete `Reentry.CellTableCV2 1 9` for Product cell `(10, 32)`,
     taking status-(c) OPEN `hscalar : ScalarRootBound 1 (νCell 1) (ZCell 1) L10_32`. -/
 def cellTableV2_10_32
     (hscalar : ScalarRootBound 1 (νCell 1) (ZCell 1) L10_32) :
     Reentry.CellTableCV2 1 9 :=
-  cellTableV2Ge9FromReceipt 1 9 scalar0_10_32 (receipt0_10_32 : Receipt 10 V10_32 (offersOf 10 32 rad10_32 quota10_32 sharedEBank) G10_32) hscalar
+  cellTableV2Ge9FromReceipt 1 9 scalar0_10_32 r0 hscalar
 
 /-- Projected `Reentry.CellTableC 1 9` with `Cst := CstPhysV2 1 10 Oe10_32`. -/
 def cellTable10_32
@@ -93,12 +94,5 @@ def cellTable10_32
     Reentry.CellTableC 1 9 :=
   (cellTableV2_10_32 hscalar).toC
 
-#print axioms step_ok_all
-#print axioms roundOffers_Oe10_32
-#print axioms hOe10_32
-#print axioms receipt10_32
-#print axioms cellTableV2_10_32Of
-#print axioms cellTableV2_10_32
-#print axioms cellTable10_32
 end
 end Uniform2754.ChainDetailed.Product.Cell10_32

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignMenuCachedLinks
 import EvaluatedHashStep
 import IssuedPaths
@@ -23,8 +24,30 @@ def rootCode : List (BitVec 32) :=
 theorem root_at : CodeAt image 0x6f60 rootCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block header := symRun {} (rootCode.take 6) 0x6f60#64 6
-shrincs_block packet := symRun {} (rootCode.drop 8) 0x6f80#64 16
+abbrev header.res : Result :=
+  let e0 := (bL (eR .x9) (eC 48))
+  let e1 := (bA (eR .x2) (eC 0xfffffffffffff810))
+  let e2 := (.ld e1)
+  let e3 := (bO e2 e0)
+  ⟨⟨{ RegFile.init with r6 := e0, r7 := e3 }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 8), e3)], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 8) 8, .valid (mA .x2 0xfffffffffffff810) 8]⟩, (eC 0x6f78), .fuel, 6, 6⟩
+theorem header : (symRun {} (rootCode.take 6) 0x6f60#64 6) = some header.res := by rfl
+abbrev packet.res : Result :=
+  let e0 := (bA (eR .x6) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (bL e1 (eC 40))
+  let e3 := (bA (eR .x7) (eC 16))
+  let e4 := (.ld e3)
+  let e5 := (bL e4 (eC 41))
+  let e6 := (bO e2 e5)
+  let e7 := (bO e6 (eC 0x500))
+  let e8 := (.ld (eR .x6))
+  let e9 := (bA (eR .x6) (eC 8))
+  let e10 := (.ld e9)
+  let e11 := (.ld (eR .x7))
+  let e12 := (bA (eR .x7) (eC 8))
+  let e13 := (.ld e12)
+  ⟨⟨{ RegFile.init with r6 := e7, r13 := e8, r14 := e10, r15 := e2, r16 := e11, r17 := e13, r18 := e5 }, [((mA .x10 40), e13), ((mA .x10 32), e11), ((mA .x10 24), e10), ((mA .x10 16), e8), ((mA .x10 0), e7)], [.valid (mA .x10 40) 8, .valid (mA .x10 32) 8, .valid (mA .x10 24) 8, .valid (mA .x10 16) 8, .valid (mA .x10 0) 8, .valid (mA .x7 16) 8, .valid (mA .x7 8) 8, .valid (mA .x7 0) 8, .valid (mA .x6 16) 8, .valid (mA .x6 8) 8, .valid (mA .x6 0) 8]⟩, (eC 0x6fbc), .ecall, 15, 15⟩
+theorem packet : (symRun {} (rootCode.drop 8) 0x6f80#64 16) = some packet.res := by rfl
 
 variable {s t u : MachineState} {g : Args} {i : Nat}
 
@@ -224,8 +247,24 @@ def replyCode : List (BitVec 32) :=
 theorem reply_at : CodeAt image 0x6fc0 replyCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block reduce := symRun {} (replyCode.take 12) 0x6fc0#64 12
-shrincs_block restore := symRun {noAlias := true} (replyCode.drop 12) 0x6ff0#64 14
+abbrev reduce.res : Result :=
+  let e0 := (.ld (eR .x12))
+  let e1 := (bA (eR .x12) (eC 8))
+  let e2 := (.ld e1)
+  let e3 := (bL e2 (eC 8))
+  let e4 := (bR e3 (eC 8))
+  let e5 := (bA (eR .x12) (eC 16))
+  let e6 := (.ld e5)
+  let e7 := (.bin .remu e6 (eR .x3))
+  let e8 := (bL e7 (eC 56))
+  let e9 := (bO e4 e8)
+  ⟨⟨{ RegFile.init with r13 := e0, r14 := e9, r15 := e0, r16 := e9 }, [((mA .x20 8), e9), ((mA .x20 0), e0)], [.valid (mA .x20 8) 8, .valid (mA .x20 0) 8, .valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x6ff0), .fuel, 12, 15⟩
+theorem reduce : (symRun {} (replyCode.take 12) 0x6fc0#64 12) = some reduce.res := by rfl
+abbrev restore.res : Result :=
+  let e0 := (bA (eR .x2) (eC 88))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r1 := e1, r3 := (.ld (bA (eR .x2) (eC 96))), r4 := (.ld (bA (eR .x2) (eC 104))), r6 := (.ld (bA (eR .x2) (eC 112))), r7 := (.ld (bA (eR .x2) (eC 120))), r8 := (.ld (bA (eR .x2) (eC 128))), r9 := (.ld (bA (eR .x2) (eC 136))), r28 := (.ld (bA (eR .x2) (eC 144))), r29 := (.ld (bA (eR .x2) (eC 152))), r30 := (.ld (bA (eR .x2) (eC 160))), r31 := (.ld (bA (eR .x2) (eC 168))) }, [((mA .x10 8), (.ld (bA (eR .x2) (eC 0xfffffffffffff810))))], [.ne (mA .x2 168) (mA .x10 8), .valid (mA .x2 168) 8, .ne (mA .x2 160) (mA .x10 8), .valid (mA .x2 160) 8, .ne (mA .x2 152) (mA .x10 8), .valid (mA .x2 152) 8, .ne (mA .x2 144) (mA .x10 8), .valid (mA .x2 144) 8, .ne (mA .x2 136) (mA .x10 8), .valid (mA .x2 136) 8, .ne (mA .x2 128) (mA .x10 8), .valid (mA .x2 128) 8, .ne (mA .x2 120) (mA .x10 8), .valid (mA .x2 120) 8, .ne (mA .x2 112) (mA .x10 8), .valid (mA .x2 112) 8, .ne (mA .x2 104) (mA .x10 8), .valid (mA .x2 104) 8, .ne (mA .x2 96) (mA .x10 8), .valid (mA .x2 96) 8, .ne (mA .x2 88) (mA .x10 8), .valid (mA .x2 88) 8, .valid (mA .x10 8) 8, .valid (mA .x2 0xfffffffffffff810) 8]⟩, (bN e1 (eC 0xfffffffffffffffe)), .jump, 14, 14⟩
+theorem restore : (symRun {noAlias := true} (replyCode.drop 12) 0x6ff0#64 14) = some restore.res := by rfl
 
 def low (a : BitVec 256) := a.extractLsb' 0 64
 def high (a : BitVec 256) :=

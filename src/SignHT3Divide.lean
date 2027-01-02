@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignHT3Select
 import Alias29StartDiv
 
@@ -13,11 +14,26 @@ set_option autoImplicit false
 set_option maxRecDepth 14000
 set_option maxHeartbeats 1300000
 
-shrincs_block mode := symRun {} (part 40 3) 0x1be8 3
-shrincs_block strip := symRun {} (part 43 3) 0x1bf4 3
-shrincs_block callDiv := symRun {} (part 46 1) 0x1c00 1
-shrincs_block branch := symRun {} (part 47 1) 0x1c04 1
-shrincs_block scale := symRun {} (part 48 8) 0x1c08 8
+abbrev mode.res : Result :=
+  let e0 := (bA (eR .x12) (eC 0xffffffffffffffff))
+  let e1 := (bN e0 (eR .x12))
+  ⟨⟨{ RegFile.init with r23 := e1 }, [], []⟩, (.ite .eq e1 (eC 0) (eC 0x1c00) (eC 0x1bf4)), .branch, 3, 3⟩
+theorem mode : (symRun {} (part 40 3) 0x1be8 3) = some mode.res := by rfl
+abbrev strip.res : Result :=
+  ⟨⟨{ RegFile.init with r11 := (bR (bL (eR .x11) (eC 8)) (eC 8)), r24 := (bR (eR .x11) (eC 56)) }, [], []⟩, (eC 0x1c00), .fuel, 3, 3⟩
+theorem strip : (symRun {} (part 43 3) 0x1bf4 3) = some strip.res := by rfl
+abbrev callDiv.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x1c04) }, [], []⟩, (eC 0x151c), .jump, 1, 1⟩
+theorem callDiv : (symRun {} (part 46 1) 0x1c00 1) = some callDiv.res := by rfl
+abbrev branch.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .eq (.reg .x23) (.c 0#64) (.c 0x1c28#64) (.c 0x1c08#64)), .branch, 1, 1⟩
+theorem branch : (symRun {} (part 47 1) 0x1c04 1) = some branch.res := by rfl
+abbrev scale.res : Result :=
+  let e0 := (bM (eR .x10) (eC 131))
+  let e1 := (bA e0 (eR .x24))
+  let e2 := (.bin .sltu e1 (eR .x24))
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := (eC 131), r10 := e1, r11 := (bA (bA (bM (eR .x11) (eC 131)) (.bin .mulhu (eR .x10) (eC 131))) e2) }, [], []⟩, (eC 0x1c28), .fuel, 8, 17⟩
+theorem scale : (symRun {} (part 48 8) 0x1c08 8) = some scale.res := by rfl
 
 theorem divide_at : CodeAt image 0x151c CODE_divmod_128_64 :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

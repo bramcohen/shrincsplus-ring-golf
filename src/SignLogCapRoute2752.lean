@@ -12,7 +12,6 @@ open SignerLog.Scan.Offers (boundary)
 open Signer.Scan.Attached (Layer)
 open Signer.Scan.Attached.Route.LowerCall (parent)
 open Signer.Scan.Stores.OwnerOffer (Tree)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 

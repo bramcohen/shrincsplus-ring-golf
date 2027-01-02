@@ -1,7 +1,7 @@
 import Uniform2752FinalPTopPoint36Comparison
 import Uniform2752FinalPTopPoint36CellsTrueLP
 import Uniform2752FinalPWitnessFromComparisonLP
-import Uniform2752FinalPProductAssemblyStore
+import ProductScalarStore2752
 
 /-!
 Statement and proofs; built by the lead before landing.
@@ -41,11 +41,11 @@ theorem witnessed_point2752_36cStoreLP (A : Set (Fin 3 × Fin 28))
     (D : ∀ k i, (k,i) ∉ A → Reentry.CellData k i)
     {a dd : ℚ}
     (total : a+dd ≤ 21150) (hd : dd ≤ 1150)
-    (hm : Draw2754P.ratio point2752 * tableCost (Uniform2754.ChainDetailed.qMeanS A D) ≤ 40000/10^6)
-    (hr : Draw2754P.ratio point2752 * tableCost (Uniform2754.ChainDetailed.qFeeS A D) +
+    (hm : Draw2754P.ratio point2752 * tableCost (Uniform2754.ChainDetailed.ScalarStore.qMeanS A D) ≤ 40000/10^6)
+    (hr : Draw2754P.ratio point2752 * tableCost (Uniform2754.ChainDetailed.ScalarStore.qFeeS A D) +
       (30980811/151000000000000 : ℚ) ≤ a/10^6)
     (hh : Draw2754P.ratio point2752 * (largeBill coreHeavy + 92/10^6 + 2/10^16) ≤ dd/10^6)
-    (c : ℚ) (hcol : Draw2754P.ratio point2752 * Reentry.tableCost (Uniform2754.ChainDetailed.quoteDiagS A D) ≤ c)
+    (c : ℚ) (hcol : Draw2754P.ratio point2752 * Reentry.tableCost (Uniform2754.ChainDetailed.ScalarStore.quoteDiagS A D) ≤ c)
     (hc : c ≤ (36/100 * 19573)/10^6)
     (low : 3 ≤ Q)
     (cmp : Comparison point2752 fail coin v adv n Q amount gap) (hi : Q-2 ≤ 2^127)
@@ -62,14 +62,14 @@ theorem witnessed_point2752_36cStoreLP (A : Set (Fin 3 × Fin 28))
     actual ≤ ENNReal.ofReal (((Q:ℚ)*(1/2^127)):ℝ) :=
   witnessed_point2752_at92CellsSTLP keys fail (fun k => amount k - gap k) Q actual Fpt36 validAtOff_point2752_36
     (by norm_num) (by norm_num)
-    (Uniform2754.ChainDetailed.tables_of_receipts_store A D).1
-    (Uniform2754.ChainDetailed.tables_of_receipts_store A D).2.1
-    total hd hm hr hh (Uniform2754.ChainDetailed.quoteDiagS A D)
-    (fun _ => (Uniform2754.ChainDetailed.tables_of_receipts_store A D).2.2) c hcol
+    (Uniform2754.ChainDetailed.ScalarStore.tables_of_receipts_store A D).1
+    (Uniform2754.ChainDetailed.ScalarStore.tables_of_receipts_store A D).2.1
+    total hd hm hr hh (Uniform2754.ChainDetailed.ScalarStore.quoteDiagS A D)
+    (fun _ => (Uniform2754.ChainDetailed.ScalarStore.tables_of_receipts_store A D).2.2) c hcol
     (fun w => by rw [Fpt36_eq]; exact hc) low
     (witnessPinnedS_of_comparisonLP point2752 keys fail coin v adv n Q amount gap actual meanCapEnds_5713 point2752_inScan
       (ledger_point2752LP (total.trans (by norm_num)) (hd.trans (by norm_num))
-        (mean_cells (Uniform2754.ChainDetailed.tables_of_receipts_store A D).1 hm) (high_point2752_92 hh))
+        (mean_cells (Uniform2754.ChainDetailed.ScalarStore.tables_of_receipts_store A D).1 hm) (high_point2752_92 hh))
       cmp hi law short weak loss top)
 
 #print axioms witnessed_point2752_36cStoreLP

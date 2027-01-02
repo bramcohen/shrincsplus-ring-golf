@@ -39,11 +39,10 @@ def accept (p : Rates) (d cap : Nat) (source : Option Nat) : Bool :=
   | none => false
   | some w => fieldsOK p.plain d w && decide (total p d w + 1 ≤ cap)
 
-def check (pack : Nat → (Nat → Nat) → Option Nat)
+def check (C : Witness) (pack : Nat → (Nat → Nat) → Option Nat)
     (H : Nat → Nat → Nat → Nat → Bool → Bool → Nat)
     (peakAt : Nat → Bool → Nat) (n u c : Nat) (i : Bool) (k : Nat) : Bool :=
   let a := proposed n u c 8
-  let C := costs n u c
   let cell := fun e =>
     let part := fun o => H c k e 0 i o * peakAt (k+e) o
     ceilRatio (part false + part true) (4*32400^(k+e+1))

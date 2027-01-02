@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import OwnerMatchedCode2752
 import TopTwins
 
@@ -72,7 +73,10 @@ private theorem nextStep (h : Site b i) (pc : s.pc = loc b (i+58))
     show loc b 0 = b from BitVec.add_zero b,
     show loc b (i+58)+4 = loc b (i+59) from shift 1]
 
-shrincs_block saveEnd := symRun {} ((TopTwins.code.drop 11).take 2) 4096 2
+abbrev saveEnd.res : Result :=
+  let e0 := (bA (eR .x8) (eC 32))
+  ⟨⟨{ RegFile.init with r16 := e0 }, [((mA .x4 0), (.bin (.st .w 4) (.ld (eR .x4)) e0))], [.align8 (eR .x4), .valid (mA .x4 4) 4]⟩, (eC 0x1008), .fuel, 2, 2⟩
+theorem saveEnd : (symRun {} ((TopTwins.code.drop 11).take 2) 4096 2) = some saveEnd.res := by rfl
 
 structure Written (b : Word) (i : Nat) (s t : MachineState) : Prop where
   pc : t.pc = destination b i (s.getReg .x7)

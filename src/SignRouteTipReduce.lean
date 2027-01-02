@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignRouteTipExtra
 import LowerLeafExactRing
 
@@ -37,9 +38,20 @@ private theorem tail_at (l : Layer) : CodeAt image (finalPC l) (tailCode l) := b
 private theorem reduce_at (l : Layer) : CodeAt image (reducePC l) reduceCode := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block short := symRun {} (tailCode .ht0) (finalPC .ht0) 3
-shrincs_block long := symRun {} (tailCode .ht1) (finalPC .ht1) 3
-shrincs_block reduce := symRun {} reduceCode 0x1000 10
+abbrev short.res : Result :=
+  ⟨⟨{ RegFile.init with r18 := (eC 0), r19 := (eC 56) }, [], []⟩, (eC 0x3b1c), .jump, 3, 3⟩
+theorem short : (symRun {} (tailCode .ht0) (finalPC .ht0) 3) = some short.res := by rfl
+abbrev long.res : Result :=
+  ⟨⟨{ RegFile.init with r18 := (eC 0), r19 := (eC 55) }, [], []⟩, (eC 0x4630), .jump, 3, 3⟩
+theorem long : (symRun {} (tailCode .ht1) (finalPC .ht1) 3) = some long.res := by rfl
+abbrev reduce.res : Result :=
+  let e0 := (bA (eR .x12) (eC 8))
+  let e1 := (.ld e0)
+  let e2 := (bS (eC 64) (eR .x19))
+  let e3 := (bL e1 e2)
+  let e4 := (bR e3 e2)
+  ⟨⟨{ RegFile.init with r13 := (.ld (eR .x12)), r14 := e4, r15 := (bO (bL (.bin .remu (.ld (bA (eR .x12) (eC 16))) (eR .x27)) (eR .x19)) e4), r16 := e2 }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x1028), .fuel, 10, 13⟩
+theorem reduce : (symRun {} reduceCode 0x1000 10) = some reduce.res := by rfl
 
 def tail (l : Layer) :=
   { (choose l short.res long.res long.res) with pc := .c (reducePC l) }

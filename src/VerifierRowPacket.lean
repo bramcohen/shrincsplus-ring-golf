@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierRowSetup
 import EvaluatedHashStep
 import ExecutionChargeAlgebra
@@ -65,7 +66,13 @@ structure Request (s t : MachineState) (serial : Word) : Prop where
   exact : hashInput t = query (s.getMem 4096) serial (node s)
   kept : Kept s t
 
-shrincs_block packet := symRun {} (part 151 15) (pc 151) 15
+abbrev packet.res : Result :=
+  let e0 := (bR (eR .x14) (eC 1))
+  let e1 := (bL (eR .x15) (eC 63))
+  let e2 := (bO e0 e1)
+  let e3 := (bA (eR .x28) (eC 0xffffffffffffff00))
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1, r28 := e3 }, [((mA .x10 56), e2), ((mA .x10 48), (bO (bR (eR .x13) (eC 1)) (bL (eR .x14) (eC 63)))), ((mA .x10 40), (bL (eR .x13) (eC 63))), ((mA .x10 32), (eC 0)), ((mA .x10 24), (eC 0)), ((mA .x10 8), e3)], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8, .valid (mA .x10 24) 8, .valid (mA .x10 8) 8]⟩, (eC 0x1bf4), .ecall, 14, 14⟩
+theorem packet : (symRun {} (part 151 15) (pc 151) 15) = some packet.res := by rfl
 
 theorem prepare (a : Cursor s i w (n+1)) :
     ∃ t, Steps image s 14 14 t ∧ Request s t (tag i w n) := by

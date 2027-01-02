@@ -91,4 +91,6 @@ theorem divideRow (p : s.pc = l.splitPC + 56) (row : Row l s j v)
     ⟨(regs _ (by decide)).trans (x8.trans row.left),
      (regs _ (by decide)).trans (x9.trans row.right),q,r⟩⟩
 
+#print axioms fromSlice
+#print axioms divideRow
 end Alias29.U2752.SignerLog.Scan.OfferPath

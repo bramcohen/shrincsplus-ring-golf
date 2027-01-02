@@ -17,7 +17,7 @@ extra release".  Hence the profile is a function of `C, R, r, d` alone:
 This is what lets a record that is not a `Population` (an alive bucket, whose last date may be
 `Direct`, so `Population.unique` can fail) carry the same label as the census uses.
 
-No `sorry`.
+Complete proof.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 open Contacts Batch Finset Return.OrbitBill

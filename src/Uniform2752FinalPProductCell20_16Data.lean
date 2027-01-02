@@ -8,7 +8,7 @@ import Uniform2752FinalPProductCell20_16StepD
 import Uniform2752FinalPProductCell20_16StepE1
 import Uniform2752FinalPProductCell20_16StepE
 import Uniform2752FinalPProductCell20_16StepF
-import Uniform2752FinalPProductCell20_16StepG
+import Uniform2752FinalPProductGBankQ20Guard
 import Uniform2752FinalPProductEBank
 
 /-!
@@ -35,8 +35,31 @@ namespace Uniform2754.ChainDetailed.Product.Cell20_16
 set_option Elab.async false
 open Uniform2754.ChainDetailed.Product.CellCommon
 open Uniform2754.ChainDetailed.Product.SharedEBank
+open Uniform2754.ChainDetailed.Product.GBankQ20
 open Short2755.Primary.RootGame
 open Short2755.Primary.RootGame.Alias29
+
+abbrev gBankQ20_eq : gBankQ20 = buildGuardFeeBank 20 := GBankQ20Guard.gBankQ20_eq
+
+abbrev guard_ok : checkRange 0 2002 (checkGuardAt 20 stateBankCell gBankQ20 bank11_20_16) = true :=
+  GBankQ20Guard.guard_ok
+
+theorem wf_ok_all (j : ℕ) (hj : j ≤ 11) :
+    checkRange 0 2002 (checkWellFormedAt 20 stateBankCell j (bankAt20_16 j)) = true := by
+  rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | j
+  · exact wf_ok_0
+  · exact wf_ok_1
+  · exact wf_ok_2
+  · exact wf_ok_3
+  · exact wf_ok_4
+  · exact wf_ok_5
+  · exact wf_ok_6
+  · exact wf_ok_7
+  · exact wf_ok_8
+  · exact wf_ok_9
+  · exact wf_ok_10
+  · exact GBankQ20Guard.wf_ok_11
+  · omega
 
 theorem step_ok_all (j : ℕ) (hj : j < 11) :
     checkRange 0 2002 (checkStepAt 20 16 9 rad20_16 quota20_16
@@ -62,13 +85,14 @@ theorem roundOffers_Oe20_16 : roundOffers Oe20_16 = O20_16 :=
 
 theorem receipt0_20_16 : Receipt 20 V20_16 O20_16 G20_16 :=
   receiptOfCellChecks rfl checkRankInv9_ok wf_ok_all step_ok_all guard_ok
+private abbrev r0 := receipt0_20_16
 
 theorem hOe20_16 : OffersOK 20 Oe20_16 :=
-  offersOK_of_receipt (receipt0_20_16 : Receipt 20 V20_16 (offersOf 20 16 rad20_16 quota20_16 sharedEBank) G20_16)
+  offersOK_of_receipt r0
 
 /-- Complete exact-pinned `Receipt` instance for Product cell `(q, u) = (20, 16)`. -/
 theorem receipt20_16 : Receipt 20 V20_16 (roundOffers Oe20_16) G20_16 :=
-  receiptExactOf (receipt0_20_16 : Receipt 20 V20_16 (offersOf 20 16 rad20_16 quota20_16 sharedEBank) G20_16)
+  receiptExactOf r0
 
 /-- Generic `Reentry.CellTableCV2 0 19` for Product cell `(20, 16)`,
     parameterized by `(C, ν, Z, hZ)` and the status-(c) OPEN scalar root bound
@@ -78,14 +102,14 @@ def cellTableV2_20_16Of {C : Type} [Fintype C]
     (Z : Fin 20 → C → ℚ) (hZ : ∀ j c, 0 ≤ Z j c)
     (hscalar : ScalarRootBound 0 ν Z L20_16) :
     Reentry.CellTableCV2 0 19 :=
-  cellTableV2Ge9OfReceipt 0 19 scalar0_20_16 (receipt0_20_16 : Receipt 20 V20_16 (offersOf 20 16 rad20_16 quota20_16 sharedEBank) G20_16) ν Z hZ hscalar
+  cellTableV2Ge9OfReceipt 0 19 scalar0_20_16 r0 ν Z hZ hscalar
 
 /-- Concrete `Reentry.CellTableCV2 0 19` for Product cell `(20, 16)`,
     taking status-(c) OPEN `hscalar : ScalarRootBound 0 (νCell 0) (ZCell 0) L20_16`. -/
 def cellTableV2_20_16
     (hscalar : ScalarRootBound 0 (νCell 0) (ZCell 0) L20_16) :
     Reentry.CellTableCV2 0 19 :=
-  cellTableV2Ge9FromReceipt 0 19 scalar0_20_16 (receipt0_20_16 : Receipt 20 V20_16 (offersOf 20 16 rad20_16 quota20_16 sharedEBank) G20_16) hscalar
+  cellTableV2Ge9FromReceipt 0 19 scalar0_20_16 r0 hscalar
 
 /-- Projected `Reentry.CellTableC 0 19` with `Cst := CstPhysV2 0 20 Oe20_16`. -/
 def cellTable20_16
@@ -93,12 +117,5 @@ def cellTable20_16
     Reentry.CellTableC 0 19 :=
   (cellTableV2_20_16 hscalar).toC
 
-#print axioms step_ok_all
-#print axioms roundOffers_Oe20_16
-#print axioms hOe20_16
-#print axioms receipt20_16
-#print axioms cellTableV2_20_16Of
-#print axioms cellTableV2_20_16
-#print axioms cellTable20_16
 end
 end Uniform2754.ChainDetailed.Product.Cell20_16

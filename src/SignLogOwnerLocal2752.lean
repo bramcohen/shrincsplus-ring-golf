@@ -37,7 +37,7 @@ theorem refused (h : Hash) (pc : s.pc = l.pc 22)
 theorem Ready.total (ready : Ready l s) (h : Hash) :
     ∃ t j, Prefix image h ownerStop s t j ∧ j ≤ 12265 ∧
       ((status s (h (query s)) = 4 ∧ j ≤ 12257 ∧ t.pc = l.link ∧ t.getReg .x10 = 0) ∨
-       Done l s t (h (query s))) := by
+       Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Callback.Done l s t (h (query s))) := by
   have choices : status s (h (query s)) = 0 ∨ status s (h (query s)) = 1 ∨
       status s (h (query s)) = 4 := by
     unfold status

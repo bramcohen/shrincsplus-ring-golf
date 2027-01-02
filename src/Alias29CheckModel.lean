@@ -91,5 +91,4 @@ theorem flow7 (base : Word) (s : MachineState) : A7 s = A11 (post base 64 b7.res
 theorem flow8 (base : Word) (s : MachineState) : A8 s = A11 (post base 70 b8.res s) := rfl
 theorem flow9 (base : Word) (s : MachineState) : A9 s = A11 (post base 75 b9.res s) := rfl
 theorem flow10 (base : Word) (s : MachineState) : A10 s = A11 (post base 80 b10.res s) := rfl
-#print axioms flow4
 end Alias29.Images.Check

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import Alias29DpMath
 import SignImage2752
 
@@ -27,8 +28,16 @@ private theorem setup_at : CodeAt image 4372 setupCode :=
 private theorem body_at : CodeAt image 4400 bodyCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block setup := symRun {} setupCode 4372#64 7
-shrincs_block body := symRun {} bodyCode 4400#64 9
+abbrev setup.res : Result :=
+  ⟨⟨{ RegFile.init with r3 := (eC 0x26200), r4 := (eC 0x240b0), r5 := (eC 0x27200), r6 := (eC 0x18e) }, [], []⟩, (eC 0x1130), .fuel, 7, 7⟩
+theorem setup : (symRun {} setupCode 4372#64 7) = some setup.res := by rfl
+abbrev body.res : Result :=
+  let e0 := (bA (eR .x6) (eC 0xffffffffffffffff))
+  let e1 := (.ld (eR .x3))
+  let e2 := (.ld (eR .x4))
+  let e3 := (bS e1 e2)
+  ⟨⟨{ RegFile.init with r3 := (bA (eR .x3) (eC 8)), r4 := (bA (eR .x4) (eC 8)), r5 := (bA (eR .x5) (eC 8)), r6 := e0, r7 := e3, r8 := e2 }, [((mA .x5 0), e3)], [.valid (mA .x5 0) 8, .valid (mA .x4 0) 8, .valid (mA .x3 0) 8]⟩, (.ite .ne e0 (eC 0) (eC 0x1130) (eC 0x1154)), .branch, 9, 9⟩
+theorem body : (symRun {} bodyCode 4400#64 9) = some body.res := by rfl
 
 def addr (base i : Nat) := BitVec.ofNat 64 (base + 8 * i)
 

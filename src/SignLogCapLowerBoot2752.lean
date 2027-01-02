@@ -7,24 +7,14 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (count cut addr)
-open Uniform2752.JoinLabel (divisor)
-set_option autoImplicit false
+open LowerFrames (count cut)
 set_option maxRecDepth 23000
 set_option maxHeartbeats 2300000
 
-open LowerFrames (leaf_index)
-open LogHeads.Append (pointer)
-open LowerFrames (base addr_nat count_le w)
-open TopSeek.Deep (Changed)
-open TopSeek (stateAddr incWord)
 open WordMem
-open LowerFrames (seekPC tipPC)
-open LogHeads.FreshDraw (RootFresh)
 open Uniform2752.Digest (Place)
 variable {l : Layer} {a : Account} {s t : MachineState} {i d step : Nat}
 
-open Signer.Scan.Attached.Route.LowerCall (Safe Again)
 variable {h : Hash} {x : Word} {r : Nat}
 
 theorem initial_stack (read : ∀ j, 1 ≤ j → j < count l → Fields l j s)
@@ -66,8 +56,4 @@ theorem first_entry (p : Place) (first : First l s t) :
   · unfold blocksLeft; omega
   · unfold remaining; omega
 
-#print axioms initial_stack
-#print axioms first_core
-#print axioms first_point
-#print axioms first_entry
 end Alias29.U2752.LogHeap.Meter

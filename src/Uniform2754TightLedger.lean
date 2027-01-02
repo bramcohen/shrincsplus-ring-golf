@@ -1,6 +1,6 @@
 import Uniform2754RaisedLedger
 import Uniform2754OrdinaryPrecise
-import Uniform2754PairedLowRun16Done
+import Uniform2754PairedLowWidthRun16DoneClosed2752
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ledger2754
 open Contacts Batch Uniform2754.PairedLow Uniform2754.PairedHigh Draw2754

@@ -9,13 +9,12 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan.Stores.OwnerOffer (Tree)
 open TargetStages.Issue (Prefix TracePrefix ownerStop)
 open TopSeek (loc)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
-open TopHash (pairState pairWords PairReady)
+open TopHash (pairState PairReady)
 open OwnerMatched (at_entry request)
-open TopTwins (charge endWord)
+open TopTwins (charge)
 variable {l : Tree} {s t u : MachineState} {n m : Nat} {h : Hash}
 
 def codeBase (l : Tree) := OwnerMatched.origin l.seek 90

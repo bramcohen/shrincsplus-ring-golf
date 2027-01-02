@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignStoreOwnerTree
 import SignHistoryRetry
 
@@ -16,10 +17,20 @@ def select5 : Code := [0x00500393, 0x0c740463]
 def select6 : Code := [0x00600393, 0x16740c63]
 def invalid : Code := [0x9e4fa06f]
 
-shrincs_block four := symRun {} select4 0x7164#64 5
-shrincs_block five := symRun {} select5 0x7178#64 2
-shrincs_block six := symRun {} select6 0x7180#64 2
-shrincs_block bad := symRun {} invalid 0x7188#64 1
+abbrev four.res : Result :=
+  let e0 := (bA (eR .x2) (eC 0xfffffffffffff848))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r7 := (eC 4), r8 := e1, r11 := (.ld (bA (eR .x2) (eC 0xfffffffffffff810))) }, [((mA .x2 40), (eC 0))], [.valid (mA .x2 0xfffffffffffff848) 8, .valid (mA .x2 0xfffffffffffff810) 8, .valid (mA .x2 40) 8]⟩, (.ite .eq e1 (eC 4) (eC 0x718c) (eC 0x7178)), .branch, 5, 5⟩
+theorem four : (symRun {} select4 0x7164#64 5) = some four.res := by rfl
+abbrev five.res : Result :=
+  ⟨⟨{ RegFile.init with r7 := (eC 5) }, [], []⟩, (.ite .eq (eR .x8) (eC 5) (eC 0x7244) (eC 0x7180)), .branch, 2, 2⟩
+theorem five : (symRun {} select5 0x7178#64 2) = some five.res := by rfl
+abbrev six.res : Result :=
+  ⟨⟨{ RegFile.init with r7 := (eC 6) }, [], []⟩, (.ite .eq (eR .x8) (eC 6) (eC 0x72fc) (eC 0x7188)), .branch, 2, 2⟩
+theorem six : (symRun {} select6 0x7180#64 2) = some six.res := by rfl
+abbrev bad.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0x136c#64), .jump, 1, 1⟩
+theorem bad : (symRun {} invalid 0x7188#64 1) = some bad.res := by rfl
 
 private theorem select_at : CodeAt image 0x7164 (select4 ++ select5 ++ select6 ++ invalid) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

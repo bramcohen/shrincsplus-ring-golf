@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierCopyLimbs
 
 /-! Consume the three pointer initializers after the copy. Hand off
@@ -20,7 +21,9 @@ theorem pointers_at : CodeAt image 5912 pointers :=
 theorem divide_at : CodeAt image 5936 divide :=
   CodeAt.sub unpack_at 20 17 (by decide +kernel)
 
-shrincs_block prepare := symRun {} pointers 5912 6
+abbrev prepare.res : Result :=
+  ⟨⟨{ RegFile.init with r12 := (eC 0xfe8b40), r13 := (eC 0x2000), r14 := (eC 0x31e0) }, [], []⟩, (eC 0x1730), .fuel, 6, 6⟩
+theorem prepare : (symRun {} pointers 5912 6) = some prepare.res := by rfl
 
 structure AtDivision (s t : MachineState) : Prop extends Copied s t 204 where
   pc : t.pc = 5936

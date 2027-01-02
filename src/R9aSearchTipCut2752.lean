@@ -1,0 +1,83 @@
+import R9aSearchIndexedReturn2752
+import SignLogA5TipCut2752
+
+/-! See R9aTraversal2752.md. -/
+namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open Alias29.U2752.Signer.Scan
+open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
+open Cache (Slot Paired addrOf)
+open Signer.OwnerTip (w read small)
+open WordMem
+set_option autoImplicit false
+set_option maxRecDepth 24000
+set_option maxHeartbeats 2400000
+
+open Uniform2752.Digest (Place)
+open Attached.Route (height)
+open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.Heap (width)
+open TopSeek (word)
+
+variable {h : Height} {s t u v : MachineState} {j i k n : ℕ} {p : Place}
+
+open Stores.Owner.Heap (Active)
+open Alias29.U2752.LogCap.OwnerPass (slots credit)
+open Reserve (rank suffix)
+variable {A c : ℕ → ℕ} {L : Finset (Slot h)} {x : Duo} {a b : MachineState}
+  {B M : ℕ}
+variable {result : Option ℕ} {r : ℕ} {l o : MachineState}
+open Stores.Owner.Lazy (source)
+
+open Signer (OwnerMenu OwnerTip)
+open Stores.Owner.Heap (menu_update baseAt)
+open Stores.Owner.Lazy (frame_span frame_ne)
+open Attached.Route (OwnerInputs)
+open TopSeek (loc)
+
+theorem tipControlAcross {q : Hash} (e : OwnerMenu.Entry s h.tip (baseAt j) (A j) (c j))
+    (out : OwnerMenu.Result q s t u h.tip (baseAt j) (A j) (c j))
+    (ctrl : ControlAcross x s) : ControlAcross x u := by
+  have := e.frame_lo
+  have := e.apart
+  have := e.list_hi
+  have := e.owner
+  refine ⟨(out.saved _ (by decide)).trans ctrl.ctrl,Eq.trans ?_ ctrl.link⟩
+  have addr : (0x100000 : Word).toNat = 0x100000 := rfl
+  refine out.frame _ ?_ (by omega) (by omega) ?_
+  · unfold OwnerMenu.Outside Signer.MenuMiss.Safe Signer.MenuMiss.menu
+    omega
+  · intro i found
+    obtain ⟨lo,hi,_⟩ := OwnerTip.search_found found
+    omega
+
+structure TipOutAcross (x : Duo) (h : Height) (c : ℕ → ℕ) (s u : MachineState) (j : ℕ) : Prop where
+  active : Active h u (bump c j 1)
+  control : ControlAcross x u
+  pc : u.pc = loc h.seek 18
+  ptr : u.getReg .x4 = framePtr j
+  update : Update s u j 1
+  copy : KeptCopy s u
+
+theorem AtTip.finishAcross (l : AtTip h c s j) (lay : Layout h A c s)
+    (leaf : h.count ≤ j) (hi : j < 2*h.count) (ctrl : ControlAcross x s)
+    (out : OwnerMenu.Result x.h s t u h.tip (baseAt j) (A j) (c j)) : TipOutAcross x h c s u j := by
+  have := width h
+  have e := (l.entry lay leaf hi).1
+  have up := menu_update (j := j) (by omega) e out
+  have v := l.active
+  refine ⟨⟨v.toInventory.append up (by omega) hi l.room,out.ports.state,
+    (out.saved _ (by decide)).trans v.root,(out.saved _ (by decide)).trans v.pass,
+    ⟨out.ports.mode,out.ports.src,out.ports.len,out.ports.dst,out.divisor.trans v.ports.radix⟩⟩,
+    tipControlAcross (h := h) (A := A) (c := c) (j := j) e out ctrl,?_,
+    (out.saved _ (by decide)).trans l.ptr,up,(tipPreserves e out).2⟩
+  rw [out.pc,OwnerTip.dispatch,v.pass,if_pos rfl]
+  cases h <;> rfl
+
+#print axioms tipControlAcross
+#print axioms TipOutAcross
+#print axioms AtTip.finishAcross
+end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

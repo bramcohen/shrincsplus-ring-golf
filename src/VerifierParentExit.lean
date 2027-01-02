@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierParentLoop
 import VerifierTop2752
 
@@ -14,7 +15,9 @@ set_option maxRecDepth 12000
 set_option maxHeartbeats 1200000
 
 def test := (layers.drop 880).take 2
-shrincs_block chooseLast := symRun {} test 11696 2
+abbrev chooseLast.res : Result :=
+  ⟨⟨{ RegFile.init with r3 := (eC 3) }, [], []⟩, (.ite .eq (eR .x23) (eC 3) (eC 0x2ed0) (eC 0x2db8)), .branch, 2, 2⟩
+theorem chooseLast : (symRun {} test 11696 2) = some chooseLast.res := by rfl
 
 private theorem testAt : CodeAt image 11696 test :=
   CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl

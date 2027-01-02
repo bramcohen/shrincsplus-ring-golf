@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import LowerLeafConversion
 
 /-! Load the selected-leaf index, evaluate the polynomial at each
@@ -42,12 +43,27 @@ theorem leaf_at (l : Layer) : CodeAt Signer.image (leafPC l) (leafCode l) := by
 theorem packet_at (l : Layer) : CodeAt Signer.image (chainPC l + 60) (packetCode l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block leaf0 := symRun {} (leafCode .ht0) 0x3efc 5
-shrincs_block leaf1 := symRun {} (leafCode .ht1) 0x4a14 5
-shrincs_block leaf2 := symRun {} (leafCode .ht2) 0x5518 5
-shrincs_block pkt0 := symRun {} (packetCode .ht0) 0x3f4c 11
-shrincs_block pkt1 := symRun {} (packetCode .ht1) 0x4a64 11
-shrincs_block pkt2 := symRun {} (packetCode .ht2) 0x5568 11
+abbrev leaf0.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (bS (.ld (bA (eR .x2) (eC 0xfffffffffffff818))) (eR .x4)), r9 := (eC 0), r24 := (eC 0x800000), r28 := (eC 0x6000) }, [], [.valid (mA .x2 0xfffffffffffff818) 8]⟩, (eC 0x3f10), .fuel, 5, 5⟩
+theorem leaf0 : (symRun {} (leafCode .ht0) 0x3efc 5) = some leaf0.res := by rfl
+abbrev leaf1.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (bS (.ld (bA (eR .x2) (eC 0xfffffffffffff820))) (eR .x4)), r9 := (eC 0), r24 := (eC 0x810000), r28 := (eC 0x6000) }, [], [.valid (mA .x2 0xfffffffffffff820) 8]⟩, (eC 0x4a28), .fuel, 5, 5⟩
+theorem leaf1 : (symRun {} (leafCode .ht1) 0x4a14 5) = some leaf1.res := by rfl
+abbrev leaf2.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (bS (.ld (bA (eR .x2) (eC 0xfffffffffffff828))) (eR .x4)), r9 := (eC 0), r24 := (eC 0x820000), r28 := (eC 0x6000) }, [], [.valid (mA .x2 0xfffffffffffff828) 8]⟩, (eC 0x552c), .fuel, 5, 5⟩
+theorem leaf2 : (symRun {} (leafCode .ht2) 0x5518 5) = some leaf2.res := by rfl
+abbrev pkt0.res : Result :=
+  let e0 := (bL (eR .x9) (eC 28))
+  ⟨⟨{ RegFile.init with r20 := e0, r23 := (eC 53), r29 := (eC 0), r30 := (bO (bO (bL (eR .x4) (eC 16)) (eC 0)) e0) }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 40), (eC 0)), ((mA .x10 32), (eC 0))], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8]⟩, (eC 0x3f78), .fuel, 11, 11⟩
+theorem pkt0 : (symRun {} (packetCode .ht0) 0x3f4c 11) = some pkt0.res := by rfl
+abbrev pkt1.res : Result :=
+  let e0 := (bL (eR .x9) (eC 28))
+  ⟨⟨{ RegFile.init with r20 := e0, r23 := (eC 42), r29 := (eC 0), r30 := (bO (bO (bL (eR .x4) (eC 16)) (eC 0x1000)) e0) }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 40), (eC 0)), ((mA .x10 32), (eC 0))], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8]⟩, (eC 0x4a90), .fuel, 11, 11⟩
+theorem pkt1 : (symRun {} (packetCode .ht1) 0x4a64 11) = some pkt1.res := by rfl
+abbrev pkt2.res : Result :=
+  let e0 := (bL (eR .x9) (eC 28))
+  ⟨⟨{ RegFile.init with r20 := e0, r23 := (eC 53), r29 := (eC 0), r30 := (bO (bO (bL (eR .x4) (eC 16)) (eC 0x2000)) e0) }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 40), (eC 0)), ((mA .x10 32), (eC 0))], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8]⟩, (eC 0x5594), .fuel, 11, 11⟩
+theorem pkt2 : (symRun {} (packetCode .ht2) 0x5568 11) = some pkt2.res := by rfl
 
 private def leafResult : Layer → Result | .ht0 => leaf0.res | .ht1 => leaf1.res | .ht2 => leaf2.res
 private def packetResult : Layer → Result | .ht0 => pkt0.res | .ht1 => pkt1.res | .ht2 => pkt2.res

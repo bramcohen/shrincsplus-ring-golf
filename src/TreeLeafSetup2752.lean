@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import Alias29DpMath
 import Alias29TreePackets
 import KeygenImage2752
@@ -40,10 +41,22 @@ private def groupCode := (code.drop 7).take 9
 private def fullCode := (code.drop 16).take 1
 private def prepareCode := (code.drop 17).take 15
 
-shrincs_block enter := symRun {} enterCode 4096#64 7
-shrincs_block group := symRun {} groupCode 4096#64 9
-shrincs_block full := symRun {} fullCode 4096#64 1
-shrincs_block prepare := symRun { noAlias := true } prepareCode 4096#64 15
+abbrev enter.res : Result :=
+  ⟨⟨{ RegFile.init with r3 := (eC 0x80000), r4 := (eC 0), r5 := (eC 0), r10 := (eC 0x2000), r11 := (eC 64), r26 := (eC 131) }, [(⟨none, 0x2008#64⟩, (eR .x11))], []⟩, (eC 0x101c), .fuel, 7, 7⟩
+theorem enter : (symRun {} enterCode 4096#64 7) = some enter.res := by rfl
+abbrev group.res : Result :=
+  let e0 := (bS (eC 0x19c) (eR .x4))
+  let e1 := (.bin .remu (eR .x4) (eC 12))
+  let e2 := (bA e0 e1)
+  let e3 := (.bin .sltu e2 (eC 12))
+  ⟨⟨{ RegFile.init with r6 := (.bin .divu (eR .x4) (eC 12)), r7 := e2, r8 := e3, r27 := e1 }, [], []⟩, (.ite .ne e3 (eC 0) (eC 0x1028) (eC 0x1024)), .branch, 9, 15⟩
+theorem group : (symRun {} groupCode 4096#64 9) = some group.res := by rfl
+abbrev full.res : Result :=
+  ⟨⟨{ RegFile.init with r7 := (eC 12) }, [], []⟩, (eC 0x1004), .fuel, 1, 1⟩
+theorem full : (symRun {} fullCode 4096#64 1) = some full.res := by rfl
+abbrev prepare.res : Result :=
+  ⟨⟨{ RegFile.init with r12 := (eC 0x4000), r20 := (bO (bL (eR .x6) (eC 16)) (eC 0x3001)), r21 := (eC 0x10000000), r22 := (bA (eR .x7) (eC 1)) }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 40), (eC 0)), ((mA .x10 32), (eC 0)), ((mA .x10 24), (.ld (eC 24))), ((mA .x10 16), (.ld (eC 16)))], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8, .valid (mA .x10 24) 8, .ne ⟨none, 24#64⟩ (mA .x10 16), .valid (mA .x10 16) 8]⟩, (eC 0x103c), .fuel, 15, 15⟩
+theorem prepare : (symRun { noAlias := true } prepareCode 4096#64 15) = some prepare.res := by rfl
 
 def size (g : Nat) := min 12 (412 - 12*g)
 def header (g j : Nat) := packHdr0 TAG_PRF 0 3 g j 0 0

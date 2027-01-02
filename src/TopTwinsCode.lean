@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import Images2752
 import WordMem
 
@@ -20,14 +21,35 @@ theorem keygen : CodeAt (images2752.image .keygen) 0x15b4 code :=
 theorem signer : CodeAt (images2752.image .sign) 0x5c74 code :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block test := symRun {} (code.take 1) 4096 1
-shrincs_block low := symRun {} ((code.drop 1).take 2) 4096 2
-shrincs_block high := symRun {} ((code.drop 3).take 2) 4096 2
-shrincs_block mark := symRun {noAlias := true} ((code.drop 5).take 4) 4096 4
-shrincs_block older := symRun {} ((code.drop 9).take 2) 4096 2
-shrincs_block save := symRun {} ((code.drop 11).take 3) 4096 3
-shrincs_block again := symRun {} ((code.drop 14).take 2) 4096 2
-shrincs_block jump := symRun {} ((code.drop 16).take 1) 4096 1
+abbrev test.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .eq (.reg .x16) (.reg .x8) (.c 0x102c#64) (.c 0x1004#64)), .branch, 1, 1⟩
+theorem test : (symRun {} (code.take 1) 4096 1) = some test.res := by rfl
+abbrev low.res : Result :=
+  let e0 := (.ld (eR .x16))
+  ⟨⟨{ RegFile.init with r19 := e0 }, [], [.valid (mA .x16 0) 8]⟩, (.ite .ne e0 (eR .x13) (eC 0x1020) (eC 0x1008)), .branch, 2, 2⟩
+theorem low : (symRun {} ((code.drop 1).take 2) 4096 2) = some low.res := by rfl
+abbrev high.res : Result :=
+  let e0 := (bA (eR .x16) (eC 8))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r19 := e1 }, [], [.valid (mA .x16 8) 8]⟩, (.ite .ne e1 (eR .x15) (eC 0x1018) (eC 0x1008)), .branch, 2, 2⟩
+theorem high : (symRun {} ((code.drop 3).take 2) 4096 2) = some high.res := by rfl
+abbrev mark.res : Result :=
+  ⟨⟨{ RegFile.init with r26 := (eC 1) }, [((mA .x8 24), (.bin (.st .w 4) (.ld (bA (eR .x8) (eC 24))) (eC 1))), ((mA .x16 24), (.bin (.st .w 4) (.ld (bA (eR .x16) (eC 24))) (eC 1)))], [.ne (mA .x8 24) (mA .x16 24), .align8 (eR .x8), .valid (mA .x8 28) 4, .align8 (eR .x16), .valid (mA .x16 28) 4]⟩, (eC 0x1018), .jump, 4, 4⟩
+theorem mark : (symRun {noAlias := true} ((code.drop 5).take 4) 4096 4) = some mark.res := by rfl
+abbrev older.res : Result :=
+  ⟨⟨{ RegFile.init with r16 := (bA (eR .x16) (eC 32)) }, [], []⟩, (eC 0xfdc), .jump, 2, 2⟩
+theorem older : (symRun {} ((code.drop 9).take 2) 4096 2) = some older.res := by rfl
+abbrev save.res : Result :=
+  let e0 := (bA (eR .x8) (eC 32))
+  ⟨⟨{ RegFile.init with r16 := e0 }, [((mA .x4 0), (.bin (.st .w 4) (.ld (eR .x4)) e0))], [.align8 (eR .x4), .valid (mA .x4 4) 4]⟩, (.ite .eq (eR .x7) (eC 0) (eC 0xde4) (eC 0x100c)), .branch, 3, 3⟩
+theorem save : (symRun {} ((code.drop 11).take 3) 4096 3) = some save.res := by rfl
+abbrev again.res : Result :=
+  let e0 := (bA (eR .x7) (eC 0xffffffffffffffff))
+  ⟨⟨{ RegFile.init with r16 := e0 }, [], []⟩, (.ite .eq e0 (eC 0) (eC 0xd90) (eC 0x1008)), .branch, 2, 2⟩
+theorem again : (symRun {} ((code.drop 14).take 2) 4096 2) = some again.res := by rfl
+abbrev jump.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0x10ac#64), .jump, 1, 1⟩
+theorem jump : (symRun {} ((code.drop 16).take 1) 4096 1) = some jump.res := by rfl
 
 structure Ready (s : MachineState) (n : Nat) : Prop where
   aligned : (s.getReg .x16).toNat % 8 = 0

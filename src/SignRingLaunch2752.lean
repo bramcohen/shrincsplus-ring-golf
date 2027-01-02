@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignRingChain2752
 
 /-! The branch at a column selects a fresh seed or loads the two
@@ -12,12 +13,30 @@ set_option maxHeartbeats 1100000
 
 variable {s t : MachineState}
 
-shrincs_block enter := symRun {} (part 91 3) (pc 91) 3
-shrincs_block left := symRun {} (part 119 2) (pc 119) 2
-shrincs_block cutLeft := symRun {} (part 121 1) (pc 121) 1
-shrincs_block right := symRun {} (part 122 2) (pc 122) 2
-shrincs_block cutRight := symRun {} (part 124 1) (pc 124) 1
-shrincs_block gather := symRun {} (part 125 11) (pc 125) 11
+abbrev enter.res : Result :=
+  ⟨⟨{ RegFile.init with r4 := (bA (bL (eR .x22) (eC 14)) (eR .x27)) }, [], []⟩, (.ite .eq (eR .x31) (eC 0) (eC 0x6b6c) (eC 0x6b08)), .branch, 3, 3⟩
+theorem enter : (symRun {} (part 91 3) (pc 91) 3) = some enter.res := by rfl
+abbrev left.res : Result :=
+  let e0 := (bL (eR .x22) (eC 1))
+  ⟨⟨{ RegFile.init with r6 := e0 }, [], []⟩, (.ite .ltu e0 (eR .x23) (eC 0x6b78) (eC 0x6b74)), .branch, 2, 2⟩
+theorem left : (symRun {} (part 119 2) (pc 119) 2) = some left.res := by rfl
+abbrev cutLeft.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (bS (eR .x6) (eR .x23)) }, [], []⟩, (eC 0x6b78), .fuel, 1, 1⟩
+theorem cutLeft : (symRun {} (part 121 1) (pc 121) 1) = some cutLeft.res := by rfl
+abbrev right.res : Result :=
+  let e0 := (bA (eR .x6) (eC 1))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .ltu e0 (eR .x23) (eC 0x6b84) (eC 0x6b80)), .branch, 2, 2⟩
+theorem right : (symRun {} (part 122 2) (pc 122) 2) = some right.res := by rfl
+abbrev cutRight.res : Result :=
+  ⟨⟨{ RegFile.init with r7 := (bS (eR .x7) (eR .x23)) }, [], []⟩, (eC 0x6b84), .fuel, 1, 1⟩
+theorem cutRight : (symRun {} (part 124 1) (pc 124) 1) = some cutRight.res := by rfl
+abbrev gather.res : Result :=
+  let e0 := (bL (eR .x6) (eC 5))
+  let e1 := (bA (eR .x19) e0)
+  let e2 := (bL (eR .x7) (eC 5))
+  let e3 := (bA (eR .x19) e2)
+  ⟨⟨{ RegFile.init with r6 := e1, r7 := e3, r13 := (.ld e1), r14 := (.ld (bA e1 (eC 8))), r15 := (.ld (bA e1 (eC 16))), r16 := (.ld e3), r17 := (.ld (bA e3 (eC 8))), r18 := (.ld (bA e3 (eC 16))), r28 := (bA (eR .x4) (eR .x24)) }, [], [.valid ⟨(some e3), 16#64⟩ 8, .valid ⟨(some e3), 8#64⟩ 8, .valid ⟨(some e3), 0#64⟩ 8, .valid ⟨(some e1), 16#64⟩ 8, .valid ⟨(some e1), 8#64⟩ 8, .valid ⟨(some e1), 0#64⟩ 8]⟩, (eC 0x6bb0), .fuel, 11, 11⟩
+theorem gather : (symRun {} (part 125 11) (pc 125) 11) = some gather.res := by rfl
 
 def reduce (v : Word) := if v.ult 2049#64 then v else v-2049#64
 

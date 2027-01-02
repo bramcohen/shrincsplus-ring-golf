@@ -62,15 +62,15 @@ theorem final_under {n u c k x : ℕ} {a : Params} {i : Bool} {g : EndRate}
     sum_const_zero,zero_div,scaled]
   positivity
 
-theorem final_certified {n u c k : ℕ} {i : Bool} {g : EndRate}
+theorem final_certified {C : Witness} {n u c k : ℕ} {i : Bool} {g : EndRate}
     (eq : ∀ e ≤ n-k, ∀ o, g c k e 0 i o = H c k e 0 i o)
     (fit : (factorsToRates (finalFactors (proposed n u c 8)) u 8).plain.fits)
-    (ok : lastOK Dot.pack g (fastPeak n u c (proposed n u c 8)) n u c i k = true) :
+    (ok : lastOK C Dot.pack g (fastPeak n u c (proposed n u c 8)) n u c i k = true) :
     Certified (n-k) u 8 (finalFactors (proposed n u c 8)).val
       (finalTable H n u c k (proposed n u c 8) i)
-      ((costAt (costs n u c) 8 i k : ℚ)/2^212) := by
+      ((costAt C 8 i k : ℚ)/2^212) := by
   let a := proposed n u c 8
-  change accepts (factorsToRates (finalFactors a) u 8) (n-k) (costAt (costs n u c) 8 i k)
+  change accepts (factorsToRates (finalFactors a) u 8) (n-k) (costAt C 8 i k)
     (Dot.pack (n-k+1) (lastEntry g n u c k a i)) = true at ok
   unfold accepts at ok
   split at ok

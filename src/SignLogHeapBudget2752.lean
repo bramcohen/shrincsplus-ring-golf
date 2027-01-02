@@ -24,7 +24,6 @@ reservations, no heads and no scans satisfies them, so they are jointly satisfia
 
 namespace Alias29.U2752.LogHeap.Logical
 open Signer.Scan.Attached (Layer)
-set_option autoImplicit false
 
 /-- Counts of one search, between two cuts. -/
 structure Ledger where

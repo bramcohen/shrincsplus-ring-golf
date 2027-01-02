@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import KeygenImageChecks
 import SignImage2752
 
@@ -35,8 +36,13 @@ theorem signer : Code Signer.image 0x5808 :=
   ⟨CodeAt.of_take (by decide) (by decide) (by decide) rfl,
    CodeAt.of_take (by decide) (by decide) (by decide) rfl⟩
 
-shrincs_block save := symRun {} (enterCode.take 3) 0x1000 3
-shrincs_block setup := symRun {} (enterCode.drop 4) 0x1000 9
+abbrev save.res : Result :=
+  ⟨⟨{ RegFile.init with r3 := (eC 0xb2000) }, [(⟨none, 0xb2008#64⟩, (eR .x11)), (⟨none, 0xb2000#64⟩, (eR .x1))], []⟩, (eC 0x100c), .fuel, 3, 3⟩
+theorem save : (symRun {} (enterCode.take 3) 0x1000 3) = some save.res := by rfl
+abbrev setup.res : Result :=
+  let e0 := (.ld (eC 0xb2008))
+  ⟨⟨{ RegFile.init with r3 := (eC 0xb2000), r5 := (eC 0), r8 := e0, r10 := (eC 0x2000), r11 := (eC 64), r12 := (eC 0x2040) }, [(⟨none, 0x2008#64⟩, e0), (⟨none, 0xb2010#64⟩, (.bin (.st .w 0) (.ld (eC 0xb2010)) (eC 1)))], []⟩, (eC 0x1024), .fuel, 9, 9⟩
+theorem setup : (symRun {} (enterCode.drop 4) 0x1000 9) = some setup.res := by rfl
 
 variable {im : Image} {base : Word} {s t : MachineState}
 

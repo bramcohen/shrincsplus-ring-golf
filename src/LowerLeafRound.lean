@@ -61,6 +61,7 @@ structure Turn (l : Layer) (h : Hash) (flag : Word) (d k : Nat) (s t : MachineSt
     t.getMem (markAddr l (slot l d k) + 8) = s.getReg .x14 ∧
     t.getMem (markAddr l (slot l d k) + 16) = s.getReg .x15
   frame : ∀ p, unaffected l flag (slot l d k) p → t.getMem p = s.getMem p
+  live : ∃ a : BitVec 256, LeafMark.live t (FoldRound.result a)
 
 theorem turn_run (h : Hash) (e : AtMark l s flag d k) (hd : d < chains l)
     (hk : k < rounds l) : ∃ t, Turn l h flag d k s t := by
@@ -75,7 +76,7 @@ theorem turn_run (h : Hash) (e : AtMark l s flag d k) (hd : d < chains l)
   have ports : Ports w := ⟨(kept _ (by decide)).trans e.ports.mode,
     (kept _ (by decide)).trans e.ports.input,(kept _ (by decide)).trans e.ports.len,
     (kept _ (by decide)).trans e.ports.output,(kept _ (by decide)).trans e.ports.radix⟩
-  obtain ⟨t,y,tpc,step,-,tr,tm⟩ := hash_run h wpc ports
+  obtain ⟨t,y,tpc,step,live,tr,tm⟩ := hash_run h wpc ports
   have allRegs : RegsPreserved roundRegs s t := kept.trans tr (by decide) (by decide)
   have run := Exact.trans (Exact.steps ((r.trans q).trans b)) y
   have mem (p : Word) (hp : awayPacket p) : t.getMem p = u.getMem p := by
@@ -85,7 +86,7 @@ theorem turn_run (h : Hash) (e : AtMark l s flag d k) (hd : d < chains l)
     (allRegs _ (by decide)).trans e.ports.len,(allRegs _ (by decide)).trans e.ports.output,
     (allRegs _ (by decide)).trans e.ports.radix⟩,(allRegs _ (by decide)).trans e.ends,
     (allRegs _ (by decide)).trans e.digit,?_,(allRegs _ (by decide)).trans e.stop,
-    (allRegs _ (by decide)).trans e.delta,?_⟩,allRegs,?_,?_⟩
+    (allRegs _ (by decide)).trans e.delta,?_⟩,allRegs,?_,?_,⟨_,live⟩⟩
   · rw [step,kept _ (by decide),e.step,BitVec.ofNat_add]
     rfl
   · rw [tr _ (by decide),wr _ (by decide),vr _ (by decide)]

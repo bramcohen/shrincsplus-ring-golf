@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignRingSetup2752
 
 /-! Run ordinary rows 45 through 2, stopping at the first short-row
@@ -15,7 +16,12 @@ variable {s t : MachineState}
 
 variable {d j n : Nat}
 
-shrincs_block swap := symRun {} (part 209 9) (pc 209) 9
+abbrev swap.res : Result :=
+  let e0 := (bL (eR .x21) (eC 5))
+  let e1 := (bS (eR .x20) e0)
+  let e2 := (bA (eR .x9) (eC 0xffffffffffffffff))
+  ⟨⟨{ RegFile.init with r6 := e1, r8 := (bA (eR .x8) (eC 0xfffffffffffffff8)), r9 := e2, r19 := e1, r20 := (eR .x19), r25 := (eC 2), r30 := (bA (eR .x30) (eC 0xffffffffffffffe0)) }, [], []⟩, (.ite .geu e2 (eC 2) (eC 0x6a8c) (eC 0x6cf8)), .branch, 9, 9⟩
+theorem swap : (symRun {} (part 209 9) (pc 209) 9) = some swap.res := by rfl
 
 theorem finish (hp : s.pc = pc 209) (hj : j < 45)
     (r : Site d (j+1) (width d (j+1)) n s) :

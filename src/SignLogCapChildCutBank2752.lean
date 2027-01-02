@@ -12,7 +12,6 @@ open Signer.Scan.OwnerPath (top)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Alias29.U2752.LogHeads.Append (pointer)
-set_option autoImplicit false
 set_option maxHeartbeats 1700000
 
 variable {s t : MachineState} {A : Word → Prop} {l : Tree} {p : Place}

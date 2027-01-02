@@ -1,0 +1,18 @@
+import ShrinkGather2752
+namespace Alias29.PairLite
+set_option maxHeartbeats 600000000
+set_option maxRecDepth 40000
+set_option exponentiation.threshold 400000
+def packet010 := gatherRead (eval% gatherData 16 0 1 0)
+def packet011 := gatherRead (eval% gatherData 16 0 1 1)
+def packet012 := gatherRead (eval% gatherData 16 0 1 2)
+def packet013 := gatherRead (eval% gatherData 16 0 1 3)
+def packet014 := gatherRead (eval% gatherData 16 0 1 4)
+def packet015 := gatherRead (eval% gatherData 16 0 1 5)
+theorem packet010_ok := okG 16 0 1 0 packet010
+theorem packet011_ok := okG 16 0 1 1 packet011
+theorem packet012_ok := okG 16 0 1 2 packet012
+theorem packet013_ok := okG 16 0 1 3 packet013
+theorem packet014_ok := okG 16 0 1 4 packet014
+theorem packet015_ok := okG 16 0 1 5 packet015
+end Alias29.PairLite

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierPathDivide
 
 /-! Field 179 starts on a word boundary in every path profile. The
@@ -13,7 +14,15 @@ set_option maxHeartbeats 1600000
 
 variable {s t u v : MachineState} {k : Fin 4} {m x : Nat}
 
-shrincs_block readLast := symRun {} (extract.take 10) 6292 10
+abbrev readLast.res : Result :=
+  let e0 := (bA (eR .x12) (eC 8))
+  let e1 := (.ld e0)
+  let e2 := (bR e1 (eC 6))
+  let e3 := (bL e2 (eC 3))
+  let e4 := (bA e3 (eC 80))
+  let e5 := (bN e1 (eC 63))
+  ⟨⟨{ RegFile.init with r19 := e4, r20 := e5, r21 := (.ld (bA (eR .x12) (eC 16))), r22 := (.ld (bA (eR .x12) (eC 24))), r23 := (.ld e4), r24 := (.ld (bA e3 (eC 88))) }, [], [.valid ⟨(some e3), 88#64⟩ 8, .valid ⟨(some e3), 80#64⟩ 8, .valid (mA .x12 24) 8, .valid (mA .x12 16) 8, .valid (mA .x12 8) 8]⟩, (.ite .eq e5 (eC 0) (eC 0x18dc) (eC 0x18bc)), .branch, 10, 10⟩
+theorem readLast : (symRun {} (extract.take 10) 6292 10) = some readLast.res := by rfl
 
 structure Ready (s t : MachineState) (x : Nat) : Prop where
   pc : t.pc = 6364

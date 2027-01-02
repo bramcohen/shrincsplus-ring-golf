@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignOwnerOfferCall
 import EvaluatedHashStep
 import IssuedPaths
@@ -21,7 +22,12 @@ def packetCode : List (BitVec 32) :=
 private theorem packet_at : CodeAt image 0x20ec packetCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block pack := symRun {noAlias := true} packetCode 0x20ec#64 18
+abbrev pack.res : Result :=
+  let e0 := (bA (eR .x2) (eC 0xfffffffffffff810))
+  let e1 := (.ld e0)
+  let e2 := (bR e1 (eC 9))
+  ⟨⟨{ RegFile.init with r5 := (eC 0), r6 := e2, r10 := (eC 0x4000), r11 := (eC 64), r12 := (eC 0x4040) }, [(⟨none, 0x4038#64⟩, (eC 0)), (⟨none, 0x4030#64⟩, (eC 0)), (⟨none, 0x4028#64⟩, (eR .x16)), (⟨none, 0x4020#64⟩, (eR .x15)), (⟨none, 0x4018#64⟩, (eR .x13)), (⟨none, 0x4010#64⟩, (eR .x12)), (⟨none, 0x4008#64⟩, e2), (⟨none, 0x4000#64⟩, (bO (bL (.ld (bA (eR .x2) (eC 0xfffffffffffff818))) (eC 12)) (eC 4)))], [.ne (mA .x2 0xfffffffffffff810) ⟨none, 0x4000#64⟩, .valid (mA .x2 0xfffffffffffff810) 8, .valid (mA .x2 0xfffffffffffff818) 8]⟩, (eC 0x2130), .ecall, 17, 17⟩
+theorem pack : (symRun {noAlias := true} packetCode 0x20ec#64 18) = some pack.res := by rfl
 
 def words (s : MachineState) : Nat → Word
   | 0 => (s.getMem 4328 <<< (12 : Nat)) ||| 4

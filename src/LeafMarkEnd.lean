@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import LeafMarkCode
 
 /-! The HT3 endpoint writer and dispatch to the next chain. -/
@@ -17,8 +18,20 @@ private theorem end_at (m : Mode) : CodeAt m.image m.endpoint (ending m) := by
   | keygen => exact CodeAt.sub (tail_at .keygen) 19 9 (by decide)
   | sign => exact CodeAt.sub (tail_at .sign) 19 9 (by decide)
 
-shrincs_block endK := symRun {} (ending .keygen) 6632 9
-shrincs_block endS := symRun {} (ending .sign) 24796 9
+abbrev endK.res : Result :=
+  let e0 := (bA (eR .x9) (eC 1))
+  let e1 := (.bin .sltu e0 (eC 22))
+  let e2 := (bM (eC 24) (eR .x9))
+  let e3 := (bA e2 (eR .x28))
+  ⟨⟨{ RegFile.init with r9 := e0, r20 := e1 }, [(⟨(some e3), 16#64⟩, (eR .x15)), (⟨(some e3), 8#64⟩, (eR .x14)), (⟨(some e3), 0#64⟩, (eR .x13))], [.valid ⟨(some e3), 16#64⟩ 8, .valid ⟨(some e3), 8#64⟩ 8, .valid ⟨(some e3), 0#64⟩ 8]⟩, (.ite .ne e1 (eC 0) (eC 0x1844) (eC 0x1a0c)), .branch, 9, 12⟩
+theorem endK : (symRun {} (ending .keygen) 6632 9) = some endK.res := by rfl
+abbrev endS.res : Result :=
+  let e0 := (bA (eR .x9) (eC 1))
+  let e1 := (.bin .sltu e0 (eC 22))
+  let e2 := (bM (eC 24) (eR .x9))
+  let e3 := (bA e2 (eR .x28))
+  ⟨⟨{ RegFile.init with r9 := e0, r20 := e1 }, [(⟨(some e3), 16#64⟩, (eR .x15)), (⟨(some e3), 8#64⟩, (eR .x14)), (⟨(some e3), 0#64⟩, (eR .x13))], [.valid ⟨(some e3), 16#64⟩ 8, .valid ⟨(some e3), 8#64⟩ 8, .valid ⟨(some e3), 0#64⟩ 8]⟩, (.ite .ne e1 (eC 0) (eC 0x5f24) (eC 0x6100)), .branch, 9, 12⟩
+theorem endS : (symRun {} (ending .sign) 24796 9) = some endS.res := by rfl
 
 def finishing : Mode → Result | .keygen => endK.res | .sign => endS.res
 

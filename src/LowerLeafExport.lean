@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import LowerLeafFirstMark
 import LeafMarkExit
 
@@ -24,7 +25,11 @@ def copyCode : Layer → List (BitVec 32) | .ht1 => LeafMark.copyCode | _ => cop
 private theorem copy_at (l : Layer) : CodeAt Signer.image (tailPC l) (copyCode l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block copy512 := symRun { noAlias := true } copyEven 0x1000 21
+abbrev copy512.res : Result :=
+  let e0 := (bA (eR .x28) (eC 0x1f0))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r3 := (bA (eR .x3) (eC 72)), r4 := (bA (eR .x4) (eC 1)), r20 := e1, r27 := (bA (eR .x27) (eC 1)) }, [((mA .x3 64), e1), ((mA .x3 56), (.ld (bA (eR .x28) (eC 0x1e8)))), ((mA .x3 48), (.ld (bA (eR .x28) (eC 0x1e0)))), ((mA .x3 40), (.ld (bA (eR .x28) (eC 0x1d8)))), ((mA .x3 32), (.ld (bA (eR .x28) (eC 0x1d0)))), ((mA .x3 24), (.ld (bA (eR .x28) (eC 0x1c8)))), ((mA .x3 16), (.ld (bA (eR .x28) (eC 0x1c0)))), ((mA .x3 8), (.ld (bA (eR .x28) (eC 0x1b8)))), ((mA .x3 0), (.ld (bA (eR .x28) (eC 0x1b0))))], [.valid (mA .x3 64) 8, .ne (mA .x28 0x1f0) (mA .x3 0), .ne (mA .x28 0x1f0) (mA .x3 8), .ne (mA .x28 0x1f0) (mA .x3 16), .ne (mA .x28 0x1f0) (mA .x3 24), .ne (mA .x28 0x1f0) (mA .x3 32), .ne (mA .x28 0x1f0) (mA .x3 40), .ne (mA .x28 0x1f0) (mA .x3 48), .ne (mA .x28 0x1f0) (mA .x3 56), .valid (mA .x28 0x1f0) 8, .valid (mA .x3 56) 8, .ne (mA .x28 0x1e8) (mA .x3 0), .ne (mA .x28 0x1e8) (mA .x3 8), .ne (mA .x28 0x1e8) (mA .x3 16), .ne (mA .x28 0x1e8) (mA .x3 24), .ne (mA .x28 0x1e8) (mA .x3 32), .ne (mA .x28 0x1e8) (mA .x3 40), .ne (mA .x28 0x1e8) (mA .x3 48), .valid (mA .x28 0x1e8) 8, .valid (mA .x3 48) 8, .ne (mA .x28 0x1e0) (mA .x3 0), .ne (mA .x28 0x1e0) (mA .x3 8), .ne (mA .x28 0x1e0) (mA .x3 16), .ne (mA .x28 0x1e0) (mA .x3 24), .ne (mA .x28 0x1e0) (mA .x3 32), .ne (mA .x28 0x1e0) (mA .x3 40), .valid (mA .x28 0x1e0) 8, .valid (mA .x3 40) 8, .ne (mA .x28 0x1d8) (mA .x3 0), .ne (mA .x28 0x1d8) (mA .x3 8), .ne (mA .x28 0x1d8) (mA .x3 16), .ne (mA .x28 0x1d8) (mA .x3 24), .ne (mA .x28 0x1d8) (mA .x3 32), .valid (mA .x28 0x1d8) 8, .valid (mA .x3 32) 8, .ne (mA .x28 0x1d0) (mA .x3 0), .ne (mA .x28 0x1d0) (mA .x3 8), .ne (mA .x28 0x1d0) (mA .x3 16), .ne (mA .x28 0x1d0) (mA .x3 24), .valid (mA .x28 0x1d0) 8, .valid (mA .x3 24) 8, .ne (mA .x28 0x1c8) (mA .x3 0), .ne (mA .x28 0x1c8) (mA .x3 8), .ne (mA .x28 0x1c8) (mA .x3 16), .valid (mA .x28 0x1c8) 8, .valid (mA .x3 16) 8, .ne (mA .x28 0x1c0) (mA .x3 0), .ne (mA .x28 0x1c0) (mA .x3 8), .valid (mA .x28 0x1c0) 8, .valid (mA .x3 8) 8, .ne (mA .x28 0x1b8) (mA .x3 0), .valid (mA .x28 0x1b8) 8, .valid (mA .x3 0) 8, .valid (mA .x28 0x1b0) 8]⟩, (eC 0x1054), .fuel, 21, 21⟩
+theorem copy512 : (symRun { noAlias := true } copyEven 0x1000 21) = some copy512.res := by rfl
 def copyBlock : Layer → Result | .ht1 => LeafMark.copy.res | _ => copy512.res
 
 variable {l : Layer} {s t : MachineState} {f : Nat}

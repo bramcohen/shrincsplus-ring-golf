@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignHT3Divide
 
 /-! The three lower signer paths share the division and pointer walk.
@@ -119,11 +120,23 @@ structure Cursor (l : Layer) (r j : Nat) (p : Pairs) (m d : Word) (s : MachineSt
   table : s.getReg .x21 = m
   dest : s.getReg .x22 = d
 
-shrincs_block init2 := symRun {} (setup .ht2) 0x1c9c 5
-shrincs_block init0 := symRun {} (setup .ht0) 0x1f88 5
-shrincs_block test1 := symRun {} ((setup .ht1).take 4) 0x1e24 4
-shrincs_block short1 := symRun {} (((setup .ht1).drop 4).take 2) 0x1e34 2
-shrincs_block init1 := symRun {} ((setup .ht1).drop 6) 0x1e3c 3
+abbrev init2.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (.ld (bA (eR .x2) (eC 0xfffffffffffff828))), r20 := (eC 0x100), r21 := (eC 0xffb340), r22 := (.ld (bA (eR .x2) (eC 56))) }, [], [.valid (mA .x2 56) 8, .valid (mA .x2 0xfffffffffffff828) 8]⟩, (eC 0x1cb0), .fuel, 5, 5⟩
+theorem init2 : (symRun {} (setup .ht2) 0x1c9c 5) = some init2.res := by rfl
+abbrev init0.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (.ld (bA (eR .x2) (eC 0xfffffffffffff818))), r20 := (eC 0x100), r21 := (eC 0xffb300), r22 := (.ld (bA (eR .x2) (eC 56))) }, [], [.valid (mA .x2 56) 8, .valid (mA .x2 0xfffffffffffff818) 8]⟩, (eC 0x1f9c), .fuel, 5, 5⟩
+theorem init0 : (symRun {} (setup .ht0) 0x1f88 5) = some init0.res := by rfl
+abbrev test1.res : Result :=
+  let e0 := (bA (eR .x2) (eC 0xfffffffffffff820))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r7 := (eC 0x3c0), r19 := e1, r20 := (eC 0x200) }, [], [.valid (mA .x2 0xfffffffffffff820) 8]⟩, (.ite .ltu e1 (eC 0x3c0) (eC 0x1e3c) (eC 0x1e34)), .branch, 4, 4⟩
+theorem test1 : (symRun {} ((setup .ht1).take 4) 0x1e24 4) = some test1.res := by rfl
+abbrev short1.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bA (eR .x19) (eC 0xfffffffffffffe20)), r20 := (bR (eR .x20) (eC 1)) }, [], []⟩, (eC 0x1e3c), .fuel, 2, 2⟩
+theorem short1 : (symRun {} (((setup .ht1).drop 4).take 2) 0x1e34 2) = some short1.res := by rfl
+abbrev init1.res : Result :=
+  ⟨⟨{ RegFile.init with r21 := (eC 0xffb320), r22 := (.ld (bA (eR .x2) (eC 56))) }, [], [.valid (mA .x2 56) 8]⟩, (eC 0x1e48), .fuel, 3, 3⟩
+theorem init1 : (symRun {} ((setup .ht1).drop 6) 0x1e3c 3) = some init1.res := by rfl
 
 private theorem short_key (h : ¬r < 960) :
     word r + 0xfffffffffffffe20#64 = word (route .ht1 r) := by
@@ -202,9 +215,16 @@ the mask and branch either to the table read or to the carry. -/
 section
 variable {l : Layer} {s : MachineState} {r j : Nat} {p : Pairs} {m d : Word}
 
-shrincs_block choose := symRun {} (HT3.part 13 2) 0x1000 2
-shrincs_block swap := symRun {} (HT3.part 15 3) 0x1000 3
-shrincs_block read := symRun {} (HT3.part 18 3) 0x1000 3
+abbrev choose.res : Result :=
+  let e0 := (bN (eR .x19) (eR .x20))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .eq e0 (eC 0) (eC 0x1014) (eC 0x1008)), .branch, 2, 2⟩
+theorem choose : (symRun {} (HT3.part 13 2) 0x1000 2) = some choose.res := by rfl
+abbrev swap.res : Result :=
+  ⟨⟨{ RegFile.init with r8 := (eR .x17), r17 := (eR .x18), r18 := (eR .x17) }, [], []⟩, (eC 0x100c), .fuel, 3, 3⟩
+theorem swap : (symRun {} (HT3.part 15 3) 0x1000 3) = some swap.res := by rfl
+abbrev read.res : Result :=
+  ⟨⟨{ RegFile.init with r10 := (.ld (eR .x18)), r11 := (.ld (bA (eR .x18) (eC 8))), r20 := (bR (eR .x20) (eC 1)) }, [], [.valid (mA .x18 8) 8, .valid (mA .x18 0) 8]⟩, (eC 0x100c), .fuel, 3, 3⟩
+theorem read : (symRun {} (HT3.part 18 3) 0x1000 3) = some read.res := by rfl
 
 theorem depth_bound (l : Layer) (r : Nat) : 8 ≤ depth l r ∧ depth l r ≤ 9 := by
   unfold depth

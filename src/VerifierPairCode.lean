@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierLayerCode
 import PairWriteTier
 
@@ -14,8 +15,13 @@ set_option autoImplicit false
 set_option maxRecDepth 12000
 set_option maxHeartbeats 1200000
 
-shrincs_block parity := symRun {} (part 354 2) 9592 2
-shrincs_block raiseLimit := symRun {} (part 369 1) 9652 1
+abbrev parity.res : Result :=
+  let e0 := (bN (eR .x3) (eC 1))
+  ⟨⟨{ RegFile.init with r5 := e0 }, [], []⟩, (.ite .eq e0 (eC 0) (eC 0x25b4) (eC 0x2580)), .branch, 2, 2⟩
+theorem parity : (symRun {} (part 354 2) 9592 2) = some parity.res := by rfl
+abbrev raiseLimit.res : Result :=
+  ⟨⟨{ RegFile.init with r3 := (bA (eR .x3) (eC 4)) }, [], []⟩, (eC 0x25b8), .fuel, 1, 1⟩
+theorem raiseLimit : (symRun {} (part 369 1) 9652 1) = some raiseLimit.res := by rfl
 
 def extra (l : Fin 4) := if oddRow l then 1 else 0
 def cost (l : Fin 4) := cycles l 0 + 2

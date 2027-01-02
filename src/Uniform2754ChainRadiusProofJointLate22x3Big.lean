@@ -1,4 +1,5 @@
-import Uniform2754ChainWarmProofMiniLate
+import Uniform2754ChainWarmProofMiniGrid
+import Mathlib.Tactic.Eval
 import Uniform2754ChainRadiusProofJointSpecial22
 namespace WarmMini.Tail.Late22x3Big
 set_option maxHeartbeats 100000000
@@ -19,23 +20,8 @@ def dx252 (L B : Nat) : Row := row 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 def v508 (L B n : Nat) := if n=0 then 1024+4*B+(0+0*B)*B^(L+1) else 1024+4*B+(0+0*B)*B^(L+1)
 def dx508 (L B : Nat) : Row := row 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa000000000000000000000000 508 (v508 L B) (fun n prev k => draw 4 k (v4 L B n) prev + draw 12 k (v12 L B n) prev + draw 28 k (v28 L B n) prev + draw 60 k (v60 L B n) prev + draw 124 k (v124 L B n) prev + draw 252 k (v252 L B n) prev + draw 508 k (v508 L B n) prev) (dx252 L B) fixed
 def pay (h B n : Nat) := dx508 n B n h
-def expected10 : Nat → Nat
-  | 0 => isolatedWord 3 256 0
-  | 1 => isolatedWord 3 256 1
-  | 2 => isolatedWord 3 256 2
-  | 3 => isolatedWord 3 256 3
-  | 4 => isolatedWord 3 256 4
-  | 5 => isolatedWord 3 256 5
-  | 6 => isolatedWord 3 256 6
-  | 7 => isolatedWord 3 256 7
-  | 8 => isolatedWord 3 256 8
-  | 9 => isolatedWord 3 256 9
-  | 10 => isolatedWord 3 256 10
-  | 11 => isolatedWord 3 256 11
-  | 12 => isolatedWord 3 256 12
-  | 13 => isolatedWord 3 256 13
-  | 14 => isolatedWord 3 256 14
-  | _ => 0
+private def expected10List : List Nat := eval% (List.range 15).map (fun n => pay 256 (2^(64*n+32)) n)
+def expected10 (n : Nat) : Nat := expected10List.getD n 0
 def bill10 (n : Nat) := pay 256 1 n < 2^(64*n+32) ∧ pay 256 (2^(64*n+32)) n = expected10 n
 theorem checked10x0 : bill10 0 := by unfold bill10;decide +kernel
 theorem checked10x1 : bill10 1 := by unfold bill10;decide +kernel
@@ -53,23 +39,8 @@ theorem checked10x12 : bill10 12 := by unfold bill10;decide +kernel
 theorem checked10x13 : bill10 13 := by unfold bill10;decide +kernel
 theorem checked10x14 : bill10 14 := by unfold bill10;decide +kernel
 #print axioms checked10x14
-def expected11 : Nat → Nat
-  | 0 => isolatedWord 3 160 0
-  | 1 => isolatedWord 3 160 1
-  | 2 => isolatedWord 3 160 2
-  | 3 => isolatedWord 3 160 3
-  | 4 => isolatedWord 3 160 4
-  | 5 => isolatedWord 3 160 5
-  | 6 => isolatedWord 3 160 6
-  | 7 => isolatedWord 3 160 7
-  | 8 => isolatedWord 3 160 8
-  | 9 => isolatedWord 3 160 9
-  | 10 => isolatedWord 3 160 10
-  | 11 => isolatedWord 3 160 11
-  | 12 => isolatedWord 3 160 12
-  | 13 => isolatedWord 3 160 13
-  | 14 => isolatedWord 3 160 14
-  | _ => 0
+private def expected11List : List Nat := eval% (List.range 15).map (fun n => pay 160 (2^(64*n+32)) n)
+def expected11 (n : Nat) : Nat := expected11List.getD n 0
 def bill11 (n : Nat) := pay 160 1 n < 2^(64*n+32) ∧ pay 160 (2^(64*n+32)) n = expected11 n
 theorem checked11x0 : bill11 0 := by unfold bill11;decide +kernel
 theorem checked11x1 : bill11 1 := by unfold bill11;decide +kernel

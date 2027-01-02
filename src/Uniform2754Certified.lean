@@ -7,38 +7,14 @@ open _root_.Alias29
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 65000
 set_option exponentiation.threshold 1400000
-theorem checkedSizes17 : SizeBundle 17 :=
-  ⟨Integer.Recover.Load17.size1u16,
-   Integer.Recover.Load17.size2u16,
-   Integer.Recover.Load17.size3u16,
-   Integer.Recover.Load17.size4u16,
-   Integer.Recover.Load17.size5u16,
-   Integer.Recover.Load17.size6u16,
-   Integer.Recover.Load17.size7u16,
-   Integer.Recover.Load17.size8u16,
-   Integer.Recover.Load17.size9u16,
-   Integer.Recover.Load17.size10u16,
-   Integer.Recover.Load17.size10u32,
-   Integer.Recover.Load17.size10u64⟩
+theorem checkedSizes17 : SizeBundle 17 := bundleOf Integer.Recover.Load17.sizeAll
 theorem checkedValues17 : Values 16 := by
   intro k
   fin_cases k
   · exact Integer.Recover.Load17.result
   · exact Integer.Recover.Load17.W32.result
   · exact Integer.Recover.Load17.W64.result
-theorem checkedSizes18 : SizeBundle 18 :=
-  ⟨Integer.Recover.Load18.size1u16,
-   Integer.Recover.Load18.size2u16,
-   Integer.Recover.Load18.size3u16,
-   Integer.Recover.Load18.size4u16,
-   Integer.Recover.Load18.size5u16,
-   Integer.Recover.Load18.size6u16,
-   Integer.Recover.Load18.size7u16,
-   Integer.Recover.Load18.size8u16,
-   Integer.Recover.Load18.size9u16,
-   Integer.Recover.Load18.size10u16,
-   Integer.Recover.Load18.size10u32,
-   Integer.Recover.Load18.size10u64⟩
+theorem checkedSizes18 : SizeBundle 18 := bundleOf Integer.Recover.Load18.sizeAll
 theorem checkedValues18 : Values 17 := by
   intro k
   fin_cases k

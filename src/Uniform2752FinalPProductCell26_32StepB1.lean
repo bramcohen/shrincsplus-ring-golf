@@ -95,5 +95,4 @@ theorem cSub_eq_3_61 : cN_3 61 = cE_3 61 := by decide +kernel
 theorem cSub_eq_3_62 : cN_3 62 = cE_3 62 := by decide +kernel
 theorem cSub_eq_3_63 : cN_3 63 = cE_3 63 := by decide +kernel
 
-#print axioms cSub_eq_3_63
 end Uniform2754.ChainDetailed.Product.Cell26_32

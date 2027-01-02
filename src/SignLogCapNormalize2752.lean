@@ -4,16 +4,13 @@ import SignLogCapState2752
 import SignLogHeadRequest2752
 
 /-! See docs/reduction/SignLogCapNormalize2752.md. -/
-set_option autoImplicit false
 namespace Alias29.U2752.Signer.Scan.Stores.Normalized
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open ShrincsGolfCandidate.S2795.Wire (unpackWord query_word)
 open Alias29.Contest Alias29.SignRetry Alias29.Images
 open Uniform2752 Uniform2752.GiveUp
 open Uniform2752.Digest (Mark Place)
-open Alias29.U2752.SignerLog.History (im)
 set_option maxRecDepth 24000
 set_option maxHeartbeats 3000000
 attribute [local irreducible] SaltWire.index SaltWire.hide
@@ -27,7 +24,6 @@ private theorem coordinates (d : MachineState) :
       v.getMem 4352 = d.getReg .x12 ∧ v.getMem 4328 = d.getMem 4160 &&& 511 ∧
     v.getMem 4320 = packCoords (d.getMem 4160 &&& 511) (d.getReg .x16) (d.getReg .x13) (d.getReg .x12) :=
   ⟨rfl,rfl,rfl,rfl,rfl⟩
-
 
 private theorem profile_writes (base : u.getReg .x2 = 0x18d0)
     (col : u.getMem 4336 = BitVec.ofNat 64 p.2.1.val)
@@ -121,10 +117,11 @@ private theorem before_install (d : MachineState) (target cursor : ℕ) (pc : Wo
   intro x lo
   exact (install_above d target cursor pc x (by omega)).symm
 
-theorem canonical_saved {v : MachineState} (input : ShrincsGolf.Input sub.sizes .sign)
+-- SignLogOwnerReferenceCarry2752.md
+theorem savedDecoded {v : MachineState} (input : ShrincsGolf.Input sub.sizes .sign)
     (high : High (initialState sub .sign input) v)
     (ix : v.getReg .x25 = 0) (paid : v.getMem 0x18d8 = 0)
-    (tab : allCounts (Bitmap.mem v)) (p : Place) (zero : p.1.val = 0) :
+    (tab : allCounts (Bitmap.mem v)) (p : Place) (dec : Stores.Decoded (canonical v p) p) :
     let d := canonical v p
     Attached.Route.Saved LogCap.extra d d p (2^25-1) 25 d ∧ allCounts (Bitmap.mem d) := by
   intro d
@@ -138,7 +135,7 @@ theorem canonical_saved {v : MachineState} (input : ShrincsGolf.Input sub.sizes 
   unfold ownerStart at params height
   obtain ⟨menu,ht⟩ := before_install d _ _ _ p params height
   refine ⟨⟨⟨base,?_,?_,row,pair,bit,fun _ _ => rfl⟩,fun _ _ => rfl,fun _ _ => rfl,
-    canonical_coords v p zero,ht,menu,?_⟩,tab.preserve (count_frame v p)⟩
+    dec,ht,menu,?_⟩,tab.preserve (count_frame v p)⟩
   · rw [used]
     change (v.getMem 0x18d8 + 1).toNat + 25 = 26
     rw [paid]
@@ -151,6 +148,14 @@ theorem canonical_saved {v : MachineState} (input : ShrincsGolf.Input sub.sizes 
   · apply (PathData.loaded input).transfer
     intro x lo _
     exact (decode_above v 0 a p x (by omega)).trans (high x (by omega))
+
+theorem canonical_saved {v : MachineState} (input : ShrincsGolf.Input sub.sizes .sign)
+    (high : High (initialState sub .sign input) v)
+    (ix : v.getReg .x25 = 0) (paid : v.getMem 0x18d8 = 0)
+    (tab : allCounts (Bitmap.mem v)) (p : Place) (zero : p.1.val = 0) :
+    let d := canonical v p
+    Attached.Route.Saved LogCap.extra d d p (2^25-1) 25 d ∧ allCounts (Bitmap.mem d) :=
+  savedDecoded input high ix paid tab p (canonical_coords v p zero)
 
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignStoreMenu
 
 /-! One row of owner frames in the 2,752-byte signer's search tree.
@@ -23,8 +24,23 @@ def body (leaf : Bool) : Code := common ++
    else [0x00741a13, 0x00da0a33, 0x01422823, 0x03223023, 0x01390933]) ++
   [0x04020213, 0x00140413]
 
-shrincs_block inner := symRun {} (body false) 0x1000#64 23
-shrincs_block lastRow := symRun {} (body true) 0x1000#64 21
+abbrev inner.res : Result :=
+  let e0 := (bA (eR .x9) (eR .x16))
+  let e1 := (bA e0 (eR .x16))
+  let e2 := (bA e1 (eR .x17))
+  let e3 := (bL (eR .x8) (eC 7))
+  let e4 := (bA e3 (eR .x13))
+  ⟨⟨{ RegFile.init with r4 := (bA (eR .x4) (eC 64)), r8 := (bA (eR .x8) (eC 1)), r9 := (bA e2 (eR .x17)), r18 := (bA (eR .x18) (eR .x19)), r20 := e4 }, [((mA .x4 32), (eR .x18)), ((mA .x4 16), (.bin (.st .w 0) (.bin (.st .w 4) (.ld (bA (eR .x4) (eC 16))) (bA (bL (bR (eR .x8) (eC 1)) (eC 6)) (eR .x13))) e4)), ((mA .x4 24), (eC 0)), ((mA .x4 8), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 8))) e0) (eR .x15))), ((mA .x4 56), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 56))) e2)), ((mA .x4 48), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 48))) e1) e1)), ((mA .x4 0), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (eR .x4)) (eR .x9)) (eR .x9)))], [.valid (mA .x4 32) 8, .valid (mA .x4 16) 4, .valid (mA .x4 24) 8, .valid (mA .x4 20) 4, .valid (mA .x4 12) 4, .valid (mA .x4 56) 4, .valid (mA .x4 52) 4, .valid (mA .x4 48) 4, .valid (mA .x4 8) 4, .valid (mA .x4 4) 4, .align8 (eR .x4), .valid (mA .x4 0) 4]⟩, (eC 0x105c), .fuel, 23, 23⟩
+theorem inner : (symRun {} (body false) 0x1000#64 23) = some inner.res := by rfl
+abbrev lastRow.res : Result :=
+  let e0 := (bA (eR .x9) (eR .x16))
+  let e1 := (bA e0 (eR .x16))
+  let e2 := (bA e1 (eR .x17))
+  let e3 := (bR (eR .x8) (eC 1))
+  let e4 := (bL e3 (eC 6))
+  let e5 := (bA e4 (eR .x13))
+  ⟨⟨{ RegFile.init with r4 := (bA (eR .x4) (eC 64)), r8 := (bA (eR .x8) (eC 1)), r9 := (bA e2 (eR .x17)), r14 := (bA (eR .x14) (eC 1)), r20 := e5 }, [((mA .x4 40), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 40))) (eR .x14))), ((mA .x4 16), (.bin (.st .w 0) (.bin (.st .w 4) (.ld (bA (eR .x4) (eC 16))) e5) (eC 0))), ((mA .x4 24), (eC 0)), ((mA .x4 8), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 8))) e0) (eR .x15))), ((mA .x4 56), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 56))) e2)), ((mA .x4 48), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 48))) e1) e1)), ((mA .x4 0), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (eR .x4)) (eR .x9)) (eR .x9)))], [.valid (mA .x4 40) 4, .valid (mA .x4 16) 4, .valid (mA .x4 24) 8, .valid (mA .x4 20) 4, .valid (mA .x4 12) 4, .valid (mA .x4 56) 4, .valid (mA .x4 52) 4, .valid (mA .x4 48) 4, .valid (mA .x4 8) 4, .valid (mA .x4 4) 4, .align8 (eR .x4), .valid (mA .x4 0) 4]⟩, (eC 0x1054), .fuel, 21, 21⟩
+theorem lastRow : (symRun {} (body true) 0x1000#64 21) = some lastRow.res := by rfl
 
 def framePtr (i : Nat) : Word := atByte (0x101000 + 64*i)
 

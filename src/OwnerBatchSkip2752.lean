@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import OwnerBatchSkipCode2752
 
 /-! For a root pair with matching labels, the caller uses the
@@ -65,8 +66,27 @@ theorem skipped_order {l r : Nat}
   rw [skipped_iff left right]
   omega
 
-shrincs_block checkLeft := symRun {} ((skipCode.drop 1).take 7) 0x1000 7
-shrincs_block checkRight := symRun {} ((skipCode.drop 8).take 6) 0x1000 6
+abbrev checkLeft.res : Result :=
+  let e0 := (.ld (eR .x28))
+  let e1 := (.un (.ld .wu 0) e0)
+  let e2 := (bA (eR .x6) (eC 24))
+  let e3 := (.ld e2)
+  let e4 := (.un (.ld .wu 0) e3)
+  let e5 := (bA e4 (eC 1))
+  let e6 := (bR e5 (eC 1))
+  let e7 := (bL e6 (eC 5))
+  let e8 := (bA e7 e1)
+  ⟨⟨{ RegFile.init with r8 := e1, r9 := e8, r13 := e4 }, [], [.align8 (eR .x28), .valid (mA .x28 0) 4, .align8 (eR .x6), .valid (mA .x6 24) 4]⟩, (.ite .geu (eR .x17) e8 (eC 0x10c8) (eC 0x101c)), .branch, 7, 7⟩
+theorem checkLeft : (symRun {} ((skipCode.drop 1).take 7) 0x1000 7) = some checkLeft.res := by rfl
+abbrev checkRight.res : Result :=
+  let e0 := (bA (eR .x28) (eC 64))
+  let e1 := (.ld e0)
+  let e2 := (.un (.ld .wu 0) e1)
+  let e3 := (bR (eR .x13) (eC 1))
+  let e4 := (bL e3 (eC 5))
+  let e5 := (bA e4 e2)
+  ⟨⟨{ RegFile.init with r8 := e2, r9 := e5 }, [], [.align8 (eR .x28), .valid (mA .x28 64) 4]⟩, (.ite .geu (eR .x18) e5 (eC 0x10ac) (eC 0x1018)), .branch, 6, 6⟩
+theorem checkRight : (symRun {} ((skipCode.drop 8).take 6) 0x1000 6) = some checkRight.res := by rfl
 
 private theorem skip_back (h : Site b i) (pc : s.pc = loc b (i+107)) :
     Steps Signer.image s 1 1 (s.setPC (loc b (i+85))) := by

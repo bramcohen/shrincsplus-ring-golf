@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierForward2752
 import EvaluatedHashStep
 import ExecutionChargeAlgebra
@@ -14,9 +15,19 @@ set_option maxHeartbeats 450000
 open OracleComp
 attribute [local irreducible] serial item
 
-shrincs_block decrement := symRun {} (part 108 2) (pc 108) 2
-shrincs_block special := symRun {} (part 110 1) (pc 110) 1
-shrincs_block packet := symRun {} (part 111 14) (pc 111) 14
+abbrev decrement.res : Result :=
+  let e0 := (bA (eR .x28) (eC 0xffffffffffffff00))
+  ⟨⟨{ RegFile.init with r28 := e0 }, [], []⟩, (.ite .ne e0 (eR .x24) (eC 0x1b1c) (eC 0x1b18)), .branch, 2, 2⟩
+theorem decrement : (symRun {} (part 108 2) (pc 108) 2) = some decrement.res := by rfl
+abbrev special.res : Result :=
+  ⟨⟨{ RegFile.init with r3 := (eC 135) }, [], []⟩, (eC 0x1b1c), .fuel, 1, 1⟩
+theorem special : (symRun {} (part 110 1) (pc 110) 1) = some special.res := by rfl
+abbrev packet.res : Result :=
+  let e0 := (bR (eR .x14) (eC 1))
+  let e1 := (bL (eR .x15) (eC 63))
+  let e2 := (bO e0 e1)
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1 }, [((mA .x10 56), e2), ((mA .x10 48), (bO (bR (eR .x13) (eC 1)) (bL (eR .x14) (eC 63)))), ((mA .x10 40), (bL (eR .x13) (eC 63))), ((mA .x10 32), (eC 0)), ((mA .x10 24), (eC 0)), ((mA .x10 8), (eR .x28))], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8, .valid (mA .x10 24) 8, .valid (mA .x10 8) 8]⟩, (eC 0x1b50), .ecall, 13, 13⟩
+theorem packet : (symRun {} (part 111 14) (pc 111) 14) = some packet.res := by rfl
 
 def firstSerial (s : MachineState) :=
   serial s + ((guardDigit s + 12) <<< (8 : Nat))

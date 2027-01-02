@@ -20,7 +20,7 @@ which is a `Population` without `unique`, and each lane may name its own owner.
   (`aliveRec_prior`), and on other alive buckets is a sound record containing the bucket
   (`aliveRec_alive`).
 
-New file only; nothing upstream changes.  No `sorry`.
+New file only; nothing upstream changes.  Complete proof.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 open Contacts Batch Finset Return.OrbitBill

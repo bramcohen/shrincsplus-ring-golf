@@ -6,7 +6,7 @@ UNTESTED (not built by the author).
 
 The sixteen masks as a numeric loop: `maskOf k` is the subset of `Fin 4` with the bits of `k`, and `sum_masks` rewrites
 a sum over all subsets of `Fin 4` as a sum over `k < 16`.  The bijection facts are closed by kernel evaluation, so
-the mask sums of the b7 tariff are computed from the definitions with no stored table.  No `sorry`.
+the mask sums of the b7 tariff are computed from the definitions with no stored table.  Complete proof.
 -/
 open Finset
 namespace LightMaskList

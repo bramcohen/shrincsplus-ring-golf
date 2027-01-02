@@ -27,7 +27,7 @@ theorem metadata_run (pc : s.pc = 0x69cc) (h : Hash) : ∃ t n, Metadata h s t n
   have start : Direct.inside revealWindows s.pc := by rw [pc]; decide
   have go : ¬ ownerStop s := by unfold ownerStop; rw [pc]; decide
   exact ⟨t,n,Direct.transport reveal_valid start run,
-    PathWindow.reveal_prefix (fun _ hx => PathWindow.avoid_owner hx) start go run,hi,data⟩
+    PathWindow.reveal_prefix (fun v => PathWindow.avoid_owner (s := v)) start go run,hi,data⟩
 
 theorem metadata_segment (pc : s.pc = 0x69cc) (h : Hash) :
     FixedSegment image h (fun t => Ordinary s t) s 0 993 := by

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignPackInit
 import SignPackSchedule
 
@@ -12,9 +13,15 @@ set_option maxHeartbeats 2500000
 
 variable {s t u : MachineState} {pc : Word} {n : Nat}
 
-shrincs_block first := symRun {} (words 0x626c 3) 4096 3
-shrincs_block second := symRun {} (words 0x63d4 2) 4096 2
-shrincs_block third := symRun {} (words 0x6538 2) 4096 2
+abbrev first.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (eC 104), r9 := (eC 0) }, [], []⟩, (.ite .ne (eR .x10) (eC 0) (eC 0x1168) (eC 0x100c)), .branch, 3, 3⟩
+theorem first : (symRun {} (words 0x626c 3) 4096 3) = some first.res := by rfl
+abbrev second.res : Result :=
+  ⟨⟨{ RegFile.init with r9 := (eC 1) }, [], []⟩, (.ite .ne (eR .x10) (eC 1) (eC 0x1164) (eC 0x1008)), .branch, 2, 2⟩
+theorem second : (symRun {} (words 0x63d4 2) 4096 2) = some second.res := by rfl
+abbrev third.res : Result :=
+  ⟨⟨{ RegFile.init with r9 := (eC 2) }, [], []⟩, (.ite .ne (eR .x10) (eC 2) (eC 0x1168) (eC 0x1008)), .branch, 2, 2⟩
+theorem third : (symRun {} (words 0x6538 2) 4096 2) = some third.res := by rfl
 
 theorem firstSteps (p : s.pc = 0x626c) :
     Steps program s 3 3 (first.res.st.toState s

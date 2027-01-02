@@ -4,43 +4,6 @@ namespace Alias29.Integer.Alias29Check20
 set_option maxRecDepth 75000
 set_option maxHeartbeats 95000000
 set_option exponentiation.threshold 1400000
-theorem size1u16 : shapeSafe 20 10 (phase 16 20 1) ∧ singleSafe 20 (uniform 16 20 1) := by
-  rw [←C1,←V1]
-  decide +kernel
-theorem size2u16 : shapeSafe 20 9 (phase 16 20 2) ∧ singleSafe 20 (uniform 16 20 2) := by
-  rw [←C2,←V2]
-  decide +kernel
-theorem size3u16 : shapeSafe 20 8 (phase 16 20 3) ∧ singleSafe 20 (uniform 16 20 3) := by
-  rw [←C3,←V3]
-  decide +kernel
-theorem size4u16 : shapeSafe 20 7 (phase 16 20 4) ∧ singleSafe 20 (uniform 16 20 4) := by
-  rw [←C4,←V4]
-  decide +kernel
-theorem size5u16 : shapeSafe 20 6 (phase 16 20 5) ∧ singleSafe 20 (uniform 16 20 5) := by
-  rw [←C5,←V5]
-  decide +kernel
-theorem size6u16 : shapeSafe 20 5 (phase 16 20 6) ∧ singleSafe 20 (uniform 16 20 6) := by
-  rw [←C6,←V6]
-  decide +kernel
-theorem size7u16 : shapeSafe 20 4 (phase 16 20 7) ∧ singleSafe 20 (uniform 16 20 7) := by
-  rw [←C7,←V7]
-  decide +kernel
-theorem size8u16 : shapeSafe 20 3 (phase 16 20 8) ∧ singleSafe 20 (uniform 16 20 8) := by
-  rw [←C8,←V8]
-  decide +kernel
-theorem size9u16 : shapeSafe 20 2 (phase 16 20 9) ∧ singleSafe 20 (uniform 16 20 9) := by
-  rw [←C9,←V9]
-  decide +kernel
-theorem size10u16 : shapeSafe 20 1 (phase 16 20 10) ∧ singleSafe 20 (uniform 16 20 10) := by
-  rw [←C10,←V10]
-  decide +kernel
-theorem size10u32 : shapeSafe 20 1 (phase 32 20 10) ∧ singleSafe 20 (uniform 32 20 10) := by
-  rw [←W32.FH,←W32.GH]
-  decide +kernel
-theorem size10u64 : shapeSafe 20 1 (phase 64 20 10) ∧ singleSafe 20 (uniform 64 20 10) := by
-  rw [←W64.FH,←W64.GH]
-  decide +kernel
-theorem sizeAll : (shapeSafe 20 10 (phase 16 20 1) ∧ singleSafe 20 (uniform 16 20 1)) ∧ (shapeSafe 20 9 (phase 16 20 2) ∧ singleSafe 20 (uniform 16 20 2)) ∧ (shapeSafe 20 8 (phase 16 20 3) ∧ singleSafe 20 (uniform 16 20 3)) ∧ (shapeSafe 20 7 (phase 16 20 4) ∧ singleSafe 20 (uniform 16 20 4)) ∧ (shapeSafe 20 6 (phase 16 20 5) ∧ singleSafe 20 (uniform 16 20 5)) ∧ (shapeSafe 20 5 (phase 16 20 6) ∧ singleSafe 20 (uniform 16 20 6)) ∧ (shapeSafe 20 4 (phase 16 20 7) ∧ singleSafe 20 (uniform 16 20 7)) ∧ (shapeSafe 20 3 (phase 16 20 8) ∧ singleSafe 20 (uniform 16 20 8)) ∧ (shapeSafe 20 2 (phase 16 20 9) ∧ singleSafe 20 (uniform 16 20 9)) ∧ (shapeSafe 20 1 (phase 16 20 10) ∧ singleSafe 20 (uniform 16 20 10)) ∧ (shapeSafe 20 1 (phase 32 20 10) ∧ singleSafe 20 (uniform 32 20 10)) ∧ (shapeSafe 20 1 (phase 64 20 10) ∧ singleSafe 20 (uniform 64 20 10)) :=
-  ⟨size1u16,size2u16,size3u16,size4u16,size5u16,size6u16,size7u16,size8u16,size9u16,size10u16,size10u32,size10u64⟩
-#print axioms sizeAll
+theorem sizeAll : SZ 16 20 10 1 ∧ SZ 16 20 9 2 ∧ SZ 16 20 8 3 ∧ SZ 16 20 7 4 ∧ SZ 16 20 6 5 ∧ SZ 16 20 5 6 ∧ SZ 16 20 4 7 ∧ SZ 16 20 3 8 ∧ SZ 16 20 2 9 ∧ SZ 16 20 1 10 ∧ SZ 32 20 1 10 ∧ SZ 64 20 1 10 :=
+  ⟨szOf C1 V1, szOf C2 V2, szOf C3 V3, szOf C4 V4, szOf C5 V5, szOf C6 V6, szOf C7 V7, szOf C8 V8, szOf C9 V9, szOf C10 V10, szOf W32.FH W32.GH, szOf W64.FH W64.GH⟩
 end Alias29.Integer.Alias29Check20

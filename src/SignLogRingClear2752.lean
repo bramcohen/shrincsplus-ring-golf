@@ -36,6 +36,13 @@ private theorem caps (r : Ordinary s t) (h : Caps s) (j : Nat) (hj : j ≤ 45) :
   rw [r.saved j (by omega), item, Stores.RingMeta.packed, cap_byte, h j (by omega),
     BitVec.toNat_ofNat, Nat.mod_eq_of_lt bound]
 
+-- SignLogOwnerActiveLabels2752.md
+theorem degreeTwo (r : Ordinary s t) (h : Caps s) : degree t 2 < 64 := by
+  rw [caps r h 2 (by decide)]
+  decide
+
+#print axioms degreeTwo
+
 theorem blocks_price (r : Ordinary s t) (h : Caps s) (k : Nat) (hk : k ≤ 44) :
     blocks t d k = price d k := by
   induction k with

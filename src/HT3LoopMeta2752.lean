@@ -8,9 +8,8 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open TopBatch (Items read Valid w small)
-open TopBatch.Next (Ready Data Cursor)
+open TopBatch.Next (Data Cursor)
 open Uniform2752.JoinLabel
-set_option autoImplicit false
 set_option maxRecDepth 6500
 set_option maxHeartbeats 1200000
 

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierImage2752
 import SignHistoryBitmapUpdate
 
@@ -25,8 +26,13 @@ theorem copy_at : CodeAt image 5856 copyHigh :=
 def setupCode := copyHigh.take 8
 def advanceCode := (copyHigh.drop 10).take 3
 
-shrincs_block setup := symRun {} setupCode 5856 8
-shrincs_block advance := symRun {} advanceCode 5896 3
+abbrev setup.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (eC 0xa45), r6 := (eC 0x6000), r7 := (eC 0xb10), r11 := (eC 0x60c8), r31 := (eC 0x6000) }, [], []⟩, (eC 0x1700), .fuel, 8, 8⟩
+theorem setup : (symRun {} setupCode 5856 8) = some setup.res := by rfl
+abbrev advance.res : Result :=
+  let e0 := (bA (eR .x5) (eC 1))
+  ⟨⟨{ RegFile.init with r5 := e0, r6 := (bA (eR .x6) (eC 1)) }, [], []⟩, (.ite .ltu e0 (eR .x7) (eC 0x1700) (eC 0x1714)), .branch, 3, 3⟩
+theorem advance : (symRun {} advanceCode 5896 3) = some advance.res := by rfl
 
 def src (i : Nat) := BitVec.ofNat 64 (2629+i)
 def dst (i : Nat) := BitVec.ofNat 64 (0x6000+i)

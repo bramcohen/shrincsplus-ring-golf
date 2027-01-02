@@ -1,0 +1,13 @@
+import Uniform2754PairedLowProfile28B7
+import Uniform2754PairedLowTrim
+import Uniform2754PairedLowWidthRun23B3Closed2752
+namespace Alias29.PairLite.Tape.P1.Compact.WidthRun23B2
+open FastRows
+set_option maxRecDepth 66000
+set_option maxHeartbeats 250000000
+set_option exponentiation.threshold 750000
+def raw := trimStage Profile28B7.data 23 8 2 WidthRun23B3.result
+def mask : Nat := eval% MaskColumns.decMask "1#=VH1U?1U?1U3_H3v3v.U+_H+v+v+U/U4|9/v/v/U._H.v.v.U+_H+v+v+U._H.v&v&||F.|cH&v&w"
+def result := mkRes 23 mask raw
+theorem ok : Ok 23 mask raw := ok_of 23 mask raw (hf := M (K mask raw 0 4) (K mask raw 4 5))
+end Alias29.PairLite.Tape.P1.Compact.WidthRun23B2

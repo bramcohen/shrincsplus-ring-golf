@@ -12,11 +12,11 @@ the log may grow only in the two append routines").
   `0x8cd8` (`0x8ce8`) reaches `retry` (`0x1450`) with `LogInv ((p,.first) :: fs)`
   (`((p,.owner) :: fs)`), every word other than the count and the new slot unchanged.
 -/
-set_option autoImplicit false
 
 namespace Alias29.U2752.SignerLog.Keys
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base (RegsPreserved)
 open Uniform2752.Digest (Place)
 open Uniform2752.Loop (History)
 open Uniform2754.Calls.Digest (Stage)
@@ -97,33 +97,39 @@ theorem inv_append {fs : History Place} {s t : MachineState} {k : ℕ} (inv : Lo
     simp only [Nat.sub_self, List.getElem_cons_zero]
     rw [← inv.count, ap.new, BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)]
 
-/-- **`logbranch` keeps the log invariant**, recording a first-stage failure at `p`. -/
+private theorem inv_stage {fs : History Place} {s : MachineState} {p : Place} {st : Stage}
+    {n k : ℕ} (hk : k < 2^38) (hkeys : keys ((p, st) :: fs) = keys fs ++ [k])
+    (inv : LogInv fs s) (room : (keys fs).length < 26)
+    (run : ∃ t, Steps image s n n t ∧ Appended s t (BitVec.ofNat 64 k)) :
+    ∃ t, Steps image s n n t ∧ t.pc = 0x1450#64 ∧ LogInv ((p, st) :: fs) t ∧
+      RegsPreserved [.x5, .x6, .x7] s t ∧
+      ∀ a, a ≠ LOG → a ≠ BitVec.ofNat 64 (0x58208 + 8 * count s) → t.getMem a = s.getMem a := by
+  obtain ⟨t, stp, ap⟩ := run
+  have h := inv_append inv room hk ap
+  rw [← hkeys] at h
+  exact ⟨t, stp, ap.pc, h.inv, ap.regs, ap.old⟩
+
 theorem inv_branch {fs : History Place} {s : MachineState} {p : Place} (hp : s.pc = 0x8cd8#64)
     (inv : LogInv fs s) (room : (keys fs).length < 26)
     (sp : accessValid (s.getReg .x2 + 0xFFFFFFFFFFFFF810#64) 8 = true)
     (pt : (s.getMem (s.getReg .x2 + 0xFFFFFFFFFFFFF810#64)).toNat = pos p) :
     ∃ t, Steps image s 13 13 t ∧ t.pc = 0x1450#64 ∧ LogInv ((p, .first) :: fs) t ∧
-      ShrincsGolfCandidate.S2795.Machine.Base.RegsPreserved [.x5, .x6, .x7] s t ∧
+      RegsPreserved [.x5, .x6, .x7] s t ∧
       ∀ a, a ≠ LOG → a ≠ BitVec.ofNat 64 (0x58208 + 8 * count s) → t.getMem a = s.getMem a := by
   obtain ⟨t, st, ap⟩ := Log.branch s (by rw [hp]; rfl) (small_count inv) sp
   rw [branch_point _ p pt] at ap
-  have h := inv_append inv room (by have := pos_lt p; unfold branch; omega) ap
-  rw [← keys_first] at h
-  exact ⟨t, st, ap.pc, h.inv, ap.regs, ap.old⟩
+  exact inv_stage (by have := pos_lt p; unfold branch; omega) (keys_first fs p) inv room ⟨t, st, ap⟩
 
-/-- **`logowner` keeps the log invariant**, recording an owner-stage failure at `p`. -/
 theorem inv_owner {fs : History Place} {s : MachineState} {p : Place} (hp : s.pc = 0x8ce8#64)
     (inv : LogInv fs s) (room : (keys fs).length < 26)
     (sp : accessValid (s.getReg .x2 + 0xFFFFFFFFFFFFF810#64) 8 = true)
     (pt : (s.getMem (s.getReg .x2 + 0xFFFFFFFFFFFFF810#64)).toNat = pos p) :
     ∃ t, Steps image s 12 12 t ∧ t.pc = 0x1450#64 ∧ LogInv ((p, .owner) :: fs) t ∧
-      ShrincsGolfCandidate.S2795.Machine.Base.RegsPreserved [.x5, .x6, .x7] s t ∧
+      RegsPreserved [.x5, .x6, .x7] s t ∧
       ∀ a, a ≠ LOG → a ≠ BitVec.ofNat 64 (0x58208 + 8 * count s) → t.getMem a = s.getMem a := by
   obtain ⟨t, st, ap⟩ := Log.owner s (by rw [hp]; rfl) (small_count inv) sp
   rw [leaf_point _ p pt] at ap
-  have h := inv_append inv room (by have := pos_lt p; unfold leaf; omega) ap
-  rw [← keys_owner] at h
-  exact ⟨t, st, ap.pc, h.inv, ap.regs, ap.old⟩
+  exact inv_stage (by have := pos_lt p; unfold leaf; omega) (keys_owner fs p) inv room ⟨t, st, ap⟩
 
 /-- Steps that keep the count and the tracked entries keep the invariant. -/
 theorem LogInv.frame {fs : History Place} {s t : MachineState} (h : LogInv fs s)

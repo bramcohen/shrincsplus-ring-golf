@@ -1,5 +1,5 @@
-import Uniform2754ChainRimHistU16B1N2At0
-import Uniform2754ChainRimHistU16B1N2At8
+import Uniform2754ChainRimBinsU16B1N2At0
+import Uniform2754ChainRimBinsU16B1N2At8
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim
 open Contacts
 namespace HistU16B1N2

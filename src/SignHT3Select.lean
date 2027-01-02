@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignStoreBounds
 
 /-! Decode the two possible HT3 path lengths and select a pair in
@@ -28,12 +29,28 @@ theorem code_at : CodeAt image 0x1b48 code :=
 
 def part (i n : Nat) := (code.drop i).take n
 
-shrincs_block setup := symRun {} (part 0 8) 0x1b48 8
-shrincs_block shorten := symRun {} (part 8 2) 0x1b68 2
-shrincs_block init := symRun {} (part 10 3) 0x1b70 3
-shrincs_block choose := symRun {} (part 13 2) 0x1b7c 2
-shrincs_block swap := symRun {} (part 15 3) 0x1b84 3
-shrincs_block read := symRun {} (part 18 4) 0x1b90 4
+abbrev setup.res : Result :=
+  let e0 := (bA (eR .x2) (eC 0xfffffffffffff830))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r7 := (eC 0x138), r17 := (eC 0x50040), r18 := (eC 0x50060), r19 := e1, r20 := (eC 0x100) }, [], [.valid (mA .x2 0xfffffffffffff830) 8]⟩, (.ite .ltu e1 (eC 0x138) (eC 0x1b70) (eC 0x1b68)), .branch, 8, 8⟩
+theorem setup : (symRun {} (part 0 8) 0x1b48 8) = some setup.res := by rfl
+abbrev shorten.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bA (eR .x19) (eC 0xffffffffffffff64)), r20 := (bR (eR .x20) (eC 1)) }, [], []⟩, (eC 0x1b70), .fuel, 2, 2⟩
+theorem shorten : (symRun {} (part 8 2) 0x1b68 2) = some shorten.res := by rfl
+abbrev init.res : Result :=
+  ⟨⟨{ RegFile.init with r21 := (eC 0xffb360), r22 := (.ld (bA (eR .x2) (eC 56))) }, [], [.valid (mA .x2 56) 8]⟩, (eC 0x1b7c), .fuel, 3, 3⟩
+theorem init : (symRun {} (part 10 3) 0x1b70 3) = some init.res := by rfl
+abbrev choose.res : Result :=
+  let e0 := (bN (eR .x19) (eR .x20))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .eq e0 (eC 0) (eC 0x1b90) (eC 0x1b84)), .branch, 2, 2⟩
+theorem choose : (symRun {} (part 13 2) 0x1b7c 2) = some choose.res := by rfl
+abbrev swap.res : Result :=
+  ⟨⟨{ RegFile.init with r8 := (eR .x17), r17 := (eR .x18), r18 := (eR .x17) }, [], []⟩, (eC 0x1b90), .fuel, 3, 3⟩
+theorem swap : (symRun {} (part 15 3) 0x1b84 3) = some swap.res := by rfl
+abbrev read.res : Result :=
+  let e0 := (bR (eR .x20) (eC 1))
+  ⟨⟨{ RegFile.init with r10 := (.ld (eR .x18)), r11 := (.ld (bA (eR .x18) (eC 8))), r20 := e0 }, [], [.valid (mA .x18 8) 8, .valid (mA .x18 0) 8]⟩, (.ite .eq e0 (eC 0) (eC 0x1c44) (eC 0x1ba0)), .branch, 4, 4⟩
+theorem read : (symRun {} (part 18 4) 0x1b90 4) = some read.res := by rfl
 
 def word (n : Nat) : Word := BitVec.ofNat 64 n
 def ptr (i : Nat) := word (0x50000 + 32*i)

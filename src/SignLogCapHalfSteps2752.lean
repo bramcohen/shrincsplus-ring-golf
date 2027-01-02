@@ -9,7 +9,6 @@ open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.GiveUp.LogRows.Orders.Stream (Model Complete)
 open Alias29.Shortage (Ans)
 noncomputable section
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 

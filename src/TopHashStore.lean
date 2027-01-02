@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import TopHashReply
 import JoinLabelWords
 
@@ -13,7 +14,18 @@ set_option autoImplicit false
 set_option maxRecDepth 8500
 set_option maxHeartbeats 1600000
 
-shrincs_block store := symRun {noAlias := true} ((code.drop 59).take 18) 4096 18
+abbrev store.res : Result :=
+  let e0 := (.ld (eR .x4))
+  let e1 := (.un (.ld .wu 4) e0)
+  let e2 := (bA (eR .x4) (eC 16))
+  let e3 := (.ld e2)
+  let e4 := (.un (.ld .wu 4) e3)
+  let e5 := (bA e4 (eC 8))
+  let e6 := (.ld e5)
+  let e7 := (.un (.ld .wu 4) e6)
+  let e8 := (.bin .remu (eR .x13) e7)
+  ⟨⟨{ RegFile.init with r8 := e1, r9 := e7, r16 := (.un (.ld .wu 0) e0), r19 := e8 }, [(⟨(some e1), 24#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (bA e1 (eC 24))) (.bin .remu (bA (bM (.bin .remu (bA (.bin .remu (eC 0xffffffffffffffff) e7) (eC 1)) e7) (eR .x14)) e8) e7)) (eC 0))), (⟨(some e1), 16#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (bA e1 (eC 16))) (eR .x17)) (eR .x18))), (⟨(some e1), 8#64⟩, (eR .x15)), (⟨(some e1), 0#64⟩, (eR .x13))], [.ne (mA .x4 0) ⟨(some e1), 0#64⟩, .ne (mA .x4 0) ⟨(some e1), 8#64⟩, .ne (mA .x4 0) ⟨(some e1), 16#64⟩, .ne (mA .x4 0) ⟨(some e1), 24#64⟩, .valid (mA .x4 0) 4, .valid ⟨(some e1), 28#64⟩ 4, .valid ⟨(some e1), 24#64⟩ 4, .ne ⟨(some e4), 8#64⟩ ⟨(some e1), 0#64⟩, .ne ⟨(some e4), 8#64⟩ ⟨(some e1), 8#64⟩, .ne ⟨(some e4), 8#64⟩ ⟨(some e1), 16#64⟩, .align8 e4, .valid ⟨(some e4), 12#64⟩ 4, .ne (mA .x4 16) ⟨(some e1), 0#64⟩, .ne (mA .x4 16) ⟨(some e1), 8#64⟩, .ne (mA .x4 16) ⟨(some e1), 16#64⟩, .valid (mA .x4 20) 4, .valid ⟨(some e1), 20#64⟩ 4, .align8 e1, .valid ⟨(some e1), 16#64⟩ 4, .valid ⟨(some e1), 8#64⟩ 8, .valid ⟨(some e1), 0#64⟩ 8, .align8 (eR .x4), .valid (mA .x4 4) 4]⟩, (eC 0x1048), .fuel, 18, 33⟩
+theorem store : (symRun {noAlias := true} ((code.drop 59).take 18) 4096 18) = some store.res := by rfl
 
 def slot (s : MachineState) := (extractWord32 (s.getMem (s.getReg .x4)) 1).zeroExtend 64
 def start (s : MachineState) := (extractWord32 (s.getMem (s.getReg .x4)) 0).zeroExtend 64

@@ -16,10 +16,9 @@ open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open Alias29.Shortage (Ans)
 open LogCap (extra revealEntry)
-open TargetStages (canonical canonical_saved start stop successPC missPC install)
+open TargetStages (canonical start stop install)
 open TargetStages.Issue (Prefix)
 open PathWindow (slice slice_at slice_run)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 3000000
 
@@ -102,10 +101,11 @@ private theorem preserve (s : MachineState) (target cur : ℕ) (pc x : Word)
   rw [MachineState.getMem_setMem_ne (by exact a.2.2),
     MachineState.getMem_setMem_ne (by exact a.2.1),MachineState.getMem_setMem_ne (by exact a.1)]
 
-theorem restart {v tree : MachineState} {g : Hash} {mark : Uniform2752.Digest.Mark}
+-- SignLogOwnerReferenceCarry2752.md
+theorem restartDecoded {v tree : MachineState} {g : Hash} {mark : Uniform2752.Digest.Mark}
     (input : ShrincsGolf.Input sub.sizes .sign)
     (ready : LogCap.Ready (initialState sub .sign input) tree g mark 0 0 v)
-    (h : Hash) (lower : l ≠ .ht2) (zero : p.1.val = 0) (target : ℕ) :
+    (h : Hash) (lower : l ≠ .ht2) (dec : Stores.Decoded (canonical v p) p) (target : ℕ) :
     let d := canonical v p
     ∃ t, Prefix image h (stop l) (start v p target l) t 4 ∧
       Request extra d d p (2^25-1) 25 l t ∧ allCounts (Bitmap.mem t) ∧
@@ -114,7 +114,7 @@ theorem restart {v tree : MachineState} {g : Hash} {mark : Uniform2752.Digest.Ma
   obtain ⟨fs,scan⟩ := ready
   have high := scan.carry.high
   have paid : v.getMem 0x18d8 = 0 := BitVec.eq_of_toNat_eq scan.paid
-  obtain ⟨saved,tab⟩ := canonical_saved input high scan.ix paid scan.carry.counts p zero
+  obtain ⟨saved,tab⟩ := TargetStages.savedDecoded input high scan.ix paid scan.carry.counts p dec
   let r := install d target (cursor p l) (revealEntry l)
   have frame : Frame extra d r := fun x hx => preserve d target (cursor p l) (revealEntry l) x (away x hx)
   have entry : start v p target l = r := by cases l <;> first | contradiction | rfl
@@ -129,6 +129,16 @@ theorem restart {v tree : MachineState} {g : Hash} {mark : Uniform2752.Digest.Ma
       refine ⟨?_,?_,?_⟩ <;> rintro rfl <;> exact absurd lo (by decide)
     exact (keep x ne.2.1).trans (preserve d target (cursor p l) (revealEntry l) x ne)
   · rfl
+
+theorem restart {v tree : MachineState} {g : Hash} {mark : Uniform2752.Digest.Mark}
+    (input : ShrincsGolf.Input sub.sizes .sign)
+    (ready : LogCap.Ready (initialState sub .sign input) tree g mark 0 0 v)
+    (h : Hash) (lower : l ≠ .ht2) (zero : p.1.val = 0) (target : ℕ) :
+    let d := canonical v p
+    ∃ t, Prefix image h (stop l) (start v p target l) t 4 ∧
+      Request extra d d p (2^25-1) 25 l t ∧ allCounts (Bitmap.mem t) ∧
+      t.getMem 0x18f0 = BitVec.ofNat 64 target :=
+  restartDecoded input ready h lower (TargetStages.canonical_coords v p zero) target
 
 theorem prepared {v tree : MachineState} {g : Hash} {mark : Uniform2752.Digest.Mark}
     {ι : Type} {h : Hash} {c : Fin (newCT (parent l).idx)} {f : ι → Ans} {xs : List ι}

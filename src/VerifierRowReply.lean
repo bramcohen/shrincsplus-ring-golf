@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierRowPacket
 
 /-! The sibling HASH result is reduced at radix 131. The resulting node
@@ -18,7 +19,13 @@ def decode (a : BitVec 256) : Label :=
    ((a.extractLsb' 64 64 <<< (7 : Nat)) >>> (7 : Nat)) ||| (d <<< (57 : Nat)),
    d >>> (7 : Nat)⟩
 
-shrincs_block consume := symRun {} (part 166 10) (pc 166) 10
+abbrev consume.res : Result :=
+  let e0 := (bA (eR .x12) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.bin .remu e1 (eR .x3))
+  let e3 := (bL e2 (eC 57))
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e3, r13 := (.ld (eR .x12)), r14 := (bO (bR (bL (.ld (bA (eR .x12) (eC 8))) (eC 7)) (eC 7)) e3), r15 := (bR e2 (eC 7)) }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (.ite .ltu (eR .x29) (eR .x28) (eC 0x1bbc) (eC 0x1c20)), .branch, 10, 13⟩
+theorem consume : (symRun {} (part 166 10) (pc 166) 10) = some consume.res := by rfl
 
 variable {s t u : MachineState} {i n : Nat} {w : Word}
 

@@ -64,4 +64,5 @@ theorem request_span (req : Request LogCap.extra old decoded p n k l s)
   rw [← a,← b,Nat.add_sub_cancel]
   cases l <;> exact first.thenSpan last
 
+#print axioms entry_prefix
 end Alias29.U2752.SignerLog.Scan.Offers

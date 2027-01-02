@@ -1,15 +1,12 @@
 import HT3LoopInput2752
 import HT3LoopOrder2752
 
-/-! Complete one nonroot internal HT3 batch at full, from the empty
-output list through the stable filter and the previous-frame branch. -/
 namespace Alias29.U2752.HT3.Loop
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open TopBatch (Items read Valid completed read_congr)
 open TopCombine (loc)
-set_option autoImplicit false
 set_option maxRecDepth 7000
 set_option maxHeartbeats 1250000
 
@@ -36,36 +33,35 @@ theorem Batch.unchanged (h : Batch im b g p m s t ys c) (z : Nat)
     (away : z < g.a ∨ g.d+4*g.cap ≤ z) : read t z = read s z :=
   (h.frame z valid pkt ne used away).trans (complete g s z valid saved)
 
+theorem Post.toBatch {u : MachineState} (h : Input g p m s)
+    (st : Steps im s (setup g) (setup g) u)
+    (regs : RegsPreserved TopCombine.scratch s u)
+    (mem : u.mem = (completed s g.f).mem)
+    (out : Post im b g p m g.r (comparisons g) u [] t ys c) :
+    Batch im b g p m s t ys ((ExecCost.mk (setup g) (setup g) 0 0).add c) := by
+  have frame : Keep g (completed s g.f) t :=
+    fun z valid pkt ne used away => (out.frame z valid pkt ne used away).trans (read_congr mem _)
+  refine ⟨⟨out.pc,out.cursor,out.mode,out.used,out.output,out.size,
+    by simpa only [ExecCost.add,Nat.zero_add] using out.endEq,
+    by have := out.cycles; simp only [ExecCost.add]; omega,
+    by simp only [ExecCost.add]; rw [out.calls]⟩,
+    regs.trans out.regs (by decide) (by decide),frame,?_,out.trace.current,
+    by simp only [ExecCost.add,Nat.zero_add]; exact out.trace.order le_rfl,
+    by simp only [ExecCost.add,Nat.zero_add]; exact out.blocks,
+    by simp only [ExecCost.add,Nat.zero_add,budget]; exact Nat.add_le_add_left out.bound _,
+    u,c,st,out.trace,rfl⟩
+  have := h.parent.1; have := h.parent.2.2; have := g.frame.2.1; have := g.frame.2.2
+  have := g.children.2; have := g.slots.2; have := g.array.2
+  exact (frame _ ⟨by omega,by omega⟩ (by omega) (by omega) (by omega) (by omega)).trans
+    h.initial.data.complete
+
 theorem full (code : Matched.Blocks im b) (pc : s.pc = loc b 300) (h : Input g p m s) :
     ∃ ideal : OracleComp HashSpec Items,
       SimRun im s ideal (budget g g.cap) (Batch im b g p m s) := by
   obtain ⟨u,st,regs,mem,ideal,sim⟩ := begin_batch code pc h
   refine ⟨ideal,(SimRun.steps_then st sim).conseq le_rfl ?_⟩
   rintro t ys _ ⟨c,out,_,rfl⟩ _
-  have frame : Keep g (completed s g.f) t :=
-    fun z valid pkt ne used away => (out.frame z valid pkt ne used away).trans (read_congr mem _)
-  refine ⟨⟨out.pc,out.cursor,out.mode,out.used,out.output,out.size,?_,?_,?_⟩,
-    regs.trans out.regs (by decide) (by decide),frame,?_,out.trace.current,?_,?_,?_,
-    u,c,st,out.trace,rfl⟩
-  · simpa only [ExecCost.add,Nat.zero_add] using out.endEq
-  · have := out.cycles
-    simp only [ExecCost.add]; omega
-  · simp only [ExecCost.add]; rw [out.calls]
-  · have := h.parent.1
-    have := h.parent.2.2
-    have := g.frame.2.1
-    have := g.frame.2.2
-    have := g.children.2
-    have := g.slots.2
-    have := g.array.2
-    exact (frame _ ⟨by omega,by omega⟩ (by omega) (by omega) (by omega) (by omega)).trans
-      h.initial.data.complete
-  · simp only [ExecCost.add,Nat.zero_add]
-    exact out.trace.order le_rfl
-  · simp only [ExecCost.add,Nat.zero_add]
-    exact out.blocks
-  · simp only [ExecCost.add,Nat.zero_add,budget]
-    exact Nat.add_le_add_left out.bound _
+  exact out.toBatch h st regs mem
 
 theorem keygen (pc : s.pc = 0x15f8) (h : Input g p m s) :
     ∃ ideal : OracleComp HashSpec Items,

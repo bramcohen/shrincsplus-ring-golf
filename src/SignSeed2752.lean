@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignHistoryRetry
 
 /-! The 2,752-byte signer's startup path from the exit of the narrow
@@ -24,8 +25,16 @@ private theorem seed_at : CodeAt image 0x1154 seedCode :=
 private theorem finish_at : CodeAt image 0x11a4 finishCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block prepare := symRun {} seedCode 0x1154 20
-shrincs_block finish := symRun {} finishCode 0x11a4 10
+abbrev prepare.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (eC 0), r10 := (eC 0x1000), r11 := (eC 64), r12 := (eC 0x1040) }, [(⟨none, 0x1038#64⟩, (eC 0)), (⟨none, 0x1030#64⟩, (.ld (eC 72))), (⟨none, 0x1028#64⟩, (.ld (eC 64))), (⟨none, 0x1020#64⟩, (.ld (eC 56))), (⟨none, 0x1018#64⟩, (.ld (eC 48))), (⟨none, 0x1010#64⟩, (.ld (eC 8))), (⟨none, 0x1008#64⟩, (.ld (eC 0))), (⟨none, 0x1000#64⟩, (eC 2))], []⟩, (eC 0x11a0), .ecall, 19, 19⟩
+theorem prepare : (symRun {} seedCode 0x1154 20) = some prepare.res := by rfl
+abbrev finish.res : Result :=
+  let e0 := (.ld (eC 0x1040))
+  let e1 := (.ld (eC 0x1048))
+  let e2 := (bL e1 (eC 36))
+  let e3 := (bR e2 (eC 36))
+  ⟨⟨{ RegFile.init with r5 := (eC 3), r8 := e0, r9 := e3, r10 := (eC 0x1000), r18 := (eC 0) }, [((mA .x2 24), e3), ((mA .x2 16), e0), (⟨none, 0x1000#64⟩, (eC 3))], [.valid (mA .x2 24) 8, .valid (mA .x2 16) 8]⟩, (eC 0x11cc), .fuel, 10, 10⟩
+theorem finish : (symRun {} finishCode 0x11a4 10) = some finish.res := by rfl
 
 def request (s : MachineState) := prepare.res.toState s
 def reply (s : MachineState) (a : BitVec 256) := writeHash (request s) a

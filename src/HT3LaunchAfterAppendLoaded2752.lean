@@ -10,7 +10,6 @@ open Alias29.U2752.HT3.Launch.Group (AfterAppend)
 open Frames (addr)
 open TopSeek
 open LeafMark (Mode Runs)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 

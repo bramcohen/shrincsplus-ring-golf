@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignStoreBounds
 import Alias29StartBase
 
@@ -33,15 +34,38 @@ theorem run (i n : Nat) {r : Result} (hr : symRun {} (part i n) (pc i) n = some 
     Steps image s r.steps r.cycles (r.toState s) :=
   symRun_sound hr (CodeAt.sub code_at i n hi) s hp ok
 
-shrincs_block init := symRun {} (part 0 19) (pc 0) 19
-shrincs_block takeBit := symRun {} (part 19 6) (pc 19) 6
-shrincs_block adjustS := symRun {} (part 25 1) (pc 25) 1
-shrincs_block cmpO := symRun {} (part 26 1) (pc 26) 1
-shrincs_block adjustO := symRun {} (part 27 1) (pc 27) 1
-shrincs_block shPair := symRun {} (part 28 4) (pc 28) 4
-shrincs_block sbCap := symRun {} (part 33 2) (pc 33) 2
-shrincs_block sbDigit := symRun {} (part 36 4) (pc 36) 4
-shrincs_block start := symRun {} (part 40 8) (pc 40) 8
+abbrev init.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (eC 0), r6 := (.ld (eC 0x1110)), r7 := (.ld (eC 0x1108)), r8 := (eC 0x1440), r9 := (eC 0), r10 := (eC 0x1000), r11 := (eC 64), r12 := (eC 0x1040), r23 := (eC 0x801), r24 := (eC 0xfffd38), r25 := (eC 46) }, [(⟨none, 0x1010#64⟩, (eC 0)), (⟨none, 0x1000#64⟩, (bO (bL (.ld (eC 0x10e0)) (eC 8)) (eC 231)))], []⟩, (eC 0x6a18), .fuel, 19, 19⟩
+theorem init : (symRun {} (part 0 19) (pc 0) 19) = some init.res := by rfl
+abbrev takeBit.res : Result :=
+  let e0 := (bL (eR .x6) (eC 1))
+  let e1 := (bN (eR .x7) (eC 1))
+  let e2 := (bA e0 e1)
+  let e3 := (bX e2 (eC 1))
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := (bR (eR .x7) (eC 1)), r26 := e1, r27 := e3 }, [], []⟩, (.ite .ltu e3 (eR .x23) (eC 0x6a34) (eC 0x6a30)), .branch, 6, 6⟩
+theorem takeBit : (symRun {} (part 19 6) (pc 19) 6) = some takeBit.res := by rfl
+abbrev adjustS.res : Result :=
+  ⟨⟨{ RegFile.init with r27 := (bS (eR .x27) (eR .x23)) }, [], []⟩, (eC 0x6a34), .fuel, 1, 1⟩
+theorem adjustS : (symRun {} (part 25 1) (pc 25) 1) = some adjustS.res := by rfl
+abbrev cmpO.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ltu (.reg .x6) (.reg .x23) (.c 0x6a3c#64) (.c 0x6a38#64)), .branch, 1, 1⟩
+theorem cmpO : (symRun {} (part 26 1) (pc 26) 1) = some cmpO.res := by rfl
+abbrev adjustO.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (bS (eR .x6) (eR .x23)) }, [], []⟩, (eC 0x6a3c), .fuel, 1, 1⟩
+theorem adjustO : (symRun {} (part 27 1) (pc 27) 1) = some adjustO.res := by rfl
+abbrev shPair.res : Result :=
+  ⟨⟨{ RegFile.init with r27 := (bA (eR .x24) (eR .x9)) }, [((mA .x8 0), (.bin (.st .b 4) (.bin (.st .h 2) (.bin (.st .h 0) (.ld (eR .x8)) (eR .x6)) (eR .x27)) (eR .x26)))], [.valid (mA .x8 4) 1, .valid (mA .x8 2) 2, .align8 (eR .x8), .valid (mA .x8 0) 2]⟩, (eC 0x6a4c), .fuel, 4, 4⟩
+theorem shPair : (symRun {} (part 28 4) (pc 28) 4) = some shPair.res := by rfl
+abbrev sbCap.res : Result :=
+  ⟨⟨{ RegFile.init with r27 := (bA (eR .x10) (eR .x9)) }, [((mA .x8 0), (.bin (.st .b 5) (.ld (eR .x8)) (eR .x27)))], [.align8 (eR .x8), .valid (mA .x8 5) 1]⟩, (eC 0x6a58), .fuel, 2, 2⟩
+theorem sbCap : (symRun {} (part 33 2) (pc 33) 2) = some sbCap.res := by rfl
+abbrev sbDigit.res : Result :=
+  let e0 := (bA (eR .x9) (eC 1))
+  ⟨⟨{ RegFile.init with r8 := (bA (eR .x8) (eC 8)), r9 := e0 }, [((mA .x8 0), (.bin (.st .b 6) (.ld (eR .x8)) (eR .x27)))], [.align8 (eR .x8), .valid (mA .x8 6) 1]⟩, (.ite .ltu e0 (eR .x25) (eC 0x6a18) (eC 0x6a6c)), .branch, 4, 4⟩
+theorem sbDigit : (symRun {} (part 36 4) (pc 36) 4) = some sbDigit.res := by rfl
+abbrev start.res : Result :=
+  ⟨⟨{ RegFile.init with r3 := (eC 131), r8 := (bA (eR .x8) (eC 0xfffffffffffffff8)), r9 := (bA (eR .x9) (eC 0xffffffffffffffff)), r19 := (eC 0xb8020), r20 := (eC 0xa8000), r30 := (eC 0x25c0) }, [], []⟩, (eC 0x6a8c), .fuel, 8, 8⟩
+theorem start : (symRun {} (part 40 8) (pc 40) 8) = some start.res := by rfl
 
 def read (s : MachineState) (off : Word) :=
   (s.setReg .x27 ((s.getByte (s.getReg .x27 + off)).zeroExtend 64)).setPC (s.pc+4)

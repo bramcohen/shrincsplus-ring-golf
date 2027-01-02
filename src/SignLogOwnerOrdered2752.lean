@@ -43,14 +43,14 @@ theorem Ready.body (ready : Ready l s) (h : Hash) :
 
 theorem Ready.ordinary (ready : Ready l s)
     (choices : status s (h (query s)) = 0 ∨ status s (h (query s)) = 1) :
-    ∃ t j, Prefix image h ownerStop s t j ∧ j ≤ 12265 ∧ Signer.Scan.Stores.OwnerOffer.Callback.Done l s t (h (query s)) := by
+    ∃ t j, Prefix image h ownerStop s t j ∧ j ≤ 12265 ∧ Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Callback.Done l s t (h (query s)) := by
   obtain ⟨v,i,path,bound,r⟩ := ready.body h
   obtain ⟨t,j,last,cost,done⟩ := ordinary_return r ready.link ready.pair choices
   exact ⟨t,_,path.trans (stopped_return h last done),by omega,done⟩
 
 theorem Ready.execute (ready : Ready l s) (carry : (s.getMem 0x18f0).toNat = c.val)
     (small : pad s < 14) (answer : h (query s) = f x) (win : Wins c f (x::xs) s) :
-    ∃ t j, Prefix image h ownerStop s t j ∧ j ≤ 12265 ∧ Signer.Scan.Stores.OwnerOffer.Callback.Done l s t (h (query s)) := by
+    ∃ t j, Prefix image h ownerStop s t j ∧ j ≤ 12265 ∧ Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Callback.Done l s t (h (query s)) := by
   have choices : status s (h (query s)) = 0 ∨ status s (h (query s)) = 1 := by
     rw [answer]
     rcases Gate.owner (f := f) (x := x) (xs := xs) c carry small win with yes|⟨no,_⟩
@@ -65,7 +65,7 @@ def Traversal (h : Hash) (l : Tree) (c : Fin (newCT 0)) (f : ι → Ans)
     pad u = pad s ∧ slots u = slots s ∧ Ready l u ∧
     (u.getMem 0x18f0).toNat = c.val ∧ h (query u) = f x ∧
     (status u (h (query u)) = 1 → ¬ Veto u) ∧
-    ∀ t, Signer.Scan.Stores.OwnerOffer.Callback.Done l u t (h (query u)) →
+    ∀ t, Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Callback.Done l u t (h (query u)) →
       (t.getReg .x10 = 1 → Typed t) ∧ (Resume l u t → I t left xs)
 
 theorem Traversal.ordered (walk : Traversal h l c f I) : Ordered h l c f I := by

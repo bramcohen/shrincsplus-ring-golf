@@ -4,6 +4,7 @@ import Alias29TreeKeyLeaf
 namespace Alias29.Images.FieldTree.Pre
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Dp (Ret MemEqOutside)
 open Startup (callerClob rv64_divu_ofNat)
@@ -36,7 +37,6 @@ theorem coef_frame {rs : List (Nat × Nat)} {s t : MachineState} {a : Nat} {cs :
   · have := hr r hrm
     rw [show (800#64 : Word) = BitVec.ofNat 64 800 from rfl, ofN (by omega)]; omega
 
-macro "rng" : tactic => `(tactic| simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true])
 theorem fr {rs : List (Nat × Nat)} {s t : MachineState} (hm : MemEqOutside rs s t) {a : Nat} (ha : a < 2 ^ 64) (hr : ∀ rng ∈ rs, a < rng.1 ∨ rng.2 ≤ a) :
     t.getMem (BitVec.ofNat 64 a) = s.getMem (BitVec.ofNat 64 a) := hm _ fun r h => by rw [bv_ofNat_toNat_of_lt ha]; exact hr r h
 /-- The metadata row stays where nothing is written. -/
@@ -66,8 +66,12 @@ structure UBFAt (s : MachineState) (tr lf cr : Nat) (m : Word) : Prop where
   refused : s.getMem (ubA 120) = BitVec.ofNat 64 SKIP_K
   state : s.getMem (ubA 144) = 0#64
 def CODE_open_pad := unpack 32 36 Sections.CODE_open_pad
-shrincs_block lowCheck := symRun {} (CODE_open_pad.take 2) Sign.PC_CODE_open_pad 60
-shrincs_block lowJump := symRun {} ((CODE_open_pad.drop 2).take 1) (Sign.PC_CODE_open_pad + 8#64) 60
+abbrev lowCheck.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (zC 3) }, [], []⟩, (.ite .eq (zR .x8) (zC 3) (zC 0x3424) (zC 0x3420)), .branch, 2, 2⟩
+theorem lowCheck : (symRun {} (CODE_open_pad.take 2) Sign.PC_CODE_open_pad 60) = some lowCheck.res := by rfl
+abbrev lowJump.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (zC 0x3cd0), .jump, 1, 1⟩
+theorem lowJump : (symRun {} ((CODE_open_pad.drop 2).take 1) (Sign.PC_CODE_open_pad + 8#64) 60) = some lowJump.res := by rfl
 
 theorem lowRoute {l : Nat} (hl : l < 3) : FullRoute Sign.image entSG l := by
   intro s hp h8

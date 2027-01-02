@@ -2,13 +2,20 @@ import Alias29PkCalls
 namespace Alias29.Images.Pk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base Startup ShrincsGolfCandidate.S2795.Scheme
 set_option maxRecDepth 4600
 set_option maxHeartbeats 215000
 set_option linter.unusedSimpArgs false
 
 def mergeCode := unpack 32 20 Sections.CODE_hash_merge_m
-shrincs_block m0 := symRun {} (mergeCode.take 18) 4096#64 20
+abbrev m0.res : Result :=
+  let e0 := (zL (zR .x17) (zC 1))
+  let e1 := (zO e0 (zR .x14))
+  let e2 := (zL e1 (zC 40))
+  let e3 := (zO (zR .x10) e2)
+  ⟨⟨{ RegFile.init with r5 := (zC 0), r6 := (zC 0x1000), r7 := e3, r10 := (zC 0x1000), r11 := (zC 64), r12 := (zC 0x1040) }, [((zZ 0x1038), (zC 0)), ((zZ 0x1030), (zC 0)), ((zZ 0x1028), (zR .x16)), ((zZ 0x1020), (zR .x15)), ((zZ 0x1018), (zR .x13)), ((zZ 0x1010), (zR .x12)), ((zZ 0x1008), (zR .x11)), ((zZ 0x1000), e3)], []⟩, (zC 0x1048), .endOfCode, 18, 18⟩
+theorem m0 : (symRun {} (mergeCode.take 18) 4096#64 20) = some m0.res := by rfl
 def mergeState (s : MachineState) (b : Word) := m0.res.st.toState s (pc b 18)
 def request (s : MachineState) (p : Node × Node) :=
   s.getReg .x10 = 0x80003200#64 ∧ s.getReg .x11 = 0#64 ∧

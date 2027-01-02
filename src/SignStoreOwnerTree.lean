@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignStoreOwnerRow
 
 /-! All three owner-tree frame initializations, up to the search at seek.
@@ -111,10 +112,18 @@ private theorem image_at (h : Height) : CodeAt image h.entry h.code := by
 private theorem valid_rows (h : Height) : rowsValid h.rows 1 := by
   cases h <;> repeat' first | refine And.intro (by decide) ⟨⟨⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩,?_⟩ | exact True.intro
 
-shrincs_block beginTree := symRun {} setup 0x1000#64 19
-shrincs_block endFour := symRun {} (Height.finish .four) 0x7780#64 6
-shrincs_block endFive := symRun {} (Height.finish .five) 0x7f64#64 6
-shrincs_block endSix := symRun {} (Height.finish .six) 0x87c8#64 6
+abbrev beginTree.res : Result :=
+  ⟨⟨{ RegFile.init with r3 := (eC 0x100000), r4 := (eC 0x101040), r5 := (eC 0), r6 := (eC 0x101040), r8 := (eC 1), r9 := (eC 0x104000), r10 := (eC 0x2000), r11 := (eC 64), r12 := (eC 0x2040), r13 := (eC 0x101000), r14 := (eC 0) }, [(⟨none, 0x2008#64⟩, (eR .x11)), (⟨none, 0x100010#64⟩, (.bin (.st .w 0) (.ld (eC 0x100010)) (eC 0xb0505))), (⟨none, 0x100008#64⟩, (eR .x11)), (⟨none, 0x100000#64⟩, (eR .x1))], []⟩, (eC 0x104c), .fuel, 19, 19⟩
+theorem beginTree : (symRun {} setup 0x1000#64 19) = some beginTree.res := by rfl
+abbrev endFour.res : Result :=
+  ⟨⟨{ RegFile.init with r4 := (eR .x6), r7 := (eC 0), r26 := (eC 0), r27 := (eC 131), r28 := (eC 0x1017c0) }, [], []⟩, (eC 0x7798), .fuel, 6, 6⟩
+theorem endFour : (symRun {} (Height.finish .four) 0x7780#64 6) = some endFour.res := by rfl
+abbrev endFive.res : Result :=
+  ⟨⟨{ RegFile.init with r4 := (eR .x6), r7 := (eC 0), r26 := (eC 0), r27 := (eC 131), r28 := (eC 0x101fc0) }, [], []⟩, (eC 0x7f7c), .fuel, 6, 6⟩
+theorem endFive : (symRun {} (Height.finish .five) 0x7f64#64 6) = some endFive.res := by rfl
+abbrev endSix.res : Result :=
+  ⟨⟨{ RegFile.init with r4 := (eR .x6), r7 := (eC 0), r26 := (eC 0), r27 := (eC 131), r28 := (eC 0x102fc0) }, [], []⟩, (eC 0x87e0), .fuel, 6, 6⟩
+theorem endSix : (symRun {} (Height.finish .six) 0x87c8#64 6) = some endSix.res := by rfl
 
 /-- Heap traversal starts at the root in first-pass mode. -/
 structure Seeking (h : Height) (t : MachineState) : Prop where

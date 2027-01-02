@@ -36,13 +36,13 @@ def nextData (s : Setup) (n : Nat) (w : Occupancy) : Data :=
     let y := dot l (entries v l i g F G) fun j t => tab[l]![j]![t]!
     if y = 0 then 0 else Packet.fee l y
 
-elab "warmStage " u:num q:num e:num t:num k:num prev:ident : term => do
-  let f := if u.getNat = 16 then Cube16B1.data else
-    if u.getNat = 32 then Cube32B1.data else Cube64B1.data
-  let s : Setup := ⟨u.getNat,q.getNat,e.getNat,t.getNat,f,Cube16B7.data⟩
-  let w ← if k.getNat=0 then pure (s.state 0) else do
-    let info ← getConstInfo (← resolveGlobalConstNoOverload prev)
-    let some grid := info.value? | throwError "missing predecessor proposal"
-    let prevData := memo s.q (retrieve (oldGrid grid))
-    pure (clip s.late (fromData s.q prevData))
-  literal (display s.q (fromData s.q (nextData s k.getNat w)))
+def stageGrid (u q e t k : Nat) (prev : Grid) : Grid :=
+  let f := if u = 16 then Cube16B1.data else
+    if u = 32 then Cube32B1.data else Cube64B1.data
+  let s : Setup := ⟨u, q, e, t, f, Cube16B7.data⟩
+  let w := if k = 0 then s.state 0 else
+    let prevData := memo s.q (retrieve prev)
+    clip s.late (fromData s.q prevData)
+  display s.q (fromData s.q (nextData s k w))
+
+end WarmCore.Intake.Light.Stream.Proposal

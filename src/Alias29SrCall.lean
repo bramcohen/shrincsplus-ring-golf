@@ -17,6 +17,7 @@ namespace Alias29.Images.FieldTree.Sr
 
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open Alias29.Images.Dp
 open ShrincsGolfCandidate.S2795.Machine.Base Alias29.Images.FieldTree Alias29.Images.Dp
 
@@ -60,7 +61,13 @@ theorem rowOk {T : Tab} (h : TabOK T) {i k : Nat} (hi : T.Nd i) (hk : k < 8) : O
   have h2 := h.tb
   exact ok (by unfold Tab.row; omega) (by unfold Tab.row; omega)
 
-shrincs_block baS := symRun {} (CODE_ms_base.take 4) 0x1000#64 4
+abbrev baS.res : Result :=
+  let e0 := (zA (zR .x9) (zC 8))
+  let e1 := (.ld e0)
+  let e2 := (zU e1 (zR .x8))
+  let e3 := (.ld (zR .x9))
+  ⟨⟨{ RegFile.init with r5 := e2, r6 := e3, r13 := (zA e2 e3) }, [], [zV .x9 0, zV .x9 8]⟩, (zC 0x1010), .fuel, 4, 7⟩
+theorem baS : (symRun {} (CODE_ms_base.take 4) 0x1000#64 4) = some baS.res := by rfl
 
 /-- `ms_base`, from the two table words that it reads. -/
 theorem base_core (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState} {i : Nat} (hi : T.Nd i) (w0 : s.getMem (BitVec.ofNat 64 (T.row i + 8 * 0)) = T.w i.log2 0)
@@ -84,8 +91,12 @@ theorem base_spec (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState}
 
 /-! ### `ms_twins` -/
 
-shrincs_block tw0 := symRun {} (CODE_ms_twins.take 1) 0x1000#64 1
-shrincs_block tw1 := symRun {} ((CODE_ms_twins.drop 2).take 4) 0x1000#64 4
+abbrev tw0.res : Result :=
+  ⟨⟨RegFile.init, [((zM .x2 120), (zR .x1))], [zV .x2 120]⟩, (zC 0x1004), .fuel, 1, 1⟩
+theorem tw0 : (symRun {} (CODE_ms_twins.take 1) 0x1000#64 1) = some tw0.res := by rfl
+abbrev tw1.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (.ld (zA (zR .x2) (zC 120))), r10 := (zC 0x146000), r11 := (zC 0x58c000), r17 := (zC 0) }, [], [zV .x2 120]⟩, (zC 0x1010), .fuel, 4, 4⟩
+theorem tw1 : (symRun {} ((CODE_ms_twins.drop 2).take 4) 0x1000#64 4) = some tw1.res := by rfl
 
 theorem code_twins : CODE_ms_twins.drop 6 = CODE_sort := by decide +kernel
 

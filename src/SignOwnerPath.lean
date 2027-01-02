@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignOwnerPathLoop
 
 /-! From a selected owner-tree return to the opening routine. -/
@@ -14,8 +15,12 @@ set_option maxHeartbeats 1600000
 
 variable {l : Height} {s t : MachineState} {k r : Nat} {p : Pairs}
 
-shrincs_block status := symRun {} [0x00400313,0x00651463] 0x1000 2
-shrincs_block hit := symRun {} [0x00051463] 0x1000 1
+abbrev status.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (eC 4) }, [], []⟩, (.ite .ne (eR .x10) (eC 4) (eC 0x100c) (eC 0x1008)), .branch, 2, 2⟩
+theorem status : (symRun {} [0x00400313,0x00651463] 0x1000 2) = some status.res := by rfl
+abbrev hit.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x10) (.c 0#64) (.c 0x1008#64) (.c 0x1004#64)), .branch, 1, 1⟩
+theorem hit : (symRun {} [0x00051463] 0x1000 1) = some hit.res := by rfl
 
 private theorem dispatch (pc : s.pc = resume l) (ok : s.getReg .x10 = 1) :
     ∃ t, Steps image s 3 3 t ∧ t.pc = entry l ∧ t.getReg .x2 = s.getReg .x2 ∧
@@ -34,7 +39,9 @@ private theorem dispatch (pc : s.pc = resume l) (ok : s.getReg .x10 = 1) :
   change (if (s.getReg .x10 != 0) then 0x1008#64 else 0x1004) + (resume l + 12 - 0x1000) = _
   rw [ok]; cases l <;> rfl
 
-shrincs_block store := symRun {} [0x03613c23] 0x1000 1
+abbrev store.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x2)), 56#64⟩, (.reg .x22))], [.valid ⟨(some (.reg .x2)), 56#64⟩ 8]⟩, (.c 0x1004#64), .fuel, 1, 1⟩
+theorem store : (symRun {} [0x03613c23] 0x1000 1) = some store.res := by rfl
 
 private theorem exitPath (pc : s.pc = atOp l 25) :
     Steps image s 1 1 (s.setPC 0x73b4) := by

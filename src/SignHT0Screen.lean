@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignHT0Rows
 
 /-! HT0's 21-digit zero-start screen. Count the digits below 53
@@ -25,9 +26,19 @@ private theorem count_at : CodeAt image 0x22b0 countCode :=
 private theorem check_at : CodeAt image 0x22c8 checkCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block setup := symRun {} setupCode 0x229c 5
-shrincs_block count := symRun {} countCode 0x22b0 6
-shrincs_block check := symRun {} checkCode 0x22c8 2
+abbrev setup.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eR .x31), r13 := (eC 0x42000), r14 := (eC 0), r15 := (eC 53), r16 := (eC 21) }, [], []⟩, (eC 0x22b0), .fuel, 5, 5⟩
+theorem setup : (symRun {} setupCode 0x229c 5) = some setup.res := by rfl
+abbrev count.res : Result :=
+  let e0 := (.ld (eR .x13))
+  let e1 := (.bin .sltu e0 (eR .x15))
+  let e2 := (bA (eR .x16) (eC 0xffffffffffffffff))
+  ⟨⟨{ RegFile.init with r6 := e1, r13 := (bA (eR .x13) (eC 8)), r14 := (bA (eR .x14) e1), r16 := e2 }, [], [.valid (mA .x13 0) 8]⟩, (.ite .ne e2 (eC 0) (eC 0x22b0) (eC 0x22c8)), .branch, 6, 6⟩
+theorem count : (symRun {} countCode 0x22b0 6) = some count.res := by rfl
+abbrev check.res : Result :=
+  let e0 := (.bin .sltu (eR .x14) (eC 19))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .ne e0 (eC 0) (eC 0x262c) (eC 0x22d0)), .branch, 2, 2⟩
+theorem check : (symRun {} checkCode 0x22c8 2) = some check.res := by rfl
 
 def below (d : Nat → Nat) : Nat → Nat
   | 0 => 0
@@ -152,9 +163,19 @@ private theorem mask_at : CodeAt image 0x261c maskCode :=
 private theorem refuse_at : CodeAt image 0x262c refuseCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block reset := symRun {} resetCode 0x22d0 1
-shrincs_block maskCheck := symRun {} maskCode 0x261c 2
-shrincs_block refuse := symRun {} refuseCode 0x262c 5
+abbrev reset.res : Result :=
+  ⟨⟨{ RegFile.init with r14 := (eC 0) }, [], []⟩, (eC 0x22d4), .fuel, 1, 1⟩
+theorem reset : (symRun {} resetCode 0x22d0 1) = some reset.res := by rfl
+abbrev maskCheck.res : Result :=
+  ⟨⟨{ RegFile.init with r7 := (eC 0x1ff) }, [], []⟩, (.ite .ne (eR .x14) (eC 0x1ff) (eC 0x262c) (eC 0x2624)), .branch, 2, 2⟩
+theorem maskCheck : (symRun {} maskCode 0x261c 2) = some maskCheck.res := by rfl
+abbrev refuse.res : Result :=
+  let e0 := (bA (eR .x2) (eC 40))
+  let e1 := (.ld e0)
+  let e2 := (bA e1 (eC 1))
+  let e3 := (.bin .sltu e2 (eC 14))
+  ⟨⟨{ RegFile.init with r7 := e3 }, [((mA .x2 40), e2)], [.valid (mA .x2 40) 8]⟩, (.ite .ne e3 (eC 0) (eC 0x2214) (eC 0x2640)), .branch, 5, 5⟩
+theorem refuse : (symRun {} refuseCode 0x262c 5) = some refuse.res := by rfl
 
 theorem screen (atPC : entry.pc = 0x229c) :
     ∃ t, Steps image entry (screeningCost (digits entry)) (screeningCost (digits entry)) t ∧

@@ -9,13 +9,12 @@ open Alias29.SearchCost (lost)
 open Alias29.U2752.OfferClass (packet)
 open Uniform2754.Calls.Digest (Stage)
 open Uniform2752.SignRows (Stages)
-open Uniform2752.CountScreen (data newCT)
+open Uniform2752.CountScreen (newCT)
 open Uniform2752.CapRowBounds (Oold Ncap Lcap deltaCap enlargedShortCap CappedFirstPass)
 open DirectRows (strictHit matchOffer)
 open ShrincsGolfCandidate.Match (pr)
 open scoped Classical
 noncomputable section
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 

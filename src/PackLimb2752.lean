@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import Alias29PkArithmetic
 import Alias29Query
 import SignImage2752
@@ -23,7 +24,14 @@ theorem code_at : CodeAt image 27032 code :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
 def body := (code.drop 2).take 8
-shrincs_block bodyRun := symRun {} body 27040#64 8
+abbrev bodyRun.res : Result :=
+  let e0 := (.ld (eR .x16))
+  let e1 := (.bin .mulhu e0 (eR .x7))
+  let e2 := (bM e0 (eR .x7))
+  let e3 := (bA e2 (eR .x14))
+  let e4 := (.bin .sltu e3 e2)
+  ⟨⟨{ RegFile.init with r14 := (bA e1 e4), r16 := (bA (eR .x16) (eC 8)), r17 := e0, r18 := e2, r19 := e1, r20 := e3, r21 := e4 }, [((mA .x16 0), e3)], [.valid (mA .x16 0) 8]⟩, (eC 0x69c0), .fuel, 8, 14⟩
+theorem bodyRun : (symRun {} body 27040#64 8) = some bodyRun.res := by rfl
 
 def clobbered : List Reg := [.x14,.x16,.x17,.x18,.x19,.x20,.x21]
 

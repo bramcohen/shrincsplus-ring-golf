@@ -1,7 +1,7 @@
 import Uniform2754RimArithmeticDoubleStep
 import Uniform2754RimArithmeticDefSide
 import Uniform2754RimArithmeticEndCuts
-import Uniform2754RimArithmeticScaleStage
+import Uniform2754RimArithmeticScaleBuilt
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Linear
 open Pool
 set_option maxHeartbeats 14000000

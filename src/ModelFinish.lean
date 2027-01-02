@@ -1,5 +1,5 @@
 import ModelRows
-import TrioJointFinish
+import LatestWide
 namespace Short2755.Primary.RootGame.Recover
 open Windows Coverage Credit Shared RateAudit Grid.Join.CoverageSplit Finset FitsCert
 open Grid.Join.CoverageSplit.RootInactive (both pooled)
@@ -18,9 +18,9 @@ structure SiblingInputs : Prop where
 
 theorem jointFromSiblings (s : SiblingInputs) : FullGuard.JointInputs :=
   finalInputs s.u s.v s.w
-    (TrioCross.Window.Early.earlyClosed 6 (by decide) (by decide))
-    (TrioCross.Window.Early.earlyClosed 7 (by decide) (by decide))
-    (TrioCross.Window.Early.earlyClosed 8 (by decide) (by decide))
+    TrioCross.Window.early6
+    TrioCross.Window.early7
+    TrioCross.Window.early8
 
 theorem finishModel
     (s : SiblingInputs) (q : ℕ) (lo : 761376 ≤ q) (hi : q ≤ 2^127) (p : ℚ)

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierRingPairSerial
 
 /-! Execute the pair setup from PC 6756. The cap byte and column
@@ -12,8 +13,21 @@ set_option autoImplicit false
 set_option maxRecDepth 15000
 set_option maxHeartbeats 750000
 
-shrincs_block startPair := symRun {} (part 65 11) (pc 65) 11
-shrincs_block inject := symRun {} (part 76 1) (pc 76) 1
+abbrev startPair.res : Result :=
+  let e0 := (bL (eR .x9) (eC 26))
+  let e1 := (.ld (eR .x8))
+  let e2 := (.un (.ld .hu 0) e1)
+  let e3 := (bL e2 (eC 14))
+  let e4 := (bA e0 e3)
+  let e5 := (bA e4 (eC 0x100))
+  let e6 := (.un (.ld .bu 5) e1)
+  let e7 := (bL e6 (eC 8))
+  let e8 := (bA e5 e7)
+  ⟨⟨{ RegFile.init with r6 := (eC 1), r7 := e8, r28 := e8, r29 := e5 }, [], [.valid (mA .x8 5) 1, .align8 (eR .x8), .valid (mA .x8 0) 2]⟩, (.ite .ne (eR .x9) (eC 1) (eC 0x1a94) (eC 0x1a90)), .branch, 11, 11⟩
+theorem startPair : (symRun {} (part 65 11) (pc 65) 11) = some startPair.res := by rfl
+abbrev inject.res : Result :=
+  ⟨⟨{ RegFile.init with r7 := (bO (eR .x7) (eR .x30)) }, [], []⟩, (eC 0x1a94), .fuel, 1, 1⟩
+theorem inject : (symRun {} (part 76 1) (pc 76) 1) = some inject.res := by rfl
 
 structure Ports (s : MachineState) : Prop where
   radix : s.getReg .x3 = 131

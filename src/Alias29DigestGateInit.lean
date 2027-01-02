@@ -6,6 +6,7 @@ No embedded data is needed. -/
 namespace Alias29.U2752.DigestGate
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base
 set_option autoImplicit false
 set_option maxRecDepth 5000
@@ -19,7 +20,9 @@ def init : List (BitVec 32) :=
    0x00004a37, 0x185a0a13, 0x001a1a93,                           -- x20, x21
    0x19c91b37, 0x93bb0b13, 0x00012bb7, 0x7cbb8b93]               -- x22, x23
 
-shrincs_block setup := symRun {} init 0x1000#64 17
+abbrev setup.res : Result :=
+  ⟨⟨{ RegFile.init with r18 := (zC 0x14538a9e6f), r19 := (zC 0xfa0eec0efa01), r20 := (zC 0x4185), r21 := (zC 0x830a), r22 := (zC 0x19c9093b), r23 := (zC 0x127cb) }, [], []⟩, (zC 0x1044), .fuel, 17, 17⟩
+theorem setup : (symRun {} init 0x1000#64 17) = some setup.res := by rfl
 
 def prepared (s : MachineState) := setup.res.st.toState s (s.pc + 68#64)
 def constants : List Reg := [.x18,.x19,.x20,.x21,.x22,.x23]

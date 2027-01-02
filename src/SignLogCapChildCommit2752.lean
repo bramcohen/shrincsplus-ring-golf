@@ -12,7 +12,6 @@ open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open SignerLog.Scan.PathWindow.OwnerPair (nonroot_stored)
 open OwnerMatched (request)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 

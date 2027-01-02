@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignLowerTip
 import IssuedPaths
 
@@ -31,7 +32,33 @@ def code : List (BitVec 32) :=
 private theorem code_at (l : Layer) : CodeAt image (tipPC l) code := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block block := symRun { noAlias := true } code (tipPC .ht0) 31
+abbrev block.res : Result :=
+  let e0 := (bA (eR .x4) (eC 40))
+  let e1 := (.ld e0)
+  let e2 := (.un (.ld .wu 0) e1)
+  let e3 := (bA (eR .x4) (eC 32))
+  let e4 := (.ld e3)
+  let e5 := (.ld (eR .x4))
+  let e6 := (.un (.ld .wu 4) e5)
+  let e7 := (.un (.ld .wu 0) e5)
+  let e8 := (bS e6 e7)
+  let e9 := (bR e8 (eC 5))
+  let e10 := (bL e9 (eC 33))
+  let e11 := (bO e4 e10)
+  let e12 := (bA e2 (eC 16))
+  let e13 := (.ld e12)
+  let e14 := (bL e13 (eC 40))
+  let e15 := (bO e11 e14)
+  let e16 := (bA e2 (eC 40))
+  let e17 := (.ld e16)
+  let e18 := (bL e17 (eC 41))
+  let e19 := (bO e15 e18)
+  let e20 := (bA e2 (eC 64))
+  let e21 := (.ld e20)
+  let e22 := (bL e21 (eC 42))
+  let e23 := (bO e19 e22)
+  ⟨⟨{ RegFile.init with r8 := e2, r9 := e23, r13 := e22, r17 := e9, r18 := e10 }, [((mA .x10 0), e23), ((mA .x10 56), (.ld (bA e2 (eC 56)))), ((mA .x10 48), (.ld (bA e2 (eC 48)))), ((mA .x10 40), (.ld (bA e2 (eC 32)))), ((mA .x10 32), (.ld (bA e2 (eC 24)))), ((mA .x10 24), (.ld (bA e2 (eC 8)))), ((mA .x10 16), (.ld e2))], [.valid (mA .x10 0) 8, .ne ⟨(some e2), 64#64⟩ (mA .x10 16), .ne ⟨(some e2), 64#64⟩ (mA .x10 24), .ne ⟨(some e2), 64#64⟩ (mA .x10 32), .ne ⟨(some e2), 64#64⟩ (mA .x10 40), .ne ⟨(some e2), 64#64⟩ (mA .x10 48), .ne ⟨(some e2), 64#64⟩ (mA .x10 56), .valid ⟨(some e2), 64#64⟩ 8, .valid (mA .x10 56) 8, .ne ⟨(some e2), 56#64⟩ (mA .x10 16), .ne ⟨(some e2), 56#64⟩ (mA .x10 24), .ne ⟨(some e2), 56#64⟩ (mA .x10 32), .ne ⟨(some e2), 56#64⟩ (mA .x10 40), .ne ⟨(some e2), 56#64⟩ (mA .x10 48), .valid ⟨(some e2), 56#64⟩ 8, .valid (mA .x10 48) 8, .ne ⟨(some e2), 48#64⟩ (mA .x10 16), .ne ⟨(some e2), 48#64⟩ (mA .x10 24), .ne ⟨(some e2), 48#64⟩ (mA .x10 32), .ne ⟨(some e2), 48#64⟩ (mA .x10 40), .valid ⟨(some e2), 48#64⟩ 8, .ne ⟨(some e2), 40#64⟩ (mA .x10 16), .ne ⟨(some e2), 40#64⟩ (mA .x10 24), .ne ⟨(some e2), 40#64⟩ (mA .x10 32), .ne ⟨(some e2), 40#64⟩ (mA .x10 40), .valid ⟨(some e2), 40#64⟩ 8, .valid (mA .x10 40) 8, .ne ⟨(some e2), 32#64⟩ (mA .x10 16), .ne ⟨(some e2), 32#64⟩ (mA .x10 24), .ne ⟨(some e2), 32#64⟩ (mA .x10 32), .valid ⟨(some e2), 32#64⟩ 8, .valid (mA .x10 32) 8, .ne ⟨(some e2), 24#64⟩ (mA .x10 16), .ne ⟨(some e2), 24#64⟩ (mA .x10 24), .valid ⟨(some e2), 24#64⟩ 8, .ne ⟨(some e2), 16#64⟩ (mA .x10 16), .ne ⟨(some e2), 16#64⟩ (mA .x10 24), .valid ⟨(some e2), 16#64⟩ 8, .valid (mA .x10 24) 8, .ne ⟨(some e2), 8#64⟩ (mA .x10 16), .valid ⟨(some e2), 8#64⟩ 8, .valid (mA .x10 16) 8, .valid ⟨(some e2), 0#64⟩ 8, .valid (mA .x4 0) 4, .valid (mA .x4 4) 4, .valid (mA .x4 32) 8, .align8 (eR .x4), .valid (mA .x4 40) 4]⟩, (eC 0x3ad0), .ecall, 30, 30⟩
+theorem block : (symRun { noAlias := true } code (tipPC .ht0) 31) = some block.res := by rfl
 
 def prepare (l : Layer) := { block.res with pc := .c (tipPC l + 120) }
 def request (l : Layer) (t : MachineState) := (prepare l).toState t

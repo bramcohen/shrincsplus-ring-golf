@@ -3,6 +3,7 @@ import Alias29TreePrf
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base Startup Dp
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
@@ -76,10 +77,22 @@ private def cfA1 : List (BitVec 32) := coefsC.take 13
 private def cfA2 : List (BitVec 32) := (coefsC.drop 13).take 1
 private def cfA3 : List (BitVec 32) := (coefsC.drop 14).take 25
 private def cfE : List (BitVec 32) := (coefsC.drop 70).take 9
-shrincs_block cfSymA1 := symRun {} cfA1 0x1000#64 30
-shrincs_block cfSymA2 := symRun {} cfA2 0x1000#64 30
-shrincs_block cfSymA3 := symRun { noAlias := true } cfA3 0x1000#64 30
-shrincs_block cfSymE := symRun {} cfE 0x1000#64 30
+abbrev cfSymA1.res : Result :=
+  let e0 := (zU (zR .x12) (zC 12))
+  let e1 := (zS (zR .x13) e0)
+  ⟨⟨{ RegFile.init with r2 := (zA (zR .x2) (zC 0xffffffffffffffb0)), r5 := (zC 12), r6 := e0, r13 := e1 }, [((zM .x2 0xfffffffffffffff0), (zR .x23)), ((zM .x2 0xffffffffffffffe8), (zR .x22)), ((zM .x2 0xffffffffffffffe0), (zR .x21)), ((zM .x2 0xffffffffffffffd8), (zR .x20)), ((zM .x2 0xffffffffffffffd0), (zR .x19)), ((zM .x2 0xffffffffffffffc8), (zR .x18)), ((zM .x2 0xffffffffffffffc0), (zR .x9)), ((zM .x2 0xffffffffffffffb0), (zR .x1))], [zV .x2 0xfffffffffffffff0, zV .x2 0xffffffffffffffe8, zV .x2 0xffffffffffffffe0, zV .x2 0xffffffffffffffd8, zV .x2 0xffffffffffffffd0, zV .x2 0xffffffffffffffc8, zV .x2 0xffffffffffffffc0, zV .x2 0xffffffffffffffb0]⟩, (.ite .ltu e1 (zC 12) (zC 0x1038) (zC 0x1034)), .branch, 13, 16⟩
+theorem cfSymA1 : (symRun {} cfA1 0x1000#64 30) = some cfSymA1.res := by rfl
+abbrev cfSymA2.res : Result :=
+  ⟨⟨{ RegFile.init with r13 := (zR .x5) }, [], []⟩, (zC 0x1004), .endOfCode, 1, 1⟩
+theorem cfSymA2 : (symRun {} cfA2 0x1000#64 30) = some cfSymA2.res := by rfl
+abbrev cfSymA3.res : Result :=
+  let e0 := (zL (zR .x13) (zC 6))
+  let e1 := (zA (zR .x14) e0)
+  ⟨⟨{ RegFile.init with r5 := (zC 0), r6 := (zO (zO (zL (zR .x10) (zC 12)) (zL (zR .x12) (zC 16))) (zC 1)), r7 := (zC 0x10000000), r10 := (zC 0x1000), r11 := (zC 64), r12 := (zC 0x4000), r16 := (zC 0x1000), r18 := (zC 0x4000), r19 := (zR .x14), r20 := (zA e1 (zC 32)) }, [((zZ 0x1038), (zC 0)), ((zZ 0x1030), (zC 0)), ((zZ 0x1028), (zC 0)), ((zZ 0x1020), (zC 0)), ((zZ 0x1018), (.ld (zC 24))), ((zZ 0x1010), (.ld (zC 16))), ((zZ 0x1008), (zR .x11)), ((zM .x14 0x320), e1)], [.ne (zZ 24) (zM .x14 0x320), .ne (zZ 16) (zM .x14 0x320), zV .x14 0x320]⟩, (zC 0x1064), .endOfCode, 25, 25⟩
+theorem cfSymA3 : (symRun { noAlias := true } cfA3 0x1000#64 30) = some cfSymA3.res := by rfl
+abbrev cfSymE.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (.ld (zR .x2)), r2 := (zA (zR .x2) (zC 80)), r9 := (.ld (zA (zR .x2) (zC 16))), r18 := (.ld (zA (zR .x2) (zC 24))), r19 := (.ld (zA (zR .x2) (zC 32))), r20 := (.ld (zA (zR .x2) (zC 40))), r21 := (.ld (zA (zR .x2) (zC 48))), r22 := (.ld (zA (zR .x2) (zC 56))), r23 := (.ld (zA (zR .x2) (zC 64))) }, [], [zV .x2 64, zV .x2 56, zV .x2 48, zV .x2 40, zV .x2 32, zV .x2 24, zV .x2 16, zV .x2 0]⟩, (zC 0x1024), .endOfCode, 9, 9⟩
+theorem cfSymE : (symRun {} cfE 0x1000#64 30) = some cfSymE.res := by rfl
 private theorem cfIndA1 : allPcIndep cfA1 = true := rfl
 private theorem cfIndA2 : allPcIndep cfA2 = true := rfl
 private theorem cfIndA3 : allPcIndep cfA3 = true := rfl
@@ -106,7 +119,7 @@ theorem cf_save {image : Image} {p : Word} (hc : CodeAt image p coefsC) (s : Mac
   obtain ⟨hs1, hs2, hs3⟩ := hsp
   have s1 := symRun_reloc cfSymA1 cfIndA1 (by have h := CodeAt.sub hc 0 13 (by decide); rwa [show p + BitVec.ofNat 64 (4 * 0) = p from BitVec.add_zero p] at h) s hpc (by
     simp only [Result.obligs, cfSymA1.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> lane_acc)
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> (apply accessValid_of_nat <;> simp only [wadd, wof] <;> omega))
   have hd : BitVec.ofNat 64 H - BitVec.ofNat 64 g * 12#64 = BitVec.ofNat 64 (H - 12 * g) := by
     apply BitVec.eq_of_toNat_eq
     simp only [BitVec.toNat_sub, BitVec.toNat_mul, BitVec.toNat_ofNat]
@@ -125,7 +138,7 @@ theorem cf_save {image : Image} {p : Word} (hc : CodeAt image p coefsC) (s : Mac
     have h0 := hm _ (List.mem_singleton_self _)
     simp only [stk] at h0
     simp only [cfSymA1.res, List.mem_cons, List.not_mem_nil, or_false] at hkv
-    rcases hkv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [Addr.eval, E.eval] <;> lane_ne
+    rcases hkv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [Addr.eval, E.eval] <;> (intro h; replace h := congrArg BitVec.toNat h; simp only [wadd, wof] at h; omega)
   have p1 : (cfSymA1.res.st.toState s (cfSymA1.res.pc.eval s + (p - 0x1000#64))).pc = p + BitVec.ofNat 64 (4 * if H - 12 * g < 12 then 14 else 13) := by
     have e : (BitVec.ofNat 64 (H - 12 * g)).ult 12#64 = decide (H - 12 * g < 12) := by
       rw [bv_ult_eq, bv_ofNat_toNat_of_lt (by omega)]; rfl
@@ -163,7 +176,7 @@ theorem cf_init {image : Image} {p : Word} (hc : CodeAt image p coefsC) (s : Mac
     replace h := congrArg BitVec.toNat h; simp only [wadd, wof] at h; omega
   have s1 := symRun_reloc cfSymA3 cfIndA3 (CodeAt.sub hc 14 25 (by decide)) s hpc (by
     simp only [Result.obligs, cfSymA3.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, h14]
-    exact ⟨hA 24 (by decide), hA 16 (by decide), by lane_acc⟩)
+    exact ⟨hA 24 (by decide), hA 16 (by decide), by (apply accessValid_of_nat <;> simp only [wadd, wof] <;> omega)⟩)
   have e6 : BitVec.ofNat 64 m <<< 6 = BitVec.ofNat 64 (32 * (2 * m)) := by
     rw [bv_shl_ofNat_eq m 6 (by decide) (by omega)]; congr 1; omega
   generalize hq1 : cfSymA3.res.pc.eval s + (p + BitVec.ofNat 64 (4 * 14) - 0x1000#64) = q1 at *
@@ -189,7 +202,7 @@ theorem cf_init {image : Image} {p : Word} (hc : CodeAt image p coefsC) (s : Mac
     have h2 := hm _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))
     simp only at h1 h2
     simp only [cfSymA3.res, List.mem_cons, List.not_mem_nil, or_false] at hkv
-    rcases hkv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [Addr.eval, E.eval, h14] <;> lane_ne
+    rcases hkv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [Addr.eval, E.eval, h14] <;> (intro h; replace h := congrArg BitVec.toNat h; simp only [wadd, wof] at h; omega)
 
 /-- Restores the registers and returns. -/
 theorem cf_exit {image : Image} {p : Word} (hc : CodeAt image p coefsC) (s0 s : MachineState) (hpc : s.pc = p + BitVec.ofNat 64 (4 * 70)) (hsp : StackOK s0 80)
@@ -201,7 +214,7 @@ theorem cf_exit {image : Image} {p : Word} (hc : CodeAt image p coefsC) (s0 s : 
   obtain ⟨w1, w9, w18, w19, w20, w21, w22, w23⟩ := hS
   have s1 := symRun_reloc cfSymE cfIndE (CodeAt.sub hc 70 9 (by decide)) s hpc (by
     simp only [Result.obligs, cfSymE.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, h2]
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> lane_acc)
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> (apply accessValid_of_nat <;> simp only [wadd, wof] <;> omega))
   generalize hq1 : cfSymE.res.pc.eval s + (p + BitVec.ofNat 64 (4 * 70) - 0x1000#64) = q1 at *
   have v1 : ∀ r ∈ [Reg.x1, .x2, .x9, .x18, .x19, .x20, .x21, .x22, .x23], (cfSymE.res.st.toState s q1).getReg r = s0.getReg r := by
     intro r hr

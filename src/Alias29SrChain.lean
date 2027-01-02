@@ -12,6 +12,7 @@ namespace Alias29.Images.FieldTree.Sr
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.S2795 ShrincsGolfCandidate.S2795.Wire
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open Alias29.Images.Dp
 open ShrincsGolfCandidate.S2795.Machine.Base Alias29.Images.FieldTree Alias29.Images.Dp
 
@@ -19,15 +20,63 @@ set_option maxRecDepth 8000
 
 variable {image : Image} {b : Word} {T : Tab}
 
-shrincs_block kdS := symRun {} (CODE_ms_kids.take 14) 0x1000#64 14
-shrincs_block apS := symRun { noAlias := true } (CODE_ms_append.take 13) 0x1000#64 13
-shrincs_block pr1 := symRun {} (CODE_ms_pair.take 6) 0x1000#64 9
-shrincs_block pr2 := symRun {} ((CODE_ms_pair.drop 6).take 3) 0x1000#64 3
-shrincs_block nx1 := symRun { noAlias := true } (CODE_ms_next_pair.take 4) 0x1000#64 4
-shrincs_block nx2 := symRun {} ((CODE_ms_next_pair.drop 5).take 4) 0x1000#64 9
-shrincs_block nx3 := symRun {} ((CODE_ms_next_pair.drop 9).take 1) 0x1000#64 1
-shrincs_block nx4 := symRun {} ((CODE_ms_next_pair.drop 10).take 4) 0x1000#64 4
-shrincs_block nx5 := symRun {} ((CODE_ms_next_pair.drop 15).take 2) 0x1000#64 2
+abbrev kdS.res : Result :=
+  let e0 := (zL (zR .x11) (zC 1))
+  let e1 := (zL (zR .x8) (zC 1))
+  let e2 := (zA (zR .x9) (zC 72))
+  let e3 := (.ld e2)
+  let e4 := (zU e1 e3)
+  let e5 := (zA (zR .x9) (zC 64))
+  let e6 := (.ld e5)
+  let e7 := (zA e4 e6)
+  ⟨⟨{ RegFile.init with r6 := e0, r10 := (zA e7 (zL (zA (zL (zR .x10) (zC 1)) (zR .x10)) (zC 3))), r11 := (zA (zA e7 (zL (zA e0 (zR .x11)) (zC 3))) e3), r28 := e3, r29 := e7 }, [], [zV .x9 64, zV .x9 72]⟩, (zC 0x1038), .fuel, 14, 17⟩
+theorem kdS : (symRun {} (CODE_ms_kids.take 14) 0x1000#64 14) = some kdS.res := by rfl
+abbrev apS.res : Result :=
+  let e0 := (zA (zR .x9) (zC 8))
+  let e1 := (.ld e0)
+  let e2 := (zU e1 (zR .x8))
+  let e3 := (.ld (zR .x9))
+  let e4 := (zA e2 e3)
+  let e5 := (zL (zR .x25) (zC 1))
+  let e6 := (zA e5 (zR .x25))
+  let e7 := (zL e6 (zC 3))
+  let e8 := (zA e4 e7)
+  let e9 := (zA (zR .x25) (zC 1))
+  ⟨⟨{ RegFile.init with r5 := e8, r6 := e3, r13 := e4, r25 := e9 }, [((zM .x24 0), e9), (⟨(some e8), 16#64⟩, (zR .x12)), (⟨(some e8), 8#64⟩, (zR .x11)), (⟨(some e8), 0#64⟩, (zR .x10))], [zV .x24 0, .valid ⟨(some e8), 16#64⟩ 8, .valid ⟨(some e8), 8#64⟩ 8, .valid ⟨(some e8), 0#64⟩ 8, zV .x9 0, zV .x9 8]⟩, (zC 0x1034), .fuel, 13, 16⟩
+theorem apS : (symRun { noAlias := true } (CODE_ms_append.take 13) 0x1000#64 13) = some apS.res := by rfl
+abbrev pr1.res : Result :=
+  let e0 := (zA (zR .x24) (zC 8))
+  let e1 := (.ld e0)
+  let e2 := (zN e1 (zC 1))
+  ⟨⟨{ RegFile.init with r5 := e2, r10 := (.ld (zA (zR .x24) (zC 16))), r11 := (zA (.ld (zA (zR .x24) (zC 24))) (zC 0xffffffffffffffff)) }, [], [zV .x24 8, zV .x24 24, zV .x24 16]⟩, (.ite .ne e2 (zC 0) (zC 0x1024) (zC 0x1018)), .branch, 6, 6⟩
+theorem pr1 : (symRun {} (CODE_ms_pair.take 6) 0x1000#64 9) = some pr1.res := by rfl
+abbrev pr2.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (zR .x10), r10 := (zR .x11), r11 := (zR .x10) }, [], []⟩, (zC 0x100c), .fuel, 3, 3⟩
+theorem pr2 : (symRun {} ((CODE_ms_pair.drop 6).take 3) 0x1000#64 3) = some pr2.res := by rfl
+abbrev nx1.res : Result :=
+  let e0 := (zL (zR .x11) (zC 16))
+  let e1 := (zO (zR .x10) e0)
+  ⟨⟨{ RegFile.init with r6 := e1 }, [((zM .x2 128), e1), ((zM .x2 136), (zR .x1))], [zV .x2 128, zV .x2 136]⟩, (zC 0x1010), .fuel, 4, 4⟩
+theorem nx1 : (symRun { noAlias := true } (CODE_ms_next_pair.take 4) 0x1000#64 4) = some nx1.res := by rfl
+abbrev nx2.res : Result :=
+  let e0 := (zA (zR .x24) (zC 8))
+  let e1 := (.ld e0)
+  let e2 := (zN e1 (zC 1))
+  ⟨⟨{ RegFile.init with r5 := e2, r6 := (zR .x11) }, [], [zV .x24 8]⟩, (.ite .ne e2 (zC 0) (zC 0x1014) (zC 0x1010)), .branch, 4, 4⟩
+theorem nx2 : (symRun {} ((CODE_ms_next_pair.drop 5).take 4) 0x1000#64 9) = some nx2.res := by rfl
+abbrev nx3.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (zR .x10) }, [], []⟩, (zC 0x1004), .fuel, 1, 1⟩
+theorem nx3 : (symRun {} ((CODE_ms_next_pair.drop 9).take 1) 0x1000#64 1) = some nx3.res := by rfl
+abbrev nx4.res : Result :=
+  let e0 := (zA (zR .x6) (zC 16))
+  let e1 := (.ld e0)
+  let e2 := (zL e1 (zC 16))
+  let e3 := (zG e2 (zC 48))
+  ⟨⟨{ RegFile.init with r6 := e3 }, [((zM .x24 24), e3)], [zV .x24 24, zV .x6 16]⟩, (zC 0x1010), .fuel, 4, 4⟩
+theorem nx4 : (symRun {} ((CODE_ms_next_pair.drop 10).take 4) 0x1000#64 4) = some nx4.res := by rfl
+abbrev nx5.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (.ld (zA (zR .x2) (zC 136))), r12 := (.ld (zA (zR .x2) (zC 128))) }, [], [zV .x2 136, zV .x2 128]⟩, (zC 0x1008), .fuel, 2, 2⟩
+theorem nx5 : (symRun {} ((CODE_ms_next_pair.drop 15).take 2) 0x1000#64 2) = some nx5.res := by rfl
 
 /-! ### Words -/
 

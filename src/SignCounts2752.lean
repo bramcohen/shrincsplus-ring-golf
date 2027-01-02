@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import Alias29DpRows
 import SignImage2752
 
@@ -30,8 +31,12 @@ set_option maxHeartbeats 850000 in
 private theorem counts_at : CodeAt image 5216 CODE_build_dp0_only :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block call₁ := symRun {} first 4332#64 5
-shrincs_block call₂ := symRun {} second 4352#64 5
+abbrev call₁.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x1100), r10 := (eC 0x10000), r11 := (eC 11), r12 := (eC 43), r13 := (eC 0x18d) }, [], []⟩, (eC 0x1460), .jump, 5, 5⟩
+theorem call₁ : (symRun {} first 4332#64 5) = some call₁.res := by rfl
+abbrev call₂.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x1114), r10 := (eC 0x28000), r11 := (eC 11), r12 := (eC 54), r13 := (eC 0x1b3) }, [], []⟩, (eC 0x1460), .jump, 5, 5⟩
+theorem call₂ : (symRun {} second 4352#64 5) = some call₂.res := by rfl
 
 def clobbered : List Reg := .x1 :: leafClob
 

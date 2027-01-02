@@ -4,6 +4,7 @@ import Alias29DpMath
 namespace Alias29.Images.Pk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base Startup
 set_option maxRecDepth 6400
 set_option linter.unusedSimpArgs false
@@ -72,12 +73,50 @@ theorem outside {st : SymState} (s : MachineState) (p : Word)
   rw [e] at h1
   omega
 
-shrincs_block p47 := symRun ⟨true⟩ (part 47 11) 0x1000#64 60
-shrincs_block p58 := symRun ⟨true⟩ (part 58 9) 0x1000#64 60
-shrincs_block p67 := symRun ⟨true⟩ (part 67 5) 0x1000#64 60
-shrincs_block p72 := symRun ⟨true⟩ (part 72 3) 0x1000#64 60
-shrincs_block p75 := symRun ⟨true⟩ (part 75 2) 0x1000#64 60
-shrincs_block p77 := symRun ⟨true⟩ (part 77 5) 0x1000#64 60
+abbrev p47.res : Result :=
+  let e0 := (zA (zR .x12) (zC 8))
+  let e1 := (.ld e0)
+  let e2 := (zA (zR .x12) (zC 24))
+  let e3 := (.ld e2)
+  let e4 := (zA e1 e3)
+  let e5 := (.ld (zR .x12))
+  let e6 := (zA (zR .x12) (zC 16))
+  let e7 := (.ld e6)
+  let e8 := (zA e5 e7)
+  let e9 := (zT e8 e7)
+  let e10 := (zA e4 e9)
+  let e11 := (zT e10 e9)
+  ⟨⟨{ RegFile.init with r6 := e11, r13 := e8, r14 := e10, r15 := (zA (zT e4 e3) e11), r16 := e7, r17 := e3 }, [], [zV .x12 24, zV .x12 16, zV .x12 8, zV .x12 0]⟩, (zC 0x102c), .endOfCode, 11, 11⟩
+theorem p47 : (symRun ⟨true⟩ (part 47 11) 0x1000#64 60) = some p47.res := by rfl
+abbrev p58.res : Result :=
+  let e0 := (zU (zR .x14) (zR .x21))
+  let e1 := (.bin .mulhu (zR .x13) (zR .x21))
+  let e2 := (zA e0 e1)
+  let e3 := (zT e2 e1)
+  let e4 := (.bin .mulhu (zR .x14) (zR .x21))
+  ⟨⟨{ RegFile.init with r6 := e3, r7 := e4, r13 := (zU (zR .x13) (zR .x21)), r14 := e2, r15 := (zA (zA (zU (zR .x15) (zR .x21)) e4) e3) }, [], []⟩, (zC 0x1024), .endOfCode, 9, 24⟩
+theorem p58 : (symRun ⟨true⟩ (part 58 9) 0x1000#64 60) = some p58.res := by rfl
+abbrev p67.res : Result :=
+  let e0 := (zA (zR .x13) (zR .x15))
+  let e1 := (zT e0 (zR .x15))
+  let e2 := (zA (zR .x14) e1)
+  let e3 := (zT e2 e1)
+  ⟨⟨{ RegFile.init with r6 := e3, r13 := (zA e0 e3), r14 := e2 }, [], []⟩, (zC 0x1014), .endOfCode, 5, 5⟩
+theorem p67 : (symRun ⟨true⟩ (part 67 5) 0x1000#64 60) = some p67.res := by rfl
+abbrev p72.res : Result :=
+  let e0 := (zN (zR .x13) (zR .x14))
+  let e1 := (zA e0 (zC 1))
+  ⟨⟨{ RegFile.init with r6 := e1 }, [], []⟩, (.ite .ne e1 (zC 0) (zC 0x1014) (zC 0x100c)), .branch, 3, 3⟩
+theorem p72 : (symRun ⟨true⟩ (part 72 3) 0x1000#64 60) = some p72.res := by rfl
+abbrev p75.res : Result :=
+  ⟨⟨{ RegFile.init with r13 := (zC 0), r14 := (zC 0) }, [], []⟩, (zC 0x1008), .endOfCode, 2, 2⟩
+theorem p75 : (symRun ⟨true⟩ (part 75 2) 0x1000#64 60) = some p75.res := by rfl
+abbrev p77.res : Result :=
+  let e0 := (zA (zR .x13) (zR .x20))
+  let e1 := (zT e0 (zR .x20))
+  let e2 := (zA (zR .x14) e1)
+  ⟨⟨{ RegFile.init with r6 := e1, r13 := e0, r14 := e2 }, [((zM .x12 8), e2), ((zM .x12 0), e0)], [zV .x12 8, zV .x12 0]⟩, (zC 0x1014), .endOfCode, 5, 5⟩
+theorem p77 : (symRun ⟨true⟩ (part 77 5) 0x1000#64 60) = some p77.res := by rfl
 
 abbrev regs : List Reg := [.x6,.x7,.x13,.x14,.x15,.x16,.x17]
 abbrev triple (s : MachineState) : Nat :=

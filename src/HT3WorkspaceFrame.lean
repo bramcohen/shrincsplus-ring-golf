@@ -4,12 +4,11 @@ import HT3LaunchGroupFields2752
 the split mark bank. In particular this covers the packer's records. -/
 
 namespace Alias29.U2752.HT3.Launch
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Frames (addr)
-open LeafMark (Mode Runs)
-set_option autoImplicit false
+open LeafMark (Mode)
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1400000
 

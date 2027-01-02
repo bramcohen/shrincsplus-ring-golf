@@ -26,17 +26,15 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (choose w count addr base addr_nat seekPC)
-open TopSeek (Span loc)
+open LowerFrames (base)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 3000000
 
 variable {l : Layer} {I : Inputs} {H : Heap} {s : MachineState} {li ri : ℕ}
 
 /-- Phase rules 5 and 6 at a root child, end to end. -/
-theorem MatchAt.run_root (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
+theorem MatchAt.run_root_frame (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
     (few : (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length < 256)
     (fresh : ∀ k, k < H.top.recs.length →
       (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).tag = BitVec.ofNat 32 (H.label l (h (pairQuery l I H li ri))) →
@@ -44,7 +42,8 @@ theorem MatchAt.run_root (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.a
       (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).hi ≠ TopHash.high (h (pairQuery l I H li ri))) :
     ∃ t k, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
       TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
-      k ≤ 10 * (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length + 59 ∧
+      Traverse.StepFrame h s t [pairQuery l I H li ri]
+        (10 * (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length + 76) ∧ k ≤ 10 * (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length + 59 ∧
       AtResume l I (H.appended l li ri (h (pairQuery l I H li ri))) t H.top.recs.length := by
   have rq := a.request
   let v := h (pairQuery l I H li ri)
@@ -141,19 +140,66 @@ theorem MatchAt.run_root (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.a
     rw [hv,cellEq]; exact chain
   have few' : (tagged l H.top H.active (H.label l v)).length < 256 := by
     rw [tagged_eq,List.length_map]; exact few
-  obtain ⟨t,k,u,pre,trace,cost,tpc,tx8,tx16,st,regs,mem⟩ :=
-    SignerLog.Scan.PathWindow.Matched.root_new (l := l) h a.pc a.ready a.table near a.low_frame
+  obtain ⟨t,k,u,pre,trace,cost,paid,tpc,tx8,tx16,st,regs,mem⟩ :=
+    SignerLog.Scan.PathWindow.Matched.root_paid (l := l) h a.pc a.ready a.table near a.low_frame
       chain' cells nodes few' dsep
-  rw [rq] at trace
+  rw [rq] at trace paid
   rw [hv] at st
   have e : Appended l I H s u t li ri v d :=
     ⟨a,one,st,regs,by rw [mem,a.here.slot two],chain⟩
   have x7 : s.getReg .x7 = 0 := a.here.real.regs.batch
-  refine ⟨t,k,pre,trace,?_,⟨e.realizes,?_,⟨two,hA⟩,?_,?_,?_⟩⟩
+  have hf : HeadFrame s t := by
+    refine (a.headFrame e.st).trans ?_
+    intro q _ hi al
+    have base := lists_low hA.le
+    have lower := e.lay.dlo
+    exact e.kd' al (.inl (by omega))
+  have sm : Traverse.SearchMemory s t := by
+    intro z hz
+    refine (kd e.out ?_).trans (a.searchMemory e.st z hz)
+    intro eq
+    have ne := congrArg BitVec.toNat eq
+    rw [alignToDword_toNat] at ne
+    have lower := e.lay.dlo
+    have upper := e.lay.dhi
+    have cap := e.lay.cap
+    have base := lists_low hA.le
+    have bank := Traverse.list_bank (l := l) (j := H.active + 1) hA
+    rw [list_step hA] at bank
+    omega
+  rw [tagged_eq,List.length_map] at paid
+  refine ⟨t,k,pre,trace,Traverse.StepFrame.of_run hf sm
+    (by simpa [Traverse.queryBlocks] using paid),?_,⟨e.realizes,?_,⟨two,hA⟩,?_,?_,?_⟩⟩
   · rw [tagged_eq,List.length_map] at cost; exact cost
   · rw [tpc,x7]; rfl
   · exact ((regs .x4 (by decide)).trans st.x4).trans a.here.frame
   · rw [tx8,a.here.slot two]; rfl
   · rw [tx16,x7,if_pos rfl,a.here.slot two]; rfl
+
+theorem MatchAt.run_root_head (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
+    (few : (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length < 256)
+    (fresh : ∀ k, k < H.top.recs.length →
+      (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).tag = BitVec.ofNat 32 (H.label l (h (pairQuery l I H li ri))) →
+      (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).lo ≠ (h (pairQuery l I H li ri)).extractLsb' 0 64 ∨
+      (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).hi ≠ TopHash.high (h (pairQuery l I H li ri))) :
+    ∃ t k, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
+      HeadFrame s t ∧ k ≤ 10 * (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length + 59 ∧
+      AtResume l I (H.appended l li ri (h (pairQuery l I H li ri))) t H.top.recs.length := by
+  obtain ⟨t,k,p,q,f,r⟩ := a.run_root_frame one h few fresh
+  exact ⟨t,k,p,q,f.1,r⟩
+
+theorem MatchAt.run_root (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
+    (few : (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length < 256)
+    (fresh : ∀ k, k < H.top.recs.length →
+      (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).tag = BitVec.ofNat 32 (H.label l (h (pairQuery l I H li ri))) →
+      (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).lo ≠ (h (pairQuery l I H li ri)).extractLsb' 0 64 ∨
+      (H.top.recs.getD k ⟨0,0,0,0,0,0⟩).hi ≠ TopHash.high (h (pairQuery l I H li ri))) :
+    ∃ t k, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
+      TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
+      k ≤ 10 * (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length + 59 ∧
+      AtResume l I (H.appended l li ri (h (pairQuery l I H li ri))) t H.top.recs.length := by
+  obtain ⟨t,k,pre,tr,_,rest⟩ := a.run_root_head one h few fresh
+  exact ⟨t,k,pre,tr,rest⟩
 
 end Alias29.U2752.LogHeap.Logical

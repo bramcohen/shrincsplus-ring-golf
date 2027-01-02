@@ -5,14 +5,13 @@ import SignGateTrace
 signer's zero-HASH disclosure. -/
 
 namespace Alias29.U2752.Signer.HT3Disclose
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64 OracleComp
 open Alias29.Images.FieldTree (NodeRegs)
 open Alias29.U2752.Top (Leaf Top2752)
 open Uniform2752.Visit.HT3 (disclose3 disclose3M disclose3M_calls Opened OpenScan open3 open3_index)
 open Uniform2752.CountScreen (newNX)
 open Uniform2752.Asked (calls)
 open Scan
-set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 900000
 

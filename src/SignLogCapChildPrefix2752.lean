@@ -4,10 +4,8 @@ import SignLogCapChildTipHeld2752
 /-! See docs/reduction/SignLogCapChildInsert2752.md, "Storage and the tip case". -/
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open Signer.Scan.Stores.OwnerOffer (Entry)
 open Signer.OwnerTip (w)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-set_option autoImplicit false
 set_option maxHeartbeats 1500000
 
 structure SlotData (P : Word → Prop) (s : MachineState) (d m : Nat)

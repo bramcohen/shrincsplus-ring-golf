@@ -1,4 +1,5 @@
-import Alias29RvTactic
+import SymIrAbbrev2752
+import Alias29RvPath
 import Alias29StartBase
 import SignImage2752
 import WordMem
@@ -45,16 +46,59 @@ def part (p len : Nat) := (code.drop p).take len
 theorem here (p len : Nat) (fits : p+len ≤ 72) : CodeAt image (pc p) (part p len) :=
   CodeAt.sub code_at p len fits
 
-shrincs_block init := symRun {} (part 0 9) (pc 0) 9
-shrincs_block index0 := symRun {} (part 10 8) (pc 10) 8
-shrincs_block index1 := symRun {} (part 36 8) (pc 36) 8
-shrincs_block check0 := symRun {} (part 18 2) (pc 18) 2
-shrincs_block check1 := symRun {} (part 44 2) (pc 44) 2
-shrincs_block mark0 := symRun {} (part 20 1) (pc 20) 1
-shrincs_block mark1 := symRun {} (part 46 1) (pc 46) 1
-shrincs_block launch0 := symRun {} (part 21 14) (pc 21) 14
-shrincs_block launch1 := symRun {} (part 47 14) (pc 47) 14
-shrincs_block join := symRun {} (part 61 11) (pc 61) 11
+abbrev init.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (eC 0xffb400), r8 := (bA (bL (eR .x8) (eC 1)) (eC 0xffb400)) }, [((mA .x10 16), (eC 0)), ((mA .x10 0), (bO (bL (.ld (bA (eR .x2) (eC 0xfffffffffffff810))) (eC 8)) (eC 231)))], [.valid (mA .x10 16) 8, .valid (mA .x10 0) 8, .valid (mA .x2 0xfffffffffffff810) 8]⟩, (eC 0x6e54), .fuel, 9, 9⟩
+theorem init : (symRun {} (part 0 9) (pc 0) 9) = some init.res := by rfl
+abbrev index0.res : Result :=
+  let e0 := (bL (eR .x21) (eC 1))
+  let e1 := (bM (eC 5) e0)
+  let e2 := (bA e1 (eR .x24))
+  let e3 := (bL e2 (eC 6))
+  let e4 := (bA (eR .x19) e3)
+  ⟨⟨{ RegFile.init with r4 := e0, r6 := e3, r22 := e4 }, [((mA .x31 48), (.bin (.st .w 0) (.ld (bA (eR .x31) (eC 48))) e4))], [.align8 (eR .x31), .valid (mA .x31 48) 4]⟩, (eC 0x6e78), .fuel, 8, 11⟩
+theorem index0 : (symRun {} (part 10 8) (pc 10) 8) = some index0.res := by rfl
+abbrev index1.res : Result :=
+  let e0 := (bL (eR .x21) (eC 1))
+  let e1 := (bA e0 (eC 1))
+  let e2 := (bM (eC 5) e1)
+  let e3 := (bA e2 (eR .x24))
+  let e4 := (bL e3 (eC 6))
+  let e5 := (bA (eR .x19) e4)
+  ⟨⟨{ RegFile.init with r4 := e1, r6 := e4, r22 := e5 }, [((mA .x31 48), (.bin (.st .w 4) (.ld (bA (eR .x31) (eC 48))) e5))], [.align8 (eR .x31), .valid (mA .x31 52) 4]⟩, (eC 0x6ee0), .fuel, 8, 11⟩
+theorem index1 : (symRun {} (part 36 8) (pc 36) 8) = some index1.res := by rfl
+abbrev check0.res : Result :=
+  let e0 := (bA (eR .x22) (eC 56))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r7 := e1 }, [], [.valid (mA .x22 56) 8]⟩, (.ite .ne e1 (eC 0) (eC 0x6ebc) (eC 0x6e80)), .branch, 2, 2⟩
+theorem check0 : (symRun {} (part 18 2) (pc 18) 2) = some check0.res := by rfl
+abbrev check1.res : Result :=
+  let e0 := (bA (eR .x22) (eC 56))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r7 := e1 }, [], [.valid (mA .x22 56) 8]⟩, (.ite .ne e1 (eC 0) (eC 0x6f24) (eC 0x6ee8)), .branch, 2, 2⟩
+theorem check1 : (symRun {} (part 44 2) (pc 44) 2) = some check1.res := by rfl
+abbrev mark0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x22)), 48#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x22) (.c 48#64))) (.reg .x24)))], [.align8 (.reg .x22), .valid ⟨(some (.reg .x22)), 48#64⟩ 4]⟩, (.c 0x6e84#64), .fuel, 1, 1⟩
+theorem mark0 : (symRun {} (part 20 1) (pc 20) 1) = some mark0.res := by rfl
+abbrev mark1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x22)), 48#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x22) (.c 48#64))) (.reg .x24)))], [.align8 (.reg .x22), .valid ⟨(some (.reg .x22)), 48#64⟩ 4]⟩, (.c 0x6eec#64), .fuel, 1, 1⟩
+theorem mark1 : (symRun {} (part 46 1) (pc 46) 1) = some mark1.res := by rfl
+abbrev launch0.res : Result :=
+  let e0 := (bL (eR .x9) (eC 2))
+  let e1 := (bA e0 (eR .x4))
+  let e2 := (bL e1 (eC 6))
+  ⟨⟨{ RegFile.init with r1 := (eC 0x6ebc), r4 := (bA (bL e1 (eC 14)) (eC 0x4000100)), r6 := (bA e2 (eC 0x44000)), r7 := (bA e2 (eC 0x44020)), r23 := (bL (.un (.ld .bu 1) (.ld (bA (eR .x2) (eC 0xfffffffffffffb30)))) (eC 8)), r24 := (bL (eR .x24) (eC 32)), r28 := (eC 0x4000100) }, [], [.align8 (eR .x2), .valid (mA .x2 0xfffffffffffffb31) 1]⟩, (eC 0x7028), .jump, 14, 14⟩
+theorem launch0 : (symRun {} (part 21 14) (pc 21) 14) = some launch0.res := by rfl
+abbrev launch1.res : Result :=
+  let e0 := (bL (eR .x9) (eC 2))
+  let e1 := (bA e0 (eR .x4))
+  let e2 := (bL e1 (eC 6))
+  ⟨⟨{ RegFile.init with r1 := (eC 0x6f24), r4 := (bA (bL e1 (eC 14)) (eC 0x4000100)), r6 := (bA e2 (eC 0x44000)), r7 := (bA e2 (eC 0x44020)), r23 := (bL (.un (.ld .bu 1) (.ld (bA (eR .x2) (eC 0xfffffffffffffb30)))) (eC 8)), r24 := (bL (eR .x24) (eC 32)), r28 := (eC 0x4000100) }, [], [.align8 (eR .x2), .valid (mA .x2 0xfffffffffffffb31) 1]⟩, (eC 0x7028), .jump, 14, 14⟩
+theorem launch1 : (symRun {} (part 47 14) (pc 47) 14) = some launch1.res := by rfl
+abbrev join.res : Result :=
+  let e0 := (bA (eR .x31) (eC 48))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r1 := (eC 0x6f50), r4 := (bA (bA (bL (eR .x9) (eC 15)) (bL (eR .x21) (eC 14))) (eC 0x100)), r6 := (.un (.ld .wu 0) e1), r7 := (.un (.ld .wu 4) e1), r22 := (eR .x31), r23 := (bL (.un (.ld .bu 0) (.ld (bA (eR .x2) (eC 0xfffffffffffffb30)))) (eC 8)), r24 := (eC 0) }, [], [.align8 (eR .x2), .valid (mA .x2 0xfffffffffffffb30) 1, .valid (mA .x31 52) 4, .align8 (eR .x31), .valid (mA .x31 48) 4]⟩, (eC 0x7028), .jump, 11, 11⟩
+theorem join : (symRun {} (part 61 11) (pc 61) 11) = some join.res := by rfl
 
 theorem add (x y : Nat) : w x + w y = w (x+y) := bv_ofNat_add _ _
 theorem shl (x n : Nat) : w x <<< n = w (x*2^n) := by

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignGateCode
 import Alias29HotIndex
 
@@ -22,8 +23,26 @@ open DigestGate (v z combine)
 
 def lookCode := targetCode.take 5
 def lastCode := targetCode.drop 6
-shrincs_block look := symRun {} lookCode 0x12fc#64 5
-shrincs_block lastPart := symRun {} lastCode 0x1314#64 17
+abbrev look.res : Result :=
+  ⟨⟨{ RegFile.init with r13 := (bM (.bin .remu (eR .x15) (eR .x27)) (eR .x28)), r14 := (bA (bL (.bin .remu (eR .x7) (eR .x4)) (eC 2)) (eR .x3)) }, [], []⟩, (eC 0x1310), .fuel, 5, 14⟩
+theorem look : (symRun {} lookCode 0x12fc#64 5) = some look.res := by rfl
+abbrev lastPart.res : Result :=
+  let e0 := (bA (eR .x13) (eR .x14))
+  let e1 := (bR (eR .x6) (eC 18))
+  let e2 := (bN e1 (eC 127))
+  let e3 := (bA e0 e2)
+  let e4 := (bR e1 (eC 7))
+  let e5 := (bN e4 (eC 15))
+  let e6 := (bM e5 (eC 0x1380))
+  let e7 := (bA e3 e6)
+  let e8 := (bS e7 (eR .x29))
+  let e9 := (.bin .sltu e8 (eR .x31))
+  let e10 := (.bin .sltu e7 (eR .x30))
+  let e11 := (bO e9 e10)
+  let e12 := (bL e11 (eC 3))
+  let e13 := (bA e12 (eR .x2))
+  ⟨⟨{ RegFile.init with r13 := e7, r14 := e13, r15 := e10, r24 := (.ld (bA e13 (eC 0xfffffffffffffab0))) }, [], [.valid ⟨(some e13), 0xfffffffffffffab0#64⟩ 8]⟩, (eC 0x1358), .fuel, 17, 20⟩
+theorem lastPart : (symRun {} lastCode 0x1314#64 17) = some lastPart.res := by rfl
 
 private def slot (i base offset first second : Word) : Word :=
   (((DigestGate.bit (i-offset) second ||| DigestGate.bit i first) <<< (3:ℕ)) + base) +

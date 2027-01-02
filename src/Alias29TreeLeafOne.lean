@@ -29,7 +29,7 @@ theorem endsKeep {s t : MachineState} {l : Nat} {es : List Node} {rs : List (Nat
     (ho : ∀ r ∈ rs, r.2 ≤ 0x1610 ∨ 0x1750 ≤ r.1) : EndsIn t l es := by
   have hM : 2 * foldM l ≤ 20 := by rcases layer_cases hl with rfl | rfl | rfl | rfl <;> decide
   refine ⟨fun i hi => ?_, hr.trans h.hi⟩
-  rw [hm _ fun r hx => by have := ho r hx; natw; omega, hm _ fun r hx => by have := ho r hx; natw; omega]
+  rw [hm _ fun r hx => by have := ho r hx; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; omega, hm _ fun r hx => by have := ho r hx; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; omega]
   exact h.mem i hi
 
 theorem pairKeep {s t : MachineState} {l tree : Nat} {es : List Node} {rs : List (Nat × Nat)} (hl : l < 4) (h : PairBlk s l tree es) (hm : MemEqOutside rs s t)
@@ -174,7 +174,7 @@ theorem oneChain_spec {image : Image} {T : TreeEnt} {pad : Word} (hT : TreeLayou
     obtain ⟨hlo, hwd⟩ := hw h0
     rw [if_neg h0] at p4
     obtain ⟨s5, a5, p5, r5, m5, x14, x15, x16, x17, y13, yd, yr⟩ := lfC_spec hT s4 p4 (h.keep R4) hc' hF8 (by omega) hFhi (ds.getD c 0) (by omega) hW2
-      ((M4 _ (by simp only [List.forall_mem_singleton]; natw; omega)).trans (hwd c hc))
+      ((M4 _ (by simp only [List.forall_mem_singleton]; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; omega)).trans (hwd c hc))
     have R5 : RegsPreserved callerClob s s5 := R4.trans r5 (fun _ h => h) (by decide)
     have run := chainCall (off := 0xd0#64) hT s5 (directEntry hT.ht_leaf_c1 s5 p5 0) l tree lf c 0 (htW l - 1 - ds.getD c 0) (startOf cs lf c) es hR hl hc (by omega)
       (P4.keep hl (r5 _ (by decide)) m5 (by simp only [List.forall_mem_singleton]; omega))
@@ -186,7 +186,7 @@ theorem oneChain_spec {image : Image} {T : TreeEnt} {pad : Word} (hT : TreeLayou
     obtain ⟨s7, a7, p7, r7, m7, z13, z14, z15, z16, z17, g0, g1, g2⟩ := lfD_spec hT s6 (by rw [q1, BitVec.add_assoc]; rfl) (h.keep R6) hc' hF8 (by omega)
       hFhi hsv8 (by omega)
     have M6 : ∀ n, F ≤ n → n < 2 ^ 64 → s6.getMem (BitVec.ofNat 64 n) = s5.getMem (BitVec.ofNat 64 n) := fun n h1 h2 =>
-      q4 _ (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; natw; omega)
+      q4 _ (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; omega)
     rw [M6 _ (by omega) (by omega)] at z13 z15 z16
     have P6 : FoldPre s6 l tree c es := fun hc' => by
       obtain ⟨o1, o2⟩ := P4 hc'
@@ -205,8 +205,8 @@ theorem oneChain_spec {image : Image} {T : TreeEnt} {pad : Word} (hT : TreeLayou
     refine (SimRun.of_steps_val (fin, mid) a9).conseq le_rfl ?_
     rintro t y k ⟨rfl, rfl, rfl⟩ _
     have hN : NodeAt s7 (BitVec.ofNat 64 (sv + 32 * c)) mid := ⟨g0.trans q2.1, g1.trans q2.2.1, g2.trans q2.2.2⟩
-    have hN8 := hN.of_memEqOutside (t := t) (fun a ha => (m9 a).trans (e4 a ha)) (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; natw; omega)
-      (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; natw; omega) (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; natw; omega)
+    have hN8 := hN.of_memEqOutside (t := t) (fun a ha => (m9 a).trans (e4 a ha)) (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; omega)
+      (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; omega) (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; omega)
     refine ⟨p9, ⟨(r9 _ (by decide)).trans e2.1, (r9 _ (by decide)).trans e2.2.1, (r9 _ (by decide)).trans e2.2.2⟩,
       ((R6.trans r7 (fun _ h => h) (by decide)).trans e3 (fun _ h => h) (fun _ h => h)).trans r9 (fun _ h => h) (by decide), fun a ha => ?_, fun _ => hN8, fun h => pairKeep (rs := []) hl (eP h) (fun a _ => m9 a) (by simp),
       cost_mono (cost_add (cost_steps _ _) (cost_add q5 (cost_add (cost_steps _ _) (cost_add e5 (cost_steps _ _))))) (by have := split b _ (by omega : ds.getD c 0 ≤ htW l - 1); omega) (by omega)⟩

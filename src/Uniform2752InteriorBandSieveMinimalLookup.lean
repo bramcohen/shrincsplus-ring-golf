@@ -1,3 +1,5 @@
+import Mathlib.Tactic.Eval
+import Uniform2752InteriorBandSieveBinsRef
 import Uniform2752InteriorBandSieveMinimalTable0
 import Uniform2752InteriorBandSieveMinimalTable1
 import Uniform2752InteriorBandSieveMinimalTable2
@@ -53,5 +55,17 @@ theorem minimal_fast (m g a1 z1 e : Nat) : minimal m g a1 z1 e = minFast m g a1 
     apply Classical.byContradiction
     intro h0
     exact h (minimal_box h0)
+
+
+def buildAggTab (z1 e eta' : Nat) : List (Nat × Nat) :=
+  let arr := (List.range 7).foldl (fun (a : Array Nat) a1 =>
+    if Uniform2752InteriorBandSieveBinsRef.eta a1 z1 == eta' then
+      let f := Uniform2752InteriorBandSieveBinsRef.fee a1 z1
+      (minTab z1 a1 e).foldl (fun acc p =>
+        acc.set! p.1 (acc.getD p.1 0 + f * p.2)) a
+    else a) (Array.replicate 4387 0)
+  (List.range 4387).foldl (fun acc k =>
+    let v := arr.getD k 0
+    if v == 0 then acc else (k, v) :: acc) []
 
 end Uniform2752InteriorBandSieveMinimalLookup

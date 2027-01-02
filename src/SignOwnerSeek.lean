@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import TopSeekRows
 import TopSeekPartner
 
@@ -27,10 +28,37 @@ theorem Site.shared (site : Site base) : Shared Signer.image base := Or.inr (Or.
 
 def slice (i n : Nat) := (ownerCode.drop i).take n
 
-shrincs_block room := symRun {} (slice 1 3) 0x1000 3
-shrincs_block left := symRun {} (slice 45 3) 0x1000 3
-shrincs_block right := symRun {} (slice 48 3) 0x1000 3
-shrincs_block lengths := symRun {} (slice 55 9) 0x1000 9
+abbrev room.res : Result :=
+  let e0 := (.ld (eR .x4))
+  let e1 := (.un (.ld .wu 4) e0)
+  let e2 := (bA (eR .x4) (eC 8))
+  let e3 := (.ld e2)
+  let e4 := (.un (.ld .wu 0) e3)
+  ⟨⟨{ RegFile.init with r8 := e1, r9 := e4 }, [], [.valid (mA .x4 8) 4, .align8 (eR .x4), .valid (mA .x4 4) 4]⟩, (.ite .geu e1 e4 (eC 0x1254) (eC 0x100c)), .branch, 3, 3⟩
+theorem room : (symRun {} (slice 1 3) 0x1000 3) = some room.res := by rfl
+abbrev left.res : Result :=
+  ⟨⟨{ RegFile.init with r17 := (eR .x20), r18 := (bA (eR .x16) (eC 0xffffffffffffffe0)) }, [], []⟩, (eC 0x10b4), .jump, 3, 3⟩
+theorem left : (symRun {} (slice 45 3) 0x1000 3) = some left.res := by rfl
+abbrev right.res : Result :=
+  ⟨⟨{ RegFile.init with r17 := (bA (eR .x16) (eC 0xffffffffffffffe0)), r18 := (eR .x20) }, [], []⟩, (eC 0x10a8), .jump, 3, 3⟩
+theorem right : (symRun {} (slice 48 3) 0x1000 3) = some right.res := by rfl
+abbrev lengths.res : Result :=
+  let e0 := (.ld (eR .x8))
+  let e1 := (.un (.ld .wu 0) e0)
+  let e2 := (bA (eR .x8) (eC 40))
+  let e3 := (.ld e2)
+  let e4 := (.un (.ld .wu 4) e3)
+  let e5 := (bS e4 e1)
+  let e6 := (bA (eR .x9) (eC 40))
+  let e7 := (.ld e6)
+  let e8 := (.un (.ld .wu 4) e7)
+  let e9 := (bA e5 e8)
+  let e10 := (.ld (eR .x9))
+  let e11 := (.un (.ld .wu 0) e10)
+  let e12 := (bS e9 e11)
+  let e13 := (bR e12 (eC 5))
+  ⟨⟨{ RegFile.init with r16 := e1, r20 := e13, r21 := e11 }, [], [.valid (mA .x9 0) 4, .align8 (eR .x9), .valid (mA .x9 44) 4, .valid (mA .x8 44) 4, .align8 (eR .x8), .valid (mA .x8 0) 4]⟩, (.ite .geu (eR .x13) e13 (eC 0x117c) (eC 0x1024)), .branch, 9, 9⟩
+theorem lengths : (symRun {} (slice 55 9) 0x1000 9) = some lengths.res := by rfl
 
 private theorem Site.run (site : Site base)
     (run : symRun {} (slice i n) 0x1000 n = some r)

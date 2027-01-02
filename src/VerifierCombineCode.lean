@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierImageCode
 import VerifierCombineWords
 
@@ -14,12 +15,28 @@ set_option maxHeartbeats 800000
 
 def part (i n : Nat) := (combine.drop i).take n
 
-shrincs_block test64 := symRun {} (part 0 2) 4096 2
-shrincs_block bodyWide := symRun {} (part 2 9) 4096 9
-shrincs_block test0 := symRun {} (part 11 1) 4096 1
-shrincs_block bodyTop := symRun {} (part 12 7) 4096 7
-shrincs_block bodyNonce := symRun {} (part 19 3) 4096 3
-shrincs_block stores := symRun {} (part 22 6) 4096 6
+abbrev test64.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (eC 64) }, [], []⟩, (.ite .ltu (eR .x21) (eC 64) (eC 0x102c) (eC 0x1008)), .branch, 2, 2⟩
+theorem test64 : (symRun {} (part 0 2) 4096 2) = some test64.res := by rfl
+abbrev bodyWide.res : Result :=
+  let e0 := (bS (eC 128) (eR .x21))
+  let e1 := (bS (eR .x21) (eR .x5))
+  let e2 := (bL (eR .x17) e1)
+  ⟨⟨{ RegFile.init with r6 := e0, r7 := e2, r24 := (bO (bR (bL (eR .x24) e0) e0) e2), r25 := (bR (eR .x17) e0) }, [], []⟩, (eC 0x1050), .jump, 9, 9⟩
+theorem bodyWide : (symRun {} (part 2 9) 4096 9) = some bodyWide.res := by rfl
+abbrev test0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .eq (.reg .x21) (.c 0#64) (.c 0x1020#64) (.c 0x1004#64)), .branch, 1, 1⟩
+theorem test0 : (symRun {} (part 11 1) 4096 1) = some test0.res := by rfl
+abbrev bodyTop.res : Result :=
+  let e0 := (bL (eR .x17) (eC 62))
+  ⟨⟨{ RegFile.init with r6 := e0, r23 := (bO (bR (bL (eR .x23) (eC 2)) (eC 2)) e0), r24 := (bR (eR .x17) (eC 2)), r25 := (eC 0) }, [], []⟩, (eC 0x1028), .jump, 7, 7⟩
+theorem bodyTop : (symRun {} (part 12 7) 4096 7) = some bodyTop.res := by rfl
+abbrev bodyNonce.res : Result :=
+  ⟨⟨{ RegFile.init with r23 := (eR .x17), r24 := (eC 0), r25 := (eC 0) }, [], []⟩, (eC 0x100c), .fuel, 3, 3⟩
+theorem bodyNonce : (symRun {} (part 19 3) 4096 3) = some bodyNonce.res := by rfl
+abbrev stores.res : Result :=
+  ⟨⟨{ RegFile.init with r12 := (bA (eR .x12) (eC 32)), r13 := (bA (eR .x13) (eC 32)) }, [((mA .x13 24), (eR .x22)), ((mA .x13 16), (eR .x25)), ((mA .x13 8), (eR .x24)), ((mA .x13 0), (eR .x23))], [.valid (mA .x13 24) 8, .valid (mA .x13 16) 8, .valid (mA .x13 8) 8, .valid (mA .x13 0) 8]⟩, (eC 0x1018), .fuel, 6, 6⟩
+theorem stores : (symRun {} (part 22 6) 4096 6) = some stores.res := by rfl
 
 def width (s : MachineState) := (s.getReg .x21).toNat
 

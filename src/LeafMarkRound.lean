@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import LeafMarkStore
 import FoldRoundCode
 
@@ -17,11 +18,35 @@ set_option maxHeartbeats 1100000
 def plainCode : List (BitVec 32) := [0x00d4ba13, 0x0e0a1063]
 def postCode (m : Mode) := replyCode ++ [if m = .sign then 0xebdff06f else 0xed1ff06f]
 
-shrincs_block plainK := symRun {} plainCode 6328 2
-shrincs_block plainS := symRun {} plainCode 24492 2
-shrincs_block pack := symRun {} headerCode 0x1000 7
-shrincs_block postK := symRun {} (postCode .keygen) 6588 11
-shrincs_block postS := symRun {} (postCode .sign) 24752 11
+abbrev plainK.res : Result :=
+  let e0 := (.bin .sltu (eR .x9) (eC 13))
+  ⟨⟨{ RegFile.init with r20 := e0 }, [], []⟩, (.ite .ne e0 (eC 0) (eC 0x199c) (eC 0x18c0)), .branch, 2, 2⟩
+theorem plainK : (symRun {} plainCode 6328 2) = some plainK.res := by rfl
+abbrev plainS.res : Result :=
+  let e0 := (.bin .sltu (eR .x9) (eC 13))
+  ⟨⟨{ RegFile.init with r20 := e0 }, [], []⟩, (.ite .ne e0 (eC 0) (eC 0x6090) (eC 0x5fb4)), .branch, 2, 2⟩
+theorem plainS : (symRun {} plainCode 24492 2) = some plainS.res := by rfl
+abbrev pack.res : Result :=
+  let e0 := (bL (eR .x15) (eC 40))
+  let e1 := (bL (eR .x29) (eC 33))
+  let e2 := (bO e0 e1)
+  let e3 := (bO e2 (eR .x30))
+  ⟨⟨{ RegFile.init with r15 := e3, r20 := e1 }, [((mA .x10 24), (eR .x14)), ((mA .x10 16), (eR .x13)), ((mA .x10 0), e3)], [.valid (mA .x10 24) 8, .valid (mA .x10 16) 8, .valid (mA .x10 0) 8]⟩, (eC 0x101c), .fuel, 7, 7⟩
+theorem pack : (symRun {} headerCode 0x1000 7) = some pack.res := by rfl
+abbrev postK.res : Result :=
+  let e0 := (bA (eR .x12) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.bin .remu e1 (eR .x26))
+  let e3 := (bL e2 (eC 57))
+  ⟨⟨{ RegFile.init with r13 := (.ld (eR .x12)), r14 := (bO (bR (bL (.ld (bA (eR .x12) (eC 8))) (eC 7)) (eC 7)) e3), r15 := (bR e2 (eC 7)), r20 := e3, r29 := (bA (eR .x29) (eC 1)) }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x18b4), .jump, 11, 14⟩
+theorem postK : (symRun {} (postCode .keygen) 6588 11) = some postK.res := by rfl
+abbrev postS.res : Result :=
+  let e0 := (bA (eR .x12) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.bin .remu e1 (eR .x26))
+  let e3 := (bL e2 (eC 57))
+  ⟨⟨{ RegFile.init with r13 := (.ld (eR .x12)), r14 := (bO (bR (bL (.ld (bA (eR .x12) (eC 8))) (eC 7)) (eC 7)) e3), r15 := (bR e2 (eC 7)), r20 := e3, r29 := (bA (eR .x29) (eC 1)) }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x5f94), .jump, 11, 14⟩
+theorem postS : (symRun {} (postCode .sign) 24752 11) = some postS.res := by rfl
 
 def selection : Mode → Result | .keygen => plainK.res | .sign => plainS.res
 def after : Mode → Result | .keygen => postK.res | .sign => postS.res

@@ -8,7 +8,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Attached.Route (Report Request)
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.Loop (History)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1600000
 
@@ -40,5 +39,4 @@ theorem back_ht2 {entry tree old decoded s t : MachineState} {h : Hash} {mark : 
     · exact a.keep x (.inl retry)
     · exact a.extra x (.inl other)
 
-#print axioms back_ht2
 end Alias29.U2752.LogCap

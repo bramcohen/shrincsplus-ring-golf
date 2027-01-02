@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import Alias29Query
 import Alias29StartBase
 
@@ -155,9 +156,26 @@ def body (row : Option Word) : List (BitVec 32) := pack ++ [0x73] ++ answer row
 def update := answer none
 def code := body none
 
-shrincs_block pre := symRun {} pack 0x1000#64 8
-shrincs_block post := symRun {} update 0x1000#64 12
-shrincs_block post2 := symRun {} (answer (some 0)) 0x1000#64 12
+abbrev pre.res : Result :=
+  let e0 := (bA (eR .x10) (eC 0xfffffffffffffff8))
+  let e1 := (.ld e0)
+  let e2 := (bL (eR .x31) (eC 40))
+  let e3 := (bO e1 e2)
+  let e4 := (bO (eR .x13) e3)
+  ⟨⟨{ RegFile.init with r17 := e4, r28 := e2 }, [((mA .x10 24), (eR .x7)), ((mA .x10 16), (eR .x6)), ((mA .x10 0), e4)], [.valid (mA .x10 24) 8, .valid (mA .x10 16) 8, .valid (mA .x10 0) 8, .valid (mA .x10 0xfffffffffffffff8) 8]⟩, (eC 0x101c), .endOfCode, 7, 7⟩
+theorem pre : (symRun {} pack 0x1000#64 8) = some pre.res := by rfl
+abbrev post.res : Result :=
+  let e0 := (bA (eR .x12) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.bin .remu e1 (eR .x29))
+  ⟨⟨{ RegFile.init with r6 := (.ld (eR .x12)), r7 := (bO (bR (bL (.ld (bA (eR .x12) (eC 8))) (eC 7)) (eC 7)) (bL e2 (eC 57))), r13 := (bA (eR .x13) (eR .x30)), r16 := (bA (eR .x16) (eC 0xffffffffffffffff)), r17 := e2, r31 := (bR e2 (eC 7)) }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x102c), .endOfCode, 11, 14⟩
+theorem post : (symRun {} update 0x1000#64 12) = some post.res := by rfl
+abbrev post2.res : Result :=
+  let e0 := (bA (eR .x12) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.bin .remu e1 (eR .x29))
+  ⟨⟨{ RegFile.init with r6 := (.ld (eR .x12)), r7 := (bO (bR (bL (.ld (bA (eR .x12) (eC 8))) (eC 7)) (eC 7)) (bL e2 (eC 57))), r13 := (bA (eR .x13) (eR .x30)), r16 := (bA (eR .x16) (eC 0xfffffffffffffffe)), r17 := e2, r31 := (bR e2 (eC 7)) }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x102c), .endOfCode, 11, 14⟩
+theorem post2 : (symRun {} (answer (some 0)) 0x1000#64 12) = some post2.res := by rfl
 
 /-- Share the symbolic state for the ten instructions before ADDI.
 The symbolic executor checks both concrete encodings below. -/

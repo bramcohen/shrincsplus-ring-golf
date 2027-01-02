@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierPathTree
 
 /-! The parent preceding the repeating climb uses the separate leaf
@@ -21,7 +22,19 @@ private theorem packetAt : CodeAt image 11116 Order.beforeHash :=
 private theorem replyAt : CodeAt image 11212 (parent.drop 37) :=
   CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl
 
-shrincs_block result := symRun {} (parent.drop 37) 11212 13
+abbrev result.res : Result :=
+  let e0 := (bA (eR .x12) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.bin .remu e1 (eC 131))
+  let e3 := (bL e2 (eC 56))
+  let e4 := (.ld (eR .x12))
+  let e5 := (bA (eR .x12) (eC 8))
+  let e6 := (.ld e5)
+  let e7 := (bL e6 (eC 8))
+  let e8 := (bR e7 (eC 8))
+  let e9 := (bO e8 e3)
+  ⟨⟨{ RegFile.init with r6 := e3, r7 := (eC 131), r10 := e4, r11 := e9, r12 := (eC 0), r20 := e4, r21 := e9, r28 := (bA (eR .x28) (eC 1)) }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x2c00), .fuel, 13, 16⟩
+theorem result : (symRun {} (parent.drop 37) 11212 13) = some result.res := by rfl
 
 def request (t : MachineState) := Order.packet.res.st.toState t 11208
 

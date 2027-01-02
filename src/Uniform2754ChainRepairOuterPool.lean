@@ -1,4 +1,4 @@
-import Uniform2754ChainRepairOuterLinear
+import Uniform2754ChainRepairOuterCore
 import Uniform2754ChainRepairMarkPool
 import Uniform2754ChainRepairEnvelopes
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

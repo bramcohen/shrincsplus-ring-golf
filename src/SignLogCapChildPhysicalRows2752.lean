@@ -3,15 +3,12 @@ import SignLogCapChildPhysicalBuild2752
 /-! See docs/reduction/SignLogCapChildPhysicalTree2752.md. -/
 namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open ShrincsGolfCandidate.S2795.Wire (mkQuery query_word unpackWord)
 open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
   (joinHeader joinWords joinValue tipWords tipValue halfValue payloadNat)
-open Uniform2752.GiveUp.LogRows.Orders (TreeModel RootModel lowBits lowBits_val wire wire_injective width oldWidth)
+open Uniform2752.GiveUp.LogRows.Orders (TreeModel)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-open Alias29.Shortage (Ans)
 open scoped Classical
 noncomputable section
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1800000
 variable {h : Height} {g : Hash} {t : MachineState} {i j k : Nat}

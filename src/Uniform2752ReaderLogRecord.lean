@@ -1,5 +1,6 @@
 import Uniform2752ReaderLog
 import Uniform2752ReaderRecord
+import Uniform2752ReaderRowsLog
 
 /-! Convert the failure-log reader to the key-record interface once
 the two submissions agree. Equality of buffer sizes alone does not
@@ -74,6 +75,19 @@ def LogReader.ofRecord {a : Adversary images2752.sizes} {Q : ℕ} (r : LogReader
   top := by
     have e : win a Q = logWin a Q := (transportProgram same a Q).2
     exact e.le.trans r.top
+
+/-- **R.7 (`1.1.1.10`)**: `Ut₀`, `Us₀`, `Ub₀`, `Uo₀` are independent of the raw table and
+secret key, so `RowFactors` holds unconditionally for any key-record map `κ : SecretKey → K`. -/
+def reader_factors {D : Finset ShrincsGolf.Query}
+    (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
+    (C : _root_.Uniform2752.Reuse.Mask.LogRows.Calls D)
+    {K : Type} (κ : SecretKey → K) :
+    RowFactors (D := D) κ
+      (fun _ _ => _root_.Uniform2752.Reuse.Mask.LogRows.Ut₀ hb C)
+      (fun _ _ => _root_.Uniform2752.Reuse.Mask.LogRows.Us₀ hb C)
+      (fun _ _ => _root_.Uniform2752.Reuse.Mask.LogRows.Ub₀ hb C)
+      (fun _ _ => _root_.Uniform2752.Reuse.Mask.LogRows.Uo₀ hb C) :=
+  ⟨fun _ => 0, rfl, rfl, rfl, rfl⟩
 
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

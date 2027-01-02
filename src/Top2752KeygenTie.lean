@@ -171,22 +171,34 @@ theorem scan_part (T : Tie sk) {ls : List Leaf} {z : MachineState} (hz : T.Seek 
     cases o <;> exact tm
 
 /-- `path` from the tie: `TopCall.keygen_local` with the tree `Top.root scanFull`, the leaf
-phase, then both passes. -/
+phase, then both passes. The keygen path permits either sign image. -/
+theorem path_of_tie_for_signer (sg : Image) (T : Tie sk)
+    (hm : T.mL + (T.mP + (T.mK + T.mR)) ≤
+      130 * (T.BL + T.BP + T.BR) + (T.XL + T.XP + T.XR + T.XK)) :
+    Keygen.Local (submission Keygen.Image2752.image sg Verifier.image)
+      ⟨12, T.BL + T.BP + T.BR, T.XL + T.XP + T.XR + T.XK, 104⟩
+      ⟨plan.tree, (0, 0), Alias29.Images.Pk.root⟩ sk := by
+  refine TopCall.keygen_local sg Verifier.image sk plan.tree _ _ ?_
+  intro u t inv lv
+  show SimRun _ t (Option.map narrow <$> (Top.leaves sk >>= fun ls =>
+    Option.map scanFull.pair <$> scanFull.run (triples ls))) _ _
+  rw [map_bind]
+  have sameStart : initialState (submission Keygen.Image2752.image sg Verifier.image) .keygen sk =
+      initialState (submission Keygen.Image2752.image Signer.image Verifier.image) .keygen sk := rfl
+  rw [sameStart] at inv
+  refine (SimRun.bind (T.leaves u t inv lv) (fun z ls c₁ hz _ => scan_part T hz.2.2)).conseq hm ?_
+  rintro w x c ⟨z, ls, c₁, c₂, ⟨b1, y1, _⟩, _, ⟨b2, y2, tm, sv⟩, _, rfl⟩ _
+  simp only [ExecCost.add]
+  exact ⟨by omega, by omega, tm, sv⟩
+
+/-- The original keygen tie path on the legacy submission. -/
 theorem path_of_tie (T : Tie sk)
     (hm : T.mL + (T.mP + (T.mK + T.mR)) ≤
       130 * (T.BL + T.BP + T.BR) + (T.XL + T.XP + T.XR + T.XK)) :
     Keygen.Local (submission Keygen.Image2752.image Signer.image Verifier.image)
       ⟨12, T.BL + T.BP + T.BR, T.XL + T.XP + T.XR + T.XK, 104⟩
-      ⟨plan.tree, (0, 0), Alias29.Images.Pk.root⟩ sk := by
-  refine TopCall.keygen_local Signer.image Verifier.image sk plan.tree _ _ ?_
-  intro u t inv lv
-  show SimRun _ t (Option.map narrow <$> (Top.leaves sk >>= fun ls =>
-    Option.map scanFull.pair <$> scanFull.run (triples ls))) _ _
-  rw [map_bind]
-  refine (SimRun.bind (T.leaves u t inv lv) (fun z ls c₁ hz _ => scan_part T hz.2.2)).conseq hm ?_
-  rintro w x c ⟨z, ls, c₁, c₂, ⟨b1, y1, _⟩, _, ⟨b2, y2, tm, sv⟩, _, rfl⟩ _
-  simp only [ExecCost.add]
-  exact ⟨by omega, by omega, tm, sv⟩
+      ⟨plan.tree, (0, 0), Alias29.Images.Pk.root⟩ sk :=
+  path_of_tie_for_signer Signer.image T hm
 
 /-- The keygen moment bound from the tie and the cycle fit. -/
 theorem keygen_moment_of_tie (T : Tie sk)
@@ -203,6 +215,7 @@ theorem keygen_moment_of_tie (T : Tie sk)
 #print axioms Alias29.U2752.Keygen.keygen_budget_map
 #print axioms model
 #print axioms scan_part
+#print axioms path_of_tie_for_signer
 #print axioms path_of_tie
 #print axioms keygen_moment_of_tie
 

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import DigitCaller
 import Uniform2752UnrankSplit
 
@@ -60,7 +61,9 @@ private theorem jump (hc : CodeAt im s.pc code) (here : t.pc = s.pc + 20#64) :
     MachineState.setReg, here, BitVec.add_assoc]
   rfl
 
-shrincs_block moveRun := symRun {} ((code.drop 1).take 3) 4096#64 3
+abbrev moveRun.res : Result :=
+  ⟨⟨{ RegFile.init with r10 := (eR .x11), r13 := (eR .x14), r21 := (eR .x22) }, [], []⟩, (eC 0x100c), .fuel, 3, 3⟩
+theorem moveRun : (symRun {} ((code.drop 1).take 3) 4096#64 3) = some moveRun.res := by rfl
 
 structure Done (s t : MachineState) (desc out : Nat) (digits : Values n) : Prop where
   pc : t.pc = s.pc + 112#64

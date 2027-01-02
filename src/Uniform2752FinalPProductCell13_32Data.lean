@@ -2,13 +2,14 @@ import Uniform2752FinalPProductCell13_32Defs
 import Uniform2752FinalPProductCell13_32StepA
 import Uniform2752FinalPProductCell13_32StepB2
 import Uniform2752FinalPProductCell13_32StepC1
-import Uniform2752FinalPProductCell13_32StepC
-import Uniform2752FinalPProductCell13_32StepD1
-import Uniform2752FinalPProductCell13_32StepD
-import Uniform2752FinalPProductCell13_32StepE1
-import Uniform2752FinalPProductCell13_32StepE
-import Uniform2752FinalPProductCell13_32StepF
-import Uniform2752FinalPProductCell13_32StepG
+import Uniform2752FinalPProductCell13_16StepC
+import Uniform2752FinalPProductCell13_16StepD1
+import Uniform2752FinalPProductCell13_16StepD
+import Uniform2752FinalPProductCell13_16StepE1
+import Uniform2752FinalPProductCell13_16StepE
+import Uniform2752FinalPProductCell13_16StepF
+import Uniform2752FinalPProductGBankQ13Guard
+import Uniform2752FinalPProductC1cProto
 import Uniform2752FinalPProductEBank
 
 /-!
@@ -35,8 +36,63 @@ namespace Uniform2754.ChainDetailed.Product.Cell13_32
 set_option Elab.async false
 open Uniform2754.ChainDetailed.Product.CellCommon
 open Uniform2754.ChainDetailed.Product.SharedEBank
+open Uniform2754.ChainDetailed.Product.GBankQ13
 open Short2755.Primary.RootGame
 open Short2755.Primary.RootGame.Alias29
+
+abbrev gBankQ13_eq : gBankQ13 = buildGuardFeeBank 13 := GBankQ13Guard.gBankQ13_eq
+
+abbrev guard_ok : checkRange 0 2002 (checkGuardAt 13 stateBankCell gBankQ13 bank11_13_32) = true :=
+  GBankQ13Guard.guard_ok
+
+theorem wf_ok_all (j : ℕ) (hj : j ≤ 11) :
+    checkRange 0 2002 (checkWellFormedAt 13 stateBankCell j (bankAt13_32 j)) = true := by
+  rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | j
+  · exact wf_ok_0
+  · exact wf_ok_1
+  · exact wf_ok_2
+  · exact wf_ok_3
+  · exact wf_ok_4
+  · exact Cell13_16.wf_ok_5
+  · exact Cell13_16.wf_ok_6
+  · exact Cell13_16.wf_ok_7
+  · exact Cell13_16.wf_ok_8
+  · exact Cell13_16.wf_ok_9
+  · exact Cell13_16.wf_ok_10
+  · exact GBankQ13Guard.wf_ok_11
+  · omega
+
+private theorem rad5_eq : checkRadEqAtBlock 13 Cell13_16.rad13_16 rad13_32 5 = true := by decide +kernel
+private theorem rad6_eq : checkRadEqAtBlock 13 Cell13_16.rad13_16 rad13_32 6 = true := by decide +kernel
+private theorem rad7_eq : checkRadEqAtBlock 13 Cell13_16.rad13_16 rad13_32 7 = true := by decide +kernel
+private theorem rad8_eq : checkRadEqAtBlock 13 Cell13_16.rad13_16 rad13_32 8 = true := by decide +kernel
+private theorem rad9_eq : checkRadEqAtBlock 13 Cell13_16.rad13_16 rad13_32 9 = true := by decide +kernel
+private theorem rad10_eq : checkRadEqAtBlock 13 Cell13_16.rad13_16 rad13_32 10 = true := by decide +kernel
+
+private theorem step_block_5 :
+    checkRange 0 2002 (checkStepAt 13 32 9 rad13_32 quota13_32
+      stateBankCell sharedEBank panelOnes panelMask 5 bank5_13_32 bank6_13_32) = true :=
+  checkStepAt_congr_rad_quota (by decide : 5 ≤ 5) rad5_eq rfl rfl Cell13_16.step_block_5
+private theorem step_block_6 :
+    checkRange 0 2002 (checkStepAt 13 32 9 rad13_32 quota13_32
+      stateBankCell sharedEBank panelOnes panelMask 6 bank6_13_32 bank7_13_32) = true :=
+  checkStepAt_congr_rad_quota (by decide : 5 ≤ 6) rad6_eq rfl rfl Cell13_16.step_block_6
+private theorem step_block_7 :
+    checkRange 0 2002 (checkStepAt 13 32 9 rad13_32 quota13_32
+      stateBankCell sharedEBank panelOnes panelMask 7 bank7_13_32 bank8_13_32) = true :=
+  checkStepAt_congr_rad_quota (by decide : 5 ≤ 7) rad7_eq rfl rfl Cell13_16.step_block_7
+private theorem step_block_8 :
+    checkRange 0 2002 (checkStepAt 13 32 9 rad13_32 quota13_32
+      stateBankCell sharedEBank panelOnes panelMask 8 bank8_13_32 bank9_13_32) = true :=
+  checkStepAt_congr_rad_quota (by decide : 5 ≤ 8) rad8_eq rfl rfl Cell13_16.step_block_8
+private theorem step_block_9 :
+    checkRange 0 2002 (checkStepAt 13 32 9 rad13_32 quota13_32
+      stateBankCell sharedEBank panelOnes panelMask 9 bank9_13_32 bank10_13_32) = true :=
+  checkStepAt_congr_rad_quota (by decide : 5 ≤ 9) rad9_eq rfl rfl Cell13_16.step_block_9
+private theorem step_block_10 :
+    checkRange 0 2002 (checkStepAt 13 32 9 rad13_32 quota13_32
+      stateBankCell sharedEBank panelOnes panelMask 10 bank10_13_32 bank11_13_32) = true :=
+  checkStepAt_congr_rad_quota (by decide : 5 ≤ 10) rad10_eq rfl rfl Cell13_16.step_block_10
 
 theorem step_ok_all (j : ℕ) (hj : j < 11) :
     checkRange 0 2002 (checkStepAt 13 32 9 rad13_32 quota13_32
@@ -62,13 +118,14 @@ theorem roundOffers_Oe13_32 : roundOffers Oe13_32 = O13_32 :=
 
 theorem receipt0_13_32 : Receipt 13 V13_32 O13_32 G13_32 :=
   receiptOfCellChecks rfl checkRankInv9_ok wf_ok_all step_ok_all guard_ok
+private abbrev r0 := receipt0_13_32
 
 theorem hOe13_32 : OffersOK 13 Oe13_32 :=
-  offersOK_of_receipt (receipt0_13_32 : Receipt 13 V13_32 (offersOf 13 32 rad13_32 quota13_32 sharedEBank) G13_32)
+  offersOK_of_receipt r0
 
 /-- Complete exact-pinned `Receipt` instance for Product cell `(q, u) = (13, 32)`. -/
 theorem receipt13_32 : Receipt 13 V13_32 (roundOffers Oe13_32) G13_32 :=
-  receiptExactOf (receipt0_13_32 : Receipt 13 V13_32 (offersOf 13 32 rad13_32 quota13_32 sharedEBank) G13_32)
+  receiptExactOf r0
 
 /-- Generic `Reentry.CellTableCV2 1 12` for Product cell `(13, 32)`,
     parameterized by `(C, ν, Z, hZ)` and the status-(c) OPEN scalar root bound
@@ -78,14 +135,14 @@ def cellTableV2_13_32Of {C : Type} [Fintype C]
     (Z : Fin 13 → C → ℚ) (hZ : ∀ j c, 0 ≤ Z j c)
     (hscalar : ScalarRootBound 1 ν Z L13_32) :
     Reentry.CellTableCV2 1 12 :=
-  cellTableV2Ge9OfReceipt 1 12 scalar0_13_32 (receipt0_13_32 : Receipt 13 V13_32 (offersOf 13 32 rad13_32 quota13_32 sharedEBank) G13_32) ν Z hZ hscalar
+  cellTableV2Ge9OfReceipt 1 12 scalar0_13_32 r0 ν Z hZ hscalar
 
 /-- Concrete `Reentry.CellTableCV2 1 12` for Product cell `(13, 32)`,
     taking status-(c) OPEN `hscalar : ScalarRootBound 1 (νCell 1) (ZCell 1) L13_32`. -/
 def cellTableV2_13_32
     (hscalar : ScalarRootBound 1 (νCell 1) (ZCell 1) L13_32) :
     Reentry.CellTableCV2 1 12 :=
-  cellTableV2Ge9FromReceipt 1 12 scalar0_13_32 (receipt0_13_32 : Receipt 13 V13_32 (offersOf 13 32 rad13_32 quota13_32 sharedEBank) G13_32) hscalar
+  cellTableV2Ge9FromReceipt 1 12 scalar0_13_32 r0 hscalar
 
 /-- Projected `Reentry.CellTableC 1 12` with `Cst := CstPhysV2 1 13 Oe13_32`. -/
 def cellTable13_32
@@ -93,12 +150,5 @@ def cellTable13_32
     Reentry.CellTableC 1 12 :=
   (cellTableV2_13_32 hscalar).toC
 
-#print axioms step_ok_all
-#print axioms roundOffers_Oe13_32
-#print axioms hOe13_32
-#print axioms receipt13_32
-#print axioms cellTableV2_13_32Of
-#print axioms cellTableV2_13_32
-#print axioms cellTable13_32
 end
 end Uniform2754.ChainDetailed.Product.Cell13_32

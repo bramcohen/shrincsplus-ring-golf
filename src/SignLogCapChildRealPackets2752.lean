@@ -11,7 +11,6 @@ open Uniform2752.GiveUp.LogRows.Orders (lowBits lowBits_val wire wire_injective)
 open Alias29.Shortage (Ans)
 open scoped Classical
 noncomputable section
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1800000
 variable {h : Height} {g : Hash} {t : MachineState} {i j k : Nat}

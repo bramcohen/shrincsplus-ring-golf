@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierRingPairStart
 
 /-! The binary HASH input. The right child begins at bit 254 and
@@ -12,7 +13,12 @@ set_option autoImplicit false
 set_option maxRecDepth 15000
 set_option maxHeartbeats 750000
 
-shrincs_block sendPair := symRun {} (part 77 22) (pc 77) 22
+abbrev sendPair.res : Result :=
+  let e0 := (bR (eR .x14) (eC 1))
+  let e1 := (bL (eR .x15) (eC 63))
+  let e2 := (bO e0 e1)
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1 }, [((mA .x10 56), e2), ((mA .x10 48), (bO (bR (eR .x13) (eC 1)) (bL (eR .x14) (eC 63)))), ((mA .x10 40), (bO (bO (bR (eR .x17) (eC 2)) (bL (eR .x18) (eC 62))) (bL (eR .x13) (eC 63)))), ((mA .x10 32), (bO (bR (eR .x16) (eC 2)) (bL (eR .x17) (eC 62)))), ((mA .x10 24), (bL (eR .x16) (eC 62))), ((mA .x10 8), (eR .x7))], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8, .valid (mA .x10 24) 8, .valid (mA .x10 8) 8]⟩, (eC 0x1ae8), .ecall, 21, 21⟩
+theorem sendPair : (symRun {} (part 77 22) (pc 77) 22) = some sendPair.res := by rfl
 
 def words (header stamp : Word) (left right : Label) : Nat → Word
   | 0 => header

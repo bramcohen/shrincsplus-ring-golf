@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierPathRows
 
 /-! The verifier's tree prefix restores the cursor saved by draw,
@@ -11,9 +12,18 @@ set_option maxRecDepth 12000
 set_option maxHeartbeats 1400000
 
 def part (i n : ℕ) := (tree.drop i).take n
-shrincs_block pick := symRun {} (part 0 8) 11008 8
-shrincs_block adjust := symRun {} (part 8 3) 11040 3
-shrincs_block load := symRun {} (part 11 3) 11052 3
+abbrev pick.res : Result :=
+  let e0 := (bA (eR .x4) (eC 64))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r5 := (eC 0x1000), r6 := (.ld (eC 0x1140)), r7 := (.ld (eC 0x1148)), r8 := e1, r22 := (eR .x26), r24 := (.ld (eC 0x1130)), r28 := (eC 0) }, [], [.valid (mA .x4 64) 8]⟩, (.ite .ltu (eR .x26) e1 (eC 0x2b2c) (eC 0x2b20)), .branch, 8, 8⟩
+theorem pick : (symRun {} (part 0 8) 11008 8) = some pick.res := by rfl
+abbrev adjust.res : Result :=
+  let e0 := (bR (eR .x8) (eC 1))
+  ⟨⟨{ RegFile.init with r8 := e0, r22 := (bS (eR .x26) e0), r28 := (eC 1) }, [], []⟩, (eC 0x2b2c), .fuel, 3, 3⟩
+theorem adjust : (symRun {} (part 8 3) 11040 3) = some adjust.res := by rfl
+abbrev load.res : Result :=
+  ⟨⟨{ RegFile.init with r25 := (.ld (bA (eR .x4) (eC 88))), r26 := (bA (bL (eR .x23) (eC 12)) (eC 0x200)) }, [], [.valid (mA .x4 88) 8]⟩, (eC 0x2b38), .fuel, 3, 3⟩
+theorem load : (symRun {} (part 11 3) 11052 3) = some load.res := by rfl
 
 private theorem pickAt : CodeAt image 11008 (part 0 8) :=
   CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl

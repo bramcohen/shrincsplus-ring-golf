@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierParentReduce
 
 /-! Store the reduced parent as the current node and test the updated
@@ -17,7 +18,10 @@ theorem Site.finishAt {pc : Word} (h : Site pc) : CodeAt image (pc + 416) finish
   rcases h with rfl | rfl
   all_goals exact CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl
 
-shrincs_block update := symRun {} finish 4096 4
+abbrev update.res : Result :=
+  let e0 := (bA (eR .x28) (eC 1))
+  ⟨⟨{ RegFile.init with r20 := (eR .x10), r21 := (eR .x11), r28 := e0 }, [], []⟩, (.ite .ltu e0 (eR .x25) (eC 0xe60) (eC 0x1010)), .branch, 4, 4⟩
+theorem update : (symRun {} finish 4096 4) = some update.res := by rfl
 
 def changed : List Reg := [.x20,.x21,.x28] ++ scratch
 

@@ -89,4 +89,9 @@ theorem refused (h : Hash) (pc : s.pc = (parent l).pc 22)
     (by change u.getMem 0xb2000 = _; rw [MachineState.getMem,f.mem]; exact ra)
   exact ⟨t,p.trans r,c.trans d,back,flag,sp.trans f.state,mem.trans f.mem⟩
 
+#print axioms suffix_old
+#print axioms suffix_new
+#print axioms tail_run
+#print axioms restored
+#print axioms refused
 end Alias29.U2752.SignerLog.Scan.Offers

@@ -7,7 +7,6 @@ open SignerLog.Scan (Both FailureAt')
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.Loop (History)
 open Uniform2754.Calls.Digest (Stage)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1500000
 
@@ -44,6 +43,4 @@ theorem failure {entry tree s : MachineState} {h : Hash} {mark : Mark}
     (Nat.succ_le_succ order) (congrArg Nat.succ len) ok data
   exact (FixedSegment.steps run (a.finish w h)).weaken le_rfl (by omega)
 
-#print axioms StableWord.safe
-#print axioms failure
 end Alias29.U2752.LogCap

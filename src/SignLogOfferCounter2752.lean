@@ -116,4 +116,7 @@ theorem countScreen (l : Layer) (pc : entry.pc = entryPC l) :
     have len := size_le l
     rw [here,cur.acc,nat_word (by omega)]
 
+#print axioms step
+#print axioms walk
+#print axioms countScreen
 end Alias29.U2752.SignerLog.Scan.OfferPath

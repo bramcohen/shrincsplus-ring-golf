@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignPathDispatch
 
 /-! The instructions following each reveal either clear the pad
@@ -34,9 +35,15 @@ def Next (l : Layer) (s t : MachineState) :=
 def args1 : List (BitVec 32) := [0x02013423,0x81013583,0x0135d593]
 def args0 : List (BitVec 32) := [0x02013423,0x81013583,0x0095d593]
 
-shrincs_block next1 := symRun {} args1 0x1e00 3
-shrincs_block next0 := symRun {} args0 0x1f64 3
-shrincs_block toRing := symRun {} [0x1210406f] 0x20ac 1
+abbrev next1.res : Result :=
+  ⟨⟨{ RegFile.init with r11 := (bR (.ld (bA (eR .x2) (eC 0xfffffffffffff810))) (eC 19)) }, [((mA .x2 40), (eC 0))], [.valid (mA .x2 0xfffffffffffff810) 8, .valid (mA .x2 40) 8]⟩, (eC 0x1e0c), .fuel, 3, 3⟩
+theorem next1 : (symRun {} args1 0x1e00 3) = some next1.res := by rfl
+abbrev next0.res : Result :=
+  ⟨⟨{ RegFile.init with r11 := (bR (.ld (bA (eR .x2) (eC 0xfffffffffffff810))) (eC 9)) }, [((mA .x2 40), (eC 0))], [.valid (mA .x2 0xfffffffffffff810) 8, .valid (mA .x2 40) 8]⟩, (eC 0x1f70), .fuel, 3, 3⟩
+theorem next0 : (symRun {} args0 0x1f64 3) = some next0.res := by rfl
+abbrev toRing.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0x69cc#64), .jump, 1, 1⟩
+theorem toRing : (symRun {} [0x1210406f] 0x20ac 1) = some toRing.res := by rfl
 
 theorem advance (pc : s.pc = afterReveal l) (base : s.getReg .x2 = 0x18d0) :
     ∃ t, Steps image s (advanceCost l) (advanceCost l) t ∧ Next l s t ∧

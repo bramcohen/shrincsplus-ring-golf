@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import CoverageWords
 import Alias29StartBase
 
@@ -53,9 +54,23 @@ def finish : List (BitVec 32) := [0x00667633, 0x00664633, 0x00163613]
 /-- BNE x7,x0,-44 at index 15. RET at index 19. -/
 def code := setup ++ body ++ [0xfc039ae3] ++ finish ++ [0x00008067]
 
-shrincs_block initRun := symRun {} setup 0x1000#64 5
-shrincs_block digitRun := symRun {} body 0x1000#64 12
-shrincs_block outRun := symRun {} finish 0x1000#64 4
+abbrev initRun.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (.ld (eR .x10)), r6 := (.ld (bA (eR .x10) (eC 8))), r7 := (eC 9), r12 := (eC 0) }, [], [.valid (mA .x10 8) 8, .valid (mA .x10 0) 8]⟩, (eC 0x1010), .endOfCode, 4, 4⟩
+theorem initRun : (symRun {} setup 0x1000#64 5) = some initRun.res := by rfl
+abbrev digitRun.res : Result :=
+  let e0 := (bA (eR .x10) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.ld (eR .x11))
+  let e3 := (bA e2 (eC 0xfffffffffffffff6))
+  let e4 := (.bin .sra e3 (eC 63))
+  let e5 := (bN e3 e4)
+  let e6 := (bM e5 (eR .x5))
+  let e7 := (bA e1 e6)
+  ⟨⟨{ RegFile.init with r7 := (bA (eR .x7) (eC 0xffffffffffffffff)), r10 := (bA (eR .x10) (eC 8)), r11 := (bA (eR .x11) (eC 8)), r12 := (bO (eR .x12) e7), r13 := e7, r14 := e1, r15 := e4 }, [], [.valid (mA .x10 16) 8, .valid (mA .x11 0) 8]⟩, (eC 0x102c), .endOfCode, 11, 14⟩
+theorem digitRun : (symRun {} body 0x1000#64 12) = some digitRun.res := by rfl
+abbrev outRun.res : Result :=
+  ⟨⟨{ RegFile.init with r12 := (.bin .sltu (bX (bN (eR .x12) (eR .x6)) (eR .x6)) (eC 1)) }, [], []⟩, (eC 0x100c), .endOfCode, 3, 3⟩
+theorem outRun : (symRun {} finish 0x1000#64 4) = some outRun.res := by rfl
 
 theorem counts : initRun.res.steps = 4 ∧ initRun.res.cycles = 4 ∧
     digitRun.res.steps = 11 ∧ digitRun.res.cycles = 14 ∧

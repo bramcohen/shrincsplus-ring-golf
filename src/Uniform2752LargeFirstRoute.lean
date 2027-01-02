@@ -27,7 +27,7 @@ theorem assignments_ge {q : ℕ} {xs : List Arc} {ys : List Marker}
 
 def markerPrice {q : ℕ} (f : FrameOf) (p : Tapes (Fin q)) (t : ℕ)
     (xs : List Arc) (ys : List Marker) : ℚ :=
-  assignments xs ys (fun i l => f.marker p t (age xs ys i) (coordX xs ys i) l)
+  assignments xs ys (fun i l => f.marker p t (pickAge xs ys i) (coordX xs ys i) l)
 
 def routePrice {q : ℕ} (f : FrameOf) (p : Tapes (Fin q)) (t : ℕ)
     (xs : List Arc) (n c : ℕ) : ℚ :=

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import HT3FrameInstall2752
 
 /-! Initialize all 823 frame records in heap order, then install the
@@ -6,14 +7,22 @@ namespace Alias29.U2752.HT3.Frames
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-set_option autoImplicit false
 set_option maxRecDepth 7000
 set_option maxHeartbeats 1200000
 
-shrincs_block beginHeap := symRun {} (part 0 7) (pc 0) 7
-shrincs_block checkDepth := symRun {} (part 7 2) (pc 7) 2
-shrincs_block newDepth := symRun {} (part 9 2) (pc 9) 2
-shrincs_block seek := symRun {} (part 122 6) (pc 122) 6
+abbrev beginHeap.res : Result :=
+  ⟨⟨{ RegFile.init with r4 := (eC 0x92040), r6 := (eC 0x92040), r8 := (eC 1), r9 := (eC 0xc0000), r13 := (eC 1), r14 := (eC 8) }, [], []⟩, (eC 0x101c), .fuel, 7, 7⟩
+theorem beginHeap : (symRun {} (part 0 7) (pc 0) 7) = some beginHeap.res := by rfl
+abbrev checkDepth.res : Result :=
+  let e0 := (bL (eR .x13) (eC 1))
+  ⟨⟨{ RegFile.init with r15 := e0 }, [], []⟩, (.ite .ne (eR .x8) e0 (eC 0x102c) (eC 0x1024)), .branch, 2, 2⟩
+theorem checkDepth : (symRun {} (part 7 2) (pc 7) 2) = some checkDepth.res := by rfl
+abbrev newDepth.res : Result :=
+  ⟨⟨{ RegFile.init with r13 := (eR .x15), r14 := (bA (eR .x14) (eC 0xffffffffffffffff)) }, [], []⟩, (eC 0x102c), .fuel, 2, 2⟩
+theorem newDepth : (symRun {} (part 9 2) (pc 9) 2) = some newDepth.res := by rfl
+abbrev seek.res : Result :=
+  ⟨⟨{ RegFile.init with r4 := (eR .x6), r7 := (eC 0), r26 := (eC 0), r27 := (eC 131), r28 := (eC 0x9edc0) }, [], []⟩, (eC 0x1200), .fuel, 6, 6⟩
+theorem seek : (symRun {} (part 122 6) (pc 122) 6) = some seek.res := by rfl
 
 def origin (j : Nat) := w (2 ^ Nat.log2 j)
 def level (j : Nat) := 8#64 - w (Nat.log2 j)

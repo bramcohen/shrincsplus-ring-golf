@@ -16,7 +16,6 @@ open Uniform2752 Uniform2752.GiveUp
 open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
 open SignerLog.Scan (Both)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1400000
 attribute [local irreducible] SaltWire.index SaltWire.hide
@@ -30,7 +29,7 @@ structure Carry (entry tree : MachineState) (h : Hash) (mark : Mark) (s : Machin
   high : ∀ x : Word, 0xff6000 ≤ x.toNat → s.getMem x = entry.getMem x
   seed : ∀ x : Word, x = 16 ∨ x = 24 → s.getMem x = entry.getMem x
   counts : allCounts (Bitmap.mem s)
-  stored : StoredRoot s mark
+  stored : StoredRoot tree s mark
   pads : PadZero s
 
 structure ScanAt (entry tree : MachineState) (h : Hash) (mark : Mark) (fs : History Place)
@@ -116,8 +115,4 @@ theorem StableWord.away {x : Word} (hx : StableWord x) :
   · decide
   · have := pack.bounds; omega
 
-#print axioms Ready.active
-#print axioms Pay.active
-#print axioms Carry.transfer
-#print axioms StableWord.away
 end Alias29.U2752.LogCap

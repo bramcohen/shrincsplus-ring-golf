@@ -216,6 +216,7 @@ namespace Alias29.Images.FieldTree.Sr
 
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open Alias29.Images.Dp
 open ShrincsGolfCandidate.S2795.Machine.Base
 
@@ -258,32 +259,109 @@ set_option maxRecDepth 8000
 
 abbrev ss (i n : Nat) : List (BitVec 32) := (CODE_sort.drop i).take n
 
-shrincs_block bA := symRun {} (ss 0 2) 0x1000#64 9
-shrincs_block bB := symRun {} (ss 2 2) 0x1000#64 2
-shrincs_block bF := symRun {} (ss 4 4) 0x1000#64 9
-shrincs_block bG := symRun {} (ss 8 1) 0x1000#64 1
-shrincs_block bP := symRun {} (ss 9 1) 0x1000#64 9
-shrincs_block bP2 := symRun {} (ss 10 1) 0x1000#64 1
-shrincs_block bR1 := symRun {} (ss 11 2) 0x1000#64 9
-shrincs_block bR2 := symRun {} (ss 13 1) 0x1000#64 1
-shrincs_block bR3 := symRun {} (ss 14 2) 0x1000#64 9
-shrincs_block bR4 := symRun {} (ss 16 1) 0x1000#64 1
-shrincs_block bR5 := symRun {} (ss 17 7) 0x1000#64 7
-shrincs_block bS1 := symRun {} (ss 24 3) 0x1000#64 9
-shrincs_block bS2 := symRun {} (ss 27 1) 0x1000#64 9
-shrincs_block bS3 := symRun {} (ss 28 3) 0x1000#64 9
-shrincs_block bS4 := symRun {} (ss 31 1) 0x1000#64 9
-shrincs_block bS5 := symRun {} (ss 32 3) 0x1000#64 9
-shrincs_block bL := symRun {} (ss 35 3) 0x1000#64 3
-shrincs_block bQ := symRun {} (ss 40 2) 0x1000#64 9
-shrincs_block bRt := symRun {} (ss 38 4) 0x1000#64 9
-shrincs_block bE := symRun {} (ss 42 1) 0x1000#64 9
-shrincs_block bW := symRun {} (ss 43 5) 0x1000#64 5
-shrincs_block bT0 := symRun {} (ss 48 5) 0x1000#64 5
-shrincs_block bT1 := symRun {} (ss 53 1) 0x1000#64 9
-shrincs_block bT2 := symRun {} (ss 54 6) 0x1000#64 9
-shrincs_block bT3 := symRun {} (ss 60 3) 0x1000#64 9
-shrincs_block bT4 := symRun { noAlias := true } (ss 63 8) 0x1000#64 8
+abbrev bA.res : Result :=
+  let e0 := (zL (zR .x25) (zC 3))
+  ⟨⟨{ RegFile.init with r12 := e0 }, [], []⟩, (.ite .eq e0 (zC 0) (zC 0x111c) (zC 0x1008)), .branch, 2, 2⟩
+theorem bA : (symRun {} (ss 0 2) 0x1000#64 9) = some bA.res := by rfl
+abbrev bB.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (zR .x10), r6 := (zA (zR .x10) (zR .x12)) }, [], []⟩, (zC 0x1008), .fuel, 2, 2⟩
+theorem bB : (symRun {} (ss 2 2) 0x1000#64 2) = some bB.res := by rfl
+abbrev bF.res : Result :=
+  let e0 := (zA (zR .x5) (zC 8))
+  ⟨⟨{ RegFile.init with r5 := e0, r13 := (zA (zR .x13) (zC 24)) }, [((zM .x5 0), (zR .x13))], [zV .x5 0]⟩, (.ite .ltu e0 (zR .x6) (zC 0x1000) (zC 0x1010)), .branch, 4, 4⟩
+theorem bF : (symRun {} (ss 4 4) 0x1000#64 9) = some bF.res := by rfl
+abbrev bG.res : Result :=
+  ⟨⟨{ RegFile.init with r14 := (zC 8) }, [], []⟩, (zC 0x1004), .fuel, 1, 1⟩
+theorem bG : (symRun {} (ss 8 1) 0x1000#64 1) = some bG.res := by rfl
+abbrev bP.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .geu (zR .x14) (zR .x12) (zC 0x109c) (zC 0x1004)), .branch, 1, 1⟩
+theorem bP : (symRun {} (ss 9 1) 0x1000#64 9) = some bP.res := by rfl
+abbrev bP2.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (zC 0) }, [], []⟩, (zC 0x1004), .fuel, 1, 1⟩
+theorem bP2 : (symRun {} (ss 10 1) 0x1000#64 1) = some bP2.res := by rfl
+abbrev bR1.res : Result :=
+  let e0 := (zA (zR .x5) (zR .x14))
+  ⟨⟨{ RegFile.init with r15 := e0 }, [], []⟩, (.ite .ltu e0 (zR .x12) (zC 0x100c) (zC 0x1008)), .branch, 2, 2⟩
+theorem bR1 : (symRun {} (ss 11 2) 0x1000#64 9) = some bR1.res := by rfl
+abbrev bR2.res : Result :=
+  ⟨⟨{ RegFile.init with r15 := (zR .x12) }, [], []⟩, (zC 0x1004), .fuel, 1, 1⟩
+theorem bR2 : (symRun {} (ss 13 1) 0x1000#64 1) = some bR2.res := by rfl
+abbrev bR3.res : Result :=
+  let e0 := (zA (zR .x15) (zR .x14))
+  ⟨⟨{ RegFile.init with r16 := e0 }, [], []⟩, (.ite .ltu e0 (zR .x12) (zC 0x100c) (zC 0x1008)), .branch, 2, 2⟩
+theorem bR3 : (symRun {} (ss 14 2) 0x1000#64 9) = some bR3.res := by rfl
+abbrev bR4.res : Result :=
+  ⟨⟨{ RegFile.init with r16 := (zR .x12) }, [], []⟩, (zC 0x1004), .fuel, 1, 1⟩
+theorem bR4 : (symRun {} (ss 16 1) 0x1000#64 1) = some bR4.res := by rfl
+abbrev bR5.res : Result :=
+  let e0 := (zA (zR .x10) (zR .x15))
+  ⟨⟨{ RegFile.init with r5 := (zR .x16), r6 := (zA (zR .x10) (zR .x5)), r7 := e0, r13 := (zA (zR .x11) (zR .x16)), r15 := e0, r16 := (zA (zR .x10) (zR .x16)), r28 := (zA (zR .x11) (zR .x5)) }, [], []⟩, (zC 0x101c), .fuel, 7, 7⟩
+theorem bR5 : (symRun {} (ss 17 7) 0x1000#64 7) = some bR5.res := by rfl
+abbrev bS1.res : Result :=
+  ⟨⟨{ RegFile.init with r29 := (.ld (zR .x6)), r30 := (.ld (zR .x7)) }, [], [zV .x7 0, zV .x6 0]⟩, (.ite .geu (zR .x6) (zR .x15) (zC 0x1038) (zC 0x100c)), .branch, 3, 3⟩
+theorem bS1 : (symRun {} (ss 24 3) 0x1000#64 9) = some bS1.res := by rfl
+abbrev bS2.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .geu (zR .x7) (zR .x16) (zC 0x1020) (zC 0x1004)), .branch, 1, 1⟩
+theorem bS2 : (symRun {} (ss 27 1) 0x1000#64 9) = some bS2.res := by rfl
+abbrev bS3.res : Result :=
+  let e0 := (.ld (zR .x29))
+  let e1 := (.ld (zR .x30))
+  ⟨⟨{ RegFile.init with r17 := e0, r31 := e1 }, [], [zV .x30 0, zV .x29 0]⟩, (.ite .ltu e0 e1 (zC 0x101c) (zC 0x100c)), .branch, 3, 3⟩
+theorem bS3 : (symRun {} (ss 28 3) 0x1000#64 9) = some bS3.res := by rfl
+abbrev bS4.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (zR .x17) (zR .x31) (zC 0x101c) (zC 0x1004)), .branch, 1, 1⟩
+theorem bS4 : (symRun {} (ss 31 1) 0x1000#64 9) = some bS4.res := by rfl
+abbrev bS5.res : Result :=
+  let e0 := (zA (zR .x29) (zC 8))
+  let e1 := (.ld e0)
+  let e2 := (zA (zR .x30) (zC 8))
+  let e3 := (.ld e2)
+  ⟨⟨{ RegFile.init with r17 := e1, r31 := e3 }, [], [zV .x30 8, zV .x29 8]⟩, (.ite .ltu e3 e1 (zC 0x1018) (zC 0x100c)), .branch, 3, 3⟩
+theorem bS5 : (symRun {} (ss 32 3) 0x1000#64 9) = some bS5.res := by rfl
+abbrev bL.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (zA (zR .x6) (zC 8)) }, [((zM .x28 0), (zR .x29))], [zV .x28 0]⟩, (zC 0x1014), .jump, 3, 3⟩
+theorem bL : (symRun {} (ss 35 3) 0x1000#64 3) = some bL.res := by rfl
+abbrev bQ.res : Result :=
+  let e0 := (zA (zR .x28) (zC 8))
+  ⟨⟨{ RegFile.init with r28 := e0 }, [], []⟩, (.ite .ltu e0 (zR .x13) (zC 0xfc0) (zC 0x1008)), .branch, 2, 2⟩
+theorem bQ : (symRun {} (ss 40 2) 0x1000#64 9) = some bQ.res := by rfl
+abbrev bRt.res : Result :=
+  let e0 := (zA (zR .x28) (zC 8))
+  ⟨⟨{ RegFile.init with r7 := (zA (zR .x7) (zC 8)), r28 := e0 }, [((zM .x28 0), (zR .x30))], [zV .x28 0]⟩, (.ite .ltu e0 (zR .x13) (zC 0xfc8) (zC 0x1010)), .branch, 4, 4⟩
+theorem bRt : (symRun {} (ss 38 4) 0x1000#64 9) = some bRt.res := by rfl
+abbrev bE.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ltu (zR .x5) (zR .x12) (zC 0xf84) (zC 0x1004)), .branch, 1, 1⟩
+theorem bE : (symRun {} (ss 42 1) 0x1000#64 9) = some bE.res := by rfl
+abbrev bW.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (zR .x10), r10 := (zR .x11), r11 := (zR .x10), r14 := (zL (zR .x14) (zC 1)) }, [], []⟩, (zC 0xf78), .jump, 5, 5⟩
+theorem bW : (symRun {} (ss 43 5) 0x1000#64 5) = some bW.res := by rfl
+abbrev bT0.res : Result :=
+  ⟨⟨{ RegFile.init with r12 := (zA (zA (zR .x10) (zR .x12)) (zC 0xfffffffffffffff8)), r17 := (zC 0), r31 := (zC 0x1000000000000) }, [], []⟩, (zC 0x1014), .fuel, 5, 5⟩
+theorem bT0 : (symRun {} (ss 48 5) 0x1000#64 5) = some bT0.res := by rfl
+abbrev bT1.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .geu (zR .x10) (zR .x12) (zC 0x1048) (zC 0x1004)), .branch, 1, 1⟩
+theorem bT1 : (symRun {} (ss 53 1) 0x1000#64 9) = some bT1.res := by rfl
+abbrev bT2.res : Result :=
+  let e0 := (.ld (zR .x10))
+  let e1 := (.ld e0)
+  let e2 := (zA (zR .x10) (zC 8))
+  let e3 := (.ld e2)
+  let e4 := (.ld e3)
+  ⟨⟨{ RegFile.init with r5 := e1, r6 := e4, r10 := e2, r29 := e0, r30 := e3 }, [], [.valid ⟨(some e3), 0#64⟩ 8, .valid ⟨(some e0), 0#64⟩ 8, zV .x10 8, zV .x10 0]⟩, (.ite .ne e1 e4 (zC 0xffc) (zC 0x1018)), .branch, 6, 6⟩
+theorem bT2 : (symRun {} (ss 54 6) 0x1000#64 9) = some bT2.res := by rfl
+abbrev bT3.res : Result :=
+  let e0 := (zA (zR .x29) (zC 8))
+  let e1 := (.ld e0)
+  let e2 := (zA (zR .x30) (zC 8))
+  let e3 := (.ld e2)
+  ⟨⟨{ RegFile.init with r5 := e1, r6 := e3 }, [], [zV .x30 8, zV .x29 8]⟩, (.ite .ne e1 e3 (zC 0xfe4) (zC 0x100c)), .branch, 3, 3⟩
+theorem bT3 : (symRun {} (ss 60 3) 0x1000#64 9) = some bT3.res := by rfl
+abbrev bT4.res : Result :=
+  let e0 := (zA (zR .x30) (zC 16))
+  let e1 := (.ld e0)
+  let e2 := (zO e1 (zR .x31))
+  ⟨⟨{ RegFile.init with r5 := e2, r17 := (zC 1) }, [((zM .x30 16), e2), ((zM .x29 16), (zO (.ld (zA (zR .x29) (zC 16))) (zR .x31)))], [.ne (zM .x30 16) (zM .x29 16), zV .x30 16, zV .x29 16]⟩, (zC 0xfd8), .jump, 8, 8⟩
+theorem bT4 : (symRun { noAlias := true } (ss 63 8) 0x1000#64 8) = some bT4.res := by rfl
 
 variable {image : Image} {b : Word}
 
@@ -312,7 +390,6 @@ theorem cU (x y : Word) : x.ult y = true ↔ x.toNat < y.toNat := by simp [BitVe
 theorem cV (x y : Word) : (!x.ult y) = true ↔ ¬ x.toNat < y.toNat := by simp [BitVec.ult]
 theorem cE (x y : Word) : (x == y) = true ↔ x = y := by simp
 theorem cN (x y : Word) : (x != y) = true ↔ ¬ x = y := by simp
-macro "sr_c" : tactic => `(tactic| first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)
 
 theorem sA (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 0) :
     ∃ t, Stp image b 2 (if s.getReg .x25 <<< 3 = 0#64 then 71 else 2) [.x12] s t ∧
@@ -320,7 +397,7 @@ theorem sA (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bA rfl (CodeAt.sub hc 0 2 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bA.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bA.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sB (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 2) :
     ∃ t, Stp image b 2 4 [.x5, .x6] s t ∧
@@ -338,7 +415,7 @@ theorem sF (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b
       ∀ a, t.getMem a = if a = s.getReg .x5 then s.getReg .x13 else s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bF rfl (CodeAt.sub hc 4 4 (by decide)) s hpc (by simp only [Result.obligs, bF.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact h), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), (rfl), fun a => by simp only [SymState.toState_getMem, bF.res, memEval, Addr.eval, E.eval, BitVec.add_zero]⟩
-  rw [SymState.toState_pc]; dsimp only [bF.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bF.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sG (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 8) :
     ∃ t, Stp image b 1 9 [.x14] s t ∧
@@ -353,7 +430,7 @@ theorem sP (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bP rfl (CodeAt.sub hc 9 1 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bP.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bP.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sP2 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 10) :
     ∃ t, Stp image b 1 11 [.x5] s t ∧
@@ -369,7 +446,7 @@ theorem sR1 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad 
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bR1 rfl (CodeAt.sub hc 11 2 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bR1.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bR1.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sR2 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 13) :
     ∃ t, Stp image b 1 14 [.x15] s t ∧
@@ -385,7 +462,7 @@ theorem sR3 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad 
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bR3 rfl (CodeAt.sub hc 14 2 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bR3.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bR3.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sR4 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 16) :
     ∃ t, Stp image b 1 17 [.x16] s t ∧
@@ -416,14 +493,14 @@ theorem sS1 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad 
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bS1 rfl (CodeAt.sub hc 24 3 (by decide)) s hpc (by simp only [Result.obligs, bS1.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact ⟨h2, h1⟩), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bS1.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bS1.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sS2 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 27) :
     ∃ t, Stp image b 1 (if (s.getReg .x7).toNat < (s.getReg .x16).toNat then 28 else 35) [] s t ∧
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bS2 rfl (CodeAt.sub hc 27 1 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bS2.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bS2.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sS3 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 28) (h1 : Ok (s.getReg .x29)) (h2 : Ok (s.getReg .x30)) :
     ∃ t, Stp image b 3 (if (s.getMem (s.getReg .x29)).toNat < (s.getMem (s.getReg .x30)).toNat then 35 else 31) [.x17, .x31] s t ∧
@@ -432,21 +509,21 @@ theorem sS3 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad 
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bS3 rfl (CodeAt.sub hc 28 3 (by decide)) s hpc (by simp only [Result.obligs, bS3.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact ⟨h2, h1⟩), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bS3.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bS3.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sS4 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 31) :
     ∃ t, Stp image b 1 (if s.getReg .x17 = s.getReg .x31 then 32 else 38) [] s t ∧
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bS4 rfl (CodeAt.sub hc 31 1 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bS4.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bS4.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sS5 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 32) (h1 : Ok (s.getReg .x29 + 8#64)) (h2 : Ok (s.getReg .x30 + 8#64)) :
     ∃ t, Stp image b 3 (if (s.getMem (s.getReg .x30 + 8#64)).toNat < (s.getMem (s.getReg .x29 + 8#64)).toNat then 38 else 35) [.x17, .x31] s t ∧
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bS5 rfl (CodeAt.sub hc 32 3 (by decide)) s hpc (by simp only [Result.obligs, bS5.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact ⟨h2, h1⟩), ?_, SymState.regsPreserved rfl s _⟩,
     SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bS5.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bS5.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sL (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 35) (h : Ok (s.getReg .x28)) :
     ∃ t, Stp image b 3 40 [.x6] s t ∧
@@ -463,21 +540,21 @@ theorem sRt (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad 
       ∀ a, t.getMem a = if a = s.getReg .x28 then s.getReg .x30 else s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bRt rfl (CodeAt.sub hc 38 4 (by decide)) s hpc (by simp only [Result.obligs, bRt.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact h), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), (rfl), fun a => by simp only [SymState.toState_getMem, bRt.res, memEval, Addr.eval, E.eval, BitVec.add_zero]⟩
-  rw [SymState.toState_pc]; dsimp only [bRt.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bRt.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sQ (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 40) :
     ∃ t, Stp image b 2 (if (s.getReg .x28 + 8#64).toNat < (s.getReg .x13).toNat then 24 else 42) [.x28] s t ∧
       t.getReg .x28 = s.getReg .x28 + 8#64 ∧ ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bQ rfl (CodeAt.sub hc 40 2 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bQ.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bQ.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sE (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 42) :
     ∃ t, Stp image b 1 (if (s.getReg .x5).toNat < (s.getReg .x12).toNat then 11 else 43) [] s t ∧
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bE rfl (CodeAt.sub hc 42 1 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bE.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bE.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sW (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 43) :
     ∃ t, Stp image b 5 9 [.x5, .x10, .x11, .x14] s t ∧
@@ -504,7 +581,7 @@ theorem sT1 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad 
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bT1 rfl (CodeAt.sub hc 53 1 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bT1.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bT1.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sT2 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 54)
     (h1 : Ok (s.getReg .x10)) (h2 : Ok (s.getReg .x10 + 8#64)) (h3 : Ok (s.getMem (s.getReg .x10))) (h4 : Ok (s.getMem (s.getReg .x10 + 8#64))) :
@@ -515,14 +592,14 @@ theorem sT2 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad 
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bT2 rfl (CodeAt.sub hc 54 6 (by decide)) s hpc (by simp only [Result.obligs, bT2.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact ⟨h4, h3, h2, h1⟩), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), (rfl), (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bT2.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bT2.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sT3 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 60) (h1 : Ok (s.getReg .x29 + 8#64)) (h2 : Ok (s.getReg .x30 + 8#64)) :
     ∃ t, Stp image b 3 (if s.getMem (s.getReg .x29 + 8#64) = s.getMem (s.getReg .x30 + 8#64) then 63 else 53) [.x5, .x6] s t ∧
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc bT3 rfl (CodeAt.sub hc 60 3 (by decide)) s hpc (by simp only [Result.obligs, bT3.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact ⟨h2, h1⟩), ?_, SymState.regsPreserved rfl s _⟩,
     SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bT3.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [bT3.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sT4 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 63)
     (h1 : Ok (s.getReg .x29 + 16#64)) (h2 : Ok (s.getReg .x30 + 16#64)) (hn : s.getReg .x30 + 16#64 ≠ s.getReg .x29 + 16#64) :

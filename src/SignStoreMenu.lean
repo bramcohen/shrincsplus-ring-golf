@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignStoreBounds
 
 /-! The complete menu clear, from the setup after the row copy to
@@ -13,9 +14,16 @@ set_option maxHeartbeats 1800000
 def setupCode : List (BitVec 32) := [0x00080337, 0x00dd1393, 0x007303b3]
 def loopCode : List (BitVec 32) := [0x02033c23, 0x04030313, 0xfe736ce3]
 def endCode : List (BitVec 32) := [0x3c00006f]
-shrincs_block setup := symRun {} setupCode 0x6d8c#64 3
-shrincs_block turn := symRun {} loopCode 0x6d98#64 3
-shrincs_block finish := symRun {} endCode 0x6da4#64 1
+abbrev setup.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (eC 0x80000), r7 := (bA (bL (eR .x26) (eC 13)) (eC 0x80000)) }, [], []⟩, (eC 0x6d98), .fuel, 3, 3⟩
+theorem setup : (symRun {} setupCode 0x6d8c#64 3) = some setup.res := by rfl
+abbrev turn.res : Result :=
+  let e0 := (bA (eR .x6) (eC 64))
+  ⟨⟨{ RegFile.init with r6 := e0 }, [((mA .x6 56), (eC 0))], [.valid (mA .x6 56) 8]⟩, (.ite .ltu e0 (eR .x7) (eC 0x6d98) (eC 0x6da4)), .branch, 3, 3⟩
+theorem turn : (symRun {} loopCode 0x6d98#64 3) = some turn.res := by rfl
+abbrev finish.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0x7164#64), .jump, 1, 1⟩
+theorem finish : (symRun {} endCode 0x6da4#64 1) = some finish.res := by rfl
 
 private theorem code_at : CodeAt image 0x6d8c (setupCode ++ loopCode ++ endCode) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

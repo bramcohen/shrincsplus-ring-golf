@@ -1,3 +1,5 @@
+import Lean.ToExpr
+import ImageStreamCodec2752
 import Uniform2752InteriorBandSieveMinimal
 
 /-!
@@ -147,5 +149,32 @@ theorem minimal_of_table {m g a1 z1 e B : Nat} {T : List (Nat × Nat)} (hg : g <
   unfold count
   rw [if_pos ⟨hg, he⟩, hP]
   exact extract _ B T hT
+
+namespace FastLit
+open Lean
+scoped instance (priority := high) natToExpr : ToExpr Nat where
+  toTypeExpr := .const ``Nat []
+  toExpr n := mkRawNatLit n
+end FastLit
+
+def unpackMinimalAll (metaBytes valBytes : Array Nat) : List (List (Nat × Nat)) := Id.run do
+  let mut mp := 0
+  let mut vp := 0
+  let mut out : Array (List (Nat × Nat)) := #[]
+  for _ in [:21] do
+    let n := metaBytes.getD mp 0 + 256 * metaBytes.getD (mp + 1) 0
+    mp := mp + 2
+    let mut pairs : Array (Nat × Nat) := Array.mkEmpty n
+    for _ in [:n] do
+      let k := metaBytes.getD mp 0 + 256 * metaBytes.getD (mp + 1) 0
+      let vl := metaBytes.getD (mp + 2) 0
+      mp := mp + 3
+      let mut v := 0
+      for j in [:vl] do
+        v := v + (valBytes.getD (vp + j) 0 <<< (8 * j))
+      vp := vp + vl
+      pairs := pairs.push (k, v)
+    out := out.push pairs.toList
+  return out.toList
 
 end Uniform2752InteriorBandSieveMinimalSparse

@@ -1,6 +1,6 @@
 import Uniform2754OutsideTripleOverlapStop
-import Uniform2754OutsideTripleOverlapLeft
-import Uniform2754OutsideTripleOverlapRight
+import Uniform2754OutsideStoredOverlapLeft
+import Uniform2754OutsideStoredOverlapRight
 import Uniform2754OutsideTripleFiveLocal
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Overlap
 open Finset Contacts Batch Repair Function _root_.Short2755.Primary.RootGame.Alias29.Geometry

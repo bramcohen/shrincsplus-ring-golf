@@ -1,5 +1,6 @@
 import SecurityClose2752
 import SignLogImage2752
+import SignLogS11Installed2752
 import Top2752KeygenTie
 import Uniform2752KeyFailure
 import HonestPointwise
@@ -56,6 +57,32 @@ namespace Alias29.U2752
 open ShrincsGolf ShrincsGolf.Riscv OracleComp OracleComp.EvalDist
 open Alias29.Contest
 open Uniform2752.Top
+
+open Alias29.Contest.SaltWire (Salt)
+
+/-- The wire, oracle query and acceptance predicate shared by signing and verification. -/
+noncomputable def issued_wire_and_accepts :
+    Issued.Wire images2752.sizes.signature Salt Signer.IssueWire.Body ×
+      (Message → Salt → Query) ×
+      (Hash → Message → PublicKey → Signer.IssueWire.Body → BitVec 256 → Prop) :=
+  ⟨Signer.IssueWire.wire, Issued.SplitSalt.ask, Signer.IssueWire.accepts⟩
+
+/-- The installed signer uses the capped fifteen-slot issuance path. -/
+theorem issued_signing_sound (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey)
+    (key : (evalWithAnswerFn h (images2752.run .keygen sk)).output = some pk) :
+    Issued.Signing images2752 issued_wire_and_accepts.1 h sk m
+      (issued_wire_and_accepts.2.1 m) (issued_wire_and_accepts.2.2 h m pk) (2^25) 15 :=
+  SignerLog.CapIssue.installedStatement h sk m pk key
+
+/-- The same wire and acceptance predicate describe the installed verifier. -/
+theorem issued_verify_sound (h : Hash) (m : Message) (pk : PublicKey) :
+    Issued.Verify images2752 issued_wire_and_accepts.1 h m pk
+      (issued_wire_and_accepts.2.1 m) (issued_wire_and_accepts.2.2 h m pk) :=
+  Signer.IssueWire.verify h m pk
+
+#print axioms issued_wire_and_accepts
+#print axioms issued_signing_sound
+#print axioms issued_verify_sound
 
 /-- `images2752.Completeness` on the direct route: key event `KeygenTie.plan.lost` at
 `2047/2^139`, tail `1/2^395`, `frames_only_budget`. -/

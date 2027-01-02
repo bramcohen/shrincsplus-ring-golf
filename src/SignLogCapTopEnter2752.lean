@@ -16,7 +16,6 @@ open LogCap (extra)
 open TargetStages (canonical canonical_saved start stop pay paid_decode)
 open TargetStages.Issue (Prefix)
 open PathWindow (slice slice_run)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 3000000
 
@@ -29,7 +28,7 @@ private theorem topCode : HT3.WalkCode (slice 0x151c topBand) :=
 private theorem topSite : CodeAt image 0x151c topBand :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-private theorem heap {tree v : MachineState} (data : SavedPath.Data tree v) (p : Place) :
+theorem heap {tree v : MachineState} (data : SavedPath.Data tree v) (p : Place) :
     SavedPath.Data tree (canonical v p) := by
   apply data.transfer
   intro x hx

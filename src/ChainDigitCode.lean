@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import Alias29Query
 import Alias29StartBase
 
@@ -130,10 +131,24 @@ def finish : List (BitVec 32) := [0x00030513, 0x00038593, 0x000f8613]
 def code : List (BitVec 32) :=
   setup ++ [0x04080663] ++ pack ++ [0x73] ++ update ++ [0xfb9ff06f] ++ finish ++ [0x8067]
 
-shrincs_block initRun := symRun {} setup 0x1000#64 18
-shrincs_block pre := symRun {} pack 0x1000#64 6
-shrincs_block post := symRun {} update 0x1000#64 12
-shrincs_block outRun := symRun {} finish 0x1000#64 4
+abbrev initRun.res : Result :=
+  let e0 := (bL (eR .x15) (eC 33))
+  ⟨⟨{ RegFile.init with r5 := (eC 0), r6 := (eR .x10), r7 := (eR .x11), r10 := (eC 0x1000), r11 := (eC 64), r12 := (eC 0x1040), r13 := (bA (eR .x13) e0), r17 := e0, r29 := (eC 131), r30 := (eC 0x200000000), r31 := (eR .x12) }, [(⟨none, 0x1038#64⟩, (eC 0)), (⟨none, 0x1030#64⟩, (eC 0)), (⟨none, 0x1028#64⟩, (eC 0)), (⟨none, 0x1020#64⟩, (eC 0)), (⟨none, 0x1008#64⟩, (eR .x14))], []⟩, (eC 0x1044), .endOfCode, 17, 17⟩
+theorem initRun : (symRun {} setup 0x1000#64 18) = some initRun.res := by rfl
+abbrev pre.res : Result :=
+  let e0 := (bL (eR .x31) (eC 40))
+  let e1 := (bO (eR .x13) e0)
+  ⟨⟨{ RegFile.init with r17 := e1 }, [((mA .x10 24), (eR .x7)), ((mA .x10 16), (eR .x6)), ((mA .x10 0), e1)], [.valid (mA .x10 24) 8, .valid (mA .x10 16) 8, .valid (mA .x10 0) 8]⟩, (eC 0x1014), .endOfCode, 5, 5⟩
+theorem pre : (symRun {} pack 0x1000#64 6) = some pre.res := by rfl
+abbrev post.res : Result :=
+  let e0 := (bA (eR .x12) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.bin .remu e1 (eR .x29))
+  ⟨⟨{ RegFile.init with r6 := (.ld (eR .x12)), r7 := (bO (bR (bL (.ld (bA (eR .x12) (eC 8))) (eC 7)) (eC 7)) (bL e2 (eC 57))), r13 := (bA (eR .x13) (eR .x30)), r16 := (bA (eR .x16) (eC 0xffffffffffffffff)), r17 := e2, r31 := (bR e2 (eC 7)) }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x102c), .endOfCode, 11, 14⟩
+theorem post : (symRun {} update 0x1000#64 12) = some post.res := by rfl
+abbrev outRun.res : Result :=
+  ⟨⟨{ RegFile.init with r10 := (eR .x6), r11 := (eR .x7), r12 := (eR .x31) }, [], []⟩, (eC 0x100c), .endOfCode, 3, 3⟩
+theorem outRun : (symRun {} finish 0x1000#64 4) = some outRun.res := by rfl
 
 theorem counts : initRun.res.steps = 17 ∧ initRun.res.cycles = 17 ∧
     pre.res.steps = 5 ∧ pre.res.cycles = 5 ∧ post.res.steps = 11 ∧ post.res.cycles = 14 ∧

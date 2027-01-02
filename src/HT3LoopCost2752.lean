@@ -1,27 +1,119 @@
+import HT3LoopMeta2752
 import HT3LoopReply2752
-import HT3LoopStep2752
 
-/-! A comparison consumes one turn. A fresh insertion additionally
-consumes one output slot. No charge for a query on a reused pair. -/
+set_option maxRecDepth 7000
+set_option maxHeartbeats 1400000
 namespace Alias29.U2752.HT3.Loop
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
+open TopCombine (loc)
+section
+open TopBatch (Items w small)
+open TopBatch.Next (Ready Cursor turns clob)
+variable {im : Image} {b : Word} {s t : MachineState} {g : Layout}
+variable {p m n i j : Nat} {xs : Items}
+
+def SameLabels (t : MachineState) : Prop :=
+  TopCombine.read t (t.getReg .x17 + 24) = TopCombine.read t (t.getReg .x18 + 24)
+
+inductive Branch (b : Word) (g : Layout) (p m n : Nat) (xs : Items) (i j : Nat)
+    (t : MachineState) : Items → Prop where
+  | again {ys : Items} {i' j' : Nat} (here : t.pc = loc b 324)
+      (live : Live g p m n t ys i' j') (count : xs.length ≤ ys.length)
+      (drop : turns g i' j' + 1 = turns g i j) : Branch b g p m n xs i j t ys
+  | done {ys : Items} (here : t.pc = loc b 351) (ready : Ready g t ys)
+      (fields : Fields g p m n t) :
+      Branch b g p m n xs i j t ys
+  | request (here : t.pc = loc b 240) (pair : TopHash.PairReady t)
+      (live : Live g p m n t xs i (j+1)) (right : j < g.n) (tags : SameLabels t) :
+      Branch b g p m n xs i j t xs
+
+theorem step (c : Matched.Blocks im b) (pc : s.pc = loc b 324)
+    (h : Bounds g p m) (v : Live g p m n s xs i j) :
+    ∃ t ys k, Steps im s k k t ∧ k ≤ 7*g.r+16 ∧ TopBatch.Next.Action g s xs i j ys k ∧
+      RegsPreserved clob s t ∧ Keep g s t ∧ Branch b g p m n xs i j t ys := by
+  by_cases hit : j < g.n ∧ TopCombine.label s .x29 = TopCombine.label s .x31
+  · obtain ⟨live,eq⟩ := hit
+    obtain ⟨z,cmp,atNext,regs,mem,left,right,here⟩ := TopBatch.Next.compare_one c.batch pc v.cur live
+    rw [if_neg (by rw [eq]; simp)] at here
+    obtain ⟨u,openOld,lookup,st,start,last⟩ := TopCombine.old_start c.batch.combine here
+      atNext.ready.ctl.ne atNext.ready.ctl.frameSpan
+    rw [atNext.ready.ctl.frame,show w g.f + 0 = w g.f from BitVec.add_zero _,
+      TopBatch.word_read,atNext.ready.data.start] at start
+    rw [atNext.ready.ctl.frame,show w g.f + 44 = w (g.f+44) from bv_ofNat_add _ _,
+      TopBatch.word_read,atNext.ready.data.complete] at last
+    have query : TopBatch.Next.Query g s u i j :=
+      ⟨st.mem.trans mem,eq,st.ptrL.trans left,st.ptrR.trans right,start,last⟩
+    have cur := atNext.advance st.kept st.mem
+    have slots := g.slots.2
+    have bound := g.array.2
+    have valid : TopCombine.span (u.getReg .x8) (32*g.r) := by
+      rw [start,TopCombine.span,small (by omega),MEMORY_BYTES]
+      exact ⟨g.slots.1,by omega⟩
+    have lim : (u.getReg .x9).toNat = (u.getReg .x8).toNat + 32*g.r := by
+      rw [last,start,small (by omega),small (by omega)]
+    obtain ⟨t,k,run,upper,fixed,result⟩ :=
+      TopCombine.oldPairs c.batch.combine lookup g.r valid lim cur.writable
+    have all := (cmp.trans openOld).trans run
+    have kept : RegsPreserved clob s t :=
+      (regs.trans st.kept (c := clob) (fun _ e => e) (by decide)).trans fixed
+        (fun _ e => e) (by decide)
+    rcases result with ⟨none,count,exit,same⟩ | ⟨l,lt,prev,ok,count,exit,save,_,_⟩
+    · subst k
+      have frame : TopBatch.Next.Frame g s t := .same (same.trans query.mem)
+      have state : Live g p m n t xs i (j+1) :=
+        ⟨cur.advance fixed same,v.fields.walk h kept frame,v.limit⟩
+      have pair : TopHash.PairReady t :=
+        ⟨state.fields.ports,state.cur.ready.ctl.ne,(state.table h).1.space.nodeFrame,
+          by rw [fixed .x17 (by decide),query.left]; exact v.fields.left i v.cur.row,
+          by rw [fixed .x18 (by decide),query.right]; exact v.fields.right j live⟩
+      have tags : SameLabels t := by
+        have equal := query.equal
+        simp only [TopCombine.label,TopCombine.pointed,v.cur.left,v.cur.right,BitVec.add_zero,
+          TopBatch.word_read s (g.row i),TopBatch.word_read s (g.col j)] at equal
+        have memEq : t.mem = s.mem := same.trans query.mem
+        have reread (p : Word) : TopCombine.read t p = TopCombine.read s p := by
+          simp only [TopCombine.read,MachineState.getWord32,MachineState.getMem,memEq]
+        rw [SameLabels,fixed .x17 (by decide),fixed .x18 (by decide),query.left,query.right]
+        simpa only [reread] using equal
+      exact ⟨t,xs,_,all,by omega,.issue live query none,kept,ordinary frame,
+        .request exit pair state live tags⟩
+    · subst k
+      have ready := TopBatch.Next.appended cur start lt fixed save
+      have frame : TopBatch.Next.Frame g s t :=
+        (TopBatch.Next.Frame.same query.mem).trans (TopBatch.Next.saved_frame cur save)
+      refine ⟨t,_,_,all,by omega,.reuse live query lt prev ok,kept,ordinary frame,?_⟩
+      split at exit
+      · rename_i avail
+        have le : xs.length ≤ (TopBatch.Next.extend g u xs l).length := by simp
+        have state : Cursor g t (TopBatch.Next.extend g u xs l) i (j+1) :=
+          ⟨ready,by rw [TopBatch.Next.extend_length]; exact cur.remaining.mp avail,cur.row,cur.col,
+            (fixed _ (by decide)).trans cur.left,(fixed _ (by decide)).trans cur.right⟩
+        exact .again exit ⟨state,v.fields.walk h kept frame,
+          v.limit.trans (Nat.add_le_add_left le _)⟩ le (TopBatch.Next.next_col live)
+      · exact .done exit ready (v.fields.walk h kept frame)
+  · obtain ⟨t,ys,k,run,cost,turn⟩ := TopBatch.Next.step c.batch pc v.cur
+    refine ⟨t,ys,k,run,cost,turn.effect,turn.regs,ordinary turn.frame,?_⟩
+    cases turn.dest with
+    | filter here => exact .done here turn.ready (v.fields.walk h turn.regs turn.frame)
+    | matched _ live fresh _ _ =>
+      obtain ⟨_,query,_⟩ := fresh
+      exact False.elim (hit ⟨live,query.equal⟩)
+    | again here cur drop =>
+      have le := turn.effect.extendsList.length_le
+      exact .again here ⟨cur,v.fields.walk h turn.regs turn.frame,
+        v.limit.trans (Nat.add_le_add_left le _)⟩ le drop
+end
+section
 open TopBatch (Items w read survivors filterCost)
 open TopBatch.Next (Ready Action)
-open TopCombine (loc)
-set_option autoImplicit false
-set_option maxRecDepth 7000
-set_option maxHeartbeats 1250000
-
 variable {im : Image} {b : Word} {s t u : MachineState} {g : Layout}
 variable {p m n i j k fuel : Nat} {xs ys zs : Items} {c : ExecCost}
 
 def price (g : Layout) (fuel fresh : Nat) :=
   (7*g.r+16)*fuel + (7*(g.r+g.cap)+58)*fresh + (8*g.cap+10)
 
-/-- Record the branch-specific actions, actual replies and final
-filter input. Each answer determines the next table and TWIN flags. -/
 inductive History (im : Image) (b : Word) (g : Layout) (p m : Nat) :
     Nat → MachineState → Items → MachineState → Items → ExecCost → Prop where
   | finish {n : Nat} {s t : MachineState} {xs : Items}
@@ -69,55 +161,64 @@ def Travel (im : Image) (b : Word) (g : Layout) (p m n fuel : Nat)
   ∃ ideal : OracleComp HashSpec Items,
     SimRun im s ideal (price g fuel (g.cap-xs.length)) (Post im b g p m n fuel s xs)
 
-theorem finish (code : Matched.Blocks im b) (pc : s.pc = loc b 351)
+theorem finish_post (code : Matched.Blocks im b) (pc : s.pc = loc b 351)
     (v : Ready g s xs) (fields : Fields g p m n s) (fuel : Nat) :
-    Travel im b g p m n fuel s xs := by
+    ∃ t, Steps im s (filterCost s g.f xs) (filterCost s g.f xs) t ∧
+      filterCost s g.f xs ≤ price g fuel (g.cap - xs.length) ∧
+      TopBatch.Filtered (loc b 300) s t g.f g.d xs ∧
+      Post im b g p m n fuel s xs t xs ⟨filterCost s g.f xs,filterCost s g.f xs,0,0⟩ := by
   obtain ⟨t,run,le,done,_,frame⟩ := TopBatch.Next.finish code.batch v pc
-  refine ⟨_,(SimRun.of_steps_val xs run).conseq (by unfold price; omega) ?_⟩
-  rintro t2 ys2 c2 ⟨ht,hy,hc⟩ _
-  subst t2 ys2 c2
   have x6 := done.regs .x6 (by decide)
   have keep : RegsPreserved changed s t :=
     fun q ne => done.regs q (fun e => ne
       ((by decide : ∀ r ∈ [Reg.x4,.x7,.x8,.x9,.x13,.x14,.x15],r ∈ changed) _ e))
-  refine ⟨⟨by rw [done.pc,x6,TopBatch.combinePC],done.cursor,
-    by rw [done.mode,v.ctl.mode,x6],done.used,done.data,v.size,?_,rfl,rfl⟩,
-    keep,ordinary frame,Nat.zero_le _,?_,.finish pc v fields run done⟩
-  · have := g.frame.2.1
-    have := g.frame.2.2
-    have := g.children.2
-    have := g.slots.2
-    have := g.array.2
-    exact (frame _ ⟨by omega,by omega⟩ (by omega) (by omega)).trans fields.endEq
-  · change filterCost s g.f xs ≤ price g fuel 0
-    unfold price
-    omega
+  refine ⟨t,run,by unfold price; omega,done,
+    ⟨⟨by rw [done.pc,x6,TopBatch.combinePC],done.cursor,
+      by rw [done.mode,v.ctl.mode,x6],done.used,done.data,v.size,?_,rfl,rfl⟩,
+    keep,ordinary frame,Nat.zero_le _,by change filterCost s g.f xs ≤ price g fuel 0; unfold price; omega,
+    .finish pc v fields run done⟩⟩
+  have := g.frame.2.1; have := g.frame.2.2; have := g.children.2; have := g.slots.2; have := g.array.2
+  exact (frame _ ⟨by omega,by omega⟩ (by omega) (by omega)).trans fields.endEq
+
+theorem turn_price_le (le : k ≤ 7*g.r+16) (act : Action g s xs i j ys k) :
+    k + price g fuel (g.cap - ys.length) ≤ price g (fuel+1) (g.cap - xs.length) := by
+  have size := act.extendsList.length_le
+  have mono := Nat.mul_le_mul_left (7*(g.r+g.cap)+58)
+    (show g.cap-ys.length ≤ g.cap-xs.length by omega)
+  unfold price; rw [Nat.mul_succ]; omega
+
+theorem Post.of_turn (pc : s.pc = loc b 324) (v : Live g p m n s xs i j)
+    (run : Steps im s k k u) (le : k ≤ 7*g.r+16) (act : Action g s xs i j ys k)
+    (regs : RegsPreserved TopBatch.Next.clob s u) (frame : Keep g s u)
+    (out : Post im b g p m n fuel u ys t zs c) :
+    Post im b g p m n (fuel+1) s xs t zs ((ExecCost.mk k k 0 0).add c) := by
+  have size := act.extendsList.length_le
+  have cy := out.cycles; have limit := out.blocks; have bound := out.bound
+  refine ⟨⟨out.pc,out.cursor,out.mode,out.used,out.output,out.size,
+    by simpa only [ExecCost.add,Nat.zero_add] using out.endEq,
+    by simp only [ExecCost.add]; omega,
+    by simp only [ExecCost.add]; rw [out.calls]⟩,
+    regs.trans out.regs (by decide) (fun _ e => e),frame.trans out.frame,
+    by simp only [ExecCost.add]; omega,
+    by simp only [ExecCost.add,Nat.zero_add]; unfold price at bound ⊢; rw [Nat.mul_succ]; omega,
+    .turn pc v run act out.trace⟩
+
+theorem finish (code : Matched.Blocks im b) (pc : s.pc = loc b 351)
+    (v : Ready g s xs) (fields : Fields g p m n s) (fuel : Nat) :
+    Travel im b g p m n fuel s xs := by
+  obtain ⟨t,run,hle,_,post⟩ := finish_post code pc v fields fuel
+  refine ⟨_,(SimRun.of_steps_val xs run).conseq hle ?_⟩
+  rintro _ _ _ ⟨rfl,rfl,rfl⟩ _; exact post
 
 theorem advance (pc : s.pc = loc b 324) (v : Live g p m n s xs i j)
     (run : Steps im s k k u) (le : k ≤ 7*g.r+16) (action : Action g s xs i j ys k)
     (regs : RegsPreserved TopBatch.Next.clob s u) (frame : Keep g s u)
     (cont : Travel im b g p m n fuel u ys) : Travel im b g p m n (fuel+1) s xs := by
   obtain ⟨ideal,sim⟩ := cont
-  have size := action.extendsList.length_le
-  have mono := Nat.mul_le_mul_left (7*(g.r+g.cap)+58)
-    (show g.cap-ys.length ≤ g.cap-xs.length by omega)
-  refine ⟨ideal,(SimRun.steps_then run sim).conseq ?_ ?_⟩
-  · unfold price; rw [Nat.mul_succ]; omega
+  refine ⟨ideal,(SimRun.steps_then run sim).conseq (turn_price_le le action) ?_⟩
   rintro t zs _ ⟨c,out,_,rfl⟩ _
-  have cy := out.cycles
-  have limit := out.blocks
-  have bound := out.bound
-  refine ⟨⟨out.pc,out.cursor,out.mode,out.used,out.output,out.size,?_,?_,?_⟩,
-    regs.trans out.regs (by decide) (fun _ e => e),frame.trans out.frame,?_,?_,
-    .turn pc v run action out.trace⟩
-  · simpa only [ExecCost.add,Nat.zero_add] using out.endEq
-  · simp only [ExecCost.add]; omega
-  · simp only [ExecCost.add]; rw [out.calls]
-  · simp only [ExecCost.add]; omega
-  · simp only [ExecCost.add,Nat.zero_add]
-    unfold price at bound ⊢
-    rw [Nat.mul_succ]; omega
-
+  exact out.of_turn pc v run le action regs frame
+end
 #print axioms finish
 #print axioms advance
 end Alias29.U2752.HT3.Loop

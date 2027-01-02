@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignGatePaid
 
 /-! Return from coordinates and the shared rejection path in the signer.
@@ -63,7 +64,9 @@ theorem advanceMarked_steps (pc : s.pc = 0x137c) (ix : s.getReg .x25 = BitVec.of
     split <;> rfl
   exact .step plus rfl (.step op step (.refl _))
 
-shrincs_block restore := symRun {} restoreCode 0x1220 6
+abbrev restore.res : Result :=
+  ⟨⟨{ RegFile.init with r28 := (eC 0xa48800), r29 := (eC 0xd4ce200), r30 := (eC 0xae9c000) }, [], []⟩, (eC 0x1368), .jump, 6, 6⟩
+theorem restore : (symRun {} restoreCode 0x1220 6) = some restore.res := by rfl
 
 def restored (s : MachineState) := restore.res.toState s
 

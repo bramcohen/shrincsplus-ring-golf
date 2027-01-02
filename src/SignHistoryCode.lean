@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignGateCode
 
 /-! The two history tests after a successful coordinates call.
@@ -30,10 +31,20 @@ theorem pair_load : CodeAt image 0x13b4 [0x0009c303] := CodeAt.sub code_at 12 1 
 theorem pair_branch : CodeAt image 0x13b8 [0x01437333, 0xe60312e3] :=
   CodeAt.sub code_at 13 2 (by decide)
 
-shrincs_block rowSetup := symRun {} rowCode 0x1384 2
-shrincs_block rowTest := symRun {} [0xe80318e3] 0x1390 1
-shrincs_block pairSetup := symRun {} pairCode 0x1394 8
-shrincs_block pairTest := symRun {} [0x01437333, 0xe60312e3] 0x13b8 2
+abbrev rowSetup.res : Result :=
+  ⟨⟨{ RegFile.init with r18 := (bA (eR .x12) (eC 0x58000)) }, [], []⟩, (eC 0x138c), .fuel, 2, 2⟩
+theorem rowSetup : (symRun {} rowCode 0x1384 2) = some rowSetup.res := by rfl
+abbrev rowTest.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x6) (.c 0#64) (.c 0x1220#64) (.c 0x1394#64)), .branch, 1, 1⟩
+theorem rowTest : (symRun {} [0xe80318e3] 0x1390 1) = some rowTest.res := by rfl
+abbrev pairSetup.res : Result :=
+  let e0 := (bN (eR .x13) (eC 7))
+  ⟨⟨{ RegFile.init with r6 := e0, r19 := (bA (bA (bL (eR .x12) (eC 6)) (eC 0x59000)) (bR (eR .x13) (eC 3))), r20 := (bL (eC 1) e0) }, [], []⟩, (eC 0x13b4), .fuel, 8, 8⟩
+theorem pairSetup : (symRun {} pairCode 0x1394 8) = some pairSetup.res := by rfl
+abbrev pairTest.res : Result :=
+  let e0 := (bN (eR .x6) (eR .x20))
+  ⟨⟨{ RegFile.init with r6 := e0 }, [], []⟩, (.ite .ne e0 (eC 0) (eC 0x1220) (eC 0x13c0)), .branch, 2, 2⟩
+theorem pairTest : (symRun {} [0x01437333, 0xe60312e3] 0x13b8 2) = some pairTest.res := by rfl
 
 #print axioms row_at
 #print axioms pair_branch

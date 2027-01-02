@@ -54,16 +54,16 @@ theorem work {s : MachineState} {seed : BitVec 128} {pos lf : Nat}
   obtain ⟨u1, s1, p1, w0, w8, w16, w24, w32, r1, m1⟩ := q1_run p0 hF8 (by omega) x0
 
   have initial : MemEqOutside [(F,F+48)] s u1 := fun a h => (m1 a h).trans (m0 a)
-  have mv1 := mv_keep hro initial (by rng; omega)
-  have i0 := (fr (a:=4320) initial (by decide) (by rng; omega)).trans g0
-  have i1 := (fr (a:=4328) initial (by decide) (by rng; omega)).trans g1
+  have mv1 := mv_keep hro initial (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega)
+  have i0 := (fr (a:=4320) initial (by decide) (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega)).trans g0
+  have i1 := (fr (a:=4328) initial (by decide) (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega)).trans g1
   obtain ⟨u2, s2, p2, a1, a20, a27, a21, a22, a14, r2, m2⟩ := q2_run p1 mv1.h i0 i1 hp
   have mv2 := mv_keep (rs:=[]) mv1 (fun a _ => m2 a) (by simp)
   obtain ⟨u3, s3, p3, b10, b11, b12, b13, r3, m3⟩ := b8_run p2 (by decide) (by omega) a20 a21 a22 a27 mv2
   have x2u3 : (u3.getReg .x2).toNat = F := by rw [r3 _ (by decide), r2 _ (by decide), r1 _ (by decide), x0, bv_ofNat_toNat_of_lt (by omega)]
 
   have sd : SkSeedInMem u3 seed := SkSeedInMem.of_memEqOutside (ranges:=[(F,F+48)])
-    (fun a h => (m3 a).trans ((m2 a).trans (initial a h))) hseed (by rng;omega) (by rng;omega)
+    (fun a h => (m3 a).trans ((m2 a).trans (initial a h))) hseed (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true];omega) (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true];omega)
   have C := coefs_run (mulCode .sign) (coefCode .sign) (by decide) u3 p3 seed 0 (pos/512) (lf/12) 0x6400#64 (by decide)
     (by have : htN 0 = 512 := rfl; unfold nGrps; omega) (Or.inr (Or.inr rfl)) (by unfold StackOK; rw [x2u3]; omega) sd b10 b11 b12 b13 ((r3 _ (by decide)).trans a14)
 
@@ -76,7 +76,7 @@ theorem work {s : MachineState} {seed : BitVec 128} {pos lf : Nat}
   have g22 : v1.getReg .x22 = BitVec.ofNat 64 (lf) := (rv1 _ (by decide)).trans ((r3 _ (by decide)).trans a22)
   have g27 : v1.getReg .x27 = BitVec.ofNat 64 (RODATA_LO + 128 * 0) := (rv1 _ (by decide)).trans ((r3 _ (by decide)).trans a27)
   have x2v1 : (v1.getReg .x2).toNat = F := by rw [rv1 _ (by decide), x2u3]
-  have mvv1 := mv_keep (mv_keep (rs := []) mv2 (fun a _ => m3 a) (by simp)) mv1 (by rng; omega)
+  have mvv1 := mv_keep (mv_keep (rs := []) mv2 (fun a _ => m3 a) (by simp)) mv1 (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega)
   obtain ⟨v2, s4, p4, c1x, c10, c11, c12, c13, c14, c15, c16, r4, m4⟩ := q3_run pv1 (by omega) g21 g22 g27 mvv1
   have x2v2 : (v2.getReg .x2).toNat = F := by rw [r4 _ (by decide), x2v1]
   have L := htLeaf_layout tree_entSG dbl_entSG v2 p4 0 (pos/512) (lf ^^^ 1) co [] 0x6400#64 0 (by decide) (lowRoute (by decide)) hxN (Or.inr (Or.inr rfl))
@@ -88,10 +88,10 @@ theorem work {s : MachineState} {seed : BitVec 128} {pos lf : Nat}
   rw [c1x, ret_pP (by decide)] at pv3
   simp only [if_true, stk, x2v2] at mv3
   have x2v3 : v3.getReg .x2 = BitVec.ofNat 64 F := by rw [rv3 _ (by decide), r4 _ (by decide), rv1 _ (by decide), r3 _ (by decide), r2 _ (by decide), r1 _ (by decide), x0]
-  have mvv3 := mv_keep (mv_keep (rs := []) mvv1 (fun a _ => m4 a) (by simp)) mv3 (by rng; omega)
+  have mvv3 := mv_keep (mv_keep (rs := []) mvv1 (fun a _ => m4 a) (by simp)) mv3 (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega)
   obtain ⟨v4, s5, p5, n5, r5, m5⟩ := q4_run pv3 hn3
   obtain ⟨v5, s6, p6, d1, d12, r6, m6⟩ := q5_run p5 ((r5 _ (by decide)).trans ((rv3 _ (by decide)).trans ((r4 _ (by decide)).trans g27)))
-    (mv_keep mvv3 m5 (by rng; omega))
+    (mv_keep mvv3 m5 (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega))
   have hn : InMerkle nd := hm3.inMerkle
   obtain ⟨v6, k, cy, hk, hcy, s7, p7, e10, e11, e12, r7, m7⟩ := Startup.divmod128_64_spec Sections.sign_CODE_divmod_128_64_at v5 p6 (nodeLo0 nd) (nodeLo1 nd)
     (htCarryT 0) (by decide) (by decide) ((r6 _ (by decide)).trans ((r5 _ (by decide)).trans hn3.1)) ((r6 _ (by decide)).trans ((r5 _ (by decide)).trans hn3.2.1)) d12
@@ -105,7 +105,7 @@ theorem work {s : MachineState} {seed : BitVec 128} {pos lf : Nat}
     (r7 _ (by decide)).trans ((r6 _ (by decide)).trans ((r5 _ (by decide)).trans ((rv3 _ (by decide)).trans ((r4 _ (by decide)).trans g27))))
   have q2 : v6.getReg .x2 = BitVec.ofNat 64 F := (r7 _ (by decide)).trans ((r6 _ (by decide)).trans ((r5 _ (by decide)).trans x2v3))
   obtain ⟨v7, s8, p8, y5, o0, o8, o48, o56, o96, o104, r8, m8⟩ := q6_run (cr := (nd.toNat % htCarryT 0)) p7 (by omega) q21 q22 e12 q27
-  have mvv7 := mv_keep (mv_keep (rs := []) (mv_keep mvv3 m5 (by rng; omega)) (fun a _ => (m7 a).trans (m6 a)) (by simp)) m8 (by rng; omega)
+  have mvv7 := mv_keep (mv_keep (rs := []) (mv_keep mvv3 m5 (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega)) (fun a _ => (m7 a).trans (m6 a)) (by simp)) m8 (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega)
   obtain ⟨v8, s9, p9, o112, o120, o144, r9, m9⟩ := q7_run p8 y5 ((r8 _ (by decide)).trans q27) mvv7
   obtain ⟨v9, s10, p10, y2, y1, y20, y21, y22, y27, r10, m10⟩ := q8_run p9 hF8 (by omega) ((r9 _ (by decide)).trans ((r8 _ (by decide)).trans q2))
   have x2v9N : (v9.getReg .x2).toNat = F + 48 := by rw [y2, bv_ofNat_toNat_of_lt (by omega)]
@@ -113,15 +113,15 @@ theorem work {s : MachineState} {seed : BitVec 128} {pos lf : Nat}
   have MW : MemEqOutside [(0x1000, 0x1060), (0x1360, 0x1378), (0x1600, 0x1780), (0x3600, 0x38d0), (0x4000, 0x41a0), (0x6400, 0x6728), (ADDR_UB, ADDR_UB + 152), (F - 160, F)] u1 v8 :=
     fun a ha => by
       simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] at ha
-      rw [m9 a (by rng; omega), m8 a (by rng; omega), m7, m6, m5 a (by rng; omega), mv3 a (by rng; omega), m4, mv1 a (by rng; omega), m3, m2]
+      rw [m9 a (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega), m8 a (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega), m7, m6, m5 a (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega), mv3 a (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega), m4, mv1 a (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega), m3, m2]
   have MS : MemEqOutside [(0x1000, 0x1060), (0x1360, 0x1378), (0x1600, 0x1780), (0x3600, 0x38d0), (0x4000, 0x41a0), (0x6400, 0x6728), (ADDR_UB, ADDR_UB + 152), (F - 160, F + 48)] s v9 :=
     fun a ha => by
       simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] at ha
-      rw [m10, MW a (by rng; omega), m1 a (by rng; omega), m0]
+      rw [m10, MW a (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega), m1 a (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega), m0]
   have fF : ∀ k, k < 48 → v9.getMem (BitVec.ofNat 64 (F + k)) = u1.getMem (BitVec.ofNat 64 (F + k)) := fun k hk =>
-    (m10 _).trans (fr MW (by omega) (by rng; omega))
+    (m10 _).trans (fr MW (by omega) (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega))
   have kU : ∀ i, i < 112 → v9.getMem (ubA i) = v7.getMem (ubA i) := fun i hi => by
-    unfold ubA; exact (m10 _).trans (fr m9 (by omega) (by rng; omega))
+    unfold ubA; exact (m10 _).trans (fr m9 (by omega) (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega))
   have UB : UBFAt v9 (pos/512) (lf) (nd.toNat % htCarryT 0) (BitVec.ofNat 64 (RODATA_LO + 128 * 0)) :=
     ⟨(kU 0 (by decide)).trans o0, (kU 8 (by decide)).trans o8, (kU 48 (by decide)).trans o48, (kU 56 (by decide)).trans o56, (kU 96 (by decide)).trans o96,
       (kU 104 (by decide)).trans o104, (m10 _).trans o112, (m10 _).trans o120, (m10 _).trans o144⟩
@@ -138,10 +138,10 @@ theorem work {s : MachineState} {seed : BitVec 128} {pos lf : Nat}
     · simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
       rcases hx with rfl | rfl | rfl | rfl | rfl
       · rw [y2, h2]
-      · rw [y20, ← Nat.add_zero F, fr MW (by omega) (by rng; omega), w8, r0 _ (by decide)]
-      · rw [y21, fr MW (by omega) (by rng; omega), w16, r0 _ (by decide)]
-      · rw [y22, fr MW (by omega) (by rng; omega), w24, r0 _ (by decide)]
-      · rw [y27, fr MW (by omega) (by rng; omega), w32, r0 _ (by decide)]
+      · rw [y20, ← Nat.add_zero F, fr MW (by omega) (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega), w8, r0 _ (by decide)]
+      · rw [y21, fr MW (by omega) (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega), w16, r0 _ (by decide)]
+      · rw [y22, fr MW (by omega) (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega), w24, r0 _ (by decide)]
+      · rw [y27, fr MW (by omega) (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega), w32, r0 _ (by decide)]
     · have hx' : r ∉ [Reg.x1, .x2, .x20, .x21, .x22, .x27] := by
         simp only [List.mem_cons, List.not_mem_nil, or_false] at hx ⊢
         rintro (rfl | h)
@@ -150,18 +150,18 @@ theorem work {s : MachineState} {seed : BitVec 128} {pos lf : Nat}
       rw [r10 r hx', RL r (by simp only [Lc, List.mem_append]; exact fun h => h.elim hr hx)]
   have MC : MemEqOutside [(4096, 4192), (0x1600, 0x1780), (0x3600, 0x38d0), (F - 160, F), (4960, 4984), (ADDR_UB, ADDR_UB + 152)] v1 v8 := fun a ha => by
     simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] at ha
-    rw [m9 a (by rng; omega), m8 a (by rng; omega), m7, m6, m5 a (by rng; omega), mv3 a (by rng; omega), m4]
+    rw [m9 a (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega), m8 a (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega), m7, m6, m5 a (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega), mv3 a (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]; omega), m4]
 
   have node : NodeAt v9 ADDR_AUTH0 nd := by
     apply node_frame (a:=4960) (rs:=[(ADDR_UB,ADDR_UB+152)]) _ n5 (by decide) (by decide)
     intro a ha
     simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] at ha
-    rw [m10,m9 a (by rng;omega),m8 a (by rng;omega),m7,m6]
-  have cd := coef_frame (a:=0x6400) MC hco (by decide) (by rng;omega)
+    rw [m10,m9 a (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true];omega),m8 a (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true];omega),m7,m6]
+  have cd := coef_frame (a:=0x6400) MC hco (by decide) (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true];omega)
   have ca := coef_frame (a:=0x6400) (t:=v9) (rs:=[]) (fun a _ => m10 a) cd (by decide) (by simp)
   refine sdone (((((s5.trans s6).trans s7).trans s8).trans s9).trans s10) ?_ (by omega)
   refine ⟨p10,?_,RU,?_,UB,node,hm3,ca,hlen,?_⟩
-  · rw [y1,fr MW (by omega) (by rng;omega),w0,r0 _ (by decide)]
+  · rw [y1,fr MW (by omega) (by simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true];omega),w0,r0 _ (by decide)]
   · unfold ranges stk
     rw [←hF,show F+48-208=F-160 by omega] <;> exact MS
   · have b2 : htL 0 * (htW 0-1)+1+dblN 0 = 1115 := rfl

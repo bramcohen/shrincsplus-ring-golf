@@ -1,4 +1,3 @@
-import Uniform2754RimArithmeticMarginCheck
 import Uniform2754RimArithmeticThree
 import Uniform2754RimArithmeticDoubleCheck
 import Uniform2754RimArithmeticOneCheck
@@ -62,21 +61,6 @@ theorem transfer_le_of_replay (check : MixedReplay) (c h : ℕ) (hc : c+h ≤ 78
   rw [eq,Int.cast_natCast]
   exact candidate78_le c h hc
 
-/-- Alternative one-sided accuracy target for a rounded replay. -/
-def MixedAccuracy : Prop :=
-  ∀ c h : ℕ, c+h ≤ 78 → 3 ≤ h → 4 ≤ c+h →
-    (Pool.replay c h : ℚ) / paddedDen 78 h ≤
-      (get (lookup candidate78 c) h : ℚ) / paddedDen 78 h + 1 / 2^58
-
-theorem transfer_le_of_accuracy (check : MixedAccuracy) (c h : ℕ) (hc : c+h ≤ 78) :
-    transfer c h ≤ limit sparseReceipt c h := by
-  by_cases low : h ≤ 2 ∨ c+h ≤ 3
-  · exact transfer_checked_le c h hc low
-  have e := check c h hc (by omega) (by omega)
-  rw [Pool.replay_eq] at e
-  exact e.trans (candidate78_margin c h hc (by omega))
-
-#print axioms transfer_le_of_accuracy
 #print axioms transfer_edge_le
 #print axioms transfer_low_le
 #print axioms transfer_checked_le

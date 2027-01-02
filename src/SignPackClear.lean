@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignPackProfile
 
 /-! The signer uses the same three instructions to clear 344 signature
@@ -20,7 +21,10 @@ theorem sig_at : CodeAt program 0x6248 loop :=
 theorem acc_at : CodeAt program 0x6260 loop :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block zero := symRun {} loop 4096 3
+abbrev zero.res : Result :=
+  let e0 := (bA (eR .x11) (eC 8))
+  ⟨⟨{ RegFile.init with r11 := e0 }, [((mA .x11 0), (eC 0))], [.valid (mA .x11 0) 8]⟩, (.ite .ne e0 (eR .x12) (eC 0x1000) (eC 0x100c)), .branch, 3, 3⟩
+theorem zero : (symRun {} loop 4096 3) = some zero.res := by rfl
 
 def cursor (s : MachineState) := s.getReg .x11
 def limit (s : MachineState) := s.getReg .x12

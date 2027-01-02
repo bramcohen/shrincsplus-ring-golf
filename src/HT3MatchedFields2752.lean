@@ -3,12 +3,10 @@ import HT3Matched2752
 /-! Relate the ordered twin scan to original child-list data, and
 read the newly written value and label after the END update. -/
 namespace Alias29.U2752.HT3.Matched
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open TopCombine (loc)
 open TopHash
-set_option autoImplicit false
 set_option maxRecDepth 6000
 set_option maxHeartbeats 1000000
 

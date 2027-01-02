@@ -2,6 +2,7 @@ import Alias29RingHash
 namespace Alias29.Images.Ring
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base
 set_option maxHeartbeats 210000
 set_option maxRecDepth 4200
@@ -10,13 +11,28 @@ open Dp (MemEqOutside)
 set_option linter.unusedSimpArgs false
 open ShrincsGolfCandidate.S2795.Scheme
 
-shrincs_block checkSib := symRun {} (part 193 1) (pc 193) 60
-shrincs_block setSib := symRun {} (part 194 3) (pc 194) 60
-shrincs_block checkGuard := symRun {} (part 197 1) (pc 197) 60
-shrincs_block setGuard := symRun {} (part 198 4) (pc 198) 60
-shrincs_block loopCond := symRun {} (part 202 1) (pc 202) 60
-shrincs_block advance := symRun {} (part 168 1) (pc 168) 60
-shrincs_block commit := symRun {} (part 203 6) (pc 203) 60
+abbrev checkSib.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (zR .x28) (zR .x29) (zC 0x31a4) (zC 0x3198)), .branch, 1, 1⟩
+theorem checkSib : (symRun {} (part 193 1) (pc 193) 60) = some checkSib.res := by rfl
+abbrev setSib.res : Result :=
+  ⟨⟨RegFile.init, [((zM .x30 16), (zR .x15)), ((zM .x30 8), (zR .x14)), ((zM .x30 0), (zR .x13))], [zV .x30 16, zV .x30 8, zV .x30 0]⟩, (zC 0x31a4), .endOfCode, 3, 3⟩
+theorem setSib : (symRun {} (part 194 3) (pc 194) 60) = some setSib.res := by rfl
+abbrev checkGuard.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (zR .x28) (zR .x31) (zC 0x31b8) (zC 0x31a8)), .branch, 1, 1⟩
+theorem checkGuard : (symRun {} (part 197 1) (pc 197) 60) = some checkGuard.res := by rfl
+abbrev setGuard.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (zC 0x2000) }, [((zZ 0x2010), (zR .x15)), ((zZ 0x2008), (zR .x14)), ((zZ 0x2000), (zR .x13))], []⟩, (zC 0x31b8), .endOfCode, 4, 4⟩
+theorem setGuard : (symRun {} (part 198 4) (pc 198) 60) = some setGuard.res := by rfl
+abbrev loopCond.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ltu (zR .x4) (zR .x28) (zC 0x3130) (zC 0x31bc)), .branch, 1, 1⟩
+theorem loopCond : (symRun {} (part 202 1) (pc 202) 60) = some loopCond.res := by rfl
+abbrev advance.res : Result :=
+  ⟨⟨{ RegFile.init with r28 := (zA (zR .x28) (zC 0xffffffffffffff00)) }, [], []⟩, (zC 0x3134), .endOfCode, 1, 1⟩
+theorem advance : (symRun {} (part 168 1) (pc 168) 60) = some advance.res := by rfl
+abbrev commit.res : Result :=
+  let e0 := (zA (zR .x22) (zC 1))
+  ⟨⟨{ RegFile.init with r20 := (zA (zR .x20) (zC 32)), r22 := e0 }, [((zM .x20 16), (zR .x15)), ((zM .x20 8), (zR .x14)), ((zM .x20 0), (zR .x13))], [zV .x20 16, zV .x20 8, zV .x20 0]⟩, (.ite .ltu e0 (zR .x21) (zC 0x2ffc) (zC 0x31d4)), .branch, 6, 6⟩
+theorem commit : (symRun {} (part 203 6) (pc 203) 60) = some commit.res := by rfl
 
 def Valid (a : Nat) := a % 8 = 0 ∧ a + 24 ≤ 2^24
 def AtNode (s : MachineState) (a : Nat) (x : Node) := NodeAt s (BitVec.ofNat 64 a) x
@@ -63,7 +79,7 @@ theorem sibling (hp : s.pc = pc 193) (w : s.getReg .x30 = BitVec.ofNat 64 a)
     have f := run 194 3 setSib (by decide) _ p (by
       have ww : (checkSib.res.toState s).getReg .x30 = BitVec.ofNat 64 a := w
       obtain ⟨i,j⟩ := v
-      rp setSib.res
+      simp only [Result.toState_getMem, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, Result.toState_getReg, RegFile.get, memEval, setSib.res, and_true, true_and]
       simp only [checkSib.res,E.eval,w,bv_ofNat_add,BitVec.add_zero]
       exact ⟨Pre.accN0 (by omega) (by omega),Pre.accN0 (by omega) (by omega),Pre.accN0 (by omega) (by omega)⟩)
     refine ⟨_,_,e.trans f,by decide,rfl,?_,valueWrite b v ?_⟩

@@ -4,13 +4,11 @@ import HT3LaunchRefillTable2752
 /-! The original label of frame 513 survives both new subtrees, the
 retry and the nonempty append at frame 512. -/
 namespace Alias29.U2752.HT3.Launch.Group
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Frames (addr)
 open TopSeek
 open LeafMark (Mode Runs)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 

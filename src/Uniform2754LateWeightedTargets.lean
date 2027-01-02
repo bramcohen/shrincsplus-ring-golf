@@ -1,5 +1,5 @@
 import Alias29FastRows
-import Uniform2754LateExactPrefixQuote
+import Uniform2752LateExactPrefixAll
 
 /-! Keep one target per consecutive run of equal words. For each target
 the 16 masked counts fit in sixteen 16-bit fields. -/

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignRingColumns2752
 
 /-! Row width and metadata setup. The initial row has a nonzero
@@ -14,10 +15,33 @@ variable {s t : MachineState}
 
 variable {d j : Nat}
 
-shrincs_block power := symRun {} (part 63 6) (pc 63) 6
-shrincs_block clamp := symRun {} (part 69 1) (pc 69) 1
-shrincs_block config := symRun {} (part 70 14) (pc 70) 14
-shrincs_block top := symRun {} (part 84 7) (pc 84) 7
+abbrev power.res : Result :=
+  let e0 := (bA (eR .x10) (eC 0x118))
+  let e1 := (.ld e0)
+  let e2 := (bA e1 (eR .x9))
+  let e3 := (bA e2 (eC 1))
+  let e4 := (bL (eC 1) e3)
+  ⟨⟨{ RegFile.init with r21 := e4, r22 := (eC 1) }, [], [.valid (mA .x10 0x118) 8]⟩, (.ite .ltu e4 (eR .x23) (eC 0x6aa8) (eC 0x6aa4)), .branch, 6, 6⟩
+theorem power : (symRun {} (part 63 6) (pc 63) 6) = some power.res := by rfl
+abbrev clamp.res : Result :=
+  ⟨⟨{ RegFile.init with r21 := (eR .x23) }, [], []⟩, (eC 0x6aa8), .fuel, 1, 1⟩
+theorem clamp : (symRun {} (part 69 1) (pc 69) 1) = some clamp.res := by rfl
+abbrev config.res : Result :=
+  let e0 := (.ld (eR .x8))
+  let e1 := (.un (.ld .hu 2) e0)
+  let e2 := (bL (eR .x9) (eC 26))
+  ⟨⟨{ RegFile.init with r6 := (eC 45), r22 := (eC 0), r24 := (bL (.un (.ld .bu 5) e0) (eC 8)), r25 := e1, r27 := (bA e2 (eC 0x100)), r29 := (bA (bA (bA (bL e1 (eC 14)) e2) (eC 0x100)) (bL (.un (.ld .bu 6) e0) (eC 8))), r31 := (eC 0) }, [], [.valid (mA .x8 6) 1, .valid (mA .x8 2) 2, .align8 (eR .x8), .valid (mA .x8 5) 1]⟩, (.ite .ne (eR .x9) (eC 45) (eC 0x6afc) (eC 0x6ae0)), .branch, 14, 14⟩
+theorem config : (symRun {} (part 70 14) (pc 70) 14) = some config.res := by rfl
+abbrev top.res : Result :=
+  let e0 := (bA (eR .x10) (eC 0x428))
+  let e1 := (.ld e0)
+  let e2 := (.un (.ld .bu 6) e1)
+  let e3 := (bA e2 (eC 13))
+  let e4 := (bL e3 (eC 8))
+  let e5 := (.ld (eR .x8))
+  let e6 := (.un (.ld .hu 0) e5)
+  ⟨⟨{ RegFile.init with r6 := e4, r26 := e6, r31 := (bA (bA (bL e6 (eC 14)) (eR .x27)) e4) }, [], [.align8 (eR .x10), .valid (mA .x10 0x42e) 1, .align8 (eR .x8), .valid (mA .x8 0) 2]⟩, (eC 0x6afc), .fuel, 7, 7⟩
+theorem top : (symRun {} (part 84 7) (pc 84) 7) = some top.res := by rfl
 
 private def proposed (s : MachineState) : Word :=
   1#64 <<< ((s.getMem (s.getReg .x10 + 280#64) + s.getReg .x9 + 1#64).toNat % 64)

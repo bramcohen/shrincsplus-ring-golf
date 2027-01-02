@@ -31,7 +31,7 @@ open Alias29.Shortage (Ans)
 open Short2755.Primary.RootGame.Alias29.External.Experiment (Placement)
 open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
 open Uniform2754.Calls.Digest (Stage)
-open Uniform2752.Loop (Job History nonce baseOf nonce_index Loaded)
+open Uniform2752.Loop (Job History nonce baseOf Loaded)
 open Uniform2752.SignRows (idx Stages)
 open Uniform2752.CapRowBounds (CappedFirstPass CapInside CapFour capShare sumCapShare
   skip_rate_le_u cap_frame_le_rat)
@@ -40,7 +40,6 @@ open ShrincsGolfCandidate.Match
 open scoped Classical BigOperators ENNReal
 
 noncomputable section
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 14000
 attribute [local irreducible] footprint seed message index stream msg
@@ -942,33 +941,6 @@ theorem cap_marks_joint_lt {Y : Type}
   exact hle.trans_lt PhiR_zero_lt_ennreal
 
 end CapSigningAssembly
-
-#print axioms isSkip_eq_skipped
-#print axioms isRetry_eq_retried
-#print axioms cap_resample
-#print axioms active_iff_limit
-#print axioms active_of_live_counters
-#print axioms nonce_remFuel
-#print axioms loopCap_isNone_iff_runCap
-#print axioms gaveUpCap_iff_stopped
-#print axioms cap_local_loop
-#print axioms readyCap_start
-#print axioms readyCap_length
-#print axioms readyCap_to_readyPhys
-#print axioms capNext_phys
-#print axioms readyCap_next
-#print axioms cap_moves
-#print axioms skip_frame_cap
-#print axioms cap_rates
-#print axioms acceptance_phys
-#print axioms CapRowInput.bound
-#print axioms capSigning
-#print axioms cap_joint_weighted
-#print axioms cap_joint_lt
-#print axioms cap_joint_lt_of_gaveUpCap
-#print axioms cap_failures
-#print axioms eval_capLostMu
-#print axioms cap_marks_joint_lt
 
 end
 end Uniform2752.GiveUp.Phys.LogCapPrefix

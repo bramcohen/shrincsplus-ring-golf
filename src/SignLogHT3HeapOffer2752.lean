@@ -8,10 +8,9 @@ namespace Alias29.U2752.Top.Mem.SignerHeap
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open HT3.Frames (addr lists capacity)
+open HT3.Frames (capacity)
 open SignerLog.HT3Walk (InList Lists Records readable)
 open RootSearch (layout rootPick_none_iff first_head)
-set_option autoImplicit false
 set_option maxHeartbeats 850000
 set_option maxRecDepth 8000
 
@@ -19,6 +18,7 @@ structure Offer (b : Word) (E t : MachineState) (o : Option (Tree × Tree)) : Pr
   kept : Kept E t
   stop : TopCall.Terminal b t (o.map (KeygenTie.narrow ∘ scanFull.pair))
   access : o.isSome → Lists t ∧ Records t ∧ InList t 2 (t.getReg .x17) ∧ InList t 3 (t.getReg .x18)
+  pair_tree : ∀ a, o = some a → atPair t a
 
 structure Exit (E t : MachineState) (o : Option (Tree × Tree)) : Prop where
   pc : t.pc = 0x1010
@@ -26,6 +26,7 @@ structure Exit (E t : MachineState) (o : Option (Tree × Tree)) : Prop where
   hit : ∀ a, o = some a → t.getReg .x10 ≠ 0 ∧
     TopCall.pair t = KeygenTie.narrow (scanFull.pair a) ∧
     ∀ i, 2 ≤ i → i < 824 → Signer.SaveTop.Source (Signer.SaveTop.source t i)
+  pair_tree : ∀ a, o = some a → atPair t a
 
 variable {E s t : MachineState} {im : Image} {b : Word} {T : Leaves}
   {A H : Heap} {o : Option (Tree × Tree)}
@@ -68,7 +69,7 @@ theorem State.offer (v : State b E T A 1 s H) (code : TopBatch.BatchImage im b) 
   rcases result with ⟨miss,_,stop⟩ | ⟨i,j,pair,_,stop⟩
   · rw [(rootPick_none_iff lay.aligned).mpr miss]
     rw [TopBatch.miss,TopBatch.atPC,TopCombine.loc,BitVec.add_assoc] at stop
-    exact ⟨keep,stop,by simp⟩
+    exact ⟨keep,stop,by simp,fun _ h => by cases h⟩
   · have hi := pair.first.left
     have hj := pair.first.right
     obtain ⟨li,left,l⟩ := selected (.inl rfl) kl kept.mem hi (pair.left.trans (lay.left i hi))
@@ -76,34 +77,50 @@ theorem State.offer (v : State b E T A 1 s H) (code : TopBatch.BatchImage im b) 
     have st := store_final v.finished
     rw [rootPick,first_head lay.aligned pair.first]
     refine ⟨keep,?_,fun _ => ⟨Lists.congr kept.mem (store_lists st),
-      Records.congr kept.mem (store_records st v.links),li,ri⟩⟩
-    change TopCall.Terminal b t (some
-      ((pickH H 9 2 ((H 2).use.getD i 0)).val.setWidth 128,
-       (pickH H 9 3 ((H 3).use.getD j 0)).val.setWidth 128))
-    rw [TopCall.Terminal]
-    refine ⟨stop,fun retry => ?_,left,right,?_⟩
-    · exact absurd (mode.symm.trans retry.1) (by decide)
-    · rw [TopCall.pair,l,r,pickH_val,pickH_val]
+      Records.congr kept.mem (store_records st v.links),li,ri⟩,?_⟩
+    · change TopCall.Terminal b t (some
+        ((pickH H 9 2 ((H 2).use.getD i 0)).val.setWidth 128,
+         (pickH H 9 3 ((H 3).use.getD j 0)).val.setWidth 128))
+      rw [TopCall.Terminal]
+      refine ⟨stop,fun retry => ?_,left,right,?_⟩
+      · exact absurd (mode.symm.trans retry.1) (by decide)
+      · rw [TopCall.pair,l,r,pickH_val,pickH_val]
+    · rintro a ha
+      cases ha
+      have hl_idx : (H 2).use.getD i 0 < (H 2).es.length := by
+        rw [List.getD_eq_getElem _ _ hi]
+        exact kl.idx _ (List.getElem_mem hi)
+      have hr_idx : (H 3).use.getD j 0 < (H 3).es.length := by
+        rw [List.getD_eq_getElem _ _ hj]
+        exact kr.idx _ (List.getElem_mem hj)
+      refine ⟨?_, ?_⟩
+      · rw [pair.left.trans (lay.left i hi)]
+        exact atTree_congr kept.mem (atPickH st v.links (by decide) (by decide) (by decide) hl_idx)
+      · rw [pair.right.trans (lay.right j hj)]
+        exact atTree_congr kept.mem (atPickH st v.links (by decide) (by decide) (by decide) hr_idx)
 
 theorem Offer.finish (v : Offer b E s o) (code : TopCall.Code im b) :
     ∃ t k, Steps im s k k t ∧ k ≤ 10 ∧ Exit E t o := by
   obtain ⟨t,k,path,bound,out⟩ := code.finish v.stop v.kept.saved
   refine ⟨t,k,path,bound,out.pc.trans rfl,
     v.kept.move (out.regs _ (by decide)) (out.regs _ (by decide))
-      (fun p _ => getMem_of_mem out.mem p),?_⟩
-  rintro a rfl
-  obtain ⟨ls,rs,li,ri⟩ := v.access rfl
-  have left := out.regs .x17 (by decide)
-  have right := out.regs .x18 (by decide)
-  refine ⟨?_,?_,readable (Lists.congr out.mem ls) (Records.congr out.mem rs) ?_ ?_⟩
-  · rw [out.flag]; change (1 : Word) ≠ 0; decide
-  · have eq : TopCall.pair t = TopCall.pair s := by
-      simp only [TopCall.pair,TopCall.node,left,right,MachineState.getMem,out.mem]
-    exact eq.trans v.stop.2.2.2.2
-  · rw [left]; simpa only [InList,SignerLog.HT3Walk.listStart,SignerLog.HT3Walk.listEnd,
-      MachineState.getMem,out.mem] using li
-  · rw [right]; simpa only [InList,SignerLog.HT3Walk.listStart,SignerLog.HT3Walk.listEnd,
-      MachineState.getMem,out.mem] using ri
+      (fun p _ => getMem_of_mem out.mem p),?_,?_⟩
+  · rintro a rfl
+    obtain ⟨ls,rs,li,ri⟩ := v.access rfl
+    have left := out.regs .x17 (by decide)
+    have right := out.regs .x18 (by decide)
+    refine ⟨?_,?_,readable (Lists.congr out.mem ls) (Records.congr out.mem rs) ?_ ?_⟩
+    · rw [out.flag]; change (1 : Word) ≠ 0; decide
+    · have eq : TopCall.pair t = TopCall.pair s := by
+        simp only [TopCall.pair,TopCall.node,left,right,MachineState.getMem,out.mem]
+      exact eq.trans v.stop.2.2.2.2
+    · rw [left]; simpa only [InList,SignerLog.HT3Walk.listStart,SignerLog.HT3Walk.listEnd,
+        MachineState.getMem,out.mem] using li
+    · rw [right]; simpa only [InList,SignerLog.HT3Walk.listStart,SignerLog.HT3Walk.listEnd,
+        MachineState.getMem,out.mem] using ri
+  · rintro a rfl
+    exact atPair_congr out.mem (out.regs .x17 (by decide)) (out.regs .x18 (by decide))
+      (v.pair_tree a rfl)
 
 #print axioms State.offer
 #print axioms Offer.finish

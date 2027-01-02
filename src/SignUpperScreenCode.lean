@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignHT0Screen
 
 /-! Actual HT1, HT2 and HT3 instructions, including HT3's first-digit
@@ -73,21 +74,78 @@ theorem yes_at (l : Layer) : CodeAt image (maskPC l + 8) (endCode 1) := by
 theorem stop_at (l : Layer) : CodeAt image (refusePC l + 20) (endCode 4) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block begin1 := symRun {} (setupCode .one) (entryPC .one) 5
-shrincs_block begin2 := symRun {} (setupCode .two) (entryPC .two) 5
-shrincs_block begin3 := symRun {} (setupCode .three) (entryPC .three) 5
-shrincs_block turn1 := symRun {} (loopCode .one) (countPC .one) 6
-shrincs_block turn2 := symRun {} (loopCode .two) (countPC .two) 6
-shrincs_block turn3 := symRun {} (loopCode .three) (countPC .three) 9
-shrincs_block check1 := symRun {} (checkCode .one) (checkPC .one) 2
-shrincs_block check2 := symRun {} (checkCode .two) (checkPC .two) 2
-shrincs_block check3 := symRun {} (checkCode .three) (checkPC .three) 2
-shrincs_block mask1 := symRun {} (maskCode .one) (maskPC .one) 2
-shrincs_block mask2 := symRun {} (maskCode .two) (maskPC .two) 2
-shrincs_block mask3 := symRun {} (maskCode .three) (maskPC .three) 2
-shrincs_block refuse1 := symRun {} (refusalCode .one) (refusePC .one) 5
-shrincs_block refuse2 := symRun {} (refusalCode .two) (refusePC .two) 5
-shrincs_block refuse3 := symRun {} (refusalCode .three) (refusePC .three) 5
+abbrev begin1.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eR .x31), r13 := (eC 0x42000), r14 := (eC 0), r15 := (eC 42), r16 := (eC 22) }, [], []⟩, (eC 0x280c), .fuel, 5, 5⟩
+theorem begin1 : (symRun {} (setupCode .one) (entryPC .one) 5) = some begin1.res := by rfl
+abbrev begin2.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eR .x31), r13 := (eC 0x42000), r14 := (eC 0), r15 := (eC 53), r16 := (eC 21) }, [], []⟩, (eC 0x2dd4), .fuel, 5, 5⟩
+theorem begin2 : (symRun {} (setupCode .two) (entryPC .two) 5) = some begin2.res := by rfl
+abbrev begin3.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eR .x31), r13 := (eC 0x42000), r14 := (eC 0), r15 := (eC 42), r16 := (eC 22) }, [], []⟩, (eC 0x3338), .fuel, 5, 5⟩
+theorem begin3 : (symRun {} (setupCode .three) (entryPC .three) 5) = some begin3.res := by rfl
+abbrev turn1.res : Result :=
+  let e0 := (.ld (eR .x13))
+  let e1 := (.bin .sltu e0 (eR .x15))
+  let e2 := (bA (eR .x16) (eC 0xffffffffffffffff))
+  ⟨⟨{ RegFile.init with r6 := e1, r13 := (bA (eR .x13) (eC 8)), r14 := (bA (eR .x14) e1), r16 := e2 }, [], [.valid (mA .x13 0) 8]⟩, (.ite .ne e2 (eC 0) (eC 0x280c) (eC 0x2824)), .branch, 6, 6⟩
+theorem turn1 : (symRun {} (loopCode .one) (countPC .one) 6) = some turn1.res := by rfl
+abbrev turn2.res : Result :=
+  let e0 := (.ld (eR .x13))
+  let e1 := (.bin .sltu e0 (eR .x15))
+  let e2 := (bA (eR .x16) (eC 0xffffffffffffffff))
+  ⟨⟨{ RegFile.init with r6 := e1, r13 := (bA (eR .x13) (eC 8)), r14 := (bA (eR .x14) e1), r16 := e2 }, [], [.valid (mA .x13 0) 8]⟩, (.ite .ne e2 (eC 0) (eC 0x2dd4) (eC 0x2dec)), .branch, 6, 6⟩
+theorem turn2 : (symRun {} (loopCode .two) (countPC .two) 6) = some turn2.res := by rfl
+abbrev turn3.res : Result :=
+  let e0 := (.ld (eR .x13))
+  let e1 := (bA (eR .x16) (eC 0xffffffffffffffea))
+  let e2 := (.bin .sltu e1 (eC 1))
+  let e3 := (bA e0 e2)
+  let e4 := (.bin .sltu e3 (eR .x15))
+  let e5 := (bA (eR .x16) (eC 0xffffffffffffffff))
+  ⟨⟨{ RegFile.init with r6 := e4, r7 := e2, r13 := (bA (eR .x13) (eC 8)), r14 := (bA (eR .x14) e4), r16 := e5 }, [], [.valid (mA .x13 0) 8]⟩, (.ite .ne e5 (eC 0) (eC 0x3338) (eC 0x335c)), .branch, 9, 9⟩
+theorem turn3 : (symRun {} (loopCode .three) (countPC .three) 9) = some turn3.res := by rfl
+abbrev check1.res : Result :=
+  let e0 := (.bin .sltu (eR .x14) (eC 20))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .ne e0 (eC 0) (eC 0x2bf4) (eC 0x282c)), .branch, 2, 2⟩
+theorem check1 : (symRun {} (checkCode .one) (checkPC .one) 2) = some check1.res := by rfl
+abbrev check2.res : Result :=
+  let e0 := (.bin .sltu (eR .x14) (eC 19))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .ne e0 (eC 0) (eC 0x3150) (eC 0x2df4)), .branch, 2, 2⟩
+theorem check2 : (symRun {} (checkCode .two) (checkPC .two) 2) = some check2.res := by rfl
+abbrev check3.res : Result :=
+  let e0 := (.bin .sltu (eR .x14) (eC 20))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .ne e0 (eC 0) (eC 0x372c) (eC 0x3364)), .branch, 2, 2⟩
+theorem check3 : (symRun {} (checkCode .three) (checkPC .three) 2) = some check3.res := by rfl
+abbrev mask1.res : Result :=
+  ⟨⟨{ RegFile.init with r7 := (eC 0x3ff) }, [], []⟩, (.ite .ne (eR .x14) (eC 0x3ff) (eC 0x2bf4) (eC 0x2bec)), .branch, 2, 2⟩
+theorem mask1 : (symRun {} (maskCode .one) (maskPC .one) 2) = some mask1.res := by rfl
+abbrev mask2.res : Result :=
+  ⟨⟨{ RegFile.init with r7 := (eC 0x1ff) }, [], []⟩, (.ite .ne (eR .x14) (eC 0x1ff) (eC 0x3150) (eC 0x3148)), .branch, 2, 2⟩
+theorem mask2 : (symRun {} (maskCode .two) (maskPC .two) 2) = some mask2.res := by rfl
+abbrev mask3.res : Result :=
+  ⟨⟨{ RegFile.init with r7 := (eC 0x3ff) }, [], []⟩, (.ite .ne (eR .x14) (eC 0x3ff) (eC 0x372c) (eC 0x3724)), .branch, 2, 2⟩
+theorem mask3 : (symRun {} (maskCode .three) (maskPC .three) 2) = some mask3.res := by rfl
+abbrev refuse1.res : Result :=
+  let e0 := (bA (eR .x2) (eC 40))
+  let e1 := (.ld e0)
+  let e2 := (bA e1 (eC 1))
+  let e3 := (.bin .sltu e2 (eC 14))
+  ⟨⟨{ RegFile.init with r7 := e3 }, [((mA .x2 40), e2)], [.valid (mA .x2 40) 8]⟩, (.ite .ne e3 (eC 0) (eC 0x2770) (eC 0x2c08)), .branch, 5, 5⟩
+theorem refuse1 : (symRun {} (refusalCode .one) (refusePC .one) 5) = some refuse1.res := by rfl
+abbrev refuse2.res : Result :=
+  let e0 := (bA (eR .x2) (eC 40))
+  let e1 := (.ld e0)
+  let e2 := (bA e1 (eC 1))
+  let e3 := (.bin .sltu e2 (eC 14))
+  ⟨⟨{ RegFile.init with r7 := e3 }, [((mA .x2 40), e2)], [.valid (mA .x2 40) 8]⟩, (.ite .ne e3 (eC 0) (eC 0x2d38) (eC 0x3164)), .branch, 5, 5⟩
+theorem refuse2 : (symRun {} (refusalCode .two) (refusePC .two) 5) = some refuse2.res := by rfl
+abbrev refuse3.res : Result :=
+  let e0 := (bA (eR .x2) (eC 40))
+  let e1 := (.ld e0)
+  let e2 := (bA e1 (eC 1))
+  let e3 := (.bin .sltu e2 (eC 14))
+  ⟨⟨{ RegFile.init with r7 := e3 }, [((mA .x2 40), e2)], [.valid (mA .x2 40) 8]⟩, (.ite .ne e3 (eC 0) (eC 0x3294) (eC 0x3740)), .branch, 5, 5⟩
+theorem refuse3 : (symRun {} (refusalCode .three) (refusePC .three) 5) = some refuse3.res := by rfl
 
 variable {s t : MachineState}
 

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import HT3FrameRows2752
 
 /-! The common list layout and the two header paths of the HT3 heap.
@@ -6,16 +7,37 @@ namespace Alias29.U2752.HT3.Frames
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-set_option autoImplicit false
 set_option maxRecDepth 5500
 set_option maxHeartbeats 850000
 
-shrincs_block install := symRun {} (part 72 20) (pc 72) 20
-shrincs_block parentNode := symRun {} (part 92 11) (pc 92) 11
-shrincs_block tip := symRun {} (part 103 4) (pc 103) 4
-shrincs_block short := symRun {} (part 107 1) (pc 107) 1
-shrincs_block triples := symRun {} (part 108 9) (pc 108) 9
-shrincs_block closeRow := symRun {} (part 117 5) (pc 117) 5
+abbrev install.res : Result :=
+  let e0 := (bL (eR .x18) (eC 5))
+  let e1 := (bA (eR .x9) e0)
+  let e2 := (bA e1 e0)
+  let e3 := (bL (eR .x18) (eC 2))
+  let e4 := (bA e2 e3)
+  let e5 := (bR (eR .x8) (eC 1))
+  let e6 := (bL e5 (eC 6))
+  let e7 := (bA e6 (eC 0x92000))
+  ⟨⟨{ RegFile.init with r9 := (bA e4 e3), r19 := e7, r20 := (eC 0x92000) }, [((mA .x4 24), (eC 0)), ((mA .x4 16), (.bin (.st .w 4) (.ld (bA (eR .x4) (eC 16))) e7)), ((mA .x4 56), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 56))) e4)), ((mA .x4 48), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 48))) e2) e2)), ((mA .x4 8), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 8))) e1) (eR .x17))), ((mA .x4 0), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (eR .x4)) (eR .x9)) (eR .x9)))], [.valid (mA .x4 24) 8, .valid (mA .x4 20) 4, .valid (mA .x4 56) 4, .valid (mA .x4 52) 4, .valid (mA .x4 48) 4, .valid (mA .x4 12) 4, .valid (mA .x4 8) 4, .valid (mA .x4 4) 4, .align8 (eR .x4), .valid (mA .x4 0) 4]⟩, (.ite .eq (eR .x17) (eC 0) (eC 0x119c) (eC 0x1170)), .branch, 20, 20⟩
+theorem install : (symRun {} (part 72 20) (pc 72) 20) = some install.res := by rfl
+abbrev parentNode.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bO (bO (bL (bS (eR .x8) (eR .x13)) (eC 16)) (bL (eR .x14) (eC 28))) (eC 0x3200)), r20 := (eC 0x3200) }, [((mA .x4 16), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 16))) (bA (bL (eR .x8) (eC 7)) (eR .x20))))], [.align8 (eR .x4), .valid (mA .x4 16) 4]⟩, (eC 0x11d4), .jump, 11, 11⟩
+theorem parentNode : (symRun {} (part 92 11) (pc 92) 11) = some parentNode.res := by rfl
+abbrev tip.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bS (eR .x8) (eR .x13)), r20 := (eC 0x200) }, [((mA .x4 16), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 16))) (eC 0)))], [.align8 (eR .x4), .valid (mA .x4 16) 4]⟩, (.ite .geu (eR .x8) (eC 0x200) (eC 0x11b0) (eC 0x11ac)), .branch, 4, 4⟩
+theorem tip : (symRun {} (part 103 4) (pc 103) 4) = some tip.res := by rfl
+abbrev short.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bA (eR .x8) (eC 0xffffffffffffff9c)) }, [], []⟩, (eC 0x11b0), .fuel, 1, 1⟩
+theorem short : (symRun {} (part 107 1) (pc 107) 1) = some short.res := by rfl
+abbrev triples.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bO (bL (eR .x19) (eC 16)) (eC 0x3100)), r20 := (eC 0x3100), r21 := (eC 0x80000) }, [((mA .x4 40), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 40))) (bA (bM (eC 72) (eR .x19)) (eC 0x80000))))], [.align8 (eR .x4), .valid (mA .x4 40) 4]⟩, (eC 0x11d4), .fuel, 9, 12⟩
+theorem triples : (symRun {} (part 108 9) (pc 108) 9) = some triples.res := by rfl
+abbrev closeRow.res : Result :=
+  let e0 := (bA (eR .x8) (eC 1))
+  let e1 := (.bin .sltu e0 (eC 0x338))
+  ⟨⟨{ RegFile.init with r4 := (bA (eR .x4) (eC 64)), r8 := e0, r19 := e1 }, [((mA .x4 32), (eR .x19))], [.valid (mA .x4 32) 8]⟩, (.ite .ne e1 (eC 0) (eC 0x101c) (eC 0x11e8)), .branch, 5, 5⟩
+theorem closeRow : (symRun {} (part 117 5) (pc 117) 5) = some closeRow.res := by rfl
 
 abbrev w (n : Nat) := BitVec.ofNat 64 n
 def addr (j : Nat) := w (0x92000 + 64*j)

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import Images2752
 import Alias29DpMath
 import Alias29TreePoly
@@ -28,11 +29,26 @@ private def testCode := (code.drop 3).take 2
 private def skipCode := (code.drop 5).take 3
 private def emitCode := (code.drop 8).take 6
 
-shrincs_block start := symRun {} startCode 0x20b0 1
-shrincs_block down := symRun {} downCode 0x20b4 2
-shrincs_block test := symRun {} testCode 0x20bc 2
-shrincs_block skipPart := symRun {} skipCode 0x20c4 3
-shrincs_block emit := symRun {} emitCode 0x20d0 6
+abbrev start.res : Result :=
+  ⟨⟨{ RegFile.init with r7 := (eC 0x2000) }, [], []⟩, (eC 0x20b4), .fuel, 1, 1⟩
+theorem start : (symRun {} startCode 0x20b0 1) = some start.res := by rfl
+abbrev down.res : Result :=
+  let e0 := (bS (eR .x11) (eR .x7))
+  ⟨⟨{ RegFile.init with r11 := e0, r28 := e0 }, [], []⟩, (eC 0x20bc), .fuel, 2, 2⟩
+theorem down : (symRun {} downCode 0x20b4 2) = some down.res := by rfl
+abbrev test.res : Result :=
+  let e0 := (.ld (eR .x11))
+  ⟨⟨{ RegFile.init with r5 := e0 }, [], [.valid (mA .x11 0) 8]⟩, (.ite .ltu (eR .x10) e0 (eC 0x20d0) (eC 0x20c4)), .branch, 2, 2⟩
+theorem test : (symRun {} testCode 0x20bc 2) = some test.res := by rfl
+abbrev skipPart.res : Result :=
+  ⟨⟨{ RegFile.init with r10 := (bS (eR .x10) (eR .x5)), r11 := (bA (eR .x11) (eC 0xfffffffffffffff8)) }, [], []⟩, (eC 0x20bc), .jump, 3, 3⟩
+theorem skipPart : (symRun {} skipCode 0x20c4 3) = some skipPart.res := by rfl
+abbrev emit.res : Result :=
+  let e0 := (bS (eR .x28) (eR .x11))
+  let e1 := (bR e0 (eC 3))
+  let e2 := (bA (eR .x14) (eC 0xffffffffffffffff))
+  ⟨⟨{ RegFile.init with r6 := e1, r13 := (bA (eR .x13) (eC 8)), r14 := e2 }, [((mA .x13 0), e1)], [.valid (mA .x13 0) 8]⟩, (.ite .ne e2 (eC 0) (eC 0x20b4) (eC 0x20e8)), .branch, 6, 6⟩
+theorem emit : (symRun {} emitCode 0x20d0 6) = some emit.res := by rfl
 
 def clobber : List Reg := [.x5,.x6,.x10,.x11,.x13,.x14,.x28]
 def loop (k : Nat) : Word := if k = 0 then 0x20e8 else 0x20b4

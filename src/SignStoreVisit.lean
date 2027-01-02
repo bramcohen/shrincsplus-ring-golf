@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignStoreBounds
 
 /-! Paid visit stores on the two sides of the decoder call, checked
@@ -19,9 +20,21 @@ def profileCode : List (BitVec 32) :=
    0x00139393, 0x00736333, 0x02613823, 0x00071337, 0x0e030313, 0x02613c23,
    0x7200006f]
 
-shrincs_block save := symRun {} saveCode 0x13c0#64 3
-shrincs_block pay := symRun { noAlias := true } payCode 0x13cc#64 11
-shrincs_block profile := symRun {} profileCode 0x13f8#64 13
+abbrev save.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x2)), 80#64⟩, (.reg .x20)), (⟨(some (.reg .x2)), 72#64⟩, (.reg .x19)), (⟨(some (.reg .x2)), 64#64⟩, (.reg .x18))], [.valid ⟨(some (.reg .x2)), 80#64⟩ 8, .valid ⟨(some (.reg .x2)), 72#64⟩ 8, .valid ⟨(some (.reg .x2)), 64#64⟩ 8]⟩, (.c 0x13cc#64), .fuel, 3, 3⟩
+theorem save : (symRun {} saveCode 0x13c0#64 3) = some save.res := by rfl
+abbrev pay.res : Result :=
+  let e0 := (.ld (eC 0x1010))
+  ⟨⟨{ RegFile.init with r1 := (eC 0x13f8), r6 := (eC 0x70000), r7 := (eC 0x1000), r15 := e0 }, [(⟨none, 0x70008#64⟩, e0), (⟨none, 0x70000#64⟩, (.ld (eC 0x1008))), ((mA .x2 8), (bA (.ld (bA (eR .x2) (eC 8))) (eC 1))), ((mA .x2 0), (eR .x25))], [.ne ⟨none, 0x1010#64⟩ (mA .x2 0), .ne ⟨none, 0x1010#64⟩ (mA .x2 8), .ne ⟨none, 0x1008#64⟩ (mA .x2 0), .ne ⟨none, 0x1008#64⟩ (mA .x2 8), .valid (mA .x2 8) 8, .valid (mA .x2 0) 8]⟩, (eC 0x16dc), .jump, 11, 11⟩
+theorem pay : (symRun { noAlias := true } payCode 0x13cc#64 11) = some pay.res := by rfl
+abbrev profile.res : Result :=
+  let e0 := (bA (eR .x2) (eC 0xfffffffffffff830))
+  let e1 := (.ld e0)
+  let e2 := (.bin .sltu e1 (eC 0x138))
+  let e3 := (bX e2 (eC 1))
+  let e4 := (bL e3 (eC 1))
+  ⟨⟨{ RegFile.init with r6 := (eC 0x710e0), r7 := e4 }, [((mA .x2 56), (eC 0x710e0)), ((mA .x2 48), (bO (bX (.bin .sltu (.ld (bA (eR .x2) (eC 0xfffffffffffff820))) (eC 0x3c0)) (eC 1)) e4))], [.valid (mA .x2 56) 8, .valid (mA .x2 48) 8, .valid (mA .x2 0xfffffffffffff830) 8, .valid (mA .x2 0xfffffffffffff820) 8]⟩, (eC 0x1b48), .jump, 13, 13⟩
+theorem profile : (symRun {} profileCode 0x13f8#64 13) = some profile.res := by rfl
 
 private theorem code_at : CodeAt image 0x13c0 (saveCode ++ payCode ++ profileCode) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

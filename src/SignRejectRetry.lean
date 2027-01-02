@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignReject
 
 /-! The tail of a paid failure in generators/sign_image_2752.py.
@@ -31,8 +32,13 @@ def resumeCode : List (BitVec 32) :=
 private theorem resume_at : CodeAt image 0x11cc resumeCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block slots := symRun {} retryCode 0x1450 2
-shrincs_block resume := symRun {} resumeCode 0x11cc 21
+abbrev slots.res : Result :=
+  ⟨⟨{ RegFile.init with r6 := (.ld (bA (eR .x2) (eC 8))), r7 := (eC 26) }, [], [.valid (mA .x2 8) 8]⟩, (eC 0x1458), .fuel, 2, 2⟩
+theorem slots : (symRun {} retryCode 0x1450 2) = some slots.res := by rfl
+abbrev resume.res : Result :=
+  let e0 := (.ld (eC 72))
+  ⟨⟨{ RegFile.init with r3 := (eC 0xff6000), r4 := (eC 0x1491), r5 := (eC 0x1000), r6 := e0, r8 := (.ld (bA (eR .x2) (eC 16))), r9 := (.ld (bA (eR .x2) (eC 24))), r25 := (.ld (eR .x2)), r26 := (eC 0x2000000), r27 := (eC 29), r31 := (eC 0x668000) }, [(⟨none, 0x1038#64⟩, (eC 0)), (⟨none, 0x1030#64⟩, e0), (⟨none, 0x1028#64⟩, (.ld (eC 64))), (⟨none, 0x1020#64⟩, (.ld (eC 56))), (⟨none, 0x1018#64⟩, (.ld (eC 48))), (⟨none, 0x1000#64⟩, (eC 3))], [.valid (mA .x2 0) 8, .valid (mA .x2 24) 8, .valid (mA .x2 16) 8]⟩, (eC 0x1220), .fuel, 21, 21⟩
+theorem resume : (symRun {} resumeCode 0x11cc 21) = some resume.res := by rfl
 
 def loadedPaid (s : MachineState) := slots.res.toState s
 def resumed (s : MachineState) := resume.res.toState s

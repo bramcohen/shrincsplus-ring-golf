@@ -21,7 +21,7 @@ theorem Inside.no_stop (here : Inside l s) (r : Word) :
   rw [here.active]
   have range : 0x3000 ≤ s.pc.toNat ∧ s.pc.toNat < 0x6000 := by
     have low : 0x3000 ≤ (base l).toNat := by cases l <;> decide
-    have middle : 0x3000 ≤ (tailPC l).toNat + 100 := by cases l <;> decide
+    have helperLow : 0x3000 ≤ (tailPC l).toNat + 100 := by cases l <;> decide
     have high : (tailPC l).toNat + 284 ≤ 0x6000 := by cases l <;> decide
     rcases here with a | ⟨a,_⟩
     · simp only [body,decide_eq_true_eq] at a
@@ -104,7 +104,7 @@ theorem build_prefix (h : Hash) (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0
   have bound := trace.instructions
   suffices built : Built l h s (relink r t) from
     ⟨_,_,_,_,path,calls,trace,len,by unfold leafSteps; omega,Scan.LowerFrame.leaf built,by omega,built⟩
-  refine ⟨?_,rfl,out.stack,out.fixed,?_⟩
+  refine ⟨?_,rfl,out.stack,out.fixed,⟨t,out,rfl⟩,?_⟩
   · have stop : t.pc = 0 := by rw [out.pc, inv.1]; decide
     change (if t.pc = 0 then r &&& ~~~1#64 else t.pc) = _
     rw [if_pos stop]
@@ -115,4 +115,6 @@ theorem build_prefix (h : Hash) (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0
     rw [start] at first
     exact ⟨v,w,ready,group,first,middle,(linked_part iw r z).2,keep,stored.values,stored.marks⟩
 
+#print axioms Inside.no_stop
+#print axioms build_prefix
 end Alias29.U2752.SignerLog.Leaf

@@ -3,6 +3,7 @@ import Alias29TreeLeafStep
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base Startup Dp
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
@@ -11,7 +12,10 @@ open Pk (hashBufRange writeHash_getMem_ne writeHash_getMem_words writeHash_regsP
 open Alias29.Images.Tree (htN below_sp coefBufA coefBufB)
 open Alias29.Images.Tree (shl_ofNat)
 def CODE_zeroLoop : List (BitVec 32) := [0x0002b023#32, 0x00828293#32, 0xfe62ece3#32]
-shrincs_block zeroLoopSym := symRun {} CODE_zeroLoop 0x1000#64 6
+abbrev zeroLoopSym.res : Result :=
+  let e0 := (zA (zR .x5) (zC 8))
+  ⟨⟨{ RegFile.init with r5 := e0 }, [((zM .x5 0), (zC 0))], [zV .x5 0]⟩, (.ite .ltu e0 (zR .x6) (zC 0x1000) (zC 0x100c)), .branch, 3, 3⟩
+theorem zeroLoopSym : (symRun {} CODE_zeroLoop 0x1000#64 6) = some zeroLoopSym.res := by rfl
 private theorem zeroLoopIndep : allPcIndep CODE_zeroLoop = true := rfl
 private theorem zeroLoopPres : regFilePreserved [.x5] zeroLoopSym.res.st.regs = true := rfl
 
@@ -112,15 +116,31 @@ theorem zeroLoop_spec {image : Image} {base : Word}
         simp only [List.mem_cons, List.not_mem_nil, or_false] at hr; subst hr; omega)]
       exact hmem1 a ha
 def lfZ := (CODE_ht_leaf.drop 25).take 1
-shrincs_block lfZSym := symRun {} lfZ 0x1000#64 30
+abbrev lfZSym.res : Result :=
+  ⟨⟨{ RegFile.init with r27 := (zC 0) }, [], []⟩, (zC 0x1004), .endOfCode, 1, 1⟩
+theorem lfZSym : (symRun {} lfZ 0x1000#64 30) = some lfZSym.res := by rfl
 def lfX : List (BitVec 32) := (CODE_ht_leaf_s5.drop 0).take 11
-shrincs_block lfXSym := symRun {} lfX 0x1000#64 30
+abbrev lfXSym.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (.ld (zR .x2)), r2 := (zA (zR .x2) (zC 128)), r8 := (.ld (zA (zR .x2) (zC 8))), r9 := (.ld (zA (zR .x2) (zC 16))), r18 := (.ld (zA (zR .x2) (zC 24))), r19 := (.ld (zA (zR .x2) (zC 32))), r20 := (.ld (zA (zR .x2) (zC 40))), r21 := (.ld (zA (zR .x2) (zC 48))), r22 := (.ld (zA (zR .x2) (zC 56))), r24 := (.ld (zA (zR .x2) (zC 72))), r27 := (.ld (zA (zR .x2) (zC 96))) }, [], [zV .x2 96, zV .x2 72, zV .x2 56, zV .x2 48, zV .x2 40, zV .x2 32, zV .x2 24, zV .x2 16, zV .x2 8, zV .x2 0]⟩, (zC 0x102c), .endOfCode, 11, 11⟩
+theorem lfXSym : (symRun {} lfX 0x1000#64 30) = some lfXSym.res := by rfl
 def lfInit : List (BitVec 32) := CODE_ht_leaf.take 22
-shrincs_block lfInitSym := symRun {} lfInit 0x1000#64 30
+abbrev lfInitSym.res : Result :=
+  ⟨⟨{ RegFile.init with r2 := (zA (zR .x2) (zC 0xffffffffffffff80)), r5 := (zC 0x1600), r6 := (zC 0x1780), r8 := (zR .x10), r9 := (zR .x11), r18 := (zR .x12), r19 := (zR .x13), r20 := (zR .x14), r21 := (zR .x15), r22 := (zR .x16), r24 := (zC 0) }, [((zM .x2 0xffffffffffffffe0), (zR .x27)), ((zM .x2 0xffffffffffffffc8), (zR .x24)), ((zM .x2 0xffffffffffffffb8), (zR .x22)), ((zM .x2 0xffffffffffffffb0), (zR .x21)), ((zM .x2 0xffffffffffffffa8), (zR .x20)), ((zM .x2 0xffffffffffffffa0), (zR .x19)), ((zM .x2 0xffffffffffffff98), (zR .x18)), ((zM .x2 0xffffffffffffff90), (zR .x9)), ((zM .x2 0xffffffffffffff88), (zR .x8)), ((zM .x2 0xffffffffffffff80), (zR .x1))], [zV .x2 0xffffffffffffffe0, zV .x2 0xffffffffffffffc8, zV .x2 0xffffffffffffffb8, zV .x2 0xffffffffffffffb0, zV .x2 0xffffffffffffffa8, zV .x2 0xffffffffffffffa0, zV .x2 0xffffffffffffff98, zV .x2 0xffffffffffffff90, zV .x2 0xffffffffffffff88, zV .x2 0xffffffffffffff80]⟩, (zC 0x1058), .endOfCode, 22, 22⟩
+theorem lfInitSym : (symRun {} lfInit 0x1000#64 30) = some lfInitSym.res := by rfl
 def lfN : List (BitVec 32) := (leafC4.drop 10).take 1
 def lfR : List (BitVec 32) := (leafC5.drop 0).take 13
-shrincs_block lfNSym := symRun {} lfN 0x1000#64 30
-shrincs_block lfRSym := symRun {} lfR 0x1000#64 30
+abbrev lfNSym.res : Result :=
+  ⟨⟨{ RegFile.init with r10 := (zR .x20) }, [], []⟩, (zC 0x1004), .endOfCode, 1, 1⟩
+theorem lfNSym : (symRun {} lfN 0x1000#64 30) = some lfNSym.res := by rfl
+abbrev lfRSym.res : Result :=
+  let e0 := (zL (zR .x8) (zC 12))
+  let e1 := (zO (zC 0x100) e0)
+  let e2 := (zL (zR .x18) (zC 16))
+  let e3 := (zO e1 e2)
+  let e4 := (zL (zR .x24) (zC 40))
+  let e5 := (zO e3 e4)
+  ⟨⟨{ RegFile.init with r5 := (zC 0), r6 := e5, r7 := e4, r11 := (zC 64), r12 := (zC 0x1040) }, [((zM .x10 8), (zR .x9)), ((zM .x10 0), e5)], [zV .x10 8, zV .x10 0]⟩, (zC 0x1034), .endOfCode, 13, 13⟩
+theorem lfRSym : (symRun {} lfR 0x1000#64 30) = some lfRSym.res := by rfl
 
 section
 variable {image : Image} {T : TreeEnt} {pad : Word} (hT : TreeLayout image T pad) {F l tree lf sv : Nat} {cb : Word}
@@ -139,7 +159,7 @@ theorem lfP_spec (s : MachineState) (hpc : s.pc = T.ht_leaf) (hsp : s.getReg .x2
   obtain ⟨f0, f1, f2, f3, f4, f5, f6, f7, f8, f9⟩ := leafFrame F
   have st1 := symRun_reloc lfInitSym rfl (piece (off' := 0#64) hT.ht_leaf_s0 0 22 (by decide) rfl) s (by rw [hpc, BitVec.add_zero]) (by
     simp only [Result.obligs, lfInitSym.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, hsp, f0, f1, f2, f3, f4, f5, f6, f7, f8, f9]
-    oblw)
+    (repeat' with_reducible apply And.intro; all_goals first | exact True.intro | (apply accessValid_of_nat <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega) | (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)))
   generalize hq : lfInitSym.res.pc.eval s + (T.ht_leaf + 0#64 - 0x1000#64) = q at st1
   have p1 : q = T.ht_leaf + 0x58#64 := hq.symm.trans (bv_reloc_off _ _ _ _ (by simp [lfInitSym.res, E.eval]))
   have r1 : RegsPreserved leafAll s (lfInitSym.res.st.toState s q) := SymState.regsPreserved rfl s _
@@ -149,13 +169,13 @@ theorem lfP_spec (s : MachineState) (hpc : s.pc = T.ht_leaf) (hsp : s.getReg .x2
     simp only [lfInitSym.res, List.mem_cons, List.not_mem_nil, or_false] at hkv
     have ha' := ha _ List.mem_cons_self
     rcases hkv with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only [Addr.eval, E.eval, hsp, f0, f1, f2, f3, f4, f5, f6, f7, f8, f9] <;> rintro rfl <;>
-      natw at ha' <;> omega
+      simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at ha' <;> omega
   have v1 : (lfInitSym.res.st.toState s q).getReg .x2 = BitVec.ofNat 64 F := by
     simp only [SymState.toState_getReg, lfInitSym.res, RegFile.get, E.eval, BinOp.eval, hsp, f0, Nat.add_zero]
   have sv1 : FrameSaved leafSave F s (lfInitSym.res.st.toState s q) := by
     simp only [FrameSaved, leafSave, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-      simp only [SymState.toState_getMem, lfInitSym.res, memEval, Addr.eval, E.eval, hsp, f0, f1, f2, f3, f4, f5, f6, f7, f8, f9] <;> memw
+      simp only [SymState.toState_getMem, lfInitSym.res, memEval, Addr.eval, E.eval, hsp, f0, f1, f2, f3, f4, f5, f6, f7, f8, f9] <;> (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl)
   have w1 : (lfInitSym.res.st.toState s q).getReg .x8 = s.getReg .x10 ∧ (lfInitSym.res.st.toState s q).getReg .x9 = s.getReg .x11 ∧
       (lfInitSym.res.st.toState s q).getReg .x18 = s.getReg .x12 ∧ (lfInitSym.res.st.toState s q).getReg .x19 = s.getReg .x13 ∧
       (lfInitSym.res.st.toState s q).getReg .x20 = s.getReg .x14 ∧ (lfInitSym.res.st.toState s q).getReg .x21 = s.getReg .x15 ∧
@@ -195,7 +215,7 @@ theorem lfX_spec (s : MachineState) (hpc : s.pc = T.ht_leaf + 0x184#64) (hsp : s
   unfold MEMORY_BYTES at hFhi
   have st1 := symRun_reloc lfXSym rfl (piece (off' := 0x184#64) hT.ht_leaf_s5 0 11 (by decide) rfl) s hpc (by
     simp only [Result.obligs, lfXSym.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, hsp]
-    oblw)
+    (repeat' with_reducible apply And.intro; all_goals first | exact True.intro | (apply accessValid_of_nat <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega) | (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)))
   have pc1 := bv_reloc_off T.ht_leaf 0x184#64 (lfXSym.res.pc.eval s) 0x1b0#64 (by simp [lfXSym.res, E.eval])
   have st2 := Steps.of_ret hT.ht_leaf_s5 11 rfl (lfXSym.res.st.toState s (lfXSym.res.pc.eval s + (T.ht_leaf + 0x184#64 - 0x1000#64)))
     (by rw [SymState.toState_pc, pc1, BitVec.add_assoc]; rfl)
@@ -236,7 +256,7 @@ theorem lfQ_spec (s : MachineState) (hpc : s.pc = T.ht_leaf + 0x140#64) (h : Lea
   have e8 : (BitVec.ofNat 64 (0x15d0 + 16 * htL l) + 8#64 : Word) = BitVec.ofNat 64 (0x15d8 + 16 * htL l) := by rw [← BitVec.ofNat_add]; congr 1; omega
   have a4 := symRun_reloc lfRSym rfl (piece (off' := 0x148#64) hT.ht_leaf_s6 0 13 (by decide) rfl) s3 p3 (by
     simp only [Result.obligs, lfRSym.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, x10, e8, BitVec.add_zero]
-    oblw)
+    (repeat' with_reducible apply And.intro; all_goals first | exact True.intro | (apply accessValid_of_nat <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega) | (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)))
   refine ⟨_, ((a1.trans a2).trans a3).trans a4, bv_reloc_off _ _ _ _ (by simp [lfRSym.res, E.eval]), R3.trans (SymState.regsPreserved (clob := callerClob) rfl s3 _) (fun _ h => h) (by decide), fun a ha => ?_,
     rfl, ?_, rfl, rfl, ?_, ?_⟩
   · rw [← M3]
@@ -244,13 +264,13 @@ theorem lfQ_spec (s : MachineState) (hpc : s.pc = T.ht_leaf + 0x140#64) (h : Lea
     intro kv hkv a ha
     simp only [lfRSym.res, List.mem_cons, List.not_mem_nil, or_false] at hkv
     have ha' := ha _ List.mem_cons_self
-    rcases hkv with rfl | rfl <;> simp only [Addr.eval, E.eval, x10, e8, BitVec.add_zero] <;> rintro rfl <;> natw at ha' <;> omega
+    rcases hkv with rfl | rfl <;> simp only [Addr.eval, E.eval, x10, e8, BitVec.add_zero] <;> rintro rfl <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at ha' <;> omega
   · simp only [SymState.toState_getReg, lfRSym.res, RegFile.get, E.eval, x10]
   · rw [← packHdr0_wotsLeaf l lf hm (by omega) hlf hhm, ← y8, ← y18, ← y24]
     simp only [SymState.toState_getMem, lfRSym.res, memEval, Addr.eval, E.eval, BinOp.eval, x10, e8, BitVec.add_zero]
-    memw
+    (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl)
   · simp only [SymState.toState_getMem, lfRSym.res, memEval, Addr.eval, E.eval, BinOp.eval, y9, x10, e8, BitVec.add_zero]
-    memw
+    (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl)
 
 end
 

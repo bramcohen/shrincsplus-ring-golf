@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignUpperSplitSearch
 
 /-! The successful comparison enters the shared divider, then calls
@@ -36,15 +37,34 @@ theorem normal_ptr (l : Level) (j : Nat) :
     rw [normal,eq,BitVec.add_assoc,show 4096#64 + 0xfffffffffffff000#64 = 0#64 from rfl,
       BitVec.add_zero]
 
-shrincs_block div1 := symRun {} (region 0x27c4 4) 0x27c4 4
-shrincs_block div2 := symRun {} (region 0x2d8c 4) 0x2d8c 4
-shrincs_block div3 := symRun {} (region 0x32e8 4) 0x32e8 4
-shrincs_block first1 := symRun {} (region 0x27d4 5) 0x27d4 5
-shrincs_block first2 := symRun {} (region 0x2d9c 5) 0x2d9c 5
-shrincs_block first3 := symRun {} (region 0x32f8 7) 0x32f8 7
-shrincs_block second1 := symRun {} (region 0x27e8 4) 0x27e8 4
-shrincs_block second2 := symRun {} (region 0x2db0 4) 0x2db0 4
-shrincs_block second3 := symRun {} (region 0x3314 4) 0x3314 4
+abbrev div1.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x27d4), r10 := (eR .x11), r11 := (eR .x12), r12 := (eR .x15) }, [], []⟩, (eC 0x151c), .jump, 4, 4⟩
+theorem div1 : (symRun {} (region 0x27c4 4) 0x27c4 4) = some div1.res := by rfl
+abbrev div2.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x2d9c), r10 := (eR .x11), r11 := (eR .x12), r12 := (eR .x15) }, [], []⟩, (eC 0x151c), .jump, 4, 4⟩
+theorem div2 : (symRun {} (region 0x2d8c 4) 0x2d8c 4) = some div2.res := by rfl
+abbrev div3.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x32f8), r10 := (eR .x11), r11 := (eR .x12), r12 := (eR .x15) }, [], []⟩, (eC 0x151c), .jump, 4, 4⟩
+theorem div3 : (symRun {} (region 0x32e8 4) 0x32e8 4) = some div3.res := by rfl
+abbrev first1.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x27e8), r11 := (eR .x8), r13 := (eC 0x42000), r14 := (eC 11), r19 := (eR .x12) }, [], []⟩, (eC 0x20b0), .jump, 5, 5⟩
+theorem first1 : (symRun {} (region 0x27d4 5) 0x27d4 5) = some first1.res := by rfl
+abbrev first2.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x2db0), r11 := (eR .x8), r13 := (eC 0x42000), r14 := (eC 11), r19 := (eR .x12) }, [], []⟩, (eC 0x20b0), .jump, 5, 5⟩
+theorem first2 : (symRun {} (region 0x2d9c 5) 0x2d9c 5) = some first2.res := by rfl
+abbrev first3.res : Result :=
+  let e0 := (bA (eR .x8) (eC 0xfffffffffffff000))
+  ⟨⟨{ RegFile.init with r1 := (eC 0x3314), r7 := (eC 0x1000), r8 := e0, r11 := e0, r13 := (eC 0x42000), r14 := (eC 11), r19 := (eR .x12) }, [], []⟩, (eC 0x20b0), .jump, 7, 7⟩
+theorem first3 : (symRun {} (region 0x32f8 7) 0x32f8 7) = some first3.res := by rfl
+abbrev second1.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x27f8), r10 := (eR .x19), r11 := (eR .x9), r14 := (eC 11) }, [], []⟩, (eC 0x20b0), .jump, 4, 4⟩
+theorem second1 : (symRun {} (region 0x27e8 4) 0x27e8 4) = some second1.res := by rfl
+abbrev second2.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x2dc0), r10 := (eR .x19), r11 := (eR .x9), r14 := (eC 10) }, [], []⟩, (eC 0x20b0), .jump, 4, 4⟩
+theorem second2 : (symRun {} (region 0x2db0 4) 0x2db0 4) = some second2.res := by rfl
+abbrev second3.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x3324), r10 := (eR .x19), r11 := (eR .x9), r14 := (eC 11) }, [], []⟩, (eC 0x20b0), .jump, 4, 4⟩
+theorem second3 : (symRun {} (region 0x3314 4) 0x3314 4) = some second3.res := by rfl
 
 variable {s t : MachineState} {l : Level} {j v : Nat}
 

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import Images2752
 import InputLayout2752
 import SignStartupGuard
@@ -24,7 +25,9 @@ private theorem startup_at :
     CodeAt image 0x1000 (callCode ++ [0x00051463, 0x3580006f]) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block setup := symRun {} callCode 0x1000 4
+abbrev setup.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x1010), r2 := (eC 0x18d0), r11 := (eC 0) }, [], []⟩, (eC 0x5808), .jump, 4, 4⟩
+theorem setup : (symRun {} callCode 0x1000 4) = some setup.res := by rfl
 
 def treeState (s : MachineState) := setup.res.toState s
 

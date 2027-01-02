@@ -33,7 +33,7 @@ Results.
   `vec K (i+1) p' = ∑ p ∈ grid n, K i p p' * vec K i p`: one matrix product `Kf K_{m-1} … K_0 S_0`,
   computed by the pricing side, not bounded in closed form.
 
-New file only; nothing upstream changes.  No `sorry`.
+New file only; nothing upstream changes.  Complete proof.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 open Contacts Batch Finset Return.OrbitBill

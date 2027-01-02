@@ -6,8 +6,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-open TopSeek (Span field draw other)
-set_option autoImplicit false
+open TopSeek (draw other)
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 

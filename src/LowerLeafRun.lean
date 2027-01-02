@@ -35,9 +35,17 @@ structure ResultLeaf (l : Layer) (h : Hash) (s t : MachineState) (seed : BitVec 
   pc : t.pc = nextPC l g i (s.getReg .x1)
   regs : RegsPreserved modified s t
   frame : ∀ a, OutsideLeaf l (12*g+i) (difference l s) a → t.getMem a = s.getMem a
-  trace : ∃ u v, Steps Signer.image s 5 5 u ∧ u.mem = s.mem ∧
+  traceAt : ∃ u v, Steps Signer.image s 5 5 u ∧ u.mem = s.mem ∧
+    u.getReg .x27 = BitVec.ofNat 64 i ∧
     AtChain l u (difference l s) (digits l g) 0 ∧
     Via l h (difference l s) (digits l g) 0 u v ∧ Dispatched l v t g i
+
+theorem ResultLeaf.trace (q : ResultLeaf l h s t seed tree g i) :
+    ∃ u v, Steps Signer.image s 5 5 u ∧ u.mem = s.mem ∧
+    AtChain l u (difference l s) (digits l g) 0 ∧
+    Via l h (difference l s) (digits l g) 0 u v ∧ Dispatched l v t g i := by
+  obtain ⟨u,v,p,mem,_,c,path,out⟩ := q.traceAt
+  exact ⟨u,v,p,mem,c,path,out⟩
 
 theorem leaf (e : AtLeaf h l s seed tree g i) (hi : i < size l g) (sp : s.getReg .x2 = 0x18d0) :
     ∃ t, ResultLeaf l h s t seed tree g i := by
@@ -51,7 +59,8 @@ theorem leaf (e : AtLeaf h l s seed tree g i) (hi : i < size l g) (sp : s.getReg
     ((kept _ (by decide)).trans e.offset)
   have hp := Exact.trans (Exact.trans (Exact.steps p) r) (Exact.steps q)
   refine ⟨t,hi,e,hp.price_eq rfl rfl (by omega),out.pc.trans (by rw [kept .x1 (by decide)]),
-    kept.trans out.regs (by decide) (by decide),?_,u,v,p,mem,c,path,out⟩
+    kept.trans out.regs (by decide) (by decide),?_,u,v,p,mem,
+    (regs .x27 (by decide)).trans e.offset,c,path,out⟩
   intro a ha
   have hf : 12*g+i < 992 := by cases l <;> simp only [size,count] at hi <;> omega
   have safe : unaffected l (difference l s) (slot l 0 0) a := by
@@ -118,4 +127,7 @@ theorem exit (last : i+1 = size l g) (done : g+1 = groups l) :
   rw [q.pc,nextPC,if_neg (by omega),if_neg (by omega)]
 
 end ResultLeaf
+
+#print axioms ResultLeaf.trace
+#print axioms leaf
 end Alias29.U2752.LowerLeaf

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import TreeLeafPrf2752
 import SignAttachedResult
 
@@ -40,8 +41,20 @@ theorem code_at (l : Layer) : CodeAt Signer.image (base l) (code l) := by
 
 private def groupCode (l : Layer) := ((code l).drop 7).take 9
 private def fullCode := TreeLeaf.code.drop 16 |>.take 1
-shrincs_block group512 := symRun {} (groupCode .ht0) 0x1000 9
-shrincs_block group992 := symRun {} (groupCode .ht1) 0x1000 9
+abbrev group512.res : Result :=
+  let e0 := (bS (eC 0x200) (eR .x4))
+  let e1 := (.bin .remu (eR .x4) (eC 12))
+  let e2 := (bA e0 e1)
+  let e3 := (.bin .sltu e2 (eC 12))
+  ⟨⟨{ RegFile.init with r6 := (.bin .divu (eR .x4) (eC 12)), r7 := e2, r8 := e3, r27 := e1 }, [], []⟩, (.ite .ne e3 (eC 0) (eC 0x1028) (eC 0x1024)), .branch, 9, 15⟩
+theorem group512 : (symRun {} (groupCode .ht0) 0x1000 9) = some group512.res := by rfl
+abbrev group992.res : Result :=
+  let e0 := (bS (eC 0x3e0) (eR .x4))
+  let e1 := (.bin .remu (eR .x4) (eC 12))
+  let e2 := (bA e0 e1)
+  let e3 := (.bin .sltu e2 (eC 12))
+  ⟨⟨{ RegFile.init with r6 := (.bin .divu (eR .x4) (eC 12)), r7 := e2, r8 := e3, r27 := e1 }, [], []⟩, (.ite .ne e3 (eC 0) (eC 0x1028) (eC 0x1024)), .branch, 9, 15⟩
+theorem group992 : (symRun {} (groupCode .ht1) 0x1000 9) = some group992.res := by rfl
 
 def groupBlock : Layer → Result | .ht1 => group992.res | _ => group512.res
 

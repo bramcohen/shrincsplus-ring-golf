@@ -4,13 +4,11 @@ import HT3LaunchRefillTable2752
 live right slot and the original tree word. Either tip scan leaves the two
 payload limbs intact. -/
 namespace Alias29.U2752.HT3.Launch.Group
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Frames (addr)
 open TopSeek
-open LeafMark (Mode Runs)
-set_option autoImplicit false
+open LeafMark (Mode)
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 
