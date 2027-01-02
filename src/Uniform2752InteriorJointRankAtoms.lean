@@ -35,6 +35,57 @@ def rankToken (b : Nat) (a : Fin (radix b)) (r : Nat) :=
   (List.finRange (radix b)).flatMap fun y =>
     (List.finRange 16).map (rankAtom b a y r)
 
+private theorem unresolved_congr {b b' : Nat}
+    (hr : radix b = radix b') (hl : lookup b = lookup b')
+    (a y : Fin (radix b)) (r : Nat) (u : Fin 16) (j : Nat) :
+    unresolved b a y r u j =
+      unresolved b' (Fin.cast hr a) (Fin.cast hr y) r u j := by
+  have off : (4 * b + j) % 4 = (4 * b' + j) % 4 := by
+    simp only [Nat.mul_add_mod_self_left]
+  simp only [unresolved, digitAt, Fin.val_cast, hl, off]
+
+private theorem rankAtom_congr {b b' : Nat}
+    (hr : radix b = radix b') (hl : lookup b = lookup b')
+    (a y : Fin (radix b)) (r : Nat) (u : Fin 16) :
+    rankAtom b a y r u =
+      rankAtom b' (Fin.cast hr a) (Fin.cast hr y) r u := by
+  simp only [rankAtom, unresolved_congr hr hl]
+
+private theorem castFinRange {n m : Nat} (h : n = m) :
+    (List.finRange n).map (Fin.cast h) = List.finRange m := by
+  subst m
+  simp only [Fin.cast_refl, List.map_id]
+
+/-- A block representative with the same radix and lookup preserves
+the ordered rank-token list after casting the rank to the new radix. -/
+theorem rankToken_congr {b b' : Nat}
+    (hr : radix b = radix b') (hl : lookup b = lookup b')
+    (a : Fin (radix b)) (r : Nat) :
+    rankToken b a r = rankToken b' (Fin.cast hr a) r := by
+  unfold rankToken
+  rw [← castFinRange hr, List.flatMap_map]
+  apply congrArg (List.flatMap · (List.finRange (radix b)))
+  funext y
+  change (List.finRange 16).map (rankAtom b a y r) =
+    (List.finRange 16).map (rankAtom b' (Fin.cast hr a) (Fin.cast hr y) r)
+  apply List.map_congr_left
+  exact fun u _ => rankAtom_congr hr hl a y r u
+
+/-- The same substitution preserves every ordered list formed blockwise from
+the rank tokens, including the exact atoms used by the canonical tail. -/
+theorem rankToken_flatMap_congr {α : Type} {b b' : Nat}
+    (hr : radix b = radix b') (hl : lookup b = lookup b')
+    (rows : (Nat → List Atom) → List α) :
+    (List.finRange (radix b)).flatMap (fun a => rows (rankToken b a)) =
+      (List.finRange (radix b')).flatMap (fun a => rows (rankToken b' a)) := by
+  rw [← castFinRange hr, List.flatMap_map]
+  apply congrArg (List.flatMap · (List.finRange (radix b)))
+  funext a
+  exact congrArg rows (funext (rankToken_congr hr hl a))
+
+#print axioms rankToken_congr
+#print axioms rankToken_flatMap_congr
+
 private theorem ones {α : Type} (l : List α) : (l.map (fun _ => 1 : α → Nat)).sum = l.length := by
   induction l with
   | nil => simp

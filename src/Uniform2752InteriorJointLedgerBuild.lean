@@ -277,6 +277,18 @@ def blockAtoms (b sup force c_in m_arr : ℕ) :
     Uniform2752InteriorBandCore.Exact.block M_in
       (Uniform2752InteriorBandCore.Exact.rankToken book a) 1 c_in m_arr
 
+/-- Canonical tail atoms agree with the atoms at the physical block. -/
+theorem blockAtoms_at_block (b sup force c_in m_arr : ℕ) :
+    blockAtoms b sup force c_in m_arr =
+      (List.finRange (Short2755.Primary.RootGame.Alias29.Paths.radix b)).flatMap
+        (fun a => Uniform2752InteriorBandCore.Exact.block (buildMaskIn b sup force)
+          (Uniform2752InteriorBandCore.Exact.rankToken b a) 1 c_in m_arr) :=
+  Uniform2752InteriorBandCore.Exact.rankToken_flatMap_congr (bookOf_radix_eq b)
+    (bookOf_lookup_eq b)
+    (fun t => Uniform2752InteriorBandCore.Exact.block (buildMaskIn b sup force) t 1 c_in m_arr)
+
+#print axioms blockAtoms_at_block
+
 /-- Exact `(quietCount, loudCount)` partition of the 16-mask survivor table at `c_out`;
     by `Exact.conserve`, `qCount + lCount ≤ n^(1 + c_in + m_arr + forced) * v_poly[c_out]`. -/
 def tailMaskCounts (M : Uniform2752InteriorBandMatrix.MatIn)
