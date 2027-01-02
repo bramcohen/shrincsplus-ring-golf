@@ -87,3 +87,7 @@ field equality proofs elaborated and the final printed axiom report
 was empty. The same experiment removed 494,282 raw bytes in frames.
 Counting that raw figure as incremental would double-count savings
 from R3. The complete packed certificate build remains a gap.
+
+On the same pin, tools/build.py also completed RecodeStreams2752.
+Measured by counting generated evaluation commands, 165 stream
+comparisons ran without length or byte mismatches.
