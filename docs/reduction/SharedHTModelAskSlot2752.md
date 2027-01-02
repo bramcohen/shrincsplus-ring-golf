@@ -68,6 +68,15 @@ fresh-call trace. This is a conditional adapter, not the missing
 physical packet comparison. Root offers use a separate draw site
 array and require their own packet-to-site inverse.
 
+The domain input can be a single bound on the actual call list.
+`CausalOrdinalTrace.requestPrefix` preserves agreement of each
+reached table with the merged cylinder hash, and
+`nextUnread_mem_calls` places its next unread query in that actual
+call list. Therefore a native timed-footprint theorem covering all
+calls by the finite domain supplies the decoder's domain premise at
+every reached prefix. This avoids a separate induction over the
+ordinal trace for domain coverage.
+
 In a replay under the completed catalogue, the physical tip
 header supplies the installed rank. For a double tip the earlier
 read already identified the scratch word, so the second packet
