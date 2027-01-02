@@ -1,10 +1,7 @@
-import ReaderLinkPackets2752
+import ReaderLinkPacketCore2752
 import SignLogUpperQueries2752
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.LinkReadout
 open ShrincsGolf Finset
-open Uniform2754.Menu (Answer)
-open Short2755.Windows (floorQ)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
@@ -12,10 +9,8 @@ set_option maxHeartbeats 2200000
 set_option exponentiation.threshold 10000
 set_option maxRecDepth 16000
 
-variable {N : ℕ}
 
 open _root_.Alias29.U2752.PacketClassifier
-open _root_.Alias29.U2752.Verifier.Leaf (Packet)
 open _root_.Alias29.Images
 open ShrincsGolfCandidate.S2795.Wire
 
@@ -26,7 +21,6 @@ open Uniform2752.GiveUp.LogRows (upperDigits)
 open Uniform2752.Digest (Place)
 open _root_.Alias29.U2752.LogHeap.Logical (Inputs)
 open _root_.Alias29.U2752.LogHeap.Logical.Upper (load read_query six_answer repeat_header)
-open Short2755.Primary.RootGame.Alias29.External.Projection (frame msg frame_eq)
 
 variable (I : Inputs) (k : Fin 3) (p : Place)
 
