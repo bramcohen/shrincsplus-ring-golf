@@ -156,6 +156,16 @@ def compare(base, front, proc):
             print(mask, "omit", len(full)-len(after), sum(full.values())-sum(after.values()),
                   "live", *(int(m in after) for m in ("Uniform2752S1bCheckFast",
                   "Uniform2752S1bEvalGen2752", "Uniform2752RetainedFrontSieveFast")))
+        # RS-37 overlaps two proposed cuts. Include the additional Reader
+        # roots to catch dependencies that the certificate alone misses.
+        targets = ("Uniform2752SweepDonor", "Uniform2752SweepBoardPrice",
+                   "Uniform2752LateProductFastDPRates")
+        print("RS-37 raw", *(full[m] for m in targets))
+        for mask in ("H", "L", "HL"):
+            blocked = {m for letter in mask for m in PROVIDERS[letter]}
+            active = cuts[mask] if mask in cuts else reach(blobs, CONTROL | ALT, blocked)
+            print("RS-37 without", mask, *(int(m in active) for m in targets),
+                  sum(active.get(m, 0) for m in targets))
         return full, evaluator, heavy, cuts
 
     a, x, h, c = measure(base)

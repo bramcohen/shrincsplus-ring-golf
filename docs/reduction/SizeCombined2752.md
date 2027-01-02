@@ -942,3 +942,27 @@ before, zero of either after. The literal pattern `≤[ims]` occurs
 occur in the source projection, in Uniform2754HighSourceTop at
 line 53 and Alias29ContactsPairTape at line 45. These counts
 measure text changes. Full elaboration remains a gap.
+
+#### RS-37 and the Heavy and Late replacements
+
+The RS-37 lines in `size_rp1_front_2752` measure reachability
+by walking imports from the certificate, Images and the extra
+Reader roots. Both replay trees give the same results. The
+three indicator columns below record whether each module is
+reachable. The last column sums raw source bytes for those
+modules alone.
+
+| Omitted provider | SweepDonor | SweepBoardPrice | LateProductFastDPRates | Raw B |
+|---|---:|---:|---:|---:|
+| None | 1 | 1 | 1 | 295,206 |
+| Heavy | 0 | 0 | 1 | 104,189 |
+| Late | 1 | 1 | 0 | 191,017 |
+| Both | 0 | 0 | 0 | 0 |
+
+In the control for the parser comparison, the measured R1 file
+sizes including imports are 86,920 B, 68,819 B and 88,703 B in
+table order. Compaction of these files contributes zero additional
+bytes to a plan that removes both providers without reintroducing
+any of these dependencies. Recheck the imports of the actual
+replacements before using this conclusion. Neither replacement
+is proved by the reachability test.
