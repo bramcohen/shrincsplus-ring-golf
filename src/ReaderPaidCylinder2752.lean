@@ -656,7 +656,31 @@ theorem builder_unclassified {x : Paid} {d w u o v : MachineState} {l : Layer} {
 def callerReads (h : Hash) (l : Layer) (o : MachineState) :=
   queryTrace h (selfRunUntil image (stop l) CYCLE_LIMIT o)
 
-theorem paid_record_with_trace {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem result_bound {h : Hash} {l : Layer} {o z v : MachineState}
+    {n m r k : ℕ} {pairs : Lower.Pairs}
+    (a : Prefix image h (stop l) o z n) (b : Prefix image h (stop l) o v m)
+    (args : Attached.Inputs l r k pairs z) (pc : z.pc = resultPC l) (one : z.getReg .x10 = 1)
+    (other : v.pc = resultPC l) : m ≤ n := by
+  obtain ⟨e,j,path,_,_,avoids⟩ := cut_avoids_result h args pc one
+  have endAt : Endpoint image (stop l) e := Or.inl (Or.inl path.pc)
+  have le : m ≤ n + j := by
+    by_contra gt
+    have full := (a.trans path.path).finish endAt (Nat.le_of_not_ge gt)
+    have rem := congrArg Prod.snd (b 0)
+    rw [Nat.zero_add,full] at rem
+    dsimp only at rem
+    omega
+  by_contra lt
+  obtain ⟨v',pre,ne⟩ := avoids (m-n) (by omega) (by omega)
+  have both := a.trans pre
+  rw [show n + (m-n) = m by omega] at both
+  exact ne ((congrArg MachineState.pc (prefix_unique both b)).trans other)
+
+def reportNode (l : Layer) (r : ℕ) (pairs : Lower.Pairs) (z : MachineState) :=
+  let ptr := Lower.chosen (lower l) r 0 pairs
+  BitVec.ofNat 129 (HT3.value (z.getMem ptr) (z.getMem (ptr + 8)))
+
+theorem paid_record_with_result {D : Finset Query} (hb : Bank.book ⊆ D)
     (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
     (c : Fin (newCT (layerNumber l).succ.val))
     {x : Paid} {d w u o : MachineState} {y : ℕ}
@@ -669,6 +693,11 @@ theorem paid_record_with_trace {D : Finset Query} (hb : Bank.book ⊆ D)
         n + m ≤ SignerLog.Scan.TargetStages.Retry.A5.allowance l) ∧
       (∀ q ∈ callerReads x.h l o, row2752 q ≠ none →
         ∃ j : PaidCell D p l, j.val.val = q ∧ seenMap D p l x.h qs j = some (x.h q)) ∧
+      (∀ z n, Prefix image x.h (stop l) o z n →
+        Attached.Route.Report SignerLog.Scan.retryExtra x.p l o z → z.getReg .x10 = 1 →
+        ∀ pairs, Picked x.p l pairs z →
+        ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
+          PaidTerminalNode p l t c (seenMap D p l x.h qs) b i (reportNode l i.val pairs z)) ∧
       ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
         readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
   obtain ⟨v₀, bs, build, stored⟩ := entry.tagged_builder tag
@@ -718,7 +747,7 @@ theorem paid_record_with_trace {D : Finset Query} (hb : Bank.book ⊆ D)
     have hst : startsPaid p l t c x.h a :=
       ⟨x, d, w, u, o, v₀, y, bs, launch, entry, rfl, same, carry, tag, build, sh, ready⟩
     obtain ⟨pairs, args, pick⟩ := build_inputs_of_won entry ready run
-    refine ⟨qs, b, paidQs, ⟨x.h, a, G, qs, z, hst, run, hcov, rfl, hshows⟩, ?_, ?_, ?_⟩
+    refine ⟨qs, b, paidQs, ⟨x.h, a, G, qs, z, hst, run, hcov, rfl, hshows⟩, ?_, ?_, ?_, ?_⟩
     · refine ⟨a,z,_,_,(preEntry.trans preBuild).trans preSetup,trRun,?_⟩
       have hreq := SignerLog.Scan.TargetStages.Retry.request_room x.p l
       omega
@@ -736,6 +765,24 @@ theorem paid_record_with_trace {D : Finset Query} (hb : Bank.book ⊆ D)
       have seen := mem.resolve_left (fun h => hasRow (builder_unclassified entry build h))
       obtain ⟨j,eq⟩ := hcov q seen
       exact ⟨j,eq,by simp only [seenMap,eq,if_pos seen]⟩
+    · intro v n pre rep one ps picked i hi
+      have path := (preBuild.trans preSetup).trans preRun
+      have saved := entry.req.toSaved.move rep.frame rep.base
+      have args' := picked.inputs saved ((rep.selected one).1.trans entry.req.cursor)
+      have len := Nat.le_antisymm
+        (result_bound path pre args run.result.1.pc run.result.1.one rep.back)
+        (result_bound pre path args' rep.back one run.result.1.pc)
+      subst n
+      have sameState := prefix_unique pre path
+      subst v
+      have hr := (row_placeAt l i).trans hi.symm
+      have hd := depth_eq_of_row hr
+      have lift : Picked (placeAt l i) l ps z := by
+        refine ⟨?_,?_,?_,picked.digits⟩
+        · rw [hd]; exact picked.left
+        · rw [hd]; exact picked.right
+        · rw [hr]; exact picked.trail
+      exact ⟨x.h,a,G,qs,z,hst,run,hcov,rfl,hshows,ps,lift,rfl⟩
     intro i hi
     obtain ⟨zEnd, jCut, treeCut, capCut, out⟩ :=
       SignerLog.Scan.PathWindow.cut x.h args run.result.1.pc run.result.1.one
@@ -752,6 +799,25 @@ theorem paid_record_with_trace {D : Finset Query} (hb : Bank.book ⊆ D)
       ← hshows x.p i hi pairs pick]
     have hdiv : Lower.divisor (lower l) = newCT (layerNumber l).val := by cases l <;> rfl
     rw [hdiv]
+
+theorem paid_record_with_trace {D : Finset Query} (hb : Bank.book ⊆ D)
+    (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val))
+    {x : Paid} {d w u o : MachineState} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y u o)
+    (same : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
+    (carry : readTarget o = c.val) (tag : TaggedLeaf x.h l o t)
+    (hit : (treeRun x.h u l).1.pc = successPC l) :
+    ∃ qs b, heapPaid x.p l qs ∧ paidHit (D := D) p l t c (seenMap D p l x.h qs) b ∧
+      (∃ a z n m, Prefix image x.h (stop l) u a n ∧ TracePrefix x.h (stop l) a z m qs ∧
+        n + m ≤ SignerLog.Scan.TargetStages.Retry.A5.allowance l) ∧
+      (∀ q ∈ callerReads x.h l o, row2752 q ≠ none →
+        ∃ j : PaidCell D p l, j.val.val = q ∧ seenMap D p l x.h qs j = some (x.h q)) ∧
+      ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
+        readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
+  obtain ⟨qs,b,paid,ok,trace,reads,_,target⟩ :=
+    paid_record_with_result hb p l t c launch entry same carry tag hit
+  exact ⟨qs,b,paid,ok,trace,reads,target⟩
 
 theorem paid_record_with_rows {D : Finset Query} (hb : Bank.book ⊆ D)
     (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
@@ -914,6 +980,8 @@ def reader_fo {D : Finset Query} (hb : Bank.book ⊆ D) (base : Calls D)
 #print axioms paidHit.entry_success_of_match
 #print axioms builder_unclassified
 #print axioms paidHit.caller_support
+#print axioms result_bound
+#print axioms paid_record_with_result
 #print axioms paid_record_with_trace
 #print axioms paid_record_with_rows
 #print axioms paid_record
