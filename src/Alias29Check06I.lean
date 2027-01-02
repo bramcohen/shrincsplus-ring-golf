@@ -154,49 +154,37 @@ theorem X64 : x64 = phase 64 6 10 := phaseNext 64 6 9 _ _ B9 C9
 theorem size1u16 : shapeSafe 6 10 (phase 16 6 1) := by
   rw [←C1]
   decide +kernel
-#print axioms size1u16
 theorem size2u16 : shapeSafe 6 9 (phase 16 6 2) := by
   rw [←C2]
   decide +kernel
-#print axioms size2u16
 theorem size3u16 : shapeSafe 6 8 (phase 16 6 3) := by
   rw [←C3]
   decide +kernel
-#print axioms size3u16
 theorem size4u16 : shapeSafe 6 7 (phase 16 6 4) := by
   rw [←C4]
   decide +kernel
-#print axioms size4u16
 theorem size5u16 : shapeSafe 6 6 (phase 16 6 5) := by
   rw [←C5]
   decide +kernel
-#print axioms size5u16
 theorem size6u16 : shapeSafe 6 5 (phase 16 6 6) := by
   rw [←C6]
   decide +kernel
-#print axioms size6u16
 theorem size7u16 : shapeSafe 6 4 (phase 16 6 7) := by
   rw [←C7]
   decide +kernel
-#print axioms size7u16
 theorem size8u16 : shapeSafe 6 3 (phase 16 6 8) := by
   rw [←C8]
   decide +kernel
-#print axioms size8u16
 theorem size9u16 : shapeSafe 6 2 (phase 16 6 9) := by
   rw [←C9]
   decide +kernel
-#print axioms size9u16
 theorem size10u16 : shapeSafe 6 1 (phase 16 6 10) := by
   rw [←C10]
   decide +kernel
-#print axioms size10u16
 theorem size10u32 : shapeSafe 6 1 (phase 32 6 10) := by
   rw [←X32]
   decide +kernel
-#print axioms size10u32
 theorem size10u64 : shapeSafe 6 1 (phase 64 6 10) := by
   rw [←X64]
   decide +kernel
-#print axioms size10u64
 end Alias29.Integer.Alias29Check06
