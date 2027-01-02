@@ -148,6 +148,52 @@ def queries (l : Layer) (I : Inputs) (h : Hash) : Config → List Query
   | ⟨H,.matched li ri,_⟩ => [pairQuery l I H li ri]
   | _ => []
 
+/-- A lower-heap request uses the next rank of its active frame. Double tips also use scratch. -/
+structure DrawOrdinal where
+  frame : ℕ
+  rank : ℕ
+  scratch : Bool
+  deriving DecidableEq
+
+/-- Ordinals corresponding to the ordered calls of this phase, before any commit or refusal. -/
+def drawOrdinals (l : Layer) : Config → List DrawOrdinal
+  | ⟨H, .tip, _⟩ =>
+    match l with
+    | .ht0 => [⟨H.active, H.top.recs.length, false⟩]
+    | _ => [⟨H.active, H.top.recs.length, true⟩, ⟨H.active, H.top.recs.length, false⟩]
+  | ⟨H, .matched _ _, _⟩ => [⟨H.active, H.top.recs.length, false⟩]
+  | _ => []
+
+theorem queries_length_drawOrdinals (l : Layer) (I : Inputs) (h : Hash) (c : Config) :
+    (queries l I h c).length = (drawOrdinals l c).length := by
+  rcases c with ⟨H, ph, L⟩
+  cases ph <;> cases l <;> rfl
+
+/-- Agreement on the reference queries of a phase fixes its exact next heap and calls. -/
+theorem phase_replay_of_agreement {h' : Hash} (c : Config)
+    (agree : ∀ q ∈ queries l I h c, h' q = h q) :
+    succ l I h' c = succ l I h c ∧ queries l I h' c = queries l I h c := by
+  rcases c with ⟨H, ph, L⟩
+  cases ph with
+  | seek => exact ⟨rfl, rfl⟩
+  | row => exact ⟨rfl, rfl⟩
+  | resume _ => exact ⟨rfl, rfl⟩
+  | stopped => exact ⟨rfl, rfl⟩
+  | matched li ri =>
+    have answer := agree (pairQuery l I H li ri) (by simp [queries])
+    exact ⟨by simp only [succ, matchedNext, answer], rfl⟩
+  | tip =>
+    change ∀ q ∈ tipCallsH l I h H, h' q = h q at agree
+    have first := agree (TopHash.packet (tipWordsH l I H)) (by simp [tipCallsH])
+    have answer : tipAnswerH l I h' H = tipAnswerH l I h H := by
+      unfold tipAnswerH
+      rw [first]
+      cases l with
+      | ht0 => rfl
+      | ht1 => exact agree _ (by simp [tipCallsH, extraH])
+      | ht2 => exact agree _ (by simp [tipCallsH, extraH])
+    exact ⟨by simp only [succ, answer], by simp only [queries, tipCallsH, first]⟩
+
 theorem succ_seek : succ l I h ⟨H,.seek,L⟩ = seekNext l H L := rfl
 theorem succ_row :
     succ l I h ⟨H,.row,L⟩ = if 2 ≤ H.active then rowNext l H (H.curIdx l) L else rootNext l H L := rfl
@@ -894,6 +940,27 @@ noncomputable def trail (l : Layer) (I : Inputs) (h : Hash) : Config → ℕ →
   | _, 0 => []
   | c, n + 1 => queries l I h c ++ trail l I h (succ l I h c) n
 
+/-- Replaying the issued answers fixes the finite orbit endpoint and its whole ordered trail. -/
+theorem trail_replay_of_agreement {h' : Hash} (c : Config) (n : ℕ)
+    (agree : ∀ q ∈ trail l I h c n, h' q = h q) :
+    (succ l I h')^[n] c = (succ l I h)^[n] c ∧
+      trail l I h' c n = trail l I h c n := by
+  induction n generalizing c with
+  | zero => exact ⟨rfl, rfl⟩
+  | succ n ih =>
+    have first : ∀ q ∈ queries l I h c, h' q = h q := by
+      intro q present
+      apply agree q
+      exact List.mem_append_left _ present
+    obtain ⟨step, calls⟩ := phase_replay_of_agreement c first
+    have rest : ∀ q ∈ trail l I h (succ l I h c) n, h' q = h q := by
+      intro q present
+      apply agree q
+      exact List.mem_append_right _ present
+    obtain ⟨endpoint, tail⟩ := ih (succ l I h c) rest
+    exact ⟨by simpa only [Function.iterate_succ_apply, step] using endpoint,
+      by simp only [trail, step, calls, tail]⟩
+
 theorem trail_eq (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H t) (c : Config) (n : ℕ) :
     (detPhases (I := I) (h := h) B offer).trail c n = trail l I h c n := by
   induction n generalizing c with
@@ -997,6 +1064,9 @@ theorem search_pair (B : Books l Inv) {s₁ s₂ : MachineState} (at₁ : AtSeek
 #print axioms HeadDet.forget
 #print axioms head_det_of
 #print axioms head_step
+#print axioms queries_length_drawOrdinals
+#print axioms phase_replay_of_agreement
+#print axioms trail_replay_of_agreement
 #print axioms head_trail_eq
 #print axioms search_det_head
 #print axioms search_det
