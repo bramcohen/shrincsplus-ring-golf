@@ -416,23 +416,24 @@ The script merges bramcohen/bundle-0101e at b3f589989c with the
 indicated #623 or RP-1 pin using git merge-tree. It walks both
 Uniform2752CertificateReduced and Images2752 with the build
 tool's header_imports. It excludes the external ShrincsGolf
-library and counts raw blob bytes once per local module.
+library, including its measured 30 B top-level import stub,
+and counts raw blob bytes once per local module.
 The final flags record reachability of OutsideTripleOwnerKeepTotal,
 ChainWarmFour, JointShiftDeck and JointMonotone, in that order.
 
 | Cumulative pin | Modules | Source B | Removed B | Added B | Change on common paths B | Net change B |
 |---|---:|---:|---:|---:|---:|---:|
-| f490388a89, control | 15,170 | 62,757,447 | | | | |
-| 1775d3c2a0, Rim invoice | 15,045 | 62,246,869 | 511,204 | 0 | +626 | −510,578 |
-| 13fc94fdb7, older Warm | 15,044 | 62,240,631 | 6,290 | 0 | +52 | −6,238 |
-| 105c9621bd, supplied deck | 15,044 | 62,241,308 | 0 | 0 | +677 | +677 |
-| 78a223ddf7, generic owner | 15,042 | 62,234,965 | 10,738 | 4,101 | +294 | −6,343 |
-| 57c116f118, forward price | 15,044 | 62,236,438 | 4,955 | 7,959 | −1,531 | +1,473 |
-| d10bd99adc, lane identities | 15,044 | 62,231,142 | 5,657 | 4,652 | −4,291 | −5,296 |
-| 0d45856518, owner sum | 14,880 | 61,576,282 | 663,923 | 8,965 | +98 | −654,860 |
-| 9016e1756c, installed proof | 14,880 | 61,576,290 | 0 | 0 | +8 | +8 |
-| 6b701cfe52, Warm values | 14,882 | 61,577,619 | 0 | 2,118 | −789 | +1,329 |
-| 9e222c91ca, low consumers | 14,884 | 61,578,522 | 0 | 5,867 | −4,964 | +903 |
+| f490388a89, control | 15,169 | 62,757,417 | | | | |
+| 1775d3c2a0, Rim invoice | 15,044 | 62,246,839 | 511,204 | 0 | +626 | −510,578 |
+| 13fc94fdb7, older Warm | 15,043 | 62,240,601 | 6,290 | 0 | +52 | −6,238 |
+| 105c9621bd, supplied deck | 15,043 | 62,241,278 | 0 | 0 | +677 | +677 |
+| 78a223ddf7, generic owner | 15,041 | 62,234,935 | 10,738 | 4,101 | +294 | −6,343 |
+| 57c116f118, forward price | 15,043 | 62,236,408 | 4,955 | 7,959 | −1,531 | +1,473 |
+| d10bd99adc, lane identities | 15,043 | 62,231,112 | 5,657 | 4,652 | −4,291 | −5,296 |
+| 0d45856518, owner sum | 14,879 | 61,576,252 | 663,923 | 8,965 | +98 | −654,860 |
+| 9016e1756c, installed proof | 14,879 | 61,576,260 | 0 | 0 | +8 | +8 |
+| 6b701cfe52, Warm values | 14,881 | 61,577,589 | 0 | 2,118 | −789 | +1,329 |
+| 9e222c91ca, low consumers | 14,883 | 61,578,492 | 0 | 5,867 | −4,964 | +903 |
 
 These are measured source bytes against the previous row. The
 total decrease is 1,178,925 B. The invoice step removes 125 modules.
@@ -459,6 +460,16 @@ JointShiftZero. Removing both plus JointShiftForwardPrice exposes
 25,665 raw bytes. These are measured import cuts with no charge
 for the absent proofs and no overlap credit. Both JointShiftJoined
 and JointShiftWild consume the forward price.
+
+At 9e222c91ca the two parents of JointShiftDeck are unchanged.
+The row and roll proofs now have only JointShiftDeck as a direct
+importer. Measured by omitting both LocalFourNatural and
+JointShiftJoined, six modules totaling 13,342 B drop out,
+including those proofs. JointShiftWild still needs the forward
+price, which imports the deck value. Omitting RetainAssembly
+alone drops six modules totaling 16,648 B but keeps all five
+watched Shift modules. These are separate source experiments,
+with no charge for replacement proofs and no additive credit.
 
 #### Matched package measurements
 
@@ -516,3 +527,34 @@ f490388a89 control. The resulting tree is
 715f0b2b30e97dc42e880c7bfdf0726c3c4ca8a6.
 The change adds eight source bytes and restores 67 files and
 353,552 B at R4 on that control, all measured.
+
+To reproduce the paired measurement before 9016e1756c, start
+with the merge tree printed for the stage and set TREE to its
+object ID. Use a disposable index in a fresh directory.
+
+```sh
+(
+  set -eu
+  scratch=$(mktemp -d)
+  export GIT_INDEX_FILE="$scratch/index"
+  path=src/Uniform2754ChainRimAccepted.lean
+  fix=9016e1756c17d8729bb82883a879a02b7c47cee1
+  test "$(git rev-parse "$TREE:$path")" = "$(git rev-parse "$fix^:$path")"
+  git read-tree "$TREE"
+  git update-index --cacheinfo "100644,$(git rev-parse "$fix:$path"),$path"
+  git write-tree
+  rm "$GIT_INDEX_FILE"
+  rmdir "$scratch"
+)
+```
+
+Use the resulting ID as TREE for the packer. Measured on
+0d45856518 this gives exactly 7d358bd8cf17914299fff2ac5249f60e96c683b1,
+the merged 9016e1756c tree. This checks the pairing independently
+of the sizes.
+
+The guarded control measured 39,602,894 B in 577 entries before
+repair and 39,862,790 B in 586 after repair. The measured increase
+is 259,896 B. The latter control is 6,308,358 B over the cap.
+The checker reported only the size excess on both. Neither run
+establishes that the packed proofs elaborate.

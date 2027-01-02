@@ -59,7 +59,8 @@ def main():
             blobs = {}
             for line in files.splitlines():
                 info, path = line.split("\t", 1)
-                if path.endswith(".lean") and not path.startswith("src/ShrincsGolf/"):
+                if (path.endswith(".lean") and path != "src/ShrincsGolf.lean"
+                        and not path.startswith("src/ShrincsGolf/")):
                     blobs[path[4:-5].replace("/", ".")] = info.split()[-1]
             sizes = closure(blobs, read)
             print(tag, tree, len(sizes), sum(sizes.values()), *(int(m in sizes) for m in WATCH))
@@ -91,6 +92,20 @@ def main():
                                  ("Deck", "DeckValue", "Row", "Roll")]:
                     after = closure(blobs, read, omit={shift+s for s in suffixes})
                     print("block", "+".join(suffixes), len(sizes)-len(after), sum(sizes.values())-sum(after.values()))
+            if tag == "low":
+                prefix = "Uniform2754ChainRadiusProofJointShift"
+                for suffix in ("Deck", "DeckValue", "Row", "Roll", "ForwardPrice"):
+                    target = prefix + suffix
+                    print("low-imports", suffix,
+                          *sorted(m for m in sizes if target in read(blobs[m])[1]))
+                for targets in [("Uniform2752RetainAssembly",), ("Uniform2752LocalFourM1",),
+                                ("Uniform2752LocalFourNatural",), (prefix+"Joined",),
+                                ("Uniform2752LocalFourNatural", prefix+"Joined")]:
+                    after = closure(blobs, read, omit=set(targets))
+                    print("low-omit", *targets, len(sizes)-len(after),
+                          sum(sizes.values())-sum(after.values()),
+                          *(int(prefix+s in after) for s in
+                            ("Deck", "DeckValue", "Row", "Roll", "ForwardPrice")))
             previous = sizes
         reader.stdin.close()
 
