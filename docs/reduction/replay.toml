@@ -2950,3 +2950,14 @@ missing = "Requires the paired original and re-encoded bin and load sources and 
 [size_repeat_2752]
 note = "SizeRepeat2752.md"
 missing = "Needs the external RT-01 emitted venue tree and corresponding inverse R1 name map."
+
+[size_s1b_delta_2752]
+note = "SizeS1bDelta2752.md"
+needs = ["git"]
+commits = ["e14a14b9617168f9055f850be9b8a6d0be7b5c2f"]
+line_count = 4
+sha256 = "06be354cdbcd590a8aa5597f20f4fdd41dc5d02f3a0ddf247bba157228a8f5fd"
+
+[size_shared_proofs_2752]
+note = "SizeSharedProofs2752.md"
+missing = "Needs the RT-01 R4 tree before minification. Reproduction commands in the note."
