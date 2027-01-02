@@ -138,11 +138,30 @@ def TagLeafProjection.leaf {B : Type} (proj : TagLeafProjection B) (b : B) : Rea
   pk := proj.pk b
   desk := proj.desk b
 
+/-- Use a prepared leaf family as the projection for the concrete population. -/
+def TagLeafProjection.ofLeaf {B : Type} (leaf : B → ReaderLeaf) : TagLeafProjection B where
+  carry b := (leaf b).carry
+  coins b := (leaf b).coins
+  pk b := (leaf b).pk
+  desk b := (leaf b).desk
+
+theorem TagLeafProjection.ofLeaf_leaf {B : Type} (leaf : B → ReaderLeaf) :
+    (TagLeafProjection.ofLeaf leaf).leaf = leaf := by
+  funext b
+  cases (leaf b) <;> rfl
+
 /-- `panels` induced by a `TagLeafProjection`. -/
 def TagLeafProjection.panels {Z : Type} [Fintype Z] (D : Finset ShrincsGolf.Query)
     (T : Tags (RawTable × Experiment.Seed D) Z) (proj : TagLeafProjection T.B) :
     T.B → PhysicalTag SignerLog.sub.sizes Empty :=
   panels D T proj.leaf
+
+theorem TagLeafProjection.ofLeaf_panels {Z : Type} [Fintype Z] (D : Finset ShrincsGolf.Query)
+    (T : Tags (RawTable × Experiment.Seed D) Z) (leaf : T.B → ReaderLeaf) :
+    (TagLeafProjection.ofLeaf leaf).panels D T = fun b => (leaf b).physical := by
+  funext b
+  change ((TagLeafProjection.ofLeaf leaf).leaf b).physical = (leaf b).physical
+  rw [TagLeafProjection.ofLeaf_leaf]
 
 /-- `panels_service` for any `TagLeafProjection`, discharging `s.Four`, `s.Calm`, and `service = some s`. -/
 theorem TagLeafProjection.panels_service {Z : Type} [Fintype Z] (D : Finset ShrincsGolf.Query)
@@ -482,6 +501,8 @@ def logReaderOfInputs
     S.transfer
 
 #print axioms reader_rows
+#print axioms TagLeafProjection.ofLeaf_leaf
+#print axioms TagLeafProjection.ofLeaf_panels
 #print axioms TagLeafProjection.panels_service
 #print axioms defaultTagLeafProjection
 #print axioms boundsOpenOfInputs
