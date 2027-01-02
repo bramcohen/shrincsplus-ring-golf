@@ -2995,3 +2995,17 @@ commits = [
 ]
 line_count = 11
 sha256 = "886c252c635bbce2b7fc186b773e498ab5d1ab5383fef24237cf92484878fd9c"
+
+[size_late_reach_2752]
+note = "SizeLateExact2752.md"
+needs = ["git"]
+commits = ["fa76a6e26b7d657aceedc67aeb2d9429e30c44dc"]
+line_count = 8
+sha256 = "f4b84fe12ba718645020eadfef5f221381b3c9f8c82f309207a8cdea7c58618b"
+
+[size_late_exact_2752]
+note = "SizeLateExact2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 6
+sha256 = "41b079889b5b833879d4179f9329aedf97ff22252bd65230253184509dd022cc"
