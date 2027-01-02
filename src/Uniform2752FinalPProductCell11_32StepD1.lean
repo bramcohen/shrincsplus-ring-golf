@@ -147,5 +147,4 @@ private theorem step_fast_6 : checkRange 0 2002 (checkStepFast 11 32 9 15 rad11_
 theorem step_block_6 : checkRange 0 2002 (checkStepAt 11 32 9 rad11_32 quota11_32 stateBankCell sharedEBank panelOnes panelMask 6 bank6_11_32 bank7_11_32) = true :=
   checkStepFast_to_checkStep 11 32 9 15 rad11_32 quota11_32 stateBankCell sharedEBank 6 cBank_6 bank6_11_32 bank7_11_32 checkRankInv9_ok cBank_6_eq cMeta_ok_6 step_fast_6
 
-#print axioms step_block_6
 end Uniform2754.ChainDetailed.Product.Cell11_32

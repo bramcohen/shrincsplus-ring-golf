@@ -33,27 +33,26 @@ private abbrev sLeaf_4 : ℕ → ℕ × ℕ :=
 
 private abbrev sE_4 (i : ℕ) : PairBank := PairBank.build sLeaf_4 6 i 32
 
-private theorem sR_4_0 : PairBank.navEqRange bank4_17_32 5 sE_4 0 8 = true := by decide +kernel
-private theorem sR_4_8 : PairBank.navEqRange bank4_17_32 5 sE_4 8 8 = true := by decide +kernel
-private theorem sR_4_16 : PairBank.navEqRange bank4_17_32 5 sE_4 16 8 = true := by decide +kernel
-private theorem sR_4_24 : PairBank.navEqRange bank4_17_32 5 sE_4 24 8 = true := by decide +kernel
+private abbrev N0 (i : ℕ) := PairBank.navEqRange bank4_17_32 5 sE_4 i 8 = true
+private theorem sR_4_0 : N0 0 := by decide +kernel
+private theorem sR_4_8 : N0 8 := by decide +kernel
+private theorem sR_4_16 : N0 16 := by decide +kernel
+private theorem sR_4_24 : N0 24 := by decide +kernel
 
 private theorem bank4_eq_checked :
     bank4_17_32 = PairBank.build sLeaf_4 (stateBankDepth 9) 0 1 :=
   PairBank.eq_build_of_navEqRange sLeaf_4 6 5 32 bank4_17_32 rfl (by decide +kernel)
     (PairBank.navEqRange_join4 0 8 sR_4_0 sR_4_8 sR_4_16 sR_4_24)
 
+private def pW0 := (checkedStepBank_wf_and_step (by decide : 4 < 11) rfl checkRankInv9_ok
+    Cell17_16.wf_ok_5 cBank_4_eq cMeta_ok_4 bank4_noSentinel10 bank4_eq_checked)
 theorem wf_ok_4 :
     checkRange 0 2002 (checkWellFormedAt 17 stateBankCell 4 bank4_17_32) = true :=
-  (checkedStepBank_wf_and_step (by decide : 4 < 11) rfl checkRankInv9_ok
-    Cell17_16.wf_ok_5 cBank_4_eq cMeta_ok_4 bank4_noSentinel10 bank4_eq_checked).1
+  pW0.1
 
 theorem step_block_4 :
     checkRange 0 2002 (checkStepAt 17 32 9 rad17_32 quota17_32
       stateBankCell sharedEBank panelOnes panelMask 4 bank4_17_32 bank5_17_32) = true :=
-  (checkedStepBank_wf_and_step (by decide : 4 < 11) rfl checkRankInv9_ok
-    Cell17_16.wf_ok_5 cBank_4_eq cMeta_ok_4 bank4_noSentinel10 bank4_eq_checked).2
+  pW0.2
 
-#print axioms wf_ok_4
-#print axioms step_block_4
 end Uniform2754.ChainDetailed.Product.Cell17_32
