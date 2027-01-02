@@ -50,7 +50,7 @@ theorem movedRow_memberOfFreshRow (e : SeededRows a Q input) (prefix : Tp (min 4
   rw [liftedPerm2752_row]
   simp only [memberOfFreshRow, Equiv.apply_symm_apply]
 
-/-- A relocated ticket gives a fresh row with the same raw, coin and salt fields and the same reserved prefix. -/
+/-- A relocated ticket gives a fresh row with the same observation head and reserved prefix. -/
 theorem member_realign (u : SeededMember a Q input) (S' : SeedWords)
     (after : Tables (domain a Q))
     (agree : ∀ q : ↥(domain a Q),
@@ -63,24 +63,33 @@ theorem member_realign (u : SeededMember a Q input) (S' : SeedWords)
     ∃ v : SeededMember a Q input,
       let g := movedRow a Q input v
       g.2.1 = e.2.1 ∧ g.2.2.2.1 = e.2.2.2.1 ∧ g.2.2.1 = aligned ∧
-        rowValue a Q input g = (S', x.2) ∧ v.val.2.2.2.2.1 = u.val.2.2.2.2.1 := by
+        rowValue a Q input g = (S', x.2) ∧ v.val.2.2.2.2.1 = u.val.2.2.2.2.1 ∧
+        obsHead a Q input g = obsHead a Q input e := by
   intro e x aligned
   let y : Payload := (S', x.2)
   let pairing := decoded_fiber_realign a Q input e.2.1.1 e.2.2.1 after x y rfl agree
   let j := pairing ⟨e.2.2.2.2, rfl⟩
   let g : SeededRows a Q input := (e.1, e.2.1, aligned, e.2.2.2.1, j.val)
   have value : rowValue a Q input g = y := j.property
+  obtain ⟨decisions, carry, words⟩ :=
+    posterior_inputs_realign a Q input e.2.1.1 e.2.2.1 after x.1 S' agree
   have sourceFresh := movedRow_fresh a Q input u
   have live : rowFresh a Q input g = true := by
     change decide (usable (rowDecisions a Q input e.2.1.1 e.2.2.1 x.1)) = true at sourceFresh
     change decide (usable (rowDecisions a Q input e.2.1.1 aligned (rowValue a Q input g).1)) = true
-    rw [value, ← rowDecisions_realign a Q input e.2.1.1 x.1 S' e.2.2.1 after agree]
+    rw [value, ← decisions]
     exact sourceFresh
+  have sameDecoder : rowDecoder a Q input e.2.1.1 e.2.2.1 x.1 =
+      rowDecoder a Q input e.2.1.1 aligned S' := by
+    simp only [rowDecoder, decisions, carry]
+  have sameHead : obsHead a Q input g = obsHead a Q input e := by
+    simp only [obsHead, rowShifted, targetDecoder_normalizedShift, value]
+    rw [← sameDecoder, ← words]
   let v := memberOfFreshRow a Q input g u.val.2.2.2.2.1 live
   refine ⟨v, ?_⟩
   dsimp only
   rw [show movedRow a Q input v = g from movedRow_memberOfFreshRow a Q input g _ live]
-  exact ⟨rfl, rfl, rfl, value, rfl⟩
+  exact ⟨rfl, rfl, rfl, value, rfl, sameHead⟩
 
 #print axioms memberOfFreshRow
 #print axioms movedRow_memberOfFreshRow
