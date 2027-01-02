@@ -21,6 +21,16 @@ def corePair (den : ℕ) (M : MatIn) (c j : ℕ) (x : List ℕ) : Pair :=
   let ab := Uniform2752InteriorBandMatrix.split mk M c j x
   ⟨scaled den (ab.1 * coreScale M j),scaled den (ab.2 * coreScale M j)⟩
 
+/-- A canonical core row pays its own split exactly at the matching gate. -/
+theorem coreExactPiece (den n h : ℕ) (m : Bool) (M : MatIn) (c j t : ℕ)
+    (row : List ℕ) (ht : t ≤ 1) :
+    Fits (atKey n h m c (min j M.l) t (corePair den M c j row))
+      (localFee den n h m (coreParts mk M (c,j,t,row))) := by
+  rw [coreFee den n h m M c j t row ht]
+  apply atGate
+  unfold corePair
+  constructor <;> simp
+
 private theorem scaleMono (den s : ℕ) {x y : ℕ} (h : x ≤ y) :
     scaled den (x*s) ≤ scaled den (y*s) := by
   unfold scaled
@@ -54,6 +64,7 @@ theorem tailPiece (den n h : ℕ) (m : Bool) (M : MatIn) (c j t : ℕ)
   constructor <;> dsimp <;> linarith
 
 #print axioms corePiece
+#print axioms coreExactPiece
 #print axioms tailPiece
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated
