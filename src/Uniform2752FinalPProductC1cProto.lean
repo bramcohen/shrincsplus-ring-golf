@@ -1173,7 +1173,27 @@ theorem checkContractMeta_congr_j4 (q capN : ℕ) (sBank : NatBank) (eBank : Edg
   unfold checkContractMeta shapeOf
   rfl
 
-#print axioms buildContractBank_congr_j4
-#print axioms checkContractMeta_congr_j4
+
+theorem pbEq16 (f : ℕ → ℕ × ℕ) (t : PairBank)
+    (hc : t.canonTop 4 = true := by decide +kernel)
+    (h0 : t.nav 4 0 = PairBank.build f 7 0 16 := by decide +kernel)
+    (h1 : t.nav 4 1 = PairBank.build f 7 1 16 := by decide +kernel)
+    (h2 : t.nav 4 2 = PairBank.build f 7 2 16 := by decide +kernel)
+    (h3 : t.nav 4 3 = PairBank.build f 7 3 16 := by decide +kernel)
+    (h4 : t.nav 4 4 = PairBank.build f 7 4 16 := by decide +kernel)
+    (h5 : t.nav 4 5 = PairBank.build f 7 5 16 := by decide +kernel)
+    (h6 : t.nav 4 6 = PairBank.build f 7 6 16 := by decide +kernel)
+    (h7 : t.nav 4 7 = PairBank.build f 7 7 16 := by decide +kernel)
+    (h8 : t.nav 4 8 = PairBank.build f 7 8 16 := by decide +kernel)
+    (h9 : t.nav 4 9 = PairBank.build f 7 9 16 := by decide +kernel)
+    (h10 : t.nav 4 10 = PairBank.build f 7 10 16 := by decide +kernel)
+    (h11 : t.nav 4 11 = PairBank.build f 7 11 16 := by decide +kernel)
+    (h12 : t.nav 4 12 = PairBank.build f 7 12 16 := by decide +kernel)
+    (h13 : t.nav 4 13 = PairBank.build f 7 13 16 := by decide +kernel)
+    (h14 : t.nav 4 14 = PairBank.build f 7 14 16 := by decide +kernel)
+    (h15 : t.nav 4 15 = PairBank.build f 7 15 16 := by decide +kernel) :
+    t = PairBank.build f 11 0 1 :=
+  PairBank.eq_build_of_navOK f 7 4 16 t rfl hc
+    ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15,trivial⟩
 
 end Uniform2754.ChainDetailed.Product.CellCommon
