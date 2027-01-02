@@ -29,6 +29,16 @@ theorem sound {r : Record} {L : List RankAtom} (e : L = fastRanks r.p)
 
 abbrev Book := ℕ → {r : Record // Good r}
 
+inductive BTree (α : Type) where
+  | f (a : α)
+  | p (k : ℕ) (a b : α)
+  | n (k : ℕ) (l r : BTree α)
+
+def BTree.get {α : Type} : BTree α → ℕ → α
+  | .f a, _ => a
+  | .p k a b, x => if x < k then a else b
+  | .n k l r, x => if x < k then l.get x else r.get x
+
 def getK (B : Book) (p : Pattern) (c f i : ℕ) : ℕ :=
   let r := (B (rankTwoKey p)).val
   if p.length = 4 ∧ p = r.p ∧ c+f ≤ r.n then
