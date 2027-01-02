@@ -1,3 +1,4 @@
+import Alias29SymIrAbbrev
 import Alias29SrSpec
 import Alias29TreeDouble
 /- Adapted from 2756 Match search routines. -/
@@ -6,6 +7,7 @@ set_option linter.unusedSimpArgs false
 namespace Alias29.Images.FieldTree.Sr
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open Alias29.SymIr
 open ShrincsGolfCandidate.S2795.Machine.Base Dp
 open ShrincsGolfCandidate.S2795.Wire ShrincsGolfCandidate.S2795.Scheme
 open Startup
@@ -25,12 +27,12 @@ theorem packHdr0_or_pair_hiN (kind layer idx1 idx2 step : Nat) (l r : Node) :
   exact packHdr0_or_hiMask kind layer idx1 idx2 step (hiMaskOf [l, r]) (by rw [hiMaskOf_pair]; omega)
 
 private def hmmBlk : List (BitVec 32) := CODE_hash_merge_m.take 18
-abbrev hmmSym.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x17) (.c 1#64))
-  let e1 : E := (.bin .or e0 (.reg .x14))
-  let e2 : E := (.bin .sll e1 (.c 40#64))
-  let e3 : E := (.bin .or (.reg .x10) e2)
-  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := (.c 0x1000#64), r7 := e3, r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x1040#64) }, [(⟨none, 0x1038#64⟩, (.c 0#64)), (⟨none, 0x1030#64⟩, (.c 0#64)), (⟨none, 0x1028#64⟩, (.reg .x16)), (⟨none, 0x1020#64⟩, (.reg .x15)), (⟨none, 0x1018#64⟩, (.reg .x13)), (⟨none, 0x1010#64⟩, (.reg .x12)), (⟨none, 0x1008#64⟩, (.reg .x11)), (⟨none, 0x1000#64⟩, e3)], []⟩, (.c 0x1048#64), .endOfCode, 18, 18⟩
+abbrev hmmSym.res : Result :=
+  let e0 := (bL (eR .x17) (eC 1))
+  let e1 := (bO e0 (eR .x14))
+  let e2 := (bL e1 (eC 40))
+  let e3 := (bO (eR .x10) e2)
+  ⟨⟨{ RegFile.init with r5 := (eC 0), r6 := (eC 0x1000), r7 := e3, r10 := (eC 0x1000), r11 := (eC 64), r12 := (eC 0x1040) }, [((mN 0x1038), (eC 0)), ((mN 0x1030), (eC 0)), ((mN 0x1028), (eR .x16)), ((mN 0x1020), (eR .x15)), ((mN 0x1018), (eR .x13)), ((mN 0x1010), (eR .x12)), ((mN 0x1008), (eR .x11)), ((mN 0x1000), e3)], []⟩, (eC 0x1048), .endOfCode, 18, 18⟩
 theorem hmmSym : (symRun {} hmmBlk 0x1000#64 24) = some hmmSym.res := by rfl
 private theorem hmmIndep : allPcIndep hmmBlk = true := rfl
 private theorem hmmPres : regFilePreserved hashMergeMClob hmmSym.res.st.regs = true := rfl

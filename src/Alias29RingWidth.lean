@@ -1,7 +1,9 @@
+import Alias29SymIrAbbrev
 import Alias29RingSweep
 namespace Alias29.Images.Ring
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open Alias29.SymIr
 open ShrincsGolfCandidate.S2795.Machine.Base
 set_option maxHeartbeats 210000
 set_option maxRecDepth 4200
@@ -10,44 +12,44 @@ open Dp (MemEqOutside)
 set_option linter.unusedSimpArgs false
 open ShrincsGolfCandidate.S2795.Scheme
 
-abbrev go.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r3 := (.c 131#64), r8 := (.bin .add (.reg .x8) (.c 0xfffffffffffffff8#64)), r9 := (.bin .add (.reg .x9) (.c 0xffffffffffffffff#64)), r19 := (.c 0xb8020#64), r20 := (.c 0xa8000#64), r30 := (.c 0x25c0#64) }, [], []⟩, (.c 0x2f8c#64), .endOfCode, 8, 8⟩
+abbrev go.res : Result :=
+  ⟨⟨{ RegFile.init with r3 := (eC 131), r8 := (bA (eR .x8) (eC 0xfffffffffffffff8)), r9 := (bA (eR .x9) (eC 0xffffffffffffffff)), r19 := (eC 0xb8020), r20 := (eC 0xa8000), r30 := (eC 0x25c0) }, [], []⟩, (eC 0x2f8c), .endOfCode, 8, 8⟩
 theorem go : (symRun {} (part 55 8) (pc 55) 60) = some go.res := by rfl
-abbrev countSites.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x10) (.c 0x118#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.bin .add e1 (.reg .x9))
-  let e3 : E := (.bin .add e2 (.c 1#64))
-  let e4 : E := (.bin .sll (.c 1#64) e3)
-  ⟨⟨{ RegFile.init with r21 := e4, r22 := (.c 1#64) }, [], [.valid ⟨(some (.reg .x10)), 0x118#64⟩ 8]⟩, (.ite .ltu e4 (.reg .x23) (.c 0x2fa8#64) (.c 0x2fa4#64)), .branch, 6, 6⟩
+abbrev countSites.res : Result :=
+  let e0 := (bA (eR .x10) (eC 0x118))
+  let e1 := (.ld e0)
+  let e2 := (bA e1 (eR .x9))
+  let e3 := (bA e2 (eC 1))
+  let e4 := (bL (eC 1) e3)
+  ⟨⟨{ RegFile.init with r21 := e4, r22 := (eC 1) }, [], [.valid (mA .x10 0x118) 8]⟩, (.ite .ltu e4 (eR .x23) (eC 0x2fa8) (eC 0x2fa4)), .branch, 6, 6⟩
 theorem countSites : (symRun {} (part 63 6) (pc 63) 60) = some countSites.res := by rfl
-abbrev limitSites.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r21 := (.reg .x23) }, [], []⟩, (.c 0x2fa8#64), .endOfCode, 1, 1⟩
+abbrev limitSites.res : Result :=
+  ⟨⟨{ RegFile.init with r21 := (eR .x23) }, [], []⟩, (eC 0x2fa8), .endOfCode, 1, 1⟩
 theorem limitSites : (symRun {} (part 69 1) (pc 69) 60) = some limitSites.res := by rfl
-abbrev configure.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.ld (.reg .x8))
-  let e1 : E := (.un (.ld .hu 2) e0)
-  let e2 : E := (.bin .sll (.reg .x9) (.c 26#64))
-  ⟨⟨{ RegFile.init with r6 := (.c 45#64), r22 := (.c 0#64), r24 := (.bin .sll (.un (.ld .bu 5) e0) (.c 8#64)), r25 := e1, r27 := (.bin .add e2 (.c 0x100#64)), r29 := (.bin .add (.bin .add (.bin .add (.bin .sll e1 (.c 14#64)) e2) (.c 0x100#64)) (.bin .sll (.un (.ld .bu 6) e0) (.c 8#64))), r31 := (.c 0#64) }, [], [.valid ⟨(some (.reg .x8)), 6#64⟩ 1, .valid ⟨(some (.reg .x8)), 2#64⟩ 2, .align8 (.reg .x8), .valid ⟨(some (.reg .x8)), 5#64⟩ 1]⟩, (.ite .ne (.reg .x9) (.c 45#64) (.c 0x2ffc#64) (.c 0x2fe0#64)), .branch, 14, 14⟩
+abbrev configure.res : Result :=
+  let e0 := (.ld (eR .x8))
+  let e1 := (.un (.ld .hu 2) e0)
+  let e2 := (bL (eR .x9) (eC 26))
+  ⟨⟨{ RegFile.init with r6 := (eC 45), r22 := (eC 0), r24 := (bL (.un (.ld .bu 5) e0) (eC 8)), r25 := e1, r27 := (bA e2 (eC 0x100)), r29 := (bA (bA (bA (bL e1 (eC 14)) e2) (eC 0x100)) (bL (.un (.ld .bu 6) e0) (eC 8))), r31 := (eC 0) }, [], [.valid (mA .x8 6) 1, .valid (mA .x8 2) 2, .align8 (eR .x8), .valid (mA .x8 5) 1]⟩, (.ite .ne (eR .x9) (eC 45) (eC 0x2ffc) (eC 0x2fe0)), .branch, 14, 14⟩
 theorem configure : (symRun {} (part 70 14) (pc 70) 60) = some configure.res := by rfl
-abbrev lastRow.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x10) (.c 0x428#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.un (.ld .bu 6) e1)
-  let e3 : E := (.bin .add e2 (.c 13#64))
-  let e4 : E := (.bin .sll e3 (.c 8#64))
-  let e5 : E := (.ld (.reg .x8))
-  let e6 : E := (.un (.ld .hu 0) e5)
-  ⟨⟨{ RegFile.init with r6 := e4, r26 := e6, r31 := (.bin .add (.bin .add (.bin .sll e6 (.c 14#64)) (.reg .x27)) e4) }, [], [.align8 (.reg .x10), .valid ⟨(some (.reg .x10)), 0x42e#64⟩ 1, .align8 (.reg .x8), .valid ⟨(some (.reg .x8)), 0#64⟩ 2]⟩, (.c 0x2ffc#64), .endOfCode, 7, 7⟩
+abbrev lastRow.res : Result :=
+  let e0 := (bA (eR .x10) (eC 0x428))
+  let e1 := (.ld e0)
+  let e2 := (.un (.ld .bu 6) e1)
+  let e3 := (bA e2 (eC 13))
+  let e4 := (bL e3 (eC 8))
+  let e5 := (.ld (eR .x8))
+  let e6 := (.un (.ld .hu 0) e5)
+  ⟨⟨{ RegFile.init with r6 := e4, r26 := e6, r31 := (bA (bA (bL e6 (eC 14)) (eR .x27)) e4) }, [], [.align8 (eR .x10), .valid (mA .x10 0x42e) 1, .align8 (eR .x8), .valid (mA .x8 0) 2]⟩, (eC 0x2ffc), .endOfCode, 7, 7⟩
 theorem lastRow : (symRun {} (part 84 7) (pc 84) 60) = some lastRow.res := by rfl
-abbrev switchRow.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x21) (.c 5#64))
-  let e1 : E := (.bin .sub (.reg .x20) e0)
-  let e2 : E := (.bin .add (.reg .x9) (.c 0xffffffffffffffff#64))
-  ⟨⟨{ RegFile.init with r6 := e1, r8 := (.bin .add (.reg .x8) (.c 0xfffffffffffffff8#64)), r9 := e2, r19 := e1, r20 := (.reg .x19), r30 := (.bin .add (.reg .x30) (.c 0xffffffffffffffe0#64)) }, [], []⟩, (.ite .ge e2 (.c 0#64) (.c 0x2f8c#64) (.c 0x31f4#64)), .branch, 8, 8⟩
+abbrev switchRow.res : Result :=
+  let e0 := (bL (eR .x21) (eC 5))
+  let e1 := (bS (eR .x20) e0)
+  let e2 := (bA (eR .x9) (eC 0xffffffffffffffff))
+  ⟨⟨{ RegFile.init with r6 := e1, r8 := (bA (eR .x8) (eC 0xfffffffffffffff8)), r9 := e2, r19 := e1, r20 := (eR .x19), r30 := (bA (eR .x30) (eC 0xffffffffffffffe0)) }, [], []⟩, (.ite .ge e2 (eC 0) (eC 0x2f8c) (eC 0x31f4)), .branch, 8, 8⟩
 theorem switchRow : (symRun {} (part 209 8) (pc 209) 60) = some switchRow.res := by rfl
-abbrev leave.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r8 := (.reg .x19), r18 := (.ld (.bin .add (.reg .x10) (.c 0x110#64))), r21 := (.bin .srl (.reg .x21) (.c 1#64)) }, [], [.valid ⟨(some (.reg .x10)), 0x110#64⟩ 8]⟩, (.c 0x3200#64), .endOfCode, 3, 3⟩
+abbrev leave.res : Result :=
+  ⟨⟨{ RegFile.init with r8 := (eR .x19), r18 := (.ld (bA (eR .x10) (eC 0x110))), r21 := (bR (eR .x21) (eC 1)) }, [], [.valid (mA .x10 0x110) 8]⟩, (eC 0x3200), .endOfCode, 3, 3⟩
 theorem leave : (symRun {} (part 217 3) (pc 217) 60) = some leave.res := by rfl
 
 def width (h j : Nat) := min (2^(h+j+1)) 2049

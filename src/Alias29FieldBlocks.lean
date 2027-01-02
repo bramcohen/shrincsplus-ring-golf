@@ -1,8 +1,10 @@
+import Alias29SymIrAbbrev
 import Alias29Reloc
 import Alias29Sections
 namespace Alias29.Images.Fields
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open Alias29.SymIr
 open ShrincsGolfCandidate.S2795.Machine.Base Sections
 set_option maxHeartbeats 200000
 set_option maxRecDepth 4000
@@ -20,25 +22,25 @@ variable {im : Image} {base : Word}
 def readHalf (s : MachineState) (off : Word) :=
   (s.setReg .x7 ((s.getHalfword (s.getReg .x7 + off)).zeroExtend 64)).setPC (s.pc+4)
 def c0 := window CODE_decode_hmsg_fields 0 51
-abbrev b0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.ld (.c 0x1048#64))
-  let e1 : E := (.bin .srl e0 (.c 14#64))
-  let e2 : E := (.bin .divu e1 (.c 0x1491#64))
-  let e3 : E := (.bin .remu e2 (.c 255#64))
-  let e4 : E := (.ld (.c 0x1040#64))
-  let e5 : E := (.bin .srl e4 (.c 29#64))
-  let e6 : E := (.bin .sltu (.reg .x16) (.c 0x3c0#64))
-  let e7 : E := (.bin .sltu (.reg .x12) (.c 0x138#64))
-  let e8 : E := (.bin .add e6 e7)
-  let e9 : E := (.bin .sub (.c 6#64) e8)
-  let e10 : E := (.bin .sll (.c 0xffffffffffffffff#64) e9)
-  let e11 : E := (.bin .xor e10 (.c 0xffffffffffffffff#64))
-  let e12 : E := (.bin .and e5 e11)
-  let e13 : E := (.ld (.c 0x1058#64))
-  let e14 : E := (.bin .and e13 (.c 1#64))
-  let e15 : E := (.bin .sll e14 (.c 45#64))
-  let e16 : E := (.bin .and e4 (.c 0x1ff#64))
-  ⟨⟨{ RegFile.init with r5 := (.c 0x1000#64), r6 := (.c 255#64), r7 := (.bin .add (.bin .sll e3 (.c 1#64)) (.c 0xffc000#64)), r14 := e4, r15 := (.bin .divu e2 (.c 255#64)), r16 := e3, r17 := (.c 0xffc000#64), r28 := e12, r29 := e15, r31 := (.c 0x10e0#64) }, [(⟨none, 0x1108#64⟩, (.bin .or (.bin .or (.bin .or (.bin .srl e4 (.c 35#64)) (.bin .srl (.bin .sll e0 (.c 50#64)) (.c 21#64))) (.bin .sll (.bin .and (.ld (.c 0x1050#64)) (.c 3#64)) (.c 43#64))) e15)), (⟨none, 0x1110#64⟩, e12), (⟨none, 0x1118#64⟩, e9), (⟨none, 0x10e0#64⟩, (.bin .or (.bin .or (.bin .or e16 (.bin .sll (.reg .x16) (.c 9#64))) (.bin .sll (.reg .x13) (.c 19#64))) (.bin .sll (.reg .x12) (.c 28#64)))), (⟨none, 0x1100#64⟩, (.reg .x12)), (⟨none, 0x10f8#64⟩, (.reg .x13)), (⟨none, 0x10f0#64⟩, (.reg .x16)), (⟨none, 0x10e8#64⟩, e16)], []⟩, (.c 0x10cc#64), .endOfCode, 51, 60⟩
+abbrev b0.res : Result :=
+  let e0 := (.ld (eC 0x1048))
+  let e1 := (bR e0 (eC 14))
+  let e2 := (bD e1 (eC 0x1491))
+  let e3 := (bE e2 (eC 255))
+  let e4 := (.ld (eC 0x1040))
+  let e5 := (bR e4 (eC 29))
+  let e6 := (bU (eR .x16) (eC 0x3c0))
+  let e7 := (bU (eR .x12) (eC 0x138))
+  let e8 := (bA e6 e7)
+  let e9 := (bS (eC 6) e8)
+  let e10 := (bL (eC 0xffffffffffffffff) e9)
+  let e11 := (bX e10 (eC 0xffffffffffffffff))
+  let e12 := (bN e5 e11)
+  let e13 := (.ld (eC 0x1058))
+  let e14 := (bN e13 (eC 1))
+  let e15 := (bL e14 (eC 45))
+  let e16 := (bN e4 (eC 0x1ff))
+  ⟨⟨{ RegFile.init with r5 := (eC 0x1000), r6 := (eC 255), r7 := (bA (bL e3 (eC 1)) (eC 0xffc000)), r14 := e4, r15 := (bD e2 (eC 255)), r16 := e3, r17 := (eC 0xffc000), r28 := e12, r29 := e15, r31 := (eC 0x10e0) }, [((mN 0x1108), (bO (bO (bO (bR e4 (eC 35)) (bR (bL e0 (eC 50)) (eC 21))) (bL (bN (.ld (eC 0x1050)) (eC 3)) (eC 43))) e15)), ((mN 0x1110), e12), ((mN 0x1118), e9), ((mN 0x10e0), (bO (bO (bO e16 (bL (eR .x16) (eC 9))) (bL (eR .x13) (eC 19))) (bL (eR .x12) (eC 28)))), ((mN 0x1100), (eR .x12)), ((mN 0x10f8), (eR .x13)), ((mN 0x10f0), (eR .x16)), ((mN 0x10e8), e16)], []⟩, (eC 0x10cc), .endOfCode, 51, 60⟩
 theorem b0 : (symRun { noAlias := true } c0 4096#64 52) = some b0.res := by rfl
 theorem run0 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 0) (ho : b0.res.obligs s) :
     Steps im s 51 60 (post base 0 b0.res s) :=
@@ -58,13 +60,13 @@ theorem half0 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 51)
   rw [Micro.exec, LoadKind.width, if_pos ho]
   rfl
 def c1 := window CODE_decode_hmsg_fields 52 15
-abbrev b1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .remu (.reg .x15) (.reg .x6))
-  let e1 : E := (.bin .srl (.reg .x7) (.c 4#64))
-  let e2 : E := (.bin .srl e1 (.c 4#64))
-  let e3 : E := (.bin .srl e2 (.c 4#64))
-  let e4 : E := (.bin .and e3 (.c 15#64))
-  ⟨⟨{ RegFile.init with r7 := (.bin .add (.bin .sll e0 (.c 1#64)) (.reg .x17)), r15 := (.bin .divu (.reg .x15) (.reg .x6)), r16 := e0, r28 := e4 }, [(⟨(some (.reg .x5)), 0x400#64⟩, (.bin (.st .b 3) (.bin (.st .b 2) (.bin (.st .b 1) (.bin (.st .b 0) (.ld (.bin .add (.reg .x5) (.c 0x400#64))) (.bin .and (.reg .x7) (.c 15#64))) (.bin .and e1 (.c 15#64))) (.bin .and e2 (.c 15#64))) e4))], [.valid ⟨(some (.reg .x5)), 0x403#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x402#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x401#64⟩ 1, .align8 (.reg .x5), .valid ⟨(some (.reg .x5)), 0x400#64⟩ 1]⟩, (.c 0x103c#64), .endOfCode, 15, 21⟩
+abbrev b1.res : Result :=
+  let e0 := (bE (eR .x15) (eR .x6))
+  let e1 := (bR (eR .x7) (eC 4))
+  let e2 := (bR e1 (eC 4))
+  let e3 := (bR e2 (eC 4))
+  let e4 := (bN e3 (eC 15))
+  ⟨⟨{ RegFile.init with r7 := (bA (bL e0 (eC 1)) (eR .x17)), r15 := (bD (eR .x15) (eR .x6)), r16 := e0, r28 := e4 }, [((mA .x5 0x400), (.bin (.st .b 3) (.bin (.st .b 2) (.bin (.st .b 1) (.bin (.st .b 0) (.ld (bA (eR .x5) (eC 0x400))) (bN (eR .x7) (eC 15))) (bN e1 (eC 15))) (bN e2 (eC 15))) e4))], [.valid (mA .x5 0x403) 1, .valid (mA .x5 0x402) 1, .valid (mA .x5 0x401) 1, .align8 (eR .x5), .valid (mA .x5 0x400) 1]⟩, (eC 0x103c), .endOfCode, 15, 21⟩
 theorem b1 : (symRun { noAlias := true } c1 4096#64 16) = some b1.res := by rfl
 theorem run1 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 52) (ho : b1.res.obligs s) :
     Steps im s 15 21 (post base 52 b1.res s) :=
@@ -84,13 +86,13 @@ theorem half1 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 67)
   rw [Micro.exec, LoadKind.width, if_pos ho]
   rfl
 def c2 := window CODE_decode_hmsg_fields 68 16
-abbrev b2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .remu (.reg .x15) (.reg .x6))
-  let e1 : E := (.bin .srl (.reg .x7) (.c 4#64))
-  let e2 : E := (.bin .srl e1 (.c 4#64))
-  let e3 : E := (.bin .srl e2 (.c 4#64))
-  let e4 : E := (.bin .and e3 (.c 15#64))
-  ⟨⟨{ RegFile.init with r7 := (.bin .add (.bin .sll e0 (.c 1#64)) (.c 0xffdf18#64)), r16 := e0, r17 := (.c 0xffdf18#64), r28 := e4 }, [(⟨(some (.reg .x5)), 0x400#64⟩, (.bin (.st .b 7) (.bin (.st .b 6) (.bin (.st .b 5) (.bin (.st .b 4) (.ld (.bin .add (.reg .x5) (.c 0x400#64))) (.bin .and (.reg .x7) (.c 15#64))) (.bin .and e1 (.c 15#64))) (.bin .and e2 (.c 15#64))) e4))], [.valid ⟨(some (.reg .x5)), 0x407#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x406#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x405#64⟩ 1, .align8 (.reg .x5), .valid ⟨(some (.reg .x5)), 0x404#64⟩ 1]⟩, (.c 0x1040#64), .endOfCode, 16, 19⟩
+abbrev b2.res : Result :=
+  let e0 := (bE (eR .x15) (eR .x6))
+  let e1 := (bR (eR .x7) (eC 4))
+  let e2 := (bR e1 (eC 4))
+  let e3 := (bR e2 (eC 4))
+  let e4 := (bN e3 (eC 15))
+  ⟨⟨{ RegFile.init with r7 := (bA (bL e0 (eC 1)) (eC 0xffdf18)), r16 := e0, r17 := (eC 0xffdf18), r28 := e4 }, [((mA .x5 0x400), (.bin (.st .b 7) (.bin (.st .b 6) (.bin (.st .b 5) (.bin (.st .b 4) (.ld (bA (eR .x5) (eC 0x400))) (bN (eR .x7) (eC 15))) (bN e1 (eC 15))) (bN e2 (eC 15))) e4))], [.valid (mA .x5 0x407) 1, .valid (mA .x5 0x406) 1, .valid (mA .x5 0x405) 1, .align8 (eR .x5), .valid (mA .x5 0x404) 1]⟩, (eC 0x1040), .endOfCode, 16, 19⟩
 theorem b2 : (symRun { noAlias := true } c2 4096#64 17) = some b2.res := by rfl
 theorem run2 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 68) (ho : b2.res.obligs s) :
     Steps im s 16 19 (post base 68 b2.res s) :=
@@ -110,34 +112,34 @@ theorem half2 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 84)
   rw [Micro.exec, LoadKind.width, if_pos ho]
   rfl
 def c3 := window CODE_decode_hmsg_fields 85 38
-abbrev b3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x5) (.c 80#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.bin .srl e1 (.c 2#64))
-  let e3 : E := (.ld (.c 0xfffc88#64))
-  let e4 : E := (.bin .remu e2 e3)
-  let e5 : E := (.bin .add (.reg .x5) (.c 88#64))
-  let e6 : E := (.ld e5)
-  let e7 : E := (.bin .srl e6 (.c 1#64))
-  let e8 : E := (.bin .remu e7 e3)
-  let e9 : E := (.bin .mul e8 e3)
-  let e10 : E := (.bin .add e4 e9)
-  let e11 : E := (.bin .sll e10 (.c 16#64))
-  let e12 : E := (.bin .srl e11 (.c 16#64))
-  let e13 : E := (.bin .mulhu e8 e3)
-  let e14 : E := (.bin .sltu e10 e9)
-  let e15 : E := (.bin .add e13 e14)
-  let e16 : E := (.bin .sll e15 (.c 16#64))
-  let e17 : E := (.bin .srl e10 (.c 48#64))
-  let e18 : E := (.bin .or e16 e17)
-  let e19 : E := (.bin .remu e18 (.c 0x5a5#64))
-  let e20 : E := (.bin .sll e19 (.c 48#64))
-  let e21 : E := (.bin .or e12 e20)
-  let e22 : E := (.bin .remu e21 (.c 0x5a5#64))
-  let e23 : E := (.bin .srl (.reg .x7) (.c 4#64))
-  let e24 : E := (.bin .srl e23 (.c 4#64))
-  let e25 : E := (.bin .and e24 (.c 31#64))
-  ⟨⟨{ RegFile.init with r6 := (.c 0x5a5#64), r7 := (.bin .add (.bin .sll e22 (.c 1#64)) (.c 0xffc3fc#64)), r14 := (.bin .divu e21 (.c 0x5a5#64)), r15 := e22, r16 := (.bin .divu e18 (.c 0x5a5#64)), r17 := (.c 0xffc3fc#64), r28 := e25 }, [(⟨(some (.reg .x5)), 0x428#64⟩, (.bin (.st .b 6) (.bin (.st .b 5) (.bin (.st .b 4) (.ld (.bin .add (.reg .x5) (.c 0x428#64))) (.bin .and (.reg .x7) (.c 15#64))) (.bin .and e23 (.c 15#64))) e25))], [.ne ⟨none, 0xfffc88#64⟩ ⟨(some (.reg .x5)), 0x428#64⟩, .valid ⟨(some (.reg .x5)), 88#64⟩ 8, .valid ⟨(some (.reg .x5)), 80#64⟩ 8, .valid ⟨(some (.reg .x5)), 0x42e#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x42d#64⟩ 1, .align8 (.reg .x5), .valid ⟨(some (.reg .x5)), 0x42c#64⟩ 1]⟩, (.c 0x1098#64), .endOfCode, 38, 62⟩
+abbrev b3.res : Result :=
+  let e0 := (bA (eR .x5) (eC 80))
+  let e1 := (.ld e0)
+  let e2 := (bR e1 (eC 2))
+  let e3 := (.ld (eC 0xfffc88))
+  let e4 := (bE e2 e3)
+  let e5 := (bA (eR .x5) (eC 88))
+  let e6 := (.ld e5)
+  let e7 := (bR e6 (eC 1))
+  let e8 := (bE e7 e3)
+  let e9 := (bM e8 e3)
+  let e10 := (bA e4 e9)
+  let e11 := (bL e10 (eC 16))
+  let e12 := (bR e11 (eC 16))
+  let e13 := (.bin .mulhu e8 e3)
+  let e14 := (bU e10 e9)
+  let e15 := (bA e13 e14)
+  let e16 := (bL e15 (eC 16))
+  let e17 := (bR e10 (eC 48))
+  let e18 := (bO e16 e17)
+  let e19 := (bE e18 (eC 0x5a5))
+  let e20 := (bL e19 (eC 48))
+  let e21 := (bO e12 e20)
+  let e22 := (bE e21 (eC 0x5a5))
+  let e23 := (bR (eR .x7) (eC 4))
+  let e24 := (bR e23 (eC 4))
+  let e25 := (bN e24 (eC 31))
+  ⟨⟨{ RegFile.init with r6 := (eC 0x5a5), r7 := (bA (bL e22 (eC 1)) (eC 0xffc3fc)), r14 := (bD e21 (eC 0x5a5)), r15 := e22, r16 := (bD e18 (eC 0x5a5)), r17 := (eC 0xffc3fc), r28 := e25 }, [((mA .x5 0x428), (.bin (.st .b 6) (.bin (.st .b 5) (.bin (.st .b 4) (.ld (bA (eR .x5) (eC 0x428))) (bN (eR .x7) (eC 15))) (bN e23 (eC 15))) e25))], [.ne (mN 0xfffc88) (mA .x5 0x428), .valid (mA .x5 88) 8, .valid (mA .x5 80) 8, .valid (mA .x5 0x42e) 1, .valid (mA .x5 0x42d) 1, .align8 (eR .x5), .valid (mA .x5 0x42c) 1]⟩, (eC 0x1098), .endOfCode, 38, 62⟩
 theorem b3 : (symRun { noAlias := true } c3 4096#64 39) = some b3.res := by rfl
 theorem run3 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 85) (ho : b3.res.obligs s) :
     Steps im s 38 62 (post base 85 b3.res s) :=
@@ -157,16 +159,16 @@ theorem half3 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 123)
   rw [Micro.exec, LoadKind.width, if_pos ho]
   rfl
 def c4 := window CODE_decode_hmsg_fields 124 19
-abbrev b4.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .remu (.reg .x16) (.reg .x6))
-  let e1 : E := (.bin .sll e0 (.c 48#64))
-  let e2 : E := (.bin .or (.reg .x14) e1)
-  let e3 : E := (.bin .remu e2 (.reg .x6))
-  let e4 : E := (.bin .srl (.reg .x7) (.c 4#64))
-  let e5 : E := (.bin .srl e4 (.c 4#64))
-  let e6 : E := (.bin .srl e5 (.c 4#64))
-  let e7 : E := (.bin .and e6 (.c 15#64))
-  ⟨⟨{ RegFile.init with r7 := (.bin .add (.bin .sll e3 (.c 1#64)) (.reg .x17)), r14 := (.bin .divu e2 (.reg .x6)), r15 := e3, r16 := (.bin .divu (.reg .x16) (.reg .x6)), r28 := e7 }, [(⟨(some (.reg .x5)), 0x408#64⟩, (.bin (.st .b 3) (.bin (.st .b 2) (.bin (.st .b 1) (.bin (.st .b 0) (.ld (.bin .add (.reg .x5) (.c 0x408#64))) (.bin .and (.reg .x7) (.c 15#64))) (.bin .and e4 (.c 15#64))) (.bin .and e5 (.c 15#64))) e7))], [.valid ⟨(some (.reg .x5)), 0x40b#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x40a#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x409#64⟩ 1, .align8 (.reg .x5), .valid ⟨(some (.reg .x5)), 0x408#64⟩ 1]⟩, (.c 0x104c#64), .endOfCode, 19, 31⟩
+abbrev b4.res : Result :=
+  let e0 := (bE (eR .x16) (eR .x6))
+  let e1 := (bL e0 (eC 48))
+  let e2 := (bO (eR .x14) e1)
+  let e3 := (bE e2 (eR .x6))
+  let e4 := (bR (eR .x7) (eC 4))
+  let e5 := (bR e4 (eC 4))
+  let e6 := (bR e5 (eC 4))
+  let e7 := (bN e6 (eC 15))
+  ⟨⟨{ RegFile.init with r7 := (bA (bL e3 (eC 1)) (eR .x17)), r14 := (bD e2 (eR .x6)), r15 := e3, r16 := (bD (eR .x16) (eR .x6)), r28 := e7 }, [((mA .x5 0x408), (.bin (.st .b 3) (.bin (.st .b 2) (.bin (.st .b 1) (.bin (.st .b 0) (.ld (bA (eR .x5) (eC 0x408))) (bN (eR .x7) (eC 15))) (bN e4 (eC 15))) (bN e5 (eC 15))) e7))], [.valid (mA .x5 0x40b) 1, .valid (mA .x5 0x40a) 1, .valid (mA .x5 0x409) 1, .align8 (eR .x5), .valid (mA .x5 0x408) 1]⟩, (eC 0x104c), .endOfCode, 19, 31⟩
 theorem b4 : (symRun { noAlias := true } c4 4096#64 20) = some b4.res := by rfl
 theorem run4 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 124) (ho : b4.res.obligs s) :
     Steps im s 19 31 (post base 124 b4.res s) :=
@@ -186,16 +188,16 @@ theorem half4 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 143)
   rw [Micro.exec, LoadKind.width, if_pos ho]
   rfl
 def c5 := window CODE_decode_hmsg_fields 144 19
-abbrev b5.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .remu (.reg .x16) (.reg .x6))
-  let e1 : E := (.bin .sll e0 (.c 48#64))
-  let e2 : E := (.bin .or (.reg .x14) e1)
-  let e3 : E := (.bin .remu e2 (.reg .x6))
-  let e4 : E := (.bin .srl (.reg .x7) (.c 4#64))
-  let e5 : E := (.bin .srl e4 (.c 4#64))
-  let e6 : E := (.bin .srl e5 (.c 4#64))
-  let e7 : E := (.bin .and e6 (.c 15#64))
-  ⟨⟨{ RegFile.init with r7 := (.bin .add (.bin .sll e3 (.c 1#64)) (.reg .x17)), r14 := (.bin .divu e2 (.reg .x6)), r15 := e3, r16 := (.bin .divu (.reg .x16) (.reg .x6)), r28 := e7 }, [(⟨(some (.reg .x5)), 0x408#64⟩, (.bin (.st .b 7) (.bin (.st .b 6) (.bin (.st .b 5) (.bin (.st .b 4) (.ld (.bin .add (.reg .x5) (.c 0x408#64))) (.bin .and (.reg .x7) (.c 15#64))) (.bin .and e4 (.c 15#64))) (.bin .and e5 (.c 15#64))) e7))], [.valid ⟨(some (.reg .x5)), 0x40f#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x40e#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x40d#64⟩ 1, .align8 (.reg .x5), .valid ⟨(some (.reg .x5)), 0x40c#64⟩ 1]⟩, (.c 0x104c#64), .endOfCode, 19, 31⟩
+abbrev b5.res : Result :=
+  let e0 := (bE (eR .x16) (eR .x6))
+  let e1 := (bL e0 (eC 48))
+  let e2 := (bO (eR .x14) e1)
+  let e3 := (bE e2 (eR .x6))
+  let e4 := (bR (eR .x7) (eC 4))
+  let e5 := (bR e4 (eC 4))
+  let e6 := (bR e5 (eC 4))
+  let e7 := (bN e6 (eC 15))
+  ⟨⟨{ RegFile.init with r7 := (bA (bL e3 (eC 1)) (eR .x17)), r14 := (bD e2 (eR .x6)), r15 := e3, r16 := (bD (eR .x16) (eR .x6)), r28 := e7 }, [((mA .x5 0x408), (.bin (.st .b 7) (.bin (.st .b 6) (.bin (.st .b 5) (.bin (.st .b 4) (.ld (bA (eR .x5) (eC 0x408))) (bN (eR .x7) (eC 15))) (bN e4 (eC 15))) (bN e5 (eC 15))) e7))], [.valid (mA .x5 0x40f) 1, .valid (mA .x5 0x40e) 1, .valid (mA .x5 0x40d) 1, .align8 (eR .x5), .valid (mA .x5 0x40c) 1]⟩, (eC 0x104c), .endOfCode, 19, 31⟩
 theorem b5 : (symRun { noAlias := true } c5 4096#64 20) = some b5.res := by rfl
 theorem run5 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 144) (ho : b5.res.obligs s) :
     Steps im s 19 31 (post base 144 b5.res s) :=
@@ -215,16 +217,16 @@ theorem half5 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 163)
   rw [Micro.exec, LoadKind.width, if_pos ho]
   rfl
 def c6 := window CODE_decode_hmsg_fields 164 19
-abbrev b6.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .remu (.reg .x16) (.reg .x6))
-  let e1 : E := (.bin .sll e0 (.c 48#64))
-  let e2 : E := (.bin .or (.reg .x14) e1)
-  let e3 : E := (.bin .remu e2 (.reg .x6))
-  let e4 : E := (.bin .srl (.reg .x7) (.c 4#64))
-  let e5 : E := (.bin .srl e4 (.c 4#64))
-  let e6 : E := (.bin .srl e5 (.c 4#64))
-  let e7 : E := (.bin .and e6 (.c 15#64))
-  ⟨⟨{ RegFile.init with r7 := (.bin .add (.bin .sll e3 (.c 1#64)) (.reg .x17)), r14 := (.bin .divu e2 (.reg .x6)), r15 := e3, r16 := (.bin .divu (.reg .x16) (.reg .x6)), r28 := e7 }, [(⟨(some (.reg .x5)), 0x410#64⟩, (.bin (.st .b 3) (.bin (.st .b 2) (.bin (.st .b 1) (.bin (.st .b 0) (.ld (.bin .add (.reg .x5) (.c 0x410#64))) (.bin .and (.reg .x7) (.c 15#64))) (.bin .and e4 (.c 15#64))) (.bin .and e5 (.c 15#64))) e7))], [.valid ⟨(some (.reg .x5)), 0x413#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x412#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x411#64⟩ 1, .align8 (.reg .x5), .valid ⟨(some (.reg .x5)), 0x410#64⟩ 1]⟩, (.c 0x104c#64), .endOfCode, 19, 31⟩
+abbrev b6.res : Result :=
+  let e0 := (bE (eR .x16) (eR .x6))
+  let e1 := (bL e0 (eC 48))
+  let e2 := (bO (eR .x14) e1)
+  let e3 := (bE e2 (eR .x6))
+  let e4 := (bR (eR .x7) (eC 4))
+  let e5 := (bR e4 (eC 4))
+  let e6 := (bR e5 (eC 4))
+  let e7 := (bN e6 (eC 15))
+  ⟨⟨{ RegFile.init with r7 := (bA (bL e3 (eC 1)) (eR .x17)), r14 := (bD e2 (eR .x6)), r15 := e3, r16 := (bD (eR .x16) (eR .x6)), r28 := e7 }, [((mA .x5 0x410), (.bin (.st .b 3) (.bin (.st .b 2) (.bin (.st .b 1) (.bin (.st .b 0) (.ld (bA (eR .x5) (eC 0x410))) (bN (eR .x7) (eC 15))) (bN e4 (eC 15))) (bN e5 (eC 15))) e7))], [.valid (mA .x5 0x413) 1, .valid (mA .x5 0x412) 1, .valid (mA .x5 0x411) 1, .align8 (eR .x5), .valid (mA .x5 0x410) 1]⟩, (eC 0x104c), .endOfCode, 19, 31⟩
 theorem b6 : (symRun { noAlias := true } c6 4096#64 20) = some b6.res := by rfl
 theorem run6 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 164) (ho : b6.res.obligs s) :
     Steps im s 19 31 (post base 164 b6.res s) :=
@@ -244,16 +246,16 @@ theorem half6 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 183)
   rw [Micro.exec, LoadKind.width, if_pos ho]
   rfl
 def c7 := window CODE_decode_hmsg_fields 184 19
-abbrev b7.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .remu (.reg .x16) (.reg .x6))
-  let e1 : E := (.bin .sll e0 (.c 48#64))
-  let e2 : E := (.bin .or (.reg .x14) e1)
-  let e3 : E := (.bin .remu e2 (.reg .x6))
-  let e4 : E := (.bin .srl (.reg .x7) (.c 4#64))
-  let e5 : E := (.bin .srl e4 (.c 4#64))
-  let e6 : E := (.bin .srl e5 (.c 4#64))
-  let e7 : E := (.bin .and e6 (.c 15#64))
-  ⟨⟨{ RegFile.init with r7 := (.bin .add (.bin .sll e3 (.c 1#64)) (.reg .x17)), r14 := (.bin .divu e2 (.reg .x6)), r15 := e3, r16 := (.bin .divu (.reg .x16) (.reg .x6)), r28 := e7 }, [(⟨(some (.reg .x5)), 0x410#64⟩, (.bin (.st .b 7) (.bin (.st .b 6) (.bin (.st .b 5) (.bin (.st .b 4) (.ld (.bin .add (.reg .x5) (.c 0x410#64))) (.bin .and (.reg .x7) (.c 15#64))) (.bin .and e4 (.c 15#64))) (.bin .and e5 (.c 15#64))) e7))], [.valid ⟨(some (.reg .x5)), 0x417#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x416#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x415#64⟩ 1, .align8 (.reg .x5), .valid ⟨(some (.reg .x5)), 0x414#64⟩ 1]⟩, (.c 0x104c#64), .endOfCode, 19, 31⟩
+abbrev b7.res : Result :=
+  let e0 := (bE (eR .x16) (eR .x6))
+  let e1 := (bL e0 (eC 48))
+  let e2 := (bO (eR .x14) e1)
+  let e3 := (bE e2 (eR .x6))
+  let e4 := (bR (eR .x7) (eC 4))
+  let e5 := (bR e4 (eC 4))
+  let e6 := (bR e5 (eC 4))
+  let e7 := (bN e6 (eC 15))
+  ⟨⟨{ RegFile.init with r7 := (bA (bL e3 (eC 1)) (eR .x17)), r14 := (bD e2 (eR .x6)), r15 := e3, r16 := (bD (eR .x16) (eR .x6)), r28 := e7 }, [((mA .x5 0x410), (.bin (.st .b 7) (.bin (.st .b 6) (.bin (.st .b 5) (.bin (.st .b 4) (.ld (bA (eR .x5) (eC 0x410))) (bN (eR .x7) (eC 15))) (bN e4 (eC 15))) (bN e5 (eC 15))) e7))], [.valid (mA .x5 0x417) 1, .valid (mA .x5 0x416) 1, .valid (mA .x5 0x415) 1, .align8 (eR .x5), .valid (mA .x5 0x414) 1]⟩, (eC 0x104c), .endOfCode, 19, 31⟩
 theorem b7 : (symRun { noAlias := true } c7 4096#64 20) = some b7.res := by rfl
 theorem run7 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 184) (ho : b7.res.obligs s) :
     Steps im s 19 31 (post base 184 b7.res s) :=
@@ -273,13 +275,13 @@ theorem half7 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 203)
   rw [Micro.exec, LoadKind.width, if_pos ho]
   rfl
 def c8 := window CODE_decode_hmsg_fields 204 15
-abbrev b8.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .remu (.reg .x14) (.reg .x6))
-  let e1 : E := (.bin .srl (.reg .x7) (.c 4#64))
-  let e2 : E := (.bin .srl e1 (.c 4#64))
-  let e3 : E := (.bin .srl e2 (.c 4#64))
-  let e4 : E := (.bin .and e3 (.c 15#64))
-  ⟨⟨{ RegFile.init with r7 := (.bin .add (.bin .sll e0 (.c 1#64)) (.reg .x17)), r14 := (.bin .divu (.reg .x14) (.reg .x6)), r15 := e0, r28 := e4 }, [(⟨(some (.reg .x5)), 0x418#64⟩, (.bin (.st .b 3) (.bin (.st .b 2) (.bin (.st .b 1) (.bin (.st .b 0) (.ld (.bin .add (.reg .x5) (.c 0x418#64))) (.bin .and (.reg .x7) (.c 15#64))) (.bin .and e1 (.c 15#64))) (.bin .and e2 (.c 15#64))) e4))], [.valid ⟨(some (.reg .x5)), 0x41b#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x41a#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x419#64⟩ 1, .align8 (.reg .x5), .valid ⟨(some (.reg .x5)), 0x418#64⟩ 1]⟩, (.c 0x103c#64), .endOfCode, 15, 21⟩
+abbrev b8.res : Result :=
+  let e0 := (bE (eR .x14) (eR .x6))
+  let e1 := (bR (eR .x7) (eC 4))
+  let e2 := (bR e1 (eC 4))
+  let e3 := (bR e2 (eC 4))
+  let e4 := (bN e3 (eC 15))
+  ⟨⟨{ RegFile.init with r7 := (bA (bL e0 (eC 1)) (eR .x17)), r14 := (bD (eR .x14) (eR .x6)), r15 := e0, r28 := e4 }, [((mA .x5 0x418), (.bin (.st .b 3) (.bin (.st .b 2) (.bin (.st .b 1) (.bin (.st .b 0) (.ld (bA (eR .x5) (eC 0x418))) (bN (eR .x7) (eC 15))) (bN e1 (eC 15))) (bN e2 (eC 15))) e4))], [.valid (mA .x5 0x41b) 1, .valid (mA .x5 0x41a) 1, .valid (mA .x5 0x419) 1, .align8 (eR .x5), .valid (mA .x5 0x418) 1]⟩, (eC 0x103c), .endOfCode, 15, 21⟩
 theorem b8 : (symRun { noAlias := true } c8 4096#64 16) = some b8.res := by rfl
 theorem run8 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 204) (ho : b8.res.obligs s) :
     Steps im s 15 21 (post base 204 b8.res s) :=
@@ -299,13 +301,13 @@ theorem half8 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 219)
   rw [Micro.exec, LoadKind.width, if_pos ho]
   rfl
 def c9 := window CODE_decode_hmsg_fields 220 18
-abbrev b9.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .remu (.reg .x14) (.c 0x7e9#64))
-  let e1 : E := (.bin .srl (.reg .x7) (.c 4#64))
-  let e2 : E := (.bin .srl e1 (.c 4#64))
-  let e3 : E := (.bin .srl e2 (.c 4#64))
-  let e4 : E := (.bin .and e3 (.c 15#64))
-  ⟨⟨{ RegFile.init with r6 := (.c 0x7e9#64), r7 := (.bin .add (.bin .sll e0 (.c 1#64)) (.c 0xffcf46#64)), r14 := (.bin .divu (.reg .x14) (.c 0x7e9#64)), r15 := e0, r17 := (.c 0xffcf46#64), r28 := e4 }, [(⟨(some (.reg .x5)), 0x418#64⟩, (.bin (.st .b 7) (.bin (.st .b 6) (.bin (.st .b 5) (.bin (.st .b 4) (.ld (.bin .add (.reg .x5) (.c 0x418#64))) (.bin .and (.reg .x7) (.c 15#64))) (.bin .and e1 (.c 15#64))) (.bin .and e2 (.c 15#64))) e4))], [.valid ⟨(some (.reg .x5)), 0x41f#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x41e#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x41d#64⟩ 1, .align8 (.reg .x5), .valid ⟨(some (.reg .x5)), 0x41c#64⟩ 1]⟩, (.c 0x1048#64), .endOfCode, 18, 24⟩
+abbrev b9.res : Result :=
+  let e0 := (bE (eR .x14) (eC 0x7e9))
+  let e1 := (bR (eR .x7) (eC 4))
+  let e2 := (bR e1 (eC 4))
+  let e3 := (bR e2 (eC 4))
+  let e4 := (bN e3 (eC 15))
+  ⟨⟨{ RegFile.init with r6 := (eC 0x7e9), r7 := (bA (bL e0 (eC 1)) (eC 0xffcf46)), r14 := (bD (eR .x14) (eC 0x7e9)), r15 := e0, r17 := (eC 0xffcf46), r28 := e4 }, [((mA .x5 0x418), (.bin (.st .b 7) (.bin (.st .b 6) (.bin (.st .b 5) (.bin (.st .b 4) (.ld (bA (eR .x5) (eC 0x418))) (bN (eR .x7) (eC 15))) (bN e1 (eC 15))) (bN e2 (eC 15))) e4))], [.valid (mA .x5 0x41f) 1, .valid (mA .x5 0x41e) 1, .valid (mA .x5 0x41d) 1, .align8 (eR .x5), .valid (mA .x5 0x41c) 1]⟩, (eC 0x1048), .endOfCode, 18, 24⟩
 theorem b9 : (symRun { noAlias := true } c9 4096#64 19) = some b9.res := by rfl
 theorem run9 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 220) (ho : b9.res.obligs s) :
     Steps im s 18 24 (post base 220 b9.res s) :=
@@ -325,13 +327,13 @@ theorem half9 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 238)
   rw [Micro.exec, LoadKind.width, if_pos ho]
   rfl
 def c10 := window CODE_decode_hmsg_fields 239 15
-abbrev b10.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .remu (.reg .x14) (.reg .x6))
-  let e1 : E := (.bin .srl (.reg .x7) (.c 4#64))
-  let e2 : E := (.bin .srl e1 (.c 4#64))
-  let e3 : E := (.bin .srl e2 (.c 4#64))
-  let e4 : E := (.bin .and e3 (.c 15#64))
-  ⟨⟨{ RegFile.init with r7 := (.bin .add (.bin .sll e0 (.c 1#64)) (.reg .x17)), r14 := (.bin .divu (.reg .x14) (.reg .x6)), r15 := e0, r28 := e4 }, [(⟨(some (.reg .x5)), 0x420#64⟩, (.bin (.st .b 3) (.bin (.st .b 2) (.bin (.st .b 1) (.bin (.st .b 0) (.ld (.bin .add (.reg .x5) (.c 0x420#64))) (.bin .and (.reg .x7) (.c 15#64))) (.bin .and e1 (.c 15#64))) (.bin .and e2 (.c 15#64))) e4))], [.valid ⟨(some (.reg .x5)), 0x423#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x422#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x421#64⟩ 1, .align8 (.reg .x5), .valid ⟨(some (.reg .x5)), 0x420#64⟩ 1]⟩, (.c 0x103c#64), .endOfCode, 15, 21⟩
+abbrev b10.res : Result :=
+  let e0 := (bE (eR .x14) (eR .x6))
+  let e1 := (bR (eR .x7) (eC 4))
+  let e2 := (bR e1 (eC 4))
+  let e3 := (bR e2 (eC 4))
+  let e4 := (bN e3 (eC 15))
+  ⟨⟨{ RegFile.init with r7 := (bA (bL e0 (eC 1)) (eR .x17)), r14 := (bD (eR .x14) (eR .x6)), r15 := e0, r28 := e4 }, [((mA .x5 0x420), (.bin (.st .b 3) (.bin (.st .b 2) (.bin (.st .b 1) (.bin (.st .b 0) (.ld (bA (eR .x5) (eC 0x420))) (bN (eR .x7) (eC 15))) (bN e1 (eC 15))) (bN e2 (eC 15))) e4))], [.valid (mA .x5 0x423) 1, .valid (mA .x5 0x422) 1, .valid (mA .x5 0x421) 1, .align8 (eR .x5), .valid (mA .x5 0x420) 1]⟩, (eC 0x103c), .endOfCode, 15, 21⟩
 theorem b10 : (symRun { noAlias := true } c10 4096#64 16) = some b10.res := by rfl
 theorem run10 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 239) (ho : b10.res.obligs s) :
     Steps im s 15 21 (post base 239 b10.res s) :=
@@ -351,13 +353,13 @@ theorem half10 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 254
   rw [Micro.exec, LoadKind.width, if_pos ho]
   rfl
 def c11 := window CODE_decode_hmsg_fields 255 15
-abbrev b11.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .remu (.reg .x14) (.reg .x6))
-  let e1 : E := (.bin .srl (.reg .x7) (.c 4#64))
-  let e2 : E := (.bin .srl e1 (.c 4#64))
-  let e3 : E := (.bin .srl e2 (.c 4#64))
-  let e4 : E := (.bin .and e3 (.c 15#64))
-  ⟨⟨{ RegFile.init with r7 := (.bin .add (.bin .sll e0 (.c 1#64)) (.reg .x17)), r14 := (.bin .divu (.reg .x14) (.reg .x6)), r15 := e0, r28 := e4 }, [(⟨(some (.reg .x5)), 0x420#64⟩, (.bin (.st .b 7) (.bin (.st .b 6) (.bin (.st .b 5) (.bin (.st .b 4) (.ld (.bin .add (.reg .x5) (.c 0x420#64))) (.bin .and (.reg .x7) (.c 15#64))) (.bin .and e1 (.c 15#64))) (.bin .and e2 (.c 15#64))) e4))], [.valid ⟨(some (.reg .x5)), 0x427#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x426#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x425#64⟩ 1, .align8 (.reg .x5), .valid ⟨(some (.reg .x5)), 0x424#64⟩ 1]⟩, (.c 0x103c#64), .endOfCode, 15, 21⟩
+abbrev b11.res : Result :=
+  let e0 := (bE (eR .x14) (eR .x6))
+  let e1 := (bR (eR .x7) (eC 4))
+  let e2 := (bR e1 (eC 4))
+  let e3 := (bR e2 (eC 4))
+  let e4 := (bN e3 (eC 15))
+  ⟨⟨{ RegFile.init with r7 := (bA (bL e0 (eC 1)) (eR .x17)), r14 := (bD (eR .x14) (eR .x6)), r15 := e0, r28 := e4 }, [((mA .x5 0x420), (.bin (.st .b 7) (.bin (.st .b 6) (.bin (.st .b 5) (.bin (.st .b 4) (.ld (bA (eR .x5) (eC 0x420))) (bN (eR .x7) (eC 15))) (bN e1 (eC 15))) (bN e2 (eC 15))) e4))], [.valid (mA .x5 0x427) 1, .valid (mA .x5 0x426) 1, .valid (mA .x5 0x425) 1, .align8 (eR .x5), .valid (mA .x5 0x424) 1]⟩, (eC 0x103c), .endOfCode, 15, 21⟩
 theorem b11 : (symRun { noAlias := true } c11 4096#64 16) = some b11.res := by rfl
 theorem run11 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 255) (ho : b11.res.obligs s) :
     Steps im s 15 21 (post base 255 b11.res s) :=
@@ -377,12 +379,12 @@ theorem half11 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 270
   rw [Micro.exec, LoadKind.width, if_pos ho]
   rfl
 def c12 := window CODE_decode_hmsg_fields 271 11
-abbrev b12.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .srl (.reg .x7) (.c 4#64))
-  let e1 : E := (.bin .srl e0 (.c 4#64))
-  let e2 : E := (.bin .srl e1 (.c 4#64))
-  let e3 : E := (.bin .and e2 (.c 15#64))
-  ⟨⟨{ RegFile.init with r7 := e2, r28 := e3 }, [(⟨(some (.reg .x5)), 0x428#64⟩, (.bin (.st .b 3) (.bin (.st .b 2) (.bin (.st .b 1) (.bin (.st .b 0) (.ld (.bin .add (.reg .x5) (.c 0x428#64))) (.bin .and (.reg .x7) (.c 15#64))) (.bin .and e0 (.c 15#64))) (.bin .and e1 (.c 15#64))) e3))], [.valid ⟨(some (.reg .x5)), 0x42b#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x42a#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x429#64⟩ 1, .align8 (.reg .x5), .valid ⟨(some (.reg .x5)), 0x428#64⟩ 1]⟩, (.c 0x102c#64), .endOfCode, 11, 11⟩
+abbrev b12.res : Result :=
+  let e0 := (bR (eR .x7) (eC 4))
+  let e1 := (bR e0 (eC 4))
+  let e2 := (bR e1 (eC 4))
+  let e3 := (bN e2 (eC 15))
+  ⟨⟨{ RegFile.init with r7 := e2, r28 := e3 }, [((mA .x5 0x428), (.bin (.st .b 3) (.bin (.st .b 2) (.bin (.st .b 1) (.bin (.st .b 0) (.ld (bA (eR .x5) (eC 0x428))) (bN (eR .x7) (eC 15))) (bN e0 (eC 15))) (bN e1 (eC 15))) e3))], [.valid (mA .x5 0x42b) 1, .valid (mA .x5 0x42a) 1, .valid (mA .x5 0x429) 1, .align8 (eR .x5), .valid (mA .x5 0x428) 1]⟩, (eC 0x102c), .endOfCode, 11, 11⟩
 theorem b12 : (symRun { noAlias := true } c12 4096#64 12) = some b12.res := by rfl
 theorem run12 (code : Here im base) (s : MachineState) (hp : s.pc = pc base 271) (ho : b12.res.obligs s) :
     Steps im s 11 11 (post base 271 b12.res s) :=
