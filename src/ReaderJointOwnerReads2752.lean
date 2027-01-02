@@ -347,14 +347,14 @@ theorem rowDecisions_realign (input : Input legacy2752.sizes .sign) (raw : RawTa
     focused_replace (posteriorPaidPolicy hb input) E x y same
   exact replacement.mask_eq
 
-/-- Equal paid decisions, carry and message words pair the decoded tickets after realignment. -/
-def decoded_fiber_realign (input : Input legacy2752.sizes .sign) (raw : RawTable)
-    (before after : Tables (domain a Q)) (x y : Payload) (tail : x.2 = y.2)
+/-- Realignment preserves all three inputs to the paid posterior. -/
+theorem posterior_inputs_realign (input : Input legacy2752.sizes .sign) (raw : RawTable)
+    (before after : Tables (domain a Q)) (S S' : SeedWords)
     (agree : ∀ q : ↥(domain a Q),
-      deepAt (base x.1 (extend (domain a Q) ∅ before)) q.val = none → after q = before q) :
-    let aligned := realignAfterDeep (domain a Q) (quarter_book (bank a Q)) x.1 y.1 before after
-    {j : Fin (decoded a Q input).N // (decoded a Q input).dec raw before j = x} ≃
-      {j : Fin (decoded a Q input).N // (decoded a Q input).dec raw aligned j = y} := by
+      deepAt (base S (extend (domain a Q) ∅ before)) q.val = none → after q = before q) :
+    let aligned := realignAfterDeep (domain a Q) (quarter_book (bank a Q)) S S' before after
+    rowDecisions a Q input raw before S = rowDecisions a Q input raw aligned S' ∧
+      carryOfTop raw before = carryOfTop raw aligned ∧ observedWords a Q before = observedWords a Q aligned := by
   intro aligned
   let D := domain a Q
   let H := extend D ∅ before
@@ -367,17 +367,28 @@ def decoded_fiber_realign (input : Input legacy2752.sizes .sign) (raw : RawTable
         change ringQuery r = q at eq
         rw [← eq] at low
         simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound, ring_low] at low <;> omega
-      have same := (realignAfterDeep_off_quarter D (quarter_book (bank a Q)) x.1 y.1 before after d
-        offQuarter).trans (agree d (deep_off_of_low x.1 H low))
+      have same := (realignAfterDeep_off_quarter D (quarter_book (bank a Q)) S S' before after d
+        offQuarter).trans (agree d (deep_off_of_low S H low))
       simpa only [H, G, extend, dif_pos inside] using same.symm
     · simp only [H, G, extend, dif_neg inside]
   have upper := (key_eq_of_upper_reads raw H G (fun q kind => by
     apply physical q
     rcases (class_cell kind).2 with ⟨low, _, _⟩ | ⟨low, _⟩ <;> omega)).1
-  exact decoded_fiber_congr_payload a Q input raw tail
-    (rowDecisions_realign a Q input raw x.1 y.1 before after agree)
-    (carryOfTop_eq_of_normalized raw upper)
-    (observedWords_eq a Q (fun q _ low => physical q (by omega)))
+  exact ⟨rowDecisions_realign a Q input raw S S' before after agree,
+    carryOfTop_eq_of_normalized raw upper,
+    observedWords_eq a Q (fun q _ low => physical q (by omega))⟩
+
+/-- Equal paid decisions, carry and message words pair the decoded tickets after realignment. -/
+def decoded_fiber_realign (input : Input legacy2752.sizes .sign) (raw : RawTable)
+    (before after : Tables (domain a Q)) (x y : Payload) (tail : x.2 = y.2)
+    (agree : ∀ q : ↥(domain a Q),
+      deepAt (base x.1 (extend (domain a Q) ∅ before)) q.val = none → after q = before q) :
+    let aligned := realignAfterDeep (domain a Q) (quarter_book (bank a Q)) x.1 y.1 before after
+    {j : Fin (decoded a Q input).N // (decoded a Q input).dec raw before j = x} ≃
+      {j : Fin (decoded a Q input).N // (decoded a Q input).dec raw aligned j = y} := by
+  intro aligned
+  obtain ⟨decisions, carry, words⟩ := posterior_inputs_realign a Q input raw before after x.1 y.1 agree
+  exact decoded_fiber_congr_payload a Q input raw tail decisions carry words
 
 theorem normalizedShift_splice_on_row (raw : RawTable) (h : Tables (domain a Q))
     (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256)
@@ -547,6 +558,7 @@ theorem normalizedShift_paid_owner_succeeds (input : Input legacy2752.sizes .sig
 #print axioms paidOwnerWords_realign
 #print axioms normalizedShift_realign
 #print axioms rowDecisions_realign
+#print axioms posterior_inputs_realign
 #print axioms decoded_fiber_realign
 #print axioms normalizedShift_splice_on_row
 #print axioms normalizedSpliced_endpoint
