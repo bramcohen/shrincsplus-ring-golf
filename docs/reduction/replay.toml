@@ -4,6 +4,28 @@
 [RetainRearBridge2752]
 note = "RetainRearBridge2752.md"
 lines = ["60 height/radius entries, 1020 padding checks, 1656 invoices"]
+
+[bundle_exports_2752]
+note = "SharedPayloads2752.md"
+needs = ["git"]
+commits = ["1aac672a7dab871296b68ac87e17e75f8b93ef83", "a6ea060f13b49bf9780e7dedaf77081de86e1f19", "dcd6ce24707c7e3dc0bff35bec4e4b369d4d752c", "7c4894aebcf02e050b45a4234ac74daffb0334c8", "f6d2af6c253effa4c181f88d2f9bb39cc883db55"]
+line_count = 8
+sha256 = "a4f7e06e2ee3fac0ceb16c57ba58151e0d36d34556abe0699e32146ffa10273f"
+
+[table_roundtrip_2752]
+note = "SharedPayloads2752.md"
+needs = ["git"]
+commits = ["8da6eb1616e39d82983d338291508dfbc9654194", "7c4894aebcf02e050b45a4234ac74daffb0334c8", "b7b9bf3b82319a1e9bc65ab81cacd547980e9cf2", "c4f446779b15cf6d8836369c8f8bd13bdd0dbc0f"]
+line_count = 10
+sha256 = "292528fdefa6e7a9ca0f057fd3049e7694b83317c125ca6bc4ac2a4a0cfadbb0"
+
+[shared_payloads_2752]
+note = "SharedPayloads2752.md"
+needs = ["git"]
+commits = ["dd59349ef4b655f73d1dc12736acd291f0cee5bd", "7ef50ea66b5ac3973b73333dbfe71e46e1a0d645"]
+line_count = 10
+sha256 = "122b66e1734b0cd0b916e7faba6b5de071b39d96be3568c989d7e7db793e6b45"
+
 [RetainedFrontSieve2752]
 note = "RetainedFrontSieve2752.md"
 missing = "the per-rate and case modules are not yet all in src"
