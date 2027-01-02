@@ -25,7 +25,7 @@ namespace Uniform2752.Reader.SourceObservation
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
 open _root_.Alias29.U2752 (SignerLog)
 open _root_.Alias29.U2754.Digest (Answer)
-open Short2755.Windows (castQ)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open Short2755.Primary.RootGame.Alias29.External.Stopped (Game config erun signal)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab Salt tab)

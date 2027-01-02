@@ -23,7 +23,8 @@ while preserving `LiveFees.installedFee` and `LiveFees.installed_budget` unchang
 
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (castQ floorQ biasFactor)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (floorQ biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
 open Short2755.Primary.RootGame.Alias29.External.Stopped (signal)
 open Short2755.Primary.RootGame.Alias29.External.Projection (frame)
