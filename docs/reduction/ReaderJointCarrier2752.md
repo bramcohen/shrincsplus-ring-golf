@@ -192,3 +192,38 @@ not a separate witness of reaching the builder. Use this to
 instantiate normalizedSpliced_endpoint for each lower layer;
 the HT3 endpoint uses tree zero and the column simplifies to
 19 plus its slot.
+
+## Assemble the coordinate record on the pinned population
+
+For each seeded member t take its tag to be the proposal of
+movedRow t, with the existing default tag only used to make the
+function total. movedRow_proposal shows the default branch is
+never used for a seeded member. Set Y t to the target of this
+tag. Define the accepted set of a tag to be acceptedAt of the
+paid decisions at its target. The mask field of PaidDrawCoordinates
+then holds by definition.
+
+Use seededPinnedData as the DirectData argument of sharedData.
+The definition of issuedSource uses the original member's raw
+ticket, its ordinary hash from the moved MemberTab, and the
+seed of the row. Pinning supplies the decoded seed of movedRow t.
+The ordered caches and the catalog replacement preserve that
+field. So movedRow_selected_coordinates supplies the single
+rewrite of Y t to normalizedSpliced at the exact raw ticket,
+ordinary table, and issued seed.
+
+After this rewrite, normalizedSpliced_top_word and
+normalizedSpliced_lower_word give the endpoint fields of
+CanonicalUpperTable. Apply the top and lower block lemmas with
+the last projection of the actual RingBackground. For
+PaidOwnerWords, apply paidOwnerWords_of_extension with the
+public, low, and quarter word lemmas, using the same rewrite
+and the same issued seed. The joint LocalSeek field is
+focusedEntry_local, and PostSeek supplies High. Finally
+offerInputs uses jointOwnerStartAt. At a carry with value c.val
+its bound follows from c.isLt, so jointOwnerStartAt_of_lt and
+Fin.ext give the requested shared start.
+
+This supplies PaidDrawCoordinates without a coordinate premise.
+The byte comparison at a shared issued key and the end-to-end
+release remain in their own interfaces.
