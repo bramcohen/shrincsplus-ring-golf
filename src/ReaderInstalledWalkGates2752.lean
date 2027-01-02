@@ -96,6 +96,86 @@ theorem readerGateP_ofPlaced_self {sz : Sizes} {K V : Type} (g : ReaderGateP sz 
     dsimp only at hT ⊢
     congr 1
 
+/-- A relocated deep family gives the same replies while the changed label is still hidden. -/
+theorem deep_rule_eq_of_refill {V V' : Type} (d : Menu V) (d' : Menu V')
+    (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
+    (seed : form l ≠ .seed) (out : form l ≠ .out) (es : History size)
+    (cap : ∀ j : Bottom.Row, d.cap j.val = (Bottom.cap j).val)
+    (cap' : ∀ j : Bottom.Row, d'.cap j.val = (Bottom.cap j).val)
+    (release : d.release h es = d'.release (refillDeep S h l word) es)
+    (hidden : d.release h es l = false) (c : DCell) :
+    deepRule (d.layer S h) es c = deepRule (d'.layer S (refillDeep S h l word)) es c := by
+  let moved := refillDeep S h l word
+  let Δ := d.layer S h
+  let Δ' := d'.layer S moved
+  change deepRule Δ es c = deepRule Δ' es c
+  have otherHidden : d'.release moved es l = false := (congrFun release l).symm.trans hidden
+  by_cases same : c.1 = l
+  · have valid : form c.1 ≠ .out := same.symm ▸ out
+    have noWord : deepRule Δ es c = none :=
+      deepRule_none_of_hidden_output Δ d.point h d.profile d.cap rfl cap es c valid (same.symm ▸ hidden)
+    have noWord' : deepRule Δ' es c = none :=
+      deepRule_none_of_hidden_output Δ' d'.point moved d'.profile d'.cap rfl cap' es c valid
+        (same.symm ▸ otherHidden)
+    exact noWord.trans noWord'.symm
+  by_cases input : l ∈ deepInputs c.1
+  · have first := miss_ne_none_of_hidden_input Δ es c l rfl input hidden
+    have second := miss_ne_none_of_hidden_input Δ' es c l rfl input otherHidden
+    unfold deepRule
+    rw [if_pos (.inr (.inl first)), if_pos (.inr (.inl second))]
+  have sameKind : kind Δ c.1 = kind Δ' c.1 := rfl
+  have sameAvail : Δ.avail es = Δ'.avail es := release
+  have sameMiss : miss Δ es c = miss Δ' es c := by
+    unfold miss
+    rw [sameKind, sameAvail]
+  have sameOperands : gen Δ c.1 = gen Δ' c.1 := by
+    change operands (U S h) c.1 = operands (U S moved) c.1
+    rw [labels_refillDeep S h l word seed out]
+    exact (operands_update_of_not_input (U S h) l (deepOperand l word.toFin) c.1 input).symm
+  have sameWord : Δ.D c.1 (Δ.U c.1) = Δ'.D c.1 (Δ'.U c.1) :=
+    (reply_refillDeep_of_other S h l word seed out c.1 same).symm
+  unfold deepRule
+  rw [sameKind, sameMiss, sameOperands, sameWord]
+
+/-- The relocated deep word can affect a quarter operand only on an unavailable side. -/
+theorem quarter_answer_eq_of_refill {V V' : Type} (d : Menu V) (d' : Menu V')
+    (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
+    (seed : form l ≠ .seed) (out : form l ≠ .out) (es : History size)
+    (release : d.release h es = d'.release (refillDeep S h l word) es)
+    (hidden : d.release h es l = false) (r : Uniform2754.Calls.Wire.Ring)
+    (accepted : (d.Q S h).pnonce r ↔ (d'.Q S (refillDeep S h l word)).pnonce r) :
+    (d.Q S h).ans (d.release h) es r =
+      (d'.Q S (refillDeep S h l word)).ans (d'.release (refillDeep S h l word)) es r := by
+  let moved := refillDeep S h l word
+  let left := (locator r.p r.site).1
+  let right := (locator r.p r.site).2
+  change (if d.release h es left = true ∧ d.release h es right = true then
+      if (d.Q S h).Presc r then some (h (ringQuery r)) else none else none) =
+    (if d'.release moved es left = true ∧ d'.release moved es right = true then
+      if (d'.Q S moved).Presc r then some (moved (ringQuery r)) else none else none)
+  have sameRelease : d'.release moved es = d.release h es := release.symm
+  rw [sameRelease]
+  by_cases both : d.release h es left = true ∧ d.release h es right = true
+  · have leftNe : left ≠ l := by
+      intro same
+      have visible := both.1
+      rw [same, hidden] at visible
+      cases visible
+    have rightNe : right ≠ l := by
+      intro same
+      have visible := both.2
+      rw [same, hidden] at visible
+      cases visible
+    have presc : (d.Q S h).Presc r ↔ (d'.Q S moved).Presc r := by
+      change (r.x = U S h left ∧ r.y = U S h right ∧ (d.Q S h).pnonce r) ↔
+        (r.x = U S moved left ∧ r.y = U S moved right ∧ (d'.Q S moved).pnonce r)
+      rw [labels_refillDeep S h l word seed out, Function.update_of_ne leftNe,
+        Function.update_of_ne rightNe, accepted]
+    have unchanged : moved (ringQuery r) = h (ringQuery r) :=
+      refillDeep_off_deep S h l word out _ ((shape_disj (base S h) (ring_shape r)).1)
+    simp only [if_pos both, presc, unchanged]
+  · simp only [if_neg both]
+
 section installed
 variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
@@ -471,6 +551,8 @@ theorem drawCharge_at {Ω K V : Type} [Fintype Ω] {N : ℕ} {D : Finset Query}
 
 #print axioms placeT_of_place
 #print axioms readerGateP_ofPlaced_self
+#print axioms deep_rule_eq_of_refill
+#print axioms quarter_answer_eq_of_refill
 #print axioms installedGridData_Δ
 #print axioms installedGridData_gate
 #print axioms installedDeepWord_operand

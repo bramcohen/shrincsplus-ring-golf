@@ -30,6 +30,45 @@ def height (l : Loc) := 36 * (45 - l.2.1.val) + (35 - l.2.2.2.val)
 def operands (u : Loc → Lab) (l : Loc) := gen (proto u) l
 def packet (u : Loc → Lab) (l : Loc) := deepQuery (l,operands u l)
 
+def deepInputs (l : Loc) : List Loc :=
+  match form l with
+  | .unary a => [a]
+  | .pair a b => [a,b]
+  | .seed | .out => []
+
+theorem operands_update_of_not_input (u : Loc → Lab) (l : Loc) (y : Lab) (r : Loc)
+    (off : l ∉ deepInputs r) : operands (Function.update u l y) r = operands u r := by
+  unfold operands gen
+  have old : kind (proto u) r = form r := rfl
+  have new : kind (proto (Function.update u l y)) r = form r := rfl
+  simp only [old, new]
+  cases shape : form r with
+  | seed | out => rfl
+  | unary a =>
+    have diff : a ≠ l := fun same => off (by simp [deepInputs, shape, same])
+    rw [Function.update_of_ne diff]
+  | pair a b =>
+    have left : a ≠ l := fun same => off (by simp [deepInputs, shape, same])
+    have right : b ≠ l := fun same => off (by simp [deepInputs, shape, same])
+    rw [Function.update_of_ne left, Function.update_of_ne right]
+
+theorem miss_ne_none_of_hidden_input {sz : Sizes} {K : Type} (Δ : Deep sz K)
+    (es : History sz) (c : DCell) (l : Loc) (shape : kind Δ c.1 = form c.1)
+    (input : l ∈ deepInputs c.1) (hidden : Δ.avail es l = false) : miss Δ es c ≠ none := by
+  unfold miss
+  rw [shape]
+  cases cell : form c.1 with
+  | seed | out => simp [deepInputs, cell] at input
+  | unary a =>
+    have same : l = a := by simpa [deepInputs, cell] using input
+    subst l
+    simp [hidden]
+  | pair a b =>
+    have same : l = a ∨ l = b := by simpa [deepInputs, cell] using input
+    rcases same with rfl | rfl
+    · simp [hidden]
+    · by_cases left : Δ.avail es a = true <;> simp [left, hidden]
+
 theorem unary_lt {l a : Loc} (e : form l = .unary a) :
     height a < height l := by
   have cap := (Bottom.cap l.2.1).isLt
@@ -129,6 +168,8 @@ theorem packet_eq_of_off_location (g : Hash) (l : Loc)
   unfold packet
   rw [operands_eq prior]
 
+#print axioms operands_update_of_not_input
+#print axioms miss_ne_none_of_hidden_input
 #print axioms unary_lt
 #print axioms pair_lt
 #print axioms operands_eq

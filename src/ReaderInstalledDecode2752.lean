@@ -152,6 +152,18 @@ def refillDeep (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
       | none => h q
       | some c => h (Equiv.swap (packet (U S h) c.1) (packet want c.1) q)
 
+theorem refillDeep_off_deep (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
+    (valid : form l ≠ .out) (q : Query) (off : deepAt (base S h) q = none) :
+    refillDeep S h l word q = h q := by
+  let want := Function.update (U S h) l (deepOperand l word.toFin)
+  have distinct : q ≠ packet want l := by
+    intro same
+    rw [same, show deepAt (base S h) (packet want l) = some (l, operands want l) from
+      decode (base S h) _ valid] at off
+    cases off
+  unfold refillDeep
+  rw [if_neg distinct, off]
+
 theorem refillDeep_at_packet (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
     (r : Loc) (valid : form r ≠ .out) :
     let want := Function.update (U S h) l (deepOperand l word.toFin)
@@ -202,6 +214,21 @@ theorem labels_refillDeep (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : 
   · rw [if_neg same, Function.update_of_ne same, unfoldU S h r]
     simp only [reply, if_neg isSeed, if_neg isOut]
 
+theorem reply_refillDeep_of_other (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
+    (seed : form l ≠ .seed) (out : form l ≠ .out) (r : Loc) (other : r ≠ l) :
+    let moved := refillDeep S h l word
+    reply S moved (U S moved) r = reply S h (U S h) r := by
+  intro moved
+  have law : U S moved = Function.update (U S h) l (deepOperand l word.toFin) :=
+    labels_refillDeep S h l word seed out
+  rw [law]
+  unfold reply
+  split_ifs with rseed rout
+  · rfl
+  · rfl
+  · have read := refillDeep_at_packet S h l word r rout
+    exact read.trans (if_neg other)
+
 def seedCell (sk : SecretKey) (l : Loc) : DCell :=
   (l, ⟨sk.toNat / 2^128, by have := sk.isLt; omega⟩, 0)
 
@@ -240,8 +267,10 @@ theorem seed_gen (sk : SecretKey) (l : Loc) (seed : form l = .seed) :
 #print axioms label_update_in_table
 #print axioms word_law_of_packet_refills
 #print axioms decode
+#print axioms refillDeep_off_deep
 #print axioms refillDeep_at_packet
 #print axioms labels_refillDeep
+#print axioms reply_refillDeep_of_other
 #print axioms seed_indices
 #print axioms seed_gen
 end
