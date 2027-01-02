@@ -31,7 +31,8 @@ open Short2755.Primary.RootGame.Alias29.External.Projection (frame)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (usable)
 open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Alias29.U2754.Digest (Answer)
-open _root_.Alias29.U2752 (images2752 SignerLog legacy2752)
+open _root_.Alias29.U2752 (images2752 legacy2752)
+open _root_.Alias29.U2752.SignerLog renaming sub → signSub
 open _root_.Alias29.U2752.Verifier.Reference (Decoded)
 open _root_.Alias29.Contest (machinePrograms)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
@@ -297,7 +298,7 @@ theorem row7_covers {Z : Type} [Fintype Z] {D : Finset Query}
 /-- Converse of `idle_of_perm`: if `tagRow_fresh` is non-`none` on every `fresh' = true` row,
 then `gridTag = none` implies `¬ usable`. -/
 theorem usable_tag_of_fresh_some
-    {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
+    {a : ShrincsGolf.Adversary signSub.sizes} {Q : ℕ}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
     {sel : (forwardLeaves (domain a Q) (bank a Q)
         (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -336,7 +337,7 @@ theorem usable_tag_of_fresh_some
   exact Bool.false_ne_true hsome
 
 theorem η_off_of_usable
-    {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
+    {a : ShrincsGolf.Adversary signSub.sizes} {Q : ℕ}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
     {sel : (forwardLeaves (domain a Q) (bank a Q)
         (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -369,7 +370,7 @@ row-7 priced desk (`hbid`, `hcap`), non-`none` fresh tags (`h_fresh_some`), usab
 `η_ev` (`h_η_usable`), step-count dominance (`h_step_count`), and visible-key mark
 coverage (`h_vis_mark`). -/
 def remainingReaderHypotheses_of_row7_winner
-    {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
+    {a : ShrincsGolf.Adversary signSub.sizes} {Q : ℕ}
     {low : 380724 ≤ Q} {hi : Q - 2 ≤ 2 ^ 127}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
     {sel : (forwardLeaves (domain a Q) (bank a Q)
