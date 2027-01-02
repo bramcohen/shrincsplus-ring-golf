@@ -63,3 +63,21 @@ matched source by about 15.4 KB before helper definitions and any
 additional proof arguments. This is a raw-source count. Retained
 declaration selection and packaging may reduce the actual benefit.
 The measurement gives no packed-size or VM credit.
+
+## Retained-size follow-up
+
+Declaration shaking with the approved v13 tool at 8d62cda3ff uses
+Uniform2752CertificateReduced, SignLogCompleteAssembly2752 and Images2752
+as module roots and certificate_reduced, images2752_certificate_of_inputs
+and images2752 as declaration roots. It leaves 58 modules and 456,382 bytes
+in the Alias29Sr family. Applying the same textual rehearsal to those
+outputs finds seven slice constructors, seven straight destinations and
+three conditional destinations. Together they account for only 1,046
+gross bytes before adding the shared lemmas.
+
+The 15.4 KB source estimate is therefore unsuitable for sizing this
+change. The proposed relocation factoring does not meet the 10 KB
+retained savings floor on these roots. Keep the three-block pilot
+separate from the integration branch. A different candidate would need
+to reduce retained proof bodies, such as batchP_spec or fillP_spec, and
+be measured independently.
