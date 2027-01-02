@@ -623,12 +623,11 @@ of a seed reply or the prepared lift table to be fixed.
 `installedDeepWord` reads the seed or packet reply of the inverse-link
 member, and `installedDeepWord_operand` relates it to the deep layer
 actually used by the walk. Quarter zeros use the same word function at
-row two. Resampling only a `back` word while keeping that member fixed
-does not vary the hidden input. The seeded tag record also carries the
-spliced table, so conditioning on the full tag generally fixes more
-than the visible prefix. A producer for the label law needs the joint
-pushforward of the installed member, step observations, and selected
-label from the projected draw in §5.2(2).
+row two. A refill that varies this word must change the member supplying
+the layer. The seeded tag record carries the spliced table and the seed.
+The conditioning for the label law must use the visible prefix and the
+selected request, with a joint pushforward from the projected draw in
+§5.2(2).
 
 The selected input is unavailable at the tested ask. Since installed
 grants persist as the history grows, `installed_release_hidden_on_prefix`
@@ -655,3 +654,26 @@ candidate lists and the words at unskipped candidates agree. The
 remaining obligation is to realize these paired draws under a common
 seed with the correct conditional mass, including when the replacement
 changes the ready record or a prepared reply address.
+
+The deep relocation now has a concrete inverse. `refillDeepTable`
+changes one nonseed reply and moves dependent packets while preserving
+the other retained labels. Refilling with the original word restores
+the complete table. `refillDeepSeed` pairs the analogous table
+permutation with an update of the seed array, which supplies the row-45
+degree-35 case. `word_law_of_deep_relocation` and
+`word_law_of_seed_relocation` give the atom bounds on classes closed
+under these moves. The normalized key is preserved because the upper
+chain and tree reads lie outside the deep family.
+
+For the seeded decoder, use the changed seed and the relocated physical
+table as inputs to the posterior. `realignAfterDeep` also relocates the
+quarter words so the old and new zero-base coordinates agree. The
+remaining paid-base comparison is equality of `rowDecisions` on the
+two normalized tables. Once that equality holds, the unchanged top
+carry and observed message words supply `kernel_congr_payload` for a
+payload with the same salt words, secret, dummy message words, and
+frame table. `decoded_fiber_congr_payload` then pairs the decoder
+tickets exactly, including when the seed component changes. The
+remaining replay checks are the reached sign and middle payloads, the
+selected request after the move, and the relation between that ticket
+pair and the shared installed grid.
