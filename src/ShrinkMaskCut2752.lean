@@ -33,4 +33,10 @@ theorem coherent_of_all {mask : Nat} {B : Rates}
   coherent_of_fits (fun x hx => fits_at h x (Nat.zero_le _) (by omega))
 #print axioms coherent_of_all
 
+abbrev F (m : Nat) (B : Rates) (a b : Nat) := fitsSlice m B a b = true
+abbrev P {m : Nat} {B : Rates} {lo n : Nat} (h : fitsSlice m B lo n = true)
+    (ok : lo + n ≤ 9 := by decide) : test B (offers m B) lo n = true :=
+  slice_of_fits h ok
+abbrev M {m : Nat} {B : Rates} {lo a b : Nat} := @fits_merge m B lo a b
+
 end Alias29.PairLite.Tape.P1.MaskColumns

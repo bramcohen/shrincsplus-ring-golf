@@ -5,6 +5,7 @@ import Uniform2754PairedLowDigitCore
 import Uniform2754PairedLowWidthRun17B10Closed2752
 namespace Alias29.PairLite.Tape.P1.Compact.WidthRun17B9
 open FastRows
+open MaskColumns (F P M)
 set_option maxRecDepth 66000
 set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
@@ -14,22 +15,12 @@ def mask : Nat := eval% MaskColumns.decMask "++')'9$P;$''$)O$$#)8#)*8#';$$Q*'$$#
 def offers : Columns := MaskColumns.offers mask raw
 def enormous := MaskColumns.enormous raw 17
 def result := layer 17 raw offers enormous
-theorem wideFits : MaskColumns.fits (MaskColumns.wideDigit raw) (3*(17+1)) = true := by decide +kernel
-#print axioms wideFits
-theorem broadOK : wideTest 17 raw enormous = true :=
-  MaskColumns.wide_of_fits wideFits
-#print axioms broadOK
-theorem fits0 : MaskColumns.fitsSlice mask raw 0 3 = true := by decide +kernel
-#print axioms fits0
-theorem part0 : test raw offers 0 3 = true :=
-  MaskColumns.slice_of_fits fits0 (by decide)
-#print axioms part0
-theorem fits3 : MaskColumns.fitsSlice mask raw 3 6 = true := by decide +kernel
-#print axioms fits3
-theorem part3 : test raw offers 3 6 = true :=
-  MaskColumns.slice_of_fits fits3 (by decide)
-#print axioms part3
+theorem broadOK : wideTest 17 raw enormous = true := MaskColumns.wide_of_fits (by decide +kernel)
+private theorem f0 : F mask raw 0 3 := by decide +kernel
+theorem part0 : test raw offers 0 3 = true := P f0
+private theorem f3 : F mask raw 3 6 := by decide +kernel
+theorem part3 : test raw offers 3 6 = true := P f3
 theorem digits : coherentCheck offers = true :=
-  MaskColumns.coherent_of_all (MaskColumns.fits_merge (fits0) fits3)
+  MaskColumns.coherent_of_all (M (f0) f3)
 #print axioms digits
 end Alias29.PairLite.Tape.P1.Compact.WidthRun17B9
