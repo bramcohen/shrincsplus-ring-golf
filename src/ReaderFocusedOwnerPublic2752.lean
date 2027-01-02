@@ -421,6 +421,40 @@ theorem posteriorWins_mem_shiftedKeep_of_trueReplies
     exact undo_trueReplies_endpoint u (bank a Q) _ words (layerNumber l).val (treeNumber p l)
       ((layerNumber l).isLt.trans (by decide)) (bound l) i j
 
+theorem posteriorWins_of_active_clear_firstShot
+    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (p : Place) (m : Message)
+    (pack : u.packet (bank a Q) =
+      (Uniform2752.Reader.PM.UpperWalk.undo u.raw (u.reference (bank a Q))
+        (domain a Q)).packet (bank a Q))
+    (sameTop : ∀ (i : Fin (leaves 3)) (j : Fin 3),
+      let q := q_end 3 0 i j
+      (Uniform2752.Reader.PM.UpperWalk.undo u.raw (u.reference (bank a Q))
+        (domain a Q)).reference (bank a Q) q = u.reference (bank a Q) q)
+    (sameLower : ∀ (l : Layer) (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      let q := q_end (layerNumber l).val (treeNumber p l) i j
+      (Uniform2752.Reader.PM.UpperWalk.undo u.raw (u.reference (bank a Q))
+        (domain a Q)).reference (bank a Q) q = u.reference (bank a Q) q)
+    (clear : clearAt (bank a Q) (paidBase (bank a Q) I) p
+      (shift a Q payload.1 u.posteriorOrdinary))
+    {trial : Trial Empty} :
+    let src := posteriorSourceWith a Q I u payload owner baseMenu
+    src.Fits (domain a Q) trial → src.menu.active p →
+    Uniform2752.Digest.pick (Signer.TopTokens.mark src.pair)
+      (trial.h (Alias29.Contest.SaltWire.index (Alias29.U2752.LogCap.tailEntry trial.sk m) trial.h 0)) =
+      some p →
+    src.Wins (domain a Q) p := by
+  intro src fit active picked
+  have fixed := posteriorSourceWith_fixed a Q I u payload owner baseMenu
+  obtain ⟨x,d,w,v,shot,hash,launch,cut,eligible,past,meter,_⟩ :=
+    metered_firstShot_ringCut_of_clear a Q I u payload.1 src trial fit rfl fixed pack
+      sameTop p m sameLower clear picked
+  have atPaid : src.menu.active x.p := by simpa only [shot.place] using active
+  have observed := posteriorSourceWith_activeObservation a Q I u payload owner baseMenu eligible atPaid
+  exact metered_firstShot_wins a Q fit fixed shot hash launch cut meter past active observed
+
+#print axioms posteriorWins_of_active_clear_firstShot
 #print axioms focused_public_eq_of_fitted
 #print axioms shiftedZeros_eq_ordinary
 #print axioms shiftedOwner_dependency

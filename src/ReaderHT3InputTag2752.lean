@@ -4,6 +4,7 @@ import Uniform2752NoncePaidTrace
 import Uniform2752NonceBuilderSchedule
 import Uniform2752NonceReplayVisits
 import Uniform2752NonceObservedOffer
+import Uniform2752NonceBankPay
 import Uniform2752NonceOwnerActive
 import ReaderWriterReceipt2752
 import InstructionCyclesPositive
@@ -674,6 +675,41 @@ theorem metered_firstShot_output (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
   refine ⟨readOutput SignerLog.sub.sizes SignerLog.sub.layout .sign T,?_,salt⟩
   simpa only [shot.key,shot.msg,sameHash] using out
 
+open Uniform2752.GiveUp.Phys (selectPhys)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (selectedPlace)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (programs)
+open Alias29.U2752.LogCap (answer saltAt)
+open Alias29.Contest (machinePrograms)
+
+theorem metered_firstShot_wins (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
+    (fit : src.Fits (domain a Q) trial) (fixed : DirectGate.Fixed src.menu)
+    {x : Paid} {d w v : MachineState} {p : Place} {m : Message} {word : BitVec 256}
+    (shot : FirstTrial x trial.sk m trial.h src.pair word p) (sameHash : x.h = trial.h)
+    (launch : Launch x d w) (cut : RingCut x d w v) (meter : FirstShotMeter x w)
+    (past : Arrived x.entry x.h x.t) (active : src.menu.active p)
+    (obs : src.ActiveObservation x.p (result x .ht0).2.2) :
+    src.Wins (domain a Q) p := by
+  obtain ⟨sig,run,salt⟩ := metered_firstShot_output a Q fit fixed shot sameHash launch cut meter past obs
+  have selected : selectPhys (mark x.roots) x.fs (answer (tailEntry trial.sk m) trial.h x.i) =
+      some x.p := by
+    simpa only [shot.key,shot.msg,sameHash] using x.selected
+  have exactSalt : Signer.IssueWire.wire.salt sig = saltAt (tailEntry trial.sk m) trial.h x.i := by
+    simpa only [Paid.r,Paid.entry,shot.key,shot.msg,sameHash] using salt
+  have live : x.i < 2^25 := by rw [shot.idx] <;> decide
+  have height : trial.P.h = 197 := by rw [fit.1] <;> rfl
+  have token : trial.P.T = 75723 := by rw [fit.1] <;> rfl
+  have place : trial.place m sig = p :=
+    (selectedPlace trial height token live selected exactSalt).trans shot.place
+  have out : evalWithAnswerFn trial.h (programs .sign (trial.sk,m)) = some sig := by
+    simpa only [programs,machinePrograms,evalWithAnswerFn_map] using run
+  have kept : trial.kept (trial.place m sig) := by
+    rw [place,fit.2.1]
+    exact active
+  exact (src.wins_iff_fitted_signature (domain a Q) p).2
+    ⟨trial,m,sig,fit,out,kept,place⟩
+
+#print axioms metered_firstShot_wins
 #print axioms metered_firstShot_output
 #print axioms execute_across_ringCut
 #print axioms first_paid_output_of_bounded_halt
