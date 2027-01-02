@@ -4,6 +4,7 @@ import SignLogCapMomentPaidTimedPrefix2752
 import SignLogHeapFramedRuns2752
 import SignLogLeafPrefix2752
 import SignLogA5Groups2752
+import SignLogA5Packets2752
 
 /-! Exact raw request lists for the installed lower HT row bodies.
 See docs/reduction/SharedPaidHTBodyTrace2752.md. -/
@@ -17,11 +18,11 @@ open Signer.Scan.Attached (Layer resultPC)
 open Signer.Scan.Attached.Route (Request Report Following)
 open Signer.Scan.Attached.Route.LowerCall (Preserved)
 open SignerLog (image)
-open SignerLog.Scan.Offers (FramedResultAt after_builder extra_safe)
+open SignerLog.Scan.Offers (FramedResultAt after_builder extra_safe offerCalls offer_query_off_message)
 open SignerLog.Scan.TargetStages (permitted)
 open Price (TimedCalls)
 open LowerLeaf.All (blocks)
-open LogHeap.Logical.Traverse (result_with_frame fits_ht0 fits_ht1)
+open LogHeap.Logical.Traverse (Fits result_with_permissions fits_ht0 fits_ht1 search_trail_off_message)
 open Uniform2752.Digest (Place)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (PrefixCalls)
 set_option autoImplicit false
@@ -65,25 +66,35 @@ theorem built_with_timed_calls {A : Word → Prop} {old decoded : MachineState} 
   obtain ⟨u,v,qs,leaf,out,price,trace,_⟩ := built_with_permitted_calls req h
   exact ⟨u,v,qs,leaf,out,price,trace⟩
 
-/-- The installed HT0 or HT1 body with an exact raw call list through the reported endpoint. -/
-theorem ht_report_with_builder_permissions {old decoded : MachineState} {n k : ℕ}
+/-- The actual HT body call list avoids the message region of any signer entry. -/
+theorem ht_report_off_message {old decoded : MachineState} {n k : ℕ}
     (req : Request extra old decoded p n k l s) (tab : allCounts (Signer.Scan.Bitmap.mem s))
-    (h : Hash) (lower : l = .ht0 ∨ l = .ht1) :
+    (h : Hash) (lower : l = .ht0 ∨ l = .ht1) (entry : MachineState) :
     ∃ (t : MachineState) (builderCalls searchCalls : List Query),
       Report extra p l s t ∧ Preserved s t ∧
       FixedSegment image h (Eq t) s (rowCost l).1 ((rowCost l).2 - 3082492) ∧
       TimedCalls h image s t (builderCalls ++ searchCalls) ∧
-      ∀ a, ∀ q ∈ builderCalls, permitted a q := by
+      (∀ a, ∀ q ∈ builderCalls, permitted a q) ∧
+      ∀ q ∈ builderCalls ++ searchCalls, q ∉ Set.range (message entry) := by
   obtain ⟨u,v,qs,lead,built,front,frontCalls,allowed⟩ := built_with_permitted_calls req h
   obtain ⟨pc,env,zero,keep⟩ := after_builder req tab lead built
-  have body : FramedResultAt h p l v := by
-    rcases lower with eq | eq
-    · subst l
-      exact result_with_frame fits_ht0 pc env zero
-    · subst l
-      exact result_with_frame fits_ht1 pc env zero
+  have fits : Fits l := by
+    rcases lower with rfl | rfl
+    · exact fits_ht0
+    · exact fits_ht1
+  have offer_allowed (w : MachineState) (q : Query) (mem : q ∈ offerCalls l w) :
+      q ∉ Set.range (message entry) := by
+    unfold offerCalls at mem
+    split at mem
+    · rw [List.mem_singleton] at mem
+      subst q
+      exact offer_query_off_message entry w _
+    · cases mem
+  have body : FramedResultAt h p l v (fun q => q ∉ Set.range (message entry)) :=
+    result_with_permissions (fun c n => search_trail_off_message l _ h entry c n) offer_allowed
+      fits pc env zero
   obtain ⟨t,span,done⟩ := body
-  obtain ⟨_,rs,path,trace,_⟩ := span.path
+  obtain ⟨_,rs,path,trace,_,search_allowed⟩ := span.permitted_path
   have searchCalls := Price.TimedCalls.of_stopped path trace
   have full := done.pre keep
   have bounds : SignerLog.Scan.Offers.blocks l = (search l).1 ∧
@@ -94,9 +105,24 @@ theorem ht_report_with_builder_permissions {old decoded : MachineState} {n k : �
     simpa only [Nat.add_zero] using span.fixed.bind (b' := 0) (o' := 0)
       (fun w (hw : w = t) => FixedSegment.next (post := Eq t) hw.symm)
   obtain ⟨b,o⟩ := accounting l
-  refine ⟨t,qs,rs,full.report extra_safe,full.frame,?_,frontCalls.trans searchCalls,allowed⟩
-  rw [← b, ← o, Nat.add_sub_cancel]
-  exact front.bind fun w eq => by cases eq; exact tail
+  refine ⟨t,qs,rs,full.report extra_safe,full.frame,?_,frontCalls.trans searchCalls,allowed,?_⟩
+  · rw [← b, ← o, Nat.add_sub_cancel]
+    exact front.bind fun w eq => by cases eq; exact tail
+  · intro q mem
+    rcases List.mem_append.mp mem with first | rest
+    · exact permitted_off_message (allowed (.leaf p) q first) entry
+    · exact search_allowed q rest
+
+theorem ht_report_with_builder_permissions {old decoded : MachineState} {n k : ℕ}
+    (req : Request extra old decoded p n k l s) (tab : Tables s)
+    (h : Hash) (lower : l = .ht0 ∨ l = .ht1) :
+    ∃ (t : MachineState) (builderCalls searchCalls : List Query),
+      Report extra p l s t ∧ Preserved s t ∧
+      FixedSegment image h (Eq t) s (rowCost l).1 ((rowCost l).2 - 3082492) ∧
+      TimedCalls h image s t (builderCalls ++ searchCalls) ∧
+      ∀ a, ∀ q ∈ builderCalls, permitted a q := by
+  obtain ⟨t,qs,rs,rep,frame,price,trace,allowed,_⟩ := ht_report_off_message req tab h lower s
+  exact ⟨t,qs,rs,rep,frame,price,trace,allowed⟩
 
 theorem ht_report_with_timed_frame {old decoded : MachineState} {n k : ℕ}
     (req : Request extra old decoded p n k l s) (tab : Tables s)
@@ -116,18 +142,18 @@ theorem ht_report_with_timed_calls {old decoded : MachineState} {n k : ℕ}
   obtain ⟨t,qs,rep,_,price,trace⟩ := ht_report_with_timed_frame req tab h lower
   exact ⟨t,qs,rep,price,trace⟩
 
-/-- A successful HT report continues to the following stage with the same call list. -/
-theorem ht_report_through_handoff {old decoded : MachineState} {n k : ℕ}
+/-- A successful handoff preserves the complete body call list and its message exclusion. -/
+theorem ht_handoff_off_message {old decoded : MachineState} {n k : ℕ}
     (req : Request extra old decoded p n k l s) (tab : Tables s)
-    (h : Hash) (lower : l = .ht0 ∨ l = .ht1) :
+    (h : Hash) (lower : l = .ht0 ∨ l = .ht1) (entry : MachineState) :
     ∃ (t : MachineState) (qs : List Query), Report extra p l s t ∧ Tables t ∧
-      TimedCalls h image s t qs ∧
+      TimedCalls h image s t qs ∧ (∀ q ∈ qs, q ∉ Set.range (message entry)) ∧
       (t.getReg .x10 = 1 → ∃ v, Following extra old decoded p n k l v ∧ Tables v ∧
         TimedCalls h image s v qs ∧ FixedSegment image h (Eq v) s
           (rowCost l).1 ((rowCost l).2 - 3082492 + handoffCost l)) := by
-  obtain ⟨t,qs,rep,keep,body,trace⟩ := ht_report_with_timed_frame req tab h lower
+  obtain ⟨t,first,rest,rep,keep,body,trace,_,off⟩ := ht_report_off_message req tab h lower entry
   have tables := keep.counts tab
-  refine ⟨t,qs,rep,tables,trace,?_⟩
+  refine ⟨t,first ++ rest,rep,tables,trace,off,?_⟩
   intro hit
   obtain ⟨v,_,_,_,run,_,cost,handoff,following,_⟩ := SignerLog.Scan.PathWindow.report req rep hit
   have price : FixedSegment image h (Eq v) t 0 (handoffCost l) :=
@@ -136,6 +162,17 @@ theorem ht_report_through_handoff {old decoded : MachineState} {n k : ℕ}
   refine ⟨v,following,handoff_tables handoff tables,?_,?_⟩
   · simpa only [List.append_nil] using trace.trans (Price.TimedCalls.of_steps run)
   · simpa only [Nat.add_zero] using body.bind (fun _ eq => by cases eq; exact price)
+
+theorem ht_report_through_handoff {old decoded : MachineState} {n k : ℕ}
+    (req : Request extra old decoded p n k l s) (tab : Tables s)
+    (h : Hash) (lower : l = .ht0 ∨ l = .ht1) :
+    ∃ (t : MachineState) (qs : List Query), Report extra p l s t ∧ Tables t ∧
+      TimedCalls h image s t qs ∧
+      (t.getReg .x10 = 1 → ∃ v, Following extra old decoded p n k l v ∧ Tables v ∧
+        TimedCalls h image s v qs ∧ FixedSegment image h (Eq v) s
+          (rowCost l).1 ((rowCost l).2 - 3082492 + handoffCost l)) := by
+  obtain ⟨t,qs,rep,tables,trace,_,handoff⟩ := ht_handoff_off_message req tab h lower s
+  exact ⟨t,qs,rep,tables,trace,handoff⟩
 
 theorem built_with_calls {A : Word → Prop} {old decoded : MachineState} {n k : ℕ}
     (req : Request A old decoded p n k l s) (h : Hash) :
@@ -156,6 +193,8 @@ theorem ht_report_with_calls {old decoded : MachineState} {n k : ℕ}
 
 #print axioms permitted_off_message
 #print axioms built_with_permitted_calls
+#print axioms ht_report_off_message
+#print axioms ht_handoff_off_message
 #print axioms ht_report_with_builder_permissions
 #print axioms built_with_timed_calls
 #print axioms ht_report_with_timed_frame

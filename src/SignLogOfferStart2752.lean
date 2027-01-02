@@ -63,7 +63,7 @@ theorem begin_search (h : Hash) (pc : s.pc = resumePC l) (env : Environment l s)
   obtain ⟨t,j,c,run,le,lim,path,tr,first⟩ := setup_prefix h ports
   have saved := first.mem 0xb2000 (by decide) (by decide) (.inr (by cases l <;> decide))
   have frame := installed first
-  refine ⟨t,⟨?_,_,_,pre.trans path,calls.trans tr,by omega⟩,first,
+  refine ⟨t,⟨?_,_,_,pre.trans path,calls.trans tr,by omega,fun _ _ => trivial⟩,first,
     ⟨first.state.trans env.state,saved.trans env.link,frame.counts env.tab⟩,
     (installed_pad first).trans zero⟩
   exact (FixedSegment.steps (lead.trans run)

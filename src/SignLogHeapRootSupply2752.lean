@@ -30,7 +30,8 @@ open Signer.Scan.Attached (Layer)
 open LowerFrames (choose w count addr base addr_nat seekPC length resumePC low)
 open Signer.Scan.Attached.Route.LowerCall (Environment Preserved Safe slots)
 open Uniform2752.Digest (Place)
-open SignerLog.Scan.Offers (Span pad ResultAt FramedResultAt supply_with_frame credit totalRecords work)
+open SignerLog.Scan.Offers (Span pad ResultAt FramedResultAt supply_with_permissions
+  offerCalls credit totalRecords work)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 4000000
@@ -88,8 +89,8 @@ theorem free_total : freeSlots l H₀ = totalRecords l := by
 def rootSetup (l : Layer) : ℕ := 403 + 74 * length l
 
 theorem root_start (h : Hash) (pc : s.pc = resumePC l) (env : Environment l s)
-    (zero : pad s = 0) :
-    ∃ t, Span h l s t 0 (40 + rootSetup l) (0 + (40 + rootSetup l)) ∧ LogHeap.Ready l s t ∧
+    (zero : pad s = 0) (allowed : Query → Prop := fun _ => True) :
+    ∃ t, Span h l s t 0 (40 + rootSetup l) (0 + (40 + rootSetup l)) allowed ∧ LogHeap.Ready l s t ∧
       AtSeek l (inputsOf l s) H₀ t ∧ Preserved s t ∧ Environment l t ∧ pad t = 0 ∧
       slots t = credit l := by
   obtain ⟨v,pre,calls,port⟩ := SignerLog.Scan.PathWindow.ports_prefix (l := l) h pc
@@ -126,7 +127,7 @@ theorem root_start (h : Hash) (pc : s.pc = resumePC l) (env : Environment l s)
       unfold Safe at hx
       omega
   have saved := ready.mem 0xb2000 (by decide) (by decide) (.inr (by cases l <;> decide))
-  refine ⟨r,⟨?_,_,_,pre.trans a,calls.trans b,by unfold rootSetup; omega⟩,ready,at0,frame,
+  refine ⟨r,⟨?_,_,[],pre.trans a,calls.trans b,by unfold rootSetup; omega,fun _ mem => by cases mem⟩,ready,at0,frame,
     ⟨ready.state.trans env.state,saved.trans env.link,frame.counts env.tab⟩,?_,?_⟩
   · exact (FixedSegment.steps (lead.trans run)
       (FixedSegment.next (post := fun w => w = r) rfl)).weaken le_rfl (by unfold rootSetup; omega)
@@ -144,9 +145,12 @@ def Fits (l : Layer) : Prop :=
 theorem fits_ht0 : Fits .ht0 := by unfold Fits; decide +kernel
 theorem fits_ht1 : Fits .ht1 := by unfold Fits; decide +kernel
 
-theorem result_root_with_frame (fr : FramedRuns l (inputsOf l s) h) (fits : Fits l)
-    (pc : s.pc = resumePC l) (env : Environment l s) (zero : pad s = 0) : FramedResultAt h p l s := by
-  obtain ⟨t,span,ready,at0,frame,envt,padt,sl⟩ := root_start h pc env zero
+theorem result_root_with_permissions {allowed : Query → Prop}
+    (fr : FramedRuns l (inputsOf l s) h allowed) (fits : Fits l)
+    (offer_allowed : ∀ u, ∀ q ∈ offerCalls l u, allowed q)
+    (pc : s.pc = resumePC l) (env : Environment l s) (zero : pad s = 0) :
+    FramedResultAt h p l s allowed := by
+  obtain ⟨t,span,ready,at0,frame,envt,padt,sl⟩ := root_start h pc env zero allowed
   obtain ⟨pos,_,_,_⟩ := SignerLog.Scan.Offers.ceilings l
   have tree : t.getMem 0xb2008 = (inputsOf l s).tree :=
     ready.mem 0xb2008 (by decide) (by decide) (.inr (by cases l <;> decide))
@@ -157,12 +161,18 @@ theorem result_root_with_frame (fr : FramedRuns l (inputsOf l s) h) (fits : Fits
     unfold Fits at fits
     omega
   unfold Fits at fits
-  exact supply_with_frame (offerSearch (p := p) fr) span frame envt sl padt init (by omega) (by omega)
+  exact supply_with_permissions (offerSearch (p := p) fr) span offer_allowed frame envt sl padt init
+    (by omega) (by omega)
+
+theorem result_root_with_frame (fr : FramedRuns l (inputsOf l s) h) (fits : Fits l)
+    (pc : s.pc = resumePC l) (env : Environment l s) (zero : pad s = 0) : FramedResultAt h p l s :=
+  result_root_with_permissions fr fits (fun _ _ _ => trivial) pc env zero
 
 theorem result_root (fr : FramedRuns l (inputsOf l s) h) (fits : Fits l)
     (pc : s.pc = resumePC l) (env : Environment l s) (zero : pad s = 0) : ResultAt h p l s :=
   (result_root_with_frame (p := p) fr fits pc env zero).toResultAt
 
 #print axioms result_root_with_frame
+#print axioms result_root_with_permissions
 
 end Alias29.U2752.LogHeap.Logical.Traverse
