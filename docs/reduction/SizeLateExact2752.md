@@ -349,3 +349,113 @@ finite lookup with a closed default and prove agreement on every
 positive branch. The Lean kernel may retain reduced expressions,
 allocate array nodes and repeat evaluations. A two-page schedule
 does not bound its RSS or establish its runtime.
+
+## Reusing child sums before applying the rate coefficients
+
+Run `python3 -IB docs/reduction/scripts/size_late_children_2752.py`.
+This paper option for RP-2 leaves the order of Sat.low intact.
+Share the values returned by applyPacked across different incoming
+rate lists. It is compatible with Cedar's reuse of the coefficient
+triangle for equal rate lists. There is no change to prices or
+new source saving credited here.
+
+### Estimates
+
+The following counts are measured by enumerating the preceding
+age and tag quotient and reading LateDirectTables at the original
+pin 2a3215ed5da29177fb4c67402fa3bcd2501de380. They estimate scalar
+products, not kernel instructions. Include stages 1 through 9, the
+three widths at stage one and just width 16 thereafter. Exclude
+stage zero, the terminal invoice, high terms, adding, rounding,
+rate triangle construction, common scaling factors and indexing.
+The all-load count covers 1471360 fine states including input flags.
+
+| Products counted | Load 28 | Loads 7 through 28 |
+| --- | ---: | ---: |
+| Nonzero bank entries per visit without reuse | 81391747 | 1227631193 |
+| Bank entries with exact child keys | 1376831 | 20144654 |
+| Bank entries with padded keys | 1661390 | 25558359 |
+| Rate applications, skipping empty bank rows | 3515327 | 53864183 |
+| Bank products with padded keys and six channels | 6003108 | 94246524 |
+| Rate applications including every split | 4572908 | 70510166 |
+
+The exact-key and padded estimates with measured bank support
+are 74008837 and 79422542 products respectively. Using every
+channel and split in the padded comparison gives 164756690.
+The earlier grouped estimate has 347914328 application terms
+before accounting for coefficient formation, after removing
+52932 opening terms. The estimates use different orders and
+operand sizes. Their ratios are not predictions of speedup.
+
+### Key and calculation
+
+Fix n, stage b, width u, input flag i and count k. Write d for
+total degree e+l and j for k+d. For each j through min(10,n−x),
+tabulate a vector indexed by e from zero to d. Its entry is
+
+    applyPacked A 0 28 k d i (next n b Q age w j) e.
+
+Here A and the next page Q remain fixed during the table build.
+Use the original rate triangle and bump factor in compact for
+each incoming window. The product triangle vanishes above its
+list length n−k−x. There is no rounding at this factoring step.
+
+For fixed j, key the vector by depth, the two shifted counts
+after j−s, and the last two shifted tags. At depth one these
+counts are zero and the capped up4 of x plus the old z at age
+one or x plus the old y otherwise. Both tags are zero. At depth
+two they are x and the capped up4 of z, with tags tx and zero.
+At depth three they are x and min(y,n−x−j), with tags tx and
+either ty or zero according as the latter count is positive
+or zero. The script encodes the two tags by 3 times the first
+plus 9 times the second. This is injective for tags zero and two.
+
+Equal keys therefore give the same next function. For s above
+ten both functions use the pool. Otherwise the other fields
+are s, j−s and Badges.raise a, identical for each outgoing
+argument. Thus all e entries agree by congruence, independently
+of the incoming rate list and the invoice. The result would
+also hold for an arbitrary total next page. The reduction to
+the smaller set of input states still needs the earlier proof
+about the specific invoice.
+
+For each fixed tuple including j let m count visits, a count
+distinct keys and h count padded keys. Decode all d+1 bank rows.
+Let q be their combined number of nonzero terms and r the number
+of nonempty rows. The three support counts are m q, a q and h q.
+After reuse there are at most m r rate applications. A bound
+independent of bank support replaces q by 6(j+1)(d+1) and r
+by d+1. The six channels are the two outgoing flags times three
+badges. Using the smaller support figures requires the aggregated
+bank interpretation with the two raised tags.
+
+### Padded table and working storage
+
+At depth one allocate the distinct values min(n−j,4r) for
+r from zero through the ceiling of (n−j)/4. At other depths
+j ≤ 5 and x ≤ min(n,9)−j. Allocate the same capped list for
+depth two with n−j−x remaining. Omit depth two on page one
+since age one there implies k+x ≥ 10. For depth three use the
+interval zero through min(n,9)−j−x, restricted to zero on page
+one. Include both tx choices at depths two and three and both
+ty choices at depth three if the last count is positive. The
+replay checks membership for every visit. Unused lookups need
+a total extension, for example zero outside the domain. Extra
+entries must not create obligations for unreachable states.
+
+Measured maximum number of vector entries per input flag and
+width is 656 for one (k,j), 3492 for a fixed k and 9072 per
+page. With padding these are 808, 4318 and 11166. Keep one k
+at a time to finish each incoming state without spilling its
+partial sum. The largest measured bit lengths of the bank row
+sums for families one through five are 154, 165, 166, 196 and
+201. Under the earlier eight-bit model, remove the common
+unitSize from each successor. If every successor quotient is
+at most 2^247, the unscaled child sum is below 2^448 by positivity.
+Restore the common factor before upward division. This requires
+proving the bound on every accessed quotient, including any
+extension. A dense 56-byte value layout would use an estimated
+241808 bytes at fixed k or 625296 bytes for the whole padded
+page. These exclude the two value pages, indices and object
+overhead. Kernel reuse, the scaled representation, the lookup
+proof and the cost of constructing the triangles remain gaps.

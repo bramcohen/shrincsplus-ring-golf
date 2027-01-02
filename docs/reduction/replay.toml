@@ -3101,3 +3101,10 @@ sha256 = "5d50ed8e3dc142f8ad54ec750793a4b1a27a3bea3fa9aba8eeb66c21d7d698d5"
 note = "SizeProjection2752.md"
 line_count = 3
 sha256 = "0bf52fef3555f16009ccf6ff8fcea46707f89b8329b3caa0e68fbba8e85b6b4c"
+
+[size_late_children_2752]
+note = "SizeLateExact2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 25
+sha256 = "d3d849ff0598fd6454843fcc19ef778f9e8337b3e0c8cb3b0a1ff53ccadaeda1"
