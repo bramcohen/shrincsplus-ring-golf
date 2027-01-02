@@ -216,7 +216,7 @@ theorem posteriorSourceWith_activeObservation {coin : Draw}
   have fit : Y.Fits h s.menu := posteriorSourceWith_ownerFit a Q input u payload owner baseMenu
   have carry : (ReturnChoice.Source.offerCarryOf u.raw h x.p).val =
       (result x .ht0).2.2 := by
-    let e : ∃ x : Paid, x.p = x.p ∧ ReturnChoice.Source.EligiblePaid u.raw h x :=
+    let e : ∃ other : Paid, other.p = x.p ∧ ReturnChoice.Source.EligiblePaid u.raw h other :=
       ⟨x,rfl,eligible⟩
     unfold ReturnChoice.Source.offerCarryOf
     rw [dif_pos e]
