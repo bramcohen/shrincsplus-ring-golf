@@ -1,5 +1,6 @@
 import ReaderSharedIssued2752
 import Uniform2752NonceWinnerRelease
+import Uniform2752NoncePoolFields
 
 /-! Assemble the installed draw with its shared receipt catalog. See ReaderJointCarrier2752. -/
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
@@ -11,7 +12,7 @@ open Short2755.Primary.RootGame.FitsCert (P)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
-open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins msg)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Alias29.U2754.Images
 open _root_.Alias29.U2752 (legacy2752)
@@ -64,6 +65,26 @@ theorem sharedAtDrawOfRelease {E : Type} [Fintype E] [Nonempty R] {keys : ProbCo
     orderedRanks shared (offerInputs input f) hb Q sites back inside u agreement offers
   exact atReadout rows Q sites back inside hb u rep ev links grid
 
+theorem sharedRelease_of_tape {E : Type} [Fintype E]
+    (u : PoolReadout (installedDraw rows Q sites back) a sites E)
+    {policy : RawTable → Coins → History size → Query → Bool}
+    (factor : ∀ t, d.release t = policy t.val.2.1.1 (coinAt T a D R t.val)) :
+    ChainReleaseLocal shared hb Q sites back inside u := by
+  unfold ChainReleaseLocal
+  intro rs Ddraw tr y z uy uz p same _ l r q _ es
+  let t := indexAt rows Q sites back ⟨y.1, uy⟩
+  let v := indexAt rows Q sites back ⟨z.1, uz⟩
+  have raw : t.val.2.1.1 = v.val.2.1.1 :=
+    (directRaw shared hb Q sites back u y uy).trans
+      ((congrArg PoolReadout.raw same).trans (directRaw shared hb Q sites back u z uz).symm)
+  have tape : coinAt T a D R t.val = coinAt T a D R v.val :=
+    ((memberTape rows Q sites back y uy).trans (u.tapeAt y)).trans
+      ((congrArg PoolReadout.tape same).trans
+        ((memberTape rows Q sites back z uz).trans (u.tapeAt z)).symm)
+  change d.release t es q = d.release v es q
+  rw [factor t, factor v, raw, tape]
+
+#print axioms sharedRelease_of_tape
 #print axioms sharedData_ordered
 #print axioms sharedAtDrawOfRelease
 end
