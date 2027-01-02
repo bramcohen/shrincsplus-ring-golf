@@ -36820,8 +36820,6 @@ globs = [
   "SignLogCapMomentLift2752",
   "SignLogCapMomentOwnerPrice2752",
   "SignLogCapMomentReplay2752",
-  "SignLogCapMomentShared2752",
-  "SignLogCapMomentLiveReplay2752",
   "SignLogCapMomentSetup2752",
   "SignLogCapMomentStageLaws2752",
   "SignLogCapMomentStages2752",
