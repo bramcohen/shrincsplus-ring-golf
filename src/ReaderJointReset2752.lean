@@ -1,4 +1,5 @@
 import ReaderOwnerStart2752
+import Uniform2752NonceMixedSeek
 
 /-! Post-seek isolated owner reset (`1.1.1.8.8.4.3.2–4`): fixes one draw-independent
 post-seek state `focusedEntry input p c` per `(p, c)` together with `SyntheticData`,
@@ -18,6 +19,7 @@ open Uniform2752.CountScreen (newCT)
 open Uniform2752.GiveUp.LogRows.Orders.OwnerModel (LoadsAt)
 open Attached.Route (height)
 open Stores.Menu (High)
+open Retry.A5 (LocalSeek OfferAt)
 open scoped Classical
 set_option autoImplicit false
 set_option maxRecDepth 22000
@@ -46,35 +48,62 @@ def PostSeek (input : ShrincsGolf.Input legacy2752.sizes .sign)
     1150000 ≤ LogCap.OwnerPass.slots b ∧
     LogCap.OwnerPass.Context p a 0 b
 
-theorem jointIsolatedStart (input : ShrincsGolf.Input legacy2752.sizes .sign)
+theorem jointIsolatedStartWithLocalSeek (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (p : Place) (c : Fin (newCT 0)) :
-    ∃ b : MachineState, PostSeek input p c b := by
+    ∃ b : MachineState, PostSeek input p c b ∧ LocalSeek p c.val b := by
   let st := starts input
+  let S := (ownerStart st.base 0 (st.digest p) p c.val).setPC 0x69cc
   have init := (st.boot.primed 0 c.val (st.pick p)).1
-  obtain ⟨b, _, seek, inst, ring, empty, high, loads, _, _⟩ :=
-    (st.cut p c).seek init (fun _ => 0)
+  obtain ⟨b,_,seek,inst,ring,empty,high,loads,_,_,fresh,headers,zeros⟩ :=
+    (st.cut p c).seekWithLocalFacts init (fun _ => 0)
   have table := normTable st.boot.table 0 (st.digest p) p c.val
   have fields := normFields st.base 0 c.val (st.pick p)
   have carry : (b.getMem 0x18f0).toNat = c.val := by
     rw [seek.ready.saved 0x18f0 (by decide) (by decide) (by decide)]
     exact installedTarget st.base 0 (st.digest p) p c.val (c.isLt.trans (by decide))
-  exact ⟨b, st.digest p, (ownerStart st.base 0 (st.digest p) p c.val).setPC 0x69cc,
-    seek, ⟨table, fields, init, inst, choicesOfEmpty empty, ring _⟩,
-    carry, (normControl table fields seek).2.pos, loads, high,
-    (credit inst).ge, primedContext init seek (ring _)⟩
+  have pos := (normControl table fields seek).2.pos
+  have offer : OfferAt p b := by
+    constructor
+    · have tag := fields.digitAt 0
+      change S.getMem 4328 = BitVec.ofNat 64 p.1.val at tag
+      rw [seek.ready.fields 4328 (by decide) (by decide),tag,
+        BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by have := p.1.isLt; omega)]
+    · rw [pos]
+      unfold SignerLog.Keys.pos Packets.pos
+      omega
+  have counts : LogCap.HasCounts b := by
+    apply allCounts.preserve (normCounts st.boot.counts 0 (st.digest p) p c.val)
+    intro q cell
+    exact seek.storage q (.inl (.inl (.inl ⟨cell.bounds.1,by have := cell.bounds.2; omega⟩)))
+  exact ⟨b,⟨st.digest p,S,seek,⟨table,fields,init,inst,choicesOfEmpty empty,ring _⟩,
+    carry,pos,loads,high,(credit inst).ge,primedContext init seek (ring _)⟩,
+    ⟨⟨S,seek⟩,offer,carry,fresh,counts,headers,zeros⟩⟩
+
+theorem jointIsolatedStart (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (p : Place) (c : Fin (newCT 0)) :
+    ∃ b : MachineState, PostSeek input p c b := by
+  obtain ⟨b,post,_⟩ := jointIsolatedStartWithLocalSeek input p c
+  exact ⟨b,post⟩
 
 /-- Fixed post-seek machine state chosen once per `(input, p, c)` before any block draw. -/
 def focusedEntry (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (p : Place) (c : Fin (newCT 0)) : MachineState :=
-  Classical.choose (jointIsolatedStart input p c)
+  Classical.choose (jointIsolatedStartWithLocalSeek input p c)
 
 theorem focusedEntry_spec (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (p : Place) (c : Fin (newCT 0)) :
     PostSeek input p c (focusedEntry input p c) :=
-  Classical.choose_spec (jointIsolatedStart input p c)
+  (Classical.choose_spec (jointIsolatedStartWithLocalSeek input p c)).1
 
+theorem focusedEntry_localSeek (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (p : Place) (c : Fin (newCT 0)) :
+    LocalSeek p c.val (focusedEntry input p c) :=
+  (Classical.choose_spec (jointIsolatedStartWithLocalSeek input p c)).2
+
+#print axioms jointIsolatedStartWithLocalSeek
 #print axioms jointIsolatedStart
 #print axioms focusedEntry
+#print axioms focusedEntry_localSeek
 #print axioms focusedEntry_spec
 end Alias29.U2752.SignerLog.Scan.TargetStages.Isolated
 end

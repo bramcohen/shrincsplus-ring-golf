@@ -34,14 +34,16 @@ variable {D : Finset Query} {coin : Draw} {V : Type} (f : Factory D coin V)
 
 def takeRecord (i : (base D coin).I) := f.policy.snapshot (coin := coin) i
 
-def direct : Direct D coin (↥D) V where
-  data i := (f.takeRecord i).data f.policy.hb (f.service (f.takeRecord i)).visits
-  plan i := (f.service (f.takeRecord i)).sites
-  options i := (f.service (f.takeRecord i)).options
-  opening i := (f.service (f.takeRecord i)).opening
-  tree i := (f.service (f.takeRecord i)).tree
-  genuine i j z := (f.takeRecord i).installed f.policy.hb (secret j)
-    ((f.service (f.takeRecord i)).ordinary j z)
+def directWith (record : (base D coin).I → Snapshot D coin) : Direct D coin (↥D) V where
+  data i := (record i).data f.policy.hb (f.service (record i)).visits
+  plan i := (f.service (record i)).sites
+  options i := (f.service (record i)).options
+  opening i := (f.service (record i)).opening
+  tree i := (f.service (record i)).tree
+  genuine i j z := (record i).installed f.policy.hb (secret j)
+    ((f.service (record i)).ordinary j z)
+
+def direct : Direct D coin (↥D) V := f.directWith f.takeRecord
 
 def address (u : Snapshot D coin) : Equiv.Perm (↥D) :=
   (u.moved f.policy.hb).trans (f.service u).rebase

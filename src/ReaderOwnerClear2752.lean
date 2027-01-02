@@ -11,7 +11,7 @@ open Uniform2752.Digest (Place Mark)
 open Stores.Menu (High)
 open Attached.Route (height OwnerInputs)
 open RingRows.LogCharge (AtClear)
-open Retry.A5 (emptyChoices)
+open Retry.A5 (emptyChoices FreshCounters)
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2400000
@@ -88,16 +88,19 @@ theorem wipedLoads (kept : KeptCopy (wipe x) t) : LoadsAt t zeroInputs := by
     rw [BitVec.toNat_add,bounds,show (32 : Word).toNat = 32 from rfl,Nat.mod_eq_of_lt (by omega)]
   exact ⟨wipedTriple kept _ (by omega) (by omega),wipedTriple kept _ (by omega) (by omega)⟩
 
-theorem Synthetic.seek (start : Synthetic input v sa a p target x)
+theorem Synthetic.seekWithLocalFacts (start : Synthetic input v sa a p target x)
     (init : Primed p a sa ((ownerStart v sa a p target).setPC 0x69cc)) (h : Hash) :
     ∃ t n, SearchStart (height p) ((ownerStart v sa a p target).setPC 0x69cc) t ∧
       InstalledCut (height p) t ∧ (∀ k, RingFields k t) ∧ emptyChoices t ∧
       High (initialState legacy2752 .sign input) t ∧ LoadsAt t zeroInputs ∧
-      Prefix image h ownerStop (wipe x) t n ∧ n ≤ 28099 := by
-  obtain ⟨u,charge,seek,kept,frame,inst⟩ :=
-    seekInstalled (d := height p) h init.parameters start.clear
+      Prefix image h ownerStop (wipe x) t n ∧ n ≤ 28099 ∧ FreshCounters t ∧
+      Stores.Owner.LogRows.JoinHeaders.Installed (height p) t ∧
+      (∀ i, i < 8 * (height p).count →
+        Signer.MenuChain.load t (Row2.dst .labels i) = Signer.MenuChain.zero) := by
+  obtain ⟨u,charge,seek,kept,frame,inst,fresh,headers⟩ :=
+    seekInstalledWithHeaders (d := height p) h init.parameters start.clear
   obtain ⟨n,path,bound⟩ := charge.prefixRun
-  refine ⟨u,n,seek,inst,?_,?_,?_,wipedLoads kept,path,by omega⟩
+  refine ⟨u,n,seek,inst,?_,?_,?_,wipedLoads kept,path,by omega,fresh,headers,?_⟩
   · intro k m hm
     rw [kept.inputs.triple m (by omega)]
     exact start.fields k m hm
@@ -106,8 +109,32 @@ theorem Synthetic.seek (start : Synthetic input v sa a p target x)
   · intro q lower
     exact (frame q (.inr (.inr (by omega)))).trans (start.high q lower)
 
+  · intro i hi
+    have cap : (height p).count ≤ 64 := by cases height p <;> decide
+    have lane (k : Word) (hk : Row2.Lane k) : u.getMem (Row2.dst .labels i+k) = 0 := by
+      have eq := Row2.dst_nat (m := .labels) (i := i) (by omega) hk
+      change (Row2.dst .labels i+k).toNat = 0x44000 + 32*i + k.toNat at eq
+      have := hk.bounds
+      have lo : 0x44000 ≤ (Row2.dst .labels i+k).toNat := by omega
+      have up : (Row2.dst .labels i+k).toNat < 0x48000 := by omega
+      exact (kept.labels _ lo up).trans (wipeZero x _ lo up)
+    have first : u.getMem (Row2.dst .labels i) = 0 := by simpa using lane 0 (.inl rfl)
+    unfold Signer.MenuChain.load Signer.MenuChain.zero
+    rw [first,lane 8 (.inr (.inl rfl)),lane 16 (.inr (.inr rfl))]
+
+theorem Synthetic.seek (start : Synthetic input v sa a p target x)
+    (init : Primed p a sa ((ownerStart v sa a p target).setPC 0x69cc)) (h : Hash) :
+    ∃ t n, SearchStart (height p) ((ownerStart v sa a p target).setPC 0x69cc) t ∧
+      InstalledCut (height p) t ∧ (∀ k, RingFields k t) ∧ emptyChoices t ∧
+      High (initialState legacy2752 .sign input) t ∧ LoadsAt t zeroInputs ∧
+      Prefix image h ownerStop (wipe x) t n ∧ n ≤ 28099 := by
+  obtain ⟨t,n,seek,inst,ring,empty,high,loads,path,bound,_,_,_⟩ :=
+    start.seekWithLocalFacts init h
+  exact ⟨t,n,seek,inst,ring,empty,high,loads,path,bound⟩
+
 #print axioms FixedBoot.clear
 #print axioms wipedTriple
 #print axioms wipedLoads
+#print axioms Synthetic.seekWithLocalFacts
 #print axioms Synthetic.seek
 end Alias29.U2752.SignerLog.Scan.TargetStages.Isolated

@@ -26,6 +26,19 @@ theorem closePlain (h : Hash) (hd base : Word) (n : ℕ) (x : Node) :
 def stepRadix (s : MachineState) (n k : ℕ) : Word :=
   if k = n then s.getReg .x3 else 131
 
+/- See ReaderLowSeries2752. -/
+def Follows (h : Hash) (hd : Word) (b n : ℕ) (rad : ℕ → Word)
+    (X : ℕ → Node) : Prop :=
+  ∀ e, e < n →
+    Unary.decode (h (Unary.query hd (Unary.tag (w b) e) (X (e+1))))
+      (rad (e+1)) = X e
+
+def PaintedAt (h : Hash) (s t : MachineState) (b n j : ℕ) : Prop :=
+  ∀ X : ℕ → Node, regs s = X n →
+    Follows h (s.getMem 4096) b n (stepRadix s n) X →
+    ∀ m, m ≤ 46 → ∀ k, k ≤ n → target s j m (w (b+256*k)) →
+      atWord t (cell m) = X k
+
 /-- A completed column remembers the last write and the untouched
 slots, for each possible slot of the current row. -/
 structure Series (h : Hash) (s t : MachineState) (b n j : ℕ) : Prop where
@@ -35,11 +48,12 @@ structure Series (h : Hash) (s t : MachineState) (b n j : ℕ) : Prop where
     closeAt h (s.getMem 4096) (w b) (stepRadix s n k) k (atWord t (cell m)) = regs t
   keep : ∀ m, m ≤ 46 → (∀ k, k ≤ n → ¬ target s j m (w (b+256*k))) →
     atWord t (cell m) = atWord s (cell m)
+  paint : PaintedAt h s t b n j
 
 theorem Series.zero (turn : Turn s t) (hj : j ≤ 45) (pos : s.getReg .x30 = slot j)
     (tag : s.getReg .x28 = w (b+256*0)) : Series h s t b 0 j := by
   have value := (turn.read hj pos 0 (by decide)).1.regs_eq
-  refine ⟨turn.wide hj pos,value.symm,?_,?_⟩
+  refine ⟨turn.wide hj pos,value.symm,?_,?_,?_⟩
   · intro m hm k hk hit
     have e : k = 0 := by omega
     subst k
@@ -49,6 +63,10 @@ theorem Series.zero (turn : Turn s t) (hj : j ≤ 45) (pos : s.getReg .x30 = slo
     apply (turn.read hj pos m hm).2.2
     rw [tag]
     exact no 0 le_rfl
+  · intro X seed _ m hm k hk hit
+    obtain rfl : k = 0 := by omega
+    rw [← tag] at hit
+    exact ((turn.read hj pos m hm).2.1 hit).trans seed
 
 structure LinkRead (h : Hash) (s t : MachineState) : Prop where
   step : regs t = Unary.decode

@@ -1,4 +1,5 @@
 import Uniform2754DrawLayout
+import Uniform2754DrawPLayout
 
 /-! Section 3.2. One candidate message digest. Keep the public limb
 split, route, ranks and rectangle. The combined carry now has K = 5713
@@ -119,6 +120,69 @@ def layout : Accepted ≃ Packet × Token :=
     (Equiv.prodCongr position (Equiv.prodCongr (Equiv.refl Route)
       (Equiv.prodCongr ranks.symm (Equiv.refl (Fin 16773 × Token))))))
   parse.trans (parts.trans (arrange.trans (fields.trans packet)))
+
+namespace Fitted
+
+open _root_.Alias29.U2754
+
+abbrev point : DigestP.Point := ⟨197, by decide, 75723, by decide⟩
+
+theorem good_iff (w : BitVec 256) :
+    good w ↔ DigestP.good point (DigestP.limbs w.toFin) := Iff.rfl
+
+def repack : Packet × Token → DigestP.Physical point
+  | (⟨s,q,z,r,k,j⟩,m) => ⟨s,(q,z),r,k,m,j⟩
+
+private def mapCell : Cell × Fin 197 → MapP.Output 197
+  | (⟨s,z⟩,q) => ⟨s,q,z⟩
+
+private theorem position_eq (j : Joined) :
+    MapP.positionEquiv 197 (DigestP.joined point j) = mapCell (position j) := by
+  rcases j with ⟨⟨a,c⟩,⟨b,d⟩,i⟩
+  let a' := (takeLow 128 39).symm (a,c)
+  let b' := (takeLow 16 135).symm (b,d)
+  let e := (takeLow 29 197) i
+  let f : Fin 312698880 ≃ Fin 4992 × Fin 2160 × Fin 29 :=
+    (takeLow 4992 (2160*29)).trans
+      (Equiv.prodCongr (Equiv.refl _) (takeLow 2160 29))
+  have idx : (MapP.flatten 197 (a',b',i)).1 = f.symm (a',b',e.1) := by
+    apply Fin.ext
+    change i.val % 29 * 10782720 + b'.val * 4992 + a'.val =
+      (i.val % 29 * 2160 + b'.val) * 4992 + a'.val
+    omega
+  change MapP.expand 197 ((MapP.flatten 197 (a',b',i)).1,e.2) =
+    MapP.expand 197 (f.symm (a',b',e.1),e.2)
+  rw [idx]
+
+private def commonParts : Payload ≃ Parts :=
+  Equiv.prodCongr lo (Equiv.prodCongr topPart
+    (Equiv.prodCongr (takeLow 75723 5713) (Equiv.refl _)))
+
+private def fittedFields : Fields → DigestP.Physical point
+  | (x,y,j,r,t,k,m) =>
+      DigestP.order point
+        (x,y,MapP.positionEquiv 197 (DigestP.joined point j),r,ranks.symm t,m,k)
+
+private def signingFields : Fields → Packet × Token
+  | (x,y,j,r,t,k,m) => packet (x,y,position j,r,ranks.symm t,k,m)
+
+private theorem fittedFields_eq (f : Fields) :
+    fittedFields f = repack (signingFields f) := by
+  rcases f with ⟨x,y,j,r,t,k,m⟩
+  simp only [fittedFields, signingFields, position_eq]
+  rcases position j with ⟨⟨⟨a,b⟩,z⟩,q⟩
+  rfl
+
+theorem layout_eq (a : Accepted) :
+    DigestP.layout point ⟨a.val.toFin, (good_iff a.val).mp a.property⟩ =
+      repack (layout a) := by
+  change fittedFields (arrange (commonParts (parse a))) =
+    repack (signingFields (arrange (commonParts (parse a))))
+  exact fittedFields_eq _
+
+end Fitted
+
+#print axioms Fitted.layout_eq
 
 #print axioms dimensions
 #print axioms layout
