@@ -2965,3 +2965,7 @@ missing = "Needs the RT-01 R4 tree before minification. Reproduction commands in
 [size_names_2752]
 note = "SizeNames2752.md"
 missing = "Needs the exact 561069c34d S2 staging tree and pinned packer, with a fresh output directory."
+
+[size_register_sharing_2752]
+note = "SizeRegisterSharing2752.md"
+missing = "Needs the bundle e materialized S2 venue tree, plus a new scratch output directory."
