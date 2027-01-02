@@ -2908,3 +2908,9 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[reader_coordinates_build_2752]
+note = "ReaderCoordinatesBuild2752.md"
+needs = ["git"]
+commits = ["e10d6bbd35f734f994aa23237de42f044e8fbfa6", "0fb8155f8ad4e210714910c5cf2784838ff722e7"]
+lines = ["units 13 registered modules 22 declarations 30"]
