@@ -188,6 +188,25 @@ precise root bridge needed before descending to the fixed-site
 shortage certificates. It uses only the bound on the initial demand;
 it does not assert that an arbitrary larger demand is supplied.
 
+A standalone form of that bridge, in the namespace containing
+`rootFromRaw`, is:
+
+```lean
+theorem rootFromRaw_old_square (i : Fin 4) (L R : List Label) (m : ℕ)
+    (hL : m ≤ L.length) (hR : m ≤ R.length) :
+    disc (rootAgree i) (rootFromRaw i (some (L,R))).left
+      (rootFromRaw i (some (L,R))).right (2*m) =
+      disc (rootAgree i) L R (2*m)
+```
+
+Write `s = stopStep L R`. Its defining minimum and `hL,hR` give
+`2*m ≤ s`, hence `m ≤ (s+1)/2` and `m ≤ s/2`. Taking `m` entries
+of the two stopped lists therefore gives `L.take m` and `R.take m`.
+Apply `Root.square` once to the stopped `Root` and once to the
+unstopped `Root` with lists `L,R`; the common old prefixes identify
+the two discovery lists. No label decoder or catalogue argument is
+needed for this local equality.
+
 The local lemma can be transcribed in the namespace of
 `SignLogOrders2752.lean` as follows:
 
