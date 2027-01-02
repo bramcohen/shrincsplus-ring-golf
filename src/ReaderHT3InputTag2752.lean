@@ -3,6 +3,8 @@ import Uniform2752NonceTopTrace
 import Uniform2752NoncePaidTrace
 import Uniform2752NonceBuilderSchedule
 import Uniform2752NonceReplayVisits
+import Uniform2752NonceObservedOffer
+import Uniform2752NonceOwnerActive
 
 /-! Recover the physical HT3 input list from the exact fitted endpoint replies. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
@@ -10,7 +12,7 @@ namespace Uniform2752.Reader.Prep.Measure.Snapshot
 open ShrincsGolf OracleComp
 open Alias29.U2752 (Top SignerLog legacy2752)
 open Alias29.U2752.Signer.Scan.Attached (Layer)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid PaidKept OrdinaryRows Launch FirstTrial firstHash)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid PaidKept OrdinaryRows Launch FirstTrial firstHash HasOffer observedOffer)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (RingCut result)
 open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open Alias29.U2752.LogCap (tailEntry)
@@ -22,7 +24,8 @@ open Alias29.U2752.LogHeap.Logical.Traverse (treeNumber)
 open Uniform2752.Reader.PaidCylinder (paidBase)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial size)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (issuedKey)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (issuedKey Count)
+open Count (Ordered)
 open Alias29.U2752.Top.Mem.SignerHeap (inputLeaves)
 open Alias29.Images.FieldTree (Node chainNodeOf startOf)
 open Alias29.Images.Tree (htN)
@@ -325,9 +328,26 @@ theorem firstShot_ringCut_of_clear (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     rwa [sameHash,shot.key]
   exact ⟨x,d,w,v,shot,sameHash,launch,cut,eligible,by simpa only [shot.place] using carry⟩
 
+theorem offer_of_ringCut_and_activeObservation (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
+    (fit : src.Fits (domain a Q) trial) (fixed : DirectGate.Fixed src.menu)
+    {x : Paid} {d w v : MachineState} (launch : Launch x d w) (cut : RingCut x d w v)
+    (sameKey : x.sk = trial.sk) (sameHash : x.h = trial.h)
+    (obs : src.ActiveObservation x.p (result x .ht0).2.2) : HasOffer x := by
+  obtain ⟨b,input,U,e,start,high,ordinary,seen⟩ := obs
+  obtain ⟨_,_,_,_,_,_,_,f,attach,_,keep⟩ := fit
+  rw [← sameKey] at attach
+  rw [← sameHash] at keep
+  have examined : ∀ o t i, e.present o t i →
+      ExaminedRank (f.menu src.menu src.hash) src.seed src.hash x.p o t i := seen
+  have physical := Ordered.activeObserved attach keep (bank a Q)
+    (show DirectGate.Fixed (f.menu src.menu src.hash) from fixed) ordinary True.intro examined
+  exact observedOffer launch cut start high rfl (fun _ _ => rfl) physical
+
 #print axioms inputLeaves_eq_shifted_scanInput
 #print axioms reached_paid_clear_carry
 #print axioms firstShot_ringCut_of_clear
+#print axioms offer_of_ringCut_and_activeObservation
 
 end
 end Uniform2752.Reader.Prep.Measure.Snapshot

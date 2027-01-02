@@ -203,6 +203,31 @@ theorem posteriorSourceWith_fixed {coin : Draw}
     DirectGate.Fixed (posteriorSourceWith a Q input u payload owner baseMenu).menu :=
   (posteriorSourceWith_ownerFit a Q input u payload owner baseMenu).fixed
 
+theorem posteriorSourceWith_activeObservation {coin : Draw}
+    (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) {x : Paid}
+    (eligible : ReturnChoice.Source.EligiblePaid u.raw (u.reference (bank a Q)) x)
+    (active : (posteriorSourceWith a Q input u payload owner baseMenu).menu.active x.p) :
+    (posteriorSourceWith a Q input u payload owner baseMenu).ActiveObservation
+      x.p (result x .ht0).2.2 := by
+  let s := posteriorSourceWith a Q input u payload owner baseMenu
+  let h := u.reference (bank a Q)
+  let Y := SignedRow.PointOwner.offers input {owner with seed := payload.1} u.raw h
+  have fit : Y.Fits h s.menu := posteriorSourceWith_ownerFit a Q input u payload owner baseMenu
+  have carry : (ReturnChoice.Source.offerCarryOf u.raw h x.p).val =
+      (result x .ht0).2.2 := by
+    let e : ∃ x : Paid, x.p = x.p ∧ ReturnChoice.Source.EligiblePaid u.raw h x :=
+      ⟨x,rfl,eligible⟩
+    unfold ReturnChoice.Source.offerCarryOf
+    rw [dif_pos e]
+    exact e.choose_spec.2.carry eligible e.choose_spec.1
+  have live : (Y.requests h).active x.p := fit.active ▸ active
+  obtain ⟨e,yes⟩ := live.1
+  obtain ⟨seek,high,_⟩ :=
+    SignedRow.ownerStartAt_spec input x.p (ReturnChoice.Source.offerCarryOf u.raw h x.p)
+  rw [carry] at seek
+  exact ⟨Y.start x.p,input,Y.higher x.p,e,seek,high,yes,fit.examinedRank live yes⟩
+
 theorem posteriorSourceWith_reachedObservation {coin : Draw}
     (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
@@ -210,25 +235,10 @@ theorem posteriorSourceWith_reachedObservation {coin : Draw}
       (Uniform2752.Reader.PM.UpperWalk.undo u.raw (u.reference (bank a Q))
         (domain a Q)).packet (bank a Q)) :
     (posteriorSourceWith a Q input u payload owner baseMenu).ReachedObservation (domain a Q) := by
-  let s := posteriorSourceWith a Q input u payload owner baseMenu
-  let h := u.reference (bank a Q)
-  let Y := SignedRow.PointOwner.offers input {owner with seed := payload.1} u.raw h
-  have fit : Y.Fits h s.menu := posteriorSourceWith_ownerFit a Q input u payload owner baseMenu
   intro trial m sig reached q key r atQ calls paid active
-  have eligible := atQ.eligiblePaid reached (bank a Q) fit.fixed pack
-  have carry : (ReturnChoice.Source.offerCarryOf u.raw h r.x.p).val =
-      (result r.x .ht0).2.2 := by
-    let e : ∃ x : Paid, x.p = r.x.p ∧ ReturnChoice.Source.EligiblePaid u.raw h x :=
-      ⟨r.x,rfl,eligible⟩
-    unfold ReturnChoice.Source.offerCarryOf
-    rw [dif_pos e]
-    exact e.choose_spec.2.carry eligible e.choose_spec.1
-  have live : (Y.requests h).active r.x.p := fit.active ▸ active
-  obtain ⟨e,yes⟩ := live.1
-  obtain ⟨seek,high,_⟩ :=
-    SignedRow.ownerStartAt_spec input r.x.p (ReturnChoice.Source.offerCarryOf u.raw h r.x.p)
-  rw [carry] at seek
-  exact ⟨Y.start r.x.p,input,Y.higher r.x.p,e,seek,high,yes,fit.examinedRank live yes⟩
+  have eligible := atQ.eligiblePaid reached (bank a Q)
+    (posteriorSourceWith_fixed a Q input u payload owner baseMenu) pack
+  exact posteriorSourceWith_activeObservation a Q input u payload owner baseMenu eligible active
 
 def posteriorRowWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
@@ -267,6 +277,7 @@ def posteriorRow (u : Snapshot (domain a Q) (posteriorCoin a Q input))
 #print axioms posteriorPayload_transport
 #print axioms placed_chainPacket
 #print axioms posteriorSourceWith_fixed
+#print axioms posteriorSourceWith_activeObservation
 #print axioms posteriorSourceWith_reachedObservation
 #print axioms posteriorRow
 
