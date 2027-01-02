@@ -11,7 +11,7 @@ namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
 open _root_.Alias29.U2752 (SignerLog legacy2752 Top)
 open _root_.Alias29.Contest (extend)
-open _root_.Alias29.Images.FieldTree (Node)
+open _root_.Alias29.Images.FieldTree (Node chainNodeOf)
 open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Alias29.U2754.DigestP (Carry)
 open _root_.Uniform2752.Reader.PM (quarter_book)
@@ -22,7 +22,7 @@ open _root_.Uniform2752.Reader.ConcreteKernel.UpperNormalization
 open _root_.Uniform2752.Reader.PlaceLayers (allSched allSched_cls allSched_n cls total treesL)
 open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt mix rawRef step)
 open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
-open _root_.Uniform2752.Reuse.Mask.LogRows (Tri decisions project tau)
+open _root_.Uniform2752.Reuse.Mask.LogRows (Tri decisions leaves project tau)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank messages)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed (msg_low)
@@ -171,6 +171,32 @@ theorem normalizedShift_tau (raw : RawTable) (h : Tables (domain a Q)) (s : Seed
   funext i j
   exact congrArg project (normalizedShift_endpoint a Q raw h s ⟨l, n, i, j⟩)
 
+theorem project_chainNodeOf (answer : BitVec 256) :
+    (project answer).val = (chainNodeOf answer).toNat := by
+  have lo : (answer.extractLsb' 0 121).toNat = answer.toNat % 2 ^ 121 := by
+    simp [BitVec.extractLsb'_toNat]
+  have hi : (answer.extractLsb' 128 64).toNat = answer.toNat / 2 ^ 128 % 2 ^ 64 := by
+    simp [BitVec.extractLsb'_toNat, Nat.shiftRight_eq_div_pow]
+  have projection :
+      (answer.extractLsb' 0 121).toNat + (answer.extractLsb' 128 64).toNat % 131 * 2 ^ 121 =
+        (project answer).val := by
+    rw [lo, hi]
+    change _ = answer.toNat % 2 ^ 121 + 2 ^ 121 * (answer.toNat / 2 ^ 128 % 2 ^ 64 % 131)
+    rw [Nat.mul_comm (answer.toNat / 2 ^ 128 % 2 ^ 64 % 131) (2 ^ 121)]
+  have fits :
+      (answer.extractLsb' 0 121).toNat + (answer.extractLsb' 128 64).toNat % 131 * 2 ^ 121 <
+        2 ^ 129 := by
+    rw [projection]
+    exact lt_trans (project answer).isLt (by decide +kernel)
+  simpa only [chainNodeOf, BitVec.toNat_ofNat, Nat.mod_eq_of_lt fits] using projection.symm
+
+theorem normalizedShift_tau_node (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords)
+    (l : Fin 4) (n : Fin (treesL l.val)) (i : Fin (leaves l.val)) (j : Fin 3) :
+    (tau (bank a Q) l.val n.val (normalizedShift a Q raw s h) i j).val =
+      (chainNodeOf (feedAt raw (extend (domain a Q) ∅ h) (endpointClass ⟨l, n, i, j⟩))).toNat := by
+  rw [normalizedShift_tau]
+  exact project_chainNodeOf _
+
 theorem paid_suffix_index_lt (s : Tail) : s.1.val + 512 * s.2.val < treesL 1 := by
   have leaf := s.1.isLt
   have top := s.2.isLt
@@ -246,6 +272,8 @@ theorem seed_count (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
 #print axioms feedAt_shift
 #print axioms normalizedShift_endpoint
 #print axioms normalizedShift_tau
+#print axioms project_chainNodeOf
+#print axioms normalizedShift_tau_node
 #print axioms paid_suffix_index_lt
 #print axioms paid_branch_index_lt
 #print axioms observedWords_normalizedShift
