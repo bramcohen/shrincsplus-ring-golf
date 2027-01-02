@@ -14,9 +14,8 @@ variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
 namespace Coins
 namespace Visits
-open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket
+open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket uncovered started charge bucketHit StatePrice)
 section
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 def lane (fresh : Bool) := if fresh then arrivalMenu else centeredMenu
@@ -73,7 +72,6 @@ theorem out (t : r∈incomingRuns A K) (a : i∉A) : r i=.dark :=
 #print axioms laneSum
 end
 
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 theorem add (h : K⊆insert i A) (a : i∉A)

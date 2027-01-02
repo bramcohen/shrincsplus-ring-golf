@@ -10,7 +10,7 @@ set_option maxRecDepth 12000
 variable {X : Type} {u b : ℕ} {p : X → Path} {key : X → Fin u}
 section
 section
-    {w : Path} {S T : Finset X} {M : ℚ} {g : Status} {r : Choice}
+variable {w : Path} {S T : Finset X} {M : ℚ} {g : Status} {r : Choice}
 def shelf (p : X → Path) (key : X → Fin u) (w : Path) (S A : Finset X)
     (b : ℕ) (M : ℚ) (g : Status) : Prop :=
   S ⊆ A ∧ (∀ x∈S,(p x).site (4*b)=w.site (4*b) ↔ g.live=true) ∧
@@ -70,7 +70,7 @@ theorem shelf.advance (e : shelf p key w S A b M g)
 #print axioms shelf.advance
 end
 
-    {w : Path} {S A T : Finset X} {M : ℚ} {g : Status} {r : Choice}
+variable {w : Path} {S A T : Finset X} {M : ℚ} {g : Status} {r : Choice}
 def stop (b : ℕ) : Status → ℕ
   | .pending => 0
   | .centered => 4*b
@@ -120,7 +120,7 @@ theorem shelf.span (e : shelf p key w S A b M g) (old : Closed p A (stop b g))
 #print axioms shelf.span
 end
 
-    {w : Path} {S A T : Finset X} {M : ℚ} {g : Status} {r : Choice}
+variable {w : Path} {S A T : Finset X} {M : ℚ} {g : Status} {r : Choice}
 
 structure Package (p : X → Path) (key : X → Fin u) (w : Path) (S A : Finset X)
     (b : ℕ) (M : ℚ) (g : Status) : Prop where

@@ -8,7 +8,7 @@ set_option maxRecDepth 10000
 
 variable {X : Type} [DecidableEq X] {p : X → Path} {w : Path} {A V : Finset X}
 section
-    {i j n t : ℕ} {M : ℚ} {y : Site}
+variable {i j n t : ℕ} {M : ℚ} {y : Site}
 
 def tenthLag (i j n : ℕ) := min (if (0:ℤ) ∈ options 8 j n then 9 else 10) (44-(i+1))
 def tenth (i j n : ℕ) := (2:ℚ)^j / 2^tenthLag i j n
@@ -58,7 +58,7 @@ theorem reuse (stop : t≤44) (av : V ⊆ A)
 end Single
 end
 
-    {i j n k r : ℕ} {M : ℚ}
+variable {i j n k r : ℕ} {M : ℚ}
 namespace Single
 variable (u : Single p w A i j n M)
 include u

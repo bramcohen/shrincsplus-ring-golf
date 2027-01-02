@@ -6,12 +6,9 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 set_option maxHeartbeats 500000
 set_option maxRecDepth 4000
 set_option exponentiation.threshold 120000
-def repack (xs : List (BitVec 32)) : Nat :=
-  xs.foldr (fun x acc => x.toNat + (acc <<< 32)) 0
-
-def packedKeygen : Nat := eval% (repack Keygen.code)
-def packedSign : Nat := eval% (repack Sign.code)
-def packedVerify : Nat := eval% (repack Verify.code)
+def packedKeygen : Nat := eval% (Alias29.Streams.fields.getD 3 0)
+def packedSign : Nat := eval% (Alias29.Streams.fields.getD 4 0)
+def packedVerify : Nat := eval% (Alias29.Streams.fields.getD 5 0)
 def CODE_kg_start : Nat := eval% (slice packedKeygen 0 34)
 def CODE_kg_patch_tail : Nat := eval% (slice packedKeygen 34 4)
 def CODE_ms_go : Nat := eval% (slice packedKeygen 38 16)
@@ -94,8 +91,7 @@ def CODE_dbl_stub : Nat := eval% (slice packedVerify 1681 39)
 def CODE_vf_root : Nat := eval% (slice packedVerify 1720 3)
 def CODE_vf_packed : Nat := eval% (slice packedVerify 1723 83)
 def CODE_vf_join : Nat := eval% (slice packedVerify 1806 37)
-theorem keygenCode : Keygen.image.code = unpack 32 1357 packedKeygen := by
-  simp only [Keygen.image,Keygen.code,packedKeygen]
+theorem keygenCode : Keygen.image.code = unpack 32 1357 packedKeygen := by rfl
 private theorem kg (o : Nat) {pc : Word} {n data : Nat} (hp : pc.toNat = 4096 + 4 * o := by rfl) (hn : o + n ≤ 1357 := by decide) (hl : 4096 + 4 * 1357 < 2^64 := by decide) (hs : slice packedKeygen o n = data := by decide +kernel) : CodeAt Keygen.image pc (unpack 32 n data) := sectionAt Keygen.image pc packedKeygen 1357 o n data keygenCode hp hn hl hs
 theorem keygen_CODE_kg_start_at : CodeAt Keygen.image Keygen.PC_CODE_kg_start (unpack 32 34 CODE_kg_start) := kg 0
 theorem keygen_CODE_kg_patch_tail_at : CodeAt Keygen.image Keygen.PC_CODE_kg_patch_tail (unpack 32 4 CODE_kg_patch_tail) := kg 34
@@ -128,8 +124,7 @@ theorem keygen_CODE_run_fold_at : CodeAt Keygen.image Keygen.PC_CODE_run_fold (u
 theorem keygen_CODE_KG_fold_go_at : CodeAt Keygen.image Keygen.PC_CODE_KG_fold_go (unpack 32 1 CODE_KG_fold_go) := kg 1236
 theorem keygen_CODE_KG_dbl_at : CodeAt Keygen.image Keygen.PC_CODE_KG_dbl (unpack 32 36 CODE_KG_dbl) := kg 1237
 theorem keygen_CODE_kg_root_at : CodeAt Keygen.image Keygen.PC_CODE_kg_root (unpack 32 84 CODE_kg_root) := kg 1273
-theorem signCode : Sign.image.code = unpack 32 3322 packedSign := by
-  simp only [Sign.image,Sign.code,packedSign]
+theorem signCode : Sign.image.code = unpack 32 3322 packedSign := by rfl
 private theorem sg (o : Nat) {pc : Word} {n data : Nat} (hp : pc.toNat = 4096 + 4 * o := by rfl) (hn : o + n ≤ 3322 := by decide) (hl : 4096 + 4 * 3322 < 2^64 := by decide) (hs : slice packedSign o n = data := by decide +kernel) : CodeAt Sign.image pc (unpack 32 n data) := sectionAt Sign.image pc packedSign 3322 o n data signCode hp hn hl hs
 theorem sign_CODE_sg_start_at : CodeAt Sign.image Sign.PC_CODE_sg_start (unpack 32 284 CODE_sg_start) := sg 0
 theorem sign_CODE_SG_ms_far_at : CodeAt Sign.image Sign.PC_CODE_SG_ms_far (unpack 32 4 CODE_SG_ms_far) := sg 284
@@ -189,8 +184,7 @@ theorem sign_CODE_hs_again_at : CodeAt Sign.image Sign.PC_CODE_hs_again (unpack 
 theorem sign_CODE_hs_pre0_at : CodeAt Sign.image Sign.PC_CODE_hs_pre0 (unpack 32 55 CODE_hs_pre0) := sg 3197
 theorem sign_CODE_fold_ok_at : CodeAt Sign.image Sign.PC_CODE_fold_ok (unpack 32 27 CODE_fold_ok) := sg 3252
 theorem sign_CODE_SG_dbl_at : CodeAt Sign.image Sign.PC_CODE_SG_dbl (unpack 32 43 CODE_SG_dbl) := sg 3279
-theorem verifyCode : Verify.image.code = unpack 32 1843 packedVerify := by
-  simp only [Verify.image,Verify.code,packedVerify]
+theorem verifyCode : Verify.image.code = unpack 32 1843 packedVerify := by rfl
 private theorem vf (o : Nat) {pc : Word} {n data : Nat} (hp : pc.toNat = 4096 + 4 * o := by rfl) (hn : o + n ≤ 1843 := by decide) (hl : 4096 + 4 * 1843 < 2^64 := by decide) (hs : slice packedVerify o n = data := by decide +kernel) : CodeAt Verify.image pc (unpack 32 n data) := sectionAt Verify.image pc packedVerify 1843 o n data verifyCode hp hn hl hs
 theorem verify_CODE_vf_start_at : CodeAt Verify.image Verify.PC_CODE_vf_start (unpack 32 100 CODE_vf_start) := vf 0
 theorem verify_CODE_hout_node_c1_at : CodeAt Verify.image Verify.PC_CODE_hout_node_c1 (unpack 32 12 CODE_hout_node_c1) := vf 100

@@ -83,7 +83,7 @@ theorem rowsLayer (f : Shape) (q : Nat) (rows : List (List Nat))
   exact rowsLayer_aux f q rows hok
 
 theorem rowsLayerOK (f : Shape) (q : Nat) (rows : List (List Nat))
-    (hlen : rows.length = q + 1 := rfl) (hok : rowsOK f q rows = true := by decide +kernel) :
+    (hlen : rows.length = q + 1 := by rfl) (hok : rowsOK f q rows = true := by decide +kernel) :
     layerOK f q (rowSheet rows) := rowsLayer f q rows hlen hok
 abbrev c7 : Shape := check book16_7_0 book16_7_2
 abbrev c8 : Shape := last book16_8_1
