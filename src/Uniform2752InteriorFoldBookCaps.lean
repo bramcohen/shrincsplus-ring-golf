@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Eval
 import Uniform2752InteriorFoldCaps
 import Uniform2754HighSourceOrbitFirstScreen
 
@@ -83,3 +84,89 @@ theorem coverageBook {q z u d : ℕ} (p : Tapes (Fin q)) (w : Path) (uu : Fin q 
 #print axioms coverageBook
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Cover
+
+namespace Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
+
+private def hexVal (b : Nat) : Nat :=
+  if 48 ≤ b ∧ b ≤ 57 then b - 48
+  else if 97 ≤ b ∧ b ≤ 102 then b - 87
+  else 0
+
+def decW (s : String) : ℕ := Id.run do
+  let bs := s.toUTF8
+  let mut acc : ℕ := 0
+  let mut i := 0
+  while i < bs.size do
+    let b := bs[i]!.toNat
+    if b = 32 then
+      i := i + 1
+    else
+      let mut cnt := 1
+      let mut j := i
+      let mut hasStar := false
+      let mut num := 0
+      while j < bs.size do
+        let c := bs[j]!.toNat
+        if c = 42 then
+          hasStar := true
+          break
+        else if c = 32 then
+          break
+        else
+          num := num * 10 + (c - 48)
+          j := j + 1
+      if hasStar then
+        cnt := num
+        i := j + 1
+      let v := hexVal bs[i]!.toNat * 16 + hexVal bs[i + 1]!.toNat
+      i := i + 2
+      let mut r := 0
+      while r < cnt do
+        acc := acc * 65536 + v
+        r := r + 1
+  return acc
+
+def decXs (s : String) : List (List ℕ × List ℕ) := Id.run do
+  let bs := s.toUTF8
+  let mut rows : Array (List ℕ × List ℕ) := #[]
+  let mut i := 0
+  while i < bs.size do
+    let b := bs[i]!.toNat
+    if b = 32 then
+      i := i + 1
+    else
+      let mut cnt := 1
+      let mut j := i
+      let mut hasStar := false
+      let mut num := 0
+      while j < bs.size do
+        let c := bs[j]!.toNat
+        if c = 42 then
+          hasStar := true
+          break
+        else if c = 32 ∨ c = 58 then
+          break
+        else
+          num := num * 10 + (c - 48)
+          j := j + 1
+      if hasStar then
+        cnt := num
+        i := j + 1
+      let mut hi := hexVal bs[i]!.toNat * 16 + hexVal bs[i + 1]!.toNat
+      i := i + 3
+      let mut vals : Array ℕ := #[]
+      while i < bs.size do
+        let c := bs[i]!.toNat
+        if c = 32 then
+          break
+        vals := vals.push (hi * 16 + hexVal c)
+        hi := hi - 1
+        i := i + 1
+      let row : List ℕ × List ℕ := ([], vals.toList)
+      let mut r := 0
+      while r < cnt do
+        rows := rows.push row
+        r := r + 1
+  return rows.toList
+
+end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
