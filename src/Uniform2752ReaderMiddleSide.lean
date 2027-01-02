@@ -28,18 +28,34 @@ def selected (M : MData D) (hid : History sz → D → Prop) (es : History sz)
       else if M.Elig hid es r true then some (M.sel r true,r.y) else none
   | .none => none
 
-theorem selected_hit (M : MData D) (hid : History sz → D → Prop) (es : History sz)
+private theorem selected_hit_hidden (M : MData D) (hid : History sz → D → Prop) (es : History sz)
     (r : Ring) (hit : M.Hit hid es r) :
-    ∃ j, selected M hid es r = some (j,M.val j) := by
+    ∃ j, selected M hid es r = some (j,M.val j) ∧ hid es j := by
   unfold MData.Hit at hit
   unfold selected
   cases e : M.kind r <;> rw [e] at hit
-  · obtain ⟨j,f,_,v⟩ := hit
-    exact ⟨j,by simp [f,v]⟩
+  · obtain ⟨j,f,h,v⟩ := hit
+    exact ⟨j,by simp [f,v],h⟩
   · rcases hit with ⟨h,v⟩ | ⟨h,h',v⟩
-    · exact ⟨M.sel r false,by simp [h,v]⟩
-    · exact ⟨M.sel r true,by simp [h,h',v]⟩
+    · exact ⟨M.sel r false,by simp [h,v],h.1⟩
+    · exact ⟨M.sel r true,by simp [h,h',v],h'.1⟩
   · exact False.elim hit
+
+theorem selected_hit (M : MData D) (hid : History sz → D → Prop) (es : History sz)
+    (r : Ring) (hit : M.Hit hid es r) :
+    ∃ j, selected M hid es r = some (j,M.val j) :=
+  (selected_hit_hidden M hid es r hit).imp fun _ h => h.1
+
+/-- The live middle request is formed before testing the operand against its label. -/
+def hiddenRequest (M : MData D) (hid : History sz → D → Prop) (es : History sz)
+    (r : Ring) : Option (D × Lab) :=
+  (selected M hid es r).filter (fun p => decide (hid es p.1))
+
+theorem hiddenRequest_hit (M : MData D) (hid : History sz → D → Prop) (es : History sz)
+    (r : Ring) (hit : M.Hit hid es r) :
+    ∃ j, hiddenRequest M hid es r = some (j,M.val j) := by
+  obtain ⟨j, h, hidden⟩ := selected_hit_hidden M hid es r hit
+  exact ⟨j, by simp [hiddenRequest, Option.filter, h, hidden]⟩
 
 variable {W B : Type} [Fintype D] [DecidableEq D] [Fintype B]
 
@@ -66,6 +82,10 @@ theorem selected_law (s : Finset W) (event : W → Prop)
   obtain ⟨rfl,he⟩ := Prod.mk.inj (Option.some.inj eq)
   rw [val v hv _,val w hw _] at he
   exact Uniform2754.Menu.Transport.encode_eq.mp he
+
+#print axioms selected_hit_hidden
+#print axioms selected_hit
+#print axioms hiddenRequest_hit
 
 end
 end Uniform2754.Compiler.Tape.ReaderService.Account
