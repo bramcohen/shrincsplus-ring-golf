@@ -2976,31 +2976,31 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.8.1.u3"
-module = "ReaderPopulation2752"
-theorem = "TBD-u3"
+module = "ReaderInstalledTickets2752"
+theorem = "ticket_observation"
 statement = "Installed observation map: preserve the selected member, tag, secret, saved coins, placed table, and suffix on one pair of populations, before any transfer of scores."
 premises = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.14.2"]
-owner = "bramcohen-w2"
+owner = "g6m42"
 est_days = 0.8
 note = "stage: approach; no concrete map yet; ref: W2ReaderBounds2752.md; est: est 4–6 hours; from UNITS post #629 comment 8300069579"
-sha = ""
+sha = "5d82e00238"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.8.1.u4"
-module = "ReaderPopulation2752"
-theorem = "TBD-u4"
+module = "ReaderInstalledTicketLaw2752"
+theorem = "ticket_mass"
 statement = "Joint law or ticket correspondence: prove equality of the required normalized joint observations, including usable mass and the fee/event scores, without relying on the quarter-word marginal alone."
 premises = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.14.2"]
-owner = "bramcohen-w2"
+owner = "g6m42"
 est_days = 0.8
 note = "stage: approach; no concrete coupling witness yet; ref: Common.physical_mean, Space.count_rows and the paper; est: est 4–6 hours after unit 3; from UNITS post #629 comment 8300069579"
-sha = ""
+sha = "5d82e00238"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.8.1.u5"
