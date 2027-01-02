@@ -267,13 +267,12 @@ private theorem polyEval_uvPoly (start : ℕ) (v : Bool) (X : ℕ) :
 private theorem slotPoly_true_le_false (j : ℕ) :
     polyLe (slotPoly true j) (slotPoly false j) := by
   intro n
-  unfold slotPoly
+  simp [slotPoly]
   split_ifs
   all_goals
     cases n with
-    | zero => simp [coeffAt]
-    | succ n =>
-      cases n <;> simp [coeffAt]
+    | zero => decide
+    | succ n => exact Nat.le_refl _
 
 private theorem activePoly_true_le_false (start j : ℕ) :
     polyLe (activePoly start true j) (activePoly start false j) := by
@@ -301,6 +300,8 @@ private theorem uvPoly_true_le_false (start : ℕ) :
 private theorem chargePoly_true_le_false (start d : ℕ) (i a c r : Bool) :
     polyLe (chargePoly start d true i a c r) (chargePoly start d false i a c r) := by
   dsimp only [chargePoly]
+  generalize ((if c then 2 else 0) + (if r then 2 else 0)) +
+    ((if i then 2 else 0) + (if a then 2 else 0)) = seats
   split_ifs
   · exact polyLe_refl []
   · exact polyLe_refl []
@@ -327,7 +328,7 @@ private theorem polyEval_chargePoly (start d : ℕ) (v i a c r : Bool) (X : ℕ)
     · rw [if_pos hzero]
       have hzero' : (i = true ∧ 0 < start) ∨ (a = true ∧ 1 < start) ∨
           (c = true ∧ 2 < start) ∨ (r = true ∧ 3 < start) := by
-        simpa [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] using hzero
+        simpa [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, or_assoc] using hzero
       have hseats :
           Bare.ask start v X i 0 * (Bare.ask start v X a 1 *
             (Bare.ask start v X c 2 * Bare.ask start v X r 3)) = 0 := by
@@ -373,7 +374,6 @@ private theorem polyEval_claimPoly (start d : ℕ) (i : Bool) (tag X : ℕ) :
     · rfl
   unfold claimPoly Bare.claim
   simp only [polyEval_add, hterm]
-  ring
 
 private theorem fall_eq_zero_of_lt (d m : ℕ) (h : d < m) : PairLite.fall d m = 0 := by
   induction m with
@@ -418,25 +418,15 @@ private theorem chargePolyCached_eq (maxD start d : ℕ) (hd : d ≤ maxD)
       chargePoly start d v i a c r := by
   unfold chargePolyCached chargePoly
   dsimp only
-  split_ifs with hfee hzero
-  · rfl
-  · rfl
-  · rw [polyListAt_uvPowsDesc (uvPoly start v) maxD _ (le_trans (Nat.sub_le _ _) hd)]
+  rw [polyListAt_uvPowsDesc (uvPoly start v) maxD _ (le_trans (Nat.sub_le _ _) hd)]
 
 private theorem claimPolyCached_eq (maxD start d : ℕ) (hd : d ≤ maxD)
     (i : Bool) (tag : ℕ) :
     claimPolyCached (uvPowsDesc (uvPoly start true) maxD)
       (uvPowsDesc (uvPoly start false) maxD) maxD start d i tag =
       claimPoly start d i tag := by
-  have hch : ∀ v a c r : Bool,
-      chargePolyCached
-        (if v then uvPowsDesc (uvPoly start true) maxD else uvPowsDesc (uvPoly start false) maxD)
-        maxD start d v i a c r =
-      chargePoly start d v i a c r := by
-    intro v a c r
-    cases v <;> exact chargePolyCached_eq maxD start d hd _ i a c r
   unfold claimPolyCached claimPoly
-  simp only [hch]
+  simp only [Bool.false_eq_true, ↓reduceIte, chargePolyCached_eq maxD start d hd]
 
 private theorem length_polyAdd_le {p q : List ℕ} {m : ℕ}
     (hp : p.length ≤ m) (hq : q.length ≤ m) :
@@ -489,7 +479,6 @@ private theorem length_polyMul_le {p q : List ℕ} {m n : ℕ}
         simpa using hq
       | cons b bs =>
         simp at hp
-        omega
   | succ m ih =>
     cases p with
     | nil => simp [polyMul]
@@ -544,10 +533,19 @@ private theorem length_chargePoly_le (start d : ℕ) (v i a c r : Bool) :
     (chargePoly start d v i a c r).length ≤ d + 1 := by
   unfold chargePoly
   dsimp only
-  split_ifs with hfee hzero
-  · simp
-  · simp
-  · have hle : ((if c then 2 else 0) + (if r then 2 else 0)) +
+  by_cases hfee :
+      PairLite.fall d (((if c then 2 else 0) + (if r then 2 else 0)) +
+        ((if i then 2 else 0) + (if a then 2 else 0))) = 0
+  · rw [if_pos hfee]
+    simp
+  rw [if_neg hfee]
+  by_cases hzero :
+      ((i && decide (0 < start)) || (a && decide (1 < start)) ||
+        (c && decide (2 < start)) || (r && decide (3 < start))) = true
+  · rw [if_pos hzero]
+    simp
+  · rw [if_neg hzero]
+    have hle : ((if c then 2 else 0) + (if r then 2 else 0)) +
         ((if i then 2 else 0) + (if a then 2 else 0)) ≤ d := by
       by_contra hlt
       exact hfee (fall_eq_zero_of_lt d _ (by omega))
@@ -652,7 +650,7 @@ private theorem polyEval_eq_encode (R L : ℕ) (q : List ℕ) (hq : q.length ≤
         simp only [coeffAt, Nat.pow_succ]
         ring
       rw [hsum, ← ih cs hcs]
-      simp [polyEval, coeffAt]
+      simp [polyEval, coeffAt, Nat.add_comm]
 
 private theorem unpack_eq_div_pow_mod (R z s : ℕ) :
     _root_.Alias29.Radix.unpack R z s = z / R ^ s % R := by
@@ -749,7 +747,7 @@ private theorem polyDot_scale_right (p : List ℕ) (k : ℕ) (h : List ℕ) :
 
 private theorem polyDot_cons_zero (p h : List ℕ) :
     polyDot (0 :: p) h = polyDot p h.tail := by
-  cases h <;> simp [polyDot]
+  cases h <;> cases p <;> simp [polyDot]
 
 private theorem polyDot_mul15X (p h : List ℕ) :
     polyDot (mul15X p) h = polyDot p (stepH15 h) := by
@@ -769,7 +767,7 @@ private theorem iterStepH15_succ_right (k : ℕ) (h : List ℕ) :
   | zero => simp [iterStepH15, forceList_eq]
   | succ k ih =>
     simp only [iterStepH15, forceList_eq]
-    exact ih (stepH15 h)
+    simpa only [iterStepH15, forceList_eq] using ih (stepH15 h)
 
 private theorem polyDot_buildH0Aux (B : Rates) (f' tag : ℕ) :
     ∀ (N s0 : ℕ) (r : List ℕ), r.length ≤ N →
@@ -944,7 +942,6 @@ private theorem sumBroadClaims_eq (u b L maxD : ℕ) (B : Rates) (f k n R M : �
       dsimp only
       rw [buildClaimsAux, forceList_eq, forceList_eq, forceList_eq, strictTripleCons_eq,
         sumBroadClaims]
-      dsimp only
       have hdiv : M / R ^ d0 / R = M / R ^ (d0 + 1) := by
         rw [Nat.div_div_eq_div_mul, ← Nat.pow_succ]
       have hch := scalarChargeAt_eq_sharedCharge u b L maxD B f k d0 (by omega) (by omega)
@@ -1061,7 +1058,7 @@ private theorem scalarRunHitLoop_eq (u b q L maxD : ℕ) (B : Rates) (z f : ℕ)
   | succ cnt ih =>
     intro k hbounds
     dsimp only
-    rw [list_range_all_succ]
+    rw [list_range_all_succ (fun j => decide (sharedBroad u b q B f j = read z f j)) cnt k]
     have hk0 := hbounds 0 (by omega)
     have hhead := scalarBroadAt_eq_sharedBroad u b q L maxD B f k
       (by simpa using hk0.1) (by simpa using hk0.2)
