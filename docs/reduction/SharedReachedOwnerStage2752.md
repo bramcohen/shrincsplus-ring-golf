@@ -18,9 +18,20 @@ Fix the cut `i,j`, class `c`, stratum `s`, observation `z`, and a table
 `shared_stage_cylinder` gives `E = C`. In particular, this is a
 conditional statement on the *actual reached fiber*, not a partition
 made from the full future trace. The context equality on `C` fixes
-the selected Owner width by `shared_width_of_ctx`; denote it by `w`.
-The carry at the stage start is fixed as well if it is read from the
-observed machine state. Its needed range is `carry < newCT 0`.
+`widthAt` for the selected shared scan by `shared_width_of_ctx`.
+One must still identify this width with `width paid.p` in the reached
+physical Owner handoff. Alternatively, partition `C` by the latter
+width, as `shared_owner_fiber_prices` does. Denote the Owner width on
+such a fiber by `w`. The carry at the stage start is fixed if it is
+read from the observed machine state. Its needed range is
+`carry < newCT 0`.
+
+For the coupling below, a width subfiber must itself be a coordinate
+cylinder or a disjoint union of such cylinders. Numerical width
+aggregation alone does not provide that property. Proving
+`width paid.p = widthAt` on `C` is the shorter route if the physical
+handoff establishes it; otherwise refine by the builder transcript
+using `builder_fiber_partition` before the ordinal exchange.
 
 If `E` is empty, both desired weighted expectations are zero. Thus
 all the following work is for a witnessed cylinder of positive mass.
@@ -105,6 +116,12 @@ allowance is larger by 643,367 blocks. The hard argument therefore
 has to use the bounded number of physical offers (at most 1,150,000)
 and the bank/menu and slot accounting of
 `owner_whole_cache_hard_le` or `owner_first_list_hard_le`.
+`shared_owner_block_cap_of_handoff` already transfers this budget to
+the scheduled first stop, conditional on a matched `Paid`, `Launch`,
+`nextReady .ht0`, handoff prefix, `BankFrom`, and ring state. The
+remaining physical step is to construct these witnesses at every
+reached Owner start with the same hash, entry, tree, mark, scan,
+level, and selected place.
 
 It is enough to produce a verified later Owner endpoint `u` with the
 corresponding hard bound on the block increase from `e s.val g` to
@@ -143,10 +160,15 @@ and `sharedBackF s s.val` inequalities. `FailC` is `¬PassC` at the
 first stop, as in the reached HT argument; this equivalence must be
 checked at the final Owner branch too.
 
-This argument proves both `InstalledSharedFiberPrices` clauses at
-`n = s.val` once the physical replay, hard cap, bad mass, and failure
-mass are supplied. The failure continuation quote and final typed
-output price are separate endpoint facts in `SharedReplayStageEnds2752.md`.
+The numerical split and width aggregation are already present as
+`shared_owner_price_at_width` and `shared_owner_fiber_prices` on
+Cedar's `cedar-shared-owner-fibers` branch. The remaining contribution
+here is the joint one-cylinder physical coupling interface and its
+connection to the scheduled handoff. Together they prove both
+`InstalledSharedFiberPrices` clauses at `n = s.val` once the physical
+replay, handoff, bad mass, and failure mass are supplied. The failure
+continuation quote and final typed output price are separate endpoint
+facts in `SharedReplayStageEnds2752.md`.
 
 ## Why the existing ideal bound alone does not close u8
 
