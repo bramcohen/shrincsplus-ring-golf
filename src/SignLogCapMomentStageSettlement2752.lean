@@ -157,6 +157,7 @@ theorem stageTime_eq_after_failure (run : (D → BitVec 256) → ℕ → Riscv.E
 theorem hstop_of_settlement (abort : Test) (pass : ℕ → Test) (m : Message)
     (i : ℕ) (j : Level) (g : D → BitVec 256)
     (failed : ∀ k < 4,
+      (∀ p < k, succeeds (fun h n => runAt sub sk (m, h) n) (scanTime sk tree mark m i) abort pass p g) →
       ¬ succeeds (fun h n => runAt sub sk (m, h) n) (scanTime sk tree mark m i) abort pass k g →
       FailedFee sk tree mark i j (m, g)
         (endAt (fun h n => runAt sub sk (m, h) n) (scanTime sk tree mark m i) abort pass (k + 1) g))
@@ -193,24 +194,36 @@ theorem hstop_of_settlement (abort : Test) (pass : ℕ → Test) (m : Message)
     refine ⟨h1, h0, own, ?_⟩
     change FailedFee sk tree mark i j (m, g) (st.tOwn g).val
     rw [own]
-    exact failed 0 (by decide) fail
-  · intro _ fail
+    exact failed 0 (by decide) (fun p early => (Nat.not_lt_zero p early).elim) fail
+  · intro passed0 fail
     have h0 := stageTime_eq_after_failure exec scan abort pass g (k := 1) (r := 3) (by decide) fail
     have own : st.tOwn g = st.tHT1 g :=
       stageTime_eq_after_failure exec scan abort pass g (k := 1) (r := 4) (by decide) fail
     refine ⟨h0, own, ?_⟩
     change FailedFee sk tree mark i j (m, g) (st.tOwn g).val
     rw [own]
-    exact failed 1 (by decide) fail
-  · intro _ _ fail
+    refine failed 1 (by decide) ?_ fail
+    intro p early
+    interval_cases p
+    exact passed0
+  · intro passed0 passed1 fail
     have own : st.tOwn g = st.tHT0 g :=
       stageTime_eq_after_failure exec scan abort pass g (k := 2) (r := 4) (by decide) fail
     refine ⟨own, ?_⟩
     change FailedFee sk tree mark i j (m, g) (st.tOwn g).val
     rw [own]
-    exact failed 2 (by decide) fail
-  · intro _ _ _ fail
-    exact failed 3 (by decide) fail
+    refine failed 2 (by decide) ?_ fail
+    intro p early
+    interval_cases p
+    · exact passed0
+    · exact passed1
+  · intro passed0 passed1 passed2 fail
+    refine failed 3 (by decide) ?_ fail
+    intro p early
+    interval_cases p
+    · exact passed0
+    · exact passed1
+    · exact passed2
   · intro h0 h1 h2 h3
     apply owner
     intro k hk
