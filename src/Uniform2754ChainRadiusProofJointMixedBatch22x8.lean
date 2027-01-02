@@ -1,4 +1,4 @@
-import Uniform2754ChainRadiusProofJointRapid22
+import Uniform2754ChainRadiusProofJointMixedBatch22
 namespace RadiusMini.Mixed
 set_option maxRecDepth 44000
 set_option maxHeartbeats 300000000

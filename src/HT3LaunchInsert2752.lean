@@ -1,4 +1,5 @@
-import HT3LaunchPair2752
+import HT3LaunchCompare2752
+import HT3LaunchVisits2752
 import HT3LaunchTable2752
 
 /-! Execute a matched insertion with the fixed answer already used

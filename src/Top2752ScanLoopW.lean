@@ -1,5 +1,5 @@
 import Top2752ScanLoopB
-import Top2752ScanPairWide
+import Top2752ScanAnyMode
 
 /-!
 # The lazy reads of a join in recovery mode, with wide children

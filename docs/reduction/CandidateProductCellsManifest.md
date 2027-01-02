@@ -34,7 +34,9 @@ under ~11 GB peak memory across all `q = 6..27`.
      - `src/Uniform2752FinalPProductEBankDefs.lean`, `EBank01..16.lean` (`8` `eSub_eq` lemmas each),
        and `EBank.lean`: hex-packed `List ℕ` rank groups across all five shapes `{0, 1, 2, 4, 5}`
        (`role ∈ {0, 1, 2}`, `k ≤ 8`, `m ≤ 4`: `234` active groups, `5,138` edges) and zero-`rw`
-       assembly of `sharedEBank_eq`.
+       assembly of `sharedEBank_eq`. The V2 data modules for loads 9 through 27 import
+       `Uniform2752FinalPProductEBankDefs` directly. Their receipts use the shared bank
+       definition and do not need the separate proof of the bank equality.
    - **Shared per-load guard banks (`3` modules per load `q ∈ {7..27}`, shared between `u = 16` and `u = 32`):**
      - `src/Uniform2752FinalPProductGBankQ{q}{Defs,A,B}.lean`.
    - **Per-cell escape-radius `NatBank` (`radBank{q}_{u}`):**

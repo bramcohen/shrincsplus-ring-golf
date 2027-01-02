@@ -4543,7 +4543,7 @@ def _emit_cell_modules_v2_raw(store):
         f"import Uniform2752FinalPProductCell{tag}StepE",
         f"import Uniform2752FinalPProductCell{tag}StepF",
         f"import Uniform2752FinalPProductCell{tag}StepG",
-        "import Uniform2752FinalPProductEBank",
+        "import Uniform2752FinalPProductEBankDefs",
         "",
         "/-!",
         "Statement and proofs; built by the lead before landing.",

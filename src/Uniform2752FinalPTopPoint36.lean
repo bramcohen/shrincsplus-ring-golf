@@ -3,7 +3,8 @@ import Uniform2752FinalPTopOffsetAPinned
 import Uniform2752FinalPFundedOffPoint36
 import Uniform2752FinalPPinnedBounds
 import Uniform2752FinalPLedgerPoint2752
-import Uniform2752FinalPDiagColumn
+import Uniform2752FinalPFundedOffPoint
+import Alias29ContactsBill
 
 /-!
 Statement and proofs; built by the lead before landing.

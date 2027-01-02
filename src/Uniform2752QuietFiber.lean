@@ -1,5 +1,5 @@
 import Uniform2752QuietCover
-import Uniform2752QuietCountMoment
+import Uniform2752QuietMoment
 
 /-! Statement and proofs; built by the lead before landing.
 

@@ -1,4 +1,4 @@
-import Top2752ScanPairWide
+import Top2752ScanAnyMode
 
 /-!
 # A matched pair at any mode and any list capacity, with the new indices
