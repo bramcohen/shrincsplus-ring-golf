@@ -36,7 +36,15 @@ theorem tailPoly_length (M : MaskIn) (c m : Nat) :
       rw [startPoly_length]
       omega
 
+/-- The polynomial's valid indices are exactly the raw tail exit-count
+guard. -/
+theorem tailPoly_index_iff (M : MaskIn) (c m h : Nat) :
+    h < (tailPoly M c m).length ↔ h ≤ c + m + forced M := by
+  rw [tailPoly_length]
+  omega
+
 #print axioms tailPoly_length
+#print axioms tailPoly_index_iff
 
 private theorem startValue (M : MaskIn) (b : Nat) (a : Fin (radix b)) (B : Nat)
     (hf : M.force ≤ 4) :
