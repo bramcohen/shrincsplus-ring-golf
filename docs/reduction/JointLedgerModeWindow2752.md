@@ -419,6 +419,30 @@ after this addition, its closure is 751/1,000 entries and
 lemma still needs a kernel check, and it does not discharge the
 zero-count or finite aggregation gaps.
 
+### Zero-coefficient tail summands
+
+Approach: remove exactly the summands omitted by `emitted` when its
+polynomial coefficient is zero. Fix a physical block, an entering count
+`a`, arrival count `m`, and exit count `z`, with canonical mask `B` and
+`B.force ≤ 4`. The existing `tailMaskCounts_sum_le` says, for
+`ql = tailMaskCounts M b B.support B.force a m z`,
+
+`ql.1 + ql.2 ≤ radix b ^ (a + m + forced B + 1) *
+  (tailPoly B a m).getD z 0`.
+
+If the final coefficient is zero, the right side is exactly zero.
+Both components are natural numbers, so `ql.1 = 0` and `ql.2 = 0`.
+For either `t_side`, the numerator of the selected `rawTailStep`
+summand is therefore `0 * p_rem ^ m * cap = 0`; its rational quotient
+by `tailStepDen` is zero even if that denominator is zero. Any outer
+guard can only replace this zero with another zero. Thus filtering out
+this `m` in `emitted` preserves each quiet and loud physical sum.
+
+Estimated Lean work: one zero-coefficient lemma for the two components,
+then a rewrite of the selected `rawTailStep` summand and its guard cases.
+The sum exchange and its `RawPaid` use remain gaps. This is an exact
+argument from an existing theorem, not a measured build result.
+
 ### VM prerequisite proof repairs
 
 Measured on the shared VM at queued SHA
