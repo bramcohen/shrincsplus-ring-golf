@@ -12,16 +12,17 @@ import InstructionCyclesPositive
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf ShrincsGolf.Riscv OracleComp
+open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
 open Alias29.U2752 (Top Signer SignerLog legacy2752)
 open Alias29.U2752.Signer.Scan.Attached (Layer)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid PaidKept OrdinaryRows Launch FirstTrial firstPaidArrived firstHash HasOffer ReturnedOffer firstSeeksWithRows packed)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid PaidKept OrdinaryRows Launch FirstTrial firstPaidArrived_with_dispatch firstHash HasOffer ReturnedOffer firstSeeksWithRows packed)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (RingCut result)
 open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open Alias29.U2752.LogCap (tailEntry)
 open Alias29.U2752.SignerLog.CapIssue (Arrived TypedSig success_at arrived_of_prefix)
 open Alias29.U2752.SignerLog.Scan.TargetStages (issued)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
-open Alias29.U2752.Signer.Scan (PathWire)
+open Alias29.U2752.Signer.Scan (PathWire reply)
 open Alias29.U2752.Issued (Halt)
 open Alias29.U2752.SignerLog.CapIssue.Writer (from_offer)
 open Alias29.U2752.SignerLog.History (im)
@@ -282,6 +283,71 @@ private theorem firstHash_unchanged (sk : SecretKey) (m : Message) (h : Hash) :
     exact reveal_here _ _ _ _
   · exact reveal_other _ same
 
+structure FirstShotMeter (x : Paid) (w : MachineState) : Prop where
+  origin : x.old = x.v
+  dispatch : ∃ n c, Steps im (reply x.old x.a) n c x.t ∧ c ≤ 413
+  launch : ∃ n c, Steps im x.t n c w ∧ n ≤ 5833
+
+theorem metered_firstShot_ringCut_of_clear (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {V : Type} (src : ReturnChoice.Source V) (trial : Trial Empty)
+    (fit : src.Fits (domain a Q) trial)
+    (ref : src.hash = u.reference (bank a Q)) (fixed : DirectGate.Fixed src.menu)
+    (pack : src.menu.chainPacket =
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).packet (bank a Q))
+    (sameTop : ∀ (i : Fin (leaves 3)) (j : Fin 3),
+      let q := q_end 3 0 i j
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).reference
+        (bank a Q) q = u.reference (bank a Q) q)
+    (p : Place) (m : Message)
+    (sameLower : ∀ (l : Layer) (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      let q := q_end (layerNumber l).val (treeNumber p l) i j
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).reference
+        (bank a Q) q = u.reference (bank a Q) q)
+    (clear : clearAt (bank a Q) (paidBase (bank a Q) I) p
+      (shift a Q seed u.posteriorOrdinary)) :
+    let word := trial.h (index (tailEntry trial.sk m) trial.h 0)
+    pick (mark src.pair) word = some p →
+    ∃ (x : Paid) (d w v : MachineState),
+      FirstTrial x trial.sk m trial.h src.pair word p ∧ x.h = trial.h ∧
+      Launch x d w ∧ RingCut x d w v ∧ ReturnChoice.Source.EligiblePaid src.raw src.hash x ∧
+      Arrived x.entry x.h x.t ∧ FirstShotMeter x w ∧
+      (ownerCarry (bank a Q) (paidBase (bank a Q) I) p
+        (shift a Q seed u.posteriorOrdinary)).val = (result x .ht0).2.2 := by
+  intro word picked
+  have fitted := fit
+  obtain ⟨_,_,coeff,top,_,_,_,f,attach,_,keep⟩ := fitted
+  obtain ⟨x,key,msg,hash,roots,i,j,fs,place,digest,banked,paidArrived,origin,dispatch⟩ :=
+    firstPaidArrived_with_dispatch m top picked
+  have shot : FirstTrial x trial.sk m trial.h src.pair word p :=
+    ⟨key,msg,hash,roots,i,j,fs,place,digest,banked⟩
+  have sameHash : x.h = trial.h := shot.hash.trans (firstHash_unchanged trial.sk m trial.h)
+  have physicalCoeff : CoeffAt x.sk src.raw x.h := by
+    simpa only [shot.key,sameHash] using coeff
+  have sch := scheduled attach keep (bank a Q) pack
+  have physicalSchedule : Scheduled src.raw src.hash x.h := by
+    simpa only [sameHash] using sch
+  have direct (q : Query) (hq : DirectGate.Direct q) : x.h q = src.hash q := by
+    rw [sameHash]
+    exact DirectGate.read attach keep (bank a Q)
+      (show DirectGate.Fixed (f.menu src.menu src.hash) from fixed) hq
+  obtain ⟨d,w,n,c,steps,room,_,launch⟩ := physicalLaunchGoal x shot.bank
+  have tagged := inputLeaves_eq_shifted_scanInput a Q u seed physicalCoeff physicalSchedule sameTop
+  obtain ⟨b₃,initial,target⟩ :=
+    top_record_of_fitted_launch a Q I u seed src fit ref fixed launch sameHash tagged
+  obtain ⟨_,v,cut,carry⟩ :=
+    clear_paid_ringCut a Q I u seed launch (.steps steps (.next rfl))
+      physicalCoeff physicalSchedule (fun q hq => (direct q hq).trans (congrFun ref q))
+      (fun l i j => by simpa only [shot.place] using sameLower l i j)
+      initial target (by simpa only [shot.place] using clear)
+  have leaves := trueLeaf attach keep (bank a Q) coeff pack
+  have eligible : ReturnChoice.Source.EligiblePaid src.raw src.hash x := by
+    refine ⟨⟨d,w,v,launch,cut⟩,?_,physicalCoeff,physicalSchedule,direct⟩
+    rwa [sameHash,shot.key]
+  exact ⟨x,d,w,v,shot,sameHash,launch,cut,eligible,paidArrived,
+    ⟨origin,dispatch,n,c,steps,room⟩,by simpa only [shot.place] using carry⟩
+
 theorem firstShot_ringCut_of_clear (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
@@ -310,36 +376,10 @@ theorem firstShot_ringCut_of_clear (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
       (ownerCarry (bank a Q) (paidBase (bank a Q) I) p
         (shift a Q seed u.posteriorOrdinary)).val = (result x .ht0).2.2 := by
   intro word picked
-  have fitted := fit
-  obtain ⟨_,_,coeff,top,_,_,_,f,attach,_,keep⟩ := fitted
-  obtain ⟨x,key,msg,hash,roots,i,j,fs,place,digest,banked,paidArrived⟩ :=
-    firstPaidArrived m top picked
-  have shot : FirstTrial x trial.sk m trial.h src.pair word p :=
-    ⟨key,msg,hash,roots,i,j,fs,place,digest,banked⟩
-  have sameHash : x.h = trial.h := shot.hash.trans (firstHash_unchanged trial.sk m trial.h)
-  have physicalCoeff : CoeffAt x.sk src.raw x.h := by
-    simpa only [shot.key,sameHash] using coeff
-  have sch := scheduled attach keep (bank a Q) pack
-  have physicalSchedule : Scheduled src.raw src.hash x.h := by
-    simpa only [sameHash] using sch
-  have direct (q : Query) (hq : DirectGate.Direct q) : x.h q = src.hash q := by
-    rw [sameHash]
-    exact DirectGate.read attach keep (bank a Q)
-      (show DirectGate.Fixed (f.menu src.menu src.hash) from fixed) hq
-  obtain ⟨d,w,_,_,steps,_,_,launch⟩ := physicalLaunchGoal x shot.bank
-  have tagged := inputLeaves_eq_shifted_scanInput a Q u seed physicalCoeff physicalSchedule sameTop
-  obtain ⟨b₃,initial,target⟩ :=
-    top_record_of_fitted_launch a Q I u seed src fit ref fixed launch sameHash tagged
-  obtain ⟨_,v,cut,carry⟩ :=
-    clear_paid_ringCut a Q I u seed launch (.steps steps (.next rfl))
-      physicalCoeff physicalSchedule (fun q hq => (direct q hq).trans (congrFun ref q))
-      (fun l i j => by simpa only [shot.place] using sameLower l i j)
-      initial target (by simpa only [shot.place] using clear)
-  have leaves := trueLeaf attach keep (bank a Q) coeff pack
-  have eligible : ReturnChoice.Source.EligiblePaid src.raw src.hash x := by
-    refine ⟨⟨d,w,v,launch,cut⟩,?_,physicalCoeff,physicalSchedule,direct⟩
-    rwa [sameHash,shot.key]
-  exact ⟨x,d,w,v,shot,sameHash,launch,cut,eligible,paidArrived,by simpa only [shot.place] using carry⟩
+  obtain ⟨x,d,w,v,shot,hash,launch,cut,eligible,arrived,_,carry⟩ :=
+    metered_firstShot_ringCut_of_clear a Q I u seed src trial fit ref fixed pack
+      sameTop p m sameLower clear picked
+  exact ⟨x,d,w,v,shot,hash,launch,cut,eligible,arrived,carry⟩
 
 theorem bounded_offer_of_ringCut_and_activeObservation (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
@@ -424,13 +464,14 @@ theorem bounded_halt_of_owner_offer {x : Paid} {u v t : MachineState} {n : ℕ}
 
 #print axioms inputLeaves_eq_shifted_scanInput
 #print axioms reached_paid_clear_carry
+#print axioms metered_firstShot_ringCut_of_clear
 #print axioms firstShot_ringCut_of_clear
 section ExecutePrefix
 
 open Alias29.U2752.KeygenPath (selfRunUntil selfRunUntil_sim)
 open ShrincsGolfCandidate.S2795.Machine.Base (ExecSim)
-open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps execute_hash)
-open Alias29.U2752.Signer.Scan (atHash reply)
+open ShrincsGolfCandidate.M167_2832.Machine.Rv (execute_hash)
+open Alias29.U2752.Signer.Scan (atHash)
 open Alias29.U2752.SignerLog.Scan.TargetStages (startup)
 open Alias29.U2752.Issued (QueryAt)
 
@@ -610,6 +651,30 @@ theorem first_paid_output_of_bounded_halt {x : Paid} {d w v T : MachineState}
     congrArg Prod.snd terminal
   rw [Submission.run_output_of_success SignerLog.sub x.h .sign (x.sk,x.m) code,state]
 
+/-- The active observation of this exact first shot gives the actual signing
+output at the original trial key, message, and hash. -/
+theorem metered_firstShot_output (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
+    (fit : src.Fits (domain a Q) trial) (fixed : DirectGate.Fixed src.menu)
+    {x : Paid} {d w v : MachineState} {p : Place} {m : Message} {word : BitVec 256}
+    (shot : FirstTrial x trial.sk m trial.h src.pair word p) (sameHash : x.h = trial.h)
+    (launch : Launch x d w) (cut : RingCut x d w v) (meter : FirstShotMeter x w)
+    (past : Arrived x.entry x.h x.t)
+    (obs : src.ActiveObservation x.p (result x .ht0).2.2) :
+    ∃ sig : Signature size,
+      (evalWithAnswerFn trial.h (SignerLog.sub.run .sign (trial.sk,m))).output = some sig ∧
+      Signer.IssueWire.wire.salt sig = x.r := by
+  obtain ⟨_,_,_,offer,path,room⟩ :=
+    bounded_offer_of_ringCut_and_activeObservation a Q fit fixed launch cut shot.key sameHash obs
+  obtain ⟨T,k,tail,ownerRoom,halt,salt⟩ := bounded_halt_of_owner_offer offer past path room
+  obtain ⟨f,bootRoom,first⟩ := execute_at_first_paid meter.origin meter.dispatch
+  obtain ⟨n,c,steps,launchRoom⟩ := meter.launch
+  have out := first_paid_output_of_bounded_halt first bootRoom steps launchRoom
+    cut tail ownerRoom halt
+  refine ⟨readOutput SignerLog.sub.sizes SignerLog.sub.layout .sign T,?_,salt⟩
+  simpa only [shot.key,shot.msg,sameHash] using out
+
+#print axioms metered_firstShot_output
 #print axioms execute_across_ringCut
 #print axioms first_paid_output_of_bounded_halt
 #print axioms executeTerminal_steps
