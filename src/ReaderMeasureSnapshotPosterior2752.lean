@@ -173,10 +173,9 @@ theorem placed_chainPacket (u : Snapshot (domain a Q) (posteriorCoin a Q input))
   exact (Uniform2752.Reader.PM.UpperWalk.recover u (bank a Q) (u.placed (bank a Q))
     (fun _ _ _ _ => rfl)).symm
 
-def posteriorSourceWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
-    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
+private def posteriorSourceAt {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (h : Hash) :
     ReturnChoice.Source Supplier.Var :=
-  let h := u.reference (bank a Q)
   let menu := SignedRow.AllRow.menu input (bank a Q) u.raw
     {owner with seed := payload.1} baseMenu h
   { menu := { menu with chainPacket := u.packet (bank a Q) }
@@ -186,13 +185,22 @@ def posteriorSourceWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload 
     salt := payload.2.1
     pair := (normalized u.raw h).getD (0,0) }
 
-private theorem posteriorSourceWith_ownerFit {coin : Draw}
-    (u : Snapshot (domain a Q) coin) (payload : Payload)
+def posteriorSourceWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
-    let h := u.reference (bank a Q)
+    ReturnChoice.Source Supplier.Var :=
+  posteriorSourceAt a Q input u payload owner baseMenu (u.reference (bank a Q))
+
+def posteriorPlacedSourceWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
+    ReturnChoice.Source Supplier.Var :=
+  posteriorSourceAt a Q input u payload owner baseMenu (u.placed (bank a Q))
+
+private theorem posteriorSourceAt_ownerFit {coin : Draw}
+    (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (h : Hash) :
     let Y := SignedRow.PointOwner.offers input {owner with seed := payload.1} u.raw h
-    Y.Fits h (posteriorSourceWith a Q input u payload owner baseMenu).menu := by
-  intro h Y
+    Y.Fits h (posteriorSourceAt a Q input u payload owner baseMenu h).menu := by
+  intro Y
   have fit := SignedRow.AllRow.fits input (bank a Q) u.raw
     {owner with seed := payload.1} baseMenu h
   exact ⟨fit.fixed,fit.visits,fit.active,fit.record,fit.exam⟩
@@ -201,19 +209,24 @@ theorem posteriorSourceWith_fixed {coin : Draw}
     (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
     DirectGate.Fixed (posteriorSourceWith a Q input u payload owner baseMenu).menu :=
-  (posteriorSourceWith_ownerFit a Q input u payload owner baseMenu).fixed
+  (posteriorSourceAt_ownerFit a Q input u payload owner baseMenu (u.reference (bank a Q))).fixed
 
-theorem posteriorSourceWith_activeObservation {coin : Draw}
+theorem posteriorPlacedSourceWith_fixed {coin : Draw}
     (u : Snapshot (domain a Q) coin) (payload : Payload)
-    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) {x : Paid}
-    (eligible : ReturnChoice.Source.EligiblePaid u.raw (u.reference (bank a Q)) x)
-    (active : (posteriorSourceWith a Q input u payload owner baseMenu).menu.active x.p) :
-    (posteriorSourceWith a Q input u payload owner baseMenu).ActiveObservation
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
+    DirectGate.Fixed (posteriorPlacedSourceWith a Q input u payload owner baseMenu).menu :=
+  (posteriorSourceAt_ownerFit a Q input u payload owner baseMenu (u.placed (bank a Q))).fixed
+
+private theorem posteriorSourceAt_activeObservation {coin : Draw}
+    (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (h : Hash) {x : Paid}
+    (eligible : ReturnChoice.Source.EligiblePaid u.raw h x)
+    (active : (posteriorSourceAt a Q input u payload owner baseMenu h).menu.active x.p) :
+    (posteriorSourceAt a Q input u payload owner baseMenu h).ActiveObservation
       x.p (result x .ht0).2.2 := by
-  let s := posteriorSourceWith a Q input u payload owner baseMenu
-  let h := u.reference (bank a Q)
+  let s := posteriorSourceAt a Q input u payload owner baseMenu h
   let Y := SignedRow.PointOwner.offers input {owner with seed := payload.1} u.raw h
-  have fit : Y.Fits h s.menu := posteriorSourceWith_ownerFit a Q input u payload owner baseMenu
+  have fit : Y.Fits h s.menu := posteriorSourceAt_ownerFit a Q input u payload owner baseMenu h
   have carry : (ReturnChoice.Source.offerCarryOf u.raw h x.p).val =
       (result x .ht0).2.2 := by
     let e : ∃ other : Paid, other.p = x.p ∧ ReturnChoice.Source.EligiblePaid u.raw h other :=
@@ -227,6 +240,26 @@ theorem posteriorSourceWith_activeObservation {coin : Draw}
     SignedRow.ownerStartAt_spec input x.p (ReturnChoice.Source.offerCarryOf u.raw h x.p)
   rw [carry] at seek
   exact ⟨Y.start x.p,input,Y.higher x.p,e,seek,high,yes,fit.examinedRank live yes⟩
+
+theorem posteriorSourceWith_activeObservation {coin : Draw}
+    (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) {x : Paid}
+    (eligible : ReturnChoice.Source.EligiblePaid u.raw (u.reference (bank a Q)) x)
+    (active : (posteriorSourceWith a Q input u payload owner baseMenu).menu.active x.p) :
+    (posteriorSourceWith a Q input u payload owner baseMenu).ActiveObservation
+      x.p (result x .ht0).2.2 :=
+  posteriorSourceAt_activeObservation a Q input u payload owner baseMenu
+    (u.reference (bank a Q)) eligible active
+
+theorem posteriorPlacedSourceWith_activeObservation {coin : Draw}
+    (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) {x : Paid}
+    (eligible : ReturnChoice.Source.EligiblePaid u.raw (u.placed (bank a Q)) x)
+    (active : (posteriorPlacedSourceWith a Q input u payload owner baseMenu).menu.active x.p) :
+    (posteriorPlacedSourceWith a Q input u payload owner baseMenu).ActiveObservation
+      x.p (result x .ht0).2.2 :=
+  posteriorSourceAt_activeObservation a Q input u payload owner baseMenu
+    (u.placed (bank a Q)) eligible active
 
 theorem posteriorSourceWith_reachedObservation {coin : Draw}
     (u : Snapshot (domain a Q) coin) (payload : Payload)
@@ -277,6 +310,8 @@ def posteriorRow (u : Snapshot (domain a Q) (posteriorCoin a Q input))
 #print axioms posteriorPayload_transport
 #print axioms placed_chainPacket
 #print axioms posteriorSourceWith_fixed
+#print axioms posteriorPlacedSourceWith_fixed
+#print axioms posteriorPlacedSourceWith_activeObservation
 #print axioms posteriorSourceWith_activeObservation
 #print axioms posteriorSourceWith_reachedObservation
 #print axioms posteriorRow

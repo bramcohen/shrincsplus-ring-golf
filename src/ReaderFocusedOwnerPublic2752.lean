@@ -454,6 +454,28 @@ theorem posteriorWins_of_active_clear_firstShot
   have observed := posteriorSourceWith_activeObservation a Q I u payload owner baseMenu eligible atPaid
   exact metered_firstShot_wins a Q fit fixed shot hash launch cut meter past active observed
 
+theorem posteriorPlacedWins_of_active_clear_firstShot
+    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (p : Place) (m : Message)
+    (clear : clearAt (bank a Q) (paidBase (bank a Q) I) p
+      (shift a Q payload.1 u.posteriorOrdinary))
+    {trial : Trial Empty} :
+    let src := posteriorPlacedSourceWith a Q I u payload owner baseMenu
+    src.Fits (domain a Q) trial → src.menu.active p → sourceFirstPick src m = some p →
+    src.Wins (domain a Q) p := by
+  intro src fit active picked
+  have fixed := posteriorPlacedSourceWith_fixed a Q I u payload owner baseMenu
+  have hit := (fitted_firstPick_eq fit m).trans picked
+  obtain ⟨x,d,w,v,shot,hash,launch,cut,eligible,past,meter,_⟩ :=
+    metered_firstShot_ringCut_of_placed_clear a Q I u payload.1 src trial fit
+      rfl rfl fixed rfl p m clear hit
+  have atPaid : src.menu.active x.p := by simpa only [shot.place] using active
+  have observed := posteriorPlacedSourceWith_activeObservation a Q I u payload owner baseMenu
+    eligible atPaid
+  exact metered_firstShot_wins a Q fit fixed shot hash launch cut meter past active observed
+
+#print axioms posteriorPlacedWins_of_active_clear_firstShot
 #print axioms posteriorWins_of_active_clear_firstShot
 #print axioms focused_public_eq_of_fitted
 #print axioms shiftedZeros_eq_ordinary
