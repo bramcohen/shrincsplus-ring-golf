@@ -974,584 +974,128 @@ theorem profile_digit (z : Fin 11) (D S : Miss) (f : Option (Fin 4))
 
 set_option Elab.async false
 
--- Begin checked profiles
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_0 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 0; (p.data,p.indices))
-def data0_0 := profile0_0.1
-def indices0_0 := profile0_0.2
-theorem valid0_0 : checkProfile 0 ∅ 1 data0_0 indices0_0 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_1 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 1; (p.data,p.indices))
-def data0_1 := profile0_1.1
-def indices0_1 := profile0_1.2
-theorem valid0_1 : checkProfile 0 {0} 8 data0_1 indices0_1 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_2 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 2; (p.data,p.indices))
-def data0_2 := profile0_2.1
-def indices0_2 := profile0_2.2
-theorem valid0_2 : checkProfile 0 {1} 8 data0_2 indices0_2 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_3 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 3; (p.data,p.indices))
-def data0_3 := profile0_3.1
-def indices0_3 := profile0_3.2
-theorem valid0_3 : checkProfile 0 {0,1} 36 data0_3 indices0_3 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_4 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 4; (p.data,p.indices))
-def data0_4 := profile0_4.1
-def indices0_4 := profile0_4.2
-theorem valid0_4 : checkProfile 0 {2} 8 data0_4 indices0_4 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_5 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 5; (p.data,p.indices))
-def data0_5 := profile0_5.1
-def indices0_5 := profile0_5.2
-theorem valid0_5 : checkProfile 0 {0,2} 43 data0_5 indices0_5 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_6 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 6; (p.data,p.indices))
-def data0_6 := profile0_6.1
-def indices0_6 := profile0_6.2
-theorem valid0_6 : checkProfile 0 {1,2} 36 data0_6 indices0_6 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_7 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 7; (p.data,p.indices))
-def data0_7 := profile0_7.1
-def indices0_7 := profile0_7.2
-theorem valid0_7 : checkProfile 0 {0,1,2} 65 data0_7 indices0_7 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_8 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 8; (p.data,p.indices))
-def data0_8 := profile0_8.1
-def indices0_8 := profile0_8.2
-theorem valid0_8 : checkProfile 0 {3} 8 data0_8 indices0_8 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_9 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 9; (p.data,p.indices))
-def data0_9 := profile0_9.1
-def indices0_9 := profile0_9.2
-theorem valid0_9 : checkProfile 0 {0,3} 43 data0_9 indices0_9 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_10 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 10; (p.data,p.indices))
-def data0_10 := profile0_10.1
-def indices0_10 := profile0_10.2
-theorem valid0_10 : checkProfile 0 {1,3} 43 data0_10 indices0_10 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_11 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 11; (p.data,p.indices))
-def data0_11 := profile0_11.1
-def indices0_11 := profile0_11.2
-theorem valid0_11 : checkProfile 0 {0,1,3} 100 data0_11 indices0_11 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_12 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 12; (p.data,p.indices))
-def data0_12 := profile0_12.1
-def indices0_12 := profile0_12.2
-theorem valid0_12 : checkProfile 0 {2,3} 36 data0_12 indices0_12 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_13 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 13; (p.data,p.indices))
-def data0_13 := profile0_13.1
-def indices0_13 := profile0_13.2
-theorem valid0_13 : checkProfile 0 {0,2,3} 100 data0_13 indices0_13 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_14 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 14; (p.data,p.indices))
-def data0_14 := profile0_14.1
-def indices0_14 := profile0_14.2
-theorem valid0_14 : checkProfile 0 {1,2,3} 64 data0_14 indices0_14 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_15 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 15; (p.data,p.indices))
-def data0_15 := profile0_15.1
-def indices0_15 := profile0_15.2
-theorem valid0_15 : checkProfile 0 {0,1,2,3} 64 data0_15 indices0_15 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_0 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 0; (p.data,p.indices))
-def data1_0 := profile1_0.1
-def indices1_0 := profile1_0.2
-theorem valid1_0 : checkProfile 1 ∅ 1 data1_0 indices1_0 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_1 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 1; (p.data,p.indices))
-def data1_1 := profile1_1.1
-def indices1_1 := profile1_1.2
-theorem valid1_1 : checkProfile 1 {0} 7 data1_1 indices1_1 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_2 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 2; (p.data,p.indices))
-def data1_2 := profile1_2.1
-def indices1_2 := profile1_2.2
-theorem valid1_2 : checkProfile 1 {1} 7 data1_2 indices1_2 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_3 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 3; (p.data,p.indices))
-def data1_3 := profile1_3.1
-def indices1_3 := profile1_3.2
-theorem valid1_3 : checkProfile 1 {0,1} 37 data1_3 indices1_3 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_4 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 4; (p.data,p.indices))
-def data1_4 := profile1_4.1
-def indices1_4 := profile1_4.2
-theorem valid1_4 : checkProfile 1 {2} 7 data1_4 indices1_4 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_5 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 5; (p.data,p.indices))
-def data1_5 := profile1_5.1
-def indices1_5 := profile1_5.2
-theorem valid1_5 : checkProfile 1 {0,2} 43 data1_5 indices1_5 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_6 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 6; (p.data,p.indices))
-def data1_6 := profile1_6.1
-def indices1_6 := profile1_6.2
-theorem valid1_6 : checkProfile 1 {1,2} 37 data1_6 indices1_6 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_7 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 7; (p.data,p.indices))
-def data1_7 := profile1_7.1
-def indices1_7 := profile1_7.2
-theorem valid1_7 : checkProfile 1 {0,1,2} 108 data1_7 indices1_7 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_8 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 8; (p.data,p.indices))
-def data1_8 := profile1_8.1
-def indices1_8 := profile1_8.2
-theorem valid1_8 : checkProfile 1 {3} 7 data1_8 indices1_8 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_9 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 9; (p.data,p.indices))
-def data1_9 := profile1_9.1
-def indices1_9 := profile1_9.2
-theorem valid1_9 : checkProfile 1 {0,3} 43 data1_9 indices1_9 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_10 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 10; (p.data,p.indices))
-def data1_10 := profile1_10.1
-def indices1_10 := profile1_10.2
-theorem valid1_10 : checkProfile 1 {1,3} 43 data1_10 indices1_10 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_11 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 11; (p.data,p.indices))
-def data1_11 := profile1_11.1
-def indices1_11 := profile1_11.2
-theorem valid1_11 : checkProfile 1 {0,1,3} 150 data1_11 indices1_11 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_12 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 12; (p.data,p.indices))
-def data1_12 := profile1_12.1
-def indices1_12 := profile1_12.2
-theorem valid1_12 : checkProfile 1 {2,3} 37 data1_12 indices1_12 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_13 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 13; (p.data,p.indices))
-def data1_13 := profile1_13.1
-def indices1_13 := profile1_13.2
-theorem valid1_13 : checkProfile 1 {0,2,3} 150 data1_13 indices1_13 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_14 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 14; (p.data,p.indices))
-def data1_14 := profile1_14.1
-def indices1_14 := profile1_14.2
-theorem valid1_14 : checkProfile 1 {1,2,3} 108 data1_14 indices1_14 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_15 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 15; (p.data,p.indices))
-def data1_15 := profile1_15.1
-def indices1_15 := profile1_15.2
-theorem valid1_15 : checkProfile 1 {0,1,2,3} 108 data1_15 indices1_15 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_0 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 0; (p.data,p.indices))
-def data2_0 := profile2_0.1
-def indices2_0 := profile2_0.2
-theorem valid2_0 : checkProfile 2 ∅ 1 data2_0 indices2_0 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_1 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 1; (p.data,p.indices))
-def data2_1 := profile2_1.1
-def indices2_1 := profile2_1.2
-theorem valid2_1 : checkProfile 2 {0} 9 data2_1 indices2_1 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_2 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 2; (p.data,p.indices))
-def data2_2 := profile2_2.1
-def indices2_2 := profile2_2.2
-theorem valid2_2 : checkProfile 2 {1} 9 data2_2 indices2_2 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_3 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 3; (p.data,p.indices))
-def data2_3 := profile2_3.1
-def indices2_3 := profile2_3.2
-theorem valid2_3 : checkProfile 2 {0,1} 63 data2_3 indices2_3 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_4 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 4; (p.data,p.indices))
-def data2_4 := profile2_4.1
-def indices2_4 := profile2_4.2
-theorem valid2_4 : checkProfile 2 {2} 9 data2_4 indices2_4 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_5 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 5; (p.data,p.indices))
-def data2_5 := profile2_5.1
-def indices2_5 := profile2_5.2
-theorem valid2_5 : checkProfile 2 {0,2} 71 data2_5 indices2_5 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_6 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 6; (p.data,p.indices))
-def data2_6 := profile2_6.1
-def indices2_6 := profile2_6.2
-theorem valid2_6 : checkProfile 2 {1,2} 63 data2_6 indices2_6 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_7 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 7; (p.data,p.indices))
-def data2_7 := profile2_7.1
-def indices2_7 := profile2_7.2
-theorem valid2_7 : checkProfile 2 {0,1,2} 251 data2_7 indices2_7 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_8 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 8; (p.data,p.indices))
-def data2_8 := profile2_8.1
-def indices2_8 := profile2_8.2
-theorem valid2_8 : checkProfile 2 {3} 9 data2_8 indices2_8 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_9 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 9; (p.data,p.indices))
-def data2_9 := profile2_9.1
-def indices2_9 := profile2_9.2
-theorem valid2_9 : checkProfile 2 {0,3} 71 data2_9 indices2_9 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_10 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 10; (p.data,p.indices))
-def data2_10 := profile2_10.1
-def indices2_10 := profile2_10.2
-theorem valid2_10 : checkProfile 2 {1,3} 71 data2_10 indices2_10 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_11 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 11; (p.data,p.indices))
-def data2_11 := profile2_11.1
-def indices2_11 := profile2_11.2
-theorem valid2_11 : checkProfile 2 {0,1,3} 323 data2_11 indices2_11 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_12 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 12; (p.data,p.indices))
-def data2_12 := profile2_12.1
-def indices2_12 := profile2_12.2
-theorem valid2_12 : checkProfile 2 {2,3} 63 data2_12 indices2_12 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_13 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 13; (p.data,p.indices))
-def data2_13 := profile2_13.1
-def indices2_13 := profile2_13.2
-theorem valid2_13 : checkProfile 2 {0,2,3} 323 data2_13 indices2_13 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_14 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 14; (p.data,p.indices))
-def data2_14 := profile2_14.1
-def indices2_14 := profile2_14.2
-theorem valid2_14 : checkProfile 2 {1,2,3} 251 data2_14 indices2_14 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_15 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 15; (p.data,p.indices))
-def data2_15 := profile2_15.1
-def indices2_15 := profile2_15.2
-theorem valid2_15 : checkProfile 2 {0,1,2,3} 251 data2_15 indices2_15 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_0 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 0; (p.data,p.indices))
-def data3_0 := profile3_0.1
-def indices3_0 := profile3_0.2
-theorem valid3_0 : checkProfile 8 ∅ 1 data3_0 indices3_0 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_1 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 1; (p.data,p.indices))
-def data3_1 := profile3_1.1
-def indices3_1 := profile3_1.2
-theorem valid3_1 : checkProfile 8 {0} 8 data3_1 indices3_1 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_2 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 2; (p.data,p.indices))
-def data3_2 := profile3_2.1
-def indices3_2 := profile3_2.2
-theorem valid3_2 : checkProfile 8 {1} 8 data3_2 indices3_2 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_3 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 3; (p.data,p.indices))
-def data3_3 := profile3_3.1
-def indices3_3 := profile3_3.2
-theorem valid3_3 : checkProfile 8 {0,1} 54 data3_3 indices3_3 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_4 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 4; (p.data,p.indices))
-def data3_4 := profile3_4.1
-def indices3_4 := profile3_4.2
-theorem valid3_4 : checkProfile 8 {2} 8 data3_4 indices3_4 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_5 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 5; (p.data,p.indices))
-def data3_5 := profile3_5.1
-def indices3_5 := profile3_5.2
-theorem valid3_5 : checkProfile 8 {0,2} 61 data3_5 indices3_5 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_6 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 6; (p.data,p.indices))
-def data3_6 := profile3_6.1
-def indices3_6 := profile3_6.2
-theorem valid3_6 : checkProfile 8 {1,2} 54 data3_6 indices3_6 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_7 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 7; (p.data,p.indices))
-def data3_7 := profile3_7.1
-def indices3_7 := profile3_7.2
-theorem valid3_7 : checkProfile 8 {0,1,2} 209 data3_7 indices3_7 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_8 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 8; (p.data,p.indices))
-def data3_8 := profile3_8.1
-def indices3_8 := profile3_8.2
-theorem valid3_8 : checkProfile 8 {3} 8 data3_8 indices3_8 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_9 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 9; (p.data,p.indices))
-def data3_9 := profile3_9.1
-def indices3_9 := profile3_9.2
-theorem valid3_9 : checkProfile 8 {0,3} 61 data3_9 indices3_9 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_10 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 10; (p.data,p.indices))
-def data3_10 := profile3_10.1
-def indices3_10 := profile3_10.2
-theorem valid3_10 : checkProfile 8 {1,3} 61 data3_10 indices3_10 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_11 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 11; (p.data,p.indices))
-def data3_11 := profile3_11.1
-def indices3_11 := profile3_11.2
-theorem valid3_11 : checkProfile 8 {0,1,3} 277 data3_11 indices3_11 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_12 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 12; (p.data,p.indices))
-def data3_12 := profile3_12.1
-def indices3_12 := profile3_12.2
-theorem valid3_12 : checkProfile 8 {2,3} 54 data3_12 indices3_12 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_13 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 13; (p.data,p.indices))
-def data3_13 := profile3_13.1
-def indices3_13 := profile3_13.2
-theorem valid3_13 : checkProfile 8 {0,2,3} 277 data3_13 indices3_13 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_14 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 14; (p.data,p.indices))
-def data3_14 := profile3_14.1
-def indices3_14 := profile3_14.2
-theorem valid3_14 : checkProfile 8 {1,2,3} 209 data3_14 indices3_14 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_15 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 15; (p.data,p.indices))
-def data3_15 := profile3_15.1
-def indices3_15 := profile3_15.2
-theorem valid3_15 : checkProfile 8 {0,1,2,3} 209 data3_15 indices3_15 = true := by
-  decide +kernel
-
--- End checked profiles
+def encode (D : Miss) : ℕ :=
+  (if 0 ∈ D then 1 else 0) + (if 1 ∈ D then 2 else 0) +
+    (if 2 ∈ D then 4 else 0) + (if 3 ∈ D then 8 else 0)
+
+theorem encode_lt (D : Miss) : encode D < 16 := by
+  unfold encode
+  split_ifs <;> decide
+
+theorem decode_encode (D : Miss) : decode (encode D) = D := by
+  ext a
+  fin_cases a <;> simp [decode,encode] <;> split_ifs <;> simp_all
+
+theorem encode_decode (i : ℕ) (hi' : i < 16) : encode (decode i) = i := by
+  interval_cases i <;> decide
+
+def checkProfiles (z : Fin 11) (ps : List (ℕ × ℕ × ℕ)) : Bool :=
+  (List.range 16).all fun i =>
+    let t := ps.getD i (0, 0, 0)
+    checkProfile z (decode i) t.1 t.2.1 t.2.2
+
+set_option maxHeartbeats 16000000 in
+set_option maxRecDepth 100000 in
+private def profs0 : List (ℕ × ℕ × ℕ) := eval%
+  (List.zipWith (fun k i => let p := Uniform2752RankFlag.build 0 i; (k, p.data, p.indices))
+    [1, 8, 8, 36, 8, 43, 36, 65, 8, 43, 43, 100, 36, 100, 64, 64] (List.range 16))
+set_option maxHeartbeats 16000000 in
+private theorem validProfs0 : checkProfiles 0 profs0 = true := by decide +kernel
+
+set_option maxHeartbeats 16000000 in
+set_option maxRecDepth 100000 in
+private def profs1 : List (ℕ × ℕ × ℕ) := eval%
+  (List.zipWith (fun k i => let p := Uniform2752RankFlag.build 1 i; (k, p.data, p.indices))
+    [1, 7, 7, 37, 7, 43, 37, 108, 7, 43, 43, 150, 37, 150, 108, 108] (List.range 16))
+set_option maxHeartbeats 16000000 in
+private theorem validProfs1 : checkProfiles 1 profs1 = true := by decide +kernel
+
+set_option maxHeartbeats 16000000 in
+set_option maxRecDepth 100000 in
+private def profs2 : List (ℕ × ℕ × ℕ) := eval%
+  (List.zipWith (fun k i => let p := Uniform2752RankFlag.build 2 i; (k, p.data, p.indices))
+    [1, 9, 9, 63, 9, 71, 63, 251, 9, 71, 71, 323, 63, 323, 251, 251] (List.range 16))
+set_option maxHeartbeats 16000000 in
+private theorem validProfs2 : checkProfiles 2 profs2 = true := by decide +kernel
+
+set_option maxHeartbeats 16000000 in
+set_option maxRecDepth 100000 in
+private def profs3 : List (ℕ × ℕ × ℕ) := eval%
+  (List.zipWith (fun k i => let p := Uniform2752RankFlag.build 3 i; (k, p.data, p.indices))
+    [1, 8, 8, 54, 8, 61, 54, 209, 8, 61, 61, 277, 54, 277, 209, 209] (List.range 16))
+set_option maxHeartbeats 16000000 in
+private theorem validProfs3 : checkProfiles 8 profs3 = true := by decide +kernel
+
+private theorem validProf1At (i : ℕ) (D : Miss) (k : ℕ)
+    (hi : i < 16) (hD : decode i = D) (hk : (profs1.getD i (0, 0, 0)).1 = k) :
+    checkProfile 1 D k (profs1.getD i (0, 0, 0)).2.1 (profs1.getD i (0, 0, 0)).2.2 = true := by
+  rw [← hD, ← hk]
+  exact List.all_eq_true.mp validProfs1 i (List.mem_range.mpr hi)
+
+def data1_0 := (profs1.getD 0 (0, 0, 0)).2.1
+def indices1_0 := (profs1.getD 0 (0, 0, 0)).2.2
+theorem valid1_0 : checkProfile 1 ∅ 1 data1_0 indices1_0 = true :=
+  validProf1At 0 ∅ 1 (by decide) (by decide +kernel) (by decide +kernel)
+def data1_1 := (profs1.getD 1 (0, 0, 0)).2.1
+def indices1_1 := (profs1.getD 1 (0, 0, 0)).2.2
+theorem valid1_1 : checkProfile 1 {0} 7 data1_1 indices1_1 = true :=
+  validProf1At 1 {0} 7 (by decide) (by decide +kernel) (by decide +kernel)
+def data1_2 := (profs1.getD 2 (0, 0, 0)).2.1
+def indices1_2 := (profs1.getD 2 (0, 0, 0)).2.2
+theorem valid1_2 : checkProfile 1 {1} 7 data1_2 indices1_2 = true :=
+  validProf1At 2 {1} 7 (by decide) (by decide +kernel) (by decide +kernel)
+def data1_3 := (profs1.getD 3 (0, 0, 0)).2.1
+def indices1_3 := (profs1.getD 3 (0, 0, 0)).2.2
+theorem valid1_3 : checkProfile 1 {0,1} 37 data1_3 indices1_3 = true :=
+  validProf1At 3 {0,1} 37 (by decide) (by decide +kernel) (by decide +kernel)
+def data1_4 := (profs1.getD 4 (0, 0, 0)).2.1
+def indices1_4 := (profs1.getD 4 (0, 0, 0)).2.2
+theorem valid1_4 : checkProfile 1 {2} 7 data1_4 indices1_4 = true :=
+  validProf1At 4 {2} 7 (by decide) (by decide +kernel) (by decide +kernel)
+def data1_5 := (profs1.getD 5 (0, 0, 0)).2.1
+def indices1_5 := (profs1.getD 5 (0, 0, 0)).2.2
+theorem valid1_5 : checkProfile 1 {0,2} 43 data1_5 indices1_5 = true :=
+  validProf1At 5 {0,2} 43 (by decide) (by decide +kernel) (by decide +kernel)
+def data1_6 := (profs1.getD 6 (0, 0, 0)).2.1
+def indices1_6 := (profs1.getD 6 (0, 0, 0)).2.2
+theorem valid1_6 : checkProfile 1 {1,2} 37 data1_6 indices1_6 = true :=
+  validProf1At 6 {1,2} 37 (by decide) (by decide +kernel) (by decide +kernel)
+def data1_7 := (profs1.getD 7 (0, 0, 0)).2.1
+def indices1_7 := (profs1.getD 7 (0, 0, 0)).2.2
+theorem valid1_7 : checkProfile 1 {0,1,2} 108 data1_7 indices1_7 = true :=
+  validProf1At 7 {0,1,2} 108 (by decide) (by decide +kernel) (by decide +kernel)
+def data1_8 := (profs1.getD 8 (0, 0, 0)).2.1
+def indices1_8 := (profs1.getD 8 (0, 0, 0)).2.2
+theorem valid1_8 : checkProfile 1 {3} 7 data1_8 indices1_8 = true :=
+  validProf1At 8 {3} 7 (by decide) (by decide +kernel) (by decide +kernel)
+def data1_9 := (profs1.getD 9 (0, 0, 0)).2.1
+def indices1_9 := (profs1.getD 9 (0, 0, 0)).2.2
+theorem valid1_9 : checkProfile 1 {0,3} 43 data1_9 indices1_9 = true :=
+  validProf1At 9 {0,3} 43 (by decide) (by decide +kernel) (by decide +kernel)
+def data1_10 := (profs1.getD 10 (0, 0, 0)).2.1
+def indices1_10 := (profs1.getD 10 (0, 0, 0)).2.2
+theorem valid1_10 : checkProfile 1 {1,3} 43 data1_10 indices1_10 = true :=
+  validProf1At 10 {1,3} 43 (by decide) (by decide +kernel) (by decide +kernel)
+def data1_11 := (profs1.getD 11 (0, 0, 0)).2.1
+def indices1_11 := (profs1.getD 11 (0, 0, 0)).2.2
+theorem valid1_11 : checkProfile 1 {0,1,3} 150 data1_11 indices1_11 = true :=
+  validProf1At 11 {0,1,3} 150 (by decide) (by decide +kernel) (by decide +kernel)
+def data1_12 := (profs1.getD 12 (0, 0, 0)).2.1
+def indices1_12 := (profs1.getD 12 (0, 0, 0)).2.2
+theorem valid1_12 : checkProfile 1 {2,3} 37 data1_12 indices1_12 = true :=
+  validProf1At 12 {2,3} 37 (by decide) (by decide +kernel) (by decide +kernel)
+def data1_13 := (profs1.getD 13 (0, 0, 0)).2.1
+def indices1_13 := (profs1.getD 13 (0, 0, 0)).2.2
+theorem valid1_13 : checkProfile 1 {0,2,3} 150 data1_13 indices1_13 = true :=
+  validProf1At 13 {0,2,3} 150 (by decide) (by decide +kernel) (by decide +kernel)
+def data1_14 := (profs1.getD 14 (0, 0, 0)).2.1
+def indices1_14 := (profs1.getD 14 (0, 0, 0)).2.2
+theorem valid1_14 : checkProfile 1 {1,2,3} 108 data1_14 indices1_14 = true :=
+  validProf1At 14 {1,2,3} 108 (by decide) (by decide +kernel) (by decide +kernel)
+def data1_15 := (profs1.getD 15 (0, 0, 0)).2.1
+def indices1_15 := (profs1.getD 15 (0, 0, 0)).2.2
+theorem valid1_15 : checkProfile 1 {0,1,2,3} 108 data1_15 indices1_15 = true :=
+  validProf1At 15 {0,1,2,3} 108 (by decide) (by decide +kernel) (by decide +kernel)
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank.Packed
@@ -1642,253 +1186,59 @@ def pick (D : Miss) (v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 v12 v13 v14 v15 : ℕ
 
 theorem pick_spec (D : Miss) (Q : Miss → ℕ → Prop)
     (v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 v12 v13 v14 v15 : ℕ)
-    (p0 : Q ∅ v0)
-    (p1 : Q {0} v1)
-    (p2 : Q {1} v2)
-    (p3 : Q {0,1} v3)
-    (p4 : Q {2} v4)
-    (p5 : Q {0,2} v5)
-    (p6 : Q {1,2} v6)
-    (p7 : Q {0,1,2} v7)
-    (p8 : Q {3} v8)
-    (p9 : Q {0,3} v9)
-    (p10 : Q {1,3} v10)
-    (p11 : Q {0,1,3} v11)
-    (p12 : Q {2,3} v12)
-    (p13 : Q {0,2,3} v13)
-    (p14 : Q {1,2,3} v14)
-    (p15 : Q {0,1,2,3} v15)
-    : Q D (pick D v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 v12 v13 v14 v15) := by
+    (p0 : Q ∅ v0) (p1 : Q {0} v1) (p2 : Q {1} v2) (p3 : Q {0,1} v3)
+    (p4 : Q {2} v4) (p5 : Q {0,2} v5) (p6 : Q {1,2} v6) (p7 : Q {0,1,2} v7)
+    (p8 : Q {3} v8) (p9 : Q {0,3} v9) (p10 : Q {1,3} v10) (p11 : Q {0,1,3} v11)
+    (p12 : Q {2,3} v12) (p13 : Q {0,2,3} v13) (p14 : Q {1,2,3} v14) (p15 : Q {0,1,2,3} v15) :
+    Q D (pick D v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 v12 v13 v14 v15) := by
   unfold pick
-  by_cases h3 : 3 ∈ D
-    <;> by_cases h2 : 2 ∈ D
-    <;> by_cases h1 : 1 ∈ D
-    <;> by_cases h0 : 0 ∈ D
+  by_cases h3 : 3 ∈ D <;> by_cases h2 : 2 ∈ D <;> by_cases h1 : 1 ∈ D <;> by_cases h0 : 0 ∈ D
   all_goals simp only [h0,h1,h2,h3,if_false,if_true]
-  · have e : D = {0,1,2,3} := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p15
-  · have e : D = {1,2,3} := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p14
-  · have e : D = {0,2,3} := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p13
-  · have e : D = {2,3} := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p12
-  · have e : D = {0,1,3} := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p11
-  · have e : D = {1,3} := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p10
-  · have e : D = {0,3} := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p9
-  · have e : D = {3} := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p8
-  · have e : D = {0,1,2} := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p7
-  · have e : D = {1,2} := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p6
-  · have e : D = {0,2} := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p5
-  · have e : D = {2} := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p4
-  · have e : D = {0,1} := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p3
-  · have e : D = {1} := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p2
-  · have e : D = {0} := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p1
-  · have e : D = ∅ := by ext j; fin_cases j <;> simp [h0,h1,h2,h3]
-    rw [e]
-    exact p0
+  · rw [show D = {0,1,2,3} by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p15
+  · rw [show D = {1,2,3} by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p14
+  · rw [show D = {0,2,3} by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p13
+  · rw [show D = {2,3} by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p12
+  · rw [show D = {0,1,3} by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p11
+  · rw [show D = {1,3} by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p10
+  · rw [show D = {0,3} by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p9
+  · rw [show D = {3} by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p8
+  · rw [show D = {0,1,2} by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p7
+  · rw [show D = {1,2} by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p6
+  · rw [show D = {0,2} by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p5
+  · rw [show D = {2} by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p4
+  · rw [show D = {0,1} by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p3
+  · rw [show D = {1} by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p2
+  · rw [show D = {0} by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p1
+  · rw [show D = ∅ by ext j; fin_cases j <;> simp [h0,h1,h2,h3]]; exact p0
 
-def poly0 (f : Option (Fin 4)) (c m : ℕ) (D : Miss) :=
-  pick D
-    (fastSum 0 f c m 1 data0_0)
-    (fastSum 0 f c m 8 data0_1)
-    (fastSum 0 f c m 8 data0_2)
-    (fastSum 0 f c m 36 data0_3)
-    (fastSum 0 f c m 8 data0_4)
-    (fastSum 0 f c m 43 data0_5)
-    (fastSum 0 f c m 36 data0_6)
-    (fastSum 0 f c m 65 data0_7)
-    (fastSum 0 f c m 8 data0_8)
-    (fastSum 0 f c m 43 data0_9)
-    (fastSum 0 f c m 43 data0_10)
-    (fastSum 0 f c m 100 data0_11)
-    (fastSum 0 f c m 36 data0_12)
-    (fastSum 0 f c m 100 data0_13)
-    (fastSum 0 f c m 64 data0_14)
-    (fastSum 0 f c m 64 data0_15)
+def polyOf (a : ℕ) (ps : List (ℕ × ℕ × ℕ)) (f : Option (Fin 4)) (c m : ℕ) (D : Miss) : ℕ :=
+  let t := ps.getD (encode D) (0, 0, 0)
+  fastSum a f c m t.1 t.2.1
 
-theorem poly0_eq (z : Fin 11) (hz : representative z = 0) (f : Option (Fin 4))
-    (c m h : ℕ) (hc : c ≤ 33) (hm : m ≤ 14) (D : Miss) :
-    poly0 f c m D / (2^800)^h % (2^800) =
-      inclusive (alphabet z) (bookSupport 0) f c m h D := by
-  unfold poly0
-  apply pick_spec D (fun d x => x / (2^800)^h % (2^800) =
-    inclusive (alphabet z) (bookSupport 0) f c m h d)
-  all_goals rw [fastSum_eq]
-  · exact profile_digit z _ _ f c m h _ _ indices0_0 (by rw [hz]; exact valid0_0) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_1 (by rw [hz]; exact valid0_1) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_2 (by rw [hz]; exact valid0_2) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_3 (by rw [hz]; exact valid0_3) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_4 (by rw [hz]; exact valid0_4) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_5 (by rw [hz]; exact valid0_5) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_6 (by rw [hz]; exact valid0_6) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_7 (by rw [hz]; exact valid0_7) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_8 (by rw [hz]; exact valid0_8) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_9 (by rw [hz]; exact valid0_9) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_10 (by rw [hz]; exact valid0_10) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_11 (by rw [hz]; exact valid0_11) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_12 (by rw [hz]; exact valid0_12) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_13 (by rw [hz]; exact valid0_13) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_14 (by rw [hz]; exact valid0_14) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_15 (by rw [hz]; exact valid0_15) hc hm
+theorem polyOf_eq (a : ℕ) (r : Fin 11) (ps : List (ℕ × ℕ × ℕ))
+    (hv : checkProfiles r ps = true) (z : Fin 11) (hz : representative z = r)
+    (f : Option (Fin 4)) (c m h : ℕ) (hc : c ≤ 33) (hm : m ≤ 14) (D : Miss) :
+    polyOf a ps f c m D / (2^800)^h % (2^800) =
+      inclusive (alphabet z) (bookSupport a) f c m h D := by
+  unfold polyOf
+  rw [fastSum_eq]
+  have hok : checkProfile (representative z) (decode (encode D))
+      (ps.getD (encode D) (0, 0, 0)).1
+      (ps.getD (encode D) (0, 0, 0)).2.1
+      (ps.getD (encode D) (0, 0, 0)).2.2 = true := by
+    rw [hz]
+    exact List.all_eq_true.mp hv (encode D) (List.mem_range.mpr (encode_lt D))
+  rw [decode_encode] at hok
+  exact profile_digit z D (bookSupport a) f c m h _ _ _ hok hc hm
 
-def poly1 (f : Option (Fin 4)) (c m : ℕ) (D : Miss) :=
-  pick D
-    (fastSum 1 f c m 1 data1_0)
-    (fastSum 1 f c m 7 data1_1)
-    (fastSum 1 f c m 7 data1_2)
-    (fastSum 1 f c m 37 data1_3)
-    (fastSum 1 f c m 7 data1_4)
-    (fastSum 1 f c m 43 data1_5)
-    (fastSum 1 f c m 37 data1_6)
-    (fastSum 1 f c m 108 data1_7)
-    (fastSum 1 f c m 7 data1_8)
-    (fastSum 1 f c m 43 data1_9)
-    (fastSum 1 f c m 43 data1_10)
-    (fastSum 1 f c m 150 data1_11)
-    (fastSum 1 f c m 37 data1_12)
-    (fastSum 1 f c m 150 data1_13)
-    (fastSum 1 f c m 108 data1_14)
-    (fastSum 1 f c m 108 data1_15)
-
-theorem poly1_eq (z : Fin 11) (hz : representative z = 1) (f : Option (Fin 4))
-    (c m h : ℕ) (hc : c ≤ 33) (hm : m ≤ 14) (D : Miss) :
-    poly1 f c m D / (2^800)^h % (2^800) =
-      inclusive (alphabet z) (bookSupport 1) f c m h D := by
-  unfold poly1
-  apply pick_spec D (fun d x => x / (2^800)^h % (2^800) =
-    inclusive (alphabet z) (bookSupport 1) f c m h d)
-  all_goals rw [fastSum_eq]
-  · exact profile_digit z _ _ f c m h _ _ indices1_0 (by rw [hz]; exact valid1_0) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_1 (by rw [hz]; exact valid1_1) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_2 (by rw [hz]; exact valid1_2) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_3 (by rw [hz]; exact valid1_3) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_4 (by rw [hz]; exact valid1_4) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_5 (by rw [hz]; exact valid1_5) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_6 (by rw [hz]; exact valid1_6) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_7 (by rw [hz]; exact valid1_7) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_8 (by rw [hz]; exact valid1_8) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_9 (by rw [hz]; exact valid1_9) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_10 (by rw [hz]; exact valid1_10) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_11 (by rw [hz]; exact valid1_11) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_12 (by rw [hz]; exact valid1_12) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_13 (by rw [hz]; exact valid1_13) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_14 (by rw [hz]; exact valid1_14) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_15 (by rw [hz]; exact valid1_15) hc hm
-
-def poly2 (f : Option (Fin 4)) (c m : ℕ) (D : Miss) :=
-  pick D
-    (fastSum 2 f c m 1 data2_0)
-    (fastSum 2 f c m 9 data2_1)
-    (fastSum 2 f c m 9 data2_2)
-    (fastSum 2 f c m 63 data2_3)
-    (fastSum 2 f c m 9 data2_4)
-    (fastSum 2 f c m 71 data2_5)
-    (fastSum 2 f c m 63 data2_6)
-    (fastSum 2 f c m 251 data2_7)
-    (fastSum 2 f c m 9 data2_8)
-    (fastSum 2 f c m 71 data2_9)
-    (fastSum 2 f c m 71 data2_10)
-    (fastSum 2 f c m 323 data2_11)
-    (fastSum 2 f c m 63 data2_12)
-    (fastSum 2 f c m 323 data2_13)
-    (fastSum 2 f c m 251 data2_14)
-    (fastSum 2 f c m 251 data2_15)
-
-theorem poly2_eq (z : Fin 11) (hz : representative z = 2) (f : Option (Fin 4))
-    (c m h : ℕ) (hc : c ≤ 33) (hm : m ≤ 14) (D : Miss) :
-    poly2 f c m D / (2^800)^h % (2^800) =
-      inclusive (alphabet z) (bookSupport 2) f c m h D := by
-  unfold poly2
-  apply pick_spec D (fun d x => x / (2^800)^h % (2^800) =
-    inclusive (alphabet z) (bookSupport 2) f c m h d)
-  all_goals rw [fastSum_eq]
-  · exact profile_digit z _ _ f c m h _ _ indices2_0 (by rw [hz]; exact valid2_0) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_1 (by rw [hz]; exact valid2_1) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_2 (by rw [hz]; exact valid2_2) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_3 (by rw [hz]; exact valid2_3) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_4 (by rw [hz]; exact valid2_4) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_5 (by rw [hz]; exact valid2_5) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_6 (by rw [hz]; exact valid2_6) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_7 (by rw [hz]; exact valid2_7) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_8 (by rw [hz]; exact valid2_8) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_9 (by rw [hz]; exact valid2_9) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_10 (by rw [hz]; exact valid2_10) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_11 (by rw [hz]; exact valid2_11) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_12 (by rw [hz]; exact valid2_12) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_13 (by rw [hz]; exact valid2_13) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_14 (by rw [hz]; exact valid2_14) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_15 (by rw [hz]; exact valid2_15) hc hm
-
-def poly3 (f : Option (Fin 4)) (c m : ℕ) (D : Miss) :=
-  pick D
-    (fastSum 3 f c m 1 data3_0)
-    (fastSum 3 f c m 8 data3_1)
-    (fastSum 3 f c m 8 data3_2)
-    (fastSum 3 f c m 54 data3_3)
-    (fastSum 3 f c m 8 data3_4)
-    (fastSum 3 f c m 61 data3_5)
-    (fastSum 3 f c m 54 data3_6)
-    (fastSum 3 f c m 209 data3_7)
-    (fastSum 3 f c m 8 data3_8)
-    (fastSum 3 f c m 61 data3_9)
-    (fastSum 3 f c m 61 data3_10)
-    (fastSum 3 f c m 277 data3_11)
-    (fastSum 3 f c m 54 data3_12)
-    (fastSum 3 f c m 277 data3_13)
-    (fastSum 3 f c m 209 data3_14)
-    (fastSum 3 f c m 209 data3_15)
-
-theorem poly3_eq (z : Fin 11) (hz : representative z = 8) (f : Option (Fin 4))
-    (c m h : ℕ) (hc : c ≤ 33) (hm : m ≤ 14) (D : Miss) :
-    poly3 f c m D / (2^800)^h % (2^800) =
-      inclusive (alphabet z) (bookSupport 3) f c m h D := by
-  unfold poly3
-  apply pick_spec D (fun d x => x / (2^800)^h % (2^800) =
-    inclusive (alphabet z) (bookSupport 3) f c m h d)
-  all_goals rw [fastSum_eq]
-  · exact profile_digit z _ _ f c m h _ _ indices3_0 (by rw [hz]; exact valid3_0) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_1 (by rw [hz]; exact valid3_1) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_2 (by rw [hz]; exact valid3_2) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_3 (by rw [hz]; exact valid3_3) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_4 (by rw [hz]; exact valid3_4) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_5 (by rw [hz]; exact valid3_5) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_6 (by rw [hz]; exact valid3_6) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_7 (by rw [hz]; exact valid3_7) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_8 (by rw [hz]; exact valid3_8) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_9 (by rw [hz]; exact valid3_9) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_10 (by rw [hz]; exact valid3_10) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_11 (by rw [hz]; exact valid3_11) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_12 (by rw [hz]; exact valid3_12) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_13 (by rw [hz]; exact valid3_13) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_14 (by rw [hz]; exact valid3_14) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_15 (by rw [hz]; exact valid3_15) hc hm
+def poly0 := polyOf 0 profs0
+def poly1 := polyOf 1 profs1
+def poly2 := polyOf 2 profs2
+def poly3 := polyOf 3 profs3
+theorem poly0_eq := polyOf_eq 0 0 profs0 validProfs0
+theorem poly1_eq := polyOf_eq 1 1 profs1 validProfs1
+theorem poly2_eq := polyOf_eq 2 2 profs2 validProfs2
+theorem poly3_eq := polyOf_eq 3 8 profs3 validProfs3
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank.Packed
 
@@ -1943,7 +1293,6 @@ theorem cell_bound (z : Fin 11) (S : Miss) (f : Option (Fin 4))
   exact rowValid_bound z S f c h m _ _ H (poly f c.val m)
     (fun D t => eq c.val m t (by omega) hb D) v hh i hi'
 
--- Begin interval rows
 theorem splitSegment {F : ℕ → Bool} {a n : ℕ} (_large : 4 < n)
     (left : segment F a (n/2) = true)
     (right : segment F (a+n/2) (n-n/2) = true) :
@@ -1952,15 +1301,11 @@ theorem splitSegment {F : ℕ → Bool} {a n : ℕ} (_large : 4 < n)
   rw [Nat.add_sub_of_le (Nat.div_le_self n 2)] at h
   exact h
 
-#print axioms splitSegment
-
 def r0 := cell poly0 255 19 1 none t0
 set_option maxHeartbeats 200000000 in
 theorem checked0 : segment r0 0 34 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked0
 
 def r1 := cell poly1 255 13 15 none t1
 set_option maxHeartbeats 200000000 in
@@ -1968,15 +1313,11 @@ theorem checked1 : segment r1 0 285 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
 
-#print axioms checked1
-
 def r2 := cell poly1 255 13 14 (some 2) t2
 set_option maxHeartbeats 200000000 in
 theorem checked2 : segment r2 0 266 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked2
 
 def r3 := cell poly1 255 13 14 (some 3) t3
 set_option maxHeartbeats 200000000 in
@@ -1984,15 +1325,11 @@ theorem checked3 : segment r3 0 266 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
 
-#print axioms checked3
-
 def r4 := cell poly2 1445 13 15 none t4
 set_option maxHeartbeats 200000000 in
 theorem checked4 : segment r4 0 195 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked4
 
 def r5 := cell poly2 1445 13 14 (some 0) t5
 set_option maxHeartbeats 200000000 in
@@ -2000,15 +1337,11 @@ theorem checked5 : segment r5 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
 
-#print axioms checked5
-
 def r6 := cell poly2 1445 13 14 (some 1) t6
 set_option maxHeartbeats 200000000 in
 theorem checked6 : segment r6 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked6
 
 def r7 := cell poly2 1445 13 14 (some 2) t7
 set_option maxHeartbeats 200000000 in
@@ -2016,15 +1349,11 @@ theorem checked7 : segment r7 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
 
-#print axioms checked7
-
 def r8 := cell poly2 1445 13 14 (some 3) t8
 set_option maxHeartbeats 200000000 in
 theorem checked8 : segment r8 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked8
 
 def r9 := cell poly3 2025 13 15 none t9
 set_option maxHeartbeats 200000000 in
@@ -2032,15 +1361,11 @@ theorem checked9 : segment r9 0 195 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
 
-#print axioms checked9
-
 def r10 := cell poly3 2025 13 14 (some 0) t10
 set_option maxHeartbeats 200000000 in
 theorem checked10 : segment r10 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked10
 
 def r11 := cell poly3 2025 13 14 (some 1) t11
 set_option maxHeartbeats 200000000 in
@@ -2048,25 +1373,17 @@ theorem checked11 : segment r11 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
 
-#print axioms checked11
-
 def r12 := cell poly3 2025 13 14 (some 2) t12
 set_option maxHeartbeats 200000000 in
 theorem checked12 : segment r12 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
 
-#print axioms checked12
-
 def r13 := cell poly3 2025 13 14 (some 3) t13
 set_option maxHeartbeats 200000000 in
 theorem checked13 : segment r13 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked13
-
--- End interval rows
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank.Packed
@@ -2133,75 +1450,14 @@ theorem count_eq (c h : ℕ) : (guardCounts c h : ℤ) =
   simp only [sum_mul,mul_sum]
   rw [sum_comm]
 
-theorem group0 : ∀ h : Fin 5,
-    FastPairs.evaluate (FastPairs.mono 0 h.val) 165 = (cached 0 h.val : ℤ) := by
-  decide +kernel
-
-theorem group1 : ∀ h : Fin 5,
-    FastPairs.evaluate (FastPairs.mono 1 h.val) 165 = (cached 1 h.val : ℤ) := by
-  decide +kernel
-
-theorem group2 : ∀ h : Fin 5,
-    FastPairs.evaluate (FastPairs.mono 2 h.val) 165 = (cached 2 h.val : ℤ) := by
-  decide +kernel
-
-theorem group3 : ∀ h : Fin 5,
-    FastPairs.evaluate (FastPairs.mono 3 h.val) 165 = (cached 3 h.val : ℤ) := by
-  decide +kernel
-
-theorem group4 : ∀ h : Fin 5,
-    FastPairs.evaluate (FastPairs.mono 4 h.val) 165 = (cached 4 h.val : ℤ) := by
-  decide +kernel
-
-theorem group5 : ∀ h : Fin 5,
-    FastPairs.evaluate (FastPairs.mono 5 h.val) 165 = (cached 5 h.val : ℤ) := by
-  decide +kernel
-
-theorem group6 : ∀ h : Fin 5,
-    FastPairs.evaluate (FastPairs.mono 6 h.val) 165 = (cached 6 h.val : ℤ) := by
-  decide +kernel
-
-theorem group7 : ∀ h : Fin 5,
-    FastPairs.evaluate (FastPairs.mono 7 h.val) 165 = (cached 7 h.val : ℤ) := by
-  decide +kernel
-
-theorem group8 : ∀ h : Fin 5,
-    FastPairs.evaluate (FastPairs.mono 8 h.val) 165 = (cached 8 h.val : ℤ) := by
-  decide +kernel
-
-theorem group9 : ∀ h : Fin 5,
-    FastPairs.evaluate (FastPairs.mono 9 h.val) 165 = (cached 9 h.val : ℤ) := by
-  decide +kernel
-
-theorem group10 : ∀ h : Fin 5,
-    FastPairs.evaluate (FastPairs.mono 10 h.val) 165 = (cached 10 h.val : ℤ) := by
-  decide +kernel
-
-theorem group11 : ∀ h : Fin 5,
-    FastPairs.evaluate (FastPairs.mono 11 h.val) 165 = (cached 11 h.val : ℤ) := by
-  decide +kernel
-
-theorem group12 : ∀ h : Fin 5,
-    FastPairs.evaluate (FastPairs.mono 12 h.val) 165 = (cached 12 h.val : ℤ) := by
+private theorem cached_all : ∀ c : Fin 13, ∀ h : Fin 5,
+    FastPairs.evaluate (FastPairs.mono c.val h.val) 165 = (cached c.val h.val : ℤ) := by
   decide +kernel
 
 theorem cached_eq (c h : ℕ) (hc : c < 13) (hh : h < 5) :
     guardCounts c h = cached c h := by
-  have e : FastPairs.evaluate (FastPairs.mono c h) 165 = (cached c h : ℤ) := by
-    interval_cases c
-    · exact group0 ⟨h,hh⟩
-    · exact group1 ⟨h,hh⟩
-    · exact group2 ⟨h,hh⟩
-    · exact group3 ⟨h,hh⟩
-    · exact group4 ⟨h,hh⟩
-    · exact group5 ⟨h,hh⟩
-    · exact group6 ⟨h,hh⟩
-    · exact group7 ⟨h,hh⟩
-    · exact group8 ⟨h,hh⟩
-    · exact group9 ⟨h,hh⟩
-    · exact group10 ⟨h,hh⟩
-    · exact group11 ⟨h,hh⟩
-    · exact group12 ⟨h,hh⟩
+  have e : FastPairs.evaluate (FastPairs.mono c h) 165 = (cached c h : ℤ) :=
+    cached_all ⟨c, hc⟩ ⟨h, hh⟩
   rw [← count_eq] at e
   exact_mod_cast e
 
@@ -2630,21 +1886,6 @@ theorem LawBox.Valid.extract {o : LawBox} {z : Fin 11} {S : Miss} {f : Option (F
   · exact div_le_div_of_nonneg_right (by exact_mod_cast b) (by positivity)
   · exact div_le_div_of_nonneg_right (by exact_mod_cast b) (by positivity)
 
-def encode (D : Miss) : ℕ :=
-  (if 0 ∈ D then 1 else 0) + (if 1 ∈ D then 2 else 0) +
-    (if 2 ∈ D then 4 else 0) + (if 3 ∈ D then 8 else 0)
-
-theorem encode_lt (D : Miss) : encode D < 16 := by
-  unfold encode
-  split_ifs <;> decide
-
-theorem decode_encode (D : Miss) : decode (encode D) = D := by
-  ext a
-  fin_cases a <;> simp [decode,encode] <;> split_ifs <;> simp_all
-
-theorem encode_decode (i : ℕ) (hi' : i < 16) : encode (decode i) = i := by
-  interval_cases i <;> decide
-
 theorem masks_sum {A : Type} [AddCommMonoid A] (f : Miss → A) :
     ∑ D, f D = ∑ i ∈ range 16, f (decode i) := by
   refine sum_bij' (fun D _ => encode D) (fun i _ => decode i)
@@ -2671,129 +1912,50 @@ theorem dot_eq (B : ℕ → ℕ → ℕ → ℕ) (V c n : ℕ) :
     dsimp only
     rw [sum_range_succ]
     ring
-theorem radix0 : ∀ z : Fin 11, representative z = 0 → Paths.radix z.val = 255 := by
-  decide +kernel
+theorem radix0 : ∀ z : Fin 11, representative z = 0 → Paths.radix z.val = 255 := by decide +kernel
+theorem radix1 : ∀ z : Fin 11, representative z = 1 → Paths.radix z.val = 255 := by decide +kernel
+theorem radix2 : ∀ z : Fin 11, representative z = 2 → Paths.radix z.val = 1445 := by decide +kernel
+theorem radix3 : ∀ z : Fin 11, representative z = 8 → Paths.radix z.val = 2025 := by decide +kernel
 
-theorem radix1 : ∀ z : Fin 11, representative z = 1 → Paths.radix z.val = 255 := by
-  decide +kernel
+private theorem box_valid_of (b : LawBox) (z : Fin 11) (S : Miss) (f : Option (Fin 4))
+    (poly : Option (Fin 4) → ℕ → ℕ → Miss → ℕ) (N : ℕ)
+    (hm : b.M = freeCount S f) (hd : b.d = must f) (hM : b.M ≤ 15)
+    (hrad : Paths.radix z.val = N)
+    (hpoly : ∀ c m h : ℕ, c ≤ 33 → m ≤ 14 → ∀ D,
+      poly f c m D / (2^800)^h % (2^800) = inclusive (alphabet z) S f c m h D)
+    (hchk : segment (cell poly N b.H b.M f b.T) 0 (b.C * b.M) = true) :
+    b.Valid z S f :=
+  ⟨hm, hd, fun c h m i hc hh hm' hi' =>
+    cell_bound z S f poly N b.H b.M b.C b.T hrad hpoly hchk c h m i hc hh hm' (by omega) hi'⟩
 
-theorem radix2 : ∀ z : Fin 11, representative z = 2 → Paths.radix z.val = 1445 := by
-  decide +kernel
-
-theorem radix3 : ∀ z : Fin 11, representative z = 8 → Paths.radix z.val = 2025 := by
-  decide +kernel
-
-theorem box0_valid (z : Fin 11) (hz : representative z = 0) :
-    box0.Valid z (bookSupport 0) none := by
-  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  intro c h m i hc hh hm hi'
-  have ml : m < 1 := hm
-  exact cell_bound z (bookSupport 0) none poly0 255 19 1 34 t0
-    (radix0 z hz) (poly0_eq z hz none) checked0 c h m i hc hh hm (by omega) hi'
-
-theorem box1_valid (z : Fin 11) (hz : representative z = 1) :
-    box1.Valid z (bookSupport 1) none := by
-  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  intro c h m i hc hh hm hi'
-  have ml : m < 15 := hm
-  exact cell_bound z (bookSupport 1) none poly1 255 13 15 19 t1
-    (radix1 z hz) (poly1_eq z hz none) checked1 c h m i hc hh hm (by omega) hi'
-
-theorem box2_valid (z : Fin 11) (hz : representative z = 1) :
-    box2.Valid z (bookSupport 1) (some 2) := by
-  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  intro c h m i hc hh hm hi'
-  have ml : m < 14 := hm
-  exact cell_bound z (bookSupport 1) (some 2) poly1 255 13 14 19 t2
-    (radix1 z hz) (poly1_eq z hz (some 2)) checked2 c h m i hc hh hm (by omega) hi'
-
-theorem box3_valid (z : Fin 11) (hz : representative z = 1) :
-    box3.Valid z (bookSupport 1) (some 3) := by
-  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  intro c h m i hc hh hm hi'
-  have ml : m < 14 := hm
-  exact cell_bound z (bookSupport 1) (some 3) poly1 255 13 14 19 t3
-    (radix1 z hz) (poly1_eq z hz (some 3)) checked3 c h m i hc hh hm (by omega) hi'
-
-theorem box4_valid (z : Fin 11) (hz : representative z = 2) :
-    box4.Valid z (bookSupport 2) none := by
-  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  intro c h m i hc hh hm hi'
-  have ml : m < 15 := hm
-  exact cell_bound z (bookSupport 2) none poly2 1445 13 15 13 t4
-    (radix2 z hz) (poly2_eq z hz none) checked4 c h m i hc hh hm (by omega) hi'
-
-theorem box5_valid (z : Fin 11) (hz : representative z = 2) :
-    box5.Valid z (bookSupport 2) (some 0) := by
-  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  intro c h m i hc hh hm hi'
-  have ml : m < 14 := hm
-  exact cell_bound z (bookSupport 2) (some 0) poly2 1445 13 14 13 t5
-    (radix2 z hz) (poly2_eq z hz (some 0)) checked5 c h m i hc hh hm (by omega) hi'
-
-theorem box6_valid (z : Fin 11) (hz : representative z = 2) :
-    box6.Valid z (bookSupport 2) (some 1) := by
-  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  intro c h m i hc hh hm hi'
-  have ml : m < 14 := hm
-  exact cell_bound z (bookSupport 2) (some 1) poly2 1445 13 14 13 t6
-    (radix2 z hz) (poly2_eq z hz (some 1)) checked6 c h m i hc hh hm (by omega) hi'
-
-theorem box7_valid (z : Fin 11) (hz : representative z = 2) :
-    box7.Valid z (bookSupport 2) (some 2) := by
-  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  intro c h m i hc hh hm hi'
-  have ml : m < 14 := hm
-  exact cell_bound z (bookSupport 2) (some 2) poly2 1445 13 14 13 t7
-    (radix2 z hz) (poly2_eq z hz (some 2)) checked7 c h m i hc hh hm (by omega) hi'
-
-theorem box8_valid (z : Fin 11) (hz : representative z = 2) :
-    box8.Valid z (bookSupport 2) (some 3) := by
-  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  intro c h m i hc hh hm hi'
-  have ml : m < 14 := hm
-  exact cell_bound z (bookSupport 2) (some 3) poly2 1445 13 14 13 t8
-    (radix2 z hz) (poly2_eq z hz (some 3)) checked8 c h m i hc hh hm (by omega) hi'
-
-theorem box9_valid (z : Fin 11) (hz : representative z = 8) :
-    box9.Valid z (bookSupport 3) none := by
-  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  intro c h m i hc hh hm hi'
-  have ml : m < 15 := hm
-  exact cell_bound z (bookSupport 3) none poly3 2025 13 15 13 t9
-    (radix3 z hz) (poly3_eq z hz none) checked9 c h m i hc hh hm (by omega) hi'
-
-theorem box10_valid (z : Fin 11) (hz : representative z = 8) :
-    box10.Valid z (bookSupport 3) (some 0) := by
-  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  intro c h m i hc hh hm hi'
-  have ml : m < 14 := hm
-  exact cell_bound z (bookSupport 3) (some 0) poly3 2025 13 14 13 t10
-    (radix3 z hz) (poly3_eq z hz (some 0)) checked10 c h m i hc hh hm (by omega) hi'
-
-theorem box11_valid (z : Fin 11) (hz : representative z = 8) :
-    box11.Valid z (bookSupport 3) (some 1) := by
-  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  intro c h m i hc hh hm hi'
-  have ml : m < 14 := hm
-  exact cell_bound z (bookSupport 3) (some 1) poly3 2025 13 14 13 t11
-    (radix3 z hz) (poly3_eq z hz (some 1)) checked11 c h m i hc hh hm (by omega) hi'
-
-theorem box12_valid (z : Fin 11) (hz : representative z = 8) :
-    box12.Valid z (bookSupport 3) (some 2) := by
-  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  intro c h m i hc hh hm hi'
-  have ml : m < 14 := hm
-  exact cell_bound z (bookSupport 3) (some 2) poly3 2025 13 14 13 t12
-    (radix3 z hz) (poly3_eq z hz (some 2)) checked12 c h m i hc hh hm (by omega) hi'
-
-theorem box13_valid (z : Fin 11) (hz : representative z = 8) :
-    box13.Valid z (bookSupport 3) (some 3) := by
-  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  intro c h m i hc hh hm hi'
-  have ml : m < 14 := hm
-  exact cell_bound z (bookSupport 3) (some 3) poly3 2025 13 14 13 t13
-    (radix3 z hz) (poly3_eq z hz (some 3)) checked13 c h m i hc hh hm (by omega) hi'
+theorem box0_valid (z : Fin 11) (hz : representative z = 0) : box0.Valid z (bookSupport 0) none :=
+  box_valid_of box0 z _ none poly0 255 (by decide +kernel) (by decide +kernel) (by decide) (radix0 z hz) (poly0_eq z hz none) checked0
+theorem box1_valid (z : Fin 11) (hz : representative z = 1) : box1.Valid z (bookSupport 1) none :=
+  box_valid_of box1 z _ none poly1 255 (by decide +kernel) (by decide +kernel) (by decide) (radix1 z hz) (poly1_eq z hz none) checked1
+theorem box2_valid (z : Fin 11) (hz : representative z = 1) : box2.Valid z (bookSupport 1) (some 2) :=
+  box_valid_of box2 z _ (some 2) poly1 255 (by decide +kernel) (by decide +kernel) (by decide) (radix1 z hz) (poly1_eq z hz (some 2)) checked2
+theorem box3_valid (z : Fin 11) (hz : representative z = 1) : box3.Valid z (bookSupport 1) (some 3) :=
+  box_valid_of box3 z _ (some 3) poly1 255 (by decide +kernel) (by decide +kernel) (by decide) (radix1 z hz) (poly1_eq z hz (some 3)) checked3
+theorem box4_valid (z : Fin 11) (hz : representative z = 2) : box4.Valid z (bookSupport 2) none :=
+  box_valid_of box4 z _ none poly2 1445 (by decide +kernel) (by decide +kernel) (by decide) (radix2 z hz) (poly2_eq z hz none) checked4
+theorem box5_valid (z : Fin 11) (hz : representative z = 2) : box5.Valid z (bookSupport 2) (some 0) :=
+  box_valid_of box5 z _ (some 0) poly2 1445 (by decide +kernel) (by decide +kernel) (by decide) (radix2 z hz) (poly2_eq z hz (some 0)) checked5
+theorem box6_valid (z : Fin 11) (hz : representative z = 2) : box6.Valid z (bookSupport 2) (some 1) :=
+  box_valid_of box6 z _ (some 1) poly2 1445 (by decide +kernel) (by decide +kernel) (by decide) (radix2 z hz) (poly2_eq z hz (some 1)) checked6
+theorem box7_valid (z : Fin 11) (hz : representative z = 2) : box7.Valid z (bookSupport 2) (some 2) :=
+  box_valid_of box7 z _ (some 2) poly2 1445 (by decide +kernel) (by decide +kernel) (by decide) (radix2 z hz) (poly2_eq z hz (some 2)) checked7
+theorem box8_valid (z : Fin 11) (hz : representative z = 2) : box8.Valid z (bookSupport 2) (some 3) :=
+  box_valid_of box8 z _ (some 3) poly2 1445 (by decide +kernel) (by decide +kernel) (by decide) (radix2 z hz) (poly2_eq z hz (some 3)) checked8
+theorem box9_valid (z : Fin 11) (hz : representative z = 8) : box9.Valid z (bookSupport 3) none :=
+  box_valid_of box9 z _ none poly3 2025 (by decide +kernel) (by decide +kernel) (by decide) (radix3 z hz) (poly3_eq z hz none) checked9
+theorem box10_valid (z : Fin 11) (hz : representative z = 8) : box10.Valid z (bookSupport 3) (some 0) :=
+  box_valid_of box10 z _ (some 0) poly3 2025 (by decide +kernel) (by decide +kernel) (by decide) (radix3 z hz) (poly3_eq z hz (some 0)) checked10
+theorem box11_valid (z : Fin 11) (hz : representative z = 8) : box11.Valid z (bookSupport 3) (some 1) :=
+  box_valid_of box11 z _ (some 1) poly3 2025 (by decide +kernel) (by decide +kernel) (by decide) (radix3 z hz) (poly3_eq z hz (some 1)) checked11
+theorem box12_valid (z : Fin 11) (hz : representative z = 8) : box12.Valid z (bookSupport 3) (some 2) :=
+  box_valid_of box12 z _ (some 2) poly3 2025 (by decide +kernel) (by decide +kernel) (by decide) (radix3 z hz) (poly3_eq z hz (some 2)) checked12
+theorem box13_valid (z : Fin 11) (hz : representative z = 8) : box13.Valid z (bookSupport 3) (some 3) :=
+  box_valid_of box13 z _ (some 3) poly3 2025 (by decide +kernel) (by decide +kernel) (by decide) (radix3 z hz) (poly3_eq z hz (some 3)) checked13
 
 theorem digit1280_eq (x i : ℕ) :
     digit1280 x i = x / (2^1280)^i % (2^1280) := by
@@ -3152,139 +2314,52 @@ theorem hasSlot : ∀ z : Fin 11, ∀ i : Fin 4,
 theorem supportedBook (z : Fin 11) (f : Option (Fin 4))
     (ok : ∀ a, f = some a → a ∈ Tariff.support 1 z) :
     (selectBox z f).Valid z (Tariff.support 1 z) f := by
-  fin_cases z
-  · have hz : representative 0 = 0 := by decide +kernel
+  by_cases h0 : z.val = 0
+  · have hz0 : z = 0 := Fin.ext h0; subst hz0
+    have hz : representative 0 = 0 := by decide +kernel
     have hs : Tariff.support 1 0 = bookSupport 0 := by decide +kernel
-    change (selectBox 0 f).Valid 0 (Tariff.support 1 0) f
-    rw [hs]
+    change (selectBox 0 f).Valid 0 (Tariff.support 1 0) f; rw [hs]
     cases f with
     | none => exact box0_valid _ hz
     | some i =>
-      fin_cases i
-      · exact False.elim ((show (0 : Fin 4) ∉ Tariff.support 1 0 by decide +kernel) (ok _ rfl))
-      · exact False.elim ((show (1 : Fin 4) ∉ Tariff.support 1 0 by decide +kernel) (ok _ rfl))
-      · exact False.elim ((show (2 : Fin 4) ∉ Tariff.support 1 0 by decide +kernel) (ok _ rfl))
-      · exact False.elim ((show (3 : Fin 4) ∉ Tariff.support 1 0 by decide +kernel) (ok _ rfl))
-  · have hz : representative 1 = 1 := by decide +kernel
-    have hs : Tariff.support 1 1 = bookSupport 1 := by decide +kernel
-    change (selectBox 1 f).Valid 1 (Tariff.support 1 1) f
-    rw [hs]
-    cases f with
-    | none => exact box1_valid _ hz
-    | some i =>
-      fin_cases i
-      · exact False.elim ((show (0 : Fin 4) ∉ Tariff.support 1 1 by decide +kernel) (ok _ rfl))
-      · exact False.elim ((show (1 : Fin 4) ∉ Tariff.support 1 1 by decide +kernel) (ok _ rfl))
-      · exact box2_valid _ hz
-      · exact box3_valid _ hz
-  · have hz : representative 2 = 2 := by decide +kernel
-    have hs : Tariff.support 1 2 = bookSupport 2 := by decide +kernel
-    change (selectBox 2 f).Valid 2 (Tariff.support 1 2) f
-    rw [hs]
-    cases f with
-    | none => exact box4_valid _ hz
-    | some i =>
-      fin_cases i
-      · exact box5_valid _ hz
-      · exact box6_valid _ hz
-      · exact box7_valid _ hz
-      · exact box8_valid _ hz
-  · have hz : representative 3 = 2 := by decide +kernel
-    have hs : Tariff.support 1 3 = bookSupport 2 := by decide +kernel
-    change (selectBox 3 f).Valid 3 (Tariff.support 1 3) f
-    rw [hs]
-    cases f with
-    | none => exact box4_valid _ hz
-    | some i =>
-      fin_cases i
-      · exact box5_valid _ hz
-      · exact box6_valid _ hz
-      · exact box7_valid _ hz
-      · exact box8_valid _ hz
-  · have hz : representative 4 = 2 := by decide +kernel
-    have hs : Tariff.support 1 4 = bookSupport 2 := by decide +kernel
-    change (selectBox 4 f).Valid 4 (Tariff.support 1 4) f
-    rw [hs]
-    cases f with
-    | none => exact box4_valid _ hz
-    | some i =>
-      fin_cases i
-      · exact box5_valid _ hz
-      · exact box6_valid _ hz
-      · exact box7_valid _ hz
-      · exact box8_valid _ hz
-  · have hz : representative 5 = 2 := by decide +kernel
-    have hs : Tariff.support 1 5 = bookSupport 2 := by decide +kernel
-    change (selectBox 5 f).Valid 5 (Tariff.support 1 5) f
-    rw [hs]
-    cases f with
-    | none => exact box4_valid _ hz
-    | some i =>
-      fin_cases i
-      · exact box5_valid _ hz
-      · exact box6_valid _ hz
-      · exact box7_valid _ hz
-      · exact box8_valid _ hz
-  · have hz : representative 6 = 2 := by decide +kernel
-    have hs : Tariff.support 1 6 = bookSupport 2 := by decide +kernel
-    change (selectBox 6 f).Valid 6 (Tariff.support 1 6) f
-    rw [hs]
-    cases f with
-    | none => exact box4_valid _ hz
-    | some i =>
-      fin_cases i
-      · exact box5_valid _ hz
-      · exact box6_valid _ hz
-      · exact box7_valid _ hz
-      · exact box8_valid _ hz
-  · have hz : representative 7 = 2 := by decide +kernel
-    have hs : Tariff.support 1 7 = bookSupport 2 := by decide +kernel
-    change (selectBox 7 f).Valid 7 (Tariff.support 1 7) f
-    rw [hs]
-    cases f with
-    | none => exact box4_valid _ hz
-    | some i =>
-      fin_cases i
-      · exact box5_valid _ hz
-      · exact box6_valid _ hz
-      · exact box7_valid _ hz
-      · exact box8_valid _ hz
-  · have hz : representative 8 = 8 := by decide +kernel
-    have hs : Tariff.support 1 8 = bookSupport 3 := by decide +kernel
-    change (selectBox 8 f).Valid 8 (Tariff.support 1 8) f
-    rw [hs]
-    cases f with
-    | none => exact box9_valid _ hz
-    | some i =>
-      fin_cases i
-      · exact box10_valid _ hz
-      · exact box11_valid _ hz
-      · exact box12_valid _ hz
-      · exact box13_valid _ hz
-  · have hz : representative 9 = 8 := by decide +kernel
-    have hs : Tariff.support 1 9 = bookSupport 3 := by decide +kernel
-    change (selectBox 9 f).Valid 9 (Tariff.support 1 9) f
-    rw [hs]
-    cases f with
-    | none => exact box9_valid _ hz
-    | some i =>
-      fin_cases i
-      · exact box10_valid _ hz
-      · exact box11_valid _ hz
-      · exact box12_valid _ hz
-      · exact box13_valid _ hz
-  · have hz : representative 10 = 8 := by decide +kernel
-    have hs : Tariff.support 1 10 = bookSupport 3 := by decide +kernel
-    change (selectBox 10 f).Valid 10 (Tariff.support 1 10) f
-    rw [hs]
-    cases f with
-    | none => exact box9_valid _ hz
-    | some i =>
-      fin_cases i
-      · exact box10_valid _ hz
-      · exact box11_valid _ hz
-      · exact box12_valid _ hz
-      · exact box13_valid _ hz
+        exact False.elim ((by decide +kernel : ∀ a : Fin 4, a ∉ Tariff.support 1 0) i (ok i rfl))
+  · by_cases h1 : z.val = 1
+    · have hz1 : z = 1 := Fin.ext h1; subst hz1
+      have hz : representative 1 = 1 := by decide +kernel
+      have hs : Tariff.support 1 1 = bookSupport 1 := by decide +kernel
+      change (selectBox 1 f).Valid 1 (Tariff.support 1 1) f; rw [hs]
+      cases f with
+      | none => exact box1_valid _ hz
+      | some i => fin_cases i
+        · exact False.elim ((show (0 : Fin 4) ∉ Tariff.support 1 1 by decide +kernel) (ok _ rfl))
+        · exact False.elim ((show (1 : Fin 4) ∉ Tariff.support 1 1 by decide +kernel) (ok _ rfl))
+        · exact box2_valid _ hz
+        · exact box3_valid _ hz
+    · by_cases h8 : z.val < 8
+      · have hz : representative z = 2 :=
+          (by decide +kernel : ∀ z : Fin 11, z.val ≠ 0 → z.val ≠ 1 → z.val < 8 → representative z = 2) z h0 h1 h8
+        have hs : Tariff.support 1 z = bookSupport 2 :=
+          (by decide +kernel : ∀ z : Fin 11, z.val ≠ 0 → z.val ≠ 1 → z.val < 8 → Tariff.support 1 z = bookSupport 2) z h0 h1 h8
+        rw [hs, selectBox, if_neg h0, if_neg h1, if_pos h8]
+        cases f with
+        | none => exact box4_valid z hz
+        | some i => fin_cases i
+          · exact box5_valid z hz
+          · exact box6_valid z hz
+          · exact box7_valid z hz
+          · exact box8_valid z hz
+      · have hz : representative z = 8 :=
+          (by decide +kernel : ∀ z : Fin 11, ¬ z.val < 8 → representative z = 8) z h8
+        have hs : Tariff.support 1 z = bookSupport 3 :=
+          (by decide +kernel : ∀ z : Fin 11, ¬ z.val < 8 → Tariff.support 1 z = bookSupport 3) z h8
+        rw [hs, selectBox, if_neg h0, if_neg h1, if_neg h8]
+        cases f with
+        | none => exact box9_valid z hz
+        | some i => fin_cases i
+          · exact box10_valid z hz
+          · exact box11_valid z hz
+          · exact box12_valid z hz
+          · exact box13_valid z hz
 
 abbrev StatePrice := Bool → FirstState → ℚ
 

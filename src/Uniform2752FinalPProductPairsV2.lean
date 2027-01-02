@@ -6,31 +6,6 @@ import Uniform2752GuardFeeFlat
 import Uniform2752QuietKindPred
 import Uniform2752QuietHistoryRow
 
-/-!
-Statement and proofs; built by the lead before landing.
-
-Statement first. Terminal `(history, quiet)` witness construction, late-pair prefix domination,
-block-3 multiple-group counting, dyadic `χ(τ)` quota splitting, quiet-discount accounting, and
-terminal `CstPhysV2` comparison for complete 11-block plain-run records (sections 2–4 of the
-Product late-pair analysis):
-* `analyticQuotaU`, `checkQuotaRow`, `checkQuotaTable`, and `quotaList_sum_eq_analyticQuota`:
-  computable dyadic quota weights at shifts `0..3` and exact equality against cell `quota` tables;
-* `recSet`, `recOrdStatus`, `recStatus`, `recSlotPrice`, `recTotalPrice`, `recordWitness`, and
-  `recordWitness_valid`:
-  single admissible `(history, quiet)` terminal `WitnessV2 k q 11` for each nonempty 11-block
-  plain-run record `R`, independent of guard tests, columns, rank words, and pairs;
-* `pairs_record_bound`: equation (2) bounding `E[1_R 1_{paired prefixes agree} F(sites)]` by
-  `W · d^c · η^b · L_R(F)` for every `FlatFn` test `F` and `b` disjoint pairs with late second
-  coordinates;
-* `seenAtThree`, `earlyPlusRoot_le_seenAtThree`, `sortedMatchings`, and `record_tail_bound`:
-  `k₀ + e_early ≤ s₃`, `τ ≤ min(⌊q/2⌋, F + D)`, and the `(q - 2)_{2b} η^b / (2^b b!)` matching
-  union bound `T_b`;
-* `record_quota_fee_le`, `quiet_discount_le_activations`, and `witness_guard_le_cstPhysV2`:
-  equation (3) with dyadic `χ` splitting into `analyticQuotaU`, `d^c ≤ d^(q - k₀) ∏ ρ^(m_b)`,
-  and terminal `2^40 L_R(Moment.fee (laneTheta q s.k r) ·) ≤ CstPhysV2 k q Oe 11 s r`.
-Namespace `Uniform2754.ChainDetailed.Product`.
-Status of pieces: all declarations in this module are status (a) (zero open inputs).
--/
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 4000000
@@ -715,27 +690,28 @@ theorem recordWitness_support (k : Fin 3) {q : ℕ} (z : Reentry.Core k)
   exact ⟨fun ⟨h1, _⟩ h => h1 h (hisSingle h),
     fun hall => ⟨fun h _ => hall h, fun m hm => (Finset.notMem_empty m hm).elim⟩⟩
 
-private theorem minSparseMass_singleton (k : Fin 3) (x₀ : Reentry.Core k) (d : ℕ) :
-    minSparseMass (Reentry.routeOf k) Reentry.blank {x₀} d = (2 : ℚ≥0) ^ (44 - d) := by
+private theorem minSparseMass_eq_pow (k : Fin 3) (S : Finset (Reentry.Core k))
+    (hne : S.Nonempty) (d : ℕ)
+    (h1 : ∀ T ∈ sparseSets (Reentry.routeOf k) Reentry.blank S d, T.card ≤ 1) :
+    minSparseMass (Reentry.routeOf k) Reentry.blank S d = (2 : ℚ≥0) ^ (44 - d) := by
+  unfold minSparseMass
   apply le_antisymm
-  · unfold minSparseMass
-    refine Finset.sup_le fun T hT => ?_
-    have hsub : T ⊆ {x₀} := (mem_sparseSets _ _ _ _ T).mp hT |>.1
-    have hc : (T.card : ℚ≥0) ≤ 1 := by
-      exact_mod_cast (Finset.card_le_card hsub).trans (by simp)
-    calc (T.card : ℚ≥0) * (2 : ℚ≥0) ^ (44 - d)
-        ≤ 1 * (2 : ℚ≥0) ^ (44 - d) := mul_le_mul_of_nonneg_right hc (by positivity)
-      _ = (2 : ℚ≥0) ^ (44 - d) := one_mul _
-  · have hmem : ({x₀} : Finset (Reentry.Core k)) ∈
-        sparseSets (Reentry.routeOf k) Reentry.blank {x₀} d := by
+  · refine Finset.sup_le fun T hT => ?_
+    have hc : (T.card : ℚ≥0) ≤ 1 := by exact_mod_cast h1 T hT
+    exact (mul_le_mul_of_nonneg_right hc (by positivity)).trans_eq (one_mul _)
+  · obtain ⟨y₀, hy₀⟩ := hne
+    have hmem : ({y₀} : Finset (Reentry.Core k)) ∈
+        sparseSets (Reentry.routeOf k) Reentry.blank S d := by
       rw [mem_sparseSets]
-      refine ⟨Finset.Subset.refl _, fun x hx y hy => ⟨rfl, fun i _ _ => ?_⟩⟩
+      refine ⟨Finset.singleton_subset_iff.mpr hy₀, fun x hx y hy => ⟨rfl, fun _ _ _ => ?_⟩⟩
       rw [Finset.mem_singleton.mp hx, Finset.mem_singleton.mp hy]
-    have hle := Finset.le_sup
+    simpa using Finset.le_sup
       (f := fun T : Finset (Reentry.Core k) => (T.card : ℚ≥0) * (2 : ℚ≥0) ^ (44 - d)) hmem
-    calc (2 : ℚ≥0) ^ (44 - d)
-        = (({x₀} : Finset (Reentry.Core k)).card : ℚ≥0) * (2 : ℚ≥0) ^ (44 - d) := by simp
-      _ ≤ _ := hle
+
+private theorem minSparseMass_singleton (k : Fin 3) (x₀ : Reentry.Core k) (d : ℕ) :
+    minSparseMass (Reentry.routeOf k) Reentry.blank {x₀} d = (2 : ℚ≥0) ^ (44 - d) :=
+  minSparseMass_eq_pow k {x₀} (Finset.singleton_nonempty x₀) d fun T hT =>
+    (Finset.card_le_card ((mem_sparseSets _ _ _ _ T).mp hT).1).trans (by simp)
 
 private theorem activeRepSet_props (k : Fin 3) {q : ℕ} (z : Reentry.Core k)
     (K : Finset (Fin q)) (R : Fin 11 → Fin q → Reentry.Run) {h : Fin q}
@@ -828,40 +804,17 @@ private theorem activeRepSet_props (k : Fin 3) {q : ℕ} (z : Reentry.Core k)
         (2 : ℚ≥0) ^ (44 - r_rel) := by
       unfold minHistoryMass Reentry.Paired.prepaid
       simp only [ite_true, Nat.cast_one, one_mul]
-      change minSparseMass (Reentry.routeOf k) Reentry.blank (U.image rep) r_rel =
-        (2 : ℚ≥0) ^ (44 - r_rel)
-      apply le_antisymm
-      · unfold minSparseMass
-        refine Finset.sup_le fun T hT => ?_
-        obtain ⟨hT_sub, hT_cond⟩ := (mem_sparseSets _ _ _ _ T).mp hT
-        have hT1 : T.card ≤ 1 := by
-          refine Finset.card_le_one.mpr fun y₁ hy₁ y₂ hy₂ => ?_
-          obtain ⟨u₁, hu₁, rfl⟩ := Finset.mem_image.mp (hT_sub hy₁)
-          obtain ⟨u₂, hu₂, rfl⟩ := Finset.mem_image.mp (hT_sub hy₂)
-          have hsfx_eq : sfx (rep u₁) = sfx (rep u₂) := by
-            funext j
-            unfold sfx Reentry.read
-            exact (hT_cond (rep u₁) hy₁ (rep u₂) hy₂).2 (r_rel + j.val)
-              (Nat.le_add_right _ _) (by have := j.isLt; omega)
-          have hu_eq : u₁ = u₂ := by
-            rw [← (hrep_spec u₁ hu₁).2, ← (hrep_spec u₂ hu₂).2, hsfx_eq]
-          rw [hu_eq]
-        have hc : (T.card : ℚ≥0) ≤ 1 := by exact_mod_cast hT1
-        calc (T.card : ℚ≥0) * (2 : ℚ≥0) ^ (44 - r_rel)
-            ≤ 1 * (2 : ℚ≥0) ^ (44 - r_rel) := mul_le_mul_of_nonneg_right hc (by positivity)
-          _ = (2 : ℚ≥0) ^ (44 - r_rel) := one_mul _
-      · obtain ⟨y₀, hy₀⟩ := hrep_ne
-        have hmem : ({y₀} : Finset (Reentry.Core k)) ∈
-            sparseSets (Reentry.routeOf k) Reentry.blank (U.image rep) r_rel := by
-          rw [mem_sparseSets]
-          refine ⟨Finset.singleton_subset_iff.mpr hy₀, fun x hx y hy => ⟨rfl, fun _ _ _ => ?_⟩⟩
-          rw [Finset.mem_singleton.mp hx, Finset.mem_singleton.mp hy]
-        have hle := Finset.le_sup
-          (f := fun T : Finset (Reentry.Core k) =>
-            (T.card : ℚ≥0) * (2 : ℚ≥0) ^ (44 - r_rel)) hmem
-        calc (2 : ℚ≥0) ^ (44 - r_rel)
-            = (({y₀} : Finset (Reentry.Core k)).card : ℚ≥0) * (2 : ℚ≥0) ^ (44 - r_rel) := by simp
-          _ ≤ _ := hle
+      refine minSparseMass_eq_pow k (U.image rep) hrep_ne r_rel fun T hT => ?_
+      obtain ⟨hT_sub, hT_cond⟩ := (mem_sparseSets _ _ _ _ T).mp hT
+      refine Finset.card_le_one.mpr fun y₁ hy₁ y₂ hy₂ => ?_
+      obtain ⟨u₁, hu₁, rfl⟩ := Finset.mem_image.mp (hT_sub hy₁)
+      obtain ⟨u₂, hu₂, rfl⟩ := Finset.mem_image.mp (hT_sub hy₂)
+      have hsfx_eq : sfx (rep u₁) = sfx (rep u₂) := by
+        funext j
+        unfold sfx Reentry.read
+        exact (hT_cond (rep u₁) hy₁ (rep u₂) hy₂).2 (r_rel + j.val)
+          (Nat.le_add_right _ _) (by have := j.isLt; omega)
+      rw [show u₁ = u₂ by rw [← (hrep_spec u₁ hu₁).2, ← (hrep_spec u₂ hu₂).2, hsfx_eq]]
     refine ⟨by simp, ?_, ?_, ?_, ?_⟩
     · rw [hrep_eq]; exact hrep_ne
     · rw [hrep_eq, hmin_mass]; push_cast; positivity
@@ -1028,6 +981,21 @@ private theorem inv_prod_slotRepDen_eq (k : Fin 3) {q : ℕ} (z : Reentry.Core k
     try ring
   · rw [if_neg hq, if_neg hq, if_neg hq]
 
+private theorem quietSlot_factor_cancel (k : Fin 3) {q : ℕ} (z : Reentry.Core k)
+    (K : Finset (Fin q)) (R : Fin 11 → Fin q → Reentry.Run) {h : Fin q}
+    (hq : isQuietSlot K R h) :
+    slotNumFactor k K R h * (1 / slotRepDen k z K R h) = 1 := by
+  unfold slotNumFactor slotRepDen Reentry.rootMass
+  rw [if_neg hq.1, if_pos hq, if_pos hq,
+    recSlotPrice_eq_one_of_dark k K R h 11 (fun b _ => hq.2 b), mul_one]
+  have hw : 0 < Event.width k - 1 :=
+    (by decide +kernel : ∀ k' : Fin 3, 0 < Event.width k' - 1) k
+  have hden_pos : (0 : ℚ) < ((39 : ℚ) / 40) *
+      (((Event.width k - 1 : ℕ) : ℚ) * (2 : ℚ) ^ 44) :=
+    mul_pos (by norm_num) (mul_pos (Nat.cast_pos.mpr hw) (by positivity))
+  rw [mul_comm (((Event.width k - 1 : ℕ) : ℚ) * (2 : ℚ) ^ 44) ((39 : ℚ) / 40)]
+  exact mul_one_div_cancel hden_pos.ne'
+
 private theorem slot_unrestricted_le (k : Fin 3) {q : ℕ} (z : Reentry.Core k)
     (K : Finset (Fin q)) (R : Fin 11 → Fin q → Reentry.Run)
     (hne : ∀ h : Fin q, (recSet k z K R 11 h).Nonempty) (h : Fin q)
@@ -1035,26 +1003,11 @@ private theorem slot_unrestricted_le (k : Fin 3) {q : ℕ} (z : Reentry.Core k)
     (∑ x ∈ recSet k z K R 11 h, G ((Reentry.routeOf k x).site 44)) ≤
       (slotNumFactor k K R h * (1 / slotRepDen k z K R h)) *
         ∑ y ∈ recordSlotSet k z K R h, G ((Reentry.routeOf k y).site 44) := by
-  unfold slotNumFactor slotRepDen recordSlotSet
   by_cases hq : isQuietSlot K R h
-  · rw [if_pos hq, if_pos hq, if_pos hq, recSet_eleven_eq_fullQuietSet k z K R hq]
-    have hrm : Reentry.rootMass (Event.width k) K h =
-        ((Event.width k - 1 : ℕ) : ℚ) * (2 : ℚ) ^ 44 := by
-      unfold Reentry.rootMass; exact if_neg hq.1
-    have hpr1 : recSlotPrice k K R h 11 = 1 :=
-      recSlotPrice_eq_one_of_dark k K R h 11 (fun b _ => hq.2 b)
-    rw [hrm, hpr1, mul_one]
-    have hden_pos : (0 : ℚ) < ((39 : ℚ) / 40) *
-        (((Event.width k - 1 : ℕ) : ℚ) * (2 : ℚ) ^ 44) := by
-      have hw : 0 < Event.width k - 1 :=
-        (by decide +kernel : ∀ k' : Fin 3, 0 < Event.width k' - 1) k
-      exact mul_pos (by norm_num) (mul_pos (Nat.cast_pos.mpr hw) (by positivity))
-    have hone : (((Event.width k - 1 : ℕ) : ℚ) * (2 : ℚ) ^ 44 * ((39 : ℚ) / 40)) *
-        (1 / (((39 : ℚ) / 40) * (((Event.width k - 1 : ℕ) : ℚ) * (2 : ℚ) ^ 44))) = 1 := by
-      rw [mul_comm (((Event.width k - 1 : ℕ) : ℚ) * (2 : ℚ) ^ 44) ((39 : ℚ) / 40),
-        mul_one_div_cancel hden_pos.ne']
-    rw [hone, one_mul]
-  · rw [if_neg hq, if_neg hq, if_neg hq, mul_one]
+  · rw [quietSlot_factor_cancel k z K R hq, one_mul, recordSlotSet, if_pos hq,
+      recSet_eleven_eq_fullQuietSet k z K R hq]
+  · unfold slotNumFactor slotRepDen recordSlotSet
+    rw [if_neg hq, if_neg hq, if_neg hq, mul_one]
     obtain ⟨_, _, _, _, hdom⟩ := activeRepSet_props k z K R hq (hne h)
     have hH := recSet_history k z K R h 11 le_rfl (hne h)
     have hd := hdom (recSet k z K R 11 h)
@@ -1076,27 +1029,12 @@ private theorem slot_pinned_late_le (k : Fin 3) {q : ℕ} (z : Reentry.Core k)
         G ((Reentry.routeOf k x).site 44)) ≤
       (slotNumFactor k K R h * (1 / slotRepDen k z K R h) * pairEtaOf k) *
         ∑ y ∈ recordSlotSet k z K R h, G ((Reentry.routeOf k y).site 44) := by
-  unfold slotNumFactor slotRepDen recordSlotSet
   by_cases hq : isQuietSlot K R h
-  · rw [if_pos hq, if_pos hq, if_pos hq, recSet_eleven_eq_fullQuietSet k z K R hq]
-    have hrm : Reentry.rootMass (Event.width k) K h =
-        ((Event.width k - 1 : ℕ) : ℚ) * (2 : ℚ) ^ 44 := by
-      unfold Reentry.rootMass; exact if_neg hq.1
-    have hpr1 : recSlotPrice k K R h 11 = 1 :=
-      recSlotPrice_eq_one_of_dark k K R h 11 (fun b _ => hq.2 b)
-    rw [hrm, hpr1, mul_one]
-    have hden_pos : (0 : ℚ) < ((39 : ℚ) / 40) *
-        (((Event.width k - 1 : ℕ) : ℚ) * (2 : ℚ) ^ 44) := by
-      have hw : 0 < Event.width k - 1 :=
-        (by decide +kernel : ∀ k' : Fin 3, 0 < Event.width k' - 1) k
-      exact mul_pos (by norm_num) (mul_pos (Nat.cast_pos.mpr hw) (by positivity))
-    have hone : (((Event.width k - 1 : ℕ) : ℚ) * (2 : ℚ) ^ 44 * ((39 : ℚ) / 40)) *
-        (1 / (((39 : ℚ) / 40) * (((Event.width k - 1 : ℕ) : ℚ) * (2 : ℚ) ^ 44))) = 1 := by
-      rw [mul_comm (((Event.width k - 1 : ℕ) : ℚ) * (2 : ℚ) ^ 44) ((39 : ℚ) / 40),
-        mul_one_div_cancel hden_pos.ne']
-    rw [hone, one_mul]
+  · rw [quietSlot_factor_cancel k z K R hq, one_mul, recordSlotSet, if_pos hq,
+      recSet_eleven_eq_fullQuietSet k z K R hq]
     exact pinnedQuiet_sum_le k z p₄ G (hG_nn _) hflat hmono
-  · rw [if_neg hq, if_neg hq, if_neg hq, mul_one]
+  · unfold slotNumFactor slotRepDen recordSlotSet
+    rw [if_neg hq, if_neg hq, if_neg hq, mul_one]
     let T_pin := (recSet k z K R 11 h).filter (fun x => corePrefix4 k x = p₄)
     have hsum_nn : 0 ≤ ∑ y ∈ activeRepSet k z K R h, G ((Reentry.routeOf k y).site 44) :=
       Finset.sum_nonneg fun _ _ => hG_nn _
@@ -1706,112 +1644,66 @@ theorem tau4_le_of_record (k : Fin 3) {q : ℕ} (hq2 : 2 ≤ q) (z : Reentry.Cor
     have hno_root_multi : ∀ p : Reentry.Prefix4 k, p.1 = z.1 →
         ¬ (2 ≤ (Finset.univ.filter fun h : Fin q => corePrefix4 k (a h) = p).card) := by
       intro p hpz h2
-      have hsubK : (Finset.univ.filter fun h : Fin q => corePrefix4 k (a h) = p) ⊆ K := by
-        intro h hh
-        have hcp := (mem_filter_iff.mp hh).2
-        exact (haK h).mp ((congrArg Prod.fst hcp).trans hpz)
+      have hsubK : (Finset.univ.filter fun h : Fin q => corePrefix4 k (a h) = p) ⊆ K :=
+        fun h hh => (haK h).mp ((congrArg Prod.fst (mem_filter_iff.mp hh).2).trans hpz)
       have := h2.trans (Finset.card_le_card hsubK)
       omega
-    by_cases he : E.Nonempty
-    · let h_star := he.choose
-      have hh_star_E : h_star ∈ E := he.choose_spec
-      have hM_eq : M = Kᶜ.erase h_star := by
-        unfold M candidateOutsideSlots
-        rw [if_neg hK2, dif_pos he]
-      let E' := E.erase h_star
-      let G_early' := (Finset.univ : Finset (Reentry.Prefix4 k)).filter fun p =>
-        2 ≤ (E'.filter fun h => corePrefix4 k (a h) = p).card
-      have hsub : G_all ⊆ ({corePrefix4 k (a h_star)} ∪ G_early') ∪ G_late := by
-        intro p hp
-        have hp2 : 2 ≤ (Finset.univ.filter fun h : Fin q => corePrefix4 k (a h) = p).card := by
-          rw [← depth4Count_eq_filter_card]; exact (mem_filter_iff.mp hp).2
-        by_cases hps : p = corePrefix4 k (a h_star)
-        · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_singleton.mpr hps))
-        · have hpz : p.1 ≠ z.1 := fun hz => hno_root_multi p hz hp2
-          have hfib_M : (Finset.univ.filter fun h : Fin q => corePrefix4 k (a h) = p) =
-              (M.filter fun h : Fin q => corePrefix4 k (a h) = p) := by
-            rw [hM_eq]
-            ext h
-            simp only [mem_filter_iff, Finset.mem_univ, true_and, Finset.mem_erase,
-              Finset.mem_compl]
-            refine ⟨fun hcp => ⟨⟨fun e => hps (e ▸ hcp.symm),
-              fun hk => hpz ((congrArg Prod.fst hcp).symm.trans ((haK h).mpr hk))⟩, hcp⟩,
-              fun ⟨_, hcp⟩ => hcp⟩
-          by_cases hhas_late : ∃ h ∈ M, isLateSlot K R h ∧ corePrefix4 k (a h) = p
-          · apply Finset.mem_union_right
-            refine mem_filter_iff.mpr ⟨Finset.mem_univ p, ?_, hhas_late⟩
-            rwa [← hfib_M]
-          · apply Finset.mem_union_left
-            apply Finset.mem_union_right
-            refine mem_filter_iff.mpr ⟨Finset.mem_univ p, hp2.trans (Finset.card_le_card ?_)⟩
-            intro h hh
-            have hh' := hh
-            rw [hfib_M] at hh'
-            have hM_mem : h ∈ M := (mem_filter_iff.mp hh').1
-            have hM_er : h ∈ Kᶜ.erase h_star := by rwa [← hM_eq]
-            have hcp : corePrefix4 k (a h) = p := (mem_filter_iff.mp hh).2
-            have hne_star : h ≠ h_star := (Finset.mem_erase.mp hM_er).1
-            have hnK : h ∉ K := Finset.mem_compl.mp (Finset.mem_erase.mp hM_er).2
-            rcases houtside_tri h hnK with hE | hL
-            · exact mem_filter_iff.mpr ⟨Finset.mem_erase.mpr ⟨hne_star, hE⟩, hcp⟩
-            · exact (hhas_late ⟨h, hM_mem, hL, hcp⟩).elim
-      have hce : ({corePrefix4 k (a h_star)} ∪ G_early').card ≤ max 1 (seenAtThree K R / 2) := by
-        have h1 := card_multiGroups_in_subset k a E'
-        have hE'_card : E'.card = E.card - 1 := Finset.card_erase_of_mem hh_star_E
-        have hE_pos : 1 ≤ E.card := Finset.card_pos.mpr he
-        have harith : 1 + (E.card - 1) / 2 ≤ (K.card + E.card) / 2 := by omega
-        have hdiv : (K.card + E.card) / 2 ≤ seenAtThree K R / 2 := Nat.div_le_div_right hseen
-        calc ({corePrefix4 k (a h_star)} ∪ G_early').card
-            ≤ ({corePrefix4 k (a h_star)} : Finset _).card + G_early'.card :=
-              Finset.card_union_le _ _
-          _ ≤ 1 + E'.card / 2 := by rw [Finset.card_singleton]; exact Nat.add_le_add_left h1 1
-          _ = 1 + (E.card - 1) / 2 := by rw [hE'_card]
-          _ ≤ max 1 (seenAtThree K R / 2) := (harith.trans hdiv).trans (le_max_right 1 _)
-      exact (Finset.card_le_card hsub).trans
-        ((Finset.card_union_le _ _).trans (Nat.add_le_add_right hce _))
-    · have hE_emp : E = ∅ := Finset.not_nonempty_iff_eq_empty.mp he
-      have hc : (Kᶜ).Nonempty := by
-        rw [← Finset.card_pos, Finset.card_compl, Fintype.card_fin]; omega
-      let h_star := hc.choose
-      have hM_eq : M = Kᶜ.erase h_star := by
-        unfold M candidateOutsideSlots
-        rw [if_neg hK2, dif_neg he, dif_pos hc]
-      have hsub : G_all ⊆ {corePrefix4 k (a h_star)} ∪ G_late := by
-        intro p hp
-        have hp2 : 2 ≤ (Finset.univ.filter fun h : Fin q => corePrefix4 k (a h) = p).card := by
-          rw [← depth4Count_eq_filter_card]; exact (mem_filter_iff.mp hp).2
-        by_cases hps : p = corePrefix4 k (a h_star)
-        · exact Finset.mem_union_left _ (Finset.mem_singleton.mpr hps)
-        · have hpz : p.1 ≠ z.1 := fun hz => hno_root_multi p hz hp2
-          have hfib_M : (Finset.univ.filter fun h : Fin q => corePrefix4 k (a h) = p) =
-              (M.filter fun h : Fin q => corePrefix4 k (a h) = p) := by
-            rw [hM_eq]
-            ext h
-            simp only [mem_filter_iff, Finset.mem_univ, true_and, Finset.mem_erase,
-              Finset.mem_compl]
-            refine ⟨fun hcp => ⟨⟨fun e => hps (e ▸ hcp.symm),
-              fun hk => hpz ((congrArg Prod.fst hcp).symm.trans ((haK h).mpr hk))⟩, hcp⟩,
-              fun ⟨_, hcp⟩ => hcp⟩
-          apply Finset.mem_union_right
-          have hMfib_ne : (M.filter fun h : Fin q => corePrefix4 k (a h) = p).Nonempty := by
-            rw [← Finset.card_pos, ← hfib_M]; omega
-          obtain ⟨h₀, hh₀⟩ := hMfib_ne
-          obtain ⟨hh₀_M, hh₀_cp⟩ := mem_filter_iff.mp hh₀
-          have hh₀_er : h₀ ∈ Kᶜ.erase h_star := by rwa [← hM_eq]
-          have hh₀_nK : h₀ ∉ K := Finset.mem_compl.mp (Finset.mem_erase.mp hh₀_er).2
-          have hh₀_late : isLateSlot K R h₀ := by
-            rcases houtside_tri h₀ hh₀_nK with hE | hL
-            · rw [hE_emp] at hE; exact (Finset.notMem_empty h₀ hE).elim
-            · exact hL
-          refine mem_filter_iff.mpr ⟨Finset.mem_univ p, ?_, ⟨h₀, hh₀_M, hh₀_late, hh₀_cp⟩⟩
-          rwa [← hfib_M]
-      calc G_all.card
-          ≤ ({corePrefix4 k (a h_star)} ∪ G_late).card := Finset.card_le_card hsub
-        _ ≤ ({corePrefix4 k (a h_star)} : Finset _).card + G_late.card :=
-            Finset.card_union_le _ _
-        _ ≤ max 1 (seenAtThree K R / 2) + G_late.card := by
-            rw [Finset.card_singleton]
-            exact Nat.add_le_add_right (le_max_left 1 _) _
+    have hc : (Kᶜ).Nonempty := by
+      rw [← Finset.card_pos, Finset.card_compl, Fintype.card_fin]; omega
+    let h_star : Fin q := if he : E.Nonempty then he.choose else hc.choose
+    have hM_eq : M = Kᶜ.erase h_star := by
+      unfold M candidateOutsideSlots
+      by_cases he : E.Nonempty
+      · simp only [if_neg hK2, dif_pos he, h_star]
+      · simp only [if_neg hK2, dif_neg he, dif_pos hc, h_star]
+    let E' := E.erase h_star
+    let G_early' := (Finset.univ : Finset (Reentry.Prefix4 k)).filter fun p =>
+      2 ≤ (E'.filter fun h => corePrefix4 k (a h) = p).card
+    have hsub : G_all ⊆ ({corePrefix4 k (a h_star)} ∪ G_early') ∪ G_late := by
+      intro p hp
+      have hp2 : 2 ≤ (Finset.univ.filter fun h : Fin q => corePrefix4 k (a h) = p).card := by
+        rw [← depth4Count_eq_filter_card]; exact (mem_filter_iff.mp hp).2
+      by_cases hps : p = corePrefix4 k (a h_star)
+      · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_singleton.mpr hps))
+      · have hpz : p.1 ≠ z.1 := fun hz => hno_root_multi p hz hp2
+        have hfib_M : (Finset.univ.filter fun h : Fin q => corePrefix4 k (a h) = p) =
+            (M.filter fun h : Fin q => corePrefix4 k (a h) = p) := by
+          rw [hM_eq]
+          ext h
+          simp only [mem_filter_iff, Finset.mem_univ, true_and, Finset.mem_erase, Finset.mem_compl]
+          refine ⟨fun hcp => ⟨⟨fun e => hps (e ▸ hcp.symm),
+            fun hk => hpz ((congrArg Prod.fst hcp).symm.trans ((haK h).mpr hk))⟩, hcp⟩,
+            fun ⟨_, hcp⟩ => hcp⟩
+        by_cases hhas_late : ∃ h ∈ M, isLateSlot K R h ∧ corePrefix4 k (a h) = p
+        · exact Finset.mem_union_right _ (mem_filter_iff.mpr ⟨Finset.mem_univ p, by rwa [← hfib_M], hhas_late⟩)
+        · apply Finset.mem_union_left; apply Finset.mem_union_right
+          refine mem_filter_iff.mpr ⟨Finset.mem_univ p, hp2.trans (Finset.card_le_card ?_)⟩
+          intro h hh
+          have hh' := hh; rw [hfib_M] at hh'
+          have hM_mem : h ∈ M := (mem_filter_iff.mp hh').1
+          have hM_er : h ∈ Kᶜ.erase h_star := by rwa [← hM_eq]
+          have hcp : corePrefix4 k (a h) = p := (mem_filter_iff.mp hh).2
+          rcases houtside_tri h (Finset.mem_compl.mp (Finset.mem_erase.mp hM_er).2) with hE | hL
+          · exact mem_filter_iff.mpr ⟨Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp hM_er).1, hE⟩, hcp⟩
+          · exact (hhas_late ⟨h, hM_mem, hL, hcp⟩).elim
+    have hce : ({corePrefix4 k (a h_star)} ∪ G_early').card ≤ max 1 (seenAtThree K R / 2) := by
+      have h1 := card_multiGroups_in_subset k a E'
+      calc ({corePrefix4 k (a h_star)} ∪ G_early').card
+          ≤ ({corePrefix4 k (a h_star)} : Finset _).card + G_early'.card := Finset.card_union_le _ _
+        _ ≤ 1 + E'.card / 2 := by rw [Finset.card_singleton]; exact Nat.add_le_add_left h1 1
+        _ ≤ max 1 (seenAtThree K R / 2) := by
+            by_cases he : E.Nonempty
+            · have hh_star_E : h_star ∈ E := by simp only [h_star, dif_pos he]; exact he.choose_spec
+              have hE'_card : E'.card = E.card - 1 := Finset.card_erase_of_mem hh_star_E
+              have hE_pos : 1 ≤ E.card := Finset.card_pos.mpr he
+              have hdiv : (K.card + E.card) / 2 ≤ seenAtThree K R / 2 := Nat.div_le_div_right hseen
+              exact ((by omega : 1 + E'.card / 2 ≤ (K.card + E.card) / 2).trans hdiv).trans (le_max_right 1 _)
+            · have hE0 : E' = ∅ := by
+                rw [show E = ∅ from Finset.not_nonempty_iff_eq_empty.mp he]; exact Finset.erase_empty _
+              rw [hE0, Finset.card_empty]
+              exact le_max_left 1 _
+    exact (Finset.card_le_card hsub).trans
+      ((Finset.card_union_le _ _).trans (Nat.add_le_add_right hce _))
 
 private theorem list_map_const_sum_nat {α : Type} (c : ℕ) :
     ∀ (l : List α), (l.map fun _ => c).sum = l.length * c
@@ -2588,84 +2480,48 @@ private theorem pairTailBound_antitone (k : Fin 3) {q : ℕ} (hq28 : q ≤ 28) :
     have hden : (39 * 16 * 15 : ℚ) ≤ 39 * 16 * ((Event.width k - 1 : ℕ) : ℚ) := by linarith
     have h1 := div_le_div_of_nonneg_left (by norm_num : (0 : ℚ) ≤ 40) (by norm_num) hden
     refine h1.trans (by norm_num)
+  have hstep (b : ℕ) (hb1 : 1 ≤ b) (hb2 : b ≤ 2) :
+      (((Nat.descFactorial (q - 2) (2 * (b + 1)) : ℚ) * eta ^ (b + 1)) /
+        ((2 : ℚ) ^ (b + 1) * (Nat.factorial (b + 1) : ℚ))) ≤
+      (((Nat.descFactorial (q - 2) (2 * b) : ℚ) * eta ^ b) /
+        ((2 : ℚ) ^ b * (Nat.factorial b : ℚ))) := by
+    have hdf : Nat.descFactorial (q - 2) (2 * (b + 1)) =
+        Nat.descFactorial (q - 2) (2 * b) * ((q - 2 - 2 * b) * (q - 3 - 2 * b)) := by
+      rw [show 2 * (b + 1) = 2 * b + 1 + 1 by omega,
+        Nat.descFactorial_succ (q - 2) (2 * b + 1),
+        Nat.descFactorial_succ (q - 2) (2 * b),
+        show q - 2 - (2 * b + 1) = q - 3 - 2 * b by omega]
+      ring
+    have hprod_le : ((q - 2 - 2 * b : ℕ) : ℚ) * ((q - 3 - 2 * b : ℕ) : ℚ) ≤ 552 := by
+      have : (q - 2 - 2 * b) * (q - 3 - 2 * b) ≤ 24 * 23 := Nat.mul_le_mul (by omega) (by omega)
+      exact_mod_cast this.trans (by norm_num)
+    have hb_ge1 : (1 : ℚ) ≤ (b : ℚ) := Nat.cast_le.mpr hb1
+    have hrat : (((q - 2 - 2 * b : ℕ) : ℚ) * ((q - 3 - 2 * b : ℕ) : ℚ) * eta) /
+        (2 * ((b : ℚ) + 1)) ≤ 1 := by
+      rw [div_le_one (by linarith)]
+      have h2 := mul_le_mul hprod_le heta_le heta_nn (by norm_num)
+      linarith
+    rw [hdf, pow_succ eta b, pow_succ (2 : ℚ) b, Nat.factorial_succ]
+    push_cast
+    have hrew :
+        ((Nat.descFactorial (q - 2) (2 * b) : ℚ) *
+            (((q - 2 - 2 * b : ℕ) : ℚ) * ((q - 3 - 2 * b : ℕ) : ℚ)) * (eta ^ b * eta)) /
+          (((2 : ℚ) ^ b * 2) * (((b : ℚ) + 1) * (Nat.factorial b : ℚ))) =
+        (((Nat.descFactorial (q - 2) (2 * b) : ℚ) * eta ^ b) /
+            ((2 : ℚ) ^ b * (Nat.factorial b : ℚ))) *
+          ((((q - 2 - 2 * b : ℕ) : ℚ) * ((q - 3 - 2 * b : ℕ) : ℚ) * eta) /
+            (2 * ((b : ℚ) + 1))) := by
+      rw [div_mul_div_comm]
+      exact congrArg₂ (· / ·) (by ring) (by ring)
+    rw [hrew]
+    exact (mul_le_mul_of_nonneg_left hrat
+      (div_nonneg (mul_nonneg (Nat.cast_nonneg _) (pow_nonneg heta_nn b))
+        (mul_nonneg (by positivity) (Nat.cast_nonneg _)))).trans_eq (mul_one _)
   interval_cases i
+  · unfold pairTailBound; exact min_le_left 1 _
+  · unfold pairTailBound; exact min_le_min_left 1 (hstep 1 le_rfl (by decide))
+  · unfold pairTailBound; exact min_le_min_left 1 (hstep 2 (by decide) le_rfl)
   · unfold pairTailBound
-    try dsimp only
-    exact min_le_left 1 _
-  · unfold pairTailBound
-    try dsimp only
-    refine min_le_min_left 1 ?_
-    have hdf : Nat.descFactorial (q - 2) 4 =
-        Nat.descFactorial (q - 2) 2 * ((q - 4) * (q - 5)) := by
-      rw [show (4 : ℕ) = 2 + 1 + 1 from rfl,
-        Nat.descFactorial_succ (q - 2) (2 + 1),
-        Nat.descFactorial_succ (q - 2) 2]
-      have h1 : q - 2 - 2 = q - 4 := by omega
-      have h2 : q - 2 - (2 + 1) = q - 5 := by omega
-      rw [h1, h2]
-      try ring
-    have hprod_le : (((q - 4) * (q - 5) : ℕ) : ℚ) ≤ 552 := by
-      have : (q - 4) * (q - 5) ≤ 24 * 23 := Nat.mul_le_mul (by omega) (by omega)
-      exact_mod_cast this.trans (by norm_num)
-    rw [hdf]
-    push_cast
-    have hbase_nn : 0 ≤ (Nat.descFactorial (q - 2) 2 : ℚ) * eta :=
-      mul_nonneg (Nat.cast_nonneg _) heta_nn
-    have hrat : (((q - 4 : ℕ) : ℚ) * ((q - 5 : ℕ) : ℚ) * eta) / 4 ≤ 1 := by
-      have h1 : ((q - 4 : ℕ) : ℚ) * ((q - 5 : ℕ) : ℚ) ≤ 552 := by exact_mod_cast hprod_le
-      have h2 : ((q - 4 : ℕ) : ℚ) * ((q - 5 : ℕ) : ℚ) * eta ≤ 552 * (1 / 234) :=
-        mul_le_mul h1 heta_le heta_nn (by norm_num)
-      linarith
-    have hrew :
-        ((Nat.descFactorial (q - 2) 2 : ℚ) * (((q - 4 : ℕ) : ℚ) * ((q - 5 : ℕ) : ℚ)) *
-            eta ^ 2) / ((2 : ℚ) ^ 2 * (Nat.factorial 2 : ℚ)) =
-        (((Nat.descFactorial (q - 2) 2 : ℚ) * eta ^ 1) /
-            ((2 : ℚ) ^ 1 * (Nat.factorial 1 : ℚ))) *
-          ((((q - 4 : ℕ) : ℚ) * ((q - 5 : ℕ) : ℚ) * eta) / 4) := by
-      norm_num [Nat.factorial]
-      ring
-    rw [hrew]
-    exact (mul_le_mul_of_nonneg_left hrat
-      (div_nonneg (mul_nonneg (Nat.cast_nonneg _) (pow_nonneg heta_nn 1))
-        (by positivity))).trans_eq (mul_one _)
-  · unfold pairTailBound
-    try dsimp only
-    refine min_le_min_left 1 ?_
-    have hdf : Nat.descFactorial (q - 2) 6 =
-        Nat.descFactorial (q - 2) 4 * ((q - 6) * (q - 7)) := by
-      rw [show (6 : ℕ) = 4 + 1 + 1 from rfl,
-        Nat.descFactorial_succ (q - 2) (4 + 1),
-        Nat.descFactorial_succ (q - 2) 4]
-      have h1 : q - 2 - 4 = q - 6 := by omega
-      have h2 : q - 2 - (4 + 1) = q - 7 := by omega
-      rw [h1, h2]
-      try ring
-    have hprod_le : (((q - 6) * (q - 7) : ℕ) : ℚ) ≤ 462 := by
-      have : (q - 6) * (q - 7) ≤ 22 * 21 := Nat.mul_le_mul (by omega) (by omega)
-      exact_mod_cast this.trans (by norm_num)
-    rw [hdf]
-    push_cast
-    have hbase_nn : 0 ≤ (Nat.descFactorial (q - 2) 4 : ℚ) * eta ^ 2 :=
-      mul_nonneg (Nat.cast_nonneg _) (pow_nonneg heta_nn 2)
-    have hrat : (((q - 6 : ℕ) : ℚ) * ((q - 7 : ℕ) : ℚ) * eta) / 6 ≤ 1 := by
-      have h1 : ((q - 6 : ℕ) : ℚ) * ((q - 7 : ℕ) : ℚ) ≤ 462 := by exact_mod_cast hprod_le
-      have h2 : ((q - 6 : ℕ) : ℚ) * ((q - 7 : ℕ) : ℚ) * eta ≤ 462 * (1 / 234) :=
-        mul_le_mul h1 heta_le heta_nn (by norm_num)
-      linarith
-    have hrew :
-        ((Nat.descFactorial (q - 2) 4 : ℚ) * (((q - 6 : ℕ) : ℚ) * ((q - 7 : ℕ) : ℚ)) *
-            eta ^ 3) / ((2 : ℚ) ^ 3 * (Nat.factorial 3 : ℚ)) =
-        (((Nat.descFactorial (q - 2) 4 : ℚ) * eta ^ 2) /
-            ((2 : ℚ) ^ 2 * (Nat.factorial 2 : ℚ))) *
-          ((((q - 6 : ℕ) : ℚ) * ((q - 7 : ℕ) : ℚ) * eta) / 6) := by
-      norm_num [Nat.factorial]
-      ring
-    rw [hrew]
-    exact (mul_le_mul_of_nonneg_left hrat
-      (div_nonneg (mul_nonneg (Nat.cast_nonneg _) (pow_nonneg heta_nn 2))
-        (by positivity))).trans_eq (mul_one _)
-  · unfold pairTailBound
-    try dsimp only
     exact le_min zero_le_one (div_nonneg (mul_nonneg (Nat.cast_nonneg _) (pow_nonneg heta_nn 3))
       (by norm_num [Nat.factorial]))
 
@@ -2720,63 +2576,49 @@ private theorem chiShift_spec {χ : ℚ} (hlo : 1 ≤ χ) (hhi : χ ≤ 8) :
     · rw [if_pos h2]; norm_num; exact ⟨h2, le_of_not_ge h4⟩
     · rw [if_neg h2]; norm_num; exact ⟨hlo, le_of_not_ge h2⟩
 
+private theorem guardCompose_flat {q : ℕ} {z₀ : ℚ} (hz₀ : 0 ≤ z₀) (c : Site)
+    (φ : ℚ → ℚ) (hnn : ∀ x, 0 ≤ x → 0 ≤ φ x)
+    (hmono : ∀ {x y}, 0 ≤ x → x ≤ y → φ x ≤ φ y) :
+    Reentry.FlatFn c (fun e : Fin q → Site =>
+      (Reentry.guardLaw (Fin q)).ev fun col =>
+        φ (z₀ * PhysicalRanks.fraction c (Reentry.couple (e, col)))) :=
+  have hstep (e : Fin q → Site) (j : Fin q) (v : Site) :
+      (Reentry.guardLaw (Fin q)).ev (fun col =>
+        φ (z₀ * PhysicalRanks.fraction c (Reentry.couple (Function.update e j (c + 1), col)))) ≤
+      (Reentry.guardLaw (Fin q)).ev (fun col =>
+        φ (z₀ * PhysicalRanks.fraction c (Reentry.couple (Function.update e j v, col)))) :=
+    Reentry.ev_mono _ fun col =>
+      hmono (mul_nonneg hz₀ (PhysicalRanks.fractionPos _ _))
+        (mul_le_mul_of_nonneg_left (by
+          rw [Reentry.fraction_update, Reentry.fraction_update]
+          exact Reentry.pass_update_mono PhysicalRanks.uniform (PhysicalRanks.realize c)
+            Reentry.uniform_nonneg _ j _ (Reentry.inert_succ c (col j))) hz₀)
+  { nn := fun _ => Finset.sum_nonneg fun col _ =>
+      mul_nonneg ((Reentry.guardLaw (Fin q)).pos col)
+        (hnn _ (mul_nonneg hz₀ (PhysicalRanks.fractionPos _ _)))
+    flat := fun e j s hc hr => Finset.sum_congr rfl fun col _ => by
+      dsimp only
+      rw [Reentry.fraction_update, Reentry.fraction_update,
+        Reentry.pass_update_eq PhysicalRanks.uniform (PhysicalRanks.realize c) _ j
+          (Reentry.inert hc hr (col j)) (Reentry.inert_succ c (col j))]
+    mono := fun e j v _ => hstep e j v
+    cen := fun e j => hstep e j c }
+
 private theorem guardFeeScaled_flat {q : ℕ} {θ z₀ : ℚ} (hθ : 0 ≤ θ) (hz₀ : 0 ≤ z₀) (c : Site) :
     Reentry.FlatFn c (fun e : Fin q → Site =>
       (Reentry.guardLaw (Fin q)).ev fun col =>
-        Moment.fee θ (z₀ * PhysicalRanks.fraction c (Reentry.couple (e, col)))) where
-  nn _ := Finset.sum_nonneg fun col _ =>
-    mul_nonneg ((Reentry.guardLaw (Fin q)).pos col)
-      (fee_nonneg hθ (mul_nonneg hz₀ (PhysicalRanks.fractionPos _ _)))
-  flat e j s hc hr := by
-    refine Finset.sum_congr rfl fun col _ => ?_
-    try dsimp only
-    rw [Reentry.fraction_update, Reentry.fraction_update,
-      Reentry.pass_update_eq PhysicalRanks.uniform (PhysicalRanks.realize c) _ j
-        (Reentry.inert hc hr (col j)) (Reentry.inert_succ c (col j))]
-  mono e j v _ := by
-    refine Reentry.ev_mono _ fun col => ?_
-    refine Moment.fee_mono hθ (mul_nonneg hz₀ (PhysicalRanks.fractionPos _ _))
-      (mul_le_mul_of_nonneg_left ?_ hz₀)
-    rw [Reentry.fraction_update, Reentry.fraction_update]
-    exact Reentry.pass_update_mono PhysicalRanks.uniform (PhysicalRanks.realize c)
-      Reentry.uniform_nonneg _ j _ (Reentry.inert_succ c (col j))
-  cen e j := by
-    refine Reentry.ev_mono _ fun col => ?_
-    refine Moment.fee_mono hθ (mul_nonneg hz₀ (PhysicalRanks.fractionPos _ _))
-      (mul_le_mul_of_nonneg_left ?_ hz₀)
-    rw [Reentry.fraction_update, Reentry.fraction_update]
-    exact Reentry.pass_update_mono PhysicalRanks.uniform (PhysicalRanks.realize c)
-      Reentry.uniform_nonneg _ j _ (Reentry.inert_succ c (col j))
+        Moment.fee θ (z₀ * PhysicalRanks.fraction c (Reentry.couple (e, col)))) :=
+  guardCompose_flat hz₀ c (Moment.fee θ)
+    (fun _ => fee_nonneg hθ) (fun hx hxy => Moment.fee_mono hθ hx hxy)
 
 private theorem guardFeeDiff_flat {q : ℕ} {θ' θ z₀ : ℚ}
     (hθ' : 0 ≤ θ') (hle : θ' ≤ θ) (hz₀ : 0 ≤ z₀) (c : Site) :
     Reentry.FlatFn c (fun e : Fin q → Site =>
       (Reentry.guardLaw (Fin q)).ev fun col =>
         Moment.fee θ' (z₀ * PhysicalRanks.fraction c (Reentry.couple (e, col))) -
-          Moment.fee θ (z₀ * PhysicalRanks.fraction c (Reentry.couple (e, col)))) where
-  nn _ := Finset.sum_nonneg fun col _ =>
-    mul_nonneg ((Reentry.guardLaw (Fin q)).pos col)
-      (fee_diff_nonneg hθ' hle (mul_nonneg hz₀ (PhysicalRanks.fractionPos _ _)))
-  flat e j s hc hr := by
-    refine Finset.sum_congr rfl fun col _ => ?_
-    try dsimp only
-    rw [Reentry.fraction_update, Reentry.fraction_update,
-      Reentry.pass_update_eq PhysicalRanks.uniform (PhysicalRanks.realize c) _ j
-        (Reentry.inert hc hr (col j)) (Reentry.inert_succ c (col j))]
-  mono e j v _ := by
-    refine Reentry.ev_mono _ fun col => ?_
-    refine fee_diff_mono hθ' hle (mul_nonneg hz₀ (PhysicalRanks.fractionPos _ _))
-      (mul_le_mul_of_nonneg_left ?_ hz₀)
-    rw [Reentry.fraction_update, Reentry.fraction_update]
-    exact Reentry.pass_update_mono PhysicalRanks.uniform (PhysicalRanks.realize c)
-      Reentry.uniform_nonneg _ j _ (Reentry.inert_succ c (col j))
-  cen e j := by
-    refine Reentry.ev_mono _ fun col => ?_
-    refine fee_diff_mono hθ' hle (mul_nonneg hz₀ (PhysicalRanks.fractionPos _ _))
-      (mul_le_mul_of_nonneg_left ?_ hz₀)
-    rw [Reentry.fraction_update, Reentry.fraction_update]
-    exact Reentry.pass_update_mono PhysicalRanks.uniform (PhysicalRanks.realize c)
-      Reentry.uniform_nonneg _ j _ (Reentry.inert_succ c (col j))
+          Moment.fee θ (z₀ * PhysicalRanks.fraction c (Reentry.couple (e, col)))) :=
+  guardCompose_flat hz₀ c (fun x => Moment.fee θ' x - Moment.fee θ x)
+    (fun _ => fee_diff_nonneg hθ' hle) (fun hx hxy => fee_diff_mono hθ' hle hx hxy)
 
 private theorem quotaStepWt_sum_eq (u q s i : ℕ) {hq2 : 2 ≤ q} {hq28 : q ≤ 28}
     (g : ℕ → ℚ) :
@@ -2792,35 +2634,17 @@ private theorem quotaStepWt_sum_eq (u q s i : ℕ) {hq2 : 2 ≤ q} {hq28 : q ≤
   unfold quotaStepWt
   rw [hchi_eq]
   let j := chiShift (Reentry.chiQuota q (tauIdx q s i))
-  have hj4 : j < 4 := by omega
-  have hj1_4 : j + 1 < 4 := by omega
   simp_rw [add_mul, Finset.sum_add_distrib, ite_mul, zero_mul]
-  have hs1 : (∑ v : Fin 4,
-      if v.val = j then
-        (pairTailBound u q i - pairTailBound u q (i + 1)) *
-          (2 - Reentry.chiQuota q (tauIdx q s i) / (2 : ℚ) ^ j) * g v.val
-      else 0) =
-      (pairTailBound u q i - pairTailBound u q (i + 1)) *
-        (2 - Reentry.chiQuota q (tauIdx q s i) / (2 : ℚ) ^ j) * g j := by
-    rw [Finset.sum_eq_single ⟨j, hj4⟩]
-    · simp
-    · intro v _ hne; exact if_neg (fun h => hne (Fin.ext h))
-    · intro hna; exact (hna (Finset.mem_univ _)).elim
-  have hs2 : (∑ v : Fin 4,
-      if v.val = j + 1 then
-        (pairTailBound u q i - pairTailBound u q (i + 1)) *
-          (Reentry.chiQuota q (tauIdx q s i) / (2 : ℚ) ^ j - 1) * g v.val
-      else 0) =
-      (pairTailBound u q i - pairTailBound u q (i + 1)) *
-        (Reentry.chiQuota q (tauIdx q s i) / (2 : ℚ) ^ j - 1) * g (j + 1) := by
-    rw [Finset.sum_eq_single ⟨j + 1, hj1_4⟩]
+  have hsingle (m : ℕ) (hm : m < 4) (c : ℚ) :
+      (∑ v : Fin 4, if v.val = m then c * g v.val else 0) = c * g m := by
+    rw [Finset.sum_eq_single ⟨m, hm⟩]
     · simp
     · intro v _ hne; exact if_neg (fun h => hne (Fin.ext h))
     · intro hna; exact (hna (Finset.mem_univ _)).elim
   change (∑ v : Fin 4, if v.val = j then _ else 0) +
       (∑ v : Fin 4, if v.val = j + 1 then _ else 0) = _
-  rw [hs1, hs2]
-  try ring
+  rw [hsingle j (by omega), hsingle (j + 1) (by omega)]
+  ring
 
 theorem analyticQuotaU_nonneg (k : Fin 3) {q : ℕ} (hq2 : 2 ≤ q) (hq28 : q ≤ 28)
     (s : ℕ) (v : Fin 4) :
