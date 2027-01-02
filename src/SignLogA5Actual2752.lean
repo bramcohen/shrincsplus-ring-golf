@@ -16,7 +16,6 @@ open SignerLog.Scan.TargetStages (visit scan_common)
 open Uniform2752.Asked (calls_subset_footprint)
 open Uniform2752.KeyTreeSep (footprint_of_qall)
 open Uniform2752.GiveUp.Phys.LogCapTail (CapActualCover)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2600000
 

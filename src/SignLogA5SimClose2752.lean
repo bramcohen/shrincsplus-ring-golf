@@ -8,7 +8,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Uniform2752.Asked (calls calls_bind calls_pure)
 open SignerLog.Scan.TargetStages (common)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 

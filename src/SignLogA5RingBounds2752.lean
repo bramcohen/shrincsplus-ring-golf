@@ -5,9 +5,8 @@ import SignRingEarlier
 /-! Exclude the first unary serial at a sibling write.
 See SignLogA5RingBounds2752.md. -/
 namespace Alias29.U2752
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan
-set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 20000
 

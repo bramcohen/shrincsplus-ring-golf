@@ -7,10 +7,8 @@ import SignLogSelectedCuts2752
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
-open Attached.Route (HeadTrail)
 open PathWire (Span profile observed)
 open PathWire.Selected (Offer Opp Tail)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
 
@@ -40,7 +38,6 @@ open Alias29.U2752.Signer.Scan.PathWire.Selected (Offer Opp Tail)
 open Uniform2752.Digest (Accepted)
 open Descriptors (profileIndex)
 open Alias29.Contest.SaltWire (Salt)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 
 theorem producer_of_fields {s y : MachineState} {a : Accepted} {r : ℕ} {h : Hash}

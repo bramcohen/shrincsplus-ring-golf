@@ -9,7 +9,6 @@ open Stores.OwnerOffer (words query)
 open Attached.Route (OwnerInputs)
 open Uniform2752.Digest (Place)
 open ShrincsGolfCandidate.S2795.Wire (query_word)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
@@ -59,14 +58,13 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan.Stores.OwnerOffer
 open SignerLog (image)
 open SignerLog.Scan
-open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
-set_option autoImplicit false
+open SignerLog.Scan.TargetStages.Issue (ownerStop)
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
 open Uniform2752.Digest (Place)
 open TargetStages.Retry.A5 (good goodHash goodTrans drySteps OfferAt)
-open Callback (drawn Done status Away Returned Back)
+open Callback (drawn Returned)
 variable {p : Place} {l : Tree} {s : MachineState} {h : Hash}
 
 theorem enterGood (loc : OfferAt p s) (h : Hash) (pc : s.pc = l.base)

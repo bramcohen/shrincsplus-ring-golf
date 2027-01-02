@@ -2,32 +2,26 @@ import SignLogA5Reserve2752
 
 /-! See SignLogA5Reserve2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Stores.Owner (Height framePtr)
-open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
-open Cache (Slot Paired addrOf)
-open Signer.OwnerTip (w read small)
+open Stores.Owner.Heap (beginAt limitAt)
 open WordMem
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
-open Attached.Route (height)
-open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
 variable {h : Height} {s t u v : MachineState} {j i k n : ℕ} {p : Place}
 
-
 namespace Reserve
 variable {f g c : ℕ → ℕ} {m d : ℕ}
 
-open Stores.Owner (Nodes rowEnd)
+open Stores.Owner (Nodes)
 open Stores.Owner.Heap (FitsRows)
 open Stores.Owner.LogRows (caps fits)
 

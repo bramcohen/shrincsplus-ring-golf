@@ -10,10 +10,8 @@ The redesign's sign image agrees with the installed signer outside the changed w
 * `same_except`: every word index `i < 7964` outside `changed` fetches the same word in both images,
   and the redesign image has `42` further words.
 -/
-set_option autoImplicit false
 
 namespace Alias29.U2752.SignerLog
-open ShrincsGolf ShrincsGolf.Riscv
 
 def diffs : List (BitVec 32) → List (BitVec 32) → ℕ → List ℕ
   | a :: as, b :: bs, i => if a = b then diffs as bs (i+1) else i :: diffs as bs (i+1)

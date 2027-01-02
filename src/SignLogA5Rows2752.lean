@@ -11,7 +11,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open LogCharge (OffPacket seed_exact pair_exact link_exact source allowance one_row setup_exact
   siblingTag guardTag)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 

@@ -6,10 +6,8 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores (atByte)
-open Stores.Owner (Height framePtr)
+open Stores.Owner (Height)
 open TopSeek
-set_option autoImplicit false
 set_option maxRecDepth 26000
 set_option maxHeartbeats 2800000
 
@@ -17,7 +15,6 @@ variable {h : Height} {s t u v : MachineState} {j n k i r : Nat}
 
 open Stores.Owner.Heap (Active Waiting Drawn bump menu_update beginAt)
 open Attached.Route (height)
-open Uniform2752.Digest (Place)
 variable {q : Hash} {a b : MachineState}
 
 def parentIndex (h : Height) := h.count/2
@@ -75,7 +72,6 @@ open Alias29.U2752.Signer.Scan
 open Attached.Route (height)
 open Stores.Owner.Heap (beginAt)
 open Deep (Restarted parentIndex)
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 24000
 

@@ -2,17 +2,16 @@ import SignLogA5Fuel2752
 
 /-! From SelectedB to a paid continuation. See SignLogA5Fuel2752.md. -/
 namespace Alias29.U2752.LogCap
-open SignerLog.Scan.TargetStages.Retry.A5 (ScanB TopBank SelectedB)
+open SignerLog.Scan.TargetStages.Retry.A5 (TopBank SelectedB)
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open SignerLog (image)
-open SignerLog.Scan (ExitLink SavedFor RetryFrame failurePC packed_pos Both)
-open SignerLog.Scan.TargetStages.Retry (Agreement Ends runPrefix)
+open SignerLog.Scan (ExitLink)
+open SignerLog.Scan.TargetStages.Retry (Agreement runPrefix)
 open Signer.Scan.Attached.Route (Request)
 open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
 open Uniform2752.SignRows (Stages)
 open Uniform2754.Calls.Digest (Stage)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
@@ -57,20 +56,17 @@ theorem retryProgressB (scan : ScanAt entry tree h mark fs i j old)
 end Alias29.U2752.LogCap
 
 namespace Alias29.U2752.LogCap
-open SignerLog.Scan.TargetStages.Retry.A5 (ScanB TopBank SelectedB)
-open ShrincsGolf OracleComp RiscvZkvm.Rv64
+open SignerLog.Scan.TargetStages.Retry.A5 (TopBank SelectedB)
+open ShrincsGolf RiscvZkvm.Rv64
 open SignerLog (image)
 open SignerLog.Scan (ExitLink Succeeds)
-open SignerLog.Scan.TargetStages (Started Reached visit program)
+open SignerLog.Scan.TargetStages (Started visit program)
 open SignerLog.Scan.TargetStages.Retry (Agreement runPrefix)
-open Signer.Scan (Paying)
 open Signer.Scan.Attached.Route (Request)
-open Uniform2752.GiveUp.Phys (selectPhys)
 open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
 open Uniform2752.SignRows (AddressStages Stages)
 noncomputable section
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 

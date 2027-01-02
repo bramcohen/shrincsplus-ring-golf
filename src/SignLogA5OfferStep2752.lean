@@ -9,7 +9,6 @@ open Stores.OwnerOffer.Callback (Done Resume)
 open SignerLog.Scan.TargetStages.Retry.A5 (pairBudgetFor OfferAt)
 open SignerLog.Scan.TargetStages.Issue.Opening (Typed)
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 

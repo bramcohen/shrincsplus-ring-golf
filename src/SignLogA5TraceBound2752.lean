@@ -11,7 +11,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Uniform2752.Asked (calls)
 open HT3.Launch.Group (CallTrace)
 open LeafMark (Runs Mode)
-set_option autoImplicit false
 set_option maxRecDepth 12000
 set_option maxHeartbeats 1400000
 noncomputable section

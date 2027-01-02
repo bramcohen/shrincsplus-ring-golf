@@ -6,7 +6,6 @@ namespace Alias29.U2752.Signer.Scan.PathWire
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Uniform2752.Digest (Place)
 open HT3 (low high value)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 

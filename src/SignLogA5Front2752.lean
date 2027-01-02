@@ -15,7 +15,6 @@ open Attached (lower markValue)
 open Attached.Route (Ring height HeadTrail)
 open Issue (Prefix ownerStop)
 open Uniform2752.GiveUp.Phys (selectPhys_some)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 attribute [local irreducible] RingRows.price

@@ -11,7 +11,6 @@ open ShrincsGolfCandidate.S2795.Wire (query_word)
 open Signer.MenuChain (Path Triple query packet Prepared)
 open Uniform2752.Digest (Place)
 open Issue (ownerStop)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 3000000
 

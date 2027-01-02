@@ -3,13 +3,12 @@ import SignLogTargetMatch2752
 
 /-! Per-query permission through termination. See SignLogA5Permit2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Alias29.U2752.KeygenPath (selfRunUntil)
 open Uniform2752.Asked (calls calls_pure)
 open Issue (Prefix TracePrefix Endpoint)
 open scoped Classical
-set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1000000
 noncomputable section

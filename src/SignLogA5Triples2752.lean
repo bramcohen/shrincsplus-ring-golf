@@ -11,7 +11,6 @@ open Alias29.U2752.LogHeap.Logical (Inputs leaves source)
 open LowerLeaf (seedWords)
 open Uniform2752.Reuse.Mask (Addr)
 open Issue (Prefix TracePrefix)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
