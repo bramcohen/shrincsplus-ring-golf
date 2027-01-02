@@ -5557,6 +5557,7 @@ globs = [
   "SignLogFrameRates2752",
   "SignLogGrandSeek2752",
   "SignLogHT2Progress2752",
+  "SignLogHT2Request2752",
   "SignLogHT3Adapter2752",
   "SignLogHT3BatchOccupied2752",
   "SignLogHT3BatchPayload2752",
