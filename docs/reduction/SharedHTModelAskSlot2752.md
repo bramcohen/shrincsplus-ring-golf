@@ -77,6 +77,15 @@ calls by the finite domain supplies the decoder's domain premise at
 every reached prefix. This avoids a separate induction over the
 ordinal trace for domain coverage.
 
+The `physical_model_site_decode` adapter covers only calls proved to
+be present in the completed nondraw `RootModel.ask` schedule. A failed
+or refused insertion may issue a packet for which that schedule returns
+`none`; the adapter's `matched` premise excludes it. Such a packet
+needs an auxiliary physical site, or a proof that it is already known
+and therefore never selected as a fresh request. Neither statement is
+proved here. The root offer tape is likewise outside this model
+inverse. These are named gaps for the full unit-5 ordinal match.
+
 In a replay under the completed catalogue, the physical tip
 header supplies the installed rank. For a double tip the earlier
 read already identified the scratch word, so the second packet
