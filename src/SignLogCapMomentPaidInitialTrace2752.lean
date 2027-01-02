@@ -11,7 +11,7 @@ open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64 Alias29.Contest
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open SignerLog (image sub)
-open Signer.Scan (atHash reply)
+open Signer.Scan (atHash reply Paying)
 open Signer.Scan.Attached.Route (Request)
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.Loop (History)
@@ -23,12 +23,12 @@ set_option maxHeartbeats 3400000
 variable {entry tree s : MachineState} {h : Hash} {mk : Mark} {fs : History Place}
     {i j : ℕ} {p : Place}
 
-theorem selected_initial_trace (x : ShrincsGolf.Input sub.sizes .sign)
-    (init : entry = initialState sub .sign x) (a : ScanAt entry tree h mk fs i j s)
+/-- Preserve the exact Paying witness at the end of the selected scan. -/
+theorem selected_paid_scan_trace (a : ScanAt entry tree h mk fs i j s)
     (sel : selectPhys mk fs (h (SaltWire.index entry h i)) = some p) :
-    ∃ d u, Request extra s d p (2^25-(i+1)) (26-(j+1)) .ht2 u ∧ Tables u ∧
-      TimedCalls h image (reply s (h (SaltWire.index entry h i))) u [] ∧
-      TimedCalls h image s u [SaltWire.index entry h i] := by
+    ∃ t, Paying s t i (h (SaltWire.index entry h i)) p ∧
+      TimedCalls h image (reply s (h (SaltWire.index entry h i))) t [] ∧
+      TimedCalls h image s t [SaltWire.index entry h i] := by
   let answer := h (SaltWire.index entry h i)
   have picked : Uniform2752.Digest.pick mk answer = some p := (selectPhys_some sel).1
   obtain ⟨gate,front,pc,frame,mem⟩ := LogCap.route a a.target answer
@@ -41,13 +41,22 @@ theorem selected_initial_trace (x : ShrincsGolf.Input sub.sizes .sign)
   · change selectPhys mk fs answer = Option.none at none
     rw [sel] at none
     cases none
-  · obtain ⟨d,u,_,_,decode,walk,_,req,tab⟩ := launch_with_decode x init a sel pay
-    have tail : TimedCalls h image (reply s answer) u [] :=
-      TimedCalls.of_steps ((trace.trans decode).trans walk)
+  · have tail : TimedCalls h image (reply s answer) paid [] := TimedCalls.of_steps trace
     have call := LogCap.call a
     have query : TimedCalls h image (atHash s) (reply s answer) [SaltWire.index entry h i] :=
       TimedCalls.of_hash call.atHash
-    exact ⟨d,u,req,tab,tail, ((TimedCalls.of_steps call.prep).trans query).trans tail⟩
+    exact ⟨paid,pay,tail,((TimedCalls.of_steps call.prep).trans query).trans tail⟩
+
+theorem selected_initial_trace (x : ShrincsGolf.Input sub.sizes .sign)
+    (init : entry = initialState sub .sign x) (a : ScanAt entry tree h mk fs i j s)
+    (sel : selectPhys mk fs (h (SaltWire.index entry h i)) = some p) :
+    ∃ d u, Request extra s d p (2^25-(i+1)) (26-(j+1)) .ht2 u ∧ Tables u ∧
+      TimedCalls h image (reply s (h (SaltWire.index entry h i))) u [] ∧
+      TimedCalls h image s u [SaltWire.index entry h i] := by
+  obtain ⟨_,pay,tail,scan⟩ := selected_paid_scan_trace a sel
+  obtain ⟨d,u,_,_,decode,walk,_,req,tab⟩ := launch_with_decode x init a sel pay
+  have rest : TimedCalls h image _ u [] := TimedCalls.of_steps (decode.trans walk)
+  exact ⟨d,u,req,tab,tail.trans rest,scan.trans rest⟩
 
 theorem shared_initial_select {D : Finset Query} (sk : SecretKey)
     (tree : Sample D → MachineState) (mark : Sample D → Mark) {x : Sample D}
@@ -62,6 +71,7 @@ theorem shared_initial_select {D : Finset Query} (sk : SecretKey)
   | none => exact False.elim (nonSkip ((SignerLog.History.kind_skip _ _ _).mpr found))
   | some p => exact ⟨p,rfl⟩
 
+#print axioms selected_paid_scan_trace
 #print axioms selected_initial_trace
 #print axioms shared_initial_select
 
