@@ -102,14 +102,14 @@ open Alias29.U2754.Images (Address Bank request untouched)
 open Alias29.Images.Tree (seed128)
 open Uniform2752.Reader.PM (replaceAt at_entry)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (seed_gen)
+  (seed_gen saltQuery saltWire)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay (seedEq)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Uniform2752.Reader.Prep.Measure.InstalledSeedMarginal
-  (SeedLoc seedQuery seedSites seed_ne_request replaceSeeds)
+  (SeedLoc seedQuery seedSites seed_ne_request seed_ne_salt replaceSeeds)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling.DirectColumn
-  (SeedWords)
+  (SeedWords SaltWords)
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
@@ -149,6 +149,37 @@ theorem book_seed (words : Snapshot (domain a Q) coin → SeedWords) (n : ℕ)
     exact Ne.symm (seed_ne_request sk l p)
   rw [untouched _ _ _ _ _ _ miss]
   exact at_entry e z (fun k => words u k.val) l
+
+theorem book_salt_withSeeds (cover : ∀ sk m, saltQuery sk m ∈ domain a Q)
+    (salt : Snapshot (domain a Q) coin → SaltWords) (seed : Snapshot (domain a Q) coin → SeedWords)
+    (n : ℕ) (b : ((f.withSalt cover salt).withSeeds seed).direct.pad.book.space.Leaf n)
+    (m : Message) :
+    ((f.withSalt cover salt).withSeeds seed).direct.pad.book.table n b (saltQuery (secret b.1.2.1) m) =
+      salt (f.record b.1.1) m := by
+  let sk := secret b.1.2.1
+  let u := f.record b.1.1
+  let z := (f.service u).ordinary b.1.2.1 (fun d => b.1.2.2 (.inl d))
+  let e := InstalledSaltMarginal.saltSites sk (cover sk)
+  let v := seedSites sk (seed_cover a Q sk)
+  have read := (((f.withSalt cover salt).withSeeds seed).direct.pad.book.installed n b).genuine
+    (saltQuery sk m) (saltWire sk m).2.1
+  change _ = u.installed (bank a Q) sk (replaceSeeds v (replaceAt e z (salt u)) (seed u))
+    (saltQuery sk m) at read
+  refine read.trans ?_
+  unfold Snapshot.installed Proposal.input
+  rw [fillFree, dif_pos (cover sk m)]
+  have miss (p : Address) : request (seed128 sk) p ≠ saltQuery sk m := by
+    rw [seedEq sk]
+    exact Ne.symm (InstalledSaltMarginal.salt_ne_request sk m p)
+  rw [untouched _ _ _ _ _ _ miss]
+  have off : ¬ ∃ l, v l = e m :=
+    fun ⟨l, eq⟩ => seed_ne_salt sk l m (congrArg Subtype.val eq)
+  change replaceSeeds v (replaceAt e z (salt u)) (seed u) (e m) = _
+  unfold replaceSeeds
+  rw [replaceAt, dif_neg off]
+  exact at_entry e z (salt u) m
+
+#print axioms book_salt_withSeeds
 
 end
 end Uniform2752.Reader.Prep.Measure.SeedFactory
