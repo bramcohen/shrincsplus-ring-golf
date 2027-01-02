@@ -78,3 +78,18 @@ cut state. Establishing that condition from the trace classifier, and
 classifying the requests of the paid child and owner segments, are
 separate obligations. `FixedSegment` counts the paid requests but
 does not itself constrain their first words.
+
+## Use the installed trace kind
+
+The selector condition in the first statement is supplied on a live
+cut by `kindAt ... k x = .skip`. The witness is specifically
+`fsAt ... k x`. The theorem `fsAt_scanAt` supplies the matching
+physical state, and `cutAt_of_live` identifies its cut time and level
+with the given pair `(n,j)`. A case split on `physKind` shows
+that `kindAt = .skip` forces `physKind = .skip`.
+Then `SignerLog.History.kind_skip` gives the needed selector equality
+with the same failure history and scan reply. The resulting
+`stepAt_of_live_skip` concludes `StepAt ... k`, by applying
+`next_cut_calls_of_skip` to each pair of cut witnesses and inserting
+the two resulting alternatives on the corresponding sides of
+`StepAt`.
