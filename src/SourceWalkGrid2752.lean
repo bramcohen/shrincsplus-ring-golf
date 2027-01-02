@@ -57,9 +57,9 @@ theorem source_joined (rows : WidthRows) (t : Fin 28) (ht : 6 ≤ t.val+1) :
     structural (rows t ht 0) (rows t ht 1) (rows t ht 2) ?_
   rw [RetainRefinedCaps2752.ticks,if_neg (by omega)]
 
-theorem source_walk (rows : WidthRows) :
-    dutyPrice (naturalDeck gridUnit) ≤ 117578906 / 10^6 := by
-  refine measuredBound.trans (le_trans (b := ∑ t, refinedCap t) (sum_le_sum ?_) ?_)
+theorem source_measured (rows : WidthRows) :
+    (∑ t, measured t) ≤ 117578906 / 10^6 := by
+  refine le_trans (b := ∑ t, refinedCap t) (sum_le_sum ?_) ?_
   · intro t _
     by_cases h : t.val+1 ≤ 2
     · simp only [measured,forwardRate,if_pos h,mul_zero,sum_const_zero,zero_mul]
@@ -75,8 +75,13 @@ theorem source_walk (rows : WidthRows) :
   · rw [refinedSum]
     norm_num
 
+theorem source_walk (rows : WidthRows) :
+    dutyPrice (naturalDeck gridUnit) ≤ 117578906 / 10^6 :=
+  measuredBound.trans (source_measured rows)
+
 #print axioms joinedMeasured
 #print axioms source_joined
+#print axioms source_measured
 #print axioms source_walk
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752

@@ -1,4 +1,5 @@
 import Uniform2754ChainRadiusProofJointShiftPass
+import Uniform2754ChainRimForecast
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex Paired
@@ -8,12 +9,6 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
-
-open PhysicalSum.ChainRim.PackedRow
-open PhysicalSum.ChainRim.Duty
-open PhysicalSum.ChainRim.Duty.LatePair
-open PhysicalSum.ChainRim.Duty.LatePair.Joint
-
 
 set_option exponentiation.threshold 1500000
 
