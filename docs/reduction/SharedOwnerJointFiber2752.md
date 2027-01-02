@@ -75,6 +75,17 @@ unnecessary. If width varies, its subfibers must be handled by a
 disjoint cylinder refinement before applying the ordinal coupling;
 the numerical sum alone does not make a subfiber a cylinder.
 
+The width sum must quantify over a **dependent auxiliary type**:
+at width `w` the ideal space is `OwnerAux w`. A theorem taking a
+single fixed type `Y` for every width is a valid abstract inequality,
+but cannot directly consume the installed Owner coupling, whose
+site and tape types change with `w`. State the sum input as
+`∀ w, SharedOwnerJointFiberInputs w (E ∧ width = w) P K
+(Y := OwnerAux w)`. Inside the width sum, instantiate the
+one-width joint theorem separately with `Y = OwnerAux w`; its
+physical conclusion no longer mentions `Y`, so the ordinary width
+partition then proceeds unchanged.
+
 ## Lean shape
 
 Define `SharedOwnerJointFiberInputs w E P K` with an existential
