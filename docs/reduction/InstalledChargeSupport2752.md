@@ -40,3 +40,29 @@ of an actual hit. No proof of absence is assumed. A route allowing hits
 needs to charge eligible trials before observing success and prove the
 corresponding fee budget. The installed budget for the original classifier
 does not imply that revised budget.
+
+## Request-level repair
+
+The next step uses the existing worked arguments in
+[ReaderLiveCounts2752 §1](ReaderLiveCounts2752.md) and
+[ReaderMiddleProbe2752 §§1–3](ReaderMiddleProbe2752.md).
+
+* `ReaderExposure2752.hitDQ_read` splits off the first missing operand.
+  Its slot is a deep location or a quarter location. The requested
+  operand is compared with the target only after choosing the slot.
+  `hitUp_read` separates the live chain test from operand equality.
+* `ReaderMiddleSnapshot2752.middleRequest_succeeds` identifies the
+  successful request with HitMid. The companion exposure theorem
+  describes the selected hidden operand before that comparison.
+* `ReaderMiddleProbe2752.projected_eM` bounds successful requests by
+  readerGamma times exposures using the projected menu. Its comparison
+  uses a fixed embedding of the erased slots in the physical slots per
+  context. Distinct contexts may have different slot types.
+
+The last step requires the label and range laws, prefix replay and the
+two marginal comparisons. These are gaps. The deep and upper fibres
+still require a physical projection, an invariant test and a cardinality
+bound. These results do not change the installed classifier. Substitution
+also needs disjointness from earlier kinds, a projection class for each
+deep location, the upper start distinction, and a fee bound for that
+assignment on the serviced walk.
