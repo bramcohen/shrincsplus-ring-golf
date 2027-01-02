@@ -70,8 +70,48 @@ theorem NativeOfferStatuses.tries_eq {l : Layer} {I : Inputs} {h : Hash} {carry 
     List.nil_append,List.length_append,List.length_cons,List.length_nil,List.length_map] using
     tries_declined_then_accept A id _ _ rest first accepted
 
+/-- A successful run past the priced prefix has declined every priced answer. -/
+theorem NativeOfferStatuses.priced_overflow_misses {l : Layer} {I : Inputs} {h : Hash} {carry : ℕ}
+    {tag : Option Heap} {offers : List (NativeOffer l I)} {priced : List (BitVec 256)}
+    (actual : NativeOfferStatuses l I h carry tag offers) (success : tag.isSome = true)
+    (agreed : (offers.map (fun o => h o.packet)).take priced.length = priced.take offers.length)
+    (overflow : priced.length < offers.length) :
+    ∀ a ∈ priced, accept (parent l).idx carry (fun d => decide ((layer (parent l).idx).Screened d)) a = false := by
+  obtain ⟨declined,final,reads,no,_⟩ := actual.accepted_prefix success
+  rw [List.take_of_length_le overflow.le] at agreed
+  have enough : priced.length ≤ (declined.map (fun o => h o.packet)).length := by
+    rw [reads,List.length_append,List.length_singleton] at overflow
+    rw [List.length_map]
+    omega
+  rw [reads,List.map_append,List.take_append_of_le_length enough] at agreed
+  intro a found
+  rw [← agreed] at found
+  obtain ⟨o,earlier,rfl⟩ := List.mem_map.mp (List.mem_of_mem_take found)
+  exact no o earlier
+
+/-- Agreement limited to the common prefix suffices when the priced list has a hit. -/
+theorem NativeOfferStatuses.tries_eq_of_priced_hit {l : Layer} {I : Inputs} {h : Hash} {carry : ℕ}
+    {tag : Option Heap} {offers : List (NativeOffer l I)} {priced : List (BitVec 256)}
+    (actual : NativeOfferStatuses l I h carry tag offers) (success : tag.isSome = true)
+    (agreed : (offers.map (fun o => h o.packet)).take priced.length = priced.take offers.length)
+    (hit : ∃ a ∈ priced, accept (parent l).idx carry (fun d => decide ((layer (parent l).idx).Screened d)) a = true) :
+    offers.length ≤ priced.length ∧
+      tries (accept (parent l).idx carry (fun d => decide ((layer (parent l).idx).Screened d))) id priced =
+        offers.length := by
+  have bound : offers.length ≤ priced.length := by
+    by_contra! overflow
+    obtain ⟨a,found,yes⟩ := hit
+    exact (Bool.eq_false_iff.mp (actual.priced_overflow_misses success agreed overflow a found)) yes
+  refine ⟨bound,actual.tries_eq success ?_⟩
+  have len : (offers.map (fun o => h o.packet)).length ≤ priced.length := by
+    simpa only [List.length_map] using bound
+  rw [List.take_of_length_le len] at agreed
+  exact ⟨priced.drop offers.length,by rw [agreed,List.take_append_drop]⟩
+
 #print axioms NativeOfferStatuses.accepted_prefix
 #print axioms NativeOfferStatuses.tries_eq
+#print axioms NativeOfferStatuses.priced_overflow_misses
+#print axioms NativeOfferStatuses.tries_eq_of_priced_hit
 
 end
 end Alias29.U2752.LogHeap.Logical.Traverse
