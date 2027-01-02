@@ -6094,6 +6094,7 @@ globs = [
   "SignLogTreeReports2752",
   "SignLogTreeStart",
   "SignLogTripleAgree2752",
+  "SignLogTwinScan2752",
   "SignLogTwins2752",
   "SignLogUntilPrefix2752",
   "SignLogWalk2752",
