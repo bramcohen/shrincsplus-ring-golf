@@ -393,3 +393,26 @@ The pinned Mathlib has no `Mathlib.Data.Finset.Ox` module. A check
 of external import names in the emitted control identified four
 unresolved names across 13 lines. The P31 target remains untimed.
 [First prerequisite failure](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8300145186).
+
+The integrated generator also reached the 900 s invocation cap in
+data-only probes at q=0 and q=19. The q=0 Linux run measured 906.80 s
+wall and 873.55 CPU s with 959,904 KiB peak process RSS. The q=19
+macOS run measured 900.05 s wall and 704.50 CPU s with 823,246,848 B
+peak process RSS. Both used the exact c405ed2e row expressions,
+Lean 4.33.1, one thread, and kernel checking. Neither run reached
+the downstream proofs. The Linux q=19 timing record was lost
+during a shared VM reboot. These samples strengthen the case for
+measuring the completed package directly. They do not provide
+completed invocation times for the serial reserve.
+[q=0 timing](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8301045212)
+[q=19 timing](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8302051271).
+
+All 32 row-list outputs of the fdbe724f alternative match the historical
+literal declarations at a466b0d9. Lean 4.33.1 checked every list equality
+by reflexivity on the common c405ed2e prerequisites. The 32 data-only
+runs measured 34.60 CPU seconds for the literals and 55.91 for the
+alternative on arm64 macOS, excluding the shared generator build and
+the equality checks. Peak process RSS was 841,908,224 and 848,052,224 B.
+These results apply to the alternative generator. The frozen v13
+artifact still uses the integrated generator priced above.
+[All 32 equality checks](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8302163868).
