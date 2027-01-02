@@ -330,6 +330,7 @@ globs = [
   "Alias29Check9318",
   "Alias29CheckBlocks",
   "Alias29CheckBridge",
+  "Alias29CheckFast",
   "Alias29CheckFull",
   "Alias29CheckMath",
   "Alias29CheckModel",
