@@ -125,3 +125,31 @@ appropriate fixed site and prove that its completed words use the same
 embedded answer slots as that site's shortage certificate. It also
 needs successful child evaluation and the initial root demand bound.
 These are separate from the deterministic cutoff equivalence above.
+
+## Rank-to-residue bridge at one child
+
+The needed prefix agreement has a short local proof once the model
+output list is identified with the catalogue child list. Let a child
+`TreeModel` evaluate the completed slot words `ω` to `some xs`, and
+let `C ≤ xs.length` be its old width. For every `r < C`, its
+`slot_entry` equation is
+
+```text
+xs[r] = outDec (ω (outSlot r)).
+```
+
+If `outDec = labelDec`, `labelDec_shadeFin` turns this into
+
+```text
+shadeFin m xs[r] = resMod m (ω (outSlot r)).
+```
+
+For a short-decoded tip the parent modulus is one, so both residues
+are the unique element of `Fin 1` without needing decoder equality.
+List extensionality then identifies the projected `take C` output
+with the tape formed from these output slots. Apply this separately
+to left and right children. The remaining global step is to show
+that the structured `AnsTree` coordinates at the join are these same
+ranked `outSlot` answers and that `Catalog` uses the resulting `xs`
+and `ys` as its child lists. `installed_model_word_at` gives numerical
+slot coverage but does not by itself prove those dynamic identities.
