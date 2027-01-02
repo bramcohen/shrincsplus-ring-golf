@@ -244,3 +244,18 @@ disjointness invariant separates those two kinds of coordinates.
 parent output from both. This proves injectivity and the new
 site/output disjointness in the same structural step. Omitting that
 stronger invariant leaves the within-child collision case open.
+
+One minimal Lean interface for that invariant, after opening
+`Uniform2752.Trees` and the `TreeModel` and `TreeSite` namespaces, is:
+
+```lean
+structure SiteSlotBridge {Q V : Type} (sh : Shape) (M : TreeModel Q V) where
+  siteSlot : TreeSite sh ↪ Fin M.T
+  oldCap_eq : M.oldCap = sh.out
+  disjoint_out : Disjoint (Set.range siteSlot) (Set.range M.outSlot)
+```
+
+The installed-model proof would construct this structure together
+with the frame/rank equation for `siteSlot`. The three fields alone
+establish the recursive slot geometry; they do not identify the
+catalogue lists or prove `FrameCutoffSupply`.
