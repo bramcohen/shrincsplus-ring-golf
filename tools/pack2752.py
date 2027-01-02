@@ -776,6 +776,16 @@ def main():
 
             r5b_before = r5b_after = r5b_count = 0
             MODS = frozenset({'private', 'protected', 'noncomputable'})
+            KEEP_THEOREM = (
+                set(effective_root_decls)
+                | set(args.check_decl.split('.'))
+                | set(args.venue_cert_decl.split('.'))
+                | {
+                    'certificate_reduced', 'images2752_certificate',
+                    'images2752_certificate_of_inputs', 'images2752_certificate_of_average',
+                    'images2752_signature', 'images2752_bytes',
+                }
+            )
             for pf in pfiles:
                 src_txt = pf.read_text(encoding='utf-8')
                 b0 = len(src_txt.encode('utf-8'))
@@ -788,7 +798,8 @@ def main():
                 at_line_head = True
                 in_attr = 0
                 replaced = 0
-                for tk, tv in toks:
+                ntoks = len(toks)
+                for ti, (tk, tv) in enumerate(toks):
                     if tk == 'nl':
                         at_line_head = True
                         in_attr = 0
@@ -815,8 +826,19 @@ def main():
                             out_toks.append(tv)
                             continue
                         if tk == 'ident' and tv == 'theorem':
-                            out_toks.append('lemma')
-                            replaced += 1
+                            # Preserve `theorem` on root/certificate declarations (R6 root-matcher compatibility)
+                            nxt_name = None
+                            for tj in range(ti + 1, min(ntoks, ti + 8)):
+                                if toks[tj][0] in ('ws', 'comment'):
+                                    continue
+                                if toks[tj][0] == 'ident':
+                                    nxt_name = toks[tj][1]
+                                break
+                            if nxt_name in KEEP_THEOREM:
+                                out_toks.append(tv)
+                            else:
+                                out_toks.append('lemma')
+                                replaced += 1
                             at_line_head = False
                             continue
                         at_line_head = False
