@@ -513,10 +513,6 @@ Uniform2754PairedHighTerminal,12617,unknown,b:density 0.94
 Uniform2754PairedLow,8648,unknown,b:density 0.74
 Uniform2754PairedLowM17S1,136110,unknown,b:density 1.00
 Uniform2754PairedLowMatrix,2665339,unknown,"b:density 1.00; c:size 2,665,339"
-Uniform2754PairedLowProfile17B7,7257703,unknown,"b:density 1.00; c:size 7,257,703; d:family name"
-Uniform2754PairedLowProfile17B9,7259256,unknown,"b:density 1.00; c:size 7,259,256; d:family name"
-Uniform2754PairedLowProfile28B7,19171170,unknown,"b:density 1.00; c:size 19,171,170; d:family name"
-Uniform2754PairedLowProfile28B9,19199799,unknown,"b:density 1.00; c:size 19,199,799; d:family name"
 Uniform2754PairedLowQ6M3,181013,unknown,b:density 1.00
 Uniform2754PairedLowQ6M6,179057,unknown,b:density 1.00
 Uniform2754PairedLowRaisedPrice,4028,unknown,b:density 0.68
