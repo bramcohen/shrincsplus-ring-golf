@@ -7,9 +7,8 @@ pilot. Pass --full for all entries.
 
 PackingPlan2752 options:
 - --coarse-ext: package-stratum external-key coarsening (Rule 2).
-- --mode {s1,s2}: s1 emits `set_option Elab.async false` (local/CI safe);
-  s2 additionally emits `set_option debug.skipKernelTC true` and requires
-  --venue (never emitted in local or CI builds).
+- --mode {s1,s2}: s1 and s2 both emit `set_option Elab.async false` only
+  (debug.skipKernelTC bypass directives are never emitted; RL-50 / GATE.axioms).
 - Memory co-scheduling closure: adds minimal topological mutex imports so no
   two incomparable packs can co-run if the sum of their estimated peaks
   exceeds 24 GiB minus a 2 GiB reserve (22 GiB), using the 7.5 GiB upper
@@ -137,11 +136,11 @@ MUTEX_THRESHOLD_B = int(10.5 * GIB)          # Serialize all >10.5 GiB singleton
 
 
 def mode_option_lines(mode, venue):
-    """Return file/section option lines. Mode S2 is permitted ONLY when venue=True."""
+    """Return file/section option lines. Never emits kernel-TC bypass options (RL-50)."""
     if mode == 's2':
         if not venue:
-            raise ValueError('Mode S2 (debug.skipKernelTC true) is only allowed with --venue')
-        return [b'set_option Elab.async false\n', b'set_option debug.skipKernelTC true\n']
+            raise ValueError('Mode S2 requires --venue')
+        return [b'set_option Elab.async false\n']
     if mode == 's1':
         return [b'set_option Elab.async false\n']
     if mode == 'none':
@@ -664,9 +663,9 @@ def main():
     parser.add_argument('--hoist-options', action='store_true',
                         help='emit mode set_option lines once at file top instead of per member section (R2)')
     parser.add_argument('--mode', choices=('none', 's1', 's2'), default='s1',
-                        help='option mode: s1 (Elab.async false), s2 (+debug.skipKernelTC true, requires --venue)')
+                        help='option mode: s1/s2 emit Elab.async false only (no kernel-TC bypass; s2 requires --venue)')
     parser.add_argument('--venue', action='store_true',
-                        help='venue packaging mode (required to enable Mode S2 debug.skipKernelTC true)')
+                        help='venue packaging mode (required for --mode s2)')
     parser.add_argument('--legacy-pilot', action='store_true',
                         help='reproduce original 50-entry pilot SHA-256 without section-wrapping group[-1]')
     parser.add_argument('--index', type=Path)
@@ -683,7 +682,7 @@ def main():
     args = parser.parse_args()
 
     if args.mode == 's2' and not args.venue:
-        parser.error('Mode S2 (debug.skipKernelTC true) is only allowed with --venue')
+        parser.error('Mode S2 requires --venue')
     if not args.dry_run and args.output is None:
         parser.error('specify output directory or --dry-run')
     if args.legacy_pilot and (args.full or args.coarse_ext or args.venue):
