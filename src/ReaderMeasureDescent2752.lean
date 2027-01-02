@@ -20,6 +20,23 @@ def ownerCarry (p : P) (x : D → Ans) :=
 def clearAt (p : P) (x : D → Ans) :=
   ¬ (Ub₀ hb C).W p.2 x ∧ ¬ (Us₀ hb C).W p.2.2 x ∧ ¬ (Ut₀ hb C).W p.2.2.2 x
 
+theorem clear_ownerCarry_of_rec0 (x : D → Ans) (p : P) {o : Opp 0}
+    (h : rec0 hb C p.2 x = some o) :
+    clearAt hb C p x ∧ ownerCarry hb C p x = outCarry 0 (by decide) o p.1 := by
+  obtain ⟨suffixOn, branchClear⟩ := Step.next_some_clear hb (branch hb C) C.ht0 rfl h
+  change ((suffix hb C).next hb (fun s t c => ((C.ht1 s).successes t c).select)
+    p.2.2 x).isSome = true at suffixOn
+  obtain ⟨o₁, suffixHit⟩ := Option.isSome_iff_exists.mp suffixOn
+  obtain ⟨topOn, suffixClear⟩ := Step.next_some_clear hb (suffix hb C) C.ht1 rfl suffixHit
+  change ((top hb C).next hb (fun d t c => ((C.ht2 d).successes t c).select)
+    p.2.2.2 x).isSome = true at topOn
+  obtain ⟨o₂, topHit⟩ := Option.isSome_iff_exists.mp topOn
+  obtain ⟨_, topClear⟩ := Step.next_some_clear hb (top hb C) C.ht2 rfl topHit
+  refine ⟨⟨branchClear,suffixClear,topClear⟩, ?_⟩
+  change ((rec0 hb C p.2 x).map (fun o => outCarry 0 (by decide) o p.1)).getD
+    ⟨0, by decide⟩ = _
+  rw [h] <;> rfl
+
 structure Replacement (x y : D → Ans) : Prop where
   endpoints : ∀ l n, l < 4 → tau hb l n x = tau hb l n y
   ht3 : (C.ht3 (tau hb 3 0 x)).Together (fun j => x j.val) (fun j => y j.val)
@@ -70,6 +87,7 @@ theorem isolated (p : P) (on : clearAt hb C p x) :
     (fun j => y ((layoutDeep D).leaf.block p j))))
   rw [← r.carry p,r.owner p on]
 
+#print axioms clear_ownerCarry_of_rec0
 #print axioms three
 #print axioms two
 #print axioms one

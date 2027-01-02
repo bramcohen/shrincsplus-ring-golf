@@ -80,10 +80,24 @@ theorem rowSpacing (nodes : Nodes cs i a s) (fit : FitsRows cs i a n) :
     · obtain ⟨start,rest⟩ := tail j (by omega) hi
       exact ⟨by omega,rest⟩
 
+/-- Capacity at the last level of the allocated frame table. -/
+def tipLimit : Height → ℕ
+  | .four => 616
+  | .five => 274
+  | .six => 211
+
+private theorem dropLevel (nodes : Nodes (c::cs) i a s) :
+    Nodes cs (2*i) (rowEnd a c i) s := by
+  rw [Nodes] at nodes
+  exact nodes.2
+
 structure Spacing (d : Height) (s : MachineState) : Prop where
   ordered : ∀ j k, 1 ≤ j → j < k → k < 2*d.count →
     2*limitAt s j ≤ beginAt s j + beginAt s k
   indexed : ∀ j, j = 2 ∨ j = 3 → limitAt s j = beginAt s j + 32*12250
+
+  tip : ∀ j, d.count ≤ j → j < 2*d.count →
+    limitAt s j = beginAt s j + 32 * tipLimit d
 
 theorem Spacing.move (f : Spacing d s)
     (eq : ∀ j, 1 ≤ j → j < 2*d.count →
@@ -97,6 +111,11 @@ theorem Spacing.move (f : Spacing d s)
     obtain ⟨a,b⟩ := eq j (by omega) (by omega)
     rw [a,b]
     exact f.indexed j child
+  · intro j leaf hi
+    have width := Stores.Owner.Heap.width d
+    obtain ⟨a,b⟩ := eq j (by omega) hi
+    rw [a,b]
+    exact f.tip j leaf hi
 
 theorem allocatedSpacing (nodes : Nodes (caps d) 1 0x104000 s) : Spacing d s := by
   have all := rowSpacing nodes (fits d)
@@ -110,6 +129,19 @@ theorem allocatedSpacing (nodes : Nodes (caps d) 1 0x104000 s) : Spacing d s := 
     have eq := (frameInterval nodes.2 (by decide) lt).2
     change limitAt s (2+r) = beginAt s (2+r) + 32*12250 at eq
     exact eq
+  · intro j leaf hi
+    obtain ⟨r,lt,rfl⟩ : ∃ r, r < d.count ∧ j = d.count + r :=
+      ⟨j-d.count,by omega,by omega⟩
+    cases d
+    · change Nodes [0,12250,2640,1250,616] 1 0x104000 s at nodes
+      change r < 16 at lt
+      exact (frameInterval (dropLevel (dropLevel (dropLevel (dropLevel nodes)))) (by decide) lt).2
+    · change Nodes [0,12250,2640,1250,162,274] 1 0x104000 s at nodes
+      change r < 32 at lt
+      exact (frameInterval (dropLevel (dropLevel (dropLevel (dropLevel (dropLevel nodes))))) (by decide) lt).2
+    · change Nodes [0,12250,2640,1250,162,77,211] 1 0x104000 s at nodes
+      change r < 64 at lt
+      exact (frameInterval (dropLevel (dropLevel (dropLevel (dropLevel (dropLevel (dropLevel nodes)))))) (by decide) lt).2
 
 theorem initialSpacing (start : SearchStart d s t) : Spacing d t := by
   obtain ⟨_,ready,_⟩ := start.installed

@@ -53,6 +53,11 @@ private def carryAt (raw : RawTable) (table : Tables D) : Carry point2752 :=
 /-- The token of the normalized top pair on the cleaned table, at the given HT3 place. -/
 def carryOfTop (raw : RawTable) (h : Tables D) : Carry point2752 := carryAt raw (cleanTab h)
 
+theorem carryOfTop_eq_pair (raw : RawTable) (h : Tables D) :
+    carryOfTop raw h = fun s _ _ _ _ =>
+      ⟨Top.markFor ((normalized raw (extend D ∅ (cleanTab h))).getD (0,0)) s.2.2.2.val,
+        Top.token_lt _⟩ := rfl
+
 theorem carry_on_queries (raw : RawTable) (h g : Tables D) :
     let H := extend D ∅ (cleanTab h)
     let G := extend D ∅ (cleanTab g)
