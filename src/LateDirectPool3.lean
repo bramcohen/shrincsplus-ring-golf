@@ -9,7 +9,9 @@ set_option exponentiation.threshold 2000000
 set_option Elab.async false
 
 private abbrev T (k : Nat) (i : Bool) := (Sums.test poolTable 3 k i false && Sums.test poolTable 3 k i true) = true
-private theorem pT (k : Nat) : T k true := by rw [Bool.and_eq_true]; exact ⟨Idle.pooled _ (by decide : 1 ≤ 3 ∧ 3 ≤ 3) _ _, Idle.pooled _ (by decide : 1 ≤ 3 ∧ 3 ≤ 3) _ _⟩
+private theorem pT (k : Nat) : T k true := by
+  rw [T, Bool.and_eq_true]
+  exact ⟨Idle.pooled _ (by decide : 1 ≤ 3 ∧ 3 ≤ 3) _ _, Idle.pooled _ (by decide : 1 ≤ 3 ∧ 3 ≤ 3) _ _⟩
 
 theorem sum3_0_false : T 0 false := by decide +kernel
 
