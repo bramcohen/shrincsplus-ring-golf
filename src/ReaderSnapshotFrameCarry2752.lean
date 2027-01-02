@@ -6,6 +6,7 @@ import Uniform2752NonceAwayVector
 import Uniform2752NonceDirectGate
 import SignLogRetainedTopQuery2752
 import Uniform2752NonceBuilderSchedule
+import Uniform2752NonceBuilderAcross
 
 /-! Compare the actual signing top pair and the cleaned posterior carry. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
@@ -50,7 +51,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
-  (normalized mixed scan scanTags treeList Scheduled)
+  (normalized mixed scan scanTags treeList Scheduled CoeffAt)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
@@ -313,6 +314,126 @@ theorem taggedLeaf_of_reference_endpoints (a : Adversary SignerLog.sub.sizes) (Q
   rw [tau_shift_eq_reference a Q u s _ n ((layerNumber l).isLt.trans (by decide))]
   exact ⟨b,v,lead,built,reads⟩
 
+namespace PhysicalTerminal
+
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
+  (Builder EndRead)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.BuilderReplay
+  (reference leafFacts reference_last_packet)
+open _root_.Alias29.U2752.LowerLeaf (seedWords rounds plain chains)
+open _root_.Alias29.U2752.LeafMark (endpointAddr)
+
+private theorem source_triple (l : Layer) (j r : Fin 3) :
+    _root_.Alias29.U2752.LowerLeaf.source l (3*j.val+r.val) =
+      endpointAddr (plain l+6+j.val) + BitVec.ofNat 64 (8*r.val) := by
+  cases l <;> fin_cases j <;> fin_cases r <;> decide
+
+private theorem endRead_nat {v : MachineState} {d : ℕ} {X : Node} (read : EndRead v d X) :
+    (v.getMem (endpointAddr d)).toNat + 2^64 * (v.getMem (endpointAddr d + 8)).toNat +
+      2^128 * (v.getMem (endpointAddr d + 16)).toNat = X.toNat := by
+  have hi : (v.getMem (endpointAddr d + 16)).toNat = X.toNat / 2^128 := by
+    rw [read.high, _root_.Alias29.U2752.PairWrite.high, BitVec.getLsbD, Nat.testBit,
+      Nat.shiftRight_eq_div_pow, Nat.one_and_eq_mod_two]
+    have top : X.toNat / 2^128 < 2 := by have := X.isLt; omega
+    rcases (show X.toNat / 2^128 = 0 ∨ X.toNat / 2^128 = 1 by omega) with e | e <;>
+      rw [e] <;> rfl
+  rw [read.low, read.middle, hi]
+  simp only [BitVec.extractLsb'_toNat, Nat.shiftRight_zero, Nat.shiftRight_eq_div_pow]
+  have div : X.toNat / 2^64 / 2^64 = X.toNat / 2^128 := by
+    rw [Nat.div_div_eq_div_mul] <;> rfl
+  rw [← div]
+  omega
+
+private theorem chainNodeOf_nat (w : BitVec 256) : (chainNodeOf w).toNat = (project w).val := by
+  have a := Nat.mod_lt w.toNat (by decide : 0 < 2^121)
+  have b := Nat.mod_lt (w.toNat / 2^128 % 2^64) (by decide : 0 < 131)
+  have h : w.toNat % 2^121 + w.toNat / 2^128 % 2^64 % 131 * 2^121 < 2^129 := by omega
+  simp only [chainNodeOf, project, BitVec.extractLsb'_toNat, Nat.shiftRight_zero,
+    Nat.shiftRight_eq_div_pow, BitVec.toNat_ofNat]
+  rw [Nat.mod_eq_of_lt h]
+  omega
+
+theorem stored_endpoint_packet {l : Layer} {H physical : Hash} {o v : MachineState}
+    {qs : List Query} {raw : RawTable} {sk : SecretKey}
+    (build : Builder physical l o v qs) (seed : seedWords o = seed128 sk)
+    (co : CoeffAt sk raw physical) (sch : Scheduled raw H physical)
+    (bound : (o.getReg .x11).toNat < treesL (LowerLeaf.layer l))
+    (i : Fin (leaves (layerNumber l).val)) (j : Fin 3) :
+    ∃ q, q ∈ queryList (mixed raw H) (allTrees 0) ∧
+      cls q = some (endpointClass (layerNumber l).val (o.getReg .x11).toNat i j) ∧
+      threeWords (fun k => v.getMem (source i.val k)) j.val = (project (H q)).val := by
+  have hf : i.val < _root_.Alias29.U2752.LogHeap.Logical.leaves l := by
+    cases l <;> exact i.isLt
+  let d := plain l+6+j.val
+  have hd : d < chains l := by
+    unfold d chains
+    have := j.isLt
+    omega
+  obtain ⟨_,_,leaf,word⟩ := build.sourceResult hf
+  rw [seed] at leaf
+  obtain ⟨z,disp,read⟩ := leafFacts co sch bound hf leaf
+  let X := ((reference raw H l (o.getReg .x11) i.val).getD d []).getLastD 0
+  have endRead : EndRead z d X := (read d hd).1
+  have saved (r : Fin 3) :
+      v.getMem (source i.val (3*j.val+r.val)) =
+        z.getMem (endpointAddr d + BitVec.ofNat 64 (8*r.val)) := by
+    have hk : 3*j.val+r.val < 9 := by have := j.isLt; have := r.isLt; omega
+    rw [word _ hk, disp.output.words _ hk, source_triple]
+  have w₀ : v.getMem (source i.val (3*j.val)) = z.getMem (endpointAddr d) := by
+    simpa only [Nat.add_zero, BitVec.add_zero] using saved (0 : Fin 3)
+  have w₁ : v.getMem (source i.val (3*j.val+1)) = z.getMem (endpointAddr d+8) := saved 1
+  have w₂ : v.getMem (source i.val (3*j.val+2)) = z.getMem (endpointAddr d+16) := saved 2
+  have triple : threeWords (fun k => v.getMem (source i.val k)) j.val = X.toNat := by
+    rw [threeWords, w₀, w₁, w₂]
+    exact endRead_nat endRead
+  obtain ⟨q,seen,tag,node⟩ := reference_last_packet raw H bound hf hd
+  have lEq : LowerLeaf.layer l = (layerNumber l).val := by cases l <;> rfl
+  have dEq : d = 18 + (layerNumber l).val % 2 + j.val := by cases l <;> rfl
+  have stEq : rounds l - 1 = stop (layerNumber l).val := by cases l <;> rfl
+  have clsQ : cls q = some (endpointClass (layerNumber l).val (o.getReg .x11).toNat i j) := by
+    simpa only [endpointClass, lEq, dEq, stEq] using tag
+  have keep : mixed raw H q = H q := by
+    rw [mixed, Uniform2752.Reader.PM.UpperWalk.mix, clsQ] <;> rfl
+  change X = chainNodeOf (mixed raw H q) at node
+  exact ⟨q,seen,clsQ,by rw [triple, node, keep, chainNodeOf_nat]⟩
+
+theorem stored_endpoint_of_scheduled {D : Finset Query} (hb : Bank.book ⊆ D)
+    {l : Layer} {H physical : Hash} {o v : MachineState}
+    {qs : List Query} {raw : RawTable} {sk : SecretKey}
+    (build : Builder physical l o v qs) (seed : seedWords o = seed128 sk)
+    (co : CoeffAt sk raw physical) (sch : Scheduled raw H physical)
+    (bound : (o.getReg .x11).toNat < treesL (LowerLeaf.layer l))
+    (i : Fin (leaves (layerNumber l).val)) (j : Fin 3) :
+    threeWords (fun k => v.getMem (source i.val k)) j.val =
+      (project ((Uniform2752.Reader.PM.UpperWalk.undo raw H D).reference hb
+        (q_end (layerNumber l).val (o.getReg .x11).toNat i j))).val := by
+  obtain ⟨q,seen,tag,stored⟩ := stored_endpoint_packet build seed co sch bound i j
+  have nBound : (o.getReg .x11).toNat < treesL (layerNumber l).val := by
+    cases l <;> exact bound
+  have reply := scheduled_terminal_of_undo hb sch _ _ ((layerNumber l).isLt.trans (by decide))
+    nBound i j seen tag
+  rw [stored, ← sch q seen _ tag, reply]
+
+theorem taggedLeaf_of_builder (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
+    {l : Layer} {H physical : Hash} {o v : MachineState}
+    {qs : List Query} {raw : RawTable} {sk : SecretKey}
+    (build : Builder physical l o v qs) (seed : seedWords o = seed128 sk)
+    (co : CoeffAt sk raw physical) (sch : Scheduled raw H physical)
+    (bound : (o.getReg .x11).toNat < treesL (LowerLeaf.layer l))
+    (same : ∀ (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      let q := q_end (layerNumber l).val (o.getReg .x11).toNat i j
+      (Uniform2752.Reader.PM.UpperWalk.undo raw H (domain a Q)).reference (bank a Q) q =
+        u.reference (bank a Q) q) :
+    TaggedLeaf physical l o (tau (bank a Q) (layerNumber l).val (o.getReg .x11).toNat
+      (shift a Q s u.posteriorOrdinary)) := by
+  obtain ⟨b,lead,built⟩ := build.cut
+  apply taggedLeaf_of_reference_endpoints a Q u s _ lead built
+  intro i j
+  rw [stored_endpoint_of_scheduled (bank a Q) build seed co sch bound i j, same i j]
+
+end PhysicalTerminal
+
 private theorem paidCell_off_quarter {D : Finset Query} {p : Place} {l : Layer}
     (j : PaidCell D p l) :
     ¬ ∃ r, isQuarter r ∧ ringQuery r = j.val.val := by
@@ -416,6 +537,7 @@ theorem source_pair_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 #print axioms scheduled_terminal_of_placed
 #print axioms scheduled_terminal_of_undo
 #print axioms taggedLeaf_of_reference_endpoints
+#print axioms PhysicalTerminal.taggedLeaf_of_builder
 #print axioms matches_paid_shift_iff
 #print axioms matches_paid_shift_of_fitted
 
