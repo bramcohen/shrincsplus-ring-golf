@@ -99,3 +99,92 @@ theorem finalCost_ok {a : Catalogue} {u : ℕ} {w : Fin 11}
   exact boundedSigned (A.exact (Or.inr rfl) hq rfl hj false (by simp) m)
     h hu (upwards_fits _ h unit)
 
+private theorem valid_5 {f : ℕ → Bool} {a : ℕ}
+    (h0 : slice f a 80 = true) (h1 : slice f (a+80) 80 = true)
+    (h2 : slice f (a+160) 80 = true) (h3 : slice f (a+240) 80 = true)
+    (h4 : slice f (a+320) 80 = true) : Valid f a (a+400) := by
+  have v0 := sliceValid h0
+  have v1 : Valid f (a+80) (a+160) := by simpa [Nat.add_assoc] using sliceValid h1
+  have v2 : Valid f (a+160) (a+240) := by simpa [Nat.add_assoc] using sliceValid h2
+  have v3 : Valid f (a+240) (a+320) := by simpa [Nat.add_assoc] using sliceValid h3
+  have v4 : Valid f (a+320) (a+400) := by simpa [Nat.add_assoc] using sliceValid h4
+  exact Valid.next (Valid.next (Valid.next (Valid.next v0 v1) v2) v3) v4
+
+theorem Bucket.good_of_4 {p : Bucket} {u : ℕ} {b : Fin 11} {n : ℕ} {x : Fin 16}
+    (hr : radix b.val = 255)
+    (h0 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 0 80 = true)
+    (h1 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 80 80 = true)
+    (h2 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 160 80 = true)
+    (h3 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 240 15 = true)
+    (hc : spectrum p.bins 255 = p.freq) :
+    p.Good u b n x :=
+  ⟨by apply Valid.done; rw [hr, ←fastRankEq]; exact Valid.next (Valid.next (Valid.next (sliceValid h0) (sliceValid h1)) (sliceValid h2)) (sliceValid h3),
+   by rw [hr]; exact hc⟩
+
+theorem Bucket.good_of_19 {p : Bucket} {u : ℕ} {b : Fin 11} {n : ℕ} {x : Fin 16}
+    (hr : radix b.val = 1445)
+    (h0 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 0 80 = true)
+    (h1 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 80 80 = true)
+    (h2 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 160 80 = true)
+    (h3 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 240 80 = true)
+    (h4 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 320 80 = true)
+    (h5 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 400 80 = true)
+    (h6 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 480 80 = true)
+    (h7 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 560 80 = true)
+    (h8 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 640 80 = true)
+    (h9 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 720 80 = true)
+    (h10 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 800 80 = true)
+    (h11 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 880 80 = true)
+    (h12 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 960 80 = true)
+    (h13 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1040 80 = true)
+    (h14 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1120 80 = true)
+    (h15 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1200 80 = true)
+    (h16 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1280 80 = true)
+    (h17 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1360 80 = true)
+    (h18 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1440 5 = true)
+    (hc : spectrum p.bins 1445 = p.freq) :
+    p.Good u b n x :=
+  ⟨by
+    apply Valid.done; rw [hr, ←fastRankEq]
+    exact Valid.next (Valid.next (Valid.next (Valid.next (Valid.next (Valid.next
+      (valid_5 h0 h1 h2 h3 h4) (valid_5 h5 h6 h7 h8 h9)) (valid_5 h10 h11 h12 h13 h14))
+      (sliceValid h15)) (sliceValid h16)) (sliceValid h17)) (sliceValid h18),
+   by rw [hr]; exact hc⟩
+
+theorem Bucket.good_of_26 {p : Bucket} {u : ℕ} {b : Fin 11} {n : ℕ} {x : Fin 16}
+    (hr : radix b.val = 2025)
+    (h0 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 0 80 = true)
+    (h1 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 80 80 = true)
+    (h2 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 160 80 = true)
+    (h3 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 240 80 = true)
+    (h4 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 320 80 = true)
+    (h5 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 400 80 = true)
+    (h6 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 480 80 = true)
+    (h7 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 560 80 = true)
+    (h8 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 640 80 = true)
+    (h9 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 720 80 = true)
+    (h10 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 800 80 = true)
+    (h11 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 880 80 = true)
+    (h12 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 960 80 = true)
+    (h13 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1040 80 = true)
+    (h14 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1120 80 = true)
+    (h15 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1200 80 = true)
+    (h16 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1280 80 = true)
+    (h17 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1360 80 = true)
+    (h18 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1440 80 = true)
+    (h19 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1520 80 = true)
+    (h20 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1600 80 = true)
+    (h21 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1680 80 = true)
+    (h22 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1760 80 = true)
+    (h23 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1840 80 = true)
+    (h24 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 1920 80 = true)
+    (h25 : slice (fastRank u b n (maskFlags x) p.bins p.rows p.size) 2000 25 = true)
+    (hc : spectrum p.bins 2025 = p.freq) :
+    p.Good u b n x :=
+  ⟨by
+    apply Valid.done; rw [hr, ←fastRankEq]
+    exact Valid.next (Valid.next (Valid.next (Valid.next (Valid.next
+      (valid_5 h0 h1 h2 h3 h4) (valid_5 h5 h6 h7 h8 h9)) (valid_5 h10 h11 h12 h13 h14))
+      (valid_5 h15 h16 h17 h18 h19)) (valid_5 h20 h21 h22 h23 h24)) (sliceValid h25),
+   by rw [hr]; exact hc⟩
+
