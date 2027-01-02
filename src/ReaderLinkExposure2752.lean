@@ -23,7 +23,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (treeKind cla
 namespace Exposure
 variable {D : Finset Query} {M : ℕ} {B : Type}
 
-abbrev Frame (B : Type) (D : Finset Query) := B × Finset Query × Tab D
+abbrev Frame (B : Type) (D : Finset Query) := B × ↥(D.powerset) × Tab D
 
 def hidden (D U : Finset Query) := D.filter fun q => q ∉ U ∧ treeKind (classifyQuery q)
 
@@ -54,9 +54,12 @@ theorem restore (U : Finset Query) (f : Tab D) :
 
 variable (setup : B → TableScan D M)
 
+def foot (A : TableScan D M) (f : Tab D) : ↥(D.powerset) :=
+  ⟨used A f,mem_powerset.mpr (filter_subset _ _)⟩
+
 def frame (b : B) (f : Tab D) : Frame B D :=
   let U := used (setup b) f
-  (b,U,mask U f)
+  (b,foot (setup b) f,mask U f)
 
 theorem stable (b : B) (f g : Tab D)
     (same : ∀ q, (¬ ∃ c, treeCells (inside D (used (setup b) f)) c = q) → g q = f q) :
@@ -73,7 +76,7 @@ theorem stable (b : B) (f g : Tab D)
   have hu : used (setup b) g = used (setup b) f := by
     unfold used
     rw [eq]
-  simp only [frame,hu]
+  have hf : foot (setup b) g = foot (setup b) f := Subtype.ext hu
   have hm : mask (used (setup b) f) g = mask (used (setup b) f) f := by
     funext q
     unfold mask
@@ -81,16 +84,16 @@ theorem stable (b : B) (f g : Tab D)
     · rfl
     · rename_i h
       exact same q (mt (selected _ _).mp h)
-  rw [hm]
+  simp only [frame,hf,hu,hm]
 
 variable (scan : Frame B D → TableScan D N) (rules : Frame B D → Records)
 
 def profile : Profile B (Frame B D) D N where
   record := frame setup
-  cells e := hidden D e.2.1
-  inside e := inside D e.2.1
+  cells e := hidden D e.2.1.val
+  inside e := inside D e.2.1.val
   tree _ _ h := (mem_filter.mp h).2.2
-  trace e := (TableScan.project (inside D e.2.1) e.2.2 (scan e)).trace
+  trace e := (TableScan.project (inside D e.2.1.val) e.2.2 (scan e)).trace
   records := rules
   stable := by
     intro e b f g he
