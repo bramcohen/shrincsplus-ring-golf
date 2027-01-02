@@ -368,6 +368,17 @@ def glue (a c : Finset (Wide.History2754.Plan H × ℚ)) :=
   let s := (a ×ˢ c).filter agree
   (s.image unionOf).image (pool s)
 
+private theorem choices_join (A B : Draws.Bundle H) :
+    (Draws.join A B).choices = glue A.choices B.choices := rfl
+
+private theorem choices_merge {q z : ℕ} {b : H → Run} {x : Row H 8}
+    (A B : Wide.History2754.Menu q z b x) :
+    (Wide.History2754.mergeMenus A B).choices = glue A.choices B.choices := rfl
+
+private theorem choices_merge7 {q z : ℕ} {r : H → Choice} {b : H → Run}
+    {P : Wide.History2754.Plan H → Prop} (A B : Discount.Menu7 q z r b P) :
+    (Discount.mergeMenus A B).choices = glue A.choices B.choices := rfl
+
 def lateSlots (ds : List (Fin 4)) := ds.filter (fun d => decide (Wide.deficient b 8 x d))
 def earlySlots (ds : List (Fin 4)) := ds.filter (fun d => decide (d ∈ Witness.suffix m k))
 
@@ -385,7 +396,7 @@ theorem priceLate (ds : List (Fin 4)) :
     rw [retain8,later,lateSlots,List.filter_cons]
     by_cases h : Wide.deficient b 8 x d
     · rw [dif_pos h,if_pos (decide_eq_true h),stackRun]
-      exact congrArg (glue (late q z b x d h rule n).choices) ih
+      rw [choices_merge, choices_join, ih] <;> rfl
     rw [dif_neg h,if_neg (by simpa using h)]
     exact ih
 
@@ -397,7 +408,7 @@ theorem priceEarly (ds : List (Fin 4)) :
     rw [retain7,sooner,earlySlots,List.filter_cons]
     by_cases h : d ∈ Witness.suffix m k
     · rw [dif_pos h,if_pos (decide_eq_true h),stackRun]
-      exact congrArg (glue (early q z r b m U k d h rule n).choices) ih
+      rw [choices_merge7, choices_join, ih] <;> rfl
     rw [dif_neg h,if_neg (by simpa using h)]
     exact ih
 end
@@ -431,7 +442,7 @@ theorem lateEval (ds : List (Fin 4)) (nodup : ds.Nodup) (f : Gain H) :
     (univ.filter fun i => b i=.dark) (lateSlots b x ds) (nodup.filter _)).bill f
 
 def quoteFine : Scheme :=
-  match firstLoss (Wide.deficient b 8 x) [0,1,2,3] with
+  match Wide.History2754.firstLoss (Wide.deficient b 8 x) [0,1,2,3] with
   | some d =>
     if 2 ≤ d.val ∧ (∀ i, Wide.deficient b 8 x i → i = d) then
       stages (ceilingDepth d) (catalogue d (ceilingDepth d)) (rule d) n

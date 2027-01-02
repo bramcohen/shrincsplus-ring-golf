@@ -133,7 +133,7 @@ theorem pair_step (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
   have x4u : u.getReg .x4 = addr j := fresh.frame.trans p4
   have x16u : u.getReg .x16 = slotAt j 0 := fresh.cursor.trans startE
   have x8u : u.getReg .x8 = slotAt j n := fresh.record.trans slotE
-  obtain ⟨w, out, x26w, (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl)⟩ := exit.scan
+  obtain ⟨w, out, x26w, memw⟩ := exit.scan
   have memp (q : Word) (h : 0x2060 ≤ q.toNat) : pp.getMem q = s.getMem q :=
     parsed.mem q (.inr h)
   have oldU : ∀ i (h : i < es.length), Slot u (slotAt j i) (modulus (j / 2)) es[i]
@@ -168,7 +168,7 @@ theorem pair_step (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
     omega
   have toT (i : Nat) (hi : i ≤ n) {md : Nat} {e : Ent} {l r tw : Nat}
       (h : Slot w (slotAt j i) md e l r tw) : Slot t (slotAt j i) md e l r tw :=
-    slot_congr (fun d hd => (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl) _ (ne4 i hi (8 * d) (by omega))) h
+    slot_congr (fun d hd => memw _ (ne4 i hi (8 * d) (by omega))) h
   have addrBig : 0x2060 ≤ (addr j).toNat := by rw [HT3.Frames.addr_nat (by omega)]; omega
   have start4 : extractWord32 (t.getMem (addr j)) 0 = extractWord32 (s.getMem (addr j)) 0 := by
     have e := exit.start
@@ -200,7 +200,7 @@ theorem pair_step (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
         congrArg BitVec.toNat e
       rw [slotN 24 (by decide) i hi] at h2
       simp at h2; omega
-    rw [(repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl) _ n1, memW _ n2, entry.mem _ (.inl (by rw [pslot, slotE, slot0]; simp; omega)),
+    rw [memw _ n1, memW _ n2, entry.mem _ (.inl (by rw [pslot, slotE, slot0]; simp; omega)),
       parsed.tree]
   · intro q hq
     simp only [Writes, not_or, not_and, not_lt] at hq
@@ -221,7 +221,7 @@ theorem pair_step (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
       by_cases h : 0x2000 ≤ q.toNat
       · right; exact hbuf h
       · left; omega
-    rw [(repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl) _ n1, memW _ n2, entry.mem _ far, parsed.mem _ buf]
+    rw [memw _ n1, memW _ n2, entry.mem _ far, parsed.mem _ buf]
 
 #print axioms pair_step
 

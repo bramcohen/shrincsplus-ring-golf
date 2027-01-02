@@ -42,16 +42,16 @@ theorem attached_frame (pc : t.pc = 0x13c0) (base : t.getReg .x2 = 0x18d0)
     (Eq.trans (b := w.getMem x) ?_ ?_))
   · change (profile.res.toState v).getMem x = v.getMem x
     apply Result.toState_getMem_frame
-    simp only [profile.res, List.mem_cons, List.not_mem_nil, or_false]
+    simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro y (rfl|rfl) <;> simp only [Addr.eval, E.eval, vb] <;>
       rintro rfl <;> exact absurd hx.2 (by decide)
   · change (pay.res.toState w).getMem x = w.getMem x
     apply Result.toState_getMem_frame
-    simp only [pay.res, List.mem_cons, List.not_mem_nil, or_false]
+    simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro y (rfl|rfl|rfl|rfl) <;> simp only [Addr.eval, E.eval, wb] <;>
       rintro rfl <;> exact absurd hx.2 (by decide)
   · apply Result.toState_getMem_frame
-    simp only [save.res, List.mem_cons, List.not_mem_nil, or_false]
+    simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro y (rfl|rfl|rfl) <;> simp only [Addr.eval, E.eval, base] <;>
       rintro rfl <;> exact absurd hx.2 (by decide)
 
@@ -150,15 +150,26 @@ private theorem decoded_body (base : t.getReg .x2 = 0x18d0) (args : Arguments t 
   exact finish_profile (u := Fields.suffix0 0x16dc t) (p := p) base
     (low.trans first) (col.trans args.column) (slot.trans args.slot) (row.trans args.row) packed
 
+theorem save_pay_digest (base : t.getReg .x2 = 0x18d0) :
+    (pay.res.toState (save.res.toState t)).getMem 4160 = t.getMem 4160 := by
+  let w := save.res.toState t
+  have wb : w.getReg .x2 = 0x18d0 := base
+  refine Eq.trans (b := w.getMem 4160) ?_ ?_
+  · change (pay.res.toState w).getMem 4160 = w.getMem 4160
+    apply Result.toState_getMem_frame
+    simp only [List.mem_cons, List.not_mem_nil, or_false]
+    rintro y (rfl|rfl|rfl|rfl) <;> simp only [Addr.eval, E.eval, wb] <;> decide
+  · change (save.res.toState t).getMem 4160 = t.getMem 4160
+    apply Result.toState_getMem_frame
+    simp only [List.mem_cons, List.not_mem_nil, or_false]
+    rintro y (rfl|rfl|rfl) <;> simp only [Addr.eval, E.eval, base] <;> decide
+
 theorem decoded (pc : t.pc = 0x13c0) (base : t.getReg .x2 = 0x18d0)
     (run : Steps image t 310 424 u) (args : Arguments t a p)
     (pick : Digest.pick mark a = some p) (digest : t.getMem 4160 = a.extractLsb' 0 64) :
     Decoded u p := by
   rw [attached_eq pc base run]
-  have raw : (pay.res.toState (save.res.toState t)).getMem 4160 = t.getMem 4160 := by
-    simp only [Result.toState_getMem, Result.toState_getReg, save.res, pay.res,
-      memEval, Addr.eval, E.eval, RegFile.get, BinOp.eval, base]
-    rfl
+  have raw := save_pay_digest base
   refine decoded_body (a := a) (t := pay.res.toState (save.res.toState t)) base ?_ ?_
   · exact ⟨⟨args.row,args.slot⟩,args.valid,args.token,args.column⟩
   · rw [raw, digest, first_word pick]
