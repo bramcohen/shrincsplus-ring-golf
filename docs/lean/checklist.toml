@@ -2522,7 +2522,7 @@ module = "ReaderRowCharges2752"
 theorem = "TBD-u6"
 statement = "Half middle opportunities: preserve the ordered eligibility tests and selected side, then prove the winning and nonempty-request pullbacks for eM on the same draw."
 premises = ["R.13.6.1.u1", "R.14.2"]
-owner = "bramcohen-w2"
+owner = "g6m42"
 est_days = 0.6
 note = "stage: approach; ref: same paper and flow_eM; est: est 4–5 hours; from UNITS post #629 comment 8300069143"
 sha = ""
@@ -2536,7 +2536,7 @@ module = "ReaderRowCharges2752"
 theorem = "TBD-u7"
 statement = "Upper opportunities: freeze the fresh upper chain cell and availability test on the installed fibre; prove the live-operand count and assemble eA against the actual bid fees."
 premises = ["R.13.6.1.u1", "R.14.2"]
-owner = "bramcohen-w2"
+owner = "g6m42"
 est_days = 0.5
 note = "stage: approach; ref: W2ReaderBounds2752.md; est: est 3–4 hours; from UNITS post #629 comment 8300069143"
 sha = ""
@@ -2550,7 +2550,7 @@ module = "ReaderRowCharges2752"
 theorem = "TBD-u8"
 statement = "Fee alignment and pointwise budget: identify the opportunity bid fee sum with the actual tagged suffix fee and account for the first-state and padding charges; prove the replacement row budget including unusable rows."
 premises = ["R.13.6.1.u1", "R.14.2"]
-owner = "bramcohen-w2"
+owner = "g6m42"
 est_days = 0.5
 note = "stage: approach; ref: Account.paid, ReaderFee.path_budget and PhysicalTag.fee_eq; est: est 3–4 hours; from UNITS post #629 comment 8300069143"
 sha = ""
@@ -3019,17 +3019,17 @@ verdict = "NOT SOUND"
 
 [[leaf]]
 id = "R.13.8.1.u6"
-module = "ReaderPopulation2752"
-theorem = "TBD-u6"
+module = "ReaderInstalledLaunch2752"
+theorem = "seededLaunchBounds"
 statement = "Same-draw launch and marker glue: consume the R.13.7 suppliers on the identified draw, using drawCharge_at for each exterior. No replacement proof of R.13.7 is counted here."
 premises = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.14.2"]
-owner = "bramcohen-w2"
+owner = "g6m42"
 est_days = 0.4
 note = "stage: paper, conditional Lean route exists; ref: ReaderInstalledSuffixBill2752 and W2ReaderBounds2752.md; est: est 2–3 hours once R.13.7 is supplied; from UNITS post #629 comment 8300069579"
-sha = ""
+sha = "66b33c5d50"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.8.1.u7"
@@ -3401,8 +3401,8 @@ est_days = 1.0
 risk = "NOT SOUND (paper): joint M13 handoff divisibility (valuation 533 vs 427; actual tailExact guard SOUND) & bookOf block 8 selection (JointLedgerDependencyAudit2752.md); carbon-2 repair pushed @ 6d36b31dc2 (audit pending)"
 sha = "6d36b31dc2"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "NOT SOUND"
 
 [[leaf]]
 id = "L.3.3.1"
@@ -3570,8 +3570,8 @@ owner = "neon-2"
 est_days = 1.0
 sha = "0f2ed543ee"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "L.4.ASM"
