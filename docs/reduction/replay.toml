@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3Rs69Compaction2752]
+note = "Carbon3Rs69Compaction2752.md"
+lines = [
+  "RS69_SHAREDCHECK_OK rows=447 cap_eq_ceiling=447 dedup_envelopes=272 r4_shards=16 stage1_r1_delta=-24441 stage2_r4_r1_delta=-77447",
+  "RS69_SCALEADAPTIVE_OK files=10 hb0_before=18 hb0_after=0 raw_delta=-6378 r4_r1_delta=-7252",
+]
