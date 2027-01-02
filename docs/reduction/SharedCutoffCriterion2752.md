@@ -73,3 +73,35 @@ blocks, but neither states this all-frame discovery condition. Once it
 is supplied, `catalogue_side_projection`,
 `catalogue_reach_supplies`, and `ht_clock_of_supplied_joins` assemble
 the physical catalogue clock without a further probabilistic step.
+
+## Route through the existing shortage certificate
+
+`TreeModel.joinNode_fixed_short_of_old_square` already proves that a
+deficiency in the old child square at a charged internal node implies
+the corresponding `joinNodeFixedSite.short` event. Its hypothesis uses
+the full old square, even if enlarged `evalSlot` later fills the
+output. It is therefore the relevant certificate for the example
+above; the local `TreeModel.oldShort` field is weaker at this point.
+
+Here is a conditional induction that avoids replacing the old-square
+test by enlarged success. At the root, take the initial demand `T₁`
+no larger than the number of offers guaranteed by `Root.Good`.
+`Root.Good` gives at least that many discoveries in the old root
+square. At a charged internal frame `j`, assume both children evaluated
+to lists and the frame's fixed-site shortage event is absent. Also
+assume its recursively assigned demand satisfies `Tⱼ ≤ oldCapⱼ`.
+If the old square had fewer than `Tⱼ` discoveries, it would have fewer
+than `oldCapⱼ`, so `joinNode_fixed_short_of_old_square` would give the
+excluded shortage. Hence the old square supplies `Tⱼ`. The clock
+bound `reach rho_j Tⱼ ≤ 2*C_j` makes both child demands at most `C_j`.
+When `C_j` is the child old capacity, the same argument can continue
+down the tree. The uncharged `square` nodes compare every pair, and
+their `n ≤ C_j*C_j` construction bound supplies their old square once
+both child lists have length at least `C_j`. Leaves require no
+discovery condition.
+
+The Lean supplier still needs to identify each model join with the
+appropriate fixed site and prove that its completed words use the same
+embedded answer slots as that site's shortage certificate. It also
+needs successful child evaluation and the initial root demand bound.
+These are separate from the deterministic cutoff equivalence above.
