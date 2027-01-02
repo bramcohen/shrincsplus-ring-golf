@@ -2976,3 +2976,22 @@ needs = ["git"]
 commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
 line_count = 2
 sha256 = "403fa03ac845d4f5c241cfe5ea9eb7a828490210ba659679f246ccabf9c3a255"
+
+[size_combined_2752]
+note = "SizeCombined2752.md"
+needs = ["git"]
+commits = [
+  "561069c34debdb36deebb6ee699de37850895de3",
+  "16a498a2bfea3af5f2c861da02e8f8701ade4ba0",
+  "ad49831ea5302a6ce03f3be0427e7e190ace20e4",
+  "3322c5540a2e4abf963b705adbd69970528c9346",
+  "70cc044bd3bc126a03de2187b87b67ad96b58f8c",
+  "ef9054dce4bbd734b8ea394350c9e8a1385b36af",
+  "621364ce0b063aa8ebf775018d2a203af1e1f49b",
+  "d4d6bb850db3010a2e014643c134d6008bddc707",
+  "116bc0ac0b94a1faa9d805c0a6f47b11df8aec06",
+  "4b2f747356563e5a67093cef53291216db0822f5",
+  "fa76a6e26b7d657aceedc67aeb2d9429e30c44dc"
+]
+line_count = 11
+sha256 = "886c252c635bbce2b7fc186b773e498ab5d1ab5383fef24237cf92484878fd9c"

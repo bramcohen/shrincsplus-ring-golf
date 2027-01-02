@@ -77,3 +77,9 @@ The pass changed 635 of 1,060 sites across 29 files, inlined 943
 bindings and added 667 aliases. Different atom lengths after name
 shortening affect the profitability test. Both submissions exceed
 32 MiB. Full packed elaboration and comparator checks remain gaps.
+
+The pilot described above passed tools/build.py on Lean 4.33.1.
+The measured run log contained 18 compiled modules, including
+Alias29DigestGateCode, PairWriteCode, ChainDigitCode, FoldRoundCode
+and PathMergeCode. This checks the five transformed source modules
+with their dependencies, leaving the rest of the packed tree open.

@@ -54,3 +54,12 @@ compares the entire list of pairs for each q. Measured separately
 with tools/build.py at Lean 4.33.1, both modules passed. These are
 reflexivity proofs against the original literals after eval%
 elaboration. They do not test the full consumer modules.
+
+Measured in the integration draft by comparing UTF-8 file lengths
+against the pin, the books including the unchanged index went from
+194,496 to 57,181 B. Uniform2752LargeFirstCheck grew from 856 to
+1,191 B. Uniform2752SweepSelectionCert went from 38,490 to 4,678 B.
+The net raw saving is 170,792 B. Running tools/build.py --check-imports
+on Uniform2752LargeFirstBooks and Uniform2752SweepSelectionCert
+reported 3,323 modules, 110 external imports, zero unresolved imports
+and zero excluded-table references. Full elaboration is still open.
