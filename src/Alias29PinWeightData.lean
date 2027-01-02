@@ -4,12 +4,12 @@ namespace Short2755.Primary.RootGame.Alias29.Reentry.Cover
 set_option maxRecDepth 50000
 set_option maxHeartbeats 80000000
 private def proposeRows (h : Nat) : Nat :=
-  ((List.range (2^h)).reverse).foldl (fun z r =>
-    (List.range h).foldl (fun a i =>
+  ((List.range (2^h)).reverse).foldl (fun (z r : Nat) =>
+    (List.range h).foldl (fun (a i : Nat) =>
       let u := endpoint h r i
       let w := if u = (↑(2^h : Nat) : Int) then denom
                else (mass h z r u h + 3) / 4
-      a + (w <<< (24*(h*r+i)))) z) 0
+      a + Nat.shiftLeft w (24 * (h * r + i))) z) 0
 
 def weights1 : ℕ := eval% (proposeRows 1)
 theorem check1 : check 1 weights1 := by
