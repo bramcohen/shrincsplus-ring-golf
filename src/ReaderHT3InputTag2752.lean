@@ -822,9 +822,12 @@ theorem metered_firstShot_wins (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 
 open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
 
+def sourceFirstSalt {V : Type} (src : ReturnChoice.Source V) (m : Message) :
+    Alias29.Contest.SaltWire.Salt :=
+  Uniform2752.Loop.nonce (starts src.salt m) (2^25) (2^25-1)
+
 def sourceFirstPick {V : Type} (src : ReturnChoice.Source V) (m : Message) : Option Place :=
-  let salt := Uniform2752.Loop.nonce (starts src.salt m) (2^25) (2^25-1)
-  pick (mark src.pair) (src.hash (msg salt m))
+  pick (mark src.pair) (src.hash (msg (sourceFirstSalt src m) m))
 
 theorem fitted_firstPick_eq {V : Type} {src : ReturnChoice.Source V}
     {D : Finset Query} {trial : Trial Empty} (fit : src.Fits D trial) (m : Message) :
@@ -834,7 +837,7 @@ theorem fitted_firstPick_eq {V : Type} {src : ReturnChoice.Source V}
   change pick (mark src.pair) (trial.h (index (tailEntry trial.sk m) trial.h 0)) = _ at actual
   obtain ⟨_,_,_,_,cover,_,_,_,attach,salt,keep⟩ := fit
   have start := starts_eq src.salt salt attach.key_eq keep cover m
-  unfold sourceFirstPick
+  unfold sourceFirstPick sourceFirstSalt
   rw [actual,saltAt,← start] <;> rfl
 
 theorem fitted_firstPick_available_iff {V : Type} {src : ReturnChoice.Source V}

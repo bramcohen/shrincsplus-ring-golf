@@ -5,9 +5,17 @@ import ReaderFocusedOwnerPublic2752
 /-! Reduce actual frame readback to the two outcome guards at that frame. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
-open ShrincsGolf
+open ShrincsGolf OracleComp
 open Alias29.Images.Tree (seed128)
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752 SignerLog Top)
+open Alias29.U2752.Signer (TopTokens)
+open Alias29.U2754.Images (Bank)
+open Uniform2752.Reader.Program (queryList)
+open Uniform2752.Reader.PlaceLayers (layerLeaves)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+  (TopReplay)
+
 open Alias29.Contest (extend)
 open Alias29.Digest (Answer)
 open Alias29.U2754.Images (request untouched)
@@ -238,9 +246,10 @@ theorem frameDecoder_shape (raw : Alias29.U2754.Images.RawTable)
     · exact screened_shape _ _
     · exact Or.inl rfl
 
-theorem digest_frame_iff {coin : Draw} {V : Type} (u : Snapshot (domain a Q) coin)
-    (signing : Signing) (menu : Menu V) (s : SeedWords) (k : Salt × Message) :
-    let service := signing.digest menu (u.reference (bank a Q)) k
+private theorem digest_frame_iff_of_word {coin : Draw} {V : Type} (u : Snapshot (domain a Q) coin)
+    (signing : Signing) (menu : Menu V) (s : SeedWords) (k : Salt × Message)
+    (H : Hash) (word : H (msg k.1 k.2) = observedWords a Q u.posteriorOrdinary k) :
+    let service := signing.digest menu H k
     let posterior := frameDecoder a Q input u.raw u.posteriorOrdinary s
       (observedWords a Q u.posteriorOrdinary k)
     service = posterior ↔ service.isSome = posterior.isSome := by
@@ -251,13 +260,22 @@ theorem digest_frame_iff {coin : Draw} {V : Type} (u : Snapshot (domain a Q) coi
   · intro same
     let w := observedWords a Q u.posteriorOrdinary k
     have hs : service = none ∨ service = some w.toFin := by
-      change signing.digest menu (u.reference (bank a Q)) k = none ∨
-        signing.digest menu (u.reference (bank a Q)) k = some w.toFin
-      rw [← u.reference_frame a Q k]
-      exact digest_shape signing menu (u.reference (bank a Q)) k
+      change signing.digest menu H k = none ∨
+        signing.digest menu H k = some w.toFin
+      rw [← word]
+      exact digest_shape signing menu H k
     have hd : posterior = none ∨ posterior = some w.toFin :=
       frameDecoder_shape a Q input u.raw u.posteriorOrdinary s w
     rcases hs with ser | ser <;> rcases hd with dec | dec <;> simp_all
+
+theorem digest_frame_iff {coin : Draw} {V : Type} (u : Snapshot (domain a Q) coin)
+    (signing : Signing) (menu : Menu V) (s : SeedWords) (k : Salt × Message) :
+    let service := signing.digest menu (u.reference (bank a Q)) k
+    let posterior := frameDecoder a Q input u.raw u.posteriorOrdinary s
+      (observedWords a Q u.posteriorOrdinary k)
+    service = posterior ↔ service.isSome = posterior.isSome :=
+  digest_frame_iff_of_word a Q input u signing menu s k
+    (u.reference (bank a Q)) (reference_frame a Q u k)
 
 open FrameDigest (allowed pairCarry picked)
 
@@ -369,6 +387,82 @@ theorem digest_live_frame_iff_reverse_reach {coin : Draw} (u : Snapshot (domain 
   rw [digest_live_frame_iff_at_pick a Q input u x owner menu game shell tree rule k on]
   exact ⟨fun eq p pickP => (eq p pickP).2,fun back p pickP =>
     ⟨posteriorWins_mem_shiftedKeep_of_trueReplies a Q input u x owner menu p words,back p pickP⟩⟩
+
+theorem placed_frame_word {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (k : Salt × Message) :
+    u.placed (bank a Q) (msg k.1 k.2) = observedWords a Q u.posteriorOrdinary k := by
+  have low := msg_low k.2 k.1
+  exact (placed_eq_reference_of_other_byte u (bank a Q) (q := msg k.1 k.2)
+    (by omega) (by omega)).trans (reference_frame a Q u k)
+
+theorem normalized_placed_eq_of_top_triples {D : Finset Query} {coin : Draw}
+    (u : Snapshot D coin) (hb : Bank.book ⊆ D)
+    (triples : Top.triples (evalWithAnswerFn (TopReplay.mixed u.raw (u.placed hb))
+          (layerLeaves 0 3 0)) =
+        Top.triples (evalWithAnswerFn (TopReplay.mixed u.raw (u.reference hb))
+          (layerLeaves 0 3 0))) :
+    TopReplay.normalized u.raw (u.placed hb) = TopReplay.normalized u.raw (u.reference hb) := by
+  have scan : TopReplay.scan u.raw (u.placed hb) = TopReplay.scan u.raw (u.reference hb) := by
+    unfold TopReplay.scan
+    rw [triples]
+  have same (q : Query) (seen : q ∈ queryList (u.placed hb) (TopReplay.scan u.raw (u.placed hb))) :
+      u.placed hb q = u.reference hb q := by
+    have cls := (TopReplay.treeList (TopReplay.scan u.raw (u.placed hb)) (u.placed hb)
+      (Top.scan_queries TopReplay.scanTags _) q seen).2
+    exact placed_eq_reference_of_unclassified u hb cls
+  have run := (Uniform2752.Reader.FocusedFoot.queryList_and_eval_eq
+    (TopReplay.scan u.raw (u.placed hb)) (u.placed hb) (u.reference hb) same).2
+  unfold TopReplay.normalized
+  rw [← scan,run]
+
+theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
+    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (m : Message) {trial : Trial Empty}
+    (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
+    let src := posteriorPlacedSourceWith a Q input u x owner menu
+    let old := posteriorSourceWith a Q input u x owner menu
+    let r := posteriorPlacedRowWith a Q input u x owner menu game shell tree rule
+    let k := (sourceFirstSalt src m,m)
+    src.Fits (domain a Q) trial →
+    TopTokens.mark src.pair = TopTokens.mark old.pair →
+    (∀ p, sourceFirstPick src m = some p → src.menu.active p) →
+    r.signing.digest r.menu (u.placed (bank a Q)) k =
+      frameDecoder a Q input u.raw u.posteriorOrdinary x.1 (observedWords a Q u.posteriorOrdinary k) := by
+  intro src old r k fit marks active
+  let f := rowDecisions a Q input u.posteriorOrdinary x.1
+  let w := observedWords a Q u.posteriorOrdinary k
+  have word := placed_frame_word a Q u k
+  have usable : Short2755.Primary.RootGame.CellChoice.Build.KeyTail.usable f := by
+    simpa only [frameLive,decide_eq_true_eq] using live
+  have signing : (r.signing.digest r.menu (u.placed (bank a Q)) k).isSome = true ↔
+      ∃ p, picked r.signing.pair w p ∧ r.signing.accepted p := by
+    rw [FrameDigest.signing_isSome_iff_pick,word]
+  have carry : Uniform2752.Reader.ConcreteKernel.InstalledPosterior.carryOfTop
+      u.raw u.posteriorOrdinary = pairCarry old.pair :=
+    source_pair_carry a Q input u x owner menu
+  have decoder : (frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w).isSome = true ↔
+      ∃ p, picked r.signing.pair w p ∧ p ∈ FrameDigest.keep f := by
+    rw [frameDecoder,carry_shift,carry,FrameDigest.decoder_isSome_iff_pick]
+    have mark : TopTokens.mark r.signing.pair = TopTokens.mark old.pair := marks
+    simp only [FrameDigest.picked,← mark,FrameDigest.allowed_iff_usable_keep,usable,true_and]
+  have bridge (p : Place) (selected : picked r.signing.pair w p) :
+      r.signing.accepted p ↔ p ∈ FrameDigest.keep f := by
+    have hit : sourceFirstPick src m = some p := by
+      unfold sourceFirstPick
+      change pick (TopTokens.mark r.signing.pair) (u.placed (bank a Q) (msg k.1 k.2)) = some p
+      rw [word]
+      exact selected
+    exact posteriorPlacedWins_iff_shiftedKeep_at_firstPick a Q input u x owner menu p m
+      fit (active p hit) hit
+  have bits := signing.trans (((FrameDigest.agree_iff_at_pick _ _).2 bridge).trans decoder.symm)
+  exact (digest_frame_iff_of_word a Q input u r.signing r.menu x.1 k
+    (u.placed (bank a Q)) word).2 ((FrameDigest.eq_true_iff_eq _ _).1 bits)
+
+#print axioms placed_frame_word
+#print axioms normalized_placed_eq_of_top_triples
+#print axioms placed_digest_live_frame_eq_at_firstPick
 
 theorem service_candidate_frame {coin : Draw} (u : Snapshot (domain a Q) coin)
     (i : Fin (decoded a Q input).N)

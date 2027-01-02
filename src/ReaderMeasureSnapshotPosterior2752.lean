@@ -273,12 +273,10 @@ theorem posteriorSourceWith_reachedObservation {coin : Draw}
     (posteriorSourceWith_fixed a Q input u payload owner baseMenu) pack
   exact posteriorSourceWith_activeObservation a Q input u payload owner baseMenu eligible active
 
-def posteriorRowWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
-    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
+private def posteriorRowForSource (payload : Payload) (source : ReturnChoice.Source Supplier.Var)
     (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
     (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
     SignedRow Supplier.Var :=
-  let source := posteriorSourceWith a Q input u payload owner baseMenu
   let shell := match payload.2.2.2.2 with
     | none => shell
     | some selector => {shell with selector := selector}
@@ -293,6 +291,22 @@ def posteriorRowWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : P
     input := source.menu
     seed := source.seed
     tree := tree }
+
+def posteriorRowWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
+    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
+    SignedRow Supplier.Var :=
+  posteriorRowForSource a Q payload (posteriorSourceWith a Q input u payload owner baseMenu)
+    game shell tree rule
+
+def posteriorPlacedRowWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
+    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
+    SignedRow Supplier.Var :=
+  posteriorRowForSource a Q payload (posteriorPlacedSourceWith a Q input u payload owner baseMenu)
+    game shell tree rule
 
 def posteriorSource (u : Snapshot (domain a Q) (posteriorCoin a Q input))
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
