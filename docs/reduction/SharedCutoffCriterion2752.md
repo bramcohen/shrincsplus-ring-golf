@@ -96,12 +96,36 @@ the physical catalogue clock without a further probabilistic step.
 
 ## Route through the existing shortage certificate
 
-`TreeModel.joinNode_fixed_short_of_old_square` already proves that a
-deficiency in the old child square at a charged internal node implies
-the corresponding `joinNodeFixedSite.short` event. Its hypothesis uses
-the full old square, even if enlarged `evalSlot` later fills the
-output. It is therefore the relevant certificate for the example
-above; the local `TreeModel.oldShort` field is weaker at this point.
+The green base has `TreeModel.joinNode_fixed_short`, but it does **not**
+yet have `joinNode_fixed_short_of_old_square`. The latter is a needed
+lemma: a deficiency in the old child square at a charged internal node
+implies the corresponding `joinNodeFixedSite.short` event. Its
+hypothesis uses the full old square, even if enlarged `evalSlot` later
+fills the output. It is therefore the relevant certificate for the
+example above; the local `TreeModel.oldShort` field is weaker at this
+point.
+
+Its exact conclusion, with `m = (widths k).get d.succ` and the same
+`left`, `right`, `emb`, `hL`, `hR`, and `hagree` parameters as
+`joinNode_fixed_short`, is:
+
+```lean
+(hlt : (disc agree xs ys (2 * m)).length <
+    (widths k).get d.castSucc) :
+  (joinNodeFixedSite k d left right newCap hL_old hR_old emb).short
+    (fun t => lowBits 120 (ω t))
+```
+
+From successful child evaluation, `slot_spec` gives at least `m`
+entries in `xs` and `ys`. Their first `m` entries equal the decoded
+old output slots by `slot_entry`. The existing
+`disc_length_eq_cntS` equality therefore identifies this old-square
+discovery count with `cntS` of the two fixed-site slot blocks. Rewrite
+`hlt` by that equality and unfold `Fixed.short` and
+`joinNodeFixedSite`; this is the target. Unlike
+`joinNode_fixed_short`, no enlarged `stopStep`, `List.take`, or output
+`evalSlot` case analysis is needed. The result is valid even when
+the enlarged join succeeds.
 
 Here is a conditional induction that avoids replacing the old-square
 test by enlarged success. At the root, take the initial demand `T₁`
