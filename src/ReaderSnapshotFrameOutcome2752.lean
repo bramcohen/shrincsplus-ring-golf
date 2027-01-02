@@ -12,9 +12,13 @@ open Alias29.Digest (Answer)
 open Alias29.U2754.Images (request untouched)
 open Uniform2752.Digest (pick)
 open Uniform2752.Digest.Payment (held)
+open Uniform2752.Reader.PaidCylinder (paidBase)
+open Uniform2752.Reuse.Mask (layoutDeep)
+open Uniform2752.Reuse.Mask.LogRows
+  (clearAt mem_keep_decisions_iff ownerCarry)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior
   (decoded decoded_live_frames observedWords frameLive frameDecoder Payload rowDecisions
-    carry_shift)
+    carry_shift shift)
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Panel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -295,6 +299,26 @@ theorem digest_live_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) c
   rw [digest_frame_iff_at_pick a Q input u x owner menu game shell tree rule k]
   simp only [FrameDigest.allowed_iff_usable_keep, ok, true_and]
 
+theorem digest_live_frame_iff_paid_success {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
+    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (k : Salt × Message)
+    (on : frameLive a Q input u.posteriorOrdinary x.1 = true) :
+    let r := posteriorRowWith a Q input u x owner menu game shell tree rule
+    let w := observedWords a Q u.posteriorOrdinary k
+    let y := shift a Q x.1 u.posteriorOrdinary
+    let C := paidBase (bank a Q) input
+    r.signing.digest r.menu (u.reference (bank a Q)) k =
+      frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w ↔
+      ∀ p, picked r.signing.pair w p →
+        (r.signing.accepted p ↔ clearAt (bank a Q) C p y ∧
+          C.ownerExitOne p (ownerCarry (bank a Q) C p y)
+            (fun j => y ((layoutDeep (domain a Q)).leaf.block p j))) := by
+  intro r w y C
+  rw [digest_live_frame_iff_at_pick a Q input u x owner menu game shell tree rule k on]
+  simp only [rowDecisions, FrameDigest.keep, mem_keep_decisions_iff]
+
 theorem service_candidate_frame {coin : Draw} (u : Snapshot (domain a Q) coin)
     (i : Fin (decoded a Q input).N)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
@@ -323,7 +347,7 @@ theorem service_candidate_frame {coin : Draw} (u : Snapshot (domain a Q) coin)
   exact read k
 
 #print axioms digest_frame_iff
-#print axioms digest_live_frame_iff_at_pick
+#print axioms digest_live_frame_iff_paid_success
 #print axioms service_candidate_frame
 
 end
