@@ -20,12 +20,14 @@ set_option exponentiation.threshold 10000
 
 namespace Uniform2752.Reader.ConcretePopulation
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (castQ biasFactor)
-open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
-open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (biasFactor)
+open Short2755.Primary.RootGame.Alias29.External (config)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
+open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (RawTable Bank)
-open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2754.Images (RawTable)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
@@ -53,7 +55,7 @@ noncomputable section
 for a fixed signing `input`, selector `sel`, and panel map `panels`, using `C := paidBase (bank a Q) input`
 and constant rows `fun _ _ => Ut₀/Us₀/Ub₀/Uo₀ (bank a Q) C`. -/
 structure ConcretePopulationSpec
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (sel : (forwardLeaves (domain a Q) (bank a Q)
         (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -68,7 +70,7 @@ structure ConcretePopulationSpec
         (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
         (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
         (paidBase (bank a Q) input) sel).T.B →
-      PhysicalTag SignerLog.sub.sizes Empty) : Type 1 where
+      PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty) : Type 1 where
   B_ker : Type
   X_ker : Type
   [finB : Fintype B_ker]
@@ -239,12 +241,12 @@ structure ConcretePopulationSpec
       Pr[= H | tab (fun _ : Salt × Message =>
         ReaderCharge.optionsAt F tg.T Q
           (slots tg.T a Q panels b₀) b)]
-  complete : SignerLog.sub.Completeness
+  complete : _root_.Alias29.U2752.SignerLog.sub.Completeness
 
 attribute [instance] ConcretePopulationSpec.finB ConcretePopulationSpec.finX
 
 namespace ConcretePopulationSpec
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
   {sel : (forwardLeaves (domain a Q) (bank a Q)
       (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -259,22 +261,22 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
       (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
       (paidBase (bank a Q) input) sel).T.B →
-    PhysicalTag SignerLog.sub.sizes Empty}
+    PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty}
   (S : ConcretePopulationSpec a Q input sel panels)
 
-abbrev D (a : Adversary SignerLog.sub.sizes) (Q : ℕ) := domain a Q
-abbrev hb (a : Adversary SignerLog.sub.sizes) (Q : ℕ) := bank a Q
-abbrev C (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+abbrev D (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) := domain a Q
+abbrev hb (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) := bank a Q
+abbrev C (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : ShrincsGolf.Input legacy2752.sizes .sign) :=
   paidBase (bank a Q) input
-abbrev F (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+abbrev F (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : ShrincsGolf.Input legacy2752.sizes .sign) :=
   productFail (L2752 (domain a Q))
     (W2752 (fun _ _ => Ut₀ (bank a Q) (C a Q input))
       (fun _ _ => Us₀ (bank a Q) (C a Q input))
       (fun _ _ => Ub₀ (bank a Q) (C a Q input))
       (fun _ _ => Uo₀ (bank a Q) (C a Q input)))
-abbrev tg (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+abbrev tg (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (sel : (forwardLeaves (domain a Q) (bank a Q) (C a Q input)).2.2.LiveLeaf
       (fun k => usable (F a Q input k)) → Draw) :=
@@ -429,7 +431,7 @@ def obsHead : Rows (tg a Q input sel).T a (domain a Q) (Fin S.dk.N) → Starts �
 
 /-- Discharged `idle_of_unusable` (`K2` `idle_of_perm`). -/
 theorem idle_of_unusable (i : PairGrid (S.P.space (Q - 6))) (hnu : ¬ S.B.usable i.1) :
-    gridTag (tg a Q input sel).T a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i = none := by
+    gridTag (F := F a Q input) (tg a Q input sel).T a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i = none := by
   letI : Nonempty (Fin S.dk.N) := S.neFin
   exact idle_of_perm (F a Q input) (tg a Q input sel).T a (domain a Q) Q (Fin S.dk.N)
     S.fresh' S.same' S.P S.back S.tagRow_fresh S.hdead i hnu

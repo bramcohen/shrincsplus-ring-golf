@@ -24,8 +24,10 @@ def Recorded (x : Paid) (a : MachineState) : Prop :=
     ∃ L, Before x.h r.a r.wire 1 L ∧
       ∀ m, m < 8 * 2^Forward.depth r.a → ordinaryNode a (Row2.dst .labels m) = L m
 
-theorem Recorded.rows (saved : Recorded x a) : OrdinaryRows x a := by
-  constructor
+theorem Recorded.rows (saved : Recorded x a)
+    (log : ∃ d w y u z b, Front x d w y u z a b ∧ Launch x d w ∧ StoredLog x.h x.p z a) :
+    OrdinaryRows x a := by
+  refine ⟨log,?_⟩
   intro d₀ w₀ z₀ s i b₀ u₀ d₁ w₁ z₁ y₀ r _ copy
   obtain ⟨d,w,y,u,z,b,f,launch,rows⟩ := saved
   obtain ⟨L,path,data⟩ := rows r copy

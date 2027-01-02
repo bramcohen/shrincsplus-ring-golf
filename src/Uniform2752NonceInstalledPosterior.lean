@@ -8,7 +8,9 @@ import Uniform2752ReaderPanels
 /-! See `docs/reduction/NonceSlotMarginal2752.md`. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog legacy2752 Top)
+open _root_.Alias29.U2752 (legacy2752)
+open _root_.Alias29.U2752.SignerLog renaming sub → signSub
+open _root_.Alias29.U2752.Top renaming markFor → markForLeaf
 open _root_.Alias29.Contest (extend)
 open _root_.Alias29.Images.FieldTree (Node)
 open _root_.Alias29.U2754.Images (RawTable)
@@ -45,13 +47,18 @@ abbrev Payload := SeedWords × SaltWords × SecretKey × (↥msgCoordinates → 
 variable {D : Finset Query}
 
 private def carryPair (pair : Node × Node) : Carry point2752 :=
-  fun s _ _ _ _ => ⟨Top.markFor pair s.2.2.2.val, Top.token_lt _⟩
+  fun s _ _ _ _ => ⟨markForLeaf pair s.2.2.2.val, _root_.Alias29.U2752.Top.token_lt _⟩
 
 private def carryAt (raw : RawTable) (table : Tables D) : Carry point2752 :=
   carryPair ((normalized raw (extend D ∅ table)).getD (0,0))
 
 /-- The token of the normalized top pair on the cleaned table, at the given HT3 place. -/
 def carryOfTop (raw : RawTable) (h : Tables D) : Carry point2752 := carryAt raw (cleanTab h)
+
+theorem carryOfTop_eq_pair (raw : RawTable) (h : Tables D) :
+    carryOfTop raw h = fun s _ _ _ _ =>
+      ⟨markForLeaf ((normalized raw (extend D ∅ (cleanTab h))).getD (0,0)) s.2.2.2.val,
+        _root_.Alias29.U2752.Top.token_lt _⟩ := rfl
 
 theorem carry_on_queries (raw : RawTable) (h g : Tables D) :
     let H := extend D ∅ (cleanTab h)
@@ -66,7 +73,7 @@ theorem carry_splice (raw : RawTable) (h : Tables D) (dummy : ↥msgCoordinates 
     carryOfTop raw (spliceMsg h dummy) = carryOfTop raw h :=
   congrArg (carryAt raw) (cleanTab_spliceMsg h dummy)
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : Nat)
+variable (a : Adversary signSub.sizes) (Q : Nat)
     (input : Input legacy2752.sizes .sign)
 
 /-- The same shift is used by the paid-row freshness test and the posterior decoder. -/

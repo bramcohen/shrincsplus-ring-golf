@@ -1,4 +1,5 @@
 import ReaderMeasureFactory2752
+import ReaderMeasurePadding2752
 
 /-! The actual free set and address injection are unchanged by matched writes.
 ReaderMeasureSpace2752, The physical producer. -/
@@ -40,17 +41,30 @@ theorem fixed (i : f.direct.Index) (y : D → Ans)
   (f.policy.record_eq (coin := coin) i.1 y
     (fun d h => (same d (f.protect i d h)).symm)).symm
 
-def placement : Direct.Placement f.direct where
-  send := f.send
+def sendWith (record : (base D coin).I → Snapshot D coin)
+    (i : (f.directWith record).Index) :=
+  f.forward (record i.1) i.2.1
+
+def placementWith (record : (base D coin).I → Snapshot D coin)
+    (stableRecord : ∀ (i : (f.directWith record).Index) (y : D → Ans),
+      (∀ d, f.sendWith record i d = none → y d = i.1.2.2 d) →
+      record ((f.directWith record).edit i y).1 = record i.1) :
+    Direct.Placement (f.directWith record) where
+  send := f.sendWith record
   single i a b q ha hb := by
-    have x := (f.sent (f.takeRecord i.1) i.2.1 a q).mp ha
-    have y := (f.sent (f.takeRecord i.1) i.2.1 b q).mp hb
-    exact (f.address (f.takeRecord i.1)).injective (Subtype.ext (x.2.2.trans y.2.2.symm))
-  inside i a q h := ((f.sent (f.takeRecord i.1) i.2.1 a q).mp h).2.1
+    have x := (f.sent (record i.1) i.2.1 a q).mp ha
+    have y := (f.sent (record i.1) i.2.1 b q).mp hb
+    exact (f.address (record i.1)).injective (Subtype.ext (x.2.2.trans y.2.2.symm))
+  inside i a q h := ((f.sent (record i.1) i.2.1 a q).mp h).2.1
   stable i y same := by
-    have e := f.fixed i y same
-    rw [f.cells,f.cells,send,send,e]
-    exact ⟨rfl,rfl⟩
+    have recEq := stableRecord i y same
+    change f.forward (record ((f.directWith record).edit i y).1) i.2.1 =
+        f.forward (record i.1) i.2.1 ∧
+      f.domain (record ((f.directWith record).edit i y).1) i.2.1 = f.domain (record i.1) i.2.1
+    rw [recEq]
+
+def placement : Direct.Placement f.direct :=
+  f.placementWith f.takeRecord f.fixed
 
 theorem kept (i : f.direct.Index) :
     Kept f.policy.hb f.policy.calls f.policy.retry f.policy.entry
