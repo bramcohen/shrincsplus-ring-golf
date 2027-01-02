@@ -129,3 +129,29 @@ precomposing the table N(h) with this map gives the required feedAt
 value at q_end. The map fixes message queries and cannot send an
 unframed coordinate into the message set, so this additional
 coordinate permutation also commutes with message splicing.
+
+## Use the same physical feed after the quarter shift
+
+A query with an upper-walk class has low byte 0 or 4 by
+Physical.parsedK and class_cell. A quarter query has low
+byte 231. Thus phiShift fixes classified queries by
+phiShift_off_quarter. In mix, the other queries take the
+raw reference. The mixed hash, and hence tp of each chain
+class, is identical before and after phiShift. The selected
+tp at an in-range class is itself classified by htp, and
+phiShift fixes its ordinary reply too. Therefore feedAt
+is identical under the two input tables. Applying the
+canonical endpoint theorem to the shifted table gives the
+original physical feedAt value at every canonical endpoint.
+
+The code interface keeps a raw-dependent word permutation
+normalizedShift and its inverse placement physicalTarget.
+normalizedCarry evaluates carryOfTop at the inverse
+placement of a tag target. At a shifted normalized row
+this cancels the chain normalization, then carry_shift
+identifies the same ordinary carry. At a spliced target,
+the inverse splice equation and carry_splice preserve that
+carry. Keep rowDecoder directly on the ordinary table and
+use this equality when reindexing by normalizedShift.
+The old raw-independent count lemmas specialize the
+new raw-dependent versions with a constant raw argument.
