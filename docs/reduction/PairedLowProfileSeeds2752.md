@@ -65,3 +65,48 @@ table, absence of carries, or correctness of an evaluator is assumed by
 the certificate. The existing kernel decisions must still verify the
 reconstructed candidates, including their column bounds. The low and
 wide functions remain the original capital and slab computations.
+
+## Measured packed size
+
+Using tools/pack2752.py from 5ef31bf9c4 with --mode s2 --emit-venue,
+root Uniform2752CertificateReduced, root declaration certificate_reduced,
+and venue certificate Uniform2752Certificate2752.certificate_reduced,
+I compared 80971278e9 with the same sources plus the four profile files
+from 684622b212bb. This uses the bundle interface to the consumers.
+
+| Measured bytes | Original | Regenerated |
+|---|---:|---:|
+| After declaration shaking | 66,986,747 | 66,402,203 |
+| After Base85 | 64,709,349 | 64,310,218 |
+| After minsyntax | 56,642,172 | 56,243,680 |
+| Final S2 | 54,095,218 | 53,697,178 |
+
+Both packs have 682 venue entries and no missing textual exports.
+The measured saving is 398,040 bytes. This comparison on the available
+tree does not establish completeness, elaboration, or venue acceptance.
+
+For attribution I counted emitted member bytes in the original pack,
+excluding shared headers and section wrappers. For coalesced members I
+counted inner lines including line feeds. I verified the whole pack SHA256
+against the uninstrumented baseline. These measured prefix totals do not
+represent savings from deleting a dependency.
+
+| Module prefix | Files after shaking | Shaken bytes | Member bytes |
+|---|---:|---:|---:|
+| Uniform2752LocalFourHM1Caps | 1 | 1,323 | 323 |
+| Uniform2754PairedHighQ | 290 | 192,810 | 87,086 |
+| Uniform2754ChainCompactHighQ | 3 | 3,343 | 1,905 |
+| Uniform2754RimArithmetic | 174 | 619,495 | 479,077 |
+| Uniform2754PairedLowProfile | 14 | 593,555 | 403,150 |
+
+The compact high-Q producers already evaluate buildFast. I also tested
+transposed differences on candidate78 in RimArithmeticEndExact78Closed2752.
+I kept the scale exponents separate, skipped the 2,751 zeros among 3,160
+entries and reset the previous nonzero p to zero per row or column.
+For each nonzero mantissa x I encoded d = x − a p as twice its absolute
+value plus the negative sign bit, using minimal little-endian bytes.
+Measured zlib level 9 sizes were 68,458 bytes for a = 0 or 1 in either
+order. For a = 1070755200000 the measured sizes were 68,474 by row and
+68,410 by column. The best difference saves only 48 bytes before
+recording lengths, positions and scales. This exploratory comparison
+does not include a Lean decoder.
