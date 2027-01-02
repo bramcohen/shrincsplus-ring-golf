@@ -54,6 +54,31 @@ def entries(b):
     return sorted(entries)
 
 
+DIGITS = "!#$%&'()*+,./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_abcdefghijklmnopqrstuvwxyz{|}~"
+
+
+def encoded_fields(fields):
+    """One length tag followed by the key increment and value, low digits first."""
+    def digits(n):
+        out = ""
+        while n:
+            n, i = divmod(n, 90)
+            out += DIGITS[i]
+        return out
+
+    previous = 0
+    out = []
+    for field in fields:
+        key, value = divmod(int(field, 16), 1 << 96)
+        if not previous <= key < 1 << 32:
+            raise ValueError("rank keys must be ordered and fit 32 bits")
+        delta = digits(key - previous)
+        data = digits(value)
+        out.append(DIGITS[len(delta) + 6 * len(data)] + delta + data)
+        previous = key
+    return "".join(out)
+
+
 def cache_module(b, fields, dependency, generator, oracle, prefix, limit):
     size = len(fields)
     depth = (size-1).bit_length()
@@ -69,7 +94,7 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 80000000
 set_option exponentiation.threshold 400000
 
-def {prefix}Data{b} : Nat := 0x{''.join(reversed(fields))}"""]
+def {prefix}Data{b} : Nat := (eval% rankFields "{encoded_fields(fields)}")"""]
 
     def split(n):
         if n <= limit:
