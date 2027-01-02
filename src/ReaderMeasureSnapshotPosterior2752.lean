@@ -1,6 +1,6 @@
 import ReaderMeasureInstalledService2752
 import Uniform2752NonceInstalledPosterior
-import Uniform2752NonceAllRowMenu
+import Uniform2752NonceAllRowCompare
 import Uniform2752NoncePrefixMask
 
 /-! The paid posterior and row recipe over a measured snapshot. -/
@@ -160,12 +160,24 @@ theorem posteriorPayload_transport (u : Snapshot (domain a Q) (posteriorCoin a Q
   rw [slot]
   exact (decoded a Q input).slotTransport_dec u.raw old (posteriorTable a Q input u) weights i
 
+theorem placed_chainPacket (u : Snapshot (domain a Q) (posteriorCoin a Q input))
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
+    (SignedRow.AllRow.menu input (bank a Q) u.raw owner baseMenu (u.placed (bank a Q))).chainPacket =
+      u.packet (bank a Q) := by
+  change (Uniform2752.Reader.PM.UpperWalk.undo u.raw (u.placed (bank a Q)) (domain a Q)).packet
+    (bank a Q) = u.packet (bank a Q)
+  rw [SignedRow.AllRow.undoPacket (bank a Q) u.raw (u.placed (bank a Q))]
+  exact (Uniform2752.Reader.PM.UpperWalk.recover u (bank a Q) (u.placed (bank a Q))
+    (fun _ _ _ _ => rfl)).symm
+
 def posteriorSource (u : Snapshot (domain a Q) (posteriorCoin a Q input))
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
     ReturnChoice.Source Supplier.Var :=
   let payload := posteriorPayload a Q input u
   let h := u.reference (bank a Q)
-  { menu := SignedRow.AllRow.menu input (bank a Q) u.raw {owner with seed := payload.1} baseMenu h
+  let menu := SignedRow.AllRow.menu input (bank a Q) u.raw
+    {owner with seed := payload.1} baseMenu h
+  { menu := { menu with chainPacket := u.packet (bank a Q) }
     seed := payload.1
     hash := h
     raw := u.raw
@@ -195,6 +207,7 @@ def posteriorRow (u : Snapshot (domain a Q) (posteriorCoin a Q input))
     tree := tree }
 
 #print axioms posteriorPayload_transport
+#print axioms placed_chainPacket
 #print axioms posteriorRow
 
 end
