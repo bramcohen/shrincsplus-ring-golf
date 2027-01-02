@@ -3,6 +3,7 @@ import SignLogHeapTipDet2752
 import SignLogHeapDetRun2752
 import SignLogHeapRowDet2752
 import SignLogHeapRootDet2752
+import Uniform2752JoinPartner
 
 /-!
 The lower search with its end heap and query list as functions of the starting configuration
@@ -100,6 +101,88 @@ def rowNext (l : Layer) (G : Heap) (c : ℕ) (L : Ledger) : Config :=
   | none => ⟨G.advanced,.seek,L.add (rowBook (G.rowEnd - c))⟩
   | some i => ⟨G.cursored ((recAddr l G.other (c + i + 1)).truncate 32),
       .matched (G.hitLeft (c + i)) (G.hitRight (c + i)),L.add (rowBook (i + 1))⟩
+
+section OrderedRow
+open Uniform2752.JoinPartner (entry pending)
+
+/-- The equality test of the installed row on an ordered pair of logical ranks. -/
+def rowMatchTest (H : Heap) (p : ℕ × ℕ) : Bool :=
+  (H.leftRec p.1).tag == (H.rightRec p.2).tag
+
+/-- The matching portion of the partner strip at the given physical cursor index. -/
+def rowPending (H : Heap) (cursor : ℕ) : List (ℕ × ℕ) :=
+  pending (rowMatchTest H) H.top.step cursor (H.rowEnd - cursor)
+
+theorem row_hit_entry (H : Heap) (p : ℕ) :
+    entry H.top.step p = (H.hitLeft p, H.hitRight p) := by
+  by_cases even : H.top.step % 2 = 0
+  · simp [entry, Heap.hitLeft, Heap.hitRight, even]
+  · have odd : H.top.step % 2 = 1 := by omega
+    simp [entry, Heap.hitLeft, Heap.hitRight, odd]
+
+private theorem row_test_entry (H : Heap) (p : ℕ) :
+    rowMatchTest H (entry H.top.step p) = (H.partTag p == H.drawnTag) := by
+  by_cases even : H.top.step % 2 = 0
+  · apply Bool.eq_iff_iff.mpr
+    simp only [rowMatchTest, entry, Heap.leftRec, Heap.rightRec, Heap.lc, Heap.partTag,
+      Heap.drawnTag, Heap.supplier, Heap.other, even, if_true, Nat.add_zero, Nat.sub_zero,
+      beq_iff_eq]
+    exact eq_comm
+  · have odd : H.top.step % 2 = 1 := by omega
+    simp [rowMatchTest, entry, Heap.leftRec, Heap.rightRec, Heap.lc, Heap.partTag,
+      Heap.drawnTag, Heap.supplier, Heap.other, odd]
+
+/-- No matching partner means an empty remaining discovery strip and an advance. -/
+theorem rowNext_empty_pending (l : Layer) (H : Heap) (c : ℕ) (L : Ledger)
+    (empty : firstHit (fun j => H.partTag (c + j) == H.drawnTag) (H.rowEnd - c) = none) :
+    rowPending H c = [] ∧ rowNext l H c L = ⟨H.advanced, .seek, L.add (rowBook (H.rowEnd - c))⟩ := by
+  have skip := (firstHit_none _ _).mp empty
+  refine ⟨Uniform2752.JoinPartner.empty ?_, by simp only [rowNext, empty]⟩
+  intro j hj matched
+  simp only [row_test_entry, skip j hj, Bool.false_eq_true] at matched
+
+/-- A resumed row takes the first pending pair and saves the cursor of its suffix. -/
+theorem rowNext_pending_hit (l : Layer) (H : Heap) (c : ℕ) (L : Ledger) {i : ℕ}
+    (hit : firstHit (fun j => H.partTag (c + j) == H.drawnTag) (H.rowEnd - c) = some i)
+    (partner : H.other < count l) (room : H.rowEnd ≤ capacity l H.other) :
+    rowPending H c = (H.hitLeft (c + i), H.hitRight (c + i)) :: rowPending H (c + i + 1) ∧
+      (rowNext l H c L).phase = .matched (H.hitLeft (c + i)) (H.hitRight (c + i)) ∧
+      (rowNext l H c L).H.curIdx l = c + i + 1 := by
+  obtain ⟨inside, skip, accepted⟩ := (firstHit_some _ _ _).mp hit
+  have split := Uniform2752.JoinPartner.next_hit
+    (test := rowMatchTest H) (s := H.top.step) (k := c) (n := H.rowEnd - c) (i := i) inside
+    (fun j hj matched => by simp only [row_test_entry, skip j hj, Bool.false_eq_true] at matched)
+    (by simpa only [row_test_entry] using accepted)
+  refine ⟨?_, by simp only [rowNext, hit], ?_⟩
+  · unfold rowPending
+    rw [split, row_hit_entry, show H.rowEnd - c - (i + 1) = H.rowEnd - (c + i + 1) by omega]
+  · let next := H.cursored ((recAddr l H.other (c + i + 1)).truncate 32)
+    have saved : next.top.cur = (recAddr l H.other (c + i + 1)).truncate 32 := by
+      simp only [next, Heap.cursored, restate_top]
+    have samePartner : next.other = H.other := by
+      simp only [next, Heap.other, Heap.cursored, restate_top, restate_active]
+    simp only [rowNext, hit]
+    change next.curIdx l = c + i + 1
+    apply curIdx_eq (by rw [samePartner]; exact partner)
+      (by rw [samePartner]; omega)
+    rw [samePartner]
+    exact saved
+
+/-- The compared rank pair identifies its half-step even when the two ranks tie. -/
+theorem row_hit_half_step (H : Heap) {p : ℕ} (inside : p < H.rowEnd) :
+    (if H.hitRight p < H.hitLeft p then 2 * H.hitLeft p else 2 * H.hitRight p + 1) =
+      H.top.step := by
+  unfold Heap.rowEnd at inside
+  by_cases odd : H.top.step % 2 = 1
+  · simp only [Heap.hitLeft, Heap.hitRight, if_pos odd]
+    split <;> omega
+  · simp only [Heap.hitLeft, Heap.hitRight, if_neg odd]
+    split <;> omega
+
+#print axioms rowNext_empty_pending
+#print axioms rowNext_pending_hit
+#print axioms row_hit_half_step
+end OrderedRow
 
 /-- The successor of the root row of `G`. -/
 def rootNext (l : Layer) (G : Heap) (L : Ledger) : Config :=
