@@ -1,3 +1,4 @@
+import ReaderInstalledDecode2752
 import ReaderInstalledWalkGates2752
 import ReaderLiveFees2752
 import ReaderResidual2752
@@ -232,6 +233,16 @@ private theorem opportunity_of_star (ω : {ω : Ω // B.usable ω}) {i : ℕ} (h
       some ((Raw.ask starQuery k, es), rel) := congrArg some run
   rw [snap] <;> simp
 
+private theorem eligible_of_byte {q : Query} (byte : q.2.toNat % 256 = 231) :
+    q ≠ starQuery ∧ frame q = none := by
+  constructor
+  · intro eq
+    rw [eq, padQ_low] at byte
+    omega
+  · apply Alias29.Shortage.Replay.plain
+    rw [qLow_eq, Nat.mod_mod_of_dvd _ (by norm_num : 256 ∣ 65536), byte]
+    decide
+
 theorem opportunity_of_middle (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
     (separate : ∀ q, (GD.Q ω).decode q = none ∨ (GD.M ω).decode q = none)
     (hit : HitMid (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω) (GD.M ω) (GD.hid ω) i) :
@@ -243,20 +254,45 @@ theorem opportunity_of_middle (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i 
   have byte : q.2.toNat % 256 = 231 := by
     rw [enc]
     simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound, ring_low]
-  have ordinary : q ≠ starQuery := by
-    intro eq
-    rw [eq, padQ_low] at byte
-    omega
-  have plain : frame q = none := by
-    apply Alias29.Shortage.Replay.plain
-    rw [qLow_eq, Nat.mod_mod_of_dvd _ (by norm_num : 256 ∣ 65536), byte]
-    decide
+  obtain ⟨ordinary, plain⟩ := eligible_of_byte byte
   have no_quarter := (separate q).resolve_right (by simp [decoded])
   obtain ⟨j, request⟩ := hiddenRequest_hit (GD.M ω) (GD.hid ω) es r middle
   have snap : states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6) ⟨i, hi⟩ =
       some ((Raw.ask q k, es), rel) := congrArg some run
   unfold opportunityKind
   rw [dif_pos hi, snap] <;> simp [ordinary, plain, fresh, no_form, no_deep, no_quarter, decoded, request]
+
+theorem opportunity_of_deep (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
+    (hit : DeepEvent (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω) i) :
+    ∃ l, opportunityKind B GD ω i = some (deepInputKind l) := by
+  obtain ⟨q, k, es, rel, c, l, run, fresh, decoded, missing⟩ := hit
+  have no_form := not_form_of_deep_miss (GD.Δ ω) decoded missing
+  have byte : q.2.toNat % 256 = 231 := (deepAt_some (GD.Δ ω) decoded).2.2 ▸ deep_low c
+  obtain ⟨ordinary, plain⟩ := eligible_of_byte byte
+  have snap : states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6) ⟨i, hi⟩ =
+      some ((Raw.ask q k, es), rel) := congrArg some run
+  refine ⟨l, ?_⟩
+  unfold opportunityKind
+  rw [dif_pos hi, snap] <;> simp [ordinary, plain, fresh, no_form, decoded, missing]
+
+theorem opportunity_of_quarter (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
+    {q k es rel r}
+    (run : Run (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i = ((Raw.ask q k, es), rel))
+    (fresh : cached q es = none) (decoded : (GD.Q ω).decode q = some r)
+    (hit : (GD.Q ω).Hit (GD.zavail ω) es r) :
+    opportunityKind B GD ω i = some .deep := by
+  have enc := (GD.Q ω).dec_enc q r decoded
+  have shape : Shape q := by rw [enc]; exact ring_shape r
+  obtain ⟨no_deep, no_form⟩ := shape_disj (GD.Δ ω) shape
+  have byte : q.2.toNat % 256 = 231 := by
+    rw [enc]
+    simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound, ring_low]
+  obtain ⟨ordinary, plain⟩ := eligible_of_byte byte
+  obtain ⟨l, request⟩ := ((GD.Q ω).hit_iff_request (GD.zavail ω) es r).mp hit
+  have snap : states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6) ⟨i, hi⟩ =
+      some ((Raw.ask q k, es), rel) := congrArg some run
+  unfold opportunityKind
+  rw [dif_pos hi, snap] <;> simp [ordinary, plain, fresh, no_form, no_deep, decoded, request]
 
 theorem installed_quarter_middle_separate {J Z : Type} [Fintype Z] [DecidableEq J]
     {F : J → Failures} {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
@@ -591,7 +627,10 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
 #print axioms opportunity_rowFee_le
 #print axioms opportunity_of_first
 #print axioms opportunity_of_star
+#print axioms eligible_of_byte
 #print axioms opportunity_of_middle
+#print axioms opportunity_of_deep
+#print axioms opportunity_of_quarter
 #print axioms installed_quarter_middle_separate
 #print axioms opportunity_hJ
 #print axioms opportunity_star_le
