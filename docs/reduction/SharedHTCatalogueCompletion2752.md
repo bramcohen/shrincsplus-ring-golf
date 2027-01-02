@@ -109,3 +109,15 @@ equal by `offerPacketIndex_unique`; left and right constructors
 cannot be equal. This gives packet-to-site uniqueness across both
 families without a probabilistic premise. Native packet membership
 and the offer key's ordinal rank remain open.
+
+For the combined first-read decoder, retain one exact physical
+classification premise: each next unread packet is either the
+encoded `UpperModel.model.ask` of some completed nondraw slot or
+`completedOfferPacket` at some key. The two `installedPacketSite_*_at`
+lemmas supply the site in those cases. Finite call coverage and
+reached-table agreement supply the unread coordinate, and
+`installedPacketSite_unique` gives freshness. Thus the generic
+`physicalSiteDecode_of_static` closes the logical trace once that
+physical classification is proved. Builder or refused packets that
+fit neither branch are still a named gap; no such classification is
+asserted here.
