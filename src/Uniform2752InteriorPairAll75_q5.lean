@@ -12,62 +12,20 @@ set_option exponentiation.threshold 65536
 private noncomputable def sieveQ_5 : List (List (List ℕ)) := sieveCacheFast 5
 private def coverQ_5 : List ℕ := coverCache 5
 
-private theorem pair_cached_0_5 :
-    0x24a748aa9256b842d0e521696b14f05264de6708b34a661ca8f0e2d6c30ad1630e96728661d * pairYList (fastJointKernelCached sieveQ_5 coverQ_5) 0 5 ≤
-    cs75 0 5 * (0x1247e8fbf900000000000000000000000000000 * ((16 * 2 ^ (0 : Fin 3).val) ^ 5 * 2 ^ 200)) := by
-  decide +kernel
-
-theorem pair_nat_0_5 :
-    0x24a748aa9256b842d0e521696b14f05264de6708b34a661ca8f0e2d6c30ad1630e96728661d * pairY fastJointKernel 0 5 ≤
-    cs75 0 5 * (0x1247e8fbf900000000000000000000000000000 * ((16 * 2 ^ (0 : Fin 3).val) ^ 5 * 2 ^ 200)) := by
-  rw [pairY_fastJointKernelCached_eq 0 5]
-  exact pair_cached_0_5
-
 theorem pair_0_5 :
     W 0 5 * ((pairY (Dated.kernel (supplyOf jointLedgers)) 0 5 : ℚ) /
       ((16 * 2 ^ (0 : Fin 3).val : ℚ) ^ 5 * 2 ^ 200)) ≤ (cs75 0 5 : ℚ) :=
-  pairBound_of_nat 0 5
-    0x24a748aa9256b842d0e521696b14f05264de6708b34a661ca8f0e2d6c30ad1630e96728661d
-    0x1247e8fbf900000000000000000000000000000
-    (by decide) weight_0_5 pair_nat_0_5
-
-private theorem pair_cached_1_5 :
-    0x21bb4e3ad86bd62ca0c565826bd9c379694644aa924198b746c48eb2ab9ce822e8c602e489 * pairYList (fastJointKernelCached sieveQ_5 coverQ_5) 1 5 ≤
-    cs75 1 5 * (0x491fa3efe40000000000000000000000000000 * ((16 * 2 ^ (1 : Fin 3).val) ^ 5 * 2 ^ 200)) := by
-  decide +kernel
-
-theorem pair_nat_1_5 :
-    0x21bb4e3ad86bd62ca0c565826bd9c379694644aa924198b746c48eb2ab9ce822e8c602e489 * pairY fastJointKernel 1 5 ≤
-    cs75 1 5 * (0x491fa3efe40000000000000000000000000000 * ((16 * 2 ^ (1 : Fin 3).val) ^ 5 * 2 ^ 200)) := by
-  rw [pairY_fastJointKernelCached_eq 1 5]
-  exact pair_cached_1_5
+  pairBound_of_cached 0 5 0x24a748aa9256b842d0e521696b14f05264de6708b34a661ca8f0e2d6c30ad1630e96728661d 0x1247e8fbf900000000000000000000000000000 sieveQ_5 coverQ_5 rfl rfl (by decide) weight_0_5 (by decide +kernel)
 
 theorem pair_1_5 :
     W 1 5 * ((pairY (Dated.kernel (supplyOf jointLedgers)) 1 5 : ℚ) /
       ((16 * 2 ^ (1 : Fin 3).val : ℚ) ^ 5 * 2 ^ 200)) ≤ (cs75 1 5 : ℚ) :=
-  pairBound_of_nat 1 5
-    0x21bb4e3ad86bd62ca0c565826bd9c379694644aa924198b746c48eb2ab9ce822e8c602e489
-    0x491fa3efe40000000000000000000000000000
-    (by decide) weight_1_5 pair_nat_1_5
-
-private theorem pair_cached_2_5 :
-    0x3e0fce22aa39e10888fbfb3fecd32e86434e9f8146823c9b3b41ccc8062fd49eaf82cbe1d * pairYList (fastJointKernelCached sieveQ_5 coverQ_5) 2 5 ≤
-    cs75 2 5 * (0x1247e8fbf900000000000000000000000000000 * ((16 * 2 ^ (2 : Fin 3).val) ^ 5 * 2 ^ 200)) := by
-  decide +kernel
-
-theorem pair_nat_2_5 :
-    0x3e0fce22aa39e10888fbfb3fecd32e86434e9f8146823c9b3b41ccc8062fd49eaf82cbe1d * pairY fastJointKernel 2 5 ≤
-    cs75 2 5 * (0x1247e8fbf900000000000000000000000000000 * ((16 * 2 ^ (2 : Fin 3).val) ^ 5 * 2 ^ 200)) := by
-  rw [pairY_fastJointKernelCached_eq 2 5]
-  exact pair_cached_2_5
+  pairBound_of_cached 1 5 0x21bb4e3ad86bd62ca0c565826bd9c379694644aa924198b746c48eb2ab9ce822e8c602e489 0x491fa3efe40000000000000000000000000000 sieveQ_5 coverQ_5 rfl rfl (by decide) weight_1_5 (by decide +kernel)
 
 theorem pair_2_5 :
     W 2 5 * ((pairY (Dated.kernel (supplyOf jointLedgers)) 2 5 : ℚ) /
       ((16 * 2 ^ (2 : Fin 3).val : ℚ) ^ 5 * 2 ^ 200)) ≤ (cs75 2 5 : ℚ) :=
-  pairBound_of_nat 2 5
-    0x3e0fce22aa39e10888fbfb3fecd32e86434e9f8146823c9b3b41ccc8062fd49eaf82cbe1d
-    0x1247e8fbf900000000000000000000000000000
-    (by decide) weight_2_5 pair_nat_2_5
+  pairBound_of_cached 2 5 0x3e0fce22aa39e10888fbfb3fecd32e86434e9f8146823c9b3b41ccc8062fd49eaf82cbe1d 0x1247e8fbf900000000000000000000000000000 sieveQ_5 coverQ_5 rfl rfl (by decide) weight_2_5 (by decide +kernel)
 
 #print axioms pair_0_5
 #print axioms pair_1_5
