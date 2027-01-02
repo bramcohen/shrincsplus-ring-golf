@@ -170,6 +170,29 @@ theorem installedOrderedRoomOfMaskFields
     (installedFresh_same (input := input) (sel := sel)) input (bank a Q) point menu d f pin
   exact law.room (Q - 6)
 
+/-- Pin the actual member data before rebuilding the ordered cache. -/
+theorem installedPinnedRoom
+    (point : PointOwner) (menu : Menu Supplier.Var)
+    (d : DirectData (Member (F a Q input) (tg a Q input sel).T a (domain a Q)
+      (Tp (min 4 (Q - 2)) × Fin (InstalledPosterior.decoded a Q input).N)))
+    (f : OwnerInputs (Member (F a Q input) (tg a Q input sel).T a (domain a Q)
+      (Tp (min 4 (Q - 2)) × Fin (InstalledPosterior.decoded a Q input).N))) :
+    letI := liftedMemberTab2752 (F a Q input) (tg a Q input sel).T a (domain a Q) Q
+      (Fin (InstalledPosterior.decoded a Q input).N)
+      (installedFresh (input := input) (sel := sel))
+      (installedFresh_same (input := input) (sel := sel))
+    let pinned := DirectColumn.pinData (tg a Q input sel).T a Q
+      (InstalledPosterior.decoded a Q input) (fun t => t.2.1.1) (F a Q input)
+      (installedFresh (input := input) (sel := sel))
+      (installedFresh_same (input := input) (sel := sel)) menu d
+    let ordered := orderedData pinned (offerInputs input f)
+    SignedRow.Room (directRows ordered (bank a Q)) Q (sites a Q) ∧
+      orderedData ordered (offerInputs input f) = ordered := by
+  dsimp only
+  exact ⟨installedOrderedRoomOfMaskFields point menu _ f
+    ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl⟩, rfl⟩
+
+#print axioms installedPinnedRoom
 #print axioms installedOrderedRoomOfMaskFields
 #print axioms installedPopulation
 end ConcretePopulationSpec
