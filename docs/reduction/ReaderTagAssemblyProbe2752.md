@@ -109,6 +109,54 @@ equivalent prefix transport on the same hash, is therefore needed
 before applying the retained theorem. Equality of the result PC
 alone does not align two runs from different starting states.
 
+## Conditional paid-node / retained-answer identity
+
+The next statement can be proved without choosing a second cylinder
+record. Fix the same paid execution `x`, launch and `Entry`, and a
+`Retained x d w z s i` with `KeptHead r`. Fix a layer `l`, paid tag
+`t`, copy `c`, a complete block `v`, selected leaf index `q`, and
+the `Y` and `r.triples Y` used by the retained answer. Assume the
+premises of `paid_covers_with_tip` and additionally
+
+```text
+u = r.lowerStart l,
+row x.p l = q.val.
+```
+
+Then the exact conclusion is
+
+```text
+paidNodeAt x.p l t c v q.val =
+  some (LeafAnswer.node (wireIndex l)
+    (evalWithAnswerFn x.h
+      (tipPacket r.a r.wire (wireIndex l) (Y (wireIndex l))).run)).
+```
+
+Use `paid_covers_with_tip` with `p = x.p` to obtain one matched
+record `r0,b`, the selected result state `z0`, `pairs`, and its
+`PaidTerminalNode` witness. Its prefix starts at `u`, so rewrite by
+the displayed equality to obtain a prefix from `r.lowerStart l`.
+The returned `Attached.Inputs`, result PC, success register and
+`Picked` discharge the corresponding hypotheses of
+`KeptHead.node_eq_of_result`. That theorem says the retained
+`LeafAnswer.node` equals the 129-bit `HT3.value` read at
+`Lower.chosen (lower l) (row x.p l) 0 pairs` in `z0`. The row equality
+makes this the same pointer as the terminal witness, which uses
+`q.val`. Finally `paidNodeAt_of_record v terminal matchR` turns the
+*same* matched record into the `paidNodeAt` equality. Rewriting the
+node value with the retained identity proves the conclusion.
+
+The added equality of starting states is a real proof obligation,
+not a consequence of equal PC or the complete block. The retained
+start is `r.pr.call2`, `r.pr.call1`, or `r.pr.call0` by layer, whereas
+`Entry x d w l y u o` only records its own incoming state `u` and a
+prefix to `o`. The installed path that constructs both `Entry` and
+`KeptHead` must identify those starts. Until that path is supplied,
+the statement is conditional and does not close the final Reader
+policy. The conditional identity does, however, connect the physical
+matched record and the retained answer at the selected leaf, which
+the current import-only path does not establish.
+
 The probe branch at `f7c5a800b6a6ca0a5072bf9badc13b17298e115e`
 diverged before the green base `309123b2b06c5275088acba98cb81a3dffbef1b3`.
 An integration revision should contain the current green base and
