@@ -64,3 +64,66 @@ the positive denominator. The resulting integer upper bound is
 relative to a rational division is less than one more unit per weight.
 The replay and the scalar Lean budget allow 17 units per weight and
 still give the strict bound below `2^429`.
+
+## Integer bounds on the emitted weight rows
+
+For any natural upper bound `P ≤ u * R`, each truncated falling
+factor is at most `u * R`. Induction gives the product bound
+`fall P c u d i ≤ (u * R)^i` for either starting offset `d`.
+The existing `compulsoryScale` identity multiplies the actual forced
+weight by `u^i`. Substitute the product bound and cancel that positive
+factor to get `D * R^i`.
+
+For a plain positive-arrival weight, also bound its singled-out
+factor `p - c*u ≤ p ≤ u * R`. The existing `extraScale` identity
+then bounds the actual weight times `(2*b)*(i+1)*u^(i+1)`.
+Cancel only `u^(i+1)`. The resulting exact inequality is
+`extraPrice * ((2*b)*(i+1)) ≤ D * R^(i+1)`. Its right hand side
+yields a natural quotient bound since `2*b*(i+1) > 0`.
+This uses the original indexed rows and their exact division laws.
+
+## Reading the bound at a core cell
+
+An ideal mask table is a mapped range in each of its three indices.
+A valid lookup therefore returns the symbolic `price` entry exactly.
+At an invalid entering, arrival or exit index the original nested
+lookup returns the zero pair. This gives the same upper bound on the
+second projection for every entering and exit index and each
+arrival index below five, including unreachable zero entries.
+The equality to `some` of the ideal table is used before any mask
+default is taken.
+
+## Bounds for the actual core inputs
+
+The canonical core input now names the previously inline list of mask
+tables. For the forced branch, its only possibly nonempty entry is
+the forced day in the range of five entries. For the plain branch,
+entry zero is the plain mask and the other four are the positive-site
+day tables. An absent table reads as the zero pair. These cases give
+the ideal-table upper bound at every lookup, even when the selected
+site is inactive.
+
+For a forced arrival count `m` the scalar row budget is
+`D * 8192^m` times the mask budget at index `m`. For plain count
+zero it is `D` times the index-zero budget. For plain count `m > 0`,
+there are at most four terms, each using the integer weight bound
+`D * 8192^m / (4096*m)` and the mask budget at index `m - 1`.
+The maximum of the forced and plain budgets therefore bounds either
+kind of row. The five row budgets sum below the installed field limit
+by exact integer arithmetic.
+
+## From row budgets to successful core construction
+
+Apply the integer weight bound to each actual entry of the singleton
+forced row or the filtered free row. The slot list has length four,
+so the free row length cannot exceed four after filtering. At each row
+index in a cell, taking the active prefix leaves that row unchanged.
+The guard may exclude a row or keep it at its established bound.
+The active count is one or five, so the scalar enclosure by the
+first five row budgets applies in both cases.
+
+Apply the existing converse of `Exact.coreSuccess` with this strict
+bound at each checked cell. This gives an explicit `some` of the
+original emitted rows, under the site cap. It removes the need to
+guess whether the core computation's outer `getD []` discarded a
+failed table. The installed `bandRates` cap remains the named premise.

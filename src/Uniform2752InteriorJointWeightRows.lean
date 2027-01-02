@@ -7,6 +7,16 @@ def fall (P c u d : Nat) : Nat → Nat
   | 0 => 1
   | i+1 => fall P c u d i * (P - (c+(i+d))*u)
 
+theorem fall_le_pow (P c u d i B : Nat) (h : P ≤ B) :
+    fall P c u d i ≤ B ^ i := by
+  induction i with
+  | zero => exact Nat.le_refl _
+  | succ i ih =>
+    rw [fall, Nat.pow_succ]
+    exact Nat.mul_le_mul ih ((Nat.sub_le _ _).trans h)
+
+#print axioms fall_le_pow
+
 def forcedRow (K : Consts) (sites : List Nat) (c force i : Nat) : List Weight :=
   [(force,i,fall (sites.foldl max 0) c K.u 0 i * (K.den / K.u^i))]
 
