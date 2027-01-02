@@ -28,8 +28,7 @@ theorem below : Below (play schedule 7 8 1) result := by
   refine layerLe (q:=7) (D:=8) (m:=0) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=beginPlan) (by decide) (by rw [← firstPlan]; exact fun _ _ _ _ _ _ => le_rfl)
     (trimLe (q:=7) (D:=8) (B:=source) Profile17B9.at10 (by decide) (by decide) (fun h => False.elim (h rfl))) ?_ broadOK
-  intro i
-  exact cut part0 _ (by omega) (by omega)
+  exact cut_all (part0)
 #print axioms below
 end WidthRun7B10
 namespace WidthRun7B9
@@ -41,8 +40,7 @@ theorem below : Below (play schedule 7 8 2) result := by
   refine layerLe (q:=7) (D:=8) (m:=1) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun7B10.schedule) (by decide) WidthRun7B10.below
     (trimLe (q:=7) (D:=8) (B:=source) Profile17B9.checked (by decide) (by decide) (fun _ => WidthRun7B10.bounded)) ?_ broadOK
-  intro i
-  exact cut part0 _ (by omega) (by omega)
+  exact cut_all (part0)
 #print axioms below
 end WidthRun7B9
 namespace WidthRun7B8
@@ -54,8 +52,7 @@ theorem below : Below (play schedule 7 8 3) result := by
   refine layerLe (q:=7) (D:=8) (m:=2) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun7B9.schedule) (by decide) WidthRun7B9.below
     (trimLe (q:=7) (D:=8) (B:=source) Profile17B9.at8 (by decide) (by decide) (fun _ => WidthRun7B9.bounded)) ?_ broadOK
-  intro i
-  exact cut part0 _ (by omega) (by omega)
+  exact cut_all (part0)
 #print axioms below
 end WidthRun7B8
 namespace WidthRun7B7
@@ -67,8 +64,7 @@ theorem below : Below (play schedule 7 8 4) result := by
   refine layerLe (q:=7) (D:=8) (m:=3) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun7B8.schedule) (by decide) WidthRun7B8.below
     (trimLe (q:=7) (D:=8) (B:=source) Profile17B7.checked (by decide) (by decide) (fun _ => WidthRun7B8.bounded)) ?_ broadOK
-  intro i
-  exact cut part0 _ (by omega) (by omega)
+  exact cut_all (part0)
 #print axioms below
 end WidthRun7B7
 namespace WidthRun7B6
@@ -80,10 +76,7 @@ theorem below : Below (play schedule 7 8 5) result := by
   refine layerLe (q:=7) (D:=8) (m:=4) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun7B7.schedule) (by decide) WidthRun7B7.below
     (trimLe (q:=7) (D:=8) (B:=source) Profile17B7.at6 (by decide) (by decide) (fun _ => WidthRun7B7.bounded)) ?_ broadOK
-  intro i
-  by_cases h0 : i.val < 4
-  · exact cut part0 _ (by omega) (by omega)
-  exact cut part4 _ (by omega) (by omega)
+  exact cut_all (test_merge (part0) part4)
 #print axioms below
 end WidthRun7B6
 namespace WidthRun7B5
@@ -95,10 +88,7 @@ theorem below : Below (play schedule 7 8 6) result := by
   refine layerLe (q:=7) (D:=8) (m:=5) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun7B6.schedule) (by decide) WidthRun7B6.below
     (trimLe (q:=7) (D:=8) (B:=source) Profile17B7.at5 (by decide) (by decide) (fun _ => WidthRun7B6.bounded)) ?_ broadOK
-  intro i
-  by_cases h0 : i.val < 3
-  · exact cut part0 _ (by omega) (by omega)
-  exact cut part3 _ (by omega) (by omega)
+  exact cut_all (test_merge (part0) part3)
 #print axioms below
 end WidthRun7B5
 namespace WidthRun7B4
@@ -110,10 +100,7 @@ theorem below : Below (play schedule 7 8 7) result := by
   refine layerLe (q:=7) (D:=8) (m:=6) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun7B5.schedule) (by decide) WidthRun7B5.below
     (trimLe (q:=7) (D:=8) (B:=source) Profile17B7.at4 (by decide) (by decide) (fun _ => WidthRun7B5.bounded)) ?_ broadOK
-  intro i
-  by_cases h0 : i.val < 4
-  · exact cut part0 _ (by omega) (by omega)
-  exact cut part4 _ (by omega) (by omega)
+  exact cut_all (test_merge (part0) part4)
 #print axioms below
 end WidthRun7B4
 namespace WidthRun7B3
@@ -125,10 +112,7 @@ theorem below : Below (play schedule 7 8 8) result := by
   refine layerLe (q:=7) (D:=8) (m:=7) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun7B4.schedule) (by decide) WidthRun7B4.below
     (trimLe (q:=7) (D:=8) (B:=source) Profile17B7.at3 (by decide) (by decide) (fun _ => WidthRun7B4.bounded)) ?_ broadOK
-  intro i
-  by_cases h0 : i.val < 5
-  · exact cut part0 _ (by omega) (by omega)
-  exact cut part5 _ (by omega) (by omega)
+  exact cut_all (test_merge (part0) part5)
 #print axioms below
 end WidthRun7B3
 namespace WidthRun7B2
@@ -140,8 +124,7 @@ theorem below : Below (play schedule 7 8 9) result := by
   refine layerLe (q:=7) (D:=8) (m:=8) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun7B3.schedule) (by decide) WidthRun7B3.below
     (trimLe (q:=7) (D:=8) (B:=source) Profile17B7.at2 (by decide) (by decide) (fun _ => WidthRun7B3.bounded)) ?_ broadOK
-  intro i
-  exact cut part0 _ (by omega) (by omega)
+  exact cut_all (part0)
 #print axioms below
 end WidthRun7B2
 end Alias29.PairLite.Tape.P1.Compact

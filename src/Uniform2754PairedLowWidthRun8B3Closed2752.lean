@@ -11,7 +11,7 @@ set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
 def source := WidthRun8B4.result
 def raw := trimStage Profile17B7.data 8 8 3 source
-def mask : Nat := 0xc00030c00830070001c70000000000000000000000000000000000000000000000000000000000000800071c00000000000800000000800060800831070001c70c41c03c000f3c00000000000000000000000000000000000000000000000000020800000030000c30000000c00070c00000020000c30420c01c00071c31070070003cf00000000000000000000000000000000008000218000000200008200208018000618000000400010408018018000618210600e00038e18838038000e3800000000000000000000000020800000020000c30000801c00071c00830070001c70801c01c00071c20070070001c70c41c03c000f3c720f00f0003cf00000000000000000000000000000000010000410000000400010400410030000c30000000000000010010030000c30420c01c00071c30030070001c70000000000000000000008000218000000200018600008018000618200600600038e00010030000c30200600600038618038038000e38e00e00e00079e0000000000020c00000060001c70000801c00071c20070070003cf0c41c03c000f3c600e00e00038e1c01c03c000f3c720f00f0007df3c03c07c001f7c000000000018600008018000638000600600038e18018038000e38600e00e00039e30030030001c30600e00e00038e38078078001e79e01e01e00079e
+def mask : Nat := eval% MaskColumns.decMask "++##+#+#+U'7O'#'#$).O)#)#)+'O'#'#$'R$S$P#'$Q(O$P:--O-#&#&Q&O1%&&Q%#%''O'#'#$&&O&#%*/Q%O#(%%Q(hQh8/(m++O'#'#'7S$$P$#$#())O)#*##''O$#$#($$Q(##Q(#8$(T>..O.#)#)T1*))O)#*#*#=))O)#**#**O*#8VG&&O&#&1%S%*/%%O%O#(]/(#S(h//O(j((v''O'#'1$S$*($$O$Oh**O*#8$$O$#(h((O(#8$UG&&O%#%*/%%Q/(5//O(#8/%O/R/TjMr&o*h#($m#(O:%%O(QMA%%O%#/(#//O/"
 def offers : Columns := MaskColumns.offers mask raw
 def enormous := MaskColumns.enormous raw 8
 def result := layer 8 raw offers enormous
@@ -30,11 +30,7 @@ theorem fits4 : MaskColumns.fitsSlice mask raw 4 5 = true := by decide +kernel
 theorem part4 : test raw offers 4 5 = true :=
   MaskColumns.slice_of_fits fits4 (by decide)
 #print axioms part4
-theorem digits : coherentCheck offers = true := by
-  apply MaskColumns.coherent_of_fits (mask := mask) (B := raw)
-  intro x hx
-  by_cases h0 : x < 4
-  · exact MaskColumns.fits_at fits0 _ (by omega) (by omega)
-  exact MaskColumns.fits_at fits4 _ (by omega) (by omega)
+theorem digits : coherentCheck offers = true :=
+  MaskColumns.coherent_of_all (MaskColumns.fits_merge (fits0) fits4)
 #print axioms digits
 end Alias29.PairLite.Tape.P1.Compact.WidthRun8B3

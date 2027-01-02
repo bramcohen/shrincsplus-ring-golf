@@ -11,7 +11,7 @@ set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
 def source := WidthRun21B7.result
 def raw := trimStage Profile28B7.data 21 8 6 source
-def mask : Nat := 0x800000000000820000000800030c00000870821c70000000800871c00000830021c70820c73c71cf3c61c71cf1c73cf0000000000020800000000000860000000820871c00000020021c70820861c71cf3c00000060021860020861c018f1c61c71cf1cf3cf1871cf3c63df3c00000000000820000000800871c00000820821c70000821c21c71c21c31c71c71c70020861c21cf1c20821c71c71c71c71cf3cf1cf3c71c73cf3c73cf00000000000618000000600218600008618618638000218600638e18618638638e38000000400430418618638418e38e38e38e38e79e38e38e38c39e7800000820821c70020861c21c73c21821c71c71cf1861c73c61cf3c71c73cf3cf3cf1861c73c63cf3c71c73cf3c73cf3cf3cf3cf3df7cf3cf3cf3cf7df00000000000410000000400430c00010410410c30000410c00430c10430c30c31c70000000000020810410c30030c30c30c31c30c71c30c30c70831c70000000208218600008618218e38018218618638e08618638418e38618638e38e38e00410430030c30618638e10638e38e38e38e39e78e38e38e30e79e0020861c61cf3c21871cf1873cf1871cf3cf1cf3c61cf3cf18f3cf3cf3cf3cf3df7c638e38e10e79e3cf3cf3ce3df3cf3cf7df7df7df3df3df7de7df7c010618618638e10618638638e38638638e38e38e18e38e38c39e78e38e79e78e79e30c30c70031c70e38e39e30e79e79e79e79e79e79e79e79e71efbe
+def mask : Nat := eval% MaskColumns.decMask "00+.+D')+'8..)#.)8++'+7'7P)'8$':$R$'$7*O$9*#-7+--&-&P8&8-&'&9++'*'8$--&>$P%$O%&7%R$&%%$(Q%$((#++')'9P=$*O$7)7#)*7#':$7O$*'$7(P8($#P(P##$$(7#8..)1.)8P)R8#))*711#;..)9**))*#)**##P9R#*#8**#;--&;V7%P%7O&$&%%$$P8%7O%$&%%$$&%9($(P(%$((#%%(8i++')'9P=$*'$8*)*#*#8'7$'$8O$#$$(##'$9P$$(#$#8O#;&&%&7%7V;(7%&%(%$O#%:/%(P(%(iO(8#R#(j((n-&$j$h&%&%P%&$#%$h#$$(#$#8&&i$(7h(#(#8kQ$(#;p&%%&%kQ/((%%(#/(#7Q(jP(%(P//#l((O:("
 def offers : Columns := MaskColumns.offers mask raw
 def enormous := MaskColumns.enormous raw 21
 def result := layer 21 raw offers enormous
@@ -45,17 +45,7 @@ theorem fits6 : MaskColumns.fitsSlice mask raw 6 3 = true := by decide +kernel
 theorem part6 : test raw offers 6 3 = true :=
   MaskColumns.slice_of_fits fits6 (by decide)
 #print axioms part6
-theorem digits : coherentCheck offers = true := by
-  apply MaskColumns.coherent_of_fits (mask := mask) (B := raw)
-  intro x hx
-  by_cases h0 : x < 1
-  · exact MaskColumns.fits_at fits0 _ (by omega) (by omega)
-  by_cases h1 : x < 2
-  · exact MaskColumns.fits_at fits1 _ (by omega) (by omega)
-  by_cases h2 : x < 4
-  · exact MaskColumns.fits_at fits2 _ (by omega) (by omega)
-  by_cases h4 : x < 6
-  · exact MaskColumns.fits_at fits4 _ (by omega) (by omega)
-  exact MaskColumns.fits_at fits6 _ (by omega) (by omega)
+theorem digits : coherentCheck offers = true :=
+  MaskColumns.coherent_of_all (MaskColumns.fits_merge (MaskColumns.fits_merge (MaskColumns.fits_merge (MaskColumns.fits_merge (fits0) fits1) fits2) fits4) fits6)
 #print axioms digits
 end Alias29.PairLite.Tape.P1.Compact.WidthRun21B6
