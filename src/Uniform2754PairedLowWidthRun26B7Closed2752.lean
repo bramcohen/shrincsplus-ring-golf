@@ -27,44 +27,19 @@ set_option exponentiation.threshold 750000
 theorem fits0 : MaskColumns.fitsSlice mask raw 0 1 = true :=
   MaskColumns.slice_of_rows (MaskColumns.rows_join rows0To2 (MaskColumns.rows_join rows2To5 rows5To9))
 #print axioms fits0
-theorem part0 : test raw offers 0 1 = true :=
-  MaskColumns.slice_of_fits fits0 (by decide)
-#print axioms part0
 theorem fits1 : MaskColumns.fitsSlice mask raw 1 1 = true :=
   MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join rows9To11 rows11To13) (MaskColumns.rows_join rows13To15 rows15To18))
 #print axioms fits1
-theorem part1 : test raw offers 1 1 = true :=
-  MaskColumns.slice_of_fits fits1 (by decide)
-#print axioms part1
 theorem fits2 : MaskColumns.fitsSlice mask raw 2 2 = true :=
   MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join rows18To22 rows22To27) (MaskColumns.rows_join rows27To33 rows33To36))
 #print axioms fits2
-theorem part2 : test raw offers 2 2 = true :=
-  MaskColumns.slice_of_fits fits2 (by decide)
-#print axioms part2
 theorem fits4 : MaskColumns.fitsSlice mask raw 4 2 = true :=
   MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join rows36To38 rows38To40) (MaskColumns.rows_join rows40To43 (MaskColumns.rows_join rows43To47 rows47To54)))
 #print axioms fits4
-theorem part4 : test raw offers 4 2 = true :=
-  MaskColumns.slice_of_fits fits4 (by decide)
-#print axioms part4
 theorem fits6 : MaskColumns.fitsSlice mask raw 6 3 = true :=
   MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join rows54To57 rows57To63) (MaskColumns.rows_join rows63To67 (MaskColumns.rows_join rows67To73 rows73To81)))
 #print axioms fits6
-theorem part6 : test raw offers 6 3 = true :=
-  MaskColumns.slice_of_fits fits6 (by decide)
-#print axioms part6
-theorem digits : coherentCheck offers = true := by
-  apply MaskColumns.coherent_of_fits (mask := mask) (B := raw)
-  intro x hx
-  by_cases h0 : x < 1
-  · exact MaskColumns.fits_at fits0 _ (by omega) (by omega)
-  by_cases h1 : x < 2
-  · exact MaskColumns.fits_at fits1 _ (by omega) (by omega)
-  by_cases h2 : x < 4
-  · exact MaskColumns.fits_at fits2 _ (by omega) (by omega)
-  by_cases h4 : x < 6
-  · exact MaskColumns.fits_at fits4 _ (by omega) (by omega)
-  exact MaskColumns.fits_at fits6 _ (by omega) (by omega)
-#print axioms digits
+theorem allFits : MaskColumns.fitsSlice mask raw 0 9 = true :=
+  (MaskColumns.appendFits fits0 (MaskColumns.appendFits fits1 (MaskColumns.appendFits fits2 (MaskColumns.appendFits fits4 fits6))))
+#print axioms allFits
 end Alias29.PairLite.Tape.P1.Compact.WidthRun26B7

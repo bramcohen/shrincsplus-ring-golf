@@ -11,7 +11,7 @@ set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
 def source := WidthRun24B6.result
 def raw := trimStage Profile28B7.data 24 8 5 source
-def mask : Nat := 0x820000000800071c00000820821c70000821c00871c20821c71c73cf0000821c00c71c20821c70873c71c71cf3cf3cf3c71c73cf3cf3cf0000000800861c00000860021c70820861c61871c20820870061c71861c73c71cf3c00020860061861861c73c61cf3c71cf3cf3cf7df3cf3cf7ce3df7c00000870821c70020821c21c71c20821c71c71c70861c71c61cf3c71c71c73c73cf1871c73c61cf3c71c71c71c73cf1cf1cf3cf3cf3cf3c73cf3cf7cf00008218218618008618608638e18618638618e38618618e00638e38638e38e39e38010410c00430c18618e38438e38e38e39e38e79e38e38e78c39e7821871c71c73cf1871c73c71cf3c71c73cf3c73cf1c73cf3c73cf3cf3cf3cf3cf3cf1c73cf3c63df3c73c73cf3cf3cf3cf3df7df3df7cf3cf7df7cf7df00010410410c30010410c10430c10410c30c30c30410410c00c30c30c30c70c31c70000000800820830c30c30031c30c30c71c71c71c30c31c70871c70008618618638e18618638618e38618638e38638e18638e38438e38e38e38e38e79e10430c30031c30638e38e30e38e38e39e79e39e78e38e79e70e79e1871cf3cf3cf3c71cf3cf3cf7df3cf3cf3cf3cf3cf3cf3df38f7df3cf3df7df3df7ce38e39e30e79e3cf3cf7ce3df7df7df7df7df7df7df7df7de7df7c618e38e38e79e38e38e78e39e78e38e38e38e79e38e38e78c79e78e78e79e79e79e30c31c70871c70e38e79e71e79e79e79e79e7bef9e79e79e71efbe
+def mask : Nat := (eval% MaskColumns.widthMask "<c!0uvsior;w2$SkO5<sbRxZ7@YnR#rE<BfEdV$?y(h&DeY;%RopuO3ceO-Z{$XXMBd4;$E7+Y~-geAM~&xvb3-W8#2B<THU5`jwCV)?)EWmHf`|m_jSRa`&Ui;eb|)?>vBL*VmlG72-5RWgmU}&~bMrlaZW*caa1SHU!iqRZW<BNNySqEhccUsD2R6EYd#=H)&+8<UA@=z#J62f2FcGV+#%}SqQD3HALYb$#Y8M&XSl%!15`CjOVLIXCU`LQxoVZ")
 def offers : Columns := MaskColumns.offers mask raw
 def enormous := MaskColumns.enormous raw 24
 def result := layer 24 raw offers enormous
@@ -22,47 +22,17 @@ theorem broadOK : wideTest 24 raw enormous = true :=
 #print axioms broadOK
 theorem fits0 : MaskColumns.fitsSlice mask raw 0 1 = true := by decide +kernel
 #print axioms fits0
-theorem part0 : test raw offers 0 1 = true :=
-  MaskColumns.slice_of_fits fits0 (by decide)
-#print axioms part0
 theorem fits1 : MaskColumns.fitsSlice mask raw 1 1 = true := by decide +kernel
 #print axioms fits1
-theorem part1 : test raw offers 1 1 = true :=
-  MaskColumns.slice_of_fits fits1 (by decide)
-#print axioms part1
 theorem fits2 : MaskColumns.fitsSlice mask raw 2 2 = true := by decide +kernel
 #print axioms fits2
-theorem part2 : test raw offers 2 2 = true :=
-  MaskColumns.slice_of_fits fits2 (by decide)
-#print axioms part2
 theorem fits4 : MaskColumns.fitsSlice mask raw 4 1 = true := by decide +kernel
 #print axioms fits4
-theorem part4 : test raw offers 4 1 = true :=
-  MaskColumns.slice_of_fits fits4 (by decide)
-#print axioms part4
 theorem fits5 : MaskColumns.fitsSlice mask raw 5 2 = true := by decide +kernel
 #print axioms fits5
-theorem part5 : test raw offers 5 2 = true :=
-  MaskColumns.slice_of_fits fits5 (by decide)
-#print axioms part5
 theorem fits7 : MaskColumns.fitsSlice mask raw 7 2 = true := by decide +kernel
 #print axioms fits7
-theorem part7 : test raw offers 7 2 = true :=
-  MaskColumns.slice_of_fits fits7 (by decide)
-#print axioms part7
-theorem digits : coherentCheck offers = true := by
-  apply MaskColumns.coherent_of_fits (mask := mask) (B := raw)
-  intro x hx
-  by_cases h0 : x < 1
-  · exact MaskColumns.fits_at fits0 _ (by omega) (by omega)
-  by_cases h1 : x < 2
-  · exact MaskColumns.fits_at fits1 _ (by omega) (by omega)
-  by_cases h2 : x < 4
-  · exact MaskColumns.fits_at fits2 _ (by omega) (by omega)
-  by_cases h4 : x < 5
-  · exact MaskColumns.fits_at fits4 _ (by omega) (by omega)
-  by_cases h5 : x < 7
-  · exact MaskColumns.fits_at fits5 _ (by omega) (by omega)
-  exact MaskColumns.fits_at fits7 _ (by omega) (by omega)
-#print axioms digits
+theorem allFits : MaskColumns.fitsSlice mask raw 0 9 = true :=
+  (MaskColumns.appendFits fits0 (MaskColumns.appendFits fits1 (MaskColumns.appendFits fits2 (MaskColumns.appendFits fits4 (MaskColumns.appendFits fits5 fits7)))))
+#print axioms allFits
 end Alias29.PairLite.Tape.P1.Compact.WidthRun24B5

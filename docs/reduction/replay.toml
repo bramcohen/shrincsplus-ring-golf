@@ -2907,3 +2907,7 @@ missing = "Requires the RoleComparison module report and count inventory"
 [RetainedTablesFront2752]
 note = "RetainedTablesFront2752.md"
 lines = ["pw0_max_bits=276 menus=2938 col_weights=7949 splits420=796 splits266=519 cases=288+324 fronts=38+21"]
+
+[width_run_packing]
+note = "WidthRunPacking2752.md"
+lines = ["5178e343a7ca6ce05c490b12b3474011f7553b07b5ae6ccede30119a4978cadc", "198 masks, 37955 payload bytes, 4599 dictionary bytes"]
