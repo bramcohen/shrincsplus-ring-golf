@@ -3,6 +3,7 @@ import SignLogCapMomentKeyRead2752
 import SignLogCapMomentPaidTimedPrefix2752
 import SignLogFloorSpan2752
 import SignLogCapMomentSharedPassData2752
+import SignLogCapMomentTranscript2752
 
 /-! Trace operations for the historical query invariant.
 See docs/reduction/CanonicalHistoricalQueries2752.md. -/
@@ -34,6 +35,27 @@ def PassedAt {D : Finset Query} (sk : SecretKey) (tree : Sample D → MachineSta
     (mark : Sample D → Mark) (i : ℕ) (x : Sample D) : Prop :=
   PassedHistory (hashOf x) (evalWithAnswerFn (hashOf x) (startup sk x.1))
     (fsAt sub sk tree mark i x)
+
+def ScanStepCalls {D : Finset Query} (sk : SecretKey) (tree : Sample D → MachineState)
+    (mark : Sample D → Mark) (i : ℕ) (x : Sample D) : Prop :=
+  ∃ rest, readAt sub sk tree mark (i+1) x =
+    readAt sub sk tree mark i x ++ (scanQuery sub sk i x :: rest) ∧
+    ∀ q ∈ rest, unpackWord q.2 0 ≠ 3
+
+def BeforeScanAt {D : Finset Query} (sk : SecretKey) (tree : Sample D → MachineState)
+    (mark : Sample D → Mark) (i : ℕ) (x : Sample D) : Prop :=
+  BeforeScanList (entryOf sub sk x) (hashOf x (SaltWire.seed (entryOf sub sk x))) i
+    (readAt sub sk tree mark i x)
+
+theorem BeforeScanAt.step {D : Finset Query} {sk : SecretKey} {tree : Sample D → MachineState}
+    {mark : Sample D → Mark} {i : ℕ} {x : Sample D}
+    (old : BeforeScanAt sk tree mark i x) (suffix : ScanStepCalls sk tree mark i x) :
+    BeforeScanAt sk tree mark (i+1) x := by
+  obtain ⟨rest,eq,clean⟩ := suffix
+  unfold BeforeScanAt
+  rw [eq,show scanQuery sub sk i x = SaltWire.stream (entryOf sub sk x)
+    (hashOf x (SaltWire.seed (entryOf sub sk x))) (BitVec.ofNat 64 i) from rfl]
+  exact beforeScanList_step old clean
 
 theorem HistoricalQueries.append {fs : History Place} {qs rs : List Query}
     (left : HistoricalQueries fs qs) (right : HistoricalQueries fs rs) :

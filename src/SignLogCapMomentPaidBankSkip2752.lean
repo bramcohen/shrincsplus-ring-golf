@@ -22,14 +22,15 @@ set_option maxRecDepth 22000
 set_option maxHeartbeats 4200000
 
 /-- Transport the retained bank through a canonical no-payment edge. -/
-theorem canonical_data_skip {D : Finset Query} (sk : SecretKey)
+theorem canonical_data_skip_with_calls {D : Finset Query} (sk : SecretKey)
     (tree : Sample D → MachineState) (mark : Sample D → Mark) {x : Sample D} {i : ℕ} {j k : Level}
     (live : liveAt sub sk tree mark i x = some j) (next : liveAt sub sk tree mark (i+1) x = some k)
     (skip : kindAt sub sk tree mark i x = .skip)
     (bank : BankFrom (tree x) (cutState sub sk tree mark i x)) :
     BankFrom (tree x) (cutState sub sk tree mark (i+1) x) ∧
       (HistoricalAt sk tree mark i x ∧ PassedAt sk tree mark i x →
-        HistoricalAt sk tree mark (i+1) x ∧ PassedAt sk tree mark (i+1) x) := by
+        HistoricalAt sk tree mark (i+1) x ∧ PassedAt sk tree mark (i+1) x) ∧
+      ScanStepCalls sk tree mark i x := by
   let c := cutTime sub sk (readyOf sub sk tree mark) i x
   let d := cutTime sub sk (readyOf sub sk tree mark) (i+1) x
   have first := trace_cut_ready sub sk (readyOf sub sk tree mark) i x j live
@@ -103,7 +104,12 @@ theorem canonical_data_skip {D : Finset Query} (sk : SecretKey)
     change Cuts.time (readyOf sub sk tree mark x) (runOpen sub sk x) (runState sub sk x) CYCLE_LIMIT (i+1) = b
     unfold Cuts.time
     rw [hit] <;> rfl
-  constructor
+  have onlyScan : calls h (execute image (13+n) (runState sub sk x c)) = [scanQuery sub sk i x] := by
+    rw [scan_raw_calls scan n,tail,calls_map]
+    rfl
+  have raw := next_readAt_split sk tree mark i x
+    (show d = c+(13+n) from time) first.2.1
+  refine ⟨?_,?_,?_⟩
   · change BankFrom (tree x) (runState sub sk x d)
     rw [time,stateB]
     exact bankAt.2
@@ -112,17 +118,26 @@ theorem canonical_data_skip {D : Finset Query} (sk : SecretKey)
     change ScanAt (entryOf sub sk x) (tree x) (hashOf x) (mark x)
       (fsAt sub sk tree mark (i+1) x) (i+1) k.val (runState sub sk x d) at canonical
     rw [time,stateB] at canonical
-    have onlyScan : calls h (execute image (13+n) (runState sub sk x c)) = [scanQuery sub sk i x] := by
-      rw [scan_raw_calls scan n,tail,calls_map]
-      rfl
-    have raw := next_readAt_split sk tree mark i x
-      (show d = c+(13+n) from time) first.2.1
     constructor
     · unfold HistoricalAt
       rw [raw,onlyScan]
       exact HistoricalQueries.transfer bankAt.1.both canonical.both
         (HistoricalQueries.append old (HistoricalQueries.scan sk x i))
     · exact PassedHistory.transfer bankAt.1.both canonical.both passes
+  · refine ⟨[],by rw [raw,onlyScan],?_⟩
+    intro q mem
+    cases mem
+
+theorem canonical_data_skip {D : Finset Query} (sk : SecretKey)
+    (tree : Sample D → MachineState) (mark : Sample D → Mark) {x : Sample D} {i : ℕ} {j k : Level}
+    (live : liveAt sub sk tree mark i x = some j) (next : liveAt sub sk tree mark (i+1) x = some k)
+    (skip : kindAt sub sk tree mark i x = .skip)
+    (bank : BankFrom (tree x) (cutState sub sk tree mark i x)) :
+    BankFrom (tree x) (cutState sub sk tree mark (i+1) x) ∧
+      (HistoricalAt sk tree mark i x ∧ PassedAt sk tree mark i x →
+        HistoricalAt sk tree mark (i+1) x ∧ PassedAt sk tree mark (i+1) x) := by
+  obtain ⟨retained,history,_⟩ := canonical_data_skip_with_calls sk tree mark live next skip bank
+  exact ⟨retained,history⟩
 
 theorem canonical_bank_skip {D : Finset Query} (sk : SecretKey)
     (tree : Sample D → MachineState) (mark : Sample D → Mark) {x : Sample D} {i : ℕ} {j k : Level}

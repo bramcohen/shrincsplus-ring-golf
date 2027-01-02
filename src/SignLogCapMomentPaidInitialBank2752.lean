@@ -42,10 +42,11 @@ theorem stopped_prefix_before_cut {im : Image} {h : Hash} {C : MachineState → 
         exact ih next short
 
 /-- The first canonical live scan has the bank of its exact returned tree. -/
-theorem canonical_initial_data {D : Finset Query} (sk : SecretKey) (x : Sample D)
+theorem canonical_initial_data_with_scan {D : Finset Query} (sk : SecretKey) (x : Sample D)
     {j : Level} (live : liveAt sub sk (treeK sk) (markK sk) 0 x = some j) :
     BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) 0 x) ∧
-      HistoricalAt sk (treeK sk) (markK sk) 0 x ∧ PassedAt sk (treeK sk) (markK sk) 0 x := by
+      HistoricalAt sk (treeK sk) (markK sk) 0 x ∧ PassedAt sk (treeK sk) (markK sk) 0 x ∧
+      BeforeScanAt sk (treeK sk) (markK sk) 0 x := by
   obtain ⟨p,pick,mark,returned,_,_⟩ := canonical_paid_startup sk x live
   let h := hashOf x
   let n := frontSteps sk x.1 h
@@ -80,28 +81,38 @@ theorem canonical_initial_data {D : Finset Query} (sk : SecretKey) (x : Sample D
     have off := stopped_prefix_before_cut path short
     obtain ⟨_,candidate⟩ := (Nat.find_spec hit).2.2
     exact off candidate.pc
-  constructor
+  have read : readAt sub sk (treeK sk) (markK sk) 0 x = calls h (startup sk x.1) := by
+    unfold readAt
+    rw [time]
+    have eq := raw 0
+    rw [Nat.zero_add] at eq
+    change _ = _ ++ [] at eq
+    simpa only [List.append_nil] using eq
+  have classified : ∀ q ∈ readAt sub sk (treeK sk) (markK sk) 0 x,
+      SignerLog.Scan.TargetStages.common q := by
+    rw [read,bootCalls]
+    exact common
+  refine ⟨?_,?_,?_,?_⟩
   · unfold cutState
     rw [time,state]
     exact kept.2
-  · constructor
-    · unfold HistoricalAt HistoricalQueries
-      intro q member
-      have read : readAt sub sk (treeK sk) (markK sk) 0 x = calls h (startup sk x.1) := by
-        unfold readAt
-        rw [time]
-        have eq := raw 0
-        rw [Nat.zero_add] at eq
-        change _ = _ ++ [] at eq
-        simpa only [List.append_nil] using eq
-      rw [read,bootCalls] at member
-      exact .inr (.inl (common q member))
-    · have chosen := fsAt_scanAt sub sk (treeK sk) (markK sk) live
-      change ScanAt (entryOf sub sk x) (treeK sk x) h (markK sk x)
-        (fsAt sub sk (treeK sk) (markK sk) 0 x) 0 j.val
-        (runState sub sk x (cutTime sub sk (readyOf sub sk (treeK sk) (markK sk)) 0 x)) at chosen
-      rw [time,state] at chosen
-      exact PassedHistory.transfer kept.1.both chosen.both (by intro _ mem; cases mem)
+  · intro q mem
+    exact .inr (.inl (classified q mem))
+  · have chosen := fsAt_scanAt sub sk (treeK sk) (markK sk) live
+    change ScanAt (entryOf sub sk x) (treeK sk x) h (markK sk x)
+      (fsAt sub sk (treeK sk) (markK sk) 0 x) 0 j.val
+      (runState sub sk x (cutTime sub sk (readyOf sub sk (treeK sk) (markK sk)) 0 x)) at chosen
+    rw [time,state] at chosen
+    exact PassedHistory.transfer kept.1.both chosen.both (by intro _ mem; cases mem)
+  · intro q mem
+    exact .inr (.inr (classified q mem).1)
+
+theorem canonical_initial_data {D : Finset Query} (sk : SecretKey) (x : Sample D)
+    {j : Level} (live : liveAt sub sk (treeK sk) (markK sk) 0 x = some j) :
+    BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) 0 x) ∧
+      HistoricalAt sk (treeK sk) (markK sk) 0 x ∧ PassedAt sk (treeK sk) (markK sk) 0 x := by
+  obtain ⟨bank,history,passes,_⟩ := canonical_initial_data_with_scan sk x live
+  exact ⟨bank,history,passes⟩
 
 theorem canonical_initial_bank {D : Finset Query} (sk : SecretKey) (x : Sample D)
     {j : Level} (live : liveAt sub sk (treeK sk) (markK sk) 0 x = some j) :
