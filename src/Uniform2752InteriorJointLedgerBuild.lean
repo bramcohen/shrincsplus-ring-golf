@@ -205,6 +205,11 @@ def modeForceFree (j b mode : ℕ) : ℕ × ℕ :=
     if (j + mode - 6) / 4 = b then (((j + mode - 6) % 4) + 1, 0) else (0, 0)
   else (0, 0)
 
+theorem modeForceFree_fst_le (j b mode : ℕ) : (modeForceFree j b mode).1 ≤ 4 := by
+  unfold modeForceFree
+  split_ifs
+  all_goals omega
+
 def opMatIn (k : Fin 3) (c : Case) (prev : ℕ)
     (R : Uniform2752InteriorBandRates.Rates) (b f mode : ℕ) :
     Uniform2752InteriorBandMatrix.MatIn :=
@@ -288,6 +293,25 @@ theorem blockAtoms_at_block (b sup force c_in m_arr : ℕ) :
     (fun t => Uniform2752InteriorBandCore.Exact.block (buildMaskIn b sup force) t 1 c_in m_arr)
 
 #print axioms blockAtoms_at_block
+
+/-- Each eligible mask materializes its ideal rank table successfully. -/
+theorem buildMaskIn_mask_eq (b sup d : ℕ) (hd : d ≤ 4) :
+    Uniform2752InteriorBandCore.masks coreK (bookProfiles (bookOf b)) (buildMaskIn b sup d) =
+      some (Uniform2752InteriorBandCore.Exact.ideal coreK (buildMaskIn b sup d)
+        (fun c m => Uniform2752InteriorBandCore.Exact.trim (bookAfter b) (blockAtoms b sup d c m))) := by
+  apply Uniform2752InteriorBandCore.Exact.rankTable (bookOf b) coreK (buildMaskIn b sup d) rfl
+  · change 0 < bookK b
+    unfold bookK Boundary.centers
+    split_ifs <;> decide
+  · change 0 < (if sup ≠ 0 then 5 else 1)
+    split_ifs <;> decide
+  · change 0 < bookAfter b
+    unfold bookAfter
+    split_ifs <;> decide
+  · exact hd
+
+#print axioms modeForceFree_fst_le
+#print axioms buildMaskIn_mask_eq
 
 /-- Exact `(quietCount, loudCount)` partition of the 16-mask survivor table at `c_out`;
     by `Exact.conserve`, `qCount + lCount ≤ n^(1 + c_in + m_arr + forced) * v_poly[c_out]`. -/
