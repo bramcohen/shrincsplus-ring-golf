@@ -12,7 +12,7 @@ namespace Short2755.Primary.RootGame.Alias29.Contacts.SweepWaveBooks
 open Wave Wave.Cyclic
 set_option autoImplicit false
 set_option Elab.async false
-set_option maxHeartbeats 0
+set_option maxHeartbeats 800000000
 set_option maxRecDepth 200000
 
 structure BookData where

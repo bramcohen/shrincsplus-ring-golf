@@ -9,7 +9,7 @@ into `cells9` grouped by degree `d ∈ 0..4`, and proves structurally for all
 namespace Alias29.FastEnd
 open FastRows Alphabet
 
-set_option maxHeartbeats 0
+set_option maxHeartbeats 800000000
 set_option maxRecDepth 100000
 
 structure Cell9 where

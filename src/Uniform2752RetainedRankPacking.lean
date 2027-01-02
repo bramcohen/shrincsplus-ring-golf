@@ -975,7 +975,7 @@ theorem profile_digit (z : Fin 11) (D S : Miss) (f : Option (Fin 4))
 set_option Elab.async false
 
 -- Begin checked profiles
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_0 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 0; (p.data,p.indices))
@@ -984,7 +984,7 @@ def indices0_0 := profile0_0.2
 theorem valid0_0 : checkProfile 0 ∅ 1 data0_0 indices0_0 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_1 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 1; (p.data,p.indices))
@@ -993,7 +993,7 @@ def indices0_1 := profile0_1.2
 theorem valid0_1 : checkProfile 0 {0} 8 data0_1 indices0_1 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_2 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 2; (p.data,p.indices))
@@ -1002,7 +1002,7 @@ def indices0_2 := profile0_2.2
 theorem valid0_2 : checkProfile 0 {1} 8 data0_2 indices0_2 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_3 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 3; (p.data,p.indices))
@@ -1011,7 +1011,7 @@ def indices0_3 := profile0_3.2
 theorem valid0_3 : checkProfile 0 {0,1} 36 data0_3 indices0_3 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_4 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 4; (p.data,p.indices))
@@ -1020,7 +1020,7 @@ def indices0_4 := profile0_4.2
 theorem valid0_4 : checkProfile 0 {2} 8 data0_4 indices0_4 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_5 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 5; (p.data,p.indices))
@@ -1029,7 +1029,7 @@ def indices0_5 := profile0_5.2
 theorem valid0_5 : checkProfile 0 {0,2} 43 data0_5 indices0_5 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_6 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 6; (p.data,p.indices))
@@ -1038,7 +1038,7 @@ def indices0_6 := profile0_6.2
 theorem valid0_6 : checkProfile 0 {1,2} 36 data0_6 indices0_6 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_7 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 7; (p.data,p.indices))
@@ -1047,7 +1047,7 @@ def indices0_7 := profile0_7.2
 theorem valid0_7 : checkProfile 0 {0,1,2} 65 data0_7 indices0_7 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_8 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 8; (p.data,p.indices))
@@ -1056,7 +1056,7 @@ def indices0_8 := profile0_8.2
 theorem valid0_8 : checkProfile 0 {3} 8 data0_8 indices0_8 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_9 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 9; (p.data,p.indices))
@@ -1065,7 +1065,7 @@ def indices0_9 := profile0_9.2
 theorem valid0_9 : checkProfile 0 {0,3} 43 data0_9 indices0_9 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_10 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 10; (p.data,p.indices))
@@ -1074,7 +1074,7 @@ def indices0_10 := profile0_10.2
 theorem valid0_10 : checkProfile 0 {1,3} 43 data0_10 indices0_10 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_11 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 11; (p.data,p.indices))
@@ -1083,7 +1083,7 @@ def indices0_11 := profile0_11.2
 theorem valid0_11 : checkProfile 0 {0,1,3} 100 data0_11 indices0_11 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_12 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 12; (p.data,p.indices))
@@ -1092,7 +1092,7 @@ def indices0_12 := profile0_12.2
 theorem valid0_12 : checkProfile 0 {2,3} 36 data0_12 indices0_12 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_13 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 13; (p.data,p.indices))
@@ -1101,7 +1101,7 @@ def indices0_13 := profile0_13.2
 theorem valid0_13 : checkProfile 0 {0,2,3} 100 data0_13 indices0_13 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_14 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 14; (p.data,p.indices))
@@ -1110,7 +1110,7 @@ def indices0_14 := profile0_14.2
 theorem valid0_14 : checkProfile 0 {1,2,3} 64 data0_14 indices0_14 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile0_15 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 0 15; (p.data,p.indices))
@@ -1119,7 +1119,7 @@ def indices0_15 := profile0_15.2
 theorem valid0_15 : checkProfile 0 {0,1,2,3} 64 data0_15 indices0_15 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_0 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 0; (p.data,p.indices))
@@ -1128,7 +1128,7 @@ def indices1_0 := profile1_0.2
 theorem valid1_0 : checkProfile 1 ∅ 1 data1_0 indices1_0 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_1 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 1; (p.data,p.indices))
@@ -1137,7 +1137,7 @@ def indices1_1 := profile1_1.2
 theorem valid1_1 : checkProfile 1 {0} 7 data1_1 indices1_1 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_2 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 2; (p.data,p.indices))
@@ -1146,7 +1146,7 @@ def indices1_2 := profile1_2.2
 theorem valid1_2 : checkProfile 1 {1} 7 data1_2 indices1_2 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_3 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 3; (p.data,p.indices))
@@ -1155,7 +1155,7 @@ def indices1_3 := profile1_3.2
 theorem valid1_3 : checkProfile 1 {0,1} 37 data1_3 indices1_3 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_4 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 4; (p.data,p.indices))
@@ -1164,7 +1164,7 @@ def indices1_4 := profile1_4.2
 theorem valid1_4 : checkProfile 1 {2} 7 data1_4 indices1_4 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_5 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 5; (p.data,p.indices))
@@ -1173,7 +1173,7 @@ def indices1_5 := profile1_5.2
 theorem valid1_5 : checkProfile 1 {0,2} 43 data1_5 indices1_5 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_6 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 6; (p.data,p.indices))
@@ -1182,7 +1182,7 @@ def indices1_6 := profile1_6.2
 theorem valid1_6 : checkProfile 1 {1,2} 37 data1_6 indices1_6 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_7 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 7; (p.data,p.indices))
@@ -1191,7 +1191,7 @@ def indices1_7 := profile1_7.2
 theorem valid1_7 : checkProfile 1 {0,1,2} 108 data1_7 indices1_7 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_8 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 8; (p.data,p.indices))
@@ -1200,7 +1200,7 @@ def indices1_8 := profile1_8.2
 theorem valid1_8 : checkProfile 1 {3} 7 data1_8 indices1_8 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_9 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 9; (p.data,p.indices))
@@ -1209,7 +1209,7 @@ def indices1_9 := profile1_9.2
 theorem valid1_9 : checkProfile 1 {0,3} 43 data1_9 indices1_9 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_10 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 10; (p.data,p.indices))
@@ -1218,7 +1218,7 @@ def indices1_10 := profile1_10.2
 theorem valid1_10 : checkProfile 1 {1,3} 43 data1_10 indices1_10 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_11 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 11; (p.data,p.indices))
@@ -1227,7 +1227,7 @@ def indices1_11 := profile1_11.2
 theorem valid1_11 : checkProfile 1 {0,1,3} 150 data1_11 indices1_11 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_12 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 12; (p.data,p.indices))
@@ -1236,7 +1236,7 @@ def indices1_12 := profile1_12.2
 theorem valid1_12 : checkProfile 1 {2,3} 37 data1_12 indices1_12 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_13 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 13; (p.data,p.indices))
@@ -1245,7 +1245,7 @@ def indices1_13 := profile1_13.2
 theorem valid1_13 : checkProfile 1 {0,2,3} 150 data1_13 indices1_13 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_14 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 14; (p.data,p.indices))
@@ -1254,7 +1254,7 @@ def indices1_14 := profile1_14.2
 theorem valid1_14 : checkProfile 1 {1,2,3} 108 data1_14 indices1_14 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile1_15 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 1 15; (p.data,p.indices))
@@ -1263,7 +1263,7 @@ def indices1_15 := profile1_15.2
 theorem valid1_15 : checkProfile 1 {0,1,2,3} 108 data1_15 indices1_15 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_0 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 0; (p.data,p.indices))
@@ -1272,7 +1272,7 @@ def indices2_0 := profile2_0.2
 theorem valid2_0 : checkProfile 2 ∅ 1 data2_0 indices2_0 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_1 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 1; (p.data,p.indices))
@@ -1281,7 +1281,7 @@ def indices2_1 := profile2_1.2
 theorem valid2_1 : checkProfile 2 {0} 9 data2_1 indices2_1 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_2 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 2; (p.data,p.indices))
@@ -1290,7 +1290,7 @@ def indices2_2 := profile2_2.2
 theorem valid2_2 : checkProfile 2 {1} 9 data2_2 indices2_2 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_3 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 3; (p.data,p.indices))
@@ -1299,7 +1299,7 @@ def indices2_3 := profile2_3.2
 theorem valid2_3 : checkProfile 2 {0,1} 63 data2_3 indices2_3 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_4 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 4; (p.data,p.indices))
@@ -1308,7 +1308,7 @@ def indices2_4 := profile2_4.2
 theorem valid2_4 : checkProfile 2 {2} 9 data2_4 indices2_4 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_5 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 5; (p.data,p.indices))
@@ -1317,7 +1317,7 @@ def indices2_5 := profile2_5.2
 theorem valid2_5 : checkProfile 2 {0,2} 71 data2_5 indices2_5 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_6 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 6; (p.data,p.indices))
@@ -1326,7 +1326,7 @@ def indices2_6 := profile2_6.2
 theorem valid2_6 : checkProfile 2 {1,2} 63 data2_6 indices2_6 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_7 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 7; (p.data,p.indices))
@@ -1335,7 +1335,7 @@ def indices2_7 := profile2_7.2
 theorem valid2_7 : checkProfile 2 {0,1,2} 251 data2_7 indices2_7 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_8 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 8; (p.data,p.indices))
@@ -1344,7 +1344,7 @@ def indices2_8 := profile2_8.2
 theorem valid2_8 : checkProfile 2 {3} 9 data2_8 indices2_8 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_9 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 9; (p.data,p.indices))
@@ -1353,7 +1353,7 @@ def indices2_9 := profile2_9.2
 theorem valid2_9 : checkProfile 2 {0,3} 71 data2_9 indices2_9 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_10 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 10; (p.data,p.indices))
@@ -1362,7 +1362,7 @@ def indices2_10 := profile2_10.2
 theorem valid2_10 : checkProfile 2 {1,3} 71 data2_10 indices2_10 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_11 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 11; (p.data,p.indices))
@@ -1371,7 +1371,7 @@ def indices2_11 := profile2_11.2
 theorem valid2_11 : checkProfile 2 {0,1,3} 323 data2_11 indices2_11 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_12 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 12; (p.data,p.indices))
@@ -1380,7 +1380,7 @@ def indices2_12 := profile2_12.2
 theorem valid2_12 : checkProfile 2 {2,3} 63 data2_12 indices2_12 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_13 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 13; (p.data,p.indices))
@@ -1389,7 +1389,7 @@ def indices2_13 := profile2_13.2
 theorem valid2_13 : checkProfile 2 {0,2,3} 323 data2_13 indices2_13 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_14 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 14; (p.data,p.indices))
@@ -1398,7 +1398,7 @@ def indices2_14 := profile2_14.2
 theorem valid2_14 : checkProfile 2 {1,2,3} 251 data2_14 indices2_14 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile2_15 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 2 15; (p.data,p.indices))
@@ -1407,7 +1407,7 @@ def indices2_15 := profile2_15.2
 theorem valid2_15 : checkProfile 2 {0,1,2,3} 251 data2_15 indices2_15 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_0 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 0; (p.data,p.indices))
@@ -1416,7 +1416,7 @@ def indices3_0 := profile3_0.2
 theorem valid3_0 : checkProfile 8 ∅ 1 data3_0 indices3_0 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_1 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 1; (p.data,p.indices))
@@ -1425,7 +1425,7 @@ def indices3_1 := profile3_1.2
 theorem valid3_1 : checkProfile 8 {0} 8 data3_1 indices3_1 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_2 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 2; (p.data,p.indices))
@@ -1434,7 +1434,7 @@ def indices3_2 := profile3_2.2
 theorem valid3_2 : checkProfile 8 {1} 8 data3_2 indices3_2 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_3 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 3; (p.data,p.indices))
@@ -1443,7 +1443,7 @@ def indices3_3 := profile3_3.2
 theorem valid3_3 : checkProfile 8 {0,1} 54 data3_3 indices3_3 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_4 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 4; (p.data,p.indices))
@@ -1452,7 +1452,7 @@ def indices3_4 := profile3_4.2
 theorem valid3_4 : checkProfile 8 {2} 8 data3_4 indices3_4 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_5 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 5; (p.data,p.indices))
@@ -1461,7 +1461,7 @@ def indices3_5 := profile3_5.2
 theorem valid3_5 : checkProfile 8 {0,2} 61 data3_5 indices3_5 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_6 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 6; (p.data,p.indices))
@@ -1470,7 +1470,7 @@ def indices3_6 := profile3_6.2
 theorem valid3_6 : checkProfile 8 {1,2} 54 data3_6 indices3_6 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_7 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 7; (p.data,p.indices))
@@ -1479,7 +1479,7 @@ def indices3_7 := profile3_7.2
 theorem valid3_7 : checkProfile 8 {0,1,2} 209 data3_7 indices3_7 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_8 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 8; (p.data,p.indices))
@@ -1488,7 +1488,7 @@ def indices3_8 := profile3_8.2
 theorem valid3_8 : checkProfile 8 {3} 8 data3_8 indices3_8 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_9 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 9; (p.data,p.indices))
@@ -1497,7 +1497,7 @@ def indices3_9 := profile3_9.2
 theorem valid3_9 : checkProfile 8 {0,3} 61 data3_9 indices3_9 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_10 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 10; (p.data,p.indices))
@@ -1506,7 +1506,7 @@ def indices3_10 := profile3_10.2
 theorem valid3_10 : checkProfile 8 {1,3} 61 data3_10 indices3_10 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_11 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 11; (p.data,p.indices))
@@ -1515,7 +1515,7 @@ def indices3_11 := profile3_11.2
 theorem valid3_11 : checkProfile 8 {0,1,3} 277 data3_11 indices3_11 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_12 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 12; (p.data,p.indices))
@@ -1524,7 +1524,7 @@ def indices3_12 := profile3_12.2
 theorem valid3_12 : checkProfile 8 {2,3} 54 data3_12 indices3_12 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_13 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 13; (p.data,p.indices))
@@ -1533,7 +1533,7 @@ def indices3_13 := profile3_13.2
 theorem valid3_13 : checkProfile 8 {0,2,3} 277 data3_13 indices3_13 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_14 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 14; (p.data,p.indices))
@@ -1542,7 +1542,7 @@ def indices3_14 := profile3_14.2
 theorem valid3_14 : checkProfile 8 {1,2,3} 209 data3_14 indices3_14 = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def profile3_15 : Nat × Nat := eval%
   (let p := Uniform2752RankFlag.build 3 15; (p.data,p.indices))

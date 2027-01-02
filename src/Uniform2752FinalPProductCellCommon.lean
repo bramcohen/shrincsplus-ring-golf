@@ -201,19 +201,19 @@ def buildStateBank (capN : ℕ) : NatBank :=
   let arr := genStates capN
   NatBank.build (fun idx => packState (arr.getD idx ⟨0, 0, 0, 0, 0⟩)) (stateBankDepth capN) 0 1
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def stateByRank6 : NatBank := eval% buildStateBank 6
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def stateByRank7 : NatBank := eval% buildStateBank 7
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def stateByRank8 : NatBank := eval% buildStateBank 8
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def stateByRank9 : NatBank := eval% buildStateBank 9
 

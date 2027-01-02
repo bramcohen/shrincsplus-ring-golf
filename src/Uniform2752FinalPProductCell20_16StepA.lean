@@ -16,7 +16,7 @@ set_option exponentiation.threshold 100000
 private abbrev cLeaf_2 : ℕ → ℕ × ℕ :=
   contractLeafFast 20 16 9 15 2 stateBankCell sharedEBank panelOnes panelMask bank3_20_16
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 private def cBank_2 : PairBank := eval% PairBank.build cLeaf_2 13 0 1
 
@@ -75,7 +75,7 @@ theorem step_block_2 :
 private abbrev cLeaf_1 : ℕ → ℕ × ℕ :=
   contractLeafFast 20 16 9 15 1 stateBankCell sharedEBank panelOnes panelMask bank2_20_16
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 private def cBank_1 : PairBank := eval% PairBank.build cLeaf_1 13 0 1
 
@@ -134,7 +134,7 @@ theorem step_block_1 :
 private abbrev cLeaf_0 : ℕ → ℕ × ℕ :=
   contractLeafFast 20 16 9 15 0 stateBankCell sharedEBank panelOnes panelMask bank1_20_16
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 private def cBank_0 : PairBank := eval% PairBank.build cLeaf_0 13 0 1
 

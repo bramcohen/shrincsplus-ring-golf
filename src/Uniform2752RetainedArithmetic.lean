@@ -58,72 +58,72 @@ def payload (w group : ℕ) := group &&& (2^(16*(w+1))-1)
 
 def width (c m : ℕ) := max 8 (62-3*c-2*m) + 8
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leaves0 : List Nat := eval% (List.range 34).map (Uniform2752RankFlag.table 0 none)
 def t0 (i : Nat) := leaves0.getD (min i 33) 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leaves1 : List Nat := eval% (List.range 285).map (Uniform2752RankFlag.table 1 none)
 def t1 (i : Nat) := leaves1.getD (min i 284) 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leaves2 : List Nat := eval% (List.range 266).map (Uniform2752RankFlag.table 1 (some 2))
 def t2 (i : Nat) := leaves2.getD (min i 265) 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leaves3 : List Nat := eval% (List.range 266).map (Uniform2752RankFlag.table 1 (some 3))
 def t3 (i : Nat) := leaves3.getD (min i 265) 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leaves4 : List Nat := eval% (List.range 195).map (Uniform2752RankFlag.table 2 none)
 def t4 (i : Nat) := leaves4.getD (min i 194) 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leaves5 : List Nat := eval% (List.range 182).map (Uniform2752RankFlag.table 2 (some 0))
 def t5 (i : Nat) := leaves5.getD (min i 181) 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leaves6 : List Nat := eval% (List.range 182).map (Uniform2752RankFlag.table 2 (some 1))
 def t6 (i : Nat) := leaves6.getD (min i 181) 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leaves7 : List Nat := eval% (List.range 182).map (Uniform2752RankFlag.table 2 (some 2))
 def t7 (i : Nat) := leaves7.getD (min i 181) 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leaves8 : List Nat := eval% (List.range 182).map (Uniform2752RankFlag.table 2 (some 3))
 def t8 (i : Nat) := leaves8.getD (min i 181) 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leaves9 : List Nat := eval% (List.range 195).map (Uniform2752RankFlag.table 3 none)
 def t9 (i : Nat) := leaves9.getD (min i 194) 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leaves10 : List Nat := eval% (List.range 182).map (Uniform2752RankFlag.table 3 (some 0))
 def t10 (i : Nat) := leaves10.getD (min i 181) 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leaves11 : List Nat := eval% (List.range 182).map (Uniform2752RankFlag.table 3 (some 1))
 def t11 (i : Nat) := leaves11.getD (min i 181) 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leaves12 : List Nat := eval% (List.range 182).map (Uniform2752RankFlag.table 3 (some 2))
 def t12 (i : Nat) := leaves12.getD (min i 181) 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leaves13 : List Nat := eval% (List.range 182).map (Uniform2752RankFlag.table 3 (some 3))
 def t13 (i : Nat) := leaves13.getD (min i 181) 0
@@ -489,47 +489,47 @@ private def getRates (e : Nat) :=
   (List.range 68).map fun i =>
     let j := if i < 4 then i else (i+4)/2
     Uniform2752RetainedFeeWord.read inputs e j (decide (i ≥ 4 ∧ i%2 = 1))
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def entries1 : List (Nat × Nat × Nat) := eval% getRates 1
 def rates1 (j : Nat) (b : Bool) : Raw :=
   rateAt entries1 [front0,front1,front2,front3,front4,front5,front6,front7,front8,front9,front10] j b
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def entries2 : List (Nat × Nat × Nat) := eval% getRates 2
 def rates2 (j : Nat) (b : Bool) : Raw :=
   rateAt entries2 [front0,front11,front12,front3,front13,front5,front14,front15,front16,front6,front8] j b
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def entries3 : List (Nat × Nat × Nat) := eval% getRates 3
 def rates3 (j : Nat) (b : Bool) : Raw :=
   rateAt entries3 [front0,front17,front18,front3,front9,front5,front19,front10,front20,front14,front16] j b
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def entries4 : List (Nat × Nat × Nat) := eval% getRates 4
 def rates4 (j : Nat) (b : Bool) : Raw :=
   rateAt entries4 [front0,front21,front22,front3,front6,front5,front23,front8,front24,front19,front20] j b
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def entries5 : List (Nat × Nat × Nat) := eval% getRates 5
 def rates5 (j : Nat) (b : Bool) : Raw :=
   rateAt entries5 [front0,front25,front26,front3,front14,front5,front27,front16,front28,front23,front24] j b
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def entries8 : List (Nat × Nat × Nat) := eval% getRates 8
 def rates8 (j : Nat) (b : Bool) : Raw :=
   rateAt entries8 [front0,front29,front30,front3,front27,front5,front31,front28,front32,front33,front34] j b
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def entries13 : List (Nat × Nat × Nat) := eval% getRates 13
 def rates13 (j : Nat) (b : Bool) : Raw :=
   rateAt entries13 [front0,front35,front36,front3,front37,front5,front38,front39,front40,front41,front42] j b
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def entries20 : List (Nat × Nat × Nat) := eval% getRates 20
 def rates20 (j : Nat) (b : Bool) : Raw :=
   rateAt entries20 [front0,front43,front44,front3,front45,front5,front46,front47,front48,front49,front50] j b
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def entries33 : List (Nat × Nat × Nat) := eval% getRates 33
 def rates33 (j : Nat) (b : Bool) : Raw :=

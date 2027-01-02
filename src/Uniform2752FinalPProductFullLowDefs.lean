@@ -71,56 +71,56 @@ private def buildKeyTreeFromPlane (depth s : ℕ) (p : Uniform2754.Small.Packed.
   let arr := (uniq ++ pads).toArray
   buildKeyTreeRec arr depth 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def kt0 : KeyTree := eval% buildKeyTreeFromPlane 9 0 Uniform2754.Small.Packed.Dense.S0.data
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def lowBank0 : CellCommon.NatBank := eval%
   buildShapeLowBank 10 9 kt0 0 Uniform2754.Small.Packed.Dense.S0.data
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def kt1 : KeyTree := eval% buildKeyTreeFromPlane 9 1 Uniform2754.Small.Packed.Dense.S1.data
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def lowBank1 : CellCommon.NatBank := eval%
   buildShapeLowBank 14 9 kt1 1 Uniform2754.Small.Packed.Dense.S1.data
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def kt2 : KeyTree := eval% buildKeyTreeFromPlane 10 2 Uniform2754.Small.Packed.Dense.S2.data
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def lowBank2 : CellCommon.NatBank := eval%
   buildShapeLowBank 14 10 kt2 2 Uniform2754.Small.Packed.Dense.S2.data
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def kt3 : KeyTree := eval% buildKeyTreeFromPlane 11 3 Uniform2754.Small.Packed.Dense.S3.data
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def lowBank3 : CellCommon.NatBank := eval%
   buildShapeLowBank 14 11 kt3 3 Uniform2754.Small.Packed.Dense.S3.data
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def kt4 : KeyTree := eval% buildKeyTreeFromPlane 12 4 Uniform2754.Small.Packed.Dense.S4.data
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def lowBank4 : CellCommon.NatBank := eval%
   buildShapeLowBank 14 12 kt4 4 Uniform2754.Small.Packed.Dense.S4.data
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def kt5 : KeyTree := eval% buildKeyTreeFromPlane 11 5 Uniform2754.Small.Packed.Dense.S5.data
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def lowBank5 : CellCommon.NatBank := eval%
   buildShapeLowBank 14 11 kt5 5 Uniform2754.Small.Packed.Dense.S5.data

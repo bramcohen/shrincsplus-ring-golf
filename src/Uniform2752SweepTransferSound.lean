@@ -15,7 +15,7 @@ open Finset Contacts LargePort.Donor
 open LargePort.SweepTransfer LargePort.SweepTransferGraph
 set_option autoImplicit false
 set_option Elab.async false
-set_option maxHeartbeats 0
+set_option maxHeartbeats 800000000
 set_option maxRecDepth 200000
 
 /-- Marker weight `128 / 2^i` at endpoints `x ∈ {0, 2^i}`, `256 / 2^i` in interior. -/

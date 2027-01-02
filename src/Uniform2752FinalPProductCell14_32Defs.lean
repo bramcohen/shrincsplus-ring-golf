@@ -37,14 +37,14 @@ abbrev capNVal : ℕ := 9
 abbrev shiftMask3Val : ℕ := 15
 abbrev stateBankCell : NatBank := stateByRank9
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def valTBank14_32 : NatBank := eval% buildValTBank fullLow 14 32
 
 def valT_14_32 (b k' : ℕ) : ℕ :=
   if b ≤ 11 ∧ k' ≤ 14 then valTBank14_32.get (b * 32 + k') else 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def radBank14_32_low : NatBank := eval% buildRadBankLowFromValT fullLow valTBank14_32 14 32
 
@@ -87,31 +87,31 @@ abbrev bank8_14_32 : PairBank := Cell14_16.bank8_14_16
 abbrev bank7_14_32 : PairBank := Cell14_16.bank7_14_16
 abbrev bank6_14_32 : PairBank := Cell14_16.bank6_14_16
 abbrev bank5_14_32 : PairBank := Cell14_16.bank5_14_16
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank4_14_32 : PairBank := eval%
   buildStepBankFast 14 32 9 15 rad14_32 quota14_32 stateBankCell sharedEBank
     panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 4 bank5_14_32
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank3_14_32 : PairBank := eval%
   buildStepBankFast 14 32 9 15 rad14_32 quota14_32 stateBankCell sharedEBank
     panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 3 bank4_14_32
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank2_14_32 : PairBank := eval%
   buildStepBankFast 14 32 9 15 rad14_32 quota14_32 stateBankCell sharedEBank
     panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 2 bank3_14_32
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank1_14_32 : PairBank := eval%
   buildStepBankFast 14 32 9 15 rad14_32 quota14_32 stateBankCell sharedEBank
     panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 1 bank2_14_32
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank0_14_32 : PairBank := eval%
   buildStepBankFast 14 32 9 15 rad14_32 quota14_32 stateBankCell sharedEBank

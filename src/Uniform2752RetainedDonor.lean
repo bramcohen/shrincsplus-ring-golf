@@ -16,39 +16,39 @@ private def donors (e : Nat) :=
     let j := i/2
     let b := decide (i%2 = 1)
     Uniform2752RetainedFeeWord.donorWord (dated e j b) (rates e j b).prices e j b
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def words1 : List Nat := eval% donors 1
 def donorRow1 (j : Nat) (b : Bool) := words1.getD (2*j+b.toNat) 0
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def words2 : List Nat := eval% donors 2
 def donorRow2 (j : Nat) (b : Bool) := words2.getD (2*j+b.toNat) 0
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def words3 : List Nat := eval% donors 3
 def donorRow3 (j : Nat) (b : Bool) := words3.getD (2*j+b.toNat) 0
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def words4 : List Nat := eval% donors 4
 def donorRow4 (j : Nat) (b : Bool) := words4.getD (2*j+b.toNat) 0
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def words5 : List Nat := eval% donors 5
 def donorRow5 (j : Nat) (b : Bool) := words5.getD (2*j+b.toNat) 0
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def words8 : List Nat := eval% donors 8
 def donorRow8 (j : Nat) (b : Bool) := words8.getD (2*j+b.toNat) 0
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def words13 : List Nat := eval% donors 13
 def donorRow13 (j : Nat) (b : Bool) := words13.getD (2*j+b.toNat) 0
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def words20 : List Nat := eval% donors 20
 def donorRow20 (j : Nat) (b : Bool) := words20.getD (2*j+b.toNat) 0
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 private def words33 : List Nat := eval% donors 33
 def donorRow33 (j : Nat) (b : Bool) := words33.getD (2*j+b.toNat) 0

@@ -27,7 +27,7 @@ private theorem guard_antitone_ok : checkGuardFeeAntitone 27 gBankQ27 = true := 
 
 private abbrev kdLeaf : ℕ → ℕ × ℕ := kdGuardLeaf 27 9 stateByRank9 gBankQ27
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 private def kdGuardBank : PairBank := eval% buildKDGuardBank 27 9 stateByRank9 gBankQ27
 

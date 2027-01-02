@@ -12,7 +12,7 @@ set_option autoImplicit false
 namespace Uniform2754.ChainDetailed.Product.RankCert
 
 set_option Elab.async false
-set_option maxHeartbeats 0
+set_option maxHeartbeats 800000000
 set_option maxRecDepth 64000
 
 theorem cornersAtK_4_0 : cornersAt 4 0 = CK_4_0_0 ++ CK_4_0_1 ++ CK_4_0_2 ++ CK_4_0_3 := by

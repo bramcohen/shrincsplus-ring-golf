@@ -76,12 +76,12 @@ theorem poly1K0_eq (z : Fin 11) (hz : representative z = 1) (f : Option (Fin 4))
   · exact profile_digit z _ _ f c m h _ _ indices1_14 (by rw [hz]; exact valid1_14) hc hm
   · exact profile_digit z _ _ f c m h _ _ indices1_15 (by rw [hz]; exact valid1_15) hc hm
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leavesK0_none : List Nat := eval% (List.range 285).map (Uniform2752S1bRankFlag.table1W 0 none)
 def tK0_none (i : Nat) := leavesK0_none.getD (min i 284) 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 100000 in
 def leavesK0_3 : List Nat := eval% (List.range 266).map (Uniform2752S1bRankFlag.table1W 0 (some 3))
 def tK0_3 (i : Nat) := leavesK0_3.getD (min i 265) 0

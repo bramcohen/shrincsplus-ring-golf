@@ -36,14 +36,14 @@ abbrev capNVal : ℕ := 9
 abbrev shiftMask3Val : ℕ := 15
 abbrev stateBankCell : NatBank := stateByRank9
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def valTBank13_16 : NatBank := eval% buildValTBank fullLow 13 16
 
 def valT_13_16 (b k' : ℕ) : ℕ :=
   if b ≤ 11 ∧ k' ≤ 13 then valTBank13_16.get (b * 32 + k') else 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def radBank13_16 : NatBank := eval% buildRadBankFromValT fullLow valTBank13_16 13 16
 
@@ -76,72 +76,72 @@ def scalar0_13_16 : ℕ → ℕ
   | 13 => 0x4d0331ca83bc5df87ac57ce4237a693b53a05
   | _ => 0
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank11_13_16 : PairBank := eval%
   buildGuardBank 13 9 stateBankCell gBankQ13 padLoOnes padHiOnes
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank10_13_16 : PairBank := eval%
   buildStepBankFast 13 16 9 15 rad13_16 quota13_16 stateBankCell sharedEBank
     panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 10 bank11_13_16
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank9_13_16 : PairBank := eval%
   buildStepBankFast 13 16 9 15 rad13_16 quota13_16 stateBankCell sharedEBank
     panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 9 bank10_13_16
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank8_13_16 : PairBank := eval%
   buildStepBankFast 13 16 9 15 rad13_16 quota13_16 stateBankCell sharedEBank
     panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 8 bank9_13_16
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank7_13_16 : PairBank := eval%
   buildStepBankFast 13 16 9 15 rad13_16 quota13_16 stateBankCell sharedEBank
     panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 7 bank8_13_16
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank6_13_16 : PairBank := eval%
   buildStepBankFast 13 16 9 15 rad13_16 quota13_16 stateBankCell sharedEBank
     panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 6 bank7_13_16
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank5_13_16 : PairBank := eval%
   buildStepBankFast 13 16 9 15 rad13_16 quota13_16 stateBankCell sharedEBank
     panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 5 bank6_13_16
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank4_13_16 : PairBank := eval%
   buildStepBankFast 13 16 9 15 rad13_16 quota13_16 stateBankCell sharedEBank
     panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 4 bank5_13_16
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank3_13_16 : PairBank := eval%
   buildStepBankFast 13 16 9 15 rad13_16 quota13_16 stateBankCell sharedEBank
     panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 3 bank4_13_16
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank2_13_16 : PairBank := eval%
   buildStepBankFast 13 16 9 15 rad13_16 quota13_16 stateBankCell sharedEBank
     panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 2 bank3_13_16
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank1_13_16 : PairBank := eval%
   buildStepBankFast 13 16 9 15 rad13_16 quota13_16 stateBankCell sharedEBank
     panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 1 bank2_13_16
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def bank0_13_16 : PairBank := eval%
   buildStepBankFast 13 16 9 15 rad13_16 quota13_16 stateBankCell sharedEBank

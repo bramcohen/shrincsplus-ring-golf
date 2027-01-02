@@ -55,7 +55,7 @@ private def buildEarly34Grid : Cap.Grid :=
   blocks.flatMap fun p => buildBlock p.1 p.2
 
 open FastLit in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def grid : Cap.Grid := eval% buildEarly34Grid
 

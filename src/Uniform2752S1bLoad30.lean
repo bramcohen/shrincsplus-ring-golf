@@ -11,7 +11,7 @@ open Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Fast
 noncomputable section
 set_option autoImplicit false
 set_option Elab.async false
-set_option maxHeartbeats 0
+set_option maxHeartbeats 800000000
 set_option maxRecDepth 200000
 
 private def ratesList : List Nat := [31,32,33,34,35,36,37,38,39,41,42,44,46,47,51,53,54,64,66,67]

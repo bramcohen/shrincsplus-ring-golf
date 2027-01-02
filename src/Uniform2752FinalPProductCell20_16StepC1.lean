@@ -16,7 +16,7 @@ set_option exponentiation.threshold 100000
 private abbrev cLeaf_4 : ℕ → ℕ × ℕ :=
   contractLeafFast 20 16 9 15 4 stateBankCell sharedEBank panelOnes panelMask bank5_20_16
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def cBank_4 : PairBank := eval% PairBank.build cLeaf_4 13 0 1
 

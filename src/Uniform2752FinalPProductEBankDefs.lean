@@ -75,515 +75,515 @@ private def proposal (idx : Nat) : List CompactEdge :=
     let rows := fromBasis role k m (data.1, data.2.map (finish m 0))
     (rows.getD []).map (makeEdge sh k m)
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_0 : EdgeBank := eval% EdgeBank.build proposal 3 0 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_1 : EdgeBank := eval% EdgeBank.build proposal 3 1 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_2 : EdgeBank := eval% EdgeBank.build proposal 3 2 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_3 : EdgeBank := eval% EdgeBank.build proposal 3 3 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_4 : EdgeBank := eval% EdgeBank.build proposal 3 4 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_5 : EdgeBank := eval% EdgeBank.build proposal 3 5 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_6 : EdgeBank := eval% EdgeBank.build proposal 3 6 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_7 : EdgeBank := eval% EdgeBank.build proposal 3 7 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_8 : EdgeBank := eval% EdgeBank.build proposal 3 8 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_9 : EdgeBank := eval% EdgeBank.build proposal 3 9 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_10 : EdgeBank := eval% EdgeBank.build proposal 3 10 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_11 : EdgeBank := eval% EdgeBank.build proposal 3 11 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_12 : EdgeBank := eval% EdgeBank.build proposal 3 12 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_13 : EdgeBank := eval% EdgeBank.build proposal 3 13 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_14 : EdgeBank := eval% EdgeBank.build proposal 3 14 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_15 : EdgeBank := eval% EdgeBank.build proposal 3 15 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_16 : EdgeBank := eval% EdgeBank.build proposal 3 16 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_17 : EdgeBank := eval% EdgeBank.build proposal 3 17 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_18 : EdgeBank := eval% EdgeBank.build proposal 3 18 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_19 : EdgeBank := eval% EdgeBank.build proposal 3 19 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_20 : EdgeBank := eval% EdgeBank.build proposal 3 20 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_21 : EdgeBank := eval% EdgeBank.build proposal 3 21 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_22 : EdgeBank := eval% EdgeBank.build proposal 3 22 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_23 : EdgeBank := eval% EdgeBank.build proposal 3 23 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_24 : EdgeBank := eval% EdgeBank.build proposal 3 24 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_25 : EdgeBank := eval% EdgeBank.build proposal 3 25 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_26 : EdgeBank := eval% EdgeBank.build proposal 3 26 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_27 : EdgeBank := eval% EdgeBank.build proposal 3 27 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_28 : EdgeBank := eval% EdgeBank.build proposal 3 28 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_29 : EdgeBank := eval% EdgeBank.build proposal 3 29 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_30 : EdgeBank := eval% EdgeBank.build proposal 3 30 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_31 : EdgeBank := eval% EdgeBank.build proposal 3 31 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_32 : EdgeBank := eval% EdgeBank.build proposal 3 32 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_33 : EdgeBank := eval% EdgeBank.build proposal 3 33 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_34 : EdgeBank := eval% EdgeBank.build proposal 3 34 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_35 : EdgeBank := eval% EdgeBank.build proposal 3 35 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_36 : EdgeBank := eval% EdgeBank.build proposal 3 36 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_37 : EdgeBank := eval% EdgeBank.build proposal 3 37 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_38 : EdgeBank := eval% EdgeBank.build proposal 3 38 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_39 : EdgeBank := eval% EdgeBank.build proposal 3 39 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_40 : EdgeBank := eval% EdgeBank.build proposal 3 40 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_41 : EdgeBank := eval% EdgeBank.build proposal 3 41 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_42 : EdgeBank := eval% EdgeBank.build proposal 3 42 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_43 : EdgeBank := eval% EdgeBank.build proposal 3 43 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_44 : EdgeBank := eval% EdgeBank.build proposal 3 44 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_45 : EdgeBank := eval% EdgeBank.build proposal 3 45 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_46 : EdgeBank := eval% EdgeBank.build proposal 3 46 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_47 : EdgeBank := eval% EdgeBank.build proposal 3 47 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_48 : EdgeBank := eval% EdgeBank.build proposal 3 48 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_49 : EdgeBank := eval% EdgeBank.build proposal 3 49 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_50 : EdgeBank := eval% EdgeBank.build proposal 3 50 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_51 : EdgeBank := eval% EdgeBank.build proposal 3 51 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_52 : EdgeBank := eval% EdgeBank.build proposal 3 52 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_53 : EdgeBank := eval% EdgeBank.build proposal 3 53 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_54 : EdgeBank := eval% EdgeBank.build proposal 3 54 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_55 : EdgeBank := eval% EdgeBank.build proposal 3 55 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_56 : EdgeBank := eval% EdgeBank.build proposal 3 56 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_57 : EdgeBank := eval% EdgeBank.build proposal 3 57 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_58 : EdgeBank := eval% EdgeBank.build proposal 3 58 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_59 : EdgeBank := eval% EdgeBank.build proposal 3 59 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_60 : EdgeBank := eval% EdgeBank.build proposal 3 60 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_61 : EdgeBank := eval% EdgeBank.build proposal 3 61 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_62 : EdgeBank := eval% EdgeBank.build proposal 3 62 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_63 : EdgeBank := eval% EdgeBank.build proposal 3 63 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_64 : EdgeBank := eval% EdgeBank.build proposal 3 64 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_65 : EdgeBank := eval% EdgeBank.build proposal 3 65 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_66 : EdgeBank := eval% EdgeBank.build proposal 3 66 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_67 : EdgeBank := eval% EdgeBank.build proposal 3 67 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_68 : EdgeBank := eval% EdgeBank.build proposal 3 68 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_69 : EdgeBank := eval% EdgeBank.build proposal 3 69 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_70 : EdgeBank := eval% EdgeBank.build proposal 3 70 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_71 : EdgeBank := eval% EdgeBank.build proposal 3 71 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_72 : EdgeBank := eval% EdgeBank.build proposal 3 72 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_73 : EdgeBank := eval% EdgeBank.build proposal 3 73 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_74 : EdgeBank := eval% EdgeBank.build proposal 3 74 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_75 : EdgeBank := eval% EdgeBank.build proposal 3 75 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_76 : EdgeBank := eval% EdgeBank.build proposal 3 76 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_77 : EdgeBank := eval% EdgeBank.build proposal 3 77 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_78 : EdgeBank := eval% EdgeBank.build proposal 3 78 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_79 : EdgeBank := eval% EdgeBank.build proposal 3 79 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_80 : EdgeBank := eval% EdgeBank.build proposal 3 80 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_81 : EdgeBank := eval% EdgeBank.build proposal 3 81 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_82 : EdgeBank := eval% EdgeBank.build proposal 3 82 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_83 : EdgeBank := eval% EdgeBank.build proposal 3 83 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_84 : EdgeBank := eval% EdgeBank.build proposal 3 84 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_85 : EdgeBank := eval% EdgeBank.build proposal 3 85 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_86 : EdgeBank := eval% EdgeBank.build proposal 3 86 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_87 : EdgeBank := eval% EdgeBank.build proposal 3 87 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_88 : EdgeBank := eval% EdgeBank.build proposal 3 88 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_89 : EdgeBank := eval% EdgeBank.build proposal 3 89 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_90 : EdgeBank := eval% EdgeBank.build proposal 3 90 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_91 : EdgeBank := eval% EdgeBank.build proposal 3 91 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_92 : EdgeBank := eval% EdgeBank.build proposal 3 92 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_93 : EdgeBank := eval% EdgeBank.build proposal 3 93 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_94 : EdgeBank := eval% EdgeBank.build proposal 3 94 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_95 : EdgeBank := eval% EdgeBank.build proposal 3 95 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_96 : EdgeBank := eval% EdgeBank.build proposal 3 96 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_97 : EdgeBank := eval% EdgeBank.build proposal 3 97 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_98 : EdgeBank := eval% EdgeBank.build proposal 3 98 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_99 : EdgeBank := eval% EdgeBank.build proposal 3 99 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_100 : EdgeBank := eval% EdgeBank.build proposal 3 100 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_101 : EdgeBank := eval% EdgeBank.build proposal 3 101 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_102 : EdgeBank := eval% EdgeBank.build proposal 3 102 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_103 : EdgeBank := eval% EdgeBank.build proposal 3 103 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_104 : EdgeBank := eval% EdgeBank.build proposal 3 104 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_105 : EdgeBank := eval% EdgeBank.build proposal 3 105 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_106 : EdgeBank := eval% EdgeBank.build proposal 3 106 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_107 : EdgeBank := eval% EdgeBank.build proposal 3 107 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_108 : EdgeBank := eval% EdgeBank.build proposal 3 108 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_109 : EdgeBank := eval% EdgeBank.build proposal 3 109 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_110 : EdgeBank := eval% EdgeBank.build proposal 3 110 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_111 : EdgeBank := eval% EdgeBank.build proposal 3 111 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_112 : EdgeBank := eval% EdgeBank.build proposal 3 112 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_113 : EdgeBank := eval% EdgeBank.build proposal 3 113 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_114 : EdgeBank := eval% EdgeBank.build proposal 3 114 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_115 : EdgeBank := eval% EdgeBank.build proposal 3 115 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_116 : EdgeBank := eval% EdgeBank.build proposal 3 116 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_117 : EdgeBank := eval% EdgeBank.build proposal 3 117 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_118 : EdgeBank := eval% EdgeBank.build proposal 3 118 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_119 : EdgeBank := eval% EdgeBank.build proposal 3 119 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_120 : EdgeBank := eval% EdgeBank.build proposal 3 120 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_121 : EdgeBank := eval% EdgeBank.build proposal 3 121 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_122 : EdgeBank := eval% EdgeBank.build proposal 3 122 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_123 : EdgeBank := eval% EdgeBank.build proposal 3 123 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_124 : EdgeBank := eval% EdgeBank.build proposal 3 124 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_125 : EdgeBank := eval% EdgeBank.build proposal 3 125 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_126 : EdgeBank := eval% EdgeBank.build proposal 3 126 128
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 def rawSub_127 : EdgeBank := eval% EdgeBank.build proposal 3 127 128
 

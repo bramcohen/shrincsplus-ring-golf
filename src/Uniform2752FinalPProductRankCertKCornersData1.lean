@@ -11,7 +11,7 @@ set_option autoImplicit false
 namespace Uniform2754.ChainDetailed.Product.RankCert
 
 set_option Elab.async false
-set_option maxHeartbeats 0
+set_option maxHeartbeats 800000000
 set_option maxRecDepth 64000
 
 def PCK_1_0_0 : List Corner := ((Gen.cornersAt 1 0).drop 0).take 331

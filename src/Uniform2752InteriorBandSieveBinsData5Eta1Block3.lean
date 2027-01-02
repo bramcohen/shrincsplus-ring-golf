@@ -6,7 +6,7 @@ open Uniform2752InteriorBandSieveBinsTab
 
 set_option Elab.async false
 set_option maxRecDepth 200000
-set_option maxHeartbeats 0
+set_option maxHeartbeats 800000000
 
 theorem rect1_3_0 : goodRect 5 rows 1 3 0 = true := by
   decide +kernel

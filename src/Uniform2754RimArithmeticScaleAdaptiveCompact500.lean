@@ -6,11 +6,11 @@ set_option maxRecDepth 32000
 set_option maxHeartbeats 20000000
 set_option exponentiation.threshold 4096
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 private def claims : List Claim := eval% buildClaims (sorted literalJobs)
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 set_option maxRecDepth 1000000 in
 private def rTree : RTree := eval% buildRTree claims
 

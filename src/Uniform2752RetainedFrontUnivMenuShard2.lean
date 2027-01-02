@@ -5,7 +5,7 @@ namespace Uniform2752RetainedFrontUniversalMenus
 open Uniform2752RetainedFrontMenuBridge
 set_option autoImplicit false
 set_option Elab.async false
-set_option maxHeartbeats 0
+set_option maxHeartbeats 800000000
 set_option maxRecDepth 200000
 
 open FastLit in

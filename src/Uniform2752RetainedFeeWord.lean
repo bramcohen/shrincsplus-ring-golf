@@ -38,7 +38,7 @@ def laterRow (c : Nat) : List (List Nat × Nat) :=
     (k.map code, term.2 * 65536^(4-k.length) * count)
 
 set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 private def columns : List (List (List Nat × Nat)) := eval%
   [206, 207, 208, 209, 211, 214, 217, 220, 224, 225, 227].map laterRow
 
@@ -64,7 +64,7 @@ private def choices : List (Nat × List (List Nat)) :=
    (227, [[3, 3, 6], [3, 3, 6, 7], [4, 6], [4, 6, 7], [5, 6, 7]])]
 
 set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 800000000 in
 private def marked : List (List (List Nat × List (List Nat × Nat))) := eval%
   choices.map fun p => p.2.map fun j => (j, priceRow p.1 j)
 
