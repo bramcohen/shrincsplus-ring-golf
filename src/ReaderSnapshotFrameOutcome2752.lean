@@ -425,6 +425,31 @@ theorem normalized_placed_eq_of_reference_scanInput {coin : Draw}
   normalized_placed_eq_of_top_triples u (bank a Q)
     ((placed_top_triples_eq_scanInput a Q u seed).trans reference.symm)
 
+/-- Run the top scan directly on the canonical measured endpoint tags. -/
+def canonicalTagTopPair {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords) :
+    Option (Alias29.Images.FieldTree.Node × Alias29.Images.FieldTree.Node) :=
+  let tags := scanInput (tau (bank a Q) 3 0 (shift a Q seed u.posteriorOrdinary))
+  (evalWithAnswerFn (u.reference (bank a Q)) (Top.scanFull.run tags)).map Top.scanFull.pair
+
+theorem normalized_placed_eq_canonicalTagTopPair {coin : Draw}
+    (u : Snapshot (domain a Q) coin) (seed : SeedWords) :
+    TopReplay.normalized u.raw (u.placed (bank a Q)) = canonicalTagTopPair a Q u seed := by
+  let scan := TopReplay.scan u.raw (u.placed (bank a Q))
+  have tags : scan = Top.scanFull.run
+      (scanInput (tau (bank a Q) 3 0 (shift a Q seed u.posteriorOrdinary))) := by
+    change TopReplay.scan u.raw (u.placed (bank a Q)) = _
+    unfold TopReplay.scan
+    rw [placed_top_triples_eq_scanInput a Q u seed]
+  have agree (q : Query) (seen : q ∈ queryList (u.placed (bank a Q)) scan) :
+      u.placed (bank a Q) q = u.reference (bank a Q) q := by
+    have off := (TopReplay.treeList scan (u.placed (bank a Q))
+      (Top.scan_queries TopReplay.scanTags _) q seen).2
+    exact placed_eq_reference_of_unclassified u (bank a Q) off
+  have run := (Uniform2752.Reader.FocusedFoot.queryList_and_eval_eq scan
+    (u.placed (bank a Q)) (u.reference (bank a Q)) agree).2
+  unfold TopReplay.normalized canonicalTagTopPair
+  rw [← tags,← run]
+
 theorem placed_digest_live_frame_eq_after_digest_misses {coin : Draw} (u : Snapshot (domain a Q) coin)
     (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
     (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
@@ -493,6 +518,7 @@ theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (do
 #print axioms placed_frame_word
 #print axioms normalized_placed_eq_of_top_triples
 #print axioms normalized_placed_eq_of_reference_scanInput
+#print axioms normalized_placed_eq_canonicalTagTopPair
 #print axioms placed_digest_live_frame_eq_after_digest_misses
 #print axioms placed_digest_live_frame_eq_at_firstPick
 
