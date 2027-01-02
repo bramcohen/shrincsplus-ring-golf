@@ -40,6 +40,15 @@ single 64-byte request each.
 | 2130 | One per issued owner offer |
 | 1374, 74bc | Failure and success halts, zero HASH |
 
+For the failure-log image,
+[MenuRoot.run](../../src/SignLogMenuRoot2752.lean) verifies the 6fbc
+row from 6f60 with both half links installed. Reading the two pointers
+and packing the request take 23 instructions. After the single HASH,
+26 instructions costing 29 ordinary cycles store the reduced words
+and return through the saved link. The trace contains just that one
+request and the ordinary total is 52 cycles. This leaves the preceding
+lookup and any cache misses to the caller.
+
 Here is why there are no further debits.
 
 * Seed 11a0 belongs to initial setup. The scan reads the next digest
