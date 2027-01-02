@@ -256,9 +256,10 @@ def rootPairPosition (l : Layer) (li ri : ℕ) : ℕ × ℕ :=
   if ri < li then (2*li,linkValue (recAddr l 3 ri))
   else (2*ri+1,linkValue (recAddr l 2 li))
 
-theorem RootHit.ordered_ranks {l : Layer} {I : Inputs} {H : Heap} {t : MachineState}
+theorem RootHit.occupied_ordered_ranks {l : Layer} {I : Inputs} {H : Heap} {t : MachineState}
     (hit : RootHit l I H t) :
-    ∃ li ri, t.getReg .x17 = recAddr l 2 li ∧ t.getReg .x18 = recAddr l 3 ri ∧
+    ∃ li ri, li < (H.frame 2).recs.length ∧ ri < (H.frame 3).recs.length ∧
+      t.getReg .x17 = recAddr l 2 li ∧ t.getReg .x18 = recAddr l 3 ri ∧
       rootPosition H = rootPairPosition l li ri := by
   obtain ⟨y,mem,link,left,right⟩ := hit.partner
   obtain ⟨k,hk,rfl⟩ := tagged_mem mem
@@ -269,12 +270,21 @@ theorem RootHit.ordered_ranks {l : Layer} {I : Inputs} {H : Heap} {t : MachineSt
     change k < (H.frame 1).step / 2 + (H.frame 1).step % 2
     rw [← endRank]
     exact hk
+  have pa : 2 ≤ H.pa 1 ∧ H.pa 1 < count l := by unfold Heap.pa; omega
+  have cap := hk.trans_le (hit.real.room _ pa.1 pa.2)
+  have made : H.made none 1 := .inl (by rw [link]; exact rec_cur_ne pa.2 cap)
+  have drawnLen := hit.shape.drawn 1 le_rfl (by omega)
+  rw [if_pos made] at drawnLen
+  have occupied : step/2 < (H.frame (H.dr 1)).recs.length := by
+    change (H.frame 1).step/2 < _
+    omega
   change t.getReg .x17 = (if step%2 = 1 then recAddr l (H.pa 1) k else recAddr l (H.dr 1) (step/2)) at left
   change t.getReg .x18 = (if step%2 = 1 then recAddr l (H.dr 1) (step/2) else recAddr l (H.pa 1) k) at right
   by_cases odd : step%2 = 1
   · have drawn : H.dr 1 = 3 := by change 2*1 + step%2 = 3; omega
     have other : H.pa 1 = 2 := by change 2*1 + (1-step%2) = 2; omega
-    refine ⟨k,step/2,by simpa only [odd,if_true,other] using left,
+    refine ⟨k,step/2,by simpa only [other] using hk,by simpa only [drawn] using occupied,
+      by simpa only [odd,if_true,other] using left,
       by simpa only [odd,if_true,drawn] using right,?_⟩
     unfold rootPairPosition rootPosition
     rw [if_neg (show ¬ step/2 < k by omega),link,other]
@@ -282,11 +292,19 @@ theorem RootHit.ordered_ranks {l : Layer} {I : Inputs} {H : Heap} {t : MachineSt
   · have modZero : step%2 = 0 := by omega
     have drawn : H.dr 1 = 2 := by change 2*1 + step%2 = 2; omega
     have other : H.pa 1 = 3 := by change 2*1 + (1-step%2) = 3; omega
-    refine ⟨step/2,k,by simpa only [if_neg odd,drawn] using left,
+    refine ⟨step/2,k,by simpa only [drawn] using occupied,by simpa only [other] using hk,
+      by simpa only [if_neg odd,drawn] using left,
       by simpa only [if_neg odd,other] using right,?_⟩
     unfold rootPairPosition rootPosition
     rw [if_pos (show k < step/2 by omega),link,other]
     exact Prod.ext (show step = 2*(step/2) by omega) rfl
+
+theorem RootHit.ordered_ranks {l : Layer} {I : Inputs} {H : Heap} {t : MachineState}
+    (hit : RootHit l I H t) :
+    ∃ li ri, t.getReg .x17 = recAddr l 2 li ∧ t.getReg .x18 = recAddr l 3 ri ∧
+      rootPosition H = rootPairPosition l li ri := by
+  obtain ⟨li,ri,_,_,left,right,position⟩ := hit.occupied_ordered_ranks
+  exact ⟨li,ri,left,right,position⟩
 
 /-- Strict progress separates any two offers with known rank positions. -/
 theorem root_offer_ranks_ne {l : Layer} {a b : Heap} {li ri li' ri' : ℕ}
@@ -301,6 +319,7 @@ theorem root_offer_ranks_ne {l : Layer} {a b : Heap} {li ri li' ri' : ℕ}
 #print axioms Traverse.orbit_root_position
 #print axioms Traverse.root_stop_strict
 #print axioms Traverse.SeekStop.root_progress
+#print axioms RootHit.occupied_ordered_ranks
 #print axioms RootHit.ordered_ranks
 #print axioms root_offer_ranks_ne
 

@@ -36800,6 +36800,7 @@ globs = [
   "SignLogCapMomentSharedOpenEntry2752",
   "SignLogCapMomentSharedHTTapeBlocks2752",
   "SignLogCapMomentRootOfferProgress2752",
+  "SignLogCapMomentRootOfferPayloads2752",
   "SignLogCapMomentSharedBuilderCyl2752",
   "SignLogCapMomentBuilderQueryCut2752",
   "SignLogCapMomentNextUnread2752",
