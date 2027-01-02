@@ -8,8 +8,9 @@ namespace Uniform2754.LateProduct
 private def mkP (a b c d e f : Nat) : Params := ⟨a, b, c, d, e, f⟩
 
 private instance : Lean.ToExpr Params where
-  toExpr | ⟨a, b, c, d, e, f⟩ =>
-    Lean.mkApp6 (Lean.mkConst ``mkP) (Lean.mkRawNatLit a) (Lean.mkRawNatLit b) (Lean.mkRawNatLit c) (Lean.mkRawNatLit d) (Lean.mkRawNatLit e) (Lean.mkRawNatLit f)
+  toExpr
+    | ⟨a, b, c, d, e, f⟩ =>
+      Lean.mkApp6 (Lean.mkConst ``mkP) (Lean.mkRawNatLit a) (Lean.mkRawNatLit b) (Lean.mkRawNatLit c) (Lean.mkRawNatLit d) (Lean.mkRawNatLit e) (Lean.mkRawNatLit f)
   toTypeExpr := Lean.mkConst ``Params
 
 private def decB89 (s : String) : Nat :=
