@@ -1,5 +1,6 @@
 import ReaderHT3InputTag2752
 import Uniform2752NonceMixedReached
+import Uniform2752NonceNormalizedStart
 
 /-! Fit the exact public reads of the reached owner to the shifted focused hash. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
@@ -104,8 +105,51 @@ theorem ownerExitOne_of_fitted_offer (a : Adversary SignerLog.sub.sizes) (Q : �
   change Owner.first Owner.zeroExit g b
   exact ⟨n,atOne path.1 (backPC back) back.2⟩
 
+/-- Replay the exact normalized endpoint using only public and observed-rank replies. -/
+theorem ownerExitOne_of_fitted_observed_offer (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
+    (fit : src.Fits (domain a Q) trial) (ref : src.hash = u.reference (bank a Q))
+    (fixed : DirectGate.Fixed src.menu)
+    {x : Paid} {v t : MachineState} (offer : ReturnedOffer x v t)
+    (sameHash : x.h = trial.h) :
+    let y := shift a Q seed u.posteriorOrdinary
+    let C := paidBase (bank a Q) I
+    let c := ownerCarry (bank a Q) C x.p y
+    let b := focusedEntry I x.p c
+    let z := physicalZeros x.sk x.h x.p
+    let g := focusedOwnerHash x.p y
+    LocalSeek x.p (result x .ht0).2.2 b →
+    (∀ r, Ordered.observed x.p z x.h b True = some r →
+      ∀ o t i k, r.present o t i →
+        Ordered.focused x.p z x.h (ringQuery (Ordered.dependency (vectorAt x.p z x.h) o t i k)) =
+          g (ringQuery (Ordered.dependency (vectorAt x.p z x.h) o t i k))) →
+    C.ownerExitOne x.p c (fun j => y ((layoutDeep (domain a Q)).leaf.block x.p j)) := by
+  intro y C c b z g start ranks
+  obtain ⟨_,_,_,_,_,_,_,high,_,_⟩ := focusedEntry_spec I x.p c
+  obtain ⟨r,seen⟩ :=
+    deterministic_normalized_observation I x v t b offer start high True trivial
+  have checked : Ordered.checked x.p (Ordered.focused x.p z x.h) b True
+      (Ordered.allowed (vectorAt x.p z x.h)) = some r := seen
+  have replay : Ordered.checked x.p g b True (fun _ _ => True) = some r := by
+    refine Ordered.checkedReplay checked trivial ?_
+    intro q valid
+    refine ⟨?_,trivial⟩
+    rcases valid with pub | ⟨o,t,i,k,mem,rfl⟩
+    · calc
+        Ordered.focused x.p z x.h q = x.h q := Ordered.focusedSame z x.h (.inl pub)
+        _ = g q := by
+          rw [sameHash]
+          exact (focused_public_eq_of_fitted a Q u seed src fit ref fixed pub).symm
+    · exact ranks r seen o t i k mem
+  obtain ⟨n,atN,_⟩ := Ordered.checkedSome replay
+  change Owner.first Owner.zeroExit g b
+  exact ⟨n,atN.1⟩
+
 #print axioms focused_public_eq_of_fitted
 #print axioms ownerExitOne_of_fitted_offer
+#print axioms ownerExitOne_of_fitted_observed_offer
 
 end
 end Uniform2752.Reader.Prep.Measure.Snapshot
