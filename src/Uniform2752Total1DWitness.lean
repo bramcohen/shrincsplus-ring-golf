@@ -21,10 +21,15 @@ open Alias29.SearchCost
 
 open ShrincsGolfCandidate.Match.Num in
 theorem witness : ShrincsGolfCandidate.Match.Num.check1DK 7 422 1095 20994 3432 35 24000 = true := by
-  change (witness422Capacity && witness422Coefficient && Nat.ble 1 20994 &&
-    Nat.ble 1 3432 && Nat.ble 3432 D) = true
-  rw [witness422Capacity_ok, witness422Coefficient_ok]
-  decide +kernel
+  calc
+    check1DK 7 422 1095 20994 3432 35 24000 =
+        (witness422Capacity && witness422Coefficient && Nat.ble 1 20994 &&
+          Nat.ble 1 3432 && Nat.ble 3432 D) := by
+      delta check1DK witness422Capacity witness422Coefficient
+      with_reducible rfl
+    _ = true := by
+      rw [witness422Capacity_ok, witness422Coefficient_ok]
+      decide +kernel
 
 theorem node4_0' : jt (1 / 2 ^ 126) 7 422 1096 ≤ 1 / 2 ^ 35 :=
   jt_small 7 422 1096 35 (by decide) (by decide) (ShrincsGolfCandidate.Match.Num.check1DK_sound 7 422 1095 20994 3432 35 24000 witness)
