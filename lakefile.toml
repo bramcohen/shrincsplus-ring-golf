@@ -36806,6 +36806,7 @@ globs = [
   "SignLogCapMomentPaidA5LowerTrace2752",
   "SignLogCapMomentPaidA5Chain2752",
   "SignLogCapMomentPaidBankHandler2752",
+  "SignLogCapMomentPaidBankReturn2752",
   "SignLogCapMomentPaidCanonicalBoot2752",
   "SignLogCapMomentPaidCanonicalLaunch2752",
   "SignLogCapMomentPaidCanonicalLast2752",
