@@ -3,6 +3,7 @@ import Uniform2752RetainedFrontUniversalMenus
 /-! One cached universal menu column for the retained front sieve. -/
 namespace Uniform2752RetainedFrontUniversalMenus
 open Uniform2752RetainedFrontMenuBridge
+open Uniform2752FrontBuckets (candidates)
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 0

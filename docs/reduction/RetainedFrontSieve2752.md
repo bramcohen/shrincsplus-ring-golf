@@ -221,3 +221,20 @@ with `python3 tools/buildable.py --check-globs`: 29,995 entries and a
 passing glob check after regenerating both lakefile lists. These are
 source-plan checks, not a Lean build. The one-column kernel equality,
 front consumer, and final certificate remain open.
+
+The older branch's first single-column VM probe at
+`b38e5b1c9bb66e1b1c6fdfc94622ce3cbf97a87c` failed directly because
+`candidates` was not in scope in the new file. The job reused 92 modules,
+failed two, and peaked at 1,666 MiB; the ensuing `sorryAx` report came
+from the failed elaboration. `candidates` belongs to
+`Uniform2752FrontBuckets`, whose `open` in `UniversalMenus` does not
+carry into imported column modules. The green port applies the same
+one-line selective open to each of its 21 columns. This is a namespace
+repair only; the column theorem statements and evaluations remain
+unchanged. The repaired column still needs a shared VM build.
+
+Measured after the repair with `python3 tools/build.py --source-size`:
+column zero has 79/1,000 entries and 5,393,007/33,554,432 bytes; the
+full `RetainedFrontSieveFast` closure has 113 entries and 5,463,800
+bytes. The green literal rows account for most of these bytes. Both
+measurements are static source plans, not kernel results.
