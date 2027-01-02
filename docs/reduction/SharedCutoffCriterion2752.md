@@ -155,6 +155,19 @@ through unchanged. Proving a generic statement for arbitrary
 `Kit` from its current four fields is too strong: those fields do
 not record its internal child decomposition.
 
+For the catalogue side, a physical-success route is already partly
+installed. `RootModel.good_descendants` in
+`SignLogCapDescendant2752` gives successful `evalPhys` lists for the
+two root children. `TreeModel.joinNode_evalPhys_eq_some` (used by
+`join_part`) recovers the two child `evalPhys` lists from a successful
+join. Repeating this down the concrete `Kit` construction supplies
+every frame list needed by the `AtTree`/`Part` catalogue induction.
+Only after those physical list identities are established must they
+be transferred to the completed slot words, through the global
+fresh-schedule equality described below. This avoids assuming
+successful slot evaluation as an independent premise in the
+catalogue construction.
+
 ## Root square from `Root.Good`
 
 The root is a separate first case of this induction. In
