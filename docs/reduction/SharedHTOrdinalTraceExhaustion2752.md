@@ -138,3 +138,28 @@ Substitute that result into the timed trace theorem. This discharges
 the domain premise at the physical signer interface, leaving the
 `TimedCalls` witness supplied by the stage tape and the separate
 packet-to-model-site match.
+
+## Total static sites for all first reads
+
+The partial combined map `installedPacketSite` identifies completed
+nondraw and root-offer packets but returns `none` for other packets.
+Extend its site type to `(Fin U.T ⊕ Index) ⊕ Query`. If the partial
+map returns a site, use the left constructor; otherwise use the
+packet itself in the right constructor. Every query has a site.
+If two queries have the same left site, the existing
+`installedPacketSite_unique` makes them equal. If they have the same
+right site, equality follows from equality of those query labels.
+The two constructors cannot coincide. Thus the extended map is a
+fixed injective site assignment without any physical packet-format
+premise.
+
+Use `physicalSiteDecode_of_static` with this total map. Finite call
+coverage yields the unread coordinate through `nextUnread_mem_calls`;
+the total map supplies the tag; injectivity supplies freshness.
+`cylinder_ordinal_complete` then exhausts every first read, including
+builder and refused requests, while retaining data and offer labels
+where those partial decoders recognize the query. The fallback does
+not claim a priced tree or offer ordinal. For the probability bound,
+the actual priced requests still need to be shown to land in the
+left sites, and the physical tape must distinguish auxiliary reads.
+No numerical estimate is asserted by this site completion.

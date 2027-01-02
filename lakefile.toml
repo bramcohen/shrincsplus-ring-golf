@@ -36968,6 +36968,7 @@ globs = [
   "SignLogCapMomentTapeCharge2752",
   "SignLogCapMomentTopRetarget2752",
   "SignLogCapMomentTopTrace2752",
+  "SignLogCapMomentTotalPacketSite2752",
   "SignLogCapMomentTrace2752",
   "SignLogCapMomentTraceData2752",
   "SignLogCapMomentTranscript2752",
