@@ -134,13 +134,14 @@ structure Entry (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
   frame : LowerFrame u s
   target : (l = .ht2 ∧ y = 0) ∨ readTarget s = y
 
-def ProductAt (x : Paid) (l : Layer) (y : ℕ) (s : MachineState) : Prop :=
+def ProductAt (x : Paid) (l : Layer) (y : ℕ) (s : MachineState)
+    (P : MachineState → List Query → Prop := fun _ _ => True) : Prop :=
   finished x.h (stop l) (addr (judgeIndex l) x.p) (start x.v (baseAt x.p l) y l) ∧
   ∃ t i qs, Prefix image x.h (stop l) s t i ∧
     TracePrefix x.h (stop l) s t i qs ∧ heapAllowed x.p l qs ∧
     i + (684 * Attached.Route.depth x.p l + 682) ≤ reportSteps l ∧
     Report retryExtra x.p l s t ∧ HasCounts t ∧ BankFrom x.old t ∧
-    MatchReport x.h x.v t l y x.p (baseAt x.p l) (chosenAt x.p l) ∧
+    MatchReport x.h x.v t l y x.p (baseAt x.p l) (chosenAt x.p l) ∧ P t qs ∧
     (t.getReg .x10 = 1 → nextBank l t ∧ PathWire.Span s t ∧ (HeadFrame s t ∧ Attached.Route.LowerCall.Preserved s t) ∧
       ∃ pairs, Picked x.p l pairs t ∧ (sourceBounds x.p l t pairs ∧ SelectedUpper x.h l t ∧ ArchiveAt x.h x.p l s t) ∧
         PathWire.LowerSiblings x.p (lower l) pairs t)
@@ -167,22 +168,24 @@ theorem entryOfIncoming (launch : Launch x d w) (inc : incoming x d w l y u) :
       ⟨346,step.2.2.1,by decide⟩,step.2.2.2.1,.inr step.2.2.2.2.2.1⟩
 
 /-- The actual report tape ends at the same framed handoff as `nextReady`. -/
-def MatchedHandoff (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ) (s : MachineState) : Prop :=
+def MatchedHandoff (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ) (s : MachineState)
+    (P : MachineState → List Query → Prop := fun _ _ => True) : Prop :=
   ∃ (report reveal following : MachineState) (qs : List Query) (i n c : ℕ),
     Prefix image x.h (stop l) s report i ∧ TracePrefix x.h (stop l) s report i qs ∧
-    heapAllowed x.p l qs ∧ Steps image report n c following ∧
+    heapAllowed x.p l qs ∧ P report qs ∧ Steps image report n c following ∧
     Prefix image x.h (PathWindow.nextStop l) reveal following (revealSteps l + advanceCost l) ∧
     nextReady x d w l (readTarget (evalWithAnswerFn x.h (run x.v l y (chosenAt x.p l))).1) reveal ∧
     Following retryExtra x.old d x.p x.n x.k l following ∧ HasCounts following
 
-theorem lowerBodyFromReport_with_handoff (a : Entry x d w l y u s) (r : ProductAt x l y s) :
+theorem lowerBodyFromReport_with_handoff {P : MachineState → List Query → Prop}
+    (a : Entry x d w l y u s) (r : ProductAt x l y s P) :
     finished x.h (stop l) (addr (judgeIndex l) x.p) (start x.v (baseAt x.p l) y l) ∧
     Compare x.h x.v u l y (baseAt x.p l) (chosenAt x.p l)
       (nextReady x d w l) (allowance l) ∧ HasCounts (treeRun x.h u l).1 ∧
       BankFrom x.old (treeRun x.h u l).1 ∧
       ((evalWithAnswerFn x.h (run x.v l y (baseAt x.p l))).1.pc = successPC l →
-        MatchedHandoff x d w l y s) := by
-  obtain ⟨base,t,i,qs,runP,reads,allowed,budget,rep,tab,top,matchR,keep⟩ := r
+        MatchedHandoff x d w l y s P) := by
+  obtain ⟨base,t,i,qs,runP,reads,allowed,budget,rep,tab,top,matchR,reportData,keep⟩ := r
   obtain ⟨k,pre,room⟩ := a.pre
   have path := pre.trans runP
   have small : allowance l ≤ CYCLE_LIMIT := by cases l <;> decide
@@ -223,7 +226,7 @@ theorem lowerBodyFromReport_with_handoff (a : Entry x d w l y u s) (r : ProductA
     · rw [(full.result (cost.trans small)).1]
       exact top.extend (fun q lo _ => treeHigh q lo)
     · intro _
-      exact ⟨t,v,z,qs,i,_,_,runP,reads,allowed,native.trans suffix,post,ready,next,tabZ⟩
+      exact ⟨t,v,z,qs,i,_,_,runP,reads,allowed,reportData,native.trans suffix,post,ready,next,tabZ⟩
   · have zero := matchR.2 yes
     have cost : k+i+4 ≤ allowance l := by omega
     obtain ⟨v,pv,fail⟩ := report_miss path a.frame rep zero cost

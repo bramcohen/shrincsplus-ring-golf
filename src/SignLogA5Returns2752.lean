@@ -48,12 +48,12 @@ def AlignedAt (h : Hash) (x : Paid) (l : Layer) (y : ℕ) (s t : MachineState) (
 def Aligned (x : Paid) (l : Layer) (y : ℕ) (s t : MachineState) (qs : List Query) : Prop :=
   AlignedAt x.h x l y s t qs
 
-theorem productOfReturns (entry : Entry x d w l y u s)
+theorem productOfReturns_with {P : MachineState → List Query → Prop} (entry : Entry x d w l y u s)
     (path : Prefix image x.h (stop l) s t i) (reads : TracePrefix x.h (stop l) s t i qs)
     (room : i + Retry.allowance x.p l ≤ reportSteps l)
     (rep : Report retryExtra x.p l s t) (keep : Attached.Route.LowerCall.Preserved s t) (top : BankFrom x.old t)
-    (allowed : heapAllowed x.p l qs) (both : Aligned x l y s t qs) :
-    ProductAt x l y s := by
+    (allowed : heapAllowed x.p l qs) (both : Aligned x l y s t qs) (extra : P t qs) :
+    ProductAt x l y s P := by
   have tab := keep.counts entry.counts
   rcases both with ⟨zero,b,j,pre,tr,pc,status,cap⟩ | ⟨one,b,c,a,f,left,right,cells,bank,bounds⟩
   · have fail := base_zero pre pc status cap
@@ -64,7 +64,7 @@ theorem productOfReturns (entry : Entry x d w l y u s)
     have endV : v.pc = missPC l := last.trans (by cases l <;> rfl)
     have endZ : z.pc = missPC l := back.trans (by cases l <;> rfl)
     refine ⟨finishQuiet pre tr allowed post (.inr (.inl endZ)) steps (.inr (.inl endV)) cap,
-      t,i,qs,path,reads,allowed,room,rep,tab,top,⟨fun hit => (fail hit).elim,fun _ => zero⟩,?_⟩
+      t,i,qs,path,reads,allowed,room,rep,tab,top,⟨fun hit => (fail hit).elim,fun _ => zero⟩,extra,?_⟩
     intro hit
     exact absurd (zero.symm.trans hit) (by decide)
   · obtain ⟨j,pre,tr,cap⟩ := left.prefixRun
@@ -73,7 +73,7 @@ theorem productOfReturns (entry : Entry x d w l y u s)
     obtain ⟨z,n,walk,len,_⟩ := PathWindow.cut x.h left.pathData left.back left.hit
     change n ≤ Retry.allowance (baseAt x.p l) l at len
     refine ⟨finishQuiet pre tr allowed walk.path (.inl walk.pc) steps (.inl out.pc) (by omega),
-      t,i,qs,path,reads,allowed,room,rep,tab,top,⟨?_,fun miss => (miss left.finish.1).elim⟩,?_⟩
+      t,i,qs,path,reads,allowed,room,rep,tab,top,⟨?_,fun miss => (miss left.finish.1).elim⟩,extra,?_⟩
     · intro _
       refine ⟨one,?_,fun _ _ route _ => same_target entry.req rep one right
         (right.cells cells) route⟩
@@ -85,6 +85,15 @@ theorem productOfReturns (entry : Entry x d w l y u s)
       unfold HeadWord at hq
       exact keep q (.inr (.inr (.inl (by omega))))
 
+theorem productOfReturns (entry : Entry x d w l y u s)
+    (path : Prefix image x.h (stop l) s t i) (reads : TracePrefix x.h (stop l) s t i qs)
+    (room : i + Retry.allowance x.p l ≤ reportSteps l)
+    (rep : Report retryExtra x.p l s t) (keep : Attached.Route.LowerCall.Preserved s t) (top : BankFrom x.old t)
+    (allowed : heapAllowed x.p l qs) (both : Aligned x l y s t qs) :
+    ProductAt x l y s :=
+  productOfReturns_with entry path reads room rep keep top allowed both trivial
+
 #print axioms AlignedAt
+#print axioms productOfReturns_with
 #print axioms productOfReturns
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

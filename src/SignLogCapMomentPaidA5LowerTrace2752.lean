@@ -15,6 +15,7 @@ open Alias29.U2752.Signer.Scan.Attached.Route (Report Following)
 open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall (Preserved)
 open Alias29.U2752.SignerLog.Scan.TargetStages (run readTarget successPC)
 open Issue (Prefix)
+open Alias29.U2752.LogHeap.Logical.Traverse (heapAllowed)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 3500000
@@ -31,6 +32,28 @@ theorem a5_report_timed {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ
     fun q hq => permitted_off_message (allowed q hq) x.entry⟩
 
 /-- The native handoff is reached on the exact approved physical tape. -/
+theorem a5_matched_handoff_aligned {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y u s)
+    (yes : (evalWithAnswerFn x.h (run x.v l y (baseAt x.p l))).1.pc = successPC l) :
+    ∃ (t v z : MachineState) (qs : List Query), AlignedAt x.h x l y s t qs ∧
+      heapAllowed x.p l qs ∧ TimedCalls x.h image s z qs ∧
+      (∀ q ∈ qs, q ∉ Set.range (message x.entry)) ∧
+      Prefix image x.h (PathWindow.nextStop l) v z (revealSteps l + advanceCost l) ∧
+      nextReady x d w l (readTarget (evalWithAnswerFn x.h (run x.v l y (chosenAt x.p l))).1) v ∧
+      Following retryExtra x.old d x.p x.n x.k l z ∧ HasCounts z := by
+  obtain ⟨r,_,rs,path,reads,allowance,report,frame,bank,allowed,aligned⟩ :=
+    lowerReturns x d w l y u s launch entry x.h
+  have product : ProductAt x l y s (fun t qs => AlignedAt x.h x l y s t qs) :=
+    productOfReturns_with entry path reads allowance report frame bank allowed aligned aligned
+  obtain ⟨_,_,_,_,handoff⟩ := lowerBodyFromReport_with_handoff entry product
+  obtain ⟨t,v,z,qs,_,_,_,path,reads,allowed,alignment,ordinary,suffix,ready,following,tab⟩ := handoff yes
+  have body := TimedCalls.of_stopped path reads
+  have full : TimedCalls x.h image s z qs := by
+    simpa only [List.append_nil] using body.trans (TimedCalls.of_steps ordinary)
+  exact ⟨t,v,z,qs,alignment,allowed,full,fun q hq => permitted_off_message (allowed q hq) x.entry,
+    suffix,ready,following,tab⟩
+
+/-- The native handoff is reached on the exact approved physical tape. -/
 theorem a5_matched_handoff_timed {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
     (launch : Launch x d w) (entry : Entry x d w l y u s)
     (yes : (evalWithAnswerFn x.h (run x.v l y (baseAt x.p l))).1.pc = successPC l) :
@@ -39,15 +62,12 @@ theorem a5_matched_handoff_timed {x : Paid} {d w u s : MachineState} {l : Layer}
       Prefix image x.h (PathWindow.nextStop l) v z (revealSteps l + advanceCost l) ∧
       nextReady x d w l (readTarget (evalWithAnswerFn x.h (run x.v l y (chosenAt x.p l))).1) v ∧
       Following retryExtra x.old d x.p x.n x.k l z ∧ HasCounts z := by
-  obtain ⟨_,_,_,_,handoff⟩ := lowerBodyFromReport_with_handoff entry (entryProduct launch entry)
-  obtain ⟨t,v,z,qs,_,_,_,path,reads,allowed,ordinary,suffix,ready,following,tab⟩ := handoff yes
-  have body := TimedCalls.of_stopped path reads
-  have full : TimedCalls x.h image s z qs := by
-    simpa only [List.append_nil] using body.trans (TimedCalls.of_steps ordinary)
-  exact ⟨v,z,qs,full,fun q hq => permitted_off_message (allowed q hq) x.entry,
-    suffix,ready,following,tab⟩
+  obtain ⟨_,v,z,qs,_,_,trace,off,suffix,ready,following,tab⟩ :=
+    a5_matched_handoff_aligned launch entry yes
+  exact ⟨v,z,qs,trace,off,suffix,ready,following,tab⟩
 
 #print axioms a5_report_timed
+#print axioms a5_matched_handoff_aligned
 #print axioms a5_matched_handoff_timed
 
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
