@@ -327,3 +327,11 @@ Measured with `python3 tools/build.py --source-size` in the working tree:
 `PiecePay` has 14/1,000 entries and 56,899/33,554,432 bytes. This is a
 static source measurement. The Lean proof and axiom report still need a
 shared VM check, and the core coordinate-sum identity remains open.
+
+The next coordinate step, `coreExactCoordinates`, has been written in
+`PiecePay`: after `coreFee`, the `atKey` and `gate` predicates are the same
+Boolean condition, so the first two coordinates agree in either branch.
+Measured with the same source-size command after writing it, `PiecePay`
+still has 14/1,000 entries and now has 57,410/33,554,432 bytes. This
+theorem awaits a later kernel check; summing the coordinates over
+all core rows remains a Lean gap.
