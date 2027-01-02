@@ -237,6 +237,29 @@ marginals and different equality-event probabilities.
 `ReaderMeasureSpace2752.md` already records the analogous
 joint-law requirement for the installed completion.
 
+### Port provenance
+
+The historical merge `933f9ac3a2` has the issued-roots tip
+`4bd0292a0b` and the measure tip `c4d804516f` as parents.
+It is in `opus-g1-replay-main` at `7a34c2691`. That branch
+adds the explicit `MemberTab` threading needed when
+switching from a raw member table to the installed table.
+
+The current bundle `c68442e888` does not contain the historical
+merge commit, but already contains the same
+`ReaderMeasureDestination2752`, `ReaderPopulation2752`,
+`ReaderInstalledRunGrid2752`, and `Uniform2752NonceDirectCache`
+file contents as `7a34c2691`. The older
+`Uniform2752NonceMeasured` and `Uniform2752NonceReaderPopulation`
+wrappers are absent. On the bundle,
+`Uniform2752NonceCounted.countedPopulation` instead takes
+`IssuedEvidence` directly, and
+`remainingReaderHypotheses_of_spec` calls it on `S.back`.
+The remaining task is a supplier proof on this newer interface.
+Importing the historical merge wholesale would introduce
+unrelated source reconciliation work without proving the
+population identification.
+
 ### What can be transported by a population mean
 
 The measure branch already provides more than normalization.
