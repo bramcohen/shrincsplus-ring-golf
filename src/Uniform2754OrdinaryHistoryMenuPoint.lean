@@ -1,11 +1,206 @@
-import Uniform2754OrdinaryHistoryCalendar
-import Uniform2754OrdinaryHistoryJointPoint
+import Uniform2754OrdinaryHistoryTriple
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
 open Finset
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 1800000
+set_option maxHeartbeats 2200000
 set_option maxRecDepth 12000
+section
+abbrev Column := ℕ × ℕ × ℕ
+
+def below (v w : Column) := v.1 ≤ w.1 ∧ v.2.1 ≤ w.2.1 ∧ v.2.2 ≤ w.2.2
+
+def under (v : Column) (L : List Column) := ∃ w ∈ L,below v w
+
+def hit (x n y : ℕ) := ((univ.filter fun u : Fin (2^n) =>
+    (x*2^n+u.val)%2049 = y).card : ℚ) / 2^n
+
+def price (x n y : ℕ) :=
+  if (y+2049-(x*2^n)%2049)%2049 < 2^n then 2^(11-n) else 0
+
+theorem pointFee (x n y : ℕ) : hit x n y ≤ (price x n y:ℚ)/2048 := by
+  unfold price hit
+  split
+  · have sizeBound : 2^n ≤ 2048 * 2^(n-11) := by
+      rw [show 2048 = (2:ℕ)^11 by decide,←pow_add]
+      exact Nat.pow_le_pow_right (by decide) (by omega)
+    have count : (univ.filter fun u : Fin (2^n) =>
+        (x*2^n+u.val)%2049 = y).card ≤ 2^(n-11) := by
+      refine le_trans (b:=(range (2^(n-11))).card) ?_ (card_range _).le
+      apply card_le_card_of_injOn (fun u => u.val/2048)
+      · intro i _
+        exact mem_range.mpr (by dsimp;omega)
+      · intro i hi l hl eq
+        have z := (mem_filter.mp hi).2.trans (mem_filter.mp hl).2.symm
+        change i.val/2048=l.val/2048 at eq
+        apply Fin.ext
+        omega
+    refine (div_le_div_of_nonneg_right (Nat.cast_le.mpr count) (by positivity)).trans ?_
+    rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+    norm_cast
+    rw [show 2048 = (2:ℕ)^11 by decide,←pow_add,←pow_add]
+    exact Nat.pow_le_pow_right (by decide) (by omega)
+  rename_i h
+  have e : (univ.filter fun u : Fin (2^n) => (x*2^n+u.val)%2049 = y) = ∅ := by
+    apply filter_eq_empty_iff.mpr
+    intro u _ a
+    have eq : (y+2049-(x*2^n)%2049)%2049 = u.val%2049 := by omega
+    exact h (by rw [eq];exact lt_of_le_of_lt (Nat.mod_le _ _) u.isLt)
+  simp [e]
+
+def profile (a c d bit y : ℕ) : Column :=
+  (price 1024 (d-a) y,price 1025 (d-1) y,price ((1024+2^c)*2+bit) (d-c-1) y)
+
+def valid (a c : ℕ) := a ≤ 1 ∧ c ≤ 1 ∧ 1 ≤ a+c
+
+def terminal (c : ℕ) : Column := (1,1,1+c)
+
+theorem late {a c d : ℕ} (h : valid a c) (hd : 12 ≤ d) (bit y : ℕ) :
+    below (profile a c d bit y) (terminal c) := by
+  unfold valid at h
+  unfold below profile terminal price
+  have e : 11-(d-a) = 0 := by omega
+  have r : 11-(d-1) = 0 := by omega
+  have v : 2^(11-(d-c-1)) ≤ 1+c := by
+    rcases show 11-(d-c-1)=0 ∨ 11-(d-c-1)=1 ∧ c=1 by omega with w|⟨w,z⟩ <;> simp_all
+  simp only [e,r,pow_zero]
+  split_ifs <;> omega
+
+theorem mature {a c d : ℕ} (h : valid a c) (hd : 13 ≤ d) (bit y : ℕ) :
+    below (profile a c d bit y) (1,1,1) := by
+  unfold valid at h
+  unfold below profile price
+  simp only [show 11-(d-a)=0 by omega,show 11-(d-1)=0 by omega,show 11-(d-c-1)=0 by omega,pow_zero]
+  split_ifs <;> omega
+#print axioms pointFee
+#print axioms late
+#print axioms mature
+end
+
+section
+def choices (a c d : ℕ) : List Column :=
+  match a,c,d with
+  | 0,1,9 => [(1,0,4),(4,0,0),(1,1,2),(2,4,0),(0,0,8)]
+  | 0,1,10 => [(1,0,4),(1,1,2),(2,4,0),(0,0,8)]
+  | 0,1,11 => [(1,0,4),(1,2,0),(1,1,2)]
+  | 0,1,12 => [(1,1,2)]
+  | 0,1,13 => [(1,1,1)]
+  | 1,0,9 => [(2,0,2),(0,4,4),(1,1,1),(8,0,0)]
+  | 1,0,10 => [(2,0,2),(0,4,4),(4,0,0),(1,1,1)]
+  | 1,0,11 => [(2,0,2),(0,2,2),(1,1,1)]
+  | 1,0,12 => [(1,1,1)]
+  | 1,0,13 => [(1,1,1)]
+  | 1,1,9 => [(0,4,0),(1,1,2),(2,0,4),(0,0,8),(8,0,0)]
+  | 1,1,10 => [(0,4,0),(4,0,0),(1,1,2),(2,0,4),(0,0,8)]
+  | 1,1,11 => [(0,2,0),(1,1,2),(2,0,4)]
+  | 1,1,12 => [(1,1,2)]
+  | 1,1,13 => [(1,1,1)]
+  | _,_,_ => []
+
+theorem withHead {v w : Column} {L : List Column} :
+    under v (w::L) ↔ below v w ∨ under v L := by
+  simp only [under,List.mem_cons]
+  constructor
+  · rintro ⟨x,h|h,e⟩
+    · exact Or.inl (h ▸ e)
+    exact Or.inr ⟨x,h,e⟩
+  rintro (h|⟨x,h,e⟩)
+  · exact ⟨w,Or.inl rfl,h⟩
+  exact ⟨x,Or.inr h,e⟩
+
+theorem zero {v : Column} : ¬under v [] := by simp [under]
+
+theorem fee0110 (bit y : ℕ) (hb : bit ≤ 1) (hy : y < 2049) :
+    under (profile 0 1 10 bit y) (choices 0 1 10) := by
+  rcases show bit=0 ∨ bit=1 by omega with rfl|rfl <;>
+    simp only [choices,withHead,zero,or_false,profile,below,price] <;>
+    norm_num <;> split_ifs <;> first | omega | norm_num
+
+theorem fee0111 (bit y : ℕ) (hb : bit ≤ 1) (hy : y < 2049) :
+    under (profile 0 1 11 bit y) (choices 0 1 11) := by
+  rcases show bit=0 ∨ bit=1 by omega with rfl|rfl <;>
+    simp only [choices,withHead,zero,or_false,profile,below,price] <;>
+    norm_num <;> split_ifs <;> first | omega | norm_num
+
+theorem fee1010 (bit y : ℕ) (hb : bit ≤ 1) (hy : y < 2049) :
+    under (profile 1 0 10 bit y) (choices 1 0 10) := by
+  rcases show bit=0 ∨ bit=1 by omega with rfl|rfl <;>
+    simp only [choices,withHead,zero,or_false,profile,below,price] <;>
+    norm_num <;> split_ifs <;> first | omega | norm_num
+
+theorem fee1011 (bit y : ℕ) (hb : bit ≤ 1) (hy : y < 2049) :
+    under (profile 1 0 11 bit y) (choices 1 0 11) := by
+  rcases show bit=0 ∨ bit=1 by omega with rfl|rfl <;>
+    simp only [choices,withHead,zero,or_false,profile,below,price] <;>
+    norm_num <;> split_ifs <;> first | omega | norm_num
+
+theorem fee1110 (bit y : ℕ) (hb : bit ≤ 1) (hy : y < 2049) :
+    under (profile 1 1 10 bit y) (choices 1 1 10) := by
+  rcases show bit=0 ∨ bit=1 by omega with rfl|rfl <;>
+    simp only [choices,withHead,zero,or_false,profile,below,price] <;>
+    norm_num <;> split_ifs <;> first | omega | norm_num
+
+theorem fee1111 (bit y : ℕ) (hb : bit ≤ 1) (hy : y < 2049) :
+    under (profile 1 1 11 bit y) (choices 1 1 11) := by
+  rcases show bit=0 ∨ bit=1 by omega with rfl|rfl <;>
+    simp only [choices,withHead,zero,or_false,profile,below,price] <;>
+    norm_num <;> split_ifs <;> first | omega | norm_num
+
+theorem jointEarly {a c d bit y : ℕ} (shape : valid a c) (t : d=10 ∨ d=11)
+    (hb : bit ≤ 1) (hy : y < 2049) : under (profile a c d bit y) (choices a c d) := by
+  have e : (a=0 ∧ c=1) ∨ (a=1 ∧ c=0) ∨ (a=1 ∧ c=1) := by unfold valid at shape;omega
+  rcases e with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases t with rfl|rfl
+  · exact fee0110 _ _ hb hy
+  · exact fee0111 _ _ hb hy
+  · exact fee1010 _ _ hb hy
+  · exact fee1011 _ _ hb hy
+  · exact fee1110 _ _ hb hy
+  · exact fee1111 _ _ hb hy
+
+#print axioms jointEarly
+
+end
+
+section
+/-- Actual continuation or its alternate interval, before modular wrap. -/
+def window (d y : ℕ) :=
+  (2^d ≤ y ∧ y < 2^(d+1)) ∨ (1024+2^d ≤ y ∧ y ≤ 1024+2^(d+1))
+
+theorem noFar {a d y : ℕ} (ha : a ≤ 1) (lo : 2 ≤ d) (hi : d ≤ 8) (w : window d y) :
+    price 1024 (d-a) y = 0 := by
+  unfold window at w
+  unfold price
+  apply if_neg
+  rcases show a=0 ∨ a=1 by omega with rfl|rfl <;> interval_cases d <;> norm_num at w ⊢ <;> omega
+
+theorem noMiddle {d y : ℕ} (lo : 2 ≤ d) (hi : d ≤ 9) (w : window d y) :
+    price 1025 (d-1) y = 0 := by
+  unfold window at w
+  unfold price
+  apply if_neg
+  interval_cases d <;> norm_num at w ⊢ <;> omega
+
+theorem noNear {c d y : ℕ} (hc : c ≤ 1) (lo : 2 ≤ d) (hi : d ≤ 9) (w : window d y) :
+    price ((1024+2^c)*2+0) (d-c-1) y = 0 := by
+  unfold window at w
+  unfold price
+  apply if_neg
+  rcases show c=0 ∨ c=1 by omega with rfl|rfl <;> interval_cases d <;> norm_num at w ⊢ <;> omega
+
+theorem calendar {a c d y : ℕ} (h : valid a c) (lo : 2 ≤ d) (hi : d ≤ 9) (w : window d y) :
+    below (profile a c d 0 y) (if d=9 then (4*2^a,0,0) else (0,0,0)) := by
+  unfold profile
+  rw [noMiddle lo hi w,noNear h.2.1 lo hi w]
+  split
+  · rename_i e
+    subst d
+    rcases show a=0 ∨ a=1 by have := h.1; omega with rfl|rfl <;>
+      unfold below price <;> split <;> norm_num
+  rw [noFar h.1 lo (by omega) w]
+  simp [below]
+
+#print axioms calendar
+end
 
 def dominates (v w : Column) := decide (v.1 ≤ w.1 ∧ v.2.1 ≤ w.2.1 ∧ v.2.2 ≤ w.2.2)
 def accepts (v : Column) (L : List Column) := L.any (dominates v)

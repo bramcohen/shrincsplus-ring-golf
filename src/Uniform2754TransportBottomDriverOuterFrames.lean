@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterRaw
+import Uniform2754TransportBottomDriverOuterRetry
 import Alias29ColumnSplit
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
 open Windows RateAudit Finset Counter92
@@ -6,8 +6,6 @@ open ShrincsGolfCandidate.Bgs4.Ext2899.R97
 open OracleComp OracleSpec OracleComp.EvalDist
 open scoped ENNReal Classical
 noncomputable section
-set_option maxHeartbeats 700000
-set_option maxRecDepth 1500
 set_option exponentiation.threshold 550
 open Census Batch ShrincsGolfCandidate.CodeW
 open _root_.Short2755.Primary.Grid.Join.Measure
@@ -20,9 +18,22 @@ open Final2754
 open ShrincsGolf (Message)
 open Projection
 namespace Fresh
-
 open _root_.Alias29.Contest ShrincsGolf
 attribute [local irreducible] frame msg
+set_option maxHeartbeats 700000
+set_option maxRecDepth 1500
+section
+def imageEquiv {A B : Type} [Fintype A] [DecidableEq B] (f : A → B) (hi : Function.Injective f) :
+    A ≃ ↥(univ.image f) :=
+  Equiv.ofBijective (fun x => ⟨f x,mem_image.mpr ⟨x,mem_univ x,rfl⟩⟩) <| by
+    constructor
+    · intro x y eq
+      exact hi (congrArg Subtype.val eq)
+    · rintro ⟨q,h⟩
+      obtain ⟨z,_,e⟩ := mem_image.mp h
+      exact ⟨z,Subtype.ext e⟩
+#print axioms imageEquiv
+end
 
 def locate (z : Message × Salt) := msg z.2 z.1
 theorem locate_inj : Function.Injective locate := by
