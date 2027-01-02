@@ -7,8 +7,12 @@ def packet230 := gatherRead (eval% gatherData 32 1 3 0)
 def packet231 := gatherRead (eval% gatherData 32 1 3 1)
 def packet232 := gatherRead (eval% gatherData 32 1 3 2)
 def packet233 := gatherRead (eval% gatherData 32 1 3 3)
-theorem packet230_ok := okG 32 1 3 0 packet230
-theorem packet231_ok := okG 32 1 3 1 packet231
-theorem packet232_ok := okG 32 1 3 2 packet232
-theorem packet233_ok := okG 32 1 3 3 packet233
+theorem packet230_ok : ∀ i o : Bool, agrees 32 1 3 0 i o (packet230 i o) :=
+  okG 32 1 3 0 packet230
+theorem packet231_ok : ∀ i o : Bool, agrees 32 1 3 1 i o (packet231 i o) :=
+  okG 32 1 3 1 packet231
+theorem packet232_ok : ∀ i o : Bool, agrees 32 1 3 2 i o (packet232 i o) :=
+  okG 32 1 3 2 packet232
+theorem packet233_ok : ∀ i o : Bool, agrees 32 1 3 3 i o (packet233 i o) :=
+  okG 32 1 3 3 packet233
 end Alias29.PairLite

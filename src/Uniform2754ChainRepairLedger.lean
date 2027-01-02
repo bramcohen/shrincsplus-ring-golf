@@ -18,7 +18,7 @@ variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 namespace Coins
 variable {A : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {S : Fin n → Finset Seed}
 section
-    {Y : Wide.Repair.Offer (Fin n)} {v : DrawRanks n} {q z : ℕ}
+variable {Y : Wide.Repair.Offer (Fin n)} {v : DrawRanks n} {q z : ℕ}
 
 def billStep (s : ℕ) (c : Fin n → Credit) (r : Fin n → Run) (Y : Wide.Repair.Offer (Fin n)) :=
   fun i => Credit.move s (c i) (r i) (booked Y i)
@@ -71,7 +71,7 @@ theorem billFresh {c : Fin n → Credit} (m : r∈traces A)
 #print axioms lastStep
 end
 
-    {Y : Wide.Repair.Offer (Fin n)} {v : DrawRanks n} {q z : ℕ}
+variable {Y : Wide.Repair.Offer (Fin n)} {v : DrawRanks n} {q z : ℕ}
     {T U : Finset (Fin n)} {c : Roles n} {E : ℕ → ℕ → ℚ} {t : Tape}
 
 def finalRate (B : ℕ) (T : Finset (Fin n)) (v : DrawRanks n) (t : Tape)

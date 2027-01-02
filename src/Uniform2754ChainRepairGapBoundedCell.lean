@@ -18,7 +18,7 @@ open Paired.Forest
 variable {b c : ℕ} {i : Fin 63} {z : Core k}
 variable {A : Fin n → Finset (Core k)} {M : Fin n → ℚ} {g g₀ : Fin n → Paired.Status}
 section
-    {d : Fin n → ℤ} {inner : Fin n} {T : Finset (Fin n)}
+variable {d : Fin n → ℤ} {inner : Fin n} {T : Finset (Fin n)}
 
 theorem linearFactor (C : ℕ → ℚ) (t B m : ℕ) (p : ℚ) (n : ℕ) (W : ℕ → ℚ) (a : ℚ) :
     Grouped.linear C t B m p n (fun j => a*W j)=a*Grouped.linear C t B m p n W := by
@@ -71,7 +71,7 @@ theorem singlePaid (p : Packet k A (routeOf k z) (4*b+c) M g d inner) (hj : 4*b+
 #print axioms singlePaid
 end
 
-    {d : Fin n → ℤ} {inner : Fin n} {T : Finset (Fin n)}
+variable {d : Fin n → ℤ} {inner : Fin n} {T : Finset (Fin n)}
 
 theorem boundedCell (p : Packet k A (routeOf k z) (4*b+c) M g d inner) (hj : 4*b+c<26)
     (w : WindowPlan (4*b+c) i) (hw : w.depth  ≤  11) (l : ℕ) (s : Paired.Ranks (Fin n))

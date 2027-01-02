@@ -10,11 +10,18 @@ def packet403 := gatherRead (eval% gatherCached 16 2 0 3)
 def packet404 := gatherRead (eval% gatherCached 16 2 0 4)
 def packet405 := gatherRead (eval% gatherCached 16 2 0 5)
 def packet406 := gatherRead (eval% gatherCached 16 2 0 6)
-theorem packet400_ok := okG 16 2 0 0 packet400
-theorem packet401_ok := okG 16 2 0 1 packet401
-theorem packet402_ok := okG 16 2 0 2 packet402
-theorem packet403_ok := okG 16 2 0 3 packet403
-theorem packet404_ok := okG 16 2 0 4 packet404
-theorem packet405_ok := okG 16 2 0 5 packet405
-theorem packet406_ok := okG 16 2 0 6 packet406
+theorem packet400_ok : ∀ i o : Bool, agrees 16 2 0 0 i o (packet400 i o) :=
+  okG 16 2 0 0 packet400
+theorem packet401_ok : ∀ i o : Bool, agrees 16 2 0 1 i o (packet401 i o) :=
+  okG 16 2 0 1 packet401
+theorem packet402_ok : ∀ i o : Bool, agrees 16 2 0 2 i o (packet402 i o) :=
+  okG 16 2 0 2 packet402
+theorem packet403_ok : ∀ i o : Bool, agrees 16 2 0 3 i o (packet403 i o) :=
+  okG 16 2 0 3 packet403
+theorem packet404_ok : ∀ i o : Bool, agrees 16 2 0 4 i o (packet404 i o) :=
+  okG 16 2 0 4 packet404
+theorem packet405_ok : ∀ i o : Bool, agrees 16 2 0 5 i o (packet405 i o) :=
+  okG 16 2 0 5 packet405
+theorem packet406_ok : ∀ i o : Bool, agrees 16 2 0 6 i o (packet406 i o) :=
+  okG 16 2 0 6 packet406
 end Alias29.PairLite
