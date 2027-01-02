@@ -82,3 +82,34 @@ only. The replay does not recompute guard values or check Lean
 proofs. It compares top-level declaration names at the start
 of lines as a limited check for deletions. Packed size, runtime,
 memory and the axiom reports remain open.
+
+## Bundle E caller repairs
+
+The baseline `1aac672a7d` lacks two theorems still used by
+`HeavyFinalDate2752` and `SignLogUpperRoot2752`. It also leaves
+the light sweep and both replay modules referring to removed
+stream equalities and private initial proofs.
+
+Run `python3 -IB tools/replay_notes.py bundle_exports_2752`.
+The script `docs/reduction/scripts/bundle_exports_2752.py`
+measures use counts from unchanged callers, compares the two
+restored theorems verbatim with their earlier versions, and
+reverses the stream edits to recover the parent sources exactly.
+
+* On `g6elm/final-weight` at `a6ea060f13b49bf9780e7dedaf77081de86e1f19`,
+  the first two commits restore `finalWQ_eq` (one use) and
+  `mapPairs_card_le` (two uses). The last commit repairs the stream
+  exports across 162 modules.
+* When integrating the folded RS-87 v2 layout, keep the first two
+  commits through `908a291d6a43c9b2a6d21f8d8961db9f7eda8849`.
+  Apply the stream change from `g6elm/saved-fold` at
+  `dcd6ce24707c7e3dc0bff35bec4e4b369d4d752c` on the folded hosts.
+  These layouts are mutually exclusive.
+
+The replay measured 126 calls in the sweep and 18 in each replay.
+Both layouts expose 27 initial proofs and identical equality
+statements and applications at all 162 steps. Each equality
+supplies the existing `hf` argument to `mkH` explicitly, preserving
+the original decision procedure. The folded version touches 39
+modules. These source checks leave Lean builds and resource gates
+open.
