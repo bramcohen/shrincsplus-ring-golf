@@ -208,7 +208,8 @@ theorem skip_of_unread {D : Finset Query} {T : Type} [Fintype T]
     (τ : (D → BitVec 256) → T) (q₀ : T → D) (b₀ : T → ℕ)
     (mark : T → Mark) (fs : T → History Place) (u : ℝ)
     (hu : blockRate BUDGET_SIGN ≤ u) (hv1 : 1 ≤ p.value j)
-    (hinv : ∀ c h a, τ h = c ↔ τ (Function.update h (q₀ c) a) = c)
+    (hinv : ∀ c, (∃ h, τ h = c ∧ t.live i h = some j) →
+      ∀ h a, τ h = c ↔ τ (Function.update h (q₀ c) a) = c)
     (hlive : ∀ c h, τ h = c →
       t.live i h = some j → (fs c).length = j.val ∧ t.fee i h = b₀ c)
     (hskip_kind : ∀ c h, τ h = c → t.live i h = some j → t.kind i h = .skip →
@@ -259,7 +260,7 @@ theorem skip_of_unread {D : Finset Query} {T : Type} [Fintype T]
           · exact mul_nonneg (mul_nonneg (mul_nonneg (pow_nonneg hR0 _) hu0) hv0) zero_le_one
           · exact le_rfl
       · simp [hc]
-    have hfib := fiber_skip_le τ c (q₀ c) (hinv c) (mark c) (fs c)
+    have hfib := fiber_skip_le τ c (q₀ c) (hinv c ⟨h₀, hc₀, hl₀⟩) (mark c) (fs c)
     have hnum : ((1 - acceptance + (fs c).length * lastMax : ℚ) : ℝ) ≤
         ((1 - acceptance + acceptance * (j.val : ℚ) / 360 : ℚ) : ℝ) := by
       apply Rat.cast_le.mpr
@@ -490,7 +491,7 @@ theorem stageLaws_of_sheet {D : Finset Query} {T : Type} [Fintype T]
     (sheetInner p (segmentFee fee0 stepFee (segmentLive live0 nextLive))
       (segmentLive live0 nextLive)) i x hnone
   skip i hi j := skip_of_unread p _ (τ i j) (q₀ i j) (b₀ i j) (mark i j) (fs i j) u
-    hu (hv1 j) (hinv i j) (hlive i j) (hskip_kind i hi j) (hconst i j) (hskip_bound j)
+    hu (hv1 j) (fun c _ => hinv i j c) (hlive i j) (hskip_kind i hi j) (hconst i j) (hskip_bound j)
   ht0 i hi j := ht0_sheetInner p _ _ _ i hi j
   ht1 i hi j := ht1_sheetInner p _ _ _ i hi j
   ht2 i hi j := fresh_of_fibers p _ (τ i j) (q₀ i j) (b₀ i j) (mark i j) (fs i j)
