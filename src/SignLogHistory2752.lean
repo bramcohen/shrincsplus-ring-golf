@@ -154,7 +154,7 @@ theorem check' (pc : s.pc = 0x1384) (c : Indices s p) (ok : inv fs (mem s)) (log
     have after : RegsPreserved touched b2 w := by
       intro r hr; cases r <;> first | rfl | exact absurd hr (by decide)
     exact (after r hr).trans ((readAt_keep u2 _ r hr).trans (before r hr))
-  have (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl) : ∀ x, w.getMem x = s.getMem x := fun _ => rfl
+  have memw : ∀ x, w.getMem x = s.getMem x := fun _ => rfl
   have x6 : w.getReg .x6 = (s.getByte (addr2 p)).zeroExtend 64 &&& mask p := by
     change (b2.getReg .x6 &&& b2.getReg .x20) = _
     have m20 : b2.getReg .x20 = mask p := (setup2 cv).2
@@ -165,10 +165,10 @@ theorem check' (pc : s.pc = 0x1384) (c : Indices s p) (ok : inv fs (mem s)) (log
     exact ⟨Or.inr, fun h => h.resolve_left hit⟩
   have full : ∀ r, r ∉ touched → w.getReg r = s.getReg r := fun r hr =>
     (keep2 r hr).trans (keep1 r hr)
-  have logw : LogInv fs w := ⟨log.small, by unfold Log.count; rw [(repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl)]; exact log.count,
-    fun i hi => by unfold Log.entry; rw [(repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl)]; exact log.entries i hi⟩
+  have logw : LogInv fs w := ⟨log.small, by unfold Log.count; rw [memw]; exact log.count,
+    fun i hi => by unfold Log.entry; rw [memw]; exact log.entries i hi⟩
   have carw : Carries w p := ⟨(full .x12 (by decide)).trans c.row,
-    (full .x13 (by decide)).trans c.slot, (full .x16 (by decide)).trans col, by rw [(repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl)]; exact low⟩
+    (full .x13 (by decide)).trans c.slot, (full .x16 (by decide)).trans col, by rw [memw]; exact low⟩
   obtain ⟨t, k, st, kb, out, rr, _, mm⟩ := replay wpc logw carw bit
   have path : Steps im s (4 + 10 + k) (4 + 10 + k) t :=
     (((first.trans byte).trans last).trans ((first2.trans byte2).trans andS)).trans st |>.of_eq
@@ -177,7 +177,7 @@ theorem check' (pc : s.pc = 0x1384) (c : Indices s p) (ok : inv fs (mem s)) (log
     intro r hr
     rw [rr r (fun h => hr (List.mem_append_right _ h)), full r (fun h => hr (List.mem_append_left _ h))]
   refine ⟨t, 14 + k, path.of_eq (by omega) (by omega), by omega, ?_, regs,
-    fun a => (mm a).trans ((repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl) a)⟩
+    fun a => (mm a).trans (memw a)⟩
   rcases out with ⟨sk, tp⟩ | ⟨sk, tp⟩
   · exact .inl ⟨(kindOf_skip fs p).mp sk, tp⟩
   · have w18 : w.getReg .x18 = addr3 p :=
