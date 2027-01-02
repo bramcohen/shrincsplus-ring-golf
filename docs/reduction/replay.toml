@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3Neon2Rs55Rs57Rs58Audit2752]
+note = "Carbon3Neon2Rs55Rs57Rs58Audit2752.md"
+lines = [
+  "AUDIT_RS55_OK files=62 theorems=3565 priv_abbrevs=289 priv_thms=3 raw_delta=-95203",
+  "AUDIT_RS57_RS58_OK rs57_files=26 books=25 xs_rows=1100 rs57_delta=-96810 rs58_files=6 b89_lits=632 params_tuples=1056 nats=6968 rs58_delta=-47963",
+]
