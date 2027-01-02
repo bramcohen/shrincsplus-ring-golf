@@ -4,7 +4,6 @@ import Uniform2752NonceCleanTag
 /-! Installed physical slot for the seed-refined reader count. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (castQ)
 open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
 open _root_.Alias29.U2754.Images (Bank)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (F tg)
@@ -17,7 +16,7 @@ open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab tab)
 open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
-  (ReaderLeaf PhysicalTag gameAt optionsAt quietScan)
+  (ReaderLeaf PhysicalTag castQ gameAt optionsAt quietScan)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log (slots)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -34,7 +33,7 @@ def seededRecord (b : (seededTags a Q input).B) : TagRecord (domain a Q) :=
   let key := tagData a Q input b
   ⟨key.raw, key.target, (coinSample a).out key.coin, key.fiber⟩
 
-variable (desks : (seededTags a Q input).B → ReaderService.Desk images2752.sizes)
+variable (desks : (seededTags a Q input).B → Uniform2754.Compiler.Tape.ReaderService.Desk images2752.sizes)
 
 def seededPanels (b : (seededTags a Q input).B) : PhysicalTag SignerLog.sub.sizes Empty :=
   (tagLeaf (seededRecord a Q input) desks b).physical
