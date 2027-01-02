@@ -349,3 +349,18 @@ ChainReleaseLocal version of tapePolicyUpper, and applies
 without choosing or replacing any release function. If a
 consumer has not supplied the factorization, the shared
 AtDraw theorem can take locality itself as a premise.
+
+## The shared catalog is indexed by the grid's own tag
+
+For a usable pair-grid copy i, the member returned by indexAt
+has value the row in the first component of the plan's flatten
+map. This is the member used by gridRow after stripping the
+reserved prefix. By liftedPerm2752_row, movedRow of this member
+is exactly the matched image in the definition of the grid's
+tagRow. It is fresh by movedRow_fresh. Thus gridTag evaluates
+to its proposal, which is some (seededPaidTag t) by
+seededPaidTag_selected. Apply the equation on the shared
+population itself, since neither its tagRow nor its lifted
+permutation was changed by replacing the catalog. In
+particular the shared catalog label agrees with the installed
+grid tag and no usable copy has a missing tag.
