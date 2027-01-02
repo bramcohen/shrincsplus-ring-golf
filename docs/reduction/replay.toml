@@ -2560,6 +2560,12 @@ missing = "The selected signer and support ledgers and their historical sources 
 note = "BranchCoverage2752.md"
 missing = "The frozen remote tips, module maps and source ledger are external inputs"
 
+[pin_weight_replay_2752]
+note = "PinWeightReplay2752.md"
+needs = ["git"]
+commits = ["40cd89386e59aa70d23e19c62ac559085feb5e32"]
+lines = ["matching literals 8 fields 3586"]
+
 [ProofBudget2752]
 note = "ProofBudget2752.md"
 missing = "The residual model, main tree and pinned 16027 source files are external inputs"
