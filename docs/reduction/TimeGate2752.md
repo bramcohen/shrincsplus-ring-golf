@@ -62,3 +62,16 @@ The sieve regeneration variants share the same data and appear as alternatives i
 | Certificate rankFields, six exact inputs | 6.91 s literals, 1.42 s regenerated | Zero added decoder time at planning precision |
 
 The isolated width and rank comparisons put both treatments in a single module under the same imports. Separate Lean modules checked every regenerated value by reflexivity. The dependent proof work and the packed replay require separate estimates. The 116bc0ac0b sample adds at least 1,241.66 s on one data-only module. If the sampled elapsed penalty repeats across all 32 data bodies, the planning sensitivity is about 39,733 serial seconds or 19,867 seconds with perfect two-slot balance. The family total remains unmeasured. The full ordinary-bin controls and the effect on the 4,300 s interior and rim allocation remain open. [Sieve and rank timing evidence](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295614582) [Certificate width decoder](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295520979) [Bundle width decoder](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295569373).
+
+Two more fdbe724f data-only probes completed. Literal and regenerated wall times were 18.16 and 8.60 s at q=0, and 4.89 and 5.08 s at q=19. Across the three sampled rows the elapsed increments were −9.56, −1.01 and +0.19 s. I allocate an estimated 3–10 s for fdbe724f family regeneration at planning precision, including its shared generator. I use the observed largest positive elapsed difference as a sensitivity, and take zero speedup credit. Neither full Data0 result has finished. [Paired row evidence](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295736172).
+
+| Later regeneration groups | Measured literal wall s | Measured regenerated wall s | Estimated added serial build s |
+|---|---:|---:|---:|
+| RS-21, five ledger definitions | 1.59 | 1.85 | 0.26 |
+| RS-21, 1,266 base-90 numerals | 15.94 | 34.04 | 18.10 |
+| RS-25, 17 first-book rows and the sweep ratio table | 75.85 | 21.02 | 0 |
+| RS-26, nine zero-run numerals | 77.43 | 12.48 | 0 |
+| RS-30, warm digits, signer code and late product data | 13.79 | 9.32 | 0 |
+| Certificate paired boundary/mass/row literals, 129 calls | 12.59 | 15.84 | 3.25 |
+
+The later rows use paired isolated data definitions, with one thread and the same Lean 4.33.1 environment. The estimate adds approximately 22 s of serial decoder work to the regeneration ledger for RS-21 and the paired tables. The certificate's six packed RankCache fields and the bundle's alternative zero-run encoding overlap. A build includes one encoding for those fields. The dependent proof checks, memory-constrained scheduling and packed kernel replay require separate observations. [RS-21, RS-25 and RS-26 measurements](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295941319) [RS-30 and paired data measurements](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295964692).
