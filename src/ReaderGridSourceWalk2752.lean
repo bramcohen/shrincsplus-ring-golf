@@ -1,5 +1,6 @@
 import ReaderInstalledWalkGates2752
 import Uniform2752NonceVisibleGrid
+import Uniform2752NonceVisibleRun
 
 /-! See ReaderGridSourceWalk2752.md. -/
 namespace Uniform2754.Compiler.Tape.ReaderService.VisibleDesk.Copy
@@ -71,6 +72,33 @@ theorem gridPaidCopy_run_installed
   change Run c.source c.tree Desk.labels j = _
   rw [serviceEq, treeEq, labelsEq]
 
+/-- Compare the installed walk with another draw by matching only the replies before the tested step. -/
+theorem gridPaidCopy_replay_installed
+    (tagRow : Rows T a D R → Option T.B)
+    (obsHead : Rows T a D R → Starts × DigTab) (game : T.B → Game _root_.Alias29.Digest.Answer)
+    (g : TaggedPaidGrid (Q := Q) (paidGridTemplate (Q := Q) d hb sites) tagRow)
+    (back : LocalPool (Rows T a D (Tp (min 4 (Q - 2)) × R)) D (Q - 6) → Half → Half → Tables D)
+    (ω : {w // (installedDraw (directRows d hb) Q sites back).usable w}) (stop : ℕ) :
+    let c := paidCopy d hb Q (gridPaidCopy _ tagRow obsHead game g)
+    let B := installedDraw (directRows d hb) Q sites back
+    let GD := WalkGates.installedGridData (directRows d hb) Q sites back
+    let target := gridServiceP GD.Δ B.suffix ω
+    c.tree = B.tree ω →
+    (∀ i < stop, ∀ m k es rel, c.path i = ((Raw.sign m k, es), rel) →
+      target.sign es m emptyView = c.payload es m) →
+    (∀ i < stop, ∀ q k es rel, c.path i = ((Raw.ask q k, es), rel) → cached q es = none →
+      target.answer es q emptyView = c.answer es q) →
+    Run target (B.tree ω) (B.labels ω) stop =
+      Run (gridServiceP GD.Δ B.suffix g.carrier) (B.tree g.carrier) (B.labels g.carrier) stop := by
+  intro c B GD target treeEq sign fresh
+  have labelsEq : B.labels ω = Desk.labels := by
+    funext l
+    exact l.1.elim
+  rw [← treeEq, labelsEq]
+  exact (c.run_eq_of_replies target stop sign fresh stop le_rfl).trans
+    (gridPaidCopy_run_installed d hb sites tagRow obsHead game g back stop)
+
 #print axioms gridPaidCopy_run_installed
+#print axioms gridPaidCopy_replay_installed
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
