@@ -1965,31 +1965,31 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.3.u3"
-module = "ReaderTagLeafProjection2752"
-theorem = "TBD-u3"
+module = "ReaderLiveSevenBids2752"
+theorem = "live_seven_joint"
 statement = "Prove each required installed action gets its actual admissible local bid at the installed row, including rows where some copy is absent and the full-fee fallback is needed"
 premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6"]
 owner = "g6elm"
 est_days = 0.6
 note = "stage: approach; per-key feasibility criterion written; ref: `Uniform2752NonceTightFees` at `1e5b67b300`; est: 3–5 h; from UNITS post #629 comment 8300080482"
-sha = ""
+sha = "f7c5a800b6"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.3.u4"
-module = "ReaderTagLeafProjection2752"
-theorem = "TBD-u4"
+module = "ReaderLiveSevenBids2752"
+theorem = "exact_seven_paths"
 statement = "Prove the installed price bound for the same bid, including all competing copies at that key"
 premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6"]
 owner = "g6elm"
 est_days = 0.5
 note = "stage: approach; row-7 counting and aggregate criterion written; ref: `ReaderRow7Suffix2752`, `Uniform2752NonceTightFees`; est: 2–4 h; from UNITS post #629 comment 8300080482"
-sha = ""
+sha = "f7c5a800b6"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[group]]
 id = "R.12.4"
@@ -2012,31 +2012,31 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.4.u2"
-module = "ReaderTagLeafProjection2752"
-theorem = "TBD-u2"
+module = "ReaderLiveSevenBids2752"
+theorem = "live_seven_edges"
 statement = "Prove the envelope's required mark-edge allocation at the installed keys, including the constant-7 case. The finite allocation criterion is written. A general installed supplier outside the row-7 count has no approach yet"
 premises = ["R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6", "R.12.3.u1", "R.12.3.u2", "R.12.3.u3", "R.12.3.u4"]
 owner = "g6elm"
 est_days = 0.6
 note = "stage: approach; ref: `Uniform2752NonceTightFees`, `ReaderRow7Suffix2752`; est: 3–5 h; from UNITS post #629 comment 8300080709"
-sha = ""
+sha = "f7c5a800b6"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.4.u3"
-module = "Uniform2752NonceTagProjection"
-theorem = "installed_tag_projection"
+module = "ReaderLiveSevenBids2752"
+theorem = "exact_seven_result"
 statement = "Construct balanced actual bids from the same actions, costs and common desk as R.12.3, and discharge the corresponding per-key rowTest projections"
 premises = ["R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6", "R.12.3.u1", "R.12.3.u2", "R.12.3.u3", "R.12.3.u4"]
 owner = "g6elm"
 est_days = 0.2
 note = "stage: Lean written for the conditional composition; ref: `Uniform2752NonceTagProjection.installed_tag_projection`; est: 1–2 h; from UNITS post #629 comment 8300080709"
-sha = ""
+sha = "f7c5a800b6"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[group]]
 id = "R.12.5"
@@ -2073,17 +2073,17 @@ verdict = ""
 
 [[leaf]]
 id = "R.12.5.u3"
-module = "ReaderTagLeafProjection2752"
-theorem = "TBD-u3"
+module = "ReaderWeightedExceptions2752"
+theorem = "seven_population_allocation_iff"
 statement = "Prove the installed weighted missed-clause bound with the same admissible finite target family"
 premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6"]
 owner = "g6elm"
 est_days = 0.5
 note = "stage: approach: none yet for the inequality; ref: #671 states the exact bound; est: one unit to derive the inequality; estimate open; from UNITS post #629 comment 8300080930"
-sha = ""
+sha = "f7c5a800b6"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.5.u4"
@@ -2120,17 +2120,17 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.ASM.u2"
-module = "Uniform2752NonceTagProjection"
-theorem = "installed_tag_projection"
+module = "ReaderLiveTagProjection2752"
+theorem = "installed_live_projection"
 statement = "Compose the five installed conditions into the exact rowTest and construct the source and TagLeafProjection before S. Verify that all consumers use the same paidBase, source, panel, selector and image"
 premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6", "R.12.3.u1", "R.12.3.u2", "R.12.3.u3", "R.12.3.u4", "R.12.4.u1", "R.12.4.u2", "R.12.4.u3", "R.12.5.u1", "R.12.5.u2", "R.12.5.u3", "R.12.5.u4"]
 owner = "g6elm"
 est_days = 0.5
 note = "stage: Lean written for the conditional constructor; ref: `Uniform2752NonceTagProjection.installed_tag_projection`, `Uniform2752NonceMatchedProjection.matched_tag_projection`; est: 2–4 h; from UNITS post #629 comment 8300081207"
-sha = ""
+sha = "f7c5a800b6"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.ASM.u3"
@@ -2560,17 +2560,17 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.6.2.u9"
-module = "ReaderRowCharges2752"
-theorem = "TBD-u9"
+module = "ReaderInstalledTransfers2752"
+theorem = "LiveFees.installed_transfers"
 statement = "Final transfer package: sum the verified per-family comparisons on one installed draw and expose eD, eM, eA, and the pointwise fee together."
 premises = ["R.13.6.1.u1", "R.14.2"]
-owner = "bramcohen-w2"
+owner = "g6m42"
 est_days = 0.2
 note = "stage: paper for the conditional assembly; ref: W2ReaderBounds2752.md; current e*_of_fibre_hits lemmas; est: est 2 hours once inputs are built; from UNITS post #629 comment 8300069143"
-sha = ""
+sha = "f247f267c8"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[group]]
 id = "R.13.7"
