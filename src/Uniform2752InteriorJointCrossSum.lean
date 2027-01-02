@@ -7,12 +7,6 @@ open Uniform2752InteriorBandMatrix Uniform2752InteriorBandValue
 noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
-def addPair (p q : Pair) : Pair := ⟨p.left+q.left,p.right+q.right⟩
-
-def sumPairs {α : Type} (f : α → Pair) : List α → Pair
-  | [] => ⟨0,0⟩
-  | x::xs => addPair (f x) (sumPairs f xs)
-
 theorem addFits {a b : Allowance} {p q : Pair} (hp : Fits p a) (hq : Fits q b) :
     Fits (addPair p q) (plus a b) := by
   rcases hp with ⟨l,r,t⟩

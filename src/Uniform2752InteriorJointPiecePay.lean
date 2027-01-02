@@ -41,6 +41,50 @@ theorem coreExactCoordinates (den n h : ℕ) (m : Bool) (M : MatIn) (c j t : ℕ
   unfold atKey gate corePair
   split_ifs <;> rfl
 
+def coreAt (den n h : ℕ) (m : Bool) (M : MatIn) (r : CoreRow) : Pair :=
+  atKey n h m r.1 (min r.2.1 M.l) r.2.2.1
+    (corePair den M r.1 r.2.1 r.2.2.2)
+
+/-- The core fee and the sum of its gated rows have the same quiet and loud
+coordinates. The third fee coordinate is handled separately by `Fits`. -/
+theorem coreSumCoordinates (den n h : ℕ) (m : Bool) (M : MatIn) :
+    ∀ xs : List CoreRow, (∀ r ∈ xs, r.2.2.1 ≤ 1) →
+      (sumPairs (coreAt den n h m M) xs).left =
+        (localFee den n h m (xs.flatMap (coreParts mk M))).left ∧
+      (sumPairs (coreAt den n h m M) xs).right =
+        (localFee den n h m (xs.flatMap (coreParts mk M))).right := by
+  intro xs
+  induction xs with
+  | nil =>
+      intro _
+      constructor <;> simp [sumPairs,localFee,fees]
+  | cons r rs ih =>
+      intro tags
+      have rt : r.2.2.1 ≤ 1 := tags r (List.mem_cons_self ..)
+      have rts : ∀ s ∈ rs, s.2.2.1 ≤ 1 :=
+        fun s hs => tags s (List.mem_cons_of_mem _ hs)
+      obtain ⟨tl,tr⟩ := ih rts
+      have row :
+          (coreAt den n h m M r).left =
+            (localFee den n h m (coreParts mk M r)).left ∧
+          (coreAt den n h m M r).right =
+            (localFee den n h m (coreParts mk M r)).right := by
+        simpa only [coreAt] using
+          coreExactCoordinates den n h m M r.1 r.2.1 r.2.2.1 r.2.2.2 rt
+      obtain ⟨rl,rr⟩ := row
+      simp only [sumPairs,List.flatMap_cons,localAppend]
+      constructor
+      · change (coreAt den n h m M r).left +
+          (sumPairs (coreAt den n h m M) rs).left =
+          (localFee den n h m (coreParts mk M r)).left +
+          (localFee den n h m (rs.flatMap (coreParts mk M))).left
+        rw [rl,tl]
+      · change (coreAt den n h m M r).right +
+          (sumPairs (coreAt den n h m M) rs).right =
+          (localFee den n h m (coreParts mk M r)).right +
+          (localFee den n h m (rs.flatMap (coreParts mk M))).right
+        rw [rr,tr]
+
 private theorem scaleMono (den s : ℕ) {x y : ℕ} (h : x ≤ y) :
     scaled den (x*s) ≤ scaled den (y*s) := by
   unfold scaled
@@ -76,6 +120,7 @@ theorem tailPiece (den n h : ℕ) (m : Bool) (M : MatIn) (c j t : ℕ)
 #print axioms corePiece
 #print axioms coreExactPiece
 #print axioms coreExactCoordinates
+#print axioms coreSumCoordinates
 #print axioms tailPiece
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated

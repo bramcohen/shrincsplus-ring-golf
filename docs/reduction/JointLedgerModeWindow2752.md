@@ -335,3 +335,39 @@ Measured with the same source-size command after writing it, `PiecePay`
 still has 14/1,000 entries and now has 57,410/33,554,432 bytes. This
 theorem awaits a later kernel check; summing the coordinates over
 all core rows remains a Lean gap.
+
+### Sum the core coordinates without the cross-sum import
+
+Approach: move the existing definitions `addPair` and `sumPairs`, with
+unchanged bodies and names, from `CrossSum` to `FeeCore`. `CrossSum`
+already imports `FeeCore`. This lets `PiecePay` state the exact core
+coordinate-sum identity while keeping its small import closure.
+
+Measured before this move with `python3 tools/build.py --source-size` on
+`d54196bc5ef4a5f0f6aa5c1d8158179b2c79910f`: `FeeCore` has
+10/1,000 source entries and 46,006/33,554,432 bytes; `PiecePay` has
+14 entries and 57,410 bytes. The earlier `CrossSum` measurement at
+`cc67855f027aaa158f4af862b2b3b4b91ed2c766` was 4,666 entries.
+Estimated after the move, the two small closure entry counts remain
+unchanged. The added proof is a list induction, not a new numerical
+computation; VM time remains unmeasured.
+
+For an arbitrary list `xs` of core rows, define `P r` as the gated
+`corePair` above and assume each row tag is at most one. At `[]`, both
+`sumPairs P []` and `localFee` of the empty flattened list have zero
+quiet and loud coordinates. At `r :: rs`, `sumPairs` is `addPair` of
+`P r` and the rest, while `localFee` of the flattened parts is `plus`
+of the row fee and the rest by `localAppend`. `coreExactCoordinates`
+identifies the first two coordinates of `P r` with the row fee, and the
+induction hypothesis identifies the remaining coordinates. The
+definitions of `addPair` and `plus` make the sum coordinatewise, so both
+equalities follow. Instantiating `xs = M.core` and using
+`core_row_bounds` gives the canonical core sum. The tail cover and the
+final `RawPaid` application remain gaps.
+
+Measured after writing the small-module move and `coreSumCoordinates`
+with the same source-size command in the working tree: `FeeCore` remains
+10/1,000 entries and is 46,204/33,554,432 bytes; `PiecePay` remains
+14/1,000 entries and is 59,587 bytes. The new sum theorem is a source
+proof awaiting a shared VM kernel check. The canonical instantiation and
+tail cover remain gaps.
