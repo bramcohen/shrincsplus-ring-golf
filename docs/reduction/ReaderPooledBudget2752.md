@@ -29,6 +29,14 @@ and Uniform2752ReaderInputs2752.logReaderOfInputs as independent roots.
 | Including the two adapters | 15,514 | 70,036,954 |
 | Net growth | 788 | 3,847,043 |
 
+The original control used its own import graph. The extra-root run
+included additional candidate adapter imports in the parser before
+seeding the two declarations. A control with the four candidate modules
+from the alternative supplier graph parsed but unseeded measured 593
+fewer bytes across 18 modules. Use the [matched graph comparison](ReaderScalarSource2752.md)
+on the newer bundle for estimates. It restricts the parser inventory
+to the imports of the selected roots in each run.
+
 Measured net change within the control module names is +845,711 bytes.
 The estimated packed increase at the RT-14 average ratio
 47,633,289 / 59,442,634 is 3,082,759 bytes. The ratio is a proxy for
