@@ -91,7 +91,7 @@ require release to factor through the raw table and coins.
 ## Source replay
 
 Run reader_desk_2752.py with commit
-`6cb3bdc7214110d43adfaf96a6d36da89fe08a83` available from
+`27341783c60aa3360b87c3141d1f3752393939a9` available from
 `g6elm/reader-green`. The measured source counts are seventeen
 registered modules and forty-three selected theorem declarations with
 axiom commands, including the weighted result described in
