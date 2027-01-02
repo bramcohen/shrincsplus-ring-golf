@@ -81,7 +81,7 @@ def sevenGridTest : Prop :=
       (sharedSevenTargets a Q input b₀ desks d f menu point complete) z.val)
     seven (sharedInstalledFee a Q input b₀ desks d f menu point complete)
 
-local notation "Policy" => RawTable → Coins → History images2752.sizes → Query → Bool
+local notation "Policy" => RawTable → Coins → Uniform2754.Compiler.History images2752.sizes → Query → Bool
 local notation "Bids" => T.B → List (Entry images2752.sizes) → Query → Bid
 local notation "pool" => fun p => sharedData input (seededPinnedData a Q input p b₀ d menu)
   (pinnedReads f) (bank a Q) Q (seededPaidTag a Q input b₀) (seededPaidAccepted a Q input)

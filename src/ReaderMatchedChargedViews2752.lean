@@ -57,7 +57,7 @@ theorem row7Views_of_matched_ask {q : ℕ} {B : Type}
     (tapeEq : Panel.suffix u.2.2 = c.tape)
     (digestEq : u.2.1 = c.digest)
     (lookupEq : opening (config g) u.1 u.2.1 = c.lookup)
-    (j : Fin (q - 4)) {r : Query} {es : History images2752.sizes}
+    (j : Fin (q - 4)) {r : Query} {es : Uniform2754.Compiler.History images2752.sizes}
     (ask : Ask c.source c.tree Desk.labels j.val r es) :
     let v := leaf.physical.walkViews (machinePrograms images2752) a g u j
     (isRow7FeeSnap v ↔ frame r = none ∧ (r = padding ∨ cached r es = none)) ∧
@@ -93,7 +93,7 @@ theorem row7FeeSnap_of_matched_ask {q : ℕ} {B : Type}
     (tapeEq : Panel.suffix u.2.2 = c.tape)
     (digestEq : u.2.1 = c.digest)
     (lookupEq : opening (config g) u.1 u.2.1 = c.lookup)
-    (j : Fin (q - 4)) {r : Query} {es : History images2752.sizes}
+    (j : Fin (q - 4)) {r : Query} {es : Uniform2754.Compiler.History images2752.sizes}
     (ask : Ask c.source c.tree Desk.labels j.val r es)
     (unframed : frame r = none) (eligible : r = padding ∨ cached r es = none) :
     isRow7FeeSnap (leaf.physical.walkViews (machinePrograms images2752) a g u j) :=
@@ -128,7 +128,7 @@ private theorem matched_snapshot_ask (eligible : isRow7FeeSnap snap ∨ isRow7Fr
   | ask r k => exact ⟨r,es,k,rel,h⟩
 
 include tapeEq in
-theorem matched_ask_tape_word {r : Query} {es : History images2752.sizes}
+theorem matched_ask_tape_word {r : Query} {es : Uniform2754.Compiler.History images2752.sizes}
     (ask : Ask c.source c.tree Desk.labels j.val r es) :
     tapeAt c.tape es = BitVec.ofFin (u.2.2 (Suffix.idx j)) := by
   obtain ⟨k,rel,path⟩ := ask
@@ -194,7 +194,7 @@ theorem row7Mark_of_matched_ask {q : ℕ} {B : Type}
     (digestEq : u.2.1 = c.digest)
     (lookupEq : opening (config g) u.1 u.2.1 = c.lookup)
     (L : List (Entry images2752.sizes) → Query → Finset Answer)
-    (j : Fin (q - 4)) {r : Query} {es : History images2752.sizes}
+    (j : Fin (q - 4)) {r : Query} {es : Uniform2754.Compiler.History images2752.sizes}
     (ask : Ask c.source c.tree Desk.labels j.val r es)
     (fr : frame r = none) (np : r ≠ padding) (miss : cached r es = none) (nf : ¬ Form r)
     (mem : (tapeAt c.tape es).toFin ∈ L (c.entries es) r) :
@@ -213,7 +213,7 @@ theorem row7Mark_of_matched_ask {q : ℕ} {B : Type}
   exact mem
 
 theorem ordinary_reply_of_no_rule {q : ℕ} {B : Type}
-    (c : Copy images2752.sizes B (q - 4)) (es : History images2752.sizes) (r : Query)
+    (c : Copy images2752.sizes B (q - 4)) (es : Uniform2754.Compiler.History images2752.sizes) (r : Query)
     (noRule : c.ruleAt es r = none) : c.answer es r = tapeAt c.tape es := by
   change (c.ruleAt es r).getD (tapeAt c.tape es) = tapeAt c.tape es
   rw [noRule] <;> rfl

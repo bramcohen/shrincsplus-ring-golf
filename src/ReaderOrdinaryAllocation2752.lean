@@ -45,7 +45,7 @@ def ordinaryMarkEdge (copies : I → Copy images2752.sizes C (q - 4))
     (i : {i // ReaderLeaf.missing pg a q leaf tag game atom need i}) (k : Key) (w : Answer) : Prop :=
   let c := copies i.val
   k.1 = tag i.val ∧
-    ∃ (j : Fin (q - 4)) (y : Query) (es : History images2752.sizes),
+    ∃ (j : Fin (q - 4)) (y : Query) (es : Uniform2754.Compiler.History images2752.sizes),
       Ask c.source c.tree Desk.labels j.val y es ∧
       frame y = none ∧ y ≠ padding ∧ cached y es = none ∧ ¬ Form y ∧
       k.2 = (c.entries es,y) ∧

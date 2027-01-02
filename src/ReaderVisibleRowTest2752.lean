@@ -84,7 +84,7 @@ variable {B : Type} (c : Copy images2752.sizes B (q - 4))
     (hq : 4 ≤ q) (r : IndexAt images2752.sizes → Fin 14)
 
 include matched tree tape digest lookup hq in
-private theorem funds_at_ask {j : Fin (q - 4)} {y : Query} {es : History images2752.sizes}
+private theorem funds_at_ask {j : Fin (q - 4)} {y : Query} {es : Uniform2754.Compiler.History images2752.sizes}
     (ask : Ask c.source c.tree Desk.labels j.val y es) :
     funds leaf.desk r (fun _ _ => False) stream u.2.2 (Suffix.idx j).val =
       visibleBalance r (c.entries es) := by
@@ -99,7 +99,7 @@ private theorem funds_at_ask {j : Fin (q - 4)} {y : Query} {es : History images2
 include matched tree tape digest lookup hq in
 theorem ordinary_edge_iff (k : IndexAt images2752.sizes) (w : Answer) :
     Edge leaf.desk r stream u.2.2 k w ↔
-      ∃ (j : Fin (q - 4)) (y : Query) (es : History images2752.sizes),
+      ∃ (j : Fin (q - 4)) (y : Query) (es : Uniform2754.Compiler.History images2752.sizes),
         Ask c.source c.tree Desk.labels j.val y es ∧
         frame y = none ∧ y ≠ padding ∧ cached y es = none ∧ ¬ Form y ∧
         k = (c.entries es,y) ∧

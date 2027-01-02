@@ -193,7 +193,7 @@ theorem seeded_shared_ring_words
 #print axioms seeded_shared_ring_options
 
 theorem seeded_shared_header_options
-    {policy : RawTable → Coins → History images2752.sizes → Query → Bool}
+    {policy : RawTable → Coins → Uniform2754.Compiler.History images2752.sizes → Query → Bool}
     (factor : ∀ t : SeededMember a Q input, d.release t =
       policy t.val.2.1.1 (coinAt (seededTags a Q input) a (domain a Q)
         (Tp (min 4 (Q - 2)) × Fin (decoded a Q input).N) t.val))
@@ -211,7 +211,7 @@ theorem seeded_shared_header_options
 #print axioms seeded_shared_header_options
 
 theorem seeded_shared_common_desk
-    {policy : RawTable → Coins → History images2752.sizes → Query → Bool}
+    {policy : RawTable → Coins → Uniform2754.Compiler.History images2752.sizes → Query → Bool}
     (factor : ∀ t : SeededMember a Q input, d.release t =
       policy t.val.2.1.1 (coinAt (seededTags a Q input) a (domain a Q)
         (Tp (min 4 (Q - 2)) × Fin (decoded a Q input).N) t.val))

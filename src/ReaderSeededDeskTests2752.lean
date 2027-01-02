@@ -45,7 +45,7 @@ local notation "copies" => fun i => paidCopy data (bank a Q) Q (family i)
 local notation "select" => fun b => (seededRecord a Q input b).selector
 
 theorem seeded_shared_payload (i : SeededMember a Q input × Tp (Q - 6))
-    (es : History images2752.sizes) (m : Message) :
+    (es : Uniform2754.Compiler.History images2752.sizes) (m : Message) :
     letI := seededMemberTab a Q input
     let c := copies i
     c.payload es m = (c.lookup m).bind
@@ -100,7 +100,7 @@ theorem seeded_shared_desk
   letI := seededMemberTab a Q input
   exact sufficient copies select bids (seeded_shared_desk_tests a Q input b₀ desks d f menu headers)
 
-theorem seeded_shared_upper_options {policy : RawTable → Coins → History images2752.sizes → Query → Bool}
+theorem seeded_shared_upper_options {policy : RawTable → Coins → Uniform2754.Compiler.History images2752.sizes → Query → Bool}
     (factor : ∀ t : SeededMember a Q input, d.release t =
       policy t.val.2.1.1 (coinAt (seededTags a Q input) a (domain a Q)
         (Tp (min 4 (Q - 2)) × Fin (decoded a Q input).N) t.val))
@@ -136,7 +136,7 @@ theorem seeded_shared_upper_options {policy : RawTable → Coins → History ima
     change d.release i.1 = d.release j.1
     rw [factor i.1, factor j.1, (agree same).1, coin]
 
-theorem seeded_shared_upper_words {policy : RawTable → Coins → History images2752.sizes → Query → Bool}
+theorem seeded_shared_upper_words {policy : RawTable → Coins → Uniform2754.Compiler.History images2752.sizes → Query → Bool}
     (factor : ∀ t : SeededMember a Q input, d.release t =
       policy t.val.2.1.1 (coinAt (seededTags a Q input) a (domain a Q)
         (Tp (min 4 (Q - 2)) × Fin (decoded a Q input).N) t.val))
@@ -175,7 +175,7 @@ theorem seeded_shared_byte_three_words
   exact congrArg some word.symm
 
 theorem seeded_shared_desk_of_ring_words
-    {policy : RawTable → Coins → History images2752.sizes → Query → Bool}
+    {policy : RawTable → Coins → Uniform2754.Compiler.History images2752.sizes → Query → Bool}
     (factor : ∀ t : SeededMember a Q input, d.release t =
       policy t.val.2.1.1 (coinAt (seededTags a Q input) a (domain a Q)
         (Tp (min 4 (Q - 2)) × Fin (decoded a Q input).N) t.val))

@@ -56,7 +56,7 @@ theorem seeded_shared_fresh_grants
     (b₀ : (seededTags a Q input).B)
     (desks : (seededTags a Q input).B → Uniform2754.Compiler.Tape.ReaderService.Desk images2752.sizes)
     (d : DirectData (SeededMember a Q input)) (f : OwnerInputs (SeededMember a Q input))
-    (menu : Menu Supplier.Var) (x y : SeededMember a Q input × Tp (Q - 6)) (es fs : History images2752.sizes) (q : Query)
+    (menu : Menu Supplier.Var) (x y : SeededMember a Q input × Tp (Q - 6)) (es fs : Uniform2754.Compiler.History images2752.sizes) (q : Query)
     (k : P → Fin 3) (A : ℕ → ℕ) :
     letI := seededMemberTab a Q input
     let W := sharedData input (seededPinnedData a Q input desks b₀ d menu) (pinnedReads f)

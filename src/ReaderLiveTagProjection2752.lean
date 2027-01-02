@@ -99,7 +99,7 @@ theorem live_projection
     exact matched (idx z)
 
 theorem installed_live_projection (hQ : 6 ≤ Q)
-    (policy : RawTable → Coins → History images2752.sizes → Query → Bool)
+    (policy : RawTable → Coins → Uniform2754.Compiler.History images2752.sizes → Query → Bool)
     (bids : T.B → List (Entry images2752.sizes) → Query → Bid)
     (initial : T.B → Desk images2752.sizes) :
     let base := withReleasePolicy a Q input d policy
