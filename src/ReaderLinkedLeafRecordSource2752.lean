@@ -133,6 +133,21 @@ private def firstAt {D : Finset Query} {A : Type} {R : RowLayout D A} {a : A}
     if ∃ j : R.J a, (R.block a j).val = q ∧ (r j).isSome then some q else none
   else none
 
+theorem firstAt_present {D : Finset Query} {A : Type} {R : RowLayout D A} {a : A}
+    (k : Fin 3) (p : Place) (t : Tri k.val) (r : R.J a → Option Ans) (b : Opp k.val)
+    (f : Fin 1024) (n : Fin 8) (j : R.J a) (x : Ans) (hit : r j = some x)
+    (cell : (R.block a j).val =
+      (Atom.first f n).query (load (taggedInputs k p t)) k p) :
+    firstAt (R := R) (a := a) k p (some (t,r,b)) f.val n.val = some (R.block a j).val := by
+  have ok : f.val < 1024 ∧ n.val < 8 := ⟨f.isLt,n.isLt⟩
+  have existsJ : ∃ i : R.J a, (R.block a i).val =
+      (Atom.first f n).query (load (taggedInputs k p t)) k p ∧ (r i).isSome :=
+    ⟨j,cell,by simp [hit]⟩
+  simp only [firstAt,Option.bind_eq_bind,Option.bind_some,dif_pos ok]
+  rw [if_pos existsJ,cell]
+
+#print axioms firstAt_present
+
 theorem firstAt_support {D : Finset Query} {A : Type} {R : RowLayout D A} {a : A}
     (k : Fin 3) (p : Place) (t : Tri k.val) (r : R.J a → Option Ans) (b : Opp k.val)
     (leaf nonce : ℕ) (q : Query)
@@ -240,6 +255,49 @@ def paidLeafFirst (layer tree leaf nonce : ℕ) : Option Query :=
       firstAt 1 (0,0,s) (suffixRecord hb input y s) leaf nonce
     else none
   else none
+
+section Stored
+attribute [local semireducible] layoutDeep
+
+theorem stored_top (d : Fin 412) (t : Tri 2) (c : Fin (newCT 3))
+    (r : PaidCell D (0,0,0,d) .ht2 → Option Ans) (b : Opp 2)
+    (tag : (top hb (paidBase hb input)).tag hb d y = some (d,t,c))
+    (ok : paidHit (0,0,0,d) .ht2 t c r b)
+    (matchR : Cylinders.matchesBlock r (fun j => y j.val))
+    (f : Fin 1024) (n : Fin 8) (j : PaidCell D (0,0,0,d) .ht2) (x : Ans)
+    (hit : r j = some x)
+    (cell : j.val.val = (Atom.first f n).query (load (taggedInputs 2 (0,0,0,d) t)) 2 (0,0,0,d)) :
+    paidLeafFirst hb input y 2 d.val f.val n.val = some j.val.val ∧ y j.val = x := by
+  refine ⟨?_,matchR j x hit⟩
+  have won : topRecord hb input y d = some (t,r,b) :=
+    (top hb (paidBase hb input)).chosenRecord_of_success hb (paidBase hb input).ht2 d y
+      tag ok matchR
+  rw [paidLeafFirst,if_pos rfl,dif_pos d.isLt,won]
+  exact firstAt_present (R := (layoutDeep D).top) (a := d) 2 (0,0,0,d) t r b f n j x hit cell
+
+theorem stored_suffix (s : Tail) (t : Tri 1) (c : Fin (newCT 2))
+    (r : PaidCell D (0,0,s) .ht1 → Option Ans) (b : Opp 1)
+    (tag : (suffix hb (paidBase hb input)).tag hb s y = some (s,t,c))
+    (ok : paidHit (0,0,s) .ht1 t c r b)
+    (matchR : Cylinders.matchesBlock r (fun j => y j.val))
+    (f : Fin 1024) (n : Fin 8) (j : PaidCell D (0,0,s) .ht1) (x : Ans)
+    (hit : r j = some x)
+    (cell : j.val.val = (Atom.first f n).query (load (taggedInputs 1 (0,0,s) t)) 1 (0,0,s)) :
+    paidLeafFirst hb input y 1 (s.1.val + 512*s.2.val) f.val n.val = some j.val.val ∧
+      y j.val = x := by
+  refine ⟨?_,matchR j x hit⟩
+  have won : suffixRecord hb input y s = some (t,r,b) :=
+    (suffix hb (paidBase hb input)).chosenRecord_of_success hb (paidBase hb input).ht1 s y
+      tag ok matchR
+  have small : s.1.val + 512*s.2.val < 512*412 := by omega
+  have inverse : suffixAt _ small = s := by
+    apply Prod.ext <;> apply Fin.ext <;> simp only [suffixAt] <;> omega
+  simp only [paidLeafFirst,show (1 : ℕ) ≠ 2 by decide,if_false,if_true,dif_pos small,inverse,won]
+  exact firstAt_present (R := (layoutDeep D).suffix) (a := s) 1 (0,0,s) t r b f n j x hit cell
+
+#print axioms stored_top
+#print axioms stored_suffix
+end Stored
 
 def paidLeafNode (layer tree leaf : ℕ) : Option (BitVec 129) :=
   if layer = 2 then
