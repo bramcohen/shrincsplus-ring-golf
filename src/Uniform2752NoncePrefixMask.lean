@@ -56,22 +56,28 @@ variable {s D} {Ω : Type} {N : ℕ} {B : Draw Ω Empty V N D}
     {ω : {o // B.usable o}} {a b : Half} {w : Trial Empty} {r : Signing}
     {m : Message} {y : Signature size}
 
-theorem Reached.prefixOpening (reach : s.Reached D w m y)
+def PrefixTests (s : Source V) (w : Trial Empty) (m : Message) (y : Signature size)
+    (A : P → Prop) : Prop :=
+  ∃ i < 2^25, Signer.IssueWire.wire.salt y = saltAt (tailEntry w.sk m) w.h i ∧
+    picked w m s.pair i = some (w.place m y) ∧ Earlier w m s.pair i ∧
+    A (w.place m y) ∧ (∀ k < i, ∀ p, picked w m s.pair k = some p → ¬ A p)
+
+theorem opening_of_prefixTests
     (x : r.Match s.menu s.hash w B ω a b s.seed) (off : r.selector = none)
-    (pair : r.pair = s.pair) (mask : s.PrefixMask D r.accepted) :
+    (pair : r.pair = s.pair) (tests : s.PrefixTests w m y r.accepted) :
     opening (config r.game) (starts r.salt) (r.digest s.menu s.hash) m =
       some (issuedKey w m y) := by
-  obtain ⟨i,hi,salt,pick,prior,_⟩ := winnerOf reach.fit reach.out
+  obtain ⟨i,hi,salt,pick,_,live,earlier⟩ := tests
   let panel := x.panel off
   let c := (maskScan w m r.pair r.accepted).scan
   have win : Winner c panel.d panel.r panel.H m i := by
     refine ⟨hi.trans_le panel.room,fun k hk => x.cells off m k (hk.trans_lt hi),?_,?_⟩
     · intro k lt p hit
       change picked w m r.pair k = some p at hit
-      have early : s.Before D p := ⟨w,m,y,reach,i,hi,salt,pick,prior,k,lt,by rwa [pair] at hit⟩
+      have early : picked w m s.pair k = some p := by rwa [pair] at hit
       have dead : held r.accepted p = false := by
         unfold held
-        exact decide_eq_false (mask.2 p early)
+        exact decide_eq_false (earlier k lt p early)
       refine .inl ⟨3,?_⟩
       change (maskScan w m r.pair r.accepted).failed k .owner
       intro q eq v addr
@@ -83,7 +89,7 @@ theorem Reached.prefixOpening (reach : s.Reached D w m y)
         rwa [pair]
       · change held r.accepted (w.place m y) = true
         unfold held
-        exact decide_eq_true (mask.1 _ ⟨w,m,y,reach,rfl⟩)
+        exact decide_eq_true live
   have keyEq : issuedKey w m y = (panel.d.line (panel.r m) i,c.answer i) := by
     apply Prod.ext
     · exact salt.trans (Trial.panelSalt panel m i hi)
@@ -93,6 +99,22 @@ theorem Reached.prefixOpening (reach : s.Reached D w m y)
       rw [line,panel.frame m i hi] <;> rfl
   exact win.lookup.trans (congrArg some keyEq.symm)
 
+theorem Reached.prefixTests (reach : s.Reached D w m y) {A : P → Prop}
+    (mask : s.PrefixMask D A) : s.PrefixTests w m y A := by
+  obtain ⟨i,hi,salt,pick,prior,_⟩ := winnerOf reach.fit reach.out
+  refine ⟨i,hi,salt,pick,prior,mask.1 _ ⟨w,m,y,reach,rfl⟩,?_⟩
+  intro k lt p hit
+  exact mask.2 p ⟨w,m,y,reach,i,hi,salt,pick,prior,k,lt,hit⟩
+
+theorem Reached.prefixOpening (reach : s.Reached D w m y)
+    (x : r.Match s.menu s.hash w B ω a b s.seed) (off : r.selector = none)
+    (pair : r.pair = s.pair) (mask : s.PrefixMask D r.accepted) :
+    opening (config r.game) (starts r.salt) (r.digest s.menu s.hash) m =
+      some (issuedKey w m y) :=
+  opening_of_prefixTests x off pair (reach.prefixTests mask)
+
+#print axioms opening_of_prefixTests
+#print axioms Reached.prefixTests
 #print axioms Reached.prefixOpening
 end ReturnChoice.Source
 end

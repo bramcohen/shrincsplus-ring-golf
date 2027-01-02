@@ -57,7 +57,7 @@ theorem Search.readPass (r : Search x d w l y u s t) (read : recurs image x.h q 
   · dsimp only [actual]
     rw [result.1]
     exact ⟨z,⟨r,one,⟨j,tree,len⟩,⟨same,back tab,post,last,next,carry.trans same,tab,
-      stage,⟨rfl,⟨r.entry.req,r.kept,call,r.top,archive⟩,picked⟩,⟨head,hand⟩,bounds,slots,
+      stage,⟨rfl,⟨r.entry.req,r.kept,call,r.top,archive,⟨i,path⟩⟩,picked⟩,⟨head,hand⟩,bounds,slots,
       r.top.extend (fun q lo _ => high q lo),high.next bank⟩,
       stage,rfl,rfl,⟨head,hand⟩,bounds,slots⟩,rv,rz⟩
   · exact result.2.le.trans cost
