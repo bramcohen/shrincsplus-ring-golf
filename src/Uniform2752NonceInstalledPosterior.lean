@@ -19,8 +19,8 @@ open _root_.Uniform2752.Reader.QuarterShift (phiShiftEquiv phiShift_off_quarter)
 open _root_.Uniform2752.Reader.ConcreteKernel.UpperNormalization
   (EndpointIndex endpointAt endpointClass endpointClass_lt canonicalEquiv canonical_at_endpoint
    canonical_msgWords canonical_inverse_splice)
-open _root_.Uniform2752.Reader.PlaceLayers (allSched allSched_cls allSched_n cls total treesL)
-open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt mix rawRef step)
+open _root_.Uniform2752.Reader.PlaceLayers (allSched allSched_cls allSched_n allTrees cls total treesL)
+open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt fedMixed mix rawRef step)
 open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Tri decisions leaves project tau)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
@@ -197,6 +197,22 @@ theorem normalizedShift_tau_node (raw : RawTable) (h : Tables (domain a Q)) (s :
   rw [normalizedShift_tau]
   exact project_chainNodeOf _
 
+/-- Identify a projected endpoint with the reply read at its scheduled chain query. -/
+theorem normalizedShift_tau_node_of_reply
+    (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords)
+    (l : Fin 4) (n : Fin (treesL l.val)) (i : Fin (leaves l.val)) (j : Fin 3)
+    (actual : Hash) (q : Query)
+    (onWalk : q ∈ queryList (mixed raw (extend (domain a Q) ∅ h)) (allTrees 0))
+    (atClass : cls q = some (endpointClass ⟨l, n, i, j⟩))
+    (reply : actual q = extend (domain a Q) ∅ h q) :
+    (tau (bank a Q) l.val n.val (normalizedShift a Q raw s h) i j).val =
+      (chainNodeOf (actual q)).toNat := by
+  have feed := fedMixed raw (extend (domain a Q) ∅ h) q onWalk _ atClass
+  have same : extend (domain a Q) ∅ h q =
+      feedAt raw (extend (domain a Q) ∅ h) (endpointClass ⟨l, n, i, j⟩) := by
+    simpa only [mix, atClass] using feed
+  rw [normalizedShift_tau_node, ← same, ← reply]
+
 theorem paid_suffix_index_lt (s : Tail) : s.1.val + 512 * s.2.val < treesL 1 := by
   have leaf := s.1.isLt
   have top := s.2.isLt
@@ -274,6 +290,7 @@ theorem seed_count (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
 #print axioms normalizedShift_tau
 #print axioms project_chainNodeOf
 #print axioms normalizedShift_tau_node
+#print axioms normalizedShift_tau_node_of_reply
 #print axioms paid_suffix_index_lt
 #print axioms paid_branch_index_lt
 #print axioms observedWords_normalizedShift
