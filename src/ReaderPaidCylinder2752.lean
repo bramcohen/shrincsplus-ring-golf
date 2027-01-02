@@ -29,7 +29,8 @@ open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
 open Alias29.U2752.LogHeap.Logical (Inputs Heap H₀ shape_zero links_zero)
 open Alias29.U2752.LogHeap.Logical.Traverse
   (FinishRun Won ValidTag judgeIndex treeNumber zeroArchive PaidRow heapPaid
-   entry_callbackPaid togetherPaid cut_avoids_result)
+   entry_callbackPaid togetherPaid togetherPaid_with_first entry_callbackNotFirst FirstHeader FirstPackets
+   cut_avoids_result)
 open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open Alias29.U2752.MaskClasses (row2752)
 open Uniform2752.Digest (Place)
@@ -38,7 +39,7 @@ open Uniform2752.Reuse.Mask (layoutDeep UpperFacts OwnerFacts)
 open Uniform2752.Reuse.Mask.LogRows
   (Calls Cylinders Paid Tri Opp Cell leaves fullBlock taggedInputs
    paidVisit PaidVisits SeparateVisits Ut₀ Us₀ Ub₀ Uo₀
-   recordedTop recordedSuffix recordedBranch extend_zero tagged_source tree_at_row)
+   recordedTop recordedSuffix recordedBranch extend_zero tagged_source tagged_loaded tree_at_row)
 open Uniform2752.GiveUp.LogRows (addr digit upperDigits)
 open Uniform2752.GiveUp.LogRows.Orders.UpperModel (index)
 open Uniform2752.Reader.Prep.Measure.Owner (prefix_unique prefix_drop)
@@ -373,6 +374,34 @@ theorem replayed_hit (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
 
 /-! ### 4. `paid_common` (3B.2), `paid_separate` (3B.3), and `paid_covers` (3B.4) -/
 
+theorem paidHit_firstPackets {D : Finset Query} (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val)) {r : PaidCell D p l → Option Ans}
+    {b : Opp (layerNumber l).val} (hit : paidHit p l t c r b) :
+    ∀ j v, r j = some v → FirstPackets p l (taggedInputs (layerNumber l) p t) [j.val.val] := by
+  obtain ⟨h,a,G,qs,z,start,run,_,record,_⟩ := hit
+  have original := start
+  obtain ⟨x,d,w,u,o,v,y,bs,launch,entry,rfl,same,carry,tag,build,sh,ready⟩ := start
+  have permits : Alias29.U2752.LogHeap.Logical.Traverse.PaidOffersAt p l a := by
+    intro q fr
+    have e := entry_callbackPaid entry (ready.frame.trans fr)
+    refine ⟨e.1, ?_⟩
+    rw [e.2, judgeIndex_eq_rowIndex, same]
+  obtain ⟨cs,_⟩ := ready.caller sh entry.req.pad
+  obtain ⟨tag',qs',z',_,run',_,first,_⟩ :=
+    togetherPaid_with_first x.h (taggedInputs_tree p l t) ready.seek cs permits
+      (shape_zero l) rfl (links_zero l) .empty zeroArchive
+  have sameQueries := (replayed_hit p l t c original run run' (fun _ _ => rfl)).2.1
+  have allFirst : FirstPackets p l (taggedInputs (layerNumber l) p t) qs' :=
+    first (tagged_loaded p l t) fun u fr => entry_callbackNotFirst entry (ready.frame.trans fr)
+  intro j reply examined q mem header
+  have eq := List.mem_singleton.mp mem
+  subst q
+  rw [record, seenMap] at examined
+  split at examined
+  · rename_i present
+    exact allFirst j.val.val (sameQueries ▸ present) header
+  · cases examined
+
 theorem paid_common {D : Finset Query} (p : Place) (l : Layer)
     (t : Tri (layerNumber l).val) (c : Fin (newCT (layerNumber l).succ.val))
     (r s : PaidCell D p l → Option Ans) (b e : Opp (layerNumber l).val)
@@ -629,6 +658,7 @@ def reader_fo {D : Finset Query} (hb : Bank.book ⊆ D) (base : Calls D)
   exact focusedOwnerFacts hb (paidFocusedCalls base input) input p x
 
 #print axioms replayed_hit
+#print axioms paidHit_firstPackets
 #print axioms paid_common
 #print axioms paid_separate
 #print axioms paid_covers
