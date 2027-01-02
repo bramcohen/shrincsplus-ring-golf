@@ -300,6 +300,12 @@ The old seed and padding charges carry over to this
 classifier. A `First` snapshot is an unframed, uncached
 form request, and `starQuery` is disjoint from `Form`.
 Every padding snapshot selects `.suffix`, including repeats.
+Extend the schedule by `none` on unusable rows. All
+opportunity counts and `drawStars` then vanish there. On a
+usable row, use the analytic budget and bound `drawStars`
+by the padding count. This gives the pointwise budget on
+the full grid from the comparison on usable rows and
+nonnegativity of the fee on every row.
 
 For the six kinds used by the current classifier, the source
 provides a route to that exclusion. At one step all witnesses
