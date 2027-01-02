@@ -9,10 +9,11 @@ set_option maxHeartbeats 6400000
 set_option maxRecDepth 26000
 set_option exponentiation.threshold 65536
 
-private def sieveQ_9 : List (List (List ℕ)) := sieveCache 9
+private noncomputable def sieveQ_9 : List (List (List ℕ)) := sieveCacheFast 9
+private def coverQ_9 : List ℕ := coverCache 9
 
 private theorem pair_cached_0_9 :
-    0x78dcdde414e57ca79b1dde88b1c93a7e213ffc3bdd10f7e823013ba2a5afd9673a89f3c26a9 * pairYList (fastJointKernelCached sieveQ_9) 0 9 ≤
+    0x78dcdde414e57ca79b1dde88b1c93a7e213ffc3bdd10f7e823013ba2a5afd9673a89f3c26a9 * pairYList (fastJointKernelCached sieveQ_9 coverQ_9) 0 9 ≤
     cs75 0 9 * (0x1247e8fbf900000000000000000000000000000 * ((16 * 2 ^ (0 : Fin 3).val) ^ 9 * 2 ^ 200)) := by
   decide +kernel
 
@@ -31,7 +32,7 @@ theorem pair_0_9 :
     (by decide) weight_0_9 pair_nat_0_9
 
 private theorem pair_cached_1_9 :
-    0xa33f4721890e4de6c923af304aee74fe5f64c449a8969b17cf53694cceb08a3af40054cd77 * pairYList (fastJointKernelCached sieveQ_9) 1 9 ≤
+    0xa33f4721890e4de6c923af304aee74fe5f64c449a8969b17cf53694cceb08a3af40054cd77 * pairYList (fastJointKernelCached sieveQ_9 coverQ_9) 1 9 ≤
     cs75 1 9 * (0x491fa3efe40000000000000000000000000000 * ((16 * 2 ^ (1 : Fin 3).val) ^ 9 * 2 ^ 200)) := by
   decide +kernel
 
@@ -50,7 +51,7 @@ theorem pair_1_9 :
     (by decide) weight_1_9 pair_nat_1_9
 
 private theorem pair_cached_2_9 :
-    0x1383f25ed4d14389c36a90d7d01ba1f589d07a8d096db97c1a0f2953757173be6537c1d08d * pairYList (fastJointKernelCached sieveQ_9) 2 9 ≤
+    0x1383f25ed4d14389c36a90d7d01ba1f589d07a8d096db97c1a0f2953757173be6537c1d08d * pairYList (fastJointKernelCached sieveQ_9 coverQ_9) 2 9 ≤
     cs75 2 9 * (0x1247e8fbf900000000000000000000000000000 * ((16 * 2 ^ (2 : Fin 3).val) ^ 9 * 2 ^ 200)) := by
   decide +kernel
 
