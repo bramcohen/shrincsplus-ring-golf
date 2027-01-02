@@ -33,6 +33,21 @@ theorem DecodedKernel.projected_count (dk : DecodedKernel ker)
     Finset.mul_sum]
   simp only [dk.count]
 
+theorem DecodedKernel.event_count (dk : DecodedKernel ker)
+    (b : B) (h : Tables D) (event : X → Prop) :
+    (Fintype.card {s : Fin dk.N // event (dk.dec b h s)} : ℚ) =
+      (dk.N : ℚ) * ∑ x : {x : X // event x.val}, ker b h x.val := by
+  let test := fun x => decide (event x)
+  let slots :
+      {s : Fin dk.N // event (dk.dec b h s)} ≃
+        {s : Fin dk.N // test (dk.dec b h s) = true} :=
+    (Equiv.refl (Fin dk.N)).subtypeEquiv fun _ => by simp [test]
+  let outputs : {x : X // test x = true} ≃ {x : X // event x.val} :=
+    (Equiv.refl X).subtypeEquiv fun _ => by simp [test]
+  rw [Fintype.card_congr slots, dk.projected_count b h test true]
+  congr 1
+  exact Fintype.sum_equiv outputs _ _ fun _ => rfl
+
 /-- Uniform seed fibers and a permutation for each seed preserve the table count. -/
 theorem DecodedKernel.shifted_table_count [Nonempty S] (dk : DecodedKernel ker)
     (b : B) (seed : X → S) (shift : S → Equiv.Perm (Tables D))
@@ -366,6 +381,7 @@ theorem same_prefixed_of_same (Q : ℕ) (F : J → Failures)
 
 end RowFactors
 
+#print axioms DecodedKernel.event_count
 #print axioms DecodedKernel.projected_count
 #print axioms DecodedKernel.shifted_table_count
 #print axioms old_base_factor
