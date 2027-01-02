@@ -10,7 +10,7 @@ set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
 def source := memo (fastFinish 16)
 def raw := trimStage Profile17B9.data 16 8 10 source
-def mask : Nat := eval% MaskColumns.decMask "'7)''$'$P8$7O$*$$($#))*#)**##''$'$$($Q#O#7$$($(#S#$R(#;&7'&&%%$O%&%P(%7$%h(#''$#$Oh%:((P$(%((hO(8iP#(j(n''$*$$($Q8P$$(#((#7**#;$$($((R##(#8((O:V>))*#)**R9O**##*#A*7#*Sh:*#M#&&%8/$(%:((#O((/(iP#$T%/T#(j/(m(U>''$*$$((Q8(##$$(#(#A$$(7Q((#;VG%%/%/(#hO((P7((#;V/UoMk(#$hR8r>(nMA/%O(R("
+def mask : Nat := eval% MaskColumns.decMask "'8)''$'$P9$8O$*$$($#))*#)**##''$'$$($Q#O#8$$($(#S#$R(#<&8'&&%%$O%&%P(%8$%g(#''$#$Og%;((P$(%((gO(9hP#(i(m''$*$$($Q9P$$(#((#8**#<$$($((R##(#9((O;V?))*#)**R:O**##*#B*8#*Sg;*#M8&&%90$(%;((#O((0(hP#$T%0T#(i0(l(U?''$*$$((Q9(##$$(#(#B$$(8Q((#<VH%%0%0(#gO((P8((#<V0UnMk(#$gR9q?(mMC0%O(R("
 def offers : Columns := MaskColumns.offers mask raw
 def enormous := MaskColumns.enormous raw 16
 def result := layer 16 raw offers enormous

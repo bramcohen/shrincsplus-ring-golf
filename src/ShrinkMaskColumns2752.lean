@@ -36,13 +36,13 @@ private def maskVals : Array Nat := #[0, 6, 7, 15, 14, 2, 12, 4, 30, 31, 28, 3, 
 def decMask (s : String) : Nat :=
   let arr := s.toList.foldl (fun (a : Array Nat) ch =>
     let v := ch.toNat
-    let d := if v < 44 then v - 35 else if v < 92 then v - 36 else v - 37
+    let d := if v < 44 then v - 35 else if v < 92 then v - 37 else v - 38
     if d < 18 then a.push (maskVals.getD d 0)
     else
       let (dist, len) :=
-        if d < 42 then (1, d - 17)
-        else if d < 66 then (9, d - 41)
-        else (81, d - 65)
+        if d < 41 then (1, d - 17)
+        else if d < 64 then (9, d - 40)
+        else (81, d - 63)
       (List.range len).foldl (fun acc _ => acc.push (acc.getD (acc.size - dist) 0)) a) #[]
   arr.foldr (fun c acc => (acc <<< 6) + c) 0
 

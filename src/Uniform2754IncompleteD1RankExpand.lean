@@ -45,7 +45,7 @@ theorem runCostEq {n x k y : ℕ} (ok : expand 9 n x = (k,y)) (lo : 0 < k)
 def decZ6 (s : String) : ℕ :=
   (s.toList.foldl (fun (p : ℕ × ℕ) ch =>
     let v := ch.toNat
-    let d := if v < 44 then v - 35 else if v < 92 then v - 36 else v - 37
+    let d := if v < 44 then v - 35 else if v < 92 then v - 37 else v - 38
     if d < 64 then (p.1 + (d <<< p.2), p.2 + 6)
     else (p.1, p.2 + 6 * (d - 62))) (0, 0)).1
 

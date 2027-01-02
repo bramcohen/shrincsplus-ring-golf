@@ -11,7 +11,7 @@ set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
 def source := WidthRun21B5.result
 def raw := trimStage Profile28B7.data 21 8 4 source
-def mask : Nat := eval% MaskColumns.decMask "00+.0+7'P:'++')+'8.3.#.)8+:'7O')+'S9$$R$Q'$$O$##22-+-7&&P8&7--&'-&7%++'*+''$$--&&-&7%P'P%$-&9%h--&%&%P&&%Oh(#++')+'8P'U)''$7..)#)*)*#++'9$$P*'$8''$$P(#T#R$#833.1.)83..)R..)#P**14##1#8..)).))**P#)**##.)**R)O#)#T*j--&&-&8Z7%7P$&%&$$P8%7P%&%%$$&&%9(#P$&$R$$%((h00')+'8P'P$'++'*'$8))*#)#*##++'7$'$$''$#O$##P$U#$#(P$(P8--&8%7V&&%9((P(&$S9R(%(i%%(%O#7&&(#%j%%##(m$-&&$$j-%P&-%(&$$h''$#$#(##--h&$k$#%#(hP(R%%##$#8%$p%&%j&Q%((&&$h((##O(#%jOi(R(i8&%##(QjR$("
+def mask : Nat := eval% MaskColumns.decMask "11+/1+8'P;'++')+'9/4/#/)9+;'8O')+'S:$$R$Q'$$O$##33.+.8&&P9&8..&'.&8%++'*+''$$..&&.&8%P'P%$.&:%g..&%&%P&&%Og(#++')+'9P'U)''$8//)#)*)*#++':$$P*'$9''$$P(#T#R$#944/2/)94//)R//)#P**25##2#9//))/))**P#)**##/)**R)O#)#T*i..&&.&9Z8%8P$&%&$$P9%8P%&%%$$&&%:(#P$&$R$$%((g11')+'9P'P$'++'*'$9))*#)#*##++'8$'$$''$#O$##P$U#$#(P$(P9..&9%8V&&%:((P(&$S:R(%(h%%(%O#8&&(#%i%%##(l$.&&$$i.%P&.%(&$$g''$#$#(##..g&$j$#%#(gP(R%%##$#9%$o%&%i&Q%((&&$g((##O(#%iOh(R(h9&%##(QiR$("
 def offers : Columns := MaskColumns.offers mask raw
 def enormous := MaskColumns.enormous raw 21
 def result := layer 21 raw offers enormous
