@@ -113,6 +113,57 @@ theorem installed_salt_mean (sk : SecretKey) (cover : ∀ m, saltQuery sk m ∈ 
   rw [prodMean]
   simp only [ignoreMean]
 
+def swapWords (e : Message ↪ ↥D) : Equiv.Perm (Tables D × (Message → BitVec 256)) :=
+  (show Function.Involutive (fun p : Tables D × (Message → BitVec 256) =>
+    (replaceAt e p.1 p.2, p.1 ∘ e)) from by
+    intro p
+    apply Prod.ext
+    · funext d
+      by_cases hit : ∃ m, e m = d
+      · obtain ⟨m, rfl⟩ := hit
+        exact at_entry e _ _ m
+      · simp only [replaceAt, dif_neg hit]
+    · funext m
+      exact at_entry e p.1 p.2 m).toPerm
+
+theorem replace_install (sk : SecretKey) (cover : ∀ m, saltQuery sk m ∈ D)
+    (sites : ∀ p, request (installationSeed sk) p ∈ D) (raw : RawTable)
+    (h : Tables D) (w : Message → BitVec 256) :
+    install (installationSeed sk) D sites raw (replaceAt (saltSites sk cover) h w) =
+      replaceAt (saltSites sk cover) (install (installationSeed sk) D sites raw h) w := by
+  let e := saltSites sk cover
+  let y := install (installationSeed sk) D sites raw h
+  have noSalt (p : Alias29.U2754.Images.Address) :
+      ¬ ∃ m, e m = select (installationSeed sk) D sites p :=
+    fun ⟨m, eq⟩ => salt_ne_request sk m p (congrArg Subtype.val eq)
+  apply (recover_install D (installationSeed sk) sites (replaceAt e y w) raw _).mpr
+  constructor
+  · symm
+    calc
+      gather (replaceAt e y w ∘ select (installationSeed sk) D sites) =
+          gather (y ∘ select (installationSeed sk) D sites) := by
+        apply congrArg gather
+        exact funext fun p => dif_neg (noSalt p)
+      _ = raw := read_installed (installationSeed sk) D sites raw h
+  · intro d off
+    by_cases hit : ∃ m, e m = d
+    · obtain ⟨m, rfl⟩ := hit
+      exact (at_entry e h w m).trans (at_entry e y w m).symm
+    · simp only [replaceAt, dif_neg hit]
+      exact (untouched _ _ _ raw h d (fun p eq => off ⟨p, eq⟩)).symm
+
+theorem installed_words_mean (sk : SecretKey) (cover : ∀ m, saltQuery sk m ∈ D)
+    (sites : ∀ p, request (installationSeed sk) p ∈ D) (raw : RawTable) (G : Tables D → ℚ) :
+    (𝔼 p : Tables D × (Message → BitVec 256),
+      G (replaceAt (saltSites sk cover) (install (installationSeed sk) D sites raw p.1) p.2)) =
+      𝔼 h : Tables D, G (install (installationSeed sk) D sites raw h) := by
+  refine (Fintype.expect_equiv (swapWords (saltSites sk cover)) _
+    (fun p => G (install (installationSeed sk) D sites raw p.1))
+    (fun p => congrArg G (replace_install sk cover sites raw p.1 p.2).symm)).trans ?_
+  rw [prodMean]
+  simp only [ignoreMean]
+
+#print axioms installed_words_mean
 #print axioms swapStarts
 #print axioms installed_salt_mean
 

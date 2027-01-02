@@ -10,7 +10,7 @@ open Alias29.U2752 (legacy2752 SignerLog)
 open Alias29.U2754.Images (RawTable Address install request)
 open Uniform2752.Reuse.Mask (runDomain2752)
 open Uniform2752.Reader.QuarterShift (phiShiftEquiv)
-open Uniform2752.Reader.PM (quarter_book)
+open Uniform2752.Reader.PM (quarter_book replaceAt)
 open Uniform2752.Reader.ConcreteKernel (Marginal)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (decoded flat)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed (saltQuery starts)
@@ -54,19 +54,26 @@ theorem actual_starts_mean (G : Starts → ℚ) :
 variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
+theorem decoded_seed_word_mean (raw : RawTable) (h : Tables (domain a Q))
+    (G : SeedWords → SaltWords → ℚ) :
+    (𝔼 i : Fin (decoded a Q input).N, let x := (decoded a Q input).dec raw h i
+      G x.1 x.2.1) =
+      𝔼 seed : SeedWords, 𝔼 w : SaltWords, G seed w := by
+  let dk := decoded a Q input
+  let e := Marginal.slots dk (flat a Q input) raw h
+  letI : Nonempty (Fin (dk.N / (Fintype.card SeedWords * Fintype.card SaltWords))) :=
+    ⟨(e ⟨0, dk.hN⟩).2⟩
+  refine (Fintype.expect_equiv e _ (fun c => G c.1.1 c.1.2) (fun _ => rfl)).trans ?_
+  rw [prodMean]
+  simp only [ignoreMean]
+  exact prodMean (fun p : SeedWords × SaltWords => G p.1 p.2)
+
 theorem decoded_seed_start_mean (raw : RawTable) (h : Tables (domain a Q))
     (G : SeedWords → Starts → ℚ) :
     (𝔼 i : Fin (decoded a Q input).N, let x := (decoded a Q input).dec raw h i
       G x.1 (starts x.2.1)) =
       𝔼 seed : SeedWords, 𝔼 s : Starts, G seed s := by
-  let dk := decoded a Q input
-  let e := Marginal.slots dk (flat a Q input) raw h
-  letI : Nonempty (Fin (dk.N / (Fintype.card SeedWords * Fintype.card SaltWords))) :=
-    ⟨(e ⟨0, dk.hN⟩).2⟩
-  refine (Fintype.expect_equiv e _ (fun c => G c.1.1 (starts c.1.2)) (fun _ => rfl)).trans ?_
-  rw [prodMean]
-  simp only [ignoreMean]
-  rw [prodMean]
+  refine (decoded_seed_word_mean a Q input raw h (fun s w => G s (starts w))).trans ?_
   apply congrArg (fun H : SeedWords → ℚ => univ.expect H)
   funext s
   exact actual_starts_mean (G s)
@@ -115,6 +122,46 @@ theorem decoded_column_mean (raw : RawTable) (G : Tables (domain a Q) → ℚ) :
         G (R (install (installationSeed sk) (domain a Q) sites raw p.1) p.2))]
       exact InstalledSaltMarginal.installed_salt_mean sk saltCover sites raw G
 
+def finishFullColumn (raw : RawTable) (h : Tables (domain a Q))
+    (seed : SeedWords) (w : SaltWords) : Tables (domain a Q) :=
+  replaceAt (InstalledSaltMarginal.saltSites sk saltCover)
+    (phiShiftEquiv (domain a Q) (quarter_book (bank a Q)) seed
+      (InstalledChainMarginal.place (domain a Q) sk adv hd outside
+        (install (installationSeed sk) (domain a Q) sites raw h))) w
+
+theorem decoded_full_column_mean (raw : RawTable) (G : Tables (domain a Q) → ℚ) :
+    (𝔼 h : Tables (domain a Q), 𝔼 i : Fin (decoded a Q input).N,
+      let x := (decoded a Q input).dec raw h i
+      G (finishFullColumn a Q sk adv hd outside sites saltCover raw h x.1 x.2.1)) =
+      𝔼 h : Tables (domain a Q), G (install (installationSeed sk) (domain a Q) sites raw h) := by
+  let R := replaceAt (A := BitVec 256) (InstalledSaltMarginal.saltSites sk saltCover)
+  let test (h : Tables (domain a Q)) := 𝔼 w : SaltWords, G (R h w)
+  calc
+    _ = 𝔼 h : Tables (domain a Q), 𝔼 seed : SeedWords,
+        𝔼 w : SaltWords, G (finishFullColumn a Q sk adv hd outside sites saltCover raw h seed w) := by
+      apply congrArg (fun H : Tables (domain a Q) → ℚ => univ.expect H)
+      funext h
+      exact decoded_seed_word_mean a Q input raw h
+        (fun seed w => G (finishFullColumn a Q sk adv hd outside sites saltCover raw h seed w))
+    _ = 𝔼 seed : SeedWords, 𝔼 h : Tables (domain a Q),
+        𝔼 w : SaltWords, G (finishFullColumn a Q sk adv hd outside sites saltCover raw h seed w) := by
+      rw [expect_comm]
+    _ = 𝔼 seed : SeedWords, 𝔼 h : Tables (domain a Q),
+        test (install (installationSeed sk) (domain a Q) sites raw h) := by
+      apply congrArg (fun H : SeedWords → ℚ => univ.expect H)
+      funext seed
+      exact InstalledChainMarginal.installed_chain_quarter_mean (domain a Q) sk adv hd outside sites
+        (quarter_book (bank a Q)) seed raw test
+    _ = 𝔼 h : Tables (domain a Q), test (install (installationSeed sk) (domain a Q) sites raw h) :=
+      ignoreMean _
+    _ = _ := by
+      change (𝔼 h : Tables (domain a Q), 𝔼 w : SaltWords,
+        G (R (install (installationSeed sk) (domain a Q) sites raw h) w)) = _
+      rw [← prodMean (fun p : Tables (domain a Q) × SaltWords =>
+        G (R (install (installationSeed sk) (domain a Q) sites raw p.1) p.2))]
+      exact InstalledSaltMarginal.installed_words_mean sk saltCover sites raw G
+
+#print axioms decoded_full_column_mean
 #print axioms actual_starts_mean
 #print axioms decoded_seed_start_mean
 #print axioms decoded_column_mean
