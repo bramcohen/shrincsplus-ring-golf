@@ -36811,6 +36811,7 @@ globs = [
   "SignLogCapMomentCatalogueRecordBudget2752",
   "SignLogCapMomentHTFrameBudgetLayout2752",
   "SignLogCapMomentResidueCutoffSupply2752",
+  "SignLogCapMomentCatalogueCompletion2752",
   "SignLogCapMomentInstalledHTHardBudget2752",
   "SignLogCapMomentSharedBuilderCyl2752",
   "SignLogCapMomentBuilderQueryCut2752",
