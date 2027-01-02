@@ -323,13 +323,13 @@ verdict = ""
 
 [[leaf]]
 id = "CERT.2.1"
-module = "Top2752KeygenTie"
+module = "Top2752KeygenTieBudget"
 theorem = "keygen_tie_and_budget"
 statement = "∃ b, b.bound < CYCLE_LIMIT ∧ (∀ sk, ∃ T : KeygenTie.Tie sk, KeygenTie.budgetOf T = b ∧ T.mL + (T.mP + (T.mK + T.mR)) ≤ 130 * (T.BL + T.BP + T.BR) + (T.XL + T.XP + T.XR + T.XK))"
 premises = []
-owner = "astra-w20"
+owner = "astra-w22"
 est_days = 1.0
-sha = ""
+sha = "9dae67435a"
 job = ""
 auditor = ""
 verdict = ""

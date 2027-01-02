@@ -12,8 +12,8 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | **Checked** | **0** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
 | Audited (awaiting VM build) | 75 | Written + audited `SOUND`, VM job not yet recorded |
-| Written (awaiting VM + audit) | 30 | Written at a recorded `sha`, neither VM-built nor audited |
-| Unwritten | 31 | Not yet written (or only a premise pass-through) |
+| Written (awaiting VM + audit) | 31 | Written at a recorded `sha`, neither VM-built nor audited |
+| Unwritten | 30 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **136** | Organized under 36 grouping nodes rooted at `CERT` |
 
 ## Gates
@@ -55,7 +55,7 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 - [ ] **`CERT`** *(group: ShrincsGolf.Certificate Alias29.U2752.images2752 (8 fields + assembly) — 0/136 leaves)*
   - [ ] **`CERT.1`** [xW  B xA] `Images2752.images2752_admission` (owner: `main`)
   - [ ] **`CERT.2`** *(group: Certificate.completeness (SignLogCompleteRows2752) — 0/8 leaves)*
-    - [ ] **`CERT.2.1`** [ W  B  A] `Top2752KeygenTie.keygen_tie_and_budget` (owner: `astra-w20`)
+    - [ ] **`CERT.2.1`** [xW  B  A] `Top2752KeygenTieBudget.keygen_tie_and_budget` (owner: `astra-w22`)
     - [ ] **`CERT.2.2`** [ W  B  A] `Uniform2752KeyFailure.keygen_empty_root_witness` (owner: *unowned*)
     - [ ] **`CERT.2.3`** *(group: Issued signing and verification agreement (SignLogComplete2752) — 0/3 leaves)*
       - [ ] **`CERT.2.3.1`** [ W  B  A] `SignLogComplete2752.issued_wire_and_accepts` (owner: *unowned*)
@@ -234,7 +234,7 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | `CERT.4` | `[xW  B  A]` | 0.25 | `VerifierLimits2752.limits_proved` | — | `main` | `392d492523` | — | — | `Alias29.U2752.images2752.VerificationCycles 502029 (via VerifierLimits2752.limits_proved, unconditional for any kg sg)` |
 | `CERT.5` | `[xW  B  A]` | 0.25 | `VerifierLimits2752.limits_proved` | — | `main` | `392d492523` | — | — | `502029 <= Alias29.U2752.images2752.sizes.signature * ShrincsGolf.VERIFICATION_CYCLES_PER_BYTE (via VerifierLimits2752.limits_proved)` |
 | `CERT.6` | `[xW  B  A]` | 0.25 | `VerifierLimits2752.limits_proved` | — | `main` | `392d492523` | — | — | `Alias29.U2752.images2752.VerificationCompressionLimit (via VerifierLimits2752.limits_proved)` |
-| `CERT.2.1` | `[ W  B  A]` | 1.00 | `Top2752KeygenTie.keygen_tie_and_budget` | — | `astra-w20` | — | — | — | `∃ b, b.bound < CYCLE_LIMIT ∧ (∀ sk, ∃ T : KeygenTie.Tie sk, KeygenTie.budgetOf T = b ∧ T.mL + (T.mP + (T.mK + T.mR)) ≤ 130 * (T.BL + T.BP + T.BR) + (T.XL + T.XP + T.XR + T.XK))` |
+| `CERT.2.1` | `[xW  B  A]` | 1.00 | `Top2752KeygenTieBudget.keygen_tie_and_budget` | — | `astra-w22` | `9dae67435a` | — | — | `∃ b, b.bound < CYCLE_LIMIT ∧ (∀ sk, ∃ T : KeygenTie.Tie sk, KeygenTie.budgetOf T = b ∧ T.mL + (T.mP + (T.mK + T.mR)) ≤ 130 * (T.BL + T.BP + T.BR) + (T.XL + T.XP + T.XR + T.XK))` |
 | `CERT.2.2` | `[ W  B  A]` | 1.00 | `Uniform2752KeyFailure.keygen_empty_root_witness` | `CERT.2.1` | — | — | — | — | `∀ sk, ∃ (D : Finset Query) (x : ∀ j : Site, Draw (D → BitVec 256) j), footprint (liftM (KeygenTie.plan.lost sk)) ⊆ D ∧ (∀ g, evalWithAnswerFn (extend D ∅ g) (KeygenTie.plan.tree sk) = none → EmptyRoot x g)` |
 | `CERT.2.3.1` | `[ W  B  A]` | 0.50 | `SignLogComplete2752.issued_wire_and_accepts` | — | — | — | — | — | `Concrete Issued.Wire images2752.sizes.signature Salt Body, query : Message → Salt → Query, and accepts predicate` |
 | `CERT.2.3.2` | `[ W  B  A]` | 1.00 | `SignLogComplete2752.issued_signing_sound` | `CERT.2.3.1` | — | — | — | — | `∀ h sk m pk, (evalWithAnswerFn h (images2752.run .keygen sk)).output = some pk → Issued.Signing images2752 wire h sk m (query m) (accepts h m pk) fuel slots` |
