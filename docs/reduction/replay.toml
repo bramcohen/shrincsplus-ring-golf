@@ -2915,3 +2915,22 @@ needs = ["git"]
 commits = ["e14a14b9617168f9055f850be9b8a6d0be7b5c2f"]
 line_count = 3
 sha256 = "071a8444ca95698c31c78d4e19338464c19948f3d0ac396796e79793b9e7558a"
+
+[size_shake_audit_2752]
+note = "SizeShakeAudit2752.md"
+missing = "Needs the external cert-asm source checkout and its unpacked R4 staging directory. Commands in the note."
+
+[size_entry_edges_2752]
+note = "SizeEntryEdges2752.md"
+needs = ["git"]
+commits = ["d0ca06802b07280b18ce766a646182f8749ce02b", "d18d47357077370a020087c78821087c92325d07"]
+line_count = 17
+sha256 = "002b50fc0c723a6f2ba6209344fae86bca7e3756ef404e2c529ab31c13f82f32"
+
+[size_minification_2752]
+note = "SizeShakeAudit2752.md"
+missing = "Needs the external RT-01 R4 staging directory and packer checkout. Commands in the note."
+
+[size_dedup_2752]
+note = "SizeShakeAudit2752.md"
+missing = "Needs the unpacked external RT-06 R4 staging directory. Commands in the note."
