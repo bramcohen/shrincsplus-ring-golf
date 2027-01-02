@@ -121,6 +121,29 @@ No hypothesis says that all lists fill or that the search succeeds.
    code in this same episode. A global cap assigned as padding would
    not have this property.
 
+[PairStore](../../src/SignLogPairStore2752.lean) checks the machine
+part of item 2 at all three owner sites and the three lower sites of the
+capped signer. A matched root jumps to offer in one instruction. With
+the pair and table invariants, a nonroot executes 13 preparation steps,
+one HASH and 29 steps to parse the answer, store the pair and call the
+helper at `0x3c54`. This costs 60 ordinary cycles and one block. The
+helper receives both child links in the saved record, the full packet,
+the answer, the saved tree word and the label in x16. Offset 42 in the
+matched block now calls the helper with x1 pointing at offset 43.
+
+* Below depth one, the helper loads START and returns to the first twin
+  test at offset 43 in four more steps, for 64 ordinary cycles in total.
+  Memory is unchanged. The returned state agrees with the cursor view
+  except for x1 (the return address) and x9 (the parent).
+* At depth one, the helper bypasses that test. Given the bucket chain
+  at helper entry, it takes at most 2567 more ordinary cycles. Acceptance
+  writes the link and resumes at offset 54, with at most
+  `10 * chain length + 10` extra cycles. A duplicate or a full chain
+  leaves memory unchanged and takes the miss path at offset 199.
+
+Identifying the packet with the abstract child function, supplying the
+bucket chain and following the deeper twin scan remain separate.
+
 Here is the extraction from these local facts. In phase zero a root
 match goes to offer, including when a twin has been marked. In the
 callback version the twin check on acceptance leads to miss, never
