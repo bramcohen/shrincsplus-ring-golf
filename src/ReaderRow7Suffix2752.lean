@@ -190,6 +190,29 @@ theorem row7_proposed_fee_eq {sz : Sizes}
               rw [hbid]
               simp [Bid.rate, row7_fee_eq_floorQ]
 
+theorem row7_proposed_row_eq {sz : Sizes}
+    (desk : Desk sz) (L : List (Entry sz) → Query → Finset Answer)
+    (hbid : ∀ es r, desk.bid es r = ⟨7, true, fun w => w ∈ L es r⟩)
+    (s : Snapshot (enlarged sz) Empty) :
+    (proposed padding (seedBid desk.quote) s).row =
+      if isRow7FreeSnap s then 7 else if isRow7FeeSnap s then 6 else if s.isSome then 0 else 11 := by
+  rcases s with _ | ⟨⟨t, es⟩, rel⟩
+  · simp [isRow7FreeSnap, isRow7FeeSnap, proposed, silentBid]
+  cases t with
+  | done | sign => simp [isRow7FreeSnap, isRow7FeeSnap, proposed, silentBid]
+  | ask r k =>
+    by_cases fr : (frame r).isSome = true
+    · simp [isRow7FreeSnap, isRow7FeeSnap, proposed, silentBid, fr]
+    have plain : (frame r).isSome = false := Bool.eq_false_iff.mpr fr
+    by_cases pad : r = padding
+    · simp [isRow7FreeSnap, isRow7FeeSnap, proposed, silentBid, fr, plain, pad]
+    by_cases cachedAsk : (cached r es).isSome = true
+    · simp [isRow7FreeSnap, isRow7FeeSnap, proposed, silentBid, fr, plain, pad, cachedAsk]
+    have fresh : (cached r es).isSome = false := Bool.eq_false_iff.mpr cachedAsk
+    by_cases form : Form r <;>
+      simp [isRow7FreeSnap, isRow7FeeSnap, proposed, silentBid, fr, plain, pad, cachedAsk, fresh,
+        form, seedBid, Desk.quote, hbid]
+
 theorem row7_proposed_free_eq {sz : Sizes}
     (desk : Desk sz) (L : List (Entry sz) → Query → Finset Answer)
     (hbid : ∀ es r, desk.bid es r = ⟨7, true, fun w => w ∈ L es r⟩)
@@ -531,6 +554,7 @@ def remainingReaderHypotheses_of_row7_winner
 #print axioms rowFee_r6Row_le_card_floorQ
 #print axioms row7_proposed_ticks_le_one
 #print axioms row7_proposed_fee_eq
+#print axioms row7_proposed_row_eq
 #print axioms row7_proposed_free_eq
 #print axioms row7_covers
 #print axioms usable_tag_of_fresh_some

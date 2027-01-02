@@ -50,7 +50,8 @@ open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab openi
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (Suffix)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
   (ReaderLeaf row7FeeSet r6ActiveSet row7FeeSet_card_of_matched rowFee_opportunity_le_matched
-    row7FreeSet snapVisibleKey row7Mark_of_matched_ask row7Views_of_matched_ask row7_proposed_fee_eq)
+    row7FreeSet snapVisibleKey row7Mark_of_matched_ask row7Views_of_matched_ask matched_walkView
+    row7_proposed_fee_eq row7_proposed_row_eq)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open _root_.Alias29.U2754.Images (Bank request installationSeed)
@@ -124,7 +125,10 @@ theorem installed_grid_proposal_at_ask (hQ : 6 ≤ Q)
     Ask (gridServiceP GD.Δ B.suffix g.carrier) (B.tree g.carrier) (B.labels g.carrier) j.val r es →
     snapVisibleKey (leaf.physical.walkViews pg a x.game y j) = (c.entries es, r) ∧
       (leaf.physical.offerAt pg a x.game y (seedBid leaf.desk.quote) j).rate.fee =
-        if frame r = none ∧ (r = padding ∨ cached r es = none) then floorQ else 0 := by
+        (if frame r = none ∧ (r = padding ∨ cached r es = none) then floorQ else 0) ∧
+      (leaf.physical.offerAt pg a x.game y (seedBid leaf.desk.quote) j).row =
+        if frame r ≠ none then 0 else if r = padding then 6 else
+          if cached r es ≠ none then 0 else if Form r then 6 else 7 := by
   intro x c y B GD pg tree matchDesk ask
   have len : Q - 6 = (Q - 2) - 4 := by omega
   let c' : Copy size T.B ((Q - 2) - 4) := len ▸ c
@@ -134,12 +138,18 @@ theorem installed_grid_proposal_at_ask (hQ : 6 ≤ Q)
     (gridPaidCopy_run_installed d hb sites tagRow obsHead game g back j.val)
   obtain ⟨k, rel, runs⟩ := ask
   have ask' : Ask c'.source c'.tree Desk.labels j.val r es := ⟨k, rel, path.trans runs⟩
-  obtain ⟨fee, _, key⟩ :=
+  obtain ⟨fee, free, key⟩ :=
     row7Views_of_matched_ask a leaf x.game y c' matched tree' tape digest lookup j ask'
   have entries : c'.entries es = c.entries es := c.cast_length_entries len es
-  refine ⟨by simpa only [entries] using key, ?_⟩
-  unfold PhysicalTag.offerAt
-  rw [row7_proposed_fee_eq leaf.desk targets bid, fee]
+  refine ⟨by simpa only [entries] using key, ?_, ?_⟩
+  · unfold PhysicalTag.offerAt
+    rw [row7_proposed_fee_eq leaf.desk targets bid, fee]
+  · have observed : (leaf.physical.walkViews pg a x.game y j).isSome = true := by
+      rw [matched_walkView a leaf x.game y c' matched tree' tape digest lookup j, path.trans runs] <;> rfl
+    unfold PhysicalTag.offerAt
+    rw [row7_proposed_row_eq leaf.desk targets bid, free, fee, observed]
+    by_cases plain : frame r = none <;> by_cases pad : r = padding <;>
+      by_cases fresh : cached r es = none <;> by_cases form : Form r <;> simp [plain, pad, fresh, form]
 
 theorem installed_grid_fee_count (hQ : 6 ≤ Q)
     (tagRow : Rows T a D R → Option T.B)
