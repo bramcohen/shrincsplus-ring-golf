@@ -392,6 +392,14 @@ the downstream construction has a canonical `S.rows`,
 desk family, direct data, owner inputs, menu, point owner,
 and signer completeness as arguments.
 
+Use the leaf map `tagLeaf (seededRecord a Q input) desks`
+to construct `TagLeafProjection`. The leaf already replaces
+the desk's selector with the selector from its tag record.
+Taking the carry, coins, key, and adjusted desk from that
+leaf gives exactly `seededPanels` after applying `panels`.
+Thus the seed count and the concrete certificate constructor
+can use the same physical panels.
+
 `Uniform2752NonceInstalledPopulation2752` at `bb96733c3`
 supplies `grid_population_residuals` on the rows of
 `inverseOrdered a Q input d f policy`, with a `PoolReadout`
@@ -489,6 +497,15 @@ table, and `directFixed` for the compiled direct rows. This
 identifies the word at the requested address. The verifier
 proof still has to identify the addresses used by its
 specific terminal witness.
+
+W23's `LinkReadout.pool_bound` at `219000190` gives an
+alternative bound on the actual last-table tuple through
+`S.readout`. Its supplier must show that the chosen verifier
+event implies `Profile.event = 1` on that tuple. The
+`TableScan` construction at `35ac9eea9` suppresses repeated
+requests while preserving first occurrences. For a link
+exception the ordering comparison must use those first
+occurrences. Later repeats do not supply that comparison.
 
 ### What can be transported by a population mean
 
