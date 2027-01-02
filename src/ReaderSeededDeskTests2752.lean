@@ -1,0 +1,106 @@
+import ReaderSeededDigest2752
+import Uniform2752NonceDeskForced
+import Uniform2752NonceVisibleBackground
+
+/-! The installed signing, padding and frame comparisons for the common desk. -/
+namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
+
+open ShrincsGolf
+open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
+open _root_.Alias29.U2754.Images (Bank)
+open Short2755.Primary.RootGame.Alias29.External (config)
+open Short2755.Primary.RootGame.Alias29.External.Projection (frame frame_eq msg opening)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+open Uniform2754.Compiler.Tape
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
+  (bank domain)
+open ReaderService ReaderService.VisibleDesk
+open Channel Channel.Live
+open scoped Classical
+
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 4200000
+set_option maxRecDepth 26000
+set_option synthInstance.maxHeartbeats 220000
+attribute [local irreducible] Bank.book
+
+variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+    (b₀ : (seededTags a Q input).B)
+    (desks : (seededTags a Q input).B → Desk images2752.sizes)
+    (d : DirectData (SeededMember a Q input)) (f : OwnerInputs (SeededMember a Q input))
+    (menu : Menu Supplier.Var)
+
+local notation "base" => seededPinnedData a Q input desks b₀ d menu
+local notation "tags" => seededPaidTag a Q input
+local notation "mask" => seededPaidMask a Q input
+local notation "data" => sharedData input base (pinnedReads f) (bank a Q) Q tags mask
+local notation "family" => seededCopies a Q input b₀ desks
+local notation "copies" => fun i => paidCopy data (bank a Q) Q (family i)
+local notation "select" => fun b => (seededRecord a Q input b).selector
+
+theorem seeded_shared_payload (i : SeededMember a Q input × Tp (Q - 6))
+    (es : History images2752.sizes) (m : Message) :
+    letI := seededMemberTab a Q input
+    let c := copies i
+    c.payload es m = (c.lookup m).bind
+      (fun k => (sharedCatalog input base (pinnedReads f) (bank a Q) Q tags c.tag k).bind
+        (fun row => row.pack k)) := by
+  intro inst c
+  letI := seededMemberTab a Q input
+  let r := directRows data (bank a Q) i.1
+  have payload := ordinaryReply data (bank a Q) Q (family i) es m
+  have lookup := congrFun (seeded_shared_lookup a Q input b₀ desks d f menu i.1 i.2) m
+  change c.payload es m =
+    (opening (config r.signing.game) (starts r.signing.salt) (r.signing.digest r.menu (ordinaryHash i.1)) m).bind
+      (fun k => (sharedCatalog input base (pinnedReads f) (bank a Q) Q tags (tags i.1) k).bind
+        (fun row => row.pack k)) at payload
+  have label : c.tag = tags i.1 := seeded_copy_selected_tag a Q input b₀ desks i.1 i.2
+  rw [lookup, ← label] at payload
+  exact payload
+
+theorem seeded_shared_signs :
+    letI := seededMemberTab a Q input
+    ∀ b E m l, UniqueAt (SignAt copies b E m l) := by
+  intro inst b E m l
+  letI := seededMemberTab a Q input
+  apply (unique_iff _ none).mpr
+  refine ⟨l.bind (fun k => (sharedCatalog input base (pinnedReads f) (bank a Q) Q tags b k).bind
+    (fun row => row.pack k)),?_⟩
+  rintro y ⟨i,es,_,tag,_,lookup,rfl⟩
+  rw [seeded_shared_payload a Q input b₀ desks d f menu i es m, tag, lookup]
+
+theorem seeded_shared_desk_tests :
+    letI := seededMemberTab a Q input
+    (∀ b E q, EditedOrGatedHeader q → Compatible (WordAt copies b E q)) →
+    Tests copies select := by
+  intro inst headers
+  letI := seededMemberTab a Q input
+  refine ⟨seeded_shared_signs a Q input b₀ desks d f menu,
+    paidWords_of_headers data (bank a Q) (seededCopies_originalAlignment a Q input b₀ desks) headers,
+    paidPads data (bank a Q) Q family (seededCopies_padding a Q input b₀ desks),?_⟩
+  intro i es q l _ fr
+  obtain ⟨salt,m⟩ := l
+  have eq := frame_eq.mp fr
+  subst q
+  rw [ordinaryLow _ _ _ _ _ _ (.inr (msg_low m salt))]
+  exact seededCopies_frames a Q input b₀ desks i (salt,m)
+
+theorem seeded_shared_desk
+    (bids : (seededTags a Q input).B → List (Entry images2752.sizes) → Query → Bid) :
+    letI := seededMemberTab a Q input
+    (∀ b E q, EditedOrGatedHeader q → Compatible (WordAt copies b E q)) →
+    Realizable copies select bids := by
+  intro inst headers
+  letI := seededMemberTab a Q input
+  exact sufficient copies select bids (seeded_shared_desk_tests a Q input b₀ desks d f menu headers)
+
+#print axioms seeded_shared_payload
+#print axioms seeded_shared_signs
+#print axioms seeded_shared_desk_tests
+#print axioms seeded_shared_desk
+end
+end Uniform2752.Reader.ConcreteKernel.InstalledPosterior
