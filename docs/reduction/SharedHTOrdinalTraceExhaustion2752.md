@@ -117,3 +117,13 @@ inequalities, not timing estimates. The finite-domain call coverage
 remains a named premise; `native_timed_queries_in_domain` is its
 intended physical source. Mapping the query-labelled trace to the
 installed model's ordinal sites remains the unit-5 gap.
+
+For an installed timed segment, `TimedCalls h im s t qs` supplies a raw
+fuel `n` and an exact call decomposition for every continuation fuel.
+At continuation fuel zero the tail has no calls, so the actual call
+list of `execute im n s` is exactly `qs`. If every packet of `qs` is
+in the finite domain, the query-labelled theorem applies at that
+fuel and yields the exhausted trace for the physical segment. The
+existing `native_timed_queries_in_domain` proves that domain premise
+when the signer footprint is covered. Both `n` and the trace length
+bound are exact witness values; no measured run time is asserted.
