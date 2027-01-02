@@ -1,5 +1,5 @@
 import ReaderPopulationUndo2752
-import ReaderLinkCarrier2752
+import ReaderLinkCompiled2752
 import Uniform2752NonceCounted
 import Uniform2752NonceCacheGrid
 
@@ -162,6 +162,36 @@ theorem grid_service_residuals
   exact ⟨h.1,h.2,LinkReadout.Expanded.bound
     (plan (compiled (directRows (inverseOrdered a Q input d f policy) (bank a Q)) Q) (sites a Q)) records cap⟩
 
+theorem grid_compiled_residuals
+    (leaf : Member F T a (domain a Q) R → Half → Half → LinkReadout.LeafRecords)
+    (cap : Q-6 ≤ 2^127) (ε : ℚ)
+    (mass :
+      let rs := directRows (inverseOrdered a Q input d f policy) (bank a Q)
+      let B := installedDraw rs Q (sites a Q) back
+      (Fintype.card {o // ¬ B.usable o} : ℚ) = ε * Fintype.card (carrier rs Q (sites a Q))) :
+    let data := inverseOrdered a Q input d f policy
+    let rs := directRows data (bank a Q)
+    let B := installedDraw rs Q (sites a Q) back
+    let tr := runTrial rs Q (sites a Q) back (trials a Q)
+    let π := Physical.projection PoolReadout.split PoolReadout.identity PoolReadout.shuffle
+      PoolReadout.seed (PoolReadout.cover (sites a Q)) PoolReadout.raw u.index (bank a Q)
+      (Physical.compute PoolReadout.secret)
+    let Kc := Population.places π (marked π (clearIssue tr))
+    (∑ o, ∑ i, ∑ j, ind ((tr (o,i,j)).I)) ≤
+      ((Fintype.card (carrier rs Q (sites a Q)) : ℚ) * (2^128 * 2^128)) / 2^1500 +
+        119808 * floorQ * (∑ o, ∑ i, ∑ j, Kc o i j) ∧
+    (∀ ω, 119808 * (∑ i : Half, ∑ j : Half, Kc ω i j) ≤
+      (∑ i : Half, ∑ j : Half, drawStars B ω i j) +
+      119808 * (∑ i : Half, ∑ j : Half, drawMids B ω i j) +
+      3115008 * 2^40 * ((2^128 : ℕ) * (2^128 : ℕ) : ℚ) * ind (¬ B.usable ω)) ∧
+    (∑ o, ∑ i, ∑ j, ind (LinkReadout.Expanded.event
+      (plan (compiled rs Q) (sites a Q)) (linkRecords rs leaf) o i j)) ≤
+      ((Fintype.card (carrier rs Q (sites a Q)) : ℚ) * (2^128 * 2^128)) *
+        (6 * ((Q-6 : ℕ) : ℚ) * floorQ^2) := by
+  exact grid_service_residuals a Q input d f policy back u
+    (linkRecords (directRows (inverseOrdered a Q input d f policy) (bank a Q)) leaf) cap ε mass
+
+#print axioms grid_compiled_residuals
 #print axioms grid_issue_residuals
 #print axioms grid_service_residuals
 #print axioms grid_population_residuals
