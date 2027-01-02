@@ -257,3 +257,37 @@ entry, which is the same as its extension since the coordinate
 is in D. This is precisely the called-coordinate word equality
 of paidBase_covers. The proof neither needs nor infers equality
 at HT3 coordinates that the fullPass does not visit.
+
+## The direct background supplies the upper cylinder blocks
+
+RingBackground already includes physical agreement with the
+ordinary hash at every DirectGate.Direct query. This is enough
+for the entire HT3 block and for every paid upper row block.
+
+For J_HT3 the packet kind is a tree kind, so Physical.class_cell
+gives a single-block query and low byte 0 or 4. The chain class
+is none. These are exactly the three Direct fields.
+
+For a query in a paid upper row, its address has positive rank:
+the layer index is 1, 2 or 3. First, a classified chain is in
+MaskClasses.G2752. The disjointness hG would give no row address,
+so the query's chain class is none. To obtain the Direct header,
+expand kindRow. If htOfKind supplies the row, the classifier
+must have one of the three tree kinds, so class_cell again gives
+the single-block and low-byte fields. If offerAddr2752 supplies
+the row, offerOf is some. Its two initial tests force the query
+to be single-block, and offerWords forces the first word's low
+byte to be 4. Physical.word_zero and 256 dividing 2^64 transfer
+that low byte to the query. In the final fallback, posAddr can
+only produce a leaf address, which has rank zero. This is
+incompatible with a paid upper row.
+
+Every Direct query has no chain class and its low byte differs
+from 231, so both normalization permutations fix it. At a
+Direct coordinate of D, normalizedShift therefore gives the
+ordinary extended hash. If the paid witness has RingBackground
+against this hash, its Direct component turns that identity
+into the exact physical word. This supplies fullBlock for each
+paid lower cylinder and the complete block premise of
+canonicalFirstCarry for HT3. In this application no extra
+retained-scan premise is needed for block agreement.
