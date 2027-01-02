@@ -173,6 +173,59 @@ theorem later_installed_offer_limits :
     stageLimit 2 = ht1.out ∧ stageLimit 3 = ht2.out := by
   decide +kernel
 
+section JointCylinders
+variable {D : Finset Query} {A Y : Type} [Fintype A] [Fintype Y] [Nonempty Y]
+    (E : (D → BitVec 256) → Prop)
+    (sites : A → Finset D) (values : ∀ a, sites a → BitVec 256)
+    (part : ∀ g, E g ↔ ∃ a, Cyl (sites a) (values a) g)
+    (disjoint : ∀ a b g, Cyl (sites a) (values a) g → Cyl (sites b) (values b) g → a = b)
+
+theorem expect_joint_cylinder_partition (F : (D → BitVec 256) × Y → ℝ) :
+    (𝔼 p : (D → BitVec 256) × Y, if E p.1 then F p else 0) =
+      ∑ a : A, (𝔼 p : (Unread (sites a) → BitVec 256) × Y,
+        F (mergeCyl (sites a) (values a) p.1, p.2)) *
+        (𝔼 g : D → BitVec 256, if Cyl (sites a) (values a) g then (1 : ℝ) else 0) := by
+  calc
+    _ = 𝔼 g : D → BitVec 256, if E g then (𝔼 y : Y, F (g,y)) else 0 := by
+      rw [ex_prod]
+      refine expect_congr rfl fun g _ => ?_
+      by_cases entry : E g <;> simp [entry, Fintype.expect_const]
+    _ = _ := by
+      rw [expect_of_disjoint_cyl_partition E (fun a => Cyl (sites a) (values a)) part disjoint]
+      refine sum_congr rfl fun a _ => ?_
+      rw [expect_cyl_factor (sites a) (values a), ex_prod]
+
+theorem expect_joint_cylinder_le (F : (D → BitVec 256) × Y → ℝ)
+    (bound : A → ℝ)
+    (localBound : ∀ a, (𝔼 p : (Unread (sites a) → BitVec 256) × Y,
+      F (mergeCyl (sites a) (values a) p.1, p.2)) ≤ bound a) :
+    (𝔼 p : (D → BitVec 256) × Y, if E p.1 then F p else 0) ≤
+      ∑ a : A, bound a *
+        (𝔼 g : D → BitVec 256, if Cyl (sites a) (values a) g then (1 : ℝ) else 0) := by
+  rw [expect_joint_cylinder_partition E sites values part disjoint]
+  refine sum_le_sum fun a _ => mul_le_mul_of_nonneg_right (localBound a) ?_
+  exact expect_nonneg fun g _ => by split <;> norm_num
+
+end JointCylinders
+
+theorem expect_joint_ordinal_coupled_le {Q I Spare : Type}
+    [Fintype Q] [DecidableEq Q] [Fintype I] [DecidableEq I] [Fintype Spare]
+    (stepReq : ℕ → List (BitVec 256) → Option (Q × I)) (horizon : ℕ)
+    (F : (Q → BitVec 256) × ((I → BitVec 256) × Spare) → ℝ)
+    (H : (I → BitVec 256) × Spare → ℝ)
+    (dom : ∀ p, F p ≤ H ((ordinalCouple stepReq horizon (p.1, p.2.1)).2, p.2.2)) :
+    (𝔼 p : (Q → BitVec 256) × ((I → BitVec 256) × Spare), F p) ≤
+      𝔼 y : (I → BitVec 256) × Spare, H y := by
+  let assoc := Equiv.prodAssoc (Q → BitVec 256) (I → BitVec 256) Spare
+  let exchange := assoc.symm.trans
+    ((Equiv.prodCongr (ordinalCoupleEquiv stepReq horizon) (Equiv.refl Spare)).trans assoc)
+  calc
+    _ ≤ 𝔼 p : (Q → BitVec 256) × ((I → BitVec 256) × Spare), H (exchange p).2 :=
+      expect_le_expect fun p _ => dom p
+    _ = 𝔼 p : (Q → BitVec 256) × ((I → BitVec 256) × Spare), H p.2 :=
+      ex_equiv exchange (fun p => H p.2)
+    _ = _ := ex_snd H
+
 #print axioms stage_joint_succ_fail_split
 #print axioms shortage_miss_intersection
 #print axioms rankArrays_old
@@ -187,5 +240,8 @@ theorem later_installed_offer_limits :
 #print axioms owner_installed_slot_count
 #print axioms ht0_installed_slot_count
 #print axioms later_installed_offer_limits
+#print axioms expect_joint_cylinder_partition
+#print axioms expect_joint_cylinder_le
+#print axioms expect_joint_ordinal_coupled_le
 end
 end Alias29.U2752.LogCap.Price
