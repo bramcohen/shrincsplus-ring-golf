@@ -1,5 +1,4 @@
 import ShrincsGolfCandidate.Bgs4.Ext2899.DetFMDigestElim
-import ShrincsGolfCandidate.Bgs4.Ext2899.EarlyFresh2899
 
 /-!
 # EXT-14 · Lazy to eager: `R97.run` as the eager `GTree` game (`DetFMLazyEager.lean`)
@@ -27,6 +26,20 @@ support of the post-step weight, the eager `Kc` of the projected tree unfolds ex
 Digests are popped from `ρ` in the order the lazy game draws them, so the digest draws match the
 stream average `sampleList`.
 -/
+
+namespace ShrincsGolfCandidate.Bgs4.Ext2899.R97
+open OracleComp OracleSpec OracleComp.EvalDist
+open scoped ENNReal
+
+theorem ev_const {α : Type} (mx : ProbComp α) (c : ℝ≥0∞) :
+    expectedValue mx (fun _ => c) = c := by
+  rw [expectedValue_def, ENNReal.tsum_mul_right, tsum_probOutput_eq_sub]; simp
+
+theorem ev_const_mul {α : Type} (mx : ProbComp α) (c : ℝ≥0∞) (F : α → ℝ≥0∞) :
+    expectedValue mx (fun x => c * F x) = c * expectedValue mx F := by
+  rw [show (fun x => c * F x) = (fun x => F x * c) by funext x; ring, expectedValue_mul_const, mul_comm]
+
+end ShrincsGolfCandidate.Bgs4.Ext2899.R97
 
 namespace ShrincsGolfCandidate.Bgs4.Ext2899.R97.DetFM
 
@@ -966,18 +979,10 @@ theorem hqLookup_eq_fresh (r : G) (m : Msg) (c : Core G Msg D) (h : (c.mst m).ho
   cases hm : c.mst m with
   | untouched => rfl
   | noHon => rfl
-  | hidden x =>
-    have : r ≠ x := by intro e; apply h; rw [hm, e]; rfl
-    simp only [this, ↓reduceIte]
-  | earlyHit x g kk =>
-    have : r ≠ x := by intro e; apply h; rw [hm, e]; rfl
-    simp only [this, ↓reduceIte]
-  | signedFresh x g =>
-    have : r ≠ x := by intro e; apply h; rw [hm, e]; rfl
-    simp only [this, ↓reduceIte]
-  | signedEarly x g kk =>
-    have : r ≠ x := by intro e; apply h; rw [hm, e]; rfl
-    simp only [this, ↓reduceIte]
+  | hidden x => simp only [show r ≠ x from fun e => h (by rw [hm, e]; rfl), ↓reduceIte]
+  | earlyHit x _ _ => simp only [show r ≠ x from fun e => h (by rw [hm, e]; rfl), ↓reduceIte]
+  | signedFresh x _ => simp only [show r ≠ x from fun e => h (by rw [hm, e]; rfl), ↓reduceIte]
+  | signedEarly x _ _ => simp only [show r ≠ x from fun e => h (by rw [hm, e]; rfl), ↓reduceIte]
 
 include hall in
 theorem hq_post (r : G) (m : Msg) (k : Option D → Adv G Msg D) (rem srem : ℕ)
@@ -995,27 +1000,18 @@ theorem hq_post (r : G) (m : Msg) (k : Option D → Adv G Msg D) (rem srem : ℕ
         unfold hqLookup; rw [hm]; simp
       rw [hl, expectedValue_pure]
       exact hq_early F P d all hall x m k rem srem IH c1 g1 n hI hm hn
-    | earlyHit x g kk =>
+    | earlyHit x g _ =>
       rw [hm] at hr; obtain rfl : x = r := Option.some.inj hr
-      have hl : hqLookup P x m c1 = pure (.fin (some g) c1) := by
-        unfold hqLookup; rw [hm]; simp
-      rw [hl, expectedValue_pure]
-      exact hq_known F P d all x m k rem srem IH c1 g1 n hI g (by rw [hm]; rfl) (by rw [hm]; rfl)
-        (by rw [hm]; rfl) hT hn
+      rw [show hqLookup P x m c1 = pure (.fin (some g) c1) by unfold hqLookup; rw [hm]; simp, expectedValue_pure]
+      exact hq_known F P d all x m k rem srem IH c1 g1 n hI g (by rw [hm]; rfl) (by rw [hm]; rfl) (by rw [hm]; rfl) hT hn
     | signedFresh x g =>
       rw [hm] at hr; obtain rfl : x = r := Option.some.inj hr
-      have hl : hqLookup P x m c1 = pure (.fin (some g) c1) := by
-        unfold hqLookup; rw [hm]; simp
-      rw [hl, expectedValue_pure]
-      exact hq_known F P d all x m k rem srem IH c1 g1 n hI g (by rw [hm]; rfl) (by rw [hm]; rfl)
-        (by rw [hm]; rfl) hT hn
-    | signedEarly x g kk =>
+      rw [show hqLookup P x m c1 = pure (.fin (some g) c1) by unfold hqLookup; rw [hm]; simp, expectedValue_pure]
+      exact hq_known F P d all x m k rem srem IH c1 g1 n hI g (by rw [hm]; rfl) (by rw [hm]; rfl) (by rw [hm]; rfl) hT hn
+    | signedEarly x g _ =>
       rw [hm] at hr; obtain rfl : x = r := Option.some.inj hr
-      have hl : hqLookup P x m c1 = pure (.fin (some g) c1) := by
-        unfold hqLookup; rw [hm]; simp
-      rw [hl, expectedValue_pure]
-      exact hq_known F P d all x m k rem srem IH c1 g1 n hI g (by rw [hm]; rfl) (by rw [hm]; rfl)
-        (by rw [hm]; rfl) hT hn
+      rw [show hqLookup P x m c1 = pure (.fin (some g) c1) by unfold hqLookup; rw [hm]; simp, expectedValue_pure]
+      exact hq_known F P d all x m k rem srem IH c1 g1 n hI g (by rw [hm]; rfl) (by rw [hm]; rfl) (by rw [hm]; rfl) hT hn
   · rw [hqLookup_eq_fresh P r m c1 hr]
     exact hq_fresh F P d all r m k rem srem IH c1 g1 n hI hT hr hn
 
@@ -1126,12 +1122,10 @@ theorem sign_post (m : Msg) (k : Option (G × D) → Adv G Msg D) (rem srem : �
     · subst h; simp [hm, MState.isU, MState.hon, MState.dig, MState.isDone]
     · simp [Function.update_of_ne h]
   | signedFresh x g =>
-    have hsl : signLookup m c1 = .fin (some (x, g)) c1 := by unfold signLookup; rw [hm]
-    rw [hsl]
+    rw [show signLookup m c1 = .fin (some (x, g)) c1 by unfold signLookup; rw [hm]]
     exact hclosed x g c1 hview_refl (by rw [hm]; rfl) (by rw [hm]; rfl) (by rw [hm]; rfl)
-  | signedEarly x g kk =>
-    have hsl : signLookup m c1 = .fin (some (x, g)) c1 := by unfold signLookup; rw [hm]
-    rw [hsl]
+  | signedEarly x g _ =>
+    rw [show signLookup m c1 = .fin (some (x, g)) c1 by unfold signLookup; rw [hm]]
     exact hclosed x g c1 hview_refl (by rw [hm]; rfl) (by rw [hm]; rfl) (by rw [hm]; rfl)
 
 /-! #### The touch step and the main induction -/
