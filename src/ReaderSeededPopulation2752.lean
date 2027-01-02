@@ -95,7 +95,7 @@ theorem seededGame_of_proposal (e : SeededRows a Q input) (b : (seededTags a Q i
     let tg := tg a Q input (seededSelector a Q input)
     let z := slots tg.T a Q (seededPanels a Q input desks) b₀
     seededGame a Q input desks b₀ e = gameAt (F a Q input) tg.T Q z tg.hu b := by
-  simp only [seededGame, selected, Option.getD_some]
+  simp [seededGame, selected]
 
 variable (d : DirectData (SeededMember a Q input)) (f : OwnerInputs (SeededMember a Q input))
   (menu : Menu Supplier.Var)
@@ -147,6 +147,18 @@ theorem seeded_population_ordered (complete : SignerLog.sub.Completeness) :
     (sel := seededSelector a Q input) point menu (seededPosteriorData a Q input desks b₀ d)
     (pinnedReads f)).2
 
+theorem seeded_winner_fields (complete : SignerLog.sub.Completeness) (u : SeededMember a Q input) :
+    let S := seededPopulation a Q input desks b₀ d f menu point complete
+    let ordered := seeded_population_ordered a Q input desks b₀ d f menu point complete
+    let V := S.winnerSpec (pinnedReads f) ordered
+    let r := V.rows u
+    let e := movedRow a Q input u
+    r.seed = (rowValue a Q input e).1 ∧
+      r.signing.salt = (rowValue a Q input e).2.1 ∧
+      starts r.signing.salt = (obsHead a Q input e).1 ∧
+      r.signing.game = seededGame a Q input desks b₀ e :=
+  seeded_ordered_fields a Q input desks b₀ d f menu u
+
 #print axioms movedRow_fresh
 #print axioms movedRow_proposal
 #print axioms movedRow_frame
@@ -155,5 +167,6 @@ theorem seeded_population_ordered (complete : SignerLog.sub.Completeness) :
 #print axioms seeded_ordered_fields
 #print axioms seededInstalledRows
 #print axioms seeded_population_ordered
+#print axioms seeded_winner_fields
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior

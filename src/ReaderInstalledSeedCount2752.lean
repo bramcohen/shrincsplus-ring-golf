@@ -5,7 +5,6 @@ import ReaderInstalledSeedProbability2752
 See ReaderPosteriorSeedEvent2752. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (castQ)
 open _root_.Alias29.U2752 (SignerLog legacy2752)
 open _root_.Alias29.U2754.Images (Bank RawTable unpackCoefficients)
 open _root_.Uniform2752.Reader.Prep (Root)
@@ -18,7 +17,7 @@ open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab tab)
 open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
-  (Slot gameAt optionsAt quietScan)
+  (Slot castQ gameAt optionsAt quietScan)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open DirectColumn (SeedWords)
