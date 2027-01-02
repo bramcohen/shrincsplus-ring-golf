@@ -137,7 +137,7 @@ theorem draw_scan (c : CodeAt im b TopSeek.code) (pc : s.pc = loc b 24) (mode : 
     (by simp only [TopSeek.rowPC, lazy, Bool.false_and, Bool.false_eq_true, if_false])
     valid m (by rw [TopSeek.clipped, lazy]; exact lim) slots
   have rc : TopSeek.rowCost s + 1 + k = 10 + k := by
-    simp only [TopSeek.rowCost, lazy, Bool.false_eq_true, if_false]; omega
+    simp only [TopSeek.rowCost, lazy, Bool.false_eq_true, if_false]
   exact ⟨t, k, rc ▸ run, rest⟩
 end
 #print axioms draw_scan
