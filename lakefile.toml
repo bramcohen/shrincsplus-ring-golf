@@ -6086,6 +6086,7 @@ globs = [
   "SignLogTopInstall",
   "SignLogTopSeekCode",
   "SignLogTopTwinsCode",
+  "SignLogTracePrefix2752",
   "SignLogTransport2752",
   "SignLogTreeClear",
   "SignLogTreeFetch",

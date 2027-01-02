@@ -458,6 +458,15 @@ not RAM indices. Check the actual header disjointness in
 fresh_positions and upper_unique and the fact that every previous
 owner position in a live history ended in a failed attempt.
 
+[SignLogTracePrefix2752](../../src/SignLogTracePrefix2752.lean)
+compares cuts on a fixed image, hash function and starting state.
+The shorter query list is a prefix of the longer one, even with
+different stopping predicates and weakened bounds. `TEnd.contains`
+and `TEnd.blocks_le` give the prefix and actual block bound against
+either HALT. `TPrefix.eq_calls` identifies the trace of a mirror at
+equal query counts. This requires equality of list lengths, which
+does not follow from equality of block allowances.
+
 For a failed record at p with first failed judge index i, lock
 exactly the blocks at indices 3 down through i, in addition to
 common data and earlier locks. In particular do not lock lower
