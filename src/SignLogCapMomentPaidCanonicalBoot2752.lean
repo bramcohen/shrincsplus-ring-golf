@@ -31,10 +31,10 @@ theorem canonical_top_returned {D : Finset Query} (sk : SecretKey) (x : Sample D
     top_path h SignerLog.code_length sim (fun _ _ _ result _ => result.pc)
   have path := first.trans last
   rw [← Top.Mem.SignerHeap.calls_root h sk] at path
-  obtain ⟨prefix,_⟩ := top_return_prefix path.live path.observed path.trace
+  obtain ⟨topPrefix,_⟩ := top_return_prefix path.live path.observed path.trace
   obtain ⟨_,_,k,_,outV,budget,priced,_⟩ := BootProof.pricedReturn sk x.1 h
   have reference := (dualTrace priced).2.1
-  have now := prefix.finish (.inl out.pc) (show d+n ≤ (d+n)+k by omega)
+  have now := topPrefix.finish (.inl out.pc) (show d+n ≤ (d+n)+k by omega)
   have prior := reference.finish (.inl outV.2.1) (show k ≤ (d+n)+k by omega)
   have time : d+n = k := congrArg Prod.snd (now.symm.trans prior)
   have price : d+n ≤ 4416094483 := by omega
@@ -42,7 +42,7 @@ theorem canonical_top_returned {D : Finset Query} (sk : SecretKey) (x : Sample D
     have : 4416094483 ≤ CYCLE_LIMIT := by decide
     omega
   have state : t = treeK sk x :=
-    (congrArg Prod.fst (prefix.finish (.inl out.pc) room)).symm.trans (keyed_top_state sk x).symm
+    (congrArg Prod.fst (topPrefix.finish (.inl out.pc) room)).symm.trans (keyed_top_state sk x).symm
   obtain ⟨hit,pair,chosen,kept⟩ := out.toExit.success front pick
   obtain ⟨back,span⟩ := BootProof.top_of_front out.pc chosen kept
   rw [← state]

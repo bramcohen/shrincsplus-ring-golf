@@ -83,13 +83,13 @@ theorem ht_handoff_live_padding {old decoded s : MachineState} {p : Place} {l : 
   cases l with
   | ht0 =>
     change Ring extra old decoded p n k s at next
-    obtain ⟨_,fuel,meta,lo⟩ := SignerLog.Scan.TargetStages.metadata_run_with_floor next.pc h
+    obtain ⟨_,fuel,metadataRun,lo⟩ := SignerLog.Scan.TargetStages.metadata_run_with_floor next.pc h
     have empty : calls h (execute image fuel s) = [] := by
-      have run := meta.steps.execute 0
+      have run := metadataRun.steps.execute 0
       rw [Nat.zero_add] at run
       rw [run, calls_map] <;> rfl
     have opened : (evalWithAnswerFn h (execute image fuel s)).exit = .unfinished := by
-      have native := meta.steps.execute 0
+      have native := metadataRun.steps.execute 0
       rw [Nat.zero_add] at native
       rw [native,evalWithAnswerFn_map,evaluated_execute_zero]
       rfl
