@@ -2908,3 +2908,306 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[size_families_2752]
+note = "SizeFamilies2752.md"
+needs = ["git"]
+commits = ["e14a14b9617168f9055f850be9b8a6d0be7b5c2f"]
+line_count = 3
+sha256 = "071a8444ca95698c31c78d4e19338464c19948f3d0ac396796e79793b9e7558a"
+
+[size_shake_audit_2752]
+note = "SizeShakeAudit2752.md"
+missing = "Needs the external cert-asm source checkout and its unpacked R4 staging directory. Commands in the note."
+
+[size_entry_edges_2752]
+note = "SizeEntryEdges2752.md"
+needs = ["git"]
+commits = ["d0ca06802b07280b18ce766a646182f8749ce02b", "d18d47357077370a020087c78821087c92325d07"]
+line_count = 17
+sha256 = "002b50fc0c723a6f2ba6209344fae86bca7e3756ef404e2c529ab31c13f82f32"
+
+[size_minification_2752]
+note = "SizeShakeAudit2752.md"
+missing = "Needs the external RT-01 R4 staging directory and packer checkout. Commands in the note."
+
+[size_dedup_2752]
+note = "SizeShakeAudit2752.md"
+missing = "Needs the unpacked external RT-06 R4 staging directory. Commands in the note."
+
+[size_recode_2752]
+note = "SizeRecode2752.md"
+lines = ["streams 14 324ce1c2e8275b96986821f81a198adae85c087c13338799baaab361acd88ada"]
+
+[size_frame_probe_2752]
+note = "SizeRecode2752.md"
+missing = "Requires the paired original and re-encoded frame sources and the pinned Lean environment."
+
+[size_stream_probe_2752]
+note = "SizeRecode2752.md"
+missing = "Requires the paired original and re-encoded bin and load sources and pinned Lean environment."
+
+[size_repeat_2752]
+note = "SizeRepeat2752.md"
+missing = "Needs the external RT-01 emitted venue tree and corresponding inverse R1 name map."
+
+[size_s1b_delta_2752]
+note = "SizeS1bDelta2752.md"
+needs = ["git"]
+commits = ["e14a14b9617168f9055f850be9b8a6d0be7b5c2f"]
+line_count = 4
+sha256 = "06be354cdbcd590a8aa5597f20f4fdd41dc5d02f3a0ddf247bba157228a8f5fd"
+
+[size_shared_proofs_2752]
+note = "SizeSharedProofs2752.md"
+missing = "Needs the RT-01 R4 tree before minification. Reproduction commands in the note."
+
+[size_names_2752]
+note = "SizeNames2752.md"
+missing = "Needs the exact 561069c34d S2 staging tree and pinned packer, with a fresh output directory."
+
+[size_register_sharing_2752]
+note = "SizeRegisterSharing2752.md"
+missing = "Needs the bundle e materialized S2 venue tree, plus a new scratch output directory."
+
+[size_book_fields_2752]
+note = "SizeBookFields2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 2
+sha256 = "403fa03ac845d4f5c241cfe5ea9eb7a828490210ba659679f246ccabf9c3a255"
+
+[size_combined_2752]
+note = "SizeCombined2752.md"
+needs = ["git"]
+commits = [
+  "561069c34debdb36deebb6ee699de37850895de3",
+  "16a498a2bfea3af5f2c861da02e8f8701ade4ba0",
+  "ad49831ea5302a6ce03f3be0427e7e190ace20e4",
+  "3322c5540a2e4abf963b705adbd69970528c9346",
+  "70cc044bd3bc126a03de2187b87b67ad96b58f8c",
+  "ef9054dce4bbd734b8ea394350c9e8a1385b36af",
+  "621364ce0b063aa8ebf775018d2a203af1e1f49b",
+  "d4d6bb850db3010a2e014643c134d6008bddc707",
+  "116bc0ac0b94a1faa9d805c0a6f47b11df8aec06",
+  "4b2f747356563e5a67093cef53291216db0822f5",
+  "fa76a6e26b7d657aceedc67aeb2d9429e30c44dc"
+]
+line_count = 11
+sha256 = "886c252c635bbce2b7fc186b773e498ab5d1ab5383fef24237cf92484878fd9c"
+
+[size_late_reach_2752]
+note = "SizeLateExact2752.md"
+needs = ["git"]
+commits = ["fa76a6e26b7d657aceedc67aeb2d9429e30c44dc"]
+line_count = 8
+sha256 = "f4b84fe12ba718645020eadfef5f221381b3c9f8c82f309207a8cdea7c58618b"
+
+[size_late_exact_2752]
+note = "SizeLateExact2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 6
+sha256 = "41b079889b5b833879d4179f9329aedf97ff22252bd65230253184509dd022cc"
+
+[size_balance_blocks_2752]
+note = "SizeBalanceBlocks2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 5
+sha256 = "b26dbe1ee8f2158a7ff63531e9363535302443ba54002020d3ffa653205168be"
+
+[size_balance_endpoint_2752]
+note = "SizeBalanceBlocks2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 4
+sha256 = "6ea1873689382bb63c80834336480dcd5898fcdef4843f0a8fa77c46dc57995b"
+
+[size_heavy_sweep_2752]
+note = "SizeHeavySweep2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 7
+sha256 = "c19e863359a2f2aa859d1d298dada93b6fe76a5086c4b2d6b9d97df94e82b745"
+
+[size_late_origins_2752]
+note = "SizeBalanceBlocks2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 10
+sha256 = "281e67a1008376312c449f32c02d6f90e070bb0682f1f6f7a1b99c11eabc7e11"
+
+[size_late_shared_2752]
+note = "SizeBalanceBlocks2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 3
+sha256 = "8eac4da3039ecad73798d84ded6ee2070df730dc3ae8f6ee0401f8218c68ae9a"
+
+[size_late_extremes_2752]
+note = "SizeBalanceBlocks2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 4
+sha256 = "3e231e6c052368c92c8a055029c45984dda198db3f21a57dae1bc1f926680aed"
+
+[size_provider_overlap_2752]
+note = "SizeProviderOverlap2752.md"
+needs = ["git"]
+commits = ["fd9c27ff721fab7e5b86e1c5c6ff03b93525a128"]
+line_count = 34
+sha256 = "e4608db43087ca7efb968b8c42f15e4061d1f4a9d2009009749047f8d2904460"
+
+[size_late_precision_2752]
+note = "SizeLateExact2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 24
+sha256 = "35505ba33dae1e1fa50b99c751d0c18819d624f3730f7df82ad8962d4f33a7bf"
+
+[size_late_tags_2752]
+note = "SizeLateExact2752.md"
+line_count = 7
+sha256 = "2ef45ebf299dba6532fa3ee1f773d28c2c6931e596e3ed9ea5961721e542dd8a"
+
+[size_late_work_2752]
+note = "SizeLateExact2752.md"
+line_count = 12
+sha256 = "2b4b101d683c66517b67f7dad29c5e1c1c5a3e26d2f1c0e39298dba384cd46f2"
+
+[size_projection_2752]
+note = "SizeProjection2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 18
+sha256 = "292796204a0665769cd7e5c3db4655c5e985bab42d5b8c046c24e7f15e7e65e0"
+
+[size_projection_rows_2752]
+note = "SizeProjection2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 26
+sha256 = "e84619d57fd468326cf07666f374b2265c8c21be63c51487183a83b709a5f972"
+
+[size_projection_suffix_2752]
+note = "SizeProjection2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 26
+sha256 = "5d50ed8e3dc142f8ad54ec750793a4b1a27a3bea3fa9aba8eeb66c21d7d698d5"
+
+[size_projection_transfer_2752]
+note = "SizeProjection2752.md"
+line_count = 3
+sha256 = "0bf52fef3555f16009ccf6ff8fcea46707f89b8329b3caa0e68fbba8e85b6b4c"
+
+[size_late_children_2752]
+note = "SizeLateExact2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 25
+sha256 = "d3d849ff0598fd6454843fcc19ef778f9e8337b3e0c8cb3b0a1ff53ccadaeda1"
+
+[size_late_triangles_2752]
+note = "SizeLateExact2752.md"
+line_count = 24
+sha256 = "15595e5744a0f03f16d68e414663bb82181a5da85f9393341e0a7d0c8fc3dadb"
+
+[size_provider_bodies_2752]
+note = "SizeProviderOverlap2752.md"
+needs = ["git"]
+commits = ["23bac364036feb0ddd7edc2f722462835f25f7e6", "9827e241a3f2d25f0b2534c849b8c5f6a145e379"]
+line_count = 95
+sha256 = "f49fe1255f36c3a5e3424b5a99e0fa4e2357b2c318602f273a68238208e17518"
+
+[size_provider_v8_2752]
+note = "SizeProviderOverlap2752.md"
+needs = ["git"]
+commits = ["23bac364036feb0ddd7edc2f722462835f25f7e6", "99ac71164ce3a1eff964f6b0e448caccaaee939e"]
+line_count = 96
+sha256 = "c900bd7198f0938907f6969926b3d8818edccfa923d0cf61cc2a2c94fa8b219e"
+
+[size_provider_rt14c_2752]
+note = "SizeProviderOverlap2752.md"
+needs = ["git"]
+commits = ["802e8935756ad70416af909034c2728daa70eaa7", "99ac71164ce3a1eff964f6b0e448caccaaee939e"]
+line_count = 115
+sha256 = "770d780681240d379140221295ad49c02f132741d6e2590325341b643d16b966"
+
+[size_provider_v9_2752]
+note = "SizeProviderOverlap2752.md"
+needs = ["git"]
+commits = ["802e8935756ad70416af909034c2728daa70eaa7", "c1dd2c8baa4ad05336a7c5bb18f679ff57dfc750"]
+line_count = 132
+sha256 = "1cc120b0653d90bdf9095d733ba134e53b04bc04513549a80275c7360f9beda4"
+
+[size_provider_v10_2752]
+note = "SizeProviderOverlap2752.md"
+needs = ["git"]
+commits = ["6c4b9025e86ca74709ea88e0232226e6e2f048dc", "cc253bda981003a207fd69483d4787321c634b51"]
+line_count = 141
+sha256 = "365fe77c39e9a292f8eb5f6a1d281ebfc5287fd14c91966b8a7b091b4666340c"
+
+[size_provider_shared_2752]
+note = "SizeProviderOverlap2752.md"
+needs = ["git"]
+commits = ["d45d5499ce94c6499e5dd9ea2fbdf94b1adfb3b0", "cc253bda981003a207fd69483d4787321c634b51"]
+line_count = 141
+sha256 = "7fef463a9402a60db6d3e93033eb768af191921aeb701d1994f8194030dcb5f9"
+
+[size_provider_assembly_2752]
+note = "SizeProviderOverlap2752.md"
+needs = ["git"]
+commits = ["6c4b9025e86ca74709ea88e0232226e6e2f048dc", "f4be0e7c7d188f72d4ea3e762abd622598564c67"]
+line_count = 12
+sha256 = "6cc722843f74e97e7dab3a586a29df491bbf519e6c8b84f727175adad413d9e8"
+
+[size_provider_v11_2752]
+note = "SizeProviderOverlap2752.md"
+needs = ["git"]
+commits = ["084990a9ed812b6746b4a7ac81d6e46c04488efd", "d15ad81a7a489fc228010b4df17b6402d8bdc5db"]
+line_count = 266
+sha256 = "365cae10ef6d8e2100ea208cf33b667dc0b2b1d846108ca93fa63bd81a349856"
+
+[size_signer_joint_2752]
+note = "SizeProviderOverlap2752.md"
+needs = ["git"]
+commits = ["084990a9ed812b6746b4a7ac81d6e46c04488efd", "f4be0e7c7d188f72d4ea3e762abd622598564c67", "d15ad81a7a489fc228010b4df17b6402d8bdc5db"]
+line_count = 255
+sha256 = "e4ea459995f020b1143c3c3c96b0c0f12f90406ea759358e8810fe7234c66d04"
+
+[size_signer_retry_2752]
+note = "SizeProviderOverlap2752.md"
+needs = ["git"]
+commits = ["084990a9ed812b6746b4a7ac81d6e46c04488efd", "f4be0e7c7d188f72d4ea3e762abd622598564c67", "d15ad81a7a489fc228010b4df17b6402d8bdc5db"]
+line_count = 69
+sha256 = "d8589f9cee04c8ecda72e8c4119e26c2e15a76bb32d64961b640d3b644ebb91b"
+
+[size_rp1_closing_2752]
+note = "SizeCombined2752.md"
+needs = ["git"]
+commits = ["b3f589989ca68a78ae6d4afb5d27879095531070", "f490388a8905af3ce8f8badea8637b0502dc5871", "1775d3c2a031559f508fa7c3ffe8e26ecc79e8a6", "13fc94fdb7998037f7a5b0d66fddc5a321a1cbac", "105c9621bd4499eb9dff1a04dc8a41ca0b2776b0", "78a223ddf7eae23988c1766494e487535c6a4eaf", "57c116f11863ef524ab23052be5f1b4208eb47a2", "d10bd99adc528c817349c5aa4d09cf933b449b6c", "0d4585651805757f487a9153d3dc6232970bc6a0", "9016e1756c17d8729bb82883a879a02b7c47cee1", "6b701cfe5232bfffaf0531237486db42ace897b7", "9e222c91ca42e6ec69a8d804cfa31f3c4dae6bbd", "d495f8e9472d8c28cd465693013f74269a6f9bc1"]
+line_count = 59
+sha256 = "25af5783ad42967e5b41b44af577dd08445754b55ee490e3b2c63c2231c22f4b"
+
+[size_signer_packs_2752]
+note = "SizeProviderOverlap2752.md"
+needs = ["git"]
+commits = ["084990a9ed812b6746b4a7ac81d6e46c04488efd", "f4be0e7c7d188f72d4ea3e762abd622598564c67", "d15ad81a7a489fc228010b4df17b6402d8bdc5db"]
+line_count = 22
+sha256 = "2f6bbc289e22d87b7d701e9b74920cbab45bb5d2719fa4dbab69a2d4eb9124f5"
+
+[size_rp1_front_2752]
+note = "SizeCombined2752.md"
+needs = ["git"]
+commits = ["c405ed2e7afccde9384fca29cbc6f64ece9d6d5d", "d495f8e9472d8c28cd465693013f74269a6f9bc1", "7b3f0fd6707309adb67fef97bd57562153695df7", "1aac672a7dab871296b68ac87e17e75f8b93ef83", "c78f8f14fb185c70784e235bc5a136d583a4848b", "67b2aa14f06284452d3ff3cbed9b126e04490182"]
+line_count = 56
+sha256 = "0279246a1104695770aad6f7053050f3b076e52e75db84a78176df6cdcb4dc46"
+
+[size_block_callers_2752]
+note = "SizeCombined2752.md"
+needs = ["git"]
+commits = ["9c791a4b49c84a42a03b077bf1eec3339ac01834", "e1c68838ba258e771e3325586e015ccac6b15418", "3281dac22abdc85f1f972015322b0b939fc94c59", "1aac672a7dab871296b68ac87e17e75f8b93ef83", "a3de52810c995471a211e27674f55ac94b77246e"]
+line_count = 37
+sha256 = "dc5c02039bacdc395a6f6b941bba2e7f10d2cfd186ff6bcf59d4df4ceec00680"
