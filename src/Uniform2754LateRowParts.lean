@@ -20,7 +20,7 @@ The step from this to `cell ≤ ticks` and to the bill is `splitCell` plus `Swit
 `Uniform2754LateRowAssemble.lean`, which needs the ticks closure.  Nothing here constrains how a
 budget is produced; a part may take zero budget on rows where it vanishes.
 
-No `sorry`.  No data.
+Complete proof.  No data.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late
 open Finset

@@ -16,7 +16,7 @@ to the ticket's own site at `j + 1`, a released lane ages into the next window),
 stay exact for the transition.  `state_card` is the size bound the fibers are counted with:
 `cC + c0 + c1 + c2 + c3 ≤ n`, since each lane has a single release date.
 
-No `sorry`.
+Complete proof.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 open Contacts Batch Finset Return.OrbitBill

@@ -12,7 +12,7 @@ The sum is over the explicit finite family `validPats n j` (each lane `unused`, 
 `gone r d` with `1 ≤ r ≤ j + 1`, `-4 ≤ d ≤ 4`); the label and the cost are functions of the
 pattern (`Pat.label`, `Pat.cost`); and the mass of a pattern is a product over lanes
 (`historyProb`), so each factor is a one-lane probability that the release law bounds directly.
-No hypothesis beyond the source: regions are summed away by `pattern_weight`.  No `sorry`.
+No hypothesis beyond the source: regions are summed away by `pattern_weight`.  Complete proof.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 open Contacts Batch Finset Return.OrbitBill

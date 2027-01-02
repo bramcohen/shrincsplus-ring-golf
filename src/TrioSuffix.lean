@@ -47,7 +47,7 @@ theorem swapValue (p : Pattern) (x : Wire) (k : ℕ) (hk : k < p.rest) :
 def projected (p : Pattern) (s y b : ℕ) :=
   (allowed p).filter fun x => x.val/p.rest%2049=s ∧ aligned y (x.val/2%2049) ∧ x.val%2=b
 
--- This syntax linter tries to unfold the full Fin (16*2^44) enumeration.
+-- This linter tries to unfold the full Fin (16*2^44) enumeration.
 set_option linter.constructorNameAsVariable false in
 theorem projectedCount (p : Pattern) (L s y b : ℕ) (hl : p.rest = 2*L) :
     (projected p s y b).card * p.rest ≤ (allowed p).card * (area (s*L) L y).card := by
