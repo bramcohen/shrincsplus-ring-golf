@@ -28,11 +28,12 @@ private theorem norm {z : Nat} (lt : z < 4098) : reduce (w z) = w (z%2049) := by
   · rw [BitVec.toNat_ofNat];omega
   · rw [BitVec.toNat_sub,BitVec.toNat_ofNat,BitVec.toNat_ofNat];omega
 
-private theorem first (hp : s.pc = pc 119) (m : s.getReg .x23 = 2049#64) :
-    ∃ t k, Steps image s k k t ∧ t.pc = pc 122 ∧
+private theorem first (hp : s.pc = pc 119) (m : s.getReg .x23 = 2049#64)
+    (prog : Program := .signer) :
+    ∃ t k, Steps prog.im s k k t ∧ t.pc = pc 122 ∧
       t.getReg .x6 = reduce (s.getReg .x22 <<< (1:Nat)) ∧
       t.getReg .x4 = s.getReg .x4 ∧ Hold s t := by
-  have a := symRun_sound left (here 119 2 (by decide)) s hp True.intro
+  have a := symRun_sound left (prog.here 119 2 (by decide)) s hp True.intro
   have p : (left.res.toState s).pc =
       if (s.getReg .x22 <<< (1:Nat)).ult (s.getReg .x23) then pc 122 else pc 121 := rfl
   rw [m] at p
@@ -43,18 +44,19 @@ private theorem first (hp : s.pc = pc 119) (m : s.getReg .x23 = 2049#64) :
     exact ⟨_,_,a,p,rfl,rfl,SymState.regsPreserved rfl _ _,fun _ _ => rfl⟩
   next e =>
     rw [if_neg e] at p
-    have d := symRun_sound cutLeft (here 121 1 (by decide)) _ p True.intro
+    have d := symRun_sound cutLeft (prog.here 121 1 (by decide)) _ p True.intro
     refine ⟨_,_,a.trans d,rfl,?_,rfl,?_,fun _ _ => rfl⟩
     · change (s.getReg .x22 <<< (1:Nat)) - s.getReg .x23 = _
       rw [m]
     · intro r hr
       cases r <;> first | exact absurd hr (by decide) | rfl
 
-private theorem second (hp : s.pc = pc 122) (m : s.getReg .x23 = 2049#64) :
-    ∃ t k, Steps image s k k t ∧ t.pc = pc 125 ∧
+private theorem second (hp : s.pc = pc 122) (m : s.getReg .x23 = 2049#64)
+    (prog : Program := .signer) :
+    ∃ t k, Steps prog.im s k k t ∧ t.pc = pc 125 ∧
       t.getReg .x7 = reduce (s.getReg .x6 + 1) ∧ t.getReg .x6 = s.getReg .x6 ∧
       t.getReg .x4 = s.getReg .x4 ∧ Hold s t := by
-  have a := symRun_sound right (here 122 2 (by decide)) s hp True.intro
+  have a := symRun_sound right (prog.here 122 2 (by decide)) s hp True.intro
   have p : (right.res.toState s).pc =
       if (s.getReg .x6 + 1).ult (s.getReg .x23) then pc 125 else pc 124 := rfl
   rw [m] at p
@@ -65,7 +67,7 @@ private theorem second (hp : s.pc = pc 122) (m : s.getReg .x23 = 2049#64) :
     exact ⟨_,_,a,p,rfl,rfl,rfl,SymState.regsPreserved rfl _ _,fun _ _ => rfl⟩
   next e =>
     rw [if_neg e] at p
-    have d := symRun_sound cutRight (here 124 1 (by decide)) _ p True.intro
+    have d := symRun_sound cutRight (prog.here 124 1 (by decide)) _ p True.intro
     refine ⟨_,_,a.trans d,rfl,?_,rfl,rfl,?_,fun _ _ => rfl⟩
     · change (s.getReg .x6 + 1) - s.getReg .x23 = _
       rw [m]
@@ -82,11 +84,12 @@ theorem Buffer.room {a : Word} (ok : Buffer a) {i : Nat} (hi : i < 2049) :
   omega
 
 theorem children (hp : s.pc = pc 119) (m : s.getReg .x23 = 2049#64)
-    (src : Buffer (s.getReg .x19)) {i : Nat} (hi : i < 2049) (ix : s.getReg .x22 = w i) :
-    ∃ t k, Steps image s k k t ∧ t.pc = pc 136 ∧
+    (src : Buffer (s.getReg .x19)) {i : Nat} (hi : i < 2049) (ix : s.getReg .x22 = w i)
+    (prog : Program := .signer) :
+    ∃ t k, Steps prog.im s k k t ∧ t.pc = pc 136 ∧
       t.getReg .x4 = s.getReg .x4 ∧ t.getReg .x28 = s.getReg .x4 + s.getReg .x24 ∧ Hold s t := by
-  obtain ⟨u,_,a,pu,l,xu,au⟩ := first hp m
-  obtain ⟨v,_,d,pv,r,f,xv,av⟩ := second pu ((au.reg _ (by decide)).trans m)
+  obtain ⟨u,_,a,pu,l,xu,au⟩ := first hp m prog
+  obtain ⟨v,_,d,pv,r,f,xv,av⟩ := second pu ((au.reg _ (by decide)).trans m) prog
   have hold := au.trans av
   have lo : v.getReg .x6 = w (2*i%2049) := by
     rw [f,l,ix,w_shl,pow_one,Nat.mul_comm,norm (by omega)]
@@ -95,7 +98,7 @@ theorem children (hp : s.pc = pc 119) (m : s.getReg .x23 = 2049#64)
     change reduce (w _ + w 1) = _
     rw [w_add,norm (by omega),show (2*i%2049+1)%2049 = (2*i+1)%2049 by omega]
   have src' : Buffer (v.getReg .x19) := by rw [hold.reg _ (by decide)]; exact src
-  have g := symRun_sound gather (here 125 11 (by decide)) v pv (by
+  have g := symRun_sound gather (prog.here 125 11 (by decide)) v pv (by
     simp only [Result.obligs,gather.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,BinOp.eval,
       show (5#64).toNat%64 = 5 from rfl,lo,hi']
     repeat' first | apply And.intro | exact (src'.room (by omega)).valid _ (by decide) (by decide))
@@ -109,32 +112,33 @@ theorem body (h : Hash) (hp : s.pc = pc 91) (p : Port s) (m : s.getReg .x23 = 20
     {i base n : Nat} (hi : i < 2049) (ix : s.getReg .x22 = w i)
     (start : (s.getReg .x22 <<< (14:Nat)) + s.getReg .x27 = w base)
     (fit : base+256*n < 2^64)
-    (choice : if s.getReg .x31 = 0 then s.getReg .x24 = w (256*n) else n = 35) :
-    ∃ t, Run h s t (1+n) ∧ t.pc = pc 203 ∧ Hold s t := by
-  have a := symRun_sound enter (here 91 3 (by decide)) s hp True.intro
+    (choice : if s.getReg .x31 = 0 then s.getReg .x24 = w (256*n) else n = 35)
+    (prog : Program := .signer) :
+    ∃ t, RunOn prog.im h s t (1+n) ∧ t.pc = pc 203 ∧ Hold s t := by
+  have a := symRun_sound enter (prog.here 91 3 (by decide)) s hp True.intro
   let u := enter.res.toState s
   have au : Hold s u := ⟨SymState.regsPreserved rfl _ _, fun _ _ => rfl⟩
   have pu : u.pc = if (s.getReg .x31 == 0) then pc 119 else pc 94 := rfl
   have xu : u.getReg .x4 = w base := start
-  have firstCall : ∃ v, Run h s v 1 ∧ Hold s v ∧ v.pc = pc 193 ∧
+  have firstCall : ∃ v, RunOn prog.im h s v 1 ∧ Hold s v ∧ v.pc = pc 193 ∧
       v.getReg .x4 = w base ∧ v.getReg .x28 = w (base+256*n) := by
     simp only [beq_iff_eq] at pu
     split at choice
     next z =>
-      obtain ⟨v,_,d,pv,xv,yv,av⟩ := children (pu.trans (if_pos z)) m src hi ix
-      obtain ⟨t,b,bt⟩ := pair_call pv (av.port (au.port p)) h
-      refine ⟨_,(Run.steps (a.trans d)).trans b,(au.trans av).trans bt.toHold,bt.next,
+      obtain ⟨v,_,d,pv,xv,yv,av⟩ := children (pu.trans (if_pos z)) m src hi ix prog
+      obtain ⟨t,b,bt⟩ := pair_call pv (av.port (au.port p)) h prog
+      refine ⟨_,(RunOn.steps (a.trans d)).trans b,(au.trans av).trans bt.toHold,bt.next,
         bt.base.trans (xv.trans xu),?_⟩
       rw [bt.tag,yv,xu]
       change w base + s.getReg .x24 = _
       rw [choice,w_add]
     next z =>
-      obtain ⟨v,b,bv⟩ := seed_call (pu.trans (if_neg z)) (au.port p) h
-      refine ⟨_,(Run.steps a).trans b,au.trans bv.toHold,bv.next,bv.base.trans xu,?_⟩
+      obtain ⟨v,b,bv⟩ := seed_call (pu.trans (if_neg z)) (au.port p) h prog
+      refine ⟨_,(RunOn.steps a).trans b,au.trans bv.toHold,bv.next,bv.base.trans xu,?_⟩
       rw [bv.tag,xu,w_add,choice]
   obtain ⟨v,b,g,pv,xv,yv⟩ := firstCall
   have ok : Room (v.getReg .x30) := by rw [g.reg _ (by decide)]; exact slot
-  obtain ⟨t,c,pt,f⟩ := chain h pv (g.port p) ok fit xv yv
+  obtain ⟨t,c,pt,f⟩ := chain h pv (g.port p) ok fit xv yv prog
   exact ⟨_,b.trans c,pt,g.trans f⟩
 
 #print axioms children

@@ -42,6 +42,14 @@ single 64-byte request each.
 
 Here is why there are no further debits.
 
+* In the failure-log image,
+  [OrdinaryRows.run](../../src/SignLogRingRowsUncapped2752.lean) checks
+  the 155 instructions at 0x6a8c and follows rows 45 down to 2
+  through the entry to the copy loop at 0x6cf8. It charges the
+  degrees in the packed records. When those give the fixed price,
+  `Done.execute` recovers the same three block totals for every
+  continuation fuel. The row buffers and path stores leave the
+  failure log and menu parameters intact.
 * Seed 11a0 belongs to initial setup. The scan reads the next digest
   at 1268 once per answer, before any lower tree. The next scan
   uses the advanced counter and saved seed. The one-block scan

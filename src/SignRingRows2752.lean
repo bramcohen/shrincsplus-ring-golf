@@ -18,10 +18,11 @@ variable {d j n : Nat}
 shrincs_block swap := symRun {} (part 209 9) (pc 209) 9
 
 theorem finish (hp : s.pc = pc 209) (hj : j < 45)
-    (r : Site d (j+1) (width d (j+1)) n s) :
-    ∃ t, Steps image s 9 9 t ∧ t.pc = (if 2 ≤ j then pc 63 else pc 218) ∧
+    (r : Site d (j+1) (width d (j+1)) n s)
+    (prog : Program := .signer) :
+    ∃ t, Steps prog.im s 9 9 t ∧ t.pc = (if 2 ≤ j then pc 63 else pc 218) ∧
       Start d j t ∧ t.mem = s.mem := by
-  have a := symRun_sound swap (here 209 9 (by decide)) s hp True.intro
+  have a := symRun_sound swap (prog.here 209 9 (by decide)) s hp True.intro
   have sub : s.getReg .x9 + 18446744073709551615#64 = w j := by
     rw [r.row]
     exact bv_add_neg_one (by omega)
@@ -43,17 +44,18 @@ theorem finish (hp : s.pc = pc 209) (hj : j < 45)
   · change s.getReg .x19 = w (buffer j)
     rw [r.src,buffer,buffer,show (j+1+1)%2 = j%2 by omega]
 
-theorem row (h : Hash) (hp : s.pc = pc 63) (hj : j < 45) (r : Start d (j+1) s) :
-    ∃ t, Run h s t (width d (j+1) * (1+degree s (j+1))) ∧
+theorem row (h : Hash) (hp : s.pc = pc 63) (hj : j < 45) (r : Start d (j+1) s)
+    (prog : Program := .signer) :
+    ∃ t, RunOn prog.im h s t (width d (j+1) * (1+degree s (j+1))) ∧
       t.pc = (if 2 ≤ j then pc 63 else pc 218) ∧ Start d j t ∧ Frame s t := by
-  obtain ⟨u,_,a,pu,ru,mem⟩ := setup hp r (by omega)
+  obtain ⟨u,_,a,pu,ru,mem⟩ := setup hp r (by omega) prog
   obtain ⟨v,b,pv,rv,f⟩ := columns h (by omega) ru
-    (pu.trans (if_pos (width_pos _ _)).symm) (width d (j+1)) (Nat.zero_add _)
-  obtain ⟨t,c,pt,rt,out⟩ := finish pv hj rv
+    (pu.trans (if_pos (width_pos _ _)).symm) (width d (j+1)) (Nat.zero_add _) prog
+  obtain ⟨t,c,pt,rt,out⟩ := finish pv hj rv prog
   have g : Frame s u := fun _ _ => by rw [MachineState.getMem,mem]; rfl
   have q : Frame v t := fun _ _ => by rw [MachineState.getMem,out]; rfl
   refine ⟨_,?_,pt,rt,(g.trans f).trans q⟩
-  simpa only [Nat.zero_add,Nat.add_zero] using ((Run.steps a).trans b).trans (.steps c)
+  simpa only [Nat.zero_add,Nat.add_zero] using ((RunOn.steps a).trans b).trans (.steps c)
 
 def blocks (s : MachineState) (d : Nat) : Nat → Nat
   | 0 => 0
@@ -66,21 +68,23 @@ theorem Frame.blocks_eq (f : Frame s t) (k : Nat) (hk : k ≤ 44) :
   | succ k ih => rw [blocks,blocks,f.degree_eq (by omega),ih (by omega)]
 
 theorem descend (h : Hash) (k : Nat) (hk : k ≤ 44) (r : Start d (k+1) s)
-    (hp : s.pc = if 2 ≤ k+1 then pc 63 else pc 218) :
-    ∃ t, Run h s t (blocks s d k) ∧ t.pc = pc 218 ∧ Start d 1 t ∧ Frame s t := by
+    (hp : s.pc = if 2 ≤ k+1 then pc 63 else pc 218)
+    (prog : Program := .signer) :
+    ∃ t, RunOn prog.im h s t (blocks s d k) ∧ t.pc = pc 218 ∧ Start d 1 t ∧ Frame s t := by
   induction k generalizing s with
   | zero =>
     rw [if_neg (by decide)] at hp
     exact ⟨_,.steps (Steps.refl _),hp,r,fun _ _ => rfl⟩
   | succ k ih =>
-    obtain ⟨u,a,pu,ru,f⟩ := row h (hp.trans (if_pos (by omega))) (by omega) r
+    obtain ⟨u,a,pu,ru,f⟩ := row h (hp.trans (if_pos (by omega))) (by omega) r prog
     obtain ⟨t,b,pt,rt,g⟩ := ih (by omega) ru pu
     rw [f.blocks_eq k (by omega)] at b
     exact ⟨_,a.trans b,pt,rt,f.trans g⟩
 
-theorem run (h : Hash) (hp : s.pc = 0x6a8c) (r : Start d 45 s) :
-    ∃ t, Run h s t (blocks s d 44) ∧ t.pc = 0x6cf8 ∧ Start d 1 t ∧ Frame s t :=
-  descend h 44 (by decide) r hp
+theorem run (h : Hash) (hp : s.pc = 0x6a8c) (r : Start d 45 s)
+    (prog : Program := .signer) :
+    ∃ t, RunOn prog.im h s t (blocks s d 44) ∧ t.pc = 0x6cf8 ∧ Start d 1 t ∧ Frame s t :=
+  descend h 44 (by decide) r hp prog
 
 /-- Projection of the three bounds used to start the short rows. -/
 theorem Start.short (r : Start d 1 s) :
