@@ -408,3 +408,47 @@ The local lemma name changed along with the external reference.
 The venue checker's size results therefore describe broken
 packages. The root equality test does not check this reference.
 The estimate needs remeasurement after repairing the renamer.
+
+### RP-1 on the joint #623 and bundle tree
+
+Run `python3 -IB docs/reduction/scripts/size_rp1_closing_2752.py`.
+The script merges bramcohen/bundle-0101e at b3f589989c with the
+indicated #623 or RP-1 pin using git merge-tree. It walks both
+Uniform2752CertificateReduced and Images2752 with the build
+tool's header_imports. It excludes the external ShrincsGolf
+library and counts raw blob bytes once per local module.
+The final flags record reachability of OutsideTripleOwnerKeepTotal,
+ChainWarmFour, JointShiftDeck and JointMonotone, in that order.
+
+| Cumulative pin | Modules | Source B | Removed B | Added B | Change on common paths B | Net change B |
+|---|---:|---:|---:|---:|---:|---:|
+| f490388a89, control | 15,170 | 62,757,447 | | | | |
+| 1775d3c2a0, Rim invoice | 15,045 | 62,246,869 | 511,204 | 0 | +626 | −510,578 |
+| 13fc94fdb7, older Warm | 15,044 | 62,240,631 | 6,290 | 0 | +52 | −6,238 |
+| 105c9621bd, supplied deck | 15,044 | 62,241,308 | 0 | 0 | +677 | +677 |
+| 78a223ddf7, generic owner | 15,042 | 62,234,965 | 10,738 | 4,101 | +294 | −6,343 |
+| 57c116f118, forward price | 15,044 | 62,236,438 | 4,955 | 7,959 | −1,531 | +1,473 |
+
+These are measured source bytes against the previous row. The
+total decrease is 521,009 B. The invoice step removes 125 modules.
+The second step removes just ChainWarmFour from this closure.
+The third changes the statements and their use while preserving
+the dependency set. The fourth removes three modules and adds
+one. The fifth removes one module and adds three.
+JointShiftDeck remains reachable throughout, including
+through JointShiftJoined. The supplied-deck consumer still
+needs a proof of Due and the charge for the same deck. The
+size screen neither checks elaboration nor prices that missing
+supplier. A source byte does not imply a packed byte saved.
+
+At 57c116f118 there are two imports of JointShiftDeck, one in
+LocalFourNatural and one in JointShiftJoined. Detaching either
+individually loses zero modules. Detaching both exposes 1,860
+raw bytes in just the deck proof. JointShiftForwardPrice still
+imports JointShiftDeckValue. Removing both the proof and value
+exposes 3,440 raw bytes. The row computation remains reachable
+through JointShiftFused and the roll through JointShiftAdd and
+JointShiftZero. Removing both plus JointShiftForwardPrice exposes
+25,665 raw bytes. These are measured import cuts with no charge
+for the absent proofs and no overlap credit. Both JointShiftJoined
+and JointShiftWild consume the forward price.
