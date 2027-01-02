@@ -3,7 +3,6 @@ import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Algebra.Polynomial.Eval.Degree
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Data.Nat.Choose.Bounds
-import Mathlib.Analysis.Complex.Exponential
 
 /-!
 # EXT-2: adaptive early hits against counter-mode short `R` are Poisson dominated (`AdaptivePoissonDom.lean`)
@@ -596,11 +595,6 @@ theorem sum_smp_one {ν : Ω → ℝ} (hν : ∑ b, ν b = 1) :
   simp_rw [h1, sum_mu]
   simp [hν]
 
-theorem P0_sum {ν : Ω → ℝ} (hν : ∑ b, ν b = 1) : ∑ ξ : M → Smp G Ω, P0 ν ξ = 1 := by
-  unfold P0
-  have h := Fintype.prod_sum (fun (_ : M) (s : Smp G Ω) => mu (fun _ => ν) s.1 / Fintype.card G)
-  rw [← h]
-  simp [sum_smp_one hν]
 
 /-- **Generating-polynomial domination** from the honest initial state. -/
 theorem domination_init {ν : Ω → ℝ} {c : ℝ} (hP : PotHyp acc d T hitP Φ ν c) (hν : ∑ b, ν b = 1)
@@ -628,43 +622,6 @@ theorem factorial_moment_le {ν : Ω → ℝ} {c : ℝ} (hP : PotHyp acc d T hit
   simp only [finsetSum_coeff, coeff_C_mul, coeff_one_add_X_pow, coeff_lin_pow] at h
   refine h.trans (mul_le_mul_of_nonneg_right ?_ (pow_nonneg hP.c_nonneg j))
   exact_mod_cast Nat.choose_le_choose j hQ
-
-/-- **Tail bound**: `Pr[K ≥ j] ≤ C(Q, j)·c^j ≤ (Q·c)^j / j!`. -/
-theorem tail_le {ν : Ω → ℝ} {c : ℝ} (hP : PotHyp acc d T hitP Φ ν c) (hν : ∑ b, ν b = 1)
-    (hν0 : ∀ b, 0 ≤ ν b) (hΦ0 : ∀ s, Φ ∅ s = 0) (t : GTree M G Ω) {Q : ℕ} (hQ : qb t ≤ Q) (j : ℕ) :
-    ∑ ξ, P0 ν ξ * (if j ≤ earlyHits acc d T hitP t ξ then (1 : ℝ) else 0) ≤ (Q.choose j : ℝ) * c ^ j ∧
-      (Q.choose j : ℝ) * c ^ j ≤ ((Q : ℝ) * c) ^ j / j.factorial := by
-  constructor
-  · refine le_trans (sum_le_sum fun ξ _ => mul_le_mul_of_nonneg_left ?_ (P0_nonneg hν0 ξ))
-      (factorial_moment_le hP hν hν0 hΦ0 t hQ j)
-    split_ifs with hj
-    · exact_mod_cast Nat.choose_pos hj
-    · exact Nat.cast_nonneg _
-  · rw [mul_pow, mul_div_right_comm]
-    exact mul_le_mul_of_nonneg_right (Nat.choose_le_pow_div j Q) (pow_nonneg hP.c_nonneg j)
-
-/-- **Poisson-MGF domination**: `E[z^K] ≤ (1 + (z − 1)c)^Q ≤ exp((z − 1)·c·Q)` for every `z ≥ 1`. -/
-theorem mgf_le {ν : Ω → ℝ} {c : ℝ} (hP : PotHyp acc d T hitP Φ ν c) (hν : ∑ b, ν b = 1)
-    (hν0 : ∀ b, 0 ≤ ν b) (hΦ0 : ∀ s, Φ ∅ s = 0) (t : GTree M G Ω) {Q : ℕ} (hQ : qb t ≤ Q) {z : ℝ}
-    (hz : 1 ≤ z) :
-    ∑ ξ, P0 ν ξ * z ^ earlyHits acc d T hitP t ξ ≤ (1 + (z - 1) * c) ^ Q ∧
-      (1 + (z - 1) * c) ^ Q ≤ Real.exp ((z - 1) * c * Q) := by
-  have hc := hP.c_nonneg
-  have hz1 : 0 ≤ z - 1 := by linarith
-  have h := (domination_init hP hν hν0 hΦ0 t).eval_le hz1
-  simp only [eval_finsetSum, eval_mul, eval_C, eval_pow, eval_add, eval_one, eval_X] at h
-  have hbase : 1 ≤ 1 + (z - 1) * c := by nlinarith
-  constructor
-  · calc ∑ ξ, P0 ν ξ * z ^ earlyHits acc d T hitP t ξ
-          = ∑ ξ, P0 ν ξ * (1 + (z - 1)) ^ earlyHits acc d T hitP t ξ := by
-            refine sum_congr rfl fun ξ _ => ?_; congr 2; ring
-        _ ≤ (1 + c * (z - 1)) ^ qb t := h
-        _ = (1 + (z - 1) * c) ^ qb t := by ring
-        _ ≤ (1 + (z - 1) * c) ^ Q := pow_le_pow_right₀ hbase hQ
-  · calc (1 + (z - 1) * c) ^ Q ≤ Real.exp ((z - 1) * c) ^ Q := by
-          refine pow_le_pow_left₀ (by linarith) ?_ Q
-          linarith [Real.add_one_le_exp ((z - 1) * c)]
-      _ = Real.exp ((z - 1) * c * Q) := by rw [← Real.exp_nat_mul]; ring_nf
 
 end Game
 
@@ -1084,96 +1041,7 @@ theorem early_hits_factorial_moment (hn : 0 < n) (hp0 : 0 < p) (hp1 : p ≤ 1) (
   factorial_moment_le (potHyp_L d T L hn hp0 hp1) (sum_νA hn)
     (fun ω => div_nonneg (by unfold bw; split_ifs <;> linarith) (Nat.cast_nonneg _)) (ΦL_empty d T L) t hQ j
 
-/-- **RT3-A, tails.** `Pr[K_L ≥ j] ≤ C(Q, j)·q^j ≤ (Q·q)^j / j!`, `q = (2 − p)|L|/(n|G|)`. -/
-theorem early_hits_tail (hn : 0 < n) (hp0 : 0 < p) (hp1 : p ≤ 1) (t : GTree M G (Ans n))
-    {Q : ℕ} (hQ : qb t ≤ Q) (j : ℕ) :
-    ∑ ξ, P0 (νA p n) ξ * (if j ≤ earlyHitsL d T L t ξ then (1 : ℝ) else 0) ≤
-      ((Q : ℝ) * ((2 - p) * L.card / (n * Fintype.card G))) ^ j / j.factorial := by
-  obtain ⟨h1, h2⟩ := tail_le (potHyp_L d T L hn hp0 hp1) (sum_νA hn)
-    (fun ω => div_nonneg (by unfold bw; split_ifs <;> linarith) (Nat.cast_nonneg _)) (ΦL_empty d T L) t hQ j
-  exact h1.trans h2
-
-/-- **RT3-A, Poisson-MGF domination** (`ε = 0`): for every `z ≥ 1`,
-    `E[z^{K_L}] ≤ exp((z − 1)·(2 − p)·Q·|L| / (|G|·n))`. -/
-theorem early_hits_mgf (hn : 0 < n) (hp0 : 0 < p) (hp1 : p ≤ 1) (t : GTree M G (Ans n))
-    {Q : ℕ} (hQ : qb t ≤ Q) {z : ℝ} (hz : 1 ≤ z) :
-    ∑ ξ, P0 (νA p n) ξ * z ^ earlyHitsL d T L t ξ ≤
-      Real.exp ((z - 1) * ((2 - p) * Q * L.card / (Fintype.card G * n))) := by
-  obtain ⟨h1, h2⟩ := mgf_le (potHyp_L d T L hn hp0 hp1) (sum_νA hn)
-    (fun ω => div_nonneg (by unfold bw; split_ifs <;> linarith) (Nat.cast_nonneg _)) (ΦL_empty d T L) t hQ hz
-  refine (h1.trans h2).trans (le_of_eq ?_)
-  congr 1; field_simp
-
-/-- `Q·q ≤ 2^31 / n` for the design: `Q ≤ 2^127` `H_msg` queries, `|G| = 2^97`, `q = (2 − p)|L|/(n|G|)`, `|L| = 1`. -/
-theorem Qq_le_design {Q : ℕ} (hQ : Q ≤ 2 ^ 127) (hp0 : 0 < p) (hn : 0 < n) (hG : Fintype.card G = 2 ^ 97)
-    (hL : L.card = 1) :
-    (Q : ℝ) * ((2 - p) * L.card / (n * Fintype.card G)) ≤ 2 ^ 31 / n := by
-  have hnR : (0 : ℝ) < n := by exact_mod_cast hn
-  have hQR : (Q : ℝ) ≤ 2 ^ 127 := by exact_mod_cast hQ
-  have hQ0 : (0 : ℝ) ≤ Q := Nat.cast_nonneg Q
-  have hG' : (Fintype.card G : ℝ) = 2 ^ 97 := by rw [hG]; push_cast; ring
-  have hL' : (L.card : ℝ) = 1 := by rw [hL]; simp
-  rw [hG', hL', le_div_iff₀ hnR]
-  calc (Q : ℝ) * ((2 - p) * 1 / (n * 2 ^ 97)) * n = Q * (2 - p) / 2 ^ 97 := by field_simp
-    _ ≤ 2 ^ 31 := by rw [div_le_iff₀ (by positivity)]; nlinarith
-
 end Instance
-
-/-! ## 6. Interface for EXT-3 (`VariableTapeCoupling` / `BlindBoundMaxForm`) -/
-
-/-- **Interface.** Under the finite law `π`, the factorial moments of the count `K` are dominated by those of
-    `Bin(Q, q)`: `E[C(K, j)] ≤ C(Q, j)·q^j` for every `j`. This is exactly what `early_hits_factorial_moment`
-    proves for the adaptive early-hit count (`adaptiveEarlyHitBound_game`); it yields the Poisson tail
-    `Pr[K ≥ j] ≤ (Q·q)^j / j!` (`tail_le`) consumed by `ConvolvedOccupancy97`. A convex combination of laws that
-    satisfy the bound satisfies it (`mix`), so the bound survives conditioning on any side information that the
-    adversary may use (fix it, apply the bound to the resulting tree, average). -/
-structure AdaptiveEarlyHitBound {Ξ : Type*} [Fintype Ξ] (π : Ξ → ℝ) (K : Ξ → ℕ) (Q : ℕ) (q : ℝ) : Prop where
-  prob_nonneg : ∀ ξ, 0 ≤ π ξ
-  prob_sum : ∑ ξ, π ξ = 1
-  q_nonneg : 0 ≤ q
-  factorial_moment : ∀ j, ∑ ξ, π ξ * ((K ξ).choose j : ℝ) ≤ (Q.choose j : ℝ) * q ^ j
-
-namespace AdaptiveEarlyHitBound
-
-variable {Ξ : Type*} [Fintype Ξ] {π : Ξ → ℝ} {K : Ξ → ℕ} {Q : ℕ} {q : ℝ}
-
-/-- **Tail**: `Pr[K ≥ j] ≤ C(Q, j)·q^j ≤ (Q·q)^j / j!`. -/
-theorem tail_le (h : AdaptiveEarlyHitBound π K Q q) (j : ℕ) :
-    ∑ ξ, π ξ * (if j ≤ K ξ then (1 : ℝ) else 0) ≤ ((Q : ℝ) * q) ^ j / j.factorial := by
-  refine le_trans (sum_le_sum fun ξ _ => mul_le_mul_of_nonneg_left ?_ (h.prob_nonneg ξ))
-    ((h.factorial_moment j).trans ?_)
-  · split_ifs with hj
-    · exact_mod_cast Nat.choose_pos hj
-    · exact Nat.cast_nonneg _
-  · rw [mul_pow, mul_div_right_comm]
-    exact mul_le_mul_of_nonneg_right (Nat.choose_le_pow_div j Q) (pow_nonneg h.q_nonneg j)
-
-/-- **Mixtures**: if every law `π i` satisfies the bound, so does `Σ_i λ_i π_i` (`λ ≥ 0`, `Σ λ = 1`). -/
-theorem mix {ι : Type*} [Fintype ι] {πs : ι → Ξ → ℝ} (lam : ι → ℝ) (hlam0 : ∀ i, 0 ≤ lam i)
-    (hlam1 : ∑ i, lam i = 1) (h : ∀ i, AdaptiveEarlyHitBound (πs i) K Q q) (hq : 0 ≤ q) :
-    AdaptiveEarlyHitBound (fun ξ => ∑ i, lam i * πs i ξ) K Q q := by
-  refine ⟨fun ξ => sum_nonneg fun i _ => mul_nonneg (hlam0 i) ((h i).prob_nonneg ξ), ?_, hq, fun j => ?_⟩
-  · rw [sum_comm]; simp_rw [← mul_sum, fun i => (h i).prob_sum, mul_one]; exact hlam1
-  · calc ∑ ξ, (∑ i, lam i * πs i ξ) * ((K ξ).choose j : ℝ)
-        = ∑ i, lam i * ∑ ξ, πs i ξ * ((K ξ).choose j : ℝ) := by
-          simp_rw [sum_mul, mul_sum]; rw [sum_comm]; exact sum_congr rfl fun i _ => sum_congr rfl
-            fun ξ _ => by ring
-      _ ≤ ∑ i, lam i * ((Q.choose j : ℝ) * q ^ j) :=
-          sum_le_sum fun i _ => mul_le_mul_of_nonneg_left ((h i).factorial_moment j) (hlam0 i)
-      _ = (Q.choose j : ℝ) * q ^ j := by rw [← sum_mul, hlam1, one_mul]
-
-end AdaptiveEarlyHitBound
-
-/-- **RT3-A as the EXT-3 interface**: the adaptive early-hit count with labels in `L` satisfies
-    `AdaptiveEarlyHitBound` with `q = (2 − p)|L|/(n|G|)`. -/
-theorem adaptiveEarlyHitBound_game {G : Type*} [AddCommGroup G] [Fintype G] [DecidableEq G] (d : G) (T : ℕ)
-    {n : ℕ} (L : Finset (Fin n)) {M : Type*} [Fintype M] [DecidableEq M] {p : ℝ} (hn : 0 < n) (hp0 : 0 < p)
-    (hp1 : p ≤ 1) (t : GTree M G (Ans n)) {Q : ℕ} (hQ : qb t ≤ Q) :
-    AdaptiveEarlyHitBound (P0 (νA p n)) (earlyHitsL d T L t) Q ((2 - p) * L.card / (n * Fintype.card G)) := by
-  have hν0 : ∀ ω : Ans n, 0 ≤ νA p n ω := fun ω =>
-    div_nonneg (by unfold bw; split_ifs <;> linarith) (Nat.cast_nonneg _)
-  exact ⟨P0_nonneg hν0, P0_sum (sum_νA hn), (potHyp_L d T L hn hp0 hp1).c_nonneg,
-    early_hits_factorial_moment d T L hn hp0 hp1 t hQ⟩
 
 end
 
