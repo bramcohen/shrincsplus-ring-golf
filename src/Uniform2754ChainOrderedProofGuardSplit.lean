@@ -24,19 +24,19 @@ namespace Close
 
 variable (v : Population k n p.val x) (xs : List (Cover.Mark (Fin n))) (z : Cover.Mark (Fin n))
 
-def admit (v : Population k n j x) (xs : List (Cover.Mark (Fin n))) := ((owners xs ∪ v.C)ᶜ).filter (lateReady v)
+def admitSet (v : Population k n j x) (xs : List (Cover.Mark (Fin n))) := ((owners xs ∪ v.C)ᶜ).filter (lateReady v)
 
 def block (V L : Finset (Fin n)) (a b : ℕ) :=
   (∏ i ∈ V,unscaled v xs L i) *
     guardFold V (color v xs z L) (charge (p:=p) v xs z L) a b
 
 def pooled (V : Finset (Fin n)) (a b : ℕ) :=
-  ∑ L∈(V∩admit v xs).powerset,block (p:=p) v xs z V L a b
+  ∑ L∈(V∩admitSet v xs).powerset,block (p:=p) v xs z V L a b
 
 theorem initial : scaledInvoice (p:=p) v xs z=pooled (p:=p) v xs z univ 0 0 := by
-  have eq : sectors v xs=(admit v xs).powerset := by
+  have eq : sectors v xs=(admitSet v xs).powerset := by
     ext L
-    simp only [sectors,mem_filter,mem_powerset,admit]
+    simp only [sectors,mem_filter,mem_powerset,admitSet]
     exact ⟨fun h i hi => mem_filter.mpr ⟨h.1 hi,h.2 i hi⟩,
       fun h => ⟨fun i hi => (mem_filter.mp (h hi)).1,fun i hi => (mem_filter.mp (h hi)).2⟩⟩
   unfold scaledInvoice pooled block
@@ -72,21 +72,21 @@ theorem blockStep (V L : Finset (Fin n)) (a b : ℕ) {i : Fin n} (hi : i∉V) :
   rw [prod_insert hi,guardFoldStep _ _ _ _ _ hi]
   split <;> ring
 
-def rise (v : Population k n j x) (xs : List (Cover.Mark (Fin n))) (i : Fin n) := if i∈admit v xs then pointRate (begins v i) else 0
+def rise (v : Population k n j x) (xs : List (Cover.Mark (Fin n))) (i : Fin n) := if i∈admitSet v xs then pointRate (begins v i) else 0
 
 theorem partStep (V : Finset (Fin n)) (a b : ℕ) {i : Fin n} (hi : i∉V) :
     pooled (p:=p) v xs z (insert i V) a b =
       pooled (p:=p) v xs z V a b + charge (p:=p) v xs z ∅ i *
       (if color v xs z ∅ i then pooled (p:=p) v xs z V (a+1) b else pooled (p:=p) v xs z V a (b+1)) +
       rise v xs i * (pooled (p:=p) v xs z V a b + pooled (p:=p) v xs z V (a+1) b) := by
-  have ix : i∉V∩admit v xs := fun h => hi (mem_inter.mp h).1
-  have small (L : Finset (Fin n)) (h : L∈(V∩admit v xs).powerset) : i∉L :=
+  have ix : i∉V∩admitSet v xs := fun h => hi (mem_inter.mp h).1
+  have small (L : Finset (Fin n)) (h : L∈(V∩admitSet v xs).powerset) : i∉L :=
     fun m => ix (mem_powerset.mp h m)
-  have base : (∑ L∈(V∩admit v xs).powerset,block (p:=p) v xs z (insert i V) L a b) =
+  have base : (∑ L∈(V∩admitSet v xs).powerset,block (p:=p) v xs z (insert i V) L a b) =
       pooled (p:=p) v xs z V a b + charge (p:=p) v xs z ∅ i *
       (if color v xs z ∅ i then pooled (p:=p) v xs z V (a+1) b else pooled (p:=p) v xs z V a (b+1)) := by
     unfold pooled
-    have eq (L : Finset (Fin n)) (h : L∈(V∩admit v xs).powerset) :
+    have eq (L : Finset (Fin n)) (h : L∈(V∩admitSet v xs).powerset) :
         color v xs z L i = color v xs z ∅ i := by simp [color,small L h]
     split <;> rename_i c <;> rw [mul_sum,←sum_add_distrib] <;> refine sum_congr rfl fun L h => ?_ <;>
       rw [blockStep _ _ _ _ _ _ _ hi,eq L h] <;>
@@ -95,8 +95,8 @@ theorem partStep (V : Finset (Fin n)) (a b : ℕ) {i : Fin n} (hi : i∉V) :
 
   rw [←base]
   unfold pooled
-  by_cases m : i∈admit v xs
-  · have eq : insert i V ∩ admit v xs=insert i (V∩admit v xs) := by
+  by_cases m : i∈admitSet v xs
+  · have eq : insert i V ∩ admitSet v xs=insert i (V∩admitSet v xs) := by
       ext y
       by_cases h : y=i <;> simp [h,m]
     obtain ⟨hn,hr⟩ := mem_filter.mp m
@@ -110,7 +110,7 @@ theorem partStep (V : Finset (Fin n)) (a b : ℕ) {i : Fin n} (hi : i∉V) :
     rw [blockStep _ _ _ _ _ _ _ hi]
     simp only [unscaled,charge,color,ns,nc,if_false,mem_insert_self,if_true,decide_true,
       ignored _ _ _ V L _ _ hi,rise,if_pos m,one_mul]
-  have eq : insert i V ∩ admit v xs=V∩admit v xs := by
+  have eq : insert i V ∩ admitSet v xs=V∩admitSet v xs := by
     ext y
     by_cases h : y=i <;> simp [h,m]
   simp [eq,rise,m]
@@ -135,7 +135,7 @@ theorem ordinary (V : Finset (Fin n)) (free : V ⊆ (owners xs)ᶜ) (a b : ℕ) 
   | @insert i V hi ih =>
     have s : V⊆(owners xs)ᶜ := (subset_insert _ _).trans free
     have no := mem_compl.mp (free (mem_insert_self ..))
-    have eq : rise v xs i=liftRate v i := by simp [rise,admit,liftRate,no]
+    have eq : rise v xs i=liftRate v i := by simp [rise,admitSet,liftRate,no]
     have l : 0<1+liftRate v i := add_pos_of_pos_of_nonneg (by norm_num) (liftNN v i)
     rw [partStep _ _ _ _ _ _ hi,ih s,ih s,ih s,tallyInsert _ _ _ _ _ hi,eq]
     by_cases inC : i∈v.C
@@ -162,7 +162,7 @@ theorem reduce (mz : z∈xs) :
         exact out (mem_insert_of_mem (mem_compl.mpr n))
       have good : i∉S∪V := fun h => (mem_union.mp h).elim hi out
       rw [insert_union,partStep _ _ _ _ _ _ good]
-      simp [charge,m,no,rise,admit,ih ((subset_insert ..).trans h)]
+      simp [charge,m,no,rise,admitSet,ih ((subset_insert ..).trans h)]
   have eq := clear Vᶜ (Subset.refl _)
   rw [show Vᶜ∪V=univ by ext i;by_cases h : i∈V <;> simp [h]] at eq
   have m := owns mz
@@ -170,7 +170,7 @@ theorem reduce (mz : z∈xs) :
   rw [initial,eq,Fourth.linear]
   unfold V
   rw [partStep _ _ _ _ _ _ out]
-  simp [rise,admit,color,charge,m,ordinary (p:=p) v xs z _ (Subset.refl _)]
+  simp [rise,admitSet,color,charge,m,ordinary (p:=p) v xs z _ (Subset.refl _)]
 #print axioms reduce
 
 end Close

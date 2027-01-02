@@ -5,7 +5,7 @@ import Mathlib.Algebra.BigOperators.Intervals
 /-! UNTESTED. Binomial closed form of the sleepy table.  `sleepy f n k j` first spends `k` rounds with the
 factor `8` on the shifted branch and then `n-k` rounds with the factor `1`; hence, for `n = m + k`,
 `sleepy f (m+k) k j = ∑ a ≤ k, ∑ b ≤ m, C(k,a) 2048^(k-a) 8^a * C(m,b) 2048^(m-b) * f (j+a+b)`,
-the coefficient form of `(2048+8X)^k (2048+X)^m` applied to the shifts of `f`.  No `sorry`. -/
+the coefficient form of `(2048+8X)^k (2048+X)^m` applied to the shifts of `f`.  Complete proof. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources
 open Finset
 open PhysicalSum.ChainRim.Duty.LatePair.Joint

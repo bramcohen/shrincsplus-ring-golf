@@ -96,13 +96,13 @@ theorem finish {ok : Slot → Prop} {n : ℕ} {f : Table} {W : ℕ → Table}
     {zs xs ys : List Slot} (arrange : zs.Perm (xs ++ ys))
     (len : xs.length + ys.length = n)
     (ordinary : ∀ p ∈ xs, p.safe ∧ ok p)
-    (special : ∀ p ∈ ys, p.safe) (admit : allowed ys) :
+    (special : ∀ p ∈ ys, p.safe) (hAllow : allowed ys) :
     run zs f 0 0 ≤ cap := by
   rw [perm arrange,run_append]
   have upper := (cert.bound xs (by omega) ordinary).run_le ys (by omega) special
   refine (upper 0 0 (by omega)).trans ?_
   rw [show xs.length = n-ys.length by omega]
-  exact last ys admit (by omega)
+  exact last ys hAllow (by omega)
 
 def stepRate (p : ℚ × ℚ) (f : Table) : Table :=
   fun a b => f a b + p.1 * f (a+1) b + p.2 * f a (b+1)
