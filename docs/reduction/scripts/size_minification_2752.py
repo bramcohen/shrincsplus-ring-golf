@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import sys
 
-packer, stage = map(Path, sys.argv[1:])
+packer, stage = map(Path, sys.argv[1:3])
 sys.path.insert(0, str(packer / "generators"))
 import Base85PackR3 as r3
 import MinSyntaxR1 as r1
@@ -27,6 +27,10 @@ installed_completeness sub_completeness decodeNat""".split())
 exclude = {"Base85Codec2752"} | {m for m in files if m.startswith("ShrincsGolf")}
 mapping = r1.collect_rename_map(files, frozen, exclude)
 print("names", len(mapping))
+if len(sys.argv) == 4:
+    import json
+    Path(sys.argv[3]).write_text(json.dumps({v: k for k, v in mapping.items()}, sort_keys=True))
+    sys.exit(0)
 totals = Counter()
 for mod, src in files.items():
     rename = {} if mod == "Base85Codec2752" else mapping

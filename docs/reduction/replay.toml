@@ -2946,3 +2946,7 @@ missing = "Requires the paired original and re-encoded frame sources and the pin
 [size_stream_probe_2752]
 note = "SizeRecode2752.md"
 missing = "Requires the paired original and re-encoded bin and load sources and pinned Lean environment."
+
+[size_repeat_2752]
+note = "SizeRepeat2752.md"
+missing = "Needs the external RT-01 emitted venue tree and corresponding inverse R1 name map."
