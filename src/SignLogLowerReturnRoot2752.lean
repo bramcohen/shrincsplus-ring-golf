@@ -10,7 +10,9 @@ open Alias29.U2752.Signer.Scan
 open Attached (Layer resultPC)
 open Attached.Route.LowerCall (parent Preserved Environment Again slots)
 open Stores.UpperOffer (regs count query Outside)
-open Stores.UpperOffer.Callback (Veto Away Unchanged)
+open Stores.UpperOffer.Callback (Veto Away Unchanged drawn decoded index status)
+open Uniform2752.CountScreen (layer)
+open Uniform2752.CountScreen.Draw (accept)
 open Alias29.U2752.LogHeap.Logical (Inputs Heap RootHit AtSeek Same Side
   query_congr query_eq again_seek)
 open TargetStages (stop)
@@ -58,6 +60,64 @@ theorem rootAction (h : Hash) (hit : RootHit l I H s) (env : Environment l s)
   exact ⟨u,t,1+k,same,pc,eu,more,p.trans path,q.trans tr,price,by omega,
     frame.trans keep,fun a lo hi => (banks a lo hi).trans (same.mem a),out⟩
 
+/-- The physical callback reports status one precisely for a screened draw at its carry. -/
+theorem screened_offer_status (l : Layer) (s : MachineState) (a : BitVec 256) :
+    accept (parent l).idx (s.getMem 0x18f0).toNat
+      (fun d => decide ((layer (parent l).idx).Screened d)) a = true ↔
+    status (parent l) s a = 1 := by
+  let tree := parent l
+  have accepted : accept tree.idx (s.getMem 0x18f0).toNat
+      (fun d => decide ((layer tree.idx).Screened d)) a = true ↔
+      drawn tree s a ∧ (layer tree.idx).Screened (decoded tree a) := by
+    unfold accept
+    rw [Uniform2752.CountScreen.Draw.decode_eq tree.lt]
+    by_cases small : (Uniform2752.CountScreen.Draw.read a).toNat < Uniform2752.CountScreen.Draw.cutoff tree.idx
+    · simp [small,drawn,decoded,index,Option.any_some,Bool.and_eq_true,beq_iff_eq]
+    · simp [small,drawn,Option.any_none]
+  change accept tree.idx (s.getMem 0x18f0).toNat
+      (fun d => decide ((layer tree.idx).Screened d)) a = true ↔ status tree s a = 1
+  rw [accepted]
+  unfold status
+  by_cases wasDrawn : drawn tree s a
+  · rw [if_pos wasDrawn]
+    by_cases screened : (layer tree.idx).Screened (decoded tree a)
+    · simp [wasDrawn,screened]
+    · rw [if_neg screened]
+      split <;> simp [wasDrawn,screened] <;> decide
+  · simp [wasDrawn] <;> decide
+
+/-- The accepted-answer predicate at the root hit, using a fixed carried value. -/
+def screenedRootOffer (l : Layer) (h : Hash) (carry : ℕ) (s : MachineState) : Bool :=
+  accept (parent l).idx carry (fun d => decide ((layer (parent l).idx).Screened d))
+    (h (query (parent l) s))
+
+theorem RootAction.resume_screened_false {carry : ℕ} (act : RootAction h l s u t k)
+    (again : Again h l u t) (fixed : (s.getMem 0x18f0).toNat = carry) :
+    screenedRootOffer l h carry s = false := by
+  rw [Bool.eq_false_iff]
+  intro accepted
+  have same : screenedRootOffer l h (u.getMem 0x18f0).toNat u = true := by
+    rw [screenedRootOffer,act.same.mem 0x18f0,query_congr (parent l) act.same,fixed]
+    exact accepted
+  exact (by decide : (0 : Word) ≠ 1)
+    ((again_zero again).symm.trans ((screened_offer_status l u _).mp same))
+
+theorem RootAction.selected_screened_true {carry : ℕ} (act : RootAction h l s u t k)
+    (selected : t.getReg .x10 = 1) (fixed : (s.getMem 0x18f0).toNat = carry) :
+    screenedRootOffer l h carry s = true := by
+  have one : status (parent l) u (h (query (parent l) u)) = 1 := by
+    rcases act.result with ⟨_,_,zero,_⟩ | ⟨_,done⟩
+    · exact False.elim ((by decide : (0 : Word) ≠ 1) (zero.symm.trans selected))
+    · cases done.exit with
+      | stop _ back => exact False.elim ((by decide : (4 : Word) ≠ 1) (back.2.symm.trans selected))
+      | last _ _ back => exact False.elim ((by decide : (0 : Word) ≠ 1) (back.2.symm.trans selected))
+      | resume _ _ go => exact False.elim ((by decide : (0x2000 : Word) ≠ 1) (go.src.symm.trans selected))
+      | veto _ _ back => exact False.elim ((by decide : (0 : Word) ≠ 1) (back.2.symm.trans selected))
+      | select yes _ _ _ => exact yes
+  have accepted := (screened_offer_status l u _).mpr one
+  rw [act.same.mem 0x18f0,query_congr (parent l) act.same,fixed] at accepted
+  exact accepted
+
 theorem rootPair (a : RootAction h l s u t k) (d : RootAction h l b v z j)
     (left : RootHit l I H s) (right : RootHit l I H b) (sd : Side l s b) :
     query (parent l) s = query (parent l) b ∧ CallbackPair h l u t v z := by
@@ -87,6 +147,9 @@ theorem RootAction.resumeAt (a : RootAction h l s u t k) (hit : RootHit l I H s)
     again_slots again,(debitOne again.done a.more).trans num,lt,by omega⟩
 
 #print axioms rootAction
+#print axioms screened_offer_status
+#print axioms RootAction.resume_screened_false
+#print axioms RootAction.selected_screened_true
 #print axioms rootPair
 #print axioms RootAction.resumeAt
 end Alias29.U2752.SignerLog.Scan.Offers

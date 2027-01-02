@@ -57,6 +57,41 @@ theorem live_keys (i : ℕ) (j : Level)
     · exact ⟨⟨_,mem⟩,fun h e l' => (found ⟨h,e,l'⟩).elim⟩
   exact ⟨fun k l c => (chooseKey k l c).choose,fun k l c => (chooseKey k l c).choose_spec⟩
 
+def LiveCutUnread (i : ℕ) (j : Level) : Prop :=
+  let top := Top.root Top.scanFull sk
+  ∀ g : D → BitVec 256,
+    liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i ((m,g) : Sample D) = some j →
+    scanQuery sub sk i ((m,g) : Sample D) ∉ callsG sk m g (cutT sk top m tree0 mark0 i g)
+
+theorem live_class_update_of_unread (i : ℕ) (j : Level)
+    (unread : LiveCutUnread sk m tree0 mark0 i j)
+    (q : ℕ → Level → K D → D) (valid : OnLive sk (Top.root Top.scanFull sk) m tree0 mark0 q)
+    (c : K D) (hex : ∃ g, kap sk (Top.root Top.scanFull sk) m tree0 mark0 i g = c ∧ liveAt sub sk (keyedView tree0 (Top.root Top.scanFull sk)) (keyedView mark0 (Top.root Top.scanFull sk)) i ((m, g) : Sample D) = some j)
+    (h : D → BitVec 256) (a : BitVec 256) :
+    kap sk (Top.root Top.scanFull sk) m tree0 mark0 i h = c ↔
+      kap sk (Top.root Top.scanFull sk) m tree0 mark0 i (Function.update h (q i j c) a) = c := by
+  let top := Top.root Top.scanFull sk
+  obtain ⟨g,rfl,live⟩ := hex
+  let C := kap sk top m tree0 mark0 i
+  let r := q i j (C g)
+  have forward (u : D → BitVec 256) (eq : C u = C g) (b : BitVec 256) :
+      C (Function.update u r b) = C g := by
+    have reached : liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i
+        ((m,u) : Sample D) = some j := (liveAt_class eq).trans live
+    have key : (r : Query) = scanQuery sub sk i ((m,u) : Sample D) :=
+      valid i j (C g) u eq reached
+    refine (kap_update sk top m tree0 mark0 r key ?_ ?_ b).trans eq
+    · rw [key]
+      exact unread u reached
+    · rw [key]
+      exact hkey_of_tree sk (Top.root_scanFull_tree sk) m i u
+  change C h = C g ↔ C (Function.update h r a) = C g
+  refine ⟨fun eq => forward h eq a,?_⟩
+  intro eq
+  have back := forward _ eq (h r)
+  rw [Function.update_idem,Function.update_eq_self] at back
+  exact back
+
 theorem live_class_update (i : ℕ) (j : Level)
     (entry : ∀ g : D → BitVec 256,
       liveAt sub sk (keyedView tree0 (Top.root Top.scanFull sk))
@@ -71,14 +106,12 @@ theorem live_class_update (i : ℕ) (j : Level)
     (h : D → BitVec 256) (a : BitVec 256) :
     kap sk (Top.root Top.scanFull sk) m tree0 mark0 i h = c ↔
       kap sk (Top.root Top.scanFull sk) m tree0 mark0 i (Function.update h (q i j c) a) = c := by
-  obtain ⟨g,rfl,hl⟩ := hex
-  have seed := seedSeen_on_live sk m tree0 mark0 i j g hl
-  rw [← view_iff_kap hl seed,← view_iff_kap hl seed]
-  exact live_update_iff sk (Top.root Top.scanFull sk) m tree0 mark0 hl seed (Top.root_scanFull_tree sk)
-    entry step _ (valid i j _ g rfl hl) h a
+  exact live_class_update_of_unread sk m tree0 mark0 i j
+    (fun g live => hunread_of_gaps (entry g live) (step g live) live) q valid c hex h a
 
 #print axioms live_keys
 #print axioms live_class_update
+#print axioms live_class_update_of_unread
 
 end FreshCut
 end

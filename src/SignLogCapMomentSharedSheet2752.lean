@@ -173,6 +173,63 @@ theorem sheet15Flow_shared_bound (j : Level) :
   push_cast
   rfl
 
+
+private def sharedStageIndex (s : Fin 3) (n : ℕ) : Fin 4 :=
+  ⟨s.val - n, (Nat.sub_le _ _).trans_lt (s.isLt.trans (by decide))⟩
+
+/-- Success multipliers for the remaining HT stages, then Owner. -/
+def sharedBackA (s : Fin 3) (n : ℕ) : ℝ :=
+  if n < s.val then (stageA (sharedStageIndex s n) : ℝ)
+  else sharedWidthCap * (ownerCoeffA0Q : ℝ)
+
+/-- Failure multipliers for the remaining HT stages, then Owner. -/
+def sharedBackF (s : Fin 3) (n : ℕ) : ℝ :=
+  if n < s.val then (stageF (sharedStageIndex s n) : ℝ)
+  else sharedWidthCap * (ownerCoeffF0Q : ℝ)
+
+theorem sharedBackA_nonneg (s : Fin 3) (n : ℕ) : 0 ≤ sharedBackA s n := by
+  unfold sharedBackA
+  split
+  · have h : ∀ k : Fin 4, 0 ≤ stageA k := by decide +kernel
+    exact_mod_cast h (sharedStageIndex s n)
+  · have h : 0 ≤ ownerCoeffA0Q := by decide +kernel
+    exact mul_nonneg sharedWidthCap_nonneg (by exact_mod_cast h)
+
+theorem sharedBackF_nonneg (s : Fin 3) (n : ℕ) : 0 ≤ sharedBackF s n := by
+  unfold sharedBackF
+  split
+  · have h : ∀ k : Fin 4, 0 ≤ stageF k := by decide +kernel
+    exact_mod_cast h (sharedStageIndex s n)
+  · have h : 0 ≤ ownerCoeffF0Q := by decide +kernel
+    exact mul_nonneg sharedWidthCap_nonneg (by exact_mod_cast h)
+
+/-- The backward stage chain has the installed affine value at the width cap. -/
+theorem sharedBack_eq_aff (j : Level) (s : Fin 3) :
+    Chain.back (s.val + 1) (sharedBackA s) (sharedBackF s)
+      (nextValAt quotes15 j : ℝ) (priceQ 154 : ℝ) 0 =
+    sharedSlope j s * sharedWidthCap + sharedOffset j s := by
+  fin_cases s
+  · change Chain.back 1 (sharedBackA 0) (sharedBackF 0) _ _ 0 = _
+    rw [Chain.back_lt (by decide : 0 < 1), Chain.back_ge (by decide : ¬ 1 < 1)]
+    simp [sharedBackA, sharedBackF, sharedSlope, sharedSlopeQ, sharedOffset, sharedOffsetQ, ownerSlope]
+    push_cast
+    ring
+  · change Chain.back 2 (sharedBackA 1) (sharedBackF 1) _ _ 0 = _
+    rw [Chain.back_lt (by decide : 0 < 2), Chain.back_lt (by decide : 1 < 2),
+      Chain.back_ge (by decide : ¬ 2 < 2)]
+    simp [sharedBackA, sharedBackF, sharedStageIndex, sharedSlope, sharedSlopeQ,
+      sharedOffset, sharedOffsetQ, ownerSlope]
+    push_cast
+    ring
+  · change Chain.back 3 (sharedBackA 2) (sharedBackF 2) _ _ 0 = _
+    rw [Chain.back_lt (by decide : 0 < 3), Chain.back_lt (by decide : 1 < 3),
+      Chain.back_lt (by decide : 2 < 3), Chain.back_ge (by decide : ¬ 3 < 3)]
+    simp [sharedBackA, sharedBackF, sharedStageIndex, sharedSlope, sharedSlopeQ,
+      sharedOffset, sharedOffsetQ, ownerSlope]
+    push_cast
+    ring
+
+
 namespace FreshCut
 
 variable {D : Finset Query} (sk : SecretKey) (m : Message)
@@ -204,6 +261,9 @@ def SharedInputs.ofSheet (i : ℕ) (j : Level)
 #print axioms sharedWidthCap_nonneg
 #print axioms zWidth_le_sharedWidthCap
 #print axioms sheet15Flow_shared_bound
+#print axioms sharedBackA_nonneg
+#print axioms sharedBackF_nonneg
+#print axioms sharedBack_eq_aff
 #print axioms SharedInputs.ofSheet
 
 end FreshCut

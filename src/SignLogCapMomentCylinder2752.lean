@@ -1204,7 +1204,7 @@ private theorem coupleStep_preserves {Q I : Type} [DecidableEq Q] [DecidableEq I
         · exact Function.update_of_ne (fun h => hrep.1 (h ▸ hq)) _ _
         · exact Function.update_of_ne (fun h => hrep.2 (h ▸ hidx)) _ _
 
-private theorem coupleRun_unused {Q I : Type} [DecidableEq Q] [DecidableEq I]
+theorem coupleRun_unused {Q I : Type} [DecidableEq Q] [DecidableEq I]
     (stepReq : ℕ → List (BitVec 256) → Option (Q × I))
     (z₀ : Q → BitVec 256) (ω₀ : I → BitVec 256) :
     ∀ t,

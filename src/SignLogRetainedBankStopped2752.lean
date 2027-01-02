@@ -20,10 +20,10 @@ set_option maxRecDepth 22000
 
 variable {sk : SecretKey} {m : Message} {h : Hash} {tree : MachineState} {p : Node × Node}
 
-theorem BootProof.Returned.initialKept (ret : BootProof.Returned sk m h p tree)
+theorem BootProof.Returned.initialKept_exact (ret : BootProof.Returned sk m h p tree)
     (pair : evalWithAnswerFn h (root scanFull sk) = some p) :
-    ∃ s, ExitLink image h (tailEntry sk m) s 4416150000 ∧
-      ScanKept (tailEntry sk m) tree h (mark p) [] 0 0 s ∧
+    ExitLink image h (tailEntry sk m) (evalWithAnswerFn h (startup sk m)) 4416150000 ∧
+      ScanKept (tailEntry sk m) tree h (mark p) [] 0 0 (evalWithAnswerFn h (startup sk m)) ∧
       PaidProgressKept (tailEntry sk m) tree h (mark p) (visit sk m) := by
   obtain ⟨d,room,safe,span⟩ := ret.boot
   have limit := room.trans (show 4416150000 ≤ CYCLE_LIMIT by decide +kernel)
@@ -41,7 +41,7 @@ theorem BootProof.Returned.initialKept (ret : BootProof.Returned sk m h p tree)
   have start : Started sk m h (evalWithAnswerFn h (startup sk m)) :=
     ⟨by rw [trace]; exact safe,rfl⟩
   have body := selectedKept sk m h p tree pair ret (owner_startup d room span) start
-  refine ⟨_,?_,⟨scan,?_⟩,paidOfSelectedKept body start⟩
+  refine ⟨?_,⟨scan,?_⟩,paidOfSelectedKept body start⟩
   · have cost : frontSteps sk m h ≤ 4416150000 := by rw [steps,ticks]; exact room
     have link := stopped_link image h scanStop CYCLE_LIMIT (tailEntry sk m)
     rw [startup,evalWithAnswerFn_bind,evalWithAnswerFn_pure]
@@ -53,6 +53,13 @@ theorem BootProof.Returned.initialKept (ret : BootProof.Returned sk m h p tree)
     intro q hq
     unfold Alias29.U2752.Retained.Bank at hq
     exact first_mem _ q (by omega)
+
+theorem BootProof.Returned.initialKept (ret : BootProof.Returned sk m h p tree)
+    (pair : evalWithAnswerFn h (root scanFull sk) = some p) :
+    ∃ s, ExitLink image h (tailEntry sk m) s 4416150000 ∧
+      ScanKept (tailEntry sk m) tree h (mark p) [] 0 0 s ∧
+      PaidProgressKept (tailEntry sk m) tree h (mark p) (visit sk m) :=
+  ⟨_,ret.initialKept_exact pair⟩
 
 #print axioms BootProof.Returned.initialKept
 end Alias29.U2752.LogCap
