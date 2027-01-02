@@ -98,6 +98,59 @@ theorem isSelected (act : (cache R L one two).active p) (yes : R p = some a)
   rw [Cache.selected,dif_pos ok,if_pos valid]
   rfl
 
+/-- The chosen rank may change label without changing its selected source or exclusions. -/
+theorem selected_update_chosen {L' : Vectors}
+    (one' : Slot → Lab → BitVec 256) (two' : Slot → Slot → Lab → Lab → BitVec 256)
+    (act : (cache R L one two).active p) (yes : R p = some a) {s : Slot} (pos : s.p = widen (packed p))
+    {c : Block.Column p} (dec : Block.decode p s = some c) (i : Rank p c.sector) (w : Alphabet)
+    (pick : a.pick c.owner c.sector = some i) (present : a.present c.owner c.sector i)
+    (update : L' p c.owner c.sector c.step = Function.update (L p c.owner c.sector c.step) i w)
+    (others : ∀ t, t ≠ s → (lookup R L' t).1 = (lookup R L t).1)
+    (allowed : wireLabel w ∉ (lookup R L s).1.toFinset.erase (wireLabel (L p c.owner c.sector c.step i))) :
+    ∃ j, (cache R L one two).selected s = some j ∧ (cache R L' one' two').selected s = some j ∧
+      (cache R L' one' two').value j = wireLabel w ∧
+      (cache R L' one' two').excluded j = (cache R L one two).excluded j := by
+  let old := cache R L one two
+  let new := cache R L' one' two'
+  have variableSlot : Installed.Supplier.VariableSlot s := by
+    by_contra no
+    rw [Block.decode, if_neg no] at dec
+    cases dec
+  have nodup : (lookup R L s).1.Nodup := act.2 s pos variableSlot
+  obtain ⟨picked', nodup', excluded⟩ := lookup_update_chosen L L' yes pos dec i w pick present update nodup allowed
+  have act' : new.active p := by
+    refine ⟨act.1, ?_⟩
+    intro t atPos isVariable
+    change (lookup R L' t).1.Nodup
+    by_cases same : t = s
+    · exact same.symm ▸ nodup'
+    · rw [others t same]
+      exact act.2 t atPos isVariable
+  have picked : old.chosen s = some (wireLabel (L p c.owner c.sector c.step i)) := by
+    change (lookup R L s).2 = _
+    simp [lookupAt R L pos, yes, observe, dec, pick]
+  have chosen' : new.chosen s = some (wireLabel w) := picked'
+  have mem' : wireLabel w ∈ new.labels s := by
+    have mem := presentMem L' yes pos dec i present
+    rw [update, Function.update_self] at mem
+    exact mem
+  have oldValid : old.valid s := ⟨⟨p, pos, act⟩, _, picked, presentMem L yes pos dec i present⟩
+  have newValid : new.valid s := ⟨⟨p, pos, act'⟩, _, chosen', mem'⟩
+  let j : Var := some ⟨s, variableSlot⟩
+  have oldValue : old.value j = wireLabel (L p c.owner c.sector c.step i) := by
+    simp [j, Cache.value, oldValid, picked]
+  have newValue : new.value j = wireLabel w := by
+    simp [j, Cache.value, newValid, chosen']
+  refine ⟨j, ?_, ?_, newValue, ?_⟩
+  · simp [j, Cache.selected, variableSlot, oldValid]
+  · simp [j, Cache.selected, variableSlot, newValid]
+  · ext x
+    have mem := Iff.of_eq (congrArg (fun E : Finset Lab => x ∈ E) excluded)
+    change (new.valid s ∧ x ∈ new.labels s ∧ x ≠ new.value j) ↔
+      (old.valid s ∧ x ∈ old.labels s ∧ x ≠ old.value j)
+    simp only [newValid, oldValid, true_and, oldValue, newValue]
+    simpa only [Finset.mem_erase, List.mem_toFinset, and_comm] using mem
+
 theorem pairMember (vis : m.visits = (cache R L one two).examined)
     (act : (cache R L one two).active p) (active : m.active p)
     (yes : R p = some a) (cov : a.Covered) (h : t.val < 2) (i : Rank p t)
@@ -132,6 +185,7 @@ theorem pairMember (vis : m.visits = (cache R L one two).examined)
 #print axioms excluded_card
 #print axioms binary_iff
 #print axioms isSelected
+#print axioms selected_update_chosen
 #print axioms pairMember
 end Ordered
 

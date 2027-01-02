@@ -176,6 +176,27 @@ theorem chosenMem (L : Vectors) (yes : R p = some r) (cov : r.Covered)
   refine ⟨_,?_,presentMem L yes pos dec i h⟩
   simp only [lookupAt R L pos,yes,observe,dec,eq,Option.map_some]
 
+/-- Change the chosen label of an observed column while preserving the other labels. -/
+theorem lookup_update_chosen (L L' : Vectors) (yes : R p = some r) (pos : s.p = widen (packed p))
+    (dec : Block.decode p s = some c) (i : Rank p c.sector) (w : Alphabet)
+    (pick : r.pick c.owner c.sector = some i) (present : r.present c.owner c.sector i)
+    (update : L' p c.owner c.sector c.step = Function.update (L p c.owner c.sector c.step) i w)
+    (nodup : (lookup R L s).1.Nodup)
+    (allowed : wireLabel w ∉ (lookup R L s).1.toFinset.erase (wireLabel (L p c.owner c.sector c.step i))) :
+    (lookup R L' s).2 = some (wireLabel w) ∧ (lookup R L' s).1.Nodup ∧
+      (lookup R L' s).1.toFinset.erase (wireLabel w) =
+        (lookup R L s).1.toFinset.erase (wireLabel (L p c.owner c.sector c.step i)) := by
+  let S := live r c.owner c.sector
+  let v := L p c.owner c.sector c.step
+  have inside : i ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, present⟩
+  have old : (lookup R L s).1 = column S v := by
+    simp [lookupAt R L pos, yes, observe, dec, S, v]
+  have new : lookup R L' s = (column S (Function.update v i w), some (wireLabel w)) := by
+    simp [lookupAt R L' pos, yes, observe, dec, pick, update, S, v]
+  rw [old] at nodup allowed
+  rw [new, old]
+  exact ⟨rfl, column_update_excluded S v i inside w nodup allowed⟩
+
 theorem observeEq {l m : Width.Labels (width p) Alphabet} (cov : r.Covered)
     (sets : ∀ o t, live r o t = live a o t) (picks : ∀ o t, r.pick o t = a.pick o t)
     (same : ∀ o t d i, i ∈ live r o t → l o t d i = m o t d i) (s : Slot) :
@@ -208,6 +229,7 @@ theorem extract {b : Cache} (L : Vectors) (yes : R p = some r)
 #print axioms lookup_length_le
 #print axioms presentMem
 #print axioms chosenMem
+#print axioms lookup_update_chosen
 #print axioms observeEq
 #print axioms extract
 end Ordered
