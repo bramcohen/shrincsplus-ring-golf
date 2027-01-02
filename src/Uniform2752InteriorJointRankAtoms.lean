@@ -57,7 +57,7 @@ theorem rankTokens (b : Nat) (M : MaskIn) (hn : M.n = radix b) :
   · rw [ones,List.length_finRange,hn]
   · intro t _ r _
     unfold rankToken
-    rw [tokenWeight,List.length_finRange,hn]; exact Nat.le_refl _
+    rw [tokenWeight,List.length_finRange,hn]
   · intro t _ r _ x hx
     obtain ⟨y,_,hy⟩ := List.mem_flatMap.mp hx
     obtain ⟨u,_,rfl⟩ := List.mem_map.mp hy
