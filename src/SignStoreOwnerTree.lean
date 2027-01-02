@@ -111,10 +111,18 @@ private theorem image_at (h : Height) : CodeAt image h.entry h.code := by
 private theorem valid_rows (h : Height) : rowsValid h.rows 1 := by
   cases h <;> repeat' first | refine And.intro (by decide) ⟨⟨⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩,?_⟩ | exact True.intro
 
-shrincs_block beginTree := symRun {} setup 0x1000#64 19
-shrincs_block endFour := symRun {} (Height.finish .four) 0x7780#64 6
-shrincs_block endFive := symRun {} (Height.finish .five) 0x7f64#64 6
-shrincs_block endSix := symRun {} (Height.finish .six) 0x87c8#64 6
+abbrev beginTree.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r3 := (.c 0x100000#64), r4 := (.c 0x101040#64), r5 := (.c 0#64), r6 := (.c 0x101040#64), r8 := (.c 1#64), r9 := (.c 0x104000#64), r10 := (.c 0x2000#64), r11 := (.c 64#64), r12 := (.c 0x2040#64), r13 := (.c 0x101000#64), r14 := (.c 0#64) }, [(⟨none, 0x2008#64⟩, (.reg .x11)), (⟨none, 0x100010#64⟩, (.bin (.st .w 0) (.ld (.c 0x100010#64)) (.c 0xb0505#64))), (⟨none, 0x100008#64⟩, (.reg .x11)), (⟨none, 0x100000#64⟩, (.reg .x1))], []⟩, (.c 0x104c#64), .fuel, 19, 19⟩
+theorem beginTree : (symRun {} setup 0x1000#64 19) = some beginTree.res := by rfl
+abbrev endFour.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.reg .x6), r7 := (.c 0#64), r26 := (.c 0#64), r27 := (.c 131#64), r28 := (.c 0x1017c0#64) }, [], []⟩, (.c 0x7798#64), .fuel, 6, 6⟩
+theorem endFour : (symRun {} (Height.finish .four) 0x7780#64 6) = some endFour.res := by rfl
+abbrev endFive.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.reg .x6), r7 := (.c 0#64), r26 := (.c 0#64), r27 := (.c 131#64), r28 := (.c 0x101fc0#64) }, [], []⟩, (.c 0x7f7c#64), .fuel, 6, 6⟩
+theorem endFive : (symRun {} (Height.finish .five) 0x7f64#64 6) = some endFive.res := by rfl
+abbrev endSix.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.reg .x6), r7 := (.c 0#64), r26 := (.c 0#64), r27 := (.c 131#64), r28 := (.c 0x102fc0#64) }, [], []⟩, (.c 0x87e0#64), .fuel, 6, 6⟩
+theorem endSix : (symRun {} (Height.finish .six) 0x87c8#64 6) = some endSix.res := by rfl
 
 /-- Heap traversal starts at the root in first-pass mode. -/
 structure Seeking (h : Height) (t : MachineState) : Prop where

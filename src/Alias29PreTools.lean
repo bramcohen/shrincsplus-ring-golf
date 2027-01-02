@@ -65,8 +65,12 @@ structure UBFAt (s : MachineState) (tr lf cr : Nat) (m : Word) : Prop where
   refused : s.getMem (ubA 120) = BitVec.ofNat 64 SKIP_K
   state : s.getMem (ubA 144) = 0#64
 def CODE_open_pad := unpack 32 36 Sections.CODE_open_pad
-shrincs_block lowCheck := symRun {} (CODE_open_pad.take 2) Sign.PC_CODE_open_pad 60
-shrincs_block lowJump := symRun {} ((CODE_open_pad.drop 2).take 1) (Sign.PC_CODE_open_pad + 8#64) 60
+abbrev lowCheck.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.c 3#64) }, [], []⟩, (.ite .eq (.reg .x8) (.c 3#64) (.c 0x3424#64) (.c 0x3420#64)), .branch, 2, 2⟩
+theorem lowCheck : (symRun {} (CODE_open_pad.take 2) Sign.PC_CODE_open_pad 60) = some lowCheck.res := by rfl
+abbrev lowJump.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0x3cd0#64), .jump, 1, 1⟩
+theorem lowJump : (symRun {} ((CODE_open_pad.drop 2).take 1) (Sign.PC_CODE_open_pad + 8#64) 60) = some lowJump.res := by rfl
 
 theorem lowRoute {l : Nat} (hl : l < 3) : FullRoute Sign.image entSG l := by
   intro s hp h8

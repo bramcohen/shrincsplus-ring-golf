@@ -76,10 +76,22 @@ private def cfA1 : List (BitVec 32) := coefsC.take 13
 private def cfA2 : List (BitVec 32) := (coefsC.drop 13).take 1
 private def cfA3 : List (BitVec 32) := (coefsC.drop 14).take 25
 private def cfE : List (BitVec 32) := (coefsC.drop 70).take 9
-shrincs_block cfSymA1 := symRun {} cfA1 0x1000#64 30
-shrincs_block cfSymA2 := symRun {} cfA2 0x1000#64 30
-shrincs_block cfSymA3 := symRun { noAlias := true } cfA3 0x1000#64 30
-shrincs_block cfSymE := symRun {} cfE 0x1000#64 30
+abbrev cfSymA1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .mul (.reg .x12) (.c 12#64))
+  let e1 : E := (.bin .sub (.reg .x13) e0)
+  ⟨⟨{ RegFile.init with r2 := (.bin .add (.reg .x2) (.c 0xffffffffffffffb0#64)), r5 := (.c 12#64), r6 := e0, r13 := e1 }, [(⟨(some (.reg .x2)), 0xfffffffffffffff0#64⟩, (.reg .x23)), (⟨(some (.reg .x2)), 0xffffffffffffffe8#64⟩, (.reg .x22)), (⟨(some (.reg .x2)), 0xffffffffffffffe0#64⟩, (.reg .x21)), (⟨(some (.reg .x2)), 0xffffffffffffffd8#64⟩, (.reg .x20)), (⟨(some (.reg .x2)), 0xffffffffffffffd0#64⟩, (.reg .x19)), (⟨(some (.reg .x2)), 0xffffffffffffffc8#64⟩, (.reg .x18)), (⟨(some (.reg .x2)), 0xffffffffffffffc0#64⟩, (.reg .x9)), (⟨(some (.reg .x2)), 0xffffffffffffffb0#64⟩, (.reg .x1))], [.valid ⟨(some (.reg .x2)), 0xfffffffffffffff0#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffe8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffe0#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffd8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffd0#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffc8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffc0#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffb0#64⟩ 8]⟩, (.ite .ltu e1 (.c 12#64) (.c 0x1038#64) (.c 0x1034#64)), .branch, 13, 16⟩
+theorem cfSymA1 : (symRun {} cfA1 0x1000#64 30) = some cfSymA1.res := by rfl
+abbrev cfSymA2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.reg .x5) }, [], []⟩, (.c 0x1004#64), .endOfCode, 1, 1⟩
+theorem cfSymA2 : (symRun {} cfA2 0x1000#64 30) = some cfSymA2.res := by rfl
+abbrev cfSymA3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x13) (.c 6#64))
+  let e1 : E := (.bin .add (.reg .x14) e0)
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := (.bin .or (.bin .or (.bin .sll (.reg .x10) (.c 12#64)) (.bin .sll (.reg .x12) (.c 16#64))) (.c 1#64)), r7 := (.c 0x10000000#64), r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x4000#64), r16 := (.c 0x1000#64), r18 := (.c 0x4000#64), r19 := (.reg .x14), r20 := (.bin .add e1 (.c 32#64)) }, [(⟨none, 0x1038#64⟩, (.c 0#64)), (⟨none, 0x1030#64⟩, (.c 0#64)), (⟨none, 0x1028#64⟩, (.c 0#64)), (⟨none, 0x1020#64⟩, (.c 0#64)), (⟨none, 0x1018#64⟩, (.ld (.c 24#64))), (⟨none, 0x1010#64⟩, (.ld (.c 16#64))), (⟨none, 0x1008#64⟩, (.reg .x11)), (⟨(some (.reg .x14)), 0x320#64⟩, e1)], [.ne ⟨none, 24#64⟩ ⟨(some (.reg .x14)), 0x320#64⟩, .ne ⟨none, 16#64⟩ ⟨(some (.reg .x14)), 0x320#64⟩, .valid ⟨(some (.reg .x14)), 0x320#64⟩ 8]⟩, (.c 0x1064#64), .endOfCode, 25, 25⟩
+theorem cfSymA3 : (symRun { noAlias := true } cfA3 0x1000#64 30) = some cfSymA3.res := by rfl
+abbrev cfSymE.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.ld (.reg .x2)), r2 := (.bin .add (.reg .x2) (.c 80#64)), r9 := (.ld (.bin .add (.reg .x2) (.c 16#64))), r18 := (.ld (.bin .add (.reg .x2) (.c 24#64))), r19 := (.ld (.bin .add (.reg .x2) (.c 32#64))), r20 := (.ld (.bin .add (.reg .x2) (.c 40#64))), r21 := (.ld (.bin .add (.reg .x2) (.c 48#64))), r22 := (.ld (.bin .add (.reg .x2) (.c 56#64))), r23 := (.ld (.bin .add (.reg .x2) (.c 64#64))) }, [], [.valid ⟨(some (.reg .x2)), 64#64⟩ 8, .valid ⟨(some (.reg .x2)), 56#64⟩ 8, .valid ⟨(some (.reg .x2)), 48#64⟩ 8, .valid ⟨(some (.reg .x2)), 40#64⟩ 8, .valid ⟨(some (.reg .x2)), 32#64⟩ 8, .valid ⟨(some (.reg .x2)), 24#64⟩ 8, .valid ⟨(some (.reg .x2)), 16#64⟩ 8, .valid ⟨(some (.reg .x2)), 0#64⟩ 8]⟩, (.c 0x1024#64), .endOfCode, 9, 9⟩
+theorem cfSymE : (symRun {} cfE 0x1000#64 30) = some cfSymE.res := by rfl
 private theorem cfIndA1 : allPcIndep cfA1 = true := rfl
 private theorem cfIndA2 : allPcIndep cfA2 = true := rfl
 private theorem cfIndA3 : allPcIndep cfA3 = true := rfl

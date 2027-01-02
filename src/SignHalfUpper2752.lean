@@ -28,11 +28,26 @@ private def testCode := (code.drop 3).take 2
 private def skipCode := (code.drop 5).take 3
 private def emitCode := (code.drop 8).take 6
 
-shrincs_block start := symRun {} startCode 0x20b0 1
-shrincs_block down := symRun {} downCode 0x20b4 2
-shrincs_block test := symRun {} testCode 0x20bc 2
-shrincs_block skipPart := symRun {} skipCode 0x20c4 3
-shrincs_block emit := symRun {} emitCode 0x20d0 6
+abbrev start.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r7 := (.c 0x2000#64) }, [], []⟩, (.c 0x20b4#64), .fuel, 1, 1⟩
+theorem start : (symRun {} startCode 0x20b0 1) = some start.res := by rfl
+abbrev down.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sub (.reg .x11) (.reg .x7))
+  ⟨⟨{ RegFile.init with r11 := e0, r28 := e0 }, [], []⟩, (.c 0x20bc#64), .fuel, 2, 2⟩
+theorem down : (symRun {} downCode 0x20b4 2) = some down.res := by rfl
+abbrev test.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x11))
+  ⟨⟨{ RegFile.init with r5 := e0 }, [], [.valid ⟨(some (.reg .x11)), 0#64⟩ 8]⟩, (.ite .ltu (.reg .x10) e0 (.c 0x20d0#64) (.c 0x20c4#64)), .branch, 2, 2⟩
+theorem test : (symRun {} testCode 0x20bc 2) = some test.res := by rfl
+abbrev skipPart.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r10 := (.bin .sub (.reg .x10) (.reg .x5)), r11 := (.bin .add (.reg .x11) (.c 0xfffffffffffffff8#64)) }, [], []⟩, (.c 0x20bc#64), .jump, 3, 3⟩
+theorem skipPart : (symRun {} skipCode 0x20c4 3) = some skipPart.res := by rfl
+abbrev emit.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sub (.reg .x28) (.reg .x11))
+  let e1 : E := (.bin .srl e0 (.c 3#64))
+  let e2 : E := (.bin .add (.reg .x14) (.c 0xffffffffffffffff#64))
+  ⟨⟨{ RegFile.init with r6 := e1, r13 := (.bin .add (.reg .x13) (.c 8#64)), r14 := e2 }, [(⟨(some (.reg .x13)), 0#64⟩, e1)], [.valid ⟨(some (.reg .x13)), 0#64⟩ 8]⟩, (.ite .ne e2 (.c 0#64) (.c 0x20b4#64) (.c 0x20e8#64)), .branch, 6, 6⟩
+theorem emit : (symRun {} emitCode 0x20d0 6) = some emit.res := by rfl
 
 def clobber : List Reg := [.x5,.x6,.x10,.x11,.x13,.x14,.x28]
 def loop (k : Nat) : Word := if k = 0 then 0x20e8 else 0x20b4

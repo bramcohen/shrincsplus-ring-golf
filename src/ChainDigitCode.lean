@@ -130,10 +130,24 @@ def finish : List (BitVec 32) := [0x00030513, 0x00038593, 0x000f8613]
 def code : List (BitVec 32) :=
   setup ++ [0x04080663] ++ pack ++ [0x73] ++ update ++ [0xfb9ff06f] ++ finish ++ [0x8067]
 
-shrincs_block initRun := symRun {} setup 0x1000#64 18
-shrincs_block pre := symRun {} pack 0x1000#64 6
-shrincs_block post := symRun {} update 0x1000#64 12
-shrincs_block outRun := symRun {} finish 0x1000#64 4
+abbrev initRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x15) (.c 33#64))
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := (.reg .x10), r7 := (.reg .x11), r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x1040#64), r13 := (.bin .add (.reg .x13) e0), r17 := e0, r29 := (.c 131#64), r30 := (.c 0x200000000#64), r31 := (.reg .x12) }, [(⟨none, 0x1038#64⟩, (.c 0#64)), (⟨none, 0x1030#64⟩, (.c 0#64)), (⟨none, 0x1028#64⟩, (.c 0#64)), (⟨none, 0x1020#64⟩, (.c 0#64)), (⟨none, 0x1008#64⟩, (.reg .x14))], []⟩, (.c 0x1044#64), .endOfCode, 17, 17⟩
+theorem initRun : (symRun {} setup 0x1000#64 18) = some initRun.res := by rfl
+abbrev pre.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x31) (.c 40#64))
+  let e1 : E := (.bin .or (.reg .x13) e0)
+  ⟨⟨{ RegFile.init with r17 := e1 }, [(⟨(some (.reg .x10)), 24#64⟩, (.reg .x7)), (⟨(some (.reg .x10)), 16#64⟩, (.reg .x6)), (⟨(some (.reg .x10)), 0#64⟩, e1)], [.valid ⟨(some (.reg .x10)), 24#64⟩ 8, .valid ⟨(some (.reg .x10)), 16#64⟩ 8, .valid ⟨(some (.reg .x10)), 0#64⟩ 8]⟩, (.c 0x1014#64), .endOfCode, 5, 5⟩
+theorem pre : (symRun {} pack 0x1000#64 6) = some pre.res := by rfl
+abbrev post.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 16#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .remu e1 (.reg .x29))
+  ⟨⟨{ RegFile.init with r6 := (.ld (.reg .x12)), r7 := (.bin .or (.bin .srl (.bin .sll (.ld (.bin .add (.reg .x12) (.c 8#64))) (.c 7#64)) (.c 7#64)) (.bin .sll e2 (.c 57#64))), r13 := (.bin .add (.reg .x13) (.reg .x30)), r16 := (.bin .add (.reg .x16) (.c 0xffffffffffffffff#64)), r17 := e2, r31 := (.bin .srl e2 (.c 7#64)) }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x102c#64), .endOfCode, 11, 14⟩
+theorem post : (symRun {} update 0x1000#64 12) = some post.res := by rfl
+abbrev outRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r10 := (.reg .x6), r11 := (.reg .x7), r12 := (.reg .x31) }, [], []⟩, (.c 0x100c#64), .endOfCode, 3, 3⟩
+theorem outRun : (symRun {} finish 0x1000#64 4) = some outRun.res := by rfl
 
 theorem counts : initRun.res.steps = 17 ∧ initRun.res.cycles = 17 ∧
     pre.res.steps = 5 ∧ pre.res.cycles = 5 ∧ post.res.steps = 11 ∧ post.res.cycles = 14 ∧

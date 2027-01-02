@@ -44,13 +44,32 @@ def narrowCode : List (BitVec 32) :=
 def checkWide : List (BitVec 32) := [0x0066d833, 0xfa0816e3]
 def wideCode : List (BitVec 32) := [0x00665733, 0x00f69833, 0x01076733, 0x00f61633, 0x00f65633]
 
-shrincs_block readField := symRun {} fetchCode 0x68e4#64 7
-shrincs_block testTop := symRun {} checkTop 0x6900#64 1
-shrincs_block testMid := symRun {} checkMid 0x6904#64 2
-shrincs_block route := symRun {} routeCode 0x690c#64 2
-shrincs_block narrow := symRun {} narrowCode 0x6914#64 6
-shrincs_block testWide := symRun {} checkWide 0x692c#64 2
-shrincs_block wide := symRun {} wideCode 0x6934#64 5
+abbrev readField.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sltu (.reg .x6) (.c 64#64))
+  ⟨⟨{ RegFile.init with r3 := (.bin .add (.reg .x3) (.c 0xffffffffffffffe8#64)), r11 := (.ld (.reg .x3)), r12 := (.ld (.bin .add (.reg .x3) (.c 8#64))), r13 := (.ld (.bin .add (.reg .x3) (.c 16#64))), r15 := (.bin .sub (.c 0#64) (.reg .x6)), r16 := e0 }, [], [.valid ⟨(some (.reg .x3)), 16#64⟩ 8, .valid ⟨(some (.reg .x3)), 8#64⟩ 8, .valid ⟨(some (.reg .x3)), 0#64⟩ 8]⟩, (.ite .eq e0 (.c 0#64) (.c 0x692c#64) (.c 0x6900#64)), .branch, 7, 7⟩
+theorem readField : (symRun {} fetchCode 0x68e4#64 7) = some readField.res := by rfl
+abbrev testTop.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x13) (.c 0#64) (.c 0x68dc#64) (.c 0x6904#64)), .branch, 1, 1⟩
+theorem testTop : (symRun {} checkTop 0x6900#64 1) = some testTop.res := by rfl
+abbrev testMid.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .srl (.reg .x12) (.reg .x6))
+  ⟨⟨{ RegFile.init with r16 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x68dc#64) (.c 0x690c#64)), .branch, 2, 2⟩
+theorem testMid : (symRun {} checkMid 0x6904#64 2) = some testMid.res := by rfl
+abbrev route.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r14 := (.bin .srl (.reg .x11) (.reg .x6)) }, [], []⟩, (.ite .eq (.reg .x6) (.c 0#64) (.c 0x6998#64) (.c 0x6914#64)), .branch, 2, 2⟩
+theorem route : (symRun {} routeCode 0x690c#64 2) = some route.res := by rfl
+abbrev narrow.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x12) (.reg .x15))
+  ⟨⟨{ RegFile.init with r11 := (.bin .srl (.bin .sll (.reg .x11) (.reg .x15)) (.reg .x15)), r12 := (.c 0#64), r14 := (.bin .or (.reg .x14) e0), r16 := e0 }, [], []⟩, (.c 0x6948#64), .jump, 6, 6⟩
+theorem narrow : (symRun {} narrowCode 0x6914#64 6) = some narrow.res := by rfl
+abbrev testWide.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .srl (.reg .x13) (.reg .x6))
+  ⟨⟨{ RegFile.init with r16 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x68dc#64) (.c 0x6934#64)), .branch, 2, 2⟩
+theorem testWide : (symRun {} checkWide 0x692c#64 2) = some testWide.res := by rfl
+abbrev wide.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x13) (.reg .x15))
+  ⟨⟨{ RegFile.init with r12 := (.bin .srl (.bin .sll (.reg .x12) (.reg .x15)) (.reg .x15)), r14 := (.bin .or (.bin .srl (.reg .x12) (.reg .x6)) e0), r16 := e0 }, [], []⟩, (.c 0x6948#64), .fuel, 5, 5⟩
+theorem wide : (symRun {} wideCode 0x6934#64 5) = some wide.res := by rfl
 
 private theorem code_at : CodeAt image 0x68e4
     (fetchCode ++ checkTop ++ checkMid ++ routeCode ++ narrowCode ++ checkWide ++ wideCode) :=

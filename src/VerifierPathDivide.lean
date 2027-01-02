@@ -46,7 +46,9 @@ theorem ring_at : CodeAt image 6496 ring := by
   · decide +kernel
   · decide +kernel
 
-shrincs_block deny := symRun {} reject 6484 3
+abbrev deny.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.c 1#64), r10 := (.c 1#64) }, [], []⟩, (.c 0x195c#64), .ecall, 2, 2⟩
+theorem deny : (symRun {} reject 6484 3) = some deny.res := by rfl
 
 structure Rejected (s t : MachineState) : Prop where
   steps : Steps image s 3 3 t

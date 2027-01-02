@@ -40,10 +40,22 @@ private def groupCode := (code.drop 7).take 9
 private def fullCode := (code.drop 16).take 1
 private def prepareCode := (code.drop 17).take 15
 
-shrincs_block enter := symRun {} enterCode 4096#64 7
-shrincs_block group := symRun {} groupCode 4096#64 9
-shrincs_block full := symRun {} fullCode 4096#64 1
-shrincs_block prepare := symRun { noAlias := true } prepareCode 4096#64 15
+abbrev enter.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r3 := (.c 0x80000#64), r4 := (.c 0#64), r5 := (.c 0#64), r10 := (.c 0x2000#64), r11 := (.c 64#64), r26 := (.c 131#64) }, [(⟨none, 0x2008#64⟩, (.reg .x11))], []⟩, (.c 0x101c#64), .fuel, 7, 7⟩
+theorem enter : (symRun {} enterCode 4096#64 7) = some enter.res := by rfl
+abbrev group.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sub (.c 0x19c#64) (.reg .x4))
+  let e1 : E := (.bin .remu (.reg .x4) (.c 12#64))
+  let e2 : E := (.bin .add e0 e1)
+  let e3 : E := (.bin .sltu e2 (.c 12#64))
+  ⟨⟨{ RegFile.init with r6 := (.bin .divu (.reg .x4) (.c 12#64)), r7 := e2, r8 := e3, r27 := e1 }, [], []⟩, (.ite .ne e3 (.c 0#64) (.c 0x1028#64) (.c 0x1024#64)), .branch, 9, 15⟩
+theorem group : (symRun {} groupCode 4096#64 9) = some group.res := by rfl
+abbrev full.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r7 := (.c 12#64) }, [], []⟩, (.c 0x1004#64), .fuel, 1, 1⟩
+theorem full : (symRun {} fullCode 4096#64 1) = some full.res := by rfl
+abbrev prepare.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r12 := (.c 0x4000#64), r20 := (.bin .or (.bin .sll (.reg .x6) (.c 16#64)) (.c 0x3001#64)), r21 := (.c 0x10000000#64), r22 := (.bin .add (.reg .x7) (.c 1#64)) }, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 40#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 24#64⟩, (.ld (.c 24#64))), (⟨(some (.reg .x10)), 16#64⟩, (.ld (.c 16#64)))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .ne ⟨none, 24#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .valid ⟨(some (.reg .x10)), 16#64⟩ 8]⟩, (.c 0x103c#64), .fuel, 15, 15⟩
+theorem prepare : (symRun { noAlias := true } prepareCode 4096#64 15) = some prepare.res := by rfl
 
 def size (g : Nat) := min 12 (412 - 12*g)
 def header (g j : Nat) := packHdr0 TAG_PRF 0 3 g j 0 0

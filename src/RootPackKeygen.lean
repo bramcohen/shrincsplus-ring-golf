@@ -17,7 +17,9 @@ to 1 and 0 respectively. -/
 def haltCode : List (BitVec 32) :=
   [0x02d03023, 0x02e03423, 0x00100293, 0x00000513, 0x00000073]
 
-shrincs_block publish := symRun ⟨true⟩ (haltCode.take 4) 4096#64 5
+abbrev publish.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.c 1#64), r10 := (.c 0#64) }, [(⟨none, 40#64⟩, (.reg .x14)), (⟨none, 32#64⟩, (.reg .x13))], []⟩, (.c 0x1010#64), .endOfCode, 4, 4⟩
+theorem publish : (symRun ⟨true⟩ (haltCode.take 4) 4096#64 5) = some publish.res := by rfl
 
 variable {sub : Submission} {base : Word}
 
