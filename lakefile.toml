@@ -6054,6 +6054,8 @@ globs = [
   "SignLogStageReach2752",
   "SignLogStageSpan2752",
   "SignLogStartupClass2752",
+  "SignLogStartupCode2752",
+  "SignLogStartupCounts2752",
   "SignLogStartupLeaves2752",
   "SignLogStartupRoot2752",
   "SignLogStep2752",

@@ -1,5 +1,30 @@
 # Both startup count calls in the 2,752-byte signer
 
+## Failure-log signer
+
+[Startup.start](../src/SignLogStartupCounts2752.lean) reaches
+HT3 in four instructions with the loaded key and message. On
+return to `0x1010`, a zero in x10 reaches failure in five cycles
+including HALT, with no additional compression.
+
+On a nonzero return, the chosen tree supplies the workspace,
+source records and token selection. [The control-flow check](../src/SignLogStartupCode2752.lean)
+covers the tree copy, both divisions and the count routines.
+It checks both successors of each branch, the stored return
+address during calls and the code at each reachable fetch.
+
+The selected path from `0x1010` through the second count return
+at `0x1114` takes at most 51,861 instructions and 51,879 cycles
+with no HASH. The resulting state contains all 822 saved records,
+the tokens and both count tables. It preserves the count word at
+`0x58200` and all 26 failure entries.
+
+`Startup.to_counts` still requires the execution of HT3 between
+the call and dispatch. Only a nonzero return needs a chosen tree
+and preservation of the log count through HT3.
+
+## Count tables
+
 [SignCounts2752.lean](../src/SignCounts2752.lean) checks both calls from
 [the startup routine](../generators/sign_image_2752.py) and the 47 words
 at their common destination, PC 5216, against the signer image. Each
