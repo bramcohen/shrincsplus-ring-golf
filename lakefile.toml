@@ -36817,6 +36817,7 @@ globs = [
   "SignLogCapMomentCutClass2752",
   "SignLogCapMomentCutQueries2752",
   "SignLogCapMomentCylinder2752",
+  "SignLogCapMomentCylinderExhaust2752",
   "SignLogCapMomentFirstBlock2752",
   "SignLogCapMomentFirstEntry2752",
   "SignLogCapMomentFirstPrice2752",
