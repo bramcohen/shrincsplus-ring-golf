@@ -227,3 +227,43 @@ Fin.ext give the requested shared start.
 This supplies PaidDrawCoordinates without a coordinate premise.
 The byte comparison at a shared issued key and the end-to-end
 release remain in their own interfaces.
+
+## Recover the ordinary nonmessage words at equal seeded tags
+
+Equal seeded tags fix the seed and the physical spliced record.
+By seeded_record_spliced this record is the quarter-shifted
+ordinary table with the decoded message assignment spliced in.
+Apply the common quarter involution to both sides. The existing
+argument in ReaderSeededTagSplice2752 shows that this involution
+commutes with splicing: the deep zero menus only use deep
+queries off the message coordinates, and the resulting cell
+swap preserves message membership because it fixes every
+message coordinate. Involutivity gives equality of the ordinary
+tables after their respective message splices. Evaluating off
+the message coordinates proves ordinary hash agreement there,
+also outside the domain since both extensions are zero there.
+
+For ReceiptAgreement this gives the Direct and classified
+word fields because their low byte is 0 or 4. Every genuine deep
+query has low byte 231, so labels_eq with the common seed gives
+the U field and also equality of ordinaryZeros at every place.
+All ring queries have low byte 231, so the low and base-quarter
+label functions agree at these equal zeros. This gives equality
+of ordinaryVector. The whole focused hash agrees too: in its
+canonical-quarter arm, read the same actual quarter at the
+common zeros, and in its public/low arm use the corresponding
+nonmessage word. The remaining arm returns zero on both sides.
+
+The common raw ticket and classified replies give equality of
+mixed. The top scan asks only tree kinds, hence its actual reads
+are off-message; extra_scan_fixed gives equality of its optional
+pair. The pair field of issuedSource is the defaulted optional
+pair by scanInput. For the ordered tables use the focused hash
+and vector equalities, as well as offerCarryOf_congr and
+eligiblePaid_iff_of_schedule. The latter two apply because the
+full classified and Direct agreements are stronger than their
+scheduled and Direct premises. Equal carries give exactly the
+same joint start. Equality of the higher propositions follows
+by existential congruence over x, and the two observed calls
+then agree. This produces every field of ReceiptAgreement for
+the same pinned data as the paid draw coordinates.
