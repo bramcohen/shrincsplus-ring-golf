@@ -11,9 +11,9 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | :--- | ---: | :--- |
 | **Checked** | **3** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
-| Audited (awaiting VM build) | 217 | Written + audited `SOUND`, VM job not yet recorded |
+| Audited (awaiting VM build) | 219 | Written + audited `SOUND`, VM job not yet recorded |
 | Written (awaiting VM + audit) | 4 | Written at a recorded `sha`, neither VM-built nor audited |
-| Unwritten | 20 | Not yet written (or only a premise pass-through) |
+| Unwritten | 18 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **244** | Organized under 55 grouping nodes rooted at `CERT` |
 
 ## Gates
@@ -219,8 +219,8 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
           - [ ] **`R.13.7.u21`** [xW  B xA] `ReaderLinkStage2752.key_partition` (owner: `astra-w23`)
           - [ ] **`R.13.7.u22`** [xW  B xA] `ReaderLinkPartition2752.setup_partition` (owner: `astra-w23`)
           - [ ] **`R.13.7.u23`** [ W  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u23` (owner: `opus-e1`)
-          - [ ] **`R.13.7.u24`** [ W  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u24` (owner: `opus-e1`)
-          - [ ] **`R.13.7.u25`** [ W  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u25` (owner: `opus-e1`)
+          - [ ] **`R.13.7.u24`** [xW  B xA] `ReaderLinkSlotAgreement2752.issued_candidate` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u25`** [xW  B xA] `ReaderLinkSelectedOrder2752.selected_order` (owner: `astra-w23`)
           - [ ] **`R.13.7.u26`** [xW  B xA] `Uniform2752NonceInstalledPopulation2752.grid_population_residuals` (owner: `astra-w23`)
         - [ ] **`R.13.8`** *(group: Bundle E (9.*) replay & cell-measure obligations feeding gridBounds_of_place_pop — 0/16 leaves)*
           - [ ] **`R.13.8.1`** *(group: Bundle E (a): integrate astra-w21-measure into astra-w23-issued-roots closing ReaderPopulation2752.gridBounds_of_place_pop (merge 933f9ac3a in ancestry; no closed assembly yet; 118 conflicted files on main) — 0/8 leaves)*
@@ -536,8 +536,8 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `R.13.7.u21` | `[xW  B xA]` | 0.25 | `ReaderLinkStage2752.key_partition` | `R.13.7.u20` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Isolate noncanonical internal key calls from ordered public paths` |
 | `R.13.7.u22` | `[xW  B xA]` | 0.25 | `ReaderLinkPartition2752.setup_partition` | `R.13.7.u21` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Replace executable keygen trace with the proved output model` |
 | `R.13.7.u23` | `[ W  B  A]` | 0.50 | `Uniform2752NonceInstalledPopulation2752.r13_7_u23` | `R.13.7.u22` | `opus-e1` | — | — | — | `Separate remaining noncanonical key calls on top and signer traces` |
-| `R.13.7.u24` | `[ W  B  A]` | 0.62 | `Uniform2752NonceInstalledPopulation2752.r13_7_u24` | `R.13.7.u23` | `opus-e1` | — | — | — | `Prove the selected leaf prescriptions and node agreement on usable frames` |
-| `R.13.7.u25` | `[ W  B  A]` | 0.62 | `Uniform2752NonceInstalledPopulation2752.r13_7_u25` | `R.13.7.u24` | `opus-e1` | — | — | — | `Connect internal leaf reads to the actual release and selected record` |
+| `R.13.7.u24` | `[xW  B xA]` | 0.62 | `ReaderLinkSlotAgreement2752.issued_candidate` | `R.13.7.u23` | `astra-w23` | `7148caf962` | — | neon-3 (SOUND) | `Prove the selected leaf prescriptions and node agreement on usable frames (ReaderLinkReportNode2752.issued_report_node + ReaderLinkSlotAgreement2752.issued_candidate)` |
+| `R.13.7.u25` | `[xW  B xA]` | 0.62 | `ReaderLinkSelectedOrder2752.selected_order` | `R.13.7.u24` | `astra-w23` | `bc31490e11` | — | neon-2 (SOUND) | `Connect internal leaf reads to the actual release and selected record (ReaderLinkSelectedOrder2752.{report_low,selected_order})` |
 | `R.13.7.u26` | `[xW  B xA]` | 0.50 | `Uniform2752NonceInstalledPopulation2752.grid_population_residuals` | `R.13.7.u25` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Combine the resulting event with issue and charge bounds on the final ordered population` |
 | `R.13.8.1.u1` | `[xW  B xA]` | 0.20 | `ReaderInstalledDraw2752.seededDraw_game` | `R.13.6.2.u1`, `R.13.6.2.u2`, `R.13.6.2.u3`, `R.13.6.2.u4`, `R.13.6.2.u5`, `R.13.6.2.u6`, `R.13.6.2.u7`, `R.13.6.2.u8`, `R.13.6.2.u9`, `R.13.7.u1`, `R.13.7.u2`, `R.13.7.u3`, `R.13.7.u4`, `R.13.7.u5`, `R.13.7.u6`, `R.13.7.u7`, `R.13.7.u8`, `R.13.7.u9`, `R.13.7.u10`, `R.13.7.u11`, `R.13.7.u12`, `R.13.7.u13`, `R.13.7.u14`, `R.13.7.u15`, `R.13.7.u16`, `R.13.7.u17`, `R.13.7.u18`, `R.13.7.u19`, `R.13.7.u20`, `R.13.7.u21`, `R.13.7.u22`, `R.13.7.u23`, `R.13.7.u24`, `R.13.7.u25`, `R.13.7.u26`, `R.14.2` | `g6m42` | `03c871288c` | — | neon-2 (SOUND) | `Pin donor and bundle interfaces: map astra-w21's dependent draw and astra-w23's issued roots to the canonical S rows, member table, sites, back, and readout; identify the exact conditional assembly on the bundle.` |
 | `R.13.8.1.u2` | `[xW  B xA]` | 0.60 | `ReaderInstalledPaidLaw2752.paid_law` | `R.13.6.2.u1`, `R.13.6.2.u2`, `R.13.6.2.u3`, `R.13.6.2.u4`, `R.13.6.2.u5`, `R.13.6.2.u6`, `R.13.6.2.u7`, `R.13.6.2.u8`, `R.13.6.2.u9`, `R.13.7.u1`, `R.13.7.u2`, `R.13.7.u3`, `R.13.7.u4`, `R.13.7.u5`, `R.13.7.u6`, `R.13.7.u7`, `R.13.7.u8`, `R.13.7.u9`, `R.13.7.u10`, `R.13.7.u11`, `R.13.7.u12`, `R.13.7.u13`, `R.13.7.u14`, `R.13.7.u15`, `R.13.7.u16`, `R.13.7.u17`, `R.13.7.u18`, `R.13.7.u19`, `R.13.7.u20`, `R.13.7.u21`, `R.13.7.u22`, `R.13.7.u23`, `R.13.7.u24`, `R.13.7.u25`, `R.13.7.u26`, `R.14.2` | `g6m42` | `03c871288c` | — | neon-2 (SOUND) | `Normalize the failure and tags on one draw: identify Owner.normalized R entry C with the installed paidBase where the measures are compared, including the actual live leaf and retained cells.` |

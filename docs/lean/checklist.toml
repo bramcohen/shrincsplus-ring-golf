@@ -2901,31 +2901,31 @@ verdict = ""
 
 [[leaf]]
 id = "R.13.7.u24"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u24"
-statement = "Prove the selected leaf prescriptions and node agreement on usable frames"
+module = "ReaderLinkSlotAgreement2752"
+theorem = "issued_candidate"
+statement = "Prove the selected leaf prescriptions and node agreement on usable frames (ReaderLinkReportNode2752.issued_report_node + ReaderLinkSlotAgreement2752.issued_candidate)"
 premises = ["R.13.7.u23"]
-owner = "opus-e1"
+owner = "astra-w23"
 est_days = 0.625
-note = "stage: approach; est: 5 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = ""
+note = "stage: written; audited SOUND by neon-3 (#629:8311560285); VM job 20270102T163730-astra-w23-w23-report pending"
+sha = "7148caf962"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-3"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u25"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u25"
-statement = "Connect internal leaf reads to the actual release and selected record"
+module = "ReaderLinkSelectedOrder2752"
+theorem = "selected_order"
+statement = "Connect internal leaf reads to the actual release and selected record (ReaderLinkSelectedOrder2752.{report_low,selected_order})"
 premises = ["R.13.7.u24"]
-owner = "opus-e1"
+owner = "astra-w23"
 est_days = 0.625
-note = "stage: approach; est: 5 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = ""
+note = "stage: written; audited SOUND by neon-2; VM job 20270102T164010-astra-w23-w23-selected pending"
+sha = "bc31490e11"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u26"
