@@ -252,9 +252,31 @@ theorem installed_scan_read_fits {m : Message} {g : D → BitVec 256} {i : ℕ} 
     exact resume_of_ne _ _ terminal
   exact terminal (by rw [runOpen, ← stable]; exact open12)
 
+/-- The installed scan-read checkpoint, clipped for tables with no live witness. -/
+def installedScanTime (m : Message) (i : ℕ) (g : D → BitVec 256) : Fin (CYCLE_LIMIT + 1) :=
+  ⟨min CYCLE_LIMIT (cutTime SignerLog.sub sk (readyOf SignerLog.sub sk tree mark) i (m, g) + 13),
+    Nat.lt_succ_of_le (min_le_left _ _)⟩
+
+theorem installed_scan_time_eq {m : Message} {g : D → BitVec 256} {i : ℕ} {j : Level}
+    (live : liveAt SignerLog.sub sk tree mark i (m, g) = some j)
+    (terminal : ¬ runOpen SignerLog.sub sk (m, g) CYCLE_LIMIT) :
+    (installedScanTime sk tree mark m i g).val =
+      cutTime SignerLog.sub sk (readyOf SignerLog.sub sk tree mark) i (m, g) + 13 :=
+  Nat.min_eq_right (installed_scan_read_fits sk tree mark live terminal)
+
+theorem installed_scan_time_reads {m : Message} {g : D → BitVec 256} {i : ℕ} {j : Level}
+    (live : liveAt SignerLog.sub sk tree mark i (m, g) = some j)
+    (terminal : ¬ runOpen SignerLog.sub sk (m, g) CYCLE_LIMIT) :
+    scanQuery SignerLog.sub sk i (m, g) ∈
+      readBefore SignerLog.sub sk m (installedScanTime sk tree mark m i g).val g := by
+  rw [installed_scan_time_eq sk tree mark live terminal,
+    (installed_scan_read_at sk tree mark live).2.1] <;> simp
+
 #print axioms calls_execute_split_of_open
 #print axioms installed_scan_read_at
 #print axioms installed_scan_read_fits
+#print axioms installed_scan_time_eq
+#print axioms installed_scan_time_reads
 end ExecuteReads
 
 /-- Calls of an `a`-step execution are a subset of calls of an `(a + b)`-step execution. -/
@@ -401,16 +423,20 @@ structure StageTraceCyl {α : Type} (top : OracleComp HashSpec α) (m : Message)
     scanQuery s sk i (m, g₁) = scanQuery s sk i (m, g₂)
   hscan_in_tScan : ∀ g, Cyl S_key v_key g → liveAt s sk tree mark i (m, g) = some j →
     scanQuery s sk i (m, g) ∈ readBefore s sk m (st.tScan g).val g
-  htScan_ge : ∀ g, Cyl S_key v_key g → liveAt s sk tree mark i (m, g) = some j →
-    cutTime s sk (readyOf s sk tree mark) i (m, g) ≤ (st.tScan g).val
-  hstop_scan : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tScan g₁).val =
-    runAt s sk (m, g₂) (st.tScan g₁).val → st.tScan g₂ = st.tScan g₁
-  hstop_ht2 : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT2 g₁).val =
-    runAt s sk (m, g₂) (st.tHT2 g₁).val → st.tHT2 g₂ = st.tHT2 g₁
-  hstop_ht1 : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT1 g₁).val =
-    runAt s sk (m, g₂) (st.tHT1 g₁).val → st.tHT1 g₂ = st.tHT1 g₁
-  hstop_ht0 : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT0 g₁).val =
-    runAt s sk (m, g₂) (st.tHT0 g₁).val → st.tHT0 g₂ = st.tHT0 g₁
+  hscan_time : ∀ g, Cyl S_key v_key g → liveAt s sk tree mark i (m, g) = some j →
+    (st.tScan g).val = cutTime s sk (readyOf s sk tree mark) i (m, g) + 13
+  hstop_ht2 : ∀ g₁ g₂, Cyl S_key v_key g₁ → Cyl S_key v_key g₂ →
+    st.tScan g₂ = st.tScan g₁ →
+    (∀ n ≤ (st.tHT2 g₁).val, runAt s sk (m, g₁) n = runAt s sk (m, g₂) n) →
+    st.tHT2 g₂ = st.tHT2 g₁
+  hstop_ht1 : ∀ g₁ g₂, Cyl S_key v_key g₁ → Cyl S_key v_key g₂ →
+    st.tHT2 g₂ = st.tHT2 g₁ →
+    (∀ n ≤ (st.tHT1 g₁).val, runAt s sk (m, g₁) n = runAt s sk (m, g₂) n) →
+    st.tHT1 g₂ = st.tHT1 g₁
+  hstop_ht0 : ∀ g₁ g₂, Cyl S_key v_key g₁ → Cyl S_key v_key g₂ →
+    st.tHT1 g₂ = st.tHT1 g₁ →
+    (∀ n ≤ (st.tHT0 g₁).val, runAt s sk (m, g₁) n = runAt s sk (m, g₂) n) →
+    st.tHT0 g₂ = st.tHT0 g₁
   hsucc3_meas : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT2 g₁).val =
     runAt s sk (m, g₂) (st.tHT2 g₂).val → (succ3 g₁ ↔ succ3 g₂)
   hsucc2_meas : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT1 g₁).val =
@@ -713,14 +739,18 @@ theorem fiber_is_cylinder_2 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       runAt_and_readBefore_eq_of_agree s sk m (H.hcov _ g_star hN) hagree hn
     have htScan_le : (st.tScan g_star).val ≤ (st.tHT2 g_star).val := st.mono1 g_star
     have hcut_le : cutTime s sk (readyOf s sk tree mark) i (m, g_star) ≤ (st.tHT2 g_star).val :=
-      (H.htScan_ge g_star hstar.1 hstar.2.2.2.1).trans htScan_le
-    obtain ⟨_, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
+      (show cutTime s sk (readyOf s sk tree mark) i (m, g_star) ≤ (st.tScan g_star).val by
+        rw [H.hscan_time g_star hstar.1 hstar.2.2.2.1]
+        omega).trans htScan_le
+    obtain ⟨hcut, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
       (fun n hn => (hrun_read n hn).1) (fun n hn => (hrun_read n hn).2)
       hagree hstar.2.2.2.1 hcut_le
-    have htScan_eq : st.tScan g = st.tScan g_star :=
-      H.hstop_scan g_star g (hrun_read _ htScan_le).1.symm
+    have htScan_eq : st.tScan g = st.tScan g_star := by
+      apply Fin.ext
+      rw [H.hscan_time g hkey hlive, H.hscan_time g_star hstar.1 hstar.2.2.2.1, hcut]
     have htHT2_eq : st.tHT2 g = st.tHT2 g_star :=
-      H.hstop_ht2 g_star g (hrun_read _ le_rfl).1.symm
+      H.hstop_ht2 g_star g hstar.1 hkey htScan_eq
+        (fun n hn => (hrun_read n hn).1.symm)
     have htr_at : ∀ n ≤ (st.tHT2 g_star).val,
         transcriptBefore s sk m n g = transcriptBefore s sk m n g_star := by
       intro n hn
@@ -816,16 +846,21 @@ theorem fiber_is_cylinder_1 {α : Type} {top : OracleComp HashSpec α} {m : Mess
     have htScan_le : (st.tScan g_star).val ≤ (st.tHT1 g_star).val :=
       (st.mono1 g_star).trans htHT2_le
     have hcut_le : cutTime s sk (readyOf s sk tree mark) i (m, g_star) ≤ (st.tHT1 g_star).val :=
-      (H.htScan_ge g_star hstar.1 hstar.2.2.2.1).trans htScan_le
-    obtain ⟨_, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
+      (show cutTime s sk (readyOf s sk tree mark) i (m, g_star) ≤ (st.tScan g_star).val by
+        rw [H.hscan_time g_star hstar.1 hstar.2.2.2.1]
+        omega).trans htScan_le
+    obtain ⟨hcut, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
       (fun n hn => (hrun_read n hn).1) (fun n hn => (hrun_read n hn).2)
       hagree hstar.2.2.2.1 hcut_le
-    have htScan_eq : st.tScan g = st.tScan g_star :=
-      H.hstop_scan g_star g (hrun_read _ htScan_le).1.symm
+    have htScan_eq : st.tScan g = st.tScan g_star := by
+      apply Fin.ext
+      rw [H.hscan_time g hkey hlive, H.hscan_time g_star hstar.1 hstar.2.2.2.1, hcut]
     have htHT2_eq : st.tHT2 g = st.tHT2 g_star :=
-      H.hstop_ht2 g_star g (hrun_read _ htHT2_le).1.symm
+      H.hstop_ht2 g_star g hstar.1 hkey htScan_eq
+        (fun n hn => (hrun_read n (hn.trans htHT2_le)).1.symm)
     have htHT1_eq : st.tHT1 g = st.tHT1 g_star :=
-      H.hstop_ht1 g_star g (hrun_read _ le_rfl).1.symm
+      H.hstop_ht1 g_star g hstar.1 hkey htHT2_eq
+        (fun n hn => (hrun_read n hn).1.symm)
     have htr_at : ∀ n ≤ (st.tHT1 g_star).val,
         transcriptBefore s sk m n g = transcriptBefore s sk m n g_star := by
       intro n hn
@@ -928,18 +963,24 @@ theorem fiber_is_cylinder_0 {α : Type} {top : OracleComp HashSpec α} {m : Mess
     have htScan_le : (st.tScan g_star).val ≤ (st.tHT0 g_star).val :=
       (st.mono1 g_star).trans htHT2_le
     have hcut_le : cutTime s sk (readyOf s sk tree mark) i (m, g_star) ≤ (st.tHT0 g_star).val :=
-      (H.htScan_ge g_star hstar.1 hstar.2.2.2.1).trans htScan_le
-    obtain ⟨_, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
+      (show cutTime s sk (readyOf s sk tree mark) i (m, g_star) ≤ (st.tScan g_star).val by
+        rw [H.hscan_time g_star hstar.1 hstar.2.2.2.1]
+        omega).trans htScan_le
+    obtain ⟨hcut, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
       (fun n hn => (hrun_read n hn).1) (fun n hn => (hrun_read n hn).2)
       hagree hstar.2.2.2.1 hcut_le
-    have htScan_eq : st.tScan g = st.tScan g_star :=
-      H.hstop_scan g_star g (hrun_read _ htScan_le).1.symm
+    have htScan_eq : st.tScan g = st.tScan g_star := by
+      apply Fin.ext
+      rw [H.hscan_time g hkey hlive, H.hscan_time g_star hstar.1 hstar.2.2.2.1, hcut]
     have htHT2_eq : st.tHT2 g = st.tHT2 g_star :=
-      H.hstop_ht2 g_star g (hrun_read _ htHT2_le).1.symm
+      H.hstop_ht2 g_star g hstar.1 hkey htScan_eq
+        (fun n hn => (hrun_read n (hn.trans htHT2_le)).1.symm)
     have htHT1_eq : st.tHT1 g = st.tHT1 g_star :=
-      H.hstop_ht1 g_star g (hrun_read _ htHT1_le).1.symm
+      H.hstop_ht1 g_star g hstar.1 hkey htHT2_eq
+        (fun n hn => (hrun_read n (hn.trans htHT1_le)).1.symm)
     have htHT0_eq : st.tHT0 g = st.tHT0 g_star :=
-      H.hstop_ht0 g_star g (hrun_read _ le_rfl).1.symm
+      H.hstop_ht0 g_star g hstar.1 hkey htHT1_eq
+        (fun n hn => (hrun_read n hn).1.symm)
     have htr_at : ∀ n ≤ (st.tHT0 g_star).val,
         transcriptBefore s sk m n g = transcriptBefore s sk m n g_star := by
       intro n hn
