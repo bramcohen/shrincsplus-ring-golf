@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[SieveBinsPilot2752]
+note = "InteriorBandSievePilot2752.md"
+lines = [
+  "main: 34 exports, 306 checked goodE statements",
+  "Data5: 108 rectangles cover 2142 cells once",
+]
