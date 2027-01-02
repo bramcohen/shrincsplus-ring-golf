@@ -831,3 +831,29 @@ The six D1 changes add 33,661 B to the RP-1 package compared
 with the earlier corrected fold. Both packages fail only size
 in the static checker. The source parser failures are not
 covered by that check.
+
+#### Matched front comparison with Heavy retained
+
+Run `python3 -IB docs/reduction/scripts/size_rp1_front_2752.py`
+in a full checkout. The replay writes Git objects and uses a
+temporary index. It merges the certificate at c405ed2e7 with
+d495f8e947, then applies the same 13 host repairs. The comparison
+applies precisely the src diff of Cedar's 7b3f0fd670 against
+1aac672a7. The script checks the binary diff and verifies that
+the reachable files with Heavy in their names have identical
+paths and Git object IDs. Both sides import HeavyInputs2752
+from the certificate and use LargePort.heavyInputs_closed.
+
+Measured by header_imports on the two resulting source trees,
+using the same extra Reader roots as above for the full graph:
+
+| Roots | Before modules | Before B | After modules | After B | Change B |
+|---|---:|---:|---:|---:|---:|
+| InteriorPairFastEval2752 | 5,902 | 17,908,224 | 5,224 | 15,518,883 | −2,389,341 |
+| Full certificate and Reader | 14,470 | 61,108,322 | 14,472 | 61,121,695 | +13,373 |
+
+The evaluator loses 680 modules and adds two. Every old module
+remains reachable from the full roots. Two additions contribute
+14,935 B and the common paths shrink by 1,562 B. All 120 Heavy
+paths totaling 312,777 B remain. The smaller evaluator closure
+alone gives no credit against the package cap.
