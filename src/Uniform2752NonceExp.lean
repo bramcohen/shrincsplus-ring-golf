@@ -37,7 +37,7 @@ theorem peelRate {t : ℝ} (lo : 0 ≤ t) (hi : t ≤ 1/128) :
 
 variable {Z : Type} [Fintype Z]
 
-theorem expCount (X : Z → ℝ) (a : ℝ) (k : ℕ) (E : Z → Prop)
+theorem expCount (X : Z → ℝ) (a : ℝ) (k : ℕ) (E : Z → Prop) [DecidablePred E]
     (moment : (∑ z, exp (X z)) ≤ Fintype.card Z * exp a)
     (large : ∀ z, E z → a + k ≤ X z) :
     ((univ.filter E).card : ℝ) ≤ (Fintype.card Z : ℝ) / 2^k := by
