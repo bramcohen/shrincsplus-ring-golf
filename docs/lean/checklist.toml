@@ -429,16 +429,16 @@ verdict = ""
 
 [[leaf]]
 id = "CERT.ASM.u13"
-module = "Uniform2752CertificateReduced"
+module = "Uniform2752CertificatePanelChoice"
 theorem = "nonempty_reader_inputs"
 statement = "Instantiate a paid panel at the installed score and discharge Nonempty ReaderInputs"
 premises = ["CERT.ASM.u12", "CERT.7.ASM"]
 owner = "g6m42"
 est_days = 0.375
 note = "stage: approach, no closed payment yet; ref: R.12-14, CERT.7.ASM; est: 3 h after payment; from UNITS post #629 comment 8300055127"
-sha = ""
+sha = "e4178b981e"
 job = ""
-auditor = ""
+auditor = "neon-1"
 verdict = ""
 
 [[leaf]]
@@ -1862,17 +1862,17 @@ verdict = ""
 
 [[leaf]]
 id = "R.12.2.u2"
-module = "ReaderTagLeafProjection2752"
-theorem = "TBD-u2"
+module = "ReaderSeededDeskTests2752"
+theorem = "seeded_shared_desk"
 statement = "Prove the same sign-receipt presence and byte equality for the installed paid sources at a common reached history"
 premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4"]
 owner = "astra-w22"
 est_days = 0.6
 note = "stage: approach; catalog extraction written; ref: `Uniform2752NonceDeskPresence`, `Uniform2752NonceDeskQuery` in `57378e83c`; est: 3–5 h; from UNITS post #629 comment 8300080253"
-sha = ""
+sha = "fe54c3e2da"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.2.u3"
@@ -2761,129 +2761,129 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u14"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u14"
+module = "ReaderLinkFull2752"
+theorem = "population"
 statement = "Project repeated scans to first reads using finite setup records"
 premises = ["R.13.7.u13"]
 owner = "astra-w23"
 est_days = 0.25
 note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = "20a6138e62"
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u15"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u15"
+module = "ReaderLinkSetup2752"
+theorem = "key_eq"
 statement = "Recover oracle program traces and key output on masked tables"
 premises = ["R.13.7.u14"]
 owner = "astra-w23"
 est_days = 0.125
 note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = "9badc33f7f"
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u16"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u16"
+module = "ReaderLinkSession2752"
+theorem = "prefix_population"
 statement = "Replay public prefixes through covered signing calls"
 premises = ["R.13.7.u15"]
 owner = "astra-w23"
 est_days = 0.25
 note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = "b22d1da030"
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u17"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u17"
+module = "ReaderLinkWhole2752"
+theorem = "whole_population"
 statement = "Count whole sessions outside the union of signer traces"
 premises = ["R.13.7.u16"]
 owner = "astra-w23"
 est_days = 0.25
 note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = "b22d1da030"
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u18"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u18"
+module = "ReaderLinkWitness2752"
+theorem = "shared_population"
 statement = "Specialize the shared exception count to the installed population"
 premises = ["R.13.7.u17"]
 owner = "astra-w23"
 est_days = 0.125
 note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = "b22d1da030"
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u19"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u19"
+module = "ReaderLinkReplay2752"
+theorem = "replay_exterior"
 statement = "Recover observed first reads using installed replay"
 premises = ["R.13.7.u18"]
 owner = "astra-w23"
 est_days = 0.125
 note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = "b22d1da030"
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u20"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u20"
+module = "ReaderLinkMixedInstalled2752"
+theorem = "mixed_key"
 statement = "Identify the paid key pair and intermediate words on a common frame"
 premises = ["R.13.7.u19"]
 owner = "astra-w23"
 est_days = 0.25
 note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = "b22d1da030"
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u21"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u21"
+module = "ReaderLinkStage2752"
+theorem = "key_partition"
 statement = "Isolate noncanonical internal key calls from ordered public paths"
 premises = ["R.13.7.u20"]
 owner = "astra-w23"
 est_days = 0.25
 note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = "b22d1da030"
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u22"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u22"
+module = "ReaderLinkPartition2752"
+theorem = "setup_partition"
 statement = "Replace executable keygen trace with the proved output model"
 premises = ["R.13.7.u21"]
 owner = "astra-w23"
 est_days = 0.25
 note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = "b22d1da030"
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u23"
@@ -2930,16 +2930,16 @@ verdict = ""
 [[leaf]]
 id = "R.13.7.u26"
 module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u26"
+theorem = "grid_population_residuals"
 statement = "Combine the resulting event with issue and charge bounds on the final ordered population"
 premises = ["R.13.7.u25"]
 owner = "astra-w23"
 est_days = 0.5
 note = "stage: approach; est: 4 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = ""
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[group]]
 id = "R.13.8.1"

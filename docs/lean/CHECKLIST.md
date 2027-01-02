@@ -11,9 +11,9 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | :--- | ---: | :--- |
 | **Checked** | **0** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
-| Audited (awaiting VM build) | 153 | Written + audited `SOUND`, VM job not yet recorded |
-| Written (awaiting VM + audit) | 51 | Written at a recorded `sha`, neither VM-built nor audited |
-| Unwritten | 40 | Not yet written (or only a premise pass-through) |
+| Audited (awaiting VM build) | 164 | Written + audited `SOUND`, VM job not yet recorded |
+| Written (awaiting VM + audit) | 43 | Written at a recorded `sha`, neither VM-built nor audited |
+| Unwritten | 37 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **244** | Organized under 55 grouping nodes rooted at `CERT` |
 
 ## Gates
@@ -134,7 +134,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
           - [ ] **`R.12.1.u4`** [xW  B xA] `ReaderSeededOpening2752.seededCopies_opening` (owner: `astra-w22`)
         - [ ] **`R.12.2`** *(group: Visible-history condition 2: P/W consistency for installed source & TagLeafProjection (g6r7 math, astra-w22 Lean) — 0/6 leaves)*
           - [ ] **`R.12.2.u1`** [xW  B  A] `Uniform2752NonceVisibleDesk.TBD-u1` (owner: `astra-w22`)
-          - [ ] **`R.12.2.u2`** [ W  B  A] `ReaderTagLeafProjection2752.TBD-u2` (owner: `astra-w22`)
+          - [ ] **`R.12.2.u2`** [xW  B xA] `ReaderSeededDeskTests2752.seeded_shared_desk` (owner: `astra-w22`)
           - [ ] **`R.12.2.u3`** [xW  B  A] `ReaderTagLeafProjection2752.TBD-u3` (owner: `astra-w22`)
           - [ ] **`R.12.2.u4`** [ W  B  A] `ReaderTagLeafProjection2752.TBD-u4` (owner: `astra-w22`)
           - [ ] **`R.12.2.u5`** [xW  B  A] `ReaderTagLeafProjection2752.TBD-u5` (owner: `astra-w22`)
@@ -209,19 +209,19 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
           - [ ] **`R.13.7.u11`** [xW  B xA] `ReaderLinkObstruction2752.merge_counterexample` (owner: `astra-w23`)
           - [ ] **`R.13.7.u12`** [xW  B xA] `ReaderLinkTableBound2752.table_bound` (owner: `astra-w23`)
           - [ ] **`R.13.7.u13`** [xW  B xA] `ReaderLinkPool2752.pool_bound` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u14`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u14` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u15`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u15` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u16`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u16` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u17`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u17` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u18`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u18` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u19`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u19` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u20`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u20` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u21`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u21` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u22`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u22` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u14`** [xW  B xA] `ReaderLinkFull2752.population` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u15`** [xW  B xA] `ReaderLinkSetup2752.key_eq` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u16`** [xW  B xA] `ReaderLinkSession2752.prefix_population` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u17`** [xW  B xA] `ReaderLinkWhole2752.whole_population` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u18`** [xW  B xA] `ReaderLinkWitness2752.shared_population` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u19`** [xW  B xA] `ReaderLinkReplay2752.replay_exterior` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u20`** [xW  B xA] `ReaderLinkMixedInstalled2752.mixed_key` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u21`** [xW  B xA] `ReaderLinkStage2752.key_partition` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u22`** [xW  B xA] `ReaderLinkPartition2752.setup_partition` (owner: `astra-w23`)
           - [ ] **`R.13.7.u23`** [ W  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u23` (owner: `astra-w23`)
           - [ ] **`R.13.7.u24`** [ W  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u24` (owner: `astra-w23`)
           - [ ] **`R.13.7.u25`** [ W  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u25` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u26`** [ W  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u26` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u26`** [xW  B xA] `Uniform2752NonceInstalledPopulation2752.grid_population_residuals` (owner: `astra-w23`)
         - [ ] **`R.13.8`** *(group: Bundle E (9.*) replay & cell-measure obligations feeding gridBounds_of_place_pop — 0/16 leaves)*
           - [ ] **`R.13.8.1`** *(group: Bundle E (a): integrate astra-w21-measure into astra-w23-issued-roots closing ReaderPopulation2752.gridBounds_of_place_pop (merge 933f9ac3a in ancestry; no closed assembly yet; 118 conflicted files on main) — 0/8 leaves)*
             - [ ] **`R.13.8.1.u1`** [ W  B  A] `ReaderPopulation2752.TBD-u1` (owner: `bramcohen-w2`)
@@ -341,7 +341,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
     - [ ] **`CERT.ASM.u10`** [xW  B  A] `Uniform2752ReaderScalarGrid.paidBounds` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u11`** [xW  B  A] `Uniform2752ReaderEmptyRows.empty_and_allUsable` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u12`** [xW  B  A] `Uniform2752ReaderEmptyInputs.ofPanel` (owner: `g6m42`)
-    - [ ] **`CERT.ASM.u13`** [ W  B  A] `Uniform2752CertificateReduced.nonempty_reader_inputs` (owner: `g6m42`)
+    - [ ] **`CERT.ASM.u13`** [xW  B  A] `Uniform2752CertificatePanelChoice.nonempty_reader_inputs` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u14`** [ W  B  A] `Uniform2752CertificateReduced.certificate_sources` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u15`** [ W  B  A] `Uniform2752CertificateReduced.images2752_certificate_closed` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u16`** [ W  B  A] `Uniform2752CertificateReduced.full_table_build_and_axiom_audit` (owner: `g6m42`)
@@ -362,7 +362,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `CERT.ASM.u10` | `[xW  B  A]` | 0.12 | `Uniform2752ReaderScalarGrid.paidBounds` | `CERT.ASM.u9` | `g6m42` | `83565c01fa` | — | neon-2 () | `Specialize the grid and lost-mass bound to the constant fee in paidBounds` |
 | `CERT.ASM.u11` | `[xW  B  A]` | 0.12 | `Uniform2752ReaderEmptyRows.empty_and_allUsable` | `CERT.ASM.u10` | `g6m42` | `83565c01fa` | — | neon-2 () | `Supply empty failure rows and usable masks` |
 | `CERT.ASM.u12` | `[xW  B  A]` | 0.25 | `Uniform2752ReaderEmptyInputs.ofPanel` | `CERT.ASM.u11` | `g6m42` | `83565c01fa` | — | neon-2 () | `Package the singleton draw, physical records and tag law as ReaderInputs under panel payment` |
-| `CERT.ASM.u13` | `[ W  B  A]` | 0.38 | `Uniform2752CertificateReduced.nonempty_reader_inputs` | `CERT.ASM.u12`, `CERT.7.ASM` | `g6m42` | — | — | — | `Instantiate a paid panel at the installed score and discharge Nonempty ReaderInputs` |
+| `CERT.ASM.u13` | `[xW  B  A]` | 0.38 | `Uniform2752CertificatePanelChoice.nonempty_reader_inputs` | `CERT.ASM.u12`, `CERT.7.ASM` | `g6m42` | `e4178b981e` | — | neon-1 () | `Instantiate a paid panel at the installed score and discharge Nonempty ReaderInputs` |
 | `CERT.ASM.u14` | `[ W  B  A]` | 0.38 | `Uniform2752CertificateReduced.certificate_sources` | `CERT.ASM.u3` | `g6m42` | — | — | — | `Bind one place/menu per load and all selected SourceCheck proofs into CertificateSources` |
 | `CERT.ASM.u15` | `[ W  B  A]` | 0.12 | `Uniform2752CertificateReduced.images2752_certificate_closed` | `CERT.ASM.u1`, `CERT.ASM.u2`, `CERT.ASM.u3`, `CERT.ASM.u4`, `CERT.ASM.u5`, `CERT.ASM.u6`, `CERT.ASM.u7`, `CERT.ASM.u8`, `CERT.ASM.u13`, `CERT.ASM.u14` | `g6m42` | — | — | — | `Apply certificate_reduced without arguments left open and package ∃ C at 502029` |
 | `CERT.ASM.u16` | `[ W  B  A]` | 0.25 | `Uniform2752CertificateReduced.full_table_build_and_axiom_audit` | `CERT.ASM.u15` | `g6m42` | — | — | — | `Full-table build of the closed root and axiom audit` |
@@ -465,7 +465,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `R.12.1.u3` | `[xW  B xA]` | 0.60 | `ReaderSeededDigest2752.seeded_shared_digest` | `R.8`, `R.13.2.2.u1`, `R.13.2.2.u2`, `R.13.2.2.u3`, `R.13.2.2.u4`, `R.13.2.2.u5`, `R.13.2.2.u6`, `R.13.2.2.u7` | `astra-w22` | `b4918f4f29` | — | neon-2 (SOUND) | `Supply the chosen projection's actual dispatch and digest equalities on that same row, including the binding to the accepted lookup` |
 | `R.12.1.u4` | `[xW  B xA]` | 0.20 | `ReaderSeededOpening2752.seededCopies_opening` | `R.8`, `R.13.2.2.u1`, `R.13.2.2.u2`, `R.13.2.2.u3`, `R.13.2.2.u4`, `R.13.2.2.u5`, `R.13.2.2.u6`, `R.13.2.2.u7` | `astra-w22` | `a6a35dee34` | — | neon-2 (SOUND) | `Instantiate the already-written installed key, tree, salt start and observed lookup result with the live decoder and exact row, then check the installed image reference` |
 | `R.12.2.u1` | `[xW  B  A]` | 0.20 | `Uniform2752NonceVisibleDesk.TBD-u1` | `R.12.1.u1`, `R.12.1.u2`, `R.12.1.u3`, `R.12.1.u4` | `astra-w22` | `57378e83c` | — | carbon-3 () | `Transport the reached paid history and cache to the selected panel, and reduce response equality to the common sign, word, padding and frame tests` |
-| `R.12.2.u2` | `[ W  B  A]` | 0.60 | `ReaderTagLeafProjection2752.TBD-u2` | `R.12.1.u1`, `R.12.1.u2`, `R.12.1.u3`, `R.12.1.u4` | `astra-w22` | — | — | — | `Prove the same sign-receipt presence and byte equality for the installed paid sources at a common reached history` |
+| `R.12.2.u2` | `[xW  B xA]` | 0.60 | `ReaderSeededDeskTests2752.seeded_shared_desk` | `R.12.1.u1`, `R.12.1.u2`, `R.12.1.u3`, `R.12.1.u4` | `astra-w22` | `fe54c3e2da` | — | neon-1 (SOUND) | `Prove the same sign-receipt presence and byte equality for the installed paid sources at a common reached history` |
 | `R.12.2.u3` | `[xW  B  A]` | 0.20 | `ReaderTagLeafProjection2752.TBD-u3` | `R.12.1.u1`, `R.12.1.u2`, `R.12.1.u3`, `R.12.1.u4` | `astra-w22` | `9050e7f93` | — | carbon-3 () | `Discharge ordinary words outside the three classified header bytes and prove the full suffix replacement test on the installed grid` |
 | `R.12.2.u4` | `[ W  B  A]` | 0.60 | `ReaderTagLeafProjection2752.TBD-u4` | `R.12.1.u1`, `R.12.1.u2`, `R.12.1.u3`, `R.12.1.u4` | `astra-w22` | — | — | — | `Prove the exact installed gate/ordinary option and response equality in header classes 0, 4, 231. Audit each query's gate presence as well as its payload` |
 | `R.12.2.u5` | `[xW  B  A]` | 0.50 | `ReaderTagLeafProjection2752.TBD-u5` | `R.12.1.u1`, `R.12.1.u2`, `R.12.1.u3`, `R.12.1.u4` | `astra-w22` | `759cc6efe` | — | carbon-3 () | `Instantiate padding and frame tests from the positive tag/head product cells. Padding coordinate recovery and positivity are written; exact frame supplier remains` |
@@ -526,19 +526,19 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `R.13.7.u11` | `[xW  B xA]` | 0.12 | `ReaderLinkObstruction2752.merge_counterexample` | `R.13.7.u10` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Prove the free-suffix obstruction for direct tree rows` |
 | `R.13.7.u12` | `[xW  B xA]` | 0.12 | `ReaderLinkTableBound2752.table_bound` | `R.13.7.u11` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Eliminate the auxiliary tape in the exterior table estimate` |
 | `R.13.7.u13` | `[xW  B xA]` | 0.25 | `ReaderLinkPool2752.pool_bound` | `R.13.7.u12` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Transfer stable tree counts to the final table of the same pool` |
-| `R.13.7.u14` | `[xW  B  A]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.r13_7_u14` | `R.13.7.u13` | `astra-w23` | `20a6138e62` | — | — | `Project repeated scans to first reads using finite setup records` |
-| `R.13.7.u15` | `[xW  B  A]` | 0.12 | `Uniform2752NonceInstalledPopulation2752.r13_7_u15` | `R.13.7.u14` | `astra-w23` | `9badc33f7f` | — | — | `Recover oracle program traces and key output on masked tables` |
-| `R.13.7.u16` | `[xW  B  A]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.r13_7_u16` | `R.13.7.u15` | `astra-w23` | `b22d1da030` | — | — | `Replay public prefixes through covered signing calls` |
-| `R.13.7.u17` | `[xW  B  A]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.r13_7_u17` | `R.13.7.u16` | `astra-w23` | `b22d1da030` | — | — | `Count whole sessions outside the union of signer traces` |
-| `R.13.7.u18` | `[xW  B  A]` | 0.12 | `Uniform2752NonceInstalledPopulation2752.r13_7_u18` | `R.13.7.u17` | `astra-w23` | `b22d1da030` | — | — | `Specialize the shared exception count to the installed population` |
-| `R.13.7.u19` | `[xW  B  A]` | 0.12 | `Uniform2752NonceInstalledPopulation2752.r13_7_u19` | `R.13.7.u18` | `astra-w23` | `b22d1da030` | — | — | `Recover observed first reads using installed replay` |
-| `R.13.7.u20` | `[xW  B  A]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.r13_7_u20` | `R.13.7.u19` | `astra-w23` | `b22d1da030` | — | — | `Identify the paid key pair and intermediate words on a common frame` |
-| `R.13.7.u21` | `[xW  B  A]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.r13_7_u21` | `R.13.7.u20` | `astra-w23` | `b22d1da030` | — | — | `Isolate noncanonical internal key calls from ordered public paths` |
-| `R.13.7.u22` | `[xW  B  A]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.r13_7_u22` | `R.13.7.u21` | `astra-w23` | `b22d1da030` | — | — | `Replace executable keygen trace with the proved output model` |
+| `R.13.7.u14` | `[xW  B xA]` | 0.25 | `ReaderLinkFull2752.population` | `R.13.7.u13` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Project repeated scans to first reads using finite setup records` |
+| `R.13.7.u15` | `[xW  B xA]` | 0.12 | `ReaderLinkSetup2752.key_eq` | `R.13.7.u14` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Recover oracle program traces and key output on masked tables` |
+| `R.13.7.u16` | `[xW  B xA]` | 0.25 | `ReaderLinkSession2752.prefix_population` | `R.13.7.u15` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Replay public prefixes through covered signing calls` |
+| `R.13.7.u17` | `[xW  B xA]` | 0.25 | `ReaderLinkWhole2752.whole_population` | `R.13.7.u16` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Count whole sessions outside the union of signer traces` |
+| `R.13.7.u18` | `[xW  B xA]` | 0.12 | `ReaderLinkWitness2752.shared_population` | `R.13.7.u17` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Specialize the shared exception count to the installed population` |
+| `R.13.7.u19` | `[xW  B xA]` | 0.12 | `ReaderLinkReplay2752.replay_exterior` | `R.13.7.u18` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Recover observed first reads using installed replay` |
+| `R.13.7.u20` | `[xW  B xA]` | 0.25 | `ReaderLinkMixedInstalled2752.mixed_key` | `R.13.7.u19` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Identify the paid key pair and intermediate words on a common frame` |
+| `R.13.7.u21` | `[xW  B xA]` | 0.25 | `ReaderLinkStage2752.key_partition` | `R.13.7.u20` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Isolate noncanonical internal key calls from ordered public paths` |
+| `R.13.7.u22` | `[xW  B xA]` | 0.25 | `ReaderLinkPartition2752.setup_partition` | `R.13.7.u21` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Replace executable keygen trace with the proved output model` |
 | `R.13.7.u23` | `[ W  B  A]` | 0.50 | `Uniform2752NonceInstalledPopulation2752.r13_7_u23` | `R.13.7.u22` | `astra-w23` | — | — | — | `Separate remaining noncanonical key calls on top and signer traces` |
 | `R.13.7.u24` | `[ W  B  A]` | 0.62 | `Uniform2752NonceInstalledPopulation2752.r13_7_u24` | `R.13.7.u23` | `astra-w23` | — | — | — | `Prove the selected leaf prescriptions and node agreement on usable frames` |
 | `R.13.7.u25` | `[ W  B  A]` | 0.62 | `Uniform2752NonceInstalledPopulation2752.r13_7_u25` | `R.13.7.u24` | `astra-w23` | — | — | — | `Connect internal leaf reads to the actual release and selected record` |
-| `R.13.7.u26` | `[ W  B  A]` | 0.50 | `Uniform2752NonceInstalledPopulation2752.r13_7_u26` | `R.13.7.u25` | `astra-w23` | — | — | — | `Combine the resulting event with issue and charge bounds on the final ordered population` |
+| `R.13.7.u26` | `[xW  B xA]` | 0.50 | `Uniform2752NonceInstalledPopulation2752.grid_population_residuals` | `R.13.7.u25` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Combine the resulting event with issue and charge bounds on the final ordered population` |
 | `R.13.8.1.u1` | `[ W  B  A]` | 0.20 | `ReaderPopulation2752.TBD-u1` | `R.13.6.2.u1`, `R.13.6.2.u2`, `R.13.6.2.u3`, `R.13.6.2.u4`, `R.13.6.2.u5`, `R.13.6.2.u6`, `R.13.6.2.u7`, `R.13.6.2.u8`, `R.13.6.2.u9`, `R.13.7.u1`, `R.13.7.u2`, `R.13.7.u3`, `R.13.7.u4`, `R.13.7.u5`, `R.13.7.u6`, `R.13.7.u7`, `R.13.7.u8`, `R.13.7.u9`, `R.13.7.u10`, `R.13.7.u11`, `R.13.7.u12`, `R.13.7.u13`, `R.13.7.u14`, `R.13.7.u15`, `R.13.7.u16`, `R.13.7.u17`, `R.13.7.u18`, `R.13.7.u19`, `R.13.7.u20`, `R.13.7.u21`, `R.13.7.u22`, `R.13.7.u23`, `R.13.7.u24`, `R.13.7.u25`, `R.13.7.u26`, `R.14.2` | `bramcohen-w2` | — | — | — | `Pin donor and bundle interfaces: map astra-w21's dependent draw and astra-w23's issued roots to the canonical S rows, member table, sites, back, and readout; identify the exact conditional assembly on the bundle.` |
 | `R.13.8.1.u2` | `[ W  B  A]` | 0.60 | `ReaderPopulation2752.TBD-u2` | `R.13.6.2.u1`, `R.13.6.2.u2`, `R.13.6.2.u3`, `R.13.6.2.u4`, `R.13.6.2.u5`, `R.13.6.2.u6`, `R.13.6.2.u7`, `R.13.6.2.u8`, `R.13.6.2.u9`, `R.13.7.u1`, `R.13.7.u2`, `R.13.7.u3`, `R.13.7.u4`, `R.13.7.u5`, `R.13.7.u6`, `R.13.7.u7`, `R.13.7.u8`, `R.13.7.u9`, `R.13.7.u10`, `R.13.7.u11`, `R.13.7.u12`, `R.13.7.u13`, `R.13.7.u14`, `R.13.7.u15`, `R.13.7.u16`, `R.13.7.u17`, `R.13.7.u18`, `R.13.7.u19`, `R.13.7.u20`, `R.13.7.u21`, `R.13.7.u22`, `R.13.7.u23`, `R.13.7.u24`, `R.13.7.u25`, `R.13.7.u26`, `R.14.2` | `bramcohen-w2` | — | — | — | `Normalize the failure and tags on one draw: identify Owner.normalized R entry C with the installed paidBase where the measures are compared, including the actual live leaf and retained cells.` |
 | `R.13.8.1.u3` | `[ W  B  A]` | 0.80 | `ReaderPopulation2752.TBD-u3` | `R.13.6.2.u1`, `R.13.6.2.u2`, `R.13.6.2.u3`, `R.13.6.2.u4`, `R.13.6.2.u5`, `R.13.6.2.u6`, `R.13.6.2.u7`, `R.13.6.2.u8`, `R.13.6.2.u9`, `R.13.7.u1`, `R.13.7.u2`, `R.13.7.u3`, `R.13.7.u4`, `R.13.7.u5`, `R.13.7.u6`, `R.13.7.u7`, `R.13.7.u8`, `R.13.7.u9`, `R.13.7.u10`, `R.13.7.u11`, `R.13.7.u12`, `R.13.7.u13`, `R.13.7.u14`, `R.13.7.u15`, `R.13.7.u16`, `R.13.7.u17`, `R.13.7.u18`, `R.13.7.u19`, `R.13.7.u20`, `R.13.7.u21`, `R.13.7.u22`, `R.13.7.u23`, `R.13.7.u24`, `R.13.7.u25`, `R.13.7.u26`, `R.14.2` | `bramcohen-w2` | — | — | — | `Installed observation map: preserve the selected member, tag, secret, saved coins, placed table, and suffix on one pair of populations, before any transfer of scores.` |
