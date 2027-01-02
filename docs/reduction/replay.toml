@@ -1551,6 +1551,12 @@ sha256 = "fac0b357a924351a55ae3edc8a7a4f71f64ebfb0ea9ca694ac393e8c3ba6ed93"
 [LegacyImages2752]
 uncited = true
 
+[reader_coordinates_build_2752]
+note = "ReaderCoordinatesBuild2752.md"
+needs = ["git"]
+commits = ["e10d6bbd35f734f994aa23237de42f044e8fbfa6", "b6038e04b2c2a02635f14371ad4f46d2eba50730"]
+lines = ["units 13 registered modules 22 declarations 30"]
+
 [reader_input_laws_2752]
 note = "ReaderInputLaws2752.md"
 line_count = 1
