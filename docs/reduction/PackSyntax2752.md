@@ -12,7 +12,21 @@ For example, `0≤s` uses the signed comparison token and
 `0≤if` starts with `≤i`. The pinned parser rejects both as
 substitutes for `0 ≤ s` and `0 ≤ if …`. The minifier keeps a
 separator where the next token could extend the operator.
-The test also checks the ordinary tight form `0≤x+1`.
+For longer tokens the next character alone is insufficient.
+For example, `→A[` and `=o[` need protection when a bracket
+immediately follows the identifier, while `→Set` and `=out`
+can stay tight. The replay exercises both cases.
+
+A second regression concerns layout. In a record starting
+with `{ left := n`, the next field can start directly under
+`left`. Compressing every indentation level into a single
+space moves that next field to the left. For blocks with an
+unclosed brace and an assignment on the same line, R1 now
+shifts indented lines by a common amount, as it already does
+for tactic bullets. The examples cover both record literals
+and updates. This protects relative indentation. Changes in
+the width of text before a field, for example when renaming a
+variable before `with`, can still affect alignment.
 
 To identify reserved short names, inspect the values of
 `Lean.Parser.getTokenTable` after importing Mathlib and

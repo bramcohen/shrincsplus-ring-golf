@@ -34,6 +34,11 @@ def main():
                            ("0 ≤ if", "≤ if"), ("A → g", "→ g"), ("A → [", "→ ["),
                            ("Type * x", "Type *")):
         assert boundary in minify_source(expr, {})
+    for op, val in (("→", "A[i]"), ("→", "Coe"), ("→", "qᵢ"),
+                    ("→", "SL[x]"), ("=", "o[x]"), ("=", "O[x]")):
+        assert op + " " + val in minify_source("x " + op + " " + val, {})
+    for expr in ("x → Set", "x → List", "x = out", "x → b"):
+        assert minify_source(expr, {}).strip() == expr.replace(" ", "")
     assert "≤ s" in minify_source("0 ≤ value", {"value": "s"})
     assert minify_source("0 ≤ x + 1", {}) == "0≤x+1\n"
 
@@ -45,6 +50,21 @@ def main():
 example (m i : ℕ) (h : m ≤ i) : m ≤ i := h
 example (j k d c : ℕ) : 0 ≤ if j = k then d else c := Nat.zero_le _
 """, {}), end="")
+    records = minify_source("""structure PairFields where
+  left : Nat
+  right : Nat
+
+def packedPair (n : Nat) : PairFields :=
+  { left := n
+    right := n + 1 }
+
+def updatedPair (p : PairFields) : PairFields :=
+  { p with left := 1
+           right := 2 }
+""", {})
+    assert " { left:=n\n   right:=n+1 }" in records
+    assert " { p with left:=1\n          right:=2 }" in records
+    print(records, end="")
     print("end PackSyntax")
 
 
