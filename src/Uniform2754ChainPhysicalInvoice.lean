@@ -18,7 +18,7 @@ theorem tiny {j : Fin 44} (inside : inRange j) (k : Fin 3) (i : Fin 28)
   have shapeTiny : occurrenceCost (shape j.val 3) k (i.val+1) ≤ ordered j k i := by
     rw [ordered,dif_pos lo,if_pos inside]
     exact fixedThree _ _ _
-  rw [Age.inactive (by intro a; exact hi a.2.2)] at shapeTiny
+  rw [ordered_zero_small j k i hi] at shapeTiny
   exact add_nonpos shapeTiny (interiorTiny (inside.2.trans (by decide)) (by omega) k)
 
 theorem charge {X : Quote} (pay : Valid X) :
@@ -59,6 +59,7 @@ theorem pooled {X : Quote} (pay : Valid X) {C L R H : ℚ}
     H + (∑ i : Fin 26, retainedAt i) + (∑ j ∈ outsideFour, outsideDelta j) ≤ 40002297285/10^7 := by
   linarith only [invoice pay budget late,retain,room]
 
+#print axioms tiny
 #print axioms pooled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical
