@@ -38,6 +38,23 @@ set_option autoImplicit false
 set_option maxRecDepth 26000
 set_option maxHeartbeats 3300000
 
+theorem top_record_of_launch_of_direct (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {x : Paid} {d w : MachineState} (launch : Launch x d w)
+    (direct : ∀ q, DirectGate.Direct q → x.h q = u.reference (bank a Q) q)
+    (tagged : inputLeaves x.h x.sk = scanInput
+      (tau (bank a Q) 3 0 (shift a Q seed u.posteriorOrdinary))) :
+    ∃ b : Opp 3, rec3 (bank a Q) (paidBase (bank a Q) I)
+      (shift a Q seed u.posteriorOrdinary) = some b ∧
+      readTarget w = (outCarry 3 (by decide) b x.p.2.2.2).val := by
+  let y := shift a Q seed u.posteriorOrdinary
+  have agree (j : J_HT3 (domain a Q)) : y j.val = x.h j.val.val :=
+    (shift_topCell_eq_reference a Q u seed j).trans (direct _ (topCell_direct j)).symm
+  obtain ⟨b,selected,carry⟩ := paidBase_covers (bank a Q) (tau (bank a Q) 3 0 y)
+    launch tagged (fun j => y j.val) (fun j _ => agree j)
+  exact ⟨b,selected,carry⟩
+
 theorem top_record_of_fitted_launch (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
@@ -50,16 +67,12 @@ theorem top_record_of_fitted_launch (a : Adversary SignerLog.sub.sizes) (Q : ℕ
     ∃ b : Opp 3, rec3 (bank a Q) (paidBase (bank a Q) I)
       (shift a Q seed u.posteriorOrdinary) = some b ∧
       readTarget w = (outCarry 3 (by decide) b x.p.2.2.2).val := by
-  let y := shift a Q seed u.posteriorOrdinary
-  have agree (j : J_HT3 (domain a Q)) : y j.val = x.h j.val.val := by
-    rw [show y j.val = u.reference (bank a Q) j.val.val from shift_topCell_eq_reference a Q u seed j,
-      ← ref, sameHash]
-    obtain ⟨_,_,_,_,_,_,_,r,attached,_,keep⟩ := fit
-    exact (DirectGate.read attached keep (bank a Q)
-      (show DirectGate.Fixed (r.menu src.menu src.hash) from fixed) (topCell_direct j)).symm
-  obtain ⟨b,selected,carry⟩ := paidBase_covers (bank a Q) (tau (bank a Q) 3 0 y)
-    launch tagged (fun j => y j.val) (fun j _ => agree j)
-  exact ⟨b,selected,carry⟩
+  obtain ⟨_,_,_,_,_,_,_,r,attached,_,keep⟩ := fit
+  refine top_record_of_launch_of_direct a Q I u seed launch ?_ tagged
+  intro q hq
+  rw [sameHash,← ref]
+  exact DirectGate.read attached keep (bank a Q)
+    (show DirectGate.Fixed (r.menu src.menu src.hash) from fixed) hq
 
 theorem paid_receipt_cascade (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
@@ -424,6 +437,7 @@ theorem clear_paid_ringCut (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
   rw [carry]
   exact (out₀ x.p.1 rfl).symm
 
+#print axioms top_record_of_launch_of_direct
 #print axioms top_record_of_fitted_launch
 #print axioms paid_receipt_cascade
 #print axioms measured_paid_ringCut

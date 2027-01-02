@@ -42,7 +42,7 @@ open Alias29.Images.FieldTree (Node chainNodeOf startOf)
 open Alias29.Images.Tree (htN)
 open Alias29.U2754.Images (Bank RawTable)
 open Uniform2752.Reader.PlaceLayers
-  (allTrees chainL chainsL chainsLs cls cls_step idxL layerLeaves leafL refreshL stepL walkL widthL)
+  (allTrees chainL chainsL chainsLs cls cls_step idxL layerLeaves leafL refreshL stepL treesL walkL widthL)
 open Uniform2752.Reader.Program (queryList)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (shift)
 open Uniform2752.Reuse.Mask.LogRows (leaves project q_end scanInput stop tau Opp rec0 clearAt ownerCarry)
@@ -289,12 +289,13 @@ structure FirstShotMeter (x : Paid) (w : MachineState) : Prop where
   dispatch : ∃ n c, Steps im (reply x.old x.a) n c x.t ∧ c ≤ 413
   launch : ∃ n c, Steps im x.t n c w ∧ n ≤ 5833
 
-theorem metered_firstShot_ringCut_of_clear (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem metered_firstShot_ringCut_of_direct_clear (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) (trial : Trial Empty)
     (fit : src.Fits (domain a Q) trial)
-    (ref : src.hash = u.reference (bank a Q)) (fixed : DirectGate.Fixed src.menu)
+    (ref : ∀ q, DirectGate.Direct q → src.hash q = u.reference (bank a Q) q)
+    (fixed : DirectGate.Fixed src.menu)
     (pack : src.menu.chainPacket =
       (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).packet (bank a Q))
     (sameTop : ∀ (i : Fin (leaves 3)) (j : Fin 3),
@@ -333,13 +334,15 @@ theorem metered_firstShot_ringCut_of_clear (a : Adversary SignerLog.sub.sizes) (
     rw [sameHash]
     exact DirectGate.read attach keep (bank a Q)
       (show DirectGate.Fixed (f.menu src.menu src.hash) from fixed) hq
+  have matched (q : Query) (hq : DirectGate.Direct q) : x.h q = u.reference (bank a Q) q :=
+    (direct q hq).trans (ref q hq)
   obtain ⟨d,w,n,c,steps,room,_,launch⟩ := physicalLaunchGoal x shot.bank
   have tagged := inputLeaves_eq_shifted_scanInput a Q u seed physicalCoeff physicalSchedule sameTop
   obtain ⟨b₃,initial,target⟩ :=
-    top_record_of_fitted_launch a Q I u seed src fit ref fixed launch sameHash tagged
+    top_record_of_launch_of_direct a Q I u seed launch matched tagged
   obtain ⟨_,v,cut,carry⟩ :=
     clear_paid_ringCut a Q I u seed launch (.steps steps (.next rfl))
-      physicalCoeff physicalSchedule (fun q hq => (direct q hq).trans (congrFun ref q))
+      physicalCoeff physicalSchedule matched
       (fun l i j => by simpa only [shot.place] using sameLower l i j)
       initial target (by simpa only [shot.place] using clear)
   have leaves := trueLeaf attach keep (bank a Q) coeff pack
@@ -348,6 +351,77 @@ theorem metered_firstShot_ringCut_of_clear (a : Adversary SignerLog.sub.sizes) (
     rwa [sameHash,shot.key]
   exact ⟨x,d,w,v,shot,sameHash,launch,cut,eligible,paidArrived,
     ⟨origin,dispatch,n,c,steps,room⟩,by simpa only [shot.place] using carry⟩
+
+theorem metered_firstShot_ringCut_of_clear (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {V : Type} (src : ReturnChoice.Source V) (trial : Trial Empty)
+    (fit : src.Fits (domain a Q) trial)
+    (ref : src.hash = u.reference (bank a Q)) (fixed : DirectGate.Fixed src.menu)
+    (pack : src.menu.chainPacket =
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).packet (bank a Q))
+    (sameTop : ∀ (i : Fin (leaves 3)) (j : Fin 3),
+      let q := q_end 3 0 i j
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).reference
+        (bank a Q) q = u.reference (bank a Q) q)
+    (p : Place) (m : Message)
+    (sameLower : ∀ (l : Layer) (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      let q := q_end (layerNumber l).val (treeNumber p l) i j
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).reference
+        (bank a Q) q = u.reference (bank a Q) q)
+    (clear : clearAt (bank a Q) (paidBase (bank a Q) I) p
+      (shift a Q seed u.posteriorOrdinary)) :
+    let word := trial.h (index (tailEntry trial.sk m) trial.h 0)
+    pick (mark src.pair) word = some p →
+    ∃ (x : Paid) (d w v : MachineState),
+      FirstTrial x trial.sk m trial.h src.pair word p ∧ x.h = trial.h ∧
+      Launch x d w ∧ RingCut x d w v ∧ ReturnChoice.Source.EligiblePaid src.raw src.hash x ∧
+      Arrived x.entry x.h x.t ∧ FirstShotMeter x w ∧
+      (ownerCarry (bank a Q) (paidBase (bank a Q) I) p
+        (shift a Q seed u.posteriorOrdinary)).val = (result x .ht0).2.2 := by
+  exact metered_firstShot_ringCut_of_direct_clear a Q I u seed src trial fit
+    (fun q _ => congrFun ref q) fixed pack sameTop p m sameLower clear
+
+theorem metered_firstShot_ringCut_of_placed_clear (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {V : Type} (src : ReturnChoice.Source V) (trial : Trial Empty)
+    (fit : src.Fits (domain a Q) trial)
+    (raw : src.raw = u.raw) (placed : src.hash = u.placed (bank a Q))
+    (fixed : DirectGate.Fixed src.menu)
+    (packet : src.menu.chainPacket = u.packet (bank a Q))
+    (p : Place) (m : Message)
+    (clear : clearAt (bank a Q) (paidBase (bank a Q) I) p
+      (shift a Q seed u.posteriorOrdinary)) :
+    let word := trial.h (index (tailEntry trial.sk m) trial.h 0)
+    pick (mark src.pair) word = some p →
+    ∃ (x : Paid) (d w v : MachineState),
+      FirstTrial x trial.sk m trial.h src.pair word p ∧ x.h = trial.h ∧
+      Launch x d w ∧ RingCut x d w v ∧ ReturnChoice.Source.EligiblePaid src.raw src.hash x ∧
+      Arrived x.entry x.h x.t ∧ FirstShotMeter x w ∧
+      (ownerCarry (bank a Q) (paidBase (bank a Q) I) p
+        (shift a Q seed u.posteriorOrdinary)).val = (result x .ht0).2.2 := by
+  have direct (q : Query) (hq : DirectGate.Direct q) : src.hash q = u.reference (bank a Q) q := by
+    rw [placed]
+    exact placed_eq_reference_of_direct u (bank a Q) hq
+  have pack : src.menu.chainPacket =
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).packet (bank a Q) := by
+    rw [packet,raw,placed]
+    exact packet_eq_undo_of_trueReplies u (bank a Q) (u.placed (bank a Q)) (fun _ _ => rfl)
+  have bound (l : Layer) : treeNumber p l < treesL (layerNumber l).val := by
+    have := p.2.1.isLt
+    have := p.2.2.1.isLt
+    have := p.2.2.2.isLt
+    cases l <;> simp [treeNumber,treesL,layerNumber] <;> omega
+  refine metered_firstShot_ringCut_of_direct_clear a Q I u seed src trial fit direct fixed
+    pack ?_ p m ?_ clear
+  · intro i j
+    rw [raw,placed]
+    exact undo_placed_endpoint u (bank a Q) 3 0 (by decide) (by decide) i j
+  · intro l i j
+    rw [raw,placed]
+    exact undo_placed_endpoint u (bank a Q) (layerNumber l).val (treeNumber p l)
+      ((layerNumber l).isLt.trans (by decide)) (bound l) i j
 
 theorem firstShot_ringCut_of_clear (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
@@ -465,6 +539,8 @@ theorem bounded_halt_of_owner_offer {x : Paid} {u v t : MachineState} {n : ℕ}
 
 #print axioms inputLeaves_eq_shifted_scanInput
 #print axioms reached_paid_clear_carry
+#print axioms metered_firstShot_ringCut_of_direct_clear
+#print axioms metered_firstShot_ringCut_of_placed_clear
 #print axioms metered_firstShot_ringCut_of_clear
 #print axioms firstShot_ringCut_of_clear
 section ExecutePrefix
