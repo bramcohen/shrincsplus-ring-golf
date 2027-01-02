@@ -276,7 +276,7 @@ def render_markdown(data: dict, stats: dict) -> str:
         "# Lean Proof Checklist (`images2752.Security` & `Certificate`)",
         "",
         f"> Auto-generated from `docs/lean/checklist.toml` (`{meta.get('version', '')}`) via `python3 -B tools/checklist.py --render`.",
-        f"> Active auditors: {auditors_str}.",
+        f"> Progress series: [PROGRESS.md](PROGRESS.md) | Active auditors: {auditors_str}.",
         "",
         f"## Headline: **{stats['checked']} / {stats['leaves_total']} leaves checked**",
         "",
@@ -417,6 +417,14 @@ def main():
             sys.exit(1)
         MD_PATH.write_text(render_markdown(data, stats))
         print(f"Wrote {MD_PATH} ({MD_PATH.stat().st_size:,} B)")
+        built_all = stats["built"] + stats["checked"]
+        print(
+            f"PROGRESS COUNTS: {stats['leaves_total']}/{built_all}/{stats['audited_not_built']}/"
+            f"{stats['written']}/{stats['unwritten']}/{stats['at_risk']} "
+            f"(total={stats['leaves_total']} built={built_all} checked={stats['checked']} "
+            f"audited_not_built={stats['audited_not_built']} written={stats['written']} "
+            f"unwritten={stats['unwritten']} at_risk={stats['at_risk']})"
+        )
 
 
 if __name__ == "__main__":
