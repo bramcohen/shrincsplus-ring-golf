@@ -47,10 +47,6 @@ shrincs_block q7 := symRun {} (pC 43 5) (pP 43) 60
 shrincs_block q8 := symRun {} (pC 48 7) (pP 48) 60
 shrincs_block hc5 := symRun {} (CODE_hs_coefs.take 6) SG_PC_hs_coefs 60
 
-macro "pev" "[" ts:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
-  `(tactic| simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all,
-    Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, $ts,*])
-
 theorem ofNat_ne {a b : Nat} (ha : a < 2 ^ 64) (hb : b < 2 ^ 64) (h : a ≠ b) : BitVec.ofNat 64 a ≠ BitVec.ofNat 64 b := fun h' => by
   have := congrArg BitVec.toNat h'; rw [bv_ofNat_toNat_of_lt ha, bv_ofNat_toNat_of_lt hb] at this; exact h this
 
@@ -85,7 +81,7 @@ theorem q0_run {s : MachineState} {F : Nat} (hpc : s.pc = pP 0) (hF : F + 48 < 2
     ∃ t, Steps Sign.image s 1 1 t ∧ t.pc = pP 1 ∧ t.getReg .x2 = BitVec.ofNat 64 F ∧ RegsPreserved [.x2] s t ∧ ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, p_steps 0 1 q0 (by decide) s hpc (by simp [Result.obligs, q0.res, Oblig.all]), by simp only [Result.toState_pc, q0.res, E.eval] <;> decide, ?_,
     SymState.regsPreserved rfl s _, SymState.memEq_of_nil rfl s _⟩
-  pev [q0.res, h2]
+  simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, q0.res, h2]
   apply BitVec.eq_of_toNat_eq; simp; omega
 
 theorem q1_run {s : MachineState} {F : Nat} (hpc : s.pc = pP 1) (hF8 : F % 8 = 0) (hFM : F + 48 ≤ 2 ^ 24) (h2 : s.getReg .x2 = BitVec.ofNat 64 F) :
@@ -97,7 +93,7 @@ theorem q1_run {s : MachineState} {F : Nat} (hpc : s.pc = pP 1) (hF8 : F % 8 = 0
   have qq : ∀ j : Nat, 0 < j → j < 48 → BitVec.ofNat 64 (F + j) ≠ BitVec.ofNat 64 F := fun j h0 hj => (q0 j h0 hj).symm
   refine ⟨_, p_steps 1 5 q1 (by decide) s hpc ?_, by simp only [Result.toState_pc, q1.res, E.eval] <;> decide, ?_, ?_, ?_, ?_, ?_, SymState.regsPreserved rfl s _,
     memOne (by omega) fun a ha => ?_⟩
-  all_goals pev [q1.res, h2]
+  all_goals simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, q1.res, h2]
   · exact ⟨accN0 (by omega) (by omega), accN0 (by omega) (by omega), accN0 (by omega) (by omega), accN0 (by omega) (by omega), accN0 (by omega) (by omega)⟩
   iterate 5 (· simp [q, q0, qq])
   · rw [if_neg (ha _ (by omega) (by omega)), if_neg (ha _ (by omega) (by omega)), if_neg (ha _ (by omega) (by omega)), if_neg (ha _ (by omega) (by omega)),
@@ -111,10 +107,10 @@ theorem q2_run {s : MachineState} {pos lf : Nat} (hpc : s.pc = pP 6) (r0 : s.get
       t.getReg .x14 = 0x6400#64 ∧ RegsPreserved [.x1, .x5, .x7, .x14, .x20, .x21, .x22, .x27] s t ∧ ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, p_steps 6 11 q2 (by decide) s hpc (by simp [Result.obligs, q2.res, Oblig.all]), by simp only [Result.toState_pc, q2.res, E.eval] <;> decide, rfl, rfl, rfl, ?_, ?_, rfl,
     SymState.regsPreserved rfl s _, SymState.memEq_of_nil rfl s _⟩
-  · pev [q2.res]
+  · simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, q2.res]
     have r0' : s.getMem 16775792#64 = 9#64 := r0
     rw [g0, r0', show (9#64 : Word).toNat % 64 = 9 from rfl, bv_shr_ofNat_eq _ _ (by omega)]; rfl
-  · pev [q2.res]
+  · simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, q2.res]
     exact g1
 
 theorem q3_run {s : MachineState} {tree lf : Nat} (hpc : s.pc = pP 17) (hlf : lf < 1024) (h21 : s.getReg .x21 = BitVec.ofNat 64 tree)
@@ -127,9 +123,9 @@ theorem q3_run {s : MachineState} {tree lf : Nat} (hpc : s.pc = pP 17) (hlf : lf
   simp only [bv_ofNat_add] at m3 m4
   refine ⟨_, p_steps 17 10 q3 (by decide) s hpc ?_, by simp only [Result.toState_pc, q3.res, E.eval], rfl, rfl, rfl |>.trans h21, ?_, rfl, ?_, ?_, rfl,
     SymState.regsPreserved rfl s _, SymState.memEq_of_nil rfl s _⟩
-  · pev [q3.res, h27]; exact ⟨accN0 (by omega) (by omega), accN0 (by omega) (by omega)⟩
-  · pev [q3.res, h22]; exact xor1N (by omega)
-  · pev [q3.res, h27, m3]
+  · simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, q3.res, h27]; exact ⟨accN0 (by omega) (by omega), accN0 (by omega) (by omega)⟩
+  · simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, q3.res, h22]; exact xor1N (by omega)
+  · simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, q3.res, h27, m3]
   · simp only [hR, Nat.mul_zero, Nat.add_zero, Nat.reduceAdd] at m4
     simp only [Result.toState_getReg, RegFile.get, E.eval, BinOp.eval, q3.res, h27, hR, Nat.mul_zero, Nat.add_zero, bv_ofNat_add, show (32#64 : Word) = BitVec.ofNat 64 32 from rfl,
       Nat.reduceAdd]
@@ -139,7 +135,7 @@ theorem q4_run {s : MachineState} {nd : Node} (hpc : s.pc = pP 27) (hn : NodeReg
     ∃ t, Steps Sign.image s 4 4 t ∧ t.pc = pP 31 ∧ NodeAt t ADDR_AUTH0 nd ∧ RegsPreserved [.x5] s t ∧ MemEqOutside [(0x1360, 0x1378)] s t := by
   refine ⟨_, p_steps 27 4 q4 (by decide) s hpc (by simp [Result.obligs, q4.res, Oblig.all]), by simp only [Result.toState_pc, q4.res, E.eval] <;> decide, ⟨?_, ?_, ?_⟩,
     SymState.regsPreserved rfl s _, memOne (by decide) fun a ha => ?_⟩
-  all_goals pev [q4.res, hn.1, hn.2.1, hn.2.2]
+  all_goals simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, q4.res, hn.1, hn.2.1, hn.2.2]
   iterate 3 (· first | rfl | simp [ADDR_AUTH0])
   · exact ((if_neg (ha 4976 (by decide) (by decide))).trans ((if_neg (ha 4968 (by decide) (by decide))).trans (if_neg (ha 4960 (by decide) (by decide)))))
 
@@ -149,8 +145,8 @@ theorem q5_run {s : MachineState} (hpc : s.pc = pP 31) (h27 : s.getReg .x27 = Bi
   have m := mv.T
   simp only [bv_ofNat_add] at m
   refine ⟨_, p_steps 31 2 q5 (by decide) s hpc ?_, by simp only [Result.toState_pc, q5.res, E.eval], rfl, ?_, SymState.regsPreserved rfl s _, SymState.memEq_of_nil rfl s _⟩
-  · pev [q5.res, h27]; exact accN0 (by unfold RODATA_LO; omega) (by unfold RODATA_LO; omega)
-  · pev [q5.res, h27, m]
+  · simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, q5.res, h27]; exact accN0 (by unfold RODATA_LO; omega) (by unfold RODATA_LO; omega)
+  · simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, q5.res, h27, m]
 
 theorem q6_run {s : MachineState} {tree lf cr : Nat} (hpc : s.pc = pP 33) (hlf : lf < 1024) (h21 : s.getReg .x21 = BitVec.ofNat 64 tree)
     (h22 : s.getReg .x22 = BitVec.ofNat 64 lf) (h12 : s.getReg .x12 = BitVec.ofNat 64 cr) (h27 : s.getReg .x27 = BitVec.ofNat 64 (RODATA_LO + 128 * 0)) :
@@ -159,7 +155,7 @@ theorem q6_run {s : MachineState} {tree lf cr : Nat} (hpc : s.pc = pP 33) (hlf :
       t.getMem (ubA 104) = BitVec.ofNat 64 (RODATA_LO + 128 * 0) ∧ RegsPreserved [.x5, .x6] s t ∧ MemEqOutside [(ADDR_UB, ADDR_UB + 112)] s t := by
   refine ⟨_, p_steps 33 10 q6 (by decide) s hpc (by simp [Result.obligs, q6.res, Oblig.all]), by simp only [Result.toState_pc, q6.res, E.eval] <;> decide, rfl, ?_, ?_, ?_, ?_, ?_, ?_,
     SymState.regsPreserved rfl s _, memOne (by decide) fun a ha => ?_⟩
-  all_goals pev [q6.res, h21, h22, h12, h27, ubA]
+  all_goals simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, q6.res, h21, h22, h12, h27, ubA]
   all_goals simp only [ADDR_UB, Nat.reduceAdd, Nat.mul_zero, Nat.add_zero, show (12#64 : Word).toNat % 64 = 12 from rfl]
   · simp [hdr0 lf hlf]
   iterate 5 (· simp)
@@ -177,7 +173,7 @@ theorem q7_run {s : MachineState} (hpc : s.pc = pP 43) (h5 : s.getReg .x5 = BitV
     memOne (by decide) fun a ha => ?_⟩
   have hR : RODATA_LO = 16775792 := rfl
   simp only [hR, Nat.mul_zero, Nat.add_zero, Nat.reduceAdd] at m h27
-  all_goals pev [q7.res, h5, h27, m, ubA]
+  all_goals simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, q7.res, h5, h27, m, ubA]
   all_goals simp only [ADDR_UB, Nat.reduceAdd]
   · exact ⟨accN0 (by decide) (by decide), accN0 (by decide) (by decide), accN0 (by decide) (by decide), accN0 (by decide) (by decide)⟩
   iterate 3 (· simp)
@@ -190,7 +186,7 @@ theorem q8_run {s : MachineState} {F : Nat} (hpc : s.pc = pP 48) (hF8 : F % 8 = 
       t.getReg .x27 = s.getMem (BitVec.ofNat 64 (F + 32)) ∧ RegsPreserved [.x1, .x2, .x20, .x21, .x22, .x27] s t ∧ ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, p_steps 48 7 q8 (by decide) s hpc ?_, by simp only [Result.toState_pc, q8.res, E.eval] <;> decide, ?_, ?_, ?_, ?_, ?_, ?_, SymState.regsPreserved rfl s _,
     SymState.memEq_of_nil rfl s _⟩
-  all_goals pev [q8.res, h2]
+  all_goals simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, q8.res, h2]
   exact ⟨accN0 (by omega) (by omega), accN0 (by omega) (by omega), accN0 (by omega) (by omega), accN0 (by omega) (by omega), accN0 (by omega) (by omega)⟩
 
 
@@ -206,9 +202,9 @@ theorem b8_run {s : MachineState} {l tree lf : Nat} (hpc : s.pc = SG_PC_hs_coefs
   simp only [bv_ofNat_add] at m1
   refine ⟨_, symRun_sound hc5 hc s hpc ?_, by simp only [Result.toState_pc, hc5.res, E.eval] <;> decide, rfl |>.trans h20, rfl |>.trans h21, ?_, ?_,
     SymState.regsPreserved rfl s _, SymState.memEq_of_nil rfl s _⟩
-  · pev [hc5.res, h27]; exact accN0 (by omega) (by omega)
-  · pev [hc5.res, h22]; exact rv64_divu_ofNat lf 12 (by omega) (by decide) (by decide)
-  · pev [hc5.res, h27, m1]
+  · simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, hc5.res, h27]; exact accN0 (by omega) (by omega)
+  · simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, hc5.res, h22]; exact rv64_divu_ofNat lf 12 (by omega) (by decide) (by decide)
+  · simp only [Result.toState_getReg, Result.toState_getMem, Result.toState_pc, RegFile.get, E.eval, BinOp.eval, CmpOp.eval, memEval, Addr.eval, Result.obligs, Oblig.all, Oblig.holds, bv_ofNat_add, BitVec.add_zero, and_true, hc5.res, h27, m1]
 
 
 end Alias29.Images.FieldTree.Pre

@@ -67,8 +67,6 @@ theorem wadd (a b : Word) : (a + b).toNat = (a.toNat + b.toNat) % 18446744073709
 theorem wof (k : Nat) : (BitVec.ofNat 64 k).toNat = k % 18446744073709551616 := by rw [BitVec.toNat_ofNat]
 
 /-- Two addresses differ; an 8-byte access is valid. -/
-macro "lane_ne" : tactic => `(tactic| (intro h; replace h := congrArg BitVec.toNat h; simp only [wadd, wof] at h; omega))
-macro "lane_acc" : tactic => `(tactic| (apply accessValid_of_nat <;> simp only [wadd, wof] <;> omega))
 
 /-- A word that a block stored relative to register `r`. -/
 theorem read_reg (st : SymState) (s : MachineState) (pc : Word) (r : Reg) (off : Word) {v : E} (h : readMem {} ⟨some (.reg r), off⟩ st.mem = some (v, [])) :
@@ -238,7 +236,7 @@ theorem polyAt_run {image : Image} {b p : Word} (hm : CodeAt image b mulmodC) (h
   have hlen := hcs.len
   have s1 := symRun_reloc paSymA paIndA (by have h := CodeAt.sub hc 0 10 (by decide); rwa [show p + BitVec.ofNat 64 (4 * 0) = p from BitVec.add_zero p] at h) s hpc (by
     simp only [Result.obligs, paSymA.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, ha1]
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> first | lane_ne | lane_acc)
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> first | (intro h; replace h := congrArg BitVec.toNat h; simp only [wadd, wof] at h; omega) | (apply accessValid_of_nat <;> simp only [wadd, wof] <;> omega))
   have v1 : (paSymA.res.st.toState s (paSymA.res.pc.eval s + (p - 0x1000#64))).getReg .x8 = s.getMem (a + 800#64) ∧
       (paSymA.res.st.toState s (paSymA.res.pc.eval s + (p - 0x1000#64))).getReg .x9 = a ∧
       (paSymA.res.st.toState s (paSymA.res.pc.eval s + (p - 0x1000#64))).getReg .x13 = BitVec.ofNat 64 x ∧
@@ -251,7 +249,7 @@ theorem polyAt_run {image : Image} {b p : Word} (hm : CodeAt image b mulmodC) (h
     have h0 := hm _ (List.mem_singleton_self _)
     simp only [stk] at h0
     simp only [paSymA.res, List.mem_cons, List.not_mem_nil, or_false] at hkv
-    rcases hkv with rfl | rfl | rfl <;> simp only [Addr.eval, E.eval] <;> lane_ne
+    rcases hkv with rfl | rfl | rfl <;> simp only [Addr.eval, E.eval] <;> (intro h; replace h := congrArg BitVec.toNat h; simp only [wadd, wof] at h; omega)
   have w1 : (paSymA.res.st.toState s (paSymA.res.pc.eval s + (p - 0x1000#64))).getMem (s.getReg .x2 + 18446744073709551584#64) = s.getReg .x1 ∧
       (paSymA.res.st.toState s (paSymA.res.pc.eval s + (p - 0x1000#64))).getMem (s.getReg .x2 + 18446744073709551592#64) = s.getReg .x8 ∧
       (paSymA.res.st.toState s (paSymA.res.pc.eval s + (p - 0x1000#64))).getMem (s.getReg .x2 + 18446744073709551600#64) = s.getReg .x9 := by
@@ -272,7 +270,7 @@ theorem polyAt_run {image : Image} {b p : Word} (hm : CodeAt image b mulmodC) (h
   have e2 := (r2 .x2 (by decide)).trans v1.2.2.2.2
   have s3 := symRun_reloc paSymD paIndD (CodeAt.sub hc 16 4 (by decide)) t2 p2 (by
     simp only [Result.obligs, paSymD.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, e2, and_true]
-    refine ⟨?_, ?_, ?_⟩ <;> lane_acc)
+    refine ⟨?_, ?_, ?_⟩ <;> (apply accessValid_of_nat <;> simp only [wadd, wof] <;> omega))
   generalize hq3 : paSymD.res.pc.eval t2 + (p + BitVec.ofNat 64 (4 * 16) - 0x1000#64) = q3 at *
   have v3 : (paSymD.res.st.toState t2 q3).getReg .x1 = s.getReg .x1 ∧ (paSymD.res.st.toState t2 q3).getReg .x8 = s.getReg .x8 ∧
       (paSymD.res.st.toState t2 q3).getReg .x9 = s.getReg .x9 ∧ (paSymD.res.st.toState t2 q3).getReg .x2 = s.getReg .x2 := by

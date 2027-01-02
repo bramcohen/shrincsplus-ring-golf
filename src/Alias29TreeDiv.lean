@@ -278,7 +278,7 @@ theorem cf_dig {image : Image} {b p : Word} (hm : CodeAt image b mulmodC) (hc : 
   have s3 := symRun_reloc cfSymD2 cfIndD2 (CodeAt.sub hc 65 5 (by decide)) t2 p2 (by
     simp only [Result.obligs, cfSymD2.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, e19]
     have hMB : 0x200000 ≤ MEMORY_BYTES := by decide
-    refine ⟨?_, ?_, ?_⟩ <;> lane_acc)
+    refine ⟨?_, ?_, ?_⟩ <;> (apply accessValid_of_nat <;> simp only [wadd, wof] <;> omega))
   have eg : BitVec.ofNat 64 (A + 32 * k) + 32#64 = BitVec.ofNat 64 (A + 32 * (k + 1)) := bv_ofNat_add _ 32
   have hmem : ∀ q3 m, (∀ i < 3, m ≠ BitVec.ofNat 64 (A + 32 * k + 8 * i)) → (cfSymD2.res.st.toState t2 q3).getMem m = t2.getMem m := by
     intro q3 m hm
