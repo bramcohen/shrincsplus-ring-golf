@@ -75,8 +75,9 @@ theorem row_not_in_shared_history {fs : History Place} {p : Place} {s : Fin 3} {
   intro seen
   rcases history q seen with message | generic | ⟨f,old,l,prior⟩ | ⟨l,above,prior⟩
   · exact permittedNow.1 message
-  · rw [row] at generic
-    exact Option.noConfusion generic.2
+  · have unlabelled := generic.2
+    rw [row] at unlabelled
+    cases unlabelled
   · exact shared_addr_ne_history (selectPhys_some selected).2 stratum below old l (prior.2 _ row)
   · exact addr_ne_higher (below.trans_lt s.isLt) above (prior.2 _ row)
 
