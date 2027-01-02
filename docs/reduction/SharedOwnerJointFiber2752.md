@@ -1,0 +1,92 @@
+# Keep the ideal Owner auxiliary table in the reached price split
+
+`CERT.3.2.7.0.u8` needs the Owner moment on a reached observation
+fiber. The existing `owner_joint_cylinder_le` prices a predicate
+`GoodJoint : (D → Ans) × OwnerAux w → Prop`. The older
+`SharedOwnerFiberInputs` interface on Cedar's
+`cedar-shared-owner-fibers` branch instead asks for
+`Good : (D → Ans) → Prop`. The projection from a joint good event to
+a physical good event is not automatic.
+
+## A small counterexample to the projection
+
+Let the physical space `X` have one point, let the ideal auxiliary
+space `Y` have two equiprobable points, let the reached event and the
+pass event always hold, and let the block cost be zero. Define
+`GoodJoint(x,y)` to hold at exactly one of the two auxiliary points.
+The joint ordinary moment is `1/2`, and the joint bad mass is `1/2`.
+Thus bounds with ordinary coefficient `1/2` and bad coefficient
+`1/2` both hold. Any physical `Good(x)` is either true or false. If
+true, its ordinary moment is `1 > 1/2`; if false, its bad mass is
+`1 > 1/2`. No physical `Good` satisfies both bounds. This remains
+true even though the physical pass is certain and the hard cap is
+zero. A deterministic physical good predicate requires an additional
+all-auxiliaries or selection theorem, which the ordinal coupling does
+not provide.
+
+## Joint fiber interface
+
+On a fixed width `w`, physical reached event `E`, physical Owner pass
+`P`, and physical block cost `K`, retain
+`G : X × OwnerAux w → Prop`. Require these four facts:
+
+```text
+(H)  E(x) ⇒ K(x) ≤ widthBlocks(widthIndex w) + 1250000,
+(O)  E_{(x,y)}[1_E(x) 1_P(x) 1_G(x,y) R^K(x)]
+       ≤ zWidth(w) · multiplier(0)/10^10 · Pr_X(E),
+(B)  Pr_{(x,y)}[E(x) ∧ P(x) ∧ ¬G(x,y)]
+       ≤ stageBadQ(0) · Pr_X(E),
+(F)  Pr_{(x,y)}[E(x) ∧ ¬P(x)]
+       ≤ stageFailQ(0) · Pr_X(E).
+```
+
+`owner_joint_cylinder_le` provides (O) from a single reached
+coordinate cylinder, the ordinal request selector, and its
+good-domain physical cost comparison. `owner_hard_pow_le` turns (H)
+into `R^K ≤ zWidth(w) · priceQ(1250000)`. The bad and failure
+probabilities are *joint* for a uniform application of
+`stage_joint_succ_fail_split`; (F) is equivalent to the physical
+failure probability by `ex_fst` because its indicator ignores `y`.
+
+Apply `stage_joint_succ_fail_split` with terminal values `(1,0)`.
+The left side simplifies by `ex_fst` to the physical weighted pass
+moment. Its coefficient is
+
+```text
+zWidth(w) · (multiplier(0)/10^10
+             + priceQ(1250000) · stageBadQ(0))
+  = zWidth(w) · ownerCoeffA0Q.
+```
+
+Apply it again with `(0,1)`. Its left side is the physical weighted
+failure moment and its coefficient is
+
+```text
+zWidth(w) · priceQ(1250000) · stageFailQ(0)
+  = zWidth(w) · ownerCoeffF0Q.
+```
+
+These are the exact two conclusions of `shared_owner_price_at_width`
+without fabricating a physical `Good` predicate. The existing
+`shared_owner_fiber_prices` width summation can then be reused after
+replacing its local input by this joint theorem. If width is fixed by
+the observed context and matched selected place, the summation is
+unnecessary. If width varies, its subfibers must be handled by a
+disjoint cylinder refinement before applying the ordinal coupling;
+the numerical sum alone does not make a subfiber a cylinder.
+
+## Lean shape
+
+Define `SharedOwnerJointFiberInputs w E P K` with an existential
+`GoodJoint : X × OwnerAux w → Prop` and the four facts (H)-(F) above.
+Prove `shared_owner_joint_price_at_width` by two applications of
+`stage_joint_succ_fail_split`; the proof of
+`hstage0_of_joint_coupling` in `SignLogCapMomentCoupling2752` gives
+the exact ring identities and `ex_fst` rewrites. Prove a replacement
+`shared_owner_joint_fiber_prices` by the width partition argument
+already in `SignLogCapMomentSharedOwnerPrice2752`.
+
+The replacement changes only the *conditional input type*. It does
+not prove the physical (H), (B), or (F), nor the request selector and
+good-domain comparison needed for (O). Those are the remaining
+installed Owner obligations on the reached fibers.
