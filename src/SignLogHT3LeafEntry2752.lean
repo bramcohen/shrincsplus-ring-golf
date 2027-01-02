@@ -65,9 +65,14 @@ theorem install_start {s u z : MachineState} {ls : List Leaf}
     refine (e.heap.outside a (by unfold HT3.Frames.base; omega)).trans (p.frame a ?_ ?_)
     · rintro rfl; exact absurd ha (by decide)
     · rintro rfl; exact absurd ha (by decide)
+  have bank : ∀ a : Word, 0x800000 ≤ a.toNat → z.getMem a = s.getMem a := by
+    intro a ha
+    refine (e.heap.outside a (.inr (by unfold HT3.Frames.base; omega))).trans (p.frame a ?_ ?_)
+    · rintro rfl; exact absurd ha (by decide)
+    · rintro rfl; exact absurd ha (by decide)
   exact ⟨⟨e.pc,e.root,ctx,rep _ root_kids.wl,rep _ root_kids.wr,cursor _ _,twins _ _,.inl rfl⟩,
     e.last,fun i lo hi => output_of_fields (by omega) (fields i lo (by omega)),saved,
-    (e.kept .x2 (by decide)).trans ((p.regs _ (by decide)).trans sp),caller⟩
+    (e.kept .x2 (by decide)).trans ((p.regs _ (by decide)).trans sp),caller,bank⟩
 end
 section
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
@@ -153,6 +158,7 @@ theorem signer_seek (sk : SecretKey) (m : Message) (h : Hash) :
       readBuffer (initialState sub .sign (sk,m)) 48 32) = (sk,m) := init.inputs
   exact seek_loaded h (leaf_stays h) (Prod.mk.inj reads).1
 end
+#print axioms install_start
 #print axioms leaf_stays
 #print axioms signer_seek
 end Alias29.U2752.Top.Mem.SignerHeap

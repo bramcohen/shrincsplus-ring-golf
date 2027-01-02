@@ -19,50 +19,36 @@ open HT3.Frames (lists capacity)
 open HT3.Launch (CallerAddr CallerFrame)
 variable {j : Nat} {p : Word} {s t E : MachineState}
 
-private theorem allocation (lo : 2 ≤ j) (hi : j ≤ 824) :
-    (lists j).toNat ≤ 0xc0000 + 72 * ∑ i ∈ Finset.Ico 2 j, bnd i := by
-  induction j,lo using Nat.le_induction with
-  | base =>
-    rw [Finset.Ico_self,Finset.sum_empty]
-    decide
-  | succ i low ih =>
-    have le : capacity i ≤ bnd i := by
-      rw [bnd]
-      split
-      next h => rw [cap_tip h]
-      next =>
-        rw [capacity,if_neg (by omega)]
-        unfold capAt
-        omega
-    have up : i < 824 := by omega
-    have prev := ih (by omega)
-    rw [next_list_eq up,out_eq i up,Finset.sum_Ico_succ_top low]
+private theorem installedAllocation : (lists 824).toNat = 0x4d7210 := by
+  decide +kernel
+
+theorem allocation_end {j : Nat} (hi : j < 824) :
+    outAt j + 8 * capacity j ≤ 0x4d7210 := by
+  have last : outAt 823 + 8 * capacity 823 = 0x4d7210 :=
+    (next_list_eq (show 823 < 824 by decide)).symm.trans installedAllocation
+  rcases (show j ≤ 823 by omega).eq_or_lt with rfl | lt
+  · exact last.le
+  · have prior := out_before_lists lt (show 823 < 824 by decide)
+    have shape := out_eq 823 (show 823 < 824 by decide)
     omega
 
-theorem allocation_end (lo : 2 ≤ j) (hi : j < 824) :
-    outAt j + 8 * capacity j ≤ 9216192 := by
-  have total := bnd_total
-  rw [sum_cut 2 (j+1) 824 (by omega) hi] at total
-  have last := allocation (j := j+1) (by omega) hi
-  rw [next_list_eq hi] at last
-  omega
-
-def Protected (p : Word) := CallerAddr p ∨ p = 0xb2000
+def Protected (p : Word) := CallerAddr p ∨ p = 0xb2000 ∨ 0x800000 ≤ p.toNat
 
 private theorem protected_ranges (g : Protected p) :
     (p.toNat < 0x2000 ∨ 0x2060 ≤ p.toNat) ∧
-    (p.toNat < 0x80000 ∨ p.toNat = 0xb2000 ∨ 0xff6000 ≤ p.toNat) := by
-  rcases g with (low|mid|high)|rfl
+    (p.toNat < 0x80000 ∨ p.toNat = 0xb2000 ∨ 0x800000 ≤ p.toNat) := by
+  rcases g with (low|mid|high)|(rfl|bank)
   · omega
   · omega
   · omega
   · decide
+  · omega
 
 theorem protected_writes (g : Protected p) (lo : 2 ≤ j) (hi : j < 824) {k : Nat}
     (cap : k ≤ 2 * capacity j) : ¬ Writes j k p := by
   have r := protected_ranges g
   have low := lists_lo' hi
-  have endp := allocation_end lo hi
+  have endp := allocation_end hi
   rw [out_eq j hi] at endp
   rintro (⟨_,_⟩|rfl|⟨_,_⟩)
   · omega
@@ -72,7 +58,7 @@ theorem protected_writes (g : Protected p) (lo : 2 ≤ j) (hi : j < 824) {k : Na
 theorem protected_away (g : Protected p) (lo : 2 ≤ j) (hi : j < 824) : Away j p := by
   have r := protected_ranges g
   have low := lists_lo' hi
-  have endp := allocation_end lo hi
+  have endp := allocation_end hi
   have off := out_eq j hi
   exact ⟨protected_writes g lo hi le_rfl,by omega,by omega⟩
 
@@ -91,12 +77,14 @@ structure Kept (E s : MachineState) : Prop where
   saved : TopCall.Saved s 0x1010
   stack : s.getReg .x2 = 0x18d0
   caller : CallerFrame E s
+  bank : ∀ p : Word, 0x800000 ≤ p.toNat → s.getMem p = E.getMem p
 
 theorem Kept.move (v : Kept E s) (x2 : t.getReg .x2 = s.getReg .x2)
     (x3 : t.getReg .x3 = s.getReg .x3)
     (mem : ∀ p, Protected p → t.getMem p = s.getMem p) : Kept E t :=
-  ⟨⟨x3.trans v.saved.ctrl,(mem _ (.inr rfl)).trans v.saved.link⟩,
-    x2.trans v.stack,fun p hp => (mem p (.inl hp)).trans (v.caller p hp)⟩
+  ⟨⟨x3.trans v.saved.ctrl,(mem _ (.inr (.inl rfl))).trans v.saved.link⟩,
+    x2.trans v.stack,fun p hp => (mem p (.inl hp)).trans (v.caller p hp),
+    fun p hp => (mem p (.inr (.inr hp))).trans (v.bank p hp)⟩
 
 theorem Kept.fill (v : Kept E s) (regs : RegsPreserved visitRegs s t)
     (mem : ∀ p, ¬ Touch rootShapes.1 p → ¬ Touch rootShapes.2 p → p ≠ frameAt 1 24 →
@@ -175,6 +163,8 @@ theorem State.tip (v : State b E T A j s H) (code : HT3.Matched.Blocks im b)
   · exact writes (.inr (.inl cursor))
   · exact writes (.inr (.inr ⟨low,by omega⟩))
 end
+#print axioms allocation_end
+#print axioms Kept.move
 #print axioms retry_start
 #print axioms State.tip
 end Alias29.U2752.Top.Mem.SignerHeap

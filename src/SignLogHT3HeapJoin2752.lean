@@ -17,7 +17,7 @@ def Same (j : Nat) (s t : MachineState) :=
 theorem protected_out (g : Protected p) (lo : 2 ≤ j) (hi : j < 824) : Outside j p := by
   refine ⟨protected_away g lo hi,?_⟩
   rintro rfl
-  rcases g with (l|m|h)|e
+  rcases g with (l|m|h)|(e|bank)
   · have := frame_nat hi (show 24 < 64 by decide); omega
   · have := frame_nat hi (show 24 < 64 by decide); omega
   · have := frame_nat hi (show 24 < 64 by decide); omega
@@ -25,6 +25,7 @@ theorem protected_out (g : Protected p) (lo : 2 ≤ j) (hi : j < 824) : Outside 
     rw [frame_nat hi (by decide)] at this
     change 0x92000 + 64*j + 24 = 0xb2000 at this
     omega
+  · have := frame_nat hi (show 24 < 64 by decide); omega
 
 theorem frame_out (hj : j < 824) (hi : i < 824) (ne : i ≠ j) (ofst : off+8 ≤ 64) :
     Outside j (frameAt i off) := by
