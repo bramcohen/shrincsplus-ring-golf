@@ -77,6 +77,66 @@ theorem partialRef_le_potential (q r : Nat) (caps : List Nat) (i j col : Nat)
     (pay M (List.mem_range.mp hM) eta (List.mem_range.mp he))
     (carry M (List.mem_range.mp hM) eta (List.mem_range.mp he) low (List.mem_range.mp hl))
 
+private theorem gap_bound {q r M eta : Nat} {caps : List Nat} {e : Nat × Tail}
+    (he : e ∈ profilesFor q r caps M eta) : e.1 < 129 := by
+  unfold profilesFor at he
+  split at he
+  · simp at he
+  obtain ⟨g, hg, hx⟩ := List.mem_filterMap.mp he
+  have bound : g < 129 :=
+    List.mem_range.mp (List.mem_filter.mp (List.mem_reverse.mp hg)).1
+  split at hx
+  · contradiction
+  obtain ⟨t, _, ht⟩ := Option.map_eq_some_iff.mp hx
+  subst e
+  exact bound
+
+private theorem carry_bound (E : Nat → Nat)
+    (step : ∀ g < 128, E (g + 1) ≤ E g)
+    (low g : Nat) (bound : g < 129) (h : low ≤ g) : E g ≤ E low := by
+  induction g with
+  | zero =>
+    have : low = 0 := by omega
+    subst low
+    exact le_rfl
+  | succ g ih =>
+    by_cases eq : low = g + 1
+    · rw [eq]
+    exact (step g (by omega)).trans (ih (by omega) (by omega))
+
+def mainPotential (q r : Nat) (caps : List Nat) (h col : Nat)
+    (E : Nat → Nat → Nat → Nat → Nat) : Nat :=
+  ((List.range (1 + min q 33)).map fun i =>
+    if min i CUT ≤ h then
+      ceildiv (if i = 0 then partialRef q r caps i (h - min i CUT) col
+        else partialPotential q r caps i col (E i)) (FAR * NEAR * T ^ i)
+    else 0).sum
+
+theorem mainH_le_potential (q r : Nat) (caps : List Nat) (h col : Nat)
+    (E : Nat → Nat → Nat → Nat → Nat)
+    (pay : ∀ i ∈ List.range (1 + min q 33), i ≠ 0 → min i CUT ≤ h →
+      ∀ M < 34, ∀ eta < 3, ∀ e ∈ profilesFor q r caps M eta,
+      (levels i e.2).getD (h - min i CUT) 0 ≤ E i M eta e.1)
+    (step : ∀ i ∈ List.range (1 + min q 33), i ≠ 0 → min i CUT ≤ h →
+      ∀ M < 34, ∀ eta < 3, ∀ g < 128, E i M eta (g + 1) ≤ E i M eta g) :
+    mainH q r caps h col ≤ mainPotential q r caps h col E := by
+  unfold mainH mainPotential
+  refine sum_bound fun i hi => ?_
+  by_cases active : min i CUT ≤ h
+  · simp only [if_pos active]
+    by_cases zero : i = 0
+    · simp only [if_pos zero, le_refl]
+    simp only [if_neg zero]
+    unfold ceildiv
+    apply Nat.div_le_div_right
+    apply Nat.sub_le_sub_right
+    apply Nat.add_le_add_right
+    apply partialRef_le_potential _ _ _ _ _ _ zero _ (pay i hi zero active)
+    intro M hM eta he low _ e mem ge
+    exact carry_bound _ (step i hi zero active M hM eta he) low e.1 (gap_bound mem) ge
+  · simp only [if_neg active, le_refl]
+
+#print axioms mainH_le_potential
 #print axioms bestAt_le_potential
 #print axioms partialRef_le_potential
 end Uniform2752InteriorBandSieveUpperRef
