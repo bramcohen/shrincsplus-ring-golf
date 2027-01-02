@@ -295,6 +295,26 @@ marker, and chronological suppliers on the final `S.back` and
 `S.readout`, and connect the chronological experiment to the
 installed link event.
 
+The inverse-data route can reuse the seeded count with
+`f* = pinnedReads f`. Start from `seededPinnedData`, before
+the final ordering. The inverse ordering then uses
+`offerInputs input f*`, exactly the offers used by the
+seeded `pinnedBase`. Ordering commutes with the tape-policy
+update because it changes `cache` and `quarterExam` using
+`row` and the owner inputs, while the tape policy changes
+`release`. Use `roomWithTapePolicy` for that update. The next
+two changes, `accepted` and the reached catalog, preserve
+`plan.mask` and `plan.fixedTable` by the same projections
+used in `winnerMask` and `winnerFixedTable`. Thus
+`room_iff_of_columns` transports `Room` to the inverse rows.
+The seeded proposal and observation counts depend on the
+selector, tags, and panels, which this data update leaves
+fixed. Build the population with the inverse rows and take
+its own `back` and `readout` for the residual proofs. The
+link cover and the physical tag comparison concern the new
+gate on that population, since the tape policy can change
+the gate even when the placed columns agree.
+
 ### What can be transported by a population mean
 
 The measure branch already provides more than normalization.
