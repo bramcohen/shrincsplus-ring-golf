@@ -21,152 +21,41 @@ theorem seed_ok_20_32 :
       natLeBool (Uniform2754.ChainGuard.seed k' (20 - k')) (valT_20_32 11 k')) = true := by
   decide +kernel
 
-private def part0_20_32 := checkRowStep fullLow 32 0 20 (valT_20_32 0) (valT_20_32 1)
-private theorem part0_20_32at0 : CellCommon.checkRange 0 2 part0_20_32 = true := by decide +kernel
-private theorem part0_20_32at2 : CellCommon.checkRange 2 5 part0_20_32 = true := by decide +kernel
-private theorem part0_20_32at5 : CellCommon.checkRange 5 9 part0_20_32 = true := by decide +kernel
-private theorem part0_20_32at9 : CellCommon.checkRange 9 15 part0_20_32 = true := by decide +kernel
-private theorem part0_20_32at15 : CellCommon.checkRange 15 21 part0_20_32 = true := by decide +kernel
-theorem blk0_ok_20_32 :
-    checkBlockStep fullLow 20 32 0 (valT_20_32 0) (valT_20_32 1) = true :=
-  scalarAllOfRange (p := part0_20_32) (n := 21)
-    (CellCommon.checkRange_of_cuts (p := part0_20_32) [2, 5, 9, 15, 21] 0 (by decide)
-      ⟨part0_20_32at0, part0_20_32at2, part0_20_32at5, part0_20_32at9, part0_20_32at15, trivial⟩)
+theorem blk0_ok_20_32 : checkBlockStep fullLow 20 32 0 (valT_20_32 0) (valT_20_32 1) = true :=
+  blkOf (checkRowStep fullLow 32 0 20 (valT_20_32 0) (valT_20_32 1)) [2,5,9,15,21] ⟨cr,cr,cr,cr,cr,trivial⟩
 
-private def part1_20_32 := checkRowStep fullLow 32 1 20 (valT_20_32 1) (valT_20_32 2)
-private theorem part1_20_32at0 : CellCommon.checkRange 0 2 part1_20_32 = true := by decide +kernel
-private theorem part1_20_32at2 : CellCommon.checkRange 2 5 part1_20_32 = true := by decide +kernel
-private theorem part1_20_32at5 : CellCommon.checkRange 5 9 part1_20_32 = true := by decide +kernel
-private theorem part1_20_32at9 : CellCommon.checkRange 9 15 part1_20_32 = true := by decide +kernel
-private theorem part1_20_32at15 : CellCommon.checkRange 15 21 part1_20_32 = true := by decide +kernel
-theorem blk1_ok_20_32 :
-    checkBlockStep fullLow 20 32 1 (valT_20_32 1) (valT_20_32 2) = true :=
-  scalarAllOfRange (p := part1_20_32) (n := 21)
-    (CellCommon.checkRange_of_cuts (p := part1_20_32) [2, 5, 9, 15, 21] 0 (by decide)
-      ⟨part1_20_32at0, part1_20_32at2, part1_20_32at5, part1_20_32at9, part1_20_32at15, trivial⟩)
+theorem blk1_ok_20_32 : checkBlockStep fullLow 20 32 1 (valT_20_32 1) (valT_20_32 2) = true :=
+  blkOf (checkRowStep fullLow 32 1 20 (valT_20_32 1) (valT_20_32 2)) [2,5,9,15,21] ⟨cr,cr,cr,cr,cr,trivial⟩
 
-private def part2_20_32 := checkRowStep fullLow 32 2 20 (valT_20_32 2) (valT_20_32 3)
-private theorem part2_20_32at0 : CellCommon.checkRange 0 2 part2_20_32 = true := by decide +kernel
-private theorem part2_20_32at2 : CellCommon.checkRange 2 5 part2_20_32 = true := by decide +kernel
-private theorem part2_20_32at5 : CellCommon.checkRange 5 9 part2_20_32 = true := by decide +kernel
-private theorem part2_20_32at9 : CellCommon.checkRange 9 15 part2_20_32 = true := by decide +kernel
-private theorem part2_20_32at15 : CellCommon.checkRange 15 21 part2_20_32 = true := by decide +kernel
-theorem blk2_ok_20_32 :
-    checkBlockStep fullLow 20 32 2 (valT_20_32 2) (valT_20_32 3) = true :=
-  scalarAllOfRange (p := part2_20_32) (n := 21)
-    (CellCommon.checkRange_of_cuts (p := part2_20_32) [2, 5, 9, 15, 21] 0 (by decide)
-      ⟨part2_20_32at0, part2_20_32at2, part2_20_32at5, part2_20_32at9, part2_20_32at15, trivial⟩)
+theorem blk2_ok_20_32 : checkBlockStep fullLow 20 32 2 (valT_20_32 2) (valT_20_32 3) = true :=
+  blkOf (checkRowStep fullLow 32 2 20 (valT_20_32 2) (valT_20_32 3)) [2,5,9,15,21] ⟨cr,cr,cr,cr,cr,trivial⟩
 
-private def part3_20_32 := checkRowStep fullLow 32 3 20 (valT_20_32 3) (valT_20_32 4)
-private theorem part3_20_32at0 : CellCommon.checkRange 0 2 part3_20_32 = true := by decide +kernel
-private theorem part3_20_32at2 : CellCommon.checkRange 2 5 part3_20_32 = true := by decide +kernel
-private theorem part3_20_32at5 : CellCommon.checkRange 5 9 part3_20_32 = true := by decide +kernel
-private theorem part3_20_32at9 : CellCommon.checkRange 9 15 part3_20_32 = true := by decide +kernel
-private theorem part3_20_32at15 : CellCommon.checkRange 15 21 part3_20_32 = true := by decide +kernel
-theorem blk3_ok_20_32 :
-    checkBlockStep fullLow 20 32 3 (valT_20_32 3) (valT_20_32 4) = true :=
-  scalarAllOfRange (p := part3_20_32) (n := 21)
-    (CellCommon.checkRange_of_cuts (p := part3_20_32) [2, 5, 9, 15, 21] 0 (by decide)
-      ⟨part3_20_32at0, part3_20_32at2, part3_20_32at5, part3_20_32at9, part3_20_32at15, trivial⟩)
+theorem blk3_ok_20_32 : checkBlockStep fullLow 20 32 3 (valT_20_32 3) (valT_20_32 4) = true :=
+  blkOf (checkRowStep fullLow 32 3 20 (valT_20_32 3) (valT_20_32 4)) [2,5,9,15,21] ⟨cr,cr,cr,cr,cr,trivial⟩
 
-private def part4_20_32 := checkRowStep fullLow 32 4 20 (valT_20_32 4) (valT_20_32 5)
-private theorem part4_20_32at0 : CellCommon.checkRange 0 2 part4_20_32 = true := by decide +kernel
-private theorem part4_20_32at2 : CellCommon.checkRange 2 5 part4_20_32 = true := by decide +kernel
-private theorem part4_20_32at5 : CellCommon.checkRange 5 9 part4_20_32 = true := by decide +kernel
-private theorem part4_20_32at9 : CellCommon.checkRange 9 15 part4_20_32 = true := by decide +kernel
-private theorem part4_20_32at15 : CellCommon.checkRange 15 21 part4_20_32 = true := by decide +kernel
-theorem blk4_ok_20_32 :
-    checkBlockStep fullLow 20 32 4 (valT_20_32 4) (valT_20_32 5) = true :=
-  scalarAllOfRange (p := part4_20_32) (n := 21)
-    (CellCommon.checkRange_of_cuts (p := part4_20_32) [2, 5, 9, 15, 21] 0 (by decide)
-      ⟨part4_20_32at0, part4_20_32at2, part4_20_32at5, part4_20_32at9, part4_20_32at15, trivial⟩)
+theorem blk4_ok_20_32 : checkBlockStep fullLow 20 32 4 (valT_20_32 4) (valT_20_32 5) = true :=
+  blkOf (checkRowStep fullLow 32 4 20 (valT_20_32 4) (valT_20_32 5)) [2,5,9,15,21] ⟨cr,cr,cr,cr,cr,trivial⟩
 
-private def part5_20_32 := checkRowStep fullLow 32 5 20 (valT_20_32 5) (valT_20_32 6)
-private theorem part5_20_32at0 : CellCommon.checkRange 0 2 part5_20_32 = true := by decide +kernel
-private theorem part5_20_32at2 : CellCommon.checkRange 2 5 part5_20_32 = true := by decide +kernel
-private theorem part5_20_32at5 : CellCommon.checkRange 5 9 part5_20_32 = true := by decide +kernel
-private theorem part5_20_32at9 : CellCommon.checkRange 9 15 part5_20_32 = true := by decide +kernel
-private theorem part5_20_32at15 : CellCommon.checkRange 15 21 part5_20_32 = true := by decide +kernel
-theorem blk5_ok_20_32 :
-    checkBlockStep fullLow 20 32 5 (valT_20_32 5) (valT_20_32 6) = true :=
-  scalarAllOfRange (p := part5_20_32) (n := 21)
-    (CellCommon.checkRange_of_cuts (p := part5_20_32) [2, 5, 9, 15, 21] 0 (by decide)
-      ⟨part5_20_32at0, part5_20_32at2, part5_20_32at5, part5_20_32at9, part5_20_32at15, trivial⟩)
+theorem blk5_ok_20_32 : checkBlockStep fullLow 20 32 5 (valT_20_32 5) (valT_20_32 6) = true :=
+  blkOf (checkRowStep fullLow 32 5 20 (valT_20_32 5) (valT_20_32 6)) [2,5,9,15,21] ⟨cr,cr,cr,cr,cr,trivial⟩
 
-private def part6_20_32 := checkRowStep fullLow 32 6 20 (valT_20_32 6) (valT_20_32 7)
-private theorem part6_20_32at0 : CellCommon.checkRange 0 2 part6_20_32 = true := by decide +kernel
-private theorem part6_20_32at2 : CellCommon.checkRange 2 5 part6_20_32 = true := by decide +kernel
-private theorem part6_20_32at5 : CellCommon.checkRange 5 9 part6_20_32 = true := by decide +kernel
-private theorem part6_20_32at9 : CellCommon.checkRange 9 15 part6_20_32 = true := by decide +kernel
-private theorem part6_20_32at15 : CellCommon.checkRange 15 21 part6_20_32 = true := by decide +kernel
-theorem blk6_ok_20_32 :
-    checkBlockStep fullLow 20 32 6 (valT_20_32 6) (valT_20_32 7) = true :=
-  scalarAllOfRange (p := part6_20_32) (n := 21)
-    (CellCommon.checkRange_of_cuts (p := part6_20_32) [2, 5, 9, 15, 21] 0 (by decide)
-      ⟨part6_20_32at0, part6_20_32at2, part6_20_32at5, part6_20_32at9, part6_20_32at15, trivial⟩)
+theorem blk6_ok_20_32 : checkBlockStep fullLow 20 32 6 (valT_20_32 6) (valT_20_32 7) = true :=
+  blkOf (checkRowStep fullLow 32 6 20 (valT_20_32 6) (valT_20_32 7)) [2,5,9,15,21] ⟨cr,cr,cr,cr,cr,trivial⟩
 
-private def part7_20_32 := checkRowStep fullLow 32 7 20 (valT_20_32 7) (valT_20_32 8)
-private theorem part7_20_32at0 : CellCommon.checkRange 0 2 part7_20_32 = true := by decide +kernel
-private theorem part7_20_32at2 : CellCommon.checkRange 2 5 part7_20_32 = true := by decide +kernel
-private theorem part7_20_32at5 : CellCommon.checkRange 5 9 part7_20_32 = true := by decide +kernel
-private theorem part7_20_32at9 : CellCommon.checkRange 9 15 part7_20_32 = true := by decide +kernel
-private theorem part7_20_32at15 : CellCommon.checkRange 15 21 part7_20_32 = true := by decide +kernel
-theorem blk7_ok_20_32 :
-    checkBlockStep fullLow 20 32 7 (valT_20_32 7) (valT_20_32 8) = true :=
-  scalarAllOfRange (p := part7_20_32) (n := 21)
-    (CellCommon.checkRange_of_cuts (p := part7_20_32) [2, 5, 9, 15, 21] 0 (by decide)
-      ⟨part7_20_32at0, part7_20_32at2, part7_20_32at5, part7_20_32at9, part7_20_32at15, trivial⟩)
+theorem blk7_ok_20_32 : checkBlockStep fullLow 20 32 7 (valT_20_32 7) (valT_20_32 8) = true :=
+  blkOf (checkRowStep fullLow 32 7 20 (valT_20_32 7) (valT_20_32 8)) [2,5,9,15,21] ⟨cr,cr,cr,cr,cr,trivial⟩
 
-private def part8_20_32 := checkRowStep fullLow 32 8 20 (valT_20_32 8) (valT_20_32 9)
-private theorem part8_20_32at0 : CellCommon.checkRange 0 2 part8_20_32 = true := by decide +kernel
-private theorem part8_20_32at2 : CellCommon.checkRange 2 5 part8_20_32 = true := by decide +kernel
-private theorem part8_20_32at5 : CellCommon.checkRange 5 9 part8_20_32 = true := by decide +kernel
-private theorem part8_20_32at9 : CellCommon.checkRange 9 15 part8_20_32 = true := by decide +kernel
-private theorem part8_20_32at15 : CellCommon.checkRange 15 21 part8_20_32 = true := by decide +kernel
-theorem blk8_ok_20_32 :
-    checkBlockStep fullLow 20 32 8 (valT_20_32 8) (valT_20_32 9) = true :=
-  scalarAllOfRange (p := part8_20_32) (n := 21)
-    (CellCommon.checkRange_of_cuts (p := part8_20_32) [2, 5, 9, 15, 21] 0 (by decide)
-      ⟨part8_20_32at0, part8_20_32at2, part8_20_32at5, part8_20_32at9, part8_20_32at15, trivial⟩)
+theorem blk8_ok_20_32 : checkBlockStep fullLow 20 32 8 (valT_20_32 8) (valT_20_32 9) = true :=
+  blkOf (checkRowStep fullLow 32 8 20 (valT_20_32 8) (valT_20_32 9)) [2,5,9,15,21] ⟨cr,cr,cr,cr,cr,trivial⟩
 
-private def part9_20_32 := checkRowStep fullLow 32 9 20 (valT_20_32 9) (valT_20_32 10)
-private theorem part9_20_32at0 : CellCommon.checkRange 0 2 part9_20_32 = true := by decide +kernel
-private theorem part9_20_32at2 : CellCommon.checkRange 2 5 part9_20_32 = true := by decide +kernel
-private theorem part9_20_32at5 : CellCommon.checkRange 5 9 part9_20_32 = true := by decide +kernel
-private theorem part9_20_32at9 : CellCommon.checkRange 9 15 part9_20_32 = true := by decide +kernel
-private theorem part9_20_32at15 : CellCommon.checkRange 15 21 part9_20_32 = true := by decide +kernel
-theorem blk9_ok_20_32 :
-    checkBlockStep fullLow 20 32 9 (valT_20_32 9) (valT_20_32 10) = true :=
-  scalarAllOfRange (p := part9_20_32) (n := 21)
-    (CellCommon.checkRange_of_cuts (p := part9_20_32) [2, 5, 9, 15, 21] 0 (by decide)
-      ⟨part9_20_32at0, part9_20_32at2, part9_20_32at5, part9_20_32at9, part9_20_32at15, trivial⟩)
+theorem blk9_ok_20_32 : checkBlockStep fullLow 20 32 9 (valT_20_32 9) (valT_20_32 10) = true :=
+  blkOf (checkRowStep fullLow 32 9 20 (valT_20_32 9) (valT_20_32 10)) [2,5,9,15,21] ⟨cr,cr,cr,cr,cr,trivial⟩
 
-private def part10_20_32 := checkRowStep fullLow 32 10 20 (valT_20_32 10) (valT_20_32 11)
-private theorem part10_20_32at0 : CellCommon.checkRange 0 2 part10_20_32 = true := by decide +kernel
-private theorem part10_20_32at2 : CellCommon.checkRange 2 5 part10_20_32 = true := by decide +kernel
-private theorem part10_20_32at5 : CellCommon.checkRange 5 9 part10_20_32 = true := by decide +kernel
-private theorem part10_20_32at9 : CellCommon.checkRange 9 15 part10_20_32 = true := by decide +kernel
-private theorem part10_20_32at15 : CellCommon.checkRange 15 21 part10_20_32 = true := by decide +kernel
-theorem blk10_ok_20_32 :
-    checkBlockStep fullLow 20 32 10 (valT_20_32 10) (valT_20_32 11) = true :=
-  scalarAllOfRange (p := part10_20_32) (n := 21)
-    (CellCommon.checkRange_of_cuts (p := part10_20_32) [2, 5, 9, 15, 21] 0 (by decide)
-      ⟨part10_20_32at0, part10_20_32at2, part10_20_32at5, part10_20_32at9, part10_20_32at15, trivial⟩)
+theorem blk10_ok_20_32 : checkBlockStep fullLow 20 32 10 (valT_20_32 10) (valT_20_32 11) = true :=
+  blkOf (checkRowStep fullLow 32 10 20 (valT_20_32 10) (valT_20_32 11)) [2,5,9,15,21] ⟨cr,cr,cr,cr,cr,trivial⟩
 
-theorem blk_all_ok_20_32 (b : ℕ) (hb : b < 11) :
-    checkBlockStep fullLow 20 32 b (valT_20_32 b) (valT_20_32 (b + 1)) = true := by
-  interval_cases b
-  · exact blk0_ok_20_32
-  · exact blk1_ok_20_32
-  · exact blk2_ok_20_32
-  · exact blk3_ok_20_32
-  · exact blk4_ok_20_32
-  · exact blk5_ok_20_32
-  · exact blk6_ok_20_32
-  · exact blk7_ok_20_32
-  · exact blk8_ok_20_32
-  · exact blk9_ok_20_32
-  · exact blk10_ok_20_32
+theorem blk_all_ok_20_32 (b : ℕ) (hb : b < 11) : checkBlockStep fullLow 20 32 b (valT_20_32 b) (valT_20_32 (b + 1)) = true :=
+  all11 blk0_ok_20_32 blk1_ok_20_32 blk2_ok_20_32 blk3_ok_20_32 blk4_ok_20_32 blk5_ok_20_32 blk6_ok_20_32 blk7_ok_20_32 blk8_ok_20_32 blk9_ok_20_32 blk10_ok_20_32 b hb
 
 theorem root_ok_20_32 :
     ((List.range (20 + 1)).all fun k' =>
@@ -208,62 +97,4 @@ theorem scalarRootBound_20_32 :
 
 end
 
-#print axioms part0_20_32at0
-#print axioms part0_20_32at2
-#print axioms part0_20_32at5
-#print axioms part0_20_32at9
-#print axioms part0_20_32at15
-#print axioms part1_20_32at0
-#print axioms part1_20_32at2
-#print axioms part1_20_32at5
-#print axioms part1_20_32at9
-#print axioms part1_20_32at15
-#print axioms part2_20_32at0
-#print axioms part2_20_32at2
-#print axioms part2_20_32at5
-#print axioms part2_20_32at9
-#print axioms part2_20_32at15
-#print axioms part3_20_32at0
-#print axioms part3_20_32at2
-#print axioms part3_20_32at5
-#print axioms part3_20_32at9
-#print axioms part3_20_32at15
-#print axioms part4_20_32at0
-#print axioms part4_20_32at2
-#print axioms part4_20_32at5
-#print axioms part4_20_32at9
-#print axioms part4_20_32at15
-#print axioms part5_20_32at0
-#print axioms part5_20_32at2
-#print axioms part5_20_32at5
-#print axioms part5_20_32at9
-#print axioms part5_20_32at15
-#print axioms part6_20_32at0
-#print axioms part6_20_32at2
-#print axioms part6_20_32at5
-#print axioms part6_20_32at9
-#print axioms part6_20_32at15
-#print axioms part7_20_32at0
-#print axioms part7_20_32at2
-#print axioms part7_20_32at5
-#print axioms part7_20_32at9
-#print axioms part7_20_32at15
-#print axioms part8_20_32at0
-#print axioms part8_20_32at2
-#print axioms part8_20_32at5
-#print axioms part8_20_32at9
-#print axioms part8_20_32at15
-#print axioms part9_20_32at0
-#print axioms part9_20_32at2
-#print axioms part9_20_32at5
-#print axioms part9_20_32at9
-#print axioms part9_20_32at15
-#print axioms part10_20_32at0
-#print axioms part10_20_32at2
-#print axioms part10_20_32at5
-#print axioms part10_20_32at9
-#print axioms part10_20_32at15
-#print axioms cellScalar_ok_20_32
-#print axioms fullRadius_20_32
-#print axioms scalarRootBound_20_32
 end Uniform2754.ChainDetailed.Product

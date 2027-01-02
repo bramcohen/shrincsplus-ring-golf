@@ -65,20 +65,8 @@ theorem blk10_ok_14_32 :
     checkBlockStep fullLow 14 32 10 (valT_14_32 10) (valT_14_32 11) = true := by
   decide +kernel
 
-theorem blk_all_ok_14_32 (b : ℕ) (hb : b < 11) :
-    checkBlockStep fullLow 14 32 b (valT_14_32 b) (valT_14_32 (b + 1)) = true := by
-  interval_cases b
-  · exact blk0_ok_14_32
-  · exact blk1_ok_14_32
-  · exact blk2_ok_14_32
-  · exact blk3_ok_14_32
-  · exact blk4_ok_14_32
-  · exact blk5_ok_14_32
-  · exact blk6_ok_14_32
-  · exact blk7_ok_14_32
-  · exact blk8_ok_14_32
-  · exact blk9_ok_14_32
-  · exact blk10_ok_14_32
+theorem blk_all_ok_14_32 (b : ℕ) (hb : b < 11) : checkBlockStep fullLow 14 32 b (valT_14_32 b) (valT_14_32 (b + 1)) = true :=
+  all11 blk0_ok_14_32 blk1_ok_14_32 blk2_ok_14_32 blk3_ok_14_32 blk4_ok_14_32 blk5_ok_14_32 blk6_ok_14_32 blk7_ok_14_32 blk8_ok_14_32 blk9_ok_14_32 blk10_ok_14_32 b hb
 
 theorem root_ok_14_32 :
     ((List.range (14 + 1)).all fun k' =>
@@ -120,7 +108,4 @@ theorem scalarRootBound_14_32 :
 
 end
 
-#print axioms cellScalar_ok_14_32
-#print axioms fullRadius_14_32
-#print axioms scalarRootBound_14_32
 end Uniform2754.ChainDetailed.Product

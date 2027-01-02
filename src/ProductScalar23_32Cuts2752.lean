@@ -14,20 +14,8 @@ set_option Elab.async false
 open Short2755.Primary.RootGame
 open Short2755.Primary.RootGame.Alias29
 
-theorem blk_all_ok_23_32 (b : ℕ) (hb : b < 11) :
-    checkBlockStep fullLow 23 32 b (valT_23_32 b) (valT_23_32 (b + 1)) = true := by
-  interval_cases b
-  · exact blk0_ok_23_32
-  · exact blk1_ok_23_32
-  · exact blk2_ok_23_32
-  · exact blk3_ok_23_32
-  · exact blk4_ok_23_32
-  · exact blk5_ok_23_32
-  · exact blk6_ok_23_32
-  · exact blk7_ok_23_32
-  · exact blk8_ok_23_32
-  · exact blk9_ok_23_32
-  · exact blk10_ok_23_32
+theorem blk_all_ok_23_32 (b : ℕ) (hb : b < 11) : checkBlockStep fullLow 23 32 b (valT_23_32 b) (valT_23_32 (b + 1)) = true :=
+  all11 blk0_ok_23_32 blk1_ok_23_32 blk2_ok_23_32 blk3_ok_23_32 blk4_ok_23_32 blk5_ok_23_32 blk6_ok_23_32 blk7_ok_23_32 blk8_ok_23_32 blk9_ok_23_32 blk10_ok_23_32 b hb
 
 theorem root_ok_23_32 :
     ((List.range (23 + 1)).all fun k' =>
@@ -69,7 +57,4 @@ theorem scalarRootBound_23_32 :
 
 end
 
-#print axioms cellScalar_ok_23_32
-#print axioms fullRadius_23_32
-#print axioms scalarRootBound_23_32
 end Uniform2754.ChainDetailed.Product
