@@ -38,8 +38,8 @@ variable {J Z B : Type} [Fintype Z] [DecidableEq J]
     (label : Rows T a D R' → B) (dummy : Rows T a D R' → ↥msgCoordinates → BitVec 256)
     (selector : Rows T a D R' → FibTab) (tags : B → TagRecord D)
 
-theorem matched_hash_unframed
-    (decode : ∀ y, tags (label y) = freshTag T a D R' dummy selector y)
+theorem matched_hash_unframed_live
+    (decode : LiveTagDecode T a D R' fresh' label dummy selector tags)
     (u v : Member F T a D (Tp (min 4 (Q - 2)) × R')) (q : Query) (fr : frame q = none) :
     letI := liftedMemberTab2752 F T a D Q R' fresh' same'
     label (freshAtMember F T a D Q R' fresh' same' u) =
@@ -49,8 +49,10 @@ theorem matched_hash_unframed
   letI := liftedMemberTab2752 F T a D Q R' fresh' same'
   let y := freshAtMember F T a D Q R' fresh' same' u
   let z := freshAtMember F T a D Q R' fresh' same' v
+  have hy : fresh' y = true := freshAtMember_live F T a D Q R' fresh' same' u
+  have hz : fresh' z = true := freshAtMember_live F T a D Q R' fresh' same' v
   have tagEq : freshTag T a D R' dummy selector y = freshTag T a D R' dummy selector z :=
-    (decode y).symm.trans ((congrArg tags same).trans (decode z))
+    (decode y hy).symm.trans ((congrArg tags same).trans (decode z hz))
   by_cases hq : q ∈ D
   · have off : q ∉ msgCoordinates := by
       intro member
@@ -64,11 +66,20 @@ theorem matched_hash_unframed
     simpa only [extend, dif_pos hq, freshTag, spliceMsg, dif_neg off] using tabEq
   · simp only [ordinaryHash, extend, dif_neg hq]
 
+theorem matched_hash_unframed
+    (decode : ∀ y, tags (label y) = freshTag T a D R' dummy selector y)
+    (u v : Member F T a D (Tp (min 4 (Q - 2)) × R')) (q : Query) (fr : frame q = none) :
+    letI := liftedMemberTab2752 F T a D Q R' fresh' same'
+    label (freshAtMember F T a D Q R' fresh' same' u) =
+      label (freshAtMember F T a D Q R' fresh' same' v) →
+    ordinaryHash u q = ordinaryHash v q :=
+  matched_hash_unframed_live F T a D Q R' fresh' same' label dummy selector tags (fun y _ => decode y) u v q fr
+
 def GateHeader (q : Query) : Prop :=
   q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 4 ∨ q.2.toNat % 256 = 231
 
-theorem matchedWords_of_gate_headers
-    (decode : ∀ y, tags (label y) = freshTag T a D R' dummy selector y)
+theorem matchedWords_of_gate_headers_live
+    (decode : LiveTagDecode T a D R' fresh' label dummy selector tags)
     (H : Rows T a D R' → Starts × DigTab) (G : Rows T a D R' → Game _root_.Alias29.Digest.Answer)
     (d : DirectData (Member F T a D (Tp (min 4 (Q - 2)) × R'))) (hb : Bank.book ⊆ D) :
     letI := liftedMemberTab2752 F T a D Q R' fresh' same'
@@ -87,10 +98,22 @@ theorem matchedWords_of_gate_headers
     rw [ordinaryRule_of_ungated d hb (xs i) es q zero four ring,
       ordinaryRule_of_ungated d hb (xs j) fs q zero four ring]
     exact congrArg some
-      (matched_hash_unframed F T a D Q R' fresh' same' label dummy selector tags decode
+      (matched_hash_unframed_live F T a D Q R' fresh' same' label dummy selector tags decode
         i.1 j.1 q fr (bi.trans bj.symm))
 
+theorem matchedWords_of_gate_headers
+    (decode : ∀ y, tags (label y) = freshTag T a D R' dummy selector y)
+    (H : Rows T a D R' → Starts × DigTab) (G : Rows T a D R' → Game _root_.Alias29.Digest.Answer)
+    (d : DirectData (Member F T a D (Tp (min 4 (Q - 2)) × R'))) (hb : Bank.book ⊆ D) :
+    letI := liftedMemberTab2752 F T a D Q R' fresh' same'
+    let xs := matchedCopies F T a D Q R' fresh' same' H G label
+    (∀ b E q, GateHeader q → Compatible (WordAt (fun i => paidCopy d hb Q (xs i)) b E q)) →
+    ∀ b E q, Compatible (WordAt (fun i => paidCopy d hb Q (xs i)) b E q) :=
+  matchedWords_of_gate_headers_live F T a D Q R' fresh' same' label dummy selector tags (fun y _ => decode y) H G d hb
+
+#print axioms matched_hash_unframed_live
 #print axioms matched_hash_unframed
+#print axioms matchedWords_of_gate_headers_live
 #print axioms matchedWords_of_gate_headers
 end
 end Uniform2752.Reader.ConcreteKernel

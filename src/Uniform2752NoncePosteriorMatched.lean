@@ -44,6 +44,13 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J]
 def freshAtMember (t : Member F T a D (Tp (min 4 (Q - 2)) × R')) : Rows T a D R' :=
   (stripPrefix T a D Q R' (liftedPerm2752 F T a D Q R' fresh' same' t.val)).1
 
+theorem freshAtMember_live (u : Member F T a D (Tp (min 4 (Q - 2)) × R')) :
+    fresh' (freshAtMember F T a D Q R' fresh' same' u) = true := by
+  rw [freshAtMember, liftedPerm2752_row]
+  let v : Member F T a D R' :=
+    ⟨(stripPrefix T a D Q R' u.val).1, u.property⟩
+  exact matchedPerm2752_fresh_live F T a D R' fresh' same' v
+
 variable (H : Rows T a D R' → Starts × DigTab)
     (t : Member F T a D (Tp (min 4 (Q - 2)) × R'))
 
@@ -67,6 +74,7 @@ theorem matchedWinnerStart (input : ShrincsGolf.Input legacy2752.sizes .sign)
   exact (posteriorStart input d f hb Q e H A G t).trans
     (congrArg Prod.fst (freshAtMember_head F T a D Q R' fresh' same' H t))
 
+#print axioms freshAtMember_live
 #print axioms freshAtMember_head
 #print axioms matchedWinnerStart
 end

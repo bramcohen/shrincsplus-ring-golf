@@ -1,6 +1,4 @@
 import Uniform2752NonceMatchedCopies
-import Uniform2752NoncePosteriorStart
-import ReaderConcreteKernel2752
 
 /-! TagMatchedOpening2752. -/
 set_option autoImplicit false
@@ -85,18 +83,25 @@ theorem matched_lookup (u : Member F T a D (Tp (min 4 (Q - 2)) × R') × Tp (Q-6
 variable (dummy : Rows T a D R' → ↥msgCoordinates → BitVec 256)
     (selector : Rows T a D R' → FibTab) (tags : B → TagRecord D)
 
-theorem matched_tag_opening (desks : B → ReaderService.Desk images2752.sizes)
-    (decode : ∀ y, tags (label y) = freshTag T a D R' dummy selector y) :
+theorem matched_tag_opening_live (desks : B → ReaderService.Desk images2752.sizes)
+    (decode : LiveTagDecode T a D R' fresh' label dummy selector tags) :
     letI := liftedMemberTab2752 F T a D Q R' fresh' same'
     VisibleOpening (winnerOrdered input (posteriorData d (freshAtMember F T a D Q R' fresh' same') H A G) f hb Q) hb Q (matchedCopies F T a D Q R' fresh' same' H G label) (tagLeaf tags desks) := by
   intro inst
   letI := liftedMemberTab2752 F T a D Q R' fresh' same'
   exact tag_opening _ hb Q _ tags desks
-    (matched_alignment F T a D Q R' fresh' same' H G label dummy selector tags decode)
+    (matched_alignment_live F T a D Q R' fresh' same' H G label dummy selector tags decode)
     (matched_observed F T a D Q R' fresh' same' H G label input d f hb A)
+
+theorem matched_tag_opening (desks : B → ReaderService.Desk images2752.sizes)
+    (decode : ∀ y, tags (label y) = freshTag T a D R' dummy selector y) :
+    letI := liftedMemberTab2752 F T a D Q R' fresh' same'
+    VisibleOpening (winnerOrdered input (posteriorData d (freshAtMember F T a D Q R' fresh' same') H A G) f hb Q) hb Q (matchedCopies F T a D Q R' fresh' same' H G label) (tagLeaf tags desks) :=
+  matched_tag_opening_live F T a D Q R' fresh' same' H G label input d f hb A dummy selector tags desks (fun y _ => decode y)
 
 #print axioms matched_observed
 #print axioms matched_lookup
+#print axioms matched_tag_opening_live
 #print axioms matched_tag_opening
 end
 end Uniform2752.Reader.ConcreteKernel
