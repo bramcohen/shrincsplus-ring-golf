@@ -2908,3 +2908,7 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3L3AsmAudit2752]
+note = "Carbon3L3AsmAudit2752.md"
+lines = ["RA46_TAILEXACT_OK mass_fact14_ok=1 divisibility_checks=4785", "RA46_BUDGET_OK scaled_integrated=2239234048 target=2530580843 slack=291346795 open_l32_premises=1"]
