@@ -52,6 +52,19 @@ does not supply one match. The child catalogue lists can match these
 tapes exactly, yet `FrameCutoffSupply` is false. This is a counterexample
 to deriving supply from prefix agreement alone.
 
+Even successful evaluation at the enlarged width does not repair this
+inference. Let the installed left and right child lists be `[0,1]` and
+`[1,0]`, with old width `C=1`. Their first old entries still make no
+match in the first two half-steps. The enlarged `stopStep` is four,
+and the third half-step discovers `(1,1)`. Thus a join with old output
+capacity one can fill that capacity and avoid its local `oldShort`
+condition while its old square still has zero discoveries. This uses
+the actual alternating `newp` order in `Alias29PortDisc.lean` and the
+`TreeModel.joinNode` definitions of `evalSlot` and `oldShort` in
+`SignLogCapNondraw2752.lean`. The global good event must supply old
+square information or a separate comparison argument; a successful
+enlarged output is insufficient.
+
 For the installed HT model, the missing theorem must therefore show
 `IdealSupply` for the completed slot words on the relevant good event,
 at the recursively assigned budgets. `upperCompleted_catalogue` gives
