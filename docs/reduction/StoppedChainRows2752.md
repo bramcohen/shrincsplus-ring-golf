@@ -149,3 +149,21 @@ predict the packaged reduction. The current downstream uses
 of old declarations must be inspected and the complete root
 repacked at both endpoints. Any numerical table or statement
 retained through another import continues to count.
+
+## Retention seen in the pilot
+
+The combined pilot at `5096ded14` placed the live-row
+comparison and the history-fibre theorem in one module. R4
+retains `Uniform2754ChainRimSweep` and drops
+`Uniform2754ChainRepairPhysicalInduct` from the pinned
+certificate. It still retains the entire shared module,
+including the unused Repair calendar and history sweep.
+Conservative short-name matching sees names such as
+`calendar` and `sweep` in the Rim import closure.
+
+Use separate modules for the two interfaces and distinctive
+fibre declaration names. The Rim import should bring in only
+the row-order induction. With the Repair pilot measured under
+its own proof root, this also lets the two proof costs be
+compared independently. A retained-module count alone does
+not establish that every declaration inside it is used.
