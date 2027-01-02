@@ -25,6 +25,10 @@ variable {tip : Word} {f a n : ℕ}
 private theorem spillCopy (x : Probe.Spill s t) : KeptCopy s t :=
   ⟨fun z hz => x z (by omega),fun z _ _ => x z (.inr (by omega))⟩
 
+def RootAnswers (q z : Hash) (p : Place) :=
+  ∀ {s : MachineState}, OfferAt p s → ∀ (g : Args) (l r : Word),
+    z (Alias29.U2752.Signer.Scan.Stores.Cached.query s g l r) = q (Alias29.U2752.Signer.Scan.Stores.Cached.query s g l r)
+
 def Joint (q : Hash) (p : Place) (L M : Finset (Cache.Slot h)) (s t u v : MachineState)
     (tip : Word) (f a n : ℕ) :=
   ∃ z w, Alias29.U2752.Signer.OwnerMenu.Back q s z u tip f a n ∧ Alias29.U2752.Signer.OwnerMenu.Back q t w v tip f a n ∧

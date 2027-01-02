@@ -241,14 +241,22 @@ open PathWindow (layout_agree stored_agree)
 open PathWindow.OwnerPair (pair_call' reply_new scan_new scanned_restore charge_le')
 open PathWindow.Matched (restore_agree)
 
-theorem joinAllowed {pos : Place} (tag : (TopHash.header s).toNat % 4096 = 1536)
-    (tree : (s.getMem 0x2008).toNat = Packets.pos pos) : permitted (.leaf pos) (request s) := by
+theorem joinPacketRow {pos : Place} (tag : (TopHash.header s).toNat % 4096 = 1536)
+    (tree : (s.getMem 0x2008).toNat = Packets.pos pos) : Packets.w0 (request s) % 4096 = 1536 ∧
+    Alias29.U2752.MaskClasses.row2752 (request s) = some (.leaf pos) := by
   have low : Packets.w0 (request s) % 4096 = 1536 := by
     rw [Packets.w0,request,TopHash.packet,query_word 1 le_rfl _ (by decide),TopHash.pairWords]
     exact tag
-  apply Packets.join_permitted pos rfl (by omega) (by omega)
+  refine ⟨low,Packets.join_row pos rfl (by omega) (by omega) ?_⟩
   rw [Packets.w1,request,TopHash.packet,query_word 1 le_rfl _ (by decide),TopHash.pairWords]
   exact tree
+
+theorem joinAllowed {pos : Place} (tag : (TopHash.header s).toNat % 4096 = 1536)
+    (tree : (s.getMem 0x2008).toNat = Packets.pos pos) : permitted (.leaf pos) (request s) := by
+  obtain ⟨tagEq,eq⟩ := joinPacketRow tag tree
+  exact Packets.permitted_of_some (by omega) eq
+
+#print axioms joinPacketRow
 
 theorem ownerSeek (h : Height) : (rootTree h).seek = h.seek := by cases h <;> rfl
 

@@ -33,18 +33,26 @@ theorem Front.offers {x : Paid} {d w u a b : MachineState} {y : ℕ}
   exact ⟨left,(congrArg BitVec.toNat f.pair.offer.tag).trans left.tag,
     (congrArg BitVec.toNat f.pair.offer.pos).trans left.pos⟩
 
-theorem OfferAt.allowed (a : OfferAt p s) : permitted (.leaf p) (query s) := by
+theorem OfferAt.packetRow (a : OfferAt p s) : Packets.w0 (query s) % 256 = 4 ∧
+    Alias29.U2752.MaskClasses.row2752 (query s) = some (.leaf p) := by
   have lim := p.1.isLt
-  apply Packets.offer_permitted p 0 rfl
-  · rw [Packets.w0,query,query_word 1 le_rfl _ (by decide),words,BitVec.toNat_or,
+  have low : Packets.w0 (query s) = p.1.val * 4096 + 4 := by
+    rw [Packets.w0,query,query_word 1 le_rfl _ (by decide),words,BitVec.toNat_or,
       BitVec.toNat_shiftLeft,a.tag,Nat.shiftLeft_eq,Nat.mod_eq_of_lt (by omega)]
     change (p.1.val * 2^12 ||| 4) = p.1.val * 4096 + 4
     rw [← Nat.shiftLeft_eq,← Nat.shiftLeft_add_eq_or_of_lt (show 4 < 2^12 by decide)]
     rfl
-  · rw [Packets.w1,query,query_word 1 le_rfl _ (by decide),words,BitVec.toNat_ushiftRight,
-      Nat.shiftRight_eq_div_pow,a.pos,Packets.pos]
-    change _ = p.2.1.val + 1024 * (p.2.2.1.val + 512 * p.2.2.2.val)
-    omega
+  refine ⟨by omega,Packets.offer_row p 0 rfl low ?_⟩
+  rw [Packets.w1,query,query_word 1 le_rfl _ (by decide),words,BitVec.toNat_ushiftRight,
+    Nat.shiftRight_eq_div_pow,a.pos,Packets.pos]
+  change _ = p.2.1.val + 1024 * (p.2.2.1.val + 512 * p.2.2.2.val)
+  omega
+
+theorem OfferAt.allowed (a : OfferAt p s) : permitted (.leaf p) (query s) := by
+  obtain ⟨tagEq,eq⟩ := a.packetRow
+  exact Packets.permitted_of_some (by omega) eq
+
+#print axioms OfferAt.packetRow
 
 #print axioms OfferAt.move
 #print axioms Front.offers

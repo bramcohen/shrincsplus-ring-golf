@@ -41,14 +41,22 @@ private theorem lowPosition (x y : Word) :
   rw [BitVec.toNat_setWidth,BitVec.toNat_setWidth] at out
   exact out
 
-theorem allowed (pos : OfferAt p s) (g : Args) (l r : Word) :
-    permitted (.leaf p) (query s g l r) := by
+theorem packetRow (pos : OfferAt p s) (g : Args) (l r : Word) :
+    Packets.w0 (query s g l r) % 4096 = 1280 ∧
+    Alias29.U2752.MaskClasses.row2752 (query s g l r) = some (.leaf p) := by
   have w : Packets.w0 (query s g l r) % 4096 = 1280 := by
     rw [Packets.w0,query,query_word 1 le_rfl _ (by decide),words]
     exact lowTag s l r
-  apply Packets.root_permitted p rfl (by omega) (by omega)
+  refine ⟨w,Packets.root_row p rfl (by omega) (by omega) ?_⟩
   rw [Packets.w1,query,query_word 1 le_rfl _ (by decide),words,lowPosition,pos.pos,
     Nat.mod_eq_of_lt (Packets.pos_lt p)]
+
+theorem allowed (pos : OfferAt p s) (g : Args) (l r : Word) :
+    permitted (.leaf p) (query s g l r) := by
+  obtain ⟨tagEq,eq⟩ := packetRow pos g l r
+  exact Packets.permitted_of_some (by omega) eq
+
+#print axioms packetRow
 
 theorem common (la : OfferAt p s) (lb : OfferAt p t) (pair : Paired L s t)
     {x y : Slot h} (a : x ∈ L) (b : y ∈ L) (g : Args) :
