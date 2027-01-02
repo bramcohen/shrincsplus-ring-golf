@@ -709,6 +709,36 @@ theorem metered_firstShot_wins (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
   exact (src.wins_iff_fitted_signature (domain a Q) p).2
     ⟨trial,m,sig,fit,out,kept,place⟩
 
+open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
+
+def sourceFirstPick {V : Type} (src : ReturnChoice.Source V) (m : Message) : Option Place :=
+  let salt := Uniform2752.Loop.nonce (starts src.salt m) (2^25) (2^25-1)
+  pick (mark src.pair) (src.hash (msg salt m))
+
+theorem fitted_firstPick_eq {V : Type} {src : ReturnChoice.Source V}
+    {D : Finset Query} {trial : Trial Empty} (fit : src.Fits D trial) (m : Message) :
+    pick (mark src.pair) (trial.h (index (tailEntry trial.sk m) trial.h 0)) =
+      sourceFirstPick src m := by
+  have actual := ReturnChoice.Source.pickAt fit m (i := 0) (by decide)
+  change pick (mark src.pair) (trial.h (index (tailEntry trial.sk m) trial.h 0)) = _ at actual
+  obtain ⟨_,_,_,_,cover,_,_,_,attach,salt,keep⟩ := fit
+  have start := starts_eq src.salt salt attach.key_eq keep cover m
+  unfold sourceFirstPick
+  rw [actual,saltAt,← start] <;> rfl
+
+theorem fitted_firstPick_available_iff {V : Type} {src : ReturnChoice.Source V}
+    {D : Finset Query} {p : Place} :
+    (∃ (trial : Trial Empty) (m : Message), src.Fits D trial ∧
+      pick (mark src.pair) (trial.h (index (tailEntry trial.sk m) trial.h 0)) = some p) ↔
+    (∃ trial : Trial Empty, src.Fits D trial) ∧ ∃ m, sourceFirstPick src m = some p := by
+  constructor
+  · rintro ⟨trial,m,fit,hit⟩
+    exact ⟨⟨trial,fit⟩,m,(fitted_firstPick_eq fit m).symm.trans hit⟩
+  · rintro ⟨⟨trial,fit⟩,m,hit⟩
+    exact ⟨trial,m,fit,(fitted_firstPick_eq fit m).trans hit⟩
+
+#print axioms fitted_firstPick_eq
+#print axioms fitted_firstPick_available_iff
 #print axioms metered_firstShot_wins
 #print axioms metered_firstShot_output
 #print axioms execute_across_ringCut
