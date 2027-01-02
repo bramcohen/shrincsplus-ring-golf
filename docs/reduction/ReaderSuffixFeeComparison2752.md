@@ -115,10 +115,10 @@ record, first identify the prepared layers and trees.
 
 Let the desk observation be the matching `paidAtom` and write
 `ℓ` for the leaf whose desk matches the paid copy. Require the tree
-equality from `VisibleOpening` and the equality of `x.lookup`
-with the opening of the actual desk game at that atom. Here the
-lookup is the paid copy's field. Both conditions are at the
-particular tag and initial slot. The joined-tape identity gives the
+equality from `VisibleOpening` and the equality of
+`(paidCopy S.d hb Q x).lookup` with the opening of the actual
+desk game at that atom. Both conditions are at the particular
+tag and initial slot. The joined-tape identity gives the
 same suffix on the desk. Thus `PhysicalTag.walkViews` for
 `ℓ.physical` is precisely `observe (session o ℓ.desk.back w.1, w.2)`
 where `w` is the matched target path state. Use `Copy.run_eq_on`
