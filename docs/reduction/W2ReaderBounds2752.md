@@ -187,6 +187,43 @@ chosen desk and shared suffix, before constructing
 `defaultTagLeafProjection` can use an inactive bid is another
 reason an arbitrary projection cannot supply this comparison.
 
+### Uniform row-7 fee supplier
+
+`ReaderRow7Suffix2752.row7_covers` offers a second way to
+prove the fee comparison. A uniform row-7 desk pays `floorQ`
+at every unframed ask that is padding or uncached. It does
+so independently of the target predicate and charges at most
+one tick per step. The classifier's analytic charge can use
+the existing `LiveKind` rates, all bounded by `floorQ`, if at
+most one kind is assigned per step. Show that each classified
+opportunity lands at the same suffix index in `row7FeeSet`.
+Cardinality monotonicity and `row7_covers` then give the
+physical fee bound. This route permits the analytic kind and
+actual desk row to differ.
+
+`r6Kind_eligible_ask` and `installed_upperPlain` at W22's
+`06325a2a9` supply the ask, freshness, and unframed checks
+for the current charged steps. The opportunity classifier
+needs the corresponding implications before the final hit
+equality, and coverage under its priority order. For example,
+deep uses `miss = some (μ, operand)`, hence a unary or pair
+location because `miss` returns `none` on seed and out
+locations. Quarter and middle use the packet shape from
+`ring_shape`. Exclusion of seed and padding, and disjointness
+or an explicit charging rule at any overlapping branch, still
+have to be proved for the full schedule.
+
+The mark still uses the visible key
+`(tag, snapVisibleKey view)`. `Desk.bid` receives the stripped,
+decoded history and the query, so a target supplied separately
+per installed row cannot serve as that bid. A sufficient proof
+supplies one target set per visible key whose membership
+covers every marked continuation using the key and whose
+cardinality fits `physicalCap 7`. Equivalently the union of
+the necessary answer sets at that key must fit the same cap.
+This mark obligation and the stable-fibre hit counts remain
+separate from the row-7 fee estimate.
+
 ## R.13.8.1. Which population must be shared
 
 `ReaderPopulation2752.gridBounds_of_place_pop` is an implication.
