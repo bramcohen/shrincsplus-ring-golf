@@ -1,4 +1,5 @@
 import SignCounts2752
+import SignUpperStartup
 import SignHalfTable2752
 import SignLogOwnerPrimed2752
 import SignLogRingLegal2752
@@ -39,6 +40,17 @@ theorem fixedBoot (input : ShrincsGolf.Input legacy2752.sizes .sign) :
   obtain ⟨v,_,_,_,_,_,done⟩ := Signer.Counts.run (s := s) rfl
     (fun q lo hi => initialZero input q (by omega) (by omega))
   exact ⟨v,Signer.HalfDecode.from_counts done.ht0,fun q lo => done.frame q (.inr lo)⟩
+
+/-- Use the same completed boot for the half table and every local seek count row. -/
+theorem fixedBootWithCounts (input : ShrincsGolf.Input legacy2752.sizes .sign) :
+    ∃ v, FixedBoot input v ∧ allCounts (Bitmap.mem v) := by
+  let s := (initialState legacy2752 .sign input).setPC 4332
+  obtain ⟨u, _, _, _, _, _, counts⟩ := Signer.Counts.run (s := s) rfl
+    (fun q lo hi => initialZero input q (by omega) (by omega))
+  obtain ⟨v, _, row⟩ := Signer.Narrow.run counts.pc
+  exact ⟨v, ⟨Signer.HalfDecode.from_counts (row.tables counts.ht3 counts.ht0).2,
+    fun q lo => (row.frame q (.inr (by omega))).trans (counts.frame q (.inr lo))⟩,
+    allCounts.from_rows counts row (fun _ _ => rfl)⟩
 
 theorem dummyPick (p : Place) :
     ∃ a, Uniform2752.Digest.pick (fun _ => 0) a = some p := by
@@ -88,6 +100,7 @@ theorem FixedBoot.primed (boot : FixedBoot input v) (sa : Salt) (target : ℕ)
 
 #print axioms initialZero
 #print axioms fixedBoot
+#print axioms fixedBootWithCounts
 #print axioms dummyPick
 #print axioms FixedBoot.primed
 end Alias29.U2752.SignerLog.Scan.TargetStages.Isolated
