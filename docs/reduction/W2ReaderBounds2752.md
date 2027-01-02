@@ -140,10 +140,18 @@ For the middle population inequality,
 already accepts separate cover and charge inequalities.
 Its cover side uses weighted winning probes, its charge side
 uses weighted nonempty requests, and `flow_average` supplies
-the rate comparison. This is a supplier for
-`ReaderStepFees.middle_sum` once the same-draw per-step
-identities are proved. It cannot supply a bound with the
-current hit-dependent `installedZ` on the charge side.
+the aggregate rate comparison. On a replacement opportunity
+schedule this can supply `eM` directly, once the same-draw
+cover and charge comparisons are proved. The weaker
+`CanMove` premise transports mass between request rows
+after replacing one label. It does not identify individual
+rows or keep their opportunity tests constant. The current
+`ConcreteDirectSpec.famM` instead requires a per-step product
+equivalence with a fibre-constant test. An aggregate proof
+can enter through `RemainingReaderHypotheses.eM`, or through
+a constructor taking `eM` directly. It cannot by itself
+construct `MiddleFibreFamily` or pay against the current
+hit-dependent `installedZ`.
 For the low and upper terms use the analogous
 `StepBound` premises at `Bid.lowFee` and `Bid.highFee`;
 the bundle does not obtain them simply by changing the
