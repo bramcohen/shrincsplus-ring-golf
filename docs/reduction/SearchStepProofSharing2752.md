@@ -81,3 +81,9 @@ retained savings floor on these roots. Keep the three-block pilot
 separate from the integration branch. A different candidate would need
 to reduce retained proof bodies, such as batchP_spec or fillP_spec, and
 be measured independently.
+
+A second v13 R4 run on the nine-file source rehearsal confirms the
+result. It retains the same 58 modules and 1,036 declarations, versus
+1,032 before the change. Its output is 457,213 bytes, an increase of
+831 bytes over the matched baseline. This rehearsal was measured as
+source and was never submitted for Lean validation.
