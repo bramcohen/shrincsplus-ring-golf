@@ -152,6 +152,32 @@ This example tests the proposed per-site accounting. It makes no
 claim about the probability of reaching the site or the existence
 of a full execution realizing all maxima.
 
+### Installed rows in the capped failure-log image
+
+[OwnerSetup.run](../../src/SignLogOwnerSetup2752.lean) checks the
+instructions at 0x74c0, 0x7c28 and 0x840c. Setup stores 1,150,000 in
+the low word at 0x100010 and leaves the upper word unchanged. The
+first three nonroot capacities are 12,250, 2,640 and 1,250.
+
+`Built.arena` reads x9 just after the last row. The 396-step finish
+includes a 390-step call that reuses x9 to clear the head banks.
+The call zeroes 64 doublewords starting at each of 0x163b40 and
+0x23b090. All other memory agrees with the state after allocation.
+At seek entry [Built.funds](../../src/SignLogOwnerSetupInventory2752.lean)
+counts one unit per inner slot and 49 per leaf slot.
+
+| Height | Setup steps and cycles including clear | First unused byte | First-pass allowance |
+| --- | ---: | ---: | ---: |
+| 4 | 1,192 | 0x4c9520 | 528,004 |
+| 5 | 1,966 | 0x4e3c20 | 477,284 |
+| 6 | 3,509 | 0x562520 | 711,812 |
+
+The allocation ends below 0x800000 in each case. Setup uses zero
+HASH blocks. With x2 at 0x18d0, `Built.active` gives the empty
+inventory and the initial waiting state at every internal frame.
+This establishes the first-pass starting state. It leaves completion
+and the charge for an actual prefix to the search proof.
+
 ## 3. Exact strict margins
 
 Assign each callback the ordinal of its issuance, even if its

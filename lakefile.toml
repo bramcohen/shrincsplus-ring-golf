@@ -5857,6 +5857,8 @@ globs = [
   "SignLogOwnerSelectedStop2752",
   "SignLogOwnerSelection2752",
   "SignLogOwnerSelectors2752",
+  "SignLogOwnerSetup2752",
+  "SignLogOwnerSetupInventory2752",
   "SignLogOwnerShape2752",
   "SignLogOwnerShort2752",
   "SignLogOwnerSlotMove2752",
