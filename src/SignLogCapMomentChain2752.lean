@@ -255,27 +255,66 @@ theorem firstAfter_min {P : ℕ → St → Prop} {a : ℕ} {x : X} {m : ℕ} (ha
   rw [dif_pos h] at hm
   exact Nat.find_min h hm ⟨ha, hp⟩
 
-/-- An observed first hit is preserved by replay of the entire prefix through that hit. -/
-theorem firstAfter_eq_of_prefix {P : ℕ → St → Prop} {a : ℕ} {x y : X}
+/-- A first hit is preserved when the stop decisions agree through the reference hit. -/
+theorem firstAfter_eq_of_hit_iff {P Q : ℕ → St → Prop} {a : ℕ} {x y : X}
     (hit : ∃ m, a ≤ m ∧ P m (run x m))
-    (prefix : ∀ k ≤ firstAfter run P a x, run x k = run y k) :
-    firstAfter run P a y = firstAfter run P a x := by
+    (agree : ∀ k ≤ firstAfter run P a x, P k (run x k) ↔ Q k (run y k)) :
+    firstAfter run Q a y = firstAfter run P a x := by
   let n := firstAfter run P a x
-  have atN : P n (run y n) := by
-    rw [← prefix n le_rfl]
-    exact firstAfter_spec run hit
-  have hit' : ∃ m, a ≤ m ∧ P m (run y m) := ⟨n, le_firstAfter run P a x, atN⟩
-  have earlier : firstAfter run P a y ≤ n := by
-    change firstAfter run P a y ≤ n
+  have atN : Q n (run y n) := (agree n le_rfl).mp (firstAfter_spec run hit)
+  have hit' : ∃ m, a ≤ m ∧ Q m (run y m) := ⟨n, le_firstAfter run P a x, atN⟩
+  have earlier : firstAfter run Q a y ≤ n := by
+    change firstAfter run Q a y ≤ n
     unfold firstAfter
     rw [dif_pos hit']
     exact Nat.find_min' hit' ⟨le_firstAfter run P a x, atN⟩
   refine le_antisymm earlier ?_
-  have atOld : P (firstAfter run P a y) (run x (firstAfter run P a y)) := by
-    rw [prefix _ earlier]
-    exact firstAfter_spec run hit'
+  have atOld : P (firstAfter run Q a y) (run x (firstAfter run Q a y)) :=
+    (agree _ earlier).mpr (firstAfter_spec run hit')
   exact le_of_not_gt (fun lt =>
-    firstAfter_min run (le_firstAfter run P a y) lt atOld)
+    firstAfter_min run (le_firstAfter run Q a y) lt atOld)
+
+/-- An observed first hit is preserved by replay of the entire prefix through that hit. -/
+theorem firstAfter_eq_of_prefix {P : ℕ → St → Prop} {a : ℕ} {x y : X}
+    (hit : ∃ m, a ≤ m ∧ P m (run x m))
+    (prefix : ∀ k ≤ firstAfter run P a x, run x k = run y k) :
+    firstAfter run P a y = firstAfter run P a x :=
+  firstAfter_eq_of_hit_iff run hit (fun k hk => by rw [prefix k hk])
+
+/-- Include the global fuel limit as a stop so a bounded first hit always exists. -/
+def atOrLimit (limit : ℕ) (P : ℕ → St → Prop) (n : ℕ) (state : St) : Prop :=
+  n = limit ∨ P n state
+
+/-- First stop at or after the start, with exhaustion at the fuel limit. -/
+def boundedFirstAfter (limit : ℕ) (P : ℕ → St → Prop) (a : Fin (limit + 1)) (x : X) :
+    Fin (limit + 1) :=
+  ⟨firstAfter run (atOrLimit limit P) a.val x, by
+    have atLimit : a.val ≤ limit ∧ atOrLimit limit P limit (run x limit) :=
+      ⟨Nat.le_of_lt_succ a.isLt, Or.inl rfl⟩
+    have hit : ∃ n, a.val ≤ n ∧ atOrLimit limit P n (run x n) := ⟨limit, atLimit⟩
+    unfold firstAfter
+    rw [dif_pos hit]
+    exact Nat.lt_succ_of_le (Nat.find_min' hit atLimit)⟩
+
+theorem le_boundedFirstAfter (limit : ℕ) (P : ℕ → St → Prop) (a : Fin (limit + 1)) (x : X) :
+    a.val ≤ (boundedFirstAfter run limit P a x).val :=
+  le_firstAfter run (atOrLimit limit P) a.val x
+
+theorem boundedFirstAfter_spec (limit : ℕ) (P : ℕ → St → Prop) (a : Fin (limit + 1)) (x : X) :
+    let n := (boundedFirstAfter run limit P a x).val
+    n = limit ∨ P n (run x n) :=
+  firstAfter_spec run ⟨limit, Nat.le_of_lt_succ a.isLt, Or.inl rfl⟩
+
+theorem boundedFirstAfter_eq_of_hit_iff {limit : ℕ} {P Q : ℕ → St → Prop}
+    {a : Fin (limit + 1)} {x y : X}
+    (agree : ∀ n ≤ (boundedFirstAfter run limit P a x).val, P n (run x n) ↔ Q n (run y n)) :
+    boundedFirstAfter run limit Q a y = boundedFirstAfter run limit P a x := by
+  apply Fin.ext
+  change firstAfter run (atOrLimit limit Q) a.val y =
+    firstAfter run (atOrLimit limit P) a.val x
+  have hit : ∃ n, a.val ≤ n ∧ atOrLimit limit P n (run x n) :=
+    ⟨limit, Nat.le_of_lt_succ a.isLt, Or.inl rfl⟩
+  exact firstAfter_eq_of_hit_iff run hit (fun n hn => or_congr Iff.rfl (agree n hn))
 
 /-- Stage ends: `e 0 = e0`, `e (n+1)` the first stop of stage `n` at or after `e n`. -/
 def stageEnd (e0 : X → ℕ) (Stop : ℕ → ℕ → St → Prop) : ℕ → X → ℕ
@@ -610,6 +649,8 @@ end FirstHit
 #print axioms firstAfter_spec
 #print axioms firstAfter_min
 #print axioms firstAfter_eq_of_prefix
+#print axioms boundedFirstAfter_spec
+#print axioms boundedFirstAfter_eq_of_hit_iff
 #print axioms stageObs_refine
 #print axioms stageObs_atEnd
 #print axioms stageObs_refine_le

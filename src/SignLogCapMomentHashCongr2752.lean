@@ -1,4 +1,5 @@
 import SignLogCapMomentPrefix2752
+import SignLogCapMomentChain2752
 
 /-! # Hash congruence of the stage stops (CERT.3.2.7)
 
@@ -48,6 +49,51 @@ theorem stop_congr (e : @Eq (BitVec 256) (h (SaltWire.seed z)) (h' (SaltWire.see
     Stop z tree h mark i j s v ↔ Stop z tree h' mark i j s v := by
   unfold Stop
   exact or_congr (stageEnd_congr e ei) (or_congr (cut_congr e) (cut_congr e))
+
+section LayerStops
+variable {D : Finset Query} (s : Submission) (sk : SecretKey)
+  (tree : Sample D → MachineState) (mark : Sample D → Mark)
+
+/-- First lower-layer stop after the preceding boundary, with a fuel-limit sentinel. -/
+def lowerStageStopTime (m : Message) (i j : ℕ) (layer : Fin 3)
+    (start : Fin (CYCLE_LIMIT + 1)) (g : D → BitVec 256) : Fin (CYCLE_LIMIT + 1) :=
+  Chain.boundedFirstAfter (fun table n => runAt s sk (m, table) n) CYCLE_LIMIT
+    (fun _ execution => execution.exit ≠ .unfinished ∨
+      Stop (entryOf s sk (m, g)) (tree (m, g)) (hashOf (m, g)) (mark (m, g)) i j layer
+        execution.state) start g
+
+theorem lower_stage_stop_ge (m : Message) (i j : ℕ) (layer : Fin 3)
+    (start : Fin (CYCLE_LIMIT + 1)) (g : D → BitVec 256) :
+    start.val ≤ (lowerStageStopTime s sk tree mark m i j layer start g).val :=
+  Chain.le_boundedFirstAfter _ _ _ _ _
+
+/-- Replay through the reference stop fixes the bounded first hit at a common start. -/
+theorem lower_stage_stop_eq_of_prefix {m : Message} {i j : ℕ} {layer : Fin 3}
+    {start : Fin (CYCLE_LIMIT + 1)} {g₁ g₂ : D → BitVec 256}
+    (sameTree : tree (m, g₁) = tree (m, g₂))
+    (sameMark : mark (m, g₁) = mark (m, g₂))
+    (seed : @Eq (BitVec 256) (hashOf (m, g₁) (SaltWire.seed (entryOf s sk (m, g₁))))
+      (hashOf (m, g₂) (SaltWire.seed (entryOf s sk (m, g₁)))))
+    (scan : @Eq (BitVec 256) (hashOf (m, g₁) (scanQuery s sk i (m, g₁)))
+      (hashOf (m, g₂) (scanQuery s sk i (m, g₂))))
+    (prefix : ∀ n ≤ (lowerStageStopTime s sk tree mark m i j layer start g₁).val,
+      runAt s sk (m, g₁) n = runAt s sk (m, g₂) n) :
+    lowerStageStopTime s sk tree mark m i j layer start g₂ =
+      lowerStageStopTime s sk tree mark m i j layer start g₁ := by
+  unfold lowerStageStopTime
+  apply Chain.boundedFirstAfter_eq_of_hit_iff
+  intro n hn
+  change (¬ runOpen s sk (m, g₁) n ∨ Stop (entryOf s sk (m, g₁)) (tree (m, g₁))
+      (hashOf (m, g₁)) (mark (m, g₁)) i j layer (runState s sk (m, g₁) n)) ↔
+    (¬ runOpen s sk (m, g₂) n ∨ Stop (entryOf s sk (m, g₁)) (tree (m, g₂))
+      (hashOf (m, g₂)) (mark (m, g₂)) i j layer (runState s sk (m, g₂) n))
+  unfold runOpen runState
+  rw [prefix n hn, sameTree, sameMark]
+  exact or_congr Iff.rfl (stop_congr seed scan layer)
+
+#print axioms lower_stage_stop_ge
+#print axioms lower_stage_stop_eq_of_prefix
+end LayerStops
 
 #print axioms index_congr
 #print axioms ready_congr
