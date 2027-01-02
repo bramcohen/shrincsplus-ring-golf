@@ -100,14 +100,14 @@ theorem seeded_shared_desk
   letI := seededMemberTab a Q input
   exact sufficient copies select bids (seeded_shared_desk_tests a Q input b₀ desks d f menu headers)
 
-theorem seeded_shared_upper_words {policy : RawTable → Coins → History images2752.sizes → Query → Bool}
+theorem seeded_shared_upper_options {policy : RawTable → Coins → History images2752.sizes → Query → Bool}
     (factor : ∀ t : SeededMember a Q input, d.release t =
       policy t.val.2.1.1 (coinAt (seededTags a Q input) a (domain a Q)
         (Tp (min 4 (Q - 2)) × Fin (decoded a Q input).N) t.val))
     (b : (seededTags a Q input).B) (E : List (Entry images2752.sizes))
     (q : Query) (low : q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 4) :
     letI := seededMemberTab a Q input
-    Compatible (WordAt copies b E q) := by
+    UniqueAt (OptionalWordAt copies b E q) := by
   intro inst
   letI := seededMemberTab a Q input
   have tagEq {i j : SeededMember a Q input × Tp (Q - 6)}
@@ -117,7 +117,7 @@ theorem seeded_shared_upper_words {policy : RawTable → Coins → History image
   have agree {i j : SeededMember a Q input × Tp (Q - 6)}
       (same : (family i).tag = (family j).tag) :=
     seededPaidTag_same_words a Q input b₀ i.1 j.1 (tagEq same)
-  apply ordinary_words_upper data (bank a Q) family ?_ ?_ ?_ b E q low
+  refine ordinary_options_upper data (bank a Q) family ?_ ?_ ?_ b E q low
   · intro i j same
     exact (agree same).1
   · intro i j same query header
@@ -135,6 +135,21 @@ theorem seeded_shared_upper_words {policy : RawTable → Coins → History image
     have coin := left.symm.trans right
     change d.release i.1 = d.release j.1
     rw [factor i.1, factor j.1, (agree same).1, coin]
+
+theorem seeded_shared_upper_words {policy : RawTable → Coins → History images2752.sizes → Query → Bool}
+    (factor : ∀ t : SeededMember a Q input, d.release t =
+      policy t.val.2.1.1 (coinAt (seededTags a Q input) a (domain a Q)
+        (Tp (min 4 (Q - 2)) × Fin (decoded a Q input).N) t.val))
+    (b : (seededTags a Q input).B) (E : List (Entry images2752.sizes))
+    (q : Query) (low : q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 4) :
+    letI := seededMemberTab a Q input
+    Compatible (WordAt copies b E q) := by
+  intro inst
+  letI := seededMemberTab a Q input
+  apply words_of_optional
+  exact seeded_shared_upper_options a Q input b₀ desks d f menu factor b E q low
+
+#print axioms seeded_shared_upper_options
 
 theorem seeded_shared_byte_three_words
     (b : (seededTags a Q input).B) (E : List (Entry images2752.sizes))

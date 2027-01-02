@@ -192,6 +192,24 @@ theorem seeded_shared_ring_words
 
 #print axioms seeded_shared_ring_options
 
+theorem seeded_shared_header_options
+    {policy : RawTable → Coins → History images2752.sizes → Query → Bool}
+    (factor : ∀ t : SeededMember a Q input, d.release t =
+      policy t.val.2.1.1 (coinAt (seededTags a Q input) a (domain a Q)
+        (Tp (min 4 (Q - 2)) × Fin (decoded a Q input).N) t.val))
+    (b : (seededTags a Q input).B) (E : List (Entry images2752.sizes))
+    (q : Query) (header : (q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 4) ∨
+      q.2.toNat % 256 = 231) :
+    letI := seededMemberTab a Q input
+    UniqueAt (OptionalWordAt copies b E q) := by
+  intro inst
+  letI := seededMemberTab a Q input
+  rcases header with upper | ring
+  · exact seeded_shared_upper_options a Q input b₀ desks d f menu factor b E q upper
+  · exact seeded_shared_ring_options a Q input b₀ desks d f menu b E q ring
+
+#print axioms seeded_shared_header_options
+
 theorem seeded_shared_common_desk
     {policy : RawTable → Coins → History images2752.sizes → Query → Bool}
     (factor : ∀ t : SeededMember a Q input, d.release t =

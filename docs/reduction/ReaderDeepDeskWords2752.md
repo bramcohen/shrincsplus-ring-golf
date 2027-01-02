@@ -87,3 +87,12 @@ This proves uniqueness of OptionalWordAt, including absence.
 Apply words_of_optional to obtain compatibility. The desk theorem
 still has a gap for a general release function. Its upper queries
 require release to factor through the raw table and coins.
+
+## Uniform optional reply statement
+
+The estimate is no new modules. Retain the upper-header result
+before words_of_optional as for the ring case. The exact header
+constants 0 and 4 use ordinary_rule_upper_across. The remaining
+header 231 uses seeded_shared_ring_options. Case analysis gives
+a single uniqueness statement at all three headers. Taking
+words_of_optional recovers the existing desk interface.

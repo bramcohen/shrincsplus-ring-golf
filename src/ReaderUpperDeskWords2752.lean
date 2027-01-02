@@ -167,6 +167,23 @@ theorem ordinary_rule_upper_across (x y : PaidCopy (Member F T a D R) B (Q - 6))
   rw [Menu.rule_upperHeader _ _ _ _ _ _ (directFixed d hb Q x.member) low,
     Menu.rule_upperHeader _ _ _ _ _ _ (directFixed d hb Q y.member) low, packets, released, word q low]
 
+theorem ordinary_options_upper {I : Type}
+    (xs : I → PaidCopy (Member F T a D R) B (Q - 6))
+    (raw : ∀ i j, (xs i).tag = (xs j).tag →
+      (xs i).member.val.2.1.1 = (xs j).member.val.2.1.1)
+    (words : ∀ i j, (xs i).tag = (xs j).tag →
+      ∀ q : Query, q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 4 →
+        ordinaryHash (xs i).member q = ordinaryHash (xs j).member q)
+    (release : ∀ i j, (xs i).tag = (xs j).tag → d.release (xs i).member = d.release (xs j).member)
+    (b : B) (E : List (Entry size)) (q : Query) (low : q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 4) :
+    UniqueAt (OptionalWordAt (fun i => paidCopy d hb Q (xs i)) b E q) := by
+  rintro left right ⟨_,_,i,es,_,ti,ei,rfl⟩ ⟨_,_,j,fs,_,tj,ej,rfl⟩
+  have tag : (xs i).tag = (xs j).tag := ti.trans tj.symm
+  have history : es = fs := ordinary_history_of_same_entries (ei.trans ej.symm)
+  subst fs
+  exact ordinary_rule_upper_across d hb (xs i) (xs j) (raw i j tag) (words i j tag) es q low
+    (congrFun (congrFun (release i j tag) es) q)
+
 theorem ordinary_words_upper {I : Type}
     (xs : I → PaidCopy (Member F T a D R) B (Q - 6))
     (raw : ∀ i j, (xs i).tag = (xs j).tag →
@@ -178,13 +195,9 @@ theorem ordinary_words_upper {I : Type}
     (b : B) (E : List (Entry size)) (q : Query) (low : q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 4) :
     Compatible (WordAt (fun i => paidCopy d hb Q (xs i)) b E q) := by
   apply words_of_optional
-  rintro left right ⟨_,_,i,es,_,ti,ei,rfl⟩ ⟨_,_,j,fs,_,tj,ej,rfl⟩
-  have tag : (xs i).tag = (xs j).tag := ti.trans tj.symm
-  have history : es = fs := ordinary_history_of_same_entries (ei.trans ej.symm)
-  subst fs
-  exact ordinary_rule_upper_across d hb (xs i) (xs j) (raw i j tag) (words i j tag) es q low
-    (congrFun (congrFun (release i j tag) es) q)
+  exact ordinary_options_upper d hb xs raw words release b E q low
 
+#print axioms ordinary_options_upper
 #print axioms ordinary_words_upper
 #print axioms compiled_chain_packet
 #print axioms ordinary_rule_upper_across
