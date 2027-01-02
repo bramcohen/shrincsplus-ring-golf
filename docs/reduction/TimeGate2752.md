@@ -88,3 +88,20 @@ The 609a99d rim arithmetic replacement also completed four matched kernel-on mod
 | ScaleDuo | 116.71 | 137.40 | 22.56 |
 
 I add 295 CPU s for these four edited suppliers. Their measured serial wall increase is 296.58 s. For a planning estimate, two build slots could distribute this to approximately 148–297 wall s, depending on the critical path. Candidate process peaks were all below 3.55 GiB. The other 17 rim changes and packed replay remain unpriced. [Completed kernel-on pairs](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8296134878).
+
+The RS-40 LateDirect replacement built both sampled frame modules and their
+32-module prerequisite closures with kernel checking on. GNU time measured
+CPU increases of 4.34 s for Frames7 and 13.46 s for Frames28. Their peak RSS
+increased from 1,592,396 to 1,600,128 KiB and from 1,596,156 to 1,602,768 KiB.
+A separate Tables-only pair measured a 5.05 s CPU increase and a peak RSS
+increase from 825,044 to 1,192,972 KiB. The planning ledger allocates 22.85 CPU s
+for these measured regeneration costs. The full closure took 490.62 and
+332.77 CPU s in the two runs. Unchanged prerequisites varied materially, so I
+give no family-wide speedup credit. The other 20 frame modules and packed
+replay remain unmeasured. [Tables-only pair](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8296409800)
+[Completed frame pairs](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8296600232).
+
+RS-33 adds no `decValT` execution in the tracked closure. The seven new calls
+lie outside both reduced roots. The RS-43 and RS-44 regeneration edits are
+also outside those roots at bundle 2cb6ad174fc5acab1938b7bd9471c03c752ab2ff,
+so the direct time ledger assigns them zero. [Reach checks](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8296547380).
