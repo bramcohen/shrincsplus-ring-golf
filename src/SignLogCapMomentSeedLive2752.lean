@@ -3,6 +3,7 @@ import SignLogCapMomentFreshClass2752
 import SignLogCapMomentTopTrace2752
 import SignLogPhysicalBoot2752
 import SignLogSelectedTrace2752
+import SignLogCapMomentCylinder2752
 
 /-! Seed visibility in the installed live prefix. See FreshSeedPrefixPath2752.md. -/
 namespace Alias29.U2752.LogCap.Price
@@ -101,6 +102,30 @@ theorem seedSeen_on_live {D : Finset Query} (sk : SecretKey) (m : Message)
   have trace := stopped_calls_prefix h image either T fuel z room info.2.1 (Or.inr info.2.2)
   exact Or.inr (Or.inl (trace.2.subset seen))
 
+/-- The installed top computation supplies seed visibility for the concrete stage trace. -/
+theorem installed_top_stage_trace_cyl {D : Finset Query} (sk : SecretKey) (m : Message)
+    (tree0 : Message → Tr D → MachineState) (mark0 : Message → Tr D → Mark)
+    (i : ℕ) (j : Level) (reference : D → BitVec 256)
+    (ownerAfter : Fin (CYCLE_LIMIT + 1) → (D → BitVec 256) → Fin (CYCLE_LIMIT + 1))
+    (ownerMono : ∀ (start : Fin (CYCLE_LIMIT + 1)) (g : D → BitVec 256),
+      start.val ≤ (ownerAfter start g).val)
+    (covered : ∀ n g, n ≤ CYCLE_LIMIT → ∀ q ∈ readBefore sub sk m n g, q ∈ D)
+    (terminal : ∀ g : D → BitVec 256, ¬ runOpen sub sk (m, g) CYCLE_LIMIT) :
+    let top := Top.root Top.scanFull sk
+    let tree := keyedView tree0 top
+    let mark := keyedView mark0 top
+    let sites := domTr (keyView top (m, reference))
+    let st := installedStageTimes sk tree mark m i j.val ownerAfter ownerMono
+    StageTraceCyl sub sk tree mark top m i j sites (fun q => reference q.val)
+      (tree (m, reference)) (mark (m, reference)) st
+      (fun g => lowerStageSuccess sub sk tree mark m i j.val 2 (st.tHT2 g) g)
+      (fun g => lowerStageSuccess sub sk tree mark m i j.val 1 (st.tHT1 g) g)
+      (fun g => lowerStageSuccess sub sk tree mark m i j.val 0 (st.tHT0 g) g) := by
+  intro top tree mark sites st
+  exact installed_stage_trace_cyl sk top tree0 mark0 m i j reference ownerAfter ownerMono
+    covered terminal (fun g live => seedSeen_on_live sk m tree0 mark0 i j g live)
+
+#print axioms installed_top_stage_trace_cyl
 #print axioms live_scan
 #print axioms live_root_selected
 #print axioms seedSeen_on_live

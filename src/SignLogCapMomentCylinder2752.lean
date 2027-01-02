@@ -426,12 +426,81 @@ structure StageTraceCyl {α : Type} (top : OracleComp HashSpec α) (m : Message)
     st.tHT1 g = lowerStageStopTime s sk tree mark m i j.val 1 (st.tHT2 g) g
   hht0_time : ∀ g, Cyl S_key v_key g → liveAt s sk tree mark i (m, g) = some j →
     st.tHT0 g = lowerStageStopTime s sk tree mark m i j.val 0 (st.tHT1 g) g
-  hsucc3_meas : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT2 g₁).val =
-    runAt s sk (m, g₂) (st.tHT2 g₂).val → (succ3 g₁ ↔ succ3 g₂)
-  hsucc2_meas : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT1 g₁).val =
-    runAt s sk (m, g₂) (st.tHT1 g₂).val → (succ2 g₁ ↔ succ2 g₂)
-  hsucc1_meas : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT0 g₁).val =
-    runAt s sk (m, g₂) (st.tHT0 g₂).val → (succ1 g₁ ↔ succ1 g₂)
+  hsucc3 : ∀ g, Cyl S_key v_key g → liveAt s sk tree mark i (m, g) = some j →
+    (succ3 g ↔ lowerStageSuccess s sk tree mark m i j.val 2 (st.tHT2 g) g)
+  hsucc2 : ∀ g, Cyl S_key v_key g → liveAt s sk tree mark i (m, g) = some j →
+    (succ2 g ↔ lowerStageSuccess s sk tree mark m i j.val 1 (st.tHT1 g) g)
+  hsucc1 : ∀ g, Cyl S_key v_key g → liveAt s sk tree mark i (m, g) = some j →
+    (succ1 g ↔ lowerStageSuccess s sk tree mark m i j.val 0 (st.tHT0 g) g)
+
+/-- The installed scan and lower-stage clocks followed by a supplied Owner boundary. -/
+def installedStageTimes (m : Message) (i j : ℕ)
+    (ownerAfter : Fin (CYCLE_LIMIT + 1) → (D → BitVec 256) → Fin (CYCLE_LIMIT + 1))
+    (ownerMono : ∀ (start : Fin (CYCLE_LIMIT + 1)) (g : D → BitVec 256),
+      start.val ≤ (ownerAfter start g).val) : StageTimes D :=
+  let scan := installedScanTime sk tree mark m i
+  let ht2 := fun g => lowerStageStopTime SignerLog.sub sk tree mark m i j 2 (scan g) g
+  let ht1 := fun g => lowerStageStopTime SignerLog.sub sk tree mark m i j 1 (ht2 g) g
+  let ht0 := fun g => lowerStageStopTime SignerLog.sub sk tree mark m i j 0 (ht1 g) g
+  { tScan := scan
+    tHT2 := ht2
+    tHT1 := ht1
+    tHT0 := ht0
+    tOwn := fun g => ownerAfter (ht0 g) g
+    mono1 := fun g => lower_stage_stop_ge SignerLog.sub sk tree mark m i j 2 (scan g) g
+    mono2 := fun g => lower_stage_stop_ge SignerLog.sub sk tree mark m i j 1 (ht2 g) g
+    mono3 := fun g => lower_stage_stop_ge SignerLog.sub sk tree mark m i j 0 (ht1 g) g
+    mono4 := fun g => ownerMono (ht0 g) g }
+
+/-- Conditional cylinder trace for the installed lower stages on a reference key view. -/
+theorem installed_stage_trace_cyl {α : Type} (top : OracleComp HashSpec α)
+    (tree0 : Message → Tr D → MachineState) (mark0 : Message → Tr D → Mark)
+    (m : Message) (i : ℕ) (j : Level) (reference : D → BitVec 256)
+    (ownerAfter : Fin (CYCLE_LIMIT + 1) → (D → BitVec 256) → Fin (CYCLE_LIMIT + 1))
+    (ownerMono : ∀ (start : Fin (CYCLE_LIMIT + 1)) (g : D → BitVec 256),
+      start.val ≤ (ownerAfter start g).val)
+    (covered : ∀ n g, n ≤ CYCLE_LIMIT → ∀ q ∈ readBefore SignerLog.sub sk m n g, q ∈ D)
+    (terminal : ∀ g : D → BitVec 256, ¬ runOpen SignerLog.sub sk (m, g) CYCLE_LIMIT)
+    (seedSeen : ∀ g, liveAt SignerLog.sub sk (keyedView tree0 top) (keyedView mark0 top) i (m, g) =
+      some j →
+      let seed := SaltWire.seed (entryOf SignerLog.sub sk (m, g))
+      seed ∉ D ∨ seed ∈ readAt SignerLog.sub sk (keyedView tree0 top) (keyedView mark0 top) i (m, g) ∨
+        seed ∈ keyRead top (m, g)) :
+    let tree := keyedView tree0 top
+    let mark := keyedView mark0 top
+    let sites := domTr (keyView top (m, reference))
+    let st := installedStageTimes sk tree mark m i j.val ownerAfter ownerMono
+    StageTraceCyl SignerLog.sub sk tree mark top m i j sites (fun q => reference q.val)
+      (tree (m, reference)) (mark (m, reference)) st
+      (fun g => lowerStageSuccess SignerLog.sub sk tree mark m i j.val 2 (st.tHT2 g) g)
+      (fun g => lowerStageSuccess SignerLog.sub sk tree mark m i j.val 1 (st.tHT1 g) g)
+      (fun g => lowerStageSuccess SignerLog.sub sk tree mark m i j.val 0 (st.tHT0 g) g) := by
+  intro tree mark sites st
+  refine
+    { hcov := covered
+      hkey_read := ?_
+      hkey_const := ?_
+      hseed_seen := fun g _ live => seedSeen g live
+      hscan_in_tScan := fun g _ live => installed_scan_time_reads sk tree mark live (terminal g)
+      hscan_time := fun g _ live => installed_scan_time_eq sk tree mark live (terminal g)
+      hht2_time := fun _ _ _ => rfl
+      hht1_time := fun _ _ _ => rfl
+      hht0_time := fun _ _ _ => rfl
+      hsucc3 := fun _ _ _ => Iff.rfl
+      hsucc2 := fun _ _ _ => Iff.rfl
+      hsucc1 := fun _ _ _ => Iff.rfl }
+  · intro g₁ g₂ key1 key2
+    have read1 := (keyView_eq_of_cyl top m reference g₁ key1).1
+    have read2 := (keyView_eq_of_cyl top m reference g₂ key2).1
+    refine ⟨read1.trans read2.symm, fun q present => ?_⟩
+    rw [read1] at present
+    change q ∈ domTr (keyView top (m, reference))
+    simp [domTr, keyView, present]
+  · intro g key
+    have view := (keyView_eq_of_cyl top m reference g key).2
+    exact ⟨congrArg (tree0 m) view, congrArg (mark0 m) view⟩
+
+#print axioms installed_stage_trace_cyl
 
 private theorem readyOf_local {α : Type} {top : OracleComp HashSpec α} {m : Message} {i : ℕ} {j : Level}
     {S_key : Finset D} {v_key : S_key → BitVec 256}
@@ -820,8 +889,12 @@ theorem fiber_is_cylinder_2 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       rw [kindAt_fresh_iff, hphys, ← kindAt_fresh_iff]
       exact ⟨hstar.2.2.2.2.1, hstar.2.2.2.2.2.1⟩
     have hsucc3 : succ3 g :=
-      (H.hsucc3_meas g_star g (by rw [htHT2_eq]; exact (hrun_read _ le_rfl).1.symm)).mp
-        hstar.2.2.2.2.2.2
+      (H.hsucc3 g hkey hlive).mpr
+        ((lower_stage_success_congr s sk tree mark (j := j.val) (layer := 2)
+          (time₁ := st.tHT2 g_star) (time₂ := st.tHT2 g)
+          htree hmark hseed.symm hrep.symm
+          (by rw [htHT2_eq]; exact (hrun_read _ le_rfl).1.symm)).mp
+          ((H.hsucc3 g_star hstar.1 hstar.2.2.2.1).mp hstar.2.2.2.2.2.2))
     exact ⟨hkey, hτ, htr.trans hstar.2.2.1, hlive, hkind.1, hkind.2, hsucc3⟩
 
 /-- **Theorem 2.2(1) — Stage 1 (`fiber_is_cylinder_1`)**: every nonempty post-HT1 fiber
@@ -930,11 +1003,19 @@ theorem fiber_is_cylinder_1 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       rw [kindAt_fresh_iff, hphys, ← kindAt_fresh_iff]
       exact ⟨hstar.2.2.2.2.1, hstar.2.2.2.2.2.1⟩
     have hsucc3 : succ3 g :=
-      (H.hsucc3_meas g_star g (by rw [htHT2_eq]; exact (hrun_read _ htHT2_le).1.symm)).mp
-        hstar.2.2.2.2.2.2.1
+      (H.hsucc3 g hkey hlive).mpr
+        ((lower_stage_success_congr s sk tree mark (j := j.val) (layer := 2)
+          (time₁ := st.tHT2 g_star) (time₂ := st.tHT2 g)
+          htree hmark hseed.symm hrep.symm
+          (by rw [htHT2_eq]; exact (hrun_read _ htHT2_le).1.symm)).mp
+          ((H.hsucc3 g_star hstar.1 hstar.2.2.2.1).mp hstar.2.2.2.2.2.2.1))
     have hsucc2 : succ2 g :=
-      (H.hsucc2_meas g_star g (by rw [htHT1_eq]; exact (hrun_read _ le_rfl).1.symm)).mp
-        hstar.2.2.2.2.2.2.2
+      (H.hsucc2 g hkey hlive).mpr
+        ((lower_stage_success_congr s sk tree mark (j := j.val) (layer := 1)
+          (time₁ := st.tHT1 g_star) (time₂ := st.tHT1 g)
+          htree hmark hseed.symm hrep.symm
+          (by rw [htHT1_eq]; exact (hrun_read _ le_rfl).1.symm)).mp
+          ((H.hsucc2 g_star hstar.1 hstar.2.2.2.1).mp hstar.2.2.2.2.2.2.2))
     exact ⟨hkey, hτ, htr.trans hstar.2.2.1, hlive, hkind.1, hkind.2, hsucc3, hsucc2⟩
 
 /-- **Theorem 2.2(1) — Stage 0 (`fiber_is_cylinder_0`)**: every nonempty post-HT0 fiber
@@ -1053,14 +1134,26 @@ theorem fiber_is_cylinder_0 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       rw [kindAt_fresh_iff, hphys, ← kindAt_fresh_iff]
       exact ⟨hstar.2.2.2.2.1, hstar.2.2.2.2.2.1⟩
     have hsucc3 : succ3 g :=
-      (H.hsucc3_meas g_star g (by rw [htHT2_eq]; exact (hrun_read _ htHT2_le).1.symm)).mp
-        hstar.2.2.2.2.2.2.1
+      (H.hsucc3 g hkey hlive).mpr
+        ((lower_stage_success_congr s sk tree mark (j := j.val) (layer := 2)
+          (time₁ := st.tHT2 g_star) (time₂ := st.tHT2 g)
+          htree hmark hseed.symm hrep.symm
+          (by rw [htHT2_eq]; exact (hrun_read _ htHT2_le).1.symm)).mp
+          ((H.hsucc3 g_star hstar.1 hstar.2.2.2.1).mp hstar.2.2.2.2.2.2.1))
     have hsucc2 : succ2 g :=
-      (H.hsucc2_meas g_star g (by rw [htHT1_eq]; exact (hrun_read _ htHT1_le).1.symm)).mp
-        hstar.2.2.2.2.2.2.2.1
+      (H.hsucc2 g hkey hlive).mpr
+        ((lower_stage_success_congr s sk tree mark (j := j.val) (layer := 1)
+          (time₁ := st.tHT1 g_star) (time₂ := st.tHT1 g)
+          htree hmark hseed.symm hrep.symm
+          (by rw [htHT1_eq]; exact (hrun_read _ htHT1_le).1.symm)).mp
+          ((H.hsucc2 g_star hstar.1 hstar.2.2.2.1).mp hstar.2.2.2.2.2.2.2.1))
     have hsucc1 : succ1 g :=
-      (H.hsucc1_meas g_star g (by rw [htHT0_eq]; exact (hrun_read _ le_rfl).1.symm)).mp
-        hstar.2.2.2.2.2.2.2.2
+      (H.hsucc1 g hkey hlive).mpr
+        ((lower_stage_success_congr s sk tree mark (j := j.val) (layer := 0)
+          (time₁ := st.tHT0 g_star) (time₂ := st.tHT0 g)
+          htree hmark hseed.symm hrep.symm
+          (by rw [htHT0_eq]; exact (hrun_read _ le_rfl).1.symm)).mp
+          ((H.hsucc1 g_star hstar.1 hstar.2.2.2.1).mp hstar.2.2.2.2.2.2.2.2))
     exact ⟨hkey, hτ, htr.trans hstar.2.2.1, hlive, hkind.1, hkind.2, hsucc3, hsucc2, hsucc1⟩
 
 /-- **Theorem 2.2(2) (`stage3_slice_is_cylinder`)**: each fresh-reply slice `F₃(a)` of the
