@@ -252,3 +252,54 @@ ticks. With the load-specific fine tails the costs are 31,768,133,
 load 24 alone exceeds the four-interval route's 17,219,124
 old-cap margin. In the old-cap schedule, share the pooled
 values and keep the load-specific fine tail coefficients.
+
+## Sharing exact high dots while retaining the fine tails
+
+The pooled-interval route can share its bank products without
+widening the load-dependent fine high weights. Within an
+interval, the input to the `high` dot product at load `n`
+has the form `fun o _ s => unitSize n * E(o,s)`. For fixed
+`u,b,k,e,l,i`, apply `byPacket` to the whole dot. It is a
+finite sum of natural coefficients multiplied by these inputs.
+Distribute the common `unitSize n` out of the sum. The
+remaining dot depends on the shared pool page and the fixed
+bank, and has no load parameter. Rate-index validity for a
+request follows from `k+e+l≤n≤28`. Keep the original
+triangle coefficients, the cut and the decoder at the actual
+load, then restore the common `unitSize n` factor before
+rounding. When `Sat.high` is expressed as a difference of
+two prefix rows, the same identity follows by distributivity
+of natural multiplication over truncated subtraction. Both
+computations therefore have the same natural successor sum
+before either upward rounding.
+
+The optimization precomputes each nonempty pool-output dot
+once per block, stage, flag and supported degree address.
+Every fine high-tail lookup uses a subset of that table.
+No comparison of two different loads' high coefficients
+is needed, so this does not incur the 74,918,727 tick
+inflation above.
+
+I counted the occupied addresses in `read_banks` at
+`2a3215ed5d`, using the model's pooled bank format which
+already combines the relevant intra-degree entries. For
+pages 2–9, each flag, `k≤n` and `0≤d≤n-k`, count the
+number of nonzero bank entries at `(flag,k,d)`. For the
+fine-tail subset also restrict to `k≤10` and `k+d>10`.
+Each shared interval uses its largest load for the address
+range. Stage ten has no continuation. The table gives exact
+static support counts for that bank format.
+
+| Address domain | Separate loads, nonempty dots | Four pools, nonempty dots | Separate bank products | Four pools, bank products |
+| :--- | ---: | ---: | ---: | ---: |
+| All pool-output addresses | 61,152 | 15,264 | 1,900,656 | 499,120 |
+| Fine-tail subset | 29,952 | 7,536 | 1,024,656 | 265,264 |
+
+The second row is included in the first. These counts do
+not include the remaining per-load triangle weights, rate
+bank decoding, or any of g6elm's distinct fine low dot
+optimization. A Lean implementation would need the
+proved equivalence of the pooled bank format at this
+boundary and a kernel measurement. The optimization is
+an equality on the tested four-interval proof plan, with
+the same modeled 705,921,435 direct ticks.
