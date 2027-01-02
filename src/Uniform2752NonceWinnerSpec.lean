@@ -69,18 +69,13 @@ def winnerSpec : ConcretePopulationSpec a Q input sel panels := by
   letI := S.memberTab
   refine { S with
     d := winnerOrdered input S.d f (bank a Q) Q
-    hmask := ?_
-    hfix := ?_ }
-  · intro i j u
-    have eq := winnerMask input S.d f (bank a Q) Q (sites a Q) i j u
-    have h : orderedData S.d (offerInputs input f) = S.d := ordered
-    rw [h] at eq
-    exact (S.hmask i j u).trans eq.symm
-  · intro i j u
-    have eq := winnerFixedTable input S.d f (bank a Q) Q (sites a Q) i j u
-    have h : orderedData S.d (offerInputs input f) = S.d := ordered
-    rw [h] at eq
-    exact (S.hfix i j u).trans eq.symm
+    orderedRoom := ?_ }
+  change SignedRow.Room (directRows (winnerOrdered input S.d f (bank a Q) Q) (bank a Q))
+    Q (sites a Q)
+  apply (winnerRoom_iff input S.d f (bank a Q) Q (sites a Q)).mpr
+  have h : orderedData S.d (offerInputs input f) = S.d := ordered
+  rw [h]
+  exact S.room
 
 theorem winnerSpec_data :
     letI := S.memberTab
