@@ -65,11 +65,14 @@ theorem issued_ticket_of_receipt {V : Type} {s : ReturnChoice.Source V}
     {w : Trial Empty} {m : Message} {z : Signature size} {l : Receipt}
     (al : l.At s w m (issuedKey w m z) z) (H : Hash) (es : History size)
     (point : w.P = point2752) (seen : Event.issue m (some z) ∈ es)
-    (agree : H (_root_.Alias29.U2752.Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt z)) =
-      w.h (_root_.Alias29.U2752.Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt z))) :
+    (agree : H (_root_.Alias29.U2752.Issued.SplitSalt.ask m
+      (_root_.Alias29.U2752.Signer.IssueWire.wire.salt z)) =
+      w.h (_root_.Alias29.U2752.Issued.SplitSalt.ask m
+        (_root_.Alias29.U2752.Signer.IssueWire.wire.salt z))) :
     (Short2755.Primary.RootGame.Alias29.Draw2754P.read point2752 l.r.a.val.toFin).2 ∈
       tickets point2752 H es l.x.p := by
-  let q := _root_.Alias29.U2752.Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt z)
+  let q := _root_.Alias29.U2752.Issued.SplitSalt.ask m
+    (_root_.Alias29.U2752.Signer.IssueWire.wire.salt z)
   have word : l.r.a.val.toFin = (H q).toFin := by
     calc
       l.r.a.val.toFin = l.x.a.toFin := congrArg BitVec.toFin l.r.digest.symm

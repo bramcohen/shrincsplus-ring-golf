@@ -25,8 +25,10 @@ theorem prior_issued_receipt_low_slot {V : Type} {s : ReturnChoice.Source V}
     (range : i = 1 ∨ 4 ≤ i ∧ i < 48)
     (point : w.P = point2752)
     (seen : Event.issue m (some z) ∈ es)
-    (agree : H (_root_.Alias29.U2752.Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt z)) =
-      w.h (_root_.Alias29.U2752.Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt z)))
+    (agree : H (_root_.Alias29.U2752.Issued.SplitSalt.ask m
+      (_root_.Alias29.U2752.Signer.IssueWire.wire.salt z)) =
+      w.h (_root_.Alias29.U2752.Issued.SplitSalt.ask m
+        (_root_.Alias29.U2752.Signer.IssueWire.wire.salt z)))
     (depth : _root_.Alias29.U2752.Verifier.Forward.depth receipt.r.a =
       4 + (profile receipt.x.p).val)
     (hidden : available point2752 H profile cap es loc = false) :
