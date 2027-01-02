@@ -4,10 +4,10 @@ import Uniform2754ChainRimSliceJoin
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim
 open Contacts
 namespace HistU16B7N2
-namespace Slot1
-set_option Elab.async false
 set_option maxHeartbeats 14000000
 set_option maxRecDepth 16000
+namespace Slot1
+set_option Elab.async false
 theorem rank960 : slice f 960 20 = true := by decide +kernel
 theorem rank980 : slice f 980 20 = true := by decide +kernel
 theorem rank1000 : slice f 1000 20 = true := by decide +kernel
