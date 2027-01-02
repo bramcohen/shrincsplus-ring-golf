@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterChannel
+import Uniform2754TransportBottomDriverOuterLift
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
 open Windows RateAudit Finset Counter92
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -25,6 +25,44 @@ open _root_.Uniform2754.Compiler
 open _root_.Uniform2754.Menu (Label)
 set_option backward.isDefEq.respectTransparency false
 attribute [local irreducible] msg frame tab
+section
+variable {sz : Sizes} {D : Type}
+
+variable (δ : Dig) (r : Starts) (H H' : DigTab) (m : Message) (c c' : Channel sz D)
+    (x : D → _root_.Uniform2754.Menu.Label)
+theorem channel_congr (decode : Query → Option (Salt × Message)) (q : ℕ) (pg : Raw sz Bool) (es : History sz) (rel : D → Bool)
+    (gr : c.grant = c'.grant) (pl : c.payload = c'.payload) (ot : c.other = c'.other)
+    (same : ∀ s l, l ≠ m → H (s,l) = H' (s,l))
+    (fb : ∀ s l, l ≠ m → ∀ a, decode a = some (s,l) → ∀ hist v,
+      c.fiber hist a v (H (s,l)) = c'.fiber hist a v (H' (s,l))) :
+    m ∈ visited δ r H q (c.proj x decode pg es rel).player ↔
+      m ∈ visited δ r H' q (c'.proj x decode pg es rel).player := by
+  induction q generalizing pg es rel with
+  | zero => rfl
+  | succ q ih =>
+    cases pg with
+    | done => rfl
+    | ask a k =>
+      rw [Channel.ask_proj,Channel.ask_proj]
+      cases e : decode a with
+      | none =>
+        simp only [Channel.ordinary_branch,visited,ot]
+        exact ih _ _ _
+      | some j =>
+        rcases j with ⟨s,l⟩
+        simp only [Channel.frame_branch,visited,mem_insert]
+        by_cases h : l = m
+        · simp [h]
+        simp only [fb s l h a e]
+        exact or_congr_right (ih _ _ _)
+    | sign l k =>
+      simp only [Channel.sign_proj,Channel.sign_branch,visited,mem_insert,gr,pl]
+      by_cases h : l = m
+      · simp [h]
+      rw [same_open δ r H H' l (fun s => same s l h)]
+      exact or_congr_right (ih _ _ _)
+end
+
 variable {sz : Sizes} {D : Type}
 
 structure Public (c : FibTab → Channel sz D) : Prop where
@@ -64,8 +102,6 @@ theorem actual_price :
       ENNReal.ofReal (debit δ r q h t (playerOf c x pg) fib H:ℝ)) ≤
          ENNReal.ofReal (((q:ℚ)*(1/2^272):ℚ):ℝ) :=
   lift_price _ _ _ _ _ _ _ (actual_fixed c p x pg dec δ r q) (actual_same c p x pg δ r q)
-#print axioms actual_price
-
 end Fresh
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754
