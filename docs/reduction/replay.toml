@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3PackV5Rs19Rs20Audit2752]
+note = "Carbon3PackV5Rs19Rs20Audit2752.md"
+lines = [
+  "RA-48PackV5 alphabet=85 sampled=2852 hex_sampled=2579 dec_sampled=273 decode_mismatches=0 shadow_witness_files=10 elab_witness_groups=4",
+  "RA-48RS19RS20 rs19_files=21 cand78_cells=3160 chunk_sums=10 eval_sites=255 rs19_broken=2 rs19_delta=-269868 rs20_files=223 masks=198 coherent=192 cut_all=198 rs20_delta=-206486",
+]
