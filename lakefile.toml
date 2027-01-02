@@ -5975,6 +5975,7 @@ globs = [
   "SignLogRingDigitWords2752",
   "SignLogRingDigits2752",
   "SignLogRingEntry2752",
+  "SignLogRingEntryUncapped2752",
   "SignLogRingFieldRead2752",
   "SignLogRingGroups2752",
   "SignLogRingInputs2752",

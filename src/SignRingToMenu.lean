@@ -44,7 +44,7 @@ def price (d : Nat) : Nat → Nat
   | 0 => 0
   | k+1 => width d (k+2) * (1 + cap (k+2)) + price d k
 
-private theorem blocks_price (r : Ordinary s t) (h : Caps s) (k : Nat) (hk : k ≤ 44) :
+theorem blocks_of_ordinary (r : Ordinary s t) (h : Caps s) (k : Nat) (hk : k ≤ 44) :
     blocks t d k = price d k := by
   induction k with
   | zero => rfl
@@ -54,7 +54,7 @@ theorem prices :
     price 4 44 = cost (fixed .w16) ∧ price 5 44 = cost (fixed .w32) ∧
       price 6 44 = cost (fixed .w64) := by decide +kernel
 
-private theorem initial (r : Ordinary s t) (state : s.getReg .x2 = 0x18d0)
+theorem start_of_ordinary (r : Ordinary s t) (state : s.getReg .x2 = 0x18d0)
     (ht : (s.getMem 4376).toNat = d) (lo : 4 ≤ d) (hi : d ≤ 6) :
     Start d 45 t := by
   have fresh := r.outside 4376 (by decide) (by decide) (.inl (by decide))
@@ -113,10 +113,10 @@ theorem to_menu_inputs (h : Hash) (pc : s.pc = 0x69cc) (state : s.getReg .x2 = 0
       (∀ i, i < 46 → t.getMem (Stores.RingMeta.slot i) = item s i) ∧
       (∀ a, InputStorage a → t.getMem a = s.getMem a) := by
   obtain ⟨v,k,setup,_,_,r⟩ := Stores.RingMeta.to_ordinary pc
-  obtain ⟨u,rows,here,out,frame⟩ := run h r.entry (initial r state ht lo hi)
+  obtain ⟨u,rows,here,out,frame⟩ := run h r.entry (start_of_ordinary r state ht lo hi)
   obtain ⟨work,aligned,bound⟩ := out.short
   obtain ⟨t,copy,result⟩ := Row2.run here out.state out.height lo hi work aligned bound
-  rw [blocks_price r data 44 le_rfl] at rows
+  rw [blocks_of_ordinary r data 44 le_rfl] at rows
   have path := ((Run.steps setup).trans rows).trans (.steps copy)
   simp only [Nat.zero_add, Nat.add_zero] at path
   have low (a : Word) (la : 4192 ≤ a.toNat) (ua : a.toNat < 5552) :
