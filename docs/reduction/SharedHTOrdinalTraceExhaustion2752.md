@@ -127,3 +127,14 @@ fuel and yields the exhausted trace for the physical segment. The
 existing `native_timed_queries_in_domain` proves that domain premise
 when the signer footprint is covered. Both `n` and the trace length
 bound are exact witness values; no measured run time is asserted.
+
+At a signer stage, specialize the segment to `image`, initial state
+`runState sub sk (m,g) a`, and `g = mergeCyl S v z`. An open stage
+entry and `FreshCut.Covered D sk m`, together with the installed
+termination theorem, are exactly the inputs of
+`native_timed_queries_in_domain`. It proves membership in `D` for
+each packet of the timed `qs` without inspecting the packet format.
+Substitute that result into the timed trace theorem. This discharges
+the domain premise at the physical signer interface, leaving the
+`TimedCalls` witness supplied by the stage tape and the separate
+packet-to-model-site match.

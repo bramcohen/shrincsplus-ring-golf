@@ -36860,6 +36860,7 @@ globs = [
   "SignLogCapMomentNativeFirstRead2752",
   "SignLogCapMomentNativeOfferPrediction2752",
   "SignLogCapMomentNativeOfferReplay2752",
+  "SignLogCapMomentNativeQueryDomain2752",
   "SignLogCapMomentNativeQueryTrace2752",
   "SignLogCapMomentNativeTreeCharge2752",
   "SignLogCapMomentNativeUnreadState2752",
