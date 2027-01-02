@@ -56,7 +56,7 @@ private theorem selected_of_fresh (mk : Mark) (fs : History Place) (a : BitVec 2
         exact ⟨p, by simp [Uniform2752.GiveUp.Phys.selectPhys, picked, Option.filter, excluded], hw⟩
       | some s => rw [shared] at fresh; cases fresh
 
-private theorem ordinary_after {x : Sample D} {n k c : ℕ} {t : MachineState}
+theorem ordinary_after {x : Sample D} {n k c : ℕ} {t : MachineState}
     (op : runOpen sub sk x n) (path : Steps SignerLog.image (runState sub sk x n) k c t) :
     runOpen sub sk x (n + k) ∧ runState sub sk x (n + k) = t ∧
       runBlocks sub sk x (n + k) = runBlocks sub sk x n := by
@@ -140,6 +140,7 @@ theorem paid_launch_of_fresh {i : ℕ} {j : Level} {w : Width} {x : Sample D}
     exact tab
 
 #print axioms live_scanAt_chosen
+#print axioms ordinary_after
 #print axioms paid_launch_of_fresh
 end
 end Alias29.U2752.LogCap.Price.FreshStageStops
