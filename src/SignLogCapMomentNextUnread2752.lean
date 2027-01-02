@@ -90,7 +90,7 @@ private theorem freshRequests_skip_known (h : Hash) (known : KnownAnswers)
     rw [List.cons_append,freshRequests,found q List.mem_cons_self]
     exact ih (fun r hr => found r (List.mem_cons_of_mem _ hr))
 
-private theorem freshRequests_of_first {α : Type} {known : KnownAnswers} {h : Hash}
+theorem freshRequests_of_first {α : Type} {known : KnownAnswers} {h : Hash}
     {prog : OracleComp HashSpec α} {q : Query} (agree : known.Agrees h)
     (first : nextUnread known prog = some q) :
     freshRequests h known (calls h prog) =
@@ -106,6 +106,28 @@ private theorem freshRequests_of_first {α : Type} {known : KnownAnswers} {h : H
       exact found r mem
   rw [split,freshRequests_skip_known h known found,freshRequests_skip_known h _ all]
   rw [freshRequests,missing,freshRequests,KnownAnswers.learn,Function.update_self]
+
+theorem freshRequests_of_none {α : Type} {known : KnownAnswers} {h : Hash}
+    {prog : OracleComp HashSpec α} (agree : known.Agrees h)
+    (done : nextUnread known prog = none) :
+    freshRequests h known (calls h prog) = [] := by
+  have found := nextUnread_spec known h prog agree
+  rw [done] at found
+  simpa only [List.append_nil,freshRequests] using
+    freshRequests_skip_known h known (tail := []) found
+
+theorem freshRequests_length_le (h : Hash) (known : KnownAnswers) (qs : List Query) :
+    (freshRequests h known qs).length ≤ qs.length := by
+  induction qs generalizing known with
+  | nil => exact le_rfl
+  | cons q rest ih =>
+    cases found : known q with
+    | none =>
+      simpa only [freshRequests,found,List.length_cons] using
+        Nat.succ_le_succ (ih (known.learn q (h q)))
+    | some a =>
+      simpa only [freshRequests,found,List.length_cons] using
+        (ih known).trans (Nat.le_succ rest.length)
 
 /-- Repeated causal replay emits at most `fuel` first occurrences. -/
 def replayFresh {α : Type} (prog : OracleComp HashSpec α) (h : Hash) : ℕ → KnownAnswers → List Query

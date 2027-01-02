@@ -127,6 +127,64 @@ theorem cylinder_exchange [DecidableEq I] (m : Message) (v : S → BitVec 256)
   have prefix := (trace.requestPrefix (cylinderKnown_agrees m S v held) actual).1
   exact (prefix.exchanged base enough member).1.trans (actual pair.1).symm
 
+open Uniform2752.Asked (calls)
+
+/-- Exhaust the physical first reads when each next unread call is
+labelled by a site distinct from the sites already assigned. -/
+theorem complete {h : Hash} (seed : initial.Agrees h)
+    (value : ∀ q : Unread S, h q.val.val = z q)
+    (decode : ∀ (prefix : List (Unread S × I)) (known : KnownAnswers) (q : Query),
+      CausalOrdinalTrace prog site z initial prefix known →
+      nextUnread known prog = some q →
+      ∃ (r : Unread S) (idx : I), r.val.val = q ∧
+        site known q = some idx ∧ idx ∉ prefix.map Prod.snd) :
+    ∃ (order : List (Unread S × I)) (known : KnownAnswers),
+      CausalOrdinalTrace prog site z initial order known ∧ nextUnread known prog = none ∧
+      order.map (fun p => p.1.val.val) = freshRequests h initial (calls h prog) ∧
+      order.length ≤ (calls h prog).length := by
+  have extendTrace : ∀ n (prefix : List (Unread S × I)) (known : KnownAnswers),
+      (freshRequests h known (calls h prog)).length = n →
+      CausalOrdinalTrace prog site z initial prefix known → known.Agrees h →
+      ∃ (tail : List (Unread S × I)) (endKnown : KnownAnswers),
+        CausalOrdinalTrace prog site z initial (prefix ++ tail) endKnown ∧
+        nextUnread endKnown prog = none ∧
+        tail.map (fun p => p.1.val.val) = freshRequests h known (calls h prog) := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | h n ih =>
+      intro prefix known measure trace agree
+      cases found : nextUnread known prog with
+      | none =>
+        refine ⟨[],known,?_,found,(freshRequests_of_none agree found).symm⟩
+        simpa only [List.append_nil] using trace
+      | some q =>
+        obtain ⟨r,idx,rfl,tag,fresh⟩ := decode prefix known q trace found
+        let next := known.learn r.val.val (z r)
+        have split := freshRequests_of_first agree found
+        rw [value r] at split
+        change freshRequests h known (calls h prog) =
+          r.val.val :: freshRequests h next (calls h prog) at split
+        have shrinks : (freshRequests h next (calls h prog)).length < n := by
+          rw [split,List.length_cons] at measure
+          omega
+        have after : next.Agrees h := by
+          unfold next
+          rw [← value r]
+          exact KnownAnswers.learn_agrees agree _
+        have advanced : CausalOrdinalTrace prog site z initial (prefix ++ [(r,idx)]) next :=
+          .snoc trace found tag fresh
+        obtain ⟨tail,endKnown,extended,done,listEq⟩ :=
+          ih _ shrinks _ next rfl advanced after
+        refine ⟨(r,idx)::tail,endKnown,?_,done,?_⟩
+        · simpa only [List.append_assoc,List.singleton_append] using extended
+        · rw [List.map_cons,listEq,split]
+  obtain ⟨order,known,trace,unread,packets⟩ := extendTrace _ [] initial rfl .nil seed
+  refine ⟨order,known,by simpa only [List.nil_append] using trace,unread,packets,?_⟩
+  have count := congrArg List.length packets
+  rw [List.length_map] at count
+  rw [count]
+  exact freshRequests_length_le h initial (calls h prog)
+
 /-- A completion need only match the next unread packet when all
 previous known answers already agree. -/
 theorem learn_agreement {f : Hash} (trace : CausalOrdinalTrace prog site z initial xs reached)
@@ -186,6 +244,7 @@ end CausalOrdinalTrace
 #print axioms cylinderKnown_agrees
 #print axioms learnAnswers_append
 #print axioms CausalOrdinalTrace.requestPrefix
+#print axioms CausalOrdinalTrace.complete
 #print axioms CausalOrdinalTrace.cylinder_exchange
 #print axioms CausalOrdinalTrace.completed_agrees_on_calls
 
