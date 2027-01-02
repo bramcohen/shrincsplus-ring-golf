@@ -67,3 +67,18 @@ weight plus E. As a check that this last bound needs an input,
 take one nonsignalling copy of weight one with an empty
 clause. Its missed weight is one for every possible bid and
 target, including the total full-fee bid.
+
+## Direct specialization to eligible answers
+
+The estimate is one Lean module. We can avoid materializing
+the entire clause image. Use the relation eligibleAnswer itself
+with the copy tag attached. Classical choice picks a witness
+exactly when one exists, independently of targets. Its image
+on the full finite copy type is finite even for an infinite
+answer type. Include none in the same image sum, so its fibre
+already accounts for E when present. A terminal signal makes
+both the missed indicator and charged weight zero. Otherwise
+a retained choice supplies the witnesses in copyCovered and a
+discarded choice costs the entire launch weight. Summing and
+grouping by the option gives the stated bound. The quantitative
+bound on this sum remains a gap.
