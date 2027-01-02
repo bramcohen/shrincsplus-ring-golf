@@ -11,4 +11,6 @@ private def k5 : List Nat := eval% b90List "=ef2?6mtJJzuT,5lT<{H=~&*M[W?IGJ+7?p.
 private def l5 : List Nat := eval% b90List "&CVwa^jsz{H{z&~&EodKAGJ$R2VSy~%PbuAH&gE`bcd;~$R2:MJ|VW2#<.+~shNd%M{b*g1J.~Fx+OWX5q}h1Cp~&A,PDr|$2j*|U~2G+&^/uzU:{~M606]bAN*~oE$'FFp~~"
 def wild6 : List Nat := eval% b90List "'r*$nIE@+ll<J5~&vHBB}|Mt$(bt_~%UO{BjvBYler3V~$RJZWN$`<iqXI2~siJJ}_&+=P}hI~Fx/I7AQK&}0&V~&A,^$/FuvV=}}~2GlAy`iWW4g~Oq'Dgp27;~)`f/bV;Y~(Cjx,.R~(3Gx)"
 def d6 := nextD s 5 w5 c5 d5 k5 l5 wild6
-theorem h6 : Saved s 6 w6 d6 := mkH s 5 w5 c5 d5 k5 l5 wild6 h5
+theorem fineAt5 : (List.range (s.q + 1)).map
+    (WarmCore.Intake.Light.gross (WarmCore.Intake.Light.eligible w5) s.q) = k5 := by decide +kernel
+theorem h6 : Saved s 6 w6 d6 := mkH s 5 w5 c5 d5 k5 l5 wild6 h5 fineAt5

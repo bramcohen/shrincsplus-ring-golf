@@ -8,7 +8,7 @@ def s : Setup := ⟨64,13,1,49891345432863634314724606,Cube64B1.data,Cube16B7.da
 private def w0 := s.state 0
 private def z0 : List Nat := eval% b90List "~~~~~~~~~~3m%<,qXoV)i<l~Hl(|UU$:%6c&3~5MNu8[XtMgxP~.^w..[.Xle"
 private def d0 := cache (s.old 0) s.q z0
-private theorem h0 : Saved s 0 w0 d0 := initial (by decide +kernel)
+theorem h0 : Saved s 0 w0 d0 := initial (by decide +kernel)
 def cached0Grid : Proposal.Grid := eval% Proposal.stageGrid 64 13 1 49891345432863634314724606 0 []
 private def c0 := Proposal.retrieve cached0Grid
 def w1 := nextW s 0 w0 c0
@@ -16,4 +16,6 @@ private def k0 : List Nat := eval% b90List "&4T,5^y/$V5[Vta>R>*j88Tt+/Xu}~d+((nI
 private def l0 : List Nat := eval% b90List "~~~~~~~(A5OEx?TYf{TxF~0u2OwbM,gsNjK~<^fM2n1w7;*<e~~~~"
 private def z1 : List Nat := eval% b90List "$*%&n>xG>l)r8+91MoMz~$O<f+vubl'p)*1q=lN2i~v(hlJ8g5/BEahQ,fH2j~A.D+*|]oHC@Tihahp7^~)l3z;QG]g&`6F)gzkHH~$*EHh#]Hp<TE{yn:b@7~._Dy5m#^V/mr1<M:tM~m7='B/Kxgg7QQ%CTw~&ZkSO*>lthxQJsxdF~,E$_>^RNGShP8yOS~.4V|p37$,LQZ11H~?B9kXU?:,voaZ~Oo1D7o1#+aT~Cm#YOS^O>"
 def d1 := nextD s 0 w0 c0 d0 k0 l0 z1
-theorem h1 : Saved s 1 w1 d1 := mkH s 0 w0 c0 d0 k0 l0 z1 h0
+theorem fineAt0 : (List.range (s.q + 1)).map
+    (WarmCore.Intake.Light.gross (WarmCore.Intake.Light.eligible w0) s.q) = k0 := by decide +kernel
+theorem h1 : Saved s 1 w1 d1 := mkH s 0 w0 c0 d0 k0 l0 z1 h0 fineAt0

@@ -11,4 +11,6 @@ private def k1 : List Nat := eval% b90List "*_G{%_i[<ZF3MQ7/SPb7#p$}Iyi6~$;V$,=8
 private def l1 : List Nat := eval% b90List "%'t&6^(s$a3Ac~~(k:D}GUiFIHo(~3<`Sm(e=1?,(.~9i_ngA'rp;%ZK~,us+Ls|5dycfB~<g[5z1f+$c#t:~=8q9CgIzJ{Qv`~C^Zdv[gKyFIXN~,|`z:lH2Z`Y`Z~~~~~"
 private def z2 : List Nat := eval% b90List "sa1g7PaY/Kva25jb:]}~l_{f'{$21cMs[VI`cDV~B}O<iU2(|v,Gs>Ea30$~,+hnZIvW.vj|dMw1c.M~$kLI;kW)TtvB#(KXcN0~9RLUqLJ*c[KNep.^OV~%$mm>,pn<?fL|@K;Zj~/^s(Nxsr%a}DeLp0Y~PA=&(.5W.*vSamnl~$,W|*O]e#mcD0?4Z~$&J$PuU{e;,md`S~&rR`]#Z[j/#ax~,bdoK}.`(sD~2^IiRY=;s~.+li@+y"
 def d2 := nextD s 1 w1 c1 d1 k1 l1 z2
-theorem h2 : Saved s 2 w2 d2 := mkH s 1 w1 c1 d1 k1 l1 z2 h1
+theorem fineAt1 : (List.range (s.q + 1)).map
+    (WarmCore.Intake.Light.gross (WarmCore.Intake.Light.eligible w1) s.q) = k1 := by decide +kernel
+theorem h2 : Saved s 2 w2 d2 := mkH s 1 w1 c1 d1 k1 l1 z2 h1 fineAt1

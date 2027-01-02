@@ -11,4 +11,6 @@ private def k3 : List Nat := eval% b90List "%G/^Waa_O@&vJCKqYU'rjdTIo~As<#sa,@TM
 private def l3 : List Nat := eval% b90List "<=&xOqqLXNn.e@~>qd5#t>QT$,Gm;~<Zqg8zn$NAjwfk~4=BJOCEUj<C@@$~4V1`&|)C(X$JxJ~,%:N}&7=_Te0x7~*)/NxysFwnIiEA~%x&$>@np%Ve5wi~Lsd{UU_j]Ac40~4}z_`Gu=x@0T~~~~~~~~"
 private def z4 : List Nat := eval% b90List "*8oe%=++1UH`{InJ^h~$z1NRKaM[AdMM&)K#K~.]{B:VoCnX&2,o6K{~XNL1o^apDgxUjEWR~)tU=d;YV2W,;ETAQ~tgV+G@M)t[5SS_7~*R{VI=[*)ufk1dP~QpIhkX}.c8%{J<~%>4?hMM,w`hlJd~'=4zoxGh2x]?_~&u7pZ2O@icz+~=3>?p>Bgw|~$Gpir9,7=~(:V[v?g~2F%w1~?3k~E~%"
 def d4 := nextD s 3 w3 c3 d3 k3 l3 z4
-theorem h4 : Saved s 4 w4 d4 := mkH s 3 w3 c3 d3 k3 l3 z4 h3
+theorem fineAt3 : (List.range (s.q + 1)).map
+    (WarmCore.Intake.Light.gross (WarmCore.Intake.Light.eligible w3) s.q) = k3 := by decide +kernel
+theorem h4 : Saved s 4 w4 d4 := mkH s 3 w3 c3 d3 k3 l3 z4 h3 fineAt3

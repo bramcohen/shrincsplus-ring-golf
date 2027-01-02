@@ -8,7 +8,7 @@ def s : Setup := ⟨64,19,1719,519285224570545157224967746,Cube64B1.data,Cube16B
 private def w0 := s.state 0
 private def z0 : List Nat := eval% b90List "&VVR4ulrega#>Q~(<ndZRPSl:=oV3~&.+x)1?+xC#h)K~$/b)uw>E2;BdKS~=PL=$]=BJi{`B~;G<xYr5X//HfH_~&0<rpi%p*uueCC~AE(7{`xoVc^el~(R7ZYd;ee0J{3<~A0ev);<vEp7:>~$RtOD=5Fd^Ou<u~%L?{aGl|ao{TC3~+Tp7v$fE/[/5|O~HMSY+dPww1s8~$FF4X^bsYV$~&]m33bzXl~*0z8E=j~,t(dy~+Y`~'"
 private def d0 := cache (s.old 0) s.q z0
-private theorem h0 : Saved s 0 w0 d0 := initial (by decide +kernel)
+theorem h0 : Saved s 0 w0 d0 := initial (by decide +kernel)
 def cached0Grid : Proposal.Grid := eval% Proposal.stageGrid 64 19 1719 519285224570545157224967746 0 []
 private def c0 := Proposal.retrieve cached0Grid
 def w1 := nextW s 0 w0 c0
@@ -16,4 +16,6 @@ private def k0 : List Nat := eval% b90List "(46#1|4MU|%Xoo/oS9ZKK:l9tC(lO~$H=FO@
 private def l0 : List Nat := eval% b90List "GQU/Y6?5x##qTR~;`rVhU(>g'Mk7p~L7<UOJq>a><:b@~$QV<ES6aKQaLKL[~1mmM}A;(HqpA6X~Rr#LA>})t^8RO.~.'^%NikjA//Upr~MN$p8jIY4?JZz_~AH*+,f(I3?a&m]~UT:{3l;<]OIgE~~~~~~~~~~"
 private def z1 : List Nat := eval% b90List "&*B>b$?HM$zN$DERTuxJ5~';`D;:K_$Ze78G&@JXC[%~%[gAN%l^M.rpvuh5qo7Ud~yA7HQYCp2z#7Pj3$*uYi~7iysB>AQ}_&Fp_%kKe1l~&2?PUYhxH=AD}gME:}Pj~C6i)FXDoR@3=Fm&po<5~%FDX>a|{WHnHF$x^UjZ~.c@6|8Fal%Hy6Ir#X{~@+aZa}50Vm*y2CPOp~C^9{xz%1|An8cd||~%hS._VqP&eXj7t@~5+$ECm+5b_w{/~y&CMLM9/h/U~&^#WqL>Vhl~.ixn|(in~;^+X5j~H9Qu~Fa~%"
 def d1 := nextD s 0 w0 c0 d0 k0 l0 z1
-theorem h1 : Saved s 1 w1 d1 := mkH s 0 w0 c0 d0 k0 l0 z1 h0
+theorem fineAt0 : (List.range (s.q + 1)).map
+    (WarmCore.Intake.Light.gross (WarmCore.Intake.Light.eligible w0) s.q) = k0 := by decide +kernel
+theorem h1 : Saved s 1 w1 d1 := mkH s 0 w0 c0 d0 k0 l0 z1 h0 fineAt0
