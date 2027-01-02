@@ -237,3 +237,23 @@ the preceding block identity. The machine agreement needs
 to hold only for coordinates called by the selected fullPass,
 as in paidBase_covers. A property of the ordinary hash on those
 calls and the top-leaf evaluation are still required.
+
+## Agreement along the physical first-carry scan
+
+Write H for the ordinary table extended from D, A for the
+physical hash, and P for TopReplay.scan r H. Suppose H and A
+agree on queries of P under H. In an installed gate this is the
+conclusion of TopReplay.scanRead on retained fixed scan queries,
+with the ordinary and physical hash arguments in that order
+in the conclusion. By queryList_and_eval_eq, evaluating P with
+A gives the same ordered query list as evaluating P with H.
+
+Once the canonical HT3 triples identify P with fullPass of the
+normalized scanInput, a J_HT3 coordinate on the physical
+fullPass is consequently on the ordinary scan. The two hash
+values at it agree. The HT3 block identity identifies the
+normalized table entry at that coordinate with the ordinary
+entry, which is the same as its extension since the coordinate
+is in D. This is precisely the called-coordinate word equality
+of paidBase_covers. The proof neither needs nor infers equality
+at HT3 coordinates that the fullPass does not visit.
