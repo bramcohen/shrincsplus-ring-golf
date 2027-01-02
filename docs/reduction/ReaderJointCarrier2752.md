@@ -364,3 +364,22 @@ population itself, since neither its tagRow nor its lifted
 permutation was changed by replacing the catalog. In
 particular the shared catalog label agrees with the installed
 grid tag and no usable copy has a missing tag.
+
+## Opening inputs on the shared row family
+
+For each shared member t, both S.d.row and S.rows retain
+the pinned seed, full salt and game of seededOrderedData.
+At the DirectData level the catalog replacement changes
+only catalog and accepted. When directRows is evaluated,
+pinnedRow and MenuSource.build rewrite only input fields.
+scanInput rewrites the top pair and input predicates, and
+directSource rewrites selector, rows and accepted inside
+signing. These operations leave the seed, full salt and game
+equal by reduction.
+
+Consequently seeded_ordered_fields applies to either view.
+After a proposal, seededGame_of_proposal gives the game
+at that tag, and the start table equals obsHead of movedRow
+projected to its first component. This is the ObservedRow
+interface used by the opening comparison, on the same
+shared member as the receipt comparison.
