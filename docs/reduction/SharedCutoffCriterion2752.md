@@ -223,6 +223,32 @@ theorem root_old_square_supply (x : Root) (i : Fin 4)
 This statement is about the stopped `Root` lists. Applying it to the
 underlying child lists additionally uses the prefix argument above.
 
+The resulting slot-model theorem can be stated without a separate
+initial demand. In the namespace `RootModel`, for `M : RootModel Q V i`:
+
+```lean
+theorem rootSlot_good_old_square (ω : Fin M.T → Ans)
+    (good : (M.rootSlot ω).Good i) :
+    ∃ xs ys,
+      M.left.evalSlot (ω ∘ M.eL) = some xs ∧
+      M.right.evalSlot (ω ∘ M.eR) = some ys ∧
+      (data i.val).offers ≤
+        (disc (rootAgree i) (xs.map M.toLabel)
+          (ys.map M.toLabel) (2 * oldWidth i.val)).length
+```
+
+`rootSlot_good_children` supplies `xs,ys` and their evaluation
+equalities. Each child's `slot_spec` gives length at least its
+`oldCap`, and `M.left_old`/`M.right_old` identify that with
+`oldWidth i.val`. Mapping by `M.toLabel` preserves length, so
+`rootFromRaw_old_square` identifies the stopped-root old discovery
+list with the discovery list of the full mapped child outputs.
+Finally `good.2.2` bounds `offers` by the length of the stopped-root
+`draws`; `Root.draws` is exactly `disc.map pack`, whose length is the
+discovery length. Any `T ≤ offers` then follows by transitivity.
+This proves the root old-square supplier on completed slot words;
+the child catalogue and site identities still need their own bridges.
+
 ## Rank-to-residue bridge at one child
 
 The needed prefix agreement has a short local proof once the model
