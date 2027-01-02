@@ -13,7 +13,6 @@ set_option Elab.async false
 open Short2755.Primary.RootGame
 open Short2755.Primary.RootGame.Alias29
 
-/-- 244-bit backward scalar continuation table `T_b(k')` for cell `17_16`. -/
 abbrev valT_17_16 : ℕ → ℕ → ℕ := Cell17_16.valT_17_16
 
 theorem seed_ok_17_16 :
@@ -21,64 +20,31 @@ theorem seed_ok_17_16 :
       natLeBool (Uniform2754.ChainGuard.seed k' (17 - k')) (valT_17_16 11 k')) = true := by
   decide +kernel
 
-theorem blk0_ok_17_16 :
-    checkBlockStep fullLow 17 16 0 (valT_17_16 0) (valT_17_16 1) = true := by
-  decide +kernel
+theorem blk0_ok_17_16 : checkBlockStep fullLow 17 16 0 (valT_17_16 0) (valT_17_16 1) = true := by decide +kernel
 
-theorem blk1_ok_17_16 :
-    checkBlockStep fullLow 17 16 1 (valT_17_16 1) (valT_17_16 2) = true := by
-  decide +kernel
+theorem blk1_ok_17_16 : checkBlockStep fullLow 17 16 1 (valT_17_16 1) (valT_17_16 2) = true := by decide +kernel
 
-theorem blk2_ok_17_16 :
-    checkBlockStep fullLow 17 16 2 (valT_17_16 2) (valT_17_16 3) = true := by
-  decide +kernel
+theorem blk2_ok_17_16 : checkBlockStep fullLow 17 16 2 (valT_17_16 2) (valT_17_16 3) = true := by decide +kernel
 
-theorem blk3_ok_17_16 :
-    checkBlockStep fullLow 17 16 3 (valT_17_16 3) (valT_17_16 4) = true := by
-  decide +kernel
+theorem blk3_ok_17_16 : checkBlockStep fullLow 17 16 3 (valT_17_16 3) (valT_17_16 4) = true := by decide +kernel
 
-theorem blk4_ok_17_16 :
-    checkBlockStep fullLow 17 16 4 (valT_17_16 4) (valT_17_16 5) = true := by
-  decide +kernel
+theorem blk4_ok_17_16 : checkBlockStep fullLow 17 16 4 (valT_17_16 4) (valT_17_16 5) = true := by decide +kernel
 
-theorem blk5_ok_17_16 :
-    checkBlockStep fullLow 17 16 5 (valT_17_16 5) (valT_17_16 6) = true := by
-  decide +kernel
+theorem blk5_ok_17_16 : checkBlockStep fullLow 17 16 5 (valT_17_16 5) (valT_17_16 6) = true := by decide +kernel
 
-theorem blk6_ok_17_16 :
-    checkBlockStep fullLow 17 16 6 (valT_17_16 6) (valT_17_16 7) = true := by
-  decide +kernel
+theorem blk6_ok_17_16 : checkBlockStep fullLow 17 16 6 (valT_17_16 6) (valT_17_16 7) = true := by decide +kernel
 
-theorem blk7_ok_17_16 :
-    checkBlockStep fullLow 17 16 7 (valT_17_16 7) (valT_17_16 8) = true := by
-  decide +kernel
+theorem blk7_ok_17_16 : checkBlockStep fullLow 17 16 7 (valT_17_16 7) (valT_17_16 8) = true := by decide +kernel
 
-theorem blk8_ok_17_16 :
-    checkBlockStep fullLow 17 16 8 (valT_17_16 8) (valT_17_16 9) = true := by
-  decide +kernel
+theorem blk8_ok_17_16 : checkBlockStep fullLow 17 16 8 (valT_17_16 8) (valT_17_16 9) = true := by decide +kernel
 
-theorem blk9_ok_17_16 :
-    checkBlockStep fullLow 17 16 9 (valT_17_16 9) (valT_17_16 10) = true := by
-  decide +kernel
+theorem blk9_ok_17_16 : checkBlockStep fullLow 17 16 9 (valT_17_16 9) (valT_17_16 10) = true := by decide +kernel
 
-theorem blk10_ok_17_16 :
-    checkBlockStep fullLow 17 16 10 (valT_17_16 10) (valT_17_16 11) = true := by
-  decide +kernel
+theorem blk10_ok_17_16 : checkBlockStep fullLow 17 16 10 (valT_17_16 10) (valT_17_16 11) = true := by decide +kernel
 
 theorem blk_all_ok_17_16 (b : ℕ) (hb : b < 11) :
-    checkBlockStep fullLow 17 16 b (valT_17_16 b) (valT_17_16 (b + 1)) = true := by
-  interval_cases b
-  · exact blk0_ok_17_16
-  · exact blk1_ok_17_16
-  · exact blk2_ok_17_16
-  · exact blk3_ok_17_16
-  · exact blk4_ok_17_16
-  · exact blk5_ok_17_16
-  · exact blk6_ok_17_16
-  · exact blk7_ok_17_16
-  · exact blk8_ok_17_16
-  · exact blk9_ok_17_16
-  · exact blk10_ok_17_16
+    checkBlockStep fullLow 17 16 b (valT_17_16 b) (valT_17_16 (b + 1)) = true :=
+  blkAllOf11 blk0_ok_17_16 blk1_ok_17_16 blk2_ok_17_16 blk3_ok_17_16 blk4_ok_17_16 blk5_ok_17_16 blk6_ok_17_16 blk7_ok_17_16 blk8_ok_17_16 blk9_ok_17_16 blk10_ok_17_16 b hb
 
 theorem root_ok_17_16 :
     ((List.range (17 + 1)).all fun k' =>
@@ -89,14 +55,12 @@ theorem rad_ok_17_16 :
     checkCellRadii fullLow 17 16 valT_17_16 Cell17_16.rad17_16 = true := by
   decide +kernel
 
-/-- Complete backward scalar certificate for Product cell `(17, 16)`. -/
 theorem cellScalar_ok_17_16 :
     checkCellScalar fullLow 17 16 valT_17_16 Cell17_16.scalar0_17_16 Cell17_16.rad17_16 = true :=
   cellScalar_of_parts seed_ok_17_16 blk_all_ok_17_16 root_ok_17_16 rad_ok_17_16
 
 noncomputable section
 
-/-- Full-degree `Spill.Radius` (`cut = 28`) against `Cell17_16.rad17_16` for Product cell `(17, 16)`. -/
 theorem fullRadius_17_16 {b : ℕ} (hb : b < 11)
     (s : Fin 17 → Reentry.Paired.ChainHistory.Kind)
     (hk8 : Uniform2754.Small.size s .center ≤ 8) :
@@ -106,7 +70,6 @@ theorem fullRadius_17_16 {b : ℕ} (hb : b < 11)
   fullRadius_of_cellScalar fullLow_template_le (by norm_num : 17 ≤ 28)
     cellScalar_ok_17_16 hb s hk8
 
-/-- Status-(a) `ScalarRootBound` for Product cell `(17, 16)` (`k = 0`, `i = 16`). -/
 theorem scalarRootBound_17_16 :
     CellCommon.ScalarRootBound (0 : Fin 3)
       (fun j : Fin 17 => nuLawProd (0 : Fin 3) 17 (j.val + 1))

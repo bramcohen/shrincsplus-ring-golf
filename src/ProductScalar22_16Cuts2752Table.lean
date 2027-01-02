@@ -13,7 +13,6 @@ set_option Elab.async false
 open Short2755.Primary.RootGame
 open Short2755.Primary.RootGame.Alias29
 
-/-- 244-bit backward scalar continuation table `T_b(k')` for cell `22_16`. -/
 abbrev valT_22_16 : ℕ → ℕ → ℕ := Cell22_16.valT_22_16
 
 theorem seed_ok_22_16 :

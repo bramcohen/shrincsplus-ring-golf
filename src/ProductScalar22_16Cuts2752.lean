@@ -15,19 +15,8 @@ open Short2755.Primary.RootGame
 open Short2755.Primary.RootGame.Alias29
 
 theorem blk_all_ok_22_16 (b : ℕ) (hb : b < 11) :
-    checkBlockStep fullLow 22 16 b (valT_22_16 b) (valT_22_16 (b + 1)) = true := by
-  interval_cases b
-  · exact blk0_ok_22_16
-  · exact blk1_ok_22_16
-  · exact blk2_ok_22_16
-  · exact blk3_ok_22_16
-  · exact blk4_ok_22_16
-  · exact blk5_ok_22_16
-  · exact blk6_ok_22_16
-  · exact blk7_ok_22_16
-  · exact blk8_ok_22_16
-  · exact blk9_ok_22_16
-  · exact blk10_ok_22_16
+    checkBlockStep fullLow 22 16 b (valT_22_16 b) (valT_22_16 (b + 1)) = true :=
+  blkAllOf11 blk0_ok_22_16 blk1_ok_22_16 blk2_ok_22_16 blk3_ok_22_16 blk4_ok_22_16 blk5_ok_22_16 blk6_ok_22_16 blk7_ok_22_16 blk8_ok_22_16 blk9_ok_22_16 blk10_ok_22_16 b hb
 
 theorem root_ok_22_16 :
     ((List.range (22 + 1)).all fun k' =>
@@ -38,14 +27,12 @@ theorem rad_ok_22_16 :
     checkCellRadii fullLow 22 16 valT_22_16 Cell22_16.rad22_16 = true := by
   decide +kernel
 
-/-- Complete backward scalar certificate for Product cell `(22, 16)`. -/
 theorem cellScalar_ok_22_16 :
     checkCellScalar fullLow 22 16 valT_22_16 Cell22_16.scalar0_22_16 Cell22_16.rad22_16 = true :=
   cellScalar_of_parts seed_ok_22_16 blk_all_ok_22_16 root_ok_22_16 rad_ok_22_16
 
 noncomputable section
 
-/-- Full-degree `Spill.Radius` (`cut = 28`) against `Cell22_16.rad22_16` for Product cell `(22, 16)`. -/
 theorem fullRadius_22_16 {b : ℕ} (hb : b < 11)
     (s : Fin 22 → Reentry.Paired.ChainHistory.Kind)
     (hk8 : Uniform2754.Small.size s .center ≤ 8) :
@@ -55,7 +42,6 @@ theorem fullRadius_22_16 {b : ℕ} (hb : b < 11)
   fullRadius_of_cellScalar fullLow_template_le (by norm_num : 22 ≤ 28)
     cellScalar_ok_22_16 hb s hk8
 
-/-- Status-(a) `ScalarRootBound` for Product cell `(22, 16)` (`k = 0`, `i = 21`). -/
 theorem scalarRootBound_22_16 :
     CellCommon.ScalarRootBound (0 : Fin 3)
       (fun j : Fin 22 => nuLawProd (0 : Fin 3) 22 (j.val + 1))

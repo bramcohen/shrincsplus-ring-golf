@@ -11,58 +11,34 @@ set_option Elab.async false
 open Short2755.Primary.RootGame
 open Short2755.Primary.RootGame.Alias29
 
-private def part8_22_16 := checkRowStep fullLow 16 8 22 (valT_22_16 8) (valT_22_16 9)
-private theorem part8_22_16at0 : CellCommon.checkRange 0 2 part8_22_16 = true := by decide +kernel
-private theorem part8_22_16at2 : CellCommon.checkRange 2 5 part8_22_16 = true := by decide +kernel
-private theorem part8_22_16at5 : CellCommon.checkRange 5 9 part8_22_16 = true := by decide +kernel
-private theorem part8_22_16at9 : CellCommon.checkRange 9 15 part8_22_16 = true := by decide +kernel
-private theorem part8_22_16at15 : CellCommon.checkRange 15 23 part8_22_16 = true := by decide +kernel
-theorem blk8_ok_22_16 :
-    checkBlockStep fullLow 22 16 8 (valT_22_16 8) (valT_22_16 9) = true :=
-  scalarAllOfRange (p := part8_22_16) (n := 23)
-    (CellCommon.checkRange_of_cuts (p := part8_22_16) [2, 5, 9, 15, 23] 0 (by decide)
-      ⟨part8_22_16at0, part8_22_16at2, part8_22_16at5, part8_22_16at9, part8_22_16at15, trivial⟩)
+private def p8 := checkRowStep fullLow 16 8 22 (valT_22_16 8) (valT_22_16 9)
+private theorem p8a : CellCommon.checkRange 0 2 p8 = true := by decide +kernel
+private theorem p8b : CellCommon.checkRange 2 5 p8 = true := by decide +kernel
+private theorem p8c : CellCommon.checkRange 5 9 p8 = true := by decide +kernel
+private theorem p8d : CellCommon.checkRange 9 15 p8 = true := by decide +kernel
+private theorem p8e : CellCommon.checkRange 15 23 p8 = true := by decide +kernel
+theorem blk8_ok_22_16 : checkBlockStep fullLow 22 16 8 (valT_22_16 8) (valT_22_16 9) = true :=
+  blkOfCuts5 (p := p8) (n := 23) (by decide) p8a p8b p8c p8d p8e
 
-private def part9_22_16 := checkRowStep fullLow 16 9 22 (valT_22_16 9) (valT_22_16 10)
-private theorem part9_22_16at0 : CellCommon.checkRange 0 2 part9_22_16 = true := by decide +kernel
-private theorem part9_22_16at2 : CellCommon.checkRange 2 5 part9_22_16 = true := by decide +kernel
-private theorem part9_22_16at5 : CellCommon.checkRange 5 9 part9_22_16 = true := by decide +kernel
-private theorem part9_22_16at9 : CellCommon.checkRange 9 15 part9_22_16 = true := by decide +kernel
-private theorem part9_22_16at15 : CellCommon.checkRange 15 23 part9_22_16 = true := by decide +kernel
-theorem blk9_ok_22_16 :
-    checkBlockStep fullLow 22 16 9 (valT_22_16 9) (valT_22_16 10) = true :=
-  scalarAllOfRange (p := part9_22_16) (n := 23)
-    (CellCommon.checkRange_of_cuts (p := part9_22_16) [2, 5, 9, 15, 23] 0 (by decide)
-      ⟨part9_22_16at0, part9_22_16at2, part9_22_16at5, part9_22_16at9, part9_22_16at15, trivial⟩)
+private def p9 := checkRowStep fullLow 16 9 22 (valT_22_16 9) (valT_22_16 10)
+private theorem p9a : CellCommon.checkRange 0 2 p9 = true := by decide +kernel
+private theorem p9b : CellCommon.checkRange 2 5 p9 = true := by decide +kernel
+private theorem p9c : CellCommon.checkRange 5 9 p9 = true := by decide +kernel
+private theorem p9d : CellCommon.checkRange 9 15 p9 = true := by decide +kernel
+private theorem p9e : CellCommon.checkRange 15 23 p9 = true := by decide +kernel
+theorem blk9_ok_22_16 : checkBlockStep fullLow 22 16 9 (valT_22_16 9) (valT_22_16 10) = true :=
+  blkOfCuts5 (p := p9) (n := 23) (by decide) p9a p9b p9c p9d p9e
 
-private def part10_22_16 := checkRowStep fullLow 16 10 22 (valT_22_16 10) (valT_22_16 11)
-private theorem part10_22_16at0 : CellCommon.checkRange 0 2 part10_22_16 = true := by decide +kernel
-private theorem part10_22_16at2 : CellCommon.checkRange 2 5 part10_22_16 = true := by decide +kernel
-private theorem part10_22_16at5 : CellCommon.checkRange 5 9 part10_22_16 = true := by decide +kernel
-private theorem part10_22_16at9 : CellCommon.checkRange 9 15 part10_22_16 = true := by decide +kernel
-private theorem part10_22_16at15 : CellCommon.checkRange 15 23 part10_22_16 = true := by decide +kernel
-theorem blk10_ok_22_16 :
-    checkBlockStep fullLow 22 16 10 (valT_22_16 10) (valT_22_16 11) = true :=
-  scalarAllOfRange (p := part10_22_16) (n := 23)
-    (CellCommon.checkRange_of_cuts (p := part10_22_16) [2, 5, 9, 15, 23] 0 (by decide)
-      ⟨part10_22_16at0, part10_22_16at2, part10_22_16at5, part10_22_16at9, part10_22_16at15, trivial⟩)
+private def p10 := checkRowStep fullLow 16 10 22 (valT_22_16 10) (valT_22_16 11)
+private theorem p10a : CellCommon.checkRange 0 2 p10 = true := by decide +kernel
+private theorem p10b : CellCommon.checkRange 2 5 p10 = true := by decide +kernel
+private theorem p10c : CellCommon.checkRange 5 9 p10 = true := by decide +kernel
+private theorem p10d : CellCommon.checkRange 9 15 p10 = true := by decide +kernel
+private theorem p10e : CellCommon.checkRange 15 23 p10 = true := by decide +kernel
+theorem blk10_ok_22_16 : checkBlockStep fullLow 22 16 10 (valT_22_16 10) (valT_22_16 11) = true :=
+  blkOfCuts5 (p := p10) (n := 23) (by decide) p10a p10b p10c p10d p10e
 
-#print axioms part8_22_16at0
-#print axioms part8_22_16at2
-#print axioms part8_22_16at5
-#print axioms part8_22_16at9
-#print axioms part8_22_16at15
 #print axioms blk8_ok_22_16
-#print axioms part9_22_16at0
-#print axioms part9_22_16at2
-#print axioms part9_22_16at5
-#print axioms part9_22_16at9
-#print axioms part9_22_16at15
 #print axioms blk9_ok_22_16
-#print axioms part10_22_16at0
-#print axioms part10_22_16at2
-#print axioms part10_22_16at5
-#print axioms part10_22_16at9
-#print axioms part10_22_16at15
 #print axioms blk10_ok_22_16
 end Uniform2754.ChainDetailed.Product
