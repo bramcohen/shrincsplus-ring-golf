@@ -1,6 +1,7 @@
 import ReaderConcretePopulation2752
 import ReaderMeasureLawBridge2752
 import ReaderMeasureFocusedOwner2752
+import ReaderFocusedFoot2752
 import Uniform2752ReaderTags
 
 /-! The common discarded proportion of the measured and installed reader
@@ -77,14 +78,48 @@ theorem failure_normalized_paidBase_of_readAgreement {D : Finset Query} (hb : Ba
 end
 end Uniform2752.Reader.PaidCylinder
 
+namespace Uniform2752.Reader.Prep.Measure.Factory
+
+open ShrincsGolf
+open Alias29.U2752 (legacy2752)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
+open Uniform2752.Reader.PaidCylinder (paidBase)
+open Uniform2752.Reader.FocusedFoot (focusedFoot focused_replace)
+open Uniform2752.Reader.FocusedOwner (E)
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 24000
+
+theorem paidRows_of_noSend {D : Finset Query} {coin : Draw} {V : Type}
+    (f : Factory D coin V) (input : ShrincsGolf.Input legacy2752.sizes .sign) (n : ℕ)
+    (keeps :
+      let p : Policy D := ⟨f.policy.hb, paidBase f.policy.hb input, Owner.zeroExit,
+        focusedEntry input, fun _ => False⟩
+      ∀ (b : f.direct.pad.book.space.Leaf n) (d : ↥D),
+        focusedFoot p E b.1.1.2.2 d → (f.placement.routes.link b.1).send (.inl d) = none) :
+    LocalRows f.policy.hb (paidBase f.policy.hb input) coin (fullTree D coin)
+      f.direct.pad.book n f.placement.routes.copies := by
+  let p : Policy D := ⟨f.policy.hb, paidBase f.policy.hb input, Owner.zeroExit,
+    focusedEntry input, fun _ => False⟩
+  intro b
+  exact focused_replace p E b.1.1.2.2 ((f.placement.routes.projection n).key b).2.2
+    (fun d hd => (f.placement.routes.untouched n b d (keeps b d hd)).symm)
+
+#print axioms paidRows_of_noSend
+
+end
+end Uniform2752.Reader.Prep.Measure.Factory
+
 namespace Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec
 
 open ShrincsGolf
 open _root_.Alias29.U2752 (SignerLog legacy2752)
 open _root_.Uniform2752.Reader.Prep (Draw)
-open _root_.Uniform2752.Reader.Prep.Measure (Factory active fullTree projected tags)
+open _root_.Uniform2752.Reader.Prep.Measure (Factory LocalRows active discarded fullTree prepared projected tags)
 open _root_.Uniform2752.Reader.ForwardLeaves (forwardLeaves)
-open _root_.Uniform2752.Reuse.Mask.LogRows (failure)
+open _root_.Uniform2752.Reuse.Mask.LogRows (Calls failure)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (usable)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
@@ -104,6 +139,36 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
       (fun k => usable (F a Q input k)) → Draw}
     {panels : (tg a Q input sel).T.B → PhysicalTag SignerLog.sub.sizes Empty}
 
+private theorem placedIssuedDiscarded_of_failure (S : ConcretePopulationSpec a Q input sel panels)
+    {coin : Draw} {V : Type} (f : Factory (domain a Q) coin V) (n : ℕ)
+    (A : Calls (domain a Q)) (hF : failure f.policy.hb A = F a Q input)
+    (rows : LocalRows f.policy.hb A coin (fullTree (domain a Q) coin)
+      f.direct.pad.book n f.placement.routes.copies)
+    (choose : (projected coin (fullTree (domain a Q) coin) f.direct.pad.book n
+        f.placement.routes.copies).LiveLeaf
+      (fun k => usable (failure f.policy.hb A k)) → Draw) :
+    let B := f.direct.pad.book
+    let on := active f.policy.hb A coin (fullTree (domain a Q) coin) B n
+    (Fintype.card {ω // ¬ on ω} : ℚ) * Fintype.card (S.P.space (Q - 6)) =
+      (Fintype.card {ω : S.P.space (Q - 6) // ¬ S.B.usable ω} : ℚ) * Fintype.card (B.space.Rows n) := by
+  let B := f.direct.pad.book
+  let tree := fullTree (domain a Q) coin
+  let on := active f.policy.hb A coin tree B n
+  let Tm := tags f.policy.hb A coin tree B n f.placement.routes.copies choose
+  have measured := prepared f.policy.hb A coin tree B n f.placement.routes.copies choose
+  have eq : lostMass (failure f.policy.hb A) Tm =
+      lostMass (F a Q input) (tg a Q input sel).T :=
+    (congrArg (fun F₀ => lostMass F₀ Tm) hF).trans
+      (lostMass_eq_of_rep (F a Q input) Tm (tg a Q input sel).T
+        measured.1 (tg a Q input sel).rep_tags)
+  have count :
+      (Fintype.card {ω // ¬ on ω} : ℚ) =
+        lostMass (failure f.policy.hb A) Tm * Fintype.card (B.space.Rows n) :=
+    discarded f.policy.hb A coin tree B n f.placement.routes.copies choose rows
+  change (Fintype.card {ω // ¬ on ω} : ℚ) * Fintype.card (S.P.space (Q - 6)) =
+    (Fintype.card {ω : S.P.space (Q - 6) // ¬ S.B.usable ω} : ℚ) * Fintype.card (B.space.Rows n)
+  rw [count, S.count, eq] <;> ring
+
 theorem measuredIssuedDiscarded_of_failure (S : ConcretePopulationSpec a Q input sel panels)
     {coin : Draw} {V : Type} (f : Factory (domain a Q) coin V) (n : ℕ)
     (hF : failure f.policy.hb f.policy.norm = F a Q input)
@@ -113,24 +178,8 @@ theorem measuredIssuedDiscarded_of_failure (S : ConcretePopulationSpec a Q input
     let B := f.direct.pad.book
     let on := active f.policy.hb f.policy.norm coin (fullTree (domain a Q) coin) B n
     (Fintype.card {ω // ¬ on ω} : ℚ) * Fintype.card (S.P.space (Q - 6)) =
-      (Fintype.card {ω : S.P.space (Q - 6) // ¬ S.B.usable ω} : ℚ) * Fintype.card (B.space.Rows n) := by
-  let B := f.direct.pad.book
-  let tree := fullTree (domain a Q) coin
-  let on := active f.policy.hb f.policy.norm coin tree B n
-  let Tm := tags f.policy.hb f.policy.norm coin tree B n f.placement.routes.copies choose
-  have measured := f.popgate_count n choose
-  have eq : lostMass (failure f.policy.hb f.policy.norm) Tm =
-      lostMass (F a Q input) (tg a Q input sel).T :=
-    (congrArg (fun F₀ => lostMass F₀ Tm) hF).trans
-      (lostMass_eq_of_rep (F a Q input) Tm (tg a Q input sel).T
-        measured.1 (tg a Q input sel).rep_tags)
-  have count :
-      (Fintype.card {ω // ¬ on ω} : ℚ) =
-        lostMass (failure f.policy.hb f.policy.norm) Tm * Fintype.card (B.space.Rows n) :=
-    measured.2.2.2
-  change (Fintype.card {ω // ¬ on ω} : ℚ) * Fintype.card (S.P.space (Q - 6)) =
-    (Fintype.card {ω : S.P.space (Q - 6) // ¬ S.B.usable ω} : ℚ) * Fintype.card (B.space.Rows n)
-  rw [count, S.count, eq] <;> ring
+      (Fintype.card {ω : S.P.space (Q - 6) // ¬ S.B.usable ω} : ℚ) * Fintype.card (B.space.Rows n) :=
+  placedIssuedDiscarded_of_failure S f n f.policy.norm hF (f.rows n) choose
 
 theorem measuredIssuedDiscarded (S : ConcretePopulationSpec a Q input sel panels)
     {coin : Draw} {V : Type} (f : Factory (domain a Q) coin V) (n : ℕ)
@@ -144,7 +193,21 @@ theorem measuredIssuedDiscarded (S : ConcretePopulationSpec a Q input sel panels
       (Fintype.card {ω : S.P.space (Q - 6) // ¬ S.B.usable ω} : ℚ) * Fintype.card (B.space.Rows n) := by
   exact measuredIssuedDiscarded_of_failure S f n (by rw [same] <;> rfl) choose
 
+theorem measuredPaidIssuedDiscarded (S : ConcretePopulationSpec a Q input sel panels)
+    {coin : Draw} {V : Type} (f : Factory (domain a Q) coin V) (n : ℕ)
+    (rows : LocalRows f.policy.hb (C a Q input) coin (fullTree (domain a Q) coin)
+      f.direct.pad.book n f.placement.routes.copies)
+    (choose : (projected coin (fullTree (domain a Q) coin) f.direct.pad.book n
+        f.placement.routes.copies).LiveLeaf
+      (fun k => usable (failure f.policy.hb (C a Q input) k)) → Draw) :
+    let B := f.direct.pad.book
+    let on := active f.policy.hb (C a Q input) coin (fullTree (domain a Q) coin) B n
+    (Fintype.card {ω // ¬ on ω} : ℚ) * Fintype.card (S.P.space (Q - 6)) =
+      (Fintype.card {ω : S.P.space (Q - 6) // ¬ S.B.usable ω} : ℚ) * Fintype.card (B.space.Rows n) :=
+  placedIssuedDiscarded_of_failure S f n (C a Q input) rfl rows choose
+
 #print axioms measuredIssuedDiscarded
+#print axioms measuredPaidIssuedDiscarded
 
 end
 end Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec
