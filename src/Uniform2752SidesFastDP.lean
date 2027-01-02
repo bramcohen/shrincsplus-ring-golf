@@ -217,6 +217,105 @@ def fastCostNum : ℕ → ℕ
   | 28 => 276794218923087394496313130999322713313899279772338049428078626673667110646655146299229269349649
   | _ => 0
 
+private theorem rowOK_unique (s : Spec) (t₁ t₂ : Trie) (r : ℕ)
+    (hval : ∀ i, i < r → s.val t₁ i (s.a r) = s.val t₂ i (s.a r)) :
+    ∀ (L₁ L₂ : List ℕ) (i prev : ℕ),
+      s.rowOK t₁ r L₁ i prev = true →
+      s.rowOK t₂ r L₂ i prev = true →
+      L₁ = L₂
+  | [], [], _, _, _, _ => rfl
+  | [], x :: xs, i, prev, h1, h2 => by
+    have e1 := (s.walk t₁ r [] i prev h1).1
+    have e2 := (s.walk t₂ r (x :: xs) i prev h2).1
+    simp only [List.length_nil, List.length_cons] at e1 e2; omega
+  | x :: xs, [], i, prev, h1, h2 => by
+    have e1 := (s.walk t₁ r (x :: xs) i prev h1).1
+    have e2 := (s.walk t₂ r [] i prev h2).1
+    simp only [List.length_nil, List.length_cons] at e1 e2; omega
+  | x₁ :: xs₁, x₂ :: xs₂, i, prev, h1, h2 => by
+    have hlt : i < r := by
+      have e1 := (s.walk t₁ r (x₁ :: xs₁) i prev h1).1
+      simp only [List.length_cons] at e1; omega
+    simp only [Spec.rowOK, Bool.and_eq_true, beq_iff_eq] at h1 h2
+    have hx : x₁ = x₂ := by rw [h1.1, h2.1, hval i hlt]
+    subst hx
+    exact congrArg (x₁ :: ·) (rowOK_unique s t₁ t₂ r hval xs₁ xs₂ (i + 1) x₁ h1.2 h2.2)
+
+theorem good_row_eq (s : Spec) {t₁ t₂ : Trie} (h1 : s.Good t₁) (h2 : s.Good t₂) :
+    ∀ r, 1 ≤ r → r ≤ 2047 → t₁.row r = t₂.row r := by
+  intro r
+  induction r using Nat.strongRecOn with
+  | ind r ih =>
+    intro hr1 hr2
+    refine rowOK_unique s t₁ t₂ r (fun i hi => ?_) _ _ (s.a r) 0 (h1 r hr1 hr2) (h2 r hr1 hr2)
+    unfold Spec.val Spec.S
+    by_cases hi0 : i = 0
+    · rw [if_pos hi0, if_pos hi0]
+    · rw [if_neg hi0, if_neg hi0]
+      by_cases hc : s.a r ≤ s.a i
+      · rw [if_pos hc, if_pos hc]
+      · simp only [if_neg hc]; rw [ih i hi (by omega) (by omega)]
+
+theorem good_val_eq (s : Spec) {t₁ t₂ : Trie} (h1 : s.Good t₁) (h2 : s.Good t₂)
+    {i c : ℕ} (hi : i ≤ 2047) :
+    s.val t₁ i c = s.val t₂ i c := by
+  unfold Spec.val Spec.S
+  by_cases hi0 : i = 0
+  · rw [if_pos hi0, if_pos hi0]
+  · rw [if_neg hi0, if_neg hi0]
+    by_cases hc : c ≤ s.a i
+    · rw [if_pos hc, if_pos hc]
+    · simp only [if_neg hc]; rw [good_row_eq s h1 h2 i (by omega) hi]
+
+theorem costNat_eq_of_good (g : ℕ) (hg : 1 ≤ g) {tL0 tR0 tL tR : Trie}
+    (hL0 : (spec g (g - 1)).Good tL0) (hR0 : (spec g g).Good tR0)
+    (hL : (spec g (g - 1)).Good tL) (hR : (spec g g).Good tR) :
+    costNat g tL0 tR0 = costNat g tL tR := by
+  unfold costNat
+  apply foldl_congr
+  intro acc y hy
+  have hylt : y < 2049 - g := List.mem_range.mp hy
+  rw [good_val_eq (spec g (g - 1)) hL0 hL (by omega),
+      good_val_eq (spec g g) hR0 hR (by omega)]
+
+theorem fastCostNat_eq_of_good (g : ℕ) (hg : 1 ≤ g) {tL tR : Trie}
+    (hL : (spec g (g - 1)).Good tL) (hR : (spec g g).Good tR)
+    (hC : costNat g tL tR = fastCostNum g) :
+    fastCostNat g = fastCostNum g :=
+  (costNat_eq_fastCostNat g hg).symm.trans
+    ((costNat_eq_of_good g hg
+      (buildTrie_good _ fun r _ _ => spec_a_le g (g - 1) r)
+      (buildTrie_good _ fun r _ _ => spec_a_le g g r) hL hR).trans hC)
+
+theorem good_of_slices16 (s : Spec) (t : Trie)
+    (h0 : s.sliceOK t 1 128 = true) (h1 : s.sliceOK t 128 256 = true)
+    (h2 : s.sliceOK t 256 384 = true) (h3 : s.sliceOK t 384 512 = true)
+    (h4 : s.sliceOK t 512 640 = true) (h5 : s.sliceOK t 640 768 = true)
+    (h6 : s.sliceOK t 768 896 = true) (h7 : s.sliceOK t 896 1024 = true)
+    (h8 : s.sliceOK t 1024 1152 = true) (h9 : s.sliceOK t 1152 1280 = true)
+    (h10 : s.sliceOK t 1280 1408 = true) (h11 : s.sliceOK t 1408 1536 = true)
+    (h12 : s.sliceOK t 1536 1664 = true) (h13 : s.sliceOK t 1664 1792 = true)
+    (h14 : s.sliceOK t 1792 1920 = true) (h15 : s.sliceOK t 1920 2048 = true) :
+    s.Good t := by
+  intro r hr1 hr2
+  by_cases c0 : r < 128; · exact s.sliceRow t h0 (by omega) c0
+  by_cases c1 : r < 256; · exact s.sliceRow t h1 (by omega) c1
+  by_cases c2 : r < 384; · exact s.sliceRow t h2 (by omega) c2
+  by_cases c3 : r < 512; · exact s.sliceRow t h3 (by omega) c3
+  by_cases c4 : r < 640; · exact s.sliceRow t h4 (by omega) c4
+  by_cases c5 : r < 768; · exact s.sliceRow t h5 (by omega) c5
+  by_cases c6 : r < 896; · exact s.sliceRow t h6 (by omega) c6
+  by_cases c7 : r < 1024; · exact s.sliceRow t h7 (by omega) c7
+  by_cases c8 : r < 1152; · exact s.sliceRow t h8 (by omega) c8
+  by_cases c9 : r < 1280; · exact s.sliceRow t h9 (by omega) c9
+  by_cases c10 : r < 1408; · exact s.sliceRow t h10 (by omega) c10
+  by_cases c11 : r < 1536; · exact s.sliceRow t h11 (by omega) c11
+  by_cases c12 : r < 1664; · exact s.sliceRow t h12 (by omega) c12
+  by_cases c13 : r < 1792; · exact s.sliceRow t h13 (by omega) c13
+  by_cases c14 : r < 1920; · exact s.sliceRow t h14 (by omega) c14
+  exact s.sliceRow t h15 (by omega) (by omega)
+
+#print axioms fastCostNat_eq_of_good
 #print axioms buildTrie_good
 #print axioms costNat_eq_fastCostNat
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.SheetMass.Sides
