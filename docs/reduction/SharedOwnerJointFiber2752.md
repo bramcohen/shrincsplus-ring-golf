@@ -140,3 +140,36 @@ intersection are `1/8192`, which exceeds `1/8192²`. Use the disjoint
 ideal-coordinate product and `shortage_miss_intersection` only after
 establishing the requisite independent factorization inside the
 reached cylinder.
+
+### Why the adaptive exchange needs a cylinder-local argument
+
+The `ordinalCoupleEquiv` used by `expect_joint_ordinal_coupled_le`
+is a bijection of the **joint** pair `(unread physical answers,
+ideal site answers)`. Its expectation identity preserves the ideal
+projection *unconditionally* after averaging both coordinates. It
+does not imply that the ideal projection is uniform after fixing a
+physical answer or conditioning on an arbitrary physical event.
+For the smallest counterexample, take independent uniform bits
+`x,y` and exchange them: `(x,y) ↦ (y,x)`. The output ideal bit is
+`x`. With `E := (x=0)` and `S := (ideal output=0)`, both marginals
+are `1/2`, but `Pr(E ∧ S)=1/2`, not `1/4`. The same issue remains
+if `S` is called a shortage and a miss is added. Thus neither the
+joint equivalence nor a global `shortage_miss_intersection` bound
+can simply be multiplied by the reached physical-fiber mass.
+
+The sound route is to partition the reached class into disjoint
+observation cylinders **before** the adaptive exchange. On each
+cylinder, the already-read physical coordinates have fixed values
+and the remaining physical answers have the full uniform law by
+`expect_cyl_factor`. Run `ordinalCoupleEquiv` only on those unread
+answers and the installed ideal sites. After this joint bijection,
+the ideal tape is again uniform on that local product, so its
+disjoint Tree and Offers coordinates factor. Establish the
+`shortage_miss_intersection` bound *there*, with the local event
+being the entire cylinder (hence constant under exchange), then
+multiply by that cylinder's mass and sum. This is the same order
+of operations used by `expect_joint_cylinder_le` for the ordinary
+moment. If the alleged miss event still refers to the pre-exchange
+physical tape, a further trace-compatibility theorem must identify
+it with the post-exchange Offers event; it cannot be silently
+factored.
