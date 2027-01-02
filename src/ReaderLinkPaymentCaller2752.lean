@@ -1,0 +1,138 @@
+import ReaderLinkPaymentSplit2752
+import ReaderLinkOtherCaller2752
+set_option autoImplicit false
+set_option maxHeartbeats 3500000
+set_option maxRecDepth 24000
+set_option synthInstance.maxHeartbeats 250000
+set_option exponentiation.threshold 10000
+
+namespace Uniform2752.Reader.ConcretePopulation
+open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
+open Short2755.Windows (castQ biasFactor)
+open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
+open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
+open _root_.Alias29.U2754.Images (RawTable Bank)
+open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Uniform2752.Reader.Prep (Draw Tags)
+open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
+open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
+open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
+open _root_.Uniform2752.Reader.ForwardLeaves (forwardLeaves tagInputs2752)
+open _root_.Uniform2752.Reader.KernelMatch (rowBase oldEligible)
+open _root_.Uniform2752.Reader.ConcreteKernel
+  (DecodedKernel liftedMemberTab2752 liftedMove2752 tagRow_of_perm obsHead_of_perm
+   idle_of_perm rowCount_card_of_perm)
+open _root_.Uniform2752.Reader.MenuMaskStable
+  (replaceTableSlot columnLaw_of_fiber_shift liftedRoom_of_columnLaw)
+open _root_.Uniform2752.Reader.SourceObservation (gridTag)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
+open scoped ENNReal Classical BigOperators
+noncomputable section
+
+namespace ConcretePopulationSpec
+variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+  {input : ShrincsGolf.Input legacy2752.sizes .sign}
+  {sel : (forwardLeaves (domain a Q) (bank a Q)
+      (paidBase (bank a Q) input)).2.2.LiveLeaf
+    (fun k => usable (productFail (L2752 (domain a Q))
+      (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
+        (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
+        (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
+        (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
+  {panels : (tagInputs2752 (domain a Q)
+      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
+      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
+      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
+      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
+      (paidBase (bank a Q) input) sel).T.B →
+    PhysicalTag SignerLog.sub.sizes Empty}
+  (S : ConcretePopulationSpec a Q input sel panels)
+
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (key)
+open _root_.Alias29.Contest (machinePrograms)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry (A5)
+open RiscvZkvm.Rv64 ShrincsGolf.Riscv
+set_option synthInstance.maxSize 35000
+variable (w : {w // S.B.usable w}) (i j : Half)
+open _root_.Uniform2752.Reader.PlaceLayers (treesL)
+open _root_.Uniform2752.Reuse.Mask.LogRows (tau top Step rec3 Tri Cylinders Opp scanInput)
+open _root_.Uniform2752.Reader.PM
+open _root_.Alias29.U2752.Top.Mem.SignerHeap (inputLeaves)
+open _root_.Uniform2752.Reader.PaidCylinder (PaidCell paidHit)
+open _root_.Uniform2752.CountScreen (newCT)
+open _root_.Uniform2752.Digest (Place)
+open _root_.Alias29.U2752.Signer.Scan.Attached (Layer)
+open _root_.Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
+open _root_.Alias29.Shortage (Ans)
+open _root_.Uniform2752.Reuse.Mask.LogRows (suffix leaves)
+open Short2755.Primary.RootGame.FitsCert (Tail)
+
+open _root_.Uniform2752.Reader.PaidCylinder (paid_record_with_trace seenMap)
+open _root_.Uniform2752.GiveUp.LogRows (addr)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (stop rowIndex readTarget successPC)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (allowance)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Issue (treeRun)
+open _root_.Alias29.U2752.Signer.Scan.Attached.Route (row)
+open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.QueryFuel
+  (Admitted onward traced)
+
+open _root_.Alias29.U2752.LogHeap.Logical.Traverse (treeNumber)
+open _root_.Uniform2752.Reader.Prep.Measure.Snapshot (tau_shift_eq_reference)
+open _root_.Uniform2752.Reader.Prep.Measure.Snapshot.PhysicalTerminal (taggedLeaf_of_builder)
+open _root_.Uniform2752.Reuse.Mask.LogRows (top_covers outCarry)
+
+open _root_.Alias29.U2752.SignerLog.CapIssue (Arrived)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (Chain Search RingCut)
+open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.QueryFuel
+  (chain_admitted)
+
+
+open LinkReadout
+open Exposure
+open _root_.Alias29.Contest (extend)
+open _root_.Alias29.U2752.Verifier.Leaf (Packet)
+open _root_.Uniform2752.Reader.PaidCylinder (RowAgreement agree_top agree_suffix)
+
+
+open _root_.Uniform2752.Reader.PaidCylinder (callerReads)
+open _root_.Uniform2752.Reuse.Mask (treeAddr)
+
+
+
+open _root_.Alias29.U2752.MaskClasses (row2752)
+open _root_.Alias29.U2752.LogHeap.Logical.Traverse (judgeIndex)
+open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.QueryFuel (signer_last)
+open ShrincsGolfCandidate.S2795.Wire (unpackWord)
+
+theorem signer_called {x : A5.Paid} (hash : x.h = S.finalHash w i j) (sk : x.sk = key i j)
+    {q : Query} (plain : (unpackWord q.2 0).toNat ≠ 3)
+    (rowQ : row2752 q = some (.top x.p.2.2.2) ∨ row2752 q = some (.suffix x.p.2.2))
+    (sign : S.signerAt w i j q) : S.calledOn w i j x.p.2.2 q := by
+  have roots := x.top
+  rw [hash,sk] at roots
+  obtain ⟨m,mem⟩ := sign
+  have last := signer_last (m := m) roots plain (by rcases rowQ with r|r <;> rw [r] <;> simp) mem
+  rcases rowQ with r|r
+  · obtain ⟨v,d,u,k,g,launch,L,b,o,chain,entry,seen,eq⟩ :=
+      A5.payment_origin r (fun _ h => by cases h) last
+    refine ⟨v,d,u,b,o,launch,g,k,?_⟩
+    cases L <;> simp [judgeIndex,SignerLog.Scan.TargetStages.addr] at eq
+    exact .inl ⟨eq.symm,entry,seen⟩
+  · obtain ⟨v,d,u,k,g,launch,L,b,o,chain,entry,seen,eq⟩ :=
+      A5.payment_origin r (fun _ h => by cases h) last
+    refine ⟨v,d,u,b,o,launch,g,k,?_⟩
+    cases L <;> simp [judgeIndex,SignerLog.Scan.TargetStages.addr] at eq
+    exact .inr ⟨eq.symm,chain,entry,seen⟩
+
+#print axioms signer_called
+end ConcretePopulationSpec
+end
+end Uniform2752.Reader.ConcretePopulation
