@@ -3,6 +3,7 @@ import SignLogCapMomentFreshClass2752
 import SignLogCapMomentTopTrace2752
 import SignLogCapMomentUnread2752
 import SignLogCapMomentKeyTree2752
+import SignLogCapVisit2752
 import SignLogPhysicalBoot2752
 import SignLogSelectedTrace2752
 
@@ -12,9 +13,11 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp Alias29.Contest
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Wire (unpackWord)
 open SignerLog (image sub)
+open Signer.Scan (TFixed)
 open SignerLog.Scan.CapBootRange (either)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
-open Uniform2752.Digest (Mark)
+open Uniform2752.Digest (Place Mark)
+open Uniform2752.Loop (History)
 open Uniform2752.Asked (calls)
 open KeygenPath (selfRunUntil)
 open scoped Classical
@@ -196,11 +199,89 @@ theorem entryGap_installed {D : Finset Query} (sk : SecretKey) (m : Message)
     have le : n₀ ≤ T := (Cuts.cutAt_spec cut).1.le.trans (Nat.le_of_not_gt room)
     exact tags q ((calls_execute_mono h image z le).subset hq)
 
+private theorem ordinary_prefix {h : Hash} {s t : MachineState} {n c : ℕ}
+    (steps : Steps image s n c t) :
+    Prefix image h (fun _ => False) s t n ∧ TracePrefix h (fun _ => False) s t n [] := by
+  induction steps with
+  | refl => exact ⟨.refl, .refl⟩
+  | @step s u t ins n c op act _ ih =>
+    rw [Nat.add_comm n 1]
+    exact ⟨(Prefix.ordinary (h := h) not_false op act).trans ih.1,
+      (TracePrefix.ordinary (h := h) not_false op act).trans ih.2⟩
+
+/-- Read a traced fixed segment as ordinary and hash prefixes of the installed run. -/
+theorem fixed_segment_trace {h : Hash} {post : MachineState → Prop}
+    {s : MachineState} {qs : List Query} {b o : ℕ} (run : TFixed image h post s qs b o) :
+    ∃ t n, post t ∧ Prefix image h (fun _ => False) s t n ∧
+      TracePrefix h (fun _ => False) s t n qs := by
+  induction run with
+  | next atEnd => exact ⟨_, 0, atEnd, .refl, .refl⟩
+  | steps step _ ih =>
+    obtain ⟨t, n, atEnd, pre, trace⟩ := ih
+    have quiet := ordinary_prefix (h := h) step
+    exact ⟨t, _, atEnd, quiet.1.trans pre, quiet.2.trans trace⟩
+  | hash op _ ih =>
+    have input := op.input
+    subst input
+    obtain ⟨t, n, atEnd, pre, trace⟩ := ih
+    exact ⟨t, 1 + n, atEnd, (Prefix.hash not_false op.op op.mode op.valid).trans pre,
+      (TracePrefix.hash not_false op.op op.mode op.valid).trans trace⟩
+  | weaken _ _ _ ih => exact ih
+
+/-- Across a skipped scan, the current scan request is the only possible new request. -/
+theorem next_cut_calls_of_skip {D : Finset Query} (sk : SecretKey) (m : Message)
+    {α : Type} (top : OracleComp HashSpec α)
+    (tree0 : Message → (D → Option (BitVec 256)) → MachineState)
+    (mark0 : Message → (D → Option (BitVec 256)) → Mark)
+    (g : D → BitVec 256) {k n j n' j' : ℕ} {fs : History Place}
+    (cut : cutsG sk top m tree0 mark0 g k = some (n, j))
+    (next : cutsG sk top m tree0 mark0 g (k + 1) = some (n', j'))
+    (scan : LogCap.ScanAt (entryOf sub sk ((m, g) : Sample D))
+      (keyedView tree0 top ((m, g) : Sample D)) (hashOf ((m, g) : Sample D))
+      (keyedView mark0 top ((m, g) : Sample D)) fs k j
+      (runState sub sk ((m, g) : Sample D) n))
+    (skip : SignerLog.History.select' (keyedView mark0 top ((m, g) : Sample D)) fs
+      (hashOf ((m, g) : Sample D) (scanQuery sub sk k ((m, g) : Sample D))) = none) :
+    ∀ q ∈ callsG sk m g n', q ∈ callsG sk m g n ∨ q = scanQuery sub sk k ((m, g) : Sample D) := by
+  let x : Sample D := (m, g)
+  let h := hashOf x
+  let z := entryOf sub sk x
+  obtain ⟨t, len, atCut, suffix, suffixTrace⟩ :=
+    fixed_segment_trace (scan.skip_trace LogCap.installed.back skip)
+  have nonzero : len ≠ 0 := by
+    intro zero
+    rw [zero] at suffixTrace
+    exact List.cons_ne_nil _ _ suffixTrace.zero
+  have safe : SignerLog.HT3Clear.SafeFetch image (fun _ => False) h z n :=
+    fun _ _ _ op => ⟨not_false, op⟩
+  obtain ⟨pre, preTrace⟩ := SignerLog.HT3Clear.transported safe (Cuts.cutAt_spec cut).2.1
+  have run := fixed_of_trace_prefix (pre.trans suffix) (preTrace.trans suffixTrace)
+  obtain ⟨_, ready'⟩ := (Cuts.cutAt_spec next).2.2
+  have ordered : j ≤ j' := by rcases Cuts.next_count cut next with eq | eq <;> omega
+  have active : LogCap.Active (k + 1) j := by
+    have later := ready'.live
+    unfold LogCap.Active at later ⊢
+    exact ⟨ordered.trans_lt later.1, (Nat.add_le_add_left (Nat.mul_le_mul_left _ ordered) _).trans_lt later.2⟩
+  have ready : rdy sk top m tree0 mark0 g (k + 1) j (runState sub sk x (n + len)) := by
+    have state : runState sub sk x (n + len) = t := run.1
+    rw [state]
+    exact atCut.resolve_right fun endAt => endAt.1 active
+  have le : n' ≤ n + len := by
+    by_cases room : n + len < CYCLE_LIMIT
+    · exact Cuts.next_le cut next (by omega) room run.2.1 (Or.inl ready)
+    · exact (Cuts.cutAt_spec next).1.le.trans (Nat.le_of_not_gt room)
+  have eq : callsG sk m g (n + len) = callsG sk m g n ++ [scanQuery sub sk k x] := run.2.2
+  intro q hq
+  have mem : q ∈ callsG sk m g (n + len) := (calls_execute_mono h image z le).subset hq
+  rwa [eq, List.mem_append, List.mem_singleton] at mem
+
 #print axioms live_scan
 #print axioms live_root_selected
 #print axioms seedSeen_on_live
 #print axioms fixed_of_trace_prefix
 #print axioms entryGap_installed
+#print axioms fixed_segment_trace
+#print axioms next_cut_calls_of_skip
 
 end
 end Alias29.U2752.LogCap.Price

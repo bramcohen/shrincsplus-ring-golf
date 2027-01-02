@@ -57,6 +57,35 @@ theorem next_at {i n j t : ℕ} (h : cutAt ready U S L i = some (n, j)) (hnt : n
   rw [dif_pos ex]
   exact ⟨_, by rw [hfind]⟩
 
+/-- A ready candidate bounds the time of the next cut. -/
+theorem next_le {i n j t m k : ℕ} (h : cutAt ready U S L i = some (n, j))
+    (h' : cutAt ready U S L (i + 1) = some (m, k))
+    (after : n < t) (room : t < L) (openAt : U t)
+    (atReady : ready (i + 1) j (S t) ∨ ready (i + 1) (j + 1) (S t)) : m ≤ t := by
+  have ex : ∃ r, n < r ∧ r < L ∧ U r ∧
+      (ready (i + 1) j (S r) ∨ ready (i + 1) (j + 1) (S r)) := ⟨t, after, room, openAt, atReady⟩
+  unfold cutAt at h'
+  rw [h] at h'
+  simp only at h'
+  rw [dif_pos ex] at h'
+  have time : Nat.find ex = m := congrArg Prod.fst (Option.some.inj h')
+  rw [← time]
+  exact Nat.find_min' ex ⟨after, room, openAt, atReady⟩
+
+theorem next_count {i n j m k : ℕ} (h : cutAt ready U S L i = some (n, j))
+    (h' : cutAt ready U S L (i + 1) = some (m, k)) : k = j ∨ k = j + 1 := by
+  unfold cutAt at h'
+  rw [h] at h'
+  simp only at h'
+  split at h'
+  · rename_i ex
+    have count : (if ready (i + 1) j (S (Nat.find ex)) then j else j + 1) = k :=
+      congrArg Prod.snd (Option.some.inj h')
+    split at count
+    · exact Or.inl count.symm
+    · exact Or.inr count.symm
+  · cases h'
+
 theorem fee_ge {comp : ℕ → ℕ} (mono : Monotone comp) {i n j t : ℕ}
     (h : cutAt ready U S L i = some (n, j)) (q : Quiet ready U S L i j n t) (htL : t ≤ L) :
     comp t ≤ cut ready U S L comp (i + 1) := by
@@ -242,6 +271,8 @@ theorem cutAt_eq_upto {i T : ℕ} (hT : timeL ready U S L i ≤ T)
 
 #print axioms next_after
 #print axioms next_at
+#print axioms next_le
+#print axioms next_count
 #print axioms fee_ge
 #print axioms fee_at
 #print axioms fee_le_late
