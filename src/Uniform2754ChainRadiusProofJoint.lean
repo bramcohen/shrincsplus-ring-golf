@@ -90,7 +90,6 @@ theorem read (cs : List Atom) (R k : ℕ) (safe : pack 1 cs < R) :
       (_root_.Uniform2754.Small.Packed.limb R (pack R cs) k : ℚ) := by
   rw [moments,←packed,_root_.Uniform2754.Small.Packed.polynomial_limb _ _ (by rw [packed];exact safe)]
 
-#print axioms read
 end Joint
 
 namespace Joint
@@ -147,7 +146,6 @@ theorem aggregateRead (b : ℕ) (cs : List PoolBlock) (R k : ℕ)
       (_root_.Uniform2754.Small.Packed.limb R (pack R (cs.map (terms b))) k : ℚ) := by
   rw [transform b cs (fun x => if x=k then 1 else 0),read _ _ _ safe]
 
-#print axioms aggregateRead
 end Joint
 
 namespace Joint
@@ -228,7 +226,6 @@ theorem dot (b : ℕ) (cs : List PoolBlock)
   have h : y ∈ range b := mem_range.mpr (by omega)
   by_cases e : x=i <;> simp [W,e,mul_ite,h]
 
-#print axioms dot
 end Joint
 
 end LatePair

@@ -57,8 +57,6 @@ theorem universal22 (ok : Possible 22 0 w E L freq)
   refine (aggregate22 ok eb ea).trans ?_
   unfold _root_.RadiusMini.R22Grid.top
   split <;> norm_num [_root_.RadiusMini.R22Grid.narrow,_root_.RadiusMini.R22Grid.wide]
-#print axioms allFour22
-#print axioms universal22
 end Joint
 end LatePair
 end Duty

@@ -19,7 +19,6 @@ theorem accepts19 : Check grid settings19 18 := by
 
 theorem reuse19 : measured 18 ≤ loadReplay grid settings19 18 :=
   loadUpper grid validated _ _ accepts19
-#print axioms reuse19
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
 
@@ -63,7 +62,6 @@ theorem row64Q19A4 : HasLight Stream64Q19.s 4 :=
   fromSaved Stream64Q19.h4 Stream64Q19.fineAt4 (by decide +kernel)
 theorem row64Q19A5 : HasLight Stream64Q19.s 5 :=
   fromSaved Stream64Q19.h5 Stream64Q19.fineAt5 (by decide +kernel)
-#print axioms row64Q19A5
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
 open Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
@@ -92,6 +90,5 @@ theorem source19 : ready grid settings19 18 := by
   · exact row64Q19A5
 theorem flight19 : measured 18 ≤ ∑ p ∈ Finset.range 8, flightStage grid settings19 18 p :=
   flightUpper grid validated _ _ accepts19 source19
-#print axioms flight19
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
 

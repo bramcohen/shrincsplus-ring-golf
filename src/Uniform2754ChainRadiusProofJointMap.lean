@@ -83,7 +83,6 @@ theorem mapCodes (p y h : ℕ) (freq : Code → ℕ) (cs : List Code)
     exact (agree _ _ (addCompatible p y h freq c cs hi (sub c (by simp)) x L ok)).trans
       (by rw [eq])
 
-#print axioms mapCodes
 end Joint
 
 end LatePair

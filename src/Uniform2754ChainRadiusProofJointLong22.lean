@@ -28,7 +28,6 @@ theorem extendedCard (n : ℕ) (hn : n ≤ 22) :
   have k : floorDue 22 (Ordinary2754.cap 22) 0 22 = 451 := by decide +kernel
   rw [h,k,←tableEq]
   exact valid510 L B big regular 521 451 n (by omega)
-#print axioms extendedCard
 end PackedRow.MenuDP.BatchMenu.Scalar.Direct.Variable.Card22x0
 namespace PackedRow.MenuDP.BatchMenu.Scalar.Direct.Variable.Card22x1
 variable (L B : ℕ) (big regular : Bool)
@@ -40,7 +39,6 @@ theorem extendedCard (n : ℕ) (hn : n ≤ 22) :
   have k : floorDue 22 (Ordinary2754.cap 22) 1 22 = 413 := by decide +kernel
   rw [h,k,←tableEq]
   exact valid510 L B big regular 521 413 n (by omega)
-#print axioms extendedCard
 end PackedRow.MenuDP.BatchMenu.Scalar.Direct.Variable.Card22x1
 namespace PackedRow.MenuDP.BatchMenu.Scalar.Direct.Variable.Card22x2
 variable (L B : ℕ) (big regular : Bool)
@@ -52,7 +50,6 @@ theorem extendedCard (n : ℕ) (hn : n ≤ 22) :
   have k : floorDue 22 (Ordinary2754.cap 22) 2 22 = 314 := by decide +kernel
   rw [h,k,←tableEq]
   exact valid508 L B big regular 521 314 n (by omega)
-#print axioms extendedCard
 end PackedRow.MenuDP.BatchMenu.Scalar.Direct.Variable.Card22x2
 namespace PackedRow.MenuDP.BatchMenu.Scalar.Direct.Variable.Card22x3
 variable (L B : ℕ) (big regular : Bool)
@@ -64,7 +61,6 @@ theorem extendedCard (n : ℕ) (hn : n ≤ 22) :
   have k : floorDue 22 (Ordinary2754.cap 22) 3 22 = 160 := by decide +kernel
   rw [h,k,←tableEq]
   exact valid508 L B big regular 521 160 n (by omega)
-#print axioms extendedCard
 end PackedRow.MenuDP.BatchMenu.Scalar.Direct.Variable.Card22x3
 namespace Duty
 namespace LatePair
@@ -134,7 +130,6 @@ theorem foldProof (L R : ℕ) (big : Bool) (l : List (Fin 4)) (n : ℕ) (hn : n 
     exact sum_congr rfl fun j hj => congrArg₂ (·*·)
       (cardProof L R j big true i (by rw [mem_range] at hj; omega)) (ih (n-j) (by omega))
 
-
 open Bands.Cohorts.ChainRim
 open _root_.Uniform2754.Small.Packed
 set_option maxHeartbeats 200000000
@@ -164,7 +159,6 @@ theorem ordinaryPrice22 {m : Fin 16} (s4 : m ≠ 4) (s8 : m ≠ 8)
   exact (BatchMenu.read (backOk 22 22 h (Bands.Cohorts.ChainRim.masked m) true) _ n a j hn ha hj
     (by rw [ordinaryBack22 s4 s8 _ _ _ _ hn];exact small)).symm
 
-#print axioms ordinaryPrice22
 end Long
 end Joint
 end LatePair

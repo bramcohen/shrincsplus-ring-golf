@@ -15,9 +15,7 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
 
 /-- Rounded comparison values in billionths. Cost comparisons are separate premises. -/
 def surveyReference (i : Fin 28) : ℚ :=
@@ -61,8 +59,5 @@ theorem surveyCombined (now : Current) {D : Forward.RoundedRates.Books}
   rw [← surveySum,←sum_add_distrib]
   exact sum_le_sum fun i _ => verified i
 
-#print axioms surveyCombined
-#print axioms surveySum
-#print axioms surveyFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

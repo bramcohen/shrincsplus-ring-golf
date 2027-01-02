@@ -68,7 +68,6 @@ theorem pairCoeff (h δ t : ℕ) (g f : ℕ → ℕ) :
   rw [show Polynomial.C (g j) * Polynomial.X^(h-j) * P = Polynomial.C (g j)*(P*Polynomial.X^(h-j)) by ring,
     coeff_C_mul,coeff_mul_X_pow',if_pos (by omega),show h+δ+t-(h-j)=j+δ+t by omega,
     mixPolyCoeff _ _ _ _ _ (by omega)]
-#print axioms pairCoeff
 end Joint
 end LatePair
 end Duty

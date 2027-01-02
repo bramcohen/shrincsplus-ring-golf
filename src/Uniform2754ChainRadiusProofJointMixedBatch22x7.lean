@@ -9,5 +9,4 @@ theorem panel7_ok : ∀ p : Nat, p ≤ 6 → ∀ D : Nat, 2 ≤ D → D ≤ 8-p 
     ∀ y : Nat, y ≤ p → ∀ γ : Nat, γ ≤ 8-p-D →
     fusedValid 7 p D y γ (panel7 p D)[y*(9-p-D)+γ]! :=
   panel_ok_of_check 7 panelData7 (by decide +kernel)
-#print axioms panel7_ok
 end RadiusMini.Mixed

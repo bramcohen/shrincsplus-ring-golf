@@ -48,8 +48,6 @@ theorem gridScope22 (Y : ℕ → ℕ → Channel)
   exact transfer 8 0 freq22 small Y _ _ (by positivity) (by unfold _root_.RadiusMini.R22Grid.radix;positivity)
     _root_.RadiusMini.R22Grid.weight safe pay
 
-#print axioms gridActual22
-
 def gridFee (R : ℕ → Fin 16 → ℕ → ℕ) (p D : ℕ) :=
   ∑ v : Mask, ∑ j ∈ range (8+p+1),
     R p (maskSlot v) j * directRow (neutral 22 0 8 0 8 0 p 0 j) 22 0 8 {0} v D 0
@@ -109,8 +107,6 @@ theorem grid22 {w : Window} {E L : ℕ} (ok : Possible 22 0 w E L freq22)
   rw [zero_mul]
   exact Nat.cast_nonneg _
 
-
-#print axioms grid22
 end Joint
 end LatePair
 end Duty

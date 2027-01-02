@@ -9,8 +9,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -101,7 +99,6 @@ theorem profilePanel22 (h : Tagged 7 g w) (hp : Paired.weight g 16 7 p ≠ 0)
   intro x l z y eq low
   exact (le x z y eq low).trans (step _ _)
 
-
 theorem general22 {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)}
     (h : Tagged 7 g w) (hp : Paired.weight g 16 7 p ≠ 0)
     (eb : mass (pickFrequency 0 g p) (fun _ => 1) = 8)
@@ -125,7 +122,6 @@ theorem general22 {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)
   have b := profilePanel22 h hp eb ea
   rw [splitBill22,fac] at b
   exact b
-#print axioms general22
 end Joint
 end LatePair
 end Duty

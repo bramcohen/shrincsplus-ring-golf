@@ -13,12 +13,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
@@ -56,8 +51,6 @@ theorem splitAbove {h k a d n : ℕ} (hd : rank+n ≤ d)
   intro m hm hn
   rw [mem_range] at hm hn
   rw [jumpClosed _ _ ht,if_neg (by omega),mul_zero]
-
-#print axioms splitAbove
 
 theorem realizeAbove {z h a : ℕ} {M : WarmMini.Draw} {lower : WarmMini.Row}
     (hh : 0 < h) (down : T.down h < rank)
@@ -100,8 +93,6 @@ theorem realizeAbove {z h a : ℕ} {M : WarmMini.Draw} {lower : WarmMini.Row}
       exact splitAbove (by omega) down ht before
     simp only [if_neg h2,hw]
 
-#print axioms realizeAbove
-
 end
 namespace Neck22
 variable (L B : ℕ) (big : Bool) (s : Fin 4)
@@ -120,7 +111,6 @@ theorem full510 (hs : s ≠ 0) : ∀ d k n,255+n < d → table L B (costs big s)
     simp only [price2 L B big s,price6 L B big s,price14 L B big s,price30 L B big s,price62 L B big s,price126 L B big s,price254 L B big s,price510 L B big s,add_assoc]
   · rw [lo]
     exact valid254 L B big s hs
-
 
 theorem fullCard (hs : s ≠ 0) (n : ℕ) (hn : n ≤ 22) :
     earlyCard L big s n B = WarmMini.Neck22.pay B s.val n := by
@@ -272,7 +262,6 @@ theorem allCostLe22 (m : Mask) (big : Bool) (k : Fin 8)
   · rw [Pilot22Small.everyRow _ _ _ hn hj]; exact v
   rw [Pilot22Big.everyRow _ _ _ hn hj]; exact v
 
-#print axioms allCostLe22
 end Joint
 end LatePair
 end Duty

@@ -22,6 +22,5 @@ theorem modeMatrixWord (k s : ℕ) (hk : k ≤ L) (hs : s ≤ k+e+l)
   have p := modeMatrixSafe u b e l R L i seen out tag h
   rw [modeMatrixRead _ _ _ _ _ _ _ _ _ _ _ _ hk (lt_of_le_of_lt (Nat.zero_le _) h) t p]
   exact readMode _ _ _ _ _ _ _ _ _ _ (p k hk) (by simp [populationSize,lanes];omega)
-#print axioms modeMatrixWord
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

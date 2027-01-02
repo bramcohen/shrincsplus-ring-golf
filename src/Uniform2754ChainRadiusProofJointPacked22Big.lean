@@ -9,15 +9,8 @@ open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open Wide.History2754.Draws Signed
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
-
 
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
@@ -25,6 +18,7 @@ namespace Scalar
 namespace Direct
 
 namespace Pilot22Big
+open WarmMini.Pilot22
 set_option maxRecDepth 32000
 set_option maxHeartbeats 15000000
 set_option exponentiation.threshold 120000
@@ -73,9 +67,9 @@ theorem price0x2 (n : ℕ) : fee L B (costs false 2 n) = (132096+512*B) := by
   rw [e]
   simp [fee]
 
-theorem valid0x2 : Real L B false 2 (WarmMini.Pilot22.d0x2 B) := by
+theorem valid0x2 : Real L B false 2 (d0x2 B) := by
   have lo : (shape false).down 2 = 0 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d0x2
+  unfold Real d0x2
   refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
     (price0x2 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -91,9 +85,9 @@ theorem price0x6 (n : ℕ) : fee L B (costs false 6 n) = (66560+256*B) := by
   rw [e]
   simp [fee]
 
-theorem valid0x6 : Real L B false 6 (WarmMini.Pilot22.d0x6 B) := by
+theorem valid0x6 : Real L B false 6 (d0x6 B) := by
   have lo : (shape false).down 6 = 2 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d0x6
+  unfold Real d0x6
   refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
     (price0x6 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -109,9 +103,9 @@ theorem price0x14 (n : ℕ) : fee L B (costs false 14 n) = (33792+128*B) := by
   rw [e]
   simp [fee]
 
-theorem valid0x14 : Real L B false 14 (WarmMini.Pilot22.d0x14 B) := by
+theorem valid0x14 : Real L B false 14 (d0x14 B) := by
   have lo : (shape false).down 14 = 6 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d0x14
+  unfold Real d0x14
   refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
     (price0x14 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -127,9 +121,9 @@ theorem price0x30 (n : ℕ) : fee L B (costs false 30 n) = (17408+64*B) := by
   rw [e]
   simp [fee]
 
-theorem valid0x30 : Real L B false 30 (WarmMini.Pilot22.d0x30 B) := by
+theorem valid0x30 : Real L B false 30 (d0x30 B) := by
   have lo : (shape false).down 30 = 14 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d0x30
+  unfold Real d0x30
   refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
     (price0x30 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -145,9 +139,9 @@ theorem price0x62 (n : ℕ) : fee L B (costs false 62 n) = (9216+32*B) := by
   rw [e]
   simp [fee]
 
-theorem valid0x62 : Real L B false 62 (WarmMini.Pilot22.d0x62 B) := by
+theorem valid0x62 : Real L B false 62 (d0x62 B) := by
   have lo : (shape false).down 62 = 30 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d0x62
+  unfold Real d0x62
   refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
     (price0x62 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -163,9 +157,9 @@ theorem price0x126 (n : ℕ) : fee L B (costs false 126 n) = (5120+16*B) := by
   rw [e]
   simp [fee]
 
-theorem valid0x126 : Real L B false 126 (WarmMini.Pilot22.d0x126 B) := by
+theorem valid0x126 : Real L B false 126 (d0x126 B) := by
   have lo : (shape false).down 126 = 62 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d0x126
+  unfold Real d0x126
   refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
     (price0x126 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -181,9 +175,9 @@ theorem price0x254 (n : ℕ) : fee L B (costs false 254 n) = (3072+8*B) := by
   rw [e]
   simp [fee]
 
-theorem valid0x254 : Real L B false 254 (WarmMini.Pilot22.d0x254 B) := by
+theorem valid0x254 : Real L B false 254 (d0x254 B) := by
   have lo : (shape false).down 254 = 126 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d0x254
+  unfold Real d0x254
   refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
     (price0x254 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -199,9 +193,9 @@ theorem price1x2 (n : ℕ) : fee L B (costs true 2 n) = (66560+384*B) := by
   rw [e]
   simp [fee]
 
-theorem valid1x2 : Real L B true 2 (WarmMini.Pilot22.d1x2 B) := by
+theorem valid1x2 : Real L B true 2 (d1x2 B) := by
   have lo : (shape true).down 2 = 0 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d1x2
+  unfold Real d1x2
   refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
     (price1x2 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -217,9 +211,9 @@ theorem price1x6 (n : ℕ) : fee L B (costs true 6 n) = (33792+192*B) := by
   rw [e]
   simp [fee]
 
-theorem valid1x6 : Real L B true 6 (WarmMini.Pilot22.d1x6 B) := by
+theorem valid1x6 : Real L B true 6 (d1x6 B) := by
   have lo : (shape true).down 6 = 2 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d1x6
+  unfold Real d1x6
   refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
     (price1x6 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -235,9 +229,9 @@ theorem price1x14 (n : ℕ) : fee L B (costs true 14 n) = (17408+96*B) := by
   rw [e]
   simp [fee]
 
-theorem valid1x14 : Real L B true 14 (WarmMini.Pilot22.d1x14 B) := by
+theorem valid1x14 : Real L B true 14 (d1x14 B) := by
   have lo : (shape true).down 14 = 6 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d1x14
+  unfold Real d1x14
   refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
     (price1x14 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -253,9 +247,9 @@ theorem price1x30 (n : ℕ) : fee L B (costs true 30 n) = (9216+48*B) := by
   rw [e]
   simp [fee]
 
-theorem valid1x30 : Real L B true 30 (WarmMini.Pilot22.d1x30 B) := by
+theorem valid1x30 : Real L B true 30 (d1x30 B) := by
   have lo : (shape true).down 30 = 14 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d1x30
+  unfold Real d1x30
   refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
     (price1x30 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -271,9 +265,9 @@ theorem price1x62 (n : ℕ) : fee L B (costs true 62 n) = (5120+24*B) := by
   rw [e]
   simp [fee]
 
-theorem valid1x62 : Real L B true 62 (WarmMini.Pilot22.d1x62 B) := by
+theorem valid1x62 : Real L B true 62 (d1x62 B) := by
   have lo : (shape true).down 62 = 30 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d1x62
+  unfold Real d1x62
   refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
     (price1x62 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -289,9 +283,9 @@ theorem price1x126 (n : ℕ) : fee L B (costs true 126 n) = (3072+12*B) := by
   rw [e]
   simp [fee]
 
-theorem valid1x126 : Real L B true 126 (WarmMini.Pilot22.d1x126 B) := by
+theorem valid1x126 : Real L B true 126 (d1x126 B) := by
   have lo : (shape true).down 126 = 62 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d1x126
+  unfold Real d1x126
   refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
     (price1x126 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -307,9 +301,9 @@ theorem price1x254 (n : ℕ) : fee L B (costs true 254 n) = (1024+2*B) := by
   rw [e]
   simp [fee]
 
-theorem valid1x254 : Real L B true 254 (WarmMini.Pilot22.d1x254 B) := by
+theorem valid1x254 : Real L B true 254 (d1x254 B) := by
   have lo : (shape true).down 254 = 126 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d1x254
+  unfold Real d1x254
   refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
     (price1x254 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -327,7 +321,7 @@ theorem endPrice (L B : ℕ) (n : ℕ) :
   simp [fee]
 
 theorem frontPricing (B n c : ℕ) (hn : n ≤ 8) :
-    BatchMenu.front n 22 0 c ({0} : Mask) true n B = WarmMini.Pilot22.pay B n := by
+    BatchMenu.front n 22 0 c ({0} : Mask) true n B = pay B n := by
   have base : frontLayer n 22 0 ({0} : Mask) true = one := by
     have xs : earlySlots ({0} : Mask) 0 [0,1,2,3] = [] := by decide +kernel
     rw [frontLayer,xs,wordLayer]
@@ -342,34 +336,33 @@ theorem frontPricing (B n c : ℕ) (hn : n ≤ 8) :
   have near := valid0x254 n B 521 419 n (by omega)
   cases n with
   | zero =>
-    rw [transfer,mul_zero,add_zero,WarmMini.Pilot22.pay]
+    rw [transfer,mul_zero,add_zero,pay]
     exact near
   | succ n =>
-    rw [transfer,WarmMini.Pilot22.pay,←tableEq]
+    rw [transfer,pay,←tableEq]
     change table (n+1) B (costs false) (shape false) one 521 254 419 (n+1) +
       WarmMini.coeff * (fee (n+1) B (advanceCost 22 true (anchor 0) n) *
         table (n+1) B (costs true) (shape true) one 521 254 179 n) = _
     rw [near,endPrice,valid1x254 (n+1) B 521 179 n (by omega)]
 
-theorem bills (n : Fin 9) : WarmMini.Pilot22.bill n.val := by
+theorem bills (n : Fin 9) : bill n.val := by
   fin_cases n
-  · exact WarmMini.Pilot22.checked0
-  · exact WarmMini.Pilot22.checked1
-  · exact WarmMini.Pilot22.checked2
-  · exact WarmMini.Pilot22.checked3
-  · exact WarmMini.Pilot22.checked4
-  · exact WarmMini.Pilot22.checked5
-  · exact WarmMini.Pilot22.checked6
-  · exact WarmMini.Pilot22.checked7
-  · exact WarmMini.Pilot22.checked8
+  · exact checked0
+  · exact checked1
+  · exact checked2
+  · exact checked3
+  · exact checked4
+  · exact checked5
+  · exact checked6
+  · exact checked7
+  · exact checked8
 
 theorem allRows (c n j : ℕ) (hn : n ≤ 8) (hj : j ≤ n) :
     initialRows 22 0 c ({0} : Mask) true n 0 j =
-      _root_.Uniform2754.Small.Packed.limb (BatchMenu.radix n) (WarmMini.Pilot22.expected n) j := by
+      _root_.Uniform2754.Small.Packed.limb (BatchMenu.radix n) (expected n) j := by
   have h := bills ⟨n,by omega⟩
-  change WarmMini.Pilot22.pay 1 n < BatchMenu.radix n ∧
-    WarmMini.Pilot22.pay (BatchMenu.radix n) n = WarmMini.Pilot22.expected n at h
+  change pay 1 n < BatchMenu.radix n ∧
+    pay (BatchMenu.radix n) n = expected n at h
   rw [frontRead _ _ _ _ _ _ _ hj (by rw [frontPricing _ _ _ hn]; exact h.1),
     pull,frontPricing _ _ _ hn,h.2,zero_mul,zero_add]
 
-#print axioms allRows

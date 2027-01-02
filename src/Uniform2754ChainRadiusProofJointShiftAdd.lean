@@ -6,9 +6,6 @@ noncomputable section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 22000
 
-
-
-
 def plusK (F G : Kernel) : Kernel := fun i j w => F i j w + G i j w
 
 theorem plusShared (u b q : ℕ) (w : Window) (i j : Bool) (n : Bool → ℕ) (F G : Kernel) :
@@ -50,6 +47,5 @@ theorem plusEarly (u q b : ℕ) (F G : Kernel) (w : Window) :
   change advanceFee _ _ _ _ _ _ (selectPaid (plusK _ _)) = _
   rw [h,plusAdvance]
   rfl
-#print axioms plusEarly
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

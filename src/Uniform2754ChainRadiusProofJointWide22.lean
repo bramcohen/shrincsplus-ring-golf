@@ -8,7 +8,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
@@ -55,7 +54,6 @@ theorem boundedRead22 {w : Window} {E L : ℕ} {freq : Code → ℕ}
     (show tierSize freq 2+tierSize freq 3≤8 by omega) a b c d
     (show a.toNat + b.toNat ≤ tierSize freq 2 by omega)
     (show c.toNat + d.toNat ≤ tierSize freq 3 by omega)
-#print axioms boundedRead22
 end Joint
 end LatePair
 end Duty

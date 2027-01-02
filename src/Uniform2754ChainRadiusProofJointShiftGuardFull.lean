@@ -9,5 +9,4 @@ def fullCheck (u b d : Nat) :=
     (min d (28-k)-e)) (min d (28-k))) 28
 
 theorem full40 : fullCheck 16 2 28 = true := by decide +kernel
-#print axioms full40
 end Alias29.PairLite

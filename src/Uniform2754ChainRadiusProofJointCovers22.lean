@@ -25,7 +25,6 @@ open Bands.Cohorts.ChainRim
 open _root_.RadiusMini.R22Grid
 set_option exponentiation.threshold 32768
 
-
 open MenuDP
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 
@@ -106,8 +105,6 @@ theorem coldMask22 {freq : Code → ℕ} {w : Window} {E L : ℕ} (ok : Possible
   rw [zero_mul]
   exact Nat.cast_nonneg _
 
-
-#print axioms coldMask22
 end Joint
 end LatePair
 end Duty

@@ -7,7 +7,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
@@ -72,7 +71,6 @@ theorem suppressed (cs : List Group) (F : ℕ → List PoolBlock → ℚ) :
     rw [ih]
     simp only [poolCounts,fullHot,remGroup,List.map_cons,List.sum_cons,h,if_false,zero_add] <;> rfl
 
-#print axioms suppressed
 end Joint
 
 end LatePair

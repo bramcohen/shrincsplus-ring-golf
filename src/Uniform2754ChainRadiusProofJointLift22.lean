@@ -8,7 +8,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
@@ -69,7 +68,6 @@ theorem liftedMix (p D a j : ℕ) (m : Fin 16) (hp : p+D ≤ 8) (ha : a ≤ 6) (
   unfold lump
   rw [pow_add]
   ring
-#print axioms liftedMix
 end Joint
 end LatePair
 end Duty

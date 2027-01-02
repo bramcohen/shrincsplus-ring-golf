@@ -8,8 +8,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -83,7 +81,6 @@ theorem hotReceipt {w : Window} {E L u b A s : ℕ} {freq : Code → ℕ}
   exact div_le_div_of_nonneg_right
     (Nat.cast_le.mpr (hotTable lim ht hk hot cold hi d m bit B (fit p hp t ht bit D hd k hk hot cold)))
     (Nat.cast_nonneg _)
-#print axioms hotReceipt
 end Joint
 end LatePair
 end Duty

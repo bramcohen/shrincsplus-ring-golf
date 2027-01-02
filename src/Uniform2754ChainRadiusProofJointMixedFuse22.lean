@@ -8,8 +8,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -70,7 +68,6 @@ theorem fusedToValid (s p D y γ w : ℕ) (hs : s ≤ 14) (hp : p+D+γ ≤ 8)
   rw [←List.sum_toFinset _ (List.nodup_finRange _),List.toFinset_finRange]
   simp only [one,←sum_mul,←finsetSum_coeff,←polynomial_limb _ _ fit,ph]
   exact check.2
-#print axioms fusedToValid
 end Long
 end Joint
 end LatePair

@@ -8,8 +8,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -71,7 +69,6 @@ theorem gridSum (W : FullGrid) (freq : Code → ℕ) (k : ℕ) (L : Bool → ℕ
   apply div_le_div_of_nonneg_right _ (by positivity)
   rw [mul_div_assoc]
   exact mul_le_mul_of_nonneg_left (ownedQuote W freq m t s) (Nat.cast_nonneg _)
-#print axioms gridSum
 end Joint
 end LatePair
 end Duty

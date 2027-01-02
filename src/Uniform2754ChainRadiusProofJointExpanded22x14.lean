@@ -9,5 +9,4 @@ def full14 : List Nat := eval% longWords 14
 theorem exact14 : ∀ i : Fin 8,
     fold22 22 (2^1440) true (slots22 14) (15+i.val) =
       full14[15+i.val]?.getD 0 := by decide +kernel
-#print axioms exact14
 end RadiusMini.Extended

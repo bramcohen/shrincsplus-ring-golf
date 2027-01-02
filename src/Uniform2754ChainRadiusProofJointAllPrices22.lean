@@ -58,5 +58,4 @@ def testRow (s p : Nat) :=
 
 theorem guard : ∀ s : Fin 15,
     ((List.range 233).map (prices s.val)).sum * 2^128 ≤ 2^512 := by decide +kernel
-#print axioms guard
 end RadiusMini.Extended

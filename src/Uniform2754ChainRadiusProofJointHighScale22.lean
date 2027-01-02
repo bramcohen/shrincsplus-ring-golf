@@ -61,6 +61,4 @@ theorem allCosts : ∀ n : Fin 23, fullLaw n.val
   | 21 => full21
   | 22 => full22
   | ⟨n+23,h⟩ => by omega
-#print axioms allCosts
-#print axioms increase
 end WarmMini.Neck22

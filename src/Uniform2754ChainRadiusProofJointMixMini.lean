@@ -12,6 +12,5 @@ theorem mixed28 :
     limb radix (pack 29 radix mixedCold) 207 = 875618556204 ∧
     limb radix (pack 28 radix (mixedHot 8)) 59 = 528 ∧
     limb radix (pack 28 radix (mixedHot 0)) 59 = 368 := by decide +kernel
-#print axioms mixed28
 end RadiusMini
 

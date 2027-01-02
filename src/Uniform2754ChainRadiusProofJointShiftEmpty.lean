@@ -6,7 +6,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 
 open PhysicalSum.ChainRim.PackedRow
@@ -14,25 +13,19 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
-
 
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
 
-
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
-
 
 theorem noRate (u : ℕ) (z : Bool) :
     lanes shelf (2^500) u 0 ∅ 0 0 0 0 z = 0 := by
@@ -61,7 +54,6 @@ theorem emptyEvent (u q : ℕ) (hq : q ≤ 28) (E : Evt) :
       Narrow.Root.noRootArrivals _ _ 0 n 0 j ∅ true (by omega) hn (by omega) (by omega)]
     simp
   exact rfl
-#print axioms emptyEvent
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

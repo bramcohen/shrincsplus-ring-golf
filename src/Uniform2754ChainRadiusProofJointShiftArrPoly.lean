@@ -31,6 +31,5 @@ theorem arrivalRead (w : Window) (u b q r : ℕ) :
   unfold capCode
   rw [←arrivalEval]
   exact readEval _ _ _ (by simp [arrivalEval,capBase])
-#print axioms arrivalRead
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.RefinedGate

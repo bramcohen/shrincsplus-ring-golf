@@ -9,8 +9,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -115,7 +113,6 @@ theorem globalPilot : directTable (2^500) 22 0 {0} 6 16 2 1 1 true 13 0 * 2^320 
       _root_.RadiusMini.High.sampleHigh * common (2^500) 22 :=
   globalAt 16 6 1 13 2 1 0 _ true (by decide) (by decide) (by decide) (by decide)
     (by decide) _root_.RadiusMini.High.high_ok
-#print axioms globalPilot
 end Long
 end Joint
 end LatePair

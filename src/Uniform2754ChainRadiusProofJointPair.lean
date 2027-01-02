@@ -96,7 +96,6 @@ theorem pairCoefficient (freq : Code → ℕ) (m t D J : ℕ)
   obtain ⟨k,hk,rfl⟩ := List.mem_map.mp hc
   exact (show ∀ k ∈ hotCodes,k.2.2.2=1 by decide) k hk
 
-#print axioms pairCoefficient
 end Joint
 
 end LatePair

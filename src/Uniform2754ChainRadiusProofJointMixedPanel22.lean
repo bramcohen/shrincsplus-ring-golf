@@ -23,8 +23,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -85,7 +83,6 @@ theorem settledProfile {w : Window} {E L : ℕ} {freq : Code → ℕ}
     ValidCell 22 16 0 false false (E+L) freq (blendedQuote mixedFees freq) :=
   weightedProfile ok eb verifiedPrices
 
-#print axioms settledProfile
 end Joint
 end LatePair
 end Duty

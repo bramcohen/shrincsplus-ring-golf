@@ -14,4 +14,3 @@ def d510 (B : Nat) : Row := row 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 
 def pay (B i n : Nat) := d510 B n (if i=1 then 391 else if i=2 then 308 else 138)
 theorem low : ∀ i : Fin 4, pay 1 i.val 0 = 0 := by decide +kernel
-#print axioms low

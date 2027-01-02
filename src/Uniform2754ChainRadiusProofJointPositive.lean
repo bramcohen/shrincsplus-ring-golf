@@ -8,7 +8,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
@@ -153,7 +152,6 @@ theorem finalPositive (ctx : Context) (h : valid ctx.blocks) (d : Fin 4) (shift 
     exact duplexPositive _ (ratesPositive _ _ _ _)
   exact le_rfl
 
-#print axioms finalPositive
 end Joint
 
 namespace Joint
@@ -232,7 +230,6 @@ theorem billPositive (c : Cell) (h : valid c.ctx.blocks) (q : ℕ)
   exact add_nonneg (scorePositive _ _ _ _ _ (onePositive _ h _ _ _ _ _ _ _ _ _))
     (scorePositive _ _ _ _ _ (onePositive _ h _ _ _ _ _ _ _ _ _))
 
-#print axioms billPositive
 end Joint
 
 end LatePair

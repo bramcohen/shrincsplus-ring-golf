@@ -10,8 +10,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -45,8 +43,6 @@ theorem mixedRatio22 (hh : Ratio22 m ratio) (unit s p D A t k : ℕ) (bit : Bool
   rw [mul_right_comm _ _ 1000000,mul_right_comm _ _ ratio,mul_right_comm _ _ 1000000,mul_right_comm _ _ ratio,mul_right_comm _ _ 1000000,mul_right_comm _ _ ratio]
   exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
     (groupRatio22 hh _ _ _ _ _ hd)))
-
-
 
 abbrev MixedGrid := ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
 
@@ -126,7 +122,6 @@ theorem weightedProfile {w : Window} {E L : ℕ} {freq : Code → ℕ}
   intro p hp t ht bit D hd k hk hot cold
   exact (oneDirect (n:=22) (d:=0) (u:=16) (m:=m) (b:=8) (s:=s) (p:=p) (t:=t) (bit:=bit) (D:=D) (k:=k) (by decide) (by decide) (eligible22 m hm) (by omega) ha hp ht hd M).trans
     (blendedRow bit hs hp ht hd hk hot cold paid)
-#print axioms weightedProfile
 end Joint
 end LatePair
 end Duty

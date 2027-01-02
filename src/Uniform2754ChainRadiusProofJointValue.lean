@@ -107,7 +107,6 @@ theorem splitCost (freq : Code → ℕ) (m t D J : ℕ) (R : ℕ → ℚ)
     <;> ring
   simp [e]
 
-#print axioms splitCost
 end Joint
 
 namespace Joint
@@ -138,7 +137,6 @@ theorem actualValue {w : Window} {E L : ℕ} {freq : Code → ℕ}
   exactValue _ _ _ _ _ _ (by have := P.count;omega)
     (P.marks (8,0,8,1) (by decide) (by decide) (by decide) (by decide)).1 hm ht
 
-#print axioms actualValue
 end Joint
 
 namespace Joint
@@ -166,7 +164,6 @@ theorem mixedPrice (R : ℕ → ℚ) :
   rw [e1,e2,e3]
   norm_num
 
-#print axioms mixedPrice
 end Joint
 
 namespace Joint
@@ -232,7 +229,6 @@ theorem rowMoment (freq : Code → ℕ) (m t D : ℕ) (R F : ℕ → ℚ) :
     ring
   simp [h]
 
-#print axioms rowMoment
 end Joint
 
 namespace Joint
@@ -277,7 +273,6 @@ theorem ticketBlend {w : Window} {E L : ℕ} {freq : Code → ℕ}
     ring
   simp [h]
 
-#print axioms ticketBlend
 end Joint
 
 end LatePair

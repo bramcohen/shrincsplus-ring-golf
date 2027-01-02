@@ -90,7 +90,6 @@ theorem shareTable {w : Window} {E L : ℕ} {freq : Code → ℕ}
   rw [numberEq P hn (p-t) t _ (by omega) (by omega) _ _ _ _ size (M v p t j),dotPrice]
   rfl
 
-#print axioms shareTable
 end Joint
 
 namespace Joint
@@ -129,7 +128,6 @@ theorem exactly {w : Window} {E L : ℕ} {freq : Code → ℕ}
     simp only [eq]
   rfl
 
-#print axioms exactly
 end Joint
 
 end LatePair

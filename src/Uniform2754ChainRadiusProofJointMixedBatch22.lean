@@ -34,10 +34,8 @@ def quoteList (s p D : Nat) :=
       let t := (z/b^(22-(s+p))%b) * (2048^(3*22)*mulDown D D)
       (t*2^320+unit-1)/unit)
 
-
 def batch := eval% quoteList 3 3 2
 theorem batch_ok : ∀ y γ : Fin 4, fusedValid 3 3 2 y.val γ.val batch[y.val*4+γ.val]! := by
   unfold fusedValid
   decide +kernel
-#print axioms batch_ok
 end RadiusMini.Mixed

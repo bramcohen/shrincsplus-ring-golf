@@ -7,8 +7,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -67,7 +65,6 @@ theorem tariffHist {w : Window} {E L u s μ R : ℕ} {freq : Code → ℕ} {F : 
   rw [shareTable ok hi u m s μ b A eb rfl (by omega) (tableDefault n d m s μ b A)]
   exact (reachableLookup (A:=A) freq (by omega) eb rfl (pay b lim A ha)).trans
     ((le_max_right _ _).trans bound)
-#print axioms tariffHist
 end Joint
 end LatePair
 end Duty

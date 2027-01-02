@@ -51,7 +51,6 @@ theorem libraryEnvelope (W : Library) (ready : W.Ready) (lo : 3 â‰¤ n) (hi : n â
     (mul_le_mul_of_nonneg_right (rank v y hy j (Nat.le_of_lt_succ (mem_range.mp hj)))
       ((abs_nonneg _).trans regularBound))
 
-#print axioms libraryEnvelope
 end Joint
 end LatePair
 end Duty

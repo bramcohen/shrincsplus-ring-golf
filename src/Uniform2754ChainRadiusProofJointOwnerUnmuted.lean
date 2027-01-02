@@ -7,8 +7,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -77,7 +75,6 @@ theorem unmutedPaid {R : ℕ} (hr : 0 < R) {B : TariffBook} (h : PositivePaid R 
 
 theorem positiveOf {R : ℕ} {B : TariffBook} (h : TariffBookPaid R B) : PositivePaid R B :=
   fun i n d inc fst lo hi m hm s μ _ => h i n d inc fst lo hi m hm s μ
-#print axioms unmutedPaid
 end Joint
 end LatePair
 end Duty

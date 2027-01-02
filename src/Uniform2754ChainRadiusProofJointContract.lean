@@ -79,7 +79,6 @@ theorem dotSum {U : Type} (I : Finset U) (N : ℕ) (L : Channel) (tab : U → Ch
   rw [sum_comm]
   exact sum_congr rfl fun _ _ => sum_comm
 
-#print axioms dotPrice
 end Joint
 
 end LatePair

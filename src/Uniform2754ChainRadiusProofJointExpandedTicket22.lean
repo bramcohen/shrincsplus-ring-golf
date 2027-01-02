@@ -9,8 +9,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -107,8 +105,6 @@ theorem componentEq (m : Fin 16) (p D j a x h r : ℕ)
     unfold i e
     ring
   rfl
-
-#print axioms componentEq
 
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 
@@ -215,7 +211,6 @@ theorem freeReverse (B b p D a : ℕ) (m : Fin 16) (hd : D ≤ 8) (ha : D+a ≤ 
       _root_.RadiusMini.Extended.jet B p D a m := by
   simp_rw [anyCount 22 b 8]
   exact paidReverse B p D a m hd ha
-#print axioms freeReverse
 end Joint.Long
 end LatePair
 end Duty

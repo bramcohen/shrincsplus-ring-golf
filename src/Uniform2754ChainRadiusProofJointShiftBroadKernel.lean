@@ -83,7 +83,5 @@ theorem broadMatrixEq :
   simp only [broadMatrix,broadQuoteEq,poly,trio,F,add_mul,sum_add_distrib]
   rfl
 
-
-#print axioms broadMatrixEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

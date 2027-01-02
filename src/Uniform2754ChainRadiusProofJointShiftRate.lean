@@ -6,7 +6,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 
 open PhysicalSum.ChainRim.PackedRow
@@ -14,10 +13,7 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
@@ -59,7 +55,6 @@ theorem singleRateBound {unit : ℕ} (hu : 0 < unit)
   exact singleUpper ready (E i (t.val+1) d) (nn _ _ _) secondaryBands 7
     (s:=⟨⟨j,0,0,0⟩,0,0,0⟩) (by simp [Sound,Counts.size,hj])
 
-#print axioms singleRateBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 

@@ -13,8 +13,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -53,7 +51,6 @@ theorem oneDirectG {f μ u s b A p t D k : ℕ} {bit : Bool}
   rw [pricedTermEqG f _ _ _ _ _ _ _ _ ok]
   simp only [pricedTermG,neutral,adjust,compressed,le_refl]
 
-
 def groupWords (μ n : ℕ) (d : Fin 4) (m : Mask) (R : ℕ) : Tariffs :=
   fun b s A p t bit D k =>
     topDiv (directTableG μ (2^500) n d m s b A p t bit D k) R (common (2^500) n)
@@ -74,7 +71,6 @@ def groupedBook (R : ℕ) : TariffBook := unmuted R (groupsPaid R)
 theorem groupedPaid {R : ℕ} (hr : 0 < R) : TariffBookPaid R (groupedBook R) :=
   unmutedPaid hr (groupPositive hr)
 
-#print axioms groupedPaid
 end Joint
 end LatePair
 end Duty

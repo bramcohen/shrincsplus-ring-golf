@@ -8,8 +8,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -62,7 +60,6 @@ theorem scope22 (s p D w : ℕ) (hs : s ≤ 14) (hp : p+D ≤ 8)
   rw [collapseCore (by omega) hp,←Equiv.sum_comp slotEquiv]
   exact (Nat.mul_le_mul_right _ (sum_le_sum fun m _ =>
     rowExpand22 s p D m hs hp (eq m) (ct.1 m))).trans aux
-#print axioms scope22
 end Long
 end Joint
 end LatePair

@@ -94,7 +94,6 @@ theorem weightedStay22 {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fi
   have a := allPanel22 h hp eb ea W fc
   rw [f,billSum22 _ _ _ _ eq] at a
   exact a
-#print axioms weightedStay22
 end Joint
 end LatePair
 end Duty

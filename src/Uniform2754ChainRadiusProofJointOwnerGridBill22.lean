@@ -7,8 +7,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -49,7 +47,6 @@ theorem gridPay22 (W : FullGrid) (paid : DegreePaid W)
   (panelByCell (i:=0) (d:=0) (incoming:=false) (first:=false) (by decide) h hp
     (fullProfile (LatePair.possible h hp 0) paid)).trans (gridEndBill _ _ _ _)
 
-#print axioms gridPay22
 end Joint
 end LatePair
 end Duty

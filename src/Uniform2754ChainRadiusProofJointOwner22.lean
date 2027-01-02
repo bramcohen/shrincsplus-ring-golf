@@ -7,8 +7,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -72,7 +70,6 @@ theorem mixedOwner22 (W : MixedGrid) (freq : Code → ℕ) (s : ℕ) :
   intro p t bit D k
   simp only [bareFee22,rawWord22]
   split <;> simp
-#print axioms mixedOwner22
 end Joint
 namespace Joint
 open _root_.RadiusMini.Bias Paired.Duty
@@ -112,7 +109,6 @@ theorem mixedBound22 {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 
   push_cast
   apply le_of_eq
   ring
-#print axioms mixedBound22
 end Joint
 end LatePair
 end Duty

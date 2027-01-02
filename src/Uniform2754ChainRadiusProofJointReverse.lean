@@ -71,7 +71,6 @@ theorem packedCold (N : ℕ) (w : ℕ → ℕ) (freq : Code → ℕ) (R : ℕ)
     exact lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_left fit h) safe
   rw [packedDot N w _ R ok,polyCold,jointEval]
 
-#print axioms packedCold
 end Joint
 
 namespace Joint
@@ -117,7 +116,6 @@ theorem coldLinear (b A : ℕ) (h q : List Group) (Y : ℕ → ℕ → Channel)
     exact mem_range.mpr (by omega)
   simp [mul_ite,ite_mul,m]
 
-#print axioms coldLinear
 end Joint
 
 namespace Joint
@@ -138,7 +136,6 @@ theorem transfer (b A : ℕ) (freq : Code → ℕ) (n : mass freq (fun _ => 1) �
   rw [mul_assoc,Nat.cast_mul,mul_comm (w i:ℚ)]
   exact mul_le_mul_of_nonneg_left (pay i hi) (by positivity)
 
-#print axioms transfer
 end Joint
 
 end LatePair

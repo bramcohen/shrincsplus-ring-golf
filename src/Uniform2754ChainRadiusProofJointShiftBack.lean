@@ -11,12 +11,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 
@@ -166,8 +161,6 @@ theorem finalOk4 (q h : ℕ) (v : Mask) (big : Bool) :
     simp only [if_neg z]
     exact base
 
-#print axioms finalOk4
-#print axioms lastEq4
 end Shift
 end MenuDP
 end

@@ -10,7 +10,6 @@ open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
 set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -93,7 +92,6 @@ theorem unitBias22 (k e : ℕ) (v : Bool) (h : populationSize k (amounts k e) = 
   rw [packBias22,_root_.Alias29.Radix.recover _ _ _ _ (Paired.indexBound _ _ _ _ _) bound 8 hi]
   simp only [markedPrice22,Paired.recoverWhole _ _ _ _ _ _ _ _ hi,_root_.Alias29.Radix.atDegree,scalePack22,sum_mul]
   rw [sum_comm]
-#print axioms unitBias22
 end Joint
 end LatePair
 end Duty

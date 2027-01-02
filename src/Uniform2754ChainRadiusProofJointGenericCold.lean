@@ -8,8 +8,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -61,7 +59,6 @@ theorem entryAt (b : ℕ) (Y : ℕ → ℕ → Channel) (i : ℕ) :
   refine sum_eq_zero fun p hp => sum_eq_zero fun D hD => ?_
   rw [mem_range] at hp hD
   exact if_neg (by omega)
-
 
 def packedLane (n b s p D : ℕ) (d : Fin 4) (l : Mask) (m : Fin 16) (x : ℕ) :=
   basisPack (n-s-b) D (b-p-D)
@@ -125,7 +122,6 @@ theorem certifiedCold {w : Window} {E L b s : ℕ} {freq : Code → ℕ} {l : Ma
   have hc := cert p hp D hd
   exact (Nat.mul_le_mul_right _ (sum_le_sum fun m _ =>
     rowUpper lim add hi d l m B (hc.1 m))).trans hc.2
-#print axioms certifiedCold
 end Joint
 end LatePair
 end Duty

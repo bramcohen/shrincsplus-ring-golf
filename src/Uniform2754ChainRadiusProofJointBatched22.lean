@@ -31,5 +31,4 @@ def invoice (p D : Nat) :=
     (2^500*(2^42)^44*den*2048^88)
 
 theorem hardest : invoice 0 8 := by unfold invoice; decide +kernel
-#print axioms hardest
 end RadiusMini.Trial

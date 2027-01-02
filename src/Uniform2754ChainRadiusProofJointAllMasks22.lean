@@ -9,8 +9,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -84,7 +82,6 @@ theorem profileAllMasks22 {w : Window} {E L : ℕ} {freq : Code → ℕ}
   coldMask22 ok eb ea (covered22 m) hl (tableDefault 22 0 m 8 0 8 0)
     compressedRank22 Narrow.Carry.pilotRank (fromPayments payments22)
 
-#print axioms profileAllMasks22
 end Joint
 end LatePair
 end Duty

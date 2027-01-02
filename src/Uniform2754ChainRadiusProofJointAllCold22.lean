@@ -76,8 +76,6 @@ theorem coldWide22 {freq : Code → ℕ} {w : Window} {E L : ℕ} (ok : Possible
   rw [zero_mul]
   exact Nat.cast_nonneg _
 
-
-#print axioms coldWide22
 end Joint
 end LatePair
 end Duty

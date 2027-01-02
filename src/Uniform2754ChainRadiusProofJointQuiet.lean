@@ -67,7 +67,6 @@ theorem quietJoint (freq : Code → ℕ) (m t D J : ℕ) :
     omega
   simp only [eq,restoreResidual ok,pointRestore _ _ _ _ _ L ok.2.2]
 
-#print axioms quietJoint
 end Joint
 
 namespace Joint
@@ -93,7 +92,6 @@ theorem quietCoefficient (freq : Code → ℕ) (m t D J : ℕ)
     exact (show ∀ k ∈ coldCodes,k.2.2.2=0 by decide) k hk
   simp [quietGroups]
 
-#print axioms quietCoefficient
 end Joint
 
 end LatePair

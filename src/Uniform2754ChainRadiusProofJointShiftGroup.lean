@@ -11,8 +11,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -32,7 +30,6 @@ open MenuDP.Shift
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 36000
 set_option exponentiation.threshold 1200000
-
 
 def groupInitial (f n : ℕ) (d : Fin 4) (count : ℕ) (m : Mask)
     (big : Bool) (l s j : ℕ) : ℕ :=
@@ -65,7 +62,6 @@ theorem groupFront (f μ q : ℕ) (d : Fin 4) (count : ℕ) (m : Mask) (b : Regi
   rw [Nat.add_sub_of_le lo] at cmp
   exact cmp
 
-#print axioms groupFront
 end Joint
 end LatePair
 end Duty

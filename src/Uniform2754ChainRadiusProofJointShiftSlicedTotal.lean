@@ -7,7 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 
 open PhysicalSum.ChainRim.PackedRow
@@ -15,43 +14,30 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
-
-
-
-
 
 def slicedDeck (C R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (b : Fin 11) (s : Marked) :=
   if b.val=7 then WideFinal.invoice C R i q d false true (Paired.Duty.start s) else
     slicedPass C (Event.width i) b.val q (Paired.Duty.start s) false false
       (slicedRoll C (Event.width i) q (fun h _ w => WideFinal.invoice C R i q d h false w)
         (7-(b.val+1)))
-
 
 theorem slicedDeckEq (C R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (b : Fin 11) (s : Marked)
     (hc : C ≤ 8) (hq : q ≤ 28) (hb : b.val ≤ 7) :
@@ -73,7 +59,6 @@ def slicedEvent (C : ℕ) (D : Books) (R : ℕ) (i : Fin 3) (q e t : ℕ) (d : F
       slicedDeck C R i q d b s
     (z:ℚ)/((2^192 * deckUnit R i q b:ℕ):ℚ)
 
-
 theorem slicedEventEq (C : ℕ) (D : Books) (R : ℕ) (i : Fin 3) (q e t : ℕ) (d : Fin 4)
     (p : ℕ) (hc : C ≤ 8) (hq : q ≤ 28) :
     slicedEvent C D R i q e t d p = hybridEvent C D R i q e t d p := by
@@ -87,7 +72,6 @@ def slicedStage (C : ℕ) (D : Books) (H : Thresholds) (t : Fin 28) (p : ℕ) :=
   if t.val+1 ≤ 2 then (0:ℚ) else
   (∑ i : Fin 3, Load.commonPrice i t * (∑ d, Load.unitCap i *
     slicedEvent C D gridUnit i (t.val+1) (H i t).1 (H i t).2 d p)) * 10^6
-
 
 theorem slicedStageEq (C : ℕ) (D : Books) (H : Thresholds) (t : Fin 28) (p : ℕ) (hc : C ≤ 8) :
     slicedStage C D H t p = hybridStage C D H t p := by
@@ -104,7 +88,6 @@ theorem slicedBudget (C : ℕ) (hc : C ≤ 8) (now : Current) {D : Books} (ok : 
   refine le_trans (sum_le_sum fun p _ => ?_) (verified t)
   rw [slicedStageEq _ _ _ _ _ hc]
   exact hybridStageBound C D H t p
-#print axioms slicedBudget
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

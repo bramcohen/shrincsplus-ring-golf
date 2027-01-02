@@ -65,7 +65,6 @@ theorem backPrice (q h : ℕ) (m : Mask) (big : Bool) (n s j : ℕ)
   rw [←backIdentity] at fit ⊢
   exact backRead q h m big n s j hs hj fit
 
-#print axioms backPrice
 end Joint
 namespace Joint
 open Bands.Cohorts.ChainRim
@@ -84,7 +83,6 @@ theorem ceiling22 {w : Window} {E L : ℕ} (ok : Possible 22 0 w E L freq22)
   grid22 ok hl (tableDefault 22 0 {0} 8 0 8 0)
     compressedRank22 Narrow.Carry.pilotRank pay
 
-#print axioms ceiling22
 end Joint
 namespace Joint
 open _root_.RadiusMini.Card
@@ -154,7 +152,6 @@ theorem foldProof (L R : ℕ) (big : Bool) (l : List (Fin 4)) (n : ℕ) (hn : n 
     exact sum_congr rfl fun j hj => congrArg₂ (·*·)
       (cardProof L R j big true i (by rw [mem_range] at hj; omega)) (ih (n-j) (by omega))
 
-#print axioms foldProof
 end Joint
 namespace Joint
 open MenuDP MenuDP.BatchMenu MenuDP.BatchMenu.Join
@@ -319,7 +316,6 @@ theorem ordinaryPrice22 {m : Fin 16} (s4 : m ≠ 4) (s8 : m ≠ 8)
   exact (BatchMenu.read (backOk 14 22 h (Bands.Cohorts.ChainRim.masked m) big) _ n a j hn ha hj
     (by rw [ordinaryBack22 s4 s8 _ _ _ _ hn];exact small)).symm
 
-#print axioms ordinaryPrice22
 end Joint
 namespace Joint
 open MenuDP MenuDP.BatchMenu MenuDP.BatchMenu.Scalar.Direct.Variable
@@ -398,7 +394,6 @@ theorem back22Eq (m : Fin 16) (big : Bool) (p e a j u : ℕ) (hp : p ≤ 6)
   rename_i s8
   exact ordinaryPrice22 s4 s8 _ _ _ _ big hen (ha.trans hen) (hj.trans hen)
 
-#print axioms back22Eq
 end Joint
 namespace Joint
 open Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
@@ -459,7 +454,6 @@ theorem digitEq22 (m : Fin 16) (p D u a j : ℕ) (hu : u ≤ 8+p) (h : p+D ≤ 8
   rw [ex,scale]
   rfl
 
-#print axioms digitEq22
 end Joint
 namespace Joint
 open MenuDP
@@ -490,7 +484,6 @@ theorem workEq22 (m : Fin 16) (p D j a : ℕ) (hp : p ≤ 6) (hD : D ≤ 8) (ha 
     rw [back22Eq m B.high p (D-x+a+r) a (j-(h-r)) 0 hp (by omega) short (by omega) (by omega)]
   rfl
 
-#print axioms workEq22
 end Joint
 end LatePair
 end Duty

@@ -38,8 +38,6 @@ theorem modeWide (s : ℕ) (hs : s < populationSize k n+1) :
   · exact portionWide u b k n _ _ _ s hs
   exact le_rfl
 
-
-#print axioms modeWide
 theorem fullPoly (m : Mask) (v : Bool) (R : ℕ) :
     poly (populationSize k n+1) R (fullCoeff u b k n m v) = freeCode u b k n m v R := by
   simpa only [poly,coefficient,evalAt,if_true] using polyCoeff u b k n m v ∅ true R
@@ -66,6 +64,5 @@ theorem upperPoly (R : ℕ) :
   · exact (portionPoly _ _ _ _ _ _ (fullThin u b k n (needMask i d))).trans
       (by rw [fullPoly,fullPoly])
   simp
-#print axioms upperPoly
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

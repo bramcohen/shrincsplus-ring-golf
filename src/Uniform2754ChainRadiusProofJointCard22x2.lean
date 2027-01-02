@@ -37,4 +37,3 @@ def dx508 (L B : Nat) (big regular : Bool) : Row := row 0xaaaaaaaaaaaaaaaaaaaaaa
 def pay (L B : Nat) (big regular : Bool) (n : Nat) := dx508 L B big regular n 314
 theorem bounded : ∀ big regular : Bool, ∀ n : Fin 15,
     pay 14 1 big regular n.val < 2^928 := by decide +kernel
-#print axioms bounded

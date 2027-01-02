@@ -61,7 +61,6 @@ theorem liftPossible {w : Window} {E L : ℕ} {freq : Code → ℕ}
   rw [decode] at cmp
   exact cmp
 
-#print axioms liftPossible
 end Joint
 
 namespace Joint
@@ -91,7 +90,6 @@ theorem coldCeiling (b A : ℕ) (freq target : Code → ℕ) (n : mass freq (fun
   exact (mul_le_mul_of_nonneg_left (pay i hi) (by positivity)).trans
     (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (growsCoeff mono i)) (by positivity))
 
-#print axioms coldCeiling
 end Joint
 
 namespace Joint
@@ -114,7 +112,6 @@ theorem upperBound {w : Window} {E L : ℕ} {freq : Code → ℕ}
   · exact (congrArg hotGroups decode).symm.trans (by rfl)
   exact (congrArg quietGroups decode).symm.trans (by rfl)
 
-#print axioms upperBound
 end Joint
 
 end LatePair

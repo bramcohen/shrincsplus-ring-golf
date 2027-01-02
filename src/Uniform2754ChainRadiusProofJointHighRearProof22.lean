@@ -8,8 +8,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -132,7 +130,6 @@ theorem extraRear (m : Fin 16) (p e a j : ℕ) (he : e ≤ 12) (ha : a ≤ e) (h
   dsimp only at eq
   rw [eq]
   rfl
-#print axioms extraRear
 end Long
 end Joint
 end LatePair

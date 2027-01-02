@@ -75,7 +75,6 @@ theorem oneBand (n u : ℕ) (d : Fin 4) (l v : Mask) (freq : Code → ℕ)
   unfold fold content
   rw [Nat.sub_add_cancel ht]
 
-
 theorem stockAge {freq : Code → ℕ} {cs : List Code} {x : Summary8}
     (h : Reached freq cs x) (sub : ∀ c ∈ cs,c ∈ ten) :
     x.1 .age ≤ stock freq cs .age ∧
@@ -162,7 +161,6 @@ theorem histBlendEq (n u : ℕ) (d : Fin 4) (l : Mask) (freq : Code → ℕ)
   exact sum_congr rfl fun j _ => (oneBand n u d l v freq s μ p t j
     (Nat.le_of_lt_succ (mem_range.mp (mem_filter.mp ht).1))).symm
 
-#print axioms histBlendEq
 end Joint
 
 namespace Joint
@@ -189,7 +187,6 @@ theorem allBands {w : Window} {E L : ℕ} {freq : Code → ℕ}
   have b := mem_range.mp (mem_filter.mp ht).1
   exact numberEq P hn _ _ _ (by omega) (by omega) _ _ _ _ (sizeShell _ _ _ _ _ _ _ _ lim) (cert v p t j)
 
-#print axioms allBands
 end Joint
 
 end LatePair

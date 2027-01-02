@@ -94,8 +94,6 @@ theorem numericBill {u s b A : ℕ} (ok : Possible n d w E L freq) (lo : 3 ≤ n
   exact (mul_le_mul_of_nonneg_right
     (numericUpper hu lo hi hl u s b A lim ha freq (by omega) _ j) (Nat.cast_nonneg _)).trans (pay j hj)
 
-#print axioms panelByCell
-#print axioms numericBill
 end Joint
 end LatePair
 end Duty

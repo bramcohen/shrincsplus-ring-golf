@@ -89,7 +89,6 @@ theorem exactScaled22 (k : ℕ) (n : Bool → ℕ) (h : populationSize k n = 14)
   unfold scaledFactor22 markedPrice22
   simp only [scaledCharge22,if_pos lo,d,Nat.cast_sum,Nat.cast_mul,←sum_div,sum_add_distrib]
   ring
-#print axioms exactScaled22
 end Joint
 end LatePair
 end Duty

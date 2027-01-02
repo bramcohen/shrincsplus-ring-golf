@@ -10,15 +10,8 @@ open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open Wide.History2754.Draws Signed
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
-
 
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
@@ -63,8 +56,6 @@ theorem everyRow (c n j : ℕ) (hn : n ≤ 22) (hj : j ≤ n) :
   rw [frontRead _ _ _ _ _ _ _ hj (by rw [allFrontPricing _ _ _ hn]; exact h.1),
     pull,allFrontPricing _ _ _ hn,h.2,zero_mul,zero_add]
 
-#print axioms everyRow
-
 end Pilot22Small
 
 namespace Pilot22Big
@@ -104,8 +95,6 @@ theorem everyRow (c n j : ℕ) (hn : n ≤ 22) (hj : j ≤ n) :
     WarmMini.Pilot22.pay (BatchMenu.radix n) n = _root_.RadiusMini.Propose.firstValue n at h
   rw [frontRead _ _ _ _ _ _ _ hj (by rw [allFrontPricing _ _ _ hn]; exact h.1),
     pull,allFrontPricing _ _ _ hn,h.2,zero_mul,zero_add]
-
-#print axioms everyRow
 
 end Pilot22Big
 

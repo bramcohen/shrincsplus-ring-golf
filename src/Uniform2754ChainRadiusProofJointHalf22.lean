@@ -9,7 +9,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
@@ -66,7 +65,6 @@ theorem halfReverse (B p D a : ℕ) (m : Fin 16) :
   rw [eq,pow_add]
   unfold f e
   ring
-#print axioms halfReverse
 end Joint
 end LatePair
 end Duty

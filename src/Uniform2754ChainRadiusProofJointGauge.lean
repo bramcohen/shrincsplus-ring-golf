@@ -110,7 +110,6 @@ theorem coverQuote {freq : Code → ℕ} (P : Possible n d w E L freq) (hn : n �
       (a.pay l s μ small) (coverFit P hn decode)
   exact le_rfl
 
-#print axioms coverQuote
 end Joint
 
 namespace Joint
@@ -133,7 +132,6 @@ theorem boundedPanel {incoming first : Bool} {w : Window} {p : Paired.Pick (Fin 
   intro x l z y eq low
   exact (hp' x z y eq low).trans (le _ _)
 
-#print axioms boundedPanel
 end Joint
 
 end LatePair

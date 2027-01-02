@@ -9,5 +9,4 @@ def full9 : List Nat := eval% longWords 9
 theorem exact9 : ∀ i : Fin 8,
     fold22 22 (2^1440) true (slots22 9) (15+i.val) =
       full9[15+i.val]?.getD 0 := by decide +kernel
-#print axioms exact9
 end RadiusMini.Extended

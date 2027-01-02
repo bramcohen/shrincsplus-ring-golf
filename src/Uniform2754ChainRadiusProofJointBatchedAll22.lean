@@ -28,5 +28,4 @@ theorem batchAll : ∀ p ≤ 6, ∀ D, 2 ≤ D → D ≤ 8-p → invoice p D := 
   dsimp only at a
   rw [Nat.sub_add_cancel lo] at a
   exact a
-#print axioms batchAll
 end RadiusMini.Trial

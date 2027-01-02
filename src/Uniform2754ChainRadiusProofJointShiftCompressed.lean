@@ -7,7 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 
 open PhysicalSum.ChainRim.PackedRow
@@ -15,37 +14,24 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
-
-
-
-
-
 
 def compressedEvent (D : Books) (R : ℕ) (i : Fin 3) (q e t : ℕ) (d : Fin 4) (p : ℕ) :=
   if p=0 ∨ p=7 then slicedEvent 5 D R i q e t d p else
@@ -83,7 +69,6 @@ theorem compressedStageBound (D : Books) (H : Thresholds) (t : Fin 28) (p : ℕ)
   exact sum_le_sum fun d _ => mul_le_mul_of_nonneg_left
     (compressedEventBound D _ i _ _ _ d p (by omega)) (Load.capPos i)
 
-
 theorem compressedBudget (now : Current) {D : Books} (ok : Correct D)
     {P : GridInvoice.WidthPolicy} {Y : GridInvoice.Values} (good : GridInvoice.Accepted D P Y)
     (H : Thresholds) (all : ∀ t, Check D H t) (δ : Fin 28 → ℚ)
@@ -96,7 +81,6 @@ theorem compressedBudget (now : Current) {D : Books} (ok : Correct D)
   rw [sum_add_distrib,fiveSum]
   exact (add_le_add le_rfl net).trans (by norm_num [target])
 
-#print axioms compressedBudget
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

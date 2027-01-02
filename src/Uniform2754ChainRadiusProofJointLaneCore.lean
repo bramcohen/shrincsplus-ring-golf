@@ -103,7 +103,6 @@ theorem collapseCore {n b s p D : ℕ} (hs : s+b ≤ n) (hp : p+D ≤ b)
   rw [digitCore hs hp (by omega) (by omega)]
   simp only [directRank,if_true,if_pos (show u ≤ s+p by omega),Nat.sub_zero]
   ring
-#print axioms collapseCore
 end Joint
 end LatePair
 end Duty

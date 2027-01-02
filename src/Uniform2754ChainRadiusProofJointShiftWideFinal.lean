@@ -14,11 +14,7 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
@@ -65,7 +61,6 @@ theorem covers (C R u k : ℕ) (L : Bool → ℕ) (n : ℕ) (d : Fin 4) (inc fst
   dsimp only
   exact sum_le_sum fun s hs => monotone _ _ _ _ _ fun p t a D j =>
     sum_le_sum fun m _ => Nat.mul_le_mul_right _ (weightBound C u k L _ _ _ _ _ _ (mem_range.mp hs))
-#print axioms covers
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

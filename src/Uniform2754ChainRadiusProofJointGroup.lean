@@ -105,7 +105,6 @@ theorem jointRead (b R : ℕ) (cs : List Group) (k : ℕ)
   simp only [fact]
   rw [jointMoments,one_mul]
 
-#print axioms jointRead
 end Joint
 
 end LatePair

@@ -11,7 +11,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
@@ -72,7 +71,6 @@ theorem packedPayment (p : ℕ) (hp : p ≤ 6) (D : ℕ) (hl : 2 ≤ D) (hd : D 
   have eq : rowC p D = batched p D := funext fun m => batchedEq _ _ _ hp hd (h m)
   rw [reduced p D (by omega),eqC,okC,totalC,eq]
   exact v
-#print axioms packedPayment
 end Joint
 end LatePair
 end Duty

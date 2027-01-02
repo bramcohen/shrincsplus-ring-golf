@@ -28,13 +28,10 @@ def rapidQuotes (s p D : Nat) :=
       let t := (z/b^(22-(s+p))%b) * (2048^(3*22)*mulDown D D)
       (t*2^320+unit-1)/unit)
 
-
-
 def speedSample := eval% rapidQuotes 14 6 2
 theorem speedCheck : ∀ y : Fin 7, fusedValid 14 6 2 y.val 0 speedSample[y.val]! := by
   unfold fusedValid
   decide +kernel
-#print axioms speedCheck
 
 def rapidPanelData (s : Nat) : List (List (List Nat)) :=
   (List.range 7).map fun p =>
@@ -83,5 +80,4 @@ theorem panel_ok_of_check (s : Nat) (tab : List (List (List Nat)))
   have h4 := List.all_eq_true.mp h3 γ hg1
   exact fusedValid_of_bool h4
 
-#print axioms panel_ok_of_check
 end RadiusMini.Mixed

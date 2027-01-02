@@ -7,8 +7,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -69,7 +67,6 @@ theorem fromPayments (paid : ∀ p ≤ 6, ∀ D, 2 ≤ D → D ≤ 8-p → _root
   rw [totalEq22 p D hp hd]
   exact paid p hp D hlo hd
 
-#print axioms fromPayments
 end Joint
 end LatePair
 end Duty

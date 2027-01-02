@@ -47,7 +47,6 @@ theorem allowFlag {n : ℕ} {d : Fin 4} {w : Window} {E L : ℕ} {freq : Code �
   · exact (P.marks (1,0,4,0) (by decide) (by decide) (by decide) (by decide)).2
   · exact (P.marks (1,0,8,0) (by decide) (by decide) (by decide) (by decide)).2
 
-
 def billFlag (n : ℕ) (d : Fin 4) (w : Window) (E L : ℕ) (f : Flags) :=
   legalFlag n w E L f ∧ (f 4).toNat + (f 5).toNat ≤ (if d.val ≤ 1 then w.z else 0)
 
@@ -111,6 +110,5 @@ theorem familyRetain (paid : TariffBookPaid R B) {unit : ℕ} (hu : 0 < unit) :
     (∑ i : Fin 26,retainedAt i) ≤
       directPrice unit (fun _ q d => directWord q d) + dutyPrice (familyDeck R B) + 123/1000 :=
   exactPrice hu (familyChecked R B paid)
-#print axioms familyRetain
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

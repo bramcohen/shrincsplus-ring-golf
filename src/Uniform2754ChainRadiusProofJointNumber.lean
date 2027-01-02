@@ -72,8 +72,6 @@ theorem numberEq {w : Window} {E L : ℕ} {freq : Code → ℕ}
   rw [foldBill freq m t W c n d l v s lim _ _ cert.lead cert.tail]
   simp only [slide,key,billNumber]
 
-
-#print axioms numberEq
 end Joint
 
 end LatePair

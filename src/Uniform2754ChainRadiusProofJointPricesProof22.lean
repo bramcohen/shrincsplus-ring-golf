@@ -10,8 +10,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -54,7 +52,6 @@ theorem forecastAt22 (s : ℕ) (hs : s ≤ 14)
   dsimp only at h
   rw [Nat.sub_add_cancel lo] at h
   exact scope22 s p D _ hs (by omega) (allViaBasis s p D hs (by omega)) h
-#print axioms forecastAt22
 end Long
 end Joint
 end LatePair

@@ -7,7 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 
 open PhysicalSum.ChainRim.PackedRow
@@ -15,34 +14,24 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
-
-
 
 def broadBill (u b q : ℕ) (w : Window) (i j : Bool) (M : ℕ → ℕ) (n s : ℕ) (h : Bool) (t : Fin 4) :=
   ∑ e ∈ range (n+1), M (lane q n e) * upperWord u b w.k (fun a => if a then n-e else e) i j h t s
@@ -53,7 +42,6 @@ def hybridCost (C : ℕ) (u b q : ℕ) (w : Window) (i j : Bool) (M : ℕ → �
      ∑ s ∈ range (w.k+n+1), ∑ h : Bool, ∑ t : Fin 4, (if n ≤ C then bill u b q w i j M n s h t else broadBill u b q w i j M n s h t) *
        F h true (Paired.Duty.fullStep w q (w.k+n) s (if s=w.k+n then 0 else t.val))
   else 0
-
 
 theorem broadEnough (u b q : ℕ) (w : Window) (i j : Bool) (M : ℕ → ℕ) (n s : ℕ)
     (h : Bool) (t : Fin 4) (hs : s ≤ w.k+n) :
@@ -85,7 +73,6 @@ theorem hybridRates (C : ℕ) (R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (b : F
   rw [foldedRates R i q d b hb]
   exact sum_le_sum fun _ _ => sum_le_sum fun _ _ =>
     hybridEnough _ _ _ _ _ _ _ _ _ _ _ (fun _ _ => le_rfl)
-#print axioms hybridRates
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

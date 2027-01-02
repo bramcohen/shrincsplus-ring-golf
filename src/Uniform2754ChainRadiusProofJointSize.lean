@@ -69,8 +69,6 @@ theorem hotSize (freq : Code → ℕ) (n : mass freq (fun _ => 1) ≤ 28) :
   obtain ⟨z,hz,rfl⟩ := List.mem_map.mp hc
   exact (show ∀ z ∈ hotCodes,z.1+z.2.2.1 ≤ 16 by decide) z hz
 
-#print axioms coldSize
-#print axioms hotSize
 end Joint
 
 end LatePair

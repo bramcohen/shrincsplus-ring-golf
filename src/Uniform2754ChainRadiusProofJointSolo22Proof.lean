@@ -8,8 +8,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -60,7 +58,6 @@ theorem single2 (B n t : ℕ) (hn : n ≤ 22) :
     (floorDue 22 (Ordinary2754.cap 22) 2 (clipped t)) n B = _
   simp only [h,k,eq,←tableEq]
   exact Card22x2.valid508 22 B big false 521 _ n (by omega)
-#print axioms single2
 
 theorem floor3 : ∀ i : Fin 12, floorDue 22 (Ordinary2754.cap 22) 3 (clipped i.val) =
     _root_.RadiusMini.Extended.order 3 (clipped i.val) := by decide +kernel
@@ -88,7 +85,6 @@ theorem single3 (B n t : ℕ) (hn : n ≤ 22) :
     (floorDue 22 (Ordinary2754.cap 22) 3 (clipped t)) n B = _
   simp only [h,k,eq,←tableEq]
   exact Card22x3.valid508 22 B big false 521 _ n (by omega)
-#print axioms single3
 end Long
 end Joint
 end LatePair

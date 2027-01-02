@@ -70,7 +70,6 @@ theorem mixedRetain {V : Menus} (ok : Accepted V) {unit : ℕ} (hu : 0 < unit) :
       directPrice unit (fun _ q d => directWord q d) + dutyPrice (mixedDeck V) + 123/1000 :=
   exactPrice hu (mixedDue ok)
 
-#print axioms mixedRetain
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 

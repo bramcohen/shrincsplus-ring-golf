@@ -7,8 +7,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -97,7 +95,6 @@ theorem bookOK {R : ℕ} {B : TariffBook} (paid : TariffBookPaid R B) {w : Windo
   have one : histTotal n (Event.width i) d m freq s μ ≤ X μ :=
     (tariffHist ok hi lim pay).trans (liftTariff ok ed hi _ _ _)
   exact one.trans (selectPaid n b (E+L) f s μ X (by rw [eb]; exact hμ))
-#print axioms bookOK
 end Joint
 end LatePair
 end Duty

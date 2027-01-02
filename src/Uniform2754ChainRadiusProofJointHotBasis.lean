@@ -48,14 +48,12 @@ theorem hotBasisCoeff (R D δ γ : ℕ) (g : ℕ → ℕ → ℕ) (f : ℕ → �
   rw [mem_range] at ha
   rw [coeff_C_mul,show R+D+δ+γ=D+a+δ+(γ+(R-a)) by omega,pairCoeff]
 
-
 theorem hotBasisMono {f g : ℕ → ℕ} (h : ∀ j, f j ≤ g j) (R D δ γ : ℕ) (A : ℕ → ℕ → ℕ) :
     (hotBasisPoly R D δ γ A f).coeff (R+D+δ+γ) ≤ (hotBasisPoly R D δ γ A g).coeff (R+D+δ+γ) := by
   rw [hotBasisCoeff,hotBasisCoeff]
   exact sum_le_sum fun a _ => Nat.mul_le_mul_left _ (sum_le_sum fun j _ =>
     Nat.mul_le_mul_left _ (liftMono (liftMono h 1 δ) 8 (γ+(R-a)) j))
 
-#print axioms hotBasisMono
 end Joint
 end LatePair
 end Duty

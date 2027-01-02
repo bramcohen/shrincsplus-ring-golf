@@ -52,7 +52,6 @@ theorem highNormal : ∀ m : Fin 16,m ≠ 4 → m ≠ 8 → ∀ i : Fin 13,
   | 15, _, _ => high15
   | ⟨i+16,h⟩, _, _ => by omega
 
-
 def highSingle (slot t B n : Nat) :=
   if slot=2 then Card22x2.dx508 22 B true false n (order slot t)
   else Card22x3.dx508 22 B true false n (order slot t)
@@ -148,7 +147,4 @@ def additional (m : Fin 16) (live e a j : Nat) :=
   if m=4 then limb (2^1440) ((highSide2 (branch live))[e]?.getD 0) (a*23+j)
   else if m=8 then limb (2^1440) ((highSide3 (branch live))[e]?.getD 0) (a*23+j)
   else limb (2^1440) ((normal m)[e]?.getD 0) (a*23+j)
-#print axioms highNormal
-#print axioms highOK2
-#print axioms highOK3
 end RadiusMini.Extended

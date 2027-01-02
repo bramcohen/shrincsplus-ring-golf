@@ -8,8 +8,6 @@ open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open Pool Pool.BatchData Assignment Bands Bands.Cohorts
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 14000
 
 open Bands.Cohorts.Early
 variable {n : ℕ} {g : Fin n → Status} {i : Fin 3} {m : Mask} {d : Fin 4}
@@ -62,7 +60,6 @@ theorem chooseEq {n r : ℕ} :
   rw [downEq,downEq,Nat.descFactorial_self,Nat.descFactorial_eq_factorial_mul_choose,
     Nat.mul_div_cancel_left _ (Nat.factorial_pos _)]
 
-#print axioms samePrice
 end Joint
 namespace Joint
 open Bands.Cohorts.ChainRim.Adjusted.Tight MenuDP
@@ -139,7 +136,6 @@ theorem componentEq (m : Fin 16) (p D j a x h r : ℕ)
     ring
   rfl
 
-#print axioms componentEq
 end Joint
 namespace Joint
 open Bands.Cohorts.ChainRim.Adjusted.Tight
@@ -175,7 +171,6 @@ theorem ticketEq (m : Fin 16) (p D j a : ℕ) (hD : D ≤ 8) (ha : a ≤ 6) :
   exact sum_congr rfl fun r hr => componentEq m p D j a x h r hD ha
     (by omega) (by omega) (by rw [mem_range] at hr;omega)
 
-#print axioms ticketEq
 end Joint
 end LatePair
 end Duty
