@@ -1417,6 +1417,24 @@ private theorem not_good_rootFromRaw_none (j : Fin 4) :
   rw [h0] at this
   exact Nat.not_le_of_gt (offers_pos j) this
 
+/-- A good root slot order has two successfully evaluated child lists. -/
+theorem rootSlot_good_children (ω : Fin M.T → Ans)
+    (hg : (M.rootSlot ω).Good i) :
+    ∃ xs ys, M.left.evalSlot (ω ∘ M.eL) = some xs ∧
+      M.right.evalSlot (ω ∘ M.eR) = some ys := by
+  cases hL : M.left.evalSlot (ω ∘ M.eL) with
+  | none =>
+      unfold rootSlot at hg
+      rw [M.rawSlot_none_left ω hL] at hg
+      exact (not_good_rootFromRaw_none i hg).elim
+  | some xs =>
+      cases hR : M.right.evalSlot (ω ∘ M.eR) with
+      | none =>
+          unfold rootSlot at hg
+          rw [M.rawSlot_none_right ω xs hL hR] at hg
+          exact (not_good_rootFromRaw_none i hg).elim
+      | some ys => exact ⟨xs, ys, hL, hR⟩
+
 /-- Unconditional `Nodup` of `left`, `right`, and `order i` for every `z : Q → Ans`. -/
 theorem rootOf_nodup [DecidableEq Q] (z : Q → Ans) :
     (M.rootOf z).left.Nodup ∧ (M.rootOf z).right.Nodup ∧ ((M.rootOf z).order i).Nodup := by
