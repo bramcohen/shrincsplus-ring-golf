@@ -4,7 +4,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-REV = "eb8b95cb9b27c8337769f75137d5f91ccaf60e2b"
+REV = "7194d61736263f7b28ff636b4e51ccca7ccef989"
 
 
 def read(path):
@@ -16,9 +16,11 @@ exports = {
     "ReachedGrants": ["seeded_shared_fresh_grants"],
     "DeepDeskWords": ["seeded_ring_options_of_other"],
     "RingFamily": ["ring_other_of_cells"],
-    "RingAgreement": ["seeded_shared_ring_options", "seeded_shared_common_desk"],
+    "RingAgreement": ["seeded_shared_ring_options", "seeded_shared_header_options",
+                      "seeded_shared_common_desk"],
     "CommonSeven": ["installed_seven_grid"],
-    "WeightedRowSeven": ["shared_seven_capacity", "shared_seven_competitor"],
+    "WeightedRowSeven": ["shared_seven_capacity", "shared_seven_competitor",
+                         "shared_seven_population_iff"],
     "LiveTagProjection": ["installed_live_projection"],
     "LiveSevenBids": ["live_seven_joint", "live_seven_edges", "live_seven_full_price"],
     "WeightedClauseTail": ["bound", "weighted_clause_tail"],

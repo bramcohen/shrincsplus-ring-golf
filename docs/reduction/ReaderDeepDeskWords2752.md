@@ -91,9 +91,18 @@ require release to factor through the raw table and coins.
 ## Source replay
 
 Run reader_desk_2752.py with commit
-`eb8b95cb9b27c8337769f75137d5f91ccaf60e2b` available from
+`7194d61736263f7b28ff636b4e51ccca7ccef989` available from
 `g6elm/reached-tickets`. The measured source counts are nine
-registered modules and fourteen selected theorem declarations with
+registered modules and sixteen selected theorem declarations with
 axiom commands, including the weighted result described in
 ReaderWeightedClauseTail2752.md. The replay checks source text.
 Compilation and the resulting axiom lists require the shared build.
+
+## Uniform optional reply statement
+
+The estimate is no new modules. Retain the upper-header result
+before words_of_optional as for the ring case. The exact header
+constants 0 and 4 use ordinary_rule_upper_across. The remaining
+header 231 uses seeded_shared_ring_options. Case analysis gives
+a single uniqueness statement at all three headers. Taking
+words_of_optional recovers the existing desk interface.
