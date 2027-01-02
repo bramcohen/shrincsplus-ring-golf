@@ -81,10 +81,16 @@ The `physical_model_site_decode` adapter covers only calls proved to
 be present in the completed nondraw `RootModel.ask` schedule. A failed
 or refused insertion may issue a packet for which that schedule returns
 `none`; the adapter's `matched` premise excludes it. Such a packet
-needs an auxiliary physical site, or a proof that it is already known
-and therefore never selected as a fresh request. Neither statement is
-proved here. The root offer tape is likewise outside this model
-inverse. These are named gaps for the full unit-5 ordinal match.
+uses the query-labelled auxiliary site of the later total map. The
+root offer tape is outside this nondraw model inverse and has a
+separate static key inverse. Pricing auxiliary sites and matching
+native data calls to model slots remain unit-5 gaps.
+
+The later `totalInstalledPacketSite` supplies the auxiliary site by
+using the query itself whenever the data/offer inverse is undefined.
+This closes site existence and injectivity for the trace under finite
+call coverage. It does not assign the auxiliary request a priced
+tree or offer ordinal, so the physical ordinal match remains open.
 
 The installed `UpperModel.model` has atom queries, not physical
 `Query` values. For fixed completed words, map each `M.ask j words`
@@ -126,3 +132,15 @@ output rank. This is the successful lookup needed in the
 model's output-slot equation. Applying the fixed atom encoding
 then gives the physical query packet. This last comparison uses
 the installed frontier invariant, not just the slot count.
+
+An intermediate classifier can use `Atom.query_inj` before proving
+model-slot membership. For fixed loaded inputs and place, choose the
+unique `Atom` that emits a physical packet if one exists. The
+installed `first_query`, `second_query` and `pair_query` lemmas in
+`SignLogUpperQueries2752` identify the atom emitted at a valid tip
+or join, provided their `Loaded`, `TipAt` or `MatchAt`, and operand
+equalities hold. Such an atom is distinct from every completed root
+offer packet by `upperAtom_ne_completedOffer`. The remaining model
+step is to show that this atom occurs in `M.ask` at the reached
+completed slot. This separates physical packet decoding from the
+harder frontier/ordinal argument; no numerical estimate is involved.
