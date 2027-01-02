@@ -1,7 +1,7 @@
 # Shared coordinates and column law build list
 
-Use one tools/build.py invocation per row on g6elm/coordinates-green
-at `0fb8155f8ad4e210714910c5cf2784838ff722e7`. Each entry gives a module
+Use one tools/build.py invocation per row on g6elm/coordinates-be102
+at `50b65160d695cd1e399ec414c49b5a247685373a`. Each entry gives a module
 followed by a declaration to look for in that module. Pass only the
 module names to the builder. This list uses the audited declarations
 where the checklist still has placeholder names.

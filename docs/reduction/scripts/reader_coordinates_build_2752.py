@@ -7,7 +7,7 @@ import tomllib
 
 NOTE = Path(__file__).resolve().parents[1] / "ReaderCoordinatesBuild2752.md"
 AUDIT = "e10d6bbd35f734f994aa23237de42f044e8fbfa6"
-GREEN = "0fb8155f8ad4e210714910c5cf2784838ff722e7"
+GREEN = "50b65160d695cd1e399ec414c49b5a247685373a"
 
 
 @cache
