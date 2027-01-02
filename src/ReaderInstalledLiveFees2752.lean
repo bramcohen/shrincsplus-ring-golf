@@ -191,6 +191,34 @@ theorem installed_hA (ω : {ω : Ω // B.usable ω}) (a' s' : Half) :
   unfold installedA
   rw [dif_pos ω.2]
 
+private theorem middle_hit_of_kind (ω : {ω : Ω // B.usable ω}) {i : ℕ}
+    (h : r6Kind B GD ω i = some .middle) :
+    HitMid (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω) (GD.M ω) (GD.hid ω) i := by
+  simp only [r6Kind] at h
+  split_ifs at h <;> first | assumption | contradiction
+
+/-- The existing classifier counts only successful middle hits in its middle fee column. -/
+theorem installedZ_le_installedM (hΔ : GD.Δ = B.layer) (hgate : GD.gate Tf = B.gate)
+    (ω : Ω) (a' s' : Half) :
+    installedZ B GD ω a' s' ≤ installedM B ω a' s' := by
+  by_cases hu : B.usable ω
+  · let w : {u : Ω // B.usable u} := ⟨ω, hu⟩
+    unfold installedZ installedM drawMids
+    rw [dif_pos hu, dif_pos hu]
+    unfold liveZ kindCount middleCount
+    rw [Fin.sum_univ_eq_sum_range]
+    refine Finset.sum_le_sum fun i _ => ind_le_one_of _ _ ?_
+    intro h
+    have hM : (B.gate w a' s').M = GD.M w := by rw [← hgate]; rfl
+    have hh : (B.gate w a' s').hid = GD.hid w := by rw [← hgate]; rfl
+    have hm := middle_hit_of_kind B GD w h
+    refine ⟨True.intro, ?_⟩
+    rw [hM, hh, ← hΔ]
+    exact (hitMid_iff_mid (GD.Δ w) (B.labels w) (B.tree w) (B.suffix w)
+      (GD.M w) (GD.hid w) i).mp hm
+  · unfold installedZ installedM drawMids
+    rw [dif_neg hu, dif_neg hu]
+
 theorem installed_d0 (ω : Ω) (a' s' : Half) : 0 ≤ installedD0 B GD ω a' s' := by
   unfold installedD0; split_ifs; exact ind_nonneg _; exact le_rfl
 
@@ -313,6 +341,29 @@ theorem eM_of_fibre_hits
         refine Finset.sum_congr rfl fun x _ => ?_
         rw [hZ x.1 x.2.1 x.2.2, Finset.mul_sum]
 
+/-- The proposed middle transfer with the existing fee column forces zero middle-hit mass. -/
+theorem installed_middle_mass_zero (hΔ : GD.Δ = B.layer) (hgate : GD.gate Tf = B.gate)
+    (transfer : (∑ ω : Ω, ∑ a' : Half, ∑ s' : Half, installedM B ω a' s') ≤
+      readerGamma * ∑ ω : Ω, ∑ a' : Half, ∑ s' : Half, installedZ B GD ω a' s') :
+    (∑ ω : Ω, ∑ a' : Half, ∑ s' : Half, installedM B ω a' s') = 0 := by
+  let M : ℚ := ∑ ω : Ω, ∑ a' : Half, ∑ s' : Half, installedM B ω a' s'
+  let Z : ℚ := ∑ ω : Ω, ∑ a' : Half, ∑ s' : Half, installedZ B GD ω a' s'
+  change M ≤ readerGamma * Z at transfer
+  change M = 0
+  have hz : Z ≤ M :=
+    Finset.sum_le_sum fun ω _ => Finset.sum_le_sum fun a' _ =>
+      Finset.sum_le_sum fun s' _ => installedZ_le_installedM B GD Tf hΔ hgate ω a' s'
+  have hm : 0 ≤ M :=
+    Finset.sum_nonneg fun ω _ => Finset.sum_nonneg fun a' _ =>
+      Finset.sum_nonneg fun s' _ => installed_m0 B ω a' s'
+  have gamma0 : 0 ≤ readerGamma := gamma_absorb.1
+  have gamma1 : readerGamma < 1 := by norm_num [readerGamma, readerM]
+  apply le_antisymm ?_ hm
+  by_contra! positive
+  have hlt : readerGamma * M < M := by
+    simpa only [one_mul] using mul_lt_mul_of_pos_right gamma1 positive
+  exact (not_lt_of_ge (transfer.trans (mul_le_mul_of_nonneg_left hz gamma0))) hlt
+
 /-- Audit D5 (`R.13.5.2`, `R.13.6.2`): proves `eA` by applying `ReaderLiveFees2752.fibre_hits`
 per location `l` and `ReaderLiveFees2752.eD_of` / `union_hits3`. -/
 theorem eA_of_fibre_hits {L : Type} [Fintype L]
@@ -365,6 +416,9 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
 #print axioms installed_a0
 #print axioms installed_z0
 #print axioms installed_j0
+#print axioms middle_hit_of_kind
+#print axioms installedZ_le_installedM
+#print axioms installed_middle_mass_zero
 #print axioms installed_budget
 #print axioms eD_of_fibre_hits
 #print axioms eM_of_fibre_hits
