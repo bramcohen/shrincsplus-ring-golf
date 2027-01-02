@@ -35,8 +35,8 @@ theorem next_some_clear (hb : Bank.book ⊆ D) (s : Step R H l)
       unfold Cylinders.select at hit
       split at hit
       · rename_i ex
-        obtain ⟨o',r,success,matches⟩ := ex
-        exact (paid a).separate t c v r o' success matches
+        obtain ⟨o',r,success,matchedBlock⟩ := ex
+        exact (paid a).separate t c v r o' success matchedBlock
       · contradiction
     refine ⟨by simp [prev], ?_⟩
     rintro ⟨_,t',c',same,zero⟩

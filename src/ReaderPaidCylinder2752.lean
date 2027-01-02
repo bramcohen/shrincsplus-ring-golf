@@ -64,8 +64,8 @@ theorem matches_seenMap {D : Finset Query} {p : Place} {l : Layer}
     Cylinders.matchesBlock (seenMap D p l h qs) v ↔
       ∀ j : PaidCell D p l, j.val.val ∈ qs → v j = h j.val.val := by
   constructor
-  · intro matches j hj
-    exact matches j _ (by simp [seenMap,hj])
+  · intro matchedBlock j hj
+    exact matchedBlock j _ (by simp [seenMap,hj])
   · intro agrees j a present
     by_cases hj : j.val.val ∈ qs
     · rw [seenMap, if_pos hj] at present
@@ -604,20 +604,20 @@ theorem paidHit.entry_success_of_match {D : Finset Query} (hb : Bank.book ⊆ D)
     (launch : Launch x d w) (entry : Entry x d w l y u o)
     (same : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
     (carry : readTarget o = c.val) (tag : TaggedLeaf x.h l o t)
-    (matches : Cylinders.matchesBlock r (fun j => x.h j.val.val)) :
+    (matchedBlock : Cylinders.matchesBlock r (fun j => x.h j.val.val)) :
     (treeRun x.h u l).1.pc = successPC l ∧
     ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
       readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
   let block : PaidCell D p l → Ans := fun j => x.h j.val.val
   have win : (treeRun x.h u l).1.pc = successPC l := by
     by_contra miss
-    exact paid_separate p l t c block r b record matches
+    exact paid_separate p l t c block r b record matchedBlock
       ⟨x,d,w,u,o,y,launch,entry,(fun _ => rfl),same,carry,tag,miss⟩
   obtain ⟨qs,b',_,physical,next⟩ := paid_record_with_rows hb p l t c launch entry same carry tag win
   have physicalMatch : Cylinders.matchesBlock (seenMap D p l x.h qs) block :=
     (matches_seenMap x.h qs block).2 (fun _ _ => rfl)
   have words : b = b' := (paid_common p l t c r _ b b' record physical
-    (fun j a b ha hb => (matches j a ha).symm.trans (physicalMatch j b hb))).2
+    (fun j a b ha hb => (matchedBlock j a ha).symm.trans (physicalMatch j b hb))).2
   exact ⟨win,by simpa only [words] using next⟩
 
 theorem paid_record {D : Finset Query} (hb : Bank.book ⊆ D)
