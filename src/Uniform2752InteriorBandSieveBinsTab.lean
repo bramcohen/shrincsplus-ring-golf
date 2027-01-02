@@ -93,4 +93,16 @@ def unpackBinsRows (metaBytes valBytes : Array Nat) : Rows := Id.run do
     rowsOut := rowsOut.push (M, eta, gsOut.toList)
   return rowsOut.toList
 
+/-- Compute `bins(i)` `Rows` directly from `rowN` for `eval%` materialization. -/
+def buildBinsRows (i : Nat) : Rows :=
+  (List.range 34).flatMap fun M =>
+    (List.range 3).filterMap fun eta' =>
+      let cols := (List.range 21).map fun col => rowN i M eta' col
+      let lows := (List.range 129).reverse.filterMap fun low =>
+        let series := (List.range 21).filterMap fun col =>
+          let v := (cols.getD col 0 >>> (288 * low)) % (2 ^ 288)
+          if v == 0 then none else some (col, v)
+        if series.isEmpty then none else some (low, series)
+      if lows.isEmpty then none else some (M, eta', lows)
+
 end Uniform2752InteriorBandSieveBinsTab
