@@ -44,9 +44,9 @@ theorem Reached.leave (e : Reached o t z c) :
     v.getReg .x25 = s.getReg .x25 ∧ v.getReg .x26 = s.getReg .x26 ∧ v.getReg .x27 = s.getReg .x27 ∧
     v.mem = t.mem := by
   obtain ⟨p,a,b,f,_⟩ := e.root
-  have r := run 217 3 Ring.leave (by decide) _ p (by rp Ring.leave.res;rw [f.src];decide)
+  have r := run 217 3 Ring.leave (by decide) _ p (by simp only [Result.toState_getMem, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, Result.toState_getReg, RegFile.get, memEval, Ring.leave.res, and_true, true_and];rw [f.src];decide)
   have u := run 220 4 unspill (by decide) _ (show (Ring.leave.res.toState t).pc = pc 220 from rfl) (by
-    rp unspill.res
+    simp only [Result.toState_getMem, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, Result.toState_getReg, RegFile.get, memEval, unspill.res, and_true, true_and]
     simp only [Ring.leave.res,E.eval,BitVec.add_zero,e.sp,BitVec.add_assoc]
     exact ⟨(off o.sp _ (by unfold back;decide)).1,(off o.sp _ (by unfold back;decide)).1,
       (off o.sp _ (by unfold back;decide)).1⟩)
