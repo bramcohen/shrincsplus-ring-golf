@@ -1,4 +1,6 @@
 import SignLogCapMomentStages2752
+import SignLogCapScan2752
+import EvaluatedExecuteSplit
 
 /-! # Keygen-Conditioned Coordinate Cylinders and `ordinalCoupleEquiv` (`CERT.3.2.6.C`, Module 1)
 
@@ -132,6 +134,128 @@ private theorem calls_map {α β : Type} (h : Hash) (f : α → β) (p : OracleC
     Uniform2752.Asked.calls h (f <$> p) = Uniform2752.Asked.calls h p := by
   rw [map_eq_bind_pure_comp, Uniform2752.Asked.calls_bind]
   simp [Function.comp]
+
+section ExecuteReads
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv ShrincsGolfCandidate.S2795.Machine.Base
+
+private theorem scan_calls_query_bind {β : Type} (h : Hash) (q : Query)
+    (k : BitVec 256 → OracleComp HashSpec β) :
+    Uniform2752.Asked.calls h (HashSpec.query q >>= k) =
+      q :: Uniform2752.Asked.calls h (k (h q)) := rfl
+
+/-- After an unfinished prefix, execution appends the calls of the resumed run. -/
+theorem calls_execute_split_of_open (image : Image) (h : Hash) :
+    ∀ (n : ℕ) (z : MachineState) (b : ℕ),
+      (evalWithAnswerFn h (execute image n z)).exit = .unfinished →
+      Uniform2752.Asked.calls h (execute image (n + b) z) =
+        Uniform2752.Asked.calls h (execute image n z) ++
+          Uniform2752.Asked.calls h (execute image b (evalWithAnswerFn h (execute image n z)).state)
+  | 0, z, b, _ => by
+    rw [Nat.zero_add, evaluated_execute_zero] <;> rfl
+  | n + 1, z, b, live => by
+    rw [show n + 1 + b = (n + b) + 1 by omega]
+    rcases hf : fetch image z with _ | ins
+    · rw [evaluated_fetch_none h n hf] at live
+      cases live
+    rcases Classical.em (ins = .base .ECALL) with ec | ordinary
+    · subst ins
+      by_cases valid : z.getReg .x5 = 0 ∧ hashArgumentsValid z = true
+      · have run := evaluated_hash_step h n hf valid.1 valid.2
+        rw [run, Execution.charge_exit] at live
+        rw [execute_hash (n + b) hf valid.1 valid.2, run,
+          execute_hash n hf valid.1 valid.2]
+        simp only [scan_calls_query_bind, calls_map, List.cons_append, Execution.charge_state]
+        rw [calls_execute_split_of_open image h n _ b live]
+      by_cases halt : z.getReg .x5 = 1#64
+      · rw [evaluated_halt h n hf halt] at live
+        split at live <;> cases live
+      by_cases mode : z.getReg .x5 = 0
+      · have bad : hashArgumentsValid z = false := by
+          cases answer : hashArgumentsValid z
+          · rfl
+          · exact absurd ⟨mode, answer⟩ valid
+        rw [evaluated_ecall_rejected h n hf mode bad] at live
+        cases live
+      rw [evaluated_ecall_unsupported h n hf mode halt] at live
+      cases live
+    rcases hs : ordinaryStep z ins with _ | next
+    · rw [evaluated_ordinary_none h n hf ordinary hs] at live
+      cases live
+    have run := evaluated_ordinary_step h n hf hs
+    rw [run, Execution.charge_exit] at live
+    rw [execute_ordinary (n + b) hf hs, run, execute_ordinary n hf hs]
+    simp only [calls_map, Execution.charge_state]
+    exact calls_execute_split_of_open image h n next b live
+
+variable {D : Finset Query} (sk : SecretKey)
+  (tree : Sample D → MachineState) (mark : Sample D → Mark)
+
+/-- From a live cut, the installed scan issues its sole query at instruction thirteen. -/
+theorem installed_scan_read_at {m : Message} {g : D → BitVec 256} {i : ℕ} {j : Level}
+    (live : liveAt SignerLog.sub sk tree mark i (m, g) = some j) :
+    let n := cutTime SignerLog.sub sk (readyOf SignerLog.sub sk tree mark) i (m, g)
+    readBefore SignerLog.sub sk m (n + 12) g = readBefore SignerLog.sub sk m n g ∧
+    readBefore SignerLog.sub sk m (n + 13) g =
+      readBefore SignerLog.sub sk m n g ++ [scanQuery SignerLog.sub sk i (m, g)] ∧
+    runOpen SignerLog.sub sk (m, g) (n + 12) := by
+  intro n
+  let x : Sample D := (m, g)
+  let z := entryOf SignerLog.sub sk x
+  let image := SignerLog.sub.image .sign
+  have openCut : runOpen SignerLog.sub sk x n :=
+    (trace_cut_ready SignerLog.sub sk (readyOf SignerLog.sub sk tree mark) i x j live).2.1
+  have atCut := fsAt_scanAt SignerLog.sub sk tree mark live
+  have packet := LogCap.call atCut
+  have splitRead (b : ℕ) :
+      readBefore SignerLog.sub sk m (n + b) g = readBefore SignerLog.sub sk m n g ++
+        Uniform2752.Asked.calls (hashOf x) (execute image b (runState SignerLog.sub sk x n)) :=
+    calls_execute_split_of_open image (hashOf x) n z b openCut
+  refine ⟨?_, ?_, ?_⟩
+  · rw [splitRead]
+    have empty : Uniform2752.Asked.calls (hashOf x)
+        (execute image (0 + 12) (runState SignerLog.sub sk x n)) = [] := by
+      rw [packet.prep.execute 0, calls_map] <;> rfl
+    rw [empty, List.append_nil]
+  · rw [splitRead]
+    have step : Uniform2752.Asked.calls (hashOf x)
+        (execute image (1 + 12) (runState SignerLog.sub sk x n)) =
+        [scanQuery SignerLog.sub sk i x] := by
+      rw [packet.prep.execute 1, calls_map,
+        execute_hash 0 packet.atHash.op packet.atHash.mode packet.atHash.valid,
+        scan_calls_query_bind, calls_map, packet.atHash.input] <;> rfl
+    rw [step]
+  · change (evalWithAnswerFn (hashOf x) (execute image (n + 12) z)).exit = .unfinished
+    rw [evaluated_execute_split]
+    simp only [resume, show (evalWithAnswerFn (hashOf x) (execute image n z)).exit =
+      .unfinished from openCut, if_true, Execution.charge_exit]
+    change (evalWithAnswerFn (hashOf x)
+      (execute image (0 + 12) (runState SignerLog.sub sk x n))).exit = .unfinished
+    rw [packet.prep.execute 0, evalWithAnswerFn_map, evaluated_execute_zero] <;> rfl
+
+/-- When the installed run terminates within the budget, the scan read fits in that budget. -/
+theorem installed_scan_read_fits {m : Message} {g : D → BitVec 256} {i : ℕ} {j : Level}
+    (live : liveAt SignerLog.sub sk tree mark i (m, g) = some j)
+    (terminal : ¬ runOpen SignerLog.sub sk (m, g) CYCLE_LIMIT) :
+    cutTime SignerLog.sub sk (readyOf SignerLog.sub sk tree mark) i (m, g) + 13 ≤ CYCLE_LIMIT := by
+  let n := cutTime SignerLog.sub sk (readyOf SignerLog.sub sk tree mark) i (m, g)
+  change n + 13 ≤ CYCLE_LIMIT
+  have open12 : runOpen SignerLog.sub sk (m, g) (n + 12) :=
+    (installed_scan_read_at sk tree mark live).2.2
+  by_contra exceeds
+  obtain ⟨b, hb⟩ := Nat.exists_eq_add_of_le (show CYCLE_LIMIT ≤ n + 12 by omega)
+  have stable : runAt SignerLog.sub sk (m, g) (n + 12) =
+      runAt SignerLog.sub sk (m, g) CYCLE_LIMIT := by
+    rw [hb]
+    unfold runAt
+    rw [evaluated_execute_split]
+    exact resume_of_ne _ _ terminal
+  exact terminal (by rw [runOpen, ← stable]; exact open12)
+
+#print axioms calls_execute_split_of_open
+#print axioms installed_scan_read_at
+#print axioms installed_scan_read_fits
+end ExecuteReads
 
 /-- Calls of an `a`-step execution are a subset of calls of an `(a + b)`-step execution. -/
 theorem calls_execute_subset (image : ShrincsGolf.Riscv.Image) (h : Hash) :
