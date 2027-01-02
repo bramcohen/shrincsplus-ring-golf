@@ -6,14 +6,19 @@ namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
 open _root_.Alias29.Contest (extend)
 open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2754.Images (Bank)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (F)
 open _root_.Uniform2752.Reader.ConcreteKernel (liftedPerm2752_row)
 open _root_.Uniform2752.Reader.KernelMatch (matchedPerm2752 matchedPerm2752_spec oldEligible)
 open _root_.Uniform2752.Reader.SourceObservation (stripPrefix)
-open _root_.Uniform2752.Reader.PM (quarter_book)
-open _root_.Uniform2752.Reader.QuarterShift (realignAfterDeep)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp deepAt)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed (base)
+open _root_.Uniform2752.Reader.PM (mask quarter_book)
+open _root_.Uniform2752.Reader.QuarterShift (realignAfterDeep realignAfterDeep_mask)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (DCell Tp deepAt deepQuery)
+open Uniform2754.Menu.Transport.QueueSite (Loc)
+open Uniform2754.Compiler.Tape.ReaderService.Account (deepOperand)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+  (U base form labels_eq labels_refillDeep labels_refillDeepSeed mask_deep_query operands proto
+    refillDeep refillDeep_off_deep refillDeepSeed relocateDeepQuery)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
@@ -91,8 +96,95 @@ theorem member_realign (u : SeededMember a Q input) (S' : SeedWords)
   rw [show movedRow a Q input v = g from movedRow_memberOfFreshRow a Q input g _ live]
   exact ⟨rfl, rfl, rfl, value, rfl, sameHead⟩
 
+/-- The actual relocated member reads the same deep assignment as the relocated hash. -/
+theorem member_realign_of_hash (u : SeededMember a Q input) (S' : SeedWords) (moved : Hash)
+    (agree : ∀ q : Query,
+      let e := movedRow a Q input u
+      let H := extend (domain a Q) ∅ e.2.2.1
+      deepAt (base (rowValue a Q input e).1 H) q = none → moved q = H q) :
+    let e := movedRow a Q input u
+    let x := rowValue a Q input e
+    let aligned := realignAfterDeep (domain a Q) (quarter_book (bank a Q)) x.1 S' e.2.2.1
+      (fun q => moved q.val)
+    ∃ v : SeededMember a Q input,
+      let g := movedRow a Q input v
+      g.2.1 = e.2.1 ∧ g.2.2.2.1 = e.2.2.2.1 ∧ rowValue a Q input g = (S', x.2) ∧
+        v.val.2.2.2.2.1 = u.val.2.2.2.2.1 ∧ obsHead a Q input g = obsHead a Q input e ∧
+        g.2.2.1 = aligned ∧
+        U S' (extend (domain a Q) ∅ g.2.2.1) = U S' moved := by
+  intro e x aligned
+  let D := domain a Q
+  let after : Tables D := fun d => moved d.val
+  have preserved (q : ↥D) (safe : deepAt (base x.1 (extend D ∅ e.2.2.1)) q.val = none) :
+      after q = e.2.2.1 q := by
+    simpa only [after, extend, dif_pos q.property] using agree q.val safe
+  obtain ⟨v, raw, coin, table, payload, tape, head⟩ := member_realign a Q input u S' after preserved
+  refine ⟨v, raw, coin, payload, tape, head, table, ?_⟩
+  change U S' (extend D ∅ (movedRow a Q input v).2.2.1) = U S' moved
+  rw [table]
+  let book := quarter_book (bank a Q)
+  change U S' (extend D ∅ aligned) = U S' moved
+  apply Eq.symm
+  apply labels_eq
+  intro l _ _
+  let c : DCell := (l, operands (U S' moved) l)
+  have inside : deepQuery c ∈ D := bank a Q (Bank.included rfl)
+  let q : ↥D := ⟨deepQuery c, inside⟩
+  have same : aligned q = after q := calc
+    aligned q = mask aligned q := (mask_deep_query aligned c inside).symm
+    _ = mask after q := congrFun (realignAfterDeep_mask D book x.1 S' e.2.2.1 after) q
+    _ = after q := mask_deep_query after c inside
+  change moved (deepQuery c) = extend D ∅ aligned (deepQuery c)
+  simpa only [after, q, extend, dif_pos inside] using same.symm
+
+/-- Changing a nonseed deep word yields a paired member with exactly the updated operands. -/
+theorem member_refillDeep (u : SeededMember a Q input) (l : Loc) (word : BitVec 256)
+    (nonseed : form l ≠ .seed) (live : form l ≠ .out) :
+    let e := movedRow a Q input u
+    let x := rowValue a Q input e
+    let H := extend (domain a Q) ∅ e.2.2.1
+    let moved := refillDeep x.1 H l word
+    ∃ v : SeededMember a Q input,
+      let g := movedRow a Q input v
+      g.2.1 = e.2.1 ∧ g.2.2.2.1 = e.2.2.2.1 ∧ rowValue a Q input g = x ∧
+        v.val.2.2.2.2.1 = u.val.2.2.2.2.1 ∧ obsHead a Q input g = obsHead a Q input e ∧
+        g.2.2.1 = realignAfterDeep (domain a Q) (quarter_book (bank a Q)) x.1 x.1 e.2.2.1
+          (fun q => moved q.val) ∧
+        U x.1 (extend (domain a Q) ∅ g.2.2.1) = Function.update (U x.1 H) l (deepOperand l word.toFin) := by
+  intro e x H moved
+  obtain ⟨v, raw, coin, payload, tape, head, table, labels⟩ := member_realign_of_hash a Q input u x.1 moved
+    (refillDeep_off_deep x.1 H l word live)
+  exact ⟨v, raw, coin, payload, tape, head, table,
+    labels.trans (labels_refillDeep x.1 H l word nonseed live)⟩
+
+/-- Changing a seed word yields a paired member with the corresponding updated seed and operands. -/
+theorem member_refillDeepSeed (u : SeededMember a Q input) (l : Loc) (word : BitVec 256)
+    (seed : form l = .seed) :
+    let e := movedRow a Q input u
+    let x := rowValue a Q input e
+    let H := extend (domain a Q) ∅ e.2.2.1
+    let S' := Function.update x.1 l word
+    let moved := refillDeepSeed x.1 H l word
+    ∃ v : SeededMember a Q input,
+      let g := movedRow a Q input v
+      g.2.1 = e.2.1 ∧ g.2.2.2.1 = e.2.2.2.1 ∧ rowValue a Q input g = (S', x.2) ∧
+        v.val.2.2.2.2.1 = u.val.2.2.2.2.1 ∧ obsHead a Q input g = obsHead a Q input e ∧
+        g.2.2.1 = realignAfterDeep (domain a Q) (quarter_book (bank a Q)) x.1 S' e.2.2.1
+          (fun q => moved q.val) ∧
+        U S' (extend (domain a Q) ∅ g.2.2.1) = Function.update (U x.1 H) l (deepOperand l word.toFin) := by
+  intro e x H S' moved
+  have preserved (q : Query) (off : deepAt (base x.1 H) q = none) : moved q = H q := by
+    change H (relocateDeepQuery (U x.1 H) (Function.update (U x.1 H) l (deepOperand l word.toFin)) q) = H q
+    rw [relocateDeepQuery, show deepAt (proto (U x.1 H)) q = none from off]
+  obtain ⟨v, raw, coin, payload, tape, head, table, labels⟩ :=
+    member_realign_of_hash a Q input u S' moved preserved
+  exact ⟨v, raw, coin, payload, tape, head, table, labels.trans (labels_refillDeepSeed x.1 H l word seed)⟩
+
 #print axioms memberOfFreshRow
 #print axioms movedRow_memberOfFreshRow
 #print axioms member_realign
+#print axioms member_realign_of_hash
+#print axioms member_refillDeep
+#print axioms member_refillDeepSeed
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior
