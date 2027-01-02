@@ -188,6 +188,12 @@ theorem relocateDeepQuery_comm (old new : Loc → Lab) (q : Query) :
       · rw [atNew, Equiv.swap_apply_right, Equiv.swap_apply_left]
       · simp only [Equiv.swap_apply_of_ne_of_ne atOld atNew, Equiv.swap_apply_of_ne_of_ne atNew atOld]
 
+theorem relocateDeepQuery_at_packet (old new : Loc → Lab) (r : Loc) (valid : form r ≠ .out) :
+    relocateDeepQuery old new (packet new r) = packet old r := by
+  have decoded : deepAt (proto old) (packet new r) = some (r, operands new r) := decode (proto old) _ valid
+  rw [relocateDeepQuery, decoded]
+  simp only [Equiv.swap_apply_right]
+
 /-- Move each prescribed word to its packet under the changed label assignment. -/
 def refillDeep (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256) : Hash :=
   let want := Function.update (U S h) l (deepOperand l word.toFin)
@@ -211,19 +217,89 @@ theorem refillDeep_at_packet (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word
     refillDeep S h l word (packet want r) = if r = l then word else h (packet (U S h) r) := by
   intro want
   change (if packet want r = packet want l then word else
-    match deepAt (base S h) (packet want r) with
-    | none => h (packet want r)
-    | some c => h (Equiv.swap (packet (U S h) c.1) (packet want c.1) (packet want r))) = _
+    h (relocateDeepQuery (U S h) want (packet want r))) = _
   by_cases same : r = l
   · subst r
     simp
   · have packet_ne : packet want r ≠ packet want l := by
       intro eq
       exact same (congrArg Prod.fst (deepQuery_inj eq))
-    have decoded : deepAt (base S h) (packet want r) = some (r, operands want r) :=
-      decode (base S h) _ valid
-    rw [if_neg packet_ne, if_neg same, decoded]
-    simp only [Equiv.swap_apply_right]
+    rw [if_neg packet_ne, if_neg same, relocateDeepQuery_at_packet _ _ r valid]
+
+/-- A seed refill changes the seed source directly and relocates only the table prescriptions. -/
+def refillDeepSeed (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256) : Hash :=
+  let want := Function.update (U S h) l (deepOperand l word.toFin)
+  fun q => h (relocateDeepQuery (U S h) want q)
+
+theorem labels_refillDeepSeed (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
+    (seed : form l = .seed) :
+    U (Function.update S l word) (refillDeepSeed S h l word) =
+      Function.update (U S h) l (deepOperand l word.toFin) := by
+  let moved := refillDeepSeed S h l word
+  let S' := Function.update S l word
+  let want := Function.update (U S h) l (deepOperand l word.toFin)
+  change U S' moved = want
+  funext r
+  refine (measure height).wf.induction r ?_
+  intro r prior
+  by_cases same : r = l
+  · subst r
+    change U S' moved l = Function.update (U S h) l (deepOperand l word.toFin) l
+    rw [unfoldU S' moved l]
+    simp [S', reply, seed]
+  have old : want r = U S h r := Function.update_of_ne same
+  rw [old, unfoldU S' moved r, unfoldU S h r]
+  by_cases isSeed : form r = .seed
+  · simp [S', reply, isSeed, Function.update_of_ne same]
+  by_cases isOut : form r = .out
+  · simp [reply, isSeed, isOut]
+  rw [reply_eq S' moved (l := r) prior]
+  simp only [reply, if_neg isSeed, if_neg isOut]
+  change deepOperand r (h (relocateDeepQuery (U S h) want (packet want r))).toFin =
+    deepOperand r (h (packet (U S h) r)).toFin
+  rw [relocateDeepQuery_at_packet _ _ r isOut]
+
+theorem refillDeepSeed_restore (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
+    (seed : form l = .seed) :
+    refillDeepSeed (Function.update S l word) (refillDeepSeed S h l word) l (S l) = h := by
+  let moved := refillDeepSeed S h l word
+  let S' := Function.update S l word
+  let want := Function.update (U S h) l (deepOperand l word.toFin)
+  have law : U S' moved = want := labels_refillDeepSeed S h l word seed
+  have old : U S h l = deepOperand l (S l).toFin := by
+    rw [unfoldU S h l, reply, if_pos seed]
+  have labels : Function.update (U S' moved) l (deepOperand l (S l).toFin) = U S h := by
+    rw [law, ← old]
+    funext r
+    by_cases same : r = l <;> simp [want, same]
+  funext q
+  change moved (relocateDeepQuery (U S' moved) (Function.update (U S' moved) l (deepOperand l (S l).toFin)) q) = h q
+  rw [labels, law, relocateDeepQuery_comm want (U S h)]
+  exact congrArg h (relocateDeepQuery_involutive (U S h) want q)
+
+/-- A joint class closed under seed refill and relocation keeps the selected seed word uniform. -/
+theorem word_law_of_seed_relocation (l : Loc) (seed : form l = .seed)
+    (s : Finset ((Loc → BitVec 256) × Hash))
+    (closed : ∀ t ∈ s, ∀ word,
+      (Function.update t.1 l word, refillDeepSeed t.1 t.2 l word) ∈ s) :
+    UniformOn s (fun t => (t.1 l).toFin) := by
+  let obs := fun t : (Loc → BitVec 256) × Hash => (t.1 l).toFin
+  let move := fun (_ y : Uniform2754.Menu.Answer) (t : (Loc → BitVec 256) × Hash) =>
+    (Function.update t.1 l (BitVec.ofFin y), refillDeepSeed t.1 t.2 l (BitVec.ofFin y))
+  change UniformOn s obs
+  apply Uniform2754.Compiler.Tape.ReaderService.Account.UniformOn.of_moves s obs move
+  · intro x y t mem _
+    exact ⟨closed t mem _, by simp [move, obs]⟩
+  · intro x y t _ eq
+    have old : BitVec.ofFin x = t.1 l := by rw [← eq] <;> rfl
+    apply Prod.ext
+    · change Function.update (Function.update t.1 l (BitVec.ofFin y)) l (BitVec.ofFin x) = t.1
+      rw [old]
+      funext r
+      by_cases same : r = l <;> simp [same]
+    · change refillDeepSeed (Function.update t.1 l (BitVec.ofFin y))
+        (refillDeepSeed t.1 t.2 l (BitVec.ofFin y)) l (BitVec.ofFin x) = t.2
+      rw [old, refillDeepSeed_restore t.1 t.2 l (BitVec.ofFin y) seed]
 
 /-- Relocation preserves every other retained deep label. -/
 theorem labels_refillDeep (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
@@ -406,8 +482,12 @@ theorem seed_gen (sk : SecretKey) (l : Loc) (seed : form l = .seed) :
 #print axioms decode
 #print axioms relocateDeepQuery_involutive
 #print axioms relocateDeepQuery_comm
+#print axioms relocateDeepQuery_at_packet
 #print axioms refillDeep_off_deep
 #print axioms refillDeep_at_packet
+#print axioms labels_refillDeepSeed
+#print axioms refillDeepSeed_restore
+#print axioms word_law_of_seed_relocation
 #print axioms labels_refillDeep
 #print axioms reply_refillDeep_of_other
 #print axioms packet_refillDeep_same
