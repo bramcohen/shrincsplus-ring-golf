@@ -7,6 +7,7 @@ namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf Uniform2754.Compiler
 open _root_.Alias29.Contest (extend)
 open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
+open _root_.Alias29.U2754.Images (installationSeed request)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Isolated
   (focusedEntry focusedEntry_local focusedEntry_spec)
 open _root_.Uniform2752.CountScreen (newCT)
@@ -14,15 +15,19 @@ open _root_.Uniform2752.Reuse.Mask.LogRows (decisions)
 open _root_.Uniform2752.Reader.PaidCylinder
   (CanonicalUpperTable PaidOwnerWords paidBase paidOwnerHash paidOwnerWords_of_extension
    upperRepresentative)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (DirectData ordinaryZeros)
+  (Menu ordinaryZeros trialSites)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier (Var)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (bank domain)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source
   (RingBackground)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
-  (OwnerInputs PaidDrawCoordinates jointOwnerStartAt jointOwnerStartAt_of_lt offerCarry)
+  (DirectData OwnerInputs PaidDrawCoordinates SharedTestsAtDraw jointOwnerStartAt
+   jointOwnerStartAt_of_lt offerCarry sharedTests_of_paidCoordinates)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.BankHistory (acceptedAt)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Half)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open scoped Classical
 noncomputable section
@@ -52,7 +57,7 @@ def seededPaidTable (t : SeededMember a Q input) : Tables (domain a Q) :=
 variable
   (desks : (seededTags a Q input).B → Uniform2754.Compiler.Tape.ReaderService.Desk images2752.sizes)
   (d : DirectData (SeededMember a Q input)) (f : OwnerInputs (SeededMember a Q input))
-  (menu : Menu Supplier.Var)
+  (menu : Menu Var)
 
 theorem seededPaidCoordinates :
     letI := seededMemberTab a Q input
@@ -95,10 +100,26 @@ theorem seededPaidCoordinates :
     exact (jointOwnerStartAt_of_lt input p (offerCarry t p) bound).trans
       (congrArg (focusedEntry input p) (Fin.ext carry))
 
+theorem seededSharedTests
+    (sites : ∀ sk b, request (installationSeed sk) b ∈ domain a Q)
+    (back : LocalPool (Rows (seededTags a Q input) a (domain a Q)
+      (Tp (min 4 (Q - 2)) × Fin (decoded a Q input).N)) (domain a Q) (Q-6) →
+      Half → Half → Tables (domain a Q))
+    (inside : trialSites a Q ⊆ domain a Q) :
+    letI := seededMemberTab a Q input
+    SharedTestsAtDraw input (seededPinnedData a Q input desks b₀ d menu) f (bank a Q) Q
+      (seededPaidTag a Q input b₀) (seededPaidAccepted a Q input) sites back inside := by
+  letI := seededMemberTab a Q input
+  exact sharedTests_of_paidCoordinates input (seededPinnedData a Q input desks b₀ d menu) f
+    (bank a Q) Q (seededPaidTag a Q input b₀) (seededPaidAccepted a Q input)
+    (seededPaidTable a Q input b₀) (seededPaidCoordinates a Q input b₀ desks d f menu)
+    sites back inside
+
 #print axioms seededPaidTag
 #print axioms seededPaidTag_selected
 #print axioms seededPaidAccepted
 #print axioms seededPaidTable
 #print axioms seededPaidCoordinates
+#print axioms seededSharedTests
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior
