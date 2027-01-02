@@ -2907,3 +2907,7 @@ missing = "Requires the RoleComparison module report and count inventory"
 [RetainedTablesFront2752]
 note = "RetainedTablesFront2752.md"
 lines = ["pw0_max_bits=276 menus=2938 col_weights=7949 splits420=796 splits266=519 cases=288+324 fronts=38+21"]
+
+[InteriorBinsGenerate2752]
+note = "InteriorBinsGenerate2752.md"
+lines = ["102 keys, 2658 gap groups, 13680 column entries", "33951 low rows, 156588 column entries d07ce2f0a324b787994a2fba34fed220632c209134687449cde15d815f13e098"]

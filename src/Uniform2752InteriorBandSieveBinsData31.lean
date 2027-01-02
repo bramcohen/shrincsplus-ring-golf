@@ -1,7 +1,6 @@
-import Uniform2752InteriorBandSieveBinsTab
+import Uniform2752InteriorBandSieveBinsGenerate
 
-/-! `bins(31)` packed via ImageStreamCodec2752 + `eval%`, with the check that it
-holds the reference `bins 31`. -/
+/-! Regenerate the sparse rows from the checked aggregates. -/
 
 namespace Uniform2752InteriorBandSieveBinsData31
 open Uniform2752InteriorBandSieveBinsTab
@@ -10,12 +9,8 @@ set_option Elab.async false
 set_option maxRecDepth 200000
 set_option maxHeartbeats 0
 
-private def mStream0 : String := "O9LMQ0t5jL7ytnd93TM#0s;;h6d3>s4jdF56C4s85gZ2`2^;_%0URL!0RRsH90nW-91R>1926W991|P`91I);919!+910u)8~"
-private def vStream0 : String := "ZsiaHTD$d(q?w@rQF70f5E)Bgsbk?~--3nbeO&car|}paxKiOvrN8H*m|NzwsW0e10Y_GfAh4VMsqotwW;MfT$+;NR?71Uth6oLq5-OIX^vGte1=$2kM3v#AV)TIQl-dV<d-Avdn#*Y1e@bLO*Tq|=kTVxwhe0X}%ZjfSlCdLgK%o5Le&7Xp=<Bo3yd}C_I2l~`tSLVWe{~9TAQ25vM1wlt`d7!dzXiqrPT~j_AiIbKZ;SL`#rK+`bN$h!f#@z_&?A}Fna~ut)q|}9XO`*L7wh3mi@F^N#jxVF*fIk`zsDMhFn|EQ?EoA!D`;l1$RMm<SmB$l(K)9jBY*CV04=f_1at2fpGh{C)<f~C<&Fzd?Kb#ip2-|ixdrjjw15EowE#G8#L;}&ur<mO%_e@O42i^VN=)lZL1mYb(~7Sa<X>Z@H{%<rHC=Dfanb1QovuZzOOH|>aN#S=qzW(_#NgFTZsjtE_P5D_pX_B2)sKx_#k-s^WPFyM>Nf4buwtA_$`#b5NiAEM{N#D^s2z7?nE|A=0l@76+y"
-
 open scoped FastLit in
-noncomputable def rows : Rows := eval%
-  unpackBinsRows (Alias29.Streams.decode mStream0 (List.replicate 76 1)).toArray (Alias29.Streams.decode vStream0 (List.replicate 774 1)).toArray
+noncomputable def rows : Rows := eval% generateBins 31
 
 theorem good00 : goodE 31 rows 0 0 = true := by decide +kernel
 

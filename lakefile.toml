@@ -40548,6 +40548,7 @@ globs = [
   "Uniform2752InteriorBandSieveBinsData8",
   "Uniform2752InteriorBandSieveBinsData9",
   "Uniform2752InteriorBandSieveBinsFast",
+  "Uniform2752InteriorBandSieveBinsGenerate",
   "Uniform2752InteriorBandSieveBinsLookup",
   "Uniform2752InteriorBandSieveBinsPack",
   "Uniform2752InteriorBandSieveBinsRect",
