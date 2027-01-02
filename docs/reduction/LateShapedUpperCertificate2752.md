@@ -209,3 +209,36 @@ inputs for k ≤ 10. Page zero has no high summands. Page ten has no
 continuation. This bounds the complete three-width schedule by
 880 high dot products. Publish the low grouping or packed block
 count and the high sharing count with any kernel-time claim.
+
+## The q=6 arithmetic control
+
+The same proof gives a sharper pilot comparison when n ≤ 10.
+The roots have no pool coordinates. For a fine state at either
+the opening or a later page, every low successor has s ≤ j ≤ n,
+so it is fine. At page zero the high range is empty as before.
+At a positive page number, a positive high summand would have
+e+l ≥ 11-k. But the length bound from the positive high sum
+gives k+e+l ≤ n, and k ≤ n ≤ 10, so no high summand exists.
+Induction closes the small-load family entirely on fine states.
+The exact quotient test then has no high cost at these loads.
+
+For n = 6, all page-zero fine successors have age three because
+the root has x=y=0 and j ≤ 6. The opening has
+`4 * sum(j=0..6, j+1) = 112` slots. The suffix count uses the
+same three sums as for n = 28, replacing 28 by 6 in the
+remaining capacity and bounding the age-three total by
+min(9,6). The three age counts are 208, 1,096 and 2,632,
+so each suffix page has 3,936 slots and all three widths
+together have at most 35,781 slots.
+
+To compare arithmetic on the same basis, take
+`c = min(n-k, 10-k)` in the low group bound at positive
+page numbers. The root, opening and a nonterminal suffix
+page have respectively 560, 10,528 and 407,632 low groups
+as upper bounds. The shared three-width schedule therefore
+has at most 3,294,320 grouped multiplications, before
+coefficient construction, and no high dots. On these
+analytic envelopes q=28 has about 4.45 times the slots and
+10.71 times the grouped low terms of q=6. The slot and term
+ratios are not kernel-time ratios. Compute the coefficient
+and large-integer costs at both loads before projecting time.
