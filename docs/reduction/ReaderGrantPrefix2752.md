@@ -134,10 +134,98 @@ the same. At that index the decoded cell is unique by Option.some
 injectivity. Apply the corresponding test above. No equality of
 whole Family structures or of hashes on message queries is used.
 
+## Specialization to the pinned ordered menu
+
+Take pinData with the decoded seed of #667, common base menu b₀,
+offerInputs at the common signing input, winnerOrdered, and
+withPolicy at a single raw-table release policy. Here b₀ is a menu,
+unrelated to a fallback tag. It suffices that the input to
+winnerOrdered has the pinned seed, recorded, examined, keep and
+fixed fields and the indicated release. Thus posteriorData can
+update signing fields without affecting this argument. For this
+specialization the menu comparisons above follow from equal tags,
+equal annotated histories and equality of the successful ticket
+sets at every place. In particular no agreement of readOne or
+readPair is required for this word test.
+
+**Ordinary inputs.** Write raw for the common raw table and h,g
+for the ordinary hashes. Use the lifted member identities of #671.
+The seed is common since pinData reads the moved decoder label and
+the proposal records that very seed. By #667 the hashes agree off
+the message image. The following are measured address tags from
+DirectGate.Direct, Physical.class_cell and ring_low. Direct cells
+have low byte 0 or 4. When cls q = some i, use parsedK then
+class_cell for the same alternatives. Tree cells also have these
+alternatives. Ring queries have byte 231. All these addresses are
+therefore outside the image.
+
+**Offers and zeros.** We have Scheduled raw h g since on every
+query of the indicated list having cls q = some i we have g q = h q.
+Also g q = h q at every Direct q. Apply eligiblePaid_iff_of_schedule
+to every paid witness and offerCarryOf_congr at every place.
+Unfolding offerCarry gives offerCarryOf on the raw table and hash.
+Hence the higher propositions in offerInputs agree by propext and
+the starts agree by OwnerInputs.withCarry. This uses the carry
+congruence lemma, with no attempt to identify two arbitrary paid
+witnesses. The common unmasked U from labels_eq gives equal
+ordinaryZeros at each place by the locator formula.
+
+**Table and vector.** In focused the existential selecting a
+canonical packet is independent of the hash. On success the two
+reads use the same packet at the common zeros. Otherwise publicAt
+implies Direct, lowAt implies a ring query and the unused branch is
+constant. Thus the entire focused functions agree. Both inputs to
+labels in Count.vectorAt agree by ring agreement and common zeros.
+Substitute these equalities and the offer equalities in
+Ordered.observed, including the allowed argument of checked.
+This proves equality of orderedTable and ordinaryVector. Neither
+winnerData's accepted field nor withReachedCatalogBy's catalog
+enters these expressions.
+
+**Cache and painting.** Rewrite the table and vector equalities
+before comparing dependent indices. In Ordered.cache all remaining
+fields except readOne and readPair now agree by definition, so
+one cache is the other's reread. In particular success, active,
+valid, value and selected agree. The quarterExam predicate agrees
+by orderedData, including its packet equality. extraRecorded uses
+only active from the cache. Apply candidate_sources in
+ReaderColumnMaskOnly2752 to the examined data. The kind is fixed
+by active, srcVal by value and the fixed sources. Mapping paint
+preserves the source lists. In fact the painted lists themselves
+agree since paint tests only the sources and uses the common ring
+word or zero. At the common erased history rewrite the ticket sets
+in grantHide and available. Cache.hidden is false at none and the
+conjunction of valid and hide at some, so it also agrees.
+
+**Scan and upper cells.** The mixed hashes agree pointwise because
+mix uses the hash only on classified chain packets and otherwise
+uses rawRef. For every keptScan query use TopReplay.treeList and
+Top.scan_queries as in clean_normalized to get tree agreement.
+Apply extra_scan_fixed to obtain common normalized and keptScan.
+The signing pair in scanInput is therefore common even on failure.
+Apply rootCells_packet_congr at this pair using the merge and both
+repeat classifications as in clean_packet. This gives the same
+rootCells added by compiled. For the chainPacket field of
+MenuSource.build use AllRow.undoPacket on each side and the
+packet equality of scheduledPackets, or substitute the equality
+of mixed hashes. upperRelease is the same policy at the same raw
+table and erased history.
+
+Finally pinnedRow adds the same Direct and extraRecorded predicates
+and the same quarterExam. scanInput and compiled add the common
+scan and root cells to keep and fixed. Cache.install takes its
+profile and cap from the common DirectData. SignedRow.menu sets
+point2752 and Signing.menu changes only payload. This supplies
+every comparison above. It does not prove that the raw policy
+satisfies the separate upper release obligations, or that a
+particular construction with a different release has this property.
+
+## Remaining obligations
+
 Finally CatalogOn and PairTest give SignTest by signTest_of_pair,
 independently of the grant argument. Together with the word test,
 the coordinates of #667 and nonemptiness this gives PaidPaths by
 paidPaths_of_coordinates. The reached PairTest, the prefix or
-weaker ticket premise, the menu comparisons and the represented
-population are still gaps for the concrete construction. This
-argument supplies no mark, fee or machine comparison.
+weaker ticket premise, the represented population and its pinned
+policy instantiation are still gaps for the concrete construction.
+This argument supplies no mark, fee or machine comparison.
