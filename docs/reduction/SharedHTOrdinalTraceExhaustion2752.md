@@ -102,3 +102,18 @@ after learning an earlier packet it filters that packet out as no longer the
 next unread one. It supplies the physical state for the current request.
 The static site map must instead be justified from the installed canonical
 tip, join and root packet schedule. This is an explicit unit-5 gap.
+
+For the trace-exhaustion stage alone, choose the packet itself as the
+site: `I := Query` and `site known q := some q`. This map is static and
+injective. For every reached table, `requestPrefix` preserves agreement
+with the merged cylinder hash. `nextUnread_mem_calls` then puts the next
+missing packet in the actual call list. If that call list is covered by
+the finite domain, the packet is an unread coordinate; preservation of
+the initial table excludes the observed coordinates. The static-site
+lemma proves freshness, so `cylinder_ordinal_complete` yields a trace
+whose packet projection is exactly `freshRequests`, with length at most
+the actual call-list length. These are exact symbolic equalities and
+inequalities, not timing estimates. The finite-domain call coverage
+remains a named premise; `native_timed_queries_in_domain` is its
+intended physical source. Mapping the query-labelled trace to the
+installed model's ordinal sites remains the unit-5 gap.

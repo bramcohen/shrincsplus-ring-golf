@@ -94,8 +94,40 @@ theorem cylinder_ordinal_complete {D : Finset Query} {S : Finset D} {α I : Type
     rw [mergeCyl, dif_neg r.property]
   exact CausalOrdinalTrace.complete seed value decode
 
+/-- Exhaust every actual first read using its packet as the stable site label. -/
+theorem cylinder_query_trace_complete {D : Finset Query} {S : Finset D} {α : Type}
+    (m : Message) (v : S → BitVec 256) (z : Unread S → BitVec 256)
+    (prog : OracleComp HashSpec α)
+    (callDomain : ∀ q ∈ calls
+      (hashOf ((m, mergeCyl S v z) : Sample D)) prog, q ∈ D) :
+    let h := hashOf ((m, mergeCyl S v z) : Sample D)
+    ∃ (order : List (Unread S × Query)) (known : KnownAnswers),
+      CausalOrdinalTrace prog (fun _ q => some q) z (cylinderKnown S v) order known ∧
+      nextUnread known prog = none ∧
+      order.map (fun p => p.1.val.val) =
+        freshRequests h (cylinderKnown S v) (calls h prog) ∧
+      order.length ≤ (calls h prog).length := by
+  let h := hashOf ((m, mergeCyl S v z) : Sample D)
+  have decode : PhysicalSiteDecode prog (fun _ q => some q) z (cylinderKnown S v) := by
+    apply physicalSiteDecode_of_static m v z prog (fun q => some q)
+    · intro prefix known q trace next
+      have held : Cyl S v (mergeCyl S v z) :=
+        (cyl_mergeCyl_iff S v v z).mpr rfl
+      have seed : (cylinderKnown S v).Agrees h := cylinderKnown_agrees m S v held
+      have value (r : Unread S) : h r.val.val = z r := by
+        rw [show h r.val.val = (mergeCyl S v z) r.val from hashOf_mem r.val]
+        rw [mergeCyl, dif_neg r.property]
+      have agree : known.Agrees h := (trace.requestPrefix seed value).2.1
+      exact callDomain q (nextUnread_mem_calls known h prog q agree next)
+    · intro prefix known q trace next
+      exact ⟨q,rfl⟩
+    · intro q r idx hq hr
+      exact (Option.some.inj hq).trans (Option.some.inj hr).symm
+  exact cylinder_ordinal_complete m v z prog (fun _ q => some q) decode
+
 #print axioms cylinder_ordinal_complete
 #print axioms physicalSiteDecode_of_stable
 #print axioms physicalSiteDecode_of_static
+#print axioms cylinder_query_trace_complete
 end
 end Alias29.U2752.LogCap.Price
