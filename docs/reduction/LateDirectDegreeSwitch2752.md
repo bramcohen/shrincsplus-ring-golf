@@ -68,3 +68,37 @@ uses the earlier coarse lattice. A tighter directory
 requires a separate closure proof for this lift or must
 add the needed lifted representatives. Price feasibility,
 surviving source and kernel cost remain open.
+
+## Lift on the tighter candidate lattice
+
+The smaller candidate directory uses the last-count set
+`Tail_n(h) = {min(n−h,4*j) | h > 5 or 4*j ≥ 10−h}` with
+`h = k+x+y`. When h ≤ 5 a capped cell can lie below
+`10−h`, so the coarse lift could produce a disallowed
+uncapped cell at a larger degree. Define
+
+```
+ell(h) = if h > 5 then 0 else up4(10−h)
+R_h(z) = max(up4(z), ell(h))
+z_N = min(N−h, R_h(z)).
+```
+
+Then `R_h(z)` is an admissible multiple of four in the
+definition of `Tail_N(h)`, so z_N belongs to that set.
+It is at least z. If z is already an admissible multiple
+of four, R_h(z)=z. If z is a capped value, lifting
+within the same degree cuts R_h(z) back to z. This proves
+identity on the tighter directory. For composition,
+R_h is monotone and idempotent. An intermediate lifted
+value is between z and R_h(z), so applying R_h to it
+again gives R_h(z). The final cap then yields the same
+direct lift. The age-three last-count constraints only
+weaken with degree, and its block-two zero-last-count
+condition persists, so the identity works there.
+
+For a quotient directory, first apply the lift to the
+original state, then read through the checked canonical
+lookup. Canonical representatives can change when a
+larger z changes invoice eligibility. Apply the order
+to original states and use `Matches` to transport the
+bound through the canonical lookup.
