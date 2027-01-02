@@ -10,7 +10,7 @@ open Attached.Route (row cursor Picked HeadTrail Report)
 open Attached.Route.LowerCall (Safe Preserved)
 open Alias29.U2752.LogHeap.Logical (Inputs Heap Source H₀ shape_zero links_zero leaves)
 open Alias29.U2752.LogHeap.Logical.Traverse (Produced Won FinishAt ValidTag
-  OffersAt together_with_judged_offers allowJoin heapAllowed treeNumber zeroArchive judgeIndex
+  OffersAt OfferCreditClock together_with_judged_offers allowJoin heapAllowed treeNumber zeroArchive judgeIndex
   HeapRows NativeOffer NativeOfferTape NativeOfferStatuses)
 open Alias29.U2752.MaskClasses (row2752)
 open Uniform2752.Digest (Place)
@@ -89,12 +89,12 @@ def LowerOfferSplit (x : Paid) (l : Layer) (s : MachineState) (f : Hash)
     qs = pre ++ search ∧ Builder f l s b pre ∧ (∀ q ∈ pre, common q) ∧ HeapRows x.p l search ∧
     NativeOfferTape l I f H₀ search offers ∧ NativeOfferStatuses l I f (readTarget s) tag offers ∧
     (∀ o ∈ offers, Preserved s o.state) ∧
-    offers.length ≤ Offers.credit l ∧
+    offers.length ≤ Offers.credit l ∧ OfferCreditClock (Offers.credit l) offers ∧
     (tag.isSome = true ↔ t.getReg .x10 = 1) ∧ P I
 
 theorem LowerOfferSplit.classified {P : Inputs → Prop} (split : LowerOfferSplit x l s h t qs P) :
     LowerPacketSplit x l s h qs := by
-  obtain ⟨b,pre,search,_,_,_,eq,build,common,rows,_,_,_,_,_,_⟩ := split
+  obtain ⟨b,pre,search,_,_,_,eq,build,common,rows,_,_,_,_,_,_,_⟩ := split
   exact ⟨b,pre,search,eq,build,common,rows⟩
 
 def LowerReportWithOffers (x : Paid) (l : Layer) (y : ℕ) (s : MachineState) (f : Hash)
@@ -118,7 +118,7 @@ theorem lowerReportWithOfferInputsOfRecords {P : Inputs → Prop} (bounds : Reco
   obtain ⟨a,j,setup,empty,price,ready⟩ := build.setupSeek shared entry.counts
   obtain ⟨cs,room⟩ := ready.caller shared entry.req.pad
   have permit : OffersAt x.p l a := fun z fr => entry.callbackAllowed (ready.frame.trans fr)
-  obtain ⟨tag,rs,v,offers,valid,run,ok,labelled,receipts,judges,frames,credit,models⟩ :=
+  obtain ⟨tag,rs,v,offers,valid,run,ok,labelled,receipts,judges,frames,credit,creditClock,models⟩ :=
     together_with_judged_offers (P := fun q => row2752 q = some (addr (judgeIndex l) x.p))
       f tree ready.seek cs permit (shape_zero l) rfl (links_zero l) .empty zeroArchive
       (fun _ e => e) (fun _ fr => (entry.callbackClass (ready.frame.trans fr)).2)
@@ -140,12 +140,12 @@ theorem lowerReportWithOfferInputsOfRecords {P : Inputs → Prop} (bounds : Reco
   have carry : (a.getMem 0x18f0).toNat = readTarget s :=
     congrArg BitVec.toNat (ready.frame _ (by unfold Safe; decide))
   rw [carry] at judges
-  rw [ready.credit] at credit
+  rw [ready.credit] at credit creditClock
   refine ⟨v,_,qs ++ rs,path.trans (setup.trans search),actual,?_,rep,frame,
     (entry.top.move build.retained).extend banks,
     allowJoin allow ok,aligned,⟨t,qs,rs,I,tag,offers,rfl,build,generic,
       fun q hq => ⟨ok q hq,labelled q hq⟩,receipts,judges,
-      fun o mem => ready.frame.trans (frames o mem),credit,flag,certificate⟩⟩
+      fun o mem => ready.frame.trans (frames o mem),credit,creditClock,flag,certificate⟩⟩
   have enough := Retry.request_room x.p l
   unfold Retry.allowance
   omega

@@ -79,7 +79,7 @@ theorem a5_priced_offer_clock {Q : Type} [DecidableEq Q] {I : Inputs}
     fun t qs b => ⟨I,source t qs b,rfl⟩
   obtain ⟨t,_,z,qs,_,split,one,allowed,timed,_,_,_,following,counts⟩ :=
     a5_matched_handoff_with_offer_inputs launch entry choose yes
-  obtain ⟨b,pre,search,J,tag,offers,eq,build,_,_,tape,status,frames,_,flag,fixed⟩ := split
+  obtain ⟨b,pre,search,J,tag,offers,eq,build,_,_,tape,status,frames,_,_,flag,fixed⟩ := split
   subst J
   have prefix : keys <+: (line l M 1).allPairs.map pack := (List.take_prefix _ _).trans order
   have agreed := tape.catalog_common_prefix cat (entry.catalogue_reads_root I x.h) prefix frames

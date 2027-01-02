@@ -63,6 +63,7 @@ structure RepeatAt (l : Layer) (I : Inputs) (h : Hash) (H G : Heap) (qs : List Q
   frame : Preserved s v
   banks : BankFrame s v
   smaller : slots v < slots s
+  debit : slots v + 1 = slots s
 
 theorem SearchSpan.repeatAt (r : SearchSpan l I h G qs L M s t k)
     (paid : SearchCost l H G L M) (hit : RootHit l I G t)
@@ -70,8 +71,9 @@ theorem SearchSpan.repeatAt (r : SearchSpan l I h G qs L M s t k)
     RepeatAt l I h H G (qs ++ [query (parent l) t]) s v := by
   obtain ⟨seek,env,tree,pos,dec,small,cost⟩ := act.resumeAt hit r.caller.saved ag r.caller.small
   refine ⟨seek,⟨env,tree,pos,small⟩,⟨k+j,r.path.trans act.path,r.trace.trans act.trace,
-    r.nextRoom paid hit.act dec cost⟩,r.transfer.frame.trans act.frame,r.banks.trans act.banks,?_⟩
-  rw [r.transfer.slots_eq] at dec
+    r.nextRoom paid hit.act dec cost⟩,r.transfer.frame.trans act.frame,r.banks.trans act.banks,?_,
+    dec.trans r.transfer.slots_eq⟩
+  have debit := dec.trans r.transfer.slots_eq
   omega
 
 theorem RepeatAt.append {tag : Option Heap} (a : RepeatAt l I h H G qs s v)

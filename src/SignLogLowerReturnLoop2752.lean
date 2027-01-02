@@ -60,6 +60,37 @@ structure NativeOffer (l : Layer) (I : Inputs) where
 def NativeOffer.packet {l : Layer} {I : Inputs} (offer : NativeOffer l I) : Query :=
   query (parent l) offer.state
 
+/-- The current offer keeps the round's remaining credit. Each earlier
+offer consumed one credit. -/
+def OfferCreditClock {l : Layer} {I : Inputs} (initial : ℕ) (offers : List (NativeOffer l I)) : Prop :=
+  ∀ n o, offers[n]? = some o → slots o.state + n = initial
+
+theorem OfferCreditClock.nil {l : Layer} {I : Inputs} (initial : ℕ) :
+    OfferCreditClock (l := l) (I := I) initial [] := by
+  intro n o h
+  simp at h
+
+theorem OfferCreditClock.cons {l : Layer} {I : Inputs} {initial next : ℕ}
+    {o : NativeOffer l I} {remaining : List (NativeOffer l I)}
+    (head : slots o.state = initial) (debit : next+1 = initial)
+    (tail : OfferCreditClock next remaining) : OfferCreditClock initial (o::remaining) := by
+  intro n r read
+  cases n with
+  | zero =>
+    have eq : o = r := Option.some.inj read
+    subst r
+    simpa using head
+  | succ n =>
+    have used := tail n r read
+    omega
+
+theorem OfferCreditClock.ordinal {l : Layer} {I : Inputs} {initial : ℕ}
+    {offers : List (NativeOffer l I)} (clock : OfferCreditClock initial offers)
+    {n : ℕ} {o : NativeOffer l I} (read : offers[n]? = some o) :
+    initial - slots o.state = n := by
+  have charge := clock n o read
+  omega
+
 /-- The exact native search from the round entry to its offer. -/
 structure NativeOfferRound (l : Layer) (I : Inputs) (h : Hash) (H : Heap) where
   start : MachineState
@@ -115,7 +146,7 @@ def TogetherWithJudgedOffers (p : Place) (l : Layer) (I : Inputs) (h : Hash) (H 
     (∀ q ∈ qs, P q) ∧ NativeOfferTape l I h H qs offers ∧
     NativeOfferStatuses l I h (s.getMem 0x18f0).toNat tag offers ∧
     (∀ o ∈ offers, Preserved s o.state) ∧
-    offers.length ≤ slots s ∧
+    offers.length ≤ slots s ∧ OfferCreditClock (slots s) offers ∧
     ∀ b, AtSeek l I H b → Caller l I b → Side l s b →
       ∃ v, FinishRun l I h H b tag qs v
 
@@ -153,7 +184,7 @@ theorem together_with_judged_offers {P : Query → Prop} {H : Heap} {s : Machine
   case neg =>
     obtain ⟨v,done⟩ := r.fail cost active
     refine ⟨none,qs,v,[],trivial,done,allow,classified,.miss at0 shape charge active,.miss,
-      by intro o mem; cases mem,Nat.zero_le _,?_⟩
+      by intro o mem; cases mem,Nat.zero_le _,OfferCreditClock.nil _,?_⟩
     intro b seek cb _
     obtain ⟨y,i,other⟩ := run b seek cb
     exact other.fail cost active
@@ -205,8 +236,11 @@ theorem together_with_judged_offers {P : Query → Prop} {H : Heap} {s : Machine
       intro o mem
       rw [List.mem_singleton.mp mem]
       exact r.transfer.frame
+    have clock : OfferCreditClock (slots s) [round.offer] := by
+      have debit : slots s-1+1 = slots s := by have := cs.pos; omega
+      exact OfferCreditClock.cons r.transfer.slots_eq debit (OfferCreditClock.nil _)
     refine ⟨tag,calls,v,[round.offer],valid,r.finish cost active act mine,ok,carryClass,.final round,judges,frames,
-      cs.pos,?_⟩
+      cs.pos,clock,?_⟩
     intro b seek cb sd
     obtain ⟨y,i,c,z,m,other,rh,action,eq,resp,_⟩ := peer b seek cb sd
     rw [mode] at resp
@@ -218,7 +252,7 @@ theorem together_with_judged_offers {P : Query → Prop} {H : Heap} {s : Machine
     have first := r.repeatAt cost hit act mine
     have nextPermit : OffersAt p l v := fun w fr =>
       permit w (first.frame.trans fr)
-    obtain ⟨tag,rs,w,offers,valid,tail,allowTail,tailClass,receipts,judges,tailFrames,tailCredit,models⟩ :=
+    obtain ⟨tag,rs,w,offers,valid,tail,allowTail,tailClass,receipts,judges,tailFrames,tailCredit,tailClock,models⟩ :=
       together_with_judged_offers h tree first.seek first.caller
       nextPermit hit.shape active lk built saved fromRow
       (fun t fr => callback t (first.frame.trans fr))
@@ -237,7 +271,8 @@ theorem together_with_judged_offers {P : Query → Prop} {H : Heap} {s : Machine
     refine ⟨tag,calls ++ rs,w,round.offer :: offers,valid,first.append tail,allowJoin ok allowTail,
       fun q mem => (List.mem_append.mp mem).elim (carryClass q) (tailClass q),
       .more round (act.resume_screened_false mine rfl) receipts,
-      .resume round.offer (act.resume_screened_false mine carry) judges,frames,credit,?_⟩
+      .resume round.offer (act.resume_screened_false mine carry) judges,frames,credit,
+      OfferCreditClock.cons r.transfer.slots_eq first.debit tailClock,?_⟩
     intro b seek cb sd
     obtain ⟨y,i,c,z,m,other,rh,action,eq,resp,nextSide⟩ := peer b seek cb sd
     rw [mode] at resp

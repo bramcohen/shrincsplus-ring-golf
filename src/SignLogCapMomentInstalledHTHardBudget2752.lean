@@ -70,7 +70,7 @@ private theorem lower_hard_schedule (l : Layer) :
 theorem lower_offer_split_hard {x : Paid} {d w u s t : MachineState} {l : Layer} {y : ℕ}
     {h : Hash} {qs : List Query} {P : Inputs → Prop} (entry : Entry x d w l y u s)
     (split : LowerOfferSplit x l s h t qs P) : listBlocks qs ≤ lowerHardBlocks l := by
-  obtain ⟨b,pre,search,I,_,offers,eq,build,_,rows,tape,_,_,limit,_,_⟩ := split
+  obtain ⟨b,pre,search,I,_,offers,eq,build,_,rows,tape,_,_,limit,_,_,_⟩ := split
   rw [eq,lower_packet_blocks entry build rows]
   exact (Nat.add_le_add_left (native_lower_search_hard tape limit) _).trans (lower_hard_schedule l)
 
