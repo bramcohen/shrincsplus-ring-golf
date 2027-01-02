@@ -16,6 +16,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
    sharedData sharedRelease_of_tape)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
 open CappedWriter (size)
 open Channel
 open scoped Classical
@@ -56,6 +57,22 @@ theorem seededSharedAtDraw
     (seededIssuedEvidence a Q input b₀ desks d (pinnedReads f) menu
       (sites a Q) S.back (trials a Q)) S.readout release
 
+theorem seededSharedAtDraw_of_tape
+    {policy : RawTable → Coins → History size → Query → Bool}
+    (factor : ∀ t : SeededMember a Q input, d.release t =
+      policy t.val.2.1.1 (coinAt (seededTags a Q input) a (domain a Q)
+        (Tp (min 4 (Q - 2)) × Fin (decoded a Q input).N) t.val)) :
+    let S := seededSharedPopulation a Q input desks b₀ d f menu point complete
+    letI := S.memberTab
+    AtDraw S.rows Q (sites a Q) S.back (trials a Q) := by
+  let S := seededSharedPopulation a Q input desks b₀ d f menu point complete
+  letI := S.memberTab
+  apply seededSharedAtDraw a Q input desks b₀ d f menu point complete
+  exact sharedRelease_of_tape input (seededPinnedData a Q input desks b₀ d menu) (pinnedReads f)
+    (bank a Q) Q (seededPaidTag a Q input b₀) (seededPaidAccepted a Q input)
+    (sites a Q) S.back (trials a Q) S.readout factor
+
+#print axioms seededSharedAtDraw_of_tape
 #print axioms seededSharedPopulation
 #print axioms seededSharedAtDraw
 end
