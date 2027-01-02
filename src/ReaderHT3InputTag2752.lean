@@ -424,6 +424,61 @@ theorem bounded_halt_of_owner_offer {x : Paid} {u v t : MachineState} {n : ℕ}
 #print axioms inputLeaves_eq_shifted_scanInput
 #print axioms reached_paid_clear_carry
 #print axioms firstShot_ringCut_of_clear
+section ExecutePrefix
+
+open Alias29.U2752.KeygenPath (selfRunUntil selfRunUntil_sim)
+open ShrincsGolfCandidate.S2795.Machine.Base (ExecSim)
+
+private theorem execSim_same_terminal (run : OracleComp HashSpec Execution) :
+    ExecSim (fun e b _ _ => (e.exit, e.state) = (b.exit, b.state)) run run := by
+  induction run using OracleComp.inductionOn with
+  | pure e => exact .pure rfl
+  | query_bind q next ih => exact .query_bind ih
+
+/-- The stopped run consumes the same fuel and reaches the same state in
+the ordinary interpreter. -/
+theorem execute_through_stopped_run {image : Image} {h : Hash} {stop : MachineState → Prop}
+    {s : MachineState} {k fuel : ℕ} (room : k ≤ fuel) :
+    let stopped := evalWithAnswerFn h (selfRunUntil image stop k s)
+    let whole := evalWithAnswerFn h (Riscv.execute image fuel s)
+    let rest := evalWithAnswerFn h (Riscv.execute image (fuel - stopped.2.steps) stopped.1)
+    (whole.exit, whole.state) = (rest.exit, rest.state) := by
+  let continuation := fun (out : MachineState ×
+      ShrincsGolfCandidate.S2795.Machine.Base.ExecCost) =>
+    Riscv.execute image (fuel - out.2.steps) out.1
+  have lock := selfRunUntil_sim image stop k s
+  have simulation :
+      ExecSim (fun e b _ _ => (e.exit, e.state) = (b.exit, b.state))
+        (Riscv.execute image fuel s) (selfRunUntil image stop k s >>= continuation) := by
+    refine lock fuel room continuation _ ?_
+    rintro t out cost ⟨rfl, _⟩ _
+    exact execSim_same_terminal (continuation (t, cost))
+  have terminal := simulation.eval h
+  simpa only [evalWithAnswerFn_bind, continuation] using terminal
+
+/-- A stopped prefix transfers to execute with exactly its certified step count. -/
+theorem execute_through_prefix {image : Image} {h : Hash} {stop : MachineState → Prop}
+    {s t : MachineState} {n : ℕ} (path : Prefix image h stop s t n) (fuel : ℕ) :
+    let whole := evalWithAnswerFn h (Riscv.execute image (fuel + n) s)
+    let rest := evalWithAnswerFn h (Riscv.execute image fuel t)
+    (whole.exit, whole.state) = (rest.exit, rest.state) := by
+  let stopped := evalWithAnswerFn h (selfRunUntil image stop n s)
+  have atZero := path 0
+  change (stopped.1, stopped.2.steps) = (t, n + 0) at atZero
+  have endpoint := Prod.mk.inj atZero
+  have terminal := execute_through_stopped_run
+    (image := image) (h := h) (stop := stop) (s := s) (k := n) (fuel := fuel + n) (by omega)
+  change
+    let whole := evalWithAnswerFn h (Riscv.execute image (fuel + n) s)
+    let rest := evalWithAnswerFn h (Riscv.execute image (fuel + n - stopped.2.steps) stopped.1)
+    (whole.exit, whole.state) = (rest.exit, rest.state) at terminal
+  simpa only [endpoint.1, endpoint.2, Nat.add_zero, Nat.add_sub_cancel] using terminal
+
+#print axioms execute_through_stopped_run
+#print axioms execute_through_prefix
+
+end ExecutePrefix
+
 #print axioms bounded_offer_of_ringCut_and_activeObservation
 #print axioms offer_of_ringCut_and_activeObservation
 #print axioms bounded_halt_of_owner_offer
