@@ -444,12 +444,13 @@ compared with verifier start at 08:03:54 UTC. Those file and process
 timestamps measure about 4,438 s for setup, challenge export and
 the Solution build. The first observed `Building Solution` marker
 was 08:28:49 UTC; output buffering may delay that marker. The
-remaining roughly 14,486 s were spent in comparator replay before
-the kill. Five-second cgroup samples recorded about 23,002 CPU s,
+remaining roughly 14,486 s included Solution export and comparator
+replay before the kill. The run recorded no separate export-complete
+timestamp. Five-second cgroup samples recorded about 23,002 CPU s,
 24 GiB peak memory, and zero swap by the end. The kernel journal
 named `task=comparator` and `global_oom`.
 
-This is a right-censored replay duration. No acceptance verdict or
+This is a right-censored post-build duration. No acceptance verdict or
 completed VM-to-venue transfer factor follows. The official venue
 leader result was 34,056 s, whereas this VM run supplies only an
 18,924 s lower bound under concurrent host load. The candidate
