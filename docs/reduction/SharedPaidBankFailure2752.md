@@ -55,8 +55,8 @@ frame from that ring to the handler. Form the full retry state at the ring using
 For the `SavedWord` component of `StableWord`, split it into `RetryWord` and
 `pathSeed` and apply the corresponding alternatives of `LowerFrame.route`.
 The `CountCell` component is exactly the exposed count frame. The history/log
-component follows from `LowerFrame.full`; the two counters and the place word
-are in `Counter` in that same frame. The resulting saved place and handler PC
+component follows from the bitmap and log frames. The two counters come from
+`Counter`, and the place word from `Frame.index_word`. The resulting saved place and handler PC
 form `FailureAt' t x.p .owner`. Move the ring bank through the exposed kept
 frame. The original paid Owner tape ends at exactly this handler. On success,
 `packed` takes the typed result to the terminal state with `issued = true`

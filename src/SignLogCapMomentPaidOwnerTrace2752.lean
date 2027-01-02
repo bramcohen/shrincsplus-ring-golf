@@ -38,7 +38,18 @@ theorem Front.owner_timed_stop {x : Paid} {d w u s a b : MachineState} {y : ℕ}
     exact ⟨t,qs,timed,off,.inr ⟨pc,base.trans stack,frame.trans after,
       countTrans s v t count lastCount,kept.trans lastKept⟩⟩
 
-/-- The same physical ring reached by the launch carries the permitted Owner window. -/
+/-- Keep the frame from the actual scan to the physical Owner ring. -/
+theorem launch_owner_timed_stop_kept {x : Paid} {d w u : MachineState} {y : ℕ}
+    (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) (init : nextBank .ht0 x.v) :
+    ∃ (s t : MachineState) (qs : List Query), Prefix image x.h ownerStop u s 359 ∧
+      Ring retryExtra x.old d x.p x.n x.k s ∧ HasCounts s ∧ BankFrom x.old s ∧
+      TimedCalls x.h image s t qs ∧ (∀ q ∈ qs, q ∉ Set.range (message x.entry)) ∧
+      (Typed t ∨ (t.pc = 0x8ce8 ∧ t.getReg .x2 = 0x18d0 ∧
+        LowerFrame s t ∧ countFrame s t ∧ Kept s t)) := by
+  obtain ⟨s,a,b,front,rows⟩ := firstSeeksWithRows launch ready
+  obtain ⟨t,qs,timed,off,out⟩ := front.owner_timed_stop (Live.pairedSeeks front rows launch init)
+  exact ⟨s,t,qs,front.pre,front.ring,front.table,front.topBank,timed,off,out⟩
+
 theorem launch_owner_timed_stop {x : Paid} {d w u : MachineState} {y : ℕ}
     (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) (init : nextBank .ht0 x.v) :
     ∃ (s t : MachineState) (qs : List Query), Prefix image x.h ownerStop u s 359 ∧
@@ -46,11 +57,11 @@ theorem launch_owner_timed_stop {x : Paid} {d w u : MachineState} {y : ℕ}
       TimedCalls x.h image s t qs ∧ (∀ q ∈ qs, q ∉ Set.range (message x.entry)) ∧
       (Typed t ∨ (t.pc = 0x8ce8 ∧ t.getReg .x2 = 0x18d0 ∧
         LowerFrame s t ∧ countFrame s t ∧ Kept s t)) := by
-  obtain ⟨s,a,b,front,rows⟩ := firstSeeksWithRows launch ready
-  obtain ⟨t,qs,timed,off,out⟩ := front.owner_timed_stop (Live.pairedSeeks front rows launch init)
-  exact ⟨s,t,qs,front.pre,front.ring,front.table,timed,off,out⟩
+  obtain ⟨s,t,qs,pre,ring,table,_,trace,off,ending⟩ := launch_owner_timed_stop_kept launch ready init
+  exact ⟨s,t,qs,pre,ring,table,trace,off,ending⟩
 
 #print axioms Front.owner_timed_stop
+#print axioms launch_owner_timed_stop_kept
 #print axioms launch_owner_timed_stop
 
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
