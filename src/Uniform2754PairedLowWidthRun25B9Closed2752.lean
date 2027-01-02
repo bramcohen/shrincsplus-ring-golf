@@ -6,6 +6,7 @@ import Uniform2754PairedLowTrim
 import Uniform2754PairedLowWidthRun25B10Closed2752
 namespace Alias29.PairLite.Tape.P1.Compact.WidthRun25B9
 open FastRows
+open MaskColumns (F P M)
 set_option maxRecDepth 66000
 set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
@@ -15,20 +16,16 @@ def mask : Nat := (eval% MaskColumns.widthMask "2eFu|I~5H~cr>*Ua1:0<zpV4u)dKfRV7
 def offers : Columns := MaskColumns.offers mask raw
 def enormous := MaskColumns.enormous raw 25
 def result := layer 25 raw offers enormous
-theorem wideFits : MaskColumns.fits (MaskColumns.wideDigit raw) (3*(25+1)) = true := by decide +kernel
-#print axioms wideFits
-theorem broadOK : wideTest 25 raw enormous = true :=
-  MaskColumns.wide_of_fits wideFits
-#print axioms broadOK
-theorem fits0 : MaskColumns.fitsSlice mask raw 0 1 = true := by decide +kernel
-#print axioms fits0
-theorem fits1 : MaskColumns.fitsSlice mask raw 1 3 = true := by decide +kernel
-#print axioms fits1
-theorem fits4 : MaskColumns.fitsSlice mask raw 4 3 = true := by decide +kernel
-#print axioms fits4
-theorem fits7 : MaskColumns.fitsSlice mask raw 7 2 = true := by decide +kernel
-#print axioms fits7
-theorem allFits : MaskColumns.fitsSlice mask raw 0 9 = true :=
-  (MaskColumns.appendFits fits0 (MaskColumns.appendFits fits1 (MaskColumns.appendFits fits4 fits7)))
-#print axioms allFits
+theorem broadOK : wideTest 25 raw enormous = true := MaskColumns.wide_of_fits (by decide +kernel)
+private theorem f0 : F mask raw 0 1 := by decide +kernel
+theorem part0 : test raw offers 0 1 = true := P f0
+private theorem f1 : F mask raw 1 3 := by decide +kernel
+theorem part1 : test raw offers 1 3 = true := P f1
+private theorem f4 : F mask raw 4 3 := by decide +kernel
+theorem part4 : test raw offers 4 3 = true := P f4
+private theorem f7 : F mask raw 7 2 := by decide +kernel
+theorem part7 : test raw offers 7 2 = true := P f7
+theorem digits : coherentCheck offers = true :=
+  MaskColumns.coherent_of_all (M (M (M (f0) f1) f4) f7)
+#print axioms digits
 end Alias29.PairLite.Tape.P1.Compact.WidthRun25B9
