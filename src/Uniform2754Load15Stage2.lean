@@ -10,5 +10,5 @@ namespace Alias29.Integer.Recover.Load15
 set_option maxRecDepth 75000
 set_option maxHeartbeats 150000000
 set_option exponentiation.threshold 1400000
-theorem q2 : Tree.test a2 t2 = true := Tree.join _ t2 (Tree.join _ t2.left q2LL q2LR) (Tree.join _ t2.right q2RL q2RR)
+theorem q2 : Tree.test a2 t2 = true := Tree.join8p _ _ q2LLL q2LLR q2LRL q2LRR q2RLL q2RLR q2RRL q2RRR
 end Alias29.Integer.Recover.Load15
