@@ -755,6 +755,57 @@ theorem exists_off_window_frame_mismatch {coin : Draw} (u : Snapshot (domain a Q
       k goodWord bad live accepted invalid outside
   exact ⟨k, v, target, raw, coin, live', reference, placed, mismatch⟩
 
+theorem live_keep_nonempty (f : Failures)
+    (usable : Short2755.Primary.RootGame.CellChoice.Build.KeyTail.usable f) :
+    (FrameDigest.keep f).Nonempty := by
+  have bound := _root_.Alias29.usable f.leaf f.branch f.suffix f.top (Fintype.card_fin 512)
+    usable.1 usable.2.1 usable.2.2.1 usable.2.2.2
+  by_contra empty
+  rw [_root_.Alias29.live_eq, Finset.sum_eq_zero] at bound
+  · omega
+  · intro p hp
+    apply if_pos
+    by_contra survives
+    exact empty ⟨p,Finset.mem_filter.mpr ⟨hp,survives⟩⟩
+
+theorem live_off_window_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
+    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (m : Message)
+    (live : frameLive a Q input u.posteriorOrdinary x.1 = true)
+    : ∃ goodWord : BitVec 256,
+    ∃ (k : Salt × Message) (v : Snapshot (domain a Q) coin),
+      k.2 = m ∧ v.raw = u.raw ∧ v.privateCoin = u.privateCoin ∧
+      frameLive a Q input v.posteriorOrdinary x.1 = true ∧
+      TopReplay.normalized v.raw (v.reference (bank a Q)) =
+        TopReplay.normalized u.raw (u.reference (bank a Q)) ∧
+      TopReplay.normalized v.raw (v.placed (bank a Q)) =
+        TopReplay.normalized u.raw (u.placed (bank a Q)) ∧
+      (let r := posteriorPlacedRowWith a Q input v x owner menu game shell tree rule
+       r.signing.digest r.menu (v.placed (bank a Q)) k = none ∧
+         frameDecoder a Q input v.raw v.posteriorOrdinary x.1
+           (observedWords a Q v.posteriorOrdinary k) = some goodWord.toFin) := by
+  let old := posteriorSourceWith a Q input u x owner menu
+  let f := rowDecisions a Q input u.posteriorOrdinary x.1
+  have usable : Short2755.Primary.RootGame.CellChoice.Build.KeyTail.usable f := by
+    simpa only [frameLive,decide_eq_true_eq] using live
+  obtain ⟨p,kept⟩ := live_keep_nonempty f usable
+  obtain ⟨w,hit⟩ := Uniform2752.Digest.KeptTokens.exists_picked old.pair p
+  have carry : Uniform2752.Reader.ConcreteKernel.InstalledPosterior.carryOfTop
+      u.raw u.posteriorOrdinary = pairCarry old.pair :=
+    source_pair_carry a Q input u x owner menu
+  have on : (frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w).isSome = true := by
+    rw [frameDecoder,carry_shift,carry,FrameDigest.decoder_isSome_iff_pick]
+    exact ⟨p,hit,(FrameDigest.allowed_iff_usable_keep _ _ _).mpr ⟨usable,kept⟩⟩
+  rcases frameDecoder_shape a Q input u.raw u.posteriorOrdinary x.1 w with off | accepted
+  · simp [off] at on
+  exact ⟨w,exists_off_window_frame_mismatch a Q input u x owner menu game shell tree rule
+    m w _ live accepted Uniform2752.Digest.KeptTokens.all_ones_invalid⟩
+
+#print axioms live_keep_nonempty
+#print axioms live_off_window_mismatch
+
 theorem placed_digest_live_frame_eq_after_digest_misses {coin : Draw} (u : Snapshot (domain a Q) coin)
     (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
     (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
