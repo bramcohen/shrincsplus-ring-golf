@@ -630,6 +630,11 @@ theorem sT4 (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad 
     (rfl), fun a => by simp only [SymState.toState_getMem, bT4.res, memEval, Addr.eval, E.eval, BinOp.eval]; rfl⟩
   rw [SymState.toState_pc]; dsimp only [bT4.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl
 
+#print axioms Stp.ofSlice
+#print axioms sA
+#print axioms sB
+#print axioms sF
+
 end Alias29.Images.FieldTree.Sr
 
 end E1SrSortBlk
