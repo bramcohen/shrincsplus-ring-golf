@@ -71,18 +71,13 @@ set_option exponentiation.threshold 400000
 
 def {prefix}Data{b} : Nat := 0x{''.join(reversed(fields))}"""]
 
-    def split(start, n, d):
+    def split(n):
         if n <= limit:
-            data = ''.join(reversed(fields[start:start+n]))
-            name = f"checked{b}_{start}"
-            parts.append(f"private theorem {name} : verify ({oracle} {b}) {d} {n}\n"
-                         f"    0x{data} = true := by decide +kernel")
-            return [f"  exact {name}"]
+            return ["  decide +kernel"]
         k = n//2
-        return ([f"  refine verifyJoin (n := {n}) (by decide) ?_ ?_"]
-                + split(start, k, d-1) + split(start+k, n-k, d-1))
+        return [f"  refine verifyJoin (n := {n}) (by decide) ?_ ?_"] + split(k) + split(n-k)
 
-    proof = "\n".join(split(0, size, depth))
+    proof = "\n".join(split(size))
     parts.append(f"""theorem {prefix}Valid{b} :
     verify ({oracle} {b}) {depth} {size} {prefix}Data{b} = true := by
 {proof}
