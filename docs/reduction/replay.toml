@@ -1745,6 +1745,14 @@ note = "RetainWidthProduct2752.md"
 line_count = 1
 sha256 = "2d570e656bcb9d60b02267079bc1db23aa416f80f2a7ef44ca393fd6c9904685"
 
+[SecurityClosureSweep2752]
+note = "SecurityClosureSweep2752.md"
+commits = ["87924eee01dd9416a1625140ab46e374455db805"]
+lines = [
+  "cumulative local modules 7840 14620 14621",
+  "local imports 27894",
+]
+
 [SignLogCapFreshDescend2752]
 note = "SignLogCapFreshDescend2752.md"
 line_count = 1
