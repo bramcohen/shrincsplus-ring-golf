@@ -147,11 +147,65 @@ rounding, so do not cancel a factor before the final rounding
 unless the corresponding division identity is proved.
 
 The earlier 169,392-slot estimate used a different shaped directory.
-To price a checker, record the number of certified dependencies
-and the maximum bit length after the conversion to quotients.
-Any work to compute local cohort coefficients remains in the
-budget. If computing them expands the previous dense kernel,
-store shared coefficient rows or choose a smaller local
-certificate. Pair the q=28 checker with the existing q=6
-control and count only the incremental removed source.
+Pair the q=28 checker with the existing q=6 control and count only the
+incremental removed source.
 [Shaped and dense estimates](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8295819959)
+
+## Exact quotient test and arithmetic budget
+
+The local test can avoid evaluating both ceilings on a large
+continuation sum. Let U = `unitSize n`, D = `Packed.scale u b n 1`,
+and assume D is positive. Store each next-page value as U times
+its code. After rewriting the continuation in its positive-sum
+form, use distributivity to express its exact cost as U times W,
+where W is the same sum applied to the next-page codes. For
+invoice charge C and proposed output code Z, the exact test is
+
+```text
+Packed.upward ((C + 12) * D) U + W ≤ Z * D.
+```
+
+In fact `roundLE` reduces the row bound to
+`(C + 12) * D + U * W ≤ Z * U * D`. If `Z * D < W`, both that
+inequality and the test fail because U is positive. Otherwise
+subtract U times W, factor U from the right-hand side, and apply
+`ceilLE` at denominator U. This gives the displayed test, including
+the zero case. For b=10 use W = 0 because `advance` drops the whole
+continuation. If W stores an upper bound on the scaled cost, the
+sufficient direction is already `rowLE`. Thus even the approximate
+variant can use the same integer test.
+
+For a low row, let d = e+l and j = k+d. In `Packed.amount` and
+`applyRow`, group coefficients by d, the outgoing s, the Boolean o,
+and the tag class a = 0 or a > 0. At fixed d the state addressed by
+`next` is independent of e and l. For the nonzero tag class,
+`nextSame` identifies tags 1 and 2. The coefficient for each group
+is the sum, over e = 0 through d and tags in its class, of the
+original product of the unpacked rate coefficient, the two scale
+powers from `amount` and `bump`, and `fetch`. This is an exact finite
+sum reindexing by distributivity. Coefficients outside the support
+of the rate polynomial are zero. The result uses only one quotient
+lookup and multiplication per group. For pool lookups s > 10, one
+may also merge both tag classes. The count below keeps both.
+
+For a checked fine state with initial k, the number of low groups
+is bounded by `4 * sum(d=0..c, k+d+1)`. Take c = n-k at page
+zero and c = 10-k at all later pages. Summing this bound using the
+directory counts by k gives 34,220 groups per root page, 203,984 per
+opening page and 4,322,928 per nonterminal shared suffix page when
+n = 28. The three-width total is at most 35,298,036 grouped
+low multiplications. These bounds include zero coefficients and do
+not price forming the groups. In particular, doing every low
+dot product by a naive scalar loop needs its own kernel budget.
+The existing `combined` in `LateDirectJumpRun` illustrates an
+evaluation scheme using packed products.
+
+The exact high dot product depends only on the page, width, input
+Boolean, k and cut. Share it across all fine states with that
+Boolean and k. Pool rows use cut zero as a separate entry. At q=28
+there are at most 80 distinct high dot products per nonterminal
+page, consisting of 58 possible pool inputs and 22 possible fine
+inputs for k ≤ 10. Page zero has no high summands. Page ten has no
+continuation. This bounds the complete three-width schedule by
+880 high dot products. Publish the low grouping or packed block
+count and the high sharing count with any kernel-time claim.
