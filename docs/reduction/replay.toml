@@ -2912,6 +2912,6 @@ lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
 [ConcreteStageCoupling2752]
 note = "ConcreteStageCoupling2752.md"
 lines = [
-  "CERT326C_FINITE_MODEL: phys_only_valid=0 joint_bij_pairs=4096 toy_bad_cap=29/32 joint_split_ok=True",
-  "CERT326C_BUDGETS: owner_full=[785257, 791337, 809481] ht_full=[998022, 1197513, 1437455] ht_res=[95406, 101520, 101064] loss_sec_spare_pct=[99.98, 99.05, 98.74, 98.32]",
+  "CERT326C_COORDS: owner_old=[779071, 785439, 804415] owner_lim=[1213876, 1220244, 1239220] ht_old=[993926, 1194537, 1433359] ht_lim=[1198224, 1194537, 1433359] ht_res=[95406, 101520, 101064]",
+  "CERT326C_BUDGETS: loss_sec_spare_pct=[99.98, 99.05, 98.74, 98.32] bad_margins=['1.833732e-07', '2.097420e-08', '5.165320e-10', '1.900560e-11'] surcharge_ok=True",
 ]
