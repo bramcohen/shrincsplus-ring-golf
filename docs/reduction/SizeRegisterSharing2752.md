@@ -66,3 +66,14 @@ count of the single-line brace expressions starting with
 and 695 distinct strings. All copies after the first add up to
 19,867 B before charging arguments and references. Local variables
 can differ between occurrences. No extra credit is taken.
+
+## Packed measurement
+
+Using the reproduction above with packer
+`17953096b66545ace60eec520c5f2be8699db627`, the pinned venue
+checker counted 54,414,479 B before and 54,373,380 B after rewriting,
+a measured reduction of 41,099 B. Both trees have 583 entries.
+The pass changed 635 of 1,060 sites across 29 files, inlined 943
+bindings and added 667 aliases. Different atom lengths after name
+shortening affect the profitability test. Both submissions exceed
+32 MiB. Full packed elaboration and comparator checks remain gaps.
