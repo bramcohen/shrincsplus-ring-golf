@@ -74,3 +74,46 @@ proofs. This preserves equality of starts at equal carries.
 The old independent owner's word-5120 conclusion is not used
 by any of these consumers, so the new function only claims
 LocalSeek and High.
+
+## Focused reads after both normalizations and the message splice
+
+Let h be the extension of an ordinary table B, let S be the pinned
+seed, let raw be its raw ticket, and let Y be spliceMsg applied to
+normalizedShift raw S B. Compare the ordered focused hash at
+ordinaryZeros S h p with the hash used by paidBase, namely
+Owner.extend p (focus E p (fun j => Y (leaf.block p j))).
+
+A classified chain query has no row because it lies in G2752.
+For any existing row, canonical upper normalization therefore
+fixes the value after the quarter shift. The row also excludes
+the message table by row_off_msg. Consequently Y at any row
+coordinate is exactly the quarter-shifted B there. This applies
+to the owner block, including its canonical quarter coordinates.
+
+The deep zeros in the quarter permutation equal ordinaryZeros
+S h. Use labels_eq between the two extensions of B and mask B.
+The nonseed, nonout query in that lemma is deepQuery at the
+corresponding location and generated operands, belongs to the
+domain by Bank.included, and is fixed by mask_deep_query.
+After identifying U, the two definitions use the same locator.
+
+At each allowed query, establish row2752 q = some (.leaf p)
+and E p q. A public query supplies the row and its Direct low
+byte excludes a quarter. For a dependency split at t.val < 2
+and at k. For the early join the row is zero, and for both unary
+forms the degree is 6 minus k.val, below 7. Their position is
+widen (packed p), so ringRowAt gives their owner row. A quarter
+packet has row one and degree seven, so ring_inj excludes them
+from the quarter set. These cases satisfy lowAt. The remaining
+dependency is the canonical quarter packet at cell o h i, whose
+row follows from ringRowAt and whose index witnesses E. All
+allowed cases have q.1 = 0 and so belong to the domain.
+
+Use this domain coordinate and the row equality as the actual
+leaf index, with leaf.block projecting to the original coordinate.
+Owner.on_row and E therefore give Y at q. For public and low
+queries focusedSame gives h q, and phiShift_off_quarter fixes the
+table there. For a canonical quarter focusedQuarter gives h at
+the actual packet with ordinaryZeros, which agrees with Y at the
+canonical one by phiShift_at_zero and the deep-zero equality.
+This proves equality on allowed queries only.
