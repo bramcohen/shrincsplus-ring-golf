@@ -9,7 +9,7 @@ open Cut
 namespace Single
 variable {H : Type} [Fintype H] [DecidableEq H] {b : ℕ}
 section
-    {k : Fin 3} {z : Core k} {T : Tail H} {Y : Bill H}
+variable {k : Fin 3} {z : Core k} {T : Tail H} {Y : Bill H}
 structure Ranked (k : Fin 3) (z : Core k) (b : ℕ) (T : Tail H) (Y : Bill H) : Prop where
   low : ∀ e a r,0 ≤ T e a r
   high : ∀ i g,0 ≤ Y i g
@@ -45,7 +45,7 @@ theorem pinned (hb : b ≤ 11) (o : Ranked k z b T Y) (d : Bool)
 #print axioms pinned
 end
 
-    {k : Fin 3} {z : Core k} {T : Tail H} {Y : Bill H}
+variable {k : Fin 3} {z : Core k} {T : Tail H} {Y : Bill H}
 theorem rankSum (hb : b≤11) (o : Ranked k z b T Y) (d : Bool) :
     (∑ a : H → Core k, avg (localFee (routeOf k z) (routeOf k ∘ a) b 0 T false)) ≤
       (2:ℚ)^(44*Fintype.card H) *
