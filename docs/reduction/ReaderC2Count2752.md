@@ -89,3 +89,30 @@ uses row 6. Restrict the nonnegative suffix sum to these indices. This
 lower bound holds for any fixed desk on this signing branch, including
 the default desk. It gives no credit for a halted root and does not assert
 that a particular installed population contains a signing branch.
+
+## Presence from the two exact counts
+
+At bundle E 7c16240792 the installed usable-tag premise follows
+without a new fresh-tag hypothesis. Use the equality observation_count,
+not its one-sided consequence observation_count_le. The following
+identities are exact, measured from ReaderSourceObservation2752,
+ReaderConcretePopulation2752 and Uniform2752ReaderTags.
+
+Write X = Ω × Fin (2^128) × Fin (2^128) with Ω = S.P.space (Q−6).
+The measured replication factor is W = 2^128 · 2^128, so |X| = W |Ω|.
+For each b use b itself as fallback and sum the counts for tag b over
+all observations y. The law atomLaw is a ProbComp with total mass one.
+The joint fibres partition the b-fibre. All summands are nonnegative,
+so castQ commutes with this sum and reflects equality. Consequently
+
+    |{i : tag i = some b}| / |X| = T.w b.
+
+If X is empty there is no point to check. Otherwise summing over b
+counts each present point exactly once. By tag_total this gives
+|present| = (1 − lostMass) |X|. Independently S.count gives
+|unusable in X| = W · lostMass · |Ω|. Hence |usable| = |present|.
+By S.idle_of_unusable the present set is a subset of the usable set.
+Equality of finite cardinalities gives equality of these sets. This
+also works with an empty tag type since no global fallback was chosen.
+It discharges tag presence for fixed_iff. Price and mark feasibility
+remain distinct obligations.
