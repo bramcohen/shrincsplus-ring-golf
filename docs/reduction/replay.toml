@@ -3030,3 +3030,24 @@ needs = ["git"]
 commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
 line_count = 7
 sha256 = "c19e863359a2f2aa859d1d298dada93b6fe76a5086c4b2d6b9d97df94e82b745"
+
+[size_late_origins_2752]
+note = "SizeBalanceBlocks2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 10
+sha256 = "281e67a1008376312c449f32c02d6f90e070bb0682f1f6f7a1b99c11eabc7e11"
+
+[size_late_shared_2752]
+note = "SizeBalanceBlocks2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 3
+sha256 = "8eac4da3039ecad73798d84ded6ee2070df730dc3ae8f6ee0401f8218c68ae9a"
+
+[size_late_extremes_2752]
+note = "SizeBalanceBlocks2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 4
+sha256 = "3e231e6c052368c92c8a055029c45984dda198db3f21a57dae1bc1f926680aed"
