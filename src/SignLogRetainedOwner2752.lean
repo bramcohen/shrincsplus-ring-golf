@@ -36,7 +36,7 @@ def OwnerBorn (oracle : Hash) (p : Place) (h : Height) (A : ℕ → ℕ)
       ∃ a n k r m v, MatchedRow h A c a s j n k r ∧ Drawn c j n ∧
         HT3.Matched.Table s (c j) m ∧ TopHash.slot s = w (A j+32*i) ∧
         HT3.Matched.Record s v (oracle (request s)) m ∧ RowCopy v u (A j+32*i)) ∨
-     (h.count ≤ j ∧ Layout h A c s ∧ AtTip h c s j ∧ OfferAt p s ∧
+     (h.count ≤ j ∧ Layout h A c s ∧ AtTip h c s j ∧ OfferAt p s ∧ Stores.Menu.High s now ∧
       Cache.RootAt oracle L s u now h.tip (Stores.Owner.Heap.baseAt j) (A j) i))
 
 structure Origins (x : Paid) (h : Height) (A c : ℕ → ℕ) (L : Finset (Cache.Slot h))
@@ -50,14 +50,25 @@ theorem Origins.empty {d₀ w₀ y z₀ b₀ : MachineState} {target : ℕ}
     (front : Front x d₀ w₀ target y z₀ s b₀) (rows : OrdinaryRows x s) : Origins x h A (fun _ => 0) ∅ s :=
   ⟨⟨s,Cache.History.empty x.h x.p s,rows,d₀,w₀,target,y,z₀,b₀,front⟩,Ledger.initial⟩
 
+theorem Origins.growth_high (o : Origins x h A c L s) (g : Cache.Growth x.h x.p L M s t) :
+    Stores.Menu.High s t := by
+  obtain ⟨a,old,_⟩ := o.history
+  intro z hz
+  have kept := (g.advance old).copy
+  exact (kept.inputs z (.inr (.inr (.inr hz)))).trans
+    (old.copy.inputs z (.inr (.inr (.inr hz)))).symm
+
+#print axioms Origins.growth_high
+
 theorem Origins.remap (o : Origins x h A c L s) (g : Cache.Growth x.h x.p L M s t) :
     Ledger h A (OwnerBorn x.h x.p h A M t) c s := by
   intro k lo hi i lt
   obtain ⟨d,u,⟨e,a,id',new,kept,branch⟩,prev⟩ := o.ledger k lo hi i lt
   refine ⟨d,u,⟨e,a,id',new,kept,?_⟩,prev⟩
-  rcases branch with inner|⟨low,lay,cut,pos,root⟩
+  rcases branch with inner|⟨low,lay,cut,pos,high,root⟩
   · exact .inl inner
-  exact .inr ⟨low,lay,cut,pos,root.move g.sub g.keep⟩
+  exact .inr ⟨low,lay,cut,pos,fun z hz =>
+    (o.growth_high g z hz).trans (high z hz),root.move g.sub g.keep⟩
 
 theorem Origins.push (o : Origins x h A c L s) (g : Cache.Growth x.h x.p L M s t)
     (next : Ledger h A (OwnerBorn x.h x.p h A M t) d t) : Origins x h A d M t := by
@@ -83,7 +94,7 @@ theorem Origins.tip
   have g := out.birth.toGrowth
   apply o.push g
   exact Ledger.insert (o.remap g) keep ⟨c,s,rfl,rfl,keep,.inr
-    ⟨leaf,l,cut,pos,out.birth.root⟩⟩
+    ⟨leaf,l,cut,pos,o.growth_high g,out.birth.root⟩⟩
 
 theorem Origins.deep (o : Origins x h A c L s) (f : Fixed h x.p s)
     (row : MatchedRow h A c a s j n k r) (draw : Drawn c j n)
