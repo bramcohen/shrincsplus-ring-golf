@@ -129,6 +129,15 @@ theorem cellSwap_off_quarter (Z : ∀ p : P, Zeros p) (q : ↥D)
     exact off ⟨packets p (Z p) j, valid_packet p (Z p) j, congrArg Subtype.val hj⟩
   simp only [cellSwap, dif_neg h0, dif_neg hS]
 
+theorem cellSwap_keeps_quarter (Z : ∀ p : P, Zeros p) (q : ↥D)
+    (quarter : ∃ r, isQuarter r ∧ ringQuery r = q.val) :
+    ∃ r, isQuarter r ∧ ringQuery r = (cellSwap book Z q).val := by
+  by_contra off
+  have same := cellSwap_off_quarter book Z (cellSwap book Z q) off
+  rw [cellSwap_involutive book Z q] at same
+  obtain ⟨r, ok, enc⟩ := quarter
+  exact off ⟨r, ok, enc.trans (congrArg Subtype.val same)⟩
+
 end CellSwap
 
 /-! ## Deep-zero quarter-base table involution `Φ_S` -/
@@ -177,6 +186,47 @@ theorem phiShift_at_zero (h : Tables D) (p : P) (j : Nonces p) :
   unfold phiShift
   rw [cellSwap_at_zero]
 
+/-- Restore the original zero-base quarter coordinates after changing the deep inputs. -/
+def realignAfterDeep (S' : Loc → BitVec 256) (before after : Tables D) : Tables D :=
+  phiShift D book S' (fun q => after (cellSwap book (deepZeros D S before) q))
+
+theorem realignAfterDeep_off_quarter (S' : Loc → BitVec 256) (before after : Tables D) (q : ↥D)
+    (off : ¬ ∃ r, isQuarter r ∧ ringQuery r = q.val) : realignAfterDeep D book S S' before after q = after q := by
+  unfold realignAfterDeep
+  exact (phiShift_off_quarter D book S' _ q off).trans
+    (congrArg after (cellSwap_off_quarter book (deepZeros D S before) q off))
+
+theorem realignAfterDeep_normalized_quarter (S' : Loc → BitVec 256) (before after : Tables D)
+    (agree : ∀ q : ↥D, (∃ r, isQuarter r ∧ ringQuery r = q.val) → after q = before q)
+    (q : ↥D) (hi : ∃ r, isQuarter r ∧ ringQuery r = q.val) :
+    phiShift D book S' (realignAfterDeep D book S S' before after) q = phiShift D book S before q := by
+  let normalized := fun r => after (cellSwap book (deepZeros D S before) r)
+  have restore : phiShift D book S' (realignAfterDeep D book S S' before after) = normalized :=
+    phiShift_involutive D book S' normalized
+  exact (congrFun restore q).trans (agree _ (cellSwap_keeps_quarter book _ q hi))
+
+theorem realignAfterDeep_placed_word (S' : Loc → BitVec 256) (before after : Tables D)
+    (p : P) (j : Nonces p) :
+    realignAfterDeep D book S S' before after (tupleCells book p (deepZeros D S' after p) j) =
+      after (tupleCells book p (deepZeros D S before p) j) := by
+  let aligned := realignAfterDeep D book S S' before after
+  have masks : mask aligned = mask after := by
+    funext q
+    unfold mask
+    by_cases quarter : ∃ r, isQuarter r ∧ ringQuery r = q.val
+    · simp only [if_pos quarter]
+    · simp only [if_neg quarter]
+      exact realignAfterDeep_off_quarter D book S S' before after q quarter
+  have zeros := deepZeros_mask D S' aligned after masks
+  have placed := phiShift_at_zero D book S' aligned p j
+  rw [zeros] at placed
+  rw [← placed]
+  let normalized := fun r => after (cellSwap book (deepZeros D S before) r)
+  have restore : phiShift D book S' aligned = normalized := phiShift_involutive D book S' normalized
+  rw [restore]
+  change after (cellSwap book (deepZeros D S before) (tupleCells book p (zeroMenu p) j)) = _
+  rw [cellSwap_at_zero]
+
 /-- Eqs. (1)–(2) cardinality invariance: for any Boolean predicate `decZero : Tables D → Bool`,
 `Φ_S` preserves the exact fibre size `{h : Tables D // decZero (Φ_S h) = l}` for every seed `S`. -/
 theorem fresh_card_eq (decZero : Tables D → Bool) (l : Bool) :
@@ -190,10 +240,14 @@ end PhiShift
 #print axioms tupleCells_inj_pj
 #print axioms cellSwap_involutive
 #print axioms cellSwap_off_quarter
+#print axioms cellSwap_keeps_quarter
 #print axioms phiShift_mask
 #print axioms phiShift_involutive
 #print axioms phiShift_off_quarter
 #print axioms phiShift_at_zero
+#print axioms realignAfterDeep_off_quarter
+#print axioms realignAfterDeep_normalized_quarter
+#print axioms realignAfterDeep_placed_word
 #print axioms fresh_card_eq
 
 end

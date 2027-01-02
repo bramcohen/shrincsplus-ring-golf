@@ -166,7 +166,7 @@ theorem quarter_answer_eq_of_label_change {V V' : Type} (d : Menu V) (d' : Menu 
     (release : d.release h es = d'.release moved es)
     (hidden : d.release h es l = false) (r : Uniform2754.Calls.Wire.Ring)
     (accepted : (d.Q S h).pnonce r ↔ (d'.Q S' moved).pnonce r)
-    (unchanged : moved (ringQuery r) = h (ringQuery r)) :
+    (unchanged : (d.Q S h).Presc r → moved (ringQuery r) = h (ringQuery r)) :
     (d.Q S h).ans (d.release h) es r =
       (d'.Q S' moved).ans (d'.release moved) es r := by
   let left := (locator r.p r.site).1
@@ -192,7 +192,9 @@ theorem quarter_answer_eq_of_label_change {V V' : Type} (d : Menu V) (d' : Menu 
       change (r.x = U S h left ∧ r.y = U S h right ∧ (d.Q S h).pnonce r) ↔
         (r.x = U S' moved left ∧ r.y = U S' moved right ∧ (d'.Q S' moved).pnonce r)
       rw [labels, Function.update_of_ne leftNe, Function.update_of_ne rightNe, accepted]
-    simp only [if_pos both, presc, unchanged]
+    by_cases placed : (d.Q S h).Presc r
+    · simp only [if_pos both, if_pos placed, if_pos (presc.mp placed), unchanged placed]
+    · simp only [if_pos both, if_neg placed, if_neg (fun seen => placed (presc.mpr seen))]
   · simp only [if_neg both]
 
 theorem quarter_answer_eq_of_refill {V V' : Type} (d : Menu V) (d' : Menu V')
@@ -204,7 +206,7 @@ theorem quarter_answer_eq_of_refill {V V' : Type} (d : Menu V) (d' : Menu V')
     (d.Q S h).ans (d.release h) es r =
       (d'.Q S (refillDeep S h l word)).ans (d'.release (refillDeep S h l word)) es r :=
   quarter_answer_eq_of_label_change d d' (labels_refillDeep S h l word seed out) es release hidden r accepted
-    (refillDeep_off_deep S h l word out _ ((shape_disj (base S h) (ring_shape r)).1))
+    (fun _ => refillDeep_off_deep S h l word out _ ((shape_disj (base S h) (ring_shape r)).1))
 
 theorem quarter_answer_eq_of_seed_refill {V V' : Type} (d : Menu V) (d' : Menu V')
     (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256) (seed : form l = .seed)
@@ -216,6 +218,7 @@ theorem quarter_answer_eq_of_seed_refill {V V' : Type} (d : Menu V) (d' : Menu V
         (d'.release (refillDeepSeed S h l word)) es r := by
   refine quarter_answer_eq_of_label_change d d' (labels_refillDeepSeed S h l word seed)
     es release hidden r accepted ?_
+  intro _
   unfold refillDeepSeed relocateDeepQuery
   rw [(shape_disj (proto (U S h)) (ring_shape r)).1]
 
