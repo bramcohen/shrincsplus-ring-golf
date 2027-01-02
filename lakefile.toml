@@ -36867,6 +36867,7 @@ globs = [
   "SignLogCapMomentNextCut2752",
   "SignLogCapMomentNextUnread2752",
   "SignLogCapMomentObs2752",
+  "SignLogCapMomentOfferPacketInverse2752",
   "SignLogCapMomentOrdinalTape2752",
   "SignLogCapMomentOriginalFrozen2752",
   "SignLogCapMomentOriginalLaws2752",

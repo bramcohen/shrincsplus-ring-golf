@@ -81,3 +81,18 @@ This gives the replay transfer once the inductive rank and packet
 identities are proved. It does not infer compatibility of all
 completed packets from the ordinal exchange, whose value equality
 only covers consumed sites.
+
+## Fixed inverse for root offer packets
+
+`completedOfferPacket_injective l p` identifies the key of any
+completed root offer packet. Define an option-valued inverse on
+queries: choose a key whose completed packet equals the query if
+one exists, and return `none` otherwise. Injectivity makes the
+choice equal to every matching key; a returned key really emits
+that query, and two queries with the same returned key are equal.
+This supplies a static packet-to-key map for root offers, separate
+from the nondraw `RootModel.packetSlot` inverse. The actual callback
+must still be shown to emit `completedOfferPacket l p x`, and the
+key must still be identified with the ordinal position in the
+priced offer list. Those are unit-5 gaps. No timing or size figure
+is claimed in this inverse argument.
