@@ -1,4 +1,4 @@
-import SignLogCapMomentReplay2752
+import SignLogCapMomentStageLaws2752
 import SignAdaptiveMoment
 
 /-! # Per-message `Sample D` trace lift (M-1) and adaptive signing bridge (M-2)
