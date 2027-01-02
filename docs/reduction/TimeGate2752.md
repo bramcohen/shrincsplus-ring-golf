@@ -45,3 +45,20 @@ The subtotal applies to the conditional artifact and uses macOS CPU proxies, abs
 ## Acceptance measurement
 
 Run a clean venue verifier with exactly two CPUs and the pinned toolchain after the closed theorem is present. Record the emitted-file digest, the source and dependency manifests, queue start and finish for each compile, full process CPU and RSS, and the exports and comparator wall time separately. Record peak cgroup memory and swap throughout. Compare each run on the original and proposed artifact with the same proof statements and allowable axioms. Check the complete 36,000 s time gate only on the exact exported closed theorem.
+
+## Regeneration and kernel-on staging
+
+The source scan of the combined bundle at a466b0d9b90d1145c0b0153420559362e3935010 found zero banned tokens and zero kernel-bypass options in the 15,484 present tracked sources. Mode S2 added 580 kernel-bypass directives during staging. Mode S1 emitted the same package after omitting those directives. It measured 54,394,179 bytes across 583 entries and still exceeded the size gate. Use Mode S1 for kernel-on build measurements. The older split between build and replay is a historical model for its own artifact and must be remeasured for the kernel-on package. [Source-gate and paired staging measurement](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295563495).
+
+The sieve regeneration variants share the same data and appear as alternatives in the time ledger. Measurements below used Lean 4.33.1 on arm64 Linux with one Lean thread per process. The paired Data5Rows probes used identical cached prerequisite objects, clean target outputs, and a cgroup with two CPUs, 24 GiB and zero swap. Elapsed times are GNU time results for completed probes. The running process snapshot provides the censored lower bound for the integrated variant.
+
+| Work | Measured elapsed | Time-forecast treatment |
+|---|---:|---|
+| Data5Rows, literal parent a466b0d9b90d1145c0b0153420559362e3935010 | 3.34 s | Matched data-only baseline |
+| Data5Rows, integrated generator 116bc0ac0b94a1faa9d805c0a6f47b11df8aec06 | At least 1,245 s, still running at the sample | At least +1,241.66 s wall on this module |
+| Data5Rows, alternative generator fdbe724fb0ee386d03eaf0c0b26ded172b7425da | 2.33 s after a 3.19 s generator build | Charge the shared generator once. Hold a zero planning delta for this data-only probe. |
+| Certificate widthMask, 198 exact inputs | 5.70 s literals, 4.37 s regenerated | Zero added decoder time at planning precision |
+| Bundle decMask, 198 exact inputs | 4.47 s literals, 2.68 s regenerated | Alternative width-mask row. Count one decoder row. |
+| Certificate rankFields, six exact inputs | 6.91 s literals, 1.42 s regenerated | Zero added decoder time at planning precision |
+
+The isolated width and rank comparisons put both treatments in a single module under the same imports. Separate Lean modules checked every regenerated value by reflexivity. The dependent proof work and the packed replay require separate estimates. The 116bc0ac0b sample adds at least 1,241.66 s on one data-only module. If the sampled elapsed penalty repeats across all 32 data bodies, the planning sensitivity is about 39,733 serial seconds or 19,867 seconds with perfect two-slot balance. The family total remains unmeasured. The full ordinary-bin controls and the effect on the 4,300 s interior and rim allocation remain open. [Sieve and rank timing evidence](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295614582) [Certificate width decoder](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295520979) [Bundle width decoder](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295569373).
