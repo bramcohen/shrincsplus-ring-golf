@@ -7,6 +7,7 @@ divisors, two quotient bounds, combined cutoff and mark radix. -/
 namespace Alias29.U2752.DigestGate
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base
 set_option autoImplicit false
 set_option maxRecDepth 5000
@@ -21,22 +22,22 @@ def code : List (BitVec 32) :=
    0x0166b8b3, 0x01187833,                         -- SLTU, AND into x16
    0x0376d7b3, 0x0376f8b3]                         -- DIVU x15, REMU x17
 
-abbrev gate.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x12) (.c 8#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.bin .srl e1 (.c 14#64))
-  let e3 : E := (.bin .add (.reg .x12) (.c 16#64))
-  let e4 : E := (.ld e3)
-  let e5 : E := (.bin .srl e4 (.c 2#64))
-  let e6 : E := (.bin .add (.reg .x12) (.c 24#64))
-  let e7 : E := (.ld e6)
-  let e8 : E := (.bin .srl e7 (.c 1#64))
-  let e9 : E := (.bin .divu e2 (.reg .x18))
-  let e10 : E := (.bin .mul e9 (.reg .x21))
-  let e11 : E := (.bin .divu e8 (.reg .x19))
-  let e12 : E := (.bin .add e10 e11)
-  let e13 : E := (.bin .divu e5 (.reg .x19))
-  ⟨⟨{ RegFile.init with r6 := (.ld (.reg .x12)), r7 := e2, r10 := e5, r11 := e8, r13 := e12, r14 := e13, r15 := (.bin .divu e12 (.reg .x23)), r16 := (.bin .and (.bin .and (.bin .sltu e13 (.reg .x20)) (.bin .sltu e11 (.reg .x21))) (.bin .sltu e12 (.reg .x22))), r17 := (.bin .remu e12 (.reg .x23)) }, [], [.valid ⟨(some (.reg .x12)), 24#64⟩ 8, .valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x104c#64), .fuel, 19, 37⟩
+abbrev gate.res : Result :=
+  let e0 := (zA (zR .x12) (zC 8))
+  let e1 := (.ld e0)
+  let e2 := (zG e1 (zC 14))
+  let e3 := (zA (zR .x12) (zC 16))
+  let e4 := (.ld e3)
+  let e5 := (zG e4 (zC 2))
+  let e6 := (zA (zR .x12) (zC 24))
+  let e7 := (.ld e6)
+  let e8 := (zG e7 (zC 1))
+  let e9 := (.bin .divu e2 (zR .x18))
+  let e10 := (zU e9 (zR .x21))
+  let e11 := (.bin .divu e8 (zR .x19))
+  let e12 := (zA e10 e11)
+  let e13 := (.bin .divu e5 (zR .x19))
+  ⟨⟨{ RegFile.init with r6 := (.ld (zR .x12)), r7 := e2, r10 := e5, r11 := e8, r13 := e12, r14 := e13, r15 := (.bin .divu e12 (zR .x23)), r16 := (zN (zN (zT e13 (zR .x20)) (zT e11 (zR .x21))) (zT e12 (zR .x22))), r17 := (.bin .remu e12 (zR .x23)) }, [], [zV .x12 24, zV .x12 16, zV .x12 8, zV .x12 0]⟩, (zC 0x104c), .fuel, 19, 37⟩
 theorem gate : (symRun {} code 0x1000#64 19) = some gate.res := by rfl
 
 def result (s : MachineState) := gate.res.st.toState s (s.pc + 76#64)
