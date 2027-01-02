@@ -455,6 +455,49 @@ theorem undo_placed_installed_menu_eq {D : Finset Query}
   unfold SignedRow.AllRow.menu
   simp only [cache,quarters,topScan,roots,packet]
 
+theorem posteriorPlacedSourceWith_undo_eq
+    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (raw : RawTable) (H : Hash) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
+    let u := Uniform2752.Reader.PM.UpperWalk.undo raw H (domain a Q)
+    posteriorPlacedSourceWith a Q I u payload owner baseMenu =
+      { menu := SignedRow.AllRow.menu I (bank a Q) raw {owner with seed := payload.1} baseMenu H
+        seed := payload.1
+        hash := u.placed (bank a Q)
+        raw := raw
+        salt := payload.2.1
+        pair := (TopReplay.normalized raw H).getD (0,0) } := by
+  intro u
+  let X := {owner with seed := payload.1}
+  let menu := SignedRow.AllRow.menu I (bank a Q) raw X baseMenu (u.placed (bank a Q))
+  change ({ menu := {menu with chainPacket := u.packet (bank a Q)}
+            seed := payload.1
+            hash := u.placed (bank a Q)
+            raw := raw
+            salt := payload.2.1
+            pair := (TopReplay.normalized raw (u.placed (bank a Q))).getD (0,0) } :
+      ReturnChoice.Source Supplier.Var) = _
+  have menus : menu = SignedRow.AllRow.menu I (bank a Q) raw X baseMenu H :=
+    undo_placed_installed_menu_eq I raw H (bank a Q) X baseMenu
+  rw [menus,(undo_placed_normalized_top raw H (bank a Q)).1] <;> rfl
+
+theorem posteriorPlacedSourceWith_undo_eq_installed
+    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (raw : RawTable) (H : Hash) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
+    (coefficients : TopReplay.CoeffAt 0 raw H) (outside : ∀ q ∉ domain a Q, H q = 0) :
+    let u := Uniform2752.Reader.PM.UpperWalk.undo raw H (domain a Q)
+    posteriorPlacedSourceWith a Q I u payload owner baseMenu =
+      { menu := SignedRow.AllRow.menu I (bank a Q) raw {owner with seed := payload.1} baseMenu H
+        seed := payload.1
+        hash := H
+        raw := raw
+        salt := payload.2.1
+        pair := (TopReplay.normalized raw H).getD (0,0) } := by
+  intro u
+  rw [posteriorPlacedSourceWith_undo_eq,
+    undo_placed_eq_installed raw H (bank a Q) coefficients outside]
+
 theorem ownerExitOne_of_active_observation_of_reads (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
@@ -797,6 +840,8 @@ theorem posteriorPlacedWins_iff_shiftedKeep_at_firstPick
 #print axioms reached_mem_shiftedKeep_of_reads
 #print axioms undo_placed_owner_requests
 #print axioms undo_placed_installed_menu_eq
+#print axioms posteriorPlacedSourceWith_undo_eq
+#print axioms posteriorPlacedSourceWith_undo_eq_installed
 #print axioms ownerExitOne_of_active_observation_of_reads
 #print axioms ownerExitOne_of_observed_offer_of_direct
 #print axioms posteriorPlacedWins_of_active_clear_firstShot
