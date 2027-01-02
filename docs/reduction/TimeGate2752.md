@@ -239,11 +239,12 @@ table to W. The fixture only checks equality with the earlier table.
 
 ## Full-scope v13 venue forecast
 
-The estimated median is **40,084 s** on the venue's two CPUs. This is
-5,584 s over the 34,500 s planning target, 4,084 s over the 36,000 s
-venue limit, and 6,028 s above the leader's measured 34,056 s.
-The scenarios apply before the proposed closing-set cuts, which need
-their own timing.
+The donor model's median is **40,084 s** on the venue's two CPUs,
+before the RP-1 supplier correction and the separate serial RS-11
+reserve below. The corrected central planning scenario is **53,940 s**,
+19,440 s over the 34,500 s planning target. The leader benchmark
+measured 34,056 s. The proposed closing-set cuts require their own
+timing.
 
 | Estimated venue wall s | Low | Median | High |
 |---|---:|---:|---:|
@@ -347,3 +348,48 @@ differences price the needed repair alone. The RP-1 route changes
 still need matched timings before changing the forecast.
 [Matched corrected control](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8299512287)
 [Corrected phase calculation](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8299620781).
+
+### Serial RS-11 reserve
+
+The frozen v13 control places all 32 retained `buildBinsRows` calls
+in `ShrincsGolfCandidate/P31.lean`. The emitted calls use
+`eval% z1d` with arguments 0 through 31. The observed R4 donors and
+imputations had priced this group at only 0.32 host elaboration
+CPU seconds at the median. The second build slot can build other
+packs during P31. The individual calls in P31 remain sequential.
+
+The q=5 source matches the earlier 116bc0ac0b integrated probe
+by blob. The generator body is identical and the newer helper
+adds a separate good_of_9 theorem. The q=5 invocation reached
+its measured 3,600 s limit on arm64 Linux with Lean 4.33.1 and
+kernel checking enabled. The unit reported 3,465.59 CPU s,
+including the short literal control and helper compilation.
+Use an estimated 3,450 CPU s as a rounded proxy for the censored
+work of this call. An independently observed q=9 build was
+still in the evaluator. Completed times for the 32 calls in
+the packed file remain open.
+[Integrated q=5 probe](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8296298115)
+[q=9 observation](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8299980201).
+
+| Estimated venue planning s with serial reserve | Low | Central planning | High stress |
+|---|---:|---:|---:|
+| Calls priced at the censored proxy | 1 | 8 | 32 |
+| Single-file RS-11 reserve | 1,070 | 13,800 | 93,840 |
+| Total, rounded after summing | 13,910 | 53,940 | 215,282 |
+| Headroom to 34,500 s | 20,590 | −19,440 | −180,782 |
+
+The 8-call and 32-call rows are sensitivity assumptions. They apply
+the existing build transfer factors of 0.31, 0.50 and 0.85 to
+single-process CPU work. The planning table reserves the whole
+incremental job in series with the preceding schedule, so it
+leaves the actual overlap with other packs open. The high stress
+row gives no upper bound on elapsed time. First time P31 with its
+frozen dependencies and a clean target build.
+[Packed trace and numeric correction](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8300112853).
+
+The first kernel-on P31 diagnostic on the frozen six-module packed
+closure reached P0 and failed in 16.28 measured wall seconds.
+The pinned Mathlib has no `Mathlib.Data.Finset.Ox` module. A check
+of external import names in the emitted control identified four
+unresolved names across 13 lines. The P31 target remains untimed.
+[First prerequisite failure](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8300145186).
