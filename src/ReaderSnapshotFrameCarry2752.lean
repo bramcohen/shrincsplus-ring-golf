@@ -250,8 +250,7 @@ theorem trueReply_eq_iff_retained_eq {D : Finset Query} {coin : Draw}
   have physical : u.placed hb d.val = u.reference hb ((allSched 0).d0 k) := by
     rw [address]
     exact all_placed 0 (u.reference hb) k bound
-  rw [reference,physical]
-  rfl
+  rw [reference,physical] <;> rfl
 
 theorem trueReply_ne_of_omitted {D : Finset Query} {coin : Draw}
     (u : Snapshot D coin) (hb : Bank.book ⊆ D) (k : ℕ) (bound : k < total)

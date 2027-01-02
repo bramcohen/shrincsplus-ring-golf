@@ -705,6 +705,7 @@ theorem execute_through_prefix {image : Image} {h : Hash} {stop : MachineState â
     (whole.exit, whole.state) = (rest.exit, rest.state) := by
   let stopped := evalWithAnswerFn h (selfRunUntil image stop n s)
   have atZero := path 0
+  simp only [Nat.zero_add] at atZero
   change (stopped.1, stopped.2.steps) = (t, n + 0) at atZero
   have endpoint := Prod.mk.inj atZero
   have terminal := execute_through_stopped_run
