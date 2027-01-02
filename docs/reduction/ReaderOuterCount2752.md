@@ -130,3 +130,44 @@ also requiring H ≤ R and P ≤ R + E + k f M − H. These conditions
 include empty clauses. They do not assume that every alarm on a
 half pair is visible. Proving the actual population inequalities
 is still a gap, as are the fixed installation inputs in Lean.
+
+## Removing the sign restriction for the literal outer record
+
+For the actual RemainingReaderHypotheses at bundle E 1aac672a7d there
+is a shorter exact criterion. Measured by reading the fields of
+Uniform2752ReaderInputs2752 and their use in boundsOpenOfInputs, there
+is no nonnegativity field for star or Kc. These are rational terms in
+the inequalities. They need not equal cardinalities. Retain all the
+fixed data above but drop both the sign restriction on star and the
+assumption r ≥ 0. **Only the second inequality of (1) is needed.**
+The fixed desk choice in ReaderReprice2752 is permitted here.
+
+For necessity use the same two summed inequalities above. Neither uses
+a sign for star in the combined test. For sufficiency use the same
+minimal events and pointwise hit indicators, with no weighting. Write
+d,m,a for the three indicators at a grid point, t for ind (¬usable)
+and c for 3115008 · 2^40. Assign
+
+    H0 = d,     Z = m / γ,    Hu = a,
+    star = (fee − f J₀ − d − g m − a) / f,
+    Kc = (star + c t) / k + m.
+
+Both denominators f and γ are strictly positive by the definitions
+in Windows93 and ReaderPath2752, and k = 119808. In particular Z ≥ 0.
+Then eD, eM and eA are equalities term by term after multiplication,
+and budget is exact since readerGamma' = g γ. Multiply the last line
+by k and sum over both halves at fixed ω to obtain hKb with equality.
+The hI_pop allowance is precisely
+
+    N W / 2^1500 + k f Σ Kc = E + R − D − (g − k f) M − A.
+
+This proves sufficiency even for an empty grid or R ≤ 0. A negative
+star on a hit is fully charged back against this last allowance.
+There is no extra source of budget. This argument is specific to
+the signed fields in the outer record and does not construct the
+nonnegative counts of the more restrictive intermediate interfaces.
+
+Consequently the fixed-row assignment test at the end of the previous
+section works with the single bound on U and the bound on P there,
+without the H ≤ R test. Proving that bound and the physical inputs
+remains necessary.
