@@ -93,7 +93,7 @@ theorem sign_block_payment (hc : a.cls = fun _ => c)
   rw [a.walk_suffixFee pg adv g u c hc]
   let n := min (q-4) 3115008
   let e : Fin n ↪ Fin (q-4) :=
-    ⟨fun j => ⟨j.val, j.isLt.trans_le (min_le_left _ _)⟩, fun _ _ h => Fin.ext (congrArg Fin.val h)⟩
+    ⟨fun j => ⟨j.val, j.isLt.trans_le (min_le_left _ _)⟩, fun _ _ h => Fin.ext (congrArg (fun j : Fin (q-4) => j.val) h)⟩
   let f := fun i : Fin (q-4) => castQ (a.offerAt pg adv g u c i).rate.fee
   calc
     n • castQ floorQ = ∑ i ∈ univ.map e, f i := by
