@@ -806,6 +806,88 @@ theorem live_off_window_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
 #print axioms live_keep_nonempty
 #print axioms live_off_window_mismatch
 
+/-- Universal readback over message coordinates forces both compared tokens.
+The observations at one fixed salt and message suffice. -/
+theorem keep_splice_iff_marks {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
+    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (k : Salt × Message) (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
+    let src := posteriorPlacedSourceWith a Q input u x owner menu
+    let old := posteriorSourceWith a Q input u x owner menu
+    (∀ (v : Snapshot (domain a Q) coin) (words : ↥msgCoordinates → BitVec 256),
+      v.raw = u.raw → v.posteriorOrdinary = spliceMsg u.posteriorOrdinary words →
+      let r := posteriorPlacedRowWith a Q input v x owner menu game shell tree rule
+      let f := rowDecisions a Q input v.posteriorOrdinary x.1
+      let service : Signing := { r.signing with accepted := fun p => p ∈ FrameDigest.keep f }
+      service.digest r.menu (v.placed (bank a Q)) k =
+        frameDecoder a Q input v.raw v.posteriorOrdinary x.1
+          (observedWords a Q v.posteriorOrdinary k)) ↔
+      TopTokens.mark src.pair = TopTokens.mark old.pair := by
+  intro src old
+  let f := rowDecisions a Q input u.posteriorOrdinary x.1
+  have test (v : Snapshot (domain a Q) coin) (words : ↥msgCoordinates → BitVec 256)
+      (raw : v.raw = u.raw) (ordinary : v.posteriorOrdinary = spliceMsg u.posteriorOrdinary words) :
+      let r := posteriorPlacedRowWith a Q input v x owner menu game shell tree rule
+      let g := rowDecisions a Q input v.posteriorOrdinary x.1
+      let service : Signing := { r.signing with accepted := fun p => p ∈ FrameDigest.keep g }
+      let w := frameWords words k
+      service.digest r.menu (v.placed (bank a Q)) k =
+        frameDecoder a Q input v.raw v.posteriorOrdinary x.1
+          (observedWords a Q v.posteriorOrdinary k) ↔
+        ∀ p, p ∈ FrameDigest.keep f → (picked src.pair w p ∨ picked old.pair w p) →
+          Top.markFor src.pair p.2.2.2.val = Top.markFor old.pair p.2.2.2.val := by
+    have on : frameLive a Q input v.posteriorOrdinary x.1 = true := by
+      unfold frameLive at live ⊢
+      rw [ordinary,rowDecisions_splice]
+      exact live
+    have pairs := normalized_top_pairs_eq_of_message_splice a Q u v x.1 words raw ordinary
+    have placed : (posteriorPlacedSourceWith a Q input v x owner menu).pair = src.pair :=
+      congrArg (fun z => Option.getD z (0,0)) pairs.2
+    have reference : (posteriorSourceWith a Q input v x owner menu).pair = old.pair :=
+      congrArg (fun z => Option.getD z (0,0)) pairs.1
+    intro r g service w
+    have same : g = f := by
+      unfold g f
+      rw [ordinary,rowDecisions_splice]
+    have word : observedWords a Q v.posteriorOrdinary k = w := by
+      rw [ordinary,observedWords_splice]
+    refine (placed_keep_digest_iff_tokens a Q input v x owner menu game shell tree rule k on).trans ?_
+    simp only [placed,reference,word,show rowDecisions a Q input v.posteriorOrdinary x.1 = f from same]
+  constructor
+  · intro agree
+    have forced (p : Place) (mem : p ∈ FrameDigest.keep f) :
+        Top.markFor src.pair p.2.2.2.val = Top.markFor old.pair p.2.2.2.val := by
+      obtain ⟨w,hit⟩ := Uniform2752.Digest.KeptTokens.exists_picked src.pair p
+      let words := frameWords.symm (fun _ => w)
+      let v : Snapshot (domain a Q) coin :=
+        ⟨u.raw,u.privateCoin,fun d =>
+          if mem : d.val ∈ msgCoordinates then some (words ⟨d.val,mem⟩) else u.retained d⟩
+      have ordinary : v.posteriorOrdinary = spliceMsg u.posteriorOrdinary words := by
+        funext d
+        by_cases h : d.val ∈ msgCoordinates <;> simp [v,Snapshot.posteriorOrdinary,spliceMsg,h]
+      apply (test v words rfl ordinary).mp (agree v words rfl ordinary) p mem
+      left
+      rw [show frameWords words k = w from congrFun (frameWords.apply_symm_apply (fun _ => w)) k]
+      exact hit
+    have use : Short2755.Primary.RootGame.CellChoice.Build.KeyTail.usable f := by
+      simpa only [frameLive,decide_eq_true_eq] using live
+    obtain ⟨⟨p,hp,lt⟩,⟨q,hq,ge⟩⟩ := Uniform2752.Digest.KeptTokens.both_sides
+      f.leaf f.branch f.suffix f.top use.1 use.2.1 use.2.2.1 use.2.2.2
+    exact Uniform2752.Digest.KeptTokens.marks_of_both lt ge
+      (forced p (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hp⟩))
+      (forced q (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hq⟩))
+  · intro marks v words raw ordinary
+    apply (test v words raw ordinary).mpr
+    intro p _ _
+    obtain ⟨w,hit⟩ := Uniform2752.Digest.KeptTokens.exists_picked src.pair p
+    apply (Uniform2752.Digest.KeptTokens.picked_other_iff_token old.pair hit).mp
+    unfold Uniform2752.Digest.KeptTokens.picked at hit ⊢
+    rw [← marks]
+    exact hit
+
+#print axioms keep_splice_iff_marks
+
 theorem placed_digest_live_frame_eq_after_digest_misses {coin : Draw} (u : Snapshot (domain a Q) coin)
     (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
     (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
