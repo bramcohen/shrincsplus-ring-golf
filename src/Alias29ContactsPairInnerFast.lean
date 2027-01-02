@@ -5,517 +5,270 @@ set_option maxHeartbeats 3500000
 set_option maxRecDepth 18000
 noncomputable section
 
-theorem bonus0_0 (q : Nat → Nat) (_z : q 16 = 0) :
-    bonus q false false (shape false false false false) = (8 * q 0) := by
-  have h : (four false false (shape false false false false) 1024, four false false (shape false false false false) 1025) = ([0, 0, 0, 0],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
-  omega
+private theorem bonusEq {q : Nat → Nat} {u v : Bool} {m : Mask} {a : Nat} (z : q 16 = 0) (h : List Nat)
+    (ok : ((four u v m 1024 ++ four u v m 1025).all (fun x => x < 10 || x == 16) &&
+           (buildHist (four u v m 1024 ++ four u v m 1025) == h)) = true)
+    (ea : evalHist q 0 h = a) :
+    bonus q u v m = a := by
+  have e := sideCount_eq_hist q z (four u v m 1024 ++ four u v m 1025) h ok
+  rw [ea] at e
+  simpa [bonus, sideCount, List.map_append, List.sum_append] using e
+
+theorem bonus0_0 (q : Nat → Nat) (z : q 16 = 0) :
+    bonus q false false (shape false false false false) = (8 * q 0) :=
+  bonusEq z [8,0,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus0_1 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false false (shape true false false false) = (6 * q 0 + 1 * q 2) := by
-  have h : (four false false (shape true false false false) 1024, four false false (shape true false false false) 1025) = ([0, 0, 2, 16],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false false (shape true false false false) = (6 * q 0 + 1 * q 2) :=
+  bonusEq z [6,0,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
-theorem bonus0_2 (q : Nat → Nat) (_z : q 16 = 0) :
-    bonus q false false (shape false true false false) = (6 * q 0 + 1 * q 4 + 1 * q 8) := by
-  have h : (four false false (shape false true false false) 1024, four false false (shape false true false false) 1025) = ([0, 0, 4, 8],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
-  omega
+theorem bonus0_2 (q : Nat → Nat) (z : q 16 = 0) :
+    bonus q false false (shape false true false false) = (6 * q 0 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [6,0,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus0_3 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false false (shape true true false false) = (6 * q 0 + 1 * q 6) := by
-  have h : (four false false (shape true true false false) 1024, four false false (shape true true false false) 1025) = ([0, 0, 6, 16],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false false (shape true true false false) = (6 * q 0 + 1 * q 6) :=
+  bonusEq z [6,0,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus0_4 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false false (shape false false true false) = (4 * q 0 + 2 * q 1) := by
-  have h : (four false false (shape false false true false) 1024, four false false (shape false false true false) 1025) = ([0, 0, 0, 0],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false false (shape false false true false) = (4 * q 0 + 2 * q 1) :=
+  bonusEq z [4,2,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus0_5 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false false (shape true false true false) = (2 * q 0 + 2 * q 1 + 1 * q 2) := by
-  have h : (four false false (shape true false true false) 1024, four false false (shape true false true false) 1025) = ([0, 0, 2, 16],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false false (shape true false true false) = (2 * q 0 + 2 * q 1 + 1 * q 2) :=
+  bonusEq z [2,2,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus0_6 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false false (shape false true true false) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) := by
-  have h : (four false false (shape false true true false) 1024, four false false (shape false true true false) 1025) = ([0, 0, 4, 8],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false false (shape false true true false) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [2,2,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus0_7 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false false (shape true true true false) = (2 * q 0 + 2 * q 1 + 1 * q 6) := by
-  have h : (four false false (shape true true true false) 1024, four false false (shape true true true false) 1025) = ([0, 0, 6, 16],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false false (shape true true true false) = (2 * q 0 + 2 * q 1 + 1 * q 6) :=
+  bonusEq z [2,2,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus0_8 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false false (shape false false false true) = (4 * q 0 + 2 * q 1) := by
-  have h : (four false false (shape false false false true) 1024, four false false (shape false false false true) 1025) = ([0, 0, 0, 0],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false false (shape false false false true) = (4 * q 0 + 2 * q 1) :=
+  bonusEq z [4,2,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus0_9 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false false (shape true false false true) = (2 * q 0 + 2 * q 1 + 1 * q 2) := by
-  have h : (four false false (shape true false false true) 1024, four false false (shape true false false true) 1025) = ([0, 0, 2, 16],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false false (shape true false false true) = (2 * q 0 + 2 * q 1 + 1 * q 2) :=
+  bonusEq z [2,2,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus0_10 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false false (shape false true false true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) := by
-  have h : (four false false (shape false true false true) 1024, four false false (shape false true false true) 1025) = ([0, 0, 4, 8],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false false (shape false true false true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [2,2,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus0_11 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false false (shape true true false true) = (2 * q 0 + 2 * q 1 + 1 * q 6) := by
-  have h : (four false false (shape true true false true) 1024, four false false (shape true true false true) 1025) = ([0, 0, 6, 16],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false false (shape true true false true) = (2 * q 0 + 2 * q 1 + 1 * q 6) :=
+  bonusEq z [2,2,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus0_12 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false false (shape false false true true) = (4 * q 0 + 2 * q 1) := by
-  have h : (four false false (shape false false true true) 1024, four false false (shape false false true true) 1025) = ([0, 0, 0, 0],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false false (shape false false true true) = (4 * q 0 + 2 * q 1) :=
+  bonusEq z [4,2,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus0_13 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false false (shape true false true true) = (2 * q 0 + 2 * q 1 + 1 * q 2) := by
-  have h : (four false false (shape true false true true) 1024, four false false (shape true false true true) 1025) = ([0, 0, 2, 16],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false false (shape true false true true) = (2 * q 0 + 2 * q 1 + 1 * q 2) :=
+  bonusEq z [2,2,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus0_14 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false false (shape false true true true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) := by
-  have h : (four false false (shape false true true true) 1024, four false false (shape false true true true) 1025) = ([0, 0, 4, 8],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false false (shape false true true true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [2,2,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus0_15 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false false (shape true true true true) = (2 * q 0 + 2 * q 1 + 1 * q 6) := by
-  have h : (four false false (shape true true true true) 1024, four false false (shape true true true true) 1025) = ([0, 0, 6, 16],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false false (shape true true true true) = (2 * q 0 + 2 * q 1 + 1 * q 6) :=
+  bonusEq z [2,2,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
-theorem bonus1_0 (q : Nat → Nat) (_z : q 16 = 0) :
-    bonus q false true (shape false false false false) = (8 * q 0) := by
-  have h : (four false true (shape false false false false) 1024, four false true (shape false false false false) 1025) = ([0, 0, 0, 0],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
-  omega
+theorem bonus1_0 (q : Nat → Nat) (z : q 16 = 0) :
+    bonus q false true (shape false false false false) = (8 * q 0) :=
+  bonusEq z [8,0,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus1_1 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false true (shape true false false false) = (6 * q 0 + 1 * q 2) := by
-  have h : (four false true (shape true false false false) 1024, four false true (shape true false false false) 1025) = ([0, 0, 16, 2],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false true (shape true false false false) = (6 * q 0 + 1 * q 2) :=
+  bonusEq z [6,0,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
-theorem bonus1_2 (q : Nat → Nat) (_z : q 16 = 0) :
-    bonus q false true (shape false true false false) = (6 * q 0 + 1 * q 4 + 1 * q 8) := by
-  have h : (four false true (shape false true false false) 1024, four false true (shape false true false false) 1025) = ([0, 0, 8, 4],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
-  omega
+theorem bonus1_2 (q : Nat → Nat) (z : q 16 = 0) :
+    bonus q false true (shape false true false false) = (6 * q 0 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [6,0,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus1_3 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false true (shape true true false false) = (6 * q 0 + 1 * q 6) := by
-  have h : (four false true (shape true true false false) 1024, four false true (shape true true false false) 1025) = ([0, 0, 16, 6],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false true (shape true true false false) = (6 * q 0 + 1 * q 6) :=
+  bonusEq z [6,0,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus1_4 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false true (shape false false true false) = (4 * q 0 + 2 * q 1) := by
-  have h : (four false true (shape false false true false) 1024, four false true (shape false false true false) 1025) = ([0, 0, 0, 0],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false true (shape false false true false) = (4 * q 0 + 2 * q 1) :=
+  bonusEq z [4,2,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus1_5 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false true (shape true false true false) = (2 * q 0 + 2 * q 1 + 1 * q 2) := by
-  have h : (four false true (shape true false true false) 1024, four false true (shape true false true false) 1025) = ([0, 0, 16, 2],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false true (shape true false true false) = (2 * q 0 + 2 * q 1 + 1 * q 2) :=
+  bonusEq z [2,2,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus1_6 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false true (shape false true true false) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) := by
-  have h : (four false true (shape false true true false) 1024, four false true (shape false true true false) 1025) = ([0, 0, 8, 4],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false true (shape false true true false) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [2,2,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus1_7 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false true (shape true true true false) = (2 * q 0 + 2 * q 1 + 1 * q 6) := by
-  have h : (four false true (shape true true true false) 1024, four false true (shape true true true false) 1025) = ([0, 0, 16, 6],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false true (shape true true true false) = (2 * q 0 + 2 * q 1 + 1 * q 6) :=
+  bonusEq z [2,2,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus1_8 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false true (shape false false false true) = (4 * q 0 + 2 * q 1) := by
-  have h : (four false true (shape false false false true) 1024, four false true (shape false false false true) 1025) = ([0, 0, 0, 0],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false true (shape false false false true) = (4 * q 0 + 2 * q 1) :=
+  bonusEq z [4,2,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus1_9 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false true (shape true false false true) = (2 * q 0 + 2 * q 1 + 1 * q 2) := by
-  have h : (four false true (shape true false false true) 1024, four false true (shape true false false true) 1025) = ([0, 0, 16, 2],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false true (shape true false false true) = (2 * q 0 + 2 * q 1 + 1 * q 2) :=
+  bonusEq z [2,2,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus1_10 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false true (shape false true false true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) := by
-  have h : (four false true (shape false true false true) 1024, four false true (shape false true false true) 1025) = ([0, 0, 8, 4],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false true (shape false true false true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [2,2,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus1_11 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false true (shape true true false true) = (2 * q 0 + 2 * q 1 + 1 * q 6) := by
-  have h : (four false true (shape true true false true) 1024, four false true (shape true true false true) 1025) = ([0, 0, 16, 6],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false true (shape true true false true) = (2 * q 0 + 2 * q 1 + 1 * q 6) :=
+  bonusEq z [2,2,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus1_12 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false true (shape false false true true) = (4 * q 0 + 2 * q 1) := by
-  have h : (four false true (shape false false true true) 1024, four false true (shape false false true true) 1025) = ([0, 0, 0, 0],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false true (shape false false true true) = (4 * q 0 + 2 * q 1) :=
+  bonusEq z [4,2,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus1_13 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false true (shape true false true true) = (2 * q 0 + 2 * q 1 + 1 * q 2) := by
-  have h : (four false true (shape true false true true) 1024, four false true (shape true false true true) 1025) = ([0, 0, 16, 2],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false true (shape true false true true) = (2 * q 0 + 2 * q 1 + 1 * q 2) :=
+  bonusEq z [2,2,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus1_14 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false true (shape false true true true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) := by
-  have h : (four false true (shape false true true true) 1024, four false true (shape false true true true) 1025) = ([0, 0, 8, 4],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false true (shape false true true true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [2,2,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus1_15 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q false true (shape true true true true) = (2 * q 0 + 2 * q 1 + 1 * q 6) := by
-  have h : (four false true (shape true true true true) 1024, four false true (shape true true true true) 1025) = ([0, 0, 16, 6],[16, 16, 1, 1]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q false true (shape true true true true) = (2 * q 0 + 2 * q 1 + 1 * q 6) :=
+  bonusEq z [2,2,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
-theorem bonus2_0 (q : Nat → Nat) (_z : q 16 = 0) :
-    bonus q true false (shape false false false false) = (8 * q 0) := by
-  have h : (four true false (shape false false false false) 1024, four true false (shape false false false false) 1025) = ([0, 0, 0, 0],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
-  omega
+theorem bonus2_0 (q : Nat → Nat) (z : q 16 = 0) :
+    bonus q true false (shape false false false false) = (8 * q 0) :=
+  bonusEq z [8,0,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus2_1 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true false (shape true false false false) = (6 * q 0 + 1 * q 2) := by
-  have h : (four true false (shape true false false false) 1024, four true false (shape true false false false) 1025) = ([0, 0, 0, 0],[2, 16, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true false (shape true false false false) = (6 * q 0 + 1 * q 2) :=
+  bonusEq z [6,0,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
-theorem bonus2_2 (q : Nat → Nat) (_z : q 16 = 0) :
-    bonus q true false (shape false true false false) = (6 * q 0 + 1 * q 4 + 1 * q 8) := by
-  have h : (four true false (shape false true false false) 1024, four true false (shape false true false false) 1025) = ([0, 0, 0, 0],[4, 8, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
-  omega
+theorem bonus2_2 (q : Nat → Nat) (z : q 16 = 0) :
+    bonus q true false (shape false true false false) = (6 * q 0 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [6,0,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus2_3 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true false (shape true true false false) = (6 * q 0 + 1 * q 6) := by
-  have h : (four true false (shape true true false false) 1024, four true false (shape true true false false) 1025) = ([0, 0, 0, 0],[6, 16, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true false (shape true true false false) = (6 * q 0 + 1 * q 6) :=
+  bonusEq z [6,0,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus2_4 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true false (shape false false true false) = (4 * q 0 + 2 * q 1) := by
-  have h : (four true false (shape false false true false) 1024, four true false (shape false false true false) 1025) = ([1, 1, 16, 16],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true false (shape false false true false) = (4 * q 0 + 2 * q 1) :=
+  bonusEq z [4,2,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus2_5 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true false (shape true false true false) = (2 * q 0 + 2 * q 1 + 1 * q 2) := by
-  have h : (four true false (shape true false true false) 1024, four true false (shape true false true false) 1025) = ([1, 1, 16, 16],[2, 16, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true false (shape true false true false) = (2 * q 0 + 2 * q 1 + 1 * q 2) :=
+  bonusEq z [2,2,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus2_6 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true false (shape false true true false) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) := by
-  have h : (four true false (shape false true true false) 1024, four true false (shape false true true false) 1025) = ([1, 1, 16, 16],[4, 8, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true false (shape false true true false) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [2,2,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus2_7 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true false (shape true true true false) = (2 * q 0 + 2 * q 1 + 1 * q 6) := by
-  have h : (four true false (shape true true true false) 1024, four true false (shape true true true false) 1025) = ([1, 1, 16, 16],[6, 16, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true false (shape true true true false) = (2 * q 0 + 2 * q 1 + 1 * q 6) :=
+  bonusEq z [2,2,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus2_8 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true false (shape false false false true) = (4 * q 0 + 2 * q 1) := by
-  have h : (four true false (shape false false false true) 1024, four true false (shape false false false true) 1025) = ([1, 1, 16, 16],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true false (shape false false false true) = (4 * q 0 + 2 * q 1) :=
+  bonusEq z [4,2,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus2_9 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true false (shape true false false true) = (2 * q 0 + 2 * q 1 + 1 * q 2) := by
-  have h : (four true false (shape true false false true) 1024, four true false (shape true false false true) 1025) = ([1, 1, 16, 16],[2, 16, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true false (shape true false false true) = (2 * q 0 + 2 * q 1 + 1 * q 2) :=
+  bonusEq z [2,2,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus2_10 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true false (shape false true false true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) := by
-  have h : (four true false (shape false true false true) 1024, four true false (shape false true false true) 1025) = ([1, 1, 16, 16],[4, 8, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true false (shape false true false true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [2,2,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus2_11 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true false (shape true true false true) = (2 * q 0 + 2 * q 1 + 1 * q 6) := by
-  have h : (four true false (shape true true false true) 1024, four true false (shape true true false true) 1025) = ([1, 1, 16, 16],[6, 16, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true false (shape true true false true) = (2 * q 0 + 2 * q 1 + 1 * q 6) :=
+  bonusEq z [2,2,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus2_12 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true false (shape false false true true) = (4 * q 0 + 2 * q 1) := by
-  have h : (four true false (shape false false true true) 1024, four true false (shape false false true true) 1025) = ([1, 1, 16, 16],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true false (shape false false true true) = (4 * q 0 + 2 * q 1) :=
+  bonusEq z [4,2,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus2_13 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true false (shape true false true true) = (2 * q 0 + 2 * q 1 + 1 * q 2) := by
-  have h : (four true false (shape true false true true) 1024, four true false (shape true false true true) 1025) = ([1, 1, 16, 16],[2, 16, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true false (shape true false true true) = (2 * q 0 + 2 * q 1 + 1 * q 2) :=
+  bonusEq z [2,2,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus2_14 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true false (shape false true true true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) := by
-  have h : (four true false (shape false true true true) 1024, four true false (shape false true true true) 1025) = ([1, 1, 16, 16],[4, 8, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true false (shape false true true true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [2,2,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus2_15 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true false (shape true true true true) = (2 * q 0 + 2 * q 1 + 1 * q 6) := by
-  have h : (four true false (shape true true true true) 1024, four true false (shape true true true true) 1025) = ([1, 1, 16, 16],[6, 16, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true false (shape true true true true) = (2 * q 0 + 2 * q 1 + 1 * q 6) :=
+  bonusEq z [2,2,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
-theorem bonus3_0 (q : Nat → Nat) (_z : q 16 = 0) :
-    bonus q true true (shape false false false false) = (8 * q 0) := by
-  have h : (four true true (shape false false false false) 1024, four true true (shape false false false false) 1025) = ([0, 0, 0, 0],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
-  omega
+theorem bonus3_0 (q : Nat → Nat) (z : q 16 = 0) :
+    bonus q true true (shape false false false false) = (8 * q 0) :=
+  bonusEq z [8,0,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus3_1 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true true (shape true false false false) = (6 * q 0 + 1 * q 2) := by
-  have h : (four true true (shape true false false false) 1024, four true true (shape true false false false) 1025) = ([0, 0, 0, 0],[16, 2, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true true (shape true false false false) = (6 * q 0 + 1 * q 2) :=
+  bonusEq z [6,0,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
-theorem bonus3_2 (q : Nat → Nat) (_z : q 16 = 0) :
-    bonus q true true (shape false true false false) = (6 * q 0 + 1 * q 4 + 1 * q 8) := by
-  have h : (four true true (shape false true false false) 1024, four true true (shape false true false false) 1025) = ([0, 0, 0, 0],[8, 4, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
-  omega
+theorem bonus3_2 (q : Nat → Nat) (z : q 16 = 0) :
+    bonus q true true (shape false true false false) = (6 * q 0 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [6,0,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus3_3 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true true (shape true true false false) = (6 * q 0 + 1 * q 6) := by
-  have h : (four true true (shape true true false false) 1024, four true true (shape true true false false) 1025) = ([0, 0, 0, 0],[16, 6, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true true (shape true true false false) = (6 * q 0 + 1 * q 6) :=
+  bonusEq z [6,0,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus3_4 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true true (shape false false true false) = (4 * q 0 + 2 * q 1) := by
-  have h : (four true true (shape false false true false) 1024, four true true (shape false false true false) 1025) = ([1, 1, 16, 16],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true true (shape false false true false) = (4 * q 0 + 2 * q 1) :=
+  bonusEq z [4,2,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus3_5 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true true (shape true false true false) = (2 * q 0 + 2 * q 1 + 1 * q 2) := by
-  have h : (four true true (shape true false true false) 1024, four true true (shape true false true false) 1025) = ([1, 1, 16, 16],[16, 2, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true true (shape true false true false) = (2 * q 0 + 2 * q 1 + 1 * q 2) :=
+  bonusEq z [2,2,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus3_6 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true true (shape false true true false) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) := by
-  have h : (four true true (shape false true true false) 1024, four true true (shape false true true false) 1025) = ([1, 1, 16, 16],[8, 4, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true true (shape false true true false) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [2,2,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus3_7 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true true (shape true true true false) = (2 * q 0 + 2 * q 1 + 1 * q 6) := by
-  have h : (four true true (shape true true true false) 1024, four true true (shape true true true false) 1025) = ([1, 1, 16, 16],[16, 6, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true true (shape true true true false) = (2 * q 0 + 2 * q 1 + 1 * q 6) :=
+  bonusEq z [2,2,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus3_8 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true true (shape false false false true) = (4 * q 0 + 2 * q 1) := by
-  have h : (four true true (shape false false false true) 1024, four true true (shape false false false true) 1025) = ([1, 1, 16, 16],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true true (shape false false false true) = (4 * q 0 + 2 * q 1) :=
+  bonusEq z [4,2,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus3_9 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true true (shape true false false true) = (2 * q 0 + 2 * q 1 + 1 * q 2) := by
-  have h : (four true true (shape true false false true) 1024, four true true (shape true false false true) 1025) = ([1, 1, 16, 16],[16, 2, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true true (shape true false false true) = (2 * q 0 + 2 * q 1 + 1 * q 2) :=
+  bonusEq z [2,2,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus3_10 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true true (shape false true false true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) := by
-  have h : (four true true (shape false true false true) 1024, four true true (shape false true false true) 1025) = ([1, 1, 16, 16],[8, 4, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true true (shape false true false true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [2,2,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus3_11 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true true (shape true true false true) = (2 * q 0 + 2 * q 1 + 1 * q 6) := by
-  have h : (four true true (shape true true false true) 1024, four true true (shape true true false true) 1025) = ([1, 1, 16, 16],[16, 6, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true true (shape true true false true) = (2 * q 0 + 2 * q 1 + 1 * q 6) :=
+  bonusEq z [2,2,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus3_12 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true true (shape false false true true) = (4 * q 0 + 2 * q 1) := by
-  have h : (four true true (shape false false true true) 1024, four true true (shape false false true true) 1025) = ([1, 1, 16, 16],[0, 0, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true true (shape false false true true) = (4 * q 0 + 2 * q 1) :=
+  bonusEq z [4,2,0,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus3_13 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true true (shape true false true true) = (2 * q 0 + 2 * q 1 + 1 * q 2) := by
-  have h : (four true true (shape true false true true) 1024, four true true (shape true false true true) 1025) = ([1, 1, 16, 16],[16, 2, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true true (shape true false true true) = (2 * q 0 + 2 * q 1 + 1 * q 2) :=
+  bonusEq z [2,2,1,0,0,0,0,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus3_14 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true true (shape false true true true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) := by
-  have h : (four true true (shape false true true true) 1024, four true true (shape false true true true) 1025) = ([1, 1, 16, 16],[8, 4, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true true (shape false true true true) = (2 * q 0 + 2 * q 1 + 1 * q 4 + 1 * q 8) :=
+  bonusEq z [2,2,0,0,1,0,0,0,1,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 theorem bonus3_15 (q : Nat → Nat) (z : q 16 = 0) :
-    bonus q true true (shape true true true true) = (2 * q 0 + 2 * q 1 + 1 * q 6) := by
-  have h : (four true true (shape true true true true) 1024, four true true (shape true true true true) 1025) = ([1, 1, 16, 16],[16, 6, 0, 0]) := by decide +kernel
-  unfold bonus
-  rw [(Prod.mk.inj h).1,(Prod.mk.inj h).2]
-  simp only [sideCount,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,z]
-  omega
+    bonus q true true (shape true true true true) = (2 * q 0 + 2 * q 1 + 1 * q 6) :=
+  bonusEq z [2,2,0,0,0,0,1,0,0,0] (by decide +kernel) (by simp [evalHist]; omega)
 
 def innerCode (q : Nat → Nat) (f : Nat → Nat → Int) : Int :=
   ((32:Int) * q 0) * f (4 * q 0) (24 * q 0) +
