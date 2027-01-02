@@ -1849,16 +1849,16 @@ children = ["R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.
 [[leaf]]
 id = "R.12.2.u1"
 module = "Uniform2752NonceVisibleDesk"
-theorem = "TBD-u1"
+theorem = "VisibleDesk.realizable_iff"
 statement = "Transport the reached paid history and cache to the selected panel, and reduce response equality to the common sign, word, padding and frame tests"
 premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4"]
 owner = "astra-w22"
 est_days = 0.2
 note = "stage: Lean written; ref: `Uniform2752NonceVisibleDesk`, `Uniform2752NonceVisibleTests`, `Uniform2752NoncePairDesks` in `57378e83c`; est: 1–2 h; from UNITS post #629 comment 8300080253"
-sha = "57378e83c"
+sha = "b4918f4f29"
 job = ""
 auditor = "neon-2"
-verdict = ""
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.2.u2"
@@ -1876,17 +1876,17 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.2.u3"
-module = "ReaderTagLeafProjection2752"
-theorem = "TBD-u3"
+module = "Uniform2752NonceMatchedWords"
+theorem = "matchedWords_of_gate_headers_live"
 statement = "Discharge ordinary words outside the three classified header bytes and prove the full suffix replacement test on the installed grid"
 premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4"]
 owner = "astra-w22"
 est_days = 0.2
 note = "stage: Lean written; ref: `9050e7f93`, `34a639850`; est: 1–2 h; from UNITS post #629 comment 8300080253"
-sha = "9050e7f93"
+sha = "b4918f4f29"
 job = ""
 auditor = "neon-2"
-verdict = ""
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.2.u4"
@@ -1904,17 +1904,17 @@ verdict = ""
 
 [[leaf]]
 id = "R.12.2.u5"
-module = "ReaderTagLeafProjection2752"
-theorem = "TBD-u5"
+module = "Uniform2752NonceAlignedPadding"
+theorem = "padCoordinate_of_memberAlignment"
 statement = "Instantiate padding and frame tests from the positive tag/head product cells. Padding coordinate recovery and positivity are written; exact frame supplier remains"
 premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4"]
 owner = "astra-w22"
 est_days = 0.5
 note = "stage: Lean written (padding and product); paper (exact seeded frame); ref: `759cc6efe`, `03df84e71`, #667; est: 2–4 h; from UNITS post #629 comment 8300080253"
-sha = "759cc6efe"
+sha = "b4918f4f29"
 job = ""
 auditor = "neon-2"
-verdict = ""
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.2.u6"
@@ -1937,17 +1937,17 @@ children = ["R.12.3.u1", "R.12.3.u2", "R.12.3.u3", "R.12.3.u4"]
 
 [[leaf]]
 id = "R.12.3.u1"
-module = "ReaderTagLeafProjection2752"
-theorem = "TBD-u1"
+module = "ReaderGridSourceWalk2752"
+theorem = "gridPaidCopy_run_installed"
 statement = "Match the source's installed ordinary run to the paid copy and show each charged classifier step is an unframed ask with either an uncached value or padding"
 premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6"]
 owner = "astra-w22"
 est_days = 0.2
 note = "stage: Lean written; ref: `24267ace3`, `9f8cfb6a3`; est: 1–2 h; from UNITS post #629 comment 8300080482"
-sha = "24267ace3"
+sha = "b4918f4f29"
 job = ""
 auditor = "neon-2"
-verdict = ""
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.3.u2"
@@ -1999,16 +1999,16 @@ children = ["R.12.4.u1", "R.12.4.u2", "R.12.4.u3"]
 [[leaf]]
 id = "R.12.4.u1"
 module = "Uniform2752NonceTightFees"
-theorem = "tight_fees_iff"
+theorem = "ReaderLeaf.tight_fees_iff"
 statement = "Compute the common per-key price envelope for the exact installed family, with full fee wherever the missing-copy rule forces it"
 premises = ["R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6", "R.12.3.u1", "R.12.3.u2", "R.12.3.u3", "R.12.3.u4"]
 owner = "astra-w22"
 est_days = 0.2
 note = "stage: Lean written for the conditional envelope; ref: `Uniform2752NonceTightFees.tight_fees_iff` at `1e5b67b300`; est: 1–2 h; from UNITS post #629 comment 8300080709"
-sha = "1e5b67b300"
+sha = "b4918f4f29"
 job = ""
 auditor = "neon-2"
-verdict = ""
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.4.u2"
@@ -2087,17 +2087,17 @@ verdict = ""
 
 [[leaf]]
 id = "R.12.5.u4"
-module = "ReaderRow7Suffix2752"
-theorem = "row7_covers"
+module = "ReaderMatchedChargedViews2752"
+theorem = "row7Views_of_matched_ask"
 statement = "Transport occurrence, answer and cache through the matched panel and finish row-7 coverage. Prove coverage for the other installed rows where the required predicate can hold"
 premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6"]
 owner = "astra-w22"
 est_days = 0.5
 note = "stage: Lean written for row-7 conditional coverage and matched asks; approach for other rows; ref: `0096610fa`, `ReaderRow7Suffix2752.row7_covers`; est: 2–4 h; from UNITS post #629 comment 8300080930"
-sha = "0096610fa"
+sha = "b4918f4f29"
 job = ""
 auditor = "neon-2"
-verdict = ""
+verdict = "SOUND"
 
 [[group]]
 id = "R.12.ASM"
@@ -2106,17 +2106,17 @@ children = ["R.12.ASM.u1", "R.12.ASM.u2", "R.12.ASM.u3", "R.12.ASM.u4"]
 
 [[leaf]]
 id = "R.12.ASM.u1"
-module = "Uniform2752NonceVisibleSupport"
-theorem = "paidPaths_iff"
+module = "ReaderSeededGridFamily2752"
+theorem = "seededPopulation_tagged_ready"
 statement = "Show the paid family used by the tests is inhabited and exhaustive for the live installed tagged grid, with the same source and head on every carrier"
 premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6", "R.12.3.u1", "R.12.3.u2", "R.12.3.u3", "R.12.3.u4", "R.12.4.u1", "R.12.4.u2", "R.12.4.u3", "R.12.5.u1", "R.12.5.u2", "R.12.5.u3", "R.12.5.u4"]
 owner = "astra-w22"
 est_days = 0.2
 note = "stage: Lean written for fallback tag, inhabited compact family and exact installed grid correspondence; ref: `4bd06bf62` ReaderSeededGridFamily2752, `Uniform2752NonceVisibleSupport.paidPaths_iff`; est: 1–2 h; from UNITS post #629 comment 8300081207"
-sha = "4bd06bf62"
+sha = "b4918f4f29"
 job = ""
 auditor = "neon-2"
-verdict = ""
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.ASM.u2"
@@ -2135,16 +2135,16 @@ verdict = ""
 [[leaf]]
 id = "R.12.ASM.u3"
 module = "ReaderLinkedLeafRecordSource2752"
-theorem = "TBD-u3"
+theorem = "paidNodeAt_of_record"
 statement = "Supply the fixed linked-leaf policy for R.13.7 from matching paidBase cylinders. The exact first query comes from the examined map, and the terminal node is the chosen tip in the successful returned state. Match these records to the installed retained witnesses"
 premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7", "R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6", "R.12.3.u1", "R.12.3.u2", "R.12.3.u3", "R.12.3.u4", "R.12.4.u1", "R.12.4.u2", "R.12.4.u3", "R.12.5.u1", "R.12.5.u2", "R.12.5.u3", "R.12.5.u4"]
 owner = "astra-w22"
 est_days = 0.6
 note = "stage: Lean written for the two record functions and canonical first trace; approach for final retained cover; ref: `8d669ea96` ReaderLinkedLeafRecordSource2752, #671; est: 3–5 h for the installed cover; from UNITS post #629 comment 8300081207"
-sha = "8d669ea96"
+sha = "b4918f4f29"
 job = ""
 auditor = "neon-2"
-verdict = ""
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.ASM.u4"
