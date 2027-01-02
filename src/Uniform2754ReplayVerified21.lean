@@ -6,19 +6,7 @@ open _root_.Alias29
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 65000
 set_option exponentiation.threshold 1400000
-theorem checkedSizes21 : SizeBundle 21 :=
-  ⟨Integer.Recover.Load21.size1u16,
-   Integer.Recover.Load21.size2u16,
-   Integer.Recover.Load21.size3u16,
-   Integer.Recover.Load21.size4u16,
-   Integer.Recover.Load21.size5u16,
-   Integer.Recover.Load21.size6u16,
-   Integer.Recover.Load21.size7u16,
-   Integer.Recover.Load21.size8u16,
-   Integer.Recover.Load21.size9u16,
-   Integer.Recover.Load21.size10u16,
-   Integer.Recover.Load21.size10u32,
-   Integer.Recover.Load21.size10u64⟩
+theorem checkedSizes21 : SizeBundle 21 := bundleOf Integer.Recover.Load21.sizeAll
 theorem checkedValues21 : rowOK 20 := by
   intro k
   fin_cases k
