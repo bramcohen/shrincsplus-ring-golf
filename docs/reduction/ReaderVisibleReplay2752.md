@@ -32,6 +32,47 @@ Only tree equality is needed from that lemma. Use projected P A for
 the actual bids. This update preserves the tree and scan. Equivalently
 take the final projection's own leaves with their own bid fields.
 
+## Supplying tree equality from #667
+
+Suppose the proposal and observation fields are those of #667.
+For the tagLeaf construction in Uniform2752NonceCleanTag, define
+the TagRecord at b using its raw table, coin output and fibre
+selector. For TagRecord.spliced use **shift S x**, where x is the
+forward leaf table and S is the extra seed from b. This is only a
+projection of b. The proposed tag and the table used for the count
+remain unchanged. cleanTab_phiShift shows the projection gives
+the same clean table as x, so the pair, carry and key of TagRecord
+are unchanged from using x directly.
+
+Take the member t above and y = freshAtMember t. By liftedPerm2752_row
+this is matchedPerm2752 applied to gridRow. By matchedPerm2752_spec
+and usability it is fresh. Evaluating tagRow and obsHead therefore
+gives exactly the proposal and head at y. Its table is MemberTab.tab t
+by liftedMemberTab2752 and stripPrefix. On this row the inverse
+identity of #667 gives
+
+    shift S x = spliceMsg (MemberTab.tab t) (dummy y).
+
+This is precisely the unshifted splice in Uniform2752NonceMatchedCopies.
+The raw and coin components are those of t by liftedPerm2752_raw
+and liftedPerm2752_coin, since stripPrefix preserves both and the
+proposal retains the coin index. The selector is the decoded one.
+This proves the freshTag equality **on the rows used**. Avoid the
+unrestricted decode premise of matched_alignment on dead rows.
+Instead repeat its last step on y, using cleanTab_spliceMsg, to get
+MemberAlignment for the usable copies. This formulation needs no
+total choice of a live label on dead rows.
+
+Now apply member_key from Uniform2752NonceTagTransport. It identifies
+the public key including the case memberScan = none, where packetKey
+still runs on the default pair. Unfold treeAt on c.tree and
+PhysicalTag.tree on tagLeaf, then rewrite by the coin and key
+equalities exactly as in the tree branch of visible_opening. Both
+use the same padded compilation. Changing the desk leaves these
+fields unchanged. This proves the tree premise from the proposal
+description without ObservedRow, agreement of signing games or
+equality of installed and posterior lookups.
+
 ## Replay identity
 
 Let z(j) = c.path j. This is exactly the installed service path.
@@ -116,6 +157,6 @@ clauses to be combined by **adding** their weights. Empty clauses
 always contribute their weight. A key in L still has only the tag,
 annotated history and query. It may not depend on ω, halves or j.
 
-The concrete panelAgreement and tree suppliers and the weighted
+The concrete proposal, panelAgreement and the weighted
 inequality are gaps. This proves neither a terminal signal from an
 installed alarm nor the existence of an admissible target choice.
