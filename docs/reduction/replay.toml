@@ -1,6 +1,11 @@
 # Each table names one Python script without .py. See README.md for replay modes.
 # Compare with the cited publication before changing an expected line.
 
+[heavy_averaged_padding_2752]
+note = "HeavyAveragedPadding2752.md"
+line_count = 5
+sha256 = "2c55ee7b9314934249dc3854d922de50db89d0134856462024dadb5088440202"
+
 [RetainRearBridge2752]
 note = "RetainRearBridge2752.md"
 lines = ["60 height/radius entries, 1020 padding checks, 1656 invoices"]
