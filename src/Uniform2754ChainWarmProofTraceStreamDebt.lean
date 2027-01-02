@@ -1,3 +1,4 @@
+import Mathlib.Tactic.IntervalCases
 import Uniform2754ChainWarmProofTraceStreamSupport
 
 namespace WarmCore.Intake.Light.Stream
