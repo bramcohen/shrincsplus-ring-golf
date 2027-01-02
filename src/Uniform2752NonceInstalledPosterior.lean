@@ -23,7 +23,9 @@ open _root_.Uniform2752.Reader.ConcreteKernel.UpperNormalization
 open _root_.Uniform2752.Reader.PlaceLayers (allSched allSched_cls allSched_n allTrees cls clsK total treesL)
 open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt fedMixed mix rawRef step)
 open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
-open _root_.Uniform2752.Reuse.Mask.LogRows (J_HT3 Tri decisions leaves project tau topPacket)
+open _root_.Uniform2752.Reuse.Mask.LogRows
+  (J_HT3 Tri decisions leaves project scanInput tau topPacket)
+open _root_.Uniform2752.Asked (calls)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical
   (actualUpper class_cell isQuarter treeKind upperTag)
@@ -31,8 +33,8 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
   (domain bank messages)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed (msg_low)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
-  (normalized mixed keptScan)
-open _root_.Uniform2752.Reader.FocusedFoot (extra_scan_fixed)
+  (normalized mixed keptScan scan)
+open _root_.Uniform2752.Reader.FocusedFoot (extra_scan_fixed queryList_and_eval_eq)
 open _root_.Uniform2752.Reader.PlaceLayers (layerLeaves)
 open _root_.Uniform2752.Reader.Program (queryList)
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
@@ -233,6 +235,29 @@ theorem normalizedShift_tau_node_of_reply
     simpa only [mix, atClass] using feed
   rw [normalizedShift_tau_node, ← same, ← reply]
 
+/-- Compare the normalized HT3 block with the physical hash only on the calls of the scan. -/
+theorem normalizedShift_top_block_on_calls (raw : RawTable) (h : Tables (domain a Q))
+    (s : SeedWords) (actual : Hash)
+    (program : scan raw (extend (domain a Q) ∅ h) =
+      Top.fullPass (scanInput (tau (bank a Q) 3 0 (normalizedShift a Q raw s h))))
+    (held : ∀ q, keptScan raw (extend (domain a Q) ∅ h) q →
+      extend (domain a Q) ∅ h q = actual q)
+    (j : J_HT3 (domain a Q))
+    (called : j.val.val ∈ calls actual
+      (Top.fullPass (scanInput (tau (bank a Q) 3 0 (normalizedShift a Q raw s h))))) :
+    normalizedShift a Q raw s h j.val = actual j.val.val := by
+  let H := extend (domain a Q) ∅ h
+  have queries := (queryList_and_eval_eq (scan raw H) H actual
+    (fun q mem => held q mem)).1
+  have member : keptScan raw H j.val.val := by
+    change j.val.val ∈ queryList H (scan raw H)
+    rw [queries, program]
+    exact called
+  have ordinary : H j.val.val = h j.val := by
+    simp [H, extend, j.val.property]
+  rw [normalizedShift_top_block, ← ordinary]
+  exact held j.val.val member
+
 theorem paid_suffix_index_lt (s : Tail) : s.1.val + 512 * s.2.val < treesL 1 := by
   have leaf := s.1.isLt
   have top := s.2.isLt
@@ -306,6 +331,7 @@ theorem seed_count (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
 #print axioms normalizedCarry_shift
 #print axioms normalizedCarry_splice
 #print axioms normalizedShift_top_block
+#print axioms normalizedShift_top_block_on_calls
 #print axioms feedAt_shift
 #print axioms normalizedShift_endpoint
 #print axioms normalizedShift_tau
