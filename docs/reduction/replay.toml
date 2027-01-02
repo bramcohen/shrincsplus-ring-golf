@@ -2915,3 +2915,7 @@ lines = ["5178e343a7ca6ce05c490b12b3474011f7553b07b5ae6ccede30119a4978cadc", "19
 [paired_digits]
 note = "PairedDigits2752.md"
 lines = ["57d18cf84858bb9513c74597513de15d1d254936534c97d1a70b249f818b0e8e", "129 literals, 174684 -> 91769 bytes excluding decoder"]
+
+[low_table_runs]
+note = "LowTableRuns2752.md"
+lines = ["23 nodes, 58287 rows, 650 runs, longest 1531", "2022101 compact row bytes, 1882 run-list bytes"]
