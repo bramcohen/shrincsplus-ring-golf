@@ -1,4 +1,6 @@
-import Uniform2754ChainRadiusProofJointShiftLightMax
+import Uniform2754ChainRadiusProofJointShiftCoarseLean
+import Uniform2754ChainRadiusProofJointShiftLightWidth
+import Uniform2754ChainRadiusProofJointShiftLightFirst
 import Uniform2754ChainRadiusProofJointShiftLightCaps
 import Uniform2754ChainRadiusProofJointShiftLightSubtotal
 import Uniform2754ChainRadiusProofJointShiftLightPrune
@@ -32,6 +34,35 @@ namespace Later
 
 open WideFinal
 
+
+section
+theorem topMaskBound (u k e l : ℕ) (d : Fin 4) (h : k+e+l≤1) :
+    WideFinal.weight 5 u k (fun b => if b then l else e) 3 (3-(k+e+l)) (e+l) (k+e+l)
+      ∅ {d} ≤ 8 * looseMask k e l := by
+  let n := fun b : Bool => if b then l else e
+  have z : k+e+l < populationSize k n+1 := Nat.lt_succ_self _
+  have lo (a : Bool) : unitCoeff u 7 k n ∅ a {d} (k+e+l) ≤ looseMask k e l := by
+    change unitCoeff 16 7 k n ∅ a {d} (k+e+l) ≤ _
+    apply (unitLe _ _ _ _ _ _ _ _ z).trans
+    apply le_trans _ (maskBound k e l h)
+    cases a
+    · exact le_rfl
+    · exact fullThin _ _ _ _ _ _ z
+  unfold WideFinal.weight
+  rw [if_pos (by omega)]
+  unfold eligibleWeight
+  dsimp only
+  split
+  · unfold basisWeight
+    rw [if_neg (Finset.not_nonempty_empty)]
+    have p := lo false
+    have q := lo true
+    unfold n at *
+    omega
+  exact Nat.zero_le _
+
+#print axioms topMaskBound
+end
 
 def ceilingTerm (i : Fin 3) (d : Fin 4) (w : Window) (x : ℕ) :=
   let E := x%4

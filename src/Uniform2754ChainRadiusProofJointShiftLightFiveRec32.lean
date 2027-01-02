@@ -1,4 +1,4 @@
-import Uniform2754ChainRadiusProofJointShiftLightFiveRec32B
+import Uniform2754ChainRadiusProofJointShiftLightFiveRec32A
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex Paired
@@ -35,6 +35,18 @@ namespace FiveRec32
 set_option Elab.async false
 set_option maxHeartbeats 80000000
 set_option maxRecDepth 65000
+section
+theorem valid1 : TaggedCount 32 5 5 (fees 1) (fees 2) := by
+  unfold TaggedCount
+  intro k
+  fin_cases k <;> decide +kernel
+theorem valid2 : TaggedCount 32 4 5 (fees 2) (fees 3) := by
+  unfold TaggedCount
+  intro k
+  fin_cases k <;> decide +kernel
+#print axioms valid2
+end
+
 theorem valid3 : TaggedCount 32 3 5 (fees 3) (fees 4) := by
   unfold TaggedCount
   intro k
@@ -62,4 +74,3 @@ end Later
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
-

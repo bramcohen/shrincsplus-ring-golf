@@ -1,4 +1,4 @@
-import Uniform2754ChainRadiusProofJointShiftLightTrial1
+import Uniform2754ChainRadiusProofJointShiftLightTrial
 import Uniform2754ChainRadiusProofJointShiftLightSum
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 open Finset Contacts Cover Batch Paths
@@ -41,6 +41,38 @@ set_option maxRecDepth 44000
 
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
 
+
+section
+theorem trialOne0 : ∀ m : Mask, (0:Fin 4)∈m →
+    ∀ r b : Fin 2, emptyFront r.val 3 0 b.val m 1 := by
+  unfold emptyFront
+  decide +kernel
+
+theorem trialOne1 : ∀ m : Mask, (1:Fin 4)∈m →
+    ∀ r b : Fin 2, emptyFront r.val 3 1 b.val m 1 := by
+  unfold emptyFront
+  decide +kernel
+
+theorem trialOne2 : ∀ m : Mask, (2:Fin 4)∈m →
+    ∀ r b : Fin 2, emptyFront r.val 3 2 b.val m 1 := by
+  unfold emptyFront
+  decide +kernel
+
+theorem trialOne3 : ∀ m : Mask, (3:Fin 4)∈m →
+    ∀ r b : Fin 2, emptyFront r.val 3 3 b.val m 1 := by
+  unfold emptyFront
+  decide +kernel
+
+theorem trialOne : ∀ d : Fin 4, ∀ m : Mask, d∈m →
+    ∀ r b : Fin 2, emptyFront r.val 3 d b.val m 1 := by
+  intro d
+  fin_cases d
+  · exact trialOne0
+  · exact trialOne1
+  · exact trialOne2
+  · exact trialOne3
+#print axioms trialOne
+end
 
 theorem emptyCache (R n : ℕ) (d : Fin 4) (w : Window) (s : ℕ) (m : Mask) (r L : ℕ)
     (ok : emptyFront r n d (n-w.k) m L) (h : n-w.k≤L) :

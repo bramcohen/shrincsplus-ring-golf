@@ -1,4 +1,5 @@
-import Uniform2754ChainRadiusProofJointShiftLightQuote
+import Uniform2754ChainRadiusProofJointShiftLightRow
+import Uniform2754ChainRadiusProofJointShiftLightReduce
 import Uniform2754ChainRadiusProofJointShiftLightDepth3
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 open Finset Contacts Cover Batch Paths
@@ -50,6 +51,24 @@ open Wide.History2754.Draws
 
 
 
+
+section
+def quoteFees (R n : ℕ) (d : Fin 4) (l : Mask) (r b s A : ℕ) : OwnerFee :=
+  fun p t a D k => topDiv (joinedTable r n d l s b A p t a D k) R (LatePair.Joint.common (2^500) n)
+
+theorem quoteFeesEq (R n : ℕ) (d : Fin 4) (l : Mask) (r b s A : ℕ) :
+    quoteFees R n d l r b s A = cubeFees R n d l r b s A := by
+  funext p t a D k
+  simp only [quoteFees,cubeFees,joinedTableEq]
+
+theorem quoted (R n : ℕ) (d : Fin 4) (w : Window) (s : ℕ) (m : Mask) (r L : ℕ)
+    (ok : emptyFront r n d (n-w.k) m L) :
+    cached R n d w s m r ≤ cutLanes n d w (n-w.k) L (quoteFees R n d m r (n-w.k) s w.x) := by
+  rw [quoteFeesEq]
+  exact cutCube _ _ _ _ _ _ _ _ ok
+
+#print axioms quoted
+end
 
 theorem bareRankZero : ∀ v : Mask, v ≠ univ → cubeRank 0 v 0 0 0 = 0 := by decide +kernel
 

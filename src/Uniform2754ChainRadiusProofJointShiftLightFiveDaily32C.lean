@@ -1,5 +1,5 @@
 import Uniform2754ChainRadiusProofJointShiftLightFiveParts
-import Uniform2754ChainRadiusProofJointShiftLightFiveDaily32B
+import Uniform2754ChainRadiusProofJointShiftLightFiveDaily32A
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex Paired
@@ -33,6 +33,18 @@ open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
 
 
 namespace FiveRec32
+section
+def parts2 : Fin 6 → ℕ := ![2103354842, 6023768893564, 669219325003, 2165650083, 1801047, 447]
+theorem day2 : ticket 2 ≤ (ceilings 2:ℚ)/10^9 := by 
+  refine PackedDays.combine 4 1 fees finalPiece 2 (by decide) (by decide) parts2 (ceilings 2) (fun k => by fin_cases k <;> decide +kernel) (by decide +kernel)
+
+def parts3 : Fin 6 → ℕ := ![3821619641, 14964727297161, 1712686859891, 5905389038, 5212204, 1348]
+theorem day3 : ticket 3 ≤ (ceilings 3:ℚ)/10^9 := by 
+  refine PackedDays.combine 4 1 fees finalPiece 3 (by decide) (by decide) parts3 (ceilings 3) (fun k => by fin_cases k <;> decide +kernel) (by decide +kernel)
+
+#print axioms day3
+end
+
 def parts4 : Fin 6 → ℕ := ![11925795988, 28106377253943, 3027304403653, 9998024348, 8491651, 2114]
 theorem day4 : ticket 4 ≤ (ceilings 4:ℚ)/10^9 := by 
   refine PackedDays.combine 4 1 fees finalPiece 4 (by decide) (by decide) parts4 (ceilings 4) (fun k => by fin_cases k <;> decide +kernel) (by decide +kernel)

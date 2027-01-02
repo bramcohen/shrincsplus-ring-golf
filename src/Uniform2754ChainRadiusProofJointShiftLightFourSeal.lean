@@ -1,5 +1,4 @@
-import Uniform2754ChainRadiusProofJointShiftLightFourPrices1
-import Uniform2754ChainRadiusProofJointShiftLightFourPrices2
+import Uniform2754ChainRadiusProofJointShiftLightFourPrices
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex Paired
@@ -31,6 +30,40 @@ open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
 
 
+
+section
+theorem price20 : passedLive 2 0 := by
+  unfold passedLive
+  decide +kernel
+#print axioms price20
+
+
+theorem price21 : passedLive 2 1 := by
+  unfold passedLive
+  decide +kernel
+#print axioms price21
+
+
+theorem price22 : passedLive 2 2 := by
+  unfold passedLive
+  decide +kernel
+#print axioms price22
+
+end
+
+section
+theorem price10 : passedLive 1 0 := by
+  unfold passedLive
+  decide +kernel
+#print axioms price10
+
+
+theorem price11 : passedLive 1 1 := by
+  unfold passedLive
+  decide +kernel
+#print axioms price11
+
+end
 
 theorem sealedLive (d : Fin 4) (w : Window) (s : ℕ) (m : Mask)
     (first : m ∈ Bands.first d) (hs : s ≤ w.k) (hx : w.k+w.x ≤ 4) (hc : w.k ≤ 2) :
