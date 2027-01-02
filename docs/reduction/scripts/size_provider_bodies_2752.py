@@ -254,7 +254,7 @@ def analyze(edges, raw, bodies, source=SOURCE):
         scenario("joint-proofs", ["LocalFourJoint", "LocalFourRetained"])
 
 
-def main(pin=PACKER, source=SOURCE):
+def main(pin=PACKER, source=SOURCE, extra=None):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         for name in ("tools/pack2752", "tools/decl_shake", "generators/MinSyntaxR1",
@@ -269,7 +269,11 @@ def main(pin=PACKER, source=SOURCE):
                         str(root / "r4"), "--json", "--git-ref", source],
                        stdout=subprocess.DEVNULL, check=True)
         old.PIN = source
-        analyze(*old.inventory(), measure(root / "r4/src", pack2752, pin), source)
+        edges, raw = old.inventory()
+        bodies = measure(root / "r4/src", pack2752, pin)
+        analyze(edges, raw, bodies, source)
+        if extra is not None:
+            extra(edges, raw, bodies, source)
 
 
 if __name__ == "__main__":

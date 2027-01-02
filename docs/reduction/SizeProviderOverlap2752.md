@@ -662,3 +662,47 @@ Extracting the selector and these two proofs over the box modules
 would preserve the same arithmetic. Other transitive names and
 elaboration remain gaps. The rest of the large supplier pool
 cannot be charged to the removal of this import.
+
+### Narrow alternatives on the matched v9 bundle
+
+Can smaller changes stand in for both the Low and Late providers
+when pricing the Warm route? The v9 replay computes reachability
+again after each replacement. All counts and R1 body bytes below
+are measured on the same 802e893575 closure as the preceding v9
+control. The edits are hypothetical.
+
+For g6r7's first Low option, give JointShiftLightJoined the imports
+LightTotal, LightTop, JointShiftJoined and WalkGuardGrid in the
+corresponding namespaces. The proposed proof would reuse flightUpper
+with check_grid and ready_grid for the 17 settings. For the second,
+remove the last three imports of SourceWalkGrid2752, replacing their
+use with nine width checks. The individual cuts expose 298,795 and
+317,489 body bytes. Together they expose a further 16,436 bytes.
+
+| Hypothetical change | Modules lost | R1 body B | Estimated replacement B | Estimated net packed B |
+|---|---:|---:|---:|---:|
+| Both Low changes | 432 | 632,720 | 45,000 | 517,830 |
+| Lag and window, keeping edge price and interior cell | 202 | 609,261 | 10,000 | 531,962 |
+| LateDirectChecked | 139 | 1,839,454 | 250,000 | 977,202 |
+| K with Uniform2752SecurityInputsNarrow returned | 120 | 279,988 | 150,000 | 99,060 |
+| Union | 893 | 3,361,423 | 455,000 | 2,126,054 |
+
+The script checks both set equality and additivity of cardinalities.
+For the estimates take 75% of the Checked bytes and all other R1
+bytes, multiply each by 39,779,356 / 44,718,960, round down and
+subtract the indicated allowance. The 50 recipe modules carrying
+440,999 literal bytes are still live. The 23-group common suffix
+estimate in SizeProjection2752 contributes another 261,485 packed
+bytes after applying the same factor to 350,164 and charging 50,000.
+That gives an estimated 2,387,539 bytes saved and a remaining gap
+of 3,837,385 bytes before assembly growth.
+
+For a separate interaction test, suppress OutsideTripleOwnerKeepTotal,
+ChainWarmFour and JointShiftDeck together, returning the two Lag
+dependencies. The measured incremental body bytes are 353,314 with
+neither broad cut, 353,314 after L, 1,150,061 after B and 1,528,947
+after both B and L. On top of the narrow union above, only three
+more modules (1,854 bytes) leave. Lag has already been charged there.
+The larger shared saving therefore cannot be added to this plan.
+These alternatives assume unchanged caps (estimated +0 μG). Proof
+closure, packed replacement sizes and kernel costs remain gaps.
