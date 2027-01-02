@@ -36803,6 +36803,7 @@ globs = [
   "SignLogCapMomentRootOfferProgress2752",
   "SignLogCapMomentRootOfferPayloads2752",
   "SignLogCapMomentNativeTreeCharge2752",
+  "SignLogCapMomentTreeDemandClock2752",
   "SignLogCapMomentSharedBuilderCyl2752",
   "SignLogCapMomentBuilderQueryCut2752",
   "SignLogCapMomentNextUnread2752",
