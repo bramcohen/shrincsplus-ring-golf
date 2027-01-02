@@ -73,3 +73,33 @@ the existing `gridTag`, `gridObs`, and `s.marked g` in
 hold for every initial slot even if only one half-pair forces its
 observation. Actual coverage of those observations is a producer
 obligation.
+
+## Specialize the slot quantifier for the concrete reader
+
+The actual active slot game is independent of the initial slot in
+`Uniform2752ReaderPhysical`. Here `P` is the physical panel family.
+Use the ambient binders of `ReaderCharge.gameAt` and the
+`slots` for `images2752`.
+
+```lean
+theorem gameAt_slots_base_eq (b₀ b₁ b : T.B) :
+    gameAt F T Q (slots T a Q P b₀) hu b =
+      gameAt F T Q (slots T a Q P b₁) hu b := rfl
+```
+
+In the definition of `gameAt` the inspected slot is `some b`
+for both terms. The `some` branch of `slots` returns `(P b).slot`
+and does not use the initial slot. The `none` branch can still
+depend on that slot.
+
+In `ConcreteDirectSpec.h_suffix_hit` the service tag depends on
+`b` and the observation depends on the grid index. Only the
+`gameAt` expression mentions `b₀`. Thus the projected mark test
+can use the initial slot `b` at each present tag `b`. For the
+forward implication specialize the universal test at that slot.
+For the reverse implication rewrite the game for an arbitrary
+initial slot with `gameAt_slots_base_eq b₀ b b`. This proves the
+original all-slot claim without a nonemptiness assumption on
+the tag type. The same reduction applies to `h_suffix_fee`.
+Actual signal or target coverage of each forcing observation
+is still required.
