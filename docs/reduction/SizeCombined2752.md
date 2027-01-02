@@ -558,3 +558,25 @@ repair and 39,862,790 B in 586 after repair. The measured increase
 is 259,896 B. The latter control is 6,308,358 B over the cap.
 The checker reported only the size excess on both. Neither run
 establishes that the packed proofs elaborate.
+
+The following measurements use the same installed Rim proof
+on both sides. The owner sum row includes the preceding changes.
+The checker counted entries in the emitted directory.
+
+| Source with corrected proof | R4 B | R1 B | Packed B | Entries | Over 32 MiB, B |
+|---|---:|---:|---:|---:|---:|
+| f490388a89 control | 53,375,232 | 44,985,604 | 39,862,790 | 586 | 6,308,358 |
+| 0d45856518 owner sum, exactly 9016e1756c | 52,536,351 | 44,260,755 | 39,216,859 | 581 | 5,662,427 |
+
+Measured savings are 838,881 B after declaration shaking,
+724,849 B at R1 and 645,931 B in the package. The latter
+already includes the invoice and owner changes. Do not add it
+to their projected savings. The checker reported only the
+size excess. The generic deck supplier and packed elaboration
+remain gaps.
+
+Without the correction, the owner sum measured 38,956,866 B
+in 572 entries. That comparison would give 646,028 B saved.
+The correction costs 259,993 B on the owner sum tree, or
+97 B more than on the control. A fixed surcharge transferred
+from the control would understate this package by 97 B.
