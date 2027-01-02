@@ -154,16 +154,30 @@ theorem Ready.markSteps (h : Ready s (n+1)) (block : CodeAt im base code) (pc : 
     Steps im s 4 4 (mark.res.st.toState s (base+44)) :=
   h.markSteps_shared (scanAt block) pc
 
+private theorem olderAt (block : ScanAt im base) :
+    CodeAt im (base + 36) ((code.drop 9).take 2) := by
+  have sub := CodeAt.sub block 9 2 (by decide)
+  rw [List.drop_take, List.take_take] at sub
+  exact sub
+
+private theorem olderIndependent : allPcIndep ((code.drop 9).take 2) = true := rfl
+
+private theorem olderTarget (s : MachineState) (base : Word) :
+    older.res.pc.eval s + ((base + 36) - 0x1000#64) = base :=
+  (bv_reloc_off base 36 (older.res.pc.eval s) 0#64 (by rfl)).trans
+    (BitVec.add_zero base)
+
 theorem olderSteps_shared (block : ScanAt im base) (pc : s.pc = base+36) :
     Steps im s 2 2 (older.res.st.toState s base) := by
-  have run := symRun_reloc older rfl (CodeAt.sub block 9 2 (by decide)) s pc trivial
-  rw [bv_reloc_off _ _ _ 0#64 (by simp [older.res, E.eval]), BitVec.add_zero] at run
-  exact run
+  have run := symRun_reloc older olderIndependent (olderAt block) s pc trivial
+  exact Eq.mp (congrArg (fun dest => Steps im s 2 2 (older.res.st.toState s dest))
+    (olderTarget s base)) run
 
 theorem olderSteps (block : CodeAt im base code) (pc : s.pc = base+36) :
     Steps im s 2 2 (older.res.st.toState s base) :=
   olderSteps_shared (scanAt block) pc
 
+#print axioms olderSteps_shared
 #print axioms keygen
 #print axioms signer
 #print axioms Ready.markSteps
