@@ -13,6 +13,7 @@ from collections import Counter
 from pathlib import Path
 
 LEAN_KEYWORDS = frozenset({
+    'GL', 'bif', 'mut', 'to',  # Short parser tokens in the pinned environment.
     'import', 'module', 'prelude', 'private', 'protected', 'noncomputable', 'unsafe',
     'partial', 'meta', 'mutual', 'end', 'section', 'namespace', 'open', 'export',
     'universe', 'universes', 'variable', 'variables', 'attribute', 'local', 'scoped',
@@ -323,6 +324,35 @@ SAFE_BINOP = frozenset({
 })
 
 
+# Lean 4.33.1, Parser.getTokenTable after importing Mathlib and ShrincsGolf.
+# Keep a separator if tightening could extend an operator, e.g. ≤ + if
+# starts with the signed comparison token ≤i. Include prefixes of longer
+# notations whose final bracket may itself lose a preceding space.
+TOKEN_CONTINUATIONS = {
+    '≤': 'imsᵐᵥᶠ₀₁',
+    '=': 'OoΘᵐᵥᶠₐₛ',
+    '→': '[CLSWbgoqrᴬᴸᵃᵈᵐ₀₁ₐₑₒₗₘₙₚₛₜ𝒄',
+    '∧': 'ₑ',
+    '+': 'ᵥ',
+    '++': 'ₛ',
+    '*': 'ᵖ',
+    ':': 'ₐₛ',
+    ':=': 'ₐₛ',
+    '::': 'ₛₘᵥᵣ',
+}
+TOKEN_SUFFIXES = {'Category*', 'Sort*', 'Type*', 'ℕ+', 'ℝ*'}
+
+
+def would_join_token(left: str, right: str) -> bool:
+    if not left or not right:
+        return False
+    if right[0] in TOKEN_CONTINUATIONS.get(left, ''):
+        return True
+    if left == '[' and right.startswith(('MOD', 'PMOD', 'SMOD', 'ZMOD')):
+        return True
+    return right in ('*', '+') and left + right in TOKEN_SUFFIXES
+
+
 def minify_source(
     src: str,
     rename_map: dict[str, str],
@@ -382,6 +412,9 @@ def minify_source(
                 if k == 'ws':
                     prev_k, prev_t = tight[-1] if tight else (None, '')
                     next_k, next_t = collapsed[idx + 1] if idx + 1 < len(collapsed) else (None, '')
+                    if would_join_token(prev_t, next_t):
+                        tight.append((k, t))
+                        continue
                     if prev_k in ('ident', 'num') and next_k in ('ident', 'num'):
                         tight.append((k, t))
                         continue
