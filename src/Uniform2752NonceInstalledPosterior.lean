@@ -6,6 +6,7 @@ import ReaderUpperEndpoints2752
 import Uniform2752ReaderPhysicalSchedule
 import ReaderFocusedFoot2752
 import Uniform2752ReaderPanels
+import Uniform2752NonceCleanPair
 
 /-! See `docs/reduction/NonceSlotMarginal2752.md`. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
@@ -23,7 +24,7 @@ open _root_.Alias29.Images.FieldTree (Node chainNodeOf)
 open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Alias29.U2754.DigestP (Carry)
 open _root_.Uniform2752.Reader.PM (quarter_book)
-open _root_.Uniform2752.Reader.QuarterShift (phiShiftEquiv phiShift_off_quarter)
+open _root_.Uniform2752.Reader.QuarterShift (phiShiftEquiv phiShift_off_quarter realignAfterDeep realignAfterDeep_off_quarter)
 open _root_.Uniform2752.Reader.ConcreteKernel.UpperNormalization
   (EndpointIndex endpointAt endpointClass endpointClass_lt canonicalEquiv canonical_at_endpoint
    canonical_msgWords canonical_inverse_splice canonical_unclassified)
@@ -40,6 +41,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank messages)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed (msg_low)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow (clean_normalized)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
   (normalized mixed keptScan)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.DirectGate (Direct)
@@ -74,6 +76,12 @@ private def carryAt (raw : RawTable) (table : Tables D) : Carry point2752 :=
 
 /-- The token of the normalized top pair on the cleaned table, at the given HT3 place. -/
 def carryOfTop (raw : RawTable) (h : Tables D) : Carry point2752 := carryAt raw (cleanTab h)
+
+theorem carryOfTop_eq_of_normalized (raw : RawTable) {h g : Tables D}
+    (same : normalized raw (extend D ∅ h) = normalized raw (extend D ∅ g)) :
+    carryOfTop raw h = carryOfTop raw g := by
+  unfold carryOfTop carryAt
+  rw [clean_normalized raw h, clean_normalized raw g, same]
 
 theorem carry_on_queries (raw : RawTable) (h g : Tables D) :
     let H := extend D ∅ (cleanTab h)
@@ -387,6 +395,20 @@ theorem observedWords_eq {h g : Tables (domain a Q)}
   have same := agree (msg rm.1 rm.2) mem (msg_low rm.2 rm.1)
   simpa only [observedWords, extend, dif_pos mem] using same
 
+theorem observedWords_realignAfterDeep (old new : SeedWords) (before after : Tables (domain a Q)) :
+    observedWords a Q (realignAfterDeep (domain a Q) (quarter_book (bank a Q)) old new before after) =
+      observedWords a Q after := by
+  apply observedWords_eq
+  intro q inside low
+  have off : ¬ ∃ r, isQuarter r ∧ ringQuery r = q := by
+    rintro ⟨r, _, eq⟩
+    rw [← eq] at low
+    simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound, ring_low] at low
+    omega
+  have same := realignAfterDeep_off_quarter (domain a Q) (quarter_book (bank a Q)) old new before after
+    ⟨q, inside⟩ off
+  simpa only [extend, dif_pos inside] using same
+
 /-- The posterior for the paid base, normalized top carry, and observed message replies. -/
 def kernel : RawTable → Tables (domain a Q) → Payload → ℚ :=
   posteriorKernel
@@ -432,6 +454,7 @@ theorem seed_count (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
   Marginal.seed_fibre_mass (decoded a Q input) (flat a Q input) raw h s
 
 #print axioms carryOfTop
+#print axioms carryOfTop_eq_of_normalized
 #print axioms carry_on_queries
 #print axioms carry_shift
 #print axioms carry_splice
@@ -458,6 +481,7 @@ theorem seed_count (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
 #print axioms observedWords_normalizedShift
 #print axioms observedWords_eq
 #print axioms kernel_congr
+#print axioms observedWords_realignAfterDeep
 #print axioms kernel_congr_payload
 #print axioms decoded
 #print axioms decoded_fiber_congr_payload
