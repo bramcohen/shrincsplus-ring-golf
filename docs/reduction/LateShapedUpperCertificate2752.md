@@ -98,22 +98,42 @@ three has the same guards. Its last count is at most `w.y`, and
 branch from either kind of source uses only pool states with
 count at most `n`. Page ten requires no outgoing states.
 
-For `n = 28`, this envelope gives 29 root slots and at most 1,312
-page-one slots. The latter counts `4 * sum(k=0..10, 29-k)` at age
-one, `4 * sum(j=0..9, j+1)` at age three, and 36 pool slots.
+## A smaller directory from the rounding lattice
+
+At depth one or two, `shift` gives a last count of the form
+`min r (up4 v)`, with `r = n-k-x-y`. Since `up4 v` is a multiple
+of four, the last count is either a multiple of four or is exactly
+`r`. This holds for every incoming low edge without imposing any
+extra condition on its source. Restrict those ages in the later
+pages by `z % 4 = 0 ∨ z = n-k-x-y`. At page one, further restrict
+age one to `10 ≤ k+x`. From the root, `j ≤ 9` always gives depth
+three, so depth one requires `j ≥ 10`. All transitions in the
+proof above still land in the refined family.
+
+For `n = 28`, let `M(r) = 1 + ceil(r/4)`. The permitted last
+counts consist of the multiples of four up to `r` and the endpoint
+`r`, counted once if it is itself a multiple of four. Their number
+is `M(r)`. The root has 29 slots. At page one, age one has
+`4 * (sum(k=0..10, 29-k) - sum(j=0..9, j+1)) = 836` slots,
+age three has `4 * sum(j=0..9, j+1) = 220` slots, and the pool
+has 36 slots. This gives 1,092 slots at page one.
+
 For each of pages two through ten, let `j = k+x` in the following
 counts. There are at most
 
-- `4 * sum(j=0..10, (j+1)*(29-j)) = 5,896` age-one slots.
-- `8 * sum(j=0..5, sum(y=0..9-j, (j+1)*(29-j-y))) = 25,760` age-two slots.
+- `4 * sum(j=0..10, (j+1)*M(28-j)) = 1,768` age-one slots.
+- `8 * sum(j=0..5, sum(y=0..9-j, (j+1)*M(28-j-y))) = 7,664` age-two slots.
 - `8 * sum(j=0..5, sum(y=0..9-j, (j+1)*(1+2*(9-j-y)))) = 7,840` age-three slots.
 - `2 * 29 = 58` pool slots.
 
-This is at most 357,327 slots for one eleven-page run. The envelope
-is a reproducible storage ceiling. To certify a smaller directory,
-a verifier can check that it contains the roots and each successor
-in the positive branch sums. Proving closure for the smaller
-directory connects its actual measured size to the induction.
+This gives at most 17,330 slots per suffix page and 157,091 slots
+for one eleven-page run. The existing `suffixPage` schedule uses
+the same width-16 decks and invoices at pages two through ten for
+all three widths. Sharing those nine pages and keeping three copies
+of pages zero and one gives at most 159,333 slots for the full q=28
+three-width control. This counts mathematical slots with an explicit
+closure proof. A checker still needs an index representation, the
+local branch sums, and a paired kernel and size measurement.
 
 ## Storage and kernel work
 
@@ -126,7 +146,7 @@ intermediate terms still need their existing exact scale and
 rounding, so do not cancel a factor before the final rounding
 unless the corresponding division identity is proved.
 
-The measured 169,392 shaped slots are a candidate storage count.
+The earlier 169,392-slot estimate used a different shaped directory.
 To price a checker, record the number of certified dependencies
 and the maximum bit length after the conversion to quotients.
 Any work to compute local cohort coefficients remains in the
