@@ -599,3 +599,59 @@ construction of the corresponding fields directly on one
 installed draw. This note proves the conditional assembly
 and identifies the remaining witnesses. It makes no claim of a
 closed `GridBounds` on the concrete population.
+
+### Installed request groups
+
+At `d484da098`, `installed_grid_proposal_at_ask` identifies the visible key,
+fee, and row at the same suffix index of the paid copy and tagged walk,
+given `Copy.Matches`. A framed ask pays row 0. An unframed padding ask
+pays row 6 even if cached. A subsequent cache hit pays row 0. On a
+fresh unframed non-padding ask, the seed form pays row 6 and an ordinary
+ask pays row 7. The desk's ordinary bid must use row 7 for this statement.
+
+For the deep and quarter tests, fix a step and group installed draws by
+the history, query, first unavailable input location, and submitted label.
+The deep and quarter packet shapes are disjoint. On either group,
+`HitDQ` is precisely equality of the retained label at that location
+with the submitted label. Thus the count of that label in the group is
+the numerator needed by `deep_count_of_label` or `quarter_count_of_label`.
+Use the corresponding row charge as the atom bound. A full-word
+histogram is one way to obtain this bound. The projected law from
+`ReaderMeasureProof2752` §5.2(2) also suffices and permits the high bits
+of a seed reply or the prepared lift table to be fixed.
+
+`installedDeepWord` reads the seed or packet reply of the inverse-link
+member, and `installedDeepWord_operand` relates it to the deep layer
+actually used by the walk. Quarter zeros use the same word function at
+row two. Resampling only a `back` word while keeping that member fixed
+does not vary the hidden input. The seeded tag record also carries the
+spliced table, so conditioning on the full tag generally fixes more
+than the visible prefix. A producer for the label law needs the joint
+pushforward of the installed member, step observations, and selected
+label from the projected draw in §5.2(2).
+
+The selected input is unavailable at the tested ask. Since installed
+grants persist as the history grows, `installed_release_hidden_on_prefix`
+puts it outside the release set at every earlier step. The release rule
+depends on the table through the salt queries of the recorded issues.
+An admissible change must preserve those salt replies and the actual
+issued payload at each reached sign. For an earlier deep read, there
+are two cases to check separately. A read needing the changed location
+as an input is skipped while it is unavailable. A read of that
+location's own output must also be skipped, using the seed rule or
+the unary and two-child closure of the actual release profile. At a
+pair node this requires identifying the installed profile's cap with
+the degree used by `kind` at that node. With these cases and the
+other reached fresh replies fixed, `gridPaidCopy_replay_installed`
+gives the common prefix up to the tested step.
+
+For unary middle, the request is `(selected source, submitted label)`.
+Its charge requires the source to be hidden, and its hit also requires
+equality with the source's current label. `unary_opportunity_after_replay`
+preserves the request and charge when the installed prefix replays and
+the unary kind, selector, and hidden test agree on the changed draw.
+`MData.ans_replay` can discharge an earlier middle answer once the paired
+candidate lists and the words at unskipped candidates agree. The
+remaining obligation is to realize these paired draws under a common
+seed with the correct conditional mass, including when the replacement
+changes the ready record or a prepared reply address.
