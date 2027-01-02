@@ -1,3 +1,4 @@
+import ReaderOwnerSideReads2752
 import ReaderOwnerSideRoute2752
 import SignLogA5MenuSides2752
 
@@ -83,6 +84,26 @@ private theorem finish {a : MachineState} {n : ℕ} (q : Hash) (hi : j < 2)
     ⟨pc,c,⟨a,test.write,fun z hz => (congrFun m z).trans (arr.frame z hz)⟩,
       w.trans (arr.regs.trans test.regs)⟩,m⟩
 end
+
+def ProbeReads (q z : Hash) (p : Place) (g : Args) (o : Fin h.count)
+    (L : Finset (Slot h)) (s t : MachineState) :=
+  ∀ {M : Finset (Slot h)} {u v : MachineState},
+    KeptCopy s u → KeptCopy t v → Cache.Growth q p L M s u →
+    ∀ (i : Fin 2) (k : Fin 25), (u.getByte (g.table i.val)).toNat = k.val →
+      SideReads q z p o i k M u v
+
+theorem ProbeReads.move {q z : Hash} {M : Finset (Slot h)} (d : ProbeReads q z p g o L s t)
+    (l : KeptCopy s u) (r : KeptCopy t v) (grow : Cache.Growth q p L M s u) :
+    ProbeReads q z p g o M u v := by
+  intro N a b left right more
+  exact d (Cache.copies l left) (Cache.copies r right) (grow.trans more)
+
+theorem ProbeReads.single {q : Hash} (d : MenuData h s t) : ProbeReads q q p g o L s t := by
+  intro M a b l r _ i k _
+  exact SideReads.single (d.move l r)
+
+#print axioms ProbeReads.move
+#print axioms ProbeReads.single
 
 theorem turnBorn (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
     (data : MenuData h s t) (cache : Paired L s t) (size : Alias29.U2752.Signer.Scan.Stores.Menu.Bounds g s)
