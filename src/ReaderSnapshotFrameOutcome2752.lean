@@ -533,8 +533,10 @@ private theorem reference_eq_at_nonmessage_of_splice {D : Finset Query} {coin : 
       exact (Uniform2754.Calls.Fair.fill_at _ _ _ b).trans
         (Uniform2754.Calls.Fair.fill_at _ _ _ b).symm
     · have off (b : Address) : request (seed128 0) b ≠ q := fun eq => coefficient ⟨b,eq⟩
-      simp only [extend, dif_pos inside, untouched _ _ _ _ _ _ off,
-        ordinary, spliceMsg, dif_neg offMsg]
+      simp only [extend, dif_pos inside]
+      rw [untouched (seed128 0) D (Snapshot.cover hb 0) u.raw v.posteriorOrdinary ⟨q,inside⟩ off,
+        untouched (seed128 0) D (Snapshot.cover hb 0) u.raw u.posteriorOrdinary ⟨q,inside⟩ off]
+      simp only [ordinary, spliceMsg, dif_neg offMsg]
   · simp only [extend, dif_neg inside]
 
 theorem normalized_top_pairs_eq_of_message_splice {coin : Draw}
@@ -556,14 +558,15 @@ theorem normalized_top_pairs_eq_of_message_splice {coin : Draw}
       rw [tau_shift_eq_reference a Q v seed 3 0 (by decide),
         tau_shift_eq_reference a Q u seed 3 0 (by decide)]
       funext i j
-      rw [same]
-      intro mem
-      have chain : chainKind (classifyQuery (q_end 3 0 i j)) := by
-        unfold q_end
-        rw [classify_chain _ (stop 3) 0 (by decide) (by decide)]
-        trivial
-      rw [classify_of_msgCoordinate mem] at chain
-      exact chain
+      have off : q_end 3 0 i j ∉ msgCoordinates := by
+        intro mem
+        have chain : chainKind (classifyQuery (q_end 3 0 i j)) := by
+          unfold q_end
+          rw [classify_chain _ (stop 3) 0 (by decide) (by decide)]
+          trivial
+        rw [classify_of_msgCoordinate mem] at chain
+        exact chain
+      rw [same _ off]
     rw [normalized_placed_eq_canonicalTagTopPair a Q v seed,
       normalized_placed_eq_canonicalTagTopPair a Q u seed]
     unfold canonicalTagTopPair
