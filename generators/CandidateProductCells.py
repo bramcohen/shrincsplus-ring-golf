@@ -2764,13 +2764,14 @@ def emit_gbank_modules_for_q(q):
         "set_option Elab.async false",
         "open Uniform2754.ChainDetailed.Product.CellCommon",
     ]
+    defs_lines += [
+        "",
+        "set_option maxHeartbeats 0",
+        "set_option maxRecDepth 1000000",
+        f"private abbrev B (i : ℕ) := NatBank.build (guardFeeLeaf {q}) 7 i 32",
+    ]
     for b in range(32):
-        defs_lines += [
-            "",
-            "set_option maxHeartbeats 0 in",
-            "set_option maxRecDepth 1000000 in",
-            f"def gSub_{b} : NatBank := eval% NatBank.build (guardFeeLeaf {q}) 7 {b} 32",
-        ]
+        defs_lines.append(f"def gSub_{b} : NatBank := eval% B {b}")
     g_tree = _emit_bank_tree(lambda b, _s: f"gSub_{b}", 5)
     defs_lines += [
         "",
@@ -2804,13 +2805,10 @@ def emit_gbank_modules_for_q(q):
             "set_option exponentiation.threshold 100000",
             "",
         ]
+        h_lines.append(f"private abbrev G (b : NatBank) (i : ℕ) := b = NatBank.build (guardFeeLeaf {q}) 7 i 32")
         for b in range(lo, hi):
-            h_lines.append(
-                f"theorem gSub_eq_{b} : gSub_{b} = NatBank.build (guardFeeLeaf {q}) 7 {b} 32 := by decide +kernel"
-            )
+            h_lines.append(f"theorem gSub_eq_{b} : G gSub_{b} {b} := by decide +kernel")
         h_lines.append("")
-        for b in range(lo, hi):
-            h_lines.append(f"#print axioms gSub_eq_{b}")
         h_lines += [
             f"end {ns}",
             "",
@@ -3001,9 +2999,19 @@ def _emit_rad_bank_eq_proof(tag):
     return lines
 
 
+def _cell_sources(modules):
+    """Keep the checked declarations, omitting diagnostic prints in Step and Data modules."""
+    return {
+        path: data if path.endswith("Defs.lean") else b"".join(
+            line for line in data.splitlines(keepends=True) if not line.startswith(b"#print axioms ")
+        )
+        for path, data in modules.items()
+    }
+
+
 def emit_cell_modules(store):
     """Emit one Product cell's modules, Step modules in compact form (`CompactCell`)."""
-    return compact_cell.compact_cell_modules(_emit_cell_modules_raw(store))
+    return _cell_sources(compact_cell.compact_cell_modules(_emit_cell_modules_raw(store)))
 
 
 def _emit_cell_modules_raw(store):
@@ -4206,18 +4214,17 @@ theorem guard_ok :
   (guardBank_wf76_and_ok rfl checkRankInv9_ok guard_antitone_ok
     kdGuardBank_eq kdGuard_top76_ok bank11_eq_kd).2
 
-#print axioms gBankQ{q}_eq
-#print axioms wf_ok_11
-#print axioms guard_ok
 end Uniform2754.ChainDetailed.Product.GBankQ{q}Guard
 """.encode()
 
 
-def _nav_ranges(name, bank, depth, expected, start, size):
-    return "\n".join(
-        f"private theorem {name}_{i} : PairBank.navEqRange {bank} {depth} {expected} {i} 8 = true := by decide +kernel"
+def _nav_ranges(name, bank, depth, expected, start, size, alias):
+    head = f"private abbrev N{alias} (i : ℕ) := PairBank.navEqRange {bank} {depth} {expected} i 8 = true"
+    checks = [
+        f"private theorem {name}_{i} : N{alias} {i} := by decide +kernel"
         for i in range(start, start + size, 8)
-    )
+    ]
+    return "\n".join([head, *checks])
 
 
 def _nav_join(name, start, stride, n):
@@ -4225,7 +4232,7 @@ def _nav_join(name, start, stride, n):
     return f"PairBank.navEqRange_join{n} {start} {stride} {args}"
 
 
-def _checked_block(q, u, mask, j, depth=6):
+def _checked_block(q, u, mask, j, depth=6, *, index=0):
     """Check one contract bank followed by a sentinel-free checked step bank."""
     tag = f"{q}_{u}"
     visibility = "" if j == 4 else "private "
@@ -4245,9 +4252,11 @@ set_option maxRecDepth 1000000 in
 private abbrev cE_{j} (i : ℕ) : PairBank := PairBank.build cLeaf_{j} 7 i 64
 
 """
-        prefix += _nav_ranges(f"cR_{j}", f"cBank_{j}", depth, f"cE_{j}", 0, 64) + "\n\n"
+        prefix += _nav_ranges(f"cR_{j}", f"cBank_{j}", depth, f"cE_{j}", 0, 64, 2 * index) + "\n\n"
         joined = _nav_join(f"cR_{j}", 0, 8, 8)
-    step_ranges = _nav_ranges(f"sR_{j}", f"bank{j}_{tag}", 5, f"sE_{j}", 0, 32)
+    # The width-32 C1 module reuses the contract bank and has no local contract checks.
+    step_alias = 0 if u == 32 and j == 4 else 2 * index + 1
+    step_ranges = _nav_ranges(f"sR_{j}", f"bank{j}_{tag}", 5, f"sE_{j}", 0, 32, step_alias)
     return prefix + f"""{visibility}theorem cBank_{j}_eq :
     cBank_{j} = buildContractBank {q} {u} 9 {mask} {j} stateBankCell sharedEBank
       panelOnes panelMask bank{j+1}_{tag} :=
@@ -4275,16 +4284,16 @@ private theorem bank{j}_eq_checked :
   PairBank.eq_build_of_navEqRange sLeaf_{j} 6 5 32 bank{j}_{tag} rfl (by decide +kernel)
     (PairBank.navEqRange_join4 0 8 sR_{j}_0 sR_{j}_8 sR_{j}_16 sR_{j}_24)
 
+private def pW{index} := (checkedStepBank_wf_and_step (by decide : {j} < 11) rfl checkRankInv9_ok
+    {following} cBank_{j}_eq cMeta_ok_{j} bank{j}_noSentinel10 bank{j}_eq_checked)
 theorem wf_ok_{j} :
     checkRange 0 2002 (checkWellFormedAt {q} stateBankCell {j} bank{j}_{tag}) = true :=
-  (checkedStepBank_wf_and_step (by decide : {j} < 11) rfl checkRankInv9_ok
-    {following} cBank_{j}_eq cMeta_ok_{j} bank{j}_noSentinel10 bank{j}_eq_checked).1
+  pW{index}.1
 
 theorem step_block_{j} :
     checkRange 0 2002 (checkStepAt {q} {u} 9 rad{tag} quota{tag}
       stateBankCell sharedEBank panelOnes panelMask {j} bank{j}_{tag} bank{j+1}_{tag}) = true :=
-  (checkedStepBank_wf_and_step (by decide : {j} < 11) rfl checkRankInv9_ok
-    {following} cBank_{j}_eq cMeta_ok_{j} bank{j}_noSentinel10 bank{j}_eq_checked).2
+  pW{index}.2
 
 """
 
@@ -4420,7 +4429,7 @@ private theorem cMeta_ok_4 :
         text = (f"import Uniform2752FinalPProductCell{tag}Defs\n"
                 f"import Uniform2752FinalPProduct{dep}\n"
                 "import Uniform2752FinalPProductC1cProto\n\n" + header)
-        text += "".join(_checked_block(q, u, mask, j) for j in js)
+        text += "".join(_checked_block(q, u, mask, j, index=i) for i, j in enumerate(js))
         if suffix == "C1":
             text += f"#print axioms cBank_{js[0]}_eq\n#print axioms cMeta_ok_{js[0]}\n"
         for name in ["wf_ok", "step_block"]:
@@ -4450,7 +4459,7 @@ abbrev cE_3 (i : ℕ) : PairBank := PairBank.build cLeaf_3 {15-depth} i {1 << de
             text += "\n\n"
         else:
             text += "\n"
-        text += _nav_ranges("cR_3", "cBank_3", depth, "cE_3", start, size) + "\n"
+        text += _nav_ranges("cR_3", "cBank_3", depth, "cE_3", start, size, 0) + "\n"
         private = "private " if part == 3 else ""
         text += (f"{private}theorem cRange_3_{start} : PairBank.navEqRange cBank_3 {depth} cE_3 {start} {size} = true :=\n"
                  f"  {_nav_join('cR_3', start, 8, size // 8)}\n\n")
@@ -4468,8 +4477,8 @@ def emit_cell_modules_v2(store):
     modules = compact_cell.compact_cell_modules(_emit_cell_modules_v2_raw(store))
     q, u = store["q"], store["u"]
     if uses_shared_guard(q, u):
-        return _shared_cell(modules, q, u, store["shift_mask3"])
-    return modules
+        modules = _shared_cell(modules, q, u, store["shift_mask3"])
+    return _cell_sources(modules)
 
 
 def _emit_cell_modules_v2_raw(store):
@@ -4944,11 +4953,6 @@ def _emit_cell_modules_v2_raw(store):
     mods_f10 = _emit_multipart_block_mods(10, ("StepF1", "StepF"))
     rel_g, bytes_g = _emit_step_mod_v2("StepG", (), include_wf_guard=True)
 
-    r0_ascr = (
-        f"(receipt0_{tag} : Receipt {q} V{tag} "
-        f"(offersOf {q} {u} rad{tag} quota{tag} sharedEBank) G{tag})"
-    )
-
     data_lines = [
         f"import Uniform2752FinalPProductCell{tag}Defs",
         f"import Uniform2752FinalPProductCell{tag}StepA",
@@ -5004,13 +5008,14 @@ def _emit_cell_modules_v2_raw(store):
         "",
         f"theorem receipt0_{tag} : Receipt {q} V{tag} O{tag} G{tag} :=",
         f"  receiptOfCellChecks rfl checkRankInv{cap_n}_ok wf_ok_all step_ok_all guard_ok",
+        f"private abbrev r0 := receipt0_{tag}",
         "",
         f"theorem hOe{tag} : OffersOK {q} Oe{tag} :=",
-        f"  offersOK_of_receipt {r0_ascr}",
+        f"  offersOK_of_receipt r0",
         "",
         f"/-- Complete exact-pinned `Receipt` instance for Product cell `(q, u) = ({q}, {u})`. -/",
         f"theorem receipt{tag} : Receipt {q} V{tag} (roundOffers Oe{tag}) G{tag} :=",
-        f"  receiptExactOf {r0_ascr}",
+        f"  receiptExactOf r0",
         "",
         f"/-- Generic `Reentry.CellTableCV2 {k_idx} {i_idx}` for Product cell `({q}, {u})`,",
         "    parameterized by `(C, ν, Z, hZ)` and the status-(c) OPEN scalar root bound",
@@ -5020,14 +5025,14 @@ def _emit_cell_modules_v2_raw(store):
         f"    (Z : Fin {q} → C → ℚ) (hZ : ∀ j c, 0 ≤ Z j c)",
         f"    (hscalar : ScalarRootBound {k_idx} ν Z L{tag}) :",
         f"    Reentry.CellTableCV2 {k_idx} {i_idx} :=",
-        f"  cellTableV2Ge9OfReceipt {k_idx} {i_idx} scalar0_{tag} {r0_ascr} ν Z hZ hscalar",
+        f"  cellTableV2Ge9OfReceipt {k_idx} {i_idx} scalar0_{tag} r0 ν Z hZ hscalar",
         "",
         f"/-- Concrete `Reentry.CellTableCV2 {k_idx} {i_idx}` for Product cell `({q}, {u})`,",
         f"    taking status-(c) OPEN `hscalar : ScalarRootBound {k_idx} (νCell {k_idx}) (ZCell {k_idx}) L{tag}`. -/",
         f"def cellTableV2_{tag}",
         f"    (hscalar : ScalarRootBound {k_idx} (νCell {k_idx}) (ZCell {k_idx}) L{tag}) :",
         f"    Reentry.CellTableCV2 {k_idx} {i_idx} :=",
-        f"  cellTableV2Ge9FromReceipt {k_idx} {i_idx} scalar0_{tag} {r0_ascr} hscalar",
+        f"  cellTableV2Ge9FromReceipt {k_idx} {i_idx} scalar0_{tag} r0 hscalar",
         "",
         f"/-- Projected `Reentry.CellTableC {k_idx} {i_idx}` with `Cst := CstPhysV2 {k_idx} {q} Oe{tag}`. -/",
         f"def cellTable{tag}",
