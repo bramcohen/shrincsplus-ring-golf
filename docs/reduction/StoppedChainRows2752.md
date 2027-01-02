@@ -167,3 +167,35 @@ the row-order induction. With the Repair pilot measured under
 its own proof root, this also lets the two proof costs be
 compared independently. A retained-module count alone does
 not establish that every declaration inside it is used.
+
+## Paired source-package results
+
+Use reference source `561069c34d`, packer `3bcb09729` in S2
+mode, and the source patch at
+`5096ded1471c31f66ae999b6624abcc3fd97ed72`.
+The two public theorem headers compare byte-for-byte. Neither
+of the later draw-call follow-up nor the import split is part
+of the combined pilot patch.
+
+| Package root | Reference bytes | Pilot bytes | Change |
+|:--|--:|--:|--:|
+| Full `Uniform2752CertificateReduced` venue | 54,093,672 | 54,100,300 | +6,628 |
+| Rim `RowPlan.checked` proof root | 4,226,069 | 4,286,137 | +60,068 |
+| Repair `Coins.Account.sweep` proof root | 4,423,860 | 4,426,723 | +2,863 |
+
+For the full venue the directory byte sums agree with the
+packer. Both have 681 entries and a largest file of 2,095,740
+bytes. The claim file is byte-identical. The full package
+fingerprints are respectively
+`77f999e73014f22530d7f140e109e5b237a8aa9973993fca0ddf652757e7ed34`
+and
+`c43f1cdb1d11932712a221a78bc7a51d24ace05e8befbf7857c2f313d5ff0ee0`.
+
+The import-split overlay using
+`28c0dd8f7fa511c3ac2809c6276d82089ae1ed3a` on the
+original Rim adapter measured 4,282,540 bytes on the Rim
+proof root. The split recovers 3,597 bytes from the pilot
+but leaves it 56,471 bytes above the isolated baseline.
+This is source staging only. No kernel acceptance or time
+improvement was measured. The observed growth rules out
+taking package savings credit for these pilots.
