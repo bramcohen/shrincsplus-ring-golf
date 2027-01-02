@@ -86,3 +86,48 @@ or the free branch, giving exactly the two alternatives required by
 `rowFee_le_fullFee_of_charged`. This uses an ask and cache
 comparison at the charged positions. It has no demand on the
 state after the last charged position.
+
+## Obtain charged snapshot agreement from matched paths
+
+The ordinary paid-copy path and the installed classifier path use
+the same prepared row when the paid copy is built from `S.d` and
+the member and suffix extracted from the grid. With the binders of
+`ConcretePopulationSpec`, let `D := domain a Q`, `hb := bank a Q`,
+`P := S.P`, and `GD := WalkGates.installedGridData S.rows Q (sites a Q) S.back`.
+For usable `ω`, take `z := (P.link (Q - 6)).symm ω`. The exact
+equality to prove under `letI := S.memberTab` is
+
+```lean
+∀ j, (paidCopy S.d hb Q x).path j =
+  Run (gridServiceP GD.Δ S.B.suffix ω) (S.B.tree ω) (S.B.labels ω) j
+```
+
+Here `x.member = z.1` and `x.suffix = z.2.2.2`. Other fields
+of `x` do not affect its ordinary path. Rewrite `GD.Δ` by
+`installedGridData_Δ` and unfold `S.B`, `S.P`, and `SignedRow.plan`.
+The template uses `GenuineSource.template` for
+`source (prepare (compiled S.rows Q))`. Its layer is
+`(menu.ordinary seed ordinaryHash).Δ = menu.layer seed ordinaryHash`.
+That is the layer used in `paidCopy`. Its tree is the same
+prepared tree and both label maps eliminate the `Empty`
+coordinate. If the matched copy is built with another direct-data
+record, first identify the prepared layers and trees.
+
+Let the desk observation be the matching `paidAtom` and write
+`ℓ` for the leaf whose desk matches the paid copy. Require the tree
+equality from `VisibleOpening` and the equality of `x.lookup`
+with the opening of the actual desk game at that atom. Here the
+lookup is the paid copy's field. Both conditions are at the
+particular tag and initial slot. The joined-tape identity gives the
+same suffix on the desk. Thus `PhysicalTag.walkViews` for
+`ℓ.physical` is precisely `observe (session o ℓ.desk.back w.1, w.2)`
+where `w` is the matched target path state. Use `Copy.run_eq_on`
+to rewrite `w` to the ordinary paid-copy state and use the path
+equality above. `PhysicalTag.views_eq` carries this observation to
+the full-horizon launch at `Suffix.idx j`. At a charged ask the
+route comparison in the previous section now applies.
+
+This reduces the positive-position alignment to the existing
+`Copy.Matches` witness and the tree, observation and opening
+identifications. The actual `Matches` and the opening
+identification across the installed and desk games remain inputs.
