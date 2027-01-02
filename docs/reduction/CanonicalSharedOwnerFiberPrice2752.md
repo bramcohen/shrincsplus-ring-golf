@@ -33,3 +33,23 @@ This handles the reduction from local Owner inputs to the two
 canonical stage prices. The ordinary matched tape, the pointwise
 hard charge and both exceptional mass bounds are still required
 on the physical Owner fibers.
+
+## Terminal handoff obligation for the installed fiber
+
+`shared_owner_block_cap_of_handoff` is the existing physical hard-cap
+input. For each reached sample, the still-needed handoff must provide
+`Launch`, `nextReady .ht0`, a `PathWindow.nextStop .ht0` prefix, and
+`BankFrom` for the *same* paid run as the scheduled shared stage. The
+hash, entry, tree, mark, scan index, level, and Owner ring state must
+then be identified with the stage's `runC` and `e s.val`. Applying that
+theorem gives the pointwise cap required by
+`SharedOwnerFiberInputs` at `width paid.p`.
+
+The additive hard-cap constant is **1,250,000, measured by inspection
+of the exact theorem statements** of `shared_owner_block_cap_of_handoff`
+and `SharedOwnerFiberInputs`; this is a source constant, not a timing
+measurement. The remaining Owner work is the physical handoff for each
+reached sample, the ordinary successful tape and offer match for
+`owner_ideal_bound`, and the exceptional-pass and failure mass bounds
+on the same width fibers. The existing price theorem consumes all four
+once proved; it does not supply any of them.
