@@ -1389,7 +1389,7 @@ theorem placed_wins_of_reachesPaid (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
   obtain ⟨_,_,_,_,_,_,_,launch,cut,eligible,_⟩ :=
     ringCut_of_paid_direct_clear a Q I u seed src trial fit direct fixed pack upper
       (x := x) rfl rfl scan.2 lower clear
-  obtain ⟨_,_,offer,_,_⟩ :=
+  obtain ⟨_,_,_,offer,_,_⟩ :=
     bounded_offer_of_ringCut_and_activeObservation a Q fit fixed launch cut rfl rfl
       (observed owner x rfl eligible)
   exact wins_at_capped_visit fit pre live selected offer.visitSuccess owner
