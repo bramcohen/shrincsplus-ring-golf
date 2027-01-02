@@ -99,35 +99,16 @@ abbrev bank8_20_32 : PairBank := Cell20_16.bank8_20_16
 abbrev bank7_20_32 : PairBank := Cell20_16.bank7_20_16
 abbrev bank6_20_32 : PairBank := Cell20_16.bank6_20_16
 abbrev bank5_20_32 : PairBank := Cell20_16.bank5_20_16
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank4_20_32 : PairBank := eval%
-  buildStepBankFast 20 32 9 15 rad20_32 quota20_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 4 bank5_20_32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank3_20_32 : PairBank := eval%
-  buildStepBankFast 20 32 9 15 rad20_32 quota20_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 3 bank4_20_32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank2_20_32 : PairBank := eval%
-  buildStepBankFast 20 32 9 15 rad20_32 quota20_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 2 bank3_20_32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank1_20_32 : PairBank := eval%
-  buildStepBankFast 20 32 9 15 rad20_32 quota20_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 1 bank2_20_32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank0_20_32 : PairBank := eval%
-  buildStepBankFast 20 32 9 15 rad20_32 quota20_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 0 bank1_20_32
+private abbrev SB := buildStepBankFast 20 32 9 15 rad20_32 quota20_32 stateBankCell sharedEBank panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes
+section
+set_option maxHeartbeats 0
+set_option maxRecDepth 1000000
+def bank4_20_32 : PairBank := eval% SB 4 bank5_20_32
+def bank3_20_32 : PairBank := eval% SB 3 bank4_20_32
+def bank2_20_32 : PairBank := eval% SB 2 bank3_20_32
+def bank1_20_32 : PairBank := eval% SB 1 bank2_20_32
+def bank0_20_32 : PairBank := eval% SB 0 bank1_20_32
+end
 
 def bankAt20_32 : ℕ → PairBank
   | 0 => bank0_20_32 | 1 => bank1_20_32 | 2 => bank2_20_32 | 3 => bank3_20_32
