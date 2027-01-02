@@ -161,6 +161,17 @@ selected label and operand on a hit. Its unary branch also
 selects visible sources, so a pre-hit request needs the
 unary `hid` test before it enters the winning-mass calculation.
 For half calls the existing `Elig` tests already include `hid`.
+The ordered cache has a concrete supplier for the exclusion
+cap. `Ordered.lookup` returns either an empty list or the
+labels of present ranks at one sector. `columnIndex` injects
+that list into the sector's `Rank`, whose width is at most 25.
+When `Cache.valid` holds, the chosen value belongs to this
+list. The exclusion set is therefore its finite image with
+that chosen value erased, of size at most 24. The ordinary
+record's middle data preserve this exclusion set through
+`Examined.raw`, `middleData`, and `middle`. This supplies the
+cardinality premise for the ordered cache, with the
+conditional label law still to be established.
 For the low and upper terms use the analogous
 `StepBound` premises at `Bid.lowFee` and `Bid.highFee`;
 the bundle does not obtain them simply by changing the
