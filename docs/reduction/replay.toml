@@ -2912,5 +2912,5 @@ lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
 [reader_desk_2752]
 note = "ReaderDeepDeskWords2752.md"
 needs = ["git"]
-commits = ["c06d8ed282ff87e9c6281c3f946e332b46ed3dd0"]
-lines = ["registered modules 12 selected declarations with axiom commands 26"]
+commits = ["abb9c1131335583d69193addfcc4ce275037aeff"]
+lines = ["registered modules 14 selected declarations with axiom commands 33"]
