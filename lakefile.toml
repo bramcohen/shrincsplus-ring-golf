@@ -36791,6 +36791,7 @@ globs = [
   "SignLogCapMomentSharedOwnerStart2752",
   "SignLogCapMomentSharedOwnerObserved2752",
   "SignLogCapMomentSharedSelectedWidth2752",
+  "SignLogCapMomentSharedWidthCtx2752",
   "SignLogCapMomentSharedContinuation2752",
   "SignLogCapMomentSharedOutput2752",
   "ReaderColumnMaskOnly2752",
