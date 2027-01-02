@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3Ra53Ra64MathAudit2752]
+note = "Carbon3Ra53Ra64MathAudit2752.md"
+lines = [
+    "codecs b90=90 guard0_pairs=229 m0=0 m28_bits=290 p12=4096 q29_choices=7 tree0_leaves=4",
+    "verdicts RA53=SOUND RA64_SOUND=8 RA64_CONDITIONAL=1(4abd56eb6b) RA64_NOT_SOUND=2(38e26835f2,19d63ecd58:szOf_rwa_8_files)",
+]
