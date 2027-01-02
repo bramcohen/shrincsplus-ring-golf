@@ -1,4 +1,4 @@
-import Uniform2754ChainRadiusProofJointShiftRoll
+import Uniform2754ChainRadiusProofJointShiftPrefix
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric
 open Contacts Paths Finset
 open scoped Classical
