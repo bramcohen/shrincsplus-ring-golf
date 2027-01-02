@@ -52,3 +52,34 @@ presence, η support and the nonsuffix hypotheses open. In particular
 one cannot use an arbitrary old projection for the new suffix bound.
 A zero bid on that projection would not eliminate forced padding, as
 explained in ReaderC2Count2752.
+
+## Converse for priced replacements
+
+For the same S and η, restrict replacements to desks with Priced quotes.
+This check uses physicalCap. No converse for arbitrary guarded targets
+is asserted. Then feasibility of the row test is also necessary for the
+two suffix comparisons on all present points, with no extra fit premise.
+
+Indeed, take any bid family A with priced quotes on the replaced desks.
+Given a key (b, es, q), feed the quote the enlarged history es.map
+Gated.pack, the constant false release flags and q. By Desk.quote and
+Physical.Data.entry_roundtrip the bid seen is exactly A(b, es, q). Thus
+Priced implies fitsBids, including on keys never seen on the grid.
+Conversely bid_priced already gives the forward implication. This
+round trip uses arbitrary annotated entries, independently of whether
+they can arise in one run.
+
+At each (b,i) in I use b as the fallback. The two comparisons on the
+new population now give pays and marks for bidding P.leaf A on the old
+index type. Usability follows from idle_of_unusable whenever a tag is
+present, so the rowFee inequality suffices for installedFee there.
+Apply necessary_rows. It preserves the number of ticks at each key,
+keeps the target, activates the bid and changes its row to SixBids.row.
+This proves the converse with exactly the six permitted rows of #685.
+
+All constants here come from the same source revision. For example the
+reason to retain Priced in the converse is visible already at row 7.
+In units of 2^(-185) its physicalCap is ceil(2^64 / 135), whereas its
+guard uses 2^64 / 135 + 1. Their difference is exactly 106 / 135 in
+these units, measured by integer division of 2^64 by 135. Hence guard acceptance alone does not justify
+appealing to fitsBids.
