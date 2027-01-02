@@ -193,6 +193,99 @@ theorem posterior_output_event_fraction (live : posteriorGood hb input target = 
   simp_rw [asConditional]
   exact posterior_fixed_start_fraction hb input readCarry book present raw target sk fib r obs live
 
+theorem posterior_seed_output_event_fraction (seed : PosteriorSeed)
+    (live : posteriorGood hb input target = true) :
+    let dk := posteriorDecoded hb input readCarry book present
+    let dec := posteriorDecoderAt hb input readCarry raw target
+    (Fintype.card {p : Tables D × Fin dk.N //
+      posteriorOutputEvent hb input readCarry book present raw target sk fib r obs
+        p.1 (dk.dec raw p.1 p.2) ∧ (dk.dec raw p.1 p.2).1 = seed} : ℚ) /
+      ((Fintype.card (Tables D) : ℚ) * dk.N) =
+      (Fintype.card PosteriorSeed : ℚ)⁻¹ *
+        (Fintype.card SecretKey : ℚ)⁻¹ * (Fintype.card (Tables D) : ℚ)⁻¹ *
+        (Fintype.card Starts : ℚ)⁻¹ * sfWeight dec fib *
+        ∏ rm : Salt × Message,
+          (((univ.filter fun w => dec w = obs rm).card : ℚ) / Fintype.card (BitVec 256)) := by
+  let dk := posteriorDecoded hb input readCarry book present
+  let dec := posteriorDecoderAt hb input readCarry raw target
+  let event (h : Tables D) (x : PosteriorValue) :=
+    posteriorOutputEvent hb input readCarry book present raw target sk fib r obs h x ∧ x.1 = seed
+  let SaltFiber := {s : Message → BitVec 256 // (fun m => start (s m)) = r}
+  let Pair := (↥msgCoordinates → BitVec 256) × Tables D
+  let checks (p : Pair) :=
+    spliceMsg (phiShift D book seed p.2) p.1 = target ∧
+      (fun rm => dec (msgWords present p.2 rm)) = obs
+  let kernel := posteriorKernel hb input readCarry book present raw
+  let packed :
+      (Σ h : Tables D, {x : PosteriorValue // event h x}) ≃
+        (Σ _ : SaltFiber, {p : Pair // checks p}) :=
+    { toFun := fun t =>
+        ⟨⟨t.2.val.2.1, t.2.property.1.2.2.1⟩,
+          ⟨(t.2.val.2.2.2.1, t.1), by
+            simpa only [t.2.property.2] using t.2.property.1.2.2.2⟩⟩
+      invFun := fun t =>
+        ⟨t.2.val.2, ⟨(seed, t.1.val, sk, t.2.val.1, some fib),
+          ⟨rfl, rfl, t.1.property, t.2.property⟩, rfl⟩⟩
+      left_inv := by
+        rintro ⟨h, ⟨⟨s, salt, key, dummy, opt⟩, ⟨hk, hf, hs, ht, ho⟩, he⟩⟩
+        change key = sk at hk
+        change opt = some fib at hf
+        change s = seed at he
+        subst s
+        subst key
+        subst opt
+        rfl
+      right_inv := by
+        rintro ⟨⟨salt, hs⟩, ⟨⟨dummy, h⟩, hh⟩⟩
+        rfl }
+  have reindex :
+      (∑ h : Tables D, ∑ x : {x : PosteriorValue // event h x}, kernel h x.val) =
+        ∑ salt : SaltFiber, ∑ p : {p : Pair // checks p},
+          kernel p.val.2 (seed, salt.val, sk, p.val.1, some fib) := by
+    calc
+      _ = ∑ t : Σ h : Tables D, {x : PosteriorValue // event h x}, kernel t.1 t.2.val := by
+        rw [Fintype.sum_sigma]
+      _ = ∑ t : Σ _ : SaltFiber, {p : Pair // checks p},
+          kernel t.2.val.2 (seed, t.1.val, sk, t.2.val.1, some fib) := by
+        refine Fintype.sum_equiv packed _ _ ?_
+        rintro ⟨h, ⟨⟨s, salt, key, dummy, opt⟩, ⟨hk, hf, hs, ht, ho⟩, he⟩⟩
+        change key = sk at hk
+        change opt = some fib at hf
+        change s = seed at he
+        subst s
+        subst key
+        subst opt
+        rfl
+      _ = _ := by rw [Fintype.sum_sigma]
+  have asConditional (salt : SaltFiber) :
+      (∑ p : {p : Pair // checks p}, kernel p.val.2 (seed, salt.val, sk, p.val.1, some fib)) =
+      ∑ p : Pair,
+        if spliceMsg (phiShift D book seed p.2) p.1 = target then
+          if (fun rm => dec (msgWords present p.2 rm)) = obs then
+            kernel p.2 (seed, salt.val, sk, p.1, some fib)
+          else 0
+        else 0 := by
+    calc
+      _ = ∑ p ∈ univ.filter checks, kernel p.2 (seed, salt.val, sk, p.1, some fib) := by
+        symm
+        apply sum_subtype
+        intro p
+        simp
+      _ = _ := by
+        rw [sum_filter]
+        refine sum_congr rfl fun p _ => ?_
+        by_cases splice : spliceMsg (phiShift D book seed p.2) p.1 = target <;>
+          by_cases observe : (fun rm => dec (msgWords present p.2 rm)) = obs <;>
+          simp [checks, splice, observe]
+  change (Fintype.card {p : Tables D × Fin dk.N // event p.1 (dk.dec raw p.1 p.2)} : ℚ) /
+    ((Fintype.card (Tables D) : ℚ) * dk.N) = _
+  rw [dk.table_event_fraction raw event]
+  change (∑ h : Tables D, ∑ x : {x : PosteriorValue // event h x}, kernel h x.val) /
+    (Fintype.card (Tables D) : ℚ) = _
+  rw [reindex]
+  simp_rw [asConditional]
+  exact posterior_fixed_seed_start_fraction hb input readCarry book present raw target seed sk fib r obs live
+
 end OutputEvent
 
 section RowCount
@@ -292,6 +385,7 @@ end RowCount
 #print axioms fixed_ticket_fraction
 #print axioms DecodedKernel.table_event_fraction
 #print axioms posterior_output_event_fraction
+#print axioms posterior_seed_output_event_fraction
 #print axioms posterior_tag_weight
 #print axioms posterior_row_fraction
 end
