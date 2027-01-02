@@ -45,6 +45,16 @@ theorem columnIndex {p : P} {t : Fin 6} (S : Finset (Rank p t))
   simp only [column,List.get_eq_getElem,List.getElem_map]
   rfl
 
+theorem column_length_le {p : P} {t : Fin 6} (S : Finset (Rank p t))
+    (v : Rank p t → Alphabet) : (column S v).length ≤ 25 := by
+  obtain ⟨e, _⟩ := columnIndex S v
+  have size : (column S v).length ≤ (width p).length t := by
+    simpa only [Rank, Fintype.card_fin] using Fintype.card_le_of_injective e e.injective
+  have cap (w : Width) (r : Fin 6) : w.length r ≤ 25 := by
+    revert r
+    cases w <;> decide +kernel
+  exact size.trans (cap (width p) t)
+
 theorem columnEq {p : P} {t : Fin 6} {S T : Finset (Rank p t)}
     {v w : Rank p t → Alphabet} (same : S = T)
     (eq : ∀ i ∈ S, v i = w i) : column S v = column T w := by
@@ -85,6 +95,14 @@ def observe {p : P} (r : Option (Snapshot p)) (l : Width.Labels (width p) Alphab
 def lookup (R : Table) (L : Vectors) (s : Slot) : List Lab × Option Lab :=
   if h : ∃ p : P, s.p = widen (packed p) then observe (R h.choose) (L h.choose) s
   else ([],none)
+
+theorem lookup_length_le (R : Table) (L : Vectors) (s : Slot) :
+    (lookup R L s).1.length ≤ 25 := by
+  unfold lookup
+  split
+  · unfold observe
+    split <;> first | exact column_length_le _ _ | simp
+  · simp
 
 variable {p : P} {R : Table} {r a : Snapshot p}
     {s : Slot} {c : Block.Column p}
@@ -141,6 +159,7 @@ theorem extract {b : Cache} (L : Vectors) (yes : R p = some r)
   | some x => exact Or.inr ⟨x.owner,x.sector,x.step,live r x.owner x.sector,rfl⟩
 
 #print axioms lookupAt
+#print axioms lookup_length_le
 #print axioms presentMem
 #print axioms chosenMem
 #print axioms observeEq
@@ -148,6 +167,7 @@ theorem extract {b : Cache} (L : Vectors) (yes : R p = some r)
 end Ordered
 
 #print axioms columnIndex
+#print axioms column_length_le
 #print axioms columnEq
 #print axioms columnRanks
 end
