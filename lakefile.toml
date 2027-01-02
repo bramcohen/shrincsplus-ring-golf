@@ -40840,6 +40840,7 @@ globs = [
   "Uniform2752InteriorJointDispatch",
   "Uniform2752InteriorJointDonorFlag",
   "Uniform2752InteriorJointEdges",
+  "Uniform2752InteriorJointEmitOps",
   "Uniform2752InteriorJointEndpointOffer",
   "Uniform2752InteriorJointEnds",
   "Uniform2752InteriorJointEntryFees",
