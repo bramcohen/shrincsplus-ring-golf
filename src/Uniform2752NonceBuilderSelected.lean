@@ -71,22 +71,35 @@ theorem Shared.builderTree (a : l.Shared r) (b : Layer) :
   apply BitVec.eq_of_toNat_eq
   rw [(l.head.stageAt b).builderInputs.2.1,(r.head.stageAt b).builderInputs.2.1,a.place]
 
+theorem At.selectedMarksAcross {t : Source V} (al : l.At s w m q z) (ar : r.At t v n q y)
+    (left : s.Reached D w m z) (right : t.Reached D v n y)
+    (hb : Bank.book ⊆ D)
+    (packL : s.menu.chainPacket = (UpperWalk.undo s.raw s.hash D).packet hb)
+    (packR : t.menu.chainPacket = (UpperWalk.undo t.raw t.hash D).packet hb)
+    (mix : TopReplay.mixed s.raw s.hash = TopReplay.mixed t.raw t.hash)
+    (same : l.Shared r) : l.SelectedMarks r := by
+  have ref (b : Layer) (tree : Word) (i : ℕ) :
+      reference s.raw s.hash b tree i = reference t.raw t.hash b tree i := by
+    simp only [reference, mix]
+  have both {b : Layer} {d j : ℕ} (hd : d < chains b) (hj : j ≤ rounds b) :
+      l.SameMark r b d j := by
+    have read := al.readBuilder left hb packL hd hj
+    rw [same.builderTree b,same.place,ref] at read
+    exact ⟨_,read,ar.readBuilder right hb packR hd hj⟩
+  exact ⟨fun _ hi => both hi (Nat.sub_le _ _),fun _ hi => both hi (Nat.sub_le _ _),
+    fun i => both i.isLt (Nat.sub_le _ _)⟩
+
 theorem At.selectedMarks (al : l.At s w m q z) (ar : r.At s v n q y)
     (left : s.Reached D w m z) (right : s.Reached D v n y)
     (hb : Bank.book ⊆ D)
     (pack : s.menu.chainPacket = (UpperWalk.undo s.raw s.hash D).packet hb)
-    (same : l.Shared r) : l.SelectedMarks r := by
-  have both {b : Layer} {d j : ℕ} (hd : d < chains b) (hj : j ≤ rounds b) :
-      l.SameMark r b d j := by
-    have read := al.readBuilder left hb pack hd hj
-    rw [same.builderTree b,same.place] at read
-    exact ⟨_,read,ar.readBuilder right hb pack hd hj⟩
-  exact ⟨fun _ hi => both hi (Nat.sub_le _ _),fun _ hi => both hi (Nat.sub_le _ _),
-    fun i => both i.isLt (Nat.sub_le _ _)⟩
+    (same : l.Shared r) : l.SelectedMarks r :=
+  al.selectedMarksAcross ar left right hb pack pack rfl same
 
 #print axioms At.setupBuilder
 #print axioms At.readBuilder
 #print axioms Shared.builderTree
+#print axioms At.selectedMarksAcross
 #print axioms At.selectedMarks
 end Receipt
 end ReturnChoice.Source

@@ -51,7 +51,7 @@ open Uniform2754.Menu.Transport.QueueSite.Layout
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeter
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
-  (Tp LiveKind rowFee ind h2_2752 h3_2752 Form)
+  (Tp LiveKind rowFee ind h2_2752 h3_2752 Form GridData)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (Machine Installed)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -87,13 +87,15 @@ theorem row11_ticks_eq_zero : (actionTable2752 11).k = 0 := by decide +kernel
 
 /-- The set of suffix indices classified into a charged `LiveKind` by `r6Kind`. -/
 def r6ActiveSet {Ω V : Type} [Fintype Ω] {Q : ℕ} {D : Finset Query}
-    (B : Draw Ω Empty V (Q - 6) D) (GD : GridData B) (ω : {ω : Ω // B.usable ω}) :
+    (B : Draw Ω Empty V (Q - 6) D)
+    (GD : GridData images2752.sizes Empty V {ω : Ω // B.usable ω}) (ω : {ω : Ω // B.usable ω}) :
     Finset ℕ :=
   (Finset.range (Q - 6)).filter (fun n => (LiveFees.r6Kind B GD ω n).isSome)
 
 /-- `rowFee (r6Row B GD ω) (Q - 6) ≤ |r6ActiveSet B GD ω| * floorQ`. Unconditional. -/
 theorem rowFee_r6Row_le_card_floorQ {Ω V : Type} [Fintype Ω] {Q : ℕ} {D : Finset Query}
-    (B : Draw Ω Empty V (Q - 6) D) (GD : GridData B) (ω : {ω : Ω // B.usable ω}) :
+    (B : Draw Ω Empty V (Q - 6) D)
+    (GD : GridData images2752.sizes Empty V {ω : Ω // B.usable ω}) (ω : {ω : Ω // B.usable ω}) :
     rowFee (LiveFees.r6Row B GD ω) (Q - 6) ≤
       ((r6ActiveSet B GD ω).card : ℚ) * floorQ := by
   unfold rowFee r6ActiveSet

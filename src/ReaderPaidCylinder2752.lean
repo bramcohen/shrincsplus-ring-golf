@@ -29,7 +29,8 @@ open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
 open Alias29.U2752.LogHeap.Logical (Inputs Heap H₀ shape_zero links_zero)
 open Alias29.U2752.LogHeap.Logical.Traverse
   (FinishRun Won ValidTag judgeIndex treeNumber zeroArchive PaidRow heapPaid
-   entry_callbackPaid togetherPaid cut_avoids_result)
+   entry_callbackPaid togetherPaid togetherPaid_with_first entry_callbackNotFirst FirstHeader FirstPackets
+   cut_avoids_result)
 open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open Alias29.U2752.MaskClasses (row2752)
 open Uniform2752.Digest (Place)
@@ -38,7 +39,7 @@ open Uniform2752.Reuse.Mask (layoutDeep UpperFacts OwnerFacts)
 open Uniform2752.Reuse.Mask.LogRows
   (Calls Cylinders Paid Tri Opp Cell leaves fullBlock taggedInputs
    paidVisit PaidVisits SeparateVisits Ut₀ Us₀ Ub₀ Uo₀
-   recordedTop recordedSuffix recordedBranch extend_zero tagged_source tree_at_row)
+   recordedTop recordedSuffix recordedBranch extend_zero tagged_source tagged_loaded tree_at_row)
 open Uniform2752.GiveUp.LogRows (addr digit upperDigits)
 open Uniform2752.GiveUp.LogRows.Orders.UpperModel (index)
 open Uniform2752.Reader.Prep.Measure.Owner (prefix_unique prefix_drop)
@@ -214,6 +215,34 @@ private theorem exists_showsOpp {l : Layer} {I : Inputs} {G : Heap} {z : Machine
   rw [hr, row_placeAt] at heq
   exact heq.symm
 
+def PaidTerminalNode {D : Finset Query} (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val)) (r : PaidCell D p l → Option Ans)
+    (b : Opp (layerNumber l).val) (i : Fin (leaves (layerNumber l).val)) (node : BitVec 129) : Prop :=
+  ∃ h a G qs z, startsPaid p l t c h a ∧
+    FinishRun l (taggedInputs (layerNumber l) p t) h H₀ a (some G) qs z ∧
+    (∀ q ∈ qs, ∃ j : PaidCell D p l, j.val.val = q) ∧ r = seenMap D p l h qs ∧ showsOpp l z b ∧
+    ∃ pairs, Picked (placeAt l i) l pairs z ∧
+      let ptr := Lower.chosen (lower l) i.val 0 pairs
+      node = BitVec.ofNat 129 (HT3.value (z.getMem ptr) (z.getMem (ptr + 8)))
+
+theorem PaidTerminalNode.hit {D : Finset Query} {p : Place} {l : Layer}
+    {t : Tri (layerNumber l).val} {c : Fin (newCT (layerNumber l).succ.val)}
+    {r : PaidCell D p l → Option Ans} {b : Opp (layerNumber l).val}
+    {i : Fin (leaves (layerNumber l).val)} {node : BitVec 129}
+    (h : PaidTerminalNode p l t c r b i node) : paidHit p l t c r b := by
+  obtain ⟨h,a,G,qs,z,start,run,covers,record,opp,_⟩ := h
+  exact ⟨h,a,G,qs,z,start,run,covers,record,opp⟩
+
+theorem paidHit_terminalNode {D : Finset Query} {p : Place} {l : Layer}
+    {t : Tri (layerNumber l).val} {c : Fin (newCT (layerNumber l).succ.val)}
+    {r : PaidCell D p l → Option Ans} {b : Opp (layerNumber l).val}
+    (hit : paidHit p l t c r b) (i : Fin (leaves (layerNumber l).val)) :
+    ∃ node, PaidTerminalNode p l t c r b i node := by
+  obtain ⟨h,a,G,qs,z,start,run,covers,record,opp⟩ := hit
+  have won : Won l (taggedInputs (layerNumber l) p t) G z := run.result.1
+  obtain ⟨pairs,picked,_,_⟩ := won.shared won (placeAt l i)
+  exact ⟨_,h,a,G,qs,z,start,run,covers,record,opp,pairs,picked,rfl⟩
+
 private theorem showsOpp_unique {l : Layer} {I : Inputs} {G : Heap} {z₁ z₂ : MachineState}
     {b₁ b₂ : Opp (layerNumber l).val}
     (w₁ : Won l I G z₁) (w₂ : Won l I G z₂)
@@ -373,14 +402,48 @@ theorem replayed_hit (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
 
 /-! ### 4. `paid_common` (3B.2), `paid_separate` (3B.3), and `paid_covers` (3B.4) -/
 
-theorem paid_common {D : Finset Query} (p : Place) (l : Layer)
+theorem paidHit_firstPackets {D : Finset Query} (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val)) {r : PaidCell D p l → Option Ans}
+    {b : Opp (layerNumber l).val} (hit : paidHit p l t c r b) :
+    ∀ j v, r j = some v → FirstPackets p l (taggedInputs (layerNumber l) p t) [j.val.val] := by
+  obtain ⟨h,a,G,qs,z,start,run,_,record,_⟩ := hit
+  have original := start
+  obtain ⟨x,d,w,u,o,v,y,bs,launch,entry,rfl,same,carry,tag,build,sh,ready⟩ := start
+  have permits : Alias29.U2752.LogHeap.Logical.Traverse.PaidOffersAt p l a := by
+    intro q fr
+    have e := entry_callbackPaid entry (ready.frame.trans fr)
+    refine ⟨e.1, ?_⟩
+    rw [e.2, judgeIndex_eq_rowIndex, same]
+  obtain ⟨cs,_⟩ := ready.caller sh entry.req.pad
+  obtain ⟨tag',qs',z',_,run',_,first,_⟩ :=
+    togetherPaid_with_first x.h (taggedInputs_tree p l t) ready.seek cs permits
+      (shape_zero l) rfl (links_zero l) .empty zeroArchive
+  have sameQueries := (replayed_hit p l t c original run run' (fun _ _ => rfl)).2.1
+  have allFirst : FirstPackets p l (taggedInputs (layerNumber l) p t) qs' :=
+    first (tagged_loaded p l t) fun u fr => entry_callbackNotFirst entry (ready.frame.trans fr)
+  intro j reply examined q mem header
+  have eq := List.mem_singleton.mp mem
+  subst q
+  rw [record, seenMap] at examined
+  split at examined
+  · rename_i present
+    exact allFirst j.val.val (sameQueries ▸ present) header
+  · cases examined
+
+private def PaidRunAt {D : Finset Query} (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val)) (r : PaidCell D p l → Option Ans) (z : MachineState) : Prop :=
+  ∃ h a G qs, startsPaid p l t c h a ∧
+    FinishRun l (taggedInputs (layerNumber l) p t) h H₀ a (some G) qs z ∧
+    (∀ q ∈ qs, ∃ j : PaidCell D p l, j.val.val = q) ∧ r = seenMap D p l h qs
+
+private theorem paid_runs_common {D : Finset Query} (p : Place) (l : Layer)
     (t : Tri (layerNumber l).val) (c : Fin (newCT (layerNumber l).succ.val))
-    (r s : PaidCell D p l → Option Ans) (b e : Opp (layerNumber l).val)
-    (left : paidHit (D := D) p l t c r b) (right : paidHit (D := D) p l t c s e)
+    (r s : PaidCell D p l → Option Ans) {z₁ z₂ : MachineState}
+    (left : PaidRunAt p l t c r z₁) (right : PaidRunAt p l t c s z₂)
     (compat : ∀ j x y, r j = some x → s j = some y → x = y) :
-    r = s ∧ b = e := by
-  obtain ⟨h₁, a₁, G₁, qs₁, z₁, st₁, run₁, cov₁, rfl, opp₁⟩ := left
-  obtain ⟨h₂, a₂, G₂, qs₂, z₂, st₂, run₂, cov₂, rfl, opp₂⟩ := right
+    r = s ∧ ∃ G, Won l (taggedInputs (layerNumber l) p t) G z₁ ∧ Won l (taggedInputs (layerNumber l) p t) G z₂ := by
+  obtain ⟨h₁, a₁, G₁, qs₁, st₁, run₁, cov₁, rfl⟩ := left
+  obtain ⟨h₂, a₂, G₂, qs₂, st₂, run₂, cov₂, rfl⟩ := right
   obtain ⟨x₁, d₁, w₁, u₁, o₁, v₁, y₁, bs₁, launch₁, entry₁, rfl, same₁, carry₁, tleaf₁,
     build₁, sh₁, ready₁⟩ := st₁
   obtain ⟨x₂, d₂, w₂, u₂, o₂, v₂, y₂, bs₂, launch₂, entry₂, rfl, same₂, carry₂, tleaf₂,
@@ -425,7 +488,46 @@ theorem paid_common {D : Finset Query} (p : Place) (l : Layer)
       · exact congrArg some (hcommon _ (hqeq ▸ hj) hj)
       · rfl
     · subst hz1; subst hz2
-      exact showsOpp_unique runG₁.result.1 runG₂.result.1 opp₁ opp₂
+      exact ⟨GG,runG₁.result.1,runG₂.result.1⟩
+
+theorem paid_common {D : Finset Query} (p : Place) (l : Layer)
+    (t : Tri (layerNumber l).val) (c : Fin (newCT (layerNumber l).succ.val))
+    (r s : PaidCell D p l → Option Ans) (b e : Opp (layerNumber l).val)
+    (left : paidHit (D := D) p l t c r b) (right : paidHit (D := D) p l t c s e)
+    (compat : ∀ j x y, r j = some x → s j = some y → x = y) :
+    r = s ∧ b = e := by
+  obtain ⟨h₁,a₁,G₁,qs₁,z₁,st₁,run₁,cov₁,record₁,opp₁⟩ := left
+  obtain ⟨h₂,a₂,G₂,qs₂,z₂,st₂,run₂,cov₂,record₂,opp₂⟩ := right
+  obtain ⟨records,G,won₁,won₂⟩ := paid_runs_common p l t c r s
+    ⟨h₁,a₁,G₁,qs₁,st₁,run₁,cov₁,record₁⟩ ⟨h₂,a₂,G₂,qs₂,st₂,run₂,cov₂,record₂⟩ compat
+  exact ⟨records,showsOpp_unique won₁ won₂ opp₁ opp₂⟩
+
+theorem picked_zero_pair {l : Layer} {p : Place} {z : MachineState}
+    {a b : Lower.Pairs} (pickA : Picked p l a z) (pickB : Picked p l b z) :
+    a 0 = b 0 := by
+  have top : a (Lower.depth (lower l) (row p l)) = b (Lower.depth (lower l) (row p l)) :=
+    Prod.ext (pickA.left.symm.trans pickB.left) (pickA.right.symm.trans pickB.right)
+  have bottom := trail_pairs_eq pickA.trail pickB.trail top (Lower.depth (lower l) (row p l)) le_rfl
+  simpa only [Nat.sub_self] using bottom
+
+theorem paidTerminalNode_agree {D : Finset Query} {p : Place} {l : Layer}
+    {t : Tri (layerNumber l).val} {c : Fin (newCT (layerNumber l).succ.val)}
+    {r s : PaidCell D p l → Option Ans} {b e : Opp (layerNumber l).val}
+    {i : Fin (leaves (layerNumber l).val)} {n₁ n₂ : BitVec 129}
+    (left : PaidTerminalNode p l t c r b i n₁) (right : PaidTerminalNode p l t c s e i n₂)
+    (compat : ∀ j x y, r j = some x → s j = some y → x = y) :
+    n₁ = n₂ := by
+  obtain ⟨h₁,a₁,G₁,qs₁,z₁,st₁,run₁,cov₁,record₁,_,pairs₁,pick₁,node₁⟩ := left
+  obtain ⟨h₂,a₂,G₂,qs₂,z₂,st₂,run₂,cov₂,record₂,_,pairs₂,pick₂,node₂⟩ := right
+  obtain ⟨_,G,won₁,won₂⟩ := paid_runs_common p l t c r s
+    ⟨h₁,a₁,G₁,qs₁,st₁,run₁,cov₁,record₁⟩ ⟨h₂,a₂,G₂,qs₂,st₂,run₂,cov₂,record₂⟩ compat
+  obtain ⟨pairs,common₁,common₂,low,high⟩ := won₁.shared_chosen won₂ (placeAt l i)
+  rw [row_placeAt] at low high
+  have ptr₁ : Lower.chosen (lower l) i.val 0 pairs₁ = Lower.chosen (lower l) i.val 0 pairs := by
+    simp only [Lower.chosen, picked_zero_pair pick₁ common₁]
+  have ptr₂ : Lower.chosen (lower l) i.val 0 pairs₂ = Lower.chosen (lower l) i.val 0 pairs := by
+    simp only [Lower.chosen, picked_zero_pair pick₂ common₂]
+  rw [node₁,node₂,ptr₁,ptr₂,low,high]
 
 theorem paid_separate {D : Finset Query} (p : Place) (l : Layer)
     (t : Tri (layerNumber l).val) (c : Fin (newCT (layerNumber l).succ.val))
@@ -487,7 +589,7 @@ theorem paid_separate {D : Finset Query} (p : Place) (l : Layer)
     have heq := (full.result hroom).1
     exact bad₂ ((congrArg MachineState.pc heq).trans treeCut.pc)
 
-theorem paid_covers {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem paid_covers_with_tip {D : Finset Query} (hb : Bank.book ⊆ D)
     (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
     (c : Fin (newCT (layerNumber l).succ.val))
     {x : Paid} {d w u o : MachineState} {y : ℕ}
@@ -498,7 +600,14 @@ theorem paid_covers {D : Finset Query} (hb : Bank.book ⊆ D)
     (v : PaidCell D p l → Ans) (all : fullBlock v x.h) :
     ∃ r b, paidHit (D := D) p l t c r b ∧ Cylinders.matchesBlock r v ∧
       ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
-        readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
+        ∃ (z : MachineState) (pairs : Lower.Pairs) (k kEntry : ℕ),
+          let ptr := Lower.chosen (lower l) i.val 0 pairs
+          let value := BitVec.ofNat 129 (HT3.value (z.getMem ptr) (z.getMem (ptr + 8)))
+          Prefix image x.h (stop l) u z k ∧ Prefix image x.h (stop l) o z kEntry ∧
+            z.pc = resultPC l ∧ z.getReg .x10 = 1 ∧
+            Attached.Inputs l (row x.p l) (cursor x.p l) pairs z ∧ Picked x.p l pairs z ∧
+            PaidTerminalNode p l t c r b i value ∧
+            readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
   obtain ⟨v₀, bs, build, stored⟩ := entry.tagged_builder tag
   have sh : Shared l (taggedInputs (layerNumber l) p t) v₀ := by
     have hsrc := tagged_source same entry.req
@@ -552,11 +661,32 @@ theorem paid_covers {D : Finset Query} (hb : Bank.book ⊆ D)
       · cases hval
     · intro i hi
       obtain ⟨pairs, args, pick⟩ := build_inputs_of_won entry ready run
+      have entryPrefix := (preBuild.trans preSetup).trans preRun
+      have physicalPrefix := preEntry.trans entryPrefix
+      let ptr := Lower.chosen (lower l) i.val 0 pairs
+      let value := BitVec.ofNat 129 (HT3.value (z.getMem ptr) (z.getMem (ptr + 8)))
+      have won : Won l (taggedInputs (layerNumber l) p t) G z := run.result.1
+      obtain ⟨tipPairs, tipPick, _, _⟩ := won.shared won (placeAt l i)
+      have rowEq : row x.p l = row (placeAt l i) l := hi.trans (row_placeAt l i).symm
+      have depthEq := depth_eq_of_row rowEq
+      have atLeaf : Picked (placeAt l i) l pairs z := by
+        refine ⟨?_, ?_, ?_, pick.digits⟩
+        · simpa only [← depthEq] using pick.left
+        · simpa only [← depthEq] using pick.right
+        · simpa only [← rowEq] using pick.trail
+      have ptrEq : ptr = Lower.chosen (lower l) i.val 0 tipPairs := by
+        simp only [ptr, Lower.chosen, picked_zero_pair atLeaf tipPick]
+      have terminal : PaidTerminalNode p l t c (seenMap D p l x.h qs) b i value := by
+        refine ⟨x.h, a, G, qs, z, hst, run, hcov, rfl, hshows, tipPairs, tipPick, ?_⟩
+        change BitVec.ofNat 129 (HT3.value (z.getMem ptr) (z.getMem (ptr + 8))) = _
+        rw [ptrEq]
+      refine ⟨z, pairs, kPre + (kBuild + jSetup + kRun), kBuild + jSetup + kRun,
+        physicalPrefix, entryPrefix, run.result.1.pc, run.result.1.one, args, pick, terminal, ?_⟩
       obtain ⟨zEnd, jCut, treeCut, capCut, out⟩ :=
         SignerLog.Scan.PathWindow.cut x.h args run.result.1.pc run.result.1.one
-      have full : TreePath x.h l u zEnd (kPre + kBuild + jSetup + kRun + jCut) :=
-        ⟨(((preEntry.trans preBuild).trans preSetup).trans preRun).trans treeCut.path, treeCut.pc⟩
-      have hroom : kPre + kBuild + jSetup + kRun + jCut ≤ CYCLE_LIMIT := by
+      have full : TreePath x.h l u zEnd (kPre + (kBuild + jSetup + kRun) + jCut) :=
+        ⟨physicalPrefix.trans treeCut.path, treeCut.pc⟩
+      have hroom : kPre + (kBuild + jSetup + kRun) + jCut ≤ CYCLE_LIMIT := by
         have hreq := SignerLog.Scan.TargetStages.Retry.request_room x.p l
         unfold SignerLog.Scan.TargetStages.Retry.allowance at hreq
         omega
@@ -565,6 +695,25 @@ theorem paid_covers {D : Finset Query} (hb : Bank.book ⊆ D)
         ← hshows x.p i hi pairs pick]
       have hdiv : Lower.divisor (lower l) = newCT (layerNumber l).val := by cases l <;> rfl
       rw [hdiv]
+
+theorem paid_covers {D : Finset Query} (hb : Bank.book ⊆ D)
+    (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val))
+    {x : Paid} {d w u o : MachineState} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y u o)
+    (same : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
+    (carry : readTarget o = c.val) (tag : TaggedLeaf x.h l o t)
+    (hit : (treeRun x.h u l).1.pc = successPC l)
+    (v : PaidCell D p l → Ans) (all : fullBlock v x.h) :
+    ∃ r b, paidHit (D := D) p l t c r b ∧ Cylinders.matchesBlock r v ∧
+      ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
+        readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
+  obtain ⟨r, b, accepted, matched, covered⟩ :=
+    paid_covers_with_tip hb p l t c launch entry same carry tag hit v all
+  refine ⟨r, b, accepted, matched, ?_⟩
+  intro i hi
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, target⟩ := covered i hi
+  exact target
 
 /-! ### 5. Unified `Calls D` (`paidFocusedCalls`) and unconditional `Reader.{ft, fs, fb, fo}` -/
 
@@ -629,8 +778,12 @@ def reader_fo {D : Finset Query} (hb : Bank.book ⊆ D) (base : Calls D)
   exact focusedOwnerFacts hb (paidFocusedCalls base input) input p x
 
 #print axioms replayed_hit
+#print axioms paidHit_firstPackets
+#print axioms paidHit_terminalNode
+#print axioms paidTerminalNode_agree
 #print axioms paid_common
 #print axioms paid_separate
+#print axioms paid_covers_with_tip
 #print axioms paid_covers
 #print axioms paidFocusedCalls_visits
 #print axioms reader_ft

@@ -65,8 +65,8 @@ variable (dummy : Rows T a D R' → ↥msgCoordinates → BitVec 256)
 
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
 
-theorem matched_tag_projection (desks : B → ReaderService.Desk images2752.sizes)
-    (decode : ∀ y, tags (label y) = freshTag T a D R' dummy selector y) :
+theorem matched_tag_projection_live (desks : B → ReaderService.Desk images2752.sizes)
+    (decode : LiveTagDecode T a D R' fresh' label dummy selector tags) :
     letI := liftedMemberTab2752 F T a D Q R' fresh' same'
     let W := winnerOrdered input (posteriorData d (freshAtMember F T a D Q R' fresh' same') H A G) f hb Q
     let xs := matchedCopies F T a D Q R' fresh' same' H G label
@@ -76,9 +76,19 @@ theorem matched_tag_projection (desks : B → ReaderService.Desk images2752.size
   letI := liftedMemberTab2752 F T a D Q R' fresh' same'
   intro W xs pre need r cost
   exact installed_tag_projection W hb Q xs tags desks pre need r cost
-    (matched_alignment F T a D Q R' fresh' same' H G label dummy selector tags decode)
+    (matched_alignment_live F T a D Q R' fresh' same' H G label dummy selector tags decode)
     (matched_observed F T a D Q R' fresh' same' H G label input d f hb A)
 
+theorem matched_tag_projection (desks : B → ReaderService.Desk images2752.sizes)
+    (decode : ∀ y, tags (label y) = freshTag T a D R' dummy selector y) :
+    letI := liftedMemberTab2752 F T a D Q R' fresh' same'
+    let W := winnerOrdered input (posteriorData d (freshAtMember F T a D Q R' fresh' same') H A G) f hb Q
+    let xs := matchedCopies F T a D Q R' fresh' same' H G label
+    ∀ pre need (r : B × ReaderLeaf.DeskKey → Fin 14) cost,
+      TagProjectionTask W hb Q xs tags desks pre need r cost :=
+  matched_tag_projection_live F T a D Q R' fresh' same' H G label input d f hb A dummy selector tags desks (fun y _ => decode y)
+
+#print axioms matched_tag_projection_live
 #print axioms matched_tag_projection
 end
 end Uniform2752.Reader.ConcreteKernel
