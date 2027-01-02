@@ -2908,3 +2908,7 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3Row7SuffixAudit2752]
+note = "Carbon3Row7SuffixAudit2752.md"
+lines = ["RA43_ROW7_OK snap_cases=19 live_kinds=8 cap256=322638096043556469568787138910193975296", "RA43_CLAMP_OK finite_pop_checks=1024 remaining_non_desk_premises=4"]
