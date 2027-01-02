@@ -50,11 +50,12 @@ private theorem execute_calls_le_steps (im : Image) (h : Hash) (n : ℕ) :
       · rw [execute_ordinary n fetched stepped, calls_map]
         exact (ih t).trans (Nat.le_succ _)
 
-theorem ht_builder_padding {old decoded s : MachineState} {p : Place} {l : Layer} {n k : ℕ}
+theorem ht_builder_live_padding {old decoded s : MachineState} {p : Place} {l : Layer} {n k : ℕ}
     (next : Request extra old decoded p n k l s) (h : Hash) (entry : MachineState) :
-    ∃ fuel ≥ 13, ∀ q ∈ calls h (execute image fuel s), q ∉ Set.range (message entry) := by
+    ∃ fuel ≥ 13, (evalWithAnswerFn h (execute image fuel s)).exit = .unfinished ∧
+      ∀ q ∈ calls h (execute image fuel s), q ∉ Set.range (message entry) := by
   obtain ⟨_,_,qs,_,_,_,trace,len,allow⟩ := built_with_counted_permissions next h
-  obtain ⟨fuel,_,splits⟩ := trace
+  obtain ⟨fuel,opened,splits⟩ := trace
   have actual := splits 0
   rw [Nat.zero_add] at actual
   change _ = qs ++ [] at actual
@@ -62,16 +63,23 @@ theorem ht_builder_padding {old decoded s : MachineState} {p : Place} {l : Layer
   have enough := execute_calls_le_steps image h fuel s
   rw [actual,len] at enough
   have minimum : 13 ≤ LowerLeaf.All.blocks l := by cases l <;> decide
-  refine ⟨fuel,minimum.trans enough,?_⟩
+  refine ⟨fuel,minimum.trans enough,opened.1,?_⟩
   intro q mem
   rw [actual] at mem
   exact permitted_off_message (allow (.leaf p) q mem) entry
 
-/-- Every physical following state has at least thirteen scan-free instructions. -/
-theorem ht_handoff_padding {old decoded s : MachineState} {p : Place} {l : Layer} {n k : ℕ}
+theorem ht_builder_padding {old decoded s : MachineState} {p : Place} {l : Layer} {n k : ℕ}
+    (next : Request extra old decoded p n k l s) (h : Hash) (entry : MachineState) :
+    ∃ fuel ≥ 13, ∀ q ∈ calls h (execute image fuel s), q ∉ Set.range (message entry) := by
+  obtain ⟨fuel,minimum,_,off⟩ := ht_builder_live_padding next h entry
+  exact ⟨fuel,minimum,off⟩
+
+/-- Every physical following state has at least thirteen scan-free instructions and stays open. -/
+theorem ht_handoff_live_padding {old decoded s : MachineState} {p : Place} {l : Layer} {n k : ℕ}
     (next : Following extra old decoded p n k l s)
     (h : Hash) (entry : MachineState) :
-    ∃ fuel ≥ 13, ∀ q ∈ calls h (execute image fuel s), q ∉ Set.range (message entry) := by
+    ∃ fuel ≥ 13, (evalWithAnswerFn h (execute image fuel s)).exit = .unfinished ∧
+      ∀ q ∈ calls h (execute image fuel s), q ∉ Set.range (message entry) := by
   cases l with
   | ht0 =>
     change Ring extra old decoded p n k s at next
@@ -80,12 +88,24 @@ theorem ht_handoff_padding {old decoded s : MachineState} {p : Place} {l : Layer
       have run := meta.steps.execute 0
       rw [Nat.zero_add] at run
       rw [run, calls_map] <;> rfl
-    refine ⟨fuel,by omega,?_⟩
+    have opened : (evalWithAnswerFn h (execute image fuel s)).exit = .unfinished := by
+      have native := meta.steps.execute 0
+      rw [Nat.zero_add] at native
+      rw [native,evalWithAnswerFn_map,evaluated_execute_zero]
+      rfl
+    refine ⟨fuel,by omega,opened,?_⟩
     intro q mem
     rw [empty] at mem
     cases mem
-  | ht1 => exact ht_builder_padding (l := .ht0) next h entry
-  | ht2 => exact ht_builder_padding (l := .ht1) next h entry
+  | ht1 => exact ht_builder_live_padding (l := .ht0) next h entry
+  | ht2 => exact ht_builder_live_padding (l := .ht1) next h entry
+
+theorem ht_handoff_padding {old decoded s : MachineState} {p : Place} {l : Layer} {n k : ℕ}
+    (next : Following extra old decoded p n k l s)
+    (h : Hash) (entry : MachineState) :
+    ∃ fuel ≥ 13, ∀ q ∈ calls h (execute image fuel s), q ∉ Set.range (message entry) := by
+  obtain ⟨fuel,minimum,_,off⟩ := ht_handoff_live_padding next h entry
+  exact ⟨fuel,minimum,off⟩
 
 /-- A padded handoff excludes a Ready whose query would fall in its trace,
 including preparation that overlaps its start. -/
@@ -155,6 +175,7 @@ theorem last_ht_request_stop_window {D : Finset Query} (sk : SecretKey)
     rw [state]
     exact pc
 
+#print axioms ht_handoff_live_padding
 #print axioms ht_handoff_padding
 #print axioms no_ready_through_overlapping_handoff
 #print axioms last_ht_request_stop_window

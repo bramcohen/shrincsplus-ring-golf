@@ -36797,6 +36797,7 @@ globs = [
   "SignLogCapMomentCutQueries2752",
   "SignLogCapMomentSharedObservation2752",
   "SignLogCapMomentSharedPhysicalWindows2752",
+  "SignLogCapMomentSharedOpenEntry2752",
   "SignLogCapMomentSharedBuilderCyl2752",
   "SignLogCapMomentBuilderQueryCut2752",
   "SignLogCapMomentNextUnread2752",
