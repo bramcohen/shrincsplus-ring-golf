@@ -12,7 +12,7 @@ NEW = "d18d47357077370a020087c78821087c92325d07"
 ROOT = "Uniform2752CertificateReduced"
 
 
-def graph(ref, root):
+def graph(ref, root, *additional):
     tree = subprocess.check_output(["git", "ls-tree", "-r", ref, "src"], text=True)
     blobs = {}
     for line in tree.splitlines():
@@ -21,7 +21,7 @@ def graph(ref, root):
         if path.endswith(".lean") and mod.split(".")[0] != "ShrincsGolf":
             blobs[mod] = info.split()[-1]
     edges, sizes = {}, {}
-    todo = [root]
+    todo = [root, *additional]
     with subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE,
                           stdout=subprocess.PIPE) as proc:
         while todo:

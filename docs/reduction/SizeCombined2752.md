@@ -1030,3 +1030,54 @@ for Uniform2753 and 32,766 B for Wire. Total1DMath and
 Total1DTight have no emitted files in that control. These
 intersections are diagnostics. They give no additional packed
 savings without a matched repack of the actual replacements.
+
+#### RT-05 after materializing the symbolic runs
+
+The old timing sweep and the live certificate no longer have
+the same targets. Run `docs/reduction/scripts/size_block_callers_2752.py` to reproduce
+the following measured source counts. It counts lines starting
+with optional whitespace, the command name `shrincs_block`
+and whitespace. Local import traversal uses `header_imports`
+and excludes the external ShrincsGolf tree.
+
+| Pin | Roots | Local modules | Caller modules | Invocation lines | Alias29RvTactic reached |
+|---|---|---:|---:|---:|---|
+| e1c68838ba | SignLogCompleteAssembly2752 | 10,866 | 219 | 1,060 | yes |
+| 3281dac22a | SignLogCompleteAssembly2752 | 10,865 | 0 | 0 | no |
+| 1aac672a7d | CertificateReduced, Images, signer | 14,616 | 0 | 0 | no |
+| a3de52810c | CONTROL and ALT including Reader | 14,754 | 0 | 0 | no |
+
+Across the whole source tree, the pilot pin 9c791a4b49 and
+the parent of 3281dac22a both have 235 callers with 1,173
+invocation lines. After materialization, 16 files with 113
+invocations remain at each of the last three pins. None of
+those files is in the corresponding local import closure.
+
+The historical macOS timing evidence is partial. The following
+measurements use Cedar's RT-05 pilot and full logs at 9c791a4b49,
+described in the #558 handoff. The wrapper used `/usr/bin/time -lp`
+with `-Ddebug.skipKernelTC=false`. Pair each Checking line with
+its real seconds and maximum resident set size, excluding the
+failed Alias29Blocks invocation. The pilot timings JSON gives
+1,898.34 s wall time for 19 compiled modules with no cache hits.
+Across both runs the 309 distinct successful invocations sum
+to 15,185.28 s of rounded per-process real times. The largest
+per-process RSS was 8,950,136,832 B in Uniform2754V5.
+
+Only five caller modules completed, summing to 410.26 s with
+a peak of 3,142,746,112 B in FoldRoundCode. Alias29RvTactic
+itself took 92.96 s and 3,002,400,768 B. The full run stopped
+at the unsolved unpack equality in Alias29Blocks.hotWords.
+The remaining 230 historical callers have no measurements
+from this sweep. The script replays source counts only.
+Neither those counts nor the pilot measures the current
+materialized declarations' kernel cost or Linux memory use.
+
+The module names still matter. Both current traversals include
+all 219 former signer callers. On a3de52810c the Reader probe
+for ReaderPopulation2752, ReaderGridPPop2752, ReaderPopSuppliers2752
+and Uniform2752ReaderGrid reaches 37 of them. For the remaining
+182, remove any module imported transitively by another in
+that set. The replay prints the resulting 24 roots and measures
+2,178 local modules in their combined closure. This is an
+import-based probe plan. A cache hit gives no fresh timing.
