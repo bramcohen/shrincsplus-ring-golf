@@ -30,7 +30,7 @@ open Signer.Scan.Attached (Layer)
 open LowerFrames (choose w count addr base addr_nat seekPC length resumePC low)
 open Signer.Scan.Attached.Route.LowerCall (Environment Preserved Safe slots)
 open Uniform2752.Digest (Place)
-open SignerLog.Scan.Offers (Span pad ResultAt supply credit totalRecords work)
+open SignerLog.Scan.Offers (Span pad ResultAt FramedResultAt supply_with_frame credit totalRecords work)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 4000000
@@ -144,8 +144,8 @@ def Fits (l : Layer) : Prop :=
 theorem fits_ht0 : Fits .ht0 := by unfold Fits; decide +kernel
 theorem fits_ht1 : Fits .ht1 := by unfold Fits; decide +kernel
 
-theorem result_root (fr : FramedRuns l (inputsOf l s) h) (fits : Fits l)
-    (pc : s.pc = resumePC l) (env : Environment l s) (zero : pad s = 0) : ResultAt h p l s := by
+theorem result_root_with_frame (fr : FramedRuns l (inputsOf l s) h) (fits : Fits l)
+    (pc : s.pc = resumePC l) (env : Environment l s) (zero : pad s = 0) : FramedResultAt h p l s := by
   obtain ⟨t,span,ready,at0,frame,envt,padt,sl⟩ := root_start h pc env zero
   obtain ⟨pos,_,_,_⟩ := SignerLog.Scan.Offers.ceilings l
   have tree : t.getMem 0xb2008 = (inputsOf l s).tree :=
@@ -157,6 +157,12 @@ theorem result_root (fr : FramedRuns l (inputsOf l s) h) (fits : Fits l)
     unfold Fits at fits
     omega
   unfold Fits at fits
-  exact supply (offerSearch (p := p) fr) span frame envt sl padt init (by omega) (by omega)
+  exact supply_with_frame (offerSearch (p := p) fr) span frame envt sl padt init (by omega) (by omega)
+
+theorem result_root (fr : FramedRuns l (inputsOf l s) h) (fits : Fits l)
+    (pc : s.pc = resumePC l) (env : Environment l s) (zero : pad s = 0) : ResultAt h p l s :=
+  (result_root_with_frame (p := p) fr fits pc env zero).toResultAt
+
+#print axioms result_root_with_frame
 
 end Alias29.U2752.LogHeap.Logical.Traverse

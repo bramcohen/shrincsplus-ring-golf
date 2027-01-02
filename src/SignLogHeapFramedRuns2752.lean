@@ -22,7 +22,7 @@ open Signer.Scan.Attached (Layer)
 open LowerFrames (resumePC)
 open Signer.Scan.Attached.Route.LowerCall (Environment)
 open Uniform2752.Digest (Place)
-open SignerLog.Scan.Offers (pad ResultAt)
+open SignerLog.Scan.Offers (pad ResultAt FramedResultAt)
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 
@@ -47,9 +47,13 @@ theorem framed_runs (l : Layer) (I : Inputs) (h : Hash) : FramedRuns l I h := by
   · rw [z]
     omega
 
+theorem result_with_frame (fits : Fits l) (pc : s.pc = resumePC l) (env : Environment l s)
+    (zero : pad s = 0) : FramedResultAt h p l s :=
+  result_root_with_frame (framed_runs l _ h) fits pc env zero
+
 theorem result (fits : Fits l) (pc : s.pc = resumePC l) (env : Environment l s)
     (zero : pad s = 0) : ResultAt h p l s :=
-  result_root (framed_runs l _ h) fits pc env zero
+  (result_with_frame (p := p) fits pc env zero).toResultAt
 
 theorem result_ht0 {s : MachineState} (pc : s.pc = resumePC .ht0) (env : Environment .ht0 s)
     (zero : pad s = 0) : ResultAt h p .ht0 s :=
@@ -58,5 +62,7 @@ theorem result_ht0 {s : MachineState} (pc : s.pc = resumePC .ht0) (env : Environ
 theorem result_ht1 {s : MachineState} (pc : s.pc = resumePC .ht1) (env : Environment .ht1 s)
     (zero : pad s = 0) : ResultAt h p .ht1 s :=
   result fits_ht1 pc env zero
+
+#print axioms result_with_frame
 
 end Alias29.U2752.LogHeap.Logical.Traverse
