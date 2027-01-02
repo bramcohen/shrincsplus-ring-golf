@@ -192,3 +192,22 @@ chain node at that endpoint. Existing chainNodeOf_parts
 then describes its low, middle and high machine words.
 An application to stored triples still needs the execution
 record identifying which physical chain words were stored.
+
+## Transfer an observed scheduled reply
+
+Fix a physical query q on the upper walk of the ordinary
+member hash, with the class of endpoint (l,n,i,j).
+UpperWalk.fedMixed identifies the mixed answer at q with
+feedAt at that class. Since q is classified, the mixed
+answer is the ordinary hash at q. TopReplay.scheduled
+from Uniform2752NonceBuilderSchedule gives equality of
+the actual reader hash and the ordinary member hash at
+this same query when the installed gate keeps its reads.
+
+Combine these two word equalities with
+normalizedShift_tau_node. The projected paid triple entry
+equals the numeric chain node of the actual reader reply
+at q. This is a direct local transfer, with premises on the
+same scheduled query. The stored-state proof supplies
+the membership and class for the execution's endpoint
+query and the three matching memory limbs.
