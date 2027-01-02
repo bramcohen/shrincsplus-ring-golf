@@ -72,14 +72,14 @@ private theorem Advanced.copy (a : Advanced g j s t) (valid : Valid g) (hi : j <
   exact ⟨fun z hz => (y.inputs z hz).trans (x.inputs z hz),
     fun z l r => (y.labels z l r).trans (x.labels z l r)⟩
 
-private theorem finish {a : MachineState} {n : ℕ} (q : Hash) (hi : j < 2)
+private theorem finish {a : MachineState} {n blocks : ℕ} (q : Hash) (hi : j < 2)
     (pre : Steps image s 12 15 a) (test : Probe.Tested g j s a)
-    (path : good q ownerStop (.leaf p) a u n) (arr : Arrived g j a u) :
-    ∃ t, good q ownerStop (.leaf p) s t (12+n+4) ∧ Advanced g j s t ∧ t.mem = u.mem := by
+    (path : GoodBlocks q ownerStop (.leaf p) a u n blocks) (arr : Arrived g j a u) :
+    ∃ t, GoodBlocks q ownerStop (.leaf p) s t (12+n+4) blocks ∧ Advanced g j s t ∧ t.mem = u.mem := by
   obtain ⟨t,steps,pc,c,m,w⟩ := Probe.advanceSide arr.pc arr.side hi
-  have first := quiet q p pre (by rw [test.pc,Probe.target]; split <;> decide)
-  have last := quiet q p steps (by rw [pc]; split <;> decide)
-  exact ⟨t,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ first path) last,
+  have first := quietBlocks q p pre (by rw [test.pc,Probe.target]; split <;> decide)
+  have last := quietBlocks q p steps (by rw [pc]; split <;> decide)
+  exact ⟨t,by simpa only [Nat.zero_add,Nat.add_zero] using (first.trans path).trans last,
     ⟨pc,c,⟨a,test.write,fun z hz => (congrFun m z).trans (arr.frame z hz)⟩,
       w.trans (arr.regs.trans test.regs)⟩,m⟩
 end
@@ -88,7 +88,8 @@ theorem turnBorn (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
     (data : MenuData h s t) (cache : Paired L s t) (size : Alias29.U2752.Signer.Scan.Stores.Menu.Bounds g s)
     (la : OfferAt p s) (lb : OfferAt p t) (i : Fin 2)
     (pc : s.pc = 0x6e00) (pc' : t.pc = 0x6e00) (l : Side g i.val s) (r : Side g i.val t) :
-    ∃ u v n M, good q ownerStop (.leaf p) s u n ∧ good q ownerStop (.leaf p) t v n ∧
+    ∃ u v n M blocks, GoodBlocks q ownerStop (.leaf p) s u n blocks ∧
+      GoodBlocks q ownerStop (.leaf p) t v n blocks ∧ Cache.blockCredit M + blocks = Cache.blockCredit L ∧
       Paired M u v ∧ Cache.Growth q p L M s u ∧ L ⊆ M ∧ n + credit M ≤ 88 + credit L ∧
       Advanced g i.val s u ∧ Advanced g i.val t v ∧
       ∃ k, halfSlot o i k ∈ M ∧ ptr g s i.val = addrOf (halfSlot o i k) ∧
@@ -97,7 +98,7 @@ theorem turnBorn (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
   have key : (s.getByte (g.table i.val)).toNat = k.val := rfl
   obtain ⟨a,pre,x⟩ := Probe.test pc valid l i.isLt
   obtain ⟨b,pre',y⟩ := Probe.test pc' valid r i.isLt
-  obtain ⟨u,v,n,M,left,right,pair,grow,sub,live,cost,ra,rb⟩ :=
+  obtain ⟨u,v,n,M,blocks,left,right,debit,pair,grow,sub,live,cost,ra,rb⟩ :=
     routeBorn (i := i) q valid owner data cache x y key size la lb
   obtain ⟨u',one,out,mem⟩ := finish q i.isLt pre x left ra
   obtain ⟨v',two,out',mem'⟩ := finish q i.isLt pre' y right rb
@@ -105,7 +106,7 @@ theorem turnBorn (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
     (Cache.Keep.region M (t := v') (fun z _ _ => congrFun mem' z))
   have more : Cache.Growth q p M M u u' := Cache.Growth.stay
     ⟨fun z _ => congrFun mem z,fun z _ _ => congrFun mem z⟩ (fun z _ k _ => congrFun mem _)
-  exact ⟨u',v',_,M,one,two,post,grow.trans more,sub,by omega,out,out',k,live,location (i := i) (k := k) valid owner key,
+  exact ⟨u',v',_,M,blocks,one,two,debit,post,grow.trans more,sub,by omega,out,out',k,live,location (i := i) (k := k) valid owner key,
     location (i := i) (k := k) valid owner (by rw [(commonHalf data.high valid i.isLt).1,key])⟩
 
 private theorem link (valid : Valid g) (a : Advanced g 0 s u) (b : Advanced g 1 u v)
@@ -124,18 +125,19 @@ theorem bothBorn (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
     (data : MenuData h s t) (cache : Paired L s t) (size : Alias29.U2752.Signer.Scan.Stores.Menu.Bounds g s)
     (la : OfferAt p s) (lb : OfferAt p t)
     (pc : s.pc = 0x6e00) (pc' : t.pc = 0x6e00) (l : Side g 0 s) (r : Side g 0 t) :
-    ∃ u v n M, good q ownerStop (.leaf p) s u n ∧ good q ownerStop (.leaf p) t v n ∧
+    ∃ u v n M blocks, GoodBlocks q ownerStop (.leaf p) s u n blocks ∧
+      GoodBlocks q ownerStop (.leaf p) t v n blocks ∧ Cache.blockCredit M + blocks = Cache.blockCredit L ∧
       Paired M u v ∧ Cache.Growth q p L M s u ∧ L ⊆ M ∧ n + credit M ≤ 176 + credit L ∧
       ∃ k j : Fin 25, ∃ x ∈ M, ∃ y ∈ M, x = halfSlot o 0 k ∧ y = halfSlot o 1 j ∧ 20 ≤ x.2.val ∧ 20 ≤ y.2.val ∧ Alias29.U2752.Signer.Scan.Stores.Cached.Half (addrOf x) ∧ Alias29.U2752.Signer.Scan.Stores.Cached.Half (addrOf y) ∧
         Linked g (addrOf x) (addrOf y) s u ∧ Linked g (addrOf x) (addrOf y) t v := by
-  obtain ⟨a,b,n,N,one,two,mid,g1,sub,cost,f,e,k,live,x,x'⟩ :=
+  obtain ⟨a,b,n,N,fuel,one,two,firstDebit,mid,g1,sub,cost,f,e,k,live,x,x'⟩ :=
     turnBorn q valid owner data cache size la lb 0 pc pc' l r
   have first := f.copy valid (by decide)
   have second := e.copy valid (by decide)
-  obtain ⟨u,v,m,M,three,four,last,g2,sub',cost',d,c,j,live',y,y'⟩ :=
+  obtain ⟨u,v,m,M,moreBlocks,three,four,secondDebit,last,g2,sub',cost',d,c,j,live',y,y'⟩ :=
     turnBorn q valid owner (data.move first second) mid (bounds first valid size)
       (la.move first.inputs) (lb.move second.inputs) 1 (f.pc.trans rfl) (e.pc.trans rfl) f.side e.side
-  exact ⟨u,v,n+m,M,goodTrans _ _ _ _ _ _ _ _ one three,goodTrans _ _ _ _ _ _ _ _ two four,
+  exact ⟨u,v,n+m,M,fuel+moreBlocks,one.trans three,two.trans four,by omega,
     last,g1.trans g2,fun _ hz => sub' (sub hz),by omega,k,j,_,sub' live,_,live',rfl,rfl,by change 20 ≤ 20+25*(0 : Fin 2).val+k.val; omega,by change 20 ≤ 20+25*(1 : Fin 2).val+j.val; omega,x ▸ valid.half (i := 0) (by decide) s,
     y ▸ valid.half (i := 1) (by decide) a,link valid f d x y,link valid e c x' y'⟩
 

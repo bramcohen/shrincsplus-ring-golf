@@ -28,7 +28,7 @@ theorem completeBorn (q : Hash) (tag : Chain.Header p hdr)
     (pcA : s.pc = pc 61) (pcB : t.pc = pc 61) (hd : degree s 0 ≤ 7)
     (hl : quarterSlot o i 0 l ∈ L) (hr : quarterSlot o i 1 r ∈ L)
     (ptsA : Linked o i k l r s) (ptsB : Linked o i k l r t) :
-    ∃ u v, good q ownerStop (.leaf p) s u 254 ∧ good q ownerStop (.leaf p) t v 254 ∧
+    ∃ u v, GoodBlocks q ownerStop (.leaf p) s u 254 8 ∧ GoodBlocks q ownerStop (.leaf p) t v 254 8 ∧
       Paired (insert (halfSlot o i k) L) u v ∧
       Cache.Growth q p L (insert (halfSlot o i k) L) s u ∧ u.pc = 0x6f50 ∧ v.pc = 0x6f50 ∧
       Hold o.val i.val s u ∧ Hold o.val i.val t v ∧ Linked o i k l r u ∧ Linked o i k l r v ∧
@@ -60,7 +60,7 @@ theorem completeBorn (q : Hash) (tag : Chain.Header p hdr)
   have post := Cache.otherSlots cold out
   have kept : ∀ y ∈ L, Cache.Unchanged s u y :=
     fun y hy => Cache.joinCell (pre.body y hy) (post y hy)
-  refine ⟨u,v,run.good,run'.good,(same.fill cold out out' (Cache.smallSpec _ _ _ _ _ _) md).1,?_,pu,pv,hu,hv,lu,lv,flagA,flagB⟩
+  refine ⟨u,v,run,run',(same.fill cold out out' (Cache.smallSpec _ _ _ _ _ _) md).1,?_,pu,pv,hu,hv,lu,lv,flagA,flagB⟩
 
   refine Cache.Growth.fresh _ (QuarterPath.copy hu.mem a.ho) kept ?_
   intro start old

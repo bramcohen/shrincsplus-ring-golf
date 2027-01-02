@@ -35,7 +35,8 @@ theorem fillBothBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
     (keyA : s.getReg .x8 = w k.val) (keyB : t.getReg .x8 = w k.val)
     (localA : OfferAt p s) (localB : OfferAt p t)
     (hn : ∀ j < 2, nonce s k.val j < 5) (hd : ∀ j < 2, degree s j ≤ 7) :
-    ∃ u v len M, good q ownerStop (.leaf p) s u len ∧ good q ownerStop (.leaf p) t v len ∧
+    ∃ u v len M blocks, GoodBlocks q ownerStop (.leaf p) s u len blocks ∧ GoodBlocks q ownerStop (.leaf p) t v len blocks ∧
+      Cache.blockCredit M + blocks = Cache.blockCredit L ∧
       Paired M u v ∧ Cache.Growth q p L M s u ∧ L ⊆ M ∧ halfSlot o i k ∈ M ∧ len + credit M ≤ 72 + credit L ∧
       Filled o.val i.val k.val s u ∧ Filled o.val i.val k.val t v := by
   obtain ⟨x,pre,A⟩ := beginRun q p pcA a keyA
@@ -48,7 +49,7 @@ theorem fillBothBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
   rw [equal] at rb
   let m : Fin 5 := ⟨nonce s k.val 0,hn 0 (by decide)⟩
   let n : Fin 5 := ⟨nonce s k.val 1,hn 1 (by decide)⟩
-  obtain ⟨c,d,len,N,one,two,mid,g1,sub,hl,hr,free,cost,pcC,pcD,hc,he,lc,ld⟩ :=
+  obtain ⟨c,d,len,N,children,one,two,childDebit,mid,g1,sub,hl,hr,free,cost,pcC,pcD,hc,he,lc,ld⟩ :=
     linkBothBorn (l := m) (r := n) q tag same stage cold A.live rb A.pcAt B.pcAt
       (A.frame.nonce_eq a.ho a.hk (by decide)) (A.frame.nonce_eq a.ho a.hk (by decide))
       (by rw [A.frame.degree_eq]; exact hd 1 (by decide))
@@ -59,9 +60,10 @@ theorem fillBothBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
   have g0 : Cache.Growth q p L L s x :=
     Cache.Growth.stay (QuarterPath.copy A.frame a.ho) (A.cache L).body
   have price := Cache.consume free
-  refine ⟨u,v,9+len+254,insert (halfSlot o i k) N,
-    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre.good one) post,
-    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre'.good two) post',
+  have halfDebit := Cache.blockCredit_consume free
+  refine ⟨u,v,9+len+254,insert (halfSlot o i k) N,children+8,
+    by simpa only [Nat.zero_add] using (pre.trans one).trans post,
+    by simpa only [Nat.zero_add] using (pre'.trans two).trans post',by omega,
     cert,(g0.trans g1).trans g2,fun _ hx => Finset.mem_insert.mpr (.inr (sub hx)),Finset.mem_insert_self _ _,by omega,
     finishedHalf A (hc.trans hu) pu lu fu,finishedHalf B (he.trans hv) pv ?_ fv⟩
   rw [left,right,commonNonce data.high k.isLt (show 0 < 2 by decide),

@@ -77,11 +77,16 @@ private theorem Advanced.copy (a : Advanced g j s t) (valid : Valid g) (hi : j <
   exact ⟨fun z hz => (y.inputs z hz).trans (x.inputs z hz),
     fun z l r => (y.labels z l r).trans (x.labels z l r)⟩
 
+theorem quietBlocks {n c : ℕ} (q : Hash) (p : Place) (steps : Steps image s n c t)
+    (out : ¬ Direct.inside Issue.OwnerExit.windows t.pc) :
+    GoodBlocks q ownerStop (.leaf p) s t n 0 := by
+  have dry := drySteps (Issue.OwnerExit.stopped q steps out) steps
+  exact .dry dry.1 dry.2
+
 theorem quiet {n c : ℕ} (q : Hash) (p : Place) (steps : Steps image s n c t)
     (out : ¬ Direct.inside Issue.OwnerExit.windows t.pc) :
-    good q ownerStop (.leaf p) s t n := by
-  have dry := drySteps (Issue.OwnerExit.stopped q steps out) steps
-  exact ⟨dry.1,[],dry.2,by simp⟩
+    good q ownerStop (.leaf p) s t n :=
+  (quietBlocks q p steps out).good
 
 private theorem finish {a : MachineState} {n : ℕ} (q : Hash) (hi : j < 2)
     (pre : Steps image s 12 15 a) (test : Probe.Tested g j s a)

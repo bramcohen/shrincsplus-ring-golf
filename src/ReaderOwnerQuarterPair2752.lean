@@ -37,7 +37,8 @@ theorem pairedBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
     (left : Live o.val i.val k.val hdr s) (right : Live o.val i.val k.val hdr t)
     (lp : s.pc = pc (9+26*j.val)) (rp : t.pc = pc (9+26*j.val))
     (key : nonce s k.val j.val = n.val) (hd : degree s 1 ≤ 7) :
-    ∃ a b len M, good q ownerStop (.leaf p) s a len ∧ good q ownerStop (.leaf p) t b len ∧
+    ∃ a b len M blocks, GoodBlocks q ownerStop (.leaf p) s a len blocks ∧ GoodBlocks q ownerStop (.leaf p) t b len blocks ∧
+      Cache.blockCredit M + blocks = Cache.blockCredit L ∧
       Paired M a b ∧ Cache.Growth q p L M s a ∧ L ⊆ M ∧ quarterSlot o i j n ∈ M ∧ halfSlot o i k ∉ M ∧
       len + credit M ≤ 26 + credit L ∧
       Returned o.val i.val k.val j.val n.val s a ∧ Returned o.val i.val k.val j.val n.val t b := by
@@ -50,7 +51,7 @@ theorem pairedBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
   have grow : Cache.Growth q p L L s u := Cache.Growth.stay (copy l.hold.mem left.ho)
     (Cache.Keep.coldStore (t := u) cold (by rw [halfAddr]; exact l.away)).body
   by_cases live : quarterSlot o i j n ∈ L
-  · exact ⟨u,v,11,L,pre.good,pre'.good,stage,grow,fun _ hx => hx,live,cold,by omega,
+  · exact ⟨u,v,11,L,0,pre,pre',Nat.add_zero _,stage,grow,fun _ hx => hx,live,cold,by omega,
       hot live cache.left l,hot live cache.right r⟩
   have after := heldData data left.ho l.hold r.hold
   obtain ⟨a,b,post,post',cert,more,pa,pb,ha,hb,ma,mb⟩ :=
@@ -62,8 +63,7 @@ theorem pairedBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
     simp only [halfSlot,quarterSlot] at why
     omega
   have use := Cache.consume live
-  refine ⟨a,b,269,insert (quarterSlot o i j n) L,goodTrans _ _ _ _ _ _ _ _ pre.good post,
-    goodTrans _ _ _ _ _ _ _ _ pre'.good post',cert,grow.trans more,fun _ hx => Finset.mem_insert.mpr (.inr hx),
+  refine ⟨a,b,269,insert (quarterSlot o i j n) L,8,pre.trans post,pre'.trans post',Cache.blockCredit_consume live,cert,grow.trans more,fun _ hx => Finset.mem_insert.mpr (.inr hx),
     Finset.mem_insert_self _ _,?_,by omega,⟨pa,l.hold.trans ha,ma.trans l.link⟩,
     ⟨pb,r.hold.trans hb,mb.trans r.link⟩⟩
   simp only [Finset.mem_insert,diff,cold,or_self,not_false_eq_true]

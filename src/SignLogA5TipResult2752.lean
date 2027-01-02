@@ -98,9 +98,9 @@ theorem installed (e : Entry s p f a n) (b : Back q s u v p f a n)
 theorem placed (site : Alias29.U2752.Signer.OwnerMenu.Site p) : CodeAt image p Alias29.U2752.Signer.OwnerTip.code := by
   rcases site with rfl|rfl|rfl <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-theorem resume {d : Place} (e : Entry s p f a n) (back : Back q s u v p f a n)
+theorem resumeBlocks {d : Place} (e : Entry s p f a n) (back : Back q s u v p f a n)
     (pass : s.getReg .x7 = 0) :
-    ∃ t, good q Issue.ownerStop (.leaf d) v t (cost v a n) ∧ Alias29.U2752.Signer.OwnerTip.Done v t p f a n ∧
+    ∃ t, GoodBlocks q Issue.ownerStop (.leaf d) v t (cost v a n) 0 ∧ Alias29.U2752.Signer.OwnerTip.Done v t p f a n ∧
       Alias29.U2752.Signer.OwnerMenu.Result q s u t p f a n ∧ t.pc = resumePC p := by
   obtain ⟨t,run,done⟩ := finishAt (placed e.site) back.toReturned
   have out := installed e back done
@@ -108,7 +108,14 @@ theorem resume {d : Place} (e : Entry s p f a n) (back : Back q s u v p f a n)
   have stop : ¬ Direct.inside Issue.OwnerExit.windows t.pc := by
     rw [pc]
     rcases e.site with rfl|rfl|rfl <;> decide
-  exact ⟨t,Sides.quiet q d run stop,done,out,pc⟩
+  exact ⟨t,Sides.quietBlocks q d run stop,done,out,pc⟩
+
+theorem resume {d : Place} (e : Entry s p f a n) (back : Back q s u v p f a n)
+    (pass : s.getReg .x7 = 0) :
+    ∃ t, good q Issue.ownerStop (.leaf d) v t (cost v a n) ∧ Alias29.U2752.Signer.OwnerTip.Done v t p f a n ∧
+      Alias29.U2752.Signer.OwnerMenu.Result q s u t p f a n ∧ t.pc = resumePC p := by
+  obtain ⟨t,path,rest⟩ := resumeBlocks (d := d) e back pass
+  exact ⟨t,path.good,rest⟩
 
 #print axioms installed
 #print axioms placed

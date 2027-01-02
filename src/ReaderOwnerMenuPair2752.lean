@@ -37,12 +37,13 @@ theorem runBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
     (e' : Alias29.U2752.Signer.OwnerMenu.Entry t tip f a n)
     (same : Alias29.U2752.Signer.OwnerMenu.args t f a n = Alias29.U2752.Signer.OwnerMenu.args s f a n)
     (owner : (Alias29.U2752.Signer.OwnerMenu.args s f a n).owner.toNat = o.val) :
-    ∃ u v len M, good q ownerStop (.leaf p) s u len ∧ good q ownerStop (.leaf p) t v len ∧
+    ∃ u v len M fillBlocks, GoodBlocks q ownerStop (.leaf p) s u len (fillBlocks+1) ∧
+      GoodBlocks q ownerStop (.leaf p) t v len (fillBlocks+1) ∧ Cache.blockCredit M + fillBlocks = Cache.blockCredit L ∧
       ResultPair q M s t u v tip f a n ∧ Joint q p L M s t u v tip f a n ∧ L ⊆ M ∧ len + credit M ≤ 255 + credit L := by
   obtain ⟨a₀,start,A⟩ := Probe.setup e
   obtain ⟨b₀,start',B⟩ := Probe.setup e'
-  have first := quiet q p start (by rw [A.pc]; decide)
-  have second := quiet q p start' (by rw [B.pc]; decide)
+  have first := quietBlocks q p start (by rw [A.pc]; decide)
+  have second := quietBlocks q p start' (by rw [B.pc]; decide)
   have ac := spillCopy A.spill
   have bc := spillCopy B.spill
   have pair := cache.move
@@ -51,15 +52,15 @@ theorem runBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
   have side := B.side
   rw [same] at side
   have size := bounds ac e.valid (e.table.bounds e.valid e.degree)
-  obtain ⟨l,r,m,M,left,right,post,g1,sub,cost,k,j,x,hx,y,hy,ex,ey,dx,dy,hl,hr,U,V⟩ :=
+  obtain ⟨l,r,m,M,fillBlocks,left,right,debit,post,g1,sub,cost,k,j,x,hx,y,hy,ex,ey,dx,dy,hl,hr,U,V⟩ :=
     bothBorn q e.valid owner (data.move ac bc) pair size (la.move ac.inputs) (lb.move bc.inputs)
       A.pc B.pc A.side side
   have leftPos := (la.move ac.inputs).move U.copy.inputs
   have rightPos := (lb.move bc.inputs).move V.copy.inputs
   have req := common leftPos rightPos post hx hy (Alias29.U2752.Signer.OwnerMenu.args s f a n)
   rw [← same] at V
-  obtain ⟨u,one,X⟩ := root q e.valid leftPos U.pc U.ready hl hr U.left U.right (exit e A U)
-  obtain ⟨v,two,Y⟩ := root q e'.valid rightPos V.pc V.ready hl hr V.left V.right (exit e' B V)
+  obtain ⟨u,one,X⟩ := rootBlocksRun q e.valid leftPos U.pc U.ready hl hr U.left U.right (exit e A U)
+  obtain ⟨v,two,Y⟩ := rootBlocksRun q e'.valid rightPos V.pc V.ready hl hr V.left V.right (exit e' B V)
   obtain ⟨x₁,y₁⟩ := selectors e A U
   obtain ⟨x₂,y₂⟩ := selectors e' B V
   have eq : Alias29.U2752.Signer.OwnerMenu.reply q t r f a n = Alias29.U2752.Signer.OwnerMenu.reply q s l f a n := by
@@ -77,8 +78,9 @@ theorem runBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
     rcases casesTwo with rfl|rfl
     · exact ⟨o,k,owner.symm,hx,x₁,(kept _ hx).root.symm⟩
     · exact ⟨o,j,owner.symm,hy,y₁,(kept _ hy).root.symm⟩
-  refine ⟨u,v,29+m+50,M,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ first left) one,
-    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ second right) two,
+  refine ⟨u,v,29+m+50,M,fillBlocks,
+    by simpa only [Nat.zero_add] using (first.trans left).trans one,
+    by simpa only [Nat.zero_add] using (second.trans right).trans two,debit,
     ⟨post.move (X.keep e.valid M) (Y.keep e'.valid M),
       ⟨l,r,back e A U X,back e' B V Y,eq⟩,x,hx,y,hy,dx,dy,x₁,x₂,y₁,y₂⟩,
     ⟨l,r,back e A U X,back e' B V Y,eq,g0.trans g1,rootRead,kept⟩,sub,by omega⟩

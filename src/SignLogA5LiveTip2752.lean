@@ -98,7 +98,10 @@ theorem Book.appendTip (a : Book A c L s t) (leaf : h.count ≤ j) (hi : j < 2*h
 theorem Book.tipRun (a : Book A c L s t) (q : Hash) (data : MenuData h s t)
     (la : OfferAt p s) (lb : OfferAt p t) (leaf : h.count ≤ j) (hi : j < 2*h.count)
     (left : AtTip h c s j) (right : AtTip h c t j) (twins : t.getReg .x26 = s.getReg .x26) :
-    ∃ u v len M, OwnerWalk q p s t u v len ∧ Book A (bump c j 1) M u v ∧
+    ∃ u v len M fillBlocks, OwnerWalk q p s t u v len ∧
+      GoodBlocks q Issue.ownerStop (.leaf p) s u len (fillBlocks+1) ∧
+      Cache.blockCredit M + fillBlocks = Cache.blockCredit L ∧
+      Book A (bump c j 1) M u v ∧
       Append.BornExtended q p L M s t u v h.tip (Stores.Owner.Heap.baseAt j) (A j) (c j) ∧
       L ⊆ M ∧ len + Cache.credit M ≤ 264 + 7*c j + Cache.credit L := by
   obtain ⟨l,number⟩ := left.entry a.left leaf hi
@@ -112,11 +115,11 @@ theorem Book.tipRun (a : Book A c L s t) (q : Hash) (data : MenuData h s t)
     unfold Alias29.U2752.Signer.OwnerMenu.args
     rw [number]
     exact small (by omega)
-  obtain ⟨u,v,len,M,one,two,out,sub,price⟩ := Append.runBorn (o := o) q data a.cache la lb l r
+  obtain ⟨u,v,len,M,fillBlocks,one,two,debit,out,sub,price⟩ := Append.runBorn (o := o) q data a.cache la lb l r
     same own (a.tip leaf hi) left.active.pass right.active.pass twins
   obtain ⟨_,_,x,y,_⟩ := out.calls
-  exact ⟨u,v,len,M,⟨(tipPreserves l x).1,(tipPreserves r y).1,⟨len,one,le_rfl⟩,
-    len,two,le_rfl⟩,a.appendTip leaf hi left right sub out.toExtended,out,sub,price⟩
+  exact ⟨u,v,len,M,fillBlocks,⟨(tipPreserves l x).1,(tipPreserves r y).1,⟨len,one.good,le_rfl⟩,
+    len,two.good,le_rfl⟩,one,debit,a.appendTip leaf hi left right sub out.toExtended,out,sub,price⟩
 
 #print axioms Layout.ordered
 #print axioms Layout.apart

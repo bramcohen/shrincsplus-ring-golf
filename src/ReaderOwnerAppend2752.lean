@@ -27,12 +27,12 @@ theorem commitPairBorn (e : Entry s p f a n) (e' : Entry t p f a n)
     (twins : t.getReg .x26 = s.getReg .x26)
     (pair : Sides.ResultPair q M s t u' v' p f a n) (d : Place)
     (joint : Sides.Joint q d L M s t u' v' p f a n) :
-    ∃ x y m, good q Issue.ownerStop (.leaf d) u' x m ∧ good q Issue.ownerStop (.leaf d) v' y m ∧
+    ∃ x y m, GoodBlocks q Issue.ownerStop (.leaf d) u' x m 0 ∧ GoodBlocks q Issue.ownerStop (.leaf d) v' y m 0 ∧
       BornExtended q d L M s t x y p f a n ∧ m ≤ 7*n+9 := by
   obtain ⟨u,v,l,r,eq,grow,root,stable⟩ := joint
   have same := samePlan rows eq
-  obtain ⟨x,run,dx,X,xpc⟩ := resume (d := d) e l pass
-  obtain ⟨y,run',dy,Y,ypc⟩ := resume (d := d) e' r pass'
+  obtain ⟨x,run,dx,X,xpc⟩ := resumeBlocks (d := d) e l pass
+  obtain ⟨y,run',dy,Y,ypc⟩ := resumeBlocks (d := d) e' r pass'
   have len : cost v' a n = cost u' a n := by
     rw [cost,cost,l.lookup_eq e,r.lookup_eq e',same,exitCost,exitCost,
       l.saved .x7 (by decide),r.saved .x7 (by decide),pass,pass']
@@ -67,11 +67,14 @@ theorem runBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
     (owner : (args s f a n).owner.toNat = o.val)
     (rows : Rows L s t a n) (pass : s.getReg .x7 = 0) (pass' : t.getReg .x7 = 0)
     (twins : t.getReg .x26 = s.getReg .x26) :
-    ∃ x y len M, good q Issue.ownerStop (.leaf d) s x len ∧ good q Issue.ownerStop (.leaf d) t y len ∧
+    ∃ x y len M fillBlocks, GoodBlocks q Issue.ownerStop (.leaf d) s x len (fillBlocks+1) ∧
+      GoodBlocks q Issue.ownerStop (.leaf d) t y len (fillBlocks+1) ∧ Cache.blockCredit M + fillBlocks = Cache.blockCredit L ∧
       BornExtended q d L M s t x y p f a n ∧ L ⊆ M ∧ len + credit M ≤ 264 + 7*n + credit L := by
-  obtain ⟨u,v,m,M,first,second,pair,joint,sub,price⟩ := Sides.runBorn q data cache la lb e e' same owner
+  obtain ⟨u,v,m,M,fillBlocks,first,second,debit,pair,joint,sub,price⟩ := Sides.runBorn q data cache la lb e e' same owner
   obtain ⟨x,y,k,l,r,out,bound⟩ := commitPairBorn e e' rows sub pass pass' twins pair d joint
-  exact ⟨x,y,m+k,M,goodTrans _ _ _ _ _ _ _ _ first l,goodTrans _ _ _ _ _ _ _ _ second r,
+  exact ⟨x,y,m+k,M,fillBlocks,
+    by simpa only [Nat.add_zero] using first.trans l,
+    by simpa only [Nat.add_zero] using second.trans r,debit,
     out,sub,by omega⟩
 
 #print axioms commitPairBorn

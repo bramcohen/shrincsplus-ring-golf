@@ -41,7 +41,7 @@ theorem tipReturn (f : Front x d w target y z a b) (held : Held a b s t)
   have size : 3 < h.count := by cases h <;> decide
   have la := f.offers.1.move held.left
   have lb := f.offers.2.move held.right
-  obtain ⟨u,v,len,K,walk,book,out,_,cost⟩ :=
+  obtain ⟨u,v,len,K,_,walk,_,_,book,out,_,cost⟩ :=
     old.ok.book.tipRun x.h old.ctx.data la lb leaf hi left right old.twins
   obtain ⟨_,_,one,two,_⟩ := out.calls
   have l := left.finish old.ok.book.left leaf hi old.ctrl one

@@ -10,7 +10,7 @@ open Alias29.U2752.Signer.Scan
 open Stores.Owner (Height)
 open Alias29.U2752.Signer.Scan.Stores.Cached (Args Valid ptr Side WalkRegs)
 open Uniform2752.Digest (Place)
-open Issue (ownerStop)
+open Issue (Prefix TracePrefix ownerStop)
 open Cache (Slot Paired Hot addrOf halfSlot halfAddr credit)
 set_option autoImplicit false
 set_option maxRecDepth 26000
@@ -74,7 +74,8 @@ theorem routeBorn (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
     (a : Probe.Tested g i.val s u) (b : Probe.Tested g i.val t v)
     (key : (s.getByte (g.table i.val)).toNat = k.val) (size : Alias29.U2752.Signer.Scan.Stores.Menu.Bounds g s)
     (la : OfferAt p s) (lb : OfferAt p t) :
-    ∃ l r len M, good q ownerStop (.leaf p) u l len ∧ good q ownerStop (.leaf p) v r len ∧
+    ∃ l r len M blocks, GoodBlocks q ownerStop (.leaf p) u l len blocks ∧ GoodBlocks q ownerStop (.leaf p) v r len blocks ∧
+      Cache.blockCredit M + blocks = Cache.blockCredit L ∧
       Paired M l r ∧ Cache.Growth q p L M s l ∧ L ⊆ M ∧ halfSlot o i k ∈ M ∧ len + credit M ≤ 72 + credit L ∧
       Arrived g i.val u l ∧ Arrived g i.val v r := by
   have key' : (t.getByte (g.table i.val)).toNat = k.val := by
@@ -88,17 +89,18 @@ theorem routeBorn (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
     Cache.Growth.stay (heapCopy x) (Cache.Keep.heap L x).body
   by_cases hit : halfSlot o i k ∈ L
   · rw [if_pos hit] at l r
-    exact ⟨u,v,0,L,goodRefl,goodRefl,stage,grow,fun _ hx => hx,hit,by omega,
+    exact ⟨u,v,0,L,0,GoodBlocks.dry Prefix.refl TracePrefix.refl,
+      GoodBlocks.dry Prefix.refl TracePrefix.refl,Nat.add_zero _,stage,grow,fun _ hx => hx,hit,by omega,
       ⟨l,a.side,fun _ _ => rfl,rfl,rfl⟩,r,b.side,fun _ _ => rfl,rfl,rfl⟩
   rw [if_neg hit] at l r
   obtain ⟨left,lk⟩ := input a valid owner key
   obtain ⟨right,rk⟩ := input b valid owner key'
   have same := data.move (heapCopy x) (heapCopy y)
   have ok := bounds (heapCopy x) valid size
-  obtain ⟨l',r',len,M,pre,post,pair,more,sub,live,cost,first,second⟩ :=
+  obtain ⟨l',r',len,M,blocks,pre,post,debit,pair,more,sub,live,cost,first,second⟩ :=
     HalfPath.fillBothBorn q same stage hit left right l r lk rk
       (la.move (heapCopy x).inputs) (lb.move (heapCopy y).inputs) (ok.nonce k.val k.isLt) ok.degree
-  exact ⟨l',r',len,M,pre,post,pair,grow.trans more,sub,live,cost,arrive a.side owner first,arrive b.side owner second⟩
+  exact ⟨l',r',len,M,blocks,pre,post,debit,pair,grow.trans more,sub,live,cost,arrive a.side owner first,arrive b.side owner second⟩
 
 #print axioms routeBorn
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Sides
