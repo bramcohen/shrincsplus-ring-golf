@@ -384,3 +384,97 @@ changes. No extra arithmetic certificate is needed. Kernel time,
 the replacement size, transitive import sufficiency and actual
 packed savings are unverified. The T plus U route is an alternative
 to charging the shared pool to D.
+
+## RP-1 residual after the five cuts
+
+Run `python3 -IB docs/reduction/scripts/size_provider_bodies_2752.py`
+for v6 and `python3 -IB docs/reduction/scripts/size_provider_v8_2752.py`
+for v8. Both start at the RT-14b source. The latter uses packer
+99ac71164ce3a1eff964f6b0e448caccaaee939e, including its codec.
+Each row reports the module count, raw bytes and R1 body bytes.
+
+Use the family screen proposed by g6r7 on #629. Assign a nonempty
+body to its first matching substring among Warm, Radius, Late,
+Repair, Rim, Ordered, Ordinary and Outside. Reserve names matching
+LateWeighted, LateDirect, Late22, WarmProofTraceStream, RimArithmetic,
+LateProduct, JointFrontAll22 and JointAllPrices22, and any module
+lost by cutting LateDirectChecked and ChainLateProofDpSharedRows.
+The source already incorporates the bundle changes so there is
+no separate changed-file exclusion. Intersect with the modules
+reachable after all five cuts. The internal subset also excludes
+members directly imported by any remaining module with a nonempty
+body outside the pool. An internal member can still supply a
+necessary theorem. The screen alone says nothing about removability.
+
+Matched R1 body counts in bytes, measured by the two replays,
+follow. The baseline excludes the extra generated codec. The
+returns are Low345, Low6 and Narrow. Each RP-1 pool is counted
+on what remains after the corresponding cut.
+
+| Comparison | Modules | v6 | v8 |
+| --- | ---: | ---: | ---: |
+| Baseline | 15507 | 44117284 | 43326649 |
+| H | 1180 | 3302749 | 3242478 |
+| L | 969 | 5345481 | 5292129 |
+| B | 1016 | 1760316 | 1733273 |
+| K | 261 | 1264951 | 1243623 |
+| C | 547 | 452316 | 445178 |
+| All five | 4694 | 14208689 | 13992544 |
+| Five with SatDirect | 3901 | 12026520 | 11860321 |
+| Five with returns | 3555 | 9701850 | 9566282 |
+| RP-1 after five | 1425 | 3785183 | 3712863 |
+| Internal after five | 1337 | 3517892 | 3450992 |
+| RP-1 after five with SatDirect | 1917 | 5441974 | 5332528 |
+| RP-1 after five with returns | 1922 | 5449615 | 5339999 |
+| T and U | 202 | 623542 | 614078 |
+| Warm | 671 | 1601589 | 1579151 |
+| Natural | 1210 | 2965607 | 2918700 |
+| Table | 695 | 1660601 | 1636940 |
+| Proofs | 672 | 1604492 | 1582009 |
+
+The warm row blocks ChainWarmFour as well as D and makes the T
+change. The natural row also blocks LocalFourNatural. The table
+row starts from the natural row and returns FinalLoads21 plus the
+ChainRim modules WarmLibrary, WarmMasks, Books, OffsetAction,
+Action, WarmSweep and Forecast. The proofs row instead returns
+LocalFourJoint and LocalFourRetained. Each starts after all five
+cuts, with none of the three provider imports returned.
+
+RetainJointDefs and LocalFourM1 both import LocalFourNatural.
+In the first, jointTable still uses Temperature.joint and
+sharedRaw.expand. The expression for zRow still uses accountRate,
+lanes, shelf, finalLane and HistU16B8N1.catalogue. In the second,
+retain_natural uses actualFour_total and retained_exact. Even
+if a new argument targets the sum of retainedAt directly, it
+still has to bridge the direct and terminal charges. FinalLoads21
+already stays live through other paths. The table row prices a
+particular set of existing imports for these obligations. A
+smaller interface might be possible. The proof and the kernel
+cost are open. A sum of the warm and natural rows would count
+the entire warm row twice.
+
+### Repricing the same plan with v8
+
+Use the RT-14b diagnostic R6 ratio 39841743/44299261, about
+0.89938. This is a global sensitivity assumption for packed
+bytes per R1 body byte. The denominator includes imports while
+the cuts exclude them, and the numerator requires the diagnostic
+root matcher in SizeCombined2752.md. The five cuts share 2035863
+body bytes above the sum of the five individual rows.
+
+Use the two sets of fractions and replacement costs from the
+earlier sensitivity calculation, adding the shared bytes at 50%
+and 75% respectively. In the middle case average the individual
+fractions, use 65% of the shared bytes and subtract 2550000 packed
+bytes. Multiply the gross removal by the ratio and round down
+before subtracting replacement costs. The estimated low, middle
+and high savings are 2378344, 4833115 and 7196336 bytes.
+
+The midpoint leaves 1454331 bytes against the 6287446-byte
+diagnostic gap before any new assembly cost. The additional
+warm row at full removal less an illustrative 600000 packed
+bytes contributes 820252 bytes, leaving 634079 bytes. T and U
+instead, with an illustrative 10000 packed bytes for local
+proofs, contribute 542287 bytes. Do not add the two. In
+particular these estimates are for the same source as RT-14b.
+No application to a later bundle is assumed.

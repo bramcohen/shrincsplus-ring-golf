@@ -13,11 +13,11 @@ PACKER = "9827e241a3f2d25f0b2534c849b8c5f6a145e379"
 DECLS = ("certificate_reduced", "images2752", "images2752_signature", "images2752_bytes")
 
 
-def blob(path):
-    return subprocess.check_output(["git", "show", PACKER+":"+path])
+def blob(path, pin):
+    return subprocess.check_output(["git", "show", pin+":"+path])
 
 
-def measure(base, pack):
+def measure(base, pack, pin):
     files = {}
     for path in sorted(base.rglob("*.lean")):
         module = ".".join(path.relative_to(base).with_suffix("").parts)
@@ -27,8 +27,8 @@ def measure(base, pack):
         if module not in (old.ROOT, "Base85Codec2752"):
             text = pack.r3.pack_hex_literals(text)[0]
         files[module] = text
-    files["Base85Codec2752"] = blob("src/Base85Codec2752.lean").decode()
-    assert sum(len(s.encode()) for s in files.values()) == 52291726
+    files["Base85Codec2752"] = blob("src/Base85Codec2752.lean", pin).decode()
+    r3_bytes = sum(len(s.encode()) for s in files.values())
     # R1 reads the sorted paths again after the codec is added.
     files = dict(sorted(files.items(), key=lambda p: Path(p[0].replace(".", "/")+".lean")))
     frozen = set(DECLS) | {"Alias29", "U2752", "images2752_certificate_of_inputs",
@@ -37,12 +37,15 @@ def measure(base, pack):
                            "Uniform2752Certificate2752"}
     untouched = {"Base85Codec2752"} | {m for m in files if m.startswith("ShrincsGolf")}
     mapping = pack.r1.collect_rename_map(files, frozen, untouched)
-    assert len(mapping) == 42335
     sizes = {}
     for m, s in files.items():
         names = {} if m == "Base85Codec2752" else mapping
         sizes[m] = pack.r1.minify_source(s, names, tighten_delims=True).encode()
-    assert sum(map(len, sizes.values())) == 45097338
+    totals = (r3_bytes, len(mapping), sum(map(len, sizes.values())))
+    if pin == PACKER:
+        assert totals == (52291726, 42335, 45097338)
+    else:
+        print("r3-symbols-r1", *totals)
     return {m: len(pack.rp.HEADER.sub(b"", s)) for m, s in sizes.items()}
 
 
@@ -185,15 +188,51 @@ def analyze(edges, raw, bodies):
         row(test, nodes)
         print("survive", len(nodes & bodies.keys()))
 
+    families = "Warm Radius Late Repair Rim Ordered Ordinary Outside".split()
+    reserve = ("LateWeighted LateDirect Late22 WarmProofTraceStream RimArithmetic "
+               "LateProduct JointFrontAll22 JointAllPrices22").split()
+    lexical = {m for m in full if bodies.get(m) and any(s in m for s in families)}
+    held = {m for m in full if any(s in m for s in reserve)}
+    held |= full - closure(old.ROOTS, {direct, name("ChainLateProofDpSharedRows")})
+    residual = lexical - held
+    row("lexical", lexical)
+    row("unreserved", residual)
+    for tag, extra in (("five", []), ("sat", [old.SAT]), ("returns", keep)):
+        starts = list(old.ROOTS) + extra
+        live = closure(starts, base)
+        pool = live & residual
+        edge = {m for p in live - pool if bodies.get(p) for m in edges[p] if m in pool}
+        row(tag+"-cut", full - live)
+        row(tag+"-pool", pool)
+        row(tag+"-internal", pool - edge)
+        if extra:
+            continue
+        for family in families:
+            row("in-"+family, {m for m in pool if next(s for s in families if s in m) == family})
+        blocked = base | {total, shift, name("ChainWarmFour")}
+        price_roots = starts + [price, cell]
+        def scenario(label, additions):
+            loss = live - closure(price_roots + [name(s) for s in additions], blocked)
+            row(label, loss)
+            row(label+"-in-pool", loss & pool)
 
-def main():
+        scenario("warm-deck-lag", [])
+        blocked.add(name("LocalFourNatural"))
+        scenario("natural", [])
+        scenario("joint-table", ["ChainRimWarmLibrary", "ChainRimWarmMasks", "ChainRimBooks",
+                                 "ChainRimOffsetAction", "ChainRimAction", "ChainRimWarmSweep",
+                                 "ChainRimForecast", "FinalLoads21"])
+        scenario("joint-proofs", ["LocalFourJoint", "LocalFourRetained"])
+
+
+def main(pin=PACKER):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         for name in ("tools/pack2752", "tools/decl_shake", "generators/MinSyntaxR1",
                      "generators/Base85PackR3", "generators/ReaderPack41"):
             path = root / (name+".py")
             path.parent.mkdir(exist_ok=True)
-            path.write_bytes(blob(name+".py"))
+            path.write_bytes(blob(name+".py", pin))
         sys.path.insert(0, str(root / "tools"))
         import pack2752
         subprocess.run([sys.executable, "-IB", str(root / "tools/decl_shake.py"),
@@ -201,7 +240,7 @@ def main():
                         str(root / "r4"), "--json", "--git-ref", SOURCE],
                        stdout=subprocess.DEVNULL, check=True)
         old.PIN = SOURCE
-        analyze(*old.inventory(), measure(root / "r4/src", pack2752))
+        analyze(*old.inventory(), measure(root / "r4/src", pack2752, pin))
 
 
 if __name__ == "__main__":

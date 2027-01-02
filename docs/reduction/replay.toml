@@ -3118,5 +3118,12 @@ sha256 = "15595e5744a0f03f16d68e414663bb82181a5da85f9393341e0a7d0c8fc3dadb"
 note = "SizeProviderOverlap2752.md"
 needs = ["git"]
 commits = ["23bac364036feb0ddd7edc2f722462835f25f7e6", "9827e241a3f2d25f0b2534c849b8c5f6a145e379"]
-line_count = 68
-sha256 = "ea02896d7094109eb429798ceceb9b15b8ccce1336bcfdc49418e1eb6f9ed0ab"
+line_count = 95
+sha256 = "f49fe1255f36c3a5e3424b5a99e0fa4e2357b2c318602f273a68238208e17518"
+
+[size_provider_v8_2752]
+note = "SizeProviderOverlap2752.md"
+needs = ["git"]
+commits = ["23bac364036feb0ddd7edc2f722462835f25f7e6", "99ac71164ce3a1eff964f6b0e448caccaaee939e"]
+line_count = 96
+sha256 = "c900bd7198f0938907f6969926b3d8818edccfa923d0cf61cc2a2c94fa8b219e"

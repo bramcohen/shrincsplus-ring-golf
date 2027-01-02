@@ -154,3 +154,71 @@ bytes smaller than the corresponding 47633289-byte RT-14 result.
 It is not a measurement of any later hotfix commit. These checks
 do not establish Lean elaboration, kernel acceptance or comparator
 success.
+
+## RT-14b control with packer v8
+
+Repeat the RT-14b command above with a clean packer checkout at
+`99ac71164ce3a1eff964f6b0e448caccaaee939e` and a new OUTPUT.
+Use the same source, checker, S2 mode, declarations and shortening
+flag. The packer supplies its own Base85Codec2752. Between v6
+and v8 both the codec and the rules for eligible literals change.
+The R1 spacing pass also changes. The measured difference between
+these runs includes the intervening v7 work.
+
+R4 again measured 13762 modules. R3 added the codec and reported
+2250 replacements. R1 renamed 42335 symbols. The R2 pack contained
+559 pack files. Scope coalescing changed 542 files, with a total
+reduction of 1278608 bytes. Adjacent open compaction reported
+5726 merges. Include the 867 bytes of venue metadata and root file
+when comparing the intermediate steps.
+
+| Measured stage including venue overhead from R2 onward | Bytes |
+| --- | ---: |
+| R4 | 52430094 |
+| R3 | 52318157 |
+| R1 | 44299261 |
+| R2 | 41615634 |
+| R5c | 40337026 |
+| Adjacent opens | 40308396 |
+| R5b | 40176636 |
+| R5b with separate escape diagnostic | 40176771 |
+| Diagnostic R6 with compatible matcher | 39841743 |
+| Diagnostic R6 plus escapes | 39841878 |
+
+### Root matcher
+
+The command with `--post-shorten-names` fails at the assertion
+`len(statements) == 1` in PostShortenNamesR6.py. Earlier R5b
+rewrites 65880 declarations, including the one at line 23 of
+ReaderPack41E556.lean. It starts with `lemma certificate_reduced`.
+R6 expects `theorem certificate_reduced`. The emitted directory
+at the failure is complete through R5b. Omitting the flag stops
+at that boundary.
+
+In a temporary copy of generators/PostShortenNamesR6.py replace
+the single regex prefix `^theorem certificate_reduced` with
+`^(?:theorem|lemma) certificate_reduced`. Keep the remaining
+pattern and all assertions. From the packer checkout, set MATCHER
+to that copy and run
+
+```sh
+python3 -IB "$MATCHER" "$PWD" "$OUTPUT/venue" "$OUTPUT/post"
+python3 -EB "$VENUE/verifier/check_submission.py" "$OUTPUT/post"
+```
+
+This diagnostic preserved the unique 807-byte statement through
+shortening, with SHA-256
+`38d7354c411f8f492fe043d3aa125ab0d5e2ebf7d541025fc7c75c001658aeb0`.
+It also preserved Solution.lean byte for byte and checked the
+334893-byte reduction against the renaming counts. This comparison
+is within the v8 run, since the v6 statement has different spacing
+and a different declaration keyword.
+
+The pinned checker counted 560 entries at both boundaries and
+reported the same two unclosed comments as v6. The R5b excess
+was 6622204 bytes. The diagnostic R6 excess was 6287311 bytes.
+Applying the escape procedure separately at each boundary added
+135 bytes in 36 strings across nine files, leaving just the size
+error. After both diagnostics the gap was 6287446 bytes. Relative
+to the escaped v6 run this saved 2445181 bytes. These figures do
+not show that the packed sources elaborate or pass the comparator.
