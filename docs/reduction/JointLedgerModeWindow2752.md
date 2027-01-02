@@ -171,7 +171,10 @@ the tail occurrence aggregation, that would supply the in-window
 ### Core fold invariant and filter partition
 
 The next approach is a structural invariant of `Core.core`, independent of
-the numerical success proof. For a list of core rows `out`, let `Good out`
+the numerical success proof. The existing theorem
+`Exact.coreSuccess` already expresses a successful output as a flattened
+`List.range C.k` of `exitRange` and `coreOut`; its failure case yields the
+empty default list. For a list of core rows `out`, let `Good out`
 mean that each `(a,z,t,row)` in `out` satisfies `a < C.k`, `z ≤ C.after`,
 and `t ≤ 1`.
 The outer `foldlM` starts at `[]`, which is good. Its current `a` belongs to
@@ -206,8 +209,9 @@ places every contributing core row in `Finset.range (bookAfter b + 1)`.
 The exact finite sum exchange and its Lean range proof are gaps. Together they would
 give the desired core equality at every in-window cell.
 
-Estimated Lean work for this bridge is one structural fold lemma in a
-small core-only module and two list-filter/additivity lemmas in the joint
+Estimated Lean work for this bridge is one row-bounds corollary of
+`Exact.coreSuccess` in the small existing `CoreEmit` module, and two
+list-filter/additivity lemmas in the joint
 fee module; no finite table is needed. The proof has not been transcribed
 or kernel checked. The exact Lean statements and the tail aggregation
 remain gaps, and this section does not establish `RawPaid`.
