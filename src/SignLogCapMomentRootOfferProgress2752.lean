@@ -1,5 +1,5 @@
 import SignLogHeapSearchDet2752
-import SignLogHeapLinksStep2752
+import SignLogLowerReturnSeek2752
 
 /-! Root bucket progress in the native lower search.
 See docs/reduction/SharedRootOfferProgress2752.md. -/
@@ -68,6 +68,13 @@ theorem RootPositionLE.trans {a b c : Heap} (first : RootPositionLE a b) (second
   · exact .inl (by unfold RootPositionLT at *; rwa [← second])
   · exact .inl (by unfold RootPositionLT at *; rwa [first])
   · exact .inr (first.trans second)
+
+theorem RootPositionLE.trans_lt {a b c : Heap} (first : RootPositionLE a b) (second : RootPositionLT b c) :
+    RootPositionLT a c := by
+  rcases first with progress | same
+  · exact progress.trans second
+  · unfold RootPositionLT at *
+    rwa [same]
 
 namespace Traverse
 
@@ -172,6 +179,76 @@ theorem orbit_root_position {l : Layer} {I : Inputs} {h : Hash} {Offer : Heap �
     rw [Function.iterate_succ_apply']
     exact before.trans (succ_root_position seen)
 
+private theorem rowNext_keeps_active {l : Layer} {H : Heap} {c : ℕ} {L : Ledger} :
+    (rowNext l H c L).H.active = H.active := by
+  unfold rowNext
+  split <;> rfl
+
+/-- The realized transition ending at a root hit strictly advances that root. -/
+theorem root_stop_strict {l : Layer} {I : Inputs} {h : Hash} {Offer : Heap → MachineState → Prop}
+    {Inv : Heap → Ledger → Prop} {c : Config} {s : MachineState} (r : Real l I Offer Inv c s)
+    (early : c.phase ≠ .stopped) (stop : (succ l I h c).phase = .stopped)
+    (atRoot : (succ l I h c).H.active = 1) : RootPositionLT c.H (succ l I h c).H := by
+  obtain ⟨H,phase,L⟩ := c
+  have bounds := count_four l
+  have pa : 2 ≤ H.pa 1 ∧ H.pa 1 < count l := by unfold Heap.pa; omega
+  cases phase with
+  | seek =>
+    cases found : seekCase l H <;> simp only [succ_seek,seekNext,found] at stop atRoot
+    · exact (full_ne found atRoot).elim
+    · cases stop
+    · cases stop
+    · cases stop
+  | tip => cases stop
+  | row =>
+    rw [succ_row] at atRoot ⊢
+    by_cases two : 2 ≤ H.active
+    · rw [if_pos two,rowNext_keeps_active] at atRoot
+      omega
+    · rw [if_neg two]
+      have one : H.active = 1 := by have := r.1.1.active.1; omega
+      exact rootNext_position one r.2.2.root.2 (r.1.1.real.room _ pa.1 pa.2)
+  | matched li ri =>
+    have two := r.1.deep
+    rw [succ_matched] at atRoot
+    unfold matchedNext at atRoot
+    split_ifs at atRoot <;> (change H.active = 1 at atRoot; omega)
+  | resume n =>
+    rw [succ_resume] at atRoot ⊢
+    by_cases four : 4 ≤ H.active
+    · rw [if_pos four,rowNext_keeps_active] at atRoot
+      change H.active / 2 = 1 at atRoot
+      omega
+    · rw [if_neg four]
+      have two := (r.2.2.resume n rfl).1
+      have one : H.popped.active = 1 := by unfold Heap.popped; omega
+      exact rootNext_position one r.2.2.root.2 (r.1.real.room _ pa.1 pa.2)
+  | stopped => exact (early rfl).elim
+
+/-- A complete native seek ending at an offer strictly advances its starting root. -/
+theorem SeekStop.root_progress {l : Layer} {I : Inputs} {h : Hash} {H : Heap} {L : Ledger}
+    {s : MachineState} {n : ℕ} (start : AtSeek l I H s) (shape : Shape l H none)
+    (stop : SeekStop l I h (fun _ _ => True) ⟨H,.seek,L⟩ n)
+    (offer : ((succ l I h)^[n] ⟨H,.seek,L⟩).H.active = 1) :
+    RootPositionLT H ((succ l I h)^[n] ⟨H,.seek,L⟩).H := by
+  cases n with
+  | zero => have done := stop.done; cases done
+  | succ n =>
+    let c : Config := ⟨H,.seek,L⟩
+    let P := detPhases (I := I) (h := h) (Offer := RootHit l I) (books_true l) (fun _ _ x => x)
+    have init : P.Real c s := ⟨⟨start,trivial,shape⟩,fun no => by cases no⟩
+    have seen (j : ℕ) (hj : j ≤ n+1) : ∃ v, P.Real ((succ l I h)^[j] c) v :=
+      (P.reach (fun _ => True) (fun _ _ _ _ _ => trivial) init trivial stop.early j hj).2
+    have before : RootPositionLE H ((succ l I h)^[n] c).H := by
+      apply orbit_root_position (c := c) (n := n) (Offer := RootHit l I) (Inv := fun _ _ => True)
+      intro k hk
+      obtain ⟨v,reached⟩ := seen k (by omega)
+      exact ⟨v,reached.1⟩
+    obtain ⟨v,last⟩ := seen n (by omega)
+    have atEnd := stop.done
+    rw [Function.iterate_succ_apply'] at atEnd offer ⊢
+    exact before.trans_lt (root_stop_strict last.1 (stop.early n (by omega)) atEnd offer)
+
 end Traverse
 
 /-- The ordered root pair determines both components of its search position. -/
@@ -222,6 +299,8 @@ theorem root_offer_ranks_ne {l : Layer} {a b : Heap} {li ri li' ri' : ℕ}
 #print axioms Traverse.rootNext_position
 #print axioms Traverse.succ_root_position
 #print axioms Traverse.orbit_root_position
+#print axioms Traverse.root_stop_strict
+#print axioms Traverse.SeekStop.root_progress
 #print axioms RootHit.ordered_ranks
 #print axioms root_offer_ranks_ne
 
