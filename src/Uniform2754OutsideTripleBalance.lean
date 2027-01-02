@@ -1,5 +1,5 @@
 import Uniform2754OutsideTripleResidualSplit
-import Uniform2754FinalBalance21
+import Uniform2754FinalOutside21
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
 open Contacts Batch Finset
 noncomputable section

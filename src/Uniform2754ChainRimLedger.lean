@@ -1,5 +1,5 @@
 import Uniform2754ChainRimLoss
-import Uniform2754FinalBalance21
+import Uniform2754FinalOutside21
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim
 open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex Paired
