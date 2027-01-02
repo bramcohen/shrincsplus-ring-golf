@@ -1,13 +1,15 @@
 import ReaderInstalledDeep2752
 import Uniform2754TransportBottomFields
 import Uniform2752CoupledDisj
+import Uniform2752ReaderUniformLaw
 
 /-! The full decoder also identifies both deep operands. ReaderInstalledProducer2752 §6. -/
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open ShrincsGolf OracleComp
 open Uniform2754.Menu.Transport.QueueSite
 open Uniform2754.Menu.Transport.QueueSite.Layout
-open Uniform2754.Compiler.Tape.ReaderService.Account (deepOperand)
+open Uniform2754.Compiler.Tape.ReaderService.Account (deepOperand UniformOn)
+open _root_.Alias29.Contest (extend)
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
@@ -77,6 +79,62 @@ theorem label_update_at_packet (S : Loc → BitVec 256) (h : Hash) (l : Loc) (wo
   change deepOperand l (Function.update h q word q).toFin = deepOperand l word.toFin
   rw [Function.update_self]
 
+/-- Replacing the corresponding finite table entry realizes the same raw reply update. -/
+theorem label_update_in_table {D : Finset Query} (S : Loc → BitVec 256) (table : D → BitVec 256)
+    (l : Loc) (word : BitVec 256) (seed : form l ≠ .seed) (out : form l ≠ .out)
+    (inside : packet (U S (extend D ∅ table)) l ∈ D) :
+    let q := packet (U S (extend D ∅ table)) l
+    let moved := extend D ∅ (Function.update table ⟨q, inside⟩ word)
+    packet (U S moved) l = q ∧ U S moved l = deepOperand l word.toFin := by
+  intro q moved
+  let h := extend D ∅ table
+  have move : moved = Function.update h q word := by
+    funext r
+    by_cases same : r = q
+    · subst r
+      change extend D ∅ (Function.update table ⟨q, inside⟩ word) q = Function.update h q word q
+      simp [extend, inside]
+    · change extend D ∅ (Function.update table ⟨q, inside⟩ word) r = Function.update h q word r
+      rw [Function.update_of_ne same]
+      by_cases mem : r ∈ D
+      · have diff : (⟨r, mem⟩ : D) ≠ ⟨q, inside⟩ := fun eq => same (congrArg Subtype.val eq)
+        simp [extend, h, mem, Function.update_of_ne diff]
+      · simp [extend, h, mem]
+  rw [move]
+  exact label_update_at_packet S h l word seed out
+
+/-- Within a class closed under refilling the selected packet, its full word is uniform. -/
+theorem word_law_of_packet_refills {D : Finset Query} (S : Loc → BitVec 256)
+    (cover : ∀ c : DCell, deepQuery c ∈ D) (l : Loc) (seed : form l ≠ .seed) (out : form l ≠ .out)
+    (s : Finset (D → BitVec 256)) :
+    let site := fun t : D → BitVec 256 =>
+      (⟨packet (U S (extend D ∅ t)) l, cover (l, operands (U S (extend D ∅ t)) l)⟩ : D)
+    (∀ t ∈ s, ∀ word, Function.update t (site t) word ∈ s) →
+    UniformOn s (fun t => (t (site t)).toFin) := by
+  intro site closed
+  let obs := fun t : D → BitVec 256 => (t (site t)).toFin
+  let refill := fun (_ y : Uniform2754.Menu.Answer) (t : D → BitVec 256) =>
+    Function.update t (site t) (BitVec.ofFin y)
+  have site_eq (x y : Uniform2754.Menu.Answer) (t : D → BitVec 256) :
+      site (refill x y t) = site t := by
+    apply Subtype.ext
+    exact (label_update_in_table S t l (BitVec.ofFin y) seed out (site t).property).1
+  change UniformOn s obs
+  apply Uniform2754.Compiler.Tape.ReaderService.Account.UniformOn.of_moves s obs refill
+  · intro x y t mem _
+    refine ⟨closed t mem _, ?_⟩
+    change (refill x y t (site (refill x y t))).toFin = y
+    rw [site_eq]
+    simp [refill]
+  · intro x y t _ eq
+    change Function.update (refill x y t) (site (refill x y t)) (BitVec.ofFin x) = t
+    rw [site_eq]
+    have old : BitVec.ofFin x = t (site t) := by rw [← eq] <;> rfl
+    funext q
+    by_cases atSite : q = site t
+    · rw [atSite, Function.update_self, old]
+    · simp [refill, Function.update_of_ne atSite]
+
 theorem decode (Δ : Deep CappedWriter.size Empty) (c : DCell)
     (ok : kind Δ c.1 ≠ .out) : deepAt Δ (deepQuery c) = some c := by
   unfold deepAt
@@ -120,6 +178,8 @@ theorem seed_gen (sk : SecretKey) (l : Loc) (seed : form l = .seed) :
 #print axioms encode_eq
 #print axioms deepQuery_inj
 #print axioms label_update_at_packet
+#print axioms label_update_in_table
+#print axioms word_law_of_packet_refills
 #print axioms decode
 #print axioms seed_indices
 #print axioms seed_gen
