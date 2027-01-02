@@ -10,7 +10,8 @@ import ReaderMeasureSnapshotPosterior2752
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 Finset
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
+open _root_.Alias29.U2752.SignerLog renaming sub → signSub
 open Alias29.U2752.Signer.Scan
 open Alias29.U2752.MaskClasses (row2752)
 open Alias29.U2752.PacketClassifier (classifyQuery classify_merge classify_repeat)
@@ -18,7 +19,8 @@ open Stores.OwnerOffer.Callback (Back)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (result)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry focusedEntry_spec focusedEntry_localSeek)
-open Alias29.U2754.Images (Bank RawTable request untouched)
+open Alias29.U2754.Images (RawTable request untouched)
+open _root_.Alias29.U2754.Images.Bank renaming book → bankBook
 open Alias29.Images.Tree (seed128)
 open Alias29.Contest (extend)
 open Uniform2752.Digest (Place)
@@ -38,13 +40,14 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low DC
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (class_cell isQuarter packed ring_inj treeKind)
 open Uniform2754.Calls.Wire (Ring widen)
 open Uniform2752.GiveUp.LogRows.Orders.OwnerModel (Atom)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (Count)
+
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Loc)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
-  (Ordered vectorAt physicalZeros)
+  (vectorAt physicalZeros)
+open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered renaming focused → focusedEntryAt
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered
   (publicAt canonical atOne)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial size)
@@ -62,14 +65,14 @@ set_option maxHeartbeats 2900000
 def focusedOwnerHash {D : Finset Query} (p : Place) (y : Tables D) : Hash :=
   Owner.extend p (focus E p (fun j => y ((layoutDeep D).leaf.block p j)))
 
-theorem focused_public_eq_of_fitted_of_direct (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem focused_public_eq_of_fitted_of_direct (a : Adversary signSub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
     (fit : src.Fits (domain a Q) trial) (ref : ∀ q, DirectGate.Direct q → src.hash q = u.reference (bank a Q) q)
     (fixed : DirectGate.Fixed src.menu) {p : Place} {q : Query}
     (pub : publicAt p q) :
     focusedOwnerHash p (shift a Q seed u.posteriorOrdinary) q = trial.h q := by
-  let d : ↥(domain a Q) := ⟨q,bank a Q (Bank.included pub.1.1)⟩
+  let d : ↥(domain a Q) := ⟨q,bank a Q (_root_.Alias29.U2754.Images.Bank.included pub.1.1)⟩
   let j : (layoutDeep (domain a Q)).leaf.J p := ⟨d,pub.2⟩
   have coord : ((layoutDeep (domain a Q)).leaf.block p j).val = q := rfl
   have off : ¬ ∃ r, isQuarter r ∧ ringQuery r = q := by
@@ -93,7 +96,7 @@ theorem focused_public_eq_of_fitted_of_direct (a : Adversary SignerLog.sub.sizes
       exact (DirectGate.read attached keep (bank a Q)
         (show DirectGate.Fixed (r.menu src.menu src.hash) from fixed) pub.1).symm
 
-theorem focused_public_eq_of_fitted (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem focused_public_eq_of_fitted (a : Adversary signSub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
     (fit : src.Fits (domain a Q) trial) (ref : src.hash = u.reference (bank a Q))
@@ -103,9 +106,9 @@ theorem focused_public_eq_of_fitted (a : Adversary SignerLog.sub.sizes) (Q : ℕ
   focused_public_eq_of_fitted_of_direct a Q u seed src fit (fun q _ => congrFun ref q) fixed pub
 
 private theorem reference_on_deep {D : Finset Query} {coin : Draw}
-    (u : Snapshot D coin) (hb : Bank.book ⊆ D) (d : DCell) :
-    u.reference hb (deepQuery d) = u.posteriorOrdinary ⟨deepQuery d,hb (Bank.included rfl)⟩ := by
-  let q : ↥D := ⟨deepQuery d,hb (Bank.included rfl)⟩
+    (u : Snapshot D coin) (hb : bankBook ⊆ D) (d : DCell) :
+    u.reference hb (deepQuery d) = u.posteriorOrdinary ⟨deepQuery d,hb (_root_.Alias29.U2754.Images.Bank.included rfl)⟩ := by
+  let q : ↥D := ⟨deepQuery d,hb (_root_.Alias29.U2754.Images.Bank.included rfl)⟩
   have low : (deepQuery d).2.toNat % 256 = 231 := by
     simp only [deepQuery,BitVec.toNat_ofNat]
     change (cellVal d % 2^512) % 256 = 231
@@ -122,7 +125,7 @@ private theorem reference_on_deep {D : Finset Query} {coin : Draw}
   exact untouched (seed128 0) D (Snapshot.cover hb 0) u.raw u.posteriorOrdinary q off
 
 theorem shiftedZeros_eq_ordinary {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
-    (hb : Bank.book ⊆ D) (seed : SeedWords) {S : Loc → BitVec 256}
+    (hb : bankBook ⊆ D) (seed : SeedWords) {S : Loc → BitVec 256}
     (sameSeed : ∀ l, form l = .seed → seed l = S l) (p : Place) :
     deepZeros D seed u.posteriorOrdinary p = ordinaryZeros S (u.reference hb) p := by
   let h := extend D ∅ (mask u.posteriorOrdinary)
@@ -130,7 +133,7 @@ theorem shiftedZeros_eq_ordinary {D : Finset Query} {coin : Draw} (u : Snapshot 
     refine (seed_congr seed S h sameSeed).trans (labels_eq S h _ ?_)
     intro l _ _
     let d : DCell := (l, operands (U S h) l)
-    have mem : deepQuery d ∈ D := hb (Bank.included rfl)
+    have mem : deepQuery d ∈ D := hb (_root_.Alias29.U2754.Images.Bank.included rfl)
     change h (deepQuery d) = u.reference hb (deepQuery d)
     rw [show h (deepQuery d) = mask u.posteriorOrdinary ⟨deepQuery d,mem⟩ from
       by simp only [h,extend,dif_pos mem], mask_deep_query]
@@ -146,14 +149,14 @@ private theorem focusedOwnerHash_on_cell {D : Finset Query} (y : Tables D) (p : 
   unfold focusedOwnerHash
   rw [← coord,Owner.on_row,focus,coord,if_pos kept] <;> rfl
 
-private theorem shiftedOwner_middle (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+private theorem shiftedOwner_middle (a : Adversary signSub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     (p : Place) (r : Ring) (pos : r.p = widen (packed p))
     (low : r.row = 0 ∨ r.degree.val < 7) {S : Loc → BitVec 256} :
     focusedOwnerHash p (shift a Q seed u.posteriorOrdinary) (ringQuery r) =
-      Ordered.focused p (ordinaryZeros S (u.reference (bank a Q)) p)
+      focusedEntryAt p (ordinaryZeros S (u.reference (bank a Q)) p)
         (u.reference (bank a Q)) (ringQuery r) := by
-  let d : ↥(domain a Q) := ⟨ringQuery r,bank a Q (Bank.included rfl)⟩
+  let d : ↥(domain a Q) := ⟨ringQuery r,bank a Q (_root_.Alias29.U2754.Images.Bank.included rfl)⟩
   have row : row2752 (ringQuery r) = some (.leaf p) := by
     obtain ⟨P,j,i,e,n,x,y⟩ := r
     change P = widen (packed p) at pos
@@ -173,17 +176,17 @@ private theorem shiftedOwner_middle (a : Adversary SignerLog.sub.sizes) (Q : ℕ
     _ = u.posteriorOrdinary d :=
       phiShift_off_quarter _ (quarter_book (bank a Q)) _ _ d off
     _ = u.reference (bank a Q) (ringQuery r) := (u.reference_on_row (bank a Q) d row).symm
-    _ = Ordered.focused p (ordinaryZeros S (u.reference (bank a Q)) p)
+    _ = focusedEntryAt p (ordinaryZeros S (u.reference (bank a Q)) p)
         (u.reference (bank a Q)) (ringQuery r) :=
-      (Ordered.focusedSame _ _ (.inr ⟨r,pos,low,rfl⟩)).symm
+      (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focusedSame _ _ (.inr ⟨r,pos,low,rfl⟩)).symm
 
-private theorem shiftedOwner_quarter (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+private theorem shiftedOwner_quarter (a : Adversary signSub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {S : Loc → BitVec 256} (sameSeed : ∀ l, form l = .seed → seed l = S l)
     (p : Place) (j : Nonces p) :
     focusedOwnerHash p (shift a Q seed u.posteriorOrdinary)
         (ringQuery (packets p (canonical p) j)) =
-      Ordered.focused p (ordinaryZeros S (u.reference (bank a Q)) p)
+      focusedEntryAt p (ordinaryZeros S (u.reference (bank a Q)) p)
         (u.reference (bank a Q)) (ringQuery (packets p (canonical p) j)) := by
   let book := quarter_book (bank a Q)
   let d := tupleCells book p (canonical p) j
@@ -198,22 +201,22 @@ private theorem shiftedOwner_quarter (a : Adversary SignerLog.sub.sizes) (Q : �
     _ = u.posteriorOrdinary e := phiShift_at_zero _ book seed _ p j
     _ = u.reference (bank a Q) (ringQuery (packets p z j)) :=
       (u.reference_on_row (bank a Q) e moved).symm
-    _ = Ordered.focused p (ordinaryZeros S (u.reference (bank a Q)) p)
+    _ = focusedEntryAt p (ordinaryZeros S (u.reference (bank a Q)) p)
         (u.reference (bank a Q)) (ringQuery (packets p (canonical p) j)) := by
       rw [show z = ordinaryZeros S (u.reference (bank a Q)) p from
-        shiftedZeros_eq_ordinary u (bank a Q) seed sameSeed p,Ordered.focusedQuarter]
+        shiftedZeros_eq_ordinary u (bank a Q) seed sameSeed p,_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focusedQuarter]
 
-theorem shiftedOwner_dependency (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem shiftedOwner_dependency (a : Adversary signSub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {S : Loc → BitVec 256} (sameSeed : ∀ l, form l = .seed → seed l = S l)
-    (p : Place) (o : Count.Owner p) (t : Fin 6) (i : Count.Rank p t) (k : Option (Fin 7)) :
+    (p : Place) (o : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Owner p) (t : Fin 6) (i : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Rank p t) (k : Option (Fin 7)) :
     let h := u.reference (bank a Q)
     let z := ordinaryZeros S h p
-    let r := Ordered.dependency (vectorAt p z h) o t i k
+    let r := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.dependency (vectorAt p z h) o t i k
     focusedOwnerHash p (shift a Q seed u.posteriorOrdinary) (ringQuery r) =
-      Ordered.focused p z h (ringQuery r) := by
+      focusedEntryAt p z h (ringQuery r) := by
   intro h z r
-  dsimp only [r,Ordered.dependency]
+  dsimp only [r,_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.dependency]
   by_cases lt : t.val < 2
   · rw [dif_pos lt]
     cases k with
@@ -230,7 +233,7 @@ theorem shiftedOwner_dependency (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
       change 6-d.val < 7
       omega
 
-theorem ownerExitOne_of_fitted_offer (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem ownerExitOne_of_fitted_offer (a : Adversary signSub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
@@ -262,7 +265,7 @@ theorem ownerExitOne_of_fitted_offer (a : Adversary SignerLog.sub.sizes) (Q : �
   exact ⟨n,atOne path.1 (backPC back) back.2⟩
 
 /-- Replay the exact normalized endpoint using only public and observed-rank replies. -/
-theorem ownerExitOne_of_observed_offer_of_direct (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem ownerExitOne_of_observed_offer_of_direct (a : Adversary signSub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
@@ -277,33 +280,33 @@ theorem ownerExitOne_of_observed_offer_of_direct (a : Adversary SignerLog.sub.si
     let z := physicalZeros x.sk x.h x.p
     let g := focusedOwnerHash x.p y
     LocalSeek x.p (result x .ht0).2.2 b →
-    (∀ r, Ordered.observed x.p z x.h b True = some r →
+    (∀ r, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed x.p z x.h b True = some r →
       ∀ o t i k, r.present o t i →
-        Ordered.focused x.p z x.h (ringQuery (Ordered.dependency (vectorAt x.p z x.h) o t i k)) =
-          g (ringQuery (Ordered.dependency (vectorAt x.p z x.h) o t i k))) →
+        focusedEntryAt x.p z x.h (ringQuery (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.dependency (vectorAt x.p z x.h) o t i k)) =
+          g (ringQuery (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.dependency (vectorAt x.p z x.h) o t i k))) →
     C.ownerExitOne x.p c (fun j => y ((layoutDeep (domain a Q)).leaf.block x.p j)) := by
   intro y C c b z g start ranks
   obtain ⟨_,_,_,_,_,_,_,high,_,_⟩ := focusedEntry_spec I x.p c
   obtain ⟨r,seen⟩ :=
     deterministic_normalized_observation I x v t b offer start high True trivial
-  have checked : Ordered.checked x.p (Ordered.focused x.p z x.h) b True
-      (Ordered.allowed (vectorAt x.p z x.h)) = some r := seen
-  have replay : Ordered.checked x.p g b True (fun _ _ => True) = some r := by
-    refine Ordered.checkedReplay checked trivial ?_
+  have checked : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.checked x.p (focusedEntryAt x.p z x.h) b True
+      (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.allowed (vectorAt x.p z x.h)) = some r := seen
+  have replay : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.checked x.p g b True (fun _ _ => True) = some r := by
+    refine _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.checkedReplay checked trivial ?_
     intro q valid
     refine ⟨?_,trivial⟩
     rcases valid with pub | ⟨o,t,i,k,mem,rfl⟩
     · calc
-        Ordered.focused x.p z x.h q = x.h q := Ordered.focusedSame z x.h (.inl pub)
+        focusedEntryAt x.p z x.h q = x.h q := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focusedSame z x.h (.inl pub)
         _ = g q := by
           rw [sameHash]
           exact (focused_public_eq_of_fitted_of_direct a Q u seed src fit ref fixed pub).symm
     · exact ranks r seen o t i k mem
-  obtain ⟨n,atN,_⟩ := Ordered.checkedSome replay
+  obtain ⟨n,atN,_⟩ := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.checkedSome replay
   change Owner.first Owner.zeroExit g b
   exact ⟨n,atN.1⟩
 
-theorem ownerExitOne_of_fitted_observed_offer (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem ownerExitOne_of_fitted_observed_offer (a : Adversary signSub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
@@ -318,10 +321,10 @@ theorem ownerExitOne_of_fitted_observed_offer (a : Adversary SignerLog.sub.sizes
     let z := physicalZeros x.sk x.h x.p
     let g := focusedOwnerHash x.p y
     LocalSeek x.p (result x .ht0).2.2 b →
-    (∀ r, Ordered.observed x.p z x.h b True = some r →
+    (∀ r, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed x.p z x.h b True = some r →
       ∀ o t i k, r.present o t i →
-        Ordered.focused x.p z x.h (ringQuery (Ordered.dependency (vectorAt x.p z x.h) o t i k)) =
-          g (ringQuery (Ordered.dependency (vectorAt x.p z x.h) o t i k))) →
+        focusedEntryAt x.p z x.h (ringQuery (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.dependency (vectorAt x.p z x.h) o t i k)) =
+          g (ringQuery (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.dependency (vectorAt x.p z x.h) o t i k))) →
     C.ownerExitOne x.p c (fun j => y ((layoutDeep (domain a Q)).leaf.block x.p j)) :=
   ownerExitOne_of_observed_offer_of_direct a Q I u seed src fit
     (fun q _ => congrFun ref q) fixed offer sameHash
@@ -340,8 +343,8 @@ private theorem owner_rank_reads_eq {h g : Hash} (S : Loc → BitVec 256) (p : P
     (deep : ∀ d : DCell, h (deepQuery d) = g (deepQuery d))
     (ring : ∀ r : Ring, h (ringQuery r) = g (ringQuery r)) :
     vectorAt p (ordinaryZeros S h p) h = vectorAt p (ordinaryZeros S g p) g ∧
-      ∀ r : Ring, Ordered.focused p (ordinaryZeros S h p) h (ringQuery r) =
-        Ordered.focused p (ordinaryZeros S g p) g (ringQuery r) := by
+      ∀ r : Ring, focusedEntryAt p (ordinaryZeros S h p) h (ringQuery r) =
+        focusedEntryAt p (ordinaryZeros S g p) g (ringQuery r) := by
   have zeros := ordinaryZeros_eq_of_deep_reads S p deep
   constructor
   · rw [zeros]
@@ -349,32 +352,32 @@ private theorem owner_rank_reads_eq {h g : Hash} (S : Loc → BitVec 256) (p : P
     simp only [ring]
   · intro r
     rw [zeros]
-    unfold Ordered.focused
+    unfold focusedEntryAt
     split
     · exact ring _
     · split
       · exact ring r
       · rfl
 
-theorem reference_shiftedOwner_vector (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem reference_shiftedOwner_vector (a : Adversary signSub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords) (p : Place) :
     let h := u.reference (bank a Q)
     let g := focusedOwnerHash p (shift a Q seed u.posteriorOrdinary)
     vectorAt p (canonical p) g = vectorAt p (ordinaryZeros seed h p) h := by
   intro h g
   let z := ordinaryZeros seed h p
-  let f := Ordered.focused p z h
-  have same : Count.LeafStable p (fun r => g (ringQuery r)) (fun r => f (ringQuery r)) :=
+  let f := focusedEntryAt p z h
+  have same : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.LeafStable p (fun r => g (ringQuery r)) (fun r => f (ringQuery r)) :=
     fun r pos low => shiftedOwner_middle (S := seed) a Q u seed p r pos low
   have tuple : (fun i => g (ringQuery (packets p (canonical p) i))) =
       (fun i => f (ringQuery (packets p (canonical p) i))) :=
     funext (shiftedOwner_quarter (S := seed) a Q u seed (fun _ _ => rfl) p)
-  refine Eq.trans (b := vectorAt p (canonical p) f) ?_ (Ordered.focusedVector z h)
-  rw [vectorAt,vectorAt,Count.leafLabels same,tuple]
+  refine Eq.trans (b := vectorAt p (canonical p) f) ?_ (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focusedVector z h)
+  rw [vectorAt,vectorAt,_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.leafLabels same,tuple]
 
 #print axioms reference_shiftedOwner_vector
 
-theorem placed_shiftedOwner_vector (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem placed_shiftedOwner_vector (a : Adversary signSub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords) (p : Place) :
     let h := u.placed (bank a Q)
     let g := focusedOwnerHash p (shift a Q seed u.posteriorOrdinary)
@@ -397,7 +400,7 @@ theorem placed_shiftedOwner_vector (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 #print axioms placed_shiftedOwner_vector
 
 theorem undo_placed_owner_requests {D : Finset Query}
-    (I : Input legacy2752.sizes .sign) (raw : RawTable) (H : Hash) (hb : Bank.book ⊆ D)
+    (I : Input legacy2752.sizes .sign) (raw : RawTable) (H : Hash) (hb : bankBook ⊆ D)
     (owner : SignedRow.PointOwner) :
     let g := (Uniform2752.Reader.PM.UpperWalk.undo raw H D).placed hb
     let Y := SignedRow.PointOwner.offers I owner raw g
@@ -405,7 +408,7 @@ theorem undo_placed_owner_requests {D : Finset Query}
     Y.table g = Z.table H ∧ Y.requests g = Z.requests H ∧ Y.quarter g = Z.quarter H := by
   intro g Y Z
   have read (q : Query) (one : q.1 = 0) (low : q.2.toNat % 256 ≠ 1) : g q = H q := by
-    refine undo_placed_read_off_coefficients raw H hb ⟨q,hb (Bank.included one)⟩ ?_
+    refine undo_placed_read_off_coefficients raw H hb ⟨q,hb (_root_.Alias29.U2754.Images.Bank.included one)⟩ ?_
     intro a eq
     have tag := request_low (seed128 0) a
     rw [eq] at tag
@@ -436,11 +439,11 @@ theorem undo_placed_owner_requests {D : Finset Query}
     funext p
     exact (owner_rank_reads_eq Z.seed p deep ring).1
   have focus (p : Place) :
-      Ordered.focused p (ordinaryZeros Z.seed g p) g =
-        Ordered.focused p (ordinaryZeros Z.seed H p) H := by
+      focusedEntryAt p (ordinaryZeros Z.seed g p) g =
+        focusedEntryAt p (ordinaryZeros Z.seed H p) H := by
     funext q
     rw [zeros p]
-    unfold Ordered.focused
+    unfold focusedEntryAt
     split
     · exact ring _
     · split
@@ -451,7 +454,7 @@ theorem undo_placed_owner_requests {D : Finset Query}
       · rfl
   have tables : Z.table g = Z.table H := by
     funext p
-    unfold SignedRow.PointOwner.table Ordered.observed
+    unfold SignedRow.PointOwner.table _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed
     have vector : vectorAt p (ordinaryZeros Z.seed g p) g =
         vectorAt p (ordinaryZeros Z.seed H p) H := congrFun vectors p
     rw [focus p,vector]
@@ -463,7 +466,7 @@ theorem undo_placed_owner_requests {D : Finset Query}
   simp only [SignedRow.PointOwner.quarter,requests,tables,zeros]
 
 theorem undo_placed_installed_menu_eq {D : Finset Query}
-    (I : Input legacy2752.sizes .sign) (raw : RawTable) (H : Hash) (hb : Bank.book ⊆ D)
+    (I : Input legacy2752.sizes .sign) (raw : RawTable) (H : Hash) (hb : bankBook ⊆ D)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
     let g := (Uniform2752.Reader.PM.UpperWalk.undo raw H D).placed hb
     SignedRow.AllRow.menu I hb raw owner baseMenu g =
@@ -483,7 +486,7 @@ theorem undo_placed_installed_menu_eq {D : Finset Query}
       · rw [(classify_repeat _).1]; trivial
       · rw [(classify_repeat _).2]; trivial
     have cell := class_cell (q := q) (.inr tree)
-    refine undo_placed_read_off_coefficients raw H hb ⟨q,hb (Bank.included cell.1)⟩ ?_
+    refine undo_placed_read_off_coefficients raw H hb ⟨q,hb (_root_.Alias29.U2754.Images.Bank.included cell.1)⟩ ?_
     intro b equal
     have coefficient := request_low (seed128 0) b
     rw [equal] at coefficient
@@ -496,7 +499,7 @@ theorem undo_placed_installed_menu_eq {D : Finset Query}
   simp only [cache,quarters,topScan,roots,packet]
 
 theorem posteriorPlacedSourceWith_undo_eq
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (a : Adversary signSub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     (raw : RawTable) (H : Hash) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
     let u := Uniform2752.Reader.PM.UpperWalk.undo raw H (domain a Q)
@@ -522,7 +525,7 @@ theorem posteriorPlacedSourceWith_undo_eq
   rw [menus,(undo_placed_normalized_top raw H (bank a Q)).1] <;> rfl
 
 theorem posteriorPlacedSourceWith_undo_eq_installed
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (a : Adversary signSub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     (raw : RawTable) (H : Hash) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
     (coefficients : TopReplay.CoeffAt 0 raw H) (outside : ∀ q ∉ domain a Q, H q = 0) :
@@ -538,7 +541,7 @@ theorem posteriorPlacedSourceWith_undo_eq_installed
   rw [posteriorPlacedSourceWith_undo_eq,
     undo_placed_eq_installed raw H (bank a Q) coefficients outside]
 
-theorem ownerExitOne_of_active_observation_of_reads (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem ownerExitOne_of_active_observation_of_reads (a : Adversary signSub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
@@ -562,14 +565,14 @@ theorem ownerExitOne_of_active_observation_of_reads (a : Adversary SignerLog.sub
     exact focusedEntry_localSeek I x.p c
   obtain ⟨_,_,_,_,_,_,_,high,_,_⟩ := focusedEntry_spec I x.p c
   obtain ⟨s,input,U,e,start,sourceHigh,ordinary,seen⟩ := active
-  obtain ⟨original,real,paid⟩ := Count.snapshotOfReturned offer
+  obtain ⟨original,real,paid⟩ := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.snapshotOfReturned offer
   have fitted := fit
   obtain ⟨_,_,_,_,_,_,_,f,att,_,keep⟩ := fitted
   rw [← sameKey] at att
   rw [← sameHash] at keep
   have seen' : ∀ o t i, e.present o t i →
       ExaminedRank (f.menu src.menu src.hash) src.seed src.hash x.p o t i := seen
-  have physical := Ordered.activeObserved att keep (bank a Q)
+  have physical := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.activeObserved att keep (bank a Q)
     (show DirectGate.Fixed (f.menu src.menu src.hash) from fixed) ordinary True.intro seen'
   have sourcePresent := (mixedAlignment paid real start sourceHigh physical).1
   refine ownerExitOne_of_observed_offer_of_direct a Q I u seed src fit ref fixed offer sameHash seek ?_
@@ -578,15 +581,15 @@ theorem ownerExitOne_of_active_observation_of_reads (a : Adversary SignerLog.sub
   have listed : e.present o t i := by
     rw [← sourcePresent,measuredPresent]
     exact present
-  have dependency := Ordered.dependencyEq (a := e)
+  have dependency := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.dependencyEq (a := e)
     (fun o t d i mem => examinedVector att keep (bank a Q) (seen' o t i mem) d) listed k
   rw [dependency]
-  refine (Ordered.focusedRank att keep (bank a Q) (seen' o t i listed) k).trans ?_
+  refine (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focusedRank att keep (bank a Q) (seen' o t i listed) k).trans ?_
   obtain ⟨vectors,focused⟩ := owner_rank_reads_eq src.seed x.p deep ring
   rw [vectors,focused]
   exact (shiftedOwner_dependency a Q u seed sameSeed x.p o t i k).symm
 
-theorem ownerExitOne_of_active_observation (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem ownerExitOne_of_active_observation (a : Adversary signSub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
@@ -605,7 +608,7 @@ theorem ownerExitOne_of_active_observation (a : Adversary SignerLog.sub.sizes) (
     (fun q _ => congrFun ref q) (fun d => congrFun ref (deepQuery d))
     (fun r => congrFun ref (ringQuery r)) fixed sameSeed offer sameKey sameHash active
 
-theorem reached_mem_shiftedKeep_of_reads (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem reached_mem_shiftedKeep_of_reads (a : Adversary signSub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
@@ -644,7 +647,7 @@ theorem reached_mem_shiftedKeep_of_reads (a : Adversary SignerLog.sub.sizes) (Q 
   exact (mem_keep_decisions_iff (bank a Q) C y (trial.place m z)).2
     ⟨clear,by simpa only [atQ.place] using owner⟩
 
-theorem reached_mem_shiftedKeep (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem reached_mem_shiftedKeep (a : Adversary signSub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
@@ -669,7 +672,7 @@ theorem reached_mem_shiftedKeep (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (fun q _ => congrFun ref q) (fun d => congrFun ref (deepQuery d))
     (fun r => congrFun ref (ringQuery r)) fixed pack sameTop sameLower sameSeed obs
 
-theorem posteriorWins_mem_shiftedKeep (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem posteriorWins_mem_shiftedKeep (a : Adversary signSub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (p : Place)
@@ -695,7 +698,7 @@ theorem posteriorWins_mem_shiftedKeep (a : Adversary SignerLog.sub.sizes) (Q : �
     (posteriorSourceWith_reachedObservation a Q I u payload owner baseMenu pack)
 
 theorem posteriorWins_mem_shiftedKeep_of_trueReplies
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (a : Adversary signSub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (p : Place)
     (words : ∀ k < total, u.reference (bank a Q) ((allSched 0).tp k (u.placed (bank a Q))) =
@@ -717,7 +720,7 @@ theorem posteriorWins_mem_shiftedKeep_of_trueReplies
       ((layerNumber l).isLt.trans (by decide)) (bound l) i j
 
 theorem posteriorWins_of_active_clear_firstShot
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (a : Adversary signSub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (p : Place) (m : Message)
     (pack : u.packet (bank a Q) =
@@ -750,7 +753,7 @@ theorem posteriorWins_of_active_clear_firstShot
   exact metered_firstShot_wins a Q fit fixed shot hash launch cut meter past active observed
 
 theorem posteriorPlacedWins_of_active_clear_firstShot
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (a : Adversary signSub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (p : Place) (m : Message)
     (clear : clearAt (bank a Q) (paidBase (bank a Q) I) p
@@ -771,7 +774,7 @@ theorem posteriorPlacedWins_of_active_clear_firstShot
   exact metered_firstShot_wins a Q fit fixed shot hash launch cut meter past active observed
 
 theorem posteriorPlacedWins_mem_shiftedKeep
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (a : Adversary signSub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (p : Place)
     (win : (posteriorPlacedSourceWith a Q I u payload owner baseMenu).Wins (domain a Q) p) :
@@ -816,7 +819,7 @@ theorem posteriorPlacedWins_mem_shiftedKeep
       ((layerNumber l).isLt.trans (by decide)) (bound l) i j
 
 theorem posteriorPlacedWins_of_active_clear_after_digest_misses
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (a : Adversary signSub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
     (p : Place) (m : Message) (i : ℕ) (room : i < 2^25)
@@ -836,7 +839,7 @@ theorem posteriorPlacedWins_of_active_clear_after_digest_misses
     eligible (by simpa only [place] using active)
 
 theorem posteriorPlacedWins_iff_shiftedKeep_after_digest_misses
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (a : Adversary signSub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
     (p : Place) (m : Message) (i : ℕ) (room : i < 2^25)
@@ -858,7 +861,7 @@ theorem posteriorPlacedWins_iff_shiftedKeep_after_digest_misses
 #print axioms posteriorPlacedWins_of_active_clear_after_digest_misses
 #print axioms posteriorPlacedWins_iff_shiftedKeep_after_digest_misses
 theorem posteriorPlacedWins_iff_shiftedKeep_at_firstPick
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (a : Adversary signSub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (p : Place) (m : Message)
     {trial : Trial Empty} :

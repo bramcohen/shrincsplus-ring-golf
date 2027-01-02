@@ -6,7 +6,8 @@ namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 
 open Finset ShrincsGolf
 open Alias29.Shortage (Ans)
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
+open _root_.Alias29.U2752.SignerLog renaming sub → signSub
 open Alias29.U2752.PacketClassifier (classifyQuery classify_msg PacketKind)
 open Alias29.U2752.MaskClasses (classes2752 row2752 kindRow htOfKind offerAddr2752 offerOf_class placeOf inG)
 open Alias29.U2752.OfferClass (offerOf)
@@ -18,7 +19,7 @@ open Uniform2752.Reuse.Mask.LogRows
 open Uniform2752.Reader.PaidCylinder (paidBase)
 open Uniform2752.Reader.FocusedOwner (E)
 open Uniform2752.Reader.FocusedFoot (focusedFoot focused_replace)
-open Uniform2752.Reader.Prep.Measure (Policy Owner)
+open Uniform2752.Reader.Prep.Measure (Policy)
 open Uniform2752.Reader.PM (quarter_book)
 open Uniform2752.Reader.QuarterShift (cellSwap cellSwap_off_quarter cellSwap_involutive deepZeros)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
@@ -119,12 +120,12 @@ private theorem deepZeros_splice {D : Finset Query} (seed : SeedWords) (h : Tabl
   unfold deepZeros
   rw [eq]
 
-theorem rowDecisions_splice (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem rowDecisions_splice (a : Adversary signSub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign) (seed : SeedWords)
     (h : Tables (domain a Q)) (w : ↥msgCoordinates → BitVec 256) :
     rowDecisions a Q input (spliceMsg h w) seed = rowDecisions a Q input h seed := by
   let p : Policy (domain a Q) :=
-    ⟨bank a Q, paidBase (bank a Q) input, Owner.zeroExit, focusedEntry input, fun _ => False⟩
+    ⟨bank a Q, paidBase (bank a Q) input, _root_.Uniform2752.Reader.Prep.Measure.Owner.zeroExit, focusedEntry input, fun _ => False⟩
   let turn := cellSwap (quarter_book (bank a Q)) (deepZeros (domain a Q) seed h)
   have fixes (c : ↥(domain a Q)) (mem : c.val ∈ msgCoordinates) : turn c = c := by
     apply cellSwap_off_quarter
@@ -148,7 +149,7 @@ theorem rowDecisions_splice (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
   exact (focused_replace p E _ _ (fun d hd =>
     agree d (footprint_off_frame p (fun _ _ bad => bad) (shift a Q seed h) d hd))).mask_eq.symm
 
-theorem observedWords_splice (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem observedWords_splice (a : Adversary signSub.sizes) (Q : ℕ)
     (h : Tables (domain a Q)) (w : ↥msgCoordinates → BitVec 256) (rm : Salt × Message) :
     observedWords a Q (spliceMsg h w) rm =
       w ⟨msg rm.1 rm.2, Finset.mem_image.mpr ⟨rm, Finset.mem_univ _, rfl⟩⟩ :=
@@ -169,7 +170,7 @@ def frameWords : (↥msgCoordinates → BitVec 256) ≃ (Salt × Message → Bit
 
 section ActualKernel
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary signSub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
 
 def frameLive (h : Tables (domain a Q)) (seed : SeedWords) : Bool :=
   decide (usable (rowDecisions a Q input h seed))

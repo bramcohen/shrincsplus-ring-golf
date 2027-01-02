@@ -5,7 +5,8 @@ No equality with the original reference posterior is assumed. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot.PlacedPosterior
 
 open ShrincsGolf
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
+open _root_.Alias29.U2752.SignerLog renaming sub → signSub
 open Alias29.U2754.Images (RawTable)
 open Alias29.Digest (Answer)
 open Uniform2752.Reader.ConcreteKernel
@@ -14,7 +15,9 @@ open Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Panel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (Signing SignedRow Supplier ReturnChoice Menu TopReplay)
+  (Signing SignedRow Menu)
+open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier renaming Var → SupplierVar
+open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay renaming normalized → normalizedTop
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Short2755.Primary.RootGame.Counter92 (Salt)
@@ -39,14 +42,14 @@ private def singletonCoin : Draw where
   pos := by simp
   total := by simp
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary signSub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
 
 private def table (raw : RawTable) (h : Tables (domain a Q)) :
     Snapshot (domain a Q) singletonCoin :=
   ⟨raw,(),fun d => some (h d)⟩
 
 def decoder (raw : RawTable) (h : Tables (domain a Q)) (seed : SeedWords) :=
-  let pair := (TopReplay.normalized raw ((table a Q raw h).placed (bank a Q))).getD (0,0)
+  let pair := (normalizedTop raw ((table a Q raw h).placed (bank a Q))).getD (0,0)
   decoderP point2752 (quietScan (FrameDigest.pairCarry pair)) (rowDecisions a Q input h seed)
 
 theorem decoder_splice (raw : RawTable) (h : Tables (domain a Q))
@@ -54,8 +57,8 @@ theorem decoder_splice (raw : RawTable) (h : Tables (domain a Q))
     decoder a Q input raw (spliceMsg h words) seed = decoder a Q input raw h seed := by
   have pair := (normalized_top_pairs_eq_of_message_splice a Q
     (table a Q raw h) (table a Q raw (spliceMsg h words)) seed words rfl rfl).2
-  change TopReplay.normalized raw ((table a Q raw (spliceMsg h words)).placed (bank a Q)) =
-    TopReplay.normalized raw ((table a Q raw h).placed (bank a Q)) at pair
+  change normalizedTop raw ((table a Q raw (spliceMsg h words)).placed (bank a Q)) =
+    normalizedTop raw ((table a Q raw h).placed (bank a Q)) at pair
   simp only [decoder,pair,rowDecisions_splice]
 
 def kernel : RawTable → Tables (domain a Q) → Payload → ℚ :=
@@ -114,9 +117,9 @@ theorem decoded_live_frames (raw : RawTable) (h : Tables (domain a Q))
 /-- Every live slot uses the exact placed digest as the selector key. -/
 theorem service_readback {coin : Draw} (u : Snapshot (domain a Q) coin)
     (i : Fin (decoded a Q input).N)
-    (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (on : frameLive a Q input u.posteriorOrdinary
       ((decoded a Q input).dec u.raw u.posteriorOrdinary i).1 = true) :
     let x := (decoded a Q input).dec u.raw u.posteriorOrdinary i
@@ -172,8 +175,8 @@ private theorem match_eval {coin : Draw} (u : Snapshot (domain a Q) coin)
 theorem normalized_of_shifted {coin : Draw} (u v : Snapshot (domain a Q) coin)
     (s : SeedWords) (rep : Replacement (bank a Q) (paidBase (bank a Q) input)
       (shift a Q s u.posteriorOrdinary) (shift a Q s v.posteriorOrdinary)) :
-    TopReplay.normalized u.raw (u.placed (bank a Q)) =
-      TopReplay.normalized v.raw (v.placed (bank a Q)) := by
+    normalizedTop u.raw (u.placed (bank a Q)) =
+      normalizedTop v.raw (v.placed (bank a Q)) := by
   rw [normalized_placed_eq_canonicalTagTopPair a Q u s,
     normalized_placed_eq_canonicalTagTopPair a Q v s]
   unfold canonicalTagTopPair
@@ -192,7 +195,7 @@ theorem normalized_of_shifted {coin : Draw} (u v : Snapshot (domain a Q) coin)
     obtain ⟨x,_,_,_,_,rfl,_⟩ := ok
     exact (match_eval a Q u s t x.h left).trans (match_eval a Q v s t x.h right).symm
 
-theorem ordinary_kernel {coin : Draw} (f : SeedFactory a Q input coin Supplier.Var)
+theorem ordinary_kernel {coin : Draw} (f : SeedFactory a Q input coin SupplierVar)
     (i : (base (domain a Q) coin).I) (x : Payload) (seed : x.1 = f.seed i.2.1) :
     kernel a Q input i.1.1 i.2.2 x = kernel a Q input i.1.1 (f.record i).posteriorOrdinary x := by
   have same : ∀ d, seedFoot a Q input i.1.1 x.1 (f.extra i.2.1) i.2.2 d →
@@ -202,8 +205,8 @@ theorem ordinary_kernel {coin : Draw} (f : SeedFactory a Q input coin Supplier.V
   obtain ⟨_,_,rep,rows,_,words⟩ := seedFoot_data a Q input i.1.1 x.1 (f.extra i.2.1) same
   have pair := normalized_of_shifted a Q input (table a Q i.1.1 i.2.2)
     (table a Q i.1.1 (f.record i).posteriorOrdinary) x.1 rep
-  change TopReplay.normalized i.1.1 ((table a Q i.1.1 i.2.2).placed (bank a Q)) =
-    TopReplay.normalized i.1.1
+  change normalizedTop i.1.1 ((table a Q i.1.1 i.2.2).placed (bank a Q)) =
+    normalizedTop i.1.1
       ((table a Q i.1.1 (f.record i).posteriorOrdinary).placed (bank a Q)) at pair
   simp only [kernel, posteriorKernel, posteriorProductWt, frameLive, decoder,
     pair, rows, words]
@@ -228,7 +231,7 @@ theorem decode_label (raw : RawTable) (h : Tables (domain a Q)) (c : Index a Q i
   ((Marginal.rank (decoded a Q input) (flat a Q input) raw h c.1).symm c.2).property
 
 /-- The old and new ranks decode the same payload at a fixed seed and salt. -/
-def rankTransport (f : SeedFactory a Q input (coin a Q input) Supplier.Var)
+def rankTransport (f : SeedFactory a Q input (coin a Q input) SupplierVar)
     (i : (base (domain a Q) (coin a Q input)).I)
     (seed : f.seed i.2.1 = i.2.1.1.1) : Equiv.Perm (Rank a Q input) :=
   Marginal.seedSaltRankTransport (decoded a Q input) (flat a Q input)
@@ -236,7 +239,7 @@ def rankTransport (f : SeedFactory a Q input (coin a Q input) Supplier.Var)
     (f.record i).posteriorOrdinary i.2.1.1
     (fun j => (ordinary_kernel a Q input f i _ ((congrArg Prod.fst j.property).trans seed.symm)).symm)
 
-theorem rankTransport_decode (f : SeedFactory a Q input (coin a Q input) Supplier.Var)
+theorem rankTransport_decode (f : SeedFactory a Q input (coin a Q input) SupplierVar)
     (i : (base (domain a Q) (coin a Q input)).I)
     (seed : f.seed i.2.1 = i.2.1.1.1) (r : Rank a Q input) :
     decode a Q input i.1.1 (f.record i).posteriorOrdinary
