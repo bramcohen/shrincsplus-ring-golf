@@ -7,6 +7,7 @@ import Uniform2752FrontPrefix
 import Uniform2752FrontSlice
 
 namespace Uniform2752FrontSplit
+open Uniform2752InteriorBandSieveShortRef (capsOf)
 open Uniform2752InteriorBandSieveUpperRef Uniform2752InteriorBandSieveExtraGroup
 set_option autoImplicit false
 
