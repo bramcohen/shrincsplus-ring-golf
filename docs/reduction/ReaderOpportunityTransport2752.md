@@ -218,3 +218,28 @@ For a replay induction, apply this at every earlier history. Equality of
 the entire earlier issue-event list is necessary to reuse the same
 `same` premise; the lemma does not assert that changing the installed
 assignment automatically preserves those events.
+
+The same ticket equality preserves `grantHide k A g es x` at **every** slot
+`x`, because `grantHide` also invokes `Grant` only through the ticket set.
+This gives the unary hidden-test component of `UnaryPre` on the installed
+`grantSource`, under the fixed-history and salt-snapshot hypotheses. It is
+stronger in time precision than the existing `grantHideEq`, which assumes
+agreement of two hashes at every message query, including future ones.
+
+```lean
+theorem grantHide_congr_at (k : P → Fin 3) (A : ℕ → ℕ)
+    (g h : Hash) (es : History CappedWriter.size)
+    (same : ∀ m sig, Event.issue m (some sig) ∈ es →
+      g (Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt sig)) =
+      h (Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt sig))) :
+    grantHide k A g es = grantHide k A h es
+```
+
+The selector part has a different dependency. In the concrete supplier,
+`Cache.selected s` returns the slot identity `some (some ⟨s,validSlot⟩)`
+whenever `VariableSlot s` and `Cache.valid s` hold. It does not inspect the
+chosen label beyond the validity test. Hence two changed caches with the
+same structural slot and *both valid* have the same unary selected source,
+even when their `chosen s` values differ. The replacement relation must
+prove validity at both endpoints; `Cache.valid` includes membership of the
+chosen value in the current label list, so it cannot be silently omitted.
