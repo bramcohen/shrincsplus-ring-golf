@@ -21,10 +21,15 @@ cap enters this inference.
 
 The exact installed initial credit is part of the lower builder's
 ready witness. Use that equality to express the result on the
-whole lower tape with `Offers.credit l` as the origin. If a read
-is inspected at its actual root ECALL instead of the earlier hit
-state, `RootAction.same.word32` preserves the stored counter
-between those two states.
+whole lower tape with `Offers.credit l` as the origin. `RootAction.same.word32` preserves the
+counter from the root hit to the callback entry. Inside the
+callback, however, `Called.debit` shows that the debit happens
+**before** the ECALL, during the 22-instruction setup. The
+subsequent 17-instruction packet packing only writes its input
+buffer and keeps the counter at address `0xb2010`. Therefore
+the actual ECALL sees one less than the credit at the root hit.
+If it sees (b), the offer ordinal is (B-(b+1)). The
+callback-entry and ECALL formulas differ by this one debit.
 
 The counter identifies the physical offer ordinal. Connecting
 that ordinal to the priced root-key list still uses the common
