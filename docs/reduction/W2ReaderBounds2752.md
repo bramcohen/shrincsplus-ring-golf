@@ -452,9 +452,11 @@ before calling `installedPopulation`. On the resulting `S`
 the ordered-data equality is definitional, and
 `S.orderedEvidence` then applies to its own readout.
 
-The winner route is also viable. W21's `seeded_winner_fields`
-at `5589af2de` preserves the seeded row observations in
-`winnerSpec (pinnedReads f)`. W22's
+The winner route has concrete seed suppliers. W21's
+`seeded_winner_fields` at `5589af2de` preserves the seeded
+row observations in `winnerSpec (pinnedReads f)`.
+`seeded_winner_usable_tag` at `3dff122b3` supplies the
+usable-tag premise on that population. W22's
 `concreteDirectSpec_of_winner` at `d4156c32a` supplies issued
 evidence and rank evidence on that winner's own readout.
 With the chosen tape policy, `tapePolicyUpper` can supply the
@@ -469,12 +471,24 @@ the population transfer, and the installed link cover.
 
 `ReaderLinkConcrete2752` at `7c690f684` gives a direct
 aggregate bound on `S.linkedL leaf` and an equivalence with
-the physical exception at each usable row and column. Thus
-the `hL_pop` field can use `S.linkedL_pop` on either route
-once `leaf` is supplied on the final `S.LinkMember`. The
-verifier release proof must use this same `L`, and the
-aggregate bound can enter `RemainingReaderHypotheses`
-without deriving the older fibre fields as intermediate data.
+the free-read exception at each usable row and column.
+W23's `linkedL_empty` at `bea7ba055` shows that the free-read
+exception is empty on the direct rows because the relevant
+tree queries are fixed and nonfree. Its aggregate bound is
+therefore insufficient to identify the terminal records for
+the verifier. This leaves the terminal-witness proof open.
+One route is to identify the fixed reads used by the actual
+verifier witnesses. Another is to bound an event for those
+reads on the same population. The consumer at `1a798dbc9`
+takes the final aggregate bound directly on the full
+installed population, including the spare coordinate.
+For direct queries, the original member word is available
+without an extra retention premise. Apply `DirectGate.read`
+using `attachedExpanded`, `lastKeeps` for the destination
+table, and `directFixed` for the compiled direct rows. This
+identifies the word at the requested address. The verifier
+proof still has to identify the addresses used by its
+specific terminal witness.
 
 ### What can be transported by a population mean
 
