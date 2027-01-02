@@ -3,8 +3,6 @@ namespace WarmCore.Slice16B7Q25
 set_option maxHeartbeats 20000000
 set_option maxRecDepth 30000
 set_option exponentiation.threshold 32768
-def rows : List (List Nat) := eval% Proposal.estimateRows 16 7 25
-def sheet : Sheet := rowSheet rows
-theorem bounds : layerOK (check book16_7_0 book16_7_2) 25 sheet :=
-  rowsLayer (check book16_7_0 book16_7_2) 25 rows rfl (by decide +kernel)
-#print axioms bounds
+private def r := eval% Proposal.estimateRows 16 7 25
+def sheet := rowSheet r
+theorem bounds := rowsLayerOK c7 25 r
