@@ -1,6 +1,7 @@
 import ReaderInstalledWalkGates2752
 import ReaderLiveFees2752
 import ReaderResidual2752
+import Uniform2752ReaderDeepLaw
 import Uniform2752ReaderMiddleSide
 
 /-! # Concrete 8-kind R6 classifier, budget, and `fibre_hits`/`union_hits` family bounds
@@ -42,12 +43,25 @@ set_option maxRecDepth 24000
 set_option exponentiation.threshold 10000
 
 namespace LiveFees
-open Uniform2754.Compiler.Tape.ReaderService.Account (hiddenRequest)
+open Uniform2754.Compiler.Tape.ReaderService.Account (hiddenRequest miss_position)
+open Uniform2754.Compiler.Tape.ReaderService.SitePlan (deepPrice)
 
-private def deepInputKind (location : Loc) : LiveKind :=
+def deepInputKind (location : Loc) : LiveKind :=
   if location.2.1.val = 45 ∧ location.2.2.2.val = 35 then .low
   else if location.2.1.val = 45 ∧ location.2.2.2.val = 34 then .guard
   else .deep
+
+theorem deepInputKind_charge {sz : Sizes} {K : Type} (Δ : Deep sz K)
+    {c : DCell} {es : History sz} {location : Loc} {operand : Lab}
+    (hit : miss Δ es c = some (location, operand)) :
+    (deepInputKind location).charge = deepPrice c.1 := by
+  have pos := (miss_position Δ hit).imp_left fun h => ⟨congrArg Subtype.val h.1, h.2⟩
+  have low : (location.2.1.val = 45 ∧ location.2.2.2.val = 35) ↔
+      (c.1.2.1.val = 45 ∧ c.1.2.2.2.val = 34) := by omega
+  have guard : (location.2.1.val = 45 ∧ location.2.2.2.val = 34) ↔
+      (c.1.2.1.val = 45 ∧ c.1.2.2.2.val = 33) := by omega
+  simp only [deepInputKind, deepPrice, low, guard]
+  split_ifs <;> rfl
 
 private def upperInputKind (q : Query) : LiveKind :=
   match _root_.Alias29.U2752.PacketClassifier.classifyQuery q with
@@ -455,6 +469,7 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
       (fun x => hit l x.1 x.2.1 x.2.2) (rate l) (hr0 l) (indep l) (count l)
 
 #print axioms r6_kind_row
+#print axioms deepInputKind_charge
 #print axioms opportunity_eligible_ask
 #print axioms opportunity_budget
 #print axioms opportunity_rowFee_le
