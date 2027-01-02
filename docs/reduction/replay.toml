@@ -2555,7 +2555,7 @@ missing = "The ten pinned FullScope ledgers and selected supplier sources are ex
 [signer_moment_build_2752]
 note = "SignerMomentBuild2752.md"
 needs = ["git"]
-commits = ["5051c1de8b29e2decace029414ad4035a3c19ab0", "2c59fc499d35f5dea11f179c4cab7d1dfa753c52"]
+commits = ["5051c1de8b29e2decace029414ad4035a3c19ab0", "dbedf4ab872661bb1c087481b825acf1dc18a6aa"]
 lines = ["units 10 modules 13 open fixes 3", "dependencies 4 binder renames 2"]
 
 [SignerRepeat2752]

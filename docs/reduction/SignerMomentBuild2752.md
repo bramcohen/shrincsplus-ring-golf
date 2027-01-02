@@ -1,7 +1,7 @@
 # Canonical unreadness and shared prefix build list
 
 Use the modules in each row together with tools/build.py on
-`g6elm/moment-be102` at `2c59fc499d35f5dea11f179c4cab7d1dfa753c52`.
+`g6elm/moment-30912` at `dbedf4ab872661bb1c087481b825acf1dc18a6aa`.
 The source for comparison is the shared sheet audit revision
 `5051c1de8b29e2decace029414ad4035a3c19ab0`.
 

@@ -6,7 +6,7 @@ import tomllib
 
 NOTE = Path(__file__).resolve().parents[1] / "SignerMomentBuild2752.md"
 AUDIT = "5051c1de8b29e2decace029414ad4035a3c19ab0"
-GREEN = "2c59fc499d35f5dea11f179c4cab7d1dfa753c52"
+GREEN = "dbedf4ab872661bb1c087481b825acf1dc18a6aa"
 OPEN_FIXES = {
     "SignLogCapMomentCutQueries2752": "calls calls_map calls_query_bind",
     "SignLogCapMomentPaidBankInduction2752": "calls calls_map",
