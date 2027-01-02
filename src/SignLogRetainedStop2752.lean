@@ -24,13 +24,11 @@ set_option maxRecDepth 22000
 
 variable {sk : SecretKey} {m : Message} {h : Hash} {tree : MachineState} {p : Node × Node}
 
-theorem BootProof.Returned.initialKeptOfPaid (ret : BootProof.Returned sk m h p tree)
-    (pair : evalWithAnswerFn h (root scanFull sk) = some p)
-    (paid : OwnerStartup sk m h → Started sk m h (evalWithAnswerFn h (startup sk m)) →
-      PaidProgressKept (tailEntry sk m) tree h (mark p) (visit sk m)) :
-    ∃ s, ExitLink image h (tailEntry sk m) s 4416150000 ∧
-      ScanKept (tailEntry sk m) tree h (mark p) [] 0 0 s ∧
-      PaidProgressKept (tailEntry sk m) tree h (mark p) (visit sk m) := by
+theorem BootProof.Returned.initialKeptScan (ret : BootProof.Returned sk m h p tree)
+    (pair : evalWithAnswerFn h (root scanFull sk) = some p) :
+    ExitLink image h (tailEntry sk m) (evalWithAnswerFn h (startup sk m)) 4416150000 ∧
+      OwnerStartup sk m h ∧ Started sk m h (evalWithAnswerFn h (startup sk m)) ∧
+      ScanKept (tailEntry sk m) tree h (mark p) [] 0 0 (evalWithAnswerFn h (startup sk m)) := by
   obtain ⟨d,room,safe,span⟩ := ret.boot
   have limit := room.trans (show 4416150000 ≤ CYCLE_LIMIT by decide +kernel)
   obtain ⟨same,ticks⟩ := boot_before_scan d.pc (by omega)
@@ -46,7 +44,7 @@ theorem BootProof.Returned.initialKeptOfPaid (ret : BootProof.Returned sk m h p 
   subst fs
   have start : Started sk m h (evalWithAnswerFn h (startup sk m)) :=
     ⟨by rw [trace]; exact safe,rfl⟩
-  refine ⟨_,?_,⟨scan,?_⟩,paid (owner_startup d room span) start⟩
+  refine ⟨?_,owner_startup d room span,start,⟨scan,?_⟩⟩
   · have cost : frontSteps sk m h ≤ 4416150000 := by rw [steps,ticks]; exact room
     have link := stopped_link image h scanStop CYCLE_LIMIT (tailEntry sk m)
     rw [startup,evalWithAnswerFn_bind,evalWithAnswerFn_pure]
@@ -58,6 +56,22 @@ theorem BootProof.Returned.initialKeptOfPaid (ret : BootProof.Returned sk m h p 
     intro q hq
     unfold Alias29.U2752.Retained.Bank at hq
     exact first_mem _ q (by omega)
+
+theorem BootProof.Returned.initialIssue (ret : BootProof.Returned sk m h p tree)
+    (pair : evalWithAnswerFn h (root scanFull sk) = some p) :
+    OwnerStartup sk m h ∧ Started sk m h (evalWithAnswerFn h (startup sk m)) ∧
+      ScanKept (tailEntry sk m) tree h (mark p) [] 0 0 (evalWithAnswerFn h (startup sk m)) :=
+  (ret.initialKeptScan pair).2
+
+theorem BootProof.Returned.initialKeptOfPaid (ret : BootProof.Returned sk m h p tree)
+    (pair : evalWithAnswerFn h (root scanFull sk) = some p)
+    (paid : OwnerStartup sk m h → Started sk m h (evalWithAnswerFn h (startup sk m)) →
+      PaidProgressKept (tailEntry sk m) tree h (mark p) (visit sk m)) :
+    ∃ s, ExitLink image h (tailEntry sk m) s 4416150000 ∧
+      ScanKept (tailEntry sk m) tree h (mark p) [] 0 0 s ∧
+      PaidProgressKept (tailEntry sk m) tree h (mark p) (visit sk m) := by
+  obtain ⟨link,front,start,scan⟩ := ret.initialKeptScan pair
+  exact ⟨_,link,scan,paid front start⟩
 
 theorem BootProof.Returned.stopsOfPaid (ret : BootProof.Returned sk m h p tree)
     (pair : evalWithAnswerFn h (root scanFull sk) = some p)
@@ -76,6 +90,8 @@ theorem BootProof.Returned.stopsOfPaid (ret : BootProof.Returned sk m h p tree)
     have actual : Succeeds image h (tailEntry sk m) CYCLE_LIMIT := link.success done reserve_room
     exact ((sub.run_output_eq_none_iff h .sign (sk,m)).mp miss (actual CYCLE_LIMIT le_rfl)).elim
 
+#print axioms BootProof.Returned.initialKeptScan
+#print axioms BootProof.Returned.initialIssue
 #print axioms BootProof.Returned.initialKeptOfPaid
 #print axioms BootProof.Returned.stopsOfPaid
 end Alias29.U2752.LogCap
