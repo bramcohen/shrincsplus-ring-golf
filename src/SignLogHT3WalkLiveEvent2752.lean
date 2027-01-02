@@ -209,11 +209,13 @@ theorem join_dispatch_raw (code : CodeAt im b TopSeek.code) (pc : s.pc = b)
     rw [TopSeek.field, frm, ptr, word, word, MachineState.getMem, MachineState.getMem, keep.mem]
   obtain ⟨t, run, next, out⟩ := TopSeek.join code here (by rw [frm, ptr]; exact span)
   refine ⟨a, t, visit, keep, same, run, next, keep.trans out.toKept,
-    fun h => by have fr := out.frame; rw [if_pos h] at fr; rw [fr, frm, ptr],
+    fun h => by
+      have flag : (TopSeek.live a || TopSeek.batch a) = true := by simpa using h
+      rw [out.frame, if_pos flag, frm, ptr],
     by rw [out.drawn, TopSeek.draw, same, same, left, child_frame hj],
     by rw [out.partner, TopSeek.other, same, same, left, other_frame hj],
     by rw [out.step, same], by rw [out.bit, same],
-    fun h => by have cr := out.cursor; rw [h] at cr; simp only [if_true] at cr; rw [cr, same]⟩
+    fun _ => out.cursor.trans (same 28)⟩
 
 theorem live_dispatch (code : CodeAt im b TopSeek.code) (pc : s.pc = b)
     (ptr : s.getReg .x4 = frame j) (nr : frame j ≠ s.getReg .x6) (hj : j < 2^30)
