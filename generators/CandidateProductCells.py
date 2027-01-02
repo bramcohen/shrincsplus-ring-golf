@@ -3019,12 +3019,19 @@ def _emit_cell_modules_raw(store):
         "",
         f"def quota{tag} : ℕ → List (ℕ × ℕ × ℕ)",
     ]
+    quota_groups = []
     for seen in range(q + 1):
         q_wts = product.quota(q, u, seen)
         q_entries = ", ".join(
             f"({sh},{w.numerator},{w.denominator})" for sh, w in enumerate(q_wts) if w
         )
-        defs_lines.append(f"  | {seen} => [{q_entries}]")
+        if quota_groups and quota_groups[-1][1] == q_entries:
+            quota_groups[-1][0].append(seen)
+        else:
+            quota_groups.append(([seen], q_entries))
+    for seens, q_entries in quota_groups:
+        pats = " | ".join(str(s) for s in seens)
+        defs_lines.append(f"  | {pats} => [{q_entries}]")
     defs_lines.append("  | _ => [(0, 1, 1)]")
 
     if has_scalar:
@@ -3040,19 +3047,19 @@ def _emit_cell_modules_raw(store):
 
     defs_lines += [
         "",
-        "set_option maxHeartbeats 0 in",
-        "set_option maxRecDepth 1000000 in",
+        "set_option maxHeartbeats 0",
+        "set_option maxRecDepth 1000000",
         f"def bank11_{tag} : PairBank := eval%",
         f"  buildGuardBank {q} {cap_n} stateBankCell gBankQ{q} padLoOnes padHiOnes",
+        "",
+        "private abbrev S (b : ℕ) (nx : PairBank) :=",
+        f"  buildStepBankFast {q} {u} {cap_n} {shift_mask3} rad{tag} quota{tag} stateBankCell sharedEBank",
+        "    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes b nx",
     ]
     for j in range(10, -1, -1):
         defs_lines += [
             "",
-            "set_option maxHeartbeats 0 in",
-            "set_option maxRecDepth 1000000 in",
-            f"def bank{j}_{tag} : PairBank := eval%",
-            f"  buildStepBankFast {q} {u} {cap_n} {shift_mask3} rad{tag} quota{tag} stateBankCell sharedEBank",
-            f"    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes {j} bank{j + 1}_{tag}",
+            f"def bank{j}_{tag} : PairBank := eval% S {j} bank{j + 1}_{tag}",
         ]
 
     defs_lines += [
@@ -4117,12 +4124,19 @@ def _emit_cell_modules_v2_raw(store):
         "",
         f"def quota{tag} : ℕ → List (ℕ × ℕ × ℕ)",
     ]
+    quota_groups = []
     for seen in range(q + 1):
         q_wts = product.quota(q, u, seen)
         q_entries = ", ".join(
             f"({sh},{w.numerator},{w.denominator})" for sh, w in enumerate(q_wts) if w
         )
-        defs_lines.append(f"  | {seen} => [{q_entries}]")
+        if quota_groups and quota_groups[-1][1] == q_entries:
+            quota_groups[-1][0].append(seen)
+        else:
+            quota_groups.append(([seen], q_entries))
+    for seens, q_entries in quota_groups:
+        pats = " | ".join(str(s) for s in seens)
+        defs_lines.append(f"  | {pats} => [{q_entries}]")
     defs_lines.append("  | _ => [(0, 1, 1)]")
 
     defs_lines += [
@@ -4137,19 +4151,19 @@ def _emit_cell_modules_v2_raw(store):
 
     defs_lines += [
         "",
-        "set_option maxHeartbeats 0 in",
-        "set_option maxRecDepth 1000000 in",
+        "set_option maxHeartbeats 0",
+        "set_option maxRecDepth 1000000",
         f"def bank11_{tag} : PairBank := eval%",
         f"  buildGuardBank {q} {cap_n} stateBankCell gBankQ{q} padLoOnes padHiOnes",
+        "",
+        "private abbrev S (b : ℕ) (nx : PairBank) :=",
+        f"  buildStepBankFast {q} {u} {cap_n} {shift_mask3} rad{tag} quota{tag} stateBankCell sharedEBank",
+        "    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes b nx",
     ]
     for j in range(10, -1, -1):
         defs_lines += [
             "",
-            "set_option maxHeartbeats 0 in",
-            "set_option maxRecDepth 1000000 in",
-            f"def bank{j}_{tag} : PairBank := eval%",
-            f"  buildStepBankFast {q} {u} {cap_n} {shift_mask3} rad{tag} quota{tag} stateBankCell sharedEBank",
-            f"    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes {j} bank{j + 1}_{tag}",
+            f"def bank{j}_{tag} : PairBank := eval% S {j} bank{j + 1}_{tag}",
         ]
 
     defs_lines += [

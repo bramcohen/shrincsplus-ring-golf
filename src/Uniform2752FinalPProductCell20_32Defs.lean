@@ -37,15 +37,13 @@ abbrev capNVal : ℕ := 9
 abbrev shiftMask3Val : ℕ := 15
 abbrev stateBankCell : NatBank := stateByRank9
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0
+set_option maxRecDepth 1000000
 def valTBank20_32 : NatBank := eval% buildValTBank fullLow 20 32
 
 def valT_20_32 (b k' : ℕ) : ℕ :=
   if b ≤ 11 ∧ k' ≤ 20 then valTBank20_32.get (b * 32 + k') else 0
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
 def radBank20_32_low : NatBank := eval% buildRadBankLowFromValT fullLow valTBank20_32 20 32
 
 def rad20_32 (j k m : ℕ) : ℕ :=
@@ -53,26 +51,15 @@ def rad20_32 (j k m : ℕ) : ℕ :=
   else if k ≤ 8 ∧ m < 32 then radBank20_32_low.get ((j * 9 + k) * 32 + m) else 0
 
 def quota20_32 : ℕ → List (ℕ × ℕ × ℕ)
-  | 0 => [(0,74375,30208074), (1,1111375,55381469), (2,36251213,63901695), (3,1653,4030)]
-  | 1 => [(0,74375,30208074), (1,1111375,55381469), (2,36251213,63901695), (3,1653,4030)]
-  | 2 => [(0,74375,30208074), (1,1111375,55381469), (2,36251213,63901695), (3,1653,4030)]
-  | 3 => [(0,74375,30208074), (1,1111375,55381469), (2,36251213,63901695), (3,1653,4030)]
-  | 4 => [(0,74375,30208074), (1,70824890,387670283), (2,1895345483,2326021698)]
-  | 5 => [(0,74375,30208074), (1,70824890,387670283), (2,1895345483,2326021698)]
-  | 6 => [(0,68375,10069358), (1,498453071,775340566), (2,4381010,12505493)]
-  | 7 => [(0,68375,10069358), (1,498453071,775340566), (2,4381010,12505493)]
-  | 8 => [(0,501265,10069358), (1,30046504,35242753), (2,551,5642)]
-  | 9 => [(0,501265,10069358), (1,30046504,35242753), (2,551,5642)]
-  | 10 => [(0,850938929,3937118978), (1,3086180049,3937118978)]
-  | 11 => [(0,850938929,3937118978), (1,3086180049,3937118978)]
-  | 12 => [(0,7118832289,15053690210), (1,7934857921,15053690210)]
-  | 13 => [(0,7118832289,15053690210), (1,7934857921,15053690210)]
-  | 14 => [(0,58039180929,87311403218), (1,29272222289,87311403218)]
-  | 15 => [(0,58039180929,87311403218), (1,29272222289,87311403218)]
-  | 16 => [(0,294755,362297), (1,67542,362297)]
-  | 17 => [(0,294755,362297), (1,67542,362297)]
-  | 18 => [(0,749,806), (1,57,806)]
-  | 19 => [(0,749,806), (1,57,806)]
+  | 0 | 1 | 2 | 3 => [(0,74375,30208074), (1,1111375,55381469), (2,36251213,63901695), (3,1653,4030)]
+  | 4 | 5 => [(0,74375,30208074), (1,70824890,387670283), (2,1895345483,2326021698)]
+  | 6 | 7 => [(0,68375,10069358), (1,498453071,775340566), (2,4381010,12505493)]
+  | 8 | 9 => [(0,501265,10069358), (1,30046504,35242753), (2,551,5642)]
+  | 10 | 11 => [(0,850938929,3937118978), (1,3086180049,3937118978)]
+  | 12 | 13 => [(0,7118832289,15053690210), (1,7934857921,15053690210)]
+  | 14 | 15 => [(0,58039180929,87311403218), (1,29272222289,87311403218)]
+  | 16 | 17 => [(0,294755,362297), (1,67542,362297)]
+  | 18 | 19 => [(0,749,806), (1,57,806)]
   | 20 => [(0,1,1)]
   | _ => [(0, 1, 1)]
 
@@ -99,35 +86,19 @@ abbrev bank8_20_32 : PairBank := Cell20_16.bank8_20_16
 abbrev bank7_20_32 : PairBank := Cell20_16.bank7_20_16
 abbrev bank6_20_32 : PairBank := Cell20_16.bank6_20_16
 abbrev bank5_20_32 : PairBank := Cell20_16.bank5_20_16
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank4_20_32 : PairBank := eval%
+private abbrev S (b : ℕ) (nx : PairBank) :=
   buildStepBankFast 20 32 9 15 rad20_32 quota20_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 4 bank5_20_32
+    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes b nx
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank3_20_32 : PairBank := eval%
-  buildStepBankFast 20 32 9 15 rad20_32 quota20_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 3 bank4_20_32
+def bank4_20_32 : PairBank := eval% S 4 bank5_20_32
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank2_20_32 : PairBank := eval%
-  buildStepBankFast 20 32 9 15 rad20_32 quota20_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 2 bank3_20_32
+def bank3_20_32 : PairBank := eval% S 3 bank4_20_32
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank1_20_32 : PairBank := eval%
-  buildStepBankFast 20 32 9 15 rad20_32 quota20_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 1 bank2_20_32
+def bank2_20_32 : PairBank := eval% S 2 bank3_20_32
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def bank0_20_32 : PairBank := eval%
-  buildStepBankFast 20 32 9 15 rad20_32 quota20_32 stateBankCell sharedEBank
-    panelOnes panelMask outPanelMask round68 padLoOnes padHiOnes 0 bank1_20_32
+def bank1_20_32 : PairBank := eval% S 1 bank2_20_32
+
+def bank0_20_32 : PairBank := eval% S 0 bank1_20_32
 
 def bankAt20_32 : ℕ → PairBank
   | 0 => bank0_20_32 | 1 => bank1_20_32 | 2 => bank2_20_32 | 3 => bank3_20_32
