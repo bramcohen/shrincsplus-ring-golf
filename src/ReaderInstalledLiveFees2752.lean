@@ -191,6 +191,19 @@ theorem installed_hA (ω : {ω : Ω // B.usable ω}) (a' s' : Half) :
   unfold installedA
   rw [dif_pos ω.2]
 
+theorem hit_dq_mid_up_j_bounds (hΔ : GD.Δ = B.layer) (hgate : GD.gate Tf = B.gate)
+    (ω : {ω : Ω // B.usable ω}) (a s : Half) :
+    ind (∃ i < Q - 6, HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+      (GD.Q ω) (GD.zavail ω) i) ≤ installedD0 B GD ω.1 a s ∧
+    ind (∃ i < Q - 6, HitMid (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+      (GD.M ω) (GD.hid ω) i) ≤ installedM B ω.1 a s ∧
+    ind (∃ i < Q - 6, HitUp (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+      (GD.U ω) i) ≤ installedA B GD ω.1 a s ∧
+    (J (states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6)) : ℚ) ≤
+      installedJx B GD ω.1 :=
+  ⟨installed_hD0 B GD ω a s, installed_hM B GD Tf hΔ hgate ω a s,
+    installed_hA B GD ω a s, installed_hJ B GD ω⟩
+
 theorem installed_d0 (ω : Ω) (a' s' : Half) : 0 ≤ installedD0 B GD ω a' s' := by
   unfold installedD0; split_ifs; exact ind_nonneg _; exact le_rfl
 
@@ -352,6 +365,129 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
     exact fibre_hits (e l) (fun x => test l x.1 x.2.1 x.2.2)
       (fun x => hit l x.1 x.2.1 x.2.2) (rate l) (hr0 l) (indep l) (count l)
 
+/-! Necessary conditions for the three installed transfers.
+See docs/reduction/InstalledChargeSupport2752.md. -/
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeter (rateC rateV rateP0)
+
+private theorem classified_count_le (kind : ℕ → Option LiveKind) (n : ℕ)
+    (k : LiveKind) (p : Prop) (hp : ∀ i < n, kind i = some k → p) :
+    kindCount kind n k ≤ (n : ℚ) * ind p := by
+  unfold kindCount
+  calc
+    _ ≤ ∑ _i ∈ range n, ind p :=
+      sum_le_sum fun i hi => ind_le_one_of _ _ (hp i (mem_range.mp hi))
+    _ = _ := by simp
+
+private theorem r6_support (ω : {ω : Ω // B.usable ω}) (i : ℕ) (hi : i < Q - 6) :
+    let k := r6Kind B GD ω i
+    (k = some .middle → HitMid (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+      (GD.M ω) (GD.hid ω) i) ∧
+    (k = some .deep ∨ k = some .low → HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω)
+      (B.suffix ω) (GD.Q ω) (GD.zavail ω) i) ∧
+    (k = some .upperS → HitUp (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω) (GD.U ω) i) ∧
+    k ≠ some .guard ∧ k ≠ some .upperI := by
+  dsimp only [r6Kind, dif_pos hi]
+  split_ifs <;> simp <;> first | assumption | exact Or.inl (by assumption)
+
+theorem installedZ_le_M (hΔ : GD.Δ = B.layer) (hgate : GD.gate Tf = B.gate)
+    (ω : Ω) (a s : Half) : installedZ B GD ω a s ≤ installedM B ω a s := by
+  unfold installedZ installedM drawMids
+  by_cases hu : B.usable ω
+  · rw [dif_pos hu, dif_pos hu]
+    let u : {ω // B.usable ω} := ⟨ω,hu⟩
+    have hm : (B.gate u a s).M = GD.M u := by rw [← hgate]; rfl
+    have hh : (B.gate u a s).hid = GD.hid u := by rw [← hgate]; rfl
+    unfold liveZ kindCount middleCount
+    rw [hm, hh, ← hΔ, Fin.sum_univ_eq_sum_range]
+    refine sum_le_sum fun i hi => ind_le_one_of _ _ fun hk => ⟨True.intro, ?_⟩
+    exact (hitMid_iff_mid (GD.Δ u) (B.labels u) (B.tree u) (B.suffix u)
+      (GD.M u) (GD.hid u) i).mp ((r6_support B GD u i (mem_range.mp hi)).1 hk)
+  · rw [dif_neg hu, dif_neg hu]
+
+theorem installedH0_le_D (ω : Ω) (a s : Half) :
+    installedH0 B GD ω a s ≤
+      ((Uniform2754.Menu.m + floorQ) * ((Q - 6 : ℕ) : ℚ)) * installedD0 B GD ω a s := by
+  unfold installedH0 installedD0
+  by_cases hu : B.usable ω
+  · rw [dif_pos hu, dif_pos hu]
+    let u : {ω // B.usable ω} := ⟨ω,hu⟩
+    let p := ∃ i < Q - 6, HitDQ (GD.Δ u) (B.labels u) (B.tree u) (B.suffix u)
+      (GD.Q u) (GD.zavail u) i
+    have hd := classified_count_le (r6Kind B GD u) (Q - 6) .deep p
+      (fun i hi h => ⟨i,hi,(r6_support B GD u i hi).2.1 (.inl h)⟩)
+    have hl := classified_count_le (r6Kind B GD u) (Q - 6) .low p
+      (fun i hi h => ⟨i,hi,(r6_support B GD u i hi).2.1 (.inr h)⟩)
+    have hg := classified_count_le (r6Kind B GD u) (Q - 6) .guard False
+      (fun i hi => (r6_support B GD u i hi).2.2.2.1)
+    simp only [ind, if_false, mul_zero] at hg
+    unfold liveH0
+    rw [add_mul, add_mul, mul_assoc, mul_assoc]
+    exact add_le_add (add_le_of_le_of_nonpos
+      (mul_le_mul_of_nonneg_left hd (by decide +kernel))
+      (mul_nonpos_of_nonneg_of_nonpos (by decide +kernel) hg))
+      (mul_le_mul_of_nonneg_left hl (by decide +kernel))
+  · simp only [dif_neg hu, mul_zero, le_refl]
+
+theorem installedHu_le_A (ω : Ω) (a s : Half) :
+    installedHu B GD ω a s ≤ (rateP0 * ((Q - 6 : ℕ) : ℚ)) * installedA B GD ω a s := by
+  unfold installedHu installedA
+  by_cases hu : B.usable ω
+  · rw [dif_pos hu, dif_pos hu]
+    let u : {ω // B.usable ω} := ⟨ω,hu⟩
+    have hs := classified_count_le (r6Kind B GD u) (Q - 6) .upperS
+      (∃ i < Q - 6, HitUp (GD.Δ u) (B.labels u) (B.tree u) (B.suffix u) (GD.U u) i)
+      (fun i hi h => ⟨i,hi,(r6_support B GD u i hi).2.2.1 h⟩)
+    have hi := classified_count_le (r6Kind B GD u) (Q - 6) .upperI False
+      (fun i h => (r6_support B GD u i h).2.2.2.2)
+    simp only [ind, if_false, mul_zero] at hi
+    unfold liveHu
+    rw [mul_assoc]
+    exact add_le_of_nonpos_of_le (mul_nonpos_of_nonneg_of_nonpos (by decide +kernel) hi)
+      (mul_le_mul_of_nonneg_left hs (by decide +kernel))
+  · simp only [dif_neg hu, mul_zero, le_refl]
+
+private theorem zero_of_transfer (X Y : Ω → Half → Half → ℚ) (c : ℚ)
+    (hc : c < 1) (hx : ∀ ω a s, 0 ≤ X ω a s)
+    (bound : ∀ ω a s, Y ω a s ≤ c * X ω a s)
+    (transfer : (∑ ω, ∑ a, ∑ s, X ω a s) ≤ ∑ ω, ∑ a, ∑ s, Y ω a s) :
+    (∑ ω, ∑ a, ∑ s, X ω a s) = 0 := by
+  have hn : 0 ≤ ∑ ω, ∑ a, ∑ s, X ω a s :=
+    sum_nonneg fun ω _ => sum_nonneg fun a _ => sum_nonneg fun s _ => hx ω a s
+  refine le_antisymm (le_of_not_gt fun pos => ?_) hn
+  have lt := mul_lt_mul_of_pos_right hc pos
+  rw [one_mul] at lt
+  apply (not_le_of_gt lt)
+  refine transfer.trans ?_
+  simp only [Finset.mul_sum]
+  exact sum_le_sum fun ω _ => sum_le_sum fun a _ => sum_le_sum fun s _ => bound ω a s
+
+theorem transfers_force_zero (hΔ : GD.Δ = B.layer) (hgate : GD.gate Tf = B.gate)
+    (hi : Q - 2 ≤ 2 ^ 127)
+    (eD : (∑ ω, ∑ a, ∑ s, installedD0 B GD ω a s) ≤ ∑ ω, ∑ a, ∑ s, installedH0 B GD ω a s)
+    (eM : (∑ ω, ∑ a, ∑ s, installedM B ω a s) ≤ readerGamma * ∑ ω, ∑ a, ∑ s, installedZ B GD ω a s)
+    (eA : (∑ ω, ∑ a, ∑ s, installedA B GD ω a s) ≤ ∑ ω, ∑ a, ∑ s, installedHu B GD ω a s) :
+    (∑ ω, ∑ a, ∑ s, installedD0 B GD ω a s) = 0 ∧
+    (∑ ω, ∑ a, ∑ s, installedM B ω a s) = 0 ∧
+    (∑ ω, ∑ a, ∑ s, installedA B GD ω a s) = 0 := by
+  have hn : ((Q - 6 : ℕ) : ℚ) ≤ 2^127 := by
+    exact_mod_cast (show Q - 6 ≤ 2^127 by omega)
+  refine ⟨zero_of_transfer _ _ _ ?_ (installed_d0 B GD) (installedH0_le_D B GD) eD,
+    zero_of_transfer (installedM B) (fun ω a s => readerGamma * installedZ B GD ω a s)
+      readerGamma (by decide +kernel) (installed_m0 B) ?_ ?_,
+    zero_of_transfer _ _ _ ?_ (installed_a0 B GD) (installedHu_le_A B GD) eA⟩
+  · exact (mul_le_mul_of_nonneg_left hn
+      (show 0 ≤ Uniform2754.Menu.m + floorQ by decide +kernel)).trans_lt (by decide +kernel)
+  · exact fun ω a s => mul_le_mul_of_nonneg_left
+      (installedZ_le_M B GD Tf hΔ hgate ω a s) (by decide +kernel)
+  · simpa only [Finset.mul_sum] using eM
+  · exact (mul_le_mul_of_nonneg_left hn
+      (show 0 ≤ rateP0 by decide +kernel)).trans_lt (by decide +kernel)
+
+#print axioms installedZ_le_M
+#print axioms installedH0_le_D
+#print axioms installedHu_le_A
+#print axioms transfers_force_zero
+
 #print axioms r6_kind_row
 #print axioms not_form_starQuery
 #print axioms not_first_of_star
@@ -360,6 +496,7 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
 #print axioms installed_hD0
 #print axioms installed_hM
 #print axioms installed_hA
+#print axioms hit_dq_mid_up_j_bounds
 #print axioms installed_d0
 #print axioms installed_m0
 #print axioms installed_a0

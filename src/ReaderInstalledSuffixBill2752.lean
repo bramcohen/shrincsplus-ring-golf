@@ -264,6 +264,61 @@ structure ConcreteDirectSpec
     (∑ d : Tp (Q - 6), ind (PairEv e a' s' v u d)) ≤
       floorQ ^ 2 * (h2_2752 + 3 * h3_2752) * (Fintype.card (Tp (Q - 6)) : ℚ)
 
+/-- R.13.6.2. The three families are still inputs. With the current hit-based
+classifier, they also imply vanishing total incidence. -/
+theorem mass_transfer_and_pointwise_budget
+    {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
+    {low : 380724 ≤ Q} {hi : Q - 2 ≤ 2 ^ 127}
+    {input : ShrincsGolf.Input legacy2752.sizes .sign}
+    {sel : (forwardLeaves (domain a Q) (bank a Q)
+        (paidBase (bank a Q) input)).2.2.LiveLeaf
+      (fun k => usable (productFail (L2752 (domain a Q))
+        (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
+          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
+          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
+          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
+    {proj : TagLeafProjection (tagInputs2752 (domain a Q)
+      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
+      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
+      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
+      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
+      (paidBase (bank a Q) input) sel).T.B}
+    {S : ConcretePopulationSpec a Q input sel (proj.panels (domain a Q) _)}
+    (spec : ConcreteDirectSpec a Q low hi input sel proj S) :
+    letI := S.memberTab
+    let GD := WalkGates.installedGridData S.rows Q (sites a Q) S.back
+    let B := S.B
+    (∑ ω, ∑ r, ∑ s, LiveFees.installedD0 B GD ω r s) ≤
+      (∑ ω, ∑ r, ∑ s, LiveFees.installedH0 B GD ω r s) ∧
+    (∑ ω, ∑ r, ∑ s, LiveFees.installedM B ω r s) ≤
+      readerGamma * (∑ ω, ∑ r, ∑ s, LiveFees.installedZ B GD ω r s) ∧
+    (∑ ω, ∑ r, ∑ s, LiveFees.installedA B GD ω r s) ≤
+      (∑ ω, ∑ r, ∑ s, LiveFees.installedHu B GD ω r s) ∧
+    (∀ ω r s, floorQ * LiveFees.installedJx B GD ω + LiveFees.installedH0 B GD ω r s +
+      readerGamma' * LiveFees.installedZ B GD ω r s + LiveFees.installedHu B GD ω r s +
+      floorQ * LiveFees.installedStar B ω r s ≤ LiveFees.installedFee B GD ω r s) ∧
+    (∑ ω, ∑ r, ∑ s, LiveFees.installedD0 B GD ω r s) = 0 ∧
+    (∑ ω, ∑ r, ∑ s, LiveFees.installedM B ω r s) = 0 ∧
+    (∑ ω, ∑ r, ∑ s, LiveFees.installedA B GD ω r s) = 0 := by
+  letI := S.memberTab
+  let GD := WalkGates.installedGridData S.rows Q (sites a Q) S.back
+  let Tf := WalkGates.installedTf S.rows Q (sites a Q) S.back
+  have hΔ : GD.Δ = S.B.layer := WalkGates.installedGridData_Δ S.rows Q (sites a Q) S.back
+  have hgate : GD.gate Tf = S.B.gate := WalkGates.installedGridData_gate S.rows Q (sites a Q) S.back
+  have eD := LiveFees.eD_of_fibre_hits S.B GD spec.famD.C spec.famD.V_fib spec.famD.e
+      spec.famD.test spec.famD.hit spec.famD.rate spec.famD.hr0 spec.famD.hH
+      spec.famD.cover spec.famD.indep spec.famD.count
+  have eM := LiveFees.eM_of_fibre_hits S.B GD spec.famM.C spec.famM.V_fib spec.famM.e
+      spec.famM.test spec.famM.hit spec.famM.hr0 spec.famM.hZ spec.famM.hM_step
+      spec.famM.indep spec.famM.count
+  have eA := LiveFees.eA_of_fibre_hits S.B GD spec.famA.C spec.famA.V_fib spec.famA.e
+      spec.famA.test spec.famA.hit spec.famA.rate spec.famA.hr0 spec.famA.hH
+      spec.famA.cover spec.famA.indep spec.famA.count
+  exact ⟨eD,eM,eA,LiveFees.installed_budget S.B GD hΔ,
+    LiveFees.transfers_force_zero S.B GD Tf hΔ hgate hi eD eM eA⟩
+
+#print axioms mass_transfer_and_pointwise_budget
+
 /-- Assembles `RemainingReaderHypotheses a Q input sel proj S` from `ConcreteDirectSpec`, genuinely
 proving D2 (`release_pair`), D5 (`fibre_hits`/`eD_of`), D6 (concrete `r6Kind`/`r6Row`, `hJ`,
 `budget`), and D7 (`hL_pop_of_preExchange`). Remaining open items D1/D3/D4/D8 wait on `carbon-2`
