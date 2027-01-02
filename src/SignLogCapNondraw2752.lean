@@ -1388,6 +1388,34 @@ def rootFromRaw (i : Fin 4) : Option (List Label × List Label) → Root
     let s := stopStep L R
     ⟨L.take ((s + 1) / 2), R.take (s / 2), rootAgree i⟩
 
+/-- The stopped root retains the entire old square when both underlying
+child lists have at least the old width. -/
+theorem rootFromRaw_old_square (i : Fin 4) (L R : List Label) (m : ℕ)
+    (hL : m ≤ L.length) (hR : m ≤ R.length) :
+    disc (rootAgree i) (rootFromRaw i (some (L,R))).left
+      (rootFromRaw i (some (L,R))).right (2*m) =
+      disc (rootAgree i) L R (2*m) := by
+  let x := rootFromRaw i (some (L,R))
+  let y : Root := ⟨L,R,rootAgree i⟩
+  have hs : 2*m ≤ stopStep L R := two_mul_le_stopStep L R hL hR
+  have hx : x.left.take m = L.take m := by
+    change (L.take ((stopStep L R + 1) / 2)).take m = L.take m
+    rw [List.take_take, Nat.min_eq_left (by omega)]
+  have hy : x.right.take m = R.take m := by
+    change (R.take (stopStep L R / 2)).take m = R.take m
+    rw [List.take_take, Nat.min_eq_left (by omega)]
+  have sqx := x.square m (2*m) (by omega)
+  have sqy := y.square m (2*m) (by omega)
+  change disc (rootAgree i) x.left x.right (2*m) =
+    disc (rootAgree i) L R (2*m)
+  calc
+    disc (rootAgree i) x.left x.right (2*m) =
+        disc (rootAgree i) (x.left.take m) (x.right.take m) (2*m) := sqx.symm
+    _ = disc (rootAgree i) (L.take m) (R.take m) (2*m) := by rw [hx,hy]
+    _ = disc (rootAgree i) L R (2*m) := sqy
+
+#print axioms rootFromRaw_old_square
+
 def rootOf (z : Q → Ans) : Root := rootFromRaw i (M.rawPhys z)
 def rootSlot (ω : Fin M.T → Ans) : Root := rootFromRaw i (M.rawSlot ω)
 
