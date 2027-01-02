@@ -15,36 +15,27 @@ def wild5 := [49029699359044326506188936393,9812741692790233478583873767,4663475
 def bill4 := pin s 4 w4 r4 d4 kept4 low4
 def d5 := cache bill4 s.q wild5
 
-theorem check4L0 : List.all [0,1] (part s 4 w4 cached4) = true := by decide +kernel
-theorem check4L1 : List.all [2,3] (part s 4 w4 cached4) = true := by decide +kernel
-theorem check4L2 : List.all [4,5] (part s 4 w4 cached4) = true := by decide +kernel
-theorem check4L3 : List.all [6,7] (part s 4 w4 cached4) = true := by decide +kernel
-theorem check4L4 : List.all [8,9] (part s 4 w4 cached4) = true := by decide +kernel
-theorem check4L5 : List.all [10,11] (part s 4 w4 cached4) = true := by decide +kernel
 theorem rows4 : (List.range (s.q+1)).all (part s 4 w4 cached4) = true := by
-  rw [show List.range (s.q+1) = ([0,1] ++ [2,3] ++ [4,5] ++ [6,7] ++ [8,9] ++ [10,11]) by decide +kernel]
-  simp only [List.all_append,check4L0,check4L1,check4L2,check4L3,check4L4,check4L5,Bool.and_self]
-theorem fineAt4Block0 : List.map (gross (eligible w4) s.q) [0,1,2,3] = (kept4.drop 0).take 4 := by decide +kernel
-theorem fineAt4Block1 : List.map (gross (eligible w4) s.q) [4,5,6,7] = (kept4.drop 4).take 4 := by decide +kernel
-theorem fineAt4Block2 : List.map (gross (eligible w4) s.q) [8,9,10,11] = (kept4.drop 8).take 4 := by decide +kernel
+  apply List.all_eq_true.mpr
+  intro k hk
+  have bound : k < 12 := List.mem_range.mp hk
+  clear hk
+  interval_cases k <;> decide +kernel
 theorem fineAt4 : (List.range (s.q+1)).map (gross (eligible w4) s.q) = kept4 := by
-  rw [show List.range (s.q+1) = ([0,1,2,3] ++ [4,5,6,7] ++ [8,9,10,11]) by decide +kernel]
-  simp only [List.map_append,fineAt4Block0,fineAt4Block1,fineAt4Block2]
-  decide +kernel
-theorem lowAt4Block0 : List.map (gross (reject w5 r4) s.q) [0,1,2,3] = (low4.drop 0).take 4 := by decide +kernel
-theorem lowAt4Block1 : List.map (gross (reject w5 r4) s.q) [4,5,6,7] = (low4.drop 4).take 4 := by decide +kernel
-theorem lowAt4Block2 : List.map (gross (reject w5 r4) s.q) [8,9,10,11] = (low4.drop 8).take 4 := by decide +kernel
+  refine mapEq (by decide +kernel) ?_
+  intro k hk
+  change k ≤ 11 at hk
+  interval_cases k <;> decide +kernel
 theorem lowAt4 : (List.range (s.q+1)).map (gross (reject w5 r4) s.q) = low4 := by
-  rw [show List.range (s.q+1) = ([0,1,2,3] ++ [4,5,6,7] ++ [8,9,10,11]) by decide +kernel]
-  simp only [List.map_append,lowAt4Block0,lowAt4Block1,lowAt4Block2]
-  decide +kernel
-theorem billAt4Block0 : List.map (bill4) [0,1,2,3] = (wild5.drop 0).take 4 := by decide +kernel
-theorem billAt4Block1 : List.map (bill4) [4,5,6,7] = (wild5.drop 4).take 4 := by decide +kernel
-theorem billAt4Block2 : List.map (bill4) [8,9,10,11] = (wild5.drop 8).take 4 := by decide +kernel
+  refine mapEq (by decide +kernel) ?_
+  intro k hk
+  change k ≤ 11 at hk
+  interval_cases k <;> decide +kernel
 theorem billAt4 : (List.range (s.q+1)).map (bill4) = wild5 := by
-  rw [show List.range (s.q+1) = ([0,1,2,3] ++ [4,5,6,7] ++ [8,9,10,11]) by decide +kernel]
-  simp only [List.map_append,billAt4Block0,billAt4Block1,billAt4Block2]
-  decide +kernel
+  refine mapEq (by decide +kernel) ?_
+  intro k hk
+  change k ≤ 11 at hk
+  interval_cases k <;> decide +kernel
 theorem h5 : Saved s 5 w5 d5 :=
   pinned (advance h4 (by decide) rows4) fineAt4 lowAt4 billAt4
 #print axioms h5

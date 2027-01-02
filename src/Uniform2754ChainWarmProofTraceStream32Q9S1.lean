@@ -10,12 +10,11 @@ def r1 := patch s.q (s.rank 1 w1) cached1
 def w2 := clip s.late r1
 def d2 := nextLoss s 1 w1 r1 d1
 
-theorem check1L0 : List.all [0,1,2] (part s 1 w1 cached1) = true := by decide +kernel
-theorem check1L1 : List.all [3,4,5] (part s 1 w1 cached1) = true := by decide +kernel
-theorem check1L2 : List.all [6,7,8] (part s 1 w1 cached1) = true := by decide +kernel
-theorem check1L3 : List.all [9] (part s 1 w1 cached1) = true := by decide +kernel
 theorem rows1 : (List.range (s.q+1)).all (part s 1 w1 cached1) = true := by
-  rw [show List.range (s.q+1) = ([0,1,2] ++ [3,4,5] ++ [6,7,8] ++ [9]) by decide +kernel]
-  simp only [List.all_append,check1L0,check1L1,check1L2,check1L3,Bool.and_self]
+  apply List.all_eq_true.mpr
+  intro k hk
+  have bound : k < 10 := List.mem_range.mp hk
+  clear hk
+  interval_cases k <;> decide +kernel
 theorem h2 : Saved s 2 w2 d2 := advance h1 (by decide) rows1
 #print axioms h2
