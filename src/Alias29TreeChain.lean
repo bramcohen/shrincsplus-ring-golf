@@ -133,10 +133,10 @@ private theorem runChain_loop {image : Image} {base : Word}
         (intro heq; have := congrArg BitVec.toNat heq; simp [Addr.eval, E.eval, hx10, ADDR_HBUF] at this; omega)
     have hf_ec : fetch image u1 = some (.base .ECALL) := by
       rw [CodeAt.fetch_at hcode 27 0x00000073#32 rfl u1 hu1pc, decode_ecall]
-    have hu1_5  : u1.getReg .x5  = 0#64      := by simp [hu1, rcSymPre.res, RegFile.get, E.eval, hx5]
-    have hu1_10 : u1.getReg .x10 = ADDR_HBUF := by simp [hu1, rcSymPre.res, RegFile.get, E.eval, hx10]
-    have hu1_11 : u1.getReg .x11 = 64#64     := by simp [hu1, rcSymPre.res, RegFile.get, E.eval, hx11]
-    have hu1_12 : u1.getReg .x12 = ADDR_HOUT := by simp [hu1, rcSymPre.res, RegFile.get, E.eval, hx12]
+    have hu1_5  : u1.getReg .x5  = 0#64      := by simp [hu1, rcSymPre.res, RegFile.get, RegFile.init, E.eval, hx5]
+    have hu1_10 : u1.getReg .x10 = ADDR_HBUF := by simp [hu1, rcSymPre.res, RegFile.get, RegFile.init, E.eval, hx10]
+    have hu1_11 : u1.getReg .x11 = 64#64     := by simp [hu1, rcSymPre.res, RegFile.get, RegFile.init, E.eval, hx11]
+    have hu1_12 : u1.getReg .x12 = ADDR_HOUT := by simp [hu1, rcSymPre.res, RegFile.get, RegFile.init, E.eval, hx12]
     have hv : hashArgumentsValid u1 = true :=
       hashArgumentsValid_of u1 ADDR_HBUF ADDR_HOUT 1 hu1_10 hu1_11 hu1_12 le_rfl (by decide) (by decide) (by decide) (by decide)
     have hq : hashInput u1 = wireCircuit 1 le_rfl kind layer word1 idx1 idx2 start [nd] := by
@@ -178,9 +178,9 @@ private theorem runChain_loop {image : Image} {base : Word}
     have hw := writeHash_getMem_words u1 ans
     rw [hu1_12] at hw
     have hu1_14 : u1.getReg .x14 = BitVec.ofNat 64 (if useStep1 = true ∧ start = 0 then HI_1 else HI_A) := by
-      simp [hu1, rcSymPre.res, RegFile.get, E.eval, hx14]
+      simp [hu1, rcSymPre.res, RegFile.get, RegFile.init, E.eval, hx14]
     have hu1_16 : u1.getReg .x16 = 1#64 := by
-      simp [hu1, rcSymPre.res, RegFile.get, E.eval, hx16]
+      simp [hu1, rcSymPre.res, RegFile.get, RegFile.init, E.eval, hx16]
     have hregs2 : RegsPreserved runChainClob (writeHash u1 ans)
         (rcSymPost.res.st.toState (writeHash u1 ans)
           (rcSymPost.res.pc.eval (writeHash u1 ans) + ((base + BitVec.ofNat 64 (4 * 28)) - 0x1000#64))) :=
@@ -188,15 +188,15 @@ private theorem runChain_loop {image : Image} {base : Word}
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · simp only [SymState.toState_pc, rcSymPost.res, E.eval, BinOp.eval, writeHash_getReg, hu1_16]
       exact bv_reloc_off base _ _ _ rfl
-    · simp only [SymState.toState_getReg, rcSymPost.res, RegFile.get, E.eval, Addr.eval,
+    · simp only [SymState.toState_getReg, rcSymPost.res, RegFile.get, RegFile.init, E.eval, Addr.eval,
         writeHash_getReg, hu1_12, hw.1]
       split_ifs <;> simp [chainNodeOf_parts, step1NodeOf_parts]
-    · simp only [SymState.toState_getReg, rcSymPost.res, RegFile.get, E.eval, Addr.eval, BinOp.eval,
+    · simp only [SymState.toState_getReg, rcSymPost.res, RegFile.get, RegFile.init, E.eval, Addr.eval, BinOp.eval,
         writeHash_getReg, hu1_12, hu1_14, hw.2.1, hw.2.2.1]
       split_ifs with hcond
       · exact (step1NodeOf_parts ans).2.1.symm
       · exact (chainNodeOf_parts ans).2.1.symm
-    · simp only [SymState.toState_getReg, rcSymPost.res, RegFile.get, E.eval, Addr.eval, BinOp.eval,
+    · simp only [SymState.toState_getReg, rcSymPost.res, RegFile.get, RegFile.init, E.eval, Addr.eval, BinOp.eval,
         writeHash_getReg, hu1_12, hu1_14, hw.2.2.1]
       split_ifs with hcond
       · exact (step1NodeOf_parts ans).2.2.symm
@@ -229,18 +229,18 @@ private theorem runChain_loop {image : Image} {base : Word}
         (intro heq; have := congrArg BitVec.toNat heq; simp [Addr.eval, E.eval, hx10, ADDR_HBUF] at this; omega)
     have hf_ec : fetch image u1 = some (.base .ECALL) := by
       rw [CodeAt.fetch_at hcode 27 0x00000073#32 rfl u1 hu1pc, decode_ecall]
-    have hu1_5  : u1.getReg .x5  = 0#64      := by simp [hu1, rcSymPre.res, RegFile.get, E.eval, hx5]
-    have hu1_10 : u1.getReg .x10 = ADDR_HBUF := by simp [hu1, rcSymPre.res, RegFile.get, E.eval, hx10]
-    have hu1_11 : u1.getReg .x11 = 64#64     := by simp [hu1, rcSymPre.res, RegFile.get, E.eval, hx11]
-    have hu1_12 : u1.getReg .x12 = ADDR_HOUT := by simp [hu1, rcSymPre.res, RegFile.get, E.eval, hx12]
+    have hu1_5  : u1.getReg .x5  = 0#64      := by simp [hu1, rcSymPre.res, RegFile.get, RegFile.init, E.eval, hx5]
+    have hu1_10 : u1.getReg .x10 = ADDR_HBUF := by simp [hu1, rcSymPre.res, RegFile.get, RegFile.init, E.eval, hx10]
+    have hu1_11 : u1.getReg .x11 = 64#64     := by simp [hu1, rcSymPre.res, RegFile.get, RegFile.init, E.eval, hx11]
+    have hu1_12 : u1.getReg .x12 = ADDR_HOUT := by simp [hu1, rcSymPre.res, RegFile.get, RegFile.init, E.eval, hx12]
     have hu1_13 : u1.getReg .x13 = packHdr0 0 kind layer idx1 idx2 start 0 := by
-      simp [hu1, rcSymPre.res, RegFile.get, E.eval, hx13]
+      simp [hu1, rcSymPre.res, RegFile.get, RegFile.init, E.eval, hx13]
     have hu1_14 : u1.getReg .x14 = BitVec.ofNat 64 (if useStep1 = true ∧ start = 0 then HI_1 else HI_A) := by
-      simp [hu1, rcSymPre.res, RegFile.get, E.eval, hx14]
+      simp [hu1, rcSymPre.res, RegFile.get, RegFile.init, E.eval, hx14]
     have hu1_16 : u1.getReg .x16 = BitVec.ofNat 64 (k + 2) := by
-      simp [hu1, rcSymPre.res, RegFile.get, E.eval, hx16]
+      simp [hu1, rcSymPre.res, RegFile.get, RegFile.init, E.eval, hx16]
     have hu1_17 : u1.getReg .x17 = (1#64 <<< 33) := by
-      simp [hu1, rcSymPre.res, RegFile.get, E.eval, hx17]
+      simp [hu1, rcSymPre.res, RegFile.get, RegFile.init, E.eval, hx17]
     have hv : hashArgumentsValid u1 = true :=
       hashArgumentsValid_of u1 ADDR_HBUF ADDR_HOUT 1 hu1_10 hu1_11 hu1_12 le_rfl (by decide) (by decide) (by decide) (by decide)
     have hq : hashInput u1 = wireCircuit 1 le_rfl kind layer word1 idx1 idx2 start [nd] := by
@@ -313,21 +313,21 @@ private theorem runChain_loop {image : Image} {base : Word}
       exact ih (start + 1) (by omega)
         (if useStep1 = true ∧ start = 0 then step1NodeOf ans else chainNodeOf ans)
         (rcSymPost.res.st.toState (writeHash u1 ans) pcPost) hpc2
-        (by simp [rcSymPost.res, RegFile.get, E.eval, hu1_5])
-        (by simp [rcSymPost.res, RegFile.get, E.eval, hu1_10])
-        (by simp [rcSymPost.res, RegFile.get, E.eval, hu1_11])
-        (by simp [rcSymPost.res, RegFile.get, E.eval, hu1_12])
-        (by simp [rcSymPost.res, RegFile.get, E.eval, BinOp.eval, hu1_13, hu1_17]; exact packHdr0_add_step kind layer idx1 idx2 start (by omega))
-        (by simp [rcSymPost.res, RegFile.get, E.eval, HI_A])
-        (by simp [rcSymPost.res, RegFile.get, E.eval, BinOp.eval, hu1_16, hdec])
-        (by simp [rcSymPost.res, RegFile.get, E.eval, hu1_17])
-        (by simp only [SymState.toState_getReg, rcSymPost.res, RegFile.get, E.eval, Addr.eval, writeHash_getReg, hu1_12, hw.1]
+        (by simp [rcSymPost.res, RegFile.get, RegFile.init, E.eval, hu1_5])
+        (by simp [rcSymPost.res, RegFile.get, RegFile.init, E.eval, hu1_10])
+        (by simp [rcSymPost.res, RegFile.get, RegFile.init, E.eval, hu1_11])
+        (by simp [rcSymPost.res, RegFile.get, RegFile.init, E.eval, hu1_12])
+        (by simp [rcSymPost.res, RegFile.get, RegFile.init, E.eval, BinOp.eval, hu1_13, hu1_17]; exact packHdr0_add_step kind layer idx1 idx2 start (by omega))
+        (by simp [rcSymPost.res, RegFile.get, RegFile.init, E.eval, HI_A])
+        (by simp [rcSymPost.res, RegFile.get, RegFile.init, E.eval, BinOp.eval, hu1_16, hdec])
+        (by simp [rcSymPost.res, RegFile.get, RegFile.init, E.eval, hu1_17])
+        (by simp only [SymState.toState_getReg, rcSymPost.res, RegFile.get, RegFile.init, E.eval, Addr.eval, writeHash_getReg, hu1_12, hw.1]
             split_ifs <;> simp [chainNodeOf_parts, step1NodeOf_parts])
-        (by simp only [SymState.toState_getReg, rcSymPost.res, RegFile.get, E.eval, Addr.eval, BinOp.eval, writeHash_getReg, hu1_12, hu1_14, hw.2.1, hw.2.2.1]
+        (by simp only [SymState.toState_getReg, rcSymPost.res, RegFile.get, RegFile.init, E.eval, Addr.eval, BinOp.eval, writeHash_getReg, hu1_12, hu1_14, hw.2.1, hw.2.2.1]
             split_ifs with hc
             · exact (step1NodeOf_parts ans).2.1.symm
             · exact (chainNodeOf_parts ans).2.1.symm)
-        (by simp only [SymState.toState_getReg, rcSymPost.res, RegFile.get, E.eval, Addr.eval, BinOp.eval, writeHash_getReg, hu1_12, hu1_14, hw.2.2.1]
+        (by simp only [SymState.toState_getReg, rcSymPost.res, RegFile.get, RegFile.init, E.eval, Addr.eval, BinOp.eval, writeHash_getReg, hu1_12, hu1_14, hw.2.2.1]
             split_ifs with hc
             · exact (step1NodeOf_parts ans).2.2.symm
             · exact (chainNodeOf_parts ans).2.2.symm)
@@ -397,9 +397,9 @@ theorem runChain_spec {image : Image} {base : Word}
     rintro t res c ⟨rfl, rfl, rfl⟩ _
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, rfl, rfl⟩
     · change u0.getReg .x1 &&& ~~~1#64 = _; rw [hregs0 .x1 (by decide)]
-    · simp [hu0, rcSym0.res, RegFile.get, E.eval, ha0]
-    · simp [hu0, rcSym0.res, RegFile.get, E.eval, ha1]
-    · simp [hu0, rcSym0.res, RegFile.get, E.eval, ha2]
+    · simp [hu0, rcSym0.res, RegFile.get, RegFile.init, E.eval, ha0]
+    · simp [hu0, rcSym0.res, RegFile.get, RegFile.init, E.eval, ha1]
+    · simp [hu0, rcSym0.res, RegFile.get, RegFile.init, E.eval, ha2]
     · intro r hr; rw [MachineState.getReg_setPC]; exact hregs0 r hr
     · intro a _; rw [MachineState.getMem_setPC]; exact SymState.memEq_of_nil rcMemNil0 s _ a
     · simp [rcSym0.res]
@@ -447,13 +447,13 @@ theorem runChain_spec {image : Image} {base : Word}
           (by simp [Result.obligs, rcSymChk7.res, Oblig.all])
         set u1a := rcSymChk7.res.st.toState u1 _ with hu1a
         have hu1_17 : u1.getReg .x17 = if useStep1 then 1#64 else 0#64 := by
-          simp [hu1, rcSymSetup.res, RegFile.get, E.eval, hu0_regs, ha7]
+          simp [hu1, rcSymSetup.res, RegFile.get, RegFile.init, E.eval, hu0_regs, ha7]
         cases useStep1 with
         | false =>
           refine ⟨u1a, 1, 1, by omega, by omega, hstChk7, ?_, ?_, ?_, SymState.memEq_of_nil rcMemNilChk7 u1 _⟩
           · simp only [hu1a, SymState.toState_pc, rcSymChk7.res, E.eval, CmpOp.eval, hu1_17, ↓reduceIte]
             exact bv_reloc_off base _ _ _ rfl
-          · simp [hu1a, rcSymChk7.res, RegFile.get, E.eval, hu1, rcSymSetup.res, HI_A]
+          · simp [hu1a, rcSymChk7.res, RegFile.get, RegFile.init, E.eval, hu1, rcSymSetup.res, HI_A]
           · intro r _; exact SymState.regsPreserved rcPresChk7All u1 _ r (by simp)
         | true =>
           have hu1apc : u1a.pc = base + BitVec.ofNat 64 (4 * 17) := by
@@ -467,7 +467,7 @@ theorem runChain_spec {image : Image} {base : Word}
           refine ⟨u1b, 2, 2, le_rfl, le_rfl, hstChk7.trans hstSet241, ?_, ?_, ?_, ?_⟩
           · simp only [hu1b, SymState.toState_pc, rcSymSet241.res, E.eval]
             exact bv_reloc_off base _ _ _ rfl
-          · simp [hu1b, rcSymSet241.res, RegFile.get, E.eval, HI_1]
+          · simp [hu1b, rcSymSet241.res, RegFile.get, RegFile.init, E.eval, HI_1]
           · intro r hr
             exact (SymState.regsPreserved rcPresSet241Only u1a _ r hr).trans
               (SymState.regsPreserved rcPresChk7All u1 _ r (by simp))
@@ -480,7 +480,7 @@ theorem runChain_spec {image : Image} {base : Word}
             bne_iff_ne, if_pos hstNe]
           exact bv_reloc_off base _ _ _ rfl
         refine ⟨u1, 0, 0, by omega, by omega, Steps.refl u1, hu1pc, ?_, RegsPreserved.refl _ _, fun _ => rfl⟩
-        simp [hu1, rcSymSetup.res, RegFile.get, E.eval, hstZero, HI_A]
+        simp [hu1, rcSymSetup.res, RegFile.get, RegFile.init, E.eval, hstZero, HI_A]
     obtain ⟨u2, k18, cyc18, hk18, hcyc18, hst18, hu2pc, hu2_14, hu2_regs, hu2_mem⟩ := hreach18
     have hsubInitW0 : CodeAt image (base + BitVec.ofNat 64 (4 * 18)) rcBlkInitW0 := by
       simpa [rcBlkInitW0] using CodeAt.sub hcode 18 4 (by decide)
@@ -494,20 +494,20 @@ theorem runChain_spec {image : Image} {base : Word}
     have hu2_of_u1 : ∀ r : Reg, r ≠ .x14 → u2.getReg r = u1.getReg r := fun r hr =>
       hu2_regs r (by simp [hr])
     have hloop := runChain_loop hcode kind layer idx1 idx2 word1 useStep1 k start hbound nd u3 hu3pc
-      (by simp [hu3, rcSymInitW0.res, RegFile.get, E.eval, hu2_of_u1, hu1, rcSymSetup.res])
-      (by simp [hu3, rcSymInitW0.res, RegFile.get, E.eval, hu2_of_u1, hu1, rcSymSetup.res, ADDR_HBUF])
-      (by simp [hu3, rcSymInitW0.res, RegFile.get, E.eval, hu2_of_u1, hu1, rcSymSetup.res])
-      (by simp [hu3, rcSymInitW0.res, RegFile.get, E.eval, hu2_of_u1, hu1, rcSymSetup.res, ADDR_HOUT])
-      (by simp only [hu3, SymState.toState_getReg, rcSymInitW0.res, RegFile.get, E.eval, BinOp.eval,
+      (by simp [hu3, rcSymInitW0.res, RegFile.get, RegFile.init, E.eval, hu2_of_u1, hu1, rcSymSetup.res])
+      (by simp [hu3, rcSymInitW0.res, RegFile.get, RegFile.init, E.eval, hu2_of_u1, hu1, rcSymSetup.res, ADDR_HBUF])
+      (by simp [hu3, rcSymInitW0.res, RegFile.get, RegFile.init, E.eval, hu2_of_u1, hu1, rcSymSetup.res])
+      (by simp [hu3, rcSymInitW0.res, RegFile.get, RegFile.init, E.eval, hu2_of_u1, hu1, rcSymSetup.res, ADDR_HOUT])
+      (by simp only [hu3, SymState.toState_getReg, rcSymInitW0.res, RegFile.get, RegFile.init, E.eval, BinOp.eval,
             hu2_of_u1 .x13 (by decide), hu2_of_u1 .x15 (by decide)]
-          simp only [hu1, SymState.toState_getReg, rcSymSetup.res, RegFile.get, E.eval, hu0_regs, ha3, ha5]
+          simp only [hu1, SymState.toState_getReg, rcSymSetup.res, RegFile.get, RegFile.init, E.eval, hu0_regs, ha3, ha5]
           exact packHdr0_or_step kind layer idx1 idx2 start (by omega))
-      (by simp [hu3, rcSymInitW0.res, RegFile.get, E.eval, hu2_14])
-      (by simp [hu3, rcSymInitW0.res, RegFile.get, E.eval, hu2_of_u1, hu1, rcSymSetup.res, hu0_regs, ha6])
-      (by simp [hu3, rcSymInitW0.res, RegFile.get, E.eval, BinOp.eval])
-      (by simp [hu3, rcSymInitW0.res, RegFile.get, E.eval, hu2_of_u1, hu1, rcSymSetup.res, hu0_regs, ha0])
-      (by simp [hu3, rcSymInitW0.res, RegFile.get, E.eval, hu2_of_u1, hu1, rcSymSetup.res, hu0_regs, ha1])
-      (by simp [hu3, rcSymInitW0.res, RegFile.get, E.eval, hu2_of_u1, hu1, rcSymSetup.res, hu0_regs, ha2])
+      (by simp [hu3, rcSymInitW0.res, RegFile.get, RegFile.init, E.eval, hu2_14])
+      (by simp [hu3, rcSymInitW0.res, RegFile.get, RegFile.init, E.eval, hu2_of_u1, hu1, rcSymSetup.res, hu0_regs, ha6])
+      (by simp [hu3, rcSymInitW0.res, RegFile.get, RegFile.init, E.eval, BinOp.eval])
+      (by simp [hu3, rcSymInitW0.res, RegFile.get, RegFile.init, E.eval, hu2_of_u1, hu1, rcSymSetup.res, hu0_regs, ha0])
+      (by simp [hu3, rcSymInitW0.res, RegFile.get, RegFile.init, E.eval, hu2_of_u1, hu1, rcSymSetup.res, hu0_regs, ha1])
+      (by simp [hu3, rcSymInitW0.res, RegFile.get, RegFile.init, E.eval, hu2_of_u1, hu1, rcSymSetup.res, hu0_regs, ha2])
       (by rw [hmem3, hu2_mem]; simp [hu1, SymState.toState_getMem, rcSymSetup.res, memEval, Addr.eval, E.eval, hu0_regs, ha4, ADDR_HBUF])
       (by rw [hmem3, hu2_mem]; simp [hu1, SymState.toState_getMem, rcSymSetup.res, memEval, Addr.eval, E.eval, ADDR_HBUF])
       (by rw [hmem3, hu2_mem]; simp [hu1, SymState.toState_getMem, rcSymSetup.res, memEval, Addr.eval, E.eval, ADDR_HBUF])
@@ -543,9 +543,9 @@ theorem runChain_spec {image : Image} {base : Word}
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · change (rcSymFin.res.st.toState v pcFin).getReg .x1 &&& ~~~1#64 = _
       rw [hregAll .x1 (by decide)]
-    · simp [rcSymFin.res, RegFile.get, E.eval, hv28]
-    · simp [rcSymFin.res, RegFile.get, E.eval, hv29]
-    · simp [rcSymFin.res, RegFile.get, E.eval, hv30]
+    · simp [rcSymFin.res, RegFile.get, RegFile.init, E.eval, hv28]
+    · simp [rcSymFin.res, RegFile.get, RegFile.init, E.eval, hv29]
+    · simp [rcSymFin.res, RegFile.get, RegFile.init, E.eval, hv30]
     · intro r hr; rw [MachineState.getReg_setPC]; exact hregAll r hr
     · intro a ha; rw [MachineState.getMem_setPC, SymState.memEq_of_nil rcMemNilFin]; exact (hmemPre.trans hvMem) a ha
     · simp [ExecCost.add, rcSym0.res, rcSymSetup.res, rcSymInitW0.res, rcSymFin.res]; omega

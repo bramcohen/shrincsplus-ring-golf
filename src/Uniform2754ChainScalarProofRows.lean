@@ -1,3 +1,4 @@
+import Uniform2754ChainScalarProofProject
 import Uniform2754ChainScalarProofSpectrum
 import Uniform2754ChainScalarProofSample
 import Uniform2754ChainScalarProofExchange

@@ -247,7 +247,13 @@ private theorem run (c : TopCall.Code im b) (pc : s.pc = b + 0x10)
     (tip : CodeAt im p TopHash.code) (init : FirstInit im b p) :
     SimRun im s (hQuery (TopHash.packet (words s))) 61149 (result (p+308) s) := by
   obtain ⟨i,j,hi,hj,r⟩ := exact_run c pc tip init
-  exact r.conseq hi fun _ _ _ ⟨⟨here,saved⟩,rfl⟩ _ => ⟨here,saved,hi,hj,rfl,rfl⟩
+  apply r.conseq hi
+  intro u a cost hp _
+  obtain ⟨⟨here, saved⟩, cost_eq⟩ := hp
+  change u.pc = p+308 ∧ Stored s u a ∧ cost.steps ≤ 61149 ∧
+    cost.cycles ≤ 61296 ∧ cost.blocks = 1 ∧ cost.calls = 1
+  rw [cost_eq]
+  exact ⟨here, saved, hi, hj, rfl, rfl⟩
 
 theorem keygen (pc : s.pc = 0x1158) :
     SimRun Keygen.Image2752.image s (hQuery (TopHash.packet (words s))) 61149
