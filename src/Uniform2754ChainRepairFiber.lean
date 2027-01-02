@@ -72,7 +72,6 @@ theorem identify {b' : Bucket n} {x' : Ticket} {v' : Role}
     rw [simulated,m] at a
     exact Nat.add_left_cancel (lit.unique a c)
   exact Prod.ext t (Timing.offsetEq pay pay' t m)
-#print axioms identify
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

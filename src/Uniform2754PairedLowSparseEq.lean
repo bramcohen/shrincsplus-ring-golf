@@ -20,5 +20,4 @@ theorem totalEq (u q D : ℕ) : total u q D = result registered u q D false := b
   rw [total,sparseRollEq];rfl
 theorem eqQuick (u q D : ℕ) : total u q D = quickTotal registered u q D false := by
   rw [totalEq,quickTotalEq]
-#print axioms totalEq
 end Alias29.PairLite.Tape.P1

@@ -74,7 +74,5 @@ theorem amountExact (hi : layer i=0) (last : ℕ → Curve) (h : ∀ n j, 0 ≤ 
         ∏ j, priceOne x (paths i x a j) seven := by
   rw [exactRoute i x last seven hi l a ha,rankExact _ _ _ hi,max_eq_right (rankNN _ _ _ _ (h _) _ _)]
 
-#print axioms amountExact
-#print axioms shiftExact
 end
 end Short2755.Primary.Trio.Track.Block

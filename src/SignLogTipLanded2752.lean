@@ -50,7 +50,6 @@ private theorem first_reply (f : LogHeap.First l s t) (a : BitVec 256) :
     change (LowerFrames.Packet.request l t).getMem 0x2008 = _
     exact LogHeap.Packet.input f 1 (by decide)
 
-
 theorem land (h : Hash) (f : LogHeap.First l u v) :
     let z := replied l h u v
     let a := h (LowerFrames.Packet.query l u)

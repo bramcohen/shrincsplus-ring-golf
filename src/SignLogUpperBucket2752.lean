@@ -85,11 +85,4 @@ theorem Shows.space (a : Shows m F.recs xs) (x : Label) (pos : 0 < m) (small : m
   simp [List.filter_append] at bound
   omega
 
-#print axioms Shows.snoc
-#print axioms Shows.link
-#print axioms Shows.unique
-#print axioms shade_lt
-#print axioms color_eq
-#print axioms Shows.bucket
-#print axioms Shows.space
 end Alias29.U2752.LogHeap.Logical.Upper

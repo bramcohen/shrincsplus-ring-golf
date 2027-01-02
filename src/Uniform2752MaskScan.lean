@@ -177,10 +177,5 @@ theorem law_scan (L : SecretKey → Layout D) (S : Scans L) :
     Laws (original D) (mask L (witness S)) :=
   law_mask L (witness S) (bounds S)
 
-#print axioms Scan.field_scan
-#print axioms Scan.fails_install
-#print axioms offers_le_card
-#print axioms bounds
-#print axioms law_scan
 end
 end Uniform2752.Reuse.Mask

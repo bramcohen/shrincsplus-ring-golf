@@ -52,7 +52,4 @@ theorem actual {w : Row} (hw : w ∈ tightTable) (xs : List Background) (u f : �
   · exact (mul_le_mul_of_nonneg_right hf (by norm_num : (0:ℚ) ≤ 2^127)).trans
       (table w hw).2.2.2.le
 
-#print axioms actual
-#print axioms table
-#print axioms fill
 end Short2755.Primary.Grid.Join.Measure.Cap

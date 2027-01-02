@@ -61,7 +61,5 @@ theorem supply {q : ℕ} {a : Trial I q} {p z : ℚ} {other b : I → ℚ}
     Inputs L a p w z (pull v π) other b :=
   ⟨r.light,r.extra,fun j i => nn j (π i),passCounts h cnt,r.cover,r.high,r.reduction,
     passFits h cl,passFits h raw,r.comparison,r.remainder⟩
-#print axioms fst
-#print axioms supply
 end
 end Short2755.Primary.RootGame.Assemble

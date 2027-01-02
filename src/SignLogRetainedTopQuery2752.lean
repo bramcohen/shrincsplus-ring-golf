@@ -114,12 +114,5 @@ theorem folded (same : Agree (13+i.val) (table es) Y) (sum : k+n = 42)
     rw [q] at path
     exact ih (by omega) path
 
-#print axioms oneBlock
-#print axioms single
-#print axioms triple
-#print axioms plain
-#print axioms pairAt
-#print axioms fromPrefix
-#print axioms folded
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.TopChain
 end

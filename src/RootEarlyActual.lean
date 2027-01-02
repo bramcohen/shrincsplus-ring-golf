@@ -45,8 +45,5 @@ def onTrial (A : I → ProbComp Bool) (B : I → ProbComp D) (C : I → ProbComp
     FactorialCount (jointLaw μ (fun i => (actual T (A i) (B i) (C i) (play i) q l).law)) q :=
   jointLaw.count μ _ (fun i => actualCount T (A i) (B i) (C i) (play i) q l)
 
-#print axioms actualCount
-#print axioms actualBound
-#print axioms onTrial
 end
 end Short2755.Primary.RootGame.Counter92

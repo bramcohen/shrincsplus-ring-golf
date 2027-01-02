@@ -37,5 +37,4 @@ theorem returned_path {post : MachineState → Prop}
   rw [calls_root]
   exact ⟨t,n,out.pc,hit,pair,chosen,kept,le,run⟩
 
-#print axioms returned_path
 end Alias29.U2752.Top.Mem.SignerHeap

@@ -51,7 +51,5 @@ theorem contact {i : Fin 31} {a b : ℕ}
   apply (remaining i).mpr
   intro x
   exact (witness (fun v => dp i v x) (pattern x) (cost x) (nn x) (cover x)).trans (cap x)
-#print axioms witness
-#print axioms contact
 end
 end Short2755.Primary.Trio.Joint

@@ -62,6 +62,5 @@ def signing
   moves := moves_run (candidate_strong R G loaded) loaded
   rates := rates_run (candidate_strong R G loaded) loaded
 
-#print axioms signing
 end
 end Uniform2752.GiveUp

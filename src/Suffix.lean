@@ -69,6 +69,4 @@ theorem partition (p : Pth U) (f : Pth U → ℚ) :
       hset, sum_image (inject p).injOn, hpart]
   simp only [sum_range_succ, sum_range_zero, zero_add, hdiag, sum_singleton, self]
   ring
-#print axioms partition
-#print axioms sizes
 end Short2755.Primary.EndPairs

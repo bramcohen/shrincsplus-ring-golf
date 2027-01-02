@@ -37,6 +37,5 @@ theorem mono (S : Sheet) (hs : 0 ≤ S.scale) {x y : ℚ} (h : x ≤ y) : charge
   unfold charge
   exact mul_le_mul_of_nonneg_left (by linarith only [h]) hs
 
-#print axioms mono
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ledger2752

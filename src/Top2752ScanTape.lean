@@ -437,7 +437,4 @@ theorem nextP_grows (fed : Fed τ h T) (rich : Rich τ) : ∀ S : Shape, WF S �
         · show (es ++ _).length = es.length + 1
           rw [List.length_append, List.length_singleton]
 
-#print axioms fillP_spec
-#print axioms nextP_grows
-
 end Alias29.U2752.Top.Tape

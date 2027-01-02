@@ -43,6 +43,5 @@ theorem early_ceiling (k : Fin 3) :
     ceiling (Event.width k*2^(5-k.val)) * 512 ≤ Event.width k*2^(5-k.val) := by
   fin_cases k <;> decide
 
-#print axioms joint_rate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

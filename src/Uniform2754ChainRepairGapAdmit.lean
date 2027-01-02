@@ -32,6 +32,5 @@ def branchFee (u b c : ℕ) (g : Fin n → Status) (q : Fin n → Choice) :=
 
 theorem branchPos (u b c : ℕ) (g : Fin n → Status) (q : Fin n → Choice) :
     0 ≤ branchFee u b c g q := prod_nonneg (fun _ _ => shortPos ..)
-#print axioms branchPos
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

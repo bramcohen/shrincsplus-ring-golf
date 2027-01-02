@@ -61,6 +61,5 @@ theorem increasing (k : Fin 3) : Monotone (fun n => hits (full k) n []) := by
   intro n
   exact (umean_const Choice _).symm.le.trans (umean_mono fun x =>
     more k n (show [] ⊆ [x] by simp))
-#print axioms increasing
 end
 end Short2755.Primary.RootGame.PrefixMean

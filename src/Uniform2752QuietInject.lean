@@ -104,7 +104,4 @@ theorem inject_le {X K : Type} [DecidableEq X] (p : X → Path) (key : X → K) 
     rw [Finset.card_pair hne] at hc
     norm_num at hc
 
-#print axioms tl_inj
-#print axioms count_sil
-#print axioms inject_le
 end Short2755.Primary.RootGame.Alias29.Reentry

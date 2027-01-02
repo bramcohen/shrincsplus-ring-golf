@@ -148,7 +148,4 @@ theorem blocked (ok : inv fs (mem s)) (p : Place) :
   · rintro (⟨⟨q,f⟩, hq, he, h⟩|⟨⟨q,f⟩, hq, he, h⟩) <;>
       cases he <;> exact ⟨_, hq, h⟩
 
-#print axioms initial
-#print axioms preserve
-#print axioms blocked
 end Alias29.U2752.Signer.Scan.Bitmap

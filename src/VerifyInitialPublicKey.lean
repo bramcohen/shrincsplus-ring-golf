@@ -48,5 +48,4 @@ theorem initialState_verify_getByte_publicKey (submission : Submission)
     haddr, getByte_writeBytesAsWords_eq _ _ _ hal' hb' j (by omega)]
   simp [bytes, hj]
 
-#print axioms initialState_verify_getByte_publicKey
 end ShrincsGolfCandidate.S2795.Machine.Base

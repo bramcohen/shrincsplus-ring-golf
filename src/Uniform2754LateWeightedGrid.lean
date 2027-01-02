@@ -5,7 +5,6 @@ import Uniform2754LateWeightedTags
 factor, and a table indexed by the four remaining state variables. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 open Rank
 structure Tariff where
   C : ℚ
@@ -79,5 +78,4 @@ theorem child_nn (ok : A.Good) (gd : D.Good) (k d : ℕ) (f : Bool)
     · exact ticket_nn ok _
     · exact zero_le_one
 
-#print axioms child_nn
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

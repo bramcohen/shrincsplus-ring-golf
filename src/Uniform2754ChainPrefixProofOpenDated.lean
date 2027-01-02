@@ -12,11 +12,9 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
 
 open Reentry.Ordinary2754
-
 
 variable {i : ℕ} {p : Tapes (Fin n)} {y g : ℤ} {xs ys : Demand n}
 open LateCount.Full
@@ -41,8 +39,6 @@ theorem sideDated (e : Split (siblingFrame w i) p (i+1) y g xs ys)
     rw [dated,min_eq_right (le_of_not_ge (show ¬cheap a from (mem_filter.mp ha).2))]
     exact Nat.pow_le_pow_right (by decide) (by omega)
 
-
-#print axioms sideDated
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

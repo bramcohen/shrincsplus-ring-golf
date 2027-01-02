@@ -13,10 +13,8 @@ open Short2755.Primary.RootGame.Alias29.Reentry.BlockCut
 variable {I J X R : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
     [Fintype X] [CommSemiring R]
 
-
 variable (depart : X → ℕ) (tag : X → Ranks) (x : I → X)
     (arrive : J → Run) (aux : J → Ranks) (target : Ranks) (A : Finset (Fin 4))
-
 
 open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last
 open Short2755.Primary.RootGame.Alias29.Contacts.Masks (ind)
@@ -52,7 +50,6 @@ theorem lifted_mask (I : Type) [Fintype I] [DecidableEq I] (h : ∀ j, activatio
       ∑ x : I → X, survivorsAt depart x arrive wt cost n * ind (unearned depart tag x arrive aux target = M) := by
   simp_rw [computed_ok depart tag arrive aux target _ wt cost I h]
   exact exact_mask .. 
-#print axioms lifted_mask
 
 end
 end Alias29.U2754.BlockLift

@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open PhysicalRanks Paired
 variable {D : Finset Seed} {T K : Finset (Fin n)} {S : Fin n → Finset Seed}
@@ -72,7 +71,6 @@ theorem uniformInput {g : Status} (h : g=.pending ∨ g=.centered)
   simp only [sum_boole,crude,true_or,if_true]
   refine (sum_le_sum (fun c _ => uniformStamp w D e c)).trans ?_
   rw [sum_const,card_univ,cardColumn,nsmul_eq_mul,Nat.cast_ofNat,mul_comm]
-#print axioms uniformInput
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

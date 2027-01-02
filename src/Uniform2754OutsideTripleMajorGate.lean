@@ -138,8 +138,5 @@ theorem zero (h : n < threshold k.val j) : occurrenceCost (deepAt j) k n = 0 := 
     fun d => (not_le.mpr h) (necessary d hi)
   simp [occurrenceCost,Masks.ind,no,avgConst]
 
-#print axioms tripleZero
-#print axioms shapeZero
-#print axioms zero
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Major

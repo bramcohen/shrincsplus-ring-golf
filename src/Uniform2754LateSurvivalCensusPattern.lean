@@ -157,8 +157,6 @@ theorem censusPattern (p : Profile) :
   exact sum_le_sum_of_subset_of_nonneg sub fun D _ _ =>
     mul_nonneg (probNN _) (costOf_nonneg _ _ _)
 
-#print axioms censusPattern
-
 end Alive
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

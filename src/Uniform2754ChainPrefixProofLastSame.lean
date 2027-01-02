@@ -9,27 +9,18 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 open _root_.Alias29.CDF
 variable (b : Fin 11) (c u k : ℕ) (p : Bool → ℕ) (m : Mask) (t : Quad) (R : ℕ)
 
 open _root_.Alias29 RapidRank
 variable (T L : ℕ) (d : Mask) (neg : Bool)
-
-
-
-
 
 theorem finalOff (i : Fin 4) :
     shortOff b 3 t R i = offAmount b.val false t R i := by
@@ -74,7 +65,6 @@ theorem lastSigned (d : Mask) (hb : 2 ≤ b.val) :
   simp only [Nat.cast_mul,←sub_mul,sub]
   split <;> norm_num <;> ring
 
-
 variable (i flag : Bool)
 def lastEval :=
   ∑ d : Mask, if byFlag i d = flag ∧ fits 3 d then
@@ -99,7 +89,6 @@ theorem lastAdd (hb : 2 ≤ b.val) :
     exact_mod_cast a
   simp
 
-#print axioms lastAdd
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

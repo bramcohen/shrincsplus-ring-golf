@@ -84,10 +84,6 @@ theorem guardIff (hw : 0 < w) (hk : k ≤ w) :
   intro i _
   rw [Nat.and_two_pow_sub_one_eq_mod,Nat.mod_eq_of_lt (small i)]
 
-#print axioms guardIff
-
-#print axioms vecDigit
-#print axioms onesDrop
 variable {t scale work idx x y : ℕ}
 
 theorem seedEq (hw : 0 < w) : scale * ones w t = vec w t (fun _ => scale) := by
@@ -119,5 +115,4 @@ theorem shorter {m : ℕ} (le : m ≤ n) (zero : ∀ j, m ≤ j → f j = 0) :
   intro i _ hi
   rw [zero i (Nat.le_of_not_gt (fun e => hi (mem_range.mpr e))),zero_mul]
 
-#print axioms guardSeed
 end Uniform2754.SideEval.Wide

@@ -14,5 +14,4 @@ private theorem part384 : chunk book earlyJobs 179 fourth 0 4 384 72 = (eval% ch
 theorem E00C0H4 : numerator 0 4 = (get (Rolling.lookup candidate78 0) 4 : ℤ) := by
   have h := glue 384 72 (glue 288 96 (glue 192 96 (glue 96 96 (part0) part96) part192) part288) part384
   exact (earlyDone fourth_eq h).trans (by decide +kernel)
-#print axioms E00C0H4
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Reduced

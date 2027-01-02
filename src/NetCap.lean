@@ -35,7 +35,5 @@ theorem shift (w : Row) (hw : w ∈ tightTable) {u : ℚ} (h : u ≤ 2/3) :
   exact (add_le_add (mul_le_mul_of_nonneg_left
     (add_le_add le_rfl (mul_le_mul_of_nonneg_right h nn)) (by unfold cutoff; positivity))
     le_rfl).trans b
-#print axioms ratio
-#print axioms shift
 end
 end Short2755.Primary.RootGame.Net

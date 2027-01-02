@@ -11,29 +11,17 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
-
-
-
-
-
 
 open GapEdges
 
 open LateCount LateCount.Full Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
 
-
-
-
-
 open Forest Forest.Walk
 
 namespace Arrival
 variable {D : Band Tile} {g l r stop t : ℤ} {xs : List Tile}
-
-
 
 variable {p : Tile → ℚ} {U : Finset Tile} {F : ℤ → ℤ → ℚ} {N : ℤ}
 
@@ -66,7 +54,6 @@ theorem prefixes (w : Forward D U g N p F) (d : ℕ) :
     intro e m
     have k := mem_Ico.mp (mem_product.mp (mem_filter.mp m).1).2
     exact appendCost w.nn G e (le e.2 _ k.1 (by omega) (by omega))
-#print axioms prefixes
 end Arrival
 end SheetMass
 end

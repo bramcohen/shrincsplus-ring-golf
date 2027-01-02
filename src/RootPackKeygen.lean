@@ -60,6 +60,4 @@ theorem finalPath {budget : Nat}
   obtain ⟨_, step, result⟩ := finish halt at32 pc out.regLow out.regHigh
   exact .finish (st.trans step) room result
 
-#print axioms finish
-#print axioms finalPath
 end Alias29.U2752.RootPack

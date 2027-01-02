@@ -84,7 +84,6 @@ theorem decode_eq (hj : j < 44) (s : ∀ i, Exit k x b a own i)
     simp only [readLane, Exit.stopAt, Exit.status, Exit.offset, if_neg (by omega : r ≠ 0),
       if_neg c, if_true, fr.1 r le_rfl, displacement_eq lo hi site]
 
-#print axioms decode_eq
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

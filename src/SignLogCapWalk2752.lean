@@ -80,7 +80,4 @@ theorem request_win {old decoded : MachineState} {n k : ℕ}
   unfold fuel
   omega
 
-#print axioms ordered_win
-#print axioms request_win
-
 end Alias29.U2752.SignerLog.Scan.Offers

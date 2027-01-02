@@ -122,8 +122,4 @@ theorem Layout.lazy_run (h : Layout s n) (block : CodeAt im base code) (pc : s.p
   · intro q ne
     rw [saved.mem,kept .x4 (by decide),if_neg ne]
 
-#print axioms Next.cost
-#print axioms scanCost_bound
-#print axioms Ready.exact_scan
-#print axioms Layout.lazy_run
 end Alias29.U2752.TopTwins

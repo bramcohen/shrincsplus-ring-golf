@@ -185,8 +185,4 @@ theorem PairReady.prep (h : PairReady s) (block : CodeAt im base code) (pc : s.p
     Steps im s 13 13 (pairState s base) :=
   h.prep_shared (.full block) pc
 
-#print axioms keygen
-#print axioms signer
-#print axioms TipReady.prep
-#print axioms PairReady.prep
 end Alias29.U2752.TopHash

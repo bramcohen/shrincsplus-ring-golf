@@ -43,8 +43,6 @@ structure Birth (q : Hash) (p : Place) (L M : Finset (Slot h)) (s u : MachineSta
     (tip : Word) (f b n : ℕ) : Prop extends Growth q p L M s u where
   root : RootAt q M s u u tip f b n
 
-#print axioms RootQuery.move
-#print axioms RootAt.move
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Append

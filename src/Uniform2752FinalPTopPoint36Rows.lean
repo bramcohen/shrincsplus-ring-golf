@@ -72,6 +72,5 @@ theorem witnessed_point2752_36cRows {P : Reentry.Plan} (cert : Reentry.Certified
           (mean_point2752 cert hm) (regular_point2752 cert hr) (high_point2752_92 hh)) data,
       weak, unit, bridge⟩
 
-#print axioms witnessed_point2752_36cRows
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

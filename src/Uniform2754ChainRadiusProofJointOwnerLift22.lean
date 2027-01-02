@@ -88,7 +88,6 @@ theorem envelopeValue {w : Window} {E L : ℕ} {freq : Code → ℕ}
     exact (congrArg quietGroups ed).symm.trans rfl
   exact le_rfl
 
-#print axioms envelopeValue
 end Joint
 end LatePair
 end Duty

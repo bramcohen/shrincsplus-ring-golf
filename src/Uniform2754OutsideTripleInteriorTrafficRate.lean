@@ -89,6 +89,5 @@ theorem scheduledGroups {T : List ℕ} (ρ : ℚ) (hr : 0 ≤ ρ) (supported : D
   have nil : ∀ a : Bucket n, realizes k j r [] a := by simp [realizes]
   simpa only [P,mass,nil,if_true] using h
 
-#print axioms scheduledGroups
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

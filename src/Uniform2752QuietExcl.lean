@@ -40,6 +40,4 @@ theorem emit_silent_excl (x y : Site) (b c : Bool) :
   rw [emit_silent_diff]
   exact diff_silent_iff (sdiff x y) (by unfold sdiff; exact Nat.mod_lt _ (by decide)) b c
 
-#print axioms diff_silent_iff
-#print axioms emit_silent_excl
 end Short2755.Primary.RootGame.Alias29.Reentry

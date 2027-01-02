@@ -157,10 +157,4 @@ theorem execute (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
     to_ht2_framed pc base p.2.2.2.isLt d.row d.cursor heap.children table.top
   exact ⟨o, u, n, c, h.at_ht2 d saved table out frame, run, steps, cycles, run.execute⟩
 
-#print axioms Linked.fields
-#print axioms Linked.at_ht2
-#print axioms AtHT2.fixed
-#print axioms AtHT2.match_iff
-#print axioms AtHT2.cached_leaf
-#print axioms execute
 end Alias29.U2752.Signer.Scan.HT3.Opening

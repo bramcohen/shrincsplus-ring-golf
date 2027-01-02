@@ -51,7 +51,4 @@ theorem signer_route64 (sk : SecretKey) (msg : Message) (h : Hash) :
   exact ⟨t,v,x,z,y,_,_,i,j,n,LeafAll.join prior out.run,by omega,by omega,by omega,by omega,r,prior,out,
     saved.trans (Retained.skip ⟨j,n,out.run⟩ saved.bound out.marks)⟩
 
-#print axioms Loaded.route64
-#print axioms keygen_route64
-#print axioms signer_route64
 end Alias29.U2752.HT3.Launch

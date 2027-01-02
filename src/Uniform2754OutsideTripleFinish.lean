@@ -33,12 +33,5 @@ theorem programSlippage (price : Fin 44 → Rates)
   rw [residualSplit] at res
   linarith only [q,ord,res]
 
-#print axioms programSlippage
-#print axioms secondCeilings
-#print axioms Age.fromProgram
-#print axioms Repair.pooled
-#print axioms Repair.localDrop
-#print axioms Parity.priced
-#print axioms DestinationGuard.jointHistoryBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

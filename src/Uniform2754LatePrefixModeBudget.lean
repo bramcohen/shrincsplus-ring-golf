@@ -55,5 +55,4 @@ theorem moves_sum (i mode : ℕ) :
     · rw [norm_two,scale]
       exact congrArg sumTwo (funext fun a => activate_sum _ _ _ _ _ _ _ _ _ a)
 
-#print axioms moves_sum
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

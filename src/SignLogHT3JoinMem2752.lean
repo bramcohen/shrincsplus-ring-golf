@@ -94,7 +94,4 @@ theorem JMem.move (h : JMem q s f c) (keep : LazyKeep q s t f) (shape : Shape q 
   · rw [same j a, frEnd j b (by omega)]; exact h.ends j a b
   · rw [same j a]; exact h.bound j a b
 
-#print axioms LazyKeep.read
-#print axioms JMem.move
-
 end Alias29.U2752.SignerLog.HT3Walk

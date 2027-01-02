@@ -51,7 +51,5 @@ theorem oldRoom {a b c d e : ℚ}
   · linarith only [total,direct_scaled]
   · linarith only [ha,hb,mean_scaled]
   · linarith only [hc,hd,he]
-#print axioms oldRoom
-#print axioms newRoom
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754

@@ -32,5 +32,4 @@ theorem Submission.termination_of_cycle_ceiling (submission : Submission) {C : N
   Submission.termination_of_cases submission hk hg
     (fun hash input => Submission.verifyBranch_terminates submission hs hC hv hash input)
 
-#print axioms Submission.termination_of_cycle_ceiling
 end ShrincsGolf

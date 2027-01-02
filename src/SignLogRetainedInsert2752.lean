@@ -99,12 +99,5 @@ theorem Archive.root (old : Archive l I h H) :
   unfold rootNext
   split <;> exact ⟨old.restate _ _,trivial⟩
 
-#print axioms Archive.tip
-#print axioms Archive.matchWrite
-#print axioms Archive.appendWrite
-#print axioms Archive.restate
-#print axioms hitTags
-#print axioms Archive.row
-#print axioms Archive.root
 end Alias29.U2752.LogHeap.Logical.Traverse
 end

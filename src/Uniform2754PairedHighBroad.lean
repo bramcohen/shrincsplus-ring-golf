@@ -72,5 +72,4 @@ theorem highStartEq (A : Cells) (u q f k : ℕ) (hu : 1 < u) :
   simp only [highStart,charge,broadGain (roll A u q 0 10),wideEq]
   rw [show wideRoll A u q 10 = broad A u 1 q (expand (wideRoll A 16 q 9)) by
     rw [wideRoll,wideShared A u 16 q 9 (by decide)]]
-#print axioms highStartEq
 end Alias29.PairLite.Tape

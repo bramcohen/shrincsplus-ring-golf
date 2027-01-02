@@ -63,7 +63,5 @@ theorem finalInputs
     (Window.estimateEarly 6 (by decide) (by decide) a)
     (Window.estimateEarly 7 (by decide) (by decide) b)
     (Window.estimateEarly 8 (by decide) (by decide) c)
-#print axioms directCap
-#print axioms finalInputs
 end
 end Short2755.Primary.Trio.Track.Both

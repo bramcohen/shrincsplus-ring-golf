@@ -17,7 +17,6 @@ open Wide.History2754.Witness.Repeated Bands
 
 variable {g : H → Status} {u : ℕ} {j : H}
 
-
 def padded (k : ℕ) (f : Bool → ℚ) : Cost := (max (f false) (k*f true),f true)
 
 def Bounded (f : Bool → ℚ) (a : ℚ) (g : Bool → ℚ) :=
@@ -81,8 +80,5 @@ theorem freshCap (C : Finset Wide.Ticket) (w : ℕ) (u : ℕ) (s : Status) (f : 
   intro t ht
   exact ⟨t.nonneg _ _ _,(high t ht).trans_eq (by ring)⟩
 
-#print axioms within
-#print axioms freshCap
-#print axioms shareCap
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

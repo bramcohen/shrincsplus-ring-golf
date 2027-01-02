@@ -11,23 +11,9 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
-
-
-
-
-
-
-
-
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 
-
-
 open PhysicalSum.ChainRim.PackedRow
-
 
 theorem shiftedCollapse {q : ℕ} {s : Marked} {rate : ℚ} (hs : Sound s q)
     (ha : 0≤rate) (hb : rate ≤ 2) {F : ℕ → ℚ} (h : ∀ i,0≤F i) :
@@ -100,5 +86,3 @@ theorem coarseEnd (hu : Width u) (h : Accounts u q A D) (hx : Sound x q) (W : Li
   · exact sum_nonneg fun _ _ => mul_nonneg (peakNN ..) (le_max_left ..)
   exact le_rfl
 
-
-#print axioms Adjusted.coarseEnd

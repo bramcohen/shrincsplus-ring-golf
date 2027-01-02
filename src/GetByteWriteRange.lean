@@ -35,5 +35,4 @@ theorem getByte_writeBytesAsWords_ne_range (s : MachineState) (base : Nat)
     simp only [BitVec.toNat_add, BitVec.toNat_ofNat] at h1
     omega
 
-#print axioms getByte_writeBytesAsWords_ne_range
 end ShrincsGolfCandidate.S2795.Machine.Base

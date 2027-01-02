@@ -12,7 +12,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {u t : ℕ}
 
@@ -68,7 +67,6 @@ theorem block_price (b : Fin 11) (eq : b.val = t/4)
     have info := helper_time (mem_filter.mp h).2
     exact mem_filter.mpr ⟨mem_univ _,info.2.2 ((last_date (k:=k) b s eq le close).mp onDate)⟩
 
-#print axioms block_price
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

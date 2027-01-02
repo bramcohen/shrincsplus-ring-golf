@@ -37,8 +37,6 @@ theorem direct_average (near far : â„š) (discount : Bool) (visit leave join : â„
       (near + far) / 2 * visit + (if discount then far / 2 else far) * leave + near / 2 * join := by
   cases discount <;> simp <;> ring
 
-#print axioms direct_parent
-#print axioms direct_average
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

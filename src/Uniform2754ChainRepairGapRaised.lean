@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
@@ -56,7 +55,6 @@ theorem raised (K D : ℕ) (R : Fin n → Spot → ℚ) (pos : ∀ i z,0≤R i z
     rw [card_erase_of_mem ‹z∈S›]
     have := card_pos.mpr ⟨z,‹z∈S›⟩
     omega
-#print axioms raised
 end SheetMass
 namespace Plan
 open SheetMass
@@ -87,7 +85,6 @@ theorem raisedMass (sub : s⊆slotsHere d.w.width d.w.depth) :
   rw [prior,mul_assoc,baseMass]
   exact mul_le_mul_of_nonneg_left (SheetMass.charges _ _ _ _ _ _ a
     (fun i z h => d.feeR z (sub h) i)) (probNN _)
-#print axioms raisedMass
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -73,7 +73,6 @@ theorem FirstSlot.space (data : FirstSlot l t) (ptr : t.getReg .x4 = addr (Lower
   · rw [ptr,data.slot]; exact le_trans (by cases l <;> decide) lo
   · rw [data.parent,data.slot]; exact le_trans (by cases l <;> decide) lo
 
-
 theorem first_vacant (out : Tip.Landed h l u s t) (init : LogHeap.First l u s) :
     Tip.Vacant l (addr (LowerFrames.cut l)) (headSlot l) (Tip.firstAnswer l h u) t := by
   have data := first_slot out init

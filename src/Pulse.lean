@@ -97,7 +97,5 @@ theorem oneTrigger (v x : Path) (n j : ℕ) (h : n+1+j≤44) (h8 : j≤8)
     · rw [show n+1+(j+1)=n+1+1+j by omega]
       exact ih (n+1) (by omega) (by omega) (.inl (nextMatch v x n (by omega) e))
     · exact fun u => afterDeparture v x n (j+1) h h8 c e u.2
-#print axioms recoverPulse
-#print axioms oneTrigger
 end
 end Short2755.Primary.Trio.Track

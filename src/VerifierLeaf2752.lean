@@ -135,8 +135,4 @@ theorem Entry.eval (e : Entry s u l xs) (fields : FixedWire.Fields u sig) (h : H
     run,st.execute,evalWithAnswerFn_map,charge_charge,charge_charge,Nat.zero_add]
   rfl
 
-#print axioms Entry.eval
-#print axioms prices_exact
-#print axioms Entry.sim
-#print axioms Entry.segment
 end Alias29.U2752.Verifier.Leaf

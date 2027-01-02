@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 def suffixCheck (q z B : ℕ) (v : DrawRanks n) (t : Tape) (c : Roles n)
     (k : Option (Finset (Fin n))) (b : Bonus n) (x : Fin n → Seed) :=
@@ -66,7 +65,6 @@ theorem price28 (h : B≤44) (q z : ℕ) (v : DrawRanks n) (t : Tape) (c : Roles
     rw [if_neg eq] at e
     exact bad e
   simp [mass,Masks.ind,empty,avg]
-#print axioms price28
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

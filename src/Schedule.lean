@@ -157,8 +157,6 @@ theorem compare512 (hx : x < 2049) (hz : z i < 2049)
   rw [exact512 t i y gs a init,← ratio]
   exact Nat.mul_le_mul_left _ (bound t z i x gs route hx hz)
 
-#print axioms compare512
-#print axioms exact512
 end ContactSchedule
 
 namespace ContactSchedule

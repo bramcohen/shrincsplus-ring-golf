@@ -63,9 +63,6 @@ theorem receipts (z : Fin 28 → Fin 3 → ℕ)
     WidthRows :=
   fun t ht i => receipt (sourceCuts t) t i (z t i) (bound t ht i) (pay t ht i)
 
-#print axioms positive_unit
-#print axioms receipt
-#print axioms receipts
 end FixedUnit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752.Source2752

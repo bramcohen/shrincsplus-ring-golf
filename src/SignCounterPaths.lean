@@ -119,7 +119,4 @@ theorem visits_of_tails (fits : slots < 2^64)
       · subst k; cases n <;> simp [exhausted] at live
     exact ((Tail.paths tail fits count).2 h can).bind fun _ hv => .next (.inr hv)
 
-#print axioms Tail.paths
-#print axioms local_of_tails
-#print axioms visits_of_tails
 end Alias29.U2752.SignLoop.Counter

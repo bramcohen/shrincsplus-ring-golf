@@ -55,8 +55,4 @@ theorem topBankOfBuilt (a : HT3Coeff.Built h sk s t) : TopBank t := by
   rw [List.getD_eq_getElem _ _ hd,Nat.mul_comm (2^121) 131]
   exact small _ (List.getElem_mem hd)
 
-#print axioms TopBank.move
-#print axioms TopBank.marks
-#print axioms topSlot
-#print axioms topBankOfBuilt
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

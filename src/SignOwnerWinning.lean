@@ -120,6 +120,4 @@ theorem head_agrees (done : Done (tree l) s t a) (yes : drawn s a)
   rw [changed done yes valid sep,unchanged done hi]
   exact common i hi
 
-#print axioms changed
-#print axioms head_agrees
 end Alias29.U2752.Signer.Scan.OwnerFinish

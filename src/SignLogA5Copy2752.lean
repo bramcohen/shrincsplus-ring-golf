@@ -25,10 +25,6 @@ theorem Quiet.refl : Quiet h s s 0 := .ofSteps (.refl _) .refl
 
 theorem Quiet.cast (a : Quiet h s t n) (eq : n = m) : Quiet h s t m := eq ▸ a
 
-#print axioms Quiet.cast
-#print axioms Quiet.ofSteps
-#print axioms Quiet.trans
-#print axioms Quiet.refl
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 
 namespace Alias29.U2752.Signer.Scan.Row2.LogCharge
@@ -125,7 +121,4 @@ theorem quietCopy (q : Hash) (pc : s.pc = 0x6cf8) (base : s.getReg .x2 = 0x18d0)
   refine ⟨t,?_,out⟩
   exact quiet.cast (by omega)
 
-#print axioms quietShort
-#print axioms quietWalk
-#print axioms quietCopy
 end Alias29.U2752.Signer.Scan.Row2.LogCharge

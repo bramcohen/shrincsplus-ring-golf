@@ -60,9 +60,6 @@ theorem fusedScatter_eq (F : Marked → ℕ) (P : Shelf) (k : Fin 3) (q : ℕ) (
   simp only [hv, dualNat]
   simp only [Nat.add_assoc]
 
-#print axioms exchange3
-#print axioms prefix_fold
-#print axioms fusedScatter_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

@@ -27,6 +27,5 @@ theorem ownerReferenceBound (paths : LaunchSupply sk m)
   exact recordBoundEvery p .ht0 (.branch p.2) (fun x => (x,p.2)) 0 p.1 rfl rfl
     ((S sk m sa a).r2 h p).2.2 ready (reach.first (by decide))
 
-#print axioms ownerReferenceBound
 end Alias29.U2752.SignerLog.Scan.TargetStages.Carry
 end

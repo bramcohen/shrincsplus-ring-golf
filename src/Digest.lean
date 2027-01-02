@@ -22,7 +22,6 @@ theorem fuel_exp : 2^483 * 10^340 ≤ 27^340 := by decide +kernel
 theorem fuel : (340:ℚ) ≤ 2^26 * (13/16) * acc ∧ 340 * 2^256 ≤ 2^26 * (Zw * (2^52 * 255^15 * (Q2 * K_MSG))) := by decide +kernel
 theorem tail3 : fs 3 = 1 ∧ fw 3 = 6 ∧ (N 3 : ℚ) * pL 3 ≤ 27/32/2^25 ∧ (Nat.choose (N 3) 6 : ℚ) * pL 3^6 ≤ 1/2^161 := by decide +kernel
 theorem skip_small : ∀ l < 3, (fw l : ℚ) * (2^B l * (q l / 10^7)^14) ≤ 1/2 ∧ fs l ≤ fw l := by decide +kernel
-#print axioms fuel
 end Alt131
 namespace Alt130
 def T1 : Nat := 7
@@ -43,7 +42,6 @@ theorem fuel_exp : 2^483 * 10^340 ≤ 27^340 := by decide +kernel
 theorem fuel : (340:ℚ) ≤ 2^26 * (13/16) * acc ∧ 340 * 2^256 ≤ 2^26 * (Zw * (2^52 * 255^15 * (Q2 * K_MSG))) := by decide +kernel
 theorem tail3 : fs 3 = 1 ∧ fw 3 = 6 ∧ (N 3 : ℚ) * pL 3 ≤ 27/32/2^25 ∧ (Nat.choose (N 3) 6 : ℚ) * pL 3^6 ≤ 1/2^161 := by decide +kernel
 theorem skip_small : ∀ l < 3, (fw l : ℚ) * (2^B l * (q l / 10^7)^14) ≤ 1/2 ∧ fs l ≤ fw l := by decide +kernel
-#print axioms fuel
 end Alt130
 namespace Alt131Long
 def T1 : Nat := 7
@@ -64,5 +62,4 @@ theorem fuel_exp : 2^483 * 10^340 ≤ 27^340 := by decide +kernel
 theorem fuel : (340:ℚ) ≤ 2^26 * (13/16) * acc ∧ 340 * 2^256 ≤ 2^26 * (Zw * (2^52 * 255^15 * (Q2 * K_MSG))) := by decide +kernel
 theorem tail3 : fs 3 = 1 ∧ fw 3 = 6 ∧ (N 3 : ℚ) * pL 3 ≤ 27/32/2^25 ∧ (Nat.choose (N 3) 6 : ℚ) * pL 3^6 ≤ 1/2^161 := by decide +kernel
 theorem skip_small : ∀ l < 3, (fw l : ℚ) * (2^B l * (q l / 10^7)^14) ≤ 1/2 ∧ fs l ≤ fw l := by decide +kernel
-#print axioms fuel
 end Alt131Long

@@ -19,5 +19,4 @@ theorem Saved.after_leaf {u v : MachineState} {h : Hash} {vd : Uniform2752.Count
     Saved z pk a w v :=
   (d.toSaved.pairsEnd pe).keep fun q hq => ld.mem q (hq.imp_right (le_trans (by decide)))
 
-#print axioms Saved.after_leaf
 end Alias29.U2752.Verifier.LayerBudget

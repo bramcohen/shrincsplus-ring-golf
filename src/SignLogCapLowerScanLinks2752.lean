@@ -38,5 +38,4 @@ theorem scan_links (valid : Account.Valid l a) (bound : i < count l)
   rw [mem,dst,previous,if_neg (middle_ne_tag high bound old lt),
     if_neg (middle_ne_tag high bound old (hd.trans lt))]
 
-#print axioms scan_links
 end Alias29.U2752.LogHeap.Meter

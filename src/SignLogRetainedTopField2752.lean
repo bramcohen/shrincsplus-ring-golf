@@ -74,10 +74,5 @@ theorem TopRun.field (run : TopRun x d a t) (paid : PaidKept x) (head : KeptHead
     from Signer.HT3Disclose.joined,BitVec.ofNat_toNat,BitVec.setWidth_eq]
   all_goals rfl
 
-#print axioms DrawRead.topStart
-#print axioms Retained.topMark
-#print axioms Retained.topLast
-#print axioms Retained.topAbsorb
-#print axioms TopRun.field
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

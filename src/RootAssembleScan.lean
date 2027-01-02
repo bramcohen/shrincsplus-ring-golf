@@ -21,6 +21,5 @@ theorem scanFinish (strict : Bool) (q : ℕ) (lo : 761376 ≤ q) (hi : q ≤ 2^1
   intro w hw l h
   obtain ⟨K,I,fk,fi,ν,bad,F,o,a,π,other,b,m,r⟩ := game w hw l h
   exact ⟨K,I,fk,fi,ν,bad,CountCert.scans ν bad F o,a,π,other,b,m,r⟩
-#print axioms scanFinish
 end
 end Short2755.Primary.RootGame.Assemble

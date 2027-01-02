@@ -209,9 +209,5 @@ theorem padded (N d : ℕ) (t : Quad) :
       simp [binScore]
   · simp only [hi, false_and, if_false]
 
-#print axioms padded
-#print axioms bin_signed
-#print axioms ranks
-#print axioms grouped
 end
 end Uniform2754.ChainMask

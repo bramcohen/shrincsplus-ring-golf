@@ -97,7 +97,6 @@ theorem bookOK {R : ℕ} {B : TariffBook} (paid : TariffBookPaid R B) {w : Windo
   have one : histTotal n (Event.width i) d m freq s μ ≤ X μ :=
     (tariffHist ok hi lim pay).trans (liftTariff ok ed hi _ _ _)
   exact one.trans (selectPaid n b (E+L) f s μ X (by rw [eb]; exact hμ))
-#print axioms bookOK
 end Joint
 end LatePair
 end Duty

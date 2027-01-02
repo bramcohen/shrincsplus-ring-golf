@@ -48,6 +48,5 @@ theorem singleBound (r : Row) (hr : r ∈ tightTable) (k : Fin 3)
   exact mul_le_mul_of_nonneg_right (massBound r hr k _ (by have := mem_range.mp hi; omega)
     hl hu) (hf.nn _)
 
-#print axioms singleBound
 end
 end Short2755.Primary.RootGame.CountCert

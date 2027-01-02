@@ -97,9 +97,4 @@ theorem fromInput (kg sg : Image) (input : ShrincsGolf.Input size .verify) (h : 
       show 215 + (k+27) + 396 = 638+k by omega] at e
     exact e
 
-#print axioms AtUnpack.address
-#print axioms AtUnpack.byte
-#print axioms AtUnpack.header
-#print axioms execute
-#print axioms fromInput
 end Alias29.U2752.Verifier.RingDigits

@@ -74,8 +74,6 @@ theorem extraAge {j : Fin n} (h : j ∈ L \ sharedSet r L) :
     exact (h1 rfl).elim
   simp [ageAt,endUnits];omega
   
-#print axioms sameFrequency
-#print axioms extraAge
 theorem freeAny {l : Mask} {u : ℕ} {f : Fin 4 → Bool} {a : Paired.Labeling l (Fin n)}
     (y : Paired.Choices g u 7 f (Paired.role a)) (ey : r=Paired.picked y)
     (hp : p = pickBand g r) :
@@ -162,8 +160,6 @@ theorem withheldSum (y : Paired.Choices g u 7 f (Paired.role a))
   rw [eq,card_sdiff_of_subset (subset_univ _),card_univ,Fintype.card_fin]
   simp
 
-#print axioms ageSum
-#print axioms withheldSum
 def compressed (n : ℕ) (d : Fin 4) (s μ b A : ℕ) (K : ℚ × ℕ → ℕ)
     (x : Data8) (j : ℕ) : Cell :=
   let z := n-s-x .count
@@ -203,8 +199,6 @@ theorem compRowEq (y : Paired.Choices g u 7 f (Paired.role a)) (ey : r=Paired.pi
     priceRow u d m g r = compRow u d m g p (Paired.stays r) (mutedSet r).card := by
   funext v x
   simp only [priceRow,radiusTab,compRow,profileEq y ey hp,(freeAny y ey hp).2,radiusAt]
-
-#print axioms compRowEq
 
 variable {incoming first : Bool}
 def compTotal (u : ℕ) (d : Fin 4) (m : Mask) (g : Fin n → Status)
@@ -264,8 +258,6 @@ theorem supPanel {w : Window} (lim : n ≤ 28) (h : Tagged 7 g w)
       billEnd (Event.width i) w.k (Paired.load p) d incoming first
         (supQuote (Event.width i) d g p incoming) :=
   radiusStackBound lim h hp (supReceipt h.fit.ready)
-
-#print axioms supPanel
 
 end LatePair
 end Duty

@@ -69,9 +69,4 @@ theorem frame (s : MachineState) (p : Word) (outside : p.toNat < 4096 âˆ¨ 4160 â
   rintro x (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;> intro e <;> rw [e] at outside <;>
     simp only [Addr.eval] at outside <;> exact absurd outside (by decide)
 
-#print axioms setup
-#print axioms steps
-#print axioms call
-#print axioms saved
-#print axioms frame
 end Alias29.U2752.VerifyDigest

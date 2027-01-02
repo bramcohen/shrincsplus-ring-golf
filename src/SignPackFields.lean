@@ -65,5 +65,4 @@ theorem fields_valid (eq : inputs m = fields sig) (i : Nat) (hi : i < 180) :
   rw [← inputs_get m hi, eq]
   exact atIndex (valid sig) (by rw [Wire.fields_length]; exact hi)
 
-#print axioms fields_valid
 end Alias29.U2752.Signer.PackValue

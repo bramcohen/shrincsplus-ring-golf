@@ -106,6 +106,4 @@ theorem Body.frame (q : Body l h flag d s t) (hd : d < chains l) (p : Word)
   have le : slot l d 0 ≤ slot l d (rounds l) := by unfold slot; omega
   omega
 
-#print axioms body
-#print axioms Body.frame
 end Alias29.U2752.LowerLeaf

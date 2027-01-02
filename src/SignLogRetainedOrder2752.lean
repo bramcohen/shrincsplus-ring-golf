@@ -176,20 +176,5 @@ theorem KeptHead.nextPair (h : KeptHead r) (j : Fin 3) :
   · exact r.lowerOrder .ht2 2 r.directionTwo (by decide +kernel)
       h.stages.pickTwo.left h.stages.pickTwo.right
 
-#print axioms packCell
-#print axioms Retained.lowerCell
-#print axioms Retained.nodes
-#print axioms Retained.dirAt
-
-#print axioms pack_read
-#print axioms mask_zero
-#print axioms pack_order
-#print axioms Retained.ownerDir
-#print axioms Retained.ownerPair
-#print axioms Retained.directionZero
-#print axioms Retained.directionTwo
-#print axioms Retained.directionOne
-#print axioms Retained.lowerOrder
-#print axioms KeptHead.nextPair
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

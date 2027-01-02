@@ -132,8 +132,4 @@ theorem last (pc : s.pc = 4528) (base : s.getReg .x5 = 4096)
   simp only [Result.toState_getMem, box3.res, memEval, Addr.eval, E.eval, base]
   rfl
 
-#print axioms first
-#print axioms right
-#print axioms below
-#print axioms last
 end Alias29.U2752.Verifier.Locate

@@ -9,26 +9,18 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 open _root_.Alias29.CDF
 variable (b : Fin 11) (c u k : ℕ) (p : Bool → ℕ) (m : Mask) (t : Quad) (R : ℕ)
 
 open _root_.Alias29 RapidRank
 variable (T L : ℕ) (d : Mask) (neg : Bool)
-
-
-
 
 def headValue (i : Bool) (x : ℕ) :=
   seenCol b 0 p R T L false ![i,false,false,false] ![false,false,false,false] x 0 0 0
@@ -69,7 +61,6 @@ theorem headBatch (i flag : Bool) :
     induction n <;> simp_all only [FastRows.total,add_zero]
   simp [h,headSign b p R T L neg i _ v,z]
 
-#print axioms headBatch
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

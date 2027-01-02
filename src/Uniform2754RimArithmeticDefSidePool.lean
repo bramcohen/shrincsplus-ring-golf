@@ -32,5 +32,4 @@ theorem sideSelections (g : Pattern → ℤ) :
   | cons z L ih =>
     simp only [List.map_cons,Pool.eval_cons,ih,mul_add,mul_assoc]
 
-#print axioms sideSelections
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

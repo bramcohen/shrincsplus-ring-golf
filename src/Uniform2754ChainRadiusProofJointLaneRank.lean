@@ -68,7 +68,6 @@ theorem rowUpper {n b s p D : ℕ} (hs : s+b ≤ n) (hp : p+D ≤ b) (hn : n ≤
   rw [rowPoly hs hp,←basisEval,polynomial_limb _ _ fit,
     show n-(s+p)=n-s-b+D+(b-p-D) by omega]
   exact Nat.mul_le_mul_left _ (basisMono (rankUpper s p m (by omega)) _ _ _ _)
-#print axioms rowUpper
 end Joint
 end LatePair
 end Duty

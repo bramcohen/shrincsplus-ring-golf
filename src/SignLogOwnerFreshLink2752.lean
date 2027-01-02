@@ -82,8 +82,4 @@ theorem next_entry (b : Bounds h s j n) (room : endAt s j < limitAt s j) :
   rw [addr]
   exact ⟨by omega,space,by omega⟩
 
-#print axioms next_entry
-#print axioms chain_end
-#print axioms link_fresh
-#print axioms pending_link
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

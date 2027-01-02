@@ -387,8 +387,6 @@ theorem fast_eq (d : ℕ) : fast u n N A C b v P d = Sparse.Roll.run u n N A C b
   | zero => rfl
   | succ d ih => rw [fast,Sparse.Roll.run,ih,shared_eq]
 
-#print axioms fast_eq
-
 def stage (u n N v b : ℕ) (A : Deck) (C : Switches) (P : PartialPage) :=
   remember (pad (shared u b n N A C (raisePage P)) v)
 
@@ -406,8 +404,6 @@ theorem seven_eq (h₂ : A 2 = A 4) (h₃ : A 3 = A 4) (h₅ : A 5 = A 4) (h₆ 
     seven u n N A C v P = Sparse.Roll.run u n N A C 7 v P 7 := by
   rw [← fast_eq]
   simp only [seven,stage,fast,h₂,h₃,h₅,h₆]
-
-#print axioms seven_eq
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Blend

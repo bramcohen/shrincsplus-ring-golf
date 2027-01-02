@@ -7,6 +7,4 @@ set_option maxRecDepth 96000
 set_option exponentiation.threshold 1100000
 theorem w1 : runHit (sharedBroad 16 9 30 Q30B10.output) wideWord 0 31 1 = true := by decide +kernel
 theorem w2 : runHit (sharedBroad 16 9 30 Q30B10.output) wideWord 0 31 2 = true := by decide +kernel
-#print axioms w1
-#print axioms w2
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q30B9

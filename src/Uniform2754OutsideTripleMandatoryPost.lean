@@ -84,7 +84,6 @@ theorem subsetPrice (s : Fin 3) (bit d y : ℕ) (hb : bit ≤ 1) (lo : 2 ≤ d)
   rw [←Nat.cast_add,←Nat.cast_add]
   exact Nat.cast_le.mpr (bound s bit d y hb lo hy hw).1
 
-#print axioms subsetPrice
 theorem headPrice {j : ℕ} {k : Fin 3} {r : Ticket} (z : Physical.Head k r j)
     (s : Fin 3) (b : Bool) :
     ∃ y : ℕ, y < 2049 ∧ (firstFrame k r j).atSite z.d (z.path.site (j+1+z.d)) y ∧
@@ -92,7 +91,5 @@ theorem headPrice {j : ℕ} {k : Fin 3} {r : Ticket} (z : Physical.Head k r j)
   obtain ⟨y,hy,hw,e⟩ := z.lands
   exact ⟨y,hy,e,jointPrice s _ _ y (by cases b <;> decide) z.low hy hw⟩
 
-#print axioms jointPrice
-#print axioms headPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Mandatory

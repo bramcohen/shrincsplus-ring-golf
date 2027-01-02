@@ -63,5 +63,4 @@ theorem rawPrice_eq (n u c h m a : ℕ) (hn : n ≤ 28) :
   intro d hd
   rw [read_packed n xs len small d (Nat.le_of_lt_succ (List.mem_range.mp hd))]
 
-#print axioms rawPrice_eq
 end Uniform2754.LateProduct

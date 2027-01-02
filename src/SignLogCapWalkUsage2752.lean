@@ -71,7 +71,6 @@ theorem root_caps (h : Height) :
     (childLayout h).cap 2 = 12250 ∧ (childLayout h).cap 3 = 12250 := by
   cases h <;> exact ⟨rfl, rfl⟩
 
-
 theorem sum_bump (S : Finset Nat) (a : Account) (r : Nat) :
     ∑ x ∈ S, (a.bump r).c x = ∑ x ∈ S, a.c x + if r ∈ S then 1 else 0 := by
   have : ∀ x ∈ S, (a.bump r).c x = a.c x + if r = x then 1 else 0 := by
@@ -182,17 +181,4 @@ theorem usage_bounds (valid : Account.Valid h a) :
     have := root_caps h
     omega
 
-#print axioms twins_mono
-#print axioms cap_sum
-#print axioms internal_total
-#print axioms tip_total
-#print axioms tests_total
-#print axioms probes_total
-#print axioms sum_bump
-#print axioms sum_twins_bump
-#print axioms sum_scan
-#print axioms usage_bump_internal
-#print axioms usage_bump_tip
-#print axioms usage_scan
-#print axioms usage_bounds
 end Alias29.U2752.LogCap.OwnerWalk

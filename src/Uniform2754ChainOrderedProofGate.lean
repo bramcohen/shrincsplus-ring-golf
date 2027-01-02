@@ -14,7 +14,6 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
     {xs : List (Cover.Mark (Fin n))} (v : Population k n j x)
 
-
 def premium (d : ℤ) : ℕ := min 2 (d.natAbs-1)
 
 def cutoff (s lag r : ℕ) (d : ℤ) : ℕ :=
@@ -64,6 +63,5 @@ theorem eligible (s : ℕ) (dt : j+1 ≤ s) (hh : h ≤ 11) (short : xs.length �
   rw [q] at mark
   obtain ⟨z,u,t,g⟩ := physicalRelease time site mark
   exact cutoffAge s _ _ _ _ lo hi dt time fit short z u t g
-#print axioms eligible
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

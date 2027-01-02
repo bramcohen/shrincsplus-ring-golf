@@ -59,6 +59,5 @@ theorem accept (bound : Fintype.card H ≤ 28) (sort : Named D early.D late.D r 
   simp only [rowEq d root score early late u g bound]
   exact h
 
-#print axioms accept
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

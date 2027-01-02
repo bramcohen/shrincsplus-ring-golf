@@ -94,9 +94,4 @@ theorem SearchSpan.finish {tag : Option Heap} (r : SearchSpan l I h G qs L M s t
   exact ⟨⟨k+j,r.path.trans act.path,r.trace.trans act.trace,r.lastRoom paid root last⟩,
     r.transfer.frame.trans act.frame,r.banks.trans act.banks,out⟩
 
-#print axioms FinishAt
-#print axioms wonOfCallback
-#print axioms Won.shared
-#print axioms SearchSpan.fail
-#print axioms SearchSpan.finish
 end Alias29.U2752.LogHeap.Logical.Traverse

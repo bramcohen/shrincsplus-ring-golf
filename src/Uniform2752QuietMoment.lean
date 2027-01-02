@@ -64,7 +64,5 @@ theorem moment_sum_le (p : X → Path) (S : H → Finset X) (M : H → ℚ) (sit
   exact mul_le_mul_of_nonneg_right (prod_le_prod (fun _ _ => by positivity)
     (fun j _ => count_le_mass p (S j) (M j) site (e j) (hM j))) (momentPositive ..)
 
-#print axioms count_le_mass
-#print axioms moment_sum_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

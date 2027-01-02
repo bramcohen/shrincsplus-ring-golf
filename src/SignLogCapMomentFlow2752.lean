@@ -81,6 +81,5 @@ theorem live_bound (laws : StageLaws p t) (replay : Replay p t) (owner : OwnerCo
     ((laws.ht2 i hi j).trans (add_le_add_left h2 _))).trans ?_
   exact le_trans (le_of_eq (by ring)) (mul_le_mul_of_nonneg_left (p.step j) hw)
 
-#print axioms live_bound
 end
 end Alias29.U2752.LogCap.Price

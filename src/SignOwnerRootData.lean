@@ -139,6 +139,4 @@ theorem Candidate.resume {a : BitVec 256} (c : Candidate h s) (done : Callback.D
   exact .resume (go.pc.trans ((if_neg pass).trans (right_pc h).symm))
     (w.copy done.snapshot (restored done))
 
-#print axioms Suffix.tail
-#print axioms Candidate.resume
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch

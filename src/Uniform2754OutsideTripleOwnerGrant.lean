@@ -59,6 +59,5 @@ theorem adjacent {p q : Fin n → ℚ} (i : Fin n) (nn : ∀ a,0 ≤ W a)
   unfold grant at *
   linarith [show (n:ℚ) ≤ 28 by exact_mod_cast hn]
 
-#print axioms adjacent
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Schedule

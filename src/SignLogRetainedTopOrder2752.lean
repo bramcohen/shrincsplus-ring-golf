@@ -76,10 +76,5 @@ theorem Retained.topChildren (r : Retained x d w z s i) :
   rw [pack_read]
   simpa only [HT3.node,pow_zero,Nat.div_one] using e
 
-#print axioms Launch.topRun
-#print axioms topTurn
-#print axioms topOrdered
-#print axioms Retained.topRaw
-#print axioms Retained.topChildren
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

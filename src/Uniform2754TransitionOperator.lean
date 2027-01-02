@@ -45,7 +45,5 @@ theorem order (fresh : Bool) (f g : StatePrice) (h : ∀ s U, f s U ≤ g s U) :
   cases fresh <;> simp only [byVisits, Bool.false_eq_true, if_false, if_true] <;>
     linarith [m 0,m 1,m 2,m 3,m 4,m 5]
 
-#print axioms allCounts
-#print axioms order
 end
 end Uniform2754.Transition

@@ -190,6 +190,4 @@ theorem Active.changed (a : Active h l r i s) (f : Change s t)
   exact a.renew f.frameOf step bound cur ((same _ (.inl rfl)).trans a.input.start)
     ((same _ (.inr rfl)).trans a.input.endEq) a.count l.slots.2
 
-#print axioms Active.renew
-#print axioms Active.changed
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch.Prefix

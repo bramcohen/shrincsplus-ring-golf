@@ -145,9 +145,4 @@ theorem LogInv.frame {fs : History Place} {s t : MachineState} (h : LogInv fs s)
     rw [show 0x58200 + 8 * (i + 1) = 0x58208 + 8 * i by omega]
     exact h.entries i hi
 
-#print axioms keys_first
-#print axioms inv_branch
-#print axioms inv_owner
-#print axioms LogInv.frame
-
 end Alias29.U2752.SignerLog.Keys

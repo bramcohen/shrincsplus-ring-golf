@@ -97,6 +97,4 @@ theorem fromDraw (e : LayerDraw.Entry s l p) (bank : RankFront.Loaded s)
   rw [← Nat.add_assoc fuel,Nat.add_right_comm fuel]
   exact eq
 
-#print axioms AtLeaf.entry
-#print axioms fromDraw
 end Alias29.U2752.Verifier.Absorb

@@ -96,9 +96,6 @@ theorem best1Iff (value : ℚ) :
   intro h
   exact ⟨fun y => Classical.choose (minOrder1 d root score early late u g r b y),h⟩
 
-#print axioms fee1_idle
-#print axioms fee1_busy
-#print axioms best1Iff
 end BatchData
 end Seam.Pool
 end

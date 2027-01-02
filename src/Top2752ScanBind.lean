@@ -35,6 +35,4 @@ theorem SimRun.bind_remaining {image : Image} {s : MachineState} {α β : Type}
   intro e g tailBlks tailCalls hr
   simpa [ExecCost.add, charge_charge, Nat.add_assoc] using hr
 
-#print axioms SimRun.bind_remaining
-
 end ShrincsGolfCandidate.S2795.Machine.Base

@@ -85,13 +85,5 @@ theorem rankTip (lo : h.count ≤ j) (hi : j < 2*h.count)
   rw [savedLeaf move lo]
   omega
 
-#print axioms descentBound
-#print axioms descentStep
-#print axioms floor
-#print axioms rankSame
-#print axioms rankDescend
-#print axioms initialRank
-#print axioms supplyCost
-#print axioms rankTip
 end Reserve
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

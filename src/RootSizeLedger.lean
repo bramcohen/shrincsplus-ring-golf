@@ -27,6 +27,5 @@ theorem sufficientG (z : ℚ)
     (hp : others z + costG 6 + costG 7 + costG 8 ≤ 10449/10^6) :
     RootGame.Assemble.direct true tightG z :=
   ⟨hm,(splitG z).trans (hp.trans (by decide +kernel))⟩
-#print axioms sufficientG
 end
 end Short2755.Primary.RootSize

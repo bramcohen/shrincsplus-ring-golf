@@ -151,12 +151,4 @@ theorem installed (trace : RowsTrace (rows h) 1 s t)
   rw [earlier keep (show j < 128 by omega)]
   exact fromTrace trace (layout h) (plan h) (by decide) heap (fun _ => id) lo hi
 
-#print axioms plan
-#print axioms residue
-#print axioms prep
-#print axioms step
-#print axioms earlier
-#print axioms row
-#print axioms fromTrace
-#print axioms installed
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders

@@ -66,7 +66,6 @@ theorem siteSame (r : tracks k s B v x) (hit : exposes v.bits a ≠ 0)
     rw [Contacts.Path.follows,Contacts.Path.follows (Event.path k x),normalStep _ (by omega),
       ih (by omega)]
     exact congrArg _ (turnSame r hit l (by omega))
-#print axioms siteSame
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

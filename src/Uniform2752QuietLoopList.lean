@@ -74,7 +74,4 @@ theorem sumInjCap1024_loop (k0 T t : ℕ) : ∀ n : ℕ,
       rw [if_pos h', if_neg h]
       exact Nat.add_comm _ _
 
-#print axioms loop_snd_succ
-#print axioms sumInjFloor_loop
-#print axioms sumInjCap1024_loop
 end Uniform2754.ChainDetailed.Product.DarkSurvival44

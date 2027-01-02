@@ -91,5 +91,4 @@ theorem crow_spec (p : Profile) (n : ℕ) : ∀ (i d : ℕ), d ≤ n →
       push_cast
       ring
 
-#print axioms crow_spec
 end Uniform2754.ProfileFit

@@ -105,7 +105,5 @@ theorem witnessed_point2752_36cCells {qMean qFee : Reentry.Rates} {a dd : ℚ}
           (mean_cells cellMean hm) (regular_cells cellFee hr) (high_point2752_92 hh)) data,
       weak, unit, bridge⟩
 
-#print axioms witnessed_point2752_at92CellsS
-#print axioms witnessed_point2752_36cCells
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

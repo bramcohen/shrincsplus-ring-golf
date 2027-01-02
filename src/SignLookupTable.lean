@@ -97,6 +97,4 @@ theorem initial_table_of_frame (input : ShrincsGolf.Input legacy2752.sizes .sign
   rw [keep] <;> rw [alignToDword_toNat, BitVec.toNat_ofNat,
     Nat.mod_eq_of_lt (by omega : 16736256+4*i < 2^64)] <;> omega
 
-#print axioms initial_table
-#print axioms initial_table_of_frame
 end Alias29.U2752.Signer.Scan

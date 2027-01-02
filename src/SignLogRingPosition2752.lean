@@ -54,8 +54,4 @@ theorem sibling_bound (start : (s.getMem 4368).toNat < 2^d) (hd : d ≤ 6) (j : 
   rw [pow_succ,Nat.mul_comm]
   exact shrink a b
 
-#print axioms shrink
-#print axioms branch_bound
-#print axioms position_bound
-#print axioms sibling_bound
 end Alias29.U2752.Signer.Scan.Stores.RingMeta

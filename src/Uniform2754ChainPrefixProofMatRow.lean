@@ -36,5 +36,4 @@ theorem byPacket {A : Deck} {n u b : ℕ} (ok : Agrees A n u b)
   rw [atCell,ok e l (by omega)]
   simp only [fetch,unpackAt,show n-(e+l)+e+l+1=n+1 by omega]
 
-#print axioms byPacket
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel

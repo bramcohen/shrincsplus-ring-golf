@@ -108,8 +108,4 @@ theorem OfferReady.dispatch (r : OfferReady entry tree mark old decoded p n b h 
   rintro _ rfl
   exact i.finish live
 
-#print axioms Declined.path
-#print axioms Declined.retry
-#print axioms Issued.finish
-#print axioms OfferReady.dispatch
 end Alias29.U2752.Signer.Scan.VisitData

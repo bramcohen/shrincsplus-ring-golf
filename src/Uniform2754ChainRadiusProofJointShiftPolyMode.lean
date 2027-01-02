@@ -43,6 +43,5 @@ theorem readMode (R s : ℕ) (h : modeEval u b k n i j out t 1<R)
   rw [←modePoly] at h ⊢
   exact polyExtract h hs
 
-#print axioms readMode
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

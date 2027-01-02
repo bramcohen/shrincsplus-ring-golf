@@ -39,6 +39,5 @@ theorem grid (r : Row) (g : ℚ → ℚ) :
     (∑ t : Fin 3, ∑ i ∈ range 28, coeff r g (t.val,i+1)) = RootInactive.both r g := by
   rw [reindex]
   rfl
-#print axioms grid
 end
 end Short2755.Primary.RootGame.CountCert

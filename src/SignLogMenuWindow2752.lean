@@ -81,12 +81,4 @@ theorem jump (h : Hash) (run : Steps Signer.image s 1 1 t) (pc : s.pc = 0x6da4) 
   obtain ⟨path,pre⟩ := last_step h run pc
   exact ⟨fun post yes => .steps path (.next yes),1,pre,by decide⟩
 
-#print axioms last_step
-
-#print axioms verified
-#print axioms next_pc
-#print axioms by_word
-#print axioms short_run
-#print axioms three
-#print axioms jump
 end Alias29.U2752.SignerLog.Scan.TargetStages.MenuWindow

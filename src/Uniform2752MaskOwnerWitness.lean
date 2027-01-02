@@ -209,12 +209,5 @@ theorem law_wfull (L : SecretKey → Layout D)
       (productFail L fun ρ sk => wfull (L sk) (Ut ρ sk) (Us ρ sk) (Ub ρ sk) (Uo ρ sk)) :=
   law_rows L _ h
 
-#print axioms deep_class
-#print axioms deep_row_none
-#print axioms layoutDeep
-#print axioms upperHiLeaf_le
-#print axioms OwnerRow.W_congr
-#print axioms mem_leafField
-#print axioms law_wfull
 end
 end Uniform2752.Reuse.Mask

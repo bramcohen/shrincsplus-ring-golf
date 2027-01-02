@@ -292,6 +292,4 @@ theorem trim_run (hc : CodeAt im s.pc trimCode)
       rw [bn_reg, tr1_other s i i2]
     · intro a; rw [bn_word, tr1_word]
 
-#print axioms prologue_run
-#print axioms trim_run
 end Alias29.U2752.DivideRun

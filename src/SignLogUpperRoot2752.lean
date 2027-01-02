@@ -91,9 +91,4 @@ theorem repeat_bound (M : RootModel Q V i) (l : M.left.T ≤ 65536) (r : M.right
   exact (Nat.add_le_add ((mapPairs_card_le M.eL _).trans (side_pairs M.left l))
     ((mapPairs_card_le M.eR _).trans (side_pairs M.right r))).trans (by decide +kernel)
 
-#print axioms tracked_join
-#print axioms constants
-#print axioms root_upper
-#print axioms side_pairs
-#print axioms repeat_bound
 end Uniform2752.GiveUp.LogRows.Orders.UpperModel

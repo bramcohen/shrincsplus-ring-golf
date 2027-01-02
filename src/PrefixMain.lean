@@ -39,7 +39,6 @@ theorem mainMean (B : CountCert.Process (layout ν bad)) (hw : w ∈ tightTable)
     hw hz num rfl rfl (fun j i => nonnegative L j (π i))
     (Assemble.passCounts pr (CountCert.counts L w hw)) (fun _ => min_le_right _ _)
     (Assemble.passFits pr (clipped L w)) fee saving hs pay high
-#print axioms mainMean
 end Prefix
 end
 end Short2755.Primary.RootGame.CellChoice

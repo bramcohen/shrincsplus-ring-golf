@@ -106,13 +106,4 @@ theorem certificate_of_paths {A Salt Body : Type} {ordinary : ℕ}
     (vf := Verifier.image) Keygen.Image2752.valid.1 size_lt_limit Verifier.valid.1
     (keyEvidence k) m a security
 
-#print axioms sub_admission
-#print axioms sub_bytes
-#print axioms keygen_run
-#print axioms verify_run
-#print axioms keygen_moment
-#print axioms keyEvidence
-#print axioms verify_issued
-#print axioms certificate_of_paths
-
 end Alias29.U2752.SignerLog

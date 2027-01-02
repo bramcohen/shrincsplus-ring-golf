@@ -63,7 +63,6 @@ theorem exactMask (h : Caps F) : Ordinary F (mask F h) ↔ Closed F := by
       by_contra hp
       exact x (mem_filter.mpr ⟨mem_filter.mpr ⟨mem_univ _,hp⟩,y,z⟩)
 
-#print axioms exactMask
 end Masks
 end
 end Short2755.Primary.RootGame.FitsCert

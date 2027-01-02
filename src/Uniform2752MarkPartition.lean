@@ -109,10 +109,5 @@ theorem tsum_good_le_one (lost : OracleComp HashSpec Bool) (K : OracleComp HashS
     _ = Pr[fun x => x.1 = false | withRandomOracle Q] := tsum_partition _ _ _
     _ ≤ 1 := probEvent_le_one
 
-#print axioms pr_le_pointwise
-#print axioms tsum_partition
-#print axioms eval_lostMu
-#print axioms joint_le_tsum
-#print axioms tsum_good_le_one
 end
 end Uniform2752.GiveUp.Marks

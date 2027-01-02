@@ -52,9 +52,6 @@ theorem parcel_eq {x : State × ℕ} (h : Counts r x.1) {t : ℕ} (cl : closing 
   let a := x.1.reset r t
   exact source_eq cl x.1 (masked a {}) a.marks rfl (h.reset t).active x.2 f
 
-#print axioms output_ok
-#print axioms parcel_ok
-#print axioms parcel_eq
 end ClosePool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

@@ -56,7 +56,5 @@ theorem offerUnion (s : Finset (Fin n)) {W : Bucket n → ℚ} {Q c : ℚ}
     (Event.path k r) (t+1) j then W a else 0) (fun _ _ => ite_nonneg (nn a) le_rfl) hi)
   exact (if_pos hit).symm.le
 
-#print axioms offerCover
-#print axioms offerUnion
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -65,6 +65,5 @@ theorem mergeLocal {u b : ℕ} {s : H → Kind} {A W L : Finset H}
   simp only [Function.comp_apply]
   cases s j <;> simp [merge,localCost,normalizedRate]
 
-#print axioms mergeLocal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Group

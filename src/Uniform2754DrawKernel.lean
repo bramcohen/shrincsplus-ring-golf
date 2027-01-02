@@ -22,7 +22,5 @@ theorem same_batch (m : Mask (Fin 512)) (t : Carry) (old : _root_.Alias29.Digest
     batch (conditionalDraw m t) g n c H = batch (Load.conditionalDraw m old) g n c H := by
   rw [same_draw m t old]
 
-#print axioms same_draw
-#print axioms scaled_draw
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754

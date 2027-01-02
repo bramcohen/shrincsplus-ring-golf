@@ -37,5 +37,4 @@ theorem halves_run : Halves z := by
     intro w stopped
     rcases stopped with e|e|e <;> rw [e] <;> cases z <;> decide) steps,le_rfl,rest⟩
 
-#print axioms halves_run
 end Alias29.U2752.SignerLog.Scan.OfferPath

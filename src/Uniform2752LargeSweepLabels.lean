@@ -87,6 +87,5 @@ theorem labels_cover [Fintype Y] {n : ℕ} (v : Fin n → Contact S L X) (s : S)
   obtain ⟨f,hf⟩ := hit a ha
   exact ⟨f,Fintype.mem_piFinset.mpr hf⟩
 
-#print axioms labels_cover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

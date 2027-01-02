@@ -3,7 +3,6 @@ import Uniform2754LateWeightedDecompose
 /-! Extend the quadratic check at five to each larger count. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 namespace Stage
 variable {B : Stage} {r R : ℚ} {m x y : ℕ}
 
@@ -59,6 +58,5 @@ theorem Tail.full (h : B.Tail r R) (le : x ≤ y) (hk : 5 ≤ B.k) :
   rw [eval_full,eval_full]
   exact result B.k hk
 
-#print axioms Tail.full
 end Stage
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

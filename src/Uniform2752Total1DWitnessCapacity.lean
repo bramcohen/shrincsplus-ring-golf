@@ -10,6 +10,5 @@ def witness422Capacity : Bool :=
 
 theorem witness422Capacity_ok : witness422Capacity = true := by
   decide +kernel
-#print axioms witness422Capacity_ok
 
 end ShrincsGolfCandidate.Match.Num

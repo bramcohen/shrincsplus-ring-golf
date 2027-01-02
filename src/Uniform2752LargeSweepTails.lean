@@ -60,6 +60,5 @@ theorem eliminate_selected (S : Finset (Y → Option X)) (base : Y → ℚ)
   rw [← tails_prod a f (matching f hf)]
   exact select _
 
-#print axioms eliminate_selected
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

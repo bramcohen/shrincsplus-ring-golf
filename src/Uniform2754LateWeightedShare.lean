@@ -99,6 +99,5 @@ theorem Shared.apply {I : Type} {A : Factors} {r : Row} {u : ℕ}
   exact (grid_bound S w a h z inj ok cap cert lt G done up).trans
     (mul_le_mul_of_nonneg_left pay ok.c)
 
-#print axioms Shared.apply
 end Fast
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

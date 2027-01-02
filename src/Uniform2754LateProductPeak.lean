@@ -67,5 +67,4 @@ theorem peak_upper {n u c j r p q z : ℕ} (o : Bool) (a : Params)
   rw [pow_add]
   exact le_of_eq (by ring)
 
-#print axioms peak_upper
 end Uniform2754.LateProduct

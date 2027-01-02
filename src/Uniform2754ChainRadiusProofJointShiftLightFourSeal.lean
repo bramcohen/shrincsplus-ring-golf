@@ -27,11 +27,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
-
-
 theorem sealedLive (d : Fin 4) (w : Window) (s : ℕ) (m : Mask)
     (first : m ∈ Bands.first d) (hs : s ≤ w.k) (hx : w.k+w.x ≤ 4) (hc : w.k ≤ 2) :
     cached gridUnit 4 d w s m 0 ≤ liveLimit w.k s := by
@@ -50,7 +45,6 @@ theorem sealedLive (d : Fin 4) (w : Window) (s : ℕ) (m : Mask)
     · exact price22
   have a := passed ⟨w.x,by omega⟩ ⟨m.card-1,by omega⟩
   simpa only [Nat.sub_add_cancel h0] using a
-#print axioms sealedLive
 
 end WideFinal
 end

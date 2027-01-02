@@ -107,5 +107,4 @@ theorem priceOK {w : Row} (hw : w ∈ tightTable) (xs : List Atom)
   exact add_le_add_left (add_le_add_left (add_le_add hp
     (div_le_div_of_nonneg_right (add_le_add_right hs _) (by positivity))) _) _
 
-#print axioms priceOK
 end Short2755.Primary.Pooled

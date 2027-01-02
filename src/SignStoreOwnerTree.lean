@@ -189,5 +189,4 @@ theorem setup_tree (pc : s.pc = h.entry) :
   obtain ⟨t,run,seek,_,more⟩ := setup_tree_installed pc
   exact ⟨t,run,seek,more⟩
 
-#print axioms setup_tree
 end Alias29.U2752.Signer.Scan.Stores.Owner

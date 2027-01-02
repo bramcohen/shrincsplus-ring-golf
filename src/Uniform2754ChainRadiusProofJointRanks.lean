@@ -75,7 +75,6 @@ theorem diagonal {freq : Code → ℕ} {cs : List Code} {x : Summary8}
     simp only [Prod.fst_add,Prod.snd_add,Prod.smul_fst,Prod.smul_snd,
       Pi.add_apply,Pi.smul_apply,smul_eq_mul,ih.2,feature]
 
-#print axioms anyRank
 end Joint
 
 end LatePair

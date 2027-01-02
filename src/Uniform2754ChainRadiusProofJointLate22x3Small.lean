@@ -36,7 +36,6 @@ theorem checked10x9 : bill10 9 := by unfold bill10;decide +kernel
 theorem checked10x10 : bill10 10 := by unfold bill10;decide +kernel
 theorem checked10x11 : bill10 11 := by unfold bill10;decide +kernel
 theorem checked10x12 : bill10 12 := by unfold bill10;decide +kernel
-#print axioms checked10x12
 private def expected11List : List Nat := eval% (List.range 13).map (fun n => pay 160 (2^(64*n+32)) n)
 def expected11 (n : Nat) : Nat := expected11List.getD n 0
 def bill11 (n : Nat) := pay 160 1 n < 2^(64*n+32) ∧ pay 160 (2^(64*n+32)) n = expected11 n
@@ -53,4 +52,3 @@ theorem checked11x9 : bill11 9 := by unfold bill11;decide +kernel
 theorem checked11x10 : bill11 10 := by unfold bill11;decide +kernel
 theorem checked11x11 : bill11 11 := by unfold bill11;decide +kernel
 theorem checked11x12 : bill11 12 := by unfold bill11;decide +kernel
-#print axioms checked11x12

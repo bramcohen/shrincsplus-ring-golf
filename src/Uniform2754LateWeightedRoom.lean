@@ -3,7 +3,6 @@ import Uniform2754LateWeightedStep
 /-! Bounds on both counters in the backward recurrence. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 variable {s : State} {r : Row} {t i n b : ℕ} {a : Bool} {w : Move}
 
 structure Room (r : Row) (s : State) : Prop where
@@ -78,5 +77,4 @@ theorem Reach.fit (g : Reach r t s w) (h : Room r s) : Fit r s w := by
 theorem Reach.room (g : Reach r t s w) (h : Room r s) (m : Marks) :
     Room r (target r t s m w) := ⟨(g.fit h).1,(g.fit h).2⟩
 
-#print axioms Reach.room
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

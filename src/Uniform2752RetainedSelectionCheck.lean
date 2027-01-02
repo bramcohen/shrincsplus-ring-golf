@@ -199,7 +199,6 @@ theorem units_alpha (e j : ℕ) (b : Bool) (s : ℕ) (k : Later.Counts) :
   push_cast
   simp only [getD_ofFn, div_pow, Finset.prod_div_distrib, Finset.prod_pow_eq_pow_sum]
 
-
 theorem selection_of {e j : ℕ} {b : Bool} {s : ℕ} {T : Terms}
     {tab : List (List ℕ × List (ℕ × List ℕ))}
     (hT : FirstCover.Refresh.termList TK 29 Wave.cap29 Q29.u Q29.d s = T)

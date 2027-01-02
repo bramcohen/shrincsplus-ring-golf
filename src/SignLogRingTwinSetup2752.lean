@@ -60,11 +60,4 @@ theorem swap_radix (x : s.pc = pc 209) (run : Steps image s 9 9 t) :
   rw [endAt]
   rfl
 
-#print axioms half_bytes
-#print axioms Common.bytes
-#print axioms Common.degree_eq
-#print axioms Common.want
-#print axioms Common.guard_eq
-#print axioms align
-#print axioms swap_radix
 end Alias29.U2752.Signer.Scan.RingRows.Twin

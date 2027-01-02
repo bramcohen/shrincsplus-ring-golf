@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 theorem weightZero {H : Type} (J g : ℕ) (xs : Row H) : 0 ≤ Wide.Repair.weight J g xs := by
   induction xs generalizing g with
@@ -55,7 +54,6 @@ theorem fiberSum {P X : Type} [DecidableEq P] (R : Finset P) (D : Finset (P × X
     _ ≤ _ := by
       rw [sum_const,nsmul_eq_mul]
       exact mul_le_mul_of_nonneg_right (by exact_mod_cast card) (zero p)
-#print axioms fiberSum
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

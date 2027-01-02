@@ -232,12 +232,4 @@ theorem Roots.start (roots : Roots tree (S.chosen t.out))
   obtain ⟨v, j, c, hj, hc, live, _, run⟩ := roots.start_kept state frame h
   exact ⟨v, j, c, hj, hc, live, run⟩
 
-#print axioms High.trans
-#print axioms High.kept
-#print axioms Roots.start_rows
-#print axioms Roots.start_high
-#print axioms Roots.start_kept
-#print axioms Cache.keep
-#print axioms projected
-#print axioms Roots.start
 end Alias29.U2752.Signer.Scan.HT3.Opening

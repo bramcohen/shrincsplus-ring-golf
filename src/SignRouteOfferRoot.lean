@@ -109,6 +109,4 @@ theorem partners (hp : s.pc = loc (seekPC l) 39)
   · exact ⟨good,draw⟩
   · exact ⟨draw,good⟩
 
-#print axioms partners
-#print axioms Candidate.stop
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall

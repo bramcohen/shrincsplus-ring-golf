@@ -89,7 +89,6 @@ private theorem dryPath (shared : Layout image) (typed : Typed s) (h : Hash) :
   refine ⟨_,_,beginRun.trans path,by omega,ret,?_⟩
   exact (show (1 : Word) ≠ 0 by decide)
 
-
 variable {h : Hash}
 
 private theorem dryChecked (code : TailCode image) (pc : s.pc = 0x74ac) :
@@ -243,5 +242,4 @@ theorem ownerBodyFromSeeks {x : Paid} {d w u s a b : MachineState} {y : ℕ}
     front.pre front.frame front.table front.topBank pair
 end
 
-#print axioms ownerBodyFromSeeks
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

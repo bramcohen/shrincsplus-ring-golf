@@ -83,7 +83,4 @@ theorem upper_root (p : Place) (c : Channel) (x y : Label) (s : Root) :
     upper p c x y ≠ s.packet := by
   cases c <;> unfold upper Root.packet <;> simp only [header] <;> omega
 
-#print axioms upper_unique
-#print axioms upper_ring
-#print axioms upper_root
 end Uniform2754.Calls.Wire

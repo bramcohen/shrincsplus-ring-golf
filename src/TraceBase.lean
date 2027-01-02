@@ -48,6 +48,5 @@ theorem traceReal (x : Phys) (v : Path) : realizes v (profile x (trace x v)) := 
   · exact Option.some.inj h
   · contradiction
 
-#print axioms traceReal
 end
 end Short2755.Primary.Trio.Track

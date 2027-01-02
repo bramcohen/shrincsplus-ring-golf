@@ -141,7 +141,6 @@ theorem bound (pos : ∀ a,0 ≤ W a) (R : free k t r W F)
   rw [div_le_div_iff₀ (by unfold scale; positivity) (by norm_num)]
   linarith only [cap]
 
-#print axioms bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Units
 
@@ -239,6 +238,5 @@ theorem window (early : 10 ≤ t) (late : t ≤ 23) (pos : ∀ a,0 ≤ W a)
   intro a x y _ hxy
   exact plain i h a x y (Window.keep hxy (by omega) (by omega) (by omega))
 
-#print axioms window
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Units

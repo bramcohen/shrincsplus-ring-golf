@@ -4,7 +4,6 @@ import Uniform2754LateWeightedThinning
 /-! Sum the rank-paid estimates over the survivor sets and pending modes. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 open Rank
 variable {v : Node} {s u : State} {t : ℕ} {r : Row}
   {f : State → ℚ} {F : State → ℕ → ℚ}
@@ -50,5 +49,4 @@ theorem step_upper (cert : Certificate) (ht : t < 44)
     rw [ready.marks] at h
     exact h
 
-#print axioms step_upper
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

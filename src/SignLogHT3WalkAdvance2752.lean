@@ -39,5 +39,4 @@ theorem Heap.after_advance (heap : Heap r s c st cur) (ptr : s.getReg .x4 = fram
     Heap r t c (Function.update st j (st j + 1)) (Function.update cur j 0) :=
   (heap.toUpTo.after_advance ptr lo hj x13 small w).toHeap
 
-#print axioms Heap.after_advance
 end Alias29.U2752.SignerLog.HT3Walk

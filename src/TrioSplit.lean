@@ -53,6 +53,5 @@ theorem groupedBound {z : ℚ} (hz : 0 ≤ z) (h : ℕ) (hh : h ≤ 18) :
     · exact oneSideBound hz (pos ⟨_,by omega⟩ (by simp; omega))
     · rw [show feeProduct z E.card (h-E.card) = feeProduct z (h-E.card) E.card by unfold feeProduct; ring]
       exact oneSideBound hz (pos ⟨E.card,by omega⟩ (by change E.card ≠ 0; omega))
-#print axioms groupedBound
 end
 end Short2755.Primary.TrioCross

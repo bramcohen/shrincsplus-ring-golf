@@ -14,10 +14,7 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 def rowUnit (R n : ℕ) := 4096^n * (8 * 23120^(n+1) * R)
 
@@ -59,7 +56,6 @@ theorem rowPriceEq (R : ℕ) (i : Fin 3) (n : ℕ) (d : Fin 4) (inc fst : Bool) 
     rw [show Reentry.den (Event.width i) 7 = 4096 from rfl,Nat.cast_ofNat]
     exact rowScale _ _ _ _ _ _ _ (by omega)
   simp
-#print axioms rowPriceEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 

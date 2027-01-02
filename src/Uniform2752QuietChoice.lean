@@ -150,7 +150,5 @@ theorem choice_prod (k : Fin 3) {q j : ℕ} (w : WitnessV2 k q j) (e : Fin q →
           (fun m p => (countSite (Reentry.routeOf k) (w.2.2.2.2.1 m p) (e (h1 m)) : ℚ) *
             (countSite (Reentry.routeOf k) (w.2.2.2.2.2 m p) (e (h2 m)) : ℚ))]
 
-#print axioms choiceSet_eq
-#print axioms choice_prod
 end
 end Uniform2754.ChainDetailed.Product

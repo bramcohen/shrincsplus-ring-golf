@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 namespace Visits
 open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket
@@ -63,7 +62,6 @@ theorem payOne (j : Fin 11) (x : Word4) (a : i∉A) (v : Fin n → Rank)
         f ((final r).card+liveBit z) (stripMask x (vec j.val d) z (skip x (tagAt (4*j.val) v) A r)))) := by
   simp only [sharesAdd a,updateAt,skipAdd a,survivorAdd a m z,Return.avgMultiple,mul_assoc]
   rw [reduced j (fun y => f ((final r).card+liveBit z) (stripMask x y z (skip x (tagAt (4*j.val) v) A r)))]
-#print axioms payOne
 end Visits
 end Coins
 end

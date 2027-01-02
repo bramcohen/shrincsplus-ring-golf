@@ -126,7 +126,5 @@ theorem stage_le (he : ∀ a, extra a ≤ reserve)
       (le_add_of_nonneg_left (mul_nonneg (pow_nonneg r _) hs))
   · simp [h]
 
-#print axioms Visit.repeat_le
-#print axioms stage_le
 end
 end Uniform2754.Calls

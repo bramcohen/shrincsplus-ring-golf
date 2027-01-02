@@ -57,5 +57,4 @@ theorem piece_guard {n c h : ℕ} (L : Pool.Hist (Cut × ℕ)) (A : ℕ) (p : Pa
   intro j hj
   have hj' := List.mem_range.mp hj
   rw [trim_eq _ hn (by omega)]
-#print axioms piece_guard
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

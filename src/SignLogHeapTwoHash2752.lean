@@ -135,5 +135,4 @@ theorem two_hash (c : Config) {n₁ n₂ : ℕ}
   obtain ⟨a,b⟩ := up n₁ le_rfl le_rfl
   exact ⟨rfl,b,a⟩
 
-#print axioms two_hash
 end Alias29.U2752.LogHeap.Logical.Traverse

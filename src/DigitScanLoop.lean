@@ -97,7 +97,4 @@ theorem run (hc : CodeAt im s.pc code)
   have eq := (Nat.add_comm 4 n).trans count
   exact ⟨w, (init.trans tail).of_eq eq eq, out, cost_le _ _ _ len⟩
 
-#print axioms beyond
-#print axioms loop
-#print axioms run
 end Alias29.U2752.DigitScan

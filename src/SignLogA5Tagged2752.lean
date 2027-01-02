@@ -359,8 +359,4 @@ theorem taggedSearch :
   obtain ⟨t,k,out⟩ := taggedPrefix B n c init early
   exact ⟨n,t,k,done,early,out⟩
 
-#print axioms awayRoot
-#print axioms taggedRule
-#print axioms taggedStep
-#print axioms taggedSearch
 end Alias29.U2752.LogHeap.Logical.Traverse

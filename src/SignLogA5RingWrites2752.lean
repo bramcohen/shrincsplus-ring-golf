@@ -179,5 +179,4 @@ theorem Turn.bounded (turn : Turn s t) (b : SerialBound j n s) (hj : j ≤ 45)
     fun hit => last _ (by decide) (guard (x.serial.trans (hit.trans (x.reg .x31 (by decide)).symm)))⟩
 end
 
-#print axioms Turn.bounded
 end Alias29.U2752.Signer.Scan.RingRows.Twin

@@ -45,6 +45,4 @@ abbrev pairTest.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨{ RegFile.init with r6 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x1220#64) (.c 0x13c0#64)), .branch, 2, 2⟩
 theorem pairTest : (symRun {} [0x01437333, 0xe60312e3] 0x13b8 2) = some pairTest.res := by rfl
 
-#print axioms row_at
-#print axioms pair_branch
 end Alias29.U2752.Signer.Scan.Bitmap

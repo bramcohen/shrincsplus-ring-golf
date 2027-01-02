@@ -32,8 +32,6 @@ theorem decoder45 {s : MachineState} (base : s.getReg .x2 = 0x18d0) (cs : FieldC
     Fields.collect 0x16dc (pre s) c.alphabet c.divisor]
   exact seq45 _ _ _
 
-#print axioms seq45
-#print axioms decoder45
 end SignerLog.Scan.TargetStages.RingDigits
 
 namespace Signer.Scan.RingRows.Twin
@@ -92,9 +90,5 @@ theorem CopyBounds.fields (bounds : CopyBounds s) (k : Fin 4)
     rw [read,mark_capacity_all _ _ (by omega) (by omega)]
     exact bounds.siblings (n+2) (by omega) (by dsimp [n]; omega)
 
-#print axioms lastDigit
-#print axioms LastDigit.move
-#print axioms LastDigit.omit34
-#print axioms CopyBounds.fields
 end Signer.Scan.RingRows.Twin
 end Alias29.U2752

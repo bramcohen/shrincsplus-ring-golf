@@ -11,8 +11,6 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
 def quickCount (b : ℕ) (t : Fin 4 → ℕ) (r : Run) :=
   let a := r.atom 1
   if readily b t a.visit then spanCount b t a.lo a.hi else 0

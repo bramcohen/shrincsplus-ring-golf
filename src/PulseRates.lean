@@ -66,6 +66,5 @@ theorem countThreshold (d : Disjoint I M) (n : ℕ) :
   rw [threshold,rowCDF,←roleCount seven t v s I M d]
   rfl
 
-#print axioms countThreshold
 end
 end Short2755.Primary.Trio.Track.Block

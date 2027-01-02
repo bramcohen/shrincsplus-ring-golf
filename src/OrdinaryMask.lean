@@ -94,7 +94,5 @@ theorem ordinaryLast (x : Phys) (v : Path) (hy : 0<wanted x ∧ wanted x<2048)
       contradiction
     · rw [truncated,pattern]; simp only
       rw [s,show 0+44-n-1=42-n+1 by omega,pow_succ,mul_comm]
-#print axioms ordinaryLast
-#print axioms aliasMass
 end
 end Short2755.Primary.Trio.Track

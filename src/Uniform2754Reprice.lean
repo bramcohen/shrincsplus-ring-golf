@@ -27,7 +27,5 @@ theorem frozenRoom :
     (151/138 : ℚ) * (tableCost (earlyPrice false)*10^6 + 1 + 2/10^10)
     + 2706 + 3631 + 1676 + 86 + 184 + 99998/10^10 + 47 ≤ 22400 := by
   decide +kernel
-#print axioms earlyGain
-#print axioms frozenRoom
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

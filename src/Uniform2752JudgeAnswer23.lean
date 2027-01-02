@@ -165,9 +165,4 @@ theorem judge_ok_iff_screened_2752 {l : ℕ} (hl : l = 2 ∨ l = 3) (h3 : l = 3 
     rw [decide_eq_true_eq, e]
     exact hs
 
-#print axioms judge_ok_iff_2752
-#print axioms judge_bad_iff_2752
-#print axioms agrees2752_two
-#print axioms agrees2752_three
-#print axioms judge_ok_iff_screened_2752
 end Uniform2752.JudgeAnswer23

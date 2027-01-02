@@ -69,6 +69,5 @@ theorem roleBound (w : Kernel)
   obtain ⟨β,h,b⟩ := covers _ hy u K R d e
   exact ⟨β,fun k z => (threeRoles y seven u K R k d z).le.trans (h k z),b⟩
 
-#print axioms roleBound
 end
 end Short2755.Primary.Trio.Track.Block

@@ -93,7 +93,5 @@ theorem jointWeights :
     Cells.weight Windows.G 6 ≤ 1435507050 ∧
     Cells.weight Windows.G 7 ≤ 821176169 ∧
     Cells.weight Windows.G 8 ≤ 443653346 ∧ d .equal ≤ 692734/10^6 := by decide +kernel
-#print axioms jointWeights
-#print axioms jointCap
 end
 end Short2755.Primary.TrioCross

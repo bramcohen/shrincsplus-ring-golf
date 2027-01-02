@@ -70,8 +70,6 @@ theorem recentCount (d : Counts w v y) (t : Finset (Fin n))
   have := d.old
   rw [d.center,d.x,d.yCount] at all
   omega
-#print axioms hotCount
-#print axioms recentCount
 end PacketCounts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending
@@ -126,7 +124,6 @@ theorem buckets (d : Counts w v y) (j : ℕ) (R : Fin n → ℕ)
   exact ⟨le_min (r 8 (by decide)) (firstThree d _ fun i hi => eight i (mem_filter.mp hi).2),
     le_min (r 4 (by decide)) (firstThreeOrFour d j _ fun i hi => four i (mem_filter.mp hi).2),
     r 2 le_rfl⟩
-#print axioms buckets
 end PacketCounts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending
@@ -175,7 +172,6 @@ theorem profileDominates (j r : ℕ) {v : ℚ} (hv : 0 ≤ v)
   · exact min_le_min le_rfl (Nat.le_add_right _ _)
   · exact min_le_left _ _
   · exact min_le_left _ _
-#print axioms profileDominates
 end PacketCounts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending
@@ -251,8 +247,6 @@ theorem poolLe (j D : ℕ) (T : Prices) (mono : IsMonotone T n) (w : Window) (z 
   · exact min_le_min le_rfl (Nat.le_add_right _ _)
   · exact min_le_left _ _
   · exact min_le_left _ _
-#print axioms fineEq
-#print axioms poolLe
 end PacketCounts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

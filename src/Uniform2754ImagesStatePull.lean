@@ -51,5 +51,4 @@ theorem drive_ok (get : ℕ → Option V) (P : Provides next get)
           simp only [g,Option.bind_eq_bind,Option.bind_some,Option.pure_def,j] at q
           cases q
           exact ⟨y',by simp [l,i,prepend],b'⟩
-#print axioms drive_ok
 end Uniform2754.Calls.Stream

@@ -851,34 +851,5 @@ def cap_average_evidence
 
 end TailAssembly
 
-#print axioms regionsApart
-#print axioms regionsAddr
-#print axioms noMsgR
-#print axioms noSeedR
-#print axioms common_disjoint
-#print axioms noMsgC
-#print axioms enlarge
-#print axioms zones
-#print axioms tableReachOfGuarded
-#print axioms visitReadsOfGuarded
-#print axioms StageLocations.toReplay
-#print axioms word_scan
-#print axioms lost_words
-#print axioms marked_words
-#print axioms marked_pair
-#print axioms key_direct_le
-#print axioms ActiveCappedRows.ofReadyPhys
-#print axioms hasCappedRows_of_all
-#print axioms CapActualCover.ofStopped
-#print axioms CapStageModel.ofLocations
-#print axioms cap_active_rate
-#print axioms cap_conditioned
-#print axioms cap_key_weighted
-#print axioms cap_tail_fixed_lt
-#print axioms cap_tail_lt
-#print axioms cap_tail_le
-#print axioms cap_failure_evidence
-#print axioms cap_average_evidence
-
 end
 end Uniform2752.GiveUp.Phys.LogCapTail

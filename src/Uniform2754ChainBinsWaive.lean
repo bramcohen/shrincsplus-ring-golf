@@ -75,7 +75,5 @@ theorem survival (x : ℕ) (h : x ≤ 4) :
   rw [arrivalCopies x h,arrivalCopies x h]
   interval_cases x <;> norm_num
 
-#print axioms subtotalLe
-#print axioms survival
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins

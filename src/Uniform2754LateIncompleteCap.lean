@@ -304,6 +304,5 @@ theorem mappedCap : ∀ c : Fin 2, ∀ d : Fin 29,
   · exact cap33_27
   · exact cap33_28
 
-#print axioms mappedCap
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

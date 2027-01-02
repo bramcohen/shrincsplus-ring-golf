@@ -22,7 +22,6 @@ theorem stateVisitGood (h : Draw) (e : ¬exception w p x h) :
   dsimp only
   rw [dif_pos (countFits ..),q]
   rfl
-#print axioms stateVisitGood
 variable (w : Width) (p : Place) (x : Table → Bases) (r : Table → Request)
 
 def stateAt (t : Table) := stateVisit w p (x t) (r t) (relevant w p t)
@@ -48,6 +47,5 @@ theorem statePrice (hx : Unread w p x) (hr : Unread w p r)
     (𝔼 t, payment (stateAt w p x r t).1 (extra t) (stateAt w p x r t).2 s u) ≤
       (Sharp.charge w u : ℝ) := by
   simpa using (stateLaw w p x r hx hr).sharp extra (fun t _ => he t) hs hc hu
-#print axioms statePrice
 end
 end Uniform2754.Calls.Wire.Opening

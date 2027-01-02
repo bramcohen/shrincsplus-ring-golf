@@ -68,9 +68,6 @@ theorem Window.follow {U : Finset X} (u : Window p w U i j M)
   PairGroup.window ⟨l,h,u.carry o hi (by omega) (subset_union_left.trans sub) e,
     u.carry o hi (by omega) (subset_union_right.trans sub) m,e,m⟩ lo
 
-#print axioms Window.follow
-#print axioms PairGroup.window
-#print axioms zeroWindow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair
 

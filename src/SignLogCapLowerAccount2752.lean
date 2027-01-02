@@ -59,7 +59,5 @@ theorem Valid.budget (h : Valid l a) :
     change a.len 2 ≤ capacity l 2 ∧ a.len 3 ≤ capacity l 2 at r
     omega
 
-#print axioms zero
-#print axioms Valid.budget
 end Account
 end Alias29.U2752.LogHeap.Meter

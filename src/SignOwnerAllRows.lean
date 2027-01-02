@@ -125,5 +125,4 @@ theorem Installed.nodes {h : Height} (e : Installed h t) :
   rw [a] at nodes
   exact nodes.keep mem
 
-#print axioms Installed.nodes
 end Alias29.U2752.Signer.Scan.Stores.Owner

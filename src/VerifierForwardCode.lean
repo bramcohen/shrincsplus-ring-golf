@@ -86,8 +86,4 @@ theorem readDigit (s : MachineState) (hp : s.pc = pc 39)
     Steps image s 1 1 (read s 1024) :=
   Steps.of_lbu (off := 1024) (((atPart 39 1 (by decide)).fetch _ hp).trans rfl) ho
 
-#print axioms atPart
-#print axioms run
-#print axioms readCap
-#print axioms readDigit
 end Alias29.U2752.Verifier.Forward

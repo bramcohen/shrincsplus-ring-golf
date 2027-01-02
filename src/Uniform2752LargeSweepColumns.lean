@@ -234,10 +234,5 @@ theorem compare {I : Type} [Fintype I] [DecidableEq I]
 
 end Columns
 
-#print axioms Columns.unpack
-#print axioms Columns.site_eq
-#print axioms Columns.end_eq
-#print axioms Columns.ticket_average
-#print axioms Columns.compare
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort

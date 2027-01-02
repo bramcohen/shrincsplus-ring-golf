@@ -26,7 +26,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 
-
 open Polynomial _root_.Uniform2754.Small.Packed
 
 namespace SmallLane
@@ -104,7 +103,6 @@ theorem relaxWord (g : Code → ℕ) (x y : ℕ) (h : span (coldGroups g) ≤ 28
   rw [hz,coeff_add]
   exact Nat.le_add_right _ _
 
-#print axioms relaxWord
 end SmallLane
 end WideFinal
 end

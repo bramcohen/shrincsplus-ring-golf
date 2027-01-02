@@ -22,7 +22,4 @@ theorem finalRow_t11 : finalRow ⟨11, by decide⟩ = true := by
   rw [if_pos (by decide), if_pos (by decide), directLoad_t11, walkLoad_t11]
   rfl
 
-#print axioms directLoad_t11
-#print axioms walkLoad_t11
-#print axioms finalRow_t11
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

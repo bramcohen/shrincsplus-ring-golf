@@ -182,11 +182,4 @@ theorem image_read_path (k : Fin 4) (s : Sig2752 k) (i : Fin 36) :
   rw [a, b, c]
   exact this
 
-#print axioms bounded_fields
-#print axioms decode
-#print axioms read_pack
-#print axioms desc_fixed
-#print axioms desc_path
-#print axioms image_read_fixed
-#print axioms image_read_path
 end Alias29.U2752.Wire

@@ -117,7 +117,5 @@ theorem scriptSum :
   rw [←Equiv.sum_comp (labels i x)]
   simp only [Equiv.symm_apply_apply]
   rfl
-#print axioms scriptSum
-#print axioms injective
 end
 end Short2755.Primary.Trio.Track

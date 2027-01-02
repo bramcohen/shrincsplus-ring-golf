@@ -54,7 +54,5 @@ theorem physical_search (mass : Table → ℝ) (hn : ∀ t, 0 ≤ mass t) (hm : 
     rw [a.2]
     exact id
 
-#print axioms stopped_eq
-#print axioms physical_search
 end
 end Uniform2754.Calls.Wire

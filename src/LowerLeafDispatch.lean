@@ -12,7 +12,6 @@ set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2400000
 
-
 private def advanceCode : Layer → List (BitVec 32)
   | .ht1 => [0xdc7de2e3]
   | _ => [0xdc7dece3]
@@ -184,6 +183,4 @@ theorem dispatch_total (l : Layer) :
       22 * count l + 2 * groups l + 1 := by
   cases l <;> decide +kernel
 
-#print axioms dispatch_total
-#print axioms dispatch
 end Alias29.U2752.LowerLeaf

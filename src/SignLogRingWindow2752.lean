@@ -57,8 +57,4 @@ theorem short_run (h : Hash) (run : Steps Signer.image s n c t)
     Steps image s n c t ∧ Prefix image h ownerStop s t n := by
   exact by_word h run low (by omega) limit
 
-#print axioms verified
-#print axioms next_pc
-#print axioms by_word
-#print axioms short_run
 end Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow

@@ -111,8 +111,6 @@ theorem tip_scan_paid (h : Hash) (p : Pending l a n t) :
   exact (FixedSegment.steps (run.trans scan) (FixedSegment.next (h := h) (post := Eq z) rfl)).weaken
     le_rfl (by omega)
 
-#print axioms tip_scan_paid
-
 theorem tip_scan (h : Hash) (p : Pending l a n t) :
     ∃ z k, Prefix image h (stop l) t z k ∧ TracePrefix h (stop l) t z k [] ∧ k ≤ 7*n+30 ∧
       OwnerMatched.Scanned (seekPC l) (matched l) (stored t (codeBase l))
@@ -120,8 +118,6 @@ theorem tip_scan (h : Hash) (p : Pending l a n t) :
       Agree (restore (stored t (codeBase l)) z) z := by
   obtain ⟨z,k,p',q,b,_,r⟩ := tip_scan_paid h p
   exact ⟨z,k,p',q,b,r⟩
-
-#print axioms tip_scan
 
 /-- The first earlier slot holding the reply's two limbs, or none. -/
 def equal (l : Layer) (t : MachineState) (a : BitVec 256) (i : Nat) : Prop :=
@@ -319,16 +315,10 @@ theorem tip_stored_paid (h : Hash) (p : Pending l a n t) (low : 0x2060 ≤ (t.ge
   have zr : z.pc = r.pc := rfl
   rw [zr,d.pc,OwnerMatched.destination,hv7,p.batch,if_pos rfl]
 
-#print axioms tip_stored_paid
-
 theorem tip_stored (h : Hash) (p : Pending l a n t) (low : 0x2060 ≤ (t.getReg .x4).toNat) :
     ∃ z k tw, Prefix image h (stop l) t z k ∧ TracePrefix h (stop l) t z k [] ∧ k ≤ 7*n+30 ∧
       z.pc = loc (seekPC l) 18 ∧ TipStored l t z a n tw ∧ TipTwin l t a n tw := by
   obtain ⟨z,k,tw,p',q,b,_,r⟩ := tip_stored_paid h p low
   exact ⟨z,k,tw,p',q,b,r⟩
 
-#print axioms tip_stored
-
-#print axioms stored_regs
-#print axioms Pending.layout
 end Alias29.U2752.SignerLog.Scan.PathWindow.TipStore

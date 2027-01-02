@@ -93,6 +93,5 @@ theorem centerExclude (eligible : Token → Finset (Fin n))
   rename_i h
   exact centerRate he (centered e he j ne h)
 
-#print axioms centerExclude
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

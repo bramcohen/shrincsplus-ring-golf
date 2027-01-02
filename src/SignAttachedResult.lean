@@ -217,12 +217,4 @@ theorem failed (live : Live entry h mark (savedHistory entry h) (n+1) (k+1) st s
   obtain ⟨_, tail⟩ := live.failed (failure_site ptr) base paid ix keep
   exact ⟨_, .steps (missed pc miss) tail⟩
 
-#print axioms stopped_failure
-#print axioms stopped_piece
-#print axioms selected
-#print axioms failed
-#print axioms call
-#print axioms path_load
-#print axioms frame
-#print axioms dispatch
 end Alias29.U2752.Signer.Scan.Attached

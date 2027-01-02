@@ -83,6 +83,5 @@ theorem single_rows (k : Fin 3) {q : ℕ} {s : Mix.State} (w : WitnessV2 k q 11)
   · exact absurd hmd (hh'.1 m)
   · exact absurd hmd (hh'.2 m)
 
-#print axioms single_rows
 end
 end Uniform2754.ChainDetailed.Product

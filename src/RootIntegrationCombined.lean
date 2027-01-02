@@ -94,7 +94,5 @@ theorem finish (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (prob : ℚ)
       (outside w hw).highLimit (outside w hw).fireLimit
   · exact fun w hw => (add_le_add (compare w (p w)).1 le_rfl).trans (m w hw)
   · exact fun w hw => (add_le_add (compare w (p w)).2 le_rfl).trans (c w hw)
-#print axioms accepted
-#print axioms finish
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Combined

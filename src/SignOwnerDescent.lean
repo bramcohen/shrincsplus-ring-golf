@@ -181,5 +181,4 @@ theorem Seeking.first_tip {h : Height} (initial : Seeking h s) (inst : Installed
     same.regs _ (by decide)]
   exact port
 
-#print axioms Seeking.first_tip
 end Alias29.U2752.Signer.Scan.Stores.Owner

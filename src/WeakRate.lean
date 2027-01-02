@@ -72,7 +72,5 @@ theorem tape {I : Type} [Fintype I] (t : Tape I) (q n : ℕ) (hn : n ≤ Nmax)
   apply (Rat.cast_le (K:=ℝ)).mpr
   exact (add_le_add ((t.weak q).trans (mul_le_mul_of_nonneg_left mx (Nat.cast_nonneg q))) le_rfl).trans
     (linear a h hn base q)
-#print axioms unmasked
-#print axioms tape
 end
 end Short2755.Primary.RootGame.CellChoice.Build.Weak

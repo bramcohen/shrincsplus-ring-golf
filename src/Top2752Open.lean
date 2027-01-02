@@ -318,13 +318,4 @@ theorem disclosed_small {m : Leaf}
   rw [List.getD_eq_getElem _ _ hi]
   exact sm _ (List.getElem_mem hi)
 
-#print axioms rebuild_append
-#print axioms route_facts
-#print axioms route_reach
-#print axioms route_small
-#print axioms heap_routes
-#print axioms ht3_moduli
-#print axioms open3_ok
-#print axioms leaf_split
-#print axioms disclosed_small
 end Alias29.U2752.Top

@@ -178,5 +178,4 @@ theorem guards_eq_sieve (cut : Cut) (c h : ℕ) :
   | 1,0 => rw [sieve_center]; rfl
   | 0,_+2 | 1,_+1 | _+2,_ => rfl
 
-#print axioms guards_eq_sieve
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

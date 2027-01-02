@@ -145,5 +145,4 @@ theorem root_price {L R : Sheet} (ok : rootFits L R) :
     refine (div_le_div_of_nonneg_right hh (by positivity : 0 ≤ (scale:ℝ)^4)).trans_eq ?_
     field_simp
 
-#print axioms root_price
 end Uniform2752.Top.Allowance

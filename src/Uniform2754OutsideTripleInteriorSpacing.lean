@@ -56,6 +56,5 @@ theorem spacedBound {g M : ℕ} (hg : 0 < g) (w q : ℕ → ℚ) {A : ℚ}
   apply le_trans (sum_le_sum fun t ht => mul_le_mul_of_nonneg_left (block t (mem_range.mp ht)) (pos t))
   rw [←sum_mul,total]
 
-#print axioms spacedBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Narrow

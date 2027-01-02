@@ -108,6 +108,5 @@ theorem terminal [DecidableEq X] (hu : Width u) (hw : (w.site 0).val < u)
   exact mul_le_mul_of_nonneg_right (prod_le_prod (fun _ _ => by positivity)
     (fun j _ => (terminalLaw hu hw (old j)).2 (e j))) (momentPositive ..)
 
-#print axioms terminal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.ChainHistory

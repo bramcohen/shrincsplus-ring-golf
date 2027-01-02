@@ -36,6 +36,4 @@ theorem ratio30 (ring leader : ℚ)
   norm_num at hr hl
   linarith
 
-#print axioms returnBound
-#print axioms ratio30
 end Return2049

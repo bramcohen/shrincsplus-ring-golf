@@ -99,6 +99,4 @@ theorem accepts_iff (h : Hash) (sig : Wire.Sig2752 k) (lf tree : Word) (x y : No
         PathLast.calculated h sig m z pk (direction k 3 lf) = pk := by
   simp only [top, Report.finish_iff, compare_iff]
 
-#print axioms compare_iff
-#print axioms accepts_iff
 end Alias29.U2752.Verifier.PathFull

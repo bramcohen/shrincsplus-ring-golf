@@ -64,6 +64,4 @@ theorem OnScan.hit (r : OnScan l step s) (ctrl : s.getReg .x3 = 0xb2000)
     have keep := out.regs z (by cases z <;> first | exact absurd hz (by decide) | decide)
     cases z <;> first | exact absurd hz (by decide) | exact keep
 
-#print axioms root_write
-#print axioms OnScan.hit
 end Alias29.U2752.LogHeap.Meter

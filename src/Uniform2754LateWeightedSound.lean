@@ -30,6 +30,5 @@ theorem date_of_test (tab : checkTable (t/4) l) (ok : c.check (testMoment l))
     rw [off,Bool.false_or] at openTest
     exact fits_of_test tab ok (hc e) (List.all_eq_true.mp openTest _ hw)
 
-#print axioms date_of_test
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

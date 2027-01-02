@@ -81,8 +81,6 @@ theorem collapseBatch (u k total young b : ℕ) (x : Masks.Mask) (S : Finset Sha
   rw [←(mem_filter.mp ha).2]
   simp only [raw_grid,atShape,shapeAt]
 
-#print axioms collapseBatch
-#print axioms widths
 end RankPacking
 end Duty
 end

@@ -55,12 +55,10 @@ theorem postedShortRaw [Fintype Msg] (h : q ≤ 380688) :
   rw [show Sm.w.cap = 8 from rfl]
   ring
 
-
 theorem postedShortGame [Fintype Msg] (h : q ≤ 380688) :
     Stopped.posted u.game adv q ≤
       ENNReal.ofReal (Final2754.shortBill q u.key:ℝ) := by
   exact (Stopped.posted_le q q w u.game adv (.inr ⟨rfl, by omega⟩)).trans
     (ENNReal.ofReal_le_ofReal ((Rat.cast_le (K:=ℝ)).mpr (postedShortRaw u adv q h)))
-#print axioms postedShortGame
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

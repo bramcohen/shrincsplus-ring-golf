@@ -26,7 +26,6 @@ theorem outerMissSim {ls : List Leaf} {s : MachineState} (seek : sign_retrySeek 
   | none => exact out.flag
   | some _ => cases miss
 
-#print axioms outerMissSim
 end Alias29.U2752.Top.Mem
 
 namespace Alias29.U2752.LogCap.BootProof
@@ -67,5 +66,4 @@ theorem outerMiss (sk : SecretKey) (m : Message) (h : Hash)
   rw [root,evalWithAnswerFn_bind,evalWithAnswerFn_map] at miss
   exact top_miss (sk := sk) (m := m) (path.trans walk).1 pc (post.2 miss)
 
-#print axioms outerMiss
 end Alias29.U2752.LogCap.BootProof

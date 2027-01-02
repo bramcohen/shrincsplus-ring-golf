@@ -169,8 +169,5 @@ theorem jointCellBound (k : Fin 3) (q : ℕ) (d : Fin 4) : CellBound q d (jointT
   intro K C a f T _ hc hq _ hf _
   exact jointCell_le k q d s m j n t r y x tag v c b u w z h hj hc hq hf
 
-#print axioms jointCell_le
-#print axioms jointCellBound
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

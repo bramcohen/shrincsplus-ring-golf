@@ -69,7 +69,6 @@ theorem exactCost (U : Finset (Fin n)) (s : Shape n)
   simp_rw [one]
   rw [←prod_filter,show univ.filter (fun i => i ∈ U)=U from by ext;simp,
       prod_div_distrib,prod_const_one,Plan.cost,mul_one_div]
-#print axioms exactCost
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

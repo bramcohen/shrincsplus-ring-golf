@@ -170,7 +170,6 @@ private theorem init_exec (l : Layer) :
   · exact LowerFrames.begin1
   · exact LowerFrames.begin0
 
-
 structure Primed (l : Layer) (s t : MachineState) : Prop where
   atPC : t.pc = pc l (atSave l+5)
   root : t.getReg .x6 = 0x92040

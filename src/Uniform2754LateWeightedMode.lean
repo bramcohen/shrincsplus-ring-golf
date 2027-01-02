@@ -4,7 +4,6 @@ import Uniform2754LateWeightedIdle
 /-! One quadratic per pending mode, including the special last date. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 def Stage.mode (B : Stage) (i m y : ℕ) : Quad :=
   let n := nextCount i m
   let q : Quad := ⟨B.idle i m,0,0⟩
@@ -60,5 +59,4 @@ theorem mode_sum (ok : A.Good) (gd : D.Good) (le : t ≤ r.last) (h : Valid r t 
       rw [discounted_eq,Nat.one_mul]
       exact sum
 
-#print axioms mode_sum
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

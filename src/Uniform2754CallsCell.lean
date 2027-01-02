@@ -99,8 +99,5 @@ theorem leaf_eq (l r : Base) (h : Draw) :
 theorem channel_eq (c : Channel) (h : Draw) (x : Pair) :
     (channel p c).get h x = h (key p c x) := rfl
 
-#print axioms leaf
-#print axioms distinct
-#print axioms channel_eq
 end
 end Uniform2754.Calls.Wire

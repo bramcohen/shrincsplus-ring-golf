@@ -66,6 +66,5 @@ theorem prefixBound (hi : layer i = 0) (B : Helpers i) (h : inside x v B) :
   split
   next k => rw [if_pos (restrict i x v R hi B h s a k)]
   next => split <;> norm_num
-#print axioms prefixBound
 end
 end Short2755.Primary.Trio.Track.Both

@@ -73,9 +73,5 @@ theorem IndexedFront.gives_up (front : IndexedFront sk m tree h mark)
     gaveUpCap (jobPhys mark (visit sk m)) m (tailEntry sk m) h = true :=
   (gaveUpCap_iff_stopped _ _ _ _).mpr (front.stops paid miss)
 
-#print axioms IndexedFront.of_ready
-#print axioms IndexedFront.of_boot
-#print axioms IndexedFront.stops
-#print axioms IndexedFront.gives_up
 end
 end Alias29.U2752.LogCap

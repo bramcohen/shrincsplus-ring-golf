@@ -34,5 +34,4 @@ theorem prefixRead (i j k s t : ℕ)
       have := lower k (s+1) (t-(newp r l u s).length)
       rw [prefixStep r l u i j s (by omega) (by omega)]
       simp only [ih _ _ hi hj]
-#print axioms prefixRead
 end Uniform2754.Calls.Stream

@@ -41,7 +41,5 @@ theorem forecast26 (choose : Ordinary2754.Guide)
   have h := retainedTotal choose four other d l (by norm_num) (by norm_num)
   linarith only [h]
 
-#print axioms retainedTotal
-#print axioms forecast26
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ledger2754.ClosedHigh

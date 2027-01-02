@@ -64,6 +64,5 @@ theorem packedBins (h : Packed) : Bins := by
   rw [uniqueDigits 1021 diff small eq k hk,Int.cast_zero] at z
   linarith only [z]
 
-#print axioms packedBins
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

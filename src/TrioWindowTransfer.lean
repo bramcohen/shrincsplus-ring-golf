@@ -82,7 +82,6 @@ theorem estimatePrefix (hi : layer i=0) (hq : load i=16 ∨ load i=17 ∨ load i
   rw [swap (fun Y => productSquare i (mix E P Y))]
   apply le_trans _ (umean_const (Matrix (load i)) _).le
   exact umean_mono fun S => integrateTail i E P S hi hq hE (h E hE P hp S)
-#print axioms estimatePrefix
 end Window
 end
 end Short2755.Primary.TrioCross

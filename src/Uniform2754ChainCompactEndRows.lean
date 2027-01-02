@@ -71,7 +71,4 @@ theorem recover_hist (k m blob : ℕ) (hist : ℕ → ℕ) (h : histCheck k m bl
     survivor k m (cells (k+m) blob) i = 2048*hist i :=
   of_decide_eq_true (List.all_eq_true.mp h i (List.mem_range.mpr (by omega)))
 
-#print axioms position_eq
-#print axioms cell_mass
-#print axioms recover_hist
 end Uniform2754.ChainCompact.End

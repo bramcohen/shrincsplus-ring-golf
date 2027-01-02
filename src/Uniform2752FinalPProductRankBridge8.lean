@@ -644,8 +644,4 @@ theorem mergeMaxPref_spec {p q : List (ℕ × List ℕ)}
     le_rfl hp_pw hq_pw hp_vp hq_vp
   exact ⟨h1, fun pr hpr => (h2 pr hpr).2, h3, h4⟩
 
-#print axioms decodeOneAB_exact_counts
-#print axioms pairPrefsFuel_spec
-#print axioms mergeMaxPref_spec
-
 end Uniform2754.ChainDetailed.Product.RankCert

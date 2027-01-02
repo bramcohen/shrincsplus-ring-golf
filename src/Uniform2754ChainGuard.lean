@@ -81,6 +81,5 @@ theorem exactPrice (g : H → Paired.Status) (sq : Bool) :
       (cohort g .older).card (cohort g .fresh).card sq :=
   runPrice (fun j => kind 11 (g j)) sq
 
-#print axioms exactPrice
 end
 end Uniform2754.ChainGuard

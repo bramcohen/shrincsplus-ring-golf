@@ -101,7 +101,4 @@ theorem Dsol_two_upper (bits : ℕ → ℕ) (hbits : ∀ i, bits i ≤ 1) (I : �
       exact this
   omega
 
-#print axioms Ui_ge_floor
-#print axioms Dsol_two_lower
-#print axioms Dsol_two_upper
 end Short2755.Primary.RootGame.Alias29.Reentry

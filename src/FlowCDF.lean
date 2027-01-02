@@ -40,6 +40,5 @@ theorem radixBin (i : ℕ) :
   · simp only [if_pos h,radixDifference]
   · simp [h]
 
-#print axioms radixBin
 end
 end Short2755.Primary.Trio.Track.Block.Flow

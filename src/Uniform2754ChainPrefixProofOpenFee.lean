@@ -13,13 +13,10 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
-
-
 
 open GapEdges
 
@@ -79,8 +76,6 @@ theorem fixedPrice (l : 32 ≤ j) (u : j < 34) {y g : ℤ} (small : g ≤ 28)
     rw [zero]
     exact mul_nonneg (tileNN _ _) (sum_nonneg fun r _ =>
       mul_nonneg (by positivity) (mul_nonneg (by positivity) (nn r)))
-#print axioms fixedPrice
-#print axioms unitFloor
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

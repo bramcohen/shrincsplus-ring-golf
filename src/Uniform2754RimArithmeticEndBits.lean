@@ -30,5 +30,4 @@ theorem sidePacked_eq (c i : ℕ) (hc : c ≤ 78) :
   rw [centerPacked_eq c i hc,centerKernel,side_bits_eq]
   simp only [kernel_bits]
 
-#print axioms sidePacked_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

@@ -55,6 +55,4 @@ theorem paidOnly_of_saved {loop : PaidLoop St (BitVec 256)}
   obtain ⟨_,done⟩ := tail t pay u v j c run len cap hit dec data bitmap limits
   exact ⟨_, .steps run done⟩
 
-#print axioms Live'.saved_to_ht2
-#print axioms paidOnly_of_saved
 end Alias29.U2752.SignerLog.Scan

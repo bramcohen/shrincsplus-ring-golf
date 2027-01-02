@@ -157,7 +157,4 @@ theorem both (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
     last,fun _ hz => sub' (sub hz),by omega,_,sub' live,_,live',by change 20 ≤ 20+25*(0 : Fin 2).val+k.val; omega,by change 20 ≤ 20+25*(1 : Fin 2).val+j.val; omega,x ▸ valid.half (i := 0) (by decide) s,
     y ▸ valid.half (i := 1) (by decide) a,link valid f d x y,link valid e c x' y'⟩
 
-#print axioms quiet
-#print axioms turn
-#print axioms both
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Sides

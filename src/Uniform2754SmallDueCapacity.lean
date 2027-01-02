@@ -38,7 +38,6 @@ theorem gateLimit (hu : Width u) (hb : b<11) (d : Bool) (j : H) :
 def permit (p : Palette b g w) (u : ℕ) (j : H) (d : Bool) :=
   p.assign 0 0 (rateUnit u b d 2) (rateUnit u b d 3) (num u b) j
 
-
 theorem plainInteger (hu : Width u) (hb : b<11) :
     startRate u b * den u b = num u b := by
   have z : (0:ℚ) < den u b := by exact_mod_cast (validUnit hu hb).1
@@ -75,6 +74,5 @@ theorem capacity (h : FullFits b g w) (hu : Width u) (hb : b<11) :
   refine ⟨(validUnit hu hb).1,le_rfl,permit v u,unitBound v hu hb,?_,?_⟩
   · rw [capBase,←coded v];simp
   exact coded v _ _ _
-#print axioms capacity
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty

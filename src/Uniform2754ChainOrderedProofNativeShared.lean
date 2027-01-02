@@ -68,8 +68,6 @@ theorem commonEq (H : Cert p b) (n r : ℕ) : common p n r=packed n r p := by
   rw [←jobEq H (cachedOk p H.lo)]
   funext o a c
   simp only [common,Panel.run,panel,Census.Packed.assembleEq,job]
-#print axioms sharedEq
-#print axioms commonEq
 end Invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

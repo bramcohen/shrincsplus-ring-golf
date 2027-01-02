@@ -47,6 +47,5 @@ end Tree
 def testMoment (l : List Target) (ms : List Nat) (v : Nat) :=
   ms.all (fun m => m < 16) && (moment l ms == v)
 
-#print axioms Tree.sound
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

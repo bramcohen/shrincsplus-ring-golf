@@ -55,8 +55,4 @@ theorem profiles : ∀ k : Fin 4,
 theorem limit : 208619 + ORACLE_QUERY_RISCV_CYCLES*2257 = 502029 ∧
     502029 ≤ size.signature * VERIFICATION_CYCLES_PER_BYTE := by decide +kernel
 
-#print axioms prices
-#print axioms split
-#print axioms profiles
-#print axioms limit
 end Alias29.U2752.Verifier.LayerBudget

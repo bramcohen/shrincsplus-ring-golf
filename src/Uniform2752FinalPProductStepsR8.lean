@@ -225,20 +225,6 @@ theorem cellBounds_of_exactCell (k : Fin 3) (i : Fin 28)
     (hfeeAt_prod k i)
     (fun j hj _ hr => rootCost_of_exactCell hk hq2 hq28 hlow hcell hquota hOe hpay hitems j hj hr)
 
-#print axioms StepsR.blockEntries_eq_arrivals_sub_wide
-#print axioms StepsR.fullFrom_iff_all_retained
-#print axioms StepsR.complete_record_leaf_le
-#print axioms StepsR.drop_sector_leaf_le
-#print axioms StepsR.retained_sector_step_le
-#print axioms StepsR.grouped_sectors_le_scaledCst
-#print axioms StepsR.prefix_tree_bound
-#print axioms CstPhysV2_congr_supported
-#print axioms rootCost_of_exactOffersOf
-#print axioms rootCost_of_exactCell
-#print axioms cellTableV2_of_exactCell
-#print axioms cellDataC_of_exactCell
-#print axioms cellBounds_of_exactCell
-
 end StepsR
 end
 end Uniform2754.ChainDetailed.Product

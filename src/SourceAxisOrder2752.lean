@@ -58,12 +58,5 @@ theorem split_le (k l t j : ℕ) (hj : j ≤ k+l+t) (z : Bool) :
     early_axis _ _ _ _ _ _ _ _ hj, early_axis _ _ _ _ _ _ _ _ hj] at h
   exact div_le_div_of_nonneg_right h (by norm_num : (0:ℚ) ≤ 2)
 
-#print axioms probe_nonneg
-#print axioms probe_eq
-#print axioms late_axis
-#print axioms early_axis
-#print axioms axis_le
-#print axioms plain_le
-#print axioms split_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Peak2752

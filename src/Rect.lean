@@ -48,5 +48,4 @@ theorem dominate (y : ℕ) (f : ℕ → Fin 5 → ℚ) (hf : ∀ u s, 0 ≤ f u 
   unfold cells rectangle
   rw [div_eq_mul_one_div _ (N : ℚ), div_eq_mul_one_div _ (5*((Q:ℚ)+1)), mul_left_comm allowance]
   exact mul_le_mul he hh hw hp
-#print axioms dominate
 end Alt131.Bucket

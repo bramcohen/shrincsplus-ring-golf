@@ -49,6 +49,5 @@ theorem chosen_moment {X : Type} (S : Finset X) (p z : X → ℚ)
     rw [sum_comm]
     exact sum_congr rfl fun x _ => sum_congr rfl fun i _ => by ring
 
-#print axioms chosen_moment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

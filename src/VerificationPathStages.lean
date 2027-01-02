@@ -84,9 +84,4 @@ def layerPath {i : Fin 4} (x : Walk image a b i.succ A B) :
 
 end Walk
 
-#print axioms path_allowance
-#print axioms root_allowance
-#print axioms Walk.prefix_run
-#print axioms Walk.root
-#print axioms Walk.layerPath
 end Alias29.U2752.PathSlots

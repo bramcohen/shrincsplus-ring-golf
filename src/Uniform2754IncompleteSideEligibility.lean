@@ -40,5 +40,4 @@ theorem maskKeeps (hw : 0 < w) (ht : 0 < t) (allow : ℕ → Bool)
   rw [digitLand,maskEq hw ht,digitVec bound hi,if_pos h,Nat.and_two_pow_sub_one_eq_mod]
   exact Nat.mod_mod _ _
 
-#print axioms maskKeeps
 end Uniform2754.SideEval.Wide

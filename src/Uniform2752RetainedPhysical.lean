@@ -184,7 +184,6 @@ theorem transport_of_fibers
   simp only [mem_filter,mem_univ,true_and]
   exact and_iff_right_of_imp fun h => h.symm ▸ (mem_filter.mp hx).2
 
-
 /-- At one output history, recovering the rank assignment and the
 ordered list of labels is sufficient. The target sum may include
 additional compatible injections. -/

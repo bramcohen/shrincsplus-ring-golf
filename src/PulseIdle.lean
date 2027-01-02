@@ -9,7 +9,6 @@ noncomputable section
 set_option maxHeartbeats 5000000
 set_option maxRecDepth 12000
 
-
 def blank : Plan := (fun _ => .none,none)
 theorem idlePulse (d : ℕ) : atD blank d=.none := by unfold atD;split <;> rfl
 theorem idleFlag : ¬involves blank := by
@@ -95,6 +94,5 @@ theorem idleSuffix (rates : List Rate) (m n : ℕ) :
   | cons a rates ih =>
     simp only [List.cons_append,poly,ih]
 
-#print axioms idleValid
 end
 end Short2755.Primary.Trio.Track.Block

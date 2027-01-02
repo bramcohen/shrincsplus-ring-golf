@@ -13,13 +13,11 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Uniform2754.HighSource
 open Reentry.Paired Reentry.Paired.Forest
 
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket atTime free live)
-
 
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket)
 
@@ -72,7 +70,6 @@ theorem feasible (packet : LivePacket k A w j M g d inner) (i : Fin n) :
       · simp only [Nat.add_sub_cancel,distance,show (4*a+t)%4=t by omega,show (4*a+t)/4=a by omega]
     simp only [Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.credit,prepaid]
     split <;> omega
-#print axioms feasible
 
 variable {K : Type} [DecidableEq K]
 
@@ -121,7 +118,6 @@ theorem dominates (k : Fin 3) (j s m : ℕ) (tag : Paired.Status → K) (a : Off
     rw [a0,z,zero_mul,zero_mul,mul_zero]
   rw [mul_div_cancel₀ _ z]
   exact e (fun r => r.away*r.fresh)
-#print axioms dominates
 
 def groups (tag : Paired.Status → K) (g : Fin n → Paired.Status) :=
   univ.val.map (tag ∘ g)
@@ -151,7 +147,6 @@ theorem amountLe (p : Fin 44) (s m : ℕ) (tag : Paired.Status → K)
     (fun _ => formNN ..) (fun _ => ratePos ..) (fun i => (nn i).le)
     (fun i => dominates _ _ _ _ tag _ (feasible packet i).1 (nn i))
     (coefficient p m) (coefficientNN p m) m 0 0
-#print axioms amountLe
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

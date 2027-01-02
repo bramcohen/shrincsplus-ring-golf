@@ -47,6 +47,5 @@ theorem fundedDetailed {D : Finset Query} (lower : K → ProbComp (Seed D)) (g :
   exact underAverage keys fail coin v adv n Q amount gap actual fit paid low hi hn
     (_root_.Alias29.Shortage.Keys.laws prior fail g matchKeys trees) c loss top
 
-#print axioms fundedDetailed
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

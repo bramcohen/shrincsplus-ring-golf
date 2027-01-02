@@ -236,7 +236,5 @@ theorem CstPhysV2_step (k : Fin 3) (q : ℕ) (Oexact : ExactOffers)
   simp only [if_true, if_pos hle, hrem_eq]
   try ring
 
-#print axioms CstPhysV2_eleven
-#print axioms CstPhysV2_step
 end
 end Uniform2754.ChainDetailed.Product

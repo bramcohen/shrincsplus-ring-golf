@@ -66,8 +66,5 @@ theorem wholePulse (z : Row → ℚ) :
     both tightG price + z tightG ≤ ledger pulseAmount ceiling z :=
   choose z pulseAmount ceiling (modelPrices pulsePrices) (fun i _ => whole i)
 
-#print axioms wholePulse
-#print axioms whole
-#print axioms choose
 end
 end Short2755.Primary.RootGame.CellChoice

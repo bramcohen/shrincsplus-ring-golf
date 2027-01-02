@@ -90,7 +90,5 @@ theorem triples_from_initial (w : Walk p t) (bound : w.Bounded) (frames : w.Fram
           path i = Wire.pathField (profile p) i (value x.1 x.2) (bound i x h) :=
   w.triples bound ((w.retained_pads frames).zero (before.zero (initial_zero input)))
 
-#print axioms retained_pads
-#print axioms triples_from_initial
 end Walk
 end Alias29.U2752.Signer.Scan.PathWire

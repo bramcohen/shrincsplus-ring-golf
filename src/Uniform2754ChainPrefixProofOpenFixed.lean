@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
 
 open LateCount.Full
@@ -47,7 +46,6 @@ theorem singlePattern (v : LateCount.Full.Population k n j x) (last : j < 34)
   have zero : probability (B T σ) = 0 := by simp [probability,avg,Masks.ind,not_exists.mp t]
   rw [zero]
   exact mul_nonneg (mul_nonneg (probNN _) (by norm_num)) (prod_nonneg fun a _ => v.rateNN a)
-#print axioms singlePattern
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

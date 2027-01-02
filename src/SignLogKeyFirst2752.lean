@@ -78,9 +78,4 @@ theorem word_next (u : Shape) : ∀ s, QAll P (nextP T u s) := by
 theorem word_first : QAll P (firstPass T) :=
   qall_bind _ _ _ (word_fill 1 (word_next g T _) (word_next g T _) _ _) fun _ => qall_pure _ _
 
-#print axioms word_tip
-#print axioms word_ask
-#print axioms word_fill
-#print axioms word_next
-#print axioms word_first
 end Alias29.U2752.Top

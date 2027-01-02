@@ -39,5 +39,4 @@ theorem write (pc : s.pc = codeBase l + 236) (space : Space s) :
   rw [show codeBase l + 304 = appendPC l by cases l <;> rfl] at run
   exact run
 
-#print axioms write
 end Alias29.U2752.OwnerMatched.Meter

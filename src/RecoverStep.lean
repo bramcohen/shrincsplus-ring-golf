@@ -88,7 +88,5 @@ theorem step {q : ℕ} {a : Trial I q} {p : ℚ}
       mul_le_mul_of_nonneg_left (composeAt ok.1 lo hm he) (by unfold Primary.allowance; positivity)
     _ = q*(Primary.allowance*costAt w v) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left co (by positivity)
-#print axioms improve
-#print axioms step
 end
 end Short2755.Primary.RootGame.Recover

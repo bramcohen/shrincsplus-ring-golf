@@ -116,7 +116,4 @@ theorem save (hc : CodeAt im pc code) (here : s.pc = pc + 64#64)
     change (if w = s.getReg .x20 + 0#64 then s.getReg .x18 else s.getMem w) = _
     rw [cur.target, BitVec.add_zero]
 
-#print axioms enter
-#print axioms read
-#print axioms save
 end Alias29.U2752.DigitCaller

@@ -84,11 +84,4 @@ theorem Fields.sibling (a : Fields s sig) (j : Fin 4) :
   have small : ∀ i : Fin 4, 2^(Wire.leafW i) * Wire.leafH i ≤ 2^128 := by decide
   exact ((a.leaf j).two ((sig.leaf j).isLt.trans_le (small j))).1
 
-#print axioms Outputs.fields
-#print axioms Outputs.unpacked
-#print axioms Outputs.in_range_iff
-#print axioms Fields.ring
-#print axioms Fields.nonce
-#print axioms Fields.quotient
-#print axioms Fields.sibling
 end Alias29.U2752.Verifier.FixedWire

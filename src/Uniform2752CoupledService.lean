@@ -50,7 +50,6 @@ open Channel.Live
 open _root_.Alias29.Contest
 open Alias29.U2752.PlayerPath (hits hitPairs pair_count)
 
-
 variable {sz : Sizes} {K : Type}
 
 abbrev Tp (n : ℕ) := Fin n → BitVec 256
@@ -326,7 +325,5 @@ theorem coupled (pg : Programs sz) (u : Uses p0) (T : Query → BitVec 256) (d :
     rw [dif_neg (fun h => f h.1)]
     exact (off i hi ei q k es rel hz cn f g ne).symm
 
-#print axioms sched
-#print axioms coupled
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed

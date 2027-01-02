@@ -47,11 +47,4 @@ theorem pair6 : PairBounds 16 140 144 :=
   ⟨modulus_sound 16 140 143 78995 3257 55 140 (by decide) (by decide +kernel),
    modulus_sound 16 138 143 77992 3252 55 100 (by decide) (by decide +kernel)⟩
 
-#print axioms pair0
-#print axioms pair1
-#print axioms pair2
-#print axioms pair3
-#print axioms pair4
-#print axioms pair5
-#print axioms pair6
 end Uniform2752.Top

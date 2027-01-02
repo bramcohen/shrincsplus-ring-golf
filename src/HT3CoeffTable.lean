@@ -103,11 +103,4 @@ theorem Table.follow {m : Mode} (table : Table s g X) (q : LeafAll.Outcome m h s
 theorem Table.next (table : Table s g X) (q : LeafAll.Outcome .sign h s t g j) :
     Table t g X := table.follow q
 
-#print axioms converted_for
-#print axioms Table.preserve
-#print axioms Table.follow
-#print axioms ideal
-#print axioms converted
-#print axioms setup
-#print axioms Table.next
 end Alias29.U2752.Signer.HT3Coeff

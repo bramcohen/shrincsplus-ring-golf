@@ -42,10 +42,5 @@ theorem traceLookup : tracePrice i p =
       (Trio.rho^j*(Trio.base i*tabSecond n))) :=
   guardTrace guardValues i p
 
-#print axioms pairLookup
-#print axioms feeLookup
-#print axioms trimLookup
-#print axioms repairLookup
-#print axioms traceLookup
 end
 end Short2755.Primary.FullGuard

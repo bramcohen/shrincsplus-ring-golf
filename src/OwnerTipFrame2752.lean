@@ -124,7 +124,4 @@ theorem Done.frame (d : Done s t p f a n) (r : Returned s p f a n)
     exact (clear _ _).trans ((mem_store (k := 4) _ _ (by omega)
       (Or.inr rfl) (by omega) (older i found)).trans old)
 
-#print axioms Done.words
-#print axioms Done.frame
-
 end Alias29.U2752.Signer.OwnerTip

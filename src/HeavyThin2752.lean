@@ -10,7 +10,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def grossSum (l : List Transition) := (l.map fun d => gross d.2).sum
 
 theorem flat_bound {I : Type} (xs : List I) (f : I → List Transition) (w : I → ℚ) (c : ℚ)
@@ -65,10 +64,5 @@ theorem modes_le {r : Row} {s : State} (h : Counts r s) (t : ℕ) (m : Marks) (i
   · exact mul_le_mul_of_nonneg_left (mode_total r t s)
       (mul_nonneg (by unfold factorAt; positivity) (growth_nn _ _))
 
-#print axioms flat_bound
-#print axioms split_count
-#print axioms thin_count
-#print axioms anon_count
-#print axioms modes_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

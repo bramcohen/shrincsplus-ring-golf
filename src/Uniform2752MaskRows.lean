@@ -138,10 +138,5 @@ theorem law_rows (L : SecretKey → Layout D)
     Laws (avgKeys nu (original D)) (productFail L W) :=
   law_rows_at nu L W h
 
-#print axioms offers_lt
-#print axioms FirstPass.covers
-#print axioms FirstPasses.bounds
-#print axioms law_rows_at
-#print axioms law_rows
 end
 end Uniform2752.Reuse.Mask

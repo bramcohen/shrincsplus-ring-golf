@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Plan
 variable {j : ℕ} {i : Fin 63} {y : ℤ} {xs : Demand n}
 variable (d : Plan n k r j i y xs)
@@ -110,7 +109,6 @@ theorem fixedPrior (rates : Fin n → ℚ) (s : d.Source rates) :
   have := s.positive a
   unfold adjustedRate
   positivity
-#print axioms fixedPrior
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

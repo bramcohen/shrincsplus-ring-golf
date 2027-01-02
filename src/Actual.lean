@@ -66,8 +66,5 @@ def maj (a : Allocation k H classify) : Majorant k q H where
     simp only [RepairPool.gross,RepairPool.full,List.map_map,Function.comp_def,Finset.sum_map_toList]
     exact sum_le_sum fun p _ => add_le_add (a.direct p) (a.repairs p)
 
-#print axioms expected
-#print axioms totalSelected
-#print axioms maj
 end
 end Short2755.Primary.Grid.Join.CoverageSplit

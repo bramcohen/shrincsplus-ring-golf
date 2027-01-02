@@ -38,6 +38,5 @@ theorem smallFinish (q : ℕ) (lo : 380688 ≤ q) (hi : q < 761376) (p : ℚ)
     rw [RootInactive.eqCost] at pay
     exact (add_right_comm _ _ _).le.trans pay
 
-#print axioms smallFinish
 end
 end Short2755.Primary.RootGame.CellChoice

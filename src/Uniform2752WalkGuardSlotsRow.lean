@@ -29,5 +29,4 @@ theorem slots_row (V : Samples) (D : Cube) (l i g F G : ℕ) (hl : l ≤ 9)
   refine Nat.le_trans (Finset.sum_le_sum per) ?_
   rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, smul_eq_mul, ← dot_bound]
 
-#print axioms slots_row
 end WarmCore.Intake.Shadow

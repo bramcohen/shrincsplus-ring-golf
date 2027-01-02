@@ -238,16 +238,4 @@ theorem failure_counts {b3 b2 b1 : ℕ} (middle bottom near : Ready)
       0 p.1 .ht0 (T.r2 h p).2.2 (first _ _ (mid h3 h2)).pass h1
     exact last _ _ ok.1.1 h0
 
-#print axioms CReports.reports
-#print axioms CAfter.after
-#print axioms miss_counts
-#print axioms compare_counted
-#print axioms CReports.top
-#print axioms CAfter.ht1
-#print axioms CAfter.ht0
-#print axioms CAfter.owner_counts
-#print axioms CCompare.failed_counts
-#print axioms of_stages
-#print axioms failure_counts
-
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry

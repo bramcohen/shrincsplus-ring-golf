@@ -34,6 +34,5 @@ theorem packet_law :
     Fair (fun h : ↥D → BitVec 256 => gather (h ∘ select seed D cover)) :=
   (Fair.restrict (V:=BitVec 256) (select seed D cover)).comp
     (Fair.equiv (Equiv.ofBijective gather gather_bij))
-#print axioms packet_law
 end
 end Alias29.U2754.Images

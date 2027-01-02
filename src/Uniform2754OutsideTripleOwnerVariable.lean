@@ -95,6 +95,5 @@ theorem variableFee (ρ : ℕ → ℚ) (pos : ∀ t, 0 ≤ ρ t) (hj : j≤27) (
       obtain ⟨u,_,rfl⟩ := List.mem_map.mp hx
       exact pos u)
 
-#print axioms variableFee
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

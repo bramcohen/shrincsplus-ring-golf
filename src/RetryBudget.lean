@@ -62,7 +62,5 @@ theorem bound (n : ℕ) (hn : 240000 ≤ n) : loss (n*256) 26 ≤ 1/2^389 := by
   exact (add_le_add h (le_refl (D^26))).trans (by decide +kernel)
 
 theorem perRequest : loss (2^26) 26 ≤ 1/2^389 := bound 262144 (by decide)
-#print axioms perRequest
-#print axioms envelope
 end
 end Short2755.Primary.RootGame.RetryBudget

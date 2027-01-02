@@ -76,6 +76,5 @@ theorem priced : three price - restThree k price ≤ penaltyMax k * three id := 
   unfold three restThree
   rw [mul_add,mul_add]
   linarith only [h]
-#print axioms priced
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.ActiveCert

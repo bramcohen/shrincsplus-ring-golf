@@ -73,8 +73,4 @@ theorem signer (pc : s.pc = 0x5cb8) (h : Input g p m s) :
       SimRun Signer.image s ideal (budget g g.cap)
         (Batch Signer.image 0x5808 g p m s) := full Matched.signer pc h
 
-#print axioms Batch.unchanged
-#print axioms full
-#print axioms keygen
-#print axioms signer
 end Alias29.U2752.HT3.Loop

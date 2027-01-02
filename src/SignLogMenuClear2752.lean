@@ -85,7 +85,4 @@ theorem clear (hash : Hash) (pc : s.pc = 0x6d8c) (pos : 0 < n) (lim : n ≤ 64)
   rw [eq]
   exact (((three hash r (.inl pc)).trans cost).trans (Alias29.U2752.SignerLog.Scan.TargetStages.MenuWindow.jump hash f p)).weaken (by omega)
 
-#print axioms unique_end
-#print axioms frame_loop
-#print axioms clear
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogMenu

@@ -69,7 +69,6 @@ theorem integerBound (u : ℕ) (h : Paired.History2754Arrival.domain 7 g)
   rw [omitted _ _ _ _ _ (not_lt.mp small),zero_mul]
   positivity
 
-#print axioms integerBound
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

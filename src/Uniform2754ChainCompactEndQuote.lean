@@ -70,5 +70,4 @@ theorem interpolate (n h A S N w : ℕ) (p : ℕ → ℕ → ℕ) (W low high : 
   exact blend_chord (quote_convex fit (by norm_num) (fun _ => le_rfl) nonneg)
     hw le_rfl (endpoint n h A S N false p W low ha hs lo)
     (endpoint n h A S N true p W high ha hs up)
-#print axioms interpolate
 end Uniform2754.ChainCompact.End

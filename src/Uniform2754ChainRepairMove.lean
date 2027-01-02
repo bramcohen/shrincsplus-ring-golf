@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 namespace Credit
 variable {S : Finset Seed} {r : Run} {c : Credit}
@@ -71,8 +70,6 @@ theorem moveRecent (r : Run) (t : Option Wide.Ticket) : (move 28 fresh r t).rece
   cases t
   · trivial
   rfl
-#print axioms directNext
-#print axioms moveHot
 end Credit
 end Coins
 end

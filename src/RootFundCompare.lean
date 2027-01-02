@@ -62,6 +62,5 @@ theorem fundComparison [Fintype Msg] (low : 1 ≤ q) (hi : q ≤ 2^127)
   congr 1
   unfold padded
   ring
-#print axioms fundComparison
 end
 end Short2755.Primary.RootGame.CellChoice.Build

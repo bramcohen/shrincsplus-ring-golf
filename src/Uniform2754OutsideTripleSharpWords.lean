@@ -50,6 +50,5 @@ theorem sharpWords {q : ℕ} (hq : 0 < q)
   exact prod_le_prod (fun i _ => prod_nonneg fun j _ => sharpPos ..)
     (fun b _ => collectSharp hq univ (fun j => d (b,j)) (fun j => r (b,j)))
 
-#print axioms sharpWords
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Age

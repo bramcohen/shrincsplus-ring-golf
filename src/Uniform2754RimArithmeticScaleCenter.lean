@@ -44,5 +44,4 @@ theorem centerGuard_eq (c : ℕ) (hc : c ≤ 78) : centerGuard c = centerValues[
     · exact List.all_eq_true.mp chunk72 c (List.mem_range'.mpr ⟨c-72,by omega,by omega⟩)
     omega
   exact of_decide_eq_true h
-#print axioms centerGuard_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

@@ -54,7 +54,6 @@ theorem centerBound (hq : q=16 ∨ q=17 ∨ q=18) (hD : D.card=4) (hp : ∀ j, p
   apply le_trans _ (averageLast _ _ (endStats D p c b (fun _ => 0) hD c).nn
     (startStats D p c hD 0).nn _ _ _ _ (meanL D p c b hD) (meanY D p c b hD))
   exact umean_mono fun a => sumStart D (replaced D p c a) c b hD (replacedSmall D p c a hp)
-#print axioms centerBound
 end Early
 end Window
 end

@@ -46,7 +46,4 @@ theorem Batch.memory (batch : Batch im b g p m s t ys c) (h : Bounds g p m)
         (by omega) (by omega) (by omega)
   exact batch.outside q ok
 
-#print axioms History.outside
-#print axioms Batch.outside
-#print axioms Batch.memory
 end Alias29.U2752.HT3.Loop

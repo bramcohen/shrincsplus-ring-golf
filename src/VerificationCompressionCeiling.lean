@@ -22,5 +22,4 @@ theorem Submission.verificationCompressionLimit_iff (submission : Submission)
     have := h hash input
     omega
 
-#print axioms Submission.verificationCompressionLimit_iff
 end ShrincsGolf

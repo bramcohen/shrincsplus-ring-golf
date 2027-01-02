@@ -36,7 +36,6 @@ theorem supply (hs : s+4 ≤ 36) (hq : Fintype.card H ≤ q) (v : Wave.valid q z
   intro i hi
   obtain ⟨e₁,b,c,l,m⟩ := ht i hi
   exact ⟨⟨e₁,b,c,l.symm ▸ pos i hi⟩,m⟩
-#print axioms supply
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair
 

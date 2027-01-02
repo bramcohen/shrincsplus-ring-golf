@@ -75,7 +75,4 @@ theorem Selected.packed {run : Passage h q l start root t n b} {left paid : Nat}
   intro s keep records ps links menu small opened
   exact emit links menu small pad (fixed.ranges keep opened)
 
-#print axioms fixed_input
-#print axioms Fixed.ranges
-#print axioms Selected.packed
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch.Prefix

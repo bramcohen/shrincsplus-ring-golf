@@ -45,7 +45,6 @@ theorem compressedCost {k : Fin 3} {b : Fin 11} {c : ℕ} {P : Occurrence}
   intro i j g p
   simp_rw [fun f => compressShort b c (Event.width k) (stencil b.val f) V i p]
   exact last i j g p
-#print axioms compressedCost
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

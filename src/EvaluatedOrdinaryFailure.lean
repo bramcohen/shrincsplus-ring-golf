@@ -18,5 +18,4 @@ theorem evaluated_ordinary_none {image : Image} {s : MachineState} {i : Instruct
   | word op rd rs1 rs2 => simp [Riscv.execute, hf, hs, evalWithAnswerFn_pure]
   | sraiw rd rs sh => simp [Riscv.execute, hf, hs, evalWithAnswerFn_pure]
 
-#print axioms evaluated_ordinary_none
 end ShrincsGolfCandidate.M167_2832.Machine.Rv

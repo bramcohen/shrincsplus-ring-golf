@@ -78,9 +78,6 @@ theorem rear_eq (q : ℕ) (d : Fin 4) (m : Mask) (K j b c p l : ℕ) (D : Mask �
   rw [masks,Finset.sum_div]
   exact Finset.sum_congr rfl fun v _ => by rw [mul_div_assoc,cell_eq _ _ _ _ _ _ _ _ hj hc hl hq]
 
-#print axioms cell_eq
-#print axioms masks
-#print axioms rear_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

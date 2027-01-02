@@ -23,5 +23,4 @@ theorem Appended.other (out : Appended s t u v q xs)
   obtain ⟨lu,rv⟩ := out.miss ok
   exact ⟨first.keep lu,second.keep rv⟩
 
-#print axioms Appended.other
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

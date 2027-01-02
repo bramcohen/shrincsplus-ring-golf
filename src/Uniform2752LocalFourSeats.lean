@@ -42,6 +42,5 @@ theorem fromSeats1 (hq : Fintype.card H ≤ 28) (P : Finset late.D → ℕ → �
   intro B r0 hr h
   exact checks B r0 hr (by simpa only [Fintype.card_coe] using h)
 end
-#print axioms fromSeats1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

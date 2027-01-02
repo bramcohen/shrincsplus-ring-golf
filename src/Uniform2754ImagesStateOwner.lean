@@ -31,7 +31,5 @@ theorem ownerMachine_ok (o : Fin 64) (x : Base × Base) :
     (rootTickets w) (rootLength w) (fun _ => rfl)
     (halfMachine_ok h w p (sub o 0) x.1) (halfMachine_ok h w p (sub o 1) x.2)
   simpa only [ownerMachine,labels,Function.comp_def,actualRoot,sideSite,pick,index,Bool.false_eq_true,if_false,if_true] using eq
-#print axioms halfMachine_ok
-#print axioms ownerMachine_ok
 end
 end Uniform2754.Calls.Wire.Opening

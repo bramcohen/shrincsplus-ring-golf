@@ -103,6 +103,5 @@ theorem price {H : Type} [Fintype H] [DecidableEq H] (x : Site) (w : H → Site 
   refine sum_congr rfl fun m _ => congrArg _ ?_
   exact prod_congr rfl fun h _ => shiftPrice x (a h) (p h) (δ h) i m
 
-#print axioms price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.DestinationGuard

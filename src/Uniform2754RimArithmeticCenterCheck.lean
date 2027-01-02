@@ -24,6 +24,4 @@ theorem transfer_center_le (c : ℕ) (hc : c ≤ 78) :
   rw [numerator_center_checked c hc, Int.cast_natCast]
   exact candidate78_le c 0 hc
 
-#print axioms columnChecked
-#print axioms transfer_center_le
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

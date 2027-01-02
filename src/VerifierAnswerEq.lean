@@ -32,6 +32,4 @@ theorem answer_eq (h : Hash) (input : ShrincsGolf.Input size .verify)
     @Eq (BitVec 256) (answer h input) (h (msg c input.1)) := by
   rw [answer_def, e]
 
-#print axioms answer_def
-#print axioms answer_eq
 end Alias29.U2752.Verifier.Locate

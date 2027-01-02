@@ -58,6 +58,5 @@ theorem demandCap (xs : RowsSpec) (j t : ℕ) : demands w p x a xs j t ≤ worst
 theorem rootCap (t : ℕ) : rootDemand w p x a t ≤ cost (search w) := by
   rw [←prices,two_mul (worst w (levels w)),←Nat.add_assoc]
   exact Nat.add_le_add (Nat.add_le_add (drawCap w p x a _ 0 _ _) (demandCap ..)) (demandCap ..)
-#print axioms rootCap
 end
 end Uniform2754.Calls.Wire.Opening

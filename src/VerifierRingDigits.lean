@@ -108,5 +108,4 @@ theorem readDigit {s : MachineState} {m : Mem} {u : Alphabet.Symbols}
     exact Nat.mod_eq_of_lt (by change symbol u 11 / 256 < 32; omega)
   · rw [if_neg (by omega), if_neg last]
 
-#print axioms readDigit
 end Alias29.U2752.Verifier.RingDigits

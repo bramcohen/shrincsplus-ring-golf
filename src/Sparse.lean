@@ -64,7 +64,4 @@ theorem fromList {w : Row} {r : Raw} (b : Measure.Inactive w r)
     Flex.Bounds w (Measure.pool r (ls.map Labelled.entry) z) := by
   apply connect (Measure.witness b _ _ hz first)
   exact (add_le_add (entries ls) le_rfl).trans cap
-#print axioms sparse
-#print axioms labels
-#print axioms fromList
 end Short2755.Primary.Grid.Join.CoverageSplit

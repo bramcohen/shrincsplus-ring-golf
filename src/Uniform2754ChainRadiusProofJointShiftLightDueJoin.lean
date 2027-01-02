@@ -37,10 +37,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
-
 open Bands.Cohorts.ChainRim
 set_option Elab.async false
 set_option maxHeartbeats 12000000
@@ -94,8 +90,6 @@ theorem allRearDue : AllRear := by
   rw [← maskSlot_ok v]
   exact each _ ⟨l,by omega⟩ ⟨a,by omega⟩
 
-#print axioms allFrontDue
-#print axioms allRearDue
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

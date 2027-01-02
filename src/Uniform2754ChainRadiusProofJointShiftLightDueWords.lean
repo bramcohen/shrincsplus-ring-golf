@@ -15,12 +15,7 @@ set_option maxHeartbeats 180000
 set_option Elab.async false
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
@@ -110,9 +105,6 @@ theorem backOk (L q h : ℕ) (v : Mask) (big : Bool) :
     simp only [if_neg g]
     exact T
 
-#print axioms frontOk
-#print axioms backOk
-
 theorem frontRead (q : ℕ) (d : Fin 4) (count : ℕ) (m : Mask) (big : Bool) (n j : ℕ)
     (hj : j ≤ n) (fit : front μ n q d count m big n 1 < radix n) :
     initialRows4 μ q d count m big n 0 j = pull (front μ n q d count m big) n 0 j :=
@@ -122,9 +114,6 @@ theorem backRead (q h : ℕ) (m : Mask) (big : Bool) (n s j : ℕ)
     (hs : s ≤ n) (hj : j ≤ n) (fit : back n q h m big n 1 < radix n) :
     finalRows4 q h m big n s j = pull (back n q h m big) n s j :=
   (read (backOk n q h m big) _ n s j le_rfl hs hj fit).symm
-
-#print axioms frontRead
-#print axioms backRead
 
 end DueWords
 end BatchMenu
@@ -158,9 +147,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
 def shortPack (d : Fin 4) (m : Mask) :=
   ∀ μ : Fin 2,
     let w := BatchMenu.DueWords.front (1+μ.val) 2 4 d 2 m false
@@ -181,8 +167,6 @@ theorem longEq (l : ℕ) (m : Mask) (ok : longPack l m) (a : Fin 3) : rearOK l m
   intro e j h0 h1 h2
   rw [BatchMenu.DueWords.backRead 4 l m false e.val a.val j.val h0 h2 (ok e).1]
   exact (ok e).2 a j h0 h1 h2
-#print axioms shortEq
-#print axioms longEq
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

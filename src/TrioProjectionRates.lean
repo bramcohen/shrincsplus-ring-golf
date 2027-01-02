@@ -57,6 +57,4 @@ theorem projectRate (x y j : ℕ) (hy : 0 < y ∧ y < 2048) (hj : j < 44)
   rw [if_neg (by tauto)]
   apply (div_le_div_of_nonneg_right (Nat.cast_le.mpr (short _ _ _)) (by positivity)).trans
   exact projectPrices.2 _ (by omega) (by omega)
-#print axioms projectOther
-#print axioms projectRate
 end Short2755.Primary.Trio.Joint

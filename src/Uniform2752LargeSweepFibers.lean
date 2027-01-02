@@ -37,6 +37,5 @@ theorem cover_of_fibers {q : ℕ} (k : Fin 3) (s : Schedule) (e : ℕ)
   rw [fiber_sum f E,← price_sum]
   exact sum_le_sum fun h _ => cap h
 
-#print axioms cover_of_fibers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

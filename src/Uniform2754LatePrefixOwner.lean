@@ -86,7 +86,6 @@ theorem root_eq (j : ℕ) (f : State → ℚ) :
   unfold startState
   ring
 
-#print axioms root_eq
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

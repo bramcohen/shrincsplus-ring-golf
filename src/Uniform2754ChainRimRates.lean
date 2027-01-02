@@ -17,7 +17,6 @@ open Wide.History2754.Witness.Repeated Bands
 
 variable {g : H → Status} {u : ℕ} {j : H}
 
-
 def poolBase (d : Fin 4) : ℕ := if d.val ≤ 1 then 4 else 5
 def recent (w : ℕ) : Status → ℕ
  | .released a _ r m => if w ≤ a then if r=2 ∧ m=true then 4 else 2 else 1
@@ -72,7 +71,5 @@ theorem idle (h : Well 7 g) (mem : j ∈ Assignment.common r b)
     rw [idleWeight,oldUnits]
     split_ifs <;> norm_num <;> omega
 
-#print axioms commonPoint
-#print axioms idle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

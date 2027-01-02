@@ -47,5 +47,4 @@ theorem Back.exit {entry tree s : MachineState} {h : Hash} {mark : Mark}
       (fun _ no => no.elim)
     exact (FixedSegment.steps run closed).weaken le_rfl (by decide)
 
-#print axioms Back.exit
 end Alias29.U2752.LogCap

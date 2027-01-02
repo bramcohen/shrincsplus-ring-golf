@@ -73,7 +73,6 @@ theorem adequate (f : Factors) (u b : ℕ) (h : (factorsToRates f u b).plain.fit
       simp only [marked,makeSlot,Fine.quoteRate,budget]
       split_ifs <;> norm_num
 
-#print axioms adequate
 end Uniform2754.LateProduct
 
 namespace Uniform2754.LateProduct
@@ -130,6 +129,4 @@ theorem final_cap {n u c j : ℕ} {w : Window} {a : Params} (ha : a.bank.valid)
     (Nat.add_le_add (Nat.add_le_add (flag_count hw.2.1) (flag_count hw.2.2.1))
       (flag_count hw.2.2.2))
 
-#print axioms final_eq
-#print axioms final_cap
 end Uniform2754.LateProduct

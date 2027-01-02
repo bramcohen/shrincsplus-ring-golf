@@ -22,5 +22,4 @@ theorem OrdinaryRows.read {x : Paid} {a : MachineState} (rows : OrdinaryRows x a
       D.header.toNat = 256 * Packets.pos x.p + 231 ∧
       (s.getByte 0x1444).toNat = l ∧ (s.getByte 0x144c).toNat = j := rows.result
 
-#print axioms OrdinaryRows.read
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

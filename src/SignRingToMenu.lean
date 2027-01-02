@@ -181,10 +181,4 @@ theorem to_menu (h : Hash) (pc : s.pc = 0x69cc) (state : s.getReg .x2 = 0x18d0)
   obtain ⟨t,path,ready,_⟩ := to_menu_frame h pc state ht lo hi data
   exact ⟨t,path,ready⟩
 
-#print axioms to_menu_inputs
-#print axioms to_menu_path
-#print axioms to_menu_storage
-#print axioms to_menu_frame
-#print axioms to_menu
-#print axioms prices
 end Alias29.U2752.Signer.Scan.RingRows

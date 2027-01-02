@@ -92,9 +92,4 @@ theorem digit_le (u : Alphabet.Symbols) (i : Nat) (h : i < 46) : digit u i ≤ r
     · exact (guard_digits u).1
     · exact (guard_digits u).2.1
 
-#print axioms Caps.of_data
-#print axioms Caps.initial
-#print axioms Caps.keep
-#print axioms guard_digits
-#print axioms digit_le
 end Alias29.U2752.Verifier.Forward

@@ -54,6 +54,4 @@ theorem seq_byte (m n : Mem) (u v i : ℕ) (hi : i < 47) :
   rw [extractByte_getLsbD,extractByte_getLsbD,
     seq_bits m n u v (i/8) (i%8*8+b) (by omega) (by omega) (by omega)]
 
-#print axioms seq_bits
-#print axioms seq_byte
 end Alias29.U2752.SignerLog.Scan.TargetStages.RingDigits

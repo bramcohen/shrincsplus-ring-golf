@@ -153,7 +153,4 @@ theorem Degrees.from_loaded (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (run : Steps image s 310 424 t) : Degrees t :=
   ((Top.initial input).keep keep).attached hp b run
 
-#print axioms Top.initial
-#print axioms Top.decode
-#print axioms Degrees.from_loaded
 end Alias29.U2752.Signer.Scan.Stores.Menu

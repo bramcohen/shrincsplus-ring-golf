@@ -493,13 +493,4 @@ theorem claim0w_all (c : HT3.Matched.Blocks im b) (T : Leaves) {P : Nat} (K : Ch
     (hP2 : P < 412) (f : Nat) : Claim0W im b T P K f :=
   claim0w_of c T K hP hP2 (fun f' _ => claimHw_all c T K hP hP2 f')
 
-#print axioms own_area_w
-#print axioms own_not_writes_w
-#print axioms partner_step_w
-#print axioms HeldW.keep24
-#print axioms HeldW.ins
-#print axioms full_exit_w
-#print axioms claimHw_all
-#print axioms claim0w_all
-
 end Alias29.U2752.Top.Mem

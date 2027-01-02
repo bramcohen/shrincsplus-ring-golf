@@ -262,5 +262,4 @@ theorem visit (pc : s.pc = 0x1028) (base : s.getReg .x3 = 0x50000)
     · intro a n0 n8 n16 _
       rw [mt, mv _ n0 n8 n16, mu]
 
-#print axioms visit
 end Alias29.U2752.Signer.SaveTop

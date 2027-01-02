@@ -47,6 +47,5 @@ theorem prefixPrice (hd : Gives ρ dist read) (g : List Choice → ℚ)
   exact Rat.cast_injective (α:=ℝ) ((ENNReal.ofReal_eq_ofReal_iff
     (Rat.cast_nonneg.mpr hp) (Rat.cast_nonneg.mpr (HighTail.bucketNN ρ j g nn _ _))).mp
     ((eq.trans h).trans eq'))
-#print axioms prefixPrice
 end
 end Short2755.Primary.RootGame.Counter92

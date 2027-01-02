@@ -72,11 +72,6 @@ theorem fastColumns_eq (q : ℕ) (xs : Batch Marked) (F : FourCounts → ℕ) :
     value F (fastColumns q xs) = value F (columns q xs) := by
   simp only [fastColumns, columns, fastMix_eq, adaptive_eq, radix_eq, expand_eq]
 
-#print axioms fastChoose_eq
-#print axioms fastThree_eq
-#print axioms fastMove_eq
-#print axioms fastMix_eq
-#print axioms fastColumns_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

@@ -59,6 +59,5 @@ theorem receiptBound {V : Price8 n} (lim : n ≤ 28)
   have old : ¬ Paired.History2754Arrival.count t (Choice.plain ∘ z) < 26 := low
   simp only [t,u] at old low ⊢
   simp only [if_neg low,if_neg old,mul_zero,sum_const_zero,le_refl]
-#print axioms receiptBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

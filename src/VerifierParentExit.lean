@@ -93,7 +93,4 @@ theorem Complete.top (c : Complete s t sig i n) (pc : s.pc = 11264)
     rw [frame 12608 (by decide), frame 12616 (by decide), field]
   · exact (congrArg BitVec.toNat (frame 4384 (by decide))).trans mark
 
-#print axioms Complete.owner
-#print axioms Complete.lower
-#print axioms Complete.top
 end Alias29.U2752.Verifier.Parent

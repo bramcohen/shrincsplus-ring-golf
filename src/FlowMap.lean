@@ -57,6 +57,5 @@ theorem pushBound (hs : 0<s) (options : A → Finset E) (dest : A → E → B) (
   cases b
   · exact sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (roundOut hs _ _).2 (nn _)
   · exact sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (roundOut hs _ _).1 (nn _)
-#print axioms pushBound
 end
 end Short2755.Primary.Trio.Track.Block.Flow

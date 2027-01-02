@@ -118,11 +118,5 @@ theorem oldSlot (live : Live g p m n s xs i j) (h : Bounds g p m)
   rw [addr]
   exact oldTag (live.table h).1 out (slotBefore live h) lt
 
-#print axioms SlotEq.trans
-#print axioms SlotEq.record
-#print axioms lowTwin
-#print axioms oldTag
-#print axioms slotBefore
-#print axioms oldSlot
 end Alias29.U2752.SignerLog.HT3Walk
 end

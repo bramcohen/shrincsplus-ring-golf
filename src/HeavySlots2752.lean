@@ -10,7 +10,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 /-- Only these count invariants are needed for the rational growth bound. -/
 structure Counts (r : Row) (s : State) : Prop where
   busy : s.busy ≤ s.count
@@ -87,10 +86,5 @@ theorem fits_activate (h : Counts r s) (t i next w : ℕ) (a : Bool)
       · simp at p
     · simp at pair
 
-#print axioms Counts.reset
-#print axioms split_length
-#print axioms one_slot
-#print axioms two_slots
-#print axioms fits_activate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

@@ -243,7 +243,4 @@ theorem updated (h : Bounds g p m) (v : Live g p m n s xs i j)
   obtain ⟨frame,keep,stop⟩ := unchanged h v out
   exact updated_shared h v (TopCombine.loc b) out.pc out.regs out.stored out.used frame keep stop
 end
-#print axioms refresh_pointers
-#print axioms entries
-#print axioms updated
 end Alias29.U2752.HT3.Loop

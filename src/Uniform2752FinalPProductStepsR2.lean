@@ -510,14 +510,6 @@ theorem prefixApply_const (u : ℕ) {q j : ℕ} (hq2 : 2 ≤ q) (hq28 : q ≤ 28
 
 /-! ### Section 3: Complete 11-Block Retained Record Leaves and First-Discard Scalar Leaves -/
 
-
-#print axioms rowV2_sum
-#print axioms stepRowAvg_mono
-#print axioms stepRowAvg_const
-#print axioms prefixApply_sum
-#print axioms prefixApply_mono
-#print axioms prefixApply_const
-
 end StepsR
 end
 end Uniform2754.ChainDetailed.Product

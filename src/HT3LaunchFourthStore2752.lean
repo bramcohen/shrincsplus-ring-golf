@@ -234,7 +234,4 @@ theorem FourthSeek.entry (a : FourthSeek m h s v k) (r : Loaded m h seed ra sp s
   rw [a.words r] at run
   exact run
 end
-#print axioms FreshTip.save
-#print axioms FourthSeek.words
-#print axioms FourthSeek.entry
 end Alias29.U2752.HT3.Launch

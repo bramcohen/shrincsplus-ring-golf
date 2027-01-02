@@ -98,7 +98,5 @@ theorem activePrice (w : Row) :
   intro t _
   rw [byRoute]
   exact mul_le_mul_of_nonneg_left (umean_mono (fun v => localPrice t v)) (Cells.nonneg w t)
-#print axioms activeMean
-#print axioms activePrice
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Rank

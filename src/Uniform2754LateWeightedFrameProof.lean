@@ -49,7 +49,6 @@ theorem val_far (n : ℕ) : (B.far n).val = (B.val C).far n := by
     Nat.cast_pow,Nat.cast_ofNat,val_P]
   rfl
 
-#print axioms val_go
 end Frame
 end Fast
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

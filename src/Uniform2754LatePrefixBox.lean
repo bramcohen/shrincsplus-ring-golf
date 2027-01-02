@@ -98,7 +98,6 @@ theorem box_root (B : Bill n) (j : ℕ) (f : State → ℚ)
   apply le_of_eq
   field_simp
 
-#print axioms box_root
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

@@ -137,11 +137,4 @@ theorem Writes.bounded (run : Writes image sig ids s k c t)
   exact ⟨run.steps.of_eq (by rw [len]) (by rw [len]), by omega, by omega,
     run.output (fun _ hj => perm.mem_iff.mpr (List.mem_range.mpr hj))⟩
 
-#print axioms addr_nat
-#print axioms access
-#print axioms read_iff
-#print axioms Writes.steps
-#print axioms Writes.word
-#print axioms Writes.output
-#print axioms Writes.bounded
 end Alias29.U2752.Pack

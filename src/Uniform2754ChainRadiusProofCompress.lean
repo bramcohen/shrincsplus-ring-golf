@@ -43,7 +43,6 @@ theorem taggedCompress (h : Tagged b g w) (x : Bits 4) (i j : Bool) (p : Pick H)
     intro j _
     unfold basePrice;split <;> positivity
   exact le_rfl
-#print axioms taggedCompress
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

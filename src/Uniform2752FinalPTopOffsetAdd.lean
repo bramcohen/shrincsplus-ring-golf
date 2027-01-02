@@ -105,7 +105,5 @@ theorem witnessed_scanOffAdd {H : ℕ} (E : Ends H) (hE : MeanCapEnds H)
       exact (dptEntry u.entry).2)
     hA mean regular high hF low e
 
-#print axioms dptEntry
-#print axioms witnessed_scanOffAdd
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

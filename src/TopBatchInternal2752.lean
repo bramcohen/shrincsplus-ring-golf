@@ -120,6 +120,4 @@ theorem begin_internal (c : BatchImage im b) (pc : s.pc = loc b 300)
       .inr ⟨i,j,⟨keep.trans st.toKept,pair.after st.kept (by decide),st.mode.trans flag,left,right⟩,
         by omega,next⟩⟩
 
-#print axioms Internal.writable
-#print axioms begin_internal
 end Alias29.U2752.TopBatch

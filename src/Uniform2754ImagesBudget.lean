@@ -31,6 +31,5 @@ theorem listCost (e : ¬exception w p x h) (xs : RowsSpec) (j : ℕ)
     rw [listsEqual w p x h e xs (2*j) _ _ a,listsEqual w p x h e xs (2*j+1) _ _ z]
     dsimp only
     rw [ih (2*j) _ _ a,ih (2*j+1) _ _ z,demands]
-#print axioms listCost
 end
 end Uniform2754.Calls.Wire.Opening

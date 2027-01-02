@@ -26,7 +26,6 @@ theorem PackedCheck.toWord {b : Fin 11} {c : ℕ} {V : Summary → ℕ → ℚ} 
   intro a ha i j g w t
   exact (longPaid hu (ha.trans b.isLt) t.reach w i j _).trans
     (h.next a ha i j w _ (FitsSummary.ofDesc t))
-#print axioms PackedCheck.toWord
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

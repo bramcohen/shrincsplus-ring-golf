@@ -459,9 +459,4 @@ theorem signer_next_tip (sk : SecretKey) (msg : Message) (h : Hash) :
   exact ⟨t,v,_,_,LeafAll.join front path,by omega,by omega,loaded,out,
     marks.trans (Retained.skip ⟨_,2,path⟩ marks.bound out.marks)⟩
 end
-#print axioms FirstAscent.next_tip_frame
-#print axioms FirstAscent.next_tip
-#print axioms Loaded.next_tip
-#print axioms keygen_next_tip
-#print axioms signer_next_tip
 end Alias29.U2752.HT3.Launch

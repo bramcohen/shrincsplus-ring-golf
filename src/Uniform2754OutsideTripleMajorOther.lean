@@ -103,6 +103,5 @@ theorem extra {level : ℕ} {k : Fin 3} {j : ℕ} {a : Bucket n} {r : Ticket} (d
     exact (bad ⟨v,farSpare hl m.2.2 l u ed (by omega)⟩).elim
   exact e
 
-#print axioms extra
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Major

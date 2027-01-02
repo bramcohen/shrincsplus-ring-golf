@@ -311,7 +311,4 @@ theorem partialArr_eq (q r : Nat) (caps : List Nat) (i : Nat) (hi : i < 34)
   have hmod : (21 * j + col) % 21 = col := by omega
   simp only [refKey, partialRef, hdiv, hmod]
 
-#print axioms addRowArr_getD
-#print axioms keyArr_getD
-#print axioms partialArr_eq
 end Uniform2752RetainedFrontWalkFast

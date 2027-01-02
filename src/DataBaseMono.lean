@@ -28,5 +28,4 @@ theorem dataBase_take_le (image : Image) (n : Nat) :
   apply dataBase_anti
   simp
 
-#print axioms dataBase_anti
 end ShrincsGolf.Riscv

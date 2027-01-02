@@ -61,7 +61,6 @@ theorem coldMonotone {b A : ℕ} (freq : Code → ℕ) (n : mass freq (fun _ => 
     (mul_le_mul_of_nonneg_left (g true D (by omega) k (by omega)) (Nat.cast_nonneg _)))
     (by dsimp only; split <;> norm_num)
 
-#print axioms coldMonotone
 end Joint
 namespace Joint
 open MenuDP
@@ -99,7 +98,6 @@ theorem receipt22 {w : Window} {E L : ℕ} (ok : Possible 22 0 w E L freq22) {l 
     (readyUpper (by decide) (by decide) hl 16 8 8 0 (by decide) _ small M i)
     (Nat.cast_nonneg _)).trans (pay i hi)
 
-#print axioms receipt22
 end Joint
 end LatePair
 end Duty

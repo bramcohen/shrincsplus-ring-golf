@@ -11,13 +11,6 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
-
-
-
-
 theorem topFactor (v : Status) (u : ℕ) (A D : Prop) (n : ℚ) (b : Fin 11)
     (a : Fin (radix b.val)) (x : Masks.Mask) (k : ℕ) :
     ((factor v u A D n b a x)^k).coeff k =

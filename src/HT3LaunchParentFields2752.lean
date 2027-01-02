@@ -61,8 +61,4 @@ theorem Loaded.start256 (a : Loaded m h seed ra sp s) :
   exact (congrArg (BitVec.zeroExtend 64)
     (heap.readback 256 (by decide) (by decide)).start).trans start
 
-#print axioms Loaded.start256
-#print axioms ParentFields.move
-#print axioms ParentFields.installed
-#print axioms Loaded.parent_fields
 end Alias29.U2752.HT3.Launch

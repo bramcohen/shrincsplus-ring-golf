@@ -43,6 +43,4 @@ theorem LeafValues.visit (a : LeafValues sk h s) (marks : Retained.Range h z s 0
   exact ⟨w, store, value,
     value.symm.trans (HT3Disclose.stored_iff.mp ((a.outputs f hf).bank i hi j hj))⟩
 
-#print axioms LeafReturn.values
-#print axioms LeafValues.visit
 end Alias29.U2752.HT3.Launch

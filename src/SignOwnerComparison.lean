@@ -149,6 +149,4 @@ theorem Compared.outside (a : Compared h s t) (x : Word)
   rw [eq] at away
   cases h <;> revert away <;> decide
 
-#print axioms RightReturn.compare
-#print axioms Compared.ready
 end Alias29.U2752.Signer.Scan.Stores.Owner

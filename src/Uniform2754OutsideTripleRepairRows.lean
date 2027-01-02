@@ -118,6 +118,5 @@ theorem weighted {ρ : ℚ} (rates : OneRate k t r tagger ρ) (F : (Fin n → B)
   simpa only [P,C,List.length_nil,pow_zero,one_mul] using
     conditional (fun _ => pos _) P ht hn
 
-#print axioms weighted
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

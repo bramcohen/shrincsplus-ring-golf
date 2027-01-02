@@ -72,10 +72,4 @@ theorem value_trim (q r i l : Nat) (M N : Menu)
     · exact (value_le q r i l _ M hl).mpr cap
   · simp only [value, mxOf_getD, if_neg hl]
 
-#print axioms add_total
-#print axioms gather_total
-#print axioms extra_gather
-#print axioms value_le
-#print axioms value_trim
-
 end Uniform2752FrontMenu

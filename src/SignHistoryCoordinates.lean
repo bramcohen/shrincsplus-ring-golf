@@ -110,6 +110,4 @@ theorem marked {mark : Uniform2752.Digest.Mark} {p : Place}
     · contradiction
   · contradiction
 
-#print axioms here
-#print axioms marked
 end Alias29.U2752.Signer.Scan.Coordinates

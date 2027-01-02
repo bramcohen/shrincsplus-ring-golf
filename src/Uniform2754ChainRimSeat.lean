@@ -9,7 +9,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {J : Type} [Fintype J] [DecidableEq J] {q d e r : ℕ}
 
 def Seat (q d e r : ℕ) (f : J → Bool → ℚ) (costs : Vectors) (bill : ℚ) :=
@@ -80,6 +79,5 @@ theorem seatPanel {c : ℕ} {P : ℚ} {a : Full D G N W → J → Bool → ℚ}
   simp only [hf,dif_pos rfl]
   exact hσ x hx
 
-#print axioms seatPanel
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

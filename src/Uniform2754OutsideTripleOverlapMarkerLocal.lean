@@ -145,6 +145,5 @@ theorem markerLocal {L : List (Mark n)}
       hit ⟨update d i x,nz,by simpa only [update_self] using hx⟩ : F (update d i x) = 0).le
   exact le_rfl
 
-#print axioms markerLocal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

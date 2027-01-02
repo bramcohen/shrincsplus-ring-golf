@@ -39,5 +39,4 @@ theorem protected_save (e : Effect l s t) (hi : j < count l)
   exact ⟨⟨e.regs _ (by decide),keep _ (.inr (.inl rfl)),keep _ (.inr (.inr (.inl rfl))),
     fun x hx => keep x (.inl hx)⟩,keep _ (.inr (.inr (.inr rfl)))⟩
 
-#print axioms protected_save
 end Alias29.U2752.LogHeap.Meter

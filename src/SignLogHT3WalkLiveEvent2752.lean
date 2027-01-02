@@ -411,8 +411,4 @@ theorem Inv.live_match (inv : Inv b r M (.seek j) s c st cur)
     omega
   · have := beta_update c lo (by omega) room; omega
 end
-#print axioms live_dispatch
-#print axioms Inv.live_range
-#print axioms Inv.live_exhaust
-#print axioms Inv.live_match
 end Alias29.U2752.SignerLog.HT3Walk

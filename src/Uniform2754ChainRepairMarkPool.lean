@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
@@ -93,11 +92,9 @@ theorem full (R : Fin n → Spot → ℚ) (pos : ∀ i z,0≤R i z)
     refine (consume pos i T S).trans (add_le_add (ih nd _ e _ pre) (sum_le_sum fun z _ => ?_))
     rw [←r]
     exact mul_le_mul_of_nonneg_left (ih nd _ e _ pre) (pos _ _)
-#print axioms full
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
-
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open Finset Contacts Cover Batch
@@ -110,7 +107,6 @@ noncomputable section
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
-
 
 namespace SheetMass
 
@@ -146,7 +142,6 @@ theorem compare {f : ℕ → ℚ} (l : List Spot) (y : ℤ) (S : Finset Spot)
     rw [mul_left_comm A]
     exact mul_le_mul_of_nonneg_left (ih _ (fun j h => e j
       (h.trans (card_le_card (erase_subset z _))))) (followNN ..)
-#print axioms compare
 end SheetMass
 
 namespace Plan
@@ -176,7 +171,6 @@ theorem detailed (sub : s⊆slotsHere d.w.width d.w.depth) :
   rw [prior,mul_assoc,baseMass]
   exact mul_le_mul_of_nonneg_left (SheetMass.charges _ _ _ _ _ _ a
     (fun i z h => d.feeR z (sub h) i)) (probNN _)
-#print axioms detailed
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

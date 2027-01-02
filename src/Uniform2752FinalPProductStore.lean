@@ -176,15 +176,5 @@ theorem StepHolds.mono {V W : Page} {j : ℕ} {s : Mix.State} {r : ℕ} {payment
   rw [hV]
   exact (stepSum_mono (j+1) r payment items hwt hE hle).trans hs
 
-#print axioms Supported.root
-#print axioms book_symm
-#print axioms book_nonneg
-#print axioms book_le_fallback
-#print axioms book_le_detailed
-#print axioms cl_le
-#print axioms cl_mono
-#print axioms AntiLane.le
-#print axioms laneMix_mono
-#print axioms StepHolds.mono
 end
 end Uniform2754.ChainDetailed.Product

@@ -67,5 +67,4 @@ theorem ChildBack.start (a : ChildBack p l step j n k m s i)
   · intro x hx
     exact e.linked (a.trail x (left.bank.used i x hx))
 
-#print axioms ChildBack.start
 end Alias29.U2752.LogHeap.Meter

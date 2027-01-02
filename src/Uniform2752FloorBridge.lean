@@ -93,11 +93,4 @@ theorem floor_of_key {s : Submission} {A : Type} (k : Alias29.U2752.KeyEvidence 
         ≤ (Q : ENNReal) / 2 ^ SECURITY_BITS :=
   floor_of_calls (mfloor_of_key k)
 
-#print axioms calls_eq_hashCalls
-#print axioms run_calls
-#print axioms three_le_calls
-#print axioms machine_calls
-#print axioms mfloor_of_key
-#print axioms floor_of_calls
-#print axioms floor_of_key
 end Uniform2752.FloorBridge

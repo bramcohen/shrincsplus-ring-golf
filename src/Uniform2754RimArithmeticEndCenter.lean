@@ -17,5 +17,4 @@ theorem centerPacked_eq (c i : ℕ) (hc : c ≤ 78) :
   rw [abCompressed_eq, abLookup_eq, List.map_map]
   rfl
 
-#print axioms centerPacked_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

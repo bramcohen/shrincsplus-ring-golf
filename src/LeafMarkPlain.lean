@@ -187,6 +187,4 @@ theorem plain_run (ready : Ready m s f d 0) (hf : f < 412) (hd : d < 13) (h : Ha
     fun r hr => (done.regs r hr).trans (ru r hr), done.lo, done.mid, done.hi,
     fun a ha n0 n8 n16 => (done.frame a ha n0 n8 n16).trans (mu a ha)⟩
 
-#print axioms terminal
-#print axioms plain_run
 end Alias29.U2752.LeafMark

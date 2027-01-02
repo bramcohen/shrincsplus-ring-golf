@@ -94,7 +94,4 @@ theorem fixed_inputs (l : Layer) (p : Place) (h : Hash) (d : MachineState)
     exact (cross_sources pc sp agree built out same index hf hk).symm.trans
       ((source_of l y).2 f hf k hk)
 
-#print axioms cross_sources
-#print axioms raw_agree
-#print axioms fixed_inputs
 end Alias29.U2752.LogHeap.Logical.Upper

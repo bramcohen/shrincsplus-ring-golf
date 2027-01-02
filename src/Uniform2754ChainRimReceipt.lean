@@ -9,7 +9,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {J : Type} [Fintype J] [DecidableEq J] {q d e r : ℕ}
 
 variable {D G : Type} [Fintype D] [DecidableEq D] [Fintype G] [DecidableEq G]
@@ -55,6 +54,5 @@ theorem receipt (t : G ↪ J) (L : List D) (M : List G)
   obtain ⟨i,hi,rfl⟩ := Option.map_eq_some_iff.mp hj
   exact first i hi
 
-#print axioms receipt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

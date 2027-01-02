@@ -57,9 +57,4 @@ theorem merged_max (code : TermKey → Nat) (decode : Nat → TermKey)
   rw [← menuBits_append]
   exact mxOf_congr q r i _ _ (unpack_mem code decode n _ ok) l
 
-#print axioms menuBits_bit
-#print axioms menuBits_append
-#print axioms unpack_mem
-#print axioms merged_max
-
 end Uniform2752FrontBuckets

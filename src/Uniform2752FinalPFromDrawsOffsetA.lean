@@ -95,10 +95,7 @@ theorem binaryAt {d : Grid B} (a : TableLaw d) (w0 : ℚ) (hw0 : 0 < w0)
     (congrArg₂ (· * ·) (a.atOne m k u j (clipperAt w0) (clipperAt_zero hw0) (clipperAt_pos hw0))
       (a.atOne m k u l (clipperAt w0) (clipperAt_zero hw0) (clipperAt_pos hw0)))
 
-#print axioms binaryAt
 end TableLaw
-#print axioms clipperAt_zero
-#print axioms clipperAt_pos
 end
 end Short2755.Primary.RootGame.Alias29.Load
 
@@ -388,21 +385,5 @@ theorem fromDrawsOffsetA (P : _root_.Alias29.U2754.DigestP.Point) (cap heavy lin
   rw [hk]
   exact close_arith est reg heavyB limit
 
-#print axioms cutAt_scale
-#print axioms feeAt_scale
-#print axioms litAt_scale
-#print axioms billAt_scale
-#print axioms jointAt_scale
-#print axioms fee_split_opt
-#print axioms ordDiag_nn
-#print axioms value_fee_split
-#print axioms ordFee_nn
-#print axioms sumFee_ordFee
-#print axioms ordTable
-#print axioms billOrdinary
-#print axioms billGrid
-#print axioms reg_arith
-#print axioms close_arith
-#print axioms fromDrawsOffsetA
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

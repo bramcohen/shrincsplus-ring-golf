@@ -118,5 +118,4 @@ theorem boundedJoint {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getReg .x11
         u.getMem 0x2008 = t.getMem 0xb2008 ∧ u.getMem 0xb2008 = t.getMem 0xb2008) run path
     exact ((commonSteps entry).trans leaf).trans (recordPath.trans (commonSteps last))
 
-#print axioms boundedJoint
 end Alias29.U2752.SignerLog.HT3Clear

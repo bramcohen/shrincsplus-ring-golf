@@ -61,9 +61,4 @@ theorem vtotal_Dsol_succ (bits : ℕ → ℕ) (I : ℕ → ℕ → ℕ) (D0 : �
     vtotal (Dsol bits I D0 (n + 1)) = 2 * vtotal (Dsol bits I D0 n) + vtotal (I n) := by
   rw [Dsol, vtotal_vadd, vtotal_U _ hb]
 
-#print axioms perm_left
-#print axioms perm_right
-#print axioms sum_perm
-#print axioms vtotal_U
-#print axioms vtotal_Dsol_succ
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -63,8 +63,5 @@ theorem bound : (∀ j ≤ 26, 1 ≤ U j) ∧ U 26 = 1 ∧
     (∀ j < 26, ZR * combined j (U j) (U (j+1)) ≤ U j) ∧
     z 0 * ZR * U 0 < 65535868/1000 ∧ (65535868/1000 : ℚ) < 2^16 := by decide +kernel
 
-#print axioms caps
-#print axioms residual_le
-#print axioms bound
 end
 end Uniform2754.Calls.Sharp

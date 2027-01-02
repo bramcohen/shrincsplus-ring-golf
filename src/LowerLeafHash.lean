@@ -180,6 +180,4 @@ theorem hash_run (h : Hash) (pc : s.pc = hashPC l) (ports : Ports s) :
   unfold awayPacket at hw
   exact (frame _ (by omega)).trans (mem _ (by omega))
 
-#print axioms select_run
-#print axioms hash_run
 end Alias29.U2752.LowerLeaf

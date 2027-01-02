@@ -99,6 +99,5 @@ theorem count (k : Fin 3) {m : ℕ} (hm : m ≤ 44) (x : Ticket) :
   rw [recovered hm,recovered hm] at r
   exact (hw a ha).symm.trans ((congrArg (fun w => (code w).val) r).trans (hw b hb))
 
-#print axioms count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Owner

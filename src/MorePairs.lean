@@ -78,7 +78,4 @@ theorem fromIsolatedAndPairs (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127)
     p ≤ q * (limit .equal/2^127) := by
   exact Shared.close q low high p raw (fun w hw => bridge hw (inputs w hw)) rates
 
-#print axioms bridge
-#print axioms fits
-#print axioms fromIsolatedAndPairs
 end Short2755.Primary.MorePairs

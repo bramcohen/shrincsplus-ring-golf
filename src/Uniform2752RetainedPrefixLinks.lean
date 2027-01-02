@@ -53,6 +53,5 @@ theorem release_compatible (t : Fin n)
     intro r hr eq
     exact (past r t hr eq).resolve_right fun h => no h.2.1
 
-#print axioms release_compatible
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

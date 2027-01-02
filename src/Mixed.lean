@@ -115,7 +115,6 @@ theorem charge {α : Type} [DecidableEq α] (s : Finset α) (f : α → ℚ) (hf
     have h := partition s f hf (hf i)
     unfold cost discount at *
     linarith only [ih,h]
-#print axioms charge
 
 theorem clippedEq {x y : ℚ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     cost x y = 2*clip x*clip y - relief (clip x + clip y) := by
@@ -156,6 +155,5 @@ theorem clipped {x y : ℚ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     nlinarith only [h,mul_le_mul p k b z]
   · rw [div_le_iff₀ (by positivity : 0 < 4*d .equal)]
     nlinarith only [h,mul_le_mul p q b z]
-#print axioms clipped
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Joint

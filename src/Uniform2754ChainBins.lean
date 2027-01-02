@@ -109,7 +109,5 @@ theorem debitRow (hm : 0 ≤ m) (hd : 0 ≤ d) (hx : 0 ≤ x)
     unfold Lanes.nextLane
     omega)) (by positivity)
 
-#print axioms debitRow
-#print axioms keepIff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins

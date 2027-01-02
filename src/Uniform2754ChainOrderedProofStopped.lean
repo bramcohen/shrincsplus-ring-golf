@@ -50,6 +50,5 @@ theorem retiredPhysical (a : g ∈ filtered k n j.val m) (s : stopHere j m)
   exact retiredTree (anchor k y j.val)
     (targetTurn j.val d (len (generation g) d) (by unfold len;omega) (by unfold len;omega) k r)
     w (by omega) hd ne low child
-#print axioms retiredPhysical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

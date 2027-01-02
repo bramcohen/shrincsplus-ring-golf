@@ -62,5 +62,4 @@ theorem TypedSig.halt (typed : TypedSig s k sig) (h : Hash) :
     have wire := enc.wire prof' (values.trans eq)
     exact wire
 
-#print axioms TypedSig.halt
 end Alias29.U2752.SignerLog.CapIssue

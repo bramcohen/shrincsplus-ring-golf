@@ -69,5 +69,4 @@ def fastYTotal (p : Pattern) := fastYFrom 0 p
 theorem fastYTotal_eq (p : Pattern) :
     fastYTotal p = (words.map fun z => z.2 * y 0 p z.1).sum := fastYFrom_eq 0 p
 
-#print axioms fastYTotal_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

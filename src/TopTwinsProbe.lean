@@ -123,5 +123,4 @@ theorem Ready.step (h : Ready s (n+1)) (block : CodeAt im base code) (pc : s.pc 
         RegsPreserved [.x16,.x19,.x26] s t ∧ Marked s t (s.getReg .x16))) :=
   h.step_shared (scanAt block) pc
 
-#print axioms Ready.step
 end Alias29.U2752.TopTwins

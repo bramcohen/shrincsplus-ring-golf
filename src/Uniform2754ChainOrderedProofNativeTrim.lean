@@ -13,7 +13,6 @@ open Reentry.Uniform2754.HighSource.Return.OrbitBill
 open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 
-
 open Reentry.Partial Reentry.Uniform2754.HighSource
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open _root_.Alias29
@@ -21,7 +20,6 @@ open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
 open Reentry.Uniform2754.HighSource.Return.OrbitBill
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 open Cover
-
 
 def leftCap (N l r : ℤ) : ℤ :=
   (N-r+1)/2 + if r%2=0 ∧ r<N ∧ (r=0 ∨ l+1<r) then 1 else 0
@@ -136,9 +134,6 @@ theorem trimBill {n : ℕ} (p : Fin 44) (k : Fin 3) (tag : Paired.Status → Gro
   have q : maxDegree p < i := by simp at hi ne;omega
   unfold quotation amount line
   exact zeroLine (noTerm p i · · q) _ _ _
-#print axioms trimBill
-#print axioms countLimit
-#print axioms noTerm
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -154,11 +149,7 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
-
 
 def coarseCount (n r a t : ℕ) := min (n-t) (a-t+r)
 
@@ -197,8 +188,5 @@ theorem minimumRight {merge : Bool}
     Dominates (n:=n) b u w (minimum k p b merge) Y := by
   intro g h f m l x t
   exact (min_le_right ..).trans (e g h f m l x t)
-#print axioms fallback
-#print axioms minimumLeft
-#print axioms minimumRight
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

@@ -68,6 +68,5 @@ theorem issuedHalf (c : Clock xs) (B : Bool) (e : realization k x j h b xs) (las
   have add (Q : Fin n → Ticket → Prop) (v : Q i (X i)) : i ∈ liveSet {a} Q X :=
     mem_filter.mpr ⟨hi,v⟩
   exact add P ((u i).2 (mem_singleton.mp hi))
-#print axioms issuedHalf
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

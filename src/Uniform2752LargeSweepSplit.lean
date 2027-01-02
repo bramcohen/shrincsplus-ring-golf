@@ -56,6 +56,5 @@ theorem split_valid {E : X → X → Prop} {A U W R : Finset X} {f : X → Optio
     · refine mem_union_right _ (mem_filter.mpr ⟨hy,fun h => ?_⟩)
       simp [newest,eq,keep,ne]
 
-#print axioms split_valid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

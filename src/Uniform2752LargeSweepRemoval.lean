@@ -43,6 +43,5 @@ theorem incr_mono {r w : ℚ} (hr : 0 ≤ r) (hw : 0 ≤ w) {m u : ℕ → ℚ}
   exact mul_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) hr)
     (pow_nonneg hw _)) (pow_nonneg (by decide) _)
 
-#print axioms recover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

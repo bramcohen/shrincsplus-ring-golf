@@ -55,6 +55,4 @@ theorem counted_reports {old decoded v s : MachineState} {p base chosen : Place}
   have room := request_room p l
   exact ⟨t,i,pre,out,yes,no,by omega⟩
 
-#print axioms request_room
-#print axioms counted_reports
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry

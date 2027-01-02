@@ -45,9 +45,6 @@ theorem empty_chain {s : MachineState} {p : Word} (hi : p.toNat ≤ 0x800000)
   obtain ⟨valid,read⟩ := cleared_cell hi align k.isLt (zero (k.val/2) (by omega))
   exact .nil valid (by unfold Append.pointer cells; rw [read]; rfl)
 
-#print axioms cleared_cell
-#print axioms distinct_cells
-#print axioms empty_chain
 end Alias29.U2752.LogHeads
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages
@@ -71,5 +68,4 @@ theorem InitialPair.buckets {d : Height} {u v : MachineState} (a : InitialPair d
   rw [← a.limits j lo hi]
   exact (a.heads j hj i h).2
 
-#print axioms InitialPair.buckets
 end Alias29.U2752.SignerLog.Scan.TargetStages

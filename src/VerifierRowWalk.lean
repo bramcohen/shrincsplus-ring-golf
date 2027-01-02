@@ -59,5 +59,4 @@ theorem walk (h : Hash) (a : Cursor s i w n) (hi : i < 46) (hn : n < 256) :
       c,kept.trans more,?_⟩
     rw [res,eq,r.exact,kept.mem _ (by decide),climb]
 
-#print axioms walk
 end Alias29.U2752.Verifier.RingSibling

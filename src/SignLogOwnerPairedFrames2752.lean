@@ -63,8 +63,4 @@ theorem heads_zero (l : Ready h s u) (i : ℕ) (hi : i < 64) (j : ℕ) (hj : j =
   · exact .inl rfl
   · exact .inr rfl
 
-#print axioms matched_node
-#print axioms alike
-#print axioms paired
-#print axioms heads_zero
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

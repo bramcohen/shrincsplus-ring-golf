@@ -180,10 +180,4 @@ theorem Local.adaptive_iff {A : Type} {s : Submission} {b : Budget} {d : Plan A}
   let D := footprint (liftM (d.tree sk) : OracleComp World _)
   rw [path.budget_iff fits D (Finset.Subset.refl _), Adaptive.table _ _ D (Finset.Subset.refl _)]
 
-#print axioms Adaptive.bind
-#print axioms Adaptive.bind_le
-#print axioms Adaptive.twice
-#print axioms Adaptive.table_weight
-#print axioms Adaptive.table
-#print axioms Local.adaptive_iff
 end Alias29.U2752.Keygen

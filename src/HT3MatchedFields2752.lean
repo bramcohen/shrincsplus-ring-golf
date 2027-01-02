@@ -127,6 +127,4 @@ theorem Inserted.fields (h : Table s n m) (out : Inserted b s t a n m) :
   obtain ⟨u,f,done⟩ := out.scan
   exact f.fields h done.scan
 
-#print axioms Fresh.twin
-#print axioms Inserted.fields
 end Alias29.U2752.HT3.Matched

@@ -27,7 +27,5 @@ theorem halfSaved (d : Fin 8) :
     rw [ordered_eq _ _ u.1.2 u.2.1.2,hSite,f,g]
   rw [←eq]
   exact walk_live h s t u.2.2.1 d
-#print axioms quarterSaved
-#print axioms halfSaved
 end
 end Uniform2754.Calls.Wire.Opening

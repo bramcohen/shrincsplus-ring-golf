@@ -92,8 +92,4 @@ theorem AfterWrite.finish {ready : Index} (a : AfterWrite ready i j s)
     (w : Windows im) (h : Hash) : FixedSegment im h (Cut ready i j) s 0 37 :=
   retry_cut w h a.pc a.base a.hi a.ix a.paid a.ok
 
-#print axioms AfterWrite.finish
-#print axioms call_steps
-#print axioms resume_steps
-#print axioms retry_cut
 end Alias29.U2752.LogCap

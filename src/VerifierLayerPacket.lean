@@ -116,8 +116,4 @@ theorem Entry.atHash (e : Entry s l p) : Issued.QueryAt image (query s l p) (cal
       (by decide) (by decide) (by decide) (by decide) (by decide),
     hashInput_eq_mkQuery _ 4096 1 le_rfl _ rfl rfl (by decide) (by decide) e.word⟩
 
-#print axioms setup
-#print axioms Entry.steps
-#print axioms outside
-#print axioms Entry.atHash
 end Alias29.U2752.Verifier.LayerDraw

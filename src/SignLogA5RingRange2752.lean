@@ -185,5 +185,4 @@ theorem RangeResult.copy (r : RangeResult s t 44) : CopyBounds t := by
   exact f
 end
 
-#print axioms RangeResult.copy
 end Alias29.U2752.Signer.Scan.RingRows.Twin

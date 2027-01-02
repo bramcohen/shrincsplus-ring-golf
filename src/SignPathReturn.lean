@@ -109,9 +109,4 @@ theorem Return.piece (back : Return l s)
       (fun _ bad => bad.elim)
     exact ⟨_,.steps (epilogue back.pc back.control back.link) tail⟩
 
-#print axioms Return.handoff
-#print axioms Return.stopped
-#print axioms Return.failed
-#print axioms Return.piece
-#print axioms Handoff.pending
 end Alias29.U2752.Signer.Scan.Attached

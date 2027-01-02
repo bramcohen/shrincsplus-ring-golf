@@ -32,7 +32,5 @@ theorem underCharge (o : Fin 64) (b : o.val < w.owners) (e : ¬exception w p x h
   unfold atLeaf at g
   rw [leaf_eq] at g ⊢
   exact costPrivate w _ _ t g
-#print axioms nodeCharge
-#print axioms underCharge
 end
 end Uniform2754.Calls.Wire.Opening

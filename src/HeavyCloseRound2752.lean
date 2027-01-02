@@ -49,9 +49,6 @@ theorem output_bound {r : Row} {t : ℕ} (cl : closing r t = true)
   intro i _
   exact count_bound cl s p i f nn
 
-#print axioms pay_bound
-#print axioms count_bound
-#print axioms output_bound
 end ClosePool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

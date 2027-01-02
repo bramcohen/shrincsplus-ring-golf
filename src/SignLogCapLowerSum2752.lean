@@ -93,7 +93,4 @@ theorem square_count (l : Layer) : ∑ j ∈ pairs l, side l j ^ 2 = squares l :
   | ht1 => rw [layer1 (fun d => d ^ 2)] <;> decide
   | ht2 => rw [layer2 (fun d => d ^ 2)] <;> decide
 
-#print axioms siblings
-#print axioms slot_count
-#print axioms square_count
 end Alias29.U2752.LogHeap.Meter

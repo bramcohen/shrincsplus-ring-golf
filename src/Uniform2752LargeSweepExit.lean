@@ -59,6 +59,5 @@ theorem exit_extra (d : Leg) (frame : d.start-d.finish ≤ 9 → d.exitFrame) :
     if_pos ⟨by omega,hit⟩,eq,if_pos rfl]
   norm_num
 
-#print axioms exit_extra
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

@@ -64,8 +64,5 @@ theorem noFinal (v : Path) (x : Phys) (n : ℕ) (h : 37≤n) (hn : n<43)
     (hy : 0<wanted x ∧ wanted x<2048) (hz : 0<other x ∧ other x<2048) :
     echo x v = none :=
   noJointAlias v x n (42-n) (by omega) (by omega) c hy hz
-#print axioms earlyAges
-#print axioms noSecond
-#print axioms noFinal
 end
 end Short2755.Primary.Trio.Track

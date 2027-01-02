@@ -51,7 +51,6 @@ theorem Population.sideUpper {b : Bucket n} {xs zs : List (Cover.Mark (Fin n))} 
     exact m
   · intro a ha
     simp [datedRate,Population.base,T,ha]
-#print axioms Population.sideUpper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 

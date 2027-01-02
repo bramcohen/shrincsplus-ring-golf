@@ -104,9 +104,4 @@ theorem pairBounds (s : ℕ) :
   generalize s%5 = k at *
   interval_cases k <;> decide +kernel
 
-#print axioms exactCard
-#print axioms fixed
-#print axioms posterior
-#print axioms weighted
-#print axioms pairBounds
 end Alt131.Bucket

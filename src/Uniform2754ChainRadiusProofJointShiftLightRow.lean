@@ -14,39 +14,23 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
 
-
 set_option maxHeartbeats 4500000
-
-
-
 
 open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open PhysicalSum.ChainRim.PackedRow.MenuDP
 
-
 set_option maxHeartbeats 7500000
 set_option maxRecDepth 44000
 
-
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
 
-
-
-
-
-
 open Wide.History2754.Draws
-
 
 def joinedRow (f : ℕ) (z : Cell) (n : ℕ) (d : Fin 4) (b : ℕ) (l : Mask) (D k : ℕ) (w : Mask → ℕ) :=
   sumTo (fun a => sumTo (fun j =>
@@ -81,7 +65,6 @@ theorem joinedTableEq (r n : ℕ) (d : Fin 4) (l : Mask) (s b A p t : ℕ) (a : 
   simp only [mem_range] at hj hn
   simp [cubeRank,show ¬j ≤ s+p by omega]
 
-#print axioms joinedTableEq
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

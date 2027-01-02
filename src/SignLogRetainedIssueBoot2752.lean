@@ -48,5 +48,4 @@ theorem BootProof.Returned.initialIssue (ret : BootProof.Returned sk m h p tree)
     unfold Alias29.U2752.Retained.Bank at hq
     exact first_mem _ q (by omega)
 
-#print axioms BootProof.Returned.initialIssue
 end Alias29.U2752.LogCap

@@ -15,5 +15,4 @@ theorem Table.owner {s : MachineState} (t : Table s) (l : Height) :
   rw [show OwnerPath.tab l i = HT3.word (addr (height l) i) from rfl, rd]
   cases l <;> simp only [OwnerPath.top,OwnerPath.byHeight] at hi <;> interval_cases i <;> decide
 
-#print axioms Table.owner
 end Alias29.U2752.Signer.Scan.PathData

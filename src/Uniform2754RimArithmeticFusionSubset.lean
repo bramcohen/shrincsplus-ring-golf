@@ -37,5 +37,4 @@ theorem page_ok {n w : ℕ} {S : Rows} {P : Shelf} (e : verify n w S P = true) :
   have eq := List.all_eq_true.mp (List.all_eq_true.mp e z hz) j (List.mem_range.mpr (by omega))
   rw [←of_decide_eq_true eq]
   exact source_ok _ _ _
-#print axioms subset_piece
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

@@ -98,6 +98,5 @@ theorem dominate (A : ℕ → ℕ → ℚ) (s : ℚ)
   · exact (z (p.allZ (mem_filter.mpr ⟨mem_univ _,t⟩))).elim
   rw [t];exact (old _).1
 end Palette
-#print axioms Palette.dominate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty

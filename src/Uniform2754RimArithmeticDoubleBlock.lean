@@ -62,5 +62,4 @@ theorem block_two {hs : List ℕ} (red : quadReduces hs) (E : Matrix)
   simp only [quadFront,baseTwo,slopeTwo,eval_add,eval_dot,twoStep,first_column E c he]
   rw [firstByCut_forget (fun p => dot (c+1) (row p c 1) (fun i => -2 * U i)),eval_dot]
 
-#print axioms block_two
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Linear

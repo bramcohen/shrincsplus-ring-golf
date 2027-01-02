@@ -117,7 +117,6 @@ theorem funded2754Off (P : _root_.Alias29.U2754.DigestP.Point) (D F : Row → �
       mul_le_mul_of_nonneg_left (composeAt op lo (add_le_add ht (le_refl (2/2^160))) he) (by unfold Primary.allowance; positivity)
     _ = q*(Primary.allowance*Alias29.Draw2754P.FundedOff.costAt P D F L cap heavy lin w r) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left co (by positivity)
-#print axioms funded2754Off
 end PrefixP
 end
 end Short2755.Primary.RootGame.CellChoice

@@ -616,8 +616,4 @@ theorem rankStepHoldsNarrow_of_slices (hS : RankCert.FullSlicesHold) :
     V_exit hV_nn hV_anti
   exact rankGroup_step_le hS hu hb s hA hW hL hmode hkm hm4 hb0 hrole d hr V_exit hV_nn hV_anti
 
-#print axioms RankCert.certified_group_ok
-#print axioms rankGroup_step_le
-#print axioms rankStepHoldsNarrow_of_slices
-
 end Uniform2754.ChainDetailed.Product

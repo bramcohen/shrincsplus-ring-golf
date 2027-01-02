@@ -35,8 +35,6 @@ theorem saving (m : Mask) (p q : ℚ) (F : ℕ → ℚ) (h : m.Nonempty) :
   simp only [splitPrice,blend,if_pos h]
   ring
 
-#print axioms exactSplit
-#print axioms saving
 end Refined
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

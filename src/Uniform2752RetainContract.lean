@@ -189,8 +189,5 @@ theorem groupedRow_le (t : Fin 28) (lo : 3 ≤ t.val+1) : groupedRow t ≤ contr
       (s := ⟨⟨i,0,0,0⟩,0,0,0⟩)
       (by simp [Sound, Counts.size, Nat.lt_succ_iff.mp (mem_range.mp hi)])
 
-#print axioms grouped_le_groupedC
-#print axioms groupedRow_le
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

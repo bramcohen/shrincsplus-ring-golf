@@ -32,7 +32,5 @@ theorem replayPooled {lo hi direct : ℚ} {use : Fin 28 → Bool}
   have e := (reprice (replayFits ok price h low high)).1
   linarith only [e]
 
-#print axioms replayFits
-#print axioms replayPooled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ledger2754.ClosedHigh

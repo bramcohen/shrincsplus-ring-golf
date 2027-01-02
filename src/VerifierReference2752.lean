@@ -85,7 +85,4 @@ theorem verify (h : Hash) (input : ShrincsGolf.Input images2752.sizes .verify) :
   · rw [images2752.run_compressions]
     exact a.count (ok.mp eq)
 
-#print axioms finished
-#print axioms execute
-#print axioms verify
 end Alias29.U2752.Verifier.Reference

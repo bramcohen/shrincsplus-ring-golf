@@ -10,7 +10,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 theorem rank_count_cap (b f : ℕ) (l : List ℕ) :
     (rankCount b f l).toNat ≤ wordCount b ^ (l.length+1) := by
   have h : rankCount b f l ≤ ((wordCount b ^ (l.length+1) : ℕ) : ℤ) := by
@@ -54,9 +53,5 @@ theorem amount_cap (r : Row) (t : ℕ) (s : State) (m : Marks) (v : Move) :
   unfold amount
   exact mul_le_of_le_one_right (by positivity) (multiplier_cap _ _ _ _ _)
 
-#print axioms rank_count_cap
-#print axioms rank_cap
-#print axioms multiplier_cap
-#print axioms amount_cap
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

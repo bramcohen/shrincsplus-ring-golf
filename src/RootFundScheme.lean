@@ -39,7 +39,6 @@ theorem highScaled (w : Row) (hw : w ∈ tightTable) (a : Bad)
   · rw [←mul_assoc]
     exact mul_le_of_le_one_left nn lim
 
-
 def endpoints (v u : ℚ) : Prop :=
   (Bands.checks v ∧ v*(323/1000)+u ≤ 1) ∨ (Scaled.checks v ∧ v*(894/1000)+u ≤ 1)
 
@@ -51,6 +50,5 @@ theorem completeEndpoints {K : Type} [Fintype K] (ν : Law K) (a : K → Bad)
   · exact complete ν a w hw num hv check ((le_add_of_nonneg_right hu).trans h) k
   · exact completeFrom ν a w hw num k
       (highScaled w hw (a k) hv check ((le_add_of_nonneg_right hu).trans h))
-#print axioms completeEndpoints
 end
 end Short2755.Primary.RootGame.PrefixMean

@@ -96,7 +96,5 @@ theorem riskBound [Fintype Msg] (low : 1 ≤ q) (hi : q ≤ 2^127)
         (shortPrice q low (by omega) a b))
     · rw [dif_neg good,ind_of good]
       exact le_add_self
-#print axioms retryRiskBound
-#print axioms riskBound
 end
 end Short2755.Primary.RootGame.CellChoice.Build

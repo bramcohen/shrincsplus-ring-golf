@@ -75,6 +75,5 @@ theorem assembled {a : Archive} {v : Prices} {lo hi direct : ℚ} (ok : Checks a
     (pool : 151/138*(lo+hi)+direct ≤ 1945384271/10^5) :
     ∃ room, Ledger2754.Fits room ∧ 0 ≤ room + Draw2754.gain :=
   pooled (authorized ok) ((sumEq e).le.trans bill) h low high pool
-#print axioms assembled
 end
 end Uniform2754.ChainDetailed

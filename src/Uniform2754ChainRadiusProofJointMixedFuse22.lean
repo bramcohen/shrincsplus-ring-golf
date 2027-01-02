@@ -70,7 +70,6 @@ theorem fusedToValid (s p D y γ w : ℕ) (hs : s ≤ 14) (hp : p+D+γ ≤ 8)
   rw [←List.sum_toFinset _ (List.nodup_finRange _),List.toFinset_finRange]
   simp only [one,←sum_mul,←finsetSum_coeff,←polynomial_limb _ _ fit,ph]
   exact check.2
-#print axioms fusedToValid
 end Long
 end Joint
 end LatePair

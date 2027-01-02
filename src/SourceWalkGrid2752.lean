@@ -75,8 +75,5 @@ theorem source_walk (rows : WidthRows) :
   · rw [refinedSum]
     norm_num
 
-#print axioms joinedMeasured
-#print axioms source_joined
-#print axioms source_walk
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752

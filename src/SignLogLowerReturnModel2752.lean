@@ -86,7 +86,4 @@ theorem ModelRun.selected {G : Heap} {q : Place} {pairs : Lower.Pairs}
     by rw [req]; exact run.index,by rw [pos]; exact run.position,Attached.Route.room q l,
     pick.left,pick.right,pick.trail,run.table.lower _,fun _ => run.leaf,pick.digits⟩
 
-#print axioms SeekEntry.caller
-#print axioms ModelBuild.run
-#print axioms ModelRun.selected
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

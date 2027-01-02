@@ -193,12 +193,4 @@ theorem root_narrow (h : Hash) (sk : SecretKey) {p : Node × Node}
   obtain ⟨h1, h2⟩ := root_small h sk e
   simp only [KeygenTie.narrow, narrow_val h1, narrow_val h2]
 
-#print axioms flatten_small
-#print axioms batchDown_small
-#print axioms recover_small
-#print axioms fullPass_small
-#print axioms root_small
-#print axioms narrow_val
-#print axioms root_narrow
-
 end Alias29.U2752.Top

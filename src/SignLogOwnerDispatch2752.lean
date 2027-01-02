@@ -72,6 +72,4 @@ theorem selected (atOwner : OwnerCodec.Returned l r k p s) :
   intro q hq
   rw [out.strip q hq,same.record_eq room atOwner.trail _ (Nat.sub_le _ _)]
 
-#print axioms dispatch
-#print axioms selected
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

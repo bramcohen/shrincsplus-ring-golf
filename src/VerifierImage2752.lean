@@ -81,10 +81,4 @@ theorem digest (kg sg : Image) (input : ShrincsGolf.Input size .verify) (h : Has
     rw [steps.execute, evalWithAnswerFn_map, charge_charge] at e
     exact e
 
-#print axioms lengths
-#print axioms total
-#print axioms facts
-#print axioms valid
-#print axioms tables
-#print axioms digest
 end Alias29.U2752.Verifier

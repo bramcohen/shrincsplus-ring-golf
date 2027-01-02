@@ -59,6 +59,5 @@ theorem paymentBound (lim : n ≤ 28) (pay : payment choose i d g p incoming fir
   intro x
   apply max_le_max le_rfl
   exact sum_le_sum fun m hm => quotedBound lim pay hm x
-#print axioms paymentBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

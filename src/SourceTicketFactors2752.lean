@@ -80,13 +80,6 @@ theorem rear (q : ℕ) (big : Bool) (J due : Fin 4 → ℕ) (rule : Rules) (n : 
   rw [Fresh.rear q big J due rule n M l z hz,
       layer_factor J due rule n M _ (steady_constant q big) l (Fresh.tailPart z)]
 
-#print axioms compatible
-#print axioms early_constant
-#print axioms steady_constant
-#print axioms cook_factor
-#print axioms layer_factor
-#print axioms front
-#print axioms rear
 end TicketProduct
 end MenuDP
 end

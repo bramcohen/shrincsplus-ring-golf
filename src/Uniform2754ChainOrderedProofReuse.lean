@@ -74,6 +74,5 @@ theorem reuseFee (h : ordered j m) (lo : 32 ≤ j.val) (hi : j.val ≤ 35)
   unfold fee
   apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
   exact pow_le_pow_right₀ (by norm_num) (by omega)
-#print axioms reuseFee
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -39,6 +39,5 @@ theorem dutyStackBound (lim : n ≤ 28) (fit : FullFits 7 g w) (dom : Paired.His
   intro m h x a y eq low
   obtain ⟨V,nn,pay,price⟩ := (cert m h).2 x a y eq low
   exact (receiptBound lim (Paired.History2754Arrival.next dom y) nn pay).trans price
-#print axioms dutyStackBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

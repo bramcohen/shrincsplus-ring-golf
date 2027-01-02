@@ -126,8 +126,4 @@ theorem by_sum (w : Digits (m+n)) (s : ℕ) :
   · intro p _
     apply Prod.ext <;> funext i <;> simp [left, right]
 
-#print axioms ways_eq
-#print axioms by_digit
-#print axioms mem_append
-#print axioms by_sum
 end Uniform2752.Rank

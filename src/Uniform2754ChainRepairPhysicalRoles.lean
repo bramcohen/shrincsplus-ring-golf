@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest.Physical
 open Return.OrbitBill
 variable {j h : ℕ}
@@ -68,7 +67,6 @@ theorem roleCost (hi : j<44) (m : Fin 9) (small : m.val < 8 ∨ 35 ≤ j) :
   refine ⟨_,?_,f,hf⟩
   rw [choices,if_neg hm,mem_biUnion]
   exact ⟨_,mem_Icc.mpr ⟨len,bound⟩,List.mem_toFinset.mpr key⟩
-#print axioms roleCost
 end Forest.Physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

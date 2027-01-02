@@ -41,6 +41,5 @@ theorem pricesFromShifts {d : Fin 31 → ℚ}
   intro j hj
   obtain ⟨r,t⟩ := rows j hj
   exact ⟨fromShifts j (RootGame.AllRows.range13width j hj).1 r,t⟩
-#print axioms pricesFromShifts
 end
 end Short2755.Primary.Trio.Track.Both

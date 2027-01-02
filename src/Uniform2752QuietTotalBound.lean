@@ -29,5 +29,4 @@ theorem Dsol_total_ge (bits : ℕ → ℕ) (I : ℕ → ℕ → ℕ) (D0 : ℕ �
     rw [vtotal_Dsol_succ bits I D0 n (hb n), totalSeq]
     exact Nat.add_le_add (Nat.mul_le_mul_left 2 ih) (hf n)
 
-#print axioms Dsol_total_ge
 end Short2755.Primary.RootGame.Alias29.Reentry

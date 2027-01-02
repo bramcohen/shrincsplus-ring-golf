@@ -34,7 +34,5 @@ theorem saving :
     (∑ i ∈ range13, FullGuard.cappedLedger i) ≤ (∑ i ∈ range13, FullGuard.repairLedger i) :=
   sum_le_sum fun i _ => (FullGuard.sandwich i).2
 
-#print axioms saving
-#print axioms finishCapped
 end
 end Short2755.Primary.RootGame.Recover

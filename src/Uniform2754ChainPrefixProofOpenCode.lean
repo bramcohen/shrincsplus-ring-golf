@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
 variable {xs ys : Demand n}
 
@@ -72,7 +71,6 @@ theorem sameFirsts {D : Finset Tile} {T : Finset (Fin n)} {σ : Equiv.Perm (Fin 
         ih m (fun _ hu => hl (List.mem_cons_of_mem _ hu))
           (fun _ hu => hm (List.mem_cons_of_mem _ hu)) h.2⟩
   exact helper xs ys (List.Subset.refl _) (List.Subset.refl _) p
-#print axioms sameFirsts
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

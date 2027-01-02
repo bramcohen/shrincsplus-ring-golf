@@ -42,5 +42,4 @@ theorem earlier_of_copy (w : HeadTrail pr) (k : Fin 4) {z : MachineState}
     exact b
   · exact src
 
-#print axioms earlier_of_copy
 end Alias29.U2752.Signer.Scan.Attached.Route.HeadTrail

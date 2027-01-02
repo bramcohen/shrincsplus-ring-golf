@@ -60,6 +60,5 @@ theorem sameRun (m : Choice.Matches a w s r) (h : Prefix (s+r.shape.finalBit) a 
       simp [Choice.shape,Run.finalBit]
     exact ⟨m.2.1,m.2.2.1,(h.1 _ p.le).symm.trans m.2.2.2.1,
       (h.2 _ p).symm.trans m.2.2.2.2⟩
-#print axioms sameRun
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

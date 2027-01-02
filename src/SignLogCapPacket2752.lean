@@ -114,9 +114,4 @@ theorem lower (f : FieldsAt s (basePlace p l)) (a : Limbs s x) :
   | 5 => exact a.right1
   | _+6 => rfl
 
-#print axioms fields
-#print axioms tag
-#print axioms shifted
-#print axioms owner
-#print axioms lower
 end Alias29.U2752.SignerLog.Scan.OfferWire

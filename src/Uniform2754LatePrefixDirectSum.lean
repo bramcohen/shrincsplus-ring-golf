@@ -52,5 +52,4 @@ theorem direct_pool (P : Finset (Fin n)) (a : Bool) (nn : ∀ v, 0 ≤ F v)
     (F (visitMove s next a)) (F (leaveMove next a)) (F (joinMove s next a)) near lo hi
     (nn _) (nn _) (nn _)
 
-#print axioms direct_pool
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

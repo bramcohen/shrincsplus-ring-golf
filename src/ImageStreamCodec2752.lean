@@ -3,7 +3,6 @@ namespace Alias29.Streams
 
 theorem copy_index {d p i : Nat} (positive : 0 < d) (past : d ≤ p) :
     p + i - d < p + i ∧ p + i - d = p - d + i := by omega
-#print axioms copy_index
 
 theorem short_fields (k d : Nat) (a : 2 ≤ k) (b : k ≤ 25)
     (c : 1 ≤ d) (e : d ≤ 1024) :
@@ -12,7 +11,6 @@ theorem short_fields (k d : Nat) (a : 2 ≤ k) (b : k ≤ 25)
       256 * (t % 4) + (d-1) % 256 + 1 = d := by
   dsimp
   omega
-#print axioms short_fields
 
 private def digits : Array Nat := Id.run do
   let s := "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+-;<=>?@^_`{|}~".toUTF8

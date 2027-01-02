@@ -6,7 +6,6 @@ noncomputable section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 22000
 
-
 theorem noOrientation (d : Mask) (h : (0:Fin 4) ∉ d) :
     ∑ x : Masks.Mask, orientInt d x = 0 := by
   let f : Fin 4 → Bool → ℤ := fun i x =>
@@ -50,6 +49,5 @@ theorem emptyTicket (u b : ℕ) (v : Bool) (d : Mask) (j : ℕ) :
     unitCoeff u b 0 (fun _ => 0) (needMask false d) v d j = 0 := by
   simp [unitCoeff,natCode,emptyCode,unpackZero]
 
-#print axioms emptyTicket
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

@@ -148,10 +148,4 @@ theorem build (h : Hash) (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0) :
     rw [start] at first
     exact ⟨v,w,ready,group,first,middle,(part iw r z).2,keep,stored.values,stored.marks⟩
 
-#print axioms Trace.runs
-#print axioms Trace.prefix
-#print axioms Trace.fixed
-#print axioms Trace.one
-#print axioms Invariant.trace
-#print axioms build
 end Alias29.U2752.SignerLog.Leaf

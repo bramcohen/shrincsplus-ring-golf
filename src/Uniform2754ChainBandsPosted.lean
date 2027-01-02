@@ -17,6 +17,5 @@ theorem posted_le_of_bands {choose : Guide} {price : Band → ℚ}
   rw [sum_div]
   exact sum_le_sum fun j _ => receipts j
 
-#print axioms posted_le_of_bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands

@@ -323,6 +323,5 @@ theorem join_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
   simp only [placeOf,Option.some.injEq] at e
   rw [← e]; exact place
 
-
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages.Packets

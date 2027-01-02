@@ -57,6 +57,4 @@ theorem SaveSite.commit {initialState : MachineState} (p : Place) (site : SaveSi
   exact (FixedSegment.steps path (FixedSegment.next
     (post := fun w => w = u) (s := u) (h := h) rfl)).weaken le_rfl cost
 
-#print axioms SaveSite.save
-#print axioms SaveSite.commit
 end Alias29.U2752.LogHeap.Meter

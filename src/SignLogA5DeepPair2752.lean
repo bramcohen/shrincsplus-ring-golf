@@ -19,7 +19,6 @@ open WordMem
 open Stores.Owner.Lazy (Loaded AtRow count equal missed partner partner_next Hit Advanced Change
   left right openAt tests)
 
-
 private theorem changeOf {v : Word} (a : Loaded h s t j n k) (w : Write t u v) :
     Change s u j :=
   ⟨a.regs.trans w.regs (fun _ h => h) (fun _ h => h),w.frame.trans a.ptr,
@@ -242,5 +241,4 @@ theorem pendingPair (q : Hash) (d : Place) (l : Pending h s j n k) (r : Pending 
   exact ⟨u,v,p,pair q d (by have := l.row.high; omega) a b x y,plan,x,y⟩
 end
 
-#print axioms pendingPair
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Deep

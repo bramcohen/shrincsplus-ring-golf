@@ -156,11 +156,4 @@ theorem scan_history' {place : Place} (ready : Ready entry h i s)
     history' ready ok lim log picked (t := u.setPC 0x1378) rfl (f.setPC _) (fun p => mem p)
   exact ⟨_, _, w, (tail.trans (jump' upc)).trans run, by omega, by omega, out⟩
 
-#print axioms exit_at'
-#print axioms jump'
-#print axioms scan_history'
-#print axioms tskip'
-#print axioms skip'
-#print axioms skip_none'
-
 end Alias29.U2752.SignerLog.Scan

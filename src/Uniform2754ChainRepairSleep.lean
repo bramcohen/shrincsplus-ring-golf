@@ -52,8 +52,6 @@ theorem arrival.ofHit {s : ℕ} {t : Wide.Ticket} (hi : s+4≤36)
   obtain ⟨x,l,g,h⟩ := inGroup.hit e
   have := size_pos t.j
   exact Or.inr (Or.inr ⟨s+t.d.val,by omega,t.j,t.small,rfl,x,by omega,l,by omega,h⟩)
-#print axioms arrival.quiet
-#print axioms arrival.outer
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

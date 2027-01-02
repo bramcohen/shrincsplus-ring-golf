@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 variable {A T : Finset (Fin n)} {r : Fin n → Run} {i : Fin n}
     {Y : Wide.Repair.Offer (Fin n)} {c : Fin n → Credit}
@@ -52,7 +51,6 @@ theorem costTransfer (s : ℕ) (m : r∈traces A) (h : ∀ i,(c i).clean) :
 theorem blankCost (T : Finset (Fin n)) : pastCost (blankBill n) T=(2^46:ℚ)^n := by
   change (∏ _i : Fin n,(2^46:ℚ))=_
   rw [prod_const,card_univ,Fintype.card_fin]
-#print axioms costTransfer
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

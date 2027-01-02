@@ -155,11 +155,4 @@ theorem judge_ok_iff_screened {l : ℕ} (hl : l < 2) (t : ℕ) (a : BitVec 256) 
       exact Nat.mod_lt _ hpos
     exact ⟨hc, (Uniform2752.ScreenedJudge.rankLinkScreened_of_agrees (orderAgrees_lt hl) _ hr).mpr hs⟩
 
-#print axioms htCarryT_eq_carryT
-#print axioms N_HTX_eq_nHtx
-#print axioms decodeTarget_eq
-#print axioms judge_ok_iff
-#print axioms judge_bad_iff
-#print axioms orderAgrees_lt
-#print axioms judge_ok_iff_screened
 end Uniform2752.JudgeAnswer

@@ -95,6 +95,5 @@ theorem coveredCoin (i : Fin 31) (hi : load i ≤ 18) (p : Phys) (B : Helpers i)
   intro n hn
   have t := mem_range.mp hn
   exact mul_le_mul_of_nonneg_left (pairCeiling hz hx h (by omega)) (by positivity)
-#print axioms coveredCoin
 end
 end Short2755.Primary.TrioCross

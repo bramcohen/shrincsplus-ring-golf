@@ -257,7 +257,4 @@ theorem loop_run {im : Image} {pc0 : Word} (hc : CodeAt im pc0 loopCode)
         (congrArg (fun p => p.1.getWord32 a) e1.symm))
     · exact fun i i1 i2 i3 i4 => (huo i i1 i2 i3 i4).trans (hoth i i1 i2 i3 i4)
 
-#print axioms runDiv_congr
-#print axioms loopIter
-#print axioms loop_run
 end Alias29.U2752.DivideLoop

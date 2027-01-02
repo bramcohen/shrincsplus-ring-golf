@@ -67,8 +67,4 @@ theorem mergeRead (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Alias
     omega
   rw [joinValue,queryOfEight _ _ _ eq,read _] <;> rfl
 
-#print axioms tipHeader
-#print axioms tipPosition
-#print axioms tipRead
-#print axioms mergeRead
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel

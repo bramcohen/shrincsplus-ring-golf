@@ -54,7 +54,6 @@ theorem forecastAt22 (s : ℕ) (hs : s ≤ 14)
   dsimp only at h
   rw [Nat.sub_add_cancel lo] at h
   exact scope22 s p D _ hs (by omega) (allViaBasis s p D hs (by omega)) h
-#print axioms forecastAt22
 end Long
 end Joint
 end LatePair

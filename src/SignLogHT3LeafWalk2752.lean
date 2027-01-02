@@ -348,8 +348,4 @@ theorem leaf_trace (r : LeafMark.Runs .sign h s t (LeafAll.treeSteps .sign)
   rw [show 35-0 = 35 by rfl,(LeafAll.tree_prices .sign).1] at part
   exact exact_leaves r part
 end
-#print axioms rest_calls
-#print axioms group_walk
-#print axioms groups_calls
-#print axioms leaf_trace
 end Alias29.U2752.SignerLog.LeafSeek

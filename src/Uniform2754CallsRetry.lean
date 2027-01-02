@@ -135,6 +135,5 @@ theorem moment (draw : ℕ → ℕ → H → Ω → Frame H)
     (mul_le_mul htop Alias29.Signing.rate_le hr (ht.trans htop)) hU).trans_lt ?_
   exact_mod_cast moment_lt
 
-#print axioms moment
 end
 end Uniform2754.Calls.Retry

@@ -14,18 +14,12 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
 
-
 set_option maxHeartbeats 4500000
-
 
 def advance (w : Window) (E L : ℕ) : Window := {w with k := w.k+E+L}
 
@@ -84,7 +78,6 @@ theorem contractedEq (C R : ℕ) (i : Fin 3) (n : ℕ) (d : Fin 4) (inc fst : Bo
       (E+L) s (Partial.due inc d m) m)
     (fun m => chosenFees R n d m (Partial.due inc d m).card (n-(advance w E L).k) s w.x)
 
-#print axioms contractedEq
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

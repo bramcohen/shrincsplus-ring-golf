@@ -70,7 +70,6 @@ theorem leftFits (z : ℕ) : Fits S lRates (leftPool S o z) := by
     apply (umean_mono fun d => flagOr _ _).trans
     rw [umean_add]
     exact (add_le_add (m j hj) (t j hj)).trans (by norm_num [lRates])
-#print axioms leftFits
 end Early
 end Window
 end

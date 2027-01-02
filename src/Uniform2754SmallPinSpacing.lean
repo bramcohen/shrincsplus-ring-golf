@@ -47,6 +47,5 @@ theorem segmentSite (hv : v ≤ 11) (hx : segment k t r c d v x)
   · exact (apart hv l (by omega) ax by' eq).elim
   · subst b;exact FrameOf.siteUnique ax.2.2 by'.2.2
   exact (apart hv l (by omega) by' ax eq.symm).elim
-#print axioms segmentSite
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

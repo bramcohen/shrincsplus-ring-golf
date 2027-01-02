@@ -14,6 +14,5 @@ theorem pointGuardNumeric :
     tableCost pointGuardTotal * 10^6 ≤ 316236874780696994351416426422 := by
   decide +kernel
 
-#print axioms pointGuardNumeric
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -42,6 +42,5 @@ theorem obligations (hi : Q-2 ≤ 2^127) (hn : ∀ k, n k ≤ 2^41)
     exact paid
   · intro k h
     rw [payment,dif_neg h]
-#print axioms obligations
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754

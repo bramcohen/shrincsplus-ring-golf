@@ -68,7 +68,6 @@ theorem values : runWith 16 19 0 b11 a11 = 1961080011496397797558742085592307236
 theorem result : finishAt 16 19 0 = 196108001149639779755874208559230723685933543964 ∧ finishAt 16 19 16 = 105589467023548632672201567906058890095845653339 := by
   rw [finishWith _ _ 0 _ _ B11 A11,finishWith _ _ 16 _ _ B11 A11]
   exact values
-#print axioms result
 namespace W32
 theorem VX : v9 = uniform 32 19 9 := V9
 theorem CX : c9 = phase 32 19 9 := C9
@@ -80,7 +79,6 @@ theorem values : runWith 32 19 0 g11 f11 = 2241019858141215926220025713199179129
 theorem result : finishAt 32 19 0 = 22410198581412159262200257131991791294670331983315087 ∧ finishAt 32 19 16 = 11169700547677667002246314447697254921606798186606291 := by
   rw [finishWith _ _ 0 _ _ GK FK,finishWith _ _ 16 _ _ GK FK]
   exact values
-#print axioms result
 end W32
 namespace W64
 theorem VX : v9 = uniform 64 19 9 := V9
@@ -93,6 +91,5 @@ theorem values : runWith 64 19 0 g11 f11 = 2998010356444848574719862721021637799
 theorem result : finishAt 64 19 0 = 2998010356444848574719862721021637799030422455054796911964 ∧ finishAt 64 19 16 = 1413333624151201988422759085922985014403346713548367735209 := by
   rw [finishWith _ _ 0 _ _ GK FK,finishWith _ _ 16 _ _ GK FK]
   exact values
-#print axioms result
 end W64
 end Alias29.Integer.Recover.Load19

@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
 
 structure Order (D : Type) [Fintype D] [DecidableEq D] where
@@ -71,7 +70,6 @@ theorem noStamp : Stamped (noneScored : Scored H) [] := by
   obtain ⟨t,h⟩ := noTags (H:=H)
   exact ⟨t,h,⟨[],by simp,by ext i; exact nomatch i⟩,rfl⟩
 
-#print axioms showPair
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 
@@ -86,9 +84,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 open Wide.History2754.Draws
 theorem pushStamp {a : Scored H} (D : Type) [Fintype D] [DecidableEq D] (h : ℕ)
@@ -127,7 +123,6 @@ theorem pushStamp {a : Scored H} (D : Type) [Fintype D] [DecidableEq D] (h : ℕ
     obtain ⟨i,_,e⟩ := mem_image.mp p
     exact hj (mem_image.mpr ⟨.inl i,mem_univ _,e⟩)
   exact (aux.2 _ miss).trans (if_neg miss')
-
 
 def scList (rule : ℕ → ℕ → Move) :
     ℕ → ℕ → ℕ → (List ℕ → ℚ) → ℚ
@@ -178,7 +173,6 @@ theorem scores (rule : ℕ → ℕ → Move) (n h k : ℕ) (g : Scored H → ℚ
         simpa using pushStamp (Fin m) h ht
       exact le _ _ noStamp
 
-#print axioms scores
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 
@@ -193,9 +187,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 open Wide.History2754.Draws
 
@@ -284,6 +276,5 @@ theorem stackBound (J due : Fin 4 → ℕ) (rule : Fin 4 → ℕ → ℕ → Mov
     · exact (ha i).trans subset_union_left
     exact (hb i).trans subset_union_right
 
-#print axioms stackBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

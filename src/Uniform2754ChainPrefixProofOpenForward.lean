@@ -11,28 +11,17 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
-
-
-
-
-
 
 open GapEdges
 
 open LateCount LateCount.Full Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
 
-
-
-
-
 open Forest Forest.Walk
 
 namespace Arrival
 variable {D : Band Tile} {g l r stop t : ℤ} {xs : List Tile}
-
 
 theorem sumUnionBound {I J : Type} [DecidableEq I] [DecidableEq J] (s : Finset I)
     (T : I → Finset J) (W : J → ℚ) (nn : ∀ j, 0 ≤ W j) :
@@ -72,7 +61,6 @@ theorem appendCost (nn : ∀ z, 0 ≤ p z)
     List.prod_cons,List.prod_nil,mul_one,← sum_mul]
   rw [mul_comm (p e.1)]
   exact mul_le_mul_of_nonneg_right b (nn e.1)
-#print axioms appendCost
 end Arrival
 end SheetMass
 end

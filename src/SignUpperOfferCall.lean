@@ -134,5 +134,4 @@ theorem submit (pc : s.pc = h.base) (ctrl : s.getReg .x3 = 0xb2000)
   · rw [← n,← d]
     simp only [count,MachineState.getWord32,all]
 
-#print axioms submit
 end Alias29.U2752.Signer.Scan.Stores.UpperOffer

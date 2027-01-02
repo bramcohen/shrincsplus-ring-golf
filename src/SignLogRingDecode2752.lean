@@ -68,8 +68,4 @@ theorem matching (b : s.getReg .x2 = 0x18d0) (c : t.getReg .x2 = 0x18d0)
     exact suffix_byte _ u v (cs.keep fun q h => pre_frame b q (.inr h))
       (ct.keep fun q h => pre_frame c q (.inr h)) i hi
 
-#print axioms pre_frame
-#print axioms pre_words
-#print axioms after_frame
-#print axioms matching
 end Alias29.U2752.SignerLog.Scan.TargetStages.RingDigits

@@ -63,7 +63,5 @@ theorem tableSum [Data] (k : ℕ) :
     unfold f units
     split_ifs <;> first | rfl | omega
 
-#print axioms exactRange
-#print axioms tableSum
 end
 end Short2755.Primary.RootGame.HighTail

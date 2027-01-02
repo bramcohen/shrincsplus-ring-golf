@@ -80,9 +80,5 @@ theorem cut (r : H → Run) (tag : H → Fin 4 → ℕ) (target : Fin 4 → ℕ)
   rw [clear_misses,clear_misses,mul_sub,mul_ite,mul_ite,mul_one,mul_zero] at c
   split_ifs at c ⊢ <;> linarith only [c]
 
-#print axioms pointwise
-#print axioms weighted
-#print axioms moments
-#print axioms cut
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.BlockCut.Correction

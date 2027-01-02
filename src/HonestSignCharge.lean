@@ -22,5 +22,4 @@ theorem Submission.honest_sign_charge_of_keygen_failed (submission : Submission)
     (evalWithAnswerFn hash (submission.honest secretKey message)).compressions .sign = 0 := by
   simp [Submission.honest, evalWithAnswerFn_bind, evalWithAnswerFn_pure, Function.update_apply, hk]
 
-#print axioms Submission.honest_sign_charge_of_reached
 end ShrincsGolf

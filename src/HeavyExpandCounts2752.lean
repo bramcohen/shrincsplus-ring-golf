@@ -10,7 +10,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 variable {r : Row} {s : State}
 
 theorem Counts.expand_ok (h : Counts r s) (t : ℕ) (d : Transition) (hd : d ∈ expand r t s) :
@@ -92,10 +91,5 @@ theorem reduced_ok (r : Row) (cut t : ℕ) : AllCounts r (reduced r cut t) := by
     obtain ⟨u,hu,hv⟩ := List.mem_flatMap.mp hv
     exact (ih u (List.mem_filter.mp hu).1).edges_ok t u.2 v hv
 
-#print axioms Counts.expand_ok
-#print axioms Counts.edges_ok
-#print axioms combine_ok
-#print axioms collect_ok
-#print axioms reduced_ok
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

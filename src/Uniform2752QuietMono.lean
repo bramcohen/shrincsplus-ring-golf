@@ -23,5 +23,4 @@ theorem Dsol_mono (bits : ℕ → ℕ) (I I' : ℕ → ℕ → ℕ) (D0 D0' : �
     simp only [Dsol, vadd]
     exact Nat.add_le_add (U_le (bits n) ih r hr) (hI n r hr)
 
-#print axioms Dsol_mono
 end Short2755.Primary.RootGame.Alias29.Reentry

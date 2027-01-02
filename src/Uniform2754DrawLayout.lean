@@ -71,7 +71,4 @@ theorem localSize (s : Place) : Fintype.card (Choice s) =
     rawMass s * (151 * 64 * 2^46 * 255^15 * 98791 * 16773) := by
   simp only [Choice,Label,Aux,Route,Ranks,rawMass,Fintype.card_prod,Fintype.card_fin]
   ring
-#print axioms layout
-#print axioms cardinality
-#print axioms localSize
 end Alias29.U2754.Digest

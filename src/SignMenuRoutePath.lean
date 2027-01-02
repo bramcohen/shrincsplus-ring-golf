@@ -137,8 +137,4 @@ theorem Ring.seek (ring : Ring A old decoded p n b s) (h : Hash) :
       Stores.Menu.AtSeek (height p) s t :=
   Stores.Menu.to_seek h ring.parameters ring.pc ring.base ring.height
 
-#print axioms begin_requests_framed
-#print axioms begin_requests
-#print axioms Report.path
-#print axioms Ring.seek
 end Alias29.U2752.Signer.Scan.Attached.Route

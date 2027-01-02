@@ -140,8 +140,4 @@ theorem Result.change {c : Nat} (a : Result h s t j n k c) : Change s t j := by
   · exact done.toChange
   · exact hit.toChange
 
-#print axioms Advanced.descend
-#print axioms Hit.saved
-#print axioms Hit.ready
-#print axioms Hit.insert_empty
 end Alias29.U2752.Signer.Scan.Stores.Owner.Lazy

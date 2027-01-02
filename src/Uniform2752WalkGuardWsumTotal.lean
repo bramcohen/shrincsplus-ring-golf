@@ -41,5 +41,4 @@ theorem wsum_total (W : Occupancy) (q : Nat) :
         have hF' : ¬ i < F := by have := Finset.mem_range.mp hF; omega
         simp only [if_neg hF']
 
-#print axioms wsum_total
 end WarmCore.Intake.Light

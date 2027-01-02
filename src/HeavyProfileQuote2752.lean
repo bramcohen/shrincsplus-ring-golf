@@ -68,9 +68,6 @@ theorem fast_top (L : Book) (p : Fin 44) {n : ℕ} (hn : n ≤ 45) (d : ℕ) :
   unfold fastTop routeTop
   simp only [e]
 
-#print axioms coeff_eq
-#print axioms fast_eq
-#print axioms fast_top
 end RouteDigits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

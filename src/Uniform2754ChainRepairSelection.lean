@@ -87,8 +87,6 @@ theorem chooseRow [Fintype H] {R : Ranks H} {q z : ℕ}
   obtain ⟨S,r,u⟩ := select 2 _ _ _ _ dis h p y
   exact ⟨S,fun i hi => ⟨⟨Or.inl (r i hi).1.1,(r i hi).1.2⟩,(r i hi).2⟩,u⟩
 
-#print axioms select
-#print axioms chooseRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair
 

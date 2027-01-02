@@ -18,7 +18,4 @@ theorem onlyBytes (b : Bytes) (s : Sig) : readBytes b = some s ↔ emit s = b :=
     rw [emit,arrayCode.write]
 theorem refuse (b : Bytes) : readBytes b = none ↔
     fields.prod ≤ join octets (arrayCode.put b) := invalid _
-#print axioms roundTrip
-#print axioms onlyBytes
-#print axioms refuse
 end Alias29.U2754.Images.Format

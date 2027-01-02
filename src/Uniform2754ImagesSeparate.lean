@@ -36,5 +36,4 @@ theorem separate (seed : BitVec 128) (a : Address) {k : Wire.Packet} (h : occupi
   apply occupied_tag h
   omega
 
-#print axioms separate
 end Alias29.U2754.Images

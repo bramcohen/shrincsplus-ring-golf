@@ -138,20 +138,6 @@ theorem rear (q h : ℕ) (v : Mask) (big : Bool) :
     · simp only [if_neg z]
       exact layer _ _ _ _ _ _ (late q big) start _
 
-#print axioms empty
-#print axioms plus
-#print axioms scale
-#print axioms total
-#print axioms iterate
-#print axioms early
-#print axioms late
-#print axioms initial
-#print axioms start
-#print axioms advance
-#print axioms cooked
-#print axioms layer
-#print axioms front
-#print axioms rear
 end Triangular
 end MenuDP
 end

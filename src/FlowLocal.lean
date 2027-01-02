@@ -70,6 +70,5 @@ theorem factored (h : Fits c q seven w f) :
     total q seven w f ≤ dualPrice q (bill c) (startValue c false) (startValue c true) :=
   dualTotal q seven w f _ (dominate c q seven w f h) _ _
     (fun k m => (h.start k m).2) (fun k m => (h.start k m).1)
-#print axioms factored
 end
 end Short2755.Primary.Trio.Track.Block.Flow

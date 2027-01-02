@@ -31,7 +31,6 @@ private theorem loggedJump (s : MachineState) (h : Hash) (p : Uniform2752.Digest
   rw [pc]
   rfl
 
-
 theorem firstSeeksLogged (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) :
     ∃ s a b, Front x d w y u s a b ∧ StoredLog x.h x.p s a := by
   obtain ⟨s,pre,fr,ring,target,tab,top,bank,stored,pr,call,endAt,trail,inputs,marks⟩ :=
@@ -69,7 +68,5 @@ theorem firstSeeksLogged (launch : Launch x d w) (ready : nextReady x d w .ht0 y
     have := hq.bounds
     exact run.first.storage q (.inl (.inl (.inl (by omega))))
 
-#print axioms loggedJump
-#print axioms firstSeeksLogged
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

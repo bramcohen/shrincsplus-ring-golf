@@ -118,6 +118,4 @@ theorem proj_total (q : Nat) (V : WarmCore.Cube) (w : Nat → Nat) (hq : q ≤ 2
   have hl' := Finset.mem_range.mp hl
   exact proj_col q l (w l) (by omega) hq V (hcube l (by omega))
 
-#print axioms proj_col
-#print axioms proj_total
 end WarmCore.Intake.Light

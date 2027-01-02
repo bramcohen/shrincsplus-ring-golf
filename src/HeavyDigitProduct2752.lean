@@ -56,9 +56,6 @@ theorem bounded_product {B u x : ℕ} (w : ℕ) (pos : 0 < B) (old : Bounded B x
 
 end Mix
 
-#print axioms Mix.combine_bound
-#print axioms Mix.multiply
-#print axioms Mix.bounded_product
 end Packed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

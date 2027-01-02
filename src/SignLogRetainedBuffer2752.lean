@@ -82,12 +82,5 @@ theorem KeptHead.addressAt (head : KeptHead r) (l : Layer) (j : ℕ) :
   rw [Retained.addressAt,plainAddr,r.leafAt l,tree]
   cases l <;> rfl
 
-#print axioms Retained.callback
-#print axioms Retained.addressAt
-
-#print axioms KeptHead.stageAt
-#print axioms KeptHead.bufferAt
-#print axioms selectedBound
-#print axioms KeptHead.addressAt
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

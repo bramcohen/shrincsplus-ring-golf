@@ -100,6 +100,5 @@ theorem one (p : Pattern) : umean Path (hit p) ≤ mass p := by
   apply (div_le_iff₀ (by norm_num : (0:ℚ)<16*2^44)).mpr
   rw [mul_comm (mass p)]
   exact countBound p
-#print axioms one
 end
 end Short2755.Primary.Trio.Joint

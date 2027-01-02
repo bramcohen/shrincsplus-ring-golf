@@ -71,7 +71,6 @@ theorem discard (u : ℕ) (v : Mask) {x : Summary8}
     simp only [off,mul_zero,sum_const_zero]
   exact omitted _ _ _ _ _ (not_lt.mp sm)
 
-#print axioms discard
 end Sparse
 end Duty
 end

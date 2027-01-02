@@ -106,6 +106,4 @@ theorem ParentData.table (a : ParentData h s) (ptr : s.getReg .x4 = h.parentPtr)
   · cases h <;> unfold Uniform2752.JoinLabel.Fits <;> decide
   · rw [TopHash.modulus,parent]; exact a.modulus
 
-#print axioms Installed.parentData
-#print axioms ParentData.table
 end Alias29.U2752.Signer.Scan.Stores.Owner

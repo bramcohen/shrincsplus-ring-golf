@@ -196,8 +196,5 @@ def lagProcess {n : ℕ} (kind : X → SlotKind) (active : ∀ x ∈ A, (kind x)
       next hx => exact ⟨hx,active x hx,Leg.support _ h⟩
       next => contradiction)
 
-#print axioms terminal_total
-#print axioms terminal_mass
-#print axioms lagProcess
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

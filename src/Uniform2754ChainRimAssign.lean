@@ -8,13 +8,11 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {J : Type} [Fintype J] [DecidableEq J] {q d e r : ℕ}
 
 variable {D G : Type} [Fintype D] [DecidableEq D] [Fintype G] [DecidableEq G]
 
 variable {N : Type} [DecidableEq N]
-
 
 def multiplier (U : Finset N) (V : Finset D) (m : D ↪ N) (k : N ↪ J)
     (g : D → Cost) (base : N → ℚ) : J → ℚ :=
@@ -82,6 +80,5 @@ theorem assign (t : G ↪ J) (L : List D) (M : List G)
   · intro i hi;rw [last];exact later i hi
   intro i hi;rw [last];exact first i hi
 
-#print axioms assign
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

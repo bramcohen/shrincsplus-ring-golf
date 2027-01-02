@@ -16,6 +16,5 @@ def witness422Coefficient : Bool :=
 
 theorem witness422Coefficient_ok : witness422Coefficient = true := by
   decide +kernel
-#print axioms witness422Coefficient_ok
 
 end ShrincsGolfCandidate.Match.Num

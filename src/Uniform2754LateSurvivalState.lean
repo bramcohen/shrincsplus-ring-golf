@@ -130,10 +130,6 @@ theorem lab_labelOf (k : Fin 3) (hn : 0 < n) (hj : j < 44) (h4 : j % 4 = 0) (b :
     lab k hn j x hj b = labelOf n (aliveRec k x hn hj b).state :=
   AliveRecord.state_profile _ h4
 
-#print axioms state_label
-#print axioms state_card
-#print axioms lab_labelOf
-
 end Alive
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

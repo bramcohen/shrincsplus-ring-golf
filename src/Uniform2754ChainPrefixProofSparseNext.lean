@@ -4,7 +4,6 @@ open Finset Contacts Paths _root_.Alias29.Radix
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 12000
 
-
 noncomputable section
 def raiseValue (D : ℕ) (v : Cell) := v.map (fun z => Packed.upward z D)
 theorem raiseValueOK (D : ℕ) {v : Cell} {w : ℕ} (h : Sound v w) :
@@ -44,6 +43,5 @@ theorem advanceOK {S : Sheet} (h : Checks P S) (bits : ℕ) :
     exact poolOK u b n n A P h bits k r i 0
   exact fun _ e => nomatch e
 
-#print axioms advanceOK
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse

@@ -105,8 +105,5 @@ theorem bottom (n t : ℕ) (hn : n ≤ 14) :
     simp
     positivity
 
-#print axioms pair_le
-#print axioms join
-#print axioms bottom
 end
 end Uniform2752.Top.Allowance

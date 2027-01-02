@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Coarse
 variable {b u : ℕ} {g : Fin n → Status} {w : Window}
 
@@ -75,7 +74,6 @@ theorem envelope (hu : Width u) (hb : b<11) (h : Tracks b g w)
   simp only [noneLeft,length_toList,card_sdiff_of_subset st,e,ct,co] at z
   exact z
 
-#print axioms envelope
 end Mixed.Coarse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

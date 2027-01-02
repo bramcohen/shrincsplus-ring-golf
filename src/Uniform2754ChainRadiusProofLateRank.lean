@@ -25,5 +25,4 @@ theorem raw13 : rootCalc 13 0 = 113865280 ∧ rootCalc 13 1 = 114949120 := by de
 theorem raw14 : rootCalc 14 0 = 524880000 ∧ rootCalc 14 1 = 525959296 := by decide +kernel
 theorem raw15 : rootCalc 15 0 = 0 ∧ rootCalc 15 1 = 0 := by decide +kernel
 
-#print axioms raw12
 end Uniform2754Radius

@@ -97,7 +97,6 @@ theorem extractPaid (l : B=28 ∨ B=32) (p : d.permit s x b) (hq : n ≤ q)
     exact ⟨⟨0,0,[]⟩,fun e => (hj e).elim⟩
   choose w hw using aux
   exact ⟨⟨u,w,t.mono (subset_union_left.trans subset_union_left),h,hw,ha⟩,c⟩
-#print axioms extractPaid
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

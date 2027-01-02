@@ -35,7 +35,6 @@ theorem high_point2752_92 {dd : ℚ}
       linarith [Tail2754.reducedHeavy]) ratio_point2752_nonneg
   exact h.trans hh
 
-#print axioms high_point2752_92
 end
 end Short2755.Primary.RootGame.Alias29.Reentry
 
@@ -105,7 +104,5 @@ theorem witnessed_point2752_36c {P : Reentry.Plan} (cert : Reentry.Certified P) 
   witnessed_point2752_at92 keys fail pay Q actual Fpt36 validAtOff_point2752_36 (by norm_num) (by norm_num)
     cert total hd hm hr hh quoteDiag cellDiag c hcol (fun w => by rw [Fpt36_eq]; exact hc) low e
 
-#print axioms witnessed_point2752_at92
-#print axioms witnessed_point2752_36c
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

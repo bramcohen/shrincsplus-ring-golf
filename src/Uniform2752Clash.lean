@@ -92,11 +92,5 @@ theorem collision_le {I : Type} [Fintype I] (hl : l = 119 ∨ l = 120)
   (groupClash hl a small).trans (by norm_num)
 end Clash
 end
-#print axioms buckets
-#print axioms limbCard
-#print axioms reducedAtom
-#print axioms pairClash
-#print axioms groupClash
-#print axioms collision_le
 
 end Uniform2752.Clash

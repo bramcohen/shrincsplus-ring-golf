@@ -78,7 +78,5 @@ theorem thresholdPayment {w : Row} (hw : w ∈ tightTable) (a : Plan)
     (show 0 ≤ (6:ℚ)/1000/(4*d .equal) by positivity)
   unfold Flex.active
   linarith only [thresholdRows a pick,h,k,high,rest]
-#print axioms runnerRows
-#print axioms thresholdPayment
 end
 end Short2755.Primary.Grid.Join.CoverageSplit

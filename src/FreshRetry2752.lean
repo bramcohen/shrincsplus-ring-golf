@@ -79,10 +79,4 @@ theorem retry_le {j : ℕ}
   exact add_le_add (mul_le_mul_of_nonneg_right accepted
     (Rat.cast_nonneg.mpr sumShare_bounds.1)) reuse
 
-#print axioms ceiling_zero
-#print axioms ceiling_le
-#print axioms ceiling_retry
-#print axioms average_le
-#print axioms retry_le
-
 end Uniform2752.FreshRetry

@@ -77,8 +77,5 @@ def halfBand (k : Fin 3) (i : Fin 8) (lo hi : ℕ)
     Band l i.val (m+1) lo hi (fixedStep k i A A) :=
   fixedBand k i lo hi L L (by unfold CoversPair; omega) ok
 
-#print axioms chargedBand
-#print axioms fixedBand
-#print axioms halfBand
 end Alias29.U2752.LogHeap.Logical.Upper
 end

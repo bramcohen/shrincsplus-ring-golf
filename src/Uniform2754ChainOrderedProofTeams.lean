@@ -67,7 +67,6 @@ theorem countsStep (V : Finset I) (R : I → Option Bool → ℚ) (F : ℕ → �
     show b+(T.card+1-K.card)=b+1+(T.card-K.card) by omega,
     show a+(K.card+1)=a+1+K.card by omega,Nat.add_sub_add_right]
   ring
-#print axioms countsStep
 
 theorem countsMap (V : Finset I) (R : J → Option Bool → ℚ) (F : ℕ → ℕ → ℚ)
     (a b : ℕ) (f : I ↪ J) :
@@ -91,7 +90,6 @@ theorem countsTally (V : Finset I) (R : I → Option Bool → ℚ) (W : I → Ra
     obtain ⟨e,r,s⟩ := p i (mem_insert_self ..)
     rw [countsStep _ _ _ _ _ hi,tallyInsert _ _ _ _ _ hi,e,r,s,ih _ _ z,ih _ _ z,ih _ _ z]
     ring
-#print axioms countsTally
 
 def carried (F : ℕ → ℕ → ℚ) (a b : ℚ) (i j : ℕ) := a * F i j + b * F (i+1) j
 
@@ -102,7 +100,6 @@ theorem linear (V : Finset I) (W : I → Rates) (F : ℕ → ℕ → ℚ) (a b :
   refine sum_congr rfl fun L _ => sum_congr rfl fun K _ => ?_
   simp only [carried,Nat.zero_add,show 1+L.card=L.card+1 by omega]
   ring
-#print axioms linear
 
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 namespace Batch40
@@ -150,7 +147,6 @@ theorem sliceEq (v : Population k n p.val x) (e : realization k x p.val (span p.
   have out : z.key ∉ (owners xs)ᶜ := fun h => mem_compl.mp h m
   rw [A,countsMap,chosenMap z mz key,countsStep _ _ _ _ _ out,B,B,B,linear]
   simp [R,activePrice,m,key,carryRate]
-#print axioms sliceEq
 end Batch40
 
 end Fourth

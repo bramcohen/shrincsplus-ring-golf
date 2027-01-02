@@ -141,7 +141,5 @@ theorem hybrid_le (p : X → Path) (S : H → Finset X) (M a q : H → ℚ) (c :
   rw [← h0, ← h1]
   exact hind univ
 
-#print axioms sum_slot
-#print axioms hybrid_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

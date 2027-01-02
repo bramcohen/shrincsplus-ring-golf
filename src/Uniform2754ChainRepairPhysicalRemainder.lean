@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest.Physical
 open Paths
 variable {j t d h : ℕ} {b : Bucket n} {y : Ticket}
@@ -64,7 +63,6 @@ theorem residualFirst (e : realization k y j h b xs) (hh : h≤11)
   obtain ⟨l,p⟩ := main c
   exact ⟨f l,p⟩
 
-#print axioms residualFirst
 end Forest.Physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -21,7 +21,6 @@ theorem packed_low (u v x y b : Word) (c d : BitVec 8) (i : ℕ) (hi : i < 56) :
       (~~~(255#64 <<< (6*8 : ℕ))).getLsbD j.val = false := by decide +kernel
   simp only [packed,fields,replaceByte,replaceHalfword,BitVec.getLsbD_or,BitVec.getLsbD_and]
   rcases cleared ⟨i,hi⟩ with h|h|h|h|h <;> simp only [h,Bool.and_false]
-#print axioms packed_low
 
 variable {s t u v : MachineState}
 
@@ -47,7 +46,4 @@ theorem SameInputs.seek {height : Owner.Height} (eq : SameInputs s t)
   intro i hi j hj
   rw [right.records i hi,left.records i hi,eq.byte_eq i hi j hj]
 
-#print axioms SameInputs.byte_eq
-#print axioms SameInputs.ordinary
-#print axioms SameInputs.seek
 end Alias29.U2752.Signer.Scan.Stores.RingMeta

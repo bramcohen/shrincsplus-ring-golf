@@ -26,6 +26,5 @@ def observe (x : Input D) := (early seed D cover reads x,
 theorem observe_law : Fair (observe D v covered seed cover reads) :=
   adaptive_law seed D cover reads (sample D v covered) (sample_law D v covered)
 
-#print axioms observe_law
 end
 end Alias29.U2754.Images.Bank

@@ -29,8 +29,6 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
-
 def daily (i : Fin 3) (W : Counter) (p : ℕ) : ℚ :=
   Load.commonPrice i 2 * (4 * (Load.unitCap i * priceThree i W p)) * 10^6
 
@@ -74,7 +72,6 @@ theorem allPaidThree (G : Fin 3 → Counter) (ok : ∀ i,verifiedCounter i (G i)
     exact sum_le_sum fun p hp => d i ⟨p,mem_range.mp hp⟩
   decide +kernel
 
-#print axioms allPaidThree
 end Later
 end Reuse
 end

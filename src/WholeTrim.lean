@@ -35,6 +35,5 @@ theorem swept (z : Row → ℚ) (o : Order) :
   choose z pulseAmount _ (modelPrices pulsePrices)
     (fun i _ => le_min (whole i) (validRule _ (sweepValid o) i))
 
-#print axioms swept
 end
 end Short2755.Primary.RootGame.CellChoice

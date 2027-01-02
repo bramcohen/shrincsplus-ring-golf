@@ -79,6 +79,5 @@ theorem regular (nn : ∀ a,0 ≤ W a) (rates : remainingRates k t r W F)
   intro e he l
   exact A e he ⟨by simp [b],fun _ => l⟩
 
-#print axioms regular
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Overlap

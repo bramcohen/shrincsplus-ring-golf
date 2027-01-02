@@ -107,6 +107,4 @@ theorem selected_cost (l : Layer) (flag : Word) (n : Nat) :
   · have nz : flag ≠ 0#64 := hit
     simp [cyclePrice,saveCost,nz]
 
-#print axioms loop_price
-#print axioms selected_cost
 end Alias29.U2752.LowerLeaf

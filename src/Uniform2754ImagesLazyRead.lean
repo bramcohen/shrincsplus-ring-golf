@@ -55,5 +55,4 @@ theorem exactRead (t : ℕ) :
   apply Prod.ext
   · exact (readCount r l u _ _ t).trans (scan_eq r l u t)
   · simpa [disc] using readList r l u (l.length+u.length) 0 t
-#print axioms exactRead
 end Uniform2754.Calls.Stream

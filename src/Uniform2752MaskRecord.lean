@@ -145,9 +145,5 @@ theorem usable_measurable {B : Type} (R : RecordMap D K B keyRec) :
   obtain ⟨g, hg⟩ := mask_measurable keyRec Ut Us Ub Uo R
   exact ⟨fun b => usable (g b), fun z => by rw [hg z]⟩
 
-#print axioms productFail_rec_rho
-#print axioms productFail_rec_congr
-#print axioms mask_measurable
-#print axioms usable_measurable
 end
 end Uniform2752.Reuse.Mask

@@ -51,6 +51,5 @@ theorem exitCost_le (u e : ℕ)
   rw [show turn y + 1 = (p y).finish from Nat.sub_add_cancel (pos y (info y hy).1)]
   exact le_rfl
 
-#print axioms exitCost_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

@@ -9,7 +9,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Coarse
 variable {u b : ℕ} {g : Fin n → Status} {w : Window}
 
@@ -61,7 +60,6 @@ theorem switched (hu : Width u) (hb : b<11) (h : Tracks b g w)
   · exact fine p e (by assumption)
   exact coarse p e (by omega)
 
-#print axioms switched
 end Mixed.Coarse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

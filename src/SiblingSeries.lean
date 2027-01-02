@@ -53,6 +53,5 @@ theorem billCap (h : load i ≤ 18) (seven : Bool) (ht : ordinaryTarget x seven)
   intro a _
   apply mul_le_mul_of_nonneg_right (max_le (valueNN _ _ _) (averageCap _ _ _ h))
   exact prod_nonneg fun j _ => (lawNN _).trans (recorded _ _ ht _)
-#print axioms billCap
 end
 end Short2755.Primary.Trio.Track.Sibling

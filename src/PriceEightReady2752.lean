@@ -144,6 +144,4 @@ theorem Ready2752.PriceEight.checked
       simp [prob, avg, Masks.ind, empty]
   exact hfib.trans (walk_le _ _ _ _ _ _ (startMass_nonneg k q))
 
-#print axioms Ready2752.PriceEight.checked
-
 end

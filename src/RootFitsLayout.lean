@@ -145,6 +145,5 @@ def layout {K : Type} [Fintype K] (ν : Law K) (a : K → Bad) : Layout P K wher
     obtain ⟨h,i⟩ := liveMass (a k)
     exact ⟨by exact_mod_cast h,by exact_mod_cast i⟩
   counts k := liveCounts (a k)
-#print axioms layout
 end
 end Short2755.Primary.RootGame.FitsCert

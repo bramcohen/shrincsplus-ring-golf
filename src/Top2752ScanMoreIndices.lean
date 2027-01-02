@@ -108,12 +108,4 @@ theorem runB_smallLR (fuel : Nat) (hi : P < 412) (held : HeldW T P K m es)
   exact (runB_indices (es := es) (K := K) fuel cur).mono fun _ h =>
     ⟨h.prefix, h.smallLR small (by omega) (by omega)⟩
 
-#print axioms MoreIndices.prefix
-#print axioms MoreIndices.extend
-#print axioms MoreIndices.smallLR
-#print axioms CursorB.indices
-#print axioms askB_indices
-#print axioms moreB_indices
-#print axioms runB_indices
-#print axioms runB_smallLR
 end Alias29.U2752.Top.Mem

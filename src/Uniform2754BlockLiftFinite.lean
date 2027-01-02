@@ -44,7 +44,6 @@ theorem finite_lift (I : Type) [Fintype I] [DecidableEq I] (H d : ℕ)
   apply sum_congr rfl
   intro x _
   simp
-#print axioms finite_lift
 
 end
 end Alias29.U2754.BlockLift

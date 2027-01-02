@@ -122,9 +122,6 @@ theorem rowsTraced {p : Place} {v u : MachineState} {k : ℕ} (h : Hash) (lo : 4
     rowsTracedWithCopy h lo hi pre hdr rows here out frame
   exact ⟨t,path,clear,output,extra,trace⟩
 
-#print axioms rowsTracedWithCopy
-#print axioms ExtraFrame.trans
-#print axioms rowsTraced
 end Alias29.U2752.Signer.Scan.RingRows.LogCharge
 
 namespace Alias29.U2752.Signer.Scan.RingRows.Twin
@@ -168,5 +165,4 @@ theorem clearTraced (h : Hash) {p : Place} (pos : (s.getMem 4320).toNat = Alias2
   exact ⟨u,v,⟨lu,rv,cu,cv,x,y,rows.copied ok ou ov⟩,extra,otherFrame,
     fun k => copied.fields k ou.field ou.sibling,physical,trace⟩
 
-#print axioms clearTraced
 end Alias29.U2752.Signer.Scan.RingRows.Twin

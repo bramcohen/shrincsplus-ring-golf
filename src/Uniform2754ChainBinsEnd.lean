@@ -77,6 +77,5 @@ theorem endBound [DecidableEq X] (old : ∀ j, Paired.History p key (fromRoute v
     hx (pos _) (mul_nonneg (mul_nonneg (pos _) (ratioPos ..)) f) m ?_
   rw [←sum_mul,←sum_mul,←mul_assoc,←mul_assoc]
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right d (ratioPos ..)) f
-#print axioms endBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins

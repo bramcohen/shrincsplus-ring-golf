@@ -46,6 +46,5 @@ theorem of_prices {v : ℝ} (stop : 1 ≤ v) (moves : a.Moves p)
   rw [stepPrice, ← Finset.univ_product_univ, Finset.expect_product] at step
   exact step
 
-#print axioms of_prices
 end
 end Alias29.SignRetry.PaidLoop.Access

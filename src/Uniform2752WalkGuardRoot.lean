@@ -75,7 +75,4 @@ theorem gross_root (u q early late k : Nat) :
   · exact eligible_root_zero u q early late k i 0 0 F 0 C (Or.inr (Or.inr (Or.inr hne)))
   rfl
 
-#print axioms acc_single
-#print axioms eligible_root_zero
-#print axioms gross_root
 end WarmCore.Intake.Light

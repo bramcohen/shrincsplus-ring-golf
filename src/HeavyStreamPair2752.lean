@@ -37,8 +37,6 @@ theorem pair_eq (p : Snapshot) (phase : t%4 = 2) (lt : t < r.last) :
   simp only [pair,bundle_eq,tick,keep,omitLayer,if_neg no,if_pos ph,
     advance,op,cl,Bool.false_eq_true,if_false,if_true,if_pos phase,grouped,build,nil,add_zero]
 
-#print axioms bundle_eq
-#print axioms pair_eq
 end ClosePool.Stream
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

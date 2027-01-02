@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open Paired
 inductive Credit where
@@ -88,7 +87,6 @@ theorem deliver (h : holds w 36 S c) (g : Status) (plain : g=.pending ∨ g=.cen
     rcases plain with rfl|rfl
     · exact ⟨_,markOffer h.1 h.2.2.1 h.2.2.2,le_rfl⟩
     contradiction
-#print axioms deliver
 end Credit
 end Coins
 end

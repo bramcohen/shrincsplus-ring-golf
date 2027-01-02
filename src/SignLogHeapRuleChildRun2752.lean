@@ -178,8 +178,6 @@ theorem MatchAt.run_root_frame (a : MatchAt l I H s li ri) (one : H.active = 2 �
   · rw [tx8,a.here.slot two]; rfl
   · rw [tx16,x7,if_pos rfl,a.here.slot two]; rfl
 
-#print axioms MatchAt.run_root_frame
-
 theorem MatchAt.run_root_head (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
     (few : (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length < 256)
     (fresh : ∀ k, k < H.top.recs.length →
@@ -205,8 +203,5 @@ theorem MatchAt.run_root (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.a
       AtResume l I (H.appended l li ri (h (pairQuery l I H li ri))) t H.top.recs.length := by
   obtain ⟨t,k,pre,tr,_,rest⟩ := a.run_root_head one h few fresh
   exact ⟨t,k,pre,tr,rest⟩
-
-#print axioms MatchAt.run_root_head
-#print axioms MatchAt.run_root
 
 end Alias29.U2752.LogHeap.Logical

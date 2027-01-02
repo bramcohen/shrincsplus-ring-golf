@@ -107,7 +107,5 @@ theorem guarded (hj : j ≤ 23) (hn : n ≤ 28) :
   apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
   simpa only [P,chainTable,List.length_nil,pow_zero,one_mul,mass,marked,W] using lim
 
-#print axioms guarded
-#print axioms late
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

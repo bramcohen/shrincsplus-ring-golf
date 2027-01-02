@@ -124,10 +124,5 @@ theorem refresh_eq (loaded : Loaded s m) (hn : n < 2^25)
   exact Refresh.eqFrame_run safe (table_visible len n (Refresh.refresh (keep J R fs) n x o))
     (fresh_covers J R o hn prefixReads) loaded len hn
 
-#print axioms prefixReads_of_visit
-#print axioms move_covers
-#print axioms move_eq
-#print axioms fresh_covers
-#print axioms refresh_eq
 end
 end Uniform2752.GiveUp.SelectorReads

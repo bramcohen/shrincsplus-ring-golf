@@ -52,5 +52,4 @@ theorem cheapWork_eq : cheapWork = work 56 threeCache.val 0 3 := by
   funext j
   simp only [cheapWork,work,fastCombined_eq,efficientDot_eq,show 3+1 = (4:ℕ) from rfl]
 
-#print axioms cheapWork_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

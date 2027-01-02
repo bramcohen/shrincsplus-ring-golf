@@ -55,8 +55,6 @@ theorem index_of_fetch {im : Image} {s : MachineState} {i : Instruction}
     rfl
   · contradiction
 
-#print axioms checkWords_at
-#print axioms index_of_fetch
 def strip := (image.code.drop 5255).take 492
 
 theorem strip_length : strip.length = 492 := by
@@ -91,9 +89,4 @@ theorem lift_one {s t : MachineState} {i : Instruction} (ok : Safe s)
     · rw [classify_sound e] at step
       exact step
 
-#print axioms strip_length
-#print axioms strip_here
-#print axioms strip_old
-#print axioms strip_ok
-#print axioms lift_one
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Pack

@@ -80,6 +80,5 @@ theorem massBound (r : Row) (hr : r ∈ tightTable) (k : Fin 3) (j : ℕ) (hj : 
   rw [ht]
   have b := @realMass (Cap.rowData r) (table r hr) k j hj (V:=(V:ℝ)) (by exact_mod_cast hl) (by exact_mod_cast hu)
   exact toRat (@Second.LD (Cap.rowData r)) (slot k) (@wy (Cap.rowData r) 1 k j) j V b
-#print axioms massBound
 end
 end Short2755.Primary.RootGame.CountCert

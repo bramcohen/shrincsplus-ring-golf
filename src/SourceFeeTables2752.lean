@@ -73,12 +73,6 @@ theorem zClass_eq (q n : ℕ) (v : Mask) (big : Bool) (s e j : ℕ) :
     foldedZClass q n v big s e j = zClass q n v big s e j := by
   simp only [foldedZClass,zClass,rearTable_eq]
 
-#print axioms frontTable_eq
-#print axioms rearTable_eq
-#print axioms xMax_eq
-#print axioms zMax_eq
-#print axioms xClass_eq
-#print axioms zClass_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

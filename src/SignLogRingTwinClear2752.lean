@@ -52,5 +52,4 @@ theorem clear (h : Hash) {entry : MachineState} (l : Entry d s) (r : Entry d t)
   have ok := coverage legal hi l.caps first.data
   exact ⟨u,v,lu,rv,cu,cv,x,y,rows.copied ok ou ov⟩
 
-#print axioms clear
 end Alias29.U2752.Signer.Scan.RingRows.Twin

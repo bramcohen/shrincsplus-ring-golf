@@ -56,7 +56,5 @@ theorem moments (hm : Marginal T acc dist oth adv q l μ n) (j : ℕ) :
   rw [he,ENNReal.ofReal_mul (by positivity),ENNReal.ofReal_natCast,ENNReal.ofReal_pow hs]
   exact detached T acc dist oth adv q l j
 
-#print axioms detached
-#print axioms moments
 end
 end Short2755.Primary.RootGame.Counter92

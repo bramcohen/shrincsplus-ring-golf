@@ -28,6 +28,5 @@ theorem finishPulse
   exact finishCapped FullGuard.pulseCross FullGuard.pulseInteractions
     q lo hi p z pos hz hm pulseAmount (modelPrices pulsePrices) budget game
 
-#print axioms finishPulse
 end
 end Short2755.Primary.RootGame.Recover

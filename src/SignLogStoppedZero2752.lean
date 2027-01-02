@@ -49,7 +49,6 @@ private theorem zero_jump (r : Row) (s : MachineState) (pc : s.pc = r.caller + 1
   | owner5 => exact Log.to_owner₂ s pc
   | owner6 => exact Log.to_owner₃ s pc
 
-
 theorem Row.stopped_zero (h : Hash) (r : Row) (s : MachineState) (pc : s.pc = r.caller)
     (zero : s.getReg .x10 = 0) :
     ∃ t, Prefix image h r.test s t 4 ∧ t.pc = r.failure ∧ t.getReg .x2 = s.getReg .x2 ∧

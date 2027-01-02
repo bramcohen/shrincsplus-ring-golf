@@ -52,8 +52,5 @@ theorem law2752 {D : Finset Query}
       (productFail (L2752 D) (W2752 Ut Us Ub Uo)) :=
   law_installed (L2752 D) (W2752 Ut Us Ub Uo) (nuBounds2752 Ut Us Ub Uo fp)
 
-#print axioms toNu
-#print axioms nuBounds2752
-#print axioms law2752
 end
 end Uniform2752.Reuse.Mask

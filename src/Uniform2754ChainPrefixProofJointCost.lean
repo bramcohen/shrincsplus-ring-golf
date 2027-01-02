@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Coarse
 open Cut Phys
 variable {u : ℕ} {b : Fin 11}
@@ -29,7 +28,6 @@ theorem firstPrice (hu : Width u) (Q : ℕ → Scalar) (B : ℕ → Price) (C : 
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   simpa using chain hu Q B C rows pool L last endCap b.val le_rfl false seen (rootGroup K) (origin K.card)
     (by rw [Nat.sub_self];exact root K)
-
 
 variable {k : Fin 3} {c : ℕ} {P : Occurrence}
 theorem cost (hc : c<4) (hp : ∀ a x,P k n a x → deepAt (4*b.val+c) k n a x)
@@ -77,8 +75,6 @@ theorem nativeCost (hn : 0<n) (hc : c<4)
   intro i j g _
   exact (Native.stencilMean _ i g).le
 
-
-#print axioms nativeCost
 end Mixed.Coarse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

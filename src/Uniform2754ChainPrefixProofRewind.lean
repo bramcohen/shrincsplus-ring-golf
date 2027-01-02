@@ -10,18 +10,10 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
-
 namespace Mixed
-
 
 namespace Packed
 open _root_.Alias29.Radix
-
-
-
-
-
 
 structure Page where
   detailed : Table
@@ -77,7 +69,6 @@ theorem checked (hu : Width u) (s : ℕ) (hs : 0<s) :
   rw [before u n b C finalPage a ha]
   exact covered _ _ (pos a)
 
-#print axioms checked
 end Packed
 end Mixed
 end

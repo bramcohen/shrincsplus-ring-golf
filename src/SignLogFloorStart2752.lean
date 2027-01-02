@@ -138,12 +138,4 @@ theorem scan_credit (pc : s.pc = 0x1000) (arr : Span h s t a) (scan : t.pc = 0x1
   rw [eq]
   exact paid.trans (Nat.le_add_right _ _)
 
-#print axioms before
-#print axioms within_calls
-#print axioms tree_credit
-#print axioms entry_valid
-#print axioms entry_away
-#print axioms enter
-#print axioms call_entry
-#print axioms scan_credit
 end Alias29.U2752.SignFloor

@@ -62,7 +62,6 @@ theorem scope22 (s p D w : ℕ) (hs : s ≤ 14) (hp : p+D ≤ 8)
   rw [collapseCore (by omega) hp,←Equiv.sum_comp slotEquiv]
   exact (Nat.mul_le_mul_right _ (sum_le_sum fun m _ =>
     rowExpand22 s p D m hs hp (eq m) (ct.1 m))).trans aux
-#print axioms scope22
 end Long
 end Joint
 end LatePair

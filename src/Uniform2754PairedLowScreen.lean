@@ -102,6 +102,5 @@ theorem byScreenRoll (k : Fin 3) (h : ScreenRoll (Event.width k) q (2^192) blast
   rw [div_le_iff₀ (by positivity)]
   exact_mod_cast p
 
-#print axioms byScreenRoll
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.LowRow

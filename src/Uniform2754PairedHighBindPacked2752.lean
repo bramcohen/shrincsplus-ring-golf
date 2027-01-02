@@ -74,17 +74,5 @@ theorem ready (h : Remaining) : SliceChecks false := by
 
 theorem paired109 (h : Remaining) :
     largeBill (during (scaled bothRate)) * 10^6 ≤ 109 := within109 (ready h)
-#print axioms firstBound
-#print axioms first30u16
-#print axioms first30u32
-#print axioms first34u16
-#print axioms first34u32
-#print axioms first34u64
-#print axioms first44u16
-#print axioms first44u32
-#print axioms first44u64
-#print axioms flightRow
-#print axioms ready
-#print axioms paired109
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh.Caps

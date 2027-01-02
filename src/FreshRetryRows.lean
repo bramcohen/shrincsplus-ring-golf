@@ -92,9 +92,4 @@ theorem Visit.le (v : Visit Ω) : pr v.fails ≤ (sumShare : ℝ) := by
 
 theorem sumShare_bounds : 0 ≤ sumShare ∧ sumShare < 1825541/10^12 := by decide +kernel
 
-#print axioms Row.le
-#print axioms owner_loss
-#print axioms Visit.le
-#print axioms sumShare_bounds
-
 end Uniform2752.FreshRetry

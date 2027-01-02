@@ -63,8 +63,5 @@ theorem first_le {a b : Catalogue} {u : ℕ} {w : Fin 11}
       (splitPrice_ok A B hw (k:=k) (l:=l+t) (t:=0) (j:=j) hu (by omega) (by omega)
         true (fun _ => rfl) m z))
 
-#print axioms least_upwards
-#print axioms last_le
-#print axioms first_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Peak2752

@@ -17,5 +17,4 @@ theorem rowsAt_card (q : Nat) (hq : q ≤ 28) : (rowsAt q).card ≤ 2 ^ 17 := by
     (Nat.mul_le_mul h2 (Nat.le_refl _)))) ?_)
   decide
 
-#print axioms rowsAt_card
 end WarmCore.Intake.Light

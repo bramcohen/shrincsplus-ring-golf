@@ -65,10 +65,6 @@ theorem read44_eq {j n a c : ℕ} (lo : 40 ≤ j) (hi : j < 44)
   rw [hr,ho,ec] at h
   exact h
 
-#print axioms num44_bound
-#print axioms num44_eq
-#print axioms center44_spec
-#print axioms read44_eq
 end Packed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

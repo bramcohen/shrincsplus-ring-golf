@@ -38,6 +38,5 @@ theorem online_ok (e : ¬exception w p x h) :
   obtain ⟨c,g,z⟩ := atMost v.1 le
   have same : m = c := congrArg Prod.snd (Option.some.inj (b.symm.trans g))
   exact ⟨m,d,same.symm ▸ z⟩
-#print axioms online_ok
 end
 end Uniform2754.Calls.Wire.Opening

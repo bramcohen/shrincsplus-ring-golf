@@ -111,7 +111,4 @@ theorem scan (c : Code im base) (pc : s.pc = loc base 335)
          t.pc = loc base 342 ∧ t.getReg .x8 = slot s i) :=
   scan_shared c.flow pc n space last
 
-#print axioms bounds
-#print axioms skip
-#print axioms scan
 end Alias29.U2752.TopCombine

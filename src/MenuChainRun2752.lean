@@ -108,8 +108,6 @@ theorem degree (h : AtDegree s hdr dest base d n x) :
     · intro r
       cases r <;> rfl
 
-#print axioms degree
-
 end
 
 section
@@ -185,8 +183,6 @@ theorem exit (h : AtDegree s hdr dest base d 0 x) (chk : Checked s t hdr dest d 
       · exact same 32 (by decide) (by decide)
       · exact same 40 (by decide) (by decide)
     exact eq.trans chk.mark
-
-#print axioms exit
 
 end
 
@@ -273,9 +269,6 @@ theorem piece (q : Hash) (h : Ready s hdr base d nonce dest) :
     ∃ t pair, PaidSign.Piece image q (Eq t) s 8 ∧ Done s t hdr dest pair := by
   obtain ⟨t, path, done⟩ := run q h
   exact ⟨t, _, ⟨259,path.fixed⟩, done⟩
-
-#print axioms run
-#print axioms piece
 
 end
 

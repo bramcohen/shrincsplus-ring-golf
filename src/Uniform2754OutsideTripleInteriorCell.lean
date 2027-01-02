@@ -81,7 +81,5 @@ theorem interiorCell {G : Ticket → ℚ} {w : ℚ} (H : InteriorCell t k n G w)
   · exact H.paid _ _ ‹_›
   exact le_rfl
 
-#print axioms interiorTiny
-#print axioms interiorCell
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

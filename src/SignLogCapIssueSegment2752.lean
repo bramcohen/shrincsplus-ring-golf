@@ -61,7 +61,4 @@ theorem first_cut (run : FixedSegment im h P s b o)
     exact past.continueWith (go t past ok)
   · exact fixed_path run (Issued.Path.next rfl) go (hit found)
 
-#print axioms closed_path
-#print axioms fixed_path
-#print axioms first_cut
 end Alias29.U2752.SignerLog.CapIssue

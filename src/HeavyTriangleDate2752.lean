@@ -52,8 +52,6 @@ theorem final_of_short (ok : L.valid)
   obtain ⟨cut,h⟩ := checks k u
   exact ⟨cut,fun t => by rw [← short_ticks]; exact h t⟩
 
-#print axioms short_ticks
-#print axioms final_of_short
 end RouteDigits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

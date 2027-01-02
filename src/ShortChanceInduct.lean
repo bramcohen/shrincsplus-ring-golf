@@ -21,6 +21,5 @@ theorem le_shortChance (F : ℕ → ℕ → ℝ) {S r : ℝ} (hS : 0 ≤ S) (hr 
         (mul_le_mul_of_nonneg_left (ih (j + 1)) hr)).trans (shortChance_mix n j hj h1 h2))
     · exact (terminal (n + 1) j (Or.inr (by omega))).trans (one_le_shortChance (Or.inr (by omega)))
 
-#print axioms le_shortChance
 end
 end Short2755.Primary.RootGame.RetryBudget

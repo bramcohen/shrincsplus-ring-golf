@@ -100,6 +100,4 @@ theorem Ready.sibling (f : Ready a d s i x) (hi : i < 46) (h : Hash) :
   obtain ⟨t,r,seg,e⟩ := RingSibling.execute h f.pc f.ptr hi f.ports
   exact ⟨t,sibling_run (f.rows i hi) seg e,Keep.sibling r,r.next,r.ports,f.arrange hi r⟩
 
-#print axioms Known.keep
-#print axioms Ready.sibling
 end Alias29.U2752.Verifier.RingWalk

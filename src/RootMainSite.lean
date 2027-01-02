@@ -55,7 +55,5 @@ theorem siteCover (k : Fin 3) (v : Site) (xs : List Choice) (s : stores v xs)
     exact RootPrice.nn _ _ _
   rw [HighTail.excess,if_neg small]
   exact le_add_of_nonneg_left (valueNN k v)
-#print axioms observed
-#print axioms siteCover
 end
 end Short2755.Primary.RootGame.Counter92

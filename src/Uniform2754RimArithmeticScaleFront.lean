@@ -110,8 +110,6 @@ theorem front_early (g0 : Pattern → Cut → ℤ) (g1 : Pattern → ℤ) :
     runSlots [9,8,7,6] (0,0) (fun p v d => g0 p v + (d:ℤ)*g1 p) :=
   front_eq bank9 bank7 early_mass early_cost g0 g1
 
-#print axioms front_early
-
 theorem late_mass : massRows (bank5.val (0,0)) bank3.val = returned := by decide +kernel
 theorem late_cost : firstRows (bank5.val (0,0)) bank3.val = costPatterns := by decide +kernel
 
@@ -119,7 +117,5 @@ theorem front_late (g0 : Pattern → Cut → ℤ) (g1 : Pattern → ℤ) :
     front (fun p => g0 p (0,0)) g1 =
     runSlots [5,4,3,2] (0,0) (fun p v d => g0 p v + (d:ℤ)*g1 p) :=
   front_eq bank5 bank3 late_mass late_cost g0 g1
-
-#print axioms front_late
 
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

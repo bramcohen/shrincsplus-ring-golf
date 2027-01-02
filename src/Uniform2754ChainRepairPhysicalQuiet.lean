@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest.Physical
 open Return Paths
 variable {j i t : ℕ} {v : ℤ}
@@ -67,7 +66,6 @@ theorem rosterQuiet {h : ℕ} {b : Bucket n} {y : Ticket} {xs : List (Cover.Mark
   have d := Cover.levels e hh _ hm
   rw [hk] at me
   exact quiet (j:=(heads xs u).i) (v:=(heads xs u).x) me before (by omega)
-#print axioms rosterQuiet
 end Forest.Physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

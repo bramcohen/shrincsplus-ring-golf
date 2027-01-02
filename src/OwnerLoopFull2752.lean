@@ -124,8 +124,4 @@ theorem piece (q : Hash) (site : Site b r) (pc : s.pc = loc b (r+60)) (h : HT3.L
   rintro _ rfl
   exact .next ⟨ys,blocks,cycles,out⟩
 
-#print axioms start
-#print axioms full
-#print axioms piece
-
 end Alias29.U2752.OwnerLoop

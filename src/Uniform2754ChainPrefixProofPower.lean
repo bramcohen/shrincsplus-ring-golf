@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {g : Fin n → Status}
@@ -63,7 +62,6 @@ theorem powerMatrix (b : Fin 11) (c u : ℕ) (f : Bits 4) (d m : Mask) (V : ℕ 
   refine congrArg (· / _) ?_
   exact sum_congr rfl fun p _ => sum_congr rfl fun a _ => sum_congr rfl fun x _ => by ring
 
-#print axioms powerMatrix
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

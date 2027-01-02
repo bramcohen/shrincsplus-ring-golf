@@ -79,8 +79,6 @@ theorem histEq (dom : Paired.History2754Arrival.domain 7 g) (d : Fin 4) (s μ : 
   simp only [sum_const,smul_eq_mul,mul_one]
   rfl
 
-#print axioms histEq
-
 def histTotal (n u : ℕ) (d : Fin 4) (m : Mask) (freq : Code → ℕ) (s μ : ℕ) :=
   ∑ v : Mask, binSum (catalogue freq) (fun x =>
     if x.1 .count < 26 then max 0 (evalPowers u 8 v 1 s (x.1 .count)
@@ -123,8 +121,6 @@ theorem histPanel {w : Window} (lim : n ≤ 28) (h : Tagged 7 g w)
         (histQuote n (Event.width i) d (pickFrequency d g p) incoming) := by
   rw [histQuoteEq h.fit.ready]
   exact supPanel lim h hp
-
-#print axioms histPanel
 
 end LatePair
 end Duty

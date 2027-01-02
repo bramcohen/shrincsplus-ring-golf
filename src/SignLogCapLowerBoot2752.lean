@@ -66,8 +66,4 @@ theorem first_entry (p : Place) (first : First l s t) :
   · unfold blocksLeft; omega
   · unfold remaining; omega
 
-#print axioms initial_stack
-#print axioms first_core
-#print axioms first_point
-#print axioms first_entry
 end Alias29.U2752.LogHeap.Meter

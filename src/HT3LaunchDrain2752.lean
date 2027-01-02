@@ -152,7 +152,4 @@ theorem Drained.down (d : Drained m s u v w j) (row : DrawRow u j) :
       exact row.left
   exact stable.down d.toSeeking d.step rfl d.cursor
 
-#print axioms Drained.down
-#print axioms DrawRow.down
-#print axioms DrawRow.drain
 end Alias29.U2752.HT3.Launch.Group

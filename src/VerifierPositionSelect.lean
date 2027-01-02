@@ -88,6 +88,4 @@ theorem select (pc : s.pc = 4492) (base : s.getReg .x5 = 4096)
     simp only [chooseSteps, profile, point, if_neg ha, if_neg hc, if_neg hd]
     exact ⟨t, ((a.run.trans c.run).trans d.run).trans r, a.prepend (c.prepend (d.prepend h))⟩
 
-#print axioms profile_bits
-#print axioms select
 end Alias29.U2752.Verifier.Locate

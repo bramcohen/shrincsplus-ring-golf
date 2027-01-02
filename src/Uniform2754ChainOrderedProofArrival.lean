@@ -15,7 +15,6 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
     {xs : List (Cover.Mark (Fin n))} (v : Population k n j x)
 
-
 theorem sourceGap {u s : Site} (b : Bool) (hs : s=Reentry.source u b) :
     Geometry.same ((s.val:ℤ)-u.val) 1024 ∨ Geometry.same ((s.val:ℤ)-u.val) (-1024) := by
   subst s
@@ -73,6 +72,5 @@ theorem markedSource (a : Fin n) (m : a ∈ v.R) (X : Bucket n) (hx : v.H a (X a
   have nu := disjoint_right.mp v.disjoint m
   simp only [bill,begins,if_pos m,Population.base,datedRate,if_neg nc,if_neg nu]
   exact div_le_div_of_nonneg_right (by exact_mod_cast fee) (by norm_num)
-#print axioms markedSource
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -86,7 +86,4 @@ theorem RootAction.resumeAt (a : RootAction h l s u t k) (hit : RootHit l I H s)
     (again.done.frame _ (by unfold Away Outside Unchanged; decide) (by decide)).trans saved,
     again_slots again,(debitOne again.done a.more).trans num,lt,by omega⟩
 
-#print axioms rootAction
-#print axioms rootPair
-#print axioms RootAction.resumeAt
 end Alias29.U2752.SignerLog.Scan.Offers

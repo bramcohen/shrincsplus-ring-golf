@@ -51,9 +51,6 @@ theorem factor44 (p : Fin 44) (n d : ℕ) (z : Key) :
   simp only [price44,Close.ending,linear,off44,carry44,sum_mul,mul_add,
     sum_add_distrib,one_mul,mul_assoc]
 
-#print axioms linear
-#print axioms factor40
-#print axioms factor44
 end Packed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

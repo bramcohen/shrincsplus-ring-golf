@@ -53,7 +53,4 @@ theorem free_visit (pc : s.pc = seekPC l) (span : Span (s.getReg .x4) 64)
   simp only [LowerSeek.seekPC,seekCost,nr,space,Bool.false_eq_true,if_false] at run here
   exact ⟨u,run,here,ptr,keep⟩
 
-#print axioms miss_stop
-#print axioms full_exit
-#print axioms free_visit
 end Alias29.U2752.LogHeap.Meter

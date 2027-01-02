@@ -34,7 +34,6 @@ theorem wordFront_eq : wordFront q m = quickFront q m := by
   funext P u xs
   simp only [wordFront, quickFront, wordColumns, fastColumns, wordFirst_eq, wordNext_eq]
 
-#print axioms wordFront_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752
@@ -88,10 +87,6 @@ theorem word_eq : wordCertificate = quickCertificate := by
 
 theorem word_sound (h : wordCertificate = true) : DirectNumerators ∧ WalkNumerators :=
   quick_sound (word_eq.symm.trans h)
-
-#print axioms wordNat_eq
-#print axioms word_eq
-#print axioms word_sound
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

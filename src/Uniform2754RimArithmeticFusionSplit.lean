@@ -38,5 +38,4 @@ theorem split_eq (n w : ℕ) (K : ℕ → ℕ → ℕ) (Q : ℕ → Data) (c h :
   simp only [key_eq,terms,one,extract,Nat.mul_eq,Nat.cast_mul,Nat.cast_pow,
     Nat.cast_ofNat,mul_assoc, mul_sub]
   rfl
-#print axioms split_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

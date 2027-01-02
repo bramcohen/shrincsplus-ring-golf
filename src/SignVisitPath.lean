@@ -60,6 +60,4 @@ theorem reached (r : Piece image h post s b) :
   obtain ⟨o,run⟩ := r
   exact ⟨o,capture run .refl (by omega)⟩
 
-#print axioms Path.execute
-#print axioms reached
 end Alias29.U2752.Signer.Scan.VisitData

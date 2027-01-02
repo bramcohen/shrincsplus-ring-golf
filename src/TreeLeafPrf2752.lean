@@ -201,7 +201,6 @@ private theorem collect (hc : CodeAt im p code) (c : Before p s seed g j n) (hj 
       simp only [ExecCost.add, ExecCost.mk.injEq]
       omega
 
-
 private def initCode := (code.drop 38).take 8
 abbrev initBlock.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨{ RegFile.init with r8 := (.c 0x5000#64), r17 := (.c 0#64), r18 := (.c 0#64), r19 := (.c 0x100000000#64), r29 := (.c 0x4000#64), r30 := (.bin .add (.bin .sll (.reg .x7) (.c 1#64)) (.c 1#64)) }, [], []⟩, (.c 0x1020#64), .fuel, 8, 8⟩
@@ -311,9 +310,5 @@ theorem signer (pc : s.pc = 24068) (tree : s.getReg .x11 = 0)
     SimRun Signer.image s (queries seed 0) 118 (fun t as k =>
       Coefficients 24068 t 0 as ∧ Preserved s t 0 ∧ k = ⟨118,1801,13,13⟩) :=
   run signer_at pc tree key
-
-#print axioms run_group
-#print axioms keygen
-#print axioms signer
 
 end Alias29.U2752.TreeLeaf

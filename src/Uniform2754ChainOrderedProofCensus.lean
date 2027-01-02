@@ -16,7 +16,6 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Uniform2754.HighSource
 open Reentry.Paired Reentry.Paired.Forest
 local instance : DecidableEq TraceLabel := Classical.typeDecidableEq _
@@ -51,7 +50,6 @@ theorem panelStep {y : Bucket n} {r : Fin n → ℕ} {p : Profile}
   have w := readSlot g (fun b v => v.1.val.rows b) (chooseRuns m).choose_spec mq
   rw [tableOf,ht,←w]
   exact (jointRank hj m).trans (trafficTransfer _ _ _ _ _ _)
-#print axioms panelStep
 
 def offsetClass (k : Fin 3) (j : ℕ) (x : Ticket) : Tag := fun r s =>
   let A := fun d => (releaseFrame (Event.path k x) j r).atSite 0 s d
@@ -113,7 +111,6 @@ theorem classifyOne {v : Population k n j x} {b y : Bucket n} (g : generated v b
       exact site
     obtain ⟨e,nz⟩ := offsetEq l ne lo hi atR
     simp [Exit.status,Exit.stopAt,Exit.offset,e,nz,show r≠0 by omega]
-#print axioms classifyOne
 
 variable (k : Fin 3) (hn : 0<n) (hj : j<44)
 variable (B : ∀ x, Population k n j x → ℚ)
@@ -145,7 +142,6 @@ theorem regrouped (x : Ticket) :
   simp_rw [sum_filter]
   unfold avg
   rw [←sum_div,sum_comm]
-#print axioms regrouped
 
 def codes {j : ℕ} (F : Ticket → Tag) (x : Ticket) (y : Bucket n) (r : Fin n → ℕ) :=
   Reentry.Uniform2754.HighSource.LateCount.Full.freq (fun i => code (F x) k j x (y i) (r i))
@@ -219,7 +215,6 @@ theorem pricePer (x : Ticket) (y : Bucket n) (F : Ticket → Tag) (P : (Rich k j
     unfold f
     rw [avgTimes]
     exact (mul_le_mul_of_nonneg_left (panelStep (F x) hj m) (nn _)).trans (le_max_right _ _)
-#print axioms pricePer
 
 theorem bound (F : Ticket → Tag) (P : (Rich k j → ℕ) → ℚ) (nn : ∀ h,0≤P h)
     (enough : validPrice k hn hj B F P) :
@@ -235,7 +230,6 @@ theorem bound (F : Ticket → Tag) (P : (Rich k j → ℕ) → ℚ) (nn : ∀ h,
   unfold price
   rw [← convolveWords,← groupedWords]
   exact avgMono fun y => pricePer k hn hj B x y F P nn enough
-#print axioms bound
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -253,11 +247,9 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Uniform2754.HighSource
 open Reentry.Paired Reentry.Paired.Forest
 local instance : DecidableEq TraceLabel := Classical.typeDecidableEq _
-
 
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
 
@@ -298,7 +290,6 @@ theorem atLabel {v : Population k n j x} {b y : Bucket n} (g : generated v b)
       Population.base,datedRate,dated,priorFee,cutoff,premium,form,
       Fourth.Batch40.fourRates,Fourth.Batch40.plainRate,Fourth.Batch40.premium,
       Fourth.Batch40.canJoin,Close.rates44,Close.liftRate,Close.lateReady,u,c,r,d,eq]
-#print axioms atLabel
 
 def unfoldFreq {D : Type} [Fintype D] (h : D → ℕ) :=
   univ.val.bind fun i : D => Multiset.replicate (h i) i
@@ -348,7 +339,6 @@ theorem catalogEq (k : Fin 3) (hn : 0<n) (hj : j<44) (x : Ticket) (y : Bucket n)
     form k j (v.r i) (offsetClass k j X (v.r i) ((Event.path k (Y i)).site (v.r i))).val s d
   rw [Nat.mod_eq_of_lt (by omega : v.r i < j+2)]
   exact congrArg (fun a : Fin 5 => form k j (v.r i) a.val s d) q.symm
-#print axioms catalogEq
 
 theorem readCount {D : Type} [Fintype D] [DecidableEq D] (h : D → ℕ) (b : D) :
     Multiset.count b (unfoldFreq h)=h b := by
@@ -408,7 +398,6 @@ theorem taken (k : Fin 3) (hn : 0<n) (hj : j<44) (s d : ℕ) (range : s=36 ∨ s
     nonnegTable _ _ (slotNNFreq (fun b (v : Rich k j) => v.1.val.rows b) g j) _ _
   rw [finalCost,max_eq_right (mul_nonneg (nn _) a)]
   exact le_rfl
-#print axioms taken
 
 end Census
 end
@@ -430,7 +419,6 @@ variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
 
 open Reentry.Partial Reentry.Paired
 variable {p : Fin 44} {d : ℕ} {S : Finset Ticket}
-
 
 namespace Census
 
@@ -490,7 +478,6 @@ theorem directValue (k : Fin 3) (i : Fin 28) (lo : 32≤p.val) :
   refine (Close.direct44 k i (by omega)).trans ?_
   exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
     (lateValue (p:=p) k (Nat.succ_pos i.val)) (Load.capPos _)) nn
-#print axioms directValue
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

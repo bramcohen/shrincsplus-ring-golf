@@ -90,7 +90,4 @@ theorem darkSurvival_32 : 40 * darkSurvivorsMax 32 6 ≤ 39 * 31 * 2 ^ 44 := by
 theorem darkSurvival_64 : 40 * darkSurvivorsMax 64 5 ≤ 39 * 63 * 2 ^ 44 := by
   decide +kernel
 
-#print axioms darkSurvival_16
-#print axioms darkSurvival_32
-#print axioms darkSurvival_64
 end Uniform2754.ChainDetailed.Product.DarkSurvival44

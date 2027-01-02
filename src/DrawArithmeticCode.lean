@@ -79,8 +79,4 @@ theorem reduceCode (hc : CodeAt im pc code) (here : s.pc = pc + 84#64) :
   · change s.pc + 4 + 4 + 4 = _; simp only [here, BitVec.add_assoc]; rfl
   · change s.pc + 4 + 4 + 4 + 4 = _; simp only [here, BitVec.add_assoc]; rfl
 
-#print axioms estimateCode
-#print axioms prepareCode
-#print axioms correctCode
-#print axioms reduceCode
 end Alias29.U2752.DrawArithmetic

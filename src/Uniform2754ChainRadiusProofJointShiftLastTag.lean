@@ -6,9 +6,6 @@ noncomputable section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 22000
 
-
-
-
 theorem noLastPremium {H : Type} [Fintype H] (r : H → Choice)
     (e : stays r = Fintype.card H) (j : H) :
     (r j).radius ≠ 2 ∧ (r j).radius ≠ 4 := by
@@ -50,6 +47,5 @@ theorem noLastMode (u b k : ℕ) (n : Bool → ℕ) (i j h : Bool) (t : Fin 4) (
     rw [lastPremium _ _ _ _ _ _ true,lastPremium _ _ _ _ _ _ false]
     by_cases e : (needMask i d).Nonempty <;> simp [portion,e,Ne.symm ht]
   rfl
-#print axioms noLastMode
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

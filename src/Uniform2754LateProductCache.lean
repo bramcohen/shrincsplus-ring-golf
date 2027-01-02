@@ -20,7 +20,6 @@ def fastPeak (n u c : Nat) (a : Params) (j : Nat) (o : Bool) :=
         (divisor a r p q z)
     else 0) 1) 1) 1) n
 
-
 theorem cached_eq (n u c j : ℕ) (o : Bool) (r p q z : ℕ)
     (hp : p ≤ 1) (hq : q ≤ 1) (hz : z ≤ 1) :
     cached n u c j o r p q z = atProfile n u c j o r p q z := by
@@ -52,5 +51,4 @@ theorem fastPeak_eq (n u c : ℕ) (a : Params) (j : ℕ) (o : Bool) :
     upto_congr fun z hz => ?_
   rw [cached_eq _ _ _ _ _ _ _ _ _ hp hq hz]
 
-#print axioms fastPeak_eq
 end Uniform2754.LateProduct

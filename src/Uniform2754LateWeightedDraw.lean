@@ -3,7 +3,6 @@ import Uniform2754LateWeightedRates
 /-! A smaller second draw is paid by the full slot budget. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 variable {s : State} {r : Row} {t d dist m n : ℕ}
 
 def pt (r : Row) (d dist : ℕ) (a : Bool) : ℚ :=
@@ -43,5 +42,4 @@ theorem total_grow (a : Bool) (le : m ≤ n) :
       (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (by omega)) (pt_nn _ _ _ _))
       (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (by omega)) (pt_nn _ _ _ _))
 
-#print axioms total_grow
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

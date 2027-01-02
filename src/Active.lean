@@ -57,5 +57,4 @@ theorem oldSplit (xs : List Atom) (lt : Atom → ℚ) (ok : ∀ a, lt a ≤ a.x)
     simp only [E,List.map_cons,List.sum_cons] at *
     exact add_le_add (mul_le_mul_of_nonneg_left (optimal _ _ (ok a)) a.hw) ih
 
-#print axioms join
 end Short2755.Primary.Pooled

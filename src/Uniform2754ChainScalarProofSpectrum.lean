@@ -60,6 +60,5 @@ theorem resolve {f} (a : Cone f) : ∃ z, resolution f z := by
     refine ⟨fun i => z i+w i, ?_⟩
     intro g
     simp only [Nat.cast_add,add_mul,sum_add_distrib,hz g,hw g]
-#print axioms resolve
 end
 end Uniform2754.ChainScalarProof

@@ -69,9 +69,4 @@ theorem path_bounds : ∀ k : Fin 4, ∀ j : Fin 36,
     1 ≤ xs.getD (4*j.val+3) 0 ∧ xs.getD (4*j.val+3) 0 ≤ 512 := by
   decide +kernel
 
-#print axioms fixed_location
-#print axioms path_location
-#print axioms InTable.loads
-#print axioms fixed_bounds
-#print axioms path_bounds
 end Alias29.U2752.Verifier.Descriptors

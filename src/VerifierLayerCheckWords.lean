@@ -66,9 +66,4 @@ theorem high (a b : Word) (l : Fin 4) :
   have := a.isLt
   omega
 
-#print axioms room
-#print axioms recover
-#print axioms fits
-#print axioms stored
-#print axioms high
 end Alias29.U2752.Verifier.LayerCheck

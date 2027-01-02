@@ -144,8 +144,4 @@ theorem piece {budget : Nat} (req : Request A old decoded p n b l s)
   obtain ⟨o,path⟩ := w.piece (post := Report A p l s) report
   exact ⟨o,path.weaken (le.trans fits) le_rfl⟩
 
-#print axioms initialized
-#print axioms initial
-#print axioms run
-#print axioms piece
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall

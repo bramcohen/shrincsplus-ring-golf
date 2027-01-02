@@ -79,9 +79,6 @@ theorem terminalNat_eq (s : Marked) (hq : q ≤ 28) (hs : s.base.lit+s.base.one 
   refine congrArg₂ (· * ·) rfl (billNat_eq P E u q d m _ n b _ _ hq ?_)
   omega
 
-#print axioms aligned
-#print axioms billNat_eq
-#print axioms terminalNat_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

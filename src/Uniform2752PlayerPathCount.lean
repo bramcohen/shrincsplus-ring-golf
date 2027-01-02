@@ -99,8 +99,4 @@ theorem mean_bound_128 {Ω : Type} [Fintype Ω] (la lh : Ω → List ℕ) :
   have := mean_bound (Ω := Ω) (2^128) (by positivity) la lh
   rwa [Nat.cast_pow, Nat.cast_ofNat] at this
 
-#print axioms pair_exact
-#print axioms pair_count
-#print axioms mean_bound
-#print axioms mean_bound_128
 end Alias29.U2752.PlayerPath

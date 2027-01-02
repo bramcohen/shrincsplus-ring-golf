@@ -58,10 +58,6 @@ theorem lastFour (k : Fin 3) (q : ℕ) (d : Fin 4) :
   rw [← suffix_shared k q _ 4 (by decide),← terminal_shared k q d,← move_eq]
   exact shared_eq k q d
 
-#print axioms tick_shared
-#print axioms terminal_shared
-#print axioms suffix_shared
-#print axioms lastFour
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

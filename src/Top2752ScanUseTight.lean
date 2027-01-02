@@ -118,7 +118,6 @@ theorem fresh_turn1 (c : HT3.Matched.Blocks im b) {T : Leaves} {P : Nat} {F le r
       omega
   · exact ⟨Fair.add (fair_cost (by omega) (by omega)) (fair_steps run), rfl⟩
 
-
 /-- The steps of one label hit at most. -/
 def hitB (P : Nat) : Nat := 21 * HT3.Frames.capacity P + 74
 
@@ -301,8 +300,5 @@ theorem use_tight (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412) :
         refine ⟨hl.pre regsL (fun p _ => getMem_of_mem mem p) (fair_steps st), ?_⟩
         simp only [ExecCost.add] at hb ⊢
         omega
-
-#print axioms fresh_turn1
-#print axioms use_tight
 
 end Alias29.U2752.Top.Mem

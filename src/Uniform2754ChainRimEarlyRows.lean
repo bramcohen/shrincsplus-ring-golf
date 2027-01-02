@@ -11,17 +11,9 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
 
-
-
-
-
 namespace MenuDP
-
-
-
 
 def baseLayer (q : ℕ) (d : Fin 4) (m : Mask) (big : Bool) : Cube :=
   layer (fun _ => 8)
@@ -38,7 +30,6 @@ def earlyRow (q : ℕ) (d : Fin 4) (count : ℕ) (m : Mask) (big : Bool) :=
   let h := count*(2^(d.val+1)-2)
   call q d m big false (Ordinary2754.Second.need q z (28+d.val+1) 512 - h) +
   call q d m big true (256-Wave.window q z (36-(28+d.val+1)) 256-q*2-h)
-
 
 theorem callGen (q : ℕ) (d : Fin 4) (big far : Bool) (k n j : ℕ) (J due : Fin 4 → ℕ)
     (rule : Rules) (l : List (Fin 4)) (u a : ℕ) (R : ℕ → ℕ → Move) :

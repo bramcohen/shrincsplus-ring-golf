@@ -206,5 +206,4 @@ theorem IndexedPair.bucket {a b' e w y z : MachineState} {target B : ℕ}
   exact (walk.prepend path).weaken (by omega) (by omega)
 end
 
-#print axioms IndexedPair.bucket
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

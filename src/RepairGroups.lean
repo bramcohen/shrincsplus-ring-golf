@@ -83,7 +83,5 @@ theorem groupAway (b : Bool) (g : Phys → ℚ) :
     simp [k,sum_sub_distrib,mul_sum,sum_mul,f]
     exact sum_comm
   · simp [k,pairLookup,sameGroup,groupSecond,mul_ite,f]
-#print axioms collectPairs
-#print axioms groupAway
 end
 end Short2755.Primary.FullGuard

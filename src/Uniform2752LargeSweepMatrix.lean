@@ -55,7 +55,6 @@ theorem crossed_eq (g : X → ℚ) (layers : List (Layer X)) (i : X) :
       ← sum_add_distrib,← sum_sub_distrib]
     exact sum_congr rfl fun j _ => by ring
 
-
 /-- Use a common grid at the terminal column and after every block. -/
 def grid (b : Bool) (x : ℚ) : ℚ :=
   if b then (⌈x * 2^176⌉ : ℤ) / (2^176 : ℚ)

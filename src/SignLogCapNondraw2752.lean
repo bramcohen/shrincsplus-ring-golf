@@ -1915,33 +1915,5 @@ theorem capReached_of_rootModel {D : Finset Query} {i : Fin 4} {p : Digest.Place
 
 end RootModel
 
-#print axioms disc_take_half
-#print axioms disc_length_eq_cntS
-#print axioms disc_mod_one_full
-#print axioms TreeModel.phys_spec
-#print axioms TreeModel.singleTip
-#print axioms TreeModel.doubleTip
-#print axioms TreeModel.unaryStep
-#print axioms TreeModel.joinNode
-#print axioms TreeModel.joinNode_mod_one_no_oldShort
-#print axioms TreeModel.joinNode_oldShort_owner
-#print axioms TreeModel.joinNode_extraShort_owner
-#print axioms TreeModel.unchanged_extraShort_empty
-#print axioms TreeModel.joinNode_fixed_short
-#print axioms RootModel.causal
-#print axioms RootModel.always_fresh
-#print axioms RootModel.raw_coupled_eq
-#print axioms RootModel.rootOf_nodup
-#print axioms RootModel.good_no_twins
-#print axioms RootModel.rootOf_order_eq_stopped
-#print axioms RootModel.ovf_transfer
-#print axioms RootModel.old_transfer
-#print axioms RootModel.extra_transfer
-#print axioms RootModel.capEvents_owner
-#print axioms RootModel.capEvents_ht0
-#print axioms RootModel.capEvents_ht12
-#print axioms RootModel.capLocal_of_rootModel
-#print axioms RootModel.capReached_of_rootModel
-
 end
 end Uniform2752.GiveUp.LogRows.Orders

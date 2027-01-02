@@ -95,8 +95,6 @@ theorem same (live : D.Live k r a) (hb : b≤1) (hit : At k t r (0,b) (a i))
     omega
   exact (live.land i _ start).1
 
-#print axioms clear
-#print axioms same
 end Traffic
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

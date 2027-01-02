@@ -61,6 +61,4 @@ theorem winning (done : Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Callback.Don
   · rw [Wins,pad,done.pad]
     exact rest
 
-#print axioms debit
-#print axioms winning
 end Alias29.U2752.LogCap.OwnerPass

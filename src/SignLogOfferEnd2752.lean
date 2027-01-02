@@ -1,6 +1,5 @@
 import SignLogOfferDecision2752
 
-
 /-! See docs/reduction/SignLogOfferBack2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.Offers
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
@@ -98,5 +97,4 @@ theorem act (body : Body l h) (env : Environment l s) (start : Stop p l s) :
   rw [offerCalls,if_pos ⟨pc,empty⟩]
   exact ⟨t,_,p0.trans (p1.trans p2),q0.trans (q1.trans q2),by omega,result⟩
 
-#print axioms debited
 end Alias29.U2752.SignerLog.Scan.Offers

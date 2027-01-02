@@ -83,8 +83,4 @@ theorem Walk.tip (cat : Catalog l I h M) (live : Live l I ⟨H,.tip,L⟩ s)
   rw [succ,clear]
   exact b.insert need d live.1.2.2 (.inr ⟨rfl,lo⟩) grow eq lt shown
 
-#print axioms Catalog.next
-#print axioms insert_grow
-#print axioms Board.insert
-#print axioms Walk.tip
 end Alias29.U2752.LogHeap.Logical.Upper

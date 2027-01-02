@@ -137,10 +137,4 @@ theorem Present.address (h : Present s base) (l : Fin 4) (i : Fin 9) {n : Nat}
     congr 1
     omega
 
-#print axioms size
-#print axioms read
-#print axioms halfword
-#print axioms initial
-#print axioms Present.keep
-#print axioms Present.address
 end Alias29.U2752.PairSelector.Half

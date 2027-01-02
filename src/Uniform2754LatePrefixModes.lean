@@ -45,5 +45,4 @@ theorem pair_fees (a c d e : Bool) :
     charge false a c d e = charge true a c d e * priorFee (delta a (!a) e c) := by
   simp [charge]
 
-#print axioms pair_average
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

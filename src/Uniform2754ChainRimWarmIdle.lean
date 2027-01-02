@@ -14,11 +14,8 @@ variable {H : Type} [Fintype H] [DecidableEq H] {D : Type} [Fintype D]
 
 open Wide.History2754.Witness.Repeated
 
-
 open Bands
 variable {g : H → Status} {u : ℕ}
-
-
 
 /-- The only equality that changes when installing the updated pairRate branch. -/
 def Current := ∀ (v : Status) (u : ℕ) (flag : Bool),

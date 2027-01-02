@@ -30,6 +30,4 @@ theorem out_before_lists {i j : Nat} (lt : i < j) (hi : j < 824) :
   have := lists_mono step hi
   omega
 
-#print axioms next_list_eq
-#print axioms out_before_lists
 end Alias29.U2752.Top.Mem

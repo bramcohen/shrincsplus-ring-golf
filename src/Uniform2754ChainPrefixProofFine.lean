@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Fine
 variable {u b : ℕ} {g : Fin n → Status}
 def quoteRate (a _t v : ℕ) : Half :=
@@ -70,9 +69,6 @@ theorem grouped (hu : Width u) (hb : b<11) (h : Unique b g)
   obtain ⟨aj,bj⟩ := special j hj f'
   exact h.2 i j (by omega) (ai.trans aj.symm) bi bj
 
-
-
-#print axioms grouped
 end Mixed.Fine
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

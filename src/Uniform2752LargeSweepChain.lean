@@ -66,6 +66,5 @@ theorem witnessed_labels {n : ℕ} (v : Fin n → Contact S L X) (s : S)
     ∑ a ∈ I, ∏ l, μ l (a l) ≤ assignments (List.ofFn v) s :=
   labels_cover v s I μ W hμ hit (fun f l => witnessed_mass (cost f l))
 
-#print axioms witnessed_labels
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

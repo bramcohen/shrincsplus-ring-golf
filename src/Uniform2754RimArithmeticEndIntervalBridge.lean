@@ -79,5 +79,4 @@ theorem deploy_scaled {n wL wE : ℕ} {need : Need} {L : Cap.Grid} {out : Values
     numerator c h = (1020 * 32400^2)^(78-n) * out c h := by
   rw [Cap.numerator_eq n c h hc hn,deployed d hn c h hc req]
 
-#print axioms deploy_scaled
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

@@ -30,7 +30,6 @@ theorem JAt.full_writes {hash : Hash} (code : CodeAt im b TopSeek.code) (h : JAt
     if_true] at run tpc
   exact ⟨t, fun _ p => p.read keep.mem, run, h.kept_move keep tpc (x4.trans h.ptr)⟩
 
-#print axioms JAt.full_writes
 end
 
 section
@@ -72,7 +71,6 @@ theorem JAt.fresh_writes {hash : Hash} (code : CodeAt im b TopSeek.code) (h : JA
     have o2 : f < otherChild f (st f) := by unfold otherChild; omega
     rw [x16, start_nat h.heap h.mem h.shape h.top keepA.mem regs.partner o2 o3]; ring
 
-#print axioms JAt.fresh_writes
 end
 
 section
@@ -107,7 +105,6 @@ theorem JAt.advance_writes {hash : Hash} (code : CodeAt im b TopSeek.code) (h : 
     · exact curOk_other (f := f) (h.curOk j a b') (by omega) (fun _ _ => le_rfl) (fun _ _ => rfl)
         (Function.update_of_ne e _ _) (Function.update_of_ne e _ _)
 
-#print axioms JAt.advance_writes
 end
 
 section
@@ -219,7 +216,6 @@ theorem JAt.range_writes (code : CodeAt im b TopSeek.code)
                            · rw [Function.update_of_ne ek])
             (fun k hk => Function.update_of_ne (by omega) _ _) rfl (Function.update_of_ne e _ _)
 
-#print axioms JAt.range_writes
 end
 
 section
@@ -253,7 +249,6 @@ theorem LazyWrites.cons {hash : Hash} {c st c₁ st₁ : Nat → Nat} {cur cur�
   · exact .inl e
   · exact .inr ⟨e1, by rw [← k1.1, ← k2.1]; exact e2⟩
 
-#print axioms LazyWrites.cons
 end
 
 section
@@ -267,7 +262,6 @@ theorem LazyWrites.stop {hash : Hash} {c st : Nat → Nat} {cur : Nat → Word} 
   ⟨t, c, st, cur, 0, n, ext, LiveSegment.steps run (.next rfl), by omega, by omega, ht,
     fun _ _ => ⟨rfl, rfl, rfl⟩, fin⟩
 
-#print axioms LazyWrites.stop
 end
 
 section
@@ -364,7 +358,6 @@ theorem JAt.lazy_writes (code : CodeAt im b TopSeek.code)
         (by omega) (upd_same _ _ _ (c f + 1) y (.inl rfl) (.inr rfl) rfl)
         (ih _ (by omega) _ _ _ _ rfl hv)
 
-#print axioms JAt.lazy_writes
 end
 
 section
@@ -403,7 +396,6 @@ theorem JAt.combine_writes (code : HT3.Matched.Blocks im rb)
   unfold combinePrice
   omega
 
-#print axioms JAt.combine_writes
 end
 
 section
@@ -426,7 +418,6 @@ theorem JAt.frame_writes (code : CodeAt im b TopSeek.code)
   refine ⟨t, c', st', cur', t, B₁ + B₂, O₁ + O₂, ex1.trans ex2, seg₁.bind (fun v e => e ▸ seg₂), by omega,
     by omega, ht, same⟩
 
-#print axioms JAt.frame_writes
 end
 
 section
@@ -479,7 +470,6 @@ theorem JAt.down_writes (code : CodeAt im b TopSeek.code)
     · rw [sb, ← bc]; omega
     · rw [sp, ← pc]; omega
 
-#print axioms JAt.down_writes
 end
 
 section
@@ -514,7 +504,6 @@ theorem Snap.toFive_writes (seek : CodeAt im b TopSeek.code)
   exact (seg.bind (b' := 0) (o' := 0) (fun v e => .next (e ▸ ⟨⟨c'', st'', cur'', q'', jt, fin⟩, ext _ pw⟩))).weaken
     (by omega) (by omega)
 
-#print axioms Snap.toFive_writes
 end
 
 end Alias29.U2752.SignerLog.HT3Walk

@@ -70,5 +70,4 @@ theorem audit41 : Audited 40 chart41 := by
     rw [Census.Packed.price, lateEq _ _ _ _ (by decide), latePrice]
     exact chart41_eq j a r hl hu (by omega)
 
-#print axioms audit41
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending.Invoice

@@ -88,6 +88,4 @@ theorem prepare (hc : CodeAt im s.pc setup) (h : Loaded s)
   rw [(shape l).2.1]
   rfl
 
-#print axioms address
-#print axioms prepare
 end Alias29.U2752.RankFront

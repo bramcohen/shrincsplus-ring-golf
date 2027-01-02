@@ -68,7 +68,6 @@ theorem aggregateRank (u k total young b D : ℕ) (L : Masks.Mask → Target →
   rw [read_eq _ _ _ (len x) (safe x),Nat.cast_sum,sum_div,mul_sum]
   exact sum_congr rfl fun a _ => by rw [eq,scaled_eq,len]
 
-#print axioms aggregateRank
 end RankPacking
 end Duty
 end

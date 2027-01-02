@@ -14,25 +14,19 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
-
 
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
 
-
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
-
 
 theorem readLinear (q d t : ℕ) (S : Machine.State) (h : S.valid q) :
     LinearAt q (S.read q d t) := by
@@ -106,7 +100,6 @@ theorem initialPrice (hu : Width u) (h : Accounts u q A D)
   · exact le_rfl
   exact wildBound hu h gp upper 7 _ (rootValid (mem_range.mp hj))
 
-#print axioms initialPrice
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

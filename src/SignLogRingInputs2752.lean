@@ -31,7 +31,4 @@ theorem SameInputs.position_eq (eq : SameInputs s t) (i : ℕ) :
   | zero => exact eq.row
   | succ i ih => rw [position,position,ih,eq.bits_eq]
 
-#print axioms SameInputs.header_eq
-#print axioms SameInputs.bits_eq
-#print axioms SameInputs.position_eq
 end Alias29.U2752.Signer.Scan.Stores.RingMeta

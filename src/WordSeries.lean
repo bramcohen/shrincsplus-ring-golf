@@ -83,7 +83,5 @@ theorem chargeSeries (n t j : ℕ) (a : State) (hj : j≤242) (ht : n+t=14)
       rfl)]
     rfl
 
-#print axioms physicalSeries
-#print axioms chargeSeries
 end
 end Short2755.Primary.Trio.Track.Block

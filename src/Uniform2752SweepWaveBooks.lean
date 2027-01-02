@@ -103,5 +103,4 @@ theorem book_valid_q (q : ℕ) (hlo : 46 ≤ q) (hhi : q < 74) :
   · exact ⟨rfl, valid72, witnessed (hall (bookOf 72) (by decide))⟩
   · exact ⟨rfl, valid73, witnessed (hall (bookOf 73) (by decide))⟩
 
-#print axioms book_valid_q
 end Short2755.Primary.RootGame.Alias29.Contacts.SweepWaveBooks

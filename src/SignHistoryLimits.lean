@@ -83,7 +83,6 @@ theorem initial (input : ShrincsGolf.Input legacy2752.sizes .sign) :
   · exact (loaded input 6 (by decide)).trans (by decide)
   · exact (loaded input 7 (by decide)).trans (by decide)
 
-#print axioms initial
 end Alias29.U2752.Signer.Scan.Coordinates
 
 namespace Alias29.U2752.Signer.Scan
@@ -122,6 +121,4 @@ theorem Bitmap.Written.recorded_next {fs : Loop.History Place}
   unfold Bitmap.Region
   omega
 
-#print axioms recorded_initial
-#print axioms Bitmap.Written.recorded_next
 end Alias29.U2752.Signer.Scan

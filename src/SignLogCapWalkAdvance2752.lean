@@ -58,5 +58,4 @@ theorem advancePrice (pc : s.pc = 0x6e00) (v : Valid g) (b : Bounds g s) (hi : i
   intro z hz
   exact (congrFun m z).trans (f z hz)
 
-#print axioms advancePrice
 end Alias29.U2752.Signer.Scan.Stores.Menu.Physical

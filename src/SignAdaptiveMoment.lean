@@ -121,9 +121,6 @@ theorem keygenMoment_adaptive (s : Submission) (sk : SecretKey) :
     (fun a => blockRate BUDGET_KEYGEN ^ a.compressions)
     (fun _ => pow_nonneg (zero_le_one.trans (blockRate_one _)) _)
 
-#print axioms signPrice_eq
-#print axioms signMoment_adaptive
-#print axioms keygenMoment_adaptive
 end ShrincsGolf.Submission
 
 namespace Alias29.U2752
@@ -139,5 +136,4 @@ theorem images2752_compressionBudgets_iff :
   rw [Submission.compressionBudgets_iff]
   simp only [Submission.keygenMoment_adaptive, Submission.signMoment_adaptive, price_le_iff]
 
-#print axioms images2752_compressionBudgets_iff
 end Alias29.U2752

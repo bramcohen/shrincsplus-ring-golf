@@ -33,8 +33,6 @@ theorem expectedValue_oracle_le {α β : Type} (p : OracleComp HashSpec α)
     expectedValue_map, expectedValue_map]
   exact expectedValue_mono _ fun t => bound (extend D ∅ t)
 
-#print axioms blockPrice_mono
-#print axioms expectedValue_oracle_le
 end Alias29.Contest
 
 namespace ShrincsGolf.Submission
@@ -111,8 +109,4 @@ theorem honest_keygen_eq_calls_add (s : Submission) (h : Hash)
   rw [s.honest_keygen_charge, s.run_compressions h .keygen sk, Riscv.execute_compressions,
     sim.compBlocks_eq, compBlocks_eq_calls_add]
 
-#print axioms keygenMoment_eq_direct
-#print axioms signMoment_le_direct
-#print axioms signMoment_eq_direct
-#print axioms honest_keygen_eq_calls_add
 end ShrincsGolf.Submission

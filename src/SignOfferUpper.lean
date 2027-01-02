@@ -12,7 +12,6 @@ set_option maxHeartbeats 2500000
 
 open OfferZero (program region at_region Saved input pair)
 
-
 open Uniform2752.CountScreen
 open Uniform2753.CountScreen.Rates (hits)
 variable {l : Level} {s t : MachineState}
@@ -156,6 +155,4 @@ theorem run (p : s.pc = l.entry) (src : s.getReg .x12 = 0x4040)
     exact ⟨_,_,_,(e.trans f).trans j,by omega,by omega,⟨z.link,z.frame,z.mem⟩,
       Or.inl ⟨fun hm => bad hm.1,by omega,Or.inl (by omega),ww,zero,z.caller⟩⟩
 
-#print axioms match_iff
-#print axioms run
 end Alias29.U2752.Signer.OfferUpper

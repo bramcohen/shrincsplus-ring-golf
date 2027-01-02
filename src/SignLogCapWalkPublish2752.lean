@@ -41,5 +41,4 @@ theorem publish (q : Hash) (height : h.seek = l.seek) (pc : s.pc = l.seek+528)
     exact .inl ⟨t,(Leg.steps q (run.trans next)).weaken le_rfl (by omega),ins,ok,sz⟩
   · exact .inr ⟨t,(Leg.steps q run).weaken le_rfl bound,miss,mem,out.regs,bad⟩
 
-#print axioms publish
 end Alias29.U2752.LogCap.OwnerWalk

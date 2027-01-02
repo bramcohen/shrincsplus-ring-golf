@@ -36,7 +36,6 @@ theorem branchFactor (b : Fin 11) (c u : ℕ) (f : Bits 4) (g : Fin n → Status
   unfold single
   rw [Fintype.prod_sum,mul_sum]
   exact sum_congr rfl fun x _ => by rw [prod_mul_distrib,←mul_assoc];rfl
-#print axioms branchFactor
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

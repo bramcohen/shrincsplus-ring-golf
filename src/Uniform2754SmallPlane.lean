@@ -30,5 +30,4 @@ theorem recover {s L k m : ℕ} {p : Plane} {f : ℕ → ℕ}
   have h := check m (by omega)
   exact Profile.unique hf h.1 (eq.trans h.2) i hi
 
-#print axioms recover
 end Uniform2754.Small.Packed.Dense

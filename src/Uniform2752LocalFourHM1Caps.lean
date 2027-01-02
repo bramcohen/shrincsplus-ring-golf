@@ -42,8 +42,5 @@ theorem hM1_of_caps {F I L : ℚ} (S : Ledger2752.Sheet) (hS : S.scale = 5713/40
 /-- The batched late target is within the late cap. -/
 theorem batched_late_le_cap : (1199570944 : ℚ) / 2^20 ≤ 1144 := by norm_num
 
-#print axioms m1_le_10375_caps
-#print axioms hM1_of_caps
-#print axioms batched_late_le_cap
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical

@@ -189,6 +189,4 @@ theorem tip_position (hp : s.pc = pc l (atTip l)) (hj : j < 1984) (a : s.getReg 
       cases l <;> rfl
     · cases l <;> exact SymState.regsPreserved (st := _) (by rfl) s _
 
-#print axioms put_steps
-#print axioms tip_position
 end Alias29.U2752.LowerFrames

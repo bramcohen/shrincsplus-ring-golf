@@ -83,9 +83,5 @@ theorem failures_of_family {sub : Submission}
   FailureEvidence.direct (1 / 2^395) (tail_all F)
     ((add_le_add hK le_rfl).trans_eq ShrincsGolf.Submission.frames_only_budget)
 
-#print axioms joint_eq_withKeyEvent
-#print axioms tail_fixed
-#print axioms tail_all
-#print axioms failures_of_family
 end
 end Uniform2752.GiveUp.JointSeamAvg

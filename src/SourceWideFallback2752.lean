@@ -47,7 +47,4 @@ theorem wideVec_eq (F : Output → ℕ) (u b q : ℕ) (a : Row) (V : Vec) :
     rfl
   next => rfl
 
-#print axioms basis_sum
-#print axioms basis_word
-#print axioms wideVec_eq
 end RetainPacked2752.WideRow

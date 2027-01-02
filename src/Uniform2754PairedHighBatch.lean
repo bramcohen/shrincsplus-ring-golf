@@ -16,7 +16,6 @@ def sharedCharge (A : Cells) (u b : Nat) (B : Rates) (w : Bool) (f k d : Nat) :=
     roundUp (field s p (m-1)) (unit b (k+d))
   else slabPay A u b k d w i g 0
 
-
 def sharedBroad (u b q : Nat) (B : Rates) (f k : Nat) :=
   let n := q-k
   let R := 1+broadMass n 1 1
@@ -37,5 +36,4 @@ theorem at3f2 : runHit segmentG z10 3 3 2 = true := by decide +kernel
 theorem at6f0 : runHit segmentG z10 6 3 0 = true := by decide +kernel
 theorem at6f1 : runHit segmentG z10 6 3 1 = true := by decide +kernel
 theorem at6f2 : runHit segmentG z10 6 3 2 = true := by decide +kernel
-#print axioms at3f0
 end Alias29.PairLite.Tape.P2Kernel

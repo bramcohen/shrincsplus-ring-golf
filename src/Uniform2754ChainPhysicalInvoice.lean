@@ -59,6 +59,5 @@ theorem pooled {X : Quote} (pay : Valid X) {C L R H : ℚ}
     H + (∑ i : Fin 26, retainedAt i) + (∑ j ∈ outsideFour, outsideDelta j) ≤ 40002297285/10^7 := by
   linarith only [invoice pay budget late,retain,room]
 
-#print axioms pooled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical

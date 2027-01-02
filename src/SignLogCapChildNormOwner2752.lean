@@ -57,6 +57,4 @@ theorem normalizedOwner (g : Hash) (tab : Signer.HalfDecode.Table boot)
   intro tips old model good ok choices ring
   exact normalizedPrepared tab pick init seek inst model good ok choices ring pre cost
 
-#print axioms normalizedPrepared
-#print axioms normalizedOwner
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed

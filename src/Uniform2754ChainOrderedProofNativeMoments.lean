@@ -15,10 +15,7 @@ open Reentry.Uniform2754.HighSource.Return.OrbitBill
 open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 
-
 open Reentry.Uniform2754.HighSource
-
-
 
 open Reentry.Partial Reentry.Uniform2754.HighSource
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
@@ -97,8 +94,6 @@ theorem lateEq (p : Fin 44) (d a r : ℕ) (hi : 36≤p.val) :
     simp only [coefficient,if_neg (show ¬p.val<36 by omega),h,if_true,if_false,
       latePrice,first,second,due,Fourth.ending,Close.ending,Fourth.carried,sum_mul,←sum_add_distrib] <;>
     (apply sum_congr rfl;intro g _;ring)
-#print axioms earlyEq
-#print axioms lateEq
 end Moments
 end Census
 end
@@ -116,10 +111,7 @@ open Reentry.Uniform2754.HighSource.Return.OrbitBill
 open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 
-
 open Reentry.Uniform2754.HighSource
-
-
 
 open Reentry.Partial Reentry.Uniform2754.HighSource
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
@@ -127,7 +119,6 @@ open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 open Cover
 namespace Moments
-
 
 open Polynomial
 
@@ -185,7 +176,6 @@ theorem vectorEq (p : Fin 44) (d q : ℕ) : vector p d q=early p d q := by
   rw [←evalCodes p d (evaluate p d 1+1),Packed.recover _ _ _ (by rw [evalCodes];omega)]
   rw [extract]
   field_simp
-#print axioms vectorEq
 
 open _root_.Alias29.FastEnd (book8 bookOk result8 resultEq8 previous previousEq)
 open _root_.Alias29
@@ -219,7 +209,6 @@ theorem fastEq : fast=coefficient := by
     simp only [fast,if_pos h,fastBase,vectorEq,final8Eq,earlyPrice,base]
   rw [lateEq _ _ _ _ (by omega)]
   simp only [fast,if_neg h,final4Eq,latePrice,due]
-#print axioms fastEq
 
 end Moments
 end Census

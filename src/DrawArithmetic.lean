@@ -122,7 +122,4 @@ theorem run (l : Fin 4) (a : BitVec 256)
   · rw [g₄ .x29 (by decide) (by decide) (by decide)]
     exact hq
 
-#print axioms charges
-#print axioms edges
-#print axioms run
 end Alias29.U2752.DrawArithmetic

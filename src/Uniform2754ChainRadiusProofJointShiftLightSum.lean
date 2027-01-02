@@ -15,19 +15,12 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
 
-
 set_option maxHeartbeats 4500000
-
-
 
 def multiply (x : ℕ) (y : Unit → ℕ) := if x=0 then 0 else x * y ()
 
@@ -83,7 +76,6 @@ theorem sharedMenuEq (C R : ℕ) (i : Fin 3) (n : ℕ) (d : Fin 4) (inc fst : Bo
   rw [←(mem_filter.mp hm).2,sameFees R n d m]
   rfl
 
-#print axioms sharedMenuEq
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

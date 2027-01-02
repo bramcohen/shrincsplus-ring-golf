@@ -97,6 +97,5 @@ theorem linEntry (u b : ℕ) (c : Kind) (S : Finset ℕ) (y : Kind)
         scalar false false 0 S c y (move k))) by funext;ring]
   exact linMul d _ (linAt d (slotSmall k))
 
-#print axioms linEntry
 end
 end Uniform2754.ChainActive

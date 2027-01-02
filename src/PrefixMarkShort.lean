@@ -39,6 +39,5 @@ theorem markShort (lo : 380688 ≤ q) (hi : q ≤ 2^48)
       380688*firstFee := by decide +kernel
   linarith only [avg,eight a hi,lim,mul_le_mul_of_nonneg_right t delta]
 
-#print axioms markShort
 end
 end Short2755.Primary.RootGame.PrefixMean

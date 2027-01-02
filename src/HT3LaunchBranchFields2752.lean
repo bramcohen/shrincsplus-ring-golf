@@ -70,6 +70,4 @@ theorem Loaded.branch_fields (a : Loaded m h seed ra sp s) : BranchFields s := b
   · exact (rd 257 24 (by decide) (by decide)).trans (congrArg (BitVec.zeroExtend 64) q.step)
   · exact (rd 257 28 (by decide) (by decide)).trans (congrArg (BitVec.zeroExtend 64) q.cur)
 
-#print axioms BranchFields.move
-#print axioms Loaded.branch_fields
 end Alias29.U2752.HT3.Launch

@@ -113,13 +113,6 @@ def facts (x : D → Ans) {w : ℕ} (hw : w = 16 ∨ w = 32 ∨ w = 64) (load : 
   rw [A.draw_response hdr x v] at run
   exact run
 
-#print axioms read_fixed
-#print axioms isolated
-#print axioms read_installed
-#print axioms cells
-#print axioms atom_read
-#print axioms draw_response
-#print axioms facts
 end Basis
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel
 end

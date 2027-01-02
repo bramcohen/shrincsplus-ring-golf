@@ -12,7 +12,6 @@ set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2400000
 
-
 abbrev Pair (l : Layer) (i k : Nat) (s t : MachineState) :=
   Loaded l s t (firstIndex l i k)
 
@@ -46,5 +45,4 @@ theorem run {l : Layer} {s : MachineState} (i k : Nat) (hi : i < 9) (hk : k < ro
   · rw [pair.right0,mu]
   · rw [pair.right1,mu]
 
-#print axioms run
 end Alias29.U2752.LowerFold

@@ -158,5 +158,4 @@ theorem convert_run (k : Nat) (size : i+k ≤ 25) (pos : 0 < n) (bound : n ≤ 1
       (∀ a, OutsideCoeffs a → t.getMem a = s.getMem a) ∧ t.mem = convert n k i s.mem :=
   Site.convert_run (site := .top sign) k size pos bound pc ptr left endptr h
 
-#print axioms convert_run
 end Alias29.U2752.LeafPoly

@@ -33,5 +33,4 @@ theorem terminalOrdered : terminal.map Prod.fst = Continuation.counts.map Prod.f
 theorem bounded (w : Row) (hw : w ∈ tightTable) : endCost w ≤ factor * Pooled.selectM w := by
   simp [tightTable] at hw
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
-#print axioms bounded
 end Short2755.Primary.RepairHist

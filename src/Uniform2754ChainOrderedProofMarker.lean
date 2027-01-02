@@ -71,6 +71,5 @@ theorem markerMass {m : Fin 9} (a : g ∈ filtered k n j m) (lo : 32 ≤ j) (r :
     have := inTime a _ (List.get_mem g i)
     exact markerFee (j:=j) k r (g.get i) (by omega) (by omega)
   simp
-#print axioms markerMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

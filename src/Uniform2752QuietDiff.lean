@@ -70,7 +70,4 @@ theorem emit_silent_diff (x y : Site) (b c : Bool) :
   rw [emit_silent_iff]
   simp only [ne_eq, step_eq_iff, sdiff_eq_zero]
 
-#print axioms sdiff_eq_zero
-#print axioms step_eq_iff
-#print axioms emit_silent_diff
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -65,5 +65,4 @@ theorem activate_sum (i next w : ℕ) (a : Bool) :
       · simp
     · simp
 
-#print axioms activate_sum
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

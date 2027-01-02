@@ -34,5 +34,4 @@ theorem Buckets.accepted (b : Buckets s t (cells (headPtr s j)) items ends)
   rw [a.address] at right ⊢
   exact pending_link entry (fresh k) right
 
-#print axioms Buckets.accepted
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

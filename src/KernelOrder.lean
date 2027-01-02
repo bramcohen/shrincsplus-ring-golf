@@ -29,6 +29,5 @@ theorem totalOrder (q : ℕ) (seven : Bool) (w v : Kernel) (f g : ℕ → Curve)
   exact sum_le_sum fun k _ => mul_le_mul_of_nonneg_left
     (step 14 0 (initialState k) 0 rfl).2 (by unfold startCount binMass; positivity)
 
-#print axioms totalOrder
 end
 end Short2755.Primary.Trio.Track.Block

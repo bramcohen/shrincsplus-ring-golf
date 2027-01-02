@@ -54,6 +54,5 @@ theorem legalPair (hi : layer i = 0) {seven : Bool} (ht : ordinaryTarget x seven
     rw [c t]
     simp only [Step.after,pairedLane,if_neg e]
 
-#print axioms legalPair
 end
 end Short2755.Primary.Trio.Track.Sibling

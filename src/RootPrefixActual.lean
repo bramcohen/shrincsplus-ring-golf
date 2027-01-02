@@ -86,6 +86,5 @@ theorem omittedTerminal (hw : w ∈ tightTable) (low : 380688 ≤ q)
     (test : HighTail.Bands.checks v) (num : both w id ≤ RootInactive.room w) :
     (μ).ev (terminalCost (c).n w (PrefixMean.share c B)) ≤ q*PrefixMean.fee w := by
   exact omittedFrom ν a F o w q oth adv hw low l h (PrefixMean.complete ν a w hw num hv test lim)
-#print axioms omittedTerminal
 end
 end Short2755.Primary.RootGame.CellChoice.Build

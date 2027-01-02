@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 namespace Visits
 open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket
@@ -68,8 +67,6 @@ theorem complete (h : K⊆A) (live : ∀ i∈A,r i∈lane (decide (i∉K)))
 
 theorem out (t : r∈incomingRuns A K) (a : i∉A) : r i=.dark :=
   not_not.mp (mt (traced (mem_filter.mp t).1).2.mp a)
-#print axioms complete
-#print axioms laneSum
 end Visits
 end Coins
 end

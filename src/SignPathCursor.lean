@@ -137,6 +137,4 @@ theorem final_cursor (out : OwnerPath.Output (owner k) r (ownerStart k) ps s t) 
   rw [out.cursor,out.path,total]
   exact ⟨rfl,rfl⟩
 
-#print axioms owner_words
-#print axioms final_cursor
 end Alias29.U2752.Signer.Scan.PathWire

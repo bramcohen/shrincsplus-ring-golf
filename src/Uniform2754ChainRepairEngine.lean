@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 variable {q z : ℕ} {E : ℕ → ℕ → ℚ} {t : Tape} {v : DrawRanks n}
     {U : Finset (Fin n)} {c : Roles n}
@@ -65,7 +64,6 @@ theorem scalarCeiling {C : ℕ → ℚ} (l : B=28 ∨ B=32) (m : correct n E)
   refine sum_le_sum fun c j => mul_le_mul_of_nonneg_right ?_ (c.nonneg _ _ _)
   rw [avgSwap,←avgConst (A:=Tape) (avg (rowCharge q z B E c))]
   exact avgMono fun _ => rowsBound (by omega) m (h c j)
-#print axioms scalarCeiling
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

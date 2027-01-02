@@ -76,8 +76,4 @@ theorem counts : initRun.res.steps = 4 ∧ initRun.res.cycles = 4 ∧
     outRun.res.steps = 3 ∧ outRun.res.cycles = 3 ∧ code.length = 20 :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-#print axioms clipped
-#print axioms update
-#print axioms result_eq
-#print axioms counts
 end Alias29.U2752.VerifyCoverage

@@ -18,7 +18,5 @@ theorem threeThreshold (s : Policy.SizeBundle 19) (v : Policy.rowOK 18)
   have e := threePooled s v h low high
   linarith only [e,pool]
 
-#print axioms threePooled
-#print axioms threeThreshold
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ledger2754.ClosedHigh

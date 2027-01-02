@@ -40,7 +40,6 @@ theorem carryTo (hb : b≤11) (o : PackageOffer k z b F Y) (d : Bool)
     exact carryStep hu hw hc m (needMask i m) defer safeDefer (priceToPos _ b o.low n _)
       (unfoldPos _ b _ o.high n _ _) v S A M g old
 
-
 theorem packedSum (hb : b≤11) (o : PackageOffer k z b F Y) (d : Bool) :
     (∑ a : H → Core k, priceTo (routeOf k z) b F b false (routeOf k ∘ a)) ≤
       (2:ℚ)^(44*Fintype.card H) *
@@ -60,7 +59,6 @@ theorem packedSum (hb : b≤11) (o : PackageOffer k z b F Y) (d : Bool) :
   have e := t _ _ _ _ (root z K)
   rw [exactRoot,mul_assoc] at e
   exact e
-
 
 theorem packedCost (hb : b≤11) (o : PackageOffer k z b F Y) (d : Bool)
     (Z : Bill H) (h : ∀ i g, Restrict b g → Y i g ≤ Z i g) :
@@ -101,7 +99,6 @@ theorem assembleBoxes (k : Fin 3) (n b i : ℕ) (hi : i<44) (e : b=i/4)
   rw [avgConst,avgTimes,globalCoins] at y
   exact y.trans (mul_le_mul_of_nonneg_left (combineRoot t hb) (Load.capPos _))
 
-
 theorem assembleMean (k : Fin 3) (n b i : ℕ) (hi : i<44) (e : b=i/4)
     (P : Occurrence)
     {T : Core k → Tail (Fin n)} {F : Core k → Fee (Fin n)}
@@ -128,8 +125,5 @@ theorem assembleMean (k : Fin 3) (n b i : ℕ) (hi : i<44) (e : b=i/4)
   rw [avgConst,avgTimes,globalCoins] at y
   exact y.trans (mul_le_mul_of_nonneg_left (combineRoot t hb) (Load.capPos _))
 
-
-#print axioms assembleBoxes
-#print axioms assembleMean
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open BlockCut BlockCut.Correction
 open _root_.Uniform2754.Transition (charge uncovered started visitsBound)
@@ -44,7 +43,6 @@ theorem maskPrice (s : ℕ) (v : DrawRanks n) (A : Finset (Fin n)) (r : Fin n �
       (started (fun i : ↥A => r i.val)) f := by
   rw [maskExact]
   exact visitsBound _ _ _ (fun _ => by rw [quadSum g,quadSum g]) _
-#print axioms maskPrice
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

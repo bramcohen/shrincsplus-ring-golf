@@ -139,9 +139,5 @@ theorem last_marker {H : Type} (p : Tapes H) (w : Path) (y : Site)
     exact ⟨h,other_parent (fun e => miss ⟨h,e⟩) eq⟩
   · exact ⟨h,other_parent (fun e => miss ⟨h,e⟩) e⟩
 
-#print axioms guard_tip_miss
-#print axioms guard_terminal_zero
-#print axioms region_offset
-#print axioms last_marker
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

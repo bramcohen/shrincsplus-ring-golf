@@ -456,5 +456,4 @@ theorem installedQueries (a : Uniform2752.Reuse.Mask.Addr) (pc : s.pc = base l) 
   exact ⟨rfl,ok⟩
 end
 
-#print axioms installedQueries
 end Alias29.U2752.LowerLeaf

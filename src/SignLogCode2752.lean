@@ -100,10 +100,4 @@ def changed : List Nat := [118, 239, 277, 993, 2519, 2520, 2548, 2554, 2641, 268
 
 theorem prefix_length : Signer.image.code.length = 7964 := Signer.code_length
 
-#print axioms code_length
-#print axioms bytes
-#print axioms size_lt_limit
-#print axioms base_eq
-#print axioms valid
-
 end Alias29.U2752.SignerLog

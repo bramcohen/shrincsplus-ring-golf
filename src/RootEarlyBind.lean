@@ -65,7 +65,6 @@ theorem bind {q : ℕ} {a : Trial I q} {p z : ℚ} {w : Row}
   · rw [h.light]
     exact h.clipped.bound hw
   · exact reduced a hw h.law h.nn hz num b h.comparison (h.raw.bound hw) h.remainder
-#print axioms bind
 
 theorem finishFromInputs (q : ℕ) (lo : 761376 ≤ q) (hi : q ≤ 2^127) (p : ℚ)
     (plan : Row → Ledger.Combined.Plan) (z : Row → ℚ)
@@ -80,6 +79,5 @@ theorem finishFromInputs (q : ℕ) (lo : 761376 ≤ q) (hi : q ≤ 2^127) (p : �
   intro w hw l h
   obtain ⟨A,B,C,fa,fb,fc,db,L,a,x,other,b,t⟩ := game w hw l h
   exact ⟨A,B,fa,fb,db,a,x,other,bind hw (pos w hw) (num w hw) t⟩
-#print axioms finishFromInputs
 end
 end Short2755.Primary.RootGame

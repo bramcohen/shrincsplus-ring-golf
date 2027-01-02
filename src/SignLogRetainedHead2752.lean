@@ -175,11 +175,5 @@ theorem KeptHead.win {r : Retained x d w z s i} (kept : KeptHead r)
       (labels r.pr l) :=
   ⟨decode,covered,carry,kept.quotient l,kept.bound l,cols.tip⟩
 
-#print axioms handBuffer
-#print axioms Front.headPrior
-#print axioms Retained.nonceInput
-#print axioms Retained.labelInput
-#print axioms Front.keptHead
-#print axioms KeptHead.win
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

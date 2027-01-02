@@ -66,6 +66,4 @@ theorem Stored.selected (h : Stored s k P) (header : Header s)
     OwnerFinish.ready done (OwnerFinish.selected done hit good).2
       (tip.opening header linked pair).1⟩
 
-#print axioms Stored.pointers
-#print axioms Stored.selected
 end Alias29.U2752.LogCap.OwnerWalk

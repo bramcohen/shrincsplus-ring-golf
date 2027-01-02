@@ -50,5 +50,4 @@ theorem serving_ok (get : ℕ → Option V) (P : Provides next get)
                 Bool.false_eq_true] at q
               cases q
               exact ⟨z,by simp [serving,l,a,g],i⟩
-#print axioms serving_ok
 end Uniform2754.Calls.Stream

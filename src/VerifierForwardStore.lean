@@ -195,6 +195,4 @@ theorem putRow (hi : i < 46) (r : Cursor s i) (hp : s.pc = pc 32) :
     · next he => rw [he,mid,if_pos rfl,left,if_pos rfl]; rfl
     · next he => rw [mid,if_neg he,left,if_neg he]
 
-#print axioms positions
-#print axioms putRow
 end Alias29.U2752.Verifier.Forward

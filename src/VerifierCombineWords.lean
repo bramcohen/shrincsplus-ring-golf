@@ -64,8 +64,4 @@ theorem wide (a b high w : Word) (hw : 64 < w.toNat) (bound : w.toNat < 128) :
     Nat.div_eq_of_lt a.isLt, Nat.zero_add]
   ring
 
-#print axioms readback
-#print axioms nonce
-#print axioms top
-#print axioms wide
 end Alias29.U2752.Verifier.Combine

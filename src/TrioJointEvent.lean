@@ -90,8 +90,5 @@ theorem eventContact {i : Fin 31} {a b : ℕ} {W : Type} [Fintype W]
   unfold f
   rw [Rank.product (fun j v => ind (ev x w j) v)]
   exact prod_le_prod (fun _ _ => umean_nonneg (indNN _)) (fun _ _ => single _)
-#print axioms finalBit
-#print axioms unmarked
-#print axioms eventContact
 end
 end Short2755.Primary.Trio.Joint

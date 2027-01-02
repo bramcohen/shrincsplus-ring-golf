@@ -106,7 +106,4 @@ theorem Cursor.step (p : Cursor s k sig a.val m) :
   · rw [← out, result.modulus, modulus]
   · rw [result.regs _ (by decide), d.zero, high_step]
 
-#print axioms Cursor.divide
-#print axioms Cursor.ready
-#print axioms Cursor.step
 end Alias29.U2752.Verifier.PathLoop

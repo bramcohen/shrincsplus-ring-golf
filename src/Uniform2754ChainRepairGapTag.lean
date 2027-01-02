@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
 variable {xs : Demand n}
 def tag (xs : Demand n) (a : Fin n) : Tile ⊕ Fin n :=
@@ -47,7 +46,6 @@ theorem keyLinks (d : (xs.map forget).Nodup) :
   unfold rekey links
   rw [←List.map_reverse,List.dedup_map_of_injective h,←List.map_reverse,List.map_map]
   exact List.map_congr_left (fun a _ => index h _ a)
-#print axioms keyLinks
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

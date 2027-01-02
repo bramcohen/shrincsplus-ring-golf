@@ -154,11 +154,4 @@ theorem encode_spec (w : Digits n) (s : ℕ) (v : Digits n) (hv : v ∈ words w 
   rw [(decode_spec w s r lt).2]
   exact ⟨lt, rfl⟩
 
-#print axioms seek_spec
-#print axioms half_spec
-#print axioms split_spec
-#print axioms decoderAt_spec
-#print axioms decode_spec
-#print axioms decode_bij
-#print axioms encode_spec
 end Uniform2752.Rank

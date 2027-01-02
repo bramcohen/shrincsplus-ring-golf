@@ -20,7 +20,6 @@ theorem twinUpper (i : Fin 31) (hi : layer i=0) (small : load i ≤ 18) :
   intro p h
   have t := targets p (aliasSide p) h (fun u => of_decide_eq_true u)
   exact pays i p _ _ hi small (pulseReady _ _ _ t) t
-#print axioms twinUpper
 end
 end Short2755.Primary.Trio.Track.Sibling
 
@@ -48,6 +47,5 @@ theorem pulseInteractions :
   have hk : keep = lawTrim := rfl
   rw [hk] at bound
   exact add_le_add le_rfl (bound.trans (add_le_add le_rfl (Window.Latest.chargeThree.trans (add_le_add complementAll le_rfl))))
-#print axioms pulseInteractions
 end
 end Short2755.Primary.FullGuard

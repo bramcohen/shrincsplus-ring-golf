@@ -84,6 +84,5 @@ theorem rootSplit (nn : ∀ a, 0 ≤ W a) (P : DenseBudget k t r W)
     rw [if_pos h.1]
   exact ite_nonneg (nn a) le_rfl
 
-#print axioms rootSplit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

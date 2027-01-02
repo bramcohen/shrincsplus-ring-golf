@@ -83,11 +83,4 @@ theorem verify {Salt Body : Type} (kg sg vf : Image) (w : Issued.Wire 2752 Salt 
   rintro x ⟨query, suffix⟩
   exact .next ⟨query, suffix.bind fun _ ready => ready.issued h⟩
 
-#print axioms Ready.of_initial
-#print axioms Done.execute
-#print axioms Done.segment
-#print axioms Done.path
-#print axioms Ready.issued
-#print axioms finish
-#print axioms verify
 end Alias29.U2752.KeyExit

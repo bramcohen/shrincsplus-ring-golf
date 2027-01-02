@@ -70,11 +70,5 @@ theorem retain_checked (direct : DirectChecks) (walk : WalkChecks) :
     (∑ i : Fin 26, retainedAt i) ≤ 1136 + 123/1000 :=
   retain_of_numerators (direct_checked direct) (walk_checked walk)
 
-#print axioms combine_three
-#print axioms directDen_pos
-#print axioms direct_eq
-#print axioms direct_checked
-#print axioms walk_checked
-#print axioms retain_checked
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

@@ -70,7 +70,6 @@ theorem poolRowsEq (k r : ℕ) (i : Bool) (P : Reserve) (cut : ℕ) :
     applyPacked A bits N k (e+l) i
       (fun o _ s => P o s (min (n-s) (r+(k+(e+l)-s)))) e)
 
-
 theorem oneCharge (hd : 0 < den u b) (ok : Agrees A N u b) (hn : n ≤ N)
     {D : Deck} (d : Agrees D n u b) (C : Switches) (S : Sheet) (i : Bool) (w : Window)
     (hw : w.k+w.x+w.y+w.z ≤ n) :
@@ -84,7 +83,6 @@ theorem oneCharge (hd : 0 < den u b) (ok : Agrees A N u b) (hn : n ≤ N)
     ←Kernel.fallbackEq hd d bits _ _ i false _ _ h,fallbackEq hd ok hn bits _ _ i false _ _ h,
     keepRowsEq,poolRowsEq]
 
-#print axioms oneCharge
 end Larger
 
 end

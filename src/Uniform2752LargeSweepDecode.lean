@@ -47,6 +47,5 @@ theorem tails_newest (U R : Finset X) (f : X → Option X) :
   obtain ⟨y,eq⟩ := (mem_filter.mp hx).2
   exact ((keep_iff _ _ _).mp eq).2
 
-#print axioms recover_matching
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

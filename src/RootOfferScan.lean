@@ -160,7 +160,5 @@ theorem scan_eq (F : Frozen) (g : State → Draw → ℚ) (n : ℕ) (s : State) 
   loop_eq (fun t => Scan.gate ((plan F).carry t)) acceptSplit (plan F).next
     (fun st l => g (commit st l)) (plan F).keep (pick F) (reduce F) n s ts
 
-#print axioms eval_attempt
-#print axioms scan_eq
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.RootInput.Offer

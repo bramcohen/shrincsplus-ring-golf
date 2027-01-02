@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
@@ -56,7 +55,6 @@ theorem bound {V : (Fin n → Status) → ℚ} {Y : Pay} (h : Tracks b.val g w)
   unfold Masks.ind
   split <;> norm_num
 
-#print axioms bound
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

@@ -88,7 +88,5 @@ theorem continueWith (S : Finset Lane) (t : ℕ) (a : State) (h : Cohesive q S t
     rw [here _ _ i.isLt] at e f
     exact e.trans f.symm
 
-#print axioms continueWith
-#print axioms capNN
 end
 end Short2755.Primary.Trio.Track.Block

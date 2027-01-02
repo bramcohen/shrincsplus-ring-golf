@@ -16,7 +16,6 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
-
 variable {l : Tree} {s t u v : MachineState} {k c : Nat}
 
 theorem continued (pc : s.pc = l.pc 22) (go : s.getReg .x10 ≠ 4) :
@@ -121,8 +120,4 @@ theorem select_run (pc : s.pc = l.pc 22) (yes : s.getReg .x10 = 1)
   rw [eq]
   exact combine (combine q r) (tail_run ok run le_rfl)
 
-#print axioms continued
-#print axioms short_return
-#print axioms resume_run
-#print axioms select_run
 end Alias29.U2752.LogCap.OwnerPass

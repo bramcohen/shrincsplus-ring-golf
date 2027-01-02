@@ -48,8 +48,5 @@ theorem short_meanLP {H : ℕ} (hE : MeanCapEnds H) (P : _root_.Alias29.U2754.Di
     Sm.avg ν u (2^40+tightG.cap) ≤ 1/2/Final2754P.scaled P :=
   scaled_avgLP hE P hK L ν u tightG (by simp [tightTable]) (by decide +kernel) (by decide +kernel)
 
-#print axioms scaled_avgLP
-#print axioms cleanLP
-#print axioms short_meanLP
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

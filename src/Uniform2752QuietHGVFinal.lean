@@ -51,8 +51,5 @@ theorem cstPhysV2_bank (k : Fin 3) (q : ℕ) (Oexact : ExactOffers) :
       CellCommon.guardDen q s)
     (fun s _ r _ => by positivity) (fun s _ r _ => le_rfl)
 
-#print axioms hGV2_final
-#print axioms cstPhysV2_of_bank
-#print axioms cstPhysV2_bank
 end
 end Uniform2754.ChainDetailed.Product

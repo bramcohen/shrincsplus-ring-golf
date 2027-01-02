@@ -107,7 +107,5 @@ theorem sevenFirstPhysical (p : Pattern) (hp : p.same=false) (y b : ℕ) (hy : y
       mem_filter.mpr ⟨mem_univ _,a,readTerminal _ _ _ h.2⟩
     rw [ind,if_pos e]
   · exact indNN _ _
-#print axioms sevenRate
-#print axioms sevenFirstPhysical
 end
 end Short2755.Primary.Trio.Joint

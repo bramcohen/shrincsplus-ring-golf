@@ -44,5 +44,4 @@ theorem testRow_sound {src : Slab} {A u b k d : Nat} {i : Bool}
     src_ok e he _ 0 (by decide),src_ok e he _ 1 (by decide),src_ok e he _ 2 (by decide)] at h
   exact h
 
-#print axioms testRow_sound
 end Uniform2754.LateProduct.Fast

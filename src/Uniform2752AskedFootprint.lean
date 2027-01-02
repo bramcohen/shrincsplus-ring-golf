@@ -23,5 +23,4 @@ theorem calls_subset_footprint {α : Type} (h : Hash) (p : OracleComp HashSpec �
     · exact Or.inl e
     · exact Or.inr ⟨h q, ih (h q) r rest⟩
 
-#print axioms calls_subset_footprint
 end Uniform2752.Asked

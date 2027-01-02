@@ -52,7 +52,6 @@ theorem rebidOpen (j B g : ℕ) (z : Core k) (s : Ranks (Fin n)) (A : Fin n → 
     exact hh
   · rw [← activeTerminal k B s h]
     exact hit.1.1.1.2
-#print axioms rebidOpen
 end OpenPacket
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -120,7 +119,6 @@ theorem conditionalLeaf {j g : ℕ} (hi : j < 34)
   by_cases h : H x
   · simpa only [E,h,true_and,show Masks.ind True = 1 by simp [Masks.ind],mul_one,probability] using price x h
   simp [E,h,Masks.ind,avgConst]
-#print axioms conditionalLeaf
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
@@ -208,7 +206,6 @@ theorem exposedAnchor (j B : ℕ) (z : Core k) (s : Vector11) :
       (Paths.splitRanks (Wide.replace x a b).2).1
     rw [Wide.ranks]
     exact congrArg Prod.fst (congrArg Prod.snd h0)
-#print axioms exposedAnchor
 end Close
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -255,7 +252,6 @@ theorem weighted [DecidableEq X] (z : X) (F : X → ℚ) :
       simp only [left,self] at u
       exact hx u
     simp only [ne,hx,if_false,avgConst,mul_zero]
-#print axioms weighted
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.PrefixFiber
 
@@ -318,7 +314,6 @@ theorem condition (j B : ℕ) (z : Core k) (s : Vector11)
     split_ifs <;> rfl
   rw [eq] at e
   exact (mul_le_mul_iff_right₀ pos).mp (e.symm.le.trans bound)
-#print axioms condition
 end Close
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -380,7 +375,6 @@ theorem conditionedOpen (j B g : ℕ) (hi : j < 34)
   funext x
   unfold H
   split_ifs <;> rfl
-#print axioms conditionedOpen
 end OpenPacket
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -438,7 +432,6 @@ theorem populationPoint {j g : ℕ} (v : LateCount.Full.Population k n j x)
   unfold coefficient
   exact mul_nonneg (mul_nonneg (mul_nonneg (tileNN _ _) (by positivity))
     (by positivity)) (by positivity)
-#print axioms populationPoint
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
@@ -506,7 +499,6 @@ theorem paidOpen (b : Fin 11) (c j g : ℕ) (eq : 4*b.val+c=j)
   intro x pre
   exact populationPoint (packet.population (by omega) pre) lo hi small ok W (V f) nn
     (pos f) (mom z A M f d i packet x pre)
-#print axioms paidOpen
 end OpenPacket
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -557,7 +549,6 @@ theorem paidPacket (b : Fin 11) (c j g : ℕ) (eq : 4*b.val+c=j)
   refine paidOpen b c j g eq lo hi small ok _ (quoteNN tag) ?_
   intro z A M f d i packet x pre r
   exact packetMoment packet (by omega) pre tag r
-#print axioms paidPacket
 end OpenPacket
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

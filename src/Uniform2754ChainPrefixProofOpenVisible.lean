@@ -12,13 +12,10 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
-
-
 
 variable {j : ℕ} {xs : Demand n} {H : Family n}
 theorem prefixVisible (v : LateCount.Full.Population k n j x) (a : Fin n) :
@@ -57,7 +54,6 @@ theorem priorRate (f : FrameOf) (g : ℤ) (l : j < 34) (early : ∀ z ∈ xs, z.
   exact one_div_le_one_div_of_le (by positivity)
     (pow_le_pow_right₀ (by norm_num : (1:ℚ) ≤ 2) (by omega))
 
-#print axioms priorRate
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

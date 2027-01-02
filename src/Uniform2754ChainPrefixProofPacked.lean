@@ -9,10 +9,7 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
-
 namespace Mixed
-
 
 namespace Packed
 open _root_.Alias29.Radix
@@ -65,7 +62,6 @@ theorem dotEq (D : ℕ) (h : 0<D) (ρ : Fin n → Bool → ℕ) (F : ℕ → ℕ
   unfold G
   ring
 
-#print axioms dotEq
 end Packed
 end Mixed
 end

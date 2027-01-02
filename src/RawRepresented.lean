@@ -27,6 +27,5 @@ theorem represented_of_raw {K I : Type} [Fintype K] [Fintype I] (ν : Law K) (F 
     ordinary ν F hp,a,fun i => readout F w (π i),other,b,?_,r,c,counts⟩
   rw [same]
   exact actualProjection ν F hp w h
-#print axioms represented_of_raw
 end
 end Short2755.Primary.RootGame.CellChoice

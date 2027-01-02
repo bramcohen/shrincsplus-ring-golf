@@ -59,8 +59,5 @@ theorem guard (hu : Width u) (hn : Fintype.card H ≤ 28)
   rw [bound,ex]
   exact ChainGuard.seedLast hn g
 
-#print axioms large
-#print axioms data
-#print axioms guard
 end
 end Uniform2754.Small.Packed

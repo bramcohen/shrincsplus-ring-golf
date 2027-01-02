@@ -83,8 +83,5 @@ theorem sweepRetained_of_caps (hcap : SweepCapAll) :
   exact sweep_of_directed_check k (i + 1) (sweepRowParams k (i + 1)) hdir.1 hdir.2
     (hcap k (i + 1) hlo hhi)
 
-#print axioms sweep_directed_all
-#print axioms sweep_donor_certs_all
-#print axioms sweepRetained_of_caps
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort

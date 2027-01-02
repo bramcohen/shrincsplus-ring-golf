@@ -3,7 +3,6 @@ import Uniform2754LateWeightedReady
 /-! A run cannot be longer than the part of its block already traversed. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 namespace Rank
 theorem run_le {v : Node} {b d : ℕ} (h : v ∈ layer b d) : v.run ≤ d := by
   induction d generalizing v with
@@ -31,6 +30,5 @@ theorem run_le {v : Node} {b d : ℕ} (h : v ∈ layer b d) : v.run ≤ d := by
       simp [Node.extend] at hk
       rcases hk with rfl|rfl <;> simp [le]
 
-#print axioms run_le
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

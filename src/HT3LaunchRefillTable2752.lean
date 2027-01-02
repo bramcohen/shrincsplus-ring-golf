@@ -272,6 +272,4 @@ theorem Compared256.branches (b : Compared256 m h s z y t k) (r : Loaded m h see
   rw [b.finish]
   decide +kernel
 end
-#print axioms Compared256.table
-#print axioms Compared256.branches
 end Alias29.U2752.HT3.Launch.Group

@@ -71,7 +71,5 @@ theorem outValue (t : Fin 14) (h : ordinaryTarget x seven) :
   rw [outFlag,if_neg e,localPulse _ _ _ _ (by omega : sizeAt t-1 < sizeAt t),
     atFeeds _ _ _ (by omega),m,active,if_pos (show t.val+1<14 by omega)]
 
-#print axioms outValue
-#print axioms oppositeFlag
 end
 end Short2755.Primary.Trio.Track.Block

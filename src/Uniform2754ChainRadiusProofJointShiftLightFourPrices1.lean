@@ -26,21 +26,13 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
-
-
 theorem price10 : passedLive 1 0 := by
   unfold passedLive
   decide +kernel
-#print axioms price10
-
 
 theorem price11 : passedLive 1 1 := by
   unfold passedLive
   decide +kernel
-#print axioms price11
 
 end WideFinal
 end

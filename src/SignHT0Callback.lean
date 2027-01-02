@@ -147,6 +147,4 @@ theorem after_hash (out : Answered h s u a) (base : s.getReg .x2 = 0x18d0)
   · intro p hp
     exact (keep p hp.2.2.2).trans ((z.mem p hp.2.2.1).trans (out.frame p hp.1 hp.2.1))
 
-#print axioms drawn_iff
-#print axioms after_hash
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Callback

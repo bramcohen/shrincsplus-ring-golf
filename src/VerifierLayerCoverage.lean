@@ -73,5 +73,4 @@ theorem branch (d : Decoded s t l x v) (q : quotient s l < fieldRadix l)
   rw [out.flag]
   cases Coverage.wide l.val v.word <;> rfl
 
-#print axioms branch
 end Alias29.U2752.Verifier.LayerCheck

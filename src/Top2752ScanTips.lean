@@ -167,8 +167,4 @@ theorem tips_loop (c : HT3.Matched.Blocks im b) (T : Leaves) {j : Nat} (hj : 412
   exact (tips_loop_counted c T hj hj' m s es len pc p4 p7 env node).conseq le_rfl
     fun _ _ _ h _ => h.1
 
-#print axioms Env.keep
-#print axioms tips_loop_counted
-#print axioms tips_loop
-
 end Alias29.U2752.Top.Mem

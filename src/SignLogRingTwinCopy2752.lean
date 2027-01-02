@@ -59,9 +59,4 @@ theorem Descended.copied (rows : Descended h d 44 s t u v) (ok : InRange d s)
     rw [r.label i hi k lane,l.label i hi k lane,label_source rows.r,label_source rows.l]
     exact rows.data i (by rw [label_width rows.l.hi];exact hi) _ (offset _ lane)
 
-#print axioms offset
-#print axioms slot_source
-#print axioms label_source
-#print axioms label_width
-#print axioms Descended.copied
 end Alias29.U2752.Signer.Scan.RingRows.Twin

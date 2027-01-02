@@ -117,7 +117,4 @@ theorem Down.advance (cur : Down l r (j+1) p m d s)
   · change s.getReg .x21 + 2 = _
     rw [cur.table]
 
-#print axioms Loaded.emit
-#print axioms Down.advance
-
 end Alias29.U2752.Signer.Scan.OwnerPath

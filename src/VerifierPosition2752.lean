@@ -111,8 +111,4 @@ theorem accepted (kg sg : Image) (input : ShrincsGolf.Input size .verify) (h : H
   rw [Nat.add_comm 68 _, ← Nat.add_assoc]
   exact e
 
-#print axioms Located.next
-#print axioms costs
-#print axioms advance
-#print axioms accepted
 end Alias29.U2752.Verifier.Locate

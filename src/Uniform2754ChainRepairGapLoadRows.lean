@@ -66,7 +66,6 @@ theorem shortPaid (hu : Width u) (b : Fin 11) (h : Limit4 b.val g)
   intro p
   rw [shortCell,countsLoad]
   rfl
-#print axioms shortPaid
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

@@ -52,6 +52,5 @@ theorem propagate {s : ℕ} (hs : 0<s) (all : ∀ i ∈ src, key i ∈ dst)
       (roundOut hs _ _).1 (nn _ (all i hi)),
     sum_le_sum fun i hi => mul_le_mul_of_nonneg_right
       (roundOut hs _ _).2 (nn _ (all i hi))⟩
-#print axioms propagate
 end
 end Short2755.Primary.Trio.Track.Block.Flow

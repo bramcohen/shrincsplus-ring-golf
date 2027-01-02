@@ -43,7 +43,6 @@ theorem persist4 (h : Restrict b g) (u : ∀ j k, four r j → four r k → j=k)
     | have := v k (by assumption);omega
     | omega
 
-
 theorem keep4 (h : Limit4 b g) (u : ∀ j k, four r j → four r k → j=k)
     (l : ∀ j, (r j).shape=.dark → (g j).live=false) :
     Limit4 (b+1) (afterwards b g mark4 r) := by
@@ -75,7 +74,5 @@ theorem reachable4 (u b : ℕ) (x : Bits 4) (i j : Bool) (g : H → Status)
   exact mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_left (p _ _ _ o) (nonnegAvg _)) (prod_nonneg fun _ _ => costPos ..)
 
-
-#print axioms reachable4
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
@@ -72,7 +71,6 @@ theorem pick_pending (h : Legal k v.x v.y v.tr) (g : Legal k w.x w.y w.tr)
   unfold pairSite Sibling
   rw [same,bit]
 
-#print axioms pick_direct
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

@@ -21,6 +21,5 @@ theorem finish (strict : Bool) (q : ℕ) (lo : 761376 ≤ q) (hi : q ≤ 2^127) 
   obtain ⟨K,I,fk,fi,ν,bad,κ,a,other,b,g⟩ := game w hw l h
   exact ⟨State K I,P,K,inferInstance,inferInstance,fk,inferInstance,layout ν bad,
     a,observed ν bad,other,b,g.items (CountCert.counts _ w hw)⟩
-#print axioms finish
 end
 end Short2755.Primary.RootGame.Assemble

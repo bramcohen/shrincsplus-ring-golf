@@ -98,6 +98,4 @@ def verify (p : Data) : Bool :=
   (List.range 4).all (fun t => [1,2,5,6].all (fun r => valid p t 1 r)) &&
   (List.range 3).all (fun t => valid p t 2 0)
 
-#print axioms all_older
-#print axioms successor
 end Uniform2754.ChainCompact.End

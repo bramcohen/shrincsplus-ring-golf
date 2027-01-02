@@ -41,9 +41,6 @@ theorem fold_eq {a : Store} (h : Good a) (xs : Parcels) :
 theorem build_eq (xs : Parcels) : total r t f (build xs) = total r t f xs := by
   rw [build,fold_eq r t f start_good,show total r t f (contents {}) = 0 from rfl,add_zero]
 
-#print axioms push_eq
-#print axioms fold_eq
-#print axioms build_eq
 end ClosePool.Stream
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

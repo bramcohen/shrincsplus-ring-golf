@@ -101,8 +101,6 @@ theorem unmutedTotal (u : ℕ) (dom : Paired.History2754Arrival.domain 7 g3)
     positivity
   exact familyTotal (allFamilies dom (by omega) muted (by omega)) u
 
-#print axioms unmutedTotal
-
 end LatePair
 end Duty
 end

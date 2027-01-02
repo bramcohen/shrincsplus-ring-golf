@@ -66,6 +66,5 @@ theorem separate (a0 : f.atSite g (a.site (t+g)) (↑(1024+x : ℕ))) (l : x ≤
   have bound := Nat.mul_le_mul_right (2^(g-i)) yh
   rw [←pow_add,show i+1+(g-i)=g+1 by omega,pow_succ] at bound
   exact (different (by omega) (by omega) q).elim
-#print axioms separate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

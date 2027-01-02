@@ -83,6 +83,4 @@ theorem frontRun (p : Path z z 0 0) :
     exact q.rest
   exact ⟨_, step.1, step.2.cast (by rw [h15]; rfl), h⟩
 
-#print axioms halfMem
-#print axioms frontRun
 end Alias29.U2752.Verifier.RingDigits

@@ -89,12 +89,4 @@ theorem FirstPass.frameBanks (p : FirstPass r s) (a : HT3.Launch.Loaded .sign h 
   | write _ ptr hi w ih => exact ih.trans (writeFrame ptr hi w)
   | insert _ heap ptr lo hi room e ih => exact ih.trans (heap.insertFrame a ptr lo hi room e)
 
-#print axioms installedEnd
-#print axioms writtenBelow
-#print axioms Heap.bankFrame
-#print axioms Heap.startup
-#print axioms Heap.slotEnd
-#print axioms Heap.insertFrame
-#print axioms writeFrame
-#print axioms FirstPass.frameBanks
 end Alias29.U2752.SignerLog.HT3Walk

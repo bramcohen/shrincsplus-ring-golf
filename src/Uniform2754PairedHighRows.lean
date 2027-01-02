@@ -72,9 +72,6 @@ theorem old {p : Table} (h : Certified p)
   intro k q l
   obtain ⟨Q,t,r⟩ := h k q l
   exact ⟨Q,t,r.trans (div_le_div_of_nonneg_right (Nat.cast_le.mpr (b k q l)) (by positivity))⟩
-#print axioms byTape
-#print axioms bySlices
-#print axioms charge
 end HighRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

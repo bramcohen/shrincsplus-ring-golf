@@ -78,9 +78,4 @@ theorem triple_span (tip : count l/2 ≤ j) (hi : j < count l) :
   rw [narrow (by rw [eq]; omega)]
   constructor <;> rw [eq] <;> (try unfold MEMORY_BYTES) <;> omega
 
-#print axioms heads_num
-#print axioms md_small
-#print axioms parent_num
-#print axioms left_num
-#print axioms triple_span
 end Alias29.U2752.LogHeap.Meter

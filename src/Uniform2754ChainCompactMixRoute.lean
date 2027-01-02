@@ -111,6 +111,4 @@ theorem spill_value (T : ℕ → ℕ) (lim : ℕ) (s : State) (t l : ℕ) (o : O
   rw [pow_add]
   field_simp
 
-#print axioms fast_eq
-#print axioms spill_value
 end Uniform2754.ChainCompact.Mix

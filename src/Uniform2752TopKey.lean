@@ -66,8 +66,6 @@ theorem empty_bound [Fintype Ω] (x : ∀ j : Site, Draw Ω j) :
     pr (EmptyRoot x) ≤ 717 / 2^142 :=
   (pr_mono fun _ h => empty_short h).trans (root_paid x)
 
-#print axioms empty_short
-#print axioms empty_bound
 end Uniform2752.Top
 
 namespace Alias29.U2752.Keygen
@@ -99,5 +97,4 @@ theorem Plan.lost_bound (sk : SecretKey) (D : Finset Query)
   · rw [ENNReal.ofReal_div_of_pos (by positivity), ENNReal.ofReal_pow (by norm_num)]
     norm_num
 
-#print axioms Plan.lost_bound
 end Alias29.U2752.Keygen

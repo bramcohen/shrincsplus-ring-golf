@@ -26,7 +26,6 @@ theorem half_selected (v : Valid g) (bnd : Bounds g s) (hx : t.getReg .x17 = g.d
   rw [Row.chosen, half_child_links v bnd hx hl hr]
   exact ptr_half v hb
 
-#print axioms half_selected
 end Alias29.U2752.Signer.Scan.Stores.Menu
 
 namespace Alias29.U2752.Signer.OwnerMenu
@@ -52,5 +51,4 @@ theorem Result.menuLinks_selected {s u t s' : MachineState} {p : Word} {f a n : 
   exact r.menuLinks e hx e.valid.owner hb (bnd.half_index _ hb) hn l
     (Scan.Stores.Menu.half_selected e.valid bnd hx r.left r.right)
 
-#print axioms Result.menuLinks_selected
 end Alias29.U2752.Signer.OwnerMenu

@@ -219,6 +219,4 @@ def fastCostNum : ℕ → ℕ
   | 28 => 276794218923087394496313130999322713313899279772338049428078626673667110646655146299229269349649
   | _ => 0
 
-#print axioms buildTrie_good
-#print axioms costNat_eq_fastCostNat
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.SheetMass.Sides

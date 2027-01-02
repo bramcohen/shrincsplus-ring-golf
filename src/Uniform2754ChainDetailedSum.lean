@@ -68,6 +68,5 @@ theorem totalEq (v : Prices) :
   intro k _
   simp_rw [rowEq]
   rw [←mul_sum,raw,scanEq,Nat.cast_sum,← Fin.sum_univ_eq_sum_range]
-#print axioms totalEq
 end
 end Uniform2754.ChainDetailed

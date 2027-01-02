@@ -93,8 +93,5 @@ theorem finalCapacity (target : ordinaryTarget x seven) :
   rw [←triggers x v 13 (by decide),←card_union_of_disjoint (oneAge x v target 13 (by decide))]
   exact (card_le_univ _).trans_eq (Fintype.card_fin q)
 
-#print axioms capacity
-#print axioms finalCapacity
-#print axioms departures
 end
 end Short2755.Primary.Trio.Track.Block

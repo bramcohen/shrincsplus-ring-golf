@@ -119,6 +119,4 @@ theorem opened_eq {S : OpenScan} {a : Top.Top2752 S.toScan}
   rw [leaf,← eq,(Top.cached_leaves S.toScan sk h cache).1]
   exact leaf_eq _ _ lt
 end
-#print axioms leaf_eq
-#print axioms opened_eq
 end Alias29.U2752.Signer.HT3Coeff

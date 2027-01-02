@@ -142,8 +142,4 @@ theorem full_seek (pc : s.pc = h.seek) (ptr : s.getReg .x4 = framePtr j)
   simp only [seekCost,OwnerSeek.seekPC,no,stop,Bool.false_eq_true,if_false,if_true] at run next
   exact ⟨_,run,next,pos.trans ptr,keep⟩
 
-#print axioms full_seek
-#print axioms Parent.descend
-#print axioms Parent.returning
-#print axioms Row.pending
 end Alias29.U2752.Signer.Scan.Stores.Owner.Lazy

@@ -65,8 +65,5 @@ theorem sweep_row (Rp : Fin 3 → ℕ → ℚ)
   have := step 0; have := step 1; have := step 2
   linarith
 
-#print axioms union_le_regular
-#print axioms sweep_row
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

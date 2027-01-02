@@ -66,10 +66,4 @@ theorem Lane.large (slot : Room p) (lane : Lane p a) : 4192 ≤ a.toNat := by
     simp only [BitVec.toNat_add,show (0 : Word).toNat = 0 by rfl,
       show (8 : Word).toNat = 8 by rfl,show (16 : Word).toNat = 16 by rfl] <;> omega
 
-#print axioms Retain.trans
-#print axioms Value.through
-#print axioms Current.move
-#print axioms Current.marked
-#print axioms Current.write
-#print axioms Lane.large
 end Alias29.U2752.Signer.Scan.RingRows.Twin

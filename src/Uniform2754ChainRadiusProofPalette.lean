@@ -10,7 +10,6 @@ set_option maxRecDepth 11000
 variable {H : Type} [Fintype H] [DecidableEq H] {b u : ℕ}
   {g : H → Status} {w : Window} (p : Palette b g (erased w)) (h : Tagged b g w)
 
-
 namespace RefinedGate
 def trim (w : Window) (a c : ℕ) :=
   if (a=2 ∧ w.ty=3 ∨ a=3 ∧ w.tz=3) ∧ c=2 then 1 else c
@@ -78,7 +77,6 @@ theorem gateLimit (hu : Width u) (hb : b<11) (d : Bool) (j : H) :
 def permit (p : Palette b g (erased w)) (u : ℕ) (j : H) (d : Bool) :=
   p.assign 0 0 (fun c => rateUnit u b d 2 (trim w 2 c)) (fun c => rateUnit u b d 3 (trim w 3 c)) (num u b) j
 
-
 include h in
 theorem unitBound (hu : Width u) (hb : b<11) (j : H) (d : Bool) :
     sideRate (g j) u b (some d) * den u b ≤ permit p u j d := by
@@ -112,7 +110,6 @@ theorem capacity (h : Tagged b g w) (hu : Width u) (hb : b<11) :
   refine ⟨(validUnit hu hb).1,le_rfl,permit v u,unitBound v h hu hb,?_,?_⟩
   · rw [capBase,←coded v];simp
   exact coded v _ _ _
-#print axioms capacity
 end RefinedGate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty

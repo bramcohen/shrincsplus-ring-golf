@@ -15,7 +15,5 @@ theorem installedCompleteOfPhysicalOwners : images2752.Completeness :=
 theorem images2752_complete_capped : images2752.Completeness :=
   installedCompleteOfPhysicalOwners
 
-#print axioms images2752_complete_capped
-#print axioms installedCompleteOfPhysicalOwners
 end Alias29.U2752
 end

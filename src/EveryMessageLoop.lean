@@ -32,5 +32,4 @@ theorem Submission.everyLoop_cons (submission : Submission) (secretKey : SecretK
         submission.everyLoop secretKey l (init && r.success)) := by
   simp [Submission.everyLoop, List.forIn_cons, bind_assoc]
 
-#print axioms Submission.everyLoop_cons
 end ShrincsGolf

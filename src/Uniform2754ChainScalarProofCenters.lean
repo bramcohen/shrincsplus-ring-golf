@@ -45,6 +45,5 @@ theorem centerPrice (n : ℕ) :
     Nat.descFactorial_eq_factorial_mul_choose,choose8,choose8,pow_add,div_pow,div_pow]
   push_cast
   field_simp; simp
-#print axioms centerPrice
 end
 end Uniform2754.ChainScalarProof

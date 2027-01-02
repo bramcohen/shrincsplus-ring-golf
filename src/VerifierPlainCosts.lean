@@ -83,9 +83,4 @@ theorem bounds {s t : MachineState} (d : LayerDraw.Decoded s t l x v) :
   rw [steps,ordinary_eq,budget]
   omega
 
-#print axioms cases
-#print axioms Pass.total
-#print axioms ordinary_eq
-#print axioms limits
-#print axioms bounds
 end Alias29.U2752.Verifier.FirstPlain

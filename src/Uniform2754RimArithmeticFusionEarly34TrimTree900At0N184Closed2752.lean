@@ -42,7 +42,4 @@ theorem transfer (target : Values)
   intro c h hc hd
   exact (ready.result c h hc hd).trans (e c h hc hd)
 
-#print axioms certified
-#print axioms ready
-#print axioms transfer
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion.ClosedEarly34.TrimTree900At0N184

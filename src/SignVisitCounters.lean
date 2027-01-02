@@ -126,7 +126,4 @@ theorem Bodies.close (body : Bodies im h p fuel slots step ready) (fits : slots 
             exact ih _ (by omega) (by omega) (by omega) (by omega) y v hv left
         exact (run.finish tail).weaken (by omega) (by omega)
 
-#print axioms Tail.finish
-#print axioms Bodies.visits
-#print axioms Bodies.close
 end Alias29.U2752.SignLoop.Counter

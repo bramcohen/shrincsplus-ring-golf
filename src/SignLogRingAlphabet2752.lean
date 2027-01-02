@@ -71,10 +71,4 @@ theorem end_bound (old : Word) (x : Alphabet.valid 7 12 (Alphabet.word a i))
       rw [show k = 6 by omega]
       exact (guard_nat b j).trans h2
 
-#print axioms unpack_nat
-#print axioms four_nat
-#print axioms guard_nat
-#print axioms valid_four
-#print axioms group_bound
-#print axioms end_bound
 end Alias29.U2752.SignerLog.Scan.TargetStages.RingDigits

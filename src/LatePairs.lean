@@ -52,6 +52,5 @@ theorem complementAll :
   unfold FullGuard.three
   apply (add_le_add (add_le_add (complementPrice 6) (complementPrice 7)) (complementPrice 8)).trans
   exact le_of_eq (by ac_rfl)
-#print axioms complementAll
 end
 end Short2755.Primary.TrioCross

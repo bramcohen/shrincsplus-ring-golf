@@ -36,8 +36,4 @@ theorem err4_fits_loss : errF (1 / 2 ^ 126) (tr 4) ≤ ((Uniform2752.Bridge.loss
   have h2 : (0 : ℝ) ≤ 1 / 2 ^ 80 := by positivity
   linarith
 
-#print axioms err4_tight
-#print axioms err4_fits
-#print axioms err4_fits_loss
-
 end Alias29.Shortage

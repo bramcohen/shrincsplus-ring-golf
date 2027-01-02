@@ -88,8 +88,6 @@ theorem Compare.run {dest : Word} {lo hi : Reg} {a b : BitVec 13}
   simp only [eq]
   exact ⟨3,le_rfl,(f.trans m).trans g⟩
 
-#print axioms Compare.run
-
 /-! Recover the quotient and rank from the first 144 bits of the
 HT0 answer, including the one possible residual correction. -/
 
@@ -197,7 +195,5 @@ theorem divide (p : s.pc = 0x2134) (src : s.getReg .x12 = 0x4040) :
   rw [r,q,BitVec.toNat_add,show (1:Word).toNat = 1 from rfl]
   unfold quotient at *
   omega
-
-#print axioms divide
 
 end Alias29.U2752.Signer.OfferZero

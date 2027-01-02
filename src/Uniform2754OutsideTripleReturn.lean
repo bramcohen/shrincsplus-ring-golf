@@ -69,7 +69,5 @@ theorem price (j : ℕ) (k : Fin 3) (v : Names n) (F : Bucket n → Ticket → �
   exact mul_le_mul_of_nonneg_left (avgMono fun r => avgMono fun a =>
     div_le_div_of_nonneg_right (paid a r) (by positivity)) (Load.capPos k)
 
-#print axioms pin_eq
-#print axioms price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Returns

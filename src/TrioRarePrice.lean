@@ -77,7 +77,5 @@ theorem chargeRemainder (T : ℕ → ℚ → ℚ) (diag repair : Helpers i → M
   rw [partitionBill,classify] at e
   simp only [add_assoc] at e ⊢
   exact e
-#print axioms removeTrio
-#print axioms chargeRemainder
 end
 end Short2755.Primary.TrioCross

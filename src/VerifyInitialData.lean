@@ -68,5 +68,4 @@ theorem initialState_verify_getByte_data (submission : Submission)
       (by rw [hlm]; exact Or.inr (Or.inr (by omega))),
     haddr, getByte_writeBytesAsWords_eq _ _ _ hal8 hb8 j hj]
 
-#print axioms initialState_verify_getByte_data
 end ShrincsGolfCandidate.S2795.Machine.Base

@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired.Forest
 variable {d t : ℕ} {A : Finset (Core k)}
@@ -63,10 +62,6 @@ theorem countCore (A : Finset (Core k)) :
   have q := Finset.sum_filter (s:=univ) (p:=fun a : Core k => a∈A) (f:=fun _ => (1:ℚ))
   simp only [show univ.filter (fun a => a ∈ A)=A by ext;simp,sum_const,nsmul_eq_mul,mul_one,f] at q
   exact q.symm
-#print axioms visibleCore
-#print axioms stableCore
-#print axioms looseCore
-#print axioms countCore
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

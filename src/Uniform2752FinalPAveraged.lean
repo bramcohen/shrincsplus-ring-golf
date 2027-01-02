@@ -124,6 +124,5 @@ theorem underAverage {H : ℕ} (hE : MeanCapEnds H) (hS : EndSmaller H) (hK : In
       (RootGame.const _ _)
   · intro k h
     exact tsub_le_self.trans (c.other k h)
-#print axioms underAverage
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

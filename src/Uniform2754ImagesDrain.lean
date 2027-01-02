@@ -33,5 +33,4 @@ theorem savedOnly (d : Cursor V) (t : ℕ) (e : t ≤ d.pending.length) :
   | mk k s b a =>
     change t ≤ a.length at e
     cases k <;> simp [resumeCursor,drain,e]
-#print axioms savedOnly
 end Uniform2754.Calls.Stream

@@ -19,5 +19,4 @@ theorem Converted.earlier {u t : MachineState} {g : Nat}
   unfold LeafPoly.OutsideCoeffs LeafPoly.OutsideAnswers
   exact ⟨.inr (by omega), .inr (by omega)⟩
 
-#print axioms Converted.earlier
 end Alias29.U2752.LeafAll

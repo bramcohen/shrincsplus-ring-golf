@@ -170,7 +170,4 @@ theorem Live.table (a : Live g p m n s xs i j) (h : Bounds g p m) :
   · rw [first,small (by omega)]; exact aa
   · rw [first,pos,small (by omega),small (by omega)]
 
-#print axioms Fields.walk
-#print axioms copyData
-#print axioms Live.table
 end Alias29.U2752.HT3.Loop

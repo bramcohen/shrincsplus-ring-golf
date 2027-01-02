@@ -269,6 +269,4 @@ theorem Loaded.right_entry (q : Loaded m h seed ra sp s) :
   have run : Runs m h t u 62 209 1 := path
   exact ⟨u,LeafAll.join (LeafAll.steps steps) run,record r here saved,t,steps,r,run,saved⟩
 end
-#print axioms RightTip.words
-#print axioms Loaded.right_entry
 end Alias29.U2752.HT3.Launch

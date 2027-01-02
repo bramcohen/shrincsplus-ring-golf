@@ -46,6 +46,5 @@ theorem folded (a : Bad) (m n : ℕ) (le : m ≤ n) (ub : n ≤ 2^40+71761947897
         (zeroLess pos.le h _ _))
   · have e : (draw a).wt j = 0 := if_neg mem
     rw [e,zero_mul,zero_mul]
-#print axioms folded
 end
 end Short2755.Primary.RootGame.PrefixMean

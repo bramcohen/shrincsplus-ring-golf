@@ -52,8 +52,6 @@ private theorem dispatch_pass (l : Fin 4) (p : Pair)
   unfold dispatch
   rw [ok]
 
-#print axioms dispatch_pass
-
 private theorem compose_cuts
     (step : Fin 3 → (Pair → Option PublicKey) → Pair → Option PublicKey)
     (final : Pair → Option PublicKey) (start : Pair)
@@ -65,8 +63,6 @@ private theorem compose_cuts
   have two := (edge 2 final).trans done
   have one := (edge 1 (step 2 final)).trans two
   exact (edge 0 (step 1 (step 2 final))).trans one
-
-#print axioms compose_cuts
 
 theorem accepted (f : Cuts h a w pk P D) : candidate h a w pk = some pk := by
   refine compose_cuts (lower h a w) (last h a w pk) (LoadedPath.labels a w h)
@@ -100,8 +96,4 @@ theorem selected (f : Offer s y (profileIndex a) r h sa)
   change h (msg f.ok.head.salt.val m) = a.val
   rw [salt,reply]
 
-#print axioms advance
-#print axioms accepted
-#print axioms verified
-#print axioms selected
 end Alias29.U2752.Verifier.Reference.Selected

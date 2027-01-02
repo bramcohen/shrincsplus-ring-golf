@@ -70,6 +70,5 @@ theorem witnessedOffAPinnedSTLP (P : _root_.Alias29.U2754.DigestP.Point) {H : �
       ⟨Wide.data h, cleanLP hE P hK Lg, w, hw, size, _, Wide.Scan2754P.once P h t hK, n, hn, paid⟩
     exact WeakCase.bound P hS hK F b (by omega)
 
-#print axioms witnessedOffAPinnedSTLP
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

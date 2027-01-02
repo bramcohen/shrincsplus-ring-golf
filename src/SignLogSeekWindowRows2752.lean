@@ -39,7 +39,6 @@ theorem Window.resume (c : Window im base) (pc : s.pc = loc base 18)
       par.1, par.load 24 (by decide) (by decide), child.1, child.load 20 (by decide) (by decide)⟩)
   exact ⟨_, run, dest (x := 0x1018) rfl (by decide), kept rfl rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-
 /-- The first pass scans the entire initial range. In batch mode
 first reject an out-of-range draw, then clip the partner end. -/
 theorem Window.range (c : Window im base) (pc : s.pc = loc base 24)
@@ -96,7 +95,6 @@ theorem Window.range (c : Window im base) (pc : s.pc = loc base 24)
   rw [clipped, if_pos (by simp [mode, small, Bool.eq_false_iff.mpr ok])]
   rfl
 
-
 private theorem tested (base : Word) (s : MachineState) :
     (out base 39 exhausted.res s).pc = loc base (if past s then 51 else 40) :=
   branch 0x1030 0x1004 rfl (by decide) (by decide)
@@ -108,7 +106,6 @@ theorem Window.exhaust (c : Window im base) (pc : s.pc = loc base 39)
   have next := tested base s
   rw [if_pos stop] at next
   exact ⟨_, run, next, kept rfl rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-
 
 theorem Window.compare (c : Window im base) (pc : s.pc = loc base 39)
     (more : (s.getReg .x16).ult (s.getReg .x22) = true) (valid : Span (s.getReg .x16) 32) :
@@ -125,7 +122,6 @@ theorem Window.compare (c : Window im base) (pc : s.pc = loc base 39)
   exact ⟨_, run.trans read, branch 0xffc 0x100c rfl (by decide) (by decide),
     ⟨keep.trans (kept rfl rfl), rfl, rfl, rfl, rfl, rfl, rfl⟩, rfl⟩
 
-
 theorem Window.advance (c : Window im base) (pc : s.pc = loc base 51)
     (valid : Span (s.getReg .x4) 64) :
     ∃ t, Steps im s 4 4 t ∧ t.pc = base ∧ Write s t (incWord s) ∧
@@ -141,7 +137,6 @@ theorem Window.advance (c : Window im base) (pc : s.pc = loc base 51)
     rfl, ?_, ?_⟩, rfl⟩
   · rw [mem, if_pos rfl]
   · intro a ne; rw [mem, if_neg ne]
-
 
 private theorem cursor_write {w : Word} (a : Cursor s t) (b : Write t u w) :
     Write s u w := by
@@ -173,7 +168,6 @@ theorem Window.skip (c : Window im base) (pc : s.pc = loc base 39) {n : Nat} (no
     rw [inc, pos, slot, slot, Nat.mul_succ, BitVec.ofNat_add, BitVec.add_assoc]
     rfl
 
-
 /-- A match after exactly n unequal labels takes 4*n+9 cycles from
 the partner test. Only the cursor half of the state word is replaced. -/
 theorem Window.found (c : Window im base)
@@ -199,7 +193,6 @@ theorem Window.found (c : Window im base)
   rw [savedWord, stateAddr, both.frame, inc, MachineState.getMem, both.mem] at stored
   exact ⟨t, (run.trans test).trans choose, destPC, stored, left, right⟩
 
-
 /-- Exhausting the partners takes 4*n+5 cycles including the advance
 and the jump back to seek. It never reads the first excluded slot. -/
 theorem Window.exhausted_range (c : Window im base) (pc : s.pc = loc base 39)
@@ -215,7 +208,6 @@ theorem Window.exhausted_range (c : Window im base) (pc : s.pc = loc base 39)
   rw [incWord, stateAddr, both.frame, both.step, MachineState.getMem, both.mem] at stored
   rw [both.step] at inc
   exact ⟨t, (run.trans test).trans step, destPC, stored, inc⟩
-
 
 /-- For any aligned range of n slots, scanning returns the first match
 or advances after all n comparisons. The final slot and the no-match
@@ -250,6 +242,5 @@ theorem Window.partners (c : Window im base)
       simp [BitVec.ult, addr n le_rfl, endOfRow]
     obtain ⟨t, run, here, write, _⟩ := c.exhausted_range pc frame prev stop
     exact ⟨t, _, run, .inl ⟨prev,here,write,rfl⟩⟩
-
 
 end Alias29.U2752.LogHeap.Seek

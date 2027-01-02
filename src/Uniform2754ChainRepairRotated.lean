@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 def same44 (a w : Contacts.Path) :=
   (∀ t,t≤44 → a.site t=w.site t) ∧ (∀ t,t<44 → a.dir t=w.dir t)
@@ -61,7 +60,6 @@ theorem stableGate {S : Fin n → Finset Seed} (h : ∀ i,stable (S i))
   obtain ⟨d,e⟩ := mem_filter.mp m
   exact mem_filter.mpr ⟨h i _ d b,(same44.test l (sameSeed x b)
     (show same44 w w from ⟨fun _ _ => rfl,fun _ _ => rfl⟩)).mpr e⟩
-#print axioms stableGate
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

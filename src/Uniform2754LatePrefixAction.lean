@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n} {μ : Fin n → ℕ}
 
@@ -81,8 +80,6 @@ theorem cohort_direct (h : Legal k x y tr) (u : Fin j) (z : Bool) (e : tr u = so
     simp [helper,ne]
     exact .skip
 
-#print axioms cohort_direct
-#print axioms cohort_old
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

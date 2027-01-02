@@ -13,12 +13,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
@@ -114,4 +109,3 @@ theorem checked (n : Fin 9) : law n.val := by
   exact c6
   exact c7
   exact c8
-#print axioms frontBasic

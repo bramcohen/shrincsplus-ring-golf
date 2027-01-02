@@ -12,7 +12,6 @@ set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2400000
 
-
 variable {s : MachineState} {l : Layer} {j : Nat} {p first level : Word}
 
 abbrev inner0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
@@ -182,5 +181,4 @@ theorem installRow (hp : s.pc = pc l (atRow l)) (hj : j < count l)
       Addr.eval,E.eval,vb,hdr,BitVec.add_right_inj,word]
     rw [mem,put_mem a ix ptr m cap]
 
-#print axioms installRow
 end Alias29.U2752.LowerFrames

@@ -27,8 +27,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
 def fourGroup (D y a f g : ℕ) := sumTo (fun r => upperCell D y a r f g) 5
 
 theorem fourGroupLe (d : Fin 4) (b lim : ℕ) (m v : Mask) (D y a : ℕ)
@@ -70,7 +68,6 @@ theorem fourRowLe (z : Cell) (d : Fin 4) (b : ℕ) (m v : Mask) (D k : ℕ)
   iterate 3 apply Nat.mul_le_mul_right
   exact h
 
-#print axioms fourRowLe
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

@@ -235,12 +235,4 @@ theorem Row.retry (r : Row) (pc : s.pc = r.stop) (four : s.getReg .x10 = 4)
   exact ⟨t,u,front,miss,tail,front.trans tail,done,sp,status.trans miss.zero,keep _ packed_outside,
     effect,keep⟩
 
-#print axioms Written.old
-#print axioms write_third
-#print axioms write_pair
-#print axioms Row.extra_le
-#print axioms packed_outside
-#print axioms Row.frame
-#print axioms Row.handle
-#print axioms Row.retry
 end Alias29.U2752.SignerLog.Refusal

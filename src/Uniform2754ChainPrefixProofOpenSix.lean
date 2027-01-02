@@ -14,44 +14,30 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Uniform2754.HighSource
 open Reentry.Paired Reentry.Paired.Forest
 
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket atTime free live)
 
-
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket)
 local notation "creditS" => Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.credit
 
-
 variable {b : Fin 11} {c : ℕ} {p : Fin 44} {m : Fin 9} {K : Type} [DecidableEq K]
-
-
 
 open Reentry.Paired.Forest.Single
 open Reentry.Paired.Forest.Single.Prefix
 open Mixed.Coarse
 
-
 open Mixed
-
 
 open Mixed.Packed
 
-
 open Mixed.Ending
-
-
 
 open Mixed.Ending.Invoice (Cert)
 
-
-
 open Mixed.Kernel
-
-
 
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.GapEdges
 theorem impossibleSix {i : Fin 28} (lo : 3 ≤ i.val+1) (hi : i.val+1 ≤ 6)
@@ -68,7 +54,6 @@ theorem throughSix {i : Fin 28} (lo : 3 ≤ i.val+1) (hi : i.val+1 ≤ 6) (k : F
     (∑ p ∈ activeDates, residual k i p) = 0 := by
   rw [smallCost k i (by omega),missingCost,impossibleSix (p:=32) lo hi (by decide) (by decide),
     impossibleSix (p:=33) lo hi (by decide) (by decide),zero_add]
-#print axioms throughSix
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

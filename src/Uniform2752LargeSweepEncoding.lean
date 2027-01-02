@@ -53,6 +53,5 @@ theorem encode_exact (k : Fin 3) (a : Bucket q) (r : Ticket)
   · intro b hb
     simp [encode,not_lt.mpr hb]
 
-#print axioms encode_exact
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

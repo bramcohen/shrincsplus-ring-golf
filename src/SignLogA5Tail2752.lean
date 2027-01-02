@@ -38,7 +38,4 @@ theorem installedTailOfActive
   cap_tail_le installedStages (fun sk m μ => hasCappedRows_of_all (rows sk m μ))
     installedActualCover
 
-#print axioms installedStages
-#print axioms installedTail
-#print axioms installedTailOfActive
 end Alias29.U2752.LogCap.BootProof

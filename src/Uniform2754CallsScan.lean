@@ -126,7 +126,4 @@ def scanTrace (w : Width) (o : Orc N V (shape w)) (t : ℕ) : Trace (search w) :
   let b := emit_valid π res _ _ _ 0 _ t o (fits_shape w) (by decide)
   ⟨_,b.valid,b.once⟩
 
-#print axioms fits_shape
-#print axioms emit_valid
-#print axioms emitted
 end Uniform2754.Calls

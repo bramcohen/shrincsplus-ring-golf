@@ -42,5 +42,4 @@ theorem envelope (u b q D : ℕ) (B E : Rates)
     exact le_rfl
   rw [standard]
   exact le_rfl
-#print axioms envelope
 end Alias29.PairLite.Tape.P1

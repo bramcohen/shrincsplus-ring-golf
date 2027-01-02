@@ -62,9 +62,6 @@ theorem advance_bound (h : AllCounts r l) (t : ℕ) (f : State → ℚ) (nn : �
   rw [value_collect]
   exact le
 
-#print axioms frontier_ok
-#print axioms advance_ok
-#print axioms advance_bound
 end ClosePool.Stream
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

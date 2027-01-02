@@ -78,7 +78,6 @@ theorem packedCore {n b s p D : ℕ} (hs : s+b ≤ n) (hp : p+D ≤ b)
   have h := safe v
   rw [←basisEval] at h
   rw [rowPoly hs hp,←basisEval,polynomial_limb _ _ h]
-#print axioms packedCore
 end Joint
 end LatePair
 end Duty

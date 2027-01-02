@@ -94,6 +94,5 @@ theorem residualSplit : totalResidual = outsideMinor + outsideLong + outsideGap 
   unfold totalResidual outsideMinor outsideLong outsideGap outsideEdge
   simp_rw [rowSplit,sum_add_distrib]
 
-#print axioms residualSplit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

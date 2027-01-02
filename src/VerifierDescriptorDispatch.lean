@@ -74,7 +74,4 @@ theorem last_fixed (pc : s.pc = 6076)
   obtain ⟨t,r,sel⟩ := dispatch (s := u.setPC 6192) rfl endPtr saved
   exact ⟨u, t, (write.trans edge).trans r, d, sel⟩
 
-#print axioms dispatch
-#print axioms last_fixed
-#print axioms Selected.active
 end Alias29.U2752.Verifier.Descriptors

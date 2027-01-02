@@ -24,5 +24,4 @@ theorem early_checked : earlyInterval 0 456 = (get (lookup candidate78 0) 3 : â„
   have h := early_join 0 448 8 (early_join 0 416 32 (early_join 0 384 32 (early_join 0 352 32 (early_join 0 320 32 (early_join 0 288 32 (early_join 0 256 32 (early_join 0 224 32 (early_join 0 192 32 (early_join 0 160 32 (early_join 0 128 32 (early_join 0 96 32 (early_join 0 64 32 (early_join 0 32 32 (step0) step32) step64) step96) step128) step160) step192) step224) step256) step288) step320) step352) step384) step416) step448
   exact h.trans (by decide +kernel)
 
-#print axioms early_checked
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

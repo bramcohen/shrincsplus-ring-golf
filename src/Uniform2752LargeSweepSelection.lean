@@ -35,6 +35,5 @@ theorem selection (J : Finset X) (v a : X → ℚ) (cost N r h m D : ℚ)
     _ ≤ N * (m^J.card * ∏ x ∈ J, a x) := mul_le_mul_of_nonneg_left mul hn
     _ = _ := by ring
 
-#print axioms selection
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

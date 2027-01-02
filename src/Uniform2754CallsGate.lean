@@ -116,8 +116,5 @@ theorem Request.charge (w : Width) (extra : Fresh w → ℕ)
       ((Signing.z w.row * Signing.fresh u : ℚ) : ℝ) :=
   fresh_charge _ extra _ he (r.moment w) (r.failure w) hs hc hu
 
-#print axioms Request.moment
-#print axioms Request.failure
-#print axioms Request.charge
 end
 end Uniform2754.Calls

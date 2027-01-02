@@ -104,5 +104,4 @@ theorem leaves (n : Nat) (cur : Entry m s g j) (stop : j+(n+1) = LeafMark.size g
       omega
     · omega
 
-#print axioms leaves
 end Alias29.U2752.LeafAll

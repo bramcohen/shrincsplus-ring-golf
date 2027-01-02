@@ -44,6 +44,4 @@ theorem deep_save (pc : s.pc = appendPC l) (frame : TopHash.Span (s.getReg .x4) 
   rw [mode,show TopTwins.charge 0 = 3 from rfl] at path
   exact ⟨t,_,(deeper pc frame deep).trans path,by omega,w⟩
 
-#print axioms deeper
-#print axioms deep_save
 end Alias29.U2752.OwnerMatched.Meter

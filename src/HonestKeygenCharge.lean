@@ -17,5 +17,4 @@ theorem Submission.honest_keygen_charge (submission : Submission) (hash : Hash)
     simp [Submission.honest, evalWithAnswerFn_bind, evalWithAnswerFn_pure, evalWithAnswerFn_map,
       hk, hs]
 
-#print axioms Submission.honest_keygen_charge
 end ShrincsGolf

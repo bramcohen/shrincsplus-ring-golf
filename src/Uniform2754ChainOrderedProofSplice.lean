@@ -60,7 +60,6 @@ theorem spliceActual (i : I) (U : I → Finset Ticket) (sel : U i = batchOf H)
     (start (a i) (Fintype.mem_piFinset.mp ha i)) rfl
   rw [splitAsRoles (k:=k) (x:=x) (p:=p) (g:=g) i (a,y)] at le
   exact le
-#print axioms spliceActual
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -116,7 +115,6 @@ theorem groupedPrice (U : I → Finset X) (f : X → A)
       ∑ a : A, (∏ j, M a j)*trailPrice (st a) (r a) := by
   rw [sliceGroup U f]
   exact sum_le_sum fun a _ => taggedPrice _ _ _ _ _ (h a)
-#print axioms groupedPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -179,7 +177,6 @@ theorem sliceInput (lo : 32 ≤ p.val) (hi : p.val ≤ 35) {M : ℚ}
   next ne =>
     exact carryOff lo hi V sp (fun a ha b hb => (fixed a ha).trans (fixed b hb).symm)
       (fun a ha q => ne ((fixed a ha).symm.trans q))
-#print axioms sliceInput
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -245,7 +242,6 @@ theorem sliceValid (lo : 32 ≤ p.val) (hi : p.val ≤ 35) (early : p.val+1+g �
     exact carrySlice lo free a V (filter_subset ..) (fun y h z j => (eq y h).trans (eq z j).symm)
   rw [Nat.sub_eq_zero_of_le a,pow_zero,one_div,inv_one,mul_one]
   exact sparseMono _ (lateSlice (x:=x) a early free) (filter_subset ..) le_rfl
-#print axioms sliceValid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -299,6 +295,5 @@ theorem liftedPrice (i : I) (U : I → Finset Ticket) (sel : U i = batchOf H)
       exact oldInput (x:=x) lo hi u pre later
     simp only [ticketRoles,sliced,S,B,R,Option.elim,if_neg e]
     exact h j e
-#print axioms liftedPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

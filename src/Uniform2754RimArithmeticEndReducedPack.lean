@@ -80,5 +80,4 @@ theorem read_eq (c h : ℕ) (L : Data) (hd : c+h ≤ 34)
   rw [read,pack_eq,pack_eq,e,e,diff,Int.mul_ediv_cancel_left]
   exact_mod_cast (Nat.choose_pos (by omega : h ≤ c+h)).ne'
 
-#print axioms read_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.GuardReduce

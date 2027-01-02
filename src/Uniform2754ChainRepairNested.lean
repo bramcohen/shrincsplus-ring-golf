@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 abbrev EndQuote (n : ℕ) := (Fin n → Finset Seed) → Finset (Fin n) → ℚ
 
@@ -60,8 +59,6 @@ theorem bothSwitch {T : Finset (Fin n)} (R : Paired.Ranks ↥T)
     both q z B (switchRanks T v R) t c S f = both q z B v t c S f := by
   simp only [both,sumGate,menuSame (s:=28) _ _ _ _ (by decide),
     menuSame (s:=32) _ _ _ _ (by decide)]
-#print axioms bothAverage
-#print axioms bothSwitch
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -120,5 +120,4 @@ theorem certify {p : Rates} {d x u b price : ℕ} {r : Ratios} {f : Table}
     exact ⟨_,rows_of_check hp (by assumption) start,ends_of_check hr hp⟩
   contradiction
 
-#print axioms certify
 end Uniform2754.LateProduct

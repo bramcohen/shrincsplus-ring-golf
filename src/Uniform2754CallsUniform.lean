@@ -124,7 +124,5 @@ theorem Site.unary_answer (h : Packet → Ans)
     s.read h i.castSucc a = h (s.addr (.inl (i,labelOf (s.read h i.succ a)))) :=
   follows s.bound 7 (divide (h ∘ s.addr)) ok i a
 
-#print axioms Site.uniform
-#print axioms Site.unary_answer
 end
 end Uniform2754.Calls.Wire

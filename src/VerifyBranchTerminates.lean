@@ -17,5 +17,4 @@ theorem Submission.verifyBranch_terminates (submission : Submission) {C : Nat}
   unfold CYCLE_LIMIT
   omega
 
-#print axioms Submission.verifyBranch_terminates
 end ShrincsGolf

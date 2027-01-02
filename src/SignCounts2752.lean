@@ -178,6 +178,4 @@ theorem run (pc : s.pc = 4332)
     rw [bv_ofNat_toNat_of_lt (by omega)]
     omega
 
-#print axioms run
-
 end Alias29.U2752.Signer.Counts

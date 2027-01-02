@@ -40,7 +40,4 @@ theorem run (l : Level) (pc : s.pc = l.splitPC) (tab : Table l s)
       Filled l s t ∧ Output l t r :=
   decoded HalfUpper.decode l pc tab x8 x9 v small
 
-#print axioms bound
-#print axioms Filled.table
-#print axioms run
 end Alias29.U2752.Signer.UpperDecode

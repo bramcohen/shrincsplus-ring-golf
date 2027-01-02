@@ -67,5 +67,4 @@ theorem input_sum_le (W : Occupancy) (A : WarmCore.Cube) (q a b k i g0 F G0 : Na
     simp only [charge]
     rw [if_neg (by omega)]
 
-#print axioms input_sum_le
 end WarmCore.Intake.Light

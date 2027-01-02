@@ -14,42 +14,23 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
 
-
 set_option maxHeartbeats 4500000
-
-
-
 
 open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open PhysicalSum.ChainRim.PackedRow.MenuDP
 
-
 set_option maxHeartbeats 7500000
 set_option maxRecDepth 44000
 
-
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
 
-
-
-
-
-
 open Wide.History2754.Draws
-
-
-
-
 
 theorem noneThree (R : ℕ) (d : Fin 4) (l : Mask) (b A D k : ℕ) (a : Bool)
     (hb : b≤3) (hd : D≤b) :
@@ -110,7 +91,6 @@ theorem residualThreeEq (R : ℕ) (d : Fin 4) (w : Window) (s : ℕ) (m : Mask)
     rw [show t=0 by omega]
     simp only [noneThree R d m (3-w.k) w.x D k _ (by omega) (by omega),mul_zero,add_zero]
 
-#print axioms residualThreeEq
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

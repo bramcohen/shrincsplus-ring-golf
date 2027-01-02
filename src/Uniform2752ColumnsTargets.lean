@@ -135,15 +135,8 @@ theorem colDiag : Draw2754P.ratio point2752 *
     tableCost (Uniform2754.ChainDetailed.quoteDiagSV ∅ (_root_.Uniform2754.ChainDetailed.Product.Columns.columnsD3 tgt33 hT)) ≤ 704628/10^8 :=
   (mul_le_mul_of_nonneg_left (tableMono (diag_le hT)) (by rw [ratio_eq]; norm_num)).trans diagSum
 
-#print axioms meanSum
-#print axioms feeSum
-#print axioms diagSum
-#print axioms colMean
-#print axioms colFee
-#print axioms colDiag
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P.Targets
-
 
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P
 open Windows RateAudit Finset Counter92
@@ -174,8 +167,6 @@ variable {Msg C : Type} [Fintype Msg] [DecidableEq Msg] [Fintype C]
     (adv : (_root_.Alias29.U2754.Images.RawTable × Experiment.Seed Dm) → C → Adv Salt Msg Answer)
     (Q : ℕ) (amount : (_root_.Alias29.U2754.Images.RawTable × Experiment.Seed Dm) → ℝ≥0∞) (actual : ℝ≥0∞)
 
-
-
 /-- **The 2,752 security statement on the 99 targets.** `security_2752_threeLane` at `tgt33` with
 the three column sums proved (`Targets.colMean`, `colFee`, `colDiag`). Hypotheses: the local image
 arguments (`Ut Us Ub Uo`, `ft fs fb fo`), the reader (`coin v adv amount`, `cmp` at n = gap = 0,
@@ -199,6 +190,5 @@ theorem security_2752_targets
   security_2752_threeLane Ut Us Ub Uo coin v adv Q amount actual ft fs fb fo Targets.tgt33 hT hM1 hH1
     (Targets.colMean hT) (Targets.colFee hT) (Targets.colDiag hT) low hi cmp top
 
-#print axioms security_2752_targets
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

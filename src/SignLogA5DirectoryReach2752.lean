@@ -446,5 +446,4 @@ theorem bucketDirectory {P : MachineState → Prop} {a b e w y z : MachineState}
     ((dir.reach live path).empty (live.reach path).book.left now scan moved)
 end
 
-#print axioms bucketDirectory
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

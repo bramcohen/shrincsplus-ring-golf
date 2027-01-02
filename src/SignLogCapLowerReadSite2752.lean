@@ -52,6 +52,4 @@ theorem FrameRead.tip (f : FrameRead l j n s) (ptr : s.getReg .x4 = addr j)
   rw [TopHash.triple,ptr]
   exact f.triple leaf
 
-#print axioms Frames.site
-#print axioms FrameRead.tip
 end Alias29.U2752.LogHeap.Meter

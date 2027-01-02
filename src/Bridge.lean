@@ -87,5 +87,4 @@ theorem fromSchedules (stress : Bool) (q : ℕ) (low : 761376 ≤ q) (high : q �
         t ≤ tier * (q * tape w) + 2/2^160 ∧ e ≤ q * early w) :
     p ≤ q / 2^127 :=
   windowBound stress q low high p (fun w hw => evidence hw (inputs w hw)) rates
-#print axioms fromSchedules
 end Short2755.Credit

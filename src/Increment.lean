@@ -53,7 +53,6 @@ theorem combine {x y b : ℚ} (hy : 0 ≤ y) (hb : 0 < b) (one : b ≤ 1) :
       mul_assoc (4*d .equal) b, mul_div_cancel₀ _ hb.ne',mul_sub, formula, formula]
   linarith only [p]
 
-
 theorem adjusted {x b : ℚ} (hb : 0 < b) : Supports x b (b*price (x/b)) := by
   intro t hn ht
   have h := mul_le_mul_of_nonneg_left (support (x/b) t hn ht) hb.le
@@ -77,6 +76,4 @@ theorem perLoad {slot q : ℕ}
   have hs := (adjusted (x:=x+y) h.1).add (collect l)
   rw [weights,h.2.2.2.2] at hs
   exact (hs.close hx).trans (add_le_add (combine hy h.1 h.2.1) le_rfl)
-#print axioms combine
-#print axioms perLoad
 end Short2755.Primary.Grid

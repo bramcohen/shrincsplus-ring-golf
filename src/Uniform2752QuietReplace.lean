@@ -85,7 +85,5 @@ theorem replace_slot (p : X → Path) (B : Finset X) (M : ℚ) (hM : (B.card : �
     ring
   nlinarith [hc, hv, hcard, hrs]
 
-#print axioms fill_weighted
-#print axioms replace_slot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

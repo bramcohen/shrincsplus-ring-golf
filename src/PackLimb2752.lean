@@ -128,6 +128,4 @@ theorem limb (pc : s.pc = 27040) (ptr : s.getReg .x16 = w a)
       low (s.getMem (s.getReg .x16)) (s.getReg .x7) (s.getReg .x14) else s.getMem z) = _
     rw [ptr, BitVec.add_zero, if_neg ne]
 
-#print axioms limb
-
 end Alias29.U2752.Signer.PackHorner

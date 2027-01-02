@@ -95,11 +95,5 @@ theorem numberedTip (load : Inputs) (w : Width) (j : Fin 64) (e : Atom ↪ Q)
   refine ⟨inj,?_⟩
   rw [eq,rootPrefix,List.map_ofFn] <;> rfl
 
-#print axioms ticketPrefix
-#print axioms halfPrefix
-#print axioms rootPrefix
-#print axioms half_inv
-#print axioms Named.shift_run
-#print axioms numberedTip
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel
 end

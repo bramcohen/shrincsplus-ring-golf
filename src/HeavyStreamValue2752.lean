@@ -39,9 +39,6 @@ theorem present (a : Store) (v : Parcel) (ks : List ℕ) (nd : ks.Nodup)
     have ne : i ≠ key v.1 := fun e => no (e.symm ▸ m)
     rw [away _ _ _ ne,ih tail m,add_left_comm]
 
-#print axioms at_cons
-#print axioms absent
-#print axioms present
 end ClosePool.Stream
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

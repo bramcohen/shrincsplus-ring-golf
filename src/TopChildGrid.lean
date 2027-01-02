@@ -146,13 +146,5 @@ theorem Paid.moment (paid : Paid m C q) (hc : 0 < C) (t : ℕ) :
     simp [reach, tauH]
     exact one_le_pow₀ RootRead.one_le
 
-#print axioms row256
-#print axioms row128
-#print axioms row56
-#print axioms row32
-#print axioms row16
-#print axioms row16Deep
-#print axioms Paid.reserve
-#print axioms Paid.moment
 end
 end Uniform2752.Top.Child

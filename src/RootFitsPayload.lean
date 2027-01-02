@@ -79,6 +79,5 @@ theorem twoSites (g : ℚ → ℚ) (hg : g 0 = 0) (k : K) (j l : J) (h : j ≠ l
     (fun H => g (if j ∈ L.sets k then value (L.cls j) ⟨code (c j),H⟩ else 0))
     (fun H => g (if l ∈ L.sets k then value (L.cls l) ⟨code (c l),H⟩ else 0))).trans ?_
   rw [atSite L g hg,atSite L g hg]
-#print axioms twoSites
 end
 end Short2755.Primary.RootGame.FitsCert

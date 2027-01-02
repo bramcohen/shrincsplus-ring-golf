@@ -94,16 +94,12 @@ theorem tip_draw_paid (h : Hash) (pc : s.pc = tipPC l) (e : TipReady s) :
   rw [call.input]
   exact paid
 
-#print axioms tip_draw_paid
-
 theorem tip_draw (h : Hash) (pc : s.pc = tipPC l) (e : TipReady s) :
     ∃ t, Prefix image h (stop l) s t (Tip.drawSteps l) ∧
       TracePrefix h (stop l) s t (Tip.drawSteps l) (tipCalls l h s) ∧
       Tip.Draw.Reduced h l s t ∧ LowerFrame s t := by
   obtain ⟨t,p,q,_,r⟩ := tip_draw_paid h pc e
   exact ⟨t,p,q,r⟩
-
-#print axioms tip_draw
 
 /-- The tip word of a frame holding `n` records. -/
 structure Ready (l : Layer) (n : Nat) (s : MachineState) : Prop where
@@ -158,8 +154,6 @@ theorem tip_run_paid (h : Hash) (r : Ready l n s) :
   exact (draw.bind (final := Eq z) (b' := 0) (o' := 7*n+45) (fun _ e => e ▸ store)).weaken
     (by omega) (by omega)
 
-#print axioms tip_run_paid
-
 theorem tip_run (h : Hash) (r : Ready l n s) :
     ∃ t z k tw, Prefix image h (stop l) s z k ∧ TracePrefix h (stop l) s z k (tipCalls l h s) ∧
       k ≤ Tip.drawSteps l + (7*n+30) ∧ z.pc = loc (seekPC l) 18 ∧
@@ -169,6 +163,4 @@ theorem tip_run (h : Hash) (r : Ready l n s) :
   obtain ⟨t,z,k,tw,p,q,_,rest⟩ := tip_run_paid h r
   exact ⟨t,z,k,tw,p,q,rest⟩
 
-#print axioms Ready.pending
-#print axioms tip_run
 end Alias29.U2752.SignerLog.Scan.PathWindow

@@ -79,10 +79,4 @@ theorem Omitted.ranges (zero : Omitted t) (ok : Ranges (input r ps s a))
     rfl
   simp only [fixed i (by omega) two three,le_refl]
 
-#print axioms default_le
-#print axioms present_le
-#print axioms Omitted.transfer
-#print axioms Omitted.field
-#print axioms Ranges.lower
-#print axioms Omitted.ranges
 end Alias29.U2752.Signer.Scan.OwnerFinish

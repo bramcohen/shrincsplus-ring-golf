@@ -85,6 +85,5 @@ theorem seriesBill {rate : ℕ → Token → ℚ}
     simp only [h,true_and,h.1,paid,if_true,le_refl]
   simp only [h,false_and,if_false,le_refl]
 
-#print axioms seriesBill
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

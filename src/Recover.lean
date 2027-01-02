@@ -46,7 +46,5 @@ theorem projectCap (w : Row) (r : ℚ) (h : (w,r) ∈ AllRows.rows) :
     r * (10704/10^6) ≤ cap w := by
   simp only [AllRows.rows,List.mem_cons,List.not_mem_nil,or_false,Prod.mk.injEq] at h
   rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide +kernel
-#print axioms numbers
-#print axioms projectCap
 end
 end Short2755.Primary.RootGame.Recover

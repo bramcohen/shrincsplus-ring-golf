@@ -57,6 +57,5 @@ theorem endpoints_paid (u b n w h N m : ℕ) (R : Rows) (P : ℕ → ℕ → ℚ
   (price_bound u b n w h N R P Z d fit hr oz cost single).trans
     (blend_chord (quote_convex (by omega) hr oz op) hw hm left right)
 
-#print axioms endpoints_paid
 end
 end Uniform2754.Small

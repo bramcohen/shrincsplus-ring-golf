@@ -112,6 +112,5 @@ theorem support_group_le (k : Fin 3) {q j : ℕ} (w : WitnessV2 k q j)
     (activePairSlots w) h1 h2 w.2.2.2.2.1 w.2.2.2.2.2 Mb MU aB qB aU qU F hFl hM hb hP hd2 hd1 hdd hdp
   exact hcover.trans (hΦ.symm.le.trans hgl)
 
-#print axioms support_group_le
 end
 end Uniform2754.ChainDetailed.Product

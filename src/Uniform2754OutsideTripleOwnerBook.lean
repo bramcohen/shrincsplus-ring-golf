@@ -105,8 +105,5 @@ theorem residuals {C : Finset (Sheet n j)} (ok : covers k r C)
   rw [← sum_attach]
   exact sum_le_sum fun s _ => s.val.residual hj hn (Q s.val s.property)
 
-#print axioms orders
-#print axioms residuals
-#print axioms finiteBook
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

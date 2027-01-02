@@ -45,7 +45,5 @@ theorem rankShell (c : ℕ) (r : Ranks H) (f : Ranks H → ℚ) :
   intro x y h
   apply Prod.ext <;> funext i <;> by_cases e : i.val<c
   all_goals first | simp [clamp,e,(h i e).1,(h i e).2] | simp [clamp,e]
-#print axioms shell
-#print axioms rankShell
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

@@ -129,6 +129,5 @@ theorem groupBill (P : GroupBudget k t r W)
     exact (if_pos h).symm.le
   exact ite_nonneg (un _) le_rfl
 
-#print axioms groupBill
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Narrow

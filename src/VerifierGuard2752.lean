@@ -114,8 +114,4 @@ theorem from_ring (hp : s.pc = 6496) (ok : digit s ≤ 22) (h : Hash) :
   rw [Nat.zero_add] at run
   exact ⟨t,v,k,g,f,m,lo,hi,run⟩
 
-#print axioms valid_digit
-#print axioms from_reply
-#print axioms guard
-#print axioms from_ring
 end Alias29.U2752.Verifier.Unary

@@ -80,6 +80,4 @@ theorem restricted {X : Type} {u b : ℕ} {p : X → Path} {key : X → Fin u} {
     | pending => simp [kind] at h
     | released => simp only [kind,ageKind] at h; split_ifs at h <;> contradiction
 
-#print axioms kindUpdate
-#print axioms restricted
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.ChainHistory

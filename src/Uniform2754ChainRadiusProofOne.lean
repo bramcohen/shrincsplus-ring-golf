@@ -55,8 +55,6 @@ theorem rawOne :
     _root_.Alias29.PairLite.calcSum 0 8 1 (fun _ => 0) true 1 (fun _ => false) (fun _ => false)
       = 5705552 := by decide +kernel
 
-#print axioms rawZero
-#print axioms rootGrid
 end RankPacking
 end Duty
 end

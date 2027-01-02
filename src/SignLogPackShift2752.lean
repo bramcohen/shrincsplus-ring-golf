@@ -40,6 +40,4 @@ theorem transport_on (code : CodeAt im 0x621c strip) (run : Steps Signer.image s
     rw [Nat.add_comm k 1]
     exact one.trans (ih next done)
 
-#print axioms shift_one
-#print axioms transport_on
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Pack

@@ -32,5 +32,4 @@ theorem dualTrace {h : Hash} {s t : MachineState} {n : ℕ}
       exact ⟨(Prefix.ordinary a op step).trans left,(Prefix.ordinary b op step).trans right,
         qs,(TracePrefix.ordinary a op step).trans l,(TracePrefix.ordinary b op step).trans r⟩
 
-#print axioms dualTrace
 end Alias29.U2752.SignerLog.HT3Clear

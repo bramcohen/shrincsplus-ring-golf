@@ -65,6 +65,5 @@ theorem syntheticOffers (F : Finset (Fin n)) (i : Fin n) (nn : ∀ a,0 ≤ W a)
   have lo : (2:ℚ) ≤ F.card := by exact_mod_cast (by omega : 2 ≤ F.card)
   exact mul_le_mul_of_nonneg_right (by linarith only [lo]) nonneg
 
-#print axioms syntheticOffers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -34,6 +34,4 @@ theorem ptr_inMenu (v : Valid g) (b : Bounds g s) (hi : i < 2) :
   unfold PathWire.InMenu
   omega
 
-#print axioms ptr_half
-#print axioms ptr_inMenu
 end Alias29.U2752.Signer.Scan.Stores.Menu

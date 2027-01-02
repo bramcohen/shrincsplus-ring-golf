@@ -31,5 +31,4 @@ theorem walk (f : Ready a d s i x) (hi : i < 46) (h : Hash) :
     rw [instructions,blocks_succ,descend]
     exact ⟨t,join (join side active) tail,(frame.trans kept).trans last,exit,out,labels⟩
 
-#print axioms walk
 end Alias29.U2752.Verifier.RingWalk

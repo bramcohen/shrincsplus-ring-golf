@@ -61,6 +61,4 @@ theorem Drawn.pair (d : Drawn l a i j k step) (b : Bounds l j k step r s)
   rcases show step%2 = 0 ∨ step%2 = 1 by omega with e|e <;>
     rw [e] at ok ⊢ <;> exact ok
 
-#print axioms Forest.trail
-#print axioms Drawn.pair
 end Alias29.U2752.LogHeap.Meter

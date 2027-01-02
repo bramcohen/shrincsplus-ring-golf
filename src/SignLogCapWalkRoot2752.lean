@@ -34,5 +34,4 @@ theorem RootSetup.charge (ready : RootSetup g s u) (v : Valid g)
   rw [eq]
   exact (x.trans y).trans z
 
-#print axioms RootSetup.charge
 end Alias29.U2752.Signer.Scan.Stores.Menu

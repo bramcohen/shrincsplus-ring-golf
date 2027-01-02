@@ -73,7 +73,6 @@ def limit (base : Nat) := if base = 0x10000 then 397 else 435
 def Table (base width : Nat) (s : MachineState) : Prop :=
   ∀ k : Nat, k ≤ 11 → ∀ j : Nat, j ≤ limit base → (s.getMem (ptr base k j)).toNat = count width k j
 
-
 def block (width k sum d : Nat) := if d ≤ sum then count width k (sum-d) else 0
 
 variable {base width : Nat} {s t : MachineState} {n k sum rank out : Nat}
@@ -403,6 +402,4 @@ theorem decode : Half := by
   obtain ⟨t,steps,rest⟩ := run base width hb s n sum rank out ws tail hn pos hs valid small low high aligned h pc r p dst len ret
   exact ⟨t,_,_,steps,le_rfl,rest⟩
 
-#print axioms decode
-#print axioms run
 end Alias29.U2752.Signer.HalfUpper

@@ -82,6 +82,5 @@ theorem omitExpand (nn : ∀ a, 0 ≤ W a)
     rw [if_pos hx]
   exact sum_nonneg (fun _ _ => sum_nonneg (fun _ _ => ite_nonneg (nn a) le_rfl))
 
-#print axioms omitExpand
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

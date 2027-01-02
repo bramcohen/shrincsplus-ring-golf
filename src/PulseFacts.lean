@@ -91,7 +91,5 @@ theorem localRange (t : Fin 14) (d : ℕ) :
     change (41≤41+d ∧ 41+d<44 ∧ 41+d<43) ↔ d<2
     omega
   rw [rangeAt,←u.2.1 h];omega
-#print axioms pulseFacts
-#print axioms localRange
 end
 end Short2755.Primary.Trio.Track.Block

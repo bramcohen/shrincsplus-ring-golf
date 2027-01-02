@@ -12,11 +12,7 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
-
 
 open Census.Packed
 def ends (p : Fin 44) :=
@@ -88,6 +84,5 @@ theorem stableExit {W B r : ℕ} {T : Census.Group → Census.Tick}
     omega
   have cp : t+coarseCount n r a t≤n := by unfold coarseCount;omega
   exact (stablePool hi b0 hm q cp hr (cap _ _ cp)).trans (e m a t (by omega))
-#print axioms stableExit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

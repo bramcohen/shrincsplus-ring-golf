@@ -52,5 +52,4 @@ theorem corrected (p : Node × Node) (z : BitVec 256) (a b : Word)
   · rw [if_neg eq] at h
     simpa only [d, delta, zero, if_neg eq, zero_add] using pack_last p z a b h
 
-#print axioms corrected
 end Alias29.U2752.RootPack

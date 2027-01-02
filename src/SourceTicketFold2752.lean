@@ -90,11 +90,6 @@ theorem last_eq (h : ℕ) (v : Mask) : last q big h v = finalRows q h v big := b
     | none => rfl
     | some i => rfl
 
-#print axioms earlyFold_eq
-#print axioms lateFold_eq
-#print axioms stack_eq
-#print axioms first_eq
-#print axioms last_eq
 end TicketProduct
 end MenuDP
 end

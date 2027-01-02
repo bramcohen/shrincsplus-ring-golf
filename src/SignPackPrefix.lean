@@ -99,6 +99,4 @@ theorem run {update : Update} (digit : Digit update) (p : s.pc = 0x621c)
   · rw [mem] at m
     exact .inr ⟨pc,rd,kp.trans keep,pf.trans pr,m⟩
 
-#print axioms pathRow
-#print axioms run
 end Alias29.U2752.Signer.PackPrefix

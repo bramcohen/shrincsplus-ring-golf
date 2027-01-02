@@ -12,12 +12,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
@@ -35,7 +30,6 @@ theorem ticketEq (x : Ticket) (a b c d : ℕ)
   simp only at ok
   rcases ok with ⟨rfl,rfl,rfl,rfl⟩
   rfl
-
 
 variable (L B : ℕ) (big regular : Bool)
 def pile := catalogue 3 (ceilingDepth 3)
@@ -245,4 +239,3 @@ theorem exactCard (n : ℕ) (hn : n ≤ 14) :
   have k : floorDue 22 (Ordinary2754.cap 22) 3 22 = 160 := by decide +kernel
   rw [h,k,←tableEq]
   exact valid508 L B big regular 521 160 n (by omega)
-#print axioms exactCard

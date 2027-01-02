@@ -27,6 +27,5 @@ theorem candidateBill {D : QuotesByLoad}
   rw [actual_split, retained_exact, le_div_iff₀ (by norm_num : (0:ℚ) < 10^6),
     add_mul, div_mul_cancel₀ _ (by norm_num)]
   exact add_le_add h rest
-#print axioms candidateBill
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

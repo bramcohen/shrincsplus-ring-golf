@@ -57,5 +57,4 @@ theorem backward (pos : 0 < r.width) :
   (root_bound r pos _ (back_nn price r a h m _)).trans
     (div_le_div_of_nonneg_right (future_bound price r a h m) (by positivity))
 
-#print axioms backward
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

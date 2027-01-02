@@ -10,7 +10,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def restSlots (r : Row) (s : State) (a c : Bool) :=
   s.slots r c - (a == c).toNat
 
@@ -83,8 +82,5 @@ theorem activate_le {r : Row} {s : State} (h : Counts r s) (t i next w : ℕ) (a
   · unfold perSlot
     exact le_of_eq (by ring)
 
-#print axioms pair_part_le
-#print axioms pair_slots
-#print axioms activate_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

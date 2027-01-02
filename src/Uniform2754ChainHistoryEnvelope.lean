@@ -52,6 +52,5 @@ theorem summed {R : Type} (A : Finset R) (slot : R → ℕ) (cost : R → ℚ)
   exact le_trans (sum_le_sum fun r hr => mul_le_mul_of_nonneg_right (h (slot r)) (hc r hr))
     (fourCap (fun t => ∑ r ∈ A, envelope u b t (slot r) (kind b g) * cost r) t)
 
-#print axioms summed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.ChainHistory

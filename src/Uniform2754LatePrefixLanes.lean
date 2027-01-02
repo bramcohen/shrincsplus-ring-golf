@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
@@ -63,8 +62,6 @@ theorem decoded_lane (legal : Legal k x y tr) (hit : i ∈ (decode k x y tr).R) 
   have nz := mt (centered_lift small site).mpr ne
   simp [Pat.r,Pat.d,read_off off,eq,disp,nz]
 
-#print axioms decoded_C
-#print axioms decoded_lane
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

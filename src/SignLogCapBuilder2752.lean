@@ -83,8 +83,4 @@ theorem report {old decoded : MachineState} {n k : ℕ}
   rw [← b,← o,Nat.add_sub_cancel]
   exact run.bind fun w eq => by cases eq; exact path
 
-#print axioms accounting
-#print axioms enter
-#print axioms built
-#print axioms report
 end Alias29.U2752.LogCap

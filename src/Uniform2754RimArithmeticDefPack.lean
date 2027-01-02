@@ -81,5 +81,4 @@ theorem kernel_packed (p : Pattern) (c f i : ℕ) (hp : p.length = 4) (hc : c+f 
     simpa only [packedRanks, mul_one] using packed_bound p c f hp hc
   rw [←poolPoly_eval,packed_digit _ _ _ hb,poolPoly_coeff,kernel]
 
-#print axioms kernel_packed
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

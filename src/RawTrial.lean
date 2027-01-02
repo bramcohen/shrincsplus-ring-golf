@@ -59,7 +59,5 @@ theorem rawLoss (o : ∀ k, Ordinary (F k) (bad k))
     cases outcome F w (π i) <;> simp [pay]
   exact (payFailure α _ g (fun i => nn F w (π i)) u p lo hi).trans (add_le_add le_rfl b)
 
-#print axioms rawMarginal
-#print axioms rawLoss
 end
 end Short2755.Primary.RootGame.AllRows

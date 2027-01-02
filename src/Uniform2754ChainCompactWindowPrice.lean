@@ -108,9 +108,5 @@ theorem boundOffer (rates : Rates k t r W ρ)
   exact sum_le_sum fun i hi => (localOffer rates hc).trans
     (mul_le_mul_of_nonneg_left (paid i hi) (nonneg i c))
 
-#print axioms splitBill
-#print axioms boundOffer
-#print axioms localOffer
-#print axioms shiftedBill
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Length

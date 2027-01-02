@@ -79,7 +79,5 @@ theorem Issues.next (ok : Issues entry h m mark V (n+1) i j fs) (loaded : Loop.L
     | inl f => rw [ev] at ok; exact ok
     | inr => trivial
 
-#print axioms Issues.active
-#print axioms Issues.next
 end
 end Alias29.U2752.LogCap

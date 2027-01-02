@@ -98,8 +98,6 @@ theorem captured {T : Finset (Fin n)} (h : pinned36 k x b T) (l : B≤36) (i : F
     · rw [a.2] at v;contradiction
     exact lateStamp l (lastMark a.2 v)
   exact byProbe (by omega) (q:=.last d) trivial (y d)
-#print axioms captured
-#print axioms anchor
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

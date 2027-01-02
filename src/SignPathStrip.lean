@@ -103,9 +103,4 @@ theorem owner_keeps (out : OwnerPath.Output (owner k) r (ownerStart k) ps s t) :
       (OwnerPath.untouched_of_outside (by rw [total]; decide) x (.inr le))
   exact Prod.ext (keep _ (.inl rfl)) (keep _ (.inr rfl))
 
-#print axioms top_strip
-#print axioms lower_strip
-#print axioms owner_strip
-#print axioms lower_keeps
-#print axioms owner_keeps
 end Alias29.U2752.Signer.Scan.PathWire

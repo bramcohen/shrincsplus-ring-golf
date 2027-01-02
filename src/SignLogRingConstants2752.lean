@@ -40,7 +40,4 @@ theorem FieldConstants.initial (input : ShrincsGolf.Input legacy2752.sizes .sign
     FieldConstants (initialState legacy2752 .sign input) :=
   ⟨loaded_bank input,loaded_radix input⟩
 
-#print axioms move_reads
-#print axioms FieldConstants.keep
-#print axioms FieldConstants.initial
 end Alias29.U2752.SignerLog.Scan.TargetStages

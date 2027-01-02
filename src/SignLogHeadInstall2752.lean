@@ -109,5 +109,4 @@ theorem install (code : CodeAt im (start l) (words l)) (shared : CodeAt im 0x3be
   exact ⟨_,_,_,(first.trans middle).trans last,join (join q₁ q₂) q₃,by omega,by omega,
     completed h zero keep flag⟩
 
-#print axioms install
 end Alias29.U2752.LogHeap

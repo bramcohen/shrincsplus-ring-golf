@@ -63,6 +63,5 @@ theorem perTape (b e : List D) (hb : b.length = L) (he : e.length = N)
   simp only [Rat.cast_add,ENNReal.ofReal_add (Rat.cast_nonneg.mpr pos)
     (Rat.cast_nonneg.mpr (leaveNN covered q N b e _)),expectedValue_add,ev_const]
   exact le_rfl
-#print axioms perTape
 end
 end Short2755.Primary.RootGame.Counter92

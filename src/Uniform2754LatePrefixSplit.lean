@@ -52,5 +52,4 @@ theorem split_sum (mask : I → ℕ) (l : List I) (hl : l.Nodup) (f : Marks → 
     have off : i ∉ T := fun h => nm (mem_powerset.mp ht h)
     simp only [partitionMarks,if_neg off,mem_insert_self,if_true,partition_insert mask T no]
 
-#print axioms split_sum
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

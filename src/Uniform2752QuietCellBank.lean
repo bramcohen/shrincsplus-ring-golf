@@ -42,7 +42,5 @@ theorem CellTableCV2.bounds_bank (T : CellTableCV2 k i)
       Load.unitCap k * (T.toC.toData hfeeAt (T.model_bank hG) rootCost).diagRoot :=
   T.bounds hfeeAt (T.model_bank hG) rootCost
 
-#print axioms CellTableCV2.model_bank
-#print axioms CellTableCV2.bounds_bank
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

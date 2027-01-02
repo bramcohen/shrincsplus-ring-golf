@@ -61,7 +61,6 @@ theorem physicalFinish {H : Heap} {s : MachineState} {h : Hash} (p : Place) (at0
       obtain ⟨tag,rs,w,tail⟩ := ih _ _ less first.seek first.caller hit.shape active lk
       exact ⟨tag,_,w,first.append tail⟩
 
-#print axioms physicalFinish
 end Alias29.U2752.LogHeap.Logical.Traverse
 
 namespace Alias29.U2752.SignFloor
@@ -112,5 +111,4 @@ theorem physicalReport {old dec s : MachineState} {p : Place} {n k : Nat} {l : L
       exact .inr zero
     | some G => exact .inl (show Won l I G t from done.result).one
 
-#print axioms physicalReport
 end Alias29.U2752.SignFloor

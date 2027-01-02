@@ -84,5 +84,4 @@ theorem advance (a : Live s u l v g i.val ys) (lo : g.head.val ≤ i.val)
     · rw [if_pos rfl]; exact top
     · rw [if_neg h.ne]; exact (rest j h).trans (a.bank.bit j h)
 
-#print axioms advance
 end Alias29.U2752.Verifier.Absorb

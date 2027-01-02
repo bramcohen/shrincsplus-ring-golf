@@ -12,16 +12,12 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 namespace PackedRow
 open Signed
 
-
 variable {g : H → Status} {r : H → Choice} {b : H → Run} {d : Fin 4} {u w : ℕ}
-
 
 open Wide.History2754.Draws
 
@@ -95,7 +91,6 @@ theorem ageInside (h : Clear g (Choice.plain ∘ p) b) (ok : Well 7 g) (j : ↥C
     · rename_i e'; exact (k (Status.released.inj e').1).elim
     simp [high,e,f,endUnits,Cohorts.released,safe,k]
 
-#print axioms ageInside
 end PackedRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
@@ -111,16 +106,12 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 namespace PackedRow
 open Signed
 
-
 variable {g : H → Status} {r : H → Choice} {b : H → Run} {d : Fin 4} {u w : ℕ}
-
 
 open Wide.History2754.Draws
 
@@ -129,7 +120,6 @@ variable {h : Clear g r b}
 variable {p : H → Run}
 local notation "CO" => Assignment.common (Choice.plain ∘ p) b
 local notation "AF" => Cohorts.moved 7 g p
-
 
 theorem ageTotal (h : Clear g (Choice.plain ∘ p) b) (ok : Well 7 g) :
     (∑ j,aged g (Choice.plain ∘ p) b j) =
@@ -168,7 +158,6 @@ theorem restrictedRelease {k : ℕ} (lt : k<7) :
     simp [Assignment.common,openOwners,entered,z,y,e,Status.live]
   simp [z]
 
-#print axioms ageTotal
 end PackedRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
@@ -184,16 +173,12 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 namespace PackedRow
 open Signed
 
-
 variable {g : H → Status} {r : H → Choice} {b : H → Run} {d : Fin 4} {u w : ℕ}
-
 
 open Wide.History2754.Draws
 
@@ -202,7 +187,6 @@ variable {h : Clear g r b}
 variable {p : H → Run}
 local notation "CO" => Assignment.common (Choice.plain ∘ p) b
 local notation "AF" => Cohorts.moved 7 g p
-
 
 def five (N a h y l : ℕ) : List Assignment.Block :=
   [⟨h,4/2048,1⟩,⟨a-h,2/2048,1⟩,⟨l,4/2048,0⟩,⟨y-l,2/2048,0⟩,⟨N-a-y,1/2048,0⟩]
@@ -266,7 +250,6 @@ theorem fivePartition [Fintype T] {A F Y L : Finset T} {Z : T → ℕ}
   rw [sdiff_self]
   exact Assignment.Partition.empty
 end
-#print axioms fivePartition
 end PackedRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
@@ -282,16 +265,12 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 namespace PackedRow
 open Signed
 
-
 variable {g : H → Status} {r : H → Choice} {b : H → Run} {d : Fin 4} {u w : ℕ}
-
 
 open Wide.History2754.Draws
 
@@ -300,8 +279,6 @@ variable {h : Clear g r b}
 variable {p : H → Run}
 local notation "CO" => Assignment.common (Choice.plain ∘ p) b
 local notation "AF" => Cohorts.moved 7 g p
-
-
 
 def subsetOf (Y : Finset H) : Finset ↥CO := univ.filter fun i => i.val ∈ Y
 def freshSix (g : H → Status) := subsetOf (p:=p) (b:=b) (Cohorts.released 6 g)
@@ -399,7 +376,6 @@ theorem promotions (h : Clear g (Choice.plain ∘ p) b) (ok : Well 7 g)
     rw [unitsAt,if_neg v]
     unfold priceOf
     split_ifs <;> norm_num
-#print axioms promotions
 end PackedRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
@@ -415,16 +391,12 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 namespace PackedRow
 open Signed
 
-
 variable {g : H → Status} {r : H → Choice} {b : H → Run} {d : Fin 4} {u w : ℕ}
-
 
 open Wide.History2754.Draws
 
@@ -433,8 +405,6 @@ variable {h : Clear g r b}
 variable {p : H → Run}
 local notation "CO" => Assignment.common (Choice.plain ∘ p) b
 local notation "AF" => Cohorts.moved 7 g p
-
-
 
 local notation "X" => freshSix (p:=p) (b:=b) g
 local notation "F" => flaggedSix (p:=p) (b:=b) g
@@ -481,8 +451,6 @@ theorem oldUpper :
       (card_union_le _ _).trans (Nat.add_le_add w (card_le_card inter_subset_left))⟩
   exact ⟨v,w⟩
 
-#print axioms sixExact
-#print axioms oldUpper
 end PackedRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
@@ -498,16 +466,12 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 namespace PackedRow
 open Signed
 
-
 variable {g : H → Status} {r : H → Choice} {b : H → Run} {d : Fin 4} {u w : ℕ}
-
 
 open Wide.History2754.Draws
 
@@ -517,13 +481,10 @@ variable {p : H → Run}
 local notation "CO" => Assignment.common (Choice.plain ∘ p) b
 local notation "AF" => Cohorts.moved 7 g p
 
-
-
 local notation "X" => freshSix (p:=p) (b:=b) g
 local notation "F" => flaggedSix (p:=p) (b:=b) g
 local notation "L" => subsetOf (p:=p) (b:=b) (old d g)
 local notation "M" => subsetOf (p:=p) (b:=b) (flagged d g)
-
 
 def terminal (q : ℕ) (d : Fin 4) (seven eight : Marked)
     (sent act live late hit : ℕ) : Cell :=
@@ -602,7 +563,6 @@ theorem toTerminal (ok : Well 7 g) (hr : p ∈ Wide.available u 7 g)
   simp only [duePaid]
   rfl
 
-#print axioms toTerminal
 end PackedRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
@@ -618,16 +578,12 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 namespace PackedRow
 open Signed
 
-
 variable {g : H → Status} {r : H → Choice} {b : H → Run} {d : Fin 4} {u w : ℕ}
-
 
 open Wide.History2754.Draws
 
@@ -654,7 +610,6 @@ theorem validated : Bands.Cohorts.ChainRim.Direct guide candidate := by
   rw [hP,nextMarks well hr 7 rfl m tr.ne']
   exact fun _ => le_max_right ..
 
-#print axioms validated
 end PackedRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

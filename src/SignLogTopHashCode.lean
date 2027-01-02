@@ -13,5 +13,4 @@ set_option autoImplicit false
 theorem top_hash_code : CodeAt image 0x5b40 TopHash.code :=
   codeAt (show CodeAt Signer.image 0x5b40 TopHash.code from TopHash.signerLegacy) (by decide +kernel)
 
-#print axioms top_hash_code
 end Alias29.U2752.SignerLog

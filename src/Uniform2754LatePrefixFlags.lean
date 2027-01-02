@@ -47,6 +47,4 @@ theorem compatible_pack (r : Row) (s : State) (n recent x y z w : ℕ)
   simp only [compatible, Bool.and_eq_true,beq_iff_eq,decide_eq_true_eq]
   split <;> omega
 
-#print axioms flag_update
-#print axioms compatible_pack
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

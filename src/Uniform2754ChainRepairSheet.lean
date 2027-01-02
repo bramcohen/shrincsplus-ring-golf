@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 structure Sheet (n : ℕ) where
@@ -67,7 +66,6 @@ theorem fromBoth {p r : Roles n} (f : front p=front r) (b : back p=back r) : p=r
   obtain ⟨rfl,rfl,_⟩ := f
   obtain ⟨rfl,rfl,rfl⟩ := b
   rfl
-#print axioms splitOrder
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

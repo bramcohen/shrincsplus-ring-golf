@@ -74,11 +74,5 @@ theorem sameOwed (l : Layout h A c s) (next : Layout h A (bump c j 1) u)
   rw [paused l lo hi draw a.seen (pauseRow l hi draw a ptr),
     paused next lo hi d b.seen (pauseRow next hi d b saved)]
 
-#print axioms freshBalance
-#print axioms pausedBalance
-#print axioms ScanBalance.after
-#print axioms ScanBalance.empty
-#print axioms ScanBalance.hit
-#print axioms sameOwed
 end Reserve
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

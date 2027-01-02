@@ -39,7 +39,6 @@ theorem liveLoad (r : FullFits b g w) (h : weight g u b p ≠ 0) :
   have := r.x
   omega
 
-
 def tariff (u b q : ℕ) (w : Window) (i j : Bool) (F : Scalar) (e l : ℕ) :=
   if w.k+w.x+e+l ≤ q then
     max 0 (shared u b q (clip w) i j (fun a => if a then l else e)
@@ -70,6 +69,5 @@ theorem step (h : LegalFits b g w) (hu : Width u) (hb : b < 11)
   split
   · exact le_max_left ..
   exact le_rfl
-#print axioms step
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty

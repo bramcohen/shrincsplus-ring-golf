@@ -139,9 +139,5 @@ theorem witnessedPinnedS (P : _root_.Alias29.U2754.DigestP.Point) {H : ℕ} (hE 
       ⟨Wide.data h, clean hE P hK L, w, hw, size, _, Wide.Scan2754P.once P h t hK, n, hn, paid⟩
     exact WeakCase.bound P hS hK F b (by omega)
 
-#print axioms rowWindow
-#print axioms rowWindow_pinned
-#print axioms windowField_of_rows
-#print axioms witnessedPinnedS
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

@@ -79,8 +79,6 @@ theorem carry_at (l : Layer) : CodeAt image (atOp l 23) (carry l) := by
   rw [← eq]
   exact CodeAt.sub (body_at l) 23 13 (by cases l <;> decide)
 
-#print axioms body_at
-
 end
 
 /-! The pointers come from each successful tree call. The selected
@@ -203,8 +201,6 @@ theorem start (pc : s.pc = entry l) (base : s.getReg .x2 = 0x18d0)
       rw [base]; exact row
     · change s.getMem (s.getReg .x2 + 56) = _
       rw [base]; exact path
-
-#print axioms start
 
 end
 
@@ -333,8 +329,6 @@ theorem Cursor.load (cur : Cursor l r j p m d s) (hj : j ≤ depth l r)
     rw [hit.other]
   · change v.getMem (v.getReg .x18+8) = v.getMem _
     rw [hit.other]
-
-#print axioms Cursor.load
 
 end
 

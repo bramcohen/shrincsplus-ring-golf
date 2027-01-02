@@ -27,18 +27,15 @@ theorem reachableBest (u b : ℕ) (x : Bits 4) (i j : Bool) (g : (Fin q) → Sta
   exact mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_left (p _ _ _ o) (nonnegAvg _)) (prod_nonneg fun _ _ => costPos ..)
 
-
 def unfoldTo (u b : ℕ) (x : Coin) (Y : Bill (Fin q)) : ℕ → Local (Fin q)
   | 0 => fun i _ => Y i
   | n+1 => linear u (b-(n+1)) (word x (b-(n+1))) best (unfoldTo u b x Y n)
-
 
 theorem unfoldPos {Y : Bill (Fin q)} (u b : ℕ) (x : Coin) (h : ∀ i g, 0 ≤ Y i g)
     (n : ℕ) : ∀ i j g, 0 ≤ unfoldTo u b x Y n i j g := by
   induction n with
   | zero => exact fun i _ => h i
   | succ n ih => exact fun i j g => positive _ _ _ _ i j g ih
-
 
 section
 variable {q : ℕ} (u b : ℕ) (U : Coin → Bill (Fin q))
@@ -106,7 +103,6 @@ variable {q : ℕ} {b : ℕ} {k : Fin 3}
 def owner (u b : ℕ) (x : Coin) (Y : Bill (Fin q)) : Quotes (Fin q) :=
   fun c => unfoldTo u b x Y (b-c)
 
-
 theorem initial (K : Finset (Fin q)) : Unique 0 (rootGroup K) := by
   refine ⟨Cut.initial K,?_⟩
   intro i j _ _ e _
@@ -123,7 +119,6 @@ theorem move (u : ℕ) (x : Coin) (Z : Bill (Fin q))
     rw [show b-(n+1)+1=b-n by omega]
     exact ih (by omega)
 
-
 end
 variable {q : ℕ} {u b : ℕ}
    {U : Coin → Bill (Fin q)} {Q : Quotes (Fin q)}
@@ -138,10 +133,8 @@ theorem combineRoot (t : Table u b U Q) (hb : b≤11) :
   rw [Nat.sub_self] at q
   exact mul_le_mul_of_nonneg_left (q (initial K)) (by positivity)
 
-
 variable {k : Fin 3} {z : Core k} {F : Fee (Fin q)} {Y : Bill (Fin q)}
 
-#print axioms combineRoot
 end Single.Prefix.Mixed.Phys
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

@@ -66,7 +66,6 @@ theorem emittedPaid (l : B≤44) (sub : s⊆slotsHere d.w.width d.w.depth) (e : 
   intro i u
   change i∈S at u
   simpa only [makePaid,if_pos u] using (e.2.2.1 i u).2
-#print axioms emittedPaid
 end Plan
 namespace Chart
 variable {B a m : ℕ} {p : ℚ}
@@ -91,7 +90,6 @@ theorem weightedTotal {I : Type} (z : Scale) (lo : 29 ≤ n) (hi : n ≤ 73)
   unfold probability
   rw [←linear W w (fun i b => Masks.ind ((C i).row f g m x b))]
   exact avgMono (cov x)
-#print axioms weightedTotal
 end Chart
 end AnyCut
 end Suffix

@@ -56,8 +56,5 @@ theorem TopRun.triple (run : TopRun x d a t) (r : Retained x d w z s i) :
   rw [show BitVec.ofNat 64 (8*0) = 0#64 from rfl,BitVec.add_zero]
   exact x0
 
-#print axioms Paid.topSuffix
-#print axioms TopRun.columns
-#print axioms TopRun.triple
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

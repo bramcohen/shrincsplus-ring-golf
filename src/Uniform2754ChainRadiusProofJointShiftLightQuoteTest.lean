@@ -15,41 +15,23 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
 
-
 set_option maxHeartbeats 4500000
-
-
-
 
 open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open PhysicalSum.ChainRim.PackedRow.MenuDP
 
-
 set_option maxHeartbeats 7500000
 set_option maxRecDepth 44000
 
-
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
 
-
-
-
-
-
 open Wide.History2754.Draws
-
-
-
 
 theorem bareRankZero : ∀ v : Mask, v ≠ univ → cubeRank 0 v 0 0 0 = 0 := by decide +kernel
 
@@ -85,7 +67,6 @@ theorem emptyQuote (R : ℕ) (d : Fin 4) (l : Mask) (b A D k : ℕ) (a : Bool)
 theorem quoteSample : quoteFees (2^500) 3 0 {0} 0 2 0 0 0 0 true 2 0 = 0 :=
   emptyQuote _ _ _ _ _ _ _ _ (by decide +kernel)
 
-#print axioms quoteSample
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

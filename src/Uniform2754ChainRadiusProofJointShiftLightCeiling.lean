@@ -34,7 +34,6 @@ namespace Later
 
 open WideFinal
 
-
 def ceilingTerm (i : Fin 3) (d : Fin 4) (w : Window) (x : ℕ) :=
   let E := x%4
   let L := x/4
@@ -68,8 +67,6 @@ theorem ceilingProbe :
     let x := ceilingThree 0 0 false false ⟨0,0,0,0,0,0,0⟩
     0 < x ∧ x * 10^14 ≤ rowUnit gridUnit 3 := by decide +kernel
 
-#print axioms applyCeiling
-#print axioms ceilingProbe
 end Later
 end Reuse
 end

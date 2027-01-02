@@ -43,7 +43,5 @@ theorem full_law :
   rw [ShrincsGolfCandidate.Match.ex_prod] at h
   exact h
 
-#print axioms agree
-#print axioms full_law
 end
 end Alias29.U2754.Images

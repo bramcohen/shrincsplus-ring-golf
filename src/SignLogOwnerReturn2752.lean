@@ -54,5 +54,4 @@ theorem Typed.path (shared : Layout im) (typed : Typed s) (h : Hash) :
   refine ⟨_,_,beginRun.trans path,by omega,ret,?_⟩
   exact (show (1 : Word) ≠ 0 by decide)
 
-#print axioms Typed.path
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

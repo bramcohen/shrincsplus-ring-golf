@@ -66,7 +66,6 @@ theorem rate_le (L : Book) (ok : L.valid) (hp : 36 ≤ p.val) {n : ℕ} (hn : n 
   exact mul_le_mul_of_nonneg_right (constant_le (height hp) (by omega) (he.2.trans hn))
     (mul_nonneg (by norm_num) (z.2.coeffNN _ _))
 
-#print axioms rate_le
 end RouteDigits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

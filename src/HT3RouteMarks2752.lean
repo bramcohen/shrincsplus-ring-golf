@@ -121,8 +121,4 @@ theorem Signer64.caller (r : Signer64 sk h entry s v x z y p q i j n)
   ⟨⟨stack.trans r.control.stack, fun a ha => (frame a ha).trans (r.workspace.frame a ha)⟩,
     r.pads.trans pads, pads.zero r.zero⟩
 end
-#print axioms signer_route64_values
-#print axioms Signer64.cuts
-#print axioms Signer64.extend
-#print axioms Signer64.caller
 end Alias29.U2752.HT3.Launch

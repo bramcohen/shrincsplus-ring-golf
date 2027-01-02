@@ -78,6 +78,4 @@ theorem Staged.append (b : Staged l a j s)
     simp only [Account.bump,if_neg ne.symm]
     exact ⟨_,_,peer⟩
 
-#print axioms Arena.stage
-#print axioms Staged.append
 end Alias29.U2752.LogHeap.Meter

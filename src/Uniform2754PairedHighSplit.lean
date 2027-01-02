@@ -27,5 +27,4 @@ theorem joinPieces {u b q D : Nat} {B C : Rates} {A : Arrivals} {k : Nat}
   have v := List.all_eq_true.mp r (x-6) (List.mem_range.mpr (by omega))
   rw [Nat.add_sub_of_le (by omega : 6 ≤ x)] at v
   exact v
-#print axioms joinPieces
 end Alias29.PairLite.Tape.P2Kernel.Tile

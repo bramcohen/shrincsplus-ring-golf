@@ -25,5 +25,4 @@ theorem packedAB_eval (p : Pattern) (c f B : ℕ) :
       z.2.2 * (z.1 + z.2.1 * B)^c).sum = packedRanks p c f B :=
   (weightedAB_eval (fastRanks p) c f B).trans (readRanks_eq p c f B)
 
-#print axioms packedAB_eval
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

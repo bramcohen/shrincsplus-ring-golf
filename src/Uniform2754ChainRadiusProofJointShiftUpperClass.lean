@@ -28,7 +28,6 @@ theorem wideReady (a : Fin 6) (ha : a.val < 5) :
   · exact PairLite.full40
   · exact False.elim ((by decide : ¬((5:Fin 6).val<5)) ha)
 
-
 section
 variable (u b k e l : ℕ) (i seen out : Bool) (tag : Fin 4)
 theorem upperLimit :
@@ -54,7 +53,6 @@ theorem upperLimit :
     simpa only [fromBits,Equiv.apply_symm_apply] using (freeAtEq u b k n v 1 (fromBits m)).symm
   simp only [G,g,PairLite.limit,trio,f]
   rfl
-
 
 end
 
@@ -97,6 +95,5 @@ theorem upperRead (u b k e l s : ℕ) (hb : b ≤ 7) (hp : k+e+l ≤ 28)
   unfold g at z ⊢
   rw [←upperPoly] at z ⊢
   exact polyExtract z (by simp [populationSize,lanes];omega)
-#print axioms upperRead
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

@@ -180,9 +180,4 @@ theorem descendRun (a : Parent s j n) (pc : s.pc = h.seek)
   rw [loc,Nat.mul_zero,BitVec.add_zero] at next
   exact ⟨_,run,next,node,keep⟩
 
-#print axioms seekRun
-#print axioms joinRun
-#print axioms nodeTest
-#print axioms parentJoin
-#print axioms descendRun
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.First

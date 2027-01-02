@@ -56,7 +56,5 @@ theorem joint_scale (P : _root_.Alias29.U2754.DigestP.Point)
       (1+1/10^6)*(μ.ev (sumAt (lit (cutoff P) (liftScore x P))))^2 := by
   rw [lit_scale,pair_scale,sum_scale,mul_pow,mul_left_comm (1+1/10^6:ℚ)]
   exact mul_le_mul_of_nonneg_left joint (sq_nonneg _)
-#print axioms joint_scale
-#print axioms bill_scale
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

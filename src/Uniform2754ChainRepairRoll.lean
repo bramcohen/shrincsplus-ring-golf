@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open Paired
 namespace Credit
@@ -64,7 +63,6 @@ theorem asPin (h : holds w s D c) (l : 26 ≤ s) (stop : s+4≤36)
   | pin d u m =>
     exact Single.cross (n:=u.n) ⟨h.2.2.1,h.2.2.2⟩ (k:=s+t.d.val) (q:=t.n) (by have := h.2.1;omega)
       (by omega) t.small (Subset.refl _) e
-#print axioms asPin
 end Credit
 end Coins
 end

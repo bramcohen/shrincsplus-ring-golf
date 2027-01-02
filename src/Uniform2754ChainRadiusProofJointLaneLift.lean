@@ -109,7 +109,6 @@ theorem sharedMix {n live δ h t : ℕ} (eq : live+δ+t+h=n) (p : ℕ) (v : Mask
       fun i => a * liftRow 1 f δ i := by funext i;exact liftMul .. 
   rw [pull _ (fun i => sleepy (bare u) (live-u) (live-u) i),liftMul _ _ _ t j]
   ring
-#print axioms sharedMix
 end Joint
 end LatePair
 end Duty

@@ -84,8 +84,4 @@ theorem steps (P : MachineState → Prop)
   | @step u v w i k c hf ho _ ih =>
     exact .step ((same u hs).trans hf) ho (ih (keep u v i hs hf ho))
 
-#print axioms fetch_eq
-#print axioms codeAt
-#print axioms steps
-
 end Alias29.U2752.SignerLog

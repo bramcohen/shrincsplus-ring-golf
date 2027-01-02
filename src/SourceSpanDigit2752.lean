@@ -54,8 +54,6 @@ theorem spanDigit_eq (F : RawFee) (q K j b p l : ℕ) (W : ℕ → ℕ) :
   simp only [spanRead_eq] at h
   exact h
 
-#print axioms spanRead_eq
-#print axioms spanDigit_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

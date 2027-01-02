@@ -34,5 +34,4 @@ theorem checked : ∀ e : Fin 29, ∀ i flag neg, good e.val i flag neg := by
   have r : e.val = 25 + (e.val-25) := by omega
   rw [r]
   exact set5 ⟨e.val-25,by omega⟩
-#print axioms checked
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending.Double

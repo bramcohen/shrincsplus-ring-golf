@@ -109,6 +109,4 @@ theorem Snap.insert (seek : CodeAt im b TopSeek.code)
     · unfold portArea; simp
     · unfold listArea; simp; omega
 
-#print axioms Snap.insert
-
 end Alias29.U2752.SignerLog.HT3Walk

@@ -187,8 +187,5 @@ theorem gives_up_run (cj : RunJob s m D mark visit) (loaded : Loaded s m)
 
 end
 
-#print axioms rates_run
-#print axioms moves_run
-#print axioms gives_up_run
 end
 end Uniform2752.GiveUp

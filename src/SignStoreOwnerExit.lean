@@ -152,9 +152,4 @@ theorem stop_reject (pc : s.pc = h.miss + 4)
   obtain ⟨t,j,p,a,l⟩ := link_reject e (x.trans stop)
   exact ⟨t,q.trans j,p,a.trans b,fun z => (l z).trans (m z)⟩
 
-#print axioms link_retry
-#print axioms link_reject
-#print axioms return_retry
-#print axioms miss_retry
-#print axioms stop_reject
 end Alias29.U2752.Signer.Scan.Stores.Owner

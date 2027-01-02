@@ -165,8 +165,5 @@ theorem cstPhysV2_term (k : Fin 3) (q : ℕ) (Oexact : ExactOffers) (G : Mix.Sta
   have hle := NNRat.coe_le_coe.mpr (Finset.sup_le hsup)
   rw [hGnn] at hle
   nlinarith [hle]
-#print axioms suffixScoreAtV2_eleven_coe
-#print axioms kEndV2_eq_k
-#print axioms cstPhysV2_term
 end
 end Uniform2754.ChainDetailed.Product

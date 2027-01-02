@@ -155,6 +155,4 @@ theorem from_ring_second (q : Hash) (a : Menu.Parameters s) (pc : s.pc = 0x69cc)
   obtain ⟨z,move,second⟩ := resumed.second (pair.after_menu visit.entry out)
   exact ⟨_,.steps move (.next ⟨u,resumed,move,second⟩)⟩
 
-#print axioms Resumed.second
-#print axioms from_ring_second
 end Alias29.U2752.Signer.Scan.Stores.Owner

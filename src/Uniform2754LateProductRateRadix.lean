@@ -33,5 +33,4 @@ theorem read_fixed {u b k e l s R : ℕ} {i o : Bool} {t : Fin 3}
   refine Eq.trans ?_ (z.trans (src.trans (fetchEq u b e l L i o t k s hk hs)).symm)
   simp only [Raw.readRate,same_matrix,unpackAt,L]
 
-#print axioms read_fixed
 end Uniform2754.LateProduct.Fast

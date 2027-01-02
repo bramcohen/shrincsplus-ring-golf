@@ -72,5 +72,4 @@ theorem edges_expand (price : Price) (r : Row) (t : Nat) (s : State) (w : Nat) :
   rw [scale_moves, List.flatMap_map, List.flatMap_map]
   rfl
 
-#print axioms edges_expand
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

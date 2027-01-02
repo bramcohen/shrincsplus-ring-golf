@@ -71,7 +71,5 @@ theorem forced (j d n : ℕ) (r : Ticket) (h : j+1+n ≤ 46) :
     · exact q
     rw [toggleTurn,toggleTurn,if_neg (by omega),if_neg (by omega)]
     exact q
-#print axioms forced
-#print axioms resample
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

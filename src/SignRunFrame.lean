@@ -78,5 +78,4 @@ theorem Run.outside (run : Run q s t n) (bad : OutsideMemory x) : t.getMem x = s
   | hash _ _ arg _ => exact hash_keeps bad arg _
   | trans _ _ ih jh => exact jh.trans ih
 
-#print axioms Run.outside
 end Alias29.U2752.Signer.Scan.RingRows

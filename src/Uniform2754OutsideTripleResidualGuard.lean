@@ -96,8 +96,5 @@ theorem edgeGuardNumeric : tableCost (edgeRow 0) * 10^6 ≤ 43851 * 10^27 := by
   exact (mul_le_mul_of_nonneg_right edgeGuard (by norm_num : (0:ℚ) ≤ 10^6)).trans
     (by decide +kernel)
 
-#print axioms screenBill
-#print axioms residualGuardNumeric
-#print axioms edgeGuardNumeric
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

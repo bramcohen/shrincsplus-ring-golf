@@ -92,10 +92,4 @@ theorem passZip_drop_split (zs : List Job) (ss : List Nat) (lo k : Nat)
     simpa [List.drop_drop] using h2
   exact passZip_take_drop (zs.drop lo) (ss.drop lo) k h1 h2'
 
-#print axioms single_eq
-#print axioms pair
-#print axioms append
-#print axioms agree
-#print axioms chainZip
-#print axioms passZip_drop_split
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion.Direct

@@ -65,11 +65,6 @@ theorem advance_spec {B u x : ℕ} {m : Mix} (pos : 0 < B) (h : m.small)
   intro i hi
   rw [advance,low _ hi,eq,digit_shift pos,digit_shift pos]
 
-#print axioms input_eq
-#print axioms input_le
-#print axioms low
-#print axioms clipped
-#print axioms advance_spec
 end Packed.Triangle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

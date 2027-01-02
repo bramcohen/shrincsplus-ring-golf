@@ -83,10 +83,4 @@ theorem Atom.second (p : Place) (a : Atom) :
   simp only [secondWord,unpackWord,BitVec.extractLsb'_toNat,Nat.shiftRight_eq_div_pow,
     Atom.read,Nat.mul_one]
 
-#print axioms Atom.bound
-#print axioms Atom.code_inj
-#print axioms Atom.read
-#print axioms Atom.query_inj
-#print axioms Atom.first
-#print axioms Atom.second
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel

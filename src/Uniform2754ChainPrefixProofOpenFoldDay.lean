@@ -11,25 +11,14 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
-
-
-
-
-
 
 open GapEdges
 
 open LateCount LateCount.Full Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
 
-
-
-
-
 open Forest Forest.Walk
-
 
 variable {g : ℕ} {y : ℤ} {p : ℚ}
 def includesDay (n g : ℕ) (y : ℤ) (L : Finset Boundary) :=
@@ -59,7 +48,6 @@ theorem foldDay (n : ℕ) (pg : 0 < g) (ly : 0 ≤ y) (ry : y+g ≤ 2048)
     Walk.clean (by omega : 0 < (g:ℤ)) ((hx a).mp ha).1 ((hy b).mp hb).1)]
   exact mul_le_mul lx hY (sum_nonneg fun b hb => walkNN r ((hy b).mp hb).1)
     (l.nonneg _ _ (by omega) (by omega) (by omega) ly)
-#print axioms foldDay
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

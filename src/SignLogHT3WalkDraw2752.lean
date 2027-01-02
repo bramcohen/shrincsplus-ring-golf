@@ -140,5 +140,4 @@ theorem draw_scan (c : CodeAt im b TopSeek.code) (pc : s.pc = loc b 24) (mode : 
     simp only [TopSeek.rowCost, lazy, Bool.false_eq_true, if_false]; omega
   exact ⟨t, k, rc ▸ run, rest⟩
 end
-#print axioms draw_scan
 end Alias29.U2752.SignerLog.HT3Walk

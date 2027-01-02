@@ -14,18 +14,12 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
 
-
 set_option maxHeartbeats 4500000
-
 
 def away (a : Fin 4 → Bool) : Flags := ![false,false,a 0,a 1,a 2,a 3]
 def near (a : Fin 2 → Bool) : Flags := ![a 0,a 1,false,false,false,false]
@@ -105,7 +99,6 @@ theorem splitLanesEq (b A : ℕ) (F : OwnerFee) :
   · exact project n d w E L away awayBits (awayOK n d w E L) _ (fun f => rfl)
   · exact project n d w E L near nearBits (nearOK n d w E L) _ (fun f => rfl)
   · exact project n d w E L near nearBits (nearOK n d w E L) _ (fun f => rfl)
-#print axioms splitLanesEq
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

@@ -53,7 +53,5 @@ theorem validAtOff_point2752_36 :
   · exact valid_of_rowOkG 21150 1150 40000 19573 Dpt Fpt36 _ _ (by rw [Dpt_N, Fpt36_eq]; exact rowOkG_N)
   · exact valid_of_rowOkG 21150 1150 40000 19573 Dpt Fpt36 _ _ (by rw [Dpt_O, Fpt36_eq]; exact rowOkG_O)
 
-#print axioms Fpt36_eq
-#print axioms validAtOff_point2752_36
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P.FundedOffPoint

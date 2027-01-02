@@ -87,8 +87,4 @@ def equalOff {w : Row} (hw : w ∈ tightTable) {price other : ℚ}
     linarith only [bound]
   · simp only [List.map_nil,List.sum_nil,zero_add,two]
     linarith only [room,(fits w hw).2.2]
-#print axioms exactMix
-#print axioms fillOK
-#print axioms fits
-#print axioms equalOff
 end Short2755.Primary.PairJoint

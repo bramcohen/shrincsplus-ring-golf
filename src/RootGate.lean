@@ -176,7 +176,5 @@ theorem size : Fintype.card Guard = 1020 := by
   rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_fin]
   decide +kernel
 
-#print axioms singleOwner
-#print axioms size
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal

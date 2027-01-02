@@ -4,7 +4,6 @@ open Finset Contacts Paths _root_.Alias29.Radix
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 12000
 
-
 noncomputable section
 namespace Higher
 variable (u b n N : ℕ) (A : Deck) (C : Switches) (P : PartialPage)
@@ -40,7 +39,6 @@ theorem advanceOK (hu : Width u) (hn : n ≤ N)
     exact poolOK u b n N A P h bits k r i 0
   exact fun _ e => nomatch e
 
-#print axioms advanceOK
 end Higher
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse

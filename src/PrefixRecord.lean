@@ -54,6 +54,5 @@ theorem insertTrack (c : J → ℕ) (H : Body c) (j k : J) (x : Choice)
     change Equiv.cast (congrArg Bucket d) (insertAt c k H x j) = H j at g
     rw [←castTrack d,g]
     exact h
-#print axioms insertTrack
 end
 end Short2755.Primary.RootGame.CountCert

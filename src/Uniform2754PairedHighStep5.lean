@@ -28,5 +28,4 @@ theorem s5k42f2 : runHit stage5 z5 42 14 2 = true := runHit_of_scalarRunHit rfl 
 theorem s5k56f0 : runHit stage5 z5 56 18 0 = true := runHit_of_scalarRunHit rfl (by decide +kernel : scalarRunHit 16 5 73 (expand w6) z5 56 18 0 = true)
 theorem s5k56f1 : runHit stage5 z5 56 18 1 = true := runHit_of_scalarRunHit rfl (by decide +kernel : scalarRunHit 16 5 73 (expand w6) z5 56 18 1 = true)
 theorem s5k56f2 : runHit stage5 z5 56 18 2 = true := runHit_of_scalarRunHit rfl (by decide +kernel : scalarRunHit 16 5 73 (expand w6) z5 56 18 2 = true)
-#print axioms s5k56f2
 end Alias29.PairLite.Tape.P2Kernel

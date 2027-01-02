@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired
 variable {j b c : ℕ} {A : Fin n → Finset (Core k)} {M : Fin n → ℚ}
@@ -71,7 +70,6 @@ def Packet.actual (p : Packet k A (Event.path k x) j M g d z) (hj : j<44) :
   · exact fun a h => p.unique a (outside a h).1 (outside a h).2
   exact fun a _ _ l _ => stableCore (p.stage a).closed ((p.stage a).ceiling.trans l)
 
-#print axioms Packet.actual
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

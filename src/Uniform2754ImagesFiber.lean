@@ -48,5 +48,4 @@ theorem fiberRate (l g : ℕ) (hg : g < nGrps l) (a : List ℕ) :
   apply (Nat.mul_le_mul_right (2^127) (h.trans (Nat.add_le_add_right t _))).trans
   rw [add_mul]
   exact Nat.add_le_add_left s _
-#print axioms fiberRate
 end Alias29.U2754.Images

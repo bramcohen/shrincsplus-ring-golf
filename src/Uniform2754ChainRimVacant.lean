@@ -17,8 +17,6 @@ open Wide.History2754.Witness.Repeated
 variable (d : Fin 4) (root : (D ↪ H) → Option H) (score : (D ↪ H) → H → ℕ)
     (A B : Chart) (y : Named D A.D B.D r b) (u : ℕ) (g : H → Status) (j : H)
 
-
-
 def unspentFee (a : ℕ) : Cost := (1,(a : ℚ)/2048)
 
 theorem allQuiet (s : Status) (ns : s.live ≠ true) :
@@ -60,7 +58,5 @@ theorem untreated (off : j ∉ firstOwners r b y)
   refine vacant d root score A B y u g j off e l _ k ?_ hk (idle h mem dark)
   cases g j <;> simp only [oldUnits] <;> (try split) <;> omega
 
-#print axioms unused
-#print axioms untreated
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

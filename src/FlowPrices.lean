@@ -39,7 +39,5 @@ theorem roundedSiblingBound (h : validSiblings i c) :
     Sibling.twinAllowance i ≤ roundedAllowance i c :=
   mixOrder i _ _ _ (roundedSibling i c h)
 
-#print axioms roundedOrdinary
-#print axioms roundedSiblingBound
 end
 end Short2755.Primary.Trio.Track

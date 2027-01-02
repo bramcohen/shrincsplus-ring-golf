@@ -95,7 +95,6 @@ theorem actualRear (m : Fin 16) (p e a j : ℕ) (he : e ≤ 22) (ha : a ≤ e) (
   rw [show 15+(e-15)=e by omega] at eq
   rw [eq]
   rfl
-#print axioms actualRear
 end Long
 end Joint
 end LatePair

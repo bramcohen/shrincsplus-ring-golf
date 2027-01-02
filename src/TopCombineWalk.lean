@@ -129,7 +129,4 @@ theorem rows (c : Code im base) (pc : s.pc = loc base 322)
     refine ⟨t, st.trans ((walk.trans exit).of_eq cost cost), back, pair.toOuter.trans keep, ?_⟩
     rw [inc, pair.left, lp, lp, addr.inc]
 
-#print axioms column
-#print axioms columns
-#print axioms rows
 end Alias29.U2752.TopCombine

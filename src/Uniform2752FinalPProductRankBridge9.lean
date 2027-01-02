@@ -534,8 +534,4 @@ theorem noDupEdges_subsum {S : Finset (ℕ × ℕ)} (val : ℕ × ℕ → ℚ) :
       · rw [Finset.erase_eq_of_notMem hmem0] at hsub_rest
         linarith
 
-#print axioms sigmaSplitSpec_props
-#print axioms checkRowAgainstEdges_dom
-#print axioms noDupEdges_subsum
-
 end Uniform2754.ChainDetailed.Product.RankCert

@@ -12,5 +12,4 @@ theorem root_checked : rootFits (sheet west) (sheet east) := by
   unfold rootFits
   decide +kernel
 
-#print axioms root_checked
 end Uniform2752.Top.Allowance

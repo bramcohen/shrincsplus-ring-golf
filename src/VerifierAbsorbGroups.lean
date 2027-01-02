@@ -65,6 +65,4 @@ theorem groups (a : Live s u l v .first 0 ys) (h : Hash) :
   · rw [← sum l v]
     exact (((t₁.trans (Trace.steps e₁ h)).trans t₂).trans (Trace.steps e₂ h)).trans t₃
 
-#print axioms sum
-#print axioms groups
 end Alias29.U2752.Verifier.Absorb

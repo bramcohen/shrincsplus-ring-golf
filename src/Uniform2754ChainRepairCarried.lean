@@ -96,8 +96,6 @@ theorem endCenters (l : B=28 ∨ B=32) (fit : viable q z B k x b e.1)
   have hi : i∈U := by rw [u];exact mem_union.mpr (Or.inl (mem_union.mpr (Or.inl j)))
   have d := seen (ne_zero_of_eq_one scoreOne)
   exact (pairing (r:=r) l fit (ch i hi) (d.2 i hi) (y ▸ d.1)).eventEq le_rfl (by decide)
-#print axioms mainCenters
-#print axioms endCenters
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

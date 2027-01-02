@@ -78,7 +78,5 @@ theorem Records.selected (f : Records p a old d s) (header : Header s)
     run,stop]
   rfl
 
-#print axioms Records.owner_route
-#print axioms Records.selected
 end Attached.Route
 end Alias29.U2752.Signer.Scan

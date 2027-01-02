@@ -61,5 +61,4 @@ theorem Store.deep (a : Store h s c) (lo : 4 ≤ j) (hi : j < h.count)
   exact ⟨t,run,next,rt,node,x7,x6.trans root,x3,ct,ft,ctrl,update,
     a.save low high room update slots⟩
 
-#print axioms Store.deep
 end Alias29.U2752.LogCap.OwnerWalk

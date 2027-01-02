@@ -50,8 +50,6 @@ theorem three_loads (s : Policy.SizeBundle 19) (v : Policy.rowOK 18)
   apply assemble keys fail pay Q actual fit _ low e
   linarith only [pool]
 
-#print axioms two_loads
-#print axioms three_loads
 end Final2754
 end
 end Short2755.Primary.RootGame.Alias29.External

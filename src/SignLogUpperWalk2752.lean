@@ -77,10 +77,4 @@ theorem candidate_eq (H : Heap) (i : ℕ) :
 theorem Walk.initial (size : Sizes l M) (d : Demand (line l M 1) pack 0 xs) :
     Walk l M (initial l) xs := ⟨0,board_initial l M,need_initial l size.pos,d⟩
 
-#print axioms counter_restate
-#print axioms save_track
-#print axioms Board.advance
-#print axioms operands_saved
-#print axioms candidate_eq
-#print axioms Walk.initial
 end Alias29.U2752.LogHeap.Logical.Upper

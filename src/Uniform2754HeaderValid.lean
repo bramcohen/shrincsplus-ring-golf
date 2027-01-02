@@ -20,7 +20,6 @@ theorem valid (w : Row) (r : ℚ) (h : (w,r) ∈ AllRows.rows) :
     Primary.allowance*costAt w r ≤ 1/2^127 := by
   simp only [AllRows.rows,List.mem_cons,List.not_mem_nil,or_false,Prod.mk.injEq] at h
   rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide +kernel
-#print axioms valid
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754.Funded
 
@@ -38,7 +37,6 @@ set_option exponentiation.threshold 10000
 open Wide
 namespace Prefix
 open PrefixMean
-
 
 open Gain
 theorem funded2754 {I : Type} [Fintype I] {q : ℕ} (a : Trial I q)
@@ -73,7 +71,6 @@ theorem funded2754 {I : Type} [Fintype I] {q : ℕ} (a : Trial I q)
       mul_le_mul_of_nonneg_left (composeAt op lo (add_le_add ht (le_refl (2/2^160))) he) (by unfold Primary.allowance; positivity)
     _ = q*(Primary.allowance*Alias29.Draw2754.Funded.costAt w r) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left co (by positivity)
-#print axioms funded2754
 end Prefix
 end
 end Short2755.Primary.RootGame.CellChoice

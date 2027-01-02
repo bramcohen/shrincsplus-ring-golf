@@ -20,7 +20,5 @@ theorem windowOK : 0 < first.lo ∧ 0 < first.theta ∧ first.hi ≤ tightG.hi :
 theorem smallNumbers :
     budget ≤ Flex.budget tightG ∧ 0 ≤ risk ∧ risk ≤ 1/2 ∧ x ≤ 1 ∧
     3*Alt131.c ≤ 5*v ∧ Primary.allowance*costAt ≤ 1/2^127 := by decide +kernel
-#print axioms windowOK
-#print axioms smallNumbers
 end
 end Short2755.Primary.RootGame.Small

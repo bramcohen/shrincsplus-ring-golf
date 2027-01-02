@@ -48,6 +48,4 @@ def repairedMean {w : Row} (hw : w ∈ tightTable) {price rest : ℚ}
   · linarith only [room, bounded w hw]
   · linarith only [bound]
 
-#print axioms bounded
-#print axioms repairedMean
 end Short2755.Primary.RepairsJoint

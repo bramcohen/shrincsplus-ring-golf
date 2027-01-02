@@ -74,8 +74,4 @@ theorem start_cnt (P Q cw r : ℕ) (hQ : Q ≤ 2049) (hcw : cw < Q) (hPQ : P + Q
   · rw [cnt_wrap_miss cw Q r hcw hQ hr h]
     split_ifs <;> omega
 
-#print axioms cnt_one
-#print axioms cnt_wrap_hit
-#print axioms start_zero
-#print axioms start_cnt
 end Short2755.Primary.RootGame.Alias29.Reentry

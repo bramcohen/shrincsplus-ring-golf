@@ -118,11 +118,4 @@ theorem wide_bound (hi : i < 4) (hc : c < newCT i) :
       (data i).offers 14 () ≤ ((data i).share / 10000 : ℚ) / 2 ^ bits i :=
   offer_bound hi hc (screened_subset hi c _)
 
-#print axioms uniform_fin
-#print axioms Uniform.fraction
-#print axioms miss_bound
-#print axioms stage_bound
-#print axioms offer_bound
-#print axioms screened_subset
-#print axioms wide_bound
 end Uniform2752.OfferScan

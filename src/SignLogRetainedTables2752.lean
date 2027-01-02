@@ -86,12 +86,5 @@ theorem KeptHead.tipTable (head : KeptHead r) (low : r.lowerTables Y) (l : Layer
     r.tipAt Y (wireIndex l) = r.tipCell l :=
   head.fromTriples (Retained.triplesOfExports low.exports) l
 
-#print axioms Retained.common
-#print axioms Retained.lowerTables
-
-#print axioms KeptHead.common
-#print axioms KeptHead.tables
-#print axioms Retained.lowerTables.exports
-#print axioms KeptHead.tipTable
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

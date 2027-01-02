@@ -44,6 +44,4 @@ theorem failure {entry tree s : MachineState} {h : Hash} {mark : Mark}
     (Nat.succ_le_succ order) (congrArg Nat.succ len) ok data
   exact (FixedSegment.steps run (a.finish w h)).weaken le_rfl (by omega)
 
-#print axioms StableWord.safe
-#print axioms failure
 end Alias29.U2752.LogCap

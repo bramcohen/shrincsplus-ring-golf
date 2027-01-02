@@ -54,6 +54,5 @@ theorem gridPair {m s x z v : ℚ} (hm : 0 ≤ m) (hs : 0 < s)
     (h.trans (mul_le_mul_of_nonneg_left j hz)) (div_nonneg (mul_nonneg hx hm) hs.le)
   apply le_trans _ r
   exact le_of_eq (by field_simp)
-#print axioms gridPair
 end
 end Short2755.Primary.TrioCross

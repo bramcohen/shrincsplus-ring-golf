@@ -169,5 +169,4 @@ theorem Joined.advance {pos : Word} (r : Joined h q s t) (a : PairCall h q pos s
     keep.regs.trans write.regs (fun _ h => h) (fun _ h => h),store,
     fun x ne => (write.keep x (by rw [addr]; exact ne)).trans (congrFun keep.mem x)⟩
 
-#print axioms Joined.advance
 end Alias29.U2752.Signer.Scan.Stores.Owner

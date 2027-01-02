@@ -46,6 +46,4 @@ theorem both_scans (pc : s.pc = h.seek+152) (other : t.pc = h.seek+152)
     rw [if_neg (show p::ps ≠ [] by simp)]
     exact (found left out.left).1.trans (by rw [link]; cases h <;> decide)
 
-#print axioms both_appends
-#print axioms both_scans
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

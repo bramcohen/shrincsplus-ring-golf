@@ -67,8 +67,5 @@ theorem join_cap (gen : generated v b) (hit : Reentry.Uniform2754.HighSource.his
       pow_le_pow_right₀ (by norm_num) (by omega)
     exact (one_div_le_one_div_of_le (by norm_num) h).trans (by norm_num)
 
-#print axioms guard_cap
-#print axioms base_cap
-#print axioms join_cap
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

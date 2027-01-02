@@ -57,5 +57,4 @@ theorem encode_bound (xs : List ℕ) (hn : xs.length ≤ 28) (h : ∀ a ∈ xs, 
     have := hh j
     omega
 
-#print axioms encode_bound
 end Uniform2754.LateProduct

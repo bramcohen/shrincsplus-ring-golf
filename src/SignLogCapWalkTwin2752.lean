@@ -66,7 +66,4 @@ theorem Slots.tip (a : Slots (AtDepth L c depth) s) (lo : 2 ≤ i)
   rw [silent.flags _ (halves j hj).2.1]
   exact (halves j hj).2.2
 
-#print axioms apartFlag
-#print axioms tipPair
-#print axioms Slots.tip
 end Alias29.U2752.LogCap.OwnerWalk

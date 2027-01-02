@@ -32,7 +32,6 @@ private theorem reserveStable {L : List (Mark n)} {x y : Ticket} (a : Bucket n)
 
 variable (D : Traffic n)
 
-
 structure Free (L : List (Mark n)) (i : Fin n) (s m : ℕ) : Prop where
   turns : ∀ j∈D.times i ∪ D.starts i, j < s ∨ s+m ≤ j
   centers : ∀ j∈D.centers i, j ≤ s ∨ s+m ≤ j
@@ -69,6 +68,5 @@ theorem pooled {L : List (Mark n)} {s u v b : ℕ}
   have dir : (Event.path k x).dir 44 = (Event.path k y).dir 44 :=
     congrArg (fun p => p.2.1.1) fix.1.2.1
   rw [step45,Path.follows _ 44,Path.follows _ 44,last,dir]
-#print axioms pooled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

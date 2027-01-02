@@ -12,21 +12,15 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
 
-
-
 open GapEdges
 
 open LateCount LateCount.Full Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
-
-
-
 
 def freshTile (g : ℕ) (p : ℚ) (z : Tile) :=
   tileRate (3*g+2) z * GapEdges.edge z * p
@@ -64,7 +58,6 @@ theorem sectionSum (g : ℕ) (p : ℚ) (y : ℤ) (d : ℕ) (l : List Tile) (h : 
       rfl
   rw [←a]
   exact (Finset.prod_add (returnTile g) (freshTile g p) l.toFinset).symm
-#print axioms sectionSum
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

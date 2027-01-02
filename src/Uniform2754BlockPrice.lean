@@ -19,7 +19,6 @@ variable {R J T : Type} [CommSemiring R] [Fintype J] [DecidableEq J]
     (k : ℕ) (A : Finset (Fin 4)) (z : R) (t : Finset T)
     (aim : T → Rank) (new : T → J → Run) (newTag : T → J → Ranks) (u : T → R)
 
-
 open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last
 open Short2755.Primary.RootGame.Alias29.Contacts.Masks (ind)
 
@@ -61,6 +60,5 @@ theorem boundPrice (h : ∀ y ∈ t, ∀ j, activation (new y j)) (nn : ∀ y �
     (pos (survivors (runs middleEnd x (new y)) = s)))
   simpa [ind,mul_ite,ite_mul,granted] using b
 
-#print axioms boundPrice
 end
 end Alias29.U2754.BlockLift

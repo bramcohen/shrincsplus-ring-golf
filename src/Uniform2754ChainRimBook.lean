@@ -10,12 +10,6 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
-
-
-
 structure Bucket where
   size : ℕ
   bins : ℕ

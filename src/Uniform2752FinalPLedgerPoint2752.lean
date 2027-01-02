@@ -90,11 +90,5 @@ theorem ledger_point2752 {a dd R : ℚ} (R0 : 0 ≤ R) (total : a+dd ≤ 21423) 
     ny := abovePos
     localPrice := fun k n b => (rangeCover k n b).le }
 
-#print axioms ratio_point2752_one_le
-#print axioms common_nonneg
-#print axioms commonPrice_nonneg
-#print axioms sumFee_nonneg
-#print axioms pooledCost_nonneg
-#print axioms ledger_point2752
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

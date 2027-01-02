@@ -18,6 +18,4 @@ theorem lagPairs_eq (c : ℕ) (hc : c ≤ 77) : lagPairs c = lagPair c := if_pos
 theorem lagPairs_zero (c : ℕ) (hc : 77 < c) : lagPairs c = (0,0) :=
   if_neg (Nat.not_le.mpr hc)
 
-#print axioms lagPairs_eq
-#print axioms lagPairs_zero
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedTables

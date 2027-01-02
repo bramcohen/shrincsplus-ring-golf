@@ -96,8 +96,5 @@ theorem Builder.marks {qs : List Query} (b : Builder h l s t qs)
   rw [eq]
   exact marks
 
-#print axioms SavedRuns.move
-#print axioms MarkLaw.leaf
-#print axioms Builder.marks
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

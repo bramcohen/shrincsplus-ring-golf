@@ -44,6 +44,5 @@ theorem fitsCanonical : Fits (canonical s hs q seven w f) q seven w f := by
     exact ⟨upper s hs (∑ d ∈ range 54, w.edge t k r i d),
       fun d _ => lower s hs _ (w.pos t k r i d)⟩
 
-#print axioms fitsCanonical
 end
 end Short2755.Primary.Trio.Track.Block.Flow

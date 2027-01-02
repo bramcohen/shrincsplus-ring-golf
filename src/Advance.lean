@@ -96,6 +96,5 @@ theorem noMark (v x : Path) (prev : Option ℕ) (m j : ℕ)
     · rwa [b]
     exact q i hi (by omega)
 
-#print axioms advanced
 end
 end Short2755.Primary.Trio.Track

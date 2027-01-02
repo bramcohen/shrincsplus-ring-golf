@@ -16,6 +16,5 @@ def table : Moments := trim n
 def demand : Need := (fun _ _ => True)
 def store : Shelf := shelf n w table
 theorem available : ∀ z ∈ domain, ∀ j ≤ n, shelf n w table z.1 j = store z.1 j := fun _ _ _ _ => rfl
-#print axioms available
 end Depot
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion.ClosedLate34

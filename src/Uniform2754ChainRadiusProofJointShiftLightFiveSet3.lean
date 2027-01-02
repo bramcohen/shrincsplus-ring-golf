@@ -26,9 +26,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
 set_option Elab.async false
 set_option maxHeartbeats 10000000
 
@@ -36,61 +33,51 @@ theorem front5_9_0 : FrontDue5 0 {0,3} := by
   apply frontPacked5
   unfold allF5 packedF5
   decide +kernel
-#print axioms front5_9_0
 
 theorem front5_9_3 : FrontDue5 3 {0,3} := by
   apply frontPacked5
   unfold allF5 packedF5
   decide +kernel
-#print axioms front5_9_3
 
 theorem rear5_9_0 : ∀ a : Fin 4, RearDue5 0 {0,3} a.val := by
   apply rearPacked5
   simp [packedG5,BatchMenu.DueWords.back,Wide.History2754.firstLoss,PhysicalSum.ChainRim.PackedRow.MenuDP.menuSlots]
   decide +kernel
-#print axioms rear5_9_0
 
 theorem front5_10_1 : FrontDue5 1 {1,3} := by
   apply frontPacked5
   unfold allF5 packedF5
   decide +kernel
-#print axioms front5_10_1
 
 theorem front5_10_3 : FrontDue5 3 {1,3} := by
   apply frontPacked5
   unfold allF5 packedF5
   decide +kernel
-#print axioms front5_10_3
 
 theorem rear5_10_0 : ∀ a : Fin 4, RearDue5 0 {1,3} a.val := by
   apply rearPacked5
   simp [packedG5,BatchMenu.DueWords.back,Wide.History2754.firstLoss,PhysicalSum.ChainRim.PackedRow.MenuDP.menuSlots]
   decide +kernel
-#print axioms rear5_10_0
 
 theorem front5_11_0 : FrontDue5 0 {0,1,3} := by
   apply frontPacked5
   unfold allF5 packedF5
   decide +kernel
-#print axioms front5_11_0
 
 theorem front5_11_1 : FrontDue5 1 {0,1,3} := by
   apply frontPacked5
   unfold allF5 packedF5
   decide +kernel
-#print axioms front5_11_1
 
 theorem front5_11_3 : FrontDue5 3 {0,1,3} := by
   apply frontPacked5
   unfold allF5 packedF5
   decide +kernel
-#print axioms front5_11_3
 
 theorem rear5_11_0 : ∀ a : Fin 4, RearDue5 0 {0,1,3} a.val := by
   apply rearPacked5
   simp [packedG5,BatchMenu.DueWords.back,Wide.History2754.firstLoss,PhysicalSum.ChainRim.PackedRow.MenuDP.menuSlots]
   decide +kernel
-#print axioms rear5_11_0
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

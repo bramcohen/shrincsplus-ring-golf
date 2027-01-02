@@ -216,12 +216,5 @@ theorem resample (refresh : ℕ → ℕ → S → X → Ω → X)
     cases step n k h x <;> simp [retried]
 
 end Access
-#print axioms parts
-#print axioms Access.descend
-#print axioms Access.limitBy
-#print axioms Access.exhaustBound
-#print axioms Access.tail
-#print axioms Access.weighted
-#print axioms Access.resample
 end
 end Uniform2752.RetryPrefix

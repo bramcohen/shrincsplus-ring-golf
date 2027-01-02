@@ -248,12 +248,4 @@ theorem word_eq_getWord32 {p : Word} (align : p.toNat % 8 = 0) (s : MachineState
   rw [LoadKind.read_sub _ _ _ (by decide), a.1, a.2]
   rfl
 
-#print axioms keygen
-#print axioms signer
-#print axioms segment
-#print axioms dest
-#print axioms kept
-#print axioms Kept.trans
-#print axioms Span.load
-#print axioms word_eq_getWord32
 end Alias29.U2752.TopSeek

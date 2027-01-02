@@ -25,7 +25,5 @@ theorem offer {d q : ℕ} (m9 m10 : ℕ) (w : Fin d → Fin q → ℚ)
   simpa only [prod_const,card_univ,Fintype.card_fin] using
     withReplacement w S (fun _ => (q:ℚ)+3*m9+m10) pos rows
 
-#print axioms withReplacement
-#print axioms offer
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Historical

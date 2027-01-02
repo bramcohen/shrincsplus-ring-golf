@@ -59,8 +59,4 @@ theorem extra_routed (code : BinKey → Nat) (n q r : Nat)
       routed (rawG q r caps i h) n ((stream col).map (tag code)) := by
   rw [routed_eq, extra_stream (fun j k => (code k).testBit j) n, splitSum_eq]
 
-#print axioms scatter_tag
-#print axioms routed_eq
-#print axioms extra_routed
-
 end Uniform2752FrontBuckets

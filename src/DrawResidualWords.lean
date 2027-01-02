@@ -71,9 +71,4 @@ theorem residual {l : ℕ} (hl : l < 4) (x : BitVec 144) :
     rw [if_neg (by omega)]
     omega
 
-#print axioms low_words
-#print axioms product_words
-#print axioms sub_words
-#print axioms sub_exact
-#print axioms residual
 end Alias29.U2752.DrawResidual

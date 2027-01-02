@@ -68,9 +68,4 @@ theorem append_return (out : Outcome (LogHeads.Append.loaded (appending h s)) t 
   exact ⟨fun ok => (out.saved ok).1.trans (by rw [link]; cases h <;> decide),
     fun bad => (out.miss bad).1.trans (by rw [link]; cases h <;> decide)⟩
 
-#print axioms call_at
-#print axioms call_scan
-#print axioms call_append
-#print axioms full_exit
-#print axioms append_return
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

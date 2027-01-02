@@ -93,11 +93,5 @@ theorem Access.merge (a : Access p f s L e z h) (height : d+(k+1) = h.value.toNa
   exact mergeRead a.read a.pos u.1 u.2 (h := ⟨k,kk⟩) (j := ⟨j,lt⟩)
     (by dsimp; omega) (by dsimp; omega)
 
-#print axioms Access.data
-#print axioms physicalJoin
-#print axioms physicalLeaf
-#print axioms Access.leaf
-#print axioms heapLog
-#print axioms Access.merge
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel.OwnerLayer
 end

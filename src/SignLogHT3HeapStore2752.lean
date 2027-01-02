@@ -88,12 +88,6 @@ theorem store_records (st : Store s H) (links : Links H) : Records s := by
   · rw [link_word (x := slotAt (2*j+1) ((H j).es[i]).ri) recd.right]
     exact slot_in child (by omega) cap ok.2
 
-#print axioms store_initial
-#print axioms store_final
-#print axioms store_lists
-#print axioms slot_in
-#print axioms store_records
-
 /-! ### Retaining the selected top trees (`ReaderUpperAcross2752.md` §6) -/
 
 def atTree (s : MachineState) (j : ℕ) (p : Word) : Tree → Prop
@@ -210,8 +204,4 @@ theorem atPickH {s : MachineState} {H : Heap} {j i f : ℕ}
       · rw [link_word (x := slotAt (2 * j + 1) (H j).es[i].ri) hslot.right]
         exact ih (by omega) (by omega) (by rw [pow_succ'] at room; omega) hok.2
 
-#print axioms atTree_congr
-#print axioms atPair_congr
-#print axioms atPick
-#print axioms atPickH
 end Alias29.U2752.Top.Mem.SignerHeap

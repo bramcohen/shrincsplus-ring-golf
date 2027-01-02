@@ -58,6 +58,5 @@ theorem chronological_bound {n : ℕ} (v : Fin n → Records S L X)
       matchTotal (fun i => (v i).contact) univ :=
   matching_of_overwrite v s (overwritten_of_order _ _ _ _ order) cap
 
-#print axioms chronological_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

@@ -45,6 +45,4 @@ theorem termination_of_walk {A : Type} (key : KeyEvidence images2752 A)
     (walk : ∀ h x, WalkAtTop h x) : sub.Termination :=
   termination_of_witness key fun h x => witness_of_walk h x (walk h x)
 
-#print axioms witness_of_walk
-#print axioms termination_of_walk
 end Alias29.U2752.LogCap.Reserve

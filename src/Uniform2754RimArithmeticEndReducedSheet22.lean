@@ -16,11 +16,4 @@ def cert22 : Certified data22 :=
   ⟨pages22,by intro b; cases b <;> decide +kernel,
     (join 0 28 7 (join 0 21 7 (join 0 14 7 (join 0 7 7 (check_ok part22_0) (check_ok part22_7)) (check_ok part22_14)) (check_ok part22_21)) (check_ok part22_28))⟩
 
-#print axioms sorted22
-#print axioms part22_0
-#print axioms part22_7
-#print axioms part22_14
-#print axioms part22_21
-#print axioms part22_28
-#print axioms cert22
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.GuardReduce

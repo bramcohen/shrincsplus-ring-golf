@@ -55,7 +55,4 @@ theorem pending_both (valid : Account.Valid l a) (lo : 1 ≤ i) (hi : i < count 
     (Occupied.fits both.2 valid (by omega) (by omega))]
   exact both
 
-#print axioms pending_keeps
-#print axioms pending_children
-#print axioms pending_both
 end Alias29.U2752.LogHeap.Meter

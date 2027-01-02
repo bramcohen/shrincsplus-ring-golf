@@ -101,8 +101,4 @@ theorem HeapKept.pending (f : HeapKept s t) (v : Pending s d 1 n k) : Pending t 
       Lazy.partner,Lazy.record,f.first (by unfold peer; omega)]
     exact v.cursor
 
-#print axioms Dispatch.inputs
-#print axioms Dispatch.debit
-#print axioms HeapKept.inventory
-#print axioms HeapKept.funds
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap.Seek

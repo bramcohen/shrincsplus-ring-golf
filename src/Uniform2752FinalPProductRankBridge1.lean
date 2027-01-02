@@ -402,7 +402,6 @@ theorem getCum4_top_eq_radix (b : ℕ) :
   unfold Uniform2754.ChainMask.count
   simp
 
-
 /-! ### Section 4: `PolyAB` Semantics, `slotPolysCorner`, 8-Mask Inclusion-Exclusion, and `accumCorners` -/
 
 /-- Exact evaluation of sparse `(16 * a + b, coeff)` polynomial at key `ab`. -/
@@ -787,11 +786,5 @@ theorem polyDeg_combineRolePoly {deg : ℕ} (rRaw : ℕ)
     exact polyDeg_mergeAddPoly
       (polyDeg_mergeAddPoly (polyDeg_scalePoly _ h1) (polyDeg_scalePoly _ h2))
       (polyDeg_mergeAddPoly (polyDeg_scalePoly _ h3) (polyDeg_scalePoly _ h4))
-
-
-#print axioms lookup_interval_eq_getCum4
-#print axioms getCum4_top_eq_radix
-#print axioms polyDeg_powTri
-#print axioms evalPolyAB_combineRolePoly
 
 end Uniform2754.ChainDetailed.Product.RankCert

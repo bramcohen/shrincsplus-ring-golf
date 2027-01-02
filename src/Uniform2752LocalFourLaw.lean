@@ -64,4 +64,3 @@ theorem basicLaw (hu : Width u) (hw : (w.site 0).val < u)
   simp only [Reentry.Partial.Warm.basicWeight,if_true,Reentry.Partial.Warm.assigned,nv,Bool.false_eq_true,if_false]
   exact mul_le_mul_of_nonneg_left (Reentry.Partial.Warm.pinCap hu old lo sm f) ((Nat.cast_nonneg _).trans tot)
 
-#print axioms basicLaw

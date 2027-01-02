@@ -86,8 +86,6 @@ theorem wholeCompress (h : Describes b g w) (x : Bits 4) (i j : Bool) (p : Pick 
     unfold basePrice;split <;> positivity
   exact le_rfl
 
-
 end
-#print axioms wholeCompress
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single

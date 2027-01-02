@@ -117,7 +117,5 @@ theorem counted {prev : MachineState} (built : Signer.Counts.Done prev s)
     exact (ready.high x (by omega)).trans ((keep x (by omega)).trans (pads x hx))
   exact first front log (allCounts.from_rows built narrow (fun x hx => ready.high x (by omega))) data high low root blank
 
-#print axioms seed_run
-#print axioms counted
 end
 end Alias29.U2752.LogCap

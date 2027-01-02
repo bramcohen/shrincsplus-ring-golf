@@ -34,7 +34,5 @@ theorem funds {w : Row} (hw : w ∈ tightTable) {fixed left : ℤ}
   apply (add_le_add booked openTerms).trans
   rw [←add_mul]
   exact mul_le_mul_of_nonneg_right b (targets w hw).1
-#print axioms prices
-#print axioms funds
 end Short2755.Primary.Grid.Join.CoverageSplit
 

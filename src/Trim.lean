@@ -85,7 +85,5 @@ theorem paired (w : Row) (hw : w ∈ tightTable) (h : ∀ i, CapAt i) :
     Ledger.total w price ≤ partialBill w price 16 + (1/20000) * (part true w).m :=
   ⟨payCut w hw h id (fun _ _ _ => le_rfl) (by norm_num) sixteen,
    payCut w hw h price (fun _ _ hy => Flex.fullIncrement hy) (by norm_num) sixteen⟩
-#print axioms bridge
-#print axioms paired
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Rare

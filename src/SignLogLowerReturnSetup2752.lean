@@ -93,8 +93,4 @@ theorem CallSide.atSeek (same : CallSide l s v) (left : SeekEntry l I s t u)
   · apply BitVec.eq_of_toNat_eq
     exact left.credit.trans right.credit.symm
 
-#print axioms Builder.caller
-#print axioms installedFrames
-#print axioms Builder.setupSeek
-#print axioms CallSide.atSeek
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

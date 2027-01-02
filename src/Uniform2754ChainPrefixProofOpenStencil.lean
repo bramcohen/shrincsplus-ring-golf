@@ -13,13 +13,10 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
-
-
 
 open GapEdges
 
@@ -77,7 +74,6 @@ theorem boundaryBill {I : Type} (l : 32 ≤ j) (hi : j < 34) (g : ℕ) (small : 
   unfold coefficient
   exact mul_nonneg (mul_nonneg (mul_nonneg (tileNN _ _) (by positivity))
     (by positivity)) (by positivity)
-#print axioms boundaryBill
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

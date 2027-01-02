@@ -15,7 +15,6 @@ def read (z f k : Nat) := (z >>> (208 * (3*k + f))) % 2^208
 def cached (g : Wide) (z : Nat) : Wide := fun f k =>
   if f<3 ∧ k<74 then read z f k else g f k
 
-
 def g11 := compress (memo (fastFinish 73))
 def z11 : Nat := P2.z11
 example : z11 = P2.z11 := rfl
@@ -25,7 +24,6 @@ def w11 := cached g11 z11
 def reducedGain (B : Rates) (f : Nat) : Gain := fun o t s =>
   let g := if o then 2 else if f≠0 ∨ t=2 then 1 else 0
   guarded B true g s 0 0 0
-
 
 def fastCharge (A : Cells) (u b : Nat) (B : Rates) (w : Bool) (f k d : Nat) :=
   let g := reducedGain B (if f=2 then 1 else f)
@@ -38,7 +36,6 @@ def fastCharge (A : Cells) (u b : Nat) (B : Rates) (w : Bool) (f k d : Nat) :=
     let p := slab A u b k d w i * forward s (flat g) m
     roundUp (field s p (m-1)) (unit b (k+d))
   else slabPay A u b k d w i g 0
-
 
 def fastBroad (u b q : Nat) (B : Rates) (f k : Nat) :=
   let n := q-k

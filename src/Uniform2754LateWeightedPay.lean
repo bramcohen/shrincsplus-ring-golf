@@ -4,7 +4,6 @@ import Uniform2754LateWeightedBackward
 /-! A table needs to pay for the reset only on the boundary date. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 variable {A : Tariff} {D E : Grid} {s u : State} {r : Row} {t d i : ℕ}
   {z R v e : ℚ}
 
@@ -46,5 +45,4 @@ theorem reset_pay (ok : A.Good) (ge : E.Good) (eq : u.reset r t = s)
   have nn : 0 ≤ entry r t u A.U E.L := by unfold entry; split <;> positivity
   exact mul_le_mul_of_nonneg_left cover (mul_nonneg (mul_nonneg ok.c (tags_nn ok _)) nn)
 
-#print axioms stage_pay
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

@@ -43,10 +43,6 @@ theorem grow_le (r : Row) (t : ℕ) (x : ℚ) : growth r t * x ≤ grow r t x :=
   · next e => rw [e,mul_zero]
   exact (Int.le_ceil _).trans (le_add_of_nonneg_right (Nat.cast_nonneg _))
 
-#print axioms split_value
-#print axioms keep_ok
-#print axioms omit_ok
-#print axioms grow_le
 end ClosePool.Stream
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

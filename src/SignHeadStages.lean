@@ -75,6 +75,4 @@ theorem HeadCalls.follow (calls : HeadCalls q budget A old p n b)
   refine req.follow_selected (R := HeadFrame s) (calls req) live stable retry ?_
   exact fun t stage kept out => hit t stage ⟨kept,out⟩
 
-#print axioms HeadTrail.salt
-#print axioms HeadCalls.follow
 end Alias29.U2752.Signer.Scan.Attached.Route

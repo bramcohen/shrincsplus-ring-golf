@@ -66,7 +66,5 @@ theorem inventory_price (a : Snapshot v) (lo : 36 ≤ j) (hi : j < 44)
   rw [← mul_assoc]
   exact mul_le_mul_of_nonneg_right (selected_price a lo hi s m d) (pos.1.trans pos.2)
 
-#print axioms selected_price
-#print axioms inventory_price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

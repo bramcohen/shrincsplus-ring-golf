@@ -15,7 +15,5 @@ def starts32 : List Nat := startsAt 1 30
 def entry32 := (List.range 31).all fun n => (List.range 2).all fun f =>
   decide (sharing registered 32 0 (memo Q30B1U32.output) false false f n 0 0 0 0 ≤ starts32.getD n 0)
 theorem ok32 : entry32 = true := by decide +kernel
-#print axioms ok16
-#print axioms ok32
 end
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q30Entry

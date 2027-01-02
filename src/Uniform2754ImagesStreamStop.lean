@@ -19,5 +19,4 @@ theorem trim (k t : ℕ) :
     readPairs r l u (scan r l u k 0 t) 0 t = readPairs r l u k 0 t := by
   obtain ⟨d,e,f⟩ := stopped r l u k 0 t
   rwa [e,zero_add]
-#print axioms trim
 end Uniform2754.Calls.Stream

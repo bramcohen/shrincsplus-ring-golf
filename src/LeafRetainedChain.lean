@@ -91,6 +91,4 @@ theorem chains (path : LeafAll.Via .sign h f k d s t) (hf : f < 412)
         rw [LeafAll.chainSteps, LeafAll.chainSteps, Fold.total.eq_2, Nat.mul_succ]
         omega)
 
-#print axioms chain
-#print axioms chains
 end Alias29.U2752.Retained

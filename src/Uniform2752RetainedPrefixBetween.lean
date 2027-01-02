@@ -57,8 +57,5 @@ theorem prior_earlier (m : ℕ)
     rw [← hk]
     exact past z hz eq
 
-#print axioms first_release
-#print axioms prior_release
-#print axioms prior_earlier
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

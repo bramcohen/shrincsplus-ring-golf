@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 variable {H K : Type}
 def relabel (f : H → K) (m : Mark H) : Mark K := ⟨m.i,m.x,f m.key⟩
@@ -55,8 +54,6 @@ theorem trimRows {T : Finset H} {l : Rows H} (h : ∀ d,∀ m∈l d,m.key∈T) :
     intro a
     simp only [List.pmap_cons,List.map_cons]
     exact congrArg (List.cons m) (ih _)
-#print axioms trimRows
-#print axioms keysOf
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

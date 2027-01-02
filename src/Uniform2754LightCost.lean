@@ -28,7 +28,6 @@ def costN (D R q k x n : Nat) (M : Nat → Nat) (W : Nat → Nat → Nat → Nat
         billN q n M W s hb t * F hb s (if s = k+n then 0 else t)) 4) 2) (k+n+1)
   else 0
 
-
 /-! Mask arithmetic.  A mask `d : Finset (Fin 4)` is coded by `d < 16`, bit `i` set iff `i ∈ d`. -/
 
 def pendingN (d : Nat) : Nat := (d / 8) % 2
@@ -51,9 +50,5 @@ def modeWordN (U : Nat → Nat → Nat → Nat → Nat) (i j s h t : Nat) : Nat 
 theorem sumTo_zero (f : Nat → Nat) : sumTo f 0 = 0 := rfl
 
 theorem sumTo_succ (f : Nat → Nat) (n : Nat) : sumTo f (n+1) = sumTo f n + f n := rfl
-
-#print axioms sumTo_zero
-#print axioms sumTo_succ
-#print axioms modeWordN
 
 end Uniform2754.LightCost

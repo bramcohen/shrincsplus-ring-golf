@@ -85,7 +85,5 @@ theorem invariant (hj : j ≤ 27) (hm : m ≤ 22) (v : Names n) (a : Bucket n)
     simp [assigned,ne]
   simp only [update_of_ne eq]
 
-#print axioms single
-#print axioms invariant
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Prefix

@@ -168,6 +168,4 @@ theorem Checked.select {mark : Digest.Mark} {a : BitVec 256}
   · exact .inl ⟨if_pos hit, if_pos hit⟩
   · exact .inr ⟨if_neg hit, if_neg hit, out.args hit⟩
 
-#print axioms check_run
-#print axioms Checked.select
 end Alias29.U2752.Signer.Scan.Bitmap

@@ -210,13 +210,6 @@ theorem paid_of_rates_tight (cj : RunJob s m D mark visit) (T : Tariff) (slots :
     (fun n k st g ready => joint_retry cj T slots loaded family n k st g ready
       (fun h => first n st g (by rw [← h]; exact ready)))
 
-#print axioms acceptance_ge
-#print axioms nonSkip_le_floor
-#print axioms ceiling_le_retryCap
-#print axioms joint_visit_eq
-#print axioms joint_skip
-#print axioms joint_retry
-#print axioms paid_of_rates_tight
 end Joint
 end
 end Uniform2752.GiveUp

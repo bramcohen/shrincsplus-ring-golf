@@ -70,6 +70,4 @@ theorem save_eq {T : Moments} {u : Cut} {c h : ℕ} {x : ℤ}
   · next e => rw [e.1,e.2.1,e.2.2]; exact hx.symm
   · rw [ht]
 
-#print axioms lateDone
-#print axioms small_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Reduced

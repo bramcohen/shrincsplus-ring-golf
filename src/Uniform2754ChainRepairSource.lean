@@ -59,8 +59,6 @@ theorem freePair {S T : Finset Seed} {i j : ℕ} (l : i<36) (g : 1≤j) (h : j�
     (v : ∀ x∈T,inGroup (play x) w i 8 (j+1) (Wide.Repair.width j)) :
     PairGroup play w S T i j (2^46) :=
   ⟨g,h,freeClub l (by omega) m,freeClub l (by omega) v,m,v⟩
-#print axioms freeSource
-#print axioms freePair
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

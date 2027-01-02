@@ -33,5 +33,4 @@ theorem splitSaved (k s t u : ℕ) (b : Buffer V) (a : List (V × V)) (e : t ≤
       List.length_drop,show u-(a.length-t) = t+u-a.length by omega]
     simp [prepend,Function.comp_def,←List.append_assoc]
     rfl
-#print axioms splitSaved
 end Uniform2754.Calls.Stream

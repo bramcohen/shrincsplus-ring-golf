@@ -70,6 +70,5 @@ theorem digestMean (a : Bad) (f : P → Choice → ℚ) (hf : ∀ j x, 0 ≤ f j
   rw [digest,expectedValue_map]
   rw [uniformMean (fun x : (selected a) × Choice => f (locate x.1.val) x.2) (fun _ => hf _ _),
     umean_prod,selectedMean a (fun j => umean Choice (f j))]
-#print axioms digestMean
 end
 end Short2755.Primary.RootGame.Counter92

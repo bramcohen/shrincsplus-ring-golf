@@ -91,11 +91,5 @@ theorem initial_field {A : Type} {sub : Submission} {b : Budget} {d : Plan A} {s
 
 end Initial
 
-#print axioms histV_empty
-#print axioms histV_stop
-#print axioms empty_field
-#print axioms stop_field
-#print axioms paidFacts2_of
-#print axioms histV_start
 end
 end Uniform2752.GiveUp

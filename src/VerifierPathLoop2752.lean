@@ -118,11 +118,4 @@ theorem Entry.segment (e : Entry s k sig m) :
     exact .weaken (.steps loop (.steps denied.steps (.stop denied.halt (by rw [denied.mode]; rfl))))
       le_rfl (by omega)
 
-#print axioms run
-#print axioms Entry.advance
-#print axioms Complete.fields
-#print axioms Prefix.range
-#print axioms Entry.denied
-#print axioms Entry.reject
-#print axioms Entry.segment
 end Alias29.U2752.Verifier.PathLoop

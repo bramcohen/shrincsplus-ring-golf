@@ -81,7 +81,4 @@ theorem Walks.ordered (walk : Walks h p a c f I) (sa : Salt) :
   obtain ⟨links,menu,bound,data⟩ := (safe (done.selected_iff.mp yes).1).2
   exact ctx.prepared.typed ready.pair links menu bound ctx.ring data done yes
 
-#print axioms Context.move
-#print axioms Context.callback
-#print axioms Walks.ordered
 end Alias29.U2752.LogCap.OwnerPass

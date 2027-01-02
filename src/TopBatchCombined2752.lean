@@ -80,5 +80,4 @@ theorem finish_internal (c : BatchImage im b) (pc : s.pc = loc b 300)
         subst l
         exact ⟨t,_,(st.trans scan).trans run,by omega,.filled look lt prev hit more exit⟩
 
-#print axioms finish_internal
 end Alias29.U2752.TopBatch

@@ -149,6 +149,4 @@ theorem checkGuardPrice_sound {u q e x g : ℕ} {choices : Array (Array ℕ)}
   rwa [hrw] at h2
 
 end
-#print axioms checkTurnPrice_sound
-#print axioms checkGuardPrice_sound
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepDonorPrice

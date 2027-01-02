@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 variable {v : DrawRanks n} {t : Tape} {q z : ℕ} {S : Fin n → Finset Seed}
 def sumGate (q z B s : ℕ) (v : DrawRanks n) (t : Tape) (S : Fin n → Finset Seed)
@@ -51,7 +50,6 @@ theorem branch (p : Bonus n → (Fin n → Seed) → Prop)
     exact ⟨r,mem_filter.mpr ⟨w,fun y e => (j y e).trans u1⟩,u0,by rw [←u2];exact k⟩
   simpa only [P,Masks.ind,sum_boole,jointCount,Nat.cast_sum] using
     (Nat.cast_le.mpr bound : (jointCount S (p b):ℚ) ≤ _)
-#print axioms branch
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -157,16 +157,5 @@ theorem m1_satisfiable (guide : Guide) :
         Ledger2752.charge S (largeBill (during bothRate)) ≤ v :=
   ⟨⟨5713/4002, 0, 0, 0, 0⟩, _, _, _, _, _, _, _, rfl, receiptCut_exact guide, le_rfl⟩
 
-#print axioms charge_rescale
-#print axioms paired_candidate
-#print axioms paired_candidate_round
-#print axioms m1_screened
-#print axioms m1_prices
-#print axioms m1_charges
-#print axioms low_le_M1
-#print axioms m1_window
-#print axioms m1_window_iff
-#print axioms receiptCut_exact
-#print axioms m1_satisfiable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical

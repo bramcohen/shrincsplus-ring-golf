@@ -68,6 +68,5 @@ theorem witnessed_scanOffAPinned5713 {aL dL : ℚ} (Lg : External.Ledger actualL
     (30980811/151000000000000 : ℚ) (by norm_num) total hd quoteDiag cellDiag diagL mean regular high
     (fun u _ => Draw2754P.hF_point2752 u) low e
 
-#print axioms witnessed_scanOffAPinned5713
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

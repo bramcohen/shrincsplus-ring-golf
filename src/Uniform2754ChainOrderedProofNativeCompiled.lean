@@ -14,17 +14,12 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
-
 
 open Census.Packed
 
 namespace Invoice
 open Census (Group Tick)
-
 
 open Census.Moments
 def earlySlot (v : ℕ×ℕ) (d q : ℕ) :=
@@ -149,10 +144,6 @@ set_option maxHeartbeats 16000000 in
 theorem middleCell : Census.Packed.price (2^72) 36 3 0 0 = 0x1c00449d2fe9d5 := by
   rw [←table37 3 (by decide) 0 0 (by decide)]
   decide +kernel
-#print axioms firstCell
-#print axioms middleCell
-#print axioms Cert.cachedFine
-#print axioms Cert.cachedPool
 end Invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

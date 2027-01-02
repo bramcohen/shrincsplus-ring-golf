@@ -52,7 +52,4 @@ theorem FrameRead.move (f : FrameRead l j n s) (same : Later s t j)
   · rw [← f.finish,TopSeek.word,TopSeek.word,show alignToDword (BitVec.ofNat 64 4) = 0#64 from rfl,
       BitVec.add_zero,first]
 
-#print axioms offset_eq
-#print axioms FrameRead.update
-#print axioms FrameRead.move
 end Alias29.U2752.LogHeap.Meter

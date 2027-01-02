@@ -52,6 +52,5 @@ theorem averaged (c : ∀ k, Compared fail u adv Q n amount gap k)
   refine le_trans ?_ (add_le_add le_rfl loss)
   rw [←expectedValue_add]
   exact expectedValue_mono keys (fun k => perKey _ _ _ _ _ _ _ k (c k))
-#print axioms averaged
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

@@ -98,15 +98,6 @@ theorem push_eq (v : Ticket) :
     prodAt (push (fun _ => v) x) z = push (fun _ => v) (prodAt x z) := by
   simp only [push_form,deg,plus,scale,follow,mark]
 
-#print axioms zero
-#print axioms unit
-#print axioms plus
-#print axioms scale
-#print axioms deg
-#print axioms mark
-#print axioms follow
-#print axioms push_form
-#print axioms push_eq
 end TicketProduct
 end MenuDP
 end

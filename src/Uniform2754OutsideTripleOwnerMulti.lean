@@ -102,6 +102,5 @@ theorem bound (supported : D.Supported k r W) (T : List ℕ)
   exact variableFee D.toll D.tollNN hj hn W supported.nn T
     (fun t ht => D.both supported (by have := pre t ht;omega) hn) sorted pre L ok
 
-#print axioms bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

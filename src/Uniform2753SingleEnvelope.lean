@@ -52,7 +52,6 @@ theorem singleEnvelope (j : ℕ) (M : PooledRows.Cell → ℕ → ℚ)
   split
   · exact pos _ (by assumption)
   exact le_rfl
-#print axioms singleEnvelope
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -68,8 +68,6 @@ theorem prefix_eq (P : Shelf) (k : Fin 3) (q : ℕ) (T : Marked → ℕ)
         add_div,div_mul_div_comm]
     · simp
 
-#print axioms prefixUnit_pos
-#print axioms prefix_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

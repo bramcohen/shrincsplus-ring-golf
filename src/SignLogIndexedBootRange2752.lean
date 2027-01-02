@@ -84,7 +84,6 @@ theorem move {m : Micro} (link : helper s.pc → body (s.getReg .x1 &&& ~~~1#64)
     rw [BitVec.add_zero]
     exact link d
 
-
 def either (s : MachineState) := s.pc = 0x11cc ∨ s.pc = 0x1238
 
 theorem reverse_fetch {i : Instruction} (h : inside windows s.pc)
@@ -127,9 +126,4 @@ theorem ordinary {n c : ℕ} (first : Inside s) (run : Steps image s n c t) :
         rw [classify_sound typ] at step
         exact move (m := m) link ok step
 
-#print axioms validated
-#print axioms start
-#print axioms move
-#print axioms reverse_fetch
-#print axioms ordinary
 end Alias29.U2752.SignerLog.Scan.CapBootRange

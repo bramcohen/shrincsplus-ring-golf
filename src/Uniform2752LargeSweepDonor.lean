@@ -51,6 +51,5 @@ theorem eliminate (S : Finset (Y → Option X)) (base : Y → ℚ)
   · exact sum_le_sum_of_subset_of_nonneg (subset_univ S)
       (fun f _ _ => mul_nonneg hh (prod_nonneg fun y _ => pos y _))
 
-#print axioms eliminate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

@@ -12,20 +12,15 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
 
-
-
 open GapEdges
 
 open LateCount LateCount.Full Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
-
-
 
 def flaggedCost (g : ℕ) (u : Boundary) :=
   (∏ z ∈ u.tiles.toFinset \ u.repeats, tileRate (3*g+2) z * GapEdges.edge z) *
@@ -67,7 +62,6 @@ theorem flaggedPrice (g : ℕ) {M : ℕ → ℚ} (nn : ∀ t, 0 ≤ M t)
   have h := flaggedLE g y reg
   rw [reg.bits] at h
   exact h
-#print axioms flaggedPrice
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

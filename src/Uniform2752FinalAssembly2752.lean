@@ -179,7 +179,4 @@ theorem images2752_security_of_inputs
   images2752_security (fun a Q lo hi => (Classical.choice (R a Q lo hi)).reader lo hi)
     (hM1_of_inputs low) high.hH1 KeygenFloor.hkg
 
-#print axioms LargePort.HeavyInputs.hH1
-#print axioms hM1_of_inputs
-#print axioms images2752_security_of_inputs
 end Alias29.U2752

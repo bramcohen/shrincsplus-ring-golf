@@ -12,5 +12,4 @@ set_option autoImplicit false
 theorem top_batch_code : CodeAt image 0x5cb8 TopBatch.code :=
   codeAt TopBatch.signer_at (by decide +kernel)
 
-#print axioms top_batch_code
 end Alias29.U2752.SignerLog

@@ -54,6 +54,4 @@ theorem Buckets.insert (b : Buckets s t base items ends)
   rw [if_neg hj]
   exact b.apart i j ne
 
-#print axioms Buckets.miss
-#print axioms Buckets.insert
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

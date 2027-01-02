@@ -80,11 +80,6 @@ theorem rearZero_eq : rearZero = sliceRear HistU16B8N1.catalogue := by
     exact peak_at_zero _ n fun t ht => rear_tick_le m k n t j h.1 h.2 ht
   next => rfl
 
-#print axioms peak_at_zero
-#print axioms front_tick_le
-#print axioms rear_tick_le
-#print axioms frontZero_eq
-#print axioms rearZero_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

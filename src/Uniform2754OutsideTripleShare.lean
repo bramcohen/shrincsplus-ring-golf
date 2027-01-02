@@ -73,6 +73,5 @@ theorem physicalExact (g : Fin 3 ↪ Fin n) :
   · exact sum_congr rfl (fun f _ => shareExchange j k s f g)
   rw [sum_const,card_univ,Fintype.card_embedding_eq,Fintype.card_fin,Fintype.card_fin,nsmul_eq_mul]
 
-#print axioms physicalExact
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Witness

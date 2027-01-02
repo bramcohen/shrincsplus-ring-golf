@@ -70,5 +70,4 @@ theorem reverseDigits_le (s : ℕ) (q : ℕ → ℤ) (n : ℕ) (hq : ∀ i ≤ n
     rw [reverseDigits,mul_one,Nat.succ_mul]
     exact Nat.add_le_add b (e _ (Nat.le_refl _))
 
-#print axioms signedDotDigit_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

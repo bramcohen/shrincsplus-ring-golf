@@ -55,6 +55,5 @@ theorem momentLaw (n k : ℕ) :
   simp_rw [e]
   rw [sum_comm]
   simp_rw [countTests]
-#print axioms momentLaw
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal

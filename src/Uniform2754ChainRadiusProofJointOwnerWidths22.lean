@@ -57,7 +57,6 @@ theorem widthProfile (W : FullGrid) (paid : DegreePaid W) (u : ℕ)
   rw [eq] at h
   exact h.trans (div_le_div_of_nonneg_right (Nat.cast_le.mpr (envelopeValue P ed W m s))
     (Nat.cast_nonneg _))
-#print axioms widthProfile
 end Joint
 end LatePair
 end Duty

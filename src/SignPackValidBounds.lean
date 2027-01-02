@@ -121,8 +121,4 @@ theorem digit (pc : s.pc = 0x68e4) (state : Holds m s.mem v)
   have := PackDigit.cost_le w p
   exact ⟨_,_,_,run,by omega,by omega,ret,state.advance hi src lim lo up radix ret⟩
 
-#print axioms commonLayout
-#print axioms pathLayout
-#print axioms Valid.path
-#print axioms digit
 end Alias29.U2752.Signer.PackValid

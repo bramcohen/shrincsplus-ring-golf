@@ -3,7 +3,6 @@ import Uniform2754LateWeightedGrid
 /-! Factor the common cost out of a single transition. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 open Rank
 
 variable {A : Tariff} {D : Grid} {s : State} {r : Row} {t : ℕ} {w : Move}
@@ -30,5 +29,4 @@ theorem scale_pair (hl : 1 ≤ D.L) (a b : Bool) :
       scaling r t A.U D.L a * scaling r t A.U D.L b := by
   rw [scale_eq hl,scale_eq hl,pow_add,pow_two,div_mul_div_comm]
 
-#print axioms factor
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

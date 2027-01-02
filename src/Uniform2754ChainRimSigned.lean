@@ -10,11 +10,6 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
-
-
 def xCode (i : Fin 16) : Masks.Mask := fun k => Nat.testBit i.val k.val
 
 def xSlot (x : Masks.Mask) : Fin 16 :=

@@ -78,6 +78,5 @@ theorem denomBound (b k m : ℕ) (h : k+m ≤ 8) : denom b k m < 2^256 := by
 
 theorem templateBound (j k m i : ℕ) (h : k+m ≤ 8) : template j k m i < 2^256 :=
   (histBound _ _ _ _ _).trans_lt (denomBound _ _ _ h)
-#print axioms templateBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

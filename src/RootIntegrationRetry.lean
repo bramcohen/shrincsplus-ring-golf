@@ -69,6 +69,5 @@ theorem retry (z : Residue) (U n : ℕ) (f : Location → Choice → ℚ) :
     exact probability z
   rw [geometric,r,average acceptSplit (fun p => f p.1 (unpack U p.2)),umean_prod]
   simp only [sample]
-#print axioms retry
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.RootInput

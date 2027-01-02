@@ -61,10 +61,6 @@ theorem sparse_width (S : Thresholds) (l : Fin 28) :
         ((widthDen * populationUnit gridUnit i (l.val+1) 1 : ℕ) : ℚ) := by
   rw [sparse_total,width_eq]
 
-#print axioms multiplier_eq
-#print axioms sparse_mass
-#print axioms sparse_total
-#print axioms sparse_width
 end FixedUnit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752.Source2752

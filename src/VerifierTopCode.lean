@@ -89,13 +89,4 @@ abbrev currentFirst.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨{ RegFile.init with r12 := (.reg .x20), r13 := (.reg .x21), r15 := (.reg .x6), r16 := (.reg .x7) }, [], []⟩, (.c 0x2ff4#64), .fuel, 4, 4⟩
 theorem currentFirst : (symRun {} (part 65 4) 12260#64 4) = some currentFirst.res := by rfl
 
-#print axioms partAt
-#print axioms loadToken
-#print axioms restoreDigit
-#print axioms expand
-#print axioms check
-#print axioms deny
-#print axioms order
-#print axioms otherFirst
-#print axioms currentFirst
 end Alias29.U2752.Verifier.Last

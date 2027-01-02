@@ -59,7 +59,4 @@ theorem links (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 168) (y : t.pc
     ⟨l.mode,l.input,l.len,l.output⟩ ⟨r.mode,r.input,r.len,r.output⟩ same
   exact ⟨_,_,a,d,b,e,c,f,eq.move b.mem e.mem,ans.link_value first.radix⟩
 
-#print axioms seeds
-#print axioms pairs
-#print axioms links
 end Alias29.U2752.Signer.Scan.RingRows.Twin

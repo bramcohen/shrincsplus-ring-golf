@@ -78,5 +78,4 @@ theorem Forest.after_append (f : Forest l a s) (b : Resident l j n s ps ends)
   rw [e,WordMem.setWord32_eq]
   exact MachineState.getMem_setMem_ne (b.off_end i high len hx)
 
-#print axioms Forest.after_append
 end Alias29.U2752.LogHeap.Meter

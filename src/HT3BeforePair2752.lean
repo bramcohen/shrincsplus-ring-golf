@@ -438,6 +438,4 @@ theorem signer (pc : s.pc = 0x5cb8) (h : Initial s 0x1010) (a : Incoming s z)
       SimRun Signer.image s tree (limit z) (Exit Signer.image 0x5808 0x1010 z s) :=
   reach Matched.signer TopCall.signer pc h a closed
 end
-#print axioms reach
-#print axioms signer
 end Alias29.U2752.HT3.Before

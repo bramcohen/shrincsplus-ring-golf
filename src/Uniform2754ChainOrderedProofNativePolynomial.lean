@@ -107,7 +107,6 @@ theorem seriesAt {n m j c r : ℕ} (T : ℕ → ℕ → ℕ) (L : List Tick) (hm
     · subst j
       simp [tickRun,tickStep]
     simp [show ¬j ≤ m by omega,show ¬j+1 ≤ m by omega]
-#print axioms seriesAt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Census.Packed
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Census.Packed
@@ -177,7 +176,5 @@ theorem quickEq (n m W : ℕ) (T : ℕ → ℕ → ℕ) (L : List Tick) (hm : m�
   rw [quick,sparseEq,Nat.shiftRight_eq_div_pow,pow_mul]
   exact recoverTick n m _ T L hm len cap
 
-#print axioms quickEq
-#print axioms recoverTick
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Census.Packed

@@ -90,7 +90,5 @@ theorem paid (he : ∀ a, extra a ≤ allowance)
       (le_add_of_nonneg_left (mul_nonneg (pow_nonneg r _) hs))
   · simp [h]
 
-#print axioms paid
-#print axioms repeat_le
 end
 end Uniform2754.Calls.Sharp

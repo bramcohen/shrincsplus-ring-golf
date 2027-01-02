@@ -156,10 +156,5 @@ theorem Saved.owner_result (a : Saved A old decoded p n b s)
       (fun u ok => ⟨0,.next (retry u ok)⟩)
   · exact owner_stopped q pc stop
 
-#print axioms Stores.Owner.Resumed.control
-#print axioms OwnerMiss.path
-#print axioms Saved.owner_failed
-#print axioms owner_stopped
-#print axioms Saved.owner_result
 end Attached.Route
 end Alias29.U2752.Signer.Scan

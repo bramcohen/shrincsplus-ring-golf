@@ -50,7 +50,6 @@ theorem of_prefix (fuel : Nat)
             Nat.add_sub_assoc paid]
           exact .steps (.step hf hs (.refl t)) (ih next)
 
-#print axioms of_prefix
 end ShrincsGolf.Riscv.FixedSegment
 
 namespace Alias29.U2752.HT3.Launch
@@ -110,7 +109,4 @@ theorem tree (inv : Signer.Entry.Invocation sk msg
   have path : Piece Signer.image h (First sk h) s 380724 := ⟨_,segment r done⟩
   exact path.bind rest
 
-#print axioms segment
-#print axioms loaded_signer
-#print axioms tree
 end Alias29.U2752.HT3.Launch

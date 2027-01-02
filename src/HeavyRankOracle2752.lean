@@ -40,9 +40,6 @@ theorem oracle_eq : oracle = rankPrice := by
   · rw [rankOracleEq]
   · rw [amount_eq (t:=t) (by omega),rankSorted]
 
-#print axioms count_block
-#print axioms amount_eq
-#print axioms oracle_eq
 end LastRank
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

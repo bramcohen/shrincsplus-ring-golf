@@ -67,7 +67,4 @@ theorem Suffix.step (a : Suffix s live xs d) (ready : Ready s)
     · rw [link]
       exact nz x hx
 
-#print axioms start
-#print axioms Held.frame
-#print axioms Suffix.step
 end Alias29.U2752.LogHeads.Scan

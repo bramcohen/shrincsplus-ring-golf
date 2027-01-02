@@ -100,9 +100,4 @@ theorem catalog_of_nodes (all : ∀ j, 2 ≤ j → j < count l → AtNode l I h 
   · intro H s i j pair read
     exact (all _ pair.deep pair.here.active.2).join H s i j rfl pair read
 
-#print axioms Part.tip
-#print axioms nodes_below
-#print axioms Part.join
-#print axioms parts_root
-#print axioms catalog_of_nodes
 end Alias29.U2752.LogHeap.Logical.Upper

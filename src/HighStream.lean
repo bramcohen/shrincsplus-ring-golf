@@ -49,6 +49,5 @@ theorem bucketNN (g : List Choice → ℚ) (nn : ∀ H, 0 ≤ g H) (n : ℕ) (H 
   | succ n ih =>
     rw [bucket,Law.ev]
     exact sum_nonneg fun k _ => mul_nonneg (ρ.pos _) (umean_nonneg fun _ => ih _)
-#print axioms project
 end
 end Short2755.Primary.RootGame.HighTail

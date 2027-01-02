@@ -82,5 +82,4 @@ theorem lagSum (c i : ℕ) :
   simp only [eval_bind,eval_emit,eval_signedBits] at h
   exact h
 
-#print axioms lagSum
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

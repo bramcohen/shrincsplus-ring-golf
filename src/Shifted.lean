@@ -124,8 +124,5 @@ theorem identityCert (pick : Pick) (l : Labelled) :
     Cert (shifted pick l) (shifted pick l) :=
   ⟨le_max_left _ _,1,1,le_rfl,by decide,le_rfl⟩
 
-#print axioms tailRows
-#print axioms tailMomentBound
-#print axioms momentPayment
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Fractional

@@ -11,22 +11,12 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
-
-
-
-
-
 
 open GapEdges
 
 open LateCount LateCount.Full Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
-
-
-
-
 
 open Forest Forest.Walk
 
@@ -83,7 +73,6 @@ theorem previous (h : bounded D g r t xs) (hr : 0 < r)
   | @append l r z ys prior e w =>
     exact ⟨(z,r),mem_filter.mpr ⟨mem_product.mpr ⟨all z e.1,
       mem_Ico.mpr ⟨nonnegative prior,e.2.2⟩⟩,rfl,e.2.1,v⟩,ys,⟨l,prior,w⟩,rfl⟩
-#print axioms previous
 end Arrival
 end SheetMass
 end

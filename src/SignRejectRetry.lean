@@ -199,13 +199,4 @@ theorem retry_piece (pc : s.pc = 0x1450) (state : s.getReg .x2 = 0x18d0)
     refine ⟨6, .steps (o := 3) (slot_steps pc state) ?_⟩
     exact (reject (h := h) done).bind (b' := 0) (o' := 0) (fun _ no => no.elim)
 
-#print axioms resumed_mem
-#print axioms ResumeData.live
-#print axioms retry_piece
-#print axioms slot_steps
-#print axioms slot_failure
-#print axioms slot_more
-#print axioms resume_steps
-#print axioms retry_steps
-#print axioms retry_failure
 end Alias29.U2752.Signer.Scan

@@ -79,6 +79,4 @@ def RankStepHoldsNarrow (eBank : CellCommon.EdgeBank) : Prop :=
       laneMix (fun _ _ r' => V_exit e.a e.b r') 0 ⟨0, 0, 0, 0, 0⟩ r vShift
         (edgeVec e)).sum) / (2 : ℚ) ^ 60
 
-#print axioms RankCert.roleModeMatch_toWide
-
 end Uniform2754.ChainDetailed.Product

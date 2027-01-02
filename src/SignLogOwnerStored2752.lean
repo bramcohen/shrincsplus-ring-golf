@@ -61,8 +61,4 @@ theorem SavedSlots.typed (f : SavedSlots k r s) (header : Header s)
   exact stored_typed back (f.slots.move done.path_span) values (done.path_span.pads.zero f.pads)
     ready ((done.path_header 0x1900 (by decide)).trans f.number) common
 
-#print axioms Stored.move
-#print axioms SavedSlots.move
-#print axioms SavedSlots.route
-#print axioms SavedSlots.typed
 end Alias29.U2752.Signer.Scan.PathWire

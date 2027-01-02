@@ -9,10 +9,7 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
-
 namespace Mixed.Badges
-
 
 open Packed
 
@@ -73,7 +70,6 @@ theorem checked (hu : Width u) (s : ℕ) (hs : 0<s) :
   rw [backStep u n b C T a ha]
   exact Packed.covered _ _ (pos a)
 
-#print axioms checked
 end Mixed.Badges
 
 end

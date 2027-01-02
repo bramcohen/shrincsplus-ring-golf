@@ -18,7 +18,6 @@ open Duty
 
 variable {p : Paired.Pick (Fin n)} {incoming first : Bool} {w : Window}
 
-
 namespace Duty
 
 theorem combineTicks (prior : Bool) (g : Fin n → Status) (r : Fin n → Choice)
@@ -47,7 +46,6 @@ def SplitChecks (prior : Bool) (i : Fin 3) (d : Fin 4) (g : Fin n → Status)
           priceRow (Event.width i) d m g r v x * scale ≤ (M (overflow prior g r (x.1 .count)) v x : ℚ)) ∧
         ∀ side, forwardingTotal (tenFrequency d g r) (selectTicks prior g r M side) ≤ f side m (Paired.tagOf l r) (Paired.stays r)
 
-
 theorem combineChecks {prior : Bool} {scale : ℕ} {f : Bool → Ticks}
     (cert : SplitChecks prior i d g p incoming first scale f) :
     IntegerChecks i d g p incoming first scale (f false + f true) := by
@@ -57,7 +55,6 @@ theorem combineChecks {prior : Bool} {scale : ℕ} {f : Bool → Ticks}
   rw [combineTicks]
   exact Nat.add_le_add (price false) (price true)
 
-#print axioms combineChecks
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

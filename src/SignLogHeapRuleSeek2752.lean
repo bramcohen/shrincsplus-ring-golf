@@ -96,10 +96,6 @@ theorem HeadFrame.saved (p : HeadFrame s t) :
   ⟨p 0xb2000 (by decide) (by decide) (by decide),p 0xb2008 (by decide) (by decide) (by decide),
     p 0xb2010 (by decide) (by decide) (by decide)⟩
 
-#print axioms HeadFrame.of_mem
-#print axioms HeadFrame.trans
-#print axioms HeadFrame.saved
-
 theorem Quiet.trans' {cut : MachineState → Prop} (a : Quiet SignerLog.image cut s t k)
     (b : Quiet SignerLog.image cut t u m) : Quiet SignerLog.image cut s u (k+m) := by
   induction a with

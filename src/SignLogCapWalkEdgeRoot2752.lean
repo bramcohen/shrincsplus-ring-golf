@@ -422,15 +422,4 @@ theorem edge_fresh {b : Budget}
   simp only [Cut.isOffer, Bool.false_eq_true, if_false]
   exact regs'
 
-#print axioms draw_frame
-#print axioms peer_frame
-#print axioms ownerTop_eq
-#print axioms limit_word
-#print axioms drawn_nat
-#print axioms root_state
-#print axioms root_tail
-#print axioms drawn_word
-#print axioms edge_back_root
-#print axioms edge_pending
-#print axioms edge_fresh
 end Alias29.U2752.LogCap.OwnerWalk

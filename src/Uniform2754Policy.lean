@@ -206,8 +206,5 @@ theorem certifiedFromSizes (hs : ∀ i : Fin 28, SizeBundle (i.val+1)) : Certifi
     exact fun _ hu => bundleVerified (hs i) hu)
   rw [Fintype.card_fin] at h
   exact @h
-#print axioms gridBill
-#print axioms actualStep
-#print axioms certifiedFromSizes
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Policy

@@ -219,19 +219,5 @@ theorem candidate_limits {s : Submission} (hs : s.sizes = size) (ho : o ≤ 2569
     rfl
   rwa [cost] at result
 
-#print axioms VerifyPlan.candidate_counts
-#print axioms VerifyPlan.candidate_stages
-#print axioms Stage.varying
-#print axioms Stage.chains
-#print axioms Stage.leaf
-#print axioms Stage.path
-#print axioms Stage.root
-#print axioms Stage.layer
-#print axioms Stage.prepend
-#print axioms Tail.phases
-#print axioms digest
-#print axioms closed
-#print axioms checked
-#print axioms candidate_limits
 end VerifyStages
 end Alias29.U2752

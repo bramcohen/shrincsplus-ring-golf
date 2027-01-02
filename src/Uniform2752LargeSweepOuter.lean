@@ -117,6 +117,5 @@ theorem physical_cost (p : Path) (a n dst : ℕ) (A : ℕ → ℕ → ℚ)
   have age := (mem_Icc.mp (mem_product.mp (mem_filter.mp mem).1).1).2
   rw [(marker_age y.1 n a d rfl rfl age h).2.2.1]
 
-#print axioms physical_incoming
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

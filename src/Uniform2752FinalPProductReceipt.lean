@@ -114,9 +114,5 @@ theorem lane_of_receipt {ι C' : Type} [Fintype ι] [Fintype C'] (k : Fin 3) {q 
   rw [hL]
   exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (R.bound M 0 (by norm_num) (rs j) (hroot j) r hr) (hsc j)) hc
 
-#print axioms laneMix_mono'
-#print axioms stepSum_mono'
-#print axioms Receipt.bound
-#print axioms lane_of_receipt
 end
 end Uniform2754.ChainDetailed.Product

@@ -64,8 +64,6 @@ theorem history44 (k : Fin 3) (hn : 0 < n) (lo : 40 ≤ p.val) :
   dsimp only [v]
   simp only [mul_assoc]
 
-#print axioms history40
-#print axioms history44
 end JointPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

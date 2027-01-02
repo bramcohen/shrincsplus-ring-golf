@@ -81,16 +81,6 @@ theorem last (h : StageBound u b q D B C) : StageBound u b q D B (cover C) := by
     exact (h.interior f k x y z hf hk hx hy hz).trans (keep ..)
   intro f k hf hk
   exact (h.broad f k hf hk).trans (keep ..)
-#print axioms above
-#print axioms keep
-#print axioms gainEq
-#print axioms chargeEq
-#print axioms joinedSame
-#print axioms wideSame
-#print axioms pickBounds
-#print axioms full
-#print axioms prior
-#print axioms last
 end Alias29.PairLite.Tape.Duo
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh.Caps
@@ -100,5 +90,4 @@ theorem entryDuo {k : Fin 3} {q : ℕ} {X : Tape.Rates} (p : FirstRow k q X) :
   intro n hn f hf
   rw [Tape.Duo.chargeEq]
   exact p n hn _ (by unfold Tape.Duo.pick; split <;> omega)
-#print axioms entryDuo
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh.Caps

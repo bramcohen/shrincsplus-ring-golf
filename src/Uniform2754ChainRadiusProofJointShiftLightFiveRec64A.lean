@@ -30,9 +30,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
-
 
 namespace FiveRec64
 set_option Elab.async false
@@ -51,7 +49,6 @@ theorem valid0 : TaggedCount 64 6 5 (fees 0) (fees 1) := by
   unfold TaggedCount
   intro k
   fin_cases k <;> decide +kernel
-#print axioms valid0
 end FiveRec64
 end Later
 end Reuse

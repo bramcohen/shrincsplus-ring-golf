@@ -64,5 +64,4 @@ theorem calculate_eq (n w : ℕ) (K : ℕ → ℕ → ℕ) (A : ℕ) (R : Rows) 
   have e : quick A R P = fun b => weights A R b P := funext (quick_eq A R P)
   rw [calculate,scan_eq,e]; rfl
 
-#print axioms calculate_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

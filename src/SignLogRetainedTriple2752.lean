@@ -110,10 +110,5 @@ theorem TripleAt.header (tr : TripleAt I P) (a : Alias29.U2752.LogHeap.Logical.T
   unfold w v u b
   omega
 
-#print axioms TripleAt
-
-#print axioms insertField
-#print axioms tipBase
-#print axioms TripleAt.header
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

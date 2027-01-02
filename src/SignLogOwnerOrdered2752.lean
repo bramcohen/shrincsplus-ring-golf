@@ -76,8 +76,4 @@ theorem Traversal.ordered (walk : Traversal h l c f I) : Ordered h l c f I := by
   obtain ⟨t,j,path,cost,done⟩ := ready.execute carry (eq.trans_lt small) answer ok
   exact ⟨u,t,i,j,left,pre,work,eq,credit,carry,answer,safe,path,cost,done,post t done⟩
 
-#print axioms Ready.body
-#print axioms Ready.ordinary
-#print axioms Ready.execute
-#print axioms Traversal.ordered
 end Alias29.U2752.LogCap.OwnerPass

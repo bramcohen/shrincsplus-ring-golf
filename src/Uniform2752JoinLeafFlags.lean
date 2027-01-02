@@ -185,7 +185,4 @@ theorem All.CutJ.bits (c : CutJ l h tree s t g) (i : Nat) (hi : i < size l g) (j
   rw [e]
   exact bat.bits i (Nat.zero_le _) hi j hj
 
-#print axioms det
-#print axioms turn_bit
-#print axioms All.CutJ.bits
 end Alias29.U2752.LowerLeaf

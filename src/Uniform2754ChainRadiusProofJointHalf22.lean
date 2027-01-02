@@ -66,7 +66,6 @@ theorem halfReverse (B p D a : ℕ) (m : Fin 16) :
   rw [eq,pow_add]
   unfold f e
   ring
-#print axioms halfReverse
 end Joint
 end LatePair
 end Duty

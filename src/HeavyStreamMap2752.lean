@@ -46,10 +46,6 @@ theorem merge_ne (l : Parcels) (v : Parcel) : merge l v ≠ [] := by
     unfold merge
     split <;> simp
 
-#print axioms here
-#print axioms away
-#print axioms start_good
-#print axioms merge_ne
 end ClosePool.Stream
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

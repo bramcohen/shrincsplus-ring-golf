@@ -89,5 +89,4 @@ theorem SourceBounds.winning (h : SourceBounds k (tip r p s)) (a : BitVec 256) :
     Winning (h.ranges a).head r p s a :=
   (h.ranges a).winning
 
-#print axioms SourceBounds.winning
 end Alias29.U2752.Signer.Scan.OwnerFinish

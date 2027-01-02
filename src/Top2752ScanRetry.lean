@@ -108,9 +108,4 @@ theorem first_retry_field (ls : List Leaf) (s : MachineState) (h : retrySeek ls 
   | picked a c => exact ⟨⟨s, ro⟩, saved_out seek.2 ro⟩
   | retry x => exact ro.retryAt seek.2 last outs
 
-#print axioms OutputStart.copy
-#print axioms output_untouched
-#print axioms RetryAt.saved
-#print axioms RootOut.retryAt
-#print axioms first_retry_field
 end Alias29.U2752.Top.Mem

@@ -57,8 +57,6 @@ theorem scope22 (Y : ℕ → ℕ → Channel)
   exact transfer 8 0 freq22 small Y _ _ (by positivity) (by unfold _root_.RadiusMini.R22.radix;positivity)
     _root_.RadiusMini.R22.weight safe pay
 
-#print axioms actual22
-#print axioms scope22
 end Joint
 
 end LatePair

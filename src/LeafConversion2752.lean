@@ -64,8 +64,6 @@ theorem put_out (hi : i < 104) (ha : OutsideAnswers a) : putLimb m i q a = m a :
     omega
   rw [putLimb, if_neg ne]
 
-#print axioms put_get
-#print axioms put_ne
 end Alias29.U2752.LeafPoly
 
 /-! Natural digit and long division invariants of the coefficient loop. -/
@@ -159,7 +157,6 @@ theorem pass_exact {n X : Nat} {m : Mem} (bound : n ≤ 104) (fit : X < 2^(32*n)
   rw [Nat.div_eq_of_lt fit, Nat.zero_mod, show encode 0 = (0,0,0) from rfl] at p
   exact ⟨p.1,p.2.1,p.2.2.2⟩
 
-#print axioms pass_exact
 end Alias29.U2752.LeafPoly
 
 /-! Each coefficient occupies exactly three consecutive 64-bit words. -/
@@ -253,5 +250,4 @@ theorem convert_exact {n X i : Nat} {m : Mem} (k : Nat)
     · rw [Nat.div_div_eq_div_mul, ← pow_succ'] at rest
       exact rest
 
-#print axioms convert_exact
 end Alias29.U2752.LeafPoly

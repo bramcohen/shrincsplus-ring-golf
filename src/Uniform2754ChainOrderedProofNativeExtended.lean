@@ -13,7 +13,6 @@ open Census.Packed
 namespace Invoice
 open Census (Group Tick)
 
-
 open Census.Moments _root_.Alias29.FastEnd.Extra
 theorem forceIndex (i : ℕ) (f : ℕ → ℚ) : reduceNat i f=f i := by
   unfold reduceNat
@@ -100,12 +99,6 @@ theorem edgeCheck : Census.Packed.price (2^72) 32 3 0 25 =
   rw [←levelsOk 32 (by decide) 3 (by decide) 0 25 (by decide)]
   decide +kernel
 
-#print axioms edgeCheck
-#print axioms Cert.tableBill
-#print axioms Cert.poolBill
-#print axioms levelsOk
-#print axioms tableEq
-#print axioms poolEq
 end Invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

@@ -42,6 +42,5 @@ theorem stable (x : Input D) (z : Above D) :
     leaves D seed (reset D x z) = leaves D seed x := by
   unfold leaves
   rw [stable_tips]
-#print axioms stable
 end
 end Alias29.U2754.Images.Bank

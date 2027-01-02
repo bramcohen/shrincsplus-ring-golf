@@ -105,7 +105,6 @@ theorem feeEmpty_nonneg (q K s p y : ℕ) : 0 ≤ feeEmpty q K s p y := by
   exact mul_nonneg (Nat.cast_nonneg _) (sum_nonneg fun _ _ => sum_nonneg fun _ _ =>
     sum_nonneg fun _ _ => mul_nonneg (frontAll_nonneg ..) (rearEmpty_nonneg ..))
 
-
 /-! ### The empty rear is at most the unit (doc §3 item 1, §5.3) -/
 
 theorem finalRows_empty (q h : ℕ) (big : Bool) : finalRows q h ∅ big = oneTicket := by
@@ -370,10 +369,6 @@ theorem groupedPairRow_le (t : Fin 28) (lo : 3 ≤ t.val+1) :
 theorem zRow_le_groupedPairRowC (t : Fin 28) (lo : 3 ≤ t.val+1) :
     Tight.Bulk.Joint2752.zRow t ≤ groupedPairRowC t :=
   (zRow_le_groupedPairRow t lo).trans (groupedPairRow_le t lo)
-
-#print axioms feeEmpty_le_unit
-#print axioms groupedPairRow_le
-#print axioms zRow_le_groupedPairRowC
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

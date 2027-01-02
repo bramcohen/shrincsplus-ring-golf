@@ -55,6 +55,5 @@ theorem fromProgram (price : Fin 44 → Rates)
   rw [pooledRoutes,←refund_eq,←routeTotals.1,←routeTotals.2]
   linarith only [program price h,res,reb,fits]
 
-#print axioms fromProgram
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Age

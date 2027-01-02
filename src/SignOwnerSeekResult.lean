@@ -92,6 +92,4 @@ theorem Request.full (r : Request h s c j) (q : Hash) (done : limitAt s j ≤ en
   obtain ⟨t,run,here,ptr,f,_,eq⟩ := r.ready.active.full r.lo r.hi r.pc r.ptr done
   exact ⟨_,_,.steps run f,.kept f,.inl ⟨_,.here _,r.ready.kept f,r.lo,r.hi,here,ptr,eq⟩⟩
 
-#print axioms Prefix.finish
-#print axioms Request.full
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap.Seek

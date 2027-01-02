@@ -29,5 +29,4 @@ theorem bridge_steps (q L : Nat) (hL : L ≤ q) (f : Nat × Nat × Nat → Nat) 
   · intro x _
     rfl
 
-#print axioms bridge_steps
 end WarmCore.Intake.Light

@@ -155,6 +155,5 @@ theorem verify (es : List Entry) (upper : ℕ → ℕ) (h : check es upper = tru
   have h' := of_decide_eq_true (List.all_eq_true.mp h.2 i (List.mem_range.mpr hi))
   rw [fieldAt_eq] at h'
   exact (batch_read es h.1.1 h.1.2 i hi).symm.trans_le h'
-#print axioms verify
 end Uniform2754.ChainCompact.Cell
 

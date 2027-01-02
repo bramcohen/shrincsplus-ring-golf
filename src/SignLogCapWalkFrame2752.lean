@@ -60,7 +60,4 @@ theorem retry_callback (r : Retry z tree h mark fs i j p s)
   obtain ⟨a,b⟩ := protected_away (saved_protected hx)
   exact frame x a b
 
-#print axioms saved_protected
-#print axioms protected_away
-#print axioms retry_callback
 end Alias29.U2752.LogCap.OwnerWalk

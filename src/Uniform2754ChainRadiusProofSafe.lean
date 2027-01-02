@@ -69,7 +69,6 @@ theorem batchBound (u k total young : ℕ) (x : Masks.Mask) :
   · apply Nat.pow_le_pow_left
     exact (pairBound ..).trans (Nat.mul_le_mul_right _ pending)
 
-#print axioms batchBound
 end RankPacking
 end Duty
 end

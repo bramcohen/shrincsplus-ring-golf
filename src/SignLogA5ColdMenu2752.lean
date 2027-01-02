@@ -203,5 +203,4 @@ theorem Front.coldPair (f : Front x d w y u z a b)
   rw [firstArgs,firstArgs,OwnerMenu.args,OwnerMenu.args,right.number,left.number,start]
 end
 
-#print axioms Front.coldPair
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

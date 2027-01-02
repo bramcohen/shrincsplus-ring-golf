@@ -139,9 +139,4 @@ theorem search_bound {l c : ℕ} (hl : l < 4) (hc : c < carries l)
   rw [missFraction_eq, missFraction_eq, full, q]
   exact stage_share hl
 
-#print axioms draws_card
-#print axioms Row.goodRanks_card
-#print axioms carry_room
-#print axioms draw_rates
-#print axioms search_bound
 end Uniform2753.CountScreen

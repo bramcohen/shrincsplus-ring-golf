@@ -93,8 +93,5 @@ theorem point (n : ℕ) (s : Cache) (k : ℕ) (x : Answer) :
     have : 0 < s.1.card := card_pos.mpr ⟨_,hz⟩
     omega
   · simp
-#print axioms conditional
-#print axioms step
-#print axioms point
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754

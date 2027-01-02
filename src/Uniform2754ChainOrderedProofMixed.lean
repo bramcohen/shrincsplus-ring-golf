@@ -14,7 +14,6 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
     {xs : List (Cover.Mark (Fin n))} (v : Population k n j x)
 
-
 theorem mixedSlot (c : Clock xs) (B : Bool) (S F : Finset (Fin n)) (D T : Fin n → ℕ)
     (Y : Fin n → Site) (R : Fin n → ℚ) (hh : h ≤ 11) (last : j+h ≤ 45)
     (hb : Reentry.Uniform2754.HighSource.history v.H b) (e : realization k x j h b xs)
@@ -61,6 +60,5 @@ theorem mixedSlot (c : Clock xs) (B : Bool) (S F : Finset (Fin n)) (D T : Fin n 
   have add (Q : Fin n → Ticket → Prop) (w : Q i (X i)) : i ∈ liveSet (S ∪ F) Q X :=
     mem_filter.mpr ⟨hi,w⟩
   exact add P (u.2 i hi)
-#print axioms mixedSlot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

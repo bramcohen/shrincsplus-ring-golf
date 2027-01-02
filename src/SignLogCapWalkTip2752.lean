@@ -94,7 +94,6 @@ private theorem priceResult (e : Entry s p f a n) (b : Back q s u v p f a n)
   · intro z out sep away old
     exact (keep z sep (by omega) old).trans (b.mem z out (by omega))
 
-
 theorem menuPrice (e : Entry s p f a n) (frozen : Frozen entry s) (cache : CacheOK q entry s) :
     ∃ u t, Leg q s t 49 (7*n+1838) ∧ u.pc = 0x6f60 ∧
       u.getMem 4320 = entry.getMem 4320 ∧ Halves q entry s u (args s f a n) ∧
@@ -124,5 +123,4 @@ theorem menuPrice (e : Entry s p f a n) (frozen : Frozen entry s) (cache : Cache
   exact ⟨u,t,paid.weaken le_rfl (by omega),pc,pos,halves,priceResult e back done,
     silent.cache ok,keep.trans silent.keep,postMenu.trans silent⟩
 
-#print axioms menuPrice
 end Alias29.U2752.Signer.OwnerMenu

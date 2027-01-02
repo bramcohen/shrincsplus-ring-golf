@@ -14,8 +14,6 @@ open Wide
 namespace Prefix
 open PrefixMean
 
-
-
 def slope := Primary.allowance * biasFactor * tier
 theorem slopePos : 0 < slope := by decide +kernel
 
@@ -31,8 +29,6 @@ theorem loadCeiling (q : ℕ) : loaded q (ceiling q) = q*(1/2^127) := by
   have e : ceiling q * slope = q*(1/2^127)-loaded q 0 := div_mul_cancel₀ _ slopePos.ne'
   rw [←show ceiling q*slope + loaded q 0 = loaded q (ceiling q)
      by unfold slope loaded combined131; ring, e,sub_add_cancel]
-#print axioms ceilingIff
-#print axioms loadCeiling
 end Prefix
 end
 end Short2755.Primary.RootGame.CellChoice

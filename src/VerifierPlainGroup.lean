@@ -75,6 +75,4 @@ theorem run (d : Input s t o l v xs) (h : Hash) :
     have start : 8192 ≤ RankFront.start := by decide
     exact a.read le_rfl p (start.trans lo)
 
-#print axioms runPrefix
-#print axioms run
 end Alias29.U2752.Verifier.Plain

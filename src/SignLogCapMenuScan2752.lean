@@ -304,6 +304,4 @@ theorem scanPrefix (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image p cod
   obtain ⟨t,run,pc,regs,flag,mem⟩ := scanUnit q site hc pc ptr stop al ok l h
   exact ⟨t,run.prefixRun,pc,regs,flag,mem⟩
 
-#print axioms scanUnit
-#print axioms scanPrefix
 end Alias29.U2752.Signer.OwnerTip.Installed

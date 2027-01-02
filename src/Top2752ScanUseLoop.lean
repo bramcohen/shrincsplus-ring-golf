@@ -255,6 +255,4 @@ theorem use_loop (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412) :
         rintro u r cost ⟨c', hl, -, rfl⟩ -
         exact hl.pre regsL (fun p _ => getMem_of_mem mem p) (fair_steps st)
 
-#print axioms use_loop
-
 end Alias29.U2752.Top.Mem

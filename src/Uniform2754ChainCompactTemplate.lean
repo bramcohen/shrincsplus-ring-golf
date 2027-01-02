@@ -74,6 +74,4 @@ theorem compact_dot (a : Kernel) (bits u tag spent r : ℕ) (p : bits ≤ 24)
       simpa using (sum_le_sum (s:=univ) fun i _ => e i)
     exact (Nat.mul_le_mul hu hv).trans_lt (by decide)
 
-#print axioms response_read
-#print axioms compact_dot
 end Uniform2754.ChainCompact

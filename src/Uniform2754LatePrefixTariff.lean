@@ -13,7 +13,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 open RankMask Batch Return.OrbitBill
 
@@ -56,8 +55,6 @@ theorem of_induction (k : Fin 3) (hn : 0 < n) (hj : j < 44) (p : Profile)
   rw [trace_on_tickets]
   exact proof.bound
 
-#print axioms tariff_pos
-#print axioms of_induction
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

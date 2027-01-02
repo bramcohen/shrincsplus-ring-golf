@@ -47,7 +47,4 @@ theorem mass_arith (L R Pr Sp U O D T H Spj q P : Nat) (hP : 0 < P)
   refine Nat.le_of_mul_le_mul_right ?_ hP
   omega
 
-#print axioms up_sum_le
-#print axioms mass_arith
-#print axioms step_const
 end WarmCore.Intake.Light

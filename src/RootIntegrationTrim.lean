@@ -67,7 +67,5 @@ theorem nonneg (j : Fin 512) (x : (split i).A) : 0 ≤ f i b j x := by
   split
   · exact le_rfl
   · exact groupNN _ _ _
-#print axioms decompose
-#print axioms rawMoment
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Sixteen

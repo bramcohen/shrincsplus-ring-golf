@@ -95,7 +95,5 @@ theorem boundPair_eq (A : Deck) (N u b d k s : ℕ) (i o : Bool)
   simp only [boundPair,fast_eq u b d _ _ _ i o (lifted _ _),conv]
   exact grid_read N d (fun k s => Blend.combine A N k d i o s) k s _ hk hs (Nat.lt_succ_of_le lim)
 
-#print axioms boundPair_eq
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Gather

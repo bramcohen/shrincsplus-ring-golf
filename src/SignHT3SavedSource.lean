@@ -115,10 +115,4 @@ theorem Original.placed (a : Original tree i v)
 theorem Roots.copied (r : Roots tree c) (d : SavedPath.Data tree s) :
     Copied s c := ⟨r.left.placed d.saved, r.right.placed d.saved⟩
 
-#print axioms Roots.selected
-#print axioms Roots.pair
-#print axioms Roots.chosen
-#print axioms SourceLabel.copied
-#print axioms Original.placed
-#print axioms Roots.copied
 end Alias29.U2752.Signer.Scan.HT3.Opening

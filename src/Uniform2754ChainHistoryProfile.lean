@@ -57,5 +57,4 @@ def price (g : Status) (u b : ℕ) (r : Choice) : ℚ :=
 theorem pricePos (g : Status) (u b : ℕ) (r : Choice) : 0 ≤ price g u b r := by
   cases g <;> simp only [price,rateAt,startRate] <;> split <;> positivity
 
-#print axioms contact
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.ChainHistory

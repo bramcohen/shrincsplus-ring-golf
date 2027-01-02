@@ -65,7 +65,4 @@ theorem Checked.issue (check : Checked a 1) (q : Hash) (pc : s.pc.toNat = a)
   have here : Direct.inside [(a,1)] s.pc := by simp [Direct.inside,pc]
   exact Leg.request q (Direct.fetched check.2.2 here op).1 mode valid one
 
-#print axioms Checked.transfer
-#print axioms Checked.charge
-#print axioms Checked.issue
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Menu

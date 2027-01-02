@@ -23,5 +23,4 @@ theorem Submission.run_output_isSome_iff (submission : Submission) (hash : Hash)
   simp only [Submission.run, evalWithAnswerFn_bind, evalWithAnswerFn_pure]
   split <;> simp_all
 
-#print axioms Submission.run_output_eq_none_iff
 end ShrincsGolf

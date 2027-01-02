@@ -48,5 +48,4 @@ theorem upper {low : Low} {n u b : ℕ} {v : Bank} (h : test low n v u b = true)
 def get (z i : ℕ) := (z >>> (256*i)) % 2^256
 def base (z m i : ℕ) := (z >>> (192*(9*m+i))) % 2^192
 
-#print axioms upper
 end Uniform2754.Small.Packed

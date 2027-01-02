@@ -120,6 +120,4 @@ theorem end_row (c : BatchImage im b) (pc : s.pc = TopCombine.loc b 324)
        (i+1 < g.m ∧ Steps im s 6 6 t ∧ t.pc = TopCombine.loc b 324 ∧ Cursor g t xs (i+1) 0)) :=
   end_row_shared c.combine.flow pc h last
 
-#print axioms compare_one
-#print axioms end_row
 end Alias29.U2752.TopBatch.Next

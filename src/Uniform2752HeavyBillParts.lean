@@ -113,10 +113,6 @@ theorem hH1_of_inputs (Rp : Fin 3 → ℕ → ℚ)
   have he' := he.trans (by norm_num : (303597 : ℚ) + 390189042 ≤ 390492639)
   exact hH1_of_rows A hs he' hm hf
 
-#print axioms both_le
-#print axioms hH1_of_rows
-#print axioms hH1_of_inputs
-
 end HeavyBillParts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

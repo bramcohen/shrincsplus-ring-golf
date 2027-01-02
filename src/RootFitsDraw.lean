@@ -78,7 +78,5 @@ theorem gated (c : Location → Residue) (a : Bad) (f : P → Choice → ℚ) :
   let _ : Nonempty Fiber := ⟨⟨⟨0,by decide⟩,⟨0,by decide⟩⟩⟩
   let _ : Nonempty Accepted := ⟨acceptSplit.symm (⟨0,by decide⟩,Classical.arbitrary Draw)⟩
   rw [single,Scan.fullRate,liveAccepted,mul_zero,add_zero]
-#print axioms observed
-#print axioms gated
 end
 end Short2755.Primary.RootGame.FitsCert

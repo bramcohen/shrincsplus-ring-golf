@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 variable {f : FrameOf} {p : Tapes (Fin n)} {t h R : ℕ} {g : ℤ}
 
@@ -70,7 +69,6 @@ theorem minimalOrFree (f : FrameOf) (p : Tapes (Fin n)) (t h R : ℕ) (g : ℤ) 
     mem_filter.mpr ⟨(slotsMem _).mpr ⟨hi,m.1,m.2.1⟩,z,m⟩
   have ⟨lu,ru⟩ := mem_Ico.mp hx
   exact b _ k x hx (mem_Ico.mpr ⟨max_le (by omega) l,lt_min (by omega) r⟩)
-#print axioms minimalOrFree
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

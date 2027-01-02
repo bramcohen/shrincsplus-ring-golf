@@ -66,6 +66,4 @@ theorem OwnerChoice.zero
       ⟨fun x hx => frame.route x hx,fun x hx => frame.log x hx⟩
     exact ⟨_,_,left.trans (miss jumps code l u h pc zero),rfl,stack,saved,cost⟩
 
-#print axioms OwnerChoice.selected
-#print axioms OwnerChoice.zero
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry

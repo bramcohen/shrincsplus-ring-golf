@@ -59,6 +59,5 @@ theorem cacheBound (u b k e l : ℕ) (i j : Bool) (s : ℕ) (h : Bool)
   simp only [cachedLine,loadFieldEq registered registered_ok u b k e l i h _ s hq hs,
     taggedLine,Fin.sum_univ_three]
 
-#print axioms cacheBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

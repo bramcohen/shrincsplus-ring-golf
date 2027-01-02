@@ -120,6 +120,4 @@ def layout : Accepted ≃ Packet × Token :=
       (Equiv.prodCongr ranks.symm (Equiv.refl (Fin 16773 × Token))))))
   parse.trans (parts.trans (arrange.trans (fields.trans packet)))
 
-#print axioms dimensions
-#print axioms layout
 end Uniform2752.Digest

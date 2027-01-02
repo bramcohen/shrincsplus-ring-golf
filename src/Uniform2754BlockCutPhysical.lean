@@ -89,11 +89,5 @@ theorem realizable (p : H → Path) (w : Path) (b : ℕ) :
   choose r m using fun h => classify (p h) w (4*b)
   exact ⟨r,m,physicalCut m u v⟩
 
-#print axioms realizable
-#print axioms physicalCut
-#print axioms freshUsed
-#print axioms incoming
-#print axioms keptRange
-#print axioms earlyDark
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.BlockCut

@@ -54,9 +54,4 @@ theorem thirdPrice (l : ℕ) (h : window l) (f : ℕ → ℚ) (hn : ∀ i, 0 ≤
   have hz : 0 ≤ ∑ m ∈ Ico 8 16392, f m := sum_nonneg fun m _ => hn m
   linarith [duplicate l h f hn hm]
 
-#print axioms radius
-#print axioms offset
-#print axioms few
-#print axioms idleBudget
-#print axioms thirdPrice
 end Return2049

@@ -99,8 +99,6 @@ theorem combined (r : Row) (hr : r ∈ tightTable) (a : Bad) :
 variable {I : Type} [Fintype I] (a : Bad) (g : P → List Choice → ℚ)
     (stream : P → I → List Choice)
 
-
-
 theorem scaleSingle (p c : ℚ) (f : ℕ → ℚ) (n i : ℕ) :
     single p (fun n => c*f n) n i = c * single p f n i := by
   induction n generalizing i with
@@ -137,6 +135,5 @@ theorem folded {c : ℚ} (hc : 1 ≤ c) (r : Row) (hr : r ∈ tightTable) (μ : 
       (payload p mem) _ _) safe.lo
   · have z : (draw a).wt p = 0 := if_neg mem
     rw [z,zero_mul,zero_mul]
-#print axioms folded
 end
 end Short2755.Primary.RootGame.HighTail.Bands

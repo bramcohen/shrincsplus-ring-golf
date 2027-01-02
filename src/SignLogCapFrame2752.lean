@@ -64,6 +64,4 @@ theorem route_retry (stack : t.getReg .x2 = 0x18d0)
     rcases regs with rfl|rfl|rfl|rfl|rfl|rfl <;>
       unfold Attached.Route.Counter Attached.Route.Fields <;> decide
 
-#print axioms packed_pos
-#print axioms route_retry
 end Alias29.U2752.SignerLog.Scan

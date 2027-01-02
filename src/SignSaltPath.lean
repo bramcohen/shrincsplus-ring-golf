@@ -173,8 +173,4 @@ theorem to_seek_salt (live : Live entry q mark (withMemory entry q P) (n+1) (b+1
   · exact (seek.fields _ (by unfold Fields; decide)).trans ht
   · exact (seek.fields _ (by unfold Fields; decide)).trans idx
 
-#print axioms SameSalt.read
-#print axioms Ring.seek_salt
-#print axioms SaltCalls.follow
-#print axioms to_seek_salt
 end Alias29.U2752.Signer.Scan.Attached.Route

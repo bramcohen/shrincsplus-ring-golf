@@ -118,12 +118,4 @@ theorem termination (s : Submission)
     s.Termination :=
   s.termination_of_cases key (fun h x => (sign h x).terminates) verify
 
-#print axioms bounds
-#print axioms Loop.close
-#print axioms Local.close
-#print axioms totals
-#print axioms Local.run
-#print axioms Local.terminates
-#print axioms Local.not_unfinished
-#print axioms termination
 end Alias29.U2752.LogCap

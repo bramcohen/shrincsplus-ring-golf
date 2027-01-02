@@ -80,7 +80,6 @@ theorem noLate22 (lim D j a : ℕ) (hD : D ≤ 8) :
   intro B _ h
   simp [h]
 
-#print axioms noLate22
 end Joint
 end LatePair
 end Duty

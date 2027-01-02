@@ -59,8 +59,6 @@ theorem fronts_eq (xs : Batch Marked) :
   rw [← columns_eq]
   simp only [fronts,radix_eq,expand_eq,frontBatch_eq]
 
-#print axioms frontBatch_eq
-#print axioms fronts_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

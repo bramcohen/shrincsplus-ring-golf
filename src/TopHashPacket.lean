@@ -132,7 +132,4 @@ theorem Call.sim (call : Call im s t k w) :
   rintro u a c ⟨_, ⟨rfl, rfl⟩, _, rfl⟩ _
   exact ⟨rfl, rfl⟩
 
-#print axioms TipReady.call
-#print axioms PairReady.call
-#print axioms Call.sim
 end Alias29.U2752.TopHash

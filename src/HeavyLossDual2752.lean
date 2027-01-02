@@ -10,7 +10,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 structure Budget (r : Row) (cut : ℕ) where
   growth : ℕ → ℚ
   B : ℕ → ℚ
@@ -52,7 +51,5 @@ theorem dual_loss (k : Fin 3) (hn : 0 < n) (hj : j < 44) (lo : 12 ≤ j)
   exact envelope_loss (fun z : Cell n => mass k hn hj z.val) (paidCell (rowFor k n j) cut) (b.Z (j+1))
     (fun A => (set_initial k hn hj lo A).trans (dual b A (h A)))
 
-#print axioms dual
-#print axioms dual_loss
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

@@ -13,8 +13,6 @@ open Census.Packed
 namespace Invoice
 open Census (Group Tick)
 
-
-
 def gated (N : ℕ) (M : Finset ℕ) (T : Matrix) (f : Group → Tick)
     (n : ℕ) (w : Window) (o : Bool) (a c : ℕ) :=
   if ∃ j∈M,j≤picks (shape f n w o a c)
@@ -76,8 +74,6 @@ theorem Cert.readyPoolBill (H : Cert p b) (hi : n≤N) (top : N≤28) {r : ℕ}
   rw [readyPoolEq]
   exact H.poolBill hi top hw
 
-#print axioms Cert.readyBill
-#print axioms Cert.readyPoolBill
 end Invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

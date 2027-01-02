@@ -65,6 +65,5 @@ theorem assignmentBound (d : Fin m → ℚ) (hd : ∀ i z,localCost k (P i) z �
     trivial
   split <;> norm_num
 
-#print axioms assignmentBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Tensor

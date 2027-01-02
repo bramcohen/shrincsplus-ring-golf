@@ -41,5 +41,4 @@ theorem CacheOK.physicalLinks (ok : CacheOK q entry t) (v : Valid g) (bounds : B
   exact PathWire.MenuLinks.of_links v bounds hx hl hr o.isLt i.isLt
     (index i).isLt nn links.1 selected
 
-#print axioms CacheOK.physicalLinks
 end Alias29.U2752.LogHeads.Bucket.Site.ChildInsert

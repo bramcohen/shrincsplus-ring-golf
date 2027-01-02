@@ -12,5 +12,4 @@ set_option autoImplicit false
 theorem top_seek_code : CodeAt image 0x5a3c TopSeek.code :=
   codeAt TopSeek.signer (by decide +kernel)
 
-#print axioms top_seek_code
 end Alias29.U2752.SignerLog

@@ -283,5 +283,4 @@ theorem Row.run {r : Row} (code : CodeAt image p (r.code (2*i)))
   obtain ⟨t,a,b,d,e,_⟩ := Row.run_trace code valid pc c pos lim
   exact ⟨t,a,b,d,e⟩
 
-#print axioms Row.run
 end Alias29.U2752.Signer.Scan.Stores.Owner

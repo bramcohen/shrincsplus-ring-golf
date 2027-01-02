@@ -106,7 +106,4 @@ theorem Ndp_rec (cs : ℕ → Bool) (N0 : ℕ → ℕ) (h0 : N0 0 = 0) (n r : �
     Ndp cs N0 (n + 1) r + exSum (cs n) (Ndp cs N0 n) r = U (cs n).toNat (Ndp cs N0 n) r :=
   dpStep_add_exSum (cs n) (Ndp cs N0 n) (Ndp_zero cs N0 h0 n) r hr
 
-#print axioms sum_parent
-#print axioms dpStep_add_exSum
-#print axioms Ndp_rec
 end Short2755.Primary.RootGame.Alias29.Reentry

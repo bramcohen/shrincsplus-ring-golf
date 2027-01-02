@@ -73,5 +73,4 @@ theorem live_reject (W : Occupancy) (q a b late : Nat) (M : WarmCore.Cube) (hq :
   rw [Nat.mul_assoc (2 ^ 17)]
   exact Nat.add_le_add_left (Nat.mul_le_mul_right _ hc) _
 
-#print axioms live_reject
 end WarmCore.Intake.Light

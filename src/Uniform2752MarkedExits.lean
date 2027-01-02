@@ -84,7 +84,5 @@ theorem bracket_iff {D : Finset ℕ} {a e : ℕ} (ha : a ∈ D) (lt : a < e)
   · rintro ⟨lo,hi⟩
     exact ⟨hi,fun f hf hm => le_of_not_gt (fun l => (not_le.mpr lo) (hm.trans (prev f hf l)))⟩
 
-#print axioms adjusted_bound
-#print axioms unique_bracket
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

@@ -52,8 +52,6 @@ theorem advance_bound (h : AllCounts r l) (t : ℕ) (f : State → ℚ) (nn : �
   · rw [LastRank.oracle_eq]
     exact value_edges _ (fun v _ => step_bound _ _ _ v.1 v.2 _ nn)
 
-#print axioms advance_ok
-#print axioms advance_bound
 end ClosePool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

@@ -63,5 +63,4 @@ theorem kernel_eq (p : Pattern) (L : List RankAtom) (n c f i : ℕ)
   rw [eval_eq,hL,readRanks_eq,←poolPoly_eval,
     packed_digit _ _ _ (mass_lt p n c f hp hc),poolPoly_coeff,kernel]
 
-#print axioms kernel_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Reduced

@@ -142,10 +142,5 @@ theorem stage {l : ℕ} (hl : l < 4) :
   push_cast at e
   exact e
 
-#print axioms pow_le_upper
-#print axioms gates
-#print axioms offer_multiplier
-#print axioms stage_share
-#print axioms stage
 end Rates
 end Uniform2753.CountScreen

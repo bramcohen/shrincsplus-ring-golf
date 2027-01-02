@@ -24,11 +24,6 @@ variable [Fact (RankStepHolds sharedEBank)]
 
 omit [Fact (RankStepHolds sharedEBank)] in
 
-
-
-
-
-
 theorem quota9_16_ok : checkQuotaTable 16 9 Cell9_16.quota9_16 = true := by decide +kernel
 
 omit [Fact (RankStepHolds sharedEBank)] in
@@ -312,64 +307,6 @@ theorem rootCostV_27_16 : Columns.RootCostV 0 ⟨26, by decide⟩ :=
   rootCostV_of_quota 0 ⟨26, by decide⟩
     ((not_mem_alignedCells_iff _ _).mpr (by unfold isProductCell; decide))
     Cell27_16.quota27_16 quota27_16_ok rfl G27_16_bankG
-
-#print axioms quota9_16_ok
-#print axioms G9_16_bankG
-#print axioms rootCostV_9_16
-#print axioms quota10_16_ok
-#print axioms G10_16_bankG
-#print axioms rootCostV_10_16
-#print axioms quota11_16_ok
-#print axioms G11_16_bankG
-#print axioms rootCostV_11_16
-#print axioms quota12_16_ok
-#print axioms G12_16_bankG
-#print axioms rootCostV_12_16
-#print axioms quota13_16_ok
-#print axioms G13_16_bankG
-#print axioms rootCostV_13_16
-#print axioms quota14_16_ok
-#print axioms G14_16_bankG
-#print axioms rootCostV_14_16
-#print axioms quota15_16_ok
-#print axioms G15_16_bankG
-#print axioms rootCostV_15_16
-#print axioms quota16_16_ok
-#print axioms G16_16_bankG
-#print axioms rootCostV_16_16
-#print axioms quota17_16_ok
-#print axioms G17_16_bankG
-#print axioms rootCostV_17_16
-#print axioms quota18_16_ok
-#print axioms G18_16_bankG
-#print axioms rootCostV_18_16
-#print axioms quota19_16_ok
-#print axioms G19_16_bankG
-#print axioms rootCostV_19_16
-#print axioms quota20_16_ok
-#print axioms G20_16_bankG
-#print axioms rootCostV_20_16
-#print axioms quota21_16_ok
-#print axioms G21_16_bankG
-#print axioms rootCostV_21_16
-#print axioms quota22_16_ok
-#print axioms G22_16_bankG
-#print axioms rootCostV_22_16
-#print axioms quota23_16_ok
-#print axioms G23_16_bankG
-#print axioms rootCostV_23_16
-#print axioms quota24_16_ok
-#print axioms G24_16_bankG
-#print axioms rootCostV_24_16
-#print axioms quota25_16_ok
-#print axioms G25_16_bankG
-#print axioms rootCostV_25_16
-#print axioms quota26_16_ok
-#print axioms G26_16_bankG
-#print axioms rootCostV_26_16
-#print axioms quota27_16_ok
-#print axioms G27_16_bankG
-#print axioms rootCostV_27_16
 
 end StepsR
 end

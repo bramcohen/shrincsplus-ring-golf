@@ -77,6 +77,5 @@ theorem witnessed_point2752_36cComparison {qMean qFee : Reentry.Rates} {a dd : â
         (mean_cells cellMean hm) (regular_cells cellFee hr) (high_point2752_92 hh))
       cmp hi law short weak loss top)
 
-#print axioms witnessed_point2752_36cComparison
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

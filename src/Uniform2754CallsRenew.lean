@@ -133,11 +133,8 @@ theorem renew (f : Failure) (z : World) (F : World → ℝ) :
   refine (mix_law addr (fs ++ [f]) (fun b => F (mix addr fs z b))).symm.trans ?_
   rw [ex_prod]
 
-#print axioms renew
-#print axioms path_law
 end
 end Uniform2754.Calls.Fixed
-
 
 /-! Compare a read from a fixed world to the conditional one-frame
 experiment. All visits, including repeats, execute the stopped search
@@ -224,6 +221,5 @@ def conditioned : Instructions H addr where
   task a p := prepare addr fs p z (d.task a p)
   next := d.next
 
-#print axioms agreed
 end
 end Uniform2754.Calls.Fixed

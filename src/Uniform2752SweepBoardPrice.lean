@@ -1495,11 +1495,4 @@ theorem sweepBoard_price {k : Fin 3} {tl : Timeline} {h : ℕ} {q : ℕ}
   · exact Empty.elim e
 
 end
-#print axioms earlyMarkerCoord_valid
-#print axioms earlyMarkerCoord_inj
-#print axioms earlyMarkerCoord_surj
-#print axioms grid_segment_card
-#print axioms placed_unreachable
-#print axioms sweepRoot_select
-#print axioms sweepBoard_price
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepBoardPrice

@@ -98,6 +98,5 @@ theorem projectedCount (p : Pattern) (L s y b : ℕ) (hl : p.rest = 2*L) :
     have d := Nat.div_add_mod (x.val/2) L
     rw [a,eq.2,Nat.div_add_mod] at d
     exact Prod.ext (Fin.ext (by dsimp; omega)) (Nat.add_left_cancel e)
-#print axioms projectedCount
 end
 end Short2755.Primary.Trio.Joint

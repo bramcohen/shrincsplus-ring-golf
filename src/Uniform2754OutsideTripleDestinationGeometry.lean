@@ -89,7 +89,5 @@ theorem siteCost {n i : ℕ} (h : i ≤ n) (small : i ≤ 11) :
   rw [Partial.siteRate,div_le_div_iff₀ (by positivity) (by positivity),one_mul]
   exact_mod_cast ceilingPower h small
 
-#print axioms oldEnough
-#print axioms side
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.DestinationGuard

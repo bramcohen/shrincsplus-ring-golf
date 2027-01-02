@@ -9,12 +9,10 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
-
 
 variable {Y : Pay} {V : (Fin n → Status) → ℚ}
 
@@ -88,8 +86,6 @@ theorem coarsePrice (hu : Width u) (E : Expansion N Y) (hn : n ≤ N) (h : Track
   rw [objective]
   exact Coarse.envelope hu b.isLt h r lo hi _ (fun _ _ => le_max_left ..) 0 0
 
-#print axioms finePrice
-#print axioms coarsePrice
 end Wide
 end Mixed.Ending
 end

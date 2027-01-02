@@ -47,8 +47,6 @@ theorem upper (t : Fin 28) (lo : 3 ≤ t.val+1) :
     commonPairRow t ≤ commonPairRowP roundedPrices t :=
   commonPairRow_le_P valid t lo
 
-#print axioms valid
-#print axioms upper
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

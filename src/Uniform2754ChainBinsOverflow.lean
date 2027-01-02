@@ -121,7 +121,5 @@ theorem shift {d : ℚ} (hd : 1 ≤ d) {T : ℕ → ℚ} (nt : ∀ j ≤ Fintype
   unfold follows at q
   omega
 
-#print axioms shift
-#print axioms localProduct
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

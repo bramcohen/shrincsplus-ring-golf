@@ -105,5 +105,4 @@ theorem adaptive_eq (n : ℕ) (depth : Plan) (hs : List ℕ) (A : ℕ)
     exact piece_select _ _ _ _ _ _
   simp only [e,Cap.block]
 
-#print axioms adaptive_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive

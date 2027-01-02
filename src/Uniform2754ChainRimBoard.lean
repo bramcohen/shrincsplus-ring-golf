@@ -11,13 +11,11 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
 
 open Signed
 variable {g : H → Status} {r : H → Choice} {b : H → Run}
   {D : Type} [Fintype D] [DecidableEq D] {A Z : Chart}
-
 
 variable (h : Clear g r b) (base : ↥(Assignment.common r b) → ℚ)
     (cs : List Assignment.Block) (w : ℕ)
@@ -86,7 +84,5 @@ theorem chartRecover {m : Mask} {n : ℕ} {f : Mask → ℚ} (P Q : Board H)
     (plainPrice d a z tagged) _ pl,checked h base cs w ready pos part fresh0 size _ _
     (lowerSlot elig) _ (shiftPrice d a z tagged) _ sh⟩
 
-#print axioms checked
-#print axioms chartRecover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

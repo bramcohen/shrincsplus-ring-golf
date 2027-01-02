@@ -69,6 +69,4 @@ theorem Entry.commonBuild (entry : Entry x d w l y u s) (launch : Launch x d w) 
   exact ⟨t,qs,I,b1,⟨b1.tree,fun _ _ _ _ => rfl,bits⟩,entry.physicalTree,
     top,prev,fresh,allowed,left,(model _ (.inr rfl)).2⟩
 
-#print axioms Entry.physicalTree
-#print axioms Entry.commonBuild
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

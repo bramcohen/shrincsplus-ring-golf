@@ -72,8 +72,4 @@ theorem initialRoom (bound : potential l H₀ ≤ startPrice l)
   rw [init,zero]
   omega
 
-#print axioms SearchSpan.missRoom
-#print axioms SearchSpan.lastRoom
-#print axioms SearchSpan.nextRoom
-#print axioms initialRoom
 end Alias29.U2752.LogHeap.Logical.Traverse

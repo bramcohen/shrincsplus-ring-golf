@@ -44,6 +44,4 @@ theorem both_search (ring : Ring retryExtra old dec p n k s) (primed : Primed p 
   intro i hi j hj
   rw [fv.ready.records i hi,fu.ready.records i hi,eq.byte_eq i hi j hj]
 
-#print axioms physical_search
-#print axioms both_search
 end Alias29.U2752.SignerLog.Scan.TargetStages

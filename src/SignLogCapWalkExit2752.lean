@@ -52,8 +52,4 @@ theorem empty_edge (retry : Retry z tree h mark fs i j p s)
   obtain ⟨t,run,out⟩ := empty_debit pc ctrl ra empty
   exact terminal run (by decide) room (out.returned retry link stack)
 
-#print axioms Miss.returned
-#print axioms terminal
-#print axioms miss_edge
-#print axioms empty_edge
 end Alias29.U2752.LogCap.OwnerWalk

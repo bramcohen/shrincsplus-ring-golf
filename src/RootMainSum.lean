@@ -78,6 +78,5 @@ theorem absorb {I : Type} (t : List Digest) (xs : P → I → ℚ) (z : ℚ)
     unfold ceilingAt paidAt
     linarith only [hh,le_max_right Alt131.c (sumAt (litAt xs) i),
       div_nonneg hz (by positivity : (0:ℚ) ≤ 2^127)]
-#print axioms absorb
 end
 end Short2755.Primary.RootGame.Counter92

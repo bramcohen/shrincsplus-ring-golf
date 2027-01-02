@@ -91,13 +91,4 @@ theorem specEnd (s : MachineState) (nonce : ℕ) :
   dsimp only [spec]
   rw [← walkEnd,absorb,menuDecode,menuPair]
 
-#print axioms blockEq
-#print axioms menuPair
-#print axioms menuUnary
-#print axioms menuDecode
-#print axioms menuStep
-#print axioms walkEnd
-#print axioms walkSaved
-#print axioms specSaved
-#print axioms specEnd
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache

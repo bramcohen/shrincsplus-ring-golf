@@ -9,8 +9,6 @@ set_option maxRecDepth 12000
 
 open _root_.Alias29.Radix
 
-
-
 variable {ι : Type} [DecidableEq ι]
 def combined (s : Finset ι) (F : ι → Sheet) : Sheet where
   kept := fun i w => ∑ j ∈ s, (F j).kept i w
@@ -50,8 +48,6 @@ theorem majorStep (u b n bits : ℕ) (A : Deck) (C : Switches) (hu : Width u)
     have t := v.2 i k r
     simp only [spare,card_insert_of_notMem ha] at m t ⊢
     omega
-
-#print axioms majorStep
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel

@@ -83,6 +83,5 @@ theorem factor (d : Fin 4) (root : (D ↪ H) → Option H) (score : (D ↪ H) �
   simp only [point,preciseRates,atOwner,a,c]
   split <;> rfl
 
-#print axioms factor
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

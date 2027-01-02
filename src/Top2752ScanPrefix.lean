@@ -89,7 +89,4 @@ theorem leaves_footprint_scanNode (sk : SecretKey) :
     ∀ q ∈ footprint (liftM (leaves sk) : OracleComp World _), scanNode q = none :=
   footprint_of_qall NoScan (leaves sk) (qall_walk_noScan sk _ _ _)
 
-#print axioms qall_leaves_scanNode
-#print axioms leaves_footprint_scanNode
-
 end Alias29.U2752.Top

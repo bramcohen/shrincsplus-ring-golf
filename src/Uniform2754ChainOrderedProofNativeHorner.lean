@@ -47,6 +47,5 @@ theorem assembleEq (n : ℕ) (M : Finset ℕ) (T : ℕ → ℕ → ℕ → ℕ) 
   funext B
   simp only [assemble,pool,boardEq]
 
-#print axioms assembleEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Census.Packed

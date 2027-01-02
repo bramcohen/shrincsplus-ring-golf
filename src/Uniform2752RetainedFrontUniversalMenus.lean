@@ -160,7 +160,4 @@ def computeUnivShard (c0 len : Nat) : List (List (List UnivRow)) :=
 def menuTableOf (caps : List Nat) (U : List (List (List UnivRow))) : List (List (List Row)) :=
   U.map fun colRows => colRows.map (projectRows caps)
 
-#print axioms projectRows_leafUniv_total
-#print axioms projectRows_routedUniv_total
-#print axioms extraRef_eq_projectRows
 end Uniform2752RetainedFrontUniversalMenus

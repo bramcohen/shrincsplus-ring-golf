@@ -85,10 +85,5 @@ theorem inwardNoAlias (h : pins j k a r v) (lo : 2 ≤ d) (hi : d ≤ 9) (lim : 
   obtain ⟨le,e⟩ := delay (i:=2) h ⟨lo,lim,use⟩
   exact (by decide : (2:Fin 3) ≠ 0) (e (le_antisymm hi le))
 
-#print axioms windowDelay
-#print axioms continuingEarly
-#print axioms delay
-#print axioms firstDelay
-#print axioms inwardNoAlias
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Physical

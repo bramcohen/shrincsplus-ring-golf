@@ -11,11 +11,9 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
 
 open Reentry.Ordinary2754
-
 
 def byWidth (j g : ℕ) : Occurrence := fun k n z x =>
   partialAt j 11 k n z x ∧ unfinished k n j g z x
@@ -57,7 +55,6 @@ theorem addWidths {j : ℕ} (lo : 3 ≤ n) (hi : n ≤ 28) (l : 32 ≤ j) (u : j
   rw [ex]
   exact avgMono (indLe z)
 
-#print axioms addWidths
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

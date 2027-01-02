@@ -119,8 +119,5 @@ theorem offerAddr_top (d : Fin 412) (x : Fin 4 → BitVec 64) :
     if_false, if_true, mul_zero, add_zero]
   exact Uniform2752.Reuse.Mask.treeAddr_top d
 
-#print axioms offerOf_packet
-#print axioms classify_packet
-#print axioms offerAddr_top
 end
 end Alias29.U2752.OfferClass

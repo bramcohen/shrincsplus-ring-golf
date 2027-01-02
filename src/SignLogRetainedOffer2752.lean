@@ -68,7 +68,5 @@ theorem Origins.view (o : Origins x h A c L l) (a : Evidence A c L l r ys)
     OwnerView x A c L (atOffer h u) :=
   (a.reach path).view (o.reach a path) st scan
 
-#print axioms Evidence.view
-#print axioms Origins.view
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 end

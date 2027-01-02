@@ -183,11 +183,5 @@ theorem Signing.run_failure_le
   exact (Counter.Run.loop_iff (sub := sub) (J := J) (run h ok) room).mp failed
 end
 
-#print axioms key_prefix
-#print axioms Signing.key_mass
-#print axioms Signing.good_ready
-#print axioms Signing.joint
-#print axioms Signing.sign_failure_le
-#print axioms Signing.run_failure_le
 end
 end Uniform2752.RetryPrefix

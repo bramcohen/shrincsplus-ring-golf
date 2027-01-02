@@ -53,6 +53,5 @@ theorem finalMedium (h : MediumMiddle) : MediumChecks := by
   · exact width16
   · exact width32
   · exact width64
-#print axioms finalMedium
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh.Menu

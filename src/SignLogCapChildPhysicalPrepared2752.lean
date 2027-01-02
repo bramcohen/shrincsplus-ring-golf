@@ -51,5 +51,4 @@ theorem physicalPrepared (src : Source z tr g mark fs i j p s)
     credit ok pre cost
 
 end
-#print axioms physicalPrepared
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed

@@ -83,7 +83,6 @@ theorem loadStart {Q : ℕ} {c : ℚ} {lo hi : ℕ} (nn : ∀ a, 0 ≤ W a) (P :
     rw [if_pos hx]
   exact ite_nonneg (nn a) le_rfl
 
-
 structure NearCost (Q : ℕ) (c : ℚ) where
   fee : Bool → ℕ → ℕ
   finish : ∀ s b, 12 ≤ b → fee s b = scale
@@ -100,6 +99,5 @@ theorem loadNear {Q : ℕ} {c : ℚ} (cost : NearCost Q c)
   have x := continueLoadBand (show 12 ≤ 24 by decide) nn P cost.fee cost.finish cost.step 0 false .start le_rfl
   exact loadStart nn P ht hn (x.trans (mul_le_mul_of_nonneg_right cost.price pos))
 
-#print axioms loadNear
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

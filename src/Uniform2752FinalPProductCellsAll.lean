@@ -597,15 +597,5 @@ theorem tables_of_product_cells_v2
       Uniform2754.ChainDetailed.quoteDiagSC alignedCells D k i) :=
   Uniform2754.ChainDetailed.tables_of_receipts_storeC alignedCells D
 
-#print axioms not_mem_alignedCells_iff
-#print axioms productOffersOK
-#print axioms productReceiptV2
-#print axioms productGuard_nonneg
-#print axioms productCellTableV2Of
-#print axioms ZProd_nonneg
-#print axioms productCellTableV2Prod
-#print axioms productCellDataCOf
-#print axioms productCellDataCProd
-#print axioms tables_of_product_cells_v2
 end
 end Uniform2754.ChainDetailed.Product

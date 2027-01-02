@@ -85,6 +85,5 @@ theorem choose (hi : q ≤ 2^127) :
   have := (PrefixMean.numeric z hz).1
   exact ⟨z,fun _ => ⟨hz,l⟩,by unfold Weak.Nmax; omega,
     price_main _ _ _ _ _ (reg _ _ _ _ _ hz (by omega) h)⟩
-#print axioms choose
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754

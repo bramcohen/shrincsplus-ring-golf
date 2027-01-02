@@ -187,11 +187,4 @@ theorem Loaded.readback (r : Loaded m h seed ra sp t) :
     parent.keep 0x4bbb68 (by decide) (by decide)]
   exact ⟨stored.value,stored.label,stored.twin⟩
 
-#print axioms follow
-#print axioms payload_eq
-#print axioms Loaded.last
-#print axioms Loaded.nonce
-#print axioms Loaded.readback
-#print axioms keygen
-#print axioms signer
 end Alias29.U2752.HT3.Launch

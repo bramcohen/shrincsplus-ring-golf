@@ -47,7 +47,6 @@ theorem billSum (u : ℕ) (bs : List (Band (Data8 × Data8)))
   unfold Bands.Cohorts.Early.groupPrice
   exact sum_congr rfl fun S _ => by rw [trueTable];rfl
 
-#print axioms billSum
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

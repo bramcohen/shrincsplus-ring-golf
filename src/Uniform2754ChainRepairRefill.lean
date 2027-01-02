@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 variable {x : Fin n → Seed} {v : DrawRanks n} {t : Tape} {b : Bonus n} {q z : ℕ}
     {A : Finset (Fin n)} {Y : Wide.Repair.Offer (Fin n)}
@@ -46,8 +45,6 @@ theorem renewTests (q z B : ℕ) (U : Finset (Fin n)) (c : Roles n) (h : B≤44)
       unfold wholeMean
       rw [avgSwap]
       exact congrArg avg (funext fun _ => avgSwap _)
-#print axioms freshChoice
-#print axioms renewTests
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

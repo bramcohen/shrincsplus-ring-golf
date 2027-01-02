@@ -91,7 +91,4 @@ theorem path_run (pc : s.pc = 6292) (a : Accessible s)
   obtain ⟨t, steps, endState⟩ := run (pc.symm ▸ path_at) a start fit
   exact ⟨t, steps, endState, by rw [endState.pc, pc]; rfl⟩
 
-#print axioms Done.digits
-#print axioms fixed_run
-#print axioms path_run
 end Alias29.U2752.Verifier.Extract

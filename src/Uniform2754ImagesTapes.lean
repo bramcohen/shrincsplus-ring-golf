@@ -44,7 +44,5 @@ def pair {A B C E : Type} (f : (A → Ans) ≃ C) (g : (B → Ans) ≃ E) :
 
 def decode : (Slots → Ans) ≃ Hypertree.TopTable × Fixed.Forest :=
   pair (assign (tr 3)) (pair (unpack B1 0) (pair (unpack B2 1) (unpack B3 2)))
-#print axioms rows
-#print axioms decode
 end
 end Alias29.U2754.Images.Bank

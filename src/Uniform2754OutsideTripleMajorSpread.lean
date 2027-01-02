@@ -77,7 +77,6 @@ private theorem near {i : ℕ} {x : ℤ} {b c : Fin 17} (lo : 4 ≤ i) (hi : i<1
   unfold width start at hb hc
   split_ifs at hb hc <;> omega
 
-
 private theorem pair (F : Finset (Fin n)) (cf : F.card = 1) :
     ∃ l : Fin 14, ∀ b ∈ univ.filter (fun b => middle b ∧ ∃ u ∈ F, used j k a r b u),
       l.val+1 ≤ b.val ∧ b.val ≤ l.val+2 := by
@@ -184,7 +183,5 @@ theorem spread (d : deepAt j k n a r) (eq : k.val+j=2) (hi : n ≤ 21) :
   obtain ⟨v,s,hs,_,h⟩ := spreadPair d eq hi
   exact ⟨v,s,hs,h⟩
 
-#print axioms spreadPair
-#print axioms spread
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Major

@@ -44,7 +44,6 @@ theorem boundedCell (p : Packet k A (routeOf k z) (4*b+c) M g d inner) (hj : 4*b
   have h := e.trans (mul_le_mul_of_nonneg_left ceiling nn)
   rw [mul_left_comm] at h
   exact le_of_mul_le_mul_left h (pow_pos (by linarith : 0<D) _)
-#print axioms boundedCell
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

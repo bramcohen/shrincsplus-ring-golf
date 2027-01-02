@@ -230,9 +230,4 @@ theorem from_child (witness : Last h g p m r s) (ctrl : Control h s) (hash : Has
   exact ⟨u,t,ins,offers,pre,tail,pre.trans tail,out.count,
     debit.trans (congrArg BitVec.toNat budget),back⟩
 
-#print axioms Last.control
-#print axioms from_child
-#print axioms produced
-#print axioms Last.start
-#print axioms ready
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch

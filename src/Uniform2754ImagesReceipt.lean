@@ -15,6 +15,5 @@ theorem receipt (q : Sig) (r : Request) (b : o.val < w.owners)
       (Alias29.U2754.Images.Format.emit (install q z f)) = some (entry w p x h o k) := by
   have g := ready w p x h o r b e
   exact roundtrip (h ∘ physical) (widen p) o q w (x o).1 (x o).2 k u v i j g.1 g.2
-#print axioms receipt
 end
 end Uniform2754.Calls.Wire.Opening

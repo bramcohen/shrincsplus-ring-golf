@@ -51,7 +51,5 @@ theorem history_card (k : Fin 3) (z : Reentry.Core k) (S : Finset (Reentry.Core 
     (S.card : ℚ) ≤ M :=
   Paired.totalHistory (width_cases k) (start_lt k z) hH
 
-#print axioms history_row
-#print axioms history_card
 end
 end Uniform2754.ChainDetailed.Product

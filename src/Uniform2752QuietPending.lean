@@ -59,8 +59,5 @@ theorem kind_facts (c : Paired.ChainHistory.Kind) :
 
 theorem kind_pending : Paired.ChainHistory.kind 11 Paired.Status.pending = Paired.ChainHistory.Kind.free := rfl
 
-#print axioms pending_of_nonhistory
-#print axioms coupled_of_active
-#print axioms kind_facts
 end
 end Uniform2754.ChainDetailed.Product

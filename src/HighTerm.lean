@@ -39,6 +39,5 @@ theorem folded (r : Row) (hr : r ∈ tightTable) (μ : Law I)
       (payload p mem) _ _) safe.lo
   · have z : (draw a).wt p = 0 := if_neg mem
     rw [z,zero_mul,zero_mul]
-#print axioms folded
 end
 end Short2755.Primary.RootGame.HighTail

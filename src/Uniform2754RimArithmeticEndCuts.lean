@@ -29,5 +29,4 @@ theorem cut_reduction (f : List Bool → ℤ) (g : Cut → ℤ) :
   simp only [eval_cons,eval_nil]
   ring
 
-#print axioms cut_reduction
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

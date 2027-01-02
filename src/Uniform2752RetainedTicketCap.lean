@@ -74,6 +74,5 @@ theorem physical_of_assigned (p : Tariff) (P : FirstCover.Plan q) (K : Consts) (
     rw [← mul_sum,Fintype.card_bool,Nat.cast_ofNat]
     exact le_of_eq (by ring)
 
-#print axioms physical_of_assigned
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Concrete

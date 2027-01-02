@@ -52,4 +52,3 @@ theorem indexedChecks (i : Fin 3) (d : Fin 4) (m : Mask) (g : Fin n → Status)
   rw [index_eq,support_eq hz]
   exact le_trans (le_max_right _ _) (le_max_right _ _)
 
-#print axioms indexedChecks

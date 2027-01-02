@@ -283,5 +283,4 @@ theorem freshMatch (l : Stored s u a n m p) (r : Stored t v a n m p)
   exact pairedFields l.record r.record l.newFlag r.newFlag pos pos' al hi op inner
 end
 
-#print axioms freshMatch
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

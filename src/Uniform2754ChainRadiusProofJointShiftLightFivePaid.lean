@@ -30,14 +30,9 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
-
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
 
-
 open WideFinal
-
 
 set_option Elab.async false
 set_option maxHeartbeats 20000000
@@ -143,10 +138,6 @@ theorem fewLe (off : Bool) (w : Window) :
     dsimp only
     rw [if_neg (by omega)])]
   simp [fewPrice,add_assoc]
-
-#print axioms fewLe
-
-
 
 end FiveCandidate
 end Later

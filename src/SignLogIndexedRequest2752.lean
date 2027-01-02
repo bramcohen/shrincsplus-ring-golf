@@ -53,6 +53,4 @@ theorem request_steps (req : Request LogCap.extra old decoded p n k l s)
   rw [← a,← b,Nat.add_sub_cancel]
   cases l <;> exact first.thenSpan last
 
-#print axioms counted_steps
-#print axioms request_steps
 end Alias29.U2752.SignerLog.Scan.Offers

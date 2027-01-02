@@ -201,8 +201,4 @@ theorem Done.count (h : Done s t) (table : DpInMem s 0x10000 43 397)
   rw [h.row i (by omega), difference, left, right, bv_ofNat_sub (by omega) bound,
     bv_ofNat_toNat_of_lt (by omega), sum, Nat.add_sub_cancel]
 
-#print axioms run
-#print axioms Done.count
-#print axioms Done.tables
-
 end Alias29.U2752.Signer.Narrow

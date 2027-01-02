@@ -4,7 +4,6 @@ import Uniform2754LateWeightedFinish
 /-! Assemble the finite sequence of date tables in reverse order. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 def backGrid (A : Tariff) (r : Row) (P : ℕ → Plan) : ℕ → Grid
   | 0 => Grid.endGrid
   | n+1 =>
@@ -52,5 +51,4 @@ theorem weighted_bound {I : Type} (S : Finset I) (w : I → ℚ) (a h z : I → 
       A.C * initialPrice r (series A r P 0) :=
   grid_bound S w a h z inj ok cap cert lt _ (by simp [series,backGrid]) (check.upper ok)
 
-#print axioms weighted_bound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

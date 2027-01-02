@@ -54,7 +54,5 @@ theorem tierRoom :
     ((7/4)*reserve 36 + 143/5 ≤ 32) ∧
     ((7/4)*reserve 37 + 55/2 ≤ 32) := by decide +kernel
 
-#print axioms depletedNear
-#print axioms tierRoom
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

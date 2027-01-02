@@ -74,7 +74,5 @@ theorem skipEq (d : ℕ) (r : Run) : skip d r = if excluded d r then 0 else 1 :=
   apply if_congr _ rfl rfl
   cases r <;> simp only [Run.atSlot,excluded] <;> (try split_ifs) <;> simp [Event.central] <;> omega
 
-#print axioms profileStep
-#print axioms skipEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins

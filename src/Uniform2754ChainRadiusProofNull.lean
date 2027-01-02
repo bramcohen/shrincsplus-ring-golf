@@ -75,7 +75,6 @@ theorem zero3 (c : Context) (limit : ℕ) (debits : Fin 4 → ℕ) (m v : Mask)
     PackedRow.run c 3 limit 0 debits 0 m v (program 3 0) = 0 :=
   runZero c _ _ _ _ _ _ _ _ 1 low (by decide +kernel) (by decide +kernel)
 
-#print axioms zero3
 end Sparse
 end Duty
 end

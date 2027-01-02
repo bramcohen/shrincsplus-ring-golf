@@ -45,6 +45,5 @@ def Endpoints {n t : ℕ} (u b : ℕ) (s : H → Kind) (P : Finset H) (x : ↥P)
   ∀ r, r=1 ∨ r=2 ∨ r=5 ∨ r=6 →
     Checked (n+(t+1)) n (roleGrid u b s P x (role r)) (M r)
 
-#print axioms linResponse
 end
 end Uniform2754.ChainActive

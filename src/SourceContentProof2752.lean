@@ -93,10 +93,6 @@ theorem content_score (S : Thresholds) (l : Fin 28) (i : Fin 3) :
   exact content_mass i q (S i l).1 (S i l).2 (by unfold q; omega) 7 (by decide)
     (terminal gridUnit i q false)
 
-#print axioms row_dot
-#print axioms merged_value
-#print axioms content_mass
-#print axioms content_score
 end FixedUnit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752.Source2752

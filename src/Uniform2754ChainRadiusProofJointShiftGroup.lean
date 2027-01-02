@@ -33,7 +33,6 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 36000
 set_option exponentiation.threshold 1200000
 
-
 def groupInitial (f n : ℕ) (d : Fin 4) (count : ℕ) (m : Mask)
     (big : Bool) (l s j : ℕ) : ℕ :=
   (range (min f (count-f)+1)).sup (fun t => initialRows4 (f+t) n d count m big l s j)
@@ -65,7 +64,6 @@ theorem groupFront (f μ q : ℕ) (d : Fin 4) (count : ℕ) (m : Mask) (b : Regi
   rw [Nat.add_sub_of_le lo] at cmp
   exact cmp
 
-#print axioms groupFront
 end Joint
 end LatePair
 end Duty

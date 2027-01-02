@@ -166,7 +166,5 @@ theorem joined (P : _root_.Alias29.U2754.DigestP.Point) (cap heavy lin R : ℚ)
   rw [RootGame.div,RootGame.sub,RootGame.add,RootGame.const]
   linarith only [b,External.fire_nonneg w hw]
 
-#print axioms fromDraws
-#print axioms joined
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

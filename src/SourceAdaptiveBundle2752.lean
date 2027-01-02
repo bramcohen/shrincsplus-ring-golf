@@ -32,6 +32,4 @@ theorem adaptiveBundle_eq [DecidableEq α] (index : α → Nat) (bits : Nat) (f 
     | cons x ys ih => rw [List.foldr_cons, one, ih]; rfl
   rw [adaptiveBundle, fold, adaptive_eq]
 
-#print axioms adaptiveBundle_eq
-
 end RetainBatch2752

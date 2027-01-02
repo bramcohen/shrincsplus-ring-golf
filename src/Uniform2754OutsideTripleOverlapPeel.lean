@@ -55,6 +55,5 @@ theorem peelPair (nn : ∀ a,0 ≤ W a)
     _ ≤ (28:ℚ)*(1/511*(27*(1/1023))) := by gcongr
     _ ≤ 1/512 := by norm_num
 
-#print axioms peelPair
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

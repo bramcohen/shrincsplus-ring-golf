@@ -493,7 +493,4 @@ theorem FourthSeek.second_insert (a : FourthSeek m h s v k) (r : Loaded m h seed
   obtain ⟨u,run,pc,out⟩ := insert_empty b.pc b.mode tab.ready tab.table h
   exact ⟨t,u,LeafAll.join path run,read_parent b tab pc out,path,b,tab,words,run,out⟩
 end
-#print axioms insert_empty
-#print axioms SecondInsertion.marks
-#print axioms FourthSeek.second_insert
 end Alias29.U2752.HT3.Launch

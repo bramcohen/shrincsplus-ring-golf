@@ -31,6 +31,4 @@ def table1W (w : Nat) (forced : Option Nat) : Nat → Nat :=
     let den := N * (16 * N) ^ (c + m + d) * 4096 ^ m * Nat.factorial m
     Uniform2752LawRebuild.leaf (profiles.map (polynomial1W w forced c m)) den H width
 
-#print axioms polynomial1W
-#print axioms table1W
 end Uniform2752S1bRankFlag

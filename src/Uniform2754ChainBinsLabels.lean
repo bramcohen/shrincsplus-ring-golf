@@ -97,6 +97,5 @@ theorem canonicalHist (u b : ℕ) (s : I → Kind) {k m : ℕ}
   rw [col]
   cases h : s j <;> simp [unitCost,Uniform2754.ChainActive.extra,h] at a ⊢
 
-#print axioms canonicalHist
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

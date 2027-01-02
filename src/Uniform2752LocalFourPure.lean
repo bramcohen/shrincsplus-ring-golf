@@ -60,8 +60,6 @@ theorem onePair1 (idle : IdleBound1 u g r b) (p : Prices h d) (hu : Width u) (do
   · exact PackedRow.firstPositive d true (tag j)
   exact sum_nonneg (s:=A.menu k) (f:=fun t => earlyUnit t true) fun _ _ => feeNN ..
 
-
-
 theorem realized1 (idle : IdleBound1 u g r b) (p : Prices h d) (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
     (size : Fintype.card H ≤ 28) (fresh0 : ∀ j ∈ Assignment.extra r b,∀ t : Wide.Ticket,
       t.rate u 8 (status g r b j) ≤ (slotUnits w t : ℚ)/2048)
@@ -91,7 +89,6 @@ theorem realized1 (idle : IdleBound1 u g r b) (p : Prices h d) (hu : Width u) (d
     exact (onePair1 idle p hu dom size fresh0 ht sa sz
       (lowerSlot (d:=d) (m:=m) (b:=b) (x:=x) (A:=A) (Z:=Z) ⟨ha,hz⟩) x).2
 
-
 theorem tariffsFromRun1 (idle : IdleBound1 u g r b) (p : Prices h d) (hu : Width u) (dom : Paired.History2754Arrival.domain 7 g)
     (size : Fintype.card H ≤ 28) (fresh0 : ∀ j ∈ Assignment.extra r b,∀ t : Wide.Ticket,
       t.rate u 8 (status g r b j) ≤ (slotUnits w t : ℚ)/2048)
@@ -102,8 +99,5 @@ theorem tariffsFromRun1 (idle : IdleBound1 u g r b) (p : Prices h d) (hu : Width
   ⟨netPlain1 u d g r b,netShift1 u d g r b,fun _ _ _ _ _ => ⟨le_rfl,le_rfl⟩,
     fun x => (realized1 idle p hu dom size fresh0 q m s x).trans (bound _)⟩
 
-#print axioms onePair1
-#print axioms realized1
-#print axioms tariffsFromRun1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Temperature

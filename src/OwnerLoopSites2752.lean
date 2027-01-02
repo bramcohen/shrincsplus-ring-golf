@@ -29,5 +29,4 @@ theorem at_filter :
 theorem at_matched :
     TopCombine.addrAt true (loc b r) 240 = loc b r := BitVec.add_zero _
 
-#print axioms flow
 end Alias29.U2752.OwnerLoop

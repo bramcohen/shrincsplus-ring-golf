@@ -246,9 +246,4 @@ theorem Built.cross (a : Built m s t u w ws (2*j) l) (r : Loaded m h seed ra sp 
   exact ⟨u',up.trans down,next,waiting.descend keep,
     fun q ne => (congrFun keep.mem q).trans (z.keep q ne),v,up,z,down,keep⟩
 end
-#print axioms siblings
-#print axioms Waiting.move
-#print axioms Waiting.descend
-#print axioms Crossed.preserves
-#print axioms Built.cross
 end Alias29.U2752.HT3.Launch.Group

@@ -100,6 +100,4 @@ theorem lastEight (code : CodeAt image s.pc extract) (nz : oo s ≠ 0#64)
         fall, BitVec.add_assoc]; rfl) rfl (by rw [q18_eq]; rfl)
   exact (((r11.trans r12).trans r13).trans r14).trans (((r15.trans r16).trans r17).trans r18)
 
-#print axioms firstTen
-#print axioms lastEight
 end Alias29.U2752.Verifier.Extract

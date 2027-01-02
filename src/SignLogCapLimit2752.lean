@@ -61,7 +61,4 @@ theorem returned_limit (base : s.getReg .x2 = 0x18d0)
     BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega : 2^25 - 2^21*j < 2^64)]
   rfl
 
-#print axioms helper_steps
-#print axioms paid_low
-#print axioms returned_limit
 end Alias29.U2752.LogCap

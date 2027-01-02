@@ -202,5 +202,4 @@ theorem limbs_run (n : Nat) (bound : n ≤ 104) (pc : s.pc = limbPC sign n)
       (t.mem, acc t) = pass n s.mem (acc s) :=
   Site.limbs_run (site := .top sign) n bound pc ptr h
 
-#print axioms limbs_run
 end Alias29.U2752.LeafPoly

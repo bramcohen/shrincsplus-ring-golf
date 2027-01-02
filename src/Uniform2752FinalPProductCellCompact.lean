@@ -301,8 +301,4 @@ theorem NatBank.eq_build_of_navOK (f : ℕ → ℕ) (d k n : ℕ) (t : NatBank)
   rw [NatBank.navOK_get n 0 h i (Nat.zero_le i) (by omega), hn]
   simp
 
-#print axioms checkRange_of_cuts
-#print axioms PairBank.eq_build_of_navOK
-#print axioms NatBank.eq_build_of_navOK
-
 end Uniform2754.ChainDetailed.Product.CellCommon

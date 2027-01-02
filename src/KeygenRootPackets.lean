@@ -371,11 +371,4 @@ theorem run (block : CodeAt im base code) (here : s.pc = base) (nodes : Nodes s 
   rintro _ _ _ ⟨rfl, rfl, rfl⟩ _
   exact ⟨pc2, frame0.trans (frame1.trans frame2), rfl, z, payload, rfl⟩
 
-#print axioms run
-#print axioms merge_call
-#print axioms repeat0_call
-#print axioms repeat1_call
-#print axioms Call.reply
-#print axioms Call.pack
-#print axioms finalPath
 end Alias29.U2752.Keygen.RootPackets

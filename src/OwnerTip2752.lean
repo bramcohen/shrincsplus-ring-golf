@@ -190,6 +190,4 @@ theorem finish (hc : CodeAt image p code) (r : Returned s p f a n) :
   | none => exact keep .x26 (by decide)
   | some _ => rfl
 
-#print axioms finish
-
 end Alias29.U2752.Signer.OwnerTip

@@ -149,9 +149,4 @@ theorem Local.search_budget {A Pad Ω : Type} [Fintype Pad] [Nonempty Pad] [Fint
   rw [path.budget_iff fits D covers]
   exact Search.tree_cost _ split x early good usual rare cap price gate
 
-#print axioms Search.tree_cost
-#print axioms Search.profiles
-#print axioms Search.earlier_extra
-#print axioms Search.exactly_seventeen
-#print axioms Local.search_budget
 end Alias29.U2752.Keygen

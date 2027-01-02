@@ -47,6 +47,5 @@ theorem header_at (P : _root_.Alias29.U2754.DigestP.Point) (m : Mask (Fin 512)) 
   by_cases e : j ∈ m.allowed
   · exact Or.inl (m.exactRate j e)
   · exact Or.inr (if_neg e)
-#print axioms header_at
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {A : Finset (Fin n)} {q z : ℕ} {d : Fin 4} {g l : ℕ}
@@ -86,7 +85,6 @@ theorem stripSchedule (h : Wide.Repair.schedule s q z ds A Y) :
         _ = scriptFee _ _ _ _ _ ((x.map Prod.snd)::tags Y)
       rw [script,scriptFee,List.length_map]
       exact ⟨⟨stripRequest h.1,u⟩,rfl⟩
-#print axioms stripSchedule
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

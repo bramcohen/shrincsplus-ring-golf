@@ -113,7 +113,5 @@ theorem CellTableC.bounds (T : CellTableC k i)
     rd k i Draw2754P.ordDiag ≤ Load.unitCap k * (T.toData hfeeAt M rootCost).diagRoot :=
   (T.toData hfeeAt M rootCost).bounds
 
-#print axioms CellTableC.toData
-#print axioms CellTableC.bounds
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

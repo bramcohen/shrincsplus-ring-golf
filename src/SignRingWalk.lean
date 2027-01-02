@@ -143,6 +143,4 @@ theorem walk (left : Nat) (h : Input a n m) (eq : i + left = n) (cur : Cursor m 
       rw [out.other p (fun j l => hp j (by omega)), r.mem, cur.read, cur.write]
       exact copy_other _ _ _ _ (hp i le_rfl hi)
 
-#print axioms safe
-#print axioms walk
 end Alias29.U2752.Signer.Scan.Row2

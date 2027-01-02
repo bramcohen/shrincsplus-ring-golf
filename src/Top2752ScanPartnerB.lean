@@ -242,6 +242,4 @@ theorem scan_run_b (c : CodeAt im base TopSeek.code) (pc : s.pc = loc base 24) {
       · rw [u18, w14, rg.side, h.side, ofNat_bne _ t2, slotW, w20, drawE]
         by_cases e : t % 2 = 1 <;> simp [e]
 
-#print axioms scan_run_b
-
 end Alias29.U2752.Top.Mem

@@ -30,7 +30,6 @@ def wideDigit (B : Rates) (i : Nat) := B true (i%3) (i/3) 0 0 0
 
 def enormous (B : Rates) (q : Nat) := pack (wideDigit B) (3*(q+1))
 
-
 private def maskVals : Array Nat := #[0, 6, 7, 15, 14, 2, 12, 4, 30, 31, 28, 3, 62, 8, 63, 60, 24, 1]
 
 def decMask (s : String) : Nat :=

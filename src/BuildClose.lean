@@ -30,7 +30,6 @@ theorem close (w : Row) (p : ℚ) (α : Law I) (y : I → ℕ) (g : I → ℕ �
   exact ⟨0,Columns.mix α y g,fun i => rectangle (g i) + 2*d.dead i,r,
     Columns.nonnegative α y g nn,pay.trans_eq (Columns.original α y g).symm,
     (Columns.padded α y g).le.trans loss,cap,tail⟩
-#print axioms close
 end Build
 end
 end Short2755.Primary.RootGame.CellChoice

@@ -96,8 +96,4 @@ theorem events {Q V : Type} [Fintype Q] [DecidableEq Q]
   · rw [← side_extra hu]
     exact right.extra M.eR
 
-#print axioms side_slots
-#print axioms side_base
-#print axioms side_extra
-#print axioms events
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel

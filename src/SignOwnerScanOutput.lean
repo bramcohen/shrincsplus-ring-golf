@@ -119,7 +119,4 @@ theorem Last.to_output (last : Last h g parent m r start) (ctrl : Control h star
   have actual := win.outputs caller pre hold f header
   exact ⟨actual,win.reads.outputs _ actual⟩
 
-#print axioms Reads.outputs
-#print axioms Winner.outputs
-#print axioms Last.to_output
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch

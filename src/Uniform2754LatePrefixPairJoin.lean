@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 open PairPrice
 variable {y : Fin n → Ticket} {tr : Trace n j} {p : Bool → Fin n} {u : Fin j}
@@ -78,7 +77,6 @@ theorem pending_joins (h : Legal k x y tr) (e : tr u = some (.inr p)) :
     · exact mode (inner.mp onSite)
     · exact outer onSite
 
-#print axioms pending_joins
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

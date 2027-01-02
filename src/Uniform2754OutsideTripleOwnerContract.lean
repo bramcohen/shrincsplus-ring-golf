@@ -85,6 +85,5 @@ theorem contract {C : Finset (Sheet n j)} (tight : ∀ s∈C,s.D.Tight j s.T) (a
       (fun _ _ _ => prod_nonneg fun _ _ => chargeNN _ _)
     _ = multiplier j k r a := (Fintype.prod_sum (fun t : Fin j => chargeAt k r a t.val)).symm
 
-#print axioms contract
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

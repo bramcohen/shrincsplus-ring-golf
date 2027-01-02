@@ -41,8 +41,5 @@ theorem enoughD1_after_four
   · exact transfer_four i j sm
   · exact b i j hij (by omega)
 
-#print axioms numerator_four
-#print axioms enoughD2_after_four
-#print axioms enoughD1_after_four
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

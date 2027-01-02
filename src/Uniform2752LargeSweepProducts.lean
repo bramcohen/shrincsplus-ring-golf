@@ -44,7 +44,5 @@ theorem cover_of_products {q : ℕ} (k : Fin 3) (s : Schedule) (e : ℕ)
       exact bad (ok a r ha)
     simp [prob,avg,Masks.ind,empty]
 
-#print axioms accepted
-#print axioms cover_of_products
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

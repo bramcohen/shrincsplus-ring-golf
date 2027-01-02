@@ -12,7 +12,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def pt (r : Row) (t d : ℕ) : ℚ := (point r.width t d false : ℚ) / 2^48
 
 def directRate (r : Row) (t : ℕ) := pt r t 2049 + 3 * pt r t 1024 / 2
@@ -70,12 +69,5 @@ theorem slot_rest {r : Row} {s : State} (h : Counts r s) (a : Bool)
   have hn := slot_sum h
   cases a <;> simp <;> omega
 
-#print axioms perSlot_nn
-#print axioms growth_nn
-#print axioms point_max
-#print axioms total_cap
-#print axioms total_rate
-#print axioms slot_sum
-#print axioms slot_rest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

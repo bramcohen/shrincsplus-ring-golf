@@ -54,6 +54,4 @@ theorem legal_left {d : ℕ} (eq : SameInputs s t)
   · rw [← eq.digits i (by omega)]
     exact law.2 i hi
 
-#print axioms legal_owner
-#print axioms legal_left
 end Alias29.U2752.SignerLog.Scan.TargetStages

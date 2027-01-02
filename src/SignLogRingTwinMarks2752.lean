@@ -76,7 +76,4 @@ theorem guard_write (hp : s.pc = pc 197) :
     intro z
     rw [if_neg hit]; rfl
 
-
-#print axioms path_write
-#print axioms guard_write
 end Alias29.U2752.Signer.Scan.RingRows.Twin

@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest.Physical
 open Paths
 
@@ -37,7 +36,6 @@ def split (h : m≤n) : Bucket n ≃ Bucket m × Bucket (n-m) where
     exact congrArg b (Fin.ext (show m+(i.val-m)=i.val by omega))
   right_inv b := Prod.ext (funext (first h b.1 b.2)) (funext (last h b.1 b.2))
 
-
 theorem double (h : m≤n) (P : Bucket n → Prop) :
     probability P = avg (fun X => probability (fun Y => P (splice h X Y))) := by
   unfold probability
@@ -60,7 +58,6 @@ theorem fitRoute {b : Bucket n} {y : Ticket} {j H : ℕ}
   rw [List.length_map]
   exact ⟨Cover.levels e hh _ m,l,p⟩
 
-#print axioms double
 end Forest.Physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

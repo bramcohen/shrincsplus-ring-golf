@@ -72,6 +72,4 @@ theorem indices_once (n : Nat) (h : n ≤ 722181) :
 theorem indices_len (n : Nat) (h : n ≤ 722181) :
     (indices n h).length = n := by simp [indices]
 
-#print axioms full_len
-#print axioms indices_once
 end Uniform2754.Calls

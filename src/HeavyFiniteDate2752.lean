@@ -72,11 +72,6 @@ theorem final_of_finite
   exact (ticks_bound (p:=⟨t.val+36,by omega⟩) k (by omega : 0 < u.val+29)
     (by dsimp; omega) cut).trans (Nat.cast_le.mpr ht)
 
-#print axioms price_top
-#print axioms top_nn
-#print axioms degree_bound
-#print axioms ticks_bound
-#print axioms final_of_finite
 end JointPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

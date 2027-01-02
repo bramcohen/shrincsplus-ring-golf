@@ -57,7 +57,6 @@ theorem census_trace (k : Fin 3) (hn : 0 < n) (hj : j < 44) (p : Profile) :
       Load.unitCap k * traceTotal (univ : Finset (Trace n j)) (offer k p) :=
   (offer_covers k n j p).census_le hn hj (fun tr _ => offer_nn k p tr)
 
-#print axioms census_trace
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

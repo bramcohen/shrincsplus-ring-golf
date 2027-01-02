@@ -53,6 +53,5 @@ theorem active_price (s : Markers X) (r c D h : ℚ) (d : ℕ)
     (fun x hx => rounded x (s.full x hx)) scale ?_ (fun T _ => oversized s r d T) J
   exact fun T ne dis => ratio T ne (fun x hx => s.full x (disjoint_left.mp dis hx))
 
-#print axioms active_price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

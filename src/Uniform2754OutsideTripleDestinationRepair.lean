@@ -79,7 +79,5 @@ theorem silentWitness (m : Joined p 2 44 (Sibling w 43)) :
   rw [←w.follows] at d
   exact ⟨h,u,v,d,by rw [d];exact silentShift _ _ _ _⟩
 
-#print axioms lastMask
-#print axioms silentWitness
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.DestinationGuard

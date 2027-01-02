@@ -119,8 +119,4 @@ theorem from_hash {a : BitVec 256} (hl : l < 4) (hv : hashArgumentsValid s = tru
     exact (regs' i i4 i5).trans (regs i (by simp [i1,i2,i3]))
 end Estimate
 
-#print axioms upper
-#print axioms mulHigh_eq
-#print axioms Estimate.run
-#print axioms Estimate.from_hash
 end Alias29.U2752.DrawSteps

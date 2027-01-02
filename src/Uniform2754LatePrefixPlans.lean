@@ -22,7 +22,6 @@ def pairs (P : Bool → Finset (Fin n)) (a c : Bool) :=
 
 variable (r : Row) (t : ℕ) (s : State) (m mode : ℕ)
 
-
 def additions (P : Bool → Finset (Fin n)) (a : Bool) : List (Plan n) :=
   if s.slots r a = 0 then [] else
   (if enabled r t a 9 then (P a).toList.flatMap (directs a) else []) ++
@@ -74,6 +73,5 @@ theorem plan_nn (d : Fin n → ℕ) (F : Move → ℚ) (nn : ∀ v, 0 ≤ F v) (
   apply mul_nonneg _ (nn _)
   cases p <;> simp only [Plan.mass,unitRate] <;> (try split_ifs) <;> positivity
 
-#print axioms plan_nn
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

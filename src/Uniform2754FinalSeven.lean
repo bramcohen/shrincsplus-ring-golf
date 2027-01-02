@@ -6,7 +6,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 24000
 
-
 open Partial.Flex.Wide.History2754.Witness Partial.Flex.Wide.History2754.Witness.Discount
 open scoped Classical
 variable {u q k s blast burst cut : ℕ} {B : Pricing} {d : Fin 4} {C : RowCost (Fin q)}
@@ -113,7 +112,5 @@ theorem Seven.scalar (hu : Width u) (hs : 0<s) (h : Seven u q k s blast burst cu
     exact ⟨⟨fun _ => rfl,fun _ => rfl, fun _ => rfl⟩,rfl,Or.inr (Or.inl rfl)⟩
   exact mul_le_mul_of_nonneg_left (h.bound hs hu 7 le_rfl _ _ _ _ (rootFits K) false a) (by positivity)
 
-
-#print axioms Seven.scalar
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

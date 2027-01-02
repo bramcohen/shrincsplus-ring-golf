@@ -120,9 +120,4 @@ theorem mem_of_reads (run : RingRows.Run h s t n)
     exact mem_of_halves ok lo hi
   exact outside_mem run ok
 
-#print axioms steps_outside
-#print axioms hash_outside
-#print axioms mem_of_halves
-#print axioms outside_mem
-#print axioms mem_of_reads
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Batch

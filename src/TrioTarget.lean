@@ -66,7 +66,5 @@ theorem targetFirst :
   simp_rw [e]
   rw [commute (fun b v => umean (Matrix (load i)) (fun r => payment i b r v))]
   exact le_rfl
-#print axioms perPath
-#print axioms targetFirst
 end
 end Short2755.Primary.Trio

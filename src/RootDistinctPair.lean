@@ -78,6 +78,5 @@ theorem both (hp : Safe p) (hq : Safe q) (hf : Good f) (hg : Good g)
 theorem pair (hp : Safe p) (hq : Safe q) (hf : Good f) (hg : Good g) (n : ℕ) :
     joint p q f g n 0 0 ≤ amp*(single p f n 0*single q g n 0) := by
   simpa using both hp hq hf hg n 0 0
-#print axioms pair
 end
 end Short2755.Primary.RootGame.Distinct

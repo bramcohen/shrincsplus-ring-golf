@@ -3,7 +3,6 @@ import Uniform2754LateWeightedChannel
 /-! Apply shifted-average growth to one possible move. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 def gate (all : Bool) (k i : ℕ) (x : ℚ) := if all && i != k then 0 else x
 
 namespace Stage
@@ -38,6 +37,5 @@ theorem Tail.flow (h : B.Tail r R) (hm : (m == 2).toNat ≤ 2*B.p.toNat)
   unfold gate averaged f
   split <;> ring
 
-#print axioms Tail.flow
 end Stage
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

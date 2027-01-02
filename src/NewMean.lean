@@ -46,6 +46,4 @@ theorem mean {w : Row} (hw : w ∈ tightTable) {price rest : ℚ}
     price ≤ (part false w).m + 6*selectM w := by
   linarith only [bound,room,(caps w hw).2.1]
 
-#print axioms caps
-#print axioms mean
 end Short2755.Primary.Headroom

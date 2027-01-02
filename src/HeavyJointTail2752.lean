@@ -48,8 +48,6 @@ theorem history_tail (k : Fin 3) (hn : 0 < n) (lo : 36 ≤ p.val) :
   rw [mul_sum]
   exact sum_congr rfl fun _ _ => by ring
 
-#print axioms late_degree
-#print axioms history_tail
 end JointPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

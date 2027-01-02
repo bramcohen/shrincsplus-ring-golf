@@ -79,11 +79,5 @@ theorem KeptHead.tipRead (head : KeptHead r) (l : Layer) :
   | ht1 => exact head.tip .ht1 head.stages.one head.stages.pickOne
   | ht2 => exact head.tip .ht2 head.stages.two head.stages.pickTwo
 
-#print axioms Retained.tipRead
-#print axioms Retained.lowerStart
-
-#print axioms Retained.leafAt
-#print axioms KeptHead.tip
-#print axioms KeptHead.tipRead
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

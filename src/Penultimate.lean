@@ -55,6 +55,4 @@ theorem split56 (p : Pth U) (f : Pth U → ℚ) :
       · exact ((Function.update_of_ne c _ _).trans (Function.update_of_ne a _ _)).symm
   rw [← sum_filter_add_sum_filter_not (s:=s) (p:=earlier p) f,inside,out,
       sum_image (injTwo p).injOn,add_comm]
-#print axioms count56
-#print axioms split56
 end Short2755.Primary.EndPairs

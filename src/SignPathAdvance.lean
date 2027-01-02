@@ -111,5 +111,4 @@ theorem revealed.keep (marks : revealed l s u)
   obtain ⟨a,b,c⟩ := marks i hi
   exact ⟨(saved 0 (by decide)).trans a,(saved 8 (by decide)).trans b,(saved 16 (by decide)).trans c⟩
 
-#print axioms advance
 end Alias29.U2752.Signer.Scan.Attached

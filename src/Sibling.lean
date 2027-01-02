@@ -37,5 +37,4 @@ theorem matchingSum (ps : List (Path × Path)) :
   induction ps with
   | nil => simp
   | cons a ps ih => simpa using add_le_add (matching a.1 a.2) ih
-#print axioms matchingSum
 end Short2755.Primary.Shared

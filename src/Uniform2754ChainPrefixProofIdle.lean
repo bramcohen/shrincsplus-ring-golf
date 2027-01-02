@@ -10,13 +10,10 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
-
-
 
 theorem quiet (b : Fin 11) (c : ℕ) (a : Fin (radix b.val)) (x : Masks.Mask) :
     stripAt b c (.plain .dark) a x = 1 := by
@@ -58,7 +55,6 @@ theorem constantLoad (b : Fin 11) (c u k : ℕ) (f : Bits 4) (d m : Mask)
     atPoint b c u k f d m V X p n = atPoint b c u k f d m V X p 0 := by
   simp only [atPoint,Single.tallyProduct,Single.stripeProduct,vacant,one_pow]
 
-#print axioms constantLoad
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix
@@ -70,14 +66,10 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
-
-
-
 
 variable {Y : Pay}
 
@@ -122,7 +114,6 @@ theorem linearPrice (n : ℕ) (Y : Pay) (b : Fin 11) (c u k : ℕ) (i : Bool) (p
   simp only [canonical,vecMul,dotProduct,sum_mul,mul_sum,mul_assoc]
   rw [sum_comm]
 
-#print axioms linearPrice
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

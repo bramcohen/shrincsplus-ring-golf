@@ -142,6 +142,4 @@ theorem run (pc : s.pc = 5936) (a : Active s m x) (hd : 0 < d) (bound : d ≤ 2^
     ∃ t, Steps image s (instructions m (x/d)) (cycles m (x/d)) t ∧ Divided s t m d x :=
   runAt CopyHigh.divide_at pc a hd bound valid read
 
-#print axioms Active.limbs
-#print axioms run
 end Alias29.U2752.Verifier.FirstDivide

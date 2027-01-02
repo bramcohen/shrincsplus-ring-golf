@@ -15,10 +15,8 @@ open Reentry.Uniform2754.HighSource.LateCount.Full
 open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
 
-
 open Reentry.Partial Reentry.Paired
 variable {p : Fin 44} {d : ℕ} {S : Finset Ticket}
-
 
 namespace Close
 
@@ -92,7 +90,6 @@ theorem partStep (V : Finset (Fin n)) (a b : ℕ) {i : Fin n} (hi : i∉V) :
       rw [blockStep _ _ _ _ _ _ _ hi,eq L h] <;>
       simp [unscaled,charge,small L h,c]
 
-
   rw [←base]
   unfold pooled
   by_cases m : i∈admitSet v xs
@@ -114,7 +111,6 @@ theorem partStep (V : Finset (Fin n)) (a b : ℕ) {i : Fin n} (hi : i∉V) :
     ext y
     by_cases h : y=i <;> simp [h,m]
   simp [eq,rise,m]
-#print axioms partStep
 
 def liftRate (v : Population k n j x) (i : Fin n) :=
   if i∉v.C ∧ lateReady v i then pointRate (begins v i) else 0
@@ -144,7 +140,6 @@ theorem ordinary (V : Finset (Fin n)) (free : V ⊆ (owners xs)ᶜ) (a b : ℕ) 
     simp [rates44,color,charge,no,inC]
     field_simp
     <;> ring
-#print axioms ordinary
 
 theorem reduce (mz : z∈xs) :
     scaledInvoice (p:=p) v xs z =
@@ -171,7 +166,6 @@ theorem reduce (mz : z∈xs) :
   unfold V
   rw [partStep _ _ _ _ _ _ out]
   simp [rise,admitSet,color,charge,m,ordinary (p:=p) v xs z _ (Subset.refl _)]
-#print axioms reduce
 
 end Close
 end

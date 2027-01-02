@@ -40,6 +40,5 @@ theorem row64Q8A4 : HasLight Stream64Q8.s 4 :=
   fromSmall Stream64Q8.h4 (by decide +kernel)
 theorem row64Q8A5 : HasLight Stream64Q8.s 5 :=
   fromSmall Stream64Q8.h5 (by decide +kernel)
-#print axioms row64Q8A5
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
 

@@ -69,8 +69,5 @@ theorem loss (g : I → ℚ) (lo : ∀ i, 0 ≤ g i) (hi : ∀ i, g i ≤ 1) :
   rw [gateMean ν F h] at e
   exact e
 
-#print axioms ordinary
-#print axioms projects
-#print axioms loss
 end
 end Short2755.Primary.RootGame.AllRows.KeyPrior

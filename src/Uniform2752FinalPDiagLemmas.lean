@@ -175,13 +175,5 @@ theorem diagAt_le_env {b l Z : ℚ} (hb : 0 < b) (hl : 0 < l) (hl1 : l ≤ 1) (h
       rw [this]
       nlinarith
 
-#print axioms diagAt_le_fee
-#print axioms fee_zero
-#print axioms fee_le_self
-#print axioms fee_antitone
-#print axioms fee_secant
-#print axioms fee_split
-#print axioms diagAt_le_half
-#print axioms diagAt_le_env
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P.DiagLemmas

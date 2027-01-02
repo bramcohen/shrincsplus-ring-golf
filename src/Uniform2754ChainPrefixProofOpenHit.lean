@@ -12,11 +12,9 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
 
 open Reentry.Ordinary2754
-
 
 variable {i : ℕ} {p : Tapes (Fin n)} {y g : ℤ} {xs ys : Demand n}
 
@@ -121,7 +119,6 @@ theorem sideTransfer (k : Fin 3) (x : Ticket)
   rw [e₂,e₁]
   exact ⟨⟨h.1,fun a ha => h.2 a (left a ha)⟩,fun a ha => h.2 a (right a ha)⟩
 
-#print axioms sideTransfer
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -44,7 +44,4 @@ theorem TypedSig.salt (typed : TypedSig s k sig)
   rw [field_zero] at head
   exact head.symm.trans (salt_triple lo hi pad)
 
-#print axioms salt_triple
-#print axioms field_zero
-#print axioms TypedSig.salt
 end Alias29.U2752.SignerLog.CapIssue

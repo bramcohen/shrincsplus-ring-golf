@@ -80,6 +80,4 @@ theorem Tracks.thin (h : Tracks K μ m a r) (sub : S ⊆ K) :
       · exact List.mem_append.mpr (.inl (List.mem_filter.mp f).1)
       · exact List.mem_append.mpr (.inr f)
 
-#print axioms Tracks.thin
-#print axioms Tracks.sort
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

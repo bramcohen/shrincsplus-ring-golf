@@ -129,8 +129,4 @@ theorem per_k (u q early late k : Nat) (hu : 1 ≤ u) (hk : k ≤ q) :
   rw [c] at d
   omega
 
-#print axioms two_level
-#print axioms entry_a
-#print axioms erased_mul
-#print axioms per_k
 end WarmCore.Intake.Light

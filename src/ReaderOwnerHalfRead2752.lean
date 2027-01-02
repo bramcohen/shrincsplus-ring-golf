@@ -68,7 +68,4 @@ theorem History.halfRead (history : History q p a L s) (tag : Chain.Header p H)
     · rw [right,copyLoad mem,kr.root,quarterAddr]
       <;> rfl
 
-#print axioms linkedReads
-#print axioms copyLoad
-#print axioms History.halfRead
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache

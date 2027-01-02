@@ -76,7 +76,4 @@ theorem Dsol_upper_zero (bits : ℕ → ℕ) (hbits : ∀ i, bits i ≤ 1) (I : 
       rw [seg_length] at this
       exact this
 
-#print axioms Ui_le_ceiling
-#print axioms Ui_le_zero
-#print axioms Dsol_upper_zero
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -49,6 +49,5 @@ theorem directPhysical (j : Fin 44) (k : Fin 3) (i : Fin 28) :
     intro g hg
     exact (amountEq hg).symm
   simp [h]
-#print axioms directPhysical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

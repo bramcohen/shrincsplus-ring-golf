@@ -72,7 +72,6 @@ theorem finalPrice {k : Fin 3} {P : Occurrence} (hn : 0<n) (hc : c<4)
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   simpa using desc.price b.val le_rfl false false (rootGroup K) (origin K.card)
     (by rw [Nat.sub_self];exact rootWindow K)
-#print axioms finalPrice
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

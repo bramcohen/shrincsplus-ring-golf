@@ -61,7 +61,4 @@ theorem terminal (run : FixedSegment SignerLog.image h (fun w => w = t) s c d)
     (cb : c ≤ b) (co : d ≤ o) : Until h p l I s b o :=
   ⟨t,c,d,0,0,run,cb,co,tr,stop,fun v go => (no h v go).elim⟩
 
-#print axioms Until.pre
-#print axioms Until.steps
-#print axioms terminal
 end Alias29.U2752.LogHeap.Meter

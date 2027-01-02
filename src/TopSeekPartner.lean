@@ -316,14 +316,4 @@ theorem partners (c : CodeAt im base code) (pc : s.pc = loc base 39)
          t.getReg .x18 = (if s.getReg .x14 != 0 then s.getReg .x20 else slot s i)) :=
   Shared.partners (Or.inl c) (j := 99) (fun {s} hp span => matched (s := s) c hp span) pc frame n space endOfRow
 
-#print axioms Cursor.trans
-#print axioms scan
-#print axioms exhaust
-#print axioms compare
-#print axioms advance
-#print axioms matched
-#print axioms skip
-#print axioms found
-#print axioms exhausted_range
-#print axioms partners
 end Alias29.U2752.TopSeek

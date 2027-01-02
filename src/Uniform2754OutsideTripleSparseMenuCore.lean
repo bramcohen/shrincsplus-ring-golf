@@ -50,6 +50,5 @@ theorem menuCore (k : Fin 3) {I : Type} (D : Finset I) (t : I → ℕ)
       exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hd) hm) (by norm_num)) hu
 
-#print axioms menuCore
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Tensor

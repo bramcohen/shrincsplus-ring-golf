@@ -62,7 +62,6 @@ open Lucas
 theorem prime_PF : Nat.Prime PF :=
   prime_of_lucasOk (a := 11) (qs := [2, 2, 2, 3, 3, 963853102493783, 4980001591902147292483])
     (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, prime_963853102493783, prime_4980001591902147292483, by simp⟩) (by decide +kernel)
-#print axioms prime_PF
 
 namespace Grouped
 
@@ -125,6 +124,5 @@ theorem start_wise {n : Nat} (x : Fin n → Point) (hx : Function.Injective x) :
   simpa [Pi.sub_apply, mul_sub, Finset.sum_sub_distrib, eval, Function.comp_def] using
     sub_eq_zero.mpr (congrFun h i)
 
-#print axioms start_wise
 end Grouped
 end Short2755

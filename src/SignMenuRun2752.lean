@@ -353,11 +353,6 @@ theorem piece (q : Hash) (pc : s.pc = 0x6da8) (p : Ports s)
   have := price_cases (Cached.args s) s
   exact ⟨o,path.weaken (by omega) le_rfl⟩
 
-#print axioms call
-#print axioms priced
-#print axioms piece
-#print axioms Returned.keeps
-
 /-! Byte bounds in the packed image. The half lookup accepts any
 offset below 616 times 32. Its largest possible second byte then
 lies one byte past the 616 pairs and is zero in this image. -/
@@ -450,6 +445,4 @@ theorem from_initial (q : Hash) (input : ShrincsGolf.Input legacy2752.sizes .sig
     PaidSign.Piece image q (Returned (Cached.args s) s) s (price (Cached.args s) s) :=
   priced q pc p v (((initial input).keep keep).bounds v deg)
 
-#print axioms initial
-#print axioms from_initial
 end Alias29.U2752.Signer.Scan.Stores.Menu

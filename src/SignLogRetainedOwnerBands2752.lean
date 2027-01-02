@@ -91,10 +91,6 @@ private theorem bandWord {i m : Nat} (hi : i < 32) (hm : m < 5) :
     BitVec.ofNat 64 (1536 + i*65536 + m*2^28)
   rw [Nat.add_assoc,Nat.add_comm (2^28*m),Nat.mul_comm (2^28) m]
 
-#print axioms bandDepth
-#print axioms bandCases
-#print axioms bandWord
-
 theorem ownerBands (K : Fin 4) : ∀ m : Fin 5, m.val < OwnerPath.top (PathWire.owner K) →
     ∀ i : Fin (2^(OwnerPath.top (PathWire.owner K)-m.val)),
       let j := 2^(OwnerPath.top (PathWire.owner K)-m.val) + i.val
@@ -164,12 +160,5 @@ theorem OwnerView.ring (view : OwnerView x A c L s) (eq : h = height x.p)
   rw [ownerRaw r lt,r.ownerDir,ownerShift,Nat.div_div_eq_div_mul,← pow_succ]
   exact wr
 
-#print axioms ownerEnds
-#print axioms ownerBands
-#print axioms paidBands
-#print axioms ownerLocation
-#print axioms ownerShift
-#print axioms ownerRaw
-#print axioms OwnerView.ring
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 end

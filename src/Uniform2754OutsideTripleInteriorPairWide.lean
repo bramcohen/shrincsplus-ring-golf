@@ -55,6 +55,5 @@ theorem pairWide (dpos : t < j) (gap : j+c ≤ t+8+b)
   norm_num [Geometry.same,size] at s q p l h
   omega
 
-#print axioms pairWide
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

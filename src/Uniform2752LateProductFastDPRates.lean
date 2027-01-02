@@ -1505,6 +1505,4 @@ theorem buildRates04_valid {u b k d e r : Nat} {i : Bool}
         simpa [buildChannelV, Nat.add_sub_of_le hed] using
           buildChannelE_getD (f := 4) (inc := _) (by decide) 29 0 rfl e (by omega) (d - e) (by omega) k (by omega) r (by omega)
 
-#print axioms buildRates04_valid
-
 end Uniform2754.LateProduct.FastDP

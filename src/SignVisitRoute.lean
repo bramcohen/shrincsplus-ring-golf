@@ -72,7 +72,4 @@ theorem to_ring (live : Live (initialState legacy2752 .sign input) h mark
   reached (Attached.Route.to_ring live (supported _ _) input start.high select pay
     start.heap.children (calls start bodies))
 
-#print axioms supported
-#print axioms Data.move
-#print axioms to_ring
 end Alias29.U2752.Signer.Scan.VisitData

@@ -30,7 +30,6 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
 
 def actualCharge (q : ℕ) : Charge := fun i d => fast 5 gridUnit i q d
@@ -109,7 +108,6 @@ theorem ticketLe (ok : SmallOK q i W P) (d : Fin 4) (p : ℕ) :
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (ok.stage d _ (by dsimp;omega) _))
     (Nat.cast_nonneg _)
 
-#print axioms ticketLe
 end SmallOK
 end Later
 end Reuse

@@ -117,5 +117,4 @@ theorem Tree.setup (h : Tree s sig l) :
   have small := (parameters l).2.2.2
   rw [ctrl, mem, h.constants.bound, BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)]
 
-#print axioms Tree.setup
 end Alias29.U2752.Verifier.PathBudget

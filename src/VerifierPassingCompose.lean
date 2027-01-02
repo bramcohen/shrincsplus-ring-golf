@@ -36,5 +36,4 @@ theorem Before.compose_run {kg sg : Image} {input : ShrincsGolf.Input size .veri
   obtain ⟨v,ld,r₂⟩ := pe.leaf_run
   exact ⟨u,y,v,fp,pe,ld,r₁.trans r₂⟩
 
-#print axioms Before.compose_run
 end Alias29.U2752.Verifier.LayerBudget

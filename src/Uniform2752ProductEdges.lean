@@ -169,12 +169,4 @@ theorem edge_ok (B : EdgeBank) (q j : Nat) (s : Mix.State) (t l w sh role : Nat)
   have hs := projected q j s t l e.a e.b w parent step fresh cap live (by omega) hw
   simpa only [nextStateKXY, child, Nat.add_assoc] using hs
 
-#print axioms exit_ok
-#print axioms edge_ok
-#print axioms prefix_pay
-#print axioms group_exit
-#print axioms read_bank
-#print axioms edge_exit
-#print axioms next_supported
-
 end Uniform2752ProductEdges

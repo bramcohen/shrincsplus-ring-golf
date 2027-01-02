@@ -77,8 +77,4 @@ theorem Records.keep (a : Records s xs)
   · exact a.written i hi
   all_goals rw [Reveal.atN_nat (by omega)]; omega
 
-#print axioms joined
-#print axioms Records.input
-#print axioms Records.valid
-#print axioms Records.keep
 end Alias29.U2752.Signer.HT3Disclose

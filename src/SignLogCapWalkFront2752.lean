@@ -47,7 +47,6 @@ private theorem samePrice (e : Entry s p f a n) (call : Calling s t p f a n)
     rw [e.valid.dest_add _ (by decide),show (16 : Word).toNat = 16 from rfl] at other
     omega
 
-
 theorem frontPrice (e : Entry s p f a n) (frozen : Frozen entry s) (cache : CacheOK q entry s) :
     ∃ u v, Leg q s v 49 1829 ∧
       u.pc = 0x6f60 ∧ u.getMem 4320 = entry.getMem 4320 ∧
@@ -92,5 +91,4 @@ theorem frontPrice (e : Entry s p f a n) (frozen : Frozen entry s) (cache : Cach
   rw [ptr,Menu.Physical.choice,MachineState.getByte,MachineState.getMem,c.mem] at cert
   exact cert
 
-#print axioms frontPrice
 end Alias29.U2752.Signer.OwnerMenu

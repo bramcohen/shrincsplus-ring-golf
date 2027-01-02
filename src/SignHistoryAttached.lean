@@ -163,8 +163,6 @@ theorem decoded (pc : t.pc = 0x13c0) (base : t.getReg .x2 = 0x18d0)
   · exact ⟨⟨args.row,args.slot⟩,args.valid,args.token,args.column⟩
   · rw [raw, digest, first_word pick]
 
-#print axioms attached_frame
-#print axioms decoded
 end Stores
 
 open SaltWire (seed message block)
@@ -274,9 +272,4 @@ theorem AttachedOnly.paidOnly {loop : PaidLoop St (BitVec 256)}
   obtain ⟨_, done⟩ := tail u hit
   exact ⟨_, .steps run done⟩
 
-#print axioms AttachedEntry.keep
-#print axioms AttachedEntry.protectedMemory
-#print axioms AttachedEntry.digest
-#print axioms Live.attached
-#print axioms AttachedOnly.paidOnly
 end Alias29.U2752.Signer.Scan

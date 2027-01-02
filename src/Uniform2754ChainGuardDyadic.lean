@@ -64,6 +64,5 @@ theorem memoDyadic {D : Support H} {F : ℕ → Table H}
       F 11 (fun j => kind 11 (g j)) i :=
   memoLast (fun s hs j hj => (dyadicOK ..).trans (upper s hs j hj)) g hd i hi
 
-#print axioms memoDyadic
 end
 end Uniform2754.ChainGuard

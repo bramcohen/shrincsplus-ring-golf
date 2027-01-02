@@ -134,7 +134,4 @@ theorem Offered.layout (b : Offered m h u v j a d n) : TopTwins.Layout v n := by
     have cap := node.2
     omega]
 
-#print axioms AppendTip.nonce
-#print axioms AppendTip.offer
-#print axioms Offered.layout
 end Alias29.U2752.HT3.Launch.Group

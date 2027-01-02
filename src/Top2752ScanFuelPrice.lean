@@ -89,8 +89,4 @@ theorem rootQ_le (x : Half) : idleQ rootShapes.1 rootShapes.2 x ≤ 59570 :=
   (Nat.add_le_add (fuel_price_le rootShapes.1 x.l).2 (fuel_price_le rootShapes.2 x.r).2).trans
     (Nat.le_of_eq (by decide +kernel))
 
-#print axioms rootV_tight
-#print axioms rootV_le
-#print axioms rootQ_le
-
 end Alias29.U2752.Top.Mem

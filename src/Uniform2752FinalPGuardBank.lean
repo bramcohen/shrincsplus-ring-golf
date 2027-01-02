@@ -463,18 +463,5 @@ theorem guardRun (q : ℕ) (s : Uniform2754.ChainCompact.Mix.State) (r : ℕ)
   rw [mul_comm]
   exact bankLeaf q s.k t r hk ht hr
 
-#print axioms natBuild_get
-#print axioms bank_leaf
-#print axioms laneTheta_eq
-#print axioms fs_eq
-#print axioms f1_eq
-#print axioms firstCell_table
-#print axioms histLeaf
-#print axioms meanLeaf
-#print axioms zeroLeaf
-#print axioms bankLeaf
-#print axioms run_mono
-#print axioms guardRun
-
 end
 end Uniform2754.ChainDetailed.Product.CellCommon

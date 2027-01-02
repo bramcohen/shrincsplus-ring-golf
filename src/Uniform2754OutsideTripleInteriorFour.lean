@@ -91,6 +91,5 @@ theorem interiorFour {L : History n} (h : rest t k n a r) (ht : t ≤ 34)
   · exact l.imp (fun g => transfer 0 g (by decide)) (fun g => transfer 2 g (by decide))
   · exact u.imp (fun g => transfer 1 g (by decide)) (fun g => transfer 4 g (by decide))
 
-#print axioms interiorFour
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

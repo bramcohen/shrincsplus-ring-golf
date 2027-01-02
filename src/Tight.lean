@@ -113,5 +113,4 @@ theorem tightFromRates (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : 
   intro w hw hl hh
   obtain ⟨_, _, hp, ht, he⟩ := rates w hw hl hh
   exact hp.trans (tightCompose hw hl ht he)
-#print axioms tightFromRates
 end Short2755.Windows

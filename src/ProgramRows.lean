@@ -83,8 +83,5 @@ theorem inputsFromTotals
     (TrioCross.Window.estimatePrefix 7 (by decide) (by decide) b)
     (TrioCross.Window.estimatePrefix 8 (by decide) (by decide) c)
 
-#print axioms totalsCap
-#print axioms pricedPrograms
-#print axioms inputsFromTotals
 end
 end Short2755.Primary.Trio.Track

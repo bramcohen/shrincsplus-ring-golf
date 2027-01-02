@@ -297,11 +297,5 @@ theorem top_of_premises {A : Type} (d : Plan A) (s : Submission) (adv : Adversar
   (transfer_of_premises D d s adv Q w v σ sites next win eager covers x onMiss wle vnn kept
     paid).trans (add_le_add_left fixedLoss_le _)
 
-#print axioms transferAtKey
-#print axioms idealEqTrial
-#print axioms lostTableMean
-#print axioms fixedLoss_le
-#print axioms transfer_of_premises
-#print axioms top_of_premises
 end
 end Uniform2752.Machine

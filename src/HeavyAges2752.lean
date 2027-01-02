@@ -71,13 +71,5 @@ theorem ready_age (gen : generated v b) (hit : Reentry.Uniform2754.HighSource.hi
   have h := Nat.mul_le_mul (show 1+(v.d i).natAbs ≤ 5 by omega) p
   omega
 
-#print axioms old_lag
-#print axioms dated_old
-#print axioms dated_bound
-#print axioms guard_bound
-#print axioms guard_old
-#print axioms scale_one
-#print axioms release_nonzero
-#print axioms ready_age
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

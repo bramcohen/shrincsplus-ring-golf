@@ -17,7 +17,6 @@ set_option maxRecDepth 64000
 set_option synthInstance.maxSize 1000000
 set_option synthInstance.maxHeartbeats 0
 
-
 def PCG_4_0_0 : List (Corner × List (Int × SlotData)) := withGroupsB 4 1 PCK_4_0_0
 noncomputable def CG_4_0_0 : List (Corner × List (Int × SlotData)) := eval% PCG_4_0_0
 theorem cgK_4_0_0 : withGroups 4 1 CK_4_0_0 = CG_4_0_0 := by

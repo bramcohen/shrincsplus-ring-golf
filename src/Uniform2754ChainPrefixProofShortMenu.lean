@@ -9,17 +9,12 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 open _root_.Alias29.CDF
 variable (b : Fin 11) (c u k : ℕ) (p : Bool → ℕ) (m : Mask) (t : Quad) (R : ℕ)
@@ -51,7 +46,6 @@ theorem shortMenu (a : Bool) (hb : 2≤b.val) :
   cases a <;> simp only [charges,y.1,y.2.1,y.2.2.1,y.2.2.2,if_true,Bool.true_eq_false,
     Bool.false_eq_true,if_false,zero_add,add_zero]
 
-#print axioms shortMenu
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

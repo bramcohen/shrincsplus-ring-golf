@@ -23,6 +23,5 @@ theorem weightedIncomplete_of_root (h : RootBound) :
     pooled incomplete ≤ (384789314 : ℚ) := by
   exact incomplete_of_days (mappedDay h 0) (mappedDay h 1) (by decide +kernel)
 
-#print axioms weightedIncomplete_of_root
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

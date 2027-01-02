@@ -91,11 +91,5 @@ theorem WalkCopy.pairTags (walk : WalkCopy hash r t D)
     exact congrArg BitVec.toNat walk.paired
   exact (walk.pairAt a boot (by omega) hi).2
 
-#print axioms SlotEq.labelAt
-#print axioms tagLabel
-#print axioms sourceStep
-#print axioms pairLinks
-#print axioms WalkCopy.pairAt
-#print axioms WalkCopy.pairTags
 end Alias29.U2752.SignerLog.HT3Walk
 end

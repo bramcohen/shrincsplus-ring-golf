@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open Paths
 variable {v : DrawRanks n} {t : Tape} {x : Fin n → Seed} {T : Finset (Fin n)} {b : Bonus n}
@@ -60,7 +59,6 @@ theorem transfer (h : B≤44) {l : Rows (Fin n)} {f : Fin 4 → Fin n}
   have j := (u.team d).2
   simp only [Function.comp_apply,shifts,shift,refresh,(a (f d)).at44,w.at44] at j
   exact j
-#print axioms transfer
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

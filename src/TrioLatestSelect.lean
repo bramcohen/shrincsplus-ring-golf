@@ -95,7 +95,6 @@ theorem obtainTicket (hD : D.card=4) (h : marked D B) :
   simp only [pass,fitsTicket,triple,x,y,z,a' i,b' i,c' i]
   exact ⟨True.intro,fun t => hu t i,fun t => hw t i,fun t => hs t i⟩
 
-#print axioms obtainTicket
 end Window.Latest
 end
 end Short2755.Primary.TrioCross

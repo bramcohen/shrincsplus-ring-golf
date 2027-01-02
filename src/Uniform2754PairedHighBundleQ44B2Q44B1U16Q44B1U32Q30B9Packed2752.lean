@@ -61,7 +61,6 @@ theorem complete : Duo.Two 16 2 44 10 Q44B3.output output := by
     interval_cases f
     · exact w1
     · exact w2
-#print axioms complete
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q44B2
 namespace Alias29.PairLite.Tape.P2Kernel.Tile.Q44B1U16
 open Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank (twoBound)
@@ -97,7 +96,6 @@ theorem complete : Duo.Two 16 1 44 10 Q44B2.output output := by
     interval_cases f
     · exact w1
     · exact w2
-#print axioms complete
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q44B1U16
 namespace Alias29.PairLite.Tape.P2Kernel.Tile.Q44B1U32
 open Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank (twoBound)
@@ -133,7 +131,6 @@ theorem complete : Duo.Two 32 1 44 10 Q44B2.output output := by
     interval_cases f
     · exact w1
     · exact w2
-#print axioms complete
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q44B1U32
 namespace Alias29.PairLite.Tape.P2Kernel.Tile.Q30B9
 open Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank (twoBound)
@@ -169,5 +166,4 @@ theorem complete : Duo.Two 16 9 30 8 Q30B10.output output := by
     interval_cases f
     · exact w1
     · exact w2
-#print axioms complete
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q30B9

@@ -51,7 +51,6 @@ theorem separate (x : Choices g u b.val f (role l)) (c : ℕ) (p : Pick (Fin n))
   rename_i h
   obtain ⟨j,hj⟩ := Function.ne_iff.mp h
   exact prod_eq_zero (mem_univ j) (if_neg hj)
-#print axioms separate
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

@@ -130,18 +130,5 @@ theorem TreeMade.suffix (made : TreeMade r g R kind tree dir H) (hits : MatchedA
     rw [pair,shiftStep,plus,← made m lt]
     exact ih (m := m+1) (by omega) (slotStep sum here)
 
-#print axioms MatchedAt
-#print axioms rawPair
-#print axioms OwnerMade
-#print axioms TreeMade
-
-#print axioms groupCounts
-#print axioms lastCount
-#print axioms slotStep
-#print axioms shiftStep
-#print axioms MatchedAt.read
-#print axioms MatchedAt.handoffRead
-#print axioms OwnerMade.suffix
-#print axioms TreeMade.suffix
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

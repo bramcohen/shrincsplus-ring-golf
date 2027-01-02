@@ -110,9 +110,6 @@ theorem profile_eq : (exactSnapshot v).profile = profileOf n v.C v.R v.r v.d j :
   have tz := tagBit v _ sub inj cover (j - j % 4 - 12) (j - j % 4 - 8) (by omega) (by omega)
   simp only [Snapshot.profile, exactSnapshot, profileOf, window_eq, tx, ty, tz]
 
-#print axioms tagBit
-#print axioms profile_eq
-
 end Alive
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

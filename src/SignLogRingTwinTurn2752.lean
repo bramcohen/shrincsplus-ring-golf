@@ -54,6 +54,4 @@ theorem Current.turn_pair (cur : Current s t) (slot : Room (s.getReg .x30)) (l :
   · intro hit a lane
     exact last a (guard (x.serial.trans (hit.trans (x.reg .x31 (by decide)).symm)) a lane)
 
-#print axioms turn
-#print axioms Current.turn_pair
 end Alias29.U2752.Signer.Scan.RingRows.Twin

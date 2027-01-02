@@ -97,6 +97,5 @@ theorem cov_mean (n : ℕ) :
       ENNReal.ofReal (mean a n:ℝ) := by
   let s := Classical.choice (represented (sampleList (dist P a u.t) n))
   rw [←average_eq P a u.t n s,s.lift (density P a) (dens_nn P a),funext (cov_now P a u)]
-#print axioms cov_mean
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P

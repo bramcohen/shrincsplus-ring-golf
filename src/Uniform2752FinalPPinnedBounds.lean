@@ -60,9 +60,5 @@ theorem high_point2752 {dd : ℚ}
       linarith [reducedHeavy]) ratio_point2752_nonneg
   exact h.trans hh
 
-#print axioms ratio_point2752_nonneg
-#print axioms mean_point2752
-#print axioms regular_point2752
-#print axioms high_point2752
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -61,6 +61,5 @@ theorem linked (n : ℕ) : law n id = calcMean n := by
   rw [Fintype.card_fun,Fintype.card_fin,size]
   simp only [sum_const,card_univ,Fintype.card_fun,Fintype.card_fin,size,nsmul_eq_mul,mul_one,Nat.cast_pow,Nat.cast_ofNat]
   rfl
-#print axioms linked
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert

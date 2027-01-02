@@ -77,7 +77,5 @@ theorem compact_price (t : ℕ) (last : Bool) (l : List ℕ) :
     have le : rankCount b f l ≤ ((rankCount b f l).toNat : ℤ) := by omega
     exact_mod_cast le
 
-#print axioms restrict_price
-#print axioms compact_price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

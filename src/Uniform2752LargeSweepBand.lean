@@ -77,6 +77,5 @@ theorem earlier_of_placed (p : Path) (a h b g : ℕ) (d : Leg)
   d.earlier a b (by omega) (fun near =>
     same_frame_of_placed p a h b g d src dst finish start near span (d.support ne).1) ne
 
-#print axioms earlier_of_placed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

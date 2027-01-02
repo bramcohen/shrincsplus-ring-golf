@@ -83,7 +83,4 @@ theorem reject (pc : t.pc = 8408) (h : Hash) :
   refine ⟨fail.res.toState t,rfl,rfl,rfl,fun fuel => ?_⟩
   exact evaluated_prefix_halt st h fuel op rfl
 
-#print axioms charges
-#print axioms Entry.gate
-#print axioms reject
 end Alias29.U2752.Verifier.LayerDraw

@@ -87,7 +87,5 @@ theorem exceptional {V E : Bucket n → ℚ} (hv : ∀ a, 0 ≤ V a) (he : ∀ a
   · exact split a
   simpa using he a
 
-#print axioms depleting
-#print axioms exceptional
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -206,11 +206,6 @@ theorem remaining (hS : S.Valid) (draw : ℕ → ℕ → H → Ω → Frame H)
   rw [R, Alias29.Signing.rate_pow, ← Real.rpow_natCast (2:ℝ) 16]
   norm_num [BUDGET_SIGN]
 
-#print axioms check_sound
-#print axioms Law.bound
-#print axioms moment
-#print axioms remaining
-
 end Sheet
 end
 end Uniform2752.Service.TariffRerun

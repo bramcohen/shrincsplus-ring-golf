@@ -135,8 +135,5 @@ theorem tables_of_receipts {P : Plan} (h : Certified P) (A : Set (Fin 3 × Fin 2
     intro k i
     exact cellDiag_mix h A (qDiagT A D) hq k i
 
-#print axioms CellData.lane
-#print axioms CellData.bounds
-#print axioms tables_of_receipts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

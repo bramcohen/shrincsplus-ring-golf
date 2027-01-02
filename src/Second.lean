@@ -48,7 +48,6 @@ def dg (y : Nat) : ℚ := s3 fun k => sh y k * (slot k/Y y * ((((sm 64 fun i => 
 def m2X (y : Nat) (x : ℚ) : ℚ := (1 + 1/10^6) * (mt y + fire/acc)^2 + 2*last y + (dg y + x)
 def m2C : ℚ := d.secondNum/100/2^168
 
-
 def Good (r : Row) : Prop :=
   NW = r.cap ∧ 32*m2C = r.second ∧
   m2X 1 xM ≤ m2C ∧ m2X 2 xM ≤ 5*m2C ∧
@@ -62,7 +61,6 @@ abbrev dataG : Data where
   secondNum := 123
   fireNum := 100
 
-
 theorem checkG : @Good dataG tightG := by unfold Good; decide +kernel
 abbrev dataH : Data where
   cap := 611382492
@@ -70,7 +68,6 @@ abbrev dataH : Data where
   crossNum := 24
   secondNum := 123
   fireNum := 100
-
 
 theorem checkH : @Good dataH tightH := by unfold Good; decide +kernel
 abbrev dataI : Data where
@@ -80,7 +77,6 @@ abbrev dataI : Data where
   secondNum := 126
   fireNum := 100
 
-
 theorem checkI : @Good dataI tightI := by unfold Good; decide +kernel
 abbrev dataJ : Data where
   cap := 5333738689
@@ -88,7 +84,6 @@ abbrev dataJ : Data where
   crossNum := 30
   secondNum := 131
   fireNum := 100
-
 
 theorem checkJ : @Good dataJ tightJ := by unfold Good; decide +kernel
 abbrev dataK : Data where
@@ -98,7 +93,6 @@ abbrev dataK : Data where
   secondNum := 144
   fireNum := 100
 
-
 theorem checkK : @Good dataK tightK := by unfold Good; decide +kernel
 abbrev dataL : Data where
   cap := 23265933138
@@ -106,7 +100,6 @@ abbrev dataL : Data where
   crossNum := 71
   secondNum := 170
   fireNum := 100
-
 
 theorem checkL : @Good dataL tightL := by unfold Good; decide +kernel
 abbrev dataM : Data where
@@ -116,7 +109,6 @@ abbrev dataM : Data where
   secondNum := 229
   fireNum := 118
 
-
 theorem checkM : @Good dataM tightM := by unfold Good; decide +kernel
 abbrev dataN : Data where
   cap := 55336026449
@@ -125,7 +117,6 @@ abbrev dataN : Data where
   secondNum := 340
   fireNum := 194
 
-
 theorem checkN : @Good dataN tightN := by unfold Good; decide +kernel
 abbrev dataO : Data where
   cap := 71761947897
@@ -133,7 +124,6 @@ abbrev dataO : Data where
   crossNum := 890
   secondNum := 576
   fireNum := 346
-
 
 theorem checkO : @Good dataO tightO := by unfold Good; decide +kernel
 theorem allGood (r : Row) (hr : r ∈ tightTable) : ∃ t : Data, @Good t r := by
@@ -148,5 +138,4 @@ theorem allGood (r : Row) (hr : r ∈ tightTable) : ∃ t : Data, @Good t r := b
   · exact ⟨dataM,checkM⟩
   · exact ⟨dataN,checkN⟩
   · exact ⟨dataO,checkO⟩
-#print axioms allGood
 end Short2755.Second

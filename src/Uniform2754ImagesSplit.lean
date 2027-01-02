@@ -40,7 +40,5 @@ theorem reset_law : Fair (fun y : Input D × Above D => reset D y.1 y.2) := by
     (Equiv.prodComm _ _).trans (Equiv.prodAssoc _ _ _).symm
   exact (Fair.equiv swap).comp ((Fair.extend (V:=BitVec 256) (embed D)).prod
     (g:=@id Wire.Table) (fun _ => rfl))
-#print axioms reset_law
-#print axioms early_reset
 end
 end Alias29.U2754.Images

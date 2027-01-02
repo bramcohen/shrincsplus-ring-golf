@@ -37,6 +37,4 @@ theorem capped (a : ℚ) (c b u v : ℕ → ℚ)
   norm_num
   linarith
 
-#print axioms classify
-#print axioms capped
 end LocalComparison

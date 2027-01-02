@@ -90,6 +90,4 @@ theorem insert_update (v : Inventory h s c) (lo : 1 ≤ j) (hi : j < 2*h.count)
     exact start
   · rw [← slot_eq next,← slot_eq ptr,out.endEq]
 
-#print axioms Inventory.table
-#print axioms insert_update
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap

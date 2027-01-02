@@ -92,7 +92,5 @@ theorem pins_shape {v : Names n} (e : pins j k u r v) : shape j 3 k n u r :=
 theorem shape_iff_pins : shape j 3 k n u r ↔ ∃ v, pins j k u r v :=
   ⟨named, fun ⟨_,e⟩ => pins_shape e⟩
 
-#print axioms calendarJoined
-#print axioms shape_iff_pins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

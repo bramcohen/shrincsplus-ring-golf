@@ -30,5 +30,4 @@ theorem d42 : Pass (Span.scan Span.terminalLevels 7 42 (u10 2)) 8 := .add .first
 
 theorem d43 : Pass (Span.scan Span.terminalLevels 7 43 (u10 3)) 8 := .add .first (by decide +kernel)
 
-
 end Uniform2754.LateProduct.Fast.Bank.Run.Shared.N7

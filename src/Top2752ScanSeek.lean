@@ -268,13 +268,4 @@ theorem join_draw (c : CodeAt im base TopSeek.code) (pc : s.pc = loc base 6)
   rw [TopSeek.offset, TopSeek.side, BitVec.toNat_add, bit, BitVec.toNat_ofNat, a2]
   omega
 
-#print axioms field_half
-#print axioms static_of_fields
-#print axioms seek_full
-#print axioms seek_tip
-#print axioms seek_join
-#print axioms seek_root
-#print axioms join_live
-#print axioms join_draw
-
 end Alias29.U2752.Top.Mem

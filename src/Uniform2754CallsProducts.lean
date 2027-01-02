@@ -57,7 +57,6 @@ theorem reindex {X Y : Type} {a c : Fintype X} {b d : Fintype Y}
   subst c d
   exact h
 
-#print axioms attach
 end Fair
 end
 end Uniform2754.Calls

@@ -60,8 +60,5 @@ theorem allSets {P : ℚ} {K : ℕ} (hK : 0 < K) (hPK : P * (K : ℚ) ≤ 1)
     Joint (original D) f K k :=
   joint f hK (fun sk a => (rows sk a).test hPK) k
 
-#print axioms Uniform2752.Reuse.Row.test
-#print axioms Uniform2752.Reuse.together
-#print axioms Uniform2752.Reuse.allSets
 end
 end Uniform2752.Reuse

@@ -54,6 +54,5 @@ theorem rates_of_deductions (u : ℕ)
     simpa only [e.apply_symm_apply] using last (e.symm z) lo up
   simpa only [card_image_of_injective _ e.symm.injective] using bound
 
-#print axioms rates_of_deductions
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

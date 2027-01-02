@@ -41,7 +41,6 @@ variable {O Out : Type} {s : MachineState} {mark : Digest.Mark}
     {visit : Salt → BitVec 256 → Place → OracleComp HashSpec (Stage ⊕ Out)}
     {lost : OracleComp HashSpec Bool}
 
-
 def LocalInput (h : Header D i p b c) (s : MachineState)
     (S : Salt → BitVec 256 → Stages O Out) (n : ℕ) (x : RetryPrefix.Env D (2^25))
     (a : BitVec 256) (u : D → Ans) : Prop :=

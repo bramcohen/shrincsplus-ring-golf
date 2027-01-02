@@ -72,9 +72,6 @@ theorem rootCostV_chosen (k : Fin 3) (i : Fin 28) (h : Columns.chosen k i) :
     Columns.RootCostV k i :=
   rootCostV_product k i (Columns.chosen_not_aligned h)
 
-#print axioms rootCostV_product
-#print axioms rootCostV_chosen
-
 end Narrow
 end StepsR
 end
@@ -110,7 +107,6 @@ theorem security_images2752_rankStep
   security_images2752_rootCostV R
     _root_.Uniform2754.ChainDetailed.Product.StepsR.Narrow.rootCostV_chosen hM1 hH1 hkg
 
-#print axioms security_images2752_rankStep
 end
 end Narrow
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

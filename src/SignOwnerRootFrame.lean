@@ -53,6 +53,4 @@ theorem Last.frame (witness : Last h g p m r s)
     · omega
     · exact .inl (by decide)
 
-#print axioms Last.memory
-#print axioms Last.frame
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch

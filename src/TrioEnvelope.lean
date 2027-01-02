@@ -32,6 +32,5 @@ theorem applyTransfer {i : Fin 31} {a b : ℕ} (h : transfer i a b) :
   apply (targetFirst i).trans
   apply mul_le_mul_of_nonneg_left _ (mul_nonneg (Cells.nonneg _ _) (ActiveCert.positive _))
   exact (umean_mono h).trans (envelopeMean (by unfold scaledOut; positivity) (by unfold scaledOut; positivity))
-#print axioms applyTransfer
 end
 end Short2755.Primary.Trio

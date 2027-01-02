@@ -34,9 +34,5 @@ theorem within109 (h : Budget.SliceChecks false) :
     largeBill (during (scaled bothRate)) * 10^6 ≤ 109 :=
   (budgetThree h).trans (by decide +kernel)
 
-#print axioms exactFour
-#print axioms exactThree
-#print axioms within86
-#print axioms within109
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh

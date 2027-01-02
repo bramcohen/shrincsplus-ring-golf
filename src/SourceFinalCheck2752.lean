@@ -27,8 +27,6 @@ theorem finalUnion_eq (q : Nat) (ledger : List (List Nat)) (T : Tables)
     finalUnion q ledger T w s = scanUnion q ledger T w s := by
   simp only [finalUnion, scanUnion, LaneFold.combinedPrice_eq]
 
-#print axioms finalUnion_eq
-
 def finalWidths (t : Fin 28) :=
   SourceTriple2752.check (firstLimit t 0) (firstLimit t 1) (firstLimit t 2)
     (finalUnion (t.val+1) sixRows (tables (t.val+1)) (protectedWeights (threeBase t))
@@ -49,9 +47,6 @@ theorem final_eq : finalCertificate = scanCertificate := by
 theorem final_sound (h : finalCertificate = true) : DirectNumerators ∧ WalkNumerators :=
   scan_sound (final_eq.symm.trans h)
 
-#print axioms final_eq
-#print axioms final_sound
-
 open Finset Contacts Cover Batch Paths
 open PhysicalSum.ChainRim.PackedRow.MenuDP
 
@@ -59,13 +54,10 @@ theorem split_check (xs : List (Fin 28)) (n : Nat) :
     xs.all finalRow = true ↔
       (xs.take n).all finalRow = true ∧ (xs.drop n).all finalRow = true := by
   rw [← Bool.and_eq_true, ← List.all_append, List.take_append_drop]
-#print axioms split_check
 
 theorem retain_final (h : finalCertificate = true) :
     (∑ i : Fin 26, retainedAt i) ≤ 1136 + 123/1000 :=
   retain_of_numerators (final_sound h).1 (final_sound h).2
-
-#print axioms retain_final
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

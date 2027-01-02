@@ -60,6 +60,5 @@ theorem extendedBudgets (q : ℕ) (p : ℚ)
     p ≤ q * (1/2^127) := by
   have total := (extendedFirst z).trans hp
   exact allAt q p z pos hm total (wideAt z hz total out ((extendedLast z).trans late)) game zero one
-#print axioms extendedBudgets
 end
 end Short2755.Primary.RootGame.CellChoice

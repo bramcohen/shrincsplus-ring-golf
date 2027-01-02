@@ -60,6 +60,4 @@ def leaf (P : Array Nat) (den H w : Nat) :=
     let Y := exacts.toList.map fun x => ((x <<< 320)+(den-1))/den
     pack w Y + (acc <<< (16*(w+1)+9))) 0
 
-#print axioms fits
-#print axioms enclosure
 end Uniform2752LawRebuild

@@ -48,6 +48,5 @@ theorem markedLater (a : Fin n) (m : a ∈ v.R) (X : Bucket n)
   have nu := disjoint_right.mp v.disjoint m
   simp only [bill,begins,if_pos m,Population.base,datedRate,if_neg nc,if_neg nu]
   exact div_le_div_of_nonneg_right (by exact_mod_cast aux) (by norm_num)
-#print axioms markedLater
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

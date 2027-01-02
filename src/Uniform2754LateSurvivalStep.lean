@@ -228,11 +228,6 @@ theorem fold (K : ℕ → Profile → Profile → ℚ) (Kf : Profile → Profile
   le_trans (killStep k hn hKf p')
     (sum_le_sum fun p _ => mul_le_mul_of_nonneg_left (S_le_vec k hn K nn m hm hK p) (nnf p p'))
 
-#print axioms S0_eq
-#print axioms survivalStep
-#print axioms killStep
-#print axioms fold
-
 end Alive
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

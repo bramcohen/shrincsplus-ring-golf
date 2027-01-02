@@ -490,6 +490,4 @@ theorem draw_at (code : CodeAt im b TopSeek.code) (heap : Heap r s c st cur) (sh
   · refine .inr ⟨tpc, i, by omega, by omega, ?_, agreeAt_of_scan keep x20 x16 same, same, before⟩
     rw [x16, slotN (i+1) (by omega)]; ring
 end
-#print axioms agreeAt_of_scan
-#print axioms draw_at
 end Alias29.U2752.SignerLog.HT3Walk

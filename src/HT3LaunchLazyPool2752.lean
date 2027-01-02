@@ -171,13 +171,4 @@ theorem node_modulus {j : Nat} (hi : j < 412) : Fits (Frames.modulus j) ∧
   have fit := all ⟨j,hi⟩
   exact ⟨fit,trunc (by have : Frames.modulus j ≤ 2^19 := fit.2.1; omega)⟩
 end
-#print axioms base_word
-#print axioms base_mono
-#print axioms base_aligned
-#print axioms base_end
-#print axioms pool
-#print axioms separate
-#print axioms list_start
-#print axioms list_limit
-#print axioms node_modulus
 end Alias29.U2752.HT3.Launch.Group.Lazy

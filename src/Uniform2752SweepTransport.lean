@@ -259,7 +259,4 @@ theorem sweep_counts_of_encode {q : ℕ} (k : Fin 3) (a : Bucket q) (r : Ticket)
     exact hstart.symm
 
 end
-#print axioms sweepTimeline_pass
-#print axioms sweepTariff_entry_le
-#print axioms sweep_counts_of_encode
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepTransport

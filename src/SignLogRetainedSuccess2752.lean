@@ -18,7 +18,5 @@ open Stores.UpperOffer.Callback (Completed Back)
 def SelectedUpper (h : Hash) (l : Layer) (t : MachineState) : Prop :=
   ∃ v, Pair (regs v) ∧ Completed (parent l) v t (h (query (parent l) v)) ∧ Back (parent l) t 1
 
-#print axioms SelectedUpper
-
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

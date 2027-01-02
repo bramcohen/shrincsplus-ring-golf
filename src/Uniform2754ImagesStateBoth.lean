@@ -26,5 +26,4 @@ def both {xs ys : List V} {l : S → Option (V × S)} {u : T → Option (V × T)
       refine ⟨(i+1,s,y),by simp [alternate,p,d],rfl,?_,?_⟩
       · rwa [show (i+1+1)/2 = (i+1)/2 by omega]
       · rwa [show (i+1)/2 = i/2+1 by omega]
-#print axioms both
 end Uniform2754.Calls.Stream

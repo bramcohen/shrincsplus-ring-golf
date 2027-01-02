@@ -120,8 +120,4 @@ theorem tests_all (s : Setup) (hq : s.q ≤ 28) (hu : s.u = 16 ∨ s.u = 32 ∨ 
     omega
   exact test_of_mass s j hq hu hm (hcube j hj)
 
-#print axioms low_high_le
-#print axioms mass_next_all
-#print axioms mass_all
-#print axioms tests_all
 end WarmCore.Intake.Light

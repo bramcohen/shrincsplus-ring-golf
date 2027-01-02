@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 theorem tune {I X J : Type} [DecidableEq I] [Fintype I] [Fintype J]
     (S : Finset X) (P : J → X → (I → J) → Prop) :
@@ -44,7 +43,6 @@ theorem separate {I : Type} [DecidableEq I] [Fintype I] {T : Finset I}
   refine le_trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right u (Nat.cast_nonneg m)) (by positivity)) ?_
   exact le_of_eq (by ring)
-#print axioms separate
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

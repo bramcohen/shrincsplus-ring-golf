@@ -46,6 +46,5 @@ theorem intervals_matching (width : 2 ≤ u)
     ((p (order t)).pay hw o B compatible sub (obs t _ F hs) old)
     (quote_rate o B p pick base extra pos nn (order t) _ i (seen_self a D t.val i hi))
 
-#print axioms intervals_matching
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

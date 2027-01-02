@@ -43,8 +43,6 @@ theorem short_mean {K : Type} [Fintype K] (ν : Law K) (u : K → Key) :
     Sm.avg ν u (2^40+tightG.cap) ≤ 1/2/scaled :=
   scaled_avg fit ok ν u tightG (by simp [tightTable]) (by decide +kernel) (by decide +kernel)
 
-#print axioms clean
-#print axioms short_mean
 end Final2754
 end
 end Short2755.Primary.RootGame.Alias29.External

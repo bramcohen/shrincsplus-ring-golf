@@ -80,8 +80,4 @@ theorem Copied.value (a : Copied s t 204) (buf : readBuffer s 80 2752 = sig) :
   rw [a.limbs buf 51 le_rfl, val_limbsBE, Nat.mod_eq_of_lt]
   exact (high_bound sig).trans (by decide)
 
-#print axioms Copied.inputs
-#print axioms Copied.limb
-#print axioms Copied.limbs
-#print axioms Copied.value
 end Alias29.U2752.Verifier.CopyHigh

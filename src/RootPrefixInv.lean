@@ -70,6 +70,5 @@ theorem prefixBad (P : Prm G D) (b e : List D) (q : ℕ)
     intro y hy
     exact List.mem_append.mpr ((List.mem_append.mp hy).imp List.mem_of_mem_take id)
   · exact .inr (.inr d)
-#print axioms prefixBad
 end
 end Short2755.Primary.RootGame.Counter92

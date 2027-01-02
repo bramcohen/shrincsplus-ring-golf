@@ -75,7 +75,6 @@ theorem edgeMoment (base : ℚ) (hb : 0 ≤ base) :
       simpa only [mul_comm (F e _) (F f _),mul_comm (r e) (r f)] using pair e f he hf
   simp only [add_sq,umean_add,umean_const,umean_mul_left]
   linarith only [sq,mul_le_mul_of_nonneg_left tot hb]
-#print axioms edgeMoment
 end Window
 end
 end Short2755.Primary.TrioCross

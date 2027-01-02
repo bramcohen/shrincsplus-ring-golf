@@ -30,8 +30,6 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
-
 namespace Quote64
 set_option maxHeartbeats 150000000
 set_option maxRecDepth 55000
@@ -55,7 +53,6 @@ theorem priced : DailyProof 2 fees := by
   · exact day5
   · exact day6
   · exact day7
-#print axioms priced
 end Quote64
 end Later
 end Reuse

@@ -66,5 +66,4 @@ theorem CacheOK.opening (ok : CacheOK q entry t) (v : Signer.Scan.Stores.Cached.
     let j : Fin 2 := ⟨if Row.quarter.side t then 1 else 0,by split <;> decide⟩
     exact ok.nonceBound (o := o) (i := i) (j := j) (n := ⟨_,(links.2 j).1⟩) act (links.2 j).2
 
-#print axioms CacheOK.opening
 end Alias29.U2752.LogHeads.Bucket.Site.ChildInsert

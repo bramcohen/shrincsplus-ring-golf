@@ -108,7 +108,4 @@ theorem run (hc : CodeAt im s.pc combine) (hw : Width (width s)) (out : Space (s
     rw [outside space _ _ hp, MachineState.getMem, a.mem]
     rfl
 
-#print axioms cost_eq
-#print axioms Done.words
-#print axioms run
 end Alias29.U2752.Verifier.Combine

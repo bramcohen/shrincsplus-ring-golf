@@ -112,6 +112,5 @@ theorem gaveUp_iff (h : Hash) :
       rw [e]
       simp [loop, hlt, exhausted]
 
-#print axioms gaveUp_iff
 end
 end Uniform2752.Loop

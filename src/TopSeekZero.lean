@@ -75,5 +75,4 @@ theorem Shared.zero_draw (c : Shared im b) (pc : u.pc = loc b 18)
   · intro q ne
     exact (store.keep q (by rw [stateAddr,py]; exact ne)).trans (congrFun kept.mem q)
 
-#print axioms Shared.zero_draw
 end Alias29.U2752.TopSeek

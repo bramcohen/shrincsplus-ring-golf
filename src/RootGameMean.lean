@@ -86,6 +86,5 @@ theorem meanBound (t : Tape I) (r : Raw) (x y : I → ℚ) (h : Moments t r x y)
   unfold extras at b
   field_simp
   linarith only [b]
-#print axioms meanBound
 end
 end Short2755.Primary.RootGame

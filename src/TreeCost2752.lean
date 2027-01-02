@@ -216,18 +216,4 @@ theorem total {t : ℕ} (ht : t ≤ (JoinTails.widths 1).get 0) (x : Tape ht1) :
 
 end HT1
 
-#print axioms calls_zero
-#print axioms used_one
-#print axioms calls_le
-#print axioms calls_eq
-#print axioms within
-#print axioms split
-#print axioms HT1.mixed
-#print axioms HT1.positions
-#print axioms HT1.demands
-#print axioms HT1.short_exact
-#print axioms HT1.short_parent
-#print axioms HT1.limits
-#print axioms HT1.root_limit
-#print axioms HT1.total
 end Uniform2752.TreeCost

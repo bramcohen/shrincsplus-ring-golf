@@ -18,7 +18,6 @@ variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
 open Reentry.Partial Reentry.Paired
 variable {p : Fin 44} {d : ℕ} {S : Finset Ticket}
 
-
 namespace Fourth
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open Reentry.Uniform2754.HighSource.Return.OrbitBill
@@ -96,7 +95,6 @@ theorem reindex (v : Population k n p.val x) (ord : ordered p m) (lo : 36≤p.va
     exact (batchInner v hL lo short).le
   rintro a c y ⟨u,_,z⟩ ⟨w,_,q⟩
   exact uniqueMarks (u.trans w.symm) (z.symm.trans q)
-#print axioms reindex
 
 def basket40 (p : Fin 44) (m : Fin 9) (B : Multiset Rates) :=
   ∑ g ∈ templates (span p.val) (m.val+3),
@@ -143,7 +141,6 @@ theorem direct40 (k : Fin 3) (i : Fin 28) (lo : 36≤p.val) (hi : p.val<40) :
     rw [←folded]
     exact mul_le_mul_of_nonneg_left (reindex _ ord lo hi (innerNN _ _)) (probNN _)
   exact le_rfl
-#print axioms direct40
 end Fourth
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 variable {A : Finset (Fin n)} {r : Fin n → Run} {i : Fin n}
     {Y : Wide.Repair.Offer (Fin n)} {t : Wide.Ticket}
@@ -47,8 +46,6 @@ theorem traced (m : r∈traces A) : (r i).valid ∧ (r i≠.dark ↔ i∈A) := b
 
 theorem firstTrue : i∈first r ↔ ((r i).atSlot 0).central=true := by simp [first]
 theorem finalTrue : i∈final r ↔ ((r i).atSlot 3).live=true := by simp [final]
-#print axioms traced
-#print axioms bookedNone
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

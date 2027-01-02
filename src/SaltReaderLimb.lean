@@ -96,5 +96,4 @@ theorem size_split (p n q m : Nat) : (collect p n q m).length ≤ 21 := by
   simp only [List.length_append, List.length_cons, List.length_nil]
   omega
 
-#print axioms collect_run
 end Alias29.U2752.SaltReader

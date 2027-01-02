@@ -296,4 +296,3 @@ theorem twinUpperWide (i : Fin 31) (hi : layer i=0) (small : load i ≤ 22) :
   exact paysWide i p _ _ hi small (pulseReady _ _ _ t) t
 end
 end Short2755.Primary.Trio.Track.Sibling
-#print axioms Short2755.Primary.Trio.Track.Sibling.twinUpperWide

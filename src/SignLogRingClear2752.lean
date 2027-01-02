@@ -17,7 +17,6 @@ set_option maxHeartbeats 2000000
 
 variable {s t : MachineState} {d : Nat}
 
-
 private theorem cap_byte (old : Word) (c z : BitVec 8) :
     extractByte (replaceByte (replaceByte old 5 c) 6 z) 5 = c := by
   apply BitVec.eq_of_getLsbD_eq
@@ -40,8 +39,6 @@ private theorem caps (r : Ordinary s t) (h : Caps s) (j : Nat) (hj : j ≤ 45) :
 theorem degreeTwo (r : Ordinary s t) (h : Caps s) : degree t 2 < 64 := by
   rw [caps r h 2 (by decide)]
   decide
-
-#print axioms degreeTwo
 
 theorem blocks_price (r : Ordinary s t) (h : Caps s) (k : Nat) (hk : k ≤ 44) :
     blocks t d k = price d k := by
@@ -73,7 +70,6 @@ private theorem copy_storage (out : Row2.Output s t d) (hi : d ≤ 6)
   have := w.bounds cap
   unfold InputStorage PathStorage Storage at ha
   omega
-
 
 theorem price_bound (lo : 4 ≤ d) (hi : d ≤ 6) : price d 44 ≤ 807293 := by
   obtain ⟨a,b,c⟩ := prices
@@ -142,21 +138,10 @@ theorem to_clear (h : Hash) (pc : s.pc = 0x69cc) (state : s.getReg .x2 = 0x18d0)
   obtain ⟨t,run,clear,_⟩ := after_rows h lo hi pre rows here out frame
   exact ⟨t,run,clear⟩
 
-
 theorem ring_segment (h : Hash) (pc : s.pc = 0x69cc) (state : s.getReg .x2 = 0x18d0)
     (ht : (s.getMem 4376).toNat = d) (lo : 4 ≤ d) (hi : d ≤ 6) (data : Caps s) :
     FixedSegment SignerLog.image h (AtClear d s) s 807293 45051910 := by
   obtain ⟨t,path,ok⟩ := to_clear h pc state ht lo hi data
   exact (path.segment (AtClear d s) ok).weaken (price_bound lo hi) (by decide)
 
-#print axioms cap_byte
-#print axioms caps
-#print axioms blocks_price
-#print axioms initial
-#print axioms safe_retry
-#print axioms copy_storage
-#print axioms price_bound
-#print axioms after_rows
-#print axioms to_clear
-#print axioms ring_segment
 end Alias29.U2752.Signer.Scan.RingRows.LogCharge

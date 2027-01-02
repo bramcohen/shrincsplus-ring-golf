@@ -57,8 +57,5 @@ theorem column_eq (p : Bucket) (short : Bool) (q l t j : ℕ) :
   next h => exact slim_eq p short h.2.2.2 q j (q-l-t) l t h.1 (by omega) h.2.2.1
   next => rfl
 
-#print axioms read_sum
-#print axioms slim_eq
-#print axioms column_eq
 end Bucket
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim

@@ -43,8 +43,6 @@ theorem quickFront_eq (P : Shelf) (u : ℕ) (xs : Batch Marked) (F : FourCounts 
     value F (quickFront q m P u xs) = value F (fronts P u m (columns q xs)) := by
   rw [quickFront, fronts, adaptive_eq, radix_eq, expand_eq, expand_eq, fastColumns_eq]
 
-#print axioms quickCost_eq
-#print axioms quickFront_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752
@@ -108,11 +106,6 @@ theorem quick_eq : quickCertificate = adaptiveCertificate := by
 
 theorem quick_sound (h : quickCertificate = true) : DirectNumerators ∧ WalkNumerators :=
   adaptive_sound (quick_eq.symm.trans h)
-
-#print axioms quickEnd_eq
-#print axioms quickNat_eq
-#print axioms quick_eq
-#print axioms quick_sound
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

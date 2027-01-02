@@ -137,5 +137,4 @@ theorem leafTrace (entry : LeafAll.Entry .sign s g j) (hj : j < LeafMark.size g)
   exact ⟨t,built,trace⟩
 end
 
-#print axioms leafTrace
 end Alias29.U2752.Signer.HT3Marks.Ordered

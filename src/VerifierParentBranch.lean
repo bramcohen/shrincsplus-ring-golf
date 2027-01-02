@@ -75,8 +75,4 @@ theorem Done.bound (d : Done s v a) : Sibling.current v < 131 * 2^120 := by
   have := (a.extractLsb' 0 120).isLt
   omega
 
-#print axioms Site.finishAt
-#print axioms resume
-#print axioms Done.current
-#print axioms Done.bound
 end Alias29.U2752.Verifier.Parent

@@ -61,8 +61,5 @@ theorem miss (F : Frozen) (s : Offer.State) (d : Digest) :
   by_cases h : ∃ a, Scan.gate (fun l => F.carry (Offer.position l).lf3) a = d
   · right; rw [dif_pos h]
   · left; rw [dif_neg h,dif_neg h,dif_neg h]; exact ⟨rfl,rfl,rfl⟩
-#print axioms miss
-#print axioms hitMass
-#print axioms advance
 end
 end Short2755.Primary.RootGame.RetryBudget

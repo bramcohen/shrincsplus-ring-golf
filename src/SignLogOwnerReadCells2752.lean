@@ -68,9 +68,4 @@ theorem fixed_triples
   rw [show addr i + 0 = addr i from BitVec.add_zero _] at low
   rw [triple,triple,limb 16 (by decide),limb 8 (by decide),low]
 
-#print axioms ReadCells.side
-#print axioms ReadCells.selected
-#print axioms ReadCells.menu
-#print axioms ReadCells.opening
-#print axioms fixed_triples
 end Alias29.U2752.Signer.Scan.OwnerFinish

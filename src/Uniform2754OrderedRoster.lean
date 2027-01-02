@@ -23,6 +23,5 @@ def priced8 (q z : ℕ) (b : H → Run) (x : Row H 8) (rule : Rules) (n : ℕ) :
       mergeMenus (firstPriced q z b x d e (blockLimit prior) (blockLimit_ok prior) rule n)
         (retain8 q z b x rule n ([0,1,2,3].erase d))
 
-#print axioms priced8
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Draws

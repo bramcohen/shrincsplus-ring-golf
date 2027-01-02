@@ -62,7 +62,5 @@ theorem terminal_lower (k : Fin 3) (z : Site) :
   change _ ≤ (↑(univ.filter fun x => f x = z).card : ℚ)
   exact le_of_add_le_add_right ((add_le_add_right other _).trans (gap.trans_eq sum.symm))
 
-#print axioms terminal_upper
-#print axioms terminal_lower
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Returns

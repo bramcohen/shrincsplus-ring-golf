@@ -48,6 +48,5 @@ theorem groupedBlocks :
   simp_rw [←ranksWeighted,blockLaw]
   exact sum_congr rfl fun m _ => sum_comm
 
-#print axioms groupedBlocks
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

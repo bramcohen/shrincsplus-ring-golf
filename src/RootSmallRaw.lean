@@ -44,6 +44,5 @@ theorem shortRaw [Fintype Msg] (h : q ≤ 380688) :
   refine (add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_left
     (densityMean F o oth adv q q 8) (by norm_num))) (leavePay F o oth adv q h)).trans_eq ?_
   ring
-#print axioms shortRaw
 end
 end Short2755.Primary.RootGame.Counter92

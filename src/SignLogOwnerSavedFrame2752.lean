@@ -59,6 +59,4 @@ theorem committed_update (b : Bounds d s j n) (hi : j < 128)
   · rw [BitVec.truncate_eq_setWidth,BitVec.toNat_setWidth,BitVec.toNat_add_of_lt (by omega),
       addr,off,Nat.mod_eq_of_lt (by omega)]
 
-#print axioms write_end
-#print axioms committed_update
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

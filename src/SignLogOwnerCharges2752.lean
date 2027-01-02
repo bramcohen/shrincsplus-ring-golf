@@ -85,8 +85,4 @@ theorem opening_steps (shared : Layout im) (run : Steps Signer.image s n c t)
     · exact pack_steps shared.pack (.step op step tail) h (Or.inl safe) done
     · exact absurd reject (not_reject (.step op step tail) done h)
 
-#print axioms dispatch_steps
-#print axioms selected_cost
-#print axioms pack_steps
-#print axioms opening_steps
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

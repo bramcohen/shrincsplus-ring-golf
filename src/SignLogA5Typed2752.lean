@@ -118,5 +118,4 @@ theorem Front.typed {x : Paid} {d w u s a b l r t v : MachineState} {y : ℕ}
       second.small (f.modelFields ring right) (second.bounds.opening model) second.done second.hit⟩
 end
 
-#print axioms Front.typed
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

@@ -58,7 +58,4 @@ theorem compact_lanes (mask : I → ℕ) (l : List I) (hl : l.Nodup) :
     obtain ⟨u,rfl⟩ := List.mem_iff_get.mp mem
     exact off ⟨⟨u.val,by simp⟩,rfl⟩
 
-#print axioms compact_lanes
-#print axioms sort_lanes
-#print axioms partition_lanes
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

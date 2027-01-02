@@ -405,9 +405,6 @@ def pairOf (g : ℕ) (hg : 1 ≤ g) (L R0 : Trie) (hL : (spec g (g-1)).Good L)
     (hR : (spec g g).Good R0) : SidePair g :=
   ⟨tiles, tiles, (spec g (g-1)).A L, (spec g g).A R0, leftForward g hg L hL, rightForward g R0 hR⟩
 
-#print axioms leftForward
-#print axioms rightForward
-
 end Sides
 end SheetMass
 end

@@ -43,8 +43,5 @@ theorem plainBill {n t l : ℕ} (ne : l ≠ 1)
   simp only [grid,spikeH,decide_eq_false ne,plain d]
   exact ok
 
-#print axioms hotBill
-#print axioms warmBill
-#print axioms plainBill
 end
 end Uniform2754.ChainActive

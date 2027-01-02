@@ -102,5 +102,4 @@ theorem numerator_center (c : ℕ) :
   center_block [9,8,7,6] rfl 179 later (centerStep centerGuard)
     (center_block [5,4,3,2] rfl 56 guards centerGuard guards_center) (0,0) c
 
-#print axioms numerator_center
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

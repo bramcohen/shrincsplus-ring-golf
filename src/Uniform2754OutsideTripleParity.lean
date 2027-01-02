@@ -65,7 +65,5 @@ theorem role {H : Type} {p : Tapes H} {w : Path} {t : ℕ} {h : H}
   rw [v,s,e]
   cases w.dir t <;> cases w.dir (t+1) <;> simp
 
-#print axioms cover
-#print axioms role
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Parity

@@ -36,6 +36,5 @@ theorem fresh (xs : List Answer) :
 
 def cost := q * (Alt131.c + _root_.Uniform2754.Calls.DigestP.acceptance P * mean a (2^40+w.cap)) +
   earlyCharge a q w
-#print axioms fresh
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P

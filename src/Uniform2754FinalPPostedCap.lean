@@ -62,6 +62,5 @@ theorem postedShortGame [Fintype Msg] (h : q ≤ 380688) :
       ENNReal.ofReal ((q * Alt131.c + (d+16) * average u.key (q+8)+1/2^344 : ℚ):ℝ) := by
   exact (Stopped.posted_le q q w u.game adv (.inr ⟨rfl, by omega⟩)).trans
     (ENNReal.ofReal_le_ofReal ((Rat.cast_le (K:=ℝ)).mpr (postedShortRaw P F u adv q h)))
-#print axioms postedShortGame
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

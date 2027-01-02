@@ -28,6 +28,5 @@ theorem adjusted_eq (k : Fin 3) (a : Bucket q) (r : Ticket) (b : Fin 9) :
       (if k.val = 0 ∧ b.val = 0 then 2 else 0) := by
   rw [adjusted,exit_balance,Nat.add_sub_cancel_left]
 
-#print axioms adjusted_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

@@ -82,8 +82,4 @@ theorem paidExhausted_range (pc : s.pc = loc l.seek 39)
   rw [both.step] at inc
   exact ⟨t, Steps.trans run (Steps.trans test step), destPC, stored, inc⟩
 
-
-#print axioms paidSkip
-#print axioms paidFound
-#print axioms paidExhausted_range
 end Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair

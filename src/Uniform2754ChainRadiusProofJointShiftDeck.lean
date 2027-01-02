@@ -15,11 +15,7 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open Paired.Duty.Numeric
 def continuationFee (R : ℕ) (i : Fin 3) (n : ℕ) (d : Fin 4) : Paired.Duty.Numeric.Kernel :=
@@ -56,7 +52,6 @@ theorem naturalRetain {unit : ℕ} (hu : 0 < unit) :
     (∑ i : Fin 26, retainedAt i) ≤ directPrice unit (fun _ q d => directWord q d)
       + dutyPrice (naturalDeck gridUnit) + 123/1000 :=
   exactPrice hu (naturalChecked (by decide))
-#print axioms naturalRetain
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 

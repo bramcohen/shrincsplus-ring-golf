@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ}
 
@@ -66,7 +65,6 @@ theorem legal_advance (z : Core k x y tr t s μ p) (h : Legal k x y tr)
       (p * multiplier rankPrice r t S m v) :=
   z.advance h hj le rest ids _ (accurate_move h t)
 
-#print axioms legal_advance
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

@@ -41,7 +41,4 @@ theorem fallbackRadius {H : Type} [Fintype H] [DecidableEq H] {u b : ℕ} (hu : 
   radius_proof (allIssued _ hn cap) hu cap
     (templates low (fun j hj k m hk i hi => (low_exact j hj k m hk i hi).le) _ _) hb s hs
 
-#print axioms low_exact
-#print axioms fallback
-#print axioms fallbackRadius
 end Uniform2754.Small.Packed.Series

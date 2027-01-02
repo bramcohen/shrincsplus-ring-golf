@@ -10,15 +10,12 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
 variable {Y : Pay} {V : (Fin n → Status) → ℚ}
-
 
 open Matrix
 
@@ -39,7 +36,6 @@ def canonical (n : ℕ) (Y : Pay) : Expansion n Y :=
         rw [vecMul_vecMul,nonsing_inv_mul A hA,vecMul_one]
       exact (congrFun hv (⟨s,by omega⟩ : Fin (n+1))).symm }
 
-#print axioms canonical
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

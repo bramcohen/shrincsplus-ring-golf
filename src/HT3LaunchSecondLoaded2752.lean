@@ -41,7 +41,4 @@ theorem signer_second_insert (sk : SecretKey) (msg : Message) (h : Hash) :
   exact ⟨t,v,w,u,_,_,k,LeafAll.join front path,by omega,by omega,r,a,b,
     marks.trans (Retained.skip ⟨_,2,path⟩ marks.bound b.marks)⟩
 
-#print axioms Loaded.second_insert
-#print axioms keygen_second_insert
-#print axioms signer_second_insert
 end Alias29.U2752.HT3.Launch

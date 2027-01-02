@@ -74,7 +74,6 @@ theorem fundedReviewed21 {D : Finset Query} (lower : K → ProbComp (Seed D)) (g
   · decide +kernel
   · decide +kernel
   · decide +kernel
-#print axioms fundedReviewed21
 end JointServices
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

@@ -96,14 +96,4 @@ theorem useB_new (h : F.findIdx? (fun e => e.li == p.1 && e.ri == p.2) = none) :
 
 theorem useB_nil : useB j le re F [] es out = pure (es, out) := rfl
 
-#print axioms pairs_start
-#print axioms pairs_hit
-#print axioms pairs_miss
-#print axioms pairs_row
-#print axioms pairs_last
-#print axioms findIdx_some
-#print axioms findIdx_none
-#print axioms useB_reuse
-#print axioms useB_new
-
 end Alias29.U2752.Top.Mem

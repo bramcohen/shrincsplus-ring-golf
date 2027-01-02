@@ -83,10 +83,4 @@ theorem row_position (l : Layer) (d j : ℕ) (hd : d < height l)
   rw [origin,level,spread l _ hb _ (first_position l d hd) j lo hi]
   exact ⟨rfl,rfl⟩
 
-#print axioms height_bounds
-#print axioms doubled
-#print axioms spread
-#print axioms next_level
-#print axioms first_position
-#print axioms row_position
 end Alias29.U2752.LogHeap.Logical.Upper

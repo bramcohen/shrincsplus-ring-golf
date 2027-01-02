@@ -20,7 +20,6 @@ theorem nonneg (c i : ℕ) : 0 ≤ price c i := by
 section
 variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 
-
 variable {D E F A W : Type} [Fintype D] [Fintype E] [Fintype F] [Fintype A] [Fintype W]
   [DecidableEq D] [DecidableEq E] [DecidableEq F] [DecidableEq A] [DecidableEq W]
   [Fintype N] [DecidableEq N]
@@ -151,6 +150,5 @@ theorem terminalBest (size : Fintype.card H ≤ 28)
   simp only [Fintype.card_coe] at t
   exact t
 
-#print axioms terminalBest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

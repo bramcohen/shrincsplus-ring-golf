@@ -653,6 +653,4 @@ theorem scanFull_blocks (sk : SecretKey) :
   unfold Top.scanBlocks
   exact (fullPass_blocks h _).trans (by omega)
 
-#print axioms fullPass_blocks
-#print axioms scanFull_blocks
 end Alias29.U2752.Top

@@ -27,5 +27,4 @@ theorem finalRow_loads_20_27 :
   · exact finalRow_t26
   · exact finalRow_t27
 
-#print axioms finalRow_loads_20_27
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

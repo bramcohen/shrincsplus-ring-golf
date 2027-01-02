@@ -68,7 +68,5 @@ theorem Sample.lift (r : Sample p) (f : A → ℚ) (hf : ∀ x, 0 ≤ f x) :
   intro i _
   rw [Rat.cast_mul,ENNReal.ofReal_mul (Rat.cast_nonneg.mpr (r.law.pos _))]
 
-#print axioms represented
-#print axioms Sample.lift
 end
 end Short2755.Primary.RootGame.Counter92

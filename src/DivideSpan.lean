@@ -60,8 +60,4 @@ theorem valB_span (B : Nat) (s : MachineState) (base k : Nat) :
     rw [memLimbs_succ, valB, h0]
     simpa using h1
 
-#print axioms zeroAbove_runDiv
-#print axioms zeroAbove_trim
-#print axioms top_toNat
-#print axioms valB_span
 end Alias29.U2752.DivideMem

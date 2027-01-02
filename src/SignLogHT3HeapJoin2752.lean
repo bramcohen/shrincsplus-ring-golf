@@ -174,7 +174,4 @@ theorem State.down (code : HT3.Matched.Blocks im b) (n : Nat) (hi : n ≤ 822)
     rintro _ _ _ ⟨_,_,_,_,_,_,done,_,_⟩ _
     exact done
 end
-#print axioms State.pre
-#print axioms State.join
-#print axioms State.down
 end Alias29.U2752.Top.Mem.SignerHeap

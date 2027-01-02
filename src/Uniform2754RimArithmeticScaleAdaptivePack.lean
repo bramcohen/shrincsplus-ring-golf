@@ -117,5 +117,4 @@ theorem product_sound (n : ℕ) (a b z : Seq) (B A D Z : ℤ)
   · have d := dvd_sub (Int.dvd_of_emod_eq_zero hc) (code_mul B a b n)
     simpa only [sub_sub_sub_cancel_left] using d
 
-#print axioms product_sound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive

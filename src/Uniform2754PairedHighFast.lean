@@ -40,5 +40,4 @@ theorem fastBroadEq (u b q : ℕ) (B : Rates) :
     fastBroad u b q B = broad registered u b q B := by
   funext f k
   simp only [fastBroad,broad,fastEq]
-#print axioms fastBroadEq
 end Alias29.PairLite.Tape.P2

@@ -13,12 +13,10 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
-
 
 variable (f : FrameOf) (t : ℕ) (g : ℤ) (H : Family n) (S : Finset Spot)
 def anyHit (k : Fin 3) (y : Ticket) := ∃ z ∈ S, matched f k t g z y
@@ -65,7 +63,6 @@ theorem freshPositions (U F : Finset (Fin n)) (V : Finset Spot) (dis : Disjoint 
   intro z hz
   obtain ⟨u,rfl,rfl⟩ := (scheduleIff a i z).mp hz
   exact (m u).2
-#print axioms freshPositions
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

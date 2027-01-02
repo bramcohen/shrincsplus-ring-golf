@@ -160,10 +160,6 @@ def CellTableCV2.toV (T : CellTableCV2 k i)
   rootCostV := rootCostV
   scalarLane := T.scalarLane
 
-#print axioms CellDataV.lane
-#print axioms CellDataV.bounds
-#print axioms CellDataC.toV
-#print axioms CellTableCV2.toV
 end
 end Short2755.Primary.RootGame.Alias29.Reentry
 
@@ -217,7 +213,5 @@ theorem quotes_empty (D : ∀ k i, (k,i) ∉ (∅ : Set (Fin 3 × Fin 28)) → C
   rw [dif_neg h, dif_neg h, dif_neg h]
   exact ⟨rfl, rfl, rfl⟩
 
-#print axioms quotes_empty
-#print axioms tables_of_receipts_storeV
 end
 end Uniform2754.ChainDetailed

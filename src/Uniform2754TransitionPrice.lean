@@ -76,7 +76,5 @@ theorem cutSuffix (X : Mask) :
   · have b := card_le_card (oldMono r le)
     exact z (Or.inr (by omega))
 
-#print axioms telescope
-#print axioms cutSuffix
 end
 end Uniform2754.Transition

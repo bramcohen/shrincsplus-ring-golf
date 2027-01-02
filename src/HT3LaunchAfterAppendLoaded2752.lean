@@ -50,7 +50,4 @@ theorem signer_after_append64 (kg vf : Image) (sk : SecretKey) (msg : Message) (
   exact ⟨t,x,z,y,w,_,_,i,j,LeafAll.join prior out.run,by omega,by omega,by omega,by omega,r,prior,out,
     saved.trans (Retained.skip ⟨_,2,out.run⟩ saved.bound out.marks)⟩
 
-#print axioms Loaded.after_append64
-#print axioms keygen_after_append64
-#print axioms signer_after_append64
 end Alias29.U2752.HT3.Launch

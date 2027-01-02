@@ -47,6 +47,5 @@ theorem paySiblings {A B C : Type} [Fintype A] [Fintype B] [Fintype C]
   rw [splitInteractions,splitInteractions,splitInteractions,
       ←exactAmount,←exactAmount,←exactAmount]
   linarith only [h]
-#print axioms paySiblings
 end
 end Short2755.Primary.FullGuard

@@ -61,7 +61,6 @@ theorem hotRankUpper (s p y : ℕ) (m : Fin 16) (hy : y ≤ p) (hsp : s+p ≤ 28
     (Nat.le_of_lt_succ (mem_range.mp hu)) m
   exact h
 
-
 theorem hotRowPoly {n b s p D A t k : ℕ} (hs : s+b ≤ n) (ht : t ≤ p) (hk : k ≤ D)
     (hhot : t+k ≤ A) (hcold : A+(p-t)+(D-k) ≤ b)
     (d : Fin 4) (l v : Mask) (unit y : ℕ) :
@@ -102,7 +101,6 @@ theorem hotTable {n b s p D A t k : ℕ} (hs : s+b ≤ n) (ht : t ≤ p) (hk : k
       limb B (hotPacked n b s p D A t k (if bit then t else t-1) d l m B) (n-(s+p)) := by
   rw [hotCollapse hs ht hk hhot hcold (by omega),←Equiv.sum_comp slotEquiv]
   exact sum_le_sum fun m _ => hotUpper hs ht hk hhot hcold hn (by split <;> omega) d l m B (fit m)
-#print axioms hotTable
 end Joint
 end LatePair
 end Duty

@@ -31,7 +31,6 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
 
 open WideFinal
@@ -93,7 +92,6 @@ theorem stage (ok : TaggedOK q i W P) (d : Fin 4) (b : Fin 11) (hb : b.val ≤ 7
   exact sum_le_sum fun y hy => sum_le_sum fun n _ =>
     lineCostLe _ _ _ _ _ _ _ _ _ hb ok.high (incomingSmall _ _ _ _ _ (le_trans ok.high (by decide)) hy)
 
-
 theorem ticketLe (ok : TaggedOK q i W P) (p : ℕ) :
     (∑ d,finalTicket grid gridUnit i q 1 1 d p) ≤ SmallOK.price q i W P p := by
   have h : Billed (actualCharge q) q := fun _ _ _ _ _ => le_rfl
@@ -112,7 +110,6 @@ theorem ticketLe (ok : TaggedOK q i W P) (p : ℕ) :
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (ok.stage 0 _ (by dsimp;omega) _))
     (Nat.cast_nonneg _)
 
-#print axioms ticketLe
 theorem collectMerged {q : ℕ} {X Y : MenuRate} (ok : SmallMenus q X Y)
     (i : Fin 3) (d : Fin 4) (h j : Bool) (w : Window) (x : ℕ) :
     rowWeight q (Event.width i) w x * (∑ t,contracted 5 gridUnit i q t h j w (x%(q+1)) (x/(q+1)))
@@ -153,8 +150,6 @@ theorem readyInvoice {q : ℕ} {X Y : MenuRate} {V : CountFee} (ok : SmallMenus 
   simp [tagged,valid,Paired.Duty.start,Sound,Counts.size] at a ⊢
   omega
 
-#print axioms readyInvoice
-
 structure WidthBound (t : Fin 28) (i : Fin 3) (W : Counter) (P : Marked → ℕ)
     (v : Fin 8 → ℕ) : Prop where
   valid : TaggedOK (t.val+1) i W P
@@ -183,11 +178,9 @@ theorem bill (t : Fin 28) (H : Thresholds) (eq : ∀ i, H i t = (1,1))
   unfold SmallOK.scaled at bv
   linarith only [bv]
 
-#print axioms bill
 end TaggedOK
 end Later
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
-
 

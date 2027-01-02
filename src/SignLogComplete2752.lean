@@ -50,7 +50,6 @@ theorem path_of_tie_log (T : Tie sk)
   simp only [ExecCost.add]
   exact ⟨by omega, by omega, tm, sv⟩
 
-#print axioms path_of_tie_log
 end Alias29.U2752.KeygenTie
 
 namespace Alias29.U2752
@@ -79,10 +78,6 @@ theorem issued_verify_sound (h : Hash) (m : Message) (pk : PublicKey) :
     Issued.Verify images2752 issued_wire_and_accepts.1 h m pk
       (issued_wire_and_accepts.2.1 m) (issued_wire_and_accepts.2.2 h m pk) :=
   Signer.IssueWire.verify h m pk
-
-#print axioms issued_wire_and_accepts
-#print axioms issued_signing_sound
-#print axioms issued_verify_sound
 
 /-- `images2752.Completeness` on the direct route: key event `KeygenTie.plan.lost` at
 `2047/2^139`, tail `1/2^395`, `frames_only_budget`. -/
@@ -139,6 +134,4 @@ theorem images2752_complete_tie {Salt Body : Type} {b : Keygen.Budget}
     (fun sk => hb sk ▸ KeygenTie.path_of_tie_log (T sk) (hm sk))
     wire query accepts issue verify D covers x onMiss tail
 
-#print axioms images2752_complete_log
-#print axioms images2752_complete_tie
 end Alias29.U2752

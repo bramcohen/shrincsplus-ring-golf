@@ -79,6 +79,5 @@ theorem groupedHist (u b : ℕ) (s : H → Kind) (R : ℚ) :
   simp only [a,marking,Nat.cast_mul,Nat.cast_sum]
   ring
 
-#print axioms groupedHist
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

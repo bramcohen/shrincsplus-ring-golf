@@ -32,13 +32,11 @@ theorem edgeCap (a b : Gaps → ℕ) (inj : ∀ x y : Valid, a x.val=0 ∧ b x.v
   rw [card_univ,Fintype.card_fin] at L
   exact_mod_cast L
 
-#print axioms edgeCap
 theorem edgeAB : (∑ g : Valid, edgeFee g.val.2.1.val g.val.2.2.val) ≤ 15 := by
   apply edgeCap (fun g => g.2.1.val) (fun g => g.2.2.val)
   intro x y a b e
   exact Subtype.ext (Prod.ext e (Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega))))
 
-#print axioms edgeAB
 theorem edgeBC : (∑ g : Valid, edgeFee g.val.2.2.val (slack g.val)) ≤ 15 := by
   apply edgeCap (fun g => g.2.2.val) slack
   intro x y a b e
@@ -49,7 +47,6 @@ theorem edgeBC : (∑ g : Valid, edgeFee g.val.2.2.val (slack g.val)) ≤ 15 := 
   unfold latePoint midPoint checkpoints at a b u v
   exact Subtype.ext (Prod.ext e (Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega))))
 
-#print axioms edgeBC
 theorem edgeAC : (∑ g : Valid, edgeFee g.val.2.1.val (slack g.val)) ≤ 15 := by
   apply edgeCap (fun g => g.2.1.val) slack
   intro x y a b e
@@ -60,7 +57,6 @@ theorem edgeAC : (∑ g : Valid, edgeFee g.val.2.1.val (slack g.val)) ≤ 15 := 
   unfold latePoint midPoint checkpoints at a b u v
   exact Subtype.ext (Prod.ext e (Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega))))
 
-#print axioms edgeAC
 theorem vertex : (∑ g : Valid, corner g.val.2.1.val g.val.2.2.val (slack g.val)) ≤ 1 := by
   simp only [corner,sum_boole]
   have L : (univ.filter (fun g : Valid => g.val.2.1.val=0 ∧ g.val.2.2.val=0 ∧ slack g.val=0)).card ≤ 1 := by
@@ -76,7 +72,6 @@ theorem vertex : (∑ g : Valid, corner g.val.2.1.val g.val.2.2.val (slack g.val
     exact Subtype.ext (Prod.ext (Fin.ext (by omega)) (Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega))))
   exact_mod_cast L
 
-#print axioms vertex
 theorem exactTotal : (∑ g : Valid, exactFace g.val) ≤ 251196/512 := by
   simp only [exactFace,←sum_div,sum_add_distrib,←mul_sum,sum_const,card_univ,nsmul_eq_mul]
   have c : (Fintype.card Valid:ℚ)≤680 := by exact_mod_cast countGaps
@@ -90,7 +85,6 @@ theorem singleFace (g : Gaps) :
   have s (n : ℕ) : min n 1 = if n=0 then 0 else 1 := by split <;> omega
   simp only [s,face,size,edgeFee,corner]
   by_cases ha : a=0 <;> by_cases hb : b=0 <;> by_cases hc : c=0 <;> norm_num [ha,hb,hc]
-#print axioms singleFace
 variable {q : ℕ} (D : Finset (Fin q))
 theorem gapFace (hD : D.card=4) (g : Valid) :
     umean (Fin q → Path) (fun B => if gapEvent D g B then 1 else 0) ≤ exactFace g.val*(2049^3/2048^12) := by
@@ -111,7 +105,6 @@ theorem gapFace (hD : D.card=4) (g : Valid) :
   field_simp
   linarith only [p]
 
-#print axioms gapFace
 theorem faceRate (hD : D.card=4) :
     umean (Fin q → Path) (fun B => if marked D B then 1 else 0) ≤ (251196/512)*2049^3/2048^12 := by
   let f (g : Valid) (B : Fin q → Path) : ℚ := if gapEvent D g B then 1 else 0
@@ -144,7 +137,6 @@ theorem localizedFace (hD : D.card=4) (f : (Fin q → Path) → ℚ)
   · simpa only [mixed,h,if_true,one_mul] using hf B h
   simp only [mixed,h,if_false,umean_const,zero_mul,le_refl]
 
-#print axioms localizedFace
 variable (i : Fin 31)
 theorem estimateFreshFace (h : freshGoalWide i) : momentGoalFace i := by
   let T : Finset (Finset (Fin (load i))) := univ.powersetCard 4
@@ -178,7 +170,6 @@ theorem estimateFreshFace (h : freshGoalWide i) : momentGoalFace i := by
     (h D (mem_powersetCard.mp hD).2)).trans
   rw [sum_const,nsmul_eq_mul,show T.card=(load i).choose 4 by simp [T],markCostFace]
   exact le_of_eq (by ring)
-#print axioms estimateFreshFace
 theorem estimatePrefixFace (hi : layer i=0) (hq : WideLoad (load i))
     (h : prefixGoalWide i) : momentGoalFace i := by
   apply estimateFreshFace
@@ -191,16 +182,13 @@ theorem estimatePrefixFace (hi : layer i=0) (hq : WideLoad (load i))
   rw [swap (fun Y => productSquare i (mix E P Y))]
   apply le_trans _ (umean_const (Matrix (load i)) _).le
   exact umean_mono fun S => integrateTailWide i E P S hi hq hE (h E hE P hp S)
-#print axioms estimatePrefixFace
 theorem estimateEarlyFace (hi : layer i=0) (hq : WideLoad (load i))
     (h : earlyGoalWide i) : momentGoalFace i := by
   apply estimatePrefixFace i hi hq
   intro E hE P hp S
   exact integrateBridgeWide i E P S hi hE (h E hE P hp S)
-#print axioms estimateEarlyFace
 theorem momentClosedFace (hi : layer i=0) (hq : WideLoad (load i)) :
     momentGoalFace i := estimateEarlyFace i hi hq (Early.earlyClosedWide i hi hq)
-#print axioms momentClosedFace
 def markFeeFace := Cells.weight Windows.G i * (markCostFace (load i) * d .equal)
 theorem jointAllowanceFace (h : momentGoalFace i) :
     amount i (fullEarlier lawTrim i) ≤ amount i (fourthEarlier i) + markFeeFace i := by
@@ -217,11 +205,9 @@ theorem jointAllowanceFace (h : momentGoalFace i) :
   by_cases hp : relay 4 0 B
   · simpa only [fourthEarlier,jointMass,if_pos hp,zero_add] using jointCap i B R
   simp only [fourthEarlier,jointMass,if_neg hp,zero_mul,add_zero,le_refl]
-#print axioms jointAllowanceFace
 theorem chargeRowFace (hi : layer i=0) (hq : WideLoad (load i)) :
     amount i (fullEarlier lawTrim i) ≤ amount i (fourthEarlier i) + markFeeFace i :=
   jointAllowanceFace i (momentClosedFace i hi hq)
-#print axioms chargeRowFace
 theorem chargeThree :
     amount 6 (fullEarlier lawTrim 6) + amount 7 (fullEarlier lawTrim 7) +
       amount 8 (fullEarlier lawTrim 8) ≤
@@ -231,9 +217,6 @@ theorem chargeThree :
       352614/10^9 := by decide +kernel
   linarith only [h, chargeRowFace 6 (by decide) (by decide),
     chargeRowFace 7 (by decide) (by decide), chargeRowFace 8 (by decide) (by decide)]
-#print axioms chargeThree
-#print axioms exactTotal
-#print axioms faceRate
 end Window.Latest
 end
 end Short2755.Primary.TrioCross

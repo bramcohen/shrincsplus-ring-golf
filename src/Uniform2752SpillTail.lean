@@ -201,9 +201,4 @@ theorem spill (w : ι → ℚ) (hw0 : ∀ i, 0 ≤ w i) (hw1 : ∑ i, w i = 1)
     exact this
   linarith
 
-#print axioms ind_le_subsets
-#print axioms subset_mass
-#print axioms tail_choose
-#print axioms spill
-
 end Uniform2752.Spill

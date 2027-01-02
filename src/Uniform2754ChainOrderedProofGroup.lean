@@ -15,7 +15,6 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
     {xs : List (Cover.Mark (Fin n))} (v : Population k n j x)
 
-
 theorem activeUnion {Ω : Type} [Fintype Ω] (A B : Finset (Fin n)) (sep : Disjoint A B)
     (r : Fin n → ℚ) (m f : ℕ) (p : ℚ) (E : Ω → Prop)
     (φ : Finset (Fin n) → Equiv.Perm (Fin m) → Ω → Prop)
@@ -74,6 +73,5 @@ theorem singleMenu (A B : Finset (Fin n)) (sep : Disjoint A B)
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left changeP pr) (by positivity))
     old) fresh).trans_eq ?_)
   ring
-#print axioms singleMenu
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

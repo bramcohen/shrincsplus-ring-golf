@@ -52,7 +52,4 @@ theorem scan_at (hj : j < 128) (node : s.getReg .x8 = framePtr j)
   rw [selected,if_pos start,firstSlot,node,tag,cell_address s hj k]
   exact chain
 
-#print axioms cell_address
-#print axioms index_at
-#print axioms scan_at
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

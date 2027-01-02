@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
@@ -65,7 +64,6 @@ theorem pending_cost (h : Legal k x y tr) (t : ℕ) (b : Bool) :
     simp only [Draw.charge,drawAt,e,Option.isSome_some,if_true]
     rfl
 
-#print axioms pending_cost
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

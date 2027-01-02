@@ -88,5 +88,4 @@ theorem later_swap (u : Cut) (c h : ℕ) : later u.swap c h = later u c h := by
   rw [run_swap]
   simp only [contract,guards_swap]
 
-#print axioms later_swap
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

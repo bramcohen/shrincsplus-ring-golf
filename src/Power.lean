@@ -67,5 +67,4 @@ theorem power (k : ℕ) {x t : ℚ} (hx : 0 ≤ x) (ht : 0 ≤ t)
     field_simp
     change ((k:ℚ)+1+1)*t^(k+1) ≤ 1+((k:ℚ)+1)*t^(k+2) at aux
     linarith only [aux]
-#print axioms power
 end Short2755.Primary.Shared

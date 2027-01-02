@@ -115,12 +115,5 @@ theorem Archive.level (arc : Archive l I h K) (hit : RootHit l I K s)
     rw [pick.trail.next j hn] at tags
     exact tags
 
-#print axioms TaggedLevel
-
-#print axioms rootTags
-#print axioms Tagged.slot
-#print axioms routeBound
-#print axioms TaggedLevel.selected
-#print axioms Archive.level
 end Alias29.U2752.LogHeap.Logical.Traverse
 end

@@ -61,7 +61,6 @@ theorem fundedDispatch21 {D : Finset Query} (lower : K → ProbComp (Seed D)) (g
   exact fundedSlips21 keys fail _ _ _ n Q amount gap actual lower g prior matchKeys trees
     guide ledger charges checks retained others high highSlip ordinarySlip total highCap ordinaryCap
     low hi hn cmp loss top
-#print axioms fundedDispatch21
 end JointServices
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

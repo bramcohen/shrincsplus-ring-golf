@@ -59,6 +59,5 @@ theorem residualAt {b : ℚ} (hb : d .equal ≤ b) (x : A → ℚ) (f g : A → 
   rw [umean_add,umean_add,umean_mul_left] at h
   exact h.trans (add_le_add (add_le_add diag
     (mul_le_mul_of_nonneg_left cross (div_nonneg hd.le (hd.le.trans hb)))) missing)
-#print axioms residualAt
 end
 end Short2755.Primary.RootGame.Moment

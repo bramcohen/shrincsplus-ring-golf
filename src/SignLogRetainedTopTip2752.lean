@@ -75,10 +75,5 @@ theorem TopRun.firstWrite (run : TopRun x d a t) (head : KeptHead r)
   rw [run.tip head tr]
   exact run.firstMerge head
 
-#print axioms topReduction
-#print axioms TopTriple.reply
-#print axioms Retained.topIndex
-#print axioms TopRun.tip
-#print axioms TopRun.firstWrite
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

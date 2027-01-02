@@ -112,9 +112,5 @@ theorem coupledPairCard_eleven (k : Fin 3) (hlink : QuietSurvivorLink k) (z : Re
         rw [show U.card = ∑ p₄ ∈ univ, (A p₄).card from card_biUnion hdisj, Nat.cast_sum]
     _ ≤ ((39 / 40 : ℚ≥0) * ((Event.width k - 1 : ℕ) : ℚ≥0) * (2 : ℚ≥0) ^ 44) * (2 : ℚ≥0) ^ 40 :=
         mul_le_mul_of_nonneg_right (quietHistoryCard_eleven k hlink z U hU_quiet) (by positivity)
-#print axioms pinned4Card
-#print axioms darkCert
-#print axioms quietHistoryCard_eleven
-#print axioms coupledPairCard_eleven
 end
 end Uniform2754.ChainDetailed.Product

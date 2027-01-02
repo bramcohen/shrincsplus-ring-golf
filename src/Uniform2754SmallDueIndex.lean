@@ -61,4 +61,3 @@ theorem lives_eq (g : Fin n → Status) (r : Fin n → Choice) (z : Fin n → Ru
   simp only [mem_filter,Cohorts.live,BatchData.active,Wide.plainAfter,Cohorts.moved,
     afterwards,Function.comp_apply,Status.after]
   split_ifs <;> rfl
-#print axioms block_eq

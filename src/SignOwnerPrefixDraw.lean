@@ -161,5 +161,4 @@ theorem prepare (pc : s.pc = h.seek) (a : RowState s i) :
   exact ⟨_,_,(st.trans go).trans path,by decide,same,r.frame.trans zFrame,
     .inr ⟨filled,last,choice.resume r pos (Bool.eq_false_iff.mpr finish) d.bound⟩⟩
 
-#print axioms prepare
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch.Prefix

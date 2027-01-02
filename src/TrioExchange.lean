@@ -90,6 +90,5 @@ theorem fair (g : Helpers i → ℚ) :
   rintro ⟨D,F⟩ hx
   have h : F ⊆ contacts i p D := mem_powerset.mp (mem_sigma.mp hx).2
   simp only [exchange,stay,undoAssign i p D F h]
-#print axioms fair
 end
 end Short2755.Primary.TrioCross

@@ -11,12 +11,10 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
-
 
 variable {j : ℕ} {xs ys : Demand n} {y g : ℤ}
 
@@ -69,7 +67,6 @@ theorem gapBound (v : LateCount.Full.Population k n j x) (l : 32 ≤ j) (u : j <
   unfold GapEdges.Tilt.binomial
   exact sum_le_sum fun r _ => mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_right priorBound (by unfold freshCount;positivity)) (by positivity)) (by positivity)
-#print axioms gapBound
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

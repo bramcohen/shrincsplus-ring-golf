@@ -210,10 +210,5 @@ theorem exists_policy {t : ℕ} (ht : t < 54398) :
      wide := fun _ _ _ => false
      next := fun _ _ s _ => s }, fun _ _ _ => rfl⟩
 
-#print axioms accept_iff_gate
-#print axioms signer_hdec
-#print axioms exhausted_eq_lost
-#print axioms lost_eq_exhausted
-#print axioms exists_policy
 end
 end Alias29.Shortage.Keys.Family

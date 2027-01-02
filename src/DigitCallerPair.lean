@@ -197,7 +197,4 @@ theorem layer_charge (l : Fin 4) :
     charge ((layer l.val).plain + 9) (newV l.val) = [3370,3112,3363,3119].getD l.val 0 := by
   fin_cases l <;> rfl
 
-#print axioms run
-#print axioms runSelected
-#print axioms layer_charge
 end Alias29.U2752.DigitCaller.Pair

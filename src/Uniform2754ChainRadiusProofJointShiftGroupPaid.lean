@@ -53,7 +53,6 @@ theorem oneDirectG {f μ u s b A p t D k : ℕ} {bit : Bool}
   rw [pricedTermEqG f _ _ _ _ _ _ _ _ ok]
   simp only [pricedTermG,neutral,adjust,compressed,le_refl]
 
-
 def groupWords (μ n : ℕ) (d : Fin 4) (m : Mask) (R : ℕ) : Tariffs :=
   fun b s A p t bit D k =>
     topDiv (directTableG μ (2^500) n d m s b A p t bit D k) R (common (2^500) n)
@@ -74,7 +73,6 @@ def groupedBook (R : ℕ) : TariffBook := unmuted R (groupsPaid R)
 theorem groupedPaid {R : ℕ} (hr : 0 < R) : TariffBookPaid R (groupedBook R) :=
   unmutedPaid hr (groupPositive hr)
 
-#print axioms groupedPaid
 end Joint
 end LatePair
 end Duty

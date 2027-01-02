@@ -80,7 +80,5 @@ theorem positiveBand (hu : Width u) (hb : b < 11) (pos : 0 < b)
     · simp [hi,ha,(t ha).2.2.2 (by omega)]
     simp [hi,ha];split_ifs <;> simp [nz]
 
-#print axioms ageEligibility
-#print axioms positiveBand
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Release2754

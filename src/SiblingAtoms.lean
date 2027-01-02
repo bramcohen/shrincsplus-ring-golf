@@ -43,8 +43,6 @@ theorem kernelBound (h : upperRows q seven w) (t : Fin 14) (k r n : ℕ) (d : Fi
     exact (atomBound _ t d n β cover).trans (pay n d)
   · exact w.pos _ _ _ _ _
 
-#print axioms atomReady
-#print axioms kernelBound
 set_option maxRecDepth 12000
 attribute [local irreducible] roof chunkPrice readLetter
 variable {q : ℕ} (x : Phys) (seven : Bool) (t : Fin 14) (I M : Finset (Fin q)) (j : Fin q)
@@ -98,6 +96,5 @@ theorem roleBound (w : Kernel)
   obtain ⟨β,h,b⟩ := covers _ hy u K R d e
   exact ⟨β,fun k z => (threeRoles y seven u K R k d z).le.trans (h k z),b⟩
 
-#print axioms roleBound
 end
 end Short2755.Primary.Trio.Track.Sibling

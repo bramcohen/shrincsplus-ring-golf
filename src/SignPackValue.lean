@@ -287,9 +287,4 @@ theorem success (pc : s.pc = 0x74a4) (base : s.getReg .x2 = 0x18d0)
     rw [show fuel+80441 = (fuel+80430)+11 by omega, halt] at ok
     cases ok
 
-#print axioms capacity
-#print axioms Holds.advance
-#print axioms computed
-#print axioms result
-#print axioms success
 end Alias29.U2752.Signer.PackValue

@@ -31,6 +31,5 @@ theorem diagL_point2752 (quoteDiag : Fin 3 → Fin 28 → ℚ) (c : ℚ)
   rw [Fpt_eq]
   exact hcol.trans hc
 
-#print axioms diagL_point2752
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P.FundedOffPoint

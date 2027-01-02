@@ -88,7 +88,4 @@ theorem size_bound (p n q m : Nat) : (code p n q m).length ≤ 32 := by
     have := one p (min n 64) q (64-n) (by omega)
     omega
 
-#print axioms low
-#print axioms high
-#print axioms size_bound
 end Alias29.U2752.SaltReader

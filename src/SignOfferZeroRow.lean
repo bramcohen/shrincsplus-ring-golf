@@ -122,9 +122,6 @@ theorem skip (p : s.pc = 0x224c) (row : Row s j v) (hj : j < 435)
   · exact subtractPair (s:=s) (a:=s.getReg .x28) (b:=s.getReg .x7)
       (by rw [row.index,x,Nat.add_sub_of_le ge])
 
-#print axioms test
-#print axioms skip
-
 /-! The split search terminates at the sum and residual rank returned by
 the reference decoder, with an instruction bound linear in that sum. -/
 
@@ -197,8 +194,5 @@ theorem right_bound (i : Nat) : count 10 i < 2^63 := by
   simp only [Uniform2753.CountScreen.box, Fintype.card_piFinset, card_range, prod_const,
     card_univ,Fintype.card_fin]
   decide
-
-#print axioms search
-#print axioms right_bound
 
 end Alias29.U2752.Signer.OfferZero

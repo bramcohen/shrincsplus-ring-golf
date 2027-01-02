@@ -72,8 +72,4 @@ theorem Cover.upper (h : Cover k T 0 E) : Upper k E := by
 def Tracked {Q V : Type} (k : Fin 3) (n : ℕ) (M : TreeModel Q V) : Prop :=
   ∀ {T : ℕ} (e : Fin M.T ↪ Fin T), Cover k T n (fun ω => M.oldShort (ω ∘ e))
 
-#print axioms Cover.empty
-#print axioms budget
-#print axioms Cover.node
-#print axioms Cover.upper
 end Uniform2752.GiveUp.LogRows.Orders.UpperModel

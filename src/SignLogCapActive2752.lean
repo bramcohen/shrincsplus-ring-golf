@@ -58,6 +58,5 @@ def cap_input (cover : Covers D) (work : CapSearch sk m mark cover) :
     (work i j fs x live ready a p sel k active w).pass (logReplay sk m (initialState sub .sign (sk,m)) cover)
 
 end
-#print axioms packet_mem
 
 end Alias29.U2752.SignerLog.Scan.TargetStages

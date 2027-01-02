@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 theorem initial_coherent (k : Fin 3) (q : Tariff n j) (o : Fin (Event.width k)) (S : Finset (Fin n)) :
     Coherent k q 0 (Frame.first k o S) := by
@@ -39,6 +38,5 @@ theorem census_le_prefix (k : Fin 3) {n j : ℕ} (hn : 0 < n) (hj : j < 44)
     census k hn hj p ≤ prefixMass k n j p :=
   census_le_prefix_general k hn hj (by omega) p
 
-#print axioms census_le_prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

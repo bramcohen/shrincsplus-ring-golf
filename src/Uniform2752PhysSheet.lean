@@ -369,13 +369,6 @@ theorem remaining (hP : P.Valid) (draw : ℕ → ℕ → H → Ω → Frame H)
   rw [R, Alias29.Signing.rate_pow, ← Real.rpow_natCast (2:ℝ) 16]
   norm_num [BUDGET_SIGN]
 
-#print axioms check_sound
-#print axioms Y_max
-#print axioms Y_avg
-#print axioms H_ge_one
-#print axioms Law.bound
-#print axioms remaining
-
 end Phys
 end
 end Uniform2752.PhysSheet

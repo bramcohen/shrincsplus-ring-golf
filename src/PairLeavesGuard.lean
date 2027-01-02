@@ -42,6 +42,5 @@ theorem relations (f : Fin 3 → ℚ) :
   simp only [Fin.sum_univ_four]
   norm_num [relation,Fin.ext_iff,Fin.val_ofNat]
   ring
-#print axioms reduced
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

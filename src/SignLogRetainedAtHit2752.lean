@@ -71,8 +71,5 @@ theorem JoinedHit.selected (out : JoinedHit x d w z s i) :
   obtain ⟨R,_,_,join⟩ := out
   exact CapIssue.selected_of_joined (a := R.a) (o := R.o) R.offer R.reply R.unique join
 
-#print axioms OwnerView.writeTable
-#print axioms Origins.joinedHit
-#print axioms JoinedHit.selected
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 end

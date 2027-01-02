@@ -12,9 +12,7 @@ set_option maxHeartbeats 120000000
 set_option maxRecDepth 50000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges.Weighted
-
 
 variable {D : Band (Mark (Fin n))} {l r u g : ℤ} {xs ys : Demand n}
 
@@ -83,7 +81,6 @@ theorem shortMinimum {f : FrameOf} {p : Tapes (Fin n)} {t : ℕ} {y : ℤ}
   have le := card_le_univ (owners (xs++ys))
   rw [Fintype.card_fin] at le
   omega
-#print axioms shortMinimum
 end GapEdges.Weighted
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

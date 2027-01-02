@@ -52,5 +52,4 @@ theorem BootEvents.writes {hash : Hash} {r t : MachineState} (events : BootEvent
   | tip _ lo hi _ input done ih => exact ih.tip lo hi input done
   | batch _ lo hi site _ _ _ _ _ input done _ ih => exact ih.batch lo (by omega) site input done
 
-#print axioms BootEvents.writes
 end Alias29.U2752.SignerLog.HT3Walk

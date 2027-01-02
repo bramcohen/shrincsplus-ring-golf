@@ -20,7 +20,6 @@ set_option maxHeartbeats 2000000
 variable {l : Tree} {z tree s t : MachineState} {h : Hash} {mark : Mark}
     {fs : History Place} {i j : Nat} {p : Place} {a : Budget} {live : Live}
 
-
 def afterOffer (a : Budget) (s : MachineState) (v : BitVec 256) : Budget :=
   ⟨a.pairs,a.menus,a.offers-1,a.ordinary-offerCost s v⟩
 
@@ -59,5 +58,4 @@ theorem paid_edge (retry : Retry z tree h mark fs i j p s)
         exact .inr (resume _ ok go next (pad_resume ok no small).2 eq.1 eq.2)
     · exact .inl (.inr ⟨retry_callback retry keep,back.trans link,sp,.inl flag⟩)
 
-#print axioms paid_edge
 end Alias29.U2752.LogCap.OwnerWalk

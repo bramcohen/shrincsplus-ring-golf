@@ -616,6 +616,5 @@ def packedOK (b : ℕ) : Bool :=
       packedLookup (b+1) z == packedPaths z (b+1))
 
 theorem interiorPacked : ∀ b : Fin 62, packedOK b.val = true := by decide +kernel
-#print axioms interiorPacked
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

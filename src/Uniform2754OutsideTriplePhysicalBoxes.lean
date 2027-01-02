@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable {X : Type} {k : Fin 3} {r : Ticket} {j : ℕ} {p : X → Path} {s : Fin 3}
     {A : Carrier p k r j s}
 
@@ -97,8 +96,5 @@ theorem boxes3 (x y z : Route A) :
   simp only [prod_mul_distrib,oneTag,capacity]
   exact le_of_eq (by ring)
 
-#print axioms boxes1
-#print axioms boxes2
-#print axioms boxes3
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Physical

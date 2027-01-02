@@ -42,7 +42,5 @@ theorem interiorTagCheck : ∀ a b c : Fin 16,
         (presentTag a b c 1 ∨ presentTag a b c 4) :=
   by decide +kernel
 
-#print axioms interiorTagCheck
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

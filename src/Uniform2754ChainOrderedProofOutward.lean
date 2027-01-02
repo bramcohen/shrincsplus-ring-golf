@@ -87,7 +87,6 @@ theorem exchange (a : Path) (old : Bool)
     congr 1
     simp [u,walk,travel,show ¬j+1+g+1+d < j by omega,show j+1+g+1+d≠j by omega,
       show ¬j+1+g+1+d < j+1+g by omega,show j+1+g+1+d≠j+1+g by omega]
-#print axioms exchange
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 
@@ -159,7 +158,6 @@ theorem otherDate (lo : 32 ≤ p.val) (hi : p.val ≤ 35)
   obtain ⟨y,r,s,f⟩ := lateCone (anchor k x p.val) _ _ z' _ w zl (by have := size_pos m;omega)
   rw [show 36+l.val-(p.val+1)+1+m=d by omega] at r s f
   exact impossible y r s f
-#print axioms otherDate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 
@@ -262,7 +260,6 @@ theorem oldInput (lo : 32 ≤ p.val) (hi : p.val ≤ 35)
   apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
   exact div_le_div_of_nonneg_left (by norm_num) (by positivity) (pow_le_pow_right₀
     (by norm_num) (by unfold d;omega))
-#print axioms oldInput
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 
@@ -346,6 +343,5 @@ theorem carryInput (late : 36 ≤ p.val+1+g) (early : p.val+1+g ≤ 44)
     exact eq)
   refine le_trans ?_ (mul_le_mul_of_nonneg_right sp (show (0:ℚ) ≤ 2^(p.val+1+g-36) by positivity))
   rw [mul_assoc,←pow_add,show 44-(p.val+1+g)+(p.val+1+g-36)=44-36 by omega]
-#print axioms carryInput
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

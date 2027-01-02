@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Grouped
 variable {q j : ℕ} {I K : Type} (S : Finset I) (L : I → Instance n j)
 variable [DecidableEq K] (p : I → K) (T : Finset K)
@@ -44,8 +43,6 @@ theorem dot {B m : ℕ} {p c : ℚ} (hc : 1 ≤ c) {v : ℕ → ℕ} (cert : Pla
   rw [←transpose]
   exact widen _ _ _ (pathNN route) _ (fun i => by
     unfold Coins.Integers.census Coins.Integers.norm;positivity) W pos tier
-#print axioms collect
-#print axioms dot
 end Grouped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

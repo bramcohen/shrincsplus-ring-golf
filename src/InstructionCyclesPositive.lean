@@ -8,5 +8,4 @@ theorem instructionCycles_pos (instruction : Instruction) : 0 < instructionCycle
   unfold instructionCycles
   split <;> omega
 
-#print axioms instructionCycles_pos
 end ShrincsGolf.Riscv

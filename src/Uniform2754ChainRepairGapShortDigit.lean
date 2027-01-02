@@ -39,6 +39,5 @@ theorem shortDigit (b : Fin 11) (hc : c<4) (m : ∀ j,Short b.val c z (x j) (q j
   split at e
   · exact Or.inr ⟨j,by assumption,by omega⟩
   omega
-#print axioms shortDigit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

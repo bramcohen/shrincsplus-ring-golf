@@ -107,7 +107,6 @@ theorem ht2_counts_word (hit : AttachedEntry entry h s u n k a p) (out : HT3.Out
     rintro (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;> exact absurd range (by decide)
   · refine ⟨?_, ?_, .inr (by omega)⟩ <;> rintro rfl <;> exact absurd range (by decide)
 
-
 theorem ScanAt.launch (input : ShrincsGolf.Input sub.sizes .sign)
     (d : ScanAt entry tree h mark fs i j s) (init : entry = initialState sub .sign input)
     (sel : Phys.selectPhys mark fs a = some p) (pay : Paying s t i a p) :
@@ -127,10 +126,4 @@ theorem Pay.launch (input : ShrincsGolf.Input sub.sizes .sign)
   have ready : LaunchHT2 entry tree h mark i j w := ⟨fs,s,u,p,scan,sel,req,tab⟩
   exact (FixedSegment.steps run (.next ready)).weaken le_rfl (by omega)
 
-#print axioms decoded_height
-#print axioms decoder_match
-#print axioms ScanAt.initial_request
-#print axioms ht2_counts_word
-#print axioms ScanAt.launch
-#print axioms Pay.launch
 end Alias29.U2752.LogCap

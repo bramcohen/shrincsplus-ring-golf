@@ -50,5 +50,4 @@ theorem selected {input : ShrincsGolf.Input sub.sizes .sign} (h : Hash)
     ((frame LOG (by decide)).trans zero) data low h
   exact (FixedSegment.steps run tail).weaken le_rfl (by omega)
 
-#print axioms selected
 end Alias29.U2752.LogCap

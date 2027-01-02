@@ -49,7 +49,6 @@ theorem rate (hD : D.card=4) :
   apply (sum_le_sum fun g _ => gapCost D hD g).trans
   rw [←sum_mul, mul_div_assoc]
   exact mul_le_mul_of_nonneg_right feeTotal (by positivity)
-#print axioms rate
 end Window.Latest
 end
 end Short2755.Primary.TrioCross

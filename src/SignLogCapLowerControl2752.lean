@@ -78,7 +78,4 @@ theorem Lengths.small (len : Lengths a i step 1) (valid : Account.Valid l a)
   unfold side at lt
   omega
 
-#print axioms control_next
-#print axioms Control.saved
-#print axioms Lengths.small
 end Alias29.U2752.LogHeap.Meter

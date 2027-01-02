@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {c : Calendar (Fin n)} {μ : Fin n → ℕ} {b : Fin 11} {t : ℕ} {m : Marks}
 
@@ -56,8 +55,6 @@ theorem Current.compile {K : Finset (Fin n)} (h : Current c b (t+1) μ)
     exact r.absent i (fun e => no (List.mem_append.mpr (.inl e)))
       (fun e => no (List.mem_append.mpr (.inr e)))
 
-#print axioms Current.next
-#print axioms Current.compile
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

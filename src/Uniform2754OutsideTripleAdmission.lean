@@ -40,6 +40,5 @@ theorem admissionOutside (hj : j ≤ 27) (v : Names n) :
   rw [min_eq_left (by omega : 11 ≤ 45-j)]
   exact calendarBlocked (s:=v.1) l m h
 
-#print axioms admissionOutside
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

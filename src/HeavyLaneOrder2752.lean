@@ -63,10 +63,5 @@ theorem lanes_group [Fintype I] (C R O : Lane) (s t : Finset I) (h : t ⊆ s)
     lanes_constant U t C hc,lanes_constant U _ R hr,lanes_constant U _ O ho,
     card_sdiff_of_subset h,card_sdiff_of_subset (subset_univ s),card_univ,grouped]
 
-#print axioms lanes_perm
-#print axioms lanes_map
-#print axioms lanes_constant
-#print axioms split_list
-#print axioms lanes_group
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -65,7 +65,4 @@ theorem jointRun_eq (s : Config) (hu : s.u ≤ 64) (hq : s.q ≤ 28) (b : ℕ)
       merged_scaled _ _ _ _ _ hu h hq, merged_scaled _ _ _ _ _ hu h hq]
     exact congrArg₂ Nat.add (ih h (fun i _ w => ordinaryPrice s.u b s.q F (i,w))) rfl
 
-#print axioms jointDot
-#print axioms jointMerge_eq
-#print axioms jointRun_eq
 end RetainPacked2752.WideRow

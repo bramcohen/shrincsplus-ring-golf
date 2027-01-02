@@ -87,8 +87,4 @@ theorem Here.next {m : Micro} (ok : Here s) (check : allowed s.pc m = true)
     rcases check with ⟨⟨⟨rfl,rfl⟩,rfl⟩,hi⟩
     exact Or.inl (Or.inl (ok.back hi))
 
-#print axioms Here.back
-#print axioms Here.move
-#print axioms Here.put
-#print axioms Here.next
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

@@ -125,12 +125,4 @@ theorem measured {n c : ℕ} (h : Hash) (p : Place)
   have first := drySteps (Issue.OwnerExit.stopped h left out) left
   exact ⟨l,r,⟨n,⟨first.1,[],first.2,by simp⟩,le_rfl⟩,n,⟨dry.1,[],dry.2,by simp⟩,le_rfl⟩
 
-#print axioms setup
-#print axioms test
-#print axioms advanceSide
-#print axioms Tested.heap
-#print axioms Spill.stable
-#print axioms Spill.selector
-#print axioms Spill.target_eq
-#print axioms measured
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Probe

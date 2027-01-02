@@ -29,7 +29,6 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 abbrev Counter := ℕ → CountFee
 def convert (W : Counter) : Table := fun m => countState (W m)
 
@@ -76,9 +75,6 @@ theorem countStageLe (i : Fin 3) (b : Fin 11) (hb : b.val ≤ 7) (W : Counter) (
   exact sum_le_sum fun y hy => sum_le_sum fun n _ =>
     lineCostLe _ _ _ _ _ _ _ _ _ hb (by decide) (incomingSmall _ _ _ _ _ (by decide) hy)
 
-#print axioms countStageLe
-#print axioms countRootLe
-#print axioms useCounter
 end Later
 end Reuse
 end

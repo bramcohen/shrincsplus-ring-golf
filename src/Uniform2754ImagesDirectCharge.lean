@@ -38,6 +38,5 @@ theorem physicalPrice (hn : ∀ t, 0 ≤ mass t) (hm : Unread w p mass)
     (𝔼 t, mass t * payment (v t) (extra t) (physicalFailure w p x r t) s u) ≤
       (𝔼 t, mass t) * (Sharp.charge w u : ℝ) :=
   (physicalLaw w p x r mass v hn hm hx hr work).sharp extra he hs hc hu
-#print axioms physicalPrice
 end
 end Uniform2754.Calls.Wire.Opening

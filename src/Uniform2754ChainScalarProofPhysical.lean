@@ -58,6 +58,5 @@ theorem physicalFactor {D : Rows} (w : Realizes D) (k h : ℕ) :
   apply sum_congr rfl
   intro u _
   rw [sum_comm]
-#print axioms physicalFactor
 end
 end Uniform2754.ChainScalarProof

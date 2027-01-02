@@ -93,7 +93,4 @@ theorem run (marks : Range h s t 0 389340 n) (kept : SelectionsKept t entry)
   obtain ⟨out,trace,done,stack,frame,words⟩ := Reveal.Top.run pc base hl digits
   exact ⟨out,trace,done,stack,frame,Kept.below frame (by decide),copied marks kept hl words⟩
 
-#print axioms selected
-#print axioms copied
-#print axioms run
 end Alias29.U2752.Retained

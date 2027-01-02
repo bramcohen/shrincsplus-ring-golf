@@ -39,6 +39,5 @@ theorem later (a0 : f.atSite g (a.site (t+g)) (↑(1024+2^g : ℕ)))
     ring
   rw [w,Int.add_mul_emod_self_right] at q
   omega
-#print axioms later
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

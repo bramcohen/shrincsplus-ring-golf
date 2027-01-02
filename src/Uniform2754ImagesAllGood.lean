@@ -32,6 +32,5 @@ theorem applies (b : o.val < w.owners) (e : ¬exception w p x h) :
   unfold atLeaf at g
   rw [leaf_eq] at g
   exact bothSound w _ _ (fun t => e (.inr ⟨⟨o.val,b⟩,t⟩)) g
-#print axioms applies
 end
 end Uniform2754.Calls.Wire.Opening

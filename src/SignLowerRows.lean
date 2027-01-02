@@ -162,5 +162,4 @@ theorem rows (l : Layer) : Selects l 11 1 (choose l 24 28 24) (schedule l) := by
       arm .ht0 53 256 3 512 1 64 (by decide) rfl rfl <|
       arm .ht0 58 512 3 1024 0 8 (by decide) rfl rfl (endRow .ht0 63)
 
-#print axioms rows
 end Alias29.U2752.LowerFrames

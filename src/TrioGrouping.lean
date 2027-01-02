@@ -81,7 +81,5 @@ theorem retain (hi : layer i = 0) :
   intro v _
   exact mul_le_mul_of_nonneg_right (direct_le i B R v)
     (umean_nonneg fun g => by unfold gateScore; split <;> norm_num)
-#print axioms whole
-#print axioms retain
 end
 end Short2755.Primary.Trio

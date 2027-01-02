@@ -26,5 +26,4 @@ theorem PathWire.MenuLinks.of_returned {g : Args} {s s' t : MachineState} {o i k
     rw [sel]
     exact quarter_inMenu ho hi hk hn f b
 
-#print axioms PathWire.MenuLinks.of_returned
 end Alias29.U2752.Signer.Scan

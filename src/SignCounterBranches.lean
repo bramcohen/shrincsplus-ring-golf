@@ -131,6 +131,4 @@ theorem Code.rejects (code : Code im pc back dest tmp slots retry)
     execute_halt _ endAt.call endAt.mode, evalWithAnswerFn_map, evalWithAnswerFn_pure]
   simp [Execution.charge, endAt.code, Nat.add_comm]
 
-#print axioms Code.run
-#print axioms Code.rejects
 end Alias29.U2752.SignLoop.Counter

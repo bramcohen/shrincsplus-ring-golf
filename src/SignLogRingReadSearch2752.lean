@@ -16,7 +16,6 @@ set_option maxRecDepth 20000
 set_option maxHeartbeats 2100000
 attribute [local irreducible] RingRows.price
 
-
 open Issue (Prefix ownerStop)
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
@@ -105,6 +104,4 @@ theorem paidLogged {sk : SecretKey} {m : Message}
   exact ⟨jump,loggedSearch ring primed same (base_of_ring ring eq pick rfl) guard
     legal digit salt live.carry.seed (fun q hq => other q hq) h⟩
 
-#print axioms loggedSearch
-#print axioms paidLogged
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

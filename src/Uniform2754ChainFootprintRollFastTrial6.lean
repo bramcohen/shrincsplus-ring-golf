@@ -134,7 +134,6 @@ theorem shared_eq : shared = Higher.advance := by
   funext u b n N A C P
   simp only [shared, fine, pool, batch_eq, put_eq, common_eq, Higher.advance, detailCost, poolCost, move, Packed.detail]
 
-
 variable (u n N : ℕ) (A : ℕ → Deck) (C : Switches) (b v : ℕ) (P : PartialPage)
 
 def fast : ℕ → PartialPage
@@ -149,6 +148,5 @@ theorem fast_eq (d : ℕ) : fast u n N A C b v P d = run u n N A C b v P d := by
   | zero => rfl
   | succ d ih => rw [fast,run,ih,shared_eq]
 
-#print axioms fast_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Roll

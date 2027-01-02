@@ -329,9 +329,4 @@ theorem Returned0.saved (q : Returned0 m s t) :
     exact ⟨⟨by decide, by decide⟩, ⟨⟨by decide, fun _ => by decide⟩, by decide⟩,
       by decide, by decide⟩
 
-#print axioms leafSeg
-#print axioms groupSeg
-#print axioms partSeg
-#print axioms treeSeg
-
 end Alias29.U2752.Branch

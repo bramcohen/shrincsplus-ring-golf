@@ -153,14 +153,5 @@ theorem run (h : Hash) (f : ℕ) (co : List ℕ) (hj : j < 22) (hk : k < Top.wid
   rw [Nat.zero_add,← e,lastAt] at out
   exact ⟨p,prior,out⟩
 
-#print axioms more
-#print axioms starts
-#print axioms suffix
-#print axioms lastAt
-#print axioms appendAt
-#print axioms appendBelow
-#print axioms blockMore
-#print axioms column
-#print axioms run
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.TopChain
 end

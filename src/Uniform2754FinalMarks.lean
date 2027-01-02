@@ -95,7 +95,6 @@ theorem early_bound (hw : w ∈ tightTable) (low : 380688 ≤ q)
   rw [show (2:ℚ)^40+1024 = 1099511628800 by norm_num]
   exact t.trans (mul_le_mul hq raw nn (by positivity))
 end
-#print axioms early_bound
 end Long
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

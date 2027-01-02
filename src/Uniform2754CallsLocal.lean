@@ -72,8 +72,5 @@ theorem earlier {v : Width} {q : Place} (ne : p ≠ q) (x : Bases) :
 
 theorem fixed_input {A : Type} (z : A) : Outside w p (fun _ => z) := fun _ _ => rfl
 
-#print axioms resample
-#print axioms new_exception
-#print axioms earlier
 end
 end Uniform2754.Calls.Wire

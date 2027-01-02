@@ -52,6 +52,5 @@ theorem receipt (hu : Width u) (hn : 1 ≤ Fintype.card H) (cap : Fintype.card H
     exact le_min (ChainGuard.lastGuard (support D) (fun b s => p b (state s)) g h i hi) (scalar.last g i hi)
   exact scalar.last g i hi
 
-#print axioms receipt
 end
 end Uniform2754.ChainDetailed

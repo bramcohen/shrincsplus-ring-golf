@@ -63,7 +63,4 @@ theorem Series.succ (turn : Turn s t) (hj : j ≤ 45) (pos : s.getReg .x30 = slo
     exact (tail.keep m hm (fun k hk e => no k (by omega) ((target.move hold).mp e))).trans
       ((offCell off m hm).trans ((turn.read hj pos m hm).2.2 hit))
 
-#print axioms offCell
-#print axioms target.tag_unique
-#print axioms Series.succ
 end Alias29.U2752.Signer.Scan.RingRows.Twin

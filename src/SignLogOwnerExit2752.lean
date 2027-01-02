@@ -138,8 +138,6 @@ theorem move {m : Micro} (link : helper s.pc → body (s.getReg .x3 &&& ~~~1#64)
     rw [BitVec.add_zero]
     exact link d
 
-
-
 theorem closed (ok : Inside s) (op : fetch image s = some i) (step : ordinaryStep s i = some t) :
     Inside t := by
   have check := fetched validated ok.1 op
@@ -171,12 +169,4 @@ theorem stopped {n c : ℕ} (h : Hash) (run : Steps image s n c t)
       exact ⟨outside,(Prefix.ordinary avoid op step).trans next.2⟩
   exact both.2
 
-#print axioms scan_at
-#print axioms fetched
-#print axioms validated
-#print axioms start
-#print axioms forward
-#print axioms move
-#print axioms closed
-#print axioms stopped
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.OwnerExit

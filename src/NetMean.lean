@@ -104,7 +104,5 @@ theorem direct (hw : w ∈ tightTable) (hz : 0 ≤ z)
     a.tape.ev a.tape.mx ≤ Alt131.c +
       (cost (target .equal w) .equal - Flex.budget w + fee)/2^127 := by
   exact minimal hw hz num t.light t.extra t.nn t.law t.cover t.clipped fee saving pos pay high
-#print axioms minimal
-#print axioms direct
 end
 end Short2755.Primary.RootGame.Net

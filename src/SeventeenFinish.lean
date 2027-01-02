@@ -86,6 +86,5 @@ theorem seventeenBudgets (q : ℕ) (p : ℚ)
   rw [RootInactive.eqCost] at pay
   exact (add_right_comm _ _ _).le.trans pay
 
-#print axioms seventeenBudgets
 end
 end Short2755.Primary.RootGame.CellChoice

@@ -59,9 +59,5 @@ theorem StaticCopy.written (copy : StaticCopy r v) (boot : TopStart hash seed r)
   have pos := tripleAddress bound lt
   exact (copy.tripleWord bound lt).trans (saved _ (by omega) (by omega))
 
-#print axioms tripleAddress
-#print axioms StaticCopy.tripleWord
-#print axioms StaticCopy.treeZero
-#print axioms StaticCopy.written
 end Alias29.U2752.SignerLog.HT3Walk
 end

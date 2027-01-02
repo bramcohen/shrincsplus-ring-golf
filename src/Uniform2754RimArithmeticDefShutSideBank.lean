@@ -17,6 +17,4 @@ theorem shutSideBank_eval (p : List Bool) (c : ℕ) :
   rw [shutSideBank_eq]
   exact packedAB_eval (halfOpen false p) c 1 (2^1544)
 
-#print axioms shutSideBank_eq
-#print axioms shutSideBank_eval
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedBanks

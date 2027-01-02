@@ -126,9 +126,6 @@ theorem rawPrice_zero_of_mem (below : ℕ → ℕ → ℚ) (weight : ℕ → ℚ
   refine congrArg (weight z * ·) ?_
   rw [List.map_cons, List.prod_cons, Nat.and_zero, unit z hz, one_mul]
 
-#print axioms rawPrice_perm
-#print axioms rawPrice_zero
-
 /-- The mask of a set of dates, inverse to `unpack` on four-bit masks. -/
 def pack (S : Finset (Fin 4)) : ℕ := ∑ d ∈ S, 2 ^ d.val
 
@@ -224,10 +221,6 @@ theorem blockPrice_eq_raw (below : ℕ → ℕ → ℚ) (weight : ℕ → ℚ) (
     blockPrice below weight targets masks fail = rawPrice below weight targets masks fail :=
   max_eq_right h
 
-#print axioms rawPrice_eq_sets
-#print axioms blockPrice_perm
-#print axioms blockPrice_zero
-
 open Finset in
 /-- The product over the block's masks is the product over every lane, because a lane eligible
 nowhere contributes one.  This is where `unroll_block`'s permutation is spent. -/
@@ -278,9 +271,6 @@ theorem rawPrice_eq_lanes {n : ℕ} (f : ℕ → Finset (Fin 4) → ℚ) (weight
   exact prod_over_lanes (fun S => f z (S ∩ (D ∪ unpack fail)))
     (by rw [Finset.empty_inter, hone z]) l mask h
 
-#print axioms prod_over_lanes
-#print axioms rawPrice_eq_lanes
-
 /-- A rank bank: one row per distinct target column of the alphabet, carrying the share of
 targets with that column and, for each four-bit date set, the fraction of helpers below the
 target on every date of the set.  The reference reads these four banks off the alphabet and
@@ -327,8 +317,6 @@ theorem Bank.below_zero_of_rows (B : Bank) (rows : ∀ r ∈ B.rows, r.2 0 = 1) 
 
 /-- The failure mask of a date: the date's own bit when the block closes on the final date. -/
 def failWord (t : ℕ) (last : Bool) : ℕ := if last then dateMask t else 0
-
-#print axioms bankPrice_perm
 
 end CensusDp
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -30,7 +30,6 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
 
 def priceThree (i : Fin 3) (W : Counter) (p : ℕ) :=
@@ -83,7 +82,6 @@ theorem scalarThree (G : Fin 3 → Counter) (ok : ∀ i,verifiedCounter i (G i))
   rw [e]
   exact mul_le_mul_of_nonneg_left (priceThreeLe i _ (ok i) d p) (Load.capPos i)
 
-#print axioms scalarThree
 end Later
 end Reuse
 end

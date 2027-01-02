@@ -107,7 +107,5 @@ theorem frames (out : OwnerPath.Output (owner (profile p)) r (ownerStart (profil
   · exact w.one.frame
   · exact w.zero.frame
 
-#print axioms pads
-#print axioms frames
 end Prior
 end Alias29.U2752.Signer.Scan.PathWire

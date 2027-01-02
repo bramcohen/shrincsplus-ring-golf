@@ -45,7 +45,6 @@ theorem withoutRanks (b : Fin 11) (c u : ℕ) (f : Bits 4) (V : (Fin n → Statu
   simp only [maskFee,Masks.ind,eligible]
   by_cases h : fits c v.1 <;> by_cases m : ∀ j,admits c (picked v.2.2 j) <;>
     simp [h,m,←sum_filter] <;> ring
-#print axioms withoutRanks
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

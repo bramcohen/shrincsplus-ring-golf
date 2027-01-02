@@ -12,25 +12,14 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
-
-
-
-
-
 
 open GapEdges
 
 open LateCount LateCount.Full Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
 
-
-
-
-
 open Forest Forest.Walk
-
 
 variable {g : ℕ} {y : ℤ} {p : ℚ}
 
@@ -73,8 +62,6 @@ theorem forwardCharge {I : Type} (s : Finset I) (V : I → ℕ → ℚ) (w charg
     (∑ i ∈ s, charge i) ≤ C * ∑ y ∈ possibleStarts g, productSide g A B y := by
   obtain ⟨L,hL,bill⟩ := forwardDays 28 pg left right
   exact (sum_le_sum (bound L hL)).trans (bulkSections s V w L g hc env bill)
-#print axioms forwardDays
-#print axioms forwardCharge
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

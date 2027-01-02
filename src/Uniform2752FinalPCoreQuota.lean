@@ -38,7 +38,5 @@ theorem siteQuotaSum_le (k : Fin 3) (a : H → Ticket) (s₀ : Fin (Event.width 
   exact creditSum (helpers k a).count Short2755.Primary.RootGame.Alias29.advance 44
     (Short2755.Primary.RootGame.Alias29.start ⟨s₀.val, hs₀⟩)
 
-#print axioms coreQuotaSum_le_one
-#print axioms siteQuotaSum_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

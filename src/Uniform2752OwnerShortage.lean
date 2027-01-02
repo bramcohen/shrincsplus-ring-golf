@@ -48,7 +48,4 @@ theorem owner_loss_scan_wide (A : Scan merkleNodeOf rsd) (i : â„•) (hi : i = 5 â
     rcases hi with rfl | rfl <;> norm_num [quant, shortage, e]
   exact (pr_mono covers).trans ((pr_or _ _).trans ((add_le_add h1 hc).trans hq))
 
-#print axioms scan_failure_errF
-#print axioms owner_loss_scan
-#print axioms owner_loss_scan_wide
 end Uniform2752.OwnerShortage

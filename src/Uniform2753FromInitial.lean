@@ -49,7 +49,6 @@ theorem tariffMix (n j g : ℕ) (L : Finset Boundary) (M : ℕ → ℚ)
     exact sum_congr rfl fun r _ => by dsimp only; rw [mul_comm (leafFactor _ _)]
   rw [eq]
   exact sum_congr rfl fun _ _ => mul_comm ..
-#print axioms tariffMix
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
@@ -81,7 +80,6 @@ theorem compareTariff (n j g : ℕ) (L : Finset Boundary) (M : ℕ → ℚ) (A :
   have small : r ≤ n := Nat.lt_succ_iff.mp (mem_range.mp hr)
   rw [show confined n M r = M r from if_pos small]
   exact up r small
-#print axioms compareTariff
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
@@ -152,7 +150,6 @@ theorem fromInitial (cell : PooledRows.Cell) (b : Fin 11) (c : ℕ) (hc : c < 4)
     (compareTariff n j g L M _ R top)
   exact sum_le_sum fun r hr => mul_le_mul_of_nonneg_left
     (price r (Nat.lt_succ_iff.mp (mem_range.mp hr))) (tariffPos _ _ _ _ _)
-#print axioms fromInitial
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

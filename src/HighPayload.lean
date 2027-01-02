@@ -60,6 +60,5 @@ theorem sufficient (test : finite) (k : Fin 3) (n : ℕ) :
   · rw [small _ _ _ (by simp [low])]
     positivity
   exact test k n (by omega) (by omega)
-#print axioms sufficient
 end
 end Short2755.Primary.RootGame.HighTail

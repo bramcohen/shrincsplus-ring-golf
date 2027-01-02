@@ -92,11 +92,5 @@ theorem short_mean_5713 (P : _root_.Alias29.U2754.DigestP.Point) (hK : InScan571
     Sm.avg ν u (2^40+tightG.cap) ≤ 1/2/Final2754P.scaled P :=
   short_mean meanCapEnds_5713 P hK L ν u
 
-#print axioms scaled_avg
-#print axioms clean
-#print axioms short_mean
-#print axioms scaled_avg_5713
-#print axioms clean_5713
-#print axioms short_mean_5713
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

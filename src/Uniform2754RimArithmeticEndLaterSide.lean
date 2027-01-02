@@ -13,6 +13,4 @@ theorem side02L : later (0,1) 0 2 = 0x0 :=
 theorem side02R : later (1,0) 0 2 = 0x0 :=
   (side_eq cache (1,0) right_mass right_cost).trans side02_checked
 
-#print axioms side02L
-#print axioms side02R
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

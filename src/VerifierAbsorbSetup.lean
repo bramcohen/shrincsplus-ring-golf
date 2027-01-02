@@ -80,5 +80,4 @@ theorem prepare (a : Live s u l v g i.val ys) (lo : g.head.val ≤ i.val) (hi : 
   · change w.getReg .x9 + 8#64 = _
     rw [ptr,sel,sel,Nat.mul_succ,BitVec.ofNat_add,BitVec.add_assoc]
 
-#print axioms prepare
 end Alias29.U2752.Verifier.Absorb

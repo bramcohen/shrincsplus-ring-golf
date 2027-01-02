@@ -36,7 +36,4 @@ theorem sliceFinal_eq : sliceFinal = finalCost := by
   funext a w unit q l t j m
   simp only [sliceFinal, finalCost, sliceNumerator_eq]
 
-#print axioms sliceNumerator_eq
-#print axioms sliceSplit_eq
-#print axioms sliceFinal_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim

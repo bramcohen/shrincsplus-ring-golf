@@ -38,6 +38,4 @@ theorem single_cap {a w : Path} {s i rad n age j : ℕ}
   obtain ⟨_,u,v,_,_,h⟩ := return_bound old r hit hi hj elapsed
   exact h.trans (Nat.mul_le_mul_right _ (by split <;> omega))
 
-#print axioms return_bound
-#print axioms single_cap
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.DeltaReturn

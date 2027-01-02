@@ -73,6 +73,5 @@ theorem Quote.released {t : ℕ} {d : ℤ} (ht : t ≤ 44) (lo : -2 ≤ d) (hi :
   rw [←f] at hs ⊢
   exact rateBound ht (loc x hx') lo hi hs
 
-#print axioms Quote.released
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.DestinationGuard

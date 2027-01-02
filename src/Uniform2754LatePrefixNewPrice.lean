@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
@@ -74,7 +73,6 @@ theorem new_price (z : Stable k q t u μ p D) (hw : w.hit q t u)
           have diff : (!c) ≠ Event.turn w.x t := by unfold c; cases Event.turn w.x t <;> decide
           simpa only [f,g,if_neg ne.symm,if_neg diff] using pay
 
-#print axioms new_price
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

@@ -46,6 +46,5 @@ theorem exactThree {H : Type} [Fintype H] (r : H → Run) (w : H → Rank) (t : 
       exact u (eq_univ_of_forall fun i => filter_subset (fun j => ¬P j) X
         (show i ∈ misses X P by rw [h]; exact mem_univ _))
     exact iff_of_false (ne _) (ne _)
-#print axioms exactThree
 end
 end Uniform2754.Block

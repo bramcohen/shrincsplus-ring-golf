@@ -16,7 +16,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired Paired.Forest Paths
 variable {j b : ℕ} {i : Fin 63} {z : Core k}
@@ -86,7 +85,6 @@ def singleRate (p : Packet k A (routeOf k z) j M g d inner) (hj : j<26)
     have h : targetCore j b z s.2 (target F u) := (spec F u).2.2.choose_spec.1
     let v := (p.changeTarget (samePrefix z _ (by omega) h.1.1 h.1.2)).actual (by omega)
     exact viaRank v (entry F u).d (ownerRank b s) rfl (fun _ => le_rfl)
-#print axioms singleRate
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

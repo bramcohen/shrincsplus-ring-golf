@@ -68,7 +68,5 @@ theorem start (l : L) (D : Finset (Tape45 u)) (same : ∀ y ∈ D, y.1 = o ↔ l
   rw [initial,if_neg h]
   exact ⟨h,rfl,fun y hy eq => h ((same y hy).mp eq)⟩
 
-#print axioms fresh_total
-#print axioms start
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

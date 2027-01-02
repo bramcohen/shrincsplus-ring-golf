@@ -54,6 +54,4 @@ theorem from_loader (kg sg : Image) (input : ShrincsGolf.Input size .verify) (h 
   rw [← Nat.add_assoc fuel _ i]
   exact full
 
-#print axioms ring
-#print axioms from_loader
 end Alias29.U2752.Verifier.RingCost

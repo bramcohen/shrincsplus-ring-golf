@@ -201,11 +201,4 @@ theorem run_ok (w : Digits n) (len : n ≤ 22) (width : ∀ i, w i ≤ 54)
     unpack (run w s z) = decode w s.toNat z.toNat :=
   runAt_ok (m := (n+1)/2) (n := n/2) (by omega) w (by omega) (by omega) width s z hs hz
 
-#print axioms divide_spec
-#print axioms quotient_eq
-#print axioms product_eq
-#print axioms selected
-#print axioms split_ok
-#print axioms run_ok
-
 end Uniform2752.Rank.WordScan

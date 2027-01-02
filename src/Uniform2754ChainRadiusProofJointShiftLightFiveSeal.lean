@@ -36,14 +36,9 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
-
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
 
-
 open WideFinal
-
 
 set_option Elab.async false
 set_option maxHeartbeats 20000000
@@ -88,7 +83,6 @@ theorem fiveMenus (F : FrontFivePending) (G : RearFivePending) :
     · exact billDue32
 
   exact paid ⟨w.x,by omega⟩
-#print axioms fiveMenus
 end FiveCandidate
 end Later
 end Reuse

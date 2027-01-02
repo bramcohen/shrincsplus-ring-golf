@@ -43,6 +43,5 @@ theorem Fast.Bound.census_sum {A : Fast.Factors} {u : ℕ}
   · rintro ⟨a,h,z⟩ _ ⟨b,f,g⟩ _ rfl rfl rfl
     rfl
 
-#print axioms Fast.Bound.census_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

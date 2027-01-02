@@ -211,13 +211,5 @@ theorem cellBounds (k : Fin 3) (i : Fin 28) (w : ι → ℚ) (ν : ι → Law C)
           mul_le_mul_of_nonneg_left this (hw0 j)
       _ = Load.unitCap k * (w j * qRoot a b (L j)) := by ring
 
-#print axioms rd_add
-#print axioms fee1_secant
-#print axioms diag1_le_half
-#print axioms diag1_le_env
-#print axioms Th_shift
-#print axioms root_fee
-#print axioms root_diag
-#print axioms cellBounds
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -41,7 +41,5 @@ theorem scheduled (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ)
   intro w hw
   obtain ⟨x⟩ := costs w hw
   exact priced hw x
-#print axioms priced
-#print axioms scheduled
 end
 end Short2755.Primary.Grid.Join.CoverageSplit

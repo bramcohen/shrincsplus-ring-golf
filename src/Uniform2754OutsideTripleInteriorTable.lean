@@ -58,6 +58,5 @@ def multiplier (n j : ℕ) : ℚ := value n j n 0 0
 
 theorem root (n j : ℕ) : (checked n j).price 0 0 0 = multiplier n j := rfl
 
-#print axioms checked
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Narrow

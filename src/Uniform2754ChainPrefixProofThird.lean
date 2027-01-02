@@ -10,27 +10,18 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 open _root_.Alias29.CDF
 variable (b : Fin 11) (c u k : ℕ) (p : Bool → ℕ) (m : Mask) (t : Quad) (R : ℕ)
 
 open _root_.Alias29 RapidRank
 variable (T L : ℕ) (d : Mask) (neg : Bool)
-
-
-
-
 
 namespace Third
 def seat (b : Fin 11) (x y z : ℕ) :=
@@ -84,7 +75,6 @@ theorem grabEq (e l : ℕ) (h : e+l ≤ 28) (i flag : Bool) (s : ℕ) :
   simp only [Prod.fst,Prod.snd] at a d
   simp only [readShort,grab,a,d,Kernel.unpackAt,show 28-(e+l)+e+l+1=29 by omega]
 
-#print axioms grabEq
 end Third
 end Mixed.Ending
 end

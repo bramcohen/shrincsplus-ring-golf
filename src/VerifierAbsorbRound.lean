@@ -87,5 +87,4 @@ theorem round (hc : Half.Layout im pc (FoldRound.body (some 0)))
   rw [tail.execute,evalWithAnswerFn_map,charge_charge,charge_charge,charge_charge]
   rfl
 
-#print axioms round
 end Alias29.U2752.Verifier.Absorb

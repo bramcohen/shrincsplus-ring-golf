@@ -23,7 +23,6 @@ theorem RouteLaw.integral (k : Fin 3) (j : ℕ)
   simpa only [Node.charge,Node.cap,rootNode,one_mul] using
     L.bound (Nat.zero_le _) _ (init o S)
 
-#print axioms RouteLaw.integral
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

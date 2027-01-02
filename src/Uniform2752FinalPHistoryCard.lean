@@ -118,6 +118,5 @@ theorem historyCard (k : Fin 3) (z : Reentry.Core k) (S : Finset (Reentry.Core k
     have h6 := h1'.trans (le_mul_of_one_le_left (by positivity) hp)
     simpa only [minHistoryMass] using h6
 
-#print axioms historyCard
 end
 end Uniform2754.ChainDetailed.Product

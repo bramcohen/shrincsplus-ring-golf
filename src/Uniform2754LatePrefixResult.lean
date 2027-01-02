@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
@@ -94,8 +93,6 @@ theorem Refines.helpers_eq (g : Legal k w.x w.y w.tr) (h : Legal k v.x v.y v.tr)
   have send : sends v.tr t = sends w.tr t := by funext i; unfold sends; rw [e.action]
   simp only [calendar,test,←center,send]
 
-#print axioms Refines.helpers_eq
-#print axioms Refines.move_eq
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

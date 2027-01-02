@@ -12,7 +12,6 @@ open Block
 attribute [local instance] records population
 attribute [local irreducible] edge lastBit roll token priceOne echo
 
-
 def send (x : Phys) (v : Path) (s : Index) (w : Word) : Vec := fun d =>
   if row s = 13 ∧ d.val=2 then topDigit s d else grant x v s w d
 def leaves (x : Phys) (v : Path) (t : ℕ) :=
@@ -80,7 +79,5 @@ theorem localExpansion (hi : layer i=0) (a : Item i x) (z : Shifts 14) :
   apply sum_congr rfl
   intro j _
   ring
-#print axioms localExpansion
-#print axioms endCount
 end
 end Short2755.Primary.Trio.Track.Sibling

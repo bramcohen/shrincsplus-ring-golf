@@ -79,7 +79,5 @@ theorem transfer (i : Fin 31) (x : Phys) (h : ordinaryTarget x seven)
     exactBill i x last ≤ total (load i) seven w last :=
   (paidRoutes i x last seven h).trans ((sum_le_sum price).trans
     (evaluate _ _ _ _ nn _ (validRoutes i x seven h)))
-#print axioms evaluate
-#print axioms transfer
 end
 end Short2755.Primary.Trio.Track.Block

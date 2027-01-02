@@ -40,5 +40,4 @@ theorem pairs_bound (h : Inventory r t s B d) (m mode : ℕ) (a c : Bool)
   rw [←rest_size h c mem]
   exact pool_rates h (erase_subset _ _) _ _
 
-#print axioms pairs_bound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

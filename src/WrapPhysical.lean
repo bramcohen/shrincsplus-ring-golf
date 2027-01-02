@@ -82,8 +82,5 @@ theorem oldHit (x : Phys) (e : Path → Prop) (p : Pattern) (h : ∀ v, e v → 
       (Nat.cast_le.mpr (fullLong _ _ _)) (by norm_num)) (by norm_num))
     rw [hmass]
     exact ⟨q.trans (by decide +kernel),fun _ => q.trans (by decide +kernel)⟩
-#print axioms oldHit
-#print axioms activeBit
-#print axioms feasible
 end
 end Short2755.Primary.Trio.Track

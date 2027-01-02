@@ -105,8 +105,5 @@ theorem shared (a t : Token) (h : a.1=t.1) :
     unfold side
     omega
 
-#print axioms inverted
-#print axioms foreign
-#print axioms shared
 end
 end Short2755.Primary.Trio.Track

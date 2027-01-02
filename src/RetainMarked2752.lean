@@ -16,7 +16,6 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 32000
 set_option exponentiation.threshold 65536
 
-
 def markedStates (q : ℕ) (front : Bool) : Finset Marked :=
   (range (q+1)).biUnion fun k =>
     (range (q-k+1)).biUnion fun x =>

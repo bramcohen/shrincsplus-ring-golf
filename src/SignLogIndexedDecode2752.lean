@@ -48,7 +48,6 @@ theorem ScanAt.salt_words (ready : ScanAt entry tree h mark fs i j s)
   simp only [message, block, query_word 1 (by decide) _ (show 2 < 8*1 by decide)] at hi
   exact ⟨lo, hi⟩
 
-
 /-- The actual visit prefix. The paid counter increment cannot wrap,
 including when there is no slot left for a retry. -/
 theorem ScanAt.attached (live : ScanAt entry tree h mark fs i j s)
@@ -73,6 +72,4 @@ theorem ScanAt.attached (live : ScanAt entry tree h mark fs i j s)
       show (1 : Word).toNat = 1 from rfl]
     omega
 
-#print axioms ScanAt.salt_words
-#print axioms ScanAt.attached
 end Alias29.U2752.LogCap

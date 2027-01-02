@@ -138,9 +138,5 @@ theorem quoteClosed {m d c : ℚ} (hm : 0 ≤ m) (hc : 0 < c) :
   field_simp
   <;> ring
 
-#print axioms normalized
-#print axioms tight
-#print axioms binomial
-#print axioms quoteClosed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins

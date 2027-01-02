@@ -13,10 +13,7 @@ open Reentry.Uniform2754.HighSource.Return.OrbitBill
 open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 
-
 open Reentry.Uniform2754.HighSource
-
-
 
 open Reentry.Partial Reentry.Uniform2754.HighSource
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
@@ -24,7 +21,6 @@ open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 open Cover
 namespace Moments
-
 
 theorem pathsUnique (h cap n : ℕ) (l r : ℤ) : (routes h cap n l r).Nodup := by
   induction n generalizing l r with
@@ -155,9 +151,6 @@ theorem codedEq (p : Fin 44) (d B : ℕ) (hd : d≠0) : evaluate p d B=coded p d
   have a : d-1-(g.length-1-i.val)=i.val := by omega
   have e : g.length-1-i.val=0 ↔ i.val+1=g.length := by omega
   simp only [adm,used,middle,a,e]
-#print axioms lowEq
-#print axioms highEq
-#print axioms codedEq
 
 end Moments
 end Census
@@ -175,17 +168,12 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
-
 
 open Census.Packed
 
 namespace Invoice
 open Census (Group Tick)
-
 
 open Census.Moments
 
@@ -232,8 +220,6 @@ theorem Cert.poolReady (H : Cert p b) (hi : n≤28) {r : ℕ} (hw : w.x+w.y+w.z�
     Dominates (n:=n) b u w (Census.totalBill k p (Census.coarse b.val))
       (bill (job p (scheduled p) n r) (denominator n)) :=
   H.jobBill (scheduledOk p) hi hw
-#print axioms Cert.fineReady
-#print axioms Cert.poolReady
 
 theorem scheduledPair (p : Fin 44) {d : ℕ} (hd : d∈degrees p) :
     scheduled p d=Census.Packed.price (2^72) p d := by
@@ -257,9 +243,6 @@ theorem Cert.allFine (H : Cert p b) (n : ℕ) (w : Window) :
 
 theorem Cert.allPooled (H : Cert p b) (n r : ℕ) :
     packed n r p = job p (scheduled p) n r := (jobEq H (scheduledOk p) n r).symm
-
-#print axioms Cert.allFine
-#print axioms Cert.allPooled
 
 end Invoice
 end

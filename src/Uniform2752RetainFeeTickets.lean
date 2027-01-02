@@ -320,10 +320,5 @@ theorem feeFineInt_nonneg (q : ℕ) (d : Fin 4) (m v : Mask) (K h s p y : ℕ) :
   mul_nonneg (Nat.cast_nonneg _) (sum_nonneg fun _ _ => sum_nonneg fun _ _ => sum_nonneg fun _ _ =>
     mul_nonneg (frontMaskInt_nonneg ..) (rearMaskInt_nonneg ..))
 
-#print axioms fee_le_fineInt
-
-#print axioms feePlus_le_int
-#print axioms feeUnit_le_int
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

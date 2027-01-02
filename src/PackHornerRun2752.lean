@@ -143,9 +143,4 @@ theorem run (pc : s.pc = 27032) (base : s.getReg .x5 = 0x72000)
   rw [MachineState.getReg_setPC, show v = u.setPC 27080 from rfl, MachineState.getReg_setPC]
   exact out.regs r h
 
-#print axioms invalid
-#print axioms overflow
-#print axioms run
-#print axioms copied
-
 end Alias29.U2752.Signer.PackHorner

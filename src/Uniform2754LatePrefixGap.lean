@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 open PairPrice
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n}
@@ -65,8 +64,6 @@ theorem service_gap (h : Legal k x y tr) {u : Fin j} {z : Bool}
   obtain ⟨far,site,bit,lift⟩ := serves_pin _ _ _ _ (h.single u i z e).2.2
   exact ⟨far,gap_eq (by rw [direct_size]; split_ifs <;> decide) lift,site,bit⟩
 
-#print axioms service_gap
-#print axioms pair_gap
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

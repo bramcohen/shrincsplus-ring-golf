@@ -67,7 +67,6 @@ theorem tariffHist {w : Window} {E L u s μ R : ℕ} {freq : Code → ℕ} {F : 
   rw [shareTable ok hi u m s μ b A eb rfl (by omega) (tableDefault n d m s μ b A)]
   exact (reachableLookup (A:=A) freq (by omega) eb rfl (pay b lim A ha)).trans
     ((le_max_right _ _).trans bound)
-#print axioms tariffHist
 end Joint
 end LatePair
 end Duty

@@ -99,8 +99,5 @@ theorem prod_mono (μ1 μ2 : H → Site → ℚ) (hn1 : ∀ h s, 0 ≤ μ1 h s) 
   have := key univ
   simpa only [h0, h1] using this
 
-#print axioms fill_dot
-#print axioms fill_lift
-#print axioms prod_mono
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

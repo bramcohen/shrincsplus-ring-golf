@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 def Safe (xs : List Half) := ∀ p ∈ xs, 0 ≤ p
 def Below (xs ys : List Half) :=
   ∀ F : ℕ → ℕ → ℚ, (∀ a l, 0 ≤ F a l) → ∀ a l, schedule xs F a l ≤ schedule ys F a l
@@ -63,6 +62,5 @@ theorem attach {xs ys rs ts : List Half} (s : Safe xs) (st : Safe ts)
     rw [←app,←app,reorder swap,reorder sw,app,app]
     exact h _ (pos ts st F f) a l)
 
-#print axioms attach
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

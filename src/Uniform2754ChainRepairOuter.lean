@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Plan
 variable {q z j m : ℕ} {p : ℚ} {i : Fin 63} {y : ℤ} {xs : Demand n} {s : Finset Spot}
 variable (d : Plan n k r j i y xs)
@@ -102,8 +101,6 @@ theorem firstPrice {c : ℚ} (h : 1≤c) (lo : 29≤n) (hi : n≤73) (path : Rou
     d.weight c ≤ p*d.terms c (fun _ => 1) 0 := by
   refine (d.window h (fun _ => p) (fun _ s => d.basic lo hi s path)).trans (le_of_eq ?_)
   rw [d.zeroTerm,←sum_mul,mul_comm]
-#print axioms firstPrice
-#print axioms regrouped
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -84,5 +84,4 @@ theorem forward (price : Price) (r : Row) (a h m : Nat) (f : Nat → State → �
   rw [value_terminal, Nat.cast_zero, zero_add]
   exact endBound
 
-#print axioms forward
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

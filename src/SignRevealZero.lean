@@ -157,5 +157,4 @@ theorem run (pc : entry.pc = 0x744c) (base : entry.getReg .x2 = 0x18d0)
   rw [finish.base]
   exact frame _ (.inl (by decide))
 
-#print axioms run
 end Alias29.U2752.Signer.Scan.Reveal.Zero

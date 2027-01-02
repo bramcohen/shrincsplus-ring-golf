@@ -236,22 +236,4 @@ theorem recover_pathField (k : Fin 4) (i : Fin 36) {x current : Nat} (hx : x < 1
     recover (pathMod k i) (pathField k i x hx).val current = x :=
   (path_roundtrip k (pathMod_mem k i) hx label).2
 
-#print axioms flatten_ofFn_single
-#print axioms spec_congr
-#print axioms spec_sig
-#print axioms layout_eq
-#print axioms layout_radices
-#print axioms low_radix
-#print axioms high_radix
-#print axioms high_fits
-#print axioms fits
-#print axioms pack_toNat
-#print axioms layout_length
-#print axioms fields_length
-#print axioms unpack_pack
-#print axioms pack_injective
-#print axioms unpack_eq_some_iff
-#print axioms unpack_eq_none_iff
-#print axioms pathMod_mem
-#print axioms recover_pathField
 end Alias29.U2752.Wire

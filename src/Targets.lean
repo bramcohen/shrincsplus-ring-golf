@@ -130,5 +130,4 @@ theorem priced {m : Mode} {w : Row} (hw : w ∈ tightTable) (i : Evidence m w) :
     unfold D at hp
     field_simp at hb ⊢
     linarith only [hb,mul_le_mul_of_nonneg_right hp hd.le]
-#print axioms priced
 end Short2755.Primary

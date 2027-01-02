@@ -67,8 +67,5 @@ theorem Front.selectedOfRecords (f : Front x d w y u z a b) (launch : Launch x d
   obtain ⟨r,⟨hist⟩⟩ := records
   exact hist.selected f launch k
 
-#print axioms CreationTable.joined
-#print axioms CreationTable.selected
-#print axioms Front.selectedOfRecords
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

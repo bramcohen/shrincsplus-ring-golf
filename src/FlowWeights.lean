@@ -56,6 +56,5 @@ theorem clearSum (hm : 52 ≤ m) (h : represents t k r n w a) :
   simp_rw [clearEdge t k r n w a e m hm h]
   rw [←sum_div,←mul_sum,←Int.cast_sum,dotTotal _ _ hm]
 
-#print axioms clearSum
 end
 end Short2755.Primary.Trio.Track.Block.Flow

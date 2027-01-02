@@ -369,8 +369,4 @@ theorem finish_tip (hc : CodeAt im p code) (pc : s.pc = p)
   obtain ⟨u,run,x⟩ := (tipSite hc).finish_tip (filterSite hc) pc mode tip
   exact ⟨u,run,x.pc,x.cursor,x.mode,x.regs,x.complete,x.used,x.data,x.words,x.mem⟩
 
-#print axioms finish_list
-#print axioms tip_out
-#print axioms finish_tip
-
 end Alias29.U2752.TopBatch

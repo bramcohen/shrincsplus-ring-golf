@@ -139,9 +139,4 @@ def decoded {l : Fin 4} {r : Nat} (hr : r < newNX l.val) (i : Fin 9)
     Chain im ⟨before, fee+21, after⟩ (w.start d k) (d k) A B :=
   chain (fun _ => fits _) (endpoint hr (Fin.natAdd (layer l.val).plain i)).2 site
 
-#print axioms Selected.ready
-#print axioms Ready.advance
-#print axioms Selected.round
-#print axioms chain
-#print axioms decoded
 end Alias29.U2752.FoldRound

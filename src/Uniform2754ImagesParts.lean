@@ -31,6 +31,4 @@ def midCode : Codec Bits Mid :=
     ((identityC _).pair (combine 16 2)).thenDo (combine _ _)
   (((common 2 133).thenDo (number _)).thenDo
     (resize (show (List.replicate 133 2).prod = 2^128*(16*2) by decide +kernel))).thenDo m.flip
-#print axioms parts
-#print axioms midCode
 end Alias29.U2754.Images.Format

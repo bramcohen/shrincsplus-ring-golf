@@ -17,7 +17,6 @@ open ShrincsGolfCandidate.Bgs4.Ext2899.R97 (ind detGame detBad)
 open OracleComp OracleSpec OracleComp.EvalDist
 open scoped ENNReal
 
-
 open scoped Classical
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97 (ev_const probEvent_eq_ev_ind ind_of ind_of_not)
 def padded (q : ℕ) (p : ℚ) :=
@@ -62,6 +61,5 @@ theorem padBound (q : ℕ) (low : 1 ≤ q) :
     rw [if_neg h,if_neg h,if_neg h]
     simp only [padded,show ¬ (100:ℕ) ≤ 1 by decide,if_false,Nat.cast_one] at c
     linarith only [c,e]
-#print axioms padBound
 end
 end Short2755.Primary.RootGame.CellChoice.Build

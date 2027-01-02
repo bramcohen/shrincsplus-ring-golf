@@ -183,6 +183,4 @@ theorem Built.disclose (a : Built h s t g j X) (entry : HT3Disclose.Entry u)
   have bank := a.bank; rw [← pick] at bank
   exact HT3Disclose.run entry d (Top.leaf_shape _ _ _) (bank.selected kept d)
 end
-#print axioms run
-#print axioms Built.disclose
 end Alias29.U2752.Signer.HT3Marks

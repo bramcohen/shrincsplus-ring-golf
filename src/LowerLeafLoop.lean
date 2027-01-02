@@ -95,6 +95,4 @@ theorem all_chains (h : Hash) (c : AtChain l s flag n 0) (pos : 0 < n) (bound : 
       Via l h flag n 0 s t ∧ AtChain l t flag n (chains l) :=
   walk h c pos bound (chains l) (Nat.zero_add _)
 
-#print axioms all_chains
-#print axioms Via.frame
 end Alias29.U2752.LowerLeaf

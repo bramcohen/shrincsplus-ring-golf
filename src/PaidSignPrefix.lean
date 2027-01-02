@@ -94,8 +94,6 @@ theorem signing :
     s.budgetMoment sk .sign BUDGET_SIGN ≤ (2 : ENNReal)^COMPRESSION_TAIL_PARAMETER :=
   e.toEvidence.signing
 
-#print axioms toEvidence
-#print axioms signing
 end PrefixEvidence
 end
 end Alias29.U2752.PaidSign

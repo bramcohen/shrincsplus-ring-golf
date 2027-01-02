@@ -69,7 +69,5 @@ theorem remaining {a b : ℕ} :
       envelope (scaledOut a) (scaledOut b) x := by
   unfold transfer
   simp_rw [exactDP]
-#print axioms exactDP
-#print axioms remaining
 end
 end Short2755.Primary.Trio

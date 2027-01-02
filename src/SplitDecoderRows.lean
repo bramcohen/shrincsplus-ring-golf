@@ -67,6 +67,4 @@ theorem both (h : RankFront.Loaded s) (l : Fin 4) :
     rw [Nat.zero_add]
     exact h.right l i
 
-#print axioms separated
-#print axioms both
 end Alias29.U2752.SplitDecoder

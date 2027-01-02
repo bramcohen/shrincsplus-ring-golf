@@ -14,5 +14,4 @@ theorem numerator_one_checked (c : ℕ) (hc : c ≤ 77) :
   rw [one_eq c hc]
   exact of_decide_eq_true (List.all_eq_true.mp one_checked c (List.mem_range.mpr (by omega)))
 
-#print axioms numerator_one_checked
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Linear

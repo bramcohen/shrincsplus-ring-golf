@@ -98,7 +98,5 @@ theorem prefixMarks (x : Phys) (v : Path) (f : Tape)
   simp only [pattern,decide_eq_true_eq]
   split <;> assumption
 
-#print axioms prefixMarks
-#print axioms lastFree
 end
 end Short2755.Primary.Trio.Track

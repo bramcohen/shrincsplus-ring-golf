@@ -38,7 +38,5 @@ theorem selected (w : Row) (g : ℚ → ℚ) (hg : ∀ x, 0 ≤ x → 0 ≤ g x)
   · exact le_rfl
   · exact hg _ (umean_nonneg (fun x => RootPrice.nn _ _ _))
 
-#print axioms transfer
-#print axioms selected
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.RootInput

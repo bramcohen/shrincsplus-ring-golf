@@ -55,8 +55,5 @@ theorem support_phi (p : X → Path) {ι : Type} (T : Finset (H → X)) (C : Fin
   rw [fiber_sum]
   exact sum_congr rfl fun e _ => by rw [pi_count]
 
-#print axioms fiber_sum
-#print axioms pi_count
-#print axioms support_phi
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

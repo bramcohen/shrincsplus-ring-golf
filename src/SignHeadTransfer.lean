@@ -66,6 +66,4 @@ theorem OwnerInputs.sources {f : SaltRecords p a old d s}
   (keep.trail (f := f) seen).sources (keep.bounds (f := f) data) hit
     (keep.earlier earlier) opening
 
-#print axioms OwnerInputs.trail
-#print axioms OwnerInputs.sources
 end Alias29.U2752.Signer.Scan.Attached.Route

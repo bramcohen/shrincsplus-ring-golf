@@ -72,10 +72,4 @@ theorem extra_buckets (p : Nat → BinKey → Bool) (n q r : Nat)
   refine congrArg List.sum (List.map_congr_left fun k _ => ?_)
   exact G_congr q r caps i h k _ _ (fun x => mem_dedup x _)
 
-#print axioms retain
-#print axioms bucket_filter
-#print axioms partition_sum
-#print axioms splitSum_eq
-#print axioms extra_buckets
-
 end Uniform2752FrontBuckets

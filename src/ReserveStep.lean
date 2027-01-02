@@ -63,6 +63,5 @@ theorem step {I : Type} [Fintype I] {q : ℕ} {a : Trial I q} {p : ℚ} {w : Row
     (hp : Flex.payAll r ≤ budget w) : p ≤ q*(targetRate/2^127) :=
   stepAt hw lo hi h bd (budget w) (valid w hw).2 hp
 
-#print axioms step
 end
 end Short2755.Primary.RootGame.Reserve

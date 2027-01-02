@@ -13,7 +13,6 @@ set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 
-
 open TopSeek
 variable {s t : MachineState} {h : Height} {p b : Word} {k f z n o : Nat}
 
@@ -111,6 +110,4 @@ theorem Target.entry (target : Target h p k f z n o) (a : NextReady h t)
   · rw [number]; cases target <;> decide
   · cases target <;> decide
 
-#print axioms NextReady.reach
-#print axioms Target.entry
 end Alias29.U2752.Signer.Scan.Stores.Owner

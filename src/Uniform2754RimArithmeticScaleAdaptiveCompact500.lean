@@ -220,6 +220,4 @@ theorem routes_ok : Covers [5,4,3,2] (0, 0) routes := by
   apply covered bank5 bank3 (0, 0) _ ready_ok
   rw [literalJobs_eq, order_ok]
 
-#print axioms order_ok
-#print axioms routes_ok
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive.Support500

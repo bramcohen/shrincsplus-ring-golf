@@ -105,6 +105,5 @@ theorem omitContinue (D : SkipBudget) (nn : ∀ a, 0 ≤ W a) (apart : Apart k t
       rw [if_pos q]
     exact ite_nonneg (nn a) le_rfl
 
-#print axioms omitContinue
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

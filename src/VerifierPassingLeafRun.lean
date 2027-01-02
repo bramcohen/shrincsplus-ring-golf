@@ -23,5 +23,4 @@ theorem Done.leaf_run (pe : Done s u y h a w l v) :
   obtain ⟨z,ld,exec⟩ := pe.eval_leaf
   exact ⟨z,ld,(LoadedPath.of_exact exec).2⟩
 
-#print axioms Done.leaf_run
 end Alias29.U2752.Verifier.PairsEnd

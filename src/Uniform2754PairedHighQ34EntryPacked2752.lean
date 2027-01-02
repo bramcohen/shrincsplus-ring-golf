@@ -20,8 +20,5 @@ def starts64 : List Nat := startsAt 2 34
 def entry64 := (List.range 35).all fun n => (List.range 2).all fun f =>
   decide (sharing registered 64 0 (memo Q34B1U64.output) false false f n 0 0 0 0 ≤ starts64.getD n 0)
 theorem ok64 : entry64 = true := by decide +kernel
-#print axioms ok16
-#print axioms ok32
-#print axioms ok64
 end
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q34Entry

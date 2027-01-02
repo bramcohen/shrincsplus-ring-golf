@@ -123,5 +123,4 @@ theorem Invariant.fetched (inv : Invariant l s) (op : fetch Signer.image s = som
       exact ok
   next => cases old
 
-#print axioms Invariant.fetched
 end Alias29.U2752.SignerLog.Leaf

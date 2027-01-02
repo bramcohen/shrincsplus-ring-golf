@@ -49,9 +49,6 @@ theorem Safe.put (ok : Safe s) (r : Reg) (v : Word) (a : r ≠ .x1) (b : r ≠ .
     (go : flow s.pc p = true) : Safe ((s.setReg r v).setPC p) :=
   ok.move go rfl (both s r v a b).1 (both s r v a b).2
 
-#print axioms Safe.move
-#print axioms both
-#print axioms Safe.put
 theorem Safe.next {m : Micro} (ok : Safe s) (check : allowed s.pc m = true)
     (step : m.exec s = some t) : Safe t ∨ t.pc = 0x74ac := by
   cases m <;> simp only [allowed, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq,
@@ -92,5 +89,4 @@ theorem Safe.next {m : Micro} (ok : Safe s) (check : allowed s.pc m = true)
       rw [back.2] at bad
       contradiction
 
-#print axioms Safe.next
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Pack

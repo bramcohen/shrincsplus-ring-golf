@@ -107,7 +107,4 @@ theorem lower_run (r : PathBudget.Tree s sig i.castSucc)
       congr 1
       omega
 
-#print axioms climb_run
-#print axioms Next.cursor
-#print axioms lower_run
 end Alias29.U2752.Verifier.PathFull

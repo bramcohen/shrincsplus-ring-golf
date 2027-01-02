@@ -55,5 +55,4 @@ theorem fastEq (k : Fin 3) (m n : Mask) (t u : Word) :
     dotEq _ _ (farB _) (farB _), together,joinCounts]
   split_ifs <;> simp only [sum_add_distrib]
 
-#print axioms fastEq
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

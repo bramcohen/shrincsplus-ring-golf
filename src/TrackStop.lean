@@ -25,6 +25,5 @@ theorem endStop (x : Phys) (y : ℕ) (eq : y=wanted x ∨ y=other x) :
   · obtain ⟨e,h,k,s⟩ := difference x
     exact ⟨e,⟨h,k⟩,s⟩
 
-#print axioms endStop
 end
 end Short2755.Primary.Trio.Track

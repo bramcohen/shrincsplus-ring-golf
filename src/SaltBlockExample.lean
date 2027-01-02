@@ -112,8 +112,4 @@ theorem fromLoader (kg vf : Image) (sk : SecretKey) (m : Message) (h : Hash) :
     (show image.byteSize < MAX_PROGRAM_BYTES by decide)
   exact ⟨init.inputs, first _ init.pc h⟩
 
-#print axioms load
-#print axioms scan
-#print axioms first
-#print axioms fromLoader
 end Alias29.Contest.SaltWire.Machine.Example

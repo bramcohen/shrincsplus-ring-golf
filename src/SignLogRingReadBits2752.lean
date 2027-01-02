@@ -62,8 +62,4 @@ theorem Retained.menuTurns (r : Retained x d₀ w₀ z₀ s i) (f : Front x d w 
       ringDirection,r.routeWord f launch]
   exact ⟨read 0 (by decide),read 1 (by decide)⟩
 
-#print axioms Retained.routeWord
-#print axioms ringBits
-#print axioms ringDirection
-#print axioms Retained.menuTurns
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

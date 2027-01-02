@@ -68,7 +68,6 @@ theorem State.join_metered (v : State b E T A j s H) (code : HT3.Matched.Blocks 
   · simp only [out.pc,TopBatch.combinePC,seek_pc,show j - 1 = 1 ↔ j = 2 by omega]
   · simp only [out.mode,show j - 1 = 1 ↔ j = 2 by omega]
 
-
 theorem State.down_metered (code : HT3.Matched.Blocks im b) (n : ℕ) (hi : n ≤ 822)
     (v : State b E T A (n+1) s H) :
     SimRun im s (batchDown T n H) (Meter.budget n)
@@ -80,7 +79,4 @@ theorem State.down_metered (code : HT3.Matched.Blocks im b) (n : ℕ) (hi : n �
   next h => exact st.tip_metered code h hj
   next h => exact st.join_metered code lo (by omega)
 
-#print axioms State.tip_metered
-#print axioms State.join_metered
-#print axioms State.down_metered
 end Alias29.U2752.Top.Mem.SignerHeap

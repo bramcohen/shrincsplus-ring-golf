@@ -63,7 +63,4 @@ def equalMean {w : Row} (hw : w ∈ tightTable) {price extra : ℚ}
     unfold selectM at hc room
     linarith only [hc,room]
 
-#print axioms equalMean
-#print axioms capTable
-#print axioms remaining
 end Short2755.Primary.Continuation

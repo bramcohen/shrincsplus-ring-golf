@@ -12,5 +12,4 @@ theorem jointEq (u b q D : ℕ) (B : Rates) :
     funext (sharingEq registered registered_ok u b B false true f k 0 0 d)
   simp only [step,mixed,canonEq,skipEq,sparseEq,sharingEq registered registered_ok,ite_self,
     price,tailCost,high]
-#print axioms jointEq
 end Alias29.PairLite.Tape.P1

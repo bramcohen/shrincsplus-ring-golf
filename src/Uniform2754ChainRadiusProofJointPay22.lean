@@ -69,7 +69,6 @@ theorem fromPayments (paid : ∀ p ≤ 6, ∀ D, 2 ≤ D → D ≤ 8-p → _root
   rw [totalEq22 p D hp hd]
   exact paid p hp D hlo hd
 
-#print axioms fromPayments
 end Joint
 end LatePair
 end Duty

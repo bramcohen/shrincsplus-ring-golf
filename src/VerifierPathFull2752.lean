@@ -100,7 +100,4 @@ theorem cycles_le {α : Type} {r : Report α} (p : Limits k l r) : r.cycles ≤ 
   have cap : ∀ k l : Fin 4, treeOrdinary k l + 130 * treeBlocks k l ≤ 2500 := by decide +kernel
   exact (Nat.add_le_add p.ordinary (Nat.mul_le_mul_left _ p.blocks)).trans (cap k l)
 
-#print axioms lower_limits
-#print axioms top_limits
-#print axioms cycles_le
 end Alias29.U2752.Verifier.PathFull

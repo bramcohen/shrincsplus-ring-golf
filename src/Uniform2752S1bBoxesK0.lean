@@ -117,7 +117,5 @@ theorem boxK0_3_valid (z : Fin 11) (hz : representative z = 1) :
   exact cell_bound z supportK0 (some 3) poly1K0 255 13 14 19 tK0_3
     (radix1 z hz) (poly1K0_eq z hz (some 3)) checkedK0_3 c h m i hc hh hm (by omega) hi'
 
-#print axioms boxK0_none_valid
-#print axioms boxK0_3_valid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank.Packed.S1b

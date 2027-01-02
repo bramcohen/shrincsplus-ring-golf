@@ -21,7 +21,6 @@ theorem pack {q D m : ℕ} {B : Rates} {C : Columns}
   rw [joinedStepEq,e,sparseRollEq] at a
   rw [sparseRollEq,roll]
   exact a
-#print axioms pack
 
 theorem test_merge {B : Rates} {C : Columns} {lo a b : ℕ}
     (ha : test B C lo a = true) (hb : test B C (lo + a) b = true) :
@@ -34,12 +33,10 @@ theorem test_merge {B : Rates} {C : Columns} {lo a b : ℕ}
   · exact List.all_eq_true.mp ha j (List.mem_range.mpr h)
   · have e := List.all_eq_true.mp hb (j - a) (List.mem_range.mpr (by omega))
     rwa [show lo + a + (j - a) = lo + j by omega] at e
-#print axioms test_merge
 
 theorem cut_all {B : Rates} {C : Columns} (h : test B C 0 9 = true) :
     ∀ i : Fin 9, test B C i.val 1 = true :=
   fun i => cut h i.val (Nat.zero_le _) (by omega)
-#print axioms cut_all
 
 abbrev tm {B : Rates} {C : Columns} {lo a b : ℕ} := @test_merge B C lo a b
 

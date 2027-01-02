@@ -47,6 +47,4 @@ private def raw : Nat :=
 def parts : List Nat := eval% ((List.range 160).map fun i =>
   (raw >>> (2048*i)) % 2^2048)
 
-#print axioms pack
-#print axioms parts
 end Alias29.U2752.Signer.Payload

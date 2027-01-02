@@ -97,9 +97,4 @@ theorem Run.loop_iff {Pl Out : Type} {J : Job Pl Out} {sk : SecretKey} {m : Mess
         fuel slots fuel 0 [])).isNone = true :=
   run.none_iff room |>.trans (gaveUp_iff J m _ fuel slots h fuel 0 [] (Nat.zero_le _)).symm
 
-#print axioms Run.simulates
-#print axioms Run.close
-#print axioms Run.cost
-#print axioms Run.none_iff
-#print axioms Run.loop_iff
 end Alias29.U2752.SignLoop.Counter

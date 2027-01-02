@@ -48,7 +48,6 @@ theorem agrees {q z : ℕ} (fit : viable q z B k x b ys) (h : whenPaid k B x b y
   have l : 36≤u := h.1
   have nm : i∉marksOf ys.2 := fun w => d (mem_union.mpr (Or.inr w))
   rw [if_neg (absent (by omega)),if_neg (not_or.mpr ⟨nm,not_lt.mpr l⟩),if_neg d]
-#print axioms agrees
 end Timing
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

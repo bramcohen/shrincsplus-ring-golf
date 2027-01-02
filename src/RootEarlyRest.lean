@@ -30,6 +30,5 @@ theorem reduced {q : ℕ} (a : Trial I q) (hw : w ∈ tightTable)
     mul_nonneg (a.tape.pos i) (sum_nonneg fun j _ => hn j i)
   apply earlyFromPool a hw law hn hz num b cover
   nlinarith only [rest,joint,pow_le_pow_left₀ h0 h 2]
-#print axioms reduced
 end
 end Short2755.Primary.RootGame

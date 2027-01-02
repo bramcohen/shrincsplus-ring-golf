@@ -82,7 +82,4 @@ theorem picked_field (T : Leaves) (a c : Tree) (w : MachineState)
   obtain ⟨⟨s, ro⟩, sv⟩ := h
   exact ⟨0, 0, w, le_rfl, le_rfl, Steps.refl w, ro.2.2.2, sv⟩
 
-#print axioms first_field
-#print axioms picked_field
-
 end Alias29.U2752.Top.Mem

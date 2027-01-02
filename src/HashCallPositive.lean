@@ -16,5 +16,4 @@ theorem Riscv.hashCall_cycles_pos (state : RiscvZkvm.Rv64.MachineState) :
     0 < ORACLE_QUERY_RISCV_CYCLES * (hashInput state).blocks :=
   Nat.mul_pos (by decide) (Riscv.hashInput_blocks_pos state)
 
-#print axioms Riscv.hashCall_cycles_pos
 end ShrincsGolf

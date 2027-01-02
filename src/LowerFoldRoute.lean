@@ -173,5 +173,4 @@ theorem route (pc : s.pc = start m) :
     have h := later_run (s := t) (m := m) (by rw [next,if_neg ne]; cases m <;> rfl)
     cases m <;> exact h
 
-#print axioms route
 end Alias29.U2752.LowerFold

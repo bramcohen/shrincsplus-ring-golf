@@ -325,17 +325,5 @@ theorem gives_up_job_gate {Out : Type} {s : MachineState} {m : Message} {mark : 
       (fun r => Uniform2752.Loop.message_eq loaded r) h (G.family h (nolost h)))
     (fun x => by first | exact readyStrong_start s mark visit _ x (nolost _) | exact ⟨⟨by simp, le_rfl⟩, trivial, nolost _⟩ | (dsimp only [candidate_strong]; exact ⟨⟨by simp, le_rfl⟩, trivial, nolost _⟩))
 
-#print axioms candidate_strong
-#print axioms gives_up_job_gate
-
-
-#print axioms established_mono
-#print axioms readyStrong_start
-#print axioms readyStrong_length
-#print axioms readyStrong_next
-#print axioms Gate.good_table
-#print axioms Gate.good_free
-#print axioms Gate.ungated
-#print axioms family_part_gate
 end
 end Uniform2752.GiveUp

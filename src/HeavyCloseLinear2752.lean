@@ -50,8 +50,6 @@ theorem source_eq {r : Row} {t : ℕ} (cl : closing r t = true)
   · exact mul_zero _
   simp only [mul_list_sum,List.map_map,Function.comp_def,perMove,get_fees,Nat.cast_mul,mul_assoc]
 
-#print axioms linear_add
-#print axioms source_eq
 end ClosePool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

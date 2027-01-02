@@ -99,7 +99,6 @@ theorem shiftWindow (h : has r 4 ↔ m.Nonempty) (t : Describes b g w) :
   · have k := t.capY.1
     unfold badgeFits;dsimp;split_ifs <;> omega
   dsimp;omega
-#print axioms shiftWindow
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

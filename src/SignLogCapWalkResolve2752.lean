@@ -87,5 +87,4 @@ theorem resolvePrice (r : Quarter o i k j n (header entry) s)
     exact ⟨a,pre.weaken (by decide) (by decide),pa,ha,sa.cache cache,sa.keep,congrFun ma _,congrFun ma _,
       fun eq => hit ((congrFun ma _).symm.trans eq)⟩
 
-#print axioms resolvePrice
 end Alias29.U2752.Signer.MenuMiss

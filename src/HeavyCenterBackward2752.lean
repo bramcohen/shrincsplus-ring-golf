@@ -53,9 +53,5 @@ theorem center_root (r : Row) (z : Key) (pos : 0 < r.width) :
   (root_bound r pos _ (centerBack_nn _ _ _)).trans
     (div_le_div_of_nonneg_right (center_forward r z) (by positivity))
 
-#print axioms centerBack_nn
-#print axioms centerFuture_step
-#print axioms center_forward
-#print axioms center_root
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

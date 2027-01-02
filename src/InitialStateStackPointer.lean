@@ -38,7 +38,4 @@ theorem initialState_getReg_other (submission : Submission) (program : Program)
     MachineState.getReg_writeBytesAsWords]
   cases r <;> rfl
 
-#print axioms initialState_pc
-#print axioms initialState_getReg_other
-#print axioms initialState_getReg_sp
 end ShrincsGolf

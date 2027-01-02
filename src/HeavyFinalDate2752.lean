@@ -42,5 +42,4 @@ theorem finalDate_closed :
       ∀ j ∈ Ico 36 44, W k (i + 1) * prob (i + 1) (deepAt j k (i + 1)) ≤ dateCap k (i + 1) j :=
   final_of_loads bare valid_bare finalCut finalWQ finalWQ_eq allLoads_ok
 
-#print axioms finalDate_closed
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort

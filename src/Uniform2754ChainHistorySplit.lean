@@ -9,7 +9,6 @@ set_option maxRecDepth 15000
 variable {X : Type} {u : ℕ} {p : X → Path} {id : X → Fin u} {w : Path}
   {S T : Finset X} {M : ℚ} {g : Status}
 
-
 -- A pricing proxy only. No substitution of physical histories or cohort advances.
 def proxy : Status → Status
   | .released a i rad tag =>
@@ -58,6 +57,5 @@ theorem splitTerminal [DecidableEq X] (hu : Width u) (hw : (w.site 0).val < u)
   exact terminalFrom (t:=proxy ∘ G) hu hw old (fun j => splitLaw hu hw (old j) (og j)) sq
 
 end
-#print axioms splitTerminal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.ChainHistory

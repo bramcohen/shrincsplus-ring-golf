@@ -60,7 +60,5 @@ theorem LowerMachine.local_order {hdr : Header D (rowIndex l) p b c}
   exact (steps v ok clear).failure (fits_credit _ l) (lower_miss l bad)
 
 end
-#print axioms fits_credit
-#print axioms LowerMachine.local_order
 
 end Alias29.U2752.SignerLog.Scan.TargetStages

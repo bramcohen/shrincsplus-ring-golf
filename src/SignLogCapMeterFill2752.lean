@@ -295,8 +295,4 @@ theorem fill_run (c : CodeAt im base TopSeek.code) {T : Leaves} {P : Nat} {sl sr
       exact ⟨fo, by rw [e, e1]; exact (straight run).add empty_cost,
         by rw [e, e1]; unfold Credit; simp only [ExecCost.add]; omega⟩
 
-#print axioms draw_cont
-#print axioms idle_fill
-#print axioms fill_run
-
 end Alias29.U2752.Top.Mem.Meter

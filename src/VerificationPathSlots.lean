@@ -73,7 +73,4 @@ def regroup (a b : Fin 2) (X : Type) : Codec (Fin 36 → X) (Slot a b → X) whe
   read f := funext fun k => congrArg f (address_locate a b k)
   write f := funext fun s => congrArg f (locate_address s)
 
-#print axioms wire_groups
-#print axioms locate_address
-#print axioms regroup
 end Alias29.U2752.PathSlots

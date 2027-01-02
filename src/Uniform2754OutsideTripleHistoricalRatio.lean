@@ -31,6 +31,5 @@ theorem ratioMono (c : ℚ) (hc : 1 ≤ c) :
   exact ratioStep (c+n) (n+1) (by have := Nat.cast_nonneg (α:=ℚ) n;linarith)
     (by push_cast;linarith)
 
-#print axioms ratioMono
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Historical

@@ -38,8 +38,6 @@ theorem restore_eq (s r g w mask z : Nat) :
        g*(1+2^s)*series (2^(2*s)) (digit w mask z) r) := by
   simp only [restore,scan_eq,Nat.shiftLeft_eq,Nat.one_mul]
 
-#print axioms scan_eq
-#print axioms restore_eq
 /-- Decode a base-91 printable-ASCII string (chars 35..91, 93..126) shifted left by `tz` bits. -/
 def b91Nat (s : String) (tz : Nat) : Nat :=
   (s.foldl (fun acc c =>

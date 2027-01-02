@@ -15,7 +15,6 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
     {xs : List (Cover.Mark (Fin n))} (v : Population k n j x)
 
-
 def ready (a : Fin n) :=
   a ∈ v.R → v.d a = 0 ∨ 2049 < (1+(v.d a).natAbs)*2^(36-v.r a)
 
@@ -63,7 +62,6 @@ theorem recentExcluded {y : Ticket} (past : SamePast k j x y) (h : j ≤ 35)
   split at f
   · simpa using su (d:= -v.d a) (by unfold Geometry.same;omega) (by omega)
   exact su f.symm u
-#print axioms recentExcluded
 
 def pruned (xs : List (Cover.Mark (Fin n))) :=
   (surviving xs).filter fun l => ∀ a ∈ l,ready v a
@@ -125,8 +123,6 @@ theorem pairPruned (v : Population k n 35 x) (e : realization k x 35 h b xs)
     change 36+z.i-36=z.i;omega, pow_zero,sub_self,zero_mul,add_zero,div_one]
   rw [show (2:ℚ)^z.i=2^(z.i-1)*2 by rw [←pow_succ,Nat.sub_add_cancel pos]]
   ring
-#print axioms grantPruned
-#print axioms pairPruned
 open Reentry.Partial Reentry.Paired
 variable {m : Fin 9}
 def fullMeasureP (v : Population k n p.val x) (xs : List (Cover.Mark (Fin n))) :=
@@ -189,7 +185,6 @@ theorem halfMeasureP (v : Population k n 35 x) (e : xs ∈ batches (p:=35) v m)
     exact sum_le_sum fun l _ => single36 v act (span_le _) short z hz (by omega) s l
   rw [Fintype.sum_bool,div_le_iff₀ (by norm_num : (0:ℚ)<2),mul_two]
   exact add_le_add (u true) (u false)
-#print axioms halfMeasureP
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -264,7 +259,6 @@ theorem directEarlyP (k : Fin 3) (i : Fin 28) (lo : 32 ≤ p.val) (hi : p.val < 
     unfold Late.part
     exact mul_le_mul_of_nonneg_left (grantPieceP k (Nat.succ_pos i.val) lo hi ord) (by unfold scale Load.commonPrice Load.common;positivity)
   exact le_rfl
-#print axioms directEarlyP
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -322,7 +316,6 @@ theorem ratePositive (v : Population k n p.val x) (live : Finset (Fin n)) (a : F
   unfold ticketRate ownerRate
   split_ifs <;> first | positivity | exact rateNN v a
 
-
 theorem roleNN (v : Population k n p.val x) (z : Cover.Mark (Fin n)) (live : Finset (Fin n))
     (s : Status) :
     0 ≤ withRole z.key p z.i (ticketStatus xs live) (ticketRate v xs live) s := by
@@ -370,7 +363,6 @@ theorem priceSector (v : Population k n p.val x) (z : Cover.Mark (Fin n)) (live 
   rw [prod_mul_distrib]
   exact le_of_eq (by ring)
 
-#print axioms priceSector
 def quoteMass (v : Population k n p.val x) (xs : List (Cover.Mark (Fin n))) :=
   match xs.getLast? with
   | none => 0
@@ -387,7 +379,6 @@ theorem quoteBound (v : Population k n p.val x) (e : xs ∈ batches (p:=p) v m) 
   dsimp only
   rw [sum_div,←mul_assoc,←mul_assoc,mul_sum]
   exact sum_le_sum fun live _ => priceSector v _ live (span_le _) (by unfold span;omega) hb act
-#print axioms quoteBound
 
 def netMass (v : Population k n p.val x) (xs : List (Cover.Mark (Fin n))) :=
   if p=35 ∧ 0 < generation (xs.map Cover.forget) then quoteMass (p:=p) v xs / 2
@@ -422,6 +413,5 @@ theorem prices (hn : 0<n) :
   intro L hL
   rw [netMass,if_neg (fun e => eq e.1)]
   exact quoteBound (p:=p) _ hL
-#print axioms prices
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

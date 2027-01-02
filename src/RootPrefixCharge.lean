@@ -59,6 +59,5 @@ theorem markedMean (hd : Gives (draw a) dist read) {m : ℕ} (hm : m ≤ N) :
   refine le_trans (sum_le_sum fun k h => markMean a T acc dist oth adv q L N read hd
     (lt_of_lt_of_le (mem_range.mp h) hm)) ?_
   simp
-#print axioms markedMean
 end
 end Short2755.Primary.RootGame.Counter92

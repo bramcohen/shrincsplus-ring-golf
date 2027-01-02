@@ -108,8 +108,4 @@ theorem run (r : LayerCheck.Ready s t o l v) (a : Plain.Done s o u l ys) :
     unfold RankFront.start at lo
     exact read p (by omega)
 
-#print axioms Ready.selectors
-#print axioms Ready.selector
-#print axioms Ready.padded
-#print axioms run
 end Alias29.U2752.Verifier.Pairs

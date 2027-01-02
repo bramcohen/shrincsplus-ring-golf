@@ -41,6 +41,5 @@ theorem noNearby {n : ℕ} {k : Fin 3} {t d b : ℕ} {r : Ticket}
   norm_num [Geometry.same] at e
   omega
 
-#print axioms noNearby
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

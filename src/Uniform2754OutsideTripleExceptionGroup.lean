@@ -114,6 +114,5 @@ theorem aggregateOffers {c : ℚ} (nn : ∀ a,0 ≤ W a) (rate : OtherRates k t 
   rw [clear (fun a => repair t k n a r ∧ allOffered k t r F a) (fun _ h => h.2),
     clear (allOffered k t r F) (fun _ h => h),mul_zero]
 
-#print axioms aggregateOffers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

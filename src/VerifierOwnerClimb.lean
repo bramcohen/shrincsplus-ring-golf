@@ -109,8 +109,4 @@ theorem to_draw (h : Hash) (pc : s.pc = 7464) (a : NodeAt s (start k 0) dir tree
       72*n+jumps n dir+(24+(8+jump (dir >>> n))+3) by omega]
     exact all
 
-#print axioms jumps_le
-#print axioms loop
-#print axioms last_jump
-#print axioms to_draw
 end Alias29.U2752.Verifier.LoadedPath

@@ -110,8 +110,6 @@ theorem admitBatch (x : Batch q) (z n : ℕ) (hn : n<4194304) (j : Fin q)
   have neq := (witnessNear _ _ _ h ne hk).1
   rw [alt] at hk x7
   exact Or.inr ⟨x7,k,fun e => neq (by rw [e]),hk⟩
-#print axioms poolSize
-#print axioms admitBatch
 end Early
 end Window
 end

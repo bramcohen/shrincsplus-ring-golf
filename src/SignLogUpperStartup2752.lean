@@ -41,6 +41,4 @@ theorem LaunchSupply.of_returned
     ⟨frame.saved,frame.table,frame.tokens.tokens,frame.path,frame.high,frame.seed,frame.counts,
       ⟨p,⟨rfl,frame.identity⟩,frame.tokens,Top.quotient_lt l,Top.quotient_lt r⟩,pads⟩).1
 
-#print axioms LaunchSupply.of_paths
-#print axioms LaunchSupply.of_returned
 end Alias29.U2752.SignerLog.Scan.TargetStages

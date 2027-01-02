@@ -78,5 +78,4 @@ theorem Request.reply (r : Request s t (tag i w n)) (a : Cursor s i w (n+1))
   simp only [after_base hi w hn]
   split <;> split <;> first | rfl | omega
 
-#print axioms Request.reply
 end Alias29.U2752.Verifier.RingSibling

@@ -41,7 +41,5 @@ theorem walk_live {m : ℕ} (s : Site m) (a : Fin m) (u : intact (s.read h)) (d 
     rw [walk,dif_neg (by decide),s.pair_answer]
     rfl
 termination_by 7-d.val
-#print axioms resume
-#print axioms walk_live
 end
 end Uniform2754.Calls.Wire.Opening

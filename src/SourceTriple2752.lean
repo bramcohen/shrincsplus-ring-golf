@@ -46,7 +46,4 @@ theorem check_iff (A B C a b c : Nat) :
   · unfold base at *
     omega
 
-#print axioms prepend
-#print axioms guard
-#print axioms check_iff
 end SourceTriple2752

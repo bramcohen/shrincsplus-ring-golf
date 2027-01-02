@@ -128,8 +128,4 @@ theorem row_enough (s : Setup) (j a b : Nat) (M : WarmCore.Cube) (hq : s.q ≤ 2
     decide +kernel
   exact Nat.le_trans (Nat.add_le_add_right (Nat.le_trans hent h10) _) hnum
 
-#print axioms wsum_acc
-#print axioms mult_le
-#print axioms feed_term_le
-#print axioms row_enough
 end WarmCore.Intake.Light

@@ -63,6 +63,5 @@ theorem Records.split_bound (v : Records S L X) (s : S) (l : L) (A : Finset X)
       (fun y _ => v.contact.hs s _ l) (available x eq)
     exact le_trans (if_pos eq).symm.le h
 
-#print axioms Records.split_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

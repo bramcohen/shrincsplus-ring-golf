@@ -23,6 +23,5 @@ theorem menuPayment {w : Row} (hw : w ∈ tightTable) (a : Plan)
   have c := mul_le_mul_of_nonneg_right lowPrice (targets w hw).1
   have fit := funds hw option fixed (le_refl _)
   linarith only [thresholdRows a pick,k,c,fit,joint]
-#print axioms menuPayment
 end
 end Short2755.Primary.Grid.Join.CoverageSplit

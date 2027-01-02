@@ -94,6 +94,5 @@ theorem pair_group_le (p : X → Path) (A B : P → Finset X)
       rw [hs]
       ring
 
-#print axioms pair_group_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

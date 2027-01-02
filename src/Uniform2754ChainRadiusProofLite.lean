@@ -58,7 +58,6 @@ theorem rootEq (u R : ℕ) (v : Mask) :
   have h := rootLinear u R a x
   dsimp only at h
   rw [h,mul_assoc]
-#print axioms rootEq
 end RankPacking
 end Duty
 end

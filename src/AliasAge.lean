@@ -51,7 +51,5 @@ theorem fromDormant (x : Phys) (v : Path) (seven : Bool) (y b : ℕ)
     norm_num [aliases,aliasUnit]
     linarith only [z]
 
-#print axioms aliasStage
-#print axioms fromDormant
 end
 end Short2755.Primary.Trio.Track

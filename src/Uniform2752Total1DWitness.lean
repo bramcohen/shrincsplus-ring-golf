@@ -35,8 +35,4 @@ theorem err4' : errF (1 / 2 ^ 126) (tr 4) ≤ (shortage 4 : ℝ) := by
     exact ⟨node4_0'.trans (by norm_num), node4_1.trans (by norm_num), node4_2.trans (by norm_num), node4_3.trans (by norm_num)⟩) _ 537832602537772273898956018439592151233383175815168 (by decide +kernel)).trans ?_
   norm_num [shortage,Alt131.ER]
 
-#print axioms witness
-#print axioms node4_0'
-#print axioms err4'
-
 end Alias29.Shortage

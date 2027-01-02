@@ -62,8 +62,6 @@ theorem pooledLimit {ordinary deep : ℚ} (h : Screened ordinary deep)
   have e := combinedScreened h ho hd
   linarith only [sum,e]
 
-#print axioms limitedTotal
-#print axioms pooledLimit
 end ClosedHigh
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ledger2754

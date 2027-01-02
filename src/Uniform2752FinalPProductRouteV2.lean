@@ -1077,11 +1077,5 @@ theorem scalarRootBound_of_linearBound {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1
   rw [if_neg hj8]
   ring
 
-#print axioms added_lt_four_eq_zero
-#print axioms sum_routeShare_le_prodSiteShare
-#print axioms routeShare_threshold_eq
-#print axioms fee1_nuLawProd_le_rootHistoryBound
-#print axioms rootCost_of_stepBound
-#print axioms scalarRootBound_of_linearBound
 end
 end Uniform2754.ChainDetailed.Product

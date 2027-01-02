@@ -14,10 +14,8 @@ open Short2755.Primary.RootGame.Alias29.Reentry.BlockCut
 variable {I J X R : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
     [Fintype X] [CommSemiring R]
 
-
 variable (depart : X → ℕ) (tag : X → Ranks) (x : I → X)
     (arrive : J → Run) (aux : J → Ranks) (target : Ranks) (A : Finset (Fin 4))
-
 
 open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last
 open Short2755.Primary.RootGame.Alias29.Contacts.Masks (ind)
@@ -53,7 +51,6 @@ theorem exact_mask (I : Type) [Fintype I] [DecidableEq I] (M : WordMask) :
   simp_rw [Polynomial.finsetSum_coeff,row_coeff]
   exact recoverMiss (fun x => unearned depart tag x arrive aux target) M
     (fun x => survivorsAt depart x arrive wt cost n)
-#print axioms exact_mask
 
 theorem mask_nonneg (I : Type) [Fintype I] [DecidableEq I] (M : WordMask)
     (hw : ∀ v, 0 ≤ wt v) (hu : 0 ≤ cost) :
@@ -63,7 +60,6 @@ theorem mask_nonneg (I : Type) [Fintype I] [DecidableEq I] (M : WordMask)
   intro x _
   have nn (P : Prop) : 0 ≤ ind P := by unfold ind;split <;> simp
   exact mul_nonneg (mul_nonneg (mul_nonneg (prod_nonneg fun j _ => hw _) hu) (nn _)) (nn _)
-#print axioms mask_nonneg
 
 end
 end Alias29.U2754.BlockLift

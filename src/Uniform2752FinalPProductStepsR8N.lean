@@ -367,7 +367,6 @@ theorem prefix_tree_bound {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
           (prefixApply_nonneg u hu_16_32 hq2 hq28 K Rp hvp _
             (fun r' _ => div_nonneg (hCst_nn j _ r') (by positivity)) hr)
 
-
 /-! ### Section 5: Congruence of `CstPhysV2` on Supported States, `rootCost`, and `CellTableCV2` Closure -/
 
 /-- Congruence of `CstPhysV2` across any two `ExactOffers` that agree on `j < 11, Supported q j s`,
@@ -605,13 +604,6 @@ theorem cellBounds_of_exactCell (k : Fin 3) (i : Fin 28)
   (cellTableV2_of_exactCell k i hk hq28 hlow hcell V Oe hOe G R).bounds_bank hG
     (hfeeAt_prod k i)
     (fun j hj _ hr => rootCost_of_exactCell hk hq2 hq28 hlow hcell hquota hOe hpay hitems j hj hr)
-
-#print axioms CstPhysV2_congr_supported
-#print axioms rootCost_of_exactOffersOf
-#print axioms rootCost_of_exactCell
-#print axioms cellTableV2_of_exactCell
-#print axioms cellDataC_of_exactCell
-#print axioms cellBounds_of_exactCell
 
 end Narrow
 end StepsR

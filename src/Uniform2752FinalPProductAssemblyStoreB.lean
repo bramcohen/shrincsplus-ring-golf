@@ -52,6 +52,5 @@ theorem tables_of_receipts_storeB (A : Set (Fin 3 × Fin 28))
     · rw [dif_neg hA]
       exact (D k i hA).bounds.2.2
 
-#print axioms tables_of_receipts_storeB
 end
 end Uniform2754.ChainDetailed

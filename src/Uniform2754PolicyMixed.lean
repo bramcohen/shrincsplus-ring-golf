@@ -87,6 +87,5 @@ theorem mixed (s17 : SizeBundle 17) (s18 : SizeBundle 18) (v17 : Values 16) (v18
     exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right e
       (by positivity : 0 ≤ (Event.width k:ℚ)^(i.val+1))) (Load.capPos k)
 
-#print axioms mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Policy

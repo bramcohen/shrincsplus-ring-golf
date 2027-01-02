@@ -124,14 +124,5 @@ def Atom.cell (h : Header D 0 p b c) (one : ∀ q : Query, q.1 = 0 → q ∈ D) 
     intro a b e
     exact Atom.query_inj p (congrArg (fun d : (drawSplit h.draw).N => d.val.val.val) e)
 
-#print axioms position_row
-#print axioms ring_kind
-#print axioms tip_kind
-#print axioms merge_kind
-#print axioms Fields.locate
-#print axioms Fields.no_frame
-#print axioms Atom.row
-#print axioms Atom.member
-#print axioms Atom.not_draw
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel
 end

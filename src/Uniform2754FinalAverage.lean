@@ -90,6 +90,5 @@ theorem scaledMean {r : ℚ} (h : (w,r) ∈ AllRows.rows)
     unfold excess
     rw [RootGame.div,RootGame.sub,RootGame.add,RootGame.const]
     linarith only [e,fire_nonneg w hw]
-#print axioms scaledMean
 end
 end Short2755.Primary.RootGame.Alias29.External

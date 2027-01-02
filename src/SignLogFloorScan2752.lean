@@ -118,8 +118,4 @@ theorem scan_floor {sk : SecretKey} {m : Message} {fuel : Nat}
       · obtain ⟨w,seg⟩ := paid_fill (z := tailEntry sk m) (sk,m) rfl d sel pay reach
         exact seg.floor win
 
-#print axioms no_success
-#print axioms advance
-#print axioms paid_fill
-#print axioms scan_floor
 end Alias29.U2752.SignFloor

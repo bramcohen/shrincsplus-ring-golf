@@ -92,5 +92,4 @@ theorem live_at_initial_and_budget_hook
         ready.seek.pass, left, congrArg BitVec.toNat step⟩, ready.seek.node, cursor⟩
   · exact initialBudget (height p) t₀ cnt padZero
 
-#print axioms live_at_initial_and_budget_hook
 end Alias29.U2752.LogCap.OwnerWalk

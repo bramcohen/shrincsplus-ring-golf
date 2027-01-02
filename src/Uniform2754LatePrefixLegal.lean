@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j}
 variable {a : Fin j → Action n} {L : Fin n → ℕ → Prop}
@@ -64,7 +63,6 @@ theorem Observations.legal (obs : Observations k x y a)
         contradiction
       exact ⟨i,mem_filter.mpr ⟨mem_univ _,(erase_seen _ _ _ logs i t.val).mp was.1,was.2⟩⟩
 
-#print axioms Observations.legal
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

@@ -101,6 +101,5 @@ theorem contactCost (n s : ℕ) (hs : s<14) (win : rangeAt s n) :
     have u := lastSeen _ _ _ win.2.2.le _ e
     exact div_le_div_of_nonneg_right
       (stageRate x B j seven m n s win.2.2.le win.1 hs u.1 u.2.1 u.2.2) (by norm_num)
-#print axioms contactCost
 end
 end Short2755.Primary.Trio.Track.Block

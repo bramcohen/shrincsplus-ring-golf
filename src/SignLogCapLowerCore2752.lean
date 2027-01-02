@@ -76,8 +76,4 @@ theorem Core.resume (c : Core l a s) (go : Again h l s t) : Core l a t :=
     (congrArg Snapshot.pass go.done.snapshot).trans c.mode⟩,
     c.frames.resume go,c.arena.resume go⟩
 
-#print axioms Core.kept
-#print axioms Core.changed
-#print axioms Core.saved
-#print axioms Core.resume
 end Alias29.U2752.LogHeap.Meter

@@ -6,7 +6,6 @@ noncomputable section
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 14000
 
-
 variable (u b e l L : ℕ) (i out : Bool) (tag : Fin 3)
 
 def radixFor := matrix u b e l 1 1 L i out tag.val + 1
@@ -63,6 +62,5 @@ theorem collect (k : ℕ) (hk : k ≤ L) (F : Bool → ℕ → ℕ → ℕ) :
   · intro o _ ne;rw [if_neg (Ne.symm ne),zero_mul]
   simp
 
-#print axioms collect
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel

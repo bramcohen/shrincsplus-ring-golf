@@ -32,7 +32,6 @@ private theorem bill (m b p : ℕ) (hm : m ≤ 4) (hb : b < 40) (hp : p ≤ b)
   unfold relevant at h
   exact_mod_cast h
 
-
 def certified : SkipBudget where
   fee := omitFee
   pay := bill
@@ -40,6 +39,5 @@ def certified : SkipBudget where
   stop m b p hb := if_neg (by omega)
   initial m lo hi := omitInitial ⟨m,by omega⟩ lo
 
-#print axioms certified
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

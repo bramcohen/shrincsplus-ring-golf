@@ -57,5 +57,4 @@ theorem entryPrepared (src : Source z tr g mark fs i j p s)
     (entryContext src start buf salt ring) slots.ge pre cost
 
 end
-#print axioms entryPrepared
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed

@@ -57,6 +57,5 @@ theorem heterogeneousNear {Q : ℕ} {q : ℚ} (nn : ∀ a,0 ≤ W a)
     (depletedRow nn .start p price localPrice) room ht hn
   simpa only [localDepletion,show mass W (realizes k t r []) = ∑ a,W a by simp [mass,realizes]] using h
 
-#print axioms heterogeneousNear
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -31,7 +31,4 @@ theorem boundsFromReturned (pr : returnedBoundsGoal) : topBoundsGoal :=
 theorem launchFromBoot (pr : topBoundsGoal) : launchGoal :=
   fun x bank => launchOfBounds x bank (pr x)
 
-#print axioms boundsFromReturnedRoots
-#print axioms boundsFromReturned
-#print axioms launchFromBoot
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

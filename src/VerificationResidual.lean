@@ -33,5 +33,4 @@ theorem Submission.verificationCycles_iff_residual (submission : Submission) (C 
     have := h hash input
     rwa [Riscv.Execution.residual_add (Riscv.execute_hashCharged _ hash _ _)] at this
 
-#print axioms Submission.verificationCycles_iff_residual
 end ShrincsGolf

@@ -791,23 +791,4 @@ theorem fresh_draw_cycle {im : Image} {base rootAddr : Word} {s : MachineState} 
 
 end DescendantFreeze
 
-#print axioms InSubtree.le
-#print axioms inSubtree_iff_parent
-#print axioms subtree_two_three_disjoint
-#print axioms subtree_two_or_three
-#print axioms parent_eq_one_iff
-#print axioms CapSeekWindow.of_shared
-#print axioms CapSeekWindow.of_front_adv
-#print axioms lower_root_valid
-#print axioms owner_root_valid
-#print axioms RootLayout.drawChild_xor_64
-#print axioms root_fresh_descend
-#print axioms child_return_fresh_scan
-#print axioms reload_resumed_with_step
-#print axioms advance_half_step
-#print axioms DescendantFrozen.rootState
-#print axioms DescendantFrozen.peerFields
-#print axioms DescendantFrozen.earlierRecord
-#print axioms fresh_draw_cycle
-
 end Alias29.U2752.LogHeads.FreshDraw

@@ -50,6 +50,5 @@ theorem sampleCone (b : ℕ) (x : Fin (radix b)) (k j u v : ℕ) :
   have Y := bucketCone b x thru4 (by simp [thru4, Run.valid])
   exact (((B.pow u).mul (A.pow (k-u))).mul (Cone.const (k.choose u))).mul
     (((Y.pow v).mul (X.pow (j-v))).mul (Cone.const (j.choose v)))
-#print axioms sampleCone
 end
 end Uniform2754.ChainScalarProof

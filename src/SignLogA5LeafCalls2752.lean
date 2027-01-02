@@ -72,7 +72,6 @@ private theorem queryStep {α β : Type} (h : Hash) (p : OracleComp HashSpec α)
     calls h p ++ (calls h (q (evalWithAnswerFn h p)) ++ calls h (r (evalWithAnswerFn h p))) := by
   simp only [calls_bind,calls_pure,List.append_nil]
 
-
 private theorem walkStep (sk : SecretKey) (h : Hash) (n i : Nat) (co : List Nat) :
     calls h (Top.walk sk (n+1) i co) =
     calls h (Top.refresh sk i co) ++
@@ -80,7 +79,6 @@ private theorem walkStep (sk : SecretKey) (h : Hash) (n i : Nat) (co : List Nat)
        calls h (Top.walk sk n (i+1) (evalWithAnswerFn h (Top.refresh sk i co)))) := by
   rw [Top.walk]
   exact queryStep h (Top.refresh sk i co) (Top.leafMarks i) (Top.walk sk n (i+1))
-
 
 theorem noRefresh (sk : SecretKey) (h : Hash) (n : Nat) (co : List Nat)
     (start : 0 < k → i % 12 ≠ 0) (room : i % 12 + k ≤ 12) :
@@ -93,7 +91,6 @@ theorem noRefresh (sk : SecretKey) (h : Hash) (n : Nat) (co : List Nat)
     rw [Nat.succ_add,walkStep,Top.refresh,if_neg (start (by omega)),leafCalls]
     rw [calls_pure,evalWithAnswerFn_pure,List.nil_append]
     rw [tail,List.append_assoc,show i+1+k = i+(k+1) by omega]
-
 
 theorem walkPart (sk : SecretKey) (h : Hash) (n : Nat) (co : List Nat) (hg : g < 35) :
     calls h (Top.walk sk (LeafMark.size g+n) (12*g) co) =
@@ -111,7 +108,6 @@ theorem walkPart (sk : SecretKey) (h : Hash) (n : Nat) (co : List Nat) (hg : g <
   rw [tail,show 12*g+1+k = 12*g+(k+1) by omega]
   simp only [List.append_assoc]
 
-
 theorem groupsTrace (a : LeafAll.Groups .sign h (seed128 sk) g s t) (co : List Nat) :
     CallTrace .sign h s t (LeafMark.Fold.total (LeafAll.partSteps .sign) g (35-g))
       (calls h (Top.walk sk (412-12*g) (12*g) co)) := by
@@ -128,7 +124,6 @@ theorem groupsTrace (a : LeafAll.Groups .sign h (seed128 sk) g s t) (co : List N
       show 35-g = (35-(g+1))+1 by omega,LeafMark.Fold.total.eq_2]
     exact (partTrace (sk := sk) q).trans (ih (coefs h sk g))
 
-
 theorem builderCalls (q : LeafAll.Returned .sign h (seed128 sk) s t) :
     CallTrace .sign h s t (LeafAll.treeSteps .sign) (calls h (Top.leaves sk)) := by
   obtain ⟨u,setup,groups⟩ := q.trace
@@ -139,5 +134,4 @@ theorem builderCalls (q : LeafAll.Returned .sign h (seed128 sk) s t) :
   exact run
 end
 
-#print axioms builderCalls
 end Alias29.U2752.Signer.HT3Marks.Ordered

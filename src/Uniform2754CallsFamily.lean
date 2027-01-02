@@ -87,7 +87,5 @@ def family (order : Fin m ↪ (Fin 5 × Fin 5)) (hm : m ≤ 25)
       · exact regions (.inr (.inl (by decide))) k h hk
       · exact regions (.inr (.inl (by decide))) k h hk)
 
-#print axioms ordered_eq
-#print axioms family
 end
 end Uniform2754.Calls.Wire

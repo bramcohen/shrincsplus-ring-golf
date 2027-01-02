@@ -78,8 +78,5 @@ theorem namedStart (h : pins j k a r v) (i : Fin 3) :
       (startSite (near v.1) (bit j k r v.1 (fun h => a (v.2 h))).toNat i) :=
   namesStart h i
 
-#print axioms firstAge_some
-#print axioms inwardShared
-#print axioms namedStart
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Physical

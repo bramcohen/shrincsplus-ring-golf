@@ -106,6 +106,5 @@ theorem normal_min (p : Path) (a h : ℕ) (d : Leg)
   have h := (earlier_of_placed p a h b g d src placed' finish time.symm span ne).2
   omega
 
-#print axioms guard_placed_min
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

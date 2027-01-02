@@ -110,6 +110,4 @@ theorem first_mark (h : Hash) (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0) 
     rw [val,same,point]
     exact LeafPoly.horner_exact _ (by decide) _ _ e.values
 
-#print axioms AtChain.run
-#print axioms first_mark
 end Alias29.U2752.LowerLeaf

@@ -35,5 +35,4 @@ theorem Front.actualPrior (f : Front x d w y u z a b)
   | ht1 => exact slots1
   | ht0 => exact slots0
 
-#print axioms Front.actualPrior
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

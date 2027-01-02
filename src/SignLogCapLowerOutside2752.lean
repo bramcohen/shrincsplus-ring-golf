@@ -44,7 +44,4 @@ theorem save_flag (a : Scanned b i s t n) :
   · exact .inl (flag.trans same)
   · exact .inr (flag.trans set)
 
-#print axioms scan_outside
-#print axioms save_outside
-#print axioms save_flag
 end Alias29.U2752.OwnerMatched.Meter

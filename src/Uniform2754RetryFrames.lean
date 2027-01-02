@@ -50,6 +50,5 @@ theorem frames_tail (f : ℕ → ℕ → ℚ) (s r : ℚ) (hs0 : 0 ≤ s) (hs : 
     exact key
   exact_mod_cast u
 
-#print axioms frames_tail
 end
 end Short2755.Primary.RootGame.RetryBudget

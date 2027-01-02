@@ -103,9 +103,4 @@ theorem fromInput (kg sg : Image) (input : ShrincsGolf.Input size .verify) (h : 
     rw [← Nat.add_assoc fuel j (350+k)]
     exact eq
 
-#print axioms start
-#print axioms fromUnpack
-#print axioms segment
-#print axioms Done.path
-#print axioms fromInput
 end Alias29.U2752.Verifier.FixedLoop

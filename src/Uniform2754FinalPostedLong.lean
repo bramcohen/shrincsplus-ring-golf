@@ -54,6 +54,5 @@ theorem postedLongGame (large : 380688 ≤ q) (hi : q ≤ 2^127) :
     exact ⟨z,hz,.inl l,h⟩
   obtain ⟨r,hr⟩ := AllRows.coverage z hz
   exact postedBoundRow ν u adv q z fit ok hr large l hz h
-#print axioms postedLongGame
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

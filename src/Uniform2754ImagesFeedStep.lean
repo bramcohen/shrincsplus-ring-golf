@@ -23,5 +23,4 @@ theorem pull_ok (l u : List V) (s : ℕ) (e : l.length = u.length) (h : s < l.le
   · have z : s/2 < u.length := by omega
     refine ⟨u[s/2],List.getElem?_eq_getElem z,?_⟩
     rw [show (s+1+1)/2 = (s+1)/2 by omega,show (s+1)/2 = s/2+1 by omega,List.take_succ_eq_append_getElem z]
-#print axioms pull_ok
 end Uniform2754.Calls.Stream

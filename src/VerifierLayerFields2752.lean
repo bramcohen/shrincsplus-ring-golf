@@ -68,6 +68,4 @@ theorem advance (a : Unpack.Records s w) (e : LayerDraw.Entry s l p)
     fuel + Plain.instructions m n + 142 + LayerDraw.rankInstructions l x by omega]
   exact pre
 
-#print axioms retain
-#print axioms advance
 end Alias29.U2752.Verifier.LayerFields

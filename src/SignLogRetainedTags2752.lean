@@ -78,12 +78,5 @@ theorem Compared.matched {g : Fin 5} (c : Compared r g) :
   rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (show r.physical g m < 2^128 by omega)] at eq
   exact left.value.trans eq.symm
 
-#print axioms StoredTag
-#print axioms Compared
-
-#print axioms recordTag
-#print axioms cachedTag
-#print axioms StoredTag.value
-#print axioms Compared.matched
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

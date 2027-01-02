@@ -43,5 +43,4 @@ theorem pooledClose (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ
   intro w hw
   obtain ⟨_,h⟩ := inputs w hw
   exact h.bounds
-#print axioms pooledClose
 end Short2755.Primary.Flex

@@ -53,6 +53,4 @@ theorem ComparedSearch.initial (run : ComparedSearch h p a sa s t u v) :
     exact ⟨heads_zero l i hi j hj,heads_zero r i hi j hj⟩
   · exact r.position.trans (r.posCopy.symm.trans (packet.trans (l.posCopy.trans l.position.symm)))
 
-#print axioms SearchStart.installed
-#print axioms ComparedSearch.initial
 end Alias29.U2752.SignerLog.Scan.TargetStages

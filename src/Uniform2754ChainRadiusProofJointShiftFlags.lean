@@ -14,19 +14,14 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 def boolMax : (n : ℕ) → ((Fin n → Bool) → ℕ) → ℕ
   | 0, f => f (fun _ => false)
@@ -80,6 +75,5 @@ theorem flagsMaxEq (n : ℕ) (d : Fin 4) (w : Window) (E L : ℕ) (f : Flags →
   unfold flagsMax
   apply le_trans _ (boolMax_le.mp le_rfl a)
   simp [h]
-#print axioms flagsMaxEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

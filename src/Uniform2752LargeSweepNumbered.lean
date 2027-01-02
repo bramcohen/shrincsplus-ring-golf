@@ -89,6 +89,5 @@ theorem matchTotal_direct (v : Fin n → Contact S L X) (p : Fin n ≃ ↥R)
         | some x => exact edge i x ((legal f hf).2 i x hx)
     _ ≤ _ := sum_le_sum_of_subset_of_nonneg sub fun g _ _ => charge_nonneg hb he R g
 
-#print axioms matchTotal_direct
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

@@ -34,5 +34,4 @@ theorem Charge.produce (h : Charge l a i step r v) (hi : i ∈ below l)
   · intro j ne
     simp [Account.bump,Account.scan,ne]
 
-#print axioms Charge.produce
 end Alias29.U2752.LogHeap.Meter

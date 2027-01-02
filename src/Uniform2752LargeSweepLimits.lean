@@ -62,6 +62,5 @@ theorem capped_arrivals (k : Fin 3) (b : Fin 11) (v : Fin 30 → Fin 30 → Fin 
   · intro d _ ne
     simp [Ne.symm ne]
 
-#print axioms capped_arrivals
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

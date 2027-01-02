@@ -50,7 +50,6 @@ theorem reversePair (hx : x ≤ 512) (hit : At k j r (9,x) a) (d9 : d+1<9)
     try change f.turnBit (w.dir (t+d)) = false
     cases h : f.turnBit (w.dir (t+d)) <;> cases o <;> simp [h] at eq ⊢ <;> omega
 
-
 def reverseSlot (k : Fin 3) (j : ℕ) (r a : Ticket) (d : ℕ) :=
   Used (unitTape (Event.path k a)) (Event.path k r) (j+1+d) () ∨
   (d+1<9 ∧ ∃ o, (Event.path k a).site (j+1+d+1) =
@@ -72,7 +71,5 @@ theorem oneSlot {y b : ℕ} {a' : Ticket}
     (d9 : d<9) (b9 : b<9) (p : reverseSlot k j r a d) (q : reverseSlot k j r a' b) : d=b :=
   prefixUnique d9 b9 (markedPrefix hx hit d9 p).1 (markedPrefix hy hit' b9 q).1
 
-#print axioms reversePair
-#print axioms oneSlot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag

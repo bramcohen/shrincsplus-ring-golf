@@ -12,18 +12,9 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
 
-
-
-
-
 namespace MenuDP
-
-
-
-
 
 def cif (r : DuoCost) : Ticket :=
   ⟨⌈|r.1.1| * 1024⌉₊,⌈|r.1.2| * 1024⌉₊,⌈|r.2.1| * (1024*2048)⌉₊,

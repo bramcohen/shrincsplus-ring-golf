@@ -82,5 +82,4 @@ theorem SecondVisit.resume (a : SecondVisit h s t) (prior : Resumed h q v s)
   · simpa only [Nat.mul_zero,Nat.add_zero,OwnerMenu.plan,OwnerTip.search,
       Option.isSome_none,Bool.false_eq_true,if_false] using out.twin
 
-#print axioms SecondVisit.resume
 end Alias29.U2752.Signer.Scan.Stores.Owner

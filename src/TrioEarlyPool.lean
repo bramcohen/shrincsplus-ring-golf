@@ -125,7 +125,6 @@ theorem extraCost (h : Fits S r P) (j : Fin q) (hj : j ∈ S)
       nsmul_eq_mul,Nat.cast_sub (card_pos.mpr ⟨j,hj⟩)]
   simp only [extra,sum_ite_eq,mem_erase,mem_univ,and_true,nsmul_eq_mul,seen,Nat.cast_one]
   by_cases e : i=j <;> simp only [e,ne_eq,not_true_eq_false,if_true,if_false,not_false_eq_true] <;> exact le_of_eq (by ring)
-#print axioms extraCost
 end Early
 end Window
 end

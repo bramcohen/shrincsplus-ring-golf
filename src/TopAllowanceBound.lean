@@ -150,6 +150,5 @@ theorem moment {L R : ℕ → ℕ} {d : Data} (sz : C+C < 2^12)
     ((pow_le_pow_left₀ hz Child.Deep.unit_le _).trans (power_le 12 _ _ (le.trans_lt sz)))
     (up_le _ _) (by positivity) (by positivity)).trans (up_le _ _)
 
-#print axioms moment
 end
 end Uniform2752.Top.Allowance

@@ -79,10 +79,5 @@ theorem joint_top (prior : 𝒮[keys >>= lower] = 𝒮[original D])
   projectJoint prior (fun x => (f x).top) (fun z => (g z).top)
     (fun x t h => congrArg Failures.top (eq x t h)) hK (fun sk i => (w.top sk i).test hPK) k
 
-#print axioms Uniform2752.Reuse.PhysicalRow.test
-#print axioms Uniform2752.Reuse.joint_leaf
-#print axioms Uniform2752.Reuse.joint_branch
-#print axioms Uniform2752.Reuse.joint_suffix
-#print axioms Uniform2752.Reuse.joint_top
 end
 end Uniform2752.Reuse

@@ -53,6 +53,5 @@ theorem retiredTree (base : f.atSite 0 (w.site t) 1)
   rintro (e|e)
   · exact hh.notChild a0 u h qg (bitX:=false) e.symm
   exact hh.notChild a0 u h qg (bitX:=true) e.symm
-#print axioms retiredTree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

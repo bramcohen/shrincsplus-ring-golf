@@ -72,10 +72,6 @@ theorem wordNext_eq : wordNext = fastMix := by
   rcases x with ⟨k,i,f,r⟩
   simp only [wordNext, fastMix, digitPicks_eq]
 
-#print axioms mix_coeff
-#print axioms digitPicks_eq
-#print axioms wordFirst_eq
-#print axioms wordNext_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

@@ -115,5 +115,4 @@ theorem LowerReturns.product (out : LowerReturns x d w l y u s)
   exact productOfReturns entry path cost rep keep top allowed both
 end
 
-#print axioms LowerReturns.product
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

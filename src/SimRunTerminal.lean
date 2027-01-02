@@ -38,5 +38,4 @@ theorem SimRun.terminal {image : Image} {s : MachineState} {α : Type}
     ExecSim R (Riscv.execute image fuel s) ideal :=
   SimRun0.terminal hrun hfuel fun t a c hp hs => hterm t a c hp.1 hs
 
-#print axioms SimRun.terminal
 end ShrincsGolfCandidate.S2795.Machine.Base

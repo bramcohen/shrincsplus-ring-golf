@@ -26,7 +26,6 @@ open Alias29.U2752.SignerLog.History (im)
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1600000
 
-
 attribute [local irreducible] Alias29.Contest.SaltWire.index Alias29.Contest.SaltWire.hide
 variable {entry tree s t : MachineState} {h : Hash} {i j : ℕ} {mark : Mark} {place : Place}
   {a : BitVec 256} {fs : History Place}
@@ -168,8 +167,4 @@ theorem history (ready : ScanAt entry tree h mark fs i j s)
         (keep _ (by decide)).trans args.valid, (keep _ (by decide)).trans args.token,
         (keep _ (by decide)).trans args.column⟩⟩
 
-#print axioms call
-#print axioms route
-#print axioms coordinates
-#print axioms history
 end Alias29.U2752.LogCap

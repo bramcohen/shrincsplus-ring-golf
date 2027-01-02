@@ -78,7 +78,6 @@ theorem chargeEarly (h6 : earlyGoal 6) (h7 : earlyGoal 7) (h8 : earlyGoal 8) :
     amount 6 (fourthEarlier 6) + amount 7 (fourthEarlier 7) + amount 8 (fourthEarlier 8) + 483421/10^9 :=
   chargeJoint (estimateEarly 6 (by decide) (by decide) h6)
     (estimateEarly 7 (by decide) (by decide) h7) (estimateEarly 8 (by decide) (by decide) h8)
-#print axioms chargeEarly
 end Window
 end
 end Short2755.Primary.TrioCross

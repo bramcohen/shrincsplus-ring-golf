@@ -45,5 +45,4 @@ theorem quarterPrice (r : Live o i k (header entry) s) (hp : s.pc = pc (9+26*j))
   rw [MachineState.getMem,ma]
   rfl
 
-#print axioms quarterPrice
 end Alias29.U2752.Signer.MenuMiss

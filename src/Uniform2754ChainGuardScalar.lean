@@ -59,6 +59,5 @@ theorem lastTable {T : ℕ → ℕ → ℚ}
   refine (last g).trans (mul_le_mul_of_nonneg_right (upper _ (card_le_univ _)) ?_)
   unfold d;positivity
 
-#print axioms last
 end
 end Uniform2754.ChainGuard

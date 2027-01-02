@@ -126,11 +126,4 @@ theorem RingEntry.result (r : RingEntry z y input a w) (p : Forward.Inputs y a) 
   rw [Unary.result,r.header,ser,d,r.query p]
   simp only [Forward.firstRadix,rad,guardResult]
 
-#print axioms Records.keep_regions
-#print axioms Records.keep
-#print axioms RingEntry.forward
-#print axioms RingEntry.header
-#print axioms RingEntry.node
-#print axioms RingEntry.query
-#print axioms RingEntry.result
 end Alias29.U2752.Verifier.Unpack

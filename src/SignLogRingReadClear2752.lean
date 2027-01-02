@@ -49,5 +49,4 @@ theorem clearLogged (h : Hash) {p : Place} (pos : (s.getMem 4320).toNat = Alias2
     fun k => copied.fields k ou.field ou.sibling,physical,trace,
     a,x,first.data,⟨ok,lastDigit digit first.data,fun ne => (ne rfl).elim⟩,steps,rows.l,ou⟩
 
-#print axioms clearLogged
 end Alias29.U2752.Signer.Scan.RingRows.Twin

@@ -63,9 +63,6 @@ def sharedTop (t : Fin 28) (k : Fin 3) :=
 theorem sharedTop_eq (t : Fin 28) (k : Fin 3) : sharedTop t k = topNat t k := by
   simp only [sharedTop,shared_eq,topNat]
 
-#print axioms move_eq
-#print axioms shared_eq
-#print axioms sharedTop_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

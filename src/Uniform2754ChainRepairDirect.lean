@@ -61,7 +61,6 @@ theorem events (l : B=28 ∨ B=32) (fit : viable q z B k x b ys)
     st (by omega) (siteSame y ca le_rfl (by omega))
   rw [←(followsTarget (r:=r) k ta st (by omega)).1] at g
   exact (noPrior g sh lo (by omega) j).trans (f.2.2.2 _ lo (by omega)).symm
-#print axioms events
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

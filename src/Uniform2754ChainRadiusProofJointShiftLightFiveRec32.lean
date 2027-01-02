@@ -29,9 +29,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
-
 
 namespace FiveRec32
 set_option Elab.async false
@@ -58,7 +56,6 @@ theorem valid : ∀ m < 6, TaggedCount 32 (6-m) 5 (fees m) (fees (m+1)) := by
   · exact valid3
   · exact valid4
   · exact valid5
-#print axioms valid
 end FiveRec32
 end Later
 end Reuse

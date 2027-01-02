@@ -12,9 +12,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
 
 theorem aggregateNN (cs : List Assignment.Block) (hc : ∀ b ∈ cs,0 ≤ b.u)
     (f : Eval) (h : ∀ i j,0 ≤ f i j) : 0 ≤ Assignment.aggregate cs f := by
@@ -125,7 +123,6 @@ def Library.cost (W : Library) (q : ℕ) (d : Fin 4) (count : ℕ) (m v : Mask) 
 def Library.word (W : Library) (q : ℕ) (d : Fin 4) : WordPrice :=
   fun seven m k a t h tag v c n u r =>
     W.cost q d (seven.base.lit+a) m v (terminal q d seven (seven.step k a t h tag) a n c u r)
-
 
 theorem Library.cell (W : Library) (ready : W.Ready) {n : ℕ} (lo : 3 ≤ n) (hi : n ≤ 28)
     (d : Fin 4) {m : Mask} (hm : m ∈ Bands.first d) (v : Mask) (s t : Marked)

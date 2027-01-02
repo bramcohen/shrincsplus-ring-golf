@@ -29,6 +29,5 @@ theorem savings (h : three id ≤ 285/1000) :
   exact ⟨(step 7).trans limits.1, (step 8).trans limits.2.1, (step 9).trans limits.2.2.1,
     (step 10).trans limits.2.2.2.1, (step 11).trans limits.2.2.2.2.1,
     (step 12).trans limits.2.2.2.2.2⟩
-#print axioms savings
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.ActiveCert

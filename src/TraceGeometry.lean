@@ -84,7 +84,5 @@ theorem keepSend {x : Phys} {v w : Path} (eq : trace x v = trace x w)
   have a := tapEq eq _ (.inl ⟨before hr hd e,.inr (.inr (.inr h))⟩)
   rw [(pairRead w hr hd e).2,(pairRead (liftPath x) hr hd e).2,←a]
   exact h
-#print axioms keepVisit
-#print axioms keepSend
 end
 end Short2755.Primary.Trio.Track

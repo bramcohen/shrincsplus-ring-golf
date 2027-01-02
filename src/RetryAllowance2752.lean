@@ -181,13 +181,5 @@ theorem later_iff (n : Nat) :
       (123456/10^10) (25814/10^15) ↔ n ≤ 3013949 := by
   simpa using limit _ _ strictOffers (fun _ => 2500000) monotone_const _ checkedHistory.2 n
 
-#print axioms equal_iff
-#print axioms split_iff
-#print axioms strict_iff
-#print axioms fresh_equal_iff
-#print axioms fresh_split_iff
-#print axioms fresh_strict_iff
-#print axioms first_iff
-#print axioms later_iff
 end
 end Alias29.SignRetry.PaidLoop.Allowance

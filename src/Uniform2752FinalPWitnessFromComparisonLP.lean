@@ -70,7 +70,5 @@ theorem witnessPinnedS_of_comparisonLP {H : ℕ} (hE : MeanCapEnds H) (hK : InSc
   ⟨law, short, windowField_of_comparisonLP P fail coin v adv n Q amount gap hE hK Lg c hi, weak,
     unit_of_comparison P fail coin v adv n Q amount gap c, bridge_of_top (keys := keys) (actual := actual) (Q := Q) (amount := amount) (gap := gap) loss top⟩
 
-#print axioms windowField_of_comparisonLP
-#print axioms witnessPinnedS_of_comparisonLP
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

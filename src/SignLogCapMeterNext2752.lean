@@ -267,7 +267,4 @@ theorem visit_priced (c : HT3.Matched.Blocks im b) (T : Leaves) :
     have vr := visit_priced c T r w.2.2.2.2.2 nr
     exact visit_join c T w nd vl vr
 
-#print axioms visit_tip
-#print axioms visit_join
-#print axioms visit_priced
 end Alias29.U2752.Top.Mem.Meter

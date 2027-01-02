@@ -13,5 +13,4 @@ theorem round8_aligned (base len : Nat) (hb : base % 8 = 0) :
     (base + 8 * ((len + 7) / 8)) % 8 = 0 := by
   omega
 
-#print axioms round8_end_le
 end ShrincsGolf

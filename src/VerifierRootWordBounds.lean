@@ -87,6 +87,4 @@ theorem to_words {x : Node} (ok : Fits x) :
   change Unpack.node (amount x) = x
   rw [Unpack.node,lo,mid,high]
 
-#print axioms labels_fit
-#print axioms to_words
 end Alias29.U2752.Verifier.RootWords

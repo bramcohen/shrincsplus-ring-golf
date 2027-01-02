@@ -71,6 +71,5 @@ theorem chargesBound1 (size : Fintype.card H ≤ 28) {v : ℚ}
   obtain ⟨order,P,limit,p⟩ := paid
   exact (terminalBest1 d root score early late u g r b size order P limit).trans p
 
-#print axioms chargesBound1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

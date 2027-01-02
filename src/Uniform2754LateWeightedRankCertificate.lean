@@ -123,6 +123,5 @@ theorem rank_certificate : Certificate := by
   · exact date_transfer (t := 34) ⟨rfl,rfl,rfl,rfl⟩ rfl date_34
   · exact date_transfer (t := 35) ⟨rfl,rfl,rfl,rfl⟩ rfl date_35
 
-#print axioms rank_certificate
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

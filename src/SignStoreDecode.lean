@@ -87,4 +87,3 @@ theorem attached_eq (pc : s.pc = 0x13c0) (base : s.getReg .x2 = 0x18d0)
 
 end Alias29.U2752.Signer.Scan.Stores
 
-#print axioms Alias29.U2752.Signer.Scan.Stores.to_attached

@@ -74,9 +74,5 @@ theorem tariff_le (r : H → Run) : tariff g r 0 ≤ tariff g r 2 := by
     · unfold unitFee
       split_ifs <;> positivity
 
-#print axioms flags_sum
-#print axioms keep_le
-#print axioms tariff_nonneg
-#print axioms tariff_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Peak2752

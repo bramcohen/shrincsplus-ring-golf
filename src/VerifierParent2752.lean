@@ -94,8 +94,4 @@ theorem Ready.terminal (r : Ready s sig i (n+1)) (pc : s.pc = 11264)
   obtain ⟨v, steps, _, entry⟩ := c.top pc layer field mark key
   exact .steps steps (((Last.stage pk).run v ⟨q, m, _, entry⟩).bind (Compare.finish pk).run)
 
-#print axioms Drawn.frame
-#print axioms Ready.owner_draw
-#print axioms Ready.next_draw
-#print axioms Ready.terminal
 end Alias29.U2752.Verifier.Parent

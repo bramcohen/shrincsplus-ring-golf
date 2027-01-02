@@ -64,10 +64,4 @@ theorem subtract (z : Wide) (x y : W) (skip : ¬ z < wide x y) :
     have := BitVec.le_def.mp enough
     split <;> omega
 
-#print axioms low_mul
-#print axioms high_mul
-#print axioms high_room
-#print axioms adjusted_eq
-#print axioms compare
-#print axioms subtract
 end Alias29.U2752.RankProduct

@@ -61,6 +61,4 @@ theorem prices :
     price once = 19127870410011154154 ∧
     price twice = 19841290277693701276 := by decide +kernel
 
-#print axioms moment
-#print axioms prices
 end Uniform2752.Top.RootRead

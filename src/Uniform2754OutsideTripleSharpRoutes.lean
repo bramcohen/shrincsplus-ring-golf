@@ -63,8 +63,6 @@ theorem orderedCell (k : Fin 3) (j : Fin 44) (hj : inRange j)
   exact (cover h).trans (mul_le_mul_of_nonneg_left
     ((bill h).plan.pay (by omega) _ _ (bill h).pos (bill h).up) (bill h).nn)
 
-#print axioms routePartition
-#print axioms orderedCell
 end Age
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

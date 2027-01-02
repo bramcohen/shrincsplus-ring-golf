@@ -5,7 +5,6 @@ set_option maxRecDepth 24000
 set_option exponentiation.threshold 500000
 open _root_.Alias29.PairLite (series)
 
-
 def segment (e : ℕ) (i : Bool) (R T m : ℕ) :=
   let a := 32*m+16*2025*R
   let coeff := if i then e*(e-1) * a^(e-2) * (1024*2025*(16*2025+a)) else 64*a^e
@@ -26,5 +25,4 @@ def good (e : ℕ) (i : Bool) :=
 instance (e : ℕ) (i : Bool) : Decidable (good e i) := by unfold good;infer_instance
 
 theorem both : ∀ e : Fin 29, ∀ i, good e.val i := by decide +kernel
-#print axioms both
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending.Head

@@ -44,8 +44,6 @@ theorem lateExcluded {y : Ticket} (past : SamePast k j x y) (h : j ≤ 43)
   split at f
   · simpa using su (d:= -v.d a) (by unfold Geometry.same;omega) (by omega)
   exact su f.symm u
-#print axioms lateExcluded
-
 
 def sectors (xs : List (Cover.Mark (Fin n))) :=
   ((owners xs ∪ v.C)ᶜ).powerset.filter fun L => ∀ i ∈ L,lateReady v i
@@ -144,7 +142,6 @@ theorem reduced {b' : Bucket n} (v : Population k n p.val x)
   rw [scaleIdentity,guardFee,stop]
   exact le_trans (mul_le_mul_of_nonneg_right (markedBound v (span_le _) (by unfold span;omega) real e)
     (scaledNN v _)) (le_of_eq (by ring))
-#print axioms reduced
 open Reentry.Partial Reentry.Paired Reentry.Uniform2754.HighSource.Return.OrbitBill
 variable {y : Ticket}
 def evidence (k : Fin 3) (p : Fin 44) (x : Ticket) (b : Bucket n) :=
@@ -172,7 +169,6 @@ def chooseList (k : Fin 3) (p : Fin 44) (x : Ticket) (b : Bucket n) :=
 def batches (v : Population k n p.val x) :=
   (univ.filter (fun b : Bucket n => evidence k p x b ∧
     Reentry.Uniform2754.HighSource.history v.H b)).image (chooseList k p x)
-
 
 theorem closeExtract (k : Fin 3) (x : Ticket) (b : Bucket n) (c : Col) (hi : 40 ≤ p.val)
     (h : deepAt p.val k n b (finishColumn k x c)) :
@@ -207,7 +203,6 @@ theorem closeOuter (k : Fin 3) (n : ℕ) (hi : 40 ≤ p.val) :
   next no =>
     have zero (c : Col) : F (finishColumn k x c) b=0 := if_neg (fun q => no (closeExtract k x b c hi q).1)
     simp only [zero,avgConst,le_refl]
-#print axioms closeOuter
 
 theorem closeRegions (hn : 0<n) (q : SamePast k p.val x y) (same : Event.digits y=Event.digits x)
      :
@@ -249,9 +244,6 @@ theorem closeRegions (hn : 0<n) (q : SamePast k p.val x y) (same : Event.digits 
     exact (Cover.Band.Trail.after _ old.2.choose_spec.1 _ hu).1.2.2.2
   exact sum_nonneg fun _ _ => sum_nonneg fun _ _ => nn ..
 
-#print axioms closeRegions
-
-
 def regionTotal (k : Fin 3) (p : Fin 44) (hn : 0<n) (x : Ticket) :=
   ∑ H ∈ regions k hn p.isLt x,
     let v := representative k hn p.isLt x H
@@ -290,7 +282,6 @@ theorem lastFour (k : Fin 3) (i : Fin 28) (lo : 40≤p.val) :
   refine mul_le_mul_of_nonneg_left ?_ (by unfold scale Load.commonPrice Load.common;positivity)
   exact (closeOuter k _ lo).trans
     (mul_le_mul_of_nonneg_left (avgMono (guardAt k _ lo)) (Load.capPos _))
-#print axioms lastFour
 
 end Close
 end

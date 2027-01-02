@@ -142,7 +142,4 @@ theorem mask_word (bank : Bank s tree xs size) (cursor : Cursor s i p)
       Nat.and_two_pow_sub_one_eq_mod]
     simp [lo]
 
-#print axioms length
-#print axioms counts
-#print axioms mask_word
 end Alias29.U2752.PairWrite

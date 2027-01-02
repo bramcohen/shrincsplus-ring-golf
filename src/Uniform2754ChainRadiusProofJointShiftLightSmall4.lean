@@ -14,7 +14,6 @@ def fitsColumnQ4 (q : Nat) (f : PopulationQ4) (k : Nat) :=
             (List.range (min z 1+1)).all fun t =>
               decide (f k x y z a b t < 2^192)
 
-
 def setupU16Q4 : Setup := ⟨16,4,1,1,Cube16B1.data,Cube16B7.data⟩
 theorem testU16Q4 : (List.range 6).all setupU16Q4.test = true := by decide +kernel
 theorem massU16Q4 : (List.range 6).all (fun j => (List.range (4+1)).all
@@ -30,6 +29,5 @@ theorem testU64Q4 : (List.range 6).all setupU64Q4.test = true := by decide +kern
 theorem massU64Q4 : (List.range 6).all (fun j => (List.range (4+1)).all
     (fitsColumnQ4 4 (fun k x y z a b t => setupU64Q4.state j k x y z a b t + setupU64Q4.old j k))) = true := by
   decide +kernel
-#print axioms massU64Q4
 end WarmCore.Intake.Light.RadiusSmall
 

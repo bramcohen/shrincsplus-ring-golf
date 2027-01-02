@@ -87,7 +87,6 @@ theorem selection_convex {a b : ℚ} (ha : 0 ≤ a) (hb : 0 ≤ b)
   have hp := mul_nonneg (sq_nonneg (b-a)) (nonneg_many hb (nonneg_many ha hf r) i 2)
   linarith only [hp]
 
-
 theorem ConvexRow.add {n : ℕ} {f g : ℕ → ℚ}
     (h : ConvexRow f n) (e : ConvexRow g n) : ConvexRow (fun i => f i+g i) n := by
   intro i hi
@@ -120,9 +119,5 @@ theorem endpoints {a b c d : ℚ} (ha : 0 ≤ a) (hb : 0 ≤ b)
   exact e.trans (add_le_add (mul_le_mul_of_nonneg_left left (by positivity))
     (mul_le_mul_of_nonneg_left right (by positivity)))
 
-#print axioms endpoints
-
-#print axioms chord
-#print axioms selection_convex
 end
 end Uniform2754.Small

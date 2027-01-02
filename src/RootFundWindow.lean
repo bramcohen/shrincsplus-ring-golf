@@ -64,6 +64,5 @@ theorem fundWindow (hw : w ∈ tightTable) (low : 380688 ≤ q)
     (scan92 ν a F o w q oth adv) _ _ hz hn c d₀ _ _ (mul_nonneg hu h0) num cost net
   exact Prefix.funded (trial xs (z w) H hz hn c d₀) w b hb low l mean he p
     (pay.trans (mainPaid ν a F o w q oth adv _ hz))
-#print axioms fundWindow
 end
 end Short2755.Primary.RootGame.CellChoice.Build

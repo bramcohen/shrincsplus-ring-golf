@@ -87,6 +87,5 @@ theorem subtotalSlim (u b : ℕ) (s : H → Kind) (d : Fin 4) (G : Table H) (i :
   · exact fun j hj => mem_union_left _ (mem_union_left _ (mem_union_left _ hj))
   exact fun k hk => trim k hk _ _ _ _ _
 
-#print axioms subtotalSlim
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Group

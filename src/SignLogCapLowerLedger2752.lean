@@ -74,10 +74,4 @@ theorem ledger {l : Layer} {a b : ℕ → ℕ} {indexed linear : ℕ}
   unfold work
   omega
 
-#print axioms tri_step
-#print axioms older
-#print axioms advance
-#print axioms partners
-#print axioms deeper
-#print axioms ledger
 end Alias29.U2752.LogHeap.Meter

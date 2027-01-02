@@ -43,6 +43,4 @@ theorem winning_mark_limbs (h : Ranges (input r ps t ans)) (j : Fin 21) :
   rw [e, input_winning j]
   exact Stores.OwnerOffer.Batch.Prefix.words_limbs _ _ _
 
-#print axioms input_winning
-#print axioms winning_mark_limbs
 end Alias29.U2752.Signer.Scan.OwnerFinish

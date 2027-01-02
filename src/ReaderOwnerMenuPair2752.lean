@@ -83,5 +83,4 @@ theorem runBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
       ⟨l,r,back e A U X,back e' B V Y,eq⟩,x,hx,y,hy,dx,dy,x₁,x₂,y₁,y₂⟩,
     ⟨l,r,back e A U X,back e' B V Y,eq,g0.trans g1,rootRead,kept⟩,sub,by omega⟩
 
-#print axioms runBorn
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Sides

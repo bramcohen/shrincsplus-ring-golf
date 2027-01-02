@@ -40,5 +40,4 @@ theorem drainValue (k s t : ℕ) (b : Buffer V) (a : List (V × V)) :
         all_goals unfold m c at ed ef
         all_goals simp only [Option.bind_eq_bind,Option.bind_some,Option.pure_def,ed,ef]
         all_goals simp_all [observe,m,c]
-#print axioms drainValue
 end Uniform2754.Calls.Stream

@@ -34,6 +34,5 @@ theorem smallScale (q : ℕ) (hq : 1 ≤ q) (hu : q ≤ 380688) (a : Bad)
     by decide +kernel
   have m' : (1:ℚ) ≤ q := by exact_mod_cast hq
   linarith only [v,mul_le_mul_of_nonneg_left k (Nat.cast_nonneg q),m']
-#print axioms smallScale
 end
 end Short2755.Primary.RootGame.CellChoice.Build

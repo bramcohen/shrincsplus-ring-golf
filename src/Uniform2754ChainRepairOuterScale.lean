@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Brackets
 
 def denom : ℕ := 2^52
@@ -46,7 +45,6 @@ theorem none (fine : Bool) (r : ℕ) : (scale fine).V r 0=0 := by
   change value fine r 0=0
   simp only [value,top,flat]
   split_ifs <;> simp
-#print axioms scale
 end Brackets
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -26,7 +26,6 @@ theorem BootEvents.inventory {h : Hash} {r t : MachineState} (events : BootEvent
   | batch _ lo hi site kids capEq maxR code pc input done _ ih =>
     exact ih.batch lo hi site kids capEq maxR input done (batchData code pc input done)
 
-#print axioms BootEvents.inventory
 end Alias29.U2752.SignerLog.HT3Walk
 
 namespace Alias29.U2752.LogCap.BootProof
@@ -49,8 +48,4 @@ theorem rootsOfBatch (batch : BatchInsertion) : returnedRootsGoal :=
 theorem launchOfBatch (batch : BatchInsertion) : launchGoal :=
   launchOfPhysical (physicalOfCells (hitCellsOfBatch batch))
 
-#print axioms hitCellsOfBatch
-#print axioms bootOfBatch
-#print axioms rootsOfBatch
-#print axioms launchOfBatch
 end Alias29.U2752.LogCap.BootProof

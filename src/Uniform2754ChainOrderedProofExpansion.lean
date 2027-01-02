@@ -70,7 +70,6 @@ theorem taggedRate (v : Population k n p.val x) (z : Cover.Mark (Fin n)) (live :
   intro i hi hj
   obtain ⟨a,ha,rfl⟩ := mem_map.mp hi
   simpa [untagged,asOption,ha] using hj
-#print axioms taggedRate
 
 variable {g : List Tile}
 
@@ -125,7 +124,6 @@ theorem exactRate (L : Lineup p g xs) (he : xs.map Cover.forget=g)
     rw [if_pos right,hl,farAge,if_neg (by omega)]
     rfl
   next q => rw [if_neg (mt iff.mpr q),Nat.add_zero]
-#print axioms exactRate
 
 theorem profileSum (L : Lineup p g xs) (he : xs.map Cover.forget=g)
     (v : Population k n p.val x) {z : Cover.Mark (Fin n)} (last : xs.getLast?=some z)
@@ -142,7 +140,6 @@ theorem profileSum (L : Lineup p g xs) (he : xs.map Cover.forget=g)
   apply sumChoice (L.key.trans asOption)
   · rw [imageOwners L he,map_map]
   exact exactRate L he v last e height short long live s
-#print axioms profileSum
 
 def spareRate (a : Option (Fin n)) : ℚ :=
   a.elim (1/2^8) fun i => if i ∈ v.C then 1/2^8 else ratePer v i
@@ -189,7 +186,6 @@ theorem plainCost (v : Population k n p.val x) (live : Finset (Fin n)) (s : Stat
     change a ∉ owners xs ∧ a ∉ live at test
     have ne : a ≠ z.key := by intro eq; exact test.1 (eq.symm ▸ owns m)
     simp only [liftedRate,Option.elim,if_neg ne,ticketRate,if_neg test.1,if_neg test.2,spareRate]
-#print axioms plainCost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -305,6 +301,5 @@ theorem massPanel (v : Population k n p.val x) (e : xs ∈ batches (p:=p) v m)
   have z := summedPanels L rfl v last act (span_le _) short (by omega)
   rw [netMass,quoteMass,last,panelPrice]
   simp only [z,rates,Reentry.Uniform2754.HighSource.sizeFactor,if_neg (show ¬11≤xs.length by omega),one_mul]
-#print axioms massPanel
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

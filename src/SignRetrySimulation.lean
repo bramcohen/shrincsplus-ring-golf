@@ -115,8 +115,4 @@ theorem cover {s : Submission} {p : Plan} (i : Input s.sizes .sign)
   exact ⟨good h ok, (paths h ok).exhausted_of_none fits
     (paid.not_unfinished fits room h i) failed⟩
 
-#print axioms Visits.close
-#print axioms Simulates.issue
-#print axioms Simulates.exhausted_of_none
-#print axioms cover
 end Alias29.SignRetry.Machine

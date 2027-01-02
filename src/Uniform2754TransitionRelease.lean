@@ -82,7 +82,5 @@ theorem counts (f : Flow b u g r) :
     try rw [f.live,f.carry]
     omega
 
-#print axioms ageTwoLate
-#print axioms counts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Release2754

@@ -178,9 +178,6 @@ theorem initial (valid : a.Bound p V) {fuel slots : Nat} (init : a.Start p fuel 
     simp only [cell, start, weight, same, cost]
   · exact (nz (if_neg hit)).elim
 
-#print axioms descend
-#print axioms estimate
-#print axioms initial
 end Access
 end
 end Alias29.SignRetry.PaidLoop

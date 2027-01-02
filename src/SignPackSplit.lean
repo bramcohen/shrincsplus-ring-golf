@@ -95,7 +95,6 @@ structure Done (s t : MachineState) (w : Nat) : Prop extends State s t w where
   hi : t.getReg .x14 = high s w
   pair : w ≠ 0 → t.getReg .x11 = low s w ∧ t.getReg .x12 = mid s w
 
-
 private theorem read (pc : s.pc = 0x68e4) (h : room s) (width : (s.getReg .x6).toNat = w) :
     ∃ t, Steps image s 7 7 t ∧ Loaded s t w ∧ t.pc = if w < 64 then 0x6900 else 0x692c := by
   have code : CodeAt image 0x68e4 fetchCode := CodeAt.sub code_at 0 7 (by decide)
@@ -240,6 +239,5 @@ theorem run (pc : s.pc = 0x68e4) (h : room s) (width : (s.getReg .x6).toNat = w)
       rw [ResultAt, if_neg bad, failureCost, if_neg hw]
       exact ⟨_, r.trans q, su.toState, branch.trans (if_neg z)⟩
 
-#print axioms run
 end Split
 end Alias29.U2752.Signer.PackDigit

@@ -62,10 +62,5 @@ theorem mark (r : Retained x d w z s i) (copy : KeptCopy a s)
   simp only [RingWalk.fields,dif_pos (show j < 131 by omega),r.markField]
   rw [unchanged r copy _ (.inr (by omega)),fromWords,p]
 
-#print axioms unpack
-#print axioms fromWords
-#print axioms unchanged
-#print axioms guard
-#print axioms mark
 end RowRead
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

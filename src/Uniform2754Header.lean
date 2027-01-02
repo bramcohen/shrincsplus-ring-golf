@@ -115,8 +115,5 @@ theorem invoice (h : TargetLaw d) (e : ∀ k : Fin 3, ℕ → ChoiceAt k → ℚ
     (factor0*(250/251))*ha + ((q:ℚ)*accepted)*r
 
 theorem budget : (157892:ℚ)*250/(251*10^12) ≤ 1/10^6 := by decide +kernel
-#print axioms normalize
-#print axioms aggregate
-#print axioms invoice
 end
 end Alias29.Header.Price.U2754

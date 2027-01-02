@@ -91,7 +91,5 @@ theorem hG_of_moments (k : Fin 3) (q : ℕ) (G : Mix.State → ℕ → ℚ)
   · rw [if_neg h0] at hg
     exact (mul_le_mul_of_nonneg_left hg hC).trans (h2 s hs r hr h0 a z)
 
-#print axioms guard_fee_le
-#print axioms hG_of_moments
 end
 end Uniform2754.ChainDetailed.Product

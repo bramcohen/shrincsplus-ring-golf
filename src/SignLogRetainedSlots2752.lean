@@ -131,17 +131,5 @@ theorem Retained.slotValue (r : Retained x d w z s i) (g : Fin 5)
   · exact r.lowerSource .ht2 hm hj
   · exact r.topSource hm hj
 
-#print axioms readSibling
-#print axioms Retained.lowerValue
-#print axioms Retained.physical
-#print axioms lowerGroup
-
-#print axioms lowerLayout
-#print axioms topLayout
-#print axioms ownerLayout
-#print axioms Retained.lowerSource
-#print axioms Retained.topSource
-#print axioms Retained.ownerSource
-#print axioms Retained.slotValue
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

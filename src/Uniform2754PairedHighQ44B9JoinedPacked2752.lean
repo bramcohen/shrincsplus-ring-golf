@@ -48,5 +48,4 @@ theorem complete : StageBound 16 9 44 10 Q44B10.output output := by
     · exact broad0
     · exact broad1
     · exact broad2
-#print axioms complete
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q44B9

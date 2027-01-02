@@ -45,6 +45,5 @@ theorem History.labels (hist : History x.h x.p a L s)
   rw [Alias29.U2752.Verifier.RingWalk.descend,high,Alias29.U2752.Verifier.RingWalk.descend]
   exact low
 
-#print axioms History.labels
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache
 end

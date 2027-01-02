@@ -44,6 +44,5 @@ theorem postLocal {L : List (Mark n)}
   have gap := lt_of_not_ge fun bad => pairWide future bad hb y at0 pin
   omega
 
-#print axioms postLocal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

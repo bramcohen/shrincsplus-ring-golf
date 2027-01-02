@@ -48,6 +48,4 @@ theorem failure (u : ℕ) (hu : u = 16 ∨ u = 32 ∨ u = 64) :
     exact add_le_add (pre_refusal u hu) (by norm_num [refuse, NX, NS, q])
   · norm_num [pL, B, q]
 
-#print axioms old_allowance
-#print axioms failure
 end Uniform2754.Offer

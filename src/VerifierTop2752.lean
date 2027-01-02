@@ -106,10 +106,4 @@ paths under the same three-block bound. -/
 theorem Entry.within (e : Entry s q m x pk) : Segment.Within image s 3 195 :=
   (((stage pk).run s ⟨q, m, x, e⟩).bind (Compare.finish pk).run).sound
 
-#print axioms Rejected.execute
-#print axioms Entry.sim
-#print axioms Entry.execute
-#print axioms Entry.roundtrip
-#print axioms stage
-#print axioms Entry.within
 end Alias29.U2752.Verifier.Last

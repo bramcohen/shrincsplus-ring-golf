@@ -151,5 +151,4 @@ theorem bound (u : ℕ) (hu : u=16 ∨ u=32 ∨ u=64) (j : ℕ) :
   unfold umean
   rw [sum_boole,div_le_div_iff₀ (by positivity) (by norm_num)]
   exact_mod_cast h'
-#print axioms bound
 end Short2755.Primary.Grid.Join.CoverageSplit.RootInactive

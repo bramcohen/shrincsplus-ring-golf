@@ -150,7 +150,4 @@ theorem turn_tree (code : Matched.Blocks im b) (h : Bounds g p m)
   · exact turn.frame 0x2008 ⟨by decide,by decide⟩ (by omega) (by omega)
   · exact turn.frame 0x200c ⟨by decide,by decide⟩ (by omega) (by omega)
 
-#print axioms same_query
-#print axioms turn_replay
-#print axioms turn_tree
 end Alias29.U2752.HT3.Loop

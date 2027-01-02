@@ -120,7 +120,4 @@ theorem cut_matters :
   unfold Row.Screened Row.Valid Row.Covers
   decide +kernel
 
-#print axioms firstVisits
-#print axioms screened_iff
-#print axioms cut_matters
 end Uniform2753.CountScreen

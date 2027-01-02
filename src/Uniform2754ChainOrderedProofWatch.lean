@@ -92,7 +92,6 @@ theorem guardInvoice (h : Input f B D x M r live) :
   apply le_trans (le_of_mul_le_mul_left both (by norm_num))
   rw [tabs,mul_sum]
   exact sum_le_sum fun s hs => team h s (mem_filter.mp hs).2
-#print axioms guardInvoice
 
 def countPay (a b : ℕ) : ℚ := if a+b≤4 then merged a b else 0
 
@@ -133,7 +132,6 @@ theorem guardFoldStep (V : Finset I) (live : I → Bool) (r : I → ℚ) (a b : 
   intro S hS h
   obtain ⟨U,_,rfl⟩ := mem_image.mp h
   exact notin hS (mem_insert_self _ _)
-#print axioms guardFoldStep
 
 def used (f : I → X → Site × PhysicalRanks.Column) (B : I → Finset X) (x : Site)
     (live : I → Bool) (i : I) :=
@@ -162,6 +160,5 @@ theorem ofAllowed (total : ∀ i,((B i).card:ℚ) ≤ M i)
       rw [←(mem_filter.mp hz).2] at q
       exact q (mem_filter.mp (mem_filter.mp hz).1).2
     rw [no,card_empty,Nat.cast_zero,mul_zero,zero_div]
-#print axioms ofAllowed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Close

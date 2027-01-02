@@ -72,8 +72,4 @@ theorem endpoint (x y : ℕ) (hy : 0 < y ∧ y < 2048)
     split <;> omega
   exact card_le_one.mpr fun i hi j hj => (tight i hi).trans (tight j hj).symm
 
-#print axioms twoClose
-#print axioms short
-#print axioms long
-#print axioms endpoint
 end Short2755.Primary.Trio.Joint

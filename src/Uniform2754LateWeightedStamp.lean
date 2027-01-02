@@ -3,7 +3,6 @@ import Uniform2754LateWeightedPool
 /-! Factor the counted and inactive lane charges out of each transition. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 def phi (r : Row) (t : ℕ) (L : ℚ) := if t < r.start then L else 1
 def delta (r : Row) (t : ℕ) (U L : ℚ) := if t < r.start then L else U
 
@@ -51,5 +50,4 @@ theorem bare_entry (hl : 1 ≤ L) (h : Room r s) (g : Reach r t s w)
       one_pow,mul_one,div_one,bare,pow_add]
     ring
 
-#print axioms bare_entry
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

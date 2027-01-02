@@ -277,5 +277,4 @@ theorem Batch.linked (batch : Batch im b g p m s t ys c)
     refine .inl ⟨lt,(congrFun mem _).trans ?_⟩
     exact TopBatch.mem_other _ _ (n := g.f+44) ⟨by omega,by omega⟩ _ (by omega)
 end
-#print axioms Batch.linked
 end Alias29.U2752.HT3.Loop

@@ -49,6 +49,5 @@ theorem capped (q : Quad) {n i : ℕ} {t d v : ℚ} (nn : 0 ≤ t) (pos : 0 ≤ 
   rw [mul_pow,mul_assoc,mul_comm _ t]
   exact mul_le_mul_of_nonneg_left (h.trans (mul_le_mul_of_nonneg_left h' nn)) (by positivity)
 
-#print axioms capped
 end Quad
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

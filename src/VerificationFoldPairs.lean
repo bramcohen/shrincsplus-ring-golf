@@ -99,9 +99,4 @@ theorem Prior.read (h : Prior r i p) (xs : List Node)
     rw [List.getElem?_eq_getElem ((h.second (mt h.pad.mp no)).trans_le ready)]
     rfl
 
-#print axioms available
-#print axioms prior
-#print axioms Prior.agree
-#print axioms Prior.append
-#print axioms Prior.read
 end Alias29.U2752.VerifyChains.Fold

@@ -32,6 +32,5 @@ theorem syntheticRight (F : Finset (Fin n)) (v : Bucket n) (pos : ∀ a,0 ≤ W 
   rw [←emptyHistory k t r W]
   exact rightHalf pos P ht hn
 
-#print axioms syntheticRight
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

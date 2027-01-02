@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open Paths
 def splitDraw (v w : DrawRanks n) : DrawRanks n :=
@@ -57,7 +56,6 @@ theorem part28 (q z : ℕ) (v w : DrawRanks n) (A : Finset (Fin n))
 theorem part32 (q z : ℕ) (v w : DrawRanks n) (A : Finset (Fin n))
     (Y : Wide.Repair.Offer (Fin n)) : menu q z 32 (splitDraw v w) A Y=menu q z 32 w A Y :=
   partMenu q z v w A Y (Or.inr rfl)
-#print axioms part32
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

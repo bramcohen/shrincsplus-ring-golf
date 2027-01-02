@@ -87,6 +87,4 @@ theorem pair_chain {F G S : Rows} {P : Shelf} {p q : Pattern}
   exact (congrArg₂ (· + ·) (subset_piece ok hp a u f c h hc)
     (subset_piece ok hq b v g c h hc)).trans (check c h hc hn)
 
-#print axioms pair_chain
-#print axioms Chain.finish
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

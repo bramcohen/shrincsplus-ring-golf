@@ -8,7 +8,6 @@ set_option maxRecDepth 15000
 variable {H : Type} [Fintype H] [DecidableEq H] {q z : ℕ} {r : H → Choice} {b : H → Run}
   {m : Paired.Mask} {x : Row H 8}
 
-
 def fineLimit (b : H → Run) : ℕ :=
   if live8 b ≤ 5 then live8 b else rosterLimit b
 
@@ -33,7 +32,5 @@ def fine8 (q z : ℕ) (b : H → Run) (x : Row H 8) (rule : Rules) (fuel : ℕ) 
     else retain8 q z b x rule fuel [0,1,2,3]
   | none => retain8 q z b x rule fuel [0,1,2,3]
 
-#print axioms fine8
-#print axioms fine_count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Draws

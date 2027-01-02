@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {Y : Wide.Repair.Offer (Fin n)}
@@ -76,7 +75,6 @@ theorem reserveEq (s a k N : ℕ) (E : ℕ → ℕ → ℚ) (d : (labelSeq Y).No
     rw [marksOf,List.toFinset_card_of_nodup d,flattenTags,List.length_map,List.length_map]
   rw [backstop,c,flattenTags]
   exact evolveEq s Y.flatten d (named d) (fun j => reserves s a k j (N-a-(Y.flatten.map Prod.snd).length) E)
-#print axioms reserveEq
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

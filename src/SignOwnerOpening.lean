@@ -130,6 +130,4 @@ theorem assembled (out : OwnerPath.Output l r k p s t) (count : k + height l = 3
   have lt := List.mem_range.mp hi
   rw [afterOpening h lt,reads i lt,afterPath out count lt]
 
-#print axioms view
-#print axioms assembled
 end Alias29.U2752.Signer.Scan.OwnerCodec

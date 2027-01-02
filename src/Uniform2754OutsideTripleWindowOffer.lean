@@ -58,6 +58,5 @@ theorem separatedOffer (early : 10 ≤ t) (late : t ≤ 23) (r : Ticket) (i : Fi
       1/64 * mass W (fun a => Used (Event.tapes k a) (Event.path k r) (t+1) i) :=
   denseOffer pos (away early late r i pos hn invar) (by omega) hn
 
-#print axioms separatedOffer
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window

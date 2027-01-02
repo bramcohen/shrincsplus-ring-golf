@@ -29,9 +29,6 @@ theorem same_run {r s : Row} {T : ℕ} (cut : ℕ) (width : r.width = s.width)
       rw [run,run s,ih (by omega),same_step h]
   exact go T le_rfl
 
-
-#print axioms same_step
-#print axioms same_run
 end ClosePool.Stream
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

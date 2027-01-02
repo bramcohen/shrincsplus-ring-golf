@@ -88,6 +88,4 @@ theorem continue_cost (pc : s.pc = (parent l).pc 22) (no : s.getReg .x10 = 0)
     have := max_cycles last
     omega
 
-#print axioms continue_prefix
-#print axioms continue_cost
 end Alias29.U2752.SignerLog.Scan.Offers

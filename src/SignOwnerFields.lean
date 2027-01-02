@@ -167,6 +167,4 @@ theorem afterOpening (out : Reveal.Opening.PackedInput s t) (hi : i < 180) :
     rw [same 16 (by decide),same 8 (by decide),low]
     rfl
 
-#print axioms afterPath
-#print axioms afterOpening
 end Alias29.U2752.Signer.Scan.OwnerCodec

@@ -129,6 +129,4 @@ theorem turn {im : Image} {pc : Word} {w : Digits (n+1)} {v r : W}
     · intro i
       rw [tr .x13 (by decide), tr .x10 (by decide), ← yout.cons, Fin.cons_succ]
 
-#print axioms Rows.keep
-#print axioms turn
 end Alias29.U2752.DigitCaller

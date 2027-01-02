@@ -158,7 +158,4 @@ theorem to_opening (pc : s.pc = resume l) (ok : s.getReg .x10 = 1) (base : s.get
   intro q hq
   rw [out.strip q hq,same.record_eq room tr _ (Nat.sub_le _ _)]
 
-#print axioms to_opening
-#print axioms Output.matches
-
 end Alias29.U2752.Signer.Scan.OwnerPath

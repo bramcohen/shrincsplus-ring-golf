@@ -87,9 +87,4 @@ theorem Columns.tip {sig : Wire.Sig2752 (Descriptors.profileIndex a)}
       (LeafAnswer.node l (evalWithAnswerFn h (tipPacket a sig l Y).run)).extractLsb' 0 128 := by
   rw [LayerBudget.node,c.packet]
 
-#print axioms Columns.append
-#print axioms Columns.fold
-#print axioms Columns.ends
-#print axioms Columns.packet
-#print axioms Columns.tip
 end Alias29.U2752.Verifier.Reference.Selected

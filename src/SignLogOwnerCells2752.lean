@@ -56,8 +56,4 @@ theorem OwnerCells.nodes (c : OwnerCells k r s t) (q : ℕ) (_ : q ≤ top (owne
   rw [c.pairs]
   exact c.payload _ (Nat.sub_le _ q)
 
-#print axioms OwnerCells.pairs
-#print axioms OwnerCells.linked
-#print axioms OwnerCells.pair
-#print axioms OwnerCells.nodes
 end Alias29.U2752.Signer.Scan.PathWire

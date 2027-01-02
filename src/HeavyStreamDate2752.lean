@@ -60,8 +60,6 @@ theorem streamTicks_bound (ok : L.valid) (hi : n ≤ 45) (k : Fin 3) (hn : 0 < n
   rw [← regroup,streamTicks,Nat.cast_sum]
   exact sum_le_sum fun i _ => Nat.le_ceil _
 
-#print axioms stream_bound
-#print axioms streamTicks_bound
 end RouteDigits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

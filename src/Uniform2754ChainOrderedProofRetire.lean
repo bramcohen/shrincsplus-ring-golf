@@ -61,6 +61,5 @@ theorem retire (a0 : f.atSite g (a.site (t+g)) (↑(1024+2^g:ℕ))) (u : g ≤ 8
   have := Nat.pow_le_pow_right (by decide : 0<2) (show i-g ≤ i-(n+1) by omega)
   rw [pow_succ] at o
   omega
-#print axioms retire
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

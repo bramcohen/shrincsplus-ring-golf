@@ -143,12 +143,4 @@ theorem limbs (a b : Word) (n : ℕ) (val : wide a b = n) :
   · rw [limb1, BitVec.toNat_ofNat]
     omega
 
-#print axioms upper_lt
-#print axioms recover
-#print axioms cutoff
-#print axioms expand_eq
-#print axioms restore_eq
-#print axioms shifted_eq
-#print axioms inserted_eq
-#print axioms limbs
 end Alias29.U2752.Verifier.Last

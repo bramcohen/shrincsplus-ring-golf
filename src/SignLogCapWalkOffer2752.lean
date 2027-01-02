@@ -61,6 +61,4 @@ theorem offer (h : Hash) (pc : s.pc = l.base) (ctrl : s.getReg .x3 = 0x100000)
   · omega
   next no => have := fast no; omega
 
-#print axioms epilogue
-#print axioms offer
 end Alias29.U2752.LogCap.OwnerWalk

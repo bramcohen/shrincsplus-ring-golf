@@ -59,9 +59,5 @@ theorem Cut.before (cut : Cut h A sig (j+1) v) (mate : Mate h A sig (j+1) v) :
   unfold Cut at cut
   rw [cut,RingWalk.descend,mate.ordered]
 
-#print axioms Mate.ordered
-#print axioms top
-#print axioms Cut.step
-#print axioms Cut.before
 end RowRead
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

@@ -32,5 +32,4 @@ theorem Front.physicalOffer {i : MachineState} (f : Front x d w y u z a b)
     bounds.ranges (x.h (query s)), k.left.salt.1.trans salt.lo,
     k.left.salt.2.trans salt.hi⟩
 
-#print axioms Front.physicalOffer
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

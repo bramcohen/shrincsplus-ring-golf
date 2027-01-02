@@ -12,13 +12,10 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
-
-
 
 open GapEdges
 
@@ -43,7 +40,6 @@ theorem readForm {xs ys : Demand n} (y : ℤ) (e : Regular (xs++ys)) :
   unfold code
   rw [←keyLinks e.nd,e.roles,count,e.bits]
   rfl
-#print axioms readForm
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

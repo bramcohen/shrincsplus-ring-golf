@@ -67,10 +67,6 @@ theorem width_law (w : Width) : pr (selected mark (fun s => width s = w)) =
   unfold denom Signing.wt
   simp only [Nat.cast_mul,Nat.cast_ofNat]
 
-#print axioms accepted
-#print axioms width_law
-#print axioms last_mass
-#print axioms suffix_mass
 end
 end Uniform2754.Calls.Digest
 
@@ -160,10 +156,6 @@ theorem used_le (fs : List Failure) : pr (selected mark (used fs)) ≤
   push_cast
   ring
 
-#print axioms eligible
-#print axioms clean
-#print axioms blocked_le
-#print axioms used_le
 end
 end Uniform2754.Calls.Digest
 
@@ -241,9 +233,6 @@ theorem old : pr (fun a => mode mark fs a = .old) ≤
   obtain ⟨s,e,_,hu⟩ := (old_cases mark fs a).mp h
   exact ⟨s,e,hu⟩
 
-#print axioms skipped
-#print axioms fresh
-#print axioms old
 end
 end Uniform2754.Calls.Digest
 
@@ -330,7 +319,6 @@ theorem law {j : ℕ} (hj : j < 26) (len : p.past.length = j)
       exact mul_le_mul_of_nonneg_right (old p.mark p.past)
         (Rat.cast_nonneg.mpr (signs _ hj).2)
 
-#print axioms law
 end Plan
 end
 end Uniform2754.Calls.Digest
@@ -419,8 +407,6 @@ theorem moment (plans : ℕ → ℕ → H → Plan H (Table × Ω))
     (fun i j b hj => (plans i j b).assemble hj (len i j b hj) (hf i j b hj) (ho i j b hj))
     n h ht htop
 
-#print axioms assemble
-#print axioms moment
 end Plan
 end
 end Uniform2754.Calls.Digest

@@ -49,8 +49,5 @@ theorem disjoint (h : pins j k a r v) (lo : j+1 ≤ s+8) (hi : s ≤ j)
   obtain ⟨m,n⟩ := reserved h lo hi i
   exact n (aliasNeeded m e)
 
-#print axioms early
-#print axioms reserved
-#print axioms disjoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Mandatory

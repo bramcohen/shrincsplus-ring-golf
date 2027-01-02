@@ -63,8 +63,5 @@ def lower {A : Type} {i : ℕ} (hi : i < 3) (pos : A ↪ ℕ) (limit : ∀ a,pos
     have he : Alias29.SearchCost.layer i = i+1 := if_pos hi
     exact Family.mem (by omega) (limit a.1) (by omega) (by omega) he (v a.1) a.2
 
-#print axioms apart
-#print axioms top
-#print axioms lower
 end
 end Alias29.U2754.Images.Bank

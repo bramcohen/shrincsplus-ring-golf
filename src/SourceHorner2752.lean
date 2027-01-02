@@ -64,10 +64,6 @@ theorem hornerCost_eq (F : RawFee) (q h a p l T : ℕ) (W : ℕ → ℕ) :
     hornerCost F q h a p l T W = shortCost F q h a p l T W := by
   simp only [hornerCost, hornerSpan_eq, shortCost, shortDigit]
 
-#print axioms hornerAux
-#print axioms hornerRead_eq
-#print axioms hornerSpan_eq
-#print axioms hornerCost_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

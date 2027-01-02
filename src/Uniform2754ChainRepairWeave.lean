@@ -11,7 +11,6 @@ set_option maxHeartbeats 800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open Paths
 variable {v : DrawRanks n} {T : Finset (Fin n)} {R : Paired.Ranks ↥T}
@@ -60,8 +59,6 @@ theorem paidSame (r : ↥T → Run) (d : Fin 8) :
 theorem sizeSame (k : Bundle8 ↥T) :
     size8 (ordinaryRanks (switchRanks T v R) T) k = size8 R k := by
   simp only [size8,shapes8,paidSame]
-#print axioms sizeSame
-#print axioms menuSame
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

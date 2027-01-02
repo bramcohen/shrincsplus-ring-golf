@@ -62,8 +62,4 @@ theorem contactUnion (labels : Finset ℕ) (hits : ℕ → Finset ℕ)
     (labels.biUnion hits).card ≤ 11*labels.card := by
   apply card_biUnion_le.trans
   simpa [mul_comm] using sum_le_sum cap
-#print axioms conditionalParts
-#print axioms position_inj
-#print axioms eleven
-#print axioms contactUnion
 end Short2755.Primary.PairJoint

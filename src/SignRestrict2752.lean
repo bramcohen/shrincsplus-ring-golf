@@ -67,8 +67,5 @@ theorem restrict_trace (h : Hash) (p : OracleComp HashSpec α)
     rw [e]
     obtain ⟨ev, cs⟩ := ih (h q) (fun r hr => good r (List.mem_cons_of_mem _ hr))
     exact ⟨ev, congrArg (List.cons q) cs⟩
-#print axioms restrict_all
-#print axioms restrict_eval
-#print axioms restrict_trace
 end
 end Uniform2752.Asked

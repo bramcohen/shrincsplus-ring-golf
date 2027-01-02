@@ -71,6 +71,5 @@ theorem fundKey
     pay
   exact (Counter92.rawBound F o oth adv q (2^40) w.cap hc).trans
     (ENNReal.ofReal_le_ofReal ((Rat.cast_le (K:=ℝ)).mpr ((Prefix.ceilingIff q p).mpr hq)))
-#print axioms fundKey
 end
 end Short2755.Primary.RootGame.CellChoice.Build

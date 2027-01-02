@@ -45,6 +45,4 @@ theorem launch_ht2 (d : ScanAt entry tree h mark fs i j old)
     cases eq
     exact exit_ht2 d req rep tab hit
 
-#print axioms exit_ht2
-#print axioms launch_ht2
 end Alias29.U2752.LogCap

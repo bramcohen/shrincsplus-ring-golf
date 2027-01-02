@@ -13,7 +13,6 @@ open Short2755.Primary.RootGame.Alias29.Reentry.BlockCut
 variable {I J X R : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
     [Fintype X] [CommSemiring R]
 
-
 variable (depart : X → ℕ) (tag : X → Ranks) (x : I → X)
     (arrive : J → Run) (aux : J → Ranks) (target : Ranks) (A : Finset (Fin 4))
 
@@ -51,7 +50,6 @@ theorem row_as_product (h : ∀ j, activation (arrive j)) (ne : A.Nonempty) :
   rw [testRow,one_product,rest,survivors_sum,pow_add]
   simp only [cut_split depart tag x arrive aux target A h ne]
   split_ifs <;> first | ac_rfl | simp_all
-#print axioms row_as_product
 
 end
 end Alias29.U2754.BlockLift

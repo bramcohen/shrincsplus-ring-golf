@@ -62,7 +62,4 @@ theorem ScanAt.marked_exact (d : ScanAt entry tree h mark fs i j s) (adv : Advan
     exact d.target.first.symm | (refine Eq.trans ?_ (adv.keep _ ?_); rfl; decide) |
     exact absurd hr (by decide)
 
-#print axioms ScanAt.again_exact
-#print axioms ScanAt.direct_exact
-#print axioms ScanAt.marked_exact
 end Alias29.U2752.LogCap

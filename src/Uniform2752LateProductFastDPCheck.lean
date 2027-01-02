@@ -12,6 +12,4 @@ set_option exponentiation.threshold 2000000
 theorem fastDP_132_ok : checkAllTriples132 = true := by
   decide +kernel
 
-#print axioms fastDP_132_ok
-
 end Uniform2754.LateProduct.FastDP

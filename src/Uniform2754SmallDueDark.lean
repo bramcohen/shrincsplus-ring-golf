@@ -84,4 +84,3 @@ theorem ageSum (h : Clear g r z) :
   rw [ageAt_eq,←dark_eq (g:=g) (r:=r) j.property]
   rfl
 
-#print axioms ageSum

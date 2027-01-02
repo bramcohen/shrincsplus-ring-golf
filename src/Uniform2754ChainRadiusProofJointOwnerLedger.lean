@@ -17,7 +17,6 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
 
 def baselineBook : TariffBook := unmuted gridUnit (roundedBook gridUnit)
@@ -68,8 +67,5 @@ theorem ownerTarget {B : TariffBook} (h : TariffBookPaid gridUnit B) {q : Fin 28
     zero i (by have := (mem_filter.mp hi).2;omega)),add_zero]
   exact (sum_le_sum fun i hi => cost i (mem_filter.mp hi).2).trans budget
 
-#print axioms ownerTarget
-#print axioms baselineRetain
-#print axioms withGridRetain
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

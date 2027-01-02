@@ -86,6 +86,4 @@ theorem Returned.saved (q : Returned m h seed s t) :
     exact ⟨⟨by decide, by decide⟩, ⟨⟨by decide, fun _ => by decide⟩, by decide⟩,
       by decide, by decide⟩
 
-#print axioms tree
-#print axioms Returned.written
 end Alias29.U2752.LeafAll

@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open PhysicalRanks Paired
 variable {D S : Finset Seed} {r : Run} {M : ℚ} {t d : ℕ}
@@ -68,8 +67,6 @@ theorem run (v : r.valid8) (e : r.toll=1) :
     unfold directLag;omega
   rw [bits8,div_mul_eq_mul_div,one_mul]
   exact longPrice v (by rintro rfl;contradiction) y (Subset.refl _) m
-#print axioms nextMark
-#print axioms run
 end Depart
 end Coins
 end

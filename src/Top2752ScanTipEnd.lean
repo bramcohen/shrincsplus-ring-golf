@@ -198,8 +198,4 @@ theorem tip_end (c : HT3.Matched.Blocks im b) {s : MachineState} {j : Nat} {es :
     tip_end_layout c hj hj' pc p4 p6 p7 st out node len
   exact ⟨t, n, run, steps, pc', frame, mode, regs, complete, used, data, mem⟩
 
-#print axioms survivors_lone
-#print axioms tip_end_layout
-#print axioms tip_end
-
 end Alias29.U2752.Top.Mem

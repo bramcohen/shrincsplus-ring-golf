@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired Paired.Forest
 variable {c b u : ℕ} {m : Paired.Mask} {f : Fin 4 → Bool} {l : Paired.Labeling m (Fin n)}
@@ -42,7 +41,6 @@ theorem validBadge (p : Limit4 b g) (x : Paired.Choices g u b f (Paired.role l))
     badge (afterwards b g mark4 (Paired.picked x) a)≠2 :=
   (keep4 p (onlyFour x) (fun i => noIdle (y:=Paired.picked x i) (s:=g i)
     (u:=u) (f:=f) (l:=Paired.role l i) (List.get_mem ..))).2 a
-#print axioms changed
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

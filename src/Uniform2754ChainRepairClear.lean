@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open Paired
 variable {K T : Finset (Fin n)} {v : DrawRanks n} {S : Fin n → Finset Seed} {t : Tape}
@@ -54,7 +53,6 @@ theorem clear (h : B≤44) {c : Fin n → Credit} {E : ℕ → ℕ → ℚ}
     exact Credit.unused (d i) (small i ni)
   rename_i j
   simp [zeroIfMissing j,avg]
-#print axioms clear
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

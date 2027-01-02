@@ -43,8 +43,5 @@ theorem images2752_compressionBudgets
     images2752.CompressionBudgets :=
   images2752_compressionBudgets_iff.mpr ⟨keygen_price_le_2_16, sign_price_le_2_16⟩
 
-#print axioms keygen_local_path
-#print axioms keygen_price_le_2_16
-#print axioms images2752_compressionBudgets
 end
 end Alias29.U2752

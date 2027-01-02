@@ -226,13 +226,5 @@ theorem family_of_image (I : CandidateImage sub sk m lost mark visit fuel slots)
   exact (SaltWire.stream_index I.fuel_len (initialState sub .sign (sk,m))
     (h (SaltWire.seed (initialState sub .sign (sk,m)))) ⟨j, by omega⟩).symm
 
-#print axioms run_of_image
-#print axioms joint_cover_of_image
-#print axioms run_failure_le_of_image
-#print axioms calls_of_image
-#print axioms runReach_of_image
-#print axioms outside_of_image
-#print axioms key_of_image
-#print axioms family_of_image
 end
 end Uniform2752.GiveUp.ImageAbstract

@@ -22,6 +22,5 @@ theorem pooledDetailed {use : Fin 28 → Bool} {x y deep direct : ℚ}
       Ordinary2754.Triple.ledger26 guide ledger (checks.charge.trans retained) others,high⟩
   refine ⟨_,replayFits ok price h oc dc,?_⟩
   linarith only [pool]
-#print axioms pooledDetailed
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

@@ -93,8 +93,4 @@ theorem menu_index (owner side index : Nat) (ho : owner < 64)
     rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (by omega)]
     omega
 
-#print axioms history
-#print axioms menu_index
-#print axioms Area.keeps
-#print axioms Area.hash
 end Alias29.U2752.Signer.Scan.Stores

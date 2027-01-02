@@ -164,7 +164,4 @@ theorem success_wire (pc : s.pc = 0x74a4) (base : s.getReg .x2 = 0x18d0)
       Wire.pack sig :=
   (success pc base h fuel ok).wire prof eq
 
-#print axioms success_wire
-#print axioms encode_eq
-#print axioms Encoded.wire
 end Alias29.U2752.Signer.PackValue

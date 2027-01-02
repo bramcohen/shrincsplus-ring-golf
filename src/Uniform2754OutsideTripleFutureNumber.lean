@@ -14,6 +14,5 @@ def bill : Rates := fun k i =>
     (2050/2048)^3 * guardOnly (i.val+1)
 
 theorem numeric : tableCost bill * 10^6 ≤ 196553490202195662057474342856 := by decide +kernel
-#print axioms numeric
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Later

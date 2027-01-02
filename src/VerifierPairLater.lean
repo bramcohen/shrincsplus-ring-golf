@@ -101,9 +101,5 @@ theorem run (g : Later) (start : u.pc = g.pc)
   exact ⟨z,st.trans steps,by rw [endPc,next,len,exit],kept,pairs,pos,
     regs.trans fr.regs (by decide) (by decide),fun w h => (fr.mem w h).trans (mem w)⟩
 
-#print axioms code
-#print axioms sizes
-#print axioms reload
-#print axioms run
 end Later
 end Alias29.U2752.Verifier.Pairs

@@ -46,6 +46,5 @@ def postedMasked (v : Input) (f : Failures) (h : strong f) : Spec :=
 def postedTotal (v : Input) (policy : Adv Salt Msg Answer) (l n : ℕ) (f : Failures) :=
   if h : strong f then postedChanceAt (postedMasked v f h) policy l
   else if w : usable f then Wide.Scan2754.postedCharge w v policy l n else 1
-#print axioms postedFixed
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

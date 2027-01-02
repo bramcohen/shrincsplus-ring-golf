@@ -64,5 +64,4 @@ theorem Sweep.hit (a : Sweep p l step j n k m s (y::xs) d)
   intro x hx
   exact (e.linked (a.trail x (List.mem_cons_of_mem _ hx))).resume go
 
-#print axioms Sweep.hit
 end Alias29.U2752.LogHeap.Meter

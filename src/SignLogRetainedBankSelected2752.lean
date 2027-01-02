@@ -31,8 +31,6 @@ theorem PaidKept.ofScan {x : Paid}
     (scan : ScanKept x.entry x.tree x.h (Signer.TopTokens.mark x.roots) x.fs x.i x.j x.old) :
     PaidKept x := ⟨scan.2⟩
 
-#print axioms PaidKept.ofScan
-
 theorem selectedKept (sk : SecretKey) (m : Message) (h : Hash) (p : Node × Node)
     (tree : MachineState) (top : evalWithAnswerFn h (root scanFull sk) = some p)
     (ret : LogCap.BootProof.Returned sk m h p tree) (front : OwnerStartup sk m h)
@@ -48,5 +46,4 @@ theorem selectedKept (sk : SecretKey) (m : Message) (h : Hash) (p : Node × Node
   intro f fail
   exact paid.bankFrom.move (kept f fail).kept
 
-#print axioms selectedKept
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

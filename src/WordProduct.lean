@@ -63,7 +63,5 @@ theorem shiftCounts (s : Index) (d : ℕ) :
         jump (locate (rankRatio s u)) d :=
   weighted G P (fun u => jump (locate (rankRatio s u)) d)
 
-#print axioms productCDF
-#print axioms shiftCounts
 end
 end Short2755.Primary.Trio.Track.Block

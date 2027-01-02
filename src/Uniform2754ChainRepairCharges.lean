@@ -112,7 +112,6 @@ theorem ticketEq (l : B=28 ∨ B=32) (h : realizedRow q z B k U v e) :
     have t := u.2.1
     exact ⟨mem,disjoint_left.mp init.shape.1 m,by omega⟩
   rw [c,shares,ticketFee,if_pos rfl,if_pos rfl,act,second,init.quoteEq,h.1.quoteEq]
-#print axioms ticketEq
 
 end Plan
 end

@@ -55,8 +55,4 @@ theorem StoredRoot.transfer {tree s t : MachineState} {mark : Uniform2752.Digest
       keep 5032 (.inr (by unfold RootQuotientWord; decide))]
     exact a.rightQuotient
 
-#print axioms PadWord.bounds
-#print axioms PackWord.bounds
-#print axioms StoredRoot
-#print axioms StoredRoot.transfer
 end Alias29.U2752.LogCap

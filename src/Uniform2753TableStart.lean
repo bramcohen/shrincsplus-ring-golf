@@ -45,8 +45,6 @@ theorem lastMix (b : Fin 11) (c u : ℕ) (V : ι → (Fin n → Status) → ℚ)
       together s a (fun r => Native.last b c u (V r)) := by
   funext i j g
   simp only [Native.last,Native.menuFee,together,mulMix,sumMix,avgMix]
-#print axioms linearMix
-#print axioms lastMix
 end Mixed.Combine
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix
@@ -90,7 +88,6 @@ theorem estimate {u : ℕ} (hu : Width u) (b : Fin 11) (c : ℕ)
   rw [lastMix,initialMix]
   exact sum_le_sum fun r hr => mul_le_mul_of_nonneg_left
     (firstPrice hu (Q r) (rows r hr) _ (last r hr) false) (nn r hr)
-#print axioms estimate
 end Mixed.Combine
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix
@@ -134,7 +131,6 @@ theorem sharedBound {u : ℕ} (hu : Width u) (b : Fin 11) (c : ℕ)
   rw [lastMix,initialMix]
   exact sum_le_sum fun r hr => mul_le_mul_of_nonneg_left
     (sharedGrid hu b _ (rows r hr) _ (by positivity : (0:ℚ) < 134^r) (last r hr)) (nn r hr)
-#print axioms sharedBound
 end Mixed.Combine
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix
@@ -186,7 +182,6 @@ theorem nativeCostExact (hn : 0<n) (hc : c<4)
   intro i j g _
   exact (Native.stencilMean _ i g).le
 
-#print axioms nativeCostExact
 end Mixed.Phys
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix
@@ -225,7 +220,6 @@ theorem packedStart {u : ℕ} (hu : Width u) (b : Fin 11)
     (fun a => unpackPool s (F a).pooled) C h.1 h.2 _ ?_ ?_ false
   · rw [z]; exact last
   · rw [z]; exact cap
-#print axioms packedStart
 end Mixed.Combine
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix
@@ -272,7 +266,6 @@ theorem tableStart {u : ℕ} (hu : Width u) (b : Fin 11) (c : ℕ)
   have step := upperPage hu hn hb hc fine F i j tr
   rw [scaledLast] at step
   exact step
-#print axioms tableStart
 end Mixed.Combine
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

@@ -77,7 +77,4 @@ theorem connect {w : Row} {r : Raw} (s : Witness w r)
   rw [add_div] at v
   unfold Flex.payAll Shared.payAll Flex.budget Flex.inactive Shared.inactive
   linarith only [s.path, v, integrate s.es, fit]
-#print axioms Entry.bound
-#print axioms integrate
-#print axioms connect
 end Short2755.Primary.Grid.Join

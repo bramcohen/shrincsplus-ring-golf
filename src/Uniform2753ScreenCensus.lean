@@ -110,7 +110,4 @@ theorem counts {l : ℕ} (hl : l < 4) :
     (layer l).selected.card = accepted l := by
   simpa only [Prod.mk.injEq] using ((layer l).census_eq (fits l hl)).symm.trans (evaluated l hl)
 
-#print axioms Row.mem_selected
-#print axioms Row.census_eq
-#print axioms counts
 end Uniform2753.CountScreen

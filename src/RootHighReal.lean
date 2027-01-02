@@ -54,6 +54,5 @@ theorem highFire (hw : w ∈ tightTable) (nn : ∀ k p H, 0 ≤ f k p H)
   rw [RootGame.add,RootGame.mul]
   exact add_le_add (mul_le_mul_of_nonneg_left (highMean ν a F o w q oth adv f hw nn payload)
     (by decide +kernel)) hf
-#print axioms highFire
 end
 end Short2755.Primary.RootGame.CellChoice.Build

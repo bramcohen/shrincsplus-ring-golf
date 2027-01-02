@@ -400,5 +400,4 @@ theorem wideMiddle : WideMiddle := by
     exact h
 
 theorem wideDone : WideChecks := finalWide wideMiddle
-#print axioms wideDone
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh

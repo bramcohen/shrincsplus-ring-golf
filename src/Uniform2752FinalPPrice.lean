@@ -100,7 +100,5 @@ def weakBill {f : Failures} (h : usable f) (q : ℕ) (w : Row)
   q*(Alt131.c + _root_.Uniform2754.Calls.DigestP.acceptance P * Wide.mean (Wide.data h) (2^40+w.cap))
     + Final2754.earlyCharge (Wide.data h) q w + (1-(tries P h t)^n)
 
-#print axioms price_main
-#print axioms choose
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P

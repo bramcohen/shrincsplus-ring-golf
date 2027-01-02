@@ -137,13 +137,4 @@ theorem invalid_carry {l c : ℕ} (hl : l < 4) (hc : newCT l ≤ c)
   obtain ⟨_, _, e, _⟩ := mem_filter.mp ((accept_iff hl c ok a).mp (Bool.eq_true_of_not_eq_false h))
   exact (Nat.mod_lt _ (widths l hl).2.2.2.2.1).not_ge (e.symm ▸ hc)
 
-#print axioms decode_eq
-#print axioms decode_none
-#print axioms cutoff_rejected
-#print axioms decode_pack
-#print axioms readback
-#print axioms accept_iff
-#print axioms selected_iff
-#print axioms offer_iff
-#print axioms invalid_carry
 end Uniform2752.CountScreen.Draw

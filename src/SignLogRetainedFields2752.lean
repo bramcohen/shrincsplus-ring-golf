@@ -78,13 +78,5 @@ theorem KeptHead.readTwo (head : KeptHead r) (hj : j < 21) :
       (Reveal.Lower.source .two (r.revealAt .ht2) j))).toNat :=
   head.revealedField .ht1 hj
 
-#print axioms Retained.fieldAt
-#print axioms readField
-
-#print axioms Retained.markField
-#print axioms KeptHead.revealedField
-#print axioms Retained.winningField
-#print axioms KeptHead.readOne
-#print axioms KeptHead.readTwo
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

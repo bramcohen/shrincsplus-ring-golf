@@ -80,7 +80,6 @@ theorem major (s : Finset α) (r : α → ℚ) {high mid recent : ℕ}
   · exact four.trans (by omega)
   · exact two.trans (by omega)
   · exact one.trans (by omega)
-#print axioms major
 end
 end Envelope
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

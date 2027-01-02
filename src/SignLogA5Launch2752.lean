@@ -128,10 +128,4 @@ theorem launchOfBounds (x : Paid) (bank : TopBank x.old) (bounds : TopBounds x.t
           decode_pack hit 5016 (.inr (by unfold LogCap.RootQuotientWord; decide))]
       exact lt_of_eq_of_lt stored.leftQuotient left
 
-#print axioms sourceAt
-#print axioms decodedBounds
-#print axioms boundsOfRoots
-#print axioms decodedSiblings
-#print axioms launchOfBounds
-#print axioms sourceAt
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

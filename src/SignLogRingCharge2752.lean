@@ -61,9 +61,4 @@ theorem Charge.hash (h : Hash) (op : fetch Signer.image s = some (.base .ECALL))
   rw [one] at result
   exact result
 
-#print axioms Charge.trans
-#print axioms Charge.weaken
-#print axioms Charge.ordinary
-#print axioms Charge.steps
-#print axioms Charge.hash
 end Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow

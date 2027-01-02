@@ -74,5 +74,4 @@ theorem root_le {n u S : ℕ} {K : KernelRate} {B : ℕ → Bank} {C : ℕ → C
   simp [carry,origin,premium] at p
   exact (add_le_add p le_rfl).trans (cs.initial k h)
 
-#print axioms root_le
 end Uniform2754.LateProduct

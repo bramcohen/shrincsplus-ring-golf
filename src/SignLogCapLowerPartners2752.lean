@@ -159,5 +159,4 @@ theorem partners (c : Window im base)
     obtain ⟨t, run, here, write, _⟩ := exhausted_range c pc frame prev stop
     exact ⟨t, _, run, le_rfl, .inl ⟨rfl,prev,here,write⟩⟩
 
-#print axioms partners
 end Alias29.U2752.TopSeek.Deep

@@ -125,11 +125,4 @@ theorem priced_saved (q : Hash) (e : Entry s pc f a n)
   rintro _ ⟨_,r⟩
   exact ⟨0,.next ⟨_,r,r.move e stable.bounds before,r.memory e stable data,r.cursor e⟩⟩
 
-#print axioms priced_saved
-#print axioms Result.other_price
-#print axioms Result.storage
-#print axioms Result.clear
-#print axioms Result.retained
-#print axioms Result.move
-#print axioms Result.memory
 end Alias29.U2752.Signer.OwnerMenu

@@ -123,6 +123,4 @@ theorem all_chains (cur : AtChain m s f k 0) (hf : f < 412) (pos : 0 < k) (bound
   rw [chainSteps, chainCycles, a, b, c] at run
   exact ⟨_,run,path,exit⟩
 
-#print axioms Via.endpoint
-#print axioms all_chains
 end Alias29.U2752.LeafAll

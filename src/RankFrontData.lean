@@ -128,9 +128,4 @@ theorem Loaded.right (h : Loaded s) (l : Fin 4) :
   exact ⟨read 0 (by decide), (congrArg BitVec.toNat (read 1 (by decide))).trans
     (bv_ofNat_toNat_of_lt (bound.trans_lt (by decide : 54 < 2^64)))⟩
 
-#print axioms bytes
-#print axioms Loaded.keep
-#print axioms Loaded.locate
-#print axioms Loaded.left
-#print axioms Loaded.right
 end Alias29.U2752.RankFront

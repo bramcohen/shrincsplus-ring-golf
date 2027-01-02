@@ -125,8 +125,5 @@ theorem accepts {s : Submission} {i : Input s.sizes .verify}
   | failure => exact (no he).elim
   | unfinished => exact ((not_le_of_gt room) (execute_unfinished_steps_le _ h _ _ he)).elim
 
-#print axioms bind
-#print axioms sound
-#print axioms accepts
 end Path
 end Alias29.U2752.Issued

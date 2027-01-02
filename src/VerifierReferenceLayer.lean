@@ -83,6 +83,4 @@ theorem lower_run
   exact path_cases atTree (PathFull.lower_run atTree.tree pos h)
     (PathFull.lower_limits h w i c.lf c.tree c.leaf c.sibling) tail
 
-#print axioms dispatch_run
-#print axioms lower_run
 end Alias29.U2752.Verifier.Reference

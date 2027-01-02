@@ -45,6 +45,4 @@ def common (r : Nat) : (n : Nat) → Codec (Fin n → Fin r) (Digits (List.repli
        | zero => rfl
        | succ i => simp only [f.read,Fin.cases_succ],
      fun y => by simp only [Fin.cases_zero,Fin.cases_succ,f.write];rfl⟩
-#print axioms common
-#print axioms concat
 end Alias29.U2754.Images.Format

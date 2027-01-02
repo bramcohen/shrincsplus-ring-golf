@@ -12,7 +12,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {s : State} {t : ℕ} {i : Fin n}
 
@@ -66,8 +65,6 @@ theorem Recorded.last (h : Recorded k x y tr (j+1) s) :
       obtain ⟨le,mem⟩ := final_touch eq
       exact ⟨u,by omega,le,i,mem_union.mpr (.inl mem)⟩
 
-#print axioms Recorded.last
-#print axioms final_late
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

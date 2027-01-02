@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 10000
 
-
 def pool (n : ℕ) (M : Finset ℕ) (T : ℕ → ℕ → ℕ → ℕ) (B : ℕ) :=
   ∑ m∈M, packedEnd n m B (T m) * B^(n-m)
 
@@ -58,8 +57,6 @@ theorem poolQuote {n W u v s : ℕ} {M : Finset ℕ} {p : Fin 44} {k : Fin 3}
   rw [fusedQuick _ _ hm len cap,mul_sum,Nat.cast_sum]
   refine sum_le_sum fun m em => (chargeLe u v k p s m tag L).trans ?_
   exact Nat.cast_le.mpr (Reentry.Paired.Forest.Single.Prefix.Mixed.Ending.ticksLE _ (h m em) m 0 0)
-#print axioms poolQuote
 
-#print axioms fusedQuick
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Census.Packed

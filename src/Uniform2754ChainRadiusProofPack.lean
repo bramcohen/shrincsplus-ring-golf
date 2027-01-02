@@ -74,8 +74,6 @@ theorem scaled_eq (d : ℕ) (L : Factors) (j : ℕ) :
     simp only [scaled,Nat.cast_add,Nat.cast_mul]
     split <;> simp [ih,div_mul_div_comm,←add_div]
 
-#print axioms scaled_eq
-#print axioms unpack_eq
 end RankPacking
 end Duty
 end

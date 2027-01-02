@@ -54,6 +54,5 @@ theorem stripPrice :
   exact mean_product (A:=fun b : Fin 11 => Fin (radix b.val))
     (fun b w => probability (fun y => accepts (covered (digitTest b.val) (m b) w y) (R b) (E b)))
 
-#print axioms stripPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.RankMask

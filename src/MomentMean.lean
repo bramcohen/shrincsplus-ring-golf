@@ -58,6 +58,5 @@ theorem cover (mx other : I → ℚ) (z : ℚ)
       (add_le_add (le_max_right _ _) le_rfl)
   linarith only [le]
 
-#print axioms exactBill
 end
 end Short2755.Primary.RootGame.Moment

@@ -80,7 +80,5 @@ theorem dualTotal (cover : Dominates q seven w f b) (upper lower : ℕ → ℚ)
   rw [mul_add]
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_right (lo k h) c)
 
-#print axioms dualStep
-#print axioms dualTotal
 end
 end Short2755.Primary.Trio.Track.Block

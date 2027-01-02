@@ -42,5 +42,4 @@ theorem agreePlane {j : ℕ} {data : ℕ → ℕ → ℕ} (ok : checkedPlane j d
   rw [fastWeight,evaluateEq _ _ _ _ _ ht,evaluateEq _ _ _ _ _ ht,
     evaluateEq _ _ _ _ _ ht,evaluateEq _ _ _ _ _ ht]
   exact ok x hx y hy z hz w hw
-#print axioms agreePlane
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

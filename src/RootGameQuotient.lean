@@ -46,5 +46,4 @@ theorem quotient (y : ℕ) (f : ℕ → Fin 5 → ℚ) : uniform y f = cells y f
   · intro u s h
     have e := recoverCell y u s h
     exact ⟨e.1,e.2.1,Fin.ext e.2.2⟩
-#print axioms quotient
 end Short2755.Primary.RootGame

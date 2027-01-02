@@ -100,7 +100,6 @@ theorem weightedMixed22 {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (F
     (weightedProfile (LatePair.possible h hp 0) eb fc)
   rw [show Event.width 0 = 16 by rfl,f,mixedBill22 _ _ _ _ eq] at a
   exact a
-#print axioms weightedMixed22
 
 end Joint
 end LatePair

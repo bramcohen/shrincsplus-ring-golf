@@ -68,7 +68,4 @@ theorem banks (idx : Indexed l s t) (a : j = 2 ∨ j = 3) :
   · exact .inl rfl
   · exact .inr rfl
 
-#print axioms head_span
-#print axioms Room.apart
-#print axioms banks
 end Alias29.U2752.LogHeap.Meter

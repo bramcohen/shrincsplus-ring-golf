@@ -96,6 +96,4 @@ theorem locations : ∀ l : Fin 4, ∀ i : Fin 9,
     8192 ≤ (markPtr l i).toNat ∧ (markPtr l i).toNat < 12500 ∧
     16384 ≤ (offset l i).toNat := by decide +kernel
 
-#print axioms endpoint
-#print axioms locations
 end Alias29.U2752.Verifier.Absorb

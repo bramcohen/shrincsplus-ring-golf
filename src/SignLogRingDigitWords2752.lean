@@ -27,7 +27,6 @@ theorem full_word (u v x y : Word) (i : ℕ) (hi : i < 64) :
   simp only [merge4, Bool.false_eq_true, ↓reduceIte, replaceByte,
     BitVec.getLsbD_or, BitVec.getLsbD_and]
   rcases cleared ⟨i,hi⟩ with h|h|h|h|h|h|h|h <;> simp only [h,Bool.and_false]
-#print axioms full_word
 
 theorem last_word (u v x y : Word) (i : ℕ) (hi : i < 56) :
     (merge4 (merge4 u y 4 true) x 0 false).getLsbD i =
@@ -43,5 +42,4 @@ theorem last_word (u v x y : Word) (i : ℕ) (hi : i < 56) :
   simp only [merge4, Bool.false_eq_true, ↓reduceIte, replaceByte,
     BitVec.getLsbD_or, BitVec.getLsbD_and]
   rcases cleared ⟨i,hi⟩ with h|h|h|h|h|h|h <;> simp only [h,Bool.and_false]
-#print axioms last_word
 end Alias29.U2752.SignerLog.Scan.TargetStages.RingDigits

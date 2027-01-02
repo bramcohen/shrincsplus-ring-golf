@@ -63,5 +63,4 @@ theorem startMono (h : Below A B) (u q : ℕ) :
     start u q false A ≤ start u q false B := by
   simp only [start,seriesAcc]
   exact sum_le_sum fun k _ => Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (guardMono h _ _ _ _ _ _))
-#print axioms stepMono
 end Alias29.PairLite.Tape.P1

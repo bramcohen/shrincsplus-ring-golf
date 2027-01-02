@@ -91,12 +91,6 @@ theorem children {agree : Label → Label → Bool} {old cap : ℕ}
     ∃ a b, l = some a ∧ r = some b := by
   cases l <;> cases r <;> simp_all [joinResult]
 
-#print axioms step_eval
-#print axioms children
-#print axioms leaves
-#print axioms step
-#print axioms ports
-#print axioms leaves_eval
 end OwnerLayer
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel
 end

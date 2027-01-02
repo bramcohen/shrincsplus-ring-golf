@@ -134,9 +134,5 @@ theorem pinCost_eq (j : ℕ) (k : Fin 3) (v : Names n) :
   unfold pinCost
   simp_rw [admitted]
 
-#print axioms earlyRoot
-#print axioms pruned_complete
-#print axioms admitted
-#print axioms pinCost_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Physical

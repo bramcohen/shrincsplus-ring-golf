@@ -65,8 +65,4 @@ theorem cycles_le (s : MachineState) (m : ℕ) : cycles s m ≤ 140 := by
   unfold cycles Order.cycles Sibling.cycles Order.cost
   split_ifs <;> decide
 
-#print axioms packet
-#print axioms sim
-#print axioms segment
-#print axioms cycles_le
 end Alias29.U2752.Verifier.Parent

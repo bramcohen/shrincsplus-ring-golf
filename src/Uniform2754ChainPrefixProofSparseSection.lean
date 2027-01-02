@@ -6,7 +6,6 @@ open Finset Contacts Paths _root_.Alias29.Radix
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 12000
 
-
 noncomputable section
 variable (u b n k : ℕ) (L : List Packed.Pair)
 
@@ -100,7 +99,5 @@ theorem poolOK (k r : ℕ) (i : Bool) (cut : ℕ) :
   intro e l
   exact contractOK _ _ _ _ _ _ _ _ _ (fun o a s => h.right o _ _)
 
-#print axioms detailOK
-#print axioms poolOK
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse

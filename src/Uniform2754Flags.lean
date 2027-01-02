@@ -36,6 +36,4 @@ theorem word {q j : ℕ} {z : Count} {F : ℕ → ℕ}
   rw [Count.loc]
   exact f z.z (by split <;> omega) z.y (by split <;> omega) z.x (by omega)
     z.k (by omega) z.tx (by omega) z.ty (by omega) z.tz (by omega)
-#print axioms advance
-#print axioms word
 end Short2755.Primary.RootGame.Alias29.Reentry.Early

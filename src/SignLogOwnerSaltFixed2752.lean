@@ -17,7 +17,6 @@ theorem salt_pad (x y z : Word) (small : (x ++ (y ++ z)).toNat < 2^92) : x = 0 :
   apply BitVec.eq_of_toNat_eq
   rw [show (0 : Word).toNat = 0 from rfl]
   omega
-#print axioms salt_pad
 
 theorem physical_salt {sa : Salt} {s : MachineState} {r : ℕ} {ps : Lower.Pairs} {a : BitVec 256}
     (lo : s.getMem 0x70000 = BitVec.ofNat 64 sa.val)
@@ -29,5 +28,4 @@ theorem physical_salt {sa : Salt} {s : MachineState} {r : ℕ} {ps : Lower.Pairs
     if_neg (by omega),if_neg (by omega),if_neg (by omega),if_neg (by omega)] at small
   exact ⟨lo,hi,salt_pad (s.getMem 0x70010) (s.getMem 0x70008) (s.getMem 0x70000) small⟩
 
-#print axioms physical_salt
 end Alias29.U2752.SignerLog.Scan.TargetStages

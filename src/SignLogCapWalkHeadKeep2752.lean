@@ -43,6 +43,4 @@ theorem Heads.allocated (a : Heads s (head (L.limit i)) live ps ends)
   intro x hx
   exact same.tail ((L.used_pool c).entry x (used x hx)) (L.margins lo room pos x (used x hx))
 
-#print axioms Heads.zero
-#print axioms Heads.allocated
 end Alias29.U2752.LogCap.OwnerWalk

@@ -82,6 +82,5 @@ theorem improved (hi : layer i = 0) :
   intro v
   rw [umean_prod,←umean_add,←umean_add]
   exact umean_mono fun r => localBound i v r hi
-#print axioms improved
 end
 end Short2755.Primary.RepairPrice

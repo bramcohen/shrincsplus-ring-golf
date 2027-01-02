@@ -81,8 +81,4 @@ theorem RepeatAt.append {tag : Option Heap} (a : RepeatAt l I h H G qs s v)
   exact ⟨⟨i+j,p.trans r,q.trans tr,by omega⟩,a.frame.trans tail.frame,
     a.banks.trans tail.banks,tail.result⟩
 
-#print axioms Response
-#print axioms pairedTurn
-#print axioms SearchSpan.repeatAt
-#print axioms RepeatAt.append
 end Alias29.U2752.LogHeap.Logical.Traverse

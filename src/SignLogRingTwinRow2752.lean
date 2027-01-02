@@ -72,5 +72,4 @@ theorem row (h : Hash) (l : Start d (j+1) s) (r : Start d (j+1) t)
       · exact .inr ⟨tag.trans (if_pos e').symm,lane⟩
     exact last z (matchAt.large (path_room pl hj)) (body.hit i hi m hm z matchAt)
 
-#print axioms row
 end Alias29.U2752.Signer.Scan.RingRows.Twin

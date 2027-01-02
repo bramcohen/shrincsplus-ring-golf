@@ -49,6 +49,4 @@ theorem at_candidates (frames : PairedInventory d c s t) (child : j = 2 ∨ j = 
   obtain ⟨i,lt,eq⟩ := used x hx
   exact frames.live.label x ⟨j,i,lo,hi,lt,eq⟩
 
-#print axioms AtAppend.indexed
-#print axioms at_candidates
 end Alias29.U2752.SignerLog.Scan.TargetStages

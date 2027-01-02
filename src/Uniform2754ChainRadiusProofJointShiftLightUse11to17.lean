@@ -168,6 +168,5 @@ theorem source17 : ready grid settings17 16 := by
   · exact row64Q17A5
 theorem flight17 : measured 16 ≤ ∑ p ∈ Finset.range 8, flightStage grid settings17 16 p :=
   flightUpper grid validated _ _ accepts17 source17
-#print axioms flight17
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
 

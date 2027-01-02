@@ -94,11 +94,4 @@ theorem chainRep (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Alias2
       (linkEnd a row site (menuDec (a (.ring row site 7 n x y)))) :=
   walkRep read pos b capture 7 le_rfl (absorbRep read pos left right (firstTag b n))
 
-#print axioms menuHeader
-#print axioms firstTag
-#print axioms linkTag
-#print axioms ringQuery
-#print axioms absorbRep
-#print axioms walkRep
-#print axioms chainRep
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel

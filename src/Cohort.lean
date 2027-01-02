@@ -67,8 +67,5 @@ theorem ageFour (q k x y z h n r occupied : ℕ)
     z-occupied ≤ min z (q-k-r-x-y) ∧
     k+r+x+y+min z (q-k-r-x-y) ≤ q := by omega
 
-#print axioms triggerGroup
-#print axioms wrapGroup
-#print axioms ageFour
 end
 end Short2755.Primary.Trio.Track

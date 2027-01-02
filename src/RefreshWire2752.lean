@@ -99,8 +99,5 @@ theorem refresh_agree [NeZero N] {keep : BitVec 256 → Set D}
   · exact (paintFree _ _ _ (safe _ h)).trans (paintFree _ _ _ h).symm
   · exact (paintNew _ _ _ h).trans (paintNew _ _ _ (fun hq => h (safe _ hq))).symm
 
-#print axioms tapeRefresh
-#print axioms prefix_visible
-#print axioms refresh_agree
 end
 end Uniform2752.Refresh

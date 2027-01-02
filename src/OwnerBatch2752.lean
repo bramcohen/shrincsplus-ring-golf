@@ -92,8 +92,4 @@ theorem filter_bound (s : MachineState) (f : Nat) (xs : Items) :
   unfold price endCost
   split <;> omega
 
-#print axioms internal
-#print axioms root_return
-#print axioms filter_run
-#print axioms finish_tip
 end Alias29.U2752.OwnerBatch

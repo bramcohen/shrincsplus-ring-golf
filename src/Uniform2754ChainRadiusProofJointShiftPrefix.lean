@@ -69,6 +69,5 @@ theorem sharedEqN (u b q : ℕ) (w : Window) (i j : Bool) (n : Bool → ℕ) (F 
   simp only [TaggedTransfer.sharedTag,sharedAmount,Nat.cast_sum,sum_div]
   exact sum_congr rfl fun d _ => endEq u b w.k n (needMask i d) d
     (fun a s => F (pending d) (paid j d) (fullStep w q (populationSize w.k n) s a)) R
-#print axioms sharedEqN
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

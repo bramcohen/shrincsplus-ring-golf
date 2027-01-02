@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest.Physical
 open Return.OrbitBill
 
@@ -39,7 +38,6 @@ theorem noCharge {j : ℕ} {m : Fin 9} (hi : j<44) (c : excluded k n j m) :
     tested k n j hi m 0 :=
   .inr (empty c).le
 
-#print axioms noCharge
 end Forest.Physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -50,7 +50,5 @@ theorem returnRate (t : Mark) (hb : t.gap < 44) (δ x y : ℤ)
   apply (intervals.2 _ hb h9).trans
   split_ifs <;> first | norm_num | omega
   all_goals omega
-#print axioms initialRate
-#print axioms returnRate
 end
 end Short2755.Primary.Trio.Joint

@@ -43,6 +43,5 @@ theorem Ready.context {s : State} (h : Ready t v s) (hm : m ∈ splitMarks s.mar
     Context v m s.center :=
   ⟨by rw [h.marks]; exact hm,h.count.1,fun e => (h.count.2 e).1⟩
 
-#print axioms Admissible.child
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {r : Row} {t : ℕ} {s : State} {B : Finset (Fin n)} {d : Fin n → ℕ}
 
@@ -32,7 +31,6 @@ theorem choices_bound (inv : Inventory r t s B d) (a : Bool)
   exact mul_le_mul_of_nonneg_left (options_bound a inv S μ l hl price f nn)
     (mul_nonneg (probNN _) (by positivity))
 
-#print axioms choices_bound
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

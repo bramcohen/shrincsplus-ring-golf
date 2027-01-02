@@ -35,7 +35,6 @@ theorem tracedSeek (sk : SecretKey) (m : Message) (h : Hash) :
   obtain ⟨r,i,first,_,banks,trace⟩ := tracedSeekTop sk m h
   exact ⟨r,i,first,banks,trace⟩
 
-
 theorem jointSeekTop (sk : SecretKey) (m : Message) (h : Hash) : ∃ r, FirstSeek sk m h r ∧ TopStart h (sk.extractLsb' 128 128) r ∧ StartupBanks r := by
   obtain ⟨r,_,first,top,banks,_⟩ := tracedSeekTop sk m h
   exact ⟨r,first,top,banks⟩
@@ -43,7 +42,6 @@ theorem jointSeekTop (sk : SecretKey) (m : Message) (h : Hash) : ∃ r, FirstSee
 theorem jointSeek (sk : SecretKey) (m : Message) (h : Hash) : ∃ r, FirstSeek sk m h r ∧ StartupBanks r := by
   obtain ⟨r,first,_,banks⟩ := jointSeekTop sk m h
   exact ⟨r,first,banks⟩
-
 
 theorem pricedReturnTop (sk : SecretKey) (m : Message) (h : Hash) :
     ∃ r t n, FirstSeek sk m h r ∧ TopStart h (sk.extractLsb' 128 128) r ∧ WalkReturn h r t ∧ n ≤ 4118992405 ∧
@@ -67,7 +65,6 @@ theorem pricedReturn (sk : SecretKey) (m : Message) (h : Hash) :
       Prefix image h firstCut (treeState (tailEntry sk m)) t n ∧ StartupBanks t := by
   obtain ⟨r,t,n,first,_,walk,cap,path,banks⟩ := pricedReturnTop sk m h
   exact ⟨r,t,n,first,walk,cap,path,banks⟩
-
 
 theorem jointReturnTop (sk : SecretKey) (m : Message) (h : Hash) :
     ∃ r t n, FirstSeek sk m h r ∧ TopStart h (sk.extractLsb' 128 128) r ∧ WalkReturn h r t ∧ n ≤ 4118992405 ∧
@@ -150,5 +147,4 @@ theorem banksAfterChoice {input : ShrincsGolf.Input sub.sizes .sign} (h : Hash)
   exact ⟨u,j,cap,pre,stop,banks.move fr⟩
 end
 
-#print axioms banksAfterChoice
 end Alias29.U2752.LogCap.BootProof

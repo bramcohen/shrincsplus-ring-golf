@@ -44,7 +44,5 @@ theorem ledgerRoom (price : Fin 44 → Rates)
     (∑ j ∈ outsideFour,outsideDelta j) ≤ 824 := by
   linarith only [ledger price h cells,paid]
 
-#print axioms ledgerRoom
-#print axioms Window.Prefix.checked
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

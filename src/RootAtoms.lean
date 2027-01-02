@@ -76,7 +76,5 @@ def labelled : Labelled where
     rfl
   zero := by simp
 
-#print axioms partition
-#print axioms labelled
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.RootPrice

@@ -36,6 +36,5 @@ theorem incompleteUpper :
         impossibleSix (p:=33) lo (by omega) (by decide) (by decide), zero_add]
   simp [lo,hi]
 
-#print axioms incompleteUpper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

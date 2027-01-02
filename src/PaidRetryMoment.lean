@@ -200,11 +200,5 @@ theorem moment_of_retry (split : X × Pad ≃ Env × (Fin fuel → A)) (count : 
         ((valid y).le fuel slots le_rfl le_rfl _ (valid y).init)
         (pow_nonneg (zero_le_one.trans (blockRate_one _)) _)
 
-#print axioms split_moment
-#print axioms Indexed.le
-#print axioms Bound.le
-#print axioms entry_bound
-#print axioms Indexed.entry
-#print axioms moment_of_retry
 end PaidLoop
 end Alias29.SignRetry

@@ -55,7 +55,5 @@ theorem guardTrace : tracePrice i p =
   unfold Trio.Track.price Trio.Track.value
   simp only [hv _ (show occupancy i (Trio.Track.replay i p w) (dest i p) ≤ 27 from Cert.countBound _ _ _)]
 
-#print axioms guardTrace
-#print axioms guardRepair
 end
 end Short2755.Primary.FullGuard

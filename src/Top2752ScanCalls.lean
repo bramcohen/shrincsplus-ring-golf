@@ -186,12 +186,4 @@ theorem passCalls_le (S1 S2 : Shape) : calls h (passCalls T S1 S2) ≤ capTotal 
 theorem firstPass_calls : calls h (firstPass T) ≤ 59570 :=
   capTotal_root ▸ passCalls_le h T rootShapes.1 rootShapes.2
 
-#print axioms size_le
-#print axioms init_capped
-#print axioms fillP_calls
-#print axioms nextP_calls
-#print axioms capTotal_root
-#print axioms init_size
-#print axioms passCalls_le
-#print axioms firstPass_calls
 end Alias29.U2752.Top

@@ -107,13 +107,6 @@ theorem late (q : ℕ) (big : Bool) (C : Finset Wide.Ticket) :
   · exact advance _
   · exact fun _ _ => (zero_add _).symm
 
-#print axioms advance
-#print axioms charge
-#print axioms iterate
-#print axioms cooked
-#print axioms scalar
-#print axioms early
-#print axioms late
 end PreservesAdd
 end MenuDP
 end

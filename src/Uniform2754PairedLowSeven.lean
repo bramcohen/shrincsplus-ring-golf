@@ -58,9 +58,5 @@ theorem payTarget (h : Beyond target) :
 theorem payDirect (h : Beyond direct) :
     Ledger2754.charge (smallBill pairedRate) ≤ 2671387045/10^6 :=
   directBound (combine h (by intros;rfl))
-#print axioms payTarget
-#print axioms payDirect
-#print axioms sixth
-#print axioms afterSix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedLow

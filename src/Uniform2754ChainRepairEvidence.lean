@@ -55,7 +55,6 @@ theorem verified (l : B=28 ∨ B=32) (fit : viable q z B k x b e.1)
   intro quiet
   apply (mem_filter.mp m).2
   exact ⟨trivial,fun j hj => ((p i m).2 _ (Nat.le_add_right _ j) (by omega)).symm.trans (quiet.2 _ hj)⟩
-#print axioms verified
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -171,15 +171,4 @@ theorem setup (hp : s.pc = pc 63) (r : Start d j s) (hj : j ≤ 45) :
   obtain ⟨t,k,run,len,pt,rt,mem,_⟩ := setup_exact hp r hj
   exact ⟨t,k,run,len,pt,rt,mem⟩
 
-#print axioms count_exact
-#print axioms config_tag
-#print axioms top_tag
-#print axioms setup_exact
-#print axioms count
-#print axioms valid
-#print axioms nonzero
-#print axioms top_nonzero
-#print axioms cap_eq
-#print axioms configure
-#print axioms setup
 end Alias29.U2752.Signer.Scan.RingRows.LogCharge

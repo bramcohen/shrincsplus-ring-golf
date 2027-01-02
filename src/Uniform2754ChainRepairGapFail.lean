@@ -43,6 +43,5 @@ theorem fixedStops (hp : ∀ a x,P k n a x → deepAt j k n a x) {b : ℕ}
       l.2 j (by omega)] using f.1
   simpa only [covered,Direct,GoodSend,Sibling,supply,l.1 i (by omega),l.1 (i+1) (by omega),
     l.2 i (by omega),Nat.add_sub_cancel] using f.2 i hi
-#print axioms fixedStops
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

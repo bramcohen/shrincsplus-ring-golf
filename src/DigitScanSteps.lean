@@ -121,10 +121,4 @@ theorem exhaust (hc : CodeAt im s.pc code) (live : Live s u a v d r)
   · exact bv_reloc_off s.pc 44#64 4104#64 52#64 (by decide)
   · exact congrArg₂ (· - ·) live.sum limit
 
-#print axioms start
-#print axioms guard
-#print axioms probe
-#print axioms skip
-#print axioms finish
-#print axioms exhaust
 end Alias29.U2752.DigitScan

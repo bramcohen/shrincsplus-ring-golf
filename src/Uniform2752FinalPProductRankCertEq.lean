@@ -93,6 +93,4 @@ theorem checkShapeSliceC_eq (sh targetM kLo kHi : ℕ) :
   rw [accumCornersC_eq]
   rfl
 
-#print axioms checkShapeSliceC_eq
-
 end Uniform2754.ChainDetailed.Product.RankCert

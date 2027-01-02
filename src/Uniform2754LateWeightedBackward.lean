@@ -5,7 +5,6 @@ import Uniform2754LateWeightedLinear
 /-! Sufficient local conditions for a backward majorant of the weighted bill. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 open Rank
 abbrev Estimate := ℕ → State → ℕ → ℚ
 
@@ -63,5 +62,4 @@ theorem root_bill :
   have hh := h0 {} (Ready.first k)
   simpa only [bill,creditAt,Nat.zero_mod,pow_zero,Nat.cast_one,div_one,one_mul] using hh
 
-#print axioms root_bill
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

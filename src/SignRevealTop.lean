@@ -175,5 +175,4 @@ theorem run (pc : entry.pc = 0x1d68) (base : entry.getReg .x2 = 0x18d0)
   intro p hp
   exact (frame _ hp).trans (mem _)
 
-#print axioms run
 end Alias29.U2752.Signer.Scan.Reveal.Top

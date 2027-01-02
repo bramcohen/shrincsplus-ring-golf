@@ -42,5 +42,4 @@ theorem Submission.honest_success_iff_exec (submission : Submission) (hash : Has
       Submission.run_output_of_success submission hash .sign (secretKey, message) hsx,
       (Submission.run_output_isSome_iff submission hash .verify _).2 hvx⟩
 
-#print axioms Submission.honest_success_iff_exec
 end ShrincsGolf

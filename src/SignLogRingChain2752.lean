@@ -91,7 +91,4 @@ theorem chain (h : Hash) (hp : s.pc = pc 193) (p : Port s) (slot : Room (s.getRe
       rw [show 0+1+n = n+1 by omega] at path
       exact ⟨_,path.weaken (by omega),pt,hr.trans ht⟩
 
-#print axioms path
-#print axioms guard
-#print axioms chain
 end Alias29.U2752.Signer.Scan.RingRows.LogCharge

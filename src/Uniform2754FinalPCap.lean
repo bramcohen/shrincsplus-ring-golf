@@ -63,6 +63,5 @@ theorem shortGame [Fintype Msg] (h : q ≤ 380688) :
   rw [Sm.capped adv q (2^40) _ (by omega)]
   exact (pay u.game adv q q w).trans
     (ENNReal.ofReal_le_ofReal ((Rat.cast_le (K:=ℝ)).mpr (shortRaw P F u adv q h)))
-#print axioms shortGame
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

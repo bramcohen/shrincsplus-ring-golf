@@ -58,9 +58,4 @@ theorem SaltWords.eq (x : SaltWords sa s) (y : SaltWords sa t) :
     (s.getMem 0x70010 ++ (s.getMem 0x70008 ++ s.getMem 0x70000))
   rw [x.pad,y.pad,x.lo,y.lo,x.hi,y.hi]
 
-#print axioms salt_initial
-#print axioms installed_salt
-#print axioms salt_start
-#print axioms SaltWords.seek
-#print axioms SaltWords.eq
 end Alias29.U2752.SignerLog.Scan.TargetStages

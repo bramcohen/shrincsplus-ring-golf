@@ -32,6 +32,5 @@ theorem highBound {n p q : ℕ} {a : Mass} {d : Denom} {T t : ℕ → ℕ}
     overflow u b (111/100) (fun j => (t j:ℚ)/U0) k m ≤ radii n a d t k m := by
   rw [overflowBill u b t k m (by omega),←ha,←hd]
   exact mass good k hk m hm (by rw [hd];positivity)
-#print axioms highBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

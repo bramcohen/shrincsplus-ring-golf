@@ -16,7 +16,6 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
-
 variable {l : Tree} {s t u v : MachineState} {k c : Nat}
 
 /-- The return code uses one cycle per instruction. Keep both costs
@@ -86,11 +85,4 @@ theorem branch_new (pc : s.pc = l.pc 35) :
     cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
   exact (CodeAt.fetch_at placed 0 _ rfl _ (pc.trans (BitVec.add_zero _).symm)).trans rfl
 
-#print axioms combine
-#print axioms remove_unit
-#print axioms suffix_old
-#print axioms suffix_new
-#print axioms tail_run
-#print axioms restored
-#print axioms branch_new
 end Alias29.U2752.LogCap.OwnerPass

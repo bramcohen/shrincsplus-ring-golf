@@ -162,7 +162,4 @@ theorem finish (h : Hash) (pc : s.pc = tipPC l + 124) (ans : Answer s a) :
   obtain ⟨t,path,out,frame⟩ := finish_exact h pc ans
   exact ⟨t,path.ring,out,frame⟩
 
-#print axioms parse
-#print axioms finish_exact
-#print axioms finish
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip

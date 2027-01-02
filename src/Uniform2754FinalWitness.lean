@@ -61,7 +61,6 @@ theorem witnessed {room : ℚ} (fit : Fits room) (ok : 0 ≤ room+Draw2754.gain)
       ⟨Wide.data h,clean fit ok,w,hw,size,_,Wide.Scan2754.once h t,n,hn,paid⟩
     exact b.bound (by omega)
 
-#print axioms witnessed
 end Final2754
 end
 end Short2755.Primary.RootGame.Alias29.External

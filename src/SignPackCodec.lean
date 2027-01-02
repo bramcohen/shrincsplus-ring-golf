@@ -37,6 +37,4 @@ theorem execute (pc : s.pc = 0x74a4) (base : s.getReg .x2 = 0x18d0)
   rw [show fuel = fuel-80441+80441 by omega, halt]
   exact ⟨rfl,bound,rfl,bytes,decoded⟩
 
-#print axioms run
-#print axioms execute
 end Alias29.U2752.Signer.PackCodec

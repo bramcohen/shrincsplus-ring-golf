@@ -111,7 +111,4 @@ theorem FixedBoot.seek (boot : FixedBoot input v) (h : Hash) (sa : Salt) (target
       ((install_above _ _ _ _ q (by omega)).trans
         ((decode_above v sa a p q (by omega)).trans (high q lower)))
 
-#print axioms seekInstalled
-#print axioms startPosition
-#print axioms FixedBoot.seek
 end Alias29.U2752.SignerLog.Scan.TargetStages.Isolated

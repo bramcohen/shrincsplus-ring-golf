@@ -22,7 +22,6 @@ set_option maxHeartbeats 20000000
 set_option maxRecDepth 64000
 set_option exponentiation.threshold 100000
 
-
 private abbrev N0 (i : ℕ) := PairBank.navEqRange cBank_3 7 cE_3 i 8 = true
 private theorem cR_3_32 : N0 32 := by decide +kernel
 private theorem cR_3_40 : N0 40 := by decide +kernel

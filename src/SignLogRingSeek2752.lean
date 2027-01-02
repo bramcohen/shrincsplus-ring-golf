@@ -58,8 +58,6 @@ private theorem installed_base (m : MachineState) (cursor : ℕ) (pc : Word)
   change BitVec.ofNat 64 target = s.getMem 0x18f0
   rw [← eq,readTarget,BitVec.ofNat_toNat,BitVec.setWidth_eq]
 
-#print axioms installed_base
-
 theorem base_of_ring (ring : Ring retryExtra old d p n k s)
     (same : SameInputs s (ownerStart v sa a p target))
     (pick : Uniform2752.Digest.pick mark a = some p) (eq : readTarget s = target) :
@@ -90,10 +88,4 @@ theorem OfferBase.offer (f : OfferBase s t)
     (veto : Veto t ↔ Veto s) : OfferCells s t :=
   ⟨f.tag,f.pos,left,right,f.target,veto⟩
 
-#print axioms Primed.seek
-#print axioms Prepared.move
-#print axioms base_of_ring
-#print axioms OfferBase.seek
-#print axioms OfferBase.move
-#print axioms OfferBase.offer
 end Alias29.U2752.SignerLog.Scan.TargetStages

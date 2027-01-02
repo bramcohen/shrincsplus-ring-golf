@@ -64,12 +64,4 @@ theorem finish (sg vf : Image) (s : MachineState) (p : RootPackets.Pair)
   intro t z pc data _
   exact RootPack.finalPath second last rfl (by decide) t p z pc data.dst data.sum data.five data.answer
 
-#print axioms lengths
-#print axioms valid
-#print axioms decodes
-#print axioms entry
-#print axioms tree_at
-#print axioms start
-#print axioms root_words
-#print axioms finish
 end Alias29.U2752.Keygen.Image2752

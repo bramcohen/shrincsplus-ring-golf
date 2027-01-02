@@ -53,6 +53,4 @@ theorem toPending {w : Row} {r : Raw} {x : Costs} {rest : ℚ}
   unfold room at b
   unfold Costs.total at a b
   linarith only [a,b,h.diag,h.sibling,h.cousins,h.branches]
-#print axioms reserveAll
-#print axioms toPending
 end Short2755.Primary.EndPairs

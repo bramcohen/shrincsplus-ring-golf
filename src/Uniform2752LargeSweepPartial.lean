@@ -62,6 +62,5 @@ theorem partial_some (A : Finset X) (a : X) (f : Fin n → Option X) :
       | zero => simp at hx; exact hx ▸ ha
       | succ i => exact (mem_erase.mp (h i x (by simpa using hx))).2
 
-#print axioms partial_some
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

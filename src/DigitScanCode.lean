@@ -103,7 +103,4 @@ theorem cost_le (v : W) (width : Nat) (d : W) (small : width ≤ 54) :
   unfold cost hitCost
   split_ifs <;> omega
 
-#print axioms Live.bucket
-#print axioms cursor_step
-#print axioms cost_le
 end Alias29.U2752.DigitScan

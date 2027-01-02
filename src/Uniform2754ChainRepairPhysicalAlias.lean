@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest.Physical
 open Return.OrbitBill
 variable {j : ℕ}
@@ -60,7 +59,6 @@ theorem restCost (hi : j<44) :
   exact mem_biUnion.mpr ⟨_,mem_Icc.mpr ⟨len,atMostLoad w (span_le j)⟩,
     List.mem_toFinset.mpr (Cover.enumerated w (span_le j))⟩
 
-#print axioms restCost
 end Forest.Physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest.Physical
 
 def reuse (q z : Tile) : Prop :=
@@ -82,7 +81,6 @@ theorem headsCoding {f : FrameOf} {p : Tapes (Fin n)} {t h : ℕ}
   refine (show g.length=xs.length from List.length_map _).le.trans ?_
   exact (twoExtra e hh).trans (Nat.add_le_add_right ((card_le_card sub).trans card_image_le) _)
 
-#print axioms headsCoding
 end Forest.Physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

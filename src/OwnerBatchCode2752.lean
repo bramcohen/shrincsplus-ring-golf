@@ -152,6 +152,4 @@ theorem filter_site (h : Site b i) :
     rw [shift] at pc
     exact tail h pc
 
-#print axioms tip_site
-#print axioms filter_site
 end Alias29.U2752.OwnerBatch

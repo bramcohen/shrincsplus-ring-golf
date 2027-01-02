@@ -64,8 +64,5 @@ theorem controls40 (gen : generated v b) (hit : Reentry.Uniform2754.HighSource.h
   · intro i h
     simp [lanes40,select_nc 40 m i h]
 
-#print axioms select_nn
-#print axioms select_nc
-#print axioms controls40
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

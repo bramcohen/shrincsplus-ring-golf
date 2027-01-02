@@ -48,6 +48,5 @@ def jointLaw.count {q : ℕ} (a : ∀ i, FactorialCount (ν i) q) :
   moments j := by
     simpa only [one_mul,const] using jointLaw.conditional μ ν a (fun _ => 1) (fun _ => zero_le_one) j
 
-#print axioms jointLaw.count
 end
 end Short2755.Primary.RootGame

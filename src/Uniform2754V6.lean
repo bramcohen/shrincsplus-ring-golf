@@ -20,11 +20,4 @@ theorem lev1 : lev 18446798701602677395 9 2319 (full 200 v2) (full 200 v2) v1 = 
 def J : Jn := ⟨7,9667,406732584240120397706884074318359686830,281814411383153,281814411383178,18446741872034725462,18446744073726369321,21108446623436638456,25200181891824164139⟩
 theorem root : rtU 18446798701602677371 18446798701602677395 J (full 200 v1) (full 200 v1) = true := by decide +kernel
 theorem fee : (J.R + 2^40+1)*10^10 ≤ pwL 18446798701602677371 16 45515 * 11938438556 := by decide +kernel
-#print axioms lev5
-#print axioms lev4
-#print axioms lev3
-#print axioms lev2
-#print axioms lev1
-#print axioms root
-#print axioms fee
 end Uniform2754.U6

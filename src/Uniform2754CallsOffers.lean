@@ -104,8 +104,5 @@ theorem billed_work (p : Expanded N V w) (h : ¬ flawed π res p) :
   rw [billed,if_neg h]
   exact prefix_work ..
 
-#print axioms walk_hit
-#print axioms prefix_work
-#print axioms billed_work
 end
 end Uniform2754.Calls

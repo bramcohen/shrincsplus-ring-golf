@@ -61,8 +61,5 @@ theorem coupled_union_row (k : Fin 3) (z : Reentry.Core k)
       0 (5 / 9984) :=
   quiet_row k z _ (coupled_union_quiet k z A B hC)
 
-#print axioms coupled_union_card
-#print axioms coupled_union_quiet
-#print axioms coupled_union_row
 end
 end Uniform2754.ChainDetailed.Product

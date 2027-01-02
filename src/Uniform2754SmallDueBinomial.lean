@@ -37,6 +37,5 @@ theorem collapse {w : I → ℚ} {z : I → V} {S : Finset I} {bs : List (Band V
     have sv : (∑ i ∈ a,z i) = a.card • v :=
       (sum_congr rfl (g:=fun _ => v) (fun i hi => (eq i (sub hi)).2)).trans (sum_const _)
     rw [prod_union d,sum_union d,pw,sv,mul_assoc]
-#print axioms collapse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Duty

@@ -118,7 +118,6 @@ def runWith (u q r : Nat) (U F : Nat → Nat) :=
 theorem finishWith (u q r : Nat) (U F : Nat → Nat)
     (h : U = uniform u q 11) (p : F = phase u q 11) :
     finishAt u q r = runWith u q r U F := by rw [h,p];rfl
-#print axioms finishWith
 def fetch : List Tree → Nat → Tree
   | [],_ => .leaf 0 0
   | h::_,0 => h

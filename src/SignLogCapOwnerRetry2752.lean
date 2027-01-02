@@ -73,7 +73,4 @@ theorem Retry.back (a : Retry z tree h mark fs i j p s) {d : Height}
   ⟨by cases d <;> exact pc,stack,a.live,a.order,a.ix,a.paid,a.len,a.both,a.carry,
     by cases d <;> exact a.pos⟩
 
-#print axioms from_ring
-#print axioms Retry.move
-#print axioms Retry.back
 end Alias29.U2752.LogCap.OwnerStart

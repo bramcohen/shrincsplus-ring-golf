@@ -124,8 +124,4 @@ theorem Visit.calls_le {w} (v : Visit w) :
   apply Nat.add_le_add_right
   exact Nat.add_le_add v.base.bound (by cases v.replay <;> simp)
 
-#print axioms Trace.bound
-#print axioms exactCosts
-#print axioms Visit.work_le
-#print axioms Visit.calls_le
 end Uniform2754.Calls

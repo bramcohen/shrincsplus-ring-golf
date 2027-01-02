@@ -118,9 +118,4 @@ theorem odd_boundary (out : Prefix s tree xs l i) (odd : oddRow l = true) :
   rw [odd] at out
   exact ⟨out 6 (by unfold slots; omega), fun h => out 7 (by unfold slots; omega)⟩
 
-#print axioms active
-#print axioms boot
-#print axioms build
-#print axioms extend
-#print axioms odd_boundary
 end Alias29.U2752.PairWrite

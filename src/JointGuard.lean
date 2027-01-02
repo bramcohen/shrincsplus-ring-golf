@@ -38,5 +38,4 @@ theorem jointGuard {A B : Type} [Fintype A] [Fintype B] [Nonempty A] [Nonempty B
       unfold price clip
       rw [min_eq_right h,add_mul,div_mul_cancel₀ _ (by positivity)]
       exact le_add_of_nonneg_left (mul_nonneg (sub_nonneg.mpr h) (by positivity))
-#print axioms jointGuard
 end Short2755.Primary.Shared

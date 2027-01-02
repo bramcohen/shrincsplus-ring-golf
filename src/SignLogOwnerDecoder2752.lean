@@ -67,12 +67,4 @@ theorem compare_eq {b : ℕ} (hb : b ≤ 120) (a d : Ans) :
     rfl
   simp only [compareLow,eq,Fin.ext_iff]
 
-#print axioms shrink_widen
-#print axioms label_mod
-#print axioms menu_mod
-#print axioms label_low
-#print axioms menu_low
-#print axioms wide_low
-#print axioms wide_inverse
-#print axioms compare_eq
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel

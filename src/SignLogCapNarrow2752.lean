@@ -77,7 +77,6 @@ private theorem body_run (c : Cursor s n) (hn : n < 398) :
   · simp only [Result.toState_getMem, body.res, memEval, Addr.eval, E.eval, BinOp.eval,
       BitVec.add_zero, c.left, c.right, c.dst, difference]
 
-
 private structure Partial (s t : MachineState) (n : Nat) : Prop where
   cursor : Cursor t n
   regs : RegsPreserved clobbered s t
@@ -121,5 +120,4 @@ theorem run (pc : s.pc = 4372) : ∃ t, Steps image s 3589 3589 t ∧ Signer.Nar
   exact ⟨t, steps, h.cursor.pc, h.regs, h.cursor.left, h.cursor.right, h.cursor.dst,
     h.cursor.remaining, x7, x8, h.row, h.other⟩
 
-#print axioms run
 end Alias29.U2752.LogCap.NarrowRun

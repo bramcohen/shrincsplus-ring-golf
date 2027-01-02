@@ -13,7 +13,6 @@ open Short2755.Primary.RootGame.Alias29.Reentry.BlockCut
 variable {I J X R : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
     [Fintype X] [CommSemiring R]
 
-
 variable (depart : X → ℕ) (tag : X → Ranks) (x : I → X)
     (arrive : J → Run) (aux : J → Ranks) (target : Ranks) (A : Finset (Fin 4))
 
@@ -48,7 +47,6 @@ theorem run_lift (I : Type) [Fintype I] [DecidableEq I]
         (rest arrive aux target A z u) := by
   simp_rw [row_as_product depart tag _ arrive aux target A z w u h ne]
   rw [←sum_mul,finite_lift,early_mass _ _ _ _ _ _ ne]
-#print axioms run_lift
 
 theorem unconditioned (I : Type) [Fintype I] [DecidableEq I] :
     (∑ x : I → X, testRow depart tag x arrive aux target ∅ z w u) =
@@ -64,7 +62,6 @@ theorem unconditioned (I : Type) [Fintype I] [DecidableEq I] :
   rw [testRow,if_pos (BlockCut.empty (runs depart x arrive) (ranks tag x aux) target),survivors_sum,pow_add]
   simp only [f,prod_mul_distrib,prod_pow_eq_pow_sum]
   rw [mul_mul_mul_comm]
-#print axioms unconditioned
 
 end
 end Alias29.U2754.BlockLift

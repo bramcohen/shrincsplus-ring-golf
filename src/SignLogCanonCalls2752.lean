@@ -205,5 +205,4 @@ theorem ordinary_good {A : Query → Prop} {s t : MachineState} {i : Instruction
   change q ∈ ([] : List Query) at hq
   cases hq
 
-
 end Alias29.U2752.Canon

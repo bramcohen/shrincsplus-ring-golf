@@ -222,8 +222,4 @@ theorem fields_words {t : MachineState} {j : Nat} (hj : j < 824)
   · rw [stepOf, half, s6]; rfl
   · rw [curOf, half, s7]; rfl
 
-#print axioms Rep.congr
-#print axioms Rep.init
-#print axioms fields_words
-
 end Alias29.U2752.Top.Mem

@@ -21,6 +21,5 @@ theorem walks_eq (b d : ℕ) : walks b d = layer b d := by
   | succ d ih =>
     rw [walks,layer,ih,show arranged = Node.arrange from funext arranged_eq]
 
-#print axioms walks_eq
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

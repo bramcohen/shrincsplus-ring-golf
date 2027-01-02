@@ -177,9 +177,4 @@ theorem terminal (link : s.getReg .x1 = 0x74ac)
     rw [rejected pc link] at path
     exact path.weaken le_rfl (by change 7 ≤ 1024; decide)
 
-#print axioms terminal
-#print axioms enter
-#print axioms assembled
-#print axioms rejected
-#print axioms packed
 end Alias29.U2752.Signer.PackTail

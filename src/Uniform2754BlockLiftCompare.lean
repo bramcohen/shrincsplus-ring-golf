@@ -19,7 +19,6 @@ variable {R J T : Type} [CommSemiring R] [Fintype J] [DecidableEq J]
     (k : ℕ) (A : Finset (Fin 4)) (z : R) (t : Finset T)
     (aim : T → Rank) (new : T → J → Run) (newTag : T → J → Ranks) (u : T → R)
 
-
 open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last
 open Short2755.Primary.RootGame.Alias29.Contacts.Masks (ind)
 
@@ -79,8 +78,6 @@ theorem direct_ge (h : ∀ y ∈ t, ∀ j, activation (new y j)) (nn : ∀ y ∈
     rw [e,a]
   rw [show ind (missed k aim new newTag x y = ∅) = 0 by simp [ind,e]]
   exact pos _
-#print axioms direct_ge
-#print axioms below_exact
 
 end
 end Alias29.U2754.BlockLift

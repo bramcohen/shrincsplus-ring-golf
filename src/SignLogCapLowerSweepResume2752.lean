@@ -67,7 +67,4 @@ theorem Pending.advance (a : Pending p l step j n k m s [] d) (small : step+1 < 
   intro z hz
   exact (regs z hz).trans (keep.regs z (fun h => hz (List.mem_cons_of_mem _ h)))
 
-#print axioms Pending.ready
-#print axioms Pending.offer
-#print axioms Pending.advance
 end Alias29.U2752.LogHeap.Meter

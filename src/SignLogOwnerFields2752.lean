@@ -65,11 +65,4 @@ theorem Fields.unframed {n w t : ℕ} (d : Fields n w t) : w ≠ 3 := by
 theorem Fields.not_key {n w t : ℕ} (d : Fields n w t) : w % 256 < 2 → w / 2^12 % 16 ≠ 3 := by
   cases d <;> omega
 
-#print axioms ringFields
-#print axioms tipFields
-#print axioms mergeFields
-#print axioms Atom.fields
-#print axioms Fields.not_offer
-#print axioms Fields.unframed
-#print axioms Fields.not_key
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel

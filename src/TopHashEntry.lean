@@ -140,6 +140,4 @@ theorem PairReady.saved (h : PairReady s) (block : CodeAt im base code) (pc : s.
         cost = ⟨43,190,1,1⟩) :=
   save block space fit eq (c := 157) (h.sim block pc)
 
-#print axioms TipReady.saved
-#print axioms PairReady.saved
 end Alias29.U2752.TopHash

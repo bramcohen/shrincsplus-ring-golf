@@ -58,5 +58,4 @@ theorem quoted_bound (cert : Certificate) (ht : t < 44)
     rw [run,←mul_assoc] at h
     exact h.trans (mul_le_mul_of_nonneg_right paid pos)
 
-#print axioms quoted_bound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

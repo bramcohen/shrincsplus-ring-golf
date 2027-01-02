@@ -35,6 +35,5 @@ theorem pay_le {I X : Type} [Fintype I] (groups : I → Group)
     (∑ x ∈ s,(∏ i, density (groups i) (a x i)) * pay x) ≤ biasFactor * ∑ x ∈ s,pay x := by
   rw [mul_sum]
   exact sum_le_sum fun x hx => mul_le_mul_of_nonneg_right (joint_le groups (a x) small) (p x hx)
-#print axioms pay_le
 end
 end Alias29.U2754.Images

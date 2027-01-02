@@ -31,7 +31,4 @@ theorem twins (l : Layer) :
     TopTwins.ScanAt SignerLog.image (loc (seekPC l) (matched l+43)) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-#print axioms prefix_at
-#print axioms exit_at
-#print axioms twins
 end Alias29.U2752.OwnerMatched.Meter

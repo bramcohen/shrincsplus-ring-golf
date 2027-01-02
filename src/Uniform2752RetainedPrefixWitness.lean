@@ -34,7 +34,5 @@ theorem point_witness (p : Path) (n z : ℕ) (dir : ℕ → Bool)
     (hit : (p.site n).val = z) : (atPoint n z).witness p dir :=
   ⟨hit,hit,fun _ h h' => (not_lt_of_ge h h').elim⟩
 
-#print axioms observe_of_witness
-#print axioms point_witness
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

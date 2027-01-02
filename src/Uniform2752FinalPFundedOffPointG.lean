@@ -143,22 +143,5 @@ theorem valid_of_rowOkG (cap heavy lin Lw : ℚ) (D F : Row → ℚ) (w : Row) (
   rw [risk_pointOffG, x_pointOffG, v_pointOffG, costAt_pointOffG]
   exact h
 
-#print axioms pooled_pointG
-#print axioms meanCap_pointG
-#print axioms availableOff_pointG
-#print axioms risk_pointOffG
-#print axioms x_pointOffG
-#print axioms v_pointOffG
-#print axioms costAt_pointOffG
-#print axioms valid_of_rowOkG
-#print axioms rowOkG_G
-#print axioms rowOkG_H
-#print axioms rowOkG_I
-#print axioms rowOkG_J
-#print axioms rowOkG_K
-#print axioms rowOkG_L
-#print axioms rowOkG_M
-#print axioms rowOkG_N
-#print axioms rowOkG_O
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P.FundedOffPointG

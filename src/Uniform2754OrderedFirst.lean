@@ -37,6 +37,5 @@ def firstPriced (q z : ℕ) (b : H → Run) (x : Row H 8) (d : Fin 4)
     intro i hi
     exact mem_filter.mpr ⟨mem_univ _,ho.2 i _ (h i hi)⟩
 
-#print axioms firstPriced
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Draws

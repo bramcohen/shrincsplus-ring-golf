@@ -58,9 +58,4 @@ theorem Held.rowNonce (k : Held a b s i) (f : Front x d w y u z a b) (launch : L
   obtain ⟨mid,high⟩ := f.rowNonce launch
   exact ⟨(k.left 0x70cf8 (by decide)).trans mid,(k.left 0x70d00 (by decide)).trans high⟩
 
-#print axioms Front.rowNonce
-#print axioms Held.rowNonce
-#print axioms Retained.rowSeed
-#print axioms Retained.rowTag
-#print axioms Retained.rowHeader
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

@@ -14,10 +14,4 @@ def v76 : ℕ := eval% proposal (true,true,true) (false,true,true)
 theorem check76 : block (true,true,true) (false,true,true) = v76 := by rw [fastBlock]; decide +kernel
 def v77 : ℕ := eval% proposal (true,true,true) (true,true,true)
 theorem check77 : block (true,true,true) (true,true,true) = v77 := by rw [fastBlock]; decide +kernel
-#print axioms check72
-#print axioms check73
-#print axioms check74
-#print axioms check75
-#print axioms check76
-#print axioms check77
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

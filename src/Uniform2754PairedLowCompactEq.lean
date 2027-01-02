@@ -83,7 +83,6 @@ theorem gainBound {B : Rates} {q : ℕ} (h : Bounded B q) (f k x y d : ℕ)
   apply readGuard
   split_ifs <;> omega
 
-
 theorem coherentOfCheck {C : Columns} (h : coherentCheck C = true) : Coherent C := by
   intro k x y z f hk hx hy hz hf hr
   have a := List.all_eq_true.mp h x (List.mem_range.mpr hx)
@@ -159,5 +158,4 @@ theorem stageLe (v : Verified b Q DD T) (hq : q ≤ Q) (hd : D ≤ DD)
     simp only [stage,memoEq,if_true,wideEq v hq,broad]
   intro f k x y z
   simp only [stage,memoEq,Bool.false_eq_true,if_false,canonEq,funext (lowEq v hd h _ _ _ _ _)]
-#print axioms stageLe
 end Alias29.PairLite.Tape.P1.Compact

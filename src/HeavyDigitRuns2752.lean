@@ -44,8 +44,6 @@ theorem group_digit {n a c B D u x : ℕ} {F : ℕ → ℕ → ℚ}
   rw [mul_comm, h]
   simp [runs,grouped]
 
-#print axioms runs_power
-#print axioms group_digit
 end Packed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -177,9 +177,5 @@ theorem Pinned4P.hsame4 {k : Fin 3} {z : Reentry.Core k} {j : ℕ} {p : Reentry.
   rw [hx', hy', (Reentry.canonical k).1 x, (Reentry.canonical k).1 y, (h.2 x hx).1, (h.2 y hy).1,
     (h.2 x hx).2, (h.2 y hy).2]
 
-#print axioms stepSum_dom
-#print axioms cstPhysV2_nonneg
-#print axioms modelRecurV2
-#print axioms Pinned4P.hsame4
 end
 end Uniform2754.ChainDetailed.Product

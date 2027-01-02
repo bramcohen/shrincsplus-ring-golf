@@ -53,8 +53,5 @@ theorem basket_price44 (gen : generated v b) (hit : Reentry.Uniform2754.HighSour
   rw [mul_comm _ (sizeFactor g.length),mul_assoc,mul_left_comm _ (sizeFactor g.length)]
   exact mul_le_mul_of_nonneg_left h (by unfold sizeFactor; split <;> norm_num)
 
-#print axioms univ_inventory
-#print axioms basket_price40
-#print axioms basket_price44
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

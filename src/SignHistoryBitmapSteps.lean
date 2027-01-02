@@ -125,6 +125,4 @@ theorem failed2 (ok : inv fs (mem s)) (pc : s.pc = 0x143c) (base : s.getReg .x2 
   exact .step op₀ load (.step op₁ maskLoad (.step op₂ byteLoad
     (.step op₃ rfl (.step op₄ (sb z valid) (.refl _)))))
 
-#print axioms failed3
-#print axioms failed2
 end Alias29.U2752.Signer.Scan.Bitmap

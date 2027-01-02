@@ -55,5 +55,4 @@ theorem linkedPrice (pc : s.pc = 0x6da8) (p : Ports s) (v : Valid (Cached.args s
   · rw [fb.ptr v (by decide),f.ptr v (by decide)] at right
     exact right
 
-#print axioms linkedPrice
 end Alias29.U2752.Signer.Scan.Stores.Menu.Physical

@@ -66,7 +66,6 @@ theorem capLoss (l : Labelled) :
   intro p _
   rw [mul_assoc,← mul_sub]
   exact mul_le_mul_of_nonneg_left (aux p) (lightNN l p)
-#print axioms capLoss
 
 theorem tiltedSafe (l : Labelled) : detailed l ≤ tilted l + restored l := by
   have hd := (repricing .equal).1
@@ -133,7 +132,5 @@ theorem pay {w : Row} (hw : w ∈ tightTable) (a : Plan) (pick : Pick)
   have h := splitRows a pick
   unfold cutoff at h k
   linarith only [h,k,c,fit,joint]
-#print axioms mixSafe
-#print axioms pay
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Tilt

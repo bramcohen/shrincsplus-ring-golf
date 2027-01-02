@@ -43,6 +43,5 @@ theorem directRealizes : Realizes direct := by
   apply sum_congr rfl
   intro d _
   rw [direct,div_mul_eq_mul_div]
-#print axioms directRealizes
 end
 end Uniform2754.ChainScalarProof

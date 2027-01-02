@@ -91,7 +91,5 @@ theorem Head.quote (x : Head k r j) (s : Fin 3) (bit : Bool)
     exact (u 2).1.trans (u 2).2
   exact quotedPoint (shapes s) x.ready ⟨x.low,hb,hy,fun e => (h e).elim⟩
 
-#print axioms demandAlternate
-#print axioms Head.quote
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Physical

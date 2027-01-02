@@ -3,7 +3,6 @@ import Uniform2754LateWeightedBundle
 /-! The costs from both classes of first draw fit a single quadratic. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 def Rates.line (p : Rates) (y : ℕ) : Quad := ⟨p.plain * y,p.old-p.plain,0⟩
 def Rates.cross (p q : Rates) (y : ℕ) :=
   Quad.product (p.plain*y) (p.old-p.plain) (q.plain*y) (q.old-q.plain)
@@ -60,5 +59,4 @@ theorem extra_bound (ok : A.Good) (gd : D.Good) (h : Room r s)
   dsimp only [singleFee,bothFee,pairFee,B,stage,combined]
   by_cases e : i = s.center <;> simp only [e,if_true,if_false] <;> ring
 
-#print axioms extra_bound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

@@ -12,29 +12,16 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
-
-
-
-
-
 
 open GapEdges
 
 open LateCount LateCount.Full Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
 
-
-
-
-
 open Forest Forest.Walk
 
-
 variable {g : ℕ} {y : ℤ} {p : ℚ}
-
-
 
 open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late
 open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.PooledRows
@@ -70,7 +57,6 @@ theorem openBound (lo : 32 ≤ j) (hi : j < 34) (pg : 0 < g) (small : g ≤ 28)
   exact mul_le_mul_of_nonneg_left h (by
     unfold Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.scale Load.commonPrice Load.common
     positivity)
-#print axioms openBound
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

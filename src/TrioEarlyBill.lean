@@ -103,7 +103,6 @@ theorem billRows (hp : ∀ j, p j<4194304) :
     exact ⟨fun h => (which D p c x _ j h.1).mp h.2,fun h =>
       ⟨mem_union_right _ h,(which D p c x _ j (mem_union_right _ h)).mpr h⟩⟩
   rw [sum_ite,e,sum_const_zero,zero_add,sum_const,nsmul_eq_mul,W]
-#print axioms billRows
 end Early
 end Window
 end

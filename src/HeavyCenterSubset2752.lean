@@ -11,7 +11,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 theorem center_initial (k : Fin 3) (hn : 0 < n) (hj : j < 44) (lo : 12 ≤ j) (z : Key) :
     2^256 * mass k hn hj z ≤
       value (centerFuture (rowFor k n j) z 0) (initial (rowFor k n j)) := by
@@ -62,11 +61,5 @@ theorem set_step (r : Row) (A : Finset (Cell n)) {t : ℕ} (ht : t ≤ r.last) :
   rw [step_sum A (fun z => centerFuture r z.val (t+1))]
   exact sum_congr rfl fun z _ => congrFun (centerFuture_step r z.val ht) s
 
-#print axioms center_initial
-#print axioms value_sum
-#print axioms step_sum
-#print axioms set_initial
-#print axioms set_nn
-#print axioms set_step
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

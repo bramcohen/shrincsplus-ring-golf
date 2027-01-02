@@ -168,5 +168,4 @@ theorem run_four {d : Addresses} (a : Seeking m s u w (2*(2*j))) (root : Loaded 
   exact ⟨v,LeafAll.join (LeafAll.join front tail) run,full,
     z,x,y,b,t,head,first,steps,both,down,kept,next,tail,last,run,joined⟩
 end
-#print axioms run_four
 end Alias29.U2752.HT3.Launch.Group

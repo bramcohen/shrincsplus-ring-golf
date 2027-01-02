@@ -102,6 +102,4 @@ theorem Entry.finish (e : Entry s u l xs) (out : LeafDispatch.Output (start u) t
     (regs .x26 (by decide)).trans e.leaf,(regs .x27 (by decide)).trans e.tree,
     fun j i => data j i,regs,fun w h => mem w h⟩
 
-#print axioms Done.value
-#print axioms Entry.finish
 end Alias29.U2752.Verifier.Leaf

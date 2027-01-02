@@ -96,13 +96,5 @@ theorem savedZero (h : Height) (A : ℕ → ℕ)
   | zero => rfl
   | succ k ih => rw [total,ih]
 
-#print axioms idle
-#print axioms cursorNat
-#print axioms paused
-#print axioms other
-#print axioms savedChange
-#print axioms savedLeaf
-#print axioms savedRoot
-#print axioms savedZero
 end Reserve
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

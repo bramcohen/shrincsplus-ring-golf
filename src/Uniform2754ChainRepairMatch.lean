@@ -73,8 +73,6 @@ theorem netSupport (dis : Disjoint A R) (T : Finset H) :
   rw [←union_sdiff_self_eq_union,card_union_of_disjoint disjoint_sdiff,
     card_union_of_disjoint dis]
   omega
-#print axioms reuseCounts
-#print axioms netSupport
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair
 

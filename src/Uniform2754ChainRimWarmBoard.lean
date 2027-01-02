@@ -14,29 +14,23 @@ variable {H : Type} [Fintype H] [DecidableEq H] {D : Type} [Fintype D]
 
 open Wide.History2754.Witness.Repeated
 
-
 open Bands
 variable {g : H → Status} {u : ℕ}
-
 
 variable [DecidableEq D] (d : Fin 4) (root : (D ↪ H) → Option H) (score : (D ↪ H) → H → ℕ)
     (A Z : Chart)
     (h : Clear g r b) (B : Finset Z.D)
     (x : Side (D ⊕ A.D) (↥(Assignment.common r b)) (↥(Assignment.extra r b)) B)
 
-
 local notation "y0" => (Assignment.pack B x)
 local notation "f0" => (unitFee d root score A Z y0 u g)
 local notation "cost" => (earlyMenu d root score A Z y0)
 
-
 local notation "remainders" => (rest (Function.Embedding.trans (Prod.fst x) (pool h)) (later h y0))
-
 
 local notation "q0" => Fintype.card H
 local notation "n1" => Fintype.card (D ⊕ Chart.D A)
 local notation "n2" => Fintype.card (Chart.D Z)
-
 
 /-- This is the sole point where the updated no-ticket pairRate enters the new price. -/
 def IdleBound (u : ℕ) (g : H → Status) (r : H → Choice) (b : H → Run) : Prop :=
@@ -82,7 +76,6 @@ theorem placed (idle : IdleBound u g r b) (base : ↥(Assignment.common r b) →
   simp only [z,firstOr,if_pos eq]
   exact lateQuote d root score A Z h B x base ready pos ok lo w high _ (earlyK q0 n1 n2) i
 
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Temperature
 
@@ -101,29 +94,23 @@ variable {H : Type} [Fintype H] [DecidableEq H] {D : Type} [Fintype D]
 
 open Wide.History2754.Witness.Repeated
 
-
 open Bands
 variable {g : H → Status} {u : ℕ}
-
 
 variable [DecidableEq D] (d : Fin 4) (root : (D ↪ H) → Option H) (score : (D ↪ H) → H → ℕ)
     (A Z : Chart)
     (h : Clear g r b) (B : Finset Z.D)
     (x : Side (D ⊕ A.D) (↥(Assignment.common r b)) (↥(Assignment.extra r b)) B)
 
-
 local notation "y0" => (Assignment.pack B x)
 local notation "f0" => (unitFee d root score A Z y0 u g)
 local notation "cost" => (earlyMenu d root score A Z y0)
 
-
 local notation "remainders" => (rest (Function.Embedding.trans (Prod.fst x) (pool h)) (later h y0))
-
 
 local notation "q0" => Fintype.card H
 local notation "n1" => Fintype.card (D ⊕ Chart.D A)
 local notation "n2" => Fintype.card (Chart.D Z)
-
 
 open Signed
 def unpaidList (g : H → Status) (r : H → Choice) (b : H → Run) (t m : ℕ) := sleepers (Fintype.card (darkLabels g r b) - ((Assignment.common r b).card + (Assignment.extra r b).card)) (Fintype.card (darkLabels g r b) - (n1+n2-t))
@@ -173,7 +160,6 @@ theorem localQuote (idle : IdleBound u g r b) (base : ↥(Assignment.common r b)
     exact hg
   simpa only [Fintype.card_coe] using check
 
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Temperature
 
@@ -188,13 +174,11 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
 
 open Signed
 variable {g : H → Status} {r : H → Choice} {b : H → Run}
   {D : Type} [Fintype D] [DecidableEq D] {A Z : Chart}
-
 
 variable (h : Clear g r b) (base : ↥(Assignment.common r b) → ℚ)
     (cs : List Assignment.Block) (w : ℕ)

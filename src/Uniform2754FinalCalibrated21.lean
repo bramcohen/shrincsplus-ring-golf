@@ -59,7 +59,6 @@ theorem fundedCalibrated21 {D : Finset Query} (lower : K → ProbComp (Seed D)) 
   exact fundedSlips21 keys fail _ _ _ _ Q _ _ actual lower g prior matchKeys trees
     guide ledger charges checks retained others high highSlip ordinarySlip total highCap ordinaryCap
     low hi (fun _ _ => Nat.zero_le _) cmp (total_ok fail Q raw b keys budget) top
-#print axioms fundedCalibrated21
 end JointServices
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

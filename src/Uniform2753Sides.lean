@@ -91,9 +91,6 @@ theorem cost_eq : ∀ g ∈ Icc 1 28, cost g = (costNum g : ℚ) / 2 ^ (2 * K) :
   · rw [fastCost_eq_1_14 g h1 h14]; rfl
   · rw [fastCost_eq_15_28 g (by omega) h2]; rfl
 
-#print axioms sides
-#print axioms cost_eq
-
 end Sides
 end SheetMass
 end

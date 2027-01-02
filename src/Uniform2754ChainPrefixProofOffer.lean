@@ -22,6 +22,5 @@ theorem within (h : ∀ k (i : Fin 28), 3 ≤ i.val+1 →
     Edge.late * 10^6 ≤ batchedTargets.late :=
   fit offer (by rw [sumOffer];decide) h
 
-#print axioms within
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.PooledRows

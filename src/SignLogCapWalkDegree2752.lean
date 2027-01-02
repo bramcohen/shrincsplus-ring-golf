@@ -62,6 +62,4 @@ theorem charge_run (q : Hash) (h : Ready s hdr base d nonce dest)
   rw [eq]
   exact i.trans last
 
-#print axioms charge_descend
-#print axioms charge_run
 end Alias29.U2752.Signer.MenuChain

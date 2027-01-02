@@ -168,5 +168,4 @@ theorem turn (pc : s.pc = loopPC m) (safe : Safe (s.getReg (srcReg m)) (s.getReg
         srcReg, dstReg, copy, BitVec.add_zero]
       rfl
 
-#print axioms turn
 end Alias29.U2752.Signer.Scan.Row2

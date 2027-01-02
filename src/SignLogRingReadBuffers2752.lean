@@ -78,12 +78,4 @@ theorem ColumnWay.preserve (way : ColumnWay h d j i n s t) (hi : i < 2049)
   exact (savedLabel (way.site.keep (first.trans last)) hi hc away).trans
     ((wide.trans (path pad).wide).label k hc)
 
-#print axioms loc_eq
-#print axioms loc_bounds
-#print axioms Wide.label
-#print axioms saveRead
-#print axioms savedAway
-#print axioms savedCell
-#print axioms savedLabel
-#print axioms ColumnWay.preserve
 end Alias29.U2752.Signer.Scan.RingRows.Twin

@@ -52,6 +52,5 @@ theorem roundtrip (q : Sig) (w : Width) (l r : Base) (k : Fin (rootCount w)) (b 
         (route (small w) ((menu h w p (sub o 1) r).2 0) (rootTickets w k).2)) := by
   rw [deliver]
   exact congrArg some (restoreOwner h w p o l r k b c d e u v)
-#print axioms roundtrip
 end
 end Uniform2754.Calls.Wire.Opening

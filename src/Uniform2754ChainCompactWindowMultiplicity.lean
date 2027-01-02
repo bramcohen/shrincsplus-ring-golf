@@ -69,6 +69,5 @@ theorem grouped (A B : Finset I) (dis : Disjoint A B) (f : ℕ → ℚ) (g : ℚ
     (prod_congr rfl (g:=fun _ => g) (fun i hi => if_pos (sub' hi))).trans (prod_const _)
   rw [x,y,one_mul]
 
-#print axioms grouped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Length.Minimal

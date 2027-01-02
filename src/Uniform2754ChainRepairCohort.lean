@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {A R K T U : Finset (Fin n)} {r : Fin n → Run}
@@ -66,8 +65,6 @@ theorem reuseCover (K U A R : Finset (Fin n)) (D : Finset (Finset (Fin n)))
   exact mem_image.mpr ⟨(T ∩ R,T ∩ (A \ K)),mem_product.mpr
     ⟨mem_powerset.mpr inter_subset_right,mem_powerset.mpr inter_subset_right⟩,
     (cohort (h T t).1 (h T t).2).symm⟩
-#print axioms joinCard
-#print axioms reuseCover
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

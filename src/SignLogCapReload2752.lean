@@ -132,7 +132,6 @@ theorem reload (h : Hash) (pc : s.pc = z.seek) (rootEq : s.getReg .x4 = s.getReg
   · rw [row.drawPtr,current,startAt,displacement,kids.drawn,kids.step]
     simp only [TopSeek.first,MachineState.getMem,kids.mem]
 
-
 def raised (s : MachineState) := s.setReg .x4 (TopSeek.field s 20)
 
 theorem fresh (h : Hash) (pc : s.pc = loc z.seek 18)

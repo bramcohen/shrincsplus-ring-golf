@@ -54,6 +54,5 @@ theorem groupBound (hj : j ≤ 27) :
   simp only [Masks.ind,if_neg h]
   split <;> split <;> norm_num
 
-#print axioms groupBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Tensor

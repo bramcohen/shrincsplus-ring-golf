@@ -43,7 +43,4 @@ theorem ht2_row {entry tree t : MachineState} {h : Hash} {mark : Mark} {i j : �
   row_ht2 prefixRun fun s fs old decoded p d sel req tab =>
     ⟨parts s fs old decoded p d sel req tab,hit_ht2 h req⟩
 
-#print axioms hit_ht2
-#print axioms ht2
-#print axioms ht2_row
 end Alias29.U2752.LogCap

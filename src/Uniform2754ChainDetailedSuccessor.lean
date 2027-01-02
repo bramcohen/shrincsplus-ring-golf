@@ -63,7 +63,5 @@ theorem charged (p : ChainCompact.Page.Store) (q u b : ℕ) (s : H → Kind)
       (nextTable p q u (b+1)) i M = charge p q u b (state s) i t l M := by
   simp only [charge,state,End.move,ChainActive.bill,nextTable]
   rfl
-#print axioms charged
-#print axioms bookEq
 end
 end Uniform2754.ChainDetailed

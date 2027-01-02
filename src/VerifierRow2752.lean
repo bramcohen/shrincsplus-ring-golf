@@ -100,6 +100,4 @@ theorem result_of_record (h : Hash) {v : Nat} (row : s.getMem (slot i) = Forward
       (t.getByte (Forward.digitAt i)).toNat (ofField v) := by
   simp only [result,row,(metadata t i).2.2,mark_of_record a]
 
-#print axioms execute
-#print axioms result_of_record
 end Alias29.U2752.Verifier.RingSibling

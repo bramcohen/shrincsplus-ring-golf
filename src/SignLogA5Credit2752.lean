@@ -275,5 +275,4 @@ theorem OfferAgreement.after (agree : OfferAgreement s u)
   simp only [refusals,eq,agree.pad]
 end
 
-#print axioms OfferAgreement.after
 end Alias29.U2752.LogCap.OwnerPass

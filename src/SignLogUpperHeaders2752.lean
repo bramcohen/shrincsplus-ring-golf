@@ -82,9 +82,4 @@ theorem merge_header (l : Layer) (j d : ℕ) (hd : d < height l) (internal : j <
   rw [header,if_pos internal,orig,lev,merge_word _ _ _ (by rw [sub]; omega)
     (by rw [h]; omega) (by rw [tag]; omega),tag,sub,h]
 
-#print axioms tip_header_base
-#print axioms insert_flags
-#print axioms repeat_header
-#print axioms merge_word
-#print axioms merge_header
 end Alias29.U2752.LogHeap.Logical.Upper

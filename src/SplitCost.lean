@@ -85,7 +85,4 @@ theorem charge (e : Entry) (v u : Pth U → ℚ)
   rw [sub_div,add_div]
   ring_nf
   exact le_rfl
-#print axioms represented
-#print axioms rowEq
-#print axioms charge
 end Short2755.Primary.Grid.Join.CoverageSplit

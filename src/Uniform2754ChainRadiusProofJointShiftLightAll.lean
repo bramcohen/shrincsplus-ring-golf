@@ -29,7 +29,6 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 set_option maxRecDepth 44000
 set_option maxHeartbeats 7500000
 
@@ -46,7 +45,6 @@ theorem allReady (w : Window) (hw : tagged 3 w) : restricted w ≤ taggedCap w.k
     show ¬w.k+1%4+1/4≤1 by omega,and_false,if_false,
     zero_add,Nat.zero_le]
 
-#print axioms allReady
 end Later
 end Reuse
 end

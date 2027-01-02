@@ -75,8 +75,5 @@ theorem H_support {c k e l : ℕ} (i o : Bool) (s : Fin 29) (hc : c < 2)
     Nat.div_eq_of_lt (lim.trans_le (Nat.pow_le_pow_right (by omega) hs)),
     Nat.zero_mod, Nat.zero_sub]
 
-#print axioms H_support
-#print axioms subtotal_eq
-#print axioms K_lt
 end
 end Uniform2754.LateProduct

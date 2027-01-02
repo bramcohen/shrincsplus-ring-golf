@@ -11,13 +11,10 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
-
-
 
 theorem finalSlots {f : FrameOf} {p : Tapes (Fin n)} {t h : ℕ} {g : ℤ}
     (roots : Many.roots f p t h g) (pos : 0 < g) (last : h=1 ∨ h=2)
@@ -58,7 +55,6 @@ theorem finalSlots {f : FrameOf} {p : Tapes (Fin n)} {t h : ℕ} {g : ℤ}
   have a := area.trans_lt cover
   rw [Int.toNat_mul pos.le (by have hh : 0 < size h := size_pos h; omega)] at a
   exact Nat.succ_le_of_lt (lt_of_mul_lt_mul_right a (Nat.zero_le _))
-#print axioms finalSlots
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

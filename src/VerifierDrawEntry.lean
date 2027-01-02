@@ -102,8 +102,4 @@ theorem bridge (d : Data s a) (out : Parent.Drawn s sig i n j l.val v) :
     (fun q lo => same q ((by decide : 4192 ≤ rows).trans lo))),
     frame.2.2.2.1,frame.2.2.2.2.1⟩
 
-#print axioms Data.of_loader
-#print axioms enter
-#print axioms Entry.atHash
-#print axioms bridge
 end Alias29.U2752.Verifier.DrawEntry

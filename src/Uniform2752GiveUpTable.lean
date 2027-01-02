@@ -140,7 +140,5 @@ theorem gives_up_job_table {Out : Type} {s : MachineState} {m : Message} {mark :
       (fun r => Uniform2752.Loop.message_eq loaded r) h (G.family h (nolost h)))
     (fun x => by first | exact readyStrong_start s mark visit _ x (nolost _) | exact ⟨⟨by simp, le_rfl⟩, trivial, nolost _⟩ | (dsimp only [candidate_table]; exact ⟨⟨by simp, le_rfl⟩, trivial, nolost _⟩))
 
-#print axioms candidate_table
-#print axioms gives_up_job_table
 end
 end Uniform2752.GiveUp

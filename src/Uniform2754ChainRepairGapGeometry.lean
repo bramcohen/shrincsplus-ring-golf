@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
 variable {H : Type} {f : FrameOf} {p : Tapes H} {t i j : ℕ} {x y : ℤ} {a : H}
 
@@ -66,8 +65,6 @@ theorem paired (u : f.marker p t i x a) (v : f.marker p t j y a)
   simp only [charge,span,size,Int.cast_pow,Int.cast_ofNat,show 10-i=(9-i)+1 by omega,pow_succ,div_pow,one_pow]
   field_simp
   norm_num
-#print axioms side
-#print axioms paired
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

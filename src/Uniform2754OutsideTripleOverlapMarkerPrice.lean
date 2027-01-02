@@ -72,6 +72,5 @@ theorem leftBridge (hc : c<6) (lo : 8≤u) (hi : u≤11) (eq : t+1+c=s+u) (endp 
   rw [one_div,le_inv_mul_iff₀ (Nat.cast_pos.mpr p)]
   exact (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr l) (nn x)).trans h
 
-#print axioms leftBridge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

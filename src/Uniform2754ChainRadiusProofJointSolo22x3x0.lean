@@ -9,5 +9,4 @@ def solo3x0 : List Nat := eval% isolatedLongList 3 0
 theorem cert3x0 : exactSingle 3 0 solo3x0 := by
   unfold exactSingle
   decide +kernel
-#print axioms cert3x0
 end RadiusMini.Extended

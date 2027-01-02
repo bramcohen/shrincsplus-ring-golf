@@ -28,9 +28,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
 def fourTable (b f s A p t : ℕ) (a : Bool) (D k : ℕ) :=
   ∑ v : Mask, sumTo (fun j =>
     multiply (cubeRank s v p (if a then t else t-1) j) (fun _ =>
@@ -62,8 +59,6 @@ theorem fourFeeBound (R : ℕ) (d : Fin 4) (m : Mask) (b s A p t : ℕ) (a : Boo
     (by change D+(4-s-p-(b-p)) ≤ 4; omega)
   exact h
 
-#print axioms fourFeeBound
-
 def highFees (b A : ℕ) (F : OwnerFee) :=
   ∑ p ∈ range (min 26 (b-1)), ∑ t ∈ admissibleAges b A p,
     ∑ D ∈ Ico 2 (b-p+1), ∑ k ∈ range (D+1),
@@ -94,7 +89,6 @@ theorem fourLiveBound (R : ℕ) (d : Fin 4) (w : Window) (s : ℕ) (m : Mask)
   refine highFeesBound _ (by decide) _ _ _ _ fun p t a D k hD hp => ?_
   exact fourFeeBound _ _ _ _ _ _ _ _ _ _ _ first (by omega) hp (by omega)
 
-#print axioms fourLiveBound
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

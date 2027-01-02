@@ -35,6 +35,5 @@ theorem pricedOrder (A B : Finset I) (sep : Disjoint A B) (r : I → ℚ) (m f :
   simp_rw [mul_sum,sum_mul]
   refine sum_congr rfl fun X _ => ?_
   ring
-#print axioms pricedOrder
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -53,7 +53,6 @@ theorem digitMatrix (b : Fin 11) (c u : ℕ) (f : Bits 4) (d m : Mask) (V : ℕ 
   conv_lhs => arg 1;rw [sum_comm]
   refine congrArg (· / _) ?_
   exact sum_congr rfl fun p _ => sum_congr rfl fun a _ => sum_congr rfl fun x _ => by ring
-#print axioms digitMatrix
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

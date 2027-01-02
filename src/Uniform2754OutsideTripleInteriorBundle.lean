@@ -113,7 +113,5 @@ theorem blockMid {t c a U : ℕ} {r : Ticket} {l : ℤ}
   rw [←mid]
   exact FrameOf.siteUnique hx.2.2 hy.2.2
 
-#print axioms blockMid
-#print axioms intervalPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Bridge

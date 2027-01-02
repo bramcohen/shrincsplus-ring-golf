@@ -37,10 +37,6 @@ theorem stripCap {p : ℕ → ℚ} (h : cap p) (r : ℕ) (hr : r < 2) (j : ℕ) 
     p ((2049*r+j)/2)/2 ≤ 1/4096 := by
   linarith [h ((2049*r+j)/2) (by omega)]
 
-#print axioms injSlab
-#print axioms fibers
-#print axioms roundsCap
-#print axioms stripCap
 end LocalComparison
 
 namespace LocalComparison
@@ -54,5 +50,4 @@ theorem compare2048 (p : ℕ → ℕ → ℚ) (h : cap (p 0))
   apply capped a c b (fun j => p n (j/2)/2) (fun j => p n ((2049+j)/2)/2) hc hb
   · simpa using stripCap hn 0 (by decide)
   · simpa using stripCap hn 1 (by decide)
-#print axioms compare2048
 end LocalComparison

@@ -51,7 +51,6 @@ theorem pass (gd : D.val.Good) (tail : D.Tail prev)
   have g := List.all_eq_true.mp b d (List.mem_range.mpr (by omega))
   exact P.vertex_ok A r t D (lt_of_lt_of_le zero_lt_one gd.l) (List.all_eq_true.mp g f flags) C
 
-#print axioms pass
 end Recipe
 end Fast
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

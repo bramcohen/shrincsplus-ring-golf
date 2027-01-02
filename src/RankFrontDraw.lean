@@ -53,6 +53,4 @@ theorem fromDraw (hc : CodeAt im s.pc code) (h : Loaded s)
   obtain ⟨t,step,out⟩ := run hc h index lower upper
   exact ⟨t,step,out,out.valid (value.trans_lt valid),out.regs .x29 (by decide)⟩
 
-#print axioms rank_eq
-#print axioms fromDraw
 end Alias29.U2752.RankFront

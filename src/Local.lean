@@ -35,6 +35,4 @@ theorem dominates (a : ℚ) (c b : ℕ → ℚ)
   have h : 0 ≤ gain a c := sum_nonneg fun j hj => sub_nonneg.mpr (hc j (mem_range.mp hj))
   have k : 0 ≤ gain a b := sum_nonneg fun j hj => sub_nonneg.mpr (hb j (mem_range.mp hj))
   positivity
-#print axioms saving
-#print axioms dominates
 end LocalComparison

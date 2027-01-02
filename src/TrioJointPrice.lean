@@ -49,6 +49,5 @@ theorem chargeJoint (h6 : jointEstimate 6) (h7 : jointEstimate 7) (h8 : jointEst
     amount 6 (fullEarlier lawTrim 6) + amount 7 (fullEarlier lawTrim 7) + amount 8 (fullEarlier lawTrim 8) ≤
     amount 6 (fourthEarlier 6) + amount 7 (fourthEarlier 7) + amount 8 (fourthEarlier 8) + 483421/10^9 := by
   linarith only [jointAllowance 6 h6,jointAllowance 7 h7,jointAllowance 8 h8,jointSum]
-#print axioms chargeJoint
 end
 end Short2755.Primary.TrioCross

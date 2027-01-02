@@ -96,7 +96,4 @@ theorem duplicate (l : ℕ) (h : window l) (f : ℕ → ℚ)
         have a := twins l h z.2 z.1
         exact mem_Ico.mpr ⟨a.1,a.2.1⟩
       · exact fun i _ _ => hn i
-#print axioms early
-#print axioms third
-#print axioms duplicate
 end Return2049

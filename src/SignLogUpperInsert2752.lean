@@ -107,12 +107,4 @@ theorem Shows.child (a : Shows (LogHeap.modulus l (H.active/2)) H.top.recs xs)
     rw [appended_recs]
     exact next
 
-#print axioms tip_dec
-#print axioms pair_dec
-#print axioms pair_tag
-#print axioms tip_modulus
-#print axioms tip_tag
-#print axioms Shows.tip
-#print axioms Shows.merge
-#print axioms Shows.child
 end Alias29.U2752.LogHeap.Logical.Upper

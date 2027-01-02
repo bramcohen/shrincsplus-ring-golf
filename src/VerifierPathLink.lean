@@ -92,7 +92,4 @@ theorem Tree.enter (tree : Tree s sig l) :
   rintro _ ⟨_, f⟩
   exact .next (reader_state tree prepared f)
 
-#print axioms Draw.save
-#print axioms at_tree
-#print axioms Tree.enter
 end Alias29.U2752.Verifier.PathBudget

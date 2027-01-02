@@ -42,6 +42,5 @@ theorem lawOne : law 1 id = 2548 / 1020^2 ∧ law 1 (fun x => x^2) = 7092 / 1020
     norm_num
   · rw [single,pair.2]
     norm_num
-#print axioms lawOne
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert

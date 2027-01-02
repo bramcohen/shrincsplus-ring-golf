@@ -69,7 +69,4 @@ theorem search (ready : Ready h s) (hash : Hash) :
     obtain ⟨t,_,e,_,keep,out⟩ := resume_scan pc w
     exact ⟨t,.steps e,keep,out⟩
 
-#print axioms scan_right
-#print axioms scan_left
-#print axioms search
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch

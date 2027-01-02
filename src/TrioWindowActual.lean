@@ -53,8 +53,6 @@ theorem prices :
     (2870:ℚ)*(20^2+(2*20+12)*12*15*12/2048)*59584 ≤ squareCeiling 16 ∧
     (3237:ℚ)*(21^2+(2*21+13)*13*16*12/2048)*69013 ≤ squareCeiling 17 ∧
     (3642:ℚ)*(22^2+(2*22+14)*14*17*12/2048)*79596 ≤ squareCeiling 18 := by decide +kernel
-#print axioms actualSecond
-#print axioms prices
 end Window
 end
 end Short2755.Primary.TrioCross

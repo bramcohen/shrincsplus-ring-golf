@@ -306,16 +306,4 @@ theorem RetryAt.down {x : Half} {s : MachineState} (h : RetryAt T x s)
         cost.blocks ≤ downBlocks 822) :=
   down_run HT3.Matched.keygen 822 (by decide) (by decide) s _ (h.downAt idx)
 
-#print axioms kept_frame
-#print axioms kept_high
-#print axioms kept_own
-#print axioms kept_link
-#print axioms down_tip
-#print axioms DownAt.pre
-#print axioms JoinBatchOut.next
-#print axioms down_join
-#print axioms down_root
-#print axioms down_run
-#print axioms RetryAt.down
-
 end Alias29.U2752.Top.Mem

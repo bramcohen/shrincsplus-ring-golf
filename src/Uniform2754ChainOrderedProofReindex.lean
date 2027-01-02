@@ -70,7 +70,6 @@ theorem sumRoute (v : Population k n p.val x) (ord : ordered p m) (hi : p.val <3
     exact (massPanel v hL ord hi).le
   rintro a c y ⟨u,_,z⟩ ⟨w,_,q⟩
   exact uniqueMarks (u.trans w.symm) (z.symm.trans q)
-#print axioms sumRoute
 
 theorem spareNN (a : Option (Fin n)) : 0 ≤ renewal (rates v) a := by
   cases a with
@@ -140,6 +139,5 @@ theorem invoiceEarly (k : Fin 3) (i : Fin 28) (lo : 32 ≤ p.val) (hi : p.val < 
     intro H _
     exact mul_le_mul_of_nonneg_left (sumRoute _ ord hi (panelPriceNN _ p)) (probNN _)
   exact le_rfl
-#print axioms invoiceEarly
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -266,12 +266,5 @@ theorem scalarCell_meanRoot (k : Fin 3) (i : Fin 28) : (scalarCell k i).meanRoot
 theorem scalarCell_feeRoot (k : Fin 3) (i : Fin 28) : (scalarCell k i).feeRoot = fLit k i :=
   threeLane_feeRoot k i _ _ _ _
 
-#print axioms T0_le
-#print axioms Twidth_le
-#print axioms threeLaneCell
-#print axioms threeLane_diagRoot_le
-#print axioms scalarCell
-#print axioms scalarCell_meanRoot
-#print axioms scalarCell_feeRoot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ScalarCell

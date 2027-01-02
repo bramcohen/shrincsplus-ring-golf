@@ -85,7 +85,4 @@ theorem root (h : Hash) (hp : s.pc = 7260) :
       Execution.charge_charge,Execution.charge_charge]
     rfl
 
-#print axioms Request.reply
-#print axioms Reduced.value
-#print axioms root
 end Alias29.U2752.Verifier.OwnerRoot

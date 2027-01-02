@@ -112,6 +112,4 @@ theorem turn (pc : s.pc = h.seek) (a : RowState s i) :
   obtain ⟨t,d,path,cap,f,res⟩ := range next (a.move keep frame) ready
   exact ⟨t,_,st.trans path,by omega,.inr ⟨space,ready.room,f.prepend keep frame,res⟩⟩
 
-#print axioms turn
-#print axioms range
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch.Prefix

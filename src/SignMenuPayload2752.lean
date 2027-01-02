@@ -58,7 +58,6 @@ theorem Counted.menu_first (input : ShrincsGolf.Input legacy2752.sizes .sign)
   intro x hx
   exact (high x (by omega)).trans (d.frame x (.inr (.inr hx)))
 
-
 theorem Counted.payload_after_rows (d : Counted entry mark s) {v : MachineState}
     (narrow : Narrow.Done s t)
     (high : ∀ x : Word, 0x10000 ≤ x.toNat → v.getMem x = t.getMem x) :
@@ -110,7 +109,6 @@ theorem Live.failed_payload
   · exact .inr history
   · exact .inl (.inr high)
 
-
 theorem Live.failed_with_payload {A : Word → Prop}
     (live : Live entry h mark (withMemory entry h (fun m => P m ∧ payloadMemory entry m))
       (n+1) (k+1) st s)
@@ -132,9 +130,4 @@ theorem Live.failed_with_payload {A : Word → Prop}
   · exact .inr (.inr prior)
   · exact .inl (.inr high)
 
-#print axioms Counted.first_with_payload
-#print axioms Live.failed_with_payload
-#print axioms Counted.menu_first
-#print axioms Live.menu_attached
-#print axioms Live.failed_payload
 end Alias29.U2752.Signer.Scan

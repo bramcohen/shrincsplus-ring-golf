@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 abbrev priceDue (D : QuotesByLoad) :=
   Bands.Cohorts.ChainRim.deck (Bands.Cohorts.ChainRim.continuation D)
     (Bands.Cohorts.ChainRim.onLast D)
@@ -25,6 +24,5 @@ theorem ordinaryBill {choose : Guide} {Y : Band → Tables} {D : QuotesByLoad}
   rw [actual_split, retained_exact, le_div_iff₀ (by norm_num : (0:ℚ) < 10^6),
     add_mul, div_mul_cancel₀ _ (by norm_num)]
   exact add_le_add h rest
-#print axioms ordinaryBill
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

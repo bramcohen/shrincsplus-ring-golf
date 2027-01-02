@@ -22,7 +22,6 @@ variable {A : Word → Prop} {old decoded s t v u w : MachineState} {p : Place} 
   {entry : MachineState} {q : Hash} {a : BitVec 256} {mark : Mark}
   {P : Projection} {st : St} {budget : Layer → Nat}
 
-
 open Owner (Height Target)
 
 structure Third (A : Word → Prop) (old decoded : MachineState) (p : Place)
@@ -100,7 +99,4 @@ theorem to_third (live : Live entry q mark (withMemory entry q P) (n+1) (b+1) st
     exact ⟨0,.next (.inl ⟨d,w,v,hit,last,data⟩)⟩
   · exact ⟨0,.weaken (.next (.inr miss)) (by decide) le_rfl⟩
 
-#print axioms NextMenu.priced
-#print axioms Search.third
-#print axioms to_third
 end Alias29.U2752.Signer.Scan.Attached.Route

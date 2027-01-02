@@ -48,6 +48,5 @@ theorem localSum (x y : List ℕ) (r : Fin 4) :
   simp_rw [e]
   fin_cases r <;> norm_num [localTest,agr,covers,Fin.val_ofNat] <;> omega
 
-#print axioms localSum
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert

@@ -133,10 +133,4 @@ theorem steps {t : MachineState} {k c : Nat} (run : Steps image s k c t)
     intro w j a b lt path fetch
     exact check w j (a+1) (instructionCycles i+b) (by omega) (.step hf hs path) fetch
 
-#print axioms steps
-#print axioms failure_store
-#print axioms enter_decode
-#print axioms save_run
-#print axioms pay_run
-#print axioms profile_run
 end Alias29.U2752.Signer.Scan.Stores

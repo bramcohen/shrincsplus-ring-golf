@@ -88,13 +88,4 @@ theorem Board.save_root (b : Board l M H n 0) (root : H.active = 1)
   simp only [Track,if_neg nz,if_pos rfl,counter]
   exact ⟨pre,i,tail,split,link,front⟩
 
-#print axioms chain_eq
-#print axioms bucket_bound
-#print axioms pa_bound
-#print axioms root_start
-#print axioms Board.root_front
-#print axioms saved_pa
-#print axioms saved_pair
-#print axioms saved_link
-#print axioms Board.save_root
 end Alias29.U2752.LogHeap.Logical.Upper

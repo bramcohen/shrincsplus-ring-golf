@@ -100,7 +100,4 @@ theorem Signer64.next_tip {entry : MachineState} {p q : Nat}
   obtain ⟨nonce,head,pos⟩ := next.tip520 r.first
   exact fresh_packet (r.values.triples (f := 8) (by decide)) r.values.tree nonce head pos
 
-#print axioms fresh_packet
-#print axioms Group.NextGroup.tip520
-#print axioms Signer64.next_tip
 end Alias29.U2752.HT3.Launch

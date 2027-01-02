@@ -41,7 +41,5 @@ theorem fullLow_template_le (s : ℕ) (hs : s < 6) (k' m : ℕ) (hk : k' + m ≤
     Reentry.ChainBins.Spill.template s k' m i ≤ fullLow s k' m i :=
   (fullLow_template_eq s hs k' m hk i hi).le
 
-#print axioms fullLow_template_eq
-#print axioms fullLow_template_le
 end
 end Uniform2754.ChainDetailed.Product

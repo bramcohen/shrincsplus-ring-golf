@@ -18,5 +18,4 @@ def ArchiveAt (h : Hash) (p : Place) (l : Layer) (s t : MachineState) : Prop :=
     Builder h l s st calls ∧ Shared l I st ∧ (∀ m, LowerLeaf.All.Buffer m st t) ∧ I.tree.toNat = treeNumber p l ∧
     Archive l I h G ∧ Links l G ∧ ∃ v, RootHit l I G v ∧ View v t
 
-#print axioms ArchiveAt
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

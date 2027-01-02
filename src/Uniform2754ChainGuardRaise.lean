@@ -92,6 +92,5 @@ theorem padded (g : H → Paired.Status) (sq : Bool) :
   rw [hk,hz,hw,f] at p
   exact p
 
-#print axioms padded
 end
 end Uniform2754.ChainGuard

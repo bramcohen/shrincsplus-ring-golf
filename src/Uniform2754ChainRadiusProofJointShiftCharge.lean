@@ -6,7 +6,6 @@ noncomputable section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 22000
 
-
 def advanceUnit (u b q R : ℕ) := (den u b)^q * (8 * scale b q * R)
 
 def advanceFee (u b q : ℕ) (w : Window) (i j : Bool) (F : Kernel) :=
@@ -51,6 +50,5 @@ theorem advanceEq (u b q R : ℕ) (w : Window) (i j : Bool) (F : Kernel)
     exact rescale u q b w.k e l _ _ R (by unfold e l;omega) hd hb
   simp
 
-#print axioms advanceEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

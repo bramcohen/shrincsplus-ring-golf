@@ -41,6 +41,4 @@ theorem issue_of_visits (w : Windows im) (visits : Starts Visits) : Statement :=
   obtain ⟨top,start,visit⟩ := visits h sk m pk key
   exact ⟨top,start,paid_paths w visit⟩
 
-#print axioms issue
-#print axioms issue_of_visits
 end Alias29.U2752.SignerLog.CapIssue

@@ -56,6 +56,4 @@ theorem selected_segment (shared : Layout im) (code : TailCode im)
   have heightBound : height l ≤ 6 := by cases l <;> decide
   exact (FixedSegment.steps beginRun tail).weaken le_rfl (by omega)
 
-#print axioms pack_segment
-#print axioms selected_segment
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

@@ -144,7 +144,4 @@ theorem to_first_pair (live : Live entry q mark (withMemory entry q P) (n+1) (b+
     stable.keep _ _ live.tables.2 (fun x hx => last.extra x.val hx)
   exact ⟨0,.next (.inl ⟨d,w,v,hit,last,data⟩)⟩
 
-#print axioms Comparison.prepare
-#print axioms Search.firstPair
-#print axioms to_first_pair
 end Alias29.U2752.Signer.Scan.Attached.Route

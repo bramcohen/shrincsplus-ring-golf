@@ -33,6 +33,5 @@ theorem numerator_one (c : ℕ) :
   simp only [l] at e
   exact e
 
-#print axioms numerator_one
 end Linear
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

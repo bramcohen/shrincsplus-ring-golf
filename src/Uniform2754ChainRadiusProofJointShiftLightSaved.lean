@@ -14,41 +14,26 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
 
-
-
-
-
-
-
 open _root_.AgeWords
-
 
 open WarmCore.Intake.Light.Stream (Saved)
 open WarmCore.Intake.Light (Setup)
@@ -84,7 +69,6 @@ theorem prepared {D : Books} {q e t : ℕ} (i : Fin 3) (j h : ℕ)
       groupedStage C R i q d ⟨j+1,by omega⟩ v := by
   exact lightStageEq C R h i q d ⟨j+1, by omega⟩ _ _ hq hg r
 
-#print axioms prepared
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

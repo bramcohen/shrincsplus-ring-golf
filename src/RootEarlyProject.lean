@@ -38,6 +38,5 @@ theorem HasMoments.bound (h : HasMoments μ q n) {w : Row} (ok : OK .equal w)
   rw [← h.clamp (fun k i => if w.cap < k then 1 else 2*(k : ℚ)*z i)]
   exact fmBound h.count ok z hz lo hi
 
-#print axioms HasMoments.bound
 end
 end Short2755.Primary.RootGame

@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 
 def otherSite (s : Site) (b : Bool) : Site :=
@@ -85,8 +84,6 @@ theorem serves_pin (w v : Path) (t : ℕ) (visit : Bool) (obs : serves w v t vis
     simp only [Alias29.step,Int.natCast_emod,Int.natCast_add,Int.natCast_mul]
     exact lift
 
-#print axioms serves_pin
-#print axioms pair_distance
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

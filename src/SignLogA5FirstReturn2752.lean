@@ -57,8 +57,5 @@ theorem actualCoverOfAgreement (agree : ∀ h p,
     CapActualCover sub visit sk m :=
   actualCoverOfReturned fun h p pair => (agree h p pair).returned
 
-#print axioms TopAgreement.ofCalls
-#print axioms TopAgreement.returned
-#print axioms actualCoverOfAgreement
 end
 end Alias29.U2752.LogCap.BootProof

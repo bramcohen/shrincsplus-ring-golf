@@ -84,7 +84,5 @@ theorem quote_rate (x : X) (s : Ledger I (Fin q) X) (i : I) (hi : i ∈ s.2) :
   simp only [ask,residual,if_pos (mem_image_of_mem (pick x) hi)]
   exact sub_le_iff_le_add.mp (le_max_right _ _)
 
-#print axioms Interval.pay
-#print axioms quote_rate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

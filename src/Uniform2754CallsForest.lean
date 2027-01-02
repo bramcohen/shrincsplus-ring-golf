@@ -84,8 +84,5 @@ theorem positions {w v : Width} {p q : Position} (ne : p ≠ q) (k : Packet)
   obtain ⟨_,hb⟩ := b
   exact ne (owner_unique ha hb).1
 
-#print axioms forest_get
-#print axioms forest_law
-#print axioms positions
 end
 end Uniform2754.Calls.Wire

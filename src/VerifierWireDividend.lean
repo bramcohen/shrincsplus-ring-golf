@@ -79,9 +79,4 @@ theorem in_range (sig : Wire.Sig2752 k) :
   rw [← not_le, ← invalid, Wire.unpack_pack]
   simp
 
-#print axioms stride_layout
-#print axioms packed_dividend
-#print axioms to_paths
-#print axioms invalid
-#print axioms in_range
 end Alias29.U2752.Verifier.FixedWire

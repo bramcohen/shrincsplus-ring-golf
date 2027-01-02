@@ -43,8 +43,6 @@ theorem expand (q : ℕ) (ok : ∀ i, Check q i (due q i q)) (ds : List (Fin 4))
     simp only [List.cons_append,List.nil_append]
     rw [ih _ (fun a ha => lim _ (by simp;omega)),ih _ (fun a ha => lim _ (by simp;omega))]
 
-#print axioms expand
-
 end LatePair
 end Duty
 end

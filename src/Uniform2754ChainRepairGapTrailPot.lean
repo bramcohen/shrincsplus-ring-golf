@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 namespace Walk
 def charge (p : Tile → ℚ) (xs : List Tile) := (xs.map p).prod
@@ -102,7 +101,6 @@ theorem count (f : Admits D U g stop p V) (hg : 0 ≤ g) (d : ℕ)
     rw [sum_image (fun _ _ _ _ h => (List.cons.inj h).2)]
     simpa only [charge,List.map_cons,List.prod_cons,mul_sum] using
       (mul_le_mul_of_nonneg_left (bill a m) (f.positive a (mem_filter.mp m).1))
-#print axioms count
 end Walk
 end Forest
 end

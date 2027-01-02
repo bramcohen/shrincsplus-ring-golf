@@ -59,7 +59,5 @@ theorem readyOfLoads (boot : FixedBoot input v) (pick : Uniform2752.Digest.pick 
   exact Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.normalizedPrepared (veto := c) boot.table pick init seek inst A yes no
     (choicesOfEmpty empty) (ring _) pre (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Installed.normReserve _ cost)
 
-#print axioms choicesOfEmpty
-#print axioms readyOfLoads
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel.OwnerLayer
 end

@@ -59,6 +59,5 @@ theorem sandwich :
     · exact add_le_add (add_le_add (mul_le_mul_of_nonneg_left (umean_mono fun Y =>
         umean_mono fun S => cappedLE i Y S) (Cells.nonneg _ _)) le_rfl) le_rfl
   · exact ⟨le_rfl,le_rfl⟩
-#print axioms sandwich
 end
 end Short2755.Primary.FullGuard

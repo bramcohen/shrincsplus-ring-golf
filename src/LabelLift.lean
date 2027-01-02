@@ -72,6 +72,5 @@ theorem embedBound (z : Shifts 14) (k : ℕ) (key : Set.InjOn (blockKey i x t) S
   intro a ha
   exact sum_le_sum (fun w _ => embedPoint _ _ _ _ _ _ _ _ _ _ h _ k a ha (out a ha) w)
 
-#print axioms embedBound
 end
 end Short2755.Primary.Trio.Track.Block

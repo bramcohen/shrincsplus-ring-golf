@@ -17,6 +17,4 @@ theorem doublePairs_eq (c : ℕ) (hc : c ≤ 76) : doublePairs c = doublePair c 
 theorem doublePairs_zero (c : ℕ) (hc : 76 < c) : doublePairs c = (0,0) :=
   if_neg (Nat.not_le.mpr hc)
 
-#print axioms doublePairs_eq
-#print axioms doublePairs_zero
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedTables

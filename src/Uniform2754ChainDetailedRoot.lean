@@ -46,6 +46,5 @@ theorem exactRate (u : ℕ) (D : Sparse) (p : Page) (j : ℕ) :
       (price (Fintype.card H) u D p j) := by
   rw [ChainBins.rate,ChainBins.binomial _ _ _ _ (initial u D p j)]
   rfl
-#print axioms exactRate
 end
 end Uniform2754.ChainDetailed

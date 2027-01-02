@@ -74,6 +74,5 @@ theorem sweep_unrestricted (k : Fin 3) (q : ℕ) (E : Bucket q → Ticket → Pr
   exact le_trans (mul_le_mul_of_nonneg_left
     (add_le_add (sweep_spill (physical_counts k q) E) le_rfl) hw) scheduled
 
-#print axioms sweep_unrestricted
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

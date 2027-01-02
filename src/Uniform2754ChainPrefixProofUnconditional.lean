@@ -17,39 +17,28 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Uniform2754.HighSource
 open Reentry.Paired Reentry.Paired.Forest
 
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket atTime free live)
 
-
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket)
 local notation "creditS" => Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.credit
 
-
 variable {b : Fin 11} {c : ℕ} {p : Fin 44} {m : Fin 9} {K : Type} [DecidableEq K]
-
-
 
 open Reentry.Paired.Forest.Single
 open Reentry.Paired.Forest.Single.Prefix
 open Mixed.Coarse
 
-
 open Mixed
-
 
 open Mixed.Packed
 
-
 open Mixed.Ending
 
-
-
 open Mixed.Ending.Invoice (Cert)
-
 
 theorem upper {i : Fin 28} {N : ℕ} (eq : 4*b.val+c=p.val) (hc : c<4)
     (hn : i.val+1 ≤ N) (C : Cuts) (hb : 2 ≤ b.val)
@@ -100,8 +89,6 @@ theorem allNumerical {N : ℕ} (hn : 28 ≤ N)
   exact Late.PooledRows.row (upperPrice N k i (C k i)) _
     (fun _ lo => byDate (by omega) _ lo) (paid k i hi)
 
-#print axioms allNumerical
-#print axioms byDate
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

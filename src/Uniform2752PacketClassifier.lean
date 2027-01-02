@@ -284,15 +284,4 @@ theorem classify_circuit (kind layer word1 idx1 idx2 step : Nat)
   rw [e, words_tag0 rfl hk hl h1 h2 hs hm kinds (fun h2' => by intro h; apply nm h2'; omega),
     BitVec.toNat_ofNat]
 
-#print axioms frame_none
-#print axioms classify_mk
-#print axioms classify_msg
-#print axioms classify_merge
-#print axioms classify_repeat
-#print axioms words_tag0
-#print axioms classify_chain
-#print axioms classify_fold
-#print axioms classify_input
-#print axioms classify_again
-#print axioms classify_circuit
 end Alias29.U2752.PacketClassifier

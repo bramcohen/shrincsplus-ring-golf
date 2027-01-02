@@ -110,8 +110,5 @@ theorem cost {Out : Type} {T : Tariff}
   intro t v row frame live
   exact live.add_memory (of_rows chosen ok counts saved row frame)
 
-#print axioms setup
-#print axioms failed
-#print axioms cost
 end VisitData
 end Alias29.U2752.Signer.Scan

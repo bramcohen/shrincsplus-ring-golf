@@ -56,5 +56,4 @@ theorem paidEnter (pc : s.pc = l.seek) (span : Span (s.getReg .x4) 64)
   exact ⟨_,pre.trans post,
     branch 0x10f4 0x1008 rfl (by decide) (by decide),rfl,kb.trans (kept rfl rfl)⟩
 
-#print axioms paidEnter
 end Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair

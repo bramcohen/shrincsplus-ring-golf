@@ -69,6 +69,4 @@ theorem expected_eq_output (loc : Locate.Located a s) (d : readBuffer s 4160 32 
   rw [indexFront h g, indexMid h g, header loc d, ←rank_eq]
   exact (serializeEq _ (shared a)).symm
 
-#print axioms header
-#print axioms expected_eq_output
 end Alias29.U2752.Verifier.RingDigits

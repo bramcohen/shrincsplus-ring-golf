@@ -116,6 +116,5 @@ theorem pathStep {b j : ℕ} (hb : b < 62) (hj : j < 28) (p : ℕ) :
   rw [eq]
   exact sumList _ _
 
-#print axioms pathStep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

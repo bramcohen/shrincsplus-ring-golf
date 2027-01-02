@@ -52,6 +52,5 @@ theorem scalar_receipt {u : ℕ} {d : ℚ} {T : ℕ → ℕ → ℚ}
     exact terminal data.hd (data.pos 11 le_rfl _ hk) (size s .one) (size s .two)
       (size s .fresh) (size s .older) (last g)
 
-#print axioms scalar_receipt
 end
 end Uniform2754.Small

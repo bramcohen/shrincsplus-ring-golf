@@ -91,7 +91,6 @@ theorem owner_short (M : RootModel Q V 0) {u : ℕ} (hu : u = 16 ∨ u = 32 ∨ 
   refine (pr_or _ _).trans ((add_le_add old bucket).trans ?_)
   norm_num [deltaCap, Uniform2753.CountScreen.Rates.loss]
 
-#print axioms owner_short
 end RootModel
 
 def ownerOfOrders {D : Finset Query} {L : Uniform2752.Reuse.Mask.Layout D}
@@ -127,6 +126,5 @@ def ownerOfOrders {D : Finset Query} {L : Uniform2752.Reuse.Mask.Layout D}
     have no := eq.trans (failed_take _ _ _ _ _ _ fail)
     exact Bool.false_ne_true (win.symm.trans no)
 
-#print axioms ownerOfOrders
 end
 end Uniform2752.GiveUp.LogRows.Orders

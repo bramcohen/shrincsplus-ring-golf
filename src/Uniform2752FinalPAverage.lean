@@ -156,9 +156,5 @@ theorem scaledMeanP_5713 (P : _root_.Alias29.U2754.DigestP.Point) (hK : InScan57
     ν.ev (fun k => average (keys k) (2^40+w.cap)) ≤ 1/2/Final2754P.scaled P :=
   scaledMeanP ν keys adv q w x y meanCapEnds_5713 P hK h low edge hw hi mean hc nx ny localPrice hh
 
-#print axioms finishMeanP
-#print axioms scaledMeanP
-#print axioms finishMeanP_5713
-#print axioms scaledMeanP_5713
 end
 end Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval

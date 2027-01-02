@@ -49,5 +49,4 @@ theorem crossReceipt {n : ℕ} {zs : Ledger} (p : crossTest n zs = true)
   rw [div_le_div_iff₀ (by unfold paddedDen; positivity) (by exact_mod_cast hb)]
   exact_mod_cast crossSound p c h hc
 
-#print axioms crossReceipt
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

@@ -93,7 +93,4 @@ theorem saved_fields (source : MachineState) (saved : row s i = Forward.item sou
   rw [saved,Forward.item,cap]
   exact ⟨(fields _ _ _ _ _ _).1,congrArg BitVec.toNat (fields _ _ _ _ _ _).2⟩
 
-#print axioms lane_nat
-#print axioms nonce_serial
-#print axioms saved_fields
 end Alias29.U2752.Verifier.RingPair

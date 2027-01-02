@@ -310,10 +310,6 @@ theorem pattern_weight (x : Ticket) (D : Pat n) :
   rw [sum_congr rfl each, ←sum_mul]
   exact mul_le_mul_of_nonneg_right (pattern_mass k hn hj x D) (costOf_nonneg _ _ _)
 
-#print axioms region_eq
-#print axioms pattern_mass
-#print axioms pattern_weight
-
 end Alive
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

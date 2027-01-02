@@ -67,8 +67,6 @@ theorem normalized {a' : Contacts.Path} {z : Site} (h : exposedAt s w a u)
   rcases t with t|t <;> unfold Geometry.same at c t
   · exact make v j (by omega) (by unfold Geometry.same;omega)
   exact make (v+1) (by omega) (by omega) (by unfold Geometry.same;omega)
-#print axioms normalized
-#print axioms lit.unique
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

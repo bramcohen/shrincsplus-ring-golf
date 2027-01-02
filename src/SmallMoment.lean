@@ -63,6 +63,5 @@ theorem smallMoment (a : FactorialCount μ q)
     μ.ev (fmCost a first z) ≤ q*early131 first :=
   momentAt first windowOK rfl rfl a z hz lo hi
 
-#print axioms smallMoment
 end
 end Short2755.Primary.RootGame.Small

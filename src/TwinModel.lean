@@ -13,7 +13,6 @@ set_option maxRecDepth 12000
 open Block
 variable (x : Phys) (seven : Bool) (t : Fin 14)
 
-
 def symbolGrant (a : Block.Symbol) : Vec := fun d =>
   if row (slotAt t)=13 ∧ d.val=2 then topDigit (slotAt t) d else emit t a.1 a.2 d
 
@@ -67,6 +66,5 @@ theorem planModel (h : ordinaryTarget x seven) (early : t.val<2 → M=∅) :
     rw [if_neg (mt c.2.mp y)] at e
     rw [if_neg y];exact e
 
-#print axioms planModel
 end
 end Short2755.Primary.Trio.Track.Sibling

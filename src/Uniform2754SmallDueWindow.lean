@@ -26,7 +26,6 @@ structure FullFits (b : ℕ) (g : H → Status) (w : Window) : Prop where
   capZ : fullWithin w.z w.tz
   size : w.k + w.x + w.y + w.z ≤ Fintype.card H
 
-
 def clip (w : Window) : Window :=
   ⟨w.k,min 4 w.x,min 4 w.y,min 4 w.z,w.tx,w.ty,w.tz⟩
 
@@ -79,6 +78,5 @@ theorem fullTransition (h : has r 4 ↔ m.Nonempty) (t : FullFits b g w) :
     unfold fullWithin;dsimp;split_ifs <;> omega
   dsimp;omega
 end Flow
-#print axioms Flow.fullTransition
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

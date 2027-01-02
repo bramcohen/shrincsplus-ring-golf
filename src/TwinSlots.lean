@@ -52,7 +52,6 @@ theorem slotExact (r : Role) :
     by_cases e : exits t a.1 <;> simp [e]
   · exact sumWords seven t u b r (exits t)
 
-
 def fastCDF (q k r n : ℕ) (v : Vec) (a : Signs) :=
   if Block.test v a 0 then poly
     (List.replicate k (slotPair seven t v a .present) ++
@@ -63,6 +62,5 @@ theorem fastExact (q k r n : ℕ) : rowCDF seven t q k r n = fastCDF seven t q k
   funext v a
   simp only [rowCDF,rolePolynomial,slotExact,fastCDF]
 
-#print axioms fastExact
 end
 end Short2755.Primary.Trio.Track.Sibling

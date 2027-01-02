@@ -73,7 +73,4 @@ theorem Stack.scan {x : Word} (path : Stack l a s i d) (v : Nat)
     exact lt.ne (offset_eq (lt.trans hi) hi (by decide) (by decide) eq).1
   · intro j lt; simp [Account.scan,lt.ne]
 
-#print axioms Stack.bounds
-#print axioms Stack.move
-#print axioms Stack.scan
 end Alias29.U2752.LogHeap.Meter

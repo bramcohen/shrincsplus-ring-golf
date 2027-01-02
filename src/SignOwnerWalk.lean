@@ -80,6 +80,4 @@ theorem walk (entry : Returned (owner (key p)) r (ownerStart (key p)) ps s)
   obtain ⟨t,c,le,data,decode,stop⟩ := profile entry ready prof typed
   exact ⟨path,t,c,fun i => (spec i).2,le,data,decode,stop⟩
 
-#print axioms pads
-#print axioms walk
 end Alias29.U2752.Signer.Scan.OwnerCodec

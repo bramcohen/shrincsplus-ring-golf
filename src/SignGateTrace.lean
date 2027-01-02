@@ -129,10 +129,4 @@ theorem Ready.tskip (r : Ready entry h i s) (target : TargetReady s mark)
   rw [show 103 + ticks a = 12 + ((89 + ticks a) + (2 + 0)) by omega]
   exact .steps prep hq
 
-#print axioms TFixed.toFixed
-#print axioms TPiece.toPiece
-#print axioms TFixed.bind
-#print axioms TPiece.bind
-#print axioms Ready.tsegment
-#print axioms Ready.tskip
 end Alias29.U2752.Signer.Scan

@@ -52,6 +52,5 @@ theorem batchStart (step : (J → Choice → ℚ) → ℚ) (ρ : Law J) (u : ℚ
   change umean _ f = _ at b
   rw [eq,umean_const] at b
   exact b
-#print axioms batchStart
 end
 end Short2755.Primary.RootGame.CountCert

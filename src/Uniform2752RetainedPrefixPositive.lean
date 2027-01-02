@@ -56,6 +56,5 @@ theorem charge_ne (width : 2 ≤ u) (v : L → Tape45 u)
   rw [eq,mul_zero] at h
   exact lt_irrefl _ h
 
-#print axioms charge_ne
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

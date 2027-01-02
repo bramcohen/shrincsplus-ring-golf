@@ -63,7 +63,4 @@ theorem throughPlain (d : LayerDraw.Decoded s t l x v) (r : LayerCheck.Ready s t
     (d.outside p (by omega) (by intro e; rw [e] at high; contradiction)
       (by unfold RankFront.output; omega)))
 
-#print axioms initial
-#print axioms selector
-#print axioms throughPlain
 end Alias29.U2752.Verifier.Pairs

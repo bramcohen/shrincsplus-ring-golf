@@ -71,5 +71,4 @@ theorem match_bounds (k0 T n : ℕ) (bits : ℕ → ℕ) (hbits : ∀ i, bits i 
     simp only [if_neg hh]
     omega
 
-#print axioms match_bounds
 end Uniform2754.ChainDetailed.Product.DarkSurvival44

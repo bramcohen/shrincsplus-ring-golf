@@ -17,11 +17,8 @@ theorem blockProof {g : Wide} {z lo n : ℕ}
 theorem g10Eq : g10 = wideRoll registered 16 73 1 := by
   rw [g10,fastBroadEq,terminalExact registered];rfl
 theorem hit0f0 : (List.range 1).all (fun t => decide (g10 0 (0+t) = read z10 0 (0+t))) = true := by decide +kernel
-#print axioms hit0f0
 theorem hit0f1 : (List.range 1).all (fun t => decide (g10 1 (0+t) = read z10 1 (0+t))) = true := by decide +kernel
-#print axioms hit0f1
 theorem hit0f2 : (List.range 1).all (fun t => decide (g10 2 (0+t) = read z10 2 (0+t))) = true := by decide +kernel
-#print axioms hit0f2
 theorem exact0 (k f : ℕ) (hk : 0 ≤ k) (hl : k < 1) (hf : f < 3) :
     wideRoll registered 16 73 1 f k = read z10 f k := by
   rw [← g10Eq]

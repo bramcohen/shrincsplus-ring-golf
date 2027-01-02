@@ -10,16 +10,12 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 namespace PackedRow
 open Signed
 
-
 variable {g : H → Status} {r : H → Choice} {b : H → Run} {d : Fin 4} {u w : ℕ}
-
 
 open Wide.History2754.Draws
 
@@ -73,7 +69,6 @@ def run (ctx : Context) (q limit withheldCount : ℕ) (debits : Fin 4 → ℕ)
   scList s.first s.depth 254 (256-Wave.window q z (36-(28+d.val+1)) 256-q*2-withheldCount)
     (oneMask ctx q z limit debits d m v s true)
 
-#print axioms fineBound
 end PackedRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
@@ -89,16 +84,12 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 namespace PackedRow
 open Signed
 
-
 variable {g : H → Status} {r : H → Choice} {b : H → Run} {d : Fin 4} {u w : ℕ}
-
 
 open Wide.History2754.Draws
 
@@ -142,7 +133,6 @@ theorem tariffsFromRun (p : Prices h d) (hu : Width u) (dom : Paired.History2754
   ⟨netPlain u d g r b,netShift u d g r b,fun _ _ _ _ _ => ⟨le_rfl,le_rfl⟩,
     fun x => (realized p hu dom size fresh0 q m s x).trans (bound _)⟩
 
-#print axioms tariffsFromRun
 end PackedRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

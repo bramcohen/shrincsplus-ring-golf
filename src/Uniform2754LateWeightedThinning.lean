@@ -48,5 +48,4 @@ theorem step_thin (eq : u.reset r t = s) (size : s.marks.active.length ≤ s.cen
   simp only [zero_add]
   exact step_mix eq size _ cap
 
-#print axioms step_thin
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

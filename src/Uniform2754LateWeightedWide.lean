@@ -3,7 +3,6 @@ import Uniform2754LateWeightedFlow
 /-! At large counts the idle test has the same price as skipping. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 open Rank
 namespace Stage
 
@@ -46,6 +45,5 @@ theorem cost_last (B : Stage) {m y x k i : ℕ} (hk : 5 ≤ k) (last : B.t = B.r
   simp only [flow,gate,beq_iff_eq.mpr last,Quad.eval,mul_zero,add_zero]
   split <;> simp
 
-#print axioms cost_last
 end Stage
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

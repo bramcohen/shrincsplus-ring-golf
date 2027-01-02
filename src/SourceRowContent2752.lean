@@ -50,6 +50,4 @@ def scoreContent (s : Config) (ledger : List (List Nat)) (T : Tables) :=
   Products.multiplier s.u s.q 7 * initial s (F true) +
     value (priceAt (F false)) (runContent s 7)
 
-#print axioms divides
-#print axioms dot_scaled
 end RetainPacked2752.Content

@@ -33,6 +33,5 @@ theorem fits (h : Well b g) : FullFits b g (start (Cohorts.detail b g)) := by
     card_union_of_disjoint (disjoint_union_left.mpr ⟨sep 0 2 (by decide),sep 1 2 (by decide)⟩),
     card_union_of_disjoint (sep 0 1 (by decide))] at r
   exact r
-#print axioms fits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty

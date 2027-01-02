@@ -14,10 +14,8 @@ open Signed
 open Paired Paired.History2754Arrival
 variable {H : Type} [DecidableEq H] {u b : ℕ} {g : H → Status}
 
-
 open Reentry.Partial Reentry.Partial.Flex
 open Reentry.Partial.Flex.Wide.History2754.Witness.Repeated
-
 
 theorem releaseAll {a i r t : ℕ} {m : Bool} (ok : r=1 ∨ r=2 ∨ r=4)
     :
@@ -32,7 +30,6 @@ theorem releaseAll {a i r t : ℕ} {m : Bool} (ok : r=1 ∨ r=2 ∨ r=4)
       have h := Nat.cast_le (α:=ℚ) |>.mpr g
       push_cast at h
       linarith only [h]
-
 
 def outerAt (w : ℕ) (g : H → Status) (x : H) :=
   ∃ a,w ≤ a ∧ tagged g a 4 x
@@ -92,8 +89,6 @@ theorem outerPoint (hu : Width u)
   have cap := e.trans (normalBound d.2.2.1 (by omega))
   split_ifs <;> linarith
 
-#print axioms outerCount
-#print axioms outerPoint
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

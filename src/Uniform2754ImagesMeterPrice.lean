@@ -31,7 +31,5 @@ theorem invoicePrice (hn : ∀ t, 0 ≤ mass t) (hm : Unread w p mass)
     (𝔼 t, mass t * payment (invoice w p x r t) (extra t) (physicalFailure w p x r t) s u) ≤
       (𝔼 t, mass t) * (Sharp.charge w u : ℝ) :=
   (invoiceLaw w p x r mass hn hm hx hr).sharp extra he hs hc hu
-#print axioms meterExact
-#print axioms invoicePrice
 end
 end Uniform2754.Calls.Wire.Opening

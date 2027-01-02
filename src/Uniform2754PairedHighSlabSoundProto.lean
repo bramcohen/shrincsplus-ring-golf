@@ -1094,9 +1094,4 @@ theorem runHit_of_scalarRunHit {u b q : ℕ} {B : Rates} {stage : Wide}
   rw [hstage, ← scalarRunHit_eq_runHit]
   exact h
 
-#print axioms scalarBroad_eq_sharedBroad
-#print axioms scalarBroad_eq_fastBroad
-#print axioms scalarRunHit_eq_runHit
-#print axioms runHit_of_scalarRunHit
-
 end Alias29.PairLite.Tape.P2Kernel

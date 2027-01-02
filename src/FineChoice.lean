@@ -37,6 +37,5 @@ theorem edgeWhole (z : Row → ℚ) :
     (le_add_of_le_of_nonneg (add_le_add (add_le_add (edgePaid 6 (by decide))
       (edgePaid 7 (by decide))) (edgePaid 8 (by decide))) (sub_nonneg.mpr FullGuard.pulseInteractions))
 
-#print axioms edgeWhole
 end
 end Short2755.Primary.RootGame.CellChoice

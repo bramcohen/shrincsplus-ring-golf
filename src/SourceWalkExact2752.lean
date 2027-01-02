@@ -95,12 +95,6 @@ theorem total_eq (pos : 0 < populationUnit gridUnit i q 1) :
       (congrArg (fun v : ℕ => (numerator grid gridUnit i q e t 0 : ℚ) / v)
         (atZero gridUnit i q).symm))
 
-#print axioms atZero
-#print axioms joinScaled
-#print axioms unit_eq
-#print axioms rescale
-#print axioms forward
-#print axioms total_eq
 end FixedUnit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752.Source2752

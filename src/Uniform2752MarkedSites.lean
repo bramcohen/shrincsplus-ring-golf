@@ -60,6 +60,5 @@ theorem site_count {X : Type} {u : ℕ} {p : X → Path} {key : X → Fin u}
   rw [card_product,card_product,card_univ,bitCount] at count
   exact count.trans (Nat.mul_le_mul (bandMax ..) (Nat.mul_le_mul_right _ (fiberCap ..)))
 
-#print axioms site_count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

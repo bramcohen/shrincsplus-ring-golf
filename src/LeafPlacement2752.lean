@@ -72,9 +72,5 @@ theorem madd_at (p : Site) : CodeAt p.image p.maddPC maddCode := by
   | top sign => exact LeafPoly.madd_at sign
   | _ => exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-#print axioms coef_at
-#print axioms chain_at
-#print axioms madd_at
-
 end Site
 end Alias29.U2752.LeafPoly

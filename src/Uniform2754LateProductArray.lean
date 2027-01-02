@@ -42,7 +42,6 @@ def next (p : Options) (m v : ℕ) :=
   let b := selectMax n (p.y.apply v e l) (p.z.apply v e l)
   rounded n (selectMax n a b)
 
-
 def Small (x : ℕ) := ∀ i, get base x i < limit
 
 theorem read_shift (x j i : ℕ) :
@@ -105,7 +104,6 @@ theorem read_round {x n i : ℕ} (hi : i<n)
     (congrArg (fun v => v/unit)
       ((add (by decide : 0 < base) h).trans
         (congrArg (get base x i + ·) (rep_times (by decide) hi (by decide)))))
-
 
 theorem linear_bound {p : Linear} {v e l : ℕ} (hp : p.fits)
     (hv : v < limit) (he : e < limit) (hl : l < limit) :
@@ -170,6 +168,4 @@ theorem read_next {p : Options} {m v i : ℕ} (hp : p.fits)
   rw [read_shift,read_shift]
   rfl
 
-#print axioms read_next
-#print axioms fields_small
 end Uniform2754.LateProduct.Digits

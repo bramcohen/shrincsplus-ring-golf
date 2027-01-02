@@ -59,9 +59,6 @@ theorem source_sum (t : Fin 28) :
   simp only [root_eq,← Finset.mul_sum,← Finset.sum_div,← Nat.cast_sum]
   exact widthCost k t _ _
 
-#print axioms rootUnit_pos
-#print axioms root_eq
-#print axioms source_sum
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

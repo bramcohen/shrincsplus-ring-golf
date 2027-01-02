@@ -262,6 +262,5 @@ theorem row64Q17A4 : HasLight Stream64Q17.s 4 :=
   fromSaved Stream64Q17.h4 Stream64Q17.fineAt4 (by decide +kernel)
 theorem row64Q17A5 : HasLight Stream64Q17.s 5 :=
   fromSaved Stream64Q17.h5 Stream64Q17.fineAt5 (by decide +kernel)
-#print axioms row64Q17A5
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
 

@@ -58,7 +58,6 @@ theorem once {height : ℕ} {xs : List (Cover.Mark H)}
   dsimp only [g]
   split_ifs <;> decide
 
-
 end
 
 section
@@ -225,7 +224,6 @@ theorem descriptionCost (v : Description k n i m x H rates T A) :
   dsimp only [g]
   exact le_of_eq (by ring)
 
-
 end
 
 section
@@ -286,7 +284,6 @@ theorem atMostTwo (e : Listed f p t h xs) (hh : h≤11)
       cases z;cases w;simp_all
     exact eqMark _ _ q.symm u.symm (key.trans kh.symm)
   exact Or.inr ⟨⟨m,hm,key,q⟩,Cover.reuse a₁ b₁ q (by omega)⟩
-
 
 end
 
@@ -379,8 +376,6 @@ theorem shapePrice (v : Description k n i m x H rates (owners xs) A)
   apply probMono
   exact fun b g => ⟨g.1,((shapeIff (w:=Event.path k x) (i:=i) k b e hh).mp g.2).2⟩
 
-
 end
-#print axioms shapePrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.GapReceipt

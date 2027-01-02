@@ -10,13 +10,9 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
-
 namespace Mixed
 open _root_.Alias29.Radix
 variable (u b q k : ℕ) (p : Bool → ℕ) (m d : Mask) (f : Bits 4) (v : Bool)
-
-
 
 def billed (i : Bool) (F : Mask → ℕ → ℕ → ℚ) :=
   ∑ d : Mask, invoice u b k p (needMask i d) d (F d)
@@ -49,7 +45,6 @@ theorem panelAverage (i : Bool) (F : Mask → ℕ → ℕ → ℚ) (l : populati
   simp_rw [Y,dropIdle _ _ _ _ _ _ _ _ _ _ l]
   exact ticketEq u b k p h a mask (F mask t)
 
-#print axioms panelAverage
 end Mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix
@@ -61,14 +56,9 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
-
 namespace Mixed
 open _root_.Alias29.Radix
 variable (u b q k : ℕ) (p : Bool → ℕ) (m d : Mask) (f : Bits 4) (v : Bool)
-
-
-
 
 def marks (m : Mask) (P T : ℕ) (F : ℕ → ℕ) :=
   if m.Nonempty then P*F 2 else 4*T*F 0 + 2*(P-T)*F 1
@@ -101,7 +91,6 @@ theorem natural (i : Bool) (F : Mask → ℕ → ℕ → ℕ) (scale : ℕ) :
   rw [marksEq _ _ _ _ (fun a => F x a t)]
   ring
 
-#print axioms natural
 end Mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix
@@ -112,8 +101,6 @@ noncomputable section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
-
-
 
 namespace Mixed
 
@@ -141,7 +128,6 @@ theorem coarseSize (u b k r n : ℕ) (h : k+r ≤ n) :
   simp only [Coarse.grid,List.length_append,List.length_replicate]
   omega
 
-#print axioms sameSchedule
 end Mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

@@ -10,17 +10,13 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 namespace PackedRow.Adjusted
 open Bands.Cohorts.Offset (used spent)
 open Signed
 
-
 variable {g : H → Status} {r : H → Choice} {b : H → Run} {d : Fin 4} {u w : ℕ}
-
 
 open Wide.History2754.Draws
 
@@ -29,8 +25,6 @@ variable {h : Clear g r b}
 variable {p : H → Run}
 local notation "CO" => Assignment.common (Choice.plain ∘ p) b
 local notation "AF" => Cohorts.moved 7 g p
-
-
 
 local notation "X" => freshSix (p:=p) (b:=b) g
 local notation "F" => flaggedSix (p:=p) (b:=b) g
@@ -62,7 +56,6 @@ theorem oldUpper :
       (card_union_le _ _).trans (Nat.add_le_add w z)⟩
   exact ⟨v,w⟩
 
-#print axioms sixExact
 def terminal (q : ℕ) (d : Fin 4) (seven eight : Marked)
     (sent act live late hit c7 z7 c8 z8 : ℕ) : Cell :=
   let count := seven.base.lit + sent

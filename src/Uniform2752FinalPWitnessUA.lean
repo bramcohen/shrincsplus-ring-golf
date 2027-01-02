@@ -124,9 +124,5 @@ theorem witnessPinnedUA_of_comparison (P : _root_.Alias29.U2754.DigestP.Point) {
     unit_of_comparison P fail coin v adv n Q amount gap c,
     bridge_of_top (keys := keys) (actual := actual) (Q := Q) (amount := amount) (gap := gap) loss top⟩
 
-#print axioms shortQuoteLP
-#print axioms shortField_of_comparison
-#print axioms weakField_of_comparison
-#print axioms witnessPinnedUA_of_comparison
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

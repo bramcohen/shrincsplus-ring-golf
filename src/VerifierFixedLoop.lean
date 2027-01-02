@@ -85,7 +85,4 @@ theorem run (a : Cursor s input 0 50) :
   obtain ⟨top,count,price⟩ := paid.bound
   exact ⟨t,m,j,c,steps,out,fun i => records i i.isLt,keep,top,count,price,zero (by decide)⟩
 
-#print axioms walk
-#print axioms Cursor.exit
-#print axioms run
 end Alias29.U2752.Verifier.FixedLoop

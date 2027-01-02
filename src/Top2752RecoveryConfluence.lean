@@ -616,8 +616,6 @@ theorem root_nodes_cover : ∀ k, 2 ≤ k → k < 824 → k ∈ rootShapes.1.nod
   intro k lo hi
   exact List.mem_toFinset.mp (eq.symm ▸ Finset.mem_Ico.mpr ⟨lo,hi⟩ : k ∈ L.toFinset)
 
-#print axioms root_nodes_cover
-
 theorem flatten_root_streamNodeWf (h : Hash) (T : List (Node × Node × Node)) {x : Half}
     (hl : St.StreamWf h T rootShapes.1 x.l) (hr : St.StreamWf h T rootShapes.2 x.r) :
     ∀ k, 2 ≤ k → k < 824 →
@@ -1354,13 +1352,5 @@ theorem cleanHeap_queries_preOut_congr {h₁ h₂ : Hash} (T : List (Node × Nod
     (fun hc412 => cleanHeap_node_congr T (m := 4 * j) (by omega) hag (2 * c + 1) (by omega) (by omega))
     (fun hc412 => cleanHeap_join_step h₁ T hc2 hc412)
     (fun hc412 => cleanHeap_join_step h₂ T hc2 hc412)
-
-#print axioms moreB_closed_form
-#print axioms recover_confluence
-#print axioms cleanHeap_done
-#print axioms cleanHeap_pairs_nodup
-#print axioms cleanHeap_es_le_bnd
-#print axioms cleanHeap_node_congr
-#print axioms cleanHeap_queries_preOut_congr
 
 end Alias29.U2752.Top

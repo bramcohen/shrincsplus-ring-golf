@@ -87,7 +87,5 @@ theorem splitAmount : TrioCross.amount i (lost i) = TrioCross.amount i (late i) 
   rw [←umean_add]
   exact umean_congr (book i b)
 
-#print axioms identify
-#print axioms splitAmount
 end
 end Short2755.Primary.TrioRepair

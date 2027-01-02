@@ -87,6 +87,5 @@ theorem fixedValue (hi : layer i = 0) (h : same x A D) (terminalCost : ℕ → C
     avg (pick i A x) (terminalCost (occupancy i A (dest i x))) slots 0 =
     avg (pick i D x) (terminalCost (occupancy i D (dest i x))) slots 0 := by
   rw [picks hi h,occupancyEq hi h]
-#print axioms fixedValue
 end
 end Short2755.Primary.Trio.Track

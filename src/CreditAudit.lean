@@ -85,11 +85,6 @@ theorem eleven {p : Owner → ℚ} (hp : ∀ i, p i ≤ 1)
   | nil => exact hp
   | cons k ks ih => exact ih (pointStep hp k)
 
-#print axioms eitherCap
-#print axioms pay
-#print axioms inject
-#print axioms inverse
-#print axioms eleven
 end Short2755.Primary.PaymentAudit
 
 namespace Short2755.Primary.PaymentAudit
@@ -133,7 +128,4 @@ theorem group {ι : Type} [Fintype ι] (S : Finset ι)
   have e : ∑ i ∈ S, w i ≤ ∑ _i ∈ S, (1:ℚ) := sum_le_sum fun i _ => points i
   simp only [sum_const,nsmul_eq_mul,mul_one] at e
   exact e.trans (by exact_mod_cast count)
-#print axioms multiplicity
-#print axioms terminal
-#print axioms group
 end Short2755.Primary.PaymentAudit

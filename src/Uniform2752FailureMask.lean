@@ -248,10 +248,5 @@ theorem law_mask (L : SecretKey → Layout D) (W : SecretKey → Witness D) (hb 
     joint_suffix prior eq w (by decide) (share_mul 2) 13,
     joint_top prior eq w (by decide) (share_mul 3) 6⟩
 
-#print axioms field_keep
-#print axioms leaf_keep
-#print axioms Local.bound
-#print axioms profile
-#print axioms law_mask
 end
 end Uniform2752.Reuse.Mask

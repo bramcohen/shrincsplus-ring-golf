@@ -45,6 +45,5 @@ theorem centeredG {I : Type} [Fintype I] (t : Tape I) {r : Raw} {x y : I → ℚ
   apply div_le_div_of_nonneg_right _ (by positivity)
   apply (add_le_add (add_le_add (add_le_add hp monoC) bd.high) bd.fire).trans
   decide +kernel
-#print axioms centeredG
 end
 end Short2755.Primary.RootGame.Recover

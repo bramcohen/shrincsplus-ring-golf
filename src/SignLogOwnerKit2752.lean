@@ -89,11 +89,5 @@ def Kit.pair (K : Kit V s d) {b : ℕ} (hb : b ≤ 256) (agree : V → V → Boo
       join L.fits R.fits hb agree o n le matchesBits apart (rhs e) away dec low,
       includeBoth e first Set.Subset.rfl,rfl⟩
 
-#print axioms separate
-#print axioms includeBoth
-#print axioms Kit.map
-#print axioms Kit.single
-#print axioms Kit.unary
-#print axioms Kit.pair
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel
 end

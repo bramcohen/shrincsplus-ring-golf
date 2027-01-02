@@ -26,6 +26,5 @@ theorem regular_cellsT {qFee : Rates} {R a : ℚ}
   have := mul_le_mul_of_nonneg_left (sumFee_le_cells h) ratio_point2752_nonneg
   linarith
 
-#print axioms regular_cellsT
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

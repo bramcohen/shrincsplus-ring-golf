@@ -92,5 +92,4 @@ theorem sourcePrepared {origin : MachineState} {Q V : Type} [DecidableEq Q] {tre
   rw [← bl ls lft,← br rs rgt]
   exact ownerSteps (firstHeight p)
 
-#print axioms sourcePrepared
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

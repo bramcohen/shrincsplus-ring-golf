@@ -77,8 +77,4 @@ theorem partners_row
     rw [eq]
     simp [e,orient]
 
-#print axioms partners_miss
-#print axioms partners_hit
-#print axioms partners_start
-#print axioms partners_row
 end Alias29.U2752.LogHeap.Logical.Upper

@@ -169,6 +169,4 @@ theorem ready (done : Done (tree l) s t a) (yes : drawn s a) (valid : Records (t
     Reveal.Opening.Ready (tip r p t) :=
   (linked done yes valid).1
 
-#print axioms returned
-#print axioms ready
 end Alias29.U2752.Signer.Scan.OwnerFinish

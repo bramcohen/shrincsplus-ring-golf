@@ -57,8 +57,6 @@ theorem half_inMenu_links (v : Valid g) (bnd : Bounds g s)
   rw [half_child_links v bnd hx hl hr b]
   exact ptr_inMenu v bnd (by cases b <;> decide)
 
-#print axioms half_child_links
-#print axioms half_inMenu_links
 end Alias29.U2752.Signer.Scan.Stores.Menu
 
 namespace Alias29.U2752.Signer.Scan
@@ -116,9 +114,6 @@ theorem PathWire.MenuLinks.of_links {g : Args} {s s' t : MachineState} {o i k : 
     rw [sel]
     exact quarter_inMenu_points ho hi hk hn l b
 
-#print axioms quarter_child_points
-#print axioms quarter_inMenu_points
-#print axioms PathWire.MenuLinks.of_links
 end Alias29.U2752.Signer.Scan
 
 namespace Alias29.U2752.Signer.OwnerMenu
@@ -136,5 +131,4 @@ theorem Result.menuLinks {s u t : MachineState} {p : Word} {f a n : Nat} {q : Ha
   Scan.PathWire.MenuLinks.of_links e.valid (Scan.Stores.Menu.Table.bounds e.table e.valid e.degree)
     hx r.left r.right ho hi hk hn l sel
 
-#print axioms Result.menuLinks
 end Alias29.U2752.Signer.OwnerMenu

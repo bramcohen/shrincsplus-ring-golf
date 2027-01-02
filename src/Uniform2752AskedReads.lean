@@ -37,5 +37,4 @@ theorem eval_on_calls {α : Type} (h t : Hash) (p : OracleComp HashSpec α)
     rw [hq]
     exact ih (h q) fun r hr => agree r (List.mem_cons_of_mem _ hr)
 
-#print axioms eval_on_calls
 end Uniform2752.Asked

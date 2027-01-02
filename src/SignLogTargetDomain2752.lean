@@ -154,7 +154,6 @@ theorem filter_within (P : Query → Prop) {A : Set Query} (x : OracleComp HashS
       rw [show Asked.projected P h q = 0 by simp [Asked.projected, e]] at ok
       exact ih 0 ok.2
 
-
 theorem machine_within (cover : Covers D) (cut : MachineState → Prop) (k : ℕ)
     (s : MachineState) (g : Hash) : Within (↑D : Set Query) g (selfRunUntil image cut k s) := by
   have mapped {β : Type} (f : MachineState × ExecCost → β)

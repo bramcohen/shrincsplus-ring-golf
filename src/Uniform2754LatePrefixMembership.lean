@@ -48,5 +48,4 @@ theorem pair_plan (h : Inventory r t s B d) (lt : t < r.last) (stay : m = s.cent
   exact List.mem_flatMap.mpr ⟨i,mem_toList.mpr mem,
     List.mem_map.mpr ⟨u,mem_toList.mpr rest,rfl⟩⟩
 
-#print axioms pair_plan
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

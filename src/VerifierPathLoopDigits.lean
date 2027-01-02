@@ -106,11 +106,4 @@ theorem total (k : Fin 4) (sig : Bytes 2752) (m : Nat) (hm : m ≤ 50) :
   rw [show ((List.range 36).map tail).sum = 1256 by decide +kernel] at t
   omega
 
-#print axioms decoded_pack
-#print axioms high_step
-#print axioms high_end
-#print axioms canonical
-#print axioms high_pack
-#print axioms cost_le
-#print axioms total
 end Alias29.U2752.Verifier.PathLoop

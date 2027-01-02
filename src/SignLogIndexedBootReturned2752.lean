@@ -49,6 +49,4 @@ theorem Returned.of_top_back {sk : SecretKey} {m : Message} {h : Hash}
   intro q hq
   exact SignerLog.Scan.TargetStages.root_calls_common h sk q hq
 
-#print axioms packed_of_top_back
-#print axioms Returned.of_top_back
 end Alias29.U2752.LogCap.BootProof

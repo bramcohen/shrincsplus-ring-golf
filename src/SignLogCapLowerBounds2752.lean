@@ -83,8 +83,4 @@ theorem Bounds.ready (a : Bounds l j k step r s) : RowReady s (width step-r) := 
   · rw [a.limit,a.cur,pos,record_num a.peer size]
     omega
 
-#print axioms Bounds.current
-#print axioms Bounds.limit
-#print axioms Bounds.position
-#print axioms Bounds.ready
 end Alias29.U2752.LogHeap.Meter

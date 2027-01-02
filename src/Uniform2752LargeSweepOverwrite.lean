@@ -63,6 +63,5 @@ theorem matching_of_overwrite {n : ℕ} (v : Fin n → Records S L X) (s : S)
       matchTotal (fun i => (v i).contact) univ :=
   records_matching v s _ (reachable_of_overwrite _ _ _ (inside_all _ _) fresh cap)
 
-#print axioms matching_of_overwrite
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

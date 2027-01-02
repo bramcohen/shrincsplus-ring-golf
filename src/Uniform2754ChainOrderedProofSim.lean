@@ -117,7 +117,6 @@ theorem simOf {f : FrameOf} (c : I → PhysicalRanks.Column) (d : J → Physical
     exact ⟨j,by rw [sendTo _ _ u,sendTo _ _ u,q]⟩
   obtain ⟨j,e,h⟩ := ends i
   exact ⟨j,by rw [h];exact (sameEnding e _ (le_of_not_gt u)).2⟩
-#print axioms simOf
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -176,7 +175,6 @@ theorem finalCopy (small : p.val < 36) (c : I → PhysicalRanks.Column) (d : J �
   intro i
   obtain ⟨j,r,q⟩ := ends i
   exact ⟨j,by rw [r,q]⟩
-#print axioms finalCopy
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

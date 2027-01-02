@@ -149,5 +149,4 @@ theorem profile (api : Digit update) (k : Fin 4)
   exact execute api (verified k) (found k) here (by rw [length_radices]; exact h)
     (fun _ e => by contradiction) (by rw [length_radices])
 
-#print axioms profile
 end Alias29.U2752.Signer.PackPrefix

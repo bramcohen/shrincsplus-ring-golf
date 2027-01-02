@@ -5,11 +5,9 @@ noncomputable section
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 24000
 
-
 open Partial.Flex.Wide.History2754.Witness Partial.Flex.Wide.History2754.Witness.Discount
 open scoped Classical
 variable {u q k s blast burst cut : ℕ} {B : Pricing} {d : Fin 4} {C : RowCost (Fin q)}
-
 
 def eligible (blast b : ℕ) (wide : Bool) (w : Window) :=
   recent b w ∧ (wide=true ∨ b=0 ∨ w.k<blast)
@@ -89,7 +87,6 @@ theorem Detailed.scalar (hu : Width u) (hs : 0<s) (h : Detailed u q k s blast bu
     exact ⟨⟨fun _ => rfl,fun _ => rfl, fun _ => rfl⟩,Or.inr (Or.inl rfl)⟩
   exact mul_le_mul_of_nonneg_left (h.bound hs hu 7 le_rfl _ _ _ _ (rootFits K) false a) (by positivity)
 
-
 theorem Detailed.integer (t : Fin 3) {a : ℕ}
     (h : Detailed (Event.width t) q k (2^192) blast burst cut d C B)
     (p : firstSum (Event.width t) q false (B 0 false) ≤ a * (Event.width t)^q) :
@@ -108,7 +105,6 @@ theorem Detailed.integer (t : Fin 3) {a : ℕ}
   apply div_le_div_of_nonneg_right _ (by positivity)
   rw [div_le_iff₀ (by positivity)]
   exact_mod_cast p
-
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival
@@ -147,6 +143,5 @@ theorem DetailedChecks.charge {guide : Guide} {a : Amounts} (h : DetailedChecks 
     · obtain ⟨_,_,_,_,cert,price⟩ := h k i (by omega) ⟨j.val-28,by unfold covers at *;omega⟩
       exact mul_le_mul_of_nonneg_left (Detailed.integer k cert price) (Load.capPos _)
     exact le_rfl
-#print axioms DetailedChecks.charge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

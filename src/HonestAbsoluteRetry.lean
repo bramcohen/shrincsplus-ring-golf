@@ -138,14 +138,4 @@ theorem slots_iff_395 {fuel : ℕ} (hn : 2^25 ≤ fuel) (slots : ℕ) :
     (∀ f : ℕ → ℕ → ℚ, Bounds f → f fuel slots ≤ 1 / 2^395) ↔ 25 ≤ slots :=
   slots_criterion hn slots 24 _ (by decide +kernel) (by decide +kernel)
 
-#print axioms ratio_eq
-#print axioms Bounds.of_rates
-#print axioms ratio_step
-#print axioms Bounds.envelope
-#print axioms block
-#print axioms extremal_bounds
-#print axioms extremal_lower
-#print axioms slots_criterion
-#print axioms slots_iff
-#print axioms slots_iff_395
 end Short2755.Primary.RootGame.RetryBudget.Absolute

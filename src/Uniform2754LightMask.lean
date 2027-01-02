@@ -31,6 +31,4 @@ theorem maskSum (g : Finset (Fin 4) → ℕ) :
   conv_lhs => rw [← maskOf_image]
   exact sum_image (fun a ha b hb h => maskOf_inj a ha b hb h)
 
-#print axioms maskSum
-
 end Uniform2754.LightCost

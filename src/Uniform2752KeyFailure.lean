@@ -71,11 +71,5 @@ def evidence_split
 theorem evidence_direct_eK {Out : Type} (F : Uniform2752.GiveUp.JointSeamAvg.Family s d.lost Out) :
     (evidence_direct d s model D covers x onMiss F).eK = 717 / 2^142 := rfl
 
-#print axioms key_direct
-#print axioms key_split
-#print axioms evidence_direct
-#print axioms evidence_split
-#print axioms evidence_direct_eK
-
 end
 end Alias29.U2752

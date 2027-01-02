@@ -47,5 +47,4 @@ theorem transformedBlock_eq (n : ℕ) (hs : List ℕ) (A : ℕ) (T : Moments)
     A (h-f-j) n (by omega)
   simp only [transformedBlock, tr, block, contract_expanded, run_sum]
 
-#print axioms transformedBlock_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

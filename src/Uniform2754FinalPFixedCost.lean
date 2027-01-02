@@ -37,6 +37,5 @@ theorem fixedCost (he : (U).law.ev (early P a u adv q w) ≤ earlyCharge a q w) 
   rw [RootGame.add,RootGame.mul,RootGame.add,RootGame.const,RootGame.mul,density_mean]
   exact add_le_add le_rfl he
 
-#print axioms fixedCost
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P

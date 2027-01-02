@@ -291,9 +291,4 @@ theorem launchAt (sk : SecretKey) (hd : LaunchDistinct sk) :
   have cy' : c.cycles ≤ 87096653 := cy
   exact ⟨rfl, bl, by omega, H⟩
 
-#print axioms realise
-#print axioms selfRunUntil_sim
-#print axioms until_of_runs
-#print axioms launchAt
-
 end Alias29.U2752.KeygenPath

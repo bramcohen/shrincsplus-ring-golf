@@ -46,7 +46,6 @@ theorem OwnerWalk.physical (f : OwnerWalk h p s t u v n) :
   obtain ⟨i,path,le⟩ := f.physicalRun
   exact ⟨i,path.1,le⟩
 
-
 theorem OwnerWalk.ordinary {i j : ℕ} (h : Hash) (p : Place)
     (left : StableWords s u) (right : StableWords t v)
     (l : Steps image s i i u) (r : Steps image t j j v) (li : i ≤ n) (rj : j ≤ n)
@@ -394,5 +393,4 @@ theorem Front.ownerBudget {n : ℕ} (f : Front x d w y u z a b) (launch : Launch
   exact path.weaken (by omega) (by omega)
 end
 
-#print axioms Front.ownerBudget
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

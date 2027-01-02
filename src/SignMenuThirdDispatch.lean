@@ -172,10 +172,4 @@ theorem Search.third_finished (r : Search A old d p n b s v) (q : Hash)
   rintro _ rfl
   exact ⟨0,.next ⟨t,out⟩⟩
 
-#print axioms Third.dispatch
-#print axioms Third.finish
-#print axioms ThirdFinished.path
-#print axioms ThirdFinished.run
-#print axioms Search.third_dispatch
-#print axioms Search.third_finished
 end Alias29.U2752.Signer.Scan.Attached.Route

@@ -64,6 +64,5 @@ theorem shelf.advance (e : shelf p key w S A b M g)
   have hs := (Paired.advance hu hw (fun y hy => hp y (mem_filter.mp hy).1)
     hb old (Subset.refl U) ⟨x,u hx⟩ mt mark ok).2
   exact ⟨u,fun y hy => hs.1 y (u hy),b+1,le_rfl,fun _ => rfl,hs⟩
-#print axioms shelf.advance
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

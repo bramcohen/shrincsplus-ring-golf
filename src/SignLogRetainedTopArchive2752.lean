@@ -89,8 +89,5 @@ theorem WalkCopy.origin {seed : BitVec 128} {ra sp : Word} {d : MachineState}
     TopOrigin hash r t j (Signer.SaveTop.source t j) :=
   copy.walk.1.archive (initialInventory a) (startArchive a) j lo hi _ (copy.source j lo hi)
 
-#print axioms TopArchive.put
-#print axioms BootEvents.archive
-#print axioms WalkCopy.origin
 end Alias29.U2752.SignerLog.HT3Walk
 end

@@ -200,5 +200,4 @@ theorem paidTraced {sk : SecretKey} {m : Message}
     legal digit salt live.carry.seed (fun q hq => other q hq) h⟩
 end
 
-#print axioms paidTraced
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

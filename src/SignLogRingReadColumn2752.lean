@@ -75,6 +75,4 @@ theorem ColumnWay.result (way : ColumnWay h d j i n s t) (hi : i < 2049)
     exact (savedCell site hi hm).trans ((run.keep m hm
       (fun k hk hit => no k hk ((target.move f).mp hit))).trans (offCell start.off m hm))
 
-#print axioms ColumnStart.parent
-#print axioms ColumnWay.result
 end Alias29.U2752.Signer.Scan.RingRows.Twin

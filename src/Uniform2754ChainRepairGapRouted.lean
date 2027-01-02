@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired.Forest
 variable {b : Fin 11} {c : ℕ} {i : Fin 63}
@@ -40,7 +39,6 @@ theorem routed (hj : 4*b.val+c<26)
   obtain ⟨o,R,W,ho,hr,roll,layout,ceil⟩ := costs z s A M g g₀ d inner T p change
   exact boundedCell p hj w hw (b.val+1) s hc change lo hi cert cut (by omega) route
     start stop hd ho hr roll Z zero W layout ceil S inc
-#print axioms routed
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

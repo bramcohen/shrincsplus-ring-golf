@@ -44,9 +44,6 @@ theorem run_next (r : Row) (cut t : ℕ) (ht : t ≤ r.last) (A : Finset (Cell n
     set_capacity (replayBudget r cut) (step_growth r) A (by omega) v.1
       (omit_ok cut t h v hv))
 
-#print axioms run_pay
-#print axioms run_ok
-#print axioms run_next
 end ClosePool.Stream
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

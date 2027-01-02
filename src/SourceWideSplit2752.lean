@@ -58,7 +58,4 @@ theorem jointVec_eq (F : Output → ℕ) (u b q : ℕ) (a : Row) (V : Vec) :
     rfl
   next => exact wideVec_eq F u b q a V
 
-#print axioms pairTag_eq
-#print axioms pairEmit_eq
-#print axioms jointVec_eq
 end RetainPacked2752.WideRow

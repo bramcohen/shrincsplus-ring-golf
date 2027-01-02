@@ -85,9 +85,4 @@ theorem limits (run : Remaining kg sg) :
   rw [VerifyPlan.candidate_counts.2.2.1]
   exact close run h input
 
-#print axioms Layers.next
-#print axioms Layers.finish
-#print axioms Layers.tail
-#print axioms close
-#print axioms limits
 end Alias29.U2752.Verifier.LayerBudget

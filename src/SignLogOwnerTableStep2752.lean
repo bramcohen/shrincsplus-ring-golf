@@ -52,5 +52,4 @@ theorem table_step (h : Hash) (frames : PairedInventory d c s t) (child : j = 2 
   · intro bad
     exact ⟨no bad,b.miss out bad⟩
 
-#print axioms table_step
 end Alias29.U2752.SignerLog.Scan.TargetStages

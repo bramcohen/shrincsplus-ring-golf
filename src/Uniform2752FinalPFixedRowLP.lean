@@ -78,7 +78,5 @@ theorem singleRowLP {H : ℕ} (hE : MeanCapEnds H) (hK : InScanH H P) (cap heavy
   rw [RootGame.const] at t
   exact t
 
-#print axioms fixedRowLP
-#print axioms singleRowLP
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

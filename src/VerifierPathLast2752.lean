@@ -134,8 +134,4 @@ theorem Climb.before_halt (c : Climb s t sig 3 x dir)
       Riscv.execute, map_pure, map_pure, evalWithAnswerFn_pure]
     exact ⟨rfl, rfl, rfl, rejected.halt, rejected.mode⟩
 
-#print axioms Climb.top_entry
-#print axioms Climb.top_reject
-#print axioms Climb.terminal
-#print axioms Climb.before_halt
 end Alias29.U2752.Verifier.PathLast

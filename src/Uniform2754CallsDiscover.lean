@@ -45,6 +45,5 @@ theorem all_pairs {n m : ℕ} (order : Fin m ↪ (Fin n × Fin n)) (small : n �
   exact Prod.ext (nodeIndex_clean small x (injective_of_clean hx) _).symm
     (nodeIndex_clean small y (injective_of_clean hy) _).symm
 
-#print axioms all_pairs
 end
 end Uniform2754.Calls.Wire

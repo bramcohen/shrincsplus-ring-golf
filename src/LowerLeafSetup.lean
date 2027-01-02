@@ -147,6 +147,4 @@ theorem group_run (ready : Ready l s g tree) (hg : g < groups l) :
     exact ⟨_,run.trans more,bv_reloc_off _ 64 0x1004 68 (by decide),x6,len,x27,
       regs.trans (SymState.regsPreserved (clob := [.x7]) rfl u _) (fun _ h => h) (by decide),mem⟩
 
-#print axioms code_at
-#print axioms group_run
 end Alias29.U2752.LowerLeaf

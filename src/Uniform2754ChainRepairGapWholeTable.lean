@@ -52,7 +52,6 @@ theorem wholeStep (i j : Bool) (h : Describes b g w) {F : Scalar} {L : Local H}
   dsimp only
   exact congrArg (· / _) (wholeRead d (fun s => F (pending d) (paid j d)
     (projectedWindow w (Fintype.card H) (w.k+load p false+load p true) s (needMask i d))) h e)
-#print axioms wholeStep
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

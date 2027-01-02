@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 variable {b u : ℕ} {g : Fin n → Status}
 
 def quoteRate (a t v : ℕ) : Half :=
@@ -54,6 +53,5 @@ theorem byAge (hu : Width u) (hb : b<11) (h : Limit4 b g)
   · subst a; subst r
     norm_num [Paired.gate] at c d
     interval_cases t <;> norm_num [budget,quoteRate,Prod.mk_le_mk] <;> (repeat' apply And.intro) <;> linarith
-#print axioms byAge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

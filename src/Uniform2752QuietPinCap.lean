@@ -94,6 +94,4 @@ theorem pinned_site_cap_mul {X : Type} [DecidableEq X] (p : X → Path) (S : Fin
     (S.filter (fun x => ((p x).site 44).val = r)).card * 2048 ≤ 2 ^ 40 :=
   (Nat.mul_le_mul_right 2048 (pinned_site_cap p S hs s4 r hs4)).trans (by unfold ceiling; norm_num)
 
-#print axioms pinned_site_cap
-#print axioms pinned_site_cap_mul
 end Short2755.Primary.RootGame.Alias29.Reentry

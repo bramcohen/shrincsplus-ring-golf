@@ -59,8 +59,5 @@ theorem fromRoute (k : Fin 3) (x : Core k) : fromPath k (routeOf k x)=x := by
   let : Nonempty (Core k) := ⟨(draw k (Classical.arbitrary _)).1⟩
   unfold fromPath
   exact Function.leftInverse_invFun (coreUnique k) x
-#print axioms patchAvg
-#print axioms patchPrefix
-#print axioms fromRoute
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

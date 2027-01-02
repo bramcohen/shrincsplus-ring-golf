@@ -113,6 +113,5 @@ theorem supportCount (hi : layer i = 0) :
   have keep := siteCount i B
   rw [show (2*load i)^4*16=(2*load i)*(2*load i*((2*load i)*(2*load i*16))) by ring]
   exact Nat.mul_le_mul (keep _ _) (Nat.mul_le_mul (keep _ _) (Nat.mul_le_mul (keep _ _) (Nat.mul_le_mul (keep _ _) le_rfl)))
-#print axioms supportCount
 end
 end Short2755.Primary.TrioCross

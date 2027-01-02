@@ -66,6 +66,5 @@ def Line.val (p : Line) : Rates := ⟨p.plain.val,p.old.val⟩
     (p.cross q y).val = p.val.cross q.val y := by
   simp [cross,poly,Poly.val,val,Rates.cross,Quad.product]
 
-#print axioms Poly.checked
 end Fast
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

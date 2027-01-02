@@ -100,9 +100,6 @@ theorem srcRate (o a k : ℕ) :
       rw [aux]
       omega
     simp [ne,umean_const]
-#print axioms srcRate
-#print axioms dstRate
-#print axioms seamRate
 end Window
 end
 end Short2755.Primary.TrioCross

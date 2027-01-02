@@ -74,8 +74,6 @@ theorem allocates_mono {T T' : Fin 44 → Fin 3 → Fin 28 → ℕ} (hA : Alloca
     (h : ∀ j k i, Row j i → T j k i ≤ T' j k i) : Allocates B T' :=
   fun j k i r => (hA j k i r).trans (h j k i r)
 
-#print axioms rowOfParts
-
 end Rows
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late

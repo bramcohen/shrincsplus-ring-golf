@@ -60,7 +60,4 @@ theorem run_fixed {p : Word} {seed : BitVec 128}
     (P := fun t a => Coefficients p t 0 a ∧ Preserved s t 0) _ h
   exact (run hc pc tree key).conseq le_rfl (fun _ _ _ r _ => ⟨⟨r.1,r.2.1⟩,r.2.2⟩)
 
-#print axioms run_fixed
-#print axioms fixed_prefix
-#print axioms run_group_fixed
 end Alias29.U2752.TreeLeaf

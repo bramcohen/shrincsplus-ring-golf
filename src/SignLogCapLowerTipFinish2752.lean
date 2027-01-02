@@ -52,5 +52,4 @@ theorem SaveSite.finish_tip (h : Hash) (site : SaveSite l a j m s)
     low site.mode draw.frame (by intro inner; omega) out
   exact ⟨_,path,returned_deep e site.hi site.base site.slot site.free,arena⟩
 
-#print axioms SaveSite.finish_tip
 end Alias29.U2752.LogHeap.Meter

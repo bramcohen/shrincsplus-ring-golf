@@ -72,6 +72,5 @@ theorem guardCost (d i n : ℕ) (hn : n ≤ 78) :
   intro b _ _
   unfold merged
   positivity
-#print axioms guardCost
 end
 end Uniform2754.ChainScalarProof

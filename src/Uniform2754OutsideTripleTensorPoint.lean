@@ -17,6 +17,5 @@ theorem singleAssignment {m n : ℕ} (k : Fin 3) (r : Ticket) (v : Fin m ↪ Fin
   assignmentBound k r (fun i x => Q i ((Event.path k x).site (T i))) v _
     (fun i z => sparsePoint k (ht i) _ (one i) z)
 
-#print axioms singleAssignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Tensor

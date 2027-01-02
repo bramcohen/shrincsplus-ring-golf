@@ -37,7 +37,5 @@ theorem ownerSecond :
   unfold law
   simp only [mul_pow,umean_mul_left,le_refl]
 
-#print axioms ownerFirst
-#print axioms ownerSecond
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert

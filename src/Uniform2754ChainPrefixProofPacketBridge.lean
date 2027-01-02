@@ -54,7 +54,5 @@ theorem fallbackEq (hd : 0 < den u b) (ok : Agrees A n u b)
   rw [byPacket ok bits k e l i _ h,←Nat.add_assoc]
   exact exactPool _ _ _ _ _ _ _ _ _ _ _ (by omega)
 
-#print axioms retainedEq
-#print axioms fallbackEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel

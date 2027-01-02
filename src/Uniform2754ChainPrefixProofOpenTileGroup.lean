@@ -12,19 +12,15 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
 
-
-
 open GapEdges
 
 open LateCount.Full
 variable {j : ℕ} (v : LateCount.Full.Population k n j x)
-
 
 def classCost (g : ℤ) (u : Pattern) := tileFee g u *
   Tilt.binomial (3*g.toNat+2) (fun r =>
@@ -65,7 +61,6 @@ theorem groupPrice (l : 32 ≤ j) (hi : j < 34) {y g : ℤ} (small : g ≤ 28)
     (poolBonus S u (fun zs hz => (good zs hz).2) (priorCost v) v.unit
       (mul_nonneg (probNN (history v.H)) (by norm_num : (0:ℚ) ≤ 2))
       (unitFloor v) (fun _ _ => le_rfl) _) (tileNN _ _)
-#print axioms groupPrice
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

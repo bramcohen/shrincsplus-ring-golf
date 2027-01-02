@@ -37,5 +37,4 @@ theorem evaluated_ecall_rejected_stable {image : Image} {s : MachineState} (hash
   (evaluated_ecall_rejected hash n hf h0 hv).trans
     (evaluated_ecall_rejected hash m hf h0 hv).symm
 
-#print axioms evaluated_fetch_none_stable
 end ShrincsGolfCandidate.M167_2832.Machine.Rv

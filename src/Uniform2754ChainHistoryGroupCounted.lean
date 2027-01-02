@@ -46,7 +46,5 @@ theorem rowRepresentative {u b : ℕ} {s : H → Kind} (G : CountTable) {i : ℕ
   rw [countedRow u b s d G i a w l,ea,ew,el]
   exact h d
 
-#print axioms countedRow
-#print axioms rowRepresentative
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Group

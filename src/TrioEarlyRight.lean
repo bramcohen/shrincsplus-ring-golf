@@ -98,7 +98,6 @@ theorem rightFits (y : ℕ) : Fits S rRates (rightPool S o y) := by
       (inj k hk) (fun d => rNext y u (back S o k d)) (fun d h => inv y u (back S o k d) h)).trans
     change _ ≤ (12:ℚ)/2048
     exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (card_image_le.trans few)) (by norm_num)
-#print axioms rightFits
 end Early
 end Window
 end

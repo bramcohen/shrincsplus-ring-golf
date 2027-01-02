@@ -18,6 +18,4 @@ theorem lastPairs_eq (c : ℕ) (hc : c ≤ 78) : lastPairs c = lastPair c := if_
 theorem lastPairs_zero (c : ℕ) (hc : 78 < c) : lastPairs c = (0,0) :=
   if_neg (Nat.not_le.mpr hc)
 
-#print axioms lastPairs_eq
-#print axioms lastPairs_zero
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedTables

@@ -119,5 +119,4 @@ theorem AfterPair.nextReady (r : AfterPair A old decoded p n b q s v t) :
       cases height p <;> decide
     omega
 
-#print axioms AfterPair.nextReady
 end Alias29.U2752.Signer.Scan.Attached.Route

@@ -63,7 +63,4 @@ theorem walk (code : HT3.Matched.Blocks im b) (rc : TopCall.Code im b)
   · rintro _ _ _ ⟨_,_,_,_,_,_,done,_,_⟩ _
     exact done
 
-#print axioms root_exit
-#print axioms recovery
-#print axioms walk
 end Alias29.U2752.Top.Mem.SignerHeap

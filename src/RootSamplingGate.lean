@@ -36,7 +36,5 @@ theorem fullRate (c : Location → Residue) : rate (gate c) = Alt131.acc := by
   rw [card_map] at h
   exact h
 
-#print axioms accepts
-#print axioms fullRate
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.RootInput.Scan

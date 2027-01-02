@@ -33,6 +33,4 @@ theorem cube16B1 : ∀ k, k ≤ 28 → CubeAt WarmCore.Cube16B1.data k := by
   have h := List.all_eq_true.mp cube16B1All k (List.mem_range.mpr (by omega))
   exact of_decide_eq_true h
 
-#print axioms cube16B1All
-#print axioms cube16B1
 end WarmCore.Intake.Light

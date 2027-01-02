@@ -60,6 +60,5 @@ theorem tail {m k d b : ℕ} (joint : Joint keys bad d k)
   refine le_trans ?_ nn
   rw [show ∀ a b c d : ℝ≥0∞, a*b*(c*d) = a*c*d*b by intros; ac_rfl]
   exact mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_right e (bot_le)).trans bound) (bot_le)
-#print axioms tail
 end
 end Short2755.Primary.RootGame.CellChoice.Build.KeyTail

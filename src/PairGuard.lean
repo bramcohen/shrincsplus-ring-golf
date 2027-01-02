@@ -45,8 +45,5 @@ theorem distinctGuards (X : A → ℚ) (Y : B → ℚ) (hx : ∀ a, 0 ≤ X a) (
   · rw [umean_prod]; simp only [umean_const,le_refl]
   · rw [umean_prod]; exact (umean_const A (umean B Y)).le
   · rw [umean_prod]; simp only [umean_mul_left,umean_mul_right,le_refl]
-#print axioms guarded
-#print axioms sharedGuard
-#print axioms distinctGuards
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Joint

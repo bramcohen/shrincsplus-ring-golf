@@ -21,6 +21,4 @@ theorem read_digits (old x y b : Word) (c z : BitVec 8) :
   constructor <;> apply BitVec.eq_of_getLsbD_eq <;> intro i hi <;>
     rw [extractByte_getLsbD] <;> interval_cases i <;> simp [packed,replaceByte]
 
-#print axioms read_pair
-#print axioms read_digits
 end Alias29.U2752.Signer.Scan.Stores.RingMeta

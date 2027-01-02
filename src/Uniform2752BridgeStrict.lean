@@ -46,7 +46,5 @@ theorem stage_strict {i : ℕ} (hi : i < 4) :
     (loss i:ℝ) + (1-(chance strict i:ℝ))^(strict.O i) + (reject strict i:ℝ)^14 ≤ (pL i:ℝ) :=
   stage strict (checks_strict i hi)
 
-#print axioms gates_strict
-#print axioms stage_strict
 end
 end Uniform2752.Bridge

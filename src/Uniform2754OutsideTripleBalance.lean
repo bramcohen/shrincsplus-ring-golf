@@ -42,7 +42,5 @@ theorem funding (loadCharge : Fin 26 → ℚ) {x y r : ℚ}
   rw [feeSum]
   linarith only [orderedPaid,restPaid,refund,pool]
 
-#print axioms signedOutside
-#print axioms funding
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -148,10 +148,4 @@ theorem suspended_odd {k r : ℕ} (hk : k < ys.length) (pos : 0 < r)
 
 end Suspend
 
-#print axioms hit_split
-#print axioms hit_split_unique
-#print axioms suspended
-#print axioms suspended_even
-#print axioms suspended_odd
-
 end Uniform2752.GiveUp.LogRows.Orders

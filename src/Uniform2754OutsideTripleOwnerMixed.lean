@@ -55,6 +55,5 @@ theorem mixedPair {A B : Finset (Fin n)} (ha : A.card ≤ 1) (hb : B.card ≤ 1)
   exact (mul_le_mul_of_nonneg_right lower (by norm_num : (0:ℚ) ≤ 1/255 + 1/511 + 25/1023)).trans
     (by norm_num)
 
-#print axioms mixedPair
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

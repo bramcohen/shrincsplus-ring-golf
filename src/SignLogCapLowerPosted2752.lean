@@ -70,6 +70,4 @@ theorem posted (out : Outcome (LogHeads.Append.loaded (appending l s)) u d xs 25
   · intro x hx ne
     rw [done.mem,node,if_neg ne,keep _ hx]
 
-#print axioms Inside.keep
-#print axioms posted
 end Alias29.U2752.LogHeap.Meter

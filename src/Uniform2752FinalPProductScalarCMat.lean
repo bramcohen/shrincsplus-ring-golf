@@ -97,8 +97,4 @@ def buildRadBankLowFromValT (fl : Uniform2754.Small.Packed.Low) (vt : NatBank) (
         (V (b + 1)) (kp + m) (fullDenom u b kp m)
     else 0) 11 0 1
 
-#print axioms selDiag
-#print axioms buildValTBank
-#print axioms buildRadBankFromValT
-#print axioms buildRadBankLowFromValT
 end Uniform2754.ChainDetailed.Product

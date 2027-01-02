@@ -120,10 +120,8 @@ theorem improved (hi : layer i = 0) :
   intro v
   rw [umean_prod,←umean_add,←umean_add]
   exact umean_mono fun r => localBound i v r hi
-#print axioms improved
 end
 end Short2755.Primary.FullGuard
-
 
 namespace Short2755.Primary.RootGame.Recover
 open Windows Credit Coverage Shared RateAudit Grid.Join.CoverageSplit Finset
@@ -146,10 +144,8 @@ theorem thirteen (z : Row → ℚ)
   have est := sum_le_sum (s:=range13) (fun i hi => FullGuard.improved i (range13width i hi).1)
   rw [sum_add_distrib,sum_add_distrib] at est
   exact add _ _ _ _ _ est pool
-#print axioms thirteen
 end
 end Short2755.Primary.RootGame.Recover
-
 
 namespace Short2755.Primary.FullGuard
 open Grid.Join.CoverageSplit.Ledger.Terminal TrioCross
@@ -160,6 +156,5 @@ def keep (n : ℕ) := Trio.chosen (Cert.exactMean n) (second n)
 theorem splitInteractions (i : Fin 31) :
     TrioCross.amount i (mixed i) = TrioCross.amount i (allCoins keep i) + TrioCross.amount i (fullEarlier keep i) :=
   exactSplit keep i
-#print axioms splitInteractions
 end
 end Short2755.Primary.FullGuard

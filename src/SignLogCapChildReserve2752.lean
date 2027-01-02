@@ -106,12 +106,4 @@ theorem storage_end : 0x104000 + 72 * slotsF 4 < 0x800000 ∧
     0x104000 + 72 * slotsF 5 < 0x800000 ∧ 0x104000 + 72 * slotsF 6 < 0x800000 := by
   refine ⟨?_, ?_, ?_⟩ <;> decide
 
-#print axioms Pot.step
-#print axioms Pot.within
-#print axioms table4
-#print axioms table5
-#print axioms table6
-#print axioms room
-#print axioms storage_end
-
 end Alias29.U2752.LogHeads.Bucket.Site.ChildInsert

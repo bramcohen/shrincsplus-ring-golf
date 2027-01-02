@@ -43,5 +43,4 @@ theorem editBlock {base : Word} (r : Ports t)
       hdr).trans (p.header a))
     (tr.trans tree) ans.1 ans.2.1 ans.2.2.1 ans.2.2.2 rfl rfl
 
-#print axioms editBlock
 end Alias29.U2752.Verifier.Leaf

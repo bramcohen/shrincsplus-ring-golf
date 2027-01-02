@@ -11,5 +11,4 @@ theorem Submission.verificationCycleCeiling_iff (submission : Submission)
   unfold VERIFICATION_CYCLES_PER_BYTE
   omega
 
-#print axioms Submission.verificationCycleCeiling_iff
 end ShrincsGolf

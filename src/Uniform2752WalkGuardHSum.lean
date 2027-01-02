@@ -34,6 +34,4 @@ theorem hsum_le (W : Occupancy) (q a b k i g0 F G0 n : Nat) (hG : G0 ≤ g0) (hb
   rw [coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
   exact Finset.sum_le_sum (fun t _ => Nat.mul_le_mul_right _ (mult_sum_le G0 g0 t))
 
-#print axioms mult_sum_le
-#print axioms hsum_le
 end WarmCore.Intake.Light

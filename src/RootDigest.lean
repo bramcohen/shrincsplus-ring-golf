@@ -92,7 +92,4 @@ theorem probability (z : Residue) : ((accepted z).card : ℚ)/2^256 = Alt131.acc
   unfold Alt131.acc
   rw [Alt131.acc_nat.1,mul_assoc Z]
 
-#print axioms encode
-#print axioms disjoint
-#print axioms probability
 end Placement.Decode

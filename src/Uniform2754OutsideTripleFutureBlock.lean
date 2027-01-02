@@ -71,6 +71,5 @@ theorem blockUnique (mid : t+1+c = s+11+a) (hs : s+22 ≤ 44) (ha : a ≤ 11)
   rw [Nat.mod_eq_of_lt (Fin.isLt _),Nat.mod_eq_of_lt (Fin.isLt _)] at m'
   exact m' 
 
-#print axioms blockUnique
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window

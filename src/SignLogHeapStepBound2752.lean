@@ -335,9 +335,4 @@ theorem steps_le_root {Inv : Heap → Ledger → Prop} (B : Books l Inv)
   simp only [Nat.log_one_right,Nat.cast_zero,mul_zero,sub_zero] at b
   omega
 
-#print axioms phi_seek_le
-#print axioms log_double
-#print axioms psi_step
-#print axioms active_succ
-#print axioms steps_le
 end Alias29.U2752.LogHeap.Logical.Traverse

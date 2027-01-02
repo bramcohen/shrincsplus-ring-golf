@@ -85,6 +85,4 @@ theorem Ready.segment (r : Ready v p) :
   unfold VerifyPlan.leaf
   cases h : candidate.doubled p.layer <;> rw [h] at run <;> exact run
 
-#print axioms Ready.path
-#print axioms Ready.segment
 end Alias29.U2752.Verifier.Leaf

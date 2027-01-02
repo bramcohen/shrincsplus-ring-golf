@@ -76,8 +76,6 @@ theorem WalkWrites.caller (path : WalkWrites r s) (init : Pool r) : BootCaller r
         (by unfold node; omega) (by omega)
     · exact (steps_outside run valid).trans ih
 
-#print axioms Pool.putCaller
-#print axioms WalkWrites.caller
 end Alias29.U2752.SignerLog.HT3Walk
 
 namespace Alias29.U2752.LogCap.BootProof
@@ -142,7 +140,4 @@ theorem physicalOfCells (cells : HitCells) : PhysicalTop := by
   exact ⟨walk.2.2.1.trans first.loaded.stack,
     Signer.Scan.HT3.Opening.roots_of_cells (cells sk m h r t n first walk le pre flag)⟩
 
-#print axioms physicalOfCells
-#print axioms returnCaller
-#print axioms hitOfRecords
 end Alias29.U2752.LogCap.BootProof

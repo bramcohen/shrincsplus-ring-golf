@@ -65,6 +65,5 @@ theorem countCenter (s : H â†’ Kind) {P : Finset H} (h : Group.pool s .center âŠ
   rw [q,add_zero]
   congr 2;exact Subsingleton.elim _ _
 
-#print axioms lowEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

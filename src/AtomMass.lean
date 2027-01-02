@@ -73,6 +73,5 @@ theorem atomBound (β : Alphabet q)
     · exact jumpNN _ _
     · exact le_rfl
 
-#print axioms atomBound
 end
 end Short2755.Primary.Trio.Track.Block

@@ -12,5 +12,4 @@ set_option autoImplicit false
 theorem top_enter_code : CodeAt image 0x5808 TopCall.enterCode :=
   codeAt TopCall.signer.enter (by decide +kernel)
 
-#print axioms top_enter_code
 end Alias29.U2752.SignerLog

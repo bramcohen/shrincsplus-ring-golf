@@ -152,6 +152,4 @@ theorem Revisited.returned (r : Revisited h q s) (target : Target h x k f z len 
   · rw [label,TopSeek.word,show alignToDword (BitVec.ofNat 64 24) = 24 from rfl,keepKey]
     rfl
 
-#print axioms AfterPair.revisit
-#print axioms Revisited.returned
 end Alias29.U2752.Signer.Scan.Attached.Route

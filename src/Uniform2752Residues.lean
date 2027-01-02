@@ -114,11 +114,5 @@ theorem transfer {m n T e l : ℕ} (hm : 0 < m) (hn : n ≤ 16000)
   rw [pow_add,pow_add]
   field_simp
   norm_num
-#print axioms distort
-#print axioms listBound
-#print axioms pairBound
-#print axioms amplify
-#print axioms labelCard
-#print axioms transfer
 end
 end Uniform2752.Residues

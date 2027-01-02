@@ -31,9 +31,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
-
 
 namespace FiveRec64
 def parts6 : Fin 6 → ℕ := ![70000852, 953725043934, 60704563044, 232080025, 240198, 87]
@@ -67,7 +65,6 @@ theorem pay : ∀ p : Fin 8, SmallOK.scaled 4 2 fees finalPiece p.val ≤ (ceili
   · exact day5
   · exact day6
   · exact day7
-#print axioms pay
 end FiveRec64
 end Later
 end Reuse

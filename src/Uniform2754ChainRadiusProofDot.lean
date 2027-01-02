@@ -54,7 +54,6 @@ theorem reachedDot (u : ℕ) (v : Mask) {x : Summary8}
   rw [h.1]
   exact sum_nonneg fun j _ => mul_nonneg (h.2 j) (le_max_left _ _)
 
-#print axioms reachedDot
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

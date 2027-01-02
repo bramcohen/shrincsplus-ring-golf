@@ -50,6 +50,4 @@ theorem outside_search {q : Query} (h : upperDomain q) {k : Wire.Packet} (hk : o
     rw [← t] at s
     cases c <;> simp only [Wire.upper,Wire.header] at s <;> omega
 
-#print axioms outside_search
-#print axioms outside_tree
 end Alias29.U2754.Images

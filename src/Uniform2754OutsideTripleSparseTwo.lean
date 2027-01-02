@@ -66,6 +66,5 @@ theorem twoBound (k : Fin 3) {t u : ℕ} (ht : t ≤ u) (hu : u ≤ 29)
   exact twoCount k ht hu S (fun x hx y hy => single _ _ _ _ (h x hx).1 (h y hy).1)
     z.1 (fun x hx => (h x hx).2)
 
-#print axioms twoBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Tensor

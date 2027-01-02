@@ -410,8 +410,4 @@ theorem firstPass_reads (fed : Fed τ h T) (rich : Rich τ) (nt : NoTwins τ)
 
 end Pass
 
-#print axioms found_length
-#print axioms size_calls
-#print axioms firstPass_reads
-
 end Alias29.U2752.Top.Tape

@@ -28,7 +28,6 @@ private theorem coordinates (d : MachineState) :
     v.getMem 4320 = packCoords (d.getMem 4160 &&& 511) (d.getReg .x16) (d.getReg .x13) (d.getReg .x12) :=
   ⟨rfl,rfl,rfl,rfl,rfl⟩
 
-
 private theorem profile_writes (base : u.getReg .x2 = 0x18d0)
     (col : u.getMem 4336 = BitVec.ofNat 64 p.2.1.val)
     (row : u.getMem 4352 = BitVec.ofNat 64 p.2.2.2.val) :
@@ -80,11 +79,6 @@ theorem zero_first (base : t.getReg .x2 = 0x18d0) (args : Arguments t a p)
   · exact ⟨⟨args.row,args.slot⟩,args.valid,args.token,args.column⟩
   · rw [raw,low]
 
-#print axioms coordinates
-#print axioms profile_writes
-#print axioms finish_profile
-#print axioms decoded_body
-#print axioms zero_first
 end Alias29.U2752.Signer.Scan.Stores.Normalized
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages
@@ -166,10 +160,5 @@ theorem canonical_saved {v : MachineState} (input : ShrincsGolf.Input sub.sizes 
     Attached.Route.Saved LogCap.extra d d p (2^25-1) 25 d ∧ allCounts (Bitmap.mem d) :=
   savedDecoded input high ix paid tab p (canonical_coords v p zero)
 
-#print axioms canonical_coords
-#print axioms count_frame
-#print axioms before_install
-#print axioms savedDecoded
-#print axioms canonical_saved
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages

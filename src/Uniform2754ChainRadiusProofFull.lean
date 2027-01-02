@@ -71,7 +71,6 @@ theorem factorPair (c : Context) (h : occupancy c.blocks = 2) (fees : List (Bool
   simp [h,Nat.factorial]
   ring
 
-#print axioms factorPair
 end PairMenu
 end Duty
 end

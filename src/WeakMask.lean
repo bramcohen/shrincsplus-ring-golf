@@ -69,7 +69,5 @@ def masked (h : usable a) : Law P where
     change (mass a:ℚ) / mass a = 1
     have e : 0 < mass a := lt_of_lt_of_le (by decide +kernel : 0 < Second.Zw) (lower a h).1
     exact div_self (by positivity)
-#print axioms lower
-#print axioms cleanWt
 end
 end Short2755.Primary.RootGame.CellChoice.Build.Weak

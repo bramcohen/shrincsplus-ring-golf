@@ -49,6 +49,5 @@ theorem SelectedPaths.paid {sk : SecretKey} {m : Message} {tree v : MachineState
     change Succeeds image h t 2839000000
     exact start.success (yes ev) (by omega)
 
-#print axioms SelectedPaths.paid
 end
 end Alias29.U2752.LogCap

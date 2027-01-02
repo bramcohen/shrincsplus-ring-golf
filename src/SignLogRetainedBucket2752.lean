@@ -48,8 +48,5 @@ theorem Origins.advance (o : Origins x h A c L s) (lay : Layout h A c s)
   exact (o.same lay (unchangedOff f) (copyOff f)).same (lay.off f scan.frames.left)
     (unchangedOff (advanced node moved.left).1) (copyOff (advanced node moved.left).1)
 
-#print axioms Origins.reach
-#print axioms Origins.offer
-#print axioms Origins.advance
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 end

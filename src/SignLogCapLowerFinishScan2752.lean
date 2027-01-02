@@ -68,5 +68,4 @@ theorem finish_scan (core : Core l a s) (path : Stack l a s i (d+1))
   have tr := done.transfer ptr hi
   exact Until.pay tail run (pass.trans ⟨tr.1,tr.2⟩) paidSave
 
-#print axioms finish_scan
 end Alias29.U2752.LogHeap.Meter

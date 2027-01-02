@@ -65,9 +65,5 @@ theorem Retained.last (r : Retained x d w z s i) (launch : Launch x d w) :
     rw [savedCell saved 3 (by decide) (by decide),src]
     exact (pack_child _ _).symm
 
-#print axioms topNodeIndex
-#print axioms pack_child
-#print axioms savedCell
-#print axioms Retained.last
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

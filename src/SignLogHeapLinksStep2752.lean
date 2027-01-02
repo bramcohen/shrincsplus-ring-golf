@@ -272,8 +272,4 @@ theorem links_reach {Inv : Heap → Ledger → Prop} (B : Books l Inv)
   exact ((detPhases (I := I) (h := h) B offer).reach (fun c => Links l c.H)
     (fun c s r nd q => links_step r.1.1 nd q) r lk live i hi).1
 
-#print axioms links_recs
-#print axioms links_update
-#print axioms links_insert
-#print axioms links_step
 end Alias29.U2752.LogHeap.Logical.Traverse

@@ -85,6 +85,5 @@ theorem groupCost (xs : List J) (h : xs.Nodup) (g : ℕ → ℚ) :
     rw [if_neg (Ne.symm hk),zero_mul]
   · exact fun h => (h (mem_range.mpr (by omega))).elim
 
-#print axioms groupCost
 end
 end Short2755.Primary.Trio.Track

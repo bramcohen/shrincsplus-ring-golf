@@ -69,7 +69,6 @@ theorem before32 (fit : viable q z B k x b ys) (h : Timing.whenPaid k B x b ys i
     exact (chronology (tagHit v hm) (tagHit fit.1 m)).le
   rw [if_pos (show i∈paidHere k x b 32 ys.2 from mem_union.mpr (Or.inr mb))] at h
   exact (stampTime fit.1 h m).le
-#print axioms before32
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -49,6 +49,5 @@ theorem complete (ok : Issued low (Fintype.card H) v) (hu : Width u)
   exact Spill.cover (by norm_num) ((data ok hu).pos _ hb)
     (fun _ _ => le_rfl) (radius_proof ok hu hn hmass hb s hs) i
 
-#print axioms complete
 end
 end Uniform2754.Small.Packed

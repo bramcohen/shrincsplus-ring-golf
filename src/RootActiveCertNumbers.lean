@@ -24,6 +24,5 @@ theorem allThree : three price ≤ three id ∧ three id ≤ 522133*10^22 := by
   exact ⟨add_le_add (add_le_add (individual 6).1 (individual 7).1) (individual 8).1,
     (add_le_add (add_le_add ((individual 6).2.trans values.1) ((individual 7).2.trans values.2.1))
       ((individual 8).2.trans values.2.2)).trans (by decide +kernel)⟩
-#print axioms allThree
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.ActiveCert

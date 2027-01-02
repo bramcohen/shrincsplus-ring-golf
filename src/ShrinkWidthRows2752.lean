@@ -20,7 +20,6 @@ theorem rows_join (a : fitsRows mask B lo mid = true)
   · have e := List.all_eq_true.mp b (lo+j-mid) (List.mem_range.mpr (by omega))
     rw [show mid+(lo+j-mid) = lo+j by omega] at e
     exact e
-#print axioms rows_join
 
 theorem slice_of_rows (a : fitsRows mask B (9*lo) (9*(lo+n)) = true) :
     fitsSlice mask B lo n = true := by
@@ -34,6 +33,5 @@ theorem slice_of_rows (a : fitsRows mask B (9*lo) (9*(lo+n)) = true) :
   rw [show (9*lo+(9*j+y))/9 = lo+j by omega,
       show (9*lo+(9*j+y))%9 = y by omega] at e
   exact e
-#print axioms slice_of_rows
 
 end Alias29.PairLite.Tape.P1.MaskColumns

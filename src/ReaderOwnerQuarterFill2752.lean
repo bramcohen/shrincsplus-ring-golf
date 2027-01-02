@@ -83,6 +83,4 @@ theorem coldRunBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
   obtain ⟨a,b,post,post',rest⟩ := fillBorn q tag data cache cold left right l r
   exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre post,goodTrans _ _ _ _ _ _ _ _ pre' post',rest⟩
 
-#print axioms fillBorn
-#print axioms coldRunBorn
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.QuarterPath

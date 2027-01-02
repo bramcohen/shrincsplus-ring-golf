@@ -134,6 +134,4 @@ theorem iterate (j : Nat) (cur : Cursor l r j p (tab l i) (dst k) s)
       rw [show j.succ-q.succ = j-q by omega]
       exact eq
 
-#print axioms iterate
-
 end Alias29.U2752.Signer.Scan.OwnerPath

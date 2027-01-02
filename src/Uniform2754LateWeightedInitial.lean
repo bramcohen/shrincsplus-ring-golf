@@ -44,6 +44,5 @@ theorem Bound.apply {I : Type} {A : Factors} {r : Row} {u : ℕ}
   exact (weighted_bound S w a h z inj ok cap cert lt ck).trans
     (mul_le_mul_of_nonneg_left pay ok.c)
 
-#print axioms Bound.apply
 end Fast
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

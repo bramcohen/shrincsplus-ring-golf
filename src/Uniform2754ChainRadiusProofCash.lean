@@ -67,7 +67,6 @@ theorem payRank (u k total young b : ℕ) (v : Mask) (j scale price : ℕ)
   rw [price_eq _ _ _ _ _ _ _ safe,div_mul_eq_mul_div,div_le_iff₀ (by positivity)]
   exact_mod_cast ok
 
-#print axioms payRank
 end RankPacking
 end Duty
 end

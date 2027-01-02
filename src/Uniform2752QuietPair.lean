@@ -61,8 +61,5 @@ theorem pair_row_snd (k : Fin 3) (z : Reentry.Core k)
   prefix_row k z p (B p) (hC.2 p).2.2.1 fun y hy =>
     ⟨((hC.2 p).2.2.2.2 y hy).1, ((hC.2 p).2.2.2.2 y hy).2.1, ((hC.2 p).2.2.2.2 y hy).2.2.1⟩
 
-#print axioms prefix_row
-#print axioms pair_row_fst
-#print axioms pair_row_snd
 end
 end Uniform2754.ChainDetailed.Product

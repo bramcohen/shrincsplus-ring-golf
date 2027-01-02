@@ -45,9 +45,6 @@ theorem fold_good (l : Parcels) : Good (l.foldl push a) := by
   | nil => exact h
   | cons p l ih => exact ih (push_good h p)
 
-#print axioms keys_eq
-#print axioms push_good
-#print axioms fold_good
 end ClosePool.Stream
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

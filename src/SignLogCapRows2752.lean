@@ -48,8 +48,4 @@ theorem local_of_rows {s : Submission} {x : Input s.sizes .sign} {ready pay : In
     fun i j t ht => (scan i j t ht).weaken le_rfl (by decide),
     fun i j t ht => (rows i j t ht).paid,reject⟩
 
-#print axioms continueRow
-#print axioms Rows.exact_cost
-#print axioms Rows.paid
-#print axioms local_of_rows
 end Alias29.U2752.LogCap

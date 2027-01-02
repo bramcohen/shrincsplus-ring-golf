@@ -86,8 +86,6 @@ theorem marker {j : ℕ} {x : ℤ} (p : Pairing B z a w a' w' u) (lo : 36≤t)
   have d := p.early.outer lo hi m g
   have e := (p.post _ d (Nat.lt_succ_of_le hi)).1
   exact ⟨m.1,m.2.1,((p.base _ lo (by omega)).siteRelative (p.depth.trans lo) e _).mpr m.2.2⟩
-#print axioms marker
-#print axioms guardEq
 end Pairing
 end Coins
 end

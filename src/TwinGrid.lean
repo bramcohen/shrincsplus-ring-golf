@@ -48,6 +48,5 @@ theorem rowEquality (disj : Disjoint I M) (n d : ℕ) (x : Phys) :
   rw [rankKernel,tableRow,←e,←counted]
   exact fullIntegral t _ _ (mergedIn t q) d
 
-#print axioms rowEquality
 end
 end Short2755.Primary.Trio.Track.Sibling

@@ -141,6 +141,5 @@ theorem jointHistoryTransfer {H : Type} [Fintype H] [DecidableEq H] [DecidableEq
         (fun j => jointLaw (w.site 44) (Sibling w 43) (alpha (g j)) (jointBeta (g j))) :=
   jointTransfer p S _ _ M _ _ (fun i => jointHistoryQuote hu hw (h i) (no i))
 
-#print axioms jointHistoryTransfer
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.DestinationGuard

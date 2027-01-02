@@ -21,5 +21,4 @@ theorem readBuffer_getByte_eq (s : MachineState) (base n j : Nat) (hj : j < n) :
     s.getByte (BitVec.ofNat 64 (base + j)) = (readBuffer s base n).extractLsb' (8 * j) 8 :=
   (readBuffer_extractByte s base n j hj).symm
 
-#print axioms readBuffer_eq_of_bytes
 end ShrincsGolfCandidate.S2795.Machine.Base

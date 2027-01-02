@@ -71,9 +71,6 @@ theorem bridgePhys_skip (loaded : Loaded s m) (T : Tariff) (mark : Digest.Mark)
   change chargePhys T mark st.1 a = T.skip
   rw [chargePhys, miss]
 
-#print axioms select'_eq
-#print axioms bridgePhys_skip
-
 end
 end Phys
 end Uniform2752.GiveUp

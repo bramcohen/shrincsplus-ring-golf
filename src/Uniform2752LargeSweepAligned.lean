@@ -76,6 +76,5 @@ theorem aligned_strip (p : Path) (t k i z x : ℕ) (d : Leg) (hi : i+1 ≤ k)
   rw [if_congr high rfl rfl]
   exact h
 
-#print axioms aligned_strip
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

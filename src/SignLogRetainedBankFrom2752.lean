@@ -54,8 +54,5 @@ theorem TopRun.marks (run : TopRun x d a t) (paid : PaidKept x) (head : KeptHead
   rw [Signer.HT3Disclose.stored_iff,run.callback paid head _ (by unfold LeafMark.index; omega)]
   exact Signer.HT3Disclose.stored_iff.mp ((run.output hf).bank j hj k wk)
 
-#print axioms TopRun.output
-#print axioms TopRun.callback
-#print axioms TopRun.marks
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

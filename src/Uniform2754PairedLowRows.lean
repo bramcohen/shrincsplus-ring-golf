@@ -77,9 +77,6 @@ theorem existing (k : Fin 3) (q : ℕ) (hq : 0<q) (h : ¬ Needs k q) :
   have e : k=0 ∧ q=5 := by omega
   rw [e.1,e.2]
   exact JoinedPrices.fifth
-#print axioms byTape
-#print axioms charge
-#print axioms existing
 end LowRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -91,10 +91,4 @@ theorem arrived_of_prefix {stop : MachineState → Prop} {n : ℕ}
   rw [← eq]
   exact stopped _ h stop n s
 
-#print axioms arrived_of_prefix
-#print axioms peel_one
-#print axioms peel_steps
-#print axioms peel_hash
-#print axioms peel
-#print axioms Arrived.peel
 end Alias29.U2752.SignerLog.CapIssue

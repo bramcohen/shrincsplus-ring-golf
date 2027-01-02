@@ -25,6 +25,5 @@ theorem installedAverage (reward : (↥D → BitVec 256) → ℝ) (run : RawTabl
   refine le_trans ?_ (mean_cast run _ _ (averageLayout run pay nn cost))
   rw [← install_law seed D cover reward,ex_prod]
   exact mul_le_mul_of_nonneg_right (expect_le_expect (fun r _ => perRaw r)) (Nat.cast_nonneg _)
-#print axioms installedAverage
 end
 end Alias29.U2754.Images

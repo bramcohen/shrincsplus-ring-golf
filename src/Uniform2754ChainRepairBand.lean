@@ -59,8 +59,6 @@ theorem freshCount {r : ℕ} (l : 1≤r) (h : r≤7) :
   rw [Nat.sub_add_cancel l] at f
   have u : 0<(2:ℕ)^r := by positivity
   omega
-#print axioms legalBand
-#print axioms freshCount
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair
 

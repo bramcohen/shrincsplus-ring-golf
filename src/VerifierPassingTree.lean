@@ -24,5 +24,4 @@ theorem After.of_leaf {kg sg : Image} {input : ShrincsGolf.Input size .verify}
     After z pk a w l v :=
   ⟨Saved.after_leaf d pe ld, tree_of_leaf hz d fp pe ld⟩
 
-#print axioms After.of_leaf
 end Alias29.U2752.Verifier.LayerBudget

@@ -195,9 +195,5 @@ theorem slotBound {u q b t i v : ℕ} {z : Count}
     unfold Integer.stopAt
     rw [inspectLoc fit,inspectLoc f0]
     rfl
-#print axioms planFromSteps
-#print axioms initialBill
-#print axioms bundleVerified
-#print axioms slotBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Policy

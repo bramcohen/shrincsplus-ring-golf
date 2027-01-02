@@ -70,5 +70,4 @@ theorem prepare {s : MachineState} (hp : s.pc = 7260) :
     rintro y (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;> rintro rfl <;>
       simp only [Addr.eval] at hp <;> exact absurd hp (by decide)
 
-#print axioms prepare
 end Alias29.U2752.Verifier.OwnerRoot

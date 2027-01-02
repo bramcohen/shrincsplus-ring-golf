@@ -118,8 +118,5 @@ theorem topTripleWords (copy : StaticCopy a v) (boot : TopStart x.h (x.sk.extrac
   | 7 => rw [TopHash.tipWords,ptr]; exact word 7 (by decide)
   | _+8 => rfl
 
-#print axioms topTipLayout
-#print axioms topNonceShift
-#print axioms topTripleWords
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

@@ -37,6 +37,5 @@ theorem enteredPos {T : Tail H} (w : Path) (b : ℕ) (h : ∀ e a r,0 ≤ T e a 
     (c : ℕ) (r : Ranks H) (e : Bool) (a : H → Path) : 0 ≤ entered w b T c r e a :=
   div_nonneg (sum_nonneg fun _ _ => positiveAt w b a h ..) (by positivity)
 
-#print axioms enteredStep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

@@ -71,7 +71,4 @@ theorem saved (r : Ports s) (b : Block s p.input) (a : Answer) :
   · simp only [after, Reply, branch_mem]
     exact r.reply a
 
-#print axioms Saved.block
-#print axioms saved
-#print axioms edit_frame
 end Alias29.U2752.LeafDispatch

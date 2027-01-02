@@ -61,8 +61,4 @@ theorem cnt_dn_miss (r : ℕ) (h1 : r ≠ 0) (h2 : r < 2047) : cnt 2047 3 r = 0 
   rw [Finset.mem_Ico] at hx
   omega
 
-#print axioms cnt_up_hit
-#print axioms cnt_up_miss
-#print axioms cnt_dn_hit
-#print axioms cnt_dn_miss
 end Short2755.Primary.RootGame.Alias29.Reentry

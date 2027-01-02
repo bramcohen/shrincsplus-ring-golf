@@ -10,7 +10,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def oneSplit (r : Row) (t : ℕ) (s : State) (split : Marks) :=
   let anon := s.center - s.marks.active.length
   let m := {split with retired := split.retired ++ s.marks.retired}
@@ -66,8 +65,5 @@ theorem step_growth (r : Row) : GrowthOK r (growth r) := by
   unfold State.reset
   split <;> rfl
 
-#print axioms one_split_le
-#print axioms column_le
-#print axioms step_growth
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

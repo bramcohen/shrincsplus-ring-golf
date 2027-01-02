@@ -70,9 +70,5 @@ theorem bucketHit (a : Run) (ok : a.valid) (i : Fin 4) :
   all_goals try split_ifs
   all_goals simp <;> omega
 
-#print axioms visitsWeighted
-#print axioms bucketHit
-#print axioms centerMass
-#print axioms arrivalMass
 end
 end Uniform2754.Transition

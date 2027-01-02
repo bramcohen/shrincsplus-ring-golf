@@ -101,7 +101,6 @@ theorem profilePanel22 (h : Tagged 7 g w) (hp : Paired.weight g 16 7 p ≠ 0)
   intro x l z y eq low
   exact (le x z y eq low).trans (step _ _)
 
-
 theorem general22 {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)}
     (h : Tagged 7 g w) (hp : Paired.weight g 16 7 p ≠ 0)
     (eb : mass (pickFrequency 0 g p) (fun _ => 1) = 8)
@@ -125,7 +124,6 @@ theorem general22 {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 22)
   have b := profilePanel22 h hp eb ea
   rw [splitBill22,fac] at b
   exact b
-#print axioms general22
 end Joint
 end LatePair
 end Duty

@@ -80,8 +80,4 @@ theorem Ready.first {v : MachineState} {p : Packet} (r : Ready v p) :
   ⟨(CodeAt.fetch_at r.site 0 0x73 rfl v (by simp)).trans rfl,
     r.ports.mode,r.ports.valid,r.ports.query r.contents⟩
 
-#print axioms setup_mem
-#print axioms Entry.block
-#print axioms Entry.ready
-#print axioms Ready.first
 end Alias29.U2752.Verifier.Leaf

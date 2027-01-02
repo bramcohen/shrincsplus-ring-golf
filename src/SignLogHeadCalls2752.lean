@@ -93,6 +93,4 @@ theorem append_dest (out : Append.Outcome (Append.loaded (appending l s)) t d xs
   exact ⟨fun ok => (out.saved ok).1.trans (by rw [link]; cases l <;> decide),
     fun bad => (out.miss bad).1.trans (by rw [link]; cases l <;> decide)⟩
 
-#print axioms scan_dest
-#print axioms append_dest
 end Alias29.U2752.LogHeads

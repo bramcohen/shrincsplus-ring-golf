@@ -94,7 +94,6 @@ private theorem resultPrefix (e : Entry s p f a n) (b : Back q s u v p f a n)
   · intro z out sep away old
     exact (keep z sep (by omega) old).trans (b.mem z out (by omega))
 
-
 theorem menuPrefix (e : Entry s p f a n) (frozen : Frozen entry s) (act : (args s f a n).owner.toNat < 2^(entry.getMem 4376).toNat) (cache : CacheOK q entry s) :
     ∃ u t b, b ≤ 7*n+1722 ∧ Prefix SignerLog.image q ownerStop s t b ∧ u.pc = 0x6f60 ∧
       u.getMem 4320 = entry.getMem 4320 ∧ Halves q entry s u (args s f a n) ∧

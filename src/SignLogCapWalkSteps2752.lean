@@ -46,5 +46,4 @@ theorem follow (progress : ∀ x t, live x t → Edge h done live x t)
       · exact (FixedSegment.next exit).weaken (Nat.zero_le _) (Nat.zero_le _)
       · exact ih more (by omega)
 
-#print axioms follow
 end Alias29.U2752.LogCap.OwnerWalk

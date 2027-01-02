@@ -197,5 +197,4 @@ theorem load_pair (pc : s.pc = site m 33) (dst : s.getReg .x10 = 0x2000)
     · intro a ha
       rw [mt, mu] <;> rintro rfl <;> revert ha <;> decide
 
-#print axioms load_pair
 end Alias29.U2752.LowerFold

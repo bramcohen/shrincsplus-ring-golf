@@ -112,11 +112,4 @@ theorem All.Built.banks (q : All.Built l h s t)
   | ht1 => exact LowerBank.move (l := .ht2) incoming (q.other .ht2 (by intro e; cases e))
   | ht0 => exact LowerBank.move (l := .ht1) incoming (q.other .ht1 (by intro e; cases e))
 
-#print axioms Chain.coeffs
-#print axioms Chain.small
-#print axioms Via.cells
-#print axioms ResultLeaf.bank
-#print axioms All.Built.bank
-#print axioms All.Built.topBank
-#print axioms All.Built.banks
 end Alias29.U2752.LowerLeaf

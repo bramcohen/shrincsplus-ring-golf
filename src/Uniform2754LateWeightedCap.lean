@@ -4,7 +4,6 @@ import Uniform2754LateWeightedExtension
 inactive-lane multiplier for the entire date. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 namespace Stage
 def capK (B : Stage) := B.atK (min B.k 5)
 def slots (B : Stage) := B.r.lanes - (min B.k 5 + 2*B.p.toNat)
@@ -36,6 +35,5 @@ theorem Tail.pay (h : B.Tail r R) (hv : 0 ≤ v) (he : 0 ≤ e) (ck : B.Checked 
   rw [mul_left_comm,mul_left_comm ((B.D.L*(1+e))^x)]
   exact mul_le_mul_of_nonneg_left (Quad.capped _ hv he ck x hl) (pow_nonneg pos _)
 
-#print axioms Tail.pay
 end Stage
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

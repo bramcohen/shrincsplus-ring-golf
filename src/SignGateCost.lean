@@ -88,6 +88,4 @@ theorem cost (sk : SecretKey) (m : Message) (h : Hash) (fee : T.skip = 1)
     layout_ok size_lt_limit).message
   exact (legacy2752.run_compressions h .sign (sk,m)).trans_le (paths.bound msg fee CYCLE_LIMIT)
 
-#print axioms LocalPaths.bound
-#print axioms cost
 end Alias29.U2752.Signer.Scan

@@ -39,6 +39,5 @@ theorem pay_open {v w : Node} {t k : ℕ} {a : Check} (e : t%4 ≠ 3)
   rw [show (t+1)%4=t%4+1 by omega, pow_succ, div_mul_div_comm]
   simp [cr]
 
-#print axioms pay_close
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

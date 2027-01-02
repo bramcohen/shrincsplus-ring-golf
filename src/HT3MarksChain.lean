@@ -78,6 +78,4 @@ theorem on_chain (q : LeafAll.Chain .sign h s u f n d t)
   rw [← HT3Disclose.last_eq]
   exact saved
 
-#print axioms suffix
-#print axioms on_chain
 end Alias29.U2752.Signer.HT3Marks

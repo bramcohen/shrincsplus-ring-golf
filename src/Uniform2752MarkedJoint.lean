@@ -50,7 +50,5 @@ theorem overlap_rate (k : Fin 3) (r : Ticket) (b : Fin 10) :
   rw [small_eq k r b hb,inter_comm]
   exact joint_rate k (5-k.val) (8+4*b.val) (by omega) (by omega) _ _ (early_ceiling k)
 
-#print axioms resolution_rate
-#print axioms overlap_rate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

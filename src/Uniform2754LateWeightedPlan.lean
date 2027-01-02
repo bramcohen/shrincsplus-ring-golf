@@ -4,7 +4,6 @@ import Uniform2754LateWeightedPay
 the extension factor. The boundary date also charges the busy lanes. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 structure Plan where
   step : ℚ
   ratio : ℚ
@@ -75,6 +74,5 @@ theorem Pass.local_bound (h : P.Pass A r t D) (ok : A.Good) (gd : D.Good)
   rw [k]
   exact le_rfl
 
-#print axioms Pass.local_bound
 end Plan
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

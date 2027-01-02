@@ -211,6 +211,4 @@ theorem begin_batch (code : Matched.Blocks im b) (pc : s.pc = loc b 300) (h : In
   · rw [← turns0]; exact run code next h.toBounds first
   · exact finish code next buf flds _
 end
-#print axioms Input.initial
-#print axioms begin_batch
 end Alias29.U2752.HT3.Loop

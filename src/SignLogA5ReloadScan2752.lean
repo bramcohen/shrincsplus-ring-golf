@@ -162,5 +162,4 @@ theorem emptyWalk (h : Hash) (p : Place) (inv : PairedInventory d c s t)
     a,b,by rw [j,i,same],zero,zero'⟩
 end
 
-#print axioms emptyWalk
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Reload

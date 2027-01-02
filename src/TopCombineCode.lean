@@ -133,14 +133,4 @@ theorem Kept.read (a : Kept s t) (p : Word) : read t p = read s p := by
   rw [TopCombine.read, MachineState.getWord32, MachineState.getMem, a.mem]
   rfl
 
-#print axioms keygen
-#print axioms signer
-#print axioms Code.add
-#print axioms Code.load
-#print axioms Code.store
-#print axioms Code.jump
-#print axioms Code.test
-#print axioms span.access
-#print axioms Kept.trans
-#print axioms Kept.read
 end Alias29.U2752.TopCombine

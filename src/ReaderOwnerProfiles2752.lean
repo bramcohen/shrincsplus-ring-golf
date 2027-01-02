@@ -38,8 +38,6 @@ theorem transfers16 (a : Access p f s L e z .four) :
     (by unfold Schedule; decide +kernel)
   exact t1
 
-#print axioms transfers16
-
 def layer32 (L : Inputs) : OwnerLayer 1 4 :=
   let x5 := leaves L (ownerWidth .five) 5 (by decide)
   let x4 := x5.step (by decide) (by decide) 8 (by decide) 162 162 (by decide)
@@ -64,8 +62,6 @@ theorem transfers32 (a : Access p f s L e z .five) :
     t2 (by decide) (by decide) (by decide) (by decide) (by decide)
     (by unfold Schedule; decide +kernel)
   exact t1
-
-#print axioms transfers32
 
 def layer64 (L : Inputs) : OwnerLayer 1 5 :=
   let x6 := leaves L (ownerWidth .six) 6 (by decide)
@@ -96,13 +92,10 @@ theorem transfers64 (a : Access p f s L e z .six) :
     (by unfold Schedule; decide +kernel)
   exact t1
 
-#print axioms transfers64
-
 def fixedPorts (L : Inputs) : (h : Height) → Ports h.count ↪ Atom
   | .four => (layer16 L).ports
   | .five => (layer32 L).ports
   | .six => (layer64 L).ports
 
-#print axioms fixedPorts
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel.OwnerLayer
 end

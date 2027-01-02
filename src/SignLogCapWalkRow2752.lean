@@ -103,7 +103,4 @@ theorem Row.pendingPaid (a : Row s j n k) (deep : 1 < j) (pc : s.pc = l.seek)
   rw [pending,if_pos rfl] at node
   exact ⟨_,run,keep,by rw [siteHeight_seek]; exact next,node,dr,other,step,bit,cur.trans saved⟩
 
-#print axioms Parent.returnPaid
-#print axioms Parent.descendPaid
-#print axioms Row.pendingPaid
 end Alias29.U2752.Signer.Scan.Stores.Owner.Lazy

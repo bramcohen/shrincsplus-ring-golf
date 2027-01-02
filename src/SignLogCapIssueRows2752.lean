@@ -51,5 +51,4 @@ theorem paid_rows {z : MachineState} {h : Hash} {m : Message} {pk : PublicKey} {
       no t reached halt
     exact .next (.inr (output halt same tail))
 
-#print axioms paid_rows
 end Alias29.U2752.SignerLog.CapIssue

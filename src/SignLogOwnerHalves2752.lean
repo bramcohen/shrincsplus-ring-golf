@@ -151,7 +151,4 @@ theorem calls (body : Half) (p : s.pc = 0x2278) (tab : Table s)
         show 0x42000 + (11+i.val)*8 = 0x42058+i.val*8 by omega]
       exact right i
 
-#print axioms decode
-#print axioms splitDiv
-#print axioms calls
 end Alias29.U2752.Signer.OfferZero.Capped

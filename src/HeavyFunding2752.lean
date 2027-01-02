@@ -10,7 +10,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 variable {r : Row} {s : State} {cut : ℕ}
 
 def GrowthOK (r : Row) (g : ℕ → ℚ) :=
@@ -53,8 +52,5 @@ theorem funded_of_growth (b : Budget r cut) (g : GrowthOK r b.growth) (A : Finse
   exact set_capacity b g A (by omega) v.1
     (reduced_ok r cut t v (List.mem_filter.mp hv).1)
 
-#print axioms count_mono
-#print axioms set_capacity
-#print axioms funded_of_growth
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

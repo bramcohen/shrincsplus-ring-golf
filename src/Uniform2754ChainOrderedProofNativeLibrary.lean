@@ -13,17 +13,12 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
-
 
 open Census.Packed
 
 namespace Invoice
 open Census (Group Tick)
-
 
 variable {c : ℕ}
 
@@ -67,7 +62,6 @@ theorem certified (lo : 32 ≤ p.val) (eq : 4*b.val+c=p.val) (hc : c<4) : Cert p
   · have ep : p = 43 := Fin.ext h
     have eb : b = 10 := Fin.ext (by change b.val = 10;omega)
     rw [ep,eb];exact cert44
-#print axioms certified
 end Invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

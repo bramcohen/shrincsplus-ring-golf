@@ -44,6 +44,4 @@ theorem earlier (i : Fin 9) (k : Nat) :
     prior.second (fun padded => no (eq.mpr (prior.pad.mp padded).2))
   omega
 
-#print axioms selected
-#print axioms earlier
 end Alias29.U2752.LeafMark.Fold

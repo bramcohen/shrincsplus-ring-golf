@@ -67,7 +67,4 @@ theorem Filled.run {q : FoldRound.Address} (f : Filled h l i Y q st n x z)
     rw [Absorb.ideal_step,Absorb.query,e.pair n]
     exact ih f
 
-#print axioms PlainRun.run
-#print axioms Agree.pair
-#print axioms Filled.run
 end Alias29.U2752.Verifier.Reference.Selected

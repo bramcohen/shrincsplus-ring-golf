@@ -103,8 +103,6 @@ theorem emittedLine (valid : d.issuedSet W q z s) (a : ↥s ↪ Fin n) (U : Fins
     simpa only [Chart.shape,makePaid,if_pos hj] using t.2.2.1 j hj
   intro j hj
   simp only [Chart.shape,makePaid,if_neg hj]
-#print axioms orderedShaped
-#print axioms emittedLine
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

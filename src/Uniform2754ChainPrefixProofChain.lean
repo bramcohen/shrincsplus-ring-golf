@@ -9,7 +9,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed
 variable {u : ℕ} {b : Fin 11}
 
@@ -73,7 +72,6 @@ theorem firstPrice (hu : Width u) (Q : ℕ → Scalar) (rows : GridRows u n b Q)
   simpa using chain hu Q rows L last b.val le_rfl false seen (rootGroup K) (origin K.card)
     (by rw [Nat.sub_self];exact root K)
 
-#print axioms firstPrice
 end Mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

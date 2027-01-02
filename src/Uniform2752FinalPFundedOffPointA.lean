@@ -152,23 +152,5 @@ theorem valid_of_rowOk (D F : Row → ℚ) (w : Row) (r : ℚ) (h : RowOk (D w) 
   rw [risk_pointOff, x_pointOff, v_pointOff, costAt_pointOff]
   exact h
 
-#print axioms ratio_point2752
-#print axioms cutoff_point2752
-#print axioms pooled_point2752
-#print axioms meanCap_point2752
-#print axioms availableOff_point2752
-#print axioms risk_pointOff
-#print axioms x_pointOff
-#print axioms v_pointOff
-#print axioms costAt_pointOff
-#print axioms valid_of_rowOk
-#print axioms rowOk_G
-#print axioms rowOk_H
-#print axioms rowOk_I
-#print axioms rowOk_J
-#print axioms rowOk_L
-#print axioms rowOk_M
-#print axioms rowOk_N
-#print axioms rowOk_O
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P.FundedOffPointA

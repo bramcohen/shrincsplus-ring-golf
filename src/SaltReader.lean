@@ -83,8 +83,4 @@ theorem examples :
     (code 63 80 0 12).length = 29 ∧
     (code 63 16 191 76).length = 32 := by decide +kernel
 
-#print axioms run
-#print axioms initial
-#print axioms example_run
-#print axioms examples
 end Alias29.U2752.SaltReader

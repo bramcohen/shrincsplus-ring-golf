@@ -56,5 +56,4 @@ theorem SaveSite.finish_row (p : Place) (h : Hash) (site : SaveSite l a i m s)
   obtain ⟨last,path,out⟩ := movedSite.commit p data (fun _ => pair) run
   exact ⟨v,le,paid,.inr ⟨pos,price,t,last,path,change,out⟩⟩
 
-#print axioms SaveSite.finish_row
 end Alias29.U2752.LogHeap.Meter

@@ -71,6 +71,5 @@ theorem count {k : Fin 3} {j n h w m age : ℕ} {a : Bucket n} {r : Ticket}
     exact g.disjoint _ _ (L c) u b c t (T c)
   simpa using Fintype.card_le_of_injective v inj
 
-#print axioms count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Major

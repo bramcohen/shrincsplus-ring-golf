@@ -40,6 +40,4 @@ theorem again_frame (go : Again h l s t) (hi : j < count l) (small : x.toNat < 6
 theorem Frames.resume (fs : Frames l a s) (go : Again h l s t) : Frames l a t :=
   fs.move rfl (fun _ _ hi _ hx => again_frame go hi hx.bound)
 
-#print axioms again_frame
-#print axioms Frames.resume
 end Alias29.U2752.LogHeap.Meter

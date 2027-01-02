@@ -123,11 +123,4 @@ theorem rootRange (b : Stores.Owner.Lazy.Row s 1 n 0) (pc : s.pc = loc h.seek 18
   rw [d.drawPtr,current,disp a b,startAt,a.draw,TopSeek.first,MachineState.getMem,a.mem]
   rfl
 
-#print axioms disp
-#print axioms stopAt
-#print axioms rowRange
-#print axioms rootRange
-#print axioms rowLink
-#print axioms returning
-#print axioms loadRun
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Deep

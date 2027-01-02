@@ -154,9 +154,4 @@ theorem counts : initRun.res.steps = 17 ∧ initRun.res.cycles = 17 ∧
     outRun.res.steps = 3 ∧ outRun.res.cycles = 3 ∧ code.length = 40 :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-#print axioms header_init
-#print axioms header_step
-#print axioms header_word
-#print axioms limbs
-#print axioms counts
 end Alias29.U2752.ChainDigit

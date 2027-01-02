@@ -90,12 +90,4 @@ theorem Ref.index {w : Digits n} (h : Ref l r d w) :
   rw [tables, Vector.getElem_ofFn]
   exact table_eq ((layout l r d h.depth).2.trans h.suffix.symm)
 
-#print axioms shape
-#print axioms layout
-#print axioms heads
-#print axioms uses
-#print axioms left
-#print axioms right
-#print axioms Ref.tail
-#print axioms Ref.index
 end Alias29.U2752.SuffixBank

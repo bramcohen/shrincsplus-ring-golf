@@ -52,7 +52,4 @@ theorem PathWire.OwnerCells.reads (cells : OwnerCells k r s t) (rows : SameRows 
   change OwnerPath.chosen r 0 (observed k r t) = OwnerPath.chosen r 0 (observed k r s)
   rw [cells.pairs]
 
-#print axioms Stores.RingMeta.SameRows.move
-#print axioms Stores.RingMeta.SameRows.selector
-#print axioms PathWire.OwnerCells.reads
 end Alias29.U2752.Signer.Scan

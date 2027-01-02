@@ -61,11 +61,4 @@ theorem paid_slots (sa : Salt) (target : ℕ) (pick : Uniform2752.Digest.pick ma
   obtain ⟨num,idx⟩ := pay_fields v sa pick
   exact normalized_slots v sa a p target ⟨num,idx,before.move span,span.pads.zero pads⟩
 
-#print axioms pay_args
-#print axioms pay_above
-#print axioms pay_span
-#print axioms decode_above
-#print axioms decode_span
-#print axioms pay_fields
-#print axioms paid_slots
 end Alias29.U2752.SignerLog.Scan.TargetStages

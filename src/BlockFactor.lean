@@ -108,7 +108,5 @@ theorem factored :
       ∏ t, localWeight x seven i a d t := by
   simp only [actualWeight,splitPrice,localWeight,productTerm,zero_add]
   rw [prod_mul_distrib,startProduct,prod_comm (s:=univ (α:=Fin (load i))),mul_assoc,prod_mul_distrib]
-#print axioms factored
-#print axioms localNN
 end
 end Short2755.Primary.Trio.Track.Block

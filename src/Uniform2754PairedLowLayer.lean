@@ -37,6 +37,4 @@ theorem priceBound (u b q D f k x y z : ℕ) (B : Rates) (U : ℕ → ℕ)
   split
   · exact le_rfl
   exact Nat.mul_le_mul_left _ (p d (by omega) hd)
-#print axioms layerLe
-#print axioms priceBound
 end Alias29.PairLite.Tape.P1

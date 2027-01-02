@@ -35,8 +35,5 @@ theorem hM1_of_m1 {F I L : ℚ} (S : Ledger2752.Sheet) (hS : S.scale = 5713/4002
     10^6 * (5713/4002 : ℚ) * tableCost repairRate ≤ 10375 :=
   hM1_of_lowCharge S hS (m1_le_10375 S hS retain budget late hF hI hL)
 
-#print axioms lowCharge_eq
-#print axioms hM1_of_lowCharge
-#print axioms hM1_of_m1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical

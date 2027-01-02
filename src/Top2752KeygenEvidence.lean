@@ -50,7 +50,4 @@ noncomputable def keyEvidenceOfTie (b : Keygen.Budget) (T : ∀ sk, Tie sk)
         have := keygen_moment_of_tie (T sk) (hm sk) (by rw [same sk]; exact fits)
         exact this)
 
-#print axioms path_of_tie_at
-#print axioms keyEvidenceOfTie
-
 end Alias29.U2752.KeygenTie

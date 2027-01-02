@@ -30,8 +30,6 @@ theorem withRandomOracle_eager {α : Type} (p : OracleComp HashSpec α) (D : Fin
   rw [withRandomOracle, ← routed, shared_eager _ D covers, map_eq_pure_bind]
   exact evalSPMF_bind_congr' _ fun g => by rw [fixed_liftM]
 
-#print axioms fixed_liftM
-#print axioms withRandomOracle_eager
 end Alias29.Contest
 
 namespace ShrincsGolf.Submission
@@ -75,7 +73,4 @@ theorem budgetMoment_eager (s : Submission) (sk : SecretKey) (program : Program)
   rw [expectedValue_congr (evalSPMF_ext_iff.mp
     (withRandomOracle_eager (s.honest sk m) _ (Finset.Subset.refl _))), expectedValue_map]
 
-#print axioms everyMessage_probability_eager
-#print axioms completeness_iff_eager
-#print axioms budgetMoment_eager
 end ShrincsGolf.Submission

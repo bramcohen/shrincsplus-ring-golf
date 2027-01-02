@@ -92,7 +92,5 @@ theorem population_total {H : Type} [Fintype H] (κ : H → Kind) :
   rw [this]
   simp [Finset.sum_insert] <;> ring
 
-#print axioms run_kind_pred
-#print axioms population_total
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

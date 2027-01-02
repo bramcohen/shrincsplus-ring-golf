@@ -136,6 +136,4 @@ theorem layout (frame : s.getReg .x4 = addr 1) (st : Static s 1)
       rw [a, b]
       exact congrArg w eq
 
-#print axioms layout
-
 end Alias29.U2752.Top.Mem.RootSearch

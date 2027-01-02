@@ -68,6 +68,4 @@ theorem terminal (a : Active s f d (LeafMark.last d) es x)
     mid.trans ((regs _ (by decide)).trans a.node.2.1),
     high.trans ((regs _ (by decide)).trans a.node.2.2)⟩
 
-#print axioms round
-#print axioms terminal
 end Alias29.U2752.Keygen.HT3Triple

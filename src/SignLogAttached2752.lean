@@ -339,9 +339,4 @@ theorem AttachedOnly'.paidOnly {loop : PaidLoop St (BitVec 256)}
   obtain ⟨_, done⟩ := tail u hit
   exact ⟨_, .steps run done⟩
 
-#print axioms Stores.to_attached'
-#print axioms Stores.decoded'
-#print axioms Live.attached'
-#print axioms AttachedOnly'.paidOnly
-
 end Alias29.U2752.Signer.Scan

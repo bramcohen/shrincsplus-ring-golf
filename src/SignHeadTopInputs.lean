@@ -55,6 +55,4 @@ theorem inputs_of_ht2 {d s u : MachineState} {p : Place} (pr : Prior p d s)
       rw [h.read]
       exact h.bound
 
-#print axioms other_eq_opposite
-#print axioms inputs_of_ht2
 end Alias29.U2752.Signer.Scan.Attached.Route.HeadTrail

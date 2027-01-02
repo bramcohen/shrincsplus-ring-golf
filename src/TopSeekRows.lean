@@ -163,8 +163,4 @@ theorem range (c : CodeAt im base code) (pc : s.pc = loc base 24)
     ∃ t, Steps im s (rowCost s) (rowCost s) t ∧ t.pc = loc base (rowPC s) ∧ Range s t :=
   Shared.range (Or.inl c) pc p d
 
-#print axioms first_eq
-#print axioms resume
-#print axioms batch_draw
-#print axioms range
 end Alias29.U2752.TopSeek

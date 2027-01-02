@@ -121,10 +121,5 @@ theorem early_limit_5713 (P : _root_.Alias29.U2754.DigestP.Point) (hK : InScan57
     earlyCharge a q w ≤ q*(1/10/2^127) :=
   early_limit end_smaller_5713 P hK a base q low w hw
 
-#print axioms end_smaller_5713
-#print axioms smallerNew
-#print axioms early_limit
-#print axioms smallerNew_5713
-#print axioms early_limit_5713
 end
 end Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval

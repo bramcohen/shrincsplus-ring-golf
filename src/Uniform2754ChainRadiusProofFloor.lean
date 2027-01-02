@@ -63,7 +63,6 @@ theorem runConst (c : Context) (q i j wh : ℕ) (hi : 11 ≤ i) (hj : 11 ≤ j)
   unfold PackedRow.run PackedRow.oneMask
   simp only [fineConst _ _ _ i j hi hj]
 
-#print axioms runConst
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

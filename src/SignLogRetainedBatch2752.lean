@@ -105,9 +105,5 @@ theorem Builder.result {qs : List Query} (q : Builder h l s t qs)
   rw [← sh.2.1 f hf k hk,groupedAddress hf hk]
   exact (st.word hi hk).trans (words k hk)
 
-#print axioms selectBatch
-#print axioms groupedLeaf
-#print axioms groupedAddress
-#print axioms Builder.result
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

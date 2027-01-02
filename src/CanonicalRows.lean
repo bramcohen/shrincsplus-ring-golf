@@ -43,6 +43,5 @@ def canonicalAmount := modelAmount i (canonical i)
 theorem canonicalPrices :
     ∀ j ∈ RootGame.AllRows.range13, ∃ r : ModelRow j, modelAmount j r ≤ canonicalAmount j :=
   fun j _ => ⟨canonical j,le_rfl⟩
-#print axioms canonicalPrices
 end
 end Short2755.Primary.Trio.Track.Both

@@ -47,7 +47,6 @@ theorem unmarked (x : Choices g u b f (role l)) :
   have eq : univ.filter (four (picked x))=∅ := eq_empty_iff_forall_notMem.mpr
     (fun j y => h ((actualFour x).mp ⟨j,(mem_filter.mp y).2.1⟩))
   rw [eq,prod_empty]
-#print axioms unmarked
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

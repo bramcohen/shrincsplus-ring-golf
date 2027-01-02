@@ -63,9 +63,6 @@ theorem thermal_eq (q K j b c p l s y : ℕ)
   simp only [mem_range] at hu hv hw
   exact term_eq c y (j+b-c) (K-j-s+l) (q-K-b-p-l) u v w (by omega)
 
-#print axioms grid_eq
-#print axioms term_eq
-#print axioms thermal_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

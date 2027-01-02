@@ -76,10 +76,5 @@ theorem owner_none_covered_screened_free (h : Hash) (c : Ctx) (t : ℕ)
     failSpaceRaw 4 t screenedRanks (shp (ftsShape 4)) (orcT h c (ftsShape 4) (limit 4) 0) :=
   owner_none_covered_screened h c t (screenedLink t) miss
 
-#print axioms nx_zero
-#print axioms ct_zero
-#print axioms ok_iff_screened
-#print axioms refused_iff_screened
-#print axioms owner_none_covered_screened_free
 end
 end Alias29.Shortage.Keys.Family

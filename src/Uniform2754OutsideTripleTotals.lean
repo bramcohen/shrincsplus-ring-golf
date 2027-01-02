@@ -78,7 +78,5 @@ theorem physical_eq (j : Fin 44) : physicalThree j = physicalRoutes j := by
     split_ifs <;> simp_all
   simp only [physicalThree,physicalRoutes,if_neg t]
 
-#print axioms physical_eq
-#print axioms routeTotals
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

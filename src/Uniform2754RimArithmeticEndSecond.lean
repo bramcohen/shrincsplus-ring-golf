@@ -48,5 +48,4 @@ theorem costOne_eq (c i : ℕ) (hc : c ≤ 77) :
   rw [costOne,lagPacked_eq c i hc,lagSum]
   omega
 
-#print axioms costOne_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

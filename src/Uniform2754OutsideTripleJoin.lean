@@ -58,8 +58,5 @@ theorem byWords {q : ℕ} (hq : 3 ≤ q)
   exact collectWord univ hq (fun j => d (b,j)) (fun j => r (b,j))
 end Age
 
-#print axioms ceilings
-#print axioms fromOpenCost
-#print axioms Age.byWords
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

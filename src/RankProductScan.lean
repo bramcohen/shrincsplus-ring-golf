@@ -105,7 +105,4 @@ theorem division {m n : Nat} {w : Digits (m+n)}
   rw [Nat.mul_comm _ (2^64)]
   exact inside.trans_le (Nat.mul_le_mul_right _ (hl.count _).le)
 
-#print axioms bound
-#print axioms run
-#print axioms division
 end Alias29.U2752.RankProduct

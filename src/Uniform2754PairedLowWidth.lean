@@ -66,6 +66,5 @@ theorem widen (hu : Width u) (hb : b<11) (x : Bits 4)
   split
   · exact le_rfl
   exact linearBelow hu hb (by omega) _ _ _ _ _ _ (posExpected _ _)
-#print axioms widen
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.LowRow

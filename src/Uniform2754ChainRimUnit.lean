@@ -18,8 +18,6 @@ open Wide.History2754.Witness.Repeated
 variable (d : Fin 4) (root : (D ↪ H) → Option H) (score : (D ↪ H) → H → ℕ)
     (A B : Chart) (y : Named D A.D B.D r b) (u : ℕ) (g : H → Status) (j : H)
 
-
-
 def earlyMenu : D ⊕ A.D → Bool → ℚ
   | .inl i => initialMenu d root score A B y (y.1 (.inl i)).val
   | .inr i => menu (A.menu i) earlyUnit
@@ -81,7 +79,5 @@ theorem ticketPrice (w : ℕ) (i : B.D)
     funext flag; simp only [endMenu,if_pos ((extraIff (y:=y) i).mp isFresh)]]
   exact freshLate pair.1 pair.2 ok i rfl w price k
 
-#print axioms earlyAll
-#print axioms ticketPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

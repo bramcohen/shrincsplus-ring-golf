@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 variable {j : ℕ} {i : Fin 63} {J : Type} (F : Roster n k j i J)
 abbrev Layout := ℤ × List Spot
@@ -61,7 +60,6 @@ theorem matchKey (s : Layout) :
   intro z h
   rw [←show key F z=s from (mem_filter.mp h).2]
   exact ⟨rfl,rfl,rfl,rfl⟩
-#print axioms source
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

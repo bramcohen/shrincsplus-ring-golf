@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Plan
 variable {j : ℕ} {i : Fin 63} {y : ℤ} {xs : Demand n} {s : Finset Spot}
 variable (d : Plan n k r j i y xs) (o : Anchor n k B)
@@ -37,7 +36,6 @@ theorem siteRankBill {C : ℕ → ℚ} (h : loose (B/4) d.Q) (g : ∀ i,loose (B
   intro a U
   rw [Chart.rateSum _ _ _ _ (d.siteAdmitted o a U),baseMass,mul_assoc _ (C U.card)]
   exact refreshed (freeTarget k r j h) (freeHeld _ (freeMarked xs k r j g)) _ (rate a U)
-#print axioms siteRankBill
 def siteSelected (a : ↥s ↪ Fin n) (U : Finset (Fin n)) (z : Population n) :=
   (Chart.same (d.fixedBook o s) a U).filter fun c => c.compatible d.frame d.w.width z
 
@@ -79,7 +77,6 @@ theorem siteShaped (a : ↥s ↪ Fin n) (U : Finset (Fin n)) (z : Population n) 
   refine sum_congr rfl fun c m => ?_
   have hs : c.S=U := (mem_filter.mp m).2.2
   simp only [Chart.rate,Chart.weight,hs,Masks.ind,ite_mul,zero_mul,one_mul,cost,Chart.shape]
-#print axioms siteShaped
 theorem siteOccurs (a : ↥s ↪ Fin n) (U : Finset (Fin n)) (z : Population n) (v : DrawRanks n)
     {e : Shape n} (m : e∈d.siteEmitting o a U (rerankAll (B/4) z v)) :
     landing o U v e := by
@@ -122,7 +119,6 @@ theorem landingPrice (lo : 29 ≤ n) (hi : n ≤ 73) (sub : s⊆slotsHere d.w.wi
   intro c m
   obtain ⟨x,b,_,⟨_,l,sub,S,v,a,t,_,rfl⟩,_⟩ := d.listedSite o _ m
   exact ⟨a,rfl⟩
-#print axioms landingPrice
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

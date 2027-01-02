@@ -58,7 +58,5 @@ def halfTree (w : Width) (p : Position) (i : Fin 128) (x y : Label × Label) :
     Reader Packet Alias29.Shortage.Ans (Quarters × Column (Calls.halves w) 7) (halfRegion p i) :=
   family (tickets w) (by cases w <;> decide) p i x y
 
-#print axioms pair_at
-#print axioms halfTree
 end
 end Uniform2754.Calls.Wire

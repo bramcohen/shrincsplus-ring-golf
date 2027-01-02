@@ -89,8 +89,6 @@ theorem thin_spec (c : Bool) (S : Finset (Fin n)) (sub : S ⊆ K)
     unfold thinBits
     cases c <;> cases e : Event.turn (y i) t <;> simp [e,mem]
 
-#print axioms thin_exact
-#print axioms thin_spec
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

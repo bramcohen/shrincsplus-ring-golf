@@ -12,17 +12,6 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
-
-
-
-
-
-
-
-
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 
 open PhysicalSum.ChainRim.PackedRow
@@ -59,6 +48,4 @@ theorem exactPrice {unit : ℕ} (hu : 0 < unit) {E : LossDeck} (due : Due guide 
     (∑ i : Fin 26,retainedAt i) ≤
       directPrice unit (fun _ q d => directWord q d) + dutyPrice E + 123/1000 :=
   (retained validated due).trans (combinedPrice hu _ E)
-
-#print axioms packedPrice
 

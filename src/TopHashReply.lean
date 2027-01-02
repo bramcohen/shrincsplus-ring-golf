@@ -148,6 +148,4 @@ theorem PairReady.sim (h : PairReady s) (block : CodeAt im base code) (pc : s.pc
   obtain ⟨run, next, result⟩ := h.reply block pc a
   exact ⟨_,_,_, le_rfl, run, next, result, rfl⟩
 
-#print axioms TipReady.sim
-#print axioms PairReady.sim
 end Alias29.U2752.TopHash

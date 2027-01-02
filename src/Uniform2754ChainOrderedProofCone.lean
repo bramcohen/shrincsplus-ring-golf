@@ -59,7 +59,5 @@ theorem deferred {n : ℕ} (base : f.atSite 0 (w.site t) 1)
     omega
   rw [pow_succ _ (i+1)]
   omega
-#print axioms deferred
-#print axioms away.descend
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

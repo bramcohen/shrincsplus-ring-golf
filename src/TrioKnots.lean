@@ -62,7 +62,5 @@ theorem rankSmall (s : Fin 14) (h : cuts i B R p s ≠ 0) : 1/255 ≤ cuts i B R
     if localAt (16*2^layer i) (liftPath p) B s (R s) a then (1 : ℚ) else 0)
     (fun _ _ => by split <;> norm_num) (mem_univ a))
   rw [if_pos ha]
-#print axioms rankSmall
-#print axioms bracketVal
 end
 end Short2755.Primary.Trio

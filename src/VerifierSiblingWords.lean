@@ -70,7 +70,4 @@ theorem insert_eq (a b d : Word) (ok : wide a b < 2^120) (digit : d.toNat < 131)
     nat_lor_eq_add_of_shift (by omega : b.toNat < 2^56)]
   omega
 
-#print axioms split_eq
-#print axioms label_eq
-#print axioms insert_eq
 end Alias29.U2752.Verifier.Sibling

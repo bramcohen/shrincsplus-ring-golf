@@ -62,6 +62,4 @@ abbrev advance.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨{ RegFile.init with r4 := e0, r11 := (.c 0x338#64) }, [], []⟩, (.ite .ltu e0 (.c 0x338#64) (.c 0x1028#64) (.c 0x107c#64)), .branch, 3, 3⟩
 theorem advance : (symRun {} nextCode 0x1070 3) = some advance.res := by rfl
 
-#print axioms seed_at
-#print axioms next_at
 end Alias29.U2752.Signer.SaveTop

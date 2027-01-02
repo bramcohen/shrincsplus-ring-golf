@@ -90,6 +90,5 @@ theorem exactBooked : amount i (fullBill T i) = amount i (fullSiblings T i) + am
 theorem exactSplit :
     amount i (fullBill T i) = amount i (allCoins T i) + amount i (fullEarlier T i) := by
   rw [exactBooked,exactAmount]
-#print axioms exactSplit
 end
 end Short2755.Primary.TrioCross

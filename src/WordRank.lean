@@ -70,7 +70,5 @@ theorem pickRank (hi : layer i=0) (s : Index) (w : Column i) :
     push Not at h
     rw [dif_neg (by rw [h];norm_num)]
 
-#print axioms pickRank
-#print axioms unfoldAction
 end
 end Short2755.Primary.Trio.Track.Block

@@ -52,7 +52,4 @@ theorem suffix (p q t u v : ℕ) (start : p%2049=q%2049)
   have eq : p*t%2049=q*t%2049 := by
     rw [Nat.mul_mod p, Nat.mul_mod q, start]
   omega
-#print axioms balance
-#print axioms contiguous
-#print axioms suffix
 end Placement

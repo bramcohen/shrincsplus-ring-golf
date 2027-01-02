@@ -40,7 +40,6 @@ theorem mixedSeedEq (s p y : ℕ) (m : Fin 16) (j : ℕ) (hs : s+p ≤ 22) (hj :
     rfl
   rw [sameSleep (by omega) (by omega)]
 
-
 theorem mixedViaBasis (s p D A t k y : ℕ) (hs : s ≤ 14) (ht : t ≤ p) (hk : k ≤ D)
     (hhot : t+k ≤ A) (hcold : A+(p-t)+(D-k) ≤ 8) (m : Fin 16) (B : ℕ) :
     hotPacked 22 8 s p D A t k y 0 {0} m B =
@@ -77,7 +76,6 @@ theorem mixedPilot22 :
       _root_.RadiusMini.Mixed.sample * common (2^500) 22 :=
   mixedAt22 _ _ _ _ _ _ _ _ (by decide) (by decide) (by decide) (by decide)
     (by decide) _root_.RadiusMini.Mixed.sample_ok
-#print axioms mixedPilot22
 end Long
 end Joint
 end LatePair

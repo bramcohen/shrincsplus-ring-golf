@@ -96,11 +96,5 @@ theorem middle_retained (k : Fin 3) :
       midPrice k 45 :=
   (cellDataOf k).middle_bound_of_tables (by decide) (by decide) (tables_all k)
 
-#print axioms front_ok
-#print axioms sel_ok
-#print axioms trans_ok
-#print axioms concrete_and_dispatch_ok
-#print axioms first_retained
-#print axioms middle_retained
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Load45

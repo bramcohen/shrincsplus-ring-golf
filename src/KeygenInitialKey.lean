@@ -34,5 +34,4 @@ theorem initialState_keygen_getByte_secretKey (submission : Submission)
   rw [haddr, getByte_writeBytesAsWords_eq _ _ _ hal' hb' j (by omega)]
   simp [bytes, hj]
 
-#print axioms initialState_keygen_getByte_secretKey
 end ShrincsGolfCandidate.S2795.Machine.Base

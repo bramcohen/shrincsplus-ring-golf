@@ -67,5 +67,4 @@ def parsed : {s : Limbs // good s} ≃ Payload where
 
 def accepted : Accepted ≃ Payload :=
   (limbs.subtypeEquiv (p:=fun x => good (limbs x)) (q:=good) (fun _ => Iff.rfl)).trans parsed
-#print axioms accepted
 end Alias29.U2754.Digest

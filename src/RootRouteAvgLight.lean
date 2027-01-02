@@ -66,7 +66,5 @@ theorem whole : observed i B (R,a) = umean Path (chunk i B R a) := by
   intro p
   simp only [routeScore,coeff,ite_mul,zero_mul,sum_ite_eq,mem_univ,if_true]
   rfl
-#print axioms whole
-#print axioms chunkBound
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Rank.Light

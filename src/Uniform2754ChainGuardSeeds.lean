@@ -152,5 +152,4 @@ theorem seedEq (k n : ℕ) (h : k+n ≤ 28) (hk : k < 4) : raw k n = seed k n :=
   · exact checked2 n (by omega)
   · exact checked3 n (by omega)
 
-#print axioms seedEq
 end Uniform2754.ChainGuard

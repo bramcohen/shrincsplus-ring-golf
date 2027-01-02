@@ -5,7 +5,6 @@ import Uniform2752LateExactPrefixAll
 /-! Use the four flag terminal estimate to discharge the last date. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 def Grid.endGrid : Grid := ⟨1,fun _ _ _ _ => 1⟩
 
 def estimate (A : Tariff) (r : Row) (D : ℕ → Grid) : Estimate :=
@@ -63,5 +62,4 @@ theorem grid_bound (cert : Rank.Certificate) (lt : r.last < 44)
   rw [done]
   exact grid_finish S w a h z inj ok cap s hs d
 
-#print axioms grid_bound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

@@ -92,6 +92,5 @@ theorem prefixProduct (unique : ∀ S ⊆ D, agreed key S N → S.card≤1)
     rw [←sum_fiberwise_of_maps_to (fun a ha => mem_image_of_mem (key t) ha)]
     exact h
 
-#print axioms prefixProduct
 end
 end Short2755.Primary.Trio.Track.Block

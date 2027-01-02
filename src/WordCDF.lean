@@ -72,6 +72,5 @@ theorem integrate (g : Vec → ℚ) :
     rw [if_neg (Ne.symm h),zero_mul]
   · exact fun h => (h (mem_image_of_mem _ ha)).elim
 
-#print axioms integrate
 end
 end Short2755.Primary.Trio.Track.Block

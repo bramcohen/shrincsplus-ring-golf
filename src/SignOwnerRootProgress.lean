@@ -115,8 +115,4 @@ theorem finish {s : MachineState} (w : Ready h s) (c : Control h s) (hash : Hash
 termination_by (count s).toNat
 decreasing_by omega
 
-#print axioms finish
-#print axioms Progress.debit
-#print axioms Progress.next
-#print axioms progress
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch

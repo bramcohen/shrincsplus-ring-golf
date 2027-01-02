@@ -16,5 +16,4 @@ theorem returned_caller {h : Hash} {seed : BitVec 128} {v t : MachineState} {q :
     t.getMem q = v.getMem q :=
   a.frame q (outside_caller hq)
 
-#print axioms returned_caller
 end Alias29.U2752.LeafAll

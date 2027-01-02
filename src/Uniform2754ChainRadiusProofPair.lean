@@ -62,7 +62,6 @@ theorem menus :
   simp only [a,b,one,Nat.sub_zero]
   rfl
 
-
 include com in
 theorem shrink :
     PackedRow.run c 3 1 0 (fun _ => 0) 0 {0} ∅ (program 3 0) =
@@ -98,7 +97,6 @@ theorem two_eq (far : Bool) (tags : List ℕ) (h : (input 0 far tags []).length 
   rw [sum_range_one,sum_range_succ,sum_range_succ,sum_range_one]
   simp [Assignment.feasible,two]
 
-
 def compact := two c (input 0 false [254,254] []) / 2 + two c (input 0 true [254] [])
 
 include com load in
@@ -107,7 +105,6 @@ theorem compact_eq :
   rw [shrink c com,two_eq c com load false _ (by rfl),two_eq c com load true _ (by rfl)]
   rfl
 
-#print axioms compact_eq
 end PairMenu
 end Duty
 end

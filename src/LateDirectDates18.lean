@@ -66,5 +66,4 @@ theorem d43_0 : P11 8 := .add .first (by decide +kernel)
 theorem d43_1 : P11 16 := .add d43_0 (by decide +kernel)
 theorem d43 : P11 19 := .add d43_1 (by decide +kernel)
 
-
 end Uniform2754.LateProduct.Fast.Bank.Run.Shared.N18

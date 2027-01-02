@@ -69,8 +69,4 @@ theorem Ui_between (cs : List ℕ) (hcs : ∀ c ∈ cs, c ≤ 1) (b L k K : ℕ)
     rwa [Ui_smul] at this
   exact ⟨le_trans (Nat.mul_le_mul_left k hb'.1) h1, le_trans h2 (Nat.mul_le_mul_left K hb'.2)⟩
 
-#print axioms Ui_le
-#print axioms Ui_add
-#print axioms Ui_smul
-#print axioms Ui_between
 end Short2755.Primary.RootGame.Alias29.Reentry

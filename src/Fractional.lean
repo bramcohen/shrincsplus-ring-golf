@@ -69,7 +69,5 @@ theorem momentRows (a : Plan) (pick : Pick) (c : Labelled → ℚ)
   apply add_le_add_left
   exact sum_le_sum fun i _ => sum_le_sum fun H _ => runnerRate pick _ (h (a.label i H))
 
-#print axioms runnerRate
-#print axioms momentRows
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Fractional

@@ -74,5 +74,4 @@ theorem complete10 : hits g10 z10 = true := by
 def w10 := cached g10 z10
 theorem step10 : w10 = wideRoll registered 16 73 1 :=
   (exactCache complete10).trans g10Eq
-#print axioms step10
 end Alias29.PairLite.Tape.P2

@@ -57,8 +57,5 @@ theorem directOff (deep : deepAt j k n a r) (lt : t < j)
   · exact Or.inl h
   exact Or.inr ⟨i,d,byUsed d (off i)⟩
 
-#print axioms directSplit
-#print axioms directOff
-#print axioms byStable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -100,8 +100,4 @@ theorem Inputs.packet (a : Inputs s lf tree x y) (p : Prepared s u k l) :
   rw [a.pair p]
   exact eq
 
-#print axioms index_eq
-#print axioms index_parity
-#print axioms Inputs.of_words
-#print axioms Inputs.packet
 end Alias29.U2752.Verifier.TreeHead

@@ -86,7 +86,5 @@ theorem CellDataB.bounds (d : CellDataB k i) :
   cellBoundsB k i d.w d.ν d.Z d.L d.a d.b d.t16 d.hw0 d.hZ d.ha d.hb d.hab d.ht d.hwid
     d.hfeeAt d.hmean d.lane
 
-#print axioms CellDataB.lane
-#print axioms CellDataB.bounds
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

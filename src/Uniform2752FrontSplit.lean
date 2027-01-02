@@ -34,8 +34,6 @@ theorem split_ok (M E : Nat → Nat) (B : Nat) (L : Splits)
     simpa [bit] using List.all_eq_true.mp (right p hp) h hh
   exact Nat.le_trans (Nat.add_le_add_right lo _) hi
 
-#print axioms split_ok
-
 def suffix (first z : Nat) (H : Nat → Nat → Nat) (h : Nat) :=
   ((List.range 3).map fun f => if first ≤ f then H h (7*f+z) else 0).sum
 
@@ -53,5 +51,4 @@ theorem split_sieve (q r first z B : Nat) (K : Nat → Nat) (M E : Nat → Nat)
   exact Nat.le_trans (fee h (List.mem_range.mp hh))
     (((foldl_max_le _ _ _).mp bound).2 _ (List.mem_map.mpr ⟨h, hh, rfl⟩))
 
-#print axioms split_sieve
 end Uniform2752FrontSplit

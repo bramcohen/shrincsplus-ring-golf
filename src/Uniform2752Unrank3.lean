@@ -264,17 +264,4 @@ theorem unrank3Spec : Unrank3Spec := by
   exact word3_of_decode (k := (Uniform2752.CountScreen.layer 3).plain + 9) plain3
     (Uniform2752.CountScreen.layer 3).widths widths3 (Uniform2752.CountScreen.newV 3) r newV3 hr'
 
-#print axioms word3_of_decode
-#print axioms ways_firstW
-#print axioms find_eq_scan
-#print axioms half_firstW
-#print axioms split_firstW
-#print axioms decoderAt_firstW
-#print axioms decode3_eq
-#print axioms word3_of
-#print axioms card_eq
-#print axioms total3_eq
-#print axioms total3_eq_sub
-#print axioms unrank3Spec
-
 end Uniform2752.Unrank3

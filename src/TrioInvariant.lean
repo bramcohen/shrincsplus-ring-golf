@@ -46,6 +46,5 @@ theorem joinMove (h : moves i B C) : joined i B R p = joined i C R p := by
       · rw [b,staysSib (U i) (B n) hr hd nd]
   unfold joined
   simp_rw [fix]
-#print axioms joinMove
 end
 end Short2755.Primary.TrioCross

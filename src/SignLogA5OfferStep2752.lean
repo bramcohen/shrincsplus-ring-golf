@@ -42,5 +42,4 @@ theorem OfferAgreement.step {P : MachineState → Prop} {l : Tree} {s u : Machin
     have tail := again t v done done' back back' dec lim number pads
     exact tail.prepend path.1 fr.lower fr.counts kept other (by omega) (by omega)
 
-#print axioms OfferAgreement.step
 end Alias29.U2752.LogCap.OwnerPass

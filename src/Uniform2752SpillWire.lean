@@ -148,10 +148,5 @@ theorem he_of_counts (A : (k : Fin 3) → (n : ℕ) → Bucket n → Ticket → 
     (B₁ k (i+1)) (B₂ k (i+1)) (B₃ k (i+1)) (B₄ k (i+1))
     (h₁ k (i+1)) (h₂ k (i+1)) (h₃ k (i+1)) (h₄ k (i+1)) (cover k (i+1))) rest
 
-#print axioms avg_pi
-#print axioms notA_spill
-#print axioms he_of_spill
-#print axioms he_of_counts
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

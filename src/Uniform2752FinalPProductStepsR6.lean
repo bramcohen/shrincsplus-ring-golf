@@ -30,7 +30,6 @@ namespace StepsR
 
 variable [Fact (RankStepHolds sharedEBank)]
 
-
 /-- Retained-sector step bound at block `j < 11`: applies the `(j + 1)` induction hypothesis
     on every exact key in `(A, W, L)`, pushes sums inside `prefixApply`, and bounds the continuation
     at every lane `r_j ≤ 48` by `chordList` × `mixList` × `sharedEBank` `laneMix`. -/
@@ -117,8 +116,6 @@ theorem retained_sector_step_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
   haveI := rankStepHoldsNarrow_of_wide
   exact Narrow.retained_sector_step_le hk hq2 hq28 hquota z K hj Rp hvp hne_j t_prof ht_prof
     hA hW hL hkm hm4 hr hIH
-
-#print axioms retained_sector_step_le
 
 end StepsR
 end

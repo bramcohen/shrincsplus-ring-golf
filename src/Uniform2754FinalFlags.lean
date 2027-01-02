@@ -79,6 +79,5 @@ theorem short [Fintype Msg] (cap : w.cap = 8) (hq : q ≤ 2^48) :
   have e := congrArg (fun x => (8:ℚ) * mean a (min q (2^40) + x)) cap
   rw [show (16:ℚ) = 2*8 by norm_num,mul_assoc]
   exact mul_le_mul_of_nonneg_left (m.trans_eq e) (by norm_num)
-#print axioms short
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754

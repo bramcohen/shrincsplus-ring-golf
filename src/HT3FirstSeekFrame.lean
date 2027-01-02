@@ -21,5 +21,4 @@ theorem CallerFrame.firstSeek {t u w : MachineState} (above : FirstEntry.AboveRe
     (below : FirstEntry.BelowHeap t u) (parent : FirstEntry.Parent u w) : CallerFrame t w :=
   (CallerFrame.of_entry above below).trans (CallerFrame.firstParent parent)
 end
-#print axioms CallerFrame.firstSeek
 end Alias29.U2752.HT3.Launch

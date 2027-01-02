@@ -50,6 +50,4 @@ theorem Slots.bumpAt (a : Slots (AtDepth L c depth) s) (keep : Retained s t)
   a.append keep (fun _ x h => pair x h.used) (fun _ _ h => h.extend i)
     (fun _ _ h => h.split pos) (L.pool.entry z ⟨i,c i,lo,room,pos⟩) fresh
 
-#print axioms Slots.empty
-#print axioms Slots.bumpAt
 end Alias29.U2752.LogCap.OwnerWalk

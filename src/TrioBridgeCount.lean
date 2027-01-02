@@ -75,7 +75,6 @@ variable (i : Fin 31) (D : Finset (Fin (load i))) (B : Helpers i) (R : Matrix (l
 theorem widthCap (hi : layer i=0) :
     middleWidth i B R ≤ bridgeCount (fun j => (wire (B j)).val/32768) D :=
   Finset.sup_le fun k _ => supportBridge _ _ D k (middleSites i B R hi)
-#print axioms widthCap
 end Window
 end
 end Short2755.Primary.TrioCross

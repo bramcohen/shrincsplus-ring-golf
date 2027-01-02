@@ -20,5 +20,4 @@ theorem slice_check :
       40700010252424606118271243117028241221392426722859314265331675 := by
   decide +kernel
 
-#print axioms slice_check
 end Uniform2752FrontBuckets

@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open Paths
 def weave (a b : Vector11) : Vector11 := fun i => if i.val<9 then a i else b i
@@ -51,7 +50,6 @@ theorem circuited (T : Finset (Fin n)) : Function.Involutive (circuit T) := by
   funext i j
   simp only [circuit,giveBack,switchRanks,dif_pos j.property]
   exact congrFun (returnedRank (v.2 j.val) (vectorAt R j)) i
-#print axioms circuited
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

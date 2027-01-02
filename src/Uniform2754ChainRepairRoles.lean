@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 def batches (q z B : ℕ) (U : Finset (Fin n)) (v : DrawRanks n) (t : Tape) (c : Roles n) :=
   (Fintype.piFinset (pool B U)).filter fun a => c.Tests q z B v (goal B t) (play ∘ a)
@@ -53,7 +52,6 @@ theorem roleTrial {q z : ℕ} {C : ℕ → ℚ} (h : roleCap q z n B C) : trialC
 theorem roleCeiling {q z : ℕ} {C : ℕ → ℚ} (l : B=28 ∨ B=32) (h : roleCap q z n B C) :
     Plan.repairedCeiling q z n k B C :=
   trialCeiling l (roleTrial h)
-#print axioms roleCeiling
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

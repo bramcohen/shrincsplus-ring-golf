@@ -76,7 +76,6 @@ theorem refreshMean (k : Fin 3) (f : Ticket → Bucket n → ℚ) :
     avgProd (A:=Paired.Ranks (Fin n)),avgProd (A:=Fin n → Col),avgConst (A:=Col),
     avgConst (A:=Fin n → Col),avgConst (A:=Paired.Ranks (Fin n))] at h
   exact h
-#print axioms refreshMean
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -154,7 +153,6 @@ theorem paintValid (k : Fin 3) (x : Ticket) (b : Bucket n) (r : Paired.Ranks (Fi
   have h := reg.2
   simp only [Function.comp_def,repaintAll,paintedEnd] at h
   exact h
-#print axioms paintValid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -237,8 +235,6 @@ theorem backCover (r : Paired.Ranks (Fin n)) (c : Fin n → Col) (d : Col)
   intro z hz
   have u := Cover.levels e height z hz
   exact paintSite k (b z.key) _ _ (by omega)
-#print axioms paintEarly
-#print axioms backCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -310,7 +306,6 @@ theorem outerDraw (k : Fin 3) (n : ℕ) (hi : p.val < 36) (ord : ordered p m) :
   have : Nonempty (Paired.Ranks (Fin n)) :=
     ⟨fun t _ => ⟨0,(Paths.limits t.val).1⟩,fun t => ⟨0,(Paths.limits t.val).1⟩⟩
   simp only [zero,avgConst,le_refl]
-#print axioms outerDraw
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -408,7 +403,6 @@ theorem sumRegions (hn : 0<n) (q : SamePast k p.val x y) (same : Event.digits y=
     rw [←z]
     exact (Cover.Band.Trail.after _ old.2.choose_spec.1 _ hu).1.2.2.2
   exact sum_nonneg fun _ _ => sum_nonneg fun _ _ => nn ..
-#print axioms sumRegions
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -459,7 +453,6 @@ theorem grantSums (hn : 0<n) (lo : 32 ≤ p.val) (hi : p.val < 36) (ord : ordere
   unfold rateTotal
   simp only [sumAvg8]
   exact sum_le_sum fun H _ => sum_le_sum fun L hl => granted _ hl lo hi ord
-#print axioms grantSums
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -550,7 +543,6 @@ theorem halfMeasure (v : Population k n 35 x) (e : xs ∈ batches (p:=35) v m)
     exact sum_le_sum fun l _ => single36 v act (span_le _) short z hz (by omega) s l
   rw [Fintype.sum_bool,div_le_iff₀ (by norm_num : (0:ℚ)<2),mul_two]
   exact add_le_add (u true) (u false)
-#print axioms halfMeasure
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -625,6 +617,5 @@ theorem directEarly (k : Fin 3) (i : Fin 28) (lo : 32 ≤ p.val) (hi : p.val < 3
     unfold Late.part
     exact mul_le_mul_of_nonneg_left (grantPiece k (Nat.succ_pos i.val) lo hi ord) (by unfold scale Load.commonPrice Load.common;positivity)
   exact le_rfl
-#print axioms directEarly
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

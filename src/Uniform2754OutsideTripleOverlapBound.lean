@@ -136,6 +136,5 @@ theorem run (reserve : ℕ) (nn : ∀ a,0 ≤ W a) (R : free k t r W F) (hn : (u
       rw [if_pos q]
     exact ite_nonneg (nn a) le_rfl
 
-#print axioms run
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Units

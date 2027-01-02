@@ -124,9 +124,4 @@ theorem compose {z : ℝ} {L R : Type} [Fintype L] [Fintype R]
   (separate_map (labels hd) hz hl hr t).trans
     (moment hk hn hd hz hu (bill_mono hA hB) hM t)
 
-#print axioms padded_bound
-#print axioms price_mono
-#print axioms moment
-#print axioms compose
-
 end Uniform2752.JoinPrice.Raw

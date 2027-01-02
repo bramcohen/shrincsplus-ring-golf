@@ -59,6 +59,4 @@ theorem early_sum {T : Moments} (ht : T = later) :
   rw [earlyJobs_eq,← earlyWork_eq] at e
   exact e.trans (congrArg (fun U => block [9,8,7,6] 179 U (0,0) 0 3) ht)
 
-#print axioms core_eq
-#print axioms early_sum
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

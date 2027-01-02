@@ -97,12 +97,10 @@ structure MenuLinks (s : MachineState) : Prop where
   halves : ∀ b, InMenu (Row.half.child s (s.getReg .x17) b)
   quarters : ∀ b, InMenu (Row.quarter.child s (half s) b)
 
-#print axioms Header.callback
 end PathWire
 
 theorem Attached.Route.Search.path_header
     (h : Attached.Route.Search A old d p n b u t) : PathWire.Header t :=
   PathWire.Header.of_seek h.seek h.table
 
-#print axioms Attached.Route.Search.path_header
 end Alias29.U2752.Signer.Scan

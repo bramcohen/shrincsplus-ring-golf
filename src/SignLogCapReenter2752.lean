@@ -153,11 +153,4 @@ theorem prepared {v tree : MachineState} {g : Hash} {mark : Uniform2752.Digest.M
   obtain ⟨t,pre,req,tab,word⟩ := restart input ready h lower zero target
   exact ⟨t,_,_,_,_,4,pre,by decide,req,tab,body t req tab word⟩
 
-#print axioms unique_end
-#print axioms reveal_prefix
-#print axioms away
-#print axioms preserve
-#print axioms restartDecoded
-#print axioms restart
-#print axioms prepared
 end Alias29.U2752.SignerLog.Scan.Offers.Reentry

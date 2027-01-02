@@ -67,7 +67,6 @@ theorem coverRows (hp : ∀ j, p j<4194304) :
   have h := ((card_le_card sub).trans card_biUnion_le).trans
     (sum_le_sum fun j _ => card_biUnion_le)
   exact_mod_cast h
-#print axioms coverRows
 end Early
 end Window
 end

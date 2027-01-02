@@ -97,11 +97,4 @@ theorem Atom.query_inj (l : Inputs) (k : Fin 3) (p : Place) :
   · rw [← (a.parts l k p).1, ← (b.parts l k p).1, eq]
   · rw [← (a.parts l k p).2.2, ← (b.parts l k p).2.2, eq]
 
-#print axioms Atom.fields
-#print axioms Atom.body_lt
-#print axioms Atom.unique
-#print axioms Atom.bound
-#print axioms Atom.parts
-#print axioms Atom.read
-#print axioms Atom.query_inj
 end Uniform2752.GiveUp.LogRows.Orders.UpperModel

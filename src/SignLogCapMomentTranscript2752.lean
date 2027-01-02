@@ -254,17 +254,5 @@ theorem fiber_shared_le {D : Finset Query} {T : Type}
         ((fs.length * strat i : ℚ) : ℝ) :=
   fiber_pred_le τ c q₀ hinv _ _ (shared_le mark fs i)
 
-#print axioms beforeScanList_nil
-#print axioms beforeScanList_append
-#print axioms beforeScanList_mono
-#print axioms beforeScanList_step
-#print axioms beforeScanList_induction
-#print axioms scan_not_before
-#print axioms scan_not_mem_before
-#print axioms expect_fiber_unread
-#print axioms fiber_skip_le
-#print axioms fiber_fresh_le
-#print axioms fiber_shared_le
-
 end
 end Alias29.U2752.LogCap.Price

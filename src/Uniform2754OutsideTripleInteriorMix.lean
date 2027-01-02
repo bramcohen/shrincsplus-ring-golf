@@ -60,7 +60,5 @@ theorem mixBill {rate : ℕ → Token → ℚ} (W : Bucket n → ℚ) (nn : ∀ 
       (1/512)^T.length * (D.price 0 0 0 * P.C []) :=
   mixBillAt _ (by positivity) W nn P D cap pre hj hn
 
-#print axioms mixBillAt
-#print axioms mixBill
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

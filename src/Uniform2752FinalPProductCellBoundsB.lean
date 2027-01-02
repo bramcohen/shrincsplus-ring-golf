@@ -164,10 +164,5 @@ theorem cellBoundsB (k : Fin 3) (i : Fin 28) (w : ι → ℚ) (ν : ι → Law C
     · rw [h]; exact first
     · rw [h]; exact second
 
-#print axioms ordDiag_le_zero
-#print axioms ordDiag_le_env
-#print axioms repair_read
-#print axioms root_fee_env
-#print axioms cellBoundsB
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

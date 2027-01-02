@@ -32,5 +32,4 @@ theorem column_sound (k : ℕ → ℕ → ℤ) (g t : ℕ → ℤ)
   rw [column_eq k g hk hg c hc]
   exact of_decide_eq_true (List.all_eq_true.mp test c (List.mem_range.mpr (by omega)))
 
-#print axioms column_sound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

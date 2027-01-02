@@ -65,6 +65,5 @@ theorem billed (nn : ∀ p, 0 ≤ t p) :
   exact sum_le_sum fun p _ => sum_le_sum fun q _ =>
     mul_le_mul_of_nonneg_left (dominate i B _ _) (mul_nonneg (nn p) (nn q))
 
-#print axioms billed
 end
 end Short2755.Primary.TrioCross

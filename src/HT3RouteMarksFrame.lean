@@ -104,8 +104,5 @@ theorem Route.control (a : Route .sign h s v x z y i j n) (r : First sk h s) :
     ((par.retained _ (by decide)).trans store.snapshot.control)
   exact ⟨next.pc,next.frame,next.mode,sp,ctl,link,root,ports⟩
 
-#print axioms Route.leafFrames
-#print axioms Route.nextSeek
-#print axioms Route.control
 end Group
 end Alias29.U2752.HT3.Launch

@@ -69,7 +69,6 @@ theorem liftedMix (p D a j : ℕ) (m : Fin 16) (hp : p+D ≤ 8) (ha : a ≤ 6) (
   unfold lump
   rw [pow_add]
   ring
-#print axioms liftedMix
 end Joint
 end LatePair
 end Duty

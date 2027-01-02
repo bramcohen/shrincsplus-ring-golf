@@ -92,8 +92,4 @@ theorem completeness_of_sign_tail (s : Submission)
     probEvent_evalSPMF, probEvent_evalSPMF, probEvent_map, probEvent_map]
   exact probEvent_mono fun g _ => failed (extend D ∅ g)
 
-#print axioms completeness_of_failure_sum
-#print axioms completeness_of_message_bound
-#print axioms completeness_of_message_tail
-#print axioms completeness_of_sign_tail
 end ShrincsGolf.Submission

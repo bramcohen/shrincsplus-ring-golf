@@ -72,6 +72,5 @@ theorem modeMatrixRead (k : ℕ) (hk : k≤L) (p : 1≤R) (t : R^(L+e+l+1)≤T)
   apply z.trans_le
   exact (Nat.pow_le_pow_right p (by simp only [populationSize,lanes,if_true,Bool.false_eq_true,if_false]; omega)).trans t
 
-#print axioms modeMatrixRead
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

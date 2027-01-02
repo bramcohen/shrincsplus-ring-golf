@@ -60,8 +60,6 @@ theorem closeJoined (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ
   intro w hw
   obtain ⟨s,h⟩ := inputs w hw
   exact checkedWindow s h
-#print axioms targets
-#print axioms closeJoined
 end Short2755.Primary.Grid.Join
 
 namespace Short2755.Primary.Grid.Join
@@ -71,5 +69,4 @@ theorem noWrapEstimate (w : Row) (hw : w ∈ tightTable) :
     ((fallbackUnits w : ℚ) + 62990)/10^9 ≤ margin w := by
   simp [tightTable] at hw
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
-#print axioms noWrapEstimate
 end Short2755.Primary.Grid.Join

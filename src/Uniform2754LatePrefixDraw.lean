@@ -53,5 +53,4 @@ theorem draw_sum (pending discount a : Bool) (f : ℕ → ℚ) :
     simp only [draws,if_true,sum_bind,List.map_cons,List.map_nil,
       List.sum_cons,List.sum_nil,add_zero,Draw.weight,Draw.mode,Draw.charge,sumBits,add_div,div_mul_eq_mul_div]
 
-#print axioms draw_sum
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

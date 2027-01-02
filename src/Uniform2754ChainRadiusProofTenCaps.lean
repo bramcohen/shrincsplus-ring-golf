@@ -180,8 +180,6 @@ theorem possible (h : Tagged 7 g w) (hp : Paired.weight g u 7 p ≠ 0) (d : Fin 
   exact ⟨by rw [sizeEq h.fit.ready];exact freeCount h hp,z.1,z.2.1,z.2.2,
     fun c _ => markedCap h d c⟩
 
-#print axioms possible
-
 abbrev Flags := Fin 6 → Bool
 
 def flags (freq : Code → ℕ) : Flags :=

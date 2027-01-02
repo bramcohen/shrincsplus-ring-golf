@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 def trialCap (q z n B : ℕ) (C : ℕ → ℚ) :=
   ∀ U : Finset (Fin n),∀ D : DrawRanks n → Tape → Finset (Trial n),
@@ -31,7 +30,6 @@ theorem trialEstimate {q z : ℕ} {C : ℕ → ℚ} (h : trialCap q z n B C) : e
 theorem trialCeiling {q z : ℕ} {C : ℕ → ℚ} (l : B=28 ∨ B=32) (h : trialCap q z n B C) :
     Plan.repairedCeiling q z n k B C :=
   packetCeiling l (trialEstimate h)
-#print axioms trialCeiling
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

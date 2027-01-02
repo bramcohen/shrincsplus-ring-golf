@@ -29,5 +29,4 @@ theorem runPrice (pc : s.pc = 0x6da8) (p : Ports s) (v : Valid (Cached.args s))
   exact ⟨u,t,pre.trans (ready.charge v post),ready.pc,(ready.position v).trans
     (frozen _ (.inl (by decide))),halves,out,root,divisor,st.cache ok,keep.trans st.keep,st⟩
 
-#print axioms runPrice
 end Alias29.U2752.Signer.Scan.Stores.Menu.Physical

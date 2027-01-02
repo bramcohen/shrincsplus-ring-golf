@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 structure Roles (n : ℕ) where
   ys : OrderedOffers n
@@ -72,7 +71,6 @@ theorem acceptable_pack {q z : ℕ} {U : Finset (Fin n)} {v : DrawRanks n} {t : 
   intro i
   unfold pool
   exact inPool (u:=(packTrial x p).2 i) (fun hi => h.outside i hi)
-#print axioms acceptable_pack
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

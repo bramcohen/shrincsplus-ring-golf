@@ -71,7 +71,4 @@ theorem owner (p : RootWords.AtPath z s input a w h) :
   obtain ⟨t,d,pair,run⟩ := to_draw h p.pc node r
   exact ⟨t,retain p d pair,run⟩
 
-#print axioms retain
-#print axioms AtDraw.constants
-#print axioms owner
 end Alias29.U2752.Verifier.LoadedPath

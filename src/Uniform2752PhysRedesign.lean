@@ -59,9 +59,5 @@ theorem physRedesign_remaining {H Ω : Type} [Fintype Ω] (draw : ℕ → ℕ �
   rwa [show Alt131.BUDGET_SIGN - (physRedesign.S.ws.getD 0 (0,0,0,1,0)).1 = 3349798 from
     first_row] at g
 
-#print axioms physRedesign_check
-#print axioms physRedesign_moment
-#print axioms physRedesign_remaining
-
 end
 end Uniform2752.PhysRedesign

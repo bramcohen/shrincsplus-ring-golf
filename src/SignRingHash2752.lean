@@ -126,7 +126,4 @@ theorem link_call (hp : s.pc = pc 168) (p : Port s) (h : Hash) :
     cases r <;> first | exact absurd hr (by decide) | rfl
   · rw [BitVec.sub_eq_add_neg]; rfl
 
-#print axioms seed_call
-#print axioms pair_call
-#print axioms link_call
 end Alias29.U2752.Signer.Scan.RingRows

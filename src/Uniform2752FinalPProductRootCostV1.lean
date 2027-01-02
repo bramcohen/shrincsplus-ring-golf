@@ -71,9 +71,6 @@ theorem rootCostV_of_quota (k : Fin 3) (i : Fin 28) (h : (k, i) ∉ alignedCells
   rootCostV_of_quota_supported k i h quota hquota (fun _ _ _ _ => by rw [hOe])
     (fun _ _ _ _ => by rw [hOe]) (fun _ _ _ _ => by rw [hG])
 
-#print axioms rootCostV_of_quota_supported
-#print axioms rootCostV_of_quota
-
 end StepsR
 end
 end Uniform2754.ChainDetailed.Product

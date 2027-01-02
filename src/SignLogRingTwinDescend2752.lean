@@ -79,7 +79,4 @@ theorem descend (h : Hash) (k : ℕ) (hk : k ≤ 44) (l : Start d (k+1) s) (r : 
         exact last.keep z (sel.large (by omega)) (first.hit z sel)
       · exact last.hit j hj (by omega) z (sel.move (by omega) first.frame)
 
-#print axioms Selected.move
-#print axioms Selected.large
-#print axioms descend
 end Alias29.U2752.Signer.Scan.RingRows.Twin

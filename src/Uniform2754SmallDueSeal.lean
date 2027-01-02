@@ -39,6 +39,5 @@ theorem dutyMenus {choose : Guide} {D : Menus} (checks : MenuChecks choose D) :
   rw [Duty.newExit]
   exact Duty.viaTable hu (Duty.fits well) (entry g well)
 
-#print axioms dutyMenus
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim

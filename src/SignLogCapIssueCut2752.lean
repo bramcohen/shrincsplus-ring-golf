@@ -60,7 +60,4 @@ theorem AfterWrite.reaches {ready : Index} {i j : ℕ} {s : MachineState}
     have off : ¬ Active i j := fun a => more a.1
     exact ⟨_,.steps (slot_steps w.slots d.pc d.base) (.next rfl),.inr ⟨off,last⟩⟩
 
-#print axioms drop_cut
-#print axioms AfterWrite.reaches
-#print axioms cut_free_post
 end Alias29.U2752.SignerLog.CapIssue

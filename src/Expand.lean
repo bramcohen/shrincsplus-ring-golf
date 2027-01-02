@@ -22,5 +22,4 @@ theorem compress (f : J → I → W → ℚ) (v : I → W → ℚ) :
   apply sum_congr rfl
   intro a _
   rw [prod_comm (s:=s),prod_mul_distrib,mul_assoc]
-#print axioms compress
 end Short2755.Primary.ExactJoint

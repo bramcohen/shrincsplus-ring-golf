@@ -47,6 +47,5 @@ theorem suffix_upper (J : ℕ → ℕ → ℚ) (guard : Bool) (z k b : ℕ) (ini
   rw [suffix_unroll] at bound
   exact (add_le_add first (sum_le_sum fun i hi => each i (mem_range.mp hi))).trans bound
 
-#print axioms suffix_upper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

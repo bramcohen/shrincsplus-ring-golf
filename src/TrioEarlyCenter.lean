@@ -108,8 +108,6 @@ theorem meanY (hD : D.card=4) :
   apply (mul_le_mul_of_nonneg_left t (by norm_num : (0:ℚ)≤2)).trans
   unfold ys
   split <;> norm_num
-#print axioms meanL
-#print axioms meanY
 end Early
 end Window
 end

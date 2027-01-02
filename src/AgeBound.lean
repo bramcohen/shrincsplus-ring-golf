@@ -56,6 +56,5 @@ theorem conservative (t n n' z z' h y : ℕ) (seven : Bool) (r : ℕ)
     poly (trigger t seven n (z+h) y) r ≤ poly (trigger t seven n' (z'+h) y) r := by
   have u := ageIncrease t n' (z'-z) (z+h) y seven r
   rwa [show n'+(z'-z)=n by omega,show z'-z+(z+h)=z'+h by omega] at u
-#print axioms conservative
 end
 end Short2755.Primary.Trio.Track

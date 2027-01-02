@@ -84,5 +84,4 @@ theorem loop (hc : Half.Layout im pc (FoldRound.body (some 0)))
     exact ⟨t,⟨out.next,out.live,regs.trans out.regs (fun _ x => x) (fun _ x => x),
       mem.trans out.mem⟩,run.join go⟩
 
-#print axioms loop
 end Alias29.U2752.Verifier.Absorb

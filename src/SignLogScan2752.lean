@@ -219,9 +219,4 @@ theorem live_history' {n k : ℕ} {inv : Alias29.U2752.Signer.Scan.Invariant} {s
   obtain ⟨ok, lim⟩ := record _ _ live.tables
   exact history' live.ready ok lim log picked pc f mem
 
-#print axioms coordinates'
-#print axioms live_history'
-#print axioms low_of_pick
-#print axioms history'
-
 end Alias29.U2752.SignerLog.Scan

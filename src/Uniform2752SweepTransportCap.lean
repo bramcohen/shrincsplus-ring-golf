@@ -721,8 +721,4 @@ theorem sweep_profile_of_positions {q : ℕ} (k : Fin 3) (e : ℕ) (sp : SweepPa
   field_simp [hw0]
 
 end
-#print axioms sweep_regular_covered45
-#print axioms sweepCovered45_mono
-#print axioms capped_transfer_sweep
-#print axioms sweep_profile_of_positions
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepTransportCap

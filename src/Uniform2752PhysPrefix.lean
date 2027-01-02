@@ -127,9 +127,6 @@ theorem F_bound {i : ℕ} (hi : i < 2) :
   push_cast at this ⊢
   exact this
 
-#print axioms B_bound
-#print axioms F_bound
-
 /-! ### The two prefixes -/
 
 /-- **The two-prefix stage price.** -/
@@ -235,9 +232,6 @@ theorem miss_bound {Λ Δ : Type} [Fintype Λ] [Fintype Δ] [Nonempty Λ] [Nonem
   rw [first] at sub
   linarith
 
-#print axioms two_prefix
-#print axioms miss_bound
-
 /-- **A two-prefix stage of `physRedesign`** (`i = 0` owner, `i = 1` HT0), from the search model. -/
 theorem prefix_stage {Λ Δ : Type} [Fintype Λ] [Fintype Δ] [Nonempty Λ] [Nonempty Δ] {i : ℕ} (hi : i < 2)
     (d d' : Λ × Δ → ℕ) (ok ok' : Λ × Δ → Bool) (bad G : Λ → Prop) (n n' : Λ → ℕ)
@@ -265,8 +259,6 @@ theorem prefix_stage {Λ Δ : Type} [Fintype Λ] [Fintype Δ] [Nonempty Λ] [Non
     have := B_bound hi
     linarith
   · exact mF.trans (F_bound hi)
-
-#print axioms prefix_stage
 
 /-- **The owner stage price** of `physRedesign` at width `w` (the `s0` field). -/
 theorem owner_stage {Λ Δ : Type} [Fintype Λ] [Fintype Δ] [Nonempty Λ] [Nonempty Δ] (w : Width)
@@ -332,9 +324,6 @@ theorem ht0_stage {Λ Δ : Type} [Fintype Λ] [Fintype Δ] [Nonempty Λ] [Nonemp
   simp only [freshA, freshF, Phys.a, Phys.f]
   push_cast
   ring
-
-#print axioms owner_stage
-#print axioms ht0_stage
 
 end
 end Uniform2752.PhysPrefix

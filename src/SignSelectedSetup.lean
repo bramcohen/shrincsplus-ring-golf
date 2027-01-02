@@ -143,11 +143,6 @@ theorem Chosen.run {input : ShrincsGolf.Input legacy2752.sizes .sign}
   obtain ⟨u,j,c,hj,hc,r,_,counted⟩ := d.run_table
   exact ⟨u,j,c,hj,hc,r,counted⟩
 
-#print axioms saved_preserve
-#print axioms Chosen.run_counts
-#print axioms Chosen.run_table
-#print axioms Chosen.run
-
 /-- From the selected branch to the first scan, including narrowing,
 seed hashing and the header reload. The resource bounds include the
 HASH instruction, and all fuel remaining at scan entry is arbitrary. -/
@@ -162,9 +157,6 @@ theorem Chosen.execute {input : ShrincsGolf.Input legacy2752.sizes .sign}
   obtain ⟨v,live,cost⟩ := counted.execute (BeforeSeed.initial input) h
   refine ⟨v,3647+j,c+3776,by omega,by omega,live,fun fuel => ?_⟩
   rw [← Nat.add_assoc,run.execute,evalWithAnswerFn_map,cost,charge_charge]
-
-#print axioms Chosen.execute
-
 
 /-- Specialize the full pointwise bound to the two remaining machine
 segments, the top tree and the admitted visits. A miss in the tree
@@ -188,5 +180,4 @@ theorem Chosen.cost {Out : Type} {T : Tariff}
   obtain ⟨u,j,c,_,_,run,ok⟩ := chosen.run
   exact ⟨_, .steps run (.next ok)⟩
 
-#print axioms Chosen.cost
 end Alias29.U2752.Signer.Scan

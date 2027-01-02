@@ -28,5 +28,4 @@ theorem initialState_sign_getMem_zero (submission : Submission)
     simp only [inputBuffers, List.mem_cons, List.not_mem_nil, or_false] at hp
     rcases hp with rfl | rfl <;> simp only [hl, hk, hm] <;> omega
 
-#print axioms initialState_sign_getMem_zero
 end ShrincsGolfCandidate.S2795.Machine.Base

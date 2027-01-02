@@ -62,8 +62,5 @@ theorem retain_pooled (h : PooledChecks) (walk : WalkChecks) :
   rw [← pooledNat_eq]
   exact h t ht
 
-#print axioms pooledRead_eq
-#print axioms pooledNat_eq
-#print axioms retain_pooled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

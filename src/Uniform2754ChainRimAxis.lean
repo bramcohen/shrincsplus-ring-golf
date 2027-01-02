@@ -69,7 +69,6 @@ theorem unpack (u : ℕ) (b : Fin 11) (m : Mask) (n : ℚ) (k l t : ℕ) (F : �
   rw [sum_comm]
   simp [mul_assoc]
 
-#print axioms unpack
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim
 
@@ -122,6 +121,5 @@ theorem pairedRoll (a : ℕ → Bool → ℚ) (F V : ℕ → ℕ → ℚ)
   refine max_le ?_ (add_le_add ((le_max_right ..).trans x) ((le_max_right ..).trans y))
   exact add_nonneg ((le_max_left ..).trans x) ((le_max_left ..).trans y)
 
-#print axioms pairedRoll
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim

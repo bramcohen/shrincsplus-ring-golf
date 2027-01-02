@@ -32,5 +32,4 @@ theorem keygenStart_initialState (submission : Submission)
     ShrincsGolf.initialState_pc submission .keygen input,
     fun j hj => initialState_keygen_getByte_data submission input h hsz j hj⟩
 
-#print axioms keygenStart_initialState
 end ShrincsGolfCandidate.S2795.Machine.Base

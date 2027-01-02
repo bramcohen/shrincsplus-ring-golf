@@ -50,5 +50,4 @@ theorem dot_bound (a t : ℕ → ℕ) (n D U : ℕ) (hd : 0 < D) (hu : 0 < U) :
   apply le_of_mul_le_mul_right (a:=((D:ℚ)*10000^n)) _ (by positivity)
   unfold rounded; convert e using 1 <;> ring
 
-#print axioms dot_bound
 end Uniform2754.Small.Packed

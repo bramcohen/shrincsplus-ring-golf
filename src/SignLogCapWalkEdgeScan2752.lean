@@ -295,5 +295,4 @@ theorem edge_scan (phys : Physical (height p) q t₀ a u)
     simp only [Cut.isOffer, Bool.false_eq_true, if_false]
     exact regs'
 
-#print axioms edge_scan
 end Alias29.U2752.LogCap.OwnerWalk

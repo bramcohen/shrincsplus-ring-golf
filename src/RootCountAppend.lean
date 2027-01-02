@@ -57,6 +57,5 @@ theorem inserted (c : J → ℕ) (j : J) (f : Body (tick c j) → ℚ) :
   rw [←umean_equiv (after c j).symm f,umean_prod,umean_prod]
   exact umean_congr fun R => appended (c j) (fun y => f ((after c j).symm (R,y)))
 
-#print axioms inserted
 end
 end Short2755.Primary.RootGame.CountCert

@@ -169,7 +169,4 @@ theorem dispatchPad (out : Dispatched h s t) : t.getMem 0x18f8 = 0 := by
   obtain ⟨u,ready,_,_,_,pad,_⟩ := out.tree
   exact (ready.frame _ (by unfold OutsideTree; decide) (by unfold Beyond; decide)).trans pad
 
-#print axioms dispatchFacts
-#print axioms dispatchCount
-#print axioms dispatchPad
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Counters

@@ -83,6 +83,4 @@ theorem effect (tab : HT3.Matched.Table s n m) (zero : s.getReg .x7 = 0)
   · exact (mem _ (by intro e; rw [← e] at lo; exact absurd lo (by decide))
       (.inl (by change 0x2008 < _; omega))).trans f.tree
 
-#print axioms kept
-#print axioms effect
 end Alias29.U2752.OwnerMatched.Meter

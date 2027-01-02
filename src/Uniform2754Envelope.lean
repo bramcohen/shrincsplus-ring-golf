@@ -38,8 +38,5 @@ theorem replay_implies_upper (run : MixedReplay) : MixedUpper := by
   rw [Pool.replay_eq]
   exact_mod_cast z
 
-#print axioms remaining_count
-#print axioms smaller_cap
-#print axioms replay_implies_upper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

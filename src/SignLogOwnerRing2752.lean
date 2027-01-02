@@ -31,14 +31,10 @@ theorem owner_jump (s : MachineState) (h : Hash) (pc : s.pc = 0x20ac) :
   rw [pc]
   rfl
 
-#print axioms owner_jump
-
 private theorem profile_link (p : Place) : HT3.word (OwnerPath.height (PathWire.owner (PathWire.profile p))) =
       (Attached.Route.height p).value := by
     simp only [Attached.Route.height,PathWire.profile,Stores.profileNumber]
     split_ifs <;> rfl
-
-#print axioms profile_link
 
 private theorem installed_parameters (d : MachineState) (target cursor : ℕ) (pc : Word)
     (p : Place) (params : Parameters d)
@@ -50,8 +46,6 @@ private theorem installed_parameters (d : MachineState) (target cursor : ℕ) (p
   refine ⟨params.keep ?_ rfl, height, base⟩
   intro x lo
   exact install_above d target cursor pc x (by omega)
-
-#print axioms installed_parameters
 
 theorem owner_parameters (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (keep : High (initialState legacy2752 .sign input) v)
@@ -75,5 +69,4 @@ theorem owner_parameters (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (Attached.Route.cursor p .ht0 + Attached.Route.depth p .ht0) (Attached.afterReveal .ht0)
     p params (height.trans (profile_link p)) base
 
-#print axioms owner_parameters
 end Alias29.U2752.SignerLog.Scan.TargetStages

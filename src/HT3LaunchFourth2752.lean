@@ -463,12 +463,4 @@ theorem signer_fourth_seek (sk : SecretKey) (msg : Message) (h : Hash) :
   exact ⟨t,y,_,_,k,LeafAll.join front path,by omega,by omega,loaded,out,
     marks.trans (Retained.skip ⟨_,3,path⟩ marks.bound out.marks)⟩
 end
-#print axioms ThirdEntry.up
-#print axioms Loaded.fourth_seek_label
-#print axioms Loaded.fourth_seek_saved
-#print axioms Loaded.fourth_seek
-#print axioms FourthSeek.suffix
-#print axioms FourthSeek.installed
-#print axioms keygen_fourth_seek
-#print axioms signer_fourth_seek
 end Alias29.U2752.HT3.Launch

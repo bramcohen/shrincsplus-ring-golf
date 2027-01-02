@@ -11,7 +11,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] {p : X → Path} {S : H → Fi
 namespace Post
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins
 
-
 def forced (W : H → Bool → ℚ) (g : H → Status) (j : H) (b : Bool) :=
   if b ∨ (g j).live then W j b else 0
 
@@ -51,8 +50,6 @@ theorem total (W : H → Bool → ℚ) (g : H → Status) :
     unfold weight
     rw [prod_eq_zero (mem_sdiff.mpr ⟨a,b⟩) z,mul_zero,zero_mul]
   exact fun h => (h (mem_powerset.mpr (Subset.refl _))).elim
-#print axioms table
-#print axioms total
 end Post
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex

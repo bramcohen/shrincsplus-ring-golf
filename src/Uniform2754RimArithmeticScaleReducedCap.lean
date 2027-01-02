@@ -136,5 +136,4 @@ theorem contract_congr (n A : ℕ) (T U : Moments) (p : Pattern) (v : Cut)
     contract n A T p v d c h = contract n A U p v d c h := by
   simpa using scale_contract n n A T U p v d c h 1 hc le_rfl (by simpa using eq)
 
-#print axioms transfer_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Cap

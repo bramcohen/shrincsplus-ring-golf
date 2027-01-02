@@ -22,7 +22,6 @@ variable {A : Word → Prop} {old decoded s t v u w : MachineState} {p : Place} 
   {entry : MachineState} {q : Hash} {a : BitVec 256} {mark : Mark}
   {P : Projection} {st : St} {budget : Layer → Nat}
 
-
 open Owner (Height Target NextReady)
 variable {h : Height} {k f z len o : Nat} {x pc : Word}
 
@@ -108,6 +107,4 @@ theorem NextVisit.returned (visit : NextVisit h w s k f z len o) (draw : Draw h 
   rw [out.pc,OwnerTip.dispatch,if_pos visit.pass]
   cases h <;> rfl
 
-#print axioms NextVisit.returned
-#print axioms WalkFrame.visit
 end Alias29.U2752.Signer.Scan.Attached.Route

@@ -126,12 +126,4 @@ def read (A : Inputs) (e j : Nat) (b : Bool) : Nat × Nat × Nat :=
     a + (((A.blocks >>> (28*label)) % 2^28) <<< (28*(z+2)))) 0x3c78f1e0000000
   (blocks,rates,h%65536)
 
-#print axioms priceRow
-#print axioms donorScale
-#print axioms donorWord
-#print axioms laterRow
-#print axioms laterFee
-#print axioms read
-#print axioms exact_step
-#print axioms stable
 end Uniform2752RetainedFeeWord

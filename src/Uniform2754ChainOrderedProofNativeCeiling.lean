@@ -48,46 +48,32 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Uniform2754.HighSource
 open Reentry.Paired Reentry.Paired.Forest
 
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket atTime free live)
 
-
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket)
 local notation "creditS" => Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.credit
 
-
 variable {b : Fin 11} {c : ℕ} {p : Fin 44} {m : Fin 9} {K : Type} [DecidableEq K]
-
-
 
 open Reentry.Paired.Forest.Single
 open Reentry.Paired.Forest.Single.Prefix
 open Mixed.Coarse
 
-
 open Mixed
-
 
 open Mixed.Packed
 
-
 open Mixed.Ending
 
-
-
 open Mixed.Ending.Invoice (Cert)
-
-
 
 open Mixed.Kernel
 
 open Kernel.Sparse
-
-
 
 theorem paysRaised {n s : ℕ} {S : Sheet} (P : PartialPage)
     {L : Paired.Local (Fin n)} (h : Controls n b.val L (unpackPool s (Kernel.lift S).pooled)) :
@@ -136,9 +122,7 @@ theorem roundedAt (bits : ℕ) (k : Fin 3) (i : Fin 28) (C : Switches) (p : Fin 
   have hc : p.val%4 < 4 := by omega
   exact fullRounded eq hc bits C P (by simp only [blockAt];omega) (Ending.Invoice.certified hp eq hc)
 
-#print axioms roundedAt
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
-
 

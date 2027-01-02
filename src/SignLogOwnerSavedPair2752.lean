@@ -84,7 +84,4 @@ theorem both_saves (h : Hash) (f : PairedInventory d c s t)
   · exact fun x hx => (r.keep small x (hx.entry f.right)).1
   · exact fun x hx => (r.keep small x (hx.entry f.right)).2
 
-#print axioms AtSave.charge
-#print axioms AtSave.keep
-#print axioms both_saves
 end Alias29.U2752.SignerLog.Scan.TargetStages

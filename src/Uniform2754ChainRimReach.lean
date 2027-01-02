@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
 def Tags (a : Scored H) (t : a.D → ℕ) :=
   ∀ (v : a.D ↪ H) (s : H → ℕ),
@@ -110,7 +109,6 @@ theorem recover (A B : Board H)
   intro a h
   simp only [Q,if_pos h,le_refl]
 
-#print axioms recover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 
@@ -124,7 +122,6 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
-
 
 variable {H : Type} [Fintype H] [DecidableEq H]
 
@@ -175,7 +172,5 @@ theorem shiftPrice (h : Tags a tag) (y : Named (Unit ⊕ a.D) A.D B.D r b) :
     rfl
   rfl
 
-#print axioms plainPrice
-#print axioms shiftPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

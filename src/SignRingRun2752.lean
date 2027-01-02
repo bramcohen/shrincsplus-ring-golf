@@ -125,7 +125,4 @@ theorem w_shl (i k : Nat) : w i <<< k = w (i * 2^k) := by
 
 theorem w_add (i j : Nat) : w i + w j = w (i+j) := bv_ofNat_add _ _
 
-#print axioms code_at
-#print axioms Run.execute
-#print axioms Run.piece
 end Alias29.U2752.Signer.Scan.RingRows

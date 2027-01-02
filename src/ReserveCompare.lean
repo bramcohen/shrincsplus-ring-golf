@@ -80,6 +80,5 @@ theorem allPrices (z : Row → ℚ) (hz : compatible z)
   have shiftBound := mul_le_mul_of_nonneg_right (tradeBound w r h) (sub_nonneg.mpr (le_of_not_ge other))
   unfold AllRows.outside at side ten shiftBound
   linarith only [discount w r h,hz w r h,side,ten,shiftBound,c]
-#print axioms allPrices
 end
 end Short2755.Primary.RootGame.Reserve

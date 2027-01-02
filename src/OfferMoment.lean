@@ -115,11 +115,4 @@ theorem rate_le : blockRate BUDGET_SIGN ≤ (Alt131.ZR : ℝ) := by
   refine (Real.exp_bound' (by norm_num) (by norm_num) (n := 2) (by decide)).trans ?_
   norm_num [Finset.sum_range_succ, Nat.factorial, Alt131.ZR]
 
-#print axioms used_le
-#print axioms used_mono
-#print axioms used_miss
-#print axioms price_lt
-#print axioms price_step
-#print axioms price_identity
-#print axioms rate_le
 end Uniform2752.Offers

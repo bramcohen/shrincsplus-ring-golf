@@ -230,8 +230,6 @@ theorem pooled_eq (u b d R T L : ℕ) (i o : Bool)
     all_eq _ _ _ _ _ _ _ _ _ thin
   simp only [hs,pooled,eight,mix_add,each_mix _ _ _ _ _ _ _ _ _ _ _ lifted]
 
-#print axioms pooled_eq
-
 abbrev Quad := ℕ × ℕ × ℕ × ℕ × ℕ
 abbrev Grid := ℕ → ℕ → ℕ → ℕ → ℤ
 abbrev SetUp := List Quad → List Quad
@@ -295,8 +293,6 @@ def sparse (u b d R T L : ℕ) (i o : Bool) :=
 theorem sparse_eq : sparse = pooled := by
   funext u b d R T L i o
   simp only [sparse,pooled,fromSparse,fromMix,sparseGather,mixGather,sparseSum,gatherSum,wrap_ok]
-
-#print axioms sparse_eq
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Gather

@@ -84,6 +84,5 @@ theorem directUpper : Upper (discounts direct) := by
   apply sum_le_sum
   intro d _
   exact mul_le_of_le_one_right (directGood ..) (pow_le_one₀ (by norm_num) (by norm_num))
-#print axioms directUpper
 end
 end Uniform2754.ChainScalarProof

@@ -159,10 +159,4 @@ theorem Descending.tip_batch (d : Descending m A H j) (c : HT3.Matched.Blocks im
   rintro t H' cost ⟨⟨h, fair⟩, ch⟩ -
   exact ⟨h, fair, h.descending hj hi d ch⟩
 
-#print axioms batchNode_completed
-#print axioms BeforeBatch.keep
-#print axioms Descending.advance
-#print axioms TipDone.descending
-#print axioms Descending.tip_batch
-
 end Alias29.U2752.Top.Mem

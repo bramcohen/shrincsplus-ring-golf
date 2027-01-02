@@ -117,13 +117,5 @@ theorem Retained.terminal (r : Retained x d w z s i)
   rw [endAt,rootWidth left,rootWidth right,r.order]
   exact ⟨right,r.quotient f l k p,r.token,lo,rfl⟩
 
-#print axioms Paid.rootLow
-#print axioms Paid.rootSides
-#print axioms rootWidth
-#print axioms topRepeat
-#print axioms topParity
-#print axioms Retained.order
-#print axioms Retained.token
-#print axioms Retained.terminal
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

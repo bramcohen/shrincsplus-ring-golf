@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open Paired
 variable {K T : Finset (Fin n)} {v : DrawRanks n} {S : Fin n → Finset Seed} {t : Tape}
@@ -34,7 +33,6 @@ theorem paidUsing (h : B≤44) (k : K⊆T) (F : Fin n → ℚ)
   exact mul_le_mul (prod_le_prod (fun _ _ => Nat.cast_nonneg _) (fun i _ =>
     off i.val (mem_compl.mp i.property))) (prod_le_prod (fun i _ => (input i).low _)
     (fun i _ => cap i)) n1 (prod_nonneg fun i _ => low i.val)
-#print axioms paidUsing
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

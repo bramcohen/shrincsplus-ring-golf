@@ -93,7 +93,4 @@ theorem Done.cost (d : Done s u h a w l p v) :
   obtain ⟨_,_,dec,_,_⟩ := d.stages
   exact bounds dec
 
-#print axioms ends
-#print axioms advance
-#print axioms Done.cost
 end Alias29.U2752.Verifier.FirstPlain

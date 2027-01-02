@@ -68,5 +68,4 @@ def donorRow (e j : Nat) (b : Bool) : Nat :=
 def donor (e j : Nat) (b : Bool) (s i : Nat) : Nat :=
   (donorRow e j b >>> (26 * (10*s+i))) % 2^26
 
-#print axioms donor
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Recorded

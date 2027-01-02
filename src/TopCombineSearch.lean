@@ -57,6 +57,4 @@ theorem search (c : Code im base) (pc : s.pc = loc base 322) (h : Lists s m n) :
     exact ⟨t, _, (st.trans walk).trans run, by omega, b.toOuter,
       .inr ⟨i, j, hit, rfl, target, b.left, b.right, l, r⟩⟩
 
-#print axioms choose
-#print axioms search
 end Alias29.U2752.TopCombine

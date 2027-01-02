@@ -494,8 +494,5 @@ theorem posted_pay_ext (P : ExtPolicy sz K Mem) (pg : Raw sz Bool)
   intro AA RR
   exact averaged _ _ _ _ _ _ _ _ eq (fixed_pay_ext P pg game L V row safe quiet timed)
 
-#print axioms bounded_ext
-#print axioms fixed_pay_ext
-#print axioms posted_pay_ext
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB

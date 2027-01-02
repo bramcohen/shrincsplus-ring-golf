@@ -41,6 +41,5 @@ theorem finalWide (h : WideMiddle) : WideChecks := by
   · exact width16
   · exact width32
   · exact width64
-#print axioms finalWide
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh

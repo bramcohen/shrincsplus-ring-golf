@@ -38,7 +38,4 @@ theorem share_sum_le (m n : Nat) :
     exact (Dom.refl _).mul (lin_two.pow _)
   exact Nat.le_trans (d n) (Nat.le_of_eq (coeff_four_pow m n))
 
-#print axioms chooseN_eq
-#print axioms share_coeff
-#print axioms share_sum_le
 end WarmCore.Intake.Light

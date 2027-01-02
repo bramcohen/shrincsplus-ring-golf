@@ -71,5 +71,4 @@ theorem compressed_eq (w : ℕ) (p : Pattern) : compressed w p = rank w p := by
   funext c f
   rw [compressed,Reduced.fold_eq,compact_eq,rank_eq]
 
-#print axioms compressed_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

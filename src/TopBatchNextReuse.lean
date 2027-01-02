@@ -118,6 +118,4 @@ theorem appended (h : Cursor g s xs i j) (start : s.getReg .x8 = w g.a)
       le_rfl g.array.1 max write (fun z v ge lt => keep _ v (by omega)
         (ne_of_lt (show z < g.pos xs from lt)))
 
-#print axioms Cursor.remaining
-#print axioms appended
 end Alias29.U2752.TopBatch.Next

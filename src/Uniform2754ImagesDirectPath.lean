@@ -40,6 +40,5 @@ theorem verifyAny (b c : Bool) (d e : Fin 8) :
   simp only [check,record,chosenSite]
   rw [localCheck,a]
   cases b <;> rfl
-#print axioms verifyAny
 end
 end Uniform2754.Calls.Wire.Opening

@@ -53,6 +53,5 @@ theorem exactDraw (g : Place → Ticket → ℚ) :
   simp only [odds,Answer,Fintype.card_fin,Mask.law,Nat.cast_pow,Nat.cast_ofNat,copies]
   field_simp
   <;> ring
-#print axioms exactDraw
 end
 end Alias29.U2754.DigestP

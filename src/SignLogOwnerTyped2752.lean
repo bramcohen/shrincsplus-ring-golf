@@ -60,7 +60,5 @@ theorem typed_return (f : Records p a old d s)
   exact f.bounded_iff.mp small i x
     ((f.source_callback done back.trail (links.separated pair) i x).mp hx)
 
-#print axioms typed_return
-#print axioms OwnerCodec.typed_walk
 end Attached.Route.Records
 end Alias29.U2752.Signer.Scan

@@ -47,7 +47,5 @@ theorem exceptTicket (k : Fin 3) (ht : t ≤ 34) (r : Ticket) (i : Fin n)
   have h : ((n-1:ℕ):ℚ) ≤ 27 := by exact_mod_cast (by omega : n-1 ≤ 27)
   linarith only [h]
 
-#print axioms exceptTerminal
-#print axioms exceptTicket
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

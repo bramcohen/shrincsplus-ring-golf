@@ -49,5 +49,4 @@ theorem paidScan (pc : s.pc = loc (l.seek) (90+43)) (h : TopTwins.Layout s n) :
   · intro z hz
     rw [w.mem,kept .x4 (by decide),if_neg hz]
 
-#print axioms paidScan
 end Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair

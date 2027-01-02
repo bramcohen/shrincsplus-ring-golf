@@ -76,5 +76,4 @@ theorem Layout.run (h : Layout s n) (block : CodeAt im base code) (pc : s.pc = b
   · intro p ne
     rw [saved.mem, kept .x4 (by decide), if_neg ne]
 
-#print axioms Layout.run
 end Alias29.U2752.TopTwins

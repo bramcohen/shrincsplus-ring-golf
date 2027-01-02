@@ -27,5 +27,4 @@ theorem sum_masks {R : Type*} [AddCommMonoid R] (f : Finset (Fin 4) → R) :
     obtain ⟨k, hk, e⟩ := maskOf_surj m
     exact ⟨k, mem_range.mpr hk, e⟩
 
-#print axioms sum_masks
 end LightMaskList

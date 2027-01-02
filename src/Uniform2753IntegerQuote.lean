@@ -60,7 +60,6 @@ theorem tickUpper {v D : ℕ} (hv : 0 < v) (hd : 0 < D) (s : Multiset ℕ) (d : 
     exact_mod_cast h
   field_simp
   convert hc using 1 <;> ring
-#print axioms tickUpper
 end PolynomialPrice
 end Census
 end
@@ -106,7 +105,6 @@ theorem monoTick (n v D d : ℕ) {a b c x y z : ℕ} (ha : a ≤ x) (hb : b ≤ 
     tick v D (numerators (rates n x y z : Multiset ℕ) d) d := by
   exact Nat.div_le_div_right (Nat.add_le_add
     (Nat.mul_le_mul_left _ (numMono (List.range n) (tierMono ha hb hc) d)) (le_refl _))
-#print axioms monoTick
 end PolynomialPrice
 end Census
 end
@@ -163,7 +161,6 @@ theorem quoteTicksUpper {d n D : ℕ} (v : ℕ → ℕ) (hd : d ≤ n)
   dsimp only
   rw [readEq hd,rowsEq hd]
   exact tickUpper hv hD _ _
-#print axioms quoteTicksUpper
 end PolynomialPrice
 end Census
 end
@@ -200,7 +197,6 @@ theorem profileQuote (p : Profile) (k : Fin 3) {j : ℕ} (lo : 32 ≤ j) (hi : j
     split_ifs <;> norm_num
   rw [eq,← Multiset.map_map]
   rfl
-#print axioms profileQuote
 end PolynomialPrice
 end Census
 end

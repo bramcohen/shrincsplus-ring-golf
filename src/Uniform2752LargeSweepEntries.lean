@@ -53,6 +53,5 @@ theorem Words.capped (w : Words X) (k : Fin 3) (b : Fin 11) (p e : ℕ) (hp : p 
   rw [matrix_entry _ _ _ hp,Words.block,capped_arrivals]
   simp only [Words.entry,rank_eq]
 
-#print axioms Words.capped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

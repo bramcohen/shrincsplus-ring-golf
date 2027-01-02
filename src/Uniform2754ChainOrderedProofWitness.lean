@@ -14,7 +14,6 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
     {xs : List (Cover.Mark (Fin n))} (v : Population k n j x)
 
-
 def Appointments (c : Clock xs) (S F : Finset (Fin n)) (D : Fin n → ℕ)
     (R : Fin n → ℚ) (m : ℕ) (A : Bucket n → Prop) :=
     ∃ (T : Booking (S ∪ F) m → Fin n → ℕ) (Y : Booking (S ∪ F) m → Fin n → Site),
@@ -45,6 +44,5 @@ theorem orderFresh (c : Clock xs) (S pool : Finset (Fin n)) (D : Fin n → ℕ)
   rw [card_union_of_disjoint (sep.mono_right sub),card,Nat.descFactorial_eq_factorial_mul_choose,
       Nat.choose_self,mul_one,←eq,Nat.cast_mul]
   ring
-#print axioms orderFresh
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -71,6 +71,4 @@ theorem repaired : (Hazard.enter ∩ Hazard.fresh).card * 3840 =
   rw [inter_eq_left.mpr Hazard.rates.1]
   exact Hazard.rates.2.1
 
-#print axioms initialUpper
-#print axioms repaired
 end Short2755.Primary.Trio.Joint

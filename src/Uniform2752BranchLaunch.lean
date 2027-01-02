@@ -170,9 +170,4 @@ theorem launchAt0 (sk : SecretKey) :
   rintro w b c ⟨z, ⟨v, x, c₁, c₂, ⟨-, -, y1, b1, -⟩, -, ⟨e, b2, y2, h⟩, -, rfl⟩, rfl⟩ _
   refine ⟨e, ?_, ?_, h⟩ <;> simp only [ExecCost.add] <;> omega
 
-#print axioms midSeg
-#print axioms followSeg
-#print axioms resumeSeg
-#print axioms handoff
-#print axioms launchAt0
 end Alias29.U2752.Branch

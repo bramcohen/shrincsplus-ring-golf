@@ -132,10 +132,6 @@ theorem upper_locked {C : Set D} {R : ℕ → Digest.Place → Set D} (addr : Re
   exact hd
 end
 
-#print axioms selectPhys_some
-#print axioms tail_unlocked
-#print axioms upper_locked
-
 end
 end Phys
 end Uniform2752.GiveUp

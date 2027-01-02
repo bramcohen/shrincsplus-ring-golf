@@ -102,11 +102,5 @@ theorem Origins.deep (o : Origins x h A c L s) (f : Fixed h x.p s)
     ⟨d.lo,d.hi,f,a,n,k,r,m,u,row,draw,table,pos,d.out.record,
       ⟨rfl,rfl,rfl,fun _ _ => rfl⟩⟩⟩
 
-#print axioms Origins.remap
-#print axioms Origins.push
-#print axioms Origins.empty
-#print axioms Origins.same
-#print axioms Origins.tip
-#print axioms Origins.deep
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 end

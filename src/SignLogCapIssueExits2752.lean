@@ -62,7 +62,4 @@ theorem four_path {post : MachineState → Prop} (r : Row) (pc : s.pc = r.caller
   obtain ⟨t,run,tpc,_,_⟩ := caller_four r s pc four
   exact .steps run (SignerLog.CapIssue.rejectPath tpc)
 
-#print axioms failure_reaches
-#print axioms Back.zero_reaches
-#print axioms four_path
 end Alias29.U2752.LogCap

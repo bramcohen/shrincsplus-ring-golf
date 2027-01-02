@@ -89,8 +89,4 @@ theorem models_double (le : n ≤ 8) (pos : 0 < n) (tip : count l / 2 ≤ j)
   simp only [if_neg nz]
   rfl
 
-#print axioms tip_part
-#print axioms site_leaf
-#print axioms models_single
-#print axioms models_double
 end Alias29.U2752.LogHeap.Logical.Upper

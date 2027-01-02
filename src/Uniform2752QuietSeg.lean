@@ -43,7 +43,4 @@ def Dsol (bits : ℕ → ℕ) (I : ℕ → ℕ → ℕ) (D0 : ℕ → ℕ) : ℕ
   | 0 => D0
   | n + 1 => vadd (U (bits n) (Dsol bits I D0 n)) (I n)
 
-#print axioms seg_succ
-#print axioms seg_le
-#print axioms Ui_seg_succ
 end Short2755.Primary.RootGame.Alias29.Reentry

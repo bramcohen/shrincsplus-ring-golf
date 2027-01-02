@@ -120,7 +120,5 @@ theorem narrow (d : deepAt j k 18 a r) (eq : k.val+j=2) :
   obtain ⟨c,m,f⟩ := h b
   exact ⟨c,m,fun l u => f (by omega) (by omega)⟩
 
-#print axioms narrow
-#print axioms narrowAll
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Major

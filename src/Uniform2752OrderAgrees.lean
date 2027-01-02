@@ -327,14 +327,4 @@ theorem orderAgrees_one : Uniform2752.ScreenedJudge.OrderAgrees 1 :=
 
 theorem statement_holds : Statement := ⟨orderAgrees_zero, orderAgrees_one⟩
 
-#print axioms scan_seek
-#print axioms scan_seek_lt
-#print axioms ways_const
-#print axioms half_const
-#print axioms split_const
-#print axioms decode_const
-#print axioms orderAgrees_of
-#print axioms orderAgrees_zero
-#print axioms orderAgrees_one
-#print axioms statement_holds
 end Uniform2752.OrderAgrees

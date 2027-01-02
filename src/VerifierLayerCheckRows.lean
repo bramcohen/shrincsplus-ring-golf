@@ -81,6 +81,4 @@ theorem input (d : Decoded s t l x v) (mem : Keeps t u)
     obtain ⟨ok,a,b⟩ := valid l i
     exact ⟨bias data l i, ok, (mem _ a b).trans (d.lastNine i)⟩
 
-#print axioms Keeps.rows
-#print axioms input
 end Alias29.U2752.Verifier.LayerCheck

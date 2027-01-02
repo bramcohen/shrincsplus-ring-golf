@@ -67,7 +67,5 @@ theorem Covers.census_le {p : Profile} {s : Finset A}
     rw [regionLabel_pat] at lab
     exact h x y b _ g (by rw [(represents k hn hj x mr).1]; exact hy) lab
 
-#print axioms bucketSum
-#print axioms Covers.census_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

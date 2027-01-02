@@ -73,5 +73,4 @@ theorem step_nested (source : State) (eq : source.reset r t = s) :
   rw [List.map_map]
   exact moves_scale_sum price r t f s _ _ _ _
 
-#print axioms step_nested
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

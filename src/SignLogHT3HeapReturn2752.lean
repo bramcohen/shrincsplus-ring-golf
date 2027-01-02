@@ -65,9 +65,4 @@ theorem Exit.success (out : Exit L t (evalWithAnswerFn h (fullPass (inputLeaves 
   have kept := front.trans out.kept.caller
   exact ⟨hit,eq,⟨out.kept.stack,valid,congrArg mark eq,kept.startup⟩,kept⟩
 
-#print axioms Front.trans
-#print axioms Front.startup
-#print axioms calls_root
-#print axioms answer_root
-#print axioms Exit.success
 end Alias29.U2752.Top.Mem.SignerHeap

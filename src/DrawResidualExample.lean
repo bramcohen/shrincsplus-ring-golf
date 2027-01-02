@@ -95,5 +95,4 @@ theorem edges :
   exact ⟨⟨path _ false rfl, rfl, rfl, rfl⟩, ⟨path _ true rfl, rfl, rfl, rfl⟩,
     ⟨path _ true rfl, rfl, rfl, rfl⟩⟩
 
-#print axioms edges
 end Alias29.U2752.DrawResidual.Example

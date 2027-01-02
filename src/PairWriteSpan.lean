@@ -138,9 +138,4 @@ theorem span (hc : CodeAt im s.pc (blocks odd first count))
         · exact out.written j (by omega) (by omega)
       · rw [out.pc, pc, bump_add, blocks, List.length_append]
 
-#print axioms Frame.join
-#print axioms Frame.bank
-#print axioms Frame.earlier
-#print axioms price
-#print axioms span
 end Alias29.U2752.PairWrite

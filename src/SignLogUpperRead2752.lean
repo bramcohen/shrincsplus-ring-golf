@@ -58,7 +58,4 @@ theorem request_order (req : Request A old decoded (basePlace p l) n b l o)
   obtain ⟨A,pred,start⟩ := cat.start (request_read req I h) order
   exact ⟨I,A,src,pred,start⟩
 
-#print axioms fields_safe
-#print axioms request_read
-#print axioms request_order
 end Alias29.U2752.LogHeap.Logical.Upper

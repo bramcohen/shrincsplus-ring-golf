@@ -209,21 +209,6 @@ theorem bottom_slots (hit : RootHit l I H s) (lk : Links l H) (p : Place) :
   · exact ⟨one,two⟩
   · exact ⟨two,one⟩
 
-#print axioms packed_bound
-#print axioms tip_capacity
-#print axioms tip_payload
-#print axioms pair_payload
-#print axioms edit_payload
-#print axioms RecordsOK.tipped
-#print axioms RecordsOK.matched
-#print axioms RecordsOK.appended
-#print axioms RecordsOK.restate
-#print axioms RecordsOK.rowStep
-#print axioms RecordsOK.rootStep
-#print axioms RecordsOK.step
-#print axioms Produced.records
-#print axioms read_payload
-#print axioms bottom_slots
 end Alias29.U2752.LogHeap.Logical.Traverse
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
@@ -260,5 +245,4 @@ theorem recordBounds (p : Place) (l : Layer) : RecordBounds p l := by
   rw [rowEq]
   exact (read_payload ok hit vt sl).1
 
-#print axioms recordBounds
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

@@ -47,6 +47,5 @@ theorem tailCapture (z : Core k) (T : Finset (Core k)) :
   have g := congrFun (congrArg Prod.snd a) i
   simp only [f,finishCore,patchCore] at g
   split_ifs at g <;> first | exact g | omega
-#print axioms tailCapture
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

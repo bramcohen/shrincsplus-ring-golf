@@ -17,5 +17,4 @@ private theorem part672 : chunk book jobs03 56 reducedFour.val 0 2 672 12 = (eva
 theorem L03C0H2 : later (0, 3) 0 2 = 0x0 := by
   have h := glue 672 12 (glue 576 96 (glue 480 96 (glue 384 96 (glue 288 96 (glue 192 96 (glue 96 96 (part0) part96) part192) part288) part384) part480) part576) part672
   exact (lateDone jobs03_eq jobs03_length h).trans (by decide +kernel)
-#print axioms L03C0H2
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Reduced

@@ -189,5 +189,4 @@ theorem tiny_guards : Tiny guards (2320 * 1020^77) := by
   intro cut
   simp [guards,singleCenter_eq]
 
-#print axioms tiny_guards
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

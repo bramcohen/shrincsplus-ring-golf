@@ -122,8 +122,6 @@ theorem Live.retryJoin (live : Live entry h mark (savedHistory entry h) (n+1) (k
   · intro m eq
     exact ⟨t,d,ok,eq⟩
 
-#print axioms Live.retryJoin
-
 /-- HT3 and HT2 branch through the two update handlers. Owner and
 first-stage failures arrive directly at the retry join. -/
 def FailureAt (t : MachineState) (p : Place) : Stage → Prop
@@ -165,6 +163,4 @@ theorem Live.failed (live : Live entry h mark (savedHistory entry h) (n+1) (k+1)
     (fun a ha => (w.frame _ ha.away).trans (keep a (.inl ha))) w.tables
   exact ⟨_, .steps r path⟩
 
-#print axioms records_saved
-#print axioms Live.failed
 end Alias29.U2752.Signer.Scan

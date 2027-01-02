@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 namespace Visits
 open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket
@@ -50,7 +49,6 @@ theorem decompose (f : StatePrice) :
   have e : (univ.filter fun S => S⊆M) = M.powerset := by ext i;simp
   rw [e,←add_sum_erase _ _ (mem_powerset_self M)]
   exact (sub_eq_iff_eq_add.mp h)
-#print axioms decompose
 end Visits
 end Coins
 end

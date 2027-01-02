@@ -62,6 +62,5 @@ theorem earlier {u : ℕ} (hb : b ≤ 1) (eq : t=j+u)
   change _ ≤ 512 at v
   exact far z c (by omega) (by omega)
 
-#print axioms earlier
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

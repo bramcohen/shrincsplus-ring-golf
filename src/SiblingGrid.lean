@@ -45,6 +45,5 @@ theorem runCap (z : ℚ) (l : List Knot) (n h j : ℕ) (le : n ≤ h) :
 theorem runCover (z : ℚ) (l : List Knot) (n h : ℕ) (le : n ≤ h) :
     coin n (highPair z l) ≤ run (terminal z h) l 0 := runCap z l n h 0 le
 
-#print axioms runCover
 end
 end Short2755.Primary.Trio.Track.Sibling

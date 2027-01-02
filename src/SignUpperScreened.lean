@@ -165,8 +165,4 @@ theorem Done.accepted {s t : MachineState} (out : Done l s t) (valid : (row l).V
   · rw [if_neg pass]
     exact iff_of_false (by split <;> decide) pass
 
-#print axioms Done.accepted
-#print axioms count_eq
-#print axioms mask_iff
-#print axioms passed_iff
 end Alias29.U2752.Signer.UpperScreen

@@ -31,8 +31,6 @@ theorem menuHeights (i : Fin 4) : heights (J i) (C i) = levelsAt i := by
 
 theorem extra (j : ℕ) : (Pilot.actual j).ctx.extra = 0 := by rfl
 
-#print axioms menuHeights
-
 end LatePair
 end Duty
 end

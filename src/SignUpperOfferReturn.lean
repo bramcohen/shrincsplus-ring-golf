@@ -115,6 +115,4 @@ theorem select_pair (pc : s.pc = h.pc 49) (ctrl : s.getReg .x3 = 0xb2000)
   obtain ⟨t,q,k,b,d,a,m,g⟩ := return_run p ctrl ra
   exact ⟨t,r.trans q,k,b,g _ _ ⟨rfl,rfl,rfl,rfl⟩,a,d,m⟩
 
-#print axioms stop
-#print axioms select_pair
 end Alias29.U2752.Signer.Scan.Stores.UpperOffer

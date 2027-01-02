@@ -122,5 +122,4 @@ theorem conditional (q : Nat) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ
   unfold Checks at h
   obtain ⟨_,_,_,_,_,_,_,_,_,close⟩ := h
   exact (reduce w hw a b).trans (by rw [div_eq_mul_one_div]; exact mul_le_mul_of_nonneg_left close (by positivity))
-#print axioms conditional
 end Short2755.Windows

@@ -85,7 +85,5 @@ theorem group_lift (c : Site) (F : (H → Site) → ℚ) (hFl : FlatFn c F) (Mh 
   rw [e1, e1]
   exact mul_le_mul_of_nonneg_left key (hM h)
 
-#print axioms group_all
-#print axioms group_lift
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -13,5 +13,4 @@ theorem evaluated_ordinary_step {image : Image} {s t : MachineState} {i : Instru
       (evalWithAnswerFn hash (Riscv.execute image fuel t)).charge (instructionCycles i) 0 := by
   simp only [execute_ordinary fuel hf hs, evalWithAnswerFn_map]
 
-#print axioms evaluated_ordinary_step
 end ShrincsGolfCandidate.M167_2832.Machine.Rv

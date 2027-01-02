@@ -45,6 +45,5 @@ theorem pairSum (A : Finset I) (r : I → ℚ) (m i : ℕ) :
   have v : Y ⊆ A \ X := (mem_powersetCard.mp (mem_sigma.mp hz).2).1
   have d : Disjoint X Y := disjoint_left.mpr fun a x y => (mem_sdiff.mp (v y)).2 x
   exact (prod_union d).symm
-#print axioms pairSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

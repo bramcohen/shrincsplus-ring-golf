@@ -50,7 +50,6 @@ theorem moment (x : A → ℚ) (hx : ∀ a, 0 ≤ x a)
     umean A (fun a => price (x a)) ≤ best m s :=
   trial x hx hm hs (admissible _ _ ((umean_nonneg hx).trans hm))
 
-#print axioms moment
 end
 end Short2755.Primary.RootIndividual
 namespace Short2755.Primary.RootIndividual
@@ -112,8 +111,6 @@ theorem pooled (s : Finset I) (f g : I → A → ℚ)
   unfold adjusted
   linarith only [h,y]
 
-#print axioms second_le
-#print axioms pooled
 end
 end Short2755.Primary.RootIndividual
 namespace Short2755.Primary.RootIndividual
@@ -160,8 +157,6 @@ theorem rescale_compare (s : Finset I) (f g : I → A → ℚ) (nn : ∀ i a, 0 
   · linarith only [(smaller hm hs).trans (min_le_left _ _)]
   · exact add_le_add le_rfl ((smaller hm hs).trans (min_le_right _ _))
 
-#print axioms guard_compare
-#print axioms rescale_compare
 end
 end Short2755.Primary.RootIndividual
 namespace Short2755.Primary.RootIndividual
@@ -220,8 +215,5 @@ theorem moments_valid : Valid viaMoments := by
     exact mul_nonneg (ht hm hs) hx
   · exact mul_le_of_le_one_left hx (admissible _ _ hm)
 
-#print axioms total_le
-#print axioms trimmed_valid
-#print axioms moments_valid
 end
 end Short2755.Primary.RootIndividual

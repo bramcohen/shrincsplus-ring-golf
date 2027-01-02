@@ -51,7 +51,5 @@ theorem covered (w : Row) (i : I) (x : ℚ) (lo : 0 ≤ x) (le : x ≤ a.tape.mx
   unfold main
   rw [weak,dead]
   linarith only [h,t]
-#print axioms flat
-#print axioms covered
 end
 end Short2755.Primary.RootGame.CellChoice.Prefix

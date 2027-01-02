@@ -107,6 +107,4 @@ theorem bounded_signer_span {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getR
   obtain ⟨w,i,j,a,b,c,d,e,f⟩ := bounded_signer_caller pc zero key h
   exact ⟨w,i,j,a,b,c,d,e,fun q lo hi => f q (.inr (.inl (by omega)))⟩
 
-#print axioms bounded_signer_caller
-#print axioms bounded_signer_span
 end Alias29.U2752.SignerLog.HT3Clear

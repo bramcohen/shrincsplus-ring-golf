@@ -94,6 +94,4 @@ theorem to_sibling (kg sg : Image) (input : ShrincsGolf.Input size .verify) (h :
   rw [← Nat.add_assoc fuel _ i]
   exact full
 
-#print axioms RingEntry.next
-#print axioms to_sibling
 end Alias29.U2752.Verifier.Unpack

@@ -40,6 +40,5 @@ theorem rank_nonneg (samples : Finset X) (mass : X → ℚ) (miss : X → Finset
   rw [rank_eq]
   exact sum_nonneg fun x hx => mul_nonneg (hm x hx) (prod_nonneg fun i _ => hr i)
 
-#print axioms rank_nonneg
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

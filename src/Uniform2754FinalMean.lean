@@ -18,6 +18,5 @@ theorem tighterMeanCap (w : Row) (r : ℚ) (h : (w,r) ∈ AllRows.rows) :
     (r*40000/10^6 + ceiling r)/2^127 + Cap.F w ≤ (Alt131.acc/2)*(1/2/Final2754.scaled) := by
   simp only [AllRows.rows,List.mem_cons,List.not_mem_nil,or_false,Prod.mk.injEq] at h
   rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide +kernel
-#print axioms tighterMeanCap
 end
 end Short2755.Primary.RootGame.Alias29.External

@@ -53,7 +53,6 @@ theorem tabulate (hu : Width u) (hb : b < 11) (h : Limit4 b g)
   rw [rowEq n R (den u b) A (labelRate u b g) (Fintype.card_fin n).le head]
   refine sum_le_sum fun p _ => mul_le_mul_of_nonneg_right ?_ (pos ..)
   exact priceTicks _ _ (validUnit hu hb).1 _ _ _ (ticket hu hb h) p
-#print axioms tabulate
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

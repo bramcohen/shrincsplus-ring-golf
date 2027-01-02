@@ -10,9 +10,6 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
 def extractBin (bins i : ℕ) := (bins >>> (11*i))%2048
 
 def asLines (rows i : ℕ) : LineTriple :=

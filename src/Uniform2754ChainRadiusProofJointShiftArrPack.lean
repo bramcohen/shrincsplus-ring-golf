@@ -14,35 +14,24 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
-
-
-
 
 open Polynomial Paired.Duty.RefinedGate
 
@@ -70,7 +59,6 @@ theorem groupPack (u b q : ℕ) (I : Finset Marked) (v : Marked → ℕ) (y : Ma
   intro R
   funext r
   exact groupRead u b q I v y _ _ (Nat.lt_succ_self _)
-#print axioms groupPack
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

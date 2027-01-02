@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {μ : Fin n → ℕ}
 variable {K L H : Finset (Fin n)} {t : ℕ} {m : Marks}
@@ -64,7 +63,6 @@ theorem rank_advance (hj : j < 44) (le : t ≤ j) (s : State) (v : Move)
     unfold date at *
     omega
 
-#print axioms rank_advance
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

@@ -34,6 +34,5 @@ theorem matchesEntry (pos : Place) (xs : Bases) (g : Draw)
     actualRoot (g ∘ physical) w (widen pos) o (xs o) k = entry w pos xs g o k := by
   have a := applies w pos xs g o bnd ok
   exact agreedRoot _ _ _ _ _ _ a.1 a.2
-#print axioms matchesEntry
 end
 end Uniform2754.Calls.Wire.Opening

@@ -45,9 +45,6 @@ theorem injective : Function.Injective code := by
   obtain ⟨h,m⟩ := Nat.pair_eq_pair.mp b
   exact _root_.Uniform2752.Heavy.Final.Profile.ext c r h m
 
-#print axioms slot_candidate
-#print axioms recover
-#print axioms injective
 end CensusIndex
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

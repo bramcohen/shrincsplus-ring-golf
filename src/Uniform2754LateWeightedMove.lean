@@ -51,6 +51,5 @@ theorem move_paid (cert : Certificate) (ht : t < 44)
       rw [run,pair hw]
       simp [streak]
 
-#print axioms move_paid
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

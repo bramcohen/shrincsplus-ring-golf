@@ -118,6 +118,4 @@ theorem run (here : CodeAt im s.pc code) (key : Stored s supplied) (buf : Packed
     simp only [b, a, execInstrBr, MachineState.getReg_setPC,
       MachineState.getReg_setReg_ne _ _ _ _ (Ne.symm i6), MachineState.getReg_setReg_ne _ _ _ _ (Ne.symm i7)]
 
-#print axioms compare
-#print axioms run
 end Alias29.U2752.KeyExit

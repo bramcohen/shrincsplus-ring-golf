@@ -152,8 +152,5 @@ theorem treeAddr_suffix (s : Tail) : treeAddr 1 (s.1.val + 512 * s.2.val) = some
   simp only [treeAddr, show (1:ℕ) ≠ 2 by decide, if_false, if_true, dif_pos h]
   refine congrArg (fun x => some (Addr.suffix x)) (Prod.ext (Fin.ext ?_) (Fin.ext ?_)) <;> simp <;> omega
 
-#print axioms Classes.layout
-#print axioms treeAddr_top
-#print axioms treeAddr_suffix
 end
 end Uniform2752.Reuse.Mask

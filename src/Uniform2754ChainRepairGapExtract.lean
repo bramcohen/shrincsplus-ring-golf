@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired Paired.Forest
 variable {b c : ℕ} {z : Core k} {A S T : Fin n → Finset (Core k)}
@@ -80,7 +79,6 @@ theorem built (hn : 0<n) (hb : b<11) (p : Limit4 b g)
   have f := (u a).carry.depth
   generalize g a=t at f ⊢
   cases t <;> simp [atTime,Paired.Forest.stop] at f ⊢ <;> exact f
-#print axioms built
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

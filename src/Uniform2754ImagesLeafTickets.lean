@@ -24,7 +24,5 @@ theorem sideBefore (w : Width) (t : ℕ) (k : Fin (rootCount w)) (e : k.val < t)
   change rootTickets w k ∈ (rootQueue w).take t at h
   rw [rootQueue,two_mul] at h
   exact h
-#print axioms sideBefore
-#print axioms quarterBefore
 end
 end Uniform2754.Calls.Wire.Opening

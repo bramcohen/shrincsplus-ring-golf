@@ -53,6 +53,5 @@ theorem prefixBound (hi : layer i = 0) (se : Trio.exceptional x) :
     exact if_neg (Ne.symm ne)
   · simp
 
-#print axioms prefixBound
 end
 end Short2755.Primary.Trio.Track.Price

@@ -170,8 +170,4 @@ theorem marks_bound (w : HeadTrail pr) (k : Fin 4)
     rw [e, triple_mark w .ht2 (by simp only [count]; omega)]
     exact src .ht2 (i - 112) (by simp only [count]; omega)
 
-#print axioms triple_of_written
-#print axioms handKept
-#print axioms marks_final
-#print axioms marks_bound
 end Alias29.U2752.Signer.Scan.Attached.Route.HeadTrail

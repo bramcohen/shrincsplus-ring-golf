@@ -71,6 +71,5 @@ theorem all_collected [Fintype Msg] :
   apply congrArg (R).law.ev
   funext i
   exact collect_sub a b _ _ _
-#print axioms all_collected
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

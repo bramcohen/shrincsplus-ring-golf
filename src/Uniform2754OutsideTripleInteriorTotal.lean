@@ -44,6 +44,5 @@ theorem interiorTotal {G : Fin 44 → Fin 3 → Fin 28 → Ticket → ℚ} {w : 
   · simp [residual,projected,edgeRow,small,inside,show ¬3 ≤ i.val+1 by omega]
   simp [residual,projected,edgeRow,remaining,inside,small,edgeIff,show 3 ≤ i.val+1 by omega]
 
-#print axioms interiorTotal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

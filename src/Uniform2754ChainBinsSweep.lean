@@ -122,6 +122,5 @@ theorem allBlocks (hu : Width u) (hw : ((fromRoute v).site 0).val < u)
   | self => exact last
   | of_succ i h ih =>
     exact propagate hu hw hp ⟨i,h⟩ (nz _ h) (nz _ (by omega)) (ok i h) ih
-#print axioms allBlocks
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins

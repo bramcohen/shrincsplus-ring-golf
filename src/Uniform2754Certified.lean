@@ -67,7 +67,4 @@ theorem protectedHalf {a b c d e : ℚ}
   have h := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hdirect (by norm_num : (0 : ℚ) ≤ 10^6))
     (by unfold Uniform2754.scale; norm_num : 0 ≤ Uniform2754.scale)
   exact Uniform2754.newRoom h m ha hb hc hd he
-#print axioms checkedMixed
-#print axioms checkedPrices
-#print axioms protectedHalf
 end Short2755.Primary.RootGame.Alias29.Reentry.Policy

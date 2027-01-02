@@ -26,5 +26,4 @@ theorem carry_handoff {s t : MachineState} {l : Layer} {r k : ℕ}
     (fun x hx => .inl ⟨hx.bounds.1,by have := hx.bounds; omega⟩) d
   exact allCounts.preserve ok fun x hx => frame x (.inr (.inr (.inl hx)))
 
-#print axioms carry_handoff
 end Alias29.U2752.LogCap

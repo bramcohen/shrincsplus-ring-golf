@@ -71,10 +71,5 @@ theorem remaining {H Ω : Type} [Fintype Ω]
   have r := Sheet.remaining (Sheet.check_sound _ strict2752_check) draw law n h
   rwa [first_row] at r
 
-#print axioms strict2752_check
-#print axioms moment_eq
-#print axioms first_row
-#print axioms remaining
-
 end
 end Uniform2752.Service.TariffRerun.Strict2752

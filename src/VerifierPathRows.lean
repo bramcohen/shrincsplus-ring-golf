@@ -69,7 +69,4 @@ theorem Row.keep (r : Row s l)
   obtain ⟨⟨lo,hi⟩, ⟨a,b⟩, _⟩ := row_addresses l
   exact ⟨(mem _ lo hi).trans r.cut, (mem _ a b).trans r.bound⟩
 
-#print axioms read_row
-#print axioms initial
-#print axioms Row.keep
 end Alias29.U2752.Verifier.PathBudget

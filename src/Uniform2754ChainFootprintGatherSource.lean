@@ -62,7 +62,5 @@ theorem combined {A : Deck} {N u b d k s : ℕ} (i o : Bool)
   boundPair_eq A N u b d k s i o (rows h) (fun R T => lifted u b R T _)
     (fun R T => thin u b R T _) (covered u b _) hk hs
 
-#print axioms combined
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Gather

@@ -63,5 +63,4 @@ theorem physicalEntry (a : LogCap.OwnerWalk.Store h s c) (leaf : h.count ≤ j) 
     rw [fr.degree_eq]
     exact degree k hk
 
-#print axioms physicalEntry
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

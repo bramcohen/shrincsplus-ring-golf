@@ -411,5 +411,4 @@ theorem Snap.of_start {cur₀ : Nat → Word} (h : Start b r M c st cur₀ v) (r
       show (frame j).toNat + 48 + 4 = (frame j).toNat + 52 by omega]
     exact ⟨outs.used j a hj, outs.stop j a hj⟩
 end
-#print axioms Snap.of_start
 end Alias29.U2752.SignerLog.HT3Walk

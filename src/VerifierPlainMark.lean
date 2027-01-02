@@ -76,5 +76,4 @@ theorem mark (d : Input s t o l v xs) (a : Live o u l ys i) (hi : i < (layer l.v
     rw [count,ptr,width,cuts,a.ix]
     exact (endpoint d hi).1
 
-#print axioms mark
 end Alias29.U2752.Verifier.Plain

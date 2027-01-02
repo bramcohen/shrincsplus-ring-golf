@@ -125,7 +125,4 @@ theorem rows {s : MachineState} {j : Nat} (hp : s.pc = pc 11)
   rw [eq] at run
   exact run
 
-#print axioms signer_at
-#print axioms keygen_at
-#print axioms rows
 end Alias29.U2752.HT3.Frames

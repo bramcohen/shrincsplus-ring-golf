@@ -165,12 +165,4 @@ def finish (key : PublicKey) :
 theorem Entry.within (e : Entry s p supplied) : Segment.Within image s 3 100 :=
   ((finish supplied).run s ⟨p, e⟩).sound
 
-#print axioms Entry.of_initial
-#print axioms Entry.before_halt
-#print axioms Entry.sim
-#print axioms Entry.execute
-#print axioms Entry.at_78
-#print axioms finish
-#print axioms Entry.within
-
 end Alias29.U2752.Verifier.Compare

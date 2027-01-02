@@ -6,10 +6,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
-
-
-
 variable {T : Type} [DecidableEq T]
 
 theorem mixGood {A : Vectors} (pos : Safe A) {f : ℕ → ℚ} (nn : ∀ i,0 ≤ f i) (i : ℕ) :
@@ -62,7 +58,5 @@ theorem remainderLift {J : Type} [Fintype J] [DecidableEq J]
   rw [sum_image k.injective.injOn] at t t'
   omega
 
-#print axioms cellLift
-#print axioms remainderLift
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

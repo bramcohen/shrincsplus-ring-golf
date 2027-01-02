@@ -137,13 +137,4 @@ theorem initial (input : Input size .verify) (h : vf.byteSize < MAX_PROGRAM_BYTE
   refine read_eq ?_ bound
   exact sig
 
-#print axioms touches_iff
-#print axioms window
-#print axioms three_words
-#print axioms aligned
-#print axioms at_word
-#print axioms bit
-#print axioms read_eq
-#print axioms frame
-#print axioms initial
 end Alias29.U2752.PathMemory

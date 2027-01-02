@@ -135,6 +135,4 @@ theorem setup {s : MachineState} {i : Nat} (hp : s.pc = 7040) (p : Pointers s i)
     rw [p.sibling]
     rfl
 
-#print axioms tag_nat
-#print axioms setup
 end Alias29.U2752.Verifier.RingSibling

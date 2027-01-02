@@ -88,8 +88,4 @@ theorem Line.cells (line : Line h d j n s i t) (hi : i ≤ 2049) (hj : j ≤ 45)
       fun _ _ _ => rfl⟩
   | succ prev way ih => exact (ih (by omega)).step way (by omega) hj hn pad
 
-#print axioms serial_ne
-#print axioms PrefixCells.test
-#print axioms PrefixCells.step
-#print axioms Line.cells
 end Alias29.U2752.Signer.Scan.RingRows.Twin

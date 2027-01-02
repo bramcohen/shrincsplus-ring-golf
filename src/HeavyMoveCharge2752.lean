@@ -10,7 +10,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def gross (v : Move) : ℚ :=
   (v.weight : ℚ) / 2^v.shift * (if v.pending then 5 else 1)
 
@@ -60,10 +59,5 @@ theorem direct_bound (r : Row) (t : ℕ) (s : State) (a : Bool) (next w d size :
   unfold directRate
   linarith
 
-#print axioms gross_append
-#print axioms gross_upper
-#print axioms singles_bound
-#print axioms pair_bound
-#print axioms direct_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

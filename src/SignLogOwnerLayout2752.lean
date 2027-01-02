@@ -29,9 +29,4 @@ private theorem shared_six : CodeAt image 0x7314 (window 0x7314 102) :=
 theorem log_layout : Layout image :=
   ⟨branch_code,⟨shared_div,shared_four,shared_five,shared_six⟩,Pack.strip_here⟩
 
-#print axioms shared_div
-#print axioms shared_four
-#print axioms shared_five
-#print axioms shared_six
-#print axioms log_layout
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

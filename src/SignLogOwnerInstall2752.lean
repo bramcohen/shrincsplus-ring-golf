@@ -43,8 +43,4 @@ theorem normalized_slots (v : MachineState) (sa : Salt) (a : BitVec 256) (p : Pl
   rw [ownerStart,Attached.Route.owner_cursor]
   exact install_slots _ _ _ _ _ number index slots z
 
-#print axioms install_above
-#print axioms install_span
-#print axioms install_slots
-#print axioms normalized_slots
 end Alias29.U2752.SignerLog.Scan.TargetStages

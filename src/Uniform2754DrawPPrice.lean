@@ -52,8 +52,5 @@ theorem normalized (P : Point) (f : Fin 3 → Ticket → Prop) (k : Fin 3) :
       External.amount f k := by
   unfold External.amount
   rw [cap_scale P,mul_assoc,mul_div_cancel_left₀ _ (ratio_pos P).ne']
-#print axioms cap_scale
-#print axioms pay_cap
-#print axioms normalized
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

@@ -49,7 +49,5 @@ theorem step_le (J : Job Place Out) (same : J.select fs = select mark fs)
   simp only [step, current, same, hs]
   split <;> rfl
 
-#print axioms skip_le
-#print axioms step_le
 end
 end Uniform2752.Digest

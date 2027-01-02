@@ -87,7 +87,5 @@ theorem eligibleTrigger (s : ℕ) (hs : s<14) (h : ordinaryTarget x seven) :
   exact fun e => e.elim (fun c => c.elim (fun d => d.elim b
     (disjoint_left.mp (oneAge x v h s hs) a)) y) z
 
-#print axioms bins
-#print axioms eligibleTrigger
 end
 end Short2755.Primary.Trio.Track.Block

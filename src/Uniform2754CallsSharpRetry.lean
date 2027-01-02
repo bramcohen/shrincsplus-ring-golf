@@ -84,6 +84,5 @@ theorem moment (draw : ℕ → ℕ → H → Ω → Frame H)
     Sharp.bound.2.2.2.1.trans Sharp.bound.2.2.2.2
   exact_mod_cast htight
 
-#print axioms moment
 end
 end Uniform2754.Calls.Sharp

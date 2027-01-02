@@ -58,7 +58,6 @@ theorem classified {s : Status} (h : Paired.History2754Arrival.regular 7 s) (off
   | released a i rad mark =>
     obtain ⟨ha,hi,hr,_⟩ := h
     exact classifyFinite d ⟨a,ha⟩ ⟨i,hi⟩ ⟨rad,by rcases hr with e|e|e <;> omega⟩ mark hr
-#print axioms classified
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

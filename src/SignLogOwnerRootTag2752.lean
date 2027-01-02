@@ -44,7 +44,4 @@ theorem tag_preserved (entry : Entry p) (w : BitVec 32) :
   exact other_link (span.load 28 (by decide) (by decide)) (span.load 24 (by decide) (by decide))
     (by simp) w
 
-#print axioms root_compute
-#print axioms common_tag
-#print axioms tag_preserved
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

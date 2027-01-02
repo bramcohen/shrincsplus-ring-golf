@@ -15,7 +15,6 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
     {xs : List (Cover.Mark (Fin n))} (v : Population k n j x)
 
-
 theorem ageGuard {r : ℕ} (a : Fin n) (X : Bucket n) (bound : r ≤ 44)
     (start : ∃ d : ℤ, -4 ≤ d ∧ d ≤ 4 ∧ Geometry.same d
       (((Event.path k (X a)).site r).val-((Event.path k x).site r).val : ℤ))
@@ -64,6 +63,5 @@ theorem actualAge (a : Fin n) (X : Bucket n) (hx : v.H a (X a)) (hi : j ≤ 43)
   rw [begins,if_neg e.1,if_neg e.2]
   apply ageGuard a X (by omega) _ hit ne
   exact ⟨0,by decide,by decide,by rw [v.center a c _ hx,sub_self];rfl⟩
-#print axioms actualAge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -23,7 +23,6 @@ open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 open Reentry.Paired.Forest (fixedCell)
 open Reentry.Paired.Forest.Single.Native
 
-
 variable {m : Fin 9}
 
 theorem activePath (k : Fin 3) (B : ℕ) (s : Ranks (Fin n)) (h : Bucket n) :
@@ -84,7 +83,6 @@ theorem bindFour {A : Fin n → Finset (Core k)} (v : Reentry.Uniform2754.HighSo
     rw [dif_pos e.2]
     exact oldSlots v eq B s b e.1 e.2.2.choose_spec.1
   exact sum_nonneg fun _ _ => nn ..
-
 
 variable {A : Fin n → Finset (Core k)} {z : Core k}
 def paidEvent (p : Fin 44) (m : Fin 9) (z : Core k) (s : Ranks (Fin n))
@@ -153,7 +151,6 @@ theorem physicalPaid (lo : 36≤p.val) (hi : p.val<40) (ord : ordered p m) (s : 
   rw [sum_div,mul_sum]
   exact sum_le_sum fun _ u => Batch40.pricedNative v u lo hi (onCoreTail v (A:=A) rfl)
 
-#print axioms physicalPaid
 end Fourth
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

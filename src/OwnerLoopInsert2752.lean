@@ -92,6 +92,4 @@ theorem insert (q : Hash) (site : Site b r) (pc : s.pc = loc b r)
   · exact .inl ⟨exit.trans at_compare,atNext,fields,bound⟩
   · exact .inr ⟨exit.trans at_filter,ready,fields,full⟩
 
-#print axioms insert
-
 end Alias29.U2752.OwnerLoop

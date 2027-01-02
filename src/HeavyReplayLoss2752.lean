@@ -10,7 +10,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def roundingAllowance (n : ℕ) : ℕ :=
   (n+1)^3 * 256 * Nat.choose 23 9 * 512 * 33 * 5
 
@@ -57,8 +56,5 @@ theorem replay_loss (k : Fin 3) (hn : 0 < n) (hj : j < 44) (lo : 12 ≤ j) (cut 
   dual_loss k hn hj lo (replayBudget (rowFor k n j) cut)
     (funded_of_growth _ (step_growth _))
 
-#print axioms replay_pay
-#print axioms reverse_nn
-#print axioms replay_loss
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

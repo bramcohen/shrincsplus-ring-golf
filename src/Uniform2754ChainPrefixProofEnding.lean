@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 
@@ -52,8 +51,6 @@ theorem updatedWindow {w : Window} (h : Tracks b.val g w) (x : Choices g u b.val
   · rw [Single.updatedAge flow,←Mixed.updatedAge flow];exact v.y
   · rw [Single.updatedAge flow,←Mixed.updatedAge flow];exact v.z
 
-#print axioms withoutRanks
-#print axioms updatedWindow
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

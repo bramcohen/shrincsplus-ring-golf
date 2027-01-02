@@ -114,9 +114,5 @@ theorem terminal (entry : Returned l r n p s)
       count ((out.matches entry.size).mp e))
     exact (FixedSegment.steps (steps.trans more) (reject (h := h) pc)).weaken le_rfl (by omega)
 
-#print axioms PackCodec.entry
-#print axioms mismatch
-#print axioms run
-#print axioms terminal
 end Scan.OwnerCodec
 end Alias29.U2752.Signer

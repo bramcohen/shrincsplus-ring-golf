@@ -67,7 +67,6 @@ theorem withinPrefix (stay : Within h s k)
     rw [Nat.succ_eq_add_one n, Nat.add_comm n 1]
     exact (Prefix.ordinary go op hs).trans (ih inner live)
 
-#print axioms withinPrefix
 end Alias29.U2752.SignerLog.HT3Clear
 
 namespace Alias29.U2752.LogCap.BootProof
@@ -129,7 +128,4 @@ theorem physicalOfHit (data : HitData) : PhysicalTop := by
   obtain ⟨r,t,n,a,b,le,pre⟩ := topReturn sk m h
   exact ⟨t,n,by omega,pre,b.2.1,data sk m h r t n a b le pre⟩
 
-#print axioms firstSeek
-#print axioms topReturn
-#print axioms physicalOfHit
 end Alias29.U2752.LogCap.BootProof

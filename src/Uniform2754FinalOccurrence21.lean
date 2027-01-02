@@ -43,6 +43,5 @@ theorem actual_pooled {X Y : ℚ} (new : tableCost actualFour ≤ X/10^6)
     (rest : tableCost otherLayers ≤ Y/10^6) : smallBill deepRate ≤ (X+Y)/10^6 := by
   rw [actual_split,add_div]
   exact add_le_add new rest
-#print axioms actual_split
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

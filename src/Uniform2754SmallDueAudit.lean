@@ -46,6 +46,5 @@ theorem fromInvoice {D : QuotesByLoad} (h : invoice choose D) :
     Bands.Cohorts.ChainRim.Due choose (Bands.Cohorts.ChainRim.deck
       (Bands.Cohorts.ChainRim.continuation D) (Bands.Cohorts.ChainRim.onLast D)) :=
   Bands.Cohorts.ChainRim.dutyMenus (verifyInvoice h)
-#print axioms fromInvoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

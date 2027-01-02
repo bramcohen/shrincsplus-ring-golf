@@ -83,6 +83,5 @@ theorem rankTransform (u b : ℕ) (s : H → Kind) (P : Finset H)
     ring
   simp
 
-#print axioms rankTransform
 end
 end Uniform2754.ChainActive

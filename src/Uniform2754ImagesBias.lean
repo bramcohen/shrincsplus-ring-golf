@@ -42,6 +42,4 @@ theorem budget (m : ℕ) (hm : m ≤ 4*2^40) :
   apply le_of_mul_le_mul_left _ a
   exact ((mul_le_mul_of_nonneg_right lower (by positivity)).trans h).trans (by decide +kernel)
 
-#print axioms ratio
-#print axioms budget
 end Alias29.U2754.Images

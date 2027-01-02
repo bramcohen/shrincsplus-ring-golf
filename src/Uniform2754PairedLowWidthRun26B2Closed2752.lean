@@ -25,5 +25,4 @@ theorem digits : coherentCheck offers = true := by
   by_cases h0 : x < 4
   · exact MaskColumns.fits_at f0 _ (by omega) (by omega)
   exact MaskColumns.fits_at f4 _ (by omega) (by omega)
-#print axioms digits
 end Alias29.PairLite.Tape.P1.Compact.WidthRun26B2

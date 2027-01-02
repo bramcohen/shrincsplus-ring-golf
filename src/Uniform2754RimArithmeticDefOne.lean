@@ -46,5 +46,4 @@ theorem massOne_pool (c i : ℕ) (hc : c ≤ 77) :
   rw [massOne_eq c i hc]
   exact massOpened_eq (fun p => (kernel p c 1 i : ℤ))
 
-#print axioms massOne_pool
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

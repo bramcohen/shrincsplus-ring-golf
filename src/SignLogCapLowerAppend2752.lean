@@ -48,5 +48,4 @@ theorem Resident.append_finish (a : Resident l j n s ps ends) (b : Resident l k 
     tag_finish pos lazyMode kept (by rw [node]; exact low) next other
   exact ⟨u,t,_,run.trans last,by omega,out,theirs,.inr ⟨back,write,done,ours⟩⟩
 
-#print axioms Resident.append_finish
 end Alias29.U2752.LogHeap.Meter

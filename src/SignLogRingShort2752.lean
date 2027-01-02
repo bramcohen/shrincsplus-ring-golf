@@ -60,7 +60,4 @@ theorem copy_run (q : Hash) (pc : s.pc = 0x6cf8) (base : s.getReg .x2 = 0x18d0)
   rw [same_end old allSteps] at out
   exact ⟨t,(((beginRun.trans siblings).trans setSize).trans labels).weaken (by omega),out⟩
 
-#print axioms sibling_other
-#print axioms setup_other
-#print axioms copy_run
 end Alias29.U2752.Signer.Scan.Row2.LogCharge

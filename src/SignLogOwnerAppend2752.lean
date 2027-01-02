@@ -51,7 +51,4 @@ theorem CommonRecords.append (f : CommonRecords h c s t)
     · exact (right x old).2.trans ((f.child x old).trans (left.child x old).symm)
     · exact ptr
 
-#print axioms CommonRecords.empty
-#print axioms Occupied.append_cases
-#print axioms CommonRecords.append
 end Alias29.U2752.Signer.Scan.PathWire

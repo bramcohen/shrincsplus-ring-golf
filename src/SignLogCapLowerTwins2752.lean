@@ -44,5 +44,4 @@ theorem scan (site : Site b i) (installed : CodeAt SignerLog.image (loc b (i+54)
   · intro z hz
     rw [w.mem,kept .x4 (by decide),if_neg hz]
 
-#print axioms scan
 end Alias29.U2752.OwnerMatched.Meter

@@ -324,7 +324,4 @@ theorem partner_step (c : CodeAt im base TopSeek.code) (pc : s.pc = loc base 24)
         rw [this]
         exact (queue_odd e hY hX).symm
 
-#print axioms scan_run
-#print axioms partner_step
-
 end Alias29.U2752.Top.Mem

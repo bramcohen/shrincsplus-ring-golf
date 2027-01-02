@@ -1,6 +1,5 @@
 import SignLogOfferReserve2752
 
-
 /-! See docs/reduction/SignLogOfferLoop2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.Offers
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
@@ -20,7 +19,6 @@ open Uniform2752.Digest (Place)
 open Attached.Route.LowerCall (Safe Preserved Environment Stop End Again slots kept)
 open Stores.UpperOffer.Callback (Back Completed Decision)
 variable {l : Layer} {s t u : MachineState} {h : Hash} {p : Place}
-
 
 open Stores.UpperOffer.Callback (drawn)
 

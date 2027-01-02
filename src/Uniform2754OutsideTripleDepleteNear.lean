@@ -113,6 +113,5 @@ theorem denseNear (nn : ∀ a, 0 ≤ W a)
   rw [←init]
   exact denseConditional nn P ht hn
 
-#print axioms denseNear
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

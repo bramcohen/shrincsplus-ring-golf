@@ -170,6 +170,4 @@ theorem Inputs.reveal (a : Inputs l r k p s) (path : Lower.Output (lower l) r k 
   rw [← mark_eq a path hi]
   exact marks i hi
 
-#print axioms Inputs.after_dispatch
-#print axioms Inputs.reveal
 end Alias29.U2752.Signer.Scan.Attached

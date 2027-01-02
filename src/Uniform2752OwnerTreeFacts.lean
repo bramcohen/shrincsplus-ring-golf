@@ -94,11 +94,4 @@ theorem owner_loss_of_covers (A : Scan merkleNodeOf rsd) (short collision : Orc 
 theorem ownerCovers_false (A : Scan merkleNodeOf rsd) (collision : Orc Node Ans (tr 4) → Prop) :
     OwnerCovers A (fun _ => False) collision := fun _ h => h.elim
 
-#print axioms fts_is_tr
-#print axioms spine_searched
-#print axioms spine_priced
-#print axioms profile_priced
-#print axioms searched_ne_priced
-#print axioms tr_ne_priced
-#print axioms owner_loss_of_covers
 end Uniform2752.OwnerTreeFacts

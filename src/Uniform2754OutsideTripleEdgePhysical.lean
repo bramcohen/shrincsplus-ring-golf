@@ -92,7 +92,6 @@ theorem physicalScan (S : Finset (Fin n)) (b g : ℕ) (hb : b ≤ 1024)
     obtain ⟨y,l,t,p⟩ := run b le_rfl (by omega)
     exact ne ⟨y,mem_filter.mpr ⟨mem_Ico.mpr ⟨l,by omega⟩,p⟩⟩
 
-
 theorem physical (d : deepAt 0 k n a r) (hn : n ≤ 28) :
     Chain k r a univ 0 (Wave.window n (cap n) 35 1024) := by
   let p := Event.tapes k a
@@ -128,6 +127,5 @@ theorem physical (d : deepAt 0 k n a r) (hn : n ≤ 28) :
   exact (firstCone k a r d 10 (by decide) z (by omega) (show z<1024 by omega)).resolve_left
     (fun e => bad ⟨z,zl,zu,hit _ e⟩)
 
-#print axioms physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Edge

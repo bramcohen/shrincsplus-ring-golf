@@ -109,7 +109,4 @@ theorem Ports.other (r : Ports s) (a : Answer) (w : Word)
 theorem Ports.frame (r : Ports s) (a : Answer) : Frame s (writeHash s a) :=
   ⟨fun _ _ => rfl, fun w h => r.other a w (by omega)⟩
 
-#print axioms Packet.header
-#print axioms Ports.reply
-#print axioms Ports.frame
 end Alias29.U2752.LeafDispatch

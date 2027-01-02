@@ -76,8 +76,4 @@ theorem last (d : After z pk a w 3 s) :
     d.records.fixed.quotient _ d.key
   rw [keep 4384 (by decide) (by decide),m.token]
 
-#print axioms start
-#print axioms Saved.keep
-#print axioms lower
-#print axioms last
 end Alias29.U2752.Verifier.LayerBudget

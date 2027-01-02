@@ -13,28 +13,18 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 open _root_.Alias29.CDF
 variable (b : Fin 11) (c u k : ℕ) (p : Bool → ℕ) (m : Mask) (t : Quad) (R : ℕ)
 
 open _root_.Alias29 RapidRank
 variable (T L : ℕ) (d : Mask) (neg : Bool)
-
-
-
-
-
 
 variable (i flag : Bool)
 def lastCoeff (s : ℕ) :=
@@ -124,7 +114,6 @@ theorem channelMerge (s : ℕ) (h : s<populationSize k p+1) :
   · simp [Kernel.lineItem,z,z.ne_empty]
   simp [Kernel.lineItem,not_nonempty_iff_eq_empty.mp z]
 
-
 def fourth (e l s : ℕ) :=
   let read := fun a => Kernel.fetch 16 8 e l (28-(e+l)) i true a k s
   if s ≤ k+e+l then (if flag then read 2 else read 0 + 2*read 1) else 0
@@ -145,7 +134,6 @@ theorem priceAtLast (hb : 8 ≤ b.val) (e l : ℕ) (h : k+e+l ≤ 28) (s : Fin 2
     <;> rfl
   rfl
 
-#print axioms priceAtLast
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

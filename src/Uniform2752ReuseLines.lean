@@ -110,12 +110,9 @@ theorem excessAt (s : ℕ) (hs : s < C+C) (k : ℕ) :
     have li : i < C := by omega
     by_cases p : s%2=0 <;> simp [opposite,p,li,lt] <;> omega
 
-#print axioms moments
-#print axioms excessAt
 end
 end Uniform2752.Reuse
 end
-
 
 section
 -- generic line envelope
@@ -199,8 +196,6 @@ theorem Line.paid {S : ℕ} (hS : 0 < S) {l : Line} (pos : 0 < l.scale) {C m T b
   field_simp
   linarith only [real]
 
-#print axioms envelope
-#print axioms Line.paid
 end
 end Uniform2752.Reuse
 end

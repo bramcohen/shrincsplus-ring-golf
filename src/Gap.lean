@@ -90,7 +90,5 @@ theorem afterDeparture (v x : Path) (n j : ℕ) (h : n+1+j≤44) (h8 : j≤8)
   rcases u with k|k
   · exact gapQuiet v x _ _ h h8 _ (w.trans k) (by omega)
   · exact gapQuiet v x _ _ h h8 _ (w.trans k) (by omega)
-#print axioms quietTop
-#print axioms afterDeparture
 end
 end Short2755.Primary.Trio.Track

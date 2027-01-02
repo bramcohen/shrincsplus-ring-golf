@@ -234,7 +234,6 @@ private theorem skip_mass_avg (fs : History Digest.Place) (hj : fs.length < 26) 
   refine le_trans (le_of_eq ?_) (sub_le_sub_left (c1.trans c2) 1)
   congr!
 
-
 theorem moves_avg (cj : RunJobAvg s m D mark visit) (loaded : Loaded s m) :
     (cj.access).Moves (RetryPrefix.attempt (job mark visit) m s D (2^25)) (2^25) 26 := by
   have len : (2^25 : ℕ) ≤ 2^64 := by decide +kernel
@@ -258,7 +257,6 @@ theorem moves_avg (cj : RunJobAvg s m D mark visit) (loaded : Loaded s m) :
   refine ⟨Refresh.Free.previous same' grown, ?_⟩
   exact Refresh.Free.step_run same' (table_visible len n x) (table_visible len n y)
     (cj.move_covers n k fs x ready j g next) loaded len hn
-
 
 /-- The two local rates at every ready history. The retry half takes the average (`avg`) in place of
 `fresh_visit`. -/
@@ -362,18 +360,6 @@ theorem Gate.fresh_avg {lost : OracleComp HashSpec Bool} {base : Set D}
 
 end
 
-#print axioms retried_cases
-#print axioms mean_eq_pr
-#print axioms FreshVisitAvg.mono_ready
-#print axioms FreshVisitAvg.flat
-#print axioms FreshVisitAvg.pr_le
-#print axioms disjoint_lockedRun_of_failed
-#print axioms moves_avg
-#print axioms rates_avg
-#print axioms gives_up_avg
-#print axioms gives_up_strong_avg
-#print axioms FreshVisitPointwise.avg
-#print axioms Gate.fresh_avg
 end
 end Avg2
 end Uniform2752.GiveUp

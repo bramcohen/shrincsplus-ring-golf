@@ -70,7 +70,6 @@ theorem direct (r : Receipt (Event.width k) F) :
   have off : Reentry.tariff k (Load.unitCap k) v = 0 := if_neg hu
   rw [mul_eq_zero_of_left off _,mul_eq_zero_of_left off _]
 
-
 theorem cell (hn : 0 < n) {G : ℕ → Table (Fin n)} (r : Receipt (Event.width k) G) :
     (avg (fun b : Build k n => Load.linearFee (Reentry.physical k hn b)) ≤
       avg (fun a : Bucket n => additional k a) + Load.unitCap k * rate (Event.width k) G 0) ∧
@@ -103,6 +102,5 @@ theorem totals (P : Plan) (r : ∀ k i, Receipt (Event.width k) (P k i)) :
   rw [tableSplit,←tablePlus]
   exact tableMono fun k i => (cell k (Nat.succ_pos i.val) (r k i)).2
 
-#print axioms totals
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins

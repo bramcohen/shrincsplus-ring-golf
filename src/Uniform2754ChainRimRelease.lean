@@ -81,6 +81,5 @@ theorem directSlot (ok : Well 7 g) {p : H → Run} (hr : p ∈ Wide.available u 
   apply slotBound hu hi (by omega)
   rcases hw with rfl|rfl <;> decide
 
-#print axioms directSlot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

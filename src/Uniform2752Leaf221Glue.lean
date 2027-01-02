@@ -92,6 +92,4 @@ theorem certificate_2752_of_leaf {A Salt Body : Type} {ordinary : ℕ} {kg sg vf
   Alias29.U2752.certificate_of_paths ks ss vs k m a
     (security_of_leaf (Alias29.U2752.submission kg sg vf) winProb link leaf floor)
 
-#print axioms security_of_leaf
-#print axioms certificate_2752_of_leaf
 end Uniform2752.Leaf221Glue

@@ -175,11 +175,5 @@ theorem Chosen.cost_table {Out : Type} {T : Tariff}
   exact live.add_counts ((HalfDecode.from_counts ht0).preserve
     (fun a ha => frame a (by have := ha.bounds; omega)))
 
-#print axioms Chosen.cost_table
-#print axioms Paying.ht0
-#print axioms records_withCounts
-#print axioms Chosen.execute_table
-#print axioms Live.ht0_frame
-#print axioms Live.failed_table
 end Scan
 end Alias29.U2752.Signer

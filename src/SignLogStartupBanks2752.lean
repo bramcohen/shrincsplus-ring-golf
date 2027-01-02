@@ -26,7 +26,6 @@ theorem installedBanks {entry s : MachineState} {sk : SecretKey} {msg : Message}
   rw [inv.ret,inv.base] at loaded
   exact ⟨w,i,j,runs inside run,hi,hj,loaded,banks boot⟩
 
-#print axioms installedBanks
 end Alias29.U2752.SignerLog.HT3Clear
 
 namespace Alias29.U2752.LogCap.Banks
@@ -71,6 +70,4 @@ theorem firstFromSeek (installed : Windows SignerLog.image)
   obtain ⟨z,link,scan,last⟩ := first_exact installed start.1 d zero counts path high seed stored pads
   exact ⟨z,link,scan,last.lower start.2⟩
 
-#print axioms beforeResume
-#print axioms firstFromSeek
 end Alias29.U2752.LogCap.Banks

@@ -67,7 +67,4 @@ theorem terminal (offer : Offer l s) (route : Route l r n p s)
   obtain ⟨t,_,_,_,_,_,cap,back,opened,run⟩ := dispatch offer route records hit good
   exact close run (OwnerCodec.terminal back opened hash) cap
 
-#print axioms dispatch
-#print axioms selected_tail
-#print axioms terminal
 end Alias29.U2752.Signer.Scan.OwnerFinish

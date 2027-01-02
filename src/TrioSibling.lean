@@ -34,6 +34,5 @@ theorem uniformSiblings (h : LastPair i p q) {n : ℕ} (hn : n ≤ 18) {z : ℚ}
   apply umean_mono
   intro E
   rw [splitTerm i _ R p q h,(counts E).1,(counts E).2,fixed]
-#print axioms uniformSiblings
 end
 end Short2755.Primary.TrioCross

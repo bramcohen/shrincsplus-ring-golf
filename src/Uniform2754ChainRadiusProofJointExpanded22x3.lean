@@ -9,5 +9,4 @@ def full3 : List Nat := eval% longWords 3
 theorem exact3 : ∀ i : Fin 8,
     fold22 22 (2^1440) true (slots22 3) (15+i.val) =
       full3[15+i.val]?.getD 0 := by decide +kernel
-#print axioms exact3
 end RadiusMini.Extended

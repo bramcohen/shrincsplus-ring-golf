@@ -79,5 +79,4 @@ theorem all_batches {H : ℕ} (B : Bank H) (K : Bank (H-2)) (A : ℕ) (T : Momen
     batch (jobs B K u) (work A T c h) 0 n = block [H,H-1,H-2,H-2-1] A T u c h := by
   rw [batch,List.drop_zero,List.take_of_length_le hn,jobs_eq,replayBlock_eq,joinedPool_eq]
 
-#print axioms all_batches
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

@@ -75,7 +75,4 @@ theorem VectorRun.run {start d : Fin n → Nat} (x : VectorRun image c start d A
   have all := (run s (x.entry s hs)).bind (fun t ht => Segment.next (x.done t ht))
   simpa only [Nat.add_zero, Charges.total] using all
 
-#print axioms sequence
-#print axioms Chain.run
-#print axioms VectorRun.run
 end Alias29.U2752.VerifyChains

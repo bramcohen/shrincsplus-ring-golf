@@ -136,19 +136,4 @@ theorem old_tables_agree_low :
     _root_.Alias29.Images.FieldTree.Pre.htCarryT 1 = carryT 1 := by
   decide
 
-#print axioms htV_eq_newV
-#print axioms layer_target
-#print axioms htV_eq_data
-#print axioms htV_list
-#print axioms carryT_eq_newCT
-#print axioms carryT_eq_data
-#print axioms nHtx_eq_data
-#print axioms nHtx_card
-#print axioms census_row
-#print axioms offers_eq_data
-#print axioms layer_widths
-#print axioms firstWidth_eq_width
-#print axioms layer_first_width
-#print axioms old_tables_differ
-#print axioms old_tables_agree_low
 end Uniform2752.SignerTables

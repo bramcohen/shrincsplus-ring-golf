@@ -57,8 +57,6 @@ theorem rearSum_eq (W : ℕ → Mask → ℕ) :
   have hh : c ≤ j+b := Nat.lt_succ_iff.mp (mem_range.mp hc)
   simp only [chargeAt,pulseCell _ _ _ _ _ c _ _ (Nat.le_of_not_gt hc') hh]
 
-#print axioms maskSum_eq
-#print axioms rearSum_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

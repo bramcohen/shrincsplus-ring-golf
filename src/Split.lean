@@ -54,6 +54,4 @@ theorem allSplits (p : Pth U) (f : Pth U → ℚ) (k : ℕ) (hk : k ≤ 13) :
   have t := sum_Ico_eq_sub hk (f:=fun n => weight p f n - weight p f (n+1))
   rw [t,sum_range_sub',sum_range_sub']
   linarith only [a 13,a k]
-#print axioms first
-#print axioms allSplits
 end Short2755.Primary.Deep

@@ -78,6 +78,5 @@ theorem planModel (h : ordinaryTarget x seven) (early : t.val<2 → M=∅) :
     rw [if_neg (mt c.2.mp y)] at e
     rw [if_neg y];exact e
 
-#print axioms planModel
 end
 end Short2755.Primary.Trio.Track.Block

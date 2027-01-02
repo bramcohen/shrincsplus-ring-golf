@@ -6,8 +6,6 @@ noncomputable section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 22000
 
-
-
 def modeWord (u b k : ℕ) (n : Bool → ℕ) (i j : Bool) (s : ℕ) (h : Bool) (t : Fin 4) :=
   ∑ d : Mask, if pending d = h ∧ paid j d = true then
     let m := needMask i d
@@ -46,6 +44,5 @@ theorem rankFold (u b q : ℕ) (w : Window) (i j : Bool) (n : Bool → ℕ) (F :
   refine sum_congr rfl fun s _ => ?_
   exact (modeSum u b w.k n i j s (fun h t => F h true
     (fullStep w q (populationSize w.k n) s t))).symm
-#print axioms rankFold
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

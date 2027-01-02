@@ -93,6 +93,4 @@ theorem Ranges.of_layout (k : Fin 4) (ok : ∀ i, i < 144 → v i < capacity k i
     (ok 138 (by decide)).trans_eq ring,(ok 139 (by decide)).trans_eq top,
     fun j => (ok _ (by omega : 140+j.val < 144)).trans_eq (leaf j)⟩
 
-#print axioms Ranges.winning
-#print axioms Ranges.of_layout
 end Alias29.U2752.Signer.Scan.OwnerFinish

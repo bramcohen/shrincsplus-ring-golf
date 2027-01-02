@@ -3,7 +3,6 @@ import Uniform2754LateWeightedDirect
 /-! The second draw may have one fewer slot than the first draw. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 variable {A : Tariff} {D : Grid} {s : State} {r : Row} {t n b : ℕ} {a c : Bool}
 
 def pairFee (B : Stage) (s : State) (n : ℕ) (a c : Bool) :=
@@ -41,5 +40,4 @@ theorem second_sum (ok : A.Good) (gd : D.Good) (le : t ≤ r.last) (h : Valid r 
     exact mul_nonneg hc (mul_nonneg (mul_nonneg hp (draw_nn ok.u gd.l _ _))
       (draw_nn ok.u gd.l _ _))
 
-#print axioms second_sum
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

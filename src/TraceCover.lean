@@ -42,8 +42,5 @@ theorem direct (hi : layer i = 0) :
       bill i x (fun n j => best (Cert.exactMean n) (rho^j*(base i*RootSize.second n))) :=
   average i x (fun n j => best (Cert.exactMean n) (rho^j*(base i*RootSize.second n))) hi
 
-#print axioms positiveCover
-#print axioms average
-#print axioms direct
 end
 end Short2755.Primary.Trio.Track

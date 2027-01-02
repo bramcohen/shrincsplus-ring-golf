@@ -208,8 +208,6 @@ def ThresholdsFor (S : ℕ) (d0 d1 d2 d3 k0 k1 k2 k3 : ℕ) : Prop :=
   fits S 32 180 k0 d0 = true ∧ fits S 56 263 k1 d1 = true ∧
   fits S 128 543 k2 d2 = true ∧ fits S 256 1492 k3 d3 = true
 
-#print axioms total_eq
-#print axioms overhead_ok
 end Uniform2752.Reuse
 end
 section
@@ -304,7 +302,6 @@ theorem sheet {S : ℕ} {ls : List Line} {m d extra n : ℕ} {rs : List PrefixRo
     · omega
     · simpa only [Nat.zero_add, List.getD_cons_succ] using (h i (by omega)).2
 
-#print axioms sheet
 end
 end Uniform2752.Reuse
 end

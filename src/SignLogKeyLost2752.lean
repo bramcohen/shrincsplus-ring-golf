@@ -13,5 +13,4 @@ theorem lost_words (sk : SecretKey) : QAll KeyWord (plan.lost sk) := by
   rw [Keygen.Plan.lost, model]
   exact qall_map _ _ _ (qall_map _ _ _ (qall_root_layer Top.scanFull sk Top.word_scan))
 
-#print axioms lost_words
 end Alias29.U2752.KeygenTie

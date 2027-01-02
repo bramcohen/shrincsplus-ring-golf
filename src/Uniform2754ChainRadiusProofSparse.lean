@@ -87,7 +87,6 @@ theorem skip {f : ℕ → ℕ → Move} {n h k b : ℕ} {g : List ℕ → ℚ}
             limit (List.replicate m h ++ a) (by simp;omega)),zero_div]
       simp [hk] at test
 
-#print axioms skip
 end Sparse
 end Duty
 end

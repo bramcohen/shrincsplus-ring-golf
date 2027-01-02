@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
@@ -45,7 +44,6 @@ theorem valid_child (sound : SoundTrace k q) (hj : j < 44) (le : t ≤ j)
     intro pos
     exact (bg i pos).symm.trans (cg i pos)
 
-#print axioms valid_child
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

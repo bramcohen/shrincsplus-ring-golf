@@ -682,6 +682,4 @@ theorem rootBound_of_checkAllTriples132 (hok : checkAllTriples132 = true) : Root
   · exact checkTripleDP_sound (Or.inr (Or.inr rfl)) lo hn hc hi.1.2
   · exact checkTripleDP_sound (Or.inr (Or.inr rfl)) lo hn hc hi.2
 
-#print axioms rootBound_of_checkAllTriples132
-
 end Uniform2754.LateProduct.FastDP

@@ -169,12 +169,4 @@ theorem failure_tail (v : Valid visit safe fuel slots form)
       (pow_le_pow_of_le_one (by decide +kernel : 0 ≤ R) (by decide +kernel) hn)
       (pow_le_pow_of_le_one (by decide +kernel : 0 ≤ D) (by decide +kernel) hk)
 
-#print axioms Valid.of_absolute
-#print axioms Valid.envelope_iff
-#print axioms failure_le_table
-#print axioms failure_le
-#print axioms failure_le_absolute
-#print axioms failure_tail_absolute
-#print axioms failure_tail_absolute24
-#print axioms failure_tail
 end Alias29.SignRetry

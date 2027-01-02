@@ -41,7 +41,6 @@ def sliceNat (t : Fin 28) :=
 theorem sliceNat_eq (t : Fin 28) : sliceNat t = wordNat t := by
   simp only [sliceNat, wordNat, sliceCost_eq, sliceFront_eq, sliceEnd_eq]
 
-#print axioms sliceEnd_eq
 def sliceRow (t : Fin 28) : Bool :=
   (if 3 ≤ t.val+1 then decide (sliceNat t * 2^512 ≤ directLimit t * directDen t) else true) &&
   (if 6 ≤ t.val+1 then adaptiveWidths t else true)
@@ -56,10 +55,6 @@ theorem slice_eq : sliceCertificate = wordCertificate := by
 
 theorem slice_sound (h : sliceCertificate = true) : DirectNumerators ∧ WalkNumerators :=
   word_sound (slice_eq.symm.trans h)
-
-#print axioms sliceNat_eq
-#print axioms slice_eq
-#print axioms slice_sound
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

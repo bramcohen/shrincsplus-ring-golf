@@ -66,10 +66,6 @@ theorem carryB_le (hp : 36 ≤ p.val) (lo : 0 < d) (hi : d ≤ 45) :
   intro g hg
   rw [last_length lo hg]
 
-#print axioms offA_le
-#print axioms carried_le
-#print axioms offB_le
-#print axioms carryB_le
 end RouteDigits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -155,10 +155,5 @@ theorem guardFee_flat {θ : ℚ} (hθ : 0 ≤ θ) (c : Site) :
   mono e j v _ := guardFee_update_mono hθ c e j v
   cen e j := guardFee_update_mono hθ c e j c
 
-#print axioms guard_update_mono
-#print axioms pass_update_mono
-#print axioms pass_update_eq
-#print axioms guardFee_eq
-#print axioms guardFee_flat
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

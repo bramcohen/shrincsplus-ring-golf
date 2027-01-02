@@ -44,7 +44,4 @@ theorem massPacked_eq (c i : ℕ) (hc : c ≤ 78) :
   rw [centerPacked_eq c i hc, centerKernel, mass_bits_eq]
   simp only [kernel_bits]
 
-#print axioms costCancellation
-#print axioms costPacked_eq
-#print axioms massPacked_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

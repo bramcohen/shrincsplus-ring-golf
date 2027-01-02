@@ -136,7 +136,4 @@ theorem Trail.picked (path : Trail p l pairs s) (done : Completed (parent l) s t
   rw [Lower.children,mem]
   exact path.trail.next j hj
 
-#print axioms Preserved.frame
-#print axioms Preserved.saved
-#print axioms Trail.picked
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall

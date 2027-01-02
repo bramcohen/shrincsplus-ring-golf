@@ -60,5 +60,4 @@ theorem ownerSteps (src : Placed old bs) (dst : Placed im bs)
             exact advanceOwner (m := m) check step
         exact .step op' step (ih next (by omega))
 
-#print axioms ownerSteps
 end Alias29.U2752.SignerLog.Scan.Walk

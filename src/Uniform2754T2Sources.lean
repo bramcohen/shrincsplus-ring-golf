@@ -126,7 +126,6 @@ theorem stage_of_parts (u b q : ℕ) (p next : Menu)
   have ht := tail h w hw
   omega
 
-
 theorem terminal_bound {q : ℕ} {p : Menu} {L : Bool → Window → ℕ}
     (src : TerminalSource q L) (test : TerminalPrice q p L)
     (i : Fin 3) (h : Bool) (w : Window) (hw : domain q w) :

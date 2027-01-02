@@ -63,5 +63,4 @@ theorem jointBounds (s low : ℕ) (hl : low < 524288) :
   rw [jointCard s low hl]
   exact pairBounds s
 
-#print axioms jointBounds
 end Alt131.Bucket

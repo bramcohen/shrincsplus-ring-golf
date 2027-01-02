@@ -12,5 +12,4 @@ set_option autoImplicit false
 theorem top_frames_code : CodeAt image 0x583c HT3.Frames.code :=
   codeAt HT3.Frames.signer_at (by decide +kernel)
 
-#print axioms top_frames_code
 end Alias29.U2752.SignerLog

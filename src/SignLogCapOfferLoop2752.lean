@@ -22,7 +22,6 @@ open Attached.Route.LowerCall (Safe Preserved Environment Stop End Again slots k
 open Stores.UpperOffer.Callback (Back Completed Decision)
 variable {l : Layer} {s t u : MachineState} {h : Hash} {p : Place}
 
-
 open Stores.UpperOffer.Callback (drawn)
 
 open Attached.Route.LowerCall (Transfer)
@@ -108,6 +107,4 @@ theorem oriented_loop (search : OrientedSearch h p l I) (start : I s b o)
     exact ⟨t,(join_fixed used tail).weaken (by omega) (by omega),
       done.pre (tr.frame.trans (kept again.done))⟩
 
-#print axioms oriented_price
-#print axioms oriented_loop
 end Alias29.U2752.SignerLog.Scan.Offers

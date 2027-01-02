@@ -89,7 +89,6 @@ theorem pooledEq (R u k : ℕ) (L : Bool → ℕ) (n : ℕ) (d : Fin 4) (inc fst
   simp only [cellPrice,eligibleWeight]
   split <;> simp
 
-#print axioms pooledEq
 end Joint
 end LatePair
 end Duty

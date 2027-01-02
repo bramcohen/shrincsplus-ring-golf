@@ -119,6 +119,4 @@ theorem Joined.keep (a : Joined h q s t) (x : Word)
   exact a.inserted.mem _ (by omega) (by rw [ptr]; intro e; rw [e] at range; omega)
     (by rw [a.dst]; omega) (by intro i hi; omega)
 
-#print axioms Compared.inputs
-#print axioms PairCall.run
 end Alias29.U2752.Signer.Scan.Stores.Owner

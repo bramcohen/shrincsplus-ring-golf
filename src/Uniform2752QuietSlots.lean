@@ -88,7 +88,5 @@ theorem snd_active (k : Fin 3) (q j : ℕ) (s : Mix.State) (w : WitnessV2 k q j)
     simp only [activePairSlots, mem_filter, mem_univ, true_and]
     exact ⟨h₁, h1m⟩
 
-#print axioms support_cover
-#print axioms snd_active
 end
 end Uniform2754.ChainDetailed.Product

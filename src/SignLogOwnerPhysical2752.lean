@@ -110,7 +110,5 @@ theorem actualReady (ret : LogCap.BootProof.Returned sk m h pair tree)
   exact Stores.Owner.LogRows.Installed.normalizedPrepared (veto := c) tab pick init seek inst
     A yes no choices ring pre (Stores.Owner.LogRows.Installed.normReserve _ cost)
 
-#print axioms returnedBanks
-#print axioms actualReady
 end Alias29.U2752.SignerLog.Scan.TargetStages.Isolated
 end

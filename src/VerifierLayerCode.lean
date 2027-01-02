@@ -58,7 +58,4 @@ theorem fail : (symRun {} (part 58 3) 8408 3) = some fail.res := by rfl
 theorem arithmetic : CodeAt image 8296 DrawArithmetic.code :=
   partAt 30 26 (by decide)
 
-#print axioms partAt
-#print axioms request
-#print axioms arithmetic
 end Alias29.U2752.Verifier.LayerDraw

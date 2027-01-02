@@ -48,5 +48,4 @@ theorem fastH_eq {c k e : Nat} (i o : Bool) (hc : c < 2) (h : k+e ≤ 28) :
   have he := List.all_eq_true.mp checks e (List.mem_range.mpr (by omega))
   exact eq_of_beq (List.all_eq_true.mp he k (List.mem_range.mpr (by omega)))
 
-#print axioms fastH_eq
 end Uniform2754.LateProduct

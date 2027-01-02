@@ -163,7 +163,4 @@ theorem output (result : ∀ i, (t.getMem (BitVec.ofNat 64 (0x42000+i.val*8))).t
     digits l (selected l r).1 (selected l r).2 i) : Output l t r := by
   cases l <;> exact result
 
-#print axioms selected_spec
-#print axioms right_bound
-#print axioms output
 end Alias29.U2752.Signer.UpperDecode

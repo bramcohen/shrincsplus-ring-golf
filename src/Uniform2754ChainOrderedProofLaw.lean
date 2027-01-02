@@ -54,6 +54,5 @@ theorem stopped_eq (j g : ℕ) (F : Ticket → ℚ) (h : j+1+g ≤ 46) :
   intro e he ne
   exact if_neg fun b => ne (uniqueStop (Nat.le_of_lt_succ (mem_range.mp he))
     (Nat.le_of_lt_succ (mem_range.mp hd)) b a)
-#print axioms stopped_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

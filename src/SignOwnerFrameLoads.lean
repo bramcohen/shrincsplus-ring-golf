@@ -126,6 +126,4 @@ theorem Effect.move (store : Effect (body leaf) s t) (c : Cursor i s) (lt : i < 
     rintro x (rfl|rfl|rfl|rfl|rfl|rfl|rfl) <;> simp only [Addr.eval,E.eval] <;>
       exact away _ ha _ (by decide)
 
-#print axioms Effect.face
-
 end Alias29.U2752.Signer.Scan.Stores.Owner

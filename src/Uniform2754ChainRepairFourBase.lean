@@ -14,7 +14,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 namespace Forty
@@ -53,12 +52,10 @@ theorem pooled (T : Finset (Fin n)) : avg (demand T) = allocate due T.card := by
   unfold demand
   rw [avgLinear T.powerset (fun K v => ∑ X∈(T \ K).powerset,row T.card (K∪X) K v),←book T]
   exact sum_congr rfl fun K p => partialDue T K (mem_powerset.mp p)
-#print axioms pooled
 end Forty
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
-
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open Finset Contacts Cover Batch
@@ -171,7 +168,6 @@ theorem illuminated (p : exposedAt 40 w a t) : lit (w.site 40) 40 a t := by
   rw [zero] at e
   exact e
 
-
 theorem quiet (e : lit (w.site 40) 40 a u) (l : 40≤t) (y : t<46) (p : t<u) :
     Reentry.event a w t=.silent := by
   by_contra bad
@@ -218,8 +214,6 @@ theorem marker {j : ℕ} {x : ℤ} (p : Match z a w a' w' u) (lo : 40≤t)
   have d := (lit.unique p.early (illuminated (outerShows m lo hi g))).le
   have e := (p.post _ d (Nat.lt_succ_of_le hi)).1
   exact ⟨m.1,m.2.1,((p.base _ lo (by omega)).siteRelative lo e _).mpr m.2.2⟩
-#print axioms marker
-#print axioms guardEq
 end Match
 end Coins.Forty
 end
@@ -304,7 +298,6 @@ theorem finishRows {l : Rows (Fin n)} {f : Fin 4 → Fin n}
   obtain ⟨r,_,p⟩ := data _ j
   exact ⟨j,by rw [columnEq r,columnEq u,p.guardEq];exact m d⟩
 
-
 def runEnd (T : Finset (Fin n)) (y : Round n) :=
   ∃ l f, Finish (goal 40 y.2.1) (play ∘ y.2.2) y.1 T l f
 
@@ -320,7 +313,6 @@ theorem decoded40 (T : Finset (Fin n)) (v : DrawRanks n) (t : Tape) (a : Fin n �
   change Match _ _ _ (play (place 40 T r e i)) _ _
   simp only [place,if_pos j]
   exact matching (r:=(t,r)) (p i j).2.1 (y.2 i j) h
-#print axioms decoded40
 end Coins.Forty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
@@ -336,7 +328,6 @@ noncomputable section
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
-
 
 namespace Coins
 
@@ -411,7 +402,6 @@ theorem assigned {w : Contacts.Path} {M : Finset (Fin 4)} {D : Finset (Fin n)}
   intro i
   rw [recoverPattern]
   exact (injectSpare D f).injective.extend_apply _ _ i
-#print axioms assigned
 end Forty
 end Coins
 end

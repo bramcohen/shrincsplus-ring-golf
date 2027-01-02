@@ -92,5 +92,4 @@ theorem productJob_eq (B : Book) (A : ℕ) (T : Moments) (c h : ℕ) :
   funext j
   simp only [productJob,sumFold_eq,norm_eq,cont_eq,piece_eq,work]
 
-#print axioms productJob_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Reduced

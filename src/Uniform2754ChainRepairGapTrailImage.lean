@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest.Walk
 theorem imagePrice {A B : Type} [DecidableEq A] [DecidableEq B] (T : Finset A) (f : A → B) (V : B → ℚ)
     (nn : ∀ a∈T,0 ≤ V (f a)) :
@@ -32,7 +31,6 @@ theorem walkNN {D : Band Tile} {g stop l r : ℤ} {U : Finset Tile}
     rw [charge,List.map_cons,List.prod_cons]
     exact mul_nonneg (f.positive _ (f.contains _ h.1)) ih
 
-#print axioms imagePrice
 end Forest.Walk
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

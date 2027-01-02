@@ -50,6 +50,5 @@ theorem selection_all (big : Finset X) (N Y D h m : ℚ) (d : ℕ)
         exact single x mem
       · exact pos
 
-#print axioms selection_all
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

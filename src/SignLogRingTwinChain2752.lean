@@ -92,7 +92,4 @@ theorem chain (h : Hash) (cur : Current s t) (ps : s.pc = pc 193) (pt : t.pc = p
         exact tail a (hit.large room) (written a hit)
       · exact out.written k (by omega) a (hit.move li)
 
-#print axioms Hit.move
-#print axioms Hit.large
-#print axioms chain
 end Alias29.U2752.Signer.Scan.RingRows.Twin

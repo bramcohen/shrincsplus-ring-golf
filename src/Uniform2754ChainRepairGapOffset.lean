@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired
 variable {A : Finset (Core k)} {j b c : ℕ} {M : ℚ} {g : Status}
@@ -61,8 +60,6 @@ theorem Slice.rate (v : Slice k A w (4*b+c) M g) (hc : c<4) (ht : badge g ≠ 2)
     obtain ⟨ne,l,u,_⟩ := h _ _ _ _ rfl
     exact tierFee hi hc (by omega) e ne l u ht
   | _ => simp at rel
-#print axioms Slice.select
-#print axioms Slice.rate
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

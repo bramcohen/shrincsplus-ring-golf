@@ -84,7 +84,4 @@ theorem Dispatch.cost (r : Dispatch h q s t) :
     obtain ⟨i,o,io,lim,_,_,eq⟩ := bill
     exact ⟨i,o,io,lim,eq⟩
 
-#print axioms RootHit.dispatch
-#print axioms Dispatch.run
-#print axioms Dispatch.cost
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap.Seek

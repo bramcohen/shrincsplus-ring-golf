@@ -94,7 +94,4 @@ theorem to_seek_head_copy (live : Live entry q mark (withMemory entry q P) (n+1)
   · exact (seek.fields _ (by unfold Fields; decide)).trans ht
   · exact (seek.fields _ (by unfold Fields; decide)).trans idx
 
-
-#print axioms Ring.seek_fields
-#print axioms to_seek_head_copy
 end Alias29.U2752.Signer.Scan.Attached.Route

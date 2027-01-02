@@ -36,7 +36,6 @@ theorem keyUnique (S : Finset (Fin (load i))) (A : Finset (Item i x))
     rw [readStart,readStart,(mem_filter.mp (sub ha)).2,(mem_filter.mp (sub hb)).2]
   · exact fun t ht => congrFun (eq a ha b hb t ht) j
 
-
 def atom (a : Item i x) (d : Shifts 14) :=
   (∏ j, priceOne x (paths i x a j) seven) * productTerm (factor i x (paths i x a)) 14 0 d
 
@@ -85,7 +84,5 @@ theorem perShift (hs : chargesStage i x seven w l d) :
   rw [sum_const,nsmul_eq_mul,tableWeight,startCount,mul_assoc]
   simp [M,card_powersetCard]
 
-
-#print axioms perShift
 end
 end Short2755.Primary.Trio.Track.Sibling

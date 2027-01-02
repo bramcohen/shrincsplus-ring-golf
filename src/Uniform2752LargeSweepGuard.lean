@@ -104,6 +104,5 @@ theorem guard_exit {base src dst x t z n : ℕ}
   exact guard_apart low high (by omega : 2^n+t < x*2^n+encode n b+512)
     (by omega) (Nat.ModEq.add_left_cancel' (base * 2^n) same)
 
-#print axioms guard_exit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

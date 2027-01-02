@@ -54,10 +54,4 @@ theorem fields (h : Height) : SetupFields (rows h) (moduli h) := by
 theorem unchanged_cost (h : Height) : rowsCost (rows h) 1 = rowsCost h.rows 1 := by
   cases h <;> rfl
 
-#print axioms image_at
-#print axioms heads_at
-#print axioms valid
-#print axioms layout
-#print axioms fields
-#print axioms unchanged_cost
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

@@ -27,5 +27,4 @@ theorem refusal_prefix (r : Refusal.Row) (path : ExitLink image h w t j) (room :
     ⟨(miss.regs .x2 (by decide)).trans fr.stack,fun q hq => (mem q).trans (fr.mem q hq)⟩,
     fun q hq => (mem q).trans (keep q hq)⟩
 
-#print axioms refusal_prefix
 end Alias29.U2752.SignerLog.Scan

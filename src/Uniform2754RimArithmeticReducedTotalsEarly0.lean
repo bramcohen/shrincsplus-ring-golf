@@ -104,18 +104,4 @@ theorem StripeEarly0c4 : numerator 4 3 = (get (Rolling.lookup candidate78 4) 3 :
 theorem StripeEarly0c5 : numerator 5 3 = (get (Rolling.lookup candidate78 5) 3 : ℤ) := by
   have e : (0x77e85b6680aa94b5fdbe29973ae63f88dd106e8baa59e56fccc20390cc5bd3edce52ab9840fa3ad521e65b2c1a69422fff99cfd26ab2a3ad291b5853481664012abc6f91291c178e33a92e6f36157b1c04910eb7718bfd11179a8072bbac68b9581e7eaacb7a13c52bfda00093c4861473f9bbd28b301f234359dad785c218ae9c2cd793db568c4d3d62a63f74b5b5047b810649daa4d19e5c60fe08fb557799b2beb74be24f1f82c696b01c48a74f0dc1d516bd6555c79be6c4ae4d188a49b01f74e5e1a1e4dcd4d6dc761f4f0c7bbc0bf7156aa5c4e430f83414d38c5082128cf242fd7135062adc21b31e2a1fd1d8d3877a44f7eec171435453185664064b2f9f120bba97a16f2f17001da1a7435252cab50091173111e7cb61dd2932eb616fdb74260e33600d3958a4a7ecbe184edb8288000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 : ℤ) = (get (Rolling.lookup candidate78 5) 3 : ℤ) := by decide +kernel
   exact (earlyDone saved_eq sum456c5).trans e
-#print axioms section0
-#print axioms section48
-#print axioms section96
-#print axioms section144
-#print axioms section192
-#print axioms section240
-#print axioms section288
-#print axioms section336
-#print axioms section384
-#print axioms section432
-#print axioms StripeEarly0c2
-#print axioms StripeEarly0c3
-#print axioms StripeEarly0c4
-#print axioms StripeEarly0c5
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Reduced

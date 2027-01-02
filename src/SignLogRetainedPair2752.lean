@@ -107,11 +107,5 @@ theorem KeptHead.draws (head : KeptHead r) (f : Front x d w y u z a b) (k : Held
   · exact head.stages.one.draw head rfl
   · exact head.stages.two.draw head rfl
 
-#print axioms Retained.pair
-
-#print axioms callbackPairKept
-#print axioms StageReturn.address
-#print axioms StageReturn.draw
-#print axioms KeptHead.draws
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

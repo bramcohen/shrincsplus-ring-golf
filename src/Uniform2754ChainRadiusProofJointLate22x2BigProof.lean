@@ -12,12 +12,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
@@ -37,7 +32,6 @@ theorem ticketEq (x : Ticket) (a b c d : ℕ)
   rfl
 
 variable (L B : ℕ)
-
 
 def pile := catalogue 2 (ceilingDepth 2)
 def shape := basket (ceilingDepth 2) pile ((program 22 0).late 2) (later 22 true)
@@ -219,7 +213,6 @@ theorem valid508 : Real L B 7 508 (WarmMini.Tail.Late22x2Big.dx508 L B) := by
   · rw [lo]
     exact valid252 L B
 
-
 theorem rearPricing10 (B n : ℕ) (hn : n ≤ 14) :
     BatchMenu.back n 22 10 ({2} : Mask) true n B = WarmMini.Tail.Late22x2Big.pay 362 B n := by
   have h : Draws.ceiling (ceilingDepth 2) pile = 508 := by decide +kernel
@@ -256,8 +249,6 @@ theorem allRows10 (n s j : ℕ) (hn : n ≤ 14) (hs : s ≤ n) (hj : j ≤ n) :
     WarmMini.Tail.Late22x2Big.pay 362 (BatchMenu.radix n) n = WarmMini.Tail.Late22x2Big.expected10 n at h
   rw [backRead _ _ _ _ _ _ _ hs hj (by rw [rearPricing10 _ _ hn]; exact h.1),
     pull,rearPricing10 _ _ hn,h.2]
-
-#print axioms allRows10
 
 theorem rearPricing11 (B n : ℕ) (hn : n ≤ 14) :
     BatchMenu.back n 22 11 ({2} : Mask) true n B = WarmMini.Tail.Late22x2Big.pay 314 B n := by
@@ -296,4 +287,3 @@ theorem allRows11 (n s j : ℕ) (hn : n ≤ 14) (hs : s ≤ n) (hj : j ≤ n) :
   rw [backRead _ _ _ _ _ _ _ hs hj (by rw [rearPricing11 _ _ hn]; exact h.1),
     pull,rearPricing11 _ _ hn,h.2]
 
-#print axioms allRows11

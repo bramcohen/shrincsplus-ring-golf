@@ -10,5 +10,4 @@ set_option maxHeartbeats 2200000
 theorem installedStatement : Statement :=
   statementOfReturned (fun ret pair => signingOfReturned ret pair)
 
-#print axioms installedStatement
 end Alias29.U2752.SignerLog.CapIssue

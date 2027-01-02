@@ -61,6 +61,5 @@ theorem invoice {q : ℕ} (hq : 0 < q) (d m n : ℕ) :
   unfold requests sendRelease anyRelease
   ring
 
-#print axioms invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Age

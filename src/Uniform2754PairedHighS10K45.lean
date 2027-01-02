@@ -13,5 +13,4 @@ theorem s10k55f2 : runHit segmentG z10 55 10 2 = true := runHit_of_scalarRunHit 
 theorem s10k65f0 : runHit segmentG z10 65 9 0 = true := runHit_of_scalarRunHit rfl (by decide +kernel : scalarRunHit 16 10 73 (expand w11) z10 65 9 0 = true)
 theorem s10k65f1 : runHit segmentG z10 65 9 1 = true := runHit_of_scalarRunHit rfl (by decide +kernel : scalarRunHit 16 10 73 (expand w11) z10 65 9 1 = true)
 theorem s10k65f2 : runHit segmentG z10 65 9 2 = true := runHit_of_scalarRunHit rfl (by decide +kernel : scalarRunHit 16 10 73 (expand w11) z10 65 9 2 = true)
-#print axioms s10k45f0
 end Alias29.PairLite.Tape.P2Kernel

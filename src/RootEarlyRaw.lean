@@ -64,6 +64,5 @@ theorem goodGives : Gives (draw a) (goodDigest F o) (decode F) := by
     mul_div_cancel_left₀ _ (passPos F o).ne']
   rfl
 
-#print axioms goodGives
 end
 end Short2755.Primary.RootGame.Counter92

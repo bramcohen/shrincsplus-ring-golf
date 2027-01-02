@@ -64,6 +64,5 @@ def moments1 : Tree := (.fork 74556 (.fork 5240 (.fork 399 mom1_0 (.fork 4643 mo
 theorem moments1_ok : moments1.check (testMoment table1) = true :=
   (Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨mom1_0_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom1_1_ok,mom1_2_ok⟩)⟩),(Bool.and_eq_true _ _ |>.mpr ⟨mom1_3_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom1_4_ok,mom1_5_ok⟩)⟩)⟩),(Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨mom1_6_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom1_7_ok,mom1_8_ok⟩)⟩),(Bool.and_eq_true _ _ |>.mpr ⟨mom1_9_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom1_10_ok,mom1_11_ok⟩)⟩)⟩)⟩)
 
-#print axioms moments1_ok
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

@@ -61,6 +61,5 @@ theorem allTagged (k : Fin 3) (r : Ticket) (F : Finset (Fin n)) (ht : t ≤ 19) 
   exact mul_le_mul_of_nonneg_right (Parity.slot _ (by norm_num))
     (sum_nonneg fun _ _ => ite_nonneg (nn _ _) le_rfl)
 
-#print axioms allTagged
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -60,7 +60,5 @@ theorem continued_limit (hi : i ∈ D) (yes : (p K).continued = true)
     ∑ l, residual o B p pick extra K (seen A D t.val i) l ≤ base K := by
   exact (continued_sum o B p pick extra K _ yes ⟨_,pool_fixed A D t i hi fixed⟩ (nn K)).trans cost
 
-#print axioms position_limit
-#print axioms continued_limit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

@@ -19,5 +19,4 @@ theorem numerator_two_checked (c : ℕ) (hc : c ≤ 76) :
     later_zero u v w side u_eq v_later w_eq (side_eq sideFront_left)
       (side_eq sideFront_right) c hc).symm.trans e
 
-#print axioms numerator_two_checked
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Linear

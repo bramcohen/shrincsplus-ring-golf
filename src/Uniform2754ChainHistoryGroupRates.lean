@@ -95,6 +95,5 @@ theorem scaleBill (u b : ℕ) (s : H → Kind) (t : H → Fin 4) (G : Table H)
   unfold weight
   exact div_nonneg (sum_nonneg fun z _ => rowPos _ _ _ _ (nz _)) (by positivity)
 
-#print axioms scaleBill
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Group

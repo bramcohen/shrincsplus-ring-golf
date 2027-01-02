@@ -153,8 +153,5 @@ theorem rareSize {u b q : ℕ} {z : Count} (hs : VerifiedSize u q) (hb : b<11)
   · simp [he]
   simp only [he,Bool.false_eq_true,or_false,if_false]
   split <;> omega
-#print axioms underBroad
-#print axioms rareBound
-#print axioms rareSize
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Policy

@@ -69,7 +69,4 @@ theorem read_projection (l : Layer) (p : Place) (g : Hash) :
       (permitted (LogRows.addr (LogRows.Orders.UpperModel.index (layerNumber l)).val p)) g := by
   cases l <;> rfl
 
-#print axioms ready_of_order
-#print axioms row_index
-#print axioms read_projection
 end Alias29.U2752.SignerLog.Scan.TargetStages.Carry

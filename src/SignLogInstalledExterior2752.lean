@@ -116,9 +116,5 @@ theorem fail_raw (sk : SecretKey) (m : Message) (s : MachineState) (n : ℕ)
   rw [← visit_raw sk m _ a s n (Function.update x.2 (Refresh.pos (2^25) n) a) v]
   exact stop
 
-#print axioms raw_pair
-#print axioms paint_pair
-#print axioms visit_raw
-#print axioms fail_raw
 end Alias29.U2752.InstalledRows
 end

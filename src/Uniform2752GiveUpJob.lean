@@ -268,7 +268,5 @@ theorem gives_up_job {Out : Type} {s : MachineState} {m : Message} {mark : Diges
     (fun h => Uniform2752.Loop.local_loop (job mark visit) m s len
       (fun r => Uniform2752.Loop.message_eq loaded r) h (R.family h))
 
-#print axioms candidate
-#print axioms gives_up_job
 end
 end Uniform2752.GiveUp

@@ -12,22 +12,12 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
-
-
-
-
-
 
 open GapEdges
 
 open LateCount LateCount.Full Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
-
-
-
-
 
 open Forest Forest.Walk
 instance boundaryEq : DecidableEq Boundary := Classical.typeDecidableEq _
@@ -64,7 +54,6 @@ theorem dayCost (g : ℕ) (p : ℚ) (y : ℤ) (X Y : Finset (List Tile))
   refine sum_congr rfl fun a ha => ?_
   rw [mul_sum]
   exact sum_congr rfl fun b hb => choiceCost _ _ _ _ _ (nd a ha b hb)
-#print axioms dayCost
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

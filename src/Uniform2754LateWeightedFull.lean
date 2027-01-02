@@ -30,6 +30,5 @@ theorem val_full (y : ℕ) :
   simp only [full,Stage.full,Poly.val_sum,Poly.val_scale,F.val_ofN,val_survivor B C pos]
   rfl
 
-#print axioms val_full
 end Fast.Frame
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

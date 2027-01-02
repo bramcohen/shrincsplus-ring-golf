@@ -67,7 +67,4 @@ theorem from_draw
     Finishes h s input.2.1 (candidate h a w input.2.1) (four (charges (profileIndex a))) :=
   layers_run (LayerBudget.start d) d.pair
 
-#print axioms last_run
-#print axioms layers_run
-#print axioms from_draw
 end Alias29.U2752.Verifier.Reference

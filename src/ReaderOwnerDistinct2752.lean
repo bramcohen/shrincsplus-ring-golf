@@ -85,9 +85,5 @@ theorem tipDistinct (read : ReadsAtoms p f (z ∘ e)) (pos : (s.getMem 4320).toN
   obtain ⟨xs,ok⟩ := tips o (show j-h.count < h.count by omega)
   exact tipInjective read pos loads high lo hi (o := o) rfl ok
 
-#print axioms tipCapacity
-#print axioms orderedTip
-#print axioms tipInjective
-#print axioms tipDistinct
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel
 end

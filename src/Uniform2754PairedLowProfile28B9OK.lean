@@ -19,10 +19,7 @@ theorem checked : Verified 9 28 9 data := by
   · exact highOK2 ⟨1,by decide⟩ d i late hn
   · exact highOK4 ⟨0,by decide⟩ d i late hn
   · exact highOK4 ⟨1,by decide⟩ d i late hn
-#print axioms checked
 theorem at8 : Verified 8 28 9 data := checked
-#print axioms at8
 theorem at10 : Verified 10 28 9 data := checked
-#print axioms at10
 
 end Alias29.PairLite.Tape.P1.Compact.Profile28B9

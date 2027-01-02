@@ -57,6 +57,4 @@ def word (P : Nat → Nat) (fees payload e j : Nat) (b : Bool) : Nat :=
     (List.range 360).foldr (fun n acc =>
       field P fees scales j (n/10) (n%10) + (acc <<< 26)) 0
 
-#print axioms preserve
-#print axioms interval
 end Uniform2752DonorScale

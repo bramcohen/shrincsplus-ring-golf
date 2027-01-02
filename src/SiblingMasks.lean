@@ -62,7 +62,5 @@ theorem payAll (hi : layer i=0) (hw : realized x seven (load i) w) (target : ord
   rw [←sum_mul,stepFee,capAt,←congrArg Step.input (step a ha)]
   exact mul_le_mul_of_nonneg_right (budget _ _ _ _ t.isLt target _) (w.pos _ _ _ _ _)
 
-
-#print axioms payAll
 end
 end Short2755.Primary.Trio.Track.Sibling

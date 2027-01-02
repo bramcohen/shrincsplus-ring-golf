@@ -204,5 +204,4 @@ theorem run (pc : s.pc = 5856) :
   exact ⟨u, walkSteps.trans finish, a.push le_rfl (fun _ => rfl), rfl, cur.fromPtr, cur.toPtr,
     cur.stop, last 202 rfl, cur.base, cur.top, regs⟩
 
-#print axioms run
 end Alias29.U2752.Verifier.CopyHigh

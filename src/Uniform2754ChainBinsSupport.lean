@@ -101,7 +101,5 @@ theorem sameRate (h : SparseReceipt u D F) (i : ℕ) :
   congr 1
   exact sum_congr rfl fun K _ => by rw [onSupport u F (by decide : 0 ≤ 11) _ (h.root K)]
 
-#print axioms complete
-#print axioms sameRate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins

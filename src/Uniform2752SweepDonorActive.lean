@@ -425,9 +425,4 @@ theorem activeRoot_select_of_cert
     exact hIncome
 
 end
-#print axioms sweepBig_card
-#print axioms sweepBig_disjoint_small
-#print axioms sweepMarkers_V_eq
-#print axioms chosenInt_perm
-#print axioms activeRoot_select_of_cert
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepDonorActive

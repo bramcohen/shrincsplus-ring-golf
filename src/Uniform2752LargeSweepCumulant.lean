@@ -48,6 +48,5 @@ theorem weighted_raw (r : ℚ) (ws : List ℚ) (z : ℚ) (k : ℕ) (hk : k ≤ 4
     simp only [powerSum,List.map_cons,List.sum_cons,pow_one]
     congr 1 <;> ring
 
-#print axioms weighted_raw
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

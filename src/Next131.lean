@@ -39,9 +39,4 @@ theorem moment_ge : z 0 * ZR * Uq 0 ≥ 2^16 := by decide +kernel
 theorem denom : ∀ j : ℕ, j < 26 →
     0 < (1/ZR : ℚ) - 1 + acc - acc*j*(6/Z3) := by decide +kernel
 theorem changed (u : ℕ) : FS u = Alt131.FS u + reserve := rfl
-#print axioms ws_ok
-#print axioms ws_n
-#print axioms affine
-#print axioms level
-#print axioms moment_ge
 end SigningNext131

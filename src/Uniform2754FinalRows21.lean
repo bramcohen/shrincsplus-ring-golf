@@ -18,8 +18,6 @@ theorem outside_bound (charge : Fin 44 → ℚ)
   · intro j _ h
     have c : covers j := by simp [outsideFour] at h; unfold covers; omega
     simp [tableCost,remaining,c]
-#print axioms outside_size
-#print axioms outside_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
@@ -84,7 +82,6 @@ theorem fundedRows21 {D : Finset Query} (lower : K → ProbComp (Seed D)) (g : S
   exact fundedOccurrence21 ξ fail p Q x a keys actual trial win raw b lower g prior matchKeys trees
     (retained_bound loadCharge loads) (outside_bound layerCharge layers)
     extra early complete late corr pool low hi env staged remainder split stage left top
-#print axioms fundedRows21
 end JointServices
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

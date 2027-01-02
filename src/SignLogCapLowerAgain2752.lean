@@ -58,7 +58,4 @@ theorem resume_root (a : RootState s 0x92040 step)
     rw [eq _ (.inr rfl)]
     exact a.stepVal
 
-#print axioms ExceptRoot.linked
-#print axioms supplier_again
-#print axioms resume_root
 end Alias29.U2752.LogHeap.Meter

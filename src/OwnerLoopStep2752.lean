@@ -116,6 +116,4 @@ theorem step (site : Site b r) (pc : s.pc = loc b (r+85))
     · exact ⟨t,xs,6,st,by omega,.reset last more,regs,keep h frame,
         .again (next.trans at_compare) ⟨cur,fields,v.limit⟩ (TopBatch.Next.next_row last more)⟩
 
-#print axioms step
-
 end Alias29.U2752.OwnerLoop

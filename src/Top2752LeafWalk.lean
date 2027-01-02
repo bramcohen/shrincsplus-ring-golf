@@ -314,11 +314,4 @@ theorem walk_prices :
       walkBlocks 412 0 = 380723 := by
   decide +kernel
 
-#print axioms refresh_run
-#print axioms leaf_run
-#print axioms after_leaf
-#print axioms walk_run
-#print axioms leaves_run
-#print axioms walk_prices
-
 end Alias29.U2752.Keygen.LeafSim

@@ -97,7 +97,6 @@ private theorem slot_point (i : Word) :
   unfold point
   split_ifs <;> first | rfl | (simp only at *; omega)
 
-
 private def idx (hi tab raw : Word) :=
   hi + tab + ((raw >>> (18:ℕ)) &&& 127) +
     (((raw >>> (18:ℕ) >>> (7:ℕ)) &&& 15) * 4992)
@@ -185,7 +184,6 @@ theorem target_run {s : MachineState} {a : BitVec 256} {mark : Mark}
   · intro p
     rfl
 
-
 /-- After both comparisons the unmatched branch is at the counter
 increment. The matched one is at the jump to the coordinates call. -/
 theorem route (r : Ready entry h i s) (target : TargetReady s mark) (a : BitVec 256) :
@@ -199,11 +197,5 @@ theorem route (r : Ready entry h i s) (target : TargetReady s mark) (a : BitVec 
   rw [up] at compare
   exact ⟨_, (front.trans compute).trans compare, rfl, (f.target regs mem).setPC _,
     fun p => mem p⟩
-
-#print axioms body_at'
-#print axioms call
-#print axioms parse
-#print axioms target_run
-#print axioms route
 
 end Alias29.U2752.Signer.Scan.Log

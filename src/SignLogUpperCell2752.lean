@@ -79,10 +79,5 @@ def Atom.cell (h : Header D (index k) p (digit p (index k)) (upperDigits p (inde
     intro a b e
     exact Atom.query_inj l k p (congrArg (fun d : (drawSplit h.draw).N => d.val.val.val) e)
 
-#print axioms Atom.words
-#print axioms address
-#print axioms Atom.row
-#print axioms Atom.member
-#print axioms Atom.not_draw
 end Uniform2752.GiveUp.LogRows.Orders.UpperModel
 end

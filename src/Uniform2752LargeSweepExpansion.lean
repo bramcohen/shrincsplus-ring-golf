@@ -41,6 +41,5 @@ theorem exact_sum (w : X → ℚ) (r : ℚ) (S : Finset X) (k : ℕ) :
     simp only [ordinary,weighted]
     ring
 
-#print axioms exact_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

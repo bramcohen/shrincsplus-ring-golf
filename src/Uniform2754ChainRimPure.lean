@@ -11,9 +11,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 namespace PackedRow
 open Signed
@@ -101,8 +99,6 @@ theorem shiftedEq (ctx : Context) (d : Fin 4) {a : Scored H} (t : a.D → ℕ)
   simp only [key,Order.jointMap,input,if_true,List.map_map,Function.comp_def,pin,List.map_cons,
     List.map_nil,List.singleton_append]
 
-#print axioms plainEq
-#print axioms shiftedEq
 end PackedRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
@@ -118,13 +114,10 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 namespace PackedRow
 open Signed
-
 
 variable {g : H → Status} {r : H → Choice} {b : H → Run} {d : Fin 4} {u w : ℕ}
 
@@ -180,7 +173,6 @@ theorem onePair (p : Prices h d) (hu : Width u) (dom : Paired.History2754Arrival
   · exact firstPositive ..
   exact sum_nonneg fun _ _ => feeNN ..
 
-#print axioms onePair
 end PackedRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

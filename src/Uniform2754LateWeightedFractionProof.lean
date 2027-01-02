@@ -57,6 +57,5 @@ theorem posQ (a : F) : 0 < (a.d : ℚ) := by exact_mod_cast a.pos
   next h => exact (max_eq_right ((le_iff _ _).mp h)).symm
   next h => exact (max_eq_left (le_of_not_ge (mt (le_iff _ _).mpr h))).symm
 
-#print axioms val_plus
 end Fast.F
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

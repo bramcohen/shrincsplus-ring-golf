@@ -76,8 +76,4 @@ theorem Core.root_step (c : Core l a s) (e : ExceptRoot s t)
   refine ⟨c.toSettings.move (rs := .x1 :: TopSeek.scratch) regs
     (by intro z; cases z <;> decide),c.frames.root_step e,c.arena.root e⟩
 
-#print axioms pass_change
-#print axioms AllRows.resume
-#print axioms AllRows.root_step
-#print axioms Core.root_step
 end Alias29.U2752.LogHeap.Meter

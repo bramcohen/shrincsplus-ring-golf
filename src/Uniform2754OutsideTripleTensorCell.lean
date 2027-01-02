@@ -68,6 +68,5 @@ theorem paid18 (k : Fin 3) (j : ℕ) (h : k.val+j=2) :
     (by norm_num : (0:ℚ) ≤ 10^6))
   fin_cases k <;> decide +kernel
 
-#print axioms paid18
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Tensor

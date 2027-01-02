@@ -27,7 +27,6 @@ theorem allowedWide (q : ℕ) (hq : WideLoad q) :
     capAWide q * capB q * capCWide q ≤ squareCeilingWide q := by
   unfold WideLoad at hq; rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
 
-#print axioms allowedWide
 def freshGoalWide := ∀ D : Finset (Fin (load i)), D.card=4 → ∀ B, marked D B →
   umean (Helpers i) (fun Y => umean (Matrix (load i)) (productSquare i (mix D B Y))) ≤ squareCeilingWide (load i)
 def prefixGoalWide := ∀ E : Finset (Fin (load i)), E.card=4 → ∀ P, marked E P → ∀ S,
@@ -45,7 +44,6 @@ theorem boundTailWide (hi : layer i=0) (hq : WideLoad (load i))
   by_cases hj : j ∈ D
   · simp [mix,o,hj]
   simp [mix,o,switch,hj,switchWire,replace]
-#print axioms boundTailWide
 theorem integrateTailWide (hi : layer i=0) (hq : WideLoad (load i))
     (hD : D.card=4) (hf : umean (Helpers i) (fun Y => ((before i D B R Y):ℚ)^2) ≤
       capAWide (load i) * capB (load i)) :
@@ -65,7 +63,6 @@ theorem integrateTailWide (hi : layer i=0) (hq : WideLoad (load i))
   rw [Nat.cast_mul,mul_pow]
   exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) (Nat.cast_le.mpr top) 2) (sq_nonneg _)
 
-#print axioms integrateTailWide
 def earlyGoalWide := ∀ E : Finset (Fin (load i)), E.card=4 → ∀ P, marked E P → ∀ S,
     umean (Helpers i) (fun Y => ((earlyMax i E P S Y):ℚ)^2) ≤ capAWide (load i)
 theorem integrateBridgeWide (hi : layer i=0) (hD : D.card=4)
@@ -91,7 +88,6 @@ theorem integrateBridgeWide (hi : layer i=0) (hD : D.card=4)
   intro x
   rw [←mul_pow,←Nat.cast_mul]
   exact pow_le_pow_left₀ (by positivity) (Nat.cast_le.mpr (beforeBound i D B R hi Y x)) 2
-#print axioms integrateBridgeWide
 namespace Early
 variable {q : ℕ}
 attribute [local irreducible] shadows
@@ -121,7 +117,6 @@ theorem reduceDigitsWide (hi : layer i=0) (h : digitGoalWide (load i)) : earlyGo
     by_cases hj : j ∈ E <;> simp [raw,hj,assembleWord]
   rw [←eq]
   exact pow_le_pow_left₀ (by positivity) (Nat.cast_le.mpr (uniform i P S E (e (z,a)) hi)) 2
-#print axioms reduceDigitsWide
 def allowanceWide (q : ℕ) (r b : Bool) : ℚ :=
   (if r then (if b then if q=10 then 498 else if q=11 then 516 else if q=12 then 534 else if q=13 then 553 else if q=14 then 572 else if q=15 then 591 else if q=16 then 611 else if q=17 then 631 else if q=18 then 651 else if q=19 then 672 else if q=20 then 694 else if q=21 then 715 else if q=22 then 738 else 1 else if q=10 then 269 else if q=11 then 284 else if q=12 then 298 else if q=13 then 313 else if q=14 then 328 else if q=15 then 344 else if q=16 then 360 else if q=17 then 376 else if q=18 then 393 else if q=19 then 410 else if q=20 then 427 else if q=21 then 445 else if q=22 then 464 else 1) else if q=10 then 452 else if q=11 then 503 else if q=12 then 553 else if q=13 then 603 else if q=14 then 653 else if q=15 then 702 else if q=16 then 752 else if q=17 then 802 else if q=18 then 852 else if q=19 then 903 else if q=20 then 954 else if q=21 then 1005 else if q=22 then 1056 else 1)/100
 def budgetWide (q : ℕ) := 64 + (4*(allowanceWide q false false+allowanceWide q false true) +
@@ -129,14 +124,11 @@ def budgetWide (q : ℕ) := 64 + (4*(allowanceWide q false false+allowanceWide q
 theorem positiveWide (q : ℕ) (r b : Bool) : 0 < allowanceWide q r b := by
   unfold allowanceWide
   cases r <;> cases b <;> simp only [if_true, Bool.false_eq_true,if_false] <;> split_ifs <;> norm_num
-#print axioms positiveWide
 theorem tripleBudgetWide {q : ℕ} (hq : WideLoad q) :
     budgetWide q ^ 2 ≤ capAWide q := by unfold WideLoad at hq; rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
-#print axioms tripleBudgetWide
 theorem subBudgetWide {q : ℕ} (hq : WideLoad q) (r b : Bool) :
     major (output q r b) (input q r) (ls r) (ys r) ≤ allowanceWide q r b ^ 2 := by
   unfold WideLoad at hq; rcases hq with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> cases r <;> cases b <;> decide +kernel
-#print axioms subBudgetWide
 section
 variable (D : Finset (Fin q)) (p : Fin q → ℕ) (c : Fin q) (b : Bool)
 theorem centerBoundWide (hq : WideLoad q) (hD : D.card=4) (hp : ∀ j, p j<4194304) :
@@ -146,7 +138,6 @@ theorem centerBoundWide (hq : WideLoad q) (hD : D.card=4) (hp : ∀ j, p j<41943
   apply le_trans _ (averageLast _ _ (endStats D p c b (fun _ => 0) hD c).nn
     (startStats D p c hD 0).nn _ _ _ _ (meanL D p c b hD) (meanY D p c b hD))
   exact umean_mono fun a => sumStart D (replaced D p c a) c b hD (replacedSmall D p c a hp)
-#print axioms centerBoundWide
 end
 section
 variable (D : Finset (Fin q)) (p : Fin q → ℕ)
@@ -163,7 +154,6 @@ theorem usedWide (hD : D.card=4) : 64+(∑ c, usageWide D c)=budgetWide q := by
     card_compl,Fintype.card_fin,hD,budgetWide]
   norm_num
 
-#print axioms usedWide
 theorem digitsWide (hq : WideLoad q) : digitGoalWide q := by
   intro E hE P hp
   have a (c) (_ : c ∈ univ) : 0 < usageWide E c := add_pos (positiveWide _ _ _) (positiveWide _ _ _)
@@ -189,10 +179,8 @@ theorem digitsWide (hq : WideLoad q) : digitGoalWide q := by
     exact digitSmall _
   exact pow_le_pow_left₀ (Nat.cast_nonneg _) (group E _ hE small) 2
 
-#print axioms digitsWide
 theorem earlyClosedWide (i : Fin 31) (hi : layer i=0) (hq : WideLoad (load i)) :
     earlyGoalWide i := reduceDigitsWide i hi (digitsWide hq)
-#print axioms earlyClosedWide
 end
 end Early
 
@@ -211,9 +199,6 @@ theorem early8 : earlyGoal 8 := by
   exact (Early.earlyClosedWide 8 (by decide) (by decide) E hE P hP S).trans
     (show capAWide (load 8) ≤ capA (load 8) by decide +kernel)
 
-#print axioms early6
-#print axioms early7
-#print axioms early8
 end Window
 end
 end Short2755.Primary.TrioCross

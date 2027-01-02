@@ -78,7 +78,6 @@ theorem groupBound (h : Paired.History2754Arrival.domain 8 g) (m : Mask) (u k : 
     by_contra ok
     exact sub (by rw [←(mem_filter.mp hz).2,←(same g z u).1];exact member (permits ok))
   rw [off,zero_mul]
-#print axioms groupBound
 end Early
 end Cohorts
 end Seam.PhysicalSum.Bands

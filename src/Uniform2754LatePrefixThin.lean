@@ -64,5 +64,4 @@ theorem thinMarked (active marked : Finset I) (sub : marked ⊆ active)
   · intro s hs
     rw [(mem_filter.mp hs).2]
 
-#print axioms thinMarked
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

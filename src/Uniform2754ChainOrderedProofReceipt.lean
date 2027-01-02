@@ -58,7 +58,6 @@ theorem sparsity {H : Ticket → Prop} (stable : Exposed k j H) :
     rw [←Wide.extract k x.1 j x.2 bd,←Wide.extract k y.1 j y.2 bd,e]
   rw [show 44-j=0 by omega,pow_zero,mul_one]
   exact Nat.cast_le.mpr (card_le_card sub)
-#print axioms sparsity
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 
@@ -154,7 +153,6 @@ theorem Cold8.input (total : (U.card:ℚ) ≤ A) :
   simp only [sum_boole,if_true]
   refine (sum_le_sum (fun c _ => h.pin he c)).trans ?_
   rw [sum_const,card_univ,cardColumn,nsmul_eq_mul,Nat.cast_ofNat,mul_comm]
-#print axioms Cold8.input
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 
@@ -230,8 +228,6 @@ theorem actualDemand (lo : j ≤ 35) (a : Fin n) (X : Bucket n)
     ((Event.path k (X a)).site (36+g.val+1+l)) (1024+z)
   rw [←eq.1,eq.2]
   exact atTarget ..
-#print axioms coldTicket
-#print axioms actualDemand
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 
@@ -332,7 +328,5 @@ theorem markerInput {z g i : ℕ} (lo : 32 ≤ p.val) (hi : p.val ≤ 35)
   have u : 8 ≤ farAge p i ∧ farAge p i ≤ 10 := by unfold farAge;split_ifs <;>omega
   refine ⟨by omega,div_le_div_of_nonneg_left (by norm_num) (by positivity) ?_⟩
   exact pow_le_pow_right₀ (by norm_num) (by omega)
-#print axioms freshInput
-#print axioms markerInput
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

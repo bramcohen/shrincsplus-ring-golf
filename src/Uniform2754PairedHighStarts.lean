@@ -49,7 +49,5 @@ theorem chargeFromContinuations (h : Continuations) :
     largeBill (during (scaled bothRate)) * 10^6 ≤ 83014594/10^6 :=
   direct (certified h)
 
-#print axioms startsFit
-#print axioms chargeFromContinuations
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh

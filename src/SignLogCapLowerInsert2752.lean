@@ -34,5 +34,4 @@ theorem Bank.run (a : Bank s head live ps ends) (site : Site im)
       a.insert out ok ⟨node,fits,space k,zero⟩ space old new⟩
   exact Or.inl (out.miss ok)
 
-#print axioms Bank.run
 end Alias29.U2752.LogHeads.Append

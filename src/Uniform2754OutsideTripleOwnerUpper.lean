@@ -80,6 +80,5 @@ theorem keyUnique (hc : c<6) (h : fixed k (t+10) x z) (g : fixed k (t+10) y z)
   have b := congrFun bits ⟨i.val-(t+1+c),by omega⟩
   simpa only [read,show t+1+c+(i.val-(t+1+c)) = i.val by omega] using b
 
-#print axioms keyUnique
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Owner

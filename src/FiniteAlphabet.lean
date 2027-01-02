@@ -51,7 +51,5 @@ theorem finitePays (h : ordinaryTarget x seven) (hi : layer i=0)
     exactBill i x last ≤ total (load i) seven (finiteKernel (load i) seven) last :=
   realizationPays i x seven _ (finiteReady (load i) seven x h) h hi last nn
 
-#print axioms finiteStages
-#print axioms finitePays
 end
 end Short2755.Primary.Trio.Track.Block

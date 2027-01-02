@@ -71,10 +71,4 @@ theorem to_owner₃ (s : MachineState) (hp : s.pc = 0x7310#64) :
   site (CodeAt.of_take (by decide) (by decide) (by decide) rfl) (by decide) rfl ⟨rfl, rfl⟩
     (fun r => by cases r <;> rfl) rfl rfl s hp
 
-#print axioms to_check
-#print axioms to_branch
-#print axioms to_owner₁
-#print axioms to_owner₂
-#print axioms to_owner₃
-
 end Alias29.U2752.SignerLog.Log

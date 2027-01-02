@@ -56,6 +56,5 @@ theorem indexedStep [DecidableEq X] (hu : Width u) (hw : (w.site 0).val < u) (hb
   unfold L
   rw [←mul_sum]
   exact mul_le_mul_of_nonneg_left (v t) (by unfold Masks.ind;split <;> norm_num)
-#print axioms indexedStep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

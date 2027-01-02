@@ -553,5 +553,4 @@ def rates (e : ℕ) : ℕ → Bool → Raw :=
   if e = 20 then rates20 else
   rates33
 
-#print axioms rates
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Recorded

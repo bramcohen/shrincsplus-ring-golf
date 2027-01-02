@@ -75,6 +75,4 @@ theorem window {sig : Bytes 2752} (buf : readBuffer s 80 2752 = sig)
     mem _ (by omega), mem _ (by omega), mem _ (by omega)]
   exact h
 
-#print axioms slice
-#print axioms window
 end Alias29.U2752.Verifier.Extract

@@ -54,5 +54,4 @@ theorem verified (t : ∀ f, f < 3 → checkTail u b B A k f D (q+1-k-D) = true)
   simp only [cell,canonEq,memoEq,eq] at e
   simp only [joined,canonEq]
   exact e
-#print axioms verified
 end Alias29.PairLite.Tape.P2Kernel.Tile

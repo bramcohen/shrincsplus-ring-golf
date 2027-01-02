@@ -72,6 +72,5 @@ theorem Population.sideWithReturns {b : Bucket n} {xs zs : List (Cover.Mark (Fin
     exact (v.stay a m).later (Nat.le_add_right ..)
   refine le_trans ?_ (sideShape desc listed le_rfl (by omega) (fun a _ => by rw [he]) early)
   exact probMono fun c h => ⟨h,h.2⟩
-#print axioms Population.sideWithReturns
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

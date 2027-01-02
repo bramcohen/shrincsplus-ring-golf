@@ -121,9 +121,5 @@ theorem inputs (e : DrawEntry.Entry s a l p) (fields : FixedWire.Fields s w)
     rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
     exact small
 
-#print axioms screen_some
-#print axioms screen_none
-#print axioms enter
-#print axioms inputs
 end Reference
 end Alias29.U2752.Verifier

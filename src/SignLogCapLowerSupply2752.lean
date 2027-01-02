@@ -35,7 +35,4 @@ theorem lower_supply (entry tree : MachineState) (h : Hash) (mark : Mark) (i j :
     (l : Layer) : CountedSupply entry tree h mark i j l :=
   oriented_supply (fun s _ _ _ p _ _ _ _ => lower_after h p l s)
 
-#print axioms lower_search
-#print axioms lower_after
-#print axioms lower_supply
 end Alias29.U2752.SignerLog.Scan.Offers

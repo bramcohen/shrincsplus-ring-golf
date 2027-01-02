@@ -77,9 +77,4 @@ theorem reject (code : CodeAt im 0x1360 exitCode) (h : Hash)
     (CodeAt.fetch_at code 5 _ rfl _ endpc).trans rfl
   exact .steps run (.closed (.stop last rfl))
 
-#print axioms guard_step
-#print axioms skip_steps
-#print axioms restore_steps
-#print axioms guard_cut
-#print axioms reject
 end Alias29.U2752.LogCap

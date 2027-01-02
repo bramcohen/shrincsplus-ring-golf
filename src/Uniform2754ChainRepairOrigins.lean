@@ -62,7 +62,6 @@ theorem reduces {C : ℕ → ℚ} (l : B=28 ∨ B=32) (h : needed q z n k B C) :
   refine congrArg avg ?_
   funext r
   exact sum_congr rfl fun e he => Plan.ticketEq l (valid v r e he).1
-#print axioms reduces
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

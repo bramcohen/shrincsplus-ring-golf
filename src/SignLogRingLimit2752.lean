@@ -86,7 +86,4 @@ theorem decoder_limit {s : MachineState} (base : s.getReg .x2 = 0x18d0)
     Fields.collect 0x16dc (pre s) c.alphabet c.divisor]
   exact digit_limit _ _ _ i hi
 
-#print axioms seq_limit
-#print axioms digit_limit
-#print axioms decoder_limit
 end Alias29.U2752.SignerLog.Scan.TargetStages.RingDigits

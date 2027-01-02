@@ -19,11 +19,9 @@ def fold22 (L R : Nat) (big : Bool) : List (Fin 4) → Nat → Nat
   | i::l,n => card22 L R big false i n * fold22 L R big l 0 +
       ((List.range n).map (fun j => card22 L R big true i j * fold22 L R big l (n-j))).sum
 
-
 def slots22 (m : Fin 16) := ([0,1,2,3] : List (Fin 4)).filter fun i => m.val.testBit i.val
 
 theorem fit : ∀ m : Fin 16, ∀ big : Bool, ∀ n : Fin 15,
     fold22 14 1 big (slots22 m) n.val < 2^928 := by decide +kernel
 
-#print axioms fit
 end RadiusMini.Card

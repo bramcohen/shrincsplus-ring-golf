@@ -80,7 +80,5 @@ theorem offerPrice (nn : ∀ a, 0 ≤ W a) (rate : ExceptRates k t r W i Q)
 theorem cap30 : NearCap k t r i 30 (24274/1000000) :=
   fun nn pin rate paid ht hn => pinNear nn pin rate paid ht hn
 
-#print axioms offerPrice
-#print axioms cap30
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

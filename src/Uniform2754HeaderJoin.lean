@@ -51,6 +51,5 @@ theorem joined {B I K : Type} [Fintype B] [Fintype I] [Fintype K]
   unfold other
   rw [RootGame.div,RootGame.sub,RootGame.add,RootGame.const]
   linarith only [b,External.fire_nonneg w hw]
-#print axioms joined
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754

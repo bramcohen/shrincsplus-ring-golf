@@ -16,7 +16,6 @@ theorem cert33 : Cert 32 8 := by
     · decide +kernel
     · decide +kernel
     · decide +kernel
-#print axioms cert33
 
 theorem cert34 : Cert 33 8 := by
   constructor
@@ -27,7 +26,6 @@ theorem cert34 : Cert 33 8 := by
     · decide +kernel
     · decide +kernel
     · decide +kernel
-#print axioms cert34
 
 theorem cert35 : Cert 34 8 := by
   constructor
@@ -38,7 +36,6 @@ theorem cert35 : Cert 34 8 := by
     · decide +kernel
     · decide +kernel
     · decide +kernel
-#print axioms cert35
 
 theorem cert36 : Cert 35 8 := by
   constructor
@@ -49,7 +46,6 @@ theorem cert36 : Cert 35 8 := by
     · decide +kernel
     · decide +kernel
     · decide +kernel
-#print axioms cert36
 
 theorem cert37 : Cert 36 9 := by
   constructor
@@ -60,7 +56,6 @@ theorem cert37 : Cert 36 9 := by
     · decide +kernel
     · decide +kernel
     · decide +kernel
-#print axioms cert37
 
 theorem cert38 : Cert 37 9 := by
   constructor
@@ -71,7 +66,6 @@ theorem cert38 : Cert 37 9 := by
     · decide +kernel
     · decide +kernel
     · decide +kernel
-#print axioms cert38
 
 theorem cert39 : Cert 38 9 := by
   constructor
@@ -82,7 +76,6 @@ theorem cert39 : Cert 38 9 := by
     · decide +kernel
     · decide +kernel
     · decide +kernel
-#print axioms cert39
 
 theorem cert40 : Cert 39 9 := by
   constructor
@@ -93,6 +86,5 @@ theorem cert40 : Cert 39 9 := by
     · decide +kernel
     · decide +kernel
     · decide +kernel
-#print axioms cert40
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending.Invoice

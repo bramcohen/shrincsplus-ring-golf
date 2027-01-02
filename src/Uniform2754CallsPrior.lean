@@ -73,7 +73,5 @@ theorem adaptive (hx : Outside w p x) (hr : Outside w p r)
   work h _ := (reference w p (x h) (r h)).work h
   loss h _ := (reference w p (x h) (r h)).loss h
 
-#print axioms History.charge
-#print axioms adaptive
 end
 end Uniform2754.Calls.Wire

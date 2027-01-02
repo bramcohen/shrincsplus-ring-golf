@@ -249,11 +249,6 @@ theorem aliveRec_alive {b : Bucket n} (h : Alive k j x b) :
   · rw [aliveRec, if_neg p, dif_pos h]
     exact (realizeAlive hn h).choose_spec
 
-#print axioms canonicalAlive
-#print axioms realizeAlive
-#print axioms aliveRec_prior
-#print axioms aliveRec_alive
-
 end Alive
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

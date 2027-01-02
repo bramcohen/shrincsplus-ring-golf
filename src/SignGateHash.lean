@@ -112,9 +112,4 @@ theorem Ready.execute (ready : Ready entry h i s) (fuel : Nat) :
   rw [(ready.parse _).1.execute fuel, evalWithAnswerFn_map, charge_charge] at run
   exact run
 
-#print axioms prepare
-#print axioms Ready.call
-#print axioms reply_frame
-#print axioms Ready.parse
-#print axioms Ready.execute
 end Alias29.U2752.Signer.Scan

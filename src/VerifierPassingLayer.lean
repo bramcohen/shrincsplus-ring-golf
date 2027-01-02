@@ -23,5 +23,4 @@ theorem Done.eval_leaf (pe : Done s u y h a w l v) :
           (candidate.leaf l) :=
   (LayerBudget.atLeaf_entry pe.atLeaf).eval pe.records.fixed h
 
-#print axioms Done.eval_leaf
 end Alias29.U2752.Verifier.PairsEnd

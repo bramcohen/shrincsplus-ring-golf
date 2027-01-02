@@ -1013,13 +1013,6 @@ theorem grouped_sectors_le_scaledCst {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
         field_simp [h39_ne, h2_20, h2_60, h2_p1]
         try ring
 
-#print axioms mix_foldl_val_gen
-#print axioms chord_foldl_val_gen
-#print axioms raw_foldl_val_gen
-#print axioms sum_items_reverse_gen
-#print axioms lsum_div
-#print axioms grouped_sectors_le_scaledCst
-
 end Narrow
 end StepsR
 end

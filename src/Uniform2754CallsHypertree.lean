@@ -120,8 +120,6 @@ theorem charge (hi : i < 3) {s u : ℝ} (hs : 0 ≤ s) (hu : 0 ≤ u) :
       rw [f,Rat.cast_mul,Rat.cast_mul,mul_comm]
 end Input
 
-#print axioms common_top
-#print axioms Input.charge
 end
 end Uniform2754.Calls.Hypertree
 
@@ -245,7 +243,5 @@ theorem reuse (a : Tape 0) {u : ℚ} (hu : 0 ≤ u) :
   · exact mul_le_mul h (le_add_of_nonneg_right (mul_nonneg hs hq)) ht hz
 end Program
 
-#print axioms Program.reuse
-#print axioms Program.run_le
 end
 end Uniform2754.Calls.Hypertree

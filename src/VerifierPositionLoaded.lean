@@ -115,10 +115,4 @@ theorem rejected (kg sg : Image) (input : ShrincsGolf.Input size .verify) (h : H
   simp only [Submission.run, evalWithAnswerFn_bind, evalWithAnswerFn_pure, done]
   rfl
 
-#print axioms Frame.keep
-#print axioms Frame.inputs
-#print axioms Frame.tables
-#print axioms start
-#print axioms halt
-#print axioms rejected
 end Alias29.U2752.Verifier.Locate

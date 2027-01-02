@@ -78,9 +78,6 @@ theorem receipt {x : Summary8} (dom : Paired.History2754Arrival.domain 7 g)
     Nonempty (RankReceipt u d m g r v x scale price) :=
   ⟨⟨A,B,D,E,ticks,valid,fun j hj => reachedRank dom hx u v j _ _ (rank j hj),menu,cost,total⟩⟩
 
-#print axioms receipt
-#print axioms reachedRank
-#print axioms maxWidth
 end RankPacking
 end Duty
 end

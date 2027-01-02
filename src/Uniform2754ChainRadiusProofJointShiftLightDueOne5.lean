@@ -26,10 +26,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
-
 open Bands.Cohorts.ChainRim
 set_option Elab.async false
 set_option maxHeartbeats 12000000
@@ -51,8 +47,6 @@ theorem rearEach5 : ∀ l : Fin 2, ∀ a : Fin 3, rearOK (lateClass (masked 5) l
   apply longEq
   simp [longPack,BatchMenu.DueWords.back,Wide.History2754.firstLoss,PhysicalSum.ChainRim.PackedRow.MenuDP.menuSlots] <;>
     decide +kernel
-#print axioms frontEach5
-#print axioms rearEach5
 
 theorem frontEach6 : ∀ d : Fin 4, d∈masked 6 → frontOK d (masked 6) := by
   rw [show masked 6 = {1,2} by decide +kernel]
@@ -71,8 +65,6 @@ theorem rearEach6 : ∀ l : Fin 2, ∀ a : Fin 3, rearOK (lateClass (masked 6) l
   apply longEq
   simp [longPack,BatchMenu.DueWords.back,Wide.History2754.firstLoss,PhysicalSum.ChainRim.PackedRow.MenuDP.menuSlots] <;>
     decide +kernel
-#print axioms frontEach6
-#print axioms rearEach6
 
 theorem frontEach7 : ∀ d : Fin 4, d∈masked 7 → frontOK d (masked 7) := by
   rw [show masked 7 = {0,1,2} by decide +kernel]
@@ -91,8 +83,6 @@ theorem rearEach7 : ∀ l : Fin 2, ∀ a : Fin 3, rearOK (lateClass (masked 7) l
   apply longEq
   simp [longPack,BatchMenu.DueWords.back,Wide.History2754.firstLoss,PhysicalSum.ChainRim.PackedRow.MenuDP.menuSlots] <;>
     decide +kernel
-#print axioms frontEach7
-#print axioms rearEach7
 
 end WideFinal
 end

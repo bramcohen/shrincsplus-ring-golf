@@ -20,7 +20,5 @@ theorem shortChance_split (n j : ℕ) (hj : j < 26) :
   rw [show 26 - j = (26 - (j + 1)) + 1 by omega, pow_succ]
   ring
 
-#print axioms shortChance_succ
-#print axioms shortChance_split
 end
 end Short2755.Primary.RootGame.RetryBudget

@@ -65,6 +65,4 @@ theorem Signals.disjoint (h : Signals r t s E W) (le : t ≤ r.last)
   rw [no] at flag
   contradiction
 
-#print axioms Signals.advance
-#print axioms Signals.disjoint
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

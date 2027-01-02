@@ -14,9 +14,7 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
 
 def flagCost (R : ℕ) (i : Fin 3) (n : ℕ) (d : Fin 4) (incoming first : Bool)
     (w : Window) (E L : ℕ) (a : Flags) := LatePair.Joint.pooled R (Event.width i) w.k
@@ -65,6 +63,5 @@ theorem menuIntegerEq (R : ℕ) (i : Fin 3) (n : ℕ) (d : Fin 4) (incoming firs
   rw [show S.sup F = 0 by rw [z];rfl,Nat.cast_zero,zero_div]
   exact le_max' _ _ (mem_insert_self ..)
 
-#print axioms menuIntegerEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

@@ -29,6 +29,5 @@ theorem emptyTop {q : ℕ} (v : Fin q → Path) (s : ℕ) (hs : s<2) : R x v s=�
   obtain ⟨m,a⟩ := mem_sdiff.mp h
   exact noTop x (v j) s hs ⟨(mem_filter.mp m).2,fun z => a (mem_filter.mpr ⟨mem_univ _,z⟩)⟩
 
-#print axioms emptyTop
 end
 end Short2755.Primary.Trio.Track.Block

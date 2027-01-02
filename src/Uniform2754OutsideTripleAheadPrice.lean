@@ -48,6 +48,5 @@ theorem bookedBefore (r : Ticket) (v : Names n) (early : 10 ≤ t)
   simp only [one_mul] at h
   exact h.trans (mul_le_mul_of_nonneg_right (by norm_num) (sum_nonneg fun _ _ => indNN _))
 
-#print axioms bookedBefore
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Ahead

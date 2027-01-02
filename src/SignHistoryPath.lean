@@ -94,8 +94,6 @@ theorem Ready.coordinates (ready : Ready entry h i s) (lim : Coordinates.Limits 
     rw [MachineState.getMem, memory]
     exact mem p
 
-#print axioms Ready.coordinates
-
 /-- State at the first paid store with the actual pointer and bit arguments. -/
 structure Paying (s t : MachineState) (i : ℕ) (a : BitVec 256) (p : Place)
     : Prop extends Advanced s t i a where
@@ -161,8 +159,6 @@ theorem Live.history_failure (live : Live entry h mark inv 1 (k+1) st s)
   · rw [miss] at go
     contradiction
 
-#print axioms Live.history_failure
-
 /-- Local work still required on an answer admitted by both the
 digest gate and the two history tests. -/
 def PaidOnly (entry : MachineState) (h : Hash) (mark : Mark) (inv : Invariant)
@@ -199,9 +195,6 @@ theorem PaidOnly.marked {Out : Type} {m : Message} {T : Tariff}
   · obtain ⟨o,endRun⟩ := (paid n k st s l place hit).2 u pay
     exact ⟨_, .steps run endRun⟩
 
-#print axioms Live.history
-#print axioms PaidOnly.marked
-
 /-- Pointwise cost bound with no local obligation for skipped answers.
 The prefix still has to establish the invariant for the first scan. -/
 theorem PaidOnly.cost {Out : Type} {T : Tariff}
@@ -220,5 +213,4 @@ theorem PaidOnly.cost {Out : Type} {T : Tariff}
     layout_ok size_lt_limit).message
   exact Scan.cost sk m h fee ⟨inv,front,PaidOnly.marked paid record msg fee⟩
 
-#print axioms PaidOnly.cost
 end Alias29.U2752.Signer.Scan

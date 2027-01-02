@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 def stack (p q : Half) : ℕ → List Half
   | 0 => []
   | n+1 => q :: List.replicate n p
@@ -58,6 +57,5 @@ theorem pile {α : Type} [DecidableEq α] (f : α → Half) (h : ∀ i, 0 ≤ f 
     intro F _ a b
     exact le_rfl
 
-#print axioms pile
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

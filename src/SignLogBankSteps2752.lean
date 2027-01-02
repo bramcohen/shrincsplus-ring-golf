@@ -155,9 +155,4 @@ theorem failure_exact {entry tree s : MachineState} {h : Hash} {mark : Mark}
   apply SignerLog.Scan.TargetStages.Retry.A5.ScanB.reenter (banks.top bank)
   exact restored_scan sp ix' paid' more (Nat.succ_le_succ order) (congrArg Nat.succ len) ok data
 
-#print axioms first_exact
-#print axioms again_exact
-#print axioms direct_exact
-#print axioms marked_exact
-#print axioms failure_exact
 end Alias29.U2752.LogCap.Banks

@@ -39,5 +39,4 @@ theorem verifyStart_initialState (submission : Submission)
     ShrincsGolf.initialState_pc submission .verify input,
     fun j hj => initialState_verify_getByte_data submission input h hsz j hj⟩
 
-#print axioms verifyStart_initialState
 end ShrincsGolfCandidate.S2795.Machine.Base

@@ -100,15 +100,5 @@ theorem Ledger.insert (a : Ledger h A B c s) (e : Retains h A c (bump c j 1) s t
   rw [bump,if_neg eq] at lt
   exact False.elim (old lt)
 
-#print axioms RowCopy.trans
-#print axioms RowCopy.prior
-#print axioms RowCopy.kept
-#print axioms Retains.refl
-#print axioms Retains.trans
-#print axioms Retains.same
-#print axioms Retains.grow
-#print axioms Ledger.initial
-#print axioms Ledger.move
-#print axioms Ledger.insert
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 end

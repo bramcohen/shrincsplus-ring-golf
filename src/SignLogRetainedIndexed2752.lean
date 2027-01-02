@@ -71,8 +71,5 @@ theorem Origins.indexed (o : Origins x h A c L s) (f : Fixed h x.p s)
     ⟨by omega,by omega,f,a,n,k,r,128,v,row,draw,table,d.position.1,d.fields.1,
       last.copy j (by omega) (by omega) _ fresh⟩⟩
 
-#print axioms Linked.retains
-#print axioms Pending.retains
-#print axioms Origins.indexed
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 end

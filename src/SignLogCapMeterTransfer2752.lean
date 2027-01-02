@@ -79,6 +79,4 @@ theorem segment_of_stopped (h : Hash)
   obtain ⟨ok,bl,cy⟩ := close.eval h
   exact (lift_execution embed M ok).weaken bl cy
 
-#print axioms lift_execution
-#print axioms segment_of_stopped
 end Alias29.U2752.SignerLog.HT3Return

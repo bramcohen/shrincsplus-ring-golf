@@ -94,9 +94,4 @@ theorem merge (h : Hash) (a : NodeAt s i dir tree x) (r : Parent.Ready s sig i (
     show 24+(8+jump dir)+23+0+17 = 72+jump dir by omega] at run
   exact ⟨t,done,run⟩
 
-#print axioms length
-#print axioms masks
-#print axioms pair_eq
-#print axioms NodeAt.next
-#print axioms merge
 end Alias29.U2752.Verifier.LoadedPath

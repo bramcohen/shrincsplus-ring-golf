@@ -107,8 +107,5 @@ theorem returnPoint (k : Fin 3) {r t : ℕ} (time : r ≤ t) (hi : t ≤ 44)
     rw [zero]
     exact mul_nonneg (probNN H) (div_nonneg (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) (by norm_num))
 
-#print axioms returnPoint
-#print axioms returnFee
-#print axioms reaches
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

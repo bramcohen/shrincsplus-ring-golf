@@ -77,7 +77,5 @@ theorem aliasLaw (f : Wire → ℚ) : umean Path (fun p => f (wire p)) = umean W
   simp_rw [ve,umean_const]
   exact Terminal.average labels f
 
-#print axioms encodeInj
-#print axioms aliasLaw
 end
 end Short2755.Primary.Trio.Joint

@@ -52,6 +52,4 @@ theorem leaf_record (h : Hash) (pc : s.pc = tipPC l) (ready : TipReady s) (space
   exact .steps save (FixedSegment.next (post := fun u => u = pending l v)
     (s := pending l v) rfl)
 
-#print axioms pair_record
-#print axioms leaf_record
 end Alias29.U2752.OwnerMatched.Meter

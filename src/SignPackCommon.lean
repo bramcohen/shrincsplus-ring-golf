@@ -257,8 +257,4 @@ theorem run (digit : Digit I) (here : s.pc = 0x67fc) (field : s.getReg .x3 = 0x7
   · exact ⟨fail.2,.inl fail.1⟩
   · exact ⟨ok.link,.inr ⟨ok.here,ok.base,ok.field,ok.low,ok.temp,ok.limit,ok.mem⟩⟩
 
-#print axioms valid
-#print axioms digitOfMachine
-#print axioms one
-#print axioms run
 end Alias29.U2752.Signer.PackCommon

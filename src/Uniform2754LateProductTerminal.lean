@@ -115,5 +115,4 @@ theorem terminal {H : EndRate} {n u c : ℕ} {a : Params} {T : Prices} {C : Cost
     (weight_pos ha w).le (final_eq a ha w)
     (cert i w.k (by have := hw.1; omega)) (bill_le spec ht hn hc ha hw i)
 
-#print axioms terminal
 end Uniform2754.LateProduct

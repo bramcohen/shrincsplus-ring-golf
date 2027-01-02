@@ -53,7 +53,5 @@ theorem carryStep [DecidableEq X] (hu : Width u) (hw : (w.site 0).val < u) (hb :
     exact le_rfl
   exact mul_nonneg (nonnegAvg _) (lo _)
 
-
-#print axioms carryStep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

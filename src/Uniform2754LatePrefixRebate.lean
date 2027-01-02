@@ -26,5 +26,4 @@ theorem rebate_bound (R payback : Finset I) (blocks : Finset B) (group : I → B
   rw [prod_image inj]
   exact prod_le_prod (fun i hi => nn i (sub hi)) dominates
 
-#print axioms rebate_bound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

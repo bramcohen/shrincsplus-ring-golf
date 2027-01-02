@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j}
 
@@ -76,7 +75,6 @@ theorem busy_size (h : Legal k x y tr) (t : ℕ) :
     (busy k x y tr t).card = (active k x y tr t).card + 2*(queued tr t).toNat := by
   rw [busy,card_union_of_disjoint (busy_disjoint h t),(mode_spec h t).1]
 
-#print axioms mode_spec
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

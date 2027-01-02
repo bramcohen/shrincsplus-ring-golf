@@ -89,9 +89,5 @@ theorem screened_walk {Y C G E D : ℚ}
       (receiptTotal walkF Y C G E) D :=
   screened_physical warm triple other gap late large S
 
-#print axioms screened_physical
-#print axioms prices_physical
-#print axioms walkF_eq
-#print axioms screened_walk
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical

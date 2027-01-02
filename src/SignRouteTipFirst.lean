@@ -122,7 +122,4 @@ theorem descend {r : MachineState} (h : Hash) (init : Initial l r u s) :
   obtain ⟨t,path,out⟩ := descend_exact h init
   exact ⟨t,path.ring,out⟩
 
-#print axioms Landed.transfer
-#print axioms descend_exact
-#print axioms descend
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip

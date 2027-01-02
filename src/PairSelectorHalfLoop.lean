@@ -132,9 +132,4 @@ theorem Chosen.again (out : Chosen s u pc p) (setup : Setup s base l i)
   · rw [cursor, out.regs _ (by decide), setup.cursor]
   · exact setup.table.keep fun a ha hb hc => (same a ha hb hc).trans (out.mem a)
 
-#print axioms layoutAt
-#print axioms exit
-#print axioms dispatch
-#print axioms enter
-#print axioms Chosen.again
 end Alias29.U2752.PairSelector.Half

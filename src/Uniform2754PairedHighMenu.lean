@@ -132,8 +132,5 @@ def Continuations (four : Bool) := ∀ k q, q ∈ loads four k →
 theorem localRows {four : Bool} (h : Continuations four) : Local four :=
   fun k q l => byCommon (by split <;> decide) (h k q l) (startsFit four k q l)
 
-#print axioms localRows
-#print axioms four
-#print axioms three
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh.Menu

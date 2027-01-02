@@ -1280,6 +1280,4 @@ theorem checkShapeSliceK_sound (Bt Bs sh m kLo kHi : ℕ)
       rw [hOe k, if_neg h0, evalPolyAB_filterActiveAB]
       split_ifs <;> ring
 
-#print axioms checkShapeSliceK_sound
-
 end Uniform2754.ChainDetailed.Product.RankCert

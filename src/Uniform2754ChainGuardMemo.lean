@@ -56,6 +56,5 @@ theorem memoLast {D : Support H} {F : ℕ → Table H}
   rw [laneEq]
   exact upper _ hd i hi
 
-#print axioms memoLast
 end
 end Uniform2754.ChainGuard

@@ -60,6 +60,5 @@ theorem nearSlot {j : Fin 44} {m : Fin 9} {k : Fin 3} {n : ℕ} {g : List Tile}
   have p := finish l hr (fit _ hm).2.2
   have w : generation g = y.1 := by simp [generation,hy]
   exact ⟨z,by have := (fit _ hm).1;omega,by rw [w,←p]; exact hy⟩
-#print axioms nearSlot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

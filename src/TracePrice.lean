@@ -28,6 +28,5 @@ theorem fromTraces (i : Fin 31) (hi : layer i = 0)
     (fun p h k => (traceCover i hi p).trans (eight p h k))
     (fun p h k => (traceCover i hi p).trans (seven p h k))
 
-#print axioms fromTraces
 end
 end Short2755.Primary.FullGuard

@@ -33,6 +33,5 @@ theorem disintegrate (p : A → A → A) (I : A → Prop)
 theorem indProd (I J : Prop) : Masks.ind (I ∧ J)=Masks.ind I*Masks.ind J := by
   unfold Masks.ind
   split_ifs <;> first | norm_num;done | tauto
-#print axioms disintegrate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

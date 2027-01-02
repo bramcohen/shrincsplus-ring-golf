@@ -28,5 +28,4 @@ theorem sU32k42f2 : runHit stageU32 zU32 42 14 2 = true := runHit_of_scalarRunHi
 theorem sU32k56f0 : runHit stageU32 zU32 56 18 0 = true := runHit_of_scalarRunHit rfl (by decide +kernel : scalarRunHit 32 1 73 (expand w2) zU32 56 18 0 = true)
 theorem sU32k56f1 : runHit stageU32 zU32 56 18 1 = true := runHit_of_scalarRunHit rfl (by decide +kernel : scalarRunHit 32 1 73 (expand w2) zU32 56 18 1 = true)
 theorem sU32k56f2 : runHit stageU32 zU32 56 18 2 = true := runHit_of_scalarRunHit rfl (by decide +kernel : scalarRunHit 32 1 73 (expand w2) zU32 56 18 2 = true)
-#print axioms sU32k56f2
 end Alias29.PairLite.Tape.P2Kernel

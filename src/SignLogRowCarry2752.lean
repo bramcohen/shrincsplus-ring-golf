@@ -43,7 +43,6 @@ theorem oracle_out {q : Query} (off : outside D i p q) :
 end
 end Uniform2752.GiveUp.LogRows
 
-
 namespace Uniform2752.GiveUp.LogRows
 open ShrincsGolf OracleComp OracleComp.EvalDist RiscvZkvm.Rv64
 open Alias29.Shortage (Ans)

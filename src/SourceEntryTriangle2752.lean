@@ -68,6 +68,4 @@ theorem entryScan_eq (q : Nat) (w : State) (F : Plane) :
       pay_mul, g]
     split <;> simp [mul_assoc]
 
-#print axioms square_sum
-#print axioms entryScan_eq
 end RetainPacked2752.LaneFold

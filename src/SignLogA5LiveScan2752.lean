@@ -435,5 +435,4 @@ theorem Book.suspended (a : Book A c L s t) (q : Hash) (dest : Place)
   exact ⟨u,v,p,walk,a.scan (by omega) hi x y,plan,x,y⟩
 end
 
-#print axioms Book.suspended
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

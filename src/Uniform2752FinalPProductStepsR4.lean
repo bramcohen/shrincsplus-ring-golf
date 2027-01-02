@@ -597,9 +597,6 @@ theorem complete_record_leaf_le {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
       (prefixApply_nonneg u hu_16_32 hq2 hq28 K R hvp _
         (fun r' _ => div_nonneg (cstPhysV2_nonneg_all k q Oe hOe_nn 11 _ r') (by positivity)) hr)
 
-#print axioms fee_peel_from
-#print axioms complete_record_leaf_le
-
 end StepsR
 end
 end Uniform2754.ChainDetailed.Product

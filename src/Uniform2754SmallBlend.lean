@@ -72,8 +72,5 @@ theorem row_convex {n h N : ℕ} {r rW rH c d : ℚ} {z : ℕ → ℚ}
     (fun l w => selected r rW n w (price l)) (fun l _ => ow l)
     (fun l _ => selected_convex rr rw n (op l)))).add (ConvexRow.affine c d)
 
-#print axioms contract
-#print axioms row_convex
-#print axioms destination
 end
 end Uniform2754.Small

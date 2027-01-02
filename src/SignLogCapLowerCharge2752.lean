@@ -54,5 +54,4 @@ theorem Bounds.charge (b : Bounds l j k step r s) (pc : s.pc = loc (seekPC l) 24
   rw [index]
   exact result
 
-#print axioms Bounds.charge
 end Alias29.U2752.LogHeap.Meter

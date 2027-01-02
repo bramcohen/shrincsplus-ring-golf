@@ -74,7 +74,4 @@ theorem initial (kg sg : Image) (input : Input size .verify)
       before.length+j < (before ++ controls).length), List.getElem_append_right
       (Nat.le_add_right _ _), Nat.add_sub_cancel_left]
 
-#print axioms budget
-#print axioms base
-#print axioms initial
 end Alias29.U2752.RankFront

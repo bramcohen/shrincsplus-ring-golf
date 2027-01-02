@@ -78,7 +78,6 @@ theorem secondBound (h : Fits S r P) :
   apply (sum_le_sum fun j hj => sum_le_sum (block j hj)).trans
   rw [←sum_product']
   exact (diagonalSum S d c).le.trans (le_of_eq (by unfold secondMoment d c; ring))
-#print axioms secondBound
 end Early
 end Window
 end

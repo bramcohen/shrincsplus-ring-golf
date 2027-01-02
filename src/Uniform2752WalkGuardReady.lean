@@ -33,8 +33,6 @@ theorem column_lt (s : Setup) (j k : Nat) (hk : k ≤ s.q) (hm : mass s j < 2 ^ 
   exact Finset.single_le_sum (f := fun k => gross (eligible (s.state j)) s.q k + s.old j k)
     (fun _ _ => Nat.zero_le _) (Finset.mem_range.mpr (by omega))
 
-#print axioms mass_lt_all
-#print axioms column_lt
 end WarmCore.Intake.Light
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
@@ -84,7 +82,6 @@ theorem ready_of_links (D : Books) (la : D.a = WarmCore.Cube16B1.data)
   have := WarmCore.Intake.Light.column_lt S j.val k.val (by omega) hm
   simpa [getElem!_pos, show k.val < S.q + 1 by omega] using this
 
-#print axioms ready_of_links
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

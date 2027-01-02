@@ -26,6 +26,4 @@ theorem space : front.length = 143 ∧ tail.length = 185 ∧
 
 theorem minimal : 256^2753 < front.prod * tail.prod ∧ front.prod * tail.prod ≤ 256^2754 := by
   decide +kernel
-#print axioms stream
-#print axioms minimal
 end Alias29.U2754.Images.Format

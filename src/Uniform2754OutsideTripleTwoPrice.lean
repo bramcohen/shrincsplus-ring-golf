@@ -56,6 +56,5 @@ theorem priced (k : Fin 3) {n : ℕ} (hn : n ≤ 28) :
     (repaired k 7 (by decide) hn) (repaired k 19 (by decide) hn)) rep) sep).trans_eq
     (by unfold combined; ring))
 
-#print axioms priced
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.TwoCut

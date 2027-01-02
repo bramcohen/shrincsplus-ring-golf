@@ -37,7 +37,6 @@ theorem unlabelled : ∀ c : Fin 4,∀ t : Fin 5,∀ d : Option Bool,
 theorem labelled : ∀ c i : Fin 4,∀ a o : Bool,
     cash c.val .pending (some (side i)) (Choice.reserved i.val o a) ≤ if o then 128 else 48 := by
   decide +kernel
-#print axioms measured
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

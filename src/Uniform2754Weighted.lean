@@ -137,7 +137,6 @@ end Weighted
 section
 variable {V N : Type} [Fintype V] [DecidableEq V] [Fintype N] [DecidableEq N] {π : V → N} {res : ∀ b, N → Fin (2 ^ b)} {Acc : V → Bool}
 
-
 /-- The tilted sum is independent of the choice of sampling grid. -/
 def RootPay (J : Jn) (z : ℝ) (A D : List ℕ) : Prop :=
   let x := (J.B : ℝ) / Tt

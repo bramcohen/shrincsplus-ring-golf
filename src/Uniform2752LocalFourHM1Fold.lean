@@ -61,10 +61,5 @@ theorem fold_figures_le_caps : (2239197523 : ℚ) / 2^20 ≤ 4271/2 ∧
 theorem fold_charge_figure : 5713/4379 * (2786815191/10^6 : ℚ) + 5713/4002 * (4720822/1000) =
     108096324908263 / 10419000000 ∧ (108096324908263 : ℚ) / 10419000000 < 10375 := by norm_num
 
-#print axioms m1_le_10375_balance
-#print axioms hM1_of_balance
-#print axioms hM1_of_fold
-#print axioms fold_figures_le_caps
-#print axioms fold_charge_figure
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical

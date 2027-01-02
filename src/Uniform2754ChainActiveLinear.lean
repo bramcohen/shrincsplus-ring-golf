@@ -81,7 +81,5 @@ theorem checkedValue {size n : ℕ} {I : Integral} {M : Matrix} (ok : Checked si
     rw [recover,sum_congr rfl z,←Int.cast_sum,(ok a c ac).1]
     simp
 
-#print axioms linBasis
-#print axioms linRecover
 end
 end Uniform2754.ChainActive

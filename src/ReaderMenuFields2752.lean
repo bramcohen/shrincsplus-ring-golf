@@ -91,13 +91,5 @@ theorem quarterNonce :
   rw [r.idx]
   <;> rfl
 
-#print axioms selectedPtr
-#print axioms halvesAt
-#print axioms childrenAt
-#print axioms sideAt
-#print axioms nonceLow
-#print axioms halfMark
-#print axioms quarterMark
-#print axioms quarterNonce
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache
 end

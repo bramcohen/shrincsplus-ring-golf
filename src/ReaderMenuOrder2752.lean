@@ -54,8 +54,4 @@ theorem Levels.halfOrder (m : Levels q D.header (seed A) a s P)
     (own.parentAt (D := D) (by decide : 0 < 2) (halfBases A).1 (halfTag A D))
     (other.siblingAt (D := D) (by decide : 0 < 2) (halfBases A).2 degree mark)
 
-#print axioms rowStart
-#print axioms quartersAt
-#print axioms Levels.quarterOrder
-#print axioms Levels.halfOrder
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache

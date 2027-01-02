@@ -158,11 +158,6 @@ theorem gives_up_joint_of_image
 
 end
 
-#print axioms candidate_strong_avg_avg
-#print axioms signing_avg
-#print axioms gives_up_joint_avg_weighted
-#print axioms gives_up_joint_avg
-#print axioms gives_up_joint_of_image
 end
 end JointAvg
 end Uniform2752.GiveUp

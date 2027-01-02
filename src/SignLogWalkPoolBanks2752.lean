@@ -92,10 +92,4 @@ theorem Heap.pool (heap : Heap r s c st cur) (a : HT3.Launch.Loaded .sign h seed
     rw (config := { transparency := .default }) [fields.stop,stopWord,roundtrip (by omega)]
     rw [HT3.Frames.w,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
 
-#print axioms allocation
-#print axioms readAt
-#print axioms readStart
-#print axioms outputWord
-#print axioms stopWord
-#print axioms Heap.pool
 end Alias29.U2752.SignerLog.HT3Walk

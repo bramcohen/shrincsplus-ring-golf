@@ -50,7 +50,4 @@ theorem Matches.eq {s : MachineState} {r : Root} (m : Matches s r) :
 theorem Request.typed {s t : MachineState} {r : Root} (a : Request s t) (m : Matches s r) :
     hashInput t = request r := a.exact.trans m.eq
 
-#print axioms header_value
-#print axioms index_value
-#print axioms Request.typed
 end Alias29.U2752.Verifier.OwnerRoot

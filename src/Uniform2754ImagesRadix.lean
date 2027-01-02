@@ -49,6 +49,4 @@ theorem exactValue (rs : List Nat) (x : Fin rs.prod) : join rs (split rs x) = x.
     rw [join,split]
     simp only [ih]
     exact Nat.mod_add_div _ _
-#print axioms inverse
-#print axioms exactValue
 end Alias29.U2754.Images.Format

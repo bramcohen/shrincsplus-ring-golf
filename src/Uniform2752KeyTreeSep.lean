@@ -210,13 +210,4 @@ theorem cached_sep (S : Scan) (sk : SecretKey) (scanTag : ∀ ts, QAll KeyTag (S
   rw [← e] at ht
   exact message_not_keyTag s r ht
 
-#print axioms qall_bind
-#print axioms footprint_of_qall
-#print axioms keyTag_wireCircuit
-#print axioms keyTag_wirePrf
-#print axioms message_not_keyTag
-#print axioms qall_leaves
-#print axioms leaves_sep
-#print axioms root_sep
-#print axioms cached_sep
 end Uniform2752.KeyTreeSep

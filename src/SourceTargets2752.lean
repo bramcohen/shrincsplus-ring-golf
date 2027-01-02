@@ -47,8 +47,5 @@ theorem retain_of_numerators (direct : DirectNumerators) (walk : WalkNumerators)
   retainOfCommon (fun t ht => (direct t ht).trans (direct_budget t))
     (source_walk (FixedUnit.receipts firstLimit walk (fun t _ => first_budget t)))
 
-#print axioms first_budget
-#print axioms direct_budget
-#print axioms retain_of_numerators
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

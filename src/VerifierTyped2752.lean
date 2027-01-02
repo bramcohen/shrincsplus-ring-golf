@@ -118,9 +118,4 @@ theorem accepted_iff :
   exact ⟨fun ⟨d,w⟩ => ⟨d,w,fun e v => Decoded.injective (v.1.trans w.1.symm)⟩,
     ExistsUnique.exists⟩
 
-#print axioms Decoded.injective
-#print axioms Decoded.computed
-#print axioms Decoded.result
-#print axioms candidate_iff
-#print axioms accepted_iff
 end Alias29.U2752.Verifier.Reference

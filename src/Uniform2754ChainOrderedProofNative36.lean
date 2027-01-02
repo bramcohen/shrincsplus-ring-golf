@@ -23,7 +23,6 @@ open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 open Reentry.Paired.Forest (fixedCell)
 open Reentry.Paired.Forest.Single.Native
 
-
 variable {m : Fin 9}
 
 open Reentry.Uniform2754.HighSource.Return.OrbitBill
@@ -43,7 +42,6 @@ theorem paintOwners (k : Fin 3) (s r : Ranks (Fin n)) (h : Bucket n) (c : Fin n 
   funext i
   have u := fixedPaint k (fun t => s.1 t i) (fun t => r.1 t i) (h i) (draw k (h i)).1 (c i)
   simpa only [repaintAll,activeBucket,repaint,Equiv.apply_symm_apply,activeTicket] using u
-
 
 theorem bindEight {y : Ticket} (q : SamePast k p.val x y) (same : Event.digits y=Event.digits x) {A : Fin n → Finset (Core k)} (v : Reentry.Uniform2754.HighSource.LateCount.Full.Population k n p.val x)
     (eq : v.H=onCore k ∘ A) (B : ℕ) (s : Ranks (Fin n))
@@ -73,9 +71,6 @@ theorem bindEight {y : Ticket} (q : SamePast k p.val x y) (same : Event.digits y
     rw [dif_pos old]
     exact oldSlots v eq B s b e.1 old.2.choose_spec.1
   exact sum_nonneg fun _ _ => nn ..
-
-
-
 
 variable {A : Fin n → Finset (Core k)} {z : Core k}
 def paidEvent (p : Fin 44) (m : Fin 9) (z : Core k) (s : Ranks (Fin n))
@@ -116,7 +111,6 @@ theorem invoice (hi : p.val <36) (ord : ordered p m) (s : Ranks (Fin n))
         Masks.ind (paidEvent p m z s A (repaint k x r.2 d) (repaintAll k h r c))=0 :=
       if_neg (fun e => no ⟨(valid r c d e).1,(valid r c d e).2.1⟩)
     simp only [zero,avgConst,le_refl]
-
 
 def pinnedFee (p : Fin 44) (m : Fin 9) (s : Ranks (Fin n)) (A : Fin n → Finset (Core k))
     (y : Ticket) (h : Bucket n) :=
@@ -197,7 +191,6 @@ theorem physicalPaid (lo : 32≤p.val) (hi : p.val<36) (ord : ordered p m) (s : 
   have pre := activePrefix (z:=z) p.val p.isLt (draw k x).1 9 s.2 x
   simp_rw [Close.anchorRepaint (d:=36-(p.val+1)) x p.val 9 s.2 z _ (by omega)]
   exact (stripPrice (A:=A) (p:=p) s (packet.population p.isLt pre) rfl lo hi ord e).trans (capped _ pre)
-#print axioms physicalPaid
 end Eighth
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

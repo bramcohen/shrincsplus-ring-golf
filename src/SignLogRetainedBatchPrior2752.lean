@@ -84,9 +84,5 @@ theorem priorBatch (code : Matched.Blocks im b) (pc : s.pc = loc b 300)
   intro x low _ _
   exact (congrFun mem _).trans (TopBatch.mem_other _ _ (n := g.f+44) ⟨by omega,by omega⟩ _ (by omega))
 
-#print axioms exactHistory
-#print axioms sameSlotWords
-#print axioms priorHistory
-#print axioms priorBatch
 end Alias29.U2752.SignerLog.HT3Walk
 end

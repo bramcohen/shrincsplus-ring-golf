@@ -88,7 +88,5 @@ def fromCells {w : Row} {r : Raw} (b : Inactive w r)
     exact add_le_add (mul_le_mul_of_nonneg_left (localBound c (by simp)) c.nonneg)
       (ih (fun x hx => localBound x (List.mem_cons_of_mem _ hx)))
 
-#print axioms cellIdentities
-#print axioms fromCells
 end
 end Short2755.Primary.Grid.Join.Measure

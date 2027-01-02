@@ -128,7 +128,4 @@ theorem start (p : s.pc = 0x221c) (tab : Table s) :
     CodeAt.of_take (by decide) (by decide) (by decide) rfl)) s p True.intro
   exact ⟨_,e,rfl,⟨fun k hk i hi => tab k hk i hi,rfl,rfl,rfl⟩,rfl,rfl,fun _ => rfl⟩
 
-#print axioms test
-#print axioms search
-#print axioms start
 end Alias29.U2752.Signer.OfferZero.Capped

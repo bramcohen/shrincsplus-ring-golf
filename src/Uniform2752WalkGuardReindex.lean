@@ -44,6 +44,4 @@ theorem reindex_le (q : Nat) (T : (Nat × Nat × Nat × Nat × Nat) → (Nat × 
     simp only [Finset.mem_filter, Finset.mem_product, rowsAt, stepsAt, Finset.mem_range] at hx ⊢
     omega
 
-#print axioms sum_le_of_injOn
-#print axioms reindex_le
 end WarmCore.Intake.Light

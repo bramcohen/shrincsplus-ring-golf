@@ -59,7 +59,6 @@ def Ten (D : QuotesByLoad) :=
     (∀ incoming g w, Paired.Duty.LegalFits 7 g w → tenAt D i n d incoming false g w) ∧
     (∀ g, Well 7 g → tenAt D i n d false true g (Duty.start (detail 7 g)))
 
-
 theorem toNumeric {D : QuotesByLoad} (h : Ten D) : Numeric D := by
   intro i n lo hi d
   obtain ⟨a,b⟩ := h i n lo hi d
@@ -75,7 +74,6 @@ theorem tenBill {D : QuotesByLoad} {outside : ℚ} (h : Ten D)
     (rest : tableCost otherLayers * 10^6 ≤ outside) :
     smallBill deepRate ≤ (Bands.Cohorts.ChainRim.retainedPrice PackedRow.candidate (priceDue D) + outside) / 10^6 :=
   numericBill (toNumeric h) rest
-#print axioms tenBill
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

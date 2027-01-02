@@ -70,7 +70,5 @@ theorem oneProfile (u b : ℕ) (s : H → Kind) (t : H → Fin 4) (G : Table H)
   cases e : s j <;> simp [localCost,normalizedRate]
   contradiction
 
-#print axioms exchange
-#print axioms oneProfile
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Group

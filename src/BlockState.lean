@@ -115,8 +115,5 @@ theorem coeffBound (s : ℕ) (hs : s<14) (target : ordinaryTarget x seven) (r : 
   simp only [State.coeff,State.total,state]
   exact conservative _ _ _ _ _ _ _ _ _ c (by omega)
 
-#print axioms valid
-#print axioms follows
-#print axioms coeffBound
 end
 end Short2755.Primary.Trio.Track.Block

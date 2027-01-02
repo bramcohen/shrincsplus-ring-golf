@@ -57,8 +57,5 @@ theorem transferShifts (hi : layer i=0) (h : ordinaryTarget x seven)
     exactBill i x last ≤ total (load i) seven w last :=
   transfer seven w last i x h nn (fun r hr => laneBound _ _ _ _ _ _ hi nn (cost r hr))
 
-#print axioms groupedIdentity
-#print axioms tableIdentity
-#print axioms transferShifts
 end
 end Short2755.Primary.Trio.Track.Block

@@ -101,7 +101,4 @@ theorem Front.loop (f : Front s hd b lim n x)
       Nat.add_comm n 1]
     exact a.trans r
 
-#print axioms Call.reply
-#print axioms Front.step
-#print axioms Front.loop
 end Alias29.U2752.Verifier.Unary

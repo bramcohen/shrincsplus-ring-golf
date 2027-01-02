@@ -249,12 +249,4 @@ theorem Seg.call_then {i j b : Nat} {P : MachineState → Prop}
   (Seg.call (P := fun t => ∃ v, t = writeHash s v) hf h0 hv fun v => ⟨v, rfl⟩).trans
     fun _ ⟨v, e⟩ => by subst e; exact h v
 
-#print axioms ExecSim.couple
-#print axioms exec_self
-#print axioms Seg.of_sim
-#print axioms Seg.trans
-#print axioms Seg.steps
-#print axioms Seg.call
-#print axioms Seg.sim
-
 end Alias29.U2752.KeygenPath

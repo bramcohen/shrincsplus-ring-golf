@@ -60,9 +60,5 @@ theorem CostBound.earlyMass_le_of_queries [NeZero N] {α S : Type}
     (fun y => visit y.1) (fun y => state y.1) (fun y => safe y.1)
     (fun y => init y.1) (fun y => rates y.1) (fun g _ => cover g)
 
-#print axioms splitQueries_apply
-#print axioms counters
-#print axioms saltSplit_apply
-#print axioms CostBound.earlyMass_le_of_queries
 end
 end Alias29.Contest

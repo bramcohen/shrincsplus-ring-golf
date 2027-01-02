@@ -27,7 +27,6 @@ variable {X : Type}
 namespace Batch40
 variable (D : Batch40 n X) (w : Path)
 
-
 variable {g : ℕ} {H : Ticket → Prop}
 def startPrice (p : Fin 44) (g : ℕ) := (2:ℚ)^(min 44 (p.val+1+g)-40)/2^(40-(p.val+1+g))
 
@@ -89,8 +88,6 @@ theorem shadowRun (lo : 36≤p.val) (hi : p.val<40) (free : Exposed k (p.val+1+g
   rw [off.1,Nat.add_zero]
   refine carryFirst lo hi free T (filter_subset _ _) fun y hy => ?_
   exact (Reentry.sameCenter _ _ 40 0).mp (by rw [(mod y hy).2 0 (by decide)];exact off.2)
-#print axioms shadowRun
-
 
 def avoid (k : Fin 3) (x : Ticket) (p : Fin 44) (g : ℕ) (H : Ticket → Prop) :=
   (batchOf H).filter fun y => (carry k x p g y).site 40≠(Event.path k x).site 40
@@ -154,8 +151,6 @@ theorem shadowOff (hi : p.val<40) (free : Exposed k (p.val+1+g) H) :
   next e => subst g; exact zeroAway hi free
   rw [mul_one]
   exact Nat.cast_le.mpr (card_filter_le ..)
-#print axioms shadowOff
-
 
 theorem refreshStable (w : Ticket) (c : Col) :
     same44 (carry k x p g (finishColumn k w c)) (carry k x p g w) := by
@@ -194,7 +189,6 @@ theorem shadowTail (lo : 36≤p.val) (hi : p.val<40) (free : Exposed k (p.val+1+
     exact congrArg Prod.snd ((mem_filter.mp ha).2.trans (mem_filter.mp hz).2.symm)
   refine (mul_le_mul_of_nonneg_right (shadowRun lo hi free r h ne) (by positivity)).trans (le_of_eq ?_)
   cases z : (r.atSlot 0).central <;> simp [carryRate,carryPrice,z] <;> ring
-
 
 theorem shadowNN (p : Fin 44) (g : ℕ) (s : Option Bool) : 0 ≤ carryRate p g s := by
   cases s with
@@ -264,7 +258,6 @@ theorem shadow (lo : 36≤p.val) (hi : p.val<40) (free : Exposed k (p.val+1+g) H
     exact (mem_filter.mp (mem_filter.mp ha).1).2
       (through40 (t:=p.val+1) (by omega) hi (shadowStart a)
         (closeOuter (shadowStart a) (by omega) (by omega) live))
-#print axioms shadow
 
 end Batch40
 end Fourth
@@ -297,7 +290,6 @@ variable {X : Type}
 
 namespace Batch40
 variable (D : Batch40 n X) (w : Path)
-
 
 local notation "Pop" => Reentry.Uniform2754.HighSource.LateCount.Full.Population
 variable {m : ℕ}
@@ -354,8 +346,6 @@ theorem actualSound (v : Pop k n p.val x) (e : realization k x p.val (span p.val
   · simp only [actual,Function.comp_apply,teamColor,if_neg z]
   intro s
   simp only [actual,populationBatch,unmarkedEq,activePrice,if_neg z]
-#print axioms actualSound
-
 
 theorem subsetBill (f : Fin m ↪ Fin n) (U : Fin n → Finset Ticket) (F : Bucket m → ℚ)
     (nn : ∀ x,0 ≤ F x) :
@@ -395,7 +385,6 @@ theorem represented (z : Cover.Mark (Fin n)) (i : Fin n) (h : Fourth.allowed xs 
     ∃ j, chosen xs z j=i := by
   let a : ↥(getLabel xs z) := ⟨i,mem_filter.mpr ⟨mem_univ _,h⟩⟩
   exact ⟨(getLabel xs z).equivFin a,congrArg Subtype.val ((getLabel xs z).equivFin.symm_apply_apply a)⟩
-
 
 theorem dueNN (T K : Finset (Fin m)) (h : K⊆T) :
     0 ≤ Forty.due K.card (T.card-K.card) := by
@@ -442,7 +431,6 @@ theorem factorCost (v : Pop k n p.val x) (xs : List (Cover.Mark (Fin n))) (f : F
   have u := prod_mul_prod_compl (univ.map f) (fun i => ((populationBatch v xs i).card:ℚ))
   rw [mul_comm,←u,prod_map]
 
-
 def slice (v : Pop k n p.val x) (xs : List (Cover.Mark (Fin n))) (z : Cover.Mark (Fin n)) :=
   menu (chosen xs z) (activePrice (p:=p) v xs)
 
@@ -486,7 +474,6 @@ theorem raw_le (v : Pop k n p.val x) (e : realization k x p.val (span p.val) b x
     split <;> rfl
   rw [A,B] at u
   exact u
-#print axioms raw_le
 
 def costOf (v : Pop k n p.val x) (xs : List (Cover.Mark (Fin n))) :=
   match xs.getLast? with
@@ -507,8 +494,6 @@ theorem priced (v : Pop k n p.val x) {d : Fin 9} (hx : xs∈batches (p:=p) v d)
   rw [massFraction,costOf,stop]
   exact le_trans (mul_le_mul_of_nonneg_right (markedBound v (span_le _) (by unfold span;omega) real e)
     (menuNN (p:=p) v _ _)) (le_of_eq (by ring))
-#print axioms priced
-
 
 end Batch40
 open Reentry.Uniform2754.HighSource.Return.OrbitBill
@@ -591,7 +576,6 @@ theorem middle (k : Fin 3) (i : Fin 28) (lo : 36≤p.val) (hi : p.val<40) :
     exact (outerDraw k _ hi ord).trans (mul_le_mul_of_nonneg_left
       (avgMono (regionBound k _ _ lo hi)) (Load.capPos k))
   exact le_rfl
-#print axioms middle
 
 end Fourth
 end

@@ -95,9 +95,4 @@ theorem Paid.kept (paid : Paid entry tree s v S t h n k a p) : Kept s v := by
   obtain ⟨u, o, hit, at2, _⟩ := paid
   exact (attached_kept hit).trans (output_kept at2.out)
 
-#print axioms attached_fields
-#print axioms Paid.kept
-#print axioms attached_keep
-#print axioms output_keep
-#print axioms Roots.paid
 end Alias29.U2752.Signer.Scan.HT3.Opening

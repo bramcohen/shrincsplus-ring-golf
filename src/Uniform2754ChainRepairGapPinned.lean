@@ -42,7 +42,6 @@ theorem pinned (hb : b ≤ 11) (o : Ranked k z b T Y) (d : Bool)
     intro f y
     rw [t]
     exact ih (by omega) (pending m) (paid j m) (put c (f,y) r)
-#print axioms pinned
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

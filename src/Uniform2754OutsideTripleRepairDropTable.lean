@@ -43,6 +43,5 @@ instance (b : ℕ) (s : Bool) : Decidable (dropTest b s) := by unfold dropTest;i
 
 theorem dropTable : ∀ b : Fin 12, ∀ s : Bool, dropTest b.val s := by decide +kernel
 
-#print axioms dropTable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

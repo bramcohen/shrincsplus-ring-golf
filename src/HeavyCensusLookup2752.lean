@@ -42,9 +42,6 @@ theorem census_eq (r : Row) (cut : ℕ) :
   rw [census,pass_eq,index,fold_read]
   simp [read,Std.TreeMap.getD_emptyc,paidCell]
 
-#print axioms indicator
-#print axioms fold_read
-#print axioms census_eq
 end CensusIndex
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

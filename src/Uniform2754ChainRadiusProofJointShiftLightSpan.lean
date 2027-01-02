@@ -28,7 +28,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 
-
 open Polynomial _root_.Uniform2754.Small.Packed
 
 theorem laneLe (L : List LatePair.Joint.Group) (age m D : ℕ) (sz : span L ≤ 28)
@@ -81,7 +80,6 @@ theorem coldLe (d : Fin 4) (w : Window) (x y : ℕ) :
     exact (show ∀ z ∈ coldCodes,z.1+z.2.2.1 ≤ 16 by decide) z hz
   exact Nat.zero_le _
 
-#print axioms coldLe
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

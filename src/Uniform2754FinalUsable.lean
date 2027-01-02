@@ -56,6 +56,5 @@ theorem charge_bound (hi : q ≤ 2^127) :
   rw [←ENNReal.ofReal_add (Rat.cast_nonneg.mpr (cost_nn u.t _ _ _))
     (Rat.cast_nonneg.mpr m),←Rat.cast_add]
   exact le_rfl
-#print axioms charge_bound
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754

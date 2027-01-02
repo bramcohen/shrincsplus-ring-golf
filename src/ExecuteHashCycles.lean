@@ -34,5 +34,4 @@ theorem execute_hashCharged (image : Image) (hash : Hash) :
       | (simp only [evalWithAnswerFn_bind, evalWithAnswerFn_pure]
          exact (ih _).charge (by simp))
 
-#print axioms execute_hashCharged
 end ShrincsGolf.Riscv

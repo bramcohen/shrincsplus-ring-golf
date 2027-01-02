@@ -101,6 +101,4 @@ theorem part (q : LeafAll.Part .sign h seed g s u t) :
   subst w
   exact all
 
-#print axioms leaf
-#print axioms part
 end Alias29.U2752.Retained

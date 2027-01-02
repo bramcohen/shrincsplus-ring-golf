@@ -264,7 +264,4 @@ theorem nonce (pc : s.pc = 0x743c) (base : s.getReg .x2 = 0x18d0)
   change (if z = 0x70cf0 then (s.getWord32 (p+48)).zeroExtend 64 else s.getMem z) = _
   exact if_neg hz
 
-#print axioms mismatch
-#print axioms row
-#print axioms nonce
 end Alias29.U2752.Signer.Scan.Reveal.Opening

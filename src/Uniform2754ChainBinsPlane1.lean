@@ -17,5 +17,4 @@ theorem line1_7 : line1 7 = true := by decide +kernel
 theorem plane1 : checkedPlane 1 Dense.S1.data = true := by
   change [0, 1, 2, 3, 4, 5, 6, 7].all line1 = true
   simp only [List.all_cons,List.all_nil,Bool.and_self,line1_0,line1_1,line1_2,line1_3,line1_4,line1_5,line1_6,line1_7]
-#print axioms plane1
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

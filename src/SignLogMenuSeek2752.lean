@@ -95,6 +95,4 @@ theorem to_search (h : Hash) (a : Parameters s) (menu : SelectedMenu d s v) :
     ⟨fun post ok => .steps (o := 0) run (.next ok),_,pre,by omega⟩
   exact ⟨t,cost.weaken (by cases d <;> decide),search_start a ⟨u,r,start⟩ out⟩
 
-#print axioms search_start
-#print axioms to_search
 end Alias29.U2752.SignerLog.Scan.TargetStages

@@ -268,10 +268,6 @@ theorem gives_up (cj : CandidateJob s m D mark visit) (loaded : Loaded s m)
     (moves cj loaded) (rates cj loaded) (by norm_num) (le_refl _) (by norm_num) (le_refl _)
     cj.ready_start
 
-#print axioms table_visible
-#print axioms rates
-#print axioms moves
-#print axioms gives_up
 end
 end
 end Uniform2752.GiveUp

@@ -60,5 +60,4 @@ theorem sliceK_4_1 : checkShapeSlice 4 1 0 7 = true := by
   rw [accumK_4_1]
   exact checkFromStoreK_sound 144 2368 4 1 0 7 _ checkK_4_1
 
-
 end Uniform2754.ChainDetailed.Product.RankCert

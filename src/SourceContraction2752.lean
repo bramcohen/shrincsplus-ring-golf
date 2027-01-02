@@ -78,10 +78,6 @@ theorem lanes (U V Z q a p b : ℕ) (hq : q ≤ 28) (h : a+b ≤ q) (hp : p ≤ 
   field_simp
   <;> ring
 
-#print axioms align
-#print axioms normalized
-#print axioms fits
-#print axioms lanes
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

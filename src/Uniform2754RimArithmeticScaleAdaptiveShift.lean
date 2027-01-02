@@ -73,6 +73,4 @@ theorem reconstruct_eq (K : Rank) (p : Pattern) (c : â„•) (T : Moments) (A B : â
   simp only [e,contract_shift K p c _ (A-B-_) (B-_)]
   simp only [reconstruct,conv,moments,powers,piece_message,eval_map_sum,eval_right,eval_left]
 
-#print axioms contract_shift
-#print axioms reconstruct_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive

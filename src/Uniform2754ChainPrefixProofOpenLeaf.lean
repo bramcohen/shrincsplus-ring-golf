@@ -12,9 +12,7 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
-
 
 open LateCount Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
@@ -44,7 +42,6 @@ theorem partialLeaf (hj : j < 34) (g : ℕ)
   unfold probability
   rw [swapAvg (fun b x => Masks.ind (E b x))]
   exact avgMono pay
-#print axioms partialLeaf
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -44,7 +44,4 @@ theorem c16 {m : Nat} (p : cells x y c (List.range m) = true)
     cells x y c (List.range (m + 16)) = true :=
   c8 (c8 p q1 q2) q3 q4
 
-#print axioms cells_append
-#print axioms panel_cons
-#print axioms panel_nil
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion.Direct

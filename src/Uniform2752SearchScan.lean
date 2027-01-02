@@ -111,8 +111,4 @@ theorem failure_bound (sub : ok ⊆ hit) (pos : 0 < hit.card) (n k : Nat) :
       rw [mul_add, mul_add, add_add_add_comm, ← add_mul, h₁, pow_succ' (miss univ ok),
         pow_succ' (miss hit ok), ← mul_assoc, ← add_mul, h₂]
 
-#print axioms monotone
-#print axioms failure_mono
-#print axioms recurrence
-#print axioms failure_bound
 end Uniform2752.OfferScan

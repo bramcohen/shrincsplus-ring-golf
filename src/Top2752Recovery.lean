@@ -203,8 +203,4 @@ theorem fullPass_agree (h : Hash) (T : List (Node × Node × Node)) {a b : Tree}
     rw [evalWithAnswerFn_bind, evalWithAnswerFn_pure] at e
     exact rootPick_agree _ e
 
-#print axioms pickH_val
-#print axioms pairsB_agree
-#print axioms rootPick_agree
-#print axioms fullPass_agree
 end Alias29.U2752.Top

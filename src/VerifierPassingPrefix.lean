@@ -33,5 +33,4 @@ theorem Before.prefix_run {kg sg : Image} {input : ShrincsGolf.Input size .verif
   obtain ⟨y,pe,r₂⟩ := PairsEnd.run fp e d.records (d.selectors hz)
   exact ⟨u,y,fp,pe,r₁.trans r₂⟩
 
-#print axioms Before.prefix_run
 end Alias29.U2752.Verifier.LayerBudget

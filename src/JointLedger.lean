@@ -41,7 +41,6 @@ theorem replaceThree
   rw [hk] at bound
   exact add_le_add le_rfl (bound.trans (add_le_add le_rfl (chargeJoint h.h6 h.h7 h.h8)))
 
-#print axioms replaceThree
 end
 end Short2755.Primary.FullGuard
 
@@ -75,6 +74,5 @@ theorem finishJoint
   apply finishFromLedger q lo hi p z pos hz hm d priced _ game
   exact le_trans (add_le_add (add_le_add le_rfl (FullGuard.replaceThree h)) le_rfl) budget
 
-#print axioms finishJoint
 end
 end Short2755.Primary.RootGame.Recover

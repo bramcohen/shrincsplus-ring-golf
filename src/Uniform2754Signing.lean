@@ -84,8 +84,4 @@ theorem zr_ok : 1 + 16*693147181/(3744996*10^9) + (16*693147181/(3744996*10^9))^
   by decide +kernel
 theorem moment_value : z 0*ZR*Uq 0 = 65535886549446773385234728065014121/1000000000000000000000000000000 := by decide +kernel
 theorem moment_lt : z 0*ZR*Uq 0 < 2^16 := by decide +kernel
-#print axioms ws_ok
-#print axioms profile
-#print axioms exact_level
-#print axioms moment_lt
 end Uniform2754.Signing

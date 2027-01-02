@@ -94,8 +94,4 @@ theorem Board.grow (b : Board l M H n u) (g : Grow H G)
     · rw [g.same _ eq]
   · exact g.children zero
 
-#print axioms Board.restate
-#print axioms Grow.need
-#print axioms Grow.children
-#print axioms Board.grow
 end Alias29.U2752.LogHeap.Logical.Upper

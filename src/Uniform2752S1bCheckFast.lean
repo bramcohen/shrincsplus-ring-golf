@@ -585,11 +585,5 @@ theorem tables_of_load {q z u d : ℕ} {K : ℕ → ℕ} {capsQ : List ℕ}
 
 end CheckLoadFast
 
-#print axioms CheckFrontFast.main_total_arr
-#print axioms CheckFrontFast.rate_slot_bound_fast
-#print axioms CheckSelFast.selection_of_load
-#print axioms CheckTransFast.transport_of_load
-#print axioms CheckConcreteFast.concrete_of_load
-#print axioms CheckLoadFast.tables_of_load
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Fast

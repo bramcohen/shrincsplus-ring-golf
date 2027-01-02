@@ -13,7 +13,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.OwnerTip
 variable {s t u v : MachineState} {p lo hi : Word} {a b n k f : Nat} {im : Image}
 
-
 theorem stepAt (hc : CodeAt im p code) (i : Nat) {inst : Instr}
     (pc : s.pc = atPC p i) (step : ordinaryStep s (.base inst) = some t)
     (dec : code[i]?.bind decodeInstruction = some (.base inst))
@@ -210,7 +209,6 @@ open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.OwnerTip
 variable {s t u v : MachineState} {p lo hi : Word} {a b n k f : Nat} {im : Image}
 
-
 private theorem init (hc : CodeAt im p code) (pc : s.pc = atPC p 7)
     (ptr : s.getReg .x8 = w b) (al : b%8 = 0) (ok : b+32 ≤ 2^24) :
     ∃ t, Steps im s 3 3 t ∧ t.pc = atPC p 10 ∧
@@ -276,8 +274,6 @@ private theorem older (s : MachineState) (al : a%8 = 0) (ok : a+32*n+32 ≤ 2^24
   exact (mem_other _ _ ⟨by omega,by omega⟩ z (by omega)).trans
     (mem_other _ _ ⟨by omega,by omega⟩ z (by omega))
 
-
-
 theorem finishAt (hc : CodeAt im p code) (r : Returned s p f a n) :
     ∃ t, Steps im s (cost s a n) (cost s a n) t ∧ Done s t p f a n := by
   have al := r.records
@@ -319,7 +315,6 @@ open Alias29.U2752.Signer.Scan.Stores
 open Alias29.U2752.Signer.OwnerMenu
 open Uniform2752.Digest (Place)
 variable {q : Hash}
-
 
 theorem installed (e : Entry s p f a n) (b : Back q s u v p f a n)
     (d : Alias29.U2752.Signer.OwnerTip.Done v t p f a n) : Alias29.U2752.Signer.OwnerMenu.Result q s u t p f a n := by
@@ -412,5 +407,4 @@ theorem resume {d : Place} (e : Entry s p f a n) (back : Back q s u v p f a n)
   exact ⟨t,Sides.quiet q d run stop,done,out,pc⟩
 end
 
-#print axioms resume
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Append

@@ -70,7 +70,4 @@ theorem Linked.separated (links : Linked k r s) (pair : Pair (regs s)) :
   intro i hi
   exact .inr (le_trans (by decide : 0x100070 ≤ 0x104000) (links.both pair hi).2.1)
 
-#print axioms observed_next
-#print axioms Linked.trail
-#print axioms Linked.separated
 end Alias29.U2752.Signer.Scan.PathWire

@@ -47,6 +47,5 @@ theorem groupedPrice (x : Phys) (v : Path) (seven : Bool) (n j y b : ℕ)
     apply mul_le_mul_of_nonneg_right (saved x v n ⟨by omega,touchAt⟩ final)
     unfold aliases aliasUnit recent
     split_ifs <;> norm_num
-#print axioms groupedPrice
 end
 end Short2755.Primary.Trio.Track

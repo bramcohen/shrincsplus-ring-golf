@@ -119,7 +119,4 @@ structure Decision (h : Tree) (s t : MachineState) (a : BitVec 256) : Prop where
   pad : t.getMem 0x18f8 = refusals h s a
   output : drawn h s a → UpperDecode.Output h t (index h a)
 
-#print axioms drawn_iff
-#print axioms passed
-#print axioms Done.table
 end Alias29.U2752.Signer.Scan.Stores.UpperOffer.Callback

@@ -75,6 +75,5 @@ theorem finish (n : ℕ) (low : 761376 ≤ n) (high : n ≤ 2^127) (prob : ℚ)
   apply within w hw _ (pos w hw)
   · exact (add_le_add (add_le_add a.1 (cut w hw id (fun _ _ _ => le_rfl))) le_rfl).trans (m w hw)
   · exact (add_le_add (add_le_add a.2 (cut w hw price (fun _ _ h => Flex.fullIncrement h))) le_rfl).trans (c w hw)
-#print axioms finish
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.RootInactive

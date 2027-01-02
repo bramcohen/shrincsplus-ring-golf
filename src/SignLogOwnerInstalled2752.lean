@@ -45,7 +45,4 @@ theorem inventory (trace : RowsTrace (rows h) 1 s t) (base : s.getReg .x9 = 0x10
     fun _ lo hi => (Heap.read (h := h) nodes (fits h) lo hi).2,
     (trace.installed (layout h) (by decide) heap (fun _ => id)).2.1⟩
 
-#print axioms fits
-#print axioms checks
-#print axioms inventory
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

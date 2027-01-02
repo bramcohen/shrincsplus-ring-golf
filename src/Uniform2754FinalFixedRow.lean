@@ -52,6 +52,5 @@ theorem singleRow {r : ℚ} (h : (w,r) ∈ AllRows.rows)
   change oneKey.ev (fun _ => (sample v.game a q (2^40) w).law.ev (Stopped.charge v.game a q (2^40) w)) ≤ allowanceAt q at t
   rw [RootGame.const] at t
   exact t
-#print axioms singleRow
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

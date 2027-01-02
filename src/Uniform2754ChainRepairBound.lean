@@ -46,7 +46,6 @@ theorem packetCeiling {q z : ℕ} {C : ℕ → ℚ} (l : B=28 ∨ B=32) (h : est
   choose P paid eq using fun v r => encode l (good v r) (uniq v r)
   simp_rw [eq]
   exact h U P paid
-#print axioms packetCeiling
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -19,5 +19,4 @@ theorem evaluated_prefix_halt {image : Image} {s t : MachineState} {k c : Nat}
   rw [Steps.execute h (fuel + 1), evalWithAnswerFn_map, evaluated_halt hash fuel hf ht0]
   simp [Execution.charge]
 
-#print axioms evaluated_prefix_halt
 end ShrincsGolfCandidate.M167_2832.Machine.Rv

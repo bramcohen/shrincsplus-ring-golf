@@ -33,7 +33,5 @@ theorem byStages {R : ℕ → Tape.Rates}
     (h : ∀ b, 0 < b → b < 11 → StageBound (Integer.firstWidth u b) b q D (R (b+1)) (R b)) :
     CommonSlices u q D R :=
   ⟨terminal,initial,fun b p l => (h b p l).interior,fun b p l => (h b p l).broad⟩
-#print axioms stageBound
-#print axioms byStages
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

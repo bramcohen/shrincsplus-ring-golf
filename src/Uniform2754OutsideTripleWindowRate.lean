@@ -60,6 +60,5 @@ theorem stable (mid : t+1+e.1 = s+11) (hs : s+22 ≤ 44)
   have b := (mul_le_mul_of_nonneg_right c (pos (update a j x))).trans h
   linarith only [b]
 
-#print axioms stable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window

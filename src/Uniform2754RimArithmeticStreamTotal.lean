@@ -23,5 +23,4 @@ theorem later03 : later (0,0) 0 3 = 0x5d2a5e7ee51220133f106d11fbd31817903ea58bc8
   have h := interval_join 0 424 32 (interval_join 0 392 32 (interval_join 0 360 32 (interval_join 0 328 32 (interval_join 0 296 32 (interval_join 0 264 32 (interval_join 0 232 32 (interval_join 0 200 32 (interval_join 0 168 32 (interval_join 0 136 32 (interval_join 0 104 32 (interval_join 0 72 32 (interval_join 0 40 32 (interval_join 0 8 32 (cubicPart0N8) step8) step40) step72) step104) step136) step168) step200) step232) step264) step296) step328) step360) step392) step424
   exact cubic_interval.symm.trans (h.trans (by decide +kernel))
 
-#print axioms later03
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

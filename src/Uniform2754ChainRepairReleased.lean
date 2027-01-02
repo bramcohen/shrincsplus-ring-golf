@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open PhysicalRanks Paired
 variable {D : Finset Seed} {M : ℚ} {d : ℕ}
@@ -77,7 +76,6 @@ theorem input (start : ∀ x∈D,(play x).site 36≠w.site 36) :
   simp only [sum_boole,if_true]
   refine (sum_le_sum (fun c _ => u.stamped he c)).trans ?_
   rw [sum_const,card_univ,cardColumn,nsmul_eq_mul,Nat.cast_ofNat,mul_comm]
-#print axioms input
 end Depart
 end Coins
 end

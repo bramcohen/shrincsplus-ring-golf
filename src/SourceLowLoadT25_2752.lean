@@ -22,7 +22,4 @@ theorem finalRow_t25 : finalRow ⟨25, by decide⟩ = true := by
   rw [if_pos (by decide), if_pos (by decide), directLoad_t25, walkLoad_t25]
   rfl
 
-#print axioms directLoad_t25
-#print axioms walkLoad_t25
-#print axioms finalRow_t25
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

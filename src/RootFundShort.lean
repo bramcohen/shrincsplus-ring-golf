@@ -47,7 +47,5 @@ theorem loadShort (q : ℕ) (h : 100 ≤ q) :
   push_cast at cost
   linarith only [cost,e]
 
-#print axioms shortPrice
-#print axioms loadShort
 end
 end Short2755.Primary.RootGame.CellChoice.Build

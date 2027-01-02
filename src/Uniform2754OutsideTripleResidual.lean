@@ -38,8 +38,5 @@ theorem orderedExcess : totalOrdered + totalResidual - tableCost otherLayers =
     totalOrdered - actualThree := by
   rw [actualSplit,add_sub_add_right_eq_sub]
 
-#print axioms actualSplit
-#print axioms actualLe
-#print axioms orderedExcess
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

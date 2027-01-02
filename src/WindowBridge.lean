@@ -66,5 +66,4 @@ theorem windowBound (stress : Bool) (q : ℕ) (low : 761376 ≤ q) (high : q ≤
   · exact Relaxed.fromRates q low high p rows
   · exact tightFromRates q low high p rows
 
-#print axioms windowBound
 end Short2755.Assessment

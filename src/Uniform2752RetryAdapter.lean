@@ -102,7 +102,4 @@ theorem failure_tail_of_absolute24 (visit : Visit S A) (safe : S → Prop) (fuel
     failure visit fuel slots s ≤ 1/2^389 :=
   failure_tail_absolute24 (Valid.of_absolute skip retry next) hn hk s hs
 
-#print axioms failure_tail_of_absolute
-#print axioms failure_tail_of_absolute24
-#print axioms failure_tail_of_issue_retry
 end Alias29.SignRetry

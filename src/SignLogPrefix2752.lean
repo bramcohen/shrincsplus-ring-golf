@@ -135,12 +135,5 @@ theorem moves (R : TableReach (D := D) s visit) (loaded : Loaded s m)
   exact ⟨Refresh.Free.previous same' grown, SelectorReads.move_eq (jobPhys mark visit) R loaded hn
     (SelectorReads.prefixReads_of_visit _ hn (reads _ ready.2.2) _) next same'⟩
 
-#print axioms next_phys
-#print axioms established_cons
-#print axioms established_mono
-#print axioms ready_start
-#print axioms ready_length
-#print axioms ready_next
-#print axioms moves
 end
 end Uniform2752.GiveUp.Phys.LogPrefix

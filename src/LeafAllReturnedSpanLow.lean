@@ -15,5 +15,4 @@ theorem returned_span_low {h : Hash} {seed : BitVec 128} {v t : MachineState} {q
     t.getMem q = v.getMem q :=
   a.frame q (outside_span_low lo hi)
 
-#print axioms returned_span_low
 end Alias29.U2752.LeafAll

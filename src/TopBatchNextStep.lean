@@ -134,6 +134,4 @@ theorem step (c : BatchImage im b) (pc : s.pc = TopCombine.loc b 324)
     · exact ⟨t,xs,6,st,by omega,.reset stop more,regs,Frame.same mem,next.ready,
         .again here next (next_row stop more)⟩
 
-#print axioms saved_frame
-#print axioms step
 end Alias29.U2752.TopBatch.Next

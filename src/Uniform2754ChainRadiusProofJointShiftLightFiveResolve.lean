@@ -32,14 +32,9 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
-
 open Bands.Cohorts.ChainRim
 set_option Elab.async false
 set_option maxHeartbeats 12000000
-
 
 theorem completeFront5 : FrontFivePending := by
   intro d m hm
@@ -282,8 +277,6 @@ theorem completeRear5 : RearFivePending := by
       decide +kernel
     rw [lateClass,if_neg no]
     exact rear5_15_0 x
-#print axioms completeFront5
-#print axioms completeRear5
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

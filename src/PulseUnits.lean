@@ -9,7 +9,6 @@ noncomputable section
 set_option maxHeartbeats 5000000
 set_option maxRecDepth 12000
 
-
 def scaled (m : ℚ) (v : Rate) : Rate := (m*v.1,m*v.2)
 theorem scalePoly (m : ℚ) (v : Rate) (a b : List Rate) (y : ℚ)
     (h : ∀ n, poly a n=y*poly b n) (k n : ℕ) :
@@ -60,6 +59,5 @@ theorem normalizedEdge (q k r n d : ℕ) (m : k+r≤q) :
   intro v _
   rw [rawRecovery];ring
 
-#print axioms normalizedEdge
 end
 end Short2755.Primary.Trio.Track.Block

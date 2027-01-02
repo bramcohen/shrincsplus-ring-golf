@@ -39,7 +39,5 @@ theorem pooledSigned :
   rw [actual_split, retained_exact, le_div_iff₀ (by norm_num : (0:ℚ) < 10^6),
     add_mul, div_mul_cancel₀ _ (by norm_num), outsideSigned]
   constructor <;> intro h <;> linarith only [h]
-#print axioms outsideSigned
-#print axioms pooledSigned
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

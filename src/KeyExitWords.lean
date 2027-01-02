@@ -78,11 +78,4 @@ theorem status (computed supplied : PublicKey) :
   · have nz : d.toNat ≠ 0 := fun e => h (BitVec.toNat_inj.mp e)
     rw [if_pos (decide_eq_true (Nat.pos_of_ne_zero nz)), if_neg h]
 
-#print axioms Stored.of_buffer
-#print axioms Stored.of_inputs
-#print axioms Stored.initial
-#print axioms Stored.keep
-#print axioms Packed.of_output
-#print axioms diff_zero
-#print axioms status
 end Alias29.U2752.KeyExit

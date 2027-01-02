@@ -82,5 +82,4 @@ theorem FirstPair.walkFrame (r : FirstPair A old decoded p n b q s v t)
       out.inserted.regs _ (by decide),out.keep _ (by decide),out.keep _ (by decide),
       Frame.matched support out⟩
 
-#print axioms FirstPair.walkFrame
 end Alias29.U2752.Signer.Scan.Attached.Route

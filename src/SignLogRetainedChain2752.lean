@@ -39,6 +39,5 @@ theorem MarkLaw.chain (law : MarkLaw l h d P F) (hd : d < chains l)
   obtain ⟨Z,endpoint,marks⟩ := law.body hd body (ready v pack) small
   exact ⟨Z,endpoint.after hd rest,marks.after hd rest⟩
 
-#print axioms MarkLaw.chain
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

@@ -15,18 +15,12 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 3200000
 
-#print axioms HT3.FixedBatch.Reports.endAt
-#print axioms HT3.FixedBatch.Reports.before
-#print axioms HT3.FixedBatch.begin_walk
-
 def ExtendsWrites (hash : Hash) (s t : MachineState) : Prop :=
   ∀ a, BootEvents hash a s → BootEvents hash a t
 
 theorem ExtendsWrites.trans {hash : Hash} {s t u : MachineState}
     (x : ExtendsWrites hash s t) (y : ExtendsWrites hash t u) : ExtendsWrites hash s u :=
   fun a p => y a (x a p)
-
-#print axioms ExtendsWrites.trans
 
 section
 variable {im : Image} {b : Word} {r s t : MachineState} {M : Nat → Nat} {c st : Nat → Nat}
@@ -95,7 +89,6 @@ theorem Inv.descend_writes {hash : Hash} (inv : Inv b r M (.seek k) s c st cur) 
     simp only [mu, credit, drawChild]
     omega
 
-#print axioms Inv.descend_writes
 end
 
 section
@@ -189,7 +182,6 @@ theorem Inv.tip_writes (inv : Inv b r M (.seek k) s c st cur)
     omega
   · have := beta_update c k2 hk room; omega
 
-#print axioms Inv.tip_writes
 end
 
 section
@@ -232,7 +224,6 @@ theorem tip_insert_one_writes (seek : CodeAt im b TopSeek.code)
     obtain ⟨p, parsed, _, entry⟩ := saved
     rw [entry.kept .x4 (by decide), parsed.regs .x4 (by decide), x4t, ptr]
 
-#print axioms tip_insert_one_writes
 end
 
 section
@@ -259,7 +250,6 @@ theorem Inv.advance_writes {hash : Hash} {p : Point} (inv : Inv b r M p s c st c
     intro q hq
     exact w.keep q (by rw [sa]; exact agree_write (by omega) hq)
 
-#print axioms Inv.advance_writes
 end
 
 section
@@ -331,7 +321,6 @@ theorem Inv.resume_exhaust_writes {hash : Hash} (inv : Inv b r M (.resume k) s c
     unfold stepCost at ja
     omega
 
-#print axioms Inv.resume_exhaust_writes
 end
 
 section
@@ -398,7 +387,6 @@ theorem Inv.live_exhaust_writes {hash : Hash} (inv : Inv b r M (.seek j) s c st 
     rw [hn]
     omega
 
-#print axioms Inv.live_exhaust_writes
 end
 
 end Alias29.U2752.SignerLog.HT3Walk

@@ -16,5 +16,4 @@ theorem oneGuard_eq (c : ℕ) (hc : c ≤ 77) :
   rw [onePool_eq,oneWeights_eq]
   exact of_decide_eq_true (List.all_eq_true.mp oneGuard_checked c (List.mem_range.mpr (by omega)))
 
-#print axioms oneGuard_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

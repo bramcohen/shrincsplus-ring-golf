@@ -55,6 +55,5 @@ theorem Signals.pack (h : Signals r (r.last+1) s E W) (lo : 12 ≤ r.last)
     simpa only [eq,beq_self_eq_true,Bool.true_and] using h.upper lo sub (i:=0) (by decide) (by omega)
   · exact Nat.zero_le _
 
-#print axioms Signals.pack
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

@@ -54,6 +54,5 @@ theorem fullCharge (hi : layer i = 0) :
   intro v
   rw [umean_prod,←umean_add,←umean_add]
   exact umean_mono fun r => guard i v r hi
-#print axioms fullCharge
 end
 end Short2755.Primary.TrioCross

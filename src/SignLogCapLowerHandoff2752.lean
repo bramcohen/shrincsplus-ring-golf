@@ -69,6 +69,4 @@ theorem miss_index (p : Place) (ctrl : s.getReg .x3 = 0xb2000)
     (reg.trans (f.regs .x2 (by decide))) same
   exact ⟨tr,pad,miss_stop p (control.trans ((f.regs .x3 (by decide)).trans ctrl)) pc⟩
 
-#print axioms Returned.transfer
-#print axioms miss_index
 end Alias29.U2752.LogHeap.Meter

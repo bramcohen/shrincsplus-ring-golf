@@ -61,8 +61,4 @@ theorem transfer_le_of_replay (check : MixedReplay) (c h : ℕ) (hc : c+h ≤ 78
   rw [eq,Int.cast_natCast]
   exact candidate78_le c h hc
 
-#print axioms transfer_edge_le
-#print axioms transfer_low_le
-#print axioms transfer_checked_le
-#print axioms transfer_le_of_replay
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

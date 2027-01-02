@@ -41,6 +41,5 @@ theorem heavy_of_retained
     exact unrestricted (physical_counts k (i+1)) (W_nonneg k (i+1))
       (middleRetained k i hi hl hq)
 
-#print axioms heavy_of_retained
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort

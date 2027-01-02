@@ -210,9 +210,4 @@ theorem Invocation.reference_addresses (inv : Invocation kg 4224 sk s t)
   rw [inv.pc, inv.sp, inv.metaPtr, inv.profile, (dataBase_reference_iff kg).mpr len]
   decide
 
-#print axioms Entry.run
-#print axioms Invocation.profile_byte
-#print axioms dataBase_reference_iff
-#print axioms Invocation.reference_addresses
-
 end Alias29.U2752.Keygen

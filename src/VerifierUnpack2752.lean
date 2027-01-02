@@ -189,16 +189,4 @@ theorem rejected (kg sg : Image) (input : ShrincsGolf.Input size .verify) (h : H
     rfl
   · exact ⟨219,by decide,Locate.rejected kg sg input h g⟩
 
-#print axioms stride_eq
-#print axioms dividend_eq
-#print axioms outputs
-#print axioms invalid
-#print axioms ready
-#print axioms records
-#print axioms path_price
-#print axioms path_steps
-#print axioms retain
-#print axioms advance
-#print axioms reject
-#print axioms rejected
 end Alias29.U2752.Verifier.Unpack

@@ -55,7 +55,6 @@ theorem valid33 (d : ℕ) (l : 3≤d) (u : d≤10) : test33 d := by
   · exact valid33d8
   · exact valid33d9
   · exact valid33d10
-#print axioms valid33
 
 def pair34 : ℕ → ℕ × ℕ
   | 3 => (0x14b,0x1159e78d2)
@@ -105,7 +104,6 @@ theorem valid34 (d : ℕ) (l : 3≤d) (u : d≤10) : test34 d := by
   · exact valid34d8
   · exact valid34d9
   · exact valid34d10
-#print axioms valid34
 
 def pair35 : ℕ → ℕ × ℕ
   | 3 => (0x3cb,0x6d377c6a92)
@@ -150,7 +148,6 @@ theorem valid35 (d : ℕ) (l : 3≤d) (u : d≤9) : test35 d := by
   · exact valid35d7
   · exact valid35d8
   · exact valid35d9
-#print axioms valid35
 
 def pair36 : ℕ → ℕ × ℕ
   | 3 => (0x166f,0x2c1ac63db669e)
@@ -190,7 +187,6 @@ theorem valid36 (d : ℕ) (l : 3≤d) (u : d≤8) : test36 d := by
   · exact valid36d6
   · exact valid36d7
   · exact valid36d8
-#print axioms valid36
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.Census.Moments

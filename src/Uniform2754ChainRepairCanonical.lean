@@ -61,7 +61,6 @@ theorem unique {v w : Role} (h : chosen k B x b ys i v)
   rw [l] at z
   have u := turnUnique eq z m.1.2.2.2
   cases v; cases w; congr
-#print axioms unique
 end Timing
 
 namespace Plan
@@ -86,7 +85,6 @@ theorem timedExtraction (l : B=28 ∨ B=32) (p : d.permit s x b) (hq : n ≤ q)
     exact ⟨⟨0,0,[]⟩,fun e => (hj e).elim⟩
   choose u hu using localRole
   exact ⟨⟨m,u,⟨t.1,t.2.1,fun j hj => (hu j hj).1.2,t.2.2.2⟩,hu⟩,lo⟩
-#print axioms timedExtraction
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

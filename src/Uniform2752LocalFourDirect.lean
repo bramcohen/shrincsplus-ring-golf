@@ -74,9 +74,6 @@ theorem fourPricesLocal (choose : Guide) (Y : Band → Cohorts.Offset.Tables) (p
   · exact (Cohorts.Offset.directPriceFour choose h (Y j) (cert j h)).trans (direct j h)
   exact (localFour_bill_le choose 26 j).trans (duty j (by omega))
 
-#print axioms Cohorts.Offset.directPriceFour
-#print axioms separatedFour
-#print axioms fourPricesLocal
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

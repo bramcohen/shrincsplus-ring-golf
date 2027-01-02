@@ -146,11 +146,4 @@ theorem suffix (x y : ℕ) (hx : x < 2049) (hy : y < 2049) (s : List Bool)
     endpoint 512 x s = endpoint 512 y s ∧ (walk x s = walk y s ↔ x = y) :=
   ⟨forget _ _ _ n,equalSuffix s x y hx hy⟩
 
-#print axioms odd
-#print axioms sharp
-#print axioms leader
-#print axioms leaderSharp
-#print axioms suffix
-#print axioms rounds
-#print axioms forcedEarly
 end Divergence

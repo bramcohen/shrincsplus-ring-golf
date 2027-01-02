@@ -205,21 +205,4 @@ theorem fts2752P_offers (k : ℕ) :
   unfold ftsShape2752P
   exact shape2752P_offers 4 (2 ^ (k + 1)) k 0 (Or.inr (by positivity)) rfl
 
-#print axioms mCap2752_eq_widths
-#print axioms sizeOK2752_prop
-#print axioms bucket_le
-#print axioms entry2752_zero
-#print axioms entry2752_one
-#print axioms entry2752_two
-#print axioms entry2752_one_fails
-#print axioms hardLevel2752_zero
-#print axioms hardLevel2752_one
-#print axioms hardLevel2752_two
-#print axioms hard2752_values
-#print axioms hardLevel_sum_new
-#print axioms hard_sum_new
-#print axioms htShape2752P_zero
-#print axioms htShape2752P_one
-#print axioms htShape2752P_two
-#print axioms fts2752P_offers
 end Uniform2752.Profiles

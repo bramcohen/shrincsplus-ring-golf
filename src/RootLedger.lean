@@ -81,6 +81,5 @@ theorem close (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ)
     p ≤ q * (Flex.tighter/2^127) :=
   RateAudit.close q low high p (fun w => raw w (back w) (z w))
     (fun w hw => within (background w hw) (pos w hw) (first w hw) (fit w hw)) game
-#print axioms close
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger

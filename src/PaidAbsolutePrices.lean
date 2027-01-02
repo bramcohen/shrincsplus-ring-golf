@@ -127,10 +127,5 @@ theorem Fits.bound {fuel slots : Nat} {safe : S → Prop} (fit : Fits i r v)
   ⟨init, fun _ _ _ _ => fit.stop, fun _ _ _ _ => fit.stop, valid.next,
     fun n hn k hk s hs => (prices n hn k hk s hs).step (valid.rates n hn k hk s hs) fit⟩
 
-#print axioms Quote.of_cap
-#print axioms Prices.step_slots
-#print axioms Prices.step_at
-#print axioms Prices.step
-#print axioms Fits.bound
 end
 end Alias29.SignRetry.PaidLoop

@@ -76,8 +76,6 @@ theorem evalFee_eq (R q : ℕ) (d : Fin 4) (m : Mask) (r b s A : ℕ) :
   funext p t bit D k
   simp only [evalFee, evalFeeBase_eq, feeUpper]
 
-#print axioms evalFee_eq
-
 def evalCached (R q : ℕ) (d : Fin 4) (z : Window) (s : ℕ) (m : Mask) (r : ℕ) :=
   evalLanes (q-z.k) z.x (coldRows q d z 0 0) (hotRows q d z 0 0) (quietRows q d z 0 0)
     (evalFee R q d m r (q-z.k) s z.x)
@@ -86,7 +84,6 @@ theorem evalCached_eq (R q : ℕ) (d : Fin 4) (z : Window) (s : ℕ) (m : Mask) 
     evalCached R q d z s m r = cachedUpper R q d z s m r := by
   rw [evalCached, evalFee_eq, evalLanes_eq, cachedUpper]
 
-#print axioms evalCached_eq
 /-- Build adjacent sleepy values once per depth, starting with the
 needed prefix of the base sequence. -/
 private def sampleAt (f : ℕ → ℕ) (j : ℕ) : ℕ → List ℕ
@@ -120,8 +117,6 @@ def sleepAt (f : ℕ → ℕ) (n k j : ℕ) := (sleepRow f j n k 1).headD 0
 theorem sleepAt_eq (f : ℕ → ℕ) (n k j : ℕ) : sleepAt f n k j = sleepy f n k j := by
   rw [sleepAt, sleepRow_eq] <;> rfl
 
-#print axioms sleepAt_eq
-
 def evalJoinedRow (r : ℕ) (z : PhysicalSum.ChainRim.PackedRow.Cell) (q : ℕ)
     (d : Fin 4) (b : ℕ) (m : Mask) (D k : ℕ) (w : Mask → ℕ) :=
   _root_.Uniform2754.LightCost.sumTo (fun a =>
@@ -135,8 +130,6 @@ theorem evalJoinedRow_eq (r : ℕ) (z : PhysicalSum.ChainRim.PackedRow.Cell) (q 
     (d : Fin 4) (b : ℕ) (m : Mask) (D k : ℕ) (w : Mask → ℕ) :
     evalJoinedRow r z q d b m D k w = joinedRow r z q d b m D k w := by
   simp only [evalJoinedRow, lightSumTo_eq, lanePay_eq, sleepAt_eq, joinedRow, sumTo_eq, multiplyEq]
-
-#print axioms evalJoinedRow_eq
 
 /-- Share the row calculation across masks. The original direct rank
 must be retained because the cube rank is only an upper bound. -/
@@ -165,8 +158,6 @@ theorem evalJoinedBase_eq (q : ℕ) (d : Fin 4) (m : Mask) (r b s A p t : ℕ)
     simp only [mem_range] at hj outside
     rw [directRank, if_neg (by omega), zero_mul]
 
-#print axioms evalJoinedBase_eq
-
 def evalJoinedFee (R q : ℕ) (d : Fin 4) (m : Mask) (r b s A p t : ℕ)
     (bit : Bool) (D k : ℕ) :=
   let v := evalJoinedBase q d m r b s A p t bit D k
@@ -185,6 +176,5 @@ theorem evalJoinedCached_eq (R q : ℕ) (d : Fin 4) (z : Window) (s : ℕ) (m : 
     evalJoinedCached R q d z s m r = cachedUpper R q d z s m r := by
   rw [evalJoinedCached, evalJoinedFee_eq, evalLanes_eq, cachedUpper]
 
-#print axioms evalJoinedCached_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources

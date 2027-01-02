@@ -301,13 +301,5 @@ theorem draws_addresses (i : Site) :
     (draws R i).addresses = (spec i).child + (spec i).child := by
   unfold draws; split <;> rfl
 
-#print axioms cut_nil_coords
-#print axioms childLen_heap
-#print axioms rootValues_mod
-#print axioms rootSplit_mod
-#print axioms rare_of_not_good
-#print axioms draws_N
-#print axioms draws_addresses
-
 end
 end Uniform2752.Top.Allowance

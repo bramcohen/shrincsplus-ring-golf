@@ -54,7 +54,6 @@ def entireComponent (m : Fin 16) (p D j a x h r : ℕ) (B : Region) :=
     (raiseTicket 22 e (finalRows 22 (lateClass (Bands.Cohorts.ChainRim.masked m) (laneLimit 22 p)) (Bands.Cohorts.ChainRim.masked m) B.high e a i) * rightWeight B a r e i)
   else 0
 
-
 def territory (x e : ℕ) : Region := if 12<x then .early else if 12<e then .late else .short
 
 theorem regionPrice (m : Fin 16) (p x e a j : ℕ) (he : e ≤ 22) (ha : a ≤ e) (hj : j ≤ e) :
@@ -145,8 +144,6 @@ theorem entireTicket (m : Fin 16) (p D j a : ℕ) (hD : D ≤ 22) (ha : D+a ≤ 
   exact sum_congr rfl fun r hr => entireStep m p D j a x h r hD ha
     (by omega) (by omega) (by rw [mem_range] at hr;omega)
 
-
-#print axioms entireTicket
 end Joint.Long
 end LatePair
 end Duty

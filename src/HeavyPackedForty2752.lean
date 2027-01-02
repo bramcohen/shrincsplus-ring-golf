@@ -62,9 +62,6 @@ theorem read40_eq (L : Book) (ok : L.valid) {j n a c : ℕ} (lo : 36 ≤ j) (hi 
   rw [hr,ho,ec] at h
   exact h
 
-#print axioms num40_bound
-#print axioms center40_spec
-#print axioms read40_eq
 end Packed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

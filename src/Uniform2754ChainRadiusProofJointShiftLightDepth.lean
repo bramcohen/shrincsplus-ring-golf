@@ -9,12 +9,10 @@ noncomputable section
 set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 
-
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.PackedRow.MenuDP
 open Wide.History2754.Draws
 namespace WideFinal
-
 
 open PhysicalSum.ChainRim
 
@@ -62,7 +60,6 @@ theorem rearComplete (q h : ℕ) (big : Bool) (ok : ∀ i,rearCheck q big i=true
   simp only [f,show ¬ (2 ≤ (0:Fin 4).val ∧ (∀ j, j ∈ (univ : Mask) → j=0)) from by simp,if_false]
   simpa [MenuDP.menuSlots] using cert
 
-#print axioms rearComplete
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

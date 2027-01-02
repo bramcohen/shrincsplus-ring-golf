@@ -134,6 +134,4 @@ theorem sum_blocks : callsAt 822 = 117080 := by
   unfold callsAt
   rw [total (fun _ y => y)]
 
-#print axioms sum_steps
-#print axioms sum_blocks
 end Alias29.U2752.Top.Mem.Meter

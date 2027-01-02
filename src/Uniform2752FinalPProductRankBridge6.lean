@@ -694,8 +694,4 @@ theorem box_sum_eq_picks_Z {H : Type} [Fintype H] [DecidableEq H]
   · intro hna
     exact (hna (Finset.mem_univ _)).elim
 
-#print axioms trueTotal_eq_all_picks
-#print axioms combineRolePoly_corner_eq_picks
-#print axioms box_sum_eq_picks_Z
-
 end Uniform2754.ChainDetailed.Product.RankCert

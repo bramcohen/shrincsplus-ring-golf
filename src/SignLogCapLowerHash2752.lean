@@ -58,6 +58,4 @@ theorem draw (h : Hash) (pc : s.pc = tipPC l) (e : TipReady s) :
     intro x hx
     exact after.keep x (by simp only [TopHash.clobber,clobber,List.mem_cons,List.not_mem_nil] at hx ⊢; tauto)
 
-#print axioms issue
-#print axioms draw
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.Meter

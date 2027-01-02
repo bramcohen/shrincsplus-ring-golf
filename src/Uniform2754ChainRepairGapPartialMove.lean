@@ -50,7 +50,6 @@ theorem bandCount {p : Pick (Fin n)} (h : weight g u b.val p ≠ 0)
     | some a => cases a <;> simp
   rw [countBand,e,card_union_of_disjoint cd,card_union_of_disjoint ab]
   rfl
-#print axioms bandCount
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

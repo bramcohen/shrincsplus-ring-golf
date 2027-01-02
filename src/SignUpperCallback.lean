@@ -72,6 +72,4 @@ theorem after_hash (out : Answered h s u a) (base : s.getReg .x2 = 0x18d0)
   · exact fun _ => digits_preserved digits
       (fun p hi => keep p (by rintro rfl; exact absurd hi (by decide)))
 
-#print axioms hitCost_le
-#print axioms after_hash
 end Alias29.U2752.Signer.Scan.Stores.UpperOffer.Callback

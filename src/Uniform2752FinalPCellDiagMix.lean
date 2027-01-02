@@ -38,6 +38,5 @@ theorem cellDiag_mix {P : Plan} (h : Certified P) (A : Set (Fin 3 × Fin 28)) (q
   · rw [if_neg hA]
     exact hq k i hA
 
-#print axioms cellDiag_mix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

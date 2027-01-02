@@ -202,6 +202,5 @@ theorem witness_fill_le (k : Fin 3) {q : ℕ} {s : Mix.State} (w : WitnessV2 k q
   rw [prod_mul_distrib]
   ring
 
-#print axioms witness_fill_le
 end
 end Uniform2754.ChainDetailed.Product

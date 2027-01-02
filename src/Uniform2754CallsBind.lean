@@ -54,7 +54,6 @@ def bind (sep : ∀ k, D k → E k → False) : Reader K V (A × B) (fun k => D 
     exact congrArg (Prod.mk _) ((y (x.get g)).localRead h g (fun k hk => eq k (.inr hk)))
   law := joint x y sep
 
-#print axioms joint
 end Reader
 end
 end Uniform2754.Calls

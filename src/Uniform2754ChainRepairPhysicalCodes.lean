@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest.Physical
 variable (k : Fin 3) {n : ℕ} (x : Ticket) (j : ℕ) (g : List Tile)
 variable (r : Fin g.length → Fin g.length)
@@ -63,7 +62,6 @@ theorem fixedFee (n : ℕ) (hi : j<44) :
     have no (b : Bucket n) : ¬ ∃ v,constrained k x j g r v b := fun a => none a.choose
     simp [probability,Masks.ind,no,avgConst]
 
-#print axioms fixedFee
 end Forest.Physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

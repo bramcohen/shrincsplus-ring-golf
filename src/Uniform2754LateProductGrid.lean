@@ -87,7 +87,6 @@ theorem batch_eq (r : Ratios) (n u b : ℕ) (w : Window) (h : Legal w) (f : Tabl
   rw [noneLeft,one_pow,mul_one,←mul_assoc]
   rfl
 
-
 def Ratios.safe (r : Ratios) := 0 ≤ r.x ∧ 0 ≤ r.y ∧ 0 ≤ r.z ∧ 0 ≤ r.py ∧ 0 ≤ r.pz
 
 def ordinary (r : Ratios) (u b : ℕ) (p : Slot) :=
@@ -125,7 +124,6 @@ theorem extra_len {n t : ℕ} (h : n=0 → t=0) (a : ℕ) (r p : ℚ) :
   unfold extra
   split <;> simp <;> omega
 
-
 theorem batch_bound {r : Ratios} {n u b : ℕ} {w : Window} {f : Table}
     {W : ℕ → Table} {cap : ℚ} (hr : r.safe) (h : Legal w)
     (hw : w.k+w.x+w.y+w.z ≤ n)
@@ -154,5 +152,4 @@ theorem batch_bound {r : Ratios} {n u b : ℕ} {w : Window} {f : Table}
     exact (List.mem_append.mp hp).elim (extras_safe hz hpz _ _ p) (extras_safe hy hpy _ _ p)
   · exact ⟨w.ty,w.tz,rfl⟩
 
-#print axioms batch_bound
 end Uniform2754.LateProduct

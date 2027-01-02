@@ -65,7 +65,5 @@ theorem taggedFamily (k : Fin 3) (r : Ticket) (F : Finset (Fin n)) (ht : t ≤ 1
     simp [update_of_ne b]
   rw [stable,eq]
 
-#print axioms zeroUsed
-#print axioms taggedFamily
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

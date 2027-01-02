@@ -43,7 +43,4 @@ theorem Appended.unchanged (out : Appended s t u v q xs) (a : Candidates s t xs)
     Chain u p xs q ∧ Chain v p xs q :=
   ⟨out.left.unchanged l bad,out.right.unchanged r (fun e => bad (a.accept.mp e))⟩
 
-#print axioms paired_entry
-#print axioms Appended.extend
-#print axioms Appended.unchanged
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

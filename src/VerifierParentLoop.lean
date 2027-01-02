@@ -72,6 +72,4 @@ theorem Ready.loop (r : Ready s sig i (n+1)) :
     rw [d.index] at tail
     exact tail.bind (b' := 0) (o' := 0) (fun _ u => .next (prepend r d u))
 
-#print axioms budget_le
-#print axioms Ready.loop
 end Alias29.U2752.Verifier.Parent

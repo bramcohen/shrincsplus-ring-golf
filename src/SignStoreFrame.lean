@@ -105,7 +105,4 @@ theorem ordinary {i : Instruction} {m : Micro} (c : classify i = some m)
   all_goals cases step
   all_goals first | exact store _ _ _ ok | intro p hp; simp only [MachineState.getMem_setReg, MachineState.getMem_setPC]
 
-#print axioms Keeps.target
-#print axioms ordinary
-#print axioms hash
 end Alias29.U2752.Signer.Scan.Stores

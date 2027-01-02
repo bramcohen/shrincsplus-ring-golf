@@ -37,9 +37,4 @@ theorem Leg.trans (x : Leg q s t b c) (y : Leg q t u d e) : Leg q s u (b+d) (c+e
 theorem Leg.weaken (x : Leg q s t b c) (hb : b ≤ d) (hc : c ≤ e) : Leg q s t d e :=
   ⟨x.path.weaken hb hc⟩
 
-#print axioms Leg.refl
-#print axioms Leg.steps
-#print axioms Leg.request
-#print axioms Leg.trans
-#print axioms Leg.weaken
 end Alias29.U2752.LogCap.OwnerWalk

@@ -182,5 +182,4 @@ theorem Loaded.internal (cur : Loaded r (j+1) (tab i) (dst i) s)
       Down r j (tab i) (dst (i+1)) t ∧ Written i (record s r i j) s t :=
   Loaded.internal_of_code walkCode cur hi hj table
 
-#print axioms Loaded.internal
 end Alias29.U2752.Signer.Scan.HT3

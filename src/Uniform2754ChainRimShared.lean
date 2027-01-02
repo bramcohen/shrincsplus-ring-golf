@@ -65,6 +65,5 @@ theorem reusePrice (i : B.D)
   rw [sum_image (fun _ _ _ _ e => Option.some.inj e),mul_sum]
   exact sum_congr rfl fun l _ => reused d root score A B y u g _ a (early a ha) l flag
 
-#print axioms reusePrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

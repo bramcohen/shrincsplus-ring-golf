@@ -46,6 +46,5 @@ theorem coverPrice (hd : ∀ i,0 ≤ d i)
     (fun a => avg (fun r => Masks.ind (guardEvent k n a r))),mul_left_comm C]
   exact mul_le_mul_of_nonneg_left h (Load.capPos _)
 
-#print axioms coverPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Tensor

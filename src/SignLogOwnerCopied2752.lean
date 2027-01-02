@@ -62,7 +62,4 @@ theorem FixedHead.move (eq : FixedHead s t) (l : OwnerInputs s u) (r : OwnerInpu
   intro i hi two three
   exact (unchanged r i hi).trans ((eq i hi two three).trans (unchanged l i hi).symm)
 
-#print axioms lanes
-#print axioms CopyFields.fixed
-#print axioms FixedHead.move
 end Alias29.U2752.Signer.Scan.Attached.Route

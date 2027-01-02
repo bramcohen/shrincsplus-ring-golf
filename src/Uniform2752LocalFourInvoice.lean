@@ -77,9 +77,6 @@ theorem numericEarned1 (size : Fintype.card H ≤ 78) (funded : a.Funded) {v : �
   obtain ⟨sort,limit⟩ := bd
   exact a.earned1 d q0 root score early late size funded sort limit
 
-#print axioms cancelAll1
-#print axioms earned1
-#print axioms numericEarned1
 end BatchData
 end Seam.Pool
 end

@@ -185,7 +185,4 @@ theorem olderSteps (block : CodeAt im base code) (pc : s.pc = base+36) :
     Steps im s 2 2 (older.res.st.toState s base) :=
   olderSteps_shared (scanAt block) pc
 
-#print axioms keygen
-#print axioms signer
-#print axioms Ready.markSteps
 end Alias29.U2752.TopTwins

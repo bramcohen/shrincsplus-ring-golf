@@ -76,6 +76,5 @@ theorem chain_bound [Fintype I] (hw : u ≤ 2049) (width : 2 ≤ u) (hq : 0 < q)
       (pool_exclude a D t i R early (inj i hi) avoid)
       c cn (chain.inside t h) pair sum
 
-#print axioms chain_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

@@ -544,11 +544,5 @@ def cellTableV2Ge9FromReceipt (k : Fin 3) (i : Fin 28) {q u : ℕ} (scalar0 : �
     Reentry.CellTableCV2 k i :=
   cellTableV2Ge9OfReceipt k i scalar0 R0 (νCell k) (ZCell k) (hZCell k) hscalar
 
-#print axioms rat_ceil_div_eq_ceilDiv_all
-#print axioms rawOffersExact_round
-#print axioms roundOffers_exactOffersOf_eq
-#print axioms offersOK_of_receipt
-#print axioms cellTableV2Le8FromReceipt
-#print axioms cellTableV2Ge9FromReceipt
 end
 end Uniform2754.ChainDetailed.Product.CellCommon

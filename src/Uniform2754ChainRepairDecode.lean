@@ -84,8 +84,6 @@ theorem realizes32 (h : realizedRow q z 32 k U v e) :
     have t := u.2.1
     exact ⟨mem,disjoint_left.mp h.1.shape.1 m,by omega⟩
   exact ⟨by simpa only [ne,if_false] using h.2,by rw [c,shares,if_neg ne,one_mul,act,h.1.quoteEq]⟩
-#print axioms realizes28
-#print axioms realizes32
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

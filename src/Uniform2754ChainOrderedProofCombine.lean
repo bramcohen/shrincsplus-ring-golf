@@ -56,6 +56,5 @@ theorem orderedCombine (A B : Finset I) (sep : Disjoint A B) (r : I → ℚ) (f 
       ←inter_union_distrib_left,inter_eq_left.mpr (mem_powersetCard.mp (mem_filter.mp hs).1).1]
   rw [eq]
   ring
-#print axioms orderedCombine
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

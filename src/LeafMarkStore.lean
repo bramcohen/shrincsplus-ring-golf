@@ -214,6 +214,4 @@ theorem mark (pc : s.pc = m.mark) (hf : f < 412) (hd : d < 22) (hk : k ≤ last 
       change Written s u _ at effect
       exact ⟨effect.lo, effect.mid, effect.hi, effect.other, effect.frame⟩
 
-#print axioms leaf_start
-#print axioms mark
 end Alias29.U2752.LeafMark

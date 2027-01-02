@@ -31,7 +31,5 @@ theorem retained_bound (charge : Fin 26 → ℚ)
     tableCost actualFour ≤ (∑ i, charge i) / 10^6 := by
   rw [retained_exact]
   exact div_le_div_of_nonneg_right (sum_le_sum fun i _ => proved i) (by norm_num)
-#print axioms retained_exact
-#print axioms retained_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

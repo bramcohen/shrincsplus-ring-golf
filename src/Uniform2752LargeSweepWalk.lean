@@ -48,6 +48,5 @@ theorem walk_le (v g : X → ℚ) (p e : ℕ) (bs : List (Block X)) (first : Boo
   simp only [walk_eq]
   exact term_le v g _ first hv
 
-#print axioms walk_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

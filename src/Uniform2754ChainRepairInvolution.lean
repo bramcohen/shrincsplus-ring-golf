@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 theorem exchange {X Y : Type} [Fintype Y] [Nonempty Y] (S : Finset X)
     (f : X → ℚ) (p : X × Y → X × Y) (e : Function.Involutive p)
@@ -44,7 +43,6 @@ theorem exchangeProduct {I X Y : Type} [DecidableEq I] [Fintype I] [Fintype Y] [
       (funext fun i => congrArg Prod.snd (e (x i,y i)))
   intro x a y
   exact Fintype.mem_piFinset.mpr fun i => m i _ (Fintype.mem_piFinset.mp a i) _
-#print axioms exchangeProduct
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

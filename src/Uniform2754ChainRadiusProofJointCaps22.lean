@@ -16,5 +16,4 @@ theorem band : ∀ y z : Fin 9, y.val + z.val ≤ 8 →
     ∀ a b c d : Bool, a.toNat+b.toNat ≤ y.val → c.toNat+d.toNat ≤ z.val →
     limb radix (rev*pack 29 radix (rowFor y.val z.val a b c d)) 232 ≤ top y.val z.val := by
   decide +kernel
-#print axioms band
 end RadiusMini.R22Grid

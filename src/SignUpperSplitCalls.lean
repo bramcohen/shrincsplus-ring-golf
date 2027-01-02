@@ -145,7 +145,4 @@ theorem callRight (l : Level) (p : s.pc = secondPC l) :
   · exact ⟨_, symRun_sound second3 (at_region 0x3314 4 (by decide) (by decide) (by decide))
       s p True.intro,rfl,rfl,⟨rfl,rfl,fun _ => rfl⟩,rfl,rfl,rfl,rfl⟩
 
-#print axioms splitDiv
-#print axioms callLeft
-#print axioms callRight
 end Alias29.U2752.Signer.UpperDecode

@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
 variable {xs : Demand n}
 def sources (l : List Tile) (s : Finset Tile) :=
@@ -73,7 +72,6 @@ theorem Regular.lastKept (r : Regular xs) {a} (m : a∈names xs) :
   have le := v _ f i
   rw [q] at t
   omega
-#print axioms Regular.lastKept
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

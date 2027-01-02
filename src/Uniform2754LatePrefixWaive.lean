@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
@@ -101,7 +100,6 @@ theorem Discounts.next (d : Discounts k x y tr t D) (legal : Legal k x y tr)
   rw [e,union_comm,singleton_union]
   exact d.add legal st le paid hit big
 
-#print axioms Discounts.next
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

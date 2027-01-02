@@ -46,5 +46,4 @@ theorem lookup_eq {L : Data} {cut : Cut} (cert : Certified L) (hs : sorted cut =
     read_eq c h L hd cert.bound,guards_eq_sieve]
   rw [←hs,sorted_eq]
 
-#print axioms lookup_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.GuardReduce

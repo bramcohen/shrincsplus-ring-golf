@@ -136,7 +136,4 @@ theorem Active.menu (v : Active h s c) (leaf : h.count ≤ j) (hi : j < 2*h.coun
   rw [out.pc,OwnerTip.dispatch,v.pass,if_pos rfl]
   cases h <;> rfl
 
-#print axioms Active.tip
-#print axioms Active.menu
-#print axioms menu_walk
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap

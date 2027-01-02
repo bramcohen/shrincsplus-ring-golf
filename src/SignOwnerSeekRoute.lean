@@ -51,7 +51,4 @@ theorem Search.first_pass_salt (r : Search A old d p n b s t) (q : Hash)
   rintro _ rfl
   exact ⟨0,.next ⟨out,out.salt f⟩⟩
 
-#print axioms FirstPass.salt
-#print axioms Search.first_pass
-#print axioms Search.first_pass_salt
 end Alias29.U2752.Signer.Scan.Attached.Route

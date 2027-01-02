@@ -101,8 +101,4 @@ theorem Walk.resume (size : Sizes l M) (live : Live l I ⟨H,.resume k,L⟩ s)
     rw [one] at z front
     exact pop.root_step size up d one (root_start (H := H) z front) L
 
-#print axioms internal_case
-#print axioms Walk.seek
-#print axioms Walk.row
-#print axioms Walk.resume
 end Alias29.U2752.LogHeap.Logical.Upper

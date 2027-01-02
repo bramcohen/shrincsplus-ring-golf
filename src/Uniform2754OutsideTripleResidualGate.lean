@@ -90,8 +90,5 @@ theorem firstEdge : tableCost (edgeRow 0) =
   rw [add_comm (Load.commonPrice 2 27 * _),←add_assoc]
   rfl
 
-#print axioms loadFloor
-#print axioms firstEdge
-#print axioms floorCut
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -57,7 +57,6 @@ theorem RankReceipt.pay {u scale price : ℕ} {v : Mask} {x : Summary8}
   simp only [Nat.cast_mul] at bound
   exact le_trans (by convert pay using 1; ring) bound
 
-#print axioms RankReceipt.pay
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

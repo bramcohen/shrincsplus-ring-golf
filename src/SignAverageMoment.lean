@@ -189,10 +189,4 @@ theorem honest_fields_of_average (s : Submission)
   rw [ENNReal.ofReal_add (by positivity) (by positivity)]
   simp [ENNReal.ofReal_pow]
 
-#print axioms Alias29.Contest.message_average
-#print axioms Alias29.Contest.sum_message_eq
-#print axioms AverageSign.direct
-#print axioms AverageSign.cutoff_union
-#print axioms AverageSign.sum_tail
-#print axioms honest_fields_of_average
 end ShrincsGolf.Submission

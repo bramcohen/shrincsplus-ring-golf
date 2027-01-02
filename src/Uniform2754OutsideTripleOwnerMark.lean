@@ -63,6 +63,5 @@ theorem markLocal (ok : ∀ m ∈ L, valid m ∧ t < m.u) (hb : b≤1) (ht : t�
     exact (Classical.byContradiction fun h => can ⟨x,hx,h⟩ : cost k r L (update a i x) = 0).le
   exact le_rfl
 
-#print axioms markLocal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

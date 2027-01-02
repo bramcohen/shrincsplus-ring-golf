@@ -58,8 +58,6 @@ theorem roll {q : ℕ} {i : Fin 4} {k : ℕ} (hc : Check q i k) (G : Cards → �
   norm_num [A,B,card,Nat.factorial,List.replicate_succ]
   <;> ring
 
-#print axioms roll
-
 end LatePair
 end Duty
 end

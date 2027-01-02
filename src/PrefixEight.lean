@@ -48,6 +48,5 @@ theorem short (a : FactorialCount μ q) (lo : 380688 ≤ q) (hi : q ≤ 2^48)
   have lim : 16*((380688+1024)*16*(1/2/scale)/(2^40+1024))+2048*(1/2^344) ≤
       380688*firstFee := by decide +kernel
   linarith only [avg,eight a hi,lim,mul_le_mul_of_nonneg_right t delta]
-#print axioms short
 end
 end Short2755.Primary.RootGame.PrefixMean

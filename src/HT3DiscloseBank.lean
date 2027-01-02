@@ -170,8 +170,4 @@ theorem Source.value (src : Source s lf ds) (d : Decoded s ds) (shape : Shape lf
   rw [Retained.read_eq, d.step_eq hi, d.get shape hi]
   exact stored_iff.mp (src i hi)
 end
-#print axioms stored_iff
-#print axioms Loaded.of_trace
-#print axioms Loaded.selected
-#print axioms Source.value
 end Alias29.U2752.Signer.HT3Disclose

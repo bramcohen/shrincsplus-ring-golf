@@ -462,7 +462,4 @@ theorem extend_tab (t : D → BitVec 256) : extend D ∅ t = tab D t := by
   funext q
   simp [extend, tab]
 
-#print axioms equiv
-#print axioms fed
-#print axioms unfed
 end Alias29.Swap

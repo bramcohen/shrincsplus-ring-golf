@@ -50,6 +50,4 @@ theorem PairedStop.choice (pair : PairedStop h s (ownerStart v r a p target) b) 
   · exact OwnerChoice.selected log_layout tail_code left right x y cost room
   · exact OwnerChoice.cuts left right x y stack frame cost room
 
-#print axioms OwnerChoice.cuts
-#print axioms PairedStop.choice
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry

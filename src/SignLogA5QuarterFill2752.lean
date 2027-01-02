@@ -170,5 +170,4 @@ theorem coldRun (q : Hash) {p : Place} (tag : Chain.Header p hdr)
   exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre post,goodTrans _ _ _ _ _ _ _ _ pre' post',rest⟩
 end
 
-#print axioms coldRun
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.QuarterPath

@@ -281,8 +281,4 @@ theorem join_batch2 (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412)
     simp only [ExecCost.add]
     omega
 
-#print axioms use_entry2
-#print axioms join_step2
-#print axioms join_batch2
-
 end Alias29.U2752.Top.Mem

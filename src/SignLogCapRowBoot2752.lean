@@ -80,8 +80,5 @@ theorem row_prepared {c : Fin (newCT (parent l).idx)} {f : ι → Ans} {xs : Lis
   obtain ⟨tree,ready⟩ := launch_ready paths good
   exact row_prepared_of_ready ready target order
 
-#print axioms row_prepared_of_ready
-#print axioms launch_ready
-#print axioms row_prepared
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages

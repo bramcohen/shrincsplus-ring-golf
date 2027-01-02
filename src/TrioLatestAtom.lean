@@ -90,7 +90,6 @@ theorem ticketRate (hD : D.card=4) (g : Gaps) (hg : validGap g) (j : Ticket D g)
   · simp only [f,dif_pos hi,if_pos hi,pass]
     exact atom _ hg _ _ _ _
   simp [f,hi,umean_const]
-#print axioms ticketRate
 end Window.Latest
 end
 end Short2755.Primary.TrioCross

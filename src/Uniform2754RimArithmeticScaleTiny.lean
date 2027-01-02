@@ -94,5 +94,4 @@ def mixedCache : Cache :=
     (2,1) 1 1 entry2111 entry2111_checked)
     (2,2) 0 2 entry2202 entry2202_checked)
     (2,2) 1 1 entry2211 entry2211_checked)
-#print axioms mixedCache
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

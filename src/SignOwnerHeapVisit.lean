@@ -98,8 +98,4 @@ theorem Visit.finish (a : Visit h q s u v w t c j n r) (lo : 1 < j) (hi : j < h.
   simpa only [Nat.zero_add,Nat.sub_zero] using
     a.scan.finish a.menu.active lo hi a.room a.drawn q
 
-#print axioms Waiting.visit
-#print axioms Visit.finish
-#print axioms Visit.path
-#print axioms Visit.walk
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap

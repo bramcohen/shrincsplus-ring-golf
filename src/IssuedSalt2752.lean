@@ -271,17 +271,4 @@ theorem raw_exact (z : Buffer) (b : Salt × Payload) :
     (wire l raw).parse z = some b ↔ (wire l raw).pack b = z :=
   canonical l raw (fun _ _ h => (Option.some.inj h).symm) z b
 
-#print axioms Layout.join_pieces
-#print axioms Layout.pieces_join
-#print axioms Layout.read_put
-#print axioms Layout.payload_put
-#print axioms Layout.rebuild
-#print axioms Layout.overwrite
-#print axioms Layout.unchanged
-#print axioms wire
-#print axioms read_parsed
-#print axioms parse_restamp
-#print axioms pack_stamp
-#print axioms canonical
-#print axioms raw_exact
 end Alias29.U2752.Issued.SplitSalt

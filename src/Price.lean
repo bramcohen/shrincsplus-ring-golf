@@ -32,8 +32,4 @@ theorem closeTighter (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : �
     _ = q * (allowance * bill131 .equal w) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hb (by positivity)
 
-
-
-#print axioms rangeCheck
-#print axioms closeTighter
 end Short2755.Primary.Flex

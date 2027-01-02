@@ -26,10 +26,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
-
 open Bands.Cohorts.ChainRim
 set_option Elab.async false
 set_option maxHeartbeats 12000000
@@ -49,10 +45,6 @@ theorem rearEach2 : ∀ l : Fin 2, ∀ a : Fin 3, rearOK (lateClass (masked 2) l
   fin_cases a <;> 
     simp [rearOK,finalRows4,Wide.History2754.firstLoss,PhysicalSum.ChainRim.PackedRow.MenuDP.menuSlots] <;>
     decide +kernel
-
-
-#print axioms frontEach2
-#print axioms rearEach2
 
 end WideFinal
 end

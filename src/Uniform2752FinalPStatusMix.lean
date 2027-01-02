@@ -52,8 +52,5 @@ theorem OrdStatus.ordinary {j : ℕ} (o : OrdStatus j) :
 theorem card_OrdStatus (j : ℕ) : Fintype.card (OrdStatus j) = 2 + 8 * j := by
   simp [OrdStatus] <;> omega
 
-#print axioms statusToMix_root
-#print axioms OrdStatus.ordinary
-#print axioms card_OrdStatus
 end
 end Uniform2754.ChainDetailed.Product

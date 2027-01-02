@@ -113,5 +113,4 @@ theorem Heap.readback (h : Heap 823 s t) (j : Nat) (lo : 1 ≤ j) (hi : j < 824)
   · rw (config := { transparency := .default }) [rd 56 (by decide)]
     simp [field,word,links,common,w,getLow]
 
-#print axioms Heap.readback
 end Alias29.U2752.HT3.Frames

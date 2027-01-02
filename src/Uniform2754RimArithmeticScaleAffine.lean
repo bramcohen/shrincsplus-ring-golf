@@ -67,5 +67,4 @@ theorem affine_eq {H : ℕ} (B : Bank H) (K : Bank (H-2)) (u : Cut) (g0 : Patter
   rw [affine,combine,B.property,K.property]
   exact (run_halves [H,H-1] [H-2,H-2-1] u _).symm
 
-#print axioms affine_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

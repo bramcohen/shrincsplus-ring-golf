@@ -77,7 +77,5 @@ theorem seen_source (t : ℕ) (i : I) (l : L) (x : X)
     obtain ⟨r,hr,hk,hl,late⟩ := ih src
     exact ⟨r,by omega,hk,hl,fun y hy _ => late y hy (by omega)⟩
 
-#print axioms seen_mem
-#print axioms seen_source
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

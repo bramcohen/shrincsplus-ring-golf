@@ -142,5 +142,4 @@ theorem Frame.steps (frame : Frame s) (h : Ready s n)
   exact ⟨u,t,k,scan.trans run,bound,by omega,saved.pc.trans (by rw [regs .x7 (by decide)]),
     regs.trans saved.regs (by simp) (by simp),regs,out,saved⟩
 
-#print axioms Frame.steps
 end Alias29.U2752.TopTwins

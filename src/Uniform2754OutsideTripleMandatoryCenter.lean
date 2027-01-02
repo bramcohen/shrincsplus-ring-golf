@@ -77,6 +77,5 @@ theorem center {H : Type} {p : Tapes H} {i : H} {x : ℤ}
   rw [Int.emod_eq_of_lt (by positivity) (by omega), Int.emod_eq_of_lt (by omega) h] at hit
   omega
 
-#print axioms center
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Mandatory

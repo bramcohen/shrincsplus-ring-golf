@@ -133,7 +133,4 @@ theorem to_second (live : Live entry q mark (withMemory entry q P) (n+1) (b+1) s
   rintro _ ⟨v,last⟩
   exact ⟨0,.next (.inl ⟨d,w,v,hit,last,last.memory stable live.tables.2⟩)⟩
 
-#print axioms Search.second
-#print axioms Ring.second
-#print axioms to_second
 end Alias29.U2752.Signer.Scan.Attached.Route

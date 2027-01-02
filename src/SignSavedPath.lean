@@ -116,7 +116,4 @@ theorem Live.saved_to_ht2
   have saved := hit.saved d
   exact ⟨u,v,j,c,go,lim,cost,hit,out,saved,out.saved saved,keep⟩
 
-#print axioms SavedPath.stable
-#print axioms Chosen.execute_saved
-#print axioms Live.saved_to_ht2
 end Alias29.U2752.Signer.Scan

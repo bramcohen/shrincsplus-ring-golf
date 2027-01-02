@@ -15,7 +15,6 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
     {xs : List (Cover.Mark (Fin n))} (v : Population k n j x)
 
-
 theorem tailOrder {I : Type} {D : Cover.Band I} {s : ℤ} {z : I} {l : List I}
     (e : D.Trail 0 s (-1) 0 (z::l)) (u : I) (m : u ∈ l) : 0 < D.left u := by
   cases e with
@@ -65,6 +64,5 @@ theorem repeatAge (p : Fin 44) (X : Bucket n) (a : Fin n) (t g w i : ℕ)
     omega
   unfold farAge
   omega
-#print axioms repeatAge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -73,6 +73,5 @@ theorem physical (hi : load i ≤ 18) :
     · intro n _
       simp [coin,highPair,highSide]
     · rw [joinedProduct,prod_eq_zero (mem_univ s) t,mul_zero,zero_mul]
-#print axioms physical
 end
 end Short2755.Primary.Trio.Track.Sibling

@@ -65,6 +65,5 @@ theorem rates (R : TableReach (D := D) s visit) (loaded : Loaded s m)
     rw [← FreshRetry.frame_mean]
     exact Finset.expect_congr rfl fun o _ => by rw [eq o]
 
-#print axioms rates
 end
 end Uniform2752.GiveUp.Phys.LogPrefix

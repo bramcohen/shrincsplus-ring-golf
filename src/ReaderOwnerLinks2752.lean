@@ -86,9 +86,5 @@ theorem quarter_inv (load : Inputs) (j : Fin 256) (e : Atom ↪ Q) (z : Q → An
     rw [List.map_ofFn] <;> rfl
   · contradiction
 
-#print axioms unaryView_inv
-#print axioms oneLink
-#print axioms seven_inv
-#print axioms quarter_inv
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel
 end

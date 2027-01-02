@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace RawGroups
 variable {I : Type}
 
@@ -69,7 +68,6 @@ theorem byPattern (S : Finset (Demand n)) (w : Demand n → ℚ)
     ∀ x∈S,code x∈S.image code)]
   exact sum_le_sum fun u _ => aggregate _ u (fun _ h => (mem_filter.mp h).2)
     w H v m nn lo (fun x h => pay _ (mem_filter.mp h).1) b
-#print axioms byPattern
 end RawGroups
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

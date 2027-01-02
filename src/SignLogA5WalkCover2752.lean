@@ -48,7 +48,4 @@ theorem actualCoverOfWalk (agree : ∀ h p,
     CapActualCover sub visit sk m :=
   actualCoverOfAgreement fun h p pair => (agree h p pair).top
 
-#print axioms agreementFromPrefix
-#print axioms WalkAgreement.top
-#print axioms actualCoverOfWalk
 end Alias29.U2752.LogCap.BootProof

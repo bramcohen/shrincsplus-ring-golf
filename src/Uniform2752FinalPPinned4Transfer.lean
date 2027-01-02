@@ -140,9 +140,4 @@ theorem pinned4Transfer (k : Fin 3) (z : Core k) {j : ℕ} (hj4 : 4 ≤ j) (hj11
   exact pinnedHistory (routeOf k) Prod.fst (g := .pending) (widthOK k) hj4 hj11 hsparse hsub
     hsame4 hoff hne hd hm hok
 
-#print axioms offToll
-#print axioms pinnedSparse
-#print axioms startQuarter
-#print axioms pinnedHistory
-#print axioms pinned4Transfer
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

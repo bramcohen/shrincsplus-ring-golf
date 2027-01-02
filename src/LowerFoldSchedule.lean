@@ -58,6 +58,4 @@ theorem cost {l : Layer} {i k : Nat} (hi : i < 9) (hk : k < rounds l) :
   unfold steps cycles loadSteps
   split <;> omega
 
-#print axioms selected
-#print axioms cost
 end Alias29.U2752.LowerFold

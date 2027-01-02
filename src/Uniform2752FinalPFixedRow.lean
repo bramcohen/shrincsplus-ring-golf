@@ -75,7 +75,6 @@ def HeaderForecast (R : ℚ) : Prop :=
       batch (Draw2754P.conditionalDraw P (M k) (T k)) (Draw2754P.readHeader P (M k) j)
         (2^40+w.cap) (fun _ => 0) default) → (Tr).tape.ev (sumAt y') ≤ R
 
-
 theorem fixedRow {H : ℕ} (hE : MeanCapEnds H) (hK : InScanH H P) (cap heavy lin R : ℚ)
     (hv : Draw2754P.Funded.ValidAt P cap heavy lin) (R0 : 0 ≤ R)
     {a d : ℚ} (L : External.Ledger actualLaw largeLaw a d)
@@ -114,7 +113,5 @@ theorem singleRow {H : ℕ} (hE : MeanCapEnds H) (hK : InScanH H P) (cap heavy l
   change oneKey.ev (fun _ => (sample v.game a q (2^40) w).law.ev (Stopped.charge v.game a q (2^40) w)) ≤ allowanceAt q at t
   rw [RootGame.const] at t
   exact t
-#print axioms fixedRow
-#print axioms singleRow
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

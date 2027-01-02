@@ -18,5 +18,4 @@ def roundUp (w n k shift z : Nat) :=
   Nat.land (Nat.shiftRight (Nat.add z (ones w n * ((1 <<< shift)-1))) shift)
     (ones w n * ((1 <<< k)-1))
 
-#print axioms product
 end Uniform2754.SideEval.Wide

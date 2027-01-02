@@ -89,7 +89,4 @@ theorem Segment.trans (a : Segment h s t) (b : Segment h t u) : Segment h s u :=
   obtain ⟨_,_,_,q⟩ := b
   exact ⟨_,_,_,r.trans q⟩
 
-#print axioms Prior.group
-#print axioms Prior.trans
-#print axioms Stored.word
 end Alias29.U2752.LowerLeaf.All

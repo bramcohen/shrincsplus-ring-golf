@@ -94,8 +94,5 @@ theorem cheaper : exactBill i x last ≤ bill i x last := by
   intro w _
   apply mul_le_mul_of_nonneg_left _ (le_max_left _ _)
   exact prod_le_prod (fun _ _ => lawNN _) (fun _ _ => lawLe _)
-#print axioms normalized
-#print axioms exactAverage
-#print axioms cheaper
 end
 end Short2755.Primary.Trio.Track

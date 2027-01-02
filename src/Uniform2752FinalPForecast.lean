@@ -93,7 +93,6 @@ theorem extra_total (P : _root_.Alias29.U2754.DigestP.Point) (w : Row) (hw : w �
             (P.K:ℚ)/4379 * (157892 * 250 / 251 / 10^12) := by ring
         rw [e]
         exact mul_le_mul_of_nonneg_left (by norm_num) hs
-#print axioms extra_total
 
 theorem header_forecast (P : _root_.Alias29.U2754.DigestP.Point) {I K : Type} [Fintype I] [Fintype K]
     (w : Row) (hw : w ∈ tightTable) (ν : Law K) (m : K → Mask (Fin 512))
@@ -112,7 +111,6 @@ theorem header_forecast (P : _root_.Alias29.U2754.DigestP.Point) {I K : Type} [F
   · exact sum_le_sum fun j _ => header_at P (m k) (t k) j _
   rw [Reweighted.group]
   exact extra_total P w hw (m k)
-#print axioms header_forecast
 
 /-- The scan interval with upper end `H` a parameter. -/
 theorem forecast_scan (P : _root_.Alias29.U2754.DigestP.Point) {H : ℕ}
@@ -128,7 +126,6 @@ theorem forecast_scan (P : _root_.Alias29.U2754.DigestP.Point) {H : ℕ}
   (header_forecast P w hw ν m t μ y h).trans
     (mul_le_mul_of_nonneg_right
       (div_le_div_of_nonneg_right (Nat.cast_le.mpr hK.hi) (by norm_num)) (by norm_num))
-#print axioms forecast_scan
 
 /-- The 2,754 instance: `K = 4379`, bound `157263/10^12` of the old `header_forecast`. -/
 theorem forecast_2754 (P : _root_.Alias29.U2754.DigestP.Point) (hK : P.K = 4379)
@@ -142,7 +139,6 @@ theorem forecast_2754 (P : _root_.Alias29.U2754.DigestP.Point) (hK : P.K = 4379)
     μ.ev (sumAt y) ≤ 157263/10^12 := by
   refine (header_forecast P w hw ν m t μ y h).trans (le_of_eq ?_)
   rw [hK]; norm_num
-#print axioms forecast_2754
 
 /-- The K = 5713 instance: the 2,754 bound times `5713/4379`, `= 197*157263/(151*10^12)`. -/
 theorem forecast_5713 (P : _root_.Alias29.U2754.DigestP.Point)
@@ -156,6 +152,5 @@ theorem forecast_5713 (P : _root_.Alias29.U2754.DigestP.Point)
         (2^40+w.cap) (fun _ => 0) default) :
     μ.ev (sumAt y) ≤ 30980811/151000000000000 :=
   (forecast_scan P hK w hw ν m t μ y h).trans (le_of_eq (by norm_num))
-#print axioms forecast_5713
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

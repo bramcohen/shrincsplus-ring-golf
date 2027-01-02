@@ -76,6 +76,4 @@ theorem safeDot_eq (p : Pattern) (c f : ℕ) (q : ℕ → ℤ)
   rw [pow_add]
   exact Nat.mul_le_mul_left _ Nat.lt_log2_self
 
-#print axioms packedKernelDot_safe
-#print axioms safeDot_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

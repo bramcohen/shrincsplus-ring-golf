@@ -191,10 +191,4 @@ theorem counts : pre.res.steps = 7 ∧ pre.res.cycles = 7 ∧
     post.res.steps = 11 ∧ post.res.cycles = 14 ∧ code.length = 19 :=
   ⟨rfl, rfl, rfl, rfl, rfl⟩
 
-#print axioms Represents.parts
-#print axioms result_rep
-#print axioms header_word
-#print axioms counter_step
-#print axioms answer_run
-#print axioms counts
 end Alias29.U2752.FoldRound

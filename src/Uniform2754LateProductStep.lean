@@ -56,7 +56,6 @@ theorem full_eq {u b n s : ℕ} (hu : Width u) {w : Window}
   rw [if_pos (by omega), if_pos (by omega)]
   exact (fineEq _ _ _ _ _ _ _ _ _ _ (by omega)).symm
 
-
 theorem round_up (x d s : ℕ) (hd : 0<d) (hs : 0<s) :
     (upward x d : ℚ) / s ≤ (x : ℚ) / (d*s) + 1/s := by
   have h : upward x d * d ≤ x+d := by
@@ -80,7 +79,6 @@ theorem step_le {u b n s : ℕ} (hu : Width u) (hs : 0<s) {w : Window}
   rw [full_eq hu hw i j T,eq]
   exact round_up _ _ _ h hs
 
-#print axioms step_le
 end Uniform2754.LateProduct
 
 namespace Uniform2754.LateProduct
@@ -176,7 +174,6 @@ theorem contraction_le {K : KernelRate} (spec : KernelSpec K) {u b n S : ℕ}
   refine sum_le_sum fun o _ => sum_le_sum fun t ht => sum_le_sum fun s hs => ?_
   exact post_le spec hd hc ih hw hn hj (mem_range.mp ht) (mem_range.mp hs)
 
-#print axioms contraction_le
 end Uniform2754.LateProduct
 
 namespace Uniform2754.LateProduct
@@ -185,7 +182,6 @@ open Paired Paired.Forest.Single.Prefix
 open Paired.Forest.Single.Prefix.Mixed
 open Paired.Forest.Single.Prefix.Mixed.Packed
 open _root_.Alias29.Radix
-
 
 def Certified (n u b : ℕ) (r : Ratios) (f : Table) (cap : ℚ) :=
   ∃ W, Rows (ordinary r u b) n f W ∧ Ends (specials r) n W cap
@@ -261,5 +257,4 @@ theorem ordinary_bound {K : KernelRate} (spec : KernelSpec K)
       Finset.sum_nonneg fun s _ => mul_nonneg (by positivity) (pos _ _ _ _)) (by positivity)
   · exact le_mul_of_one_le_left (by positivity) (weight_large ha w)
 
-#print axioms ordinary_bound
 end Uniform2754.LateProduct

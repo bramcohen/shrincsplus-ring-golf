@@ -73,8 +73,5 @@ theorem tighterMeanCapP_5713 (P : _root_.Alias29.U2754.DigestP.Point) (hK : InSc
       (Alt131.acc/2)*(1/2/scaled P) :=
   tighterMeanCapP meanCapEnds_5713 P hK w r h
 
-#print axioms meanCapEnds_5713
-#print axioms tighterMeanCapP
-#print axioms tighterMeanCapP_5713
 end
 end Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval

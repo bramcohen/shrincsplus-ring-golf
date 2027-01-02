@@ -78,8 +78,4 @@ theorem Walk.emit {c : Config} (w : Walk l M c (x::xs)) (stop : c.phase = .stopp
     omega
   exact ⟨b.clear,⟨n,b,need,d⟩,i,lt,link,head⟩
 
-#print axioms Board.root_miss
-#print axioms Board.root_step
-#print axioms Walk.at_root
-#print axioms Walk.emit
 end Alias29.U2752.LogHeap.Logical.Upper

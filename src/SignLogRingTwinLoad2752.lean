@@ -54,8 +54,4 @@ theorem gathered (l : Gathered i s u) (r : Gathered i t v)
   · rw [r.r18,l.r18,src]
     exact data _ b _ (.inr (.inr rfl))
 
-#print axioms source_ok
-#print axioms BufferEq.move
-#print axioms indices
-#print axioms gathered
 end Alias29.U2752.Signer.Scan.RingRows.Twin

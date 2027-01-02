@@ -40,6 +40,5 @@ theorem edge_product (R : Finset X) (f : R → Option X) (base : X → ℚ) (edg
   refine prod_congr rfl fun y _ => ?_
   cases f y <;> simp [choice]
 
-#print axioms edge_product
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

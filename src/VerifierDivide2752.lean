@@ -77,6 +77,4 @@ theorem fromInput (kg sg : Image) (input : ShrincsGolf.Input size .verify) (h : 
       show 638 + k + (1030 + cycles 50 q) = 1668 + k + cycles 50 q by omega] at eq
     exact eq
 
-#print axioms AtExtract.guard
-#print axioms fromInput
 end Alias29.U2752.Verifier.FirstDivide

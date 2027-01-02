@@ -47,6 +47,5 @@ theorem price (j d n : ℕ) (F : Ticket → ℚ) (h : j+1+n ≤ 46) (f : Free j 
   | succ n ih =>
     rw [pow_succ,mul_assoc,half j d n F (by omega) f]
     exact ih (by omega) (fun i hi => f i (by omega))
-#print axioms price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

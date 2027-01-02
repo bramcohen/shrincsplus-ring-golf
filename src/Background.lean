@@ -92,7 +92,5 @@ theorem splitBounds {w : Row} {r : Raw} (b : Flex.Bounds w r) (v : ℚ) :
   · rw [preserve]; exact b.lower
   · rw [preserve]; exact b.combined
 
-#print axioms backgroundOK
-#print axioms splitBounds
 end
 end Short2755.Primary.Grid.Join.Measure

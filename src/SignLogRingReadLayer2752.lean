@@ -108,8 +108,5 @@ theorem endLayer (p : Params A s) (hj : j ≤ 45) (before : u.mem = s.mem)
     simp only [w,initial,BitVec.toNat_ofNat,BitVec.toNat_zero] at nat
     omega
 
-#print axioms atWord_move
-#print axioms label_move
-#print axioms endLayer
 end RowRead
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

@@ -91,7 +91,5 @@ theorem tightLaw (hu : Width u) (hw : (w.site 0).val < u)
       exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (compress old.2.2.2.1 e)) (by norm_num)
   · cases kind 11 g <;> norm_num [targetMass,tightEdge]
 
-#print axioms physicalCap
-#print axioms tightLaw
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.ChainHistory

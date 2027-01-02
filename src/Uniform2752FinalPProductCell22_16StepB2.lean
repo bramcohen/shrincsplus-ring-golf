@@ -23,8 +23,6 @@ set_option maxHeartbeats 20000000
 set_option maxRecDepth 64000
 set_option exponentiation.threshold 100000
 
-
-
 private abbrev N0 (i : ℕ) := PairBank.navEqRange cBank_3 8 cE_3 i 8 = true
 private theorem cR_3_192 : N0 192 := by decide +kernel
 private theorem cR_3_200 : N0 200 := by decide +kernel
@@ -36,7 +34,6 @@ private theorem cR_3_240 : N0 240 := by decide +kernel
 private theorem cR_3_248 : N0 248 := by decide +kernel
 private theorem cRange_3_192 : PairBank.navEqRange cBank_3 8 cE_3 192 64 = true :=
   PairBank.navEqRange_join8 192 8 cR_3_192 cR_3_200 cR_3_208 cR_3_216 cR_3_224 cR_3_232 cR_3_240 cR_3_248
-
 
 private theorem cBank_3_eq :
     cBank_3 = buildContractBank 22 16 9 15 3 stateBankCell sharedEBank

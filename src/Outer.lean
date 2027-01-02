@@ -46,6 +46,4 @@ theorem checked (m : Mode) (w : Row) (hw : w ∈ tightTable) : OK m w := by
   simp [tightTable] at hw
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;>
     cases m <;> unfold OK <;> decide +kernel
-#print axioms checked
-#print axioms moments131
 end Short2755.Primary

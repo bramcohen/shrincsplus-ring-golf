@@ -86,13 +86,9 @@ theorem pair_prep_paid (pc : s.pc = loc (seekPC l) (matched l)) (ready : PairRea
   obtain ⟨steps,quiet⟩ := Walk.transfer l (head_old l) (head_new l) ok run le_rfl
   exact ⟨.step op step steps,.step go op step quiet⟩
 
-#print axioms pair_prep_paid
-
 theorem pair_prep' (pc : s.pc = loc (seekPC l) (matched l)) (ready : PairReady s) :
     Quiet image (stop l) s (pairState s (codeBase l)) 13 :=
   (pair_prep_paid pc ready).2
-
-#print axioms pair_prep'
 
 theorem fixed_tail {d b k c limit : Nat}
     (start : FixedSegment image h (Eq u) s b d) (run : Steps image u k c t)
@@ -102,8 +98,6 @@ theorem fixed_tail {d b k c limit : Nat}
       (FixedSegment.steps run (FixedSegment.next (h := h) (post := Eq t) rfl))
   exact (start.bind (b' := 0) (o' := c) (final := Eq t) (fun _ e => e ▸ last)).weaken
     (by omega) le
-
-#print axioms fixed_tail
 
 theorem pair_call_paid (h : Hash) (pc : s.pc = loc (seekPC l) (matched l)) (ready : PairReady s) :
     let u := writeHash (pairState s (codeBase l)) (h (request s))
@@ -132,15 +126,11 @@ theorem pair_call_paid (h : Hash) (pc : s.pc = loc (seekPC l) (matched l)) (read
   rw [input,Nat.add_zero,Nat.add_zero] at paid
   exact paid
 
-#print axioms pair_call_paid
-
 theorem pair_call' (h : Hash) (pc : s.pc = loc (seekPC l) (matched l)) (ready : PairReady s) :
     let u := writeHash (pairState s (codeBase l)) (h (request s))
     Prefix image h (stop l) s u 14 ∧ TracePrefix h (stop l) s u 14 [request s] := by
   obtain ⟨p,q,_⟩ := pair_call_paid h pc ready
   exact ⟨p,q⟩
-
-#print axioms pair_call'
 
 theorem scan_new_paid (oracle : Hash) (pc : s.pc = loc (seekPC l) (matched l+43))
     (h : TopTwins.Layout s n) :
@@ -191,8 +181,6 @@ theorem scan_new_paid (oracle : Hash) (pc : s.pc = loc (seekPC l) (matched l+43)
   · intro z hz
     rw [w.mem,kept .x4 (by decide),if_neg hz]
 
-#print axioms scan_new_paid
-
 theorem scan_new (oracle : Hash) (pc : s.pc = loc (seekPC l) (matched l+43))
     (h : TopTwins.Layout s n) :
     ∃ t k, Prefix image oracle (stop l) s t (k+charge (s.getReg .x7)) ∧
@@ -200,8 +188,6 @@ theorem scan_new (oracle : Hash) (pc : s.pc = loc (seekPC l) (matched l+43))
       OwnerMatched.Scanned (seekPC l) (matched l) s t n := by
   obtain ⟨t,k,p,q,b,_,r⟩ := scan_new_paid oracle pc h
   exact ⟨t,k,p,q,b,r⟩
-
-#print axioms scan_new
 
 /-- `t` with x1 and x9 set back to their values in `v`. -/
 def restore (v t : MachineState) : MachineState :=
@@ -304,6 +290,5 @@ theorem nonroot_new (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
     OwnerMatched.insert table f r (scanned_restore A done),restore_agree v t⟩
   have := charge_le' (u.getReg .x7)
   omega
-
 
 end Alias29.U2752.SignerLog.Scan.PathWindow.Matched

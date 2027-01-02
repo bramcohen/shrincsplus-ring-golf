@@ -22,7 +22,5 @@ theorem cap25 : NearCap k t r i 25 (1/64) := by
   refine capFor cost25 nn pin ?_ paid ht hn
   simpa only [Nat.cast_ofNat] using rate
 
-#print axioms capFor
-#print axioms cap25
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

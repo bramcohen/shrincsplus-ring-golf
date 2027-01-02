@@ -73,6 +73,4 @@ theorem Known.pair (f : Known a d s) (hi : i < 45) (next : RingSibling.Next s (i
   · exact (k.regs _ (by decide)).trans ((r.regs _ (by decide)).trans ptr.index)
   · exact (k.regs _ (by decide)).trans ((r.regs _ (by decide)).trans ptr.sibling)
 
-#print axioms Known.pair_request
-#print axioms Known.pair
 end Alias29.U2752.Verifier.RingWalk

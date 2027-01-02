@@ -81,6 +81,4 @@ theorem JoinsOk.mono (h : JoinsOk r c st cur) (le : ∀ j, c j ≤ c' j) : Joins
   obtain ⟨lt, i, i1, i2, i3, e⟩ := b' hy
   exact ⟨lt, i, i1, i2, i3.trans (le _), e⟩
 
-#print axioms Inv.joinsOk
-
 end Alias29.U2752.SignerLog.HT3Walk

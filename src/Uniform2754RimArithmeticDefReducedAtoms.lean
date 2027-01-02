@@ -68,6 +68,4 @@ theorem quickRanks_eq (p : Pattern) : quickRanks p = fastRanks p := by
       a,b,x,y,exits,lose,clears,depart,List.length_cons,List.length_nil,Nat.add_zero,add_assoc,Nat.reduceAdd] <;> rfl
   · rfl
 
-#print axioms lookup_eq
-#print axioms quickRanks_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Reduced.ClosedBanks

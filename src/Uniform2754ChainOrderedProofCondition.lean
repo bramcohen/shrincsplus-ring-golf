@@ -64,6 +64,5 @@ theorem drawBound {j n : â„•} {k : Fin 3} {m : Fin 9} {g : List Tile} (lo : 32 â
   rw [drawFactor,charge]
   exact mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left (markerMass a lo r) (Nat.cast_nonneg _)) (restNN ..)
-#print axioms drawBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

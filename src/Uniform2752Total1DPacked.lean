@@ -265,9 +265,4 @@ theorem check1DK_sound (b n T tn zn e W : ℕ) (h : check1DK b n T tn zn e W = t
   intro z t hz0 ht0 hz ht
   exact dom_real n tn zn b z t hz ht hz0 ht0
 
-#print axioms packed_digit
-#print axioms dom_real
-#print axioms sound_core
-#print axioms check1DK_sound
-
 end ShrincsGolfCandidate.Match.Num

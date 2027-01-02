@@ -140,13 +140,4 @@ theorem Call.header (run : Call im s t k c q) (header : Header entry t tag)
   rw [writeHash, run.dst]
   exact ⟨header.first, header.m0, header.m1, header.m2, header.m3, header.pad⟩
 
-#print axioms packet_call
-#print axioms seed_call
-#print axioms scan_call
-#print axioms Call.salt
-#print axioms Call.sim
-#print axioms Call.execute
-#print axioms Call.fixed
-#print axioms Call.answer
-#print axioms Call.header
 end Alias29.Contest.SaltWire.Machine

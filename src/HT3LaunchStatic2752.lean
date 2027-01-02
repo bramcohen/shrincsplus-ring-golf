@@ -42,5 +42,4 @@ theorem Loaded.initial (r : Loaded m h seed ra sp t) :
     head.move (fun z hz => all z (List.mem_cons_of_mem _ hz)),
     (all _ List.mem_cons_self).trans empty⟩,a,v,heap,all⟩
 
-#print axioms Loaded.initial
 end Alias29.U2752.HT3.Launch

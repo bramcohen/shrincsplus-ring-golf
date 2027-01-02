@@ -56,7 +56,5 @@ theorem directFallback
         Assemble.Remaining a p w (z w) (Assemble.pull (score (layout ν bad)) π) other b) :
     p ≤ q * (targetRate/2^127) := by
   exact edgeFallback q lo hi p z pos hz hm out ((directLedger scale hs z).trans hp) game
-#print axioms directFinish
-#print axioms directFallback
 end
 end Short2755.Primary.RootGame.CellChoice

@@ -173,36 +173,5 @@ theorem validAtOff_point2752 :
   · exact valid_of_rowOk Dpt Fpt _ _ (by rw [Dpt_N, Fpt_eq]; exact rowOk_N)
   · exact valid_of_rowOk Dpt Fpt _ _ (by rw [Dpt_O, Fpt_eq]; exact rowOk_O)
 
-#print axioms rowOk_K
-#print axioms ne_of_ex
-#print axioms Fpt_eq
-#print axioms validAtOff_point2752
-#print axioms Dpt_G
-#print axioms Dpt_H
-#print axioms Dpt_I
-#print axioms Dpt_J
-#print axioms Dpt_K
-#print axioms Dpt_L
-#print axioms Dpt_M
-#print axioms Dpt_N
-#print axioms Dpt_O
-#print axioms Dpt_pos_G
-#print axioms Dpt_pos_H
-#print axioms Dpt_pos_I
-#print axioms Dpt_pos_J
-#print axioms Dpt_pos_K
-#print axioms Dpt_pos_L
-#print axioms Dpt_pos_M
-#print axioms Dpt_pos_N
-#print axioms Dpt_pos_O
-#print axioms Dpt_le_G
-#print axioms Dpt_le_H
-#print axioms Dpt_le_I
-#print axioms Dpt_le_J
-#print axioms Dpt_le_K
-#print axioms Dpt_le_L
-#print axioms Dpt_le_M
-#print axioms Dpt_le_N
-#print axioms Dpt_le_O
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P.FundedOffPoint

@@ -30,9 +30,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
-
 
 namespace FourRec64
 def ceilings : Fin 8 → ℕ := ![199, 1311, 3136, 6921, 13312, 31541, 56401, 0]
@@ -62,7 +60,6 @@ theorem pay : ∀ p : Fin 8, SmallOK.scaled 3 2 fees finalPiece p.val ≤ (ceili
   · exact day5
   · exact day6
   · exact day7
-#print axioms pay
 end FourRec64
 end Later
 end Reuse

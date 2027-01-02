@@ -129,8 +129,5 @@ theorem pay_mean {Ω : Type} [Fintype Ω] (N : ℕ) (hN : 0 < N) (snaps : Ω →
   rw [← last, ← add_div, ← add_div, ← add_div]
   exact div_le_div_of_nonneg_right p hM.le
 
-#print axioms la_add_lh
-#print axioms pay
-#print axioms pay_mean
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed

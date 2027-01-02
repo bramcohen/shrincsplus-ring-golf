@@ -374,9 +374,4 @@ theorem allChainsSeg (cur : AtChain m s f k 0) (hf : f < 412) (pos : 0 < k) (bou
   rw [LeafAll.chainSteps, LeafAll.chainCycles, a, b, c] at run
   exact run
 
-#print axioms plainSeg
-#print axioms foldSeg
-#print axioms chainSeg
-#print axioms allChainsSeg
-
 end Alias29.U2752.Branch

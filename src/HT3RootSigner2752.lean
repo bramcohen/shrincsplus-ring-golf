@@ -116,8 +116,4 @@ theorem signer (h : Ready s 0x5808 0x1010 m n)
   · obtain ⟨t,run,out,_⟩ := signer_hit h hit (valid i j hit)
     exact .inr ⟨i,j,t,hit,run,out⟩
 
-#print axioms Accepted.source
-#print axioms signer_hit
-#print axioms signer_miss
-#print axioms signer
 end Alias29.U2752.HT3.Root

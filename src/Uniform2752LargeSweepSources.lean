@@ -189,6 +189,5 @@ theorem neighbor_lag (p : Path) (d : Leg) (guard : Bool) (near : neighbor p d)
     by_contra bad
     exact guard_exit src hx dst lo hi (small _ _) (by omega) hit
 
-#print axioms source_total
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

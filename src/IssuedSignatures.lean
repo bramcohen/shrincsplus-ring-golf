@@ -131,8 +131,4 @@ theorem verify_sign {C : Nat}
   exact (verify h m pk).accepts ((sign h sk m pk key).parsed issue)
     (lt_of_le_of_lt (cycles h _) room)
 
-#print axioms Loop.close
-#print axioms Signing.parsed
-#print axioms Verify.accepts
-#print axioms verify_sign
 end Alias29.U2752.Issued

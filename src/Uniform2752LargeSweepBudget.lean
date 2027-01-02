@@ -131,6 +131,5 @@ theorem sweep_budget (k : Fin 3) (q : ℕ) (lo : 46 ≤ q) (hi : q < edgeCut k) 
   rw [charge_eq]
   simpa only [eq] using checked k i (by rw [eq]; exact hi)
 
-#print axioms sweep_budget
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort

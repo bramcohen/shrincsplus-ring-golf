@@ -114,6 +114,4 @@ theorem order (hp : s.pc = 7200) (p : Pointers s i) (hi : i < 46) :
   · exact keep.trans (SymState.regsPreserved (clob := [.x8,.x9,.x19]) rfl t _)
       (by simp [changed,orderRegs]) (by simp [orderRegs])
 
-#print axioms order
-#print axioms Next.pair
 end Alias29.U2752.Verifier.RingSibling

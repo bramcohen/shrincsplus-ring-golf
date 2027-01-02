@@ -167,8 +167,6 @@ theorem Plan.law {P : Phys} (hP : P.Valid) (p : Plan H Ω) {j : ℕ} (hj : j < 2
         rw [← avg]
         ring
 
-#print axioms Plan.law
-
 /-! ### paidPrice from the visit interfaces -/
 
 /-- Fresh stage factors: owner `(z_w α, z_w β)`, then `(aₖ, fₖ)`. -/
@@ -355,11 +353,6 @@ theorem remaining_of_visits {P : Phys} (hP : P.Valid) (plans : ℕ → ℕ → H
       R ^ (Alt131.BUDGET_SIGN - (P.S.ws.getD 0 (0,0,0,1,0)).1) :=
   Phys.remaining hP _ (fun n j h hj =>
     law_of_visits hP (plans n j h) hj (sel n j h hj) (hf n j h hj) (hs n j h hj)) n h
-
-#print axioms fresh_price
-#print axioms shared_price
-#print axioms law_of_visits
-#print axioms remaining_of_visits
 
 end
 end Uniform2752.PhysPlan

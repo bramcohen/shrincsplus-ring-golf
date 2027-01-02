@@ -106,6 +106,5 @@ theorem firstSeeks (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) :
     have := hq.bounds
     exact run.first.storage q (.inl (.inl (.inl (by omega))))
 
-#print axioms firstSeeks
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

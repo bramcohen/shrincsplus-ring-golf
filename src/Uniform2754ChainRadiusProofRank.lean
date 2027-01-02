@@ -50,8 +50,6 @@ theorem rankNN (u : ℕ) (v : Mask) (S : Finset (Fin n))
     split_ifs <;> positivity
   · split <;> norm_num
 
-#print axioms expandRanks
-#print axioms rankNN
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

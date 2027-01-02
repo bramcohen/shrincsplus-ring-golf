@@ -102,11 +102,4 @@ theorem OnTrack.move (tr : OnTrack l M H n u j) {n' u' : ℕ}
   · rw [(children z).1,(children z).2]
     exact tr
 
-#print axioms board_initial
-#print axioms need_initial
-#print axioms Board.shift
-#print axioms Need.shift
-#print axioms Need.restate
-#print axioms OnTrack.zero
-#print axioms OnTrack.move
 end Alias29.U2752.LogHeap.Logical.Upper

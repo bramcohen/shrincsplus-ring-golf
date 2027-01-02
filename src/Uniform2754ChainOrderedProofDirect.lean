@@ -77,6 +77,5 @@ theorem directUpper {α : Type} [Fintype α] (j : Fin 44) (k : Fin 3) (i : Fin 2
   rw [←avgSeries (fun r a => (rows a).lift j r)]
   exact div_le_div_of_nonneg_right (sum_le_sum fun r _ => h r) (Nat.cast_nonneg _)
 
-#print axioms directUpper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

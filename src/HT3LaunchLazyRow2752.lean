@@ -121,12 +121,4 @@ theorem Layout.frames (l : Layout u a) :
   split <;> exact ⟨span _ (by omega) (by omega),span _ (by omega) (by omega),
     span _ (by omega) (by omega)⟩
 
-#print axioms Layout.size
-#print axioms Layout.side
-#print axioms Layout.offset
-#print axioms Layout.at_index
-#print axioms Layout.cursor_ne
-#print axioms Layout.partner
-#print axioms Layout.last
-#print axioms Layout.frames
 end Alias29.U2752.HT3.Launch.Group.Lazy

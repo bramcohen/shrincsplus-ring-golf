@@ -6,9 +6,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
-
-
 def Safe (A : Vectors) := ∀ p ∈ A,0 ≤ p.1 ∧ 0 ≤ p.2
 
 theorem mixMono (A : Vectors) (pos : Safe A) (f g : ℕ → ℚ) (le : ∀ i,f i ≤ g i) (j : ℕ) :
@@ -68,6 +65,5 @@ theorem sleepLe (n c : ℕ) {k l : ℕ} (le : k ≤ l) (j : ℕ) :
   | refl => exact le_rfl
   | step h ih => exact ih.trans (sleepMono ..)
 
-#print axioms sleepLe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

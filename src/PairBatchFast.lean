@@ -95,15 +95,4 @@ def proposal (m n : Mask) : ℕ :=
 theorem proposal_eq (m n : Mask) : block m n = proposal m n :=
   fastBlock m n
 
-#print axioms proposal_eq
-#print axioms fastKey
-#print axioms fastPackSel
-#print axioms fastPackFalse
-#print axioms fastAboveAt
-#print axioms fastCodeEq
-#print axioms fastBounds
-#print axioms fastCoded
-#print axioms fastBlockCode
-#print axioms fastTwoEq
-#print axioms fastBlock
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

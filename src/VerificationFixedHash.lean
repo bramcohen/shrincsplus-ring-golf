@@ -184,11 +184,4 @@ theorem fixed_candidate_limits (hs : s.sizes = size) (ho : o ≤ 256990)
     rfl
   rwa [cost] at result
 
-#print axioms Segment.fixed
-#print axioms FixedSegment.bind
-#print axioms FixedSegment.sound
-#print axioms FixedSegment.of_finished
-#print axioms FixedSegment.closed_iff
-#print axioms fixed_verify_limits
-#print axioms fixed_candidate_limits
 end Alias29.U2752

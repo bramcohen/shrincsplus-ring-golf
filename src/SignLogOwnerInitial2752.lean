@@ -41,6 +41,4 @@ theorem startup_slots (input : ShrincsGolf.Input legacy2752.sizes .sign)
   paid_slots sa target pick ((initial_stored input _).move span)
     (span.pads.zero (PathWire.initial_zero input))
 
-#print axioms initial_stored
-#print axioms startup_slots
 end Alias29.U2752.SignerLog.Scan.TargetStages

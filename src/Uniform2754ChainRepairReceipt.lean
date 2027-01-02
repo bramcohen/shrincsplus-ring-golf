@@ -14,7 +14,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {q z : ℕ} {E O H : ℕ → ℕ → ℚ} {P : Ask} {G : Supply}
@@ -62,8 +61,6 @@ theorem receipt32 {C : ℕ → ℚ}
     (m : correct n E) (f : BlockBook q z n 32 E O P G)
     (c : ∀ i≤n,allocate O i≤C i * i.factorial) : Plan.repairedCeiling q z n k 32 C :=
   stack32 m f.bound c
-#print axioms receipt28
-#print axioms receipt32
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

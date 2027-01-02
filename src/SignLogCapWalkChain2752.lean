@@ -33,6 +33,4 @@ theorem chain_path (path : Signer.MenuChain.Path q s n b c t)
     have h := (by_path first (by omega)).2
     exact (ih (by omega)).trans (jh (by omega))
 
-#print axioms chain_steps
-#print axioms chain_path
 end Alias29.U2752.LogCap.OwnerWalk

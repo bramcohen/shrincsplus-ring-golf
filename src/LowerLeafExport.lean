@@ -13,7 +13,6 @@ set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2400000
 
-
 def copyEven : List (BitVec 32) :=
   [0x1b0e3a03,0x0141b023,0x1b8e3a03,0x0141b423,0x1c0e3a03,0x0141b823,0x1c8e3a03,
    0x0141bc23,0x1d0e3a03,0x0341b023,0x1d8e3a03,0x0341b423,0x1e0e3a03,0x0341b823,
@@ -109,5 +108,4 @@ theorem export_run (pc : s.pc = tailPC l) (ends : s.getReg .x28 = 0x6000) (hf : 
         if_neg (show a ≠ triples f + 8 from ha 1 (by decide)),
         if_neg (show a ≠ triples f + 0 from ha 0 (by decide))]
 
-#print axioms export_run
 end Alias29.U2752.LowerLeaf

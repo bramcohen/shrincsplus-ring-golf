@@ -86,8 +86,5 @@ theorem WriteTable.selected (c : WriteTable r) (f : Front x d w y u z a b)
     CapIssue.SelectedAt x.entry x.h x.m (CapIssue.packetKey x.h x.roots) x.n i :=
   (c.records f k).selected f launch k
 
-#print axioms WriteTable.records
-
-#print axioms WriteTable.selected
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

@@ -110,10 +110,4 @@ theorem mCap_ne_widths_one_eight :
 theorem mCap_ne_widths_two_eight :
     ¬ (mCap 2 8 = (Uniform2752.JoinTails.widths 2).get 8) := by decide +kernel
 
-#print axioms htShape2752_zero
-#print axioms htShape2752_one
-#print axioms htShape2752_two
-#print axioms fts2752_offers
-#print axioms mTop2752_eq_widths
-#print axioms mCap_ne_widths
 end Uniform2752.SignerShapes

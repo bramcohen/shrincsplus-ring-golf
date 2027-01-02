@@ -28,5 +28,4 @@ theorem mapFeed_ok (r : V → V → Bool) (f : V × V → W) (n : ℕ) (m : Mach
     realizes (mapFeed r f n m) (xs.map f) := by
   refine ⟨produce r m.next f P (startCursor n) xs e,?_,h⟩
   exact noReads r get _
-#print axioms mapFeed_ok
 end Uniform2754.Calls.Stream

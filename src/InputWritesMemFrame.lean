@@ -32,5 +32,4 @@ theorem getMem_foldl_writes (l : List (Nat × List Byte)) : ∀ (s : MachineStat
       Nat.mod_eq_of_lt (by omega : p.1 + 8 * k < 2 ^ 64)] at h1
     omega
 
-#print axioms getMem_foldl_writes
 end ShrincsGolfCandidate.S2795.Machine.Base

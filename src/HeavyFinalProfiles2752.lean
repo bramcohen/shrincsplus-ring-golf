@@ -63,8 +63,5 @@ theorem width (r : Row) (s : State) (grid : Finset Profile) :
   rw [← sum_filter,sum_const,nsmul_eq_mul,mul_one]
   exact_mod_cast two r s grid
 
-#print axioms bounds
-#print axioms two
-#print axioms width
 end
 end Uniform2752.Heavy.Final

@@ -34,7 +34,6 @@ theorem noPrior (h : lit (w.site s) s a u) (l : s+4≤36)
   rw [zero] at e
   exact (ne_of_lt (i.trans_lt g)) (lit.unique e h)
 
-#print axioms noPrior
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

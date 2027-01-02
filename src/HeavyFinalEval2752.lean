@@ -424,16 +424,6 @@ theorem final_of_loads (L : Book) (ok : L.valid)
   rw [← late_exact _ _ _ (by omega)]
   exact checkLoad_sound L ok (by omega) (by omega) (cuts u) (wQ u) (hw u) (hload u) k t
 
-#print axioms mem_cellList
-#print axioms nodup_cellList
-#print axioms mem_degList
-#print axioms nodup_degList
-#print axioms sumActive_eq
-#print axioms le_ceilQ
-#print axioms evalCell_bound
-#print axioms final_of_eval
-#print axioms checkLoad_sound
-#print axioms final_of_loads
 end
 end RouteDigits.Eval
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

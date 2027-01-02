@@ -353,12 +353,4 @@ theorem draw_have_b (c : CodeAt im base TopSeek.code) (pc : s.pc = loc base 6) {
     rw [u16, startN _ _ a8, slotAt, BitVec.toNat_ofNat]
     rcases sd2 with ⟨-, -, e3, -⟩ | ⟨-, -, e3, -⟩ <;> rw [e3] <;> omega
 
-#print axioms live_have_b
-#print axioms draw_have_b
-
-#print axioms partner_step_b
-
-#print axioms queue_even_b
-#print axioms queue_odd_b
-
 end Alias29.U2752.Top.Mem

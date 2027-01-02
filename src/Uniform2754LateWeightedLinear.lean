@@ -49,6 +49,4 @@ theorem bill_end (s : State) :
       ∑ i ∈ S, if compatible r s (a i) (h i) (z i) then w i else 0 := by
   simp only [bill,future,Nat.sub_self,back,terminal,mul_ite,mul_one,mul_zero]
 
-#print axioms bill_step
-#print axioms bill_end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

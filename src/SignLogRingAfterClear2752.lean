@@ -50,6 +50,4 @@ theorem after_clear (h : Hash) (a : Parameters s) (r : AtClear d.value.toNat s u
   exact ⟨t,(prep.trans cost).weaken (by cases d <;> decide),
     search_start a ⟨u,r,start⟩ out,installed start out⟩
 
-#print axioms installed
-#print axioms after_clear
 end Alias29.U2752.SignerLog.Scan.TargetStages

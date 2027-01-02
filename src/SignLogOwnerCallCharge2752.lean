@@ -60,8 +60,4 @@ theorem charge_scans (h : Hash) (pc : s.pc = d.seek+152) (other : t.pc = d.seek+
   exact ⟨u,v,call_charge h left li outside,call_charge h right rj (by rw [out.pc]; exact outside),
     out,dest⟩
 
-#print axioms call_charge
-#print axioms charge_full
-#print axioms charge_appends
-#print axioms charge_scans
 end Alias29.U2752.SignerLog.Scan.TargetStages

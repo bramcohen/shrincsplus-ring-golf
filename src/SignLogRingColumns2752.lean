@@ -52,6 +52,4 @@ theorem columns (h : Hash) (hj : j ≤ 45) (r : Site d j i n s)
     rw [Nat.succ_mul,Nat.succ_mul,Nat.add_comm (k*(1+n)),Nat.add_comm (k*(70+37*n))]
     exact ⟨_,a.trans b,pt,g,mem.trans out⟩
 
-#print axioms column
-#print axioms columns
 end Alias29.U2752.Signer.Scan.RingRows.LogCharge

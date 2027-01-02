@@ -238,8 +238,4 @@ theorem filter_run (hc : CodeAt im p code) (pc : s.pc = atPC p 51)
   obtain ⟨u,steps,x⟩ := (filterSite hc).run pc root base lo hal away out al h used bound
   exact ⟨u,steps,x.pc,x.cursor,x.mode,x.regs,x.used,x.data,x.words,x.mem⟩
 
-#print axioms full
-#print axioms root_miss
-#print axioms filter_run
-
 end Alias29.U2752.TopBatch

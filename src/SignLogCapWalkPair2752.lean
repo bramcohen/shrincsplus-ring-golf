@@ -36,7 +36,6 @@ theorem paidPrep (pc : s.pc = loc (l.seek) 90) (ready : PairReady s) :
     cases l <;> decide +kernel
   exact Steps.step op step (OwnerWalk.transfer (head_old l) (head_new l) ok run le_rfl).1
 
-
 theorem paidCall (q : Hash) (pc : s.pc = loc (l.seek) 90) (ready : PairReady s) :
     Leg q s (writeHash (pairState s (codeBase l)) (q (request s))) 1 13 := by
   have run := paidPrep pc ready
@@ -53,5 +52,4 @@ theorem paidCall (q : Hash) (pc : s.pc = loc (l.seek) 90) (ready : PairReady s) 
   rw [input] at ask
   exact (Leg.steps q run).trans ask
 
-#print axioms paidCall
 end Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair

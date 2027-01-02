@@ -41,5 +41,4 @@ theorem centerDigit_eq (bank : List Bool → List (ℕ × ℕ × ℕ))
   simp only [centerKernel,poolPoly_coeff,kernel,Nat.sub_zero,Nat.cast_mul,
     Nat.cast_pow,Nat.cast_ofNat]
 
-#print axioms centerDigit_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

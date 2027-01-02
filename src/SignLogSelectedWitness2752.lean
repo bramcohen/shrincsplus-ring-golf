@@ -96,7 +96,4 @@ theorem witness (f : Offer s y k r h sa) :
     common 0 (by decide)
   exact ⟨path,typed,words_of_value (first.trans salt),salt,tail⟩
 
-#print axioms words_of_value
-#print axioms stored
-#print axioms witness
 end Alias29.U2752.Signer.Scan.PathWire.Selected

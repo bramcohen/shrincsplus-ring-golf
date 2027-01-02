@@ -143,9 +143,4 @@ theorem resume (pc : s.pc = h.pc 22) (no : s.getReg .x10 = 0) (more : count s �
   · exact ⟨w,24,(r.trans q).trans port,(if_neg pass).symm,wpc.trans ((if_neg pass).trans
       (if_neg pass).symm),d.ctrl,d.state,d.snapshot,rfl,rfl,rfl,rfl,pos,frame⟩
 
-#print axioms accepted
-#print axioms veto
-#print axioms exhausted
-#print axioms last_declined
-#print axioms resume
 end Alias29.U2752.Signer.Scan.Stores.UpperOffer

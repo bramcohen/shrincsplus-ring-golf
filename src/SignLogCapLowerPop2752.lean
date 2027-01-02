@@ -63,6 +63,4 @@ theorem Stack.nonroot (path : Stack l a s i (d+1)) : 2 ≤ i := by
   have := path.bounds
   omega
 
-#print axioms Stack.pop
-#print axioms Stack.depth
 end Alias29.U2752.LogHeap.Meter

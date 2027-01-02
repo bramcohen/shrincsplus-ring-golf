@@ -151,6 +151,4 @@ theorem first_tip (hp : s.pc = resumePC l) :
   obtain ⟨t,step,here,pos,keep⟩ := to_tip ready pc frame
   exact ⟨_,_,_,init.trans step,by omega,by omega,first (ready.keep keep) here pos⟩
 
-#print axioms to_tip
-#print axioms first_tip
 end Alias29.U2752.LowerFrames

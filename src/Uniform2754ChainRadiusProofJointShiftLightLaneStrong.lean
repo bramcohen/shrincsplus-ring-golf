@@ -26,7 +26,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 
-
 open Polynomial _root_.Uniform2754.Small.Packed
 
 def extraPoly (x y : ℕ[X]) : Prop := ∃ z, y=x+z
@@ -84,8 +83,6 @@ theorem laneHigh (L : List LatePair.Joint.Group) (age m D : ℕ) (ha : age ≤ 1
   simp only [M,List.map_cons,List.map_nil,jointSeries,setLane,Nat.sub_zero,add_zero,mul_one]
   rw [h,coeff_add]
   exact Nat.le_add_right _ _
-
-#print axioms laneHigh
 
 theorem coldLaneStrong (q : ℕ) (hq : q ≤ 28) (d : Fin 4) (w : Window) (x y : ℕ) :
     coldLane q d w x y ≤ highLane (q-w.k-w.x) x y := by
@@ -145,7 +142,6 @@ theorem hotLaneStrong (q : ℕ) (hq : q ≤ 28) (d : Fin 4) (w : Window) (x y : 
       exact (show ∀ z ∈ hotCodes,z.1≤8 ∧ z.2.2.1≤8 ∧ z.2.2.2=1 by decide) z hz
   exact Nat.zero_le _
 
-#print axioms hotLaneStrong
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

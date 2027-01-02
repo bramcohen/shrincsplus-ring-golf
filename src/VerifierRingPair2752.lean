@@ -155,8 +155,4 @@ theorem Entry.execute (f : Entry s i) (h : Hash) : ∃ u, Done h s u i := by
     rw [show 174+extra i = 32+extra i+(130+12) by omega]
     rfl
 
-#print axioms Call.reply
-#print axioms Reply.ready
-#print axioms Reply.below
-#print axioms Entry.execute
 end Alias29.U2752.Verifier.RingPair

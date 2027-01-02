@@ -85,4 +85,3 @@ theorem export_run (pc : s.pc = m.tailPC) (ends : s.getReg .x28 = 0x6000) (hf : 
         if_neg (show a ≠ triples f + 8 from ha 1 (by decide)),
         if_neg (show a ≠ triples f + 0 from ha 0 (by decide))]
 
-#print axioms export_run

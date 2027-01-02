@@ -48,7 +48,6 @@ theorem partialCost (hn : 0<n) (hc : c<4)
   intro z d j g l
   rw [loose,if_pos l]
   exact projection z d j g l
-#print axioms partialCost
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

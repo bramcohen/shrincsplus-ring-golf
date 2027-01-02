@@ -165,5 +165,4 @@ theorem packet_run (h : Hash) (f : LogHeap.First l s t) :
   exact ⟨x.trans a,y.trans d,LowerFrame.of_full fun p hp =>
     LogHeap.Packet.reply_frame f _ p (away_packet hp)⟩
 
-#print axioms packet_run
 end Alias29.U2752.SignerLog.Scan.PathWindow

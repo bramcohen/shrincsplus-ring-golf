@@ -66,7 +66,5 @@ theorem factorPos (M : Finset (Fin q)) (early : t.val<2 → M=∅) :
       · exact e
   · exact zero_lt_one
 
-#print axioms unitSingle
-#print axioms factorPos
 end
 end Short2755.Primary.Trio.Track.Block

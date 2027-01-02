@@ -51,7 +51,4 @@ theorem charge_walk (h : Hash) (left : Nat) (data : Input a n m) (eq : i+left = 
     subst v
     exact (one.trans (ih (by omega : i+1+left = n) next path)).weaken (by omega)
 
-#print axioms same_end
-#print axioms charge_short
-#print axioms charge_walk
 end Alias29.U2752.Signer.Scan.Row2.LogCharge

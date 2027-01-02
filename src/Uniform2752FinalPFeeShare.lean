@@ -75,8 +75,4 @@ theorem fee_share_scaled {J : Type} [Fintype J] {θ : ℚ} (hθ : 0 ≤ θ) (q X
     rw [e] at this
     exact this
 
-#print axioms fee_scale
-#print axioms fee_at_zero
-#print axioms fee_share
-#print axioms fee_share_scaled
 end Short2755.Primary.RootGame.Alias29.Draw2754P.FeeShare

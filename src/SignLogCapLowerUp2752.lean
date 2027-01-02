@@ -29,5 +29,4 @@ theorem Window.resume (c : Window im base) (pc : s.pc = loc base 18)
       par.1, par.load 24 (by decide) (by decide), child.1, child.load 20 (by decide) (by decide)⟩)
   exact ⟨_, run, dest (x := 0x1018) rfl (by decide), kept rfl rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-#print axioms Window.resume
 end Alias29.U2752.LogHeap.Seek

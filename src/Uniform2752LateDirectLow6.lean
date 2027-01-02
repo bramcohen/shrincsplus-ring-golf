@@ -26,5 +26,4 @@ theorem low_6 (k : Fin 3) :
   · exact (lowDirect_le 1 5 _ le_rfl).trans check_n6_32
   · exact (lowDirect_le 2 5 _ le_rfl).trans check_n6_64
 
-#print axioms low_6
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows.Low

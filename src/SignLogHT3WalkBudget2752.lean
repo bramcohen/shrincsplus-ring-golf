@@ -205,5 +205,4 @@ theorem walk_from (seek : CodeAt im b TopSeek.code)
   rw [joinBlocks_eq, walkSlack_eq] at w
   exact w.weaken (by omega) (by omega)
 end
-#print axioms walk_from
 end Alias29.U2752.SignerLog.HT3Walk

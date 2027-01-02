@@ -88,7 +88,4 @@ theorem run (e : Installed h t) (a : Menu.AtSeek h s t) (q : Hash) :
   rw [installed e] at bound
   exact ⟨u,d,b,paid,by omega,path,out⟩
 
-#print axioms AtRoot.turn
-#print axioms AtRoot.run
-#print axioms run
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap.Seek

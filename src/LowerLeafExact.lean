@@ -37,5 +37,4 @@ theorem Exact.runs (r : Exact h s t k c b) : LeafMark.Runs .sign h s t k c b := 
     rfl
   | trans _ _ x y => exact LeafAll.join x y
 
-#print axioms Exact.runs
 end Alias29.U2752.LowerLeaf

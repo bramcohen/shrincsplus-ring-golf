@@ -77,7 +77,6 @@ theorem rowRight (j : Fin q) (hj : j ∈ S) (y : ℕ) (U : Finset ℕ)
     exact (show (U.card:ℚ)≤1 by exact_mod_cast one).trans (le_add_of_nonneg_right (bounds _).1)
   rw [not_nonempty_iff_eq_empty.mp emp,card_empty,Nat.cast_zero]
   exact add_nonneg (bounds _).1 (bounds _).1
-#print axioms rowRight
 end Early
 end Window
 end

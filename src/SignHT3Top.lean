@@ -211,8 +211,4 @@ theorem first (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
       Opposite r (top r) s t ∧ Children t :=
   first_of_code code_at pc base hr row path heap
 
-#print axioms first
-
-#print axioms Down.next
-#print axioms Loaded.first
 end Alias29.U2752.Signer.Scan.HT3

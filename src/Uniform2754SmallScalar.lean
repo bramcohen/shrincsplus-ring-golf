@@ -39,6 +39,5 @@ theorem scalar_price (u b n w h x y N : ℕ) {z : ℕ → ℚ} {d T : ℚ}
   exact mul_le_mul_of_nonneg_right ((overflow (s:=2) (t:=4) (peak:=4) fit hr (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) nz).trans price) (by positivity)
 
-#print axioms scalar_price
 end
 end Uniform2754.Small

@@ -15,33 +15,24 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
-
 
 def normalized (u b q : ℕ) (w : Window) (i j : Bool) (F : Paired.Duty.Numeric.Kernel) (r : ℕ) :=
   let e := r%(q+1)
@@ -53,7 +44,6 @@ def normalized (u b q : ℕ) (w : Window) (i j : Bool) (F : Paired.Duty.Numeric.
       ∑ s ∈ range (k+1), ∑ h : Bool, ∑ t : Fin 4, modeWord u b w.k n i j s h t *
          F h true (Paired.Duty.fullStep w q k s (if s=k then 0 else t.val))
   else 0
-
 
 theorem normalIssue (u b q : ℕ) (w : Window) (i j : Bool) (F : Paired.Duty.Numeric.Kernel) (r : ℕ) :
     issue u b q w i j F r = normalized u b q w i j F r := by
@@ -78,7 +68,6 @@ theorem normalRates (R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (b : Fin 11)
       ∑ y ∈ I.image young, ∑ r ∈ range ((q+1)^2), groupedWord u b.val q I v y r *
         normalized u b.val q (Paired.Duty.start y) false false F r := by
   simp only [ageRates R i q d b hb,normalIssue]
-#print axioms normalRates
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

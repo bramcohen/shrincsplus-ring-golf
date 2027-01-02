@@ -40,9 +40,4 @@ theorem Omitted.menu (zero : Omitted s) (keep : Attached.Route.OwnerInputs s t) 
 theorem Omitted.scan (zero : Omitted s) (keep : Stores.OwnerOffer.Batch.Retains s t) : Omitted t :=
   zero.transfer fun x lo hi => keep x (by omega)
 
-#print axioms Omitted.initial
-#print axioms Omitted.owner
-#print axioms Omitted.seek
-#print axioms Omitted.menu
-#print axioms Omitted.scan
 end Alias29.U2752.Signer.Scan.OwnerFinish

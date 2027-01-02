@@ -55,6 +55,5 @@ theorem arrival_rate (k : Fin 3) (r : Ticket) (t : ℕ) (ht : t < 44) :
   rw [arrival_empty k r t (by omega), card_empty, Nat.zero_mul]
   exact Nat.zero_le _
 
-#print axioms arrival_rate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

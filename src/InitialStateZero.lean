@@ -46,6 +46,4 @@ theorem initialState_getMem_zero (submission : Submission) (program : Program)
   initialState_getMem_outside submission program input a (fun p hp => Or.inr (hbuf p hp))
     hlen ha hdata
 
-#print axioms initialState_getMem_outside
-#print axioms initialState_getMem_zero
 end ShrincsGolfCandidate.S2795.Machine.Base

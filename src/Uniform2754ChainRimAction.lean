@@ -11,14 +11,6 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
-
-
-
-
-
 variable {I : Type}
 
 theorem planOrder {s : Marked} {q : ℕ} {r : ℚ} (hr : 0 ≤ r) (hs : Sound s q)

@@ -92,7 +92,6 @@ theorem reachableLookup {b A : ℕ} (freq : Code → ℕ) (n : mass freq (fun _ 
       (mul_nonneg (Nat.cast_nonneg _) (sub_nonneg.mpr (laneGrowth freq n t k))))
       (mul_le_mul_of_nonneg_left (g true) (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)))
   simp [overfull freq n eb ea p t D k (by omega) (by omega) hl]
-#print axioms reachableLookup
 end Joint
 end LatePair
 end Duty

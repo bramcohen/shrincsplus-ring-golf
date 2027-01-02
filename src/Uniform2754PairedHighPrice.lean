@@ -30,7 +30,6 @@ theorem replayFits (k : Fin 3) (q : ℕ) (h : q ∈ JoinedPrices.endpoints k) :
   · rcases h with rfl|rfl|rfl|rfl|rfl <;> decide +kernel
   · rcases h with rfl|rfl|rfl <;> decide +kernel
 
-
 theorem restore (h : HighRow.Certified replay) : Endpoints := HighRow.old h replayFits
 
 theorem replayNumbers :
@@ -53,7 +52,5 @@ theorem restoreAll (h : HighRow.Certified replay)
     (small : ∀ k (j : Fin 24), k ≠ 0 ∨ j.val ≠ 0 → Capped.Checked k (j.val+5) false) :
     JoinedPrices.Remaining := ⟨small,restore h⟩
 
-#print axioms direct
-#print axioms restoreAll
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh

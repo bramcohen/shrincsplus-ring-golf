@@ -327,5 +327,4 @@ theorem mediumMiddle : MediumMiddle := by
     exact h
 
 theorem mediumDone : MediumChecks := finalMedium mediumMiddle
-#print axioms mediumDone
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh.Menu

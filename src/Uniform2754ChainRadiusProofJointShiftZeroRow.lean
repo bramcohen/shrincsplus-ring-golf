@@ -6,8 +6,6 @@ noncomputable section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 22000
 
-
-
 def blank : Window := ⟨0,0,0,0,0,0,0⟩
 
 theorem noCode (u q e l : ℕ) : RefinedGate.integerBlock blank u 0 q e l = 1 := by
@@ -34,6 +32,5 @@ theorem emptyAdvance (u q : ℕ) (F : Kernel) :
       emptyTicket _ _ _ _ _
     simp [sharedAmount,endAmount,h,portion]
   | succ j => simp [firstCap]
-#print axioms emptyAdvance
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

@@ -68,7 +68,6 @@ theorem kind_stat (t : Fin n → Status) (S : Finset (Fin n)) (k : ℚ × ℕ) :
   rw [sum_filter]
   exact sum_congr rfl fun i _ => by simp only [raw,ite_and]
 
-#print axioms kind_stat
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

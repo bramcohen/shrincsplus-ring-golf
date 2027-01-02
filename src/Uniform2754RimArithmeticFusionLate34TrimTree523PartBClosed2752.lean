@@ -19,5 +19,4 @@ private abbrev S (lo k : Nat)
 theorem passTail : Direct.passZip n w 56 Depot.table (Adaptive.Support523.routes.drop 128) (shifts.drop 128) = true :=
   S 128 16 (by decide +kernel) (S 144 16 (by decide +kernel) (S 160 16 (by decide +kernel) (S 176 16 (by decide +kernel) (S 192 16 (by decide +kernel) (S 208 16 (by decide +kernel) (S 224 16 (by decide +kernel) (S 240 16 (by decide +kernel) (S 256 16 (by decide +kernel) (by decide +kernel)))))))))
 
-#print axioms passTail
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion.ClosedLate34.TrimTree523PartB

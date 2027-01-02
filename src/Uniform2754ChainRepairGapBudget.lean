@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Grouped
 variable {j : ℕ} {I J X : Type} [DecidableEq X]
     (S : Finset I) (L : I → Instance n j) (H : Finset J)
@@ -83,7 +82,6 @@ theorem Prefix.pooled (e : Prefix S L H v m link)
   refine sum_congr rfl fun xs _ => ?_
   rw [sum_mul]
   exact sum_congr rfl fun t h => congrArg (fun ys => (L t).mult*(L t).d.prior * SheetMass.freshCount (unused ys).card b) (mem_filter.mp h).2
-#print axioms Prefix.pooled
 end Grouped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

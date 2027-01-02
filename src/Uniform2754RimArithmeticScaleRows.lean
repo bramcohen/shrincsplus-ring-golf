@@ -60,6 +60,5 @@ theorem block_eq (hs : List ℕ) (A : ℕ) (T : Moments) (u : Cut) (c h : ℕ) :
     eval (rows hs u) (fun x => contract A T x.1 x.2.1 x.2.2 c h) :=
   (eval_rows hs u (fun p v d => contract A T p v d c h)).symm
 
-#print axioms block_eq
 end Pool
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

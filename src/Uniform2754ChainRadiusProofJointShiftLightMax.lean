@@ -36,7 +36,6 @@ namespace Later
 
 open WideFinal
 
-
 theorem topMaskBound (u k e l : ℕ) (d : Fin 4) (h : k+e+l≤1) :
     WideFinal.weight 5 u k (fun b => if b then l else e) 3 (3-(k+e+l)) (e+l) (k+e+l)
       ∅ {d} ≤ 8 * looseMask k e l := by
@@ -62,7 +61,6 @@ theorem topMaskBound (u k e l : ℕ) (d : Fin 4) (h : k+e+l≤1) :
     omega
   exact Nat.zero_le _
 
-#print axioms topMaskBound
 end Later
 end Reuse
 end

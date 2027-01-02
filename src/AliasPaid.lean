@@ -45,7 +45,5 @@ theorem singlePaid (x : Phys) (v : Path) (seven : Bool) (target : ordinaryTarget
     rw [if_neg (by simp)]
     exact projectionPaid _ _ _ target _ _ a
 
-#print axioms aliasStage
-#print axioms singlePaid
 end
 end Short2755.Primary.Trio.Track

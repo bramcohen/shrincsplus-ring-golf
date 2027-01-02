@@ -47,7 +47,5 @@ theorem Gstep {a q : ℕ} (ha : 0 < a) (hq : 0 < q) (n : ℕ) :
   have z := Fpos q a n
   field_simp
 
-#print axioms schedule
-#print axioms Gstep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Age

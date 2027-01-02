@@ -51,5 +51,4 @@ theorem tail (s r : ℚ) (hs0 : 0 ≤ s) (hs : s ≤ 1 - 1/120000) (hr0 : 0 ≤ 
   Short2755.Primary.RootGame.RetryBudget.frames_tail (H s r) s r hs0 hs hr0 hr
     (fun k => by simp) (fun n => by simp) H_recurrence
 
-#print axioms tail
 end Uniform2752.RetryH

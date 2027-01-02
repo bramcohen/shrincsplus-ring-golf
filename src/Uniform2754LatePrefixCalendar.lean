@@ -69,8 +69,6 @@ def dummy (r : RawRoute) : Ticket := (r,0)
 theorem calendar_route :
     calendar k (dummy x.1) (fun i => dummy (y i).1) tr = calendar k x y tr := rfl
 
-#print axioms calendar_ok
-#print axioms calendar_route
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

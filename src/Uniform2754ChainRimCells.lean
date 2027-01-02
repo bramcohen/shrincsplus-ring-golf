@@ -10,16 +10,12 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 namespace PackedRow
 open Signed
 
-
 variable {g : H → Status} {r : H → Choice} {b : H → Run} {d : Fin 4} {u w : ℕ}
-
 
 open Wide.History2754.Draws
 
@@ -90,9 +86,6 @@ theorem directByCell {choose : Guide} {Y : Band → Tables} (h : CellArithmetic 
     (by simpa using hi) (w:=2) (fun _ hx => directSlot well hr hz hx hu)
     (h j hj i n lo hi d a g well m hm r hr tr act z hz endA pay tagOk)
 
-
-#print axioms dutyCell
-#print axioms directByCell
 end PackedRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

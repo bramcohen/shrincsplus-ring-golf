@@ -40,7 +40,5 @@ theorem blindTapeLaw (f : List D → ℚ) (hf : ∀ t, 0 ≤ f t) :
   refine ((R).lift (fun t => f (t.1 ++ t.2.1)) (fun _ => hf _)).trans ?_
   simp only [blind,expectedValue_bind,expectedValue_pure,ev_const]
 
-#print axioms tapeCount
-#print axioms blindTapeLaw
 end
 end Short2755.Primary.RootGame.Counter92

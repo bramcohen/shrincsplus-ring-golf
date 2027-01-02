@@ -1436,18 +1436,5 @@ theorem cstPhysV2_older_chord (k : Fin 3) {q u : ℕ} (hu : 1 < u)
       linarith
     exact le_of_mul_le_mul_left hmul68 (by positivity : (0 : ℚ) < (2 : ℚ) ^ 68)
 
-#print axioms fee_secant_nonneg
-#print axioms fee_z_secant
-#print axioms fee_diff_mono
-#print axioms fee_dyadic_secant
-#print axioms binFee
-#print axioms binSum_eq
-#print axioms fee_sigma0_split
-#print axioms laneTheta_cl_le
-#print axioms cstPhysV2_nonneg_all
-#print axioms cstPhysV2_anti_all
-#print axioms sum_antitone_le_of_prefix_le
-#print axioms evalSelList_selectionNum_div
-#print axioms cstPhysV2_older_chord
 end
 end Uniform2754.ChainDetailed.Product

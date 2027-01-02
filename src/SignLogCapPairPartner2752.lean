@@ -82,5 +82,4 @@ theorem exhausted_range (pc : s.pc = loc l.seek 39)
   rw [both.step] at inc
   exact ⟨t, LogHeads.StoreSite.Quiet.join run (LogHeads.StoreSite.Quiet.join test step), destPC, stored, inc⟩
 
-
 end Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair

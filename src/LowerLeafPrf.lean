@@ -152,6 +152,4 @@ theorem run (h : Hash) (pc : s.pc = base l) :
   intro a lo hi
   exact (p.frame a lo hi).trans (mem _ (by rintro rfl; exact absurd lo (by decide)))
 
-#print axioms run_group
-#print axioms run
 end Alias29.U2752.LowerLeaf

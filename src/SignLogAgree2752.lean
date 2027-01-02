@@ -52,7 +52,4 @@ theorem same_except (i : ℕ) (hi : i < 7964) (hc : i ∉ changed) :
 theorem extra_words : image.code.length = Signer.image.code.length + 42 := by
   rw [code_length, Signer.code_length]
 
-#print axioms agree
-#print axioms same_except
-
 end Alias29.U2752.SignerLog

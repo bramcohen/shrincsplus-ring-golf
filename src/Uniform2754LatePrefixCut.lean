@@ -10,11 +10,9 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
-
 
 def Sample.cut (k : Fin 3) (t : ℕ) (H : Conditions n) (w : Sample n j) (i : Fin n) : Ticket → Prop :=
   if i ∈ touched k w.x w.y w.tr t then
@@ -75,7 +73,6 @@ theorem cut_look {a : Ticket} (h : w.cut k t u.H i a)
   rw [Sample.cut,if_pos mem] at h
   exact ⟨h.1.2,h.2⟩
 
-#print axioms cut_site
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

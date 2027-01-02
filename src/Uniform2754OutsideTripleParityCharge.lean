@@ -37,7 +37,5 @@ theorem priced {n : ℕ} (paid : (Fin (n+1) → Bool) → ℚ)
   apply add_le_add le_rfl
   exact le_trans (by linarith only [side i,Nat.cast_nonneg (α:=ℚ) (d i)]) (grantLower _)
 
-#print axioms standalone
-#print axioms priced
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Parity

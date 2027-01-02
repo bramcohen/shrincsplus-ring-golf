@@ -39,7 +39,6 @@ theorem viaRefined (hu : Width u) (fit : Tagged 7 g w) {i first : Bool} {D : Men
   have fitLoad : w.k+w.x+load p false+load p true ≤ q := liveLoad (w:=erased w) fit.fit.toFullFits r
   rw [quote,if_pos fitLoad]
   exact (h p r).trans (le_max_right ..)
-#print axioms viaRefined
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
@@ -61,7 +60,6 @@ open Duty
 
 variable {p : Paired.Pick (Fin n)} {incoming first : Bool} {w : Window}
 
-
 namespace Duty
 
 theorem integerAsk (lim : n ≤ 28) (h : Tagged 7 g w) (D : Menu)
@@ -78,7 +76,6 @@ theorem integerAsk (lim : n ≤ 28) (h : Tagged 7 g w) (D : Menu)
   obtain ⟨f,hf,c⟩ := cert p hp
   exact (integerStackBound lim h hp hs hf).trans c
 
-#print axioms integerAsk
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

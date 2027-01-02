@@ -65,5 +65,4 @@ theorem Head.join (common : x.agrees r ps s)
     rw [show 144+j.val = i by unfold j; dsimp only; omega] at tail
     exact tail
 
-#print axioms Head.join
 end Alias29.U2752.Signer.Scan.OwnerCodec

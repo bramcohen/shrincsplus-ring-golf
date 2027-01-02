@@ -79,9 +79,4 @@ theorem combined {x b : ℚ} (l : List Slice)
   rw [hw] at hs
   exact hs.close hx
 
-#print axioms combined
-#print axioms Supports.close
-#print axioms Supports.add
-#print axioms base
-#print axioms witness
 end Short2755.Primary.PathRepair

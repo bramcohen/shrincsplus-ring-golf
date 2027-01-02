@@ -52,6 +52,5 @@ theorem ticket_rate (k : Fin 3) (S : Finset Ticket) (s n : ℕ) (h : s+n ≤ 44)
     obtain ⟨x,hx,rfl⟩ := mem_image.mp hy
     exact (drawSite k x (s+n) h).trans (right x hx)
 
-#print axioms ticket_rate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

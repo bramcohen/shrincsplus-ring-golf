@@ -41,5 +41,4 @@ theorem initialState_verify_readBuffer_message (submission : Submission)
   readBuffer_eq_of_bytes _ _ _ _ fun j hj =>
     initialState_verify_getByte_message submission input h hmp hms j hj
 
-#print axioms initialState_verify_readBuffer_signature
 end ShrincsGolfCandidate.S2795.Machine.Base

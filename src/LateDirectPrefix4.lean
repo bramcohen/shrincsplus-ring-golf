@@ -7,7 +7,6 @@ set_option maxHeartbeats 300000000
 set_option exponentiation.threshold 2000000
 set_option Elab.async false
 
-
 theorem row4_0_false :
     every (fun l => column detailTable 4 0 l false) 11 = true := by decide +kernel
 

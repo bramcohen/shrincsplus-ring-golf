@@ -14,44 +14,28 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
-
-
-
-
-
-
 
 open _root_.AgeWords
 
-
 open Paired.RapidRank
-
 
 namespace Later
 
@@ -105,7 +89,6 @@ theorem completeStageEq (C R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (b : Fin 1
   apply nextEq
   exact fun a x hx => walkEq _ _ _ _ hc hu hq _ a true x hx
 
-#print axioms completeStageEq
 end Later
 end Reuse
 end

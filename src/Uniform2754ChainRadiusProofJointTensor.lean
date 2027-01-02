@@ -81,7 +81,6 @@ theorem sweepFactors (cs ds : List Group)
   rw [mul_comm,←sweepScale]
   exact sweepCongr _ _ _ fun b M hb => eq a L ha b M hb
 
-#print axioms sweepFactors
 end Joint
 
 namespace Joint
@@ -122,7 +121,6 @@ theorem monoAggregate (cs : List PoolBlock) (age : ℕ)
     simp only [width,List.map_cons,List.sum_cons]
     exact Nat.add_le_add (Nat.le_of_lt_succ (mem_range.mp hi)) hj
 
-#print axioms monoAggregate
 end Joint
 
 namespace Joint
@@ -170,7 +168,6 @@ theorem laneRead (cs : List Group) (age m D : ℕ)
   rw [eq]
   split_ifs <;> first | rfl | omega
 
-#print axioms laneRead
 end Joint
 
 namespace Joint
@@ -222,7 +219,6 @@ theorem pairRead (cs ds : List Group) (m t D J : ℕ)
   have z : span (cs.map (setLane 1)) = span cs := by simp [span,setLane,List.map_map,Function.comp_def]
   exact lanePair s r (by omega) hm ⟨y,f⟩ t D J
 
-#print axioms pairRead
 end Joint
 
 end LatePair

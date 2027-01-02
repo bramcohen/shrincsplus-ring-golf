@@ -193,10 +193,4 @@ noncomputable def keyEvidence {m₁ B₁ X₁ m₂ B₂ X₂ rootAux : Nat}
     exact (Finset.expect_le_expect (fun g _ => pow_le_pow_right₀ (blockRate_one _) (hb _))).trans_eq
       (Fintype.expect_const _)
 
-#print axioms selfRun_sim
-#print axioms selfRun_state
-#print axioms selfRun_of_runs
-#print axioms local_of_front
-#print axioms keyEvidence
-
 end Alias29.U2752.KeygenPath

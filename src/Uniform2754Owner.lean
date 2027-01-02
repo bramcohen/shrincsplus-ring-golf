@@ -164,6 +164,5 @@ theorem owner_bd {N V : Type} [Fintype N] [DecidableEq N] [Fintype V] [Decidable
       h.1 h.1 pos h.2.1 h.2.1
   exact ⟨own.1, own.2.1, own.weighted hz h.1 h.1 h.2.1 h.2.1 rfl rfl bal half half⟩
 
-
 end
 end Uniform2754.Owner

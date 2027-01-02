@@ -3,7 +3,6 @@ import Uniform2754LateWeightedCollapse
 /-! Scalar and additive closure of the geometric estimate after thinning. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 def Grows (R : ℚ) (f : ℕ → ℕ → ℚ) :=
   ∀ k ≥ 5, mix k (f k) ≤ R^(k-5) * mix 5 (f 5)
 
@@ -62,5 +61,4 @@ theorem Growth.last_bound {v : ℕ → ℚ} (h : Growth φ r v) (p : 0 ≤ φ)
     rw [←Nat.add_assoc]
     exact (div_le_div_of_nonneg_right hh (by positivity : (0:ℚ) ≤ 2^k*2)).trans_eq (by ring)
 
-#print axioms Growth.last_bound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

@@ -255,14 +255,4 @@ theorem flag_false_iff {vs : List Node} {fs : List Bool} (hf : Flagged vs fs) {i
       have := h.mp rfl
       omega
 
-#print axioms merkle_words
-#print axioms merkle_eq_iff
-#print axioms label_merkle
-#print axioms agree_merkle
-#print axioms fits_modulus
-#print axioms insert_found
-#print axioms nodup_snoc
-#print axioms insert_flagged
-#print axioms flag_false_iff
-
 end Alias29.U2752.Top.Flags

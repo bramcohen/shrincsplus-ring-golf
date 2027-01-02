@@ -60,7 +60,5 @@ theorem overflow {n w h N : ℕ} {r s t peak : ℚ} {f : ℕ → ℚ}
   exact enlarge hr (nonneg_many (hs.trans sw) (nonneg_many (ht.trans sh) hf h) w)
     (by omega) 0
 
-#print axioms overflow
-#print axioms triple_eq
 end
 end Uniform2754.Small

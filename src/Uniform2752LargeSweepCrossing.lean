@@ -18,7 +18,6 @@ theorem survivors_next (k : Fin 3) (a : Bucket q) (r : Ticket) (b c : Fin 9)
   have shift : 4 * c.val + 0 = 4 * b.val + 4 := by omega
   simp only [survivors,centers,centralLabels,shift]
 
-#print axioms survivors_next
 end MiddleBand
 namespace LargePort.SweepMatrix
 
@@ -66,7 +65,6 @@ theorem peak_crossing {q : ℕ} (k : Fin 3) (a : Bucket q) (r : Ticket)
   simp only [not_le]
   rfl
 
-#print axioms peak_crossing
 end LargePort.SweepMatrix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

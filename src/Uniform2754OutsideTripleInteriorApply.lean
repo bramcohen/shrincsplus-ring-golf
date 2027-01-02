@@ -62,7 +62,5 @@ theorem commonResidual {G : Fin 44 → Fin 3 → Fin 28 → Ticket → ℚ}
   obtain ⟨Q⟩ := cells j h k i hi
   exact ⟨commonCell Q (by omega) (by omega) (pos i)⟩
 
-#print axioms commonResidual
-#print axioms localInterior
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

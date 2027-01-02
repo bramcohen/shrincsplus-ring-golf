@@ -88,7 +88,6 @@ theorem mean_gap_le (env : ∀ k ∈ support keys, ∀ h,
   intro k hk
   exact gap_le_used ξ fail p Q x a amount raw b k (env k hk)
 
-#print axioms mean_gap_le
 theorem fundedPhysicalNet21 {D : Finset Query} (lower : K → ProbComp (Seed D)) (g : Seed D → Failures)
     (prior : 𝒮[keys >>= lower] = 𝒮[original D])
     (matchKeys : ∀ k, ∀ t ∈ support (lower k), fail k = g t)
@@ -115,8 +114,6 @@ theorem fundedPhysicalNet21 {D : Finset Query} (lower : K → ProbComp (Seed D))
   exact fundedSlips21 keys fail _ _ _ _ Q _ _ actual lower g prior matchKeys trees
     guide ledger charges checks retained others high highSlip ordinarySlip total highCap ordinaryCap
     low hi (fun _ _ => Nat.zero_le _) cmp budget top
-#print axioms gap_le_used
-#print axioms fundedPhysicalNet21
 end JointServices
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

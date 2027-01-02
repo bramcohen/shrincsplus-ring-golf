@@ -34,5 +34,4 @@ theorem allFit (w : Row) (hw : w ∈ tightTable) :
     allCap < 6 ∧ priced w + added w + topCost w ≤ allCap * selectM w := by
   simp [tightTable] at hw
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
-#print axioms allFit
 end Short2755.Primary.Headroom

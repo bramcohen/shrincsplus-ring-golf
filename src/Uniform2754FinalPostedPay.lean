@@ -65,6 +65,5 @@ theorem postedCharge_bound (hi : q ≤ 2^127) :
     (Rat.cast_nonneg.mpr m),←Rat.cast_add]
   exact le_rfl
 end
-#print axioms postedCharge_bound
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754

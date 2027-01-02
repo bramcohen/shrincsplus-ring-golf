@@ -90,7 +90,4 @@ theorem RootHit.valid (x : RootHit h t d) : Pair (regs t) := by
   · exact ⟨drawn,other⟩
   · exact ⟨other,drawn⟩
 
-#print axioms RootHit.branch
-#print axioms RootHit.pending
-#print axioms RootHit.valid
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap.Seek

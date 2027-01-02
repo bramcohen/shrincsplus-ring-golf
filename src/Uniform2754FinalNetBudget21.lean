@@ -93,8 +93,6 @@ theorem fundedNet21 {D : Finset Query} (lower : K → ProbComp (Seed D)) (g : Se
   exact fundedSlips21 keys fail _ _ _ _ _ _ _ actual lower g prior matchKeys trees
     guide ledger charges checks retained others high highSlip ordinarySlip total highCap ordinaryCap
     low hi (fun k j => Nat.le_of_lt_succ (count k j).isLt) cmp loss top
-#print axioms noExtra
-#print axioms fundedNet21
 end JointServices
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

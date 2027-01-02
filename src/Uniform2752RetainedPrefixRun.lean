@@ -48,8 +48,5 @@ theorem raise_rate {d : Last} {r p : ℚ} (old : tapeBound hw o B l d D M)
     ((tapeLaw hw o B).total l d _ D old)
   exact ⟨next.1,fun V hv same => (next.2 V hv same).trans (mul_le_mul_of_nonneg_left le pos)⟩
 
-#print axioms extend_run
-#print axioms next_position
-#print axioms raise_rate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

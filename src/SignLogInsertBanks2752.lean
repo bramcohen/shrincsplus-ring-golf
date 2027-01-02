@@ -97,7 +97,4 @@ theorem Pool.store (pool : Pool s) (ptr : s.getReg .x4 = frame j)
     · unfold portArea; omega
     · unfold listArea; omega
 
-#print axioms Pool.atOffsets
-#print axioms Pool.write
-#print axioms Pool.store
 end Alias29.U2752.SignerLog.HT3Walk

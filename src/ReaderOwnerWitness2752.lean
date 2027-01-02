@@ -81,7 +81,4 @@ theorem rowsExist : ∃ A M : Table, Rows h a w A M := by
   exact ⟨A,M,fun i _ => steps i,fun i _ => (last i).symm,fun i => f.own i (Nat.zero_le _),
     fun i => f.start i (Nat.zero_le _),f.guardSteps,f.guardStart⟩
 
-#print axioms stepsExist
-#print axioms suffixExist
-#print axioms rowsExist
 end Alias29.U2752.Verifier.Reference.Selected

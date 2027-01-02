@@ -71,6 +71,5 @@ theorem jointOutput (i : ℕ) (g : Vec → ℚ) :
       ∑ u ∈ univ.image (merge G), differenceAt (threshold G P F i) u * g u := by
   rw [←counted]
   exact integrate _ _ _
-#print axioms jointOutput
 end
 end Short2755.Primary.Trio.Track.Block

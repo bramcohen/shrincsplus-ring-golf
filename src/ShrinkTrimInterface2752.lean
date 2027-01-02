@@ -46,5 +46,4 @@ theorem completed34_of_direct
      ClosedLate34.TrimTree513At0N346.transfer (Cap.lookup 3 34 Early34.grid (1, 3)) h513,
      ClosedLate34.TrimTree523At0N286.transfer (Cap.lookup 3 34 Early34.grid (2, 3)) h523⟩
 
-#print axioms completed34_of_direct
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

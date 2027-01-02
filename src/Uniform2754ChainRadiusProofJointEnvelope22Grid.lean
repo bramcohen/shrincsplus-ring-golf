@@ -45,5 +45,4 @@ theorem price :
     ((List.range 233).map weight).sum * 2^128 ≤ radix ∧
     limb radix (rev*pack 29 radix profile) 232 = answer := by decide +kernel
 
-#print axioms price
 end RadiusMini.R22Grid

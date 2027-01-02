@@ -30,5 +30,4 @@ theorem bridge_rows (q : Nat) (f : Nat × Nat × Nat × Nat × Nat → Nat) :
   · intro x _
     rfl
 
-#print axioms bridge_rows
 end WarmCore.Intake.Light

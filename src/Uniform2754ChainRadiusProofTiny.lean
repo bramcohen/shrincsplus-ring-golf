@@ -69,7 +69,6 @@ theorem totalEmpty (low : stats d g r T (univ \ Cohorts.live T) .shared ≤ 1) :
   simp only [sum_const_zero,Nat.cast_zero,zero_div] at bound
   exact le_antisymm bound (total8Nonneg u (radiusPrice d m g r))
 
-#print axioms totalEmpty
 end Sparse
 end Duty
 end

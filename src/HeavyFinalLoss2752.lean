@@ -60,9 +60,5 @@ theorem charge (A : I → P → ℚ) (a : ∀ i p, 0 ≤ A i p)
   price_loss _ _ _ _ _ _ full (census_mono A a v w vw)
     (census_loss A width v w vw E loss) lo hi pos
 
-#print axioms census_mono
-#print axioms census_loss
-#print axioms price_loss
-#print axioms charge
 end
 end Uniform2752.Heavy.Final

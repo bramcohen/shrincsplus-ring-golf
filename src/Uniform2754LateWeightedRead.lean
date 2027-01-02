@@ -50,6 +50,5 @@ theorem read_eq (tab : checkTable (t/4) l) (ok : c.check (testMoment l))
     exact price_perm (List.perm_insertionSort _ _) _ _
   · rfl
 
-#print axioms read_eq
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

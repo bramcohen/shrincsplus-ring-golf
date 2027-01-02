@@ -65,8 +65,6 @@ theorem Receipt.deep {guide : Guide} {F Y C G E D : ℚ} (r : Receipt guide F Y 
     10^6 * smallBill deepRate ≤ F + 123/1000 + Y + C + G + E + 9199/1000 ∧
       10^6 * largeBill deepRate ≤ D := ⟨r.small, r.large⟩
 
-#print axioms Receipt.small
-
 /-! The cut form of the high bound (CandidateReceiptMap, E1).
 
 `Receipt.large` bounds `largeBill deepRate`, the loads above 28 without the edge cut.  The
@@ -126,12 +124,5 @@ theorem ReceiptCut.small {guide : Guide} {F Y C G E D : ℚ} (c : ReceiptCut gui
   Receipt.small (D := 10^6 * largeBill deepRate)
     ⟨c.table, c.triple, c.other, c.gap, c.late, le_rfl⟩
 
-#print axioms receiptOccurrenceNN
-#print axioms receiptDeepRateNN
-#print axioms receiptDuringLe
-#print axioms largeBill_during_le
-#print axioms Receipt.largeCut
-#print axioms Receipt.toCut
-#print axioms ReceiptCut.small
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical

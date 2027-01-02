@@ -57,6 +57,5 @@ theorem collectWord {q : ℕ} (hq : 3 ≤ q) (d r : I → ℕ) :
   exact mul_le_mul U D (Q _) (mul_nonneg
     (mul_nonneg (by positivity) (mul_nonneg (Fpos ..).le (Fpos ..).le)) (Gpos ..).le)
 
-#print axioms collectWord
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Age

@@ -116,6 +116,4 @@ theorem ListData.range (a : ListData s d n) :
     rw [pointer,small (by omega)]
     exact ok
 
-#print axioms child
-#print axioms ListData.range
 end Alias29.U2752.HT3.Last

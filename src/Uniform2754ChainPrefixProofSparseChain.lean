@@ -5,7 +5,6 @@ open Finset Contacts Paths _root_.Alias29.Radix
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 12000
 
-
 noncomputable section
 
 def plus (A B : PartialPage) : PartialPage where
@@ -67,7 +66,5 @@ theorem advanceWith {u b n : ℕ} (hu : Width u) {A B : Deck}
         congrArg (fun Y => Y.pooled i false k r) eq]
   exact ok.right _ _ _
 
-#print axioms mergeOK
-#print axioms advanceWith
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse

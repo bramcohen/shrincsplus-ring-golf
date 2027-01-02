@@ -105,8 +105,5 @@ theorem siblingBranch (h : pins j k a r v) (pre post : List Bool)
       branchHit (solo k (a (v.2 i))) () post (j+1+d+pre.length) (descend pre z) :=
   earlyBranch h pre post (siblingInside (by omega)) lo hi
 
-#print axioms earlyPair
-#print axioms earlyBranch
-#print axioms siblingBranch
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Physical

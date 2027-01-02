@@ -37,7 +37,5 @@ theorem fixed (run : LiveSegment image h post s b o) : FixedSegment image h post
   | hash op mode valid _ ih => exact .hash op mode valid ih
   | weaken _ hb ho ih => exact ih.weaken hb ho
 
-#print axioms bind
-#print axioms fixed
 end LiveSegment
 end ShrincsGolf.Riscv

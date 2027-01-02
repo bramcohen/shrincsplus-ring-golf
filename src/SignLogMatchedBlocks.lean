@@ -17,5 +17,4 @@ theorem matched_blocks : HT3.Matched.Blocks image 0x5808 :=
     by rw [show TopCombine.loc 0x5808 141 = 0x5a3c by decide +kernel]; exact top_seek_code,
     top_batch_image⟩
 
-#print axioms matched_blocks
 end Alias29.U2752.SignerLog

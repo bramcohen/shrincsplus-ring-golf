@@ -70,6 +70,5 @@ theorem pooledMoments (t : Tape I) (w : Row) (x : J → I → ℚ) (z : ℚ)
     rw [add,add,div,const,normalized,add_div]
     have eh := law heavy (by simp [heavy,hc]) he
     linarith only [high,div_le_div_of_nonneg_right eh (by norm_num : (0:ℚ) ≤ 2^127)]
-#print axioms pooledMoments
 end
 end Short2755.Primary.RootGame

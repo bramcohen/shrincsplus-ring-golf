@@ -139,6 +139,4 @@ theorem Entry.advance (e : Entry s q m x pk) (ok : candidate q m x pk < 131 * 2^
     exact ⟨_, (su.trans uv).trans run, ⟨rfl, ⟨left, right, lo, hi⟩,
       key.keep rfl rfl⟩, mem⟩
 
-#print axioms Entry.reject
-#print axioms Entry.advance
 end Alias29.U2752.Verifier.Last

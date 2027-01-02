@@ -65,11 +65,4 @@ theorem qall_walk_common (sk : SecretKey) : ∀ k i co, QAll common (walk sk k i
 
 theorem qall_leaves_common (sk : SecretKey) : QAll common (leaves sk) := qall_walk_common sk _ _ _
 
-#print axioms common_step
-#print axioms qall_chain_common
-#print axioms qall_chains_common
-#print axioms qall_seqM_common
-#print axioms qall_coefs_common
-#print axioms qall_walk_common
-#print axioms qall_leaves_common
 end Alias29.U2752.SignerLog.Scan.TargetStages

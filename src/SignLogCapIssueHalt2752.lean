@@ -55,7 +55,4 @@ theorem PaidHalt.finalOutput (out : PaidHalt z h m pk top)
   have done := out n hn k hk tree tag fs s rel past scan p sel u pay r c run cap no t reached halt
   exact ⟨done.salt_eq,suffix_of_salt hn loaded done.salt_eq done.2⟩
 
-#print axioms Result.of_pack
-#print axioms Result.salt_eq
-#print axioms PaidHalt.finalOutput
 end Alias29.U2752.SignerLog.CapIssue

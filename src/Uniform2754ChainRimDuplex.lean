@@ -6,8 +6,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
-
 abbrev PairList := List (Cost × Cost)
 
 def advance (a : Cost) (p : ℕ → ℚ) (j : ℕ) := a.1 * p j + if j = 0 then 0 else a.2 * p (j-1)
@@ -85,7 +83,6 @@ theorem allDuplex [Fintype G] (y : G → Cost × Cost) (L : List G) (nd : L.Nodu
   have eq := duplexSum y L nd s j
   rwa [full,powerset_univ] at eq
 
-#print axioms allDuplex
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 
@@ -95,9 +92,6 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
-
-
-
 
 variable {T : Type}
 
@@ -146,7 +140,6 @@ theorem cellLinear (d e s R r : ℕ) (cs : List Assignment.Block) (X : ℕ → V
     cell d e s R r cs A Y X c = rowEval d e s R r cs X c (coeff A) (coeff Y) := by
   simp only [cell,rowEval,entry,len]
 
-#print axioms rowsSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 
@@ -156,10 +149,6 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
-
-
-
-
 
 variable {G : Type} [Fintype G] [DecidableEq G]
 
@@ -219,7 +208,6 @@ theorem collapse (d N R n H c : ℕ) (cs : List Assignment.Block)
     exact across d s R r cs _ c A y M nd full
   simp [h]
 
-#print axioms collapse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 
@@ -234,14 +222,11 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
 
 open Signed
 variable {g : H → Status} {r : H → Choice} {b : H → Run}
   {D : Type} [Fintype D] [DecidableEq D] {A Z : Chart}
-
-
 
 structure Context where
   load : ℕ
@@ -305,6 +290,5 @@ theorem canonicalBound (w : ℕ) (cs : List Assignment.Block)
   rename_i off
   rwa [if_neg off] at cap
 
-#print axioms canonicalBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

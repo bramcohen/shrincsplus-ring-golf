@@ -48,7 +48,5 @@ theorem Launch.ownerSelected (launch : Launch x d w) (paid : PaidKept x)
     rw [state,log_not_issued endState pc] at got
     contradiction
 
-#print axioms Live.Hit.selected
-#print axioms Launch.ownerSelected
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

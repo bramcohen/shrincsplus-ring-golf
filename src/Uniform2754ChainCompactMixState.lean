@@ -79,5 +79,4 @@ theorem to_group (p : Input) (h : test p = true) (i : ℕ) (hi : i < 66)
     diagonal 4 1 1 (estimate u b R) ≤ price p i := by
   exact (from_bill _ _ _ _ _ R hr cost single).trans (scaled _ _ (test_sound p h i hi))
 
-#print axioms to_group
 end Uniform2754.ChainCompact.Mix

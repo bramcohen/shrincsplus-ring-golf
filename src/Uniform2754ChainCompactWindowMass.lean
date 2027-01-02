@@ -94,7 +94,5 @@ theorem mass (d : repair t k n a r) (ht : t≤35) (hn : n≤q) (valid : Wave.val
   have sizeD : D.card = w := by simp [D]
   omega
 
-#print axioms initial
-#print axioms mass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Length

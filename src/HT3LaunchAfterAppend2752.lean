@@ -125,7 +125,4 @@ theorem AfterAppend.cost (a : AfterAppend m h s x z t w i k) :
     omega
   · exact .inl eq
 end
-#print axioms layout520
-#print axioms AfterRefill.append
-#print axioms AfterAppend.cost
 end Alias29.U2752.HT3.Launch.Group

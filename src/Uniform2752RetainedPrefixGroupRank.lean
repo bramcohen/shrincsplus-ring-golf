@@ -44,8 +44,5 @@ theorem before_image {Y : Type} [Fintype Y] [DecidableEq Y]
   rw [filter_image,card_image_of_injective _ hf]
   rfl
 
-#print axioms group_rank
-#print axioms earlier_union
-#print axioms before_image
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

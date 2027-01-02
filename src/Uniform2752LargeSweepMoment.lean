@@ -39,6 +39,5 @@ theorem update (S : Finset X) (p z : X → ℚ) (r w : ℚ) (k : ℕ) :
   rw [incr_moment,moment,← sum_add_distrib]
   exact sum_congr rfl fun x _ => by ring
 
-#print axioms update
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

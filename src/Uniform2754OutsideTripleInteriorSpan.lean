@@ -70,6 +70,5 @@ theorem room (S : Schedule n) (mem : e ∈ tokens) (hit : At k j r e (a i))
   have := S.interval (j+e.1) i
   omega
 
-#print axioms room
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Schedule

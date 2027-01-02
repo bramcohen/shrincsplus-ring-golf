@@ -101,6 +101,5 @@ theorem request_reachable [Fintype X] (a : Fin n → Request I L X)
   exact overwritten_of_order _ _ _ 0 (request_order a stamp _ 0
     (by simp [Donor.History.before,Donor.History.blank]) (by simpa using time))
 
-#print axioms request_reachable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

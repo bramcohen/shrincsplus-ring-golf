@@ -84,8 +84,5 @@ theorem comparison_of_classes (kept D R O : K → ℚ)
     exact step (hbill k h) (hO k) (hrare w k hs h)
   other k h := hother k h
 
-#print axioms strong_usable
-#print axioms rareCost_zero
-#print axioms comparison_of_classes
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

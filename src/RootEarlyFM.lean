@@ -89,6 +89,5 @@ theorem fmBound (a : FactorialCount μ q) {w : Row} (ok : OK .equal w)
   exact add_le_add ((div_le_div_of_nonneg_right (a.gen hv) (by positivity)).trans
     (tailBound ok hi)) (add_le_add (mul_le_mul_of_nonneg_left a.stats.2 ht.le) le_rfl)
 
-#print axioms fmBound
 end
 end Short2755.Primary.RootGame

@@ -151,12 +151,4 @@ theorem judgeAll_bad_iff {l : ℕ} (hl : l < 4) (t : ℕ) (a : BitVec 256) :
     exact ⟨hc, fun hacc =>
       hn ((acceptsAll_iff hl (mod_lt_card hl (pos_of_cutoff hc.1))).mp hacc)⟩
 
-#print axioms getD_ofFn_abs
-#print axioms wordOf_ofFn
-#print axioms orderAgrees3
-#print axioms judgeAll_ok_acc
-#print axioms judgeAll_bad_acc
-#print axioms acceptsAll_iff
-#print axioms judgeAll_ok_iff
-#print axioms judgeAll_bad_iff
 end Uniform2752.JudgeAll

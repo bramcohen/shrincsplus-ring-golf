@@ -59,7 +59,6 @@ theorem joinRounded {W : FullGrid} (paid : DegreePaid W) :
     TariffBookPaid gridUnit (insertGrid W (roundedBook gridUnit)) :=
   joinPaid paid (roundedPaid _ (by decide))
 
-#print axioms joinRounded
 end Joint
 end LatePair
 end Duty

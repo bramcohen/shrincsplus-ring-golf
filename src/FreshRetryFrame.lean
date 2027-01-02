@@ -77,8 +77,4 @@ theorem step_le (J : Job Pl Out) (fs : History Pl) (same : J.select fs = S)
     · exact cover w _ (by assumption)
     · simp [retried] at h
 
-#print axioms frame_mean
-#print axioms frame_le
-#print axioms step_le
-
 end Uniform2752.FreshRetry

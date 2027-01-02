@@ -58,8 +58,4 @@ theorem Roots.smallPair {c : VT × VT} (roots : Roots t c) :
   rw [pair]
   exact ⟨roots.left.label.bound,roots.right.label.bound⟩
 
-#print axioms SourceLabel.sameSave
-#print axioms Original.sameSave
-#print axioms Roots.sameSave
-#print axioms Roots.smallPair
 end Alias29.U2752.Signer.Scan.HT3.Opening

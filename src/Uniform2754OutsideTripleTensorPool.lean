@@ -51,6 +51,5 @@ theorem pooled :
   rw [sum_mul,←sum_add_distrib]
   exact sum_le_sum fun i _ => invoice j k i
 
-#print axioms pooled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Tensor

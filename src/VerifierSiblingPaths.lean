@@ -73,7 +73,4 @@ theorem Rejected.execute (r : Rejected im s t) (fuel : ℕ) :
     execute_halt fuel r.halt r.mode, r.status, map_pure]
   rfl
 
-#print axioms Entry.run
-#print axioms Entry.reject
-#print axioms Rejected.execute
 end Alias29.U2752.Verifier.Sibling

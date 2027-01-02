@@ -142,7 +142,5 @@ theorem assemble (P : _root_.Alias29.U2754.DigestP.Point) {H : ℕ} (hS : EndSma
     obtain ⟨w⟩ := e.weak k hk hu
     exact WeakCase.bound P hS hK F w (by omega)
 
-#print axioms WeakCase.bound
-#print axioms assemble
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

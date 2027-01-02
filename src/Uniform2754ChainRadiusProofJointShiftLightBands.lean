@@ -27,8 +27,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 
-
-
 def upperSolo (s A : ℕ) :=
   let p := 1-s
   sumTo (fun t =>
@@ -39,7 +37,6 @@ def upperSolo (s A : ℕ) :=
           (17^A * rates s (t-1) h +
            17^A * rates s t h)) 3
     else 0) (p+1)
-
 
 theorem upperSoloLe (d : Fin 4) (w : Window) :
     leanSolo d w ≤ upperSolo w.k w.x := by
@@ -55,8 +52,6 @@ theorem rowAgeBudget : ∀ s : Fin 2, ∀ A : Fin 4, s.val+A.val ≤ 3 →
     upperSolo s A * (if s.val=0 then 10^17 else 10^14) ≤ gridUnit := by
   decide +kernel
 
-#print axioms upperSoloLe
-#print axioms rowAgeBudget
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

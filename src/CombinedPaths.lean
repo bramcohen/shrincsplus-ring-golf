@@ -86,9 +86,4 @@ theorem toPending {w : Row} (hw : w ∈ tightTable) {r : Raw} {x : Costs}
   EndPairs.toPending (x := x) (rest := a + (b + c + missing) + tail)
     ⟨h.mean,h.high,h.fire,h.heavy,h.lower,h.accounting,h.diag,h.sibling,
       h.cousins,h.branches,fits hw h.limits⟩
-#print axioms phaseEnvelope
-#print axioms fullSplit
-#print axioms mixedSplit
-#print axioms fits
-#print axioms toPending
 end Short2755.Primary.Combination

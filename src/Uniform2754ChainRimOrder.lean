@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 14000
 
-
 def bigReserve (q : ℕ) := max 104 (32+6*(q-1))
 
 def earlyK (q d e : ℕ) := if d>12 ∨ e>12 then bigReserve q else 170
@@ -84,7 +83,5 @@ theorem arrange (L : List J) (unique : L.Nodup) (all : ∀ j,j ∈ L)
   rw [←List.map_ofFn,List.ofFn_get]
 end
 
-#print axioms protectedSeat
-#print axioms arrange
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

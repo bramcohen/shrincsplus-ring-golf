@@ -40,6 +40,4 @@ theorem side_spec {e j : ℕ} {b : Bool} (h : sideCheck e j b = true) :
   refine ⟨h.1.1,h.1.2,fun s lo hi => ?_⟩
   simpa only [show 36 + (s-36) = s by omega] using h.2 (s-36) (by omega)
 
-#print axioms side_valid
-#print axioms side_spec
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Recorded

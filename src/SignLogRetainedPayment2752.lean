@@ -104,9 +104,4 @@ theorem PaidKept.issuePath {x : Paid} (paid : PaidKept x) :
     have back := LogCap.retryIssued x.scan launch.request agree out (counts f out) keep
     exact (arrivedRun x.h w f).continueWith (back.bind fun _ again => .next (.inl again))
 
-#print axioms arrivedTree
-#print axioms arrivedRun
-#print axioms successStages
-#print axioms Launch.successPath
-#print axioms PaidKept.issuePath
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

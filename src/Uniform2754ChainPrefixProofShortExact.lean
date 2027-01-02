@@ -10,17 +10,12 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 open _root_.Alias29.CDF
 variable (b : Fin 11) (c u k : ℕ) (p : Bool → ℕ) (m : Mask) (t : Quad) (R : ℕ)
@@ -51,7 +46,6 @@ theorem manualPrice (d : Mask) (neg : Bool) (hb : 2≤b.val)
   simp only [w,oneRank,costAt,signProductEq,manualShort b c u k p m _ R hb h' hm,he]
   by_cases h0 : sideWeight neg (signProduct (masksEquiv (fixedMask c d)) (markSlot b.val s)) = 0 <;> simp [h0]
 
-#print axioms manualPrice
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

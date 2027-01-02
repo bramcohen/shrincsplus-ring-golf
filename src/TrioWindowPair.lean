@@ -52,7 +52,6 @@ theorem singleRate (hD : D.card=4) (o : ℕ) :
   apply (add_le_add (seamRate o)
     (sum_le_sum (s:=D) fun i _ => add_le_add (Hdst (u i) o) (Hsrc o (a i)))).trans
   norm_num [hD,rho,mu,sigma]
-#print axioms singleRate
 end Window
 end
 end Short2755.Primary.TrioCross

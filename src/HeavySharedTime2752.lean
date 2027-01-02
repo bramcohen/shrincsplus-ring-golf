@@ -51,12 +51,6 @@ theorem move (x : State) (i base mode : ℕ) :
 
 end Sync
 
-#print axioms Sync.lt
-#print axioms Sync.last
-#print axioms Sync.reset
-#print axioms Sync.refund
-#print axioms Sync.activation
-#print axioms Sync.move
 end ClosePool.Shared
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

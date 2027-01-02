@@ -46,8 +46,6 @@ theorem exec_floor {sk : SecretKey} {m : Message} {h : Hash} {fuel : Nat}
   obtain ⟨r,win,le⟩ := (scan_credit pc span scan.pc).peel ok
   exact le_trans (Nat.add_le_add_left (scan_floor scan win) 380723) le
 
-#print axioms toScan
-#print axioms exec_floor
 end SignFloor
 
 theorem successful_sign_calls_of_boot (boot : SignFloor.BootGoal)
@@ -65,5 +63,4 @@ theorem successful_sign_calls_of_boot (boot : SignFloor.BootGoal)
   rw [calls_map,Uniform2752.FloorBridge.run_calls]
   exact le_trans (by decide : 3217187 ≤ 3219371) paid
 
-#print axioms successful_sign_calls_of_boot
 end Alias29.U2752

@@ -63,7 +63,5 @@ theorem exchange (b : Bool) (branch : (I → Bool) → Bool)
   intro z
   simpa using bound x ((owners (branch x)).symm z)
 
-#print axioms waive
-#print axioms exchange
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Historical

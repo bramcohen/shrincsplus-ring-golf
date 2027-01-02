@@ -107,11 +107,5 @@ theorem MarkLaw.via (law : MarkLaw l h d P F) (hd : d < chains l)
         | exact all
         | omega
 
-#print axioms SetupAt
-
-#print axioms endParts
-#print axioms EndRead.unique
-#print axioms earlierOfVia
-#print axioms MarkLaw.via
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

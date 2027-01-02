@@ -66,7 +66,6 @@ theorem payReduced {x : Summary8} (dom : Paired.History2754Arrival.domain 7 g)
   rw [menuLimitEq]
   exact menu j hj
 
-#print axioms payReduced
 end RankPacking
 end Duty
 end

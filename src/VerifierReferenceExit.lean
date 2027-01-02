@@ -31,8 +31,6 @@ theorem images2752_verify_finished (h : Hash) (input : ShrincsGolf.Input images2
   rw [images2752.run_cycles] at lim
   exact lim.not_ge (execute_unfinished_steps_le _ _ _ _ bad)
 
-#print axioms images2752_verify_run
-#print axioms images2752_verify_finished
 end Alias29.U2752
 
 namespace Alias29.U2752.Verifier.Reference
@@ -81,7 +79,4 @@ theorem Finishes.at_cutoff (last : Finishes h s pk key n)
   rw [evaluated_execute_split,resume_of_ne _ _ done] at out
   exact out
 
-#print axioms failure
-#print axioms Finishes.prepend
-#print axioms Finishes.at_cutoff
 end Alias29.U2752.Verifier.Reference

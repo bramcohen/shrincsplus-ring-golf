@@ -4,7 +4,6 @@ open Finset Contacts Paths _root_.Alias29.Radix
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 12000
 
-
 abbrev Fine := List (Bool × Window × ℕ)
 abbrev Pool := List (Bool × ℕ × ℕ × ℕ)
 
@@ -60,5 +59,4 @@ theorem storeRows {P : PartialPage} {S : Sheet} (h : Checks P S) {F : Fine} {G :
   simp only [accept,Bool.and_eq_true,List.all_eq_true,beq_iff_eq] at ok
   exact fromRowsOK F G (fun v m => h.left _ _ _ (ok.1 v m)) (fun v m => h.right _ _ _ _ (ok.2 v m))
 
-#print axioms storeRows
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse

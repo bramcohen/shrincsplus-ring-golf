@@ -46,6 +46,5 @@ theorem localPrice (j b : ℕ) (z : Core k) (e : Bool) (r : Ranks (Fin n))
   refine sum_congr rfl fun a h => ?_
   rw [weighted,swapAvg (A:=Core k) (B:=Ranks (Fin n))]
   simp only [gate,h,true_and,indProd,mul_assoc,avgTimes]
-#print axioms localPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

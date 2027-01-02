@@ -36,5 +36,4 @@ theorem mask_insert {m : Word} {i : Nat} (hi : i < 64) (small : m.toNat < 2^i) (
     rw [bit,bit,← Nat.mod_mul_right_div_self,← Nat.mod_mul_right_div_self,
       ← Nat.mod_mod_of_dvd n.toNat div,keep]
 
-#print axioms mask_insert
 end Alias29.U2752.Verifier.Plain

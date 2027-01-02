@@ -106,6 +106,4 @@ theorem endpoint (pc : s.pc = endpointPC l) (digit : s.getReg .x9 = BitVec.ofNat
   · intro a n0 n8 n16
     rw [mem,if_neg n16,if_neg n8,if_neg n0]
 
-#print axioms endpoint
-
 end Alias29.U2752.LowerLeaf

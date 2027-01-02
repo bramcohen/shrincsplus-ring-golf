@@ -27,5 +27,4 @@ theorem selected_path {z T : MachineState} {h : Hash} {m : Message} {pk : Public
   obtain ⟨w,typed,lo,hi,pad,ok⟩ := selected (a := a) g reply prod
   exact selected_result (sig := w) typed lo hi pad ok
 
-#print axioms selected_path
 end Alias29.U2752.SignerLog.CapIssue

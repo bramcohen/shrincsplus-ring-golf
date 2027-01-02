@@ -16,5 +16,4 @@ theorem outside_caller {q : Word}
   unfold OutsideGroups LeafPoly.OutsideCoeffs LeafPoly.OutsideAnswers OutsideLoop LeafMark.Outside
   exact ⟨⟨by omega, by omega⟩, ⟨⟨by omega, fun _ => ⟨by omega, by omega⟩⟩, by omega⟩, by omega, by omega⟩
 
-#print axioms outside_caller
 end Alias29.U2752.LeafAll

@@ -59,6 +59,5 @@ theorem perRoute (k : Pick u b s P) (sw sh : Bool) (d : Fin 4) (i : ℕ) (V : �
   simp only [mul_assoc,←mul_sum]
   ring
 
-#print axioms perRoute
 end
 end Uniform2754.ChainActive

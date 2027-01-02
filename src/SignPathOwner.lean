@@ -67,7 +67,5 @@ theorem Records.callback_walk (f : Records p a old d s) (done : Done h s t b)
   obtain ⟨x,hx,eq⟩ := src i
   exact ⟨x,(f.source_callback done back.trail sep i x).mp hx,bound' i x hx,eq⟩
 
-#print axioms Records.source_callback
-#print axioms Records.callback_walk
 end Attached.Route
 end Alias29.U2752.Signer.Scan

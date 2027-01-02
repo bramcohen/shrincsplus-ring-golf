@@ -39,5 +39,4 @@ theorem progress (k s t : ℕ) (b : Buffer V) (a : List (V × V))
           by_cases j : i = s
           · simp [j,c]
           · exact l i (by omega) hi
-#print axioms progress
 end Uniform2754.Calls.Stream

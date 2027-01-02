@@ -14,5 +14,4 @@ theorem join {B : Rates} {C : Columns} (h : ∀ x : Fin 9, test B C x.val 1 = tr
 theorem checkLookup {B : Rates} {C : Columns} (h : ∀ x : Fin 9, test B C x.val 1 = true) :
     lookup C B = B := lookupEq (join h)
 
-#print axioms checkLookup
 end Alias29.PairLite.Tape.P1

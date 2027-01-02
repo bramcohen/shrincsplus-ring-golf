@@ -120,10 +120,4 @@ theorem offer_resume {s t : MachineState} {v : BitVec 256} (ok : OK H x r b)
   generalize offerCost s v = oc at *
   exact ⟨by rw [hp, int], by rw [hm, tip], by omega, by omega⟩
 
-#print axioms ok_least
-#print axioms spend_plain
-#print axioms spend_pair
-#print axioms spend_menu
-#print axioms offer_premises
-#print axioms offer_resume
 end Alias29.U2752.LogCap.OwnerWalk

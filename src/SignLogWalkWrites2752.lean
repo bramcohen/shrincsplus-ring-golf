@@ -40,7 +40,6 @@ theorem start_end_writes (seek : CodeAt im b TopSeek.code)
   exact (seg.bind (b' := 0) (o' := 0) (fun u hu => .next ⟨.inl hu.1, hu.2⟩)).weaken
     ((Nat.add_zero _).le.trans hb) ((Nat.add_zero _).le.trans ho)
 
-#print axioms start_end_writes
 end
 
 section
@@ -92,7 +91,6 @@ theorem walk_all_writes (seek : CodeAt im b TopSeek.code)
       exact (LiveSegment.steps run (LiveSegment.steps run2 tail)).weaken (by omega)
         (by omega)
 
-#print axioms walk_all_writes
 end
 
 section
@@ -121,7 +119,6 @@ theorem walk_from_writes (seek : CodeAt im b TopSeek.code)
   rw [joinBlocks_eq, walkSlack_eq] at w
   exact w.weaken (by omega) (by omega)
 
-#print axioms walk_from_writes
 end
 
 section
@@ -222,10 +219,6 @@ def AtScanOrReturned (hash : Hash) (rb ra : Word) (r t : MachineState) : Prop :=
     ((t.getReg .x2 = r.getReg .x2 ∧ ∃ m n : Nat, m ≤ 7183 ∧ n ≤ 7183 ∧
       HT3.Last.Ready t rb ra m n ∧ RootRows t m n) ∨ EarlyOffer r t ra)
 
-#print axioms JAt.lazyPrice_bound
-#print axioms JAt.last_context
-#print axioms JAt.last_batch_writes
-
 theorem five_prices :
     cap 5 + 2 * cap 4 + 2 * cap 3 + cap 2 + cap 2 = 33208 ∧
     combinePrice 5 + (lazyPrice 4 + combinePrice 4) +
@@ -269,8 +262,6 @@ theorem Five.to_scan_writes (seek : CodeAt im b TopSeek.code)
   exact (sd.bind (final := AtScanOrReturned hash rb ra r) (b' := 0) (o' := 0)
     (fun _ e => .next (e ▸ post))).weaken (by omega) (by omega)
 
-#print axioms five_prices
-#print axioms Five.to_scan_writes
 end
 
 section
@@ -300,7 +291,6 @@ theorem walk_to_scan_writes (seek : CodeAt im b TopSeek.code)
   · exact (LiveSegment.next (post := AtScanOrReturned hash rb ra r)
       (s := t) ⟨path, .inr early⟩).weaken (by decide) (by decide)
 
-#print axioms walk_to_scan_writes
 end
 
 section
@@ -389,10 +379,6 @@ theorem walk_loaded_writes (seek : CodeAt im 0x5a3c TopSeek.code)
   rw [walkStart a (by omega) hi]
   exact (allocation hi).1
 
-#print axioms loaded_used
-#print axioms loaded_outs
-#print axioms loaded_free
-#print axioms walk_loaded_writes
 end
 
 end Alias29.U2752.SignerLog.HT3Walk

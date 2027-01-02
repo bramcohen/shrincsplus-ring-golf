@@ -296,9 +296,6 @@ theorem onward (q : Hash) (h : AtDegree s hdr dest base d (n+1) x)
     (ok _ (by decide)).trans h.stop, (ok _ (by decide)).trans h.slot, h.degree,
     Nat.le_of_succ_le h.count, (keep _ (by decide)).trans ((rep.regs _).trans tag), cur⟩
 
-#print axioms start
-#print axioms onward
-
 end
 
 end Alias29.U2752.Signer.MenuChain

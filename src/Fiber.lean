@@ -55,5 +55,4 @@ theorem cap (cfg : Config U n r D) (j : ℕ) :
   unfold umean
   rw [sum_boole,div_le_div_iff₀ hd (by norm_num)]
   exact_mod_cast f
-#print axioms cap
 end Placement.Decode.Repeat

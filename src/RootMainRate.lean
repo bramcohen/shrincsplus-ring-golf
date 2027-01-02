@@ -60,7 +60,5 @@ theorem unseen (s : St G Msg D) (h : ¬seenMain covered C s) :
   exact List.sum_eq_zero fun y hy => by
     obtain ⟨j,hj,rfl⟩ := List.mem_map.mp hy
     exact allZero j hj
-#print axioms propagate
-#print axioms unseen
 end
 end Short2755.Primary.RootGame.Counter92

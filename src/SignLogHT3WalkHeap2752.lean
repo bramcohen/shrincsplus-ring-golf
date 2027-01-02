@@ -293,7 +293,4 @@ theorem Heap.tip_inputs (heap : Heap r s c st cur) (shape : Shape r M)
   · rw [ptr, fj]; omega
   · rw [ptr, startN, fj]; omega
 end
-#print axioms static_unwritten
-#print axioms Heap.static
-#print axioms Heap.tip_inputs
 end Alias29.U2752.SignerLog.HT3Walk

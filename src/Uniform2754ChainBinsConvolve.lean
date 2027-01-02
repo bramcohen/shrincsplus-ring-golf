@@ -82,6 +82,5 @@ theorem counts (Q : H → Prop → ℚ) (C A : Finset H) (dis : Disjoint C A)
     · rw [(other j y).1,(other j y).2,pos A y,addSecond]
     rw [(quiet j z y).1,(quiet j z y).2,neg A y,one_mul,zero_mul,add_zero]
 
-#print axioms counts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

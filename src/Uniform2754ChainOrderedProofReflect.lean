@@ -53,6 +53,5 @@ theorem lateCone {w : Path} {t : ℕ} {f : FrameOf} (base : f.atSite 0 (w.site t
     ring
   rw [eq]
   exact addr
-#print axioms lateCone
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

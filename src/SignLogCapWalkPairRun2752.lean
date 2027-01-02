@@ -35,5 +35,4 @@ theorem paidDeep (h : Hash) (pc : s.pc = loc l.seek 90)
   exact ⟨t,tw,run.weaken le_rfl (by omega),stored_agree st (restore_agree v t),
     spec,_,ins,restore_agree v t⟩
 
-#print axioms paidDeep
 end Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair

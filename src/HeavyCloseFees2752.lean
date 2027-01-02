@@ -46,8 +46,6 @@ theorem get_fees (r : Row) (t : ℕ) (s : State) (m : Marks) (w : ℕ) (v : Move
     apply congrArg (w * ·)
     exact markPricePerm List.perm_middle.symm _ _
 
-#print axioms get_add
-#print axioms get_fees
 end ClosePool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

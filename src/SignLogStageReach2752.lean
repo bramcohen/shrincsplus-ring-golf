@@ -57,7 +57,5 @@ theorem visit_reads (mark : Digest.Mark) (h : Hash) :
   intro n _ a p q hq hm
   exact False.elim (safe (Loop.nonce (start (h (seed s))) (2^25) n) a p q hq hm)
 
-#print axioms reach
-#print axioms visit_reads
 end
 end Uniform2752.GiveUp.Phys.LogPrefix

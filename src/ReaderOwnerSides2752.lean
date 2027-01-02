@@ -19,7 +19,6 @@ set_option maxHeartbeats 3000000
 variable {h : Height} {L : Finset (Slot h)} {s t u v : MachineState} {g : Args} {p : Place}
   {o : Fin h.count} {i : Fin 2} {k : Fin 25}
 
-
 section
 variable {j : ℕ}
 private theorem Advanced.other (a : Advanced g j s t) (v : Valid g) (hi : j < 2)
@@ -139,6 +138,4 @@ theorem bothBorn (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
     last,g1.trans g2,fun _ hz => sub' (sub hz),by omega,k,j,_,sub' live,_,live',rfl,rfl,by change 20 ≤ 20+25*(0 : Fin 2).val+k.val; omega,by change 20 ≤ 20+25*(1 : Fin 2).val+j.val; omega,x ▸ valid.half (i := 0) (by decide) s,
     y ▸ valid.half (i := 1) (by decide) a,link valid f d x y,link valid e c x' y'⟩
 
-#print axioms turnBorn
-#print axioms bothBorn
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Sides

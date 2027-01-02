@@ -75,10 +75,6 @@ theorem Bank.insert {k : Fin 128} (a : Bank s head live ps ends)
     rw [if_neg h] at hp
     exact old p (a.used i p hp)
 
-#print axioms Chain.transport
-#print axioms Bank.clear
-#print axioms Bank.frame
-#print axioms Bank.insert
 theorem Chain.end_cases (a : Chain s q xs d) :
     d = q ∨ ∃ p ∈ xs, d = p+28 := by
   induction a with
@@ -98,5 +94,4 @@ theorem Bank.space {p : Word} (a : Bank s head live ps ends)
   have same : x = p := add_right_cancel (e.symm.trans eq)
   exact unused (same ▸ a.used i x hx)
 
-#print axioms Bank.space
 end Alias29.U2752.LogHeads.Append

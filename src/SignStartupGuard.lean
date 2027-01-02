@@ -172,14 +172,4 @@ theorem guard_iff (b : Blocks) (initial : Inputs sk msg s)
   exact ⟨initial.move (fun z hz => (keep z (.inl hz)).trans (pass z (.inl hz))),
     (ptr a).trans h, u, tree, fun z l _ => keep z (by omega), fun z l _ => keep z (by omega)⟩
 
-#print axioms Blocks.done_sp
-#print axioms guard_iff
-#print axioms words
-#print axioms inputs
-#print axioms initial_inputs
-#print axioms Inputs.move
-#print axioms Guard.inputs
-#print axioms Guard.move
-#print axioms recover_iff
-#print axioms Guard.at_attempt
 end Alias29.Images.StartupGuard

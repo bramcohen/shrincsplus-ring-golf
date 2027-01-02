@@ -233,8 +233,4 @@ theorem from_transport [Fintype ι] (a : Site ι Label) (d : ℕ)
   unfold P
   rw [← mul_sum, ← mul_sum,eq,mul_assoc,mul_comm _ (mass v)]
 
-#print axioms Site.pair_keys
-#print axioms Site.avoid
-#print axioms from_transport
-#print axioms mass_one
 end Uniform2754.Menu

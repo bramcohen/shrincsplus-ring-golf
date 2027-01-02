@@ -85,9 +85,4 @@ theorem abCompressed_eq (p : List Bool) (g : ℕ → ℕ → ℕ) :
     ((abLookup p).map fun z => z.2.2 * g z.1 z.2.1).sum := by
   rw [abCompressed_compact,abCompact_eq]
 
-#print axioms abMerge_perm
-#print axioms abSort_perm
-#print axioms abCompact_eq
-#print axioms abCompressed_compact
-#print axioms abCompressed_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedAB

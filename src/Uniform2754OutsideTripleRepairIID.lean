@@ -49,6 +49,5 @@ theorem withTerminal (k : Fin 3) (r : Ticket) {t : ℕ} (ht : t ≤ 19) (hn : n 
   have e : (n:ℚ) ≤ 28 := by exact_mod_cast hn
   linarith
 
-#print axioms withTerminal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

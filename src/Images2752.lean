@@ -50,9 +50,4 @@ theorem images2752_cycle_limit :
     cycleBound ≤ images2752.sizes.signature * VERIFICATION_CYCLES_PER_BYTE :=
   verification.2.2.2.1
 
-#print axioms images2752_signature
-#print axioms legacy2752_sizes
-#print axioms images2752_bytes
-#print axioms images2752_cycle_limit
-#print axioms images2752_admission
 end Alias29.U2752

@@ -62,8 +62,5 @@ theorem Physical.charge (c : Physical w p x r mass visit fail) (extra : Table �
     ← packets_law mass]
   exact c.history.charge (extra ∘ packets) (fun h => he (packets h)) hs hc hu
 
-#print axioms Unread.bind
-#print axioms Unread.read
-#print axioms Physical.charge
 end
 end Uniform2754.Calls.Wire

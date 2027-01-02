@@ -12,10 +12,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
 
 theorem fiveBroad (s R n c D j N a h y l : ℕ) (hn : N ≤ n)
     (ha : a ≤ N) (hh : h ≤ a) (hy : y ≤ N-a) (hl : l ≤ y) (hot : h+l ≤ 3) :
@@ -100,20 +97,7 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
-
-
-
-
-
-
-
-
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
-
-
 
 open PhysicalSum.ChainRim.PackedRow
 

@@ -55,10 +55,6 @@ theorem series_eval (A B T r : ℕ) (P : ℕ[X]) :
       (8*r+8)^A * ((4*r+8)^B * ((r+8)^T * P.eval r)) := by
   simp only [thermalSeries,eval_mul,line_read,one_mul]
 
-#print axioms peel
-#print axioms seriesRead_eq
-#print axioms line_read
-#print axioms series_eval
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

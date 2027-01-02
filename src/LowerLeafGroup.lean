@@ -100,6 +100,4 @@ theorem group_prices (l : Layer) (g : Nat) (hg : g < groups l) :
   · simp only [full (l := l) (g := g) (by omega),if_neg done]
     cases l <;> rfl
 
-#print axioms group_run_all
-#print axioms group_prices
 end Alias29.U2752.LowerLeaf

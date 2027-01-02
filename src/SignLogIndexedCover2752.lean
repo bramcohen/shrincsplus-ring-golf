@@ -20,6 +20,4 @@ theorem BootPaths.actualCover (d : BootPaths sk m) : CapActualCover sub visit sk
 theorem RootPaths.actualCover (d : RootPaths sk m) : CapActualCover sub visit sk m :=
   CapActualCover.ofStopped d.stops
 
-#print axioms BootPaths.actualCover
-#print axioms RootPaths.actualCover
 end Alias29.U2752.LogCap

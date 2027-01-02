@@ -94,5 +94,4 @@ theorem extend (g : Later) (a : Live s u l v (prevTier g) (prevTier g).stop ys) 
   · rw [regs .x24 (by decide)]; exact bank.bit j hj
   · rw [total .x24 (by decide),← pos]; exact a.mask
 
-#print axioms extend
 end Alias29.U2752.Verifier.Absorb

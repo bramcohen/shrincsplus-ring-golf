@@ -49,6 +49,5 @@ theorem clearDirected (s e : ℕ) (x y : ℤ) (hy : 0 < y) (hx : 0 ≤ x) (b : B
   · exact exactUp _ _ _ (by omega)
   · exact exactDown _ _ _ (by omega)
 
-#print axioms clearDirected
 end
 end Short2755.Primary.Trio.Track.Block.Flow

@@ -68,5 +68,4 @@ theorem roundUpEq (hw : 0 < w) (hk : k+s ≤ w)
   rw [e,plus]
   exact maskShift hw hk hf
 
-#print axioms roundUpEq
 end Uniform2754.SideEval.Wide

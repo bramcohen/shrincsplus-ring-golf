@@ -50,6 +50,5 @@ theorem pool (z : Row → ℚ) (d : Fin 31 → ℚ)
   exact (fromTraces i (range13width i hi).1 r.nonneg r.ordered r.wrapNN
     r.exception r.inside r.outsideSeam).trans bound
 
-#print axioms pool
 end
 end Short2755.Primary.FullGuard

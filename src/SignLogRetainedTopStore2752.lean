@@ -89,8 +89,5 @@ theorem pairRecord {a : BitVec 256}
   · exact e.right
   · exact e.label
 
-#print axioms afterTwin
-#print axioms filling
-#print axioms pairRecord
 end Alias29.U2752.SignerLog.HT3Walk
 end

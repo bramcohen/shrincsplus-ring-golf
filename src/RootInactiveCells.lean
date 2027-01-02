@@ -100,7 +100,5 @@ theorem cut (w : Row) (hw : w ∈ tightTable) (g : ℚ → ℚ)
   intro j _
   rw [←mul_add]
   exact mul_le_mul_of_nonneg_left (reduce g inc j 17) (weightNN w j)
-#print axioms partition
-#print axioms cut
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.RootInactive

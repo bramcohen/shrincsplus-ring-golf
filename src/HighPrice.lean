@@ -55,6 +55,5 @@ theorem boundPrice (r : Row) (hr : r ∈ tightTable) (k : Fin 3)
   unfold bound
   rw [linear]
   exact add_le_add (middle r hr k hl hu) (lastTail r hr k hl hu)
-#print axioms boundPrice
 end
 end Short2755.Primary.RootGame.HighTail

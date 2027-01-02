@@ -76,6 +76,5 @@ theorem compare (n : ℕ) (hn : n ≤ 2^40+71761947897) :
   · have z : (masked a h).wt j = 0 := if_neg mem
     rw [z,zero_mul,zero_mul,add_zero]
     exact mul_nonneg (pow_nonneg rp _) (mul_nonneg ((draw clean).pos j) nn)
-#print axioms compare
 end
 end Short2755.Primary.RootGame.CellChoice.Build.Weak

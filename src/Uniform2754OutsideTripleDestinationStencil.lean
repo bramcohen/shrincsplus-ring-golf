@@ -101,6 +101,5 @@ theorem JointQuote.pad (h : JointQuote p S x y M a r) (hm : 0 < M) :
   rw [jointDist,mul_add,mul_div_cancel₀ _ hm.ne']
   exact le_add_of_nonneg_right (mul_nonneg hm.le (rem s))
 
-#print axioms JointQuote.pad
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.DestinationGuard

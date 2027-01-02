@@ -12,12 +12,10 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired
 variable {j b c : ℕ} {A : Fin n → Finset (Core k)} {M : Fin n → ℚ}
     {g : Fin n → Status} {d : Fin n → ℤ} {z : Fin n}
-
 
 def LivePacket.atPrefix (p : LivePacket k A w j M g d z) (hj : j<44)
     (pre : Paired.Forest.Prefix (j+1) w (Event.path k x)) :
@@ -86,7 +84,6 @@ def LivePacket.population (p : LivePacket k A w j M g d z) (hj : j<44)
     LivePopulation k n j x :=
     populationOf (p.atPrefix hj pre) (fun a => visibleCore (p.stage a).closed le_rfl ((p.stage a).ceiling.trans (Nat.succ_le_of_lt hj)))
 
-#print axioms LivePacket.population
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
@@ -100,7 +97,6 @@ set_option maxRecDepth 12000
 open Cut Uniform2754.HighSource
 open _root_.Alias29.Digest (Ticket)
 variable {k : Fin 3} {n : ℕ}
-
 
 def rebid (j b : ℕ) (z : Core k) (r : Ranks (Fin n)) (S : Fin n → Finset (Core k))
     (P : Occurrence) (x : Ticket) (h : Bucket n) :=
@@ -133,8 +129,6 @@ theorem rebidPrice (j b : ℕ) (z : Core k) (r : Ranks (Fin n))
   refine sum_congr rfl fun a h => ?_
   rw [fixedCell,enterEq,swapAvg (A:=Core k) (B:=Ranks (Fin n))]
   simp [h,priorDuty,Masks.ind]
-
-#print axioms rebidPrice
 
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {b j : ℕ} {z : Core k} {A S : Fin n → Finset (Core k)} {M : Fin n → ℚ}
@@ -193,8 +187,6 @@ theorem coveredBill (packet : LivePacket k A (routeOf k z) j M g d inner)
   exact ((div_le_div_iff_of_pos_right (by positivity)).mp h).trans
     (mul_le_mul_of_nonneg_right (prod_le_prod (fun _ _ => by positivity)
       (fun a _ => (packet.stage a).size)) nn)
-
-#print axioms coveredBill
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Native

@@ -68,6 +68,5 @@ theorem supported (k : Fin 3) (r : Ticket) : D.Supported k r (D.weight k r) := b
     (fun j hj => ⟨(path j hj).1.symm,(path j hj).2.1.symm,(path j hj).2.2.symm⟩)
     (fun j hj => (site j hj).symm)⟩
 
-#print axioms supported
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

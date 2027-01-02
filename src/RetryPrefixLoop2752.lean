@@ -117,12 +117,5 @@ theorem replay {h g : Hash} (known : Seen s h g fuel)
         | retry t => exact ih k (by omega) (by omega) t
   rw [gaveUp_iff, gaveUp_iff, eq fuel slots le_rfl le_rfl]
 
-#print axioms restore_at
-#print axioms restore_outside
-#print axioms restore_seed
-#print axioms seen
-#print axioms gaveUp_iff
-#print axioms failed_eq
-#print axioms replay
 end
 end Uniform2752.RetryPrefix

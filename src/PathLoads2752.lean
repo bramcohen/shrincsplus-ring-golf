@@ -135,7 +135,4 @@ theorem two_words (bound : pos + len ≤ 22016) (small : len ≤ 64)
   rw [a, value, BitVec.toNat_ofNat, Nat.mod_eq_of_lt fits]
   exact joined_read s pos small
 
-#print axioms halves
-#print axioms one_word
-#print axioms two_words
 end Alias29.U2752.PathMemory

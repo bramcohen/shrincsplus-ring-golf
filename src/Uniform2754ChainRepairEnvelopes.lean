@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Plan
 variable {j : ℕ} {p : ℚ} {i : Fin 63} {y : ℤ} {xs : Demand n} {s : Finset Spot}
 variable (d : Plan n k r j i y xs)
@@ -61,7 +60,6 @@ theorem quoted {c o A x : ℚ} (hc : 1≤c) (ho : 0≤o) (ha : 0≤A)
     d.terms c V m ≤ d.prior * A * (d.chargeAll c o x V / x^m) := by
   rw [←mul_div_assoc,le_div_iff₀ nz]
   exact d.lifted hc ho ha hx _ hv m budget
-#print axioms quoted
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

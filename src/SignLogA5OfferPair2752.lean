@@ -196,5 +196,4 @@ theorem Front.offerPair {P : MachineState → Prop} {L R : ℕ} (f : Front x d w
     · omega
 end
 
-#print axioms Front.offerPair
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

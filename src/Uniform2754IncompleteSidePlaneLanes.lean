@@ -25,7 +25,6 @@ theorem laneSum (ht : 0 < t) (f : ℕ → ℕ → ℕ) :
   rw [←pow_mul,←pow_mul,mul_assoc,←pow_add]
   rw [show t*w*d+k*w = w*(t*d+k) by ring]
 
-
 def units (L j x h t : ℕ) (c : ℕ → ℕ) (i : ℕ) :=
   paid L ((2*x+1)*2^(10-j)+i/t) j x h 0 (c (i%t))
 
@@ -39,5 +38,4 @@ theorem lanePrices (ht : 0 < t) (hw : 17 ≤ t*w) (hn : n ≤ 2048)
   refine sum_congr rfl fun k hk => ?_
   rw [ratesEq hw hn hj x h _ hl (hc k (mem_range.mp hk))]
 
-#print axioms lanePrices
 end Uniform2754.SideEval.Wide

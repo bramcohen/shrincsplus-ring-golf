@@ -14,40 +14,28 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 420000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
-
-
-
 
 local notation "Next" => Paired.Duty.Numeric.Kernel
 def hybridPass (C u b q : ℕ) (w : Window) (i j : Bool) (G : Next) :=
   ∑ n ∈ range (q+1), hybridCost C u b q w i j (incomingWord u b q w) G n
-
 
 theorem exactPass (u b q : ℕ) (w : Window) (i j : Bool) (F : Next) :
     Paired.Duty.Numeric.advanceFee u b q w i j F =
@@ -88,7 +76,6 @@ theorem hybridEarlyBound (C u q b : ℕ) (F G : Next) (p : ∀ h w,F h true w �
     earlyFee u q b F w ≤ hybridPass C u b q w false false (hybridRoll C u q G (7-(b+1))) :=
   hybridPassBound C u b q w false false (rollFee u q F (7-(b+1)))
     (hybridRoll C u q G (7-(b+1))) (hybridRollBound C u q F G p (7-(b+1)))
-#print axioms hybridEarlyBound
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

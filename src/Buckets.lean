@@ -44,6 +44,5 @@ theorem jointRows (a : Plan) :
     a.rows ≤ a.sumBill jointBill + a.sumBill restored := by
   simp only [Plan.rows,Plan.sumBill,Finset.sum_map_toList,← sum_add_distrib]
   exact sum_le_sum fun i _ => sum_le_sum fun H _ => jointRow (a.label i H)
-#print axioms jointRows
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Joint

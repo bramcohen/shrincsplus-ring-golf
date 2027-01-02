@@ -81,6 +81,5 @@ theorem sorted_chain (e : Fin n ≃ X)
     obtain ⟨y,lt,eq⟩ := h.inside _ ht i hi mem
     exact ⟨e.symm y,before y t lt,by simp only [e.apply_symm_apply];exact eq⟩
 
-#print axioms sorted_chain
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

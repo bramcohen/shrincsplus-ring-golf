@@ -30,7 +30,6 @@ theorem firstPrice (A : Cells) (u q D : ℕ) (B : Rates) (f k : ℕ) (hu : 1 < u
     · have he : (1:ℕ)/2^d=0 := Nat.div_eq_of_lt (one_lt_pow₀ (by decide) hd)
       simp [he]
   · simp
-#print axioms firstPrice
 end Alias29.PairLite.Tape
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh
@@ -72,6 +71,5 @@ theorem viaFirst {k : Fin 3} {q a : ℕ} {xs : List ℕ} (h : Covers k q xs)
   apply HighRow.byTape k (JoinedPrices.burst q)
   rw [Tape.result,peel _ _ _ _ 0 (by decide)]
   exact (initialLe hu hD h).trans bound
-#print axioms viaFirst
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh

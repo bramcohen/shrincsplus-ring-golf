@@ -73,6 +73,5 @@ theorem groupedSum (f : ℕ → ℚ) :
   rw [reduced]
   rfl
 
-#print axioms groupedSum
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

@@ -70,7 +70,6 @@ theorem rolledPos (hi : p.val ≤ 35) (b : Bits (36-(p.val+1))) (a : Bits (36-(p
   dsimp only
   rw [show (carry k (rolledTarget p x b) p g (rolledTarget p x b)).site (min 36 (p.val+1+g)) =
       (carry k x p g x).site (min 36 (p.val+1+g)) from e]
-#print axioms rolledPos
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -149,7 +148,6 @@ theorem oneTarget (lo : 32 ≤ p.val) (hi : p.val ≤ 35) (a : Bits (36-(p.val+1
   intro b h
   rw [rolledPos hi,← q,← sliceExact hi] at h
   exact (eq b).mp h.symm
-#print axioms oneTarget
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -196,7 +194,6 @@ theorem middlePrice (lo : 32 ≤ p.val) (hi : p.val ≤ 35) (g : ℕ)
   simp only [← mul_sum,onePrice lo hi,sum_const,nsmul_eq_mul,card_univ,bitCount,Nat.cast_pow,Nat.cast_ofNat]
   unfold sliceMass
   field_simp
-#print axioms middlePrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -278,7 +275,6 @@ theorem grantBound (i : I) (x : Ticket) (U : Bits (36-(p.val+1)) → I → Finse
   refine normalizedSplice i (U b) (sel b) free later lo hi u pre ?_ st M r ?_ (h b)
   · rw [sel,rolledFrame hi];exact start
   rw [sel];exact mass
-#print axioms grantBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -371,7 +367,6 @@ theorem standardInput (q : SamePast k j x y) (lo : 32 ≤ j) (hi : j ≤ 35) (a 
       next h => exact (v.valid a h).2.1.trans (by omega)
       split <;> omega
     exact centerInput (sparsePoint (freeFresh v a) e (by decide) _ _ s on) on
-#print axioms standardInput
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -429,7 +424,6 @@ theorem currentOff (q : SamePast k j x y) (lo : 32 ≤ j) (hi : j ≤ 35)
   have card' : ((atStart k j y a v.H false).card:ℚ) + S.card = B.card := by exact_mod_cast card
   change _ ≤ (B.card:ℚ)*(1-1/2^d)
   rw [mul_sub,mul_one];linarith
-#print axioms currentOff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -490,7 +484,6 @@ theorem offInput (q : SamePast k j x y) (lo : 32 ≤ j) (hi : j ≤ 35)
   rw [mul_assoc]
   apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
   interval_cases j <;> norm_num
-#print axioms offInput
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -561,6 +554,5 @@ theorem endMark (e : realization k x j h b xs)
         subst v;cases tail;rfl
       | cons _ _ => exact ih p
   exact last e _ r
-#print axioms endMark
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

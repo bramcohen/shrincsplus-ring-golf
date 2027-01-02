@@ -49,8 +49,5 @@ theorem law_run (opponent : Adversary Alias29.U2752.images2752.sizes)
     Laws (original (runDomain2752 opponent)) (mask L (witness S)) :=
   law_scan L S
 
-#print axioms book_sub
-#print axioms domain_sub
-#print axioms law_run
 end
 end Uniform2752.Reuse.Mask

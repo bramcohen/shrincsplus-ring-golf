@@ -67,6 +67,5 @@ theorem resample (refresh : Nat → Nat → S → A → X → Ω → X)
   · simp [zero]
   exact mul_le_mul_of_nonneg_left (law n k s x (ok.2 x zero).1) (ok.1 x)
 
-#print axioms resample
 end
 end Alias29.SignRetry.PaidLoop.Access

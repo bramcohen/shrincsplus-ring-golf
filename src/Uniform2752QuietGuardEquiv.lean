@@ -58,7 +58,5 @@ theorem guardFee_equiv (θ : ℚ) (c : Site) (ψ : H' ≃ H) (e : H → Site) :
     rw [h1, fraction_equiv]
   rw [hs, Fintype.card_congr (Equiv.arrowCongr ψ (Equiv.refl Column))]
 
-#print axioms guard_equiv
-#print axioms guardFee_equiv
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

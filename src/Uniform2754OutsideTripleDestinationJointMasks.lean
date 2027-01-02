@@ -178,7 +178,5 @@ theorem jointHistoryBound {X : Type} {u : ℕ} {p : X → Path} {key : X → Fin
   simpa only [live,jointOffPrice,central,premium,mem_filter,mem_univ,true_and,alpha,jointBeta] using
     jointHistoryQuote hu hw (h i) (no i)
 
-#print axioms jointScalar
-#print axioms jointHistoryBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.DestinationGuard

@@ -166,7 +166,5 @@ theorem ok : JointOK (split i) := fun b j k ne => (joint i b j k ne id id).le
 
 theorem allRows (w : Row) :
     total w price ≤ ∑ i, Cells.weight w i * ceiling (split i) := cover w split ok
-#print axioms joint
-#print axioms allRows
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal

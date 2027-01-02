@@ -35,6 +35,5 @@ theorem capped_sweep (k : Fin 3) (E : Bucket q → Ticket → Prop)
   rw [e,mul_add,mul_sum]
   exact (add_le_add le_rfl (sum_le_sum localCap)).trans budget
 
-#print axioms capped_sweep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

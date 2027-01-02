@@ -92,7 +92,6 @@ theorem margin (S : picks) (w : Row) (h : ∀ j v, fitsGate j v (S j v))
   have k := mul_le_mul_of_nonneg_left a p
   rw [←mul_assoc] at k
   exact add_le_add le_rfl (k.trans (mul_le_mul_of_nonneg_right e m))
-#print axioms margin
 def checked (S : picks) : picks := fun i B =>
   if fitsGate i B (S i B) then S i B else ∅
 
@@ -115,6 +114,5 @@ theorem finish (S : picks) (w : Row) (z : ℚ) (hz : 0 ≤ z)
   apply sum_le_sum
   intro i _
   exact mul_le_mul_of_nonneg_left (umean_mono (fun B => localBill i B (checked S i B))) (Cells.nonneg w i)
-#print axioms finish
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Rank.Light.Residual

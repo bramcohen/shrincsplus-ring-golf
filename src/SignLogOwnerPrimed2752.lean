@@ -47,5 +47,4 @@ theorem OwnerStartup.primed {sk : SecretKey} {m : Message} {h : Hash}
   · exact ⟨buf.path.move (fun _ _ _ => rfl) (fun _ _ => rfl),buf.empty.transfer (fun _ _ _ => rfl)⟩
   · exact ⟨salt.lo,salt.hi,salt.pad⟩
 
-#print axioms OwnerStartup.primed
 end Alias29.U2752.SignerLog.Scan.TargetStages

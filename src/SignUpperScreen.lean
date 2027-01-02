@@ -197,8 +197,4 @@ theorem run (l : Layer) (atPC : entry.pc = entryPC l) (base : entry.getReg .x2 =
       ⟨link',link',b.trans out.base,?_,f⟩⟩
     rw [answer,if_neg yes,if_neg more]; rfl
 
-#print axioms starts
-#print axioms pairs
-#print axioms cost_le
-#print axioms run
 end Alias29.U2752.Signer.UpperScreen

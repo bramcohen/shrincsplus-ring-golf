@@ -128,6 +128,4 @@ theorem LivePath.priced {post : MachineState → Prop}
     exact price_hash op ih
   | weaken _ hb ho ih => exact fun _ _ path => (ih path).trans (Nat.add_le_add hb ho)
 
-#print axioms LivePath.trans
-#print axioms LivePath.priced
 end Alias29.U2752.SignerLog.HT3Return

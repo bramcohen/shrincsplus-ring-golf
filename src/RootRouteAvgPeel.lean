@@ -86,6 +86,5 @@ theorem margin (S : picks) (w : Row) (h : ∀ j v, admissible j v (S j v))
   have k := mul_le_mul_of_nonneg_left a p
   rw [←mul_assoc] at k
   exact add_le_add le_rfl (k.trans (mul_le_mul_of_nonneg_right e m))
-#print axioms margin
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Rank.Light

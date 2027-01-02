@@ -39,7 +39,4 @@ theorem completeness_iff_not_all_le (s : Submission) :
   exact probEvent_one_sub_le_of_compl_le (probFailure_tableDraw D)
     (h sk D (Finset.Subset.refl _))
 
-#print axioms tableDraw_all_add_not
-#print axioms not_all_le_failure
-#print axioms completeness_iff_not_all_le
 end ShrincsGolf.Submission

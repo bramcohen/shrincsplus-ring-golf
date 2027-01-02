@@ -36,6 +36,5 @@ def postedMasked (P : _root_.Alias29.U2754.DigestP.Point) (v : Wide.Scan2754P.In
     (f : Failures) (h : strong f) : Spec P :=
   ⟨v,⟨f.leaf,f.branch,f.suffix,f.top,h.1,h.2.1,h.2.2.1,Nat.eq_zero_of_le_zero h.2.2.2,
     Fintype.card_fin _⟩⟩
-#print axioms postedMasked
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

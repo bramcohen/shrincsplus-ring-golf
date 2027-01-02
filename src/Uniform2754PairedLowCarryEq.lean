@@ -17,5 +17,4 @@ theorem packedEq {q D m V : ℕ} {B : Rates} {C : Columns}
     (w : wideTest q (joinedStep 16 (10-m) q D B) V = true) :
     packed q (joinedStep 16 (10-m) q D B) C V = sparseRoll registered 16 q D (m+1) := by
   rw [packed,memoEq,checkLookup h,carryEq w,joinedStepEq,e,sparseRollEq,sparseRollEq,roll]
-#print axioms packedEq
 end Alias29.PairLite.Tape.P1

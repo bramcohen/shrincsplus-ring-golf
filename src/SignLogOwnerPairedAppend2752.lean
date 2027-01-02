@@ -62,8 +62,4 @@ theorem paired_append (a : Candidates s t xs) (l : Chain s p xs q) (r : Chain t 
   obtain ⟨v,j,right,hj,rv⟩ := LogHeads.Append.append LogHeads.appendSite r y
   exact ⟨u,v,i,j,left,right,hi,hj,a.matched lu rv⟩
 
-#print axioms Candidates.matched
-#print axioms candidates
-#print axioms Candidates.accept
-#print axioms paired_append
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

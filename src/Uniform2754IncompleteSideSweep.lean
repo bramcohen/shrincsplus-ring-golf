@@ -79,5 +79,4 @@ def isolate (w t n k z : Nat) :=
 def pairedTotal (w t n k a b : Nat) :=
   ((isolate w t n k a * isolate w t n k b) >>> ((n-1)*(t*w))) &&& ((1 <<< (t*w))-1)
 
-#print axioms segment
 end Uniform2754.SideEval.Wide

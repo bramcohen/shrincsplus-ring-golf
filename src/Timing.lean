@@ -63,6 +63,5 @@ theorem back (v x : Path) (n j : ℕ) (h : n+j<44) (δ : ℤ)
     (by simp only [t,Mark.L,Nat.cast_pow,Nat.cast_ofNat]; exact hit)
   simp only [t,Mark.rate,Mark.cap,Mark.L,Nat.cast_pow,Nat.cast_ofNat] at u
   exact u
-#print axioms back
 end
 end Short2755.Primary.Trio.Track

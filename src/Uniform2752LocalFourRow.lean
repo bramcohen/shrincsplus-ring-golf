@@ -62,9 +62,6 @@ theorem averaged_localFour (choose : Guide) (k : Fin 3) (n : ℕ) (l : 3 ≤ n) 
   rw [limitedRow_localFour]
   exact averaged_min (averaged_netComputed choose k n l h d) second
 
-#print axioms averaged_min
-#print axioms averaged_netComputed
-#print axioms averaged_localFour
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

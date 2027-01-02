@@ -116,6 +116,4 @@ theorem triples_at (out : LeafAll.Returned .sign h (seed128 sk) s t) (i : Nat) (
   rw [Signer.HT3Coeff.leaf_eq h sk hi]
   exact (Signer.HT3Coeff.returned out hi).triple
 end
-#print axioms body
-#print axioms triples_at
 end Alias29.U2752.SignerLog.LeafSeek

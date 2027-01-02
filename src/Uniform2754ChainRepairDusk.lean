@@ -36,7 +36,6 @@ theorem endMatch (l : B≤44) (p : copies a a' z B 45)
   split
   · simp only [GuardT,End.leaf,End.sib,m];simp only [endAt,p.1,p.2,g.1,g.2,←normalStep z b45,normalEq]
   rw [replica e,GuardX,GuardX,m,m,o,o,h.sibling l,p.1,←normalStep z b45,normalPair z b45]
-#print axioms endMatch
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

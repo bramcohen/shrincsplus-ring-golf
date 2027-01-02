@@ -208,8 +208,4 @@ theorem Return256.flags (a : Return256 m h s t v u) :
   rw [a.input.slot] at fresh
   exact .inr ⟨hit,reg,old,fresh⟩
 end
-#print axioms Return256.flags
-#print axioms PairAppend.live
-#print axioms Compared256.append
-#print axioms Return256.record
 end Alias29.U2752.HT3.Launch.Group

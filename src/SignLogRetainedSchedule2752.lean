@@ -70,12 +70,5 @@ theorem lowerPair (i : Fin 9) (ys : PairWrite.Ends) (hk : k < rounds l) :
   rw [lowerLeft]
   rfl
 
-#print axioms lowerLayer
-#print axioms lowerRounds
-#print axioms lowerPlain
-#print axioms lowerSlot
-#print axioms lowerLeft
-#print axioms lowerPad
-#print axioms lowerPair
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

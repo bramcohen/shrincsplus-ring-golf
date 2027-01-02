@@ -130,8 +130,5 @@ theorem destFull_restrict (T : Q → A) (d : Fin n → A) (c : Cells N) :
   unfold destFull dest
   rfl
 
-#print axioms exchange_bijective
-#print axioms sum_transfer
-#print axioms dest_fresh
 end
 end Alias29.U2752.Coupled

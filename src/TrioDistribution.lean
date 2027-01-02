@@ -71,6 +71,5 @@ theorem directBudget (hn : load i ≤ 18) : amount i (siblings i) ≤ amount i (
   intro x _
   rw [commute (fun b r => single i b r x (mate x)),commute (fun b r => pairCost i x b r)]
   exact umean_mono fun r => maskAverage i x r hn
-#print axioms directBudget
 end
 end Short2755.Primary.TrioCross

@@ -29,6 +29,4 @@ theorem end_bytes (old x y : Word) (i : ℕ) (hi : i < 7) :
     rw [extractByte_getLsbD] <;> interval_cases b <;>
     simp [merge4,replaceByte,four,nib]
 
-#print axioms ordinary_bytes
-#print axioms end_bytes
 end Alias29.U2752.SignerLog.Scan.TargetStages.RingDigits

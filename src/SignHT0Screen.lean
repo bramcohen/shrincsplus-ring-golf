@@ -126,7 +126,6 @@ theorem starts (pc : entry.pc = 0x229c) :
   change (if (if below (digits entry) 21 < 19 then (1 : Word) else 0) != 0 then _ else _) = _
   by_cases h : below (digits entry) 21 < 19 <;> simp only [h, ↓reduceIte] <;> rfl
 
-#print axioms starts
 end
 
 /-! Finish the HT0 screen at the return address saved by the offer.
@@ -297,6 +296,4 @@ theorem run (atPC : entry.pc = 0x229c) (base : entry.getReg .x2 = 0x18d0)
       ⟨l,l,b.trans out.base,?_,f⟩⟩
     rw [answer,if_neg yes,if_neg more]; rfl
 
-#print axioms cost_le
-#print axioms run
 end Alias29.U2752.Signer.HT0Screen

@@ -39,6 +39,4 @@ theorem owner_row {im : Image} {h : Hash} {s : MachineState}
     · exact retry t fail
   exact ((ring.bind menus).bind seek).bind close
 
-#print axioms Typed.selected_return
-#print axioms owner_row
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

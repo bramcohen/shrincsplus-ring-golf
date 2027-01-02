@@ -205,11 +205,4 @@ theorem Pass.emptyRoot (p : Pass labels b) (draw : ∀ i : Site, Draw Ω i)
     rw [if_neg (by omega : j ≠ 1)]
     exact le_of_eq (by rw [← p.records i pos, List.length_map])
 
-#print axioms Placement.lone
-#print axioms cntU_le_pairs
-#print axioms nodup_clipped
-#print axioms Aligned.ready
-#print axioms Aligned.clipped_length
-#print axioms Pass.nodup
-#print axioms Pass.emptyRoot
 end Uniform2752.Top

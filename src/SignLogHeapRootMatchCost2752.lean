@@ -40,6 +40,4 @@ theorem root_fixed_le : 54 ≤ 55 := by decide
 
 theorem terminal_miss_fits : 12 * 320 + 2627 + 1000 ≤ 300000 := by decide
 
-#print axioms terminal_miss_fits
-
 end Alias29.U2752.LogHeap.Logical

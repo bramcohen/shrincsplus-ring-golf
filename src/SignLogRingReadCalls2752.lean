@@ -78,9 +78,4 @@ theorem readPairValue (p : Port s) (h : Hash) :
   simp [regs,Result.toState_getReg,readPair.res,RegFile.get,E.eval,BinOp.eval,dst,rad,
     lo,mid,hi,Unary.decode]
 
-#print axioms Value.regs_eq
-#print axioms linkPacket
-#print axioms pairPacket
-#print axioms readLinkValue
-#print axioms readPairValue
 end Alias29.U2752.Signer.Scan.RingRows.Twin

@@ -116,7 +116,4 @@ theorem to_comparison (live : Live entry q mark (withMemory entry q P) (n+1) (b+
     exact ⟨_,.steps step (.next (.inl ⟨d,w,v,hit,out,data⟩))⟩
   · exact ⟨0,.next (.inr miss)⟩
 
-#print axioms Second.compare
-#print axioms Search.compare
-#print axioms to_comparison
 end Alias29.U2752.Signer.Scan.Attached.Route

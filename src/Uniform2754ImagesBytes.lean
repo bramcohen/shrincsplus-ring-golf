@@ -44,7 +44,4 @@ theorem rejected (b : Digits octets) :
     decode b = none ↔ fields.prod ≤ join octets b := by
   unfold decode
   split <;> simp_all
-#print axioms parsed
-#print axioms canonical
-#print axioms rejected
 end Alias29.U2754.Images.Format

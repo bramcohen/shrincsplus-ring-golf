@@ -179,7 +179,4 @@ theorem Ordinary.history (r : Ordinary s t) (a : Word) (ha : Bitmap.Region a) :
   unfold Bitmap.Region at ha
   refine r.outside _ ?_ ?_ (.inr (by omega)) <;> rintro rfl <;> exact absurd ha (by decide)
 
-#print axioms to_ordinary
-#print axioms Ordinary.history
-#print axioms Ordinary.keeps
 end Alias29.U2752.Signer.Scan.Stores.RingMeta

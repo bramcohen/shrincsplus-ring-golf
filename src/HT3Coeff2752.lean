@@ -77,9 +77,4 @@ theorem Built.disclose (built : Built h sk s t)
   obtain ⟨v,run⟩ := HT3Disclose.run entry d shape src
   exact ⟨v,run,run.revealed d shape src built.stores kept entry.bound⟩
 
-#print axioms signer
-#print axioms triple_get
-#print axioms Built.triples
-#print axioms Built.opened
-#print axioms Built.disclose
 end Alias29.U2752.Signer.HT3Coeff

@@ -11,19 +11,7 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
-
-
-
-
-
-
-
-
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
-
 
 structure Ready (W : RowPlan) (u k q : ℕ) (A : PairCharges) (D : EndCharges)
     (d : Fin 4) (T : Offset.WordPrice) : Prop where
@@ -105,7 +93,6 @@ theorem priceByPlan {W : Plans} {B : ℕ → PairCharges} {Y : Offset.Tables}
   exact mul_le_mul_of_nonneg_left
     (root hu (h _ _ (by omega)) (r i _ (by omega) (by omega) d)) (Load.capPos i)
 
-
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim (guide)
 def amount (Y : Band → Offset.Tables) (E : LossDeck) (j : Band) : ℚ :=
@@ -144,7 +131,6 @@ theorem combinedPrice {unit : ℕ} (hu : 0 < unit) (Y : Offset.Tables) (E : Loss
     exact sum_le_sum fun j hj => by rw [amount,if_pos (mem_filter.mp hj).2]
   unfold dutyPrice secondaryBands
   exact sum_le_sum fun j hj => by rw [amount,if_neg (mem_filter.mp hj).2]
-
 
 def Checks (W : Plans) (unit : ℕ) (Y : Offset.Tables) :=
   Verified W (lanes shelf unit) (finalLane HistU16B8N1.catalogue unit) Y

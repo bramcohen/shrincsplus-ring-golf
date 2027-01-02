@@ -204,9 +204,5 @@ theorem signer (d : Policy H addr) (n : ℕ) (initial : TopTable → State H) :
         Sharp.bound.2.2.2.1.trans Sharp.bound.2.2.2.2
       exact_mod_cast k
 
-#print axioms signer
-#print axioms State.append
-#print axioms Instructions.fresh
-#print axioms Instructions.old
 end
 end Uniform2754.Calls.Hypertree

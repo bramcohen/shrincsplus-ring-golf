@@ -30,5 +30,4 @@ theorem fee_transfer (B N T A : Finset I) (old next release : I → ℚ)
   rw [←prod_sdiff (subset_univ (B ∪ A)),←prod_sdiff (subset_univ (B ∪ A)),
     oldEq,newEq,rest,mul_right_comm]
 
-#print axioms fee_transfer
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

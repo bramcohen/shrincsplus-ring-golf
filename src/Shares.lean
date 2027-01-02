@@ -53,5 +53,4 @@ theorem perLoad {slot q : ℕ}
     · have t := table.2 ⟨q-15, by omega⟩
       simpa only [Nat.add_sub_of_le h1] using t
   exact combined l h.1 h.2.1 (by rw [weights]; exact h.2.2.2.2) hx
-#print axioms perLoad
 end Short2755.Primary.Diagonal

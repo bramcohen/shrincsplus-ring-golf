@@ -135,7 +135,4 @@ theorem run (body : Half) (p : s.pc = 0x2134) (src : s.getReg .x12 = 0x4040)
     ⟨z.pc,z.returnPC,x2,x31,z.finish,z.remaining,
       fun a ha => (z.mem a ha).trans (keep.mem a)⟩,out⟩⟩
 
-#print axioms gate
-#print axioms decoded
-#print axioms run
 end Alias29.U2752.Signer.OfferZero.Capped

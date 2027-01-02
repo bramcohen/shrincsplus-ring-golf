@@ -387,12 +387,5 @@ theorem replay_of_unread {D : Finset Query} {T T_pref : Type} [Fintype T] [Finty
       (hshared_kind i hi j c s) (htail_fiber i hi j c s))
     (hbound i hi j)
 
-#print axioms shared_stratum_witness
-#print axioms sharedPrefixPrice_nonneg
-#print axioms sharedPrefixPrice_eq_prod
-#print axioms hshared_s_of_prefix
-#print axioms shared_of_unread
-#print axioms replay_of_unread
-
 end
 end Alias29.U2752.LogCap.Price

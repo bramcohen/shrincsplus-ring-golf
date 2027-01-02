@@ -48,6 +48,5 @@ theorem rawBound (hc : expectedValue oth (fun b => ind (b = true)) ≤ ENNReal.o
     (hc.trans (ENNReal.ofReal_le_ofReal ((Rat.cast_le (K:=ℝ)).mpr (le_max_left _ _))))
     ((fresh F o oth _).trans
       (ENNReal.ofReal_le_ofReal ((Rat.cast_le (K:=ℝ)).mpr (le_max_right _ _))))
-#print axioms rawBound
 end
 end Short2755.Primary.RootGame.Counter92

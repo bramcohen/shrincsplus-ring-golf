@@ -131,8 +131,4 @@ theorem counts : pre.res.steps = 17 ∧ pre.res.cycles = 17 ∧
     post.res.steps = 10 ∧ post.res.cycles = 13 ∧ code.length = 29 :=
   ⟨rfl, rfl, rfl, rfl, rfl⟩
 
-#print axioms header_word
-#print axioms circuit_header
-#print axioms parent_value
-#print axioms counts
 end Alias29.U2752.PathMerge

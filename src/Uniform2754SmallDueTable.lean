@@ -47,6 +47,5 @@ theorem viaTable (hu : Width u) (fit : FullFits 7 g w) {i first : Bool} {D : Men
   apply mul_le_mul_of_nonneg_left _ nn
   rw [quote,if_pos (liveLoad fit r)]
   exact (h p r).trans (le_max_right ..)
-#print axioms viaTable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty

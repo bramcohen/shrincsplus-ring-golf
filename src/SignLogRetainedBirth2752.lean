@@ -111,16 +111,5 @@ theorem rowFit {A B : Table} (rows : Rows x.h r.a r.wire A B) :
   rw [← rows.labels]
   exact Verifier.RootWords.labels_fit _ _ _
 
-#print axioms mergeWords
-#print axioms PairWriteAt
-#print axioms mergeHeader
-#print axioms foldHeader
-
-#print axioms mergeRequest
-#print axioms recordParent
-#print axioms pairParent
-#print axioms mergeCircuit
-#print axioms mergeFold
-#print axioms rowFit
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

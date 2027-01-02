@@ -64,8 +64,4 @@ theorem transport (run : Steps Signer.image s n c t) (h : Hash)
     rw [Nat.add_comm k 1]
     exact one.trans (ih next done)
 
-#print axioms effect
-#print axioms no_return
-#print axioms positive
-#print axioms transport
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Pack

@@ -233,8 +233,5 @@ theorem omitTable : ∀ m : Fin 4, ∀ b : Fin 40, ∀ p : Fin 40,
     omitStep m.val b.val p.val := by decide +kernel
 theorem omitInitial : ∀ m : Fin 5, 2 ≤ m.val →
     64 * omitFee m.val 0 0 ≤ m.val * scale := by decide +kernel
-#print axioms omitBase
-#print axioms omitTable
-#print axioms omitInitial
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

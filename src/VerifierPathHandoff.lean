@@ -144,11 +144,4 @@ theorem Climb.resume (c : Climb s t sig i.castSucc x dir)
   intro h fuel
   rw [steps.execute, evalWithAnswerFn_map]
 
-#print axioms Climb.at_test
-#print axioms Climb.current
-#print axioms moduli
-#print axioms sibling_lt
-#print axioms Climb.reject
-#print axioms Climb.next_draw
-#print axioms Climb.resume
 end Alias29.U2752.Verifier.PathLast

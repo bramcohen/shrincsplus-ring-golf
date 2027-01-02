@@ -79,8 +79,4 @@ theorem AllRows.returned (all : AllRows l a s) (out : Returned l s t)
   have diff : k ≠ i := by omega
   simp [Account.bump,diff]
 
-#print axioms all_empty
-#print axioms Others.scan
-#print axioms Returned.control
-#print axioms AllRows.returned
 end Alias29.U2752.LogHeap.Meter

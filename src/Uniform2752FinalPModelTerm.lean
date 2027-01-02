@@ -188,8 +188,5 @@ theorem cstPhys_term (k : Fin 3) (q : ℕ) (G : Mix.State → ℕ → ℚ)
         mul_le_mul_of_nonneg_left hle hC.le
     _ = G s r := by field_simp
 
-#print axioms cstPhys_term
-#print axioms kEnd_eq_k
-#print axioms suffixScoreAt_eleven_coe
 end
 end Uniform2754.ChainDetailed.Product

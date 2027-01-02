@@ -15,33 +15,24 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
-
 
 def issue (u b q : ℕ) (w : Window) (i j : Bool) (F : Paired.Duty.Numeric.Kernel) (r : ℕ) :=
   let e := r%(q+1)
@@ -71,7 +62,6 @@ theorem ageRates (R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (b : Fin 11)
       ∑ y ∈ I.image young, ∑ r ∈ range ((q+1)^2), groupedWord u b.val q I v y r *
         issue u b.val q (Paired.Duty.start y) false false F r := by
   simp only [ageDeck R i q d b hb,rateEq]
-#print axioms ageRates
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

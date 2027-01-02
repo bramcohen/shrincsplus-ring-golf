@@ -48,7 +48,5 @@ theorem pairOK_coupled (k : Fin 3) (z : Reentry.Core k)
   · exact fun p => pair_row_snd k z (A m) (B m) hC p
   · exact coupled_union_row k z (A m) (B m) hC
 
-#print axioms sparse_card_le
-#print axioms pairOK_coupled
 end
 end Uniform2754.ChainDetailed.Product

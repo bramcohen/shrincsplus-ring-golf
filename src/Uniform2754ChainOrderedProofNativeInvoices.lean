@@ -12,10 +12,7 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
 
 def integerBill (n U B : ℕ) (k : Fin 3) (p : Fin 44) (tag : Status → Census.Group) (L : List Census.Group) :=
   if p.val < 40 then
@@ -66,9 +63,6 @@ theorem natCollapsed {U B : ℕ} (u0 : 0<U) (b0 : 0<B)
            invoiceOK n U B k p (Census.coarse b.val) (compressed n v.k r) (Y m a t)) :
     Dominates (n:=n) b u w (Census.totalBill k p (Census.coarse b.val)) Y :=
   dominatesCoarse (fun m a t r le cap => invoiceLE u0 b0 (h m a t r le cap))
-#print axioms integerCovers
-#print axioms natGrouped
-#print axioms natCollapsed
 open Census (Tick tick tickRun tickStep)
 
 def Below (a b : Tick) : Prop := a.idle≤b.idle ∧ a.fresh≤b.fresh ∧ a.joins≤b.joins ∧ a.select≤b.select
@@ -176,6 +170,5 @@ theorem natTop {U B : ℕ} (u0 : 0<U) (b0 : 0<B)
   rw [stripeLength cap]
   apply le_trans _ (h m a t (show v.k≤n by omega))
   exact Nat.cast_le.mpr (topBillLE hr cp)
-#print axioms natTop
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

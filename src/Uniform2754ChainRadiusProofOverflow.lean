@@ -66,8 +66,6 @@ theorem overflowTotal (u : ℕ) (h : Paired.History2754Arrival.domain 7 g)
   specialize pay v x hx small
   cases e : overflow prior g r (x.1 .count) <;> simpa [selectTicks,e] using pay
 
-#print axioms forced
-#print axioms overflowTotal
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

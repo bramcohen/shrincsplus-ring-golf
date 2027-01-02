@@ -113,11 +113,5 @@ theorem tip_inv (w : Width) (e : TipPorts ↪ Q) (z : Q → Ans) {xs : List Labe
     · rw [← out,eq,List.map_map]
       simp only [Function.comp_def,wideDec,shrink_widen,rootQueue]
 
-#print axioms indexedFull
-#print axioms builtFull
-#print axioms squareView_inv
-#print axioms orderedSquare
-#print axioms square_inv
-#print axioms tip_inv
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel
 end

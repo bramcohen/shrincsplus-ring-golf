@@ -80,7 +80,4 @@ theorem Done.next_draw (d : Done s t p) (handoff : s.pc = 11704) (l : Fin 3)
     rw [d.regs .x4 (by decide), control, row, row, Nat.mul_succ, ← Nat.add_assoc,
       BitVec.ofNat_add (rows + 272*l.val) 272]
 
-#print axioms drawAt
-#print axioms Done.owner_draw
-#print axioms Done.next_draw
 end Alias29.U2752.Verifier.Order

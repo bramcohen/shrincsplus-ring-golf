@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 namespace Visits
 open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket
@@ -66,7 +65,6 @@ theorem topUp (P Q : Ask) (N k d c : ℕ)
   have h := legacy (s:=32) (.inr rfl) Q N hk
   rw [ca,e,show k+d-k=d by omega] at h
   exact h
-#print axioms topUp
 
 end Visits
 end Coins

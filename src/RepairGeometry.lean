@@ -78,7 +78,5 @@ theorem paired (no : ¬visit U S 13 1 x) :
     have a : signal U S x b := by interval_cases b;exact h.1;exact h.2
     exact a.resolve_right t
 
-#print axioms projection
-#print axioms paired
 end
 end Short2755.Primary.TrioRepair

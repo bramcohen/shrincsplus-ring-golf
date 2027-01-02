@@ -116,6 +116,5 @@ def moments2 : Tree := (.fork 74300 (.fork 5206 (.fork 4388 (.fork 297 mom2_0 (.
 theorem moments2_ok : moments2.check (testMoment table2) = true :=
   (Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨mom2_0_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom2_1_ok,mom2_2_ok⟩)⟩),(Bool.and_eq_true _ _ |>.mpr ⟨mom2_3_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom2_4_ok,mom2_5_ok⟩)⟩)⟩),(Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨mom2_6_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom2_7_ok,mom2_8_ok⟩)⟩),(Bool.and_eq_true _ _ |>.mpr ⟨mom2_9_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom2_10_ok,mom2_11_ok⟩)⟩)⟩)⟩),(Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨mom2_12_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom2_13_ok,mom2_14_ok⟩)⟩),(Bool.and_eq_true _ _ |>.mpr ⟨mom2_15_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom2_16_ok,mom2_17_ok⟩)⟩)⟩),(Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨mom2_18_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom2_19_ok,mom2_20_ok⟩)⟩),(Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨mom2_21_ok,mom2_22_ok⟩),(Bool.and_eq_true _ _ |>.mpr ⟨mom2_23_ok,mom2_24_ok⟩)⟩)⟩)⟩)⟩)
 
-#print axioms moments2_ok
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

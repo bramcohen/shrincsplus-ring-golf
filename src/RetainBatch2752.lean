@@ -67,7 +67,6 @@ theorem rounded_le (unit : Nat) (hu : 0 < unit) (F : α → Nat) (xs : Batch α)
     rw [Nat.mul_add, ← Nat.mul_assoc]
     exact Nat.add_le_add (Nat.mul_le_mul_right _ (up_le _ _ hu)) ih
 
-
 theorem append_eq (F : α → Nat) (xs ys : Batch α) :
     value F (xs ++ ys) = value F xs + value F ys := by
   induction xs with
@@ -112,4 +111,3 @@ theorem advance_le [DecidableEq β] (index : β → Nat) (unit : Nat) (hu : 0 < 
 
 end RetainBatch2752
 
-#print axioms RetainBatch2752.advance_le

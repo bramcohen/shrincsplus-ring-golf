@@ -55,5 +55,4 @@ theorem Appended.fields (out : Appended b s t a n m) (h : Table s n m)
       rw [BitVec.toNat_add_of_lt (by change (old s i).toNat + 24 < 2^64; omega)]; rfl
     rw [keep _ (by omega) (by omega),prior]
 
-#print axioms Appended.fields
 end Alias29.U2752.HT3.Matched

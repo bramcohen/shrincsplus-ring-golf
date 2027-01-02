@@ -125,6 +125,4 @@ theorem Live.step (l : Live entry h mark inv (n+1) (k+1) st s) (loaded : Loop.Lo
     obtain ⟨o',suffix⟩ := follow (t.setPC 0x1378) rfl (f.setPC _) mem
     exact ⟨_, .steps (jump atJump) suffix⟩
 
-#print axioms Live.more
-#print axioms Live.step
 end Alias29.U2752.Signer.Scan

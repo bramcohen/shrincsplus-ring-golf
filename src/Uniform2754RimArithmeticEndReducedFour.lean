@@ -123,5 +123,4 @@ def reducedFour : Cache :=
     (2, 2) 2 2 g2222 g2222_eq)
     (2, 2) 1 3 g2213 g2213_eq)
     (2, 2) 0 4 g2204 g2204_eq)
-#print axioms reducedFour
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

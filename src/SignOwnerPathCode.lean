@@ -200,8 +200,6 @@ theorem Cursor.load (cur : Cursor l r j p m d s) (hj : j ≤ top l)
   · change v.getMem (v.getReg .x18+8) = v.getMem _
     rw [hit.other]
 
-#print axioms Cursor.load
-
 end
 
 end Alias29.U2752.Signer.Scan.OwnerPath

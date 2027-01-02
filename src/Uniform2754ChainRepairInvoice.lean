@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open Paired
 variable {I : Type} [Fintype I] [DecidableEq I]
@@ -45,8 +44,6 @@ theorem supportSize {T K : Finset (Fin n)} (k : K⊆T) :
   have total : (Flex.centers (orient T K)).card+(Flex.others (orient T K)).card=T.card := by
     rw [Flex.centers,Flex.others,card_filter_add_card_filter_not,card_univ,Fintype.card_coe]
   exact ⟨eq,by omega⟩
-#print axioms outsideFactor
-#print axioms supportSize
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -67,10 +67,6 @@ theorem bounded_shift {B x u : ℕ} (pos : 0 < B) (h : Bounded B x u) (k : ℕ) 
   · exact h _
   · exact Nat.zero_le _
 
-#print axioms Mix.split
-#print axioms Mix.combine_digit
-#print axioms digit_shift
-#print axioms bounded_shift
 end Packed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

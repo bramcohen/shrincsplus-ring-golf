@@ -57,7 +57,4 @@ theorem termination_of_witness {A : Type} (key : KeyEvidence images2752 A)
     (Keygen.total_and_terminates (fun sk => SignerLog.key_local (key.path sk)) key.fits).2
     (fun h x => (paths h x).local_run.terminates) verify_terminates
 
-#print axioms entry_with_reserve
-#print axioms Witness.local_run
-#print axioms termination_of_witness
 end Alias29.U2752.LogCap.Reserve

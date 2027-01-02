@@ -52,8 +52,6 @@ theorem squash (p : Fin 4 → Prop) (G : Cards → ℚ) (lim : ∀ a : Cards, 2 
     rw [if_neg a]
     exact t
 
-#print axioms squash
-
 end LatePair
 end Duty
 end

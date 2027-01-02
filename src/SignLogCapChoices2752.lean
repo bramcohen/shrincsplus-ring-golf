@@ -36,5 +36,4 @@ theorem all_choices (req : Request retryExtra old decoded p n k .ht2 w)
     (fun t _ prev => prev.ht0 (first t) le_rfl (by omega))
     (fun t _ prev => prev.choice (last t) le_rfl (by omega)) cost
 
-#print axioms all_choices
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry

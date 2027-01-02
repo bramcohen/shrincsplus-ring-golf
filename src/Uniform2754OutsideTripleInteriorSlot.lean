@@ -82,6 +82,5 @@ theorem slotMean (hj : 10 < j) (P : Bucket n → Prop) (nn : ∀ a,0 ≤ W a)
     Fintype.card_bool,nsmul_eq_mul,Nat.cast_mul,Nat.cast_mul,Nat.cast_ofNat]
   ring
 
-#print axioms slotMean
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

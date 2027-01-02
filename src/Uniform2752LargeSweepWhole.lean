@@ -164,6 +164,5 @@ theorem covered_of_order (E : X → X → Prop) (T : Finset X) (vs : List (Root 
       · exact (early y left).not_ge after.le
       · exact after.ne (latest y right).symm
 
-#print axioms covered_of_order
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

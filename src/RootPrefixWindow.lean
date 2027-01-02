@@ -82,7 +82,5 @@ theorem prefixWindow (hw : w ∈ tightTable) (low : 380688 ≤ q)
     w b hb low l mean he p 0 (Columns.mix α y g)
     (fun i => rectangle (g i) + 2*d.dead i) r (Columns.nonnegative α y g nn)
     (pay.trans_eq (Columns.original α y g).symm) ((Columns.padded α y g).le.trans loss) cap tail
-#print axioms prefixTerminal
-#print axioms prefixWindow
 end
 end Short2755.Primary.RootGame.CellChoice.Build

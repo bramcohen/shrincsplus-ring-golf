@@ -103,6 +103,5 @@ theorem counts (ok : Well 7 g) (hr : p ∈ Wide.available u 7 g)
   rw [avail,show live8 b = _ from onCard hb] at total
   omega
 
-#print axioms counts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

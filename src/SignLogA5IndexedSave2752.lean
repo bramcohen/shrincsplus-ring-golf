@@ -239,5 +239,4 @@ theorem Staged.accepted (st : Staged h A c L p j b d s t a) (oracle : Hash)
   · exact (g'.regs _ (by decide)).trans (st.twins.trans (f.regs _ (by decide)).symm)
 end
 
-#print axioms Staged.accepted
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

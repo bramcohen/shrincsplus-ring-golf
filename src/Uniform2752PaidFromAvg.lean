@@ -235,12 +235,6 @@ theorem paid_of_rates_tight_avg_runjob (cj : RunJob s m D mark visit) (T : Tarif
   paid_of_rates_tight_avg (Avg2.RunJobAvg.ofRunJob cj) T slots hslots loaded family first cost
     hlocked hready avg
 
-#print axioms paid_of_rates_avg
-#print axioms joint_visit_eq_avg
-#print axioms joint_skip_avg
-#print axioms joint_retry_avg
-#print axioms paid_of_rates_tight_avg
-#print axioms paid_of_rates_tight_avg_runjob
 end PaidAvg
 end
 end Uniform2752.GiveUp

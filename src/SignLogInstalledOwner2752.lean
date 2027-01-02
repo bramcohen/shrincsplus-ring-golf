@@ -122,9 +122,5 @@ theorem OwnerAt.works (machine : OwnerAt hdr one sk m sa a u) :
   rw [response_mask hdr] at miss
   exact Bool.noConfusion (win.symm.trans miss)
 
-#print axioms response_mask
-#print axioms cell_read
-#print axioms prepared_loss
-#print axioms OwnerAt.works
 end Alias29.U2752.InstalledRows
 end

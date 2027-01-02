@@ -49,5 +49,4 @@ theorem profileCap (land : Fin U × Fin n → Fin 2049)
   apply (Nat.mul_le_mul_right 8192 bound).trans
   simp only [Tape,Fintype.card_prod,Fintype.card_fin]
   rcases cfg with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩ <;> apply le_of_eq <;> ring
-#print axioms profileCap
 end Placement

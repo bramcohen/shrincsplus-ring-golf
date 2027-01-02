@@ -98,7 +98,6 @@ theorem hotCollapse {n b s p D : ℕ} {A t k : ℕ} (hs : s+b ≤ n) (ht : t ≤
   rw [hotDigitCore hs ht hk hhot hcold hp (by omega) (by omega)]
   simp only [directRank,if_true,if_pos (show u ≤ s+p by omega),Nat.sub_zero]
   ring
-#print axioms hotCollapse
 end Joint
 
 end LatePair

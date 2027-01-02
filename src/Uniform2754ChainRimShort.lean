@@ -10,10 +10,6 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
-
 def shortRow (z : LineTriple) : LineTriple := ⟨z.left,z.mid,⟨0,0⟩⟩
 
 def shortTotal (size rows freq q : ℕ) :=

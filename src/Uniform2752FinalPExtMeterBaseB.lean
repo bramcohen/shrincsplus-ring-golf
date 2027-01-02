@@ -129,6 +129,5 @@ theorem active_eq_ext (P : ExtPolicy sz K Mem) (pg : Raw sz Bool) {n : ℕ} (d :
     exact if_congr h rfl rfl
   rfl
 
-#print axioms active_eq_ext
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB

@@ -56,7 +56,4 @@ theorem descend (h : Hash) (k : Nat) (hk : k ≤ 44) (r : Start d (k+1) s)
     rw [show k + 1 + 1 = k + 2 from rfl]
     omega
 
-#print axioms one_row
-#print axioms row
-#print axioms descend
 end Alias29.U2752.Signer.Scan.RingRows.LogCharge

@@ -108,6 +108,4 @@ theorem pooledBound (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ
       mul_le_mul_of_nonneg_left (compose131 (checked .single w hw) hl ht he) (by unfold allowance; positivity)
     _ = q * (allowance * bill131 .single w) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hb (by positivity)
-#print axioms localSplit
-#print axioms pooledBound
 end Short2755.Primary.Pooled

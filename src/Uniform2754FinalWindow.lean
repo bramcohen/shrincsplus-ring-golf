@@ -42,6 +42,5 @@ theorem Window.bound {I K : Type} [Fintype I] [Fintype K] {q : ℕ} {p room : �
   exact (ceilingIff _ _).mpr (ledgerFunded fit ok u.trial u.entry low u.edge u.x u.nn u.ν
     u.m u.carry u.ordinary u.y u.large u.e u.hdr u.point u.early p u.pay)
 
-#print axioms Window.bound
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754

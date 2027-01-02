@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Grouped
 variable {j : ℕ} {I : Type} (S : Finset I) (L : I → Instance n j)
 structure Shape where
@@ -92,7 +91,6 @@ theorem transform {a : Shape} (e : agrees S L a) {c o A x : ℚ}
     (prod_nonneg fun _ _ => add_nonneg zero_le_one (mul_nonneg hx (hv _)))).trans (le_of_eq ?_)
   simp only [supplement,prod_mul_distrib,factor]
   ring
-#print axioms transform
 end Grouped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

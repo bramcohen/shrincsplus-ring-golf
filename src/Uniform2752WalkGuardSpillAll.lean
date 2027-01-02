@@ -48,6 +48,4 @@ theorem spill_all (q : Nat) (V : WarmCore.Cube) (w : Nat → Nat) (hq : q ≤ 28
     simp only [show q ≤ 9 by omega, if_true]
     simp
 
-#print axioms spill_big
-#print axioms spill_all
 end WarmCore.Intake.Light

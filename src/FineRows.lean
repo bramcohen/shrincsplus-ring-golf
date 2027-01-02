@@ -80,7 +80,5 @@ def refinedPulse := refined i (Both.pulse i)
 theorem pulseBound (hi : layer i=0) :
     TrioCross.amount i (FullGuard.diagCost i) ≤ refinedPulse i := bound i hi (Both.pulse i)
 
-#print axioms pulseBound
-#print axioms topLE
 end
 end Short2755.Primary.Trio.Track.Price

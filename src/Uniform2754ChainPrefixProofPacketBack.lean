@@ -8,7 +8,6 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 12000
 variable {n u b : ℕ} {A : Deck}
 
-
 variable (u n : ℕ) (b : Fin 11) (bits : ℕ) (A : ℕ → Deck) (C : Switches)
     (S : Sheet)
 def runSheet : ℕ → Sheet
@@ -45,6 +44,5 @@ theorem terminalEq {N : ℕ} (c : ℕ) (J : Window → Ending.TailTable)
     (F : ℕ → ℕ → Ending.TailTable) (rates : Ending.Library N) :
     lift (lastSheet u n b c J F rates) = Ending.page b n u rates J F := rfl
 
-#print axioms entryEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel

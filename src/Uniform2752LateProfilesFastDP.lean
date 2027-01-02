@@ -114,5 +114,4 @@ theorem shapeBound (h m : ℕ) (_lo : 2 ≤ h) (hh : h ≤ 11) (hm : m ≤ 30) :
   rw [heq]
   exact general h m hh hm
 
-#print axioms shapeBound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount

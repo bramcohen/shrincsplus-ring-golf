@@ -50,5 +50,4 @@ theorem plans_bound :
   rw [List.map_append,List.sum_append]
   exact add_le_add (le_of_eq idle) (two_bound _ _ _ (additions_bound h m mode F nn))
 
-#print axioms plans_bound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

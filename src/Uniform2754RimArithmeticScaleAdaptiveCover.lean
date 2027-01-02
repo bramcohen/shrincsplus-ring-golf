@@ -89,5 +89,4 @@ theorem ready_cert (L : List Certified) : ready (L.map Subtype.val) = true := by
   obtain ⟨r,_,rfl⟩ := List.mem_map.mp ha
   exact r.property
 
-#print axioms covered
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive

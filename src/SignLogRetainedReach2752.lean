@@ -70,9 +70,5 @@ theorem Archive.search (old : Archive l I h H) (at0 : AtSeek l I H s)
 
 theorem zeroArchive : Archive l I h H₀ := Archive.empty (fun _ => rfl)
 
-#print axioms stepArchive
-#print axioms archiveReach
-#print axioms Archive.search
-#print axioms zeroArchive
 end Alias29.U2752.LogHeap.Logical.Traverse
 end

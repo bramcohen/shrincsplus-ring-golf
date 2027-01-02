@@ -75,6 +75,5 @@ theorem bitFinal (p : Path) :
   change (flipLast p.2 (Fin.last 13)).val / 1%2 = _
   rw [flipEq]
   unfold changeBit; dsimp; omega
-#print axioms bitBefore
 end
 end Short2755.Primary.TrioCross

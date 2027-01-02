@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {J : Type} [Fintype J] [DecidableEq J] {q d e r : ℕ}
 variable {D G N W : Type} [Fintype D] [Fintype G] [Fintype N] [Fintype W]
     [DecidableEq D] [DecidableEq G] [DecidableEq N] [DecidableEq W]
@@ -42,7 +41,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] (d : Fin 4)
     (score : (D' ↪ H) → H → ℕ) (early late : Chart)
     (u : ℕ) (g : H → Status) (r : H → Choice) (b : H → Run)
 
-
 theorem fromSeats (hq : Fintype.card H ≤ 28) (P : Finset late.D → ℕ → ℚ) {v : ℚ}
     (plans : ∀ B : Finset late.D,∀ r0 ∈ range (Fintype.card (D' ⊕ early.D)+1),
       feasible (Fintype.card (D' ⊕ early.D)) (Fintype.card late.D) B.card
@@ -62,6 +60,5 @@ theorem fromSeats (hq : Fintype.card H ≤ 28) (P : Finset late.D → ℕ → �
   intro B r0 hr h
   exact checks B r0 hr (by simpa only [Fintype.card_coe] using h)
 end
-#print axioms fromSeats
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

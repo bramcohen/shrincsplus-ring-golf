@@ -61,6 +61,5 @@ theorem deliver (u : Package (routeOf k) Prod.fst (routeOf k z) S A b M g)
   cases eq
   have := (fit x m).2.1
   exact ⟨i,by omega,d,q,t⟩
-#print axioms deliver
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

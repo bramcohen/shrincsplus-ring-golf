@@ -78,11 +78,4 @@ theorem Growth.trans (e : Growth q p L M s t) (f : Growth q p M N t u) :
   ⟨fun _ hx => f.sub (e.sub hx),fun y hy => joinCell (e.keep y hy) (f.keep y (e.sub hy)),
     fun old => f.advance (e.advance old)⟩
 
-#print axioms copies
-#print axioms History.empty
-#print axioms joinCell
-#print axioms History.weaken
-#print axioms History.move
-#print axioms Growth.stay
-#print axioms Growth.trans
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache

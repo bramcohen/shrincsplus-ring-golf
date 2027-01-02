@@ -41,6 +41,5 @@ theorem readAll_law : Fair (readAll D seed covered cover reads) := by
   intro y _
   exact congrArg F (reset_read D seed covered cover reads y.1 y.2)
 
-#print axioms readAll_law
 end
 end Alias29.U2754.Images.Bank

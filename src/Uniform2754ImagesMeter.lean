@@ -29,6 +29,5 @@ theorem measured : (meter w p x r t).work =
     min (used w p x r t) (cost (search w) + (physicalOutcome w p x r t).1) := by
   simp only [Visit.work,meter,limitedLen,indices_len,used]
   omega
-#print axioms measured
 end
 end Uniform2754.Calls.Wire.Opening

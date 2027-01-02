@@ -9,7 +9,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed
 variable {b u : ℕ} {g : Fin n → Status} {w : Window} {m : Mask} {p : Pick (Fin n)} {f : Bits 4}
 
@@ -48,7 +47,6 @@ theorem wholeStep (i j : Bool) (h : Tracks b g w) {F : Scalar} {L : Local (Fin n
   dsimp only
   exact congrArg (· / _) (wholeRead d (fun t s => F (pending d) (paid j d)
     (move w (Fintype.card (Fin n)) (w.k+load p false+load p true) s t)) h e)
-#print axioms wholeStep
 end Mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

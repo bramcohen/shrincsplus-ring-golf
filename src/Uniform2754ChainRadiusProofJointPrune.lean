@@ -52,8 +52,6 @@ theorem sameSuffix {m' : Mask} (eq : requestsAt m d = requestsAt m' d)
     simp only [PackedRow.oneMask,eq]
   simp only [histTotal,Cell.bill,PackedRow.run,h]
 
-#print axioms sameSuffix
-#print axioms mutedRelease
 def tightQuote (n u : ℕ) (d : Fin 4) (freq : Code → ℕ) (incoming : Bool) (c : ℕ) : Stack :=
   fun m _ s =>
     let f := (Partial.due incoming d m).card
@@ -112,8 +110,6 @@ theorem tightPanel {incoming first : Bool} (lim : n ≤ 28) (h : Tagged 7 g w)
         (tightQuote n (Event.width i) d (pickFrequency d g p) incoming
           (Paired.load p false+Paired.load p true)) :=
   radiusStackBound lim h hp (tightReceipt h.fit.ready)
-
-#print axioms tightPanel
 
 end LatePair
 end Duty

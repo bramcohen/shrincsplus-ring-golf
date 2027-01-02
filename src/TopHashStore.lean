@@ -115,7 +115,4 @@ theorem Space.steps (space : Space s) (block : CodeAt im base code) (pc : s.pc =
     Steps im s 18 33 (stored s base) :=
   space.steps_shared (.full block) pc
 
-#print axioms coeff_eq
-#print axioms residue_eq
-#print axioms Space.steps
 end Alias29.U2752.TopHash

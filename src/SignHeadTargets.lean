@@ -46,6 +46,4 @@ theorem target_newCT (w : HeadTrail pr) (i : Fin 4) :
   rw [← target_divisor i]
   exact target_value w i
 
-#print axioms target_value
-#print axioms target_newCT
 end Alias29.U2752.Signer.Scan.Attached.Route.HeadTrail

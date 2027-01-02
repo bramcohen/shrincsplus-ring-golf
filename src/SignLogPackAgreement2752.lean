@@ -58,8 +58,4 @@ theorem PairEnd.compare {n : ℕ} (d : PairEnd u v n)
   rw [a,c]
   exact ⟨same,cost⟩
 
-#print axioms same_at_pc
-#print axioms PairEnd.paths
-#print axioms owner_result
-#print axioms PairEnd.compare
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue

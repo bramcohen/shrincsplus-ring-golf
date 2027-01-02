@@ -80,9 +80,4 @@ theorem refusal_return (r : Row) (pc : s.pc = r.stop) (four : s.getReg .x10 = 4)
   exact (refusal_test r pc four).trans ((Prefix.ordinary a li zero).trans
     ((Prefix.ordinary b ld load).trans (single c ret)))
 
-#print axioms single
-#print axioms test_at
-#print axioms miss_at
-#print axioms refusal_test
-#print axioms refusal_return
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

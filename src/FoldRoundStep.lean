@@ -125,9 +125,4 @@ theorem sim (hc : CodeAt im s.pc (body row)) (args : Args s p st n x k t row) :
   rintro v a c ⟨d, ⟨rfl, rfl⟩, _, rfl⟩ _
   exact ⟨11, 14, _, le_rfl, after hc args.dst a, advance args a, rfl⟩
 
-#print axioms Output.preserve
-#print axioms after
-#print axioms frame
-#print axioms advance
-#print axioms sim
 end Alias29.U2752.FoldRound

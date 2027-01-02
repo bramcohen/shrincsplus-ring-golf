@@ -85,7 +85,5 @@ theorem pair_count (U : Finset R) (J : Finset P) (K : Finset A)
   refine sum_congr rfl fun j _ => ?_
   by_cases h : pf p r i <;> by_cases g : pe a r j <;> simp [h,g]
 
-#print axioms gather
-#print axioms pair_count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

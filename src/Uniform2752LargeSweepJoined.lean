@@ -64,6 +64,5 @@ theorem records_price (all : List (Root X)) (P : X → ℚ)
   rw [List.reverse_reverse] at hm
   exact hflat.trans (hm.trans (unresolved_bound all b P hb price select sub R))
 
-#print axioms records_price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

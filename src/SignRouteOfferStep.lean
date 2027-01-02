@@ -124,6 +124,4 @@ theorem act (h : Hash) (env : Environment l s) (stop : Stop p l s) :
     exact .inl ⟨back.1.trans (link l),.inl back.2,out.base,kept out,
       fun _ => ⟨pairs,path.picked out back⟩⟩
 
-#print axioms act
-#print axioms issued
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall

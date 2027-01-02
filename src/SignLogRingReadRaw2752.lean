@@ -59,5 +59,4 @@ inductive DescentLog (h : Hash) (d : ℕ) : ℕ → MachineState → MachineStat
   | step {k : ℕ} {s u t : MachineState} : RowWay h d (k+2) s u →
       DescentLog h d k u t → DescentLog h d (k+1) s t
 
-#print axioms pairRead
 end Alias29.U2752.Signer.Scan.RingRows.Twin

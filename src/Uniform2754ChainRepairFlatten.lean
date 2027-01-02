@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 theorem drawSum {P Q : Type} (W : Draw n → Finset P)
     (f : (Fin n → Tape) → P → Q) (fee : P → ℚ) (cost : Q → ℚ)
@@ -34,7 +33,6 @@ theorem drawSum {P Q : Type} (W : Draw n → Finset P)
     ←div_div,←Finset.sum_div]
   simp only [sum_image h.injOn, sum_sigma, pack, eq,Fintype.card_fun,Fintype.card_fin,
     Fintype.card_bool,Nat.cast_pow,Nat.cast_ofNat]
-#print axioms drawSum
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

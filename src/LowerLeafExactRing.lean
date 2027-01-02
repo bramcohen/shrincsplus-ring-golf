@@ -22,6 +22,4 @@ theorem Exact.le_cycles (r : Exact h s t k c b) : k ≤ c := by
   | hash => decide
   | trans _ _ a b => exact Nat.add_le_add a b
 
-#print axioms Exact.ring
-#print axioms Exact.le_cycles
 end Alias29.U2752.LowerLeaf

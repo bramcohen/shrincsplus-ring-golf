@@ -99,9 +99,4 @@ theorem short_cost :
     LeafAll.partSteps .sign 34 = 215892 ∧ LeafAll.partCycles .sign 34 = 737535 ∧
     LeafAll.partBlocks 34 = 3697 := by decide
 
-#print axioms leaves
-#print axioms from_answers
-#print axioms group
-#print axioms full_cost
-#print axioms short_cost
 end Alias29.U2752.Signer.HT3Coeff

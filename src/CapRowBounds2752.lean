@@ -838,27 +838,4 @@ theorem cap_frame_le {Pl Ω H : Type} [Fintype Ω] [Nonempty Ω]
   rw [FreshRetry.frame_mean]
   exact Rat.cast_le.mpr (cap_frame_le_rat S accepted frame selected fresh)
 
-#print axioms loss_le_Lcap
-#print axioms capShare_nonneg
-#print axioms sumCapShare_nonneg
-#print axioms cap_mul_sumCapShare_le_v
-#print axioms acceptance_mul_sumCapShare_le_v
-#print axioms skip_rate_le_u
-#print axioms label120_pr_le
-#print axioms ex_update
-#print axioms exp2_step_le
-#print axioms exp2_adapted_le
-#print axioms markov_adapted_257
-#print axioms bucket_overflow_adapted_le
-#print axioms bucket_overflow_iid_le
-#print axioms deltaFormula_lt
-#print axioms row_bucket_overflow_le
-#print axioms baseline_le_pow
-#print axioms cap_stage_bound
-#print axioms CappedFirstPass.bound
-#print axioms CapInside.bound
-#print axioms CapFour.le
-#print axioms cap_frame_le_rat
-#print axioms cap_frame_le
-
 end Uniform2752.CapRowBounds

@@ -67,9 +67,6 @@ theorem m1_walk {F I L : ℚ} (S : Ledger2752.Sheet) (hS : S.scale = 5713/4002)
   unfold lowCharge
   linarith only [d, p, m]
 
-#print axioms deep_le
-#print axioms m1_le_10375
-#print axioms m1_walk
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical
 
@@ -128,9 +125,6 @@ theorem m1_natural_walk {unit : ℕ} (hu : 0 < unit) {D T I L : ℚ}
   Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.m1_walk S hS
     (retain_natural hu direct terminal) budget late (by linarith only [hD, hT]) hI hL
 
-#print axioms retain_natural
-#print axioms m1_natural
-#print axioms m1_natural_walk
 end Bulk
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight

@@ -90,7 +90,5 @@ theorem slice_next (s : Fin j) (a : Trace n j) (f : Trace n j → M) :
   · intro c _ ne
     exact if_neg fun h => ne ((agrees.next _ _).mp h).2
 
-#print axioms slice_next
-#print axioms agrees.observed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

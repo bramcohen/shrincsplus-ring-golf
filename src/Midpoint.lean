@@ -37,6 +37,4 @@ theorem compareMethods (ps : List Growth) (y : ℚ)
     linarith only [midpoint (x:=gross (old ps)) hy]
   · rw [identity]
     linarith only [exposureCap ps]
-#print axioms midpoint
-#print axioms compareMethods
 end Short2755.Primary.RepairPool

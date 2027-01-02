@@ -48,5 +48,4 @@ theorem evaluated_prefix_ecall_rejected {image : Image} {s t : MachineState} {k 
     evaluated_ecall_rejected hash fuel hf h0 hv]
   simp [Execution.charge]
 
-#print axioms evaluated_prefix_fetch_none
 end ShrincsGolfCandidate.M167_2832.Machine.Rv

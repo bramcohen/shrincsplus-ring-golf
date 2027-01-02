@@ -403,9 +403,6 @@ theorem middle_budget :
   refine (weighted 1 29 middle (Ico 26 36) 0).trans ?_
   decide +kernel
 
-#print axioms early_budget
-#print axioms middle_budget
-
 theorem first_bound {R : FirstCover.Rate}
     (h : FirstCover.Quoted 1 29 (range 26) R (amount 1 29 early)) :
     W 1 29 * ((∑ j ∈ range 26, prob 29 (fun a r =>
@@ -662,8 +659,6 @@ theorem ofDelta {e j : ℕ} {b : Bool} (h : Delta e j b) : Certified e j b := by
   rw [← Raw.sharedQuote_eq, ← Raw.sharedQuote_eq]
   exact h.2
 
-#print axioms ofDelta
-
 def DateBlock (e lo hi : ℕ) : Prop :=
   ∀ j, lo ≤ j → j < hi → ∀ b, supported 1 j b → Certified e j b
 
@@ -671,8 +666,6 @@ theorem joinDates {e lo m hi : ℕ}
     (l : DateBlock e lo m) (r : DateBlock e m hi) : DateBlock e lo hi := by
   intro j hj hk
   exact if h : j < m then l j hj h else r j (Nat.le_of_not_gt h) hk
-
-#print axioms joinDates
 
 def dateOK (e j : ℕ) (b : Bool) : Bool :=
   @decide (supported 1 j b → Delta e j b)
@@ -695,8 +688,6 @@ theorem ofFour {e lo : ℕ} (h : four e lo = true) : DateBlock e lo (lo + 4) := 
   apply ofDelta
   exact (@of_decide_eq_true (supported 1 j b → Delta e j b) (by unfold supported Delta Raw.Valid; infer_instance) ok) hb
 
-#print axioms ofFour
-
 theorem nineBlocks {e : ℕ}
     (a : four e 0 = true) (b : four e 4 = true) (c : four e 8 = true)
     (d : four e 12 = true) (f : four e 16 = true) (g : four e 20 = true)
@@ -706,16 +697,12 @@ theorem nineBlocks {e : ℕ}
     (joinDates (ofFour d) (joinDates (ofFour f) (joinDates (ofFour g)
       (joinDates (ofFour h) (joinDates (ofFour i) (ofFour k))))))))
 
-#print axioms nineBlocks
-
 set_option maxHeartbeats 200000000 in
 theorem bucket1 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
     Certified 1 j b := by
   have block : DateBlock 1 0 36 := by
     apply nineBlocks <;> decide +kernel
   exact block j (Nat.zero_le _) hj b hb
-
-#print axioms bucket1
 
 set_option maxHeartbeats 200000000 in
 theorem bucket2 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
@@ -724,16 +711,12 @@ theorem bucket2 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
     apply nineBlocks <;> decide +kernel
   exact block j (Nat.zero_le _) hj b hb
 
-#print axioms bucket2
-
 set_option maxHeartbeats 200000000 in
 theorem bucket3 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
     Certified 3 j b := by
   have block : DateBlock 3 0 36 := by
     apply nineBlocks <;> decide +kernel
   exact block j (Nat.zero_le _) hj b hb
-
-#print axioms bucket3
 
 set_option maxHeartbeats 200000000 in
 theorem bucket4 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
@@ -742,16 +725,12 @@ theorem bucket4 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
     apply nineBlocks <;> decide +kernel
   exact block j (Nat.zero_le _) hj b hb
 
-#print axioms bucket4
-
 set_option maxHeartbeats 200000000 in
 theorem bucket5 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
     Certified 5 j b := by
   have block : DateBlock 5 0 36 := by
     apply nineBlocks <;> decide +kernel
   exact block j (Nat.zero_le _) hj b hb
-
-#print axioms bucket5
 
 set_option maxHeartbeats 200000000 in
 theorem bucket8 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
@@ -760,16 +739,12 @@ theorem bucket8 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
     apply nineBlocks <;> decide +kernel
   exact block j (Nat.zero_le _) hj b hb
 
-#print axioms bucket8
-
 set_option maxHeartbeats 200000000 in
 theorem bucket13 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
     Certified 13 j b := by
   have block : DateBlock 13 0 36 := by
     apply nineBlocks <;> decide +kernel
   exact block j (Nat.zero_le _) hj b hb
-
-#print axioms bucket13
 
 set_option maxHeartbeats 200000000 in
 theorem bucket20 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
@@ -778,16 +753,12 @@ theorem bucket20 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
     apply nineBlocks <;> decide +kernel
   exact block j (Nat.zero_le _) hj b hb
 
-#print axioms bucket20
-
 set_option maxHeartbeats 200000000 in
 theorem bucket33 (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
     Certified 33 j b := by
   have block : DateBlock 33 0 36 := by
     apply nineBlocks <;> decide +kernel
   exact block j (Nat.zero_le _) hj b hb
-
-#print axioms bucket33
 
 theorem all (e : ℕ) (he : e ∈ MiddleBand.endpoints false (fourth 1 29))
     (j : ℕ) (hj : j < 36) (b : Bool) (hb : supported 1 j b) :
@@ -820,8 +791,6 @@ theorem budget_bound (e : ℕ) (he : e ∈ MiddleBand.endpoints false (fourth 1 
   rw [Compact.amount,scale]
   exact Clipped.price_bound _ j e hj cert.1 _ cert.2
 
-#print axioms all
-#print axioms budget_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Recorded
 

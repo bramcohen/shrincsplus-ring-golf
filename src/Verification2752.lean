@@ -51,8 +51,4 @@ theorem of_run_bounds (s : Submission) (hs : s.sizes = size)
   · intro h input
     exact lt_of_le_of_lt (hc h input) below
 
-#print axioms legal
-#print axioms compression_limit_iff
-#print axioms verification
-#print axioms of_run_bounds
 end Alias29.U2752

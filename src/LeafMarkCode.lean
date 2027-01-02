@@ -91,7 +91,4 @@ abbrev inc.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨{ RegFile.init with r6 := (.bin .add (.reg .x6) (.c 4#64)), r24 := (.bin .add (.reg .x24) (.c 16#64)) }, [], []⟩, (.c 0x5fa8#64), .fuel, 2, 2⟩
 theorem inc : (symRun {} incCode 24480 2) = some inc.res := by rfl
 
-#print axioms init_at
-#print axioms test_at
-#print axioms tail_at
 end Alias29.U2752.LeafMark

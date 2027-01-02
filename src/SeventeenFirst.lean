@@ -55,6 +55,5 @@ theorem step {I : Type} [Fintype I] {q : ℕ} {a : Trial I q} {p : ℚ}
   have mean := meanBound _ _ _ _ h.moment _ ready
   exact stepDirect lo hi aFM same h hsq (mean.trans (Flex.saved hw bd hp))
 
-#print axioms step
 end
 end Short2755.Primary.RootGame.Seventeen

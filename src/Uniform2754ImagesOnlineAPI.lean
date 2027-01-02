@@ -16,7 +16,5 @@ theorem liveGood (h : Draw) (e : ¬exception w p (x (packets h)) h) :
     liveFail w p x r (packets h) = failAt w p x r (packets h) := by
   have q := (new_exception w p (x (packets h)) (fun _ => 0) h).not.mpr e
   simp only [liveVisit,liveFail,onlineAt,chargeAt,failAt,restrictPackets,onlineVisitGood _ _ _ _ _ q,and_self]
-#print axioms liveBase
-#print axioms liveGood
 end
 end Uniform2754.Calls.Wire.Opening

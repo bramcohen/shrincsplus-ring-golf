@@ -60,8 +60,4 @@ theorem from_loaded (h : Hash) (input : ShrincsGolf.Input legacy2752.sizes .sign
     ∃ t, Run h s t (price d 44) ∧ MenuReady d s t :=
   to_menu h pc state ht lo hi ((Caps.loaded input).of_frame keep)
 
-#print axioms from_loaded
-#print axioms image_caps
-#print axioms Caps.of_data
-#print axioms Caps.transfer
 end Alias29.U2752.Signer.Scan.RingRows

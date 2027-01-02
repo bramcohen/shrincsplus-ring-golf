@@ -56,6 +56,5 @@ theorem Envelope.raw :
   intro j
   unfold rootGroup
   split <;> trivial
-#print axioms Envelope.raw
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

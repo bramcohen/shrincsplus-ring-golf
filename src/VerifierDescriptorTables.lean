@@ -83,6 +83,4 @@ theorem initial (kg sg : Image) (input : ShrincsGolf.Input size .verify) :
   rw [facts.2] at src
   exact tables src
 
-#print axioms tables
-#print axioms initial
 end Alias29.U2752.Verifier.Descriptors

@@ -162,10 +162,5 @@ theorem issue (f : Records p a old d s) (offer : OwnerFinish.Offer (owner (profi
     header links menu small z ok
   exact ⟨v,cost,out,out.prepend steps cap run⟩
 
-#print axioms Stores.OwnerOffer.Callback.Done.selected_iff
-#print axioms Stores.OwnerOffer.Callback.Done.selected_draw
-#print axioms from_return
-#print axioms Tail.prepend
-#print axioms issue
 end Attached.Route.Records
 end Alias29.U2752.Signer.Scan

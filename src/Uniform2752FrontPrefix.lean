@@ -57,8 +57,4 @@ theorem prefix_due (j : Nat) (p : List Nat) (hj : j ≤ 23)
     change j ≤ min 23 x
     omega
 
-#print axioms chain_tail
-#print axioms chain_lower
-#print axioms prefix_due
-
 end Uniform2752FrontBuckets

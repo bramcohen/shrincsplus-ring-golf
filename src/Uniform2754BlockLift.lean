@@ -52,7 +52,6 @@ theorem summed {T : Type} (s : Finset T) (H k d : ℕ) (a : R)
   unfold kept lift
   rw [sum_comm]
   simp only [mul_sum]
-#print axioms summed
 
 end
 end Alias29.U2754.BlockLift

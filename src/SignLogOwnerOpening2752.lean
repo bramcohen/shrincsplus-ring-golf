@@ -21,7 +21,6 @@ theorem nonce_words (x y z : Word)
     ← Nat.shiftLeft_add_eq_or_of_lt z.isLt, Nat.shiftLeft_eq] at small
   constructor <;> apply BitVec.eq_of_toNat_eq <;>
     rw [show (0 : Word).toNat = 0 from rfl] <;> omega
-#print axioms nonce_words
 
 structure OpeningReads (u v : MachineState) (a b : BitVec 256) : Prop where
   first : record v (Row.half.sibling v (v.getReg .x17)) =
@@ -56,6 +55,4 @@ theorem OpeningReads.ranges (reads : OpeningReads (tip r ps s) (tip j qs t) a b)
   simp only [dif_neg mark, OwnerCodec.replacement, if_neg mark, reads.first, reads.second,
     reads.nonce, upper, middle, ok.nonce_zero.1, ok.nonce_zero.2]
 
-#print axioms Ranges.nonce_zero
-#print axioms OpeningReads.ranges
 end Alias29.U2752.Signer.Scan.OwnerFinish

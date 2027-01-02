@@ -121,8 +121,5 @@ theorem rho_pow_slotMass_prod (w : WitnessV2 k q j) (hw : PairShape w) :
     rho ^ witnessNPend w * ∏ h, slotMass k w h = (witnessDen k w : ℚ) := by
   rw [slotMass_prod w hw, mul_left_comm, ← mul_pow, rho_mul, one_pow, mul_one]
 
-#print axioms rho_mul
-#print axioms slotMass_prod
-#print axioms rho_pow_slotMass_prod
 end
 end Uniform2754.ChainDetailed.Product

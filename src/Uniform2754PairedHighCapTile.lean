@@ -72,6 +72,5 @@ theorem capVerified (t : ∀ f, f < 3 → checkCheap u b B A k f D (q+1-k-D) cut
     · rw [Tape.P2Kernel.Tile.arrivalEq]; exact le_rfl
     exact upperBound _ _ _ _ _ _
   exact le_rfl
-#print axioms capVerified
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

@@ -9,7 +9,6 @@ theorem installedBatchInsertion : BatchInsertion := by
   intro im b s t g p m ys cc code pc input batch i hi
   exact batchOccupied code pc input batch i hi
 
-#print axioms installedBatchInsertion
 end Alias29.U2752.SignerLog.HT3Walk
 
 namespace Alias29.U2752.LogCap.BootProof
@@ -23,7 +22,4 @@ theorem physicalReturnedRootsGoal : returnedRootsGoal := rootsOfBatch installedB
 
 theorem physicalLaunchGoal : launchGoal := launchOfBatch installedBatchInsertion
 
-#print axioms physicalBootGoal
-#print axioms physicalReturnedRootsGoal
-#print axioms physicalLaunchGoal
 end Alias29.U2752.LogCap.BootProof

@@ -87,6 +87,5 @@ theorem cover {j : ℕ} {k : Fin 3} {n : ℕ} {a : Bucket n} {r : Ticket}
   rw [pos,Path.follows]
   cases (Event.path k r).dir t <;> simp
 
-#print axioms cover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

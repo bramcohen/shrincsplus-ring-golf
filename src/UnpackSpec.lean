@@ -157,12 +157,4 @@ theorem limb_lt32 (d n x : Nat) (hd : 0 < d) :
     ∀ q ∈ (divLimbs d (2^32) (limbsBE (2^32) n x) 0).1, q < 2^32 :=
   limb_lt d (2^32) hd _ 0 hd (limbsBE_lt (2^32) n x (Nat.two_pow_pos 32))
 
-#print axioms val_divLimbs
-#print axioms limb_lt
-#print axioms step_lt_word
-#print axioms val_limbsBE
-#print axioms divide_value
-#print axioms val_eq_zero
-#print axioms divide_value32
-#print axioms limb_lt32
 end Alias29.U2752.ImageUnpack

@@ -90,13 +90,4 @@ theorem word_scan : QAll KeyWord (scanFull.run T) :=
     ⟨fun _ _ _ => keyWord_wireCircuit _ _ _ _ _ _,
      fun _ _ _ => keyWord_wireCircuit _ _ _ _ _ _⟩ T
 
-#print axioms word_scan
-#print axioms word_askB
-#print axioms word_tips
-#print axioms word_more
-#print axioms word_use
-#print axioms word_node
-#print axioms word_down
-#print axioms word_recover
-#print axioms scan_queries
 end Alias29.U2752.Top

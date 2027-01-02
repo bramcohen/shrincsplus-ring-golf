@@ -32,9 +32,6 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
-
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
 
 def wholeThree : Fin 3 → Counter := ![Quote16.fees,Quote32.fees,Quote64.fees]
@@ -77,9 +74,6 @@ theorem paidJoinedThree : joined 2 ≤ fiveReference 2 + 350957695/10^9 := by
   rw [e]
   exact mul_le_mul_of_nonneg_left (priceThreeLe i _ (allCounters i) d p) (Load.capPos i)
 
-
-#print axioms paidThree
-#print axioms paidJoinedThree
 end Later
 end Reuse
 end

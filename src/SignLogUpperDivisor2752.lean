@@ -85,8 +85,4 @@ theorem paired_bound {tree : MachineState} {mark : Mark} {input : ShrincsGolf.In
       Lower.divisor (lower l) :=
   pairedBoundEvery ready p l h y ok
 
-#print axioms paired_out
-#print axioms won_bound
-#print axioms pairedBoundEvery
-#print axioms paired_bound
 end Alias29.U2752.SignerLog.Scan.TargetStages.Carry

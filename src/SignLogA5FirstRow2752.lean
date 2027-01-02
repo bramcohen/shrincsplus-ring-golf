@@ -96,7 +96,4 @@ theorem Front.firstRow {x : Paid} {a b d w u z s t : MachineState} {y n : ℕ}
     by cases height x.p <;> decide
   omega
 
-#print axioms Deep.resumeReady
-#print axioms Deep.emptyScan
-#print axioms Front.firstRow
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

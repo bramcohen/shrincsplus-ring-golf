@@ -25,7 +25,5 @@ theorem tariff (j : ℕ) (hj : 7≤j) (δ : ℤ) (a : ℚ) (ha : 1≤a)
   · simp only [if_neg (show ¬j<7 by omega),if_neg k,Bool.false_eq_true]
     split_ifs <;> first | contradiction | omega | norm_num <;> linarith only [ha]
 
-
-#print axioms tariff
 end
 end Short2755.Primary.Trio.Track

@@ -72,7 +72,5 @@ structure InnerRead (oracle : Hash) (p : Place) (h : Height) (t : MachineState)
     (childValues t ptr) (packCell t ptr)
   stored : StoredTag (packCell t ptr) (rowKey h (j/2)) (stamp t ptr)
 
-#print axioms MatchedRow.modKey
-#print axioms MatchedRow.stamps
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 end

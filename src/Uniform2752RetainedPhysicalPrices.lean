@@ -48,6 +48,5 @@ theorem physical_of_priced (hj : j < 36)
     split <;> norm_num
   exact exits a exit
 
-#print axioms physical_of_priced
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Concrete

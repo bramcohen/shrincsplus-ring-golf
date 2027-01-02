@@ -57,7 +57,5 @@ theorem high_replay :
   intro k
   exact (all_collected (u k).m (u k).t (b.readAt M k j) (u k).oth (adv k)
     q (2^40) w.cap).le
-#print axioms ordinary_replay
-#print axioms high_replay
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

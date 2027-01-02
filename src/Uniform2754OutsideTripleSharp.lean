@@ -61,6 +61,5 @@ theorem sharpSlot {q : ℕ} (hq : 0 < q) (d m n : ℕ) :
   exact (mul_le_mul_of_nonneg_left (quarter hq m n)
     (by positivity : (0:ℚ) ≤ ((q:ℚ)^(4*d)*headFee q (4*d))^4)).trans_eq (mul_assoc ..).symm
 
-#print axioms sharpSlot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Age

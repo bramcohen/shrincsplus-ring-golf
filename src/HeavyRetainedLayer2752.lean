@@ -10,7 +10,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def keepLayer (cut : ℕ) (l : Layer) := l.filter fun x => decide (2^cut ≤ x.2)
 def dropLayer (cut : ℕ) (l : Layer) := l.filter fun x => decide (x.2 < 2^cut)
 
@@ -54,9 +53,5 @@ theorem dual_step (r : Row) (A : Finset (Cell n)) (cut t : ℕ) (ht : t ≤ r.la
   rw [value_split _ cut]
   exact add_le_add (retained_step r A cut t ht) (drop_le _ _ _ bound)
 
-#print axioms value_split
-#print axioms drop_le
-#print axioms retained_step
-#print axioms dual_step
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

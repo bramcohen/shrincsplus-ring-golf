@@ -66,8 +66,4 @@ theorem chain_at (sign : Bool) : CodeAt (image sign) (chain sign) (chainCode sig
 theorem madd_at (sign : Bool) : CodeAt (image sign) (maddPC sign) maddCode := by
   cases sign <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-#print axioms coef_at
-#print axioms leaf_at
-#print axioms chain_at
-#print axioms madd_at
 end Alias29.U2752.LeafPoly

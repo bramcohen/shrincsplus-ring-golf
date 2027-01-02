@@ -77,7 +77,4 @@ theorem fromLoader {a : BitVec 256} {kg sg : Image} {input : ShrincsGolf.Input s
   unfold MachineState.getByte
   rw [eq]
 
-#print axioms Tables.keep
-#print axioms tables
-#print axioms fromLoader
 end Alias29.U2752.Verifier.RingDigits

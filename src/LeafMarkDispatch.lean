@@ -166,5 +166,4 @@ theorem dispatch (pc : s.pc = m.tailPC) (ends : s.getReg .x28 = 0x6000)
     · exact fun a ha => (mt _).trans (output.words a ha)
     · exact fun a ha => (mt _).trans (output.frame a ha)
 
-#print axioms dispatch
 end Alias29.U2752.LeafMark

@@ -20,7 +20,6 @@ variable {A : Word → Prop} {old d s t u entry : MachineState} {p : Place}
   {n b rest : Nat} {q : Hash} {a : BitVec 256} {mark : Mark} {l : Layer}
   {P : Projection} {st : St} {budget : Layer → Nat} {post : MachineState → Prop}
 
-
 namespace HeadTrail
 
 variable {pr : Prior p d s} {x : Word}
@@ -93,6 +92,5 @@ theorem blank (w : HeadTrail pr) (z : Blank d) : Blank s := by
   obtain ⟨i,j,k,m,h⟩ := ok
   exact (w.after3 i j k m).trans ((pr.top.frame _ h).trans (z x hx))
 
-#print axioms blank
 end HeadTrail
 end Alias29.U2752.Signer.Scan.Attached.Route

@@ -67,9 +67,4 @@ theorem Typed.finish (shared : Layout im) (tail : TailCode im)
   rw [px,py]
   exact ⟨⟨rfl,rfl,rfl⟩,bx.trans cost⟩
 
-#print axioms checked_on
-#print axioms packed_on
-#print axioms packed_fetch
-#print axioms Typed.end_at
-#print axioms Typed.finish
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

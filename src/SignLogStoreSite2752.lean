@@ -193,7 +193,6 @@ theorem store_new (space : Space s) (pc : s.pc = codeBase l + 236)
   rw [← stored_eq space pc]
   exact agree l _
 
-
 theorem Quiet.join {im : Image} {cut : MachineState → Prop} {s t u : MachineState} {k m : Nat}
     (a : Quiet im cut s t k) (b : Quiet im cut t u m) : Quiet im cut s u (k+m) := by
   induction a with
@@ -277,6 +276,5 @@ theorem store_plain (space : Space s) (pc : s.pc = codeBase l + 236)
   refine ⟨(r1.1.trans r2.1).trans r3.1,Quiet.join (Quiet.join r1.2 r2.2) r3.2,?_⟩
   rw [← stored_eq space pc]
   exact agree l _
-
 
 end Alias29.U2752.LogHeads.StoreSite

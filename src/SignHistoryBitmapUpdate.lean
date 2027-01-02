@@ -122,6 +122,4 @@ theorem update {fs : Loop.History Place} {s : MachineState} (ok : inv fs (mem s)
     | third => rw [insert, byte_store, if_neg (separate q p).symm, b, u]; simp
     | first | owner => simp [insert, b, u]
 
-#print axioms same2
-#print axioms update
 end Alias29.U2752.Signer.Scan.Bitmap

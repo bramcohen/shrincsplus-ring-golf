@@ -28,5 +28,4 @@ theorem checkedValues21 : rowOK 20 := by
 
 theorem route21 : replayOK seven :=
   sevenOK checkedSizes21 checkedValues21 route15
-#print axioms route21
 end Short2755.Primary.RootGame.Alias29.Reentry.Policy

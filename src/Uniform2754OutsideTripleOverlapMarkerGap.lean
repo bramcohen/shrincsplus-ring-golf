@@ -130,8 +130,5 @@ theorem clearLeft (D : Traffic n) (live : D.Live k r a)
     omega
   exact fun h => noAtTime tok left depth hit (live.land i _ h).1
 
-#print axioms clearLeft
-#print axioms oldPin
-#print axioms noFutureMark
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

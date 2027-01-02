@@ -73,7 +73,5 @@ theorem replayTables (proof : replayOK use) :
       simp only [replayPrice,quoteOwners,replayPlan,if_neg on,Reentry.candidatePlan]
       exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right e
         (by positivity : 0 ≤ (Event.width k:ℚ)^(i.val+1))) (Load.capPos k)
-#print axioms replayCertified
-#print axioms replayTables
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Policy

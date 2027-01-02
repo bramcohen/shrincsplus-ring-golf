@@ -48,7 +48,5 @@ theorem window {I J : Type} [Fintype I] [Fintype J] [DecidableEq J]
   apply (measured μ cutoff x (by decide +kernel) nn (meanCap r) bound joint mx other z point).trans
   unfold available
   linarith only [regular,heavy,limit]
-#print axioms windowSchedule
-#print axioms window
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754

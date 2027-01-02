@@ -75,7 +75,5 @@ theorem early_5713 (P : _root_.Alias29.U2754.DigestP.Point) (hK : InScan5713 P)
     (trial ν (fun k => Spec.game (u k)) adv q (2^40) w).tape.ev (terminalCost (trial ν (fun k => Spec.game (u k)) adv q (2^40) w).count.n w (trial ν (fun k => Spec.game (u k)) adv q (2^40) w).earlyScore) ≤ q*PrefixMean.fee w :=
   early meanCapEnds_5713 P hK L ν u adv q w h low edge hw hi
 
-#print axioms early
-#print axioms early_5713
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

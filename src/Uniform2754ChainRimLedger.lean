@@ -71,6 +71,5 @@ theorem signed {choose : Guide} {Y : Band → Tables} {E : LossDeck}
     d1 + (∑ i : Fin 26, retainedAt i) + (∑ j ∈ outsideFour, outsideDelta j) ≤ 40002297285/10^7 :=
   (add_le_add_left (add_le_add_right (retained plain due) d1) _).trans pay
 
-#print axioms signed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim

@@ -19,5 +19,4 @@ theorem line4_9 : line4 9 = true := by decide +kernel
 theorem plane4 : checkedPlane 4 Dense.S4.data = true := by
   change [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].all line4 = true
   simp only [List.all_cons,List.all_nil,Bool.and_self,line4_0,line4_1,line4_2,line4_3,line4_4,line4_5,line4_6,line4_7,line4_8,line4_9]
-#print axioms plane4
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

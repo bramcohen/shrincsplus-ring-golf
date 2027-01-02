@@ -40,8 +40,6 @@ private theorem syntheticFarToken (paid : ClassAt k t r false x) (tok : e ∈ to
       omega
     omega
 
-
-
 theorem farVisitNoMarker (far : ClassAt k t r false x) (visit : enters k t r x)
     (tok : e ∈ tokens) : ¬ At k t r e x := by
   intro m
@@ -96,7 +94,5 @@ theorem syntheticClear (pin : pins j k a r v) (gen : Triple.near v.1 = 1)
     rw [b] at h; exact Or.inr h
   exact farVisitNoMarker far vis tok
 
-#print axioms syntheticFar
-#print axioms syntheticClear
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

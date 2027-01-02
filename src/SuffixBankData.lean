@@ -141,12 +141,4 @@ theorem Present.count (h : Present s base tables) (ref : Ref l r d w)
       (Uniform2752.Rank.words w i.toNat).card := by
   rw [(h.atRef ref).word _ hi, ← table_ok ref.fits i hi, lookup, dif_pos hi]
 
-#print axioms length
-#print axioms bytes
-#print axioms read
-#print axioms Stored.valid
-#print axioms Present.keep
-#print axioms initial
-#print axioms Present.atRef
-#print axioms Present.count
 end Alias29.U2752.SuffixBank

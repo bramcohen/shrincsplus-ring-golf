@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 variable {A T : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {q z : ℕ}
     {Y : Wide.Repair.Offer (Fin n)} {c : Fin n → Credit} {E : ℕ → ℕ → ℚ}
@@ -73,7 +72,6 @@ theorem ordinaryCap (k : correct n E) (p : Roles n) (v : DrawRanks n) :
   · have f := row32Cap (q:=q) (z:=z) (c:=blankBill n) k p v none (fun _ => Credit.cleanFresh)
     rwa [blankCost] at f
   rw [mul_zero]
-#print axioms ordinaryCap
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

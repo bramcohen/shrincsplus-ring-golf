@@ -18,5 +18,4 @@ theorem images2752_low_bill_of_bands
     ({ scale := 5713/4002, pad := 0, budget := 0, linCap := 0, heavyCap := 0 } : Ledger2752.Sheet)
     rfl retain hj late (by decide +kernel)
 
-#print axioms images2752_low_bill_of_bands
 end Alias29.U2752

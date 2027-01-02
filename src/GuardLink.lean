@@ -11,6 +11,5 @@ theorem ownerMoment (i : Fin 31) (b : Fin (load i) → Front) (j : Fin 512) (k :
   rw [singleOwner i b j (fun r => r^k), ← momentLaw]
   unfold law
   simp only [mul_pow,umean_mul_left]
-#print axioms ownerMoment
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal

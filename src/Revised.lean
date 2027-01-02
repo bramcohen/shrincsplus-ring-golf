@@ -19,22 +19,18 @@ theorem threeBudget (w : Row) (hw : w ∈ tightTable) :
     within w (revised w).1 1128452 := by
   simp [tightTable] at hw
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
-#print axioms threeBudget
 theorem freshBudget (w : Row) (hw : w ∈ tightTable) :
     within w (revised w).2.1 985610 := by
   simp [tightTable] at hw
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
-#print axioms freshBudget
 theorem fixedBudget (w : Row) (hw : w ∈ tightTable) :
     within w (revised w).2.2.1 841616 := by
   simp [tightTable] at hw
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
-#print axioms fixedBudget
 theorem refundBudget (w : Row) (hw : w ∈ tightTable) :
     within w (revised w).2.2.2 105080 := by
   simp [tightTable] at hw
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
-#print axioms refundBudget
 def guardRefund (w : Row) : ℕ := match w.cap with
   | 1024 => 26063210
   | 611382492 => 26075956
@@ -50,7 +46,6 @@ theorem guardRefundBudget (w : Row) (hw : w ∈ tightTable) :
     within w (guardRefund w) 95390 := by
   simp [tightTable] at hw
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
-#print axioms guardRefundBudget
 theorem revisedBounds {w : Row} {r : Raw} (s : Witness w r)
     {n reserve : ℕ} (funds : within w n reserve) (pos : 0 ≤ (part true w).m)
     (h : (s.es.map Entry.charge).sum + s.extra ≤
@@ -60,7 +55,6 @@ theorem revisedBounds {w : Row} {r : Raw} (s : Witness w r)
   apply h.trans
   apply mul_le_mul_of_nonneg_right _ pos
   exact (div_le_iff₀ (by norm_num : (0:ℚ) < 10^9)).mpr funds
-#print axioms revisedBounds
 end Short2755.Primary.Grid.Join
 
 namespace Short2755.Primary.Grid.Join
@@ -82,7 +76,6 @@ theorem closeRevised (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : �
   intro w hw
   obtain ⟨s,_,_,funds,h⟩ := inputs w hw
   exact revisedBounds s funds (targets w hw).1 h
-#print axioms closeRevised
 end Short2755.Primary.Grid.Join
 
 namespace Short2755.Primary.Grid.Join
@@ -106,6 +99,5 @@ theorem closeRefund (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ
   apply mul_le_mul_of_nonneg_right _ (targets w hw).1
   apply div_le_div_of_nonneg_right _ (by norm_num)
   exact le_add_of_nonneg_right (by positivity)
-#print axioms closeRefund
 end Short2755.Primary.Grid.Join
 

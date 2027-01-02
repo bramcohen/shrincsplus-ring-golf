@@ -50,6 +50,5 @@ theorem record_matching (hw : u ≤ 2049) (width : 2 ≤ u) (o : Fin u) (B : Fin
   exact h.trans (mul_le_mul_of_nonneg_left (records_matching v s A ok)
     (by unfold share; positivity))
 
-#print axioms record_matching
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

@@ -57,6 +57,5 @@ theorem restoreOwner (k : Fin (rootCount w)) (b c : Bool) (d e : Fin 8)
     if_true,if_false,x,y,Function.comp_apply]
   · rw [a,j]
   · rw [f,g]
-#print axioms restoreOwner
 end
 end Uniform2754.Calls.Wire.Opening

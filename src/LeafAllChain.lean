@@ -117,5 +117,4 @@ theorem one (cur : AtChain m s f k d) (hd : d < 22) (hf : f < 412)
   rw [instr, ordinary, dif_pos hd, dif_pos hd]
   exact run
 
-#print axioms one
 end Alias29.U2752.LeafAll

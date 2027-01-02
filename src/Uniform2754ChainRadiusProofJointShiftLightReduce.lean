@@ -15,34 +15,21 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
 
-
 set_option maxHeartbeats 4500000
-
-
-
 
 open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open PhysicalSum.ChainRim.PackedRow.MenuDP
 
-
 set_option maxHeartbeats 7500000
 set_option maxRecDepth 44000
 
-
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
-
-
-
 
 theorem cutCube (R n : ℕ) (d : Fin 4) (w : Window) (s : ℕ) (m : Mask) (r L : ℕ)
     (ok : emptyFront r n d (n-w.k) m L) :
@@ -88,7 +75,6 @@ theorem boundThree (R : ℕ) (i : Fin 3) (d : Fin 4) (inc fst : Bool) (w : Windo
     have hx : ¬(Partial.due inc d m).card * 2 ≤ E+L := by omega
     simp [weight,eligibleWeight,hx,show E+L≤5 by omega]
 
-#print axioms boundThree
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

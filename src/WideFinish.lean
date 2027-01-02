@@ -60,7 +60,5 @@ theorem wideBudgets (q : ℕ) (p : ℚ)
     p ≤ q * (1/2^127) := by
   exact allAt q p z pos hm ((edgeWhole z).trans ((ledger48 z).trans hp)) (widePrices z hz hp out late) game zero one
 
-#print axioms widePrices
-#print axioms wideBudgets
 end
 end Short2755.Primary.RootGame.CellChoice

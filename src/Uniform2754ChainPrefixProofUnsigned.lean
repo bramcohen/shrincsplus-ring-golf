@@ -9,17 +9,12 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 open PackedTo
 
@@ -69,8 +64,6 @@ theorem unsignedDegree (b : Fin 11) (c u k : ℕ) (i : Bool) (p : Bool → ℕ)
   simp only [he,↓reduceIte]
   exact PackedTo.const _ _
 
-#print axioms unsignedDegree
-#print axioms unsignedDiff
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

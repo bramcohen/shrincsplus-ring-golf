@@ -14,11 +14,7 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
@@ -49,7 +45,6 @@ theorem rowBound (C R : ℕ) (i : Fin 3) (n : ℕ) (d : Fin 4)
     rowPrice R i n d inc fst w ≤ invoice C R i n d inc fst w := by
   exact sum_le_sum fun j _ => Nat.mul_le_mul_left _ (menuBound C R i n d inc fst w _ _)
 
-#print axioms rowBound
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

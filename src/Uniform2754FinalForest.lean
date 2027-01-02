@@ -52,6 +52,5 @@ theorem forestBound {D : Finset Query} (lower : K → ProbComp (Seed D)) (g : Se
     (_root_.Alias29.Shortage.Keys.laws prior fail g matchKeys trees) ?_
   exact top.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left
     (averaged keys fail u adv Q n amount gap c loss) bot_le))
-#print axioms forestBound
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

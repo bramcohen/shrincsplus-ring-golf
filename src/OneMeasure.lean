@@ -88,6 +88,5 @@ variable {w : Row} {r : Raw} (b : Inactive w r) (es : List Entry)
 @[simp] theorem witness_es : (witness b es z hz first).es = es := rfl
 @[simp] theorem witness_extra : (witness b es z hz first).extra = z := rfl
 
-#print axioms witness
 end
 end Short2755.Primary.Grid.Join.Measure

@@ -53,8 +53,5 @@ theorem diagBound :
     rw [mul_assoc]
   simp_rw [e]
   exact RootSize.singlePath _ _ _ h.1 h.2
-#print axioms diagBound
-#print axioms trimNN
-#print axioms trimLE
 end
 end Short2755.Primary.Trio

@@ -47,5 +47,4 @@ theorem phase_next (r : Row) (t : ℕ) : entryPhase r (t+1) = phase r t := by
   unfold entryPhase phase
   split_ifs <;> omega
 
-#print axioms Entry.reset
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

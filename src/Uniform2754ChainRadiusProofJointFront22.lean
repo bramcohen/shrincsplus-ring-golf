@@ -76,7 +76,6 @@ theorem match22 :
       initialRows 22 0 14 ({0} : Mask) big x.val 0 h.val = front22 x.val h.val := by
   decide +kernel
 
-#print axioms match22
 end Joint
 end LatePair
 end Duty

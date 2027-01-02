@@ -35,7 +35,5 @@ theorem finiteReady (x : Phys) (h : ordinaryTarget x seven) :
   refine le_trans ?_ (roofAt (rankAt q seven t I.card M.card n d) (x,I,M))
   rw [rankAt,if_pos (show admissible q seven t I.card M.card (x,I,M) from ⟨h,disj,early,rfl,rfl⟩)]
 
-
-#print axioms finiteReady
 end
 end Short2755.Primary.Trio.Track.Sibling

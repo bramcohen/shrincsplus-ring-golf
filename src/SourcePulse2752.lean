@@ -48,9 +48,6 @@ theorem pulseCell (F : RawFee) (q K j b c p l : ℕ) (hc : 6 ≤ c) (hh : c ≤ 
   rw [← mul_assoc (contracted c y _ _ _),← mul_assoc (contracted 6 y _ _ _),
     pulseScaled c (j+b) _ _ _ hc hh,pulseScaled 6 (j+b) _ _ _ le_rfl (hc.trans hh)]
 
-#print axioms pulseSum
-#print axioms pulseScaled
-#print axioms pulseCell
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

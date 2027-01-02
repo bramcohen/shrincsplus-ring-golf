@@ -134,6 +134,4 @@ theorem first_metered (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T 
   root_metered c rc T (x := ⟨St.init rootShapes.1,St.init rootShapes.2,0,[]⟩)
     ⟨empty_indexed _,empty_indexed _,fun _ h => absurd h List.not_mem_nil⟩ a
 
-#print axioms root_metered
-#print axioms first_metered
 end Alias29.U2752.Top.Mem.SignerHeap

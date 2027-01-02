@@ -76,10 +76,6 @@ theorem rear (q : ℕ) (big : Bool) (J due : Fin 4 → ℕ) (rule : Rules) (n : 
   exact (congrArg f (decompose x hx)).trans ((lin _ _).trans
     (congrArg₂ (· + ·) (PreservesAdd.scalar lin _ _) same.1))
 
-#print axioms compatible
-#print axioms step
-#print axioms decompose
-#print axioms rear
 end Fresh
 end MenuDP
 end

@@ -97,6 +97,5 @@ theorem trace_of_steps (v : Fin n → Records S L X) (pick : Fin n → I → L)
     exact recover i (sub hi) j (sub hj) eq
       (Fin.cases ((key i hi).trans (key j hj).symm) same)
 
-#print axioms trace_of_steps
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

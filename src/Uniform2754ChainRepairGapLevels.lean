@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired
 variable {b c : ℕ} {g h : Fin n → Status} {T : Finset (Fin n)}
@@ -72,7 +71,6 @@ theorem Change.all (q : Change b c g h T) :
   rw [show (if c<2 then (ageCohort b g 3).card else 0)=Z.card by unfold Z;split <;> simp]
   exact (u _ _).trans (Nat.add_le_add_right ((u _ _).trans
     (Nat.add_le_add_right (u _ _) _)) _)
-#print axioms Change.all
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

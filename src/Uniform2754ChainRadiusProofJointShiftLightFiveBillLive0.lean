@@ -30,14 +30,9 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
-
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
 
-
 open WideFinal
-
 
 set_option Elab.async false
 set_option maxHeartbeats 20000000
@@ -47,7 +42,6 @@ namespace FiveCandidate
 theorem billLive00 : passedLive 0 0 := by
   unfold passedLive
   decide +kernel
-#print axioms billLive00
 
 end FiveCandidate
 end Later

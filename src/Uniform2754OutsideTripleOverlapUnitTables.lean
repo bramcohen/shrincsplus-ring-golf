@@ -29,7 +29,6 @@ theorem table (b i m : ℕ) (hb : b < 62) (hi : i < 8) (hm : m < 21) : test b i 
     change test (33+(b-33)) i m at eq
     rwa [show 33+(b-33)=b by omega] at eq
   omega
-#print axioms table
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Units

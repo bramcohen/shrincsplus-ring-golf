@@ -175,10 +175,5 @@ theorem law_of_facts
     (nuBounds2752 Ut Us Ub Uo fun ρ _ => firstPasses_of_facts Ut Us Ub Uo ρ (ft ρ) (fs ρ) (fb ρ) (fo ρ))
 end
 
-#print axioms UpperFacts.firstPass
-#print axioms OwnerFacts.firstPass
-#print axioms Classes.hoff_leaf
-#print axioms firstPasses_of_facts
-#print axioms law_of_facts
 end
 end Uniform2752.Reuse.Mask

@@ -103,5 +103,4 @@ theorem unsigned_eq {B n : ℕ} {q : Seq} {x : Data} (e : Valid B n q x) :
         ← ih (fun i hi => h i (by omega))]
     ring
 
-#print axioms weights_ok
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

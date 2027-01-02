@@ -27,5 +27,4 @@ def total (w : Row) := @price (Cap.rowData w)
 theorem budget (w : Row) (hw : w ∈ tightTable) : total w ≤ (323/1000)*Cap.U w := by
   simp [tightTable] at hw
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
-#print axioms budget
 end Short2755.Primary.RootGame.HighTail.Bands

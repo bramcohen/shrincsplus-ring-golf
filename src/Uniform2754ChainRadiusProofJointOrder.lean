@@ -89,8 +89,6 @@ theorem polyOrdinary (f : Code → ℕ) :
     groupOf,setLane,extras,factorAt,pow_one,Nat.add_zero]
   ring
 
-#print axioms polyOrdinary
-#print axioms ordinary
 end Joint
 
 end LatePair

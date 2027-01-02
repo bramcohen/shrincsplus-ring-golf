@@ -150,5 +150,4 @@ theorem d43_7 : P11 24 := .add d43_6 (by decide +kernel)
 theorem d43_8 : P11 27 := .add d43_7 (by decide +kernel)
 theorem d43 : P11 28 := .add d43_8 (by decide +kernel)
 
-
 end Uniform2754.LateProduct.Fast.Bank.Run.Shared.N27

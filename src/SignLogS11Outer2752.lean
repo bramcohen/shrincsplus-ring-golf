@@ -32,5 +32,4 @@ theorem statementOfReturned
     rw [pair_key run (KeygenTie.tie_fits sk) key pair]
     exact found ret pair
 
-#print axioms statementOfReturned
 end Alias29.U2752.SignerLog.CapIssue

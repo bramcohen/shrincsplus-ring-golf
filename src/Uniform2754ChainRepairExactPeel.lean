@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 namespace Visits
 open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket
@@ -58,8 +57,6 @@ theorem twoAverages (N : ℕ) (P : Ask) (j : Fin 11) (A K : Finset (Fin n)) :
   rw [proposal,avgProd,←reduced j (fun x => precise (4*j.val) x A K (P N A.card))]
   simp only [skipEq,precise]
   rfl
-#print axioms exactPeel
-#print axioms twoAverages
 end Visits
 end Coins
 end

@@ -28,6 +28,4 @@ theorem sample_ceil_le (W : Occupancy) (q a b k i g F G m : Nat) (ha : 1 ≤ a)
   rw [aged_part W q a b k i g F G m h]
   exact ceil_le _ _ (pow_pos (by omega) _)
 
-#print axioms aged_part
-#print axioms sample_ceil_le
 end WarmCore.Intake.Light

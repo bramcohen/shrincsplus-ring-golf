@@ -53,6 +53,5 @@ theorem priceAndMean :
    (difference 11 id (fun _ _ _ => le_rfl)).trans costs.1,
    (difference 12 price (fun _ _ h => Flex.fullIncrement h)).trans costs.2,
    (difference 12 id (fun _ _ _ => le_rfl)).trans costs.2⟩
-#print axioms priceAndMean
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.ActiveCert

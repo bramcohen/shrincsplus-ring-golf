@@ -111,13 +111,6 @@ theorem sliceFront_eq : sliceFront P u q m = wordFront q m P u := by
   funext xs
   simp only [sliceFront, wordFront, sliceBatch_eq]
 
-#print axioms slicePair_eq
-#print axioms sliceScatter_eq
-#print axioms sliceThree_eq
-#print axioms sliceMove_eq
-#print axioms sliceBatch_eq
-#print axioms sliceCost_eq
-#print axioms sliceFront_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

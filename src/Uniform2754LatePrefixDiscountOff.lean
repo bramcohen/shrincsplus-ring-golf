@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {D : Finset (Fin n)} {i : Fin n}
 
@@ -50,7 +49,6 @@ theorem active_unit (A : Finset (Fin n)) (hit : i ∈ active k x y tr t) :
   · simp [priorFee,e]
   · simp [e]
 
-#print axioms Discounts.account
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

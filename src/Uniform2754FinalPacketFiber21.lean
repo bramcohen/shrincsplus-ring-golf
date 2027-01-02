@@ -28,6 +28,5 @@ theorem layoutDensity (a : Packet → List ℕ) :
   rw [countLayouts]
   simp only [RawTable,Fintype.card_pi,Fintype.card_fin,packetWeight_eq,density,
     packetGroup,fieldCount,Nat.cast_prod,prod_div_distrib,prod_mul_distrib]
-#print axioms layoutDensity
 end
 end Alias29.U2754.Images

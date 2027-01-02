@@ -69,7 +69,4 @@ theorem fit_of_mass (s : Setup) (j k i g F G a b : Nat) (hq : s.q ≤ 28)
     _ < 2^192 * 10080^28 := Nat.mul_lt_mul_of_pos_right hM hpos
     _ < large := hbig
 
-#print axioms weights_le_gross
-#print axioms gross_le_mass
-#print axioms fit_of_mass
 end WarmCore.Intake.Light

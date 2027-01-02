@@ -88,7 +88,4 @@ theorem cellScalar_of_parts {fl : Uniform2754.Small.Packed.Low}
   rw [hseed, hsteps, hroot, hrad]
   rfl
 
-#print axioms collapsedRows768_of_parts
-#print axioms cellScalar_of_parts
-
 end Uniform2754.ChainDetailed.Product

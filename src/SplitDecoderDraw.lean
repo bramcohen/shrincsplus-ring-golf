@@ -60,7 +60,4 @@ theorem segment (hc : CodeAt im s.pc code) (h : RankFront.Loaded s)
   obtain ⟨t,steps,out,eq⟩ := fromDraw hc h ready
   exact .weaken (.steps steps (.next ⟨out,out.keep h,eq⟩)) le_rfl out.price
 
-#print axioms Done.observe_eq
-#print axioms fromDraw
-#print axioms segment
 end Alias29.U2752.SplitDecoder

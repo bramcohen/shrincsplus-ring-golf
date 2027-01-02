@@ -19,7 +19,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {v u : Role} {t : Tape}
@@ -64,11 +63,9 @@ theorem lastUnique (b : 36≤B) (h : allowed B v) (g : allowed B u)
   have t2 := g.2.1
   have y := same m z (by omega) (by omega)
   cases v;cases u;congr
-#print axioms lastUnique
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
-
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open Finset Contacts Cover Batch
@@ -81,7 +78,6 @@ noncomputable section
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
-
 
 namespace Coins
 
@@ -149,11 +145,9 @@ theorem landCount (b : 36≤B) (t : Tape) (W : Finset (Shape n))
   obtain ⟨m,l⟩ := mem_filter.mp h
   obtain ⟨n,p⟩ := mem_filter.mp j
   exact placeUnique b (good _ (mem_product.mp m).2) (good _ (mem_product.mp n).2) l p q
-#print axioms landCount
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
-
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open Finset Contacts Cover Batch
@@ -166,7 +160,6 @@ noncomputable section
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
-
 
 namespace Coins
 
@@ -210,11 +203,9 @@ theorem landMean (b : 36≤B) {C : ℕ → ℚ} (P : Finset (Fin n) → Round n 
   · rename_i m
     rw [if_pos (u T v t a m)]
   split <;> norm_num
-#print axioms landMean
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
-
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open Finset Contacts Cover Batch
@@ -227,7 +218,6 @@ noncomputable section
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
-
 
 namespace Coins
 
@@ -259,11 +249,9 @@ theorem pair36 (h : contact k 36 x (b i) v)
     fun _ g m => followsRole a ca g m,fun _ g m => followsTarget (r:=r) k ta g m,le_rfl⟩
   rw [eq]
   exact lastLit le_rfl h.1
-#print axioms pair36
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
-
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open Finset Contacts Cover Batch
@@ -276,7 +264,6 @@ noncomputable section
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
-
 
 namespace Coins
 
@@ -327,11 +314,9 @@ theorem finalBound (T : Finset (Fin n)) (e : correct n E) :
   intro t
   unfold F
   rw [sum_comm]
-#print axioms finalBound
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
-
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open Finset Contacts Cover Batch
@@ -344,7 +329,6 @@ noncomputable section
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
-
 
 namespace Coins
 
@@ -370,7 +354,6 @@ theorem at36 {E : ℕ → ℕ → ℚ} {C : ℕ → ℚ}
   rw [mul_comm ((2^46:ℚ)^n)]
   apply mul_le_mul_of_nonneg_right (p _ _) (by positivity)
   simpa using card_le_univ T
-#print axioms at36
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

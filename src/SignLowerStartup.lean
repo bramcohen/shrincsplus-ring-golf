@@ -183,6 +183,4 @@ theorem startup (hp : s.pc = resumePC l) :
   obtain ⟨t,step,pc,ptr,keep,_⟩ := exit.descend
   exact ⟨_,_,_,init.trans (build.trans step),by omega,by omega,pc,ptr,(prepare port exit).keep keep⟩
 
-#print axioms to_leaves
-#print axioms startup
 end Alias29.U2752.LowerFrames

@@ -23,6 +23,4 @@ theorem valid {u : ℕ} (hu : u = 16 ∨ u = 32) :
     (1:ℚ)/1024 ≤ 16/(8*credit u) ∧
     (1:ℚ)/8192 ≤ 2/(8*credit u) := by
   rcases hu with rfl|rfl <;> decide +kernel
-#print axioms prepay
-#print axioms valid
 end Short2755.Primary.Headroom

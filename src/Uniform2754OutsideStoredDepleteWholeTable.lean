@@ -93,7 +93,5 @@ instance (b p : ℕ) : Decidable (wholeStep b p) := by unfold wholeStep; infer_i
 
 theorem wholeTable : ∀ b : Fin 62, ∀ p : Fin 62, wholeStep b.val p.val := by decide +kernel
 theorem wholeInitial : 1000 * wholeFee 0 0 ≤ scale := by decide +kernel
-#print axioms wholeTable
-#print axioms wholeInitial
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n}
 variable {μ : Fin n → ℕ} {H : Finset (Fin n)}
@@ -65,7 +64,6 @@ theorem RankAction.pendingJoins {K L : Finset (Fin n)} {d : Check} {count : ℕ}
     rw [union_insert]
     exact (ih s).grow i (clear i mem) (h.wait_unmarked mem)
 
-#print axioms RankAction.pendingJoins
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

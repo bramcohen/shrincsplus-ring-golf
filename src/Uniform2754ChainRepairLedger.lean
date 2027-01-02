@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 variable {A : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {S : Fin n → Finset Seed}
     {Y : Wide.Repair.Offer (Fin n)} {v : DrawRanks n} {q z : ℕ}
@@ -74,7 +73,6 @@ theorem twoPrice {p : Fin n → Run} (h : B≤44) (k : correct n E) (a : c.suppo
   refine ⟨card_le_card ((filter_subset _ _).trans (filter_subset _ _)),?_⟩
   rw [←a,Roles.support,mem_union,mem_union]
   tauto
-#print axioms twoPrice
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

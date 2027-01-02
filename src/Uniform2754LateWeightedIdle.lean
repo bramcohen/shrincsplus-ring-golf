@@ -3,7 +3,6 @@ import Uniform2754LateWeightedDirect
 /-! A pending pair gives three modes, of which only the first serves. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 def serves (p : Bool) (m : ℕ) := p && m == 0
 def nextCount (i m : ℕ) := i + (m == 2).toNat
 
@@ -70,5 +69,4 @@ theorem idle_sum (gd : D.Good) (le : t ≤ r.last) (h : Valid r t s)
     dsimp only [stage]
     erw [if_neg no,mul_zero]
 
-#print axioms idle_sum
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

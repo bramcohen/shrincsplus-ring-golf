@@ -45,7 +45,6 @@ theorem freeSize (hD : D.card=4) :
   · simp [free,card_compl,h,hD,rand,fixCount]
   simp [free,card_compl,h,hD,rand,fixCount]
   omega
-#print axioms subBudget
 end Early
 end Window
 end

@@ -70,6 +70,4 @@ theorem mix_thin (φ : ℚ) (v : ℕ → ℚ) (k c : ℕ) :
       show c+1+i=c+(i+1) by omega,pow_succ,pow_succ]
     ring
 
-#print axioms split_mix
-#print axioms mix_thin
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

@@ -32,12 +32,4 @@ theorem rightGuard_eq (c : ℕ) (hc : c ≤ 77) :
   rw [Mixed.onePool_eq,rightWeights_eq]
   exact of_decide_eq_true (List.all_eq_true.mp sideGuard_checked c (List.mem_range.mpr (by omega)))
 
-#print axioms twoGuard_checked
-#print axioms twoWeights_eq
-#print axioms twoGuard_eq
-#print axioms sideGuard_checked
-#print axioms leftWeights_eq
-#print axioms leftGuard_eq
-#print axioms rightWeights_eq
-#print axioms rightGuard_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

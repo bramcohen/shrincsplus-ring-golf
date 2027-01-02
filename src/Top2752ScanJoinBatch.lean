@@ -303,9 +303,4 @@ theorem join_batch (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412) 
     · exact .inr (.inr ⟨a1, by have := capAt_le hP; omega⟩)
   · simpa only [ExecCost.add, Nat.add_zero] using Fair.add fair1 (Fair.add js.fair fair_zero)
 
-#print axioms batchNode_join
-#print axioms JoinPre.kids
-#print axioms join_step
-#print axioms join_batch
-
 end Alias29.U2752.Top.Mem

@@ -41,6 +41,5 @@ theorem records_matching [Fintype X] {n : ℕ} (v : Fin n → Records S L X) (s 
   rw [List.map_ofFn] at h ⊢
   exact assignment_matching _ _ _ h
 
-#print axioms records_matching
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

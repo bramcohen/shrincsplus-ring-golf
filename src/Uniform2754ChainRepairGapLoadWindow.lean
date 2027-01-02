@@ -54,7 +54,6 @@ theorem FitsSummary.ofDesc (d : Describes b g w) : FitsSummary n w (summary b g)
   have e := mem_range.mp (ageBound j g b)
   rw [(mem_filter.mp h).2] at e
   omega
-#print axioms FitsSummary.ofDesc
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

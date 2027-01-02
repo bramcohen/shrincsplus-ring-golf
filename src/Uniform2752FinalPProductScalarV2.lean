@@ -1478,10 +1478,5 @@ theorem scalarRootBound_of_cellScalar {k : Fin 3} (hk : k.val = 0 ∨ k.val = 1)
   refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr hv_le) (by norm_num)
 
-#print axioms template_eq_of_collapsedRows768
-#print axioms selected_exactRad_le
-#print axioms fullRadius_of_cellScalar
-#print axioms receipt_of_cellScalar
-#print axioms scalarRootBound_of_cellScalar
 end
 end Uniform2754.ChainDetailed.Product

@@ -64,5 +64,4 @@ theorem Frames.returned (fs : Frames l a s) (r : Returned l s t)
     rw [addr_nat (hj.trans_le (count_le l)).le,addr_nat (hi.trans_le (count_le l)).le,base,base] at h
     omega
 
-#print axioms Frames.returned
 end Alias29.U2752.LogHeap.Meter

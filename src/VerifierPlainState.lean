@@ -58,6 +58,4 @@ theorem Live.rows (a : Live o u l ys i) (hi : i ≤ (layer l.val).plain)
   have low : 8192 ≤ Verifier.rows := by decide
   exact a.read hi p (low.trans lo)
 
-#print axioms setup
-#print axioms Live.rows
 end Alias29.U2752.Verifier.Plain

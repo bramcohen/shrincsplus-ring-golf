@@ -8,8 +8,4 @@ theorem tail0f0 : checkCheap 64 1 Q44B2.output tails 0 0 10 35 13 = true := by d
 theorem tail0f1 : checkCheap 64 1 Q44B2.output tails 0 1 10 35 13 = true := by decide +kernel
 theorem tail0f2 : checkCheap 64 1 Q44B2.output tails 0 2 10 35 13 = true := by decide +kernel
 theorem local0 : checkLocal 64 1 44 10 Q44B2.output output tails 0 = true := by decide +kernel
-#print axioms tail0f0
-#print axioms tail0f1
-#print axioms tail0f2
-#print axioms local0
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q44B1U64

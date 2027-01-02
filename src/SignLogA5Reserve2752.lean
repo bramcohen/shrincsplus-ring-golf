@@ -96,13 +96,5 @@ theorem fundsDebit (inv : Inventory h s c) (lo : 1 ≤ j) (hi : j < 2*h.count)
   unfold funds
   omega
 
-#print axioms totalEq
-#print axioms totalChange
-#print axioms chargeStep
-#print axioms chargeMono
-#print axioms available
-#print axioms capKeep
-#print axioms fundsSame
-#print axioms fundsDebit
 end Reserve
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

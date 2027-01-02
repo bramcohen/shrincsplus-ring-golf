@@ -47,6 +47,5 @@ theorem occupancy :
   simp_rw [countEq]
   exact Rare.tail _ _ _ (homeCap i j)
 
-#print axioms occupancy
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.ActiveCert

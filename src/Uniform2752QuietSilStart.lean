@@ -188,8 +188,4 @@ theorem cntSil_start (z0 : ℕ) (c : ℕ → Bool) (u a r : ℕ) (hz : z0 < u) (
     rintro ⟨h1, _⟩
     exact hl2 h1
 
-#print axioms tl_split
-#print axioms dif_small
-#print axioms sil_char
-#print axioms cntSil_start
 end Short2755.Primary.RootGame.Alias29.Reentry

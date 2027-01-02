@@ -58,7 +58,5 @@ theorem BootPaths.stops (paths : BootPaths sk m) (h : Hash) (p : Node × Node)
   obtain ⟨front,start⟩ := frame.front room safe span pair
   exact front.stops (paid start) miss
 
-#print axioms BootFrame.front
-#print axioms BootPaths.stops
 end
 end Alias29.U2752.LogCap

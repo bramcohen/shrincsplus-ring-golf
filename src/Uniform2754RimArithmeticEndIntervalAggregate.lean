@@ -68,5 +68,4 @@ theorem aggregate34 (covers : AllCovers R E)
       numerator c h = (get (lookup candidate78 c) h : ℤ) :=
   final34 (chains.deploy covers)
 
-#print axioms aggregate34
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

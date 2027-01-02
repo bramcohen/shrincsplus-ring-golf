@@ -44,6 +44,5 @@ theorem halfDone (k : Fin (HSize w)) (b : Bool) (d : Fin 8)
   change joinAt h p i b _ _ d (held a k b d) = _
   cases b <;> simp only [joinAt,held,pick,index,put,Bool.not_false,Bool.not_true,
     Bool.false_eq_true,if_false,if_true,a1,a2,b1,b2] <;> exact e
-#print axioms halfDone
 end
 end Uniform2754.Calls.Wire.Opening

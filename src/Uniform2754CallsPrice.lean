@@ -90,10 +90,5 @@ theorem reference : Follows w p x r (billedVisit w p x r) (billedFail w p x r) w
   work h e := by rw [billedVisit,if_neg e]
   loss h e := by simp [billedFail,e]
 
-#print axioms exception_loss
-#print axioms Follows.moment
-#print axioms Follows.failure
-#print axioms Follows.charge
-#print axioms reference
 end
 end Uniform2754.Calls.Wire

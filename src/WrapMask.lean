@@ -80,7 +80,5 @@ theorem realCount (i : Fin 31) (hi : layer i = 0) (B : Fin (load i) → Path) :
   simp only [mem_filter,mem_univ,true_and]
   exact activeBit hi x (B j)
 
-#print axioms priced
-#print axioms realCount
 end
 end Short2755.Primary.Trio.Track

@@ -33,6 +33,5 @@ theorem markPaid (m : ℕ) (i : I) (h : a.n i ≤ m) :
   · rw [if_neg t,mul_zero]
     exact mul_nonneg (by norm_num) (markPos flag m i)
 
-#print axioms markPaid
 end
 end Short2755.Primary.RootGame.PrefixMean

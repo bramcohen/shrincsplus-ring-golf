@@ -74,6 +74,5 @@ theorem quietAverage (b i : ℕ) (P : Finset H) (r : H → Run)
   have h : 0 < radix b := by unfold radix; split_ifs <;> decide
   positivity
 
-#print axioms quietAverage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Group

@@ -89,7 +89,4 @@ theorem pricedCallback (h : Hash) (env : Environment l s) (pc : s.pc = (parent l
     (fun w e => by change w = u at e; subst w; exact rest)
   exact whole.weaken le_rfl allowance
 
-#print axioms bankAway
-#print axioms callbackReturn
-#print axioms pricedCallback
 end Alias29.U2752.SignerLog.Scan.Offers

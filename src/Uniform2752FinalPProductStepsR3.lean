@@ -361,11 +361,6 @@ theorem sum_quota_avgFoldFrom_eq_prefixApply (u : ℕ) {q : ℕ}
     (hstep_lt3 (by norm_num : 1 < 3)
       (hstep_lt3 (by norm_num : 2 < 3) hat3))
 
-
-#print axioms foldRowFrom_mono
-#print axioms avg_foldRowFrom_eq
-#print axioms sum_quota_avgFoldFrom_eq_prefixApply
-
 end StepsR
 end
 end Uniform2754.ChainDetailed.Product

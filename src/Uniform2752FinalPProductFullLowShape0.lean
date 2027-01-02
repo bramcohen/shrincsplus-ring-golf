@@ -105,7 +105,5 @@ theorem fullLow_template_eq_0 {k m : ℕ} (hk : k + m ≤ 28) {i : ℕ} (hi : i 
   template_eq_of_collapsedRows768 (by norm_num : 0 < 6)
     Reentry.ChainBins.Spill.plane0 collapsedRows768_0 hk hi
 
-#print axioms collapsedRows768_0
-#print axioms fullLow_template_eq_0
 end
 end Uniform2754.ChainDetailed.Product

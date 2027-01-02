@@ -75,9 +75,5 @@ theorem normalized (hm : 0 < L.ν.ev (Prob B r))
   rw [conditioned B r hm]
   exact counts (updated B r hm) r hr g hz hg
 
-#print axioms dominated
-#print axioms conditioned
-#print axioms unnormalized
-#print axioms normalized
 end
 end Short2755.Primary.RootGame.CountCert

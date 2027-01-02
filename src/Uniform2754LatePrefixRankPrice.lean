@@ -50,7 +50,5 @@ theorem blockPrice (b : ℕ) (eligible : I → Finset (Fin 4)) (required forbidd
           Paths.digitAt b z t.val ≤ Paths.digitAt b (y i) t.val) required forbidden)) :=
   price_eq _ _ _ _
 
-#print axioms factors
-#print axioms blockPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.RankMask

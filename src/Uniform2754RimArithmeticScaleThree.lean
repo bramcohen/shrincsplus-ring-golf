@@ -102,5 +102,4 @@ def threeCache : Cache :=
    (2, 2) 2 1 g2221 g2221_eq)
    (2, 2) 1 2 g2212 g2212_eq)
    (2, 2) 0 3 g2203 g2203_eq)
-#print axioms threeCache
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

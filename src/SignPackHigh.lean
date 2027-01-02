@@ -175,5 +175,4 @@ theorem transfer (pc : s.pc = 0x68b4) (temp : s.getReg .x5 = 0x72000) :
     rw [e, dst_nat (by omega)] at hp
     omega
 
-#print axioms transfer
 end Alias29.U2752.Signer.PackTail

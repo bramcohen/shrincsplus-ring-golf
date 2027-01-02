@@ -86,8 +86,6 @@ def actualCarrier (j : ℕ) (k : Fin 3) (v : Names n) (a : Bucket n) (r : Ticket
   old := base_sparse small
   loc := fun _ _ ht => base_loc ht
 
-#print axioms actualCarrier
-#print axioms inward
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Returns
 
@@ -228,10 +226,6 @@ theorem max_tail {n : ℕ} {v : Names n} {a : Bucket n} {i : Fin 3}
   unfold after
   omega
 
-#print axioms separation
-#print axioms max_tail
-#print axioms same_history
-#print axioms after_all
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Returns
 
@@ -337,7 +331,6 @@ theorem quote_covers (z : Draw) (f : Equiv.Perm (Fin 3)) (base : ∀ h, x h ∈ 
   · exact accept_two base il (keep 0 _ a) (keep 1 _ b)
   exact accept_three base il lm im (keep 0 _ a) (keep 1 _ b) (keep 2 _ c)
 
-#print axioms quote_covers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Returns
 
@@ -435,9 +428,6 @@ theorem ordered_bound (l : Fin 44) : tableCost (ordered l) ≤ tableCost (rate l
 theorem total_bound : totalOrdered ≤ ∑ l : Fin 44, tableCost (rate l) :=
   sum_le_sum (fun l _ => ordered_bound l)
 
-#print axioms total_bound
-#print axioms pin_price
-#print axioms shape_price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Returns
 

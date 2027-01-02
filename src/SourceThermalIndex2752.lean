@@ -51,8 +51,6 @@ theorem panelIndex (q c A B T : ℕ) (U : ℕ → ℕ) :
   rw [mem_range] at hy
   rw [thermalIndex _ _ _ _ _ _ (by omega)]
 
-#print axioms thermalIndex
-#print axioms panelIndex
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

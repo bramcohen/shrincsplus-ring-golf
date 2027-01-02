@@ -82,7 +82,6 @@ theorem directGap (j : ℕ) (M : PooledRows.Cell → ℕ → ℚ)
   exact mul_le_mul_of_nonneg_left step (by
     unfold Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.scale Load.commonPrice Load.common
     positivity)
-#print axioms directGap
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

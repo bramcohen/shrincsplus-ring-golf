@@ -66,6 +66,4 @@ theorem suffix_of_salt {z : MachineState} {n : ℕ} (hn : n < 2^25)
   rw [← eq]
   exact suffix_of_verify ok
 
-#print axioms suffix_of_verify
-#print axioms suffix_of_salt
 end Alias29.U2752.SignerLog.CapIssue

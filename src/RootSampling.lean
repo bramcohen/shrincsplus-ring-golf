@@ -106,7 +106,6 @@ theorem marginal (p : Plan S) (g : S → Location → Draw → ℚ) (n : ℕ) (s
   let _ : Nonempty Accepted := ⟨acceptSplit.symm (⟨0, by decide⟩,Classical.arbitrary Draw)⟩
   exact Arbitrary.marginal (fun s => gate (p.carry s)) acceptSplit p.keep p.next g n s
 
-#print axioms marginal
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.RootInput.Scan
 
@@ -187,8 +186,6 @@ theorem conditional (q : ℕ) (s : S) (h : S → ℚ)
   rw [separated p commit fuel q s h (fun xs => f (fun i => unpack U (xs i))),
       mul_div_cancel_left₀ _ ok,RootInput.helpers]
 
-#print axioms separated
-#print axioms conditional
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.RootInput.Scan
 
@@ -232,7 +229,5 @@ theorem uniqueSalt (r : Fin (2^92)) : Function.Injective (salt r) := by
   intro i j h
   unfold salt at h
   exact Fin.ext (congrArg (@Fin.val (2^92)) (add_left_cancel h))
-#print axioms rows
-#print axioms uniqueSalt
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.RootInput.Scan

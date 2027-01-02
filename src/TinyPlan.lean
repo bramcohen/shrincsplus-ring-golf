@@ -117,6 +117,5 @@ theorem validPhysical {seven : Bool} (h : ordinaryTarget x seven) : validPlan t 
     change 41≤n at m
     exact w (noFinal v x n (by omega) u.2.2 c h.1 h.2.1)
 
-#print axioms validPhysical
 end
 end Short2755.Primary.Trio.Track.Block

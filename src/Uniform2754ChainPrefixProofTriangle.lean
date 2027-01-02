@@ -153,7 +153,5 @@ theorem keptAt (C : Switches) (S : Sheet) (i : Bool) (w : Window)
   simp only [nextSheet,useFine,usePool,hw,if_true,
     show w.k+(w.x+w.y+w.z) ≤ n by omega,keepRowsEq,poolRowsEq]
 
-#print axioms keptAt
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel

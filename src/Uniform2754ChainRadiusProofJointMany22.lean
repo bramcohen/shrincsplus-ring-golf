@@ -25,13 +25,10 @@ def tariff (b s p D y γ : Nat) :=
   let unit := 2^500*(2^42)^44*den*2048^88
   (weight b s p D y γ * 2^320 + unit - 1) / unit
 
-
 def sampleSmall := eval% tariff 4 2 1 2 1 1
 theorem small_ok : verified 4 2 1 2 1 1 sampleSmall := by unfold verified;decide +kernel
 def sampleLarge := eval% tariff 16 2 1 8 1 3
 theorem large_ok : verified 16 2 1 8 1 3 sampleLarge := by unfold verified;decide +kernel
 #eval sampleSmall
 #eval sampleLarge
-#print axioms small_ok
-#print axioms large_ok
 end RadiusMini.Many

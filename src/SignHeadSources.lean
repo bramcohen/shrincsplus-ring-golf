@@ -46,5 +46,4 @@ theorem sources (w : HeadTrail pr) (data : Inputs pr)
   · exact w.fits data hit k i here hi c
   exact earlier i (by omega)
 
-#print axioms sources
 end Alias29.U2752.Signer.Scan.Attached.Route.HeadTrail

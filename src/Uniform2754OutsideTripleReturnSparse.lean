@@ -94,8 +94,5 @@ theorem half_child {X : Type} {p : X → Path} {S T : Finset X} {b : Bool}
   · exact (fixed x (s hx)).trans (fixed y (s hy)).symm
   exact (a x hx y hy).2 i lt u
 
-#print axioms free_count
-#print axioms ticket_site
-#print axioms half_child
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Returns

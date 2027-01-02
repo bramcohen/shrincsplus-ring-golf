@@ -51,6 +51,5 @@ theorem layout_image : layouts = univ.image layoutOf := by
 theorem layouts_card : layouts.card = fieldCount := by
   rw [layout_image,card_image_of_injective _ layout_inj,card_univ]
   simp only [FieldTable,Fintype.card_pi,Fintype.card_fin,fieldCount]
-#print axioms layouts_card
 end
 end Alias29.U2754.Images

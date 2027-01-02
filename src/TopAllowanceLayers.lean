@@ -146,7 +146,5 @@ theorem east_paid : Peak (sample eastShape) (cost (sheet east)) :=
   join 256 1492 7183 mixed1_paid short1_paid (by decide)
     (by decide) safe1492 east_ok (by decide)
 
-#print axioms west_paid
-#print axioms east_paid
 end
 end Uniform2752.Top.Allowance

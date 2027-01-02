@@ -61,7 +61,5 @@ theorem owner_values (a : Bundle w) (z : Pads)
   intro i _
   exact congrArg merkleNodeOf (owner_lookup w a z i)
 
-#print axioms half_values
-#print axioms owner_values
 end
 end Uniform2754.Calls.Wire

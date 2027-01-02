@@ -33,7 +33,5 @@ theorem plan (z c₆ c₇ c₈ : ℚ)
   refine ⟨hm, le_trans ?_ (show 10449/10^6 ≤ RootGame.Gain.limitAt true tightG by decide +kernel)⟩
   unfold three at rest
   linarith only [rest,p₆,p₇,p₈,extra]
-#print axioms separate
-#print axioms plan
 end
 end Short2755.Primary.RootSize

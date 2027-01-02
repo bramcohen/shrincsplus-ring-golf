@@ -75,7 +75,4 @@ theorem first_pass_room (work : n+b ≤ 700000000) (credit : xs.length ≤ 11500
   apply le_trans _ (show 14804834845 ≤ CYCLE_LIMIT by decide +kernel)
   omega
 
-#print axioms Ordered.run
-#print axioms Ordered.loss
-#print axioms first_pass_room
 end Alias29.U2752.LogCap.OwnerPass

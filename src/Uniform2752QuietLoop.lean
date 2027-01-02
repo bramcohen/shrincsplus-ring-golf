@@ -46,6 +46,4 @@ theorem darkDeficitLoop_fst (k0 : ℕ) (st : ℕ × List InjBound) : ∀ n : ℕ
   | succ n ih =>
     rw [darkDeficitLoop_succ, darkDeficitStep_fst, totalSeq, ih]
 
-#print axioms darkDeficitLoop_succ
-#print axioms darkDeficitLoop_fst
 end Uniform2754.ChainDetailed.Product.DarkSurvival44

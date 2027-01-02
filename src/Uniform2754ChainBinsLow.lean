@@ -95,6 +95,5 @@ theorem fromHist {lowTable : Low} {v : Bank} (u : ℕ)
       (Nat.le_of_lt_succ (mem_range.mp hi)))) (by positivity))
     (by unfold survivalCost bound;positivity)
 
-#print axioms fromHist
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

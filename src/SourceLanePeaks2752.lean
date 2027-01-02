@@ -72,11 +72,6 @@ theorem rearPeak_eq (E : Catalogue) (v : Mask) (j b c : ℕ) :
   rw [← peak_eq]
   simp only [dTick_eq]
 
-#print axioms aTick_eq
-#print axioms dTick_eq
-#print axioms peak_eq
-#print axioms frontPeak_eq
-#print axioms rearPeak_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

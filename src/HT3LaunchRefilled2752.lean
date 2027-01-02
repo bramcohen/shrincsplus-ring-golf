@@ -192,8 +192,4 @@ theorem Prepared.advance (a : Prepared m h s x z) (r : Loaded m h seed ra sp s) 
   obtain ⟨y,k,path,out⟩ := a.refill r same
   exact ⟨y,182+k,a,LeafAll.price_eq path rfl (by omega) rfl,out.marks,.inl ⟨same,k,rfl,out⟩⟩
 end
-#print axioms Refilled.price
-#print axioms Prepared.refill
-#print axioms Continued.cost
-#print axioms Prepared.advance
 end Alias29.U2752.HT3.Launch.Group

@@ -127,8 +127,6 @@ theorem localFour_bill_le (choose : Guide) (cut : ℕ) (j : Band) :
   unfold limitedRow
   exact min_le_min (localFour_le_left choose k n d m g r z) le_rfl
 
-#print axioms bill_mono
-#print axioms localFour_bill_le
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

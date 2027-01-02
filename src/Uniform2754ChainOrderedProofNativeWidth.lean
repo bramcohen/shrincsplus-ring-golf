@@ -12,7 +12,6 @@ open Reentry.Uniform2754.HighSource.Return.OrbitBill
 open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 
-
 open Reentry.Uniform2754.HighSource
 
 theorem independent (p : Fin 44) (lo : 32 ≤ p.val) (k : Fin 3) :
@@ -38,7 +37,6 @@ theorem sharedBill (p : Fin 44) (lo : 32 ≤ p.val) (k : Fin 3) (n : ℕ)
     totalBill k p tag (n:=n) = totalBill 0 p tag := by
   funext g
   simp only [totalBill,lastBill,quotation,amount,sharedCeiling p lo k]
-#print axioms sharedBill
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

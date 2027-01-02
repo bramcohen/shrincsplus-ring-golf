@@ -49,6 +49,5 @@ theorem physicalLow (p : Prices exactRows)
   rw [splitTotal]
   exact add_le_add (add_le_add three complete) incomplete
 
-#print axioms physicalLow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical

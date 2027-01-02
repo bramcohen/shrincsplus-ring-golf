@@ -74,9 +74,4 @@ theorem Entry.segment (e : Entry s k m x) :
     exact .weaken (.steps steps (.steps denied.steps (.stop denied.halt (by rw [denied.mode]; rfl))))
       le_rfl (by have := cost (x/33536); omega)
 
-#print axioms Entry.advance
-#print axioms Entry.reject
-#print axioms Entry.invalid
-#print axioms Entry.packed
-#print axioms Entry.segment
 end Alias29.U2752.Verifier.PathDivide

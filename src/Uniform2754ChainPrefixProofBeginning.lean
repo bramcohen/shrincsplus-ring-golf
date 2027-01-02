@@ -11,19 +11,10 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
-
 namespace Mixed
-
 
 namespace Packed
 open _root_.Alias29.Radix
-
-
-
-
-
-
 
 def beginning (u n : ℕ) (Q : Table) :=
   ∑ k ∈ range (n+1), n.choose k * ((u-1)^(n-k) * Q false false (origin k))
@@ -36,7 +27,6 @@ theorem beginningEq (u n s : ℕ) (Q : Table) :
 def rootCharge (u n : ℕ) (b : Fin 11) (C : Coarse.Cuts) (T : Page) :=
   beginning u n (atBlock u n b C T 0).detailed
 
-#print axioms beginningEq
 end Packed
 end Mixed
 end
@@ -55,29 +45,22 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Uniform2754.HighSource
 open Reentry.Paired Reentry.Paired.Forest
 
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket atTime free live)
 
-
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket)
 local notation "creditS" => Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.credit
 
-
 variable {b : Fin 11} {c : ℕ} {p : Fin 44} {m : Fin 9} {K : Type} [DecidableEq K]
-
-
 
 open Reentry.Paired.Forest.Single
 open Reentry.Paired.Forest.Single.Prefix
 open Mixed.Coarse
 
-
 open Mixed
-
 
 open Mixed.Packed
 
@@ -99,7 +82,6 @@ theorem compute {i : Fin 28} (lo : 32 ≤ p.val) (eq : 4*b.val+c=p.val) (hc : c<
   rw [Packed.rootCharge,←beginningEq]
   exact r.valid lo
 
-#print axioms compute
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

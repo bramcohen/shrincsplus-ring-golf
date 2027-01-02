@@ -120,10 +120,5 @@ theorem den_q_zero (w : WitnessV2 k 0 j) : witnessDen k w = 1 := by
 
 theorem no_slot_maps : IsEmpty (Fin 4 → Fin 0) := ⟨fun f => (f 0).elim0⟩
 
-#print axioms pair_slots
-#print axioms pair_slots_of_valid
-#print axioms active_q_zero
-#print axioms npend_q_zero
-#print axioms den_q_zero
 end
 end Uniform2754.ChainDetailed.Product

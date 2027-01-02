@@ -83,7 +83,5 @@ theorem boostedRate (v x : Path) (n j : ℕ) (h : n+1+j<44)
     rw [boost,if_pos ⟨by omega,s⟩]
     exact t.2.2.trans (mul_le_mul_of_nonneg_right (by split <;> norm_num) (by split <;> norm_num))
 
-#print axioms firstTrigger
-#print axioms boostedRate
 end
 end Short2755.Primary.Trio.Track

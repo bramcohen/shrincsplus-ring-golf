@@ -73,7 +73,6 @@ theorem unflip (j d : ℕ) (m : Fin (d+1) → Bool) (u : Fin 44 → Bool) :
   unfold flipBits
   split <;> simp
 
-
 def flipTicket (k : Fin 3) (j d : ℕ) (r : Ticket) (m : Fin (d+1) → Bool) :=
   (draw k).symm (((draw k r).1.1,flipBits j d m (draw k r).1.2),(draw k r).2)
 
@@ -115,7 +114,6 @@ theorem moves_word (k : Fin 3) {j d : ℕ} (endpt : j+d < 44)
     dif_neg (show ¬(j < j ∧ j ≤ j+d) by omega),ix]
   cases (draw k x.1).1.2 ⟨j+1+a.val,h⟩ <;> cases (draw k x.1).1.2 ⟨j,l⟩ <;>
     cases m a <;> decide
-
 
 /-- Average a fixed route's word on the original ticket and an independent
 exit bit. No conditioning on the realized route is used. -/

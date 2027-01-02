@@ -60,8 +60,6 @@ theorem Inventory.selected {h : Hash} (a : Inventory t) (walk : WalkReturn h r t
     exact ⟨ptr out.mem (rows.1 (before.outputs 2 le_rfl (by decide)) i out.first.left),
       ptr out.mem (rows.2 (before.outputs 3 (by decide) (by decide)) j out.first.right)⟩
 
-#print axioms Inventory.congr
-#print axioms Inventory.selected
 end Alias29.U2752.SignerLog.HT3Walk
 
 namespace Alias29.U2752.SignerLog.HT3Walk
@@ -80,8 +78,6 @@ theorem childBelow {lo hi : Word} {a : BitVec 256}
   rw [Signer.TopTokens.child,BitVec.toNat_setWidth_of_le (by decide),BitVec.toNat_append,
     ← Nat.shiftLeft_add_eq_or_of_lt lo.isLt,Nat.shiftLeft_eq]
   omega
-
-#print axioms childBelow
 
 theorem initialInventory {s : MachineState} {seed : BitVec 128} {h : Hash} {ra sp : Word}
     (a : HT3.Launch.Loaded .sign h seed ra sp s) : Inventory s := by
@@ -129,5 +125,4 @@ theorem initialInventory {s : MachineState} {seed : BitVec 128} {h : Hash} {ra s
     rw [loaded_used a lo hi,(pool j lo hi).2.1] at lt
     omega
 
-#print axioms initialInventory
 end Alias29.U2752.SignerLog.HT3Walk

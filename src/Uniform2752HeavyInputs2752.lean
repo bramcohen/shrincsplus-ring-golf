@@ -35,9 +35,5 @@ theorem heavyInputs_closed : HeavyInputs :=
 theorem hH1_closed : 10^6 * largeBill coreHeavy ≤ 71358/100 :=
   heavyInputs_closed.hH1
 
-#print axioms heavyInputs_of_sweepCap
-#print axioms hH1_of_sweepCap
-#print axioms heavyInputs_closed
-#print axioms hH1_closed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort

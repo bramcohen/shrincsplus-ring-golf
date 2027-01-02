@@ -161,13 +161,5 @@ theorem setupTrace_of_segments {A : Type} {signer : Submission} {sk : SecretKey}
   terminal := terminal_of_guard (segmentLive live0 nextLive) hguard
   dominates := hdom
 
-#print axioms listBlocks_append
-#print axioms compBlocks_eq_listBlocks
-#print axioms root_blocks_eq_listBlocks
-#print axioms setup_of_builder_scan
-#print axioms terminal_of_guard
-#print axioms frozen_of_segments
-#print axioms setupTrace_of_segments
-
 end
 end Alias29.U2752.LogCap.Price

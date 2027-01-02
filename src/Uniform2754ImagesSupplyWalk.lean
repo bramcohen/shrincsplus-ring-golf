@@ -42,5 +42,4 @@ theorem serveWalk (xs : List (V × V)) (k : ℕ) (d : Cursor V) (e : supplies r 
         change resumeCursor r get c i = some (xs.take i,m) at t
         rw [t]
         rfl
-#print axioms serveWalk
 end Uniform2754.Calls.Stream

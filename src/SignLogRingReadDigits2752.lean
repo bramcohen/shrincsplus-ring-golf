@@ -80,8 +80,4 @@ theorem Retained.menuDegrees (r : Retained x d₀ w₀ z₀ s i) (f : Front x d 
   · exact r.rowDigit f launch 0 (by decide)
   · exact r.rowDigit f launch 1 (by decide)
 
-#print axioms suffixRead
-#print axioms decodedRead
-#print axioms Retained.rowDigit
-#print axioms Retained.menuDegrees
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

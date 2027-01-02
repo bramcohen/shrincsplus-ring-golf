@@ -62,7 +62,6 @@ theorem entryAt (b : ℕ) (Y : ℕ → ℕ → Channel) (i : ℕ) :
   rw [mem_range] at hp hD
   exact if_neg (by omega)
 
-
 def packedLane (n b s p D : ℕ) (d : Fin 4) (l : Mask) (m : Fin 16) (x : ℕ) :=
   basisPack (n-s-b) D (b-p-D)
     (laneTickets n b s p D d l (Bands.Cohorts.ChainRim.masked m)) (packedRank s p m) x
@@ -125,7 +124,6 @@ theorem certifiedCold {w : Window} {E L b s : ℕ} {freq : Code → ℕ} {l : Ma
   have hc := cert p hp D hd
   exact (Nat.mul_le_mul_right _ (sum_le_sum fun m _ =>
     rowUpper lim add hi d l m B (hc.1 m))).trans hc.2
-#print axioms certifiedCold
 end Joint
 end LatePair
 end Duty

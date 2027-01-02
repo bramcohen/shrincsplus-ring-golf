@@ -26,5 +26,4 @@ theorem Submission.run_output_of_success (submission : Submission) (hash : Hash)
   rw [Submission.run_output_eq]
   simp [h]
 
-#print axioms Submission.run_output_eq
 end ShrincsGolf

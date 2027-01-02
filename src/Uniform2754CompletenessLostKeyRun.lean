@@ -107,6 +107,4 @@ theorem completeness_of_lost_key_run (s : Submission)
     show Fintype.card Message = 2 ^ 256 from Fintype.card_bitVec 256,
     Nat.cast_pow, Nat.cast_ofNat]
 
-#print axioms completeness_of_lost_key_run_sum
-#print axioms completeness_of_lost_key_run
 end ShrincsGolf.Submission

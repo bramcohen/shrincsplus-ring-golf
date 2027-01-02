@@ -128,5 +128,4 @@ theorem clear_to_seek (pc : s.pc = 0x6d8c) (base : s.getReg .x2 = 0x18d0)
     refine (g p ne ⟨?_,.inl (by omega),.inl (by omega)⟩).trans (m p (.inl (by omega)))
     rintro rfl; exact absurd hi (by decide)
 
-#print axioms clear_to_seek
 end Alias29.U2752.Signer.Scan.Stores.Owner

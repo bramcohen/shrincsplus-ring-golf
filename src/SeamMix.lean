@@ -56,7 +56,5 @@ theorem feeding (x : Phys) (v : Path) :
   rw [Block.atFeeds _ _ _ (by decide),Block.sameParent,Fin.ext_iff]
   rfl
 
-#print axioms mix
-#print axioms feeding
 end
 end Short2755.Primary.Trio.Track.Price

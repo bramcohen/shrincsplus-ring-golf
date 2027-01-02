@@ -67,5 +67,4 @@ theorem finish (h : Site b i) (installed : CodeAt SignerLog.image (loc b (i+54))
   · rw [destination,if_pos z]; rfl
   · rw [if_pos z]; rfl
 
-#print axioms finish
 end Alias29.U2752.OwnerMatched.Meter

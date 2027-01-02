@@ -143,15 +143,4 @@ theorem Span.floor (x : Span h s t a)
   obtain ⟨_,_,le⟩ := x.peel ok
   exact (Nat.le_add_right _ _).trans le
 
-#print axioms length_calls
-#print axioms ordered_split
-#print axioms raw_split
-#print axioms Span.refl
-#print axioms Span.weaken
-#print axioms Span.trans
-#print axioms Span.steps
-#print axioms Span.hash
-#print axioms Span.ofPath
-#print axioms Span.peel
-#print axioms Span.floor
 end Alias29.U2752.SignFloor

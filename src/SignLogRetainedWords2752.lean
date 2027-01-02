@@ -105,18 +105,5 @@ theorem Retained.quotient (r : Retained x d w z s i)
     (p : RootWordsAt x.roots x.old) : r.wire.top.val = Top.quotient x.across :=
   (f.topTriple l k).trans (l.quotient p)
 
-#print axioms Paid.along
-#print axioms Paid.across
-#print axioms Retained.wire
-
-#print axioms Paid.rootWords
-#print axioms RootWordsAt.boot
-#print axioms RootWordsAt.move
-#print axioms RootWordsAt.saved
-#print axioms RootWordsAt.walk
-#print axioms Front.topTriple
-#print axioms topOffset
-#print axioms Launch.quotient
-#print axioms Retained.quotient
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

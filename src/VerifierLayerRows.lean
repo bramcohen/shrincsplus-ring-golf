@@ -82,7 +82,4 @@ theorem Rows.constants (d : Rows s) (l : Fin 4) :
   revert l
   decide +kernel
 
-#print axioms initial
-#print axioms Rows.keep
-#print axioms Rows.constants
 end Alias29.U2752.Verifier.LayerDraw

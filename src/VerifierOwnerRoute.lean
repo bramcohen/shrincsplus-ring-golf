@@ -85,7 +85,4 @@ theorem Route.packet (r : Route s a) (x y : Fin (2^129))
     Matches s (Root.mk (location a) (site a) x y) :=
   ⟨r.position,r.index,left,right⟩
 
-#print axioms Route.of_unpack
-#print axioms Ready.route
-#print axioms Route.packet
 end Alias29.U2752.Verifier.OwnerRoot

@@ -100,7 +100,6 @@ theorem closeOuter (k : Fin 3) (n : ℕ) (hi : m.val < 8) :
   next no =>
     have zero (c : Col) : F (finishColumn k x c) b=0 := if_neg (fun q => no (closeExtract k x b c hi q).1)
     simp only [zero,avgConst,le_refl]
-#print axioms closeOuter
 
 def shortBatch (U : Fin n → Finset Ticket) (k : Fin 3) (y : Ticket) :=
   ∑ a ∈ Fintype.piFinset U, shortGuard k y a
@@ -145,6 +144,5 @@ theorem closeRegions (hn : 0<n) (q : SamePast k p.val x y) (same : Event.digits 
     exact (Cover.Band.Trail.after _ old.2.choose_spec.1 _ hu).1.2.2.2
   exact sum_nonneg fun _ _ => sum_nonneg fun _ _ => nn ..
 
-#print axioms closeRegions
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

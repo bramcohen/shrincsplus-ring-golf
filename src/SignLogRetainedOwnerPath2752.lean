@@ -89,9 +89,5 @@ theorem OwnerView.parent (view : OwnerView x A c L s) (eq : h = height x.p)
   obtain ⟨lo,_,hi⟩ := paidRange x le
   exact view.origins.inner view.lane.layout (by omega) (by rw [eq]; exact hi (by omega)) slot
 
-#print axioms OwnerAt.selected
-#print axioms OwnerView.atPair
-#print axioms OwnerView.tipSite
-#print axioms OwnerView.parent
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 end

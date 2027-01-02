@@ -74,7 +74,5 @@ theorem prefixBudget (lim : w.cap ≤ 71761947897)
   rw [RootGame.mul,RootGame.mul,Nat.cast_add,Nat.cast_pow,Nat.cast_ofNat] at h
   rw [le_div_iff₀ (by positivity),mul_comm]
   exact h.trans (mul_le_mul_of_nonneg_left raw (by positivity))
-#print axioms prefixUnit
-#print axioms prefixBudget
 end
 end Short2755.Primary.RootGame.CellChoice.Build

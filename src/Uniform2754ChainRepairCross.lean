@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 variable {A : Finset (Fin n)} {a : Fin n → Contacts.Path} {v : DrawRanks n} {r : Fin n → Run}
     {q z : ℕ} {Y : Wide.Repair.Offer (Fin n)}
@@ -51,7 +50,6 @@ theorem tailPrice (q z : ℕ) (w : Contacts.Path) (v : DrawRanks n) (S : Fin n �
   rintro x ⟨k,h,e⟩
   obtain ⟨r,m,g,f,l⟩ := classifyBlock h
   exact ⟨r,mem_filter.mpr ⟨m,fun j p => (k j p).trans f⟩,g,by rw [←l]; exact e⟩
-#print axioms tailPrice
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

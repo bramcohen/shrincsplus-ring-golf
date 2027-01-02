@@ -60,7 +60,5 @@ theorem helpers (U q : ℕ) (f : (Fin q → Choice) → ℚ) :
   let _ : Nonempty Fiber := ⟨⟨⟨0,by decide⟩,⟨0,by decide⟩⟩⟩
   exact (average (draws U q) (fun h => f h.1)).trans (projected f)
 
-#print axioms schedule
-#print axioms helpers
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.RootInput

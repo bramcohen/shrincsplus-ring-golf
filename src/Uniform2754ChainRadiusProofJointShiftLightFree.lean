@@ -56,7 +56,6 @@ theorem quickRead (u b k e l s : ℕ) (hb : b ≤ 7) (hp : k+e+l ≤ 28)
   rw [eq,←upperPoly]
   rw [←upperPoly] at hm
   exact polyExtract hm (by simp [populationSize,lanes];omega)
-#print axioms quickRead
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
@@ -74,41 +73,26 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
 
-
-
-
-
-
-
 open _root_.AgeWords
-
 
 open Paired.RapidRank
 def rawGroup (u b q : ℕ) (w : Window) (i j : Bool) (M : ℕ → ℕ)
@@ -141,7 +125,6 @@ theorem rawRead (C u b q : ℕ) (w : Window) (i j : Bool) (M : ℕ → ℕ)
   rw [natRead,slicedEq _ _ _ _ _ _ _ _ _ _ _ _ hc hb hp hs,if_neg (Nat.not_le.mpr hn)]
   rw [rawPoly] at safe ⊢
   exact polyExtract safe (by omega)
-#print axioms rawRead
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

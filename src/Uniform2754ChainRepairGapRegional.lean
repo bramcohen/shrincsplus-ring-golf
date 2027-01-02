@@ -45,7 +45,6 @@ theorem localCover (P : Ticket → Bucket n → Prop) {c : ℚ} (hc : 1 ≤ c) (
   unfold avg
   exact div_nonneg (sum_nonneg fun _ _ => probNN _) (by positivity)
 
-#print axioms localCover
 end Grouped
 namespace Forest
 variable {j : ℕ} {i : Fin 63} {J : Type} (F : Roster n k j i J)
@@ -62,7 +61,6 @@ theorem regional (P : Ticket → Bucket n → Prop)
   exact ⟨z,mem_univ _,le_rfl,p,q,(F.node a).coherent x _ p (spec F z).2.2.choose_spec.1,
     h,follows n j i k x y h⟩
 
-#print axioms regional
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

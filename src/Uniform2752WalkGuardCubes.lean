@@ -47,8 +47,4 @@ theorem cubesAll : ∀ k, k ≤ 28 →
     CubeAt WarmCore.Cube64B1.data k ∧ CubeAt WarmCore.Cube16B7.data k :=
   fun k hk => ⟨cube16B1 k hk, cube32B1 k hk, cube64B1 k hk, cube16B7 k hk⟩
 
-#print axioms cube32B1
-#print axioms cube64B1
-#print axioms cube16B7
-#print axioms cubesAll
 end WarmCore.Intake.Light

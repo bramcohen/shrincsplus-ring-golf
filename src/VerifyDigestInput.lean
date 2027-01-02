@@ -86,8 +86,4 @@ theorem Ready.post (ready : Ready im input r s) (a : BitVec 256) :
     rfl
   · exact (Pack.read_iff _ 4160 4 a (by decide) (by decide)).mpr (ready.call.answer a)
 
-#print axioms retain
-#print axioms Ready.of_initial
-#print axioms Ready.call
-#print axioms Ready.post
 end Alias29.U2752.VerifyDigest

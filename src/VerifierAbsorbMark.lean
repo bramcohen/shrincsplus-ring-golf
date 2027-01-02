@@ -88,5 +88,4 @@ theorem mark (a : Live s u l v g i.val ys) (hi : i.val < g.stop) :
       BitVec.sub_zero]
     exact (endpoint a.toControl i).1
 
-#print axioms mark
 end Alias29.U2752.Verifier.Absorb

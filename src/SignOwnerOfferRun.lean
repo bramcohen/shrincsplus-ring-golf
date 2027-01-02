@@ -74,8 +74,4 @@ theorem missed (pc : s.pc = h.pc 55) (ctrl : s.getReg .x3 = 0x100000)
   obtain ⟨t,e,p,x,b,g,m⟩ := miss_return pc ctrl ra
   exact ⟨t,.steps e,⟨p,x⟩,b,g,m⟩
 
-#print axioms issued_bounded
-#print axioms issued
-#print axioms unpaid
-#print axioms missed
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Callback

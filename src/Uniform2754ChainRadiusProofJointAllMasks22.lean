@@ -84,7 +84,6 @@ theorem profileAllMasks22 {w : Window} {E L : ℕ} {freq : Code → ℕ}
   coldMask22 ok eb ea (covered22 m) hl (tableDefault 22 0 m 8 0 8 0)
     compressedRank22 Narrow.Carry.pilotRank (fromPayments payments22)
 
-#print axioms profileAllMasks22
 end Joint
 end LatePair
 end Duty

@@ -27,7 +27,6 @@ theorem compBlocks_eq_calls_add {α : Type} (h : Hash) (p : OracleComp HashSpec 
     rw [ih]
     omega
 
-#print axioms compBlocks_eq_calls_add
 end Alias29.Contest
 
 namespace ShrincsGolf
@@ -75,7 +74,4 @@ theorem Submission.honest_sign_le_calls_add (s : Submission) (h : Hash)
     rw [s.honest_sign_charge_of_reached h sk m pk hk, s.run_compressions h .sign (sk, m),
       Riscv.execute_compressions, sim.compBlocks_eq h, compBlocks_eq_calls_add]
 
-#print axioms Riscv.execute_compressions
-#print axioms Submission.run_compressions_eq_calls_add
-#print axioms Submission.honest_sign_le_calls_add
 end ShrincsGolf

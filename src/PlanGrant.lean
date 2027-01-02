@@ -83,6 +83,5 @@ theorem grantValue (t : Fin 14) (h : ordinaryTarget x seven) (w : Word) :
     simp only [power,z.1,z.2]
   · rfl
 
-#print axioms grantValue
 end
 end Short2755.Primary.Trio.Track.Block

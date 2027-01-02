@@ -579,8 +579,6 @@ theorem middle_bound_of_tables {k : Fin 3} {q z u d : ℕ} {early mid : List Ret
     exact hw.trans h.middle_cap
   exact FirstCover.middle_row lo hiq hq hbud
 
-#print axioms first_bound_of_tables
-#print axioms middle_bound_of_tables
 end CellData
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b

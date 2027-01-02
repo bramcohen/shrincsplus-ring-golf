@@ -427,5 +427,4 @@ theorem bucketLoop (f : Front x e w target y z a b) (launch : Launch x e w)
   loop f launch init tree cont room l r ys .start held st
 end
 
-#print axioms bucketLoop
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Reload

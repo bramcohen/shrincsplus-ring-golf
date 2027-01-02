@@ -101,7 +101,6 @@ theorem jointValid1 (W : Library) (ready : W.Ready) :
   rw [nextMarks well hr 7 rfl m tr.ne']
   exact bound.trans (le_max_right ..)
 
-
 theorem plainChecks_localFour_joint (W : Library) (ready : W.Ready) :
     ∀ j : Band,j.val < 3 → ∀ i n,3 ≤ n → n ≤ 28 → ∀ d,
     Cohorts.Offset.PlainChecks (Event.width i) 26 d (localFour ChainRim.guide i n d) j (joint W n d) :=
@@ -118,8 +117,5 @@ theorem fourCheck_joint (W : Library) (ready : W.Ready) :
     Cohorts.Offset.FourCheck ChainRim.guide i n d j (joint W n d) :=
   fun j hj i n lo hi d => Cohorts.Offset.fourCheck_of_guide1 _ (jointValid1 W ready j hj i n lo hi d)
 
-#print axioms jointValid1
-#print axioms plainChecks_localFour_shared
-#print axioms fourCheck_joint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Temperature

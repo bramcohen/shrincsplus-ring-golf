@@ -59,12 +59,6 @@ theorem launch (U n a i : ℕ) (cfg : (U=16 ∧ n=128) ∨ (U=32 ∧ n=64))
     (ha : a < U) (hi : i < n) : pos 0 11 (a*n+i) = a*n+i := by
   simp only [pos,Nat.mul_zero,zero_add]
   rcases cfg with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> omega
-#print axioms cull
-#print axioms tree
-#print axioms hole
-#print axioms full
-#print axioms contacts
-#print axioms launch
 -- Remove a seed-dependent coordinate shift before projecting to 512.
 def normalize (s d x : ℕ) := (x+2049-(2^d*s)%2049)%2049
 theorem recover (s d i : ℕ) : normalize s d (pos s d i) = pos 0 d i := by
@@ -88,7 +82,4 @@ theorem separation (s d j t p q u v : ℕ) (fit : 2^j*t ≤ 2049)
     (e : ((2^d*s+p)*t+u)%2049 = ((2^d*s+q)*t+v)%2049) :
     p=q ∧ u=v := contiguous _ _ _ _ _ _ _ fit hp hq hu hv e
 
-#print axioms exitInvariant
-#print axioms rawExit
-#print axioms separation
 end Placement.Trace

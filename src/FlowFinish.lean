@@ -42,7 +42,5 @@ theorem roundedFallback
         Assemble.Remaining a p w (z w) (Assemble.pull (score (layout ν bad)) π) other b) :
     p ≤ q * (targetRate/2^127) := by
   exact edgeFallback q lo hi p z pos hz hm out ((quoteLedger c s z reg a b d).trans hp) game
-#print axioms roundedFinish
-#print axioms roundedFallback
 end
 end Short2755.Primary.RootGame.CellChoice

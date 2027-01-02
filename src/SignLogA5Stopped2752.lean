@@ -72,7 +72,4 @@ theorem BootProof.Returned.cover (ret : BootProof.Returned sk m h p tree)
     gaveUpCap (jobPhys (mark p) (visit sk m)) m (tailEntry sk m) h = true :=
   (gaveUpCap_iff_stopped _ _ _ _).mpr (ret.stops pair miss)
 
-#print axioms BootProof.Returned.initialB
-#print axioms BootProof.Returned.stops
-#print axioms BootProof.Returned.cover
 end Alias29.U2752.LogCap

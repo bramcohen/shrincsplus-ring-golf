@@ -16,7 +16,5 @@ theorem statefulGood (h : Draw) (e : ¬exception w p (x (packets h)) h) :
     statefulFail w p x r (packets h) = failAt w p x r (packets h) := by
   have q := (new_exception w p (x (packets h)) (fun _ => 0) h).not.mpr e
   simp only [statefulVisit,statefulFail,stateAt,chargeAt,failAt,restrictPackets,stateVisitGood _ _ _ _ _ q,and_self]
-#print axioms statefulBase
-#print axioms statefulGood
 end
 end Uniform2754.Calls.Wire.Opening

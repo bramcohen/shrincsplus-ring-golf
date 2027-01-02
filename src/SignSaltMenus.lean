@@ -86,9 +86,4 @@ theorem Search.third_salt (r : Search A old d p n b s v) (q : Hash)
   intro t out
   exact ⟨0,.next ⟨out,⟨out.owner_inputs.records f⟩⟩⟩
 
-#print axioms OwnerInputs.records
-#print axioms FirstPair.owner_inputs
-#print axioms AfterPair.owner_inputs
-#print axioms Third.owner_inputs
-#print axioms Search.third_salt
 end Alias29.U2752.Signer.Scan.Attached.Route

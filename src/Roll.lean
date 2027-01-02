@@ -65,6 +65,5 @@ theorem rollBound (v x : Path) (limit k m j : ℕ) (prev : Option ℕ) (win : m+
       intro a
       exact noMark v x _ _ _ (history (by omega)) (fun c => e ⟨by omega,c⟩)
 
-#print axioms rollBound
 end
 end Short2755.Primary.Trio.Track

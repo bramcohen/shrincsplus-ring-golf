@@ -85,12 +85,5 @@ theorem KeptHead.topTreeZero (head : KeptHead r) : Verifier.DrawEntry.tree r.a 3
   unfold Keys.pos
   omega
 
-#print axioms topCounts
-#print axioms topLength
-#print axioms topInterval
-#print axioms topParentOffset
-#print axioms Retained.topLeaf
-#print axioms Retained.topKey
-#print axioms KeptHead.topTreeZero
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

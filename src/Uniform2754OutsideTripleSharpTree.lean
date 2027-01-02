@@ -66,7 +66,5 @@ theorem keepDiscount {q c j m n : ℕ} (hq : 0 < q) (small : c+j ≤ q)
   nlinarith only [mul_le_mul_of_nonneg_left e
     (by positivity : (0:ℚ) ≤ (c:ℚ)+j)]
 
-#print axioms serial
-#print axioms keepDiscount
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Age

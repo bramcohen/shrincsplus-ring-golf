@@ -12,5 +12,4 @@ theorem indices (q b s A i j t k : Nat) (hs : s+b ≤ q) (ha : A ≤ b)
   dsimp only
   omega
 
-#print axioms indices
 end SourceLaneIndices2752

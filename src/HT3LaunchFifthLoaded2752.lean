@@ -44,7 +44,4 @@ theorem signer_fifth_seek (sk : SecretKey) (msg : Message) (h : Hash) :
   exact ⟨t,v,w,u,z,_,_,k,LeafAll.join front path,by omega,by omega,r,a,b,path,out,
     marks.trans (Retained.skip ⟨_,1,path⟩ marks.bound out.marks)⟩
 
-#print axioms Loaded.fifth_seek
-#print axioms keygen_fifth_seek
-#print axioms signer_fifth_seek
 end Alias29.U2752.HT3.Launch

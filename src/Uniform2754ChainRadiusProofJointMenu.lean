@@ -58,7 +58,6 @@ theorem foldScale (a : ℚ) (F : Rows) :
 theorem foldZero : fold freq m t W (fun _ => 0) = 0 := by
   simpa only [zero_mul] using foldScale freq m t W 0 (fun _ => 0)
 
-
 open Polynomial
 
 def slide (ctx : Context) (q : ℕ) (p : ℕ → ℚ[X]) (u : ℕ → ℕ → ℚ[X]) :=
@@ -109,7 +108,6 @@ theorem foldBill (c : Cell) (q : ℕ) (d : Fin 4) (l v : Mask) (s : Selection)
   refine (foldSum freq m t W ([.short,.early,.late] : List Region).toFinset (fun b cs => together {c.ctx with blocks:=cs} q (p b) (u b))).trans ?_
   exact sum_congr rfl fun b _ => folded freq m t W c.ctx q (p b) (u b)
 
-#print axioms foldBill
 end Joint
 
 end LatePair

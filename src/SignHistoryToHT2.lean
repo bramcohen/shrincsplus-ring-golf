@@ -60,5 +60,4 @@ theorem Live.to_ht2 (live : Live entry h mark inv (n+1) (k+1) st s)
   exact ⟨u,v,_,_,decode.trans walk,by omega,by omega,hit,out,
     fun x hx => (out.keep x hx).trans (hit.keep x hx)⟩
 
-#print axioms Live.to_ht2
 end Alias29.U2752.Signer.Scan

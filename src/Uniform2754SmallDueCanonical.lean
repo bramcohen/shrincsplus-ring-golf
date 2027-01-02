@@ -60,7 +60,6 @@ theorem canonical (u : ℕ) (d : Fin 4) (h : Paired.History2754Arrival.domain 7 
     (fun _ m => priceCode u d m) ten (by decide +kernel)
   rw [e] at a
   exact a
-#print axioms canonical
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

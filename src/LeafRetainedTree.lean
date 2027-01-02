@@ -67,7 +67,4 @@ theorem all_marks (q : Range h s t 0 389340 n)
     ∃ v, Visit h s t n f d k v ∧ read t (LeafMark.index f d k) = live v :=
   q.stored f d k hf hd hk (Nat.zero_le _) (index_lt hf hd hk)
 
-#print axioms tree
-#print axioms signer
-#print axioms all_marks
 end Alias29.U2752.Retained

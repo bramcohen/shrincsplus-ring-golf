@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {F G : ℕ → ℚ}
@@ -68,7 +67,6 @@ theorem evolveAppend (s : ℕ) (x y : List Wide.Ticket) (f : ℕ → ℚ) :
     funext i
     rw [evolvePlus,evolveScale,evolveScale]
     simp only [Nat.add_right_comm i 1]
-#print axioms evolveAppend
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

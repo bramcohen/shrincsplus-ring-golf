@@ -29,5 +29,4 @@ theorem selected_of_joined {z s y : MachineState} {h : Hash} {m : Message}
     SelectedAt z h m pk n y :=
   ⟨a,s,r,g,reply,producer_of_fields (a := a) g o unique ⟨P,D,f.cuts rfl⟩⟩
 
-#print axioms selected_of_joined
 end Alias29.U2752.SignerLog.CapIssue

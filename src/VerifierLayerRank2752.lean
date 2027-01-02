@@ -70,8 +70,4 @@ theorem startDecoded {v : Draw.Entry 0} (pc : s.pc = 8176) (e : Input s 0 p)
   refine ⟨u,out,keep,fun fuel => ?_⟩
   rw [rankInstructions, rankCycles, ← Nat.add_assoc 3, ← Nat.add_assoc 3, run]
 
-#print axioms allowances
-#print axioms Decoded.bound
-#print axioms Entry.decode
-#print axioms startDecoded
 end Alias29.U2752.Verifier.LayerDraw

@@ -19,5 +19,4 @@ theorem shared (u v q d : ℕ) (hd : d ≤ 9) : phase u q d = phase v q d := by
 theorem reuse {u q d : ℕ} (hd : d ≤ 3) (T : Tree) (f : ℕ → ℕ)
     (eq : f = Integer.phase u q d) (ok : T.test f = true) :
     T.read f = phase u q d := (cached _ _ _ ok eq).trans (lastThree _ _ _ hd).symm
-#print axioms reuse
 end Alias29.Integer.Recover

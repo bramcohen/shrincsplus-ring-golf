@@ -16,7 +16,6 @@ attribute [local irreducible] footprint seed message index stream
 
 variable {D : Finset Query}
 
-
 theorem not_excluded {mark : Digest.Mark} {fs : History Digest.Place} {a : BitVec 256}
     {p : Digest.Place} (hit : Digest.select mark fs a = some p) (unused : ¬ Digest.used fs p) :
     ¬ Uniform2752.PhysSelect.excluded fs p := by

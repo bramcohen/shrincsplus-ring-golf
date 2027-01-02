@@ -26,9 +26,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
 open Paired.Duty.Numeric
 
 theorem distinctPrefixes :
@@ -77,8 +74,6 @@ theorem singletons (I : Finset (Fin 4)) (L : Fin 4 → Mask)
   rw [sum_comm]
   exact sum_le_sum fun a _ => onePrefix I L unique _ (y a)
 
-#print axioms distinctPrefixes
-#print axioms singletons
 theorem billOnce (u k e l s q b X Y : ℕ) (i j : Bool) (G : Fin 4 → Mask → ℕ)
     (hq : k+e+l≤5) (hs : s≤k+e+l)
     (hx : ∀ d, ∀ m ∈ Paired.Duty.selected d i j,Partial.due i d m=∅ → G d m ≤ X)
@@ -136,7 +131,6 @@ theorem billOnce (u k e l s q b X Y : ℕ) (i j : Bool) (G : Fin 4 → Mask → 
   simp only [←sum_mul]
   exact Nat.mul_le_mul_right _ (sum_le_sum_of_subset (subset_univ _))
 
-#print axioms billOnce
 theorem sumCollection {q : ℕ} {X Y : MenuRate} (ok : SmallMenus q X Y)
     (i : Fin 3) (h j : Bool) (w : Window) (e l : ℕ)
     (good : w.k+w.x+e+l ≤ q) :
@@ -180,7 +174,6 @@ theorem sumCollection {q : ℕ} {X Y : MenuRate} (ok : SmallMenus q X Y)
     rw [if_neg hc] at u
     exact Nat.eq_zero_of_le_zero u
 
-#print axioms sumCollection
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

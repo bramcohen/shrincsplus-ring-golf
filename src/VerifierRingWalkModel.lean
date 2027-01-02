@@ -85,7 +85,4 @@ theorem climb (h : Hash) (hd : Word) (i : Nat) (w : Word) (n : Nat) (x : RingSib
     rw [RingSibling.climb,ih,Unary.ordinary,same_query]
     rfl
 
-#print axioms own_base
-#print axioms other_base
-#print axioms climb
 end Alias29.U2752.Verifier.RingWalk

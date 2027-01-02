@@ -47,12 +47,6 @@ theorem sameAdvance (l : Layer) : advance r t l = advance s t l := by
 
 end Sync
 
-#print axioms Sync.send
-#print axioms Sync.edgeList
-#print axioms Sync.close
-#print axioms Sync.sameParcel
-#print axioms Sync.sameOutput
-#print axioms Sync.sameAdvance
 end ClosePool.Shared
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

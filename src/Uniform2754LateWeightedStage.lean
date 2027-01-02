@@ -3,7 +3,6 @@ import Uniform2754LateWeightedFactor
 /-! Coefficients for a fixed number of survivors and a fixed pending mode. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 structure Stage where
   A : Tariff
   r : Row
@@ -74,5 +73,4 @@ theorem discounted_eq (A : Tariff) (r : Row) (t : ℕ) (D : Grid) (s : State) (d
   intro _
   exact decide_eq_true_iff
 
-#print axioms Stage.Good.far_nn
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

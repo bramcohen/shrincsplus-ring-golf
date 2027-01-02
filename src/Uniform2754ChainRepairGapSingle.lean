@@ -12,13 +12,11 @@ def unfoldTo (u b : ℕ) (x : Coin) (Y : Bill H) : ℕ → Local H
   | 0 => fun i _ => Y i
   | n+1 => linear u (b-(n+1)) (word x (b-(n+1))) mark4 (unfoldTo u b x Y n)
 
-
 theorem unfoldPos {Y : Bill H} (u b : ℕ) (x : Coin) (h : ∀ i g, 0 ≤ Y i g)
     (n : ℕ) : ∀ i j g, 0 ≤ unfoldTo u b x Y n i j g := by
   induction n with
   | zero => exact fun i _ => h i
   | succ n ih => exact fun i j g => positive _ _ _ _ i j g ih
-
 
 section
 variable {H : Type} [Fintype H] [DecidableEq H] (u b : ℕ) (U : Coin → Bill H)
@@ -86,7 +84,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {b : ℕ} {k : Fin 3}
 def owner (u b : ℕ) (x : Coin) (Y : Bill H) : Quotes H :=
   fun c => unfoldTo u b x Y (b-c)
 
-
 theorem initial (K : Finset H) : Limit4 0 (rootGroup K) := by
   refine ⟨Cut.initial K,fun j => ?_⟩
   unfold rootGroup
@@ -103,7 +100,6 @@ theorem move (u : ℕ) (x : Coin) (Z : Bill H)
     rw [show b-(n+1)+1=b-n by omega]
     exact ih (by omega)
 
-
 end
 variable {H : Type} [Fintype H] [DecidableEq H] {u b : ℕ}
    {U : Coin → Bill H} {Q : Quotes H}
@@ -117,7 +113,6 @@ theorem combineRoot (t : Table u b U Q) (hb : b≤11) :
   have q := replayTo u b U Q t hb b le_rfl false false (rootGroup K)
   rw [Nat.sub_self] at q
   exact mul_le_mul_of_nonneg_left (q (initial K)) (by positivity)
-
 
 variable {k : Fin 3} {z : Core k} {F : Fee H} {Y : Bill H}
 
@@ -147,7 +142,6 @@ theorem carryTo (hb : b≤11) (o : PackageOffer k z b F Y) (d : Bool)
     exact carryStep hu hw hc m (needMask i m) mark4 safe4 (priceToPos _ b o.low n _)
       (unfoldPos _ b _ o.high n _ _) v S A M g old
 
-
 theorem packedSum (hb : b≤11) (o : PackageOffer k z b F Y) (d : Bool) :
     (∑ a : H → Core k, priceTo (routeOf k z) b F b false (routeOf k ∘ a)) ≤
       (2:ℚ)^(44*Fintype.card H) *
@@ -167,7 +161,6 @@ theorem packedSum (hb : b≤11) (o : PackageOffer k z b F Y) (d : Bool) :
   have e := t _ _ _ _ (root z K)
   rw [exactRoot,mul_assoc] at e
   exact e
-
 
 theorem packedCost (hb : b≤11) (o : PackageOffer k z b F Y) (d : Bool)
     (Z : Bill H) (h : ∀ i g, Limit4 b g → Y i g ≤ Z i g) :
@@ -208,7 +201,6 @@ theorem assembleBoxes (k : Fin 3) (n b i : ℕ) (hi : i<44) (e : b=i/4)
   rw [avgConst,avgTimes,globalCoins] at y
   exact y.trans (mul_le_mul_of_nonneg_left (combineRoot t hb) (Load.capPos _))
 
-
 theorem assembleMean (k : Fin 3) (n b i : ℕ) (hi : i<44) (e : b=i/4)
     (P : Occurrence)
     {T : Core k → Tail (Fin n)} {F : Core k → Fee (Fin n)}
@@ -235,9 +227,6 @@ theorem assembleMean (k : Fin 3) (n b i : ℕ) (hi : i<44) (e : b=i/4)
   rw [avgConst,avgTimes,globalCoins] at y
   exact y.trans (mul_le_mul_of_nonneg_left (combineRoot t hb) (Load.capPos _))
 
-
-#print axioms assembleBoxes
-#print axioms assembleMean
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

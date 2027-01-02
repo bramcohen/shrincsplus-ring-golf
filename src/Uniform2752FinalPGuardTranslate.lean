@@ -77,9 +77,5 @@ theorem translate (x : Site) (w : H → Site → ℚ) (Φ : ℚ → ℚ) :
   beta_reduce
   rw [hp]
 
-#print axioms guardLift
-#print axioms fillShift
-#print axioms translate
-
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

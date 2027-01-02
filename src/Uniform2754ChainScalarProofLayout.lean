@@ -55,6 +55,5 @@ theorem layoutWays (d n : ℕ) (hn : n ≤ 78) :
     have b := layoutCost
     rw [rs_eq] at b
     exact le_trans (sum_le_sum_of_subset_of_nonneg (range_mono (by omega)) (fun i _ _ => by positivity)) b
-#print axioms layoutWays
 end
 end Uniform2754.ChainScalarProof

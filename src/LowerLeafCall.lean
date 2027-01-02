@@ -143,6 +143,4 @@ theorem turn (h : Hash) (c : Calling l s seed tree g j (n+1)) (hj : j+n < 13) :
   obtain ⟨t,r,result⟩ := turn_exact h c hj
   exact ⟨t,r.runs,result⟩
 
-#print axioms turn
-
 end Alias29.U2752.LowerLeaf

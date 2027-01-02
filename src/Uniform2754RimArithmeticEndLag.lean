@@ -24,6 +24,4 @@ theorem lagBank_eval (p : List Bool) (c : ℕ) :
   rw [lagBank_eq]
   exact packedAB_eval _ _ _ _
 
-#print axioms lagBank_eq
-#print axioms lagBank_eval
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedBanks

@@ -406,5 +406,4 @@ theorem Resting.exhausted (a : Resting h A c s t j) (draw : Drawn c j n)
     (.idle (draw.advance one (Deep.rowLink h l)) (draw.advance two (Deep.rowLink h r)))
 end
 
-#print axioms Resting.exhausted
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

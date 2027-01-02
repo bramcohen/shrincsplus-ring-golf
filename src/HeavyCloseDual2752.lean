@@ -66,10 +66,6 @@ theorem run_dual (r : Row) (cut : ℕ) (A : Finset (Cell n)) :
       exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (run_pay r cut t) (b.nn _ ht))
   simpa only [set_end,b.finish] using go (r.last+1) le_rfl
 
-#print axioms run_pay
-#print axioms run_ok
-#print axioms run_next
-#print axioms run_dual
 end ClosePool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

@@ -68,10 +68,6 @@ theorem shortCost_eq (F : RawFee) (q K j b p l : ℕ) (W : ℕ → ℕ) :
   rw [split_span F q K j b p l W]
   by_cases z : tailMass (j+b) W = 0 <;> simp [shortCost, shortDigit_eq, z]
 
-#print axioms shortRead_eq
-#print axioms shortSpan_eq
-#print axioms shortDigit_eq
-#print axioms shortCost_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

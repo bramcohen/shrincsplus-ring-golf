@@ -45,6 +45,5 @@ theorem resamplePoint (e : b=j/4) (P : Occurrence)
   have u (y : Core k) (v : Extras k n) : ¬Cut.event k n P (patchCore (j+1) z y) a r v :=
     fun l => t (preserveBefore (patchPrefix (j+1) z y) e _ _ (implied k n b j e P hp _ a r v l))
   simp [observedAt,Masks.ind,u,avg]
-#print axioms resamplePoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

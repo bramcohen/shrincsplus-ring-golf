@@ -116,6 +116,4 @@ theorem FreshPair.after_menu {u : MachineState} {q : Hash} (f : FreshPair h s)
   exact r.frame x (e.outside x (by omega)) ne (.inl (by omega))
     (fun i eq => by cases eq)
 
-#print axioms Installed.freshPair
-#print axioms FreshPair.after_menu
 end Alias29.U2752.Signer.Scan.Stores.Owner

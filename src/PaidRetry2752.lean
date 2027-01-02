@@ -72,7 +72,5 @@ theorem initial_of_tree {A : Type} {s : Submission} {b : Budget} {d : Plan A} {s
   exact initial_of_keygen (fun g => setup m (extend D ∅ g))
     (fun g => compBlocks (extend D ∅ g) (d.tree sk) + 3) (fun g => upper m (extend D ∅ g)) paid
 
-#print axioms initial_of_keygen
-#print axioms initial_of_tree
 end
 end Alias29.SignRetry.PaidLoop

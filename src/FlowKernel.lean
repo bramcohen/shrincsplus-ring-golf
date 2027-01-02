@@ -33,6 +33,5 @@ theorem expand (n t : ℕ) (a : State) (j : ℕ) (h : n+t=13) :
   refine sum_congr rfl fun i _ => ?_
   rw [mul_sum]
   exact sum_congr rfl fun d _ => by rw [sameKey _ _ _ _ _ _ _ _ _ h,←mul_assoc];rfl
-#print axioms expand
 end
 end Short2755.Primary.Trio.Track.Block.Flow

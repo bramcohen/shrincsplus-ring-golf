@@ -64,9 +64,4 @@ theorem draw_eq (i : Fin 4) (x : BitVec 144) : draw i x = Draw.decode i.val x :=
     exact Nat.mod_lt _ n
   simp only [draw, Draw.decode, decode_eq i _ rfl _ valid]
 
-#print axioms widths_eq
-#print axioms target
-#print axioms decode_eq
-#print axioms draw_eq
-
 end Alias29.U2752.Unrank

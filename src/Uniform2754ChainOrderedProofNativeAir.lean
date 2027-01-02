@@ -28,8 +28,6 @@ variable {X : Type}
 namespace Batch40
 variable (D : Batch40 n X) (w : Path)
 
-
-
 variable {m : ℕ}
 local notation "Pop" => Reentry.Uniform2754.HighSource.LateCount.Full.Population
 theorem plainTailNative (v : Pop k n p.val x) (i : Fin n) (lo : 36≤p.val) (hi : p.val<40)
@@ -53,8 +51,6 @@ theorem plainTailNative (v : Pop k n p.val x) (i : Fin n) (lo : 36≤p.val) (hi 
     exact congrArg Prod.snd ((mem_filter.mp ha).2.trans (mem_filter.mp hz).2.symm)
   rw [Nat.sub_self,pow_zero,mul_one]
   exact div_le_div_of_nonneg_right (plainRun v i lo hi r h ne) (Nat.cast_nonneg _)
-
-
 
 theorem plainEdgeNative (v : Pop k n p.val x) (i : Fin n) (lo : 36≤p.val) (hi : p.val<40)
     (gen : TailStable v)
@@ -87,7 +83,6 @@ theorem plainEdgeNative (v : Pop k n p.val x) (i : Fin n) (lo : 36≤p.val) (hi 
   refine le_trans (Nat.cast_le.mpr (card_le_card ?_)) (q.trans (div_le_div_of_nonneg_right
         (mul_le_mul_of_nonneg_left coeff (Nat.cast_nonneg _)) (Nat.cast_nonneg _)))
   exact fun _ h => mem_filter.mpr ⟨(mem_filter.mp (mem_filter.mp h).1).1,(mem_filter.mp h).2⟩
-
 
 theorem unmarkedNative (v : Pop k n p.val x) (i : Fin n) (lo : 36≤p.val) (hi : p.val<40)
     (gen : TailStable v)
@@ -199,7 +194,6 @@ theorem pricedNative (v : Pop k n p.val x) {d : Fin 9} (hx : xs∈batches (p:=p)
   exact le_trans (mul_le_mul_of_nonneg_right (markedBound v (span_le _) (by unfold span;omega) real e)
     (menuNN (p:=p) v _ _)) (le_of_eq (by ring))
 
-#print axioms pricedNative
 end Batch40
 end Fourth
 end

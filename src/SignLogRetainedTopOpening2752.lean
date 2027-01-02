@@ -89,8 +89,5 @@ theorem TopRun.nonceWord (run : TopRun x d a t) (bound : f < 412) :
   change (extractWord32 (d.getMem (Signer.SaveTop.slot (HT3.leaf f)+16)) 0).zeroExtend 64 = _
   rw [e]
 
-#print axioms openingWords
-#print axioms TopRun.opening
-#print axioms TopRun.nonceWord
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

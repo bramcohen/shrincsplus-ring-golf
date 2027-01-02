@@ -76,7 +76,4 @@ theorem successor_width (s : State) (cap t l : ℕ) (o : Outcome)
   simp only [endWidth,used,Mix.next]
   omega
 
-#print axioms line_eq
-#print axioms address_lt
-#print axioms successor_width
 end Uniform2754.ChainCompact.End

@@ -101,11 +101,5 @@ theorem window_5713 {I J : Type} [Fintype I] [Fintype J] [DecidableEq J]
   window P 22451 3200 40000 μ x (windowSchedule meanCapEnds_5713 P hK w r h).1 total hd nn mean joint mx other z
     point regular heavyB
 
-#print axioms windowRows
-#print axioms windowSchedule
-#print axioms poolCost
-#print axioms cutoff_pos
-#print axioms window
-#print axioms window_5713
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

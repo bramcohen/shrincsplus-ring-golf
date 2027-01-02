@@ -20,6 +20,4 @@ theorem Submission.run_compressions (submission : Submission) (hash : Hash) (pro
         (initialState submission program input))).compressions := by
   simp [Submission.run, evalWithAnswerFn_bind, evalWithAnswerFn_pure]
 
-#print axioms Submission.run_cycles
-#print axioms Submission.run_compressions
 end ShrincsGolf

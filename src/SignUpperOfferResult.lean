@@ -126,6 +126,4 @@ theorem resolve (r : Returned h s u x) (ra : s.getMem 0xb2000 = h.link)
   · obtain ⟨t,e,p,x,b,g,m⟩ := stop r.pc link (r.result.trans stopCode)
     exact ⟨_,_,e,by decide,finish r (.stop stopCode ⟨p,x⟩) b g (fun _ => same m),fun _ => same m⟩
 
-#print axioms resolve
-#print axioms returned
 end Alias29.U2752.Signer.Scan.Stores.UpperOffer.Callback

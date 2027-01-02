@@ -73,6 +73,5 @@ theorem clusterRow (supported : S.Supported k r W) (pre : ∀ i, ∀ s∈S.times
   unfold spanRate span v
   split_ifs <;> rfl
 
-#print axioms clusterRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Schedule

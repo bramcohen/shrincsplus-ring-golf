@@ -76,9 +76,4 @@ theorem fresh_twin (rs : List Rec) (r : Rec) (fresh : value r ∉ rs.map value) 
   rw [ne_eq,value_eq] at ne
   simpa [Bool.and_eq_true,beq_iff_eq] using ne
 
-#print axioms packed
-#print axioms pair_value
-#print axioms tip_value
-#print axioms value_eq
-#print axioms fresh_twin
 end Alias29.U2752.LogHeap.Logical.Upper

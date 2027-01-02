@@ -52,8 +52,6 @@ theorem second (ρ : Law J) (j l : J) (h : j ≠ l) (f g : ℕ → ℚ) (n : ℕ
     rw [e,add,add,const,atom,atom]
     unfold a b d z
     ring
-#print axioms first
-#print axioms second
 
 theorem jointEmptyL (p q : ℚ) (g : ℕ → ℚ) (n i j : ℕ) :
     joint p q (fun _ => 0) g n i j = 0 := by
@@ -96,6 +94,5 @@ theorem tape (μ : Law I) (ν : Law K) (v : J → I → ℚ) (r : Row) (hr : r �
       · rw [live k j hj,live k l hl]
       · simp [masked,hl,jointEmptyR]
     · simp [masked,hj,jointEmptyL]
-#print axioms tape
 end
 end Short2755.Primary.RootGame.Distinct

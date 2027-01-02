@@ -111,6 +111,5 @@ theorem Markers.acquire_eq (s : Markers X) (r c : ℚ) (d : ℕ) (J : Finset X)
     rw [zero]
     by_cases one : J.card = 1 <;> simp [ne,h,one,large_unit r c d hd hc]
 
-#print axioms Markers.acquire_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

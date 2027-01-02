@@ -237,7 +237,4 @@ theorem run (pc : s.pc = 0x74a4) (base : s.getReg .x2 = 0x18d0)
     (entry.trans path).execute, evalWithAnswerFn_map, halt]
   rfl
 
-#print axioms prefixRun
-#print axioms body
-#print axioms run
 end Alias29.U2752.Signer.PackValid

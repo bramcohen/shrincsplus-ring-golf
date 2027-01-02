@@ -51,9 +51,4 @@ theorem early {x y : Values}
     (c h : Nat) (hc : c+h ≤ 34) (hd : c < 6) : x c h = y c h :=
   (panel_iff x y 34 6).mp p c h hd hc
 
-#print axioms cells_split
-#print axioms panel_split
-#print axioms panel_iff
-#print axioms late
-#print axioms early
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion.Direct

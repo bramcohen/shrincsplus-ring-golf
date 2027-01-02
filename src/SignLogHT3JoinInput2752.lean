@@ -361,6 +361,4 @@ theorem JAt.input (h : JAt b r M pcv f c st cur q s) :
     rw [show (frame (2*f)).toNat + 116 = (frame (2*f+1)).toNat + 52 by omega]; exact usedR
   · exact spanR
 end
-#print axioms child_facts
-#print axioms JAt.input
 end Alias29.U2752.SignerLog.HT3Walk

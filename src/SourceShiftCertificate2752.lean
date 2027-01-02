@@ -17,7 +17,6 @@ theorem shiftUnion_eq (q : Nat) (ledger : List (List Nat)) (T : Tables)
     shiftUnion q ledger T w s = unionScore q ledger T w s := by
   simp only [shiftUnion, unionScore, runShift_eq]
 
-#print axioms shiftUnion_eq
 end RetainPacked2752.Content
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752
@@ -51,8 +50,5 @@ theorem shiftCertificate_eq : shiftCertificate = numeratorCertificate := by
 theorem shift_sound (h : shiftCertificate = true) : DirectNumerators ∧ WalkNumerators :=
   certificate_sound (shiftCertificate_eq.symm.trans h)
 
-#print axioms shiftRow_eq
-#print axioms shiftCertificate_eq
-#print axioms shift_sound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

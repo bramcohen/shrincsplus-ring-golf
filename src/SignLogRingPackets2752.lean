@@ -59,8 +59,4 @@ theorem linkQ (l : Port s) (r : Port t)
   interval_cases j <;> simp [w,Result.toState_getMem,link.res,memEval,Addr.eval,E.eval,BinOp.eval,
     l.input,r.input,hdr,pad,serial,e13,e14,e15]
 
-#print axioms query
-#print axioms seedQ
-#print axioms pairQ
-#print axioms linkQ
 end Alias29.U2752.Signer.Scan.RingRows.Twin

@@ -74,10 +74,5 @@ theorem cellBoundsC (k : Fin 3) (i : Fin 28) (w : ι → ℚ) (ν : ι → Law C
     exact h0.trans S
   exact cellBoundsB k i w ν Z L a b t16 hw0 hZ ha hb hab ht hwid hfeeAt hmean lane
 
-#print axioms first_eq_of_linear
-#print axioms first_eq_ordFeeAt0
-#print axioms rd_congr
-#print axioms rd_first_eq
-#print axioms cellBoundsC
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

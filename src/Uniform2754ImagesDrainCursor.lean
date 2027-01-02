@@ -22,5 +22,4 @@ theorem resumeFull (d : Cursor V) (ts us : List ℕ) (z w : Reply V)
   rw [allBatches] at b
   rw [allBatches,List.sum_append,resumeCursor,drainMore,a,Option.bind_some,finishMore,b]
   rfl
-#print axioms resumeFull
 end Uniform2754.Calls.Stream

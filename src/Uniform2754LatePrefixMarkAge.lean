@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n}
 
@@ -57,8 +56,6 @@ theorem Legal.clear (h : Legal k x y tr) {μ : Fin n → ℕ}
   have le : observed k x y tr t i ≤ t := (lastObs_bound _ _ _).1
   exact gt.not_ge (h.reuse use d hy le (by omega)).2
 
-#print axioms Legal.clear
-#print axioms MarkAge.advance
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

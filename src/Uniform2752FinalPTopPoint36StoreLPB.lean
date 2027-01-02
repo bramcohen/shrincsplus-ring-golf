@@ -69,6 +69,5 @@ theorem witnessed_point2752_36cStoreLPB (A : Set (Fin 3 × Fin 28))
         (mean_cells (Uniform2754.ChainDetailed.tables_of_receipts_storeB A D).1 hm) (high_point2752_92 hh))
       cmp hi law short weak loss top)
 
-#print axioms witnessed_point2752_36cStoreLPB
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

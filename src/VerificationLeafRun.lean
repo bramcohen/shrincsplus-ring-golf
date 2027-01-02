@@ -152,9 +152,4 @@ theorem cost : (∀ i : Fin 4, (total i).steps = if i = 0 ∨ i = 3 then 5 else 
     (∑ i : Fin 4, (total i).blocks) = 6 ∧ (∑ i : Fin 4, ordinary i) = 32 := by
   decide +kernel
 
-#print axioms Ready.path
-#print axioms Ready.segment
-#print axioms stage
-#print axioms Ready.sim
-#print axioms cost
 end Alias29.U2752.LeafDispatch

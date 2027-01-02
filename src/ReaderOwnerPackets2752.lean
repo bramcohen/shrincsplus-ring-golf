@@ -110,14 +110,4 @@ theorem ringEight (hdr tag : Word) {l r : Triple} {x y : Endpoint}
     BitVec.toNat_zero,Nat.zero_mul,Nat.add_zero]
   omega
 
-#print axioms Represents.unique
-#print axioms Represents.parts
-#print axioms zeroRep
-#print axioms addShift
-#print axioms unpackRep
-#print axioms packedEight
-#print axioms queryOfEight
-#print axioms word62
-#print axioms word63
-#print axioms ringEight
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel

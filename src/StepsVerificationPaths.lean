@@ -63,5 +63,4 @@ theorem Submission.verificationCompression_of_haltingPaths (submission : Submiss
   rw [(Submission.haltingPaths_result submission hb h hash input).2]
   exact Nat.zero_le _
 
-#print axioms Submission.verificationCycles_of_haltingPaths
 end ShrincsGolf

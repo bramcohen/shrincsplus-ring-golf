@@ -51,7 +51,4 @@ theorem runShift_eq (s : Config) (b : Nat) : runShift s b = runContent s b := by
     rw [runShift, runContent, ih]
     simp only [mergeShift, mergedContent, good_eq]
 
-#print axioms shifted_eq
-#print axioms good_eq
-#print axioms runShift_eq
 end RetainPacked2752.Pool

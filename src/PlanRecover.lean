@@ -64,6 +64,5 @@ theorem planScript : readPlan x t (plan x v t) = cutScript t (script x v) := by
     · simp only [plan,if_pos z]; exact (decoded _ _).2
     · simp only [plan,if_neg z]; rfl
 
-#print axioms planScript
 end
 end Short2755.Primary.Trio.Track.Block

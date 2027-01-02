@@ -81,7 +81,5 @@ theorem score_eq (required forbidden : Finset T) (z : W) :
   refine sum_congr rfl fun D _ => ?_
   rw [←mul_sum, sum_boole, missed, Fintype.card_piFinset, Nat.cast_prod]
 
-#print axioms score_eq
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.RankMask

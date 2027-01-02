@@ -38,6 +38,5 @@ theorem unresolved_bound (all : List (Root X)) (b P : X → ℚ) (hb : ∀ x, 0 
   exact (finalBase_mono sub (b := b) (c := b) (fun _ => le_rfl) y).trans
     ((finalBase_sum all b y).le.trans (price y))
 
-#print axioms unresolved_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

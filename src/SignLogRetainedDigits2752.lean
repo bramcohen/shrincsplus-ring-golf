@@ -94,8 +94,5 @@ theorem KeptHead.markSource (head : KeptHead r)
     rw [head.readTwo (show j.val < 21 from j.isLt),← eq]
     rfl
 
-#print axioms ownerDigits
-#print axioms StageReturn.upperDigits
-#print axioms KeptHead.markSource
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

@@ -12,7 +12,6 @@ theorem pack_low (d : Nat → Nat) (n : Nat) :
         pack (fun j => d (j+1)) n + (d (n+1) <<< (208*n)) := by rfl
     rw [pack, ih, hp, Nat.add_mul, Nat.add_assoc]
     simp only [Nat.shiftLeft_eq, Nat.mul_succ 208 n, Nat.pow_add, Nat.mul_assoc]
-#print axioms pack_low
 
 theorem recover_digit {d : Nat → Nat} {n i : Nat}
     (h : fits d n = true) (hi : i < n) :
@@ -38,6 +37,5 @@ theorem recover_digit {d : Nat → Nat} {n i : Nat}
         Nat.add_mul_div_right _ _ (by decide : 0 < 2^208),
         Nat.div_eq_of_lt (small 0 (by omega)), Nat.zero_add]
       exact step
-#print axioms recover_digit
 
 end Alias29.PairLite.Tape.P1.MaskColumns

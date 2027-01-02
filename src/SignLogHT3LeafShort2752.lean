@@ -25,5 +25,4 @@ theorem short {s t : MachineState} {k c : Nat} (h : Hash)
   have steps := (slice_run (cut := topCut) code (fun u lo _ => (clear u lo).2) run).1
   exact ⟨route.lift code clear,.steps steps (.next rfl)⟩
 
-#print axioms short
 end Alias29.U2752.SignerLog.LeafSeek

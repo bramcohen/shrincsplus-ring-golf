@@ -75,6 +75,4 @@ theorem Gate.split (g : Gate s t l x) (d : Rows s) (h : RankFront.Loaded s)
   obtain ⟨u,st,out⟩ := SplitDecoder.run codeAt (g.tables h) g.index valid lower upper
   exact ⟨u,st,finish g d h ok out,out.regs⟩
 
-#print axioms decoderAt
-#print axioms Gate.split
 end Alias29.U2752.Verifier.LayerDraw

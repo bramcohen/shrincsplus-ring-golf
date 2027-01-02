@@ -28,9 +28,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
 open Paired.Duty.Numeric Paired.RapidRank
 
 abbrev MenuRate := ℕ → ℕ → ℕ
@@ -103,8 +100,6 @@ theorem smallCollection {q : ℕ} {X Y : MenuRate} (ok : SmallMenus q X Y)
       have lo : q-z.k ≤ 1 := by omega
       rw [emptyCache gridUnit q d z s m _ 1 (ok.front d (q-z.k) m _ hi) lo,mul_zero]
     exact zero_mul _
-
-#print axioms smallCollection
 
 end WideFinal
 end

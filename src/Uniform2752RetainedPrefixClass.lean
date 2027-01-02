@@ -30,6 +30,5 @@ theorem pool_witness (t : Fin n) (i : I) (l : Fin q) (hl : l ∈ pool a D t i) :
   obtain ⟨mem,same⟩ := (seen_mem a D t.val i j).mp hj
   exact ⟨j,mem,eq,seen_eq a D t.val i j same⟩
 
-#print axioms pool_witness
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

@@ -47,7 +47,6 @@ theorem marksCorrect (old : ∀ j, ∀ x ∈ S j, (p x).site 36=w.site 36 ↔ (g
   exact ⟨⟨(runs j).1,fit,fun _ q => nomatch q⟩,(fun _ q => nomatch q),
     mem_product.mpr ⟨mem_filter.mpr ⟨sub j,runs j⟩,mem_univ _⟩,fun _ => rfl⟩
 
-#print axioms marksCorrect
 end Post
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex

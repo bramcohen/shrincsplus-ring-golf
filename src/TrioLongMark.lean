@@ -51,6 +51,5 @@ theorem longAtom (g : Gaps) (l : ℕ) (h : markValid g l) (j : LongMark l) :
   rw [pow_add]
   field_simp
   linarith only [hk]
-#print axioms longAtom
 end
 end Short2755.Primary.TrioCross

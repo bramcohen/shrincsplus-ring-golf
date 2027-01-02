@@ -50,6 +50,4 @@ theorem OwnerStartup.buffers {sk : SecretKey} {m : Message} {h : Hash}
   rw [same] at span
   exact startup_buffers (sk,m) (fun x lo hi => span x (by omega) hi) sa target pick
 
-#print axioms owner_startup
-#print axioms OwnerStartup.buffers
 end Alias29.U2752.SignerLog.Scan.TargetStages

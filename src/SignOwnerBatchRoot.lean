@@ -215,9 +215,4 @@ theorem equal_root (pc : s.pc = loc h.seek (90+93))
   intro fuel
   rw [← Nat.add_assoc,e.execute,evalWithAnswerFn_map,run',charge_charge]
 
-#print axioms Done.second
-#print axioms Dispatch.debit
-#print axioms Dispatch.frame
-#print axioms Dispatch.next
-#print axioms equal_root
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Callback

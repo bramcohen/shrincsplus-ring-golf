@@ -296,5 +296,4 @@ theorem match_insert (seekCode : CodeAt im b TopSeek.code)
     rw [entry.kept .x4 (by decide), parsed.regs .x4 (by decide), ptrT]
   · intro i h1 h2; rw [regs i h1, tr i h2]
 end
-#print axioms match_insert
 end Alias29.U2752.SignerLog.HT3Walk

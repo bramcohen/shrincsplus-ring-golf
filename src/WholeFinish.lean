@@ -51,7 +51,5 @@ theorem fallback
     rw [RootInactive.eqCost] at pay
     exact (add_right_comm _ _ _).le.trans pay
 
-#print axioms finish
-#print axioms fallback
 end
 end Short2755.Primary.RootGame.CellChoice

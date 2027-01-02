@@ -35,5 +35,4 @@ theorem Submission.compressionBudgets_iff (submission : Submission) :
       exact hs secretKey
     · simp [Program.budget] at hb
 
-#print axioms Submission.compressionBudgets_iff
 end ShrincsGolf

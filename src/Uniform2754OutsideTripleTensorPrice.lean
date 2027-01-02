@@ -64,6 +64,5 @@ theorem totalBound : totalOrdered ≤ tableCost pointGuardTotal := by
 theorem checked : totalOrdered * 10^6 ≤ 316236874780696994351416426422 :=
   (mul_le_mul_of_nonneg_right totalBound (by norm_num : (0:ℚ) ≤ 10^6)).trans pointGuardNumeric
 
-#print axioms checked
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Tensor

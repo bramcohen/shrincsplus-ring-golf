@@ -46,6 +46,5 @@ theorem reg [Fintype Msg] (hw : w ∈ tightTable) (big : 2^48 < q) (hi : q ≤ w
   rw [mul_assoc]
   apply mul_le_mul_of_nonneg_left _ (by norm_num)
   exact all_marks P a u adv q w w.cap le_rfl
-#print axioms reg
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P

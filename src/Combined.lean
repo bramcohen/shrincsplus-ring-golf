@@ -40,6 +40,5 @@ theorem pay {w : Row} (hw : w ∈ tightTable) (a : Plan) (pick : Tilt.Pick)
   have h := funds hw option fixed remaining
   linarith only [h,bestRows a pick]
 
-#print axioms pay
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Rare

@@ -71,6 +71,5 @@ theorem radius {d : ℚ} {T z : ℕ → ℚ} {cut : ℕ}
   exact large _ (Nat.add_le_add (Nat.add_le_add (card_le_card a) (card_le_card w)) (card_le_card l))
     (Nat.lt_of_not_ge h)
 
-#print axioms radius
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {A T U L X : Finset (Fin n)} {r : Fin n → Run} {i : Fin n}
@@ -69,7 +68,6 @@ theorem joinedDuties (s : ℕ) (U : Finset (Fin n)) (m : r∈traces A) (d : Disj
     tauto
   have z := separateDuties s m d T
   rwa [a,b] at z
-#print axioms joinedDuties
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -73,7 +73,6 @@ theorem close {q z : ℕ} {C : ℕ → ℚ} (h : sufficient q z n k B C) :
     exact ⟨valid v e p,scored q⟩
   intro v r i hi j hj e
   exact noDouble (valid v) (uniq v) r (mem_filter.mp hi) (mem_filter.mp hj) e
-#print axioms close
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

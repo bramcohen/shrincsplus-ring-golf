@@ -9,7 +9,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
@@ -61,7 +60,6 @@ theorem readout (E : Expansion n Y) (h : Tracks b.val g w)
   refine sum_congr rfl fun p _ => sum_congr rfl fun d _ => ?_
   ring
 
-#print axioms readout
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

@@ -203,11 +203,5 @@ theorem le_feeGrid (N D g : ℕ) : (N : ℚ) / 2^D ≤ (feeGrid N D g : ℚ) / 2
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
   linarith
 
-#print axioms fee_le_num
-#print axioms feeInt_le_num
-#print axioms feeFineInt_le_num
-#print axioms feeUnitInt_le_num
-#print axioms le_feeGrid
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

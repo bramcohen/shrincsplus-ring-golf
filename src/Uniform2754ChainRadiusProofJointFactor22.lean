@@ -52,7 +52,6 @@ theorem diagonal22 (D : ℕ) (f : ℕ → ℕ → ℕ → ℕ) :
       simp [Nat.sub_add_cancel (show r≤x by omega),Nat.sub_add_cancel (show r≤h by omega)]
   simpa only [oldT,newT,sum_sigma] using eq
 
-#print axioms diagonal22
 end Joint
 namespace Joint
 open _root_.RadiusMini.Trial
@@ -90,7 +89,6 @@ theorem reduced (p D : ℕ) (hd : D ≤ 8) :
     rfl
   simp only [_root_.RadiusMini.Trial.ok,okG,_root_.RadiusMini.Trial.total,totalG,he]
 
-#print axioms reduced
 end Joint
 end LatePair
 end Duty

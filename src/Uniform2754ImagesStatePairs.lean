@@ -27,5 +27,4 @@ theorem pairMachine (l u : Machine V) (cap n : ℕ) (f : V × V → W)
   rw [List.length_take] at hi
   rw [List.take_take,min_eq_left (le_trans hi (min_le_left ..))]
   exact pairsAvailable r xs ys cap hl hu i (le_trans hi (min_le_right ..))
-#print axioms pairMachine
 end Uniform2754.Calls.Stream

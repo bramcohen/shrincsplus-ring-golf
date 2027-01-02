@@ -59,8 +59,4 @@ theorem startup_eq_first {sk : SecretKey} {m : Message} {h : Hash}
     (by rw [eq]; exact ix) (by rw [eq]; exact paid)).1
   exact start.trans (congrArg firstScan eq)
 
-#print axioms BootSpan.pads
-#print axioms BootSpan.after_top
-#print axioms BootSpan.first
-#print axioms startup_eq_first
 end Alias29.U2752.LogCap

@@ -91,8 +91,5 @@ theorem assisted :
   · simp only [direction,show (8 : Fin 16) ≠ 0 by decide, if_false, if_true]
     exact aidedThree
   · intro b a c; simp [count,direction,a,c]
-#print axioms single
-#print axioms assisted
-#print axioms third
 end
 end Uniform2754.Block

@@ -43,6 +43,4 @@ theorem Store.kept (a : Store h s c) (same : TopSeek.Kept s t)
     (frameSilent (fixed.framePool ((childLayout h).used_pool c))).cache cache⟩
   exact fun r hr => same.regs _ (fun bad => hr (List.mem_cons_of_mem _ bad))
 
-#print axioms Store.cursor
-#print axioms Store.kept
 end Alias29.U2752.LogCap.OwnerWalk

@@ -41,8 +41,6 @@ theorem jointRead_eq (xs : Batch Marked) :
     jointRead P E u q d (columns q xs) = value (terminalNat P E u q d) xs := by
   simp only [jointRead,jointCost_eq,fronts_eq]
 
-#print axioms jointCost_eq
-#print axioms jointRead_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752
@@ -83,7 +81,5 @@ theorem retain_joint (h : JointChecks) (walk : WalkChecks) :
   rw [← jointNat_eq]
   exact h t ht
 
-#print axioms jointNat_eq
-#print axioms retain_joint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

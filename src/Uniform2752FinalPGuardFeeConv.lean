@@ -562,20 +562,5 @@ theorem feeDominates {H : Type} [Fintype H] [DecidableEq H] (x : Site) (w : H â†
     Â· rw [(fillFlat x (a h) (p h)).2 i.1 eq supp]
       exact (b h).other _ (loc eq supp)
 
-#print axioms Masks.replacementMono
-#print axioms Moment.feeMono
-#print axioms Moment.feeLinear
-#print axioms sumRestrict
-#print axioms averageInert
-#print axioms expandAverage
-#print axioms condFirst
-#print axioms condFeeLinear
-#print axioms condExact10
-#print axioms condExact20
-#print axioms condExact11
-#print axioms condFeeBound
-#print axioms feeConv
-#print axioms feeConvRun
-#print axioms feeDominates
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

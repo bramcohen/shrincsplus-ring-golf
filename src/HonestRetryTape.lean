@@ -59,7 +59,4 @@ theorem split_head (n k : Nat) (s : S) :
     Fin.cons_zero, Fin.cons_succ]
   cases visit n k s a <;> simp [failure]
 
-#print axioms zero_attempts
-#print axioms zero_slots
-#print axioms split_head
 end Alias29.SignRetry

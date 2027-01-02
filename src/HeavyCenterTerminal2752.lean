@@ -59,10 +59,5 @@ theorem center_done (lo : 12 ≤ j) (z : Key) {u : Frame n j}
     exact terminal_price lo z.2 facts.core facts.flags facts.disc full
   · exact (le_of_not_gt pos).trans (mul_nonneg ok.1 (centerEnd_nn _ _ _))
 
-#print axioms center_gate
-#print axioms center_nonneg
-#print axioms center_positive
-#print axioms centerEnd_nn
-#print axioms center_done
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

@@ -28,5 +28,4 @@ theorem completed34_by_rows : MixedUpper ∧ ∀ c h, c < 6 → c+h ≤ 28 →
     Direct.B513.verified
     Direct.B523.verified
     Direct.B900.verified
-#print axioms completed34_by_rows
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

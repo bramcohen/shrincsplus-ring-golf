@@ -24,6 +24,4 @@ theorem seedCheck : ∀ l, l ≤ 28 → SeedAt l := by
   have h := List.all_eq_true.mp seedAll l (List.mem_range.mpr (by omega))
   exact of_decide_eq_true h
 
-#print axioms seedAll
-#print axioms seedCheck
 end WarmCore.Intake.Light

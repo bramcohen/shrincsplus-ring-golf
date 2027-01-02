@@ -82,9 +82,5 @@ theorem KeptHead.allMatched (head : KeptHead r)
   · exact head.lowerMatched .ht2
   · exact last
 
-#print axioms ArchiveAt.tags
-#print axioms KeptHead.lowerCompared
-#print axioms KeptHead.lowerMatched
-#print axioms KeptHead.allMatched
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

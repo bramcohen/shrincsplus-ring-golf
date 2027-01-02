@@ -9,7 +9,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Phys
 open Cut
 variable {k : Fin 3} {b : Fin 11} {c : ℕ} {P : Occurrence}
@@ -39,7 +38,6 @@ theorem cost (hc : c<4) (hp : ∀ a x,P k n a x → deepAt (4*b.val+c) k n a x)
   have z := firstPrice (widthOK k) Q rows L last false
   simpa only [normalized,numerator,R,Nat.sub_zero,u] using z
 
-#print axioms cost
 end Mixed.Phys
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

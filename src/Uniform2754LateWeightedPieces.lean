@@ -3,7 +3,6 @@ import Uniform2754LateWeightedPrice
 /-! Partition the activation list into single draws and ordered pairs. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 def direct (r : Row) (t : ℕ) (s : State) (n b : ℕ) (a : Bool) : List Move :=
   let size := s.slots r a
   let p := s.pending

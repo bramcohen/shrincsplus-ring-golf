@@ -160,6 +160,4 @@ theorem Active.insert (v : Active h s c) (lo : 1 < j) (hi : j < h.count)
     rw [eq,frame_nat near] at hx
     omega
 
-#print axioms Active.insert
-#print axioms Outside.walk
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap

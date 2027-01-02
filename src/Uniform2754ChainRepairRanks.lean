@@ -67,8 +67,6 @@ theorem visitMenu (i : Fin 11) (h : i.val=7 ∨ i.val=8)
   intro j
   rw [wordSum i.val h,wordSum i.val h]
 
-#print axioms actualLoss
-#print axioms visitMenu
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair
 

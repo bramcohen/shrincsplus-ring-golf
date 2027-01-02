@@ -81,8 +81,4 @@ theorem reject_from_loader (kg sg : Image) (input : ShrincsGolf.Input size .veri
   rw [Nat.add_comm i j,← Nat.add_assoc,front.execute,halt.execute]
   rfl
 
-#print axioms entry
-#print axioms AtPlain.preserved
-#print axioms from_loader
-#print axioms reject_from_loader
 end Alias29.U2752.Verifier.FirstPlain

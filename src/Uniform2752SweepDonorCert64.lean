@@ -33,5 +33,4 @@ theorem donor_certs_ok : ∀ i : Fin 28, ∀ j : Fin 8,
     checkTripleSelection tr = true ∧ checkTripleTransferDAG tr sp = true := by
   decide +kernel
 
-#print axioms donor_certs_ok
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepDonorCert64

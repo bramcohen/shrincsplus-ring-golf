@@ -74,6 +74,5 @@ theorem price (ht : t ≤ 11) (hc : c < 6) (k : Fin 3) (r : Ticket) (W : Ticket 
     exact False.elim (h a.2.1)
   exact le_rfl
 
-#print axioms price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Owner

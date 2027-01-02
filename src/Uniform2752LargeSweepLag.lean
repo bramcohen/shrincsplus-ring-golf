@@ -38,6 +38,5 @@ theorem lag_probability (x n y : ℕ) :
   rw [← add_div,div_le_div_iff₀ (by positivity) (by positivity)]
   exact_mod_cast lag_bound x n y
 
-#print axioms lag_probability
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

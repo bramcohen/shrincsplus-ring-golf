@@ -71,8 +71,4 @@ theorem compressions (pc : s.pc = 0x15f8) (h : Loop.Input g 0x92040 m s)
   have high := finished pc h ctx hash (show steps g n ≤ fuel + steps g n by omega)
   exact (evaluated_execute_mono _ hash fuel s (steps g n)).2.trans high.2.2.1
 
-#print axioms keygen
-#print axioms run
-#print axioms finished
-#print axioms compressions
 end Alias29.U2752.HT3.Last

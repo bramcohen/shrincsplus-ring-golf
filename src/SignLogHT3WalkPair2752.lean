@@ -295,7 +295,4 @@ theorem Heap.after_cursor (heap : Heap r s c st cur) (ptr : s.getReg .x4 = frame
     Heap r t c st (Function.update cur j ((s.getReg .x16).truncate 32 |>.zeroExtend 64)) :=
   (heap.toUpTo.after_cursor ptr lo hj w).toHeap
 end
-#print axioms pair_insert
-#print axioms Heap.store_inputs
-#print axioms Heap.after_cursor
 end Alias29.U2752.SignerLog.HT3Walk

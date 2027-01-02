@@ -23,6 +23,4 @@ theorem equalSuffix (bits : List Bool) (x y : ℕ) (hx : x < 2049) (hy : y < 204
 theorem evenMerge (b : Bool) : (2*0+b.toNat)%2048 = (2*1024+b.toNat)%2048 := by
   cases b <;> decide
 
-#print axioms equalSuffix
-#print axioms evenMerge
 end LocalComparison

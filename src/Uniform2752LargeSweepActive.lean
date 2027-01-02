@@ -39,6 +39,5 @@ theorem active_acquire (s : Markers X) (r c D h : ℚ) (d : ℕ)
       (mul_le_mul income (prod_le_prod (fun x _ => div_nonneg (ha x) hd.le) (fun x _ => out x))
         (prod_nonneg fun x _ => div_nonneg (ha x) hd.le) v.hh)
 
-#print axioms active_acquire
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

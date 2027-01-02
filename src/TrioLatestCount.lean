@@ -89,8 +89,6 @@ theorem singleCost (g : Gaps) :
   have s (n : ℕ) : min n 1 = if n=0 then 0 else 1 := by split <;> omega
   simp only [s,face,size]
   split_ifs <;> norm_num
-#print axioms feeTotal
-#print axioms singleCost
 end Window.Latest
 end
 end Short2755.Primary.TrioCross

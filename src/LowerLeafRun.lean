@@ -128,6 +128,4 @@ theorem exit (last : i+1 = size l g) (done : g+1 = groups l) :
 
 end ResultLeaf
 
-#print axioms ResultLeaf.trace
-#print axioms leaf
 end Alias29.U2752.LowerLeaf

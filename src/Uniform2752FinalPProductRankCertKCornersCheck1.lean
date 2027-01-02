@@ -37,5 +37,4 @@ theorem gcornersAtK_1_6 : Gen.cornersAt 1 6 = CK_1_6_0 := by
 theorem gcornersAtK_1_7 : Gen.cornersAt 1 7 = CK_1_7_0 := by
   decide +kernel
 
-
 end Uniform2754.ChainDetailed.Product.RankCert

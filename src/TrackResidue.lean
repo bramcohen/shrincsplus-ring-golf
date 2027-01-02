@@ -24,6 +24,5 @@ theorem finalResidue (v : Path) (p : Pattern) (m : realizes v p) (j : ℕ) (hj :
   rw [Joint.read,show 44-(43-j)=j+1 by omega,pow_succ 2 j,mul_comm (2^j) 2,←hl]
   exact r
 
-#print axioms finalResidue
 end
 end Short2755.Primary.Trio.Track

@@ -4,7 +4,6 @@ import Uniform2752LateExactPrefixAll
 /-! A date can only see flags set on earlier dates. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 variable {s : State} {r : Row} {t : ℕ} {w : Move}
 
 structure Valid (r : Row) (t : ℕ) (s : State) : Prop extends Room r s where
@@ -57,5 +56,4 @@ theorem Valid.next (h : Valid r t s) (g : Reach r t s w) (m : Marks) :
     exact (flag_update _ _ _ _ _ _).mpr (Or.inr ⟨g.last e nz,
       (slot_late r (le_of_eq e) (by omega)).2.1.mpr (by unfold Row.block; omega)⟩)
 
-#print axioms Valid.next
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

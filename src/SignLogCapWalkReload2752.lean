@@ -37,6 +37,4 @@ theorem paidReload (pc : s.pc = loc l.seek 18)
   have check : OwnerWalk.test (seekBlocks l) 6 s.pc := by rw [pc]; cases l <;> decide +kernel
   exact ⟨t,(OwnerWalk.transfer (seekOld l) (seekNew l) check run le_rfl).1,out⟩
 
-#print axioms paidSelect
-#print axioms paidReload
 end Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair

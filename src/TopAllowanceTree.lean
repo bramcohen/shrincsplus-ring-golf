@@ -91,10 +91,5 @@ theorem search_price :
   have le : 412 ≤ reads a := (reads_eq a).symm ▸ Nat.le_add_right _ _
   rw [← pow_add, Nat.add_sub_of_le le]
 
-#print axioms search_price
-#print axioms schedule
-#print axioms reads_eq
-#print axioms tree_price
-
 end
 end Uniform2752.Top.Allowance

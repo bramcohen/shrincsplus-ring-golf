@@ -136,5 +136,4 @@ theorem decodeRows (body : Halves z) (l : Level) (pc : s.pc = l.splitPC) (tab : 
     ⟨z.pc,z.returnPC,z.frame.trans keep.frame,z.link.trans keep.link,z.finish,z.remaining,
       fun i hi => (z.mem i hi).trans (keep.mem i)⟩,output out⟩
 
-#print axioms decodeRows
 end Alias29.U2752.SignerLog.Scan.OfferPath

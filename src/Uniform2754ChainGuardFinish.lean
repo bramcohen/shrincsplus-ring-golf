@@ -35,7 +35,5 @@ theorem lastGuard (D : Support H) (F : ℕ → Table H) (g : H → Paired.Status
       withGuard F 11 (fun j => kind 11 (g j)) i :=
   memoDyadic (D:=D) (F:=withGuard F) (fun _ _ _ _ => le_rfl) g hd i hi
 
-#print axioms lastGuard
-#print axioms lastSeeded
 end
 end Uniform2754.ChainGuard

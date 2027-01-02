@@ -112,8 +112,5 @@ theorem activationTable (g : Fin n → Status) (u b : ℕ) (F : (Bool → ℕ) �
     intro l _
     rw [if_neg (fun a => ne a.1.symm),zero_mul]
 
-#print axioms activationTable
-#print axioms reorder
-#print axioms objective
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

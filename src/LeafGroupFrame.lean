@@ -62,7 +62,4 @@ theorem Group.next_prf (q : Group m h s t g)
         Converted m u v (g+1) ∧ k = throughCost (g+1)) :=
   through (q.ready entry hg) (by omega) (q.keep_seed sk)
 
-#print axioms Group.tree
-#print axioms Group.saved
-#print axioms Group.next_prf
 end Alias29.U2752.LeafAll

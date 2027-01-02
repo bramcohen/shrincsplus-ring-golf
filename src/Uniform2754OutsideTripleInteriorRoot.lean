@@ -62,13 +62,10 @@ theorem upperDeep (k : Fin 3) (r z : Ticket) :
   rw [not_nonempty_iff_eq_empty.mp h,card_empty]
   exact Nat.zero_le _
 
-
 theorem shortRoot : ∀ k : Fin 3, ∀ t : Fin 11,
     6 ≤ k.val+t.val →
     ceiling (Event.width k*2^(t.val+1)) * 2047 ≤
       Event.width k*2^(t.val+1+11)/2049 := by decide +kernel
 
-#print axioms upperDeep
-#print axioms shortRoot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Owner

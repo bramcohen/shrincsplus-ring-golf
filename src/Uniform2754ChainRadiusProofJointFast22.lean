@@ -14,7 +14,6 @@ def fast (m : Fin 16) (p D j a : Nat) :=
       (via e fun z => via k (back m p z a)) * mulDown (e-a) r * (2^42)^(44-(x+e))
     else 0
 
-
 theorem fastEq : fast = ticket := by funext m p D j a; simp only [fast,ticket,viaEq]
 def mixF (m : Fin 16) (p D a j : Nat) :=
   add (8+p) fun u => WarmCore.amount (WarmCore.Pilot.val p) (m.val*(8+p+1)+u)
@@ -34,5 +33,4 @@ theorem eqF (p D : Nat) : ok p D = okF p D := by
   have eq : row p D = rowF p D := by funext m; simp only [row,rowF,mix,mixF,fastEq]
   simp only [ok,okF,total,totalF,eq]
 end RadiusMini.Trial
-
 

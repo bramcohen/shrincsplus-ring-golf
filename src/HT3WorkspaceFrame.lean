@@ -112,9 +112,4 @@ theorem LazyJoin.callerFrame (a : LazyJoin m h s t u (addr j) up d l r n)
     (hj : j ≤ 824) (slot : Group.slotOK d) : CallerFrame s u :=
   fun q b => a.keep q (b.frame hj) (b.cursor hj) b.packet (b.record slot)
 
-#print axioms CallerFrame.twins
-#print axioms CallerFrame.inserted
-#print axioms CallerFrame.step
-#print axioms EmptyUpdate.callerFrame
-#print axioms LazyJoin.callerFrame
 end Alias29.U2752.HT3.Launch

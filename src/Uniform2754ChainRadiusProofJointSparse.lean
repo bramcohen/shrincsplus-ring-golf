@@ -65,7 +65,6 @@ theorem pricedTermEq (z : Cell) (n : ℕ) (d : Fin 4) (b : ℕ) (l v : Mask)
   rw [←integerGroupEq _ _ _ _ _ _ _ _ _ (by omega) (Nat.le_of_lt_succ (mem_range.mp hj))]
   simp only [sum_mul]
 
-#print axioms pricedTermEq
 end Joint
 namespace Joint
 open Bands.Cohorts.ChainRim
@@ -110,7 +109,6 @@ theorem sparseUpper {unit : ℕ} (hu : 0 < unit) (lo : 3 ≤ n) (hi : n ≤ 28)
   dsimp only [atRank]
   rw [pricedTermEq _ _ _ _ _ _ _ _ ok]
 
-#print axioms sparseUpper
 end Joint
 namespace Joint
 open MenuDP
@@ -175,7 +173,6 @@ theorem sleepyPrice (n k c j : ℕ) :
     by_cases h : i = 0 <;> simp [pulse0,h,hn]
   exact le_rfl
 
-#print axioms sleepyPrice
 end Joint
 namespace Joint
 open MenuDP
@@ -239,7 +236,6 @@ theorem directRowLe (z : Cell) (n : ℕ) (d : Fin 4) (b : ℕ) (l v : Mask) (D k
     (by positivity)
   exact sleepyPrice _ _ _ _
 
-#print axioms directRowLe
 end Joint
 namespace Joint
 open MenuDP
@@ -278,7 +274,6 @@ theorem numericUpper {unit : ℕ} (hu : 0 < unit) (lo : 3 ≤ n) (hi : n ≤ 28)
   intro p hp t ht a D hD k _
   exact rowsUpper hu _ _ _ _ _ h hA a D k hD
 
-#print axioms numericUpper
 end Joint
 end LatePair
 end Duty

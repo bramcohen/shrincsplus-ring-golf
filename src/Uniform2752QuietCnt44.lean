@@ -70,6 +70,4 @@ theorem sum_cntSil_le (z0 : ℕ) (c : ℕ → Bool) (u a : ℕ) (hz : z0 < u) (h
   rw [Finset.sum_congr rfl (fun r _ => h44 r)]
   exact key
 
-#print axioms cntSil_ndp
-#print axioms sum_cntSil_le
 end Short2755.Primary.RootGame.Alias29.Reentry

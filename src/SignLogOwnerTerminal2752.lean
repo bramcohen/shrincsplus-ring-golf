@@ -37,7 +37,4 @@ theorem selected_terminal (shared : Layout im) (code : TailCode im)
     (OwnerFinish.returned done draw good route) count
     (OwnerFinish.ready done (OwnerFinish.selected done draw good).2 records)
 
-#print axioms reject_post
-#print axioms Typed.terminal
-#print axioms selected_terminal
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

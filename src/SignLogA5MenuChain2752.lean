@@ -160,11 +160,4 @@ theorem sameRoot (q : Hash) (hdr : Word) (base d e nonce : ℕ)
   rw [sameSpec q hdr base e nonce l r]
   exact walkRoot q hdr base d e 7 (initial q s hdr base nonce)
 
-#print axioms walkRoot
-#print axioms sameRoot
-#print axioms first
-#print axioms unaryStep
-#print axioms tail
-#print axioms run
-#print axioms sameSpec
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain

@@ -153,12 +153,5 @@ theorem law_wstar (L : SecretKey → Layout D)
       (productFail L fun ρ sk => wstar (L sk) (Ut ρ sk) (Us ρ sk) (Ub ρ sk) (owner ρ sk)) :=
   law_rows L _ h
 
-#print axioms UpperRow.W_congr
-#print axioms UpperRow.mem_field
-#print axioms UpperRow.W_install
-#print axioms upperHiBranch_le
-#print axioms mem_field_branch
-#print axioms clear_wstar
-#print axioms law_wstar
 end
 end Uniform2752.Reuse.Mask

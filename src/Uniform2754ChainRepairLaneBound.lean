@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 namespace Visits
 open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket
@@ -68,7 +67,6 @@ theorem either (g : s=28 ∨ s=32) (P : Ask) (G : Supply) (c : ℕ)
   · rw [Nat.add_sub_of_le (card_le_card h)];exact card_le_card a
   rw [Nat.add_sub_of_le (card_le_card h)]
   omega
-#print axioms either
 end Visits
 end Coins
 end

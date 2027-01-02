@@ -187,15 +187,4 @@ theorem at_limit (h : Hash) :
 
 end AcrossExample
 
-#print axioms Across.close
-#print axioms Across.iff_fixed
-#print axioms Across.weaken
-#print axioms Across.hash
-#print axioms Across.steps
-#print axioms Stage.across
-#print axioms Phases.across
-#print axioms Phases.within_plan
-#print axioms CheckedPath.across
-#print axioms AcrossExample.exact_charge
-#print axioms AcrossExample.at_limit
 end Alias29.U2752

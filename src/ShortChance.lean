@@ -40,6 +40,5 @@ theorem shortChance_25 : shortChance (2^25) 0 ≤ 1/2^395 := by
   unfold shortChance
   rw [e, pow_mul, pow_mul]
   exact (add_le_add (h.trans c) le_rfl).trans (by norm_num)
-#print axioms shortChance_25
 end
 end Short2755.Primary.RootGame.RetryBudget

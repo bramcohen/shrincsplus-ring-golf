@@ -43,5 +43,4 @@ theorem paired_scan (l : LogHeads.Scan.Ready s) (r : LogHeads.Scan.Ready t)
     rw [cur,node] at second
     exact ⟨x,y,first,second⟩
 
-#print axioms paired_scan
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

@@ -226,8 +226,4 @@ theorem node_snoc {m : MachineState} {c : Nat} (h : Node m j es lr c) (hc : es.l
       rw [List.getElem_append_right (by omega)]
       simpa using slots.2
 
-#print axioms node_eq_of_words
-#print axioms scan_flags
-#print axioms node_snoc
-
 end Alias29.U2752.Top.Mem

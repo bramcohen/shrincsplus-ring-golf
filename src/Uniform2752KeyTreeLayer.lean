@@ -163,13 +163,4 @@ theorem feet_miss_key {α : Type} (S : Scan) (sk : SecretKey)
   exact footprint_of_qall _ V hV q hq
     (footprint_of_qall KeyWord (Alias29.U2752.Top.root S sk) (qall_root_layer S sk scanWord) q hk)
 
-#print axioms layerOf_wireCircuit
-#print axioms layerOf_wirePrf
-#print axioms not_keyWord_wireCircuit
-#print axioms not_keyWord_wirePrf
-#print axioms not_keyWord_message
-#print axioms qall_leaves_layer
-#print axioms qall_root_layer
-#print axioms qall_cached_layer
-#print axioms feet_miss_key
 end Uniform2752.KeyTreeSep

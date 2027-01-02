@@ -35,8 +35,4 @@ theorem save : (symRun {} (part 250 9) 9176 9) = some save.res := by rfl
 
 theorem chainAt : CodeAt image 9020 (ChainDigit.code.take 39) := partAt 211 39 (by decide)
 
-#print axioms init
-#print axioms load
-#print axioms save
-#print axioms chainAt
 end Alias29.U2752.Verifier.Plain

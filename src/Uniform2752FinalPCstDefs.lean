@@ -162,8 +162,5 @@ theorem CstPhys_nonneg (k : Fin 3) (q : ℕ) (j : ℕ) (s : Mix.State) (r : ℕ)
       (mul_nonneg (by positivity) (rawCstPhys_nonneg _ _ _ _ _))
   · exact rawCstPhys_nonneg _ _ _ _ _
 
-#print axioms sparse_minSparseMass
-#print axioms rawCstPhys_nonneg
-#print axioms CstPhys_nonneg
 end
 end Uniform2754.ChainDetailed.Product

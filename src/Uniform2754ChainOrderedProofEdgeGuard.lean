@@ -80,9 +80,6 @@ theorem afterEdge {z₀ : ℕ} (limz : z₀ < 2^g) (a0 : f.atSite g (a.site (t+g
   generalize z₀*2^n=zj at zz q
   exact different (by omega) (by omega) q
 
-#print axioms beforeEdge
-#print axioms afterEdge
-
 variable {p : Fin 44} {w : Ticket}
 
 theorem farOutside (base : (firstFrame k x p.val).atSite 0 (a.site (p.val+1)) 0)
@@ -165,8 +162,6 @@ theorem copySend (start : (firstFrame k x p.val).atSite g ((Event.path k w).site
     exact farOutside (maskSite _ _ _ _ _) l last _ hit
   rw [nextSite,nextSite,alignedEdge start into later,carryDir _ _ _ _ _ later.le,if_neg later.ne']
   rfl
-#print axioms copyChild
-#print axioms copySend
 
 def shadowEnd (k : Fin 3) (x : Ticket) (p : Fin 44) (g : ℕ) (w : Ticket) :=
   endAt (carry k x p g w) (Event.terminal k w).word
@@ -282,7 +277,6 @@ theorem shadowEcho {z : ℕ} (small : z ≤ 2^g) (u : g ≤ 8) (lo : 36 ≤ p.va
   rw [same,sibEq] at e
   rw [shadowEnd,sibEq]
   exact echoSend small u start (show p.val<45 by omega) (by omega) _ (any _ hs) e
-#print axioms shadowEcho
 
 theorem Echo.relabel (e : Echo A B E P) {Q : Prop} (q : P → Q) :
     Echo A B E Q := by
@@ -315,7 +309,6 @@ theorem markedEcho (v : Population k n p.val x) (e : realization k x p.val (span
     rw [←nat,eq]
     simp [size]
   exact Option.some.inj (((endMark e a mem).mp same).symm.trans stop)
-#print axioms markedEcho
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -388,6 +381,5 @@ theorem inspectColumn {T : Finset Ticket} (F : Ticket → Col) (sep : separates 
   rw [show d-44=0 by omega,pow_zero,mul_one]
   apply (le_div_iff₀ (by positivity)).mpr
   exact_mod_cast h
-#print axioms inspectColumn
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

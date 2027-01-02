@@ -98,7 +98,5 @@ theorem weakScheduleLP (P : _root_.Alias29.U2754.DigestP.Point) {H : ℕ} (hE : 
   · obtain ⟨hw,_,up⟩ := large (by omega)
     exact Wide.Scan2754P.reg P _ _ _ _ _ hw (by omega) up
 
-#print axioms strongScheduleLP
-#print axioms weakScheduleLP
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

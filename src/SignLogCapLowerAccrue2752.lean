@@ -45,7 +45,4 @@ theorem Valid.scan_more (h : Valid l a) (fits : a.swept j + d ≤ side l j ^ 2) 
   · subst k; simpa [scan] using fits
   · simpa [scan,eq] using h.scans k hk
 
-#print axioms raise_sum
-#print axioms scan_cost
-#print axioms Valid.scan_more
 end Alias29.U2752.LogHeap.Meter.Account

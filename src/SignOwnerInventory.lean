@@ -145,7 +145,4 @@ theorem Inventory.scan (v : Inventory h s c) (b : Lazy.Row s j n k)
     (hi : j < h.count) (out : Lazy.Result h s t j n k r) :
     Inventory h t c := v.same b.low (by omega) out.change.mem
 
-#print axioms Inventory.installed
-#print axioms Inventory.append
-#print axioms Inventory.scan
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap

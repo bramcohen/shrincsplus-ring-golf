@@ -125,14 +125,5 @@ theorem IssuedAt.staticCopy (issued : IssuedAt hash g m k v t) (endCopy : Static
   unfold node at site
   exact (issued.kept z ok (.inr (by omega)) (by omega) (by omega) (.inl (by omega))).symm
 
-#print axioms StaticCopy.trans
-#print axioms StaticCopy.same
-#print axioms StaticCopy.cursor
-#print axioms storeOutside
-#print axioms StaticCopy.put
-#print axioms StaticCopy.tip
-#print axioms StaticCopy.batch
-#print axioms BootEvents.staticCopy
-#print axioms IssuedAt.staticCopy
 end Alias29.U2752.SignerLog.HT3Walk
 end

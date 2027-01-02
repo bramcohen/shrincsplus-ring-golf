@@ -28,5 +28,4 @@ theorem tail_sources {p : Place} {s : MachineState} {ps : Lower.Pairs} {r : Nat}
   obtain ⟨x,a,src⟩ := (spec i).2
   exact ⟨x,a,same.trans src⟩
 
-#print axioms tail_sources
 end Alias29.U2752.Signer.Scan.PathWire.Selected

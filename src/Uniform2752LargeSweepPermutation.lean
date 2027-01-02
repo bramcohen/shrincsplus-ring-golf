@@ -48,6 +48,5 @@ theorem ordinary_cons (r w : ℚ) (ws : List ℚ) (z : ℚ) (k : ℕ) :
   simp only [ordinary,weighted]
   ring
 
-#print axioms chosen_perm
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

@@ -109,8 +109,4 @@ theorem costs :
       tailCost ((pathRow k.val).getD (4*i+1) 0) 104).sum = 1256 := by
   decide +kernel
 
-#print axioms costs
-#print axioms Stored.active
-#print axioms fixed_step
-#print axioms path_step
 end Alias29.U2752.Verifier.Extract

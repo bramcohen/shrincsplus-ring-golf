@@ -49,8 +49,5 @@ theorem replay (path : DescentLog h (Forward.depth A) 44 s t)
     Before h A sig 1 (labelAt t 2) :=
   (run path le_rfl p input final).2 (fun lt => (Nat.lt_irrefl 45 lt).elim)
 
-#print axioms layer
-#print axioms run
-#print axioms replay
 end RowRead
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

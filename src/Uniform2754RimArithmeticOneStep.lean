@@ -36,5 +36,4 @@ theorem fast_eq (F : Matrix) (hf : ∀ c i, c ≤ 77 → F c i = aggregate massP
     (fun i => massPacked_eq c i (by omega)) (fun i => costPacked_eq c i (by omega))
     (fun i => hf c i hc) (fun i _ => hu i (by omega)) (fun i _ => hv i (by omega))
 
-#print axioms u_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Linear

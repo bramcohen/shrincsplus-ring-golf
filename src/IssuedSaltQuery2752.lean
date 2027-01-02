@@ -111,10 +111,5 @@ theorem query_at (kg sg : Image) (small : vf.byteSize < MAX_PROGRAM_BYTES)
   exact hashInput_eq_mkQuery t (t.getReg .x10) 1 (by decide) _ rfl bytes valid.1.1.1.1
     (lt_of_le_of_lt bound (by decide)) packet
 
-#print axioms Layout.read_frame
-#print axioms verify_entry
-#print axioms attempt_query
-#print axioms issued_query
-#print axioms query_at
 end
 end Alias29.U2752.Issued.SplitSalt

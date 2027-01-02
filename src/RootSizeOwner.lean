@@ -44,6 +44,5 @@ theorem byOwner : umean (Hist i) (fun H => price (obs i H)) ≤ umean (split i).
   intro b
   exact byClass (total i b) (fundsAt (split i) b) (parts i b) (fun j a => groupNN _ _ _)
     (firstOwner i b) (mixedOwner i b) (fun j => (Cert.ownerFirst i b j).le) (mixed i b)
-#print axioms byOwner
 end
 end Short2755.Primary.RootSize

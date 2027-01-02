@@ -34,6 +34,5 @@ theorem extra_sum (P : _root_.Alias29.U2754.DigestP.Point) (f : ℚ)
     | succ n ih => rw [Distinct.single,ih,ih,Distinct.single];ring
   rw [e,←mul_assoc,←mul_assoc,←eq_cap k]
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right l (by rw [cap_scale P];exact mul_nonneg (ratio_pos P).le (Load.capPos k))) z
-#print axioms extra_sum
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

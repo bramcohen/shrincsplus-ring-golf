@@ -92,8 +92,4 @@ theorem all_inputs (kg sg : Image) (input : ShrincsGolf.Input size .verify) (h :
     rintro _ rfl
     exact .next ⟨g,w,ok,draw⟩
 
-#print axioms prices
-#print axioms from_loader
-#print axioms halt
-#print axioms all_inputs
 end Alias29.U2752.Verifier.LoadedPath

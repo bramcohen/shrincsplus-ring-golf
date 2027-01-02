@@ -649,18 +649,5 @@ theorem tau_draw_right (i : Site) (ω : Omega (Rest D)) (k : Fin (spec i).child)
   rw [tau_draw, siteLab]
   simp
 
-#print axioms cut_coord
-#print axioms expCut_coord
-#print axioms draws_value
-#print axioms lab_inj
-#print axioms labPos
-#print axioms split_fed
-#print axioms split_unfed
-#print axioms tau_low
-#print axioms siteLab
-#print axioms tau_draw
-#print axioms tau_draw_left
-#print axioms tau_draw_right
-
 end
 end Uniform2752.Top.Allowance

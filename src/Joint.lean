@@ -42,6 +42,4 @@ theorem checked (half : Bool) (w : Row) (hw : w ∈ tightTable) :
   simp only [tightTable, List.mem_cons, List.not_mem_nil, or_false] at hw
   rcases hw with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     cases half <;> unfold OK <;> decide +kernel
-#print axioms prices
-#print axioms checked
 end Short2755.Joint

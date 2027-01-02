@@ -71,6 +71,4 @@ theorem chain_totals :
     (List.ofFn fun d : Fin 22 => (chainPrice .sign d).2).sum = 44401 := by
   decide +kernel
 
-#print axioms chain_run
-#print axioms chain_totals
 end Alias29.U2752.LeafMark

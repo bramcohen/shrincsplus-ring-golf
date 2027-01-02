@@ -81,6 +81,5 @@ theorem witnessed_scanOffAPinned {H : ℕ} (E : Ends H) (hE : MeanCapEnds H)
       exact (dptEntry u.entry).2)
     quoteDiag cellDiag diagL mean regular high hF low e
 
-#print axioms witnessed_scanOffAPinned
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

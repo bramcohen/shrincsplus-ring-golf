@@ -76,5 +76,4 @@ def cubicK (p : Pattern) (f i : ℕ) : ℕ := useCubic cubicBank p f i
 theorem cubicK_eq (p : Pattern) (f i : ℕ) :
     cubicK p f i = kernel p 0 f i := useCubic_eq cubicBank p f i
 
-#print axioms cubicK_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

@@ -86,11 +86,4 @@ theorem poolBelowBoot {j : Nat} (hj : j < 824) :
   rw [poolEnd,base] at hi
   exact ⟨base_mono (Nat.zero_le j),hi⟩
 
-#print axioms BootZero.initial
-#print axioms BootZero.move
-#print axioms BootZero.lower
-#print axioms StartupBanks.move
-#print axioms startupOfBuilt
-#print axioms poolEnd
-#print axioms poolBelowBoot
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

@@ -9,8 +9,6 @@ theorem scalarAllOfRange {p : ℕ → Bool} {n : ℕ}
   intro r hr
   exact CellCommon.checkRange_zero h (List.mem_range.mp hr)
 
-#print axioms scalarAllOfRange
-
 def b88 (s : String) : ℕ :=
   s.toList.foldl (fun acc ch =>
     let v := ch.toNat

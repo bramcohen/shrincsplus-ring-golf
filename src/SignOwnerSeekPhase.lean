@@ -119,8 +119,4 @@ theorem Prepared.insert (v : Prepared h s c j) (x : Appended h q s t c j n k r)
     exact .saved ⟨draw,x.next.step,x.saved,x.next.seen⟩
   exact (v.phase i lo hi eq).append (by omega) eq ne x.update
 
-#print axioms initial
-#print axioms Prepared.scan
-#print axioms Prepared.menu
-#print axioms Prepared.insert
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap.Seek

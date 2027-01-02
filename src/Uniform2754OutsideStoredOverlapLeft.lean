@@ -351,7 +351,6 @@ theorem wholeConditional (nn : ∀ a, 0 ≤ W a) {Q : ℚ} (P : WholeBudget k t 
     rw [if_pos hx]
   exact ite_nonneg (nn a) le_rfl
 
-
 def WholeRates (k : Fin 3) (t : ℕ) (r : Ticket) (W : Bucket n → ℚ) (Q : ℚ) :=
   ∀ e ∈ tokens, lower e < 768 → ∃ p : Fin n → ℚ, (∀ i,0 ≤ p i) ∧ (∑ i,p i) ≤ Q/2048 ∧
     ∀ i, Local k t r W i e (p i)
@@ -375,19 +374,5 @@ theorem wholeRepair {Q : ℚ} (nn : ∀ a, 0 ≤ W a)
   rw [←init]
   exact wholeConditional nn P hq ht hn
 
-#print axioms wholeHits
-#print axioms check
-#print axioms extend
-#print axioms probe
-#print axioms wholeCover
-#print axioms wholeGreedy
-#print axioms wholeMem
-#print axioms wholeExpand
-#print axioms wholeTable
-#print axioms wholeInitial
-#print axioms wholePay
-#print axioms wholeContinue
-#print axioms wholeConditional
-#print axioms wholeRepair
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.OverlapLeft

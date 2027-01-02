@@ -66,5 +66,4 @@ theorem padding_byte_zero (s : MachineState) (base : Word) (bs : List (BitVec 8)
     omega
   simp [hnone]
 
-#print axioms padding_byte_zero
 end ShrincsGolfCandidate.S2795.Machine.Base

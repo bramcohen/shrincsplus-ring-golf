@@ -39,8 +39,6 @@ theorem collectThree_eq (w : Fin 3 → Nat) (xs : Fin 3 → Batch Output) (F : P
       w 2 * value (priceAt F) (xs 2) := by
   simp only [collectThree, adaptive_eq, append_eq, scale_eq]
 
-#print axioms collectThree_eq
-
 def adaptiveUnion (q : Nat) (ledger : List (List Nat)) (T : Tables)
     (w : Fin 3 → Nat) (s : Fin 3 → Config) :=
   let F := lastPrice 16 q (LaneFold.shortLanes q ledger T)
@@ -51,9 +49,6 @@ theorem adaptiveUnion_eq (q : Nat) (ledger : List (List Nat)) (T : Tables)
     (w : Fin 3 → Nat) (s : Fin 3 → Config) :
     adaptiveUnion q ledger T w s = laneUnion q ledger T w s := by
   simp only [adaptiveUnion, laneUnion, collectThree_eq, unionThree_eq, adaptiveSeven_eq]
-
-#print axioms adaptiveSeven_eq
-#print axioms adaptiveUnion_eq
 
 def adaptiveWidths (t : Fin 28) :=
   SourceTriple2752.check (firstLimit t 0) (firstLimit t 1) (firstLimit t 2)
@@ -75,7 +70,5 @@ theorem adaptiveCertificate_eq : adaptiveCertificate = centralCertificate := by
 theorem adaptive_sound (h : adaptiveCertificate = true) : DirectNumerators ∧ WalkNumerators :=
   central_sound (adaptiveCertificate_eq.symm.trans h)
 
-#print axioms adaptiveCertificate_eq
-#print axioms adaptive_sound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

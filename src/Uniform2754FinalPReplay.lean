@@ -72,7 +72,5 @@ theorem high_replay_raw (old : K → _root_.Alias29.Digest.Carry) (j : Place) :
     fun k => Draw2754P.same_draw P (M k) (T k) (old k)
   simp only [e] at h
   exact h
-#print axioms ordinary_replay
-#print axioms high_replay
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

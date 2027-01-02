@@ -40,5 +40,4 @@ theorem checked {R M N x p q T D : ℕ} (hd : 0 < D) (hq : 0 < q)
   field_simp
   exact le_of_mul_le_mul_left (a:=((q:ℚ)^(N-w))) (by convert cap using 1 <;> ring) (by positivity)
 
-#print axioms checked
 end Uniform2754.Small.Packed

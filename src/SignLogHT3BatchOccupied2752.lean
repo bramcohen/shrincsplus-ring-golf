@@ -192,6 +192,4 @@ theorem batchOccupied {cc : ExecCost} (code : HT3.Matched.Blocks im b)
   obtain ⟨⟨l,hl,left⟩,⟨j,hj,right⟩⟩ := links
   exact ⟨l,hl,j,hj,r.fresh i lo hi,ptrOfRead left,ptrOfRead right⟩
 end
-#print axioms batchPayloads
-#print axioms batchOccupied
 end Alias29.U2752.SignerLog.HT3Walk

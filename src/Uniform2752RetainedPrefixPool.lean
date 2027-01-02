@@ -46,7 +46,5 @@ theorem pool_fixed
   obtain ⟨mem,same⟩ := (seen_mem a D t.val i j).mp hj
   exact forced j mem same
 
-#print axioms pool_exclude
-#print axioms pool_fixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

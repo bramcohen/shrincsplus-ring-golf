@@ -69,6 +69,4 @@ theorem proceed (pc : s.pc = 4368) (out : DigestGate.Parsed a s) (g : good a) :
   · intro p
     rfl
 
-#print axioms stop
-#print axioms proceed
 end Alias29.U2752.Verifier.Locate

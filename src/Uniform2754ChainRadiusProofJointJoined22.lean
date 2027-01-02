@@ -68,8 +68,6 @@ theorem reduced22 {w : Window} {E L : ℕ} (ok : Possible 22 0 w E L freq22)
   · rw [free22 _ _ _ h,zero_mul];exact Nat.zero_le _
   exact pay p (by omega) D (by omega) hD
 
-#print axioms frontRead22
-#print axioms reduced22
 end Joint
 end LatePair
 end Duty

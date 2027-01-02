@@ -101,8 +101,4 @@ theorem Linked.resume {h : Hash} (a : Linked p l s n q) (go : Again h l s t) :
     rw [eq] at lo
     exact absurd lo (by decide)
 
-#print axioms Linked.unpack
-#print axioms Linked.path
-#print axioms Linked.frame
-#print axioms Linked.resume
 end Alias29.U2752.LogHeap.Meter

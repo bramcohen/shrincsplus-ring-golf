@@ -83,8 +83,4 @@ theorem ring_inputs (ring : Ring retryExtra old d p n k s)
       ring.fields _ (.inr (.inl bound))]
     exact digits i hi
 
-#print axioms install_low
-#print axioms owner_seed
-#print axioms installed_inputs
-#print axioms ring_inputs
 end Alias29.U2752.SignerLog.Scan.TargetStages

@@ -64,7 +64,5 @@ theorem quietHistoryCard_eleven_proved (k : Fin 3)
     (S.card : ℚ≥0) ≤ (39 / 40 : ℚ≥0) * ((Event.width k - 1 : ℕ) : ℚ≥0) * (2 : ℚ≥0) ^ 44 :=
   quietHistoryCard_eleven k (quietSurvivorLink k) z S hQ
 
-#print axioms quietSurvivorLink
-#print axioms quietHistoryCard_eleven_proved
 end
 end Uniform2754.ChainDetailed.Product

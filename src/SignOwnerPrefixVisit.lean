@@ -109,7 +109,4 @@ theorem scan {s : MachineState} (start : Ready h s) (ctl : Control h s) (hash : 
 termination_by (count s).toNat
 decreasing_by omega
 
-#print axioms Saved.visit
-#print axioms Both.reached
-#print axioms scan
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch.Prefix

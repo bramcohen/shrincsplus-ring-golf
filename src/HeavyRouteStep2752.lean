@@ -61,9 +61,6 @@ theorem step_valid {h : ℕ} {F : ℕ → ℕ} (ok : fits h F)
       low ok _ _ 44 45 (by decide) (by decide)]
   simp [a]
 
-#print axioms lookup_eq
-#print axioms recurrence
-#print axioms step_valid
 end RouteDigits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -60,7 +60,5 @@ theorem short_price (hq : 1 ≤ q) (hu : q ≤ 380688)
     have m' : (1:ℚ) ≤ q := by exact_mod_cast hq
     linarith only [v,mul_le_mul_of_nonneg_left k (Nat.cast_nonneg q),m']
   · exact floor_allowance q
-#print axioms weak_total
-#print axioms short_price
 end
 end Short2755.Primary.RootGame.Alias29.External.Final2754

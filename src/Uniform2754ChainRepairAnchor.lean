@@ -120,9 +120,6 @@ theorem directAt (l : B ≤ s) (h : s+4≤36)
   have diff (b c) : step (a.site (s+i)) b ≠ step (w.site (s+i)) c :=
     fun p => miss (aliasNeeded center p)
   exact hne (by simp [slot,Reentry.event,emit,center,diff])
-#print axioms directAt
-#print axioms stampAt
-#print axioms readAt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 

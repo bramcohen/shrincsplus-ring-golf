@@ -50,7 +50,4 @@ theorem signer_after_refill64 (kg vf : Image) (sk : SecretKey) (msg : Message) (
   exact ⟨t,x,z,y,_,_,i,LeafAll.join prior out.run,by omega,by omega,by omega,by omega,r,prior,out,
     saved.trans (Retained.skip ⟨_,1,out.run⟩ saved.bound out.marks)⟩
 
-#print axioms Loaded.after_refill64
-#print axioms keygen_after_refill64
-#print axioms signer_after_refill64
 end Alias29.U2752.HT3.Launch

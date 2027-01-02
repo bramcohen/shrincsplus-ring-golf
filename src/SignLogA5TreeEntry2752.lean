@@ -37,7 +37,6 @@ theorem synthetic (v : MachineState) (p : Place) :
     rw [BitVec.toNat_ofNat]
     omega
 
-#print axioms synthetic
 end Alias29.U2752.Signer.Scan.Stores.A5
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
@@ -84,7 +83,4 @@ theorem Entry.seed (entry : Entry x d w l y u s) (p : Place) :
   unfold seedWords
   exact congrArg₂ (fun (b c : Word) => b ++ c) (same 24 (.inr rfl)).symm (same 16 (.inl rfl)).symm
 
-#print axioms shifted
-#print axioms Entry.treeWord
-#print axioms Entry.seed
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

@@ -326,9 +326,5 @@ theorem noTwins_tau (ω : Omega (Rest D)) (hg : good (Rest D) ω) : NoTwins (tau
       rw [v1, v2]
       exact hlow
 
-#print axioms labTape_tau
-#print axioms rich_tau
-#print axioms noTwins_tau
-
 end
 end Uniform2752.Top.Allowance

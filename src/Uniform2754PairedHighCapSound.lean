@@ -39,5 +39,4 @@ theorem upperBound (u b : ℕ) (B : Rates) (f k d : ℕ) :
   have h : gain B true f (k+d) 0 0 = reducedGain B f := P2.reducedEq B f (k+d) 0 0
   rw [h,upper,canonEq]
   exact byMass u b k d _ _ e he
-#print axioms upperBound
 end Alias29.PairLite.Tape.P2Kernel.Tile

@@ -89,12 +89,5 @@ theorem goodLoop {h : Hash} {C : MachineState → Prop} {a : Uniform2752.Reuse.M
   obtain ⟨z,j,path,last,bound⟩ := loop n s b start
   exact ⟨z,j,path,last,bound.trans room⟩
 
-#print axioms goodTrans
-#print axioms goodRefl
-#print axioms goodOrdinary
-#print axioms goodHash
-#print axioms endpointCalls
-#print axioms goodFinish
-#print axioms goodLoop
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

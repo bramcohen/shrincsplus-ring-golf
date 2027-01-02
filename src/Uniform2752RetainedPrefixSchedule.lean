@@ -69,6 +69,5 @@ theorem schedule_matching (width : 2 ≤ u)
   intro y hy
   exact ⟨i,hi,rfl,(mem_singleton.mp hy).symm⟩
 
-#print axioms schedule_matching
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

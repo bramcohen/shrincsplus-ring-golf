@@ -54,7 +54,4 @@ theorem short_cap_control : short 0 9 75 = 0 := zero 9 75 (by norm_num)
 /-- One more at depth 6 and the short path fails: the candidate is exactly on the bound. -/
 theorem short_cap_bound : ¬ (82 ≤ 9 * 9) := by norm_num
 
-#print axioms bill_le_loss
-#print axioms short_cap
-#print axioms short_child
 end Uniform2752.TopTree

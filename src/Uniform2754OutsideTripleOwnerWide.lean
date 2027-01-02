@@ -35,7 +35,6 @@ theorem wideStable (ok : ∀ m ∈ L, m.y ≤ 2^m.c ∧ m.u+m.c ≤ 43 ∧ t < m
     simp only [e,update_self,At,pos]
   simp only [update_of_ne e]
 
-
 theorem wideLocal (ok : ∀ m ∈ L, m.y ≤ 2^m.c ∧ m.u+m.c ≤ 43 ∧ t < m.u)
     (hb : b≤1) (ht : t≤26) (i : Fin n) :
     Repair.Local k t r (cost k r L) i (0,b) (1/(511+512*(b:ℚ))) := by
@@ -65,8 +64,6 @@ theorem wide (T : List ℕ) (sorted : T.Pairwise (· > ·)) (pre : ∀ t∈T,t<j
     simpa only [Nat.cast_zero,Nat.cast_one,mul_zero,add_zero,mul_one,show (511:ℚ)+512=1023 by norm_num] using wideLocal (k:=k) (r:=r) hm (b:=0) (by decide) (by omega) i
   intro i
   simpa only [Nat.cast_zero,Nat.cast_one,mul_zero,add_zero,mul_one,show (511:ℚ)+512=1023 by norm_num] using wideLocal (k:=k) (r:=r) hm (b:=1) (by decide) (by omega) i
-
-#print axioms wide
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

@@ -43,7 +43,5 @@ theorem padded :
   intro u _
   exact Equiv.sum_comp (shift (y i)) (g i u)
 
-#print axioms original
-#print axioms padded
 end
 end Short2755.Primary.RootGame.Columns

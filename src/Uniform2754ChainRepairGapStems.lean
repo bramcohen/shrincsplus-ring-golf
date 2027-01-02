@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 variable {j : ℕ} {i : Fin 63} {J : Type}
 structure Stem (n : ℕ) (k : Fin 3) (j : ℕ) where
@@ -70,7 +69,6 @@ theorem covered {c : ℚ} (hc : 1 ≤ c)
   let z : Row F := ⟨(a,y,sideLists n j i k x y b),(record F ..).mpr ⟨m,hy,x,p,listed n j i k x y h⟩⟩
   exact ⟨z,mem_univ _,le_rfl,p,q,(F.node a).coherent x _ p (spec F z).2.2.choose_spec.1,
     h,follows n j i k x y h⟩
-#print axioms covered
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

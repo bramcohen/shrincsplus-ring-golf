@@ -133,7 +133,6 @@ theorem Advanced.preserve (a : Advanced g 1 s t) (v : Valid g) :
   obtain ⟨u,w,f⟩ := a.mem
   exact (read_link v f 0 (by decide)).trans (Cached.first_survives v w)
 
-
 theorem away (v : Valid g) (z : Word) (hz : z.toNat < 0x100000 ∨ 0x800000 ≤ z.toNat) :
     z ≠ g.dest+16 := by
   rintro rfl
@@ -154,6 +153,4 @@ theorem Advanced.frozen (a : Advanced g i s t) (v : Valid g) (hi : i < 2)
   obtain ⟨_,w,mem⟩ := a.mem
   exact (frozenWrite v hi w f).move mem.frame v.owner
 
-#print axioms selected
-#print axioms Advanced.word
 end Alias29.U2752.Signer.Scan.Stores.Menu.Physical

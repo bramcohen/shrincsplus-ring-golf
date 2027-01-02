@@ -126,6 +126,5 @@ theorem tape_initial {K : Type} (key : Y → K) (hM : 0 ≤ M)
     exact bound x (sub hx)
   · simpa [not_nonempty_iff_eq_empty.mp h] using hM
 
-#print axioms tape_first
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

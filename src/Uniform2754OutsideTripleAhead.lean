@@ -107,6 +107,5 @@ theorem held (v : Names n) (i : Fin n) (a : Bucket n)
   invariant44 hj (m:=t-12+22) (by omega) v a i (fun _ => gap) x y
     ⟨e.1.1,e.1.2.1,fun b h => e.1.2.2 b (Or.inr h),e.2⟩
 
-#print axioms held
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Ahead

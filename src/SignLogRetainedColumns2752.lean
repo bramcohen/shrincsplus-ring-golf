@@ -98,9 +98,5 @@ theorem KeptHead.allColumns (head : KeptHead r)
   · exact fun _ h => head.lowerColumns (l := .ht2) f k low h
   · exact top
 
-#print axioms lowerWidth
-#print axioms DrawRead.lowerStart
-#print axioms KeptHead.lowerColumns
-#print axioms KeptHead.allColumns
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

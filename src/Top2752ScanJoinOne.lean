@@ -181,8 +181,4 @@ theorem join_combine1 (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 41
   obtain ⟨-, w1, w2⟩ := w
   exact (done.mem p (by omega) w2).trans (eo.mem p hp)
 
-#print axioms JoinAt1.two
-#print axioms use_entry1
-#print axioms join_combine1
-
 end Alias29.U2752.Top.Mem

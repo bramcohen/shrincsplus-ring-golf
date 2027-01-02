@@ -699,10 +699,5 @@ theorem cost_le (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H 
       omega
   exact_mod_cast goal
 
-#print axioms row_loops
-#print axioms cost_step
-#print axioms free_mono
-#print axioms cost_le
-
 end
 end Alias29.U2752.LogHeap.Logical.Traverse

@@ -54,9 +54,6 @@ theorem zeroFront_eq : zeroFront u q m = sliceFront shelf u q m := by
   funext xs
   simp only [zeroFront, sliceFront, zeroBatch_eq]
 
-#print axioms zeroBatch_eq
-#print axioms zeroCost_eq
-#print axioms zeroFront_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752
@@ -104,10 +101,6 @@ theorem zeroPeak_eq : zeroPeakCertificate = sliceCertificate := by
 
 theorem zeroPeak_sound (h : zeroPeakCertificate = true) : DirectNumerators ∧ WalkNumerators :=
   slice_sound (zeroPeak_eq.symm.trans h)
-
-#print axioms zeroNat_eq
-#print axioms zeroPeak_eq
-#print axioms zeroPeak_sound
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

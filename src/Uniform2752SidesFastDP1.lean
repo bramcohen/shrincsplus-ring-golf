@@ -15,5 +15,4 @@ theorem fastCost_eq_1_14 (g : ℕ) (h1 : 1 ≤ g) (h2 : g ≤ 14) :
     fastCostNat g = fastCostNum g :=
   of_decide_eq_true (List.all_eq_true.mp fastCost_1_14 g (List.mem_range'_1.mpr ⟨h1, by omega⟩))
 
-#print axioms fastCost_eq_1_14
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.SheetMass.Sides

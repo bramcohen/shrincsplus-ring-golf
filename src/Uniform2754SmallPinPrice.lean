@@ -10,7 +10,6 @@ set_option maxRecDepth 24000
 set_option Elab.async false
 variable {k : Fin 3} {t c u v m d a b : ℕ} {x y r : Ticket}
 
-
 open Window.Bridge
 variable {s : ℕ} {z : Ticket}
 
@@ -46,7 +45,6 @@ theorem segmentUnique (pre : u ≤ 11) (post : v ≤ 11) (atMid : t+1+c=s+u)
   have d := congrFun b ⟨i.val-(s+u),by omega⟩
   simpa only [read,show s+u+(i.val-(s+u)) = i.val by omega] using d
 
-
 set_option linter.constructorNameAsVariable false in
 theorem segmentPrice (pre : u ≤ 11) (post : v ≤ 11) (atMid : t+1+c=s+u)
     (endp : s+(u+v) ≤ 44) (len : 12 ≤ u+v)
@@ -66,6 +64,5 @@ theorem segmentPrice (pre : u ≤ 11) (post : v ≤ 11) (atMid : t+1+c=s+u)
   have l := Bridge.count (s:=s) (m:=u+v) k endp x
   rw [one_div,le_inv_mul_iff₀ (Nat.cast_pos.mpr p)]
   exact (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr l) (nn x)).trans h
-#print axioms segmentPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

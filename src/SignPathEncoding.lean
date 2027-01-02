@@ -80,5 +80,4 @@ theorem encoded_field (k : Fin 4) (i : Fin 36) (x y : Word) (bound : value x y <
   have h := Verifier.path_moduli k _ (Wire.pathMod_mem k i)
   exact encoded_eq x y h.1 h.2.1 bound
 
-#print axioms encoded_field
 end Alias29.U2752.Signer.Scan.PathWire

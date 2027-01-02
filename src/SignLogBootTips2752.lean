@@ -121,7 +121,6 @@ theorem Exit.root_offer_writes {hash : Hash} (seekCode : CodeAt im b TopSeek.cod
     ⟨_, ht.congr vm, (inv.joinsOk (fun k' e => by cases e; exact root)).root _,
       fun j hj => Function.update_of_ne (by omega) _ _⟩, kr⟩⟩
 
-#print axioms Exit.root_offer_writes
 end
 
 section
@@ -140,7 +139,6 @@ theorem start_of_full_writes {hash : Hash} (batch : CodeAt im (loc b 159) TopBat
     (inv.records.congr keep.mem) ?_ (by rw [vpc, seek_loc]) x4 x7 kp mem⟩
   intro i hi; rw [keep.regs i (kept_safe hi)]; exact inv.regs i hi
 
-#print axioms start_of_full_writes
 end
 
 section
@@ -165,7 +163,6 @@ theorem start_of_restart_writes {hash : Hash} (batch : CodeAt im (loc b 159) Top
     (by rw [vpc, seek_loc]) x4 x7 kp mem⟩
   intro i hi; rw [g]; exact h.regs i hi
 
-#print axioms start_of_restart_writes
 end
 
 section
@@ -225,7 +222,6 @@ theorem Snap.insert_writes (seek : CodeAt im b TopSeek.code)
     · unfold portArea; simp
     · unfold listArea; simp; omega
 
-#print axioms Snap.insert_writes
 end
 
 section
@@ -262,7 +258,6 @@ theorem finish_full_tip_writes {hash : Hash} (code : CodeAt im b TopSeek.code)
     exact (path.read keep.mem).tip (by omega) hk full.le tip fin'
   exact ⟨t, u, _, ext, run.trans run2, keep, rfl, fin⟩
 
-#print axioms finish_full_tip_writes
 end
 
 section
@@ -474,7 +469,6 @@ theorem Snap.finish_writes {hash : Hash} (seek : CodeAt im b TopSeek.code)
     · right; simp; omega
     · left; simp; omega
 
-#print axioms Snap.finish_writes
 end
 
 section
@@ -540,7 +534,6 @@ theorem Snap.tips_writes (seek : CodeAt im b TopSeek.code)
       unfold recCost at r1
       exact (seg.bind (fun t e => e ▸ tail)).weaken (by omega) (by omega)
 
-#print axioms Snap.tips_writes
 end
 
 end Alias29.U2752.SignerLog.HT3Walk

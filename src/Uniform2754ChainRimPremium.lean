@@ -69,7 +69,5 @@ theorem dutySlot (hu : Width u)
   refine lateDuty hu old.2.1 ?_ t
   rcases old.2.2.1 with h|h|h <;> omega
 
-#print axioms ageSix
-#print axioms dutySlot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

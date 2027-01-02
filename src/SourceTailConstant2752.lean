@@ -62,9 +62,6 @@ theorem split_span (F : RawFee) (q K j b p l : ℕ) (W : ℕ → ℕ) :
     rw [cell_constant _ _ _ _ _ _ _ _ (Nat.le_of_not_gt h2)
       (Nat.lt_succ_iff.mp (mem_range.mp h1))]
 
-#print axioms series_zero
-#print axioms cell_constant
-#print axioms split_span
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

@@ -182,7 +182,4 @@ theorem cut_agree {s1 s2 t1 t2 : MachineState} (c1 : CutJ l h tree s1 t1 g)
   rw [w1,w2]
   exact batch_agree bat1 bat2 i (Nat.zero_le _) hi o ho
 
-#print axioms leaf_entry
-#print axioms result_agree
-#print axioms cut_agree
 end Alias29.U2752.LowerLeaf

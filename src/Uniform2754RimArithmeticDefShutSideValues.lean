@@ -17,6 +17,4 @@ theorem shutSidePairs_eq (c : ℕ) (hc : c ≤ 77) : shutSidePairs c = shutSideP
 theorem shutSidePairs_zero (c : ℕ) (hc : 77 < c) : shutSidePairs c = (0,0) :=
   if_neg (Nat.not_le.mpr hc)
 
-#print axioms shutSidePairs_eq
-#print axioms shutSidePairs_zero
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedTables

@@ -85,7 +85,5 @@ theorem work_moment (acc : V → Bool)
     exact ⟨by by_contra bad; exact nf (.inl bad),costed p nf⟩
   · simpa only [prob,pr,decide_eq_true_eq] using expanded_loss π atom res bal w
 
-#print axioms expanded_loss
-#print axioms work_moment
 end
 end Uniform2754.Calls

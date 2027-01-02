@@ -77,8 +77,4 @@ theorem Compared256.waiting (b : Compared256 m h s z y t k) (a : Prepared m h s 
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hp
     rcases hp with rfl|rfl|rfl|rfl <;> decide
 
-#print axioms Waiting128.move
-#print axioms Prepared.right257
-#print axioms Retry.waiting
-#print axioms Compared256.waiting
 end Alias29.U2752.HT3.Launch.Group

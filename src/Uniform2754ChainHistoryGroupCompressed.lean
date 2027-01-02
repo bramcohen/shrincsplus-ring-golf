@@ -59,6 +59,5 @@ theorem compressedCover {u b : ℕ} {s : H → Kind} {G : Table H} {i : ℕ} {R 
     (cl.trans el.symm) u b G symm i d]
   exact cert d
 
-#print axioms compressedCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Group

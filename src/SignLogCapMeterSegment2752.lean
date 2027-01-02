@@ -45,5 +45,4 @@ theorem walk_price {L z : MachineState} {T : Top.Mem.Leaves}
     rw [out.pc] at lo
     exact absurd lo (by decide)
 
-#print axioms walk_price
 end Alias29.U2752.LogCap.BootProof

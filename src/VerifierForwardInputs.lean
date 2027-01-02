@@ -88,7 +88,4 @@ theorem Inputs.last (p : Inputs s a) :
     Nat.mod_eq_of_lt ((s.getByte 5166).isLt.trans (by decide : 2^8 < 2^64))]
   exact p.digits 46 (by decide)
 
-#print axioms Inputs.of_unpack
-#print axioms Guard.position
-#print axioms Inputs.last
 end Alias29.U2752.Verifier.Forward

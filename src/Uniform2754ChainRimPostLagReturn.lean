@@ -192,8 +192,5 @@ theorem uniqueVisit {b : ℕ} (tok : e ∈ tokens) (hit : At k j r e a)
   unfold Exception at test
   omega
 
-#print axioms uniqueVisit
-
-#print axioms demandCases
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag

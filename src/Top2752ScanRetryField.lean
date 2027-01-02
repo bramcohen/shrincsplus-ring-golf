@@ -72,8 +72,4 @@ theorem retry_tie (T : Leaves) (x : Half) (w : MachineState) (h : tiePass T (.re
       TopCall.Saved z 0x1020) :=
   retry_run h.1 h.2
 
-#print axioms picked_tie
-#print axioms retry_run
-#print axioms retry_tie
-
 end Alias29.U2752.Top.Mem

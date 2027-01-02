@@ -87,10 +87,6 @@ theorem PreservesAdd.layer (J due : Fin 4 → ℕ) (rule : Rules) (n : ℕ)
     simp only [iLayer,ih]
     exact PreservesAdd.cooked _ _ (fun _ => hv _) _ _ _ _ _
 
-#print axioms Compatible.iterate
-#print axioms Compatible.cooked
-#print axioms Compatible.layer
-#print axioms PreservesAdd.layer
 end MenuDP
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.PackedRow

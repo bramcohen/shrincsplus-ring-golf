@@ -86,7 +86,4 @@ theorem partialDiagonal (l : List PathRepair.Slice) (x extra : ℚ)
   apply (optimal a).trans
   unfold price at h ⊢
   linarith only [h]
-#print axioms breakdown
-#print axioms positiveCross
-#print axioms partialDiagonal
 end Short2755.Primary.Shared

@@ -14,5 +14,4 @@ theorem top_combine_code : TopCombine.Code image 0x5808 :=
     codeAt (show CodeAt Signer.image (TopCombine.loc 0x5808 318) TopCombine.code from
       TopCombine.signer) (by decide +kernel)
 
-#print axioms top_combine_code
 end Alias29.U2752.SignerLog

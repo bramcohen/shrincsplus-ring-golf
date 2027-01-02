@@ -62,5 +62,4 @@ theorem evaluated_execute_stable (image : Image) (hash : Hash) :
             rw [evaluated_ordinary_step hash (n + extra) hf hs,
               evaluated_ordinary_step hash n hf hs, ih t extra h']
 
-#print axioms evaluated_execute_stable
 end ShrincsGolfCandidate.M167_2832.Machine.Rv

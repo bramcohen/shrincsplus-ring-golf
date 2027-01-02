@@ -45,5 +45,4 @@ theorem fastCombined_eq (A : ℕ) (T : Moments) (D : Hist ℕ) (L : Hist (Cut ×
   simp only [eval_map_sum,
     eval_right,eval_left,costConvolution_eq]
 
-#print axioms fastCombined_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

@@ -16,8 +16,6 @@ def offers : Columns := MaskColumns.offers mask raw
 def enormous := MaskColumns.enormous raw 26
 def result := layer 26 raw offers enormous
 theorem wideFits : MaskColumns.fits (MaskColumns.wideDigit raw) (3*(26+1)) = true := by decide +kernel
-#print axioms wideFits
 theorem broadOK : wideTest 26 raw enormous = true :=
   MaskColumns.wide_of_fits wideFits
-#print axioms broadOK
 end Alias29.PairLite.Tape.P1.Compact.WidthRun26B3

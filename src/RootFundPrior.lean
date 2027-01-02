@@ -57,6 +57,5 @@ theorem fundPrior [Fintype Msg] (low : 100 ≤ q) (hi : q ≤ 2^127)
       low hi (hc k h) hv hu test z pos hz hm out hp later
   · rw [dif_neg h,ind_of h]
     exact le_add_self
-#print axioms fundPrior
 end
 end Short2755.Primary.RootGame.CellChoice.Build

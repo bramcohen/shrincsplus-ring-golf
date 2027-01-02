@@ -175,11 +175,4 @@ theorem same_keygen {a b : Submission} (image : a.image .keygen = b.image .keyge
   simp only [Submission.run, initialState, inputBuffers, readOutput, image, input, output]
   rfl
 
-#print axioms same_keygen
-#print axioms FinalPath.cost
-#print axioms FinalPath.sim
-#print axioms reference_bounds
-#print axioms Local.sim
-#print axioms Local.run
-#print axioms total_and_terminates
 end Alias29.U2752.Keygen

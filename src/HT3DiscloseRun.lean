@@ -88,9 +88,4 @@ theorem Run.revealed (a : Run s t lf ds) (d : Decoded s ds) (shape : Shape lf)
   rw [src.value d shape hi]
   exact a.done.records.written i hi
 
-#print axioms Run.eval
-#print axioms Run.sim
-#print axioms run
-#print axioms from_bank
-#print axioms Run.revealed
 end Alias29.U2752.Signer.HT3Disclose

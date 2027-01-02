@@ -50,6 +50,4 @@ theorem mass_lt (s : Setup)
   generalize (2:Nat)^192 = D at *
   omega
 
-#print axioms mass_induction
-#print axioms mass_lt
 end WarmCore.Intake.Light

@@ -46,8 +46,6 @@ theorem mixedRatio22 (hh : Ratio22 m ratio) (unit s p D A t k : ℕ) (bit : Bool
   exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
     (groupRatio22 hh _ _ _ _ _ hd)))
 
-
-
 abbrev MixedGrid := ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
 
 def WeightedPrices (W : MixedGrid) := ∀ s ≤ 14, ∀ p ≤ 6, ∀ D, 2 ≤ D → D ≤ 8-p →
@@ -126,7 +124,6 @@ theorem weightedProfile {w : Window} {E L : ℕ} {freq : Code → ℕ}
   intro p hp t ht bit D hd k hk hot cold
   exact (oneDirect (n:=22) (d:=0) (u:=16) (m:=m) (b:=8) (s:=s) (p:=p) (t:=t) (bit:=bit) (D:=D) (k:=k) (by decide) (by decide) (eligible22 m hm) (by omega) ha hp ht hd M).trans
     (blendedRow bit hs hp ht hd hk hot cold paid)
-#print axioms weightedProfile
 end Joint
 end LatePair
 end Duty

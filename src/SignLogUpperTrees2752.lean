@@ -120,9 +120,5 @@ theorem model_events (k : Fin 3) (e : Ports k ↪ Q) :
     CapEvents (index k) (model k e).rootOf (model k e).ovfOf :=
   events k (model k e) ((side k false).build (lhs e)).fits ((side k true).build (rhs e)).fits
 
-#print axioms mod_root
-#print axioms slot_bound
-#print axioms events
-#print axioms model_events
 end Uniform2752.GiveUp.LogRows.Orders.UpperModel
 end

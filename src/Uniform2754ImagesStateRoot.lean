@@ -38,6 +38,5 @@ theorem streamedGood (h : Draw) (e : ¬exception w p x h) :
   have s := woven (treeMachine_ok w p x _ _ _ b) (treeMachine_ok w p x _ _ _ c)
   obtain ⟨d,g,q⟩ := online_ok w p x r h e
   exact ⟨d,runMachine_ok p r _ _ _ _ s _ _ g,q⟩
-#print axioms streamedGood
 end
 end Uniform2754.Calls.Wire.Opening

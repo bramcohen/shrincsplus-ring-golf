@@ -146,8 +146,6 @@ theorem nonroot_paid (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
   have := charge_le' (u.getReg .x7)
   omega
 
-#print axioms nonroot_paid
-
 theorem nonroot_stored (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
     (pair : PairReady s) (table : HT3.Matched.Table s n m)
     (deep : TopHash.parent s ≠ s.getReg .x6) (low : 0x2060 ≤ (s.getReg .x4).toNat) :
@@ -215,8 +213,6 @@ theorem MatchAt.run_frame (a : MatchAt l I H s li ri) (d4 : 4 ≤ H.active) (h :
   obtain ⟨e,res⟩ := a.resume d4 st spec pc x8 x16
   exact ⟨t,k,tw,pre,trace,Traverse.StepFrame.of_run (a.headFrame st) (a.searchMemory st) (by simpa [Traverse.queryBlocks] using paid),cost,e,res⟩
 
-#print axioms MatchAt.run_frame
-
 theorem MatchAt.run_head (a : MatchAt l I H s li ri) (d4 : 4 ≤ H.active) (h : Hash) :
     ∃ t k tw, Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
       TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k [pairQuery l I H li ri] ∧
@@ -236,8 +232,5 @@ theorem MatchAt.run (a : MatchAt l I H s li ri) (d4 : 4 ≤ H.active) (h : Hash)
       AtResume l I (H.matched l li ri (h (pairQuery l I H li ri)) tw) t H.top.recs.length := by
   obtain ⟨t,k,tw,pre,tr,_,rest⟩ := a.run_head d4 h
   exact ⟨t,k,tw,pre,tr,rest⟩
-
-#print axioms MatchAt.run_head
-#print axioms MatchAt.run
 
 end Alias29.U2752.LogHeap.Logical

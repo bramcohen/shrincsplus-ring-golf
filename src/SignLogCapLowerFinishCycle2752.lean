@@ -72,7 +72,4 @@ theorem finish_pending (h : Hash) (core : Core l a s) (hold : Suspended p l a s)
   have cycle := pending.cycle (len.small core.arena.valid (root_pair l))
   exact finish_cycle core rows len cycle (by omega) next
 
-#print axioms finish_cycle
-#print axioms finish_root_back
-#print axioms finish_pending
 end Alias29.U2752.LogHeap.Meter

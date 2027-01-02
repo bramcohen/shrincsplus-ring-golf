@@ -38,6 +38,5 @@ theorem markedEvent (x : Phys) (v : Path) :
     · rename_i u
       exact groupedMember _ _ _ _ _ even u m q.1
     · exact mem_filter.mpr ⟨mem_univ _,readTerminal _ _ _ q.1⟩
-#print axioms markedEvent
 end
 end Short2755.Primary.Trio.Track

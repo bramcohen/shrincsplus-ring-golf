@@ -46,6 +46,5 @@ theorem finish (q : ℕ) (lo : 761376 ≤ q) (hi : q ≤ 2^127) (p : ℚ)
     exact (add_right_comm _ _ _).le.trans pay
   · exact improve hw (pos w hw) n pay i
 
-#print axioms finish
 end
 end Short2755.Primary.RootGame.Recover

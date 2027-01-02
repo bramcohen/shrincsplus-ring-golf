@@ -75,6 +75,5 @@ theorem shortMenu (u : Package (routeOf k) Prod.fst (routeOf k z) S A b M g)
   split at h
   · contradiction
   exact (d ((reservedFirst a o _ _ h).trans_le (hl a o rfl))).elim
-#print axioms shortMenu
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

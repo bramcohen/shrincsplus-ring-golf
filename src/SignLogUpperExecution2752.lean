@@ -78,6 +78,4 @@ theorem upper_execution (paths : LaunchSupply sk m)
   · exact upper_layer paths top one .ht1 hdr reach
   · exact upper_layer paths top one .ht2 hdr reach
 
-#print axioms upper_layer
-#print axioms upper_execution
 end Alias29.U2752.SignerLog.Scan.TargetStages.Carry

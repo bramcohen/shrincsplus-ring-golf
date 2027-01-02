@@ -91,8 +91,6 @@ theorem gate (p : s.pc = 0x2134) (src : s.getReg .x12 = 0x4040)
     exact ⟨_,_,_,(e.trans f).trans j,by omega,keep.trans save,
       Or.inl ⟨fun hm => bad hm.1,ww,zero⟩⟩
 
-#print axioms gate
-
 /-! HT0 signer offer from the first HASH answer to a miss return or to
 the screen entry, with the actual 21 digits in memory. -/
 
@@ -181,10 +179,5 @@ theorem execute (p : s.pc = 0x2134) (src : s.getReg .x12 = 0x4040)
         Filled (s.setReg .x31 (s.getReg .x1)) t ∧
         Output t (unrank (layer 0) (rank s)))) :=
   run HalfDecode.decode p src base tab
-
-#print axioms execute
-#print axioms run
-#print axioms reply
-#print axioms match_iff
 
 end Alias29.U2752.Signer.OfferZero

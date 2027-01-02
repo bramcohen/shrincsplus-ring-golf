@@ -60,6 +60,5 @@ theorem withHigh (hw : w ∈ tightTable) (test : HighTail.finite) (p : ℚ) (z :
     represented q p z w :=
   close92 ν a F o w q oth adv p z _ hz (nonneg a F o w q oth adv fire hn)
     d α y g r nn pay loss cap tail (priceHigh ν a F o w q oth adv hw test fire hf) rem
-#print axioms withHigh
 end
 end Short2755.Primary.RootGame.CellChoice.Build

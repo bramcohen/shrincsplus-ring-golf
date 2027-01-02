@@ -68,8 +68,4 @@ theorem Guard.read (g : Guard s t) (h : (s.getMem 4368).toNat < 2049) (hi : i < 
   rw [g.saved i hi]
   exact item_read h i
 
-#print axioms unpack_row
-#print axioms RowWord.bounds
-#print axioms item_read
-#print axioms Guard.read
 end Alias29.U2752.Verifier.Forward

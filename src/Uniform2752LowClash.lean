@@ -189,12 +189,4 @@ end Network
 
 end
 
-#print axioms lowAtom
-#print axioms pairLow
-#print axioms LowJoin.pair_le
-#print axioms network_low
-#print axioms network_low_le
-#print axioms sumsq_tree
-#print axioms tree_low
-
 end Uniform2752.LowClash

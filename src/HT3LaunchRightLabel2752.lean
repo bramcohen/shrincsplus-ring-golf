@@ -57,7 +57,4 @@ theorem Compared256.right_label (a : Compared256 m h s z y t k) :
     back.keep _ (by decide) (by decide)]
   rfl
 
-#print axioms Decision64.right_label
-#print axioms prepare_label
-#print axioms Compared256.right_label
 end Alias29.U2752.HT3.Launch.Group

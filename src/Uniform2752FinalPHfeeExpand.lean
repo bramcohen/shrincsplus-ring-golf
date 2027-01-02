@@ -61,8 +61,5 @@ theorem rd_ordFeeAt (k : Fin 3) (i : Fin 28) (θ : ℚ) :
   simp_rw [h]
   exact integrated k (fun a : Bucket (i.val + 1) => Moment.fee θ (Load.unitCap k * ordinaryMass k a))
 
-#print axioms ordAmount
-#print axioms ordAmount_core
-#print axioms rd_ordFeeAt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -23,7 +23,6 @@ attribute [local irreducible] SaltWire.index SaltWire.hide
 variable {entry s t : MachineState} {h : Hash} {mark : Mark} {inv : Invariant}
   {j n k : Nat} {st : St} {p : Place} {f : Stage}
 
-
 theorem region_band {q : Word} (mem : Refusal.Region q) :
     0x58000 ≤ q.toNat ∧ q.toNat < 0x70000 := by
   rcases mem with h | h | ⟨i,hi,rfl⟩
@@ -54,5 +53,4 @@ def Resumed (entry : MachineState) (h : Hash) (n k : ℕ) (st : St)
   ∃ v st', ExitLink image h t v budget ∧
     Live' entry h mark (savedHistory entry h) n k st' v ∧ st'.1 = (p,f)::st.1
 
-#print axioms region_band
 end Alias29.U2752.SignerLog.Scan

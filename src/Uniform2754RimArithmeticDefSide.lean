@@ -25,5 +25,4 @@ theorem sideOne_pool (c i : ℕ) (hc : c ≤ 77) :
   rw [sideOne,hs,ht,sideSelections (fun p => (kernel p c 1 i : ℤ))]
   exact Int.mul_ediv_cancel_left _ (by decide)
 
-#print axioms sideOne_pool
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

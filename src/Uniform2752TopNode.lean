@@ -143,12 +143,4 @@ theorem Tested.local_bound {u : ℕ} (test : Tested b n t u)
       all_goals norm_num
     _ ≤ _ := by linarith only [hu]
 
-#print axioms balanced
-#print axioms pad_size
-#print axioms pad_event
-#print axioms pad_count
-#print axioms tested_four
-#print axioms one_full
-#print axioms tested_one
-#print axioms Tested.local_bound
 end Uniform2752.Top

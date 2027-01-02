@@ -45,7 +45,6 @@ theorem realize {I : Type} [DecidableEq I] {w : I → ℚ} {z : I → Summary8}
       rw [e,←card,←sum_const]
       exact sum_congr rfl fun i hi => (eq i (sub hi)).2
 
-#print axioms realize
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

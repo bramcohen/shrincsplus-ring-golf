@@ -108,6 +108,5 @@ theorem tightCover {j : ℕ} {k : Fin 3} {a : Bucket n} {r : Ticket}
   rw [pos,Path.follows]
   cases (Event.path k r).dir t <;> simp
 
-#print axioms tightCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

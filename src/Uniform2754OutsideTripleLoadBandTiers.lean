@@ -12,7 +12,6 @@ noncomputable section
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 18000
 
-
 def dyadic16 : NearCost 16 (2373008756136/2^48) where
   fee := load16Fee
   finish := load16Done
@@ -114,6 +113,5 @@ theorem tierAges {n : ℕ} {k : Fin 3} {t : ℕ} {r : Ticket} {W : Bucket n → 
   obtain ⟨a,l,w,d,s⟩ := rate e u b h g
   exact ⟨a,tierFits a l hn w d,s⟩
 
-#print axioms tierAges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

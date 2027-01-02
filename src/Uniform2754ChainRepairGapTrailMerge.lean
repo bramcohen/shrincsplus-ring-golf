@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest.Walk
 variable {i : Fin 63} {j : ℕ} {J : Type} [DecidableEq J] (F : Roster n k j i J)
 variable {D o x : ℚ} {V : ℕ → ℚ}
@@ -61,7 +60,6 @@ theorem foldAt {y : ℤ} (hy : y∈starts i) {S T : Finset Tile} {A B : ℤ → 
   exact mul_le_mul (mul_le_mul_of_nonneg_left lx nb) ry'
     (sum_nonneg fun b hb => walkNN r ((hy b).mp hb).1)
     (mul_nonneg nb (l.nonneg _ _ (by omega) (by omega) (by omega) ly))
-#print axioms foldAt
 end Forest.Walk
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

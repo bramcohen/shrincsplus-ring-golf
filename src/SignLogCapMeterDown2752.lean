@@ -49,6 +49,4 @@ theorem descend
     rw [count,show 1935*(n+1) = 1935 + 1935*n by omega]
     exact a.add b
 
-#print axioms Charge.add
-#print axioms descend
 end Alias29.U2752.Top.Mem.Meter

@@ -398,7 +398,4 @@ theorem terminal (a : AtMark s f d (LeafMark.last d) es x)
     high.trans ((regs _ (by decide)).trans a.node.2.2)⟩
   exact (keep _ (index_lt hf hd le_rfl)).trans ((Retained.changed e).trans (HT3Disclose.live_eq a.node))
 end
-#print axioms answer_packet
-#print axioms round
-#print axioms terminal
 end Alias29.U2752.Signer.HT3Marks

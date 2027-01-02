@@ -30,7 +30,6 @@ theorem rankSum (hb : b≤11) (o : Ranked k z b T Y) (d : Bool) :
   rw [exactRoot,mul_assoc] at e
   simp only [entered,clampZero] at e;exact e
 
-
 theorem rankCost (hb : b≤11) (o : Ranked k z b T Y) (d : Bool)
     (Z : Bill H) (h : ∀ i g, Limit4 b g → Y i g ≤ Z i g) :
     avg (fun a : H → Core k => avg (localFee (routeOf k z) (routeOf k ∘ a) b 0 T false)) ≤
@@ -69,9 +68,6 @@ theorem assembleRanks (k : Fin 3) (n b i : ℕ) (hi : i<44) (e : b=i/4)
   rw [avgConst,avgTimes,globalCoins] at y
   exact y.trans (mul_le_mul_of_nonneg_left (combineRoot t hb) (Load.capPos _))
 
-
-
-#print axioms assembleRanks
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

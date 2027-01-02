@@ -71,6 +71,5 @@ theorem terminal (a : FactorialCount μ q) (w : Row) (hw : w ∈ tightTable)
   gcongr
   exact min_le_left _ _
   decide +kernel
-#print axioms terminal
 end
 end Short2755.Primary.RootGame.PrefixMean

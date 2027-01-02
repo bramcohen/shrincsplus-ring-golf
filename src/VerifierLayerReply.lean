@@ -100,9 +100,4 @@ theorem Entry.divide (e : Entry s l p) (a : BitVec 256) :
   obtain ⟨coeff,n⟩ := e.coefficients a
   exact DrawArithmetic.run (im := image) (s := beforeWrite s a) l a arithmetic e.atHash.valid coeff n
 
-#print axioms Entry.frame
-#print axioms regs
-#print axioms Entry.coefficients
-#print axioms Entry.receive
-#print axioms Entry.divide
 end Alias29.U2752.Verifier.LayerDraw

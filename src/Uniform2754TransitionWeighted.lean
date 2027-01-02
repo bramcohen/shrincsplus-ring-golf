@@ -72,8 +72,5 @@ theorem separate (W : Mask → ℚ) (f : Mask → ℚ) (c : Fin 4 → ℚ) :
   intro M _
   simp [mul_ite,← sum_filter,mul_comm]
 
-#print axioms runPrice
-#print axioms middlePrice
-#print axioms separate
 end
 end Uniform2754.Transition

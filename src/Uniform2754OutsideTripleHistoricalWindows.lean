@@ -43,7 +43,5 @@ theorem reserve [DecidableEq X] (B : Finset X) (i : ℕ) :
     simp only [Nat.add_one_sub_one]
     ring
 
-#print axioms windows
-#print axioms reserve
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Historical

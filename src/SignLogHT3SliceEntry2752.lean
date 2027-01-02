@@ -197,8 +197,4 @@ theorem top_priced {post : MachineState → Prop} {qs : List Query}
   have all := start.trans path
   exact ⟨t,c,d+n,ok,le,all.priced price ends,all⟩
 end
-#print axioms top_blocks
-#print axioms top_call
-#print axioms top_path
-#print axioms top_priced
 end Alias29.U2752.SignerLog.HT3Return

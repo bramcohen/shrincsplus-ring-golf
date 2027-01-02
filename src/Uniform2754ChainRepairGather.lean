@@ -94,7 +94,6 @@ theorem block (hs : s+4 ≤ 36) (hq : Fintype.card H ≤ q) (v : Wave.valid q z)
     of_decide_eq_true (List.mem_filter.mp hi).2
   exact gatherRows hs hq v _ (h.filter _) _ (fun i hi => (e i).resolve_right (f i hi)) f
     (fun _ _ _ hj => Or.inl (mem_filter.mp hj).2)
-#print axioms block
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair
 

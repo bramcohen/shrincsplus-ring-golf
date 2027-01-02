@@ -82,10 +82,4 @@ theorem from_table (q : LeafAll.Chain .sign h s u f n d t)
       (evalWithAnswerFn h (Top.chain f d es 0 (Top.width d - 1) (startOf (coefsOf n X) f d))) :=
   on_chain q a.bound hd (a.context q hd ends) (a.initial q hd)
 
-#print axioms Inputs.initial_mode
-#print axioms Inputs.context_mode
-#print axioms Inputs.next_mode
-#print axioms Inputs.initial
-#print axioms Inputs.next
-#print axioms from_table
 end Alias29.U2752.Signer.HT3Marks

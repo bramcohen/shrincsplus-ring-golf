@@ -22,5 +22,4 @@ theorem supplyNext {d : Cursor V} {x : V × V} {xs : List (V × V)}
     have j := congrArg Prod.fst (Option.some.inj q)
     have k : z.1 = xs.take i := List.cons.inj j |>.2
     exact ⟨z.2,by rw [←k]⟩
-#print axioms supplyNext
 end Uniform2754.Calls.Stream

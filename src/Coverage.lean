@@ -111,5 +111,4 @@ theorem all (w : Row) (hw : w ∈ table) (x : Inputs) (hx : Fits x (target w)) :
     x.m < C ∧ x.h ≤ x.m ∧ ∃ d : ℚ, d = opt x (budget w) ∧ 0 < d ∧ 0 ≤ shift x d ∧
     2*shift x d+x.h ≤ 4*d ∧ charge x d ≤ C+budget w :=
   fit x _ _ hx (valid w hw)
-#print axioms all
 end Short2755.Coverage

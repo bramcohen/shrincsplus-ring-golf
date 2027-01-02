@@ -27,9 +27,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
 def topFront (x h : ℕ) := if x=2 then upF 1 2 h else 0
 
 theorem frontDueLe (d : Fin 4) (m : Mask) (ok : frontOK d m) (x h : ℕ)
@@ -72,7 +69,6 @@ theorem dueGroupLe (d : Fin 4) (lim : ℕ) (m v : Mask) (y a : ℕ)
     · simp [rightWeight, Region.right,show ¬12 < 2-x+a+r by omega]
   rfl
 
-#print axioms dueGroupLe
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

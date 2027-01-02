@@ -127,7 +127,5 @@ theorem width {b z : ℕ} (hb : b < 62) (hz : z < 62)
   interval_cases c <;>
     norm_num [units,lower,reach,wholeStart,wholeJump,Geometry.size] at ju l a le <;> omega
 
-#print axioms width
-#print axioms omitExpand
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Units

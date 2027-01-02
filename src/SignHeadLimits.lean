@@ -62,6 +62,4 @@ theorem fits (w : HeadTrail pr) (input : Inputs pr)
   rw [show i = 140+j.val by dsimp only [j]; omega, w.carry_value input.pads, leaf]
   exact div_bound _ (input.first _)
 
-#print axioms div_bound
-#print axioms fits
 end Alias29.U2752.Signer.Scan.Attached.Route.HeadTrail

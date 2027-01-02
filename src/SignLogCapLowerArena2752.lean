@@ -69,8 +69,4 @@ theorem Arena.changed (base : Arena l a s) (e : TopSeek.Deep.Changed s t w)
   intro x high
   exact e.keep x (by intro eq; rw [eq] at high; omega)
 
-#print axioms Arena.empty
-#print axioms Arena.resume
-#print axioms Arena.root
-#print axioms Arena.changed
 end Alias29.U2752.LogHeap.Meter

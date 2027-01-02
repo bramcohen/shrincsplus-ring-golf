@@ -176,8 +176,4 @@ theorem first_call (hp : s.pc = 6496) :
     evaluated_hash_step h fuel c.op c.mode c.valid, c.query, Execution.charge_charge]
   rfl
 
-#print axioms special_iff
-#print axioms Guard.call
-#print axioms Call.answer
-#print axioms first_call
 end Alias29.U2752.Verifier.Forward

@@ -58,6 +58,5 @@ theorem witnessedOffAPinnedSTUA (P : _root_.Alias29.U2754.DigestP.Point)
   · intro k hk h
     exact e.weak k hk h
 
-#print axioms witnessedOffAPinnedSTUA
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

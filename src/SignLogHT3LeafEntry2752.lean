@@ -153,6 +153,4 @@ theorem signer_seek (sk : SecretKey) (m : Message) (h : Hash) :
       readBuffer (initialState sub .sign (sk,m)) 48 32) = (sk,m) := init.inputs
   exact seek_loaded h (leaf_stays h) (Prod.mk.inj reads).1
 end
-#print axioms leaf_stays
-#print axioms signer_seek
 end Alias29.U2752.Top.Mem.SignerHeap

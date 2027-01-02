@@ -64,6 +64,5 @@ theorem binnedTotal (q : ℕ) (m : k+r≤q) :
   intro i hi
   rw [←mul_sum,jumpSum (Nat.le_of_lt_succ (mem_range.mp hi))]
 
-#print axioms binnedTotal
 end
 end Short2755.Primary.Trio.Track.Block

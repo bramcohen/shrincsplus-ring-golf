@@ -12,6 +12,5 @@ theorem ready (r : Request) (b : o.val < w.owners) (e : billedFail w p x r h = f
     valid (menu (h ∘ physical) w (widen p) (sub o 1) (x o).2) := by
   have ne : ¬exception w p x h := fun t => by simp [billedFail,t] at e
   exact applies w p x h o b ne
-#print axioms ready
 end
 end Uniform2754.Calls.Wire.Opening

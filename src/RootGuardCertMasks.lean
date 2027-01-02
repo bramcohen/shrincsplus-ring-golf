@@ -58,6 +58,5 @@ theorem grouped (m : Mask) (g : Guard) : (∑ h, event m g h) = col m (digitsOf 
   rw [Fintype.sum_prod_type,sum_comm]
   apply Eq.trans _ (rankWeight (freq m (digitsOf 14 x.val)))
   exact sum_congr rfl (fun y _ => combineLeaves m x y l)
-#print axioms grouped
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert

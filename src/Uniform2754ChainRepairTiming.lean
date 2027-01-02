@@ -94,7 +94,6 @@ theorem position (l : B=28 ∨ B=32) {ys : OrderedOffers n} {T : Finset (Fin n)}
     ⟨g,h,Or.inr ⟨z,r,a⟩⟩
   exact ⟨u,by rw [whenPaid,if_neg d,if_neg e];exact ⟨g,f⟩,extend (by omega) f ne⟩
 
-#print axioms position
 end Timing
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

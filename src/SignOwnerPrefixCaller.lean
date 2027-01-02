@@ -102,7 +102,4 @@ theorem Both.returned (a : Both h l g i s) (ctrl : Control h s) (hash : Hash) :
   exact ⟨u,t,_,_,lead,tail,lead.trans tail,by omega,
     debit.trans (congrArg BitVec.toNat old),back⟩
 
-#print axioms Both.saved
-#print axioms Both.to_last
-#print axioms Both.returned
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch.Prefix

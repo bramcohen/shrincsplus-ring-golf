@@ -94,8 +94,5 @@ theorem lateProjection (p : Pattern) (x : Path) (j y b : ℕ) (hl : p.rest = 2*2
   have h := groupedRate p x j y b hl init hy (by omega) δ e hd he start stop
   rwa [fee,if_pos hj,mul_zero] at h
 
-#print axioms lateProjection
-#print axioms split7
-#print axioms mixedMean
 end
 end Short2755.Primary.Trio.Joint

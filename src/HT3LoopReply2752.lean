@@ -59,5 +59,4 @@ theorem reply (c : Matched.Blocks im b) (pc : s.pc = loc b 240) (pair : PairRead
   exact (((parse.trans stores).trans twins).trans st).of_eq rfl
     (by change 14+33+z+Matched.writeCost s = _; omega)
 
-#print axioms reply
 end Alias29.U2752.HT3.Loop

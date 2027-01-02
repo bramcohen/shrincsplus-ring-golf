@@ -77,8 +77,4 @@ theorem capacity :
     ∀ k : Fin 4, 256^202 < highProduct k ∧ highProduct k ≤ 256^203 := by
   decide +kernel
 
-#print axioms path_moduli
-#print axioms path_roundtrip
-#print axioms last_group
-#print axioms capacity
 end Alias29.U2752.Verifier

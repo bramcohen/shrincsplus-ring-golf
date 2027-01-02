@@ -21,5 +21,4 @@ theorem word_eq (w : Window) (u b q j : ℕ) :
       Alias29.Radix.unpack (RefinedGate.capBase w u b q) (RefinedGate.capCode w u b q) j := by
   simp only [word, base, mass_eq, digit, RefinedGate.capCode, RefinedGate.capBase]
 
-#print axioms word_eq
 end JoinedAge.Gate

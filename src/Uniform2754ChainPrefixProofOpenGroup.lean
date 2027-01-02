@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
 
 open LateCount.Full
@@ -45,7 +44,6 @@ theorem groupedOpen {I : Type} (s : Finset I) (v : I → LateCount.Full.Populati
   rintro b ⟨p,m⟩
   obtain ⟨a,h,t⟩ := cover b p
   exact ⟨a,h,t,m⟩
-#print axioms groupedOpen
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

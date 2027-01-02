@@ -64,7 +64,4 @@ theorem join {L R : TreeModel Q V} (left : Fits L s) (right : Fits R s)
     · exact TreeModel.joinNode_extraShort_owner hb agree o n le le_rfl L R
         (Nat.le_of_eq left.cap.symm) (Nat.le_of_eq right.cap.symm) matchBits apart pkt away dec low e (left.extra _) (right.extra _)
 
-#print axioms leaf
-#print axioms step
-#print axioms join
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel

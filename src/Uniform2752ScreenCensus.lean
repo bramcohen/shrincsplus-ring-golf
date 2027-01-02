@@ -96,12 +96,4 @@ theorem rank_ok {l : ℕ} (hl : l < 4) (d : (layer l).Word) (h : (layer l).Valid
   rw [← (counts hl).1]
   exact Rank.encode_spec (layer l).widths (newV l) d (((layer l).mem_words d).mpr h)
 
-#print axioms geometry
-#print axioms screened_iff
-#print axioms Census.counts
-#print axioms checked
-#print axioms counts
-#print axioms unrank_bij
-#print axioms unrank_ok
-#print axioms rank_ok
 end Uniform2752.CountScreen

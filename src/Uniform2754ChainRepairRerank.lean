@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open Paths
 abbrev Aux := PhysicalRanks.Column
@@ -57,8 +56,6 @@ theorem menuRefresh (q z s : ℕ) (v : DrawRanks n) (b : Bonus n) (A : Finset (F
     menu q z s (refresh v b) A Y=menu q z s v A Y := by
   simp only [menu,holes,refresh,digitsSame]
   rfl
-#print axioms reverse
-#print axioms menuRefresh
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

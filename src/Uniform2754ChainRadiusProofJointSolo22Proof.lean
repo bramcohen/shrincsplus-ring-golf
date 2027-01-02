@@ -60,7 +60,6 @@ theorem single2 (B n t : ℕ) (hn : n ≤ 22) :
     (floorDue 22 (Ordinary2754.cap 22) 2 (clipped t)) n B = _
   simp only [h,k,eq,←tableEq]
   exact Card22x2.valid508 22 B big false 521 _ n (by omega)
-#print axioms single2
 
 theorem floor3 : ∀ i : Fin 12, floorDue 22 (Ordinary2754.cap 22) 3 (clipped i.val) =
     _root_.RadiusMini.Extended.order 3 (clipped i.val) := by decide +kernel
@@ -88,7 +87,6 @@ theorem single3 (B n t : ℕ) (hn : n ≤ 22) :
     (floorDue 22 (Ordinary2754.cap 22) 3 (clipped t)) n B = _
   simp only [h,k,eq,←tableEq]
   exact Card22x3.valid508 22 B big false 521 _ n (by omega)
-#print axioms single3
 end Long
 end Joint
 end LatePair

@@ -29,13 +29,9 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
 
-
-
 namespace PackedDays
-
 
 def part (t : Fin 28) (i : Fin 3) (W : Counter) (p : ℕ) (k : Fin (t.val+2)) :=
   let q := t.val+1
@@ -59,7 +55,6 @@ theorem combine (t : Fin 28) (i : Fin 3) (W : Counter) (P : Marked → ℕ) (p :
   have h : (↑(∑ k,B k) : ℚ) ≤ (cap:ℚ)*10^6 := by exact_mod_cast sum
   linarith only [h]
 
-#print axioms combine
 end PackedDays
 end Later
 end Reuse

@@ -50,7 +50,5 @@ theorem pass_prob : chance (pass P a t) (· = true) = freq P a := by
   apply congrArg (expectedValue _)
   funext x
   cases e : good P a t x <;> simp [ShrincsGolfCandidate.Bgs4.Ext2899.R97.ind]
-#print axioms law_draw
-#print axioms pass_prob
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P

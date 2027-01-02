@@ -32,6 +32,5 @@ theorem halfHit (t : ℕ) (k : Fin (HSize w)) (e : k.val < t) :
   dsimp only [halfCache]
   rw [fetched _ _ e,buildHalf,fetched _ _ l,fetched _ _ r]
   rfl
-#print axioms halfHit
 end
 end Uniform2754.Calls.Wire.Opening

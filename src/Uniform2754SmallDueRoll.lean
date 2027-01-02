@@ -58,6 +58,5 @@ theorem earlyBound (hu : Width u) (terminal : finish u k d C T)
   change max 0 (keptRoll u k d C _ i true g') ≤ roll u q T _ i true y
   exact max_le (rollNN ..) (rollBound hu terminal _ (by omega) i true g' y
     (by rw [show 7-(7-(b.val+1))=b.val+1 by omega]; exact h))
-#print axioms earlyBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty

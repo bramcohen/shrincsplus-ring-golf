@@ -17,6 +17,4 @@ theorem swapOut (A B : Book) (ha : A.valid) (hb : B.valid) (T : Function3) :
   funext z i l
   simp only [stageF, h]
 
-#print axioms beq
-#print axioms swapOut
 end Alias29.FastEnd.Extra

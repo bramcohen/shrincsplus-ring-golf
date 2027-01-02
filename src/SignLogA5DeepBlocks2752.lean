@@ -50,8 +50,4 @@ theorem matchedRun (h : Height) : Matched image h.seek 90 := by
   have ok : Walk.ownerCheck (blocks h) 5 s.pc := by rw [pc]; cases h <;> decide +kernel
   exact ⟨t,Walk.ownerSteps (old h) (new h) ok run le_rfl,rest⟩
 
-#print axioms compareRun
-#print axioms exhaustRun
-#print axioms advanceRun
-#print axioms matchedRun
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Deep

@@ -105,7 +105,5 @@ theorem joinNext (u b n bits : ℕ) (A : Deck) (C : Switches) (hu : Width u) (ok
   simp only [←usePoolEq hd ok bits k r i false]
   exact joinHigh u b n _ _ i _ h
 
-#print axioms joinNext
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel

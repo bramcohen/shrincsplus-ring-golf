@@ -297,5 +297,4 @@ theorem rankTwo_b (p : Pattern) : (rankTwo p).b =
   rw [rankTwo_eq,rawRankTwo,fastRanks_eq]
   simp only [List.map_map,Function.comp_def]
 
-#print axioms rankTwo_aybx
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

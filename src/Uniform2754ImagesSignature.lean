@@ -59,7 +59,4 @@ theorem unique (x : Digits octets) (s : Sig) : parse x = some s ↔ serialize s 
 theorem invalid (x : Digits octets) : parse x = none ↔ fields.prod ≤ join octets x := by
   rw [←rejected,parse]
   cases decode x <;> simp
-#print axioms recover
-#print axioms unique
-#print axioms invalid
 end Alias29.U2754.Images.Format

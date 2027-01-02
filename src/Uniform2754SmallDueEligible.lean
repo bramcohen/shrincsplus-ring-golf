@@ -60,8 +60,6 @@ theorem commonEntry (h : j ∈ E) :
     raw d g r T j .shared = 1 := by
   simp [raw,(eligibleStatus h).2]
 
-#print axioms singleKey
-#print axioms commonEntry
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

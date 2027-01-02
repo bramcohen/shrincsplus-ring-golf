@@ -66,8 +66,4 @@ theorem Lengths.retain {e : Nat} (len : Lengths a i step e)
   have := adjacent i step
   exact ⟨(same _ (by omega)).trans len.draw,(same _ (by omega)).trans len.peer⟩
 
-#print axioms Lengths.bump
-#print axioms Lengths.next
-#print axioms Lengths.limit
-#print axioms Lengths.retain
 end Alias29.U2752.LogHeap.Meter

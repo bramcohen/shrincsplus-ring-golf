@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {A U K : Finset (Fin n)} {q z : ℕ} {E O : ℕ → ℕ → ℚ}
@@ -87,7 +86,6 @@ theorem allAsks (h : acceptsAsks q z n s E P) (g : acceptsRuns n s P G)
 
 theorem singleBlock (c : covers n E) (h : acceptsAsks q z n s E P) (g : acceptsRuns n s P G)
     (m : acceptTotals n G O) : fixed q z n s E O := fixedReady c (allAsks h g m)
-#print axioms singleBlock
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

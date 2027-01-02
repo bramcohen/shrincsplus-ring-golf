@@ -71,6 +71,4 @@ theorem lower_le (d : ℚ) (hd : 0 ≤ d) (x : ℕ) :
       | succ n => push_cast; rw [add_sub_cancel_right]; positivity
     linarith only [mul_nonneg nn (show 0 ≤ d^3 by positivity)]
 
-#print axioms Quad.sound
-#print axioms lower_le
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

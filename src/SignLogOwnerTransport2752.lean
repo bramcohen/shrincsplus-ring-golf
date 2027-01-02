@@ -45,6 +45,4 @@ theorem transport {im : Image} (shared : Windows im) (pack : CodeAt im 0x621c Pa
     · exact Pack.transport_on pack (.step op step tail) h (Or.inl safe) done
     · exact absurd reject (not_reject (.step op step tail) done h)
 
-#print axioms not_reject
-#print axioms transport
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

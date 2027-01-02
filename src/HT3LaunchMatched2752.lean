@@ -132,7 +132,4 @@ theorem Decision64.next (d : Decision64 m h s t u v x z) (r : Loaded m h seed ra
   · rw [word,read]; exact rise.step
   · rw [word,read]; exact rise.start
 
-#print axioms Decision64.next
-#print axioms Decision64.insert
-#print axioms Decision64.rise
 end Alias29.U2752.HT3.Launch.Group

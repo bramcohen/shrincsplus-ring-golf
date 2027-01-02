@@ -51,8 +51,4 @@ theorem stopCover : (symRun {} (part 183 3) 8908 3) = some stopCover.res := by r
 
 theorem inlineAt : CodeAt image 8828 (VerifyCoverage.code.take 19) := partAt 163 19 (by decide)
 
-#print axioms load
-#print axioms restore
-#print axioms save
-#print axioms inlineAt
 end Alias29.U2752.Verifier.LayerCheck

@@ -34,6 +34,5 @@ theorem adaptive_law {A : Type} [Fintype A] (selectTape : Early → Above D → 
   (split_law seed D cover reads).comp (Fair.pair (f:=@id Early) (g:=selectTape)
     (fun _ => rfl) law)
 
-#print axioms adaptive_law
 end
 end Alias29.U2754.Images

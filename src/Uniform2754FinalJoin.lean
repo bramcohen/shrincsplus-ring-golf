@@ -67,7 +67,6 @@ theorem assemble {room : ℚ} (fit : Fits room) (ok : 0 ≤ room+Draw2754.gain) 
     obtain ⟨w⟩ := e.weak k hk hu
     exact w.bound (by omega)
 
-#print axioms assemble
 end Final2754
 end
 end Short2755.Primary.RootGame.Alias29.External

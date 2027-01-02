@@ -47,6 +47,5 @@ theorem before_fall (p c : ℕ) (inj : Set.InjOn stamp ↑R) :
   | zero => simp
   | succ n ih => rw [prod_range_succ,ih,Nat.descFactorial_succ,Nat.cast_mul,mul_comm]
 
-#print axioms before_fall
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

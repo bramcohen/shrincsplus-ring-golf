@@ -51,7 +51,4 @@ theorem advance (d : FirstPlain.Done s u h a w l p v) (e : DrawEntry.Entry s a l
   obtain ⟨z,out,exec⟩ := run d e r tab
   exact ⟨z,out,exec.segment⟩
 
-#print axioms cost
-#print axioms run
-#print axioms advance
 end Alias29.U2752.Verifier.PairsEnd

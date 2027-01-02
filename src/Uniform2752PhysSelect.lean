@@ -234,11 +234,5 @@ theorem selector {H Ω : Type} [Fintype Ω] (p : Plan H Ω) (hk : p.kind = kind 
   · intro a i w h
     exact (kind_shared mark fs h).1
 
-#print axioms pair
-#print axioms skip_le
-#print axioms fresh_le
-#print axioms shared_le
-#print axioms selector
-
 end
 end Uniform2752.PhysSelect

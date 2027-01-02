@@ -63,6 +63,5 @@ theorem witnessed_point2752_at92CellsSTLP {cap heavy L : ℚ} (Fo : Row → ℚ)
     (mean_cells cellMean hm) (regular_cellsT cellFee hr) (high_point2752_92 hh)
     (fun u _ => Draw2754P.hF_point2752 u) low e
 
-#print axioms witnessed_point2752_at92CellsSTLP
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

@@ -67,5 +67,4 @@ theorem Predicts.ordered (P : Predicts l I h o f A) {target : Fin (newCT (parent
     change (if z.H.top.cur ≠ 0 then (76 : ℤ) else 18) ≤ 76
     split <;> omega
 
-#print axioms Predicts.ordered
 end Alias29.U2752.LogHeap.Logical.Upper

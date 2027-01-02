@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
 
 open Reentry.Ordinary2754
@@ -47,7 +46,6 @@ theorem widthLate {j : ℕ} {z : Bucket n} (lo : 3 ≤ n) (hi : n ≤ 28)
   rw [Int.toNat_of_nonneg (by omega)]
   exact ⟨y,xs,ys,s,len,regular s⟩
 
-#print axioms widthLate
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

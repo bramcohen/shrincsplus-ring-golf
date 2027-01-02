@@ -82,7 +82,6 @@ theorem averageLast (u w : Stats) (hu : 0 ≤ u.m ∧ 0 ≤ u.t) (hw : 0 ≤ w.m
   obtain ⟨wm,wt⟩ := hw
   simp only [major,umean_add,umean_mul_left,umean_const]
   gcongr
-#print axioms averageFirst
 end Early
 end Window
 end

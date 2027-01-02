@@ -81,6 +81,5 @@ theorem thin (pos : 0 < p) {m n : ℕ} (h : m ≤ n) :
     (by positivity : (0:ℚ) ≤ 1+n*p)
   apply le_of_mul_le_mul_left _ pos
   linarith only [a,b]
-#print axioms thin
 end
 end Short2755.Primary.RootGame.PrefixMean

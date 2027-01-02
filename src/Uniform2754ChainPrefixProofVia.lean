@@ -25,7 +25,5 @@ theorem exactPool (u b n k r e l L : ℕ) (i j : Bool) (B : Reserve) (h : k ≤ 
       applyRow u b k e l L i (fun o _ s => B o s (min (n-s) (r+(k+e+l-s)))) :=
   collect u b e l L i k h (fun o _ s => B o s (min (n-s) (r+(k+e+l-s))))
 
-#print axioms exactFine
-#print axioms exactPool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel

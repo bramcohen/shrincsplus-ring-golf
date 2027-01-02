@@ -43,6 +43,5 @@ theorem first_bracket_sum {X : Type} (S : Finset X) (m : X → ℕ) (price : X �
     ⟨And.left,fun h => ⟨h,fun f hf _ => first f hf⟩⟩
   simp only [iff,cumulative]
 
-#print axioms bracket_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

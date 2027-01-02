@@ -75,7 +75,5 @@ theorem issueFuelKept (loaded : Loop.Loaded entry m) (paid : PaidProgressKept en
         change Succeeds SignerLog.image h t 2839000000 at path
         exact link.success path (by unfold reserve; omega)
 
-#print axioms ProgressKept.failure
-#print axioms issueFuelKept
 end
 end Alias29.U2752.LogCap

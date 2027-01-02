@@ -57,6 +57,5 @@ theorem skip_frame {n : ℕ} (fs : History Digest.Place) (hj : fs.length < 26)
   simp only [skipped_frame, Fintype.expect_const]
   by_cases ha : selectPhys mark fs a = none <;> simp [ha]
 
-#print axioms skip_frame
 end
 end Uniform2752.GiveUp.Phys.LogPrefix

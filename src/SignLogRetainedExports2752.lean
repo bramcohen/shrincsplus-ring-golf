@@ -95,11 +95,5 @@ theorem Retained.triplesOfExports (e : r.exports Y) : r.triples Y := by
   intro k hk
   exact (eq k hk).trans (disp.output.words k hk)
 
-#print axioms EndRead
-#print axioms LastEnds
-#print axioms Retained.exports
-
-#print axioms LastEnds.packet
-#print axioms Retained.triplesOfExports
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

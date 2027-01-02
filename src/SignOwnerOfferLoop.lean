@@ -124,8 +124,4 @@ theorem loop {s : MachineState} {budget : Nat} (live : Live entry q mark (inv en
 termination_by slots s
 decreasing_by exact smaller
 
-#print axioms initial
-#print axioms Transfer.slots
-#print axioms miss_pc
-#print axioms loop
 end Alias29.U2752.Signer.Scan.VisitData.OwnerLoop

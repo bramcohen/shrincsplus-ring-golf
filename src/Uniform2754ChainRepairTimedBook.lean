@@ -102,7 +102,6 @@ theorem timedBook (l : B=28 ∨ B=32) (sub : s⊆slotsHere d.w.width d.w.depth)
   obtain ⟨u,_,_,_,l',sub',_,_,_,_,e,z,_⟩ := ok x b c hc
   have eq : t.2.1=c.2.1 := congrArg Prod.snd he
   rw [eq,z,Masks.ind,if_pos (d.emittedPaid l' sub' e u stop),mul_one]
-#print axioms timedBook
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

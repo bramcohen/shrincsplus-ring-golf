@@ -133,8 +133,6 @@ theorem divide (pc : s.pc = atOp l 0)
   exact ⟨_,i+1+n+j,i+1+c+dur,((a.trans call).trans run).trans b,by omega,by omega,tp,
     tr.trans ((HT3.div_regs keep).trans (vr.trans ur)),tm.trans (same.trans (vm.trans um)),out⟩
 
-#print axioms divide
-
 end
 
 /-! Fetch the modulus by LHU. On HT1 the last internal edge
@@ -224,8 +222,6 @@ theorem mod_bounds (table : Table l s) (hi : i < byLayer l 8 9 8) (j : Nat) :
   · decide
   · refine ⟨table i hi,?_⟩
     simp only [modAt,BitVec.zeroExtend,BitVec.toNat_setWidth]; omega
-
-#print axioms Loaded.chooseMod
 
 end
 

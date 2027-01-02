@@ -1,7 +1,6 @@
 import SignLogOfferLoop2752
 import SignLogInstaller2752
 
-
 /-! See docs/reduction/SignLogOfferLoop2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.Offers
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
@@ -22,9 +21,7 @@ open Attached.Route.LowerCall (Safe Preserved Environment Stop End Again slots k
 open Stores.UpperOffer.Callback (Back Completed Decision)
 variable {l : Layer} {s t u : MachineState} {h : Hash} {p : Place}
 
-
 open Stores.UpperOffer.Callback (drawn)
-
 
 open LowerFrames (choose)
 open Attached.Route (Report)
@@ -54,8 +51,6 @@ theorem initial_room (l : Layer) :
       62 * (credit l + 1) + 12*320 + 2627 ≤ work l := by
   cases l <;> decide +kernel
 
-#print axioms initial_room
-
 theorem extra_safe (x : Word) (a : LogCap.extra x) : Safe x := by
   rcases a with (old|(rfl|rfl)|pack)|⟨i,hi,rfl⟩
   · exact safe_saved old
@@ -72,8 +67,6 @@ theorem extra_safe (x : Word) (a : LogCap.extra x) : Safe x := by
   · unfold Safe
     rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
     omega
-
-#print axioms extra_safe
 
 def ResultAt (h : Hash) (p : Place) (l : Layer) (s : MachineState) :=
   ∃ t, Span h l s t (blocks l) (ordinary l) (fuel l) ∧ Report LogCap.extra p l s t
@@ -93,8 +86,5 @@ theorem supply (search : Search h p l I) (first : Span h l s t b o (b+o))
     omega
   · unfold fuel
     omega
-
-#print axioms ceilings
-#print axioms supply
 
 end Alias29.U2752.SignerLog.Scan.Offers

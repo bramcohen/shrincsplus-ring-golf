@@ -43,8 +43,4 @@ theorem Buffers.menu (f : Buffers k r s) (keep : Attached.Route.OwnerInputs s t)
 theorem Buffers.scan (f : Buffers k r s) (keep : Stores.OwnerOffer.Batch.Retains s t) :
     Buffers k r t := ⟨f.path.scan keep,f.empty.scan keep⟩
 
-#print axioms startup_buffers
-#print axioms Buffers.seek
-#print axioms Buffers.menu
-#print axioms Buffers.scan
 end Alias29.U2752.SignerLog.Scan.TargetStages

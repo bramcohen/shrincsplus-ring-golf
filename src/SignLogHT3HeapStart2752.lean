@@ -175,6 +175,4 @@ theorem State.tip (v : State b E T A j s H) (code : HT3.Matched.Blocks im b)
   · exact writes (.inr (.inl cursor))
   · exact writes (.inr (.inr ⟨low,by omega⟩))
 end
-#print axioms retry_start
-#print axioms State.tip
 end Alias29.U2752.Top.Mem.SignerHeap

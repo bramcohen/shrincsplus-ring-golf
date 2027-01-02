@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 abbrev TicketTail := ℕ → ℕ → ℚ
@@ -74,7 +73,6 @@ theorem scriptUpper (s q z : ℕ) (e : TicketTail) (ds : List (Fin 4)) (a : ℕ)
   rw [←pooledTickets]
   exact sum_le_sum_of_subset_of_nonneg (fun T h => scriptMem (ok T h)) fun _ _ _ =>
     mul_nonneg (scriptPos _ _ _ _ _ _) (evolvePos _ _ (fun i => p _ _))
-#print axioms scriptUpper
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

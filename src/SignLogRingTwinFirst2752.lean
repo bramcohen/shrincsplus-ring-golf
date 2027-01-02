@@ -117,9 +117,4 @@ theorem launch (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
     · rw [call.l.tag,base,w_add,choice]
     · rw [call.r.base,other,call.l.base,base]
 
-#print axioms kept
-#print axioms Both.kept
-#print axioms Aligned.current
-#print axioms begin_column
-#print axioms launch
 end Alias29.U2752.Signer.Scan.RingRows.Twin

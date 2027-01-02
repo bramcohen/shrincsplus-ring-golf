@@ -127,6 +127,4 @@ theorem save {f d k : Nat} (ready : Ready .sign s f d k)
   obtain ⟨rfl,rfl,rfl⟩ := unique_slot hd hk hb hc (show LeafMark.index f d k = LeafMark.index a b c by omega)
   exact ⟨s,⟨ready,0,n,Nat.zero_add _,Trace.refl _ _,x⟩,changed e⟩
 
-#print axioms Range.trans
-#print axioms save
 end Alias29.U2752.Retained

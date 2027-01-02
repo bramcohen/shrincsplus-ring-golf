@@ -47,5 +47,4 @@ theorem RankAction.record (h : RankAction μ K k d H L) (t : ℕ) (r : Registry 
     exact (r.send off clear nz k).2
   | grow act i clear off ih => exact ih.grow (by simp [groupMask,off,clear])
 
-#print axioms RankAction.record
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

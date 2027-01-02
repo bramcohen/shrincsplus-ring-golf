@@ -95,7 +95,6 @@ theorem totalEdge (hD : D.card=4) :
   unfold t at hall
   norm_num at hall ⊢
   linarith
-#print axioms totalEdge
 end Window
 end
 end Short2755.Primary.TrioCross

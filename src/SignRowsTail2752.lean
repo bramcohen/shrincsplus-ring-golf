@@ -87,9 +87,6 @@ theorem tail_of_stageRows
     TailRows s mark visit S C R lost :=
   fun n k fs x ready a p sel => ⟨_, (rows n k fs x ready a p sel).tail⟩
 
-#print axioms rowsCover_of_tail
-#print axioms tail_of_stageRows
-
 end
 end Phys
 end Uniform2752.GiveUp

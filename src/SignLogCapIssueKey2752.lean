@@ -58,7 +58,5 @@ theorem issue_key {b : Keygen.Budget}
     rw [pair_key (run sk) fits key pair]
     exact ⟨fun t a => t = tree ∧ a = mark p,.inr ⟨tree,mark p,⟨rfl,rfl⟩,start⟩,visit⟩
 
-#print axioms pair_key
-#print axioms issue_key
 end
 end Alias29.U2752.SignerLog.CapIssue

@@ -22,6 +22,5 @@ theorem pureGuard (k : Fin 3) (n : ℕ) :
     avg (fun r : Ticket => Masks.ind (guardEvent k n xs r)))).le.trans
      (mul_le_mul_of_nonneg_left a (Load.capPos k))
 
-#print axioms pureGuard
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

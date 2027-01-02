@@ -577,7 +577,4 @@ def readRawListQ (cols : List (List (List Nat × Nat))) (colIdx : List Nat)
 
 end Codec
 
-#print axioms CheckSel.selection_of_rows
-#print axioms CheckTrans.spec_of_triples
-#print axioms CheckFront.extraMatQ_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b

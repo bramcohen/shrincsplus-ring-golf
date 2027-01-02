@@ -47,6 +47,4 @@ theorem quiet_site_cap (k : Fin 3) (z : Core k) (S : Finset (Core k))
       exact hxr
   exact (Nat.mul_le_mul_right 2048 hc).trans (initialGuard (widthOK k) z.1.isLt hr)
 
-#print axioms endpoint_route
-#print axioms quiet_site_cap
 end Short2755.Primary.RootGame.Alias29.Reentry

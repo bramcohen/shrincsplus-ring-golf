@@ -81,8 +81,4 @@ theorem sameCallback (sd : Side l s u) (q : query (parent l) s = query (parent l
     exact .inr (.inl ⟨⟨c,r,mt,ps⟩,⟨d,r',mv,pu⟩,nextSide sd q c d,debitOne c more⟩)
   · exact .inr (.inr ⟨c,d,b,b',good,k,k'⟩)
 
-#print axioms noFourBack
-#print axioms nextSide
-#print axioms debitOne
-#print axioms sameCallback
 end Alias29.U2752.SignerLog.Scan.Offers

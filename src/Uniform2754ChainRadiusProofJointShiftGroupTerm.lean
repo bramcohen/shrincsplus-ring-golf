@@ -86,7 +86,6 @@ theorem groupEnvelope {f μ : ℕ} (positive : 0 < μ) (lo : f ≤ μ) (hi : μ 
     (mul_le_mul_of_nonneg_right (rank v y hy j (Nat.le_of_lt_succ (mem_range.mp hj)))
       ((abs_nonneg _).trans regularBound))
 
-#print axioms groupEnvelope
 end Joint
 end LatePair
 end Duty

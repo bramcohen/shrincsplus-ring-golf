@@ -44,6 +44,5 @@ theorem fastBelow_eq (b : ℕ) (z : Index b) (m : ℕ) :
     exact Nat.lt_succ_of_le bound
   · simp [f,threshold,e]
 
-#print axioms fastBelow_eq
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

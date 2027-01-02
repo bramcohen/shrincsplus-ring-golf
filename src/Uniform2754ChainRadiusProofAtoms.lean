@@ -77,7 +77,6 @@ theorem exactRaw (u k total young : ℕ) (v : Mask) (j : ℕ) :
   apply Nat.lt_succ_of_le
   exact single_le_sum (f:=fun y => aggregate 1 (raw u k total young y)) (fun _ _ => Nat.zero_le _) (mem_univ x)
 
-#print axioms exactRaw
 end RankPacking
 end Duty
 end

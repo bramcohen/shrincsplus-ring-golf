@@ -121,6 +121,4 @@ theorem Flow.test (c : Flow im base cb) (i j : Nat) (op : CmpOp) (r q : Reg)
   rw [Micro.exec,pc,addrAt,target,next,dec.2.1,dec.2.2]
   split <;> rfl
 
-#print axioms Flow.test
-#print axioms Flow.store
 end Alias29.U2752.TopCombine

@@ -14,7 +14,6 @@ open Wide
 namespace Prefix
 open PrefixMean
 
-
 def loaded (q : ℕ) (p : ℚ) := Primary.allowance*combined131 q (tier*p+2/2^160) 0
 
 theorem increasing (q : ℕ) : Monotone (loaded q) := by
@@ -58,7 +57,6 @@ theorem funded {I : Type} [Fintype I] {q : ℕ} (a : Trial I q)
       mul_le_mul_of_nonneg_left (composeAt op lo (add_le_add ht (le_refl (2/2^160))) he) (by unfold Primary.allowance; positivity)
     _ = q*(Primary.allowance*costAt w r) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left co (by positivity)
-#print axioms funded
 end Prefix
 end
 end Short2755.Primary.RootGame.CellChoice

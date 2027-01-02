@@ -65,7 +65,6 @@ theorem sumStart (hD : D.card=4) (hp : ∀ j, p j<4194304) :
   apply (umean_mono fun a => sumEnd D p c b a hD hp).trans
   exact averageFirst _ _ _ (startStats D p c hD _) (endStats D p c b (fun _ => 0) hD c).nn
     _ _ (lBounds D p hD _) (yBounds D p hD _)
-#print axioms sumStart
 end Early
 end Window
 end

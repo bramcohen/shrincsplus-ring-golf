@@ -69,5 +69,4 @@ theorem pilot32x4 : finishAt 32 4 0 = 22738115070691970256873630 ∧
     finishAt 32 4 16 = 1439993720937655397203015 := by decide +kernel
 theorem pilot64x4 : finishAt 64 4 0 = 101533637277712569398649562 ∧
     finishAt 64 4 16 = 5570871990738371700109731 := by decide +kernel
-#print axioms pilot64x4
 end Alias29.Integer.Recover

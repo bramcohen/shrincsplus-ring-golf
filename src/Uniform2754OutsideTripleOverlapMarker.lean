@@ -120,6 +120,5 @@ theorem freeMarker (live : D.Live k r a) (tok : e∈tokens) (left : e.2 < 2^e.1)
     exact Or.inl (by omega)
   exact Or.inr (later j hj (by omega))
 
-#print axioms freeMarker
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

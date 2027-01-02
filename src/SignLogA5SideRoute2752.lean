@@ -130,9 +130,4 @@ theorem route (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
       (la.move (heapCopy x).inputs) (lb.move (heapCopy y).inputs) (ok.nonce k.val k.isLt) ok.degree
   exact ⟨l',r',len,M,pre,post,pair,sub,live,cost,arrive a.side owner first,arrive b.side owner second⟩
 
-#print axioms selected
-#print axioms heapCopy
-#print axioms bounds
-#print axioms location
-#print axioms route
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Sides

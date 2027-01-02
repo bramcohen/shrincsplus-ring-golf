@@ -156,10 +156,5 @@ theorem paid_of_rates (cj : RunJob s m D mark visit) (T : Tariff) (slots : ℕ)
 
 end PaidPart
 
-#print axioms established_tape
-#print axioms readyStrong_tape
-#print axioms candidate_ready_tape
-#print axioms paidFacts2_candidate
-#print axioms paid_of_rates
 end
 end Uniform2752.GiveUp

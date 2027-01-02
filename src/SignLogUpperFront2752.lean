@@ -84,12 +84,4 @@ theorem Demand.emit (d : Demand q f n (x::xs)) (a : Front q n t (e::rest)) :
   rw [eq,List.map_cons,List.cons_append,List.cons.injEq] at pre
   exact ⟨pre.1,tail,by rw [← List.drop_drop,eq]; exact pre.2⟩
 
-#print axioms Front.zero
-#print axioms Front.next
-#print axioms Front.draw
-#print axioms Front.charge
-#print axioms Front.hit
-#print axioms Front.record
-#print axioms Demand.need
-#print axioms Demand.emit
 end Alias29.U2752.LogHeap.Logical.Upper

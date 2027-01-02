@@ -80,10 +80,5 @@ def Band.squared {A : Kit (full c t) dec} (d lo hi : ℕ)
     exact models_square A small loc (rank_lt ok) (index_lt ok high) pos cap md
       (B.name (2*j) (by omega) (by omega)) (B.name (2*j+1) (by omega) (by omega)) x y
 
-#print axioms rank_lt
-#print axioms index_lt
-#print axioms region_at
-#print axioms to_left
-#print axioms to_right
 end Alias29.U2752.LogHeap.Logical.Upper
 end

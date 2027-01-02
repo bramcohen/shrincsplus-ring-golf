@@ -65,8 +65,6 @@ theorem firstExtraZero (h : 3 ≤ n) (k : n ≤ 10) (hm : (mutedSet r).card ≤ 
       simp;omega
     rw [z,Sparse.stackZero]
 
-#print axioms firstExtraZero
-
 theorem freeMask (h : 3 ≤ n) (k : n ≤ 10) (hm : (mutedSet r).card ≤ 4)
     (more : requestsAt m d ≠ []) (c : Context) (lim : ℕ) (v : Mask)
     (bound : c.common ≤ 2) (shift : Bool) (ns : List ℕ)
@@ -96,8 +94,6 @@ theorem freeRun (h : 3 ≤ n) (k : n ≤ 10) (hm : (mutedSet r).card ≤ 4)
   rw [Sparse.skip a (fun ns hn => freeMask h k hm more c lim v bound false ns (by simpa using hn)),
       Sparse.skip b (fun ns hn => freeMask h k hm more c lim v bound true ns (by simp;omega)),add_zero]
 
-#print axioms freeRun
-
 theorem spareTotal (u : ℕ) (dom : Paired.History2754Arrival.domain 7 g)
     (h : 3 ≤ n) (k : n ≤ 10) (hm : (mutedSet r).card ≤ 4)
     (more : requestsAt m d ≠ [])
@@ -116,8 +112,6 @@ theorem spareTotal (u : ℕ) (dom : Paired.History2754Arrival.domain 7 g)
   have bound := Sparse.totalPair (d:=d) (m:=m) u dom h k hm (scale:=1) (by decide) (fun _ => 0) pair one
   simp only [sum_const_zero,Nat.cast_zero,zero_div] at bound
   exact le_antisymm bound (total8Nonneg _ _)
-
-#print axioms spareTotal
 
 end LatePair
 end Duty

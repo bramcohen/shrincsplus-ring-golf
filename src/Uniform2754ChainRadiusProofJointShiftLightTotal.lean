@@ -15,48 +15,30 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
-
-
-
-
-
-
 
 open _root_.AgeWords
 
-
 open Paired.RapidRank
 
-
 namespace Later
-
-
 
 abbrev EndPrice := Bool → Bool → Window → ℕ
 
@@ -160,7 +142,6 @@ theorem entire (D : Books) (H : Thresholds) (t : Fin 28)
     (by unfold Load.commonPrice Load.common; positivity)
   exact sum_le_sum fun d _ => mul_le_mul_of_nonneg_left
     (finalTicketBound _ _ _ _ _ _ _ _) (Load.capPos i)
-#print axioms entire
 end Later
 end Reuse
 end

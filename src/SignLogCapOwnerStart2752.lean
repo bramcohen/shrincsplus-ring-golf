@@ -70,7 +70,4 @@ theorem physical (a : ScanAt z tree h mark fs i j old)
     FixedSegment image h (Start z tree h mark fs i j p s) s 807293 45051910 := by
   exact (physical_tight a r tab).weaken le_rfl (by decide)
 
-#print axioms side_dispatch
-#print axioms physical_tight
-#print axioms physical
 end Alias29.U2752.LogCap.OwnerStart

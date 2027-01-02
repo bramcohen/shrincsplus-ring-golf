@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 theorem averagePass {I J : Type} [Fintype I] [Fintype J] [Nonempty J]
     (f : I → ℚ) (p : I × J → I × J) (e : Function.Involutive p) :
@@ -27,7 +26,6 @@ theorem averageEarlier (T : Finset (Fin n)) (f : DrawRanks n → ℚ) :
   let _ : Nonempty (Paired.Ranks ↥T) :=
     ⟨(fun i _ => ⟨0,(Paths.limits i.val).1⟩,fun i => ⟨0,(Paths.limits i.val).1⟩)⟩
   exact averagePass f (circuit T) (circuited T)
-#print axioms averageEarlier
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

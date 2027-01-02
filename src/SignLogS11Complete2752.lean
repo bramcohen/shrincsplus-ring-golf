@@ -35,6 +35,4 @@ theorem installedCompleteOfCappedRows
     images2752.Completeness :=
   completeOfCappedRows SignerLog.CapIssue.installedStatement rows
 
-#print axioms completeOfCappedRows
-#print axioms installedCompleteOfCappedRows
 end Alias29.U2752

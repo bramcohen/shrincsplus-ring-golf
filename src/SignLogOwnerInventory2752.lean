@@ -63,8 +63,4 @@ theorem PairedInventory.append (f : PairedInventory h c s t)
       exact ⟨m,i,low,high,lt,eq.trans (f.address low high i).symm⟩
     exact ⟨right.label x used,right.child x used⟩
 
-#print axioms Update.starts
-#print axioms PairedInventory.address
-#print axioms PairedInventory.finish
-#print axioms PairedInventory.append
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap

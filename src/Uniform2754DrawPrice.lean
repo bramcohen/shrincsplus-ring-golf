@@ -36,8 +36,5 @@ theorem normalized (f : Fin 3 → Ticket → Prop) (k : Fin 3) :
     unitCap k * umean Ticket (fun x => if f k x then (1:ℚ) else 0) / ratio = External.amount f k := by
   unfold External.amount
   rw [cap_scale,mul_assoc,mul_div_cancel_left₀ _ ratio_pos.ne']
-#print axioms cap_scale
-#print axioms pay_cap
-#print axioms normalized
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754

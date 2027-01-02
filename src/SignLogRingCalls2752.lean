@@ -152,11 +152,4 @@ theorem link_call (hp : s.pc = pc 168) (p : Port s) (h : Hash) :
   have result := link_exact hp p h
   exact ⟨_,result.1,result.2.1⟩
 
-#print axioms off_answer
-#print axioms seed_exact
-#print axioms pair_exact
-#print axioms link_exact
-#print axioms seed_call
-#print axioms pair_call
-#print axioms link_call
 end Alias29.U2752.Signer.Scan.RingRows.LogCharge

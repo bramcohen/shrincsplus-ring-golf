@@ -63,6 +63,5 @@ theorem paidReuse (h : ordered j m) (lo : 32 ≤ j.val) (hi : j.val ≤ 35)
   apply le_trans (reuseFee h lo hi a _ (readsFree h lo hi a r B) S t x time)
   exact mul_le_mul_of_nonneg_right (paidHistory a (by omega) r B)
     (prod_nonneg fun i _ => by unfold fee; positivity)
-#print axioms paidReuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

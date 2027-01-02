@@ -127,9 +127,4 @@ theorem checkRootSelection_const_sound
       exact (le_div_iff₀ (by positivity)).mpr (by rw [one_mul]; exact_mod_cast hok)
 
 end
-#print axioms smallWeightList_length
-#print axioms cumulantInt_eq
-#print axioms chosenInt_eq_donor
-#print axioms checkRootSelection_active_sound
-#print axioms checkRootSelection_const_sound
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepSelectionSound

@@ -27,7 +27,6 @@ open Bands.Cohorts.ChainRim
 open _root_.RadiusMini.R22Grid
 set_option exponentiation.threshold 32768
 
-
 open MenuDP
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 
@@ -46,7 +45,6 @@ theorem ratioAt22 (hh : Ratio22 m ratio) (unit s p D : ℕ) (hd : D ≤ 8) :
   rw [mul_right_comm _ _ 1000000,mul_right_comm _ _ ratio,mul_right_comm _ _ 1000000,mul_right_comm _ _ ratio,mul_right_comm _ _ 1000000,mul_right_comm _ _ ratio]
   exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
     (groupRatio22 hh _ _ _ _ _ hd)))
-
 
 def Forecast22 (W : ℕ → ℕ → ℕ) (s : ℕ) :=
   (∑ i ∈ range (29*8+1), W s i)*2^128 ≤ 2^512 ∧
@@ -106,8 +104,6 @@ theorem arbitraryStay22 {freq : Code → ℕ} {w : Window} {E L : ℕ} (ok : Pos
   simp only [zero_mul]
   positivity
 
-
-#print axioms arbitraryStay22
 end Joint
 end LatePair
 end Duty

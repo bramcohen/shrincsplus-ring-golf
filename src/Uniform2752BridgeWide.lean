@@ -43,7 +43,5 @@ theorem stage_wide {i : ℕ} (hi : i < 4) :
     (loss i:ℝ) + (1-(chance wide i:ℝ))^(wide.O i) + (reject wide i:ℝ)^14 ≤ (pL i:ℝ) :=
   stage wide (checks_wide i hi)
 
-#print axioms gates_wide
-#print axioms stage_wide
 end
 end Uniform2752.Bridge

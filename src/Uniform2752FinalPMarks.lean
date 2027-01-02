@@ -176,11 +176,6 @@ theorem early_bound_5713 (hK : _root_.Short2755.Primary.RootGame.Alias29.Externa
     (R).tape.ev (terminalCost (R).count.n w (R).earlyScore) ≤ q*PrefixMean.fee w :=
   early_bound P q w ν keys policy hK hw low l h live
 end
-#print axioms scale_le
-#print axioms raw_of_live
-#print axioms early_bound
-#print axioms scale_le_5713
-#print axioms early_bound_5713
 end Long
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

@@ -26,6 +26,5 @@ theorem selectOn_bind {A B : Type} (s : Finset A) (h : s.Nonempty)
     expectedValue (selectOn s h >>= next) pay = ENNReal.ofReal ((𝔼 x ∈ s, f x : ℚ):ℝ) := by
   rw [expectedValue_bind,← selectOn_mean s h f hf]
   exact congrArg (expectedValue _) (funext step)
-#print axioms selectOn_bind
 end
 end Short2755.Primary.RootGame.Counter92

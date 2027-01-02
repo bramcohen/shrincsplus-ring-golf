@@ -99,7 +99,5 @@ theorem TopTriple.words (tr : TopTriple a f P) (layer : P.layer = 3)
     rw [List.getElem?_eq_none (by change 3 ≤ (n+8-2)/2; omega)]
     rfl
 
-#print axioms TopTriple.header
-#print axioms TopTriple.words
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

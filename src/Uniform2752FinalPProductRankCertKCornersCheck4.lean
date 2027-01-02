@@ -44,5 +44,4 @@ theorem gcornersAtK_4_8 : Gen.cornersAt 4 8 = CK_4_8_0 ++ CK_4_8_1 ++ CK_4_8_2 +
 theorem gcornersAtK_4_9 : Gen.cornersAt 4 9 = CK_4_9_0 ++ CK_4_9_1 ++ CK_4_9_2 ++ CK_4_9_3 ++ CK_4_9_4 := by
   decide +kernel
 
-
 end Uniform2754.ChainDetailed.Product.RankCert

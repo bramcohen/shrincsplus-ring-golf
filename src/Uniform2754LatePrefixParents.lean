@@ -96,9 +96,4 @@ theorem pendingChild (w y : Path) (t : ℕ) (b : Bool)
   simp only [Alias29.step]
   omega
 
-#print axioms pendingBlocked
-#print axioms pendingChild
-#print axioms alternateDistance
-#print axioms pairDistance
-#print axioms pairDistinct
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

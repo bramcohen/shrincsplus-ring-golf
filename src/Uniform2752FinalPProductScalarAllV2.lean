@@ -227,10 +227,5 @@ def productCellDataCV2 (k : Fin 3) (i : Fin 28) (h : (k, i) ∉ alignedCells)
     Reentry.CellDataC k i :=
   productCellDataCProd k i h (productScalarRootBound k i h) M rootCost
 
-#print axioms productCellScalar_ok
-#print axioms productFullRadius
-#print axioms productScalarRootBound
-#print axioms productCellTableV2
-#print axioms productCellDataCV2
 end
 end Uniform2754.ChainDetailed.Product

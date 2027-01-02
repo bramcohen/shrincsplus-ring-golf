@@ -222,7 +222,5 @@ theorem targetFits (h : LowRow.Certified target) :
 theorem directFits (h : LowRow.Certified direct) :
     Ledger2754.charge (smallBill pairedRate) ≤ 2672 := by
   linarith only [directBound h]
-#print axioms targetFits
-#print axioms directFits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedLow

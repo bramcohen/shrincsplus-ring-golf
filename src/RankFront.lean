@@ -117,8 +117,4 @@ theorem run (hc : CodeAt im s.pc code) (h : Loaded s)
     rw [target_eq l] at price
     omega
 
-#print axioms space
-#print axioms costs
-#print axioms run
-#print axioms Done.loaded
 end Alias29.U2752.RankFront

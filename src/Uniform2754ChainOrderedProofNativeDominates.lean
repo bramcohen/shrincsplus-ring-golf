@@ -12,8 +12,6 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
 
 def countBill (n : ℕ) (k : Fin 3) (p : Fin 44) (tag : Status → Census.Group) (C : Multiset Census.Group) :=
@@ -134,8 +132,6 @@ theorem dominatesCoarse
   obtain ⟨r,c,t,eq⟩ := compressCounts d
   rw [eq]
   exact e m a h r c t
-#print axioms dominatesGrouped
-#print axioms dominatesCoarse
 def perAge (d a q : ℕ) : Multiset Census.Group :=
   if q=1 then Multiset.replicate d (a,1)
   else (a,q) ::ₘ Multiset.replicate (d-1) (a,1)
@@ -212,6 +208,5 @@ theorem groupedPrices {merge : Bool}
   obtain ⟨sizes,tiers,ok,eq⟩ := histogram d merge
   rw [eq]
   exact h _ _ _ _ _ ok
-#print axioms groupedPrices
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

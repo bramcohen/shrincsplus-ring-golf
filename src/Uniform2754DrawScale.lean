@@ -22,6 +22,5 @@ theorem odds_scale (m : Mask (Fin 512)) : odds m = ratio * _root_.Alias29.Digest
     ratio * (m.mass * (_root_.Alias29.Digest.copies:ℚ) * Fintype.card Ticket / 2^256)
   ring
 
-#print axioms odds_scale
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754

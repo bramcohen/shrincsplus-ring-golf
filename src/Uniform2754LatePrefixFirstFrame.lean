@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
@@ -86,8 +85,6 @@ theorem valid_done (lo : 12 ≤ j) (P : Profile)
     exact terminal_price lo P facts.core facts.flags facts.disc pos
   · exact le_trans (le_of_not_gt pos) (mul_nonneg ok.1 (by unfold terminal; split <;> norm_num))
 
-#print axioms valid_first
-#print axioms valid_done
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

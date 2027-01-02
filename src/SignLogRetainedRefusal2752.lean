@@ -54,5 +54,4 @@ theorem retryIssued (scan : ScanAt entry tree h mark fs i j old)
       · exact fr.mem _ (.inr (.inr (by decide)))
       · exact fr.mem _ (.inr (.inl (.inr pack)))
 
-#print axioms retryIssued
 end Alias29.U2752.LogCap

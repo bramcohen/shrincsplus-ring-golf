@@ -81,7 +81,4 @@ theorem sil_tl (a w : Path) (t : ℕ) :
     · rintro ⟨h1, h2⟩
       exact ⟨⟨h1, fun s hs => h2 s (by omega)⟩, (event_silent_iff a w t).mp (h2 t (by omega))⟩
 
-#print axioms site_tl
-#print axioms event_silent_iff
-#print axioms sil_tl
 end Short2755.Primary.RootGame.Alias29.Reentry

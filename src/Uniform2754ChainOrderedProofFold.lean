@@ -112,7 +112,6 @@ theorem pairedPanel (S live : Finset (Fin n)) (hl : live ⊆ Sᶜ) (W : Fin n �
   rw [Nat.zero_add,Nat.add_comm 1 T.card]
   unfold carrierEnd
   ring
-#print axioms pairedPanel
 
 def weightAt (W : I → Rates) (L : Finset I) (i : I) :=
   if i ∈ L then (W i).joins else (W i).away
@@ -152,7 +151,6 @@ theorem tallyInsert (V : Finset I) (W : I → Rates) (f : ℕ → ℕ → ℚ) (
   intro S hS h
   obtain ⟨U,_,rfl⟩ := mem_image.mp h
   exact notin hS (mem_insert_self _ _)
-#print axioms tallyInsert
 
 theorem panelTally (S : Finset (Fin n)) (W : Fin n → Rates) :
     (∑ live ∈ Sᶜ.powerset,localPanel p g W S live) =
@@ -166,7 +164,6 @@ theorem panelTally (S : Finset (Fin n)) (W : Fin n → Rates) :
     exact prod_congr rfl fun i hi => if_neg (mem_compl.mp hi)
   rw [Nat.zero_add,←pairedPanel _ _ (mem_powerset.mp hL),localPanel,all]
   ring
-#print axioms panelTally
 
 def family (V A : Finset I) (W : I → Rates) (f : ℕ → ℕ → ℚ) (d c r : ℕ) :=
   ∑ S ∈ (V ∩ A).powersetCard d,(∏ a ∈ S,(W a).selected)*tally (V \ S) W f c r
@@ -218,7 +215,6 @@ theorem familyZero (V A : Finset I) (W : I → Rates) (f : ℕ → ℕ → ℚ) 
     family (insert i V) A W f 0 c r = passLabel V A W f 0 c r i := by
   rw [←passing V A W f 0 c r hi]
   simp [family]
-#print axioms familySucc
 
 def generationFactor (p : Fin 44) (g : List Tile) : ℚ :=
   if p=35 ∧ 0 < generation g then 2^(p.val+1+generation g-36)/2 else 2^(p.val+1+generation g-36)
@@ -246,7 +242,6 @@ theorem familyEmpty (A : Finset I) (W : I → Rates) (f : ℕ → ℕ → ℚ) (
   | succ d =>
     have e : (∅ : Finset I).powersetCard (d+1) = ∅ := powersetCard_eq_empty.mpr (by simp)
     simp [family,e]
-#print axioms linearized
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -318,7 +313,6 @@ theorem compiledBill (A : Finset (Fin n)) (W : Fin n → Rates) (p : Fin 44) (m 
     templateSum p m A W = basket p m (inventory univ A W) := by
   rw [linearized,basket]
   simp_rw [compiled]
-#print axioms compiledBill
 
 def cohort (p : Fin 44) (m : Fin 9) (v : Population k n p.val x) :=
   inventory univ (active v 36 (m.val+3)) (rates v)
@@ -336,6 +330,5 @@ theorem directOrdered (k : Fin 3) (i : Fin 28) (lo : 32 ≤ p.val) (hi : p.val <
   unfold totalAggregate totalOrdered aggregate orderedAggregate cohort
   simp_rw [compiledBill]
   <;> exact le_rfl
-#print axioms directOrdered
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

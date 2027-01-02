@@ -75,7 +75,5 @@ theorem short (N : ℕ) (hn : 0 < N) (p : Trio.Phys) :
     change last a = last b
     rw [←Nat.mod_add_div (last a) N,←Nat.mod_add_div (last b) N,he,hd]
   rw [hv]
-#print axioms grouped
-#print axioms short
 end
 end Short2755.Primary.TrioCross

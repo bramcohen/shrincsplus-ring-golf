@@ -101,8 +101,4 @@ theorem q30 (U : ℕ)
   rw [splitMass]
   refine add_le_add ?_ le_rfl
   exact (mainLe U 30).trans (by linarith)
-#print axioms mono
-#print axioms splitMass
-#print axioms empty
-#print axioms q30
 end Whole2049

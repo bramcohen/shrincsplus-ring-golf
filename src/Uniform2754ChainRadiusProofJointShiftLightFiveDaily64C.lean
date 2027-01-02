@@ -30,9 +30,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
-
 
 namespace FiveRec64
 def parts4 : Fin 6 → ℕ := ![97655808, 227950789728, 23661760595, 76087877, 62952, 26]
@@ -71,7 +69,6 @@ theorem day5 : ticket 5 ≤ (ceilings 5:ℚ)/10^9 := by
   · exact part5_4
   · exact part5_5
 
-#print axioms day5
 end FiveRec64
 end Later
 end Reuse

@@ -66,7 +66,4 @@ theorem piece {budget : Nat} (req : Request A old decoded p n b l s)
     PaidSign.Piece image h (Report A p l s) s budget :=
   LowerCall.piece req ok covers tab leaves begin_search (include_first later) (by omega)
 
-#print axioms include_first
-#print axioms run
-#print axioms piece
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip

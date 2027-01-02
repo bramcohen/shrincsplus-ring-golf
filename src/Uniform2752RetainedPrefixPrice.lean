@@ -71,6 +71,5 @@ theorem position_sum [DecidableEq X] (hq : 0 < q) (hz : (p x).src < 2049) (no : 
     (fun l _ hl => if_neg hl)]
   exact (sub_le_iff_le_add.mp main).trans (add_le_add le_rfl (collect s P credit nn))
 
-#print axioms position_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

@@ -162,6 +162,5 @@ theorem conditional (nn : ∀ a, 0 ≤ W a) (P : Budget k t r W) (ht : t < 44) (
       ⟨by simp [realizes],first h ht hn⟩)]
   exact ite_nonneg (nn a) le_rfl
 
-#print axioms conditional
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -51,6 +51,5 @@ theorem sweep_of_schedule (k : Fin 3) (q : ℕ) (lo : 46 ≤ q) (hi : q < edgeCu
   refine le_trans (sum_le_sum fun e he => (cover e he).trans ?_) evalBound
   exact walk_le _ _ _ _ _ _ (startMass_nonneg k q)
 
-#print axioms sweep_of_schedule
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

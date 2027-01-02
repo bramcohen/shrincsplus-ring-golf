@@ -73,9 +73,4 @@ theorem gapTransfer (S : Set Choice) (U : ℕ) :
     (umean Choice fun t => if covered U S t ∧ ¬coveredD U S t then (1:ℚ) else 0) := by
   apply umean_mono; intro t
   exact indicator (fun h => exception h.1 h.2)
-#print axioms meanTransfer
-#print axioms fullTransfer
-#print axioms pairTransfer
-#print axioms pathTransfer
-#print axioms gapTransfer
 end Aligned

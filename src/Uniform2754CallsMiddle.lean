@@ -93,7 +93,6 @@ theorem middle_loss : pr (intermediate w p x) ≤ internalBudget w := by
   push_cast
   exact le_of_eq (by ring)
 
-#print axioms middle_loss
 end Wire
 end
 end Uniform2754.Calls

@@ -36,23 +36,17 @@ private theorem interval1_9_0 : RegionOK .ht1 9 0 0 480 1 9 := by
   change LogHeap.schedule .ht1 (512+j) = (1,9)
   simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
 
-#print axioms interval1_9_0
-
 private theorem interval1_8_240 : RegionOK .ht1 8 1 240 256 1 9 := by
   refine regionInterval (by decide) ?_
   intro j low high
   change LogHeap.schedule .ht1 (256+j) = (1,9)
   simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
 
-#print axioms interval1_8_240
-
 private theorem interval1_8_0 : RegionOK .ht1 8 1 0 240 1 69 := by
   refine regionInterval (by decide) ?_
   intro j low high
   change LogHeap.schedule .ht1 (256+j) = (1,69)
   simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
-
-#print axioms interval1_8_0
 
 private theorem interval1_7_0 : JoinOK .ht1 1 7 2 0 120 81 := by
   refine ⟨by decide,by decide,by decide,?_⟩
@@ -61,8 +55,6 @@ private theorem interval1_7_0 : JoinOK .ht1 1 7 2 0 120 81 := by
   change LogHeap.schedule .ht1 (128+j) = (16,81)
   simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
 
-#print axioms interval1_7_0
-
 private theorem interval1_6_0 : JoinOK .ht1 1 6 3 0 60 140 := by
   refine ⟨by decide,by decide,by decide,?_⟩
   refine regionInterval (by decide) ?_
@@ -70,15 +62,11 @@ private theorem interval1_6_0 : JoinOK .ht1 1 6 3 0 60 140 := by
   change LogHeap.schedule .ht1 (64+j) = (17,140)
   simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
 
-#print axioms interval1_6_0
-
 private theorem interval1_7_120 : RegionOK .ht1 7 2 120 128 1 81 := by
   refine regionInterval (by decide) ?_
   intro j low high
   change LogHeap.schedule .ht1 (128+j) = (1,81)
   simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
-
-#print axioms interval1_7_120
 
 private theorem interval1_6_60 : JoinOK .ht1 1 6 3 60 64 140 := by
   refine ⟨by decide,by decide,by decide,?_⟩
@@ -86,8 +74,6 @@ private theorem interval1_6_60 : JoinOK .ht1 1 6 3 60 64 140 := by
   intro j low high
   change LogHeap.schedule .ht1 (64+j) = (17,140)
   simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
-
-#print axioms interval1_6_60
 
 set_option maxHeartbeats 5000000 in
 def oneBands : Band .ht1 1 9 0 1 (htOne false) × Band .ht1 1 9 1 2 (htOne true) :=
@@ -139,8 +125,5 @@ theorem model_lists [DecidableEq Q] (loaded : Loaded l I p) (e : Atom ↪ Q)
     (L z (lhs ((number k).trans e)) I p h loaded (fun x => read (lhs (number k) x)))
     (R z (rhs ((number k).trans e)) I p h loaded (fun x => read (rhs (number k) x))) good safe
 
-#print axioms one_sides
-#print axioms sides
-#print axioms model_lists
 end Alias29.U2752.LogHeap.Logical.Upper
 end

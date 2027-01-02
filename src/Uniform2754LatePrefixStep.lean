@@ -86,5 +86,4 @@ theorem step_bound (price : Price) (r : Row) (t : ℕ) (s : State) (w : ℕ)
     rw [List.map_cons,List.sum_cons,mul_add,List.flatMap_cons,plus]
     exact add_le_add (transition_bound price r t s w d f nn) ih
 
-#print axioms step_bound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

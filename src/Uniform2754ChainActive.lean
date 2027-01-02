@@ -72,6 +72,5 @@ theorem productCost (k : Group.Pick u b s P) (sw sh : Bool) (d : Fin 4) {n m : â
     rw [hn,card_univ,Fintype.card_coe,hm] at z; omega
   rw [prod_ite,prod_const,prod_const,hn,f]
 
-#print axioms productCost
 end
 end Uniform2754.ChainActive

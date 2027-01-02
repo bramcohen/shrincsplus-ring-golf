@@ -40,6 +40,4 @@ theorem owner_cut (h : Hash) (cut : RetryCut s f k) (owner : f = .owner) :
     have last := miss miss_code branch_code l (returned r s) h same rfl
     exact ⟨missed (returned r s),start.trans last,rfl,rfl,fun _ _ => rfl,fun _ _ => rfl⟩
 
-#print axioms owner_height
-#print axioms owner_cut
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

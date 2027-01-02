@@ -43,5 +43,4 @@ theorem Before.compose_blocks {kg sg : Image} {input : ShrincsGolf.Input size .v
   rw [count] at run
   exact ⟨u,y,v,fp,pe,ld,After.of_leaf hz d fp pe ld,run⟩
 
-#print axioms Before.compose_blocks
 end Alias29.U2752.Verifier.LayerBudget

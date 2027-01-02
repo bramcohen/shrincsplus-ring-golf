@@ -86,13 +86,5 @@ theorem MarkLaw.suffix (law : MarkLaw l h d P F) (hd : d < chains l)
       exact rest.frame _ (earlierMark l (slot_lt hd hk.le) (by unfold slot; omega) off bound)
     · exact marks j (by omega) hi
 
-#print axioms SuffixRun
-#print axioms MarkLaw
-#print axioms MarkRead
-
-#print axioms MarkRead.move
-#print axioms MarkRead.save
-#print axioms initialLive
-#print axioms MarkLaw.suffix
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

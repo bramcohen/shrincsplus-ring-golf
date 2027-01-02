@@ -62,7 +62,6 @@ theorem localFour_le_right (choose : Guide) (k : Fin 3) (n : ℕ) (d : Fin 4) (m
     (r : Fin n → Choice) (b : Fin n → Run) :
     localFour choose k n d m g r b ≤ netComputed1 choose k n d m g r b := min_le_right ..
 
-#print axioms localFour_nonneg
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

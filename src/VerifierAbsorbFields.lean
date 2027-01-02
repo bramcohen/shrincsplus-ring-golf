@@ -67,7 +67,4 @@ theorem enter (d : LayerDraw.Decoded s t l x v) (r : LayerCheck.Ready s t o l v)
     a.cursor.toPtr,a.cursor.fromPtr,?_,a.bank,a.mask,a.pairs⟩
   rw [a.selectorPtr,sel,show BitVec.ofNat 64 (8*0) = 0#64 by rfl,BitVec.add_zero]
 
-#print axioms shape
-#print axioms fields
-#print axioms enter
 end Alias29.U2752.Verifier.Absorb

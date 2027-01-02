@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired Paired.Forest
 variable {A : Fin n → Finset (Core k)} {j : ℕ} {M : Fin n → ℚ} {g : Fin n → Status}
@@ -53,8 +52,6 @@ theorem samePrefix {t : ℕ} (u : Core k) (r : Ticket) (ht : t ≤ 44)
   · rw [f.1 i hi,drawSite _ _ _ (by omega)]
   rw [f.2 i hi,sameDir _ _ _ (by omega)]
   rfl
-#print axioms Packet.changeTarget
-#print axioms samePrefix
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

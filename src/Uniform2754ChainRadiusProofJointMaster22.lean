@@ -157,7 +157,4 @@ def validate (s p D w : Nat) :=
   ((List.finRange 16).map (quoteAt s p D)).sum * 2^320 ≤ w *
     (2^500*(2^42)^44*den*2048^88)
 
-#print axioms exactNormal
-#print axioms exactSide2
-#print axioms exactSide3
 end RadiusMini.Extended

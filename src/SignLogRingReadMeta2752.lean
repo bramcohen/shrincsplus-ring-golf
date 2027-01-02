@@ -74,9 +74,5 @@ theorem metaWord (r : Retained x d₀ w₀ z₀ s i) (f : Front x d w y u z a b)
   · rw [item,(read_digits _ _ _ _ _ _).1]
   · rw [item,(read_digits _ _ _ _ _ _).2]
 
-#print axioms ownerSeed
-#print axioms depth_eq
-#print axioms ownIndex
-#print axioms metaWord
 end RowRead
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

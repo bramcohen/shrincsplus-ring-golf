@@ -57,7 +57,5 @@ theorem Lineup.product (w : Lineup p g xs) (S : Finset (Fin g.length)) :
   intro i _
   unfold recent fee
   rw [w.starts,w.days,min_eq_right (by unfold farAge;split_ifs <;> omega)]
-#print axioms lineup
-#print axioms Lineup.product
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

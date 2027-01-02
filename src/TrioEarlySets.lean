@@ -88,9 +88,6 @@ theorem startMem (x : ℕ) : x/32%2049 ∈ leftSet (flippedEnd x) := by
   exact h
 theorem endMem (n : ℕ) : n%2049 ∈ rightSet (n/64) := by
   exact mem_image.mpr ⟨n%64,mem_range.mpr (by omega),by rw [Nat.div_add_mod]⟩
-#print axioms startMem
-#print axioms leftTwo
-#print axioms rightTwo
 end Early
 end Window
 end

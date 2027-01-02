@@ -15,20 +15,16 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Uniform2754.HighSource
 open Reentry.Paired Reentry.Paired.Forest
 
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket atTime free live)
 
-
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket)
 local notation "creditS" => Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.credit
 
-
 variable {b : Fin 11} {c : ℕ} {p : Fin 44} {m : Fin 9} {K : Type} [DecidableEq K]
-
 
 def quotation (k : Fin 3) (p : Fin 44) (s r : ℕ) (tag : Paired.Status → K) (g : Fin n → Paired.Status) :=
   amount k p s r tag (groups tag g)
@@ -44,7 +40,6 @@ theorem paidEarly (lo : 32 ≤ p.val) (hi : p.val < 36) (eq : 4*b.val+c=p.val) (
   intro x pre
   rw [at36Eq,←earlyLine p hi]
   exact amountLe p 36 (m.val+3) tag packet pre (by simp)
-#print axioms paidEarly
 
 theorem paidMiddle (lo : 36 ≤ p.val) (hi : p.val < 40) (eq : 4*b.val+c=p.val) (hc : c<4)
     (ord : ordered p m) (tag : Paired.Status → K) :
@@ -57,7 +52,6 @@ theorem paidMiddle (lo : 36 ≤ p.val) (hi : p.val < 40) (eq : 4*b.val+c=p.val) 
   intro x pre
   rw [at40Eq,←middleLine p lo hi]
   exact amountLe p 40 (m.val+3) tag packet pre (by simp)
-#print axioms paidMiddle
 
 def lastBill (k : Fin 3) (p : Fin 44) (tag : Paired.Status → K) (g : Fin n → Paired.Status) :=
   ∑ r ∈ Icc 3 n,quotation k p 44 r tag g
@@ -76,7 +70,6 @@ theorem paidLate (lo : 40 ≤ p.val) (eq : 4*b.val+c=p.val)
   refine sum_le_sum fun r _ => ?_
   rw [at44Eq,←lateLine p lo]
   exact amountLe p 44 r tag packet pre (by simp)
-#print axioms paidLate
 
 def terms (p : Fin 44) := univ.filter (ordered p)
 def classEvent (p : Fin 44) (m : Fin 9) :=
@@ -159,8 +152,6 @@ theorem directTotal (p : Fin 44) (k : Fin 3) (i : Fin 28) :
   · exact unionCost ..
   rw [←Late.last p k i (by omega),Late.cell,scale]
   ring
-#print axioms coveredTotal
-#print axioms directTotal
 
 open Reentry.Paired.Forest.Single
 open Reentry.Paired.Forest.Single.Prefix
@@ -175,7 +166,6 @@ theorem pricedTotal (p : Fin 44) (k : Fin 3) (i : Fin 28)
   refine mul_le_mul_of_nonneg_left ?_ (by unfold scale Load.commonPrice Load.common;positivity)
   exact Mixed.Fine.nativeCost (Nat.succ_pos _) hc (deepTotal eq) (totalBill k p tag)
     (positiveTotal k p tag) (coveredTotal lo eq hc tag) Q rows last
-#print axioms pricedTotal
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

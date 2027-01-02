@@ -46,7 +46,5 @@ theorem kernelBound (h : upperRows q seven w) (t : Fin 14) (k r n : ℕ) (d : Fi
     exact (atomBound _ t d n β cover).trans (pay n d)
   · exact w.pos _ _ _ _ _
 
-#print axioms atomReady
-#print axioms kernelBound
 end
 end Short2755.Primary.Trio.Track.Block

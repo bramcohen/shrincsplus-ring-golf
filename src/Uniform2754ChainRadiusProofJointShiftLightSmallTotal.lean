@@ -30,7 +30,6 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
 
 namespace SmallOK
@@ -64,13 +63,11 @@ theorem bill (t : Fin 28) (H : Thresholds) (eq : ∀ i, H i t = (1,1))
   exact sum_le_sum fun d _ => mul_le_mul_of_nonneg_left
     ((ok i).valid.ticketLe d p) (Load.capPos i)
 
-#print axioms bill
 end SmallOK
 end Later
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
-
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 open Finset Contacts Cover Batch Paths
@@ -159,7 +156,6 @@ theorem allMaskBound (u k e l s q b X Y : ℕ) (I : Finset Mask) (L : Mask → M
     exact sum_le_sum_of_subset sub
   exact sum_le_sum_of_subset (subset_univ _)
 
-#print axioms allMaskBound
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

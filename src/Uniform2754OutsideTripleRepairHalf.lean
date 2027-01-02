@@ -69,6 +69,5 @@ theorem half {lo hi : ℕ} (nn : ∀ a, 0 ≤ W a) (P : Band k t r W lo hi)
   · subst lo hi
     exact rightHalf nn P ht hn
 
-#print axioms half
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -61,9 +61,4 @@ theorem path_radix_bounds : ∀ (k : Fin 4) (i : Fin 36),
     1 ≤ (pathRow k.val).getD (4 * i.val) 0 ∧ (pathRow k.val).getD (4 * i.val) 0 ≤ 2 ^ 28 := by
   decide +kernel
 
-#print axioms divDigits_getD
-#print axioms highStart_fixed
-#print axioms highStart_path
-#print axioms fixed_radix_bounds
-#print axioms path_radix_bounds
 end Alias29.U2752.Wire

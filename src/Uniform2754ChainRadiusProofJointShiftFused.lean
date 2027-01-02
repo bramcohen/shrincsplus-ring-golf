@@ -15,19 +15,14 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 def sumTo (f : ℕ → ℕ) : ℕ → ℕ
   | 0 => 0
@@ -65,6 +60,5 @@ theorem fusedEq (R : ℕ) (i : Fin 3) (n : ℕ) (inc fst : Bool) (w : Window) :
   split
   · next hz => rw [hz,zero_mul]
   simp only [menuFour,four,flagsMaxEq,prices,menuInteger,Fin.sum_univ_four]
-#print axioms fusedEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

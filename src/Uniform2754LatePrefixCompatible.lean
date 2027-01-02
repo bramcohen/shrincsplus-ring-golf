@@ -12,7 +12,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
@@ -64,7 +63,6 @@ theorem final_compatible (legal : Legal k x y tr) (lo : 12 ≤ j)
   exact Signals.pack (r:=rowFor k n j) flags lo (fun _ => final_sub)
     (fun _ => final_late legal) n _ _ (final_count c) bound (final_now c flags)
 
-#print axioms final_compatible
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

@@ -84,7 +84,6 @@ theorem finiteBook (l : B=28 ∨ B=32) (sub : s⊆slotsHere d.w.width d.w.depth)
     rw [z,Masks.ind,if_pos (d.emittedPaid l' sub' e u stop),mul_one]
   intro c hc _
   exact mul_nonneg (nn c hc) (by unfold Masks.ind;split <;> norm_num)
-#print axioms finiteBook
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -11,11 +11,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
 
 theorem saturated (n k c j : ℕ) (hc : 6 ≤ c) :
     Signed.mix (sleepers n k) (PhysicalSum.ChainRim.price c) j = pulse0 j := by

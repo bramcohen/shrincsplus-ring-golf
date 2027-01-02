@@ -68,9 +68,5 @@ theorem splitThreshold (v : Pth U → ℚ) (hv : ∀ p, 0 ≤ v p) (a : Pth U)
 
 theorem budget : (6/1000:ℚ) / (4*d .equal) * (45/100) + 1025/1000000 ≤ 2/1000 :=
   by decide +kernel
-#print axioms splitThreshold
-#print axioms budget
-#print axioms excludeBucket
-#print axioms oneBucket
 end
 end Short2755.Primary.Grid.Join.CoverageSplit

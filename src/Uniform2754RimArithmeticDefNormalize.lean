@@ -152,5 +152,4 @@ theorem transfer_normalized (c h : ℕ) (hc : c+h ≤ 78) :
   apply row_congr _ _ _ _ _ _ _ _ hc
   exact block_normalized _ _ _ _
 
-#print axioms transfer_normalized
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

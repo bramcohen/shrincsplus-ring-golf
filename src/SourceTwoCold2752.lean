@@ -48,8 +48,4 @@ theorem selectedPrice_eq : selectedPrice q ledger T = lastPrice 16 q (shortLanes
     · simp [lastWeight, h, pay]
   next => rfl
 
-#print axioms first_pair
-#print axioms second_pair
-#print axioms twoCold_eq
-#print axioms selectedPrice_eq
 end RetainPacked2752.LaneFold

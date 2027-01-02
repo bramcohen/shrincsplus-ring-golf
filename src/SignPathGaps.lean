@@ -83,7 +83,5 @@ theorem Ring.seek_path (r : Ring A old decoded p n b s) (q : Hash)
     (seek.saved 0x1908 (by decide) (by decide) (by decide)).trans r.cursor,storage⟩,
     fun x lo hi => frame x (.inr ⟨lo,hi⟩)⟩
 
-#print axioms Report.stage
-#print axioms Ring.seek_path
 end Route
 end Alias29.U2752.Signer.Scan.Attached

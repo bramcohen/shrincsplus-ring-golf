@@ -114,10 +114,4 @@ theorem divide_eq {l : ℕ} (hl : l < 4) (x : BitVec 144) :
     rw [BitVec.toNat_add_of_lt fits, BitVec.toNat_sub_of_le h]
     exact ⟨rfl, by omega⟩
 
-#print axioms read_eq
-#print axioms read_toNat
-#print axioms widths
-#print axioms mulHigh_eq
-#print axioms estimate_bounds
-#print axioms divide_eq
 end Uniform2752.CountScreen.Draw

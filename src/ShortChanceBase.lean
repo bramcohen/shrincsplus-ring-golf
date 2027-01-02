@@ -16,6 +16,5 @@ theorem one_le_shortChance {n j : ℕ} (h : n = 0 ∨ 26 ≤ j) : 1 ≤ shortCha
     rw [Nat.sub_eq_zero_of_le h, pow_zero]
     linarith
 
-#print axioms one_le_shortChance
 end
 end Short2755.Primary.RootGame.RetryBudget

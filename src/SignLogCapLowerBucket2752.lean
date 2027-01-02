@@ -67,6 +67,4 @@ theorem pending_bucket (l : Layer) (h : Space t) (i : Fin 128)
   rw [bucket,reg,show (pending l t).getReg .x4 = t.getReg .x4 from rfl,keep,base]
   rfl
 
-#print axioms pending_label
-#print axioms pending_bucket
 end Alias29.U2752.OwnerMatched.Meter

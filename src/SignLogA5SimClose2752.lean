@@ -75,9 +75,6 @@ theorem commonSim (run : SimRun restricted s ideal k P)
   rw [Signer.HT3Marks.Ordered.simCalls sim h] at trace
   exact ⟨_,n,c,⟨path,_,trace,safe⟩,endpc _ _ c post,post⟩
 
-#print axioms restrictedTrace
-#print axioms silentSim
-#print axioms commonSim
 end SignerLog.HT3Clear
 
 namespace LogCap.BootProof
@@ -98,6 +95,5 @@ theorem agreementFromSim {sk : SecretKey} {m : Message} {h : Hash} {p : Node × 
   obtain ⟨hit,pair⟩ := success t c post
   exact agreementFromPrefix (entry.trans walk) pc hit pair
 
-#print axioms agreementFromSim
 end LogCap.BootProof
 end Alias29.U2752

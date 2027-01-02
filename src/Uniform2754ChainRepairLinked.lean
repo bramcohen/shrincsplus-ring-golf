@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 variable {q z : ℕ} {S : Fin n → Finset Seed} {t : Tape} {c : Roles n}
 
@@ -54,7 +53,6 @@ theorem pricedCeiling {C : ℕ → ℚ} (l : B=28 ∨ B=32) (p : priced q z n B 
   refine sum_le_sum fun c h' => mul_le_mul_of_nonneg_right ?_ (c.nonneg _ _ _)
   rw [avgSwap]
   exact avgMono fun t => linked (by omega) (h c h' t)
-#print axioms pricedCeiling
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

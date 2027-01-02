@@ -84,7 +84,4 @@ theorem advance {x y : W} (hc : CodeAt im s.pc code)
   · change t.getReg .x11 - t.getReg .x17 = _
     rw [live.upper,live.high,upper]
 
-#print axioms check
-#print axioms succ_index
-#print axioms advance
 end Alias29.U2752.RankProduct

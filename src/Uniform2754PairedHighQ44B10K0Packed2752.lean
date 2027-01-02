@@ -12,11 +12,4 @@ theorem part0x0 : piece 16 10 44 10 (fastFinish 44) output tails 0 0 = true := b
 theorem part0x3 : piece 16 10 44 10 (fastFinish 44) output tails 0 3 = true := by decide +kernel
 theorem part0x6 : piece 16 10 44 10 (fastFinish 44) output tails 0 6 = true := by decide +kernel
 theorem local0 : checkLocal 16 10 44 10 (fastFinish 44) output tails 0 = true := joinPieces part0x0 part0x3 part0x6
-#print axioms tail0f0
-#print axioms tail0f1
-#print axioms tail0f2
-#print axioms part0x0
-#print axioms part0x3
-#print axioms part0x6
-#print axioms local0
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q44B10

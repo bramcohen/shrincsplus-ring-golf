@@ -14,5 +14,4 @@ theorem tabulated (f : Fin n → V) : realizes (tabulate f) ((List.finRange n).m
   have z : i < n := by simpa using b
   simp only [List.getElem_map,List.getElem_finRange] at q
   exact ⟨i+1,by simp [tabulate,z]; exact q,rfl⟩
-#print axioms tabulated
 end Uniform2754.Calls.Stream

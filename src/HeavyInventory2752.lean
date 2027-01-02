@@ -80,7 +80,5 @@ theorem separate_inventory (ctl : Controls W U) (nn : ∀ c r, 0 ≤ f c r)
     obtain ⟨i,hi,e⟩ := h
     rw [prod_eq_zero hi e,zero_mul,zero_mul]
 
-#print axioms reinsert
-#print axioms separate_inventory
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

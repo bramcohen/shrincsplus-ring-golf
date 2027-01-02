@@ -100,7 +100,4 @@ theorem models_pair {shape : UpperModel.Shape} {dec : Ans → Label} (A B : Kit 
   rw [loc.packet mh jh loaded eq]
   exact read (.inr (operands H i k))
 
-#print axioms join_part
-#print axioms JoinPlace.packet
-#print axioms models_pair
 end Alias29.U2752.LogHeap.Logical.Upper

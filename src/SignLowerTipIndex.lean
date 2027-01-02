@@ -63,6 +63,4 @@ theorem leaf_index (lo : count l / 2 ≤ j) (hi : j < count l) :
 
 def tipTag (l : Layer) (i : Nat) := (w i <<< (16 : Nat)) ||| choose l 0x100 0x1100 0x2100
 
-#print axioms leafIndex_lt
-#print axioms leaf_index
 end Alias29.U2752.LowerFrames

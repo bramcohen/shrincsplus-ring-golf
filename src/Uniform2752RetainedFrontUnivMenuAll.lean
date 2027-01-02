@@ -80,7 +80,4 @@ theorem extraRef_eq_univMenu (q r : Nat) (caps : List Nat) (m h col : Nat)
         simp
   rw [hcell, univMenuAll_cell col m hcol hm]
 
-#print axioms univMenuAll_eq
-#print axioms univMenuAll_cell
-#print axioms extraRef_eq_univMenu
 end Uniform2752RetainedFrontUniversalMenus

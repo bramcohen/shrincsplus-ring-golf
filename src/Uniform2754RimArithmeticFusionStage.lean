@@ -51,5 +51,4 @@ theorem stage {n w A c h : ℕ} {P : Shelf} {T : Moments}
   rw [List.map_flatten,List.sum_flatten,List.map_map]
   exact congrArg List.sum (List.map_congr_left ha)
 
-#print axioms stage
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

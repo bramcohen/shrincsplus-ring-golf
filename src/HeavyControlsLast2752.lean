@@ -63,6 +63,5 @@ theorem controls44 (gen : generated v b) (hit : Reentry.Uniform2754.HighSource.h
     have hn := (liftNN v i).trans (lift i)
     simpa [lanes44,select_nc 44 m i h] using hn
 
-#print axioms controls44
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -118,6 +118,4 @@ theorem Outcome.exported (q : Outcome m h s t g j) (i : Nat) (hi : i < 3) :
   · rw [out.output.words _ (by omega)]
     interval_cases i <;> exact upper
 
-#print axioms run
-#print axioms Outcome.exported
 end Alias29.U2752.LeafAll

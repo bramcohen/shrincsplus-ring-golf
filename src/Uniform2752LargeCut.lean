@@ -212,12 +212,5 @@ theorem large_note (A : (k : Fin 3) → (n : ℕ) → Bucket n → Ticket → Pr
   norm_num at this ⊢
   linarith
 
-#print axioms deepSum_ind
-#print axioms deepRate_eq
-#print axioms large_cut
-#print axioms union_split
-#print axioms large_rows
-#print axioms large_note
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

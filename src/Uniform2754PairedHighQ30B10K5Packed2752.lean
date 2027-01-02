@@ -8,8 +8,4 @@ theorem tail5f0 : Mass.checkFast 16 10 (fastFinish 30) tails 5 0 8 18 = true := 
 theorem tail5f1 : Mass.checkFast 16 10 (fastFinish 30) tails 5 1 8 18 = true := by decide +kernel
 theorem tail5f2 : Mass.checkFast 16 10 (fastFinish 30) tails 5 2 8 18 = true := by decide +kernel
 theorem local5 : checkLocal 16 10 30 8 (fastFinish 30) output tails 5 = true := by decide +kernel
-#print axioms tail5f0
-#print axioms tail5f1
-#print axioms tail5f2
-#print axioms local5
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q30B10

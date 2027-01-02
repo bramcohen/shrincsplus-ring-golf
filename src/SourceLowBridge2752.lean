@@ -24,7 +24,4 @@ theorem low_terminal_of_final (h : finalCertificate = true) :
     dutyPrice (Radius.naturalDeck gridUnit) ≤ 117578906 / 10^6 :=
   source_walk (FixedUnit.receipts firstLimit (final_sound h).2 (fun t _ => first_budget t))
 
-#print axioms finalCertificate_of_rows
-#print axioms low_rows_of_final
-#print axioms low_terminal_of_final
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

@@ -23,7 +23,6 @@ def uniqueLag (S : Finset X) (d : X → Leg) :=
   ∀ x ∈ S, ∀ y ∈ S, (d x).delta ≠ 0 → (d y).delta ≠ 0 →
     (d x).lag = (d y).lag → x = y
 
-
 theorem weighted_lag_sum (S : Finset X) (d : X → Leg) (lags : Finset ℕ)
     (A : ℕ → ℚ) (ha : ∀ n, 0 ≤ A n)
     (inj : uniqueLag S d) (mem : ∀ x ∈ S, (d x).delta ≠ 0 → (d x).lag ∈ lags) :
@@ -115,6 +114,5 @@ theorem exit_sum (S : Finset X) (d : X → Leg) (guard : Bool) (e : ℕ)
       rw [sum_const,nsmul_eq_mul]
       exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr limit) (by cases guard <;> norm_num [p])
 
-#print axioms weighted_pair
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

@@ -115,6 +115,4 @@ theorem right {p : Word} (pc : s.pc = (pairPC l))
   exact (((first.trans sec).trans third).trans fourth).trans
     (last (l := l) (s := w.setPC (edge l)) rfl root)
 
-#print axioms left
-#print axioms right
 end Alias29.U2752.LogHeap.Meter.Orient

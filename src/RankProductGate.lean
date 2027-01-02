@@ -90,8 +90,4 @@ theorem done (hc : CodeAt im s.pc code) (tab : Tables s a b l r)
   · change (t.getReg .x14 - t.getReg .x9) >>> (3 : Nat) = v-i
     rw [live.right, live.regs _ (by decide), tab.x9, ← eq, offset b _ (by omega)]
 
-#print axioms Frame.extend
-#print axioms start
-#print axioms select
-#print axioms done
 end Alias29.U2752.RankProduct

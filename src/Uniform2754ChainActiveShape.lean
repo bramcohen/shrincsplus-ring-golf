@@ -76,6 +76,5 @@ theorem pattern (k : Pick u b s P) {n m : ℕ} (hn : centers s P = n) (hm : P.ca
   · rw [counts,population,card_pos]
     simp [Finset.Nonempty,g]
 
-#print axioms pattern
 end
 end Uniform2754.ChainActive

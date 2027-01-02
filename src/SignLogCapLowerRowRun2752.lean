@@ -58,5 +58,4 @@ theorem Current.row (h : Hash) (c : Current l i a m s) (pc : s.pc = loc (seekPC 
   refine .inr ⟨pos,paid.produce c.deep c.free,t,u,?_,change,x,y,ready,tab,par,data⟩
   exact (FixedSegment.steps path last).weaken le_rfl (by omega)
 
-#print axioms Current.row
 end Alias29.U2752.LogHeap.Meter

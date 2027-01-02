@@ -51,5 +51,4 @@ theorem cornersAtK_5_8 : cornersAt 5 8 = CK_5_8_0 ++ CK_5_8_1 ++ CK_5_8_2 ++ CK_
   rw [← cornersAt_eq_gen]
   exact gcornersAtK_5_8
 
-
 end Uniform2754.ChainDetailed.Product.RankCert

@@ -111,6 +111,4 @@ theorem full (c : BatchImage im b) (pc : s.pc = TopCombine.loc b 300)
       regs.trans done.regs (by decide) (by decide),(Frame.same (show v.mem =
         (completed s g.f).mem from mem)).trans frame,exit,.inl ⟨by omega,rfl,by rw [eq]⟩⟩
 
-#print axioms load
-#print axioms full
 end Alias29.U2752.TopBatch.Next

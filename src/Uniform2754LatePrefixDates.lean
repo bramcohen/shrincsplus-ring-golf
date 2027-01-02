@@ -54,7 +54,6 @@ theorem Calendar.sufficient
     exact fail (date b s) (by unfold date; omega) (mem_filter.mp hs).2
       ((c.covered_iff x y b s).1 hit)
 
-#print axioms Calendar.sufficient
 end RankMask
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

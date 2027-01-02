@@ -41,7 +41,6 @@ theorem twiceTint (k : Fin 3) (x : Ticket) (u : Vector11) (c : Col) :
     tint k (repaint k x u c) (tint k x u)=u := by
   simp [repaint,tint,mixTwice]
 
-
 def kept (k : Fin 3) (b : Bucket n) := fun i => (draw k (b i)).2.2.1
 def repaintAll (k : Fin 3) (b : Bucket n) (r : Paired.Ranks (Fin n)) :
     Bucket n := fun i => repaint k (b i) (fun t => r.1 t i) (kept k b i)
@@ -251,7 +250,6 @@ theorem outerDraw (k : Fin 3) (n : ℕ) (hi : p.val < 40) (ord : ordered p m) :
     ⟨fun t _ => ⟨0,(Paths.limits t.val).1⟩,fun t => ⟨0,(Paths.limits t.val).1⟩⟩
   simp only [zero,avgConst,le_refl]
 
-#print axioms outerDraw
 end Fourth
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -301,7 +299,6 @@ theorem Bridge.transfer {f : FrameOf} (s : Bridge f p P Q) {t d : ℕ} {y : Site
     rw [← e] at next
     obtain ⟨j,r⟩ := s.sent i t a (by omega) next
     exact Or.inr ⟨j,r.symm.trans e⟩
-
 
 def shadowPath (k : Fin 3) (x : Ticket) (p : Fin 44) (xs : List (Cover.Mark (Fin n)))
     (a : Bucket n) (i : Fin n) :=
@@ -356,7 +353,6 @@ theorem eachMove (v : Population k n p.val x) (e : realization k x p.val (span p
   have on : allowed xs z i := fun q => (m q).elim
   refine ⟨fun _ _ _ _ => ⟨on,rfl⟩,fun _ => ⟨on,rfl⟩,fun _ => ?_⟩
   exact ⟨rfl,fun g => ⟨on,g⟩,fun g => ⟨on,g⟩,fun _ _ g => ⟨on,g⟩,fun _ _ g => ⟨on,g⟩⟩
-#print axioms eachMove
 
 end Fourth
 end
@@ -455,7 +451,6 @@ theorem transport (v : Population k n p.val x) (e : realization k x p.val (span 
   obtain ⟨ok,q⟩ := ((m r).endGuard c).alt d hd
   obtain ⟨r',rfl⟩ := collectLabel r ok
   exact ⟨r',q⟩
-#print axioms transport
 
 open Reentry.Partial.Flex Reentry.Partial.Flex.Wide.Repair
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
@@ -510,7 +505,6 @@ theorem ShortRows.layout (e : ShortRows a w R L) :
   rcases e i with ⟨h,g⟩|⟨u,c,v⟩
   · exact iff_of_true (by rw [g]; rfl) h
   exact iff_of_false (noEmpty _ v) (fun z => c (z u))
-#print axioms ShortRows.layout
 
 theorem hearFour {a : Fin n → Path} {w : Path} {R : Ranks (Fin n)} {t : ℕ}
     {v : DrawRanks n} (c : Col) (u : t<44)
@@ -581,7 +575,6 @@ theorem enterScene {a : Fin n → Path} {w : Path} {R : Ranks (Fin n)} {ends : F
   · intro d m p; exact sub _ (Or.inr (Or.inl ⟨d,m,p,rfl⟩))
   intro d
   exact ⟨sub _ (Or.inr (Or.inr ⟨d,rfl⟩)),by rw [←done];exact good d⟩
-#print axioms enterScene
 
 end Fourth
 end

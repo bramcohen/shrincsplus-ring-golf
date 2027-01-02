@@ -40,6 +40,4 @@ theorem slice_eq {A : Type} [Fintype A] (r : A → Row) (w : A → ℕ)
   rw [batch r w fit pop hq h hj]
   exact congrArg (fun n => n * (q.choose t * (q-t).choose l)) e
 
-#print axioms slice_bound
-#print axioms slice_eq
 end Uniform2754.ChainRimPack

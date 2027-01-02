@@ -40,7 +40,6 @@ def out34 : Values := fun c h =>
   (([output34_0,output34_1,output34_2,output34_3,output34_4,output34_5][c]?).getD [])[h]?.getD 0
 private theorem checked34 : compare 34 out34 = true := by decide +kernel
 
-
 theorem agrees34 : agrees 34 out34 := doneAt checked34 (by decide : 34 ≤ 34)
 theorem agrees28 : agrees 28 out34 := doneAt checked34 (by decide : 28 ≤ 34)
 
@@ -51,10 +50,4 @@ theorem final34 (d : Deployment 34 wL wE demand L out34) :
       numerator c h = (get (lookup candidate78 c) h : ℤ) :=
   deployBoth d agrees34
 
-#print axioms compare_ok
-#print axioms doneAt
-#print axioms checked34
-#print axioms agrees34
-#print axioms agrees28
-#print axioms final34
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

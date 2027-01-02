@@ -22,7 +22,6 @@ variable {A : Word → Prop} {old decoded s t v u w : MachineState} {p : Place} 
   {entry : MachineState} {q : Hash} {a : BitVec 256} {mark : Mark}
   {P : Projection} {st : St} {budget : Layer → Nat}
 
-
 open Owner (Height Target NextReady)
 
 structure NextVisit (h : Height) (s t : MachineState) (k f z len o : Nat) : Prop
@@ -102,7 +101,4 @@ theorem to_next_menu (live : Live entry q mark (withMemory entry q P) (n+1) (b+1
     exact ⟨_,.steps step (.next (.inl ⟨d,w,v,hit,last,data⟩))⟩
   · exact ⟨0,.next (.inr miss)⟩
 
-#print axioms AfterPair.nextMenu
-#print axioms Search.nextMenu
-#print axioms to_next_menu
 end Alias29.U2752.Signer.Scan.Attached.Route

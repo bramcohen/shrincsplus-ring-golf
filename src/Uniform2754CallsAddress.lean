@@ -116,7 +116,4 @@ theorem quarter_nonce {p i x y n m} (h : (quarter p i n x y).packet =
 theorem unary_input {p j i e x y} (h : (unary p j i e x).packet =
     (unary p j i e y).packet) : x = y := congrArg Ring.x (Ring.unique h)
 
-#print axioms Ring.unique
-#print axioms Root.unique
-#print axioms separate
 end Uniform2754.Calls.Wire

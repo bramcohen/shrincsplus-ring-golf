@@ -50,6 +50,4 @@ theorem Returned.half_inMenu (r : Returned g s t) (v : Valid g) (bnd : Bounds g 
   rw [r.half_child v bnd hx b]
   exact ptr_inMenu v bnd (by cases b <;> decide)
 
-#print axioms Returned.half_child
-#print axioms Returned.half_inMenu
 end Alias29.U2752.Signer.Scan.Stores.Menu

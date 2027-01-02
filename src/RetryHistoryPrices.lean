@@ -86,9 +86,5 @@ theorem history_step {S A : Type} [Fintype A] [Nonempty A] {p : PaidLoop S A}
     p.stepPrice (fun _ j _ => historyValue slots j) n k s ≤ historyValue slots (k+1) :=
   cost.step_slots _ (zero_le_one.trans (history_stop _ _)) skip retry (history_fit hk)
 
-#print axioms history_start
-#print axioms history_stop
-#print axioms history_fit
-#print axioms history_step
 end
 end Alias29.SignRetry.PaidLoop.Allowance

@@ -85,6 +85,5 @@ theorem small (k : ℕ) : |diff k| < radix := by
   rw [abs_lt]
   omega
 
-#print axioms small
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

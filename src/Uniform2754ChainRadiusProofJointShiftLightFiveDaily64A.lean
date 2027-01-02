@@ -30,9 +30,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
-
 
 namespace FiveRec64
 set_option Elab.async false
@@ -57,7 +55,6 @@ theorem day1 : ticket 1 ≤ (ceilings 1:ℚ)/10^9 := by
   · exact part1_4
   · exact part1_5
 
-#print axioms day1
 end FiveRec64
 end Later
 end Reuse

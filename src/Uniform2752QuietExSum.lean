@@ -91,6 +91,4 @@ theorem exSum_true (N : ℕ → ℕ) (r : ℕ) :
   rw [Finset.sum_congr rfl h, Finset.sum_add_distrib]
   simp [Finset.sum_ite_eq']
 
-#print axioms exSum_false
-#print axioms exSum_true
 end Short2755.Primary.RootGame.Alias29.Reentry

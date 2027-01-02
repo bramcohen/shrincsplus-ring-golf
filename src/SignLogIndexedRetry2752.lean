@@ -84,7 +84,4 @@ theorem retry_progress (scan : ScanAt entry tree h mark fs i j old)
       · exact fr.mem _ (.inr (.inr (by decide)))
       · exact fr.mem _ (.inr (.inl (.inr pack)))
 
-#print axioms reached_end
-#print axioms saved_stage
-#print axioms retry_progress
 end Alias29.U2752.LogCap

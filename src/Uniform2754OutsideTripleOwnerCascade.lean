@@ -63,6 +63,5 @@ theorem selectedCost (T : List ℕ) (sorted : T.Pairwise (· > ·)) (pre : ∀ t
   unfold guardFactor
   ring
 
-#print axioms selectedCost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

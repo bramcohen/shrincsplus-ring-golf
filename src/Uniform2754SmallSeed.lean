@@ -150,5 +150,4 @@ theorem split {z : ℕ → ℕ → ℕ} {n u b : ℕ}
   have hst : hist low u b = hist low 16 b := by funext k m; simp only [hist,sk,sh]
   have dn : denominator u b = denominator 16 b := by funext k m; simp only [denominator,sh]
   simpa [test,num,den,lookup,h0,h1,h2,h3,h4,hst,dn,show 5 ≤ b by omega,show 5 ≤ b+1 by omega] using e
-#print axioms split
 end Uniform2754.Small.Packed.Series

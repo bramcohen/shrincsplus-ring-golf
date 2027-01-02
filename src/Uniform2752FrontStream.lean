@@ -64,10 +64,4 @@ theorem extra_stream (p : Nat → BinKey → Bool) (n q r : Nat)
       splitSum p (rawG q r caps i h) n (stream col) := by
   rw [extra_buckets p n, rawG_eq, stream_eq]
 
-#print axioms source_eq
-#print axioms emit_filter
-#print axioms stream_eq
-#print axioms rawG_eq
-#print axioms extra_stream
-
 end Uniform2752FrontBuckets

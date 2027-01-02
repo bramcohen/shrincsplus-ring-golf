@@ -75,7 +75,4 @@ theorem paid_start (ring : Ring retryExtra old d p n k s) (base : Seeded entry o
     ⟨eq.packedPos,eq.bitsWord,eq.row,eq.height,eq.caps,eq.digits⟩ guard first
     (owner_seed other sa a p target) l r
 
-#print axioms Common.start
-#print axioms Common.move
-#print axioms paid_start
 end Alias29.U2752.Signer.Scan.RingRows.Twin

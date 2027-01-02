@@ -45,8 +45,5 @@ theorem polynomialWrap (x : Phys) (i : Fin 31) (hi : layer i = 0)
     (univ : Finset (Fin (load i))).toList (nodup_toList _) g
   simpa only [toList_toFinset,length_toList,card_univ,Fintype.card_fin,totalCost] using t
 
-#print axioms polynomialWrap
-#print axioms physicalWrap
-#print axioms priced
 end
 end Short2755.Primary.Trio.Track

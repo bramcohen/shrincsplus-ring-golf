@@ -15,7 +15,6 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
     {xs : List (Cover.Mark (Fin n))} (v : Population k n j x)
 
-
 def guardUnits (r : ℕ) : ℚ := 2^(11-max 7 (44-r))
 def ratePer (a : Fin n) : ℚ := max (v.base a) (guardUnits (begins v a)) / 2048
 
@@ -60,6 +59,5 @@ theorem billed (a : Fin n) (X : Bucket n) (hx : v.H a (X a)) (lo : 32 ≤ j) (hi
   refine ⟨by omega,div_le_div_of_nonneg_right (le_trans ?_ (le_max_right _ _)) (by norm_num)⟩
   unfold guardUnits
   exact pow_le_pow_right₀ (by norm_num) (by omega)
-#print axioms billed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

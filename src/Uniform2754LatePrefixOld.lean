@@ -59,5 +59,4 @@ theorem Registry.old (h : Registry K μ m) (small : K.card ≤ 3) (u : ℕ) :
       exact h.marked i (List.mem_append.mpr (.inr ((List.mem_append.mp hi).resolve_left
         (mt (all i).mp e))))
 
-#print axioms Registry.old
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

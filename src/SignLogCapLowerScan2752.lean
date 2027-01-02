@@ -59,7 +59,4 @@ theorem Resident.scan (a : Resident l j n s ps ends) (b : Resident l k m s qs re
     obtain ⟨x,ys,_,_,_,_,mem,_⟩ := hit
     first | exact a.cursor ready root _ mem | exact b.cursor ready root _ mem
 
-#print axioms Resident.begin
-#print axioms Resident.cursor
-#print axioms Resident.scan
 end Alias29.U2752.LogHeap.Meter

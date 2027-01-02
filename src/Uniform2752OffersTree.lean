@@ -72,8 +72,4 @@ theorem fts_offers (k : ℕ) :
   unfold ftsShape
   exact shape_offers 4 (2 ^ (k + 1)) k 0 (Or.inr (by positivity)) rfl
 
-#print axioms model_offers
-#print axioms htShape_zero
-#print axioms htShape_two
-#print axioms mTop_one_ne
 end Uniform2752.OffersTree

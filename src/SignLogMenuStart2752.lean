@@ -68,8 +68,4 @@ theorem both_menus (ring : Ring retryExtra old dec p n k s) (primed : Primed p a
   exact ⟨u,v,left.trans lu,right.trans rv,⟨x,l,fu⟩,⟨y,r,fv⟩,
     rows.move fu.inputs fv.inputs,fields.move fu.inputs fv.inputs⟩
 
-#print axioms AtSelect.inputs
-#print axioms select_start
-#print axioms physical_menu
-#print axioms both_menus
 end Alias29.U2752.SignerLog.Scan.TargetStages

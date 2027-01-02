@@ -48,7 +48,6 @@ theorem joint (h : Event.regular k b x) (hq : Fintype.card H ≤ q)
     rfl
   exact fun i j p r => ⟨⟨p,r⟩,rfl⟩
 
-#print axioms joint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair
 

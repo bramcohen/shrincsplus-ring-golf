@@ -191,9 +191,5 @@ theorem fee_sum :
     rfl
   · exact Finset.sum_congr rfl (fun i hi => by rw [if_neg (mem_filter.mp hi).2])
 
-#print axioms unframed
-#print axioms seed
-#print axioms fee_sum
-#print axioms no_mark
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed

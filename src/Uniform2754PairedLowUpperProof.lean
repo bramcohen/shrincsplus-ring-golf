@@ -44,5 +44,4 @@ theorem packedBound (u b k d f : ℕ) (B : Rates) {U : ℕ → ℕ} {A P : ℕ}
   have e : sumRows 1 (nr k d) (fun _ => U) = A := by simp only [sumRows,acc,zero_add,a]
   rw [dot,e,if_pos cap,vec,p,Nat.mul_zero,zero_add] at t
   exact t
-#print axioms packedBound
 end Alias29.PairLite.Tape.P1

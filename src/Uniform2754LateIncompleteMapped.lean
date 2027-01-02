@@ -50,7 +50,6 @@ theorem mappedStart (k : Fin 3) {n c r : ℕ} (hc : c < 2) (hn : n ≤ 28)
       ring
     simp only [eq]
     exact major
-#print axioms mappedStart
 end PacketCounts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

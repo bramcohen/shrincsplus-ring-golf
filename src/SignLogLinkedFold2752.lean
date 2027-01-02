@@ -87,8 +87,4 @@ theorem Owner.ordered {tree : ℕ}
     LoadedPath.ordered h sig tree d x = pairAt o (handoff k 0) (d >>> repeats k 0) z := by
   simp only [LoadedPath.ordered,f.climb eq,LoadedPath.children,(last.read eq).1,pairAt]
 
-#print axioms Label.read
-#print axioms Fold.eval
-#print axioms Owner.climb
-#print axioms Owner.ordered
 end Alias29.U2752.Verifier.Reference.Selected

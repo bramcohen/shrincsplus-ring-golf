@@ -27,9 +27,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
 set_option maxHeartbeats 850000
 set_option Elab.async false
 
@@ -86,7 +83,6 @@ theorem dueFeeBound (d : Fin 4) (m : Mask) (s A t : ℕ) (a : Bool) (k : ℕ)
 
 def dueLimit (s : ℕ) := if s=0 then 0 else gridUnit * 5 / 10^16
 
-#print axioms dueFeeBound
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

@@ -81,7 +81,5 @@ theorem scaled : (151/138:ℚ) * actualHeavy.pooledCost ≤
   rw [mul_add] at h
   exact h.trans (add_le_add le_rfl (by norm_num))
 
-#print axioms reducedHeavy
-#print axioms scaled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Tail2754

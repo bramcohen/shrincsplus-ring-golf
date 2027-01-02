@@ -12,13 +12,10 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
-
-
 
 open GapEdges
 def tileRate (c : ℕ) (z : Tile) : ℚ := 1 + 4 * min 1 ((c:ℚ) * (1/2^(11-z.1)))
@@ -52,8 +49,6 @@ theorem slotCount {g : ℤ} {h : ℕ} (pos : 0 < g) (last : h=1 ∨ h=2) :
   unfold slotsHere
   refine card_biUnion_le.trans ((sum_le_sum fun _ _ => card_image_le).trans ?_)
   rcases last with rfl|rfl <;> simp [sum_range_succ, Int.card_Icc, size] <;> omega
-#print axioms tileProduct
-#print axioms slotCount
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

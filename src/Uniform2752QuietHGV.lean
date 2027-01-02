@@ -137,6 +137,5 @@ theorem hGV2_of_bank (k : Fin 3) (q : ℕ) (G : Mix.State → ℕ → ℚ)
     _ ≤ (witnessDen k w : ℚ) * G s r :=
         mul_le_mul_of_nonneg_left (hgr.trans (hbank s hs r hr)) (NNRat.coe_nonneg _)
 
-#print axioms hGV2_of_bank
 end
 end Uniform2754.ChainDetailed.Product

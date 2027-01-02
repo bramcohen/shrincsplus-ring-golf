@@ -19,5 +19,4 @@ theorem Heap.kept {p : Word} {s t v : MachineState} (e : Exit p s t) (k : TopSee
     rw [MachineState.getMem, k.mem]
     exact e.heap.fieldAt i lo hi off bound
 
-#print axioms Heap.kept
 end Alias29.U2752.HT3.Frames

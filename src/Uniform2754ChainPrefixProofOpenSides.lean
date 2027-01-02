@@ -12,32 +12,19 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
-
-
-
-
-
 
 open GapEdges
 
 open LateCount LateCount.Full Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
 
-
-
-
-
 open Forest Forest.Walk
 
 namespace Arrival
 variable {D : Band Tile} {g l r stop t : ℤ} {xs : List Tile}
 
-
-
 variable {p : Tile → ℚ} {U : Finset Tile} {F : ℤ → ℤ → ℚ} {N : ℤ}
-
 
 theorem sectionMenu (w : Forward D U g N p F) (hg : 0 ≤ g)
     (lo : 0 ≤ r) (hi : r ≤ N) :
@@ -81,7 +68,6 @@ theorem pairMenu {d : ℕ} (hd : 0 < d) {y : ℤ} (lo : 0 ≤ y) (hi : y+d ≤ 2
   rw [show y + ((d:ℤ)-1)=y+d-1 by omega] at lx
   rw [show 2048-y-(d:ℤ)+d=2048-y by omega] at ly
   exact mul_le_mul lx ly (sum_nonneg fun z _ => walkPos right.nn z) (pos.trans lx)
-#print axioms pairMenu
 end Arrival
 end SheetMass
 end

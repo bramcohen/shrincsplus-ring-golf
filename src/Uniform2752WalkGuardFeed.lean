@@ -78,7 +78,4 @@ theorem feed_le (W : Occupancy) (q a b l i g F G n t h : ℕ)
       _ ≤ wsum W q (l - n) i (g + t) F (G + h) * ((q - (l - n + i)).choose n * 4 ^ n) + M :=
         Nat.add_le_add_right (Nat.div_le_of_le_mul hlast) _
 
-#print axioms coeff_two_pow
-#print axioms feed_mult_le
-#print axioms feed_le
 end WarmCore.Intake.Light

@@ -51,5 +51,4 @@ theorem Store.dispatch (a : Store h s c) (lo : 2 ≤ j) (hi : j < 2*h.count)
       decide_eq_false (by unfold LogHeads.Bucket.Site.ChildInsert.Layout.slot; omega)]
     rfl
 
-#print axioms Store.dispatch
 end Alias29.U2752.LogCap.OwnerWalk

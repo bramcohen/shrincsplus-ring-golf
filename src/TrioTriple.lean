@@ -83,6 +83,5 @@ theorem tripleAtom (g : Gaps) (hg : validGap g) (j : Triple) :
     exact tripleInj g hg x y ((mem_filter.mp hx).2.trans (mem_filter.mp hy).2.symm) e
   apply (div_le_div_of_nonneg_right (Nat.cast_le (α:=ℚ) |>.mpr ct) (by positivity : (0:ℚ) ≤ 16*2^44)).trans
   norm_num
-#print axioms tripleAtom
 end
 end Short2755.Primary.TrioCross

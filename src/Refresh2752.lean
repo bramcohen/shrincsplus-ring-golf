@@ -102,8 +102,5 @@ theorem refreshMean (keep : A → Set I) (n : ℕ) (G : Sample I A N → E) :
   simp only [eq]
   exact uniform _ G
 
-#print axioms refreshMean
-#print axioms paintMean
-#print axioms refreshFree
 end
 end Uniform2752.Refresh

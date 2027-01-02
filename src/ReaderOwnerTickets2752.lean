@@ -111,12 +111,4 @@ theorem half_read (high : High (initialState legacy2752 .sign input) t)
   rw [List.getElem?_eq_getElem (show j.val < queue.length by rw [queue_length]; exact hj)]
   rfl
 
-#print axioms flatten_at
-#print axioms skip
-#print axioms root_window
-#print axioms half_window
-#print axioms byte_read
-#print axioms reads_of_window
-#print axioms root_read
-#print axioms half_read
 end Alias29.U2752.Signer.Scan.Stores.Menu.Rom

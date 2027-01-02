@@ -110,6 +110,4 @@ abbrev pad.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8]⟩, (.c 0x1008#64), .fuel, 2, 2⟩
 theorem pad : (symRun {} padCode 0x1000 2) = some pad.res := by rfl
 
-#print axioms first_at
-#print axioms pad_at
 end Alias29.U2752.LeafMark.Fold

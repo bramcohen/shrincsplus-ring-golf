@@ -74,11 +74,5 @@ theorem readPair (a : live s X) (p : Earlier s d ys) (fold : LowerLeaf.Folded l 
     · rw [fold.right1,if_neg (by rw [pad]; decide),next8]
       exact R.middle
 
-#print axioms maskOf
-#print axioms OperandRead
-#print axioms Earlier
-
-#print axioms maskParts
-#print axioms readPair
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

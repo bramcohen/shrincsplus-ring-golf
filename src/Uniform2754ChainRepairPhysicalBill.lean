@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest.Physical
 
 def matrix (k : Fin 3) (n j : ℕ) (hi : j<44) (m : Fin 9) : ℚ :=
@@ -58,7 +57,6 @@ theorem combined (G : Fin 3 → ℕ → ℕ) (p : Fin 3 → ℕ → ℕ → Fin 
   have he := endpointRange a
   exact (late k e a j l h m).le (by omega)
 
-#print axioms combined
 end Forest.Physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

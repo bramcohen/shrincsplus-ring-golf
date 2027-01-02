@@ -48,7 +48,4 @@ theorem profile_costs : ∀ k : Fin 4,
     totalOrdinary k + ORACLE_QUERY_RISCV_CYCLES * totalBlocks k =
       [8465,8468,8468,8471].getD k.val 0 := by decide +kernel
 
-#print axioms Tree.next_draw
-#print axioms Tree.terminal
-#print axioms profile_costs
 end Alias29.U2752.Verifier.PathBudget

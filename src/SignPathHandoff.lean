@@ -95,6 +95,4 @@ theorem Inputs.handoff (a : Inputs l r k p s) (pc : s.pc = resultPC l)
   unfold stepBound cycleBound
   exact ⟨_,_,_,(go.trans copy).trans call,by omega,by omega,assemble a path frame marks jump base pad⟩
 
-#print axioms Inputs.handoff
-#print axioms Handoff.counters
 end Alias29.U2752.Signer.Scan.Attached

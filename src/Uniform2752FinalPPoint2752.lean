@@ -24,7 +24,4 @@ theorem point2752_limit : point2752.limit = 432605499 := by decide
 theorem point2752_inScan : InScanH 5713 point2752 :=
   ⟨by decide, by decide⟩
 
-#print axioms point2752_K
-#print axioms point2752_limit
-#print axioms point2752_inScan
 end Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval

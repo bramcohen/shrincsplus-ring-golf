@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed
 variable {b u : ℕ} {g : Fin n → Status} {w : Window}
 
@@ -35,7 +34,6 @@ theorem Tracks.small (d : Tracks b g w) : Fits b g (restrictWindow w) := by
   have := d.size
   simp only [restrictWindow,trim];omega
 
-#print axioms Tracks.small
 end Mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

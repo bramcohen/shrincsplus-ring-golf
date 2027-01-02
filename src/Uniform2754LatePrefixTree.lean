@@ -65,13 +65,10 @@ theorem child_list (u : Node n) (l : List (Node n))
   apply avgMono
   exact fun x => avgMono (cover x)
 
-
 def rootNode (k : Fin 3) (B : Bill n) (o : Fin (Event.width k)) (S : Finset (Fin n)) :
     Node n :=
   ⟨parentEvent k o,ownerLane k (fixedOwner k o) S,B,startState S.card,1⟩
 
-#print axioms child_list
-#print axioms Node.leaves
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

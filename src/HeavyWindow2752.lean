@@ -55,9 +55,5 @@ theorem young_iff (i : Fin n) (nc : i ∉ v.C) :
   · have u := (mem_union.mp ((mem_union.mp (v.all i)).resolve_right nc)).resolve_left r
     simp [youngSet,window,nc,begins,r,u]
 
-#print axioms window_add
-#print axioms center_window
-#print axioms young_card
-#print axioms young_iff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

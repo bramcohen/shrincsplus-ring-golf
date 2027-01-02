@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {E O : ℕ → ℕ → ℚ} {q z : ℕ} {C : ℕ → ℚ}
@@ -65,7 +64,6 @@ theorem fixedStart (f : fixed q z n s E O)
   specialize c U.card (by simpa using card_le_univ U)
   rw [←book U] at c
   exact (sum_le_sum (fun K _ => f U K R h)).trans c
-#print axioms fixedStart
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

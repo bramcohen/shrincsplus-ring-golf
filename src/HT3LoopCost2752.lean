@@ -219,6 +219,4 @@ theorem advance (pc : s.pc = loc b 324) (v : Live g p m n s xs i j)
   rintro t zs _ ⟨c,out,_,rfl⟩ _
   exact out.of_turn pc v run le action regs frame
 end
-#print axioms finish
-#print axioms advance
 end Alias29.U2752.HT3.Loop

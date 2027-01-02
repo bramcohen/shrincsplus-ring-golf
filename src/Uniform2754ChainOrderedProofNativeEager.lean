@@ -12,10 +12,7 @@ open Reentry.Uniform2754.HighSource.Return.OrbitBill
 open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 
-
 open Reentry.Uniform2754.HighSource
-
-
 
 open Reentry.Partial Reentry.Uniform2754.HighSource
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
@@ -23,7 +20,6 @@ open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 open Cover
 namespace Moments
-
 
 variable {A : Type} [CommSemiring A]
 
@@ -61,7 +57,6 @@ def gathered (p : Fin 44) (d : ℕ) (f : ℕ → ℕ → A) :=
 theorem gatherEq (p : Fin 44) (d : ℕ) (f : ℕ → ℕ → A) : total p d f=gathered p d f := by
   rw [total,gathered,shareEq]
 
-#print axioms gatherEq
 end Moments
 end Census
 end

@@ -92,6 +92,4 @@ theorem prepare (hl : l < 4) (x : BitVec 144)
     simp only [prepared, execInstrBr, MachineState.getMem_setPC, MachineState.getMem_setReg]
     exact mem p
 
-#print axioms compute
-#print axioms prepare
 end Alias29.U2752.DrawResidual.Registers

@@ -52,7 +52,4 @@ theorem status_fail (code : TailCode im)
   have body : Steps im u 1 1 (s.setPC 0x136c) := .step op step (.refl _)
   exact .steps (test.trans body) (reject _ rfl)
 
-#print axioms status_step
-#print axioms status_pass
-#print axioms status_fail
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

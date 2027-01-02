@@ -72,7 +72,6 @@ theorem mixedOwner22 (W : MixedGrid) (freq : Code → ℕ) (s : ℕ) :
   intro p t bit D k
   simp only [bareFee22,rawWord22]
   split <;> simp
-#print axioms mixedOwner22
 end Joint
 namespace Joint
 open _root_.RadiusMini.Bias Paired.Duty
@@ -112,7 +111,6 @@ theorem mixedBound22 {w : Window} {g : Fin 22 → Status} {p : Paired.Pick (Fin 
   push_cast
   apply le_of_eq
   ring
-#print axioms mixedBound22
 end Joint
 end LatePair
 end Duty

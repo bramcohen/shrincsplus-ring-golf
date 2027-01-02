@@ -75,9 +75,4 @@ theorem loadedReturn (a : HT3.Launch.Loaded .sign h seed 0x1010 sp r) :
     liveBlocks.batch.batch liveBlocks liveCall a
   exact (path.bind (fun _ pre => terminalLive h pre)).toPrefix liveSite
 
-#print axioms liveCall
-#print axioms liveBlocks
-#print axioms liveSite
-#print axioms terminalLive
-#print axioms loadedReturn
 end Alias29.U2752.SignerLog.HT3Walk

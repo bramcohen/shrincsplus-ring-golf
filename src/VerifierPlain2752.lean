@@ -56,6 +56,4 @@ theorem fromDraw (e : LayerDraw.Entry s l p) (bank : RankFront.Loaded s) (h : Ha
   rw [plain,charge_charge,charge_charge] at eq
   exact eq
 
-#print axioms total
-#print axioms fromDraw
 end Alias29.U2752.Verifier.Plain

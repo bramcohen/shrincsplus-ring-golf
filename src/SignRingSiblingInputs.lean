@@ -44,6 +44,4 @@ theorem sibling_limbs {start t z : MachineState} {r : Nat} {ps : Pairs} {ans : B
   rw [fixed_input keep r ps ans (4 + i) (by omega) un,
     Stores.Menu.sibling_triple copy hi, words_limbs]
 
-#print axioms words_limbs
-#print axioms sibling_limbs
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch.Prefix

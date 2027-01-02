@@ -42,7 +42,5 @@ theorem mergeRead (j k : ℕ) (hj : j < 32) (hk : k < 5) :
   have b : Fin.ofNat 32 j = ⟨j,hj⟩ := Fin.ext (Nat.mod_eq_of_lt hj)
   rw [a,b]
   rfl
-#print axioms privateList
-#print axioms mergeRead
 end
 end Uniform2754.Calls.Wire.Opening

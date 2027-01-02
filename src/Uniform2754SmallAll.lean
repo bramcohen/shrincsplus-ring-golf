@@ -106,7 +106,4 @@ theorem scalarAll {H : Type} [Fintype H] [DecidableEq H] {u : ℕ} (hu : Width u
     Receipt (H:=H) u (fun b => scalarTable (111/100) (bound (bank (Fintype.card H)) u b)) :=
   complete (allIssued _ hn cap) hu (by omega) (allEnd _ hn cap) h
 
-#print axioms scalarAll
-#print axioms allIssued
-#print axioms allEnd
 end Uniform2754.Small.Packed.Series

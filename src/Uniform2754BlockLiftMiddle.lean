@@ -37,7 +37,6 @@ theorem middleEarly {R : Type} [CommSemiring R] (i : Fin 4) :
 
 theorem early_numbers : earlyCount 0 = 0 ∧ earlyCount 1 = 11560 ∧
     earlyCount 2 = 17340 ∧ earlyCount 3 = 20230 := by decide
-#print axioms middleEarly
 
 end
 end Alias29.U2754.BlockLift

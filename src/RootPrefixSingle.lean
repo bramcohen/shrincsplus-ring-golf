@@ -68,6 +68,5 @@ theorem soloRates (hs : 2 ≤ s.val) (h : Solo i B s p n) :
   unfold umean
   simp only [e,←sum_div,←Nat.cast_sum,rates.1,rates.2,Word,Fintype.card_fin]
   norm_num
-#print axioms soloRates
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Rank

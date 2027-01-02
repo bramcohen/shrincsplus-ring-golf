@@ -95,8 +95,4 @@ theorem seed_bound (s : Setup) (hu : 1 ≤ s.u) (hq : s.q ≤ 28) :
   have h80 : 1711 ≤ 2^80 := by decide
   omega
 
-#print axioms acc_flip
-#print axioms flip_seed
-#print axioms seed_sum_bound
-#print axioms seed_bound
 end WarmCore.Intake.Light

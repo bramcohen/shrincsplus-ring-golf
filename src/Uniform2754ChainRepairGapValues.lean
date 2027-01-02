@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired
 variable {j b c : ℕ} {A : Fin n → Finset (Core k)} {M : Fin n → ℚ}
@@ -59,7 +58,6 @@ theorem Packet.moment (p : Packet k A w (4*b+c) M g d z) (hc : c<4)
   · simpa using four
   · simpa using two
   · simpa using one
-#print axioms Packet.moment
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

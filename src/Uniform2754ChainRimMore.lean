@@ -7,12 +7,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
-
-
-
 variable {T : Type} [DecidableEq T]
-
 
 variable {G : Type} [Fintype G] [DecidableEq G]
 
@@ -98,6 +93,5 @@ theorem canonicalLift (h : Clear g r b) (d : Fin 4) (w : ℕ)
     exact bd
   exact le_rfl
 
-#print axioms canonicalLift
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

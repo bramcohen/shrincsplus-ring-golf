@@ -500,18 +500,5 @@ theorem stageLaws_of_sheet {D : Finset Query} {T : Type} [Fintype T]
     (hY0 i j) hρ_sum (hinv i j) (hconst i j)
     (fun c h hc hl => (hlive i j c h hc hl).2) (hfresh_w i hi j) (hinner i hi j)
 
-#print axioms expect_partition
-#print axioms expect_le_of_fibers
-#print axioms stage_recurrence_fiber
-#print axioms stageRec_nonneg
-#print axioms width_affine_mean
-#print axioms width_affine_cap
-#print axioms ownerCost_sheetInner
-#print axioms ht0_sheetInner
-#print axioms ht1_sheetInner
-#print axioms skip_of_unread
-#print axioms fresh_of_fibers
-#print axioms stageLaws_of_sheet
-
 end
 end Alias29.U2752.LogCap.Price

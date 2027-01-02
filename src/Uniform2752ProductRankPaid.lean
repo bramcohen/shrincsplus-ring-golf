@@ -77,6 +77,4 @@ theorem RankCert.fullSlicesHold : RankCert.FullSlicesHold := by
 instance rankStepHoldsNarrow_fact : Fact (RankStepHoldsNarrow sharedEBank) :=
   ⟨rankStepHoldsNarrow_of_slices RankCert.fullSlicesHold⟩
 
-#print axioms RankCert.fullSlicesHold
-
 end Uniform2754.ChainDetailed.Product

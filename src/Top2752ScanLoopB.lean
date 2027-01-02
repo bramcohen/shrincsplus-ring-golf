@@ -417,14 +417,4 @@ theorem claim0_all (c : HT3.Matched.Blocks im b) (T : Leaves) {P : Nat} (K : Ch)
     (hP2 : P < 412) (f : Nat) : Claim0 im b T P K f :=
   claim0_of c T K hP hP2 (fun f' _ => claimH_all c T K hP hP2 f')
 
-#print axioms Held.keep24
-#print axioms Held.ins
-#print axioms moreB_full
-#print axioms moreB_done
-#print axioms moreB_draw
-#print axioms moreB_ask
-#print axioms full_exit
-#print axioms claimH_all
-#print axioms claim0_all
-
 end Alias29.U2752.Top.Mem

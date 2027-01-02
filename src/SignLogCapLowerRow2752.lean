@@ -51,5 +51,4 @@ theorem row (pc : s.pc = loc (LowerFrames.seekPC l) 24) (a : RowReady s n) :
     rw [show 13+c = 18+4*(i+1) by omega] at all
     exact ⟨t,i+1,all,hi,.inr ⟨i,hi,rfl,dest,out,x,y⟩⟩
 
-#print axioms row
 end Alias29.U2752.TopSeek.Deep

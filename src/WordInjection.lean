@@ -45,7 +45,5 @@ theorem rankPositive (p : ∀ j a, 0 ≤ P j a) (k : ℕ) :
   rw [rankMeasure]
   exact sum_nonneg (fun y _ => measureNN _ _ _ _ _ p _ y)
 
-#print axioms localExpansion
-#print axioms rankPositive
 end
 end Short2755.Primary.Trio.Track.Block

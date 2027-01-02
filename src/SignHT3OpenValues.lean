@@ -122,12 +122,4 @@ theorem Linked.quotient (h : Linked s S t p o) (saved : TopTokens.Stored s (S.pa
   · exact saved.rightQuotient
   · exact saved.leftQuotient
 
-#print axioms Copied.pair
-#print axioms Copied.opened
-#print axioms Linked.leaf_at
-#print axioms Linked.head
-#print axioms Linked.label
-#print axioms Linked.mark
-#print axioms Linked.token
-#print axioms Linked.quotient
 end Alias29.U2752.Signer.Scan.HT3.Opening

@@ -195,9 +195,4 @@ theorem totalVec_getD (q r m l : Nat) (rows : List Row) (hl : l < CUT + 1 - m) :
     rfl
   rw [hz, Nat.zero_add]
 
-#print axioms scatterTR_eq
-#print axioms mergeRows_total
-#print axioms extraRef_eq_routedMenu
-#print axioms totalVec_getD
-
 end Uniform2752RetainedFrontMenuBridge

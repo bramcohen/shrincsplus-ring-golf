@@ -41,6 +41,5 @@ theorem weighted (j b : ℕ) (z : Core k) (e : Bool) (r : Ranks (Fin n))
   simp_rw [←sw]
   exact rankShell b r (fun s => (avg fun y => Masks.ind (sameCore (j+1) z y)) *
     avg fun y => observedAt k n P (patchCore (j+1) z y) a s)
-#print axioms weighted
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

@@ -94,5 +94,4 @@ theorem store (pc : w.pc = g.pc + 256) (pos : w.getReg .x25 = BitVec.ofNat 64 (i
   · intro p a b
     rw [mem,if_neg b,if_neg a]
 
-#print axioms store
 end Alias29.U2752.Verifier.Absorb

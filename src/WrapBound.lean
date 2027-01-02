@@ -63,7 +63,5 @@ theorem exceptional {J : Type} [DecidableEq J] (s : Finset J) (x : Phys) (hx : b
     unfold occupancyRate
     split_ifs <;> norm_num
 
-#print axioms byAge
-#print axioms exceptional
 end
 end Short2755.Primary.Trio.Track

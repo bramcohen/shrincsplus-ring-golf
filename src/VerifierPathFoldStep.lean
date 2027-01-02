@@ -90,9 +90,4 @@ theorem Halt.prepend {h : Hash} {j c b l d m : ℕ} (halt : Halt h t j c b)
   change (⟨.failure, u, d+130*m+(c+130*b), m+b⟩ : Execution) = _
   rw [show d+130*m+(c+130*b) = d+c+130*(m+b) by omega]
 
-#print axioms NodeAt.packet
-#print axioms NodeAt.next
-#print axioms merge
-#print axioms reject
-#print axioms Halt.prepend
 end Alias29.U2752.Verifier.PathFold

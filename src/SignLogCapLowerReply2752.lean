@@ -37,5 +37,4 @@ theorem reply_run (h : Hash) (pc : s.pc = tipPC l + 124) (ans : Answer s a) :
   · cases l <;> first | exact run | exact (more rfl).elim
   · cases l <;> first | exact out | exact (more rfl).elim
 
-#print axioms reply_run
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.Meter

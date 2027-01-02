@@ -157,11 +157,4 @@ theorem to_seek (live : Live entry q mark (withMemory entry q P) (n+1) (b+1) st 
   obtain ⟨_,path,last⟩ := r.seek q
   exact path.piece (.inl ⟨d,w,hit,r,last⟩)
 
-#print axioms Report.failed
-#print axioms Report.finish
-#print axioms Calls.of_run
-#print axioms traverse
-#print axioms visit
-#print axioms to_ring
-#print axioms to_seek
 end Alias29.U2752.Signer.Scan.Attached.Route

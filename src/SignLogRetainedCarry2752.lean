@@ -80,12 +80,5 @@ theorem KeptHead.carry (head : KeptHead r) (f : Front x d w y u z a b)
   | ht2 => exact carryBuffer (head.twoHigh.buffer .ht2)
       (head.stages.one.otherBuffer (by decide))
 
-#print axioms Retained.revealAt
-
-#print axioms carryBuffer
-#print axioms highFrame.buffer
-#print axioms Builder.otherBuffer
-#print axioms StageReturn.otherBuffer
-#print axioms KeptHead.carry
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

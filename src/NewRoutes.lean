@@ -85,7 +85,5 @@ theorem bit14 (p : Pth U) (cfg : U=16 ∨ U=32) : bits p 4 < 2^14 := by
   rw [(sizes.2.2 U (by simp [cfg])).1] at h
   exact h
 
-#print axioms sizes
-#print axioms bit14
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.RootPrice

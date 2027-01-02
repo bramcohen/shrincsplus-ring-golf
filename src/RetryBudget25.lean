@@ -37,6 +37,5 @@ theorem bound25 (n : ℕ) (hn : R^n ≤ 11/32) : loss (n*256) 26 ≤ 1/2^389 := 
   exact (add_le_add h (le_refl (D^26))).trans (by decide +kernel)
 
 theorem perRequest25 : loss (2^25) 26 ≤ 1/2^389 := bound25 (2048*64) block131072
-#print axioms perRequest25
 end
 end Short2755.Primary.RootGame.RetryBudget

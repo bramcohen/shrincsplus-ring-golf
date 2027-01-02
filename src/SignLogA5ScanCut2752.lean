@@ -428,5 +428,4 @@ theorem Seeking.paused (a' : Seeking x A c L s t j) (hi : j < h.count)
   exact cut.run held ih hit go (by unfold Stores.Owner.Lazy.tests; split <;> omega) first last
 end
 
-#print axioms Seeking.paused
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

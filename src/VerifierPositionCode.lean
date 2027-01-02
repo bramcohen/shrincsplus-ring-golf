@@ -79,16 +79,4 @@ theorem path {s : MachineState} {fuel : ℕ} {pc : Word} {r : Result}
     ((Oblig.all_iff _ _).mp ok)).1
   rwa [← here, SymState.init_toState] at run
 
-#print axioms partAt
-#print axioms test
-#print axioms deny
-#print axioms prepare
-#print axioms check0
-#print axioms check1
-#print axioms check2
-#print axioms box0
-#print axioms box1
-#print axioms box2
-#print axioms box3
-#print axioms path
 end Alias29.U2752.Verifier.Locate

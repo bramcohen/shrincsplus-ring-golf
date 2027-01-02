@@ -24,7 +24,5 @@ theorem jointScan : Assemble.scanMarginal
     (CountCert.scans (accepted ν F hp) (masks ν F hp) (frozen ν F hp) (ordinary ν F hp))
     w (successful ν F hp w (rawProject ν w κ)) (fun z => readout F w z.1) :=
   actualProjection ν F hp w (rawProject ν w κ)
-#print axioms jointCount
-#print axioms jointScan
 end
 end Short2755.Primary.RootGame.Counter92

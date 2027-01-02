@@ -71,7 +71,6 @@ theorem gridSum (W : FullGrid) (freq : Code → ℕ) (k : ℕ) (L : Bool → ℕ
   apply div_le_div_of_nonneg_right _ (by positivity)
   rw [mul_div_assoc]
   exact mul_le_mul_of_nonneg_left (ownedQuote W freq m t s) (Nat.cast_nonneg _)
-#print axioms gridSum
 end Joint
 end LatePair
 end Duty

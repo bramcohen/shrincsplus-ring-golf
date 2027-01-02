@@ -34,6 +34,4 @@ theorem Signals.current (h : Signals r (r.last+1) s E W) (sub : ∀ u, E u → W
     obtain ⟨st,eq,_⟩ := slot_late r lt late
     exact ⟨u,st,by omega,eq.mpr le,.inr ⟨le,w⟩⟩
 
-#print axioms Signals.current
-#print axioms Signals.older
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

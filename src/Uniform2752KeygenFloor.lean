@@ -156,13 +156,4 @@ theorem hkg_of_key_extra {A : Type} (k : KeyEvidence images2752 A)
   rw [← Uniform2752.FloorBridge.calls_eq_hashCalls]
   omega
 
-#print axioms hkg_of_tree
-#print axioms hkg_of_key_extra
-#print axioms keygen_compressions
-#print axioms hkg_of_extra
-#print axioms PrefixCalls.trans
-#print axioms PrefixCalls.ordinary
-#print axioms PrefixCalls.call
-#print axioms hkg_of_prefix
-
 end Alias29.U2752.KeygenFloor

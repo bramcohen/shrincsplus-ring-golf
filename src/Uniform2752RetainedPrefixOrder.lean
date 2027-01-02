@@ -49,6 +49,5 @@ theorem enumerate (f : X → ℕ) :
   rw [hg,hg] at bad
   exact (not_lt_of_ge (z.monotone h)) bad
 
-#print axioms enumerate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

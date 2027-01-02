@@ -11,5 +11,4 @@ theorem dataBase_add_length_le (image : Image) (h : image.byteSize < MAX_PROGRAM
   unfold Image.byteSize MAX_PROGRAM_BYTES at h
   omega
 
-#print axioms dataBase_add_length_le
 end ShrincsGolf.Riscv

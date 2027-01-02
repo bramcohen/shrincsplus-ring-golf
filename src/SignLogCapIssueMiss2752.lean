@@ -36,6 +36,4 @@ theorem top_miss {sk : SecretKey} {m : Message}
     symRun_sound Signer.Entry.setup placed z start True.intro
   exact ⟨t,Issued.Path.steps run (arrived_prefix path),pc,bad⟩
 
-#print axioms arrived_prefix
-#print axioms top_miss
 end Alias29.U2752.SignerLog.CapIssue

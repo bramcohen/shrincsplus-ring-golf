@@ -79,5 +79,4 @@ theorem kept10_15 : P2 512 := .add kept10_14 (by decide +kernel)
 theorem kept10_16 : P2 544 := .add kept10_15 (by decide +kernel)
 theorem kept10 : P2 573 := .add kept10_16 (by decide +kernel)
 
-
 end Uniform2754.LateProduct.Fast.Bank.Run.Shared.N12

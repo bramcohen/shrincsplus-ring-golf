@@ -130,6 +130,4 @@ theorem second_reply (l : Layer) (ans : Answer s a) (b : BitVec 256) :
     rw [stores l ans]
     rfl
 
-#print axioms second
-#print axioms second_reply
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip

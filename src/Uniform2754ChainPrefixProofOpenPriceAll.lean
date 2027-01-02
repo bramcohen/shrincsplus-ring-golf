@@ -12,13 +12,10 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
-
-
 
 open GapEdges
 
@@ -46,7 +43,6 @@ theorem priceAll {I : Type} (s : Finset I) (v : I → LateCount.Full.Population 
   intro u _
   exact bucketUnion _ s (B u) _ (fun _ h => h) (fun a _ =>
     groupPrice (v a) l hi (y:=u.y) small (u.form n) u.count (B u a) (fun _ h => h))
-#print axioms priceAll
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

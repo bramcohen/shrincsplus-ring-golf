@@ -242,9 +242,4 @@ theorem target_run {s : MachineState} {a : BitVec 256} {mark : Mark}
       RegsPreserved [.x13,.x14,.x15,.x24] s t ∧ ∀ p, t.getMem p = s.getMem p :=
   target_run_at target_at pc out (ready.reads a)
 
-#print axioms TargetReady.reads
-#print axioms target_run_at
-#print axioms TargetReady.frame
-#print axioms target_run
-
 end Alias29.U2752.Signer.Scan

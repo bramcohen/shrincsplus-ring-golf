@@ -86,8 +86,5 @@ theorem quiet_pair_step (h1 h2 : H) (h12 : h1 ≠ h2) (ν : (H → Site) → ℚ
   rw [e1 N, e1 W]
   exact mul_le_mul_of_nonneg_left (hin e0) (hν0 e0)
 
-#print axioms sum_slot2
-#print axioms quiet_slot_step
-#print axioms quiet_pair_step
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

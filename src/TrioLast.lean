@@ -67,6 +67,5 @@ theorem shared (h : LastPair i p q) (hp : 0 < Trio.number i B R p) (hq : 0 < Tri
     intro a
     exact if_congr (grant i B R p t e w s a) rfl rfl
   exact ⟨fix p (fun _ _ _ _ _ => rfl) vp,fix q h.before vq⟩
-#print axioms shared
 end
 end Short2755.Primary.TrioCross

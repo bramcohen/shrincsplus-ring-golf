@@ -70,5 +70,4 @@ theorem store (hi : i < (layer l.val).plain) (pc : w.pc = 9176)
   · intro p a b
     rw [mem,if_neg b,if_neg a]
 
-#print axioms store
 end Alias29.U2752.Verifier.Plain

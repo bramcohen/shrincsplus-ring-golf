@@ -52,6 +52,5 @@ theorem keyUnique (S : Finset (Fin (load i))) (A : Finset (Item i x))
     rw [readStart,readStart,(mem_filter.mp (sub ha)).2,(mem_filter.mp (sub hb)).2]
   · exact fun t ht => congrFun (eq a ha b hb t ht) j
 
-#print axioms keyUnique
 end
 end Short2755.Primary.Trio.Track.Block

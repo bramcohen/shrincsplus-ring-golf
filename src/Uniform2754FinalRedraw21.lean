@@ -26,6 +26,5 @@ theorem redraw_mean (h : (univ.image f).Nonempty) (next : A → ProbComp C)
     exact expect_nonneg fun x _ => nn x
   intro u
   exact selectOn_bind _ (matched f u) _ pay v (fun x _ => nn x) (fun x => step x.val)
-#print axioms redraw_mean
 end
 end Short2755.Primary.RootGame.Counter92

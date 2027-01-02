@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {A U : Finset (Fin n)} {r : Fin n → Run} {E : ℕ → ℕ → ℚ}
@@ -49,7 +48,6 @@ theorem boundedReserve (s : ℕ) (h : covers n E) (m : r∈traces A)
       sum_le_sum_of_subset_of_nonneg sub fun _ _ _ =>
         mul_nonneg (costLow _ _ _ _) (terminalNN h _ _)
     _ = _ := sum_product _ _ _
-#print axioms boundedReserve
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

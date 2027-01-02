@@ -126,8 +126,4 @@ theorem Inserted.controls {a : BitVec 256} (out : OwnerMatched.Inserted b i s t 
     t.getReg .x27 = 131 ∧ t.getMem 0x2008 = s.getMem 0x2008 :=
   ⟨out.regs _ (by decide),out.regs _ (by decide),out.receipt.radix,out.receipt.tree⟩
 
-#print axioms run
-#print axioms fixed
-#print axioms piece
-
 end Alias29.U2752.OwnerMatched

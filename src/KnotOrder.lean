@@ -43,6 +43,5 @@ theorem orderedBlend {f : ℕ → ℚ} (h : Antitone f) (a b : Knot) (e : a.val 
     rw [d]
     linarith only [mul_le_mul_of_nonneg_right t (sub_nonneg.mpr (h (Nat.le_succ b.j)))]
   · exact (bounds h a).2.trans ((h (show b.j+1 ≤ a.j from d)).trans (bounds h b).1)
-#print axioms orderedBlend
 end
 end Short2755.Primary.Trio.Track.Both

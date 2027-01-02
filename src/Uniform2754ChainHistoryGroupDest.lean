@@ -93,6 +93,5 @@ theorem destination (a : A ⊆ pool s .free) (w : W ⊆ pool s .older) (l : L �
   rcases eq with ⟨c1,c2,c3,c4,c5,c6⟩
   cases c <;> simp only [advance] <;> first | exact c1 | exact c2 | exact c3 | exact c4 | omega
 
-#print axioms destination
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Group

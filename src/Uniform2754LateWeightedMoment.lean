@@ -46,6 +46,5 @@ theorem moment_eq {b : â„•} {l : List Target} (h : checkTable b l) (ms : List â„
   exact (eq_of_beq (List.all_eq_true.mp check m (List.mem_range.mpr (bound m hm)))).trans
     (fastBelow_mem mem m)
 
-#print axioms moment_eq
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

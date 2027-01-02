@@ -77,6 +77,4 @@ theorem Scanning.resume (row : Scanning a s i step r (record l (partner i step) 
     out.step.trans idx,out.bit.trans ((congrArg TopSeek.side idx).trans (side_eq small)),
     out.cursor.trans cur⟩
 
-#print axioms Idle.down
-#print axioms Scanning.resume
 end Alias29.U2752.LogHeap.Meter

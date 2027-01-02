@@ -62,7 +62,6 @@ theorem vertex_ok {k d : ℕ} {p f : Bool} (pos : 0 < D.L.val)
   rw [Poly.val_reserve,Frame.val_full B C pos] at eq
   exact eq
 
-#print axioms vertex_ok
 end Recipe
 end Fast
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

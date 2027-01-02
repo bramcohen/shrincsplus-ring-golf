@@ -5,7 +5,6 @@ import Uniform2754LateWeightedSum
 Its flag and rank price no longer depend on the number of survivors. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 open Rank
 namespace Stage
 
@@ -61,6 +60,5 @@ theorem weight_eq (B : Stage) {k i m : ℕ} (hi : i ≤ k)
   rw [eq,pow_add,pow_add]
   ring
 
-#print axioms large_go
 end Stage
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

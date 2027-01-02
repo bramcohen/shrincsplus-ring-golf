@@ -117,9 +117,4 @@ theorem run (hc : CodeAt im s.pc code) (h : RankFront.Loaded s)
   obtain ⟨p,enter,primed⟩ := RankFront.run (headCode hc) h index lower upper
   exact continueAt hc h valid enter primed
 
-#print axioms space
-#print axioms costs
-#print axioms run
-#print axioms Done.keep
-#print axioms Done.total
 end Alias29.U2752.SplitDecoder

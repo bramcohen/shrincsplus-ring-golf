@@ -79,7 +79,6 @@ theorem chargeLe (u v : ℕ) (k : Fin 3) (p : Fin 44) (s m : ℕ) (tag : Paired.
       obtain ⟨r,_,rfl⟩ := List.mem_map.mp h
       exact ratePos ..) m 0 0
   simpa only [chargeNat,amount,line,List.map_map,List.length_map,Multiset.map_coe] using h
-#print axioms chargeLe
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

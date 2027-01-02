@@ -14,7 +14,6 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
     {xs : List (Cover.Mark (Fin n))} (v : Population k n j x)
 
-
 theorem newMarker (a : Fin n) (X : Bucket n) (hx : v.H a (X a))
     (i l : ℕ) (u : ℤ) (time : j < i) (lo : 32 ≤ j)
     (touch : (siblingFrame (Event.path k x) i).marker (Event.tapes k X) (i+1) l u a) :
@@ -40,6 +39,5 @@ theorem newMarker (a : Fin n) (X : Bucket n) (hx : v.H a (X a))
   apply div_le_div_of_nonneg_right _ (by norm_num)
   have s : 11-(i+1+l-(j+1)) ≤ 1 := by omega
   exact (pow_le_pow_right₀ (show (1:ℚ)≤2 by norm_num) s).trans_eq (pow_one _)
-#print axioms newMarker
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

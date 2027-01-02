@@ -60,7 +60,5 @@ theorem Archive.siblings (old : Archive l I h K) (real : Realizes l I K s) (view
   rw [show (2*j+1)/2 = j by omega] at y
   exact ⟨tag.toNat,x,y⟩
 
-#print axioms Archive.parent
-#print axioms Archive.siblings
 end Alias29.U2752.LogHeap.Logical.Traverse
 end

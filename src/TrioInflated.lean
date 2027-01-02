@@ -82,6 +82,5 @@ theorem localBound (hi : layer i = 0) (hn : 0 < N) :
     (Trio.retain i B R a hi) (h a)
   rw [umean_add,umean_add] at k
   exact k.trans (add_le_add (add_le_add (inner i B R N) (outer i B R N)) (missed i B R hi).le)
-#print axioms localBound
 end
 end Short2755.Primary.TrioCross

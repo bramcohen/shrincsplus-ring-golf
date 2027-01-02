@@ -56,8 +56,6 @@ theorem Done.path_label (done : Done h s t b) (x : Word) (cell : Lower.Cell x)
   exact Prod.ext (kept_word done x lo (by unfold Outside; omega))
     (kept_word done (x+8) (by omega) (by unfold Outside; omega))
 
-#print axioms Done.path_span
-#print axioms Done.path_label
 end Stores.OwnerOffer.Callback
 
 namespace Attached.Route
@@ -99,6 +97,5 @@ theorem ownerNode_callback (done : Done h s t b)
     ownerNode k r ps t q = ownerNode k r ps s q :=
   done.path_label _ (trail.other _ (Nat.sub_le _ _)) (sep _ (Nat.sub_le _ _))
 
-#print axioms ownerNode_callback
 end PathWire
 end Alias29.U2752.Signer.Scan

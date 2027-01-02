@@ -72,6 +72,5 @@ theorem partialSelect (hc : c<4) (hp : ∀ a x,P k n a x → deepAt (4*b.val+c) 
   · have no : ¬C c := h.1
     simp [eq,no]
   simp [d,show t.val<c by omega]
-#print axioms partialSelect
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

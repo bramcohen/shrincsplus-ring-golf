@@ -54,6 +54,5 @@ theorem actual {X : Type} {u b : ℕ} {p : X → Path} {key : X → Fin u} {w : 
     (fun j => (restricted (old j) (og j) (hx j) (m j)).1)
     (fun j => (restricted (old j) (og j) (hx j) (m j)).2)
 
-#print axioms actual
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.ChainHistory

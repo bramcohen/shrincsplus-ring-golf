@@ -84,6 +84,4 @@ theorem slotCostTransform (hs : List ℕ) (u : Cut) (g : Pattern → Cut → ℤ
   intro m _
   ring
 
-#print axioms signedCostTransform
-#print axioms slotCostTransform
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

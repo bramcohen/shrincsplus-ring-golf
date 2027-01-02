@@ -31,8 +31,4 @@ theorem Run.out {α β : Type} {f : α → β → α}
     xs.flatten.foldl f s = read d := by
   exact h
 
-#print axioms Run.out
-#print axioms Run.empty
-#print axioms Run.cons
-#print axioms Run.join
 end Uniform2754.ChainDetailed.Product.RankCert

@@ -27,6 +27,5 @@ theorem pooledSkew {ι : Type} (s : Finset ι) (x y a b : ι → ℚ)
   · rw [mul_sum]; exact sum_le_sum hx
   rw [mul_sum]; exact sum_le_sum hy
 
-#print axioms pooledSkew
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Parity

@@ -119,7 +119,4 @@ theorem Descent.run (path : Descent s p d q) (pc : s.pc = seekPC l)
       v.getReg .x4 = q ∧ Kept s v :=
   path.follow pc ptr idle ⟨.refl _ _,rfl⟩
 
-#print axioms Header.installed
-#print axioms Header.descend
-#print axioms Descent.run
 end Alias29.U2752.LowerFrames

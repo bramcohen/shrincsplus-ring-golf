@@ -100,11 +100,4 @@ theorem top_bound (r : Parent.Ready s sig (start k 4) (repeats k 4))
   (r.terminal pc layer field mark key).weaken le_rfl
     (Nat.add_le_add_right (budget_le _ _ _ _) 201)
 
-#print axioms budget_le
-#print axioms table
-#print axioms totals
-#print axioms Draw.cursor_eq
-#print axioms owner_bound
-#print axioms layer_bound
-#print axioms top_bound
 end Alias29.U2752.Verifier.PathBudget

@@ -106,8 +106,6 @@ theorem pricesJ (l : Layer) :
     | .ht2 => (570411,124854769) := by
   cases l <;> decide +kernel
 
-#print axioms buildJ
-#print axioms pricesJ
 end Alias29.U2752.LowerLeaf.All
 
 /-! Connect the actual lower leaf builders to the lower tree prologue.
@@ -158,6 +156,5 @@ theorem leafLoaded (h : Hash) (l : Layer) (sp : s.getReg .x2 = 0x18d0) :
     unfold LowerLeaf.All.Protected
     omega
 
-#print axioms leafLoaded
 end Signer.Scan.Attached.Route.LowerCall
 end Alias29.U2752

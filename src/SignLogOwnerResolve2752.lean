@@ -16,7 +16,6 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
-
 open Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Callback
 open Uniform2752.CountScreen
 variable {h : Tree} {s u t : MachineState} {a : BitVec 256}
@@ -92,6 +91,4 @@ theorem stopped_return {k : ℕ} (g : Hash) (run : Moved u t k) (done : Callback
   | resume _ _ go =>
     rw [go.pc]; split <;> cases h <;> decide
 
-#print axioms ordinary_return
-#print axioms stopped_return
 end Alias29.U2752.LogCap.OwnerPass

@@ -42,6 +42,4 @@ theorem to_clear_side (h : Hash) (pc : s.pc = 0x69cc) (state : s.getReg .x2 = 0x
   obtain ⟨t,run,clear,copy⟩ := after_rows h lo hi pre rows here out frame
   exact ⟨t,run,clear,side_copy hi pre frame copy⟩
 
-#print axioms side_copy
-#print axioms to_clear_side
 end Alias29.U2752.Signer.Scan.RingRows.LogCharge

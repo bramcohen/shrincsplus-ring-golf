@@ -92,7 +92,6 @@ theorem labelInput (v : Population k n p.val x) (e : realization k x p.val h b x
   push_cast
   rw [nat]
   exact labelPoint v a m r hr
-#print axioms labelInput
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -180,7 +179,6 @@ theorem closeGrant (v : Population k n p.val x) (e : realization k x p.val h b x
     exact l
   · rw [ticketMass,if_pos own]
   exact fun c => individual v e height last short lo hi z stop (pastWide c (by omega)) live
-#print axioms closeGrant
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -264,7 +262,6 @@ theorem close36 (v : Population k n 35 x) (e : realization k x 35 h b xs)
   dsimp only at h
   rw [mass] at h
   exact h
-#print axioms close36
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -341,7 +338,6 @@ theorem sectorSum (xs : List (Cover.Mark (Fin n))) (y : Ticket) :
   unfold finalBatch
   rw [←sum_fiberwise_of_maps_to inside]
   exact sum_congr rfl fun live hl => by rw [eq live hl]
-#print axioms sectorSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -402,7 +398,5 @@ theorem pairPopulation (v : Population k n 35 x) (e : realization k x 35 h b xs)
     change 36+z.i-36=z.i;omega, pow_zero,sub_self,zero_mul,add_zero,div_one]
   rw [show (2:ℚ)^z.i=2^(z.i-1)*2 by rw [←pow_succ,Nat.sub_add_cancel pos]]
   ring
-#print axioms grantPopulation
-#print axioms pairPopulation
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

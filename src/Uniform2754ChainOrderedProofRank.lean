@@ -64,7 +64,6 @@ theorem notCenterAtSwitch (u : g ≤ 8)
   have q := size_mono u
   change size g ≤ 256 at q
   exact different (by omega) (by omega) (e.symm.trans start)
-#print axioms sendOnce
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 
@@ -132,6 +131,5 @@ theorem pairSend (z : Ticket × Ticket) (u : g ≤ 8) (pre : p.val+1+g < 44)
   refine ⟨e.le,?_⟩
   rw [if_neg (by omega),selectedBranch,nextSite,nextSite,linked z start e endp.le,linkedBit z e endp]
   rfl
-#print axioms pairSend
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

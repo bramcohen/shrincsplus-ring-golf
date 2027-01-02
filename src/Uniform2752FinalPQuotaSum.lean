@@ -44,9 +44,5 @@ theorem quotaSum_full_le_one (hq : 0 < Fintype.card H) :
     ∑ w ∈ univ.filter (fun w : Route n => full p w), quota p w ≤ 1 :=
   (quotaSum_full p hq).le.trans (quotaSum_le_one p)
 
-#print axioms quota_nonneg
-#print axioms quotaSum_le_one
-#print axioms quotaSum_full
-#print axioms quotaSum_full_le_one
 end
 end Short2755.Primary.RootGame.Alias29

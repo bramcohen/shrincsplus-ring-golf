@@ -10,17 +10,12 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 variable {N : ℕ}
 abbrev RateTable (N : ℕ) := ℕ → ℕ → Bool → Fin (N+1) → ℕ
@@ -62,7 +57,6 @@ theorem endCharge {k : ℕ} {i : Bool} {A : RateTable N} (J : TailTable) (D : �
     (Packed.branch u b.val n k L (contracted J A k):ℚ)/Packed.scale u b.val n D :=
   Packed.branchEq _ _ _ _ _ _ _ _ hd hL (invoiceEq J D hn cert)
 
-#print axioms endCharge
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

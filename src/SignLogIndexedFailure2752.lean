@@ -37,5 +37,4 @@ theorem failure_exact {entry tree s : MachineState} {h : Hash} {mark : Mark}
   refine ⟨reenter t,(ExitLink.steps (h := h) ((run.trans slots).trans resume)).weaken (by omega),?_⟩
   exact restored_scan sp ix' paid' more (Nat.succ_le_succ order) (congrArg Nat.succ len) ok data
 
-#print axioms failure_exact
 end Alias29.U2752.LogCap

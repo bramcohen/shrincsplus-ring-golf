@@ -109,8 +109,5 @@ theorem earlierAmount : amount i (fullEarlier T i) =
   intro b
   rw [←umean_add,←umean_add]
   exact umean_congr fun r => classify i T b r
-#print axioms earlierAmount
-#print axioms seamCases
-#print axioms startAtom
 end
 end Short2755.Primary.TrioCross

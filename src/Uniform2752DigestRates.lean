@@ -119,14 +119,5 @@ theorem reuse_le : pr (fun a => ∃ s, select mark fs a = some s ∧ used fs s) 
     unfold Alias29.multiplicity
     split_ifs <;> decide +kernel
 
-#print axioms floors
-#print axioms caps
-#print axioms skip_cap
-#print axioms floor_le
-#print axioms select_iff
-#print axioms blocked_le
-#print axioms non_skip
-#print axioms acceptance_le
-#print axioms reuse_le
 end
 end Uniform2752.Digest

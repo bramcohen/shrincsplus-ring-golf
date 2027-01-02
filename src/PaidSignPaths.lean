@@ -157,8 +157,4 @@ theorem Paths.run {sub : Submission} {i : Input sub.sizes .sign}
   unfold tape entry
   omega
 
-#print axioms Piece.bind
-#print axioms scan
-#print axioms Attempts.close
-#print axioms Paths.run
 end Alias29.U2752.PaidSign

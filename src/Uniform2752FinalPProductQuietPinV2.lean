@@ -1302,11 +1302,5 @@ theorem pinnedQuiet_sum_le (k : Fin 3) (z : Reentry.Core k)
     exact Finset.sum_congr rfl fun _ _ => by ring
   linarith [h1, h2, hfactor]
 
-#print axioms image_coreTl_univ
-#print axioms corePrefix4_eq_iff_div
-#print axioms fullQuietSet_lower_bounds
-#print axioms pinnedQuietSet_upper_bounds
-#print axioms fullQuietSet_quietHistory
-#print axioms pinnedQuiet_sum_le
 end
 end Uniform2754.ChainDetailed.Product

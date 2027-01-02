@@ -136,6 +136,4 @@ theorem Row.restart (b : Row s j n k) (pc : s.pc = h.seek)
   rw [show tests j+19+c = tests j+9+(10+c) by omega]
   exact enter.trans run
 
-#print axioms Row.resume
-#print axioms Row.restart
 end Alias29.U2752.Signer.Scan.Stores.Owner.Lazy

@@ -15,5 +15,4 @@ theorem wins_total :
     (words.map fun z => (z.2 : ℤ) * paidWord 4 0 z.1).sum = 16 * 13095 := by
   decide +kernel
 
-#print axioms wins_total
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

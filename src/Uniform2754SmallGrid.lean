@@ -59,6 +59,5 @@ theorem histogram {s k m : ℕ} {p : Plane} (ok : checkedPlane s p = true)
   simp only [Profile.R,Nat.cast_pow,Nat.cast_ofNat]
   exact (templateSigned s k m).trans (plane_eq ok k m)
 
-#print axioms histogram
 end
 end Uniform2754.Small.Packed.Dense

@@ -108,8 +108,6 @@ theorem componentEq (m : Fin 16) (p D j a x h r : ℕ)
     ring
   rfl
 
-#print axioms componentEq
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 
 theorem ticketEq (m : Fin 16) (p D j a : ℕ) (hD : D ≤ 8) (ha : D+a ≤ 22) :
@@ -215,7 +213,6 @@ theorem freeReverse (B b p D a : ℕ) (m : Fin 16) (hd : D ≤ 8) (ha : D+a ≤ 
       _root_.RadiusMini.Extended.jet B p D a m := by
   simp_rw [anyCount 22 b 8]
   exact paidReverse B p D a m hd ha
-#print axioms freeReverse
 end Joint.Long
 end LatePair
 end Duty

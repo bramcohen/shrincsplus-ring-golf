@@ -26,11 +26,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
-
-
 def liveLimit : ℕ → ℕ → ℕ
   | 0,0 => gridUnit * 45 / 10^19
   | 1,0 => gridUnit * 39 / 10^18
@@ -46,7 +41,6 @@ def passedLive (c s : ℕ) :=
 theorem price00 : passedLive 0 0 := by
   unfold passedLive
   decide +kernel
-#print axioms price00
 
 end WideFinal
 end

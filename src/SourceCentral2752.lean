@@ -34,7 +34,5 @@ theorem central_eq : centralCertificate = fusedCertificate := by
 theorem central_sound (h : centralCertificate = true) : DirectNumerators ∧ WalkNumerators :=
   fused_sound (central_eq.symm.trans h)
 
-#print axioms central_eq
-#print axioms central_sound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

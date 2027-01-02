@@ -23,7 +23,6 @@ local notation "D" => (fun k => goodDigest (F k) (o k))
 local notation "μ" => shared ν a F o w (2^26) q A D oth adv
 local notation "I" => Index92 a F o w q oth adv
 
-
 theorem highBands (hw : w ∈ tightTable) {v : ℚ} (hv : 1 ≤ v) (test : HighTail.Bands.checks v) :
     (μ).ev (weightedHigh a F o w q oth adv) ≤ v * HighTail.Bands.total w := by
   rw [Counter92.shared,jointLaw.ev]
@@ -45,6 +44,5 @@ theorem chargeBands (hw : w ∈ tightTable) {v : ℚ} (hv : 1 ≤ v) (test : Hig
   exact add_le_add (mul_le_mul_of_nonneg_left
     ((highBands ν a F o w q oth adv hw hv test).trans (mul_le_mul_of_nonneg_left (HighTail.Bands.budget w hw) (by linarith : 0 ≤ v)))
     (by decide +kernel)) hf
-#print axioms chargeBands
 end
 end Short2755.Primary.RootGame.CellChoice.Build

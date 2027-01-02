@@ -68,5 +68,4 @@ theorem useCubic_eq (cache : ℕ → CheckedCubic) (p : Pattern) (f i : ℕ) :
   · simp only [readCubic_eq,rawCubic,fastRanks_eq,List.map_map,Function.comp_def,kernel,c033]
   · rfl
 
-#print axioms useCubic_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

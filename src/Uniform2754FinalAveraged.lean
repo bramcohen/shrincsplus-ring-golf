@@ -70,6 +70,5 @@ theorem underAverage {room : ℚ} (fit : Fits room) (ok : 0 ≤ room+Draw2754.ga
       (RootGame.const _ _)
   · intro k h
     exact tsub_le_self.trans (c.other k h)
-#print axioms underAverage
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

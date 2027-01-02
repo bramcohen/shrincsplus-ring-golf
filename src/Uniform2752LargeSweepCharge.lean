@@ -33,6 +33,5 @@ theorem charge_split {E : X → X → Prop} {A U W R : Finset X} {f : X → Opti
     | some x =>
       by_cases hx : x ∈ U <;> simp [keep,hx,choice,eq]
 
-#print axioms charge_split
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

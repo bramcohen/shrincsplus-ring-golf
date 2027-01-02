@@ -77,8 +77,4 @@ theorem entry_le (u q early late k i F : Nat) (hu : 1 ≤ u) :
     rw [e]
     exact Nat.le_trans (root_le u q early late k i F) (ceil_le _ _ (dd_pos u q hu))
 
-#print axioms acc_div_le
-#print axioms ceil_le
-#print axioms root_le
-#print axioms entry_le
 end WarmCore.Intake.Light

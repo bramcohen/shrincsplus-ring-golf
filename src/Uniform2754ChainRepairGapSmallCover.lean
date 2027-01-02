@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Plan
 open Forest
 variable {j : ℕ} {i : Fin 63} {y : ℤ} {xs : Demand n}
@@ -66,7 +65,6 @@ theorem smallPriced (R : ℕ) (V : Finset Spot → ℚ)
       (single_le_sum (f:=fun a => Masks.ind (d.residualRun R a x z)) (fun _ _ => nn _) m)
   rw [show Masks.ind (d.beginAt x z)=0 from if_neg h]
   exact add_nonneg (sum_nonneg fun _ _ => nn _) (sum_nonneg fun _ _ => nn _)
-#print axioms smallPriced
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

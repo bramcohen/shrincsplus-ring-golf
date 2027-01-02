@@ -17,7 +17,6 @@ variable {K Msg : Type} [Fintype K] [Fintype Msg] [DecidableEq Msg]
     (ν : Law K) (a : K → Bad) (F : K → Frozen) (o : ∀ k, Ordinary (F k) (a k))
     (w : Row) (q : ℕ) (oth : K → ProbComp Bool) (adv : K → Adv Salt Msg Digest)
 
-
 theorem prefixAll {v u : ℚ} (hv : 1 ≤ v) (hu : 0 ≤ u)
     (budget : v*(323/1000)+u ≤ 1) (test : HighTail.Bands.checks v)
     (p : ℚ) (z : Row → ℚ) (pos : ∀ w ∈ tightTable, 0 ≤ z w)
@@ -47,6 +46,5 @@ theorem prefixAll {v u : ℚ} (hv : 1 ≤ v) (hu : 0 ≤ u)
   exact prefixWindow ν a F o w q oth adv hw low l h hv hu budget test p z (pos w hw)
     (means z hm w hw) b hb (Prefix.allocated u hu z hz hp out later w b hb)
     (inputs w hw low l h)
-#print axioms prefixAll
 end
 end Short2755.Primary.RootGame.CellChoice.Build

@@ -48,5 +48,4 @@ theorem fastEq (u b : ℕ) (B : Rates) (A : Arrivals) (k f lo n : ℕ) :
     simp only [quick,upperFast,exact,quickTail,upper]
   simp only [checkFast,checkCheap,h]
 
-#print axioms fastEq
 end Alias29.PairLite.Tape.P2Kernel.Tile.Mass

@@ -68,6 +68,5 @@ theorem row :
   apply umean_mono
   intro v
   simpa only [RootBudget.cost,fundsAt,partition] using localBound i v
-#print axioms row
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.CertifiedGuard

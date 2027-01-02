@@ -59,5 +59,4 @@ theorem Offer.actual (g : Offer s y (profile p) r h sa) (pr : Prior p d y)
     Verifier.pathQuotient _ (o.val j)
   rw [same j v src]
 
-#print axioms Offer.actual
 end Alias29.U2752.Signer.Scan.PathWire.Selected

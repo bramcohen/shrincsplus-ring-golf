@@ -104,6 +104,4 @@ theorem selected_counts {input : ShrincsGolf.Input legacy2752.sizes .sign}
     exact (out.frame a (by omega)).trans
       ((splitDone.frame a (by omega)).trans (done.frame a (by omega)))
 
-#print axioms keep_tokens
-#print axioms selected_counts
 end Alias29.U2752.LogCap.BootProof

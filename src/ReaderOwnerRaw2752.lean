@@ -74,9 +74,5 @@ theorem Access.root (a : Access p f s L e z h)
     rw [eq]
     exact ok
 
-#print axioms bothRows
-#print axioms Access.rows
-#print axioms Access.raw
-#print axioms Access.root
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel.OwnerLayer
 end

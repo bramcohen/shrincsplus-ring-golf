@@ -27,9 +27,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
 set_option Elab.async false
 set_option maxHeartbeats 10000000
 
@@ -60,8 +57,6 @@ theorem rearPacked5 (l : ℕ) (m : Mask) (ok : packedG5 l m) (a : Fin 4) : RearD
   intro e j h0 h1 h2
   rw [BatchMenu.DueWords.backRead 5 l m false e.val a.val j.val h0 h2 (ok e).1]
   exact (ok e).2 a j h0 h1 h2
-#print axioms frontPacked5
-#print axioms rearPacked5
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

@@ -24,5 +24,4 @@ theorem untouched (chain : Chain s p ys d) (valid : accessValid q 4 = true)
       exact node.nonzero (read.symm.trans zero)
     exact .cons atHead ((other_link valid atHead ne w).trans read) node (ih apart)
 
-#print axioms untouched
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

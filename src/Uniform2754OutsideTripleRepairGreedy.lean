@@ -63,6 +63,5 @@ theorem greedy {S : Finset (Fin n)} {b : ℕ} {s : Bool}
     omega
   exact Or.inl (by simp [keep,k])
 
-#print axioms greedy
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -35,9 +35,6 @@ theorem rank_coeff_le (q p : Pattern) (t : Word) (quiet : ∀ s ∈ q, s.1 = fal
       (rankPoly (q++p) t k f).coeff j := by
   rw [←rank_exact q p t quiet H,Polynomial.coeff_add]
   exact Nat.le_add_right _ _
-#print axioms rank_exact
-#print axioms rank_below
-#print axioms rank_coeff_le
 
 end
 end Alias29.U2754.BlockLift

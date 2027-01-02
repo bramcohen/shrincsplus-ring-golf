@@ -32,6 +32,5 @@ theorem identical (h : Draw) (e : ¬exception w p x h) :
   erw [pairInputs (s:=tree w (levels w)) 7 722181]
   rw [listsEqual w p x h e _ 0 _ _ (by omega),listsEqual w p x h e _ 1 _ _ (by omega)]
   rfl
-#print axioms identical
 end
 end Uniform2754.Calls.Wire.Opening

@@ -37,6 +37,5 @@ theorem Ledger.toP {B : Type} [Fintype B] {g : Load.Grid B} {c : Load.Charges}
     {x : Load.TableLaw g} {y : Load.HighLaw c} {a d : ℚ} (L : Ledger x y a d) : LedgerP x y a d :=
   ⟨L.pool, L.hd, L.mean, L.hc, L.nx, L.ny, L.localPrice⟩
 
-#print axioms Ledger.toP
 end
 end Short2755.Primary.RootGame.Alias29.External

@@ -52,6 +52,4 @@ theorem Below.shift (h : Below w B z) (pos : 0 < B) (k : Nat) :
   · exact h _
   exact pos
 
-#print axioms digitAdd
-#print axioms shiftDigit
 end Uniform2754.SideEval.Wide

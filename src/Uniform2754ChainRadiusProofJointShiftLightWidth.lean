@@ -24,6 +24,5 @@ theorem maskBound (k e l : ℕ) (h : k+e+l≤1) : topMask k e l ≤ looseMask k 
   · exact mask100
   · exact mask010
   · exact mask001
-#print axioms maskBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

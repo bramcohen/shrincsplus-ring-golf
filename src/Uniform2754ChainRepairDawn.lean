@@ -77,8 +77,6 @@ theorem outerShows {i j : ℕ} {x : ℤ}
   · right
     simp only [z,y,c,FrameOf.atSite,Geometry.orient,r,if_true,Geometry.same] at u ⊢
     omega
-#print axioms shows
-#print axioms outerShows
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

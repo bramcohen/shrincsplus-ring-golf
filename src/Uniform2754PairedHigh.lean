@@ -54,7 +54,5 @@ theorem fromLedger (h : JoinedPrices.Remaining) :
     largeBill (during (scaled bothRate)) ≤ 85/10^6 := by
   linarith only [original h.peaks]
 
-#print axioms original
-#print axioms fixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh

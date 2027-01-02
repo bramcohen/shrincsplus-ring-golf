@@ -61,6 +61,4 @@ theorem owner (walk : Walk z tree h mark i j) : OwnerWithDecode z tree h mark i 
   intro v ret
   exact close ret
 
-#print axioms close
-#print axioms owner
 end Alias29.U2752.LogCap.OwnerStart

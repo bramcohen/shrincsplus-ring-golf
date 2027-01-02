@@ -131,12 +131,5 @@ theorem KeptHead.allTrees (head : KeptHead r)
   · exact head.lowerTree .ht2
   · exact last
 
-#print axioms StageReturn.treeNumberEq
-#print axioms orderCells
-#print axioms Retained.routeWord
-#print axioms repeatDepth
-#print axioms StageReturn.merge
-#print axioms KeptHead.lowerTree
-#print axioms KeptHead.allTrees
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

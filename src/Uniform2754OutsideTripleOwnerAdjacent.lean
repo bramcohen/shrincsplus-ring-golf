@@ -88,6 +88,5 @@ theorem scheduleBound (supported : S.Supported k r W) (T : List ℕ)
   exact variableFee S.toll S.tollNN hj hn W supported.nn T
     (fun t ht => S.both supported (by have := pre t ht;omega) hn) sorted pre L ok
 
-#print axioms scheduleBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Schedule

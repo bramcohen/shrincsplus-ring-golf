@@ -154,6 +154,4 @@ theorem trace_le {Inv : Heap → Ledger → Prop} (B : Books l Inv)
   · refine ⟨by split_ifs <;> omega,by omega⟩
   · refine ⟨by rw [if_neg a1]; omega,by omega⟩
 
-#print axioms trace_step
-#print axioms trace_le
 end Alias29.U2752.LogHeap.Logical.Traverse

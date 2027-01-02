@@ -45,5 +45,4 @@ theorem initialState_keygen_getByte_data (submission : Submission)
       (by rw [hlk]; exact Or.inr (Or.inr (by omega))),
     haddr, getByte_writeBytesAsWords_eq _ _ _ hal8 hb8 j hj]
 
-#print axioms initialState_keygen_getByte_data
 end ShrincsGolfCandidate.S2795.Machine.Base

@@ -119,8 +119,4 @@ theorem paired {q : Word} (ptr : s.getReg .x4 = node) (step : field s 24 = w i)
   rw [e,(WordMem.extractWord32_replaceWord32_same _ _).2,truncate _ (by have := next.hi; omega)] at hi
   exact .pair pc (lo.trans step) (hi.symm ▸ next) left right
 
-#print axioms Prepared.current_span
-#print axioms Prepared.stop
-#print axioms advanced
-#print axioms paired
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch.Prefix

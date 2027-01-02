@@ -75,7 +75,5 @@ theorem sameKey (n t : ℕ) (a : State) (r i j : ℕ) (h : n+t=13) :
     rfl
   rw [mid,if_neg e,advance,if_neg e]
   rfl
-#print axioms splitChoices
-#print axioms sameKey
 end
 end Short2755.Primary.Trio.Track.Block.Flow

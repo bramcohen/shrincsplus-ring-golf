@@ -177,6 +177,4 @@ theorem siblings (a : Both h l g i s) (hash : Hash) :
   have := a.fits
   exact ⟨t,_,pre.trans tail,by omega,done⟩
 
-#print axioms Both.active
-#print axioms siblings
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch.Prefix

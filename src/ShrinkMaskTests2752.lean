@@ -20,7 +20,6 @@ theorem wide_of_fits
   rw [recover_digit h (by omega)]
   unfold wideDigit
   rw [show (3*k+f)%3 = f by omega, show (3*k+f)/3 = k by omega]
-#print axioms wide_of_fits
 
 theorem local_of_fits {x y z k f : Nat}
     (h : fits (localDigit mask B x y z) 18 = true)
@@ -31,7 +30,6 @@ theorem local_of_fits {x y z k f : Nat}
   unfold digit offers
   rw [if_pos ⟨hx,hy,hz⟩, recover_digit h (by omega)]
   simp only [localDigit, show (3*k+f)%3 = f by omega, show (3*k+f)/3 = k by omega]
-#print axioms local_of_fits
 
 theorem slice_of_fits {lo n : Nat} (h : fitsSlice mask B lo n = true)
     (bound : lo+n ≤ 9) : test B (offers mask B) lo n = true := by
@@ -55,7 +53,6 @@ theorem slice_of_fits {lo n : Nat} (h : fitsSlice mask B lo n = true)
     (List.mem_range.mp hk) (List.mem_range.mp hf)
   simp only [e]
   split <;> simp
-#print axioms slice_of_fits
 
 theorem coherent_of_fits (h : ∀ x, x < 9 → fitsSlice mask B x 1 = true) :
     coherentCheck (offers mask B) = true := by
@@ -86,6 +83,5 @@ theorem coherent_of_fits (h : ∀ x, x < 9 → fitsSlice mask B x 1 = true) :
     rw [h1]
     split <;> simp_all
   · rfl
-#print axioms coherent_of_fits
 
 end Alias29.PairLite.Tape.P1.MaskColumns

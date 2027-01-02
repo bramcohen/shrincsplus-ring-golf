@@ -9,8 +9,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
-
 namespace Mixed
 open _root_.Alias29.Radix
 variable (u b q k : ℕ) (p : Bool → ℕ) (m d : Mask) (f : Bits 4) (v : Bool)
@@ -47,7 +45,6 @@ theorem dropIdle (F : ℕ → ℚ) (l : populationSize k p ≤ q) :
   field_simp
   <;> ring
 
-#print axioms dropIdle
 end Mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

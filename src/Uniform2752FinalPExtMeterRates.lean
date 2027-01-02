@@ -151,8 +151,5 @@ theorem ext_reserve_step {x : ℚ} (lo : floorQ ≤ x) (hi : x ≤ 1) (small : A
     rw [pow_add, Nat.cast_add]
     nlinarith [key]
 
-#print axioms ActionRate.valid_of_grouped
-#print axioms actionTable2752_valid
-#print axioms ext_reserve_step
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeter

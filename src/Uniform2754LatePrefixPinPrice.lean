@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
@@ -73,8 +72,6 @@ theorem single_pin_price (z : LocalFacts k t u μ p D w) (h : Legal k w.x w.y w.
   unfold laneRate far
   split <;> rfl
 
-#print axioms pair_pin_price
-#print axioms single_pin_price
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

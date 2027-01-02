@@ -198,5 +198,4 @@ theorem opp (r₁ : RootHit l I H t) (r₂ : RootHit l J H u) (lk : Links l H)
     simp only
     rw [lo,hi]
 
-#print axioms opp
 end Alias29.U2752.LogHeap.Logical

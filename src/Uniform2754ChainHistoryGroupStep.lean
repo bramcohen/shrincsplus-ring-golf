@@ -49,6 +49,5 @@ theorem groupedStep {X : Type} {u b : ℕ} (hu : Width u) (p : X → Path)
   obtain ⟨R,c,k⟩ := ok s hs i hi
   exact (toRows symm nz c t).trans k
 
-#print axioms groupedStep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Group

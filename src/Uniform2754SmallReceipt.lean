@@ -59,6 +59,5 @@ theorem scalar_step [DecidableEq H] (u b : ℕ) {d : ℚ} {T : ℕ → ℚ} {G :
     (size s .one) (size s .two) (Fintype.card H-size s .center)
     (by omega) hr hd (nr _ hk) (price _ hk _ (by omega))
 
-#print axioms scalar_step
 end
 end Uniform2754.Small

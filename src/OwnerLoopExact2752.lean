@@ -93,7 +93,4 @@ theorem matched (q : Hash) (site : Site b r) (pc : s.pc = loc b r)
     rw [call.input] at asked
     exact join (steps call.prep) (join asked (steps st))
 
-#print axioms Run.trans
-#print axioms matched
-
 end Alias29.U2752.OwnerLoop

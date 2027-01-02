@@ -71,7 +71,5 @@ instance (b p : ℕ) : Decidable (denseStep b p) := by unfold denseStep; infer_i
 
 theorem denseTable : ∀ b : Fin 40, ∀ p : Fin 40, denseStep b.val p.val := by decide +kernel
 theorem denseInitial : 64 * denseFee 0 0 ≤ scale := by decide +kernel
-#print axioms denseTable
-#print axioms denseInitial
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

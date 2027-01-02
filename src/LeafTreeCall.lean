@@ -82,7 +82,4 @@ theorem signer {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getReg .x11 = 0)
   obtain ⟨t,last,p⟩ := setup done out.ra (out.regs _ (by decide)) out.saved (out.index.trans zero)
   exact ⟨t,join (join (steps (m := .sign) first) all) (steps last),p⟩
 
-#print axioms keygen
-#print axioms signer
-#print axioms AtPorts.written
 end Alias29.U2752.LeafAll

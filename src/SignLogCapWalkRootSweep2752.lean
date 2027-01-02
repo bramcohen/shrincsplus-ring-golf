@@ -168,8 +168,4 @@ theorem sweep (pc : s.pc = loc l.seek 38) (st : RootState s 0x101040 step)
         ⟨fun h => absurd h zero,fun _ => ?_⟩
       exact ⟨rfl,x20⟩
 
-#print axioms scan_call
-#print axioms RootState.keep
-#print axioms root_write
-#print axioms sweep
 end Alias29.U2752.LogCap.OwnerWalk.RootSweep

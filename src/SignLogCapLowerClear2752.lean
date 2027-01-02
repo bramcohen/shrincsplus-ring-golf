@@ -61,8 +61,4 @@ theorem clearBoth (pc : s.pc = 0x3be8) (layout : Layout s p q) :
     emptyBank _ layout.leftValid (fun j hj => out.zero j hj _ (.inl rfl)),
     emptyBank _ layout.rightValid (fun j hj => out.zero j hj _ (.inr rfl))⟩
 
-#print axioms shifted_injective
-#print axioms half
-#print axioms emptyBank
-#print axioms clearBoth
 end Alias29.U2752.LogHeads

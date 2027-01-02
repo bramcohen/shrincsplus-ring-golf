@@ -90,11 +90,4 @@ theorem Local.terminates (paths : Local s h x) :
     (evalWithAnswerFn h (s.run .sign x)).cycles < CYCLE_LIMIT :=
   lt_of_le_of_lt paths.run.2 totals.2.2.2
 
-
-#print axioms bounds
-#print axioms Loop.close
-#print axioms Local.close
-#print axioms totals
-#print axioms Local.run
-#print axioms Local.terminates
 end Alias29.U2752.LogCap.Reserve

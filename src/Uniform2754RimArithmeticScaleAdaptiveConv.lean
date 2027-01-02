@@ -89,5 +89,4 @@ theorem conv_powers (x y : ℤ) : conv (powers x) (powers y) = powers (x+y) := b
   unfold powers
   ring
 
-#print axioms exchange
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive

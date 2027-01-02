@@ -50,6 +50,5 @@ theorem fundedSlips21 {D : Finset Query} (lower : K → ProbComp (Seed D)) (g : 
   · linarith only [ordinarySlip,ordinaryCap]
   · linarith only [highSlip,highCap]
   · linarith only [highSlip,ordinarySlip,total]
-#print axioms fundedSlips21
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

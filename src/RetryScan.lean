@@ -61,6 +61,5 @@ theorem ordinaryFailure (o : Ordinary F a) :
     1-CountCert.play F unitPay (2^26) ≤ 1/2^389 := by
   apply le_trans _ perRequest
   exact sub_le_comm.mp (lower o _ {} (clean_empty a) 26 (by decide))
-#print axioms ordinaryFailure
 end
 end Short2755.Primary.RootGame.RetryBudget

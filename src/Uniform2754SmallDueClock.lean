@@ -70,7 +70,6 @@ theorem permits {m : Mask} (ok : finalMass g u 8 m r ≠ 0) : allowed (shape g) 
     exact (openAt pay e).1 rfl
   rintro ⟨a,x,t,e⟩
   exact (openAt pay e).2 rfl
-#print axioms permits
 end Early
 end Cohorts
 end Seam.PhysicalSum.Bands

@@ -866,13 +866,5 @@ theorem hfeeAt_prod (k : Fin 3) (i : Fin 28) (θ : ℚ) (hθ : 0 ≤ θ) :
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [mul_div_right_comm, rootFiber_card_div_bucket k j]
 
-#print axioms ZProd_nonneg_root
-#print axioms sum_prodSiteShare_le_one
-#print axioms nuLawProd
-#print axioms siteRawScore_eq_zero_of_prodSiteShare_zero
-#print axioms rootFiber_card_div_bucket
-#print axioms fee1_nuLawProd_eq
-#print axioms ev_nuLawProd_ZProd_eq
-#print axioms hfeeAt_prod
 end
 end Uniform2754.ChainDetailed.Product

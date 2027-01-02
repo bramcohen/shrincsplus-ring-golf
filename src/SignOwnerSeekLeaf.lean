@@ -65,7 +65,4 @@ theorem scan (q : Hash) (v : Prepared h s c j) (lo : 1 < j) (hi : j < h.count)
   · exact .inr ⟨lead,⟨after.restore (.fresh next),lo,by omega,miss.pc,miss.ptr⟩,_,next⟩
   · exact .inl (lead.finish (after.hit lo hi out d))
 
-#print axioms Request.leaf
-#print axioms Request.child
-#print axioms scan
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap.Seek

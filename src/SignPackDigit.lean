@@ -91,9 +91,4 @@ theorem rejected (pc : s.pc = 0x68e4) (h : room s) (width : (s.getReg .x6).toNat
   rw [Split.ResultAt, if_neg (mt (checked_iff s lim).mp (not_lt.mpr tooBig))] at r
   exact r
 
-#print axioms run
-#print axioms rejected
-#print axioms Output.bit
-#print axioms Output.high_nat
-#print axioms Output.frame
 end Alias29.U2752.Signer.PackDigit

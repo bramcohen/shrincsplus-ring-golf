@@ -80,7 +80,4 @@ theorem endRun (pc : s.pc = loc h.seek 39)
   rw [both.step] at inc
   exact ⟨t, (run.trans test).trans step, destPC, stored, inc⟩
 
-#print axioms skipRun
-#print axioms foundRun
-#print axioms endRun
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Deep

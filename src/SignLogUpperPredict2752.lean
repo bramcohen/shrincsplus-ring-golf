@@ -106,9 +106,4 @@ theorem Predicts.search (P : Predicts l I h o f A) (a : Entry l I c s) (front : 
   change k + c.L.steps ≤ z.L.steps at cap
   omega
 
-#print axioms energy_start
-#print axioms energy_end
-#print axioms energy_step
-#print axioms Predicts.reach
-#print axioms Predicts.search
 end Alias29.U2752.LogHeap.Logical.Upper

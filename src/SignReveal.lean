@@ -379,6 +379,5 @@ theorem run (l : Lower) (pc : entry.pc = l.start)
   intro p hp
   exact (frame _ hp).trans (mem _)
 
-#print axioms run
 end Lower
 end Alias29.U2752.Signer.Scan.Reveal

@@ -71,6 +71,5 @@ theorem suffixStable (a : Bucket n) (i : Fin n) (x y : Ticket) (h : fixed k m x 
 theorem kept {a : Bucket n} (h : deepAt j k n a r) : suffix k m r a = 1 :=
   if_pos fun t _ hi => h.1.1 t hi
 
-#print axioms suffixStable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Owner

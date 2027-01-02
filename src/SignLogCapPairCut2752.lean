@@ -27,7 +27,6 @@ theorem headed_x16 {s t : MachineState} {a : BitVec 256} {l r : Word} (data : Pa
     BinOp.eval, data.x13, data.x14]
   rfl
 
-
 theorem atInsert (h : Hash) (pc : s.pc = loc l.seek 90)
     (pair : PairReady s) (table : HT3.Matched.Table s n m) :
     ∃ w, Prefix image h ownerStop s w 42 ∧ TracePrefix h ownerStop s w 42 [request s] ∧

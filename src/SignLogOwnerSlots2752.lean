@@ -69,7 +69,4 @@ theorem stored_typed
     exact triple pads (eq i) (lt_of_lt_of_le (path i).isLt (field_size _ _))
   exact ⟨_,_,_,_,k,head.attach path,entry,total _,ready,prof,OwnerCodec.Head.join common tail⟩
 
-#print axioms stored_zero
-#print axioms stored_slot
-#print axioms stored_typed
 end Alias29.U2752.Signer.Scan.PathWire

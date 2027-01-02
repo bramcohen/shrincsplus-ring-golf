@@ -115,8 +115,4 @@ theorem pointer_eq (p : W) :
   change (((0x3608 + p.toNat * 2 ^ 6 % 2 ^ 64) % 2 ^ 64 + p.toNat * 2 ^ 3 % 2 ^ 64) % 2 ^ 64) = _
   omega
 
-#print axioms shape
-#print axioms controls
-#print axioms slot_eq
-#print axioms pointer_eq
 end Alias29.U2752.VerifyChains.Fold

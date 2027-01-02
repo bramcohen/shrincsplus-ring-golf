@@ -46,7 +46,6 @@ theorem radixBin (i : ℕ) :
   · simp only [if_pos h,radixDifference]
   · simp [h]
 
-
 theorem certifyCounts (i : ℕ) (a : ℕ → ℤ) (hk : k+r≤q)
     (h : ∀ x : Fin (q+1), (∑ n ∈ range (q+1), (a n:ℚ) * (x.val:ℚ)^n) =
       rankBuckets t (differenceAt (evalCDF x.val t b q k r)) i)
@@ -58,6 +57,5 @@ theorem certifyCounts (i : ℕ) (a : ℕ → ℤ) (hk : k+r≤q)
   rw [show k+r+(q-k-r)=q by omega] at eq
   exact eq.symm
 
-#print axioms certifyCounts
 end
 end Short2755.Primary.Trio.Track.Sibling

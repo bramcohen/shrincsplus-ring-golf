@@ -76,7 +76,5 @@ theorem lastEq {x : Phys} {v w : Path} (eq : trace x v = trace x w)
   have hw := (echoReal x w (t.symm.trans a)).1
   rw [lowPos,lowPos,lastBit,lastBit]
   exact ⟨hv.1.1.trans hw.1.1.symm,hv.2.trans hw.2.symm⟩
-#print axioms traceReal
-#print axioms lastEq
 end
 end Short2755.Primary.Trio.Track

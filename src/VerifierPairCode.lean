@@ -53,8 +53,4 @@ theorem branch {s : MachineState} {l : Fin 4} (pc : s.pc = 9592)
   rw [count]
   rcases shape l with ⟨p,_,odd⟩|⟨p,_,odd⟩ <;> rw [p,odd] <;> rfl
 
-#print axioms sixAt
-#print axioms paddedAt
-#print axioms layout
-#print axioms branch
 end Alias29.U2752.Verifier.Pairs

@@ -79,9 +79,5 @@ theorem copied {a : MachineState} {v : ℕ → Node}
   dsimp only [children]
   rw [y,x,l,r,data _ hi,data _ (by omega)]
 
-#print axioms childOrder
-#print axioms route
-#print axioms address
-#print axioms copied
 end RowRead
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

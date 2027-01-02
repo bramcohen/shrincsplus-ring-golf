@@ -37,7 +37,4 @@ theorem SavedSlots.scan (slots : SavedSlots k r s) (keep : Stores.OwnerOffer.Bat
     SavedSlots k r t :=
   slots.menu (fun x hx => keep x (by omega))
 
-#print axioms SavedSlots.seek
-#print axioms SavedSlots.menu
-#print axioms SavedSlots.scan
 end Alias29.U2752.Signer.Scan.PathWire

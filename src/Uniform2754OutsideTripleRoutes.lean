@@ -90,7 +90,5 @@ theorem routeRest (hj : j ≤ 27) (n : ℕ) :
   unfold Masks.ind
   split_ifs <;> simp_all
 
-#print axioms routePin
-#print axioms routeRest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -72,10 +72,6 @@ theorem sweep_le (ok : fits h F) (d : ℕ) (lo : 0 < d) (hi : d ≤ 45) :
     rw [Nat.succ_sub_one,sweep_eq ok m hi]
     exact templates_le h m F
 
-#print axioms block_valid
-#print axioms terminal
-#print axioms sweep_eq
-#print axioms sweep_le
 end RouteDigits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

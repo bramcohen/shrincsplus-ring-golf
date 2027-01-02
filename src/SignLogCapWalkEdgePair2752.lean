@@ -819,6 +819,4 @@ theorem edge_pair_indexed
       (by unfold Budget.fuel Budget.blocks Ticket.fee; omega) ?_
     exact legAll.path.imp (fun _ eq => .inl (eq ▸ retExit))
 
-#print axioms edge_pair_deep
-#print axioms edge_pair_indexed
 end Alias29.U2752.LogCap.OwnerWalk

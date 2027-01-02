@@ -159,8 +159,4 @@ theorem Inserted.links (out : OwnerMatched.Inserted b i s t a n m) (h : Table s 
     show ((slot s).toNat+20)%8 / 4 = 1 by omega]
   exact ⟨out.record.left,out.record.right⟩
 
-#print axioms Inserted.links
-#print axioms scan
-#print axioms insert
-
 end Alias29.U2752.OwnerMatched

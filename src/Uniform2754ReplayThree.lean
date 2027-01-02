@@ -25,7 +25,5 @@ theorem threePrice :
     Uniform2754.scale * (tableCost (replayPrice three true) * 10^6) ≤ 3107874138/10^5 := by
   decide +kernel
 
-#print axioms threePrice
-#print axioms threeOK
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Policy

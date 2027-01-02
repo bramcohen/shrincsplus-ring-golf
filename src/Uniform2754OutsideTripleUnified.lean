@@ -33,13 +33,5 @@ theorem correctedSlippage (price : Fin 44 → Rates)
   rw [residualSplit] at res
   linarith only [q,ord,res]
 
-#print axioms currentCeilings
-#print axioms correctedSlippage
-#print axioms Repair.offerCost
-#print axioms Repair.allTagged
-#print axioms Repair.syntheticPins
-#print axioms Repair.wholeRepair
-#print axioms Window.bookedPrice
-#print axioms Parity.word
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

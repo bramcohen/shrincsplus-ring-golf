@@ -33,6 +33,5 @@ theorem averageLayout (run : RawTable → ℚ) (pay : (Packet → List ℕ) → 
   apply le_trans _ (layoutBound layouts id pay nn)
   exact aggregate unpackCoefficients run pay
     (fun a => ∏ i, packetWeight (packetGroup i) (a i)) fieldCount layoutDensity cost
-#print axioms averageLayout
 end
 end Alias29.U2754.Images

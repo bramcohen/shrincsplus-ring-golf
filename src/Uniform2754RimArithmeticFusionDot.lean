@@ -89,5 +89,4 @@ theorem product_ok {n w c f : ℕ} {q : Seq} {x : Data} {p : Pattern}
     Finset.mul_sum,toList]
   simp only [poolPoly_coeff,Cap.kernel,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,mul_assoc]
 
-#print axioms product_ok
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

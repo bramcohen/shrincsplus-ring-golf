@@ -47,6 +47,5 @@ theorem allPrices (z : Row → ℚ) (hz : compatible z)
   have side := mul_le_mul_of_nonneg_left out (sub_nonneg.mpr b)
   unfold AllRows.outside at side
   linarith only [discount w r h,hz w r h,main,side,c]
-#print axioms allPrices
 end
 end Short2755.Primary.RootGame.Focus

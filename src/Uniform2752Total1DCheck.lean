@@ -542,12 +542,4 @@ theorem check1D_sound (b n T tn zn e : ℕ) (h : check1D b n T tn zn e = true) :
       _ ≤ _ := hfin
   exact le_of_mul_le_mul_right hmul hW0
 
-#print axioms rowT_dom
-#print axioms rowB_wab
-#print axioms psiAux_dom
-#print axioms psi1DU_dom
-#print axioms mulAux_dom
-#print axioms pow1DU_dom
-#print axioms check1D_sound
-
 end ShrincsGolfCandidate.Match.Num

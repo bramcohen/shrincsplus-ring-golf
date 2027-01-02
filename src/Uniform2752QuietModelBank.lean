@@ -29,6 +29,5 @@ theorem modelRecurV2_bank (k : Fin 3) (q : ℕ) (Oe : ExactOffers) (hO : OffersO
   modelRecurV2 k q Oe hO (bankG q) (fun s _ r _ => bankG_nonneg q s r)
     (hGV2_final k q (bankG q) (fun s _ r _ => le_rfl))
 
-#print axioms modelRecurV2_bank
 end
 end Uniform2754.ChainDetailed.Product

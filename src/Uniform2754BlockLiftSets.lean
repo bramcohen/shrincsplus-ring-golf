@@ -55,8 +55,6 @@ theorem subset_lift (H d : ℕ) (a b : R) (s : Finset I) :
   apply sum_congr rfl
   intro i _
   split <;> simp [nsmul_eq_mul,weight,mul_assoc]
-#print axioms fixed_set
-#print axioms subset_lift
 
 end
 end Alias29.U2754.BlockLift

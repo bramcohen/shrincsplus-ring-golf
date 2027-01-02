@@ -53,7 +53,4 @@ theorem segment (e : DrawEntry.Entry s a l p) (r : Unpack.Records s w) (h : Hash
   intro u v d
   exact (FixedSegment.next ⟨v,d⟩).weaken (Nat.zero_le _) (Nat.zero_le _)
 
-#print axioms bind
-#print axioms with_remaining
-#print axioms segment
 end Alias29.U2752.Verifier.FirstPlain

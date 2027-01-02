@@ -52,6 +52,5 @@ theorem splitAt {P : _root_.Alias29.U2754.DigestP.Point} (u : Spec P) (j : Place
       have z : u.m.law.wt j = 0 := dead u.key j hj
       simp [z]
   | cons _ _ ih => simp only [Draw2754P.collect];exact ih _ _
-#print axioms splitAt
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

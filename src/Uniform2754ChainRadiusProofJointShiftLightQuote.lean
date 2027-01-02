@@ -15,40 +15,23 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
 
-
 set_option maxHeartbeats 4500000
-
-
-
 
 open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open PhysicalSum.ChainRim.PackedRow.MenuDP
 
-
 set_option maxHeartbeats 7500000
 set_option maxRecDepth 44000
 
-
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
 
-
-
-
-
-
 open Wide.History2754.Draws
-
-
 
 def quoteFees (R n : ℕ) (d : Fin 4) (l : Mask) (r b s A : ℕ) : OwnerFee :=
   fun p t a D k => topDiv (joinedTable r n d l s b A p t a D k) R (LatePair.Joint.common (2^500) n)
@@ -64,7 +47,6 @@ theorem quoted (R n : ℕ) (d : Fin 4) (w : Window) (s : ℕ) (m : Mask) (r L : 
   rw [quoteFeesEq]
   exact cutCube _ _ _ _ _ _ _ _ ok
 
-#print axioms quoted
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

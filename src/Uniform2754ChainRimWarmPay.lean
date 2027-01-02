@@ -74,8 +74,6 @@ theorem priced :
   refine sum_le_sum ?_
   intro i _
   rcases shape i with ⟨a,c,_⟩|⟨a,c,_⟩|⟨a,c,_⟩ <;> omega
-#print axioms priced
-#print axioms quotedAt
 
 theorem mediumStep (l m t c j : ℕ) :
     atRates l (m+1) t c j = atRates l m t c j + atRates l m t c (j+1) / 512 := by

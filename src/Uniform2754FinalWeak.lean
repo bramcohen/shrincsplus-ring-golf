@@ -53,7 +53,5 @@ theorem retry_limit {q : ℕ} (low : 1 ≤ q) {x : ℚ} (once : 1-x ≤ 1/2^272)
   have l : (1:ℚ) ≤ q := by exact_mod_cast low
   linarith only [z,c,b,l,floor_allowance q]
 
-#print axioms early_limit
-#print axioms retry_limit
 end
 end Short2755.Primary.RootGame.Alias29.External.Final2754

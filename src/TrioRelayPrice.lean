@@ -48,6 +48,5 @@ theorem chargeRelays :
     amount 6 (fullEarlier lawTrim 6) + amount 7 (fullEarlier lawTrim 7) + amount 8 (fullEarlier lawTrim 8) ≤
     amount 6 (ordinaryEarlier 6) + amount 7 (ordinaryEarlier 7) + amount 8 (ordinaryEarlier 8) + 46/10^7 := by
   linarith only [relayAllowance 6 (by decide),relayAllowance 7 (by decide),relayAllowance 8 (by decide),relaySum]
-#print axioms chargeRelays
 end
 end Short2755.Primary.TrioCross

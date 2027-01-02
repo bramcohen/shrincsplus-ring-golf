@@ -23,6 +23,4 @@ theorem Execution.charge_compressions_le {r : Execution} {C K cycles blocks : Na
 theorem Execution.charge_exit (r : Execution) (cycles blocks : Nat) :
     (r.charge cycles blocks).exit = r.exit := rfl
 
-#print axioms Execution.charge_cycles_le
-#print axioms Execution.charge_compressions_le
 end ShrincsGolf.Riscv

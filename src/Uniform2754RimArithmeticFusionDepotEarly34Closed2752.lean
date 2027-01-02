@@ -16,5 +16,4 @@ def table : Moments := Cap.lookup 3 n grid
 def demand : Need := (fun c _ => c < 6)
 def store : Shelf := shelf n w table
 theorem available : ∀ z ∈ domain, ∀ j ≤ n, shelf n w table z.1 j = store z.1 j := fun _ _ _ _ => rfl
-#print axioms available
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion.ClosedEarly34.Depot

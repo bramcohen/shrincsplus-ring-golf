@@ -59,6 +59,4 @@ theorem Walk.triples {p : Place} {t : MachineState} (w : Walk p t) (bound : w.Bo
   obtain ⟨path,eq⟩ := w.fields bound
   exact ⟨path,fun i => ⟨triple z (eq i).1 (lt_of_lt_of_le (path i).isLt (field_size _ _)),(eq i).2⟩⟩
 
-#print axioms initial_zero
-#print axioms Walk.triples
 end Alias29.U2752.Signer.Scan.PathWire

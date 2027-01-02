@@ -22,5 +22,4 @@ theorem cube_input (A : WarmCore.Cube) (q k i N : Nat) (hq : q ≤ 28) (hk : k +
     exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.choose_le_choose n (by omega)))
   · exact Finset.sum_le_sum_of_subset (Finset.range_mono hN)
 
-#print axioms cube_input
 end WarmCore.Intake.Light

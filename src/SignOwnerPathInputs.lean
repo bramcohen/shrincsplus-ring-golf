@@ -66,7 +66,6 @@ theorem source_at (e : Earlier p s) (r : Nat) (ps : Pairs) (i : Fin 36) :
   obtain ⟨x,hx⟩ := witness
   rwa [source_eq hx]
 
-#print axioms source_eq
 end OwnerCodec.Earlier
 
 namespace Attached.Route.Records
@@ -106,6 +105,5 @@ theorem path_eq {f : Records p a old d s} (small : f.Bounded) {ys : OwnerCodec.P
     Verifier.pathQuotient _ (f.siblingValue i)
   rw [same]
 
-#print axioms path_eq
 end Attached.Route.Records
 end Alias29.U2752.Signer.Scan

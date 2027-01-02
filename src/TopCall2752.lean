@@ -132,10 +132,4 @@ theorem Code.ports (c : Code im base) (pc : s.pc = base + 0x10) :
       if a = 0xb2010 then replaceWord32 (s.getMem 0xb2010) 0 1 else s.getMem a) = _
     rw [if_neg h₁, if_neg h₀]
 
-#print axioms keygen
-#print axioms signer
-#print axioms Code.call
-#print axioms Leaves.seed
-#print axioms keygen_leaves
-#print axioms Code.ports
 end Alias29.U2752.TopCall

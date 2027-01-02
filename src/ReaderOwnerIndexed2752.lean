@@ -86,11 +86,5 @@ theorem selectedRead (read : ReadsAtoms p f a) (pos : (s.getMem 4320).toNat = Al
   obtain ⟨l,r⟩ := selectedRep read pos o loads high w k
   exact tipRead read pos o l r
 
-#print axioms nonceByte
-#print axioms selectedByte
-#print axioms quarterRep
-#print axioms halfRep
-#print axioms selectedRep
-#print axioms selectedRead
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel
 end

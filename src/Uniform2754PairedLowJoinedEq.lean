@@ -30,5 +30,4 @@ theorem joinedStepEq (u b q D : ℕ) (B : Rates) :
     rw [joinedEq registered registered_ok]
     simpa only [v,cx,cy,cz] using bundleEq registered B u b q D f v hv pv
   rfl
-#print axioms joinedStepEq
 end Alias29.PairLite.Tape.P1

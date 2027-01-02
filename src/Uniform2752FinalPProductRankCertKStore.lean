@@ -131,8 +131,6 @@ theorem checkFromStoreK_sound (Bt Bs sh m kLo kHi : ℕ) (L : StoreK)
     rw [decodeK_evK Bs _ _ (getD_of_all _ [] rfl _ i hb)]
     simp
 
-#print axioms checkFromStoreK_sound
-
 /-- The `(kIdx, outR)` groups that `checkFromAcc` runs over, in its order. -/
 def groupList (sh targetM kLo kHi : ℕ) : List (ℕ × ℕ) :=
   (List.range (kHi + 1 - kLo)).flatMap fun kIdx =>
@@ -155,8 +153,5 @@ theorem checkFromStoreK_of (Bt Bs sh m kLo kHi : ℕ) (L : StoreK)
   unfold checkFromStoreK
   simp only [Bool.and_eq_true, decide_eq_true_eq]
   exact ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩
-
-#print axioms checkFromAcc_eq_groups
-#print axioms checkFromStoreK_of
 
 end Uniform2754.ChainDetailed.Product.RankCert

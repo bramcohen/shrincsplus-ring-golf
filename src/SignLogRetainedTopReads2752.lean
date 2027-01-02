@@ -57,9 +57,5 @@ theorem StaticCopy.modulusAt (copy : StaticCopy r v)
     bv_ofNat_toNat_of_lt (ok.2.1.trans_lt (by decide))] at keys
   exact keys
 
-#print axioms RequestFields.headerAt
-#print axioms RequestFields.pointer
-#print axioms RequestFields.parentAt
-#print axioms StaticCopy.modulusAt
 end Alias29.U2752.SignerLog.HT3Walk
 end

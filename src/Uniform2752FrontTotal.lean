@@ -56,8 +56,4 @@ theorem main_total (r : Nat)
       show (21 * (h - min i CUT) + c) % 21 = c by omega]
   · rw [if_neg hm, if_neg hm]
 
-#print axioms term_room
-#print axioms total_room
-#print axioms main_total
-
 end Uniform2752FrontTotal

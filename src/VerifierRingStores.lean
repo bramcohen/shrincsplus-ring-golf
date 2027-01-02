@@ -82,5 +82,4 @@ theorem run {a : Uniform2752.Digest.Accepted} (loc : Locate.Located a z)
   exact ⟨_, ⟨q.code, q.tables.keep mem, q.run.trans st, rfl, q.base, q.regs, q.keep.trans mem⟩,
     saved.trans (expected_eq_output loc d)⟩
 
-#print axioms run
 end Alias29.U2752.Verifier.RingDigits

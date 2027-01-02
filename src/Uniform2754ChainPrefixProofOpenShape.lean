@@ -46,7 +46,6 @@ theorem sideContinued (v : SideDescription k n i x H rates T A)
     (mul_le_mul_of_nonneg_right (sideCost u) (prod_nonneg fun _ _ => chainNN _ _)))
   exact probMono (fun b h => ⟨sub b h.1,h.2⟩)
 
-
 theorem sideShape {h : ℕ} {xs : Demand n} {p : Tapes (Fin n)} (v : SideDescription k n i x H rates (owners xs) A)
     (e : Listed (firstFrame k x i) p (i+1) h xs)
     (hh : h≤11) (last : i+h≤46)
@@ -71,8 +70,6 @@ theorem sideShape {h : ℕ} {xs : Demand n} {p : Tapes (Fin n)} (v : SideDescrip
   apply probMono
   exact fun b g => ⟨g.1,((GapReceipt.shapeIff (w:=Event.path k x) (i:=i) k b e hh).mp g.2).2⟩
 
-
-#print axioms sideShape
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

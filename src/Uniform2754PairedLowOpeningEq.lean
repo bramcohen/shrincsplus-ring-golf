@@ -22,6 +22,5 @@ theorem conclude {t : LowRow.Table} (h : ∀ q, 7≤q → q≤28 → ReplayAt t 
   intro k q a b
   obtain ⟨D,C,K,e,p⟩ := h q a b
   exact fromChosen e k _ (p k)
-#print axioms conclude
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedLow

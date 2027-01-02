@@ -76,9 +76,4 @@ theorem Scanned.frames (run : Scanned s t u v xs) (root : s.getReg .x4 = 0x10104
     (f : PairedInventory h c s t) : PairedInventory h c u v :=
   off_frames (run.off root).1 (run.off root).2 f
 
-#print axioms off_frames
-#print axioms off_store
-#print axioms Scanned.off
-#print axioms OffCursor.start
-#print axioms Scanned.frames
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

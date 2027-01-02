@@ -344,8 +344,4 @@ theorem signer_readout (kg vf : Image) (sk : SecretKey) (msg : Message) (h : Has
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,bound,_,r,front,a,_⟩ := signer_after_append64 kg vf sk msg h
   exact a.readout r front (bound.trans (by decide))
 end
-#print axioms CallTrace.of_run
-#print axioms AfterAppend.readout
-#print axioms keygen_readout
-#print axioms signer_readout
 end Alias29.U2752.HT3.Launch.Group

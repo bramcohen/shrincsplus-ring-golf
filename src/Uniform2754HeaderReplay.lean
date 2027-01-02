@@ -83,6 +83,5 @@ theorem fromDraws {q : ℕ} (t : Trial I q) {w : Row} {r : ℚ} (h : (w,r) ∈ A
   exact funded2754 t w r h low edge (window t.tape.toLaw (liftScore x) h total hd
     (fun j i => mul_nonneg ratio_pos.le (nn j i)) first (joint_scale _ _ joint) t.tape.mx other z
     point reg heavy) he p pay
-#print axioms fromDraws
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754

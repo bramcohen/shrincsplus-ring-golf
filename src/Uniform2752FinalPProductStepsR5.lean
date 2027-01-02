@@ -708,14 +708,6 @@ theorem state_dest_eq_nextState {H : Type} [Fintype H] [DecidableEq H]
       Uniform2754.ChainActive.counts pk from rfl, hcen_eq]
   try rfl
 
-#print axioms value_zero_le_prefix_prod
-#print axioms one_le_prefix_rho_drop
-#print axioms drop_sector_leaf_le
-#print axioms scaleBill_gen
-#print axioms oneProfile_gen
-#print axioms kind_after_ordStatus
-#print axioms state_dest_eq_nextState
-
 end StepsR
 end
 end Uniform2754.ChainDetailed.Product

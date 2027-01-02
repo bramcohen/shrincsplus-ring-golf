@@ -70,6 +70,5 @@ theorem missMean :
   rw [umean_add,umean_mul_left,Draw2754P.unit,freq_eq]
   ring
 
-#print axioms missMean
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P

@@ -47,7 +47,5 @@ theorem pooled {lo hi direct : ℚ} {P : Plan}
     ∃ room, Fits room ∧ 0 ≤ room + Draw2754.gain := by
   refine ⟨_,replayFits ok price h low high,?_⟩
   linarith only [pool]
-#print axioms charges
-#print axioms pooled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins

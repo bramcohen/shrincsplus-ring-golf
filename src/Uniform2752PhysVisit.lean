@@ -117,7 +117,6 @@ structure Priced (A F : ℕ → ℝ) (u : ℝ) : Prop where
     ∀ X : ℝ, 1 ≤ X →
     (𝔼 b0, R ^ v.d0 b3 b2 b1 b0 * (if v.ok0 b3 b2 b1 b0 then X else u)) ≤ A 0 * X + F 0 * u
 
-
 omit [Nonempty B3] in
 /-- **paidPrice from stagePrice**: integrate the fresh continuations from the owner outwards. -/
 theorem compose {A F : ℕ → ℝ} {u X₀ : ℝ} (hp : v.Priced A F u) (h154 : R ^ 154 ≤ X₀)
@@ -143,11 +142,7 @@ theorem compose {A F : ℕ → ℝ} {u X₀ : ℝ} (hp : v.Priced A F u) (h154 :
       (fun b2 o2 => l1 b3 b2 o3 o2) (hp.s2 b3 o3 _ c1)
   exact stage _ _ (fun b3 q => v.n2 u b3 q) l2 (hp.s3 _ c2)
 
-#print axioms compose
 end Visit4
-
-#print axioms stage
-#print axioms replay_price
 
 end
 end Uniform2752.PhysVisit

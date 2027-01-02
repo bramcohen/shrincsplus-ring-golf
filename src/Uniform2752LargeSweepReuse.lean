@@ -51,6 +51,5 @@ theorem assignment_matching (v : Fin n → Contact S L X) (s : S) (A : Finset X)
     assignments (List.ofFn v) s ≤ matchTotal v A :=
   (prefix_bound _ _ _ ok).trans_eq (matchTotal_eq v A).symm
 
-#print axioms assignment_matching
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

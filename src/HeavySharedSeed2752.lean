@@ -42,8 +42,6 @@ theorem layer28_eq {j : ℕ} (lo : 36 ≤ j) (hi : j < 44) :
   simp only [Row.start,Row.block,rowFor]
   split <;> omega
 
-#print axioms seed_eq
-#print axioms layer28_eq
 end ClosePool.Shared
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

@@ -107,12 +107,5 @@ theorem suffix (q : S1 X) : pr (selected mark (fun s => s.2 = q)) =
   rw [e, Fintype.sum_prod_type]
   simp [f,X]
 
-#print axioms acceptance_eq
-#print axioms count
-#print axioms law
-#print axioms accepted
-#print axioms last
-#print axioms last_bounds
-#print axioms suffix
 end
 end Uniform2752.Digest

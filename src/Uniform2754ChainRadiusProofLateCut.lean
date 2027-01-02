@@ -44,8 +44,6 @@ theorem steps (i : Fin 4) :
   rw [menuHeights]
   fin_cases i <;> decide +kernel
 
-#print axioms cut3
-
 end LatePair
 end Duty
 end

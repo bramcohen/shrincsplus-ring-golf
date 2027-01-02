@@ -55,6 +55,5 @@ theorem increase (k : Fin 3) : Monotone fun n => hits (excess k) n [] := by
   exact (umean_const Choice _).symm.le.trans
     (umean_mono fun x => hitMore k n [] [x] (by simp) (by simp))
 
-#print axioms increase
 end
 end Short2755.Primary.RootGame.HighTail.Bands

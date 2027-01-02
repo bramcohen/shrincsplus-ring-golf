@@ -96,7 +96,5 @@ theorem StaticCopy.requestFields (copy : StaticCopy r v)
     unfold FixedRead Valid
     exact ⟨⟨by omega,by omega⟩,by omega,by omega,by omega⟩
 
-#print axioms initialFields
-#print axioms StaticCopy.requestFields
 end Alias29.U2752.SignerLog.HT3Walk
 end

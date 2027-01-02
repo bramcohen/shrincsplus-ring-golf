@@ -46,7 +46,5 @@ theorem twinShift (hk : k+r≤q)
   have eq := Sibling.certifyCounts t b q k r i (fun u => a u i) hk (ok i (mem_range.mp hi) z) n hn
   rw [eq]
 
-#print axioms ordinaryShift
-#print axioms twinShift
 end
 end Short2755.Primary.Trio.Track.Block.Flow

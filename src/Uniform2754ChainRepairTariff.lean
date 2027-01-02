@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {A U K : Finset (Fin n)} {q z : ℕ} {E O : ℕ → ℕ → ℚ}
@@ -81,7 +80,6 @@ theorem tenderBound {P : Ask} (p : acceptsAsks q z n s E P)
   rw [←mul_sum]
   exact mul_le_mul_of_nonneg_left (p U A a _ (card_le_card (bothTraced (mem_filter.mp m).1).2)
     _ D u) (sharesNN A r)
-#print axioms tenderBound
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -245,7 +245,4 @@ theorem run_from_tree (pc : s.pc = 0x1018)
   rw [tree.left, tree.right]
   exact done.pair
 
-#print axioms run
-#print axioms Done.pair
-#print axioms run_from_tree
 end Alias29.U2752.Signer.SaveTop

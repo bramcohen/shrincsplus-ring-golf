@@ -150,6 +150,4 @@ theorem actualColumns (n : ℕ) (hn : n ≤ 27) :
     law n id = exactMean n ∧ FullGuard.second n = secondNum n / (1020:ℚ)^(n+2) :=
   certified allBins n hn
 
-#print axioms allBins
-#print axioms actualColumns
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

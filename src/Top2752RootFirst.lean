@@ -93,9 +93,4 @@ theorem rootPick_some_iff (h : Aligned s H) (p : Tree × Tree) :
     rw [rootPick, first_head h first]
     rfl
 
-#print axioms first_head
-#print axioms noRows_iff
-#print axioms rootPick_none_iff
-#print axioms rootPick_some_iff
-
 end Alias29.U2752.Top.Mem.RootSearch

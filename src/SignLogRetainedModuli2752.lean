@@ -106,15 +106,5 @@ theorem walkMod (p : Place) (l : Layer) {m : ℕ} {j : Fin 36}
   rw [← slot]
   exact (band_eq (n := walk l (row p l) (m+2)) safe (Nat.div_le_div_right range.1) (Nat.div_le_div_right range.2)).trans eq
 
-#print axioms edgeLo
-#print axioms edgeHi
-#print axioms thresholds
-#print axioms band
-#print axioms wireSlot
-
-#print axioms band_eq
-#print axioms edgeRange
-#print axioms edgeCheck
-#print axioms walkMod
 end Alias29.U2752.LogHeap.Logical.Traverse
 end

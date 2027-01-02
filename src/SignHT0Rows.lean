@@ -300,5 +300,4 @@ theorem pairs (atPC : s.pc = 0x22d4) (ptr : s.getReg .x13 = 0x420a8)
   rw [← init]
   exact table_run atPC ptr rows_at (by decide) (by decide)
 
-#print axioms pairs
 end Alias29.U2752.Signer.HT0Screen

@@ -70,7 +70,5 @@ theorem roleUnique (l : Labeling m H) (j k : H) (a c : Fin 4) (v : Bool)
       (Prod.mk.inj (Option.some.inj hk)).1.symm))
     ((Prod.mk.inj (Option.some.inj hj)).2.trans (Prod.mk.inj (Option.some.inj hk)).2.symm)
   exact s.choose_spec.symm.trans ((congrArg l y).trans t.choose_spec)
-#print axioms onlyInner
-#print axioms roleUnique
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

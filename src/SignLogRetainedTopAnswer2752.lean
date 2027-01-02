@@ -64,6 +64,5 @@ theorem TopRun.tipValue (run : TopRun x d a t) (bound : f < 412) :
     exact (savedTipValue wr eq).1
   | pair inner => omega
 
-#print axioms TopRun.tipValue
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

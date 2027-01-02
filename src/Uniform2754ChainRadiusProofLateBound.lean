@@ -100,8 +100,6 @@ theorem feeBound (u s a b x y z : ℕ) (ds : List (Fin 4))
   rw [Nat.cast_add,Nat.cast_mul,Nat.cast_mul,Nat.cast_sub hab,Nat.cast_mul,Nat.cast_ofNat] at cert
   linarith
 
-#print axioms feeBound
-
 end LatePair
 end Duty
 end

@@ -91,7 +91,5 @@ theorem prefixUnique {b : ℕ} (d9 : d<9) (b9 : b<9)
   rw [Nat.mod_eq_of_lt (by omega)] at land
   omega
 
-#print axioms reverseUsed
-#print axioms prefixUnique
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag

@@ -77,6 +77,4 @@ theorem preserve (og : ordinary g) (b : ℕ) (r : Run) :
   · trivial
   cases h : r.wide <;> simp [ordinary,Choice.radius,h]
 
-#print axioms update
-#print axioms preserve
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.ChainHistory

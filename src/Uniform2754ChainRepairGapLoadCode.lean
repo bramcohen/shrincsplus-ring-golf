@@ -62,7 +62,6 @@ theorem hue (h : Limit4 b g) (E L e : ℕ) :
   intro j m
   obtain ⟨p,y⟩ := mem_filter.mp m
   rw [(mem_filter.mp p).2,y]
-#print axioms hue
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

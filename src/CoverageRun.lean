@@ -159,7 +159,6 @@ theorem run (hc : CodeAt im o.pc (code.take 19)) (hl : l < 4) (valid : (layer l)
   obtain ⟨t, steps, out⟩ := loop hc hl valid (List.finRange 9) (by decide) h.rows inv
   exact ⟨t, setupSteps.trans steps, out⟩
 
-#print axioms run
 end Inline
 
 private theorem core (hc : CodeAt im base code) : CodeAt im base (code.take 19) := by
@@ -223,11 +222,4 @@ theorem decoded (hc : CodeAt im o.pc code) (hl : l < 4) {r : Nat} (hr : r < newN
   rw [out.flag, ← wide_iff hl valid]
   cases wide l (unrank (layer l) r) <;> decide
 
-#print axioms enter
-#print axioms branch
-#print axioms advance
-#print axioms leave
-#print axioms loop
-#print axioms run
-#print axioms decoded
 end Alias29.U2752.VerifyCoverage

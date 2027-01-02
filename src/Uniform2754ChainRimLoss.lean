@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts.ChainRim
 variable {g : H → Status} {r : H → Run}
 
-
 def lossRoll (u k n : ℕ) (E : Fin 11 → Marked → ℚ) : ℕ → Marked → ℚ
   | 0 => fun s => max 0 (E 7 s)
   | p+1 => fun s =>
@@ -65,7 +64,6 @@ theorem lossBound (hu : Width u) {d : Fin 4} {C : RowCost H} {j : Band} (hj : 3 
     rw [firstLoss,if_neg small.ne] at e
     exact e
 
-
 def lossInitial (u k n : ℕ) (E : Fin 11 → Marked → ℚ) (i : ℕ) :=
   lossRoll u k n E 7 ⟨⟨i,0,0,0⟩,0,0,0⟩
 
@@ -103,7 +101,6 @@ theorem lossBill (C : Costs) {j : Band} (hj : 3 ≤ j.val) (E : LossDeck)
   rw [Fintype.card_fin] at p
   exact p
 
-#print axioms lossBill
 end Cohorts.ChainRim
 end Seam.PhysicalSum.Bands
 end

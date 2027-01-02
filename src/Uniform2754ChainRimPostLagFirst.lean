@@ -121,7 +121,5 @@ theorem stopPrice (hj : j ≤ 27) (hd : d < 9) (stable : StableAfter j F) :
     (2:ℚ)^(d+1) * keep F (stopRun j d) = ∑ r, F r := by
   rw [←(halves hj hd stable).1,samePrice hj hd stable]
 
-#print axioms stopPrice
-#print axioms toStopRun
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag

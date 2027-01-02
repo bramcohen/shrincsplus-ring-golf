@@ -124,6 +124,5 @@ theorem viaEnvelope (k : Fin 3) (h : EnvelopeRoll (Event.width k) q (2^192) blas
   rw [div_le_iff₀ (by positivity)]
   exact_mod_cast p
 
-#print axioms viaEnvelope
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

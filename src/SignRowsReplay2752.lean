@@ -281,11 +281,6 @@ theorem shared_fails_low (rf : ReplayFacts s visit S C R) {n k : ℕ} {fs : Hist
     cases this
 end
 
-#print axioms frame_lock
-#print axioms frame_retry
-#print axioms established_mem
-#print axioms shared_fails_low
-
 end
 end Phys
 end Uniform2752.GiveUp

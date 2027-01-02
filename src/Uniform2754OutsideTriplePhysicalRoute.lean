@@ -76,7 +76,5 @@ theorem Route.bound (z : Route A) :
   unfold a at b
   fin_cases i <;> exact b
 
-#print axioms First.mem_route
-#print axioms Route.bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Physical

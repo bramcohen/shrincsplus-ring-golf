@@ -499,6 +499,4 @@ theorem descendStamped (h : Hash) (k : ℕ) (hk : k ≤ 44)
   exact ⟨u,v,⟨both.left.bill,both.right.bill,both.pc,both.other,both.l,both.r,
     both.frame,both.frame',both.common,both.keep,both.data,both.hit⟩,both.left,both.right,both.bounded⟩
 
-#print axioms descendTrace
-#print axioms descendStamped
 end Alias29.U2752.Signer.Scan.RingRows.Twin

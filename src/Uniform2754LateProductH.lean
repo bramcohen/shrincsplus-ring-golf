@@ -44,6 +44,4 @@ theorem H_eq {c k e l : ℕ} (i o : Bool) (hc : c < 2) (h : k+e+l ≤ 28) :
         (fun s => secondRate k false e i o s - secondRate k true e i o s) 29).symm
     · simp [hl]
 
-#print axioms H_eq
-#print axioms H_zero
 end Uniform2754.LateProduct

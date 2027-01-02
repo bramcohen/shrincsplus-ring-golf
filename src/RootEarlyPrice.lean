@@ -37,7 +37,5 @@ theorem byPrice (x : ℚ) (hx : 0 ≤ x) :
   have hp : x*(x-cutoff) ≤ spill x := mul_le_mul_of_nonneg_left (le_max_right _ _) hx
   unfold cutoff at *
   linarith only [hp,not_le.mp e]
-#print axioms allowance
-#print axioms byPrice
 end
 end Short2755.Primary.RootGame

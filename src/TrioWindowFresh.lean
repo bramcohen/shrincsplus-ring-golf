@@ -84,7 +84,6 @@ theorem estimateFresh (h : freshGoal i) : jointEstimate i := by
     (h D (mem_powersetCard.mp hD).2)).trans
   rw [sum_const,nsmul_eq_mul,show T.card=(load i).choose 4 by simp [T],jointCount]
   exact le_of_eq (by ring)
-#print axioms estimateFresh
 end Window
 end
 end Short2755.Primary.TrioCross

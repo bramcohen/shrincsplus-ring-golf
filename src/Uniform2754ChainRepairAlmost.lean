@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 open Paired
@@ -34,7 +33,6 @@ theorem nearEnd {T K : Finset (Fin n)} {v : DrawRanks n} {t : Tape} {E : ℕ →
   refine ⟨_,uniformInput u (fun _ h => (mem_filter.mp h).2.trans q),?_⟩
   unfold crude
   cases (orient T K i).live <;> simp
-#print axioms nearEnd
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

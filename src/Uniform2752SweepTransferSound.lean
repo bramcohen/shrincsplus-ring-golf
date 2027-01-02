@@ -526,14 +526,4 @@ theorem suffixTable_le_evalTransferDAG (choices : Array (Array ℕ)) (s : ℕ) (
     rw [← hval_eq, hget_eq]
     exact_mod_cast hle
 
-#print axioms columnsAt_eq_unitWeight
-#print axioms plainDAG_valid
-#print axioms guardDAG_valid
-#print axioms layers_meta
-#print axioms markerJ_eq_dot8
-#print axioms foldl_max_ge
-#print axioms evalTransferDAG_eq_foldl
-#print axioms suffixTable_eq_nat
-#print axioms buildLayerRows_sound
-#print axioms suffixTable_le_evalTransferDAG
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepTransferSound

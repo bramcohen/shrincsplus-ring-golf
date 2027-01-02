@@ -15,34 +15,24 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
-
-
 
 def bill (u b q : ℕ) (w : Window) (i j : Bool) (M : ℕ → ℕ) (n s : ℕ) (h : Bool) (t : Fin 4) :=
   ∑ e ∈ range (n+1), M (lane q n e) * modeWord u b w.k (fun a => if a then n-e else e) i j s h t
@@ -94,7 +84,6 @@ theorem foldLane (u b q : ℕ) (w : Window) (i j : Bool) (M : ℕ → ℕ) (F : 
     simp only [normalized,hm,hd,Nat.add_assoc,Nat.add_sub_of_le he']
     rw [if_neg (by omega), mul_zero]
 
-
 theorem foldAll (u b q : ℕ) (w : Window) (i j : Bool) (M : ℕ → ℕ) (F : Paired.Duty.Numeric.Kernel) :
     (∑ r ∈ range ((q+1)^2), M r * normalized u b q w i j F r) =
       ∑ n ∈ range (q+1), foldedCost u b q w i j M F n := by
@@ -113,7 +102,6 @@ theorem foldedRates (R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (b : Fin 11)
       ∑ y ∈ I.image young, ∑ n ∈ range (q+1),
         foldedCost u b.val q (Paired.Duty.start y) false false (groupedWord u b.val q I v y) F n := by
   simp only [normalRates R i q d b hb,foldAll]
-#print axioms foldedRates
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

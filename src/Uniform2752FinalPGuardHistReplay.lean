@@ -109,7 +109,4 @@ def hist10Count (x : Nat) : Nat := (hist10Pack >>> (16 * x)) % 65536
 def hist20Count (x : Nat) : Nat := (histPairPack >>> (48 * x)) % 16777216
 def hist11Count (x : Nat) : Nat := (histPairPack >>> (48 * x + 24)) % 16777216
 
-#print axioms hist10_eq
-#print axioms splitHistPairBlock
-#print axioms histPair_eq
 end Short2755.Primary.RootGame.Alias29.FastPairs

@@ -117,6 +117,5 @@ theorem visits_cap {n : ℕ} (v : Fin n → Visit L X) (s : History L X) :
     priced (List.ofFn fun i => (v i).record) s := by
   simpa [List.map_ofFn,Function.comp_def] using visits_priced (List.ofFn v) s
 
-#print axioms visits_order
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

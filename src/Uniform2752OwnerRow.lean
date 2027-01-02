@@ -204,16 +204,5 @@ theorem first_of_link {Ω : Type} [Fintype Ω] (row : (i : Fin 4) → Uniform275
     pr (row 0).short ≤ ((Uniform2753.CountScreen.Rates.loss 0 : ℚ) : ℝ) :=
   ownerRow_short_le (row 0) ea L
 
-#print axioms ownerCheck_s
-#print axioms judge_owner
-#print axioms owner_none_covered_canonical
-#print axioms goodn_fits_of_eq
-#print axioms not_found_screened
-#print axioms owner_none_covered_screened
-#print axioms ownerRow_short_le
-#print axioms ownerRow_fails_le
-#print axioms row_covers
-#print axioms owner_row_fails
-#print axioms first_of_link
 end
 end Alias29.Shortage.Keys.Family

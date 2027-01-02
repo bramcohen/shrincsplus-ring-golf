@@ -11,7 +11,6 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 1800000
 
-
 def MissBranches (im : Image) := ∀ l : Height, ∃ off : BitVec 21,
   (∀ y : MachineState, y.pc = resume l + 16 → fetch im y = some (.base (.JAL .x0 off))) ∧
   resume l + 16 + signExtend21 off = 0x8ce8
@@ -65,5 +64,4 @@ theorem miss {im : Image} (branches : MissBranches im) (code : Branches im) (l :
   exact (((Prefix.ordinary g load one).trans (Prefix.ordinary gu test two)).trans
     (Prefix.ordinary gv test' three)).trans (Prefix.ordinary gy (op y rfl) jump)
 
-#print axioms miss
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

@@ -44,8 +44,6 @@ theorem reducedCost_eq : reducedCost E q d m = packedCost E q d m := by
   rcases x with ⟨K,j,L,l⟩
   simp only [reducedCost, packedCost, reducedRear_eq]
 
-#print axioms reducedRear_eq
-#print axioms reducedCost_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752
@@ -94,8 +92,5 @@ theorem reduced_eq : reducedCertificate = numeratorCertificate := by
 theorem reduced_sound (h : reducedCertificate = true) : DirectNumerators ∧ WalkNumerators :=
   certificate_sound (reduced_eq.symm.trans h)
 
-#print axioms reducedNat_eq
-#print axioms reduced_eq
-#print axioms reduced_sound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

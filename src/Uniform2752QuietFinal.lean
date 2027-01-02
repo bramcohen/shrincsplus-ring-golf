@@ -96,6 +96,4 @@ theorem survivors_le_max (u k0 : ℕ) (hu : u * 2 ^ k0 = 2048) (hk : k0 ≤ 44)
   rw [Nat.add_sub_cancel, h44]
   omega
 
-#print axioms total_ge
-#print axioms survivors_le_max
 end Uniform2754.ChainDetailed.Product.DarkSurvival44

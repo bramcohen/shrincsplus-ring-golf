@@ -109,8 +109,6 @@ theorem assign_inj {s q : Sheet n j} (hs : s.D.Tight j s.T) (hq : q.D.Tight j q.
   subst E U
   rfl
 
-#print axioms assign_inj
-#print axioms tightBook
 end Sheet
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

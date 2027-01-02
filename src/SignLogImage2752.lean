@@ -17,10 +17,4 @@ theorem verify_same : sub.image .verify = images2752.image .verify := rfl
 theorem sizes_same : sub.sizes = images2752.sizes := rfl
 theorem sign_eq : sub.image .sign = image := rfl
 
-#print axioms sub_eq
-#print axioms key_same
-#print axioms verify_same
-#print axioms sizes_same
-#print axioms sign_eq
-
 end Alias29.U2752.SignerLog

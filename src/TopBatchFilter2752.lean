@@ -251,6 +251,4 @@ theorem compact (hc : CodeAt im p code) (pc : s.pc = atPC p 55)
       RegsPreserved filterClob s t ∧ Compacted s t d (survivors xs) := by
   exact compact_at (p := p) (CodeAt.sub hc 52 13 (by decide)) pc h hi hd order bound cur out stop
 
-#print axioms compact
-
 end Alias29.U2752.TopBatch

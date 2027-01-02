@@ -94,7 +94,6 @@ theorem secondBridge (hD : D.card=4) :
   unfold capB r
   rw [show Dᶜ.card=q-4 by simp [card_compl,hD]]
   exact le_of_eq (by ring)
-#print axioms secondBridge
 end Middle
 end Window
 end

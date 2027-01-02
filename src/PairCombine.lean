@@ -51,6 +51,5 @@ theorem equivalent (f : Mask → Mask → ℕ) (e : ∀ m n, block m n = f m n)
   simp_rw [e]
   exact hh
 
-#print axioms equivalent
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

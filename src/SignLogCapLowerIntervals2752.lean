@@ -54,6 +54,4 @@ theorem middle_ne_tag (hi : i < count l) (hj : j < count l)
   change (record l i r).toNat + 16 = (record l j k).toNat + 24 at h
   omega
 
-#print axioms record_gap
-#print axioms middle_ne_tag
 end Alias29.U2752.LogHeap.Meter

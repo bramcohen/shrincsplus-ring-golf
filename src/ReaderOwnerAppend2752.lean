@@ -74,6 +74,4 @@ theorem runBorn (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
   exact ⟨x,y,m+k,M,goodTrans _ _ _ _ _ _ _ _ first l,goodTrans _ _ _ _ _ _ _ _ second r,
     out,sub,by omega⟩
 
-#print axioms commitPairBorn
-#print axioms runBorn
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Append

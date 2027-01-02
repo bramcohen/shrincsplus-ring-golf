@@ -60,7 +60,4 @@ theorem Store.pair (a : Store h s c) (lo : 2 ≤ j) (hi : j < h.count)
   · rw [ptr]
     exact ⟨by rw [Lazy.frame_nat small]; omega,(Lazy.frame_span small).2,(Lazy.frame_span small).1⟩
 
-#print axioms Store.start
-#print axioms Store.save
-#print axioms Store.pair
 end Alias29.U2752.LogCap.OwnerWalk

@@ -233,9 +233,4 @@ theorem half_ok {w : Digits n} (h : Fits w) (s r : W) (hs : s.toNat < 436)
     | zero => simpa only [unpack, Fin.cons_zero] using eq.1
     | succ j => simpa only [unpack, Fin.cons_succ] using congrFun rest j
 
-#print axioms scan_eq
-#print axioms last_bucket
-#print axioms Fits.count58
-#print axioms table_ok
-#print axioms half_ok
 end Uniform2752.Rank.WordScan

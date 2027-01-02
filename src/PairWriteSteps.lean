@@ -136,9 +136,4 @@ theorem frame (bank : Bank s tree xs size) (cursor : Cursor s i p)
   rw [if_neg (ne 64 (by decide)), if_neg (ne 56 (by decide)), if_neg (ne 48 (by decide)),
       if_neg (ne 40 (by decide)), if_neg (ne 16 (by decide)), if_neg (ne 0 (by decide))]
 
-#print axioms steps
-#print axioms next
-#print axioms writes
-#print axioms stored
-#print axioms frame
 end Alias29.U2752.PairWrite

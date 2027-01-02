@@ -66,5 +66,4 @@ theorem pool_rates (h : Inventory r t s B d)
   · rintro rfl
     exact le_trans (card_le_card (filter_subset_filter _ sub)) h.few
 
-#print axioms pool_rates
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

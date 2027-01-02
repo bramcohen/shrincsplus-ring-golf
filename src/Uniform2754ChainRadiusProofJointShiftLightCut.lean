@@ -15,33 +15,21 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
 
-
 set_option maxHeartbeats 4500000
-
-
-
 
 open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open PhysicalSum.ChainRim.PackedRow.MenuDP
 
-
 set_option maxHeartbeats 7500000
 set_option maxRecDepth 44000
 
-
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
-
-
 
 def cutLanes (n : ℕ) (d : Fin 4) (w : Window) (b L : ℕ) (F : OwnerFee) :=
   ∑ p ∈ range (min 26 (b-L)), ∑ t ∈ admissibleAges b w.x p,
@@ -85,7 +73,6 @@ theorem cutThree (R : ℕ) (d : Fin 4) (w : Window) (s : ℕ) (m : Mask)
   have z := trialNoDue d m h ⟨3-w.k-2,by omega⟩
   dsimp at z
   rwa [show 3-w.k-2+2=3-w.k by omega] at z
-#print axioms cutThree
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

@@ -91,7 +91,4 @@ theorem complete_w_bound (c : HT3.Matched.Blocks im b) (lo : 2 ≤ P) (hi : P < 
   · rintro u xs cost ⟨result, fair, blocks⟩ -
     exact ⟨result, fair, blocks, by have := result.held.node.bound; omega⟩
 
-#print axioms complete_w
-#print axioms complete_w_bound
-
 end Alias29.U2752.Top.Mem.Meter

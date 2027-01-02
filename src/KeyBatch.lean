@@ -28,7 +28,5 @@ theorem combinedLoss (hw : w ∈ tightTable) (g : I → ℚ)
   have b := rawLoss (ordinary ν F hp) (projects ν F hp h) hw g lo hi
   exact a.trans ((add_le_add b le_rfl).trans_eq (by unfold successful; ring))
 
-#print axioms projection
-#print axioms combinedLoss
 end
 end Short2755.Primary.RootGame.AllRows.KeyPrior

@@ -66,7 +66,4 @@ theorem node (l : Layer) (h : Space s) :
     rw [away l h _ (.inl gap)] at eq
     exact eq.symm
 
-#print axioms fields
-#print axioms away
-#print axioms node
 end Alias29.U2752.OwnerMatched.Meter

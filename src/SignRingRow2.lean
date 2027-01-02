@@ -169,6 +169,4 @@ theorem run (pc : s.pc = 0x6cf8) (base : s.getReg .x2 = 0x18d0)
     rw [written.other p (fun i _ h' k hk e => hp (.inr (.inl ⟨i,h',k,hk,e⟩))), first]
     exact copy_other _ _ _ _ (fun k hk e => hp (.inl ⟨k,hk,e⟩))
 
-#print axioms Output.keep
-#print axioms run
 end Alias29.U2752.Signer.Scan.Row2

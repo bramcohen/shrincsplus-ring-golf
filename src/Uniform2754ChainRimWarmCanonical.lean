@@ -11,14 +11,11 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
 
 open Signed
 variable {g : H → Status} {r : H → Choice} {b : H → Run}
   {D : Type} [Fintype D] [DecidableEq D] {A Z : Chart}
-
-
 
 def canonical (ctx : Context) (A Z : Chart) (fees : D ⊕ A.D → Bool → ℚ)
     (L : List (D ⊕ A.D)) (M : List Z.D) :=
@@ -60,7 +57,6 @@ theorem canonicalBound (w : ℕ) (cs : List Assignment.Block)
   rename_i off
   rwa [if_neg off] at cap
 
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Temperature
 
@@ -71,12 +67,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
-
-
-
 variable {T : Type} [DecidableEq T]
-
 
 variable {G : Type} [Fintype G] [DecidableEq G]
 

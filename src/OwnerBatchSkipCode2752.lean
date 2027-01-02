@@ -38,5 +38,4 @@ theorem nonroot (h : Site b i) (pc : s.pc = loc b (i+93))
     Steps Signer.image s 1 1 (s.setPC (loc b (i+108))) := by
   simpa only [if_neg ne] using root_test h pc
 
-#print axioms nonroot
 end Alias29.U2752.OwnerBatch

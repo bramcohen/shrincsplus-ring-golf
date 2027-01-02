@@ -8,10 +8,7 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
-
 namespace Mixed
-
 
 abbrev Table := Bool → Bool → Window → ℕ
 abbrev Pool := Bool → Bool → ℕ → ℕ → ℕ
@@ -46,8 +43,6 @@ theorem poolEq (u b n k r : ℕ) (i j : Bool) (T : Pool) (s a l : ℕ)
   rw [natural _ _ _ _ _ F s] at e
   exact (congrArg (max 0) e).trans (max_eq_right (by positivity))
 
-#print axioms fineEq
-#print axioms poolEq
 end Mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

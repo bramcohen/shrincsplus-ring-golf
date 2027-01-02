@@ -281,7 +281,6 @@ theorem counted_descend (h : Hash) (k : Nat) (hk : k ≤ 44) (r : Start d (k+1) 
     rw [blocks]
     exact ⟨t,a.trans b,pt,rt,f.trans g⟩
 
-
 open Uniform2754.Calls (exactCosts)
 open Alias29.U2752.SignerLog.Scan.TargetStages (metadata_run)
 open Attached.Route (Ring height)
@@ -304,18 +303,4 @@ theorem fill {p : Place} {A : Word → Prop} {old dec : MachineState} {k : Nat}
   have paid := (Span.steps h pre.steps).trans (rows.weaken small)
   exact ⟨t,paid⟩
 
-#print axioms silent
-#print axioms single
-#print axioms seed_call
-#print axioms pair_call
-#print axioms link_call
-#print axioms path
-#print axioms guard
-#print axioms chain
-#print axioms body
-#print axioms column
-#print axioms columns
-#print axioms row
-#print axioms counted_descend
-#print axioms fill
 end Alias29.U2752.Signer.Scan.RingRows.LogCharge.Floor

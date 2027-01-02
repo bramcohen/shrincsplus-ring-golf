@@ -204,8 +204,6 @@ theorem RowAt.run_det_head (a : RowAt l I H s c) :
   obtain ⟨t,k,pl,mem,out⟩ := a.run_det_frame
   exact ⟨t,k,pl,mem.1,out⟩
 
-#print axioms RowAt.run_det_frame
-
 theorem RowAt.run_det (a : RowAt l I H s c) :
     ∃ t k, Plain l s t k ∧
       ((AtSeek l I H.advanced t ∧ k = 4 * (H.rowEnd - c) + 18 ∧
@@ -215,9 +213,6 @@ theorem RowAt.run_det (a : RowAt l I H s c) :
            (H.hitLeft (c + i)) (H.hitRight (c + i)) ∧ k = 4 * i + 22) := by
   obtain ⟨t,k,pl,_,out⟩ := a.run_det_head
   exact ⟨t,k,pl,out⟩
-
-#print axioms RowAt.run_det_head
-#print axioms RowAt.run_det
 
 end Row
 

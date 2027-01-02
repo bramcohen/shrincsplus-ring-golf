@@ -71,8 +71,6 @@ theorem Release.price (h : Release k w r H d) (time : r ≤ t) (hi : t ≤ 46)
     exact mul_nonneg (probNN _) (mul_nonneg (Nat.cast_nonneg _)
       (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)))
 
-#print axioms pin_turn
-#print axioms Release.price
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

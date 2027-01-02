@@ -56,6 +56,5 @@ theorem lawTwo : law 2 (fun r => r^2) = 4*2651667479/1020^4 := by
   rw [Fintype.card_prod,size,Fintype.sum_prod_type]
   simp only [rated,div_pow,←sum_div,←Nat.cast_pow,←Nat.cast_sum,combined,checked]
   norm_num
-#print axioms lawTwo
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

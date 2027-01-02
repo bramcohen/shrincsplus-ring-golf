@@ -12,7 +12,6 @@ open Census.Packed
 namespace Invoice
 open Census (Group Tick)
 
-
 open Census.Moments
 
 def repeatTick (N W : ℕ) (t : Tick) (z : ℕ) : ℕ → ℕ
@@ -91,9 +90,6 @@ theorem skipPrice (N : ℕ) (M : Finset ℕ) (T : Matrix) (L : List Tick)
   exact sum_eq_zero fun j hj => missingTick (T j) L j 0 0
     (lt_of_not_ge fun h => empty ⟨j,hj,h⟩)
 
-#print axioms skipPrice
-#print axioms emitPoolEq
-#print axioms emitEq
 end Invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

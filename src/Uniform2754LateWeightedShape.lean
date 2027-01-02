@@ -72,6 +72,5 @@ theorem Shape.valid {v : Node} {m : Marks} {k j : ℕ}
     have := g.join e
     omega
 
-#print axioms shape_moves
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

@@ -155,6 +155,4 @@ theorem body (h : Hash) (hp : s.pc = pc 91) (p : Port s) (m : s.getReg .x23 = 20
   obtain ⟨t,c,pt,f⟩ := chain h pv (g.port p) ok fit xv yv
   exact ⟨_,b.trans c,pt,g.trans f⟩
 
-#print axioms children
-#print axioms body
 end Alias29.U2752.Signer.Scan.RingRows

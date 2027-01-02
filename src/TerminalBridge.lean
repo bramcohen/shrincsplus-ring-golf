@@ -13,6 +13,5 @@ def FactorialCount.terminal (a : FactorialCount μ q) : TerminalCount μ q where
 theorem factorialCost (a : FactorialCount μ q) (w : Row) (z : I → ℚ) :
     terminalCost a.terminal.n w z = fmCost a w z := rfl
 
-#print axioms FactorialCount.terminal
 end
 end Short2755.Primary.RootGame

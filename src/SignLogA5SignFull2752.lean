@@ -65,7 +65,4 @@ theorem sign_full {ls : List Leaf} {s : MachineState} (seek : sign_retrySeek ls 
     change ((TopCall.pair t).1.setWidth 129,(TopCall.pair t).2.setWidth 129) = _
     rw [same,pair]
 
-#print axioms sign_recover
-#print axioms sign_terminal
-#print axioms sign_full
 end Alias29.U2752.Top.Mem

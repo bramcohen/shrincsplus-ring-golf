@@ -1333,16 +1333,6 @@ theorem bDedup_prefix_indep {h₁ h₂ : Hash} (T : List (Node × Node × Node))
       subst el; subst ex; rfl
     exact mp_congr eqDQ hget_eq _ _
 
-#print axioms cleanHeap_preOut_query_unique
-#print axioms bDedup_loneP
-#print axioms bDedup_pass
-#print axioms bDedup_root_miss
-#print axioms bDedup_slotQuery_scanNode
-#print axioms bDedup_slotQuery_mem_Dscan
-#print axioms bDedup_nodes_get
-#print axioms bDedup_nodes_length_le
-#print axioms bDedup_prefix_indep
-
 attribute [irreducible] bDedup
 
 end

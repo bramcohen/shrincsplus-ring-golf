@@ -106,8 +106,6 @@ theorem one (i : Fin 9) (ready : Ready m s f (13+i.val) k)
     rw [mv _ (by omega), mq _ (by omega), pair.frame _ (by omega), mr,
       keep_marks eb (index_lt hf hd lessLast.le) a ha]
 
-#print axioms one
-
 def total (price : Nat → Nat) (k : Nat) : Nat → Nat
   | 0 => 0
   | n+1 => price k + total price (k+1) n
@@ -163,5 +161,4 @@ theorem run (i : Fin 9) (ready : Ready m s f (13+i.val) 0)
   · intro r hr
     exact (done.regs _ (by simp [modified] at hr; simp [dirty,hr])).trans (ru _ hr)
 
-#print axioms run
 end Alias29.U2752.LeafMark.Fold

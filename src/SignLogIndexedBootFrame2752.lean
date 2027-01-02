@@ -107,6 +107,4 @@ theorem from_choice {input : ShrincsGolf.Input sub.sizes .sign} (h : Hash)
   obtain ⟨first,quiet⟩ := (SignerLog.Scan.CapBootRange.ordinary here run).sound h
   exact ⟨u,j,cap,first.trans pathRun,quiet.trans trace,out,kept⟩
 
-#print axioms from_counts
-#print axioms from_choice
 end Alias29.U2752.LogCap.BootProof

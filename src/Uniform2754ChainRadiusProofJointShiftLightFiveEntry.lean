@@ -29,14 +29,9 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
-
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
 
-
 open WideFinal
-
 
 set_option Elab.async false
 set_option maxHeartbeats 20000000
@@ -83,7 +78,6 @@ theorem fiveEntry : ReadyEnd 5 liveLimit pendingLimit fiveSeed := by
   dsimp only
   rw [if_neg (by omega)]
 
-#print axioms fiveEntry
 end FiveCandidate
 end Later
 end Reuse

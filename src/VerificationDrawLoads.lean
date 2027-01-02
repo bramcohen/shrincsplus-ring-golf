@@ -123,5 +123,4 @@ theorem run (hv : hashArgumentsValid s = true) (code : r.Code im (writeHash s a)
       MachineState.getReg_setReg_ne _ _ _ _ (Ne.symm hi.1), writeHash, MachineState.getReg_writeWords]
 end Loads
 
-#print axioms Loads.run
 end Alias29.U2752.DrawSteps

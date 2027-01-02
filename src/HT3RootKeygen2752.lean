@@ -59,7 +59,4 @@ theorem keygen (h : Ready s 0x1148 0x1020 m n)
   · exact .inl ⟨none,(keygen_miss h none).2⟩
   · exact .inr ⟨i,j,hit,success_le hit,(keygen_hit h hit (align i j hit)).2⟩
 
-#print axioms keygen_hit
-#print axioms keygen_miss
-#print axioms keygen
 end Alias29.U2752.HT3.Root

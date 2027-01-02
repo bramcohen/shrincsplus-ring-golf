@@ -52,9 +52,5 @@ theorem rootPacket {a : Accepted} {s : MachineState} {g : Stores.Cached.Args} {l
     exact bv_or_shift_eq_add (Alias29.U2752.Verifier.OwnerRoot.location a).isLt (by decide) (by omega)
   all_goals rfl
 
-#print axioms twoBits
-#print axioms rootField
-#print axioms rootTagEq
-#print axioms rootPacket
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache
 end

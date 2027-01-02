@@ -58,6 +58,5 @@ theorem finishPulse
     rw [RootInactive.eqCost] at pay
     exact (add_right_comm _ _ _).le.trans pay
 
-#print axioms finishPulse
 end
 end Short2755.Primary.RootGame.Focus

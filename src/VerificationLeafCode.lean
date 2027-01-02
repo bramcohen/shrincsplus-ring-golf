@@ -94,6 +94,4 @@ theorem edit_steps (hc : CodeAt im base code) (pc : s.pc = base + 20#64)
       bv_reloc_off base 20#64 4128#64 52#64 (by decide)] at run
   exact run
 
-#print axioms branch
-#print axioms edit_steps
 end Alias29.U2752.LeafDispatch

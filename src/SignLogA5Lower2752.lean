@@ -205,11 +205,4 @@ theorem lowerBodyFromReport (a : Entry x d w l y u s) (r : ProductAt x l y s) :
     have high : highFrame t z := fun q _ => mem q
     exact ⟨allCounts.preserve tab (fun q _ => mem q),top.extend (fun q lo _ => high q lo)⟩
 
-#print axioms PathWindow.suffixCounted
-#print axioms highFrame.top
-#print axioms highFrame.next
-#print axioms banksOfStep
-#print axioms entryOfIncoming
-#print axioms ProductAt
-#print axioms lowerBodyFromReport
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

@@ -22,6 +22,5 @@ def pulseAmount := modelAmount i (pulse i)
 theorem pulsePrices :
     ∀ j ∈ RootGame.AllRows.range13, ∃ r : ModelRow j, modelAmount j r ≤ pulseAmount j :=
   fun j _ => ⟨pulse j,le_rfl⟩
-#print axioms pulsePrices
 end
 end Short2755.Primary.Trio.Track.Both

@@ -147,9 +147,5 @@ theorem mediumEquiv (h : Menu.MediumChecks) : MediumChecks := by
   rw [show price k.val 50 = Menu.price k.val 50 by fin_cases k <;> decide +kernel]
   exact h k
 
-#print axioms checkedRows
-#print axioms localRows
-#print axioms four
-#print axioms three
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh.Budget

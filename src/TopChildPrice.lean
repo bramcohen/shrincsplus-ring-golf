@@ -103,12 +103,5 @@ theorem seven_price :
     (𝔼 p : RootRead.Lists, 𝔼 x, 𝔼 y, z ^ charge (used p) x y) ≤ (target:ℝ)/scale :=
   (ex_le_ex (fun p => children (used p) (bounded p))).trans with_premium
 
-#print axioms Paid.used
-#print axioms Paid.join
-#print axioms lower_price
-#print axioms upper_price
-#print axioms children
-#print axioms seven_price
-
 end
 end Uniform2752.Top.Child

@@ -63,6 +63,5 @@ theorem sliceBound (k : ℕ) :
   apply mul_le_mul_of_nonneg_right _ (by unfold per; positivity)
   exact_mod_cast countClean i B k
 
-#print axioms sliceBound
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.ActiveCert

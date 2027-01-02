@@ -101,7 +101,5 @@ theorem sieve (h : m ≤ pool k t r a S d) (lo : 2 ≤ s) :
     omega
   · simp
 
-#print axioms splitDepth
-#print axioms sieve
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Length

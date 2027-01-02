@@ -120,6 +120,4 @@ theorem Slot.run (code : Slot im pc dest tmp slots) (here : s.pc = pc)
     cases tmp <;> rfl
   · exact MachineState.getReg_setReg_ne _ _ _ _ h.symm
 
-#print axioms Index.run
-#print axioms Slot.run
 end Alias29.U2752.SignLoop.Counter

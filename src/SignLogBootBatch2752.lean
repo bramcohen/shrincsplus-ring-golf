@@ -94,7 +94,4 @@ theorem Inventory.batch (inv : Inventory s) (lo : 2 ≤ j) (hi : j < 412)
   · rintro x ⟨i,pos,room⟩
     exact inv.batchPayload lo hi kids input data first stop i (by omega) x (by omega)
 
-#print axioms Inventory.children
-#print axioms Inventory.batchPayload
-#print axioms Inventory.batch
 end Alias29.U2752.SignerLog.HT3Walk

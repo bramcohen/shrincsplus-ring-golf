@@ -177,7 +177,5 @@ theorem slotSum {u q b s r a c p D : ℕ} {z : Count}
     ring
   rw [mul_sum]
   exact sum_le_sum fun i hi => (each i (mem_range.mp hi)).2
-#print axioms mixEdge
-#print axioms slotSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Policy

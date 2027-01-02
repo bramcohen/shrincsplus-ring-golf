@@ -89,8 +89,5 @@ theorem only_seventeen (r : Nat) :
   rw [with_seventeen, precise endpoints.2.2.1]
   omega
 
-#print axioms old_iff
-#print axioms at_limit
-#print axioms only_seventeen
 end
 end Alias29.U2752.Keygen.Search

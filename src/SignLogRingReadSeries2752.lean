@@ -68,8 +68,4 @@ theorem tagDown (fit : b+256*(n+1) < 2^64) :
   rw [w_add,w,w,bv_ofNat_sub (by omega) fit]
   congr 1 <;> omega
 
-#print axioms closePlain
-#print axioms Series.zero
-#print axioms linkRead
-#print axioms tagDown
 end Alias29.U2752.Signer.Scan.RingRows.Twin

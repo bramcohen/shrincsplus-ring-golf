@@ -14,48 +14,26 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
 
-
 set_option maxHeartbeats 4500000
-
-
-
 
 open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open PhysicalSum.ChainRim.PackedRow.MenuDP
 
-
 set_option maxHeartbeats 7500000
 set_option maxRecDepth 44000
 
-
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
 
-
-
-
-
-
 open Wide.History2754.Draws
-
-
-
-
-
 
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
-
-
 
 def shardRow (f g i h : ℕ) :=
   let x := h-i
@@ -92,7 +70,6 @@ theorem shardEq (R : ℕ) (d : Fin 4) (f s A t : ℕ) (a : Bool) (k : ℕ)
   have active : z.ctx.active = i := rfl
   simp only [threeRow,shardRow,recent,age,Nat.descFactorial_zero,mul_one,step,active,
     show Nat.factorial 2 = 2 by rfl]
-#print axioms shardEq
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

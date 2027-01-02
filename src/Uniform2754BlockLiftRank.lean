@@ -47,8 +47,6 @@ theorem outside_exact (q p : Pattern) (len : (q++p).length = 4) :
   rw [e]
   generalize q.length = r at *
   interval_cases r <;> decide
-#print axioms prefix_mass
-#print axioms outside_exact
 
 end
 end Alias29.U2754.BlockLift

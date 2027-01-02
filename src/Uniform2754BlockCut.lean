@@ -108,7 +108,5 @@ theorem weighted (X : Finset (Fin 4)) (F : ℕ → ℚ) (nn : ∀ n,0≤F n) :
   · exact nn _
   exact le_rfl
 
-#print axioms earliest
-#print axioms weighted
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.BlockCut

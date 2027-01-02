@@ -9,8 +9,6 @@ set_option maxRecDepth 12000
 
 open _root_.Alias29.Radix
 
-
-
 variable {ι : Type} [DecidableEq ι]
 
 variable (u n : ℕ) (b : Fin 11) (bits : ℕ) (A : ℕ → Deck) (C : Switches)
@@ -61,9 +59,6 @@ theorem align (S : Sheet) (r : Fin 11) (hr : r.val ≤ b.val) (d : ℕ) (hd : d�
     rw [←Nat.add_assoc]
     simp only [runSheet,ih (by omega)]
     rw [show b.val - (b.val-r.val+d+1) = r.val-(d+1) by omega]
-
-#print axioms sumEntry
-#print axioms align
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel

@@ -28,7 +28,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 
-
 def leanSolo (d : Fin 4) (w : Window) :=
   let p := 1-w.k
   sumTo (fun t =>
@@ -50,7 +49,6 @@ theorem leanSoloEq (d : Fin 4) (w : Window) (hw : w.k≤1) :
   simp only [coldEq,hotEq,quietEq,prices w.k (t-1) _ hw (by omega) hh,
     prices w.k t _ hw (by omega) hh]
 
-#print axioms leanSoloEq
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

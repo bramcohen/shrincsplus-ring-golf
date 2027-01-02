@@ -122,5 +122,4 @@ theorem poly_run (n : Nat) (small : n ≤ 25)
       acc t = horner (words s) (s.getReg .x19) (s.getReg .x26) n (acc s) :=
   Site.poly_run (site := .top sign) n small pc ptr beg
 
-#print axioms poly_run
 end Alias29.U2752.LeafPoly

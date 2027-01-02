@@ -52,5 +52,4 @@ theorem reusedDot_eq (p : Pattern) (c f : ℕ) (q : ℕ → ℤ)
   simp only [reusedDot, safeDot, packedKernelDot, ← Nat.sub_sub,
     changePackedRanks p c f _ hp hc]
 
-#print axioms reusedDot_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

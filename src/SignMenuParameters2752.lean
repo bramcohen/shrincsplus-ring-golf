@@ -103,8 +103,6 @@ theorem Live.menu_parameters (live : Live entry h mark inv (n+1) (k+1) st s)
   exact ⟨u,run,hit,Stores.Menu.Parameters.of_loaded input (keep.trans (.of_keeps hit.protectedMemory))
     (Stores.Menu.Degrees.from_loaded input (keep.trans (.of_keeps same)) pay.pc base run)⟩
 
-#print axioms Live.menu_parameters
-
 namespace Stores.Menu
 
 /-- Cleared flags for a single owner, including unused slots. -/
@@ -290,16 +288,5 @@ theorem seek_piece (q : Hash) (a : Parameters s) (pc : s.pc = 0x69cc)
   obtain ⟨_,r,f⟩ := to_seek q a pc base ht
   exact r.piece f
 
-#print axioms Parameters.priced
-#print axioms Parameters.returned
-#print axioms Returned.history
-#print axioms Clear.other
-#print axioms Clear.price
-#print axioms AtSeek.menu_digit
-#print axioms to_seek_inputs
-#print axioms to_seek_path
-#print axioms to_seek_storage
-#print axioms to_seek
-#print axioms seek_piece
 end Stores.Menu
 end Alias29.U2752.Signer.Scan

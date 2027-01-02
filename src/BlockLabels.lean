@@ -121,8 +121,5 @@ theorem cooldown (x : Phys) (v : Path) (seven : Bool) (h : ordinaryTarget x seve
     exact q (noFinal v x n (by omega) c.2.2 d h.1 h.2.1)
   · omega
 
-#print axioms startUsed
-#print axioms endUsed
-#print axioms cooldown
 end
 end Short2755.Primary.Trio.Track.Block

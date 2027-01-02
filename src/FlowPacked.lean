@@ -36,6 +36,5 @@ theorem packedExact (hm : 52 ≤ m) (h : represents t k r n w a) (b : Bool) (d :
     simp only [canonical,if_true,u]
     exact clearDirected s (e t) _ _ hy (sign hy z) true
 
-#print axioms packedExact
 end
 end Short2755.Primary.Trio.Track.Block.Flow

@@ -58,6 +58,5 @@ theorem Window.boundOffA {B I K : Type} [Fintype B] [Fintype I] [Fintype K] {q :
       u.early p u.pay)
     u.early p u.pay)
 
-#print axioms Window.boundOffA
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

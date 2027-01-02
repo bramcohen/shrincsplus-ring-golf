@@ -424,10 +424,4 @@ theorem live_word (mem : ∀ q, untouched writes q → u.getMem q = v.getMem q)
     word u (addr i) off = (v.getWord32 (addr i + BitVec.ofNat 64 off)).zeroExtend 64 := by
   rw [← word_eq_getWord32 al,word,word,mem _ safe]
 end
-#print axioms SecondInsertion.live
-#print axioms LiveHeap.join
-#print axioms LiveHeap.zero
-#print axioms LiveHeap.descend
-#print axioms LiveHeap.installed
-#print axioms live_word
 end Alias29.U2752.HT3.Launch

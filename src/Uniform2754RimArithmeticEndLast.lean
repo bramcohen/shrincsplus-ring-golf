@@ -42,5 +42,4 @@ theorem firstPacked_eq (c i : ℕ) (hc : c ≤ 78) (g : Cut → ℤ) :
   rw [lastPacked_eq c i hc]
   simpa only [kernel_bits] using cut_reduction (fun s => (kernel (blank s) c 0 i : ℤ)) g
 
-#print axioms firstPacked_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

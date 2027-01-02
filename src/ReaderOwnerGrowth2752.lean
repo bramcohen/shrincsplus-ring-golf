@@ -43,6 +43,4 @@ theorem otherSlots {hdr : Word} {pair : Signer.MenuChain.Triple × Signer.MenuCh
   have sep := apart ne
   exact out.frame _ (.inr (by omega)) (by omega)
 
-#print axioms Growth.fresh
-#print axioms otherSlots
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache

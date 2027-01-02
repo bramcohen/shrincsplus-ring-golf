@@ -63,8 +63,5 @@ theorem final_iff :
     have e := h k ⟨i-28,by omega⟩ ⟨j-36,by omega⟩
     simpa only [show i-28+29 = i+1 by omega, Nat.sub_add_cancel hb.1] using e
 
-#print axioms late_exact
-#print axioms live_grid
-#print axioms final_iff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort

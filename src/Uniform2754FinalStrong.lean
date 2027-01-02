@@ -48,7 +48,6 @@ theorem collect_law (n : ℕ) (c : Place → ℕ) (H : Body c) :
     exact Draw2754.law_draw m t (fun j x => (B) g n (tick c j) (insertAt c j H x))
       (fun _ _ => batch_nn m t g hg _ _ _)
 
-
 theorem conditioned (g : (c : Place → ℕ) → Body c → ℚ) (n : ℕ) :
     batch (Draw2754.conditionalDraw m t) g n (fun _ => 0) default =
     roll m.law (fun u => umean (Body u) (g u)) n (fun _ => 0) := by
@@ -117,6 +116,5 @@ theorem cov_mean (n : ℕ) :
       ENNReal.ofReal (average u.key n:ℝ) := by
   let s := Classical.choice (represented (sampleList (Draw2754.dist u.m u.t) n))
   rw [←average_eq u n s,s.lift (density u) (dens_nn u),funext (cov_now u)]
-#print axioms cov_mean
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

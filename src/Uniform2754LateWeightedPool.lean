@@ -4,7 +4,6 @@ import Uniform2754LateWeightedRoom
 /-! The same affine envelope works for the first and second draws. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 variable {U L : ℚ} {r : Row} {t d dist limit : ℕ} {s : State}
 
 theorem rates_nn (hu : 1 ≤ U) (hl : 1 ≤ L) :
@@ -50,5 +49,4 @@ theorem pool_price (hu : 1 ≤ U) (hl : 1 ≤ L) (h : Room r s)
     · exact le_rfl
     · exact pt_nn _ _ _ _
 
-#print axioms pool_price
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

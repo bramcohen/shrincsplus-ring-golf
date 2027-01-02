@@ -32,7 +32,5 @@ theorem rates (a : Bad) :
   · decide +kernel
   · rwa [div_self hz.ne',mul_one] at j
 
-#print axioms rates
-#print axioms attempt
 end
 end Short2755.Primary.RootGame.RetryBudget

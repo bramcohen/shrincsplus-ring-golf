@@ -17,6 +17,4 @@ theorem shutTargetBank_eval (p : List Bool) (c : ℕ) :
   rw [shutTargetBank_eq]
   exact packedAB_eval (halfOpen true p) c 1 (2^1544)
 
-#print axioms shutTargetBank_eq
-#print axioms shutTargetBank_eval
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedBanks

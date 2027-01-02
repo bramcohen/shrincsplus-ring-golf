@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 namespace Visits
 open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket
@@ -62,7 +61,6 @@ theorem applyBasis (j : Fin 11) (x : Word4) (fresh : Bool) (S : Set4) (g : ℕ �
   have law (d : Rank8 j) : basis S g (k+liveBit z) (stripMask x (vec j.val d) z M) = 0 :=
     if_neg (fun m => h ((failIff _ _ _ _ _).mp m).1)
   simp only [law,avg,sum_const_zero,zero_div,mul_zero]
-#print axioms applyBasis
 end Visits
 end Coins
 end

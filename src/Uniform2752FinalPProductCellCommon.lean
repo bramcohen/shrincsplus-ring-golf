@@ -1848,13 +1848,5 @@ def cellTableGe9FromReceipt (k : Fin 3) (i : Fin 28) {q : ℕ} (scalar0 : ℕ �
     Reentry.CellTableC k i :=
   cellTableGe9OfReceipt k i scalar0 R (νCell k) (ZCell k) (hZCell k) Cst hscalar
 
-#print axioms checkRankInv9_ok
-#print axioms checkStepFast_to_checkStep
-#print axioms receiptOfCellChecks
-#print axioms νCell
-#print axioms hZCell
-#print axioms scalarLane_of_bound
-#print axioms cellTableLe8FromReceipt
-#print axioms cellTableGe9FromReceipt
 end
 end Uniform2754.ChainDetailed.Product.CellCommon

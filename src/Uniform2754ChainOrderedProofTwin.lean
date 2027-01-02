@@ -68,7 +68,6 @@ theorem swapCalendar (out : Bool) (stable : Exposed k d H) (l : d < 46)
   exact sum_bij' (fun z _ => twins d out z) (fun z _ => twins d out z)
     (twinsMem out stable) (twinsMem out stable)
     (fun z _ => twinsSelf out l z) (fun z _ => twinsSelf out l z) (fun _ _ => rfl)
-#print axioms swapCalendar
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 
@@ -135,8 +134,6 @@ theorem linkedBit (z : Ticket × Ticket) (after : p.val+1+g < t) (up : t < 46) :
     exact (graftDir _ _ _ up).trans (if_pos after)
   simp only [branch,twins,if_neg e]
   rw [carryDir _ _ _ _ _ after.le,if_neg (by omega)]
-#print axioms linked
-#print axioms linkedBit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 
@@ -215,6 +212,5 @@ theorem commonSend (z : Ticket × Ticket) (u : g ≤ 8)
   unfold FrameOf.atSite Geometry.same at q ⊢
   refine Eq.trans q ?_
   simp;omega
-#print axioms commonSend
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

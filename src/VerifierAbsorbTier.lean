@@ -82,7 +82,4 @@ theorem run (d : Live s u l v g g.head.val ys) (h : Hash) :
   rw [done] at out
   exact out
 
-#print axioms Trace.trans
-#print axioms runPrefix
-#print axioms run
 end Alias29.U2752.Verifier.Absorb

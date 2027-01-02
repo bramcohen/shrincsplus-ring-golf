@@ -71,10 +71,6 @@ theorem leaves_tie (sk : SecretKey) (u t : MachineState)
 theorem retry_numbers : retrySteps ≤ 14000000000 ∧ retryBlocks ≤ 1000000 := by
   decide +kernel
 
-#print axioms first_tight
-#print axioms leaves_tie
-#print axioms retry_numbers
-
 end Alias29.U2752.Top.Mem
 
 namespace Alias29.U2752.KeygenTie
@@ -138,13 +134,5 @@ theorem off_lost_2752 (lost : SecretKey → OracleComp HashSpec Bool) :
 /-- The key evidence of `images2752`, at the budget of `tie`. -/
 noncomputable def keyEvidence : KeyEvidence images2752 Keygen.RootPackets.Pair :=
   keyEvidenceOfTie (budgetOf (tie 0)) tie (fun _ => rfl) tie_hm (tie_fits 0)
-
-#print axioms tie_hm
-#print axioms tie_fits
-#print axioms moment_2752
-#print axioms total_2752
-#print axioms keygen_cycles_2752
-#print axioms off_lost_2752
-#print axioms keyEvidence
 
 end Alias29.U2752.KeygenTie

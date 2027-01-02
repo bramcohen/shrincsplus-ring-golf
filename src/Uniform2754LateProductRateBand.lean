@@ -106,6 +106,5 @@ theorem channel_bound {u b k e l : ℕ} (hb : b < 8) (h : k+e+l ≤ 28)
     unfold F
     decide +kernel
 
-#print axioms channel_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

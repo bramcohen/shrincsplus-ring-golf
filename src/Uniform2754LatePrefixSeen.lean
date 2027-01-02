@@ -69,6 +69,4 @@ theorem seen_frozen {B : ℕ → Prop}
       · exact .inr h
   exact copy t tr obs.1
 
-#print axioms seen_congr
-#print axioms last_seen
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

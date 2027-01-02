@@ -170,6 +170,4 @@ theorem SecondInsertion.fifth (b : SecondInsertion m h s v t u) (a : FourthSeek 
   · intro q hq
     exact read q (by rintro rfl; exact absurd hq (by decide))
 end
-#print axioms Insert128.ascend
-#print axioms SecondInsertion.fifth
 end Alias29.U2752.HT3.Launch

@@ -108,7 +108,5 @@ theorem edgeBound : outsideEdge ≤ 9199/10^9 + late := by
   rw [edgeSplit]
   exact add_le_add checked le_rfl
 
-#print axioms checked
-#print axioms edgeBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Edge

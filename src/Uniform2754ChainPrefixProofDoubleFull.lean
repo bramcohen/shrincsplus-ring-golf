@@ -11,28 +11,18 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 open _root_.Alias29.CDF
 variable (b : Fin 11) (c u k : ℕ) (p : Bool → ℕ) (m : Mask) (t : Quad) (R : ℕ)
 
 open _root_.Alias29 RapidRank
 variable (T L : ℕ) (d : Mask) (neg : Bool)
-
-
-
-
-
 
 open _root_.Alias29.Radix
 variable (e l : ℕ) (i flag : Bool)
@@ -68,7 +58,6 @@ theorem priceAtSecond {b : Fin 11} (hb : 8 ≤ b.val) (h : k+e+l ≤ 28) (s : Fi
     secondRateEq k true e l i flag (by omega)]
   split <;> simp
 
-#print axioms priceAtSecond
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

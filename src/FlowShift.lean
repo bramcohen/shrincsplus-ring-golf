@@ -55,6 +55,5 @@ theorem shiftStep (n t : ℕ) (v : Row Between) :
 theorem shiftLink (n t : ℕ) (h : n+t=13) (v : Row Before) :
     direction b (amountAt c q b (n+1) t v) (amountAt c q b n (t+1) (move c q b t v)) :=
   compose _ _ _ _ (linkStep c q b n t h v) (shiftStep c q b n t _)
-#print axioms shiftLink
 end
 end Short2755.Primary.Trio.Track.Block.Flow

@@ -74,7 +74,5 @@ theorem offerCost (k : Fin 3) (ht : t ≤ 19) (i : Fin n) (hn : n ≤ 28) :
     (fun a => avg (fun r => Masks.ind (offer t i.val k n a r))),mul_left_comm (1/64:ℚ)]
   exact mul_le_mul_of_nonneg_left h (Load.capPos _)
 
-#print axioms offerCost
-#print axioms ticketOffer
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

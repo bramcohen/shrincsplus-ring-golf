@@ -15,7 +15,6 @@ open TopSeek
 open LowerSeek (fullIndex)
 variable {base : Word} {s : MachineState} {im : Image} {i n : Nat} {r : Result}
 
-
 open LowerFrames (choose)
 open SignerLog.Scan.PathWindow (slice slice_at)
 
@@ -93,7 +92,6 @@ private theorem topSeek (c : CodeAt im base (words .ht0)) (pc : s.pc = base) (sp
   exact ⟨_, (first.trans second).trans third, branch 0x10f4 0x1008 rfl (by decide) (by decide),
     rfl, keepB.trans (kept rfl rfl)⟩
 
-
 theorem seek (site : CodeAt im base (words .ht0) ∧ base = 0x3954 ∨
     base ≠ 0x3954 ∧ Window im base ∧ CodeAt im (loc base 1) (LowerSeek.slice 1 3)) (pc : s.pc = base) (span : Span (s.getReg .x4) 64) :
     ∃ t, Steps im s (seekCost s) (seekCost s) t ∧ t.pc = loc base (LowerSeek.seekPC base s) ∧
@@ -131,7 +129,6 @@ theorem seek (site : CodeAt im base (words .ht0) ∧ base = 0x3954 ∨
     exact ⟨span.1,span.load 16 (by decide) (by decide)⟩)
   exact ⟨_,(start.trans test).trans last,branch 0x10f4 0x1008 rfl (by decide) (by decide),
     rfl,kb.trans (kept rfl rfl)⟩
-
 
 theorem visit (l : Layer) (pc : s.pc = LowerFrames.seekPC l) (span : Span (s.getReg .x4) 64) :
     ∃ t, Steps (block l) s (seekCost s) (seekCost s) t ∧

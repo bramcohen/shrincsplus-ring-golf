@@ -87,6 +87,4 @@ theorem returned_index (space : TopHash.Space s) (hi : j < count l)
     · exact f.mem _ (.inr high)
     · exact f.tree
 
-#print axioms returned_deep
-#print axioms returned_index
 end Alias29.U2752.LogHeap.Meter

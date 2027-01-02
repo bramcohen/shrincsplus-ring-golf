@@ -60,7 +60,6 @@ theorem room0 : mF * (KH * NS 0) ≤ 24 * 2^144 ∧ B 0 + 12 ≤ 31 ∧ 2^144 �
 /-- `Sheet.skips`, `BudFLeaf:79` -/
 theorem skips : ∀ l < 4, (NX l - NS l) * 10^7 ≤ q l * NX l ∧ NS l ≤ NX l := by decide +kernel
 
-
 def Z1 : Nat := 5 * deep 1 + 6 * (N 1 - deep 1)
 def Z3 : Nat := 5 * deep 3 + 6 * (N 3 - deep 3)
 def Z : Nat := 2^18 * Z1 * Z3
@@ -160,7 +159,4 @@ theorem top_roundtrip (x y h t : Nat) (matchLow : x % 524288 = y % 524288)
   unfold residue
   omega
 
-#print axioms packed
-#print axioms level
-#print axioms moment_lt
 end Short2755

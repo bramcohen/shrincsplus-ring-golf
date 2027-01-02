@@ -120,14 +120,4 @@ theorem split_cutoff :
   dsimp only [Good]
   decide +kernel
 
-#print axioms field_value
-#print axioms Entry.of_record
-#print axioms Frame.cursor
-#print axioms Done.order
-#print axioms Entry.result_lt
-#print axioms Entry.advance
-#print axioms Entry.halt
-#print axioms roundtrip
-#print axioms Entry.segment
-#print axioms split_cutoff
 end Alias29.U2752.Verifier.Sibling

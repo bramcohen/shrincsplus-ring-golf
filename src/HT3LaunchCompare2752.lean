@@ -200,6 +200,4 @@ theorem Loaded.first_partner (r : Loaded m h seed ra sp s)
   exact ⟨w,k,LeafAll.price_eq (LeafAll.join path (LeafAll.steps test))
     (by omega) (by omega) rfl,le,out⟩
 end
-#print axioms RightDraw.pair
-#print axioms Loaded.first_partner
 end Alias29.U2752.HT3.Launch

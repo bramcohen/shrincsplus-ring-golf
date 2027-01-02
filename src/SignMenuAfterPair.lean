@@ -166,7 +166,4 @@ theorem to_after_pair (live : Live entry q mark (withMemory entry q P) (n+1) (b+
     exact ⟨_,.steps step (.next (.inl ⟨d,w,v,hit,last,data⟩))⟩
   · exact ⟨0,.next (.inr miss)⟩
 
-#print axioms FirstPair.draw
-#print axioms Search.afterPair
-#print axioms to_after_pair
 end Alias29.U2752.Signer.Scan.Attached.Route

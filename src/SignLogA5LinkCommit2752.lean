@@ -94,9 +94,4 @@ theorem Staged.commit (st : Staged h A c L p j b d s t a) (term : Terminal h A c
     obtain ⟨_,min,_,max⟩ := left.span low high lt
     exact l.written.payload min max (term.clear low high lt) (st.beforeLink low high lt).2
 
-#print axioms linked
-#print axioms Linked.copy
-#print axioms Linked.transfer
-#print axioms Staged.beforeLink
-#print axioms Staged.commit
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

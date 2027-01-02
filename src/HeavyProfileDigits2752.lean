@@ -70,8 +70,4 @@ theorem spec (p : Profile) (hp : p.high+p.mid ≤ 4) (i : ℕ) (hi : i ≤ 45) (
       push_cast
       ring
 
-#print axioms grow
-#print axioms expand
-#print axioms bounded
-#print axioms spec
 end Uniform2754.ProfileFit.Packed.Heavy

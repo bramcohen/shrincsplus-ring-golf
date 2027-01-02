@@ -11,5 +11,4 @@ def slice09 : Book := eval% buildRows [9]
 
 theorem slice09Ok : slice09.valid := Book.valid_of_validB slice09 (by decide +kernel)
 
-#print axioms slice09Ok
 end Alias29.FastEnd

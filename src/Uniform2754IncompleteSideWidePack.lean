@@ -84,7 +84,4 @@ theorem distancesEq (w n : ℕ) (hw : 0 < w) : distances w n = vec w n id := by
   rw [Nat.shiftLeft_eq,Nat.shiftLeft_eq,Nat.shiftLeft_eq,one_mul,onesEq w n hw,mul_comm n w,pow_mul,←e n,
     Nat.add_sub_cancel,Nat.mul_div_cancel_left _ big]
 
-#print axioms distancesEq
-#print axioms band
-#print axioms onesEq
 end Uniform2754.SideEval.Wide

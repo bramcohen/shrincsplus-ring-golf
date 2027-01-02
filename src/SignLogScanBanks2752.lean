@@ -140,18 +140,4 @@ theorem ScanB.reenter (b : TopBank s)
     fun q lo _ => LogCap.reenter_mem s q (.inr (by omega))
   exact ⟨d,f.top b⟩
 
-#print axioms BankFrame.trans
-#print axioms BankFrame.top
-#print axioms BankFrame.buffer
-#print axioms LowerBank.move
-#print axioms BankFrame.lower
-#print axioms BankFrame.incoming
-#print axioms incomingBank.marks
-#print axioms LowerBank.choices
-#print axioms BankFrame.of_path
-#print axioms bankOutside
-#print axioms BankFrame.paying
-#print axioms BankFrame.attached
-#print axioms ScanB.launch
-#print axioms ScanB.reenter
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

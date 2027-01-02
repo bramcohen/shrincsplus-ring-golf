@@ -126,6 +126,4 @@ theorem Cursor.step (a : Cursor s input i m) (h : i < 143) :
   · rw [post.regs _ (by decide)]
     exact d.zero
 
-#print axioms advance
-#print axioms Cursor.step
 end Alias29.U2752.Verifier.FixedLoop

@@ -38,6 +38,5 @@ theorem checkedDate35 : fullTest costs8_3 costs8_4 35 = true := by
   rw [eq]
   simp only [List.all_cons,List.all_nil,part0,part1,part2,part3,part4,part5,part6,part7,part8,part9,Bool.and_self]
 
-#print axioms checkedDate35
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

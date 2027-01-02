@@ -52,7 +52,4 @@ theorem enter {l : Tree} {s : MachineState} (h : Hash) (pc : s.pc = l.base)
   rw [op.input] at ask
   exact ⟨_,path.trans ask,called.answered _⟩
 
-#print axioms before_old
-#print axioms before_new
-#print axioms enter
 end Alias29.U2752.LogCap.OwnerPass

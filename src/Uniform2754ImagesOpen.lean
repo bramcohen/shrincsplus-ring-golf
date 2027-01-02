@@ -38,7 +38,5 @@ theorem replay (s : Site m) (a : Fin m) (u : intact (s.read h)) :
   obtain ⟨b,c,d⟩ := s.fixed a
   rw [rebuild,b,c,d]
   exact e
-#print axioms disclose
-#print axioms replay
 end
 end Uniform2754.Calls.Wire.Opening

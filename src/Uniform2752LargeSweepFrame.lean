@@ -101,6 +101,5 @@ theorem frame_order {X : Type} (kind : X → SlotKind) (d : X → X → Leg)
       simp only [ey,SlotKind.timed,SlotKind.index] at time ⊢
       omega
 
-#print axioms frame_order
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

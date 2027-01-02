@@ -322,5 +322,4 @@ theorem pairedSeeks (f : Front x d w target y z a b) (rows : OrdinaryRows x a) (
   · exact .inr miss
 end
 
-#print axioms pairedSeeks
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

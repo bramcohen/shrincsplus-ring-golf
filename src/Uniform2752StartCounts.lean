@@ -161,17 +161,4 @@ def total3 : ℕ :=
 /-- The decoder lands in the words, for every rank below the total (statement only). -/
 def Unrank3Spec : Prop := ∀ r, r < total3 → Word3 (unrankWots3 r)
 
-#print axioms cntW_succ
-#print axioms cntW_eq_ways
-#print axioms cntFirst_add
-#print axioms cntFirst_sub_le
-#print axioms cntFirst_43_11_eq
-#print axioms cntFirst_full
-#print axioms DpInMem_mono
-#print axioms side_43_397
-#print axioms side_54_434
-#print axioms signer_htV_le_445
-#print axioms N_HTX_eq_newNX
-#print axioms htW_eq_width
-
 end Uniform2752.StartCounts

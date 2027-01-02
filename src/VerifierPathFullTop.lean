@@ -101,5 +101,4 @@ theorem terminal (r : PathBudget.Tree s sig 3) (a : TreeHead.Inputs s lf tree x 
     Outcome pk out (evalWithAnswerFn h (Riscv.execute image (fuel + out.steps) s)) := by
   exact finish_terminal (climb h sig 3 lf tree x y) (climb_run r a h) field mark key fuel
 
-#print axioms terminal
 end Alias29.U2752.Verifier.PathFull

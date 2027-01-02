@@ -27,7 +27,6 @@ set_option maxRecDepth 18000
 set_option maxHeartbeats 1800000
 attribute [local irreducible] footprint seed message
 
-
 open LogRows.Orders
 
 def OwnerRows (sk : SecretKey) (m : Message) : Prop :=
@@ -61,8 +60,5 @@ theorem rows_of_returned
     ∀ sk m μ, LogCapTail.HasCappedRows sub visit S sk m μ :=
   rows_of_machine fun sk m => machine_of_owner (.of_returned (found sk m)) (owner sk m)
 
-#print axioms rows_of_returned
-#print axioms machine_of_owner
-#print axioms rows_of_owner
 end Alias29.U2752.InstalledRows
 end

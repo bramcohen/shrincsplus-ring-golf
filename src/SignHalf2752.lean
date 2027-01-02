@@ -70,6 +70,4 @@ theorem decode : Half := by
   obtain ⟨t,steps,rest⟩ := run s n sum rank out hn pos hs valid low high aligned h pc r p dst len ret
   exact ⟨t,_,_,steps,le_rfl,rest⟩
 
-#print axioms decode
-#print axioms run
 end Alias29.U2752.Signer.HalfDecode

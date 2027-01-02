@@ -50,6 +50,4 @@ theorem packed_of_price {post : MachineState → Prop}
   obtain ⟨tag,back⟩ := status_packed (sk := sk) (m := m) (h := h) front out
   exact ⟨v,tag,(path.live.trans walk.live).until_return price ends back⟩
 
-#print axioms status_packed
-#print axioms packed_of_price
 end Alias29.U2752.LogCap.BootProof

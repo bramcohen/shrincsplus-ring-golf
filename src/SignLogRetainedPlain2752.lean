@@ -64,12 +64,5 @@ theorem liveHeader (q : ChainDigit.Address) (mask : Word) (hk : k < 128) :
     (insertField q.low k 33 (by unfold ChainDigit.Address.low; omega)
       (by unfold ChainDigit.Address.low; omega))
 
-#print axioms plainAddr
-#print axioms PlainAt
-
-#print axioms lowField
-#print axioms plainReady
-#print axioms roundBound
-#print axioms liveHeader
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

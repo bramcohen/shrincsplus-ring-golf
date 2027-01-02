@@ -159,9 +159,5 @@ theorem shortWeak_5713 (P : _root_.Alias29.U2754.DigestP.Point) (hK : InScan5713
     ShortWeak P 6 (28688/10000) :=
   shortWeak_interval ends_5713 P hK
 
-#print axioms ends_5713
-#print axioms acc_lin
-#print axioms shortWeak_interval
-#print axioms shortWeak_5713
 end
 end Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval

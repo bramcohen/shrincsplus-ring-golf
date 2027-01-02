@@ -18,8 +18,6 @@ theorem last_ok : verify 16 140
     (work (full Child.Deep.long) (full Child.Deep.long)) last = true := by
   decide +kernel
 
-#print axioms last_ok
-
 def deep4 : Data :=
   [(18541598242989178880, 496885506854092, 18541580739533344785),
    (18523923473155108864, 962715669529804, 18524285240926844238),
@@ -32,8 +30,6 @@ def deep4 : Data :=
 theorem deep4_ok : verify 16 144
     (work (cost (sheet last)) (cost (sheet last))) deep4 = true := by
   decide +kernel
-
-#print axioms deep4_ok
 
 def mixed4 : Data :=
   [(18512912601458397184, 403719474318950, 18513080329989659077),
@@ -48,8 +44,6 @@ theorem mixed4_ok : verify 16 144
     (work (cost (sheet last)) (full Child.Deep.short)) mixed4 = true := by
   decide +kernel
 
-#print axioms mixed4_ok
-
 def short4 : Data :=
   [(18482962966899576832, 331257004569395, 18483118317348941134),
    (18474047387092451328, 590051539389235, 18474225207728147703),
@@ -62,8 +56,6 @@ def short4 : Data :=
 theorem short4_ok : verify 16 144
     (work (full Child.Deep.short) (full Child.Deep.short)) short4 = true := by
   decide +kernel
-
-#print axioms short4_ok
 
 def deep3 : Data :=
   [(18700654624866574336, 548644413818060, 18701000613779017672),
@@ -78,8 +70,6 @@ theorem deep3_ok : verify 32 180
     (work (cost (sheet deep4)) (cost (sheet deep4))) deep3 = true := by
   decide +kernel
 
-#print axioms deep3_ok
-
 def mixed3 : Data :=
   [(18668272168829521920, 527940851032473, 18668130940737147433),
    (18640778667160068096, 910956762565836, 18640794708363270856),
@@ -93,8 +83,6 @@ theorem mixed3_ok : verify 32 180
     (work (cost (sheet deep4)) (cost (sheet mixed4))) mixed3 = true := by
   decide +kernel
 
-#print axioms mixed3_ok
-
 def short3 : Data :=
   [(18571283821542899712, 465830162675712, 18571177864093122222),
    (18552455907736657920, 724624697495552, 18552489778506023489),
@@ -107,8 +95,6 @@ def short3 : Data :=
 theorem short3_ok : verify 32 180
     (work (cost (sheet short4)) (cost (sheet short4))) short3 = true := by
   decide +kernel
-
-#print axioms short3_ok
 
 def deep2 : Data :=
   [(19078398328521912320, 569347976603648, 19078627327279481884),
@@ -125,8 +111,6 @@ theorem deep2_ok : verify 56 263
     (work (cost (sheet deep3)) (cost (sheet deep3))) deep2 = true := by
   decide +kernel
 
-#print axioms deep2_ok
-
 def mixed2 : Data :=
   [(19045125933266616320, 558996195210854, 19045329467574294630),
    (18980968471544930304, 1055881702064947, 18980818805224359266),
@@ -142,8 +126,6 @@ theorem mixed2_ok : verify 56 263
     (work (cost (sheet deep3)) (cost (sheet mixed3))) mixed2 = true := by
   decide +kernel
 
-#print axioms mixed2_ok
-
 def short2 : Data :=
   [(18806960483556356096, 517589069639680, 18807160329827621374),
    (18752475934652370944, 942012106744217, 18752337475039462885),
@@ -158,8 +140,6 @@ def short2 : Data :=
 theorem short2_ok : verify 56 263
     (work (cost (sheet short3)) (cost (sheet short3))) short2 = true := by
   decide +kernel
-
-#print axioms short2_ok
 
 def deep1 : Data :=
   [(20013437503104352256, 610755102174822, 20013594204350579888),
@@ -179,8 +159,6 @@ theorem deep1_ok : verify 128 543
     (work (cost (sheet deep2)) (cost (sheet deep2))) deep1 = true := by
   decide +kernel
 
-#print axioms deep1_ok
-
 def mixed1 : Data :=
   [(19686017904157229056, 590051539389235, 19686168943767565923),
    (19514085979593109504, 1366435143848755, 19514189311822634614),
@@ -199,8 +177,6 @@ theorem mixed1_ok : verify 128 543
     (work (cost (sheet mixed2)) (cost (sheet short2))) mixed1 = true := by
   decide +kernel
 
-#print axioms mixed1_ok
-
 def short1 : Data :=
   [(19432610530498486272, 579699757996441, 19432774823249857575),
    (19269840527500656640, 1325028018277580, 19269911742520439981),
@@ -218,8 +194,6 @@ def short1 : Data :=
 theorem short1_ok : verify 128 543
     (work (cost (sheet short2)) (cost (sheet short2))) short1 = true := by
   decide +kernel
-
-#print axioms short1_ok
 
 def west : Data :=
   [(22459033628482326528, 579699757996441, 22459273700241528189),
@@ -252,8 +226,6 @@ theorem west_ok : verify 256 1492
     (work (cost (sheet deep1)) (cost (sheet deep1))) west = true := by
   decide +kernel
 
-#print axioms west_ok
-
 def east : Data :=
   [(21440033552950525952, 548644413818060, 21440263625429550060),
    (20963941129365913600, 1438897613598310, 20964964955559107265),
@@ -284,7 +256,5 @@ def east : Data :=
 theorem east_ok : verify 256 1492
     (work (cost (sheet mixed1)) (cost (sheet short1))) east = true := by
   decide +kernel
-
-#print axioms east_ok
 
 end Uniform2752.Top.Allowance

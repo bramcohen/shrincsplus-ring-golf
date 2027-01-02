@@ -43,6 +43,4 @@ theorem Prepared.after_refill (a : Prepared m h s x z) (r : Loaded m h seed ra s
   exact ⟨t,207+k,a,LeafAll.price_eq run (by omega) (by omega) rfl,b.marks,
     .inl ⟨hit,same,b.table r same,y,k,rfl,path,b⟩⟩
 
-#print axioms AfterRefill.cost
-#print axioms Prepared.after_refill
 end Alias29.U2752.HT3.Launch.Group

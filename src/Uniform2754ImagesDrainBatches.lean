@@ -25,6 +25,4 @@ theorem observeBatches (ts : List ℕ) (n : ℕ) :
       feed r get (n+n) 0 ts.sum ⟨[],[]⟩ := by
   rw [allBatches,resumeCursor,drainValue]
   simp [startCursor]
-#print axioms allBatches
-#print axioms observeBatches
 end Uniform2754.Calls.Stream

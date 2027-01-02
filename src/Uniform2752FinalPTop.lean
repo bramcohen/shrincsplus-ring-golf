@@ -103,7 +103,5 @@ theorem witnessed_scan (P : _root_.Alias29.U2754.DigestP.Point) {H : ℕ} (E : E
   witnessed keys fail pay Q actual P hE hS hK L (shortWeak_interval E P hK) cap heavy lin R hv R0 total hd
     mean regular high hF low e
 
-#print axioms assemble_scan
-#print axioms witnessed_scan
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

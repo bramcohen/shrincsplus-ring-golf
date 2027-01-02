@@ -31,5 +31,4 @@ theorem c5 : law 5 := by unfold law;decide +kernel
 theorem c6 : law 6 := by unfold law;decide +kernel
 theorem c7 : law 7 := by unfold law;decide +kernel
 theorem c8 : law 8 := by unfold law;decide +kernel
-#print axioms c8
 end WarmMini.Neck22

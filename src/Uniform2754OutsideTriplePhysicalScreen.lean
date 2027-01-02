@@ -89,8 +89,5 @@ theorem selected_complete (h : pins j k a r v) (lo : 3 ≤ d) (hi : d ≤ 8)
   · exact Or.inl ⟨active_iff.mpr u,Or.inr b⟩
   exact Or.inr later
 
-#print axioms directInward
-#print axioms selected_sound
-#print axioms selected_complete
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Physical

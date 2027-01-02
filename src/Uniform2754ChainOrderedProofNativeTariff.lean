@@ -12,11 +12,7 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
-
 
 open Census.Packed
 
@@ -101,8 +97,6 @@ theorem Cert.coarseBill (H : Cert p b) (hi : n≤28) {r : ℕ} (hw : w.x+w.y+w.z
   intro m a c hc R
   simp only [bill,flagged,denominator,coarse,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
   exact le_rfl
-#print axioms Cert.coarseBill
-#print axioms Cert.merged
 end Invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

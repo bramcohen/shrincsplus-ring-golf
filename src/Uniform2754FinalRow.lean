@@ -42,7 +42,5 @@ theorem early {room : ℚ} (fit : Fits room) (ok : 0 ≤ room+Draw2754.gain)
   exact Long.early_bound q w ν u adv hw low edge hi
     (withMean ν (fun k => (u k).key) adv q w actualLaw largeLaw h low edge hw hi
       L.pool L.hd L.mean L.reg L.hc L.nx L.ny L.localPrice headerOK).1
-#print axioms headers_ev
-#print axioms early
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

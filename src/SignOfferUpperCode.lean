@@ -13,7 +13,6 @@ set_option maxHeartbeats 2500000
 
 open OfferZero (program region at_region Saved input pair)
 
-
 inductive Level where
   | one | two | three
 
@@ -130,6 +129,4 @@ theorem no (l : Level) :
     CodeAt program (l.entry + 224) [0x00000513,0x00008067] := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-#print axioms branches
-#print axioms adjustment
 end Alias29.U2752.Signer.OfferUpper

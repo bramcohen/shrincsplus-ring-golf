@@ -67,6 +67,4 @@ theorem addresses {a : Accepted} {z : MachineState} (h : AtUnpack z t a)
         rfl
       · omega
 
-#print axioms Input.wire
-#print axioms addresses
 end Alias29.U2752.Verifier.LayerDraw

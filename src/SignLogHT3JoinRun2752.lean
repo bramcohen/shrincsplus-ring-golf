@@ -484,5 +484,4 @@ theorem Snap.toFive (seek : CodeAt im b TopSeek.code)
   exact (seg.bind (b' := 0) (o' := 0) (fun v e => .next (e ▸ ⟨c'', st'', cur'', q'', jt, fin⟩))).weaken
     (by omega) (by omega)
 end
-#print axioms Snap.toFive
 end Alias29.U2752.SignerLog.HT3Walk

@@ -162,6 +162,4 @@ theorem Invariant.hash (inv : Invariant l s) (r : Word) (a : BitVec 256)
   rw [here.active]
   exact ⟨dest.1, ⟨same,mode,valid,rfl⟩, dest.2⟩
 
-#print axioms Invariant.steps
-#print axioms Invariant.hash
 end Alias29.U2752.SignerLog.Leaf

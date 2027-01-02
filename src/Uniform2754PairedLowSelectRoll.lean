@@ -67,6 +67,5 @@ theorem byChosen (k : Fin 3) (D : ℕ) (K : Program)
   apply byScreenRoll k (chosenRoll (widthOK k) K q D)
   simp only [Tape.start,seriesAcc,chooseEq] at h
   exact h
-#print axioms byChosen
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.LowRow

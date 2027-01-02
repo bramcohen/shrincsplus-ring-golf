@@ -136,6 +136,4 @@ theorem finish (h : Site b i) (pc : s.pc = loc b (i+54)) (frame : TopTwins.Frame
   · rw [destination,if_neg z,if_neg one]; rfl
   · rw [if_neg z]; rfl
 
-#print axioms finish
-
 end Alias29.U2752.OwnerMatched

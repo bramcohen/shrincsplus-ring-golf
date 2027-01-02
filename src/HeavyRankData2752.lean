@@ -37,8 +37,6 @@ theorem packWords_eq (f : ℕ → ℕ) (ws : List ℕ) :
     change weightedSum f (addWord w (packWords ws)) = _
     rw [addWord_eq,ih,List.map_cons,List.sum_cons]
 
-#print axioms addWord_eq
-#print axioms packWords_eq
 end LastRank
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

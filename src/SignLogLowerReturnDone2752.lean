@@ -22,7 +22,4 @@ theorem entryReports (launch : Launch x d w) (entry : Entry x d w l y u s) (f : 
     Reports f x.v s l y x.p (baseAt x.p l) (chosenAt x.p l) (reportSteps l) :=
   reportsAtHash (lowerReturns x d w l y u s) launch entry f
 
-#print axioms lowerReturns
-#print axioms entryProduct
-#print axioms entryReports
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

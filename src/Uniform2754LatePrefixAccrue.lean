@@ -70,7 +70,5 @@ theorem accrued_next (r : Row) {t : ℕ} (le : t ≤ r.last) (b : Fin 11) (eq : 
   · rename_i h
     rw [skip (by simp [closing]; tauto),mul_one]
 
-#print axioms accrued_final
-#print axioms accrued_next
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

@@ -30,6 +30,5 @@ theorem fromClimb (xs : RowsSpec) (j : ℕ) (ht : xs.length ≤ 5)
     · refine ih (2*j) (by simp at ht;omega) ?_ g.1.1 (by omega) e
       exact (Nat.mul_le_mul_right _ (Nat.le_succ _)).trans (by rw [show (2*j+1).succ = 2*j+1+1 by rfl,u];exact hj)
     · exact ih (2*j+1) (by simp at ht;omega) (by omega) g.1.2 (by omega) (by omega)
-#print axioms fromClimb
 end
 end Uniform2754.Calls.Wire.Opening

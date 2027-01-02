@@ -75,7 +75,5 @@ theorem postPin (lt : j<t) (age : c≤1) (hb : b≤1) (hy : y≤2^c)
   have eq : Geometry.same (size (9-c)*(1024+y)+z) (1024+w) := Eq.trans flight site
   interval_cases c <;> norm_num [Geometry.same,size] at eq l h hy zh <;> interval_cases y <;> norm_num at eq <;> omega
 
-#print axioms postPin
-#print axioms afterPair
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

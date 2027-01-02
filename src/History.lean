@@ -57,7 +57,6 @@ theorem rewind (u : ℕ) (c d : Choice)
     exact congrArg Fin.val (inject ⟨d.leaf r,l⟩ (a₁:=⟨_,bound u c a (by omega)⟩)
       (a₂:=⟨_,bound u d a (by omega)⟩) (Fin.ext eq))
 
-
 abbrev Tag := Fin 8 × (Fin 11 → Fin 8) × Fin 2 × Fin 4 × (Fin 15 → Fin 255)
 def tag {u : ℕ} (hu : u = 16 ∨ u = 32) (c : Choice) : Tag :=
   (⟨(c.u.val/u)*(u/8) + raw u c / 2049, by
@@ -107,7 +106,6 @@ theorem recover {u : ℕ} (hu : u = 16 ∨ u = 32) (c d : Choice)
   · exact mid _ mm.1 mm.2
   have ii : i.val = 0 ∨ i.val = 1 ∨ i.val = 13 ∨ i.val = 14 := by omega
   rcases ii with e|e|e|e <;> rw [e] <;> omega
-
 
 theorem product {A B C : Type} [Fintype C] (S : Finset A) (P : Finset B)
     (f : A → B) (g : A → C) (incl : ∀ c ∈ S, f c ∈ P)
@@ -169,7 +167,6 @@ theorem subpayment {ι : Type} [Fintype ι] (S : ι → Finset Choice)
   apply mul_le_mul_of_nonneg_right _ (by norm_num)
   exact_mod_cast le
 
-
 open Headroom
 -- These four sets are actual Choice events before renormalisation.
 -- R contains all untouched paths, D the selected diffuse ones, O and
@@ -194,8 +191,4 @@ theorem neverTransfer {u : ℕ} (hu : u = 16 ∨ u = 32)
   obtain ⟨x,y⟩ := eitherCap hu uniform owner external bound
   constructor <;> linarith only [x,y]
 
-#print axioms profile
-#print axioms charge
-#print axioms subpayment
-#print axioms neverTransfer
 end Short2755.Primary.HistoryPay

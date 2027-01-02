@@ -82,5 +82,4 @@ theorem guard (d : Decoded s t l x v) (q : quotient s l < fieldRadix l) :
       SymState.regsPreserved (st := test.res.st) (by decide) b _
     exact fun r hr => (h₃ r hr).trans ((h₂ r hr).trans (h₁ r hr))
 
-#print axioms guard
 end Alias29.U2752.Verifier.LayerCheck

@@ -115,7 +115,4 @@ theorem tip_batch (c : HT3.Matched.Blocks im b) (T : Leaves) {j : Nat} (hj : 412
   exact (tip_batch_counted c T hj hj' H pc p4 p7 env node).conseq le_rfl
     fun _ _ _ h _ => ⟨h.1, h.2.1⟩
 
-#print axioms tip_batch_counted
-#print axioms tip_batch
-
 end Alias29.U2752.Top.Mem

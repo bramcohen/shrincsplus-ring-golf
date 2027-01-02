@@ -100,7 +100,5 @@ theorem measuredOffsetFull (b d : ℚ) (hb : 0 < b) (hd : 0 < d) (hdb : d ≤ b)
   rw [show (1:ℚ) + 1*(b/d - 1) = b/d by ring] at k
   exact k
 
-#print axioms measuredOffset
-#print axioms measuredOffsetFull
 end
 end Short2755.Primary.RootGame.Alias29

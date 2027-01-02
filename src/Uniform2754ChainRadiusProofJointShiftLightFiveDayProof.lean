@@ -29,10 +29,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
-
-
 
 namespace PackedDays
 
@@ -126,7 +123,6 @@ theorem scopedLe (t : Fin 28) (i : Fin 3) (W : Counter) (P : Marked → ℕ) (p 
   apply mul_le_mul_of_nonneg_left _ (by unfold Load.commonPrice Load.common; positivity)
   apply mul_le_mul_of_nonneg_left _ (by norm_num)
   exact mul_le_mul_of_nonneg_left (priceLe _ _ _ _ _) (Load.capPos i)
-#print axioms scopedLe
 end PackedDays
 end Later
 end Reuse

@@ -112,14 +112,10 @@ theorem close (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ)
     _ = q * (allowance * bill131 .equal w) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hb (by positivity)
 
-
 def left (w : Row) := active w - MorePairs.charge w/(4*d .equal)
 theorem gain (w : Row) (hw : w ∈ tightTable) :
     (2818/100000)*(part true w).m ≤ left w ∧
     (w.cap = 71761947897 → (3544/100000)*(part true w).m ≤ left w) := by
   simp [tightTable] at hw
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
-#print axioms gain
-#print axioms caps
-#print axioms close
 end Short2755.Primary.Flex

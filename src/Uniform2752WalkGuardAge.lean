@@ -59,6 +59,4 @@ theorem foldAge_le (W : Occupancy) (q a b k i g F G : Nat) (ha : 1 ≤ a) (hb : 
   rw [e]
   exact Nat.mul_le_mul_left _ h
 
-#print axioms term_le
-#print axioms foldAge_le
 end WarmCore.Intake.Light

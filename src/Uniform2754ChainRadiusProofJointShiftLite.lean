@@ -34,7 +34,6 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 36000
 set_option exponentiation.threshold 1200000
 
-
 def chosenFees (R n : ℕ) (d : Fin 4) (m : Mask) (f : ℕ) : Tariffs :=
   if f=0 then basicWords n d m R else groupWords f n d m R
 
@@ -65,8 +64,6 @@ theorem oneQuote (R : ℕ) (i : Fin 3) (n : ℕ) (d : Fin 4) (inc fst : Bool) (c
         tariffPrice freq s R (chosenFees R n d m f) else 0 := by
   exact flatSelect n (mass freq (fun _ => 1)) c (Partial.due inc d m).card s
     (tariffPrice freq s R (chosenFees R n d m (Partial.due inc d m).card))
-#print axioms onePaid
-#print axioms oneQuote
 end Joint
 end LatePair
 end Duty

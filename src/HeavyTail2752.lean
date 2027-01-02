@@ -46,7 +46,5 @@ theorem physical_tail {n : â„•} (k : Fin 3) (p : Fin 44) (hn : 0 < n) (lo : 36 â
   rw [final_sizes n _ lo] at bound
   exact bound
 
-#print axioms final_sizes
-#print axioms physical_tail
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

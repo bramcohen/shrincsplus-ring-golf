@@ -27,5 +27,4 @@ theorem checkedValues16 : rowOK 15 := by
 
 open External.Final2754
 theorem route16 : External.Final2754.Route 5299 := .fallback checkedSizes16 checkedValues16 checkedSizes19 checkedValues19
-#print axioms route16
 end Short2755.Primary.RootGame.Alias29.Reentry.Policy

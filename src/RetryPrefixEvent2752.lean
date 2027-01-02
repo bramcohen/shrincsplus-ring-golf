@@ -110,9 +110,5 @@ theorem gives_up_tail {a : Access (History Pl) (Env D (2^25))}
   (gives_up_le J m s sub covers (by decide) loc safe rates hu hv ready).trans
     (ENNReal.ofReal_le_ofReal (Rat.cast_le.mpr (RetryH.tail u v hu hs hv hr)))
 
-#print axioms event_le_failed
-#print axioms event_le
-#print axioms gives_up_le
-#print axioms gives_up_tail
 end
 end Uniform2752.RetryPrefix

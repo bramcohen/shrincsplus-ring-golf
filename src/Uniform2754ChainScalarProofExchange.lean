@@ -57,6 +57,5 @@ theorem signedMass (k j : ℕ) (f : ℕ → ℕ → ℚ) :
   rw [sampleEq4 _ _ _ _ _ _ (Nat.le_of_lt_succ (mem_range.mp hu))
     (Nat.le_of_lt_succ (mem_range.mp hv)),denEq4 _ _ 9 (.inl rfl),div_mul_eq_mul_div,samples,Nat.cast_sum]
   rfl
-#print axioms signedMass
 end
 end Uniform2754.ChainScalarProof

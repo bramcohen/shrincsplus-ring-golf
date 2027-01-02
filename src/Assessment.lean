@@ -106,5 +106,4 @@ theorem fitBand (stress : Bool) (w : Row) (hw : w ∈ schedule stress)
     apply sub_le_self
     cases stress <;> unfold reserve <;> norm_num
   exact fitCeiling w _ ht r l hf hp
-#print axioms fitBand
 end Short2755.Assessment

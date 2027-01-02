@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
 variable {xs : Demand n}
 theorem Regular.pair (r : Regular xs) {a} (m : a∈repeatedSet xs) :
@@ -36,7 +35,6 @@ theorem Regular.reuseBound (r : Regular xs) :
     (prod_nonneg fun _ _ => aliasNN _))
   rw [←prod_mul_distrib]
   exact prod_le_prod (fun _ _ => by positivity) (fun _ h => r.pair h)
-#print axioms Regular.reuseBound
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

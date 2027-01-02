@@ -25,7 +25,5 @@ theorem cold28 : pack 29 1 cold < radix ∧
 theorem hot28 : pack 28 1 hot < radix ∧
     limb radix (pack 28 radix hot) 265 = 321131350425600 := by decide +kernel
 
-#print axioms cold28
-#print axioms hot28
 end RadiusMini
 

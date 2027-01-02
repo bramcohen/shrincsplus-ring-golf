@@ -66,7 +66,5 @@ theorem afterPrf (q : LeafAll.Part .sign h seed g s u t) :
   subst v
   exact (CallTrace.steps convert).trans trace
 
-#print axioms groupLeaves
-#print axioms afterPrf
 end
 end Alias29.U2752.Signer.HT3Marks.Ordered

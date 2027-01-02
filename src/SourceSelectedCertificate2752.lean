@@ -28,8 +28,6 @@ theorem selectedUnion_eq (q : Nat) (ledger : List (List Nat)) (T : Tables)
     selectedUnion q ledger T w s = adaptiveUnion q ledger T w s := by
   simp only [selectedUnion, adaptiveUnion, LaneFold.selectedPrice_eq]
 
-#print axioms selectedUnion_eq
-
 def selectedWidths (t : Fin 28) :=
   SourceTriple2752.check (firstLimit t 0) (firstLimit t 1) (firstLimit t 2)
     (selectedUnion (t.val+1) sixRows (tables (t.val+1)) (protectedWeights (threeBase t))
@@ -49,9 +47,6 @@ theorem selected_eq : selectedCertificate = zeroPeakCertificate := by
 
 theorem selected_sound (h : selectedCertificate = true) : DirectNumerators ∧ WalkNumerators :=
   zeroPeak_sound (selected_eq.symm.trans h)
-
-#print axioms selected_eq
-#print axioms selected_sound
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

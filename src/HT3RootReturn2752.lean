@@ -120,7 +120,4 @@ theorem miss (code : TopBatch.BatchImage im b) (ret : TopCall.Code im b)
       keep.regs.trans out.regs (by decide) (by decide),out.mem.trans keep.mem⟩
   · exact False.elim (none i pair.first.left j pair.first.right pair.first.hit)
 
-#print axioms offer
-#print axioms accept
-#print axioms miss
 end Alias29.U2752.HT3.Root

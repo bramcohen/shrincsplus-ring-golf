@@ -18,7 +18,6 @@ set_option maxHeartbeats 3000000
 
 variable {s t u : MachineState} {l : OfferUpper.Level} {j v r : Nat} (z : Layer)
 
-
 open Signer.Scan
 open Attached.Route.LowerCall (parent)
 open Stores.UpperOffer (Tree Answered Outside)
@@ -75,7 +74,6 @@ theorem afterAnswer (out : Answered h s u a) (base : s.getReg .x2 = 0x18d0)
   · exact fun _ => digits_preserved digits
       (fun p hi => keep p (by rintro rfl; exact absurd hi (by decide)))
 
-
 theorem body (hash : Hash) : Offers.Body z hash := by
   intro s u env out
   obtain ⟨t,d,c,walk,decision,le,_⟩ := afterAnswer z out env.state
@@ -83,5 +81,4 @@ theorem body (hash : Hash) : Offers.Body z hash := by
   obtain ⟨p,q⟩ := walk.run.sound hash
   exact ⟨t,d,p,q,walk.bound.trans le,decision⟩
 
-#print axioms afterAnswer
 end Alias29.U2752.SignerLog.Scan.OfferPath

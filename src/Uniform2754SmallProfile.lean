@@ -50,5 +50,4 @@ theorem verified {s k m : ℕ} {pack : List ℕ} {f : ℕ → ℕ}
   have h := check k (by omega) m (by omega)
   exact unique hf h.1 (eq.trans h.2) i hi
 
-#print axioms verified
 end Uniform2754.Small.Packed.Profile

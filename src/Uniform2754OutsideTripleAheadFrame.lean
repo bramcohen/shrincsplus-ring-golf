@@ -47,6 +47,5 @@ theorem translated {f g : FrameOf} {x : Site} (age : c ≤ 1) (src : f.atSite d 
     interval_cases c <;> simp only [Nat.add_zero,size_succ] at * <;>
     norm_num [size] at * <;> split <;> omega
 
-#print axioms translated
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Ahead

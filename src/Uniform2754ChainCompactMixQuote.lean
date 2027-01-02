@@ -60,6 +60,4 @@ theorem from_bill (u b D W : ℕ) (P : ℕ → ℕ → ℕ) (R : Rows)
   rw [hr] at z
   exact z.trans_eq (quoted D P W)
 
-#print axioms spike_bound
-#print axioms from_bill
 end Uniform2754.ChainCompact.Mix

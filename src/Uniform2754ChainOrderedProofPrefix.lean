@@ -57,7 +57,5 @@ theorem markedFree (e : realization k x j h b xs) (last : j+h ≤ 46)
   unfold matchesAt
   rw [Wide.start _ _ _ _ (by omega) (by omega)]
   exact t.2 p hp eq
-#print axioms markedBound
-#print axioms markedFree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

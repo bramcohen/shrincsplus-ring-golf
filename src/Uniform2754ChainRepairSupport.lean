@@ -71,8 +71,6 @@ theorem fits.multiplicity (e : fits q z k b x s ys) (L : Finset H)
         (Fintype.card H - (direct k b x s).card - ys.flatten.length).descFactorial (h-(L.card+r)) := by
   have u := reuseCounts e.shape.1 (K:=survivors k b x s) outgoing L r h S ok
   rwa [e.shape.2.1] at u
-#print axioms fits.net
-#print axioms fits.multiplicity
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair
 

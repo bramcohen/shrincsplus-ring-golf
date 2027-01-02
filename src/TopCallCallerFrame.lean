@@ -15,5 +15,4 @@ theorem Leaves.caller_frame {base : Word} {s t : MachineState} (call : Leaves ba
   call.frame q (by rintro rfl; exact absurd hq (by decide))
     (by rintro rfl; exact absurd hq (by decide))
 
-#print axioms Leaves.caller_frame
 end Alias29.U2752.TopCall

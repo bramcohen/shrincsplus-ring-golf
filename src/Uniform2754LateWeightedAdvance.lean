@@ -36,6 +36,5 @@ theorem Context.advance (h : Context v m k) (b d u : ℕ) (a : Check)
         h.skip_old (all rfl) ok]
       simp [h.same (all rfl)]
 
-#print axioms Context.advance
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

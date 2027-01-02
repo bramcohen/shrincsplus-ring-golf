@@ -111,6 +111,4 @@ theorem charge_hit (lo : 1 ≤ j) (hi : j < h.count)
   rw [rate,if_pos hi] at z
   exact z
 
-#print axioms charge_tip
-#print axioms charge_hit
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap.Seek

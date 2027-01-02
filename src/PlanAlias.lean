@@ -33,6 +33,5 @@ theorem aliasLimit (h : ordinaryTarget x seven) (w : echo x (B j)≠none) :
       fun a => disjoint_left.mp ne (mem_union_right _ a) y),if_pos y]
   · exact stageRate x B j seven n 43 13 (by decide) lim (by decide) (by omega) t gap
 
-#print axioms aliasLimit
 end
 end Short2755.Primary.Trio.Track.Block

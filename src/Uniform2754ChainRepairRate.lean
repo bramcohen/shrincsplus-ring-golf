@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 def directLag (d : ℕ) := min 9 (44-d)
 def again (d : ℕ) (M : ℚ) := M / 2^(directLag d)
@@ -23,7 +22,6 @@ theorem siteLate {m n : ℕ} (h : m ≤ n) (u : n≤44) (l : directLag m ≤ n-m
   apply one_div_le_one_div_of_le (by positivity)
   exact pow_le_pow_right₀ (by norm_num) (show directLag m ≤ min 9 (n-m) from
     le_min (min_le_left _ _) l)
-#print axioms siteLate
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

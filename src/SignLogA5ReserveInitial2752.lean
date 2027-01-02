@@ -84,9 +84,5 @@ theorem initial (a : SearchStart h s t) : funds h t (fun _ => 0) ≤ 383289376 :
   rw [eq]
   exact allocated nodes
 
-#print axioms block
-#print axioms rows
-#print axioms allocated
-#print axioms initial
 end Reserve
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

@@ -27,7 +27,6 @@ variable {K E : Type} [Fintype E] (ξ : K → Law E) (fail : K → Failures)
     (a : ∀ k e r H, (Fresh.plan (x k) e).Inputs ((p k e.1).scene (fail k)).game r H)
 variable (amount raw : K → ℝ≥0∞) (b : K → ℚ)
 
-
 namespace Expense
 
 def available (q : ℕ) : ℚ := (q:ℚ)*roomLeft-charge q
@@ -74,8 +73,6 @@ theorem covered (hi : Q-2 ≤ 2^127)
   rw [←ENNReal.ofReal_add (Rat.cast_nonneg.mpr (charge_nonneg _)) (Rat.cast_nonneg.mpr room),
       ←Rat.cast_add, available, add_sub_cancel]
 end Expense
-#print axioms Expense.covered
-#print axioms Expense.available_floor
 end JointServices
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

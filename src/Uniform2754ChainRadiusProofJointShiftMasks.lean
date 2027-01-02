@@ -72,7 +72,6 @@ theorem foldFees (R n : ℕ) (d : Fin 4) (inc fst : Bool) (W : Mask → ℕ)
   rw [sameFees R n d m]
   rfl
 
-#print axioms foldFees
 end Joint
 end LatePair
 end Duty

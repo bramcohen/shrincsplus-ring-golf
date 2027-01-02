@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {t : ℕ}
 
@@ -36,7 +35,6 @@ theorem physical_step (price : Price) (r : Row) (f : State → ℚ) (source s : 
   rw [←mul_sum,h,←mul_assoc, mul_left_comm ((2:ℚ)^K.card), ←mul_pow,
     show (2:ℚ)*(1/2) = 1 by norm_num,one_pow,mul_one]
 
-#print axioms physical_step
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

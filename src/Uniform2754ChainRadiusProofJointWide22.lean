@@ -55,7 +55,6 @@ theorem boundedRead22 {w : Window} {E L : ℕ} {freq : Code → ℕ}
     (show tierSize freq 2+tierSize freq 3≤8 by omega) a b c d
     (show a.toNat + b.toNat ≤ tierSize freq 2 by omega)
     (show c.toNat + d.toNat ≤ tierSize freq 3 by omega)
-#print axioms boundedRead22
 end Joint
 end LatePair
 end Duty

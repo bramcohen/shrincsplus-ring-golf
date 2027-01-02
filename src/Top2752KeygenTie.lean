@@ -211,12 +211,4 @@ theorem keygen_moment_of_tie (T : Tie sk)
   rw [Submission.keygenMoment_eq_direct] at bound ⊢
   exact bound
 
-#print axioms Alias29.U2752.Keygen.Local.allowance_budget_map
-#print axioms Alias29.U2752.Keygen.keygen_budget_map
-#print axioms model
-#print axioms scan_part
-#print axioms path_of_tie_for_signer
-#print axioms path_of_tie
-#print axioms keygen_moment_of_tie
-
 end Alias29.U2752.KeygenTie

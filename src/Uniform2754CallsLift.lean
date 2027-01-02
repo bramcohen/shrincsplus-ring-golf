@@ -56,6 +56,5 @@ theorem same_tape :
       (tape w p x h).2 = (tape w p x g).2 :=
   move (whole_eq w) (sampleAll w p x) (same_all w p x e)
 
-#print axioms same_tape
 end
 end Uniform2754.Calls.Wire

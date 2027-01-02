@@ -90,12 +90,5 @@ theorem LayerAt.advance (row : LayerAt h A (j+1) s t) (lo : 1 â‰¤ j) (hi : j+1 â
       rw [beginAt lt,row.parent sig (by omega) lt]
   exact cut.before mate
 
-#print axioms stamp
-#print axioms activeBase
-#print axioms peerBase
-#print axioms LayerAt.parent
-#print axioms guardResult
-#print axioms LayerAt.surface
-#print axioms LayerAt.advance
 end RowRead
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

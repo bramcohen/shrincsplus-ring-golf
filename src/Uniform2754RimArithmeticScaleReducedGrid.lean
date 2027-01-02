@@ -190,8 +190,4 @@ theorem transfer_active (n : ℕ) (hn : n ≤ 78) (G L : Grid)
   rw [z,hl b a (by omega) hw i j hij,e _ hw.1 i j hij]
   exact later_swap n hn (a,b) i j hij
 
-#print axioms transfer_active
-#print axioms transfer_grid
-#print axioms replace_numerator
-#print axioms later_swap
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Cap

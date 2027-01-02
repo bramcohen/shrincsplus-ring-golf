@@ -1,6 +1,5 @@
 import SignLogOfferLoop2752
 
-
 /-! See docs/reduction/SignLogIndexedCover2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.Offers
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
@@ -20,7 +19,6 @@ open Uniform2752.Digest (Place)
 open Attached.Route.LowerCall (Safe Preserved Environment Stop End Again slots kept)
 open Stores.UpperOffer.Callback (Back Completed Decision)
 variable {l : Layer} {s t u : MachineState} {h : Hash} {p : Place}
-
 
 open Stores.UpperOffer.Callback (drawn)
 
@@ -61,8 +59,6 @@ theorem priced_steps (h : Hash) (env : Environment l s) (start : Stop p l s) :
     (fun w e => by change w = u at e; subst w; exact rest)
   exact whole.weaken le_rfl allowance
 
-#print axioms priced_steps
-
 variable {I : MachineState → Nat → Nat → Prop} {b o : Nat}
 
 theorem loop_steps {s : MachineState} {b o : Nat} (search : Search h p l I) (start : I s b o) (env : Environment l s)
@@ -90,5 +86,4 @@ theorem loop_steps {s : MachineState} {b o : Nat} (search : Search h p l I) (sta
 termination_by slots s
 decreasing_by omega
 
-#print axioms loop_steps
 end Alias29.U2752.SignerLog.Scan.Offers

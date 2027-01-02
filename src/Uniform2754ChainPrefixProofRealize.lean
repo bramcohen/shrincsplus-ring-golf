@@ -10,17 +10,10 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
-
 namespace Mixed
-
 
 namespace Packed
 open _root_.Alias29.Radix
-
-
-
-
 
 def checks (u n s : ℕ) (b : Fin 11) (Q : ℕ → Table) (B : ℕ → Pool) (C : Coarse.Cuts) :=
   (∀ a, a < b.val → ∀ i j (w : Window), w.k+w.x+w.y+w.z ≤ n →
@@ -61,7 +54,6 @@ theorem realize {u n s : ℕ} {b : Fin 11} (hu : Width u) (Q : ℕ → Table)
   rw [nil] at eq
   exact eq.trans_le (comparison (denPos hu a) (h.2.1 a ha i j k r hr))
 
-#print axioms realize
 end Packed
 end Mixed
 end

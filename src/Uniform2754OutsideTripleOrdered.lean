@@ -58,6 +58,5 @@ theorem orderedNumeric : totalOrdered * 10^6 ≤ 136306 * 10^29 := by
   exact (mul_le_mul_of_nonneg_right pointSum (by norm_num : (0:ℚ) ≤ 10^6)).trans
     (by decide +kernel)
 
-#print axioms orderedNumeric
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -51,7 +51,4 @@ theorem rootsOfResult (out : ∀ sk m h, PhysicalResult sk m h) : returnedRootsG
 theorem launchOfResult (out : ∀ sk m h, PhysicalResult sk m h) : launchGoal :=
   launchFromBoot (boundsFromReturned (boundsFromReturnedRoots (rootsOfResult out)))
 
-#print axioms bootOfResult
-#print axioms rootsOfResult
-#print axioms launchOfResult
 end Alias29.U2752.LogCap.BootProof

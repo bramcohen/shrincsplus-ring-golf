@@ -26,8 +26,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 
-
-
 theorem fourHead : ∀ d : Fin 4, ∀ c μ : Fin 5, μ.val ≤ c.val →
     ∀ big far, headCheck 4 d c.val μ.val big far = true := by decide +kernel
 
@@ -36,7 +34,6 @@ theorem frontFour (r : ℕ) (d : Fin 4) (b : ℕ) (m : Mask) (hr : r ≤ 4-b) :
   refine checkedFront r 4 d b m hr fun μ h => ?_
   exact fourHead d ⟨4-b,by omega⟩ ⟨μ,by omega⟩ h
 
-#print axioms frontFour
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

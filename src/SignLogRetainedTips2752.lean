@@ -63,10 +63,5 @@ theorem KeptHead.fromTriples (head : KeptHead r) (tri : r.triples Y) (l : Layer)
   obtain ⟨st,calls,build,shared⟩ := read.1
   exact Retained.tipOfTriple read (tri l I st calls build shared)
 
-#print axioms Retained.tipAt
-#print axioms Retained.triples
-
-#print axioms Retained.tipOfTriple
-#print axioms KeptHead.fromTriples
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

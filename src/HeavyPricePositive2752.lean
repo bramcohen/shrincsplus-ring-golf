@@ -64,9 +64,6 @@ theorem price_nn (p : Fin 44) (n d : ℕ) (z : Key) : 0 ≤ price p n d z := by
     exact mul_nonneg (sum_nonneg fun d _ => mul_nonneg (Nat.cast_nonneg _)
       (mul_nonneg (by norm_num) (z.2.coeffNN _ _))) (by unfold leafFactor; positivity)
 
-#print axioms lanes_nn
-#print axioms grouped_nn
-#print axioms price_nn
 end JointPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -64,6 +64,4 @@ theorem row {f : Nat → List Nat} (h : Images.At s a (words ((List.range n).fla
     prefix_length width j.isLt.le] at data
   exact data
 
-#print axioms word_read
-#print axioms row
 end Alias29.U2752.Verifier.Descriptors

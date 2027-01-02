@@ -74,7 +74,6 @@ def drawSplit {J : Type} [Fintype J] (f : Fin (2^256) ↪ J) : DrawSplit J where
 theorem draw_read {J : Type} [Fintype J] (f : Fin (2^256) ↪ J) (v : J → Ans)
     (t : Fin (2^256)) : BitVec.ofFin (((drawSplit f).equiv v).2 t) = v (f t) := rfl
 
-
 open Uniform2752.Reuse.Mask (treeAddr)
 open Uniform2752.Digest (Place)
 def digit (p : Place) (i : Fin 4) : ℕ :=
@@ -108,7 +107,6 @@ theorem header {D : Finset Query} {i : Fin 4} {p : Place}
     (mem : ∀ x, packet i.val (digit p i) (upperDigits p i) x ∈ D) :
     Header D i p (digit p i) (upperDigits p i) :=
   ⟨digit_bound p i,upper_bound p i,decode p i,mem⟩
-
 
 def Header.site (h : Header D i p b c) (x : Payload) : R D i.val p :=
   h.draw (payload.symm x)

@@ -93,6 +93,4 @@ theorem edge_back_deep (deep : 2 ≤ r) (phys : Physical (height p) q t₀ a u)
   simp only [Cut.isOffer, Bool.false_eq_true, if_false]
   exact regs'
 
-#print axioms Store.lazyRow
-#print axioms edge_back_deep
 end Alias29.U2752.LogCap.OwnerWalk

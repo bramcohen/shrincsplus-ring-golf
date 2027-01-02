@@ -289,9 +289,4 @@ theorem visit_attempt (ord : S.Ordered R₃ R₂ R₁ R₀) (ap : Apart R₃ R�
 end Staged
 end Staged
 
-#print axioms fresh_unreached
-#print axioms shared_unreached
-#print axioms shared_upper
-#print axioms Staged.visit_attempt
-
 end Uniform2752.SignRows

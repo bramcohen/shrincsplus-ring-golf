@@ -39,8 +39,5 @@ theorem enoughD2 (bounds : ∀ c h, (c,h) ∈ remaining 28 →
   · exact numerator_checked c h (by omega) sm
   exact bounds c h (inside c h 28 a e (by decide) sm)
 
-#print axioms stillNeeded
-#print axioms enoughD1
-#print axioms enoughD2
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

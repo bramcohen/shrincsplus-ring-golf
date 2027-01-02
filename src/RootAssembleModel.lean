@@ -30,6 +30,5 @@ theorem Replay.items {ν : Law K} {bad : K → Bad} {κ : K × Sample P → Law 
     exact fst _ _
   exact supply pr (nonnegative _) cnt (clipped _ _) (raw _ _) h.rest
 
-#print axioms Replay.items
 end
 end Short2755.Primary.RootGame.Assemble

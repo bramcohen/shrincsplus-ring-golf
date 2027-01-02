@@ -725,8 +725,4 @@ theorem accumCorners_spec (sh targetM kLo kHi : ℕ)
     change evalPolyAB (getBasisPoly initB bIdx kIdx) ab + _ = _
     rw [hinit_get, evalPolyAB_nil, zero_add]
 
-#print axioms accumCorners_spec
-#print axioms buildBases_spec
-#print axioms addBasisTowers_spec
-
 end Uniform2754.ChainDetailed.Product.RankCert

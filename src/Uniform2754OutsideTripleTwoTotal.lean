@@ -78,7 +78,5 @@ theorem signed : (∑ j ∈ outsideFour,outsideDelta j) ≤
   rw [outsideSigned] at h
   exact le_sub_iff_add_le.mpr ((add_comm _ _).le.trans h)
 
-#print axioms signed
-#print axioms residualNumber
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.TwoCut

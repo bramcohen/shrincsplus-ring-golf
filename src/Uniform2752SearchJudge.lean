@@ -91,10 +91,4 @@ theorem search_link_judgeAll {l c : ℕ} (hl : l < 4) (hc : c < newCT l) {fail_p
         2 ^ Uniform2753.CountScreen.Rates.bits l :=
   ⟨decoderLink hl c, rankLink hl, Uniform2752.Draft.search_link hl hc model⟩
 
-#print axioms hits_eq
-#print axioms mem_allDraws_iff
-#print axioms mem_selectedDraws_iff
-#print axioms decoderLink
-#print axioms rankLink
-#print axioms search_link_judgeAll
 end Uniform2752.SearchJudge

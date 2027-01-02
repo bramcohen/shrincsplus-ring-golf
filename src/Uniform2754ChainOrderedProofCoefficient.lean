@@ -20,7 +20,6 @@ variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
 open Reentry.Partial Reentry.Paired
 variable {p : Fin 44} {d : ℕ} {S : Finset Ticket}
 
-
 namespace Census
 local instance : DecidableEq TraceLabel := Classical.typeDecidableEq _
 open Reentry.Uniform2754.HighSource.Return.OrbitBill
@@ -58,7 +57,6 @@ theorem collapse {I : Type} (G : Finset I) (w : I → ℚ) (f : I → ℕ → �
     exact (linearEval G w f B d 0 0).symm
   rw [e]
   rfl
-#print axioms collapse
 
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open _root_.Uniform2754.ChainScalarProof (directRealizes physicalFactor wordStep terminalDiff secondStep)
@@ -72,8 +70,6 @@ theorem eightBack (a b : ℕ) : table8 a b =
     wordStep _root_.Uniform2754.ChainScalarProof.direct
       (wordStep _root_.Uniform2754.ChainScalarProof.direct _root_.Uniform2754.ChainScalarProof.terminal) 0 a b :=
   physicalFactor directRealizes a b
-#print axioms fourBack
-#print axioms eightBack
 
 def coefficient (p : Fin 44) (d a b : ℕ) :=
   let G := templates (span p.val) d
@@ -131,7 +127,6 @@ theorem directCap (k : Fin 3) (i : Fin 28) (lo : 32≤p.val) :
     · simp only [a,if_true,earlyEq p k _ _ a]
     simp only [a,if_false,middleEq p k _ _ a hi]
   next h => simp only [lateEq p k _ _ h]
-#print axioms directCap
 
 open _root_.Uniform2754.ChainScalarProof (wordNN directGood)
 theorem skewNN (p : Fin 44) (g : List Tile) (a t : ℕ) :
@@ -159,7 +154,6 @@ theorem coefficientNN (p : Fin 44) (d a b : ℕ) : 0≤coefficient p d a b := by
   refine sum_nonneg fun g _ => mul_nonneg (mul_nonneg (Nat.cast_nonneg _) ?_) (Close.endNN ..)
   unfold Reentry.Uniform2754.HighSource.sizeFactor
   split <;> norm_num
-#print axioms coefficientNN
 
 end Census
 end
@@ -181,7 +175,6 @@ variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
 
 open Reentry.Partial Reentry.Paired
 variable {p : Fin 44} {d : ℕ} {S : Finset Ticket}
-
 
 namespace Census
 local instance : DecidableEq TraceLabel := Classical.typeDecidableEq _
@@ -286,7 +279,6 @@ theorem contract (ok : ∀ i∈menu,Nonnegative (key i)) (B : Multiset Rates) (F
     have rel : evaluate (key v ::ₘ B) F=addEntry (key v) (evaluate B F) := by simp [evaluate]
     have p : NN (evaluate (key v ::ₘ B) F) := rel.symm ▸ addNN h (ok _ hv)
     rw [ih _ p,rel,push]
-#print axioms contract
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

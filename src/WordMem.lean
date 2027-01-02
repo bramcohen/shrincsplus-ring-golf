@@ -88,8 +88,4 @@ theorem getWord32_setWord32_ne (s : MachineState) (a a' : Word) (v : BitVec 32)
       first | exact absurd (e1.trans e2.symm) hp | exact key.1 | exact key.2
   · rw [MachineState.getMem_setMem_ne hd]
 
-#print axioms extractWord32_replaceWord32_same
-#print axioms extractWord32_replaceWord32_other
-#print axioms getWord32_setWord32_same
-#print axioms getWord32_setWord32_ne
 end Alias29.U2752.WordMem

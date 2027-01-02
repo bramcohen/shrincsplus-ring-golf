@@ -107,8 +107,4 @@ theorem layer_cost (l : Fin 4) (index : Nat) (valid : index < newNX l.val) :
     geometry.2.1 l.val l.isLt, smul_eq_mul]
   fin_cases l <;> rfl
 
-#print axioms pick_ok
-#print axioms halfDigit
-#print axioms half_cost
-#print axioms layer_cost
 end Alias29.U2752.DigitScan

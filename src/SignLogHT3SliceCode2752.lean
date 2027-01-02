@@ -33,6 +33,4 @@ theorem suffix_at (a : 0x1000 ≤ p.toNat) (b : p.toNat % 4 = 0)
   rw [suffix,List.length_drop]
   omega
 
-#print axioms window_code
-#print axioms suffix_at
 end Alias29.U2752.SignerLog.HT3Return

@@ -100,9 +100,5 @@ theorem familyBounds {w : Row} {r : Raw} (inactive : Inactive w r)
   apply connect (witness inactive f.es z hz hm)
   rw [witness_es,witness_extra,familyCost]
   exact (add_le_add (weightedBound f f.cost p payCell) le_rfl).trans payFit
-#print axioms loadOnce
-#print axioms familyMean
-#print axioms familyCost
-#print axioms familyBounds
 end
 end Short2755.Primary.Grid.Join.Measure

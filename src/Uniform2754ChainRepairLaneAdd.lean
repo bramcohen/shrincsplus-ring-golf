@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 namespace Visits
 open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket
@@ -75,7 +74,6 @@ theorem expand (h : K⊆insert i A) (a : i∉A) (f : (Fin n → Run) → ℚ) :
     simp
   intro p _
   rfl
-#print axioms expand
 end Visits
 end Coins
 end

@@ -79,9 +79,4 @@ theorem Entry.halt (e : Entry s l p) (h : Hash)
   rw [Nat.add_comm (instructions _ _) 3, ← Nat.add_assoc, run, halt]
   rfl
 
-#print axioms Frame.tables
-#print axioms Gate.accept
-#print axioms Gate.rank
-#print axioms start
-#print axioms Entry.halt
 end Alias29.U2752.Verifier.LayerDraw

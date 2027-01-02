@@ -30,14 +30,9 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
-
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
 
-
 open WideFinal
-
 
 theorem prices4Once : ∀ i : Fin 3, MergedOK.WidthBound 3 i (counters4 i) (firstPrice fourSeed) (plans4 i) := by
   intro i
@@ -56,8 +51,6 @@ theorem paidFourOnce : measured 3 ≤ 54626071/10^9 := by
   refine (joinedBound 3).trans (paidJoinedFourOnce.trans ?_)
   decide +kernel
 
-#print axioms paidJoinedFourOnce
-#print axioms paidFourOnce
 end Later
 end Reuse
 end

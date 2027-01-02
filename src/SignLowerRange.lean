@@ -92,6 +92,4 @@ theorem room (lo : 2 ≤ j) (hi : j < count l) :
     w,BitVec.toNat_ofNat]
   omega
 
-#print axioms list_span
-#print axioms room
 end Alias29.U2752.LowerFrames

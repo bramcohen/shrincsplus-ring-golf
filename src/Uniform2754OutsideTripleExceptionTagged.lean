@@ -53,6 +53,5 @@ theorem centersTerminal (ht : t ≤ 19) (S : Finset (Fin n))
   intro e he j hj ne a
   exact free j ne (fun h => (mem_sdiff.mp hj).2 (mem_insert_of_mem h)) a
 
-#print axioms centersTerminal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

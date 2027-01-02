@@ -91,7 +91,6 @@ theorem conditionalEdge (hD : D.card=4) :
   apply (mul_le_mul_of_nonneg_left (classBound R e) nn).trans
   unfold edgeRate rowCap
   split <;> exact le_rfl
-#print axioms conditionalEdge
 end Window
 end
 end Short2755.Primary.TrioCross

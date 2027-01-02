@@ -104,6 +104,4 @@ theorem reuse (c : Code im base) (pc : s.pc = loc base 342) (r : Room s) :
       t.getReg .x9 = used s + 4 ∧ t.getReg .x8 = stop s :=
   reuse_shared c.flow pc r
 
-#print axioms saved
-#print axioms reuse
 end Alias29.U2752.TopCombine

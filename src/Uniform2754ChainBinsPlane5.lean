@@ -18,5 +18,4 @@ theorem line5_8 : line5 8 = true := by decide +kernel
 theorem plane5 : checkedPlane 5 Dense.S5.data = true := by
   change [0, 1, 2, 3, 4, 5, 6, 7, 8].all line5 = true
   simp only [List.all_cons,List.all_nil,Bool.and_self,line5_0,line5_1,line5_2,line5_3,line5_4,line5_5,line5_6,line5_7,line5_8]
-#print axioms plane5
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

@@ -68,7 +68,5 @@ theorem guardValueBound (hj : j≤27) (hn : n≤28) :
     (avgMono fun r => ?_) (Load.capPos _)) (Nat.cast_nonneg _)
   simpa only [mass,Masks.ind] using residualSum (k:=k) (r:=r) hj hn
 
-#print axioms pinValueBound
-#print axioms guardValueBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

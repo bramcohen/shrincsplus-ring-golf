@@ -54,6 +54,4 @@ theorem offsetEq (d i half x : ℕ) (hs : 2*half ≤ 2049) :
   generalize d*2^i = b
   omega
 
-#print axioms offsetEq
-#print axioms residueEq
 end Uniform2754.SideEval.Wide

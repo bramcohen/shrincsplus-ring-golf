@@ -130,5 +130,4 @@ theorem store (hi : i < 46) (r : Cursor s i) (hp : s.pc = pc 28) :
     · next he => rw [he,mid,if_pos rfl,left,if_pos rfl]; rfl
     · next he => rw [mid,if_neg he,left,if_neg he]
 
-#print axioms store
 end Alias29.U2752.Signer.Scan.Stores.RingMeta

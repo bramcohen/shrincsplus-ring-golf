@@ -48,7 +48,6 @@ theorem free22 (unit p D : ℕ) (hD : D ≤ 1) :
     directTable unit 22 0 {0} 8 8 0 p 0 true D 0 = 0 := by
   simp [directTable,directRow,dotDigit,emptyGroup22 _ _ hD]
 
-#print axioms free22
 end Joint
 end LatePair
 end Duty

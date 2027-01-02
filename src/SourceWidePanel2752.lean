@@ -50,8 +50,6 @@ theorem spanIndex (F : RawFee) (q K j b p l : ℕ) (W : ℕ → ℕ) :
   simp only [spanPoly,finsetSum_coeff,coeff_C_mul,wideIndex _ _ _ _ _ _ _ _ _ _ le_rfl,
     cellNat,gridRow]
 
-#print axioms wideIndex
-#print axioms spanIndex
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

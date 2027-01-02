@@ -17,5 +17,4 @@ theorem Preserved.earlier {s u : MachineState} {g : Nat} (b : Preserved s u g) :
   have c : calls g ≤ 13 := by unfold calls size; omega
   exact b.frame p (.inr (by omega)) (.inr (by omega))
 
-#print axioms Preserved.earlier
 end Alias29.U2752.TreeLeaf

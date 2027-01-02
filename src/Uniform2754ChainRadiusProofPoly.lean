@@ -79,7 +79,6 @@ theorem rankPriceExact (u : ℕ) (v : Mask) (k total young j : ℕ) :
   unfold rankPrice evalPowers
   simp_rw [←rankFactorsEq,seriesCoeff]
 
-#print axioms rankPriceExact
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

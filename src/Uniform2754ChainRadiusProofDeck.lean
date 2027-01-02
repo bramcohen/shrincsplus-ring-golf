@@ -61,6 +61,5 @@ theorem dutyMenus {choose : Guide} {D : Menus} (checks : MenuChecks choose D) :
   rw [Duty.newExit]
   exact Duty.viaRefined hu (Duty.Tagged.start ⟨Duty.fits well,well.ready,well.marks⟩) (entry g well)
 
-#print axioms dutyMenus
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

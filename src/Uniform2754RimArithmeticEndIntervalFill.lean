@@ -49,7 +49,5 @@ theorem deployBoth (d : Deployment 34 wL wE demand L out) (check : agrees 34 out
   rw [transfer,deploy_scaled d (by decide) i j (size mem) mem,check i j mem,Int.cast_natCast]
   exact candidate78_le i j ((size mem).trans (by decide))
 
-#print axioms deployD1
-#print axioms deployBoth
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

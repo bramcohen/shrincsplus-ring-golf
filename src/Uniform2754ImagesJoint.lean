@@ -36,6 +36,5 @@ theorem joint_law :
   rw [read_installed,e]
   rfl
 
-#print axioms joint_law
 end
 end Alias29.U2754.Images

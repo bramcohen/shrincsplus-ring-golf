@@ -30,8 +30,5 @@ theorem price_partition (k : Fin 3) (n : ℕ) (H : Bucket n) :
   rw [cap_scale P,mul_assoc]
   exact mul_le_mul_of_nonneg_left (External.partition k n H) (ratio_pos P).le
 
-#print axioms collected_transfer
-#print axioms pass_scale
-#print axioms price_partition
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

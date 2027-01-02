@@ -144,9 +144,5 @@ theorem sign_failure_le
   · norm_num [ENNReal.ofReal_div_of_pos, ENNReal.ofReal_pow]
 end
 
-#print axioms message_eq
-#print axioms sampled_visit
-#print axioms sign_failure_gaveUp
-#print axioms sign_failure_le
 end
 end Uniform2752.Loop

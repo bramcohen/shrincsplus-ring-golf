@@ -41,7 +41,6 @@ theorem Prior.reached {i : Fin 4} {p : Place} {S : Stages O Out} {t h : Hash}
     rw [Stages.outcome,if_neg fail] at stop
     split_ifs at stop <;> cases stop <;> simp [idx] at atRow <;> omega
 
-
 variable {D : Finset Query} {i : Fin 4} {p : Place}
     {s : MachineState} {S : Salt → BitVec 256 → Stages O Out}
     {visit : Salt → BitVec 256 → Place → OracleComp HashSpec (Stage ⊕ Out)}

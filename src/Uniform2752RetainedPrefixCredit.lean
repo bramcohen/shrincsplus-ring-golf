@@ -54,7 +54,5 @@ theorem continued_sum (yes : (p x).continued = true)
   intro j _ ne
   simp [residual,hl,ne]
 
-#print axioms collect
-#print axioms continued_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

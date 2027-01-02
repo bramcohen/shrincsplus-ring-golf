@@ -111,7 +111,6 @@ theorem localBill (s : Finset Path) :
       RootIndividual.best (partialMean i B s) (partialSquare i B s) :=
   RootIndividual.moment _ (fun x => sub_nonneg.mpr (floor i B s x).2.1) (m1 i B s).le (m2 i B s).le
 
-#print axioms localBill
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Rank.Light
 
@@ -168,7 +167,5 @@ theorem finish (S : picks) (w : Row) (z : ℚ) (hz : 0 ≤ z)
   apply sum_le_sum
   intro i _
   exact mul_le_mul_of_nonneg_left (umean_mono (fun B => localBill i B (checked S i B))) (Cells.nonneg w i)
-#print axioms finish
-#print axioms numeric
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Rank.Light

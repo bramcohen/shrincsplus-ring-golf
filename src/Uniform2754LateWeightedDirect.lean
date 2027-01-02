@@ -4,7 +4,6 @@ import Uniform2754LateWeightedPieces
 /-! Regroup the skip, leave and join costs by point rate. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 variable {A : Tariff} {D : Grid} {s : State} {r : Row} {t n b : ℕ} {a : Bool}
 
 def cost (A : Tariff) (r : Row) (t : ℕ) (D : Grid) (s : State) (d : ℕ) :=
@@ -47,5 +46,4 @@ theorem direct_sum (gd : D.Good) (le : t ≤ r.last) (h : Valid r t s)
     unfold draw
     rw [if_neg no,if_neg no,mul_zero,mul_zero,add_zero,mul_zero]
 
-#print axioms direct_sum
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

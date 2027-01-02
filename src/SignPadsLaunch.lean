@@ -132,6 +132,4 @@ theorem loaded_signer_pads (sk : SecretKey) (msg : Message) (h : Hash) :
   obtain ⟨w,i,j,run,hi,hj,first,marks,space,pads,zero,_⟩ := loaded_signer_leaves sk msg h
   exact ⟨w,i,j,run,hi,hj,first,marks,space,pads,zero⟩
 
-#print axioms loaded_signer_leaves
-#print axioms loaded_signer_pads
 end Alias29.U2752.HT3.Launch

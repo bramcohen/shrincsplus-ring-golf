@@ -14,6 +14,5 @@ theorem table_end_R (F : ℕ → ℕ → ℝ) {S r : ℝ} (hS0 : 0 ≤ S) (hS : 
     F n 0 ≤ 1/2^395 :=
   table_end F hS0 hr0 (shortChance_coeff hS hr).1 (shortChance_coeff hS hr).2 terminal recurrence hn
 
-#print axioms table_end_R
 end
 end Short2755.Primary.RootGame.RetryBudget

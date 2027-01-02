@@ -73,6 +73,5 @@ theorem price_rows (w : ℕ → MarkerRow X) (p : Path) (t k z : ℕ)
   · exact le_rfl
   · exact price_nine w p (t+k) z hz (nine rfl)
 
-#print axioms price_rows
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

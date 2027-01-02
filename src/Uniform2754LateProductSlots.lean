@@ -134,6 +134,4 @@ theorem factor (xs : List Slot) (f : Table) (r : ℚ) :
     simp only [List.map_cons,List.prod_cons,eval]
     ring
 
-#print axioms finish
-#print axioms factor
 end Uniform2754.LateProduct

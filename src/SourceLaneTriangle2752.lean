@@ -52,9 +52,5 @@ theorem triangle (q : ℕ) (fee : Tariff) (d : Fin 4) (w : State) (s m r : ℕ)
     exact ⟨(hot_eq q d (restore w) t k).trans h.1,
       (quiet_eq q d (restore w) t k).trans h.2⟩
 
-#print axioms asSum
-#print axioms pay_mul
-#print axioms asLanes
-#print axioms triangle
 end
 end RetainPacked2752.LaneFold

@@ -49,7 +49,5 @@ theorem pinned_row (k : Fin 3) (z : Reentry.Core k) (p : Reentry.Prefix4 k)
     rw [zero_add] at h
     rw [h, h2, hA.1 x, h1]
   · exact (hP.1.2.2 x hx).2.1
-#print axioms quiet_row
-#print axioms pinned_row
 end
 end Uniform2754.ChainDetailed.Product

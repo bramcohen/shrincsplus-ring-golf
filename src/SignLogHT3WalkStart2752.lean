@@ -121,8 +121,4 @@ theorem beta_le (c : Nat → Nat) : beta c ≤ 59570 := by
   rw [← capTotal_eq]; unfold beta capTotal
   exact Finset.sum_le_sum fun j _ => Nat.sub_le _ _
 
-#print axioms beta_le
-#print axioms Inv.start
-#print axioms mu_le
-
 end Alias29.U2752.SignerLog.HT3Walk

@@ -137,6 +137,4 @@ theorem insert (a : Active h l r i s) (room : l.r < l.cap)
     a.state.bound (by rw [same 28 (.inr rfl)]; exact a.state.cursor) base (by omega) room sep⟩
   rw [out.pc,a.state.mode,OwnerMatched.destination]; rfl
 
-#print axioms Active.table
-#print axioms insert
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch.Prefix

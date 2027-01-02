@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Grouped
 variable {j : ℕ} {I : Type} (S : Finset I) (L : I → Instance n j)
 
@@ -57,7 +56,6 @@ theorem pieceCover (i : Fin 63) (k : Fin 3) {c : ℚ} (hc : 1 ≤ c) (p : ℕ)
   intro x b h
   obtain ⟨y,g,u⟩ := pieces j i k x b h
   exact represented x b y g u
-#print axioms pieceCover
 end Grouped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

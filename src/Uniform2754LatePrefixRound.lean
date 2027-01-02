@@ -46,7 +46,4 @@ theorem emit_bound (a d p : ℕ) :
   exact_mod_cast
     ceilDiv_bound (a*p) (d:=2^d*2^48) (by positivity)
 
-#print axioms choose_eq
-#print axioms initial_bound
-#print axioms emit_bound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

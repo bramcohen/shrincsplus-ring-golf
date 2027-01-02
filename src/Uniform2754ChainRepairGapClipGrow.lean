@@ -61,7 +61,6 @@ theorem allPower (hu : Width u) (hb : b<11) (h : Limit4 b g) :
   refine mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) ?_) (by norm_num)
   refine le_trans (card_le_card (fun j hj => (mem_filter.mp hj).2)) ?_
   exact le_trans (card_union_le ..) (add_le_add (oneStar h.1 2 (by decide)) (oneStar h.1 3 (by decide)))
-#print axioms allPower
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

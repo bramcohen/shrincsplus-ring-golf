@@ -92,7 +92,6 @@ theorem markRate (hD : D.card=4) :
        D ⊆ Rare.hits (indicatorOf 0 g.val j) 1 B) _ (eachGap D hD g))).trans
   apply (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr countGaps) (by positivity)).trans
   norm_num [LongMark,Triple,Fintype.card_prod,Fintype.card_fin]
-#print axioms markRate
 end Window
 end
 end Short2755.Primary.TrioCross

@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open PhysicalRanks Paired
 structure Switched (a w : Contacts.Path) (x : Aux) : Prop where
@@ -49,7 +48,6 @@ theorem Switched.at44 (h : Switched a w b) (u : AnyCut.Rank) :
   have e : column (setTag u b.2.2)=PhysicalRanks.word b.2.2.1 :=
     congrArg (fun x : PhysicalRanks.Rank => PhysicalRanks.word x.1) (tagNew u _)
   rw [endAt,e,h.hi,h.lo,h.agree.1 _ le_rfl];rfl
-#print axioms Switched.stamp
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

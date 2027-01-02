@@ -60,9 +60,5 @@ theorem fillD1
   · exact transfer_reduced i j (by omega) (by omega)
   exact b i j (Finset.mem_filter.mpr ⟨hij,show 4 ≤ j by omega,high⟩)
 
-#print axioms numerator_reduced
-#print axioms transfer_reduced
-#print axioms fillD1
-#print axioms fillD2
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

@@ -87,8 +87,4 @@ theorem Pool.short (pool : Pool s) (lo : 2 ≤ j) (hi : j < 824)
       all_goals exact done.words _ ⟨by omega,by omega⟩ (by omega) (by omega) (by omega)
     · exact steps_outside run valid
 
-#print axioms Pool.preserve
-#print axioms Pool.tip
-#print axioms Pool.batch
-#print axioms Pool.short
 end Alias29.U2752.SignerLog.HT3Walk

@@ -41,6 +41,5 @@ def finitePrices (hi : layer i = 0) (w : Bool → Block.Kernel) {a b c : ℚ}
   outsideSeam p h k := (payPath i (w (aliasSide p)) p (aliasSide p)
     (targets p _ h (fun t => of_decide_eq_true t)) (routes p h)).trans
       (by simpa [aliasSide,k] using seven)
-#print axioms finitePrices
 end
 end Short2755.Primary.Trio.Track.Both

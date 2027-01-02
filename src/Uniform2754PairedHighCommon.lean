@@ -68,6 +68,5 @@ theorem byCommon {k : Fin 3} {q D a : ℕ} {xs : List ℕ} (hd : 0 < D)
   simp only [Tape.start,seriesAcc,chooseEq] at z
   rw [Tape.advance _ _ _ _ 0 (by decide)]
   exact z
-#print axioms byCommon
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

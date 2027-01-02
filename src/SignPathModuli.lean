@@ -121,9 +121,4 @@ theorem owner_modulus (table : PathData.Table s) (hq : q ≤ OwnerPath.top (owne
   have h6 : q < 6 := by have := OwnerPath.bound (owner k); omega
   rw [table.owner _ q hq, owner_alignment k ⟨q,h6⟩ hq]
 
-#print axioms cover
-#print axioms layout
-#print axioms top_modulus
-#print axioms lower_modulus
-#print axioms owner_modulus
 end Alias29.U2752.Signer.Scan.PathWire

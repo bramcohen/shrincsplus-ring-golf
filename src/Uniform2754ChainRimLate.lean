@@ -15,16 +15,13 @@ variable {H : Type} [Fintype H] [DecidableEq H] {D : Type} [Fintype D]
 
 open Wide.History2754.Witness.Repeated
 
-
 open Bands
 variable {g : H → Status} {u : ℕ}
-
 
 variable [DecidableEq D] (d : Fin 4) (root : (D ↪ H) → Option H) (score : (D ↪ H) → H → ℕ)
     (A Z : Chart)
     (h : Clear g r b) (B : Finset Z.D)
     (x : Side (D ⊕ A.D) (↥(Assignment.common r b)) (↥(Assignment.extra r b)) B)
-
 
 local notation "y0" => (Assignment.pack B x)
 local notation "f0" => (unitFee d root score A Z y0 u g)
@@ -59,6 +56,5 @@ theorem lateQuote (base : ↥(Assignment.common r b) → ℚ)
   intro he
   exact ticketPrice root score w i he ok (fun t _ => high _ he t) k
 
-#print axioms lateQuote
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

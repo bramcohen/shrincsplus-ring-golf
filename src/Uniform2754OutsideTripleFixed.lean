@@ -57,7 +57,5 @@ theorem pinMarked (hj : j ≤ 27) : pinCost j k v =
   exact congrArg (fun f => Load.unitCap k * avg f)
     (funext fun x => marked_eq k j v x hj)
 
-#print axioms fixed_response
-#print axioms pinMarked
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -73,9 +73,4 @@ theorem descend_root (c : CodeAt im b TopSeek.code) (pc : s.pc = b)
   exact ⟨t, visit.trans run, next, target.trans (child_frame (j := 1) (by decide) i),
     keep.trans out.toKept⟩
 
-#print axioms offset_nat
-#print axioms child_frame
-#print axioms descend_join
-#print axioms descend_root
-
 end Alias29.U2752.SignerLog.HT3Walk

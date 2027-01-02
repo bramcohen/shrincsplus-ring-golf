@@ -69,7 +69,6 @@ theorem seriesRestore (b : ℕ) (L : List PoolBlock)
     rw [prod_eq_single_of_mem (c.unit,c.recent) mem (fun k _ hk =>
       by rw [if_neg (Ne.symm hk),pow_zero]),if_pos rfl]
     rfl
-#print axioms seriesRestore
 end Joint
 
 namespace Joint
@@ -128,7 +127,6 @@ theorem combinedRead (freq : Code → ℕ) (p y h b R k : ℕ)
   rw [restoreResidual ok,missingMoment,seriesRestore b L ok.2.2]
   exact (missingMoment _ _ b L).symm
 
-#print axioms combinedRead
 end Joint
 
 end LatePair

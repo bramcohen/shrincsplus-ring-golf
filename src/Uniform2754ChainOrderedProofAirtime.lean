@@ -27,7 +27,6 @@ variable {X : Type}
 namespace Batch40
 variable (D : Batch40 n X) (w : Path)
 
-
 theorem ageOuter {r : ℕ} (a : Fin n) (X : Bucket n) (bound : r ≤ 44)
     (start : ∃ d : ℤ, -4 ≤ d ∧ d ≤ 4 ∧ Geometry.same d
       (((Event.path k (X a)).site r).val-((Event.path k x).site r).val : ℤ))
@@ -86,7 +85,6 @@ theorem closeOuter {a w : Path} {t : ℕ} (e : a.site t = w.site t)
   unfold Geometry.same at q
   omega
 
-
 def canJoin (a : Fin n) :=
   a ∈ v.R → v.d a = 0 ∨ 2049 < (1+(v.d a).natAbs)*2^(40-v.r a)
 
@@ -113,9 +111,6 @@ theorem mayJoin {y : Ticket} (past : SamePast k j x y) (h : j ≤ 39)
   split at f
   · simpa using su (d:= -v.d a) (by unfold Geometry.same;omega) (by omega)
   exact su f.symm u
-#print axioms mayJoin
-
-
 
 variable {y : Ticket}
 def awaySet (y : Ticket) (a : Fin n) :=
@@ -158,7 +153,6 @@ theorem currentAway (q : SamePast k j x y) (lo : 32 ≤ j) (hi : j ≤ 39)
   change _ ≤ (B.card:ℚ)*(1-1/2^d)
   rw [mul_sub,mul_one];linarith
 
-
 variable {r : Run} {w : Path} {P : X → Path} {U : Finset X} {M : ℚ}
 theorem fly (m : ∀ x∈U,Models (P x) w 40 r) (h : r≠.dark) (v : r.valid)
     (u : Sparse P blank U (40+r.first) M) :
@@ -186,7 +180,6 @@ theorem arrival {a : Path} (m : Models a w 40 r) (fee : r.toll=1) :
   have h := Run.arriving m.1 fee
   unfold Reentry.destination
   cases q : r.atSlot r.first <;> rw [q] at h <;> first | contradiction | exact ⟨_,rfl⟩
-
 
 open Reentry.Uniform2754.HighSource.LateCount.Full
 local notation "Pop" => Reentry.Uniform2754.HighSource.LateCount.Full.Population
@@ -234,8 +227,6 @@ theorem plainRun (v : Pop k n p.val x) (i : Fin n) (lo : 36≤p.val) (hi : p.val
   have ok := mayJoin v (b:=fun _ => a) (y:=x) ⟨rfl,rfl,fun _ _ => rfl⟩ (by omega) i real (same a ha)
   rw [premium,off.1,Nat.add_zero,if_pos off.2,if_pos ok]
   exact sparsePoint (freeFresh v i) (by omega) (by decide) _ T (filter_subset _ _) same
-#print axioms plainRun
-
 
 theorem plainPin (v : Pop k n p.val x) (i : Fin n) (lo : 36≤p.val) (hi : p.val<40)
     (e : Pin) (hs : stampLate (Event.path k x) e) :
@@ -285,8 +276,6 @@ theorem plainPin (v : Pop k n p.val x) (i : Fin n) (lo : 36≤p.val) (hi : p.val
     (lim.trans (mul_le_mul_of_nonneg_left cost (Nat.cast_nonneg _)))
   intro y hy
   exact (takeTicket _ _).mpr ⟨(takeTicket _ _).mp (mem_filter.mp (mem_filter.mp hy).1).1,same y hy⟩
-#print axioms plainPin
-
 
 theorem plainTail (v : Pop k n p.val x) (i : Fin n) (lo : 36≤p.val) (hi : p.val<40)
     {b : Bucket n} (gen : generated v b)
@@ -309,7 +298,6 @@ theorem plainTail (v : Pop k n p.val x) (i : Fin n) (lo : 36≤p.val) (hi : p.va
     exact congrArg Prod.snd ((mem_filter.mp ha).2.trans (mem_filter.mp hz).2.symm)
   rw [Nat.sub_self,pow_zero,mul_one]
   exact div_le_div_of_nonneg_right (plainRun v i lo hi r h ne) (Nat.cast_nonneg _)
-
 
 theorem plainEdge (v : Pop k n p.val x) (i : Fin n) (lo : 36≤p.val) (hi : p.val<40)
     {b : Bucket n} (gen : generated v b)
@@ -381,7 +369,6 @@ theorem unmarked (v : Pop k n p.val x) (i : Fin n) (lo : 36≤p.val) (hi : p.val
   · intro y ok
     simp only [absent,tag,u,path,col,fee]
     exact plainEdge v i lo hi gen y ok
-#print axioms unmarked
 
 end Batch40
 end Fourth

@@ -8,7 +8,4 @@ set_option exponentiation.threshold 1100000
 theorem t1f1 : Mass.checkFast 16 9 Q30B10.output tails 1 1 8 22 = true := by decide +kernel
 theorem t1f2 : Mass.checkFast 16 9 Q30B10.output tails 1 2 8 22 = true := by decide +kernel
 theorem pair1 : checkPair 16 9 30 8 Q30B10.output output tails 1 = true := by decide +kernel
-#print axioms t1f1
-#print axioms t1f2
-#print axioms pair1
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q30B9

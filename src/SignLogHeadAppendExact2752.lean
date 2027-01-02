@@ -67,7 +67,6 @@ theorem walk_exact (site : Site im) (chain : Chain s q xs endSlot) (cur : Cursor
           obtain ⟨t,ret,out⟩ := stop site pos same bad endSlot
           exact ⟨_,_,cmp.trans ret,by omega,fun ok => (bad ok).elim,out⟩
 
-
 theorem indexed_exact (entry : Entry im) (site : Site im) (pc : s.pc = 0x3c54)
     (valid : accessValid (s.getReg .x4 + 20) 4 = true)
     (limit : accessValid (s.getReg .x4 + 8) 4 = true) (near : parent s = s.getReg .x6)

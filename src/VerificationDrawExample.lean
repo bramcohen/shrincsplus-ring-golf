@@ -61,5 +61,4 @@ theorem boundary :
     test (newNX 0 - 1) 11 14 0 ∧ test (newNX 0) 12 15 1 := by
   exact ⟨⟨path _, rfl, rfl, rfl, rfl⟩, ⟨path _, rfl, rfl, rfl, rfl⟩⟩
 
-#print axioms boundary
 end Alias29.U2752.DrawSteps.Example

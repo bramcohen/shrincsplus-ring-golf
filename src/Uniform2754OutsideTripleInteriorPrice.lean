@@ -81,7 +81,5 @@ theorem factorFee (hn : 3 ≤ n) (α : ℕ → ℚ) :
     ring
   simp
 
-#print axioms factorFee
-#print axioms chainTable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

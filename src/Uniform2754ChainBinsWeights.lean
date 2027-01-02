@@ -65,6 +65,4 @@ theorem allTimesEq (b x y z w : ℕ) :
         (fun v => bin (Paths.radix b) v j) (Paths.tuple4 x y z w) := by
   simp [allTimes,weightedBinsEq]
 
-#print axioms byTimeEq
-#print axioms allTimesEq
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

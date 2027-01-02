@@ -109,8 +109,4 @@ theorem bounded_signer {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getReg .x
   obtain ⟨w,i,j,stay,run,hi,hj,loaded,_⟩ := bounded_signer_banks pc zero key h
   exact ⟨w,i,j,stay,run,hi,hj,loaded⟩
 
-#print axioms banks_at_return
-#print axioms bounded_signer_banks
-#print axioms bounded_signer
-
 end Alias29.U2752.SignerLog.HT3Clear

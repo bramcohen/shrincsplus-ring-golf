@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
 variable {xs : Demand n}
 theorem Regular.costs (r : Regular xs) (o : ℚ) (h : 0 ≤ o) :
@@ -55,7 +54,6 @@ def layout (S : Finset (Demand n)) (l : List Tile)
     change (1/2:ℚ)^(code (representative S u)).bits * o^(code (representative S u)).degree ≤ _ at b
     rw [(rep m).2,shared _ a] at b
     exact b
-#print axioms layout
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

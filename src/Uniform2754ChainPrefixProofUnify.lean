@@ -10,14 +10,10 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
-
 namespace Mixed
-
 
 namespace Packed
 open _root_.Alias29.Radix
-
 
 def value (L : List (Bool → ℕ)) (E T : ℕ) :=
   (L.map (fun r => 1+r false*E+r true*T)).prod
@@ -74,7 +70,6 @@ theorem scheduleNat (L : List (Bool → ℕ)) (q D s : ℕ) (h : 0 < D) (l : L.l
     field_simp
   simp
 
-#print axioms scheduleNat
 end Packed
 end Mixed
 end

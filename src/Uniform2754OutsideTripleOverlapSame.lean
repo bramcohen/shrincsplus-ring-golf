@@ -53,8 +53,5 @@ theorem centerEarlier (hb : b≤1) (le : j≤t+1) (hit : At k t r (0,b) (a i))
   by_contra! bad
   exact centerSilent (e:=(0,b)) (t:=t) (k:=k) (r:=r) (x:=a i) ⟨j,le,by change t+1+0 < j+11;omega,same⟩ ((mem_tokens _).mpr ⟨by simp,hb⟩) hit
 
-#print axioms noSame
-#print axioms nearDirect
-#print axioms centerEarlier
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

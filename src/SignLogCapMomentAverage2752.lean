@@ -91,8 +91,5 @@ def average (path : Keygen.Local s b d sk) (fit : b.bound < CYCLE_LIMIT)
     rw [mul_one]
     exact pow_le_pow_right₀ (blockRate_one _) (setup.dominates x)
 
-#print axioms full_room
-#print axioms initial_quote
-#print axioms average
 end
 end Alias29.U2752.LogCap.Price

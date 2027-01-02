@@ -168,9 +168,4 @@ theorem Row.refused (r : Row) (pc : s.pc = r.stop) (four : s.getReg .x10 = 4)
   obtain ⟨t,tail,out⟩ := r.dispatch s
   exact ⟨t,(r.returns pc four base link).trans tail,out⟩
 
-#print axioms Row.to_miss
-#print axioms Row.returns
-#print axioms returned_frame
-#print axioms Row.dispatch
-#print axioms Row.refused
 end Alias29.U2752.SignerLog.Refusal

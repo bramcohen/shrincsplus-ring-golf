@@ -12,7 +12,6 @@ set_option maxHeartbeats 2500000
 
 open OfferZero (program region at_region Saved input pair)
 
-
 open Uniform2752.CountScreen
 open DrawResidual (words borrow)
 variable {l : Level} {s t : MachineState}
@@ -126,5 +125,4 @@ theorem divide (p : s.pc = l.entry) (src : s.getReg .x12 = 0x4040) :
   unfold quotient at *
   omega
 
-#print axioms divide
 end Alias29.U2752.Signer.OfferUpper

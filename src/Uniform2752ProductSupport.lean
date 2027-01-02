@@ -120,11 +120,4 @@ theorem rank_unique (n : Nat) (s r : State)
   rw [State.mk.injEq]
   exact ⟨hk, hx, hy, hh, hw⟩
 
-#print axioms room_le
-#print axioms projected
-#print axioms digit_lt
-#print axioms digit_sep
-#print axioms digit_eq
-#print axioms rank_unique
-
 end Uniform2752ProductSupport

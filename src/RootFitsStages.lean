@@ -97,6 +97,5 @@ theorem stagesGood : Caps F ∧ Closed F := by
     rw [code]
     split_ifs <;> decide
 
-#print axioms stagesGood
 end
 end Short2755.Primary.RootGame.FitsCert.Masks

@@ -56,8 +56,6 @@ theorem fullEval (c : Context) (h : occupancy c.blocks = 2) (e : ℕ) (small : e
   intro s hs ne
   exact sum_eq_zero fun _ _ => if_neg (by unfold feasible;omega)
 
-#print axioms fullEval
-
 end LatePair
 end Duty
 end
@@ -89,7 +87,6 @@ set_option maxHeartbeats 1200000
 set_option maxRecDepth 14000
 
 variable (c : Context) (com : c.common = 2) (load : c.load = 3)
-
 
 variable (v : Mask) (b : Fin 4 → ℕ)
 def atLate (far : Bool) (tags : List ℕ) :=
@@ -130,7 +127,6 @@ theorem shrinkLate :
   rw [a,y,z]
   ring
 
-#print axioms shrinkLate
 end LatePair
 end Duty
 end
@@ -205,8 +201,6 @@ theorem priceFormula (j : ℕ) (far : Bool) (ns : List ℕ) (l : Cards)
     rw [two,extra,load,fullEval _ cnt _ h,fact,aged,fr]
     rfl
   rw [aboveLimit _ (by rfl) (extra j) _ _ _ (not_le.mp h),lateValue,if_neg h]
-
-#print axioms priceFormula
 
 end LatePair
 end Duty
@@ -284,8 +278,6 @@ theorem menuEq (j : ℕ) (v : Mask) :
   rw [eq,Cell.bill,wh,lim,shrinkLate _ (by rfl),feeEq _ _ _ false _ (by rfl),
     feeEq _ _ _ true _ (by rfl)]
   rfl
-
-#print axioms menuEq
 
 end LatePair
 end Duty

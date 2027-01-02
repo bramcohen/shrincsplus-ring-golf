@@ -70,9 +70,5 @@ theorem pooled_eq (u b q : ℕ) (xs : Batch Output) (r : ℕ) :
     rcases x with ⟨x,m⟩
     rw [total, coeff_add, coeff_C_mul, block_coeff, ih, value]
 
-#print axioms block_eval
-#print axioms block_coeff
-#print axioms total_eval
-#print axioms pooled_eq
 end
 end RetainPacked2752.Pool

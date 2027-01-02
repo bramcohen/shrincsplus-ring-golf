@@ -142,8 +142,4 @@ def growAt {P : Type} {b lo hi : ℕ} (cap : hi ≤ 1024)
       (growAt cap leaf d (2*j) (by omega) (by rw [block_left]; exact l) mid)
       (growAt cap leaf d (2*j+1) (by omega) (by rw [block_right]; exact Nat.le_trans l (Nat.le_add_right _ _)) endR)
 
-#print axioms Named.reindex_run
-#print axioms block_left
-#print axioms block_right
-#print axioms block_succ
 end Uniform2752.GiveUp.LogRows.Orders.UpperModel

@@ -122,6 +122,4 @@ theorem middleRun (p : Path z z 0 0) :
     rw [q.width]
     exact congrArg (fun x => x/1445) done
 
-#print axioms Cut.store
-#print axioms middleRun
 end Alias29.U2752.Verifier.RingDigits

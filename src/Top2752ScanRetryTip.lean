@@ -61,6 +61,4 @@ theorem RetryAt.tip (h : RetryAt T x s) (H : Heap) (node : Node s 823 (H 823).es
   obtain ⟨saved, last, pending⟩ := done.preserved (by decide) (by decide) h.saved h.pending
   exact ⟨done, fair, saved, last.trans h.last, pending⟩
 
-#print axioms TipDone.preserved
-#print axioms RetryAt.tip
 end Alias29.U2752.Top.Mem

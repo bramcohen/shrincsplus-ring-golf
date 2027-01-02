@@ -9,7 +9,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 variable {b u : ℕ} {g : Fin n → Status} {w : Window}
 
 def group (a t cnt : ℕ) := stack (quoteRate a t 1) (quoteRate a t (budget t)) cnt
@@ -61,6 +60,5 @@ theorem spare (hu : Width u) (hb : b<11) (h : Restrict b g)
   simp only [hi,Paired.gate,if_true] at c d
   exact ⟨c,d⟩
 
-#print axioms grouped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

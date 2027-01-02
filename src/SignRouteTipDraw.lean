@@ -85,7 +85,4 @@ theorem run (h : Hash) (pc : s.pc = tipPC l) (e : TipReady s) :
   obtain ⟨t,path,out⟩ := run_exact h pc e
   exact ⟨t,path.ring,out⟩
 
-#print axioms issue
-#print axioms run_exact
-#print axioms run
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.Draw

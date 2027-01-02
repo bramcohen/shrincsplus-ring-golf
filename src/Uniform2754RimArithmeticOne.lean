@@ -25,5 +25,4 @@ theorem v_later (i : ℕ) (hi : i ≤ 77) : v i = later (0,0) i 1 :=
 theorem one_eq (c : ℕ) (hc : c ≤ 77) : numerator c 1 = fast massOne 179 u v c :=
   (numerator_one c).trans (fast_eq _ mass_eq 179 _ _ _ _ u_eq v_eq c hc).symm
 
-#print axioms one_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Linear

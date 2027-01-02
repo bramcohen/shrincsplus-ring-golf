@@ -58,8 +58,4 @@ theorem Stored.packed (sig : Wire.Sig2752 k) (r : Stored s t (incoming k (Wire.p
   rw [r.field, last_low input, Nat.mul_comm _ (2^104)]
   exact h
 
-#print axioms product
-#print axioms out_of_range
-#print axioms Stored.residual
-#print axioms Stored.packed
 end Alias29.U2752.Verifier.PathDivide

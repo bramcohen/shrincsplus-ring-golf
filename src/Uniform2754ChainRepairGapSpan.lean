@@ -55,6 +55,5 @@ theorem shelf.span (e : shelf p key w S A b M g) (old : Closed p A (stop b g))
   have d := e.depth
   exact mem_filter.mpr ⟨old _ ha y ⟨fun t h => z.1 t (by omega),
     fun t h => z.2 t (by omega)⟩,sameRun hf z⟩
-#print axioms shelf.span
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

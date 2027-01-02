@@ -32,6 +32,4 @@ theorem plan (w : Row) (hw : w ∈ tightTable) (p12 earlier rest : ℚ)
     (remaining : rest ≤ (2/1000)*(part true w).m) :
     p12 + earlier + rest ≤ EndPairs.room w := by
   linarith only [reserveAll w hw,last,other,remaining]
-#print axioms corrected
-#print axioms plan
 end Short2755.Primary.Deep

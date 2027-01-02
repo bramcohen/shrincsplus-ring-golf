@@ -35,6 +35,5 @@ theorem menu (b : Fin 17) (i : ℕ) (x : ℤ) (l : 4 ≤ i) (u : i < 10)
   · exact ⟨2,h⟩
   exact ⟨3,h⟩
 
-#print axioms menu
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Major

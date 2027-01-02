@@ -72,8 +72,5 @@ theorem movedSend (h : pins j k a r v)
   rw [sendSite h out]
   rfl
 
-#print axioms untouched
-#print axioms prefixDirect
-#print axioms movedSend
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Historical

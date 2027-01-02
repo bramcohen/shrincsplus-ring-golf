@@ -39,8 +39,6 @@ theorem model_short {Q : Type} [Fintype Q] [DecidableEq Q]
       (Uniform2753.CountScreen.Rates.loss 0 : ℝ) :=
   short_of_fits (model w e) hw ((ownerKit w).build (lhs e)).fits ((ownerKit w).build (rhs e)).fits
 
-#print axioms short_of_fits
-#print axioms model_short
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel
 
 namespace Alias29.U2752.LogCap.OwnerPass
@@ -94,8 +92,6 @@ theorem firstOne_of_prepared {ι : Type} {h : Hash} {s : MachineState}
   obtain ⟨t,k,path,bound,typed⟩ := order.run init (by omega) size won
   exact firstOne_of_typed (pre.trans path) typed (by omega)
 
-#print axioms firstOne_of_typed
-#print axioms firstOne_of_prepared
 end Alias29.U2752.LogCap.OwnerPass
 
 namespace Uniform2752.GiveUp.LogRows.Orders.OwnerModel
@@ -134,7 +130,5 @@ def Isolated.facts (A : Isolated L) (p : Place) (x : D → Ans)
     (model_short hw e) (fun v good ok won =>
       ⟨rfl,firstOne_of_prepared (ready v good ok) won⟩)
 
-#print axioms Isolated.row
-#print axioms Isolated.facts
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel
 end

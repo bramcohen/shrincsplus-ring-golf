@@ -67,7 +67,6 @@ theorem orderedPrice (l : B=28 ∨ B=32) (sub : s⊆slotsHere d.w.width d.w.dept
   intro c hc
   obtain ⟨x,b,_,_,_,_,l,sub,a,T,et,u,e,r⟩ := valid c hc
   exact ⟨a,by rw [r];rfl⟩
-#print axioms orderedPrice
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

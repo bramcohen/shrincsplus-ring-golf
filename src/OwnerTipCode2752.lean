@@ -159,6 +159,4 @@ theorem prepare (hc : CodeAt image p code) (pc : s.pc = p) (r : Ready s f a n) :
   · intro reg keep
     cases reg <;> first | exact absurd (by decide) keep | rfl
 
-#print axioms prepare
-
 end Alias29.U2752.Signer.OwnerTip

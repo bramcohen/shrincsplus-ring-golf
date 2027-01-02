@@ -13,7 +13,6 @@ variable {K I : Type} [Fintype K] [Fintype I] (ν : Law K) (F : K → Frozen)
     (hp : 0 < ν.ev (gate F)) (w : Row) {α : Law I} {π : I → State K w}
     (h : Assemble.projects α (prior ν (Draws w)) π)
 
-
 theorem validSupport (i : I) (hi : (successful ν F hp w h).wt i ≠ 0) :
     good F (π i).1 ∧ event F w (π i) = 1 := by
   have ok : good F (π i).1 := by
@@ -43,6 +42,5 @@ theorem actualProjection :
   · have ok := (validSupport ν F hp w h i z).1
     simp only [readout,outcome,frozen,keep,if_pos ok]
 
-#print axioms actualProjection
 end
 end Short2755.Primary.RootGame.AllRows.KeyPrior

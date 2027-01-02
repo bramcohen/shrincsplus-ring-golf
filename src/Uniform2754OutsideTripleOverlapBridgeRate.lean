@@ -76,6 +76,5 @@ theorem price (endp : s+(u+v) ≤ 44) (len : 12 ≤ u+v) (P : Ticket → Prop)
   intro x y px py h g eq
   exact unique endp h g (site x y px py) eq
 
-#print axioms price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Bridge

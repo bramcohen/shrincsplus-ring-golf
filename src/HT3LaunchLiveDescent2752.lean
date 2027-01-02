@@ -72,6 +72,4 @@ theorem Seeking.left (a : Seeking m s u writes j) (r : Loaded m h seed ra sp s)
     ((live_word mem j 24 al fresh).trans (congrArg (BitVec.zeroExtend 64) data.step))
     ((live_word mem j 28 al fresh).trans (congrArg (BitVec.zeroExtend 64) data.cur))
 
-#print axioms Seeking.down
-#print axioms Seeking.left
 end Alias29.U2752.HT3.Launch

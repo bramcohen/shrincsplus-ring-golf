@@ -35,6 +35,5 @@ def physicalRun (seed : BitVec 128) := readAll book seed
 theorem physical_law (seed : BitVec 128) : Fair (physicalRun seed) :=
   readAll_law book seed (fun t j => included (only_one t j))
     (fun _ => included rfl) (fun _ => included rfl)
-#print axioms physical_law
 end
 end Alias29.U2754.Images.Bank

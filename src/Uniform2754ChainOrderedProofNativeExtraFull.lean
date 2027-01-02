@@ -9,5 +9,4 @@ def result (i l : Nat) : Int := result8 i l
 
 theorem resultEq (i l : Nat) : result i l = result8 i l := rfl
 
-#print axioms resultEq
 end Alias29.FastEnd.Extra

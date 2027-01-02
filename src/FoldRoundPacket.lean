@@ -102,8 +102,4 @@ theorem prepare (hc : CodeAt im s.pc (body row)) (args : Args s p st n x k t row
   apply hashArgumentsValid_of (ready s) (slot k 8) 4160 1 args.src args.len args.dst le_rfl
   all_goals interval_cases k <;> decide
 
-#print axioms slot_add
-#print axioms writes
-#print axioms packet
-#print axioms prepare
 end Alias29.U2752.FoldRound

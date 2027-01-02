@@ -62,6 +62,5 @@ theorem clipped (s : Finset I) (f : I → A → ℚ)
   intro a
   have z : price 0 = 0 := by decide +kernel
   simpa only [zero_add,z] using Flex.fullIncrement (x:=0) (sum_nonneg (s:=s) fun i _ => nn i a)
-#print axioms clipped
 end
 end Short2755.Primary.RootBudget

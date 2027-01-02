@@ -70,6 +70,4 @@ theorem pair_reply (pc : s.pc = loc (seekPC l) (matched l)) (h : PairReady s) (a
   rw [bv_reloc_off _ _ _ 236 (by simp [TopHash.reduce.res, E.eval])] at run
   exact ⟨step.trans run,(h.reply_shared (site l).pair (pc.trans at_entry.symm) a).2.2⟩
 
-#print axioms pair_call
-#print axioms pair_reply
 end Alias29.U2752.OwnerMatched.Meter

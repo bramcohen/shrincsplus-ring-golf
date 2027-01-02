@@ -41,6 +41,5 @@ theorem leavePay [Fintype Msg] (h : q ≤ 380688) :
   rw [min_self,Nat.cast_ofNat] at m
   rw [show (16:ℚ) = 2*8 by norm_num,mul_assoc]
   exact mul_le_mul_of_nonneg_left m (by norm_num)
-#print axioms leavePay
 end
 end Short2755.Primary.RootGame.Counter92

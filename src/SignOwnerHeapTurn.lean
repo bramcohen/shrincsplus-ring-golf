@@ -124,7 +124,4 @@ theorem Scanned.finish (v : Active h s c) (lo : 1 < j) (hi : j < h.count)
   · obtain ⟨u,cost,out⟩ := v.insert lo hi room a.row hit q
     exact .inr ⟨_,_,_,hit,eq,out,d.saved (by omega)⟩
 
-#print axioms start
-#print axioms Waiting.resume
-#print axioms Scanned.finish
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap

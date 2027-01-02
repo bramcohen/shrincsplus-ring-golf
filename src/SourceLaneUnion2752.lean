@@ -41,6 +41,4 @@ theorem laneUnion_eq (w : Fin 3 → Nat) (s : Fin 3 → Config) :
     laneUnion q ledger T w s = shiftUnion q ledger T w s := by
   simp only [laneUnion, shortLanes_eq, shiftUnion, tailPrice]
 
-#print axioms shortLanes_eq
-#print axioms laneUnion_eq
 end RetainPacked2752.LaneFold

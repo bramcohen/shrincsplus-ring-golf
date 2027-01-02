@@ -83,8 +83,4 @@ theorem owner {sig : Wire.Sig2752 (profile a)} (d : RingDigits.AtUnpack z u a)
   refine owner_bound ⟨.inl pc, tab, ptr, room _ _, ?_⟩ pc
   rw [level, last, (metadata d).2.1, decrement, show (0 : Word).toNat = 0 by rfl, Nat.zero_add]
 
-#print axioms profile_eq
-#print axioms selected
-#print axioms metadata
-#print axioms owner
 end Alias29.U2752.Verifier.PathBudget

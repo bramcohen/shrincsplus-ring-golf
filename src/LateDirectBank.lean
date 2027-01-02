@@ -51,7 +51,6 @@ theorem checked {T : Table} {pos n : Nat} {rate : Nat → Nat}
     · exact h.symm ▸ ok.2
     exact ih ok.1 s (by omega)
 
-
 def decB89 (s : String) : Nat :=
   s.toList.foldl (fun a c => a * 89 + (let n := c.toNat; if n < 44 then n - 35 else if n < 92 then n - 37 else n - 38)) 0
 

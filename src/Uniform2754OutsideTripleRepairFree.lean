@@ -61,6 +61,5 @@ theorem freeRepair (k : Fin 3) (r : Ticket) {t : ℕ} (ht : t ≤ 34) (hn : n �
   unfold avg Masks.ind
   exact (div_le_iff₀ (Nat.cast_pos.mpr Fintype.card_pos)).mpr h
 
-#print axioms freeRepair
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

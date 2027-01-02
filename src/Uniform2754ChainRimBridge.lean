@@ -69,5 +69,4 @@ theorem priceEq (h : ∀ c j, c < 6 → c+j ≤ 28 →
   intro j _ hj
   rw [RimArithmetic.transfer,h c j (by omega) (by omega),baseRead]
 
-#print axioms priceEq
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

@@ -129,7 +129,6 @@ theorem gs_pc (t : MachineState) (rd : Reg) (v : Word) (p : Word) :
 
 theorem hx0 (t : MachineState) : t.getReg .x0 = 0#64 := rfl
 
-
 def aW (s : MachineState) : Word := s.getMem (s.getReg .x12 + 8#64)
 def aA (s : MachineState) : Word := ((aW s >>> 6) <<< 3) + 80#64
 def oo (s : MachineState) : Word := aW s &&& 63#64
@@ -464,5 +463,4 @@ theorem extract_run (hc : CodeAt im s.pc extractCode)
     · intro i h6 h7 h8 h19 h20 h21 h22 h23 h24
       exact q18_other i h6 h7 h8 h19 h20 h21 h22 h23 h24
 
-#print axioms extract_run
 end Alias29.U2752.ExtractRun

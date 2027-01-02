@@ -45,8 +45,6 @@ theorem pascal_step (g : ℕ → ℕ) (c d n : ℕ) :
   simp only [Nat.choose_zero_right, Nat.sub_zero, pow_zero]
   ring
 
-#print axioms pascal_step
-
 theorem sleepy_zero (f : ℕ → ℕ) (n j : ℕ) :
     sleepy f n 0 j = ∑ b ∈ range (n+1), n.choose b * 2048^(n-b) * f (j+b) := by
   induction n generalizing j with
@@ -63,8 +61,6 @@ theorem sleepy_zero (f : ℕ → ℕ) (n j : ℕ) :
         ∑ b ∈ range (n+1), n.choose b * 2048^(n-b) * f (j+(b+1)) :=
       sum_congr rfl fun b _ => by rw [show j+1+b = j+(b+1) by omega]
     rw [h, ih j, ih (j+1), hB, P]
-
-#print axioms sleepy_zero
 
 theorem sleepy_tail (f : ℕ → ℕ) (m k j : ℕ) :
     sleepy f (m+k) k j =
@@ -83,8 +79,6 @@ theorem sleepy_tail (f : ℕ → ℕ) (m k j : ℕ) :
         ∑ a ∈ range (k+1), k.choose a * 2048^(k-a) * 8^a * sleepy f m 0 (j+(a+1)) :=
       sum_congr rfl fun a _ => by rw [show j+1+a = j+(a+1) by omega]
     rw [h, ih j, ih (j+1), hB, P]
-
-#print axioms sleepy_tail
 
 /-- The sleepy table as a double binomial sum of shifts of `f`. -/
 theorem sleepy_pascal (f : ℕ → ℕ) (m k j : ℕ) :
@@ -106,8 +100,6 @@ theorem sleepy_pascal_of_le (f : ℕ → ℕ) {n k : ℕ} (hk : k ≤ n) (j : �
   rw [Nat.add_sub_cancel]
   exact sleepy_pascal f m k j
 
-#print axioms sleepy_pascal
-#print axioms sleepy_pascal_of_le
 end SleepyPascal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources

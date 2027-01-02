@@ -60,6 +60,5 @@ theorem budget (s : ℕ) (hs : s<14) (h : ordinaryTarget x seven) (r : ℕ) :
   rw [n,b,c] at m
   exact le_trans m.le (coeffBound x v s hs h r)
 
-#print axioms budget
 end
 end Short2755.Primary.Trio.Track.Block

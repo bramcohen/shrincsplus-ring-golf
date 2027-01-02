@@ -30,7 +30,6 @@ theorem replaceWide
   rw [hk] at bound
   exact add_le_add le_rfl (bound.trans (add_le_add le_rfl (wideChargeEarly h.h6 h.h7 h.h8)))
 
-#print axioms replaceWide
 end
 end Short2755.Primary.FullGuard
 
@@ -64,6 +63,5 @@ theorem finishWide
   apply finishFromLedger q lo hi p z pos hz hm d priced _ game
   exact le_trans (add_le_add (add_le_add le_rfl (FullGuard.replaceWide h)) le_rfl) budget
 
-#print axioms finishWide
 end
 end Short2755.Primary.RootGame.Recover

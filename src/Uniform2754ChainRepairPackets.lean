@@ -95,7 +95,6 @@ theorem issue (l : B=28 ∨ B=32) {e : Plan.Key n}
   · rw [if_pos j] at first
     simp only [p,Timing.firstPart,if_pos j,fit.1.quoteEq,first.quoteEq]
   simp only [p,if_neg j,fit.1.quoteEq]
-#print axioms issue
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

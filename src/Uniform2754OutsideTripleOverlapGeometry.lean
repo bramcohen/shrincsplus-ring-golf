@@ -83,6 +83,5 @@ theorem shape (ld : 1 ≤ d) (hd : d ≤ 8) (hc : c ≤ 9)
   rw [show 2*size d-1=(u:ℤ) by omega]
   exact here
 
-#print axioms shape
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Overlap

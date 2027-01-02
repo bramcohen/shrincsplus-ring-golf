@@ -93,6 +93,5 @@ theorem treePrice (hq : 0 < q) (s : List (Branch q X)) (A : Finset (Fin q)) (x :
     rw [pow_succ,discountStep,show basic (v::t) = ((q:ℚ)+v.excess)*basic t by simp [basic]]
     ring
 
-#print axioms treePrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Age

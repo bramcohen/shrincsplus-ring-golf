@@ -238,9 +238,4 @@ end Alias29.U2752.Keygen
 
 namespace Alias29.U2752.Top.Tape
 
-#print axioms firstPass_blocks
-#print axioms fedSlot_split
-#print axioms usual
-#print axioms Alias29.U2752.Keygen.keygen_budget
-
 end Alias29.U2752.Top.Tape

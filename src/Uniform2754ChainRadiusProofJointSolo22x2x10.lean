@@ -9,5 +9,4 @@ def solo2x10 : List Nat := eval% isolatedLongList 2 10
 theorem cert2x10 : exactSingle 2 10 solo2x10 := by
   unfold exactSingle
   decide +kernel
-#print axioms cert2x10
 end RadiusMini.Extended

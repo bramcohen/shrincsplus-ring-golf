@@ -110,7 +110,4 @@ theorem History.post (tr : History q b r g p m n fuel s xs t ys blocks cycles)
       rw [Nat.mul_succ]
       omega
 
-#print axioms History.post
-#print axioms History.order
-
 end Alias29.U2752.OwnerLoop

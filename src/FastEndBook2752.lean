@@ -46,5 +46,4 @@ theorem bookOk : book8.valid :=
    ⟨⟨⟨slice10Ok, slice11Ok⟩, ⟨slice12Ok, ⟨slice13Ok, slice14Ok⟩⟩⟩,
     ⟨⟨slice15Ok, slice16Ok⟩, ⟨slice17Ok, ⟨slice18Ok, slice19Ok⟩⟩⟩⟩⟩
 
-#print axioms bookOk
 end Alias29.FastEnd

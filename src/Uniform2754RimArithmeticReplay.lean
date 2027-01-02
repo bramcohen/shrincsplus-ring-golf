@@ -35,5 +35,4 @@ def replay (c h : ℕ) : ℤ :=
 theorem replay_eq (c h : ℕ) : replay c h = numerator c h := by
   simp only [replay,guardTable_eq,replayBlock_eq,numerator_joined]
 
-#print axioms replay_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

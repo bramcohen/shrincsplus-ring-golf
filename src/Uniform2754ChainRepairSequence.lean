@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 def cards (q z B : ℕ) (w : Contacts.Path) (v : DrawRanks n) (S : Fin n → Finset Seed) (c : Roles n) :=
   if B=28 then ∑ r∈menu q z 28 v c.A c.ys.1,
@@ -70,7 +69,6 @@ theorem sequenceCeiling {q z : ℕ} {C : ℕ → ℚ} (l : B=28 ∨ B=32) (h : s
   apply div_le_div_of_nonneg_right _ (by positivity)
   refine sum_le_sum fun c _ => mul_le_mul_of_nonneg_right ?_ (c.nonneg _ _ _)
   exact Nat.cast_le.mpr (cardsBound q z B (goal B t) v (pool B U) c)
-#print axioms sequenceCeiling
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

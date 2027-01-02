@@ -49,6 +49,5 @@ theorem partialPaid (hn : 0<n) (hc : c<4)
   rw [h,sum_empty]
   exact mul_nonneg (prod_nonneg fun a _ => (Nat.cast_nonneg _).trans
     (totalHistory (widthOK k) z.1.isLt (u a).carry.exact)) (mul_nonneg (branchPos ..) (nn ..))
-#print axioms partialPaid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

@@ -4,7 +4,6 @@ import Uniform2752LateExactPrefixAll
 /-! A block pays its tariff just once, including an unfinished last block. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 def ticket (r : Row) (H Z : ℚ) (i : ℕ) :=
   if i = 0 then (if r.last%4 = 0 then 1+Z else 1)
   else if i = 1 then (if r.last = r.block then H else 1+H)
@@ -57,6 +56,4 @@ theorem seen_next {w : Move} (h : Valid r t s) (g : Reach r t s w) :
     apply Bool.eq_iff_iff.mpr
     simp [seen,same,flag_update,signal,setNow]
 
-#print axioms bare_fee
-#print axioms seen_next
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

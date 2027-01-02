@@ -9,7 +9,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 10000
 
-
 namespace Amplify
 open Trio.Track.Block.Flow
 variable (e : ℕ → ℕ) (scale : ℕ) (hs : 0 < scale)
@@ -70,7 +69,6 @@ theorem quoteLedger (z : Row → ℚ)
     (sum_le_sum fun i hi => min_le_min le_rfl (h i (sub hi)))
     (add_le_add (add_le_add (add_le_add (h 6 (by decide)) (h 7 (by decide))) (h 8 (by decide))) le_rfl))
 
-#print axioms quoteLedger
 end Amplify
 end
 end Short2755.Primary.RootGame.CellChoice

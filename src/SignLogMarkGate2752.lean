@@ -37,7 +37,5 @@ theorem marked_pair (h : Hash) (ok : evalWithAnswerFn h (markedLost sk μ) = fal
     refine ⟨p,rfl,?_⟩
     simpa [e,markOf] using ok
 
-#print axioms marked_words
-#print axioms marked_pair
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages

@@ -57,6 +57,5 @@ theorem combined (r : Row) (hr : r ∈ tightTable) (a : Bad) :
   refine (add_le_add le (le_refl t)).trans_eq ?_
   rw [Fin.sum_univ_three]
   rfl
-#print axioms combined
 end
 end Short2755.Primary.RootGame.HighTail

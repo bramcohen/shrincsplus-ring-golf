@@ -29,6 +29,5 @@ theorem bothSound (a : Bundle w) (z : Pads) (u : ¬bundleBad w a)
   erw [Goodn] at g
   exact ⟨sideSound w _ z.1.1 (fun h => u (.inl h)) g.1.1 g.2.1,
     sideSound w _ z.1.2 (fun h => u (.inr h)) g.1.2 g.2.2.1⟩
-#print axioms bothSound
 end
 end Uniform2754.Calls.Wire.Opening

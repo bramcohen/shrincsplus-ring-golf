@@ -66,9 +66,6 @@ def sign_retryPass (T : Leaves) : Outcome → MachineState → Prop
   | .picked a c, t => sign_passAt T (.picked a c) t
   | .retry x, t => SignRetryAt T x t
 
-
-
-
 theorem RootOut.sign_retryAt (ro : RootOut 0x5808 T s t (.retry x))
     (sv : TopCall.Saved s 0x1010) (last : s.getReg .x28 = addr 823)
     (outs : ∀ i, 1 ≤ i → i < 824 → OutputStart s i) : SignRetryAt T x t := by
@@ -88,8 +85,6 @@ theorem RootOut.sign_retryAt (ro : RootOut 0x5808 T s t (.retry x))
     fun i lo hi => (ready i lo (by omega)).copy (same _) (same _),
     Rep.congr _ _ (fun p _ => same p) left, Rep.congr _ _ (fun p _ => same p) right,
     (keep .x26 (by decide)).trans twins⟩
-
-
 
 theorem sign_first_retry_field (ls : List Leaf) (s : MachineState) (h : sign_retrySeek ls s) :
     SimRun restricted s (firstPass (triples ls)) rootBound (fun t o c =>
@@ -113,7 +108,6 @@ private theorem sign_init_twins : ∀ S : Shape, (St.init S).twins = false
   | .join _ l r => by
     rw [St.init, St.twins, sign_init_twins l, sign_init_twins r]
     rfl
-
 
 theorem sign_initial_seek {s : MachineState} (ls : List Leaf)
     (pc : s.pc = 0x5818) (link : s.getMem 0xb2000 = 0x1010) (index : s.getMem 0xb2008 = 0)
@@ -210,7 +204,6 @@ theorem sign_down_tip (c : HT3.Matched.Blocks im b) (hj : 412 ≤ j) (hi : j < 8
   obtain ⟨_, -, -, pc, x4, x7, env, -⟩ := done
   exact ⟨⟨pc, x4, x7, env, desc, fin, pend, saved, h.small⟩, fair, by omega⟩
 
-
 theorem SignDownAt.pre (lo : 2 ≤ j) (hj : j < 412) {m : MachineState} (h : SignDownAt b T A H j m) :
     JoinPre b T j H m := by
   have j8 : j < 824 := by omega
@@ -237,7 +230,6 @@ theorem SignDownAt.pre (lo : 2 ≤ j) (hj : j < 412) {m : MachineState} (h : Sig
   · rw [frame_read m j8 (show 48 < 64 by decide) rfl 0 (by decide) (by omega)]; exact o1
   · rw [frame_read m j8 (show 56 < 64 by decide) rfl 0 (by decide) (by omega)]; exact o3
   · rw [frame_read m j8 (show 48 < 64 by decide) rfl 1 (by decide) (by omega)]; exact o2
-
 
 theorem JoinBatchOut.signNext (lo : 2 ≤ j) (hj : j < 412) {m t : MachineState} {H' : Heap}
     {cost : ExecCost} (h : SignDownAt b T A H j m) (jo : JoinBatchOut b T j m t H' cost)
@@ -278,8 +270,6 @@ theorem sign_down_root (c : HT3.Matched.Blocks im b) {m : MachineState} (h : Sig
   · rw [jo.pc, if_pos rfl]
   · rw [jo.mode, if_pos rfl]
 
-
-
 theorem sign_down_run (c : HT3.Matched.Blocks im b) :
     ∀ n, 1 ≤ n → n + 1 < 824 → ∀ (m : MachineState) (H : Heap), SignDownAt b T A H (n + 1) m →
       SimRun im m (batchDown T n H) (downSteps n)
@@ -310,8 +300,6 @@ theorem sign_down_run (c : HT3.Matched.Blocks im b) :
     have := hp.2.2
     simp only [ExecCost.add]
     omega
-
-
 
 theorem SignRetryAt.downAt {x : Half} {s : MachineState} (h : SignRetryAt T x s)
     (idx : FirstIndices (.retry x)) :
@@ -354,7 +342,6 @@ theorem SignRootAt.input {b : Word} (h : SignRootAt b T A H t) : RootIn t H := b
     rfl
   · simpa using f2.kid
   · simpa using f3.kid
-
 
 theorem SignRootAt.ready {b : Word} (h : SignRootAt b T A H t) :
     HT3.Root.Ready t b 0x1010 (H 2).use.length (H 3).use.length :=
@@ -453,5 +440,4 @@ theorem sign_root_pick (h : SignRootAt 0x5808 T A H t) :
       List.getD_eq_getElem _ _ li, List.getD_eq_getElem _ _ rj]
 end
 
-#print axioms sign_root_pick
 end Alias29.U2752.Top.Mem

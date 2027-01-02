@@ -23,7 +23,6 @@ private theorem loadGap {f : FrameOf} {u b : Site} {z : ℤ}
     simp only [FrameOf.atSite,orient,r,Bool.false_eq_true,if_false,if_true,Geometry.same] at a q e <;>
     omega
 
-
 private theorem atStart {b : Bool} (start : Release (unitTape p) w j () b)
     (mark : (FrameOf.mk (Sibling w j) (!w.dir j)).marker (unitTape p) (j+1) 8 x ()) : False := by
   let f := FrameOf.mk (Sibling w j) (!w.dir j)
@@ -73,7 +72,6 @@ theorem releasedAll {b : Bool} (lo : s ≤ j)
     cases r : w.dir s <;> simp [r,Sibling,Geometry.same,step] at start ⊢ <;> omega
   exact d
 
-
 section
 open Finset
 variable {X : Type} {paths : X → Path} {S T : Finset X} {M : ℚ} {b : Bool}
@@ -103,8 +101,6 @@ theorem occupiedAll (lo : s ≤ j) (endtime : j+1+c ≤ 44)
   unfold units
   split_ifs <;> norm_num
 
-#print axioms occupiedAll
 end
-#print axioms releasedAll
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Mandatory

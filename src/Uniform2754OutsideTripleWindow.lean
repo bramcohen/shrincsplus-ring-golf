@@ -64,6 +64,5 @@ theorem unique (h : same k s x z) (g : same k s y z) (hs : s+22 ≤ 44)
   have d := congrFun b ⟨i.val-(s+11),by omega⟩
   simpa only [read,show s+11+(i.val-(s+11)) = i.val by omega] using d
 
-#print axioms unique
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window

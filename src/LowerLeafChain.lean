@@ -159,7 +159,4 @@ theorem chain_run (pc : s.pc = chainPC l) (pos : 0 < n) (bound : n ≤ 25)
       rw [um]
     rw [ta,val,init,x,eq,ur .x26 (by decide)]
 
-#print axioms leaf_run
-#print axioms chain_run
-
 end Alias29.U2752.LowerLeaf

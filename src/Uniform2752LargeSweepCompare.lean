@@ -45,6 +45,5 @@ theorem checked_moment (r : ℚ) (ws sites : List ℚ) (k : ℕ) (hk : k ≤ 4) 
   simpa only [List.reverse_reverse,ordinary,weighted_raw r ws _ k hk] using
     chosen_ordinary r ws sites.reverse 0 k
 
-#print axioms checked_moment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

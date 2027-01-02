@@ -9,5 +9,4 @@ def radiusCheck (u b d : Nat) :=
     (min d (28-k)-e)) (min d (28-k))) 28
 
 theorem radius40 : radiusCheck 16 2 5 = true := by decide +kernel
-#print axioms radius40
 end Alias29.PairLite

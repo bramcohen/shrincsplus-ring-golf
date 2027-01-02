@@ -54,6 +54,4 @@ theorem wsum_regroup (W : Occupancy) (q : Nat) (f : Nat → Nat) :
   simp only [← Finset.sum_mul]
   exact Nat.mul_le_mul_right _ (inner_le W q k i g)
 
-#print axioms inner_le
-#print axioms wsum_regroup
 end WarmCore.Intake.Light

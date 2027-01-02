@@ -86,7 +86,5 @@ theorem jointInputs
     FullGuard.JointInputs :=
   ⟨siblingCap _ (by decide) u,siblingCap _ (by decide) v,siblingCap _ (by decide) w,a,b,c⟩
 
-#print axioms siblingExact
-#print axioms jointInputs
 end
 end Short2755.Primary.Trio.Track

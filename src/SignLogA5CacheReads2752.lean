@@ -320,5 +320,4 @@ theorem coldStart (l : ColdMenu d s) (r : ColdMenu d t) : Paired (d := d) ∅ s 
   empty l.clear r.clear
 end
 
-#print axioms coldStart
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache

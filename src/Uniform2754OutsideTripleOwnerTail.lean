@@ -94,8 +94,6 @@ theorem tailLocal (late : t+11 ≤ m) (endp : m ≤ 44) {L : List (Mark n)}
       hit ⟨update a i x,nz,by simpa only [update_self] using hx⟩ : F (update a i x) = 0).le
   exact le_rfl
 
-
-
 theorem afterMul (endp : m ≤ 44) (supported : D.Supported k r W)
     (U : Bucket n → ℚ) (pos : ∀ a,0≤U a)
     (tail : ∀ a i x y, Owner.fixed k m x y → U (update a i x) = U (update a i y)) :
@@ -176,6 +174,5 @@ theorem tailBound (late : j+10 ≤ m) (endp : m ≤ 44) (supported : D.After m k
   exact variableFee D.toll D.tollNN hj hn W supported.nn T
     (fun t ht => D.tailPair (by have := pre t ht;omega) endp supported (by have := pre t ht;omega) hn) sorted pre L ok
 
-#print axioms tailBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

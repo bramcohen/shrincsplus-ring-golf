@@ -90,7 +90,6 @@ theorem thinInj (g : Gaps) (h : validGap g) (x y : Wire)
   rw [show leftover g=44-(latePoint g+1)+1 by unfold leftover;omega]
   exact reconstruct q l
 
-#print axioms thinInj
 end Window.Latest
 end
 end Short2755.Primary.TrioCross

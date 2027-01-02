@@ -120,8 +120,4 @@ theorem leaves_seek {s : MachineState} {sk : SecretKey}
   change c.cycles + cyc ≤ 130 * c.blocks + 37602250
   omega
 
-#print axioms output_of_fields
-#print axioms keygen_initial_seek
-#print axioms leaves_seek
-
 end Alias29.U2752.Top.Mem

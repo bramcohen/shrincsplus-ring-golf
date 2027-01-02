@@ -261,7 +261,5 @@ theorem fastPrice_eq (u b N d : ℕ) (i o : Bool)
     fastPrice u b N d i o = price u b N d i o := by
   simp only [fastPrice,price,sparse_eq,fast_eq u b d _ _ (N-d) i o (h _ _)]
 
-#print axioms fastPrice_eq
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Gather

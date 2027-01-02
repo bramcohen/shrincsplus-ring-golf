@@ -142,5 +142,4 @@ theorem Installed.lastPair {h : Height} (initial : Installed h t) :
   rw [a] at pair
   exact pair.keep mem
 
-#print axioms Installed.lastPair
 end Alias29.U2752.Signer.Scan.Stores.Owner

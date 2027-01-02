@@ -46,5 +46,4 @@ theorem initialState_sign_getByte_secretKey (submission : Submission)
     haddr, getByte_writeBytesAsWords_eq _ _ _ hal' hb' j (by omega)]
   simp [bytes, hj]
 
-#print axioms initialState_sign_getByte_secretKey
 end ShrincsGolfCandidate.S2795.Machine.Base

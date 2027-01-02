@@ -47,7 +47,6 @@ private theorem samePrefix (e : Entry s p f a n) (call : Calling s t p f a n)
     rw [e.valid.dest_add _ (by decide),show (16 : Word).toNat = 16 from rfl] at other
     omega
 
-
 theorem frontPrefix (e : Entry s p f a n) (frozen : Frozen entry s) (act : (args s f a n).owner.toNat < 2^(entry.getMem 4376).toNat) (cache : CacheOK q entry s) :
     ∃ u v b, b ≤ 1713 ∧ Prefix SignerLog.image q ownerStop s v b ∧
       u.pc = 0x6f60 ∧ u.getMem 4320 = entry.getMem 4320 ∧

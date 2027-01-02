@@ -57,7 +57,4 @@ theorem spill_live :
   simp only at h
   omega
 
-#print axioms spill_rows
-#print axioms spill_live
-
 end Short2755.Primary.RootGame.Alias29.Reentry

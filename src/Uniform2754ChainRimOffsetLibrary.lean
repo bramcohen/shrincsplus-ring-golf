@@ -12,14 +12,11 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
 
 def Library.shifted (W : Library) (q : ℕ) (d : Fin 4) : Cohorts.Offset.WordPrice :=
   fun seven m k a t h c7 z7 tag v c n u r c8 z8 =>
     W.cost q d (seven.base.lit+a) m v (Adjusted.terminal q d seven (seven.step k a t h tag) a n c u r c7 z7 c8 z8)
-
 
 theorem Library.offsetCell (W : Library) (ready : W.Ready) {n : ℕ} (lo : 3 ≤ n) (hi : n ≤ 28)
     (d : Fin 4) {m : Mask} (hm : m ∈ Bands.first d) (v : Mask) (s t : Marked)

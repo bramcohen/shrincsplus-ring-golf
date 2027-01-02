@@ -68,7 +68,4 @@ theorem short_prices :
     groupSteps .sign 34 = 215830 ∧ groupCycles .sign 34 = 736822 ∧ groupCalls 34 = 3692 := by
   decide
 
-#print axioms group
-#print axioms full_prices
-#print axioms short_prices
 end Alias29.U2752.LeafAll

@@ -28,7 +28,6 @@ private theorem zero_jump (r : Row) (s : MachineState) (pc : s.pc = r.caller + 1
   | owner5 => exact Log.to_owner₂ s pc
   | owner6 => exact Log.to_owner₃ s pc
 
-
 theorem caller_zero (r : Row) (s : MachineState) (pc : s.pc = r.caller)
     (zero : s.getReg .x10 = 0) :
     ∃ t, Steps image s 4 4 t ∧ t.pc = r.failure ∧ t.getReg .x2 = s.getReg .x2 ∧
@@ -104,6 +103,4 @@ theorem caller_four (r : Row) (s : MachineState) (pc : s.pc = r.caller)
     rfl
   exact ⟨_,.step li four (.step check4 take (reject_jump r v rfl)),rfl,rfl,fun _ => rfl⟩
 
-#print axioms caller_zero
-#print axioms caller_four
 end Alias29.U2752.LogCap

@@ -37,7 +37,6 @@ def pricedRoot (cap : Charge) (i : Fin 3) (q : ℕ) (d : Fin 4) (l : ℕ) :=
   walk 5 (Event.width i) q (fun h _ w => cap i d h false w) 7
     false false (Paired.Duty.start (origin l))
 
-
 theorem pricedRootLe {cap : Charge} {q : ℕ} (ok : Billed cap q) (i : Fin 3) (d : Fin 4) (l : ℕ) :
     finalRoot gridUnit i q d l ≤ pricedRoot cap i q d l := by
   unfold finalRoot pricedRoot
@@ -51,7 +50,6 @@ def pricedStage (cap : Charge) (i : Fin 3) (q : ℕ) (d : Fin 4) (b : Fin 11) (V
   let G := walk 5 u q (fun k _ w => cap i d k false w) (7-(b.val+1))
   ∑ y ∈ (allMarked q).image young, ∑ n ∈ range (q+1),
     vectorCost 5 u b.val q (Paired.Duty.start y) false false (incoming q u b.val 14 y (V y)) G n
-
 
 theorem pricedStageLe {cap : Charge} {q : ℕ} (ok : Billed cap q) (i : Fin 3)
     (d : Fin 4) (b : Fin 11) (V : Marked → ℕ) :
@@ -75,7 +73,6 @@ def pricedTicket (D : Books) (cap : Charge) (i : Fin 3) (q e t : ℕ) (d : Fin 4
     let z := pricedStage cap i q d b (encodeYoung q v)
     (z:ℚ)/((2^192 * deckUnit gridUnit i q b:ℕ):ℚ)
 
-
 theorem pricedTicketLe {cap : Charge} {q : ℕ} (ok : Billed cap q) (D : Books) (i : Fin 3)
     (e t : ℕ) (d : Fin 4) (p : ℕ) :
     finalTicket D gridUnit i q e t d p ≤ pricedTicket D cap i q e t d p := by
@@ -93,7 +90,6 @@ def charged (cap : Charge) (D : Books) (H : Thresholds) (t : Fin 28) (p : ℕ) :
   (∑ i : Fin 3, Load.commonPrice i t * (∑ d, Load.unitCap i *
     pricedTicket D cap i (t.val+1) (H i t).1 (H i t).2 d p)) * 10^6
 
-
 theorem chargedLe {cap : Charge} (D : Books) (H : Thresholds) (t : Fin 28) (p : ℕ)
     (ok : Billed cap (t.val+1)) :
     subtotal D H t p ≤ charged cap D H t p := by
@@ -106,7 +102,6 @@ theorem chargedLe {cap : Charge} (D : Books) (H : Thresholds) (t : Fin 28) (p : 
   exact sum_le_sum fun d _ => mul_le_mul_of_nonneg_left
     (pricedTicketLe ok _ _ _ _ _ _) (Load.capPos i)
 
-#print axioms chargedLe
 end Later
 end Reuse
 end

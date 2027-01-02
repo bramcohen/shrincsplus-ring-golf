@@ -12,13 +12,10 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
-
-
 
 open GapEdges
 
@@ -46,8 +43,6 @@ theorem poolBonus (S : Finset (Demand n)) (u : Pattern) (e : ∀ xs∈S,code xs=
   rw [← mul_sum, ← mul_sum]
   exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
     (RawGroups.single S u e w v nn lo pay r) (by positivity)) (by positivity)
-#print axioms poolBonus
-#print axioms binomialMono
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -47,10 +47,4 @@ theorem ExitLink.success (e : ExitLink im h s t a) (tail : Succeeds im h t b)
   rw [show fuel = fuel - j + j by omega,run]
   exact tail _ (by omega)
 
-#print axioms ExitLink.refl
-#print axioms ExitLink.weaken
-#print axioms ExitLink.trans
-#print axioms ExitLink.steps
-#print axioms ExitLink.hash
-#print axioms ExitLink.success
 end Alias29.U2752.SignerLog.Scan

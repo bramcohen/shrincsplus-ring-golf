@@ -111,9 +111,4 @@ theorem frames_only_budget :
       ENNReal.ofReal_div_of_pos (by positivity)] at h
   simpa [FAILURE, ENNReal.ofReal_pow] using h
 
-#print axioms Alias29.Contest.withKeyEvent_le
-#print axioms run_output_of_sim
-#print axioms completeness_of_joint_ideal_tail
-#print axioms retry_only_budget
-#print axioms frames_only_budget
 end ShrincsGolf.Submission

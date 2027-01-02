@@ -79,8 +79,4 @@ theorem Catalog.start (cat : Catalog l I h M) (read : ReadsRoot l I h o f)
     ∃ A, Predicts l I h o f A ∧ A (initial l) xs :=
   ⟨Walk l M,cat.predicts read,Walk.initial cat.toSizes order⟩
 
-#print axioms Walk.matched
-#print axioms Catalog.step
-#print axioms Catalog.predicts
-#print axioms Catalog.start
 end Alias29.U2752.LogHeap.Logical.Upper

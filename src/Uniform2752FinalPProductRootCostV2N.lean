@@ -24,8 +24,6 @@ namespace Narrow
 
 variable [Fact (RankStepHoldsNarrow sharedEBank)]
 
-
-
 theorem rootCostV_9_16 : Columns.RootCostV 0 ⟨8, by decide⟩ :=
   rootCostV_of_quota 0 ⟨8, by decide⟩
     ((not_mem_alignedCells_iff _ _).mpr (by unfold isProductCell; decide))
@@ -120,26 +118,6 @@ theorem rootCostV_27_16 : Columns.RootCostV 0 ⟨26, by decide⟩ :=
   rootCostV_of_quota 0 ⟨26, by decide⟩
     ((not_mem_alignedCells_iff _ _).mpr (by unfold isProductCell; decide))
     Cell27_16.quota27_16 quota27_16_ok rfl G27_16_bankG
-
-#print axioms rootCostV_9_16
-#print axioms rootCostV_10_16
-#print axioms rootCostV_11_16
-#print axioms rootCostV_12_16
-#print axioms rootCostV_13_16
-#print axioms rootCostV_14_16
-#print axioms rootCostV_15_16
-#print axioms rootCostV_16_16
-#print axioms rootCostV_17_16
-#print axioms rootCostV_18_16
-#print axioms rootCostV_19_16
-#print axioms rootCostV_20_16
-#print axioms rootCostV_21_16
-#print axioms rootCostV_22_16
-#print axioms rootCostV_23_16
-#print axioms rootCostV_24_16
-#print axioms rootCostV_25_16
-#print axioms rootCostV_26_16
-#print axioms rootCostV_27_16
 
 end Narrow
 end StepsR

@@ -78,8 +78,4 @@ theorem admission_of_lengths (keygen sign verify : Image) (words data : Program 
     lt_of_le_of_lt (Nat.add_le_add (Nat.mul_le_mul_left 4 (code_le p)) (data_le p)) (fits p)
   exact (admission_iff keygen sign verify).mpr ⟨small .keygen, small .sign, small .verify⟩
 
-#print axioms layoutValid_iff
-#print axioms layout_valid
-#print axioms admission_iff
-#print axioms admission_of_lengths
 end Alias29.U2752

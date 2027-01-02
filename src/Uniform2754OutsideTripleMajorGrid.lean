@@ -22,7 +22,6 @@ def early : Grid 5 11 37 31 where
 private def point (d : ℤ) (n : ℕ) : ℤ :=
   if n=0 then 0 else if d*n=1024 then 992 else d*n-16
 
-
 def grid16 : Grid 4 10 32 17 where
   start b := point 64 b.val
   range b := by
@@ -59,9 +58,5 @@ def grid4 : Grid 2 10 32 5 where
       split_ifs at r s <;> omega
   boundary _ _ _ _ e := by omega
 
-#print axioms early
-#print axioms grid16
-#print axioms grid8
-#print axioms grid4
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Major

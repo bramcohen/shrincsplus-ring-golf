@@ -356,21 +356,4 @@ theorem tipQuery_ne_joinQuery (j n : Nat) (t : Node × Node × Node) (j' : Nat) 
   rw [w0] at k1
   omega
 
-#print axioms packHdr0_toNat
-#print axioms packHdr0_fields
-#print axioms scanNode_wireCircuit
-#print axioms tipOfIdx_leafOf
-#print axioms leafOf_inj
-#print axioms scanNode_tipQuery
-#print axioms scanNode_joinQuery
-#print axioms scanNode_wireF
-#print axioms scanNode_wireFold
-#print axioms scanNode_wireFoldLeaf
-#print axioms scanNode_wireCircuit_word1
-#print axioms scanNode_wirePrf
-#print axioms scanNode_range
-#print axioms node_ext
-#print axioms tipQuery_inj
-#print axioms joinQuery_inj
-#print axioms tipQuery_ne_joinQuery
 end Alias29.U2752.Top

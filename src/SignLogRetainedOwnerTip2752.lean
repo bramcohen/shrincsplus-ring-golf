@@ -89,8 +89,5 @@ theorem Origins.tipRead (o : Origins x h A c L t) (lay : Layout h A c t)
   · rw [packed,copy.stamped al max,stampSlot u al max,result.label]
     exact cachedTag result.root (ownerMask _)
 
-#print axioms ownerMask
-#print axioms HalfRound
-#print axioms Origins.tipRead
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 end

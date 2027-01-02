@@ -54,5 +54,4 @@ theorem matrixProof (u b k d : ℕ) (i : Bool) (A P : ℕ)
   rw [keyEq registered registered_ok _ _ _ _ _ _ _ _ he,keyEq registered registered_ok _ _ _ _ _ _ _ _ he] at q
   simp only [one_pow,mul_one] at q
   exact dominatesPacked (s:=stride k d) (n:=nr k d) (by unfold stride;omega) _ q.1 q.2.1 q.2.2 j hj
-#print axioms matrixProof
 end Alias29.PairLite.Tape.P1

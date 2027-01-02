@@ -20,6 +20,5 @@ theorem allTables (q : Sig) :
       (Alias29.U2754.Images.Format.emit (install q (record h w p o x k b c d e)
         (recordFits h w p o x k b c d e))) = some (actualRoot h w p o x k) := by
   rw [deliver,verifyAny]
-#print axioms allTables
 end
 end Uniform2754.Calls.Wire.Opening

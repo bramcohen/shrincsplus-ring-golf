@@ -138,8 +138,4 @@ theorem group_costs :
     steps false 40 9 = 16729 ∧ cycles false 40 9 = 24481 ∧
     steps true 40 9 = 16737 ∧ cycles true 40 9 = 24492 := by decide
 
-#print axioms group_costs
-#print axioms Exit.first_mark
-#print axioms leaf_run
-#print axioms run
 end Alias29.U2752.LeafPoly

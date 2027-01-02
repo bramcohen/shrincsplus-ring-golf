@@ -9,25 +9,18 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 open _root_.Alias29.CDF
 variable (b : Fin 11) (c u k : ℕ) (p : Bool → ℕ) (m : Mask) (t : Quad) (R : ℕ)
 
 open _root_.Alias29 RapidRank
 variable (T L : ℕ) (d : Mask) (neg : Bool)
-
-
 
 def fastBatch (i flag : Bool) :=
   trio (fun a x r =>
@@ -52,7 +45,6 @@ theorem fastStoreEq :
     (fastBase b c L neg e l i flag,fastStorage b c L neg e l i flag) := by
   simp only [baseAt,storage,fastBatchEq,fastBase,fastStorage]
 
-#print axioms fastStoreEq
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

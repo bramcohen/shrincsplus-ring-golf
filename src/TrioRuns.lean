@@ -90,7 +90,5 @@ theorem jointStart (tail : ℕ) (origin : Fin 16) (t : Mark) (l : List Mark) :
   rw [size,Mark.firstRate]
   push_cast
   exact le_of_eq (by field_simp)
-#print axioms joint
-#print axioms jointStart
 end
 end Short2755.Primary.Trio.Joint

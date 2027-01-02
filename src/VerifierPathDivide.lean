@@ -94,10 +94,4 @@ structure Entry (s : MachineState) (k : Fin 4) (m x : Nat) : Prop where
   width : s.getMem (ptr k + 16) = 104
   modulus : s.getMem (ptr k + 24) = 256
 
-#print axioms run
-#print axioms test
-#print axioms ring_at
-#print axioms stop
-#print axioms Rejected.execute
-#print axioms last_descriptor
 end Alias29.U2752.Verifier.PathDivide

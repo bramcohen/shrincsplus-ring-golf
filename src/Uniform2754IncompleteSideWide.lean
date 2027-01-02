@@ -41,5 +41,4 @@ def charge (w n L j : Nat) : Nat → Nat → Nat → Nat
 
 def rates (w n L h c j : Nat) := charge w n L j h 0 (c*ones w n)
 
-#print axioms rates
 end Uniform2754.SideEval.Wide

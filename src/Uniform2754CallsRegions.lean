@@ -62,6 +62,4 @@ theorem kids_parent (a : kids p h i k) : below p (h+1) i k := by
 theorem kids_sep (a : kids p h i k) (b : At q (h+1) j k) : False := by
   rcases a with ⟨_,_,t,m,_⟩|⟨_,_,t,m,_⟩ <;> have := (t.unique b).2.1 <;> omega
 
-#print axioms below_unique
-#print axioms kids_sep
 end Uniform2754.Calls.Wire

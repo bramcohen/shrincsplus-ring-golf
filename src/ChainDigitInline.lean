@@ -48,5 +48,4 @@ theorem run (hc : CodeAt im base (code.take 39)) (pc : o.pc = base)
     run,charge_charge,← Nat.add_assoc 17]
   rw [Nat.zero_add]
 
-#print axioms run
 end Alias29.U2752.ChainDigit.Inline

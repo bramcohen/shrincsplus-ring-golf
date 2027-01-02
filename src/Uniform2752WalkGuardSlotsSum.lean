@@ -33,5 +33,4 @@ theorem read_sum_le (q : Nat) (R : Bank) :
     try dsimp only
     rw [if_neg (by omega)]
 
-#print axioms read_sum_le
 end WarmCore.Intake.Light

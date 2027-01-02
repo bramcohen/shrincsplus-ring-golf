@@ -15,6 +15,5 @@ def prefixMass (k : Fin 3) (n j : ℕ) (p : Profile) : ℚ :=
   Load.unitCap k * ((Prefix.numerator Prefix.rankPrice (prefixRow k n j)
     p.recent p.high p.mid : ℚ) / 2^256)
 
-#print axioms prefixMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

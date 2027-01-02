@@ -71,8 +71,5 @@ def enlarge (model : CostBound p budget) (D : Finset Query) (sub : model.queries
 
 end CostBound
 
-#print axioms eval_on_footprint
-#print axioms restriction_average
-#print axioms CostBound.enlarge
 end
 end Alias29.Contest

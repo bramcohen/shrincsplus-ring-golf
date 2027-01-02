@@ -30,6 +30,5 @@ theorem screenedPricesAt (S : Sheet) (hs : 0 ≤ S.scale) {Low : Prop} {lo hi p 
     have e : largeBill (during deepRate) * 10^6 ≤ hi := by linarith only [h.deep]
     exact mul_le_mul_of_nonneg_left e hs
 
-#print axioms screenedPricesAt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ledger2752.ClosedHigh

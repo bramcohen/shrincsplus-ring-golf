@@ -40,6 +40,4 @@ theorem OfferCells.selection (f : OfferCells s u) (c : OwnerCells k r s u)
     v.getReg .x10 = 1 ↔ t.getReg .x10 = 1 := by
   rw [second.selected_draw,first.selected_draw,f.query_eq c,f.target,f.veto]
 
-#print axioms OfferCells.query_eq
-#print axioms OfferCells.selection
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer

@@ -11,20 +11,17 @@ theorem budget16 (h : Contact16) : averageCost 6 ≤ 660/10^6 := by
   apply (applyTransfer h).trans
   exact (show Cells.weight Windows.G 6 * ActiveCert.size 6 *
       (scaledOut 2347061653 + 3/2048*scaledOut 407395654504) ≤ 660/10^6 by decide +kernel)
-#print axioms budget16
 
 def Contact17 := transfer 7 4155616087 677310059568
 theorem budget17 (h : Contact17) : averageCost 7 ≤ 660/10^6 := by
   apply (applyTransfer h).trans
   exact (show Cells.weight Windows.G 7 * ActiveCert.size 7 *
       (scaledOut 4155616087 + 3/2048*scaledOut 677310059568) ≤ 660/10^6 by decide +kernel)
-#print axioms budget17
 
 def Contact18 := transfer 8 7221639173 1107664637301
 theorem budget18 (h : Contact18) : averageCost 8 ≤ 613/10^6 := by
   apply (applyTransfer h).trans
   exact (show Cells.weight Windows.G 8 * ActiveCert.size 8 *
       (scaledOut 7221639173 + 3/2048*scaledOut 1107664637301) ≤ 613/10^6 by decide +kernel)
-#print axioms budget18
 
 end Short2755.Primary.Trio

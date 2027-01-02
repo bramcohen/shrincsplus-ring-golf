@@ -69,7 +69,6 @@ theorem exactHigh (h : 2*d .equal ≤ floorSum i b) :
   rw [umean_add,umean_const]
   exact congrArg (fun x : ℚ => x + -d .equal) (umean_sum univ (Fund i b))
 
-
 -- Transformations may depend on all prefix information, but only the given
 -- owner's terminal output. Other owners enter through the prefix only.
 structure Action (l : ℚ) where
@@ -214,11 +213,5 @@ theorem stopped (w : Row) (p : ∀ i, Strategy i) (R : ℚ) :
     total w price ≤ ∑ i, Cells.weight w i * hybrid i (p i) (stopAt R i) :=
   hybridBudget w p (stopAt R)
 
-#print axioms exactHigh
-#print axioms affine_moments
-#print axioms dominates
-#print axioms budget
-#print axioms hybridBudget
-#print axioms stopped
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.LowTail

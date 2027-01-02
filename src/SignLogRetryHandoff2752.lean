@@ -104,7 +104,4 @@ theorem retry_handoff (out : Handoff l r k pairs s t) (path : PathWire.SamePads 
   · rintro rfl
     exact absurd band (by decide)
 
-#print axioms decode_pack
-#print axioms retry_top
-#print axioms retry_handoff
 end Alias29.U2752.SignerLog.Scan

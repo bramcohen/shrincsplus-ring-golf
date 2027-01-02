@@ -271,15 +271,4 @@ theorem firstPass_valid {a b : Tree} (e : evalWithAnswerFn h (firstPass T) = .pi
     Tree.Valid h T rootShapes.1 a ∧ Tree.Valid h T rootShapes.2 b ∧ agree 1 a.val b.val = true :=
   passAt_valid h T rootShapes.1 rootShapes.2 (firstPass_eq T ▸ e)
 
-#print axioms init_wf
-#print axioms at'_grow
-#print axioms pairOk_grow
-#print axioms newP_bounds
-#print axioms newP_ok
-#print axioms fillP_wf
-#print axioms nextP_step
-#print axioms pick_valid
-#print axioms firstPass_eq
-#print axioms passAt_valid
-#print axioms firstPass_valid
 end Alias29.U2752.Top

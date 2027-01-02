@@ -59,6 +59,5 @@ theorem histogram (h : Bins) : Histogram := by
 theorem certified (h : Bins) (n : ℕ) (hn : n ≤ 27) :
     law n id = exactMean n ∧ FullGuard.second n = secondNum n / (1020:ℚ)^(n+2) :=
   bothColumns (histogram h) n hn
-#print axioms certified
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

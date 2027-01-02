@@ -84,6 +84,5 @@ theorem stage (d : Data) {i : ℕ} (hc : Checks d i) :
   push_cast at e
   exact (add_le_add_left (add_le_add_right tb _) _).trans e
 
-#print axioms stage
 end
 end Uniform2752.Bridge

@@ -62,7 +62,4 @@ theorem draw_scan_one (c : CodeAt im b TopSeek.code) (pc : s.pc = loc b 24)
     valid m lim slots
   exact ⟨t, k, run, kp, rc, rest⟩
 
-#print axioms fresh_dispatch
-#print axioms draw_long
-#print axioms draw_scan_one
 end Alias29.U2752.SignerLog.HT3Walk

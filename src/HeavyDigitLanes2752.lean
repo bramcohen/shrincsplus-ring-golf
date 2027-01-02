@@ -49,8 +49,6 @@ theorem fold_digit {B w D u x : ℕ} {F : ℕ → ℕ → ℚ} (pos : 0 < B)
     simp only [id_eq,Mix.lane]
     ring
 
-#print axioms index_step
-#print axioms fold_digit
 end Packed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -81,12 +81,6 @@ theorem scatter_eq (F : Marked → ℕ) (P : Shelf) (k : Fin 3) (q : ℕ) (b : F
       planNat s (q-s.base.size) q (ratio k b).1 (ratio k b).2 (pairNat P k b s F) := by
   simp only [scatter,dualBatch_eq,planNat,freeNat,branch_eq,scatterPair_eq]
 
-#print axioms weigh_eq
-#print axioms branch_eq
-#print axioms deposit_eq
-#print axioms dualBatch_eq
-#print axioms scatterPair_eq
-#print axioms scatter_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

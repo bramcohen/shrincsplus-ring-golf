@@ -257,5 +257,4 @@ theorem run (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
   rw [x₁,y₁,x₂,y₂,same,req]
 end
 
-#print axioms run
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Sides

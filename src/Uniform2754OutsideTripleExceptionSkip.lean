@@ -83,6 +83,5 @@ theorem syntheticSkip (F B : Finset (Fin n)) (v : Bucket n) (pos : ∀ a,0 ≤ W
     rw [if_pos yes]
   exact ite_nonneg (pos a) le_rfl
 
-#print axioms syntheticSkip
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

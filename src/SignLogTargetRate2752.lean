@@ -14,7 +14,6 @@ set_option maxRecDepth 14000
 
 variable {D : Finset Query} (sk : SecretKey) (m : Message) (s : MachineState)
 
-
 open Alias29.Shortage (Ans)
 open Uniform2752.Loop (History)
 open DirectRows (eligible)

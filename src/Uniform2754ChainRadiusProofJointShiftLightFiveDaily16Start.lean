@@ -31,9 +31,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
-
 
 namespace FiveRec16
 def ceilings : Fin 8 → ℕ := ![12177066, 75650687, 120250653, 297538010, 545657118, 1111162708, 1511760241, 0]
@@ -45,7 +43,6 @@ set_option maxHeartbeats 150000000
 set_option maxRecDepth 60000
 
 theorem day0 : ticket 0 ≤ (ceilings 0:ℚ)/10^9 := by decide +kernel
-#print axioms day0
 end FiveRec16
 end Later
 end Reuse

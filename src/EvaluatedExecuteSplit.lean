@@ -75,5 +75,4 @@ theorem evaluated_execute_split (image : Image) (hash : Hash) :
               evaluated_ordinary_step hash n hf hs, ih t b]
             exact (resume_charge _ _ _ _).symm
 
-#print axioms evaluated_execute_split
 end ShrincsGolfCandidate.M167_2832.Machine.Rv

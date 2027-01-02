@@ -13,12 +13,9 @@ open Reentry.Uniform2754.HighSource.Return.OrbitBill
 open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 
-
 open Reentry.Uniform2754.HighSource
 
-
 open Reentry.Paired.Forest.Single.Prefix.Mixed.Ending (Below)
-
 
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (atTime)
 theorem lowerMenu {k : Fin 3} {j s m M u : ℕ} {x : Offer} {t : Tick} (le : m≤M)
@@ -45,7 +42,6 @@ theorem freeze {k : Fin 3} {j s M u : ℕ} {tag : Paired.Status → Group} {C : 
     Reentry.Paired.Forest.Single.Prefix.Mixed.Ending.Below (tick u (ceilingRates k j s m tag r)) (C r) :=
   certify _ _ _ _ _ _ _ (fun x hx => lowerMenu lo (h x hx)) r
 
-#print axioms freeze
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

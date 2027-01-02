@@ -160,5 +160,4 @@ theorem initial (e : Installed h s) (lo : 1 ≤ j) (hi : j < 2*h.count) :
 theorem initial_step (e : Installed h s) (lo : 1 ≤ j) (hi : j < 2*h.count) :
     s.getMem (framePtr j+24) = 0 := (read e.nodes (fitsRows h) lo hi).2
 
-#print axioms initial
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap

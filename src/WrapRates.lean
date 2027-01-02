@@ -78,8 +78,5 @@ theorem suffixCost (x y j : ℕ) (hj : j<44) :
     apply (div_le_div_of_nonneg_right (Nat.cast_le.mpr (short _ _ _)) (by positivity)).trans
     exact (by decide +kernel : ∀ k < 44, 8≤k →
       (((2^k+255)/256*2:ℕ):ℚ)/(2*2^k) ≤ 1/256) j hj h
-#print axioms seamShort
-#print axioms suffixCost
-#print axioms exactExcluded
 end
 end Short2755.Primary.Trio.Track

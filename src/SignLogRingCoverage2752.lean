@@ -60,6 +60,4 @@ theorem coverage (ok : Legal d s) (hd : d ≤ 6) (caps : Caps s) (r : Ordinary s
     rw [r.outside 5160 (by decide) (by decide) (.inl (by decide))]
     exact ok.2 46 (by decide)
 
-#print axioms truncate16
-#print axioms coverage
 end Alias29.U2752.Signer.Scan.RingRows.Twin

@@ -83,9 +83,6 @@ theorem width_eq (S : Thresholds) (l : Fin 28) :
   rw [Walk2752.widthCost,sum_range_succ,Terminal.piece_last,add_zero,sum_congr rfl each,
     ← sum_mul,← Finset.mul_sum,← Finset.mul_sum,charges,Source2752.widthCost]
 
-#print axioms exact_step
-#print axioms charges
-#print axioms width_eq
 end FixedUnit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse.Later.Walk2752.Source2752

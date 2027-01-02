@@ -64,6 +64,5 @@ theorem witnessed_point2752_36cStoreUAC (A : Set (Fin 3 × Fin 28))
       (shortWeak_interval ends_5713 point2752 point2752_inScan)
       keys fail coin v adv n Q amount gap actual cmp low hi hn law loss top)
 
-#print axioms witnessed_point2752_36cStoreUAC
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

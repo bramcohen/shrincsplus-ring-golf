@@ -50,7 +50,5 @@ theorem edgeFallback
     rw [RootInactive.eqCost] at pay
     exact (add_right_comm _ _ _).le.trans pay
 
-#print axioms edgeFinish
-#print axioms edgeFallback
 end
 end Short2755.Primary.RootGame.CellChoice

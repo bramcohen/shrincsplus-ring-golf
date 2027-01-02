@@ -118,7 +118,4 @@ theorem data_size : data.length = 106496 ∧ base + data.length = MEMORY_BYTES :
   rw [data, List.length_append, before_size.2.2.2.2, RankFront.bytes.1]
   decide
 
-#print axioms profiles
-#print axioms before_size
-#print axioms data_size
 end Alias29.U2752.Verifier

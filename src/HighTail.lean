@@ -63,6 +63,5 @@ theorem tail {p : ℚ} (lp : 0 ≤ p) (up : p ≤ 1) (n m : ℕ) :
   apply (monotone lp up h n 0).trans
   rw [factorial,mul_pow,← div_mul_eq_mul_div]
   exact mul_le_mul_of_nonneg_right (Nat.choose_le_pow_div m n) (pow_nonneg lp _)
-#print axioms tail
 end
 end Short2755.Primary.RootGame.HighTail

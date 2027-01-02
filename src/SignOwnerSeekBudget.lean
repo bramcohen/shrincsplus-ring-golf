@@ -90,5 +90,4 @@ theorem installed (e : Installed h s) : remaining h s = allowance h := by
   rw [rows e e.nodes (shape h) le_rfl,amount]
   exact Nat.zero_add _
 
-#print axioms installed
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap.Seek

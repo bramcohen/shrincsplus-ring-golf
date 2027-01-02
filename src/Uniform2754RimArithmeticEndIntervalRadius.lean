@@ -70,5 +70,4 @@ theorem aggregateRadius34 (covers : AllCovers R E)
       (Finset.mem_range.mp (Finset.mem_product.mp m.1).1)
       (m.2.2.2.trans (by decide))).trans (agrees28 c h mem)
 
-#print axioms aggregateRadius34
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

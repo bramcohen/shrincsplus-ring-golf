@@ -93,6 +93,4 @@ theorem write (pc : u.pc = 9212) (input : Bank u tree ys (layer l.val).plain)
     exact (fin.mem w (fun j _ hj => h j hj)).trans
       (fr.mem w (fun j _ hj => h j (by omega)))
 
-#print axioms complete
-#print axioms write
 end Alias29.U2752.Verifier.Pairs

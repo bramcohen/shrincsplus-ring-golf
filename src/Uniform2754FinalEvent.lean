@@ -56,7 +56,6 @@ theorem marginal_eq (j : Place) (xs : List Answer) :
   simp only [share_eq]
   exact collect_start _ _ _
 
-
 structure Input where
   t : Carry
   oth : ProbComp Bool
@@ -92,7 +91,5 @@ theorem pass_prob : chance (pass a t) (· = true) = freq a := by
   apply congrArg (expectedValue _)
   funext x
   cases e : good a t x <;> simp [ShrincsGolfCandidate.Bgs4.Ext2899.R97.ind]
-#print axioms law_draw
-#print axioms pass_prob
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754

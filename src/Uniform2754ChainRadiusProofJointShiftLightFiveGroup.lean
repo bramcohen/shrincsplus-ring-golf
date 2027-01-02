@@ -31,9 +31,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FiveTightPool
 
-
-
-
 theorem allFlatLive5 (g D j a : ℕ) (hg : g≤4) (low : 2≤D) (high : D≤5)
     (cap : D+a≤5) (hj : j≤5) :
     fiveGroup D j a 1 g = flatLive5 g D j a := by
@@ -82,8 +79,6 @@ theorem dueFlat5 (d : Fin 4) (b : ℕ) (m : Mask) (hm : d ∈ m) (hb : b≤3)
   rw [← allFlatPend5 _ _ _ _ hg low (by omega) cap hj, ← fastPendEq5 v.card D j a cap]
   exact dueGroupLe5 d lim b D m v j a (F d m hm) (G v lim a (by omega) (by omega)) cap low budget hb
 
-#print axioms liveFlat5
-#print axioms dueFlat5
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

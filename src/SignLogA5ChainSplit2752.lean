@@ -109,12 +109,4 @@ theorem replay {hdr tag : Word} {x y : Triple} {k : ℕ}
   exact goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre
     (goodHash go op' mode valid key)) last
 
-#print axioms single
-#print axioms sameCall
-#print axioms header
-#print axioms allowed
-#print axioms oldCode
-#print axioms newCode
-#print axioms quiet
-#print axioms replay
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain

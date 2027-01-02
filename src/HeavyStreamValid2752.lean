@@ -57,10 +57,6 @@ theorem build_ok {ps : Parcels} (ok : valid r ps) : valid r (build ps) := by
   obtain ⟨i,_,hi⟩ := List.mem_flatMap.mp hy
   exact fold_ok start ok i y hi
 
-#print axioms merge_ok
-#print axioms push_ok
-#print axioms fold_ok
-#print axioms build_ok
 end ClosePool.Stream
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

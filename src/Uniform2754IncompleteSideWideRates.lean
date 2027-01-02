@@ -52,5 +52,4 @@ theorem ratesEq (hw : 17 ≤ w) (hn : n ≤ 2048) (hj : j ≤ 10) (x h c : ℕ)
   rw [rates,constEq hw]
   exact chargeEq hw hn hj x h 0 (by simpa using hl) _ (fun _ _ => hc)
 
-#print axioms ratesEq
 end Uniform2754.SideEval.Wide

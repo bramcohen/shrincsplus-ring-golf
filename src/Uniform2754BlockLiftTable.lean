@@ -19,7 +19,6 @@ variable {R J T : Type} [CommSemiring R] [Fintype J] [DecidableEq J]
     (k : ℕ) (A : Finset (Fin 4)) (z : R) (t : Finset T)
     (aim : T → Rank) (new : T → J → Run) (newTag : T → J → Ranks) (u : T → R)
 
-
 open Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last
 open Short2755.Primary.RootGame.Alias29.Contacts.Masks (ind)
 
@@ -77,8 +76,6 @@ theorem entry_nonneg (h : ∀ y ∈ t, ∀ j, activation (new y j))
   have pos (P : Prop) : 0 ≤ ind P := by unfold ind;split <;> simp
   exact sum_nonneg fun y my => sum_nonneg fun x _ =>
     mul_nonneg (mul_nonneg (nn y my) (pos _)) (pos _)
-#print axioms table_exact
-#print axioms entry_nonneg
 
 end
 end Alias29.U2754.BlockLift

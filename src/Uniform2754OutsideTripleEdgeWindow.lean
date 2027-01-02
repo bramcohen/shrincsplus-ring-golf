@@ -140,7 +140,5 @@ theorem fixedMean (hn : n ≤ 28) (r : Ticket) :
     Nat.cast_mul,Nat.cast_ofNat]
   ring
 
-
-#print axioms fixedMean
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Edge

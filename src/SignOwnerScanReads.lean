@@ -106,8 +106,4 @@ theorem Reads.sibling_eq (h : Reads s u) (f : Attached.Route.Records p a old d s
   unfold Attached.Route.Records.siblingValue
   rw [h.observed_eq links,OwnerCodec.Earlier.source_eq fromU]
 
-#print axioms Winner.reads
-#print axioms Reads.query_eq
-#print axioms Reads.observed_eq
-#print axioms Reads.sibling_eq
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch

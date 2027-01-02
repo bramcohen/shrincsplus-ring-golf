@@ -171,6 +171,5 @@ theorem wideChargeEarly (h6 : wideEarlyGoal 6) (h7 : wideEarlyGoal 7) (h8 : wide
     amount 6 (fourthEarlier 6) + amount 7 (fourthEarlier 7) + amount 8 (fourthEarlier 8) + 626981/10^9 :=
   wideChargeJoint (wideEstimateEarly 6 (by decide) (by decide) h6)
     (wideEstimateEarly 7 (by decide) (by decide) h7) (wideEstimateEarly 8 (by decide) (by decide) h8)
-#print axioms wideChargeEarly
 end
 end Short2755.Primary.TrioCross

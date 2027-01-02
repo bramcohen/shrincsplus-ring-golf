@@ -54,9 +54,6 @@ theorem ceiling_eq (L : Book) (ok : L.valid) {p : Fin 44} (lo : 36 ≤ p.val)
   unfold topPrice ceilingAt
   simp only [e]
 
-#print axioms valid_cell
-#print axioms quote_eq
-#print axioms ceiling_eq
 end Packed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -181,8 +181,4 @@ theorem initial_root (c : CodeAt im base code) (pc : s.pc = base)
     ∃ t, Steps im s 13 13 t ∧ t.pc = base ∧ t.getReg .x4 = 0x92080 ∧ Kept s t :=
   Shared.initial_root (Or.inl c) pc ptr ref mode (by unfold Span; decide) left step cur
 
-#print axioms branch
-#print axioms seek
-#print axioms join
-#print axioms initial_root
 end Alias29.U2752.TopSeek

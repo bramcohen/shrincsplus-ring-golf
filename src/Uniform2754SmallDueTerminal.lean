@@ -53,6 +53,5 @@ theorem splitPanel (u k : ℕ) (d : Fin 4) (C : RowCost H) (i first : Bool) (g :
   intro p _
   rw [←mul_sum]
   exact mul_le_mul_of_nonneg_left (le_max_right ..) (nn p)
-#print axioms splitPanel
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty

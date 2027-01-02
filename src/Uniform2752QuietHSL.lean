@@ -41,6 +41,5 @@ theorem lift_hsl (k : Fin 3) {q : ℕ} (w : WitnessV2 k q 11) (h : Fin q) :
   generalize Paired.ChainHistory.kind 11 (w.2.1 h).toStatus = c
   cases c <;> norm_num [Paired.ChainHistory.targetMass, Paired.ChainHistory.tightEdge]
 
-#print axioms lift_hsl
 end
 end Uniform2754.ChainDetailed.Product

@@ -36,6 +36,4 @@ theorem wrongHeight (entry : Returned l r (ownerStart k) p s) (wrong : l ≠ own
   obtain ⟨_,_,_,_,_,_,out⟩ := entry.opening
   exact wrong ((PathWire.cursor_iff out).mp ((out.matches entry.size).mpr count))
 
-#print axioms profile
-#print axioms wrongHeight
 end Alias29.U2752.Signer.Scan.OwnerCodec

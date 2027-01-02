@@ -67,8 +67,5 @@ theorem close (ds : Finset ℕ) (N Y M : P → ℚ) (K : ℕ → P → ℚ)
   exact mul_le_mul_of_nonneg_left
     (price_loss N Y M _ _ _ full sub loss (lo d hd) (hi d hd) (pos d hd)) hw
 
-#print axioms sound
-#print axioms regroup
-#print axioms close
 end
 end Uniform2752.Heavy.Final

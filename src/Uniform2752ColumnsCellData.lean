@@ -57,8 +57,5 @@ def columnsD3 (tgt : Fin 3 → Fin 28 → ℚ × ℚ × ℚ)
     (Reentry.ScalarCell.threeLaneCell k i (tgt k i).1 (tgt k i).2.1 (tgt k i).2.2 (hT k i h)).toV
   else (Reentry.ScalarCell.scalarCell k i).toV
 
-#print axioms productCellDataVV2
-#print axioms columnsD3
-#print axioms columnsD
 end
 end Uniform2754.ChainDetailed.Product.Columns

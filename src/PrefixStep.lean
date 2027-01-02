@@ -72,8 +72,6 @@ theorem compareAt {I : Type} [Fintype I] {q : ℕ} (a : Trial I q)
       mul_le_mul_of_nonneg_left (composeAt op lo hm he) (by unfold Primary.allowance; positivity)
     _ = q*(Primary.allowance*costAt w r) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left co (by positivity)
-#print axioms allocated
-#print axioms compareAt
 end Prefix
 end
 end Short2755.Primary.RootGame.CellChoice

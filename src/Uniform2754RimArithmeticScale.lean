@@ -42,6 +42,4 @@ theorem transfer_small :
   rw [z,h,c]
   decide +kernel
 
-#print axioms tiny_block
-#print axioms transfer_small
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

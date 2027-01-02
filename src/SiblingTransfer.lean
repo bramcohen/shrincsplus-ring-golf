@@ -58,6 +58,5 @@ theorem transfer (hi : layer i=0) (small : load i ≤ 18) (seven : Bool) (w : Ke
   intro l hl
   rw [grouped,tableIdentity]
   exact sum_le_sum fun d _ => mul_le_mul_of_nonneg_right (cost l hl d) (positive i _ _)
-#print axioms transfer
 end
 end Short2755.Primary.Trio.Track.Sibling

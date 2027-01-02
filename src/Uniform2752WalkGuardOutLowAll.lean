@@ -57,5 +57,4 @@ theorem out_low' (s : Setup) (j a b : Nat) (A : WarmCore.Cube) (hq : s.q ≤ 28)
   have hc := rowsAt_card s.q hq
   exact Nat.add_le_add hw (Nat.mul_le_mul_right _ hc)
 
-#print axioms out_low'
 end WarmCore.Intake.Light

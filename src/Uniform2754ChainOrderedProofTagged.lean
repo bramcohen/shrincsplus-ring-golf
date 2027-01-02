@@ -63,7 +63,6 @@ theorem separateTable (P : I → X → Path) (U : I → Finset X)
   change (i,(z i).2)=z i
   rw [←q]
   rfl
-#print axioms separateTable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 
@@ -114,8 +113,6 @@ theorem reuseCount (V : Finset I) (r : I → ℚ) (k s f : ℕ) :
   rw [q,←mul_assoc,mul_comm ((s+f).descFactorial s:ℚ),c]
   have p : ((s+f).factorial:ℚ) ≠ 0 := by positivity
   field_simp
-#print axioms taggedPrice
-#print axioms reuseCount
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 
@@ -167,6 +164,5 @@ theorem foldTrail (R V : Finset I) (rate : I → ℚ) (g : I → Status)
       refine sum_congr rfl fun T ht => ?_
       rw [card_union_of_disjoint (aux T ht),prod_union (aux T ht),mul_assoc]
     _ = _ := by rw [sum_powerset];simp_rw [reuseCount]
-#print axioms foldTrail
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

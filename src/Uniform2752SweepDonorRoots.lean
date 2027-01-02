@@ -203,7 +203,4 @@ theorem lateRoot_select_of_cert (e : X → X → ℚ) (he : ∀ x y, 0 ≤ e x y
     linarith
 
 end
-#print axioms constRoot_select
-#print axioms lateRoot_select
-#print axioms lateRoot_select_of_cert
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepDonorRoots

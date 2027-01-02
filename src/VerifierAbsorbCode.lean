@@ -95,8 +95,4 @@ theorem saveAt (g : Tier) : CodeAt image (g.pc + 256) saveCode := by
   · exact partAt 543 12 (by decide)
   · exact partAt 637 12 (by decide)
 
-#print axioms markAt
-#print axioms setupAt
-#print axioms loopAt
-#print axioms saveAt
 end Alias29.U2752.Verifier.Absorb

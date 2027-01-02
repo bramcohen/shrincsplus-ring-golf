@@ -55,7 +55,4 @@ theorem row_cold (hq : q ≤ 28) (hw : w.k+E+L+w.x ≤ q) :
   funext i j
   rw [rowPlane, state_eq] <;> rfl
 
-#print axioms mask_cold
-#print axioms sector_cold
-#print axioms row_cold
 end RetainPacked2752.LaneFold

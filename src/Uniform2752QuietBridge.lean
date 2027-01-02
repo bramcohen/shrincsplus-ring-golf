@@ -72,6 +72,5 @@ theorem bridge_run {H : Type} [Fintype H] [DecidableEq H] (c : Site) (a pp P : H
   rw [key]
   exact feeConvRun c (fun s : {h // ¬ a h = 1} => P s.1) hp hθ
 
-#print axioms bridge_run
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

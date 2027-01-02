@@ -356,8 +356,6 @@ theorem next_walk (pc : s.pc = 0x6f50) (c : Side g i s) (hi : i < 2) :
     rw [c.table,Args.table,Args.table,atByte,atByte,BitVec.ofNat_add,BitVec.add_assoc]
     rfl
 
-#print axioms side
-
 theorem next (pc : s.pc = 0x6f50) (c : Side g i s) (hi : i < 2) :
     ∃ t, Steps image s 4 4 t ∧ t.pc = (if i = 0 then 0x6e00 else 0x6f60) ∧
       Side g (i+1) t ∧ t.mem = s.mem ∧
@@ -466,6 +464,5 @@ theorem both (pc : s.pc = 0x6da8) (p : Ports s) (v : Valid (args s))
   · rw [z.word,k.ptr_eq v (by decide)]
   · exact fun a ha ne => (z.other v (by decide) a ne).trans (k a ha ne)
 
-#print axioms both
 end
 end Alias29.U2752.Signer.Scan.Stores.Cached

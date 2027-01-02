@@ -104,5 +104,4 @@ theorem prepare (a : Cursor s i w (n+1)) :
       Addr.eval,E.eval,BinOp.eval,p,down]
     interval_cases j <;> first | rfl | exact a.ports.pad
 
-#print axioms prepare
 end Alias29.U2752.Verifier.RingSibling

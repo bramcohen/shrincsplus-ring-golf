@@ -57,8 +57,6 @@ theorem security_inputs_certified
     _root_.Alias29.U2752.images2752.Security :=
   security_inputs R hkg Rp hR h16 h32 h64 A B₁ B₂ B₃ B₄ h₁ h₂ h₃ h₄ cover rest hm hf retain joint late hF hJ hL
 
-#print axioms security_inputs_certified
-
 end SecurityInputsNarrow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -14,7 +14,6 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Uniform2754.HighSource
 open Reentry.Paired Reentry.Paired.Forest
 
@@ -66,7 +65,6 @@ theorem actualPhysical (i : Fin n) (s m : ℕ)
         Population.base,datedRate,dated,priorFee,cutoff,premium,form,
         Fourth.Batch40.fourRates,Fourth.Batch40.plainRate,Fourth.Batch40.premium,
         Fourth.Batch40.canJoin,Close.rates44,Close.liftRate,Close.lateReady,U,C,R,T,D,e,atTime,distance,nd,ne,absEq]
-#print axioms actualPhysical
 
 def nativeEntries (k : Fin 3) (j s m : ℕ) (g : Fin n → Paired.Status) (d : Fin n → ℤ) :=
   univ.val.map fun i => form k j (atTime (j+1) (g i)) (distance (g i) (d i)) s m
@@ -77,7 +75,6 @@ theorem nativeEq (s m : ℕ) (h : s=36 ∨ s=40 ∨ s=44) :
   rw [show actualEntry s m (packet.population hj pre) =
      fun i => form k j (atTime (j+1) (g i)) (distance (g i) (d i)) s m
      from funext (fun i => actualPhysical packet hj pre i s m h)]
-#print axioms nativeEq
 
 variable (p : Fin 44)
 theorem at36Eq (m : Fin 9) (v : Population k n p.val x) :

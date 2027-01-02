@@ -91,9 +91,4 @@ theorem Resident.write (a : Resident l j n s ps ends) (valid : accessValid p 4 =
     have r := room_live a.valid a.size hx
     exact keep _ (r.inside a.valid) (r.node a.valid).link
 
-#print axioms Inside.ne
-#print axioms initial
-#print axioms Resident.last
-#print axioms Resident.resume
-#print axioms Resident.write
 end Alias29.U2752.LogHeap.Meter

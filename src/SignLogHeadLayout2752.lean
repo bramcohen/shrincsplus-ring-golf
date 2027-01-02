@@ -98,6 +98,4 @@ theorem Indexed.read (a : Indexed l s t) (j : Nat) (lo : 1 ≤ j) (hi : j < coun
   obtain ⟨_,h,_⟩ := a.heap
   exact h.readback j lo hi
 
-#print axioms Indexed.heap
-#print axioms Indexed.read
 end Alias29.U2752.LogHeap

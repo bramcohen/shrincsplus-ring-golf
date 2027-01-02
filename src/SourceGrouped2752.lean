@@ -70,8 +70,6 @@ theorem grouped_eq (q : ℕ) (d : Fin 4) (A : PairCharges) (D : EndCharges)
   refine congrArg₂ (· * ·) rfl (bill_eq _ _ _ _ _ _ _ _ _ _ ?_)
   omega
 
-#print axioms bill_eq
-#print axioms grouped_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

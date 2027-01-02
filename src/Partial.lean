@@ -74,7 +74,4 @@ theorem combine (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ)
         t ≤ tier*(q*tape131 .equal w)+2/2^160 ∧ e ≤ q*early131 w) :
     p ≤ q * (limit .equal/2^127) := by
   exact close q low high p raw (fun w hw => bridge (inputs w hw)) rates
-#print axioms fullIncrement
-#print axioms reserve
-#print axioms combine
 end Short2755.Primary.Flex

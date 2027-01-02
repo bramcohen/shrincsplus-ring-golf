@@ -33,8 +33,6 @@ theorem capTight :
     openCap 33 - 1 < fullEnvelope 33 (amount 1) 10 * 134^10 := by
   constructor <;> decide +kernel
 
-#print axioms capTight
-
 theorem amountPaid (h : RootBound) {c : ℕ} (hc : c < 2) (x : Cell)
     (hx : x ∈ upperCells) : DirectOpen x (32+c) (amount c x) := by
   have lo : 7 ≤ x.2.val+1 := (mem_filter.mp (mem_product.mp hx).2).2
@@ -58,6 +56,5 @@ theorem amountPaid (h : RootBound) {c : ℕ} (hc : c < 2) (x : Cell)
   unfold degreePrice
   exact first.trans second
 
-#print axioms amountPaid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

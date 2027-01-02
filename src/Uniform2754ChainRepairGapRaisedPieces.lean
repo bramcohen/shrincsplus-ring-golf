@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Grouped
 open GapEdges
 variable {j : ℕ} {I J : Type} [DecidableEq J]
@@ -53,7 +52,6 @@ theorem Prefix.raisedMass (e : Prefix S L H v m link) {a : Shape}
       A * markers a o * Extra.roll o (SheetMass.slotRate a.y) a.marks s := by
   exact (raisedInputs same s sub).trans (SheetMass.compare _ _ _ fun b _ =>
     e.raisedPieces same ha ho roll b)
-#print axioms Prefix.raisedMass
 end Grouped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

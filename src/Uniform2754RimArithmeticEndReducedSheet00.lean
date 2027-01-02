@@ -16,11 +16,4 @@ def cert00 : Certified data00 :=
   ⟨pages00,by intro b; cases b <;> decide +kernel,
     (join 0 28 7 (join 0 21 7 (join 0 14 7 (join 0 7 7 (check_ok part00_0) (check_ok part00_7)) (check_ok part00_14)) (check_ok part00_21)) (check_ok part00_28))⟩
 
-#print axioms sorted00
-#print axioms part00_0
-#print axioms part00_7
-#print axioms part00_14
-#print axioms part00_21
-#print axioms part00_28
-#print axioms cert00
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.GuardReduce

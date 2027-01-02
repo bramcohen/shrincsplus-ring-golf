@@ -943,32 +943,5 @@ theorem cap_marks_joint_lt {Y : Type}
 
 end CapSigningAssembly
 
-#print axioms isSkip_eq_skipped
-#print axioms isRetry_eq_retried
-#print axioms cap_resample
-#print axioms active_iff_limit
-#print axioms active_of_live_counters
-#print axioms nonce_remFuel
-#print axioms loopCap_isNone_iff_runCap
-#print axioms gaveUpCap_iff_stopped
-#print axioms cap_local_loop
-#print axioms readyCap_start
-#print axioms readyCap_length
-#print axioms readyCap_to_readyPhys
-#print axioms capNext_phys
-#print axioms readyCap_next
-#print axioms cap_moves
-#print axioms skip_frame_cap
-#print axioms cap_rates
-#print axioms acceptance_phys
-#print axioms CapRowInput.bound
-#print axioms capSigning
-#print axioms cap_joint_weighted
-#print axioms cap_joint_lt
-#print axioms cap_joint_lt_of_gaveUpCap
-#print axioms cap_failures
-#print axioms eval_capLostMu
-#print axioms cap_marks_joint_lt
-
 end
 end Uniform2752.GiveUp.Phys.LogCapPrefix

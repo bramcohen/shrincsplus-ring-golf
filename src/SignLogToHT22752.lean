@@ -95,9 +95,4 @@ theorem HT2Only'.paidOnly {loop : PaidLoop St (BitVec 256)}
   obtain ⟨_,done⟩ := tail t pay u v j c run len cap hit
   exact ⟨_, .steps run done⟩
 
-#print axioms ht2_band
-#print axioms HT2Entry.keep
-#print axioms HT2Entry.records
-#print axioms Live'.to_ht2
-#print axioms HT2Only'.paidOnly
 end Alias29.U2752.SignerLog.Scan

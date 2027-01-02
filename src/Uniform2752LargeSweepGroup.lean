@@ -65,6 +65,5 @@ theorem direct_split (E : X → X → Prop) (b : X → ℚ) (v : Root X)
       · simp only [w,h,true_and,if_true,direct,family,sum_filter,sum_mul,ite_mul,zero_mul]
       · simp [w,h]
 
-#print axioms direct_split
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

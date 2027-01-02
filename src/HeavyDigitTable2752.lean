@@ -61,10 +61,6 @@ theorem table_rep {B w u D : ℕ} {M : ℕ → ℕ → ℕ} {F : ℕ → ℕ →
     show w-1-(w-1-c)=c by omega,show w-1-(w-1-r)=r by omega]
   exact agree c r h
 
-#print axioms digit_encode
-#print axioms table_digit
-#print axioms table_bound
-#print axioms table_rep
 end Packed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

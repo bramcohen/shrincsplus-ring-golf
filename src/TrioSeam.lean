@@ -82,6 +82,5 @@ theorem atom (j : ℕ) : umean Phys (fun p => if seam p=j then (1:ℚ) else 0) �
   have v : ((univ.filter (fun p => seam p = j)).card : ℚ) ≤ (16:ℚ)*8^11 := by exact_mod_cast h
   apply (div_le_div_of_nonneg_right v (show (0:ℚ) ≤ 2^48 by norm_num)).trans
   norm_num
-#print axioms atom
 end
 end Short2755.Primary.Trio

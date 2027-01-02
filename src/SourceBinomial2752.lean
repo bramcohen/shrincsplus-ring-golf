@@ -61,8 +61,6 @@ theorem prefixDigit_eq (A B n q r d t : ℕ) (hn : n ≤ q) :
   simp only [prefixDigit, Nat.shiftRight_eq_div_pow]
   exact h
 
-#print axioms binomial_eval
-#print axioms prefixDigit_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

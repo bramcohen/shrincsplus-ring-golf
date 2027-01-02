@@ -117,7 +117,4 @@ theorem veto (h : Site b i) (pc : s.pc = loc b (i+60)) (mode : s.getReg .x7 = 0)
   exact ⟨u,a.trans r,out.pc,out.link,out.zero,fun x h => (out.regs x h).trans
     MachineState.getReg_setPC,out.mem⟩
 
-#print axioms full
-#print axioms veto
-#print axioms miss_return
 end Alias29.U2752.OwnerBatch

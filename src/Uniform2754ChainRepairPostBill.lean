@@ -48,7 +48,6 @@ theorem allBill (h0 : ∀ j, Input p w (S j) (g j) (W j)) (R : Ranks H) :
   rw [sum_comm,mul_sum]
   exact sum_le_sum (fun t ht => passBill t h0 (ok t ht).1)
 
-#print axioms allBill
 end Post
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex

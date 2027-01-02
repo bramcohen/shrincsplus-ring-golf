@@ -89,5 +89,4 @@ theorem foldedEqC : foldedC = folded := by
 theorem eqC (p D : Nat) : okG p D = okC p D := by
   have eq : rowG p D = rowC p D := by funext m; simp only [rowG,rowC,foldedEqC]
   simp only [okG,okC,totalG,totalC,eq]
-#print axioms eqC
 end RadiusMini.Trial

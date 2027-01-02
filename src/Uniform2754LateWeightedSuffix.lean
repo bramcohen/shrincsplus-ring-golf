@@ -60,6 +60,5 @@ theorem Suffix.extend (P : Recipe) (le : t ≤ r.last)
     · rw [keep _ lt]
       exact rest u lt hi
 
-#print axioms Suffix.extend
 end Fast
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

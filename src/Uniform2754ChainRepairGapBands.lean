@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 def sides : Band Tile where
   left z := Cover.L 11 z.1 z.2
@@ -57,7 +56,6 @@ theorem layouts {i : Fin 63} {T : Finset Layout} (all : Exhaustive n i T) (j : �
   rw [show ((i.val:ℤ)+1)-1=i.val by omega] at u
   rw [sideLists,dif_pos r,List.map_append]
   exact all y hy _ _ u.1 u.2 (by simp only [List.length_map];exact e.2.1)
-#print axioms layouts
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

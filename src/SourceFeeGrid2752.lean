@@ -71,10 +71,6 @@ theorem fine_le (q : ℕ) (d : Fin 4) (m v : Mask) (K h s p y : ℕ) :
     (fun reg a _ e _ => (xClass_eq q d K m reg.high a e).ge) s
     (fun reg e _ j _ => (zClass_eq q _ v reg.high s e j).ge) p y
 
-#print axioms restored_le
-#print axioms coarse_le
-#print axioms empty_le
-#print axioms fine_le
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

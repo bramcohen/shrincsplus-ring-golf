@@ -44,7 +44,6 @@ theorem radiusSum (u : ℕ) (bs : List (Band (Data8 × Data8)))
   unfold Bands.Cohorts.Early.groupPrice
   exact sum_congr rfl fun S _ => by rw [radiusTable];rfl
 
-
 theorem total8Nonneg (u : ℕ) (V : Price8 n) : 0 ≤ total8 g u V := by
   apply sum_nonneg
   intro v _
@@ -75,9 +74,6 @@ theorem omitted (u k : ℕ) (base : Data8) (v : Mask) (p : Data8 × Data8)
     (big : 26 ≤ p.1 .count) : radiusTab u d m r k base v p = 0 :=
   if_neg (not_lt.mpr big)
 
-#print axioms totalGrouped
-#print axioms groupedNonneg
-#print axioms omitted
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

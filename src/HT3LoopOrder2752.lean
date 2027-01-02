@@ -74,6 +74,4 @@ theorem History.current (tr : History im b g p m n s xs t ys c) : Current g t ys
   | turn _ _ _ _ _ ih => exact ih
   | insert _ _ _ _ _ _ _ _ _ ih => exact ih
 
-#print axioms History.order
-#print axioms History.current
 end Alias29.U2752.HT3.Loop

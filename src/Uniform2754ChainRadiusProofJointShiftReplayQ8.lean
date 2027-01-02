@@ -19,6 +19,5 @@ theorem accepts8 : Check grid settings8 7 := by
 
 theorem reuse8 : measured 7 ≤ loadReplay grid settings8 7 :=
   loadUpper grid validated _ _ accepts8
-#print axioms reuse8
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse

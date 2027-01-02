@@ -87,7 +87,6 @@ theorem routeLocal {L : List (Mark n)}
       hit ⟨update a i x,nz,by simpa only [update_self] using hx⟩ : F (update a i x) = 0).le
   exact le_rfl
 
-
 theorem retained {j : ℕ} (supported : S.Supported k r W) (T : List ℕ)
     (away : ∀ t∈T, ∀ i, t+1 ∉ S.times i)
     (sorted : T.Pairwise (· > ·)) (pre : ∀ t∈T,t<j)
@@ -102,6 +101,5 @@ theorem retained {j : ℕ} (supported : S.Supported k r W) (T : List ℕ)
   intro b hb i
   exact S.routeLocal good supported hb (by omega) i (away t ht i)
 
-#print axioms retained
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Schedule

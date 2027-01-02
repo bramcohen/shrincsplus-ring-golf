@@ -58,7 +58,4 @@ theorem inflate_eq (u : ℕ) : inflate u = wide 20 u := by
   rw [fieldAt,Nat.shiftRight_eq_div_pow]
   rfl
 
-#print axioms read_tag
-#print axioms read_shape
-#print axioms inflate_eq
 end Uniform2754.ChainCompact

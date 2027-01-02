@@ -121,6 +121,4 @@ theorem first (pc : s.pc = 11064) : Segment image (fun v => ∃ a, First s v a) 
   rw [eq] at hash
   exact (Segment.steps steps hash).weaken le_rfl (by unfold Order.cost; split <;> decide)
 
-#print axioms first_steps
-#print axioms first
 end Alias29.U2752.Verifier.PathBudget

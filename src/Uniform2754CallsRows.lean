@@ -43,6 +43,5 @@ theorem uniform (inj : ∀ a, Function.Injective (route a)) (n : ℕ) (F : Value
       (fun x => F (Fin.cons x a))
     simpa only [draw,Fin.tail_cons,Fin.cons_zero,id,a] using q
 
-#print axioms uniform
 end
 end Uniform2754.Calls.Rows

@@ -13,12 +13,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 
@@ -27,7 +22,6 @@ namespace Shift
 def actualRaw4 (μ : ℕ) : Raw where
   F := fun q d count m big l j => (initialRows4 μ q d count m big l 0 j : ℚ) / factor l 0
   G := fun q n v big s e j => (finalRows4 q n v big e s j : ℚ) / factor e s
-
 
 theorem front4 (μ q : ℕ) (d : Fin 4) (count : ℕ) (m : Mask) (b : Region) (r : ℕ) :
     Bounds q (input4 μ q d count m) (earlyPart (shell q) b q r)
@@ -55,8 +49,6 @@ theorem rear4 (μ q : ℕ) (d : Fin 4) (n : ℕ) (v : Mask) (b : Region) (s r : 
   apply (le_div_iff₀ (factorOk e s)).mpr
   simpa only [pow_zero,mul_one] using finalOk4 q (lateClass v n) v b.high e he s j
 
-#print axioms front4
-#print axioms rear4
 end Shift
 end MenuDP
 end

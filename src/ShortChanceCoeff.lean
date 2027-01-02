@@ -24,7 +24,5 @@ theorem shortChance_mix_R {S r : ℝ} (n j : ℕ) (hj : j < 26) (hS : S ≤ (R :
     S * shortChance n j + r * shortChance n (j + 1) ≤ shortChance (n + 1) j :=
   shortChance_mix n j hj (shortChance_coeff hS hr).1 (shortChance_coeff hS hr).2
 
-#print axioms shortChance_coeff
-#print axioms shortChance_mix_R
 end
 end Short2755.Primary.RootGame.RetryBudget

@@ -40,6 +40,4 @@ theorem scan_suffix (ready : LogHeads.Scan.Ready s) (out : LogHeads.Scan.Result 
       BitVec.toNat_setWidth_of_le (by decide),BitVec.toNat_setWidth,Nat.mod_eq_of_lt fit]
   exact (LogHeads.Scan.tail ready chain out sep fits nz).2
 
-#print axioms record_link
-#print axioms scan_suffix
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

@@ -75,7 +75,5 @@ theorem weakSchedule :
     exact Wide.Scan2754.short _ _ _ _ _ (small b) b
   · obtain ⟨hw,_,up⟩ := large (by omega)
     exact Wide.Scan2754.reg _ _ _ _ _ hw (by omega) up
-#print axioms strongSchedule
-#print axioms weakSchedule
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

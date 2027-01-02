@@ -53,6 +53,5 @@ theorem offRank (i : ℕ) (x : Ticket) (s : Finset (Fin n))
   refine le_trans ?_ g
   apply probMono
   exact fun b h => ⟨h.1, fun a ha => mem_filter.mpr ⟨ha,h.2 a ha⟩⟩
-#print axioms offRank
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.GapReceipt

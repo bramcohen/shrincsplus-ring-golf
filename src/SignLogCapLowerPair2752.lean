@@ -49,5 +49,4 @@ theorem Resident.pair (a : Resident l j n s ps ends) (b : Resident l k m s qs re
   rw [if_neg eq]
   exact (a.len z).trans (Nat.le_succ n)
 
-#print axioms Resident.pair
 end Alias29.U2752.LogHeap.Meter

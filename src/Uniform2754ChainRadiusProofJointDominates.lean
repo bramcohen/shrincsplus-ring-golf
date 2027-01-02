@@ -83,7 +83,6 @@ theorem regular (W : Library) (ready : W.Ready) (lo : 3 ≤ n) (hi : n ≤ 28)
   rw [same]
   exact ready.rear n lo hi d z.limit cap v B a (ha.trans ex) r hr i hi'
 
-#print axioms regular
 end Joint
 end LatePair
 end Duty

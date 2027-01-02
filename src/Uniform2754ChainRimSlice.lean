@@ -10,11 +10,6 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
-
-
 def oneRank (u : ℕ) (b : Fin 11) (n : ℕ) (x : Masks.Mask)
     (bins rows size i : ℕ) :=
   if h : i < radix b.val then catalogueCheck u b n x bins rows size ⟨i,h⟩ else true

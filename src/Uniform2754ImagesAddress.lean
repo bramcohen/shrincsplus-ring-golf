@@ -49,5 +49,4 @@ theorem distinct (seed : BitVec 128) : Function.Injective (request seed) := by
   subst u v
   rw [show z=w from Fin.ext c]
 
-#print axioms distinct
 end Alias29.U2754.Images

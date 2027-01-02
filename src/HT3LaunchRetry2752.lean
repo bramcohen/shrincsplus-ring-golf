@@ -150,5 +150,4 @@ theorem Decision64.retry (d : Decision64 m h s t u v x z) (r : Loaded m h seed r
     rw [finish]
     decide +kernel
 end
-#print axioms Decision64.retry
 end Alias29.U2752.HT3.Launch.Group

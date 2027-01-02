@@ -159,9 +159,4 @@ theorem clipped_nat (lo : 1 ≤ f) (hf : f < 412) (regs : DrawRegs u f x) (hx : 
 
 end
 
-#print axioms total_nat
-#print axioms done_iff
-#print axioms long_iff
-#print axioms clipped_nat
-
 end Alias29.U2752.SignerLog.HT3Walk

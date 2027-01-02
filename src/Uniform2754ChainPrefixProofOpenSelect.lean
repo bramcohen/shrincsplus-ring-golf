@@ -11,12 +11,10 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
-
 
 variable {S : Finset Spot} {f : FrameOf} {t : ℕ} {g : ℤ}
 
@@ -64,7 +62,6 @@ theorem restrictSmaller {F : Finset (Fin n)} {u v : Finset Spot} {p : Tapes (Fin
   let link : ↥v ↪ ↥u := ⟨fun z => ⟨z.val,h z.property⟩,
     fun _ _ eq => Subtype.ext (congrArg (fun z : ↥u => z.val) eq)⟩
   exact ⟨link.trans a,fun z => w (link z)⟩
-#print axioms separateOwners
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

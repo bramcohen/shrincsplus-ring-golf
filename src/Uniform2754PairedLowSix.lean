@@ -46,7 +46,5 @@ theorem directLedger {b c e : ℚ} (h : Later)
   have p := directBound (certifyLater h)
   have r := Ledger2754.flexible ⟨by linarith only [p],lo,hi,both⟩ ab ce
   convert r using 1 <;> ring
-#print axioms fifth
-#print axioms directLedger
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedLow

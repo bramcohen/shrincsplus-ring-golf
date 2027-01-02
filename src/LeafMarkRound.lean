@@ -192,7 +192,4 @@ theorem answer_run (pc : u.pc = m.header + 28) (ports : Ports u) (a : BitVec 256
     repeat' rw [MachineState.getMem_setMem_ne]
     all_goals rintro rfl; revert hw; decide
 
-#print axioms select_run
-#print axioms header_run
-#print axioms answer_run
 end Alias29.U2752.LeafMark

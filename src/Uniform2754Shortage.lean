@@ -85,7 +85,4 @@ theorem bill64 : bill 64 ≤ 27 / 2^36 := by
   rw [zero 15 211 (by decide), zero 5 15 (by decide)]
   linarith only [root,first,second,third,fourth,owner64,h']
 
-#print axioms bill16
-#print axioms bill32
-#print axioms bill64
 end Uniform2754.Shortage

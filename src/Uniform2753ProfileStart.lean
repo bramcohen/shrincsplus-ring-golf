@@ -43,7 +43,6 @@ theorem profileStart (hu : Width u) (b : Fin 11) (c : ℕ)
   intro m a s
   dsimp only
   rw [mul_div_cancel₀ _ hv.ne',fineEq]
-#print axioms profileStart
 end PacketCounts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

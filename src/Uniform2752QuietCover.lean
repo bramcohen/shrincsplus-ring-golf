@@ -35,6 +35,5 @@ theorem cover_sum_le {Y ι : Type} [DecidableEq Y] (T : Finset Y) (C : Finset ι
         exact sum_le_sum_of_subset_of_nonneg (fun a ha => (mem_filter.mp ha).2)
           (fun a _ _ => hf a)
 
-#print axioms cover_sum_le
 end
 end Uniform2754.ChainDetailed.Product

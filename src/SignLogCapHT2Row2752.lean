@@ -37,5 +37,4 @@ theorem row_ht2 {entry tree t : MachineState} {h : Hash} {mark : Mark} {i j : �
   · exact .next (.inl ⟨fs,old,decoded,p,d,sel,next⟩)
   · exact .next (.inr stop)
 
-#print axioms row_ht2
 end Alias29.U2752.LogCap

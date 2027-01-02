@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed
 variable {b u : ℕ} {g : Fin n → Status} {w : Window}
 
@@ -69,8 +68,6 @@ theorem grouped (hu : Width u) (hb : b<11) (h : Unique b g)
   obtain ⟨aj,bj⟩ := special j hj f'
   exact h.2 i j (by omega) (ai.trans aj.symm) bi bj
 
-
-#print axioms grouped
 end Mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

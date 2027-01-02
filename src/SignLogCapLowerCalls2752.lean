@@ -73,6 +73,4 @@ theorem Resident.scanCall (a : Resident l j n s ps ends) (b : Resident l k m s q
     change ((scanPC l + 4 + 20) &&& ~~~1#64) = pairPC l
     cases l <;> decide),reg,write,link,rest⟩
 
-#print axioms Resident.appendCall
-#print axioms Resident.scanCall
 end Alias29.U2752.LogHeap.Meter

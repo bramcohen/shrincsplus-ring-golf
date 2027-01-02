@@ -92,6 +92,5 @@ theorem joinedOffsetA (P : _root_.Alias29.U2754.DigestP.Point) (cap heavy lin dO
   rw [RootGame.div,RootGame.sub,RootGame.add,RootGame.const]
   linarith only [b,External.fire_nonneg w hw]
 
-#print axioms joinedOffsetA
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

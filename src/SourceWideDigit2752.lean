@@ -59,8 +59,5 @@ theorem read_collected (n c : ℕ) (V W : Vec) (s : ℕ) (hs : s ≤ c) :
   rw [read, Nat.shiftRight_eq_div_pow]
   exact h
 
-#print axioms word_bound
-#print axioms word_eval
-#print axioms read_collected
 end
 end RetainPacked2752.WideRow

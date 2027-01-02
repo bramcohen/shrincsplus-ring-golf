@@ -77,7 +77,6 @@ theorem endHit (z n u : ℕ) (h : supplies n u) (e : flippedEnd (n/64)=z) :
   refine mem_image.mpr ⟨(t,k),mem_product.mpr ⟨mem_range.mpr ht,hk⟩,?_⟩
   simp only
   rw [←Nat.mod_add_mod,inv,Nat.mod_add_mod,b]
-#print axioms endHit
 end Early
 end Window
 end

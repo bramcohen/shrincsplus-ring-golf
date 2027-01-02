@@ -100,5 +100,4 @@ theorem AtRow.scanPaid (a : AtRow (siteHeight l) s t j n k) (b : Row s j n k) (d
     obtain ⟨u,run,pc,w,inc⟩ := start.missSteps (a.logSkip b (by omega) none) stop
     exact ⟨u,none,run,pc,w,inc⟩
 
-#print axioms AtRow.scanPaid
 end Alias29.U2752.Signer.Scan.Stores.Owner.Lazy

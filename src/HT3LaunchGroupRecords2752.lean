@@ -56,7 +56,4 @@ theorem FourRun.other_record {slots : Addresses} (b : FourRun m h s u v w j slot
         (left.other_record hi (sep _ ?_) (sep _ ?_) (sep _ ?_)))))
   all_goals simp
 
-#print axioms Tip.other_record
-#print axioms PairRun.other_record
-#print axioms FourRun.other_record
 end Alias29.U2752.HT3.Launch.Group

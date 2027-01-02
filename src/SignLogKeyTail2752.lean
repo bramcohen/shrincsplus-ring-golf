@@ -63,8 +63,5 @@ theorem key_weighted (rows : HasRows sk m mark) (cover : CoversFailure sk m mark
     (fun _ h => subE (Finset.mem_union_left _ h))
     (fun _ h => subE (Finset.mem_union_right _ h)) (active_rate sk m mark ok fp) cover
 
-#print axioms active_rate
-#print axioms rows_of_all
-#print axioms key_weighted
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages

@@ -11,7 +11,6 @@ set_option maxHeartbeats 14000000
 set_option maxRecDepth 18000
 set_option exponentiation.threshold 10000
 
-
 -- The fixed-point schedules used by the evaluator.
 def amount48 := Amplify.quotedG Trio.Track.Block.Flow.schedule (2^48) (by decide)
 theorem ledger48 (z : Row → ℚ) : ledger edgeAmount ceiling z ≤ amount48 z :=
@@ -45,7 +44,5 @@ theorem fallback48
         Assemble.Remaining a p w (z w) (Assemble.pull (score (layout ν bad)) π) other b) :
     p ≤ q * (targetRate/2^127) := by
   exact edgeFallback q lo hi p z pos hz hm out ((ledger48 z).trans hp) game
-#print axioms finish48
-#print axioms fallback48
 end
 end Short2755.Primary.RootGame.CellChoice

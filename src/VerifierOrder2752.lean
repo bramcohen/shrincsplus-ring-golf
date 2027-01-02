@@ -101,6 +101,4 @@ theorem AtParent.circuit (a : AtParent s t p) (kind layer : Fin 16)
       (p.1.setWidth 129) (p.2.setWidth 129)).query :=
   a.input.trans (circuit_words s p kind layer tag index height)
 
-#print axioms circuit_words
-#print axioms AtParent.circuit
 end Alias29.U2752.Verifier.Order

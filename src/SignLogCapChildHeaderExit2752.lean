@@ -31,11 +31,9 @@ private theorem rows_run {rs : List Row} (code : CodeAt SignerLog.image p (rowsC
     refine ⟨v',q.trans w,?_,f.trans k,.cons setup trace rest⟩
     rw [g,rowsCode,List.length_append,offset_add,BitVec.add_assoc]
 
-
 private def beginRows : Result := (symRun {} prologue 0x1000 19).get (by decide +kernel)
 
 private theorem begin_ok : symRun {} prologue 0x1000 19 = some beginRows := (Option.some_get _).symm
-
 
 theorem headerAt (pc : s.pc = h.entry) (exitRun : Steps SignerLog.image s (h.cost+390) (h.cost+390) t)
     {j d : Nat} (height : d < h.value.toNat) (first : 2^d ≤ j) (last : j < 2*2^d) :

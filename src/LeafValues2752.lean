@@ -37,7 +37,6 @@ theorem horner_exact (cs : Nat → Triple) {x : Nat} (hx : x < 2^32) (n X : Nat)
         hx.le (by omega), coefsOf, polyAt]
     simp only [Nat.mul_comm _ x, Nat.add_comm]
 
-#print axioms horner_exact
 end Alias29.U2752.LeafPoly
 
 /-! The PRF answers occupy four consecutive 64-bit words each. -/
@@ -85,7 +84,6 @@ theorem Answers.input {s : MachineState} {as : List (BitVec 256)}
     BitVec.toNat_ofNat, BitVec.toNat_ushiftRight, Nat.shiftRight_eq_div_pow]
   rcases (show i%2 = 0 ∨ i%2 = 1 by omega) with e|e <;> rw [e] <;> omega
 
-#print axioms Answers.input
 end Alias29.U2752.LeafPoly
 
 /-! Executable HT3 leaves from honest PRF data through the first chain mark. -/
@@ -144,6 +142,4 @@ theorem run_values {g : Nat} {as : List (BitVec 256)} (hg : 0 < g ∧ g ≤ 12)
   rw [mem]
   simpa only [Nat.zero_add] using res i hi
 
-#print axioms ChainExit.values
-#print axioms run_values
 end Alias29.U2752.LeafPoly

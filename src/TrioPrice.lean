@@ -89,8 +89,5 @@ theorem threeFull (T : ℕ → ℚ → ℚ)
     amount 6 (fullSiblings T 6) + amount 7 (fullSiblings T 7) + amount 8 (fullSiblings T 8) ≤ 27117961/10^12 := by
   apply (add_le_add (add_le_add (exactPrice 6 T u) (exactPrice 7 T v)) (exactPrice 8 T w)).trans
   decide +kernel
-#print axioms viaEvents
-#print axioms threeBaseline
-#print axioms threeFull
 end
 end Short2755.Primary.TrioCross

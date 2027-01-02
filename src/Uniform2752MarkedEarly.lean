@@ -29,6 +29,5 @@ theorem early_unrestricted (k : Fin 3) (q : ℕ) {w t : ℚ} (hw : 0 ≤ w)
   exact le_trans (mul_le_mul_of_nonneg_left
     (add_le_add le_rfl (plain_spill (physical_counts k q) _)) hw) scheduled
 
-#print axioms early_unrestricted
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

@@ -56,5 +56,4 @@ theorem halfPrice (r : Live o i k (header entry) s) (hp : s.pc = pc 61)
   rw [Points,l]
   exact points
 
-#print axioms halfPrice
 end Alias29.U2752.Signer.MenuMiss

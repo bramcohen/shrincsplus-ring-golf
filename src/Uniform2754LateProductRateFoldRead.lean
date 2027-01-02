@@ -65,5 +65,4 @@ theorem eval_eq {u b e l t : ℕ} {i o : Bool} (hb : b < 8) (h : e+l ≤ 28) (ht
     simp only [populationSize, lanes, if_true, Bool.false_eq_true, if_false]
     omega)
 
-#print axioms eval_eq
 end Uniform2754.LateProduct.Fast.Fold

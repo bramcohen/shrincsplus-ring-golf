@@ -86,8 +86,4 @@ theorem finish_entry (h : Hash) {b o : Nat} (entry : Entry p l s b o) :
     exact ⟨u,c,n,left,rest,path,blocks,by omega,pass,stop,tail⟩
   · exact finish_pending h core hold (fun _ state pt => finish_point h p state pt)
 
-#print axioms finish_back
-#print axioms finish_case
-#print axioms finish_point
-#print axioms finish_entry
 end Alias29.U2752.LogHeap.Meter

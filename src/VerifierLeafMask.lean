@@ -76,7 +76,4 @@ theorem Entry.head (e : Entry s u l xs) (fields : FixedWire.Fields u sig) :
   rw [Packet.head,eq]
   exact assemble _ _ _ _ (packet s sig l xs).nonce_lt l.isLt e.bound (packet s sig l xs).mask_lt
 
-#print axioms Entry.lastMask
-#print axioms Entry.nonce
-#print axioms Entry.head
 end Alias29.U2752.Verifier.Leaf

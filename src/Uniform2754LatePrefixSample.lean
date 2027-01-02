@@ -13,7 +13,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 structure Sample (n j : ℕ) where
   x : Ticket
@@ -86,7 +85,6 @@ theorem Same.busy_eq (e : Same k t w v) (hw : w.hit q t u) (hv : v.hit q t u) :
     ext i; simp only [due_wait,hits_due hw hv]
   rw [busy,busy,eq,e.center]
 
-#print axioms Same.busy_eq
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

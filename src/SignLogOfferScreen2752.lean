@@ -18,7 +18,6 @@ set_option maxHeartbeats 3000000
 
 variable {s t u : MachineState} (z : Signer.Scan.Attached.Layer)
 
-
 open HT0Screen UpperScreen
 variable {entry : MachineState} {i : Nat} {l : UpperScreen.Layer}
 
@@ -83,5 +82,4 @@ theorem finishScreen (l : Layer) (atPC : entry.pc = entryPC l) (base : entry.get
       ⟨link',link',b.trans out.base,?_,f⟩⟩
     rw [UpperScreen.answer,if_neg yes,if_neg more]; rfl
 
-#print axioms finishScreen
 end Alias29.U2752.SignerLog.Scan.OfferPath

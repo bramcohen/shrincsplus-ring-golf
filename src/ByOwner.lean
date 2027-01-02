@@ -59,6 +59,5 @@ theorem byOwner (s : Split i) (h : JointOK s) :
 theorem cover (w : Row) (s : ∀ i, Split i) (h : ∀ i, JointOK (s i)) :
     total w price ≤ ∑ i, Cells.weight w i * ceiling (s i) := by
   exact sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (byOwner _ (h i)) (Cells.nonneg w i)
-#print axioms cover
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger

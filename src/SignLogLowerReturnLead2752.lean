@@ -156,11 +156,4 @@ theorem Entry.isolated (entry : Entry x d w l y u s) (launch : Launch x d w) (h 
     | ht2 => contradiction
     | ht1 | ht0 => exact install_high _ _ _ _ q hi
 
-#print axioms install_high
-#print axioms Paid.modelCounts
-#print axioms Entry.modelSide
-#print axioms install_counts
-#print axioms install_target
-#print axioms install_cursor
-#print axioms Entry.isolated
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

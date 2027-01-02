@@ -47,6 +47,5 @@ theorem blockPrice (mid : t+1+c = s+11+a) (hs : s+22 ≤ 44) (ha : a ≤ 11)
   rw [sum_const,nsmul_eq_mul,card_univ,bitCount,Nat.cast_pow,Nat.cast_ofNat]
   exact le_of_eq (by ring)
 
-#print axioms blockPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window

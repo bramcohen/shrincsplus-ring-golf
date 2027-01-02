@@ -70,6 +70,4 @@ theorem compared_search (ring : Ring retryExtra old dec p n k s) (primed : Prime
   intro i hi j hj
   rw [fv.ready.records i hi,fu.ready.records i hi,eq.byte_eq i hi j hj]
 
-#print axioms SameLabels.move
-#print axioms compared_search
 end Alias29.U2752.SignerLog.Scan.TargetStages

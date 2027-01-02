@@ -151,7 +151,4 @@ theorem quotient {l : ℕ} (hl : l < 4) (x : BitVec 144) (code : r.Code im s)
       MachineState.getReg_setReg_ne _ _ _ _ (Ne.symm h)]
 end Correct
 
-#print axioms Correct.run
-#print axioms Correct.residual
-#print axioms Correct.quotient
 end Alias29.U2752.DrawSteps

@@ -52,6 +52,4 @@ theorem mass (good : block n p q a d T t = true) (k : ℕ) (hk : k ≤ n)
       extract _ (by unfold R0; positivity) _ _ h _ (by omega),show n-k-(n-k-m)=m by omega]
   exact dot_bound _ _ _ _ _ hd (by unfold U0; positivity)
 
-#print axioms price
-#print axioms mass
 end Uniform2754.Small.Packed

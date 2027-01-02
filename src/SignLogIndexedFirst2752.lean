@@ -57,5 +57,4 @@ theorem first_exact {entry tree s : MachineState} {h : Hash} {mark : Mark}
     · exact both.frame fun x hx => keep x (.inr (by have := history_band hx; omega))
   exact ⟨u,ExitLink.steps run,init⟩
 
-#print axioms first_exact
 end Alias29.U2752.LogCap

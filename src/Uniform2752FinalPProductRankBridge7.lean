@@ -681,7 +681,4 @@ theorem rolePoly_matches_trueCounts {H : Type} [Fintype H] [DecidableEq H]
         exact (hna hβ).elim
     · simp only [if_neg hcond, mul_zero, zero_mul, Finset.sum_const_zero]
 
-#print axioms masks_inclusion_exclusion
-#print axioms rolePoly_matches_trueCounts
-
 end Uniform2754.ChainDetailed.Product.RankCert

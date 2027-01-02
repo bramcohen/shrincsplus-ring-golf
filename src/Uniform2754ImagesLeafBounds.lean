@@ -29,6 +29,5 @@ theorem beforeDraw (n t : ℕ) (k : Fin n × Fin n)
   rw [← cut] at e
   obtain ⟨_,l,r⟩ := mem_disc f z z (extensions n t) k (List.mem_of_mem_take e)
   exact ⟨beforeIndex l,beforeIndex r⟩
-#print axioms beforeDraw
 end
 end Uniform2754.Calls.Wire.Opening

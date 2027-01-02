@@ -62,8 +62,5 @@ theorem Archive.selectTip (arc : Archive l I h K) (hit : RootHit l I K s)
   obtain ⟨H,b,act,tip,nonce,value⟩ := arc.tipRead hit.real view slot (walk_tip l (routeBound p l)).1
   exact ⟨H,b,by rw [tipLeaf,act,walkLeaf],tip,nonce,value⟩
 
-#print axioms walkLeaf
-#print axioms Archive.tipRead
-#print axioms Archive.selectTip
 end Alias29.U2752.LogHeap.Logical.Traverse
 end

@@ -41,7 +41,5 @@ theorem asCover (S : Finset (Item i x)) (M : Finset (Fin (load i))) (α : Alphab
   rw [(fixedBins _ _ _ _ _ _ (hs c u)).2 M]
   exact m.price _ _ (f c u j) w
 
-
-#print axioms asCover
 end
 end Short2755.Primary.Trio.Track.Sibling

@@ -123,9 +123,6 @@ theorem tailRatio1 (paid : a.Funded) (k : Fin (Fintype.card a.Away)) :
     rw [e,fee1_busy d root score early late a.u a.g r b y _ _ h]
     exact a.tailRatio d q0 root score early late y order paid k
 
-#print axioms realized1
-#print axioms massRatio1
-#print axioms tailRatio1
 end BatchData
 end Seam.Pool
 end

@@ -264,10 +264,4 @@ theorem Inv.resume_exhaust (inv : Inv b r M (.resume k) s c st cur)
     unfold stepCost at ja
     omega
 
-#print axioms sibling_frame
-#print axioms Records.of_agree
-#print axioms Inv.resume_range
-#print axioms Inv.advance
-#print axioms Inv.resume_exhaust
-
 end Alias29.U2752.SignerLog.HT3Walk

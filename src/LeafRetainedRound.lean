@@ -97,5 +97,4 @@ theorem round (ready : Ready .sign s f d k) (hf : f < 412) (hd : d < 22)
     have b := skip (bu.trans ut) a.bound (fun p hp => (mt p hp).trans (mu p hp))
     exact (a.trans b).cast rfl rfl (by unfold price; change 6 + (2 + extra d k + 19) = _; omega)
 
-#print axioms round
 end Alias29.U2752.Retained

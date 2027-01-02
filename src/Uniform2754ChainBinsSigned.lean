@@ -28,6 +28,5 @@ theorem histSigned (u b k m : ℕ) (R : ℤ) :
 theorem templateSigned (j k m : ℕ) :
     (∑ i ∈ range (k+m+1), (template j k m i:ℤ)*(2^256:ℤ)^i) =
       signed (rowWidth j) (rowBlock j) k m (2^256) := histSigned .. 
-#print axioms templateSigned
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

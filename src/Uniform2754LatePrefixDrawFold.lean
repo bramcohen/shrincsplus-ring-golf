@@ -38,5 +38,4 @@ theorem draw_fold (split : Marks) (d : ℕ) (size : d + split.active.length = i)
   · simp
   · exact draw_budget _ _ _ _ _ _ _ _
 
-#print axioms draw_fold
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

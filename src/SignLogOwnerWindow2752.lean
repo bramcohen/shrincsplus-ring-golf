@@ -73,5 +73,4 @@ theorem Checked.step {a n : ℕ} (check : Checked a n) {im : Image}
     · rw [classify_sound e] at step
       exact step
 
-#print axioms Checked.step
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

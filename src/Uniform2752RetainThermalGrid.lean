@@ -135,9 +135,5 @@ theorem thermalGrid_closed (q K j b c p l s y : ℕ) :
   all_goals refine sum_congr rfl fun a _ => sum_congr rfl fun e _ => sum_congr rfl fun g _ => ?_
   all_goals ring
 
-#print axioms tGrid_spec
-#print axioms thermal_le_grid
-#print axioms thermalGrid_closed
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

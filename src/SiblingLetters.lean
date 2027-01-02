@@ -66,7 +66,5 @@ theorem physicalModel (early : t.val<2 → M=∅) :
     dsimp only [finiteAlphabet]
     exact priceEnough x seven t I M j B w early h
 
-
-#print axioms physicalModel
 end
 end Short2755.Primary.Trio.Track.Sibling

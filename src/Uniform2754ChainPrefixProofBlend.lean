@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed
 variable {g : Fin n → Status} {u b : ℕ} {m : Mask} {f : Bits 4}
 
@@ -51,7 +50,6 @@ theorem peel (g : Fin n → Status) (u b : ℕ) (f : Bits 4) (m : Mask) (p : Pic
     rw [bill i p (fun t => F t (picked i) z),resolve]
     simp only [h,↓reduceIte]
 
-#print axioms peel
 end Mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

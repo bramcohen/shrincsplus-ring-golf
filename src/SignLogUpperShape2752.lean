@@ -118,9 +118,4 @@ theorem charged_join {L R : TreeModel Q Label} {p : List (ℕ × ℕ)}
       (Nat.le_of_eq l.cap.symm) (Nat.le_of_eq r.cap.symm) ha apart pkt away labelDec label_low
       e (l.extra _) (r.extra _)
 
-#print axioms Fits.upgrade
-#print axioms all_join
-#print axioms agree_dec
-#print axioms agree_nine
-#print axioms charged_join
 end Uniform2752.GiveUp.LogRows.Orders.UpperModel

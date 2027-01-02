@@ -31,5 +31,4 @@ theorem layerEq {q D m V : ℕ} {B : Rates} {C : Columns} {K : Program}
 
 theorem firstPlan (q D : ℕ) : memo (fastFinish q) = play beginPlan q D 0 := by
   rw [memoEq,fastFinishEq,play]
-#print axioms layerEq
 end Alias29.PairLite.Tape.P1

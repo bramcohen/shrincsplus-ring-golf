@@ -69,5 +69,4 @@ theorem reducedGuard_eq : reducedGuard = guards := by
 
 def reducedThirtyFour : Cache := ⟨reducedGuard,reducedGuard_eq⟩
 
-#print axioms reducedGuard_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

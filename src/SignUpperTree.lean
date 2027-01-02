@@ -99,9 +99,4 @@ theorem empty (pc : s.pc = h.base) (ctrl : s.getReg .x3 = 0xb2000)
   obtain ⟨t,e,p,x,b,g,m⟩ := exhausted pc ctrl ra none
   exact ⟨t,⟨p,x⟩,b,g,m,fun fuel => by rw [e.execute,evalWithAnswerFn_map]⟩
 
-#print axioms Completed.selected_iff
-#print axioms Completed.table
-#print axioms Completed.keeps
-#print axioms run
-#print axioms empty
 end Alias29.U2752.Signer.Scan.Stores.UpperOffer.Callback

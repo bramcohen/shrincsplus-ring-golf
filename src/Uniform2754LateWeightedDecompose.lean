@@ -3,7 +3,6 @@ import Uniform2754LateWeightedWide
 /-! Decompose the nonterminal large-count cost into five continuations. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 namespace Stage
 
 theorem cost_open (B : Stage) {m y x k i : ℕ} (hk : 5 ≤ k) (openDate : B.t ≠ B.r.last) :
@@ -37,6 +36,5 @@ theorem cost_open (B : Stage) {m y x k i : ℕ} (hk : 5 ≤ k) (openDate : B.t �
     unfold Quad.eval
     ring
 
-#print axioms cost_open
 end Stage
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

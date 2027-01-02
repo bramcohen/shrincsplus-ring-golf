@@ -33,6 +33,5 @@ theorem trace_gate (p e : ℕ) (g : X → ℚ) (B : Fin n → Block X) (paid : B
     rw [traceMass,productMass,accepts_cons,ih]
     split_ifs <;> simp_all
 
-#print axioms trace_gate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

@@ -73,8 +73,4 @@ theorem carry_value (w : HeadTrail pr) (z : Blank d) (i : Fin 4) :
   exact join (w.readCarry i).1 (w.readCarry i).2
     (lt_of_le_of_lt (Nat.div_le_self _ _) (labelFits pr i))
 
-#print axioms salt_value
-#print axioms nonce_value
-#print axioms other_value
-#print axioms carry_value
 end Alias29.U2752.Signer.Scan.Attached.Route.HeadTrail

@@ -248,13 +248,4 @@ theorem total1D_le [Nonempty R] (z t : ℝ) (hz : 0 < z) (hz1 : z ≤ 1) (ht : 0
     _ = Zs R z n n * t ^ (2 * n) := e
     _ ≤ _ := by linarith
 
-#print axioms coeff_Psi
-#print axioms cpow_eq
-#print axioms pT_zs_le
-#print axioms multi_exp
-#print axioms Zs_expand
-#print axioms relax
-#print axioms scaled_le
-#print axioms total1D_le
-
 end ShrincsGolfCandidate.Match

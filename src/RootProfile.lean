@@ -21,5 +21,4 @@ theorem rootProfile (cfg : (U=16 ∧ n=128 ∧ r=34) ∨ (U=32 ∧ n=64 ∧ r=35
     S.card * 8192 ≤ P.card * Fintype.card (Tape U n r T) := by
   apply profileCap rootLanding cfg (rootInj _) S P incl
   exact cfg.imp (fun h => ⟨h.1,h.2.1⟩) (fun h => ⟨h.1,h.2.1⟩)
-#print axioms rootProfile
 end Placement.Trace

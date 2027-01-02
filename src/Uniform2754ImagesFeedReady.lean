@@ -47,6 +47,5 @@ theorem readyBranch (e : ¬exception w p x h) (xs : RowsSpec) (j : ℕ)
       (Nat.mul_le_mul_right _ (Nat.le_succ (2*j+1))).trans z
     have a : xs.length ≤ 5 := by simp at ht;omega
     exact ⟨ih (2*j) a (v.trans bound) v g.1.1,ih (2*j+1) a (z.trans bound) z g.1.2⟩
-#print axioms readyBranch
 end
 end Uniform2754.Calls.Wire.Opening

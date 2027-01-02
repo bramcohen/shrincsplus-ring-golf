@@ -78,8 +78,6 @@ theorem feePair (nn : ∀ a,0 ≤ W a)
   rw [eq]
   exact price 1 (by decide) i
 
-#print axioms feePair
-#print axioms window
 end Schedule
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

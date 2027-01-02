@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 variable {q z : ℕ} {E : ℕ → ℕ → ℚ} {C : ℕ → ℚ}
 def normal (q z n B : ℕ) (C : ℕ → ℚ) (E : ℕ → ℕ → ℚ) :=
@@ -30,7 +29,6 @@ theorem normalCeiling (l : B=28 ∨ B=32) (m : correct n E)
   refine le_trans (avgMono (ordinaryCap m p)) ?_
   rw [avg,avg,←mul_sum]
   exact le_of_eq (by ring)
-#print axioms normalCeiling
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

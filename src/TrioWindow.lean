@@ -100,7 +100,6 @@ theorem singleCount (u j : ℕ) : pairCount u j ≤ 1 + seam u := by
   unfold pairCount seam
   split_ifs at * <;> try assumption
   exact e.trans (Nat.add_le_add_left ((card_le_card inter_subset_left).trans (card_singleton j).le) _)
-#print axioms singleCount
 end Window
 end
 end Short2755.Primary.TrioCross

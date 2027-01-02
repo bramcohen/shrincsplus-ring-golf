@@ -80,5 +80,4 @@ theorem transfer_radius (n : ℕ) (hn : n ≤ 78) (R : Support)
   rw [plain_eq n _ _ _ _ _ cover (Cap.later_swap n hn) c h hc]
   rfl
 
-#print axioms transfer_radius
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive

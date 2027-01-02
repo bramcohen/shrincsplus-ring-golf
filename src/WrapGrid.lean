@@ -47,6 +47,5 @@ theorem gridCover (hi : layer i = 0) (B : Helpers i) (h : inside x v B) :
     rw [upper,bracketVal,bracketVal]
     exact below i x v R hi B h s
   next => exact gridNN i x v R _
-#print axioms gridCover
 end
 end Short2755.Primary.Trio.Track.Both

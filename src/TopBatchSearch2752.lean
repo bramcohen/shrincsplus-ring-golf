@@ -124,8 +124,4 @@ theorem combine_root (c : BatchImage im b) (pc : s.pc = combine (loc b 300))
     exact ⟨_,_,run.trans last,by omega,⟨a.regs,a.mem⟩,mode,
       .inr ⟨i,j,⟨hit.first,hit.left,hit.right,hit.row,hit.col⟩,by omega,rfl⟩⟩
 
-#print axioms keygen_batch
-#print axioms signer_batch
-#print axioms combine_search
-#print axioms combine_root
 end Alias29.U2752.TopBatch

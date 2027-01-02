@@ -68,5 +68,4 @@ theorem fillPrice (r : Input o i k s) (hp : s.pc = 0x6e30)
       frozen.nonce_eq r.hk (show 1 < 2 by decide)]
     exact links
 
-#print axioms fillPrice
 end Alias29.U2752.Signer.MenuMiss

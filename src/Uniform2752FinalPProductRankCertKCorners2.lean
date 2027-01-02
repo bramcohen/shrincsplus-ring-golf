@@ -46,5 +46,4 @@ theorem cornersAtK_2_7 : cornersAt 2 7 = CK_2_7_0 := by
   rw [← cornersAt_eq_gen]
   exact gcornersAtK_2_7
 
-
 end Uniform2754.ChainDetailed.Product.RankCert

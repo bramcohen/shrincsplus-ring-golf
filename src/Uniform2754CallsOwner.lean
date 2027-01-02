@@ -115,7 +115,5 @@ theorem root_at (a : Both w)
   rw [discovered,List.getElem?_map,List.getElem?_eq_getElem hk,root,direct _ _ l,direct _ _ r]
   rfl
 
-#print axioms owner
-#print axioms root_at
 end
 end Uniform2754.Calls.Wire

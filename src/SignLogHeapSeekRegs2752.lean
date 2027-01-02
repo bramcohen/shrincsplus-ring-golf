@@ -121,8 +121,6 @@ private theorem join_regs (a : Here l I H s) (pc : s.pc = loc (seekPC l) 6)
   obtain ⟨t,pl,_,out⟩ := join_regs_head a pc inner
   exact ⟨t,pl,out⟩
 
-#print axioms join_regs
-
 /-- Phase rule 1 with the row registers. -/
 theorem seek_rule_regs_frame (at0 : AtSeek l I H s) :
     ∃ t, Plain l s t (seekSteps l H) ∧ Traverse.SearchKeep s t ∧ SeekEnd l I H t (seekCase l H) ∧
@@ -196,16 +194,10 @@ theorem seek_rule_regs_head (at0 : AtSeek l I H s) :
   obtain ⟨t,pl,mem,out⟩ := seek_rule_regs_frame at0
   exact ⟨t,pl,mem.1,out⟩
 
-#print axioms seek_rule_regs_frame
-
 theorem seek_rule_regs (at0 : AtSeek l I H s) :
     ∃ t, Plain l s t (seekSteps l H) ∧ SeekEnd l I H t (seekCase l H) ∧
       (seekCase l H = .row → RowRegs H t) := by
   obtain ⟨t,pl,_,out⟩ := seek_rule_regs_head at0
   exact ⟨t,pl,out⟩
-
-#print axioms join_regs_head
-#print axioms seek_rule_regs_head
-#print axioms seek_rule_regs
 
 end Alias29.U2752.LogHeap.Logical

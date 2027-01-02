@@ -135,10 +135,4 @@ theorem together {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat =
 termination_by slots s
 decreasing_by exact first.smaller
 
-#print axioms Produced.last
-#print axioms allowJoin
-#print axioms SearchSpan.hit
-#print axioms ValidTag
-#print axioms Together
-#print axioms together
 end Alias29.U2752.LogHeap.Logical.Traverse

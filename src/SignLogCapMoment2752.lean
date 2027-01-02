@@ -73,8 +73,5 @@ theorem tree_rate (path : Keygen.Local s b d sk) (fit : b.bound < CYCLE_LIMIT)
       blockRate BUDGET_SIGN ^ 395260 :=
   lower_rate _ ((path.budget_iff fit D cover).mp key)
 
-#print axioms continuation_room
-#print axioms lower_rate
-#print axioms tree_rate
 end
 end Alias29.U2752.LogCap

@@ -128,13 +128,6 @@ theorem Inventory.write {x : Word} (a : Inventory s) (ptr : s.getReg .x4 = frame
     unfold node
     omega
 
-#print axioms Pool.first
-#print axioms Pool.sameStart
-#print axioms Inventory.rebuild
-#print axioms Inventory.oldPayload
-#print axioms Inventory.outputsKeep
-#print axioms Inventory.unchanged
-#print axioms Inventory.write
 end Alias29.U2752.SignerLog.HT3Walk
 
 namespace Alias29.U2752.SignerLog.HT3Walk
@@ -217,6 +210,4 @@ theorem Inventory.tip (inv : Inventory s) (lo : 2 ≤ j) (hi : j < 824) (count :
     · unfold node; omega
     · omega
 
-#print axioms Inventory.oneRow
-#print axioms Inventory.tip
 end Alias29.U2752.SignerLog.HT3Walk

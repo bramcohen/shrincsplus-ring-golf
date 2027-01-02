@@ -136,14 +136,5 @@ theorem crosscheck :
     ({ original with doubled := fallback.doubled } : VerifyPlan).blocks = 2257 := by
   decide +kernel
 
-#print axioms coupled
-#print axioms wire_paths
-#print axioms total
-#print axioms raw_bound
-#print axioms accounting
-#print axioms fits_iff
-#print axioms at_1662
-#print axioms original_cost
-#print axioms crosscheck
 end VerifyPlan
 end Alias29.U2752

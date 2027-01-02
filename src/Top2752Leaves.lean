@@ -274,20 +274,4 @@ theorem leaves_shape (h : Hash) (sk : SecretKey) :
     (evalWithAnswerFn h (leaves sk)).length = 412 ∧ Shaped (evalWithAnswerFn h (leaves sk)) :=
   walk_shape h sk 412 0 []
 
-#print axioms visits_eq
-#print axioms width_eq
-#print axioms calls_chain
-#print axioms calls_chains
-#print axioms calls_leaf
-#print axioms calls_seqM
-#print axioms calls_coefs
-#print axioms calls_walk
-#print axioms leaves_calls
-#print axioms chainNodeOf_lt
-#print axioms startOf_lt
-#print axioms chain_shape
-#print axioms chains_shape
-#print axioms leaf_shape
-#print axioms walk_shape
-#print axioms leaves_shape
 end Alias29.U2752.Top

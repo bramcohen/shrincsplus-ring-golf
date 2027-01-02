@@ -81,6 +81,5 @@ theorem measuredInputs (hw : w ∈ tightTable) (p : ℚ) (z : Row → ℚ) (hz :
     have h : 0 ≤ half131 := by decide +kernel
     unfold leftOver
     positivity
-#print axioms measuredInputs
 end
 end Short2755.Primary.RootGame.CellChoice.Build

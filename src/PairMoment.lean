@@ -54,6 +54,5 @@ theorem secondLaw (n : ℕ) :
   intro b _
   rw [← joint n a b]
   exact sum_congr rfl fun _ _ => mul_comm _ _
-#print axioms secondLaw
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

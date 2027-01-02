@@ -28,6 +28,5 @@ theorem pooled {ι : Type} (s : Finset ι) {k : Fin 3} {t n : ℕ}
   exact sum_nonneg fun i _ => le_trans
     (sum_nonneg (fun a _ => ite_nonneg (nn' i a) le_rfl)) ((Q i).base .start)
 
-#print axioms pooled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -64,8 +64,4 @@ theorem debit_resume (out : Done l s t a) (no : status s a = 0)
   unfold offerCost credit
   omega
 
-#print axioms debit_positive
-#print axioms debit_terminal
-#print axioms pad_resume
-#print axioms debit_resume
 end Alias29.U2752.LogCap.OwnerWalk

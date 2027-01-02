@@ -46,9 +46,6 @@ theorem OfferAt.allowed (a : OfferAt p s) : permitted (.leaf p) (query s) := by
     change _ = p.2.1.val + 1024 * (p.2.2.1.val + 512 * p.2.2.2.val)
     omega
 
-#print axioms OfferAt.move
-#print axioms Front.offers
-#print axioms OfferAt.allowed
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 
 namespace Alias29.U2752.LogCap.OwnerPass
@@ -109,6 +106,4 @@ theorem Ready.goodBody (loc : OfferAt p s) (ready : Ready l s) (h : Hash) :
   exact ⟨v,_,goodTrans _ _ _ _ _ _ _ _ first ⟨body,[],(drySteps body run).2,by simp⟩,
     by omega,fun no => by have := cheap no; omega,r⟩
 
-#print axioms enterGood
-#print axioms Ready.goodBody
 end Alias29.U2752.LogCap.OwnerPass

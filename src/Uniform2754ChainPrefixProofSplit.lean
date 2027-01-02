@@ -10,7 +10,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Coarse
 variable {b u : ℕ} {g : Fin n → Status} {w : Window}
 
@@ -49,7 +48,6 @@ theorem moveBound (w : Window) (n a i t r : ℕ)
     w'.x+w'.y+w'.z ≤ min (n-i) (r+a-i) := by
   simp only [Mixed.move]
   omega
-#print axioms splitPrice
 end Mixed.Coarse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

@@ -68,11 +68,4 @@ theorem heights : ∀ k : Fin 4,
     repeats k 0 + 1 = 4 + (col k).val + (row k).val ∧
     ∀ l : Fin 4, shallow k l + 1 + repeats k l.succ = limit l := by decide +kernel
 
-#print axioms room
-#print axioms before_handoff
-#print axioms advance
-#print axioms finish
-#print axioms coverage
-#print axioms parameters
-#print axioms heights
 end Alias29.U2752.Verifier.PathBudget

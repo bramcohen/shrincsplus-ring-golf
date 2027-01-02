@@ -58,9 +58,6 @@ theorem remain (t : Fin n → Status) (S : Finset (Fin n)) :
   have h := sum_sdiff sub (f:=fun i => raw d g r t i l)
   rw [e] at h
   omega
-#print axioms cell_eq
-#print axioms stat_pair
-#print axioms remain
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

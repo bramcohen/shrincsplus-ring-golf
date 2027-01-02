@@ -115,6 +115,4 @@ theorem bound (h : Hash) (sig : Wire.Sig2752 k) (kind tree : Word) (n : ℕ)
       · rw [Parent.budget, Sibling.cycles, if_neg split]
         exact le_trans (Nat.le_add_right _ _) (le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _))
 
-#print axioms instructions_le
-#print axioms bound
 end Alias29.U2752.Verifier.PathFold

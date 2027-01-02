@@ -134,8 +134,6 @@ theorem quadFront_early (g0 g1 : Pattern → Cut → ℤ) (g2 : List Bool → �
   rw [quad_reduce bank9 bank7,early_mass,early_cut,early_square,eval_nil,add_zero]
   simp only [quadFront,returned,eval,List.map_map,Function.comp_def]
 
-#print axioms quadFront_early
-
 theorem late_cut : cutCosts (bank5.val (0,0)) bank3.val = firstByCut := by decide +kernel
 theorem late_square : squareMasks (bank5.val (0,0)) bank3.val = [] := by decide +kernel
 
@@ -146,8 +144,6 @@ theorem quadFront_late (g0 g1 : Pattern → Cut → ℤ) (g2 : List Bool → ℤ
   rw [quad_reduce bank5 bank3,late_mass,late_cut,late_square,eval_nil,add_zero]
   simp only [quadFront,returned,eval,List.map_map,Function.comp_def]
 
-#print axioms quadFront_late
-
 theorem left_mass : massRows (bank5.val (0,1)) bank3.val = sideReturned := by decide +kernel
 theorem left_linear : linearMasks (bank5.val (0,1)) bank3.val = [] := by decide +kernel
 
@@ -157,8 +153,6 @@ theorem sideFront_left (g0 : Pattern → Cut → ℤ) (g1 : List Bool → ℤ) :
   rw [side_reduce bank5 bank3,left_mass,left_linear,eval_nil,add_zero]
   simp only [sideFront,sideReturned,eval,List.map_map,Function.comp_def]
 
-#print axioms sideFront_left
-
 theorem right_mass : massRows (bank5.val (1,0)) bank3.val = sideReturned := by decide +kernel
 theorem right_linear : linearMasks (bank5.val (1,0)) bank3.val = [] := by decide +kernel
 
@@ -167,8 +161,6 @@ theorem sideFront_right (g0 : Pattern → Cut → ℤ) (g1 : List Bool → ℤ) 
     runSlots [5,4,3,2] (1,0) (fun p v d => g0 p v + (d:ℤ)*g1 (bits p)) := by
   rw [side_reduce bank5 bank3,right_mass,right_linear,eval_nil,add_zero]
   simp only [sideFront,sideReturned,eval,List.map_map,Function.comp_def]
-
-#print axioms sideFront_right
 
 theorem firstByCut_forget (g : Pattern → ℤ) :
     eval firstByCut (fun z => g z.1) = eval costPatterns g := by

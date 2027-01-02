@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace RawGroups
 theorem extend (v : Fin n → ℚ) (lo : ∀ i,1/2048  ≤  v i) (d b : ℕ) :
     orderedCost univ v d * SheetMass.freshCount (n-d) b  ≤  orderedCost univ v (d+b) := by
@@ -77,8 +76,6 @@ theorem collective (S : Finset (Demand n)) (u : Pattern) (eq : ∀ xs∈S,code x
       unfold total orderedCost subsetCost
       rw [sum_product,mul_sum]
       simp only [sum_const,nsmul_eq_mul,card_univ,Fintype.card_perm,Fintype.card_fin]
-#print axioms extend
-#print axioms collective
 end RawGroups
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

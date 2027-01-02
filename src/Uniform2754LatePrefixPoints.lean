@@ -69,8 +69,6 @@ theorem reactivation (k : Fin 3) {r t : ℕ} (lo : 1 ≤ r) (time : r ≤ t) (hi
   exact mul_nonneg (probNN _) (mul_nonneg (Nat.cast_nonneg _)
     (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)))
 
-#print axioms firstActivation
-#print axioms reactivation
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

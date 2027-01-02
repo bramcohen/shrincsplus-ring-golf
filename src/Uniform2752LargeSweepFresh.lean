@@ -61,6 +61,5 @@ theorem first_witness (owner : Y → Fin width) (hx : omitSite < width) (hy : ds
   | nil => simp
   | cons a hs ih => exact mul_nonneg (step a) ih
 
-#print axioms first_witness
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

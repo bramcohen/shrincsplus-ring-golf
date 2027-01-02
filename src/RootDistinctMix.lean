@@ -45,6 +45,5 @@ theorem pool (μ : Law I) (ν : Law K) (v : J → I → ℚ) (n : ℕ)
       (pos (hp k j) (hf k j) _ _)))
   · next h =>
       exact (binary l j h).trans (mono ν fun k => pair (hp k l) (hp k j) (hf k l) (hf k j) n)
-#print axioms pool
 end
 end Short2755.Primary.RootGame.Distinct

@@ -70,6 +70,4 @@ theorem independentParts (p : Trials q T H → ℚ)
   exact e.trans_le (mul_le_mul (lm s) (rm s) (umean_nonneg (hr s))
     ((umean_nonneg (hl s)).trans (lm s)))
 
-#print axioms extensions
-#print axioms independentParts
 end Short2755.Primary.PairJoint

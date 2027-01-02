@@ -177,7 +177,4 @@ theorem truncate17 (w : Row) (hw : w ∈ tightTable) :
     Ledger.total w price ≤ partialBill w price 17 + (1/10000000) * (part true w).m :=
   ⟨payCut w hw allCaps id (fun _ _ _ => le_rfl) (by norm_num) seventeen,
    payCut w hw allCaps price (fun _ _ hy => Flex.fullIncrement hy) (by norm_num) seventeen⟩
-#print axioms truncate17
-#print axioms allCaps
-#print axioms truncate16
 end Short2755.Primary.Grid.Join.CoverageSplit.Rare

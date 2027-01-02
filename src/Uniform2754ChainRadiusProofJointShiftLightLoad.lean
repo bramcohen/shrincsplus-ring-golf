@@ -14,47 +14,30 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
-
-
-
-
-
-
 
 open _root_.AgeWords
 
-
 open Paired.RapidRank
 
-
 namespace Later
-
 
 def rootCost (R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (l : ℕ) :=
   walk 5 (Event.width i) q (fun h _ w => WideFinal.invoice 5 R i q d h false w) 7
@@ -105,7 +88,6 @@ theorem load (D : Books) (H : Thresholds) (t : Fin 28)
     (h : measured t ≤ ∑ p ∈ range 8, flightStage D H t p) :
     measured t ≤ ∑ p ∈ range 8, stage D H t p := by
   simpa only [stageEq] using h
-#print axioms load
 end Later
 end Reuse
 end

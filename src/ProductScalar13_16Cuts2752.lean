@@ -120,7 +120,4 @@ theorem scalarRootBound_13_16 :
 
 end
 
-#print axioms cellScalar_ok_13_16
-#print axioms fullRadius_13_16
-#print axioms scalarRootBound_13_16
 end Uniform2754.ChainDetailed.Product

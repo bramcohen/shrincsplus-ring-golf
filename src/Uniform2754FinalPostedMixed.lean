@@ -59,7 +59,5 @@ theorem postedFundedGame {bound x y deep : ℚ} (route : Final2754.Route bound)
     actual ≤ ENNReal.ofReal (((Q:ℚ)*(1/2^127)):ℝ) := by
   obtain ⟨_,fit,ok⟩ := route.funded ⟨paired,Ordinary2754.timed26 postedChoose retained others,high⟩ oc dc pool
   exact postedCombined keys fail u adv Q n actual fit ok low hi hn law bridge
-#print axioms postedFundedGame
-#print axioms postedCombined
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

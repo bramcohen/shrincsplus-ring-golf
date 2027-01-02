@@ -95,9 +95,4 @@ theorem search_det_paid (B : Books l Inv) (h : Hash)
   obtain ⟨n,t,k,dn,mn,o,iv,p,tr,f,b⟩ := search_det_frame B h at0 inv sh
   exact ⟨n,t,k,_,dn,mn,o,iv,p,tr,f,by omega,b⟩
 
-#print axioms step_paid
-#print axioms search_det_paid
-#print axioms search_det_frame
-#print axioms frame_prefix
-#print axioms search_frame_of_rules
 end Alias29.U2752.LogHeap.Logical.Traverse

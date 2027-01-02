@@ -40,6 +40,5 @@ theorem encoded_step (k : Fin 3) (a : Bucket q) (r : Ticket)
     rfl
   · simp only [if_neg hb,encode,dif_neg hb]
 
-#print axioms encoded_step
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

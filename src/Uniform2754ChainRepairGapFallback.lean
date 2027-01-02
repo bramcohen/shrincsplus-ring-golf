@@ -43,7 +43,6 @@ theorem rankLoose (lo : ∀ e a r,0 ≤ T e a r)
       (fun _ _ => sum_nonneg fun _ _ => pos ..) (mem_univ x)
   rw [sum_const,nsmul_eq_mul,Fintype.card_piFinset,Nat.cast_prod]
   exact mul_le_mul_of_nonneg_right (prod_le_prod (fun _ _ => Nat.cast_nonneg _) (fun a _ => mass a)) nn
-#print axioms rankLoose
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

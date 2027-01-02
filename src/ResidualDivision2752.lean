@@ -304,7 +304,4 @@ theorem runSelected (block : CodeAt image base code) (here : s.pc = base)
   exact ⟨t, steps, out, qr, (out.regs .x13 (by decide)).trans a,
     (out.regs .x14 (by decide)).trans b⟩
 
-#print axioms run
-#print axioms runQuotient
-#print axioms runSelected
 end Alias29.U2752.RankDivision

@@ -65,6 +65,4 @@ theorem column (h : Hash) (l : Site d j i n s) (r : Site d j i n t)
   · intro k hk a hit
     exact keep a (hit.large (path_room l hj)) (run.written k hk a (hit.move beg.l))
 
-#print axioms path_room
-#print axioms column
 end Alias29.U2752.Signer.Scan.RingRows.Twin

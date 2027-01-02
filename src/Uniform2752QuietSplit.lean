@@ -66,7 +66,5 @@ theorem choice_sum (Mp : Finset K) (d : P) (g : K → P → ℚ) :
   rw [prod_ite_mem, univ_inter] at this
   exact this.symm
 
-#print axioms prod_split
-#print axioms choice_sum
 end
 end Uniform2754.ChainDetailed.Product

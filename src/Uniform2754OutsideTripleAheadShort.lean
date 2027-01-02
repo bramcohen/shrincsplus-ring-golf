@@ -48,6 +48,5 @@ theorem assignedMark {i : Fin n} {v : Names n} (hi : i ∈ Prefix.named v)
   · exact ⟨1,1,le_rfl,a.2.1 rfl⟩
   exact ⟨_,_,(shapes v.1).2.1,a.2.2 rfl⟩
 
-#print axioms separate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Ahead

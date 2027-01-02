@@ -49,7 +49,6 @@ theorem upper (h : Paired.History2754Arrival.domain 8 g) (m : Mask) (u : ℕ) (r
   rename_i no
   rw [mul_zero]
   exact le_of_eq (Classical.byContradiction fun z => no (permits z))
-#print axioms upper
 end Early
 end Cohorts
 end Seam.PhysicalSum.Bands

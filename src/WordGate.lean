@@ -110,6 +110,5 @@ theorem digitTest (s : Index) (w : Fin q → Word) (a : Word) :
     · exact .inl ⟨j,f⟩
     · exact .inr ⟨j,p,b⟩
 
-#print axioms digitTest
 end
 end Short2755.Primary.Trio.Track.Block

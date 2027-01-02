@@ -94,7 +94,6 @@ private theorem select_tree (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
     rw [eq] at g
     exact ⟨_,(r.trans q).trans v,g.trans rfl,y,b,z,m⟩
 
-
 structure Dispatched (h : Height) (s t : MachineState) : Prop where
   tree : ∃ u, Ready h u t ∧ u.getReg .x2 = 0x18d0 ∧ u.getReg .x1 = h.link ∧
     u.getReg .x11 = s.getMem 4320 ∧ u.getMem 0x18f8 = 0 ∧
@@ -123,13 +122,4 @@ theorem dispatchInstalled (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
     (g _).trans pad,fun a ne => (g a).trans (m a ne)⟩⟩,
     v,e,k,ready,x.trans b,(y.trans pos).trans ((g 4320).trans (m 4320 (by decide))).symm⟩
 
-#print axioms select_at
-#print axioms call_at
-#print axioms call_tree
-#print axioms first
-#print axioms second
-#print axioms third
-#print axioms select_tree
-#print axioms dispatch
-#print axioms dispatchInstalled
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

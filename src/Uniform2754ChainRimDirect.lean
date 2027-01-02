@@ -67,6 +67,5 @@ theorem direct {choose : Guide} {Y : Band → Tables} (h : Audit choose Y) :
   exact tariffs _ _ _ _ _ (by simpa using hi)
     (h j hj i n lo hi d a g well m hm r hr tr act z hz endA pay tagOk)
 
-#print axioms direct
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

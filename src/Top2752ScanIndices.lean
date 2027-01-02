@@ -217,10 +217,4 @@ theorem retry_smallLR {x : Half} (h : FirstIndices (.retry x)) :
   flatten_smallLR _ _ _ h.2.1 (flatten_smallLR _ _ _ h.1
     (fun _ _ he => absurd he List.not_mem_nil))
 
-#print axioms fillP_indices
-#print axioms nextP_indices
-#print axioms firstPass_indices
-#print axioms firstPass_with_indices
-#print axioms retry_smallLR
-
 end Alias29.U2752.Top.Mem

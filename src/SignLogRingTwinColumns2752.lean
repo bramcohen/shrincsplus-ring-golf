@@ -70,6 +70,4 @@ theorem columns (h : Hash) (l : Site d j 0 n s) (r : Site d j 0 n t)
         exact hit
       · exact next.keep z (hit.large (path_room l hj)) (prev.hit c (by omega) k hk z hit)
 
-#print axioms empty_charge
-#print axioms columns
 end Alias29.U2752.Signer.Scan.RingRows.Twin

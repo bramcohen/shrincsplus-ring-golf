@@ -452,7 +452,4 @@ theorem Returned.keep (b : Returned m h s u t v z a w n p i) (q : Word)
   exact (PendingRead.insertion_keeps b.append.table b.append.inserted q outside
     (by rw [b.choice.frame]; exact ne) (by rw [start,slot]; exact away)).trans (b.choice.keep q state)
 end
-#print axioms Found.words
-#print axioms Found.emit
-#print axioms Returned.keep
 end Alias29.U2752.HT3.Launch.Group.Lazy

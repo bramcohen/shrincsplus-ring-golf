@@ -62,5 +62,4 @@ theorem Growth.bound (h : Growth φ r v) (p : 0 ≤ φ) (nn : ∀ i, 0 ≤ v i)
     refine le_trans ?_ (mul_le_mul_of_nonneg_left ih pos)
     linarith only [h.shift p k le c, mul_le_mul_of_nonneg_right cap (thin_nn p nn k c)]
 
-#print axioms Growth.bound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

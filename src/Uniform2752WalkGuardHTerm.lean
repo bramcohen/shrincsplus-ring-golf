@@ -21,5 +21,4 @@ theorem hterm_le (W : Occupancy) (q a b k i g0 F G0 n t : Nat) (hG : G0 ≤ g0) 
         (min t 1 + 1) * (foldPoly W q a b k i g0 F G0).coeff (n - t))
     (fun _ _ => Nat.zero_le _) (Finset.mem_range.mpr (by omega))
 
-#print axioms hterm_le
 end WarmCore.Intake.Light

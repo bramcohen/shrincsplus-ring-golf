@@ -39,7 +39,6 @@ theorem weight_pos {a : Bank} (ha : a.valid) (w : Window) : 0 < weight a w := by
   unfold weight
   positivity
 
-
 theorem ratio_safe {a d : Bank} (ha : a.valid) (hd : d.valid) : (ratio a d).safe := by
   obtain ⟨_,hy,hz,_,_,hr⟩ := hd
   obtain ⟨hx,hy',hz',_,hq,hr'⟩ := ha
@@ -97,5 +96,4 @@ theorem weight_move {d : Bank} (hd : d.valid) (n j s t : ℕ) (w : Window) :
     · exact le_rfl
   · exact (premium_pos (zero_lt_one.trans_le hr) _).le
 
-#print axioms weight_move
 end Uniform2754.LateProduct

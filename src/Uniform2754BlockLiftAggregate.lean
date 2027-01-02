@@ -46,8 +46,6 @@ theorem small_pairs :
     (∑ d ∈ range 6, min (12+1) (8-d)) = 33 ∧
     (∑ d ∈ range 6, ∑ m ∈ range (d+1), min (m+1) 2 * min (12+1) (8-d)) = 163 := by
   decide +kernel
-#print axioms aggregate
-#print axioms small_pairs
 
 end
 end Alias29.U2754.BlockLift

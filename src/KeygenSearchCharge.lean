@@ -101,7 +101,4 @@ theorem charge (actual early : Ω → Nat) (good : Ω → Prop)
   · rw [if_neg h, if_pos (rare ω h), zero_add, one_mul]
     exact (pow_le_pow_right₀ (blockRate_one _) (cap ω h)).trans twoPass_price
 
-#print axioms exceptional_le
-#print axioms twoPass_eq
-#print axioms charge
 end Uniform2752.Top

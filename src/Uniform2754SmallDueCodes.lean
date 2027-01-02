@@ -73,7 +73,6 @@ theorem smallKeys (u : ℕ) (d : Fin 4) (h : Paired.History2754Arrival.domain 7 
   have dark : (g j).live=false := by
     simpa [afterwards,Status.after,plain,Choice.shape] using off
   exact ⟨code d (g j),classified (h j) dark,(priceCode u d m).symm⟩
-#print axioms smallKeys
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

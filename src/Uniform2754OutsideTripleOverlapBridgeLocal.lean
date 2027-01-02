@@ -24,6 +24,5 @@ theorem shortLocal (hb : b ≤ 1) (lo : 9 ≤ u) (hi : u ≤ 11)
   rw [←eq]
   exact FrameOf.siteUnique hx.2.2 hy.2.2
 
-#print axioms shortLocal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Bridge

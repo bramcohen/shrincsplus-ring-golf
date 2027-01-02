@@ -70,6 +70,4 @@ theorem first (e : Installed h t) (a : Menu.AtSeek h s t) (q : Hash) :
   have req : Request h x (fun _ => 0) 2 := ⟨init.kept keep,by decide,by omega,here,ptr⟩
   exact (Prefix.steps down keep).finish (req.service q)
 
-#print axioms Request.service
-#print axioms first
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap.Seek

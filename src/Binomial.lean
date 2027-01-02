@@ -64,6 +64,5 @@ theorem tail (f : A → ℕ) (j k : ℕ)
   by_cases hi : i ∈ s
   · simpa only [factor,hi,if_true] using cap
   · simp [factor,hi,umean_const]
-#print axioms tail
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Rare

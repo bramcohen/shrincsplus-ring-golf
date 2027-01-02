@@ -70,7 +70,4 @@ theorem localSize (P : Point) (s : Place) : Fintype.card (Choice P s) =
     rawMass s * (P.h * 64 * 2^46 * 255^15 * P.T * 16773) := by
   simp only [Choice,MapP.Label,Aux,Route,Ranks,rawMass,Fintype.card_prod,Fintype.card_fin]
   ring
-#print axioms layout
-#print axioms cardinality
-#print axioms localSize
 end Alias29.U2754.DigestP

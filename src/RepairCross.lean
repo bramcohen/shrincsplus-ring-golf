@@ -52,6 +52,5 @@ theorem repairSplit :
   intro q _
   by_cases e : dest i p = dest i q <;> simp [e,plus] <;> ring
 
-#print axioms repairSplit
 end
 end Short2755.Primary.FullGuard

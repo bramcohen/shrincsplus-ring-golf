@@ -59,7 +59,4 @@ theorem models_charged (k : Fin 3) (f : Fin 8)
   exact models_pair A B (nextShape k f n c t ds) le (agree := agreeAt ((moduli k).get f))
     (fun l r => charged_join k f l r n le chg) loc mh jh pos cap test P S left right
 
-#print axioms models_square
-#print axioms models_upgrade
-#print axioms models_charged
 end Alias29.U2752.LogHeap.Logical.Upper

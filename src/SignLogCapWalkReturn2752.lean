@@ -44,5 +44,4 @@ theorem finishOwner (pc : s.pc = (Site.owner l).insertPC+48)
       rfl
   exact (add.trans store).trans jump
 
-#print axioms finishOwner
 end Alias29.U2752.LogHeads.Bucket.Site

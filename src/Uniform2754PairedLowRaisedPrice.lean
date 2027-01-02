@@ -96,8 +96,5 @@ theorem payRaised (h : RaisedChecks) :
 theorem raisedWithin300 (h : RaisedChecks) :
     Ledger2754.charge (smallBill pairedRate) - 2510 ≤ 300 := by
   linarith only [payRaised h]
-#print axioms raisedPrice
-#print axioms payRaised
-#print axioms raisedWithin300
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedLow

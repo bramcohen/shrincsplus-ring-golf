@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
 def dist (y : ℤ) := min y (1024-y)
 def raw (t : Tile) : ℚ :=
@@ -42,7 +41,6 @@ theorem clip {H : Type} {f : FrameOf} {p : Tapes H} {t i j : ℕ} {x y : ℤ} {a
     rw [Nat.log2_lt (by omega),show 10-i=9-i+1 by omega,pow_succ]
     omega
   omega
-#print axioms clip
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -27,6 +27,5 @@ theorem factorPositive (k : Fin 3) {c n d : ℕ} (hc : c < 2)
   · omega
   exact factorsPositive k ⟨c,hc⟩ ⟨n,by omega⟩ lo ⟨d,by omega⟩ hd
 
-#print axioms factorPositive
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

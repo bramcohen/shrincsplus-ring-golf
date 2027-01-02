@@ -106,11 +106,6 @@ theorem four_total_of_delta_at (now : Current) (delta : Fin 28 → ℚ) {S T : �
     ((direct_le_grouped now (Radius.naturalChecked (R := gridUnit) (by decide)) delta zero ok).trans
       (by linarith only [slack])) terminal
 
-#print axioms posted_le_adjusted
-#print axioms four_at_natural
-#print axioms four_total_at
-#print axioms direct_le_grouped
-#print axioms four_total_of_delta_at
 end Bulk
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight

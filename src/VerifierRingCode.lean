@@ -175,19 +175,4 @@ abbrev finish.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨{ RegFile.init with r7 := e2, r28 := e3 }, [(⟨(some (.reg .x5)), 0x428#64⟩, (.bin (.st .b 3) (.bin (.st .b 2) (.bin (.st .b 1) (.bin (.st .b 0) (.ld (.bin .add (.reg .x5) (.c 0x428#64))) (.bin .and (.reg .x7) (.c 15#64))) (.bin .and e0 (.c 15#64))) (.bin .and e1 (.c 15#64))) e3))], [.valid ⟨(some (.reg .x5)), 0x42b#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x42a#64⟩ 1, .valid ⟨(some (.reg .x5)), 0x429#64⟩ 1, .align8 (.reg .x5), .valid ⟨(some (.reg .x5)), 0x428#64⟩ 1]⟩, (.c 0x16e0#64), .fuel, 11, 11⟩
 theorem finish : (symRun { noAlias := true } (block 271 11) (addr 271) 11) = some finish.res := by rfl
 
-#print axioms length
-#print axioms part
-#print axioms first
-#print axioms second
-#print axioms guard
-#print axioms wide
-#print axioms mid1
-#print axioms mid2
-#print axioms mid3
-#print axioms mid4
-#print axioms mid5
-#print axioms last0
-#print axioms last1
-#print axioms last2
-#print axioms finish
 end Alias29.U2752.Verifier.RingDigits

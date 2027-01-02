@@ -142,13 +142,5 @@ theorem Upper.cap (h : x.Upper A) (ha : Monotone A) {k : ℕ}
     (high : A p.out ≤ k) : x.Upper (fun _ => k) :=
   fun _ hs => (h _ hs).trans (pow_le_pow_right₀ rate_bounds.1 ((ha hs).trans high))
 
-#print axioms calls_mono
-#print axioms fixed_upper
-#print axioms Upper.adaptive
-#print axioms Upper.pair
-#print axioms Upper.capped
-#print axioms Upper.tiers
-#print axioms Upper.cap
-
 end Sample
 end Uniform2752.TreeCost

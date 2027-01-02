@@ -68,7 +68,5 @@ theorem aligned_owner (a : Bundle w) (z z' : Pads) :
   obtain ⟨j,_,rfl⟩ := List.mem_map.mp hi
   exact (owner_lookup w a z j).trans (owner_lookup w a z' j).symm
 
-#print axioms merge
-#print axioms aligned_owner
 end
 end Uniform2754.Calls.Wire

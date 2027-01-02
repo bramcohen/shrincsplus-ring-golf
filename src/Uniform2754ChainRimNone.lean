@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
 
 open Signed
@@ -52,7 +51,5 @@ theorem lowerSlot {d : Fin 4} {m : Mask} {x : Row H 8}
   have suf : t.d ∈ Witness.suffix m d := of_decide_eq_true (List.mem_filter.mp mem).2
   exact Nat.le_of_lt (Finset.mem_filter.mp suf).2
 
-#print axioms noMenu
-#print axioms lowerSlot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

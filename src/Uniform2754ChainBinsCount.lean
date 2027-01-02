@@ -75,6 +75,5 @@ theorem high (a : A ⊆ Group.pool s .free) (w : W ⊆ Group.pool s .older) (l :
   rw [←sum_subset (rosterSub a w l) (fun k hk bad => by
     unfold base; rw [forcedZero k hk bad false false (fun _ => 0),zero_mul])]
   exact censusEq .. 
-#print axioms high
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

@@ -23,5 +23,4 @@ def produce (e : supplies r get d xs) : Provides (emitOne r next f) (fun i => (x
       obtain ⟨y,a,u⟩ := advanceOne r get d c xs i x k h e
       obtain ⟨z,m,j⟩ := drive_ok r next get P c.fuel c.position 1 c.buffer c.pending s ([x],y) b a
       exact ⟨(y,z),by simp [emitOne,m,Option.some.inj q],u,j⟩
-#print axioms produce
 end Uniform2754.Calls.Stream

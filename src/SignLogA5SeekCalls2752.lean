@@ -89,9 +89,4 @@ theorem commonRecord {P : MachineState → BitVec 256 → Prop}
   rw [old,eq] at both
   exact ⟨both.1,_,both.2,by simpa using firstCommon s⟩
 
-#print axioms CommonPrefix.trans
-#print axioms commonSteps
-#print axioms commonBuilder
-#print axioms firstCommon
-#print axioms commonRecord
 end Alias29.U2752.SignerLog.HT3Clear

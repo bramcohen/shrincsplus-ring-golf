@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {A U : Finset (Fin n)} {r : Fin n → Run} {E : ℕ → ℕ → ℚ}
@@ -68,7 +67,6 @@ theorem fullReserve (s : ℕ) (h : covers n E) (m : r∈traces A)
   refine le_trans (mul_le_mul_of_nonneg_right (joinedDuties s U m d lc xc) (terminalNN h T _)) ?_
   rw [terminalFee,if_pos p,joinCard u d k lc xc]
   exact le_of_eq (by ring)
-#print axioms fullReserve
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -128,6 +128,4 @@ theorem multiply (code : r.Product im s) :
 
 end Registers
 
-#print axioms Minus.run
-#print axioms Registers.multiply
 end Alias29.U2752.DrawResidual

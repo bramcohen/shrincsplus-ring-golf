@@ -27,7 +27,5 @@ def single8 (q z : ℕ) (b : H → Run) (x : Row H 8) (rule : Rules) (fuel : ℕ
     else retain8 q z b x rule fuel [0,1,2,3]
   | none => retain8 q z b x rule fuel [0,1,2,3]
 
-#print axioms single8
-#print axioms rosterCount
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Draws

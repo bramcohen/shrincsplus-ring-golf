@@ -30,6 +30,5 @@ theorem treeMachine_ok (xs : RowsSpec) (j : ℕ) (e : feedReady w p x h xs j) :
     have hu := readyLength w p x u
     rw [treeMachine,directList,combine,hl,hu]
     exact pairMachine _ _ _ _ _ _ _ _ hl hu (ih _ l) (ih _ u)
-#print axioms treeMachine_ok
 end
 end Uniform2754.Calls.Wire.Opening

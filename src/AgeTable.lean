@@ -36,6 +36,5 @@ theorem ages (r s n j : ℕ) (hr : r<s) (hs : s < 14)
   have d := (bounds (s+1)).2.1
   have u := (bounds s).2.2.2
   omega
-#print axioms ages
 end
 end Short2755.Primary.Trio.Track

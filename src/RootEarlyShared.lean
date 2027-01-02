@@ -51,8 +51,5 @@ theorem decodedScan :
       (observe w T q acc (fun k => digest (a k)) oth strategy (fun _ => id)) :=
   sharedScan ν a F o w T q acc _ oth strategy _ (fun _ => digestGives _)
 
-#print axioms sharedCount
-#print axioms sharedScan
-#print axioms decodedScan
 end
 end Short2755.Primary.RootGame.Counter92

@@ -26,5 +26,4 @@ theorem exact_price : ∀ i : Fin 9,
     chainCycles .sign i = (price i).2 + 215 + 42*ORACLE_QUERY_RISCV_CYCLES := by
   decide +kernel
 
-#print axioms exact_price
 end Alias29.U2752.LeafMark.Fold

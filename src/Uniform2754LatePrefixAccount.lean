@@ -13,7 +13,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {D D' : Finset (Fin n)}
 variable {i : Fin n}
@@ -64,7 +63,6 @@ theorem account (h : Legal k x y tr)
   · intro i hi; rw [owed_next h _ hi]
   · intro i hi; rw [owed_carry same hi]
 
-#print axioms account
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

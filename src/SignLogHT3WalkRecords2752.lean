@@ -80,10 +80,4 @@ theorem Records.congr {s t : MachineState} (mem : t.mem = s.mem) (h : Records s)
   simp only [InList, listStart, listEnd, g] at hp ⊢
   exact h j lo hi p hp b hb
 
-#print axioms InList.source
-#print axioms source_mem
-#print axioms readable
-#print axioms Lists.congr
-#print axioms Records.congr
-
 end Alias29.U2752.SignerLog.HT3Walk

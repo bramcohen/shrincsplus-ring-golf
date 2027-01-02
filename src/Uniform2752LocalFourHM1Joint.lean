@@ -31,8 +31,5 @@ theorem hM1_of_joint {F J L : ℚ} (S : Ledger2752.Sheet) (hS : S.scale = 5713/4
 /-- The note figure of Interior §1 is within the cap. -/
 theorem interior_note_le_cap : (2132570680 : ℚ) / 2^20 ≤ 2034 := by norm_num
 
-#print axioms interiorSum_eq
-#print axioms hM1_of_joint
-#print axioms interior_note_le_cap
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical

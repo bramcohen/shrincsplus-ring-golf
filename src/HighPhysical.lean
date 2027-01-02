@@ -75,6 +75,5 @@ theorem allPass (R : Matrix n) (x : Fin n → Guard) (w : Tape) (g : Guard) :
     intro d hd
     obtain ⟨j,t⟩ := s d hd
     exact ⟨_,⟨j.val,rfl⟩,(e _).mpr j.property,(testEq _ _ _ _ _).mpr t⟩
-#print axioms allPass
 end
 end Short2755.Primary.RootGame.HighTail.Physical

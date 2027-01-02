@@ -40,6 +40,5 @@ theorem relayProbability :
   simp only [relayRate,Gaps,LongMark,Triple,Fintype.card_prod,Fintype.card_fin,
     Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
   exact le_of_eq (by ring)
-#print axioms relayProbability
 end
 end Short2755.Primary.TrioCross

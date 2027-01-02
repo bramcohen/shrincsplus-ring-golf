@@ -68,7 +68,4 @@ theorem singleBound (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ
         t ≤ tier*(q*tape131 .single w)+2/2^160 ∧ e ≤ q*early131 w) :
     p ≤ q * ((999818/10^6)/2^127) :=
   close .single q low high p (fun w hw => fromTransfer hw (inputs w hw)) rates
-#print axioms rounded
-#print axioms allows
-#print axioms singleBound
 end Short2755.Primary

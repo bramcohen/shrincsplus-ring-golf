@@ -74,9 +74,6 @@ theorem actualFour_total {unit : ℕ} (hu : 0 < unit) {D T : ℚ}
     tableCost actualFour ≤ (D + T + 123/1000)/10^6 :=
   localFour26 guide (four_total_at_four hu direct terminal)
 
-#print axioms posted_le_adjusted_four
-#print axioms four_at_natural_four
-#print axioms actualFour_total
 end Bulk
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight

@@ -66,7 +66,6 @@ theorem averaged_second (choose : Guide) (k : Fin 3) (n : ℕ) (d : Fin 4)
     exact fin.trans limit
   exact unit.trans (le_mul_of_one_le_right nn (le_of_not_gt cheap))
 
-#print axioms averaged_second
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

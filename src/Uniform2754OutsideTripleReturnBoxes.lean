@@ -120,8 +120,5 @@ theorem pin_fallback (j : ℕ) (k : Fin 3) (v : Names n) (C : Bucket n → Ticke
     pinCost j k v ≤ charge k (fun a r => fallback (hits j k v a r) (C a r)) :=
   price j k v _ (fun _ _ => with_fallback _ _)
 
-#print axioms three
-#print axioms pin_covered
-#print axioms pin_fallback
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Returns

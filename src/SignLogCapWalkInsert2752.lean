@@ -56,5 +56,4 @@ theorem paidInsert (h : Hash) (pc : s.pc = loc l.seek 90)
   refine ⟨w,run,(headed_pc _ _).trans (append_at l),?_,fr,rc⟩
   exact (headed_x16 data base).trans (by rw [ymod])
 
-#print axioms paidInsert
 end Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair

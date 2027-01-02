@@ -76,7 +76,4 @@ theorem live (h : Ready s 0x5808 0x1010 m n) (first : First (prepared s) m n i j
   refine ⟨t,k+(successCost n i j+1),successCost n i j+1+c,by omega,by omega,live,fun fuel => ?_⟩
   rw [← Nat.add_assoc,(scan.trans next).execute,evalWithAnswerFn_map,exec,charge_charge]
 
-#print axioms Copied.tokens
-#print axioms counts
-#print axioms live
 end Alias29.U2752.HT3.Root

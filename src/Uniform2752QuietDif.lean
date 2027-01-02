@@ -58,6 +58,4 @@ theorem sum_two_mul_range (f : ℕ → ℕ) (K : ℕ) :
     rw [Finset.sum_range_succ, Finset.sum_range_succ, ih, Finset.sum_range_succ]
     exact Nat.add_assoc _ _ _
 
-#print axioms dif_step
-#print axioms sum_two_mul_range
 end Short2755.Primary.RootGame.Alias29.Reentry

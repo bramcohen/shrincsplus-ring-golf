@@ -103,13 +103,5 @@ theorem earlyMass_le {bound : ℚ} (len : fuel ≤ 2^64)
     rw [tape_average]
     exact (Rat.cast_le (K := ℝ)).mpr (paid y.1)
 
-#print axioms prepare
-#print axioms covers_joint
-#print axioms covers_pool
-#print axioms family
-#print axioms addresses
-#print axioms seedIndex
-#print axioms answer
-#print axioms earlyMass_le
 end
 end Alias29.Contest.SaltWire

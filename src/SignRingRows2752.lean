@@ -103,7 +103,4 @@ theorem piece (h : Hash) (hp : s.pc = 0x6a8c) (r : Start d 45 s) :
   obtain ⟨t,a,out⟩ := run h hp r
   exact a.piece out
 
-#print axioms row
-#print axioms run
-#print axioms piece
 end Alias29.U2752.Signer.Scan.RingRows

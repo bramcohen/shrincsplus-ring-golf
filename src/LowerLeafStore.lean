@@ -133,6 +133,4 @@ theorem mark (e : AtMark l s flag d k) (hd : d < chains l) (hk : k ≤ rounds l)
   exact ⟨t,r.trans ut,rfl,fun x hx => MachineState.getReg_setPC.trans (regs x hx),
     dest,effect.value,effect.frame⟩
 
-#print axioms mark
-
 end Alias29.U2752.LowerLeaf

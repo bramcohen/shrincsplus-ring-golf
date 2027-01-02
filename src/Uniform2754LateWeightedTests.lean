@@ -39,6 +39,5 @@ theorem full_members {stop close : Tree} {t : ℕ} (h : fullTest stop close t)
     exact List.all_eq_true.mp (List.all_eq_true.mp sub _ ha) _ hz
   · exact List.all_eq_true.mp h _ hv
 
-#print axioms full_members
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

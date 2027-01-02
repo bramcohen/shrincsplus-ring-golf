@@ -77,8 +77,6 @@ theorem Builder.retained {h : Hash} {l : Layer} {s t : MachineState} {qs : List 
   refine Eq.trans (built.fixed q (.inr (.inr (.inr low)))) ?_
   apply lead.mem <;> rintro rfl <;> exact absurd low (by decide)
 
-#print axioms Builder.retained
-
 theorem lowerReturnsOfRecords (bounds : RecordBounds x.p l) : LowerReturns x d w l y u s := by
   intro launch entry f
   obtain ⟨t,qs,I,build,shared,tree,top,prev,fresh,allow,left,right⟩ :=
@@ -103,6 +101,4 @@ theorem lowerReturnsOfRecords (bounds : RecordBounds x.p l) : LowerReturns x d w
   unfold Retry.allowance
   omega
 
-#print axioms matchModels
-#print axioms lowerReturnsOfRecords
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

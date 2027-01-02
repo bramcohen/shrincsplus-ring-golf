@@ -63,6 +63,4 @@ theorem memory {s t : MachineState} {r : Payload} (c : OwnerRoot.Request s t)
   exact ((query_word 1 le_rfl w hj).symm.trans
     (congrArg (fun q : Query => unpackWord q.2 j) same)).trans (read r j hj)
 
-#print axioms packet_value
-#print axioms memory
 end Alias29.U2752.Verifier.RootWords

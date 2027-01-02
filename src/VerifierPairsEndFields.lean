@@ -86,7 +86,4 @@ theorem ends {a : Accepted} (d : DrawEntry.Data s a) (r : Unpack.Records s w) (h
   simp only [Absorb.allEnds,Absorb.ends,eq,endpoints]
   exact join _ _
 
-#print axioms read
-#print axioms fields
-#print axioms ends
 end Alias29.U2752.Verifier.PairsEnd

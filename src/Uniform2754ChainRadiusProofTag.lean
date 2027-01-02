@@ -66,7 +66,6 @@ theorem taggedNext (h : Tagged b g w) (f : Flow b u g r)
     · intro e; contradiction
     · exact safe_shift f (by decide) (by decide) h.y
 
-
 theorem Tagged.start (h : LegalFits b g w) : Tagged b g w := by
   have a := h.capX.1
   have c := h.capY.1
@@ -90,8 +89,5 @@ theorem Tagged.step (h : Tagged b g w) (x : Bits 4) (l : Labeling m H)
   rw [moveCount h.fit.reach f.idle,h.fit.k] at t
   exact t
 
-#print axioms Tagged.start
-#print axioms Tagged.step
-#print axioms taggedNext
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty

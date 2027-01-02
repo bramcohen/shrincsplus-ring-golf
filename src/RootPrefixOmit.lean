@@ -42,6 +42,5 @@ theorem prefixOmitted (q L N k : ℕ) (hk : k < N) :
   apply expectedValue_congr_of_support
   intro e _
   rw [Xk_iff_XkT,sampleList_length_of_mem _ _ _ hb]
-#print axioms prefixOmitted
 end
 end Short2755.Primary.RootGame.Counter92

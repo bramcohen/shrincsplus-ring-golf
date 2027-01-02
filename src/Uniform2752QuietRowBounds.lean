@@ -100,8 +100,5 @@ theorem pin_bounds {X : Type} [DecidableEq X] (p : X → Path) (S : Finset X) (c
       exact_mod_cast h
     linarith
 
-#print axioms bounds_of_counts
-#print axioms quiet_bounds
-#print axioms pin_bounds
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

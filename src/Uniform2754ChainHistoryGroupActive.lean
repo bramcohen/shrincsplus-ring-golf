@@ -62,7 +62,5 @@ theorem forcedZero (k : Keys u b s) (hk : k ∈ sector u b s A W L)
   cases e : s j <;> by_cases y : (route k j).shape=.dark <;>
     simp [e,y,localCost,normalizedRate] at haveC hj ⊢
 
-#print axioms uniqueQuiet
-#print axioms forcedZero
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Group

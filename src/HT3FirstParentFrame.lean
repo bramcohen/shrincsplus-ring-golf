@@ -13,5 +13,4 @@ theorem CallerFrame.firstParent {u w : MachineState} (p : FirstEntry.Parent u w)
     CallerFrame u w :=
   fun _ b => p.keep _ (b.frame (j := 512) (by decide)) (b.cursor (j := 256) (by decide))
 
-#print axioms CallerFrame.firstParent
 end Alias29.U2752.HT3.Launch

@@ -10,14 +10,11 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
 
 open Signed Wide.History2754.Witness.Repeated
 variable {g : H → Status} {r : H → Choice} {b : H → Run}
   {D : Type} [Fintype D] [DecidableEq D] {A Z : Chart}
-
-
 
 def unitsAt (d : Fin 4) : Status → ℕ
   | .released a _ r m => if poolBase d ≤ a then
@@ -112,8 +109,6 @@ theorem partition (h : Clear g r b) (d : Fin 4) :
     intro x hx y hy; simp at hx hy; rcases hx with rfl|rfl|rfl|rfl <;> rcases hy with rfl|rfl <;> decide +kernel
   exact ok _ a _ z
 
-#print axioms activeStart
-#print axioms partition
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 
@@ -128,14 +123,11 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
 
 open Signed
 variable {g : H → Status} {r : H → Choice} {b : H → Run}
   {D : Type} [Fintype D] [DecidableEq D] {A Z : Chart}
-
-
 
 def Priced (h : Clear g r b) (d : Fin 4) (m : Mask) (s : Selection)
     (f : Mask → ℚ) (n w : ℕ) :=
@@ -189,7 +181,5 @@ theorem directByPrice {choose : Guide} {Y : Band → Tables} (h : Arithmetic cho
   exact paidPlain hu well (by simpa using hi) hr hz
     (h j hj i n lo hi d a g well m hm r hr tr act z hz endA pay tagOk)
 
-#print axioms directByPrice
-#print axioms paidDuty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

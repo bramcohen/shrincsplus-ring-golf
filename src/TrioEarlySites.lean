@@ -128,7 +128,6 @@ theorem reduceDigits (hi : layer i=0) (h : digitGoal (load i)) : earlyGoal i := 
     by_cases hj : j ∈ E <;> simp [raw,hj,assembleWord]
   rw [←eq]
   exact pow_le_pow_left₀ (by positivity) (Nat.cast_le.mpr (uniform i P S E (e (z,a)) hi)) 2
-#print axioms reduceDigits
 end Early
 end Window
 end

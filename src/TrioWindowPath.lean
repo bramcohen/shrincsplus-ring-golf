@@ -110,7 +110,6 @@ theorem windowCount (hi : layer i=0) :
     (lateKeys i B R).card ≤ ∑ j, (keys (u40 (B j)) (owners i B univ)).card := by
   exact (card_le_card (windowCover i B R hi)).trans
     (card_biUnion_le.trans (sum_le_sum fun _ _ => card_image_le))
-#print axioms windowCount
 end Window
 end
 end Short2755.Primary.TrioCross

@@ -29,7 +29,6 @@ theorem Front.actual {x : Paid} {a b d w u z s t i : MachineState} {y : ℕ}
   obtain ⟨o,src,eq⟩ := g.actual moved launch.siblings lower
   exact ⟨moved,o,c,r,src,eq⟩
 
-#print axioms Front.actual
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 
 namespace Alias29.U2752.Verifier.Reference.Selected
@@ -51,5 +50,4 @@ theorem producer_of_fields {s y : MachineState} {a : Accepted} {r : ℕ} {h : Ha
   rw [unique path tail]
   exact one
 
-#print axioms producer_of_fields
 end Alias29.U2752.Verifier.Reference.Selected

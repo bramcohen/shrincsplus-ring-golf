@@ -69,8 +69,4 @@ theorem walk_cycles {c : ExecCost} (run : Meter.Charge 176650 (1935*822) c)
   obtain ⟨bl,cy⟩ := run
   omega
 
-#print axioms root_metered_exit
-#print axioms recovery_metered
-#print axioms walk_metered
-#print axioms walk_cycles
 end Alias29.U2752.Top.Mem.SignerHeap

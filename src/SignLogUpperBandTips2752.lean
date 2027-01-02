@@ -85,10 +85,5 @@ def shallowBand : Band .ht1 9 1 480 512 (double 3) where
       split <;> omega
     · decide
 
-#print axioms plainBand
-#print axioms doubleBand
-#print axioms deepBand
-#print axioms shallowBand
-
 end Alias29.U2752.LogHeap.Logical.Upper
 end

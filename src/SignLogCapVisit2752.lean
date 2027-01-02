@@ -60,6 +60,4 @@ theorem scan (back : CodeAt im 0x1220 restoreCode) (r : Ready entry tree h mark 
   rw [one] at hq
   exact (FixedSegment.steps prep hq.toFixed).weaken (by decide) (by omega)
 
-#print axioms ScanAt.tail
-#print axioms scan
 end Alias29.U2752.LogCap

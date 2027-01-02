@@ -67,7 +67,6 @@ theorem evalLanes_transpose (b A : ℕ) (cold hot quiet : ℕ → ℕ → ℕ)
     refine sum_eq_zero fun j _ => ?_
     rw [if_neg (show ¬ (t ≤ A ∧ i+A ≤ b ∧ j ≤ b-(i+t)) by omega), mul_zero]
 
-#print axioms evalLanes_transpose
 /-- After enforcing the support triangle, only the original p limit
 remains in the hot sum. -/
 def triangleKernel (A : ℕ) (hot quiet : ℕ → ℕ → ℕ)
@@ -116,6 +115,5 @@ theorem evalLanes_triangle (b A : ℕ) (cold hot quiet : ℕ → ℕ → ℕ)
     refine sum_eq_zero fun j _ => ?_
     rw [outside i j (by omega) (by omega), zero_mul]
 
-#print axioms evalLanes_triangle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources

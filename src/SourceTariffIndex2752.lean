@@ -54,7 +54,5 @@ theorem tariffIndex (D a on L masks : ℕ) (B : Tickets) (P T : Prices)
   simp only [mem_range] at hi hy hj
   exact tariffTerm _ _ _ _ _ _ _ _ _ _ _ _ hz (by omega)
 
-#print axioms tariffTerm
-#print axioms tariffIndex
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources.WalkDots

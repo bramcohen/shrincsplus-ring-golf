@@ -12,7 +12,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
@@ -34,7 +33,6 @@ theorem terminal_price (lo : 12 ≤ j) (P : Profile) {D : Finset (Fin n)}
   exact mul_le_mul (decoded_cost legal disc) ((accrued_final _ _).trans z.rank.cost)
     hs (prod_nonneg fun i _ => Nat.cast_nonneg _)
 
-#print axioms terminal_price
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

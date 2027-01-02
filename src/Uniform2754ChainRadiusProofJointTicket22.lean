@@ -62,7 +62,6 @@ theorem chooseEq {n r : ℕ} :
   rw [downEq,downEq,Nat.descFactorial_self,Nat.descFactorial_eq_factorial_mul_choose,
     Nat.mul_div_cancel_left _ (Nat.factorial_pos _)]
 
-#print axioms samePrice
 end Joint
 namespace Joint
 open Bands.Cohorts.ChainRim.Adjusted.Tight MenuDP
@@ -139,7 +138,6 @@ theorem componentEq (m : Fin 16) (p D j a x h r : ℕ)
     ring
   rfl
 
-#print axioms componentEq
 end Joint
 namespace Joint
 open Bands.Cohorts.ChainRim.Adjusted.Tight
@@ -175,7 +173,6 @@ theorem ticketEq (m : Fin 16) (p D j a : ℕ) (hD : D ≤ 8) (ha : a ≤ 6) :
   exact sum_congr rfl fun r hr => componentEq m p D j a x h r hD ha
     (by omega) (by omega) (by rw [mem_range] at hr;omega)
 
-#print axioms ticketEq
 end Joint
 end LatePair
 end Duty

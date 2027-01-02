@@ -229,15 +229,6 @@ theorem gives_up_gate_avg {rate : ℕ → ℚ}
 
 end
 
-#print axioms GateCore.good_table
-#print axioms GateCore.good_free
-#print axioms family_part_core
-#print axioms Gate.toCore
-#print axioms Gate.toAvg
-#print axioms candidate_strong_avg
-#print axioms candidate_strong_avg_locked
-#print axioms candidate_strong_avg_ready
-#print axioms gives_up_gate_avg
 end
 
 end Avg2

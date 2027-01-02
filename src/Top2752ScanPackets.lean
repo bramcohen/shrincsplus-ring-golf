@@ -173,10 +173,4 @@ theorem pair_query (j : Nat) (x y : Node) :
     Top.joinQuery j x y = wireCircuit 1 le_rfl 2 3 0 (j - 2 ^ Nat.log2 j) (8 - Nat.log2 j) 0 [x, y] :=
   rfl
 
-#print axioms header_tip
-#print axioms header_join
-#print axioms tip_packet
-#print axioms nodeHiBit_merkle
-#print axioms pair_packet
-
 end Alias29.U2752.Top.Packets

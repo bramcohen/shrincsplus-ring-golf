@@ -59,6 +59,4 @@ theorem loop {s : MachineState} {b : Nat} (search : Search h p l I) (start : I s
 termination_by slots s
 decreasing_by omega
 
-#print axioms Transfer.slots_eq
-#print axioms loop
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall

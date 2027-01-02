@@ -75,6 +75,4 @@ theorem paid_inputs (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (sa : Salt) (target : ℕ) : SameInputs s (ownerStart v sa a p target) := by
   exact (paid_inputs_guard input live init paid run ring newHigh pick sa target).1
 
-#print axioms paid_inputs_guard
-#print axioms paid_inputs
 end Alias29.U2752.SignerLog.Scan.TargetStages

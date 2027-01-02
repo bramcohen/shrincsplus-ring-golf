@@ -86,8 +86,4 @@ theorem earlyMass_le_of_retry {α S A : Type} [Fintype A] [Nonempty A]
     exact h
 
 end CostBound
-#print axioms average_le_of_split
-#print axioms moment_of_split
-#print axioms tape_average
-#print axioms CostBound.earlyMass_le_of_retry
 end Alias29.Contest

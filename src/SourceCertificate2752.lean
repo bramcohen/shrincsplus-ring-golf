@@ -107,10 +107,5 @@ theorem retain_certificate (h : numeratorCertificate = true) :
     (∑ i : Fin 26, retainedAt i) ≤ 1136 + 123/1000 :=
   retain_of_numerators (certificate_sound h).1 (certificate_sound h).2
 
-#print axioms separateWalk_eq
-#print axioms checkWidths_iff
-#print axioms certificate_iff
-#print axioms certificate_sound
-#print axioms retain_certificate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

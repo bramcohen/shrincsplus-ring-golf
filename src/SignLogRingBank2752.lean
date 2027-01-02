@@ -81,13 +81,4 @@ theorem loaded_radix (input : ShrincsGolf.Input legacy2752.sizes .sign) :
   rw [bank_radix input j (by rw [unpack_len]; exact hj)]
   interval_cases j <;> rfl
 
-#print axioms bank_skip
-#print axioms loaded_window
-#print axioms bank_second
-#print axioms bank_middle
-#print axioms bank_last
-#print axioms bank_guard
-#print axioms bank_radix
-#print axioms loaded_bank
-#print axioms loaded_radix
 end Alias29.U2752.Signer.Scan.Stores.Menu

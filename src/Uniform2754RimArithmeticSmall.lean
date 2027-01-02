@@ -15,5 +15,4 @@ theorem transfer_small_le (c h : ℕ) (small : c+h ≤ 1) :
   · rw [transfer_small.2.2]
     decide +kernel
 
-#print axioms transfer_small_le
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

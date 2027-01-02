@@ -66,7 +66,6 @@ theorem group (hD : D.card=4) (small : ∀ j, m j<4194304) :
   have right : U.card ≤ ∑ c, ((midSet D m c false).card+(midSet D m c true).card) :=
     card_biUnion_le.trans (sum_le_sum fun _ _ => card_union_le _ _)
   exact_mod_cast (card_le_card sub).trans ((card_union_le _ _).trans (Nat.add_le_add left right))
-#print axioms group
 end Early
 end Window
 end

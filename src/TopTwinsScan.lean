@@ -73,5 +73,4 @@ theorem Ready.scan (h : Ready s n) (block : CodeAt im base code) (pc : s.pc = ba
       RegsPreserved [.x16,.x19,.x26] s t ∧ Outcome s t n :=
   h.scan_shared (scanAt block) pc
 
-#print axioms Ready.scan
 end Alias29.U2752.TopTwins

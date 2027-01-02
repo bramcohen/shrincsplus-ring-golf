@@ -71,5 +71,4 @@ theorem padded (half : Bool) (w : Row) (hw : w ∈ tightTable)
     unfold D at hp
     field_simp at hb ⊢
     linarith only [hb,mul_le_mul_of_nonneg_right hp hd.le]
-#print axioms padded
 end Short2755.Joint

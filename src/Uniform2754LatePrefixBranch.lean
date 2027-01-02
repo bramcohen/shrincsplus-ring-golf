@@ -58,5 +58,4 @@ theorem branch_cover {I A : Type} [Fintype I] (l : List A)
     · exact nn i
     · exact le_rfl
 
-#print axioms branch_cover
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

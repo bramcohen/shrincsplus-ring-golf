@@ -45,5 +45,4 @@ theorem select_pair {s : MachineState} {m : Mode} (i : Fin 9) {k : Nat} (hk : k 
     exact (pair.regs r hr).trans (ru r (by simp [changed] at hr; simp [temp, hr]))
   · exact fun a ha => (pair.frame a ha).trans (mu a)
 
-#print axioms select_pair
 end Alias29.U2752.LeafMark.Fold

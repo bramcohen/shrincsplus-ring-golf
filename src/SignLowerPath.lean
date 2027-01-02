@@ -215,8 +215,6 @@ theorem Loaded.finish (cur : Loaded l r 0 p m d s) (valid : Cell (chosen l r 0 p
     · simp only [List.mem_cons,List.not_mem_nil,or_false,not_or]
       exact ⟨a₀,a₁,a₂⟩
 
-#print axioms Loaded.finish
-
 end
 
 /-! From a successful HT2, HT1 or HT0 tree to the corresponding
@@ -317,9 +315,6 @@ theorem to_reveal (pc : s.pc = entry l) (base : s.getReg .x2 = 0x18d0)
       Output l r k p s t := by
   obtain ⟨t,n,c,go,cap,cycles,out,_⟩ := to_reveal_framed pc base hr row path room left right tr table
   exact ⟨t,n,c,go,cap,cycles,out⟩
-
-#print axioms to_reveal_framed
-#print axioms to_reveal
 
 end
 

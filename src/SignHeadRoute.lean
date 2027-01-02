@@ -66,6 +66,4 @@ theorem to_seek_head (live : Live entry q mark (withMemory entry q P) (n+1) (b+1
   · exact (seek.fields _ (by unfold Fields; decide)).trans ht
   · exact (seek.fields _ (by unfold Fields; decide)).trans idx
 
-
-#print axioms to_seek_head
 end Alias29.U2752.Signer.Scan.Attached.Route

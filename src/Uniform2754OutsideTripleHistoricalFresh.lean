@@ -77,7 +77,5 @@ theorem later (h : pins j k a r v)
   have z := separated _ _ (nearFar h) (aliasFar _ _ (outwardOff h out lt hi) e) lt
   omega
 
-#print axioms prior
-#print axioms later
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Historical

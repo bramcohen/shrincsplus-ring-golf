@@ -20,5 +20,4 @@ theorem advanceOne (d c : Cursor V) (xs : List (V × V))
     have l : xs.take i ++ w.1 = xs.take i ++ [x] := congrArg Prod.fst k
     have b := congrArg Prod.snd k
     exact congrArg some (Prod.ext (List.append_cancel_left l) b)
-#print axioms advanceOne
 end Uniform2754.Calls.Stream

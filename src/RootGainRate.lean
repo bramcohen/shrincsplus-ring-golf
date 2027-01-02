@@ -44,7 +44,6 @@ theorem saved {w : Row} (hw : w ∈ tightTable) {x : Raw} (h : Bounds w x)
   apply e.trans
   unfold Shared.t at hc
   linarith only [hc]
-#print axioms saved
 end Short2755.Primary.Flex
 
 namespace Short2755.Primary.RootGame.Gain
@@ -107,6 +106,4 @@ theorem composeAt {w : Row} (hw : 0 < w.lo) {q : ℕ} (hq : w.lo ≤ q)
   unfold combined131 biasFactor at *
   linarith only [h]
 
-#print axioms strongAt
-#print axioms composeAt
 end Short2755.Primary.RootGame.Gain

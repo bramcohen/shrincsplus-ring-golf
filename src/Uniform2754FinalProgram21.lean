@@ -96,7 +96,6 @@ theorem fundedProgram21 {D : Finset Query} (lower : K → ProbComp (Seed D)) (g 
   · intro k _
     unfold observedWin
     exact probEvent_le_one
-#print axioms fundedProgram21
 end JointServices
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

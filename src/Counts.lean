@@ -39,6 +39,4 @@ theorem firstCount : (pool 0).card = 88 := by
 theorem laterCount : (pool 8).card = 80 := by
   rw [bij]
   decide +kernel
-#print axioms firstCount
-#print axioms laterCount
 end Return2049

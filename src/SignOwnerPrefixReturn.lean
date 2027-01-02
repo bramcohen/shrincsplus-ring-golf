@@ -54,7 +54,4 @@ theorem from_prefix (pc : s.pc = h.seek) (a : Active h l r i s) (ctrl : Control 
   exact ⟨v,u,t,draws,b,c,pre,middle,tail,(pre.trans middle).trans tail,out.capacity,
     bound.trans_eq capacity,debit.trans (congrArg BitVec.toNat credit),back⟩
 
-#print axioms Frame.retained
-#print axioms Frame.control
-#print axioms from_prefix
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch.Prefix

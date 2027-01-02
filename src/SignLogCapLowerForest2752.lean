@@ -64,5 +64,4 @@ theorem Forest.linked (f : Forest l a s) (p : Place) (both : Both l a 1 q) :
     Linked p l s (depth p l) q :=
   f.linked_at le_rfl (by rw [index_root]; exact both)
 
-#print axioms Forest.linked
 end Alias29.U2752.LogHeap.Meter

@@ -28,7 +28,6 @@ set_option maxHeartbeats 90000000
 set_option maxRecDepth 90000
 set_option exponentiation.threshold 100000
 
-
 def ordFee0 (p : _root_.Short2755.Primary.RootGame.Alias29.Block) : ℚ :=
   p.μ.ev (fun c => Moment.fee width (p.pre.amount (fun _ => 0) c))
 
@@ -143,9 +142,6 @@ theorem billGridT {X K B I : Type} [Fintype X] [DecidableEq X] [Fintype K] [Fint
   exact ((billOrdinaryT (g.mixture w ν m μ x hw marg) hw0 hle).trans s3).trans
     (mul_le_mul_of_nonneg_left e hr)
 
-
-
-
 variable {B I K : Type} [Fintype B] [Fintype I] [Fintype K]
 
 /-- Fix (A): `fromDrawsOffsetA` with `regular` on `trueDirectFee`, on the actual grid. -/
@@ -234,12 +230,5 @@ theorem fromDrawsOffsetAT (P : _root_.Alias29.U2754.DigestP.Point) (cap heavy li
   rw [hk]
   exact close_arith est reg heavyB limit
 
-
-#print axioms trueDirectFee_le
-#print axioms value_fee_splitT
-#print axioms sumFee_ordFeeT
-#print axioms billOrdinaryT
-#print axioms billGridT
-#print axioms fromDrawsOffsetAT
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

@@ -59,5 +59,4 @@ theorem plain_certificate (n : ℕ) (hs : List ℕ) (A : ℕ) (T : Moments) (u :
   rw [←plain_eq _ _ _ _ _ _ cover sym c h hc]
   exact congrArg List.sum (List.map_congr_left check)
 
-#print axioms plain_certificate
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive

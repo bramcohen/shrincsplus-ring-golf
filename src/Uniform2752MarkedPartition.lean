@@ -52,6 +52,5 @@ theorem capped_middle (k : Fin 3) (extra : Bool) {w t : ℚ} (hw : 0 ≤ w)
   rw [date_partition k extra,mul_sum]
   exact (sum_le_sum localCap).trans budget
 
-#print axioms capped_middle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

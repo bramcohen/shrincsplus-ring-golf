@@ -158,6 +158,4 @@ theorem run (pc : entry.pc = 0x73b4) (ptr : entry.getReg .x22 = 0x70d80) (h : Re
     rw [m, lowerValue, first, same 8 (by decide), same 16 (by decide)] at out
     exact out
 
-#print axioms run
-#print axioms PackedInput.keeps
 end Alias29.U2752.Signer.Scan.Reveal.Opening

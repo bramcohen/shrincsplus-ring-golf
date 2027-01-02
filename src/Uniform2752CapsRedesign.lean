@@ -62,7 +62,4 @@ theorem ht0_joins :
   norm_num at h0 h1 h2 ⊢
   linarith
 
-#print axioms owner_joins
-#print axioms ht0_joins
-
 end Uniform2752.CapsRedesign

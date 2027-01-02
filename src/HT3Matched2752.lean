@@ -122,8 +122,4 @@ theorem run (c : Blocks im b) (pc : s.pc = loc b 240) (pair : PairReady s) (h : 
   obtain ⟨t,k,st,le,done⟩ := f.layout.run c.twins scan
   exact ⟨k,k,t,le,st,insert h f done,k,le,rfl⟩
 
-#print axioms keygen
-#print axioms signer
-#print axioms fresh
-#print axioms run
 end Alias29.U2752.HT3.Matched

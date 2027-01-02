@@ -64,6 +64,5 @@ theorem count_balance (k : Fin 3) (a : Bucket q) (r : Ticket) (b : Fin 11) :
   rw [incoming_eq,arrivals11_eq,following_eq]
   exact flow (active k a r b) (central_run _ _ _) 4 le_rfl
 
-#print axioms count_balance
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

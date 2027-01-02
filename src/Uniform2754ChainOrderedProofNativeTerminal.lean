@@ -13,7 +13,6 @@ open Reentry.Uniform2754.HighSource.Return.OrbitBill
 open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 
-
 open Reentry.Partial Reentry.Uniform2754.HighSource
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 open _root_.Alias29
@@ -88,8 +87,6 @@ theorem bookGridEq (L : Book) (ok : L.valid) (u v : ℕ) (k : Fin 3) (p : Fin 44
   have q : fromBook L = coefficient := by funext p m a b;exact fromBookEq L ok _ _ _ _
   rw [bookGrid,q]
   exact quoteReplay ..
-#print axioms fromBookEq
-#print axioms bookGridEq
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -26,5 +26,4 @@ theorem layout_buffer_word_address_lt {layout : Layout} {sizes : Sizes} {image :
   have h3 : 2 ^ 24 < 2 ^ 64 := by decide
   omega
 
-#print axioms layout_buffer_word_address_lt
 end ShrincsGolf.Riscv

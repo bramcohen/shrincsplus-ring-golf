@@ -71,5 +71,4 @@ theorem convert (e : CoeffEntry m s g) :
     (kept _ (by decide)).trans e.leaves, (kept _ (by decide)).trans e.offset⟩,
     kept, frame, data⟩
 
-#print axioms convert
 end Alias29.U2752.LeafAll

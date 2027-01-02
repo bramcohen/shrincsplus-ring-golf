@@ -4,7 +4,6 @@ import Uniform2754LateWeightedSecond
 allowance with fewer than two slots only increases the bound. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 def bothFee (B : Stage) (s : State) (i n : ℕ) (a : Bool) :=
   if i = B.k then pairFee B s n a false + pairFee B s n a true else 0
 
@@ -71,5 +70,4 @@ theorem activate_sum (ok : A.Good) (gd : D.Good) (le : t ≤ r.last) (h : Valid 
     exact add_le_add le_rfl (double_sum ok gd le h small d
       fun w hw => all w (List.mem_append_right _ hw))
 
-#print axioms activate_sum
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

@@ -178,9 +178,4 @@ theorem Result.degree (r : Result q s u t p f a n) (e : Entry s p f a n) :
   rw [MenuMiss.degree,r.stable e _ (by decide)]
   exact e.degree j hj
 
-#print axioms run
-#print axioms priced
-#print axioms piece
-#print axioms Result.keeps
-
 end Alias29.U2752.Signer.OwnerMenu

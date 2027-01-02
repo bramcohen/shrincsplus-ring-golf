@@ -55,6 +55,5 @@ theorem four_rate (k : Fin 3) (w : Path) (S U : Finset Ticket) {d : ℕ}
   obtain ⟨u,r⟩ := sub x hx
   exact mem_union.mpr (Or.imp (mem x u 24 y) (mem x u 25 (step y false)) r)
 
-#print axioms four_rate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

@@ -102,5 +102,4 @@ theorem dispatch (p : s.pc = 0x621c) (k : Fin 4)
     (sel.regs _ (by decide)).trans base.ret,(sel.regs _ (by decide)).trans base.kept,
     (sel.regs _ (by decide)).trans base.profile, sel.mem.trans (funext base.mem)⟩
 
-#print axioms dispatch
 end Alias29.U2752.Signer.PackPrefix

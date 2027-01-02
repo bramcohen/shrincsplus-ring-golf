@@ -145,7 +145,4 @@ structure Cursor (g : Layout) (s : MachineState) (xs : Items) (i j : Nat) : Prop
   left : s.getReg .x29 = w (g.row i)
   right : s.getReg .x31 = w (g.col j)
 
-#print axioms Entries.append
-#print axioms Data.move
-#print axioms Ready.move
 end Alias29.U2752.TopBatch.Next

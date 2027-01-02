@@ -28,6 +28,4 @@ theorem packed_output (loaded : Uniform2752.Loop.Loaded z m) (hn : n < 2^25)
   have same := salt_of_field (sig := sig) rfl field
   exact ⟨same,suffix_of_salt hn loaded same ok⟩
 
-#print axioms salt_of_field
-#print axioms packed_output
 end Alias29.U2752.SignerLog.CapIssue

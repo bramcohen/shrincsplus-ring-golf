@@ -60,8 +60,6 @@ theorem firstLit {s u : ℕ} (m : startsAt a w s u) (l : s+4≤36) : exposedAt s
   · exact (m.2.2.1 (p.2.2.2 _ m.1 f)).elim
   · exact f.symm ▸ g
   exact (p.2.2.1 (m.2.2.2 _ p.1 f)).elim
-#print axioms firstLit
-#print axioms offsetEq
 end Timing
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

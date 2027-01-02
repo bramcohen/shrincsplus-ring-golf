@@ -62,6 +62,5 @@ theorem moments (t : Tape I) (r : Raw) (y : I → ℚ)
     (mean.trans (mul_le_mul_of_nonneg_left (sub_le_self _ heavy) ha)) diag joint
   refine ⟨positive,cover,mean,add_le_add ?_ (mul_le_mul_of_nonneg_left other (by positivity))⟩
   exact hv.trans_eq (by unfold scatter; ring)
-#print axioms moments
 end
 end Short2755.Primary.RootGame

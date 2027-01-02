@@ -41,6 +41,5 @@ theorem pulseReady (x : Phys) (h : ordinaryTarget x seven) :
   rw [rowEquality _ _ _ _ disj]
   simp only [pulseKernel,if_pos m,atFin,le_refl]
 
-#print axioms pulseReady
 end
 end Short2755.Primary.Trio.Track.Sibling

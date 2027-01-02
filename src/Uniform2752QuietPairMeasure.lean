@@ -91,8 +91,5 @@ theorem pair_hin (p : X → Path) (A B : P → Finset X)
   rw [mul_sum]
   exact sum_congr rfl fun s2 _ => by ring
 
-#print axioms sum_count
-#print axioms pair_fiber
-#print axioms pair_hin
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

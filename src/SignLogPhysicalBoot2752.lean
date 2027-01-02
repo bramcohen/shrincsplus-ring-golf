@@ -109,10 +109,4 @@ theorem rootsOfPhysical (top : PhysicalTop) : returnedRootsGoal :=
 theorem launchOfPhysical (top : PhysicalTop) : launchGoal :=
   launchOfResult (resultOfPhysical top)
 
-#print axioms miss_halt
-#print axioms missResult
-#print axioms resultOfPhysical
-#print axioms bootOfPhysical
-#print axioms rootsOfPhysical
-#print axioms launchOfPhysical
 end Alias29.U2752.LogCap.BootProof

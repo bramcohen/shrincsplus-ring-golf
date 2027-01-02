@@ -237,8 +237,4 @@ theorem kind_skip (mark : Uniform2752.Digest.Mark) (fs : History Place) (a : Bit
       have := (select'_some mark fs a q).mpr ⟨h, e⟩
       rw [n] at this; cases this
 
-#print axioms check'
-#print axioms select'_some
-#print axioms kind_skip
-
 end Alias29.U2752.SignerLog.History

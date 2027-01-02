@@ -70,7 +70,5 @@ theorem easier (h : ∀ k q, q ∈ JoinedPrices.endpoints k → q < 60 → Cappe
     (w : WideChecks) : largeBill (during (scaled bothRate)) * 10^6 ≤ 85 := by
   have a : ShortChecks Capped.proposed := h
   exact le_trans (mixedBill a w) (by decide +kernel)
-#print axioms cheaper
-#print axioms easier
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh

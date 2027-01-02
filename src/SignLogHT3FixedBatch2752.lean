@@ -179,6 +179,4 @@ theorem batch (code : Matched.Blocks im b) (pc : s.pc = loc b 300) (h : Loop.Inp
   obtain ⟨t,ys,c,o,⟨bt,_⟩,bound,price,path⟩ := batchLive code pc h hash
   exact ⟨t,ys,c,o,bt,bound,price,path.fixed⟩
 
-#print axioms batchLive
-#print axioms batch
 end Alias29.U2752.HT3.FixedBatch

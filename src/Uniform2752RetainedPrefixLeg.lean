@@ -55,7 +55,5 @@ theorem leg_rate (a b : Interval) (lt : a.finish < b.start) :
   rw [increment_eq _ _ lt,scale]
   field_simp
 
-#print axioms lag_iff
-#print axioms leg_rate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

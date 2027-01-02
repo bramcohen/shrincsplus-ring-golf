@@ -118,15 +118,5 @@ theorem CallbackAddress.upper {A : Accepted} {h : Tree} (ad : CallbackAddress s 
   match j with
   | 0 | 1 | 2 | 3 | 4 | 5 | _+6 => cases h <;> rfl
 
-#print axioms callbackPair
-#print axioms callbackWords
-#print axioms upperIndex
-
-#print axioms drawLeafSmall
-#print axioms clearHigh
-#print axioms callbackTag
-#print axioms CallbackAddress.packet
-#print axioms CallbackAddress.owner
-#print axioms CallbackAddress.upper
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

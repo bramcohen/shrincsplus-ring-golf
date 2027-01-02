@@ -38,9 +38,5 @@ theorem checked2 : checkTable 2 table2 = true := by decide +kernel
 def table8 : List Target := buildRankTable 8
 theorem checked8 : checkTable 8 table8 = true := by decide +kernel
 
-#print axioms checked0
-#print axioms checked1
-#print axioms checked2
-#print axioms checked8
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

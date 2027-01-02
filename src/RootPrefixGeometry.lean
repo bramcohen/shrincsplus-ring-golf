@@ -121,6 +121,5 @@ theorem factor :
   · obtain ⟨s,hs⟩ := not_forall.mp h
     rw [prod_eq_zero (mem_univ s) (show passBit (16*2^layer i) p B s (R s) (w s) = 0 from if_neg hs)]
     simp [h]
-#print axioms factor
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Rank

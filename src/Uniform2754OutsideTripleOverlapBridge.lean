@@ -113,6 +113,5 @@ theorem count (k : Fin 3) {s m : ℕ} (hs : s+m ≤ 44) (x : Ticket) :
     rw [reads k hs,reads k hs] at u
     exact (hw a ha).symm.trans ((congrArg (fun v => base+encode m v) u).trans (hw b hb))
 
-#print axioms count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Bridge

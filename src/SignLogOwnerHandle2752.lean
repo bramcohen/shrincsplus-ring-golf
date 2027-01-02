@@ -43,7 +43,4 @@ theorem Walks.isolated (walk : Walks h p a c f I)
     Prepared h c f xs start :=
   ⟨caller p,_,s,n,b,walk.ordered sa,⟨init,ctx⟩,pre,zero,size,first_pass_room work credit⟩
 
-#print axioms handle
-#print axioms Heap.isolated
-#print axioms Walks.isolated
 end Alias29.U2752.LogCap.OwnerPass

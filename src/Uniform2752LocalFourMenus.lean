@@ -106,9 +106,6 @@ theorem normalizedBoards1 (size : Fintype.card H ≤ 78) (funded : a.Funded) {ne
   rw [figureScale _ _ _ _ _ _ _ pos]
   exact mul_le_mul_of_nonneg_left total pos
 
-#print axioms amountBound1
-#print axioms certified1
-#print axioms normalizedBoards1
 end BatchData
 end Seam.Pool
 end

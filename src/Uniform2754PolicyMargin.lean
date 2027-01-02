@@ -44,6 +44,5 @@ theorem fifthAndFrozen (s17 : SizeBundle 17) (s18 : SizeBundle 18) (v17 : Values
     (by norm_num) (by norm_num) (by norm_num) le_rfl (by norm_num) (by norm_num)
   norm_num at t ⊢
   exact t
-#print axioms fifthAndFrozen
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Policy

@@ -30,8 +30,6 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
-
 theorem youngTagged (q : ℕ) (y : Marked) (hy : y ∈ (allMarked q).image young) :
     tagged q (Paired.Duty.start y) := by
   obtain ⟨s,hs,rfl⟩ := mem_image.mp hy
@@ -71,8 +69,6 @@ theorem viaRootLe {cap : Charge} {i : Fin 3} {q : ℕ} {d : Fin 4} {T : Table}
   conv_lhs => rw [walk]
   exact sum_le_sum fun _ _ => nextTagged _ _ _ _ _ _ _ _ _ _ _ hw (tableBound ok 6 le_rfl)
 
-#print axioms viaRootLe
-#print axioms viaTableLe
 end Later
 end Reuse
 end

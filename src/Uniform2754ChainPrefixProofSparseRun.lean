@@ -4,7 +4,6 @@ open Finset Contacts Paths _root_.Alias29.Radix
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 12000
 
-
 noncomputable section
 
 def opening (u n : ℕ) (P : PartialPage) :=
@@ -66,8 +65,5 @@ theorem checkBatched (v d : ℕ) (hd : d≤b.val)
     rw [batchedRun]
     exact storeRows (padOK next v) (F:=(F (b.val-(d+1))).1) (G:=(F (b.val-(d+1))).2) ok.2
 
-#print axioms checkRun
-#print axioms checkBatched
-#print axioms openingOK
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse

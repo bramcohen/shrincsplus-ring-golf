@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {J : Type} [Fintype J] [DecidableEq J] {q d e r : ℕ}
 
 theorem shift (v a z p : List J) (hq : p.length ≤ 1)
@@ -62,6 +61,5 @@ theorem byGroup (v a z : List J)
         split <;> omega
       simpa using (List.perm_middle (a:=j) (l₁:=v) (l₂:=a)).symm
 
-#print axioms byGroup
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

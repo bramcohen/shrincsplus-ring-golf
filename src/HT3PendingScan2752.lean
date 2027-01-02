@@ -155,10 +155,6 @@ theorem row (code : Matched.Blocks im b) (pc : s.pc = TopSeek.loc (loc b 141) 24
     span (by rw [ptr,e.cursor]; exact r.ptr) (by rw [endEq,e.stop]; exact stop)
   exact ⟨_,_,(x.trans y).trans st,by omega,eq ▸ post⟩
 
-#print axioms advanced
-#print axioms matched
-#print axioms partners
-#print axioms row
 end Alias29.U2752.HT3.PendingRead
 
 /-! A matched pair fills one frame-2 record and returns to the same
@@ -265,8 +261,4 @@ theorem inserted (v : AtTwo s ra z n) (d : Ready s) (room : z.k < 7183)
       (out.regs _ (by decide)) (out.regs _ (by decide)),
     ⟨mem.arrays d.toArrays,eq.symm ▸ d.smallStep,by rw [eq,ptr]; exact d.cursor⟩,eq⟩
 
-#print axioms table
-#print axioms insertion_keeps
-#print axioms preservation
-#print axioms inserted
 end Alias29.U2752.HT3.PendingRead

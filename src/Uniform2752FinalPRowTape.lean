@@ -46,7 +46,6 @@ theorem header_nn (P : _root_.Alias29.U2754.DigestP.Point) (k : Fin 3) (n : ℕ)
     0 ≤ header P k n H := by
   unfold header
   exact mul_nonneg (ratio_pos P).le (External.header_nn k n H)
-#print axioms header_nn
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P
 
@@ -110,7 +109,5 @@ theorem point (i : I) :
   refine le_trans ?_ (add_le_add (le_max_right _ _) le_rfl)
   rw [←add_div,le_div_iff₀ (by positivity),mul_comm,←add_assoc]
   exact z
-#print axioms headers_ev
-#print axioms point
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

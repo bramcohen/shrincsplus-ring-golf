@@ -136,7 +136,4 @@ theorem batch_indices (T : Leaves) (lo : 2 ≤ j) (hi : j < 412)
   rw [setH,if_pos rfl]
   exact hr
 
-#print axioms links_start
-#print axioms links_advance
-#print axioms batch_indices
 end Alias29.U2752.Top.Mem.SignerHeap

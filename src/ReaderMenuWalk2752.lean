@@ -57,10 +57,4 @@ theorem orderAt {v : Alias29.U2752.Verifier.Unary.Node} (P : Bool → Word)
   simp only [Alias29.U2752.Verifier.RingWalk.ordered,own,other,pickSide]
   rcases e with h|h <;> rw [h] <;> rfl
 
-#print axioms tipNode
-#print axioms Loaded.parentAt
-#print axioms Loaded.siblingAt
-#print axioms pickSide
-#print axioms sideValue
-#print axioms orderAt
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache

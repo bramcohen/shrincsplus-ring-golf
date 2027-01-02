@@ -43,6 +43,5 @@ theorem densityMean [Fintype Msg] :
       rw [←funext e,covMean R a (decode F) (goodGives F o)])
   exact (Rat.cast_le (K:=ℝ)).mp ((ENNReal.ofReal_le_ofReal_iff
     (Rat.cast_nonneg.mpr (averageNN a (L+N)))).mp eq.le)
-#print axioms densityMean
 end
 end Short2755.Primary.RootGame.Counter92

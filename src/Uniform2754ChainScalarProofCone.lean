@@ -49,6 +49,5 @@ theorem Cone.sum {α : Type} [DecidableEq α] (s : Finset α) (f : α → M → 
   | @insert i s hi ih =>
     simp_rw [sum_insert hi]
     exact Cone.add (a _ (mem_insert_self ..)) (ih fun j hj => a _ (mem_insert_of_mem hj))
-#print axioms Cone.mul
 end
 end Uniform2754.ChainScalarProof

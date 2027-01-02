@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 namespace Visits
 open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket
@@ -45,7 +44,6 @@ theorem momentEq (j : Fin 11) (P : Ask) (N k d : ℕ) :
   have multiple {V : Type} [Fintype V] (g : V → ℚ) (r : ℚ) :
       avg (fun v => g v * r)=avg g * r := by rw [avg,avg,←sum_mul];ring
   simp only [uniformPrice,reducedMasks,foldedEq,swap,multiple,momentPrice,moment8]
-#print axioms momentEq
 end Visits
 end Coins
 end

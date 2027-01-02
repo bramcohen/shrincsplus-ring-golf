@@ -225,10 +225,4 @@ theorem run (atPC : entry.pc = 0x229c) (base : entry.getReg .x2 = 0x18d0)
       ⟨l,l,b.trans out.base,?_,f⟩⟩
     rw [answer,if_neg yes,if_neg more]; rfl
 
-#print axioms starts
-#print axioms rows_at
-#print axioms pairs
-#print axioms screen
-#print axioms finish
-#print axioms run
 end Alias29.U2752.Signer.HT0Screen.Capped

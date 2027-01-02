@@ -112,11 +112,5 @@ theorem Chosen.cost_allCounts {Out : Type} {T : Tariff}
   intro t v row frame live
   exact live.add_memory (allCounts.from_rows counts row frame)
 
-#print axioms allCounts.from_rows
-#print axioms Paying.gate
-#print axioms Live.failed_allCounts
-#print axioms Chosen.execute_allCounts
-#print axioms Chosen.cost_allCounts
-
 end Scan
 end Alias29.U2752.Signer

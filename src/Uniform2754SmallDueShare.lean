@@ -49,7 +49,6 @@ theorem fullCompress (h : LegalFits b g w) (x : Bits 4) (i j : Bool) (p : Pick H
     unfold basePrice;split <;> positivity
   exact le_rfl
 
-
 theorem fullShare {p : Pick H} (h : LegalFits b g w) (i j : Bool)
     (v : weight g u b p ≠ 0) (l : populationSize w.k (load p) ≤ Fintype.card H)
     {F : Scalar} {L : Local H}
@@ -61,7 +60,6 @@ theorem fullShare {p : Pick H} (h : LegalFits b g w) (i j : Bool)
         (rebuild w (Fintype.card H) (w.k+load p false+load p true) F) := by
   rw [←sharedEq v (clipped h.toFullFits) l]
   exact avgMono (fun x => fullCompress h x i j p v next)
-#print axioms fullShare
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

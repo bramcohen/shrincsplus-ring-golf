@@ -9,14 +9,10 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
-
 namespace Mixed
-
 
 namespace Packed
 open _root_.Alias29.Radix
-
 
 abbrev Pair := Bool → ℕ
 def old (u b : ℕ) : Pair := fun _ => num u b
@@ -62,8 +58,6 @@ theorem poolEq (u b n k r : ℕ) (h : 0 < den u b) :
     (pool u b n k r).map (fraction (den u b)) = Coarse.grid n u b k r := by
   simp [pool,Coarse.grid,scaledBand h (divisible u b) 0 0,fresh,Fine.quoteRate,Coarse.each]
 
-#print axioms detailEq
-#print axioms poolEq
 end Packed
 end Mixed
 end

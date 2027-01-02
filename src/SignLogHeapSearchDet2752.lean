@@ -218,8 +218,6 @@ theorem FrameDet.head {c : Config} (a : FrameDet l I h Offer Inv c s) :
   obtain ⟨lt,t,k,r,p,q,f,b⟩ := a
   exact ⟨lt,t,k,r,p,q,f.1,b⟩
 
-#print axioms FrameDet.head
-
 theorem plain_det_of {c : Config}
     (w : ∃ c' t k qs, c' = succ l I h c ∧ qs = queries l I h c ∧ lex3 (rank l) c' c ∧
       Real l I Offer Inv c' t ∧ AtRootOffer Offer c' t ∧
@@ -229,8 +227,6 @@ theorem plain_det_of {c : Config}
   obtain ⟨c',t,k,qs,e,q,lt,r,x,p,tr,hf,b⟩ := w
   subst e; subst q
   exact ⟨lt,t,k,⟨r,x⟩,p,tr,hf.weaken (by omega),b⟩
-
-#print axioms plain_det_of
 
 theorem head_det_of {c : Config}
     (w : ∃ c' t k qs, c' = succ l I h c ∧ qs = queries l I h c ∧ lex3 (rank l) c' c ∧
@@ -251,8 +247,6 @@ theorem frame_det_of {c : Config}
   obtain ⟨c',t,k,qs,e,q,lt,r,x,p,tr,hf,b⟩ := w
   subst e; subst q
   exact ⟨lt,t,k,⟨r,x⟩,p,tr,hf,b⟩
-
-#print axioms frame_det_of
 
 theorem det_seek_step_frame (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none)
     (B : Books l Inv) :
@@ -285,8 +279,6 @@ theorem det_seek_step_head (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l 
     (B : Books l Inv) :
     HeadDet l I h Offer Inv ⟨H,.seek,L⟩ s :=
   FrameDet.head (det_seek_step_frame at0 inv sh B)
-
-#print axioms det_seek_step_frame
 
 theorem det_match_step_frame (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l H none)
     (B : Books l Inv) :
@@ -352,8 +344,6 @@ theorem det_match_step_frame (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : S
         ⟨.inl ⟨res,pc⟩,B.missInv H L inv,trivial⟩,(fun _ e => absurd (show H.active = 1 from e) (by have := a.two; omega)),pre,trace,hf.weaken (by rw [Ledger.steps_add]; simp only [body,loopsOnly,Ledger.steps,fixedCost]; omega),?_⟩
       rw [Ledger.steps_add]; simp only [loopsOnly,Ledger.steps,fixedCost]; omega
 
-#print axioms det_match_step_frame
-
 theorem det_match_step_head (a : MatchAt l I H s li ri) (inv : Inv H L) (sh : Shape l H none)
     (B : Books l Inv) :
     HeadDet l I h Offer Inv ⟨H,.matched li ri,L⟩ s :=
@@ -393,8 +383,6 @@ theorem det_tip_step_frame
       cases l <;> decide
     have cost' : k ≤ Signer.Scan.Attached.Route.LowerCall.Tip.drawSteps l + (7 * H.top.recs.length + 30) := cost
     rw [Ledger.steps_add]; simp only [body,Ledger.steps,fixedCost]; omega
-
-#print axioms det_tip_step_frame
 
 theorem det_tip_step_head
     (tipInv : ∀ H L v tw, Inv H L → Inv (H.tipped l v tw) (L.add (body (7 * H.top.recs.length))))
@@ -475,8 +463,6 @@ theorem det_row_step_head
     HeadDet l I h Offer Inv ⟨H,.row,L⟩ s :=
   FrameDet.head (det_row_step_frame advInv hitInv re deep)
 
-#print axioms det_row_step_frame
-
 theorem det_resume_step_frame
     (advInv : ∀ H L, Inv H L → Inv H.popped.advanced (L.add (rowBook H.popped.rowEnd)))
     (hitInv : ∀ H L i, Inv H L → i < H.popped.rowEnd →
@@ -541,8 +527,6 @@ theorem det_resume_step_head
     (re : Real l I Offer Inv ⟨H,.resume n,L⟩ s) (d4 : 4 ≤ H.active) :
     HeadDet l I h Offer Inv ⟨H,.resume n,L⟩ s :=
   FrameDet.head (det_resume_step_frame advInv hitInv re d4)
-
-#print axioms det_resume_step_frame
 
 theorem det_root_row_step_frame
     (advInv : ∀ H L, Inv H L → Inv H.advanced (L.add (rowBook 0)))
@@ -630,8 +614,6 @@ theorem det_root_row_step_head
     (re : Real l I Offer Inv ⟨H,.row,L⟩ s) (one : H.active = 1) :
     HeadDet l I h Offer Inv ⟨H,.row,L⟩ s :=
   FrameDet.head (det_root_row_step_frame advInv hitInv offer re one)
-
-#print axioms det_root_row_step_frame
 
 theorem det_root_resume_step_frame
     (advInv : ∀ H L, Inv H L → Inv H.popped.advanced (L.add (rowBook 0)))
@@ -755,8 +737,6 @@ theorem det_root_resume_step_head
     HeadDet l I h Offer Inv ⟨H,.resume n,L⟩ s :=
   FrameDet.head (det_root_resume_step_frame advInv hitInv offer re low)
 
-#print axioms det_root_resume_step_frame
-
 /-- The root pair of a hit is a function of the heap: two `RootHit` states of one heap hold the
 same `x17` and `x18`. -/
 theorem RootHit.same {I₁ I₂ : Inputs} {t₁ t₂ : MachineState} (r₁ : RootHit l I₁ H t₁)
@@ -790,8 +770,6 @@ theorem step_frame (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer
       · exact det_resume_step_frame B.resAdv B.resHit ⟨pr,inv,sh⟩ d
       · exact det_root_resume_step_frame B.rootResAdv B.rootResHit offer ⟨pr,inv,sh⟩ (by omega)
     | stopped => exact absurd rfl nd
-
-#print axioms step_frame
 
 /-- One nonterminal step preserves the saved words on its actual prefix. -/
 theorem head_step (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H t)
@@ -992,28 +970,5 @@ theorem search_pair (B : Books l Inv) {s₁ s₂ : MachineState} (at₁ : AtSeek
   have o₁ := (stopped_out dn r₁).1
   have o₂ := (stopped_out dn r₂).1
   exact ⟨n,t₁,k₁,t₂,k₂,dn,o₁,o₂,Outcome.sync o₁ o₂,p₁,tr₁,b₁,p₂,tr₂,b₂⟩
-
-#print axioms headPhases
-#print axioms HeadDet.forget
-#print axioms head_det_of
-#print axioms head_step
-#print axioms head_trail_eq
-#print axioms search_det_head
-#print axioms search_det
-#print axioms search_pair
-#print axioms det_seek_step
-#print axioms det_seek_step_head
-#print axioms det_match_step
-#print axioms det_match_step_head
-#print axioms det_tip_step
-#print axioms det_tip_step_head
-#print axioms det_row_step
-#print axioms det_row_step_head
-#print axioms det_resume_step
-#print axioms det_resume_step_head
-#print axioms det_root_row_step
-#print axioms det_root_row_step_head
-#print axioms det_root_resume_step
-#print axioms det_root_resume_step_head
 
 end Alias29.U2752.LogHeap.Logical.Traverse

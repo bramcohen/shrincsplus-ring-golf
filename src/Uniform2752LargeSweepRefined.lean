@@ -30,6 +30,5 @@ theorem sum_fixed (g : X → ℚ) {n : ℕ} (B : Fin n → Refined X Y)
     simp only [Fin.consEquiv_apply,fixedMass,Fin.cons_zero,Fin.cons_succ,← mul_sum,
       ih,← sum_mul,Refined.total,productMass]
 
-#print axioms sum_fixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

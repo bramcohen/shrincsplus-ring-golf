@@ -43,5 +43,4 @@ theorem fits (stress : Bool) (w : Row) (hw : w ∈ schedule stress) : within str
     simp [schedule,Relaxed.relaxedTable,tightTable] at hw <;>
     rcases hw with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     unfold within <;> decide +kernel
-#print axioms fits
 end Short2755.Credit

@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest.Physical
 variable {j i h : ℕ} {y : Ticket}
 
@@ -79,7 +78,6 @@ theorem threshold {b : Bucket n} {xs : List (Cover.Mark (Fin n))}
   unfold size at d
   exact_mod_cast d
 
-#print axioms threshold
 end Forest.Physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

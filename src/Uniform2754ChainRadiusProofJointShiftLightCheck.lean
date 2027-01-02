@@ -29,7 +29,6 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 def countRun (u b q : ℕ) (F : CountFee) (h : Bool) (w : Window) :=
   sumTo (lineCost u b q w h true (incomingWord u b q w) F) (q+1)
 
@@ -57,7 +56,6 @@ theorem countCheckedLe (u b q : ℕ) (F G : CountFee) (h : Bool) (w : Window)
   exact ok ⟨w.k,by omega⟩ ⟨w.x,by omega⟩ ⟨w.y,by omega⟩ ⟨w.z,by omega⟩ hw.1
     ⟨w.ty,by omega⟩ ⟨w.tz,by omega⟩ h hw.2.2.2.2.2.1 hw.2.2.2.2.2.2
 
-#print axioms countCheckedLe
 end Later
 end Reuse
 end

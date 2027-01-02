@@ -110,6 +110,5 @@ theorem average (reserve : ℕ) (nn : ∀ a,0 ≤ W a) (R : short k t r W F) (su
     simp only [u,v,add,stable,one_mul,←mul_sum,←Nat.add_assoc]
     exact remove nn R mem a (by omega) (reserve+load k t r a B)
 
-#print axioms average
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Units

@@ -278,7 +278,6 @@ theorem Origins.onHit {a b : MachineState} (origins : Origins x h A c L l)
   rw [tree] at done
   exact ⟨typed,h,A,c,L,_,_,eq,origins.view live path now scan,keep,roots,reads,done,hit⟩
 
-
 theorem bucketExit {a b e w y z : MachineState} {target B : ℕ}
     (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
@@ -356,5 +355,4 @@ theorem headLane (a : Deep.AtHead h s u n) (row : Stores.Owner.Lazy.Row s 1 n 0)
   · rw [headField a,row.index,row.bit,a.bit]
 end
 
-#print axioms headLane
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

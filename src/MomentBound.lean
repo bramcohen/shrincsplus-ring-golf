@@ -30,6 +30,5 @@ theorem bound (hb : 0 < b) (nn : ∀ j i, 0 ≤ x j i) (w : Row)
     ring
   simp only [add_div] at q e ⊢
   linarith only [q, exactBill μ b x hb, charge, e]
-#print axioms bound
 end
 end Short2755.Primary.RootGame.Moment

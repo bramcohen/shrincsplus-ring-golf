@@ -94,8 +94,4 @@ theorem fixed (j : Fin 3) (sites : Finset Site)
   refine (add_le_add_left h _).trans ?_
   fin_cases j <;> norm_num [exponent, loss]
 
-#print axioms separate_apply
-#print axioms signer_probability
-#print axioms combined
-#print axioms fixed
 end Uniform2752.CarryPath

@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paths
 variable {j : ℕ} {i : Fin 63} {y : ℤ} {xs : Demand n} {A : Family n}
@@ -52,7 +51,6 @@ def viaRank (v : Incoming k n j r A) (d : Plan n k r j i y xs) (V : Fin n → Ve
     stay:=by rw [eq];exact fun a t u l h => markStable (v.stay a t u l (by omega)),
     priced:=le,positive:=fun a => (GapReceipt.tagPos _ _ _ _ _ _).trans (le a)}
 
-#print axioms viaRank
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

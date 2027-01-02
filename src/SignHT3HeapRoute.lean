@@ -152,8 +152,4 @@ theorem Placed.path (hr : r < 412) (hj : j ≤ top r) (h : Placed s (node r j) v
         List.singleton_append, List.map_cons, VT.path]
       exact (ih (by omega) next).push peer
 
-#print axioms Copied.children
-#print axioms route_eq
-#print axioms root_index
-#print axioms Placed.path
 end Alias29.U2752.Signer.Scan.HT3.Opening

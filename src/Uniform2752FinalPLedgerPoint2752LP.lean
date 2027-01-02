@@ -37,6 +37,5 @@ theorem ledger_point2752LP {a dd : ℚ} (total : a+dd ≤ 22400) (hd : dd ≤ 32
     ny := abovePos
     localPrice := fun k n b => (rangeCover k n b).le }
 
-#print axioms ledger_point2752LP
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

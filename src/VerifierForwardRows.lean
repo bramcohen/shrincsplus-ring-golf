@@ -122,5 +122,4 @@ theorem walk (hp : s.pc = 6496) (i : Nat) (hi : i ≤ 46) :
     obtain ⟨u,j,q,c,e,g⟩ := step d hi
     exact ⟨_,_,r.trans q,by omega,by omega,g⟩
 
-#print axioms walk
 end Alias29.U2752.Verifier.Forward

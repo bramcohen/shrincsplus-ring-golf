@@ -36,6 +36,5 @@ theorem diagonalEq (n w h : ℕ) (f : ℕ → ℕ → ℕ → ℚ) :
   · apply sum_congr rfl; intros; ring
   · simp
 
-#print axioms diagonalEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Group

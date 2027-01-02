@@ -50,6 +50,4 @@ theorem Dsol_between (bits : ℕ → ℕ) (hbits : ∀ i, bits i ≤ 1) (I : ℕ
   · exact Nat.add_le_add hseg0.1 (Finset.sum_le_sum (fun i hi => (hterm i hi).1))
   · exact Nat.add_le_add hseg0.2 (Finset.sum_le_sum (fun i hi => (hterm i hi).2))
 
-#print axioms Dsol_apply
-#print axioms Dsol_between
 end Short2755.Primary.RootGame.Alias29.Reentry

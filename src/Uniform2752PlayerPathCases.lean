@@ -48,7 +48,6 @@ open Channel.Live
 open _root_.Alias29.Contest
 open Alias29.U2752.PlayerPath (hits hitPairs pair_count)
 
-
 variable {sz : Sizes} {K : Type} (pg : Programs sz) (sk : SecretKey) (h : Hash)
   (p : Service sz (K × Coord)) (t : Raw sz Bool) (x : K × Coord → Label)
 
@@ -207,8 +206,5 @@ theorem pay_cases {Ω : Type} [Fintype Ω] (n : ℕ) (pg : Ω → Programs sz)
   rw [z] at i
   linarith
 
-#print axioms rask_input
-#print axioms svc_of_descent
-#print axioms pay_cases
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed

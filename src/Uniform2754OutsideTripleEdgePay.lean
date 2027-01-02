@@ -84,6 +84,5 @@ theorem compensate (d g : ℕ) (h : d ≤ 31) (l : d ≤ g) :
     show (13:ℚ)^36 = 13^(36-d)*13^d by rw [←pow_add,Nat.sub_add_cancel (show d ≤ 36 by omega)]]
   field_simp
 
-#print axioms pay
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Edge

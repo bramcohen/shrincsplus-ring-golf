@@ -66,6 +66,4 @@ theorem fold_dom (W : Occupancy) (q a b k i g0 F G0 n : ℕ) (hG : G0 ≤ g0) (h
   rw [← ha]
   ring
 
-#print axioms term_dom
-#print axioms fold_dom
 end WarmCore.Intake.Light

@@ -94,7 +94,5 @@ theorem packedStep (f : Flow b u g r) :
   have e : (flags b g 2 ∩ engaged r).card ≤ (flags b g 2).card := card_le_card (inter_subset_left ..)
   omega
 
-#print axioms packedStep
-#print axioms recover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Release2754

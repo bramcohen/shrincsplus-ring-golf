@@ -42,6 +42,5 @@ theorem gridRead (u b k e l s : ℕ) (hb : b ≤ 7) (hp : k+e+l ≤ 28)
   rw [←matrixShare,modeMatrixRead _ _ _ _ _ _ _ _ _ _ _ _ (by omega) (by decide) t p]
   exact readMode _ _ _ _ _ _ _ _ _ _ (p k (by omega)) (by simp [populationSize,lanes];omega)
 
-#print axioms gridRead
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

@@ -60,6 +60,5 @@ theorem finish (q : ℕ) (lo : 761376 ≤ q) (hi : q ≤ 2^127) (p : ℚ)
   · intro w hw l h
     obtain ⟨I,J,fi,fj,dj,a,x,y,b⟩ := game w hw l h
     exact ⟨I,fi,a,@link I J fi fj dj q a p w (z w) x y (pos w hw) b⟩
-#print axioms finish
 end
 end Short2755.Primary.RootGame

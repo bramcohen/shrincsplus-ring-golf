@@ -123,22 +123,5 @@ theorem Archive.insert (old : Archive l I h H) (f : Rec â†’ Rec) (ix : Option â„
     amendLen,Nat.sub_self]
   exact fresh ext
 
-#print axioms eraseLink
-#print axioms coreAt
-#print axioms Extends
-#print axioms tipCore
-#print axioms pairCore
-#print axioms Born
-#print axioms Archive
-#print axioms Pending
-#print axioms amend
-
-#print axioms Extends.trans
-#print axioms Born.move
-#print axioms Archive.empty
-#print axioms Archive.same
-#print axioms amendLen
-#print axioms amendCore
-#print axioms Archive.insert
 end Alias29.U2752.LogHeap.Logical.Traverse
 end

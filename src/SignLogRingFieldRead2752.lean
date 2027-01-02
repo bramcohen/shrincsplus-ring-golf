@@ -37,7 +37,4 @@ theorem suffix_byte (base : Word) (x : Check.Words s a) (y : Check.Words t a)
   rw [Fields.collect base t ct.alphabet ct.divisor,Fields.collect base s cs.alphabet cs.divisor,fr,md]
   exact seq_byte _ _ _ _ i hi
 
-#print axioms suffix_tail
-#print axioms suffix_bits
-#print axioms suffix_byte
 end Alias29.U2752.SignerLog.Scan.TargetStages.RingDigits

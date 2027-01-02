@@ -96,7 +96,4 @@ theorem walk (q : Hash) (site : Site b r) (pc : s.pc = loc b (r+85))
     obtain ⟨t,zs,_,_,rest⟩ := cont
     exact ⟨t,zs,_,_,.turn pc v st action limit regs kept rest⟩
 
-#print axioms History.run
-#print axioms walk
-
 end Alias29.U2752.OwnerLoop

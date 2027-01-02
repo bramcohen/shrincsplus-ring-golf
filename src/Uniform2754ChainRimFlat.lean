@@ -10,12 +10,6 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
-
-
-
 def refour (x y z w : ℕ) : Fin 4 → ℕ :=
   fun i => if i.val=0 then x else if i.val=1 then y else if i.val=2 then z else w
 

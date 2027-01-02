@@ -35,7 +35,6 @@ theorem repairLedgerBound : TrioCross.amount i (cheaper i) ≤ repairLedger i :=
     exact umean_mono fun R => repairSplit i B R
   · exact le_rfl
 
-#print axioms repairLedgerBound
 end
 end Short2755.Primary.FullGuard
 
@@ -68,6 +67,5 @@ theorem finishFromLedger (q : ℕ) (lo : 761376 ≤ q) (hi : q ≤ 2^127) (p : �
   apply finishFromTraces q lo hi p z pos hz hm d priced _ game
   exact le_trans (add_le_add le_rfl (sum_le_sum fun i _ => FullGuard.repairLedgerBound i)) budget
 
-#print axioms finishFromLedger
 end
 end Short2755.Primary.RootGame.Recover

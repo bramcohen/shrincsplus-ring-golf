@@ -58,8 +58,4 @@ theorem combinedPrice_eq : combinedPrice q ledger T = scanPrice q ledger T := by
   funext fst inc seen w
   simp only [combinedPrice, jointCold_eq, scanPrice]
 
-#print axioms jointMask_eq
-#print axioms jointPlane_eq
-#print axioms jointCold_eq
-#print axioms combinedPrice_eq
 end RetainPacked2752.LaneFold

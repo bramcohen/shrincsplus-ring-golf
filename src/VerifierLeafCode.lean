@@ -68,7 +68,4 @@ theorem Entry.steps {s u : MachineState} {l : Fin 4} {xs : Ends} (e : Entry s u 
     rcases LayerDraw.cases4 l with rfl|rfl|rfl|rfl <;> decide +kernel
   exact symRun_sound setup (LayerDraw.partAt 649 34 (by decide)) u e.pc ok
 
-#print axioms dispatch
-#print axioms prices
-#print axioms Entry.steps
 end Alias29.U2752.Verifier.Leaf

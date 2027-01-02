@@ -680,10 +680,4 @@ theorem fullPass_valid (h : Hash) (T : List (Node × Node × Node)) {a b : Tree}
     obtain ⟨wl, wr⟩ := passAt_retry_wf h T rootShapes.1 rootShapes.2 (firstPass_eq T ▸ hf)
     exact recover_valid h T wl wr e
 
-#print axioms batchDown_done
-#print axioms pickH_valid
-#print axioms rootPick_valid
-#print axioms recover_valid
-#print axioms fullPass_valid
-
 end Alias29.U2752.Top

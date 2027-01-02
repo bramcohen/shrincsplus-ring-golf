@@ -75,6 +75,5 @@ theorem tightTerminal [DecidableEq X] (hu : Width u) (hw : (w.site 0).val < u)
       (∏ j, M j)*tightPrice g sq := by
   exact terminalFrom (t:=g) hu hw old (fun j => tightLaw hu hw (old j) (og j)) sq
 
-#print axioms tightTerminal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.ChainHistory

@@ -87,8 +87,4 @@ theorem from_marks (cache : evalWithAnswerFn h (Top.cached S.toScan sk) = some a
   obtain ⟨t,a⟩ := run entry d shape src
   exact ⟨t,a,a.revealed d shape src marks kept entry.bound⟩
 
-#print axioms Run.trace
-#print axioms Run.piece
-#print axioms from_cache
-#print axioms from_marks
 end Alias29.U2752.Signer.HT3Disclose

@@ -62,6 +62,4 @@ theorem Descriptor.keep {s t : MachineState} (d : Descriptor s)
     (same _ (by decide) (by decide)).trans d.width,
     (same _ (by decide) (by decide)).trans d.modulus⟩
 
-#print axioms initial
-#print axioms Descriptor.keep
 end Alias29.U2752.Verifier.FirstDivide

@@ -21,5 +21,4 @@ theorem actualCoverOfReturned {sk : SecretKey} {m : Message}
   obtain ⟨tree,ret⟩ := found h p pair
   exact ret.stops pair miss
 
-#print axioms actualCoverOfReturned
 end Alias29.U2752.LogCap

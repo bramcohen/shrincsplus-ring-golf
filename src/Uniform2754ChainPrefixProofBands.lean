@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Coarse
 variable {b u : ℕ} {g : Fin n → Status} {w : Window}
 
@@ -60,8 +59,6 @@ theorem fill (h : Tracks b g w) (r : ℕ) (lo : w.x+w.y+w.z ≤ r) (hi : r ≤ n
   simp [recent,atAge] at z v
   omega
 
-#print axioms uniform
-#print axioms fill
 end Mixed.Coarse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

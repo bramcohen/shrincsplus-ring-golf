@@ -79,7 +79,6 @@ theorem modelFit (nr : Sound r) (shape : r.m=1 ∨ r.m=2)
     · simpa only [t,true_and,show flag (T (Z j (x j)))=1 by simp [flag,t],mul_one,
         show flag True=1 by simp [flag]] using other k hk (Z j (x j))
     simp [t,flag,umean_const]
-#print axioms modelFit
 end Early
 end Window
 end

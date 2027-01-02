@@ -65,7 +65,6 @@ theorem selected (old : ∀ j, ∀ x ∈ S j, (p x).site 36=w.site 36 ↔ (g j).
       (indexed l e.keys).injective.extend_apply (fun j => some (stamped w l j)) (fun _ => none) ⟨d,i⟩
     exact Or.inr (Or.inl (by rw [hit];rfl))
   exact Or.inr (Or.inr ⟨mem_image_of_mem _ (mem_univ _),dark⟩)
-#print axioms selected
 end Post
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex

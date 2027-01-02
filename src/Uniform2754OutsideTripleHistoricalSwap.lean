@@ -60,8 +60,5 @@ theorem outwardSend (h : pins j k a r v)
   rw [newRank]
   exact movedSend h out (Paths.ordinary ∘ x.1) (Event.digits r)
 
-#print axioms tradeMean
-#print axioms preservePrefix
-#print axioms outwardSend
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Historical

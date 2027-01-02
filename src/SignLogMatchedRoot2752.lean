@@ -427,8 +427,6 @@ theorem root_paid (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
       · rw [if_neg z4, if_neg z4, t1m, WordMem.setWord32_eq, MachineState.getMem_setMem_ne za]
         rfl
 
-#print axioms root_paid
-
 theorem root_new (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
     (pair : PairReady s) (table : HT3.Matched.Table s n m)
     (near : TopHash.parent s = s.getReg .x6) (low : 0x2060 ≤ (s.getReg .x4).toNat)
@@ -451,7 +449,5 @@ theorem root_new (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
       t.mem = (u.setWord32 d ((TopHash.slot s).truncate 32)).mem := by
   obtain ⟨t,k,u,p,q,b,_,r⟩ := root_paid h pc pair table near low chain cells nodes few dsep
   exact ⟨t,k,u,p,q,b,r⟩
-
-#print axioms root_new
 
 end Alias29.U2752.SignerLog.Scan.PathWindow.Matched

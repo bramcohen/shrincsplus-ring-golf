@@ -53,8 +53,4 @@ theorem History.levels (hist : History q p a L s) (tag : Chain.Header p H)
     · rw [right]
       exact ⟨r,hist.quarterRead tag hr⟩
 
-#print axioms bitIndex
-#print axioms HalfCells
-#print axioms belowHalf
-#print axioms History.levels
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache

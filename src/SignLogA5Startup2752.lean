@@ -52,8 +52,6 @@ theorem missExcludesBoot (pre : Prefix image h either (tailEntry sk m) t n)
   change ¬ ((0x1374 : Word) = 0x11cc)
   decide
 
-#print axioms missExcludesBoot
-
 theorem jointHit : HitData := by
   apply hitOfRecords
   intro sk m h r t n first walk le pre flag
@@ -83,9 +81,6 @@ theorem Returned.keptBoot {p : Alias29.Images.FieldTree.Node × Alias29.Images.F
   obtain ⟨n,_,cap,path,_⟩ := ret.trace
   exact keptChoice ret.chosen cap path ret.pc ret.hit
 
-#print axioms keptChoice
-#print axioms Returned.keptBoot
-
 theorem banksAtBoot {sk : SecretKey} {m : Message} {h : Hash}
     (ok : bootStop (evalWithAnswerFn h (bothRun sk m)).1) :
     StartupBanks (evalWithAnswerFn h (bothRun sk m)).1 := by
@@ -105,8 +100,6 @@ theorem banksAtBoot {sk : SecretKey} {m : Message} {h : Hash}
   rw [state]
   exact kept
 
-#print axioms jointHit
-#print axioms banksAtBoot
 end Alias29.U2752.LogCap.BootProof
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
@@ -123,5 +116,4 @@ theorem startupBanksOfPaid (x : Paid) : StartupBanks x.v := by
   intro q lo _
   exact LogCap.first_mem _ q (by omega)
 
-#print axioms startupBanksOfPaid
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

@@ -80,6 +80,5 @@ theorem retainedEq (u b : ℕ) (s : H → Kind) (P : Finset H) (sw sh : Bool) (d
     by_cases z : retained (runs k) <;> simp [z,columns,raw,rank]
   simp [h,signs]
 
-#print axioms retainedEq
 end
 end Uniform2754.ChainActive

@@ -44,8 +44,6 @@ theorem fusedMove_eq (T : Marked → ℕ) (k : Fin 3) (q p : ℕ) (xs : Batch Ma
     funext s
     rw [fusedScatter_eq,scatter_eq,prefixNat]
 
-#print axioms fusedThree_eq
-#print axioms fusedMove_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

@@ -121,7 +121,4 @@ theorem return_buffer (c : BatchImage im b) (pc : u.pc = loc b 351)
     have := h.room.1
     exact (done.words q valid n52 (by omega)).trans (buf.words q valid n44 n52 away)
 
-#print axioms empty_buffer
-#print axioms reused_buffer
-#print axioms return_buffer
 end Alias29.U2752.TopBatch

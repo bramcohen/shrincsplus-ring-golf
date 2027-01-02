@@ -74,7 +74,5 @@ theorem cellDiag_first {P : Plan} (h : Certified P) (k : Fin 3) (i : Fin 28) :
     exact a
   linarith
 
-#print axioms ordDiag_le_half
-#print axioms cellDiag_first
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

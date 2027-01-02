@@ -49,7 +49,4 @@ theorem Stage.store (a : Stage p l s t)
     exact ⟨Wire.pathField (profile p) (slot (start (profile p) l + q)) _ (ok q hq),
       (lower_strip (p := p) a.table a.path hq).trans (encoded_field _ _ _ _ (ok q hq))⟩
 
-#print axioms StoredPrefix.move
-#print axioms topPrefix
-#print axioms Stage.store
 end Alias29.U2752.Signer.Scan.PathWire

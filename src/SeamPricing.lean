@@ -71,6 +71,5 @@ theorem shortProjection (v : Path) (x : Phys) (h : Trio.exceptional x)
   rw [fee,r,wanted,atEnd]
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (finiteCap _ (targets x h) _ _ d)) (by norm_num)
 
-#print axioms shortProjection
 end
 end Short2755.Primary.Trio.Track.Price

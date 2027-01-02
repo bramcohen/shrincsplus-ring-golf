@@ -64,6 +64,4 @@ theorem finish_full (core : Core l a s) (path : Stack l a s i (d+1))
     exact terminal (.steps run (.next rfl)) (pass_kept keep) stop no (Nat.zero_le _) (by omega)
   · omega
 
-#print axioms finish_leaf
-#print axioms finish_full
 end Alias29.U2752.LogHeap.Meter

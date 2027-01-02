@@ -16,14 +16,10 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
-
 
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
@@ -65,8 +61,6 @@ theorem checkedDelta (now : Current) {D : Forward.RoundedRates.Books}
   refine (warmTotal now ok good).trans (add_le_add (add_le_add le_rfl ?_) le_rfl)
   rw [←surveySum,←sum_add_distrib]
   exact sum_le_sum fun i _ => verified i
-#print axioms warmTotal
-#print axioms checkedDelta
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 

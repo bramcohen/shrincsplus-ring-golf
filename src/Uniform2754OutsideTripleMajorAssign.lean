@@ -108,6 +108,5 @@ theorem assignment (d : deepAt j k 18 a r) (eq : k.val+j = 2) :
   rw [←hc,←xc]
   exact A b
 
-#print axioms assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Major

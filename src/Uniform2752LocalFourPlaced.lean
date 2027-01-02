@@ -112,6 +112,5 @@ theorem placed1 (idle1 : IdleBound1 u g r b) (base : ↥(Assignment.common r b) 
   rw [busyLate d root score A Z B x i]
   exact q
 
-#print axioms placed1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Temperature

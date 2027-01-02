@@ -13,5 +13,4 @@ set_option autoImplicit false
 theorem top_twins_code : CodeAt image 0x5c74 TopTwins.code :=
   codeAt (show CodeAt Signer.image 0x5c74 TopTwins.code from TopTwins.signerLegacy) (by decide +kernel)
 
-#print axioms top_twins_code
 end Alias29.U2752.SignerLog

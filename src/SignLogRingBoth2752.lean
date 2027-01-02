@@ -53,8 +53,4 @@ theorem both_rings (ring : Ring retryExtra old d p n k s) (primed : Primed p a s
     lo hi primed.parameters.caps
   exact ⟨u,v,left,right,l,r,clear_rows eq l r,base.clear l r⟩
 
-#print axioms OfferBase.clear
-#print axioms clear_rows
-#print axioms physical_ring
-#print axioms both_rings
 end Alias29.U2752.SignerLog.Scan.TargetStages

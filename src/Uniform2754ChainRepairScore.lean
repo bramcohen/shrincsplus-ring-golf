@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {U A : Finset (Fin n)} {q z k : ℕ} {E : ℕ → ℕ → ℚ} {P : Ask}
@@ -81,7 +80,6 @@ theorem scripted (h : ∀ k l,0≤E k l) (p : acceptsScripts q z n s E P) : acce
   intro T t
   obtain ⟨Y,v,rfl⟩ := mem_image.mp t
   exact (stripSchedule (mem_filter.mp v).2).1
-#print axioms scripted
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

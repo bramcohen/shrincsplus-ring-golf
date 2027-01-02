@@ -52,8 +52,4 @@ theorem Reply.link_value (e : Reply s t) (rad : t.getReg .x3 = s.getReg .x3) :
   constructor <;> simp [Result.toState_getReg,readLink.res,RegFile.get,E.eval,BinOp.eval,
     e.left,e.right,e.low,e.mid,e.high,rad]
 
-#print axioms reply
-#print axioms Reply.seed_value
-#print axioms Reply.pair_value
-#print axioms Reply.link_value
 end Alias29.U2752.Signer.Scan.RingRows.Twin

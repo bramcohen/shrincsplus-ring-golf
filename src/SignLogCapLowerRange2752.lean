@@ -60,6 +60,4 @@ theorem Prepared.change (a : Prepared s t) (b : Write t u w) : Changed s u w := 
     (a.regs z hz),b.frame.trans a.frame,addr ▸ b.stored,?_⟩
   exact fun x hx => (b.keep x (fun eq => hx (eq.trans addr))).trans (congrFun a.mem x)
 
-#print axioms prepare
-#print axioms Prepared.change
 end Alias29.U2752.TopSeek.Deep

@@ -61,8 +61,6 @@ theorem jointMajor {j r D : ℕ} {v : ℚ} (hv : 0 ≤ v) (hr : r ≤ n)
   exact (h f a c d hac hcd hdn ha hc hd).trans
     (div_le_div_of_nonneg_right (div_le_div_of_nonneg_right
       (Nat.cast_le.mpr (jointLe hr P a c d)) (Nat.cast_nonneg _)) hv)
-#print axioms jointMajor
-#print axioms jointMono
 end PacketCounts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending
@@ -124,8 +122,6 @@ theorem intMajor {j r D : ℕ} {v : ℕ → ℕ} (hv : 0 < v r) (hD : 0 < D) (hr
   intro f a c d hac hcd hdn tag ha hc hd
   exact (h f a c d hac hcd hdn ha hc hd).trans
     (quoteTicksUpper v hr hv hD (rates n a c d))
-#print axioms intMajor
-#print axioms intMono
 end PacketCounts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending
@@ -178,7 +174,6 @@ theorem groupMajor {j : ℕ} (lo : 32 ≤ j) (hi : j < 40) (r : ℕ) (v : Census
   have step := h f p ha (eq.symm ▸ hm) hc r
   rw [profileQuote p k lo hi,eq] at step
   exact step
-#print axioms groupMajor
 end PacketCounts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

@@ -58,8 +58,4 @@ theorem index_range (p : Place) (l : Layer) {n : ℕ} (le : n ≤ depth p l) :
       rw [index_step p l le] at h
       omega
 
-#print axioms route_limits
-#print axioms index_root
-#print axioms index_step
-#print axioms index_range
 end Alias29.U2752.LogHeap.Meter

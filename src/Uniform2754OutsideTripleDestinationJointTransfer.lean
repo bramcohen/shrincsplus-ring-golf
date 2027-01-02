@@ -61,6 +61,5 @@ theorem jointTransfer (p : X → Path) (S : H → Finset X) (x y : Site) (M a r 
     exact notMem_empty _ k
   rw [no,sum_empty,prod_eq_zero (mem_univ j) z,zero_mul]
 
-#print axioms jointTransfer
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.DestinationGuard

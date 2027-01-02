@@ -47,6 +47,4 @@ theorem tag_finish (pc : s.pc = tagPC l) (mode : s.getReg .x7 = 0)
   exact ⟨t,run,by rw [out.pc,OwnerMatched.destination,mode,if_pos rfl],
     out,a.above same,b.above same⟩
 
-#print axioms Resident.above
-#print axioms tag_finish
 end Alias29.U2752.LogHeap.Meter

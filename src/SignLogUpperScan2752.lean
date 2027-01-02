@@ -73,12 +73,4 @@ theorem Shows.filter (a : Shows m rs xs) (b : BitVec 32) :
   rw [a.tags i (List.mem_range.mp hi)]
   rfl
 
-#print axioms picks_empty
-#print axioms picks_miss
-#print axioms picks_hit
-#print axioms slot_eq
-#print axioms slots_range
-#print axioms Shows.length
-#print axioms Shows.read
-#print axioms Shows.filter
 end Alias29.U2752.LogHeap.Logical.Upper

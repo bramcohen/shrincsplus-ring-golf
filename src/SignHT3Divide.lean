@@ -167,5 +167,4 @@ theorem divide (pc : s.pc = 0x1be8)
       (t.getReg .x10, t.getReg .x11) = encoded x y w :=
   divide_of_code walkCode pc lo hi divisor pos small
 
-#print axioms divide
 end Alias29.U2752.Signer.Scan.HT3

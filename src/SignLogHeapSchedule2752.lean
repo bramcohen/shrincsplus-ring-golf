@@ -331,11 +331,4 @@ theorem nonroot_squares (l : Layer) :
     rw [pair,← twin_cap l 1]; ring
   omega
 
-#print axioms split
-#print axioms flat
-#print axioms twin_cap
-#print axioms cap_sum
-#print axioms square_sum
-#print axioms nonroot_squares
-
 end Alias29.U2752.LogHeap.Schedule

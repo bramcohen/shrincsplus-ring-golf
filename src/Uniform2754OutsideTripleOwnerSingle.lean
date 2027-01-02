@@ -63,12 +63,10 @@ theorem upperSingle (hc : c ≤ 1) (k : Fin 3) (r z : Ticket) :
   rw [not_nonempty_iff_eq_empty.mp h,card_empty]
   exact Nat.zero_le _
 
-
 theorem arith : ∀ k : Fin 3, ∀ t : Fin 27, ∀ b : Fin 2,
     6 ≤ k.val+t.val →
     ceiling (Event.width k*2^(t.val+1)) * (511+512*b.val) ≤
       Event.width k*2^(t.val+10+b.val)/2049 := by decide +kernel
-#print axioms upperSingle
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Owner

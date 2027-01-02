@@ -65,5 +65,4 @@ theorem turn (a : Live s u l v g i.val ys) (lo : g.head.val ≤ i.val) (hi : i.v
   obtain ⟨fr,ready⟩ := advance a lo r saved
   exact ⟨z,fr,ready,evaluate first run last⟩
 
-#print axioms turn
 end Alias29.U2752.Verifier.Absorb

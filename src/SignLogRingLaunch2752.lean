@@ -63,7 +63,6 @@ private theorem second (hp : s.pc = pc 122) (m : s.getReg .x23 = 2049#64) :
     · intro r hr
       cases r <;> first | exact absurd hr (by decide) | rfl
 
-
 def source (p : Word) (i : ℕ) := p + (w i <<< (5:Nat))
 
 structure Gathered (i : ℕ) (s t : MachineState) : Prop where
@@ -149,10 +148,4 @@ theorem body (h : Hash) (hp : s.pc = pc 91) (p : Port s) (m : s.getReg .x23 = 20
   obtain ⟨t,c,pt,f⟩ := chain h pv (g.port p) ok fit xv yv
   exact ⟨_,(b.trans c).weaken (by omega),pt,g.trans f⟩
 
-#print axioms norm
-#print axioms first
-#print axioms second
-#print axioms children_exact
-#print axioms children
-#print axioms body
 end Alias29.U2752.Signer.Scan.RingRows.LogCharge

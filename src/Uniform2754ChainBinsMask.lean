@@ -95,8 +95,5 @@ theorem price {m d x : ℚ} (hm : 0 ≤ m) (hd : 0 ≤ d) (hx : 0 ≤ x)
   rw [blockEq _ _ _ _ _ h]
   exact (debitRow models hm hd hx z i).trans (rowMono _ _ _ _ _ _ future)
 
-#print axioms keepEq
-#print axioms allMasks
-#print axioms price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins

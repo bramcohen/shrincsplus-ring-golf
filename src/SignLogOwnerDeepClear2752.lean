@@ -79,8 +79,5 @@ theorem fixedClear (h : Hash) {p : Place} (pos : (s.getMem 4320).toNat = Alias29
   exact ⟨u,cu,extra,fun k => (bounds input).copy.fields k ou.field ou.sibling,
     ⟨a,x,first.data,input,steps,rows.l,ou⟩,fixedCharge lo hi first hdr left rows.pc rows.l rows.frame copy⟩
 
-#print axioms installedOutside
-#print axioms fixedCharge
-#print axioms fixedClear
 end Alias29.U2752.Signer.Scan.RingRows.Twin
 end

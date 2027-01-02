@@ -31,7 +31,6 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open WideFinal
 
 def upperEntry (w : Window) (x : ℕ) :=
@@ -71,7 +70,6 @@ def taggedCap (k : ℕ) :=
   if k=0 then rowUnit gridUnit 3 / 10^15 else
   if k=1 then rowUnit gridUnit 3 / 10^14 else 0
 
-#print axioms restrictThree
 end Later
 end Reuse
 end

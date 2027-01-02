@@ -64,6 +64,5 @@ theorem vector : localCharge rule i ≤ umean (split i).B (scaled i) := by
 theorem window (w : Row) : Grid.Join.CoverageSplit.Ledger.total w price ≤
     ∑ i, Cells.weight w i * umean (split i).B (scaled i) :=
   (total_le w rule valid).trans (sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (vector i) (Cells.nonneg w i))
-#print axioms window
 end
 end Short2755.Primary.RootSize

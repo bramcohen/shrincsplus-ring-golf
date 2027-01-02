@@ -83,7 +83,5 @@ theorem duration (x : Phys) (w : Path) :
       have z := u (n+1) (by omega) (by omega)
       rw [←b.2,cut,if_pos ⟨by omega,Or.inl c⟩] at z
       contradiction
-#print axioms duration
-#print axioms realizesHead
 end
 end Short2755.Primary.Trio.Track

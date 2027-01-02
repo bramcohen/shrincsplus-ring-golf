@@ -44,6 +44,5 @@ theorem charge (hi : layer i = 0) (small : load i ≤ 18)
       (fun n hn => (up n (hn.trans m)).trans (h.inc R hn))
   next => exact le_rfl
 
-#print axioms charge
 end
 end Short2755.Primary.Trio.Track.Both

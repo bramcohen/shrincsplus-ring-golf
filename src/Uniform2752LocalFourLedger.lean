@@ -73,9 +73,6 @@ theorem localFour26 (choose : Guide) {x : ℚ}
   exact ⟨fun m g r b => localFour_nonneg choose k n d m g r b,
     averaged_localFour_full choose k n lo hi d⟩
 
-#print axioms averaged_localFour_full
-#print axioms fourLedgerRow
-#print axioms localFour26
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

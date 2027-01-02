@@ -125,10 +125,5 @@ theorem replay (loc : LocalStep s fuel slots step h) (x : S) :
   replay_from loc _ _ le_rfl le_rfl x _ (by rw [Nat.sub_self]; exact hidden _ _) _
     (by intro i; rw [Nat.sub_self, Nat.zero_add])
 
-#print axioms hidden
-#print axioms reveal_here
-#print axioms reveal_other
-#print axioms Seen.next
-#print axioms replay
 end
 end Alias29.Contest.SaltWire

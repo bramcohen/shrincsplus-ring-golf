@@ -76,8 +76,4 @@ theorem Ui_cnt_bounds (cs : List ℕ) (hcs : ∀ c ∈ cs, c ≤ 1) (b L r : ℕ
   rw [e r hr]
   exact ⟨bandMin b' _ r hr, bandMax b' _ r⟩
 
-#print axioms U_agree
-#print axioms U_cnt
-#print axioms Ui_cnt
-#print axioms Ui_cnt_bounds
 end Short2755.Primary.RootGame.Alias29.Reentry

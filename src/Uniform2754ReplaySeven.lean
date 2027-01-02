@@ -6,7 +6,6 @@ set_option maxHeartbeats 19000000
 set_option maxRecDepth 40000
 set_option exponentiation.threshold 70000
 
-
 def six (i : Fin 28) := decide (i=14) || five i
 
 theorem sixOK (sz : SizeBundle 15) (v : rowOK 14)
@@ -21,8 +20,6 @@ theorem sixPrice :
     Uniform2754.scale * (tableCost (replayPrice six false) * 10^6) ≤ 1330422707/10^5 ∧
     Uniform2754.scale * (tableCost (replayPrice six true) * 10^6) ≤ 3107874138/10^5 := by
   decide +kernel
-
-#print axioms sixPrice
 
 def seven (i : Fin 28) := decide (i=20) || six i
 
@@ -39,6 +36,5 @@ theorem sevenPrice :
     Uniform2754.scale * (tableCost (replayPrice seven true) * 10^6) ≤ 3107874138/10^5 := by
   decide +kernel
 
-#print axioms sevenPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Policy

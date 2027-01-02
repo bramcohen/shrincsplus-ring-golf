@@ -27,5 +27,4 @@ theorem Submission.honest_success_iff (submission : Submission) (hash : Hash)
       obtain rfl := Option.some.inj h2
       exact h3
 
-#print axioms Submission.honest_success_iff
 end ShrincsGolf

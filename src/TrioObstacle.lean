@@ -46,5 +46,4 @@ theorem rates : enter ⊆ fresh ∧ enter.card * 3840 = (univ : Finset Labels).c
   rw [counted.2] at hx
   simp only [mem_insert,mem_singleton] at hx
   rcases hx with rfl | rfl <;> simp
-#print axioms rates
 end Short2755.Primary.Trio.Hazard

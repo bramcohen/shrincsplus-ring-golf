@@ -80,7 +80,6 @@ theorem flagPrice (W : FullGrid) (paid : DegreePaid W)
   have tr := flagTotal W (LatePair.possible h hp 0) (actualDecode h hp 0) w.k (Paired.load p)
   refine (gridPay22 W paid h hp).trans ?_
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (Nat.add_le_add (tr true) (tr false))) (Nat.cast_nonneg _)
-#print axioms flagPrice
 end Joint
 end LatePair
 end Duty

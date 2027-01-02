@@ -135,10 +135,4 @@ theorem route_top (i : Nat) (hi : i < 412) : (route i).1 = !decide (i < 256) := 
   have key : ∀ j : Fin 412, (route j.val).1 = !decide (j.val < 256) := by decide +kernel
   exact key ⟨i, hi⟩
 
-#print axioms open3M_calls
-#print axioms disclose3M_calls
-#print axioms open3_none
-#print axioms open3_index
-#print axioms route_length
-#print axioms route_top
 end Uniform2752.Visit.HT3

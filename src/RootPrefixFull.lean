@@ -76,6 +76,5 @@ theorem complete {K : Type} [Fintype K] (ν : Law K) (a : K → Bad)
     {c : ℚ} (hc : 1 ≤ c) (test : Bands.checks c) (lim : c*(323/1000) ≤ 1) (k : K) :
     average (a k) (2^40+w.cap) ≤ 1/2/scale := by
   exact completeFrom ν a w hw num k (high w hw (a k) hc test lim)
-#print axioms complete
 end
 end Short2755.Primary.RootGame.PrefixMean

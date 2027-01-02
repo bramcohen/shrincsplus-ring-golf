@@ -45,6 +45,5 @@ theorem lastObs_mono (C L : ℕ → Prop) {u t : ℕ} (le : u ≤ t) : lastObs C
 
 theorem lastObs_zero (C L : ℕ → Prop) : lastObs C L 0 = 0 := rfl
 
-#print axioms lastObs_off
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

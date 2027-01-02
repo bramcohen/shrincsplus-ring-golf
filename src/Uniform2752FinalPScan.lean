@@ -229,10 +229,5 @@ theorem once (hK : InScanH H P) : 1 - tries P h t ≤ 1/2^272 := by
   exact (add_le_add r le_rfl).trans (by decide +kernel)
 /-- The `K = 5713` instance of `once`. -/
 theorem once_5713 (hK : InScanH 5713 P) : 1 - tries P h t ≤ 1/2^272 := once P h t hK
-#print axioms advance
-#print axioms step
-#print axioms point
-#print axioms once
-#print axioms once_5713
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P

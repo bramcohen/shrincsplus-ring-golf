@@ -30,8 +30,6 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
-
 def seedCap (h : Bool) (w : Window) := if h then 0 else taggedCap w.k
 
 theorem seedLe (i : Fin 3) (d : Fin 4) (h : Bool) (w : Window) (hw : tagged 3 w) :
@@ -47,7 +45,6 @@ theorem threeDoor (i : Fin 3) (d : Fin 4) (T : Table)
     TableOK 5 (Event.width i) 3 (fun a _ w => ceilingThree i d a false w) T :=
   ⟨fun a w hw => (seedLe i d a w hw).trans (h a w hw),s⟩
 
-#print axioms threeDoor
 end Later
 end Reuse
 end

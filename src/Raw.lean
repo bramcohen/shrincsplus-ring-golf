@@ -41,5 +41,4 @@ theorem rawBound (w : Row) (t : Inputs) (ht : Valid t (budget w))
     unfold Raw.Bs Raw.shift
     field_simp at hp' hb ⊢
     linarith only [hb,mul_le_mul_of_nonneg_right hp' (show (0 : ℚ) ≤ 10^6 by positivity),hp']
-#print axioms rawBound
 end Short2755.Coverage

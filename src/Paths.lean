@@ -191,8 +191,4 @@ theorem combined (U q : ℕ) :
   rw [splitMass]
   exact add_le_add (mainLe U q) (price U q)
 
-#print axioms combined
-
-#print axioms scanExact
-#print axioms price
 end Whole2049

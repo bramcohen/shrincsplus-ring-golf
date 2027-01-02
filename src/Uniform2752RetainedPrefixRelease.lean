@@ -71,7 +71,5 @@ theorem seen_unused (t : ℕ) (i : I) (l : L)
     rw [seen,dif_neg h] at empty
     exact fun r _ => ih empty r (by omega)
 
-#print axioms release_step
-#print axioms seen_unused
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

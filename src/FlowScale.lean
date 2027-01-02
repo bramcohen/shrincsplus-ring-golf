@@ -51,6 +51,5 @@ theorem adjustedUpper (c : Table) (h : Fits c q seven (amplified e w) f) :
 def schedule (t : ℕ) := if t=0 then 5 else if t=2 then 9 else 7
 theorem scheduleBits : bits schedule 14 0 = 98 := by decide
 
-#print axioms adjustedUpper
 end
 end Short2755.Primary.Trio.Track.Block.Flow

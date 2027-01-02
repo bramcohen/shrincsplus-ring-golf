@@ -340,5 +340,4 @@ theorem tree {seed : BitVec 128} (pc : s.pc = 0x5e04) (zero : s.getReg .x11 = 0)
   obtain ⟨t,path,out⟩ := LeafAll.tree .sign pc zero key h
   exact ⟨t,HT3Clear.runs (within h pc zero) path,out⟩
 end
-#print axioms Invariant.fetched
 end Alias29.U2752.SignerLog.HT3Builder

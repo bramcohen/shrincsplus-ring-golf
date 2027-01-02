@@ -50,7 +50,5 @@ theorem close92 (p : ℚ) (z : Row → ℚ)
   exact ⟨K,I,inferInstance,inferInstance,ν,a,F,o,trial xs (z w) other hz ho c d,π,
     other,difference xs d.early,scan92 ν a F o w q oth adv,rem',c,rfl⟩
 
-#print axioms scan92
-#print axioms close92
 end
 end Short2755.Primary.RootGame.CellChoice.Build

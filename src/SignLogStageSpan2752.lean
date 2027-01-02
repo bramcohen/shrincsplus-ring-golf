@@ -103,11 +103,5 @@ theorem Guarded.all (g : Guarded G S) (r : Salt) (a : BitVec 256) (p : Digest.Pl
     · exact qall_pure _ _
   · exact qall_pure _ _
 
-#print axioms span_pure
-#print axioms span_bind
-#print axioms calls_allowed
-#print axioms qall_weaken
-#print axioms Guarded.span
-#print axioms Guarded.all
 end
 end Uniform2752.GiveUp.Phys.LogPrefix

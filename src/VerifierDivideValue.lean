@@ -113,6 +113,4 @@ theorem quotient (hd : 0 < d) (bound : d ≤ 2^28) (hk : k ≤ 51)
   · rw [limbs_eq words hk, spec.1, math.1]
   · rw [orQ_zero_iff d hd bound k hk s 0 hd, ← math.1, val_eq_zero _ (by decide)]
 
-#print axioms top
-#print axioms quotient
 end Alias29.U2752.Verifier.FirstDivide

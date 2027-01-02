@@ -45,6 +45,4 @@ def remCode : Codec (RemLow × Remainders) Residues :=
        rcases this with rfl|rfl|rfl|rfl <;> rfl,
      fun _ => rfl⟩
   f.thenDo (distribute (combine _ _) (combine _ _) (combine _ _) (combine _ _))
-#print axioms nodeCode
-#print axioms remCode
 end Alias29.U2754.Images.Format

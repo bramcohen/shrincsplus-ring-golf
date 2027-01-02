@@ -46,5 +46,4 @@ theorem w_eq (i : ℕ) (hi : i ≤ 76) : w i = later (0,0) i 2 := by
     (fun j h => (twoGuard_eq j h).symm) (fun j h => (leftGuard_eq j h).symm)
     (fun j h => (rightGuard_eq j h).symm) i hi)
 
-#print axioms w_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Linear

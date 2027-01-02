@@ -83,5 +83,4 @@ theorem insert_empty (q : Hash) (site : Site b i) (pc : s.pc = loc b i) (pair : 
     rw [call.input] at asked
     exact join (steps call.prep) (join asked (steps st))
 
-#print axioms insert_empty
 end Alias29.U2752.OwnerMatched

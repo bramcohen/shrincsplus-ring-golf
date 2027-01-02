@@ -116,9 +116,4 @@ theorem StableWord.away {x : Word} (hx : StableWord x) :
   · decide
   · have := pack.bounds; omega
 
-#print axioms Ready.active
-#print axioms Pay.active
-#print axioms Carry.of_counts
-#print axioms Carry.transfer
-#print axioms StableWord.away
 end Alias29.U2752.LogCap

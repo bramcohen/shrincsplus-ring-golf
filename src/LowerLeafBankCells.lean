@@ -112,11 +112,4 @@ theorem Body.small (q : Body l h 0 d s t) (hd : d < chains l) (a : SmallAcc s)
   have := buf_range l
   omega
 
-#print axioms Turn.small
-#print axioms SmallAcc.saved
-#print axioms SmallCell.move
-#print axioms earlierMark
-#print axioms ViaMarks.small
-#print axioms Endpoint.bank
-#print axioms Body.small
 end Alias29.U2752.LowerLeaf

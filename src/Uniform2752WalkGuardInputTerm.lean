@@ -58,5 +58,4 @@ theorem input_term (W : Occupancy) (A : WarmCore.Cube) (q a b k i g0 F G0 n : Na
   calc S * s * β ≤ (w * X + S) * β := Nat.mul_le_mul_right _ h4
     _ = w * X * β + S * β := Nat.add_mul _ _ _
 
-#print axioms input_term
 end WarmCore.Intake.Light

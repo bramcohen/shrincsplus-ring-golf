@@ -49,8 +49,4 @@ theorem unionScore_eq (w : Fin 3 → Nat) (s : Fin 3 → Config) (h : ∀ i, (s 
     singleScore q ledger T (s 1) (h 1),singleScore q ledger T (s 2) (h 2),Nat.mul_add]
   omega
 
-#print axioms priceSeven
-#print axioms unionThree_eq
-#print axioms singleScore
-#print axioms unionScore_eq
 end RetainPacked2752.Content

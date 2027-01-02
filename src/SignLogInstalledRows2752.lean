@@ -104,10 +104,5 @@ theorem rows2752 (work : ∀ sk m, Installed sk m) :
   exact ⟨E,Finset.subset_union_left,cover,
     ⟨active (work sk m) cover (TargetStages.rateDomain_one hN bound) μ⟩⟩
 
-#print axioms packet_eq
-#print axioms transfer
-#print axioms price
-#print axioms active
-#print axioms rows2752
 end Alias29.U2752.InstalledRows
 end

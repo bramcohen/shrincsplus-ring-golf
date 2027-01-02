@@ -59,6 +59,5 @@ theorem Markers.cover (s : Markers X) (c : ℚ) (d : ℕ) (T : Finset X)
     rw [le_div_iff₀ (by positivity),one_mul]
     exact pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_left high (by norm_num)) _
 
-#print axioms Markers.cover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

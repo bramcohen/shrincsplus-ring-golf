@@ -84,8 +84,4 @@ theorem hold_placed (a : Held s liveSet xs d) (l : Layer) (x y : Word) :
     Held (Orient.placed l s x y) liveSet xs d :=
   a.frame rfl (fun _ _ => rfl)
 
-#print axioms orient
-#print axioms Delivery.transfer
-#print axioms Delivery.stop
-#print axioms hold_placed
 end Alias29.U2752.LogHeap.Meter

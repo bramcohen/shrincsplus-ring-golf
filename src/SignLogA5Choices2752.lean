@@ -40,7 +40,4 @@ theorem Front.choicePair (f : Front x d w y u s a b) (init : nextBank .ht0 x.v)
     nextBank .ht0 t ∧ nextBank .ht0 v :=
   ⟨left.next f.choicesAtSeek,right.next (f.isolated.next init)⟩
 
-#print axioms emptyChoices.bound
-#print axioms tipChoices
-#print axioms Front.choicePair
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

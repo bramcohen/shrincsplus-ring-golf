@@ -56,8 +56,6 @@ theorem marks28 (h : Plan.realizedRow q z 28 k U d e)
   rw [if_pos rfl] at y
   exact tagSimulation (r:=r) le_rfl (by decide) p.2 (tagHit y m)
     (before28 fit p.1 m).le (a.2 i iU) (ta ▸ a.1)
-#print axioms marks28
-#print axioms marks32
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

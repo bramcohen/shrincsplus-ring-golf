@@ -43,5 +43,4 @@ theorem Bounds.debit (a : Bounds l j k step r s) (pc : s.pc = loc (seekPC l) 24)
     rw [a.position,a.current,show r+i = r+v-1 by omega] at x y
     exact .inr ⟨by omega,here,w,⟨r+v-1,by omega,rfl⟩,x,y⟩
 
-#print axioms Bounds.debit
 end Alias29.U2752.LogHeap.Meter

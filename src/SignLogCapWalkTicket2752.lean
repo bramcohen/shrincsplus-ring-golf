@@ -46,8 +46,4 @@ theorem menu_window :
 theorem offer_windows :
     39+73+25+56 ≤ 206 ∧ 39+12200+25+56 ≤ 206+65536 := by decide
 
-#print axioms Spend.blocks
-#print axioms Spend.decrease
-#print axioms menu_window
-#print axioms offer_windows
 end Alias29.U2752.LogCap.OwnerWalk

@@ -52,6 +52,4 @@ theorem prepare (p : AtOwner z s input a w h) :
   exact ⟨t,steps,c,eq,(congrArg (fun q : Query => q.2.toNat) eq).trans (packet_value _),
     memory c m⟩
 
-#print axioms matches_root
-#print axioms prepare
 end Alias29.U2752.Verifier.RootWords

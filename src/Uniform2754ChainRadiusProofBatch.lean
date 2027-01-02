@@ -23,7 +23,6 @@ namespace PairMenu
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 14000
 
-
 def quote (j : ℕ) : ℕ := if j=0 then 993221953221416341907410248186450511 else 4424134729529040472047717103536793710878
 
 def fee (j : ℕ) :=
@@ -55,7 +54,6 @@ theorem pricePair (c : Context) (com : c.common = 2) (load : c.load = 3)
   rw [←hw]
   exact le_trans (by apply le_of_eq; ring) h
 
-#print axioms pricePair
 end PairMenu
 end Duty
 end

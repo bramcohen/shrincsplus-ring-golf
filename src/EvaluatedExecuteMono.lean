@@ -20,5 +20,4 @@ theorem evaluated_execute_mono (image : Image) (hash : Hash) (a : Nat) (s : Mach
   · simp only [resume, hu, if_false]
     exact ⟨Nat.le_refl _, Nat.le_refl _⟩
 
-#print axioms evaluated_execute_mono
 end ShrincsGolfCandidate.M167_2832.Machine.Rv

@@ -52,6 +52,5 @@ theorem splitAt (u : Spec) (j : Place) (xs : List Answer) :
       have z : u.m.law.wt j = 0 := dead u.key j hj
       simp [z]
   | cons _ _ ih => simp only [Wide.Scan2754.collect];exact ih _ _
-#print axioms splitAt
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

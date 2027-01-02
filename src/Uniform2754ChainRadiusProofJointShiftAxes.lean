@@ -24,6 +24,5 @@ theorem readClass (k s : ℕ) (hk : k ≤ L) (hs : s ≤ k+e+l)
   rw [←matrixShare] at h ⊢
   exact modeMatrixWord _ _ _ _ _ _ _ _ _ _ _ _ _ hk hs t h
 
-#print axioms readClass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

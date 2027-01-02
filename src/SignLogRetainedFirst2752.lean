@@ -115,11 +115,5 @@ theorem KeptHead.firstLower (head : KeptHead r) (l : Layer) :
   | ht1 => exact head.stages.one.firstMerge r head.stages.pickOne
   | ht2 => exact head.stages.two.firstMerge r head.stages.pickTwo
 
-#print axioms Retained.tipCell
-
-#print axioms firstBits
-#print axioms firstHeader
-#print axioms StageReturn.firstMerge
-#print axioms KeptHead.firstLower
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

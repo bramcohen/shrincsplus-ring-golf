@@ -282,7 +282,4 @@ theorem Cursor.load (cur : Cursor r j m d s) (hr : r < 412) (hj : j ≤ top r) :
     ∃ t n, Steps image s n n t ∧ n ≤ 9 ∧ Loaded r j m d t ∧ t.mem = s.mem :=
   Cursor.load_of_code code_at cur hr hj
 
-#print axioms Cursor.load
-#print axioms bit_zero
-#print axioms start
 end Alias29.U2752.Signer.Scan.HT3

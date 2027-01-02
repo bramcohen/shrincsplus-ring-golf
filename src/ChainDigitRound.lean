@@ -151,8 +151,4 @@ theorem reduce (hc : CodeAt im base code) (pc : s.pc = base + 92#64)
     ∃ t, Steps im (writeHash s a) 12 15 t ∧ Inv o base p (st+1) n (advance a) t :=
   Inline.reduce (Inline.core hc) pc hs hn a
 
-#print axioms ready_mem
-#print axioms ready_state
-#print axioms prepare
-#print axioms reduce
 end Alias29.U2752.ChainDigit

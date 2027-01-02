@@ -30,6 +30,5 @@ theorem incomplete_of_days {A B ticks : ℚ}
   exact (add_le_add (a.bound (by decide) (by decide))
     (b.bound (by decide) (by decide))).trans budget
 
-#print axioms incomplete_of_days
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

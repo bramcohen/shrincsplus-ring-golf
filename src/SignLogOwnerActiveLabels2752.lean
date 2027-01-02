@@ -84,9 +84,5 @@ theorem activeLabels (log : CopiedLog f H.value.toNat s u) (caps : Caps s)
   exact ⟨copiedRep (H := H) log caps kept (m := 2*j.val) (by omega),
     copiedRep (H := H) log caps kept (m := 2*j.val+1) (by omega)⟩
 
-#print axioms rowTwoFits
-#print axioms endRowsFit
-#print axioms copiedRep
-#print axioms activeLabels
 end Alias29.U2752.Signer.Scan.RingRows.Twin
 end

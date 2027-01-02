@@ -41,6 +41,4 @@ theorem exSum_cnt_true (N : ℕ → ℕ) (r : ℕ) (hr : r < 2049) :
     have h2 : ¬ r = 2048 := by omega
     simp [h0, h1, h2]
 
-#print axioms exSum_cnt_false
-#print axioms exSum_cnt_true
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -100,6 +100,5 @@ theorem allLabels (h : weight g u b p ≠ 0) (r : Restrict b g) (m : Mask) :
   split
   · exact validProduct f c X h r e ‹_›
   exact uncolored f c X e ‹_›
-#print axioms allLabels
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single

@@ -21,5 +21,4 @@ theorem Submission.every_true_iff (submission : Submission) (hash : Hash)
   rw [Submission.eval_everyMessageSucceeds, List.all_eq_true]
   simp
 
-#print axioms Submission.every_true_iff
 end ShrincsGolf

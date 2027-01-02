@@ -64,5 +64,4 @@ theorem resume {u q D m n : ℕ} {B : Rates} (h : B = sparseRoll registered 16 q
     (hm : m ≤ 6) (hn : m+n=11) :
     start u q false (restart u q D m B n) = total u q D := by
   rw [h,←sameSuffix u _ _ _ hm,restartEq,hn,total]
-#print axioms resume
 end Alias29.PairLite.Tape.P1

@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 namespace Sheet
@@ -72,7 +71,6 @@ theorem folded (h : fixed q z n 32 E O) (x : Sheet n) (R : Finset (Roles n))
     rfl)
   rw [sum_image (show Set.InjOn back ↑R from fun p e r l => fromBoth ((a p e).trans (a r l).symm))] at u
   exact u
-#print axioms folded
 end Sheet
 end Coins
 end

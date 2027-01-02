@@ -51,8 +51,6 @@ theorem eventEq {s : Shape n} (h : s.1=readBits x 28 18)
   unfold replayEvent
   rw [p.pos a hi.le,p.dir a hi,y.pos f hi.le,y.dir f hi]
   simp only [Reentry.event,Reentry.emit,←normalStep z (by omega : 28 ≤ t),normalEq]
-#print axioms sleeping
-#print axioms eventEq
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

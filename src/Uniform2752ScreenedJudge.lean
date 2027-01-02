@@ -69,8 +69,4 @@ theorem rankLink_of_agrees {l : ℕ} (h : OrderAgrees l) :
     Uniform2752.Draft.RankLink l (accepts l) :=
   rankLinkScreened_of_agrees h
 
-#print axioms judge_ok
-#print axioms judge_bad
-#print axioms rankLinkScreened_of_agrees
-#print axioms rankLink_of_agrees
 end Uniform2752.ScreenedJudge

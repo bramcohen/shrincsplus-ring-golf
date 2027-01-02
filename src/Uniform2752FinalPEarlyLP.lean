@@ -43,6 +43,5 @@ theorem earlyLP {H : ℕ} (E : MeanCapEnds H) (P : _root_.Alias29.U2754.DigestP.
       (tighterMeanCapP E P hK w r h) L.mean (by linarith only [L.hc, L.hd]) L.nx L.ny L.localPrice
       _root_.Short2755.Primary.RootGame.Alias29.External.headerOK)
 
-#print axioms earlyLP
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

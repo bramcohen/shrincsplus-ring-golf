@@ -84,10 +84,4 @@ theorem Inventory.clear_heads {im : Image} (inv : Inventory h s c)
   obtain ⟨next,keep⟩ := inv.after_clear out
   exact ⟨t,run,out,next,keep,regs,flag,back⟩
 
-#print axioms Inventory.after_clear
-#print axioms Inventory.clear_heads
-#print axioms Bounds.head_range
-#print axioms Bounds.head_valid
-#print axioms Inventory.head_layout
-#print axioms Bounds.slot_range
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap

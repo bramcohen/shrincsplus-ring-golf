@@ -3,7 +3,6 @@ import Uniform2754LateWeightedMode
 /-! Combine modes and binomial thinning into a single quadratic. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 def Quad.sum (l : List ℕ) (f : ℕ → Quad) :=
   (l.map f).foldr Quad.add ⟨0,0,0⟩
 
@@ -58,5 +57,4 @@ theorem full_sum (ok : A.Good) (gd : D.Good) (le : t ≤ r.last) (h : Valid r t 
   exact mul_le_mul_of_nonneg_left
     (survivor_sum ok gd le h size d (Nat.le_of_lt_succ (List.mem_range.mp hi))) (by positivity)
 
-#print axioms full_sum
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

@@ -28,7 +28,6 @@ theorem run_eq (ms : List ℕ) : score8 ms = maskCost 8 ms := by
   intro m _
   rw [fastBelowEq,indexedBelowEq (List.mem_range.mp hi)]
 
-#print axioms run_eq
 end LastRank
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

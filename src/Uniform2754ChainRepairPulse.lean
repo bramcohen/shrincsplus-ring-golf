@@ -58,8 +58,6 @@ theorem followsTarget (k : Fin 3) (g : exposes (readBits x B (46-B)) r.1 ≠ 0)
     (lo : B≤t) (hi : t<46) :
     copies (Event.path k x) (target B r) ((Event.path k x).site B) B t :=
   followsRole (targetTracks k x (lo.trans hi.le)) g lo hi
-#print axioms copies.group
-#print axioms followsTarget
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

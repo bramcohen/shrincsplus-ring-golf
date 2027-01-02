@@ -381,9 +381,4 @@ theorem visit (c : HT3.Matched.Blocks im b) (T : Leaves) (S : Shape)
   exact (visit_priced c T S w nd s st E pc p4 ctx rep tw).conseq (fuel_price_le S st).1
     (fun _ _ _ h _ => ⟨h.1, h.2.1⟩)
 
-#print axioms visit_priced
-#print axioms visit_tip
-#print axioms visit_join
-#print axioms visit
-
 end Alias29.U2752.Top.Mem

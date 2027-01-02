@@ -72,6 +72,5 @@ theorem dotTotal (a : ℕ → ℤ) (m : ℕ) (h : 52 ≤ m) :
   rw [←mul_sum,jumpSum (Nat.le_of_lt_succ (mem_range.mp hi)),Int.cast_mul,centsExact]
   ring
 
-#print axioms dotTotal
 end
 end Short2755.Primary.Trio.Track.Block.Flow

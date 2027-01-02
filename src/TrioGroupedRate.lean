@@ -51,6 +51,5 @@ theorem groupedRate (p : Pattern) (x : Path) (j y b : ℕ) (hl : p.rest = 2*2^j)
   rw [Nat.cast_pow,Nat.cast_ofNat]
   exact mul_le_mul_of_nonneg_left u nn
 
-#print axioms groupedRate
 end
 end Short2755.Primary.Trio.Joint

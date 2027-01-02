@@ -9,7 +9,6 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 18000
 variable {H : Type} [Fintype H] [DecidableEq H]
 
-
 def rates (q u b A : ℕ) (s : Mix.State) : Selection.Rates :=
   ⟨q-(s.k+s.x+s.y+s.h),s.h,q-s.k,Small.Packed.num u b,Small.Packed.den u b,A,End.S⟩
 

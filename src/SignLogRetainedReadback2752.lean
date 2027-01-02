@@ -96,15 +96,5 @@ theorem Archive.tagValue (old : Archive l I h K) (real : Realizes l I K s) (view
   rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (lt_of_lt_of_le
     (Nat.mod_lt n (Nat.pos_of_ne_zero pos)) (by omega : LogHeap.modulus l (H.active / 2) ≤ 2^32))]
 
-#print axioms hdr
-#print axioms Tagged
-#print axioms packedRec
-
-#print axioms readSlot
-#print axioms Extends.operand
-#print axioms pairCoreValue
-#print axioms archivePacket
-#print axioms Archive.internal
-#print axioms Archive.tagValue
 end Alias29.U2752.LogHeap.Logical.Traverse
 end

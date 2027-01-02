@@ -93,13 +93,5 @@ theorem quiet {n c : ℕ} (p : Uniform2752.Digest.Place) (q : Hash)
   have path := drySteps (Issue.OwnerExit.stopped q steps out) steps
   exact ⟨path.1,[],path.2,by simp⟩
 
-#print axioms copy
-#print axioms stable
-#print axioms oldCode
-#print axioms newCode
-#print axioms quiet
 end QuarterPath
-#print axioms Front.menuData
-#print axioms MenuData.move
-#print axioms MenuData.loads
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

@@ -49,6 +49,5 @@ theorem channelModeLimit :
   simp only [G,g,PairLite.limit,trio,f]
   rfl
 
-#print axioms channelModeLimit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

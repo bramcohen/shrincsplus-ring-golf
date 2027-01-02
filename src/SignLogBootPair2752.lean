@@ -38,8 +38,6 @@ theorem AgreeAt.after {t : MachineState} {w : Word} (tags : AgreeAt u)
   · exact tags
   · exact tags.symm
 
-#print axioms AgreeAt.after
-
 theorem match_insert_writes (seekCode : CodeAt im b TopSeek.code)
     (tips : CodeAt im (TopSeek.loc b 65) TopHash.code)
     (twins : CodeAt im (TopSeek.loc b 65 + 308) TopTwins.code)
@@ -161,7 +159,6 @@ theorem match_insert_writes (seekCode : CodeAt im b TopSeek.code)
     rw [entry.kept .x4 (by decide), parsed.regs .x4 (by decide), ptrT]
   · intro i h1 h2; rw [regs i h1, tr i h2]
 
-#print axioms match_insert_writes
 end
 
 section
@@ -290,7 +287,6 @@ theorem match_one_writes (seekCode : CodeAt im b TopSeek.code)
     rw [entry.kept .x4 (by decide), parsed.regs .x4 (by decide), ptrT]
   · intro i h1 h2; rw [regs i h1, tr i h2]
 
-#print axioms match_one_writes
 end
 
 section
@@ -371,7 +367,6 @@ theorem Inv.resume_match_writes (inv : Inv b r M (.resume k) s c st cur)
     omega
   · have := beta_update c nonroot (by omega) room; omega
 
-#print axioms Inv.resume_match_writes
 end
 
 section
@@ -441,7 +436,6 @@ theorem Inv.live_match_writes (inv : Inv b r M (.seek j) s c st cur)
     omega
   · have := beta_update c lo (by omega) room; omega
 
-#print axioms Inv.live_match_writes
 end
 
 section
@@ -562,7 +556,6 @@ theorem Inv.run_cont_writes (seekCode : CodeAt im b TopSeek.code)
         have tail := next _ v _ st _ (by omega) inv' (ext _ path)
         exact (seg.bind (fun t e => e ▸ tail)).weaken (by omega) (by omega)
 
-#print axioms Inv.run_cont_writes
 end
 
 end Alias29.U2752.SignerLog.HT3Walk

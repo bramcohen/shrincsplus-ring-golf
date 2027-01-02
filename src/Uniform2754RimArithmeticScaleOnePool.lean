@@ -50,5 +50,4 @@ theorem onePool_eq (c : ℕ) :
   rw [onePool,e,eval_radix,byCenter_eq,guards_eq_sieve,←fastSieve_eq]
   simp only [fastSieve,pow_one,oneContribution,parity,otherCount]
 
-#print axioms onePool_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.GuardPack

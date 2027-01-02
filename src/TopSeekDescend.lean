@@ -37,5 +37,4 @@ theorem descend_child (c : CodeAt im b code) (pc : s.pc = b)
   rw [loc,Nat.mul_zero,BitVec.add_zero] at next
   exact ⟨t,visit.trans run,next,target,keep.trans out.toKept⟩
 
-#print axioms descend_child
 end Alias29.U2752.TopSeek

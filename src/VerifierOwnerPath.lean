@@ -94,8 +94,4 @@ theorem execute (h : Hash) (hp : s.pc = 7260) :
   rw [show fuel+51 = fuel+11+40 from rfl,resume,st.execute,evalWithAnswerFn_map,
     Execution.charge_charge]
 
-#print axioms Reduced.setup
-#print axioms Ready.amount
-#print axioms Ready.records
-#print axioms execute
 end Alias29.U2752.Verifier.OwnerRoot

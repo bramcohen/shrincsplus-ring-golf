@@ -118,8 +118,6 @@ theorem roundtrip (f : Fields) (hr : f.r < 2^93)
     Nat.div_eq_of_lt ha, zero_add, hd, Nat.add_mul_mod_self_left,
     Nat.mod_eq_of_lt ha, decode_encode hl, Option.map_some, restore_ok f hr hl hh]
 
-#print axioms roundtrip
-
 def lowFields : List Nat :=
   List.replicate 133 (2^120) ++ [2^4114,4] ++
   List.replicate 4 (2^104) ++ [2^80,2^128]
@@ -156,8 +154,6 @@ theorem all_salts (f : Fields) (hr : f.r < 2^93)
     have h := put_valid 11 hh (salt f.r hr).2
     exact valid_cons.mpr ⟨Nat.zero_lt_one, valid_cons.mpr ⟨Nat.zero_lt_one,
       valid_cons.mpr ⟨Nat.zero_lt_one, valid_cons.mpr ⟨Nat.zero_lt_one, h⟩⟩⟩⟩
-
-#print axioms all_salts
 
 /-- The two low salt slices start at bits 20074 and 20576.
 The top bit is digit 11 in the unpadded tail after byte 2599. -/

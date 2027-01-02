@@ -58,6 +58,5 @@ theorem positiveCover (hi : layer i = 0) (B : Fin (load i) → Path)
   unfold price
   rw [←realized i x last hi B,max_eq_right h.le]
 
-#print axioms positiveCover
 end
 end Short2755.Primary.Trio.Track

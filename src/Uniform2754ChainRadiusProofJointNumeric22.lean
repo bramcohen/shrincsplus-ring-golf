@@ -111,7 +111,6 @@ theorem numeric22 {w : Window} {E L : ℕ} (ok : Possible 22 0 w E L freq22)
   rw [zero_mul]
   exact Nat.cast_nonneg _
 
-#print axioms numeric22
 end Joint
 end LatePair
 end Duty

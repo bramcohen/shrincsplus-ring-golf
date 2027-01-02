@@ -31,7 +31,6 @@ def rowTarget (sk : SecretKey) (m : Message) (sa : Salt) (a : BitVec 256)
 def rowHash (p : Place) (l : Layer) (h : Hash) : Hash :=
   projected (permitted (addr (rowIndex l).val p)) h
 
-
 theorem packet_projected {D : Finset Query} {i : Fin 4} {b c : ℕ}
     (hdr : Uniform2752.GiveUp.LogRows.Header D i p b c)
     (g : Hash) (x : Uniform2752.GiveUp.LogRows.Payload) :
@@ -80,8 +79,5 @@ theorem lower_miss (l : Layer) (bad : localFailure (rowIndex l) p (S sk m sa a) 
     exact (by decide : true ≠ false) ((decide_eq_true ok).symm.trans fail)
 
 end
-#print axioms packet_projected
-#print axioms flag
-#print axioms lower_miss
 
 end Alias29.U2752.SignerLog.Scan.TargetStages

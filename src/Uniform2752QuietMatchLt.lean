@@ -90,8 +90,6 @@ theorem Dsol_two_upper_lt (bits : ℕ → ℕ) (hbits : ∀ i, bits i ≤ 1) (I 
       exact this
   omega
 
-#print axioms Dsol_two_lower_lt
-#print axioms Dsol_two_upper_lt
 end Short2755.Primary.RootGame.Alias29.Reentry
 
 namespace Uniform2754.ChainDetailed.Product.DarkSurvival44
@@ -148,5 +146,4 @@ theorem match_bounds_lt (k0 T n : ℕ) (bits : ℕ → ℕ) (hbits : ∀ i, bits
     simp only [if_neg hh]
     omega
 
-#print axioms match_bounds_lt
 end Uniform2754.ChainDetailed.Product.DarkSurvival44

@@ -92,10 +92,4 @@ theorem root_limbs (hit : RootHit l I H s) (lt : i < (H.frame (H.pa 1)).recs.len
     rw [← right] at part
     exact limbs_of_records sup part
 
-#print axioms limb_low
-#print axioms limb_high
-#print axioms limbs_of_records
-#print axioms physical_slot
-#print axioms recover_link
-#print axioms root_limbs
 end Alias29.U2752.LogHeap.Logical.Upper

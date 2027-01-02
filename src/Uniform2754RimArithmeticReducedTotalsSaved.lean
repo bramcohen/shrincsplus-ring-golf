@@ -66,33 +66,4 @@ private def step28 := save step27 (3, 0) 5 1 (stripeRhs StripeLate3c5)
 private theorem ok28 : step28 = later := save_eq ok27 ((later_swap (0, 3) 5 1).trans StripeLate3c5)
 def saved : Moments := step28
 theorem saved_eq : saved = later := ok28
-#print axioms ok1
-#print axioms ok2
-#print axioms ok3
-#print axioms ok4
-#print axioms ok5
-#print axioms ok6
-#print axioms ok7
-#print axioms ok8
-#print axioms ok9
-#print axioms ok10
-#print axioms ok11
-#print axioms ok12
-#print axioms ok13
-#print axioms ok14
-#print axioms ok15
-#print axioms ok16
-#print axioms ok17
-#print axioms ok18
-#print axioms ok19
-#print axioms ok20
-#print axioms ok21
-#print axioms ok22
-#print axioms ok23
-#print axioms ok24
-#print axioms ok25
-#print axioms ok26
-#print axioms ok27
-#print axioms ok28
-#print axioms saved_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Reduced

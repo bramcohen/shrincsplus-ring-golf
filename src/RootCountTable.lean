@@ -12,6 +12,5 @@ theorem table (w : Row) (hw : w ∈ tightTable) : @Cert (Cap.rowData w) := by
   unfold Cert
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
 
-#print axioms table
 end
 end Short2755.Primary.RootGame.CountCert

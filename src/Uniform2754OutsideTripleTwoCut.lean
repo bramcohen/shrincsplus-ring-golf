@@ -79,6 +79,5 @@ theorem cut (k : Fin 3) (n : ℕ) :
   intro r
   exact or4 _ _ _ _ _ casesOf
 
-#print axioms cut
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.TwoCut

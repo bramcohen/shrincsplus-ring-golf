@@ -34,6 +34,5 @@ theorem Recorded.rows (saved : Recorded x a) : OrdinaryRows x a := by
   rw [r.rowSeed,copied (A := r.a) (v := L) data]
   exact path (by decide)
 
-#print axioms Recorded.rows
 end RowRead
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

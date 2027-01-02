@@ -192,11 +192,4 @@ theorem front' {b : Nat} (nil : st.1 = [])
     ⟨ht.1, by rw [nil]; exact logInv_nil ht.2⟩)⟩)
   simpa using r
 
-#print axioms restore_steps'
-#print axioms logInv_nil
-#print axioms front'
-#print axioms markedSkip'
-#print axioms PaidOnly'.marked
-#print axioms LocalPaths'.bound
-
 end Alias29.U2752.SignerLog.Scan

@@ -12,21 +12,13 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
-
-
-
-
 
 open GapEdges
 
 open LateCount LateCount.Full Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
-
-
-
 
 theorem gapShiftOff (g n d : ℕ) (M : ℕ → ℚ) (hi : n < d) :
     gapShifted g d (confined n M) = 0 := by
@@ -50,8 +42,6 @@ theorem gapShiftSum {I : Type} (s : Finset I) (g d : ℕ) (V : I → ℕ → ℚ
   rw [←sum_div,sum_comm]
   exact congrArg (fun a : ℚ => a/5^(g+1)) (sum_congr rfl fun r _ =>
     sum_congr rfl fun i _ => by ring)
-#print axioms limit134
-#print axioms gapShiftSum
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

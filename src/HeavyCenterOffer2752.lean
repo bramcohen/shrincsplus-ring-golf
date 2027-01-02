@@ -68,8 +68,5 @@ theorem center_trace (k : Fin 3) (hn : 0 < n) (hj : j < 44) (z : Key) :
   refine (center_cover k hn hj z).trans_eq ?_
   exact trace_on_tickets _ _
 
-#print axioms center_nn
-#print axioms center_cover
-#print axioms center_trace
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

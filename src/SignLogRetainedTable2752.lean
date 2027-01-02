@@ -103,13 +103,5 @@ theorem CreationTable.path (c : CreationTable r) (l : Fin 4) :
   rw [Edges,c.leaves l]
   exact fold
 
-#print axioms Retained.endpoint
-
-#print axioms CreationTable.leaves
-#print axioms CreationTable.trees
-#print axioms CreationTable.matchesAt
-#print axioms CreationTable.draws
-#print axioms CreationTable.climb
-#print axioms CreationTable.path
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

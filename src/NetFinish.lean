@@ -94,6 +94,5 @@ theorem netBudgets (u : ℚ) (hu : 0 ≤ u) (su : u ≤ 2/3) (q : ℕ) (p : ℚ)
       (Nat.lt_of_not_ge hi).le
     exact ⟨w,hw,.inl l,h⟩
   exact netWindow u hu su q p z w hw (pos _ hw) hm (prices _ hw) low l h (game w hw low l h)
-#print axioms netBudgets
 end
 end Short2755.Primary.RootGame.CellChoice

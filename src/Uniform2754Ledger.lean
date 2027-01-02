@@ -75,9 +75,5 @@ theorem fallback (r : Prices 2706 3631 1676 86) : Fits (13033386/10^5) := by
     (by norm_num; exact r) (by norm_num) (by norm_num)
   norm_num at h ⊢
   exact h
-#print axioms forecast
-#print axioms flexible
-#print axioms half
-#print axioms fallback
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ledger2754

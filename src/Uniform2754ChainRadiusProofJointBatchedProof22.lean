@@ -72,7 +72,6 @@ theorem packedPayment (p : ℕ) (hp : p ≤ 6) (D : ℕ) (hl : 2 ≤ D) (hd : D 
   have eq : rowC p D = batched p D := funext fun m => batchedEq _ _ _ hp hd (h m)
   rw [reduced p D (by omega),eqC,okC,totalC,eq]
   exact v
-#print axioms packedPayment
 end Joint
 end LatePair
 end Duty

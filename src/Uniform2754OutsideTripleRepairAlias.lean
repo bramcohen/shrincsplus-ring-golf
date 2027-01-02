@@ -100,8 +100,5 @@ theorem farSkip (paid : ClassAt k t r false x) :
     omega
   exact ⟨0,by decide,fun e u b _ hb g z => h ⟨e,u,b,hb,g,z⟩⟩
 
-#print axioms farSkip
-#print axioms classify
-#print axioms silent
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

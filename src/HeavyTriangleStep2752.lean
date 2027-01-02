@@ -48,9 +48,6 @@ theorem update {B u x : ℕ} {m : Mix} (pos : 0 < B) (h : m.small)
         if_neg (show ¬ c+1+r ≤ 4 by omega)]
   simp [atCell,Mix.combine,le,show ¬ c+(r+1) ≤ 4 by omega,show ¬ c+1+r ≤ 4 by omega]
 
-#print axioms start_bound
-#print axioms start_eq
-#print axioms update
 end Packed.Triangle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

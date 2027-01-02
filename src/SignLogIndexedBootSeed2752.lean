@@ -80,7 +80,5 @@ theorem common_seed (z : MachineState) : common (seed z) := by
   change (2 : Word) ≠ 3
   decide
 
-#print axioms seed_span
-#print axioms common_seed
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages.CapSeed

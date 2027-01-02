@@ -178,8 +178,5 @@ theorem history :
     | ht1 => exact b1.2.2
     | ht0 => exact b0.2.2
 
-#print axioms TopBank.move
-#print axioms handedStep
-#print axioms history
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

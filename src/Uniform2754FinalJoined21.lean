@@ -45,6 +45,5 @@ theorem funded21 {D : Finset Query} (lower : K → ProbComp (Seed D)) (g : Seed 
   exact fundedDetailed keys fail coin v adv n Q amount gap actual lower g prior matchKeys trees
     (direct:=1314555862/10^5) Policy.route21 Policy.sevenPrice.1 guide ledger a checks
     retained others high oc dc pool low hi hn c loss top
-#print axioms funded21
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

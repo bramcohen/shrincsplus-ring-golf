@@ -68,6 +68,5 @@ theorem jointDomination (s : Finset J) (f : J → Rate) (c p : J → ℚ)
     unfold bern
     simp only
     exact le_of_eq (by ring)
-#print axioms jointDomination
 end
 end Short2755.Primary.Trio.Track

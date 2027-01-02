@@ -120,5 +120,4 @@ theorem Front.prepare (f : Front s hd b lim (n+1) x) :
     Addr.eval,E.eval,m.ports.input,m.current,m.node.lo,m.node.mid,m.node.high]
   interval_cases j <;> first | rfl | exact m.ports.head | exact m.ports.pad
 
-#print axioms Front.prepare
 end Alias29.U2752.Verifier.Unary

@@ -157,8 +157,4 @@ theorem write_refusal (r : Row) (pc : s.pc = r.stop) (four : s.getReg .x10 = 4)
     cases r <;> simp only [failedStage, SavedFor, mem] <;> exact saved
   exact ⟨u,steps,done,sp,zero,packed,keep.record room r point effect,frame⟩
 
-#print axioms Both.frame
-#print axioms Both.record
-#print axioms write
-#print axioms write_refusal
 end Alias29.U2752.SignerLog.Scan

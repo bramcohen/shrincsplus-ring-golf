@@ -33,8 +33,6 @@ theorem run_loss (k : Fin 3) (hn : 0 < n) (hj : j < 44) (lo : 12 â‰¤ j) (cut : â
   simp only [paid_eq,loss]
   exact (set_initial k hn hj lo A).trans (run_dual _ cut A)
 
-#print axioms paid_eq
-#print axioms run_loss
 end ClosePool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

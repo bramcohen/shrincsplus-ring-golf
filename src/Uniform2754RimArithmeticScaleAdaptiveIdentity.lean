@@ -89,5 +89,4 @@ theorem unique_hist (B : ℤ) (n : ℕ) (L R : Hist ℕ)
   intro i hi
   rw [e i (Nat.le_of_lt_succ (List.mem_range.mp hi))]
 
-#print axioms unique_hist
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive

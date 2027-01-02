@@ -74,7 +74,5 @@ theorem representative (G : CountTable) (i : ℕ)
   rw [replay (m+q) h (spikeW m q h) d n z (ok d)]
   exact bound d
 
-#print axioms replay
-#print axioms representative
 end
 end Uniform2754.ChainActive

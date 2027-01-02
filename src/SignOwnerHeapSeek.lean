@@ -99,8 +99,4 @@ theorem Active.restart (v : Active h s c) (lo : 1 ≤ j) (hi : j < h.count)
   obtain ⟨t,r,run,out⟩ := row.restart pc ptr room saved
   exact ⟨_,_,run,row,out,v.changed lo (by omega) out.change⟩
 
-#print axioms Active.descend
-#print axioms Active.full
-#print axioms Active.resume
-#print axioms Active.restart
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap

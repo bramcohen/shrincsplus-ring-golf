@@ -11,7 +11,6 @@ set_option maxHeartbeats 350000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired
 variable {j b c : ℕ} {A : Fin n → Finset (Core k)} {M : Fin n → ℚ}
@@ -63,8 +62,6 @@ def LivePacket.actual (p : LivePacket k A (Event.path k x) j M g d z) (hj : j<44
   · exact fun a h => p.unique a (outside a h).1 (outside a h).2
   exact fun a _ _ l _ => stableCore (p.stage a).closed ((p.stage a).ceiling.trans l)
 
-#print axioms LivePacket.actual
-
 end Forest
 namespace Forest
 open Paired Paired.Forest
@@ -112,11 +109,9 @@ theorem buildLive (hn : 0<n) (hb : b<11)
   have f := (u a).carry.depth
   generalize g a=t at f ⊢
   cases t <;> simp [atTime,Paired.Forest.stop] at f ⊢ <;> exact f
-#print axioms buildLive
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
-
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Native
 open Contacts Paths Finset Batch
@@ -168,7 +163,6 @@ theorem partialPaid (hn : 0<n) (hc : c<4)
   exact mul_nonneg (prod_nonneg fun a _ => (Nat.cast_nonneg _).trans
     (totalHistory (widthOK k) z.1.isLt (u a).carry.exact)) (mul_nonneg (branchPos ..) (nn ..))
 
-#print axioms Native.partialPaid
 open Cut
 def partialBill (c : ℕ) (z : Core k) (b : Fin 11) (V : (Fin n → Status) → ℚ) :
     Bill (Fin n) := fun e g => avg (Native.shortQuote c z b V e g)
@@ -223,11 +217,8 @@ theorem stencilMean (u : ℕ) (e : Bool) (g : Fin n → Status) :
   rw [swapMean b]
   simp only [Native.exitBill,Function.update_self,avgConst]
 
-
 def last (b : Fin 11) (c u : ℕ) (V : (Fin n → Status) → ℚ) : Local (Fin n) :=
   fun i _ g => avg (fun f => Native.menuFee b c u (stencil b.val f) V i g)
 
-#print axioms Native.conditioned
-#print axioms Native.stencilMean
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Native

@@ -66,6 +66,4 @@ theorem keygen_bound (heap : Frames.Heap 823 init before)
   obtain ⟨ctx,cap⟩ := installed heap fields h
   exact (compressions pc h ctx hash fuel).trans (by omega)
 
-#print axioms installed
-#print axioms keygen_bound
 end Alias29.U2752.HT3.Last

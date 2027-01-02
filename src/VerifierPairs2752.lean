@@ -43,6 +43,4 @@ theorem fromDraw (e : LayerDraw.Entry s l p) (bank : RankFront.Loaded s) (h : Ha
   rw [st.execute,evalWithAnswerFn_map,charge_charge] at eq
   exact eq
 
-#print axioms costs
-#print axioms fromDraw
 end Alias29.U2752.Verifier.Pairs

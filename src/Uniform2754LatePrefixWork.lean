@@ -12,7 +12,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 
@@ -65,8 +64,6 @@ theorem working_observed (w : working k x y tr t) :
       omega
   · exact .inr (by omega)
 
-#print axioms signal_trace
-#print axioms working_observed
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

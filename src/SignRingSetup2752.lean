@@ -157,5 +157,4 @@ theorem setup (hp : s.pc = pc 63) (r : Start d j s) (hj : j ≤ 45) :
   rw [f.degree_eq hj] at rt
   exact ⟨_,_,a.trans b,pt,rt,out.trans mem⟩
 
-#print axioms setup
 end Alias29.U2752.Signer.Scan.RingRows

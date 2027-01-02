@@ -1,6 +1,5 @@
 import SignLogOfferBack2752
 
-
 /-! See docs/reduction/SignLogOfferBack2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.Offers
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64

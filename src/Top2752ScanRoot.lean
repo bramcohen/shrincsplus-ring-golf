@@ -334,9 +334,4 @@ theorem first_run (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T : Le
     SimRun im s (firstPass T) rootBound (fun t o c => RootOut b T s t o ∧ Fair c) :=
   root_run c rc T a
 
-#print axioms root_priced
-#print axioms first_priced
-#print axioms root_run
-#print axioms first_run
-
 end Alias29.U2752.Top.Mem

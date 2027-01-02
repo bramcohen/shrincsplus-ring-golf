@@ -72,7 +72,5 @@ theorem Origins.inner (o : Origins x h A c L t) (lay : Layout h A c t)
       (copy.trans (after.copy j lo (by omega) _ fresh)) al max
   · exact False.elim (Nat.not_le.mpr hi tip.1)
 
-#print axioms InnerRead.ofWrite
-#print axioms Origins.inner
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 end

@@ -47,7 +47,6 @@ theorem quote_eq {j n a c : ℕ} (lo : 40 ≤ j) (hi : j < 44)
   exact (div_eq_iff (by positivity : ((1020^5 : ℕ) : ℚ)*2048^n ≠ 0)).mpr
     (e.trans (mul_comm _ _))
 
-#print axioms quote_eq
 end Packed.Triangle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

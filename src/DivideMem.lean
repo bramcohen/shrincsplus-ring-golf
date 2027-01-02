@@ -161,6 +161,4 @@ theorem runDiv_spec (d base : Nat) (hd : 0 < d) (hb : base % 4 = 0) :
     · simp only [memLimbs_succ, divLimbs, ← hX, hnew, hv, ih1, hmem]
     · simp only [memLimbs_succ, divLimbs, ← hX, ih2, hmem]
 
-#print axioms runDiv_spec
-#print axioms runDiv_high
 end Alias29.U2752.DivideMem

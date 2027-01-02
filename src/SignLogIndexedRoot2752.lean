@@ -57,8 +57,5 @@ theorem RootPaths.cover (paths : RootPaths sk m) (h : Hash) (p : Node × Node)
     gaveUpCap (jobPhys (Signer.TopTokens.mark p) (visit sk m)) m (tailEntry sk m) h = true :=
   (gaveUpCap_iff_stopped _ _ _ _).mpr (paths.stops h p pair miss)
 
-#print axioms indexed_start
-#print axioms RootPaths.stops
-#print axioms RootPaths.cover
 end
 end Alias29.U2752.LogCap

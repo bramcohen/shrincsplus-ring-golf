@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {s : State} {t : ℕ} {D : Finset (Fin n)}
 variable {i : Fin n}
@@ -66,7 +65,6 @@ theorem Discounts.current (d : Discounts k x y tr t D) (le : t ≤ j+1) (mem : i
   have lb : u+1 ≤ observed k x y tr t i := (lastObs_bound _ _ _).2.2 _ lt (mem_touched.mp hit)
   omega
 
-#print axioms Discounts.add
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

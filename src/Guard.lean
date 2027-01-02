@@ -37,6 +37,4 @@ theorem partialBucket :
     let u := radix / (5*524288)
     u * (5*524288) < radix ∧ checkedJoin 0 0 u = some (u * (5*524288)) ∧
       checkedJoin 4 0 u = none := by decide +kernel
-#print axioms accepts
-#print axioms accepted
 end Alt131

@@ -117,8 +117,5 @@ theorem fresh_charge (visit : Ω → Visit w) (extra : Ω → ℕ) (failed : Ω 
   rw [Rat.cast_mul,Rat.cast_add,Rat.cast_mul,Rat.cast_mul]
   exact mul_le_mul_of_nonneg_left (add_le_add (mul_le_mul_of_nonneg_left hc hp) le_rfl) hz
 
-#print axioms transfer
-#print axioms failure_le
-#print axioms fresh_charge
 end
 end Uniform2754.Calls

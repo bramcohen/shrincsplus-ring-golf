@@ -63,6 +63,5 @@ theorem keepPrefix (tight : D.Tight j T) (paid : D.Supported k r W)
   obtain ⟨vis,cen⟩ := D.beforeToken tight (paid.seen a ha) mem hit
   exact paid.stable d i x y eq endp (fun s hs => old s (vis s hs)) (fun s hs => cent s (cen s hs))
 
-#print axioms keepPrefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

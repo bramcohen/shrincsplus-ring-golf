@@ -16,5 +16,4 @@ theorem addr_roundtrip {j : Nat} (hj : j ≤ 824) :
   rw [BitVec.zeroExtend,BitVec.toNat_setWidth_of_le (by decide),BitVec.truncate_eq_setWidth,
     BitVec.toNat_setWidth,nat,Nat.mod_eq_of_lt (by omega)]
 
-#print axioms addr_roundtrip
 end Alias29.U2752.HT3.Frames

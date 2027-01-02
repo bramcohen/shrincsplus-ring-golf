@@ -88,5 +88,4 @@ theorem eval_eq (u b e l : ℕ) (i o : Bool) (t : ℕ) :
     eval u b e l i o t = Fold.eval u b e l i o t := by
   simp only [eval, Fold.eval, quote, Fold.quote, gather_eq]
 
-#print axioms eval_eq
 end Uniform2754.LateProduct.Fast.Box

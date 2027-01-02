@@ -120,13 +120,4 @@ def number {u : ℕ} (hu : u = 16 ∨ u = 32 ∨ u = 64) (load : Inputs) : Ports
   subst u
   exact numberAt load 5 (by decide) (by decide)
 
-#print axioms quarterAt
-#print axioms halfAt
-#print axioms tipAt
-#print axioms block_left
-#print axioms block_right
-#print axioms block_sum
-#print axioms subtreeAt
-#print axioms numberAt
-#print axioms number
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel

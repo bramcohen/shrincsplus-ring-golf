@@ -317,24 +317,4 @@ theorem with_tiers (hz : 1 ≤ z) (hu : z ≤ 1 + 1 / 300000)
 
 end HT1
 
-#print axioms tail
-#print axioms mean
-#print axioms score_mono
-#print axioms rounded_mono
-#print axioms price_mono
-#print axioms price_zero
-#print axioms moment_of_mean
-#print axioms moment
-#print axioms bill_mono
-#print axioms separate_map
-#print axioms separate
-#print axioms compose
-#print axioms HT1.row
-#print axioms HT1.reads_mono
-#print axioms HT1.endpoints
-#print axioms HT1.read_moment
-#print axioms HT1.with_caps
-#print axioms HT1.tiers_mono
-#print axioms HT1.tier_price
-#print axioms HT1.with_tiers
 end Uniform2752.JoinPrice

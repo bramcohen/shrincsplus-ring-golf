@@ -81,6 +81,4 @@ theorem Earlier.draw (x : Earlier s t c d (source j n)) (lo : 1 ≤ j) (hi : j <
     (by unfold source peer; omega)
   exact ⟨by rw [added,a.fromCount],other.count.trans a.otherCount⟩
 
-#print axioms Earlier.scan
-#print axioms Earlier.draw
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap.Seek

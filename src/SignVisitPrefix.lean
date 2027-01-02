@@ -61,10 +61,4 @@ theorem Prefix.finish (run : Prefix im h post s b o)
     exact .hash op.op op.mode op.valid (by rw [op.input]; exact ih.cost)
   | weaken _ hb ho ih => exact ih.weaken (Nat.add_le_add_right hb _) (Nat.add_le_add_right ho _)
 
-#print axioms Prefix.path
-#print axioms Ends.weaken
-#print axioms Ends.steps
-#print axioms Ends.issue
-#print axioms Ends.reject
-#print axioms Prefix.finish
 end Alias29.U2752.SignLoop.Counter

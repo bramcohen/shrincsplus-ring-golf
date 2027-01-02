@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 namespace Visits
 open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket
@@ -57,7 +56,6 @@ theorem deltaKernel (j : Fin 11) (X : Fare) (k h a : ℕ) :
        delta8 (fun n => X (u+v) (h-d) (x+n)) (degree4 m))]
   refine sum_congr rfl fun v _ => ?_
   rw [deltaMul _ (fun x => delta8 (fun n => X (u+v) (h-d) (x+n)) (degree4 m)),deltaTwice]
-#print axioms deltaKernel
 
 end Visits
 end Coins

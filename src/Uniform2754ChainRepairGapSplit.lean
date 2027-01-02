@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
 variable {xs ys : Demand n} {f : FrameOf} {p : Tapes (Fin n)} {t : ℕ} {y g : ℤ}
 
@@ -68,7 +67,6 @@ theorem plan {j : ℕ} {i : Fin 63} (d : Plan n k r j i y xs) : Regular xs := by
   have v := (mem_filter.mp g).2
   rw [←e,sideLists,dif_pos v]
   exact regular v.2.choose_spec.choose_spec.1
-#print axioms plan
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

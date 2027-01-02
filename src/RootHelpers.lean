@@ -82,11 +82,4 @@ theorem drawCap (S : Finset Draw) (P : Finset (Fin 2049 × Fin 4))
   apply (Nat.mul_le_mul_right 8192 bound).trans
   rw [Nat.mul_right_comm,← Nat.mul_assoc]
   exact Nat.mul_le_mul_right _ h
-#print axioms drawCap
-#print axioms atAccepted
-#print axioms covers
-#print axioms onlyAt
-#print axioms exactHistory
-#print axioms thinned
-#print axioms fiberBound
 end Placement.Decode

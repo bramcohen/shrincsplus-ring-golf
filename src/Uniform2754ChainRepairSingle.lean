@@ -105,8 +105,6 @@ theorem cross {q : ℕ}
   have pos := size_pos r
   exact Or.inl (Or.inr (Or.inl ⟨k,r,x,order,rfl,by omega,l,by omega,e⟩))
 
-#print axioms input
-#print axioms cross
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair

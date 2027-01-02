@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest.Physical
 variable {j i h : ℕ} {y : Ticket}
 
@@ -66,7 +65,6 @@ theorem minWidth {b : Bucket n} {xs : List (Cover.Mark (Fin n))}
   refine (min_le_right _ _).trans (le_trans ?_ (add_le_add_left (le_max_right _ _) _))
   rw [add_mul,sub_mul,one_mul]
   omega
-#print axioms minWidth
 end Forest.Physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

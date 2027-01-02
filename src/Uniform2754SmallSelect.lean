@@ -43,6 +43,5 @@ theorem overflow_convex {a b : ℚ} (ha : 0 ≤ a) (hb : 0 ≤ b)
   intro i hi
   simpa only [Nat.add_assoc] using selected_convex ha hb n hf (h+i) (by omega)
 
-#print axioms overflow_convex
 end
 end Uniform2754.Small

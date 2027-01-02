@@ -88,7 +88,5 @@ theorem certified (hL : 1 ≤ L) (t : ℕ) (g : Fin q → Prior) :
       exact add_le_add le_rfl (sum_le_sum_of_subset_of_nonneg (subset_univ _)
         (fun _ _ _ => Nat.cast_nonneg _))
 
-#print axioms arrive
-#print axioms certified
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Mandatory

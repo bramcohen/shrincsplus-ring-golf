@@ -104,6 +104,5 @@ theorem repeated (n : ℕ) (hn : n ≤ 2^41) :
   have z : (n : ℚ) ≤ 2^41 := by exact_mod_cast hn
   have c := mul_le_mul_of_nonneg_left (once h t) (Nat.cast_nonneg (α := ℚ) n)
   linarith only [z,c,b]
-#print axioms repeated
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754

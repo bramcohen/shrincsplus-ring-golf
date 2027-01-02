@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 abbrev Pair := Bool × Bool
 def swapEnds (x : Tape) (b : Pair) : Tape :=
@@ -65,7 +64,6 @@ theorem poolStable (U : Finset (Fin n)) (i : Fin n) (h : B≤44) : stable (pool 
   intro x m b
   exact mapPool (i∈U) (fun y : Seed => y.1=backward y.2 B (siteAt 0)) (fun y => rotate y b)
     (fun y e => e.trans (swapBack y.2 b (siteAt 0) h).symm) x m
-#print axioms poolStable
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

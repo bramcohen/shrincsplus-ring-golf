@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open PhysicalRanks Paired
 variable {D : Finset Seed} {M : ℚ} {r : Run}
@@ -46,8 +45,6 @@ theorem markAgain {x y : Wide.Ticket} {S : Finset Seed}
     (e : ∀ a∈S,y.keeps 32 (play a) w) :
     Club play w S (32+y.d.val) y.j (markedFee 28 x M true) :=
   Single.cross (n:=x.n) ⟨u,kept⟩ (k:=32+y.d.val) (q:=y.n) (by omega) (by omega) y.small sub e
-#print axioms centerOffer
-#print axioms markAgain
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

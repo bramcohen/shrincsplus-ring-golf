@@ -62,9 +62,5 @@ theorem tariffDigit_eq (D a on L masks : ℕ) (B : Tickets) (P T : Prices) (z : 
   simp only [tariffDigit, Nat.shiftRight_eq_div_pow]
   exact h.trans (tariffIndex D a on L masks B P T z hz)
 
-#print axioms readSeries_eq
-#print axioms readPay
-#print axioms tariffRead_eq
-#print axioms tariffDigit_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources.WalkDots

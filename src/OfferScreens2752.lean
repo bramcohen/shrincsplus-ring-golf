@@ -176,15 +176,4 @@ theorem with_slots (hi : i < 4) (hc : c < newCT i) (k : Nat) :
   exact ⟨spent_mono sub _ _ _, (slotPrice_le incl (blockRate_one _) _ _).trans w,
     (slotPrice_le (sub.trans incl) (blockRate_one _) _ _).trans s⟩
 
-#print axioms price_le_sr
-#print axioms ranks_size
-#print axioms accepted_size
-#print axioms matching_mass
-#print axioms narrow_eq
-#print axioms broad_subset
-#print axioms row_masses
-#print axioms hit_subset
-#print axioms sr_order
-#print axioms both_rows
-#print axioms with_slots
 end Uniform2752.Offers

@@ -114,7 +114,4 @@ theorem layer_cost (l : Fin 4) {m n a b : Nat}
     len, total]
   fin_cases l <;> rfl
 
-#print axioms run
-#print axioms Returned.readback
-#print axioms layer_cost
 end Alias29.U2752.DigitCaller

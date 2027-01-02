@@ -100,10 +100,5 @@ theorem Retained.lowerTip (r : Retained x d w z s i) (l : Layer) (c : Fin 9) :
   dsimp only [Alias29.U2752.Verifier.PairsEnd.tip]
   rw [dif_pos small,r.markField,eq] <;> rfl
 
-#print axioms MarkRead.value
-#print axioms KeptHead.fieldEq
-#print axioms lowerIndex
-#print axioms Retained.lowerMark
-#print axioms Retained.lowerTip
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

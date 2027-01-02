@@ -90,12 +90,5 @@ theorem childrenAt_of_outside (inv : Inventory t) (lo : 2 ≤ j) (hi : j < 412)
   intro q l _ _ away
   exact outside q (by omega) (.inr (by unfold node; omega)) away
 
-#print axioms SlotEq.flip
-#print axioms TopArchive.read
-#print axioms TopArchive.cursor
-#print axioms TopArchive.oneRow
-#print axioms TopArchive.filter
-#print axioms childrenAt_of_rows
-#print axioms childrenAt_of_outside
 end Alias29.U2752.SignerLog.HT3Walk
 end

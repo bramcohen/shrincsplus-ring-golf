@@ -133,10 +133,6 @@ theorem Inventory.created (inv : Inventory s) (lo : 2 ≤ j) (hi : j < 824)
     rw [keep k small,entry.mem _ (.inl (by rw [pslot,slotN]; omega)),
       parsed.mem _ (.inr (by omega))]
 
-#print axioms twinData
-#print axioms nonceBound
-#print axioms Creation.fields
-#print axioms Inventory.created
 end Alias29.U2752.SignerLog.HT3Walk
 
 namespace Alias29.U2752.SignerLog.HT3Walk
@@ -203,5 +199,4 @@ theorem Inventory.put (inv : Inventory s) (ptr : s.getReg .x4 = frame j)
   · rintro x ⟨i,pos,lim⟩
     exact data i (by omega) x (by omega)
 
-#print axioms Inventory.put
 end Alias29.U2752.SignerLog.HT3Walk

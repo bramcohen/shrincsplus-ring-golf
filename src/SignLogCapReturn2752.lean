@@ -40,5 +40,4 @@ theorem back_ht2 {entry tree old decoded s t : MachineState} {h : Hash} {mark : 
     · exact a.keep x (.inl retry)
     · exact a.extra x (.inl other)
 
-#print axioms back_ht2
 end Alias29.U2752.LogCap

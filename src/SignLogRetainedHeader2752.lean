@@ -124,14 +124,5 @@ theorem walkHeader (l : Layer) (p : Place) (m : ℕ) (hm : m+2 ≤ depth p l) :
     shiftStep,shiftRoute]
   rw [BitVec.or_comm _ (treeKind _),BitVec.or_assoc]
 
-#print axioms maxDepth
-
-#print axioms blockStart
-#print axioms blockPosition
-#print axioms maxDepth_eq
-#print axioms routeFrame
-#print axioms stepDirection
-#print axioms shiftRoute
-#print axioms walkHeader
 end Alias29.U2752.LogHeap.Logical.Traverse
 end

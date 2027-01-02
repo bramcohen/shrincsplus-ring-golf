@@ -11,19 +11,7 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
-
-
-
-
-
-
-
-
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
-
 
 /-- At time p there are p remaining prefix words, then the two terminal words. -/
 def index (p : ℕ) : Fin 11 := ⟨7-(p+1),by omega⟩

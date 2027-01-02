@@ -77,5 +77,4 @@ theorem readRanks_eq (p : Pattern) (c f B : ℕ) :
   rw [readRanks,fastRanks_eq,List.map_map]
   rfl
 
-#print axioms readRanks_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

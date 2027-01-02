@@ -76,11 +76,4 @@ theorem common_seed (s : MachineState) : common (seed s) := by
   simp only [seed,block,query_word 1 (by decide) _ (show 0 < 8*1 by decide)]
   exact (show (2 : BitVec 64) ≠ 3 by decide)
 
-#print axioms top_header
-#print axioms classified_row
-#print axioms prf_header
-#print axioms common_mk
-#print axioms common_circuit
-#print axioms common_prf
-#print axioms common_seed
 end Alias29.U2752.SignerLog.Scan.TargetStages

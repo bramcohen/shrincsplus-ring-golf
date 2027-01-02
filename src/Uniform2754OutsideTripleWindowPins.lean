@@ -107,7 +107,5 @@ theorem bookedRepair (hj : j+12 ≤ t) (ht : t ≤ 23) (hn : n ≤ 28)
   rw [←emptyHistory k t r (booked k j r v)]
   exact h
 
-#print axioms bookedRepair
-#print axioms bookedPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window

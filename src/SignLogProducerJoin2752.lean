@@ -80,8 +80,4 @@ theorem Joined.cuts (f : Joined h a w pk o P D X Z T E B V)
     rw [(f.win 3).inputs]
     exact (f.paths 3).top eq V f.bound f.field f.mark f.low f.key
 
-#print axioms Win.combo
-#print axioms Win.pass
-#print axioms Win.inputs
-#print axioms Joined.cuts
 end Alias29.U2752.Verifier.Reference.Selected

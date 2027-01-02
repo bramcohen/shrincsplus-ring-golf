@@ -14,40 +14,28 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Uniform2754.HighSource
 open Reentry.Paired Reentry.Paired.Forest
 
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.Physical
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket atTime free live)
 
-
 open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest (LivePacket)
 local notation "creditS" => Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.credit
 
-
 variable {b : Fin 11} {c : ℕ} {p : Fin 44} {m : Fin 9} {K : Type} [DecidableEq K]
-
-
 
 open Reentry.Paired.Forest.Single
 open Reentry.Paired.Forest.Single.Prefix
 open Mixed.Coarse
 
-
 open Mixed
-
 
 open Mixed.Packed
 
-
 open Mixed.Ending
 
-
-
 open Mixed.Ending.Invoice (Cert)
-
-
 
 open Mixed.Kernel
 def sourceDeck (n u a : ℕ) : Deck := fun e l i o t =>
@@ -74,7 +62,6 @@ theorem computedEq {N : ℕ} (p : Fin 44) (b : Fin 11) (u n bits : ℕ)
   rw [←terminalEq u n b (p.val%4),entryEq u n b bits (sourceDeck n u) C _ hu
      (fun a _ => sourceOK n u a)]
 
-#print axioms computedEq
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

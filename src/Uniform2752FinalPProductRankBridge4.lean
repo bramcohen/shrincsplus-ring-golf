@@ -405,8 +405,4 @@ theorem slotPolysCorner_entrant_eq {u b : ℕ} (hu : u = 16 ∨ u = 32) (hb : b 
       show ¬ (4 ≤ 3) by omega, ite_false, hnil]
     cases y <;> simp [triAt, slotPolysCorner, mkCornerAt]
 
-#print axioms slotPolysCorner_center_eq
-#print axioms slotPolysCorner_entrant_eq
-#print axioms evalPlain_inRuns_eq
-
 end Uniform2754.ChainDetailed.Product.RankCert

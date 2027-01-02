@@ -107,6 +107,4 @@ theorem Loaded.divide (cur : Loaded l r j p (tab l i) d s) (hi : i ≤ top l) (t
   rw [keep _ (by decide),f,flag]
   cases l <;> rfl
 
-#print axioms Loaded.divide
-
 end Alias29.U2752.Signer.Scan.OwnerPath

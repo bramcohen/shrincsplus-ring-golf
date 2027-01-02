@@ -117,8 +117,4 @@ theorem builders (a : Addr) (h : Hash) (pc : s.pc = treePC l) (pc' : v.pc = tree
   exact ⟨t,w,qs,I,b1,b2,ok,⟨b1.tree,fun _ _ _ _ => rfl,bits⟩,
     b2.tree.trans tree.symm,fun _ hf _ hk => (agreement out1 out2 key' tree' hf hk).symm,bits⟩
 
-#print axioms buildOne
-#print axioms agreement
-#print axioms flags
-#print axioms builders
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

@@ -78,9 +78,5 @@ theorem fromLog (f : Front x d' w' y u z a b) (launch : Launch x d' w')
   exact ⟨labelAt t 2,replay path (params r f launch meta) input
     (surface r out kept copy),copiedLabel out last kept⟩
 
-#print axioms copyWords
-#print axioms surface
-#print axioms copiedLabel
-#print axioms fromLog
 end RowRead
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

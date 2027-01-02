@@ -77,13 +77,4 @@ theorem Site.code {pc : Word} (h : Site pc) : CodeAt image pc sibling := by
   rcases h with rfl | rfl | rfl | rfl
   all_goals exact CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl
 
-#print axioms dispatch
-#print axioms divide
-#print axioms residue
-#print axioms multiply
-#print axioms test
-#print axioms deny
-#print axioms insert
-#print axioms masked
-#print axioms Site.code
 end Alias29.U2752.Verifier.Sibling

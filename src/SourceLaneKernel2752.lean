@@ -20,8 +20,6 @@ theorem hot_profile (q : Nat) (d : Fin 4) (w : State) (quiet : Bool) :
   funext t k
   simp [hot, allowed, profile, hotPack, both]
 
-#print axioms hot_profile
-
 variable (q : ℕ) (ledger : List (List ℕ)) (T : Tables) (d : Fin 4) (m r b s A : ℕ)
 
 def quoteAt (i j t k : ℕ) (quiet : Bool) :=
@@ -67,6 +65,4 @@ theorem kernel_eq (w : State) (i j : ℕ) (hs : s+b ≤ q) (ha : w.x ≤ b)
     (congrArg (fun v => hot q d w true t k * v)
       (e true hs ha hi hj (Nat.le_of_lt_succ (mem_range.mp ht)) (Nat.le_of_lt_succ (mem_range.mp hk))))
 
-#print axioms quoteAt_eq
-#print axioms kernel_eq
 end RetainPacked2752.LaneFold

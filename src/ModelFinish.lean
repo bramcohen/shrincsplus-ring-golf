@@ -41,7 +41,5 @@ theorem finishModel
   exact finishCapped FullGuard.revisedCross (FullGuard.replaceThree (jointFromSiblings s))
     q lo hi p z pos hz hm d (modelPrices priced) budget game
 
-#print axioms jointFromSiblings
-#print axioms finishModel
 end
 end Short2755.Primary.RootGame.Recover

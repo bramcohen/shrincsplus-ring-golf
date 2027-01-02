@@ -84,8 +84,4 @@ theorem trace_eq_calls {α : Type} {p : OracleComp HashSpec α} {post' : Machine
   rw [m.calls_eq]
   exact det post post' s tr tr' b o b' o' run tie
 
-#print axioms TPrefix.toPrefix
-#print axioms Prefix.exists_trace
-#print axioms Mirror.calls_eq
-#print axioms trace_eq_calls
 end Alias29.U2752.SignLoop.Counter

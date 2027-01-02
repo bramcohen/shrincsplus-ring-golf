@@ -67,6 +67,4 @@ theorem ndp_survivors_le_max (u k0 : ℕ) (hu : u * 2 ^ k0 = 2048) (hk : k0 ≤ 
   · unfold sOf
     split_ifs <;> simp
 
-#print axioms Ndp_le
-#print axioms ndp_survivors_le_max
 end Uniform2754.ChainDetailed.Product.DarkSurvival44

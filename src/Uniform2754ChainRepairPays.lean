@@ -39,7 +39,6 @@ theorem combine [DecidableEq β] {p : β → Prop} {f : β → ℚ} {r : α → 
       rw [mul_sum]
       exact sum_congr rfl fun j hj => (valid i j (h i hi).1 (m i hi j hj).1).2.symm
 
-#print axioms combine
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair
 

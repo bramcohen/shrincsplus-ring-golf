@@ -93,5 +93,4 @@ theorem numerator_eq (c h : ℕ) :
     numerator c h = pooled [9,8,7,6] 179 (pooled [5,4,3,2] 56 guards) (0,0) c h := by
   simp only [numerator,earlier,later,pooled_eq,show 256 - 77 = (179:ℕ) from rfl]
 
-#print axioms numerator_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

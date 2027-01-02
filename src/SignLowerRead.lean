@@ -122,6 +122,4 @@ theorem Exit.descend (exit : Exit l s t) :
     exit.batch left f.step f.cur
   exact ⟨u,step,pc,frame,keep,exit.heap.congr keep.mem⟩
 
-#print axioms Heap.readback
-#print axioms Exit.descend
 end Alias29.U2752.LowerFrames

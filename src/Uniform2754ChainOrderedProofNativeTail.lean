@@ -30,15 +30,12 @@ theorem markedClosedNative (gen : TailStable v) (e : realization k x j (span j) 
   rw [slotFinish w c (by omega) (fun q => he (q.trans_le (bound z mz eq)))]
   exact hw.2 z mz eq
 
-
-
 namespace Close
 theorem quietNative (gen : TailStable v) (i : Fin n) :
     closedAt k d (batchOf (v.H i)) := by
   intro w hw c _
   rw [takeTicket] at hw ⊢
   exact gen i _ _ hw
-
 
 theorem currentNative (gen : TailStable v) (i : Fin n) (center : i ∈ v.C)
     (lo : 40 ≤ j) (hi : j<44) :
@@ -48,7 +45,6 @@ theorem currentNative (gen : TailStable v) (i : Fin n) (center : i ∈ v.C)
     plainPrice (v.stay i center) hi (quietNative v gen _) _⟩
   rintro w hw ⟨c,hit⟩
   exact closeOnly (v.center i center _ ((takeTicket _ _).mp hw)) (by omega) hi (affectsTouch hit)
-
 
 theorem freshLiveNative (gen : TailStable v) (i : Fin n) (hi : j<44) :
     One (closeTag k) (groupAt v i true) ((Event.path k x).site 44)
@@ -62,7 +58,6 @@ theorem freshLiveNative (gen : TailStable v) (i : Fin n) (hi : j<44) :
   rw [mul_one]
   refine le_trans (Nat.cast_le.mpr (card_le_card ?_)) (plainPrice free date (quietNative v gen _) (closeTag k w))
   exact fun _ h => mem_filter.mpr ⟨(mem_filter.mp (mem_filter.mp h).1).1,(mem_filter.mp h).2⟩
-
 
 theorem freshOffNative (gen : TailStable v) (i : Fin n) (hi : j<44) :
     One (closeTag k) (groupAt v i false) ((Event.path k x).site 44)
@@ -131,7 +126,6 @@ theorem reduceGuardNative {z : Cover.Mark (Fin n)} (v : Population k n p.val x)
   rw [limitSectors v p.isLt]
   exact sum_le_sum fun L _ => guardInvoice (combined (perLabelNative v e lo stop gen L))
 
-
 theorem reducedNative (v : Population k n p.val x)
     (e : realization k x p.val (span p.val) b xs) (lo : 40≤p.val)
     (ne : xs ≠ []) (real : Reentry.Uniform2754.HighSource.history v.H b) (gen : TailStable v) :
@@ -143,7 +137,6 @@ theorem reducedNative (v : Population k n p.val x)
   exact le_trans (mul_le_mul_of_nonneg_right (markedBound v (span_le _) (by unfold span;omega) real e)
     (scaledNN v _)) (le_of_eq (by ring))
 
-#print axioms reducedNative
 end Close
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

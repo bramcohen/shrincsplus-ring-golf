@@ -95,10 +95,4 @@ theorem matched (k : Fin 4) (i : Fin 36) {x y : ℕ} (bound : y < 131 * 2^120)
     Nat.add_comm, Nat.mod_add_div]
   exact Nat.mod_lt _ (by decide)
 
-#print axioms Entry.loaded
-#print axioms Entry.valid
-#print axioms Entry.body_fit
-#print axioms Entry.short_fit
-#print axioms mask_eq
-#print axioms matched
 end Alias29.U2752.Verifier.Sibling

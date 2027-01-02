@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open Paired
 def orient (T K : Finset (Fin n)) : ↥T → Status :=
@@ -34,7 +33,6 @@ theorem closing {S : Fin n → Finset Seed} {T K : Finset (Fin n)} {v : DrawRank
   exact separate (T:=T) (fun b => (localTrials S B T K v t b).card)
     (fun b => (Post.space play (goal B t) (selectedSeeds (goal B t) S T K) (ordinaryRanks v T) b).card)
     _ _ (fun _ => localBound h) k
-#print axioms closing
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -52,8 +52,6 @@ theorem final_of_receipts
   obtain ⟨r⟩ := paid k u t
   exact r.bound (by dsimp; omega)
 
-#print axioms Receipt.bound
-#print axioms final_of_receipts
 end JointPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

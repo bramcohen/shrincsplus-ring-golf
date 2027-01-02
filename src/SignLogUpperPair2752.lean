@@ -89,8 +89,4 @@ theorem back_of_run {I : Inputs} {qs rs : List Query} {tag : Option Heap}
   have enough : 5523 + 721000000 + 7000 ≤ CYCLE_LIMIT := by decide +kernel
   exact ⟨⟨_,pre.trans (leaf.trans (path.trans tail)),by omega⟩,seek.frame.trans run.frame⟩
 
-#print axioms pairedEvery
-#print axioms paired
-#print axioms index_nat
-#print axioms back_of_run
 end Alias29.U2752.SignerLog.Scan.TargetStages.Carry

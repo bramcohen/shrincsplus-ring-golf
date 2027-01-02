@@ -322,10 +322,4 @@ theorem CombAt.ins (hP : 2 ≤ P) (hP2 : P < 412)
     · exact h.small x hx
     · simp at hx; subst hx; exact ⟨sl, sr⟩
 
-#print axioms CombAt.ready
-#print axioms CombAt.cursor
-#print axioms CombAt.keep
-#print axioms CombAt.put2
-#print axioms CombAt.ins
-
 end Alias29.U2752.Top.Mem

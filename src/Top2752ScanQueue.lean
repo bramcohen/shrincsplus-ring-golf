@@ -125,10 +125,4 @@ theorem queue_odd {j t c : Nat} {X Y : List Ent} (ht : t % 2 = 1)
   intro x _
   simp [partnerIdx, ht]
 
-#print axioms scanList_cons
-#print axioms scanList_nil
-#print axioms scanList_skip
-#print axioms queue_even
-#print axioms queue_odd
-
 end Alias29.U2752.Top.Mem

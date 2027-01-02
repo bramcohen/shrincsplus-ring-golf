@@ -19,7 +19,5 @@ theorem shortChance_anti_n (j : ℕ) {n n' : ℕ} (h : n ≤ n') : shortChance n
     (show (1 - 1/121000 : ℝ) ≤ 1 by norm_num) h
   linarith
 
-#print axioms shortChance_mono_j
-#print axioms shortChance_anti_n
 end
 end Short2755.Primary.RootGame.RetryBudget

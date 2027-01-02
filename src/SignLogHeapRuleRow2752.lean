@@ -205,7 +205,6 @@ theorem remaining_advanced (ha : 1 ≤ H.active) (hc : H.active < count l / 2)
   · unfold Heap.advanced; rw [restate_recs]
   · unfold Heap.advanced; rw [restate_frame,if_pos rfl]; rfl
 
-
 /-- The end of the partner range of the active row: `STEP/2 + STEP mod 2`. -/
 def Heap.rowEnd (H : Heap) : ℕ := H.top.step / 2 + H.top.step % 2
 

@@ -56,6 +56,5 @@ theorem mean (hj : 14 ≤ j) (top : j ≤ 27) (r : Ticket) (v : Names n) :
     norm_num [price,m]
   rw [eq]
 
-#print axioms mean
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Prefix

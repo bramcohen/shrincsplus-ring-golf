@@ -64,7 +64,6 @@ theorem slot_inner (p : X → Path) (Bs : Finset X) (Ms : ℚ) (hM : (Bs.card : 
   calc _ ≤ _ := hrep
     _ = _ := by rw [mul_sum]; exact sum_congr rfl fun s _ => by ring
 
-
 theorem group_single_step (p : X → Path) (c : Site) (Sg : Finset H) (S : H → Finset X)
     (M a q : H → ℚ) (Mp : Finset K) (h1 h2 : K → H) (A B : K → P → Finset X)
     (Mb MU aB qB aU qU : K → ℚ) (F : (H → Site) → ℚ) (hFl : FlatFn c F)
@@ -154,7 +153,5 @@ theorem singles_le (p : X → Path) (c : Site) (Sg : Finset H) (S : H → Finset
       (group_single_step p c Sg S M a q Mp h1 h2 A B Mb MU aB qB aU qU F hFl hM hb hpair hd1 hd2
         R Rp h (hsub (mem_insert_self h R)) hR)
 
-#print axioms group_single_step
-#print axioms singles_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -125,12 +125,5 @@ theorem SlotChange.other (inv : Inventory s) (outside : OutsideRow s t j)
   · intro q l h
     exact outside q (by omega) (by unfold node; omega) (apartRows ne l h)
 
-#print axioms SlotEq.ident
-#print axioms TopArchive.advance
-#print axioms startArchive
-#print axioms SlotEq.span
-#print axioms apartRows
-#print axioms SlotChange.sameRow
-#print axioms SlotChange.other
 end Alias29.U2752.SignerLog.HT3Walk
 end

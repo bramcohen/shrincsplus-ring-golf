@@ -78,7 +78,5 @@ theorem edgeExact (q k r n d : ℕ) (m : k+r≤q) :
     (pulseKernel q seven).edge t k r n d = slotEdge seven t k r n d := by
   simp only [pulseKernel,if_pos m,atFin,tableRow,jointExact,slotEdge]
 
-#print axioms slotExact
-#print axioms edgeExact
 end
 end Short2755.Primary.Trio.Track.Block

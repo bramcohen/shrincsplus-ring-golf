@@ -40,5 +40,4 @@ theorem dispatch (pc : s.pc = LowerFrames.seekPC l) (span : Span (s.getReg .x4) 
     outcome.partner.trans otherEq,outcome.step.trans (same 24),
     outcome.bit.trans (congrArg side (same 24)),outcome.cursor.trans (same 28)⟩
 
-#print axioms dispatch
 end Alias29.U2752.TopSeek.Deep

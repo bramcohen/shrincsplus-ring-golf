@@ -57,6 +57,5 @@ theorem book (c : Clock xs) (S F : Finset (Fin n)) (D : Fin n → ℕ)
   push_cast
   unfold p q
   exact le_of_eq (by ring)
-#print axioms book
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

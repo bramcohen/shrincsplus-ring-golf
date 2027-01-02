@@ -50,5 +50,4 @@ theorem noFourthMiddle (w : H → Rank) (t : Rank) (few : (fresh r).card < 8) :
     noHitExact r (fun h => vec 2 (w h)) (vec 2 t) univ ↔
     noHitCut r (fun h => vec 2 (w h)) (vec 2 t) univ :=
   noFourth _ _ _ (fun h => by rw [fixed, fixed]) few
-#print axioms noFourthMiddle
 end Uniform2754.Block

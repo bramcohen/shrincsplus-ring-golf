@@ -40,6 +40,5 @@ theorem scalarLast {T : ℕ → ℕ → ℚ} (hq : Fintype.card H ≤ 28)
   exact (seedLast hq g).trans (mul_le_mul_of_nonneg_right (upper _ (card_le_univ _))
     (by unfold d;positivity))
 
-#print axioms scalarLast
 end
 end Uniform2754.ChainGuard

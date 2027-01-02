@@ -75,7 +75,6 @@ theorem product_exact (a b : Triple) (x : Word) (hx : x.toNat ≤ 2^32)
   rw [hh]
   omega
 
-#print axioms product_exact
 end Alias29.U2752.LeafPoly
 
 /-! Natural quotient and remainder for the two HT3 multiply-add paths. -/
@@ -221,6 +220,4 @@ theorem madd_exact {a b x : Nat} (ha : a < P_F) (hb : b < P_F) (hx : x ≤ 2^32)
   rw [val] at eq
   exact (reduce_exact _ (eq.trans_lt fit)).trans (by rw [eq])
 
-#print axioms reduce_exact
-#print axioms madd_exact
 end Alias29.U2752.LeafPoly

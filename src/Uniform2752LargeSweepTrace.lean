@@ -36,6 +36,5 @@ theorem trace_sum (p e : ℕ) (g : X → ℚ) {n : ℕ} (B : Fin n → Block X)
     · simp only [h,if_true,← mul_sum,ih]
     · simp [h]
 
-#print axioms trace_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

@@ -71,7 +71,6 @@ theorem erase_seen (logs : ∀ i u, L i (u+1) ↔ logAt (some ∘ a) i (u+1))
   · rintro ⟨s,z,rfl,hz⟩
     exact ⟨s,z,rfl,congrArg some ((erase_single a C L s i z).mp hz).1⟩
 
-
 def finalDate (observed : ℕ → Prop) : ℕ → ℕ
   | 0 => 0
   | u+1 => if observed (u+1) then u+1 else finalDate observed u
@@ -101,7 +100,5 @@ theorem erased_stop (logs : ∀ i u, L i (u+1) ↔ logAt (some ∘ a) i (u+1))
     exact last_seen finish (fun t h => Nat.le_trans (bound t h) lo) hu
       ((erase_seen a C L logs i u).mpr obs)
 
-#print axioms erase_seen
-#print axioms erased_stop
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

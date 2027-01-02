@@ -65,7 +65,6 @@ theorem prices (s y h : ℕ) (hs : s≤1) (hy : y≤1-s) (hh : h≤3) :
   · exact check101
   · exact check102
   · exact check103
-#print axioms prices
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

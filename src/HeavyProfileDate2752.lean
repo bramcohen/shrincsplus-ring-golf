@@ -52,9 +52,6 @@ theorem final_of_digits (ok : L.valid)
   rw [fast_ticks L k (by omega : u.val+29 ≤ 45)] at hc
   exact ⟨cut,hc⟩
 
-#print axioms fast_bill
-#print axioms fast_ticks
-#print axioms final_of_digits
 end RouteDigits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

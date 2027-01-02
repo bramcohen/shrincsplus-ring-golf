@@ -72,8 +72,5 @@ theorem directIff {a b : Bucket n} (w : Path) (v : ℕ → ℕ)
       v j ≤ Event.digits (b i) j)
   rw [(h i).1,(h i).2.1,digits (eq i)]
 
-#print axioms directIff
-#print axioms Visit.used
-#print axioms Visit.emitEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Bridge

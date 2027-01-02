@@ -80,10 +80,6 @@ theorem pooled_ok (l : Parcels) (h : valid r l) : valid r (pooled l) := by
           · exact a v hv
   exact fold (sorted l) [] (by simp [valid]) (fun v hv => h v ((List.mergeSort_perm _ _).mem_iff.mp hv))
 
-#print axioms merge_eq
-#print axioms merged
-#print axioms pooled_eq
-#print axioms pooled_ok
 end ClosePool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

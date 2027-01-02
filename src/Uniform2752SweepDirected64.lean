@@ -56,5 +56,4 @@ theorem row_checked (q : ℕ) (lo : 46 ≤ q) (hi : q < edgeCut (2 : Fin 3)) :
   rw [charge_eq]
   simpa only [eq, i] using h
 
-#print axioms row_checked
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepDirected64

@@ -130,9 +130,6 @@ theorem Down.advance (cur : Down l r j p m d s)
   · change s.getReg .x21 + 2 = _
     rw [cur.table]
 
-#print axioms Loaded.internal
-#print axioms Down.advance
-
 end
 
 /-! Iterate the exact sibling and division steps. The strip grows
@@ -258,9 +255,6 @@ theorem iterate (j : Nat) (cur : Cursor l r j p (tab l i) (dst k) s)
       Loaded l r 0 p (tab l (i+j)) (dst (k+j)) t ∧ Frame k s t ∧ Strip l r i k j p s t := by
   obtain ⟨t,n,c,go,cap,cycles,last,frame,_,strip⟩ := iterate_framed j cur sum room tr table
   exact ⟨t,n,c,go,cap,cycles,last,frame,strip⟩
-
-#print axioms iterate_framed
-#print axioms iterate
 
 end
 

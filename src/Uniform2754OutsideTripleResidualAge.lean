@@ -73,7 +73,5 @@ theorem earlyNoDeep {k : Fin 3} {n j h : ℕ} {a : Bucket n} {r : Ticket}
     omega
   exact e
 
-#print axioms earlyNoDeep
-#print axioms shapeAge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

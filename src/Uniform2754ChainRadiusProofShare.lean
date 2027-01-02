@@ -48,7 +48,6 @@ theorem resolveAvg (m : Mask) (Y : Bits 4 → Bool → ℕ → ℚ) :
   unfold avg resolve
   split_ifs <;> simp only [←sum_div,sum_add_distrib,sum_sub_distrib] <;> ring
 
-
 def sharedTag (u b q : ℕ) (w : Window) (i j : Bool) (n : Bool → ℕ) (F : Scalar) :=
   ∑ d : Mask, let m := needMask i d
     resolve m (fun v a => ticketPrice u b w.k n m v d (fun s =>
@@ -78,7 +77,6 @@ theorem sharedEq (h : weight g u b p ≠ 0) (r : Tagged b g w)
   simp_rw [Y,shortPrice _ _ _ _ _ h (clipped r.fit.toFullFits) l]
   exact ticketEq u b w.k (load p) m v d (V a)
 
-#print axioms sharedEq
 end TaggedTransfer
 end Duty
 end

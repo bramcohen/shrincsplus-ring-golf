@@ -76,7 +76,6 @@ theorem noDouble {W : Finset (Plan.Key n)} (valid : ∀ e∈W, Plan.realizedRow 
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,a⟩ := valid c hc
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,b⟩ := valid d hd
   exact (a i j).trans (b i j).symm
-#print axioms noDouble
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

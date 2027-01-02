@@ -96,5 +96,4 @@ theorem installedPrepared {origin : MachineState} {Q V : Type} [DecidableEq Q] {
   rw [← bl ls lft,← br rs rgt]
   exact ownerSteps (firstHeight p)
 
-#print axioms installedPrepared
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

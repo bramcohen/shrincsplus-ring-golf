@@ -88,6 +88,4 @@ theorem cntSil_succ (z0 : ℕ) (c : ℕ → Bool) (M t r : ℕ) :
   · by_cases h : OkS (c t) r d false <;> simp [h]
   · by_cases h : OkS (c t) r d true <;> simp [h]
 
-#print axioms child_ind
-#print axioms cntSil_succ
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -89,6 +89,4 @@ theorem nonneg (p : Store) (q b : ℕ) (s : Mix.State) (i : ℕ) : 0 ≤ price p
 theorem first_width (q b : ℕ) (s : Mix.State) (h : b < 3) : span q b s = 0 := by
   simp [span,h]
 
-#print axioms as_price
-#print axioms supported
 end Uniform2754.ChainCompact.Page

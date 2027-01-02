@@ -63,6 +63,4 @@ theorem TipDone.finished (done : TipDone s T b j H t H') (lo : 412 ≤ j) (hi : 
   rw [cap_tip lo] at after
   exact same p (far_not_writes hi (by omega)) (.inr (by omega)) (.inr (by omega))
 
-#print axioms TipDone.finishedFrame
-#print axioms TipDone.finished
 end Alias29.U2752.Top.Mem

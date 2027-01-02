@@ -97,8 +97,6 @@ theorem rateSum (f : FrameOf) (g : ℤ)
   by_cases h : (pick c).compatible f g z
   · simp only [Masks.ind,if_pos (base c m z h),one_mul]
   simp only [rate,Masks.ind,if_neg h,zero_mul,mul_zero]
-#print axioms complete
-#print axioms rateSum
 end Weighted
 end AnyCut
 end Suffix

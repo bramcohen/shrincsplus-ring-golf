@@ -16,5 +16,4 @@ theorem univMenuShard1_eq :
     computeUnivShard 7 7 = univMenuShard1 := by
   decide +kernel
 
-#print axioms univMenuShard1_eq
 end Uniform2752RetainedFrontUniversalMenus

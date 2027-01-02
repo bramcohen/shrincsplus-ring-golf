@@ -58,7 +58,6 @@ theorem compressedBounds {p : Paired.Pick (Fin n)} {incoming first : Bool} {F : 
   intro x l a y eq small
   obtain ⟨bs,h,len,price⟩ := representative i d g (Paired.picked y)
   exact (price m).le.trans (cost m hm x a y eq small bs h len)
-#print axioms compressedBounds
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

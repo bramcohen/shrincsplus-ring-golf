@@ -179,7 +179,6 @@ private theorem loop (start : Cursor 0 s) (hj : j ≤ 823) :
       · unfold base at range
         rw [outside _ (by unfold base; omega),heap.fieldAt i lo (by omega) off ho]
 
-
 def clobber := scratch ++ [.x6,.x7,.x26,.x27,.x28]
 
 /-- The first seek starts at the root with batch mode off. The control
@@ -240,8 +239,4 @@ theorem signer (hp : s.pc = 0x583c) :
     ∃ t k c, Steps Signer.image s k c t ∧ k ≤ c ∧ c ≤ 60915 ∧ Exit 0x583c s t :=
   run signer_at hp
 
-#print axioms iteration
-#print axioms run
-#print axioms keygen
-#print axioms signer
 end Alias29.U2752.HT3.Frames

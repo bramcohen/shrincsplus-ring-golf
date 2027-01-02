@@ -80,9 +80,4 @@ theorem initial_search_room (l : Layer) :
   have room := SignerLog.Scan.Offers.initial_room l
   omega
 
-#print axioms twinTriangles
-#print axioms twinAllowance_le
-#print axioms searchPriceCore
-#print axioms emptyPrice
-#print axioms initial_search_room
 end Alias29.U2752.LogHeap.Logical.Traverse

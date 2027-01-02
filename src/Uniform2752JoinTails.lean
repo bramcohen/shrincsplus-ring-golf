@@ -375,19 +375,4 @@ theorem Fixed.any_short_le (sites : Finset Site) (x : (j : sites) → Fixed i j.
 
 end reduction
 
-#print axioms root_offers
-#print axioms pair_bound
-#print axioms site_count
-#print axioms Draw.short_le
-#print axioms any_short_le
-#print axioms Cover.priced_le
-#print axioms Cover.loss_le
-#print axioms Cover.search_le
-#print axioms residueDraw_at
-#print axioms incomplete_coord
-#print axioms short_of_residues
-#print axioms residue_short_le
-#print axioms Fixed.any_incomplete_le
-#print axioms Fixed.cover
-#print axioms Fixed.any_short_le
 end Uniform2752.JoinTails

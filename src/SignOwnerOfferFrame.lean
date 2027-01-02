@@ -122,11 +122,5 @@ theorem Issued.fewer (i : Issued entry tree mark old decoded p n b h q s t) :
     show (1 : BitVec 32).toNat = 1 from rfl]
   omega
 
-#print axioms Issued.fewer
-#print axioms offer_ready
-#print axioms OfferReady.ht0
-#print axioms OfferReady.after
-#print axioms Issued.control
 end VisitData
-#print axioms Stores.OwnerOffer.Callback.Done.route_frame
 end Alias29.U2752.Signer.Scan

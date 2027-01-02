@@ -70,8 +70,6 @@ theorem sideCost (v : SideDescription k n i x H rates T A) :
   dsimp only [g]
   exact le_of_eq (by ring)
 
-
-#print axioms sideCost
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

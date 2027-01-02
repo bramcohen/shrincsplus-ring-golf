@@ -136,11 +136,4 @@ noncomputable def Local.costBound (path : Local s b d sk) (fits : b.bound < CYCL
   rw [← s.keygenMoment_eq_direct, path.moment_eq fits D covers, price_le_iff]
   exact paid
 
-#print axioms Alias29.Contest.eval_blockCount
-#print axioms Alias29.Contest.footprint_blockCount
-#print axioms Alias29.Contest.price_le_iff
-#print axioms Alias29.Contest.CostBound.of_direct
-#print axioms Local.moment_eq
-#print axioms Local.budget_iff
-#print axioms Local.costBound
 end Alias29.U2752.Keygen

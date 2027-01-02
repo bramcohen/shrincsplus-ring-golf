@@ -130,6 +130,5 @@ theorem interiorBill {rate : ℕ → Token → ℚ} (P : InteriorBudget k t r W 
     exact (if_pos h).symm.le
   exact ite_nonneg (un _) le_rfl
 
-#print axioms interiorBill
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

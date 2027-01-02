@@ -10,7 +10,6 @@ set_option maxHeartbeats 8000000
 set_option maxRecDepth 2000
 attribute [local irreducible] edge Joint.read wire lowPos lastBit
 
-
 def classKey (x : Phys) : ℕ × Fin 2 × Fin 2 :=
   (parent (liftPath x),first (liftPath x),second (liftPath x))
 
@@ -83,6 +82,5 @@ theorem capClass (k : ℕ × Fin 2 × Fin 2) :
   apply le_trans (div_le_div_of_nonneg_right (Nat.cast_le.mpr bound) (by norm_num))
   norm_num
 
-#print axioms capClass
 end
 end Short2755.Primary.Trio.Track.Price

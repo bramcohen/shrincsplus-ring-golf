@@ -71,7 +71,4 @@ theorem quarter_inMenu {o i k : Nat} {s t : MachineState} (ho : o < 64) (hi : i 
   unfold PathWire.InMenu
   omega
 
-#print axioms quarter_word32
-#print axioms quarter_child
-#print axioms quarter_inMenu
 end Alias29.U2752.Signer.Scan

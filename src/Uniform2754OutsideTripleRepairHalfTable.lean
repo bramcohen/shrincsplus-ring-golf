@@ -38,6 +38,5 @@ instance (b : ℕ) (s : Bool) : Decidable (halfTest b s) := by unfold halfTest;i
 
 theorem halfTable : ∀ b : Fin 12, ∀ s : Bool, halfTest b.val s := by decide +kernel
 
-#print axioms halfTable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

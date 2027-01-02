@@ -47,6 +47,5 @@ theorem physical_of_chronological (hj : j < 36)
     refine sum_congr rfl fun exit _ => ?_
     exact ((E a exit).grouped v M).symm
 
-#print axioms physical_of_chronological
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Concrete

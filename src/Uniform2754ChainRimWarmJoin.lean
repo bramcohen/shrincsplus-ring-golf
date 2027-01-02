@@ -47,7 +47,6 @@ theorem collapse (d N R n H c : ℕ) (cs : List Assignment.Block)
     exact across d s R r cs _ c A y M nd full
   simp [h]
 
-#print axioms collapse
 theorem rowCross (N d e s R r n H c : ℕ) (cs : List Assignment.Block) (A Y : ℕ → ℚ)
     (ok : s+r ≤ e) :
     rowEval d e s R r cs (fun k => sleepers (n-(N+R)) (n-(d+e-r)) (H-k-s)) c A Y =

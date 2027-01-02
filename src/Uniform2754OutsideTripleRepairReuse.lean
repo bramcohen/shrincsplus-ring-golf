@@ -112,10 +112,5 @@ theorem outerSupport {s : ℕ} (e : Parent p w t h (!(w.dir t)))
   have := supportSeparated later k (by omega) (by omega)
   omega
 
-#print axioms outerSupport
-#print axioms pair
-#print axioms nearRole
-#print axioms simultaneous
-#print axioms outerAge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -330,5 +330,4 @@ theorem chains (a : Inputs s f n X) (pos : AtChain .keygen s f n 0) (hn : 0 < n)
   rw [loopCost,chainSteps,chainCycles,i,o,b] at run
   exact run
 end
-#print axioms chains
 end Alias29.U2752.Keygen.LeafSim

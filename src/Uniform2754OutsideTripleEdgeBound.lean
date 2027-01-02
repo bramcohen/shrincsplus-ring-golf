@@ -127,6 +127,5 @@ theorem continued (nn : ∀ a, 0 ≤ W a)
     unfold price
     positivity
 
-#print axioms continued
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Edge

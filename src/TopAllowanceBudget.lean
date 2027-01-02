@@ -42,8 +42,6 @@ theorem masked {Ω P : Type} [Fintype Ω] [Fintype P] [Nonempty P]
   let _ := experiment.finite
   exact restrict_price sample good (fun a => reads a - 412) search_price
 
-#print axioms permit
-#print axioms masked
 end Uniform2752.Top.Allowance
 
 namespace Alias29.U2752.Keygen
@@ -79,5 +77,4 @@ theorem Local.allowance_budget {Pad Ω P : Type} [Fintype Pad] [Nonempty Pad] [F
     have := cap ω h
     omega
 
-#print axioms Local.allowance_budget
 end Alias29.U2752.Keygen

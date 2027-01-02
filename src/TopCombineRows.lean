@@ -162,9 +162,4 @@ theorem compare (c : Code im base) (pc : s.pc = loc base 324)
       t.getReg .x17 = pointed s .x29 ∧ t.getReg .x18 = pointed s .x31 :=
   compare_shared c.flow pc kids more ok
 
-#print axioms enter
-#print axioms end_left
-#print axioms begin_right
-#print axioms end_right
-#print axioms compare
 end Alias29.U2752.TopCombine

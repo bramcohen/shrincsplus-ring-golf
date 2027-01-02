@@ -123,11 +123,5 @@ theorem tipReduction (l : Layer) (a : BitVec 256) :
   rw [extractPair,lo,hi,LeafAnswer.upper,BitVec.or_comm]
   cases l <;> rfl
 
-#print axioms TripleAt.words
-#print axioms repeatedLeaf
-#print axioms leafRun
-#print axioms TripleAt.answer
-#print axioms extractPair
-#print axioms tipReduction
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

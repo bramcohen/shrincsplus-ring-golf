@@ -25,7 +25,6 @@ set_option maxRecDepth 14000
 
 def tiny : Context := ⟨3,2,0,3,1,0,2,[⟨2,1/2048,0⟩]⟩
 
-
 def atCard (far : Bool) (tags : List ℕ) := PackedRow.finalPrice tiny 0 far tags [] []
 
 theorem cut (far : Bool) (tags : List ℕ)
@@ -61,7 +60,6 @@ theorem menus :
     simp [PackedRow.oneMask,earlySlots,Witness.suffix,stackList,PackedRow.fine,History2754.firstLoss,atCard]
   simp only [a,b,c,Nat.sub_zero]
   rfl
-
 
 theorem shrink :
     PackedRow.run tiny 3 1 0 (fun _ => 0) 0 {0} ∅ (program 3 0) =
@@ -106,7 +104,6 @@ theorem testTiny :
   rw [shrink,two_eq false _ (by rfl),two_eq true _ (by rfl)]
   exact pairValue
 
-#print axioms testTiny
 end Pilot
 end Duty
 end

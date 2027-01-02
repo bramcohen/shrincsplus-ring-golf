@@ -19,7 +19,6 @@ open Wide.History2754.Witness.Repeated Bands
 
 variable {g : H → Status} {u : ℕ} {j : H}
 
-
 def startsAt (u : ℕ) (S : Status) (d : Fin 4) (a : ℚ) : Prop :=
   ∀ {w i k : ℕ}, 28 + d.val ≤ i → i < 36 → k ≤ 8 →
     startCost u w i k S ≤ a
@@ -83,8 +82,5 @@ theorem earlyPrice {d : Fin 4} {s : Status} {a : ℚ} (h : startsAt u s d a)
   intro t ht
   exact ⟨t.nonneg ..,h (by have := lo t ht;omega) (by omega) t.small⟩
 
-#print axioms initialRate
-#print axioms latePrice
-#print axioms earlyPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

@@ -483,9 +483,4 @@ theorem subsetTriSum_eq_coe_sum {H : Type} [Fintype H] [DecidableEq H]
         rw [dif_pos x.property]
     · rfl
 
-
-#print axioms subsetTriSum_insert
-#print axioms subsetTriSum_union_const
-#print axioms subsetTriSum_eq_coe_sum
-
 end Uniform2754.ChainDetailed.Product.RankCert

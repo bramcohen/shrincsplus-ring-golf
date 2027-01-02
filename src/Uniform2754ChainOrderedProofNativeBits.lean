@@ -21,7 +21,6 @@ open Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 open Reentry.Paired.Forest (fixedCell patchCore)
 open Reentry.Paired.Forest.Single.Native
 
-
 namespace Close
 open Reentry.Paired.Forest (patchCore)
 
@@ -92,8 +91,6 @@ theorem targetMean (B : ℕ) (s : Vector11) (z : Core k) (F : Ticket → ℚ) :
   unfold avg
   rw [←sum_div,sum_add_distrib,h]
   ring
-#print axioms targetMean
-#print axioms anchorRepaint
 end Close
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

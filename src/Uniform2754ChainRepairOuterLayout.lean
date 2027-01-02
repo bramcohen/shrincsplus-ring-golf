@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace RawGroups
 variable {I X : Type} [DecidableEq X]
 
@@ -55,7 +54,6 @@ theorem layout (S : Finset (Demand n)) (w : Demand n → ℚ)
     0 ≤ (1/2:ℚ)^u.bits)).trans (le_of_eq ?_)
   rw [pow_add]
   ring
-#print axioms layout
 end RawGroups
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

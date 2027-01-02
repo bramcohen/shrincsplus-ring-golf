@@ -1150,13 +1150,6 @@ theorem checkStepAt_congr_rad_quota
   · have hnsb : supportedB q j (getState sBank rnk) = false := Bool.eq_false_iff.mpr hsb
     rw [hnsb]; rfl
 
-#print axioms fastRank_eq
-#print axioms guardBank_wf76_and_ok
-#print axioms roundStepPair_ne_sentinel10
-#print axioms checkedStepBank_wf_and_step
-#print axioms checkStepAt_congr_rad_quota
-
-
 theorem buildContractBank_congr_j4 (q capN sm1 sm2 : ℕ) (sBank : NatBank) (eBank : EdgeBank)
     (pOnes pMask : ℕ) (nextBank : PairBank) :
     buildContractBank q 16 capN sm1 4 sBank eBank pOnes pMask nextBank =
@@ -1172,8 +1165,5 @@ theorem checkContractMeta_congr_j4 (q capN : ℕ) (sBank : NatBank) (eBank : Edg
   funext qr
   unfold checkContractMeta shapeOf
   rfl
-
-#print axioms buildContractBank_congr_j4
-#print axioms checkContractMeta_congr_j4
 
 end Uniform2754.ChainDetailed.Product.CellCommon

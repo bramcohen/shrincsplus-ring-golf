@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 namespace Credit
 variable {r : Run} {t : Option Wide.Ticket} {c : Credit} {M : ℚ}
@@ -76,7 +75,6 @@ theorem transfer (s : ℕ) (b : Bool) (h : c.clean) :
   cases t with
   | none => change c.fee b ≤ c.fee b * 1;rw [mul_one]
   | some y => exact le_of_eq (pinScale s y (c.fee true) b)
-#print axioms transfer
 end Credit
 end Coins
 end

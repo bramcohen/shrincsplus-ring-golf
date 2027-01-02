@@ -17,6 +17,4 @@ theorem oneBank_eval (p : List Bool) (c : ℕ) :
   rw [oneBank_eq]
   exact packedAB_eval (opened p) c 1 (2^1544)
 
-#print axioms oneBank_eq
-#print axioms oneBank_eval
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedBanks

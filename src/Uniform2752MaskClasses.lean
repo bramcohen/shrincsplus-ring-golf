@@ -250,12 +250,5 @@ def classes2752 : Classes := ⟨row2752, G2752, hG⟩
 /-- The concrete Layout of FailureScope §2.2 on any domain D. -/
 def layout2752 (D : Finset Query) : Uniform2752.Reuse.Mask.Layout D := classes2752.layout D
 
-#print axioms join_match
-#print axioms offer_match
-#print axioms place_offer
-#print axioms place_ring
-#print axioms place_root
-#print axioms hG
-#print axioms layout2752
 end
 end Alias29.U2752.MaskClasses

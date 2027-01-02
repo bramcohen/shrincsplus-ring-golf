@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n}
 
@@ -67,7 +66,6 @@ theorem waiting_done (tr : Trace n j) : waiting tr (j+1) = ∅ := by
   ext i
   simp [waiting_iff,atTime]
 
-#print axioms Legal.inactive
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

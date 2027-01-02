@@ -89,6 +89,4 @@ theorem run (code : CodeAt im s.pc orderPair) :
     · intro r hr
       cases r <;> first | exact absurd hr (by decide) | rfl
 
-#print axioms PairAt.keep
-#print axioms run
 end Alias29.U2752.Verifier.Order

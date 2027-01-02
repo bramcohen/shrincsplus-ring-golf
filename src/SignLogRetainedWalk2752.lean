@@ -90,8 +90,5 @@ theorem walkCopy {x : Paid} (launch : Launch x d w) :
   exact ⟨r,t,first,top,⟨walk,hit,saved,inv,tags,source_mem inv.records left right⟩,
     toT.kept.trans fun i hi => (atBoot i hi).symm.trans (ht i hi)⟩
 
-#print axioms sameCopy
-#print axioms WalkReturn.children
-#print axioms walkCopy
 end Alias29.U2752.SignerLog.HT3Walk
 end

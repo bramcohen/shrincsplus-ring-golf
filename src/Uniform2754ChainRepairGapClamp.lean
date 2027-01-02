@@ -54,6 +54,5 @@ theorem fixedWord (i : Fin 11) (hi : i.val<b) (incoming : Bool) (z : Row H i)
     refine le_trans ?_ (single_le_sum (f:=G) (fun j _ => k j) (mem_univ d))
     unfold G;rw [if_pos u,Masks.ind,if_pos v,one_mul,localFee,if_pos n,t,if_neg (ne_of_lt hi)]
   exact sum_nonneg (fun d _ => k d)
-#print axioms fixedWord
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

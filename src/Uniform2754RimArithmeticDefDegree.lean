@@ -30,5 +30,4 @@ theorem poolPoly_mass (p : Pattern) (c f : â„•) (hp : p.length = 4) (hc : c+f â‰
   rw [poolPoly_eval]
   simpa only [packedRanks,mul_one] using packed_bound p c f hp hc
 
-#print axioms poolPoly_degree
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

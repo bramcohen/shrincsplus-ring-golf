@@ -337,28 +337,4 @@ theorem unpack_eq_none_iff {α : Type} (A : Split α) (n : Nat) (b : BitVec n) :
 
 end Split
 
-#print axioms unpair_pair
-#print axioms pair_unpair
-#print axioms pairFin_val
-#print axioms Split.enc_injective
-#print axioms Split.field_low
-#print axioms Split.field_high
-#print axioms Split.prod_low
-#print axioms Split.prod_high
-#print axioms Split.pi_lowR
-#print axioms Split.pi_highR
-#print axioms Split.refPack_append
-#print axioms Split.spec_field
-#print axioms Split.spec_lowOnly
-#print axioms Split.spec_highOnly
-#print axioms Split.spec_unit
-#print axioms Split.spec_prod
-#print axioms Split.spec_map
-#print axioms Split.spec_pi
-#print axioms Split.value_lt
-#print axioms Split.pack_toNat
-#print axioms Split.unpack_pack
-#print axioms Split.pack_injective
-#print axioms Split.unpack_eq_some_iff
-#print axioms Split.unpack_eq_none_iff
 end Alias29.U2752.Wire

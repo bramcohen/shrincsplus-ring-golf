@@ -238,5 +238,4 @@ theorem installRow (hp : s.pc = pc 72) (hj : j < 824) (base : s.getReg .x4 = add
       Addr.eval, E.eval, vb, hdr, BitVec.add_right_inj, word]
     rw [mem,common_mem base ix ptr m cap]
 
-#print axioms installRow
 end Alias29.U2752.HT3.Frames

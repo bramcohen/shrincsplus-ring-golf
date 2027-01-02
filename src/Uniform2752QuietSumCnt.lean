@@ -39,7 +39,4 @@ theorem vtotal_two_bands (b0 L0 b1 L1 : ℕ) :
     vtotal (vadd (cnt b0 L0) (cnt b1 L1)) = L0 + L1 := by
   rw [vtotal_vadd, vtotal_cnt, vtotal_cnt]
 
-#print axioms sum_cnt
-#print axioms vtotal_vsmul
-#print axioms vtotal_two_bands
 end Short2755.Primary.RootGame.Alias29.Reentry

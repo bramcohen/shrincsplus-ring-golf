@@ -59,6 +59,4 @@ def suffixParts : Codec Suffix (Digits suffixFields × (Fin 132 → Fin 131) × 
     have zero (n : Fin 1) : n = 0 := Fin.ext (by omega)
     rw [zero r,zero s,zero t,zero u,zero w]
     rfl
-#print axioms prefixParts
-#print axioms suffixParts
 end Alias29.U2754.Images.Format

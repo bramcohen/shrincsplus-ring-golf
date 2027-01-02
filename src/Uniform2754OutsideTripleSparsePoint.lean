@@ -48,6 +48,5 @@ theorem sparsePoint (k : Fin 3) {t : ℕ} (ht : t ≤ 29) (Q : Site → Prop)
   exact terminal_upper k ht S (fun x hx y hy => single _ _ (h x hx).1 (h y hy).1)
     z.1 (fun x hx => (h x hx).2)
 
-#print axioms sparsePoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Tensor

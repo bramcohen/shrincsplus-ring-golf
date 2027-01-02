@@ -95,7 +95,6 @@ theorem condition (v : viable q z B k x b ys) (h : whenPaid k B x b ys i u) :
   subst t
   rw [if_neg (by simp [picked,marksOf])]
   exact ⟨e,show u≤45 from e.2.1⟩
-#print axioms condition
 
 end Timing
 end

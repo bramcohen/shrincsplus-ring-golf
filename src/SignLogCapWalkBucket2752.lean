@@ -43,5 +43,4 @@ theorem attempt (pc : s.pc = h.seek+528)
       exact ok.1
     · exact .inr ⟨ok,(append_return out).2 ok,(out.miss ok).2⟩
 
-#print axioms attempt
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

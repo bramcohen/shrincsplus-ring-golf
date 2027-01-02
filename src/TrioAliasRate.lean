@@ -77,7 +77,5 @@ theorem initialAlias (hi : layer i = 0) (m : Pattern) :
   rw [umean_congr (bothBits i p hi m),umean_add]
   rw [two_mul]
   exact add_le_add (Trio.Joint.different m (at43 (liftPath p)) 0 hy) (Trio.Joint.different m (at43 (liftPath p)) 1 hy)
-#print axioms ordinaryAlias
-#print axioms initialAlias
 end
 end Short2755.Primary.TrioCross

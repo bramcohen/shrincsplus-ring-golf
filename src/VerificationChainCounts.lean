@@ -95,11 +95,4 @@ theorem reference (c : Charges) (fixed : c.enter + c.leave = 26) (per : c.step =
     (∑ i, c.layerCost i) = 37138 := by
   rw [(four_layers c).2, fixed, per]
 
-#print axioms totals
-#print axioms endpoint
-#print axioms chains
-#print axioms chain_costs
-#print axioms checked
-#print axioms four_layers
-#print axioms reference
 end Alias29.U2752.VerifyChains

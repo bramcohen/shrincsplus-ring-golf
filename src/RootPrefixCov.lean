@@ -79,7 +79,5 @@ theorem covMean (n : ℕ) :
   intro j _
   rw [←eq j,Law.ev,mul_sum]
   exact sum_congr rfl fun _ _ => mul_left_comm _ _ _
-#print axioms physicalMono
-#print axioms covMean
 end
 end Short2755.Primary.RootGame.Counter92

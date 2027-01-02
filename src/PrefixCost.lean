@@ -42,7 +42,6 @@ theorem topIdentity (v : Pth U → ℚ) :
   intro p _
   rw [mul_sum]
   exact sum_filter_add_sum_filter_not _ _ _
-#print axioms topIdentity
 
 theorem directGrouped (v : Pth U → ℚ) :
     direct v = topCost v + (grouped v - ∑ p, v p ^ 2) := by
@@ -89,8 +88,5 @@ theorem payByWindow {w : Row} (hw : w ∈ tightTable) (a : Plan)
   apply (add_le_add ht hr).trans
   rw [← add_mul]
   exact mul_le_mul_of_nonneg_right fits (targets w hw).1
-#print axioms bill
-#print axioms breakdown
-#print axioms payByWindow
 end
 end Short2755.Primary.Grid.Join.CoverageSplit

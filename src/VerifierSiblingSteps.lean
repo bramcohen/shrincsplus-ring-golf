@@ -149,6 +149,4 @@ theorem Entry.checked (e : Entry s k i q) (code : CodeAt im s.pc sibling)
   intro reg hr
   cases reg <;> first | exact absurd hr (by decide) | rfl
 
-#print axioms Entry.masked_run
-#print axioms Entry.checked
 end Alias29.U2752.Verifier.Sibling

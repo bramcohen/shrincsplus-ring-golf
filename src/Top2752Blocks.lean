@@ -77,7 +77,4 @@ theorem cached_blocks (s : Scan) (sk : SecretKey) (h : Hash) :
     compBlocks h (cached s sk) = 380723 + scanBlocks s sk h := by
   rw [← root_blocks, ← erase, compBlocks_map]
 
-#print axioms leaves_blocks
-#print axioms root_blocks
-#print axioms cached_blocks
 end Alias29.U2752.Top

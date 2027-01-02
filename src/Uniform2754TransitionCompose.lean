@@ -67,7 +67,5 @@ theorem forced {H : Type} [Fintype H] (r : H → Run) (tag : H → Fin 4 → ℕ
   cases e : r j <;> simp [e,original,Run.atSlot,automatic] at h na ⊢
   split_ifs at * <;> simp_all <;> omega
 
-#print axioms middleStep
-#print axioms forced
 end
 end Uniform2754.Transition

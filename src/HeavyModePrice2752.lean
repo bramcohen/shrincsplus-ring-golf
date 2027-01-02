@@ -10,7 +10,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def modeFactor (r : Row) (t : ℕ) (s : State) (mode : ℕ) :=
   if s.pending then
     if s.pending && mode == 0 then (if rebate r t s then 3 else 12)
@@ -68,9 +67,5 @@ theorem mode_total (r : Row) (t : ℕ) (s : State) :
   cases p : s.pending <;> cases e : rebate r t s <;>
     norm_num [modeFactor,pendingWeight,p,e,List.range_succ]
 
-#print axioms idle_le
-#print axioms activate_both
-#print axioms moves_le
-#print axioms mode_total
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

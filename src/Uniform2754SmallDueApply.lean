@@ -70,4 +70,3 @@ theorem numericBill {D : QuotesByLoad} {outside : ℚ} (h : Numeric D)
     (rest : tableCost otherLayers * 10^6 ≤ outside) :
     smallBill deepRate ≤ (Bands.Cohorts.ChainRim.retainedPrice PackedRow.candidate (priceDue D) + outside) / 10^6 :=
   candidateBill (closeCells h) rest
-#print axioms numericBill

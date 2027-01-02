@@ -66,6 +66,5 @@ theorem pivotalMass (S : Finset I) {cap : ℚ}
   rw [sum_add_distrib,←sum_filter]
   exact sumBound _ (filter_subset _ _) (count S (support _ zero))
 
-#print axioms pivotalMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Length.Pivotal

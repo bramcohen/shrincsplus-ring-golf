@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {E O H : ℕ → ℕ → ℚ} {q z : ℕ} {C : ℕ → ℚ}
@@ -65,8 +64,6 @@ theorem stack28 (m : correct n E) (f : fixed q z n 32 E O) (g : fixed q z n 28 O
 theorem stack32 (m : correct n E) (f : fixed q z n 32 E O)
     (c : ∀ i≤n,allocate O i≤C i * i.factorial) : Plan.repairedCeiling q z n k 32 C :=
   normalCeiling (Or.inr rfl) m (oneSheet (fixedStart f c))
-#print axioms stack28
-#print axioms stack32
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -71,11 +71,4 @@ theorem Attempts.cost (path : Attempts d c n) : 2568*n ≤ 62916000 := by
   unfold freeHeads at lim
   omega
 
-#print axioms Spacing.update
-#print axioms Attempt.available
-#print axioms Attempt.debit
-#print axioms freeHeads.mono
-#print axioms Attempts.bumpStep
-#print axioms Attempts.bound
-#print axioms Attempts.cost
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

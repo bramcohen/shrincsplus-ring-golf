@@ -47,6 +47,4 @@ theorem roots_of_cells {t : MachineState} (cells : SelectedCells t) : ∃ c, Roo
   obtain ⟨r, hr⟩ := build _ 3 rfl (by omega) (by omega)
   exact ⟨(l,r), hl, hr⟩
 
-#print axioms cells_of_lists
-#print axioms roots_of_cells
 end Alias29.U2752.Signer.Scan.HT3.Opening

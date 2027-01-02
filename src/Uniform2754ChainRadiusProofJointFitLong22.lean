@@ -6,5 +6,4 @@ set_option exponentiation.threshold 1500000
 
 theorem fitLong : ∀ m : Fin 16, ∀ n : Fin 23,
     fold22 22 1 true (slots22 m) n.val < 2^1440 := by decide +kernel
-#print axioms fitLong
 end RadiusMini.Card

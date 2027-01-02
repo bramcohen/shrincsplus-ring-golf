@@ -92,6 +92,4 @@ theorem reduceMod (hw : 17 ≤ w) (hf : ∀ i < n, f i < 4098) :
   unfold reduceDigit
   split <;> omega
 
-#print axioms reduceMod
-#print axioms sub0Eq
 end Uniform2754.SideEval.Wide

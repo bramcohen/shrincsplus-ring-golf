@@ -101,6 +101,5 @@ theorem far {d : ℕ} (nn : ∀ a, 0 ≤ W a) (P : Drop k t r W d) (hd : d < 12)
       ⟨by simp [realizes],first h ht hn⟩)]
   exact ite_nonneg (nn a) le_rfl
 
-#print axioms far
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

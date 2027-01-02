@@ -36,7 +36,6 @@ theorem envelope (A : X → Prop) (S : Finset I) (T : Finset J)
   refine (splitMoment A S T old fresh d hits B sub).trans ?_
   exact sum_le_sum fun U hu => sum_le_sum fun V hv =>
     mul_le_mul_of_nonneg_left (cost U (mem_powerset.mp hu) V (mem_powerset.mp hv)) (by positivity)
-#print axioms envelope
 end Tilt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.GapEdges

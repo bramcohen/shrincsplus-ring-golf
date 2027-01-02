@@ -47,9 +47,5 @@ theorem saturated (a : Runs .sign h s t n c b)
   rw [eq]
   exact CallTrace.of_run a
 
-#print axioms readout
-#print axioms splitAt
-#print axioms bound
-#print axioms saturated
 end
 end Alias29.U2752.Signer.HT3Marks.Ordered

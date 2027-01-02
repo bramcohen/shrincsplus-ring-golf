@@ -119,10 +119,4 @@ theorem orderAgrees2752_iff_old {l : ℕ} (hl : l < 2) :
   unfold OrderAgrees2752 Uniform2752.ScreenedJudge.OrderAgrees
   rw [unrankWots2752_eq_old hl]
 
-#print axioms orderAgrees2752_of
-#print axioms orderAgrees2752_zero
-#print axioms orderAgrees2752_one
-#print axioms orderAgrees2752_two
-#print axioms unrankWots2752_eq_old
-#print axioms orderAgrees2752_iff_old
 end Uniform2752.OrderAgrees2

@@ -61,6 +61,4 @@ theorem oriented_supply {entry tree : MachineState} {mark : Mark} {i j : ℕ}
   intro s fs old decoded p a sel req tab
   exact oriented_report req tab (body s fs old decoded p a sel req tab)
 
-#print axioms oriented_report
-#print axioms oriented_supply
 end Alias29.U2752.SignerLog.Scan.Offers

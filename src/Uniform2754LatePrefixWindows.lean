@@ -49,5 +49,4 @@ theorem recent_eq (lanes : ∀ i, i ∈ R ↔ i ∉ C ∧ 0 < d i)
   rw [←book_current lanes up,Row.start]
   split <;> omega
 
-#print axioms recent_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

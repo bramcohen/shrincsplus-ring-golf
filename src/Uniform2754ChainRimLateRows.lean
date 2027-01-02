@@ -11,15 +11,9 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
 
-
-
-
-
 namespace MenuDP
-
 
 def layer (J due : Fin 4 → ℕ) (rule : Rules) (n : ℕ)
     (M : Finset Wide.Ticket → Op) (x : Cube) : List (Fin 4) → Cube

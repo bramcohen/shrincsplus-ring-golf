@@ -108,7 +108,5 @@ theorem price_eq (A : Deck) (N u b d k s : ℕ) (i o : Bool)
   simp only [price,sparse_eq,conv]
   exact grid_read N d (fun k s => Blend.combine A N k d i o s) k s _ hk hs (Nat.lt_succ_self _)
 
-#print axioms price_eq
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Gather

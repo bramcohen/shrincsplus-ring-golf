@@ -127,7 +127,6 @@ theorem Picked.inputs (g : Picked p l pairs s) (a : Saved A old decoded p n b s)
   ⟨a.base,row_bound p l,a.row_index l,path,room p l,g.left,g.right,g.trail,
     a.table.lower _,fun _ => a.leaf,g.digits⟩
 
-
 /-- A caller ending immediately before the two epilogue instructions
 can restore the link here. The result data do not depend on x1. -/
 theorem Report.epilogue (back : Return l t)
@@ -143,9 +142,4 @@ theorem Report.epilogue (back : Return l t)
     exact ⟨same,pairs,pick.left,pick.right,
       ⟨pick.trail.child,pick.trail.other,pick.trail.next⟩,pick.digits⟩
 
-#print axioms Report.epilogue
-#print axioms Frame.top
-#print axioms Frame.handoff
-#print axioms Saved.move
-#print axioms Picked.inputs
 end Alias29.U2752.Signer.Scan.Attached.Route

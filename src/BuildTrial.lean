@@ -59,9 +59,6 @@ def difference (x : J → I → ℚ) (early : I → ℚ) (i : I) :=
 theorem comparison (i : I) :
     (d.early i)^2 * scale^2 ≤ (sumAt x i)^2 + difference x d.early i := by
   unfold difference; exact le_of_eq (by ring)
-#print axioms base
-#print axioms trial
-#print axioms comparison
 end Build
 end
 end Short2755.Primary.RootGame.CellChoice

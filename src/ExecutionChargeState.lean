@@ -11,5 +11,4 @@ theorem Execution.charge_exit_ne_unfinished_iff (r : Execution) (cycles blocks :
     (r.charge cycles blocks).exit ≠ .unfinished ↔ r.exit ≠ .unfinished := by
   rw [Execution.charge_exit]
 
-#print axioms Execution.charge_exit_ne_unfinished_iff
 end ShrincsGolf.Riscv

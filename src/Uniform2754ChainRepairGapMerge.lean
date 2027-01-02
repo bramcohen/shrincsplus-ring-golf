@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Grouped
 open GapEdges
 variable {j : ℕ} {I J : Type} [DecidableEq J]
@@ -46,7 +45,6 @@ theorem Prefix.bound (e : Prefix S L H v m link) {a : Shape}
   refine transform S L same hc ho (mul_nonneg ha ?_) hx Z b nz (e.pieces same ha ho roll)
   exact prod_nonneg fun z _ => add_nonneg (GapEdges.aliasNN z) (mul_nonneg ho
     (le_trans (by norm_num) (GapEdges.edgePos z)))
-#print axioms Prefix.bound
 end Grouped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

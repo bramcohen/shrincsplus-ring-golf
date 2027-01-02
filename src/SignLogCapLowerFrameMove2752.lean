@@ -60,7 +60,4 @@ theorem Frames.changed (fs : Frames l a s) (same : b.len = a.len)
 theorem Frames.root_step (fs : Frames l a s) (e : ExceptRoot s t) : Frames l a t :=
   fs.cursor rfl (show 1 < count l by cases l <;> decide) e
 
-#print axioms Frames.move
-#print axioms Frames.changed
-#print axioms Frames.root_step
 end Alias29.U2752.LogHeap.Meter

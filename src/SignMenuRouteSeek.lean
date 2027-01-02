@@ -75,8 +75,4 @@ theorem to_seek_storage (live : Live entry q mark (withMemory entry q P) (n+1) (
   obtain ⟨_,path,last⟩ := r.seek_storage q support
   exact path.piece (.inl ⟨d,w,hit,last,last.memory stable live.tables.2⟩)
 
-#print axioms Frame.seek
-#print axioms Ring.seek_storage
-#print axioms Search.memory
-#print axioms to_seek_storage
 end Alias29.U2752.Signer.Scan.Attached.Route

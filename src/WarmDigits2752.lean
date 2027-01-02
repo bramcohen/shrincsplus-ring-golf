@@ -215,16 +215,4 @@ theorem digit_and_mask (w : ℕ) (sel : ℕ → Bool) (b k i : ℕ) :
   · rw [Nat.and_two_pow_sub_one_eq_mod, Nat.mod_eq_of_lt (digit_lt _ _ _)]
   · exact Nat.and_zero _
 
-
-#print axioms cut_digit
-#print axioms right_digit
-#print axioms left_digit
-#print axioms and_digit
-#print axioms add_digit
-#print axioms mul_digit
-#print axioms digit_sum
-#print axioms smul_digit
-#print axioms digit_sub
-#print axioms digit_and_mask
-
 end WarmDigits2752

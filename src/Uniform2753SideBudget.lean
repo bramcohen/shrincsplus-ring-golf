@@ -61,7 +61,6 @@ theorem collapse (A : ℚ) (nn : 0 ≤ A) (cost : ℕ → ℚ)
   rw [h g hg]
   unfold term simplePrice
   ring
-#print axioms collapse
 end SideBudget
 end SheetMass
 end

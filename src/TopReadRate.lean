@@ -88,10 +88,5 @@ theorem with_premium :
     rw [← mul_div_assoc]
     exact div_le_div_of_nonneg_right le positive.le
 
-#print axioms key_power
-#print axioms z_squared
-#print axioms fits
-#print axioms per_entry
-#print axioms with_premium
 end
 end Uniform2752.Top.RootRead

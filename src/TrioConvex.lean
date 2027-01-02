@@ -71,7 +71,5 @@ theorem unitMono {m s x y : ℚ} (hm : 0 ≤ m) (hs : 0 ≤ s) (hx : 0 ≤ x) (h
   apply (minimizes hm (mul_nonneg hx hs) (admissible _ (y*s) hm)).trans
   have hd := (repricing .equal).1
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right h hs) (by positivity))
-#print axioms mix
-#print axioms scaled
 end
 end Short2755.Primary.Trio

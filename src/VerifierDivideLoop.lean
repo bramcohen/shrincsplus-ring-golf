@@ -172,6 +172,4 @@ theorem loop (hd : 0 < d) (bound : d ≤ 2^28) (hm : m ≤ 50) (pc : s.pc = 5952
       WEq t (runDiv d 0x6000 s (m+1) 0).1 ∧ RegsPreserved [.x16,.x17,.x18,.x26] s t :=
   loopAt loop_at hd bound hm pc x15 x16 x17 x31
 
-#print axioms prologue
-#print axioms loop
 end Alias29.U2752.Verifier.FirstDivide

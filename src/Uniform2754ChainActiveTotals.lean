@@ -50,6 +50,5 @@ theorem matrixTotal (u b : ℕ) (s : H → Kind) (P : Finset H)
   · simpa only [if_pos e] using columnTotal k sw sh d
   simp [e]
 
-#print axioms matrixTotal
 end
 end Uniform2754.ChainActive

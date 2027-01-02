@@ -103,6 +103,4 @@ theorem Batch.tree (batch : Batch im b g p m s t ys c)
   refine ((tr.tree code h.toBounds).trans (congrFun mem _)).trans ?_
   exact TopBatch.mem_other _ _ (n := g.f+44) ⟨by omega,by omega⟩ _ (by omega)
 
-#print axioms History.tree
-#print axioms Batch.tree
 end Alias29.U2752.HT3.Loop

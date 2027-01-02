@@ -44,9 +44,4 @@ theorem finalRow_t04 : finalRow ⟨4, by decide⟩ = true := by
   rw [if_pos (by decide), if_neg (by decide), directLoad_t04]
   rfl
 
-#print axioms finalRow_t00
-#print axioms finalRow_t01
-#print axioms finalRow_t02
-#print axioms finalRow_t03
-#print axioms finalRow_t04
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

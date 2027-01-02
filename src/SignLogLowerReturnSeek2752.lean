@@ -76,6 +76,4 @@ theorem pairedEnd (a : taggedEnd l I H s) (b : taggedEnd l I H t) :
     · exact (ne hit.act).elim
     · exact .inr ⟨hit,hit',RootHit.same hit hit'⟩
 
-#print axioms commonSeek
-#print axioms pairedEnd
 end Alias29.U2752.LogHeap.Logical.Traverse

@@ -65,7 +65,5 @@ theorem traceAverage (s : Finset A) (q : A → RouteQuote I L) :
   refine sum_congr rfl fun a _ => ?_
   exact ticketPrice (fun r u => (q a r u).tests) (fun r u => (q a r u).fee)
 
-#print axioms traceBound
-#print axioms traceAverage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

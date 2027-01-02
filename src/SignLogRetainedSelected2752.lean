@@ -49,7 +49,5 @@ theorem Archive.selectedTags (arc : Archive l I h K) (hit : RootHit l I K s)
   rw [show (2*walk l (row p l) (j+1)+1)/2 = u by unfold u; omega] at y
   exact ⟨tag.toNat,x,y⟩
 
-#print axioms Archive.selectedParent
-#print axioms Archive.selectedTags
 end Alias29.U2752.LogHeap.Logical.Traverse
 end

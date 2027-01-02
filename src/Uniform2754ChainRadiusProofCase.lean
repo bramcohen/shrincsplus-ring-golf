@@ -69,7 +69,6 @@ theorem emptyReached (freq : Code → ℕ) (cs : List Code) : Reached freq cs 0 
     have h := Reached.add (c:=c) (k:=0) (mem_range.mpr (by omega)) ih
     simpa using h
 
-#print axioms menuBound
 end Pilot
 end Duty
 end

@@ -35,6 +35,5 @@ theorem endStart (x : Phys) (v : Path) (p : Pattern) (m : realizes v p) (n j : ‚
   rw [‚ÜêreduceSub _ _ _ f,u]
   exact sideShift _ _ c d
 
-#print axioms endStart
 end
 end Short2755.Primary.Trio.Track

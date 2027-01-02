@@ -109,7 +109,4 @@ theorem from_last {k : Fin 4} {m x : Nat} (e : PathDivide.Entry s k m x)
   apply post.frame.away le_rfl p _ _ (.inr (by omega)) <;>
     rintro rfl <;> exact absurd large (by decide)
 
-#print axioms Frame.away
-#print axioms to_guard
-#print axioms from_last
 end Alias29.U2752.Verifier.Forward

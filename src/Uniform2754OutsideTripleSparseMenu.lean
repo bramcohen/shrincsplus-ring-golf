@@ -60,8 +60,5 @@ theorem threeBound (k : Fin 3) (T : Fin 4 → ℕ) (ht : ∀ c, T c ≤ 29)
     exact ⟨1, by decide, dup _ hc⟩
   exact ⟨c,mem_erase.mpr ⟨e,mem_univ _⟩,hc⟩
 
-#print axioms threeBound
-#print axioms menuCover
-#print axioms fourBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Tensor

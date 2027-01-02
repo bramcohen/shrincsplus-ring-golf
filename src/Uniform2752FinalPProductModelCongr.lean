@@ -37,5 +37,4 @@ theorem Model.congr_supported {q : ℕ} {O : Offers} {G G' : Mix.State → ℕ �
     Model q O G' Cst :=
   M.congr_supported_le (fun s hs r hr => (h s hs r hr).le)
 
-
 end Uniform2754.ChainDetailed.Product

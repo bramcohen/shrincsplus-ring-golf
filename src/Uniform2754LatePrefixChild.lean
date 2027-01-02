@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
@@ -80,8 +79,6 @@ theorem nextDiscount_ok (z : LocalFacts k t u μ p D w) (g : Legal k w.x w.y w.t
     Discounts k w.x w.y w.tr (t+1) (nextDiscount k t u D w) :=
   z.disc.next g (Signals.reset z.flags) le
 
-#print axioms nextDiscount_ok
-#print axioms pick_refines
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

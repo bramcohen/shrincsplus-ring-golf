@@ -11,25 +11,14 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
-
-
-
-
-
 
 open GapEdges
 
 open LateCount LateCount.Full Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
 
-
-
-
-
 open Forest Forest.Walk
-
 
 variable {g : ℕ} {y : ℤ} {p : ℚ}
 
@@ -73,8 +62,6 @@ theorem allDays (n : ℕ) (k : Fin 3) (j : ℕ) (pg : 0 < g) (hp : 0 ≤ p)
   obtain ⟨L,h,f⟩ := sharedDays n pg sidesOK
   exact ⟨_,h n le_rfl k j,fun u hu => (mem_filter.mp hu).2,
     (sum_le_sum_of_subset_of_nonneg (filter_subset _ L) (fun u _ _ => sectionNN hp g u)).trans f⟩
-#print axioms sharedDays
-#print axioms allDays
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

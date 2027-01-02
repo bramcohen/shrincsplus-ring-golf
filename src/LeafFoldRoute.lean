@@ -143,5 +143,4 @@ theorem route (pc : s.pc = site m 12) :
   · rename_i ne
     exact later_run (s := t) (m := m) (by rw [next, if_neg ne]; cases m <;> rfl)
 
-#print axioms route
 end Alias29.U2752.LeafMark.Fold

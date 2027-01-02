@@ -268,7 +268,6 @@ theorem MatchAt.table (a : MatchAt l I H s li ri) :
   · rw [a.here.start]; exact al
   · rw [a.here.start,slotN]
 
-
 theorem MatchAt.leftAt (a : MatchAt l I H s li ri) :
     RecAt s (s.getReg .x17) (H.leftRec li) := by
   have lt := a.lc_lt
@@ -298,7 +297,6 @@ theorem MatchAt.words (a : MatchAt l I H s li ri) :
 theorem MatchAt.request (a : MatchAt l I H s li ri) :
     OwnerMatched.request s = pairQuery l I H li ri := by
   rw [OwnerMatched.request,pairQuery,a.words]
-
 
 /-! ### The exit side -/
 
@@ -345,7 +343,6 @@ theorem Chain.keep_on {a d : Word} {xs : List Word} (c : LogHeads.Append.Chain s
     refine .cons valid ?_ node (ih (gx _ (List.mem_cons_self ..)) (fun q m => gx q (List.mem_cons_of_mem _ m)))
     rw [← read,LogHeads.Append.pointer,LogHeads.Append.pointer,WordMem.getWord32_eq,
       WordMem.getWord32_eq,keep _ ga]
-
 
 /-- The first earlier record with the same two limbs. -/
 def firstTwin (rs : List Rec) (lo hi : Word) : Option ℕ :=
@@ -431,7 +428,6 @@ theorem MatchAt.twin_eq (a : MatchAt l I H s li ri) {v : BitVec 256} {tw : Optio
       rw [a.equal_iff (by omega)] at this
       simpa [Bool.and_eq_true,beq_iff_eq] using this
 
-
 /-- List regions are laid out in frame order. -/
 theorem lists_before {i k : ℕ} (lt : i < k) (hk : k ≤ count l) :
     (lists l i).toNat + 72 * capacity l i ≤ (lists l k).toNat := by
@@ -478,9 +474,6 @@ theorem Traverse.SearchKeep.row (hj : j < count l)
   rw [show (24 : Word).toNat = 24 from rfl] at off
   exact ⟨HeadFrame.row hj keep,Traverse.searchMemory_one (by omega) (by omega) keep⟩
 
-#print axioms Traverse.SearchKeep.row
-#print axioms HeadFrame.row
-
 theorem rec_off {j k : ℕ} {off : Word} (hj : j < count l) (hk : k < capacity l j) (ho : off.toNat < 32) :
     (recAddr l j k + off).toNat = (lists l j).toNat + 32 * k + off.toNat := by
   have := lists_fit hj
@@ -489,7 +482,6 @@ theorem rec_off {j k : ℕ} {off : Word} (hj : j < count l) (hk : k < capacity l
 
 theorem lists_ge_frames (hj : j ≤ count l) : 0xb1000 ≤ (lists l j).toNat := by
   have := lists_low (l := l) hj; omega
-
 
 section Transfer
 variable {v : BitVec 256} {n m : ℕ} {tw : Option ℕ}
@@ -530,8 +522,6 @@ theorem MatchAt.keepAway (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
   rw [q,rec_off a.here.active.2 (by omega) (by decide)]
   rfl
 
-#print axioms MatchAt.keepAway
-
 theorem MatchAt.keepAt (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     (hn : n = H.top.recs.length) (z : Word) (lo : 0x2060 ≤ z.toNat)
     (nx : z.toNat ≠ (addr H.active).toNat)
@@ -540,8 +530,6 @@ theorem MatchAt.keepAt (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     (nt : ∀ i, tw = some i → z.toNat ≠ (lists l H.active).toNat + 32 * i + 24) :
     t.getMem z = s.getMem z := by
   exact a.keepAway st hn z (.inr lo) nx out nt
-
-#print axioms MatchAt.keepAt
 
 theorem MatchAt.searchMemory (a : MatchAt l I H s li ri)
     (st : Stored s t v H.top.recs.length m tw) : Traverse.SearchMemory s t := by
@@ -557,8 +545,6 @@ theorem MatchAt.searchMemory (a : MatchAt l I H s li ri)
   have := st.twinLt i e
   omega
 
-#print axioms MatchAt.searchMemory
-
 theorem MatchAt.headFrame (a : MatchAt l I H s li ri)
     (st : Stored s t v H.top.recs.length m tw) : HeadFrame s t := by
   intro q lo hi _
@@ -567,8 +553,6 @@ theorem MatchAt.headFrame (a : MatchAt l I H s li ri)
   have := LowerFrames.count_le l
   exact a.keepAt st rfl q (by omega) (by rw [addr_lt ha]; omega)
     (.inl (by omega)) (fun i _ => by omega)
-
-#print axioms MatchAt.headFrame
 
 theorem MatchAt.frame_keep (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) {off : Word} (ho : off.toNat < 64)
@@ -655,7 +639,6 @@ theorem MatchAt.regs (a : MatchAt l I H s li ri) (st : Stored s t v n m tw) :
     (k _ (by decide)).trans r.radix⟩
   rw [st.veto]
   cases tw <;> simp [Heap.matched,r.veto]
-
 
 end Transfer
 
@@ -807,7 +790,6 @@ theorem MatchAt.chains (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
       · have := lists_before (l := l) gt (by omega)
         have stepA := list_step (l := l) (j := H.active) (by omega)
         refine a.keepAt st hn _ (by omega) nx (.inr (by omega)) (fun i e => by have := tl i e; omega)
-
 
 theorem MatchAt.rec_keep0 (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     (hn : n = H.top.recs.length) {j k : ℕ} (lo2 : 2 ≤ j) (hj : j < count l)
@@ -973,7 +955,6 @@ theorem MatchAt.transfer (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
   · intro f hf k hk
     exact (a.source_keep st hn hf hk).trans (a.here.real.triples f hf k hk)
   · exact st.tree.trans a.here.real.tree
-
 
 /-- The state at the resume word 18 after a nonroot insertion at slot `n` of the active frame. -/
 structure AtResume (l : Layer) (I : Inputs) (H : Heap) (t : MachineState) (n : ℕ) : Prop where

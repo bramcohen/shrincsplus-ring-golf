@@ -90,9 +90,4 @@ theorem WalkWrites.saved {m n : Nat} {src : Nat → Word} (path : WalkWrites r t
   change u.getMem q = t.getMem q
   simp only [MachineState.getMem,hit.mem]
 
-#print axioms WalkWrites.preserve
-#print axioms WalkWrites.afterHeap
-#print axioms WalkWrites.fromSeek
-#print axioms WalkWrites.copied
-#print axioms WalkWrites.saved
 end Alias29.U2752.SignerLog.HT3Walk

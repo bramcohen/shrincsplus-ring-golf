@@ -1691,13 +1691,4 @@ theorem sweepCapAll_closed : SweepCapAll := by
     simp only [sweepSchedule, hsp_eq, if_neg hlast13, zero_mul, mul_zero, le_rfl]
 
 end
-#print axioms sweep_donor_meta
-#print axioms rawSlot_ne_arrivalSite
-#print axioms rawSlot_ne_guard
-#print axioms rawSlot_pair_inj
-#print axioms sweep_row_count
-#print axioms sweep_covered_of_45
-#print axioms sweep_nameBudget
-#print axioms sweep_positionMass_bound
-#print axioms sweepCapAll_closed
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepDonor

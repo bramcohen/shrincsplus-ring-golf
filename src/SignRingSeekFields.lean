@@ -164,8 +164,5 @@ theorem sibling_triple {t z : MachineState}
     simpa using h i hi 0 (Or.inl rfl)
   rw [read, a1, h i hi 16 (Or.inr (Or.inr rfl)), h i hi 8 (Or.inr (Or.inl rfl)), h0]
 
-#print axioms to_seek_fields
-#print axioms guard_triple
-#print axioms sibling_triple
 end Stores.Menu
 end Alias29.U2752.Signer.Scan

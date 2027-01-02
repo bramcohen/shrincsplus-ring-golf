@@ -4,7 +4,6 @@ import Uniform2754LateWeightedDraw
 After reset selecting a new lane adds one counted-lane factor. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 def inactive (r : Row) (t : ℕ) (s : State) :=
   if t < r.start then s.count - s.busy else s.group
 
@@ -68,5 +67,4 @@ theorem draw_new :
     ring
   next h => simp [h]
 
-#print axioms draw_new
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

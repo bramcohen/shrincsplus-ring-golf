@@ -92,8 +92,6 @@ theorem fts2752P_is_tr (u : ℕ) (h4 : 4 ≤ u) (h6 : u ≤ 6) :
     Alias29.Images.FieldTree.Sr.Signer.shp (ftsShape2752P u) = Alias29.Shortage.tr u := by
   rw [fts2752P_eq]; exact Uniform2752.OwnerTreeFacts.fts_is_tr u h4 h6
 
-#print axioms fts2752_is_tr
-#print axioms fts2752P_is_tr
 end Uniform2752.OwnerCovers
 
 namespace Alias29.Shortage.Keys.Family
@@ -146,9 +144,5 @@ theorem owner_none_covered (h : Hash) (c : Ctx) (x : Check 4) (s : x.s = ranks (
   rw [e] at hw hb
   exact not_found h c 4 x s (ftsShape 4) hw hb miss
 
-#print axioms goodn_fail_tight
-#print axioms goodn_fits
-#print axioms short_le_loss
-#print axioms owner_none_covered
 end
 end Alias29.Shortage.Keys.Family

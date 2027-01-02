@@ -233,11 +233,4 @@ theorem Site.partners (site : Site base) (pc : s.pc = loc base 39)
   · exact ⟨entry,draw⟩
   · exact ⟨draw,entry⟩
 
-#print axioms ht0_at
-#print axioms Site.shared
-#print axioms Site.seek
-#print axioms Site.batch_draw
-#print axioms Site.matched
-#print axioms Site.initial_root
-#print axioms Site.partners
 end Alias29.U2752.LowerSeek

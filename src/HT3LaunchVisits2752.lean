@@ -58,7 +58,4 @@ theorem tree_retained (inv : Signer.Entry.Invocation sk msg
   rintro u rfl
   exact rest _ i j inv r hi hj done marks
 
-#print axioms invocation_retained
-#print axioms loaded_signer_retained
-#print axioms tree_retained
 end Alias29.U2752.HT3.Launch

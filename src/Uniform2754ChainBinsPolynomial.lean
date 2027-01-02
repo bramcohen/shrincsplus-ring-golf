@@ -69,6 +69,5 @@ theorem overflowEq (u b : ℕ) (d : ℚ) (T : ℕ → ℚ) (k m : ℕ) :
   rw [overflow,(units u b).1,(units u b).2,weightedDot,dot]
   simp only [zero_add]
 
-#print axioms overflowEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

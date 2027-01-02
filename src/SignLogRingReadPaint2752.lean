@@ -97,11 +97,4 @@ theorem Turn.wide (turn : Turn s t) (hj : j ≤ 45) (pos : s.getReg .x30 = slot 
   exact ((x.wide (pos.trans (cellSlot j).symm) (by omega)).trans
     (y.wide (j := 0) rfl (by decide))).trans (fun q _ => congrFun mem q)
 
-#print axioms paintedElsewhere
-#print axioms Wide.trans
-#print axioms Marked.wide
-#print axioms Turn.wide
-#print axioms target.move
-#print axioms Marked.read
-#print axioms Turn.read
 end Alias29.U2752.Signer.Scan.RingRows.Twin

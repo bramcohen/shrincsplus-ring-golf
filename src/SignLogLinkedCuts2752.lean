@@ -68,8 +68,4 @@ theorem Edges.top {m : Token} {pk : PublicKey} (f : Edges h k o 3 lf tree x y z)
   rw [PathLast.calculated,Last.pair,recov,BitVec.ofNat_toNat,BitVec.setWidth_eq]
   exact key
 
-#print axioms Edges.climb
-#print axioms Edges.lower
-#print axioms root_residue
-#print axioms Edges.top
 end Alias29.U2752.Verifier.Reference.Selected

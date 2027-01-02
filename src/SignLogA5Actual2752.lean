@@ -64,7 +64,4 @@ theorem topAgreement (sk : SecretKey) (m : Message) (h : Hash) (p : Node × Node
 theorem installedActualCover (sk : SecretKey) (m : Message) : CapActualCover sub visit sk m :=
   actualCoverOfAgreement (topAgreement sk m)
 
-#print axioms beforeTip
-#print axioms topAgreement
-#print axioms installedActualCover
 end Alias29.U2752.LogCap.BootProof

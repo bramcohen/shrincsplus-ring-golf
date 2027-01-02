@@ -52,6 +52,5 @@ theorem mainPaid (z : ℚ) (hz : 0 ≤ z) :
   exact add_le_add (Prefix.separate q _ _ (Counter92.rateBounds _ _ _).1 h
     (t.tape.low i) (t.tape.hi i)) (le_refl (terminalCost (c).n w
        (PrefixMean.share c (flag a F o w q oth adv)) i))
-#print axioms mainPaid
 end
 end Short2755.Primary.RootGame.CellChoice.Build

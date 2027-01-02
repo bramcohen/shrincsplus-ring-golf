@@ -37,9 +37,4 @@ theorem level : Uq 26 = 1 ∧ ∀ j < 26, ZR * ((1-acc) * Uq j + acc * ((j*(6/Z3
 theorem moment_lt : z 0 * ZR * Uq 0 < 2^16 := by decide +kernel
 
 theorem changed (u : ℕ) : FS u = Alt131.FS u + reserve := rfl
-#print axioms ws_ok
-#print axioms ws_n
-#print axioms affine
-#print axioms level
-#print axioms moment_lt
 end Signing131

@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 namespace Frame
 variable {price : Price} {a h m : ℕ}
@@ -56,7 +55,6 @@ theorem Proof.bound (p : Proof k price a h m q) :
   apply RouteLaw.integral k j p.law
   exact fun o S => ⟨first k o S,p.start o S,first_node q k o S⟩
 
-#print axioms Proof.bound
 end Frame
 end Prefix
 end

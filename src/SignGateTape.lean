@@ -69,7 +69,5 @@ theorem bridge_skip {Out : Type} (loaded : Loaded s m) (T : Tariff) (mark : Dige
     (by rw [here]; exact miss)
   exact ⟨skip_charge T mark st.1 a miss, congrArg (lift w) next⟩
 
-#print axioms overlay_current
-#print axioms bridge_skip
 end
 end Uniform2752.GiveUp

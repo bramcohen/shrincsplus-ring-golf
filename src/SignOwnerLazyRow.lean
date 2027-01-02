@@ -132,7 +132,4 @@ theorem Row.cursor (b : Row s j n k) (le : i ≤ count n) :
 theorem Row.drawn (b : Row s j n k) : TopHash.Span (drawn s j n) 32 :=
   b.input.span (by omega)
 
-#print axioms sibling
-#print axioms Parent.select
-#print axioms Row.drawn
 end Alias29.U2752.Signer.Scan.Stores.Owner.Lazy

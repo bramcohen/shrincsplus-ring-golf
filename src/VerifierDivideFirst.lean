@@ -126,11 +126,4 @@ theorem execute (input : ShrincsGolf.Input size .verify) (pc : s.pc = 5856)
   intro h fuel
   rw [(copy.trans divideSteps).execute, evalWithAnswerFn_map]
 
-#print axioms costs
-#print axioms AtExtract.outside
-#print axioms AtExtract.regs
-#print axioms AtExtract.limbs
-#print axioms AtExtract.digit
-#print axioms first
-#print axioms execute
 end Alias29.U2752.Verifier.FirstDivide

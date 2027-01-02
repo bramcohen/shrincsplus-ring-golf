@@ -87,7 +87,4 @@ theorem oldPairs (c : Code im base) (pc : s.pc = loc base 335)
          Saved s t (slot s i) ∧ t.getReg .x9 = used s + 4 ∧ t.getReg .x8 = stop s) :=
   oldPairs_shared c.flow pc n space last r
 
-#print axioms Stable.kept
-#print axioms Stable.saved
-#print axioms oldPairs
 end Alias29.U2752.TopCombine

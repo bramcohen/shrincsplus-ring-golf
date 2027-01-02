@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 variable {K T : Finset (Fin n)} {v : DrawRanks n} {t : Tape} {b : Aux} {c : Fin n → Aux}
     {S : Fin n → Finset Seed}
@@ -47,7 +46,6 @@ theorem localBound (h : B≤44) :
   intro z m
   obtain ⟨u,e⟩ := mem_filter.mp m
   exact ⟨(mem_product.mp u).1,insertSeed h (mem_product.mp u).1 e⟩
-#print axioms localBound
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

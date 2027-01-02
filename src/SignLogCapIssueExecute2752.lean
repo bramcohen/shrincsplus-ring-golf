@@ -60,7 +60,4 @@ theorem after_query (pre : Steps im s k c t) (call : Issued.QueryAt im q t)
       evalWithAnswerFn_map,call.input] at run
     exact path_of_success (n := n) run
 
-#print axioms path_of_success
-#print axioms after_steps
-#print axioms after_query
 end Alias29.U2752.SignerLog.CapIssue

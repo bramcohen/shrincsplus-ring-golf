@@ -95,7 +95,4 @@ theorem shorter (run : Unary.Run h s t i j b) (n : ℕ) (le : n ≤ i) :
     r.cycles - 130*r.compressions ≤ j ∧ r.cycles ≤ j+130*b
   exact ⟨live,by omega,by omega,by omega⟩
 
-#print axioms unfinished
-#print axioms of_exact
-#print axioms shorter
 end Alias29.U2752.Verifier.LoadedPath

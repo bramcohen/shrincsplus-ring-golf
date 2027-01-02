@@ -27,5 +27,4 @@ theorem After.exit_outcome (d : After z pk a w 3 s) {lf tree : Word} {x y : Node
   exact PathFull.terminal d.tree inp d.records.fixed.quotient
     (by rw [keep 4384 (by decide) (by decide),m.token]) d.key h fuel
 
-#print axioms After.exit_outcome
 end Alias29.U2752.Verifier.LayerBudget

@@ -166,5 +166,4 @@ theorem run (hc : CodeAt im base code) (s : MachineState) (p : Node × Node)
   · intro a lo hi
     rw [mem, if_neg hi, if_neg lo, mw]
 
-#print axioms run
 end Alias29.U2752.RootPack

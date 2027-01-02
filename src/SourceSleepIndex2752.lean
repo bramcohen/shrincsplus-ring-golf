@@ -48,7 +48,5 @@ theorem sleepIndex (N : ℕ) (f : ℕ → ℕ) (n k y : ℕ) (hk : k ≤ n) (hy 
         stepWord_coeff _ N y _ (by omega), ih k y (by omega) (by omega),
         ih k (y+1) (by omega) (by omega), sleepy] <;> simp
 
-#print axioms stepWord_coeff
-#print axioms sleepIndex
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources.WalkDots

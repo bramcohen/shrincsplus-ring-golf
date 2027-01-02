@@ -30,6 +30,5 @@ theorem batchFailure {K : Type} [Fintype K] (ν : Law K) (bad : K → Bad)
   intro k
   exact many _ _ (CountCert.play_unit (F k) (2^26)).1 (RetryBudget.ordinaryFailure (o k)) hn
 
-#print axioms batchFailure
 end
 end Short2755.Primary.RootGame.AllRows

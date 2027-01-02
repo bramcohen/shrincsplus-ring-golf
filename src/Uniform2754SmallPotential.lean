@@ -61,7 +61,5 @@ theorem terminal {d V T : ℚ} (hd : 1 ≤ d) (nt : 0 ≤ T) (x y h w : ℕ)
     (price : V ≤ T*d^(h+w)) : V ≤ T * factor d x y h w :=
   price.trans (mul_le_mul_of_nonneg_left (terminal_factor hd x y h w) nt)
 
-#print axioms terminal
-#print axioms propagate
 end
 end Uniform2754.Small

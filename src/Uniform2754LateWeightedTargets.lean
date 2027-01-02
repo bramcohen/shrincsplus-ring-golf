@@ -34,6 +34,5 @@ def moment (l : List Target) (ms : List Nat) :=
 def exactMoment (b : Nat) (ms : List Nat) :=
   ((choices b).map fun z => (ms.map (below b z)).prod).sum
 
-
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

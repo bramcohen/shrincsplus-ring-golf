@@ -39,7 +39,6 @@ private theorem blockedFarToken (paid : ClassAt k t r false x) (tok : e ∈ toke
       omega
     omega
 
-
 /-- A charged alias shadows at most four adjacent probes on the 12-unit grid. -/
 theorem blockedLate {b z : ℕ}
     (a : AliasSite ((Event.path k x).site (t+1)) ((Event.path k r).site (t+1)))
@@ -60,6 +59,5 @@ theorem blockedLate {b z : ℕ}
   simp [lower,reach,denseStart,denseJump,i,size] at l r
   omega
 
-#print axioms blockedLate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

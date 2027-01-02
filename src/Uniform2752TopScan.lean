@@ -138,10 +138,4 @@ theorem root_paid (x : ∀ i : Site, Draw Ω i) :
     _ ≤ ∑ i : Site, ((spec i).units : ℝ) / 2^142 := sum_le_sum fun i _ => (x i).short_le
     _ = _ := by rw [← sum_div, ← Nat.cast_sum, tally.2.2]; norm_num
 
-#print axioms schedule
-#print axioms tally
-#print axioms tested
-#print axioms pull
-#print axioms Draw.short_le
-#print axioms root_paid
 end Uniform2752.Top

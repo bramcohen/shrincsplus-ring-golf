@@ -69,7 +69,4 @@ theorem scalarRootBound_22_32 :
 
 end
 
-#print axioms cellScalar_ok_22_32
-#print axioms fullRadius_22_32
-#print axioms scalarRootBound_22_32
 end Uniform2754.ChainDetailed.Product

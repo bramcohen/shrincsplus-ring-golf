@@ -61,6 +61,5 @@ theorem allQueries
   refine (Counter92.rawBound F o oth adv q q 8 hc).trans (ENNReal.ofReal_le_ofReal ?_)
   exact (Rat.cast_le (K:=ℝ)).mpr ((Counter92.shortRaw F o oth adv q hi).trans
     (smallScale q (by omega) hi a h))
-#print axioms allQueries
 end
 end Short2755.Primary.RootGame.CellChoice.Build

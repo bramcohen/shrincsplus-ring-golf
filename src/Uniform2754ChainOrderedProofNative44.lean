@@ -183,7 +183,6 @@ theorem physicalPaid (lo : 40≤p.val) (B : ℕ) (s : Ranks (Fin n))
   refine le_trans (bindPrice (A:=A) (p:=p) v rfl B s _ (invoice (z:=z) (A:=A) lo B s x) lo) ?_
   exact mul_le_mul_of_nonneg_left (bound _ pre) (nonnegAvg _)
 
-#print axioms physicalPaid
 end Close
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

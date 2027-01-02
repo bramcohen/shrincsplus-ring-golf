@@ -60,7 +60,6 @@ theorem peakUnit (tag : Paired.Status → K) (i : Fin n) :
   apply Finset.le_max'
   apply mem_insert_of_mem
   exact mem_image.mpr ⟨_,mem_filter.mpr ⟨(feasible packet i).1,rfl⟩,rfl⟩
-#print axioms peakUnit
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -125,7 +124,6 @@ theorem packetMoment (tag : Paired.Status → K) (r : ℕ) :
   unfold Population.price
   refine (mul_le_mul_of_nonneg_left comp (mul_nonneg (probNN _) (by norm_num))).trans_eq ?_
   ring
-#print axioms packetMoment
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -185,7 +183,6 @@ theorem viaGroups (k : Fin 3) (j : ℕ) (tag : Reentry.Paired.Status → K)
     packetQuote k j tag f r = quote k j tag r (groups tag f) := by
   rw [packetQuote,compiled,quote,groups,Multiset.map_map]
   rfl
-#print axioms viaGroups
 end PolynomialPrice
 end Census
 end

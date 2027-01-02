@@ -79,6 +79,4 @@ theorem finish_seek (core : Core l a s) (path : Stack l a s i (d+1))
     ((rows.kept keep).others i) pos deep free (row.kept keep) atRow
   exact Until.steps (ih (core.kept keep) next price.less) run (pass_kept keep) price
 
-#print axioms finish_down
-#print axioms finish_seek
 end Alias29.U2752.LogHeap.Meter

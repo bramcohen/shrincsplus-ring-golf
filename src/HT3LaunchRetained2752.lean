@@ -99,8 +99,5 @@ theorem signer_retained {sk : SecretKey} (pc : s.pc = 0x5808) (zero : s.getReg .
   · change 4 + 88986548 + j + k ≤ 89047877
     omega
 
-#print axioms Loaded.mark_prefix
-#print axioms first_tip
-#print axioms signer_retained
 end Launch
 end Alias29.U2752.HT3

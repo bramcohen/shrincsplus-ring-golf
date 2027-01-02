@@ -219,12 +219,4 @@ theorem passAt.descending {T : Leaves} {x : Half} (h : passAt T (.retry x) m) :
   exact descending_start (Rep.congr _ _ (fun p _ => same p) l)
     (Rep.congr _ _ (fun p _ => same p) r)
 
-#print axioms newP_extend
-#print axioms Cursor.to_batch
-#print axioms Descending.tip
-#print axioms Descending.join
-#print axioms root_covers
-#print axioms descending_start
-#print axioms passAt.descending
-
 end Alias29.U2752.Top.Mem

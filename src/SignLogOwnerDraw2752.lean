@@ -99,5 +99,4 @@ theorem divide (p : s.pc = 0x2134) (src : s.getReg .x12 = 0x4040) :
   unfold quotient at *
   omega
 
-#print axioms divide
 end Alias29.U2752.Signer.OfferZero.Capped

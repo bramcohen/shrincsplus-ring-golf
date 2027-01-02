@@ -58,6 +58,5 @@ theorem firstPoint (x : Ticket) {t : ℕ} (hi : t ≤ 44) (g : GoalSite) (s : Si
     rw [←e] at far
     exact narrow (ownerReach k off far)
 
-#print axioms firstPoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

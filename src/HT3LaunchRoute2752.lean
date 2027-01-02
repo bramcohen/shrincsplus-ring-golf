@@ -61,7 +61,4 @@ theorem route (r : Loaded m h seed ra sp s) (a : FourthSeek m h s o k)
     fun q bank => next.keep q (by rintro rfl; exact absurd bank.1 (by decide)),
     .inl ⟨same,rfl,rfl,rfl,next⟩⟩
 
-#print axioms Route.cost
-#print axioms Route.replies
-#print axioms route
 end Alias29.U2752.HT3.Launch.Group

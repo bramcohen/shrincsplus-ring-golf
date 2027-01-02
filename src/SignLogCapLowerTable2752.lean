@@ -52,7 +52,4 @@ theorem free_table (hi : j < count l) (lt : n < capacity l j)
   · rw [start]; exact low.2.2
   · rw [start,slot,record_num hi lt.le]
 
-#print axioms frame_low
-#print axioms parent_fit
-#print axioms free_table
 end Alias29.U2752.LogHeap.Meter

@@ -53,7 +53,5 @@ theorem root (z : Core k) (K : Finset H) (j : H) :
   intro x _
   rw [(canonical k).1]
   exact x.1.isLt
-#print axioms root
-#print axioms Package.progress
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

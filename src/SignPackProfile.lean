@@ -70,5 +70,4 @@ theorem length_radices : ∀ k, (radices k).length = 36 := by decide +kernel
 theorem verified : ∀ k, check (script k) (entry k) none (radices k) = true := by
   decide +kernel
 
-#print axioms verified
 end Alias29.U2752.Signer.PackPrefix

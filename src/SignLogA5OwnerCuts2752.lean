@@ -137,8 +137,6 @@ private theorem cutAt {s : MachineState} {f : Stage} {k : ℕ}
     have last := dryMiss miss_code branch_code l (returned r s) h same rfl
     exact ⟨_,beginPath.trans last,rfl,rfl,⟨fun _ _ => rfl,fun _ _ => rfl⟩,fun _ _ => rfl,fun _ _ => rfl⟩
 
-#print axioms cutAt
-
 theorem ownerCutKept (h : Hash) (s : MachineState) (k : ℕ) (cut : RetryCut s .owner k) :
     ∃ t, Prefix image h ownerStop s t (k-45) ∧
       TracePrefix h ownerStop s t (k-45) [] ∧
@@ -147,12 +145,6 @@ theorem ownerCutKept (h : Hash) (s : MachineState) (k : ℕ) (cut : RetryCut s .
   obtain ⟨t,run,out⟩ := cutAt h cut rfl
   exact ⟨t,run.1,run.2,out⟩
 
-#print axioms countTrans
-#print axioms counts
-#print axioms Dry.refl
-#print axioms Dry.trans
-#print axioms Dry.ordinary
-#print axioms drySteps
 theorem ownerCut (h : Hash) (s : MachineState) (k : ℕ) (cut : RetryCut s .owner k) :
     ∃ t, Prefix image h ownerStop s t (k-45) ∧
       TracePrefix h ownerStop s t (k-45) [] ∧
@@ -161,6 +153,4 @@ theorem ownerCut (h : Hash) (s : MachineState) (k : ℕ) (cut : RetryCut s .owne
   obtain ⟨t,pre,tr,pc,base,fr,cf,_⟩ := ownerCutKept h s k cut
   exact ⟨t,pre,tr,pc,base,fr,cf⟩
 
-#print axioms ownerCutKept
-#print axioms ownerCut
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

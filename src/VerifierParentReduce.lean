@@ -80,7 +80,4 @@ theorem reduce (site : Site s.pc) (call : Order.AtParent s t p) (a : BitVec 256)
   rw [postRegs r hr, writeHash, MachineState.getReg_setPC, MachineState.getReg_writeWords]
   exact call.regs r hr
 
-#print axioms Site.reader
-#print axioms Site.reduction
-#print axioms reduce
 end Alias29.U2752.Verifier.Parent

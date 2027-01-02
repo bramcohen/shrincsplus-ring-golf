@@ -51,5 +51,4 @@ theorem Resident.tag_saved (b : Resident l j n s ps ends) (i : Fin 128)
     exact MachineState.getMem_setMem_ne apart
   rw [pointer,pointer,WordMem.getWord32_eq,WordMem.getWord32_eq,same]
 
-#print axioms Resident.tag_saved
 end Alias29.U2752.LogHeap.Meter

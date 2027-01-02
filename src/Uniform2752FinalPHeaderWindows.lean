@@ -46,7 +46,6 @@ open scoped ENNReal
 theorem row_tight {w : Row} {r : ℚ} (h : (w,r) ∈ AllRows.rows) : w ∈ tightTable := by
   have hm : w ∈ AllRows.rows.map Prod.fst := List.mem_map.mpr ⟨(w,r),h,rfl⟩
   exact hm
-#print axioms row_tight
 
 theorem hF_point2752 {G I J : Type} [Fintype G] [Fintype I] [Fintype J] {q : ℕ} {p : ℚ}
     (u : Window point2752 G I J q p) :
@@ -56,6 +55,5 @@ theorem hF_point2752 {G I J : Type} [Fintype G] [Fintype I] [Fintype J] {q : ℕ
       u.trial.tape.ev (sumAt y') ≤ 30980811/151000000000000 :=
   fun y' h => forecast_5713 point2752 point2752_inScan u.row (row_tight u.entry) u.ν u.m u.carry
     u.trial.tape.toLaw y' h
-#print axioms hF_point2752
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

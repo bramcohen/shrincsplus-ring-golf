@@ -89,6 +89,5 @@ theorem historyTransfer [DecidableEq X] (hu : Width u) (hw : (w.site 0).val < u)
   simpa only [live,offPrice,central,premium,mem_filter,mem_univ,true_and,alpha,beta] using
     historyQuote hu hw (h i)
 
-#print axioms historyTransfer
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.DestinationGuard

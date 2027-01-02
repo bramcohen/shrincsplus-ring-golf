@@ -44,6 +44,5 @@ theorem twoPowers (x : ℚ) (a b : Rate) (k r : ℕ) :
   simpa only [List.length_append,List.length_replicate,List.map_append,List.map_replicate,
     List.prod_append,List.prod_replicate] using evalPoly x (List.replicate k a ++ List.replicate r b)
 
-#print axioms twoPowers
 end
 end Short2755.Primary.Trio.Track.Block.Flow

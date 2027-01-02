@@ -268,8 +268,6 @@ theorem edge_down {step : Nat}
     ⟨a, .seek (supplier r step) (depth + 1), phys', ret', regs.of_kept keep',
       ⟨stkT, rowsT, pc', node'⟩, ok_least H _ _⟩
 
-#print axioms edge_down
-
 theorem edge_seek
     (phys : Physical (height p) q t₀ a u)
     (ret : Retained z tree q mark fs i j p t₀ u)
@@ -586,6 +584,4 @@ theorem edge_tip
   rw [Cut.depth, phaseEq]
   exact ok_least H _ _
 
-#print axioms edge_seek
-#print axioms edge_tip
 end Alias29.U2752.LogCap.OwnerWalk

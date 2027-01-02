@@ -251,5 +251,4 @@ def checkTripleSelection (tr : TripleCertData) : Bool :=
     checkLateRoot t (tr.P.getD t 0) (tr.P.getD (t + 1) 0) rMax (tr.rho88.getD t 0)
   okEarly && okLate
 
-#print axioms ratios_ok
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepSelectionCert

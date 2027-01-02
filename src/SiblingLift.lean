@@ -76,7 +76,5 @@ theorem embedBound (hi : layer i=0) (z : Shifts 14) (k : ℕ) (key : Set.InjOn (
   intro a ha
   exact sum_le_sum (fun w _ => embedPoint _ _ _ _ _ _ _ _ _ _ h _ k a ha (out a ha) w)
 
-
-#print axioms embedBound
 end
 end Short2755.Primary.Trio.Track.Sibling

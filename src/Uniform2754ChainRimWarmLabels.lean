@@ -186,5 +186,4 @@ theorem grouped :
     simpa using hx
   rw [eq] at rest
   exact rest
-#print axioms grouped
 

@@ -65,8 +65,6 @@ theorem splitDiv (p : s.pc = 0x2268) (row : Row s j v)
     ⟨(regs _ (by decide)).trans (x8.trans row.left),
      (regs _ (by decide)).trans (x9.trans row.right),q,r⟩⟩
 
-#print axioms splitDiv
-
 /-! The two calls to the same digit routine. The left call must preserve
 the right pointer, the saved remainder and the table for the right call. -/
 
@@ -151,7 +149,5 @@ theorem calls (body : Half) (p : s.pc = 0x2278) (tab : Table s)
       rw [Fin.append_right, Fin.val_natAdd,
         show 0x42000 + (11+i.val)*8 = 0x42058+i.val*8 by omega]
       exact right i
-
-#print axioms calls
 
 end Alias29.U2752.Signer.OfferZero

@@ -62,6 +62,5 @@ theorem firstMain (q l : ℕ) (adv : Adv G Msg D) (b e : List D) :
     hitWeight x q := by
   have h := countMain P covered C lo hi other target q l adv (initSt b e)
   simpa [phi,initSt,emptyCore,ind_of_not] using h
-#print axioms firstMain
 end
 end Short2755.Primary.RootGame.Counter92

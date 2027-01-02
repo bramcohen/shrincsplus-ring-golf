@@ -3297,14 +3297,5 @@ theorem witness_guard_le_cstPhysV2 (k : Fin 3) {q : ℕ} (Oe : ExactOffers)
   rw [hsum_eq]
   try ring
 
-#print axioms recordWitness_valid
-#print axioms pairs_record_bound
-#print axioms earlyPlusRoot_le_seenAtThree
-#print axioms tau4_le_of_record
-#print axioms record_tail_bound
-#print axioms record_quota_fee_le
-#print axioms quiet_discount_le_activations
-#print axioms quotaList_sum_eq_analyticQuota
-#print axioms witness_guard_le_cstPhysV2
 end
 end Uniform2754.ChainDetailed.Product

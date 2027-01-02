@@ -101,8 +101,4 @@ theorem finish_run (pc : s.pc = front h) (ctrl : s.getReg .x3 = 0x100000)
       same .x12 (by decide)]
     cases h <;> rfl
 
-#print axioms enter_ok
-#print axioms leave_ok
-#print axioms call_layout
-#print axioms finish_run
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

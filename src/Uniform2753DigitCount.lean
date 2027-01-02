@@ -150,6 +150,4 @@ theorem packed_covered (gap : ℕ) (u : Digits a) (w v : Digits b) (rows : List 
       ih _ (fun i => le_trans (min_le_left _ _) (hv i)), yes, no]
     exact Nat.sub_eq_of_eq_add (sum_filter_add_sum_filter_not _ _ _).symm
 
-#print axioms coeff_sum
-#print axioms packed_covered
 end Uniform2753.CountScreen

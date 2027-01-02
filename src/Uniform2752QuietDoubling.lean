@@ -98,5 +98,4 @@ theorem doubleBand (c b L r : ℕ) (hc : c ≤ 1) (hb : 1 ≤ b) (hr : r < 2049)
     exact inj_odd c b x y hc hb hx1 hy1 e
   rw [hsplit, card_union_of_disjoint hdisj, card_image_of_injOn hinj1, card_image_of_injOn hinj2]
 
-#print axioms doubleBand
 end Short2755.Primary.RootGame.Alias29.Reentry

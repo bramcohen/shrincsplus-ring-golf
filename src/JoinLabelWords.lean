@@ -118,9 +118,4 @@ theorem masked {d : ℕ} (hd : d ≤ 19) (hw : d ≤ w) (a : BitVec n) :
     Nat.and_two_pow_sub_one_eq_mod, lo, BitVec.extractLsb'_toNat, Nat.shiftRight_zero,
     Nat.mod_mod_of_dvd _ (pow_dvd_pow _ d64), low_val, Nat.mod_mod_of_dvd _ (pow_dvd_pow _ hw)]
 
-#print axioms top_modulus
-#print axioms masked
-#print axioms low_packed
-#print axioms lower
-#print axioms top_label
 end Uniform2752.JoinLabel

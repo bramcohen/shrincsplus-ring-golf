@@ -94,10 +94,5 @@ theorem TopRun.firstMerge (run : TopRun x d a t) (head : KeptHead r) :
   rw [← r.topFirstHeader,head.topTreeZero,r.topChildren]
   exact (run.walk.pairAt run.first.loaded run.boot lo (hi (by omega))).1
 
-#print axioms topNeighbors
-#print axioms TopRun.compare
-#print axioms TopRun.compared
-#print axioms TopRun.later
-#print axioms TopRun.firstMerge
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

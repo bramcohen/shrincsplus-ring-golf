@@ -78,6 +78,5 @@ theorem ticketPrice (tests : RawRoute → (I → RawRoute) → Tests I)
     congrArg (weight a u * ·) (stripPrice (tests a u).eligible
       (tests a u).required (tests a u).forbidden)))
 
-#print axioms ticketPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.RankMask

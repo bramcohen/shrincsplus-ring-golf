@@ -41,6 +41,5 @@ theorem pool (hi : layer i=0) (small : load i ≤ 18) (f : Bool → ℚ)
     exact (siblingExact i p hi).le.trans (Both.wrapBound i p hi small (atSeam p h))
   · intro p h
     exact (siblingExact i p hi).le.trans ((regularBound i p h).trans (reg p h))
-#print axioms pool
 end
 end Short2755.Primary.Trio.Track.Sibling

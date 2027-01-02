@@ -35,6 +35,5 @@ theorem viaSeven {choose : Guide} {T : Ending} {last : Fin 3 → ℕ → Fin 4 �
   rw [dueAt,deck,if_neg eq,if_neg eq]
   exact Duty.earlyBound hu a b (by omega) g _ ⟨Duty.fits hg,hg.ready,hg.marks⟩
 
-#print axioms viaSeven
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim

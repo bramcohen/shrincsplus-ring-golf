@@ -28,8 +28,4 @@ theorem evidence_termination {A : Type} (key : KeyEvidence images2752 A)
     (sign : ∀ h (x : ShrincsGolf.Input sub.sizes .sign), Local sub h x) : sub.Termination :=
   sub_termination key.path key.fits sign
 
-#print axioms verify_terminates
-#print axioms sub_termination
-#print axioms reference_termination
-#print axioms evidence_termination
 end Alias29.U2752.LogCap

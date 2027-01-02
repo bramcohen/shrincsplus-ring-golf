@@ -79,9 +79,4 @@ theorem inputs (f : FixedWire.Fields s w) (e : LayerDraw.Input s l p)
     rw [← same i hi]
     exact read.marks.high i hi
 
-#print axioms quotient
-#print axioms sibling
-#print axioms mark
-#print axioms plain
-#print axioms inputs
 end Alias29.U2752.Verifier.LayerFields

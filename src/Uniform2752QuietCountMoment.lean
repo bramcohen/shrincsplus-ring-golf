@@ -57,6 +57,5 @@ theorem moment_sum_le_counts (p : X → Path) (T : Finset (H → X)) (M : H → 
     _ ≤ (∏ j, M j) * (if sq then packedPair a q else packedOne a q) :=
         mul_le_mul_of_nonneg_left hmom (prod_nonneg fun j _ => hM j)
 
-#print axioms moment_sum_le_counts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

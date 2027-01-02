@@ -66,7 +66,6 @@ theorem schedule.distinct (h : schedule s q z ds A ys) :
     change (ys.flatten.map Prod.fst).toFinset.card = (ys.flatten.map Prod.fst).length
     rw [List.length_map];omega
   exact card_union_eq_card_add_card.mp (by omega)
-#print axioms schedule.distinct
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair
 

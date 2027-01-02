@@ -55,7 +55,6 @@ def offer (b : Col) :=
   (Fintype.piFinset (D.box w A T L r F)).filter fun a =>
     Guard (fun i : ↥L => PhysicalRanks.decode i (observe L D.tag a i)) (realize (w.site 44) b)
 
-
 def price (i : Fin n) :=
   D.wage T (Coins.first r) i * (if i∈A then directMass (r i) 1 else 1) *
     (if i∈L then volume ((r i).atSlot 3).live else 1)
@@ -110,8 +109,6 @@ theorem count (ok : Sound D w) (p : r∈traces A) (a : A⊆T) (u : G⊆final r) 
   rw [Visits.unitFee,if_pos h,←m]
   simp only [faces,Reentry.Partial.volume,mul_assoc]
   rfl
-#print axioms count
-
 
 variable (D) in
 def base (T K : Finset (Fin n)) := (1020:ℚ)*D.toll T K
@@ -173,7 +170,6 @@ theorem allTeams (ok : D.Sound w) (v : DrawRanks n) (p : r∈traces A) (a : A⊆
   unfold f
   ring
 
-
 def winners (D : Batch40 n X) (w : Contacts.Path) (T : Finset (Fin n)) (v : DrawRanks n)
     (b : PhysicalRanks.Column) : Finset (Fin n → X) :=
   T.powerset.biUnion fun K => (T\K).powerset.biUnion fun X =>
@@ -198,7 +194,6 @@ theorem full_le (ok : D.Sound w) (v : DrawRanks n) :
   conv_rhs => lhs;rw [←(mem_filter.mp h).2]
   exact allTeams ok v (mem_filter.mp h).1 (union_subset (mem_powerset.mp k)
     ((mem_powerset.mp x).trans sdiff_subset))
-
 
 theorem winner {x : Fin n → X} {b : Col} {l : Reentry.Partial.Rows (Fin n)} {f : Fin 4 → Fin n}
     {v : DrawRanks n} (u : x∈Fintype.piFinset D.U)
@@ -275,8 +270,6 @@ theorem winner {x : Fin n → X} {b : Col} {l : Reentry.Partial.Rows (Fin n)} {f
     exact live
   exact (Masks.splitGuard _ _).mpr fun d =>
     ⟨⟨f d,mem_image_of_mem _ (mem_univ _)⟩,(h.team d).2⟩
-#print axioms winner
-
 
 variable {m : ℕ}
 
@@ -325,8 +318,6 @@ theorem drawAvg (f : Fin m ↪ Fin n) (F : Ranks (Fin m) → ℚ) :
     avg (fun s : Ranks (Fin n) × DrawRanks m => F (pull f (rollRanks f s.1 s.2))) at h
   simp only [pullRank,avgProd (A:=Ranks (Fin n)),avgConst (A:=DrawRanks m),avgConst (A:=Ranks (Fin n))] at h
   exact h
-#print axioms drawAvg
-
 
 def result (D : Batch40 n X) (w : Path) (x : Fin n → X) (R : Ranks (Fin n)) (c : Col) :=
   rawFour w (fun i => D.path i (x i)) (fun i => PhysicalRanks.decode i (D.tag i (x i))) R c
@@ -370,10 +361,7 @@ theorem pooled (ok : D.Sound w) (agree : ∀ i x, (D.color i x).1=(D.path i x).d
   rw [sumAvg8]
   refine sum_congr rfl fun K hk => ?_
   rw [avgTimes,partialDue T K (mem_powerset.mp hk),terminalFee,if_pos (mem_powerset.mp hk)]
-#print axioms pooled
 
-
-#print axioms full_le
 end Batch40
 end Fourth
 end
@@ -472,7 +460,6 @@ theorem ready (p : ∀ i,D.Price w i) : D.Sound w := by
     intro x hx
     rw [←(mem_filter.mp hx).2] at ok
     exact ok (mem_filter.mp (mem_filter.mp hx).1).2
-#print axioms ready
 
 theorem through40 {a w : Path} {t : ℕ} (lo : 36≤t) (hi : t≤40)
     (eq : a.site t=w.site t) (same : a.site 44=w.site 44) :
@@ -520,7 +507,6 @@ theorem noLater {a : Path} {t : ℕ} (lo : 36 ≤ p.val) (hi : p.val < 40)
   obtain ⟨y,r,s,f⟩ := lateCone (anchor k x p.val) _ _ z' _ w zl (by have := size_pos m;omega)
   rw [show 36+l.val-(p.val+1)+1+m=d by omega] at r s f
   exact impossible y r s f
-
 
 end Batch40
 end Fourth

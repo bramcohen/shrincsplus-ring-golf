@@ -16,8 +16,6 @@ variable (i : Fin 31) {q : ℕ} (x : Phys) (w : Fin q → Path)
 def hitSet (B : Fin q → Path) :=
   univ.filter fun j => touches i x (B j)
 
-
-
 def factor (S : Finset (Fin q)) (j : Fin q) (v : Path) : ℚ :=
   if j ∈ S then if bucket x (w j) v ∧ touches i x v then 1 else 0
   else if bucket x (w j) v ∧ ¬ touches i x v then 1 else 0
@@ -114,7 +112,6 @@ theorem bothPaid (hi : layer i = 0) (hx : border x)
     exact mul_le_mul_of_nonneg_right (headPaid _ _) (prob j).1
   · exact fun j _ => (validRate i x (v j)).2
 
-#print axioms bothPaid
 end Both
 end
 end Short2755.Primary.Trio.Track

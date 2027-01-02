@@ -100,6 +100,5 @@ def moments8 : Tree := (.fork 74280 (.fork 5192 (.fork 461 (.fork 308 mom8_0 mom
 theorem moments8_ok : moments8.check (testMoment table8) = true :=
   (Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨mom8_0_ok,mom8_1_ok⟩),(Bool.and_eq_true _ _ |>.mpr ⟨mom8_2_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom8_3_ok,mom8_4_ok⟩)⟩)⟩),(Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨mom8_5_ok,mom8_6_ok⟩),(Bool.and_eq_true _ _ |>.mpr ⟨mom8_7_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom8_8_ok,mom8_9_ok⟩)⟩)⟩)⟩),(Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨mom8_10_ok,mom8_11_ok⟩),(Bool.and_eq_true _ _ |>.mpr ⟨mom8_12_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom8_13_ok,mom8_14_ok⟩)⟩)⟩),(Bool.and_eq_true _ _ |>.mpr ⟨(Bool.and_eq_true _ _ |>.mpr ⟨mom8_15_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom8_16_ok,mom8_17_ok⟩)⟩),(Bool.and_eq_true _ _ |>.mpr ⟨mom8_18_ok,(Bool.and_eq_true _ _ |>.mpr ⟨mom8_19_ok,mom8_20_ok⟩)⟩)⟩)⟩)⟩)
 
-#print axioms moments8_ok
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

@@ -46,7 +46,5 @@ theorem final_of_history
   exact (history_bound k ⟨t.val+36,by omega⟩ (show 0 < u.val+29 by omega)
     (by dsimp; omega)).trans (cost k u t)
 
-#print axioms history_bound
-#print axioms final_of_history
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort

@@ -1163,9 +1163,4 @@ theorem sweep_of_directed_check (k : Fin 3) (q : ℕ) (sps : List SweepParams)
     simp [prob, avg, Masks.ind, empty]
 
 end
-#print axioms dpLayer_sound
-#print axioms dpRunSafe_sound
-#print axioms checkBracket_sound
-#print axioms checkRowBrackets_sound
-#print axioms sweep_of_directed_check
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepDirected

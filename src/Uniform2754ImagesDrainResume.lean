@@ -40,5 +40,4 @@ theorem drainMore (k s t u : ℕ) (b : Buffer V) (a : List (V × V)) :
         | none => rfl
         | some z =>
           cases y : resumeCursor r get z.2 u <;> simp [finishMore,y,prepend,List.append_assoc]
-#print axioms drainMore
 end Uniform2754.Calls.Stream

@@ -93,7 +93,4 @@ def table (k : Nat) (forced : Option Nat) :=
     let den := N*(16*N)^(c+m+d)*4096^m*Nat.factorial m
     Uniform2752LawRebuild.leaf (profiles.map (polynomial k forced c m)) den H w
 
-#print axioms count_mod
-#print axioms count
-#print axioms threshold
 end Uniform2752RankFlag

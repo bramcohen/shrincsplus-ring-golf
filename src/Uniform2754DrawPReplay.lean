@@ -21,6 +21,5 @@ theorem replay_iff (t : K → Carry P) (old : K → _root_.Alias29.Digest.Carry)
   have h (k : K) := same_draw P (m k) (t k) (old k)
   simp only [replay,TableLaw.Replay,h]
 
-#print axioms replay_iff
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

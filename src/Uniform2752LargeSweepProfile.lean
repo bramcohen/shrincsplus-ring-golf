@@ -67,7 +67,5 @@ theorem invalid_zero {X : Type} (k : Fin 3) (w : Fin 11 → Words X)
   rw [state_prev]
   exact if_neg hb
 
-#print axioms word_product
-#print axioms invalid_zero
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

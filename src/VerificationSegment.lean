@@ -101,7 +101,5 @@ theorem sound (run : Segment image (fun _ => False) s b o) : Within image s b o 
     intro h fuel
     exact ⟨(ih h fuel).1.trans hb, (ih h fuel).2.trans ho⟩
 
-#print axioms bind
-#print axioms sound
 end Segment
 end ShrincsGolf.Riscv

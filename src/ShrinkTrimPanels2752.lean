@@ -37,5 +37,4 @@ theorem completed34_of_panels
     (Direct.late (d := Adaptive.loss (2, 3)) p523)
     (Direct.early p900)
 
-#print axioms completed34_of_panels
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

@@ -62,6 +62,4 @@ theorem entry {x : ShrincsGolf.Input sub.sizes .sign} {tree : MachineState}
     symRun_sound Signer.Entry.setup code _ (initialState_pc _ _ _) True.intro
   exact .steps run (top.bind (b' := 1) (o' := 55530) fun _ d => top_exit (x := x) h d)
 
-#print axioms top_exit
-#print axioms entry
 end Alias29.U2752.LogCap

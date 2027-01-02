@@ -5,6 +5,4 @@ theorem candidate78Checked : crossTest 78 candidate78 = true := ClosedTables.can
 theorem candidate78_le (c h : ℕ) (hc : c+h ≤ 78) :
     (get (lookup candidate78 c) h : ℚ) / paddedDen 78 h ≤ limit sparseReceipt c h :=
   ClosedTables.candidate78_le c h hc
-#print axioms candidate78Checked
-#print axioms candidate78_le
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

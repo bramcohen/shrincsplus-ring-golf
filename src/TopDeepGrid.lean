@@ -89,7 +89,6 @@ theorem Price.moment {C q : ℕ} {W : ℕ → ℕ} (p : Price C q W)
     simp [he, Pair.used, zero]
     exact one_le_pow₀ RootRead.one_le
 
-
 /-- A fixed choice of the full tapes suffices, since the costs at
 modulus one are independent of all labels. -/
 theorem full_cost {C q : ℕ} {p : Shape} (h : TreeCost.allFull p)
@@ -119,14 +118,6 @@ theorem mixed_cost (t : ℕ) :
     (pow_nonneg hz i)) (pow_nonneg hz (bound short (i/2)))).trans_eq ?_
   simp only [mixed, JoinPrice.bill, id, pow_add]
   ring
-
-#print axioms full_cost
-#print axioms mixed_cost
-
-#print axioms short_row
-#print axioms long_row
-#print axioms mixed_row
-#print axioms Price.moment
 
 end
 end Uniform2752.Top.Child.Deep

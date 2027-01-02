@@ -108,5 +108,4 @@ theorem paid (c : Rates) (v : Prices) (w x : ℕ) (ok : Valid c) (h : test c v w
   have g := (mul_le_mul_iff_right₀ (by positivity : 0 < (c.A:ℚ))).mp e
   exact (le_div_iff₀ (by positivity)).mpr (by simpa [mul_comm] using g)
 
-#print axioms paid
 end Uniform2754.ChainCompact.Selection

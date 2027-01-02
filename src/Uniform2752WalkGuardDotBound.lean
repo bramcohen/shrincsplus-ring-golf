@@ -54,8 +54,4 @@ theorem enough_of_dot (V : Intake.Samples) (A : WarmCore.Cube) (l i g F G : Nat)
   unfold Flow.enough
   exact decide_eq_true h
 
-#print axioms acc_le_const
-#print axioms dot_le_const
-#print axioms entries_mul_le
-#print axioms enough_of_dot
 end WarmCore.Intake.Light

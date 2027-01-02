@@ -176,6 +176,4 @@ theorem ThirdDecision.ready (c : ThirdDecision h o s t) (r : ThirdReturn h f z l
     · rw [left]; cases h <;> constructor <;> decide
     · rw [right]; cases h <;> constructor <;> decide
 
-#print axioms ThirdReturn.dispatch
-#print axioms ThirdDecision.ready
 end Alias29.U2752.Signer.Scan.Attached.Route

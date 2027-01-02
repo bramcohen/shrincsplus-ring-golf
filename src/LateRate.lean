@@ -78,8 +78,5 @@ theorem firstPhysical (p : Pattern) (hp : p.same=false) (y b : ℕ) (hy : y < 20
       mem_filter.mpr ⟨mem_univ _,a,readTerminal _ _ _ h.2⟩
     rw [ind,if_pos e]
   · exact indNN _ _
-#print axioms older
-#print axioms olderFirst
-#print axioms firstPhysical
 end
 end Short2755.Primary.Trio.Joint

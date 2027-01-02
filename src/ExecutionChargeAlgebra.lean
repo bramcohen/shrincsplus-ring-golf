@@ -23,5 +23,4 @@ theorem Execution.charge_compressions (r : Execution) (c b : Nat) :
 theorem Execution.charge_state (r : Execution) (c b : Nat) :
     (r.charge c b).state = r.state := rfl
 
-#print axioms Execution.charge_charge
 end ShrincsGolf.Riscv

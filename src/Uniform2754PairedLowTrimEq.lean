@@ -18,7 +18,6 @@ theorem trimLe {T : Data} {q D b Q DD : ℕ} {B : Rates}
     Below (step registered 16 b q D B) (trimStage T q D b B) := by
   rw [trimStageEq]
   exact stageLe v hq hd h
-#print axioms trimLe
 theorem stepBelow {T : Data} {q D m Q DD V : ℕ} {B : Rates} {C : Columns} {K : Program}
     (e : Below (play K q D m) B) (v : Verified (10 - m) Q DD T) (hb : Bounded B q)
     (h : ∀ i : Fin 9, test (trimStage T q D (10 - m) B) C i.val 1 = true)

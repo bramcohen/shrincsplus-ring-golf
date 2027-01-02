@@ -120,10 +120,4 @@ structure Output (s u : MachineState) (v : W) (r : Table) (p : W × Wide) : Prop
   left : u.getReg .x13 = p.1
   right : u.getReg .x14 = v-p.1
 
-#print axioms Stored.valid
-#print axioms Stored.load
-#print axioms Stored.base
-#print axioms ptr_next
-#print axioms ptr_prev
-#print axioms offset
 end Alias29.U2752.RankProduct

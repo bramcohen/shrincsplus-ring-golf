@@ -53,7 +53,6 @@ theorem reuse (stop : t≤44) (av : V ⊆ A)
     unfold tenthLag;split <;> omega
   exact outerPrice (j:=j) (lag:=tenthLag i j n) (by omega) stop u.edge.hit u.edge.one av dest
     (by omega) (by omega)
-#print axioms reuse
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair

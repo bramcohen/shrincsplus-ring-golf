@@ -216,10 +216,4 @@ theorem Ctx.keep {m m' : MachineState} {T : List (FieldTree.Node × FieldTree.No
     fun j h1 h2 => leaf_keep (by unfold leafOf; split <;> omega)
       (fun p lo hi => same p (low_touch w lo hi)) (h.leaves j h1 h2)⟩
 
-#print axioms lists_mono
-#print axioms foot_touch
-#print axioms rep_keep
-#print axioms leaf_keep
-#print axioms Ctx.keep
-
 end Alias29.U2752.Top.Mem

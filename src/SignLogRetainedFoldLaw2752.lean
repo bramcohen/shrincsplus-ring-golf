@@ -60,9 +60,5 @@ theorem SuffixRun.filled (run : SuffixRun (foldStep h l i ys q) k n X Z)
     rw [step] at run
     exact ih run (by omega)
 
-#print axioms foldStep
-
-#print axioms foldLaw
-#print axioms SuffixRun.filled
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

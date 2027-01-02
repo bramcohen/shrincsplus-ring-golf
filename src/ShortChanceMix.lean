@@ -16,6 +16,5 @@ theorem shortChance_mix {S r : ℝ} (n j : ℕ) (hj : j < 26) (h1 : S + r ≤ 1 
   have hb : (0 : ℝ) ≤ (1/65536 : ℝ)^(26 - (j + 1)) := pow_nonneg (by norm_num) _
   nlinarith [mul_nonneg (sub_nonneg.2 h1) ha, mul_nonneg (sub_nonneg.2 h2) hb]
 
-#print axioms shortChance_mix
 end
 end Short2755.Primary.RootGame.RetryBudget

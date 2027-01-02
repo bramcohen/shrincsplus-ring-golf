@@ -61,7 +61,6 @@ theorem splitMoment (A : X → Prop) (S : Finset I) (T : Finset J)
   refine sum_congr rfl fun V _ => ?_
   unfold F probability avg
   rw [← mul_sum,mul_div_assoc]
-#print axioms splitMoment
 end Tilt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.GapEdges

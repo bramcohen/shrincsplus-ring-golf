@@ -9,7 +9,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Coarse
 variable {u : ℕ} {b : Fin 11}
 
@@ -83,7 +82,6 @@ theorem chain (hu : Width u) (Q : ℕ → Scalar) (P : ℕ → Price) (C : Cuts)
     · intro p e _
       exact cheap i j h _ le_rfl next p e
 
-#print axioms chain
 end Mixed.Coarse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

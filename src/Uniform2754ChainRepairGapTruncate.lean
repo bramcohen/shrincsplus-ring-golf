@@ -76,6 +76,5 @@ theorem shortActive (hc : c<4) (m : Choice.Matches (routeOf k (complete b c z x)
   | plain r =>
     cases r <;> simp only [Choice.run,Choice.shape,Run.first,Run.finalBit,Run.atSlot,
       Run.valid] at v first ne ⊢ <;> (try split_ifs at ne) <;> first | contradiction | omega
-#print axioms shortActive
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

@@ -84,12 +84,5 @@ theorem foldReady (a : PacketExit l s t) (hd : d < chains l) (hf : f < 4096)
   have init := plainReady a hd hf leaf col idx
   exact ⟨init.hdr,init.idx,p.keep hd fun b lo _ => a.frame b (by unfold LeafPoly.OutsidePacket; omega)⟩
 
-#print axioms foldAddr
-#print axioms FoldAt
-
-#print axioms maskShift
-#print axioms foldQuery
-#print axioms Earlier.keep
-#print axioms foldReady
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

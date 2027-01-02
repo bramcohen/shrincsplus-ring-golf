@@ -13,9 +13,7 @@ open Reentry.Uniform2754.HighSource.Return.OrbitBill
 open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 
-
 open Reentry.Uniform2754.HighSource
-
 
 open Reentry.Paired.Forest.Single.Prefix.Mixed.Ending (Below)
 
@@ -81,8 +79,6 @@ theorem menuOK {P : Offer → Prop} (j : ℕ) (idle : P (.pending,0)) (live : P 
   obtain ⟨⟨r,⟨d,q⟩,w⟩,m,rfl⟩ := mem_image.mp hits
   simp only [mem_filter,mem_product,slots,mem_range,mem_univ] at m
   exact rows r (mem_Icc.mpr ⟨m.1.1.2,by omega⟩) d m.1.2.1.1 q w m.1.2.2 m.2
-#print axioms certify
-#print axioms menuOK
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -98,17 +94,12 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
-
 
 set_option exponentiation.threshold 10000
 set_option Elab.async false
 set_option pp.maxSteps 500
 namespace Pilot
-
 
 def full : Census.Group → Census.Tick
   | (5,_) => ⟨2048,0,2048,0⟩
@@ -177,7 +168,6 @@ theorem coarseLE : Census.chargeNat 2048 (2^72) 0 43 44 3 (Census.coarse 10)
   rw [Nat.cast_pow,Nat.cast_ofNat]
   apply ticksLE
   exact .cons (allCap (0,1)) (.cons (allCap (4,1)) (.cons (allCap (4,1)) .nil))
-#print axioms coarseLE
 
 def due : ℚ := (8*0x11202f3e4d5c6b7a8a : ℚ)/(2^72*2048^3)
 
@@ -197,8 +187,6 @@ theorem checkedCoarse : countBill 3 0 43 (Census.coarse 10)
     (compressed 3 0 1) ≤ due := by
   rw [←stripeEq]
   exact quote3 (L:=stripe 3 0 1) coarseLE rfl
-#print axioms checkedFine
-#print axioms checkedCoarse
 
 end Pilot
 end

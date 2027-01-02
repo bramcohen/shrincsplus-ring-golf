@@ -1952,15 +1952,11 @@ theorem splitSegment {F : ℕ → Bool} {a n : ℕ} (_large : 4 < n)
   rw [Nat.add_sub_of_le (Nat.div_le_self n 2)] at h
   exact h
 
-#print axioms splitSegment
-
 def r0 := cell poly0 255 19 1 none t0
 set_option maxHeartbeats 200000000 in
 theorem checked0 : segment r0 0 34 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked0
 
 def r1 := cell poly1 255 13 15 none t1
 set_option maxHeartbeats 200000000 in
@@ -1968,15 +1964,11 @@ theorem checked1 : segment r1 0 285 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
 
-#print axioms checked1
-
 def r2 := cell poly1 255 13 14 (some 2) t2
 set_option maxHeartbeats 200000000 in
 theorem checked2 : segment r2 0 266 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked2
 
 def r3 := cell poly1 255 13 14 (some 3) t3
 set_option maxHeartbeats 200000000 in
@@ -1984,15 +1976,11 @@ theorem checked3 : segment r3 0 266 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
 
-#print axioms checked3
-
 def r4 := cell poly2 1445 13 15 none t4
 set_option maxHeartbeats 200000000 in
 theorem checked4 : segment r4 0 195 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked4
 
 def r5 := cell poly2 1445 13 14 (some 0) t5
 set_option maxHeartbeats 200000000 in
@@ -2000,15 +1988,11 @@ theorem checked5 : segment r5 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
 
-#print axioms checked5
-
 def r6 := cell poly2 1445 13 14 (some 1) t6
 set_option maxHeartbeats 200000000 in
 theorem checked6 : segment r6 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked6
 
 def r7 := cell poly2 1445 13 14 (some 2) t7
 set_option maxHeartbeats 200000000 in
@@ -2016,15 +2000,11 @@ theorem checked7 : segment r7 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
 
-#print axioms checked7
-
 def r8 := cell poly2 1445 13 14 (some 3) t8
 set_option maxHeartbeats 200000000 in
 theorem checked8 : segment r8 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked8
 
 def r9 := cell poly3 2025 13 15 none t9
 set_option maxHeartbeats 200000000 in
@@ -2032,15 +2012,11 @@ theorem checked9 : segment r9 0 195 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
 
-#print axioms checked9
-
 def r10 := cell poly3 2025 13 14 (some 0) t10
 set_option maxHeartbeats 200000000 in
 theorem checked10 : segment r10 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked10
 
 def r11 := cell poly3 2025 13 14 (some 1) t11
 set_option maxHeartbeats 200000000 in
@@ -2048,23 +2024,17 @@ theorem checked11 : segment r11 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
 
-#print axioms checked11
-
 def r12 := cell poly3 2025 13 14 (some 2) t12
 set_option maxHeartbeats 200000000 in
 theorem checked12 : segment r12 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
 
-#print axioms checked12
-
 def r13 := cell poly3 2025 13 14 (some 3) t13
 set_option maxHeartbeats 200000000 in
 theorem checked13 : segment r13 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked13
 
 -- End interval rows
 
@@ -4088,5 +4058,4 @@ theorem sharedQuote_eq (a : Raw) (j : ℕ) (up : Bool) (limit : ℕ) :
 
 end Raw
 end
-#print axioms Raw.sharedQuote_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank.Packed

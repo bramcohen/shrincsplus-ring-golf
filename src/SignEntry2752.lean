@@ -151,13 +151,4 @@ theorem startup (sk : SecretKey) (m : Message)
   obtain ⟨_, tail⟩ := (tree _ inv).bind rest
   exact ⟨_, .steps run (tail.weaken fits le_rfl)⟩
 
-#print axioms call
-#print axioms arguments
-#print axioms initial
-#print axioms start
-#print axioms selected
-#print axioms miss
-#print axioms failure
-#print axioms reject
-#print axioms startup
 end Alias29.U2752.Signer.Entry

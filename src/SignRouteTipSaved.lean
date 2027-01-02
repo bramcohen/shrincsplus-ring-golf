@@ -173,9 +173,4 @@ theorem piece_after_save {budget : Nat} (req : Request A old decoded p n b l s)
     PaidSign.Piece image h (Report A p l s) s budget :=
   piece req ok covers tab leaves (include_save later) fits
 
-#print axioms Vacant.save
-#print axioms Landed.save
-#print axioms first_saved
-#print axioms piece_after_save
-
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip

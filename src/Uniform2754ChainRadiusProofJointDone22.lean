@@ -37,8 +37,6 @@ theorem upper22 :
   refine done22.trans ?_
   norm_num [_root_.RadiusMini.R22Grid.answer]
 
-#print axioms done22
-#print axioms upper22
 end Joint
 end LatePair
 end Duty

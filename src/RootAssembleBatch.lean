@@ -59,6 +59,5 @@ theorem batchFinish (strict : Bool) (q : ℕ) (lo : 761376 ≤ q) (hi : q ≤ 2^
   · simp only [Flex.payAll,Shared.payAll,RootInactive.pooled,Raw.norm,normScalar,normSquare]
     rw [RootInactive.eqCost] at pay
     exact (add_right_comm _ _ _).le.trans pay
-#print axioms batchFinish
 end
 end Short2755.Primary.RootGame.Assemble

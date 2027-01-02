@@ -120,13 +120,6 @@ def of_sim (s : Submission) (program : Program) (input : Input s.sizes program)
   moment := moment
 
 end CostBound
-#print axioms blockRate_one
-#print axioms blockPrice_eq
-#print axioms moment_of_spare
-#print axioms table_average
-#print axioms table_probability
-#print axioms CostBound.direct
-#print axioms CostBound.of_sim
 end
 end Alias29.Contest
 
@@ -146,5 +139,4 @@ theorem compressionBudgets_of_costBounds (s : Submission)
     exact (s.signMoment_le_direct sk).trans
       (expectedValue_le_of_le _ (fun m => (sign sk m).direct))
 
-#print axioms compressionBudgets_of_costBounds
 end ShrincsGolf.Submission

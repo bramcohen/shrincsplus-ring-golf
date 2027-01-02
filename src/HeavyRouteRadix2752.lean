@@ -73,10 +73,6 @@ theorem decode (ok : fits h F) (l r : ℤ) (m : ℕ) (hm : m < 45) :
     Nat.add_mul_div_right _ _ (pow_pos (by decide : 0 < radix) _),
     Nat.div_eq_of_lt a,zero_add]
 
-#print axioms cap
-#print axioms bounded
-#print axioms low
-#print axioms decode
 end RouteDigits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -34,6 +34,5 @@ theorem incompleteBudget
     (incompleteDay 33 (by decide) (by decide) (openCap 33) (by decide +kernel) (ok 33 (by decide)))) ?_
   decide +kernel
 
-#print axioms incompleteBudget
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

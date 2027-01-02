@@ -73,7 +73,6 @@ theorem Profile.extract (p : Profile u b n D x) (q j k l t : ℕ)
   simp only [Nat.cast_mul,Nat.cast_sum,p.normalize,←mul_sum,multiplier,show q-l-t=k by omega]
   ring
 
-#print axioms Profile.extract
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim
 
@@ -87,9 +86,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
-
-
-
 
 theorem aggregateAxis {u D : ℕ} {b : Fin 11} {n : ℚ}
     (p : ∀ x,Profile u b n D x) (m : Mask) (q j k l t : ℕ)
@@ -105,6 +101,5 @@ theorem aggregateAxis {u D : ℕ} {b : Fin 11} {n : ℚ}
   rw [sum_comm]
   exact sum_congr rfl fun i _ => sum_congr rfl fun x _ => by ring
 
-#print axioms aggregateAxis
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim

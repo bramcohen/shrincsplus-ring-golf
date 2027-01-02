@@ -115,8 +115,6 @@ theorem hit_step (c : TopBatch.BatchImage im b) {g : TopBatch.Next.Layout} {s : 
       have e2 : ¬ (xs.length + 1 < g.cap) := fun h => full (cur.remaining.mpr h)
       exact .inr ⟨exit, by omega⟩
 
-#print axioms hit_step
-
 /-- Words outside the combine's writes: the list area of frame `P`, its USED word, and its
 output. -/
 def Away (P : Nat) (p : Word) : Prop :=
@@ -224,8 +222,5 @@ theorem fresh_turn (c : HT3.Matched.Blocks im b) {T : Leaves} {P : Nat} {F le re
   exact (fresh_turn_counted c hP hP2 h pc room fresh hi hj x17 x18 x29 x31).conseq le_rfl
     (fun _ _ _ ⟨hu,li,ri,r29,r31,regs,mem,exit,fair,_⟩ _ =>
       ⟨hu,li,ri,r29,r31,regs,mem,exit,fair⟩)
-
-#print axioms fresh_turn_counted
-#print axioms fresh_turn
 
 end Alias29.U2752.Top.Mem

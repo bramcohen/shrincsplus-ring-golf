@@ -98,7 +98,4 @@ theorem unary_run (p : Unary.Run h s t (27*n) (29*n) n) : Run h s t (27*n) n := 
   rw [show 29*n=27*n+2*n by omega] at p
   exact p
 
-#print axioms blocks_succ
-#print axioms sibling_run
-#print axioms pair_run
 end Alias29.U2752.Verifier.RingWalk

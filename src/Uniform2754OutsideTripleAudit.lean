@@ -57,8 +57,5 @@ theorem pooledRoutes :
   unfold rebate
   constructor <;> intro p <;> linarith only [h,p]
 
-#print axioms coarseTotals
-#print axioms signedGuard
-#print axioms pooledRoutes
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

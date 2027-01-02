@@ -50,5 +50,4 @@ theorem coeff (w n : ℕ) (a b : ℕ → ℕ) (hn : 0 < n)
     simp [deg,h]
   · simp
 
-#print axioms coeff
 end Uniform2754.SideEval.Wide

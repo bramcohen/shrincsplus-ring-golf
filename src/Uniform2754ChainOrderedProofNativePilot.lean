@@ -12,11 +12,7 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
-
 
 set_option exponentiation.threshold 10000
 set_option Elab.async false
@@ -35,9 +31,6 @@ def run (q : Census.Tick) := Census.tickRun
 theorem quickCoarse : run promoted = 8 * 0x11202f3e4d5c6b7a8a := by decide +kernel
 theorem quickFine : run active = 8 * 0x11202f3e4d5c6b7a8a := by decide +kernel
 
-#print axioms terminal44
-#print axioms quickCoarse
-#print axioms quickFine
 end Pilot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

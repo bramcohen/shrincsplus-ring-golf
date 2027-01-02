@@ -116,7 +116,4 @@ theorem guard_chain (ok : digit s ≤ 22) (h : Hash) :
   refine ⟨?_,tail.2⟩
   simp only [extra,mark,Forward.special_iff,bonus]
 
-#print axioms Front.below
-#print axioms initial
-#print axioms guard_chain
 end Alias29.U2752.Verifier.Unary

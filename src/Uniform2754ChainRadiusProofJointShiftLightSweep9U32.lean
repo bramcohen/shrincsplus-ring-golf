@@ -16,6 +16,5 @@ theorem row32Q9A4 : HasLight Stream32Q9.s 4 :=
   fromSmall Stream32Q9.h4 (by decide +kernel)
 theorem row32Q9A5 : HasLight Stream32Q9.s 5 :=
   fromSmall Stream32Q9.h5 (by decide +kernel)
-#print axioms row32Q9A5
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
 

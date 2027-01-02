@@ -65,7 +65,4 @@ theorem Forest.extend (f : Forest l a s) (k : KeepsLinks l a s t)
   · apply prior
     simpa [Occupied,Account.bump,e] using hx
 
-#print axioms Forest.empty
-#print axioms Forest.move
-#print axioms Forest.extend
 end Alias29.U2752.LogHeap.Meter

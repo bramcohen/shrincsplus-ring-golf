@@ -10,9 +10,7 @@ noncomputable section
 set_option maxHeartbeats 680000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
-
 
 open ChainRim.PackedRow Signed
 def listPrice (ctx : Context) (u v : Cards) (fees : List (Bool → ℚ)) :=
@@ -103,7 +101,6 @@ theorem onePair (idle : IdleBound u g r b) (p : Prices h d) (hu : Width u) (dom 
   · exact feeNN (28+d.val) 0 {0} true
   · exact PackedRow.firstPositive d true (tag j)
   exact sum_nonneg (s:=A.menu k) (f:=fun t => earlyUnit t true) fun _ _ => feeNN ..
-
 
 open Wide.History2754.Draws
 def oneMask (ctx : Context) (q z limit : ℕ) (debits : Fin 4 → ℕ)

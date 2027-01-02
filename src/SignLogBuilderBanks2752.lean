@@ -43,6 +43,4 @@ theorem requestBanks (req : Request A old decoded p n k l s)
     show LowerLeaf.count l = Lower.limit (lower l) by cases l <;> rfl]
   exact lt_of_le_of_lt (Nat.mod_le _ _) lt
 
-#print axioms Built.banks
-#print axioms requestBanks
 end Alias29.U2752.SignerLog.Leaf

@@ -47,7 +47,6 @@ theorem audit44 : Audited 43 chart44 := by
   obtain ⟨l,u⟩ := mem_Icc.mp len
   interval_cases j
   · exact exact44d3 _ _ (by omega)
-#print axioms audit44
 def data43 (d a r : ℕ) : ℕ :=
   match d,a,r with
   | 3,0,0 => 0x890179f26ae35bd45
@@ -137,7 +136,6 @@ theorem audit43 : Audited 42 chart43 := by
   · exact exact43d3 _ _ (by omega)
   · exact exact43d4 _ _ (by omega)
   · exact exact43d5 _ _ (by omega)
-#print axioms audit43
 def data42 (d a r : ℕ) : ℕ :=
   match d,a,r with
   | 3,0,0 => 0x4480bcf93571adea3
@@ -327,6 +325,5 @@ theorem audit42 : Audited 41 chart42 := by
   · exact exact42d7 _ _ (by omega)
   · exact exact42d8 _ _ (by omega)
   · exact exact42d9 _ _ (by omega)
-#print axioms audit42
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending.Invoice

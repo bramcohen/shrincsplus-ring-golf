@@ -52,6 +52,5 @@ theorem lookup_eq {b : ℕ} {l : List Target} {c : Tree}
     exact (exact_normal _ _).symm
   · rfl
 
-#print axioms lookup_eq
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

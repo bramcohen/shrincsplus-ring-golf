@@ -197,9 +197,6 @@ theorem indexed (h19 : s.getReg .x19 = w (menu o)) (h21 : s.getReg .x21 = w i)
     omega
   rw [mul,add,shl,add,quarter,show 2^6 = 64 by decide,Nat.mul_comm _ 64]
 
-#print axioms code_at
-#print axioms indexed
-
 /-! Load the two quarter keys and pack their addresses in the half record. -/
 
 variable {hdr : Word}
@@ -371,9 +368,6 @@ theorem index (hp : s.pc = pc (10+26*j)) (r : Live o i k hdr s) (hj : j < 2)
     · exact SymState.regsPreserved (st:=index0.res.st) rfl _ _
     · exact SymState.regsPreserved (st:=index1.res.st) rfl _ _
   · rw [write,if_pos (show links o i k = half o i k + w 48 from rfl)]
-
-#print axioms prepare
-#print axioms index
 
 /-! Run the two quarter decisions. -/
 
@@ -633,8 +627,6 @@ theorem quarterCall (chains : Chains q) (r : Live o i k hdr s)
   · simpa only [Nat.zero_add] using (Path.steps (ea.trans eb)).trans seg
   · rw [MachineState.getMem,ma]; rfl
 
-#print axioms quarterCall
-
 /-! Read both links and run the half chain. -/
 
 variable {y : Word}
@@ -741,7 +733,4 @@ theorem piece (chains : Chains q) (r : Input o i k s) (hp : s.pc = 0x6e30)
   obtain ⟨_,fixed⟩ := run
   exact ⟨_,fixed.weaken (by omega) le_rfl⟩
 
-#print axioms halfCall
-#print axioms fill
-#print axioms piece
 end Alias29.U2752.Signer.MenuMiss

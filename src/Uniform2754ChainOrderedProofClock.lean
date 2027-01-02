@@ -66,6 +66,5 @@ theorem slotBound (c : Clock xs) (B : Bool) (S : Finset (Fin n)) (D T : Fin n �
   have add (Q : Fin n → Ticket → Prop) (w : Q i (X i)) : i ∈ liveSet S Q X :=
     mem_filter.mpr ⟨hi,w⟩
   exact add P (u.2 i hi)
-#print axioms slotBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

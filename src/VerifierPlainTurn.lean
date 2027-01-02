@@ -90,7 +90,4 @@ theorem turn (d : Input s t o l v xs) (a : Live o u l (ends h s l v xs) i)
   congr 1
   omega
 
-#print axioms chain
-#print axioms extend
-#print axioms turn
 end Alias29.U2752.Verifier.Plain

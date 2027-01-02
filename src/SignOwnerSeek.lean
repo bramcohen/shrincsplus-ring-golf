@@ -180,10 +180,4 @@ theorem Site.initial_root (site : Site base) (pc : s.pc = base)
     ∃ t, Steps Signer.image s 13 13 t ∧ t.pc = base ∧ t.getReg .x4 = 0x101080 ∧ Kept s t :=
   site.shared.initial_root pc ptr ref mode (by unfold Span; decide) left step cur
 
-#print axioms Site.code
-#print axioms Site.seek
-#print axioms Site.batch_draw
-#print axioms Site.matched
-#print axioms Site.partners
-#print axioms Site.initial_root
 end Alias29.U2752.OwnerSeek

@@ -72,5 +72,4 @@ theorem SimRun.ecall_rejected {image : Image} {s : MachineState} {α : Type}
     fun n => by simp [Riscv.execute, hf, h0, hv, h1], ?_⟩
   simpa [Execution.charge, Nat.add_comm] using hr
 
-#print axioms SimRun.ecall_rejected
 end ShrincsGolfCandidate.S2795.Machine.Base

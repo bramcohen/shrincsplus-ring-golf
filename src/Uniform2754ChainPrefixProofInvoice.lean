@@ -9,12 +9,9 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
-
 namespace Mixed
 open _root_.Alias29.Radix
 variable (u b q k : ℕ) (p : Bool → ℕ) (m d : Mask) (f : Bits 4) (v : Bool)
-
 
 def item (m : Mask) (P T : ℕ) (F : ℕ → ℚ) :=
   if m.Nonempty then (P:ℚ)*F 2 else 4*T*F 0 + 2*((P-T:ℕ):ℚ)*F 1
@@ -48,7 +45,6 @@ theorem payExact (F : ℕ → ℕ → ℚ) :
   intro i hi
   exact (itemExact u b k p m d i (mem_range.mp hi) (fun a => F a i)).symm
 
-#print axioms payExact
 end Mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

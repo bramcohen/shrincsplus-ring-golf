@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open PhysicalRanks Paired
 variable {D S : Finset Seed} {r : Run} {M : ℚ} {t d : ℕ}
@@ -60,8 +59,6 @@ theorem leftBlock (m : ∀ x∈D,Models (play x) w s r) (h : r≠.dark) (v : r.v
   obtain ⟨z,f,g,t,a⟩ := Choice.released (k x j) h l
   have b : (Choice.plain r).radius ≤ 2 := by change (if r.wide then 2 else 1) ≤ 2;split <;> decide
   exact ⟨z,f,g,by omega,by omega⟩
-#print axioms directSource
-#print axioms leftBlock
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

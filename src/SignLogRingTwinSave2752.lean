@@ -50,7 +50,4 @@ theorem saved (l : Site d j i n s) (r : Site d j i n t) (eq : Value s t) :
     unfold Lane at lane
     split_ifs <;> first | rfl | tauto
 
-#print axioms at_source
-#print axioms saving
-#print axioms saved
 end Alias29.U2752.Signer.Scan.RingRows.Twin

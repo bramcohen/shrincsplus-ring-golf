@@ -43,5 +43,4 @@ theorem direction (p : Place) (l : Layer) {n : ℕ} (le : n ≤ depth p l) :
   rw [same,mask_zero,Nat.testBit_eq_decide_div_mod_eq,decide_eq_false_iff_not]
   omega
 
-#print axioms direction
 end Alias29.U2752.LogHeap.Meter

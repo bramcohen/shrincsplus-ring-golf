@@ -46,5 +46,4 @@ theorem low_345 (k : Fin 3) (i : Fin 28) (h3 : 3 ≤ i.val + 1) (h5 : i.val + 1 
   · exact (lowDirect_le 1 4 _ le_rfl).trans check_n5_32
   · exact (lowDirect_le 2 4 _ le_rfl).trans check_n5_64
 
-#print axioms low_345
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows.Low

@@ -86,7 +86,4 @@ theorem Front.vacant {x : Paid} {v w u l r : MachineState} {y : ℕ}
   ⟨A5.vacant f.pair.first (fun k lo hi => (f.initial.cursors k lo hi).1),
    A5.vacant f.pair.second (fun k lo hi => (f.initial.cursors k lo hi).2)⟩
 
-#print axioms nonrootRoom
-#print axioms vacant
-#print axioms Front.vacant
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

@@ -7,7 +7,6 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 12000
 variable {n u b : ℕ} {A : Deck}
 
-
 structure Sheet where
   kept : Schedule
   other : Reserve
@@ -56,6 +55,5 @@ theorem packetStep (hd : 0 < den u b) (ok : Agrees A n u b)
   simp only [Packed.step,lift,nextSheet,choices,useFineEq hd ok bits,usePoolEq hd ok bits]
   rfl
 
-#print axioms packetStep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel

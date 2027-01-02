@@ -98,12 +98,4 @@ theorem ht3_log_word {r : ℕ} (out : HT3.Output r u v) (j : ℕ) (hj : j ≤ 26
   simp only [List.mem_cons, List.not_mem_nil, or_false]
   rintro (e|e|e|e|e|e|e|e) <;> rw [e] at lo <;> exact absurd lo (by decide)
 
-#print axioms ht3_code
-#print axioms initial_code
-#print axioms initial_sign_eq
-#print axioms legacy_initial
-#print axioms ht3_table
-#print axioms ht3_run
-#print axioms ht3_saved
-#print axioms ht3_log_word
 end Alias29.U2752.SignerLog.Scan

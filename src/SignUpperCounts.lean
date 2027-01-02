@@ -149,8 +149,5 @@ theorem Paying.upper {i : Nat} {a : BitVec 256} (pay : Paying s t i a p)
     (l : Level) : UpperDecode.Table l t :=
   allCounts.tables (pay.counts live).2 l
 
-#print axioms stable_allCounts
-#print axioms Paying.upper
-#print axioms Live.lower
 end Scan
 end Alias29.U2752.Signer

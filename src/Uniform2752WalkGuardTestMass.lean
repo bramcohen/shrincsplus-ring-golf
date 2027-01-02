@@ -37,6 +37,4 @@ theorem test_of_mass (s : Setup) (j : Nat) (hq : s.q ≤ 28) (hu : s.u = 16 ∨ 
   · exact Or.inr (row_enough s j _ _ (s.stage j) hq ha ha2 hb hm hcube l i g F G (by omega)
       (by omega) (by omega) (by omega))
 
-#print axioms enough_of_mass
-#print axioms test_of_mass
 end WarmCore.Intake.Light

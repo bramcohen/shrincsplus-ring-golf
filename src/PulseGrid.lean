@@ -9,7 +9,6 @@ noncomputable section
 set_option maxHeartbeats 5000000
 set_option maxRecDepth 12000
 
-
 variable (seven : Bool) (t : Fin 14)
 def ceilingVec : Vec := fun d =>
   if d.val < width 16 t then topDigit (slotAt t) d else 0
@@ -61,6 +60,5 @@ theorem rowEquality (disj : Disjoint I M) (n d : ℕ) (x : Phys) :
   rw [rankKernel,tableRow,←e,←counted]
   exact fullIntegral t _ _ (mergedIn t q) d
 
-#print axioms rowEquality
 end
 end Short2755.Primary.Trio.Track.Block

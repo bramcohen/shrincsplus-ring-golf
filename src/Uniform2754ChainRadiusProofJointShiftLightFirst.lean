@@ -31,12 +31,9 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 theorem applyFastThree (D : Books) (H : Thresholds) (p : ℕ) :
     subtotal D H 2 p ≤ charged fastThree D H 2 p :=
   chargedLe D H 2 p fastThreeLe
-
-#print axioms applyFastThree
 
 end Later
 end Reuse

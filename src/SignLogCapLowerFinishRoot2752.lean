@@ -78,6 +78,4 @@ theorem Returning.child (p : Place) (core : Core l a s) (back : Returning l a s 
     have hi : partner 1 step < count l := by omega
     exact (TopSeek.word_eq_getWord32 (frame_low hi).1.align s 8).symm.trans j.limit
 
-#print axioms finish_fresh
-#print axioms Returning.child
 end Alias29.U2752.LogHeap.Meter

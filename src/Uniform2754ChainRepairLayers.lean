@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open PhysicalRanks Paired
 variable {A : Finset (Fin n)} {a : Fin n → Contacts.Path} {v : DrawRanks n} {r : Fin n → Run}
@@ -78,9 +77,6 @@ theorem keysets (p : r∈traces A) (m : realizes r a w s A) :
   · rw [and_iff_right h,←(m i h).2 3 (by decide),carry]
     exact (sameCenter _ _ _ 4).symm
   simp [off i h,h,Run.atSlot,Reentry.Event.live]
-#print axioms models4
-#print axioms holes_eq
-#print axioms keysets
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

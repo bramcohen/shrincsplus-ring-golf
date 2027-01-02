@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 def wholeMean (S : Fin n → Finset Seed) (f : Round n → ℚ) :=
   avg (fun v => avg (fun t => ∑ x∈Fintype.piFinset S,f (v,t,x)))
@@ -36,7 +35,6 @@ theorem renewed {S : Fin n → Finset Seed} (h : ∀ i,stable (S i)) (f : Round 
   refine renewGeneral (Fintype.piFinset S) f flip reverse ?_
   intro v t x u b
   exact Fintype.mem_piFinset.mpr fun i => h i _ (Fintype.mem_piFinset.mp u i) _
-#print axioms renewed
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

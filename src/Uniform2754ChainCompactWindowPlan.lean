@@ -82,6 +82,5 @@ theorem Plan.sound (ok : Plan p f v d m) (nn : ∀ a,0 ≤ W a)
     · rw [card_erase_of_mem hi,h]
     · rw [←h];exact agg S c (mem_Ico.mp hc).2
 
-#print axioms Plan.sound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Length

@@ -79,8 +79,6 @@ theorem vacantChecks (dom : Paired.History2754Arrival.domain 7 g) (h : 3 ≤ n) 
       (le_trans (b _ _) low)).le
   exact (spareTotal (Event.width i) dom h k muted more (le_trans (b _ _) low)).le
 
-#print axioms vacantChecks
-
 end LatePair
 end Duty
 end

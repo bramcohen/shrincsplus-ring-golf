@@ -82,11 +82,4 @@ theorem price (a : Accepted) (bonus : Nat) (he : bonus ≤ 1) :
   dsimp only
   constructor <;> omega
 
-#print axioms digits
-#print axioms split
-#print axioms caps
-#print axioms blocks
-#print axioms steps_le
-#print axioms steps
-#print axioms price
 end Alias29.U2752.Verifier.RingCost

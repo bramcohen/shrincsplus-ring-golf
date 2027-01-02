@@ -57,7 +57,6 @@ theorem finiteOpen (j g : ℕ) (M : PooledRows.Cell → ℕ → ℚ)
   intro c _
   have hx : ¬ d+r ≤ c.2.val+1 := by omega
   rw [show confined (c.2.val+1) (M c) (d+r) = 0 from if_neg hx,mul_zero]
-#print axioms finiteOpen
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

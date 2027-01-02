@@ -51,6 +51,4 @@ theorem eval_primary (f : List Bool → ℤ) (t : Word) (full : List Bool)
         blank_cons,singleton_bits n s t,lose_bits,exits_bits, Nat.cast_add,
         mul_add,zero_add,add_zero,mul_zero,and_self]
 
-#print axioms eval_primary
-#print axioms events_checked
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

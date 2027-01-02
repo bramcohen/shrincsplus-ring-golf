@@ -101,8 +101,4 @@ theorem emit_from_memory (f : Records p a old d s) (header : Header s)
       ((ok.ranges (hash (query s))).head.attach (f.pathFields small)) v c :=
   f.emit header offer links menu small z hit good (ok.ranges _)
 
-#print axioms emit
-#print axioms emit_from_memory
-#print axioms Emitted.number
-#print axioms Emitted.byte
 end Alias29.U2752.Signer.Scan.Attached.Route.Records

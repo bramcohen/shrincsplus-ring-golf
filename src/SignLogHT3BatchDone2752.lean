@@ -430,6 +430,4 @@ theorem align_nat {n : Nat} (hn : n < 2^64) :
     (alignToDword (TopBatch.w n)).toNat = n - n % 8 := by
   rw [alignToDword_toNat, BitVec.toNat_ofNat, Nat.mod_eq_of_lt hn]
 end
-#print axioms Done.transport
-#print axioms read_of_word
 end Alias29.U2752.SignerLog.HT3Walk

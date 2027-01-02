@@ -93,5 +93,4 @@ theorem chain_run (pc : s.pc = chain sign) (pos : 0 < n) (bound : n ≤ 25)
   · have eq : words u = words s := by unfold words MachineState.getMem; rw [um]
     rw [ta,val,init,x,eq,ur .x26 (by decide)]
 
-#print axioms chain_run
 end Alias29.U2752.LeafPoly

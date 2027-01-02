@@ -72,6 +72,4 @@ theorem rank_fresh (a : Again h q s t c c j) : rank h t j false < rank h s j tru
   simp only [rank,Bool.false_eq_true,if_false,if_true]
   omega
 
-#print axioms Request.resume
-#print axioms Request.restart
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap.Seek

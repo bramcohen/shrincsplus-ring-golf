@@ -77,7 +77,6 @@ theorem stopped [Nonempty V] (z : ℝ) (hz : 1 ≤ z) (b n T : ℕ) (l r : Shp)
         have m1 : 0 ≤ Mo π res z l ((τ (X h) (Y h) + 1) / 2) := expect_nonneg fun o _ => l0 _ o
         have m2 : 0 ≤ Mo π res z r (τ (X h) (Y h) / 2) := expect_nonneg fun o _ => r0 _ o
         exact mul_le_mul_of_nonneg_left (mul_le_mul a1 a2 m2 (m1.trans a1)) (by positivity)
-#print axioms stopped
 
 /-- At a nonzero stopping step, all but the final batch contribute at most T-1.
 A different threshold for each draw spends only slack at that stopping index. -/
@@ -166,8 +165,6 @@ theorem tangent (u v m : ℝ) (hv : 0 ≤ v) (hm : 0 ≤ m) (g : ℕ → ℝ)
   have z := stoppedSum C t ht f fair
   exact (add_le_add z (mul_le_mul_of_nonneg_left (add_le_add le_rfl
     (sum_le_sum fun i hi => bound i (mem_range.mp hi))) hm)).trans_eq (zero_add _)
-#print axioms overshoot
-#print axioms tangent
 end
 end Uniform2752.Reuse
 
@@ -275,6 +272,5 @@ theorem fairCell (T : ℕ) (s : ℕ) (hs : s < C+C) :
     field_simp
     <;> ring
   · simp [run]
-#print axioms fairCell
 end
 end Uniform2752.Reuse

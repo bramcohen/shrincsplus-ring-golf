@@ -25,6 +25,4 @@ theorem markLoad (s : MachineState) (p : Word) :
   simp only [Reveal.Opening.record,nodeOf,load,BitVec.add_assoc]
   <;> rfl
 
-#print axioms limbs
-#print axioms markLoad
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache

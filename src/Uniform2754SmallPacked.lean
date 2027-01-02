@@ -70,6 +70,5 @@ theorem iter (v : Valid R N j M D x f) (p q t : ℕ) (hq : 0 < q)
     rw [many_succ,pow_succ',pow_succ',pow_succ',mul_assoc,mul_assoc,mul_assoc,← Nat.add_assoc]
     exact advance (ih (lt_of_le_of_lt le fit)) p q hq fit
 
-#print axioms iter
 end
 end Uniform2754.Small.Packed

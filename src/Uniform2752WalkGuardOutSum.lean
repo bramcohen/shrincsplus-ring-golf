@@ -81,7 +81,4 @@ theorem out_sum_le (q : Nat) (V : Intake.Samples) (A : WarmCore.Cube) (hq : q â‰
   Â· simp only [if_neg hl]
     exact Nat.zero_le _
 
-#print axioms dot_expand
-#print axioms sum_prod_filter
-#print axioms out_sum_le
 end WarmCore.Intake.Light

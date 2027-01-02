@@ -75,7 +75,5 @@ theorem validTag (h : Well b g) (a : ℕ) :
     simp
   unfold fullWithin
   omega
-#print axioms restricted
-#print axioms covered
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty

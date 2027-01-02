@@ -124,6 +124,4 @@ theorem Live.failed_memory (live : Live entry h mark (withMemory entry h P) (n+1
   obtain ⟨_,path⟩ := join
   exact ⟨_,.steps r path⟩
 
-#print axioms Live.failed_memory
-#print axioms Stable.and
 end Alias29.U2752.Signer.Scan

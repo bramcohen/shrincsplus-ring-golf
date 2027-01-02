@@ -52,6 +52,4 @@ def twoIsolated {w : Row} (hw : w ∈ tightTable) {price rest : ℚ}
     unfold selectM at hc room
     linarith only [hc,room]
 
-#print axioms joined
-#print axioms twoIsolated
 end Short2755.Primary.RepairsJoint

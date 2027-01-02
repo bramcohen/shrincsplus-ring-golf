@@ -49,6 +49,5 @@ theorem load20Step (b : ℕ) (s : Bool) (hb : b < 12) :
   unfold candidates
   exact_mod_cast h
 
-#print axioms load20Step
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

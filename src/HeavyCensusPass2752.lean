@@ -28,7 +28,6 @@ theorem pass_eq (r : Row) (cut t : ℕ) :
     rw [pass,ih,LastRank.oracle_eq,reduced,replayLoss]
     rfl
 
-#print axioms pass_eq
 end CensusIndex
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

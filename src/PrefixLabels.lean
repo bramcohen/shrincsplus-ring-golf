@@ -88,7 +88,5 @@ theorem commonV (u : ℕ) (p : u≤t) (ht : t<14) :
   cases u with
   | zero => simp [V]
   | succ u => rw [V,V,commonZ _ _ _ _ _ h u (by omega) ht,commonUsed _ _ _ _ _ h u p ht]
-#print axioms commonK
-#print axioms commonV
 end
 end Short2755.Primary.Trio.Track.Block

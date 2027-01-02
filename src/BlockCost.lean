@@ -69,7 +69,5 @@ theorem sharedLast (v x : Path) (n j : ℕ) (h : n+1+j<44)
   rw [show n+1+j=n+j+1 by omega,equalParent _ _ _ (by omega)] at same
   exact gap (n+j) (by omega) (by omega) (.inr (.inl same))
 
-#print axioms reactivate
-#print axioms sharedLast
 end
 end Short2755.Primary.Trio.Track

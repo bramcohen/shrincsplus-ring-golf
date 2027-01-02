@@ -20,5 +20,4 @@ theorem interval_join (i n m : ℕ) {a b : ℤ}
     (h : interval i n = a) (k : interval (i+n) m = b) : interval i (n+m) = a+b :=
   (batch_add _ _ i n m).trans (congrArg₂ (· + ·) h k)
 
-#print axioms cubic_interval
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

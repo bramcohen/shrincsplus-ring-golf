@@ -111,5 +111,4 @@ theorem Groups.written (path : Groups m h seed g s t) (l j : Nat)
       exact (rest.frame _ (prior m (by omega) (by omega) i hi)).trans (words i hi)
     · exact ih later
 
-#print axioms Groups.written
 end Alias29.U2752.LeafAll

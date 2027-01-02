@@ -74,8 +74,4 @@ theorem execute (input : ShrincsGolf.Input size .verify) (pc : s.pc = 5856)
   intro h fuel
   rw [steps.execute, evalWithAnswerFn_map]
 
-#print axioms AtDivision.next
-#print axioms span_valid
-#print axioms first_division
-#print axioms execute
 end Alias29.U2752.Verifier.CopyHigh

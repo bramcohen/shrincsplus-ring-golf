@@ -26,5 +26,4 @@ theorem age_bounds (u n : Nat) (hu : u = 16 ∨ u = 32 ∨ u = 64) :
       · simp only [h3, if_false]
         (try dsimp only); omega
 
-#print axioms age_bounds
 end WarmCore.Intake.Light

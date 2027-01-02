@@ -75,7 +75,4 @@ theorem SeekStop.realize (stop : SeekStop l I h Inv ⟨H,.seek,L⟩ n)
     by rw [transfer.slots_eq]; exact cs.pos,eq.trans_lt cs.small⟩
   exact ⟨v,j,out,path,tr,fr,cap,transfer,banks,cv,by unfold reserve; rw [eq]⟩
 
-#print axioms StepFrame.caller
-#print axioms StepFrame.side
-#print axioms SeekStop.realize
 end Alias29.U2752.LogHeap.Logical.Traverse

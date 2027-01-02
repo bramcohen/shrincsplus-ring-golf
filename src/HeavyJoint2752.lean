@@ -65,9 +65,6 @@ theorem collect (F : Ticket → Region n → ℚ) (K : Key → ℚ)
   refine sum_congr rfl fun z _ => ?_
   rw [avgTimes,mul_comm,mass]
 
-#print axioms inside
-#print axioms mass_nn
-#print axioms collect
 end JointPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

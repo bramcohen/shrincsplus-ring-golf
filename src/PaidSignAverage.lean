@@ -118,11 +118,6 @@ theorem signing :
     s.budgetMoment sk .sign BUDGET_SIGN ≤ (2 : ENNReal)^COMPRESSION_TAIL_PARAMETER :=
   (s.signMoment_le_direct sk).trans e.average.direct
 
-#print axioms price_le
-#print axioms includes
-#print axioms average
-#print axioms covers_joint
-#print axioms signing
 end Evidence
 end
 end Alias29.U2752.PaidSign

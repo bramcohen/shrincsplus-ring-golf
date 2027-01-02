@@ -65,7 +65,5 @@ theorem freshBatch (code : Matched.Blocks im b) (input : HT3.Loop.Input g p m s)
   simp only [ExecCost.add,Nat.zero_add] at lt
   exact freshHistory tr code input.toBounds lo lt
 
-#print axioms freshHistory
-#print axioms freshBatch
 end Alias29.U2752.SignerLog.HT3Walk
 end

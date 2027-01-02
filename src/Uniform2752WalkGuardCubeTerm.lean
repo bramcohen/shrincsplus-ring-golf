@@ -44,6 +44,4 @@ theorem cube_term_one (A : WarmCore.Cube) (k n t : Nat) (hn : n ≤ 25) (ht : t 
         Nat.mul_le_mul_right _ h5
     _ ≤ 2^500 := h1
 
-#print axioms cube_term
-#print axioms cube_term_one
 end WarmCore.Intake.Light

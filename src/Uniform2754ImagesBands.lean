@@ -48,6 +48,5 @@ def lift (r : Rows 0 3 A) (D : Finset Query) (cover : ∀ a, r.ask a ∈ D) :
     · exact Or.inl w
     · exact Or.inr ⟨i,by omega,h,w⟩⟩
   inj' := fun _ _ h => r.ask.injective (congrArg (fun q : Upper D => q.val.val) h)
-#print axioms lift
 end
 end Alias29.U2754.Images.Bank

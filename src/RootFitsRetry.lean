@@ -129,7 +129,5 @@ theorem step (o : Ordinary F a) (h : clean a s) (f : P → Choice → ℚ) :
   by_cases t : s.rej ≤ 25
   · simp only [t,if_true,gated,unitTarget,mul_one,mul_assoc]
   · simp only [t,if_false,umean_const,zero_mul]
-#print axioms safe
-#print axioms step
 end
 end Short2755.Primary.RootGame.FitsCert

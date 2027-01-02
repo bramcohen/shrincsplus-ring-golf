@@ -61,7 +61,5 @@ def Profile.forest {g : Seed D → Failures} {P : Fin 4 → ℚ} (p : Profile g 
   ⟨fun s a => (p.leaf s a).asRow,fun s a => (p.branch s a).asRow,
    fun s a => (p.suffix s a).asRow,fun s a => (p.top s a).asRow⟩
 
-#print axioms Uniform2752.Reuse.Installed.asRow
-#print axioms Uniform2752.Reuse.Profile.forest
 end
 end Uniform2752.Reuse

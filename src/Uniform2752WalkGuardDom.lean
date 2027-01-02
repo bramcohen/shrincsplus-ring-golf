@@ -79,8 +79,4 @@ theorem lin_slope (a b : ℕ) (hb : b ≤ 4 * a) :
   rw [e]
   exact Dom.add_right _ _
 
-#print axioms coeff_linpow_nat
-#print axioms coeff_four_pow
-#print axioms lin_two
-#print axioms lin_slope
 end WarmCore.Intake.Light

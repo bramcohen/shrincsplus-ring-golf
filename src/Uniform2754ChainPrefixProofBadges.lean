@@ -9,8 +9,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
-
 namespace Mixed.Badges
 
 def raise (t : ℕ) := if t=0 then 0 else 2
@@ -72,8 +70,6 @@ theorem gridLe (n u b : ℕ) (w : Window) : Below (Fine.grid n u b w) (Fine.grid
   intro p hp
   exact (List.mem_append.mp hp).elim (Fine.groupSafe _ _ _ p) (s p)
 
-#print axioms gridLe
-#print axioms same
 end Mixed.Badges
 
 end

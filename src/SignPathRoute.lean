@@ -153,6 +153,4 @@ theorem to_seek_prior (live : Live entry q mark (withMemory entry q P) (n+1) (b+
   · exact (seek.fields _ (by unfold Fields; decide)).trans ht
   · exact (seek.fields _ (by unfold Fields; decide)).trans idx
 
-#print axioms PathCalls.follow
-#print axioms to_seek_prior
 end Alias29.U2752.Signer.Scan.Attached.Route

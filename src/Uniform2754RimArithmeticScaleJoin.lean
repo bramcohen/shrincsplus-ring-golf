@@ -53,5 +53,4 @@ theorem joinedPool_eq {H : ℕ} (B : Bank H) (K : Bank (H-2)) (A : ℕ) (T : Mom
   unfold g at e f
   simp only [joinedPool,continueAt_eq,e,f,halves]
 
-#print axioms joinedPool_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

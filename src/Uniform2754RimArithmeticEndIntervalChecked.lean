@@ -23,5 +23,4 @@ theorem checked34 (early : EarlyChain 34 1568 Early34.grid out34)
       numerator c h = (get (lookup candidate78 c) h : ℤ) :=
   aggregateRadius34 coveredRoutes ⟨late,early⟩
 
-#print axioms checked34
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

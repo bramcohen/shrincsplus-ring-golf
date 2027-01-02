@@ -250,5 +250,4 @@ theorem evaluate_eq_fastEvaluate9 (k j d X : Nat) :
   unfold evaluate fastEvaluate9
   rw [evalCells_collectX, cells9_eq, evalCells_eq_filter, cells9ByDeg_eq]
 
-#print axioms evaluate_eq_fastEvaluate9
 end Alias29.FastEnd

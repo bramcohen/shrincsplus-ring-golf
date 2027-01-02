@@ -227,7 +227,6 @@ theorem root_packet (pc : s.pc = 0x6f60) (v : Valid g) (c : Ready g s) {l r : Wo
   obtain ⟨t,run,query,pc,ready,frame,x⟩ := root_packet_walk pc v c hl hr left right
   exact ⟨t,run,query,pc,ready,frame,x.x26⟩
 
-#print axioms root_packet
 end
 
 /-! The kernel reply supplies the two words at the root. The final
@@ -387,7 +386,6 @@ theorem answer (pc : s.pc = 0x6fbc) (v : Valid g) (c : Ready g s) (a : BitVec 25
   obtain ⟨t,run,done,_⟩ := answer_walk pc v c a
   exact ⟨t,run,done⟩
 
-#print axioms answer
 end
 
 /-! Run a complete owner-menu invocation when both half records have
@@ -520,6 +518,5 @@ theorem through_cached (pc : s.pc = 0x6da8) (p : Ports s) (v : Valid (args s))
     charge_charge,w.execute,evalWithAnswerFn_map,charge_charge]
   rfl
 
-#print axioms through_cached
 end
 end Alias29.U2752.Signer.Scan.Stores.Cached

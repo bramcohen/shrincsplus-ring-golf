@@ -84,8 +84,5 @@ theorem transferStep {a : Access p f s L e z h} {X : OwnerLayer (d+1) k}
   rw [yl,wr] at ok
   exact ok
 
-#print axioms coversJoin
-#print axioms transferLeaves
-#print axioms transferStep
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel.OwnerLayer
 end

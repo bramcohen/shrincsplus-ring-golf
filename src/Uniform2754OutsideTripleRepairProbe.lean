@@ -120,6 +120,5 @@ theorem cover (d : repair t k n a r) (ht : t<44) (hn : n ≤ 28)
   · simpa only [eq] using cv
   · dsimp only; rw [eq]; exact mk.2.2
 
-#print axioms cover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -26,5 +26,4 @@ theorem feed_ok (l u : List V) (e : l.length = u.length) (k s t : ℕ)
         prefixStep _ _ _ _ _ _ le_rfl le_rfl
       have q := ih (s+1) (t-(newp r l u s).length) (by omega)
       simp [d,p,a,q]
-#print axioms feed_ok
 end Uniform2754.Calls.Stream

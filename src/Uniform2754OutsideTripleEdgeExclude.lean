@@ -118,7 +118,5 @@ theorem earlyRun {k : Fin 3} {n : ℕ} {r : Ticket} {a : Bucket n} (d : deepAt 0
   have b := max64
   omega
 
-#print axioms excludedRun
-#print axioms earlyRun
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Edge

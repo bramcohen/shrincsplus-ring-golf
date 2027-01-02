@@ -58,7 +58,6 @@ theorem finiteCost (hn : 0<n) (hc : c<4)
   intro i j g p
   rw [stencilMean]
   exact last i j g p
-#print axioms finiteCost
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

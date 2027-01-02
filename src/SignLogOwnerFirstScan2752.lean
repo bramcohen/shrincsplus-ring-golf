@@ -58,6 +58,4 @@ theorem first_scan (h : Hash) (frames : PairedInventory d c s t)
   exact resume_scan h frames (l.ready hj e) (r.ready hj e)
     (scan_at hj l.child l.start x (table.left k)) (scan_at hj r.child r.start y right) (live k)
 
-#print axioms Supply.ready
-#print axioms first_scan
 end Alias29.U2752.SignerLog.Scan.TargetStages

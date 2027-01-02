@@ -107,7 +107,4 @@ theorem complete (q : Hash) (tag : Chain.Header p hdr)
   exact ⟨u,v,run,run',(same.fillAcross cold out out' eq (Cache.smallSpec _ _ _ _ _ _)
       (Cache.smallSpec _ _ _ _ _ _) md).1,pu,pv,hu,hv,lu,lv,flagA,flagB⟩
 
-#print axioms joinRun
-#print axioms call
-#print axioms complete
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.HalfPath

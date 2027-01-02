@@ -33,7 +33,4 @@ theorem contract_20 :
       (kernel p 2 0 1 : ℤ) * m + (kernel p 2 0 2 : ℤ) * T v 2 0 := by
   simp [contract,rangeThree,(h v).1,(h v).2.2]
 
-#print axioms contract_02
-#print axioms contract_11
-#print axioms contract_20
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

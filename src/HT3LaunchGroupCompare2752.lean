@@ -101,5 +101,4 @@ theorem Built.compare (b : Built m s u v w ws (2*j+1) r) (a : Waiting v j l key)
   · change (extractWord32 (z.getMem (addr j+24)) 1).zeroExtend 64 = 0
     rw [stored,(WordMem.extractWord32_replaceWord32_same _ _).2]; rfl
 
-#print axioms Built.compare
 end Alias29.U2752.HT3.Launch.Group

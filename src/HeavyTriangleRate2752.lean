@@ -52,8 +52,6 @@ theorem short_top (L : Book) (p : Fin 44) {n : ℕ} (d : ℕ) :
   unfold shortTop fastTop
   simp only [e]
 
-#print axioms short_eq
-#print axioms short_top
 end RouteDigits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

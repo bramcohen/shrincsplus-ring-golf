@@ -28,5 +28,4 @@ theorem pair_pool (P : Bool → Finset (Fin n)) (a c : Bool) (nn : ∀ v, 0 ≤ 
   rw [Nat.cast_mul,unitRate,unitRate]
   exact le_of_eq (by ring)
 
-#print axioms pair_pool
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

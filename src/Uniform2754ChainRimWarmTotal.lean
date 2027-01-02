@@ -11,20 +11,7 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
-
-
-
-
-
-
-
-
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
-
-
 
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.PackedRow.MenuDP
@@ -43,4 +30,3 @@ theorem invoice (now : Current) {unit : ℕ} (hu : 0<unit) {W : Plans}
       tableCost (planRate W) * 10^6 + dutyPrice E + 123/1000 :=
   (formula now hu due).trans (add_le_add (add_le_add (planLimit hu ck) le_rfl) le_rfl)
 
-#print axioms Adjusted.invoice

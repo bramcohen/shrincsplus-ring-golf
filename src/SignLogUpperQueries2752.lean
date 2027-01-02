@@ -85,9 +85,4 @@ theorem pair_query (u : Loaded l I p) (H : Heap) (i j d : ℕ) (hd : d < height 
   · rw [pairWord, merge_header l _ d hd internal lo hi, Atom.word, eh, ef]
   · exact (six_pair (H.leftRec i) (H.rightRec j)).trans (by rw [ex,ey] <;> rfl)
 
-#print axioms first_word
-#print axioms first_query
-#print axioms second_query
-#print axioms tip_answer
-#print axioms pair_query
 end Alias29.U2752.LogHeap.Logical.Upper

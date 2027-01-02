@@ -42,6 +42,5 @@ theorem date_transfer (h : Same (t/4) (u/4)) (e : t%4 = u%4) (proof : Date t) : 
     simp only [Node.fits,rankPrice,h.count_eq,h.count,e,h.fees]
   simpa only [Date,h.layers,e,h.next,eq] using proof
 
-#print axioms date_transfer
 end Rank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

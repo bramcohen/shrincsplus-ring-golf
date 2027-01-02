@@ -90,7 +90,4 @@ theorem RootScan.offer (f : RootScan h place d c s t u v (p::xs) q)
   · change orderedRight v = orderedRight u
     rw [orderedRight,orderedRight,bit,source,first,second]
 
-#print axioms scanFirst
-#print axioms ScanCaller.post
-#print axioms RootScan.offer
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

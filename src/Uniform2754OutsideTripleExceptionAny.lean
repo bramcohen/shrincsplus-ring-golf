@@ -82,6 +82,5 @@ theorem aggregateAny {c : ℚ} (nn : ∀ a,0 ≤ W a) (rate : remainingRates k t
   rw [clear (fun a => repair t k n a r ∧ P a) (fun _ h => h.2),
     clear (P) (fun _ h => h),mul_zero]
 
-#print axioms aggregateAny
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

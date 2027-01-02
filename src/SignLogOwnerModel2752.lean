@@ -94,7 +94,5 @@ theorem model_events {Q : Type} [Fintype Q] [DecidableEq Q]
     CapEvents 0 (model u e).rootOf (model u e).ovfOf :=
   events (model u e) hu ((ownerKit u).build (lhs e)).fits ((ownerKit u).build (rhs e)).fits
 
-#print axioms mod_root
-#print axioms model_events
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel
 end

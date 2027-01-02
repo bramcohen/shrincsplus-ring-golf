@@ -82,6 +82,5 @@ theorem earlyBound (a : Count μ q) {w : Row} (ok : OK .equal w)
   apply le_trans _ (early ok lo hi nn hz)
   exact add_le_add ((div_le_div_of_nonneg_right (a.gen hv q le_rfl) (by positivity)).trans
     (tailBound ok hi)) (add_le_add (mul_le_mul_of_nonneg_left (a.stats q le_rfl).2 ht.le) le_rfl)
-#print axioms earlyBound
 end
 end Short2755.Primary.RootGame

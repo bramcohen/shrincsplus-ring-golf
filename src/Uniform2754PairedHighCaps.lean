@@ -157,11 +157,5 @@ theorem within86 (h : SliceChecks true) :
     largeBill (during (scaled bothRate)) * 10^6 ≤ 86 :=
   four (checkedRows h) (mediumEquiv Menu.mediumDone) wideDone
 
-#print axioms within109
-#print axioms within86
-#print axioms checkedRows
-#print axioms localRows
-#print axioms four
-#print axioms three
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh.Caps

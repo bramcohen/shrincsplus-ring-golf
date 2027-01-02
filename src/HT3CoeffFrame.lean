@@ -73,7 +73,4 @@ theorem Output.keep (a : Output s f lf) (kept : Kept s t k) (lt : f < k)
     exact HT3Disclose.stored_iff.mp (a.bank d hd i hi)
   · exact earlier_triple a.triple kept.triples lt bound
 
-#print axioms earlier_triple
-#print axioms Kept.leaf
-#print axioms Output.keep
 end Alias29.U2752.Signer.HT3Coeff

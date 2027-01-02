@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {i : Fin n}
 
@@ -67,8 +66,6 @@ theorem busy_disjoint (h : Legal k x y tr) (t : ℕ) :
   intro i hi hw
   exact (pending_small h (mem_filter.mp hw).2).1 (mem_active.mp hi).2
 
-#print axioms pair_not_busy
-#print axioms pair_injective
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

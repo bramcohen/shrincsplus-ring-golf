@@ -89,6 +89,5 @@ theorem templates {H : Type} [Fintype H] [DecidableEq H] (lowTable : Low)
   intro b _ k m h i hi
   rw [shapeEq]
   exact proof _ (by unfold shape;split <;> omega) k m h i hi
-#print axioms templates
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

@@ -50,7 +50,5 @@ theorem sourceCone {a w : Path} {t g : ℕ} {f : FrameOf} (base : f.atSite 0 (w.
   · rcases q with r|r
     · exact ⟨u,v,by omega,by split <;> first | omega | contradiction⟩
     · exact ⟨u+1,by omega,by omega,by split <;> first | omega | contradiction⟩
-#print axioms sourceFresh
-#print axioms sourceCone
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

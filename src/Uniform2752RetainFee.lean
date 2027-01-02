@@ -110,7 +110,5 @@ theorem response_fee (q : ℕ) (d : Fin 4) (m v : Mask) (K j b c p l : ℕ) :
   push_cast
   ring
 
-#print axioms response_fee
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

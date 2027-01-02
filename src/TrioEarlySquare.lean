@@ -53,8 +53,6 @@ theorem commonSecond (S : Finset I) (f : I → X → ℚ) (t : ℚ)
   simp only [pow_two,sum_mul,mul_sum,umean_sum]
   exact (sum_le_sum fun i hi => sum_le_sum (pt i hi)).trans
     (by simp [nsmul_eq_mul,mul_assoc])
-#print axioms squareSum
-#print axioms commonSecond
 end Early
 end Window
 end

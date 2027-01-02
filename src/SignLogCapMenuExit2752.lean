@@ -115,13 +115,9 @@ theorem finishPrefix (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image p c
   obtain ⟨t,run,done⟩ := finishUnit q site hc r
   exact ⟨t,run.prefixRun,done⟩
 
-#print axioms finishUnit
-
 theorem finishPrefix (q : Hash) (site : OwnerMenu.Site p) (hc : CodeAt image p code) (r : Returned s p f a n) :
     ∃ t, Prefix SignerLog.image q ownerStop s t (cost s a n) ∧ Done s t p f a n := by
   obtain ⟨t,run,done⟩ := finishUnit q site hc r
   exact ⟨t,run.prefixRun,done⟩
 
-#print axioms finishPrefix
-#print axioms finishPrefix
 end Alias29.U2752.Signer.OwnerTip.Installed

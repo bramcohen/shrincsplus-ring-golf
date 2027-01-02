@@ -45,5 +45,4 @@ theorem parityDigit_eq (g : List Bool → Pattern)
   simp only [parityDigit,parityRead_digit g hg c f i hc,polar_sub,poolPoly_coeff,kernel,
     Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
 
-#print axioms parityDigit_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

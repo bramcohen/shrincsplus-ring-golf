@@ -38,6 +38,5 @@ theorem endTicketEq (h : FullFits 7 g w) (hp : weight g u 7 p ≠ 0) (l m : Mask
   funext v a
   simp_rw [Y,shortPrice _ _ _ _ _ hp (clipped h) lim]
   exact ticketEq u 7 w.k (load p) l v m (V a)
-#print axioms endTicketEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty

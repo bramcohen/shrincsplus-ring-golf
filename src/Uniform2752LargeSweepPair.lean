@@ -62,6 +62,5 @@ theorem physical_pair (p : Path) (s dst : ℕ) (roots : Finset ℕ) (guard : Boo
     have lt : t+1 < s := ((o t).support h).1
     rw [priorRate,if_pos (show (o t).lag+1 ≤ s by change s-(t+1)+1 ≤ s; omega),show s-((o t).lag+1) = t by change s-(s-(t+1)+1)=t; omega]
 
-#print axioms physical_pair
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

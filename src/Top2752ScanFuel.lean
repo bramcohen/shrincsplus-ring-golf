@@ -134,11 +134,4 @@ theorem nextP_fuel (j : Nat) (sl sr : Shape) (x : Half) (k : Nat) :
       fillP j (nextP T sl) (nextP T sr) (sl.cap + sr.cap) x :=
   fillP_fuel T j sl sr _ x (by unfold room; omega) k
 
-#print axioms pathInv_true
-#print axioms nextP_full
-#print axioms nextP_grows
-#print axioms fillP_succ
-#print axioms fillP_fuel
-#print axioms nextP_fuel
-
 end Alias29.U2752.Top

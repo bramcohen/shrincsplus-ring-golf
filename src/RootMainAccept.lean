@@ -55,6 +55,5 @@ theorem fresh (oth : ProbComp Bool) (t : List Digest) :
   apply expectedValue_mono
   intro b
   cases b <;> simp [cov,R,params]
-#print axioms fresh
 end
 end Short2755.Primary.RootGame.Counter92

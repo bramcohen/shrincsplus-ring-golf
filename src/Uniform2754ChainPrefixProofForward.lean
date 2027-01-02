@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Coarse
 variable {u b : ℕ} {g : Fin n → Status} {w : Window}
 
@@ -81,7 +80,6 @@ theorem cheap (i j : Bool) (h : Tracks b g w) {P : Price} {L : Local (Fin n)}
   simp only [Fintype.card_fin] at z ⊢
   exact congrArg (· / _) z
 
-#print axioms cheap
 end Mixed.Coarse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

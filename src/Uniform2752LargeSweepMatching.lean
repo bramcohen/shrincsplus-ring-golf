@@ -56,6 +56,5 @@ theorem matching_bound (vs : List (Root X)) (b : X → ℚ) (hb : ∀ x, 0 ≤ b
     matchingSum vs (plain b) R ≤ (vs.map Root.H).prod * plain (finalBase vs b) R := by
   simpa only [one_mul] using matching_aux vs b hb ok R 1 zero_le_one (plain b) (fun _ => by simp)
 
-#print axioms matching_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

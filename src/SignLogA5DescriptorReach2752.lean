@@ -262,5 +262,4 @@ theorem bucketContext {P : MachineState → Prop} {a b e w y z : MachineState} {
   exact empty path now scan moved keep sound ((ctx.reach path).empty now scan moved)
 end
 
-#print axioms bucketContext
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

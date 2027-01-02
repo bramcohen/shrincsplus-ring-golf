@@ -98,8 +98,6 @@ theorem rankSite (w : Ticket) (c : Col) :
           show Event.turn (finishColumn k w c) i=Event.turn w i from paintTurn k w _ c hi]
       simp [carry,walk,travel,show i<p.val+1+g by omega]
   exact stable _ le_rfl
-#print axioms rankSeparation
-#print axioms rankSite
 
 theorem shadowStart (w : Ticket) :
     (carry k x p g w).site (p.val+1)=(Event.path k x).site (p.val+1) := by
@@ -162,6 +160,5 @@ theorem shadowPrice {H : Ticket → Prop} (free : Exposed k (p.val+1+g) H)
   refine div_le_div_of_nonneg_right ?_ (Nat.cast_nonneg _)
   exact le_trans (mul_le_mul_of_nonneg_right cost (by positivity))
     (le_of_eq (by unfold endRate;ring))
-#print axioms shadowPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

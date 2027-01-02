@@ -39,7 +39,5 @@ def localDrop {d : ℕ} (nn : ∀ a, 0 ≤ W a)
   base _ := le_rfl
   row ok e he b l h hit := poolRow nn ok (rate e he b l h hit)
 
-#print axioms localDrop
-#print axioms localHalf
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -98,8 +98,4 @@ theorem prior (h : Prefix z tree ys l i) (old : PairWrite.need l i ≤ k) (y : N
   · rw [if_neg (by omega)]
     exact ready
 
-#print axioms Control.keep
-#print axioms Frame.trans
-#print axioms Frame.pairs
-#print axioms prior
 end Alias29.U2752.Verifier.Absorb

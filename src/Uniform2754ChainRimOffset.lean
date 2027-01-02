@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts.Offset
 variable {g : H → Status} {r : H → Run}
 
-
 def used (w : ℕ) (g : H → Status) (r : H → Run) := (entered g r ∩ layer w 3 g).card
 def spent (w : ℕ) (g : H → Status) (r : H → Run) := (entered g r ∩ marks w 3 g).card
 abbrev Trace := ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℚ
@@ -71,8 +70,6 @@ theorem byMarks (b : Fin 11) (h : Well b.val g) (m : Mask) (u k : ℕ)
     exact sub (by rw [←(mem_filter.mp hr).2];exact member (validRow b h m ok))
   rw [off,zero_mul]
 
-
-
 theorem markExpand (g : H → Status) (u b : ℕ) (f : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ) :
     byCount g u b f =
       ∑ x ∈ (layer b 2 g).powerset,charge g u b x *
@@ -123,7 +120,6 @@ theorem markExpand (g : H → Status) (u b : ℕ) (f : ℕ → ℕ → ℕ → �
   unfold charge
   rw [prod_union xyz,prod_union yz]
   ring
-
 
 def planned (S : Marked) (n : ℕ) (rate : ℚ) (f : ℕ → ℕ → ℕ → ℕ → ℕ → ℚ) :=
   dualScan S.base.two S.two fun i p =>
@@ -236,8 +232,6 @@ theorem finishBound (hu : Width u) (b : Fin 11) (h : Well b.val g) (m : Mask) (k
   split
   · exact le_max_left ..
   exact le_rfl
-
-
 
 end Cohorts.Offset
 end Seam.PhysicalSum.Bands

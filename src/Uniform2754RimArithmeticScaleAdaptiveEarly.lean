@@ -16,5 +16,4 @@ theorem early_transfer (n : ℕ) (hn : n ≤ 78) (L : Moments)
     transfer c h = (run n 179 earlyRoutes L c h : ℚ) / Cap.denominator n h :=
   transfer_radius n hn earlyRoutes earlyRoutes_ok early_charged L e c h hc
 
-#print axioms early_transfer
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive

@@ -32,5 +32,4 @@ theorem packed_bij (n : ℕ) : Function.Bijective (packed n) := by
     have e := join_inj (List.ofFn a) (List.ofFn b) (by simp) (congrArg Fin.val h)
     exact List.ofFn_injective e
   · simp [Fintype.card_fun,pow_mul]
-#print axioms packed_bij
 end Alias29.U2754.Images

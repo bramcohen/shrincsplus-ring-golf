@@ -28,7 +28,6 @@ set_option maxRecDepth 18000
 set_option maxHeartbeats 1800000
 attribute [local irreducible] footprint seed message
 
-
 open LogRows.Orders
 open LogRows.Orders.UpperModel (Inputs Atom number)
 open Signer.Scan.Attached (Layer)
@@ -112,8 +111,5 @@ theorem upper_read (hdr : Header D (UpperModel.index k) p (digit p (UpperModel.i
   let y := (LogRows.place (LogRows.R D (UpperModel.index k).val p)).install u v
   exact (LogRows.extend_read y d.val).trans ((LogRows.place (LogRows.R D (UpperModel.index k).val p)).fresh u v d)
 
-#print axioms HTReady.loss
-#print axioms UpperAt.works
-#print axioms upper_read
 end Alias29.U2752.InstalledRows
 end

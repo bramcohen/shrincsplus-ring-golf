@@ -68,8 +68,4 @@ theorem fromEndpoint (c h : ℕ) (hc : c+h ≤ 78) (n : ℤ) (d : ℕ)
   rw [div_le_div_iff₀ (by exact_mod_cast hd) (by exact_mod_cast hb)]
   exact_mod_cast hn
 
-#print axioms roundingChecked
-#print axioms endpoint_rounding
-#print axioms endpoint_le
-#print axioms fromEndpoint
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

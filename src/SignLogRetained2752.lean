@@ -91,10 +91,5 @@ theorem Front.retained {x : Paid} {a b d w u z s t i : MachineState} {y : ℕ}
   · rw [idx]
     exact uniq
 
-#print axioms Paid.n_eq
-#print axioms Paid.salt_eq
-#print axioms Paid.reply_eq
-#print axioms Paid.acceptedAt
-#print axioms Front.retained
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

@@ -76,7 +76,5 @@ theorem KeptHead.foldRuns (head : KeptHead r) (low : r.lowerTables Y)
   obtain ⟨X,cell,step⟩ := runs.move hd buf k hk
   exact ⟨X,cell,step.filled (by omega)⟩
 
-#print axioms KeptHead.plainRuns
-#print axioms KeptHead.foldRuns
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

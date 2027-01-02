@@ -52,7 +52,6 @@ theorem geometricOpen (j : ℕ) (M : PooledRows.Cell → ℕ → ℚ)
     (fun t ht => (le_div_iff₀ (by positivity : (0:ℚ) < 134^t)).mpr (upper t ht))
     (simplePrice A) (fun g _ => by unfold simplePrice; positivity)
     (fun g _ d _ => simpleBound A nn g d)
-#print axioms geometricOpen
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

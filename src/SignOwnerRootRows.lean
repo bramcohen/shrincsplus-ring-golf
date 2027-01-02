@@ -109,8 +109,4 @@ theorem compare (pc : s.pc = atPC h 324) (w : Cursor s l r (k+1)) :
   rw [keep .x17 (by decide),keep .x18 (by decide),x,y]
   exact ⟨left,right⟩
 
-#print axioms enter
-#print axioms next_row
-#print axioms exhausted_rows
-#print axioms compare
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch

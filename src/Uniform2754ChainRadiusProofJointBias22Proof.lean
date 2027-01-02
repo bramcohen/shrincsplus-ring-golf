@@ -93,7 +93,6 @@ theorem unitBias22 (k e : ℕ) (v : Bool) (h : populationSize k (amounts k e) = 
   rw [packBias22,_root_.Alias29.Radix.recover _ _ _ _ (Paired.indexBound _ _ _ _ _) bound 8 hi]
   simp only [markedPrice22,Paired.recoverWhole _ _ _ _ _ _ _ _ hi,_root_.Alias29.Radix.atDegree,scalePack22,sum_mul]
   rw [sum_comm]
-#print axioms unitBias22
 end Joint
 end LatePair
 end Duty

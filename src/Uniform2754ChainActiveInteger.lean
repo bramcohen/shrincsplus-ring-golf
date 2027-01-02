@@ -66,7 +66,5 @@ theorem totalEq (u b : ℕ) (s : H → Kind) (P : Finset H)
     simp [Int.cast_sum,sweepCast,sweepEq,Nat.cast_sum]
   exact_mod_cast h
 
-#print axioms signedEq
-#print axioms totalEq
 end
 end Uniform2754.ChainActive

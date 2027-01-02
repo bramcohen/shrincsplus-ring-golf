@@ -84,7 +84,6 @@ theorem remainingTotal (choose : Ordinary2754.Guide) {x y deep : ℚ}
   simp only [List.mem_cons,List.not_mem_nil]
   omega
 
-#print axioms remainingTotal
 end ClosedHigh
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ledger2754

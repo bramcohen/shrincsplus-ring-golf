@@ -133,14 +133,5 @@ theorem commonTable (base : ResultLeaf l h s t seed tree g j) :
   exact tableTransfer (via_agree via' hn via ac' ac init).ends
     (fun d hd => via.bit d (Nat.zero_le _) hd)
 
-#print axioms join129
-#print axioms tableAt
-#print axioms ActiveEnds
-#print axioms CommonEnds
-
-#print axioms joinRead
-#print axioms ActiveEnds.last
-#print axioms tableTransfer
-#print axioms commonTable
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

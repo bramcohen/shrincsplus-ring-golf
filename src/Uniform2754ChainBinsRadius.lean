@@ -45,6 +45,5 @@ theorem scalarCheck (u b cut : ℕ) (z : ℕ → ℕ → ℚ) (hd : 1 ≤ d)
   intro s hs i _
   exact cover hd nt cap (radius s hs) i
 
-#print axioms scalarCheck
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

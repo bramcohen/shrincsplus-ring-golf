@@ -53,5 +53,4 @@ theorem Slots.deep (a : Slots (AtDepth L c depth) s) (lo : 2 ≤ i)
   rw [level,ChildrenAt,links]
   exact ⟨left.extend i,right.extend i⟩
 
-#print axioms Slots.deep
 end Alias29.U2752.LogCap.OwnerWalk

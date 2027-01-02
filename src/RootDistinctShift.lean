@@ -71,9 +71,5 @@ theorem control {w : ℚ} (wl : Zm ≤ w) (wu : w ≤ Z) (t : Fin 3) :
 theorem duration (w : Row) (hw : w ∈ tightTable) : 2^40 + w.cap ≤ 1200000000000 := by
   simp [tightTable] at hw
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
-#print axioms increase
-#print axioms decrease
-#print axioms control
-#print axioms duration
 end
 end Short2755.Primary.RootGame.Distinct

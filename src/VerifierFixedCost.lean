@@ -103,8 +103,4 @@ theorem Within.bound {b : Bytes 2752} {m j c : Nat} (a : Within b 143 m j c) :
     and_false, if_false, Nat.add_zero] at steps price
   exact ⟨top, steps, price⟩
 
-#print axioms total
-#print axioms initial
-#print axioms Within.advance
-#print axioms Within.bound
 end Alias29.U2752.Verifier.FixedLoop

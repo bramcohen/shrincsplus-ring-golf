@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 namespace Credit
 variable {S : Finset Seed} {r : Run} {c : Credit}
@@ -47,8 +46,6 @@ theorem heldLater (h : holds w 32 S c) (k : c.hot=false) : holds w 36 S c := by
   | center => contradiction
   | gone _ _ => exact ⟨h.1.trans (by decide),h.2⟩
   | pin _ _ _ => exact ⟨h.1,h.2.1.trans (by decide),h.2.2⟩
-#print axioms departedEmpty
-#print axioms markedEmpty
 end Credit
 end Coins
 end

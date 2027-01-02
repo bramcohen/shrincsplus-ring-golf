@@ -17,6 +17,4 @@ def a := 75187001146672229008608031147086504243851490652149765768765440
 def b := 5338917506952318531738535634985393218698453593017085591576576
 theorem early : fee false = a := by decide +kernel
 theorem late : fee true = b := by decide +kernel
-#print axioms early
-#print axioms late
 end RadiusMini.Fee

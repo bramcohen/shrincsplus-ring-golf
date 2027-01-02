@@ -66,6 +66,4 @@ theorem fromFields (entry : LayerDraw.Input s l p) (d : LayerDraw.Decoded s t l 
   · exact fun i hi => (keep i hi 8 (by decide)).trans (words bounds hi).2.1
   · exact fun i hi => (keep i hi 16 (by decide)).trans (words bounds hi).2.2
 
-#print axioms shape
-#print axioms fromFields
 end Alias29.U2752.Verifier.Plain

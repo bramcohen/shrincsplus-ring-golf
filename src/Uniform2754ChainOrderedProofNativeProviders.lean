@@ -11,17 +11,12 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
-
 
 open Census.Packed
 
 namespace Invoice
 open Census (Group Tick)
-
 
 def head (a q : ℕ) : List Group := if q=1 then [] else [(a,q)]
 def band (a d : ℕ) (h : List Group) : List Group := h ++ List.replicate (d-h.length) (a,1)
@@ -83,7 +78,6 @@ theorem rawLen (ok : Allowed w v n s t) : (raw s t).length=n := by
   have e3 := heads ok (i:=3) (by decide) 2
   simp only [raw,band,List.length_append,List.length_replicate]
   omega
-#print axioms rawEq
 end Invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending
@@ -99,17 +93,12 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
-
 
 open Census.Packed
 
 namespace Invoice
 open Census (Group Tick)
-
 
 def badges (t : ℕ) := if t=0 then 0 else 1
 def strip (f : Group → Tick) (a D K : ℕ) :=
@@ -187,7 +176,6 @@ theorem bandLE {g f : Group → Tick} {a d D K : ℕ} {s : List Group}
   intro i hi
   obtain ⟨x,hx,rfl⟩ := List.mem_map.mp hi
   exact thr (own _) (price x hx)
-#print axioms bandLE
 end Invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending
@@ -203,17 +191,12 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
-
 
 open Census.Packed
 
 namespace Invoice
 open Census (Group Tick)
-
 
 def shape (f : Group → Tick) (n : ℕ) (w : Window) (o : Bool) (a c : ℕ) : List Tick :=
   let z := min (w.y+w.z) (n-w.x-(max a c))
@@ -314,7 +297,6 @@ theorem Cert.fineBill (H : Cert p b) :
   have h := Census.chargeLe 2048 (2^72) 0 p (period p) j (Census.grouped b.val true) (raw s t)
   rw [rawLen ok] at h
   exact h.trans (Nat.cast_le.mpr (ticksLE _ (H.shapeLE hj ok) j 0 0))
-#print axioms Cert.fineBill
 end Invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending
@@ -330,17 +312,12 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
-
 
 open Census.Packed
 
 namespace Invoice
 open Census (Group Tick)
-
 
 def width (p : Fin 44) := (Bundle (2^72) p 1).log2 + 1 + 13*28
 def charge (t : Tick) := t.idle+t.fresh+t.joins+t.select
@@ -392,7 +369,6 @@ theorem Cert.packedBill (H : Cert p b) (hi : n≤28) {r : ℕ} (hw : w.x+w.y+w.z
   intro m a c hc R
   simp only [bill,flagged,denominator,packed,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
   exact le_rfl
-#print axioms Cert.packedBill
 end Invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

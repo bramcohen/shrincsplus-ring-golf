@@ -75,8 +75,5 @@ theorem released {b : Bool} (lo : s ≤ j) (hc : c ≤ 1)
     cases r : w.dir s <;> simp [r,Sibling,Geometry.same,step] at start ⊢ <;> omega
   exact d
 
-#print axioms narrow
-#print axioms wide
-#print axioms released
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Mandatory

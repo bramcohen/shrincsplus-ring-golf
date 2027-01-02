@@ -25,6 +25,5 @@ theorem central_run {X : Type} [Fintype X] [DecidableEq X] (p : X → Path)
   simp only [Run.atSlot] at live ⊢
   split_ifs at live ⊢ <;> simp_all only [Event.live,Event.central,Bool.false_eq_true]
 
-#print axioms central_run
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

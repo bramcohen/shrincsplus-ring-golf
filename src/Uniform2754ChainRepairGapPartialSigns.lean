@@ -59,7 +59,6 @@ theorem signedPartial (b : Fin 11) (c : ℕ) (d : Mask) (q : Fin n → Choice)
   refine sum_congr rfl fun x _ => ?_
   rw [prod_mul_distrib,prod_comm (s:=univ) (t:=univ)]
   simp only [clearAt,orientation,Masks.allProduct,R]
-#print axioms signedPartial
 end Single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

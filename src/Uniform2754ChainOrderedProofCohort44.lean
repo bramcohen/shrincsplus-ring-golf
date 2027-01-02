@@ -19,7 +19,6 @@ variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
 open Reentry.Partial Reentry.Paired
 variable {p : Fin 44} {d : ℕ} {S : Finset Ticket}
 
-
 namespace Close
 open Reentry.Uniform2754.HighSource.Return.OrbitBill
 
@@ -125,7 +124,6 @@ theorem reindex (v : Population k n p.val x) (lo : 40≤p.val)
     exact (batchInner v h).le
   rintro a c y ⟨u,_,z⟩ ⟨w,_,q⟩
   exact uniqueMarks (u.trans w.symm) (z.symm.trans q)
-#print axioms reindex
 
 def basket44 (p : Fin 44) (d : ℕ) (B : Multiset Rates) :=
   ∑ g ∈ templates (span p.val) d,
@@ -143,7 +141,6 @@ theorem folded (A : Finset (Fin n)) (W : Fin n → Rates) :
 
 def cohort44 (p : Fin 44) (d : ℕ) (v : Population k n p.val x) :=
   inventory univ (active v 44 d) (rates44 v)
-
 
 def allBaskets (p : Fin 44) (v : Population k n p.val x) :=
   ∑ d∈Icc 3 n,basket44 p d (cohort44 p d v)
@@ -183,7 +180,6 @@ theorem direct44 (k : Fin 3) (i : Fin 28) (lo : 40≤p.val) :
   intro H _
   dsimp only
   exact mul_le_mul_of_nonneg_left (bySize _ lo) (probNN _)
-#print axioms direct44
 end Close
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -369,8 +365,6 @@ theorem rateExact (x : Ticket) (v : Rich k j) (hj : j < 44) :
     intro w
     split <;> norm_num
 
-
-#print axioms rateExact
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

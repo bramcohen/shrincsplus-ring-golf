@@ -119,7 +119,4 @@ theorem by_round (G : ℕ → ℝ) (h : Monotone G) :
     show (2*n+1+1+1)/2 = n+1 by omega, show 2*n/2 = n by omega, sub_self, zero_mul, add_zero]
   exact mul_le_mul_of_nonneg_left (tail_le n (mem_range.mp hn)) (sub_nonneg.mpr (h n.le_succ))
 
-#print axioms root_row
-#print axioms tail_le
-#print axioms by_round
 end Uniform2752.Top.RootRead

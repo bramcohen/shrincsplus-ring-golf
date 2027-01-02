@@ -102,8 +102,5 @@ theorem joint (Z : Finset I) (a : I → End) (b : End) (y : Site) :
   rw [eq]
   exact positive _ _ _
 
-#print axioms joint
-#print axioms stable
-#print axioms card
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Length.Minimal

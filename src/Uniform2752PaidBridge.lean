@@ -213,10 +213,6 @@ structure PaidFacts2 (cj : RunJob s m D mark visit) (T : Tariff) (V : ℕ → �
   /-- the one-visit price, averaged over the tables of an admissible prefix, fits the next value -/
   paid : (access2 cj).Paid (loopAt T mark visit m s D) V
 
-#print axioms visit_eq_attempt
-#print axioms next_paid
-#print axioms next_counters
-#print axioms access2_start
 namespace PaidFacts2
 variable {cj : RunJob s m D mark visit} {T : Tariff} {V : ℕ → ℕ → St → ℝ}
 
@@ -255,10 +251,5 @@ theorem bound (F : PaidFacts2 cj T V) (loaded : Loaded s m) (len : 2^25 ≤ 2^64
 
 end PaidFacts2
 
-#print axioms visit_eq_attempt
-#print axioms next_paid
-#print axioms next_counters
-#print axioms access2_start
-#print axioms PaidFacts2.moves
 end
 end Uniform2752.GiveUp

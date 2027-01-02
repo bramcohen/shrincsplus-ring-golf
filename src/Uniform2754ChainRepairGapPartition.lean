@@ -61,6 +61,5 @@ theorem partialPartition (hc : c<4) {P : Occurrence}
   unfold G
   rw [←sum_filter]
   exact sum_le_sum_of_subset_of_nonneg (fun _ h => (mem_filter.mp h).2) (fun _ _ _ => nn _)
-#print axioms partialPartition
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

@@ -26,7 +26,6 @@ theorem rate_eq : Sums.rate = combined := by
     Sums.fast, Gather.fast, Sums.points, Gather.points, scan_eq, wrap_eq]
   rfl
 
-
 theorem test_eq : Sums.test = poolColumn := by
   funext T f d i o
   simp only [Sums.test, poolColumn, rate_eq]

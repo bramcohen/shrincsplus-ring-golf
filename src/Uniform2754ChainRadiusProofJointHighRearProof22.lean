@@ -132,7 +132,6 @@ theorem extraRear (m : Fin 16) (p e a j : ℕ) (he : e ≤ 12) (ha : a ≤ e) (h
   dsimp only at eq
   rw [eq]
   rfl
-#print axioms extraRear
 end Long
 end Joint
 end LatePair

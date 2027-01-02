@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired
 variable {b c : ℕ} {g h : Fin n → Status} {T : Finset (Fin n)}
@@ -61,7 +60,6 @@ theorem Change.count (q : Change b c g h T) :
   have y := fit 2 (by decide)
   unfold mid high
   omega
-#print axioms Change.count
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

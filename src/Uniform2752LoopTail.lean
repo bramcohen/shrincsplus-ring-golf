@@ -153,9 +153,5 @@ theorem gives_up_le (s : MachineState) (J : Job Pl Out) (m : Message) {fuel slot
     (fun h _ => rates h) (fun h _ => reads h)
     (fun h hb => ⟨trivial, by rw [evalWithAnswerFn_bind] at hb; exact hb⟩)
 
-#print axioms query_index
-#print axioms local_loop
-#print axioms event_le_loop
-#print axioms gives_up_le
 end
 end Uniform2752.Loop

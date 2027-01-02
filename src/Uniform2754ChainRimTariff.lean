@@ -17,7 +17,6 @@ open Wide.History2754.Witness.Repeated
 variable (d : Fin 4) (root : (D ↪ H) → Option H) (score : (D ↪ H) → H → ℕ)
     (A B : Chart) (y : Named D A.D B.D r b) (u : ℕ) (g : H → Status) (j : H)
 
-
 def promised (a : ℚ) (co : Bool → ℚ) : Prop :=
   (∀ t ∈ visits A (Assignment.front r b y).2 j,j ∈ firstOwners r b y ∨ t ≠ none) ∧
   Bounded (fun flag => ∑ t ∈ visits A (Assignment.front r b y).2 j,
@@ -85,10 +84,5 @@ theorem freshLate (off : j ∉ firstOwners r b y)
   have x := freshCap _ w u (status g r b j) _ (lateOnly d root score A B y u g j off e i l ok) price f
   exact ⟨x.1,x.2.trans_eq (by ring)⟩
 
-#print axioms promisedFirst
-#print axioms promisedEarly
-#print axioms pairedQuote
-#print axioms nonsharedLate
-#print axioms freshLate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

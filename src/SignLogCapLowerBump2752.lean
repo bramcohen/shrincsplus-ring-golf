@@ -50,7 +50,4 @@ theorem bump_total (a : Account) (lo : 2 ≤ i) (hi : i < count l) :
   rw [if_pos (pair_mem lo hi)] at eq
   exact eq
 
-#print axioms Valid.bump_one
-#print axioms bump_sum
-#print axioms bump_total
 end Alias29.U2752.LogHeap.Meter.Account

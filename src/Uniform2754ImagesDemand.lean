@@ -44,6 +44,5 @@ theorem costPrivate (a : Both w) (z : Answers × Answers) (t : ℕ)
   unfold sideTape
   simp only [show (2:ℕ)-1 = 1 by decide,costSide]
   rfl
-#print axioms costPrivate
 end
 end Uniform2754.Calls.Wire.Opening

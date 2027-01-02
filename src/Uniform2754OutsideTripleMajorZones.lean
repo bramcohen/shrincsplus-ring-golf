@@ -75,7 +75,5 @@ theorem edge_cost {i : ℕ} {x : ℤ} {b : Fin 17} (lo : 4 ≤ i) (hi : i < 10)
     omega
   exact span_cost lo hi h e
 
-#print axioms internal
-#print axioms adjacent
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Major

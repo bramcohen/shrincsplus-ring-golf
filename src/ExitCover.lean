@@ -88,7 +88,4 @@ theorem fromSlices (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ)
   · intro w hw
     obtain ⟨hb,hm,ht,hi,hc⟩ := inputs w hw
     exact (fits hw hb hm ht hi hc).2
-#print axioms caps
-#print axioms fits
-#print axioms fromSlices
 end Short2755.Primary.Exit

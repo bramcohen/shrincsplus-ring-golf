@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 variable {j : ℕ} {i : Fin 63} {J : Type} [DecidableEq J] (F : Roster n k j i J)
 open AnyCut.Grouped
@@ -32,7 +31,6 @@ theorem sweep (d : Tariff F) (T : Finset Layout) (sub : ∀ z,key F z∈T)
     (fun s => A*markers (geom F s) o) (fun s _ => matchKey F s) ho nn hx nz
     (fun s _ => (source F d s).pieces (matchKey F s) ha ho roll)).trans (le_of_eq ?_)
   simp only [cost,mul_sum,mul_assoc]
-#print axioms sweep
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

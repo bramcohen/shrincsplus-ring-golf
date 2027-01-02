@@ -71,7 +71,5 @@ theorem success (s : S) (n : ℕ) (h : 0 < umean D (now get e s (fun _ _ => 1)))
   | some _ => exact le_rfl
   | none => exact (play_unit get e next (next s d) n).1
 
-#print axioms retry
-#print axioms play_unit
 end
 end Short2755.Primary.RootGame.CountCert.Loop

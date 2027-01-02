@@ -54,7 +54,4 @@ theorem refused (pc : s.pc = l.pc 22) (four : s.getReg .x10 = 4)
   have last : Steps image u 4 4 t := .step (branch_new pos) step run
   exact ⟨t,pre.trans last,out.back,out.zero,out.stack.trans f.state,out.mem.trans f.mem⟩
 
-#print axioms miss
-#print axioms empty_debit
-#print axioms refused
 end Alias29.U2752.LogCap.OwnerWalk

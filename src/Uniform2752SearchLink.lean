@@ -69,5 +69,4 @@ theorem search_link {l c : ℕ} (hl : l < 4) (hc : c < newCT l) {fail_prob : ℚ
     `Tail.paths` gives Segment/Path per visit; the attempt-failure probability above multiplies
     over <= slots attempts (union bound). -/
 
-#print axioms search_link
 end Uniform2752.Draft

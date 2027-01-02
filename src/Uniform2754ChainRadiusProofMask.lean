@@ -72,7 +72,6 @@ theorem payMask (u : ℕ) {x : Summary8}
   rw [otherZero u ∅ hx (fun z => eq (by rw [z];rfl)),zero_mul]
   positivity
 
-
 theorem codesSupported (freq : Code → ℕ) (cs : List Code) (z : ℕ) :
     codesBill freq cs (fun x => if x.1 .count=0 then z else 0) = z := by
   have gone (bs : List Code) : codesBill freq bs (fun _ => 0) = 0 := by
@@ -103,7 +102,6 @@ theorem pilotSum (u : ℕ) :
   rw [codesSupported] at bound
   simpa only [Nat.cast_pow,Nat.cast_ofNat,catalogue] using bound
 
-#print axioms pilotSum
 end Pilot
 end Duty
 end

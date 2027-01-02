@@ -78,6 +78,5 @@ theorem earlierCap (hi : layer i = 0) : fullEarlier lawTrim i B R ≤ countMax i
   apply (sum_le_sum (s:=univ) (fun x _ => sum_le_sum (s:=univ) (fun y _ => upper x y))).trans
   simp only [←sum_mul,←mul_sum,c,sum_boole,filter_mem_eq_inter,univ_inter,←pow_two,countMax]
   exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) (Nat.cast_le.mpr (supportCount i B R hi)) 2) hd.le
-#print axioms earlierCap
 end
 end Short2755.Primary.TrioCross

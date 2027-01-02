@@ -79,6 +79,5 @@ theorem clusterLocal (supported : S.Supported k r W) (pre : ∀ i, ∀ s∈S.tim
       can ⟨update a i x,nz,by simpa only [update_self] using hx⟩ : W (update a i x) = 0).le
   exact le_rfl
 
-#print axioms clusterLocal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Schedule

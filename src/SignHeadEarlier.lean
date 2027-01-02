@@ -59,8 +59,4 @@ theorem earlier_of_bounds (w : HeadTrail pr) (k : Fin 4)
     rw [mark_capacity_all k _ (by cases l <;> simp only [fieldOf] <;> omega) (field_le_last l hj)]
     exact src l j hj
 
-#print axioms guard_capacity
-#print axioms last_capacity
-#print axioms mark_capacity_all
-#print axioms earlier_of_bounds
 end Alias29.U2752.Signer.Scan.Attached.Route.HeadTrail

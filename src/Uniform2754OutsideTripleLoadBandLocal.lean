@@ -33,7 +33,6 @@ def localHalfQ {Q : ℕ} {lo hi : ℕ} (nn : ∀ a, 0 ≤ W a)
   base _ := le_rfl
   row ok e he b l h hit := poolRowQ nn ok (rate e he b l h hit)
 
-
 def cost25 : NearCost 25 (1/64) where
   fee := load25Fee
   finish := load25Done
@@ -47,7 +46,5 @@ theorem near25 (nn : ∀ a, 0 ≤ W a) (P : LoadBand 25 k t r W 0 12)
     mass W (fun a => repair t k n a r) ≤ 1/64*P.C [] :=
   loadNear cost25 nn P ht hn
 
-#print axioms near25
-#print axioms localHalfQ
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -75,6 +75,5 @@ theorem prefix_bound (vs : List (Contact S L X)) (s : S) (A : Finset X)
     rw [sum_comm]
     exact sum_le_sum fun x hx => part (some x) (A.erase x) _ (v.forced s x) (ok.2.2 x hx)
 
-#print axioms prefix_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

@@ -113,7 +113,5 @@ theorem inject : Function.Injective (fun i : Alias => pack (limbs i)) := by
 
 def aliasEquiv : Alias ≃ Location :=
   Equiv.ofBijective _ ((Fintype.bijective_iff_injective_and_card _).mpr ⟨inject,number⟩)
-#print axioms aliasEquiv
-#print axioms read
 end
 end Short2755.Primary.RootGame.FitsCert

@@ -52,6 +52,5 @@ theorem physical_feasible (k : Fin 3) (a : Bucket q) (r : Ticket)
   · rw [hc,hh,hm,count_balance]
     exact Nat.le_add_right _ _
 
-#print axioms physical_feasible
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

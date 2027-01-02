@@ -90,13 +90,5 @@ theorem OutsideEq.answer {p : Place} (eq : OutsideEq h g) (port : Port s)
   · rw [Alias29.U2752.SignerLog.Scan.TargetStages.Packets.w1,query_word 1 le_rfl words (by decide)]
     exact deep
 
-#print axioms FixedStamp.trans
-#print axioms FixedStamp.weaken
-#print axioms FixedStamp.refl
-#print axioms FixedStamp.ordinary
-#print axioms FixedStamp.steps
-#print axioms deepRange
-#print axioms deepOutside
-#print axioms OutsideEq.answer
 end Alias29.U2752.Signer.Scan.RingRows
 end

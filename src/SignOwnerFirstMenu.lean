@@ -114,8 +114,4 @@ theorem first_menu (q : Hash) (a : Menu.Parameters s) (pc : s.pc = 0x69cc)
   rintro u ⟨w,r⟩
   exact ⟨0,.next (v.resume r)⟩
 
-#print axioms to_tip
-#print axioms from_ring
-#print axioms first_menu
-
 end Alias29.U2752.Signer.Scan.Stores.Owner

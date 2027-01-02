@@ -25,7 +25,5 @@ theorem tightTotal (choose : Ordinary2754.Guide) {x y deep : ℚ}
   · subst q; exact replay16
   exact l q lo hi b a
 
-#print axioms tightTotal
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ledger2754

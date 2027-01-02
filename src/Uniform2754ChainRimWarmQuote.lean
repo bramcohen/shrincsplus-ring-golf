@@ -11,10 +11,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial ChainRim.PackedRow
-
-
 
 def bill (c : Cell) (q : ℕ) (d : Fin 4) (m v : Mask) (s : Selection) :=
   run c.ctx q c.limit c.withheldCount c.debits d m v s

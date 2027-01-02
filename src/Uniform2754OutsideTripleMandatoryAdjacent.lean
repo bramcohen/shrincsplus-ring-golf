@@ -53,6 +53,5 @@ theorem immediate (anchor : f.atSite 0 (w.site t) 1) (turn : w.dir t = f.turnBit
   rw [p.follows,a,e]
   cases f.turnBit false <;> simp
 
-#print axioms immediate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Mandatory

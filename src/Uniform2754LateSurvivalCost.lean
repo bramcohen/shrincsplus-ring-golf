@@ -100,9 +100,6 @@ theorem regionWeight_eq (k : Fin 3) (hn : 0 < n) (hj : j < 44) (x : Ticket) (H :
   unfold regionWeight
   simp only [cost_eq]
 
-#print axioms cost_eq
-#print axioms regionWeight_eq
-
 end Alive
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

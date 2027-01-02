@@ -55,7 +55,5 @@ theorem rowWindow_pinnedLP {H : ℕ} (hE : MeanCapEnds H) (hK : InScanH H P) {a 
 end row
 variable {K : Type} (keys : ProbComp K) (fail : K → Failures) (pay : K → ℝ≥0∞) (Q : ℕ) (actual : ℝ≥0∞)
 
-#print axioms rowWindowLP
-#print axioms rowWindow_pinnedLP
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

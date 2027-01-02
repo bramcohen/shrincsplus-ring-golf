@@ -31,7 +31,5 @@ theorem total (w : Row) (hw : w ∈ tightTable) :
     (∑ i : Fin 31, ref w i) = (part true w).m := by
   simp [tightTable] at hw
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
-#print axioms table
-#print axioms total
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Cells

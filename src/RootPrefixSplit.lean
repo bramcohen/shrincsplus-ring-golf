@@ -64,6 +64,5 @@ theorem priceAt (a : Bad) (j : P) (n i : ℕ) :
   · have eq : (draw a).wt j = 0 := if_neg h
     rw [if_neg h,Distinct.empty,eq]
     simp
-#print axioms priceAt
 end
 end Short2755.Primary.RootGame.PrefixMean

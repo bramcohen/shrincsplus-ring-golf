@@ -69,6 +69,4 @@ theorem ordered (cfg : Config U n r D) (q : ℕ)
     umean (Fin q → Packet) (fun H => f (fun i => decode cfg (H i))) =
       umean (Fin q → Routed U n r D) f := average (helpers cfg q) f
 
-#print axioms cap
-#print axioms ordered
 end Placement.Decode

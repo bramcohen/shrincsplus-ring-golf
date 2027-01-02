@@ -84,6 +84,5 @@ theorem transfer {H : Type} [Fintype H] [DecidableEq H] [DecidableEq X]
     exact notMem_empty _ k
   rw [no,sum_empty,prod_eq_zero (mem_univ j) z,zero_mul]
 
-#print axioms transfer
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.DestinationGuard

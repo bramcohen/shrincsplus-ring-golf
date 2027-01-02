@@ -40,7 +40,5 @@ theorem toPrefix (path : LiveSegment image h post s b o)
     obtain ⟨t,n,hp,le,p⟩ := ih
     exact ⟨t,n,hp,by omega,p⟩
 
-#print axioms ordinary
-#print axioms toPrefix
 end LiveSegment
 end ShrincsGolf.Riscv

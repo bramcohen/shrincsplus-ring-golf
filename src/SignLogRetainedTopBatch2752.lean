@@ -85,8 +85,5 @@ theorem TopArchive.batch (old : TopArchive hash r s) (inv : Inventory s)
     obtain ⟨v,issued⟩ := freshBatch (k := k) code input actual (by omega) (by omega)
     exact .inr (issued.origin after fixed' lo hi site beginEq out.symm size input.toBounds.fit addr mem)
 
-#print axioms IssuedAt.paired
-#print axioms IssuedAt.origin
-#print axioms TopArchive.batch
 end Alias29.U2752.SignerLog.HT3Walk
 end

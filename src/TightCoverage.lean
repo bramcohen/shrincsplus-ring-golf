@@ -31,8 +31,6 @@ theorem tightAll (w : Row) (hw : w ∈ tightTable)
       2*r.shift D+acc*r.heavyM ≤ 4*D ∧ r.Bs D+r.fire ≤ c+w.excess :=
   rawBound w _ (tightValid w hw) r l hf hp
 
-#print axioms tightAll
-
 /-- Alternative tolerances, scaling first moments linearly and second moments
 quadratically with a common factor. No scaling law is assumed in the proof. -/
 def jointTarget (w : Row) : Inputs :=
@@ -53,5 +51,4 @@ theorem jointValid (w : Row) (hw : w ∈ tightTable) : Valid (jointTarget w) (bu
   rcases hw with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     unfold Valid <;> decide +kernel
 
-#print axioms jointValid
 end Short2755.Coverage

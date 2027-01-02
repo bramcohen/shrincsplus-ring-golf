@@ -551,19 +551,4 @@ theorem descendLogged (h : Hash) (k : ℕ) (hk : k ≤ 44)
   obtain ⟨u,v,both,left,right,bounded,log⟩ := descendFixed h k hk l r x y eq ready
   exact ⟨u,v,both,left.original,right.original,bounded,log⟩
 
-#print axioms descendFixed
-#print axioms seedsTrace
-#print axioms pairsTrace
-#print axioms linksTrace
-#print axioms RecordedBoth.kept
-#print axioms turnTrace
-#print axioms savingTrace
-#print axioms begin_columnTrace
-#print axioms launchTrace
-#print axioms chainTrace
-#print axioms columnTrace
-#print axioms columnsTrace
-#print axioms rowTrace
-#print axioms descendTrace
-#print axioms descendLogged
 end Alias29.U2752.Signer.Scan.RingRows.Twin

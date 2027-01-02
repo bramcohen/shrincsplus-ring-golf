@@ -45,7 +45,5 @@ theorem candidate (ν : RateAudit.Law K) (bad : K → FitsCert.Bad) :
     Counts (FitsCert.model (FitsCert.layout ν bad) r) r (FitsCert.score (FitsCert.layout ν bad)) :=
   counts (FitsCert.layout ν bad) r hr
 
-#print axioms counts
-#print axioms candidate
 end
 end Short2755.Primary.RootGame.CountCert

@@ -169,5 +169,4 @@ theorem selected (sk : SecretKey) (m : Message) (h : Hash) (p : Node × Node)
   exact ⟨clean,d,w,a,2794000000,ExitLink.steps steps,launch.request,comp,by omega,kept⟩
 end
 
-#print axioms selected
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

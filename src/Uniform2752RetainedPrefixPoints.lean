@@ -48,8 +48,5 @@ theorem guard_witness (w : Path) (offset : Site)
   rw [zero_add,sub_eq_iff_eq_add] at hit
   exact point_witness _ _ _ _ (congrArg Fin.val hit)
 
-#print axioms absolute_eq
-#print axioms marker_witness
-#print axioms guard_witness
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

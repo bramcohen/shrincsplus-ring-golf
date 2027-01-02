@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Grouped
 variable {j : ℕ} {I J : Type} [DecidableEq J]
     {S : Finset I} {L : I → Instance n j} {H : Finset J}
@@ -62,7 +61,6 @@ theorem raisedInputs {a : Shape} (same : agrees S L a) (s : Finset Spot)
   obtain ⟨g,h,y,l⟩ := same i hi
   rw [mul_assoc,←y,←l]
   exact mul_le_mul_of_nonneg_left ((L i).d.raisedMass (by rw [g,h];exact sub)) (L i).nn
-#print axioms Prefix.raisedBound
 end Grouped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

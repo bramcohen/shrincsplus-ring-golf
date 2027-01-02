@@ -191,7 +191,4 @@ theorem checkLateRoot_sound (t Pt Pt1 r rho88 : ℕ)
       exact_mod_cast (by simpa [ht43] using hle)
     linarith
 
-#print axioms rawInt_eq
-#print axioms mixedInt_eq
-#print axioms checkLateRoot_sound
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepSelection

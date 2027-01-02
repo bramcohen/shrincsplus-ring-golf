@@ -678,8 +678,4 @@ theorem firstPass_swap (env : Env τ T D node A0) (h : Hash)
 
 end Main
 
-#print axioms agree_run
-#print axioms nextP_logs
-#print axioms firstPass_swap
-
 end Alias29.U2752.Top.Tape

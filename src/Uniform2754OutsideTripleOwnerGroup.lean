@@ -54,7 +54,5 @@ theorem groupGrant (H : Finset (Fin n)) (i : Fin n) (hi : i ∈ H)
   unfold grant
   linarith [show (n:ℚ) ≤ 28 by exact_mod_cast hn]
 
-#print axioms groupGrant
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Schedule

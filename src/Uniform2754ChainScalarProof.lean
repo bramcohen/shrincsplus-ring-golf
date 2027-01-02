@@ -45,6 +45,4 @@ theorem tail_bound : (∑ n ∈ range 67, tailTerm (n+11)) ≤ 1749669341 / 2^60
 theorem combine {front : ℚ} (h : front ≤ 22924076604 / 2^60) :
     front + tail < 1 / 2^25 := by
   exact lt_of_le_of_lt (add_le_add h tailOK) (by decide +kernel)
-#print axioms guard_eq
-#print axioms combine
 end Uniform2754.ChainScalarProof

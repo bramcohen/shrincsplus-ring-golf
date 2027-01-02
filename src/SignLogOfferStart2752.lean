@@ -1,7 +1,6 @@
 import SignLogOfferSupply2752
 import WordMem
 
-
 /-! See docs/reduction/SignLogOfferLoop2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.Offers
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
@@ -22,9 +21,7 @@ open Attached.Route.LowerCall (Safe Preserved Environment Stop End Again slots k
 open Stores.UpperOffer.Callback (Back Completed Decision)
 variable {l : Layer} {s t u : MachineState} {h : Hash} {p : Place}
 
-
 open Stores.UpperOffer.Callback (drawn)
-
 
 open LowerFrames (base length resumePC low)
 open PathWindow (portOffers setupCost ports_prefix setup_prefix)

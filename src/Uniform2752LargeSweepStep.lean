@@ -72,6 +72,5 @@ theorem Root.step_bound (v : Root X) (b : X → ℚ) (hb : ∀ x, 0 ≤ b x)
     v.a v.H (acquire v.coeff b) (fun y => hb y.val) (fun x y => v.hd x y.val)
     v.ha v.hh (fun _ hf => (mem_filter.mp hf).2) select
 
-#print axioms Root.step_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

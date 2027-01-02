@@ -80,6 +80,5 @@ theorem liftBound (u : Package (routeOf k) Prod.fst (routeOf k z) S A b M g)
   simp only [Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest.credit,Nat.cast_one,mul_one]
   refine le_trans ?_ (mul_le_mul_of_nonneg_right pre (by positivity))
   exact_mod_cast tailCapture (u:=4*b+c+1) (v:=4*b+4) z B
-#print axioms liftBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

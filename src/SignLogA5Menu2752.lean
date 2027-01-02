@@ -34,8 +34,6 @@ theorem quietJump (h : Hash) (run : Steps Signer.image s 1 1 t) (pc : s.pc = 0x6
   obtain ⟨path,pre⟩ := quietFinal h run pc
   exact .ofSteps path pre
 
-#print axioms quietThree
-#print axioms quietJump
 end Alias29.U2752.SignerLog.Scan.TargetStages.MenuWindow
 
 namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogMenu
@@ -119,5 +117,4 @@ theorem quietClear (hash : Hash) (pc : s.pc = 0x6d8c) (pos : 0 < n) (lim : n ≤
   rw [eq]
   exact (((quietThree hash r (.inl pc)).trans cost).trans (quietJump hash f p)).cast (by omega)
 
-#print axioms quietClear
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogMenu

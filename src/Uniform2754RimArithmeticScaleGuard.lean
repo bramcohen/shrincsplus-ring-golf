@@ -43,5 +43,4 @@ theorem fastGuardTable_eq : fastGuardTable = guards := by
     rw [he.1,guards_center,centerGuard_eq c he.2]
   · rw [fastSieve_eq,guards_eq_sieve]
 
-#print axioms fastGuardTable_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

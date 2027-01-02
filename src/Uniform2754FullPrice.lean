@@ -106,6 +106,5 @@ theorem fullEarlyRoom :
     (151/138 : ℚ) * (tableCost (fullEarlyPrice false)*10^6 + 1 + 2/10^10)
     + 2510 + 3089 + 1136 + 86 + 101 + 99998/10^10 + 296733492/10^5 ≤ 22400 := by
   decide +kernel
-#print axioms fullEarlyRoom
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

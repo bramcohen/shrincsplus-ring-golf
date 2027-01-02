@@ -70,7 +70,5 @@ theorem wrapPaid (x : Phys) (i : Fin 31) (hi : layer i = 0)
     unfold occupancyRate
     split_ifs <;> norm_num
 
-#print axioms fullyPaid
-#print axioms wrapPaid
 end
 end Short2755.Primary.Trio.Track

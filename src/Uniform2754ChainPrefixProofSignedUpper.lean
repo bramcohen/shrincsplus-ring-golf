@@ -9,17 +9,12 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 open _root_.Alias29.Radix
 variable {N : ℕ}
@@ -75,7 +70,6 @@ theorem invoiceLe {k : ℕ} {i : Bool} (J : TailTable) (D : ℕ)
   unfold library
   exact le_of_eq (by ring)
 
-#print axioms invoiceLe
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

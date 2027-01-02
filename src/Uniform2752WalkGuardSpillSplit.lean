@@ -22,5 +22,4 @@ theorem low_add_high (A : WarmCore.Cube) (q k : Nat) (hq : q ≤ 28) (hk : k ≤
   unfold lowSum highSum
   exact Finset.sum_range_add_sum_Ico _ (by omega)
 
-#print axioms low_add_high
 end WarmCore.Intake.Light

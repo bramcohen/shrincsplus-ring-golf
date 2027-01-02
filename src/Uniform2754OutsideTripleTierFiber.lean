@@ -60,6 +60,5 @@ theorem localOther (h : OneRate k t r f ρ) (i j : Fin n) (ne : j ≠ i)
   rw [evalAt,evalAt] at v
   exact v
 
-#print axioms localOther
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -14,7 +14,6 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 variable {n j h : ℕ} {k : Fin 3} {x : Ticket} {b : Bucket n}
     {xs : List (Cover.Mark (Fin n))} (v : Population k n j x)
 
-
 theorem unused (c : Clock xs) (B : Bool) (a : Fin n) (ha : a ∉ owners xs) :
     issued v c B a = v.H a := by
   funext y
@@ -45,6 +44,5 @@ theorem freshPoint (c : Clock xs) (B : Bool) (a : Fin n) (ha : a ∉ owners xs)
     probability (issued v c B a) * bill v a t := by
   rw [unused v c B a ha]
   exact releasedPoint k hi y _ ⟨lo, freeFresh v a⟩
-#print axioms freshPoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

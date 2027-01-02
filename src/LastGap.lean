@@ -89,6 +89,5 @@ theorem noJointAlias (v : Path) (x : Phys) (n j : ℕ) (h : n+1+j=43) (h6 : j≤
         have t := spacing hz lt ⟨eq,fun u => ne (.inr u)⟩
         exact (noSpacing _ _ _ _ _ a b e p q r t).elim
       · rfl
-#print axioms noJointAlias
 end
 end Short2755.Primary.Trio.Track

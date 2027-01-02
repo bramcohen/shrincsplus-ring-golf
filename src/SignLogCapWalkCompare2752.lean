@@ -49,8 +49,4 @@ theorem paidChoosePair (pc : s.pc = loc l.seek 43) (valid : Span (s.getReg .x4) 
   have check : OwnerWalk.test (partnerBlocks l) 5 s.pc := by rw [pc]; cases l <;> decide +kernel
   exact ⟨t,(OwnerWalk.transfer (partnerOld l) (partnerNew l) check run le_rfl).1,out⟩
 
-#print axioms paidCompare
-#print axioms paidExhaust
-#print axioms paidAdvance
-#print axioms paidChoosePair
 end Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair

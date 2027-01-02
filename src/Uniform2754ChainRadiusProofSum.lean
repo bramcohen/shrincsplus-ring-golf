@@ -61,7 +61,6 @@ theorem payNet {x : Summary8} (dom : Paired.History2754Arrival.domain 7 g)
   rw [div_mul_eq_mul_div,div_le_iff₀ (by positivity)]
   exact_mod_cast cost
 
-#print axioms payNet
 end RankPacking
 end Duty
 end

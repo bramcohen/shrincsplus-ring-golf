@@ -28,5 +28,4 @@ theorem wide_eq {a b k m : ℕ} (h : a+b ≤ 96) (n : k+m ≤ 28) (i : ℕ) :
     exact lt_of_le_of_lt (Nat.pow_le_pow_right (by decide) n) (by decide)
   simpa only [p,wide,eval_mul,eval_pow,eval_add,eval_C,eval_X] using polynomial_limb p _ fit i
 
-#print axioms wide_eq
 end Uniform2754.Small.Packed

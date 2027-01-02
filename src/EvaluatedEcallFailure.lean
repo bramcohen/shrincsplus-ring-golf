@@ -26,5 +26,4 @@ theorem evaluated_ecall_rejected {image : Image} {s : MachineState} (hash : Hash
   have h1' : s.getReg .x5 ≠ 1#64 := by rw [h0']; decide
   simp [execute, hf, h0', hv, h1', evalWithAnswerFn_pure]
 
-#print axioms evaluated_ecall_unsupported
 end ShrincsGolf.Riscv

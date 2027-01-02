@@ -10,17 +10,12 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 def codePartial (b : Fin 11) (c u k : ℕ) (p : Bool → ℕ) (d m : Mask) (R : ℕ) : ℤ :=
   ∑ z : Bits 4, ∑ a : Fin (radix b.val), ∑ x : Masks.Mask,
@@ -58,7 +53,6 @@ theorem panelPartialEq (b : Fin 11) (c u k : ℕ) (i : Bool) (p : Bool → ℕ) 
   by_cases h : byFlag i d = flag <;> by_cases ht : fits c d <;>
     simp [h,ht,Masks.ind,profileInt]
 
-#print axioms panelPartialEq
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

@@ -73,8 +73,4 @@ theorem finish (d : FirstPlain.Done s u h a w l p v) (r : Unpack.Records s w)
   · rw [LayerFields.sibling r.fixed]
     exact d.pass.small
 
-#print axioms Done.saved
-#print axioms Done.tables
-#print axioms frame
-#print axioms finish
 end Alias29.U2752.Verifier.PairsEnd

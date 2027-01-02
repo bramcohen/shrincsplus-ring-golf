@@ -57,7 +57,5 @@ theorem carryPrice {A : Carrier (Event.path k) k r j s}
   rw [show j+1+d-arrival j s 2=d-near s-1 by omega,shortRate (by omega)] at old
   exact Partial.chain old dest tail valid follow
 
-#print axioms exactChild
-#print axioms carryPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Physical

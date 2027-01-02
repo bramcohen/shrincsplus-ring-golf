@@ -91,10 +91,6 @@ theorem sign_tail (covers : footprint (liftM (joint lost p) : OracleComp World _
   simp [ENNReal.ofReal_pow]
 
 end CostBound
-#print axioms cutoff_price
-#print axioms cutoff_mass
-#print axioms CostBound.giveup_le
-#print axioms CostBound.sign_tail
 end Alias29.Contest
 
 namespace ShrincsGolf.Submission
@@ -121,5 +117,4 @@ theorem honest_fields (s : Submission)
     (fun sk m => (sign sk m).sign_tail (lost sk) (covers sk m) (early sk m)) (budget_numbers hK),
     s.compressionBudgets_of_costBounds kg sign⟩
 
-#print axioms honest_fields
 end ShrincsGolf.Submission

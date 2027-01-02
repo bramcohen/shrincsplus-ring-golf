@@ -35,5 +35,4 @@ theorem adaptive_eq [DecidableEq α] (F : α → Nat) (index : α → Nat) (fuel
       · exact leaf _
       · simp only [append_eq, ih, partition_eq]
 
-#print axioms adaptive_eq
 end RetainBatch2752

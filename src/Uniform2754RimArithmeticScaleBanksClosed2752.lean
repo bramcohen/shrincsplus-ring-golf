@@ -4,7 +4,6 @@ namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Roll
 
 theorem unique_bank {H : ℕ} (B : Bank H) : B = initial H :=
   Subtype.ext B.property
-#print axioms unique_bank
 
 def bank9 : Bank 9 := initial 9
 def bank7 : Bank 7 := initial 7

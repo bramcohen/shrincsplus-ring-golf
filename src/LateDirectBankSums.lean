@@ -122,7 +122,6 @@ def boundPair (u b N d : Nat) (i o : Bool) :=
 
 def read (N k s R Z : Nat) := ((Z / (R^(N+1))^k) % R^(N+1)) / R^s % R
 
-
 def rate (f k d : Nat) (i o : Bool) (s : Nat) :=
   let p := boundPair (width f) (block f) 28 d i o
   read 28 k s p.1 p.2

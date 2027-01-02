@@ -11,22 +11,12 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
-
-
-
-
-
 
 open GapEdges
 
 open LateCount LateCount.Full Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
-
-
-
-
 
 open Forest Forest.Walk
 
@@ -60,7 +50,6 @@ theorem fromIntervals {D : Band Tile} {U : Finset Tile} {p : Tile → ℚ}
   refine ⟨all,nn,initial,fun r t hr hN => ?_⟩
   rw [compactSum]
   exact step r t hr hN
-#print axioms fromIntervals
 end Arrival
 end SheetMass
 end

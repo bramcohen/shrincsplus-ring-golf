@@ -51,10 +51,4 @@ theorem short_cold (ledger : List (List Nat)) (T : Tables) (s m r : Nat)
   have cond : q ≤ 28 ∧ w.x ≤ q-w.k ∧ s+(q-w.k) ≤ q := by omega
   simp only [shortLanes, if_pos cond, state_eq, coldSum, fan, selected, profile]
 
-#print axioms fan_add
-#print axioms cold_add
-#print axioms cold_zero
-#print axioms cold_mul
-#print axioms cold_commute
-#print axioms short_cold
 end RetainPacked2752.LaneFold

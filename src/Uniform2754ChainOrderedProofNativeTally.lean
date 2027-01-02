@@ -153,6 +153,5 @@ theorem tally {g : Fin n → Status} (h : Tracks b.val g w) (x : Choices g u b.v
   rw [(show (t i).2=1 from (D i).2.2.1 (Nat.le_of_not_gt hi))]
   unfold budget
   split_ifs <;> omega
-#print axioms tally
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

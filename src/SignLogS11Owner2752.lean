@@ -14,5 +14,4 @@ theorem installedCompleteOfOwnerRows
   installedCompleteOfCappedRows (InstalledRows.rows_of_returned
     (fun sk m g p pair => (LogCap.BootProof.topAgreement sk m g p pair).returned) owner)
 
-#print axioms installedCompleteOfOwnerRows
 end Alias29.U2752

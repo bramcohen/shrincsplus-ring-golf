@@ -188,5 +188,4 @@ theorem Loaded.finish (cur : Loaded r 0 m d s) (hr : r < 412) :
     ∃ t n c, Steps image s n c t ∧ n ≤ 665 ∧ c ≤ 671 ∧ Enter r d s t :=
   Loaded.finish_of_code walkCode cur hr
 
-#print axioms Loaded.finish
 end Alias29.U2752.Signer.Scan.HT3

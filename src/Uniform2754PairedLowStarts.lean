@@ -106,8 +106,5 @@ def Extras := ∀ (k : Fin 3) (i : Fin 28), target k.val (i.val+1) ≠ direct k.
 theorem targetCost (h : Continuations) (a : Extras) :
     Ledger2754.charge (smallBill pairedRate) ≤ 2510 :=
   targetFits (replace (certified h) a)
-#print axioms startsFit
-#print axioms directCost
-#print axioms targetCost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedLow

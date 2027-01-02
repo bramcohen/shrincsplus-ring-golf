@@ -97,7 +97,4 @@ theorem to_root (pc : s.pc = h.seek) (a : Active h l r i s) (hash : Hash) :
   have := done.count
   exact ⟨t,_,pre.trans tail,by omega,ready⟩
 
-#print axioms pulse
-#print axioms finish
-#print axioms to_root
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch.Prefix

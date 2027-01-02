@@ -35,7 +35,4 @@ theorem guardRun_supported (q j : ℕ) (s : ChainCompact.Mix.State) (hs : Suppor
         CellCommon.guardDen q s :=
   CellCommon.guardRun q s r hs.k_le hr hs.w_le_slack
 
-#print axioms Supported.w_le_slack
-#print axioms guardRun_supported
-
 end Uniform2754.ChainDetailed.Product

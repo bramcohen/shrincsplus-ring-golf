@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 namespace Visits
 open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket
@@ -84,7 +83,6 @@ theorem bySize (op : Bool → StatePrice → StatePrice)
 theorem counted (h : K⊆A) (f : StatePrice) :
     directSum A K f=many byRuns f K.card (A.card-K.card) 0 univ :=
   bySize byRuns directSum emptySum (fun {_ _ _} => peel) h f
-#print axioms counted
 end Visits
 end Coins
 end

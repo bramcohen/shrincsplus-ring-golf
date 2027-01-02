@@ -26,9 +26,7 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 
-
 open Polynomial _root_.Uniform2754.Small.Packed
-
 
 theorem hotLe (d : Fin 4) (w : Window) (x y : ℕ) (a : Bool) :
     hotLane 3 d w x y a ≤ 17^w.x := by
@@ -63,7 +61,6 @@ theorem hotLe (d : Fin 4) (w : Window) (x y : ℕ) (a : Bool) :
       exact (show ∀ z ∈ hotCodes,z.1+z.2.2.1 ≤ 16 by decide) z hz
   exact Nat.zero_le _
 
-#print axioms hotLe
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

@@ -155,8 +155,4 @@ theorem call (s : MachineState) (pc : s.pc = 0x68e4)
   · exact .inr ⟨out.pc, out.fields, out.cursor,
       fun x hx => out.regs x (List.mem_cons.mpr (.inr hx))⟩
 
-#print axioms Return.bit
-#print axioms checkedCall
-#print axioms success
-#print axioms call
 end Alias29.U2752.Signer.PackDigit

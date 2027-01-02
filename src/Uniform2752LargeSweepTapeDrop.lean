@@ -96,9 +96,5 @@ theorem first_witness45 {width D n u omitSite dst : ℕ} {c : ℚ}
     (initial45 hw hd T (1 / ((width-1 : ℕ) : ℚ)) (by positivity))
     (Subset.refl T) nu ud (fun _ _ => rfl) off arrive fixed hs rest price
 
-#print axioms tape_initial_drop
-#print axioms initial45
-#print axioms physical45
-#print axioms first_witness45
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

@@ -37,5 +37,4 @@ theorem signStart_initialState (submission : Submission)
     ShrincsGolf.initialState_pc submission .sign input,
     fun j hj => initialState_sign_getByte_data submission input h hsz j hj⟩
 
-#print axioms signStart_initialState
 end ShrincsGolfCandidate.S2795.Machine.Base

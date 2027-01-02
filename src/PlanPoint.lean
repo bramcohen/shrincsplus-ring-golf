@@ -95,6 +95,5 @@ theorem pointLimit (d : ℕ) (hd : d<width 16 t) :
   rw [padPulse _ _ _ _ (le_of_not_gt u)]
   simp [edgePrice,seenAt,e,foreignHit,tokenPrice,sharing]
 
-#print axioms pointLimit
 end
 end Short2755.Primary.Trio.Track.Block

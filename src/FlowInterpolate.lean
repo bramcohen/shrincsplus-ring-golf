@@ -52,6 +52,5 @@ theorem certifyCounts (t : Fin 14) (b : Bool) (k r i : ℕ) (a : ℕ → ℤ)
   interpolate (k+r) (fun j => a j) (fun j => rawBins t b k r j i)
     (fun x => (h x).trans (radixBin _ _ _ _ _ _).symm) n hn
 
-#print axioms certifyCounts
 end
 end Short2755.Primary.Trio.Track.Block.Flow

@@ -88,7 +88,4 @@ theorem cell_total (b : Prices) (s : State) (t l i : ℕ) (high : Bool)
   induction os <;> simp only [List.map_cons,List.map_nil,List.sum_nil,List.sum_cons,
     Cell.total,one_charge, *]
 
-#print axioms move
-#print axioms one_charge
-#print axioms cell_total
 end Uniform2754.ChainCompact.End

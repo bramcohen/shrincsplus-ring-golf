@@ -444,5 +444,4 @@ theorem offerSteps (pc : s.pc = d.seek+176) (root : s.getReg .x4 = s.getReg .x6)
   exact (sideSteps pc).trans branch
 end
 
-#print axioms offerSteps
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

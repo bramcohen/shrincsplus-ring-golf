@@ -13,7 +13,6 @@ set_option maxHeartbeats 14000000
 set_option maxRecDepth 18000
 set_option exponentiation.threshold 10000
 
-
 def tenPrice (z : Row → ℚ) :=
   outside range13 z + ∑ i ∈ FullGuard.others, min (ceiling i) (splitCost edgeAmount i)
 
@@ -73,6 +72,5 @@ theorem reserveFinish
     (sub_le_sub_right (tenBound z) sideCap) (by norm_num [trade] : 0 ≤ trade))).trans tilt
   exact pricedFinish q lo hi p z pos hm (Reserve.allPrices z hz (total.trans hp) out tilt') game
 
-#print axioms reserveFinish
 end
 end Short2755.Primary.RootGame.CellChoice

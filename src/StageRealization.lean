@@ -37,7 +37,5 @@ theorem realizationPays (hw : realized x seven (load i) w) (target : ordinaryTar
   transfer seven w last i x target nn (fun l _ =>
     laneLocal i x seven w l last hi nn (stages i x seven w hw target l))
 
-#print axioms stages
-#print axioms realizationPays
 end
 end Short2755.Primary.Trio.Track.Block

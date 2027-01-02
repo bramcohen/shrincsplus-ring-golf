@@ -109,6 +109,5 @@ theorem law (Q : Place → Prop) :
   simp only [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,Rat.cast_div,Rat.cast_mul,
     Rat.cast_natCast,Rat.cast_pow,Rat.cast_ofNat]
 
-#print axioms law
 end
 end Uniform2754.Calls.DigestP

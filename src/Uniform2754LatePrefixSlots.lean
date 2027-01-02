@@ -70,6 +70,4 @@ theorem ordered_pairs [DecidableEq I] (p q : Finset I) (f g : I → ℕ)
   rw [←mul_sum]
   exact Nat.mul_le_mul_left _ (second i hi)
 
-#print axioms total_bound
-#print axioms ordered_pairs
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

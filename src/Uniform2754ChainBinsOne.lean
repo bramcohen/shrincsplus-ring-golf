@@ -85,8 +85,5 @@ theorem quietPart (u b : ℕ) {c : Kind} (h : c ≠ .center) (y : Bool) :
     rfl
   simp
 
-#print axioms arrival
-#print axioms follower
-#print axioms quietPart
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

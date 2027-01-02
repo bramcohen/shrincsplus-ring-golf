@@ -104,5 +104,4 @@ theorem tops_eq (T : Table) (U : ℕ) (c c' : Choice) :
   unfold tops
   rw [build_eq T U c c']
 
-#print axioms tops_eq
 end Short2755.Primary.Grid.Join.CoverageSplit.RootInput.Offer

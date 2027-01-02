@@ -102,9 +102,4 @@ theorem Room.fits (a : Room l j p) (hi : j < count l) :
     rw [eq,show (0 : Word).toNat = 0 by rfl] at link
     omega
 
-#print axioms monotone
-#print axioms fresh
-#print axioms room_live
-#print axioms Room.node
-#print axioms Room.fits
 end Alias29.U2752.LogHeap.Meter

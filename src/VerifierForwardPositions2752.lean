@@ -104,10 +104,4 @@ theorem to_positions (hp : s.pc = 6496) (p : Inputs s a) :
   obtain ⟨t, k, path, lo, hi, g⟩ := to_guard hp
   exact ⟨t, k, path, lo, hi, g, fun _ h => g.position p h⟩
 
-#print axioms Position.site
-#print axioms Position.wire
-#print axioms Inputs.serial_nat
-#print axioms Inputs.first_serial
-#print axioms Guard.serials
-#print axioms to_positions
 end Alias29.U2752.Verifier.Forward

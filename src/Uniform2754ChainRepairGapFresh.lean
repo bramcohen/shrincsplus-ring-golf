@@ -10,7 +10,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired
 def tier (b c : ℕ) : Status → ℕ
@@ -56,7 +55,6 @@ theorem tierFee {a b c i rad : ℕ} {d : ℤ} {mark : Bool}
   · exact le_trans (min_le_left _ _) (by rw [mul_comm];exact Nat.mul_le_mul_right _ p)
   rw [mul_comm]
   exact Nat.mul_le_mul_right _ p
-#print axioms tierFee
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -81,8 +81,5 @@ theorem issue_fuel (loaded : Loop.Loaded entry m) (paid : PaidProgress entry tre
         change Succeeds SignerLog.image h t 2839000000 at path
         exact link.success path (by unfold reserve; omega)
 
-#print axioms reserve_room
-#print axioms Progress.failure
-#print axioms issue_fuel
 end
 end Alias29.U2752.LogCap

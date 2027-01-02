@@ -52,7 +52,6 @@ theorem retryProgressB (scan : ScanAt entry tree h mark fs i j old)
       · exact fr.mem _ (.inr (.inr (by decide)))
       · exact fr.mem _ (.inr (.inl (.inr pack)))
 
-#print axioms retryProgressB
 end Alias29.U2752.LogCap
 
 namespace Alias29.U2752.LogCap
@@ -86,6 +85,5 @@ theorem paidOfSelectedB {sk : SecretKey} {m : Message} {tree v : MachineState}
     change Succeeds image h t 2839000000
     exact start.success (yes ev) (by omega)
 
-#print axioms paidOfSelectedB
 end
 end Alias29.U2752.LogCap

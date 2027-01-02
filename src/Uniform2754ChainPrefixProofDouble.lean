@@ -98,5 +98,4 @@ def good (e : ℕ) (i flag neg : Bool) :=
 instance (e : ℕ) (i flag neg : Bool) : Decidable (good e i flag neg) := by unfold good;infer_instance
 
 theorem pilot : ∀ i flag neg, good 8 i flag neg := by decide +kernel
-#print axioms pilot
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending.Double

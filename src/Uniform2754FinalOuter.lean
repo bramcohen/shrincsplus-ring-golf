@@ -69,7 +69,6 @@ theorem mixed_horizon (low : 3 ≤ Q) (law : Laws keys fail)
     ENNReal.ofReal_add (by positivity) (by positivity)] at z
   simpa only [Rat.cast_mul,Rat.cast_pow,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using z
 
-#print axioms mixed_horizon
 end Final2754
 end
 end Short2755.Primary.RootGame.Alias29.External

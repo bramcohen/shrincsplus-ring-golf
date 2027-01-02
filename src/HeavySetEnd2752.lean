@@ -11,7 +11,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def jointKey (z : Cell n) : _root_.Uniform2752.Heavy.Final.Profile :=
   ⟨z.val.1,z.val.2.recent,z.val.2.high,z.val.2.mid⟩
 
@@ -57,10 +56,5 @@ theorem envelope_loss {I : Type} [Fintype I] (M Y : I → ℚ) (E : ℚ)
   · next h => rw [max_eq_right h.le]
   · next h => rw [max_eq_left (le_of_not_gt h),sub_self]
 
-#print axioms jointKey_inj
-#print axioms end_two
-#print axioms weight_one
-#print axioms set_end
-#print axioms envelope_loss
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

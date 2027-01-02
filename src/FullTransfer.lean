@@ -141,6 +141,5 @@ theorem transferBound (i : Fin 31) {a b c : ℚ} (ha : 0 ≤ a) (hac : a ≤ c) 
   rw [show target i = row i by funext v; exact exactDP i v]
   exact mul_le_mul_of_nonneg_left (mixedMean ha hac hb _ wrap eight seven)
     (mul_nonneg (Cells.nonneg _ _) (ActiveCert.positive i))
-#print axioms transferBound
 end
 end Short2755.Primary.FullGuard

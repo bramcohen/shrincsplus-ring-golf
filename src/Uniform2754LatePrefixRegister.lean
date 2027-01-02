@@ -66,5 +66,4 @@ theorem Registry.send (h : Registry K μ m) (off : i ∉ K) (clear : μ i = 0)
       simp only [List.mem_append,List.mem_cons] at hj ⊢
       tauto
 
-#print axioms Registry.send
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

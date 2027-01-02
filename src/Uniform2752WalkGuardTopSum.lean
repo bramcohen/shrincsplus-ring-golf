@@ -44,5 +44,4 @@ theorem top_sum_le (D : WarmCore.Cube) (l n : Nat) :
   intro t _
   rw [bound_eq_sum]
 
-#print axioms top_sum_le
 end WarmCore.Intake.Light

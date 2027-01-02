@@ -55,8 +55,4 @@ theorem InRange.last (ok : InRange d s) {a : Word} (lane : Lane 8192 a) :
   have := ok.guard
   omega
 
-#print axioms serial
-#print axioms guard_serial
-#print axioms InRange.path
-#print axioms InRange.last
 end Alias29.U2752.Signer.Scan.RingRows.Twin

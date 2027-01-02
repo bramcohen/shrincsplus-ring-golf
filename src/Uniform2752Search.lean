@@ -104,10 +104,4 @@ theorem search_bound {l c : ℕ} (hl : l < 4) (hc : c < newCT l) :
         ((data l).share / 10000 : ℚ) / 2 ^ bits l :=
   search_bound_of_checks hc (checked l hl) (checks l hl)
 
-#print axioms checks
-#print axioms carry_room
-#print axioms offer_multiplier
-#print axioms draw_rates
-#print axioms search_bound_of_checks
-#print axioms search_bound
 end Uniform2752.CountScreen

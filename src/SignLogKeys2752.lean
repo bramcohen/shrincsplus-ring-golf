@@ -280,13 +280,4 @@ theorem replay {fs : History Place} {s : MachineState} {p : Place} (hp : s.pc = 
     · exact Or.inl ⟨dec.mp e, if_pos e⟩
     · exact Or.inr ⟨fun h => e (dec.mpr h), if_neg e⟩
 
-#print axioms kindOf_skip
-#print axioms replay
-#print axioms branch_eq
-#print axioms leaf_eq
-#print axioms excluded_iff
-#print axioms branch_word
-#print axioms leaf_word
-#print axioms hit_iff
-
 end Alias29.U2752.SignerLog.Keys

@@ -75,7 +75,6 @@ theorem slicedCost_eq_costN (C u b q : ℕ) (w : Window) (i j : Bool) (M : ℕ �
     rfl
   · rw [if_neg hc, if_neg hc]
 
-#print axioms slicedCost_eq_costN
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

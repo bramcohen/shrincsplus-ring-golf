@@ -181,5 +181,4 @@ theorem tip_event (seek : CodeAt im b TopSeek.code)
   refine ⟨t, u, v, k, seg, le, exit, ?_, keep, frame, inp, md, saved⟩
   rw [vpc, mode, TopTwins.target, if_pos rfl, TopSeek.loc, TopSeek.loc]; bv_omega
 end
-#print axioms tip_event
 end Alias29.U2752.SignerLog.HT3Walk

@@ -63,5 +63,4 @@ theorem Arena.index_return (p : Place) (base : Arena l a s) (data : TopHash.Pars
   exact ⟨_,_,run,bound,.inr ⟨returned_index tab.space hi slot free data.toFrame post pc,
     arena,fun _ => tag⟩⟩
 
-#print axioms Arena.index_return
 end Alias29.U2752.LogHeap.Meter

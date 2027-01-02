@@ -24,9 +24,4 @@ theorem load_44_ok : checkLoad bare 44 (finalCut ⟨15, by decide⟩) (finalWQ �
 theorem load_45_ok : checkLoad bare 45 (finalCut ⟨16, by decide⟩) (finalWQ ⟨16, by decide⟩) = true := by
   decide +kernel
 
-#print axioms load_41_ok
-#print axioms load_42_ok
-#print axioms load_43_ok
-#print axioms load_44_ok
-#print axioms load_45_ok
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.RouteDigits.Eval

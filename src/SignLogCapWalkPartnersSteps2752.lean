@@ -92,6 +92,4 @@ theorem toPartnersSteps (pc : s.pc = loc l.seek 24)
   · rw [tag,out.drawPtr,TopSeek.label,TopSeek.word,MachineState.getMem,out.mem]
     rfl
 
-#print axioms partnerDispatchSteps
-#print axioms toPartnersSteps
 end Alias29.U2752.LogHeads.Bucket.Site.ChildInsert

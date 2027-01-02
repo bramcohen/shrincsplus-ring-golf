@@ -286,7 +286,4 @@ theorem body_step (hc : CodeAt im s.pc divideBody) (d base k r : Nat)
       simp [bodyEnd, execInstrBr, MachineState.getReg_setReg_ne _ _ _ _ (Ne.symm h16)]
     rw [p8, p7, t6regs, p5, p4, p3, p2, p1]
 
-#print axioms bodyEnd_pc
-#print axioms steps_body
-#print axioms body_step
 end Alias29.U2752.DivideBody

@@ -202,7 +202,6 @@ theorem b25 (s : MachineState) (hp : s.pc = pc 25) :
   have h := block (i := 25) (n := 1) (by decide) (by decide) hp trivial
   exact ⟨_, h, rfl, fun r => by cases r <;> rfl, rfl, fun _ => rfl⟩
 
-
 /-! ### The scan -/
 
 theorem minus_one (a : Nat) (h1 : 1 ≤ a) :
@@ -365,7 +364,6 @@ theorem check (s : MachineState) (hp : s.pc = 0x8c70#64) (small : count s < 2^20
       fun a => (g a).trans (g0 a)⟩
     rw [p, if_pos (show Hit s from Or.inl z)]
 
-
 /-! ### The append -/
 
 /-- The new log slot. -/
@@ -481,18 +479,5 @@ theorem owner (s : MachineState) (hp : s.pc = pc 30) (small : count s < 2^20)
   have cu : count u = count s := by unfold count; rw [m1]
   obtain ⟨t, st2, p2, r2, m2⟩ := b33 u p1 (by rw [cu]; exact small)
   exact ⟨t, st1.trans st2, appended small _ m1 x7 r1 r2 p2 m2⟩
-
-#print axioms branch
-#print axioms owner
-#print axioms loop
-#print axioms check
-#print axioms b0
-#print axioms b1
-#print axioms b5
-#print axioms b18
-#print axioms b20
-#print axioms b21
-#print axioms b24
-#print axioms b25
 
 end Alias29.U2752.SignerLog.Log

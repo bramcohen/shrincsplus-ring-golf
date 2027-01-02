@@ -120,8 +120,6 @@ theorem replay_legal (h : prior k j x b) (s : ∀ i, Exit k x b a own i)
     have fr := seen_freezes (y:=y) (z:=s i) (ends i) (hy i) le_rfl liveAt
     exact (fr.1 _ le_rfl).trans (noLast (i:=i) h ((fr.1 j (by omega)).symm.trans liveAt.2))
 
-#print axioms replay_legal
-#print axioms replay_calendar
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

@@ -84,7 +84,6 @@ theorem quote15 :
     max 0 (value 0 [0, 1, 2, 3]) * 2^180 ≤ (0:ℚ) ∧
     max 0 (value 1 [0, 1, 2, 3]) * 2^180 ≤ (0:ℚ) := by decide +kernel
 
-#print axioms quote12
 end LatePair
 end Duty
 end

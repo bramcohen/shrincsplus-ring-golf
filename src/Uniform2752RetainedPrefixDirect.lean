@@ -32,6 +32,5 @@ theorem direct_bound (A : Finset X) (E : X → X → Prop)
   intro i x _ h
   exact legal x (order i) h
 
-#print axioms direct_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

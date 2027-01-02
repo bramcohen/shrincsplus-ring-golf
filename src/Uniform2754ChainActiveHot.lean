@@ -51,7 +51,5 @@ theorem plain {u b : ℕ} {s : J → Kind} (d : Fin 4) :
   funext S a c j
   simp only [ints,scalar,e]
 
-#print axioms hot
-#print axioms warm
 end
 end Uniform2754.ChainActive

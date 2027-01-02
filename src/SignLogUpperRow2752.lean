@@ -89,8 +89,4 @@ theorem Board.row (b : Board l M H n 0) (size : Sizes l M)
     rw [candidate_eq] at read
     exact read
 
-#print axioms below_count
-#print axioms Board.row_front
-#print axioms Board.save_row
-#print axioms Board.row
 end Alias29.U2752.LogHeap.Logical.Upper

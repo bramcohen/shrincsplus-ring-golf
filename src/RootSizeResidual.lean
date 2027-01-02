@@ -34,7 +34,5 @@ theorem singlePath (f : A → ℚ) (m s : ℚ)
       (1-tilt m s)*f a + ((tilt m s)^2/(4*d .equal))*(f a)^2 := by ring
   simp_rw [e,umean_add,umean_mul_left,hm]
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hs (by positivity))
-#print axioms residual
-#print axioms singlePath
 end
 end Short2755.Primary.RootSize

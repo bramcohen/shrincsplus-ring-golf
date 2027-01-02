@@ -17,6 +17,4 @@ theorem shutTargetPairs_eq (c : ℕ) (hc : c ≤ 77) : shutTargetPairs c = shutT
 theorem shutTargetPairs_zero (c : ℕ) (hc : 77 < c) : shutTargetPairs c = (0,0) :=
   if_neg (Nat.not_le.mpr hc)
 
-#print axioms shutTargetPairs_eq
-#print axioms shutTargetPairs_zero
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedTables

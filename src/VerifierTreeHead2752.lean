@@ -80,8 +80,4 @@ theorem run (r : Tree s sig l) (a : Inputs s lf tree x y) (h : Hash) :
         unfold ordinary; omega] at trace
   exact ⟨v,finish r a p f,trace⟩
 
-#print axioms costs
-#print axioms Done.current
-#print axioms finish
-#print axioms run
 end Alias29.U2752.Verifier.TreeHead

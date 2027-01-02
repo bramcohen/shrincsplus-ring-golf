@@ -73,6 +73,4 @@ theorem Path.next (q : Path z s i c) {len : ℕ} {r : Result}
     base, regs.trans q.regs, q.keep.trans keep⟩,
     loadedAt b w x pt nz (keep.reads side (by omega) (by omega))⟩
 
-#print axioms enter
-#print axioms Path.next
 end Alias29.U2752.Verifier.RingDigits

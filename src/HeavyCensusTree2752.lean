@@ -58,9 +58,6 @@ theorem entry_read (r : Row) (t : Table) (v : State × ℕ) (p : Item) :
     rcases show slot r v.1 p = 0 ∨ slot r v.1 p = 1 by omega with e|e <;> simp [h,e]
   simp [h]
 
-#print axioms read_credit
-#print axioms deposit_read
-#print axioms entry_read
 end CensusIndex
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

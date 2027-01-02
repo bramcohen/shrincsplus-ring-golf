@@ -11,12 +11,10 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
-
 
 variable (f : FrameOf) (t : ℕ) (g : ℤ) (H : Family n) (S : Finset Spot)
 theorem ownerBound (D : Finset (Fin n)) (A : Bucket n → Prop)
@@ -58,7 +56,6 @@ theorem ownerBound (D : Finset (Fin n)) (A : Bucket n → Prop)
   refine rate.trans ((mul_le_mul_of_nonneg_right paid
     (by unfold freshCount;positivity : 0 ≤ freshCount F.card W.card)).trans ?_)
   exact le_of_eq (by dsimp [F];ring)
-#print axioms ownerBound
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

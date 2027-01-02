@@ -62,6 +62,5 @@ theorem sibling (x : Phys) : LastPair i x (mate x) := by
   · have h := (addrFlip (swap (liftPath x)) i).symm
     rw [swapTwice] at h
     exact h
-#print axioms sibling
 end
 end Short2755.Primary.TrioCross

@@ -49,7 +49,5 @@ theorem block_rate (k : Fin 3) (r : Ticket) (b : Fin 11) :
   four_bound (Fintype.card Ticket) (fun i : Fin 4 => arrival k r (4*b.val+i.val))
     (fun i => arrival_rate k r _ (turn_index b i))
 
-#print axioms block_zero
-#print axioms block_rate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

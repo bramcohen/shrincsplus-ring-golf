@@ -147,7 +147,4 @@ theorem win_value (lo mid hi o : BitVec 64) (ho : o.toNat < 64) :
     rw [h128]
     exact key
 
-#print axioms or_add
-#print axioms window_nat
-#print axioms win_value
 end Alias29.U2752.ExtractWindow

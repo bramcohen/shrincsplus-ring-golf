@@ -59,6 +59,4 @@ theorem slot_more (code : CodeAt im 0x1450 retryCode) (pc : s.pc = 0x1450) (stat
   rw [tp] at step
   exact (slot_steps code pc state).trans (.step jump step (.refl _))
 
-#print axioms slot_steps
-#print axioms slot_more
 end Alias29.U2752.LogCap

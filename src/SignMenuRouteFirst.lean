@@ -116,9 +116,4 @@ theorem to_first (live : Live entry q mark (withMemory entry q P) (n+1) (b+1) st
   rintro _ ⟨v,last⟩
   exact ⟨0,.next (.inl ⟨d,w,v,hit,last,last.memory stable live.tables.2⟩)⟩
 
-#print axioms Search.descend
-#print axioms Search.first_trace
-#print axioms Search.first
-#print axioms Ring.first
-#print axioms to_first
 end Alias29.U2752.Signer.Scan.Attached.Route

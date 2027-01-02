@@ -81,7 +81,5 @@ theorem signingOfReturned (ret : BootProof.Returned sk m h p tree)
   apply past.continueWith
   exact .next ⟨[],scan⟩
 
-#print axioms loopKept
-#print axioms signingOfReturned
 end Alias29.U2752.SignerLog.CapIssue
 end

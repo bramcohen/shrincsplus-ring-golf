@@ -16,7 +16,6 @@ theorem cert41 : Cert 40 10 := by
     · decide +kernel
     · decide +kernel
     · decide +kernel
-#print axioms cert41
 
 theorem cert42 : Cert 41 10 := by
   constructor
@@ -27,7 +26,6 @@ theorem cert42 : Cert 41 10 := by
     · decide +kernel
     · decide +kernel
     · decide +kernel
-#print axioms cert42
 
 theorem cert43 : Cert 42 10 := by
   constructor
@@ -38,7 +36,6 @@ theorem cert43 : Cert 42 10 := by
     · decide +kernel
     · decide +kernel
     · decide +kernel
-#print axioms cert43
 
 theorem cert44 : Cert 43 10 := by
   constructor
@@ -49,6 +46,5 @@ theorem cert44 : Cert 43 10 := by
     · decide +kernel
     · decide +kernel
     · decide +kernel
-#print axioms cert44
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending.Invoice

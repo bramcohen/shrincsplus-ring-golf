@@ -134,7 +134,4 @@ theorem modulus (e : Installed h t) (lo : 1 ≤ j) (hi : j < h.count) : Modulus 
     BitVec.toNat_setWidth,atByte,divisor,BitVec.toNat_ofNat,Nat.mod_eq_of_lt
       (show m < 2^64 by omega),Nat.mod_eq_of_lt (by omega)]
 
-#print axioms installed_at
-#print axioms installed
-#print axioms modulus
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap

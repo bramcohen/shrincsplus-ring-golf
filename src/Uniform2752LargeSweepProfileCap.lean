@@ -33,6 +33,5 @@ theorem profile_cap {X : Type} {q : ℕ} (k : Fin 3) (w : Fin 11 → Words X)
       exact hy (fun b => encoded_step k a r (retained a r ha) b)
     simp [prob,avg,Masks.ind,empty]
 
-#print axioms profile_cap
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

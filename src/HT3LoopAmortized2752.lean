@@ -238,8 +238,4 @@ theorem Batch.amortized_cap (batch : Batch im b g p m s t ys c)
   unfold amortizedBudget
   omega
 end
-#print axioms insertionCost_le
-#print axioms Batch.amortized_exact
-#print axioms Batch.amortized
-#print axioms Batch.amortized_cap
 end Alias29.U2752.HT3.Loop

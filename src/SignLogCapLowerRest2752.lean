@@ -70,8 +70,4 @@ theorem Scanning.match_cursor (row : Scanning a s i step r x)
   exact .inr ⟨step,r+v,row.ctrl.saved ptr small chg,row.len.retain (fun _ _ => rfl),
     price.index.trans (Nat.add_assoc ..),le⟩
 
-#print axioms Rest.move
-#print axioms Idle.back
-#print axioms Scanning.exhaust
-#print axioms Scanning.match_cursor
 end Alias29.U2752.LogHeap.Meter

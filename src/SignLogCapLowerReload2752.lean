@@ -68,8 +68,4 @@ theorem reload (a : Resident l j n s ps ends) (b : Resident l k m s qs rest)
     fun z => (held.nz z).elim⟩,recEq,a.mem keep.mem,b.mem keep.mem,held⟩
   exact (room_live b.valid b.size ⟨step/2,lt,recEq⟩).tag b.valid
 
-#print axioms lower_window
-#print axioms read_cursor
-#print axioms Room.tag
-#print axioms reload
 end Alias29.U2752.LogHeap.Meter

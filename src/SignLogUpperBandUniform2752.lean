@@ -43,15 +43,11 @@ theorem regionInterval
   · exact .inl lt
   · exact .inr (atIndex j ge (List.mem_range.mp mem))
 
-#print axioms regionInterval
-
 private theorem interval0_8_0 : RegionOK .ht0 8 0 0 256 1 64 := by
   refine regionInterval (by decide) ?_
   intro j low high
   change LogHeap.schedule .ht0 (256+j) = (1,64)
   simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
-
-#print axioms interval0_8_0
 
 private theorem interval0_7_0 : JoinOK .ht0 0 7 1 0 128 74 := by
   refine ⟨by decide,by decide,by decide,?_⟩
@@ -60,8 +56,6 @@ private theorem interval0_7_0 : JoinOK .ht0 0 7 1 0 128 74 := by
   change LogHeap.schedule .ht0 (128+j) = (16,74)
   simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
 
-#print axioms interval0_7_0
-
 private theorem interval0_6_0 : JoinOK .ht0 0 6 2 0 64 129 := by
   refine ⟨by decide,by decide,by decide,?_⟩
   refine regionInterval (by decide) ?_
@@ -69,15 +63,11 @@ private theorem interval0_6_0 : JoinOK .ht0 0 6 2 0 64 129 := by
   change LogHeap.schedule .ht0 (64+j) = (16,129)
   simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
 
-#print axioms interval0_6_0
-
 private theorem interval2_8_0 : RegionOK .ht2 8 0 0 256 1 64 := by
   refine regionInterval (by decide) ?_
   intro j low high
   change LogHeap.schedule .ht2 (256+j) = (1,64)
   simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
-
-#print axioms interval2_8_0
 
 private theorem interval2_7_0 : JoinOK .ht2 2 7 1 0 128 105 := by
   refine ⟨by decide,by decide,by decide,?_⟩
@@ -86,16 +76,12 @@ private theorem interval2_7_0 : JoinOK .ht2 2 7 1 0 128 105 := by
   change LogHeap.schedule .ht2 (128+j) = (8,105)
   simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
 
-#print axioms interval2_7_0
-
 private theorem interval2_6_0 : JoinOK .ht2 2 6 2 0 64 135 := by
   refine ⟨by decide,by decide,by decide,?_⟩
   refine regionInterval (by decide) ?_
   intro j low high
   change LogHeap.schedule .ht2 (64+j) = (32,135)
   simp (disch := omega) only [LogHeap.schedule, if_pos, if_neg]
-
-#print axioms interval2_6_0
 
 def zeroBand : Band .ht0 1 8 0 2 htZero :=
   let z := (Band.squared 8 0 256 plainBand 64 (by decide) (by decide)
@@ -130,7 +116,5 @@ theorem two_sides : Models .ht2 2 htTwo (lhs numberTwo) ∧
     Models .ht2 3 htTwo (rhs numberTwo) :=
   ⟨twoBand.ok 0 le_rfl (by decide),twoBand.ok 1 (by decide) (by decide)⟩
 
-#print axioms zero_sides
-#print axioms two_sides
 end Alias29.U2752.LogHeap.Logical.Upper
 end

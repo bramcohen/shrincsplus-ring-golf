@@ -87,7 +87,5 @@ theorem follows (n : ℕ) (p : Source m n)
   rw [lookup,direct hm _ (ok i)]
   rfl
 
-#print axioms coarsen
-#print axioms follows
 end
 end Uniform2754.Calls.Wire

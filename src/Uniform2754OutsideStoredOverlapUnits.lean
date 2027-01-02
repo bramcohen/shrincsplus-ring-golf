@@ -295,7 +295,6 @@ def cents : ℕ → ℕ
   | 8 => 42173
   | _ => 0
 
-
 def ix (b p : ℕ) := (indexRow b >>> (3*p)) % 8
 def rep (b i : ℕ) := (reprRow b >>> (6*i)) % 64
 def raw (b i m : ℕ) := (costRow b >>> (49*(21*i+m))) % 562949953421312
@@ -325,11 +324,5 @@ theorem advance : ∀ h : Fin 8, ∀ m : Fin 21,
     16 * bill h (m.val+6) + 12 * bill h (m.val+12) ≤ 2047 * bill (h.val+1) m :=
   by decide +kernel
 
-
-#print axioms lookup
-#print axioms start
-#print axioms endCost
-#print axioms mono
-#print axioms advance
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Units

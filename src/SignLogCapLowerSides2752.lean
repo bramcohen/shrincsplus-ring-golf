@@ -63,6 +63,4 @@ theorem child_addrs (left : TopSeek.field s 16 = addr (2*i))
       next_addr,Nat.add_sub_cancel]
     exact ⟨rfl,rfl⟩
 
-#print axioms partner_addr
-#print axioms child_addrs
 end Alias29.U2752.LogHeap.Meter

@@ -59,9 +59,4 @@ theorem metadata_pair (left : s.pc = 0x69cc) (right : t.pc = 0x69cc)
   obtain ⟨head,rows⟩ := eq.ordinary a.data b.data
   exact ⟨u,v,i,j,a,b,head,rows,fun d => same_blocks rows d 44 le_rfl⟩
 
-#print axioms metadata_run
-#print axioms metadata_segment
-#print axioms same_degree
-#print axioms same_blocks
-#print axioms metadata_pair
 end Alias29.U2752.SignerLog.Scan.TargetStages

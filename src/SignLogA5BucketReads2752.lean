@@ -509,5 +509,4 @@ theorem bucketReads {P : MachineState → Prop} {a b e w y z : MachineState} {ta
     exact empty path now scan moved keep ((live.reach path).empty now scan moved)
 end
 
-#print axioms bucketReads
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

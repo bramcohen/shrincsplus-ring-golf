@@ -95,9 +95,4 @@ theorem top_prepared {ι : Type} {h : Hash} {c : Fin (newCT (parent .ht2).idx)}
   obtain ⟨t,j,pre,lim,req,tab,out⟩ := top_request input ready h zero
   exact ⟨t,_,_,_,_,j,pre,by omega,req,tab,body t req tab out⟩
 
-#print axioms topCode
-#print axioms topSite
-#print axioms heap
-#print axioms top_request
-#print axioms top_prepared
 end Alias29.U2752.SignerLog.Scan.Offers.Reentry

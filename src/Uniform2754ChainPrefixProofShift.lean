@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed
 variable {b u : ℕ} {g : Fin n → Status} {w : Window} {r : Fin n → Choice}
 
@@ -76,7 +75,6 @@ theorem shiftWindow (t : Tracks b g w) :
   · have k := t.capY
     dsimp;split_ifs <;> omega
   dsimp;omega
-#print axioms shiftWindow
 end Mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

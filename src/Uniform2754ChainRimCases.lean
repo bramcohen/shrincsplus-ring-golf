@@ -15,10 +15,8 @@ variable {H : Type} [Fintype H] [DecidableEq H] {D : Type} [Fintype D]
 
 open Wide.History2754.Witness.Repeated
 
-
 open Bands
 variable {g : H → Status} {u : ℕ} {E G : Type} [Fintype E] [Fintype G] [DecidableEq G]
-
 
 variable [DecidableEq D] [DecidableEq E]
     (h : Clear g r b) (B : Finset G)
@@ -71,6 +69,5 @@ theorem lateCases (g0 : D ⊕ E → Cost) (base : ↥(Assignment.common r b) →
   exact newer (mem_sdiff.mpr ⟨(sideRange (commonSub r b) _).mpr
     ⟨(Assignment.pack B x).2 i,rfl⟩,old⟩)
 
-#print axioms lateCases
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

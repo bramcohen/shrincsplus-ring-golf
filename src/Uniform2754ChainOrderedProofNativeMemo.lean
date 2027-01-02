@@ -12,7 +12,6 @@ open Reentry.Uniform2754.HighSource.Return.OrbitBill
 open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 
-
 abbrev Grid := List (List (List ℕ))
 
 def array3 (m a : ℕ) (F : ℕ → ℕ → ℕ → ℕ) : Grid :=
@@ -52,7 +51,6 @@ theorem quoteReplay (u v : ℕ) (k : Fin 3) (p : Fin 44) (s m : ℕ) (tag : Pair
       entry3 (replay (fun c r => ⌈(v:ℚ)*coefficient p m c r⌉₊) m
         (L.map (tick u ∘ ceilingRates k p.val s m tag)) 0) m 0 0 :=
   (replayEq _ _ le_rfl le_rfl).symm
-#print axioms quoteReplay
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

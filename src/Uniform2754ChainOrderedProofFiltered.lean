@@ -86,7 +86,5 @@ theorem selectedTotal (W : H → Bool → ℚ) (g : H → Status) :
   unfold selectedPay sumPay
   simp only [←Bool.not_eq_true]
   exact sum_filter_add_sum_filter_not _ _ _
-#print axioms selectedMean
-#print axioms selectedTotal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex

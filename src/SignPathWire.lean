@@ -81,7 +81,5 @@ theorem fields (bound : w.Bounded) :
   intro i
   exact ⟨(eq i).trans (encoded_field (profile p) i _ _ (bound i _ (h i))),x i,h i,rfl⟩
 
-#print axioms at_slot
-#print axioms fields
 end Walk
 end Alias29.U2752.Signer.Scan.PathWire

@@ -31,6 +31,5 @@ theorem totalEnd {C : RowCost (Fin q)} {d : Fin 4} {i first : Bool} {V : Mask ‚Ü
   simp_rw [‚ÜêendTicketEq h hp]
   unfold avg
   rw [sum_comm,sum_div]
-#print axioms totalEnd
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty

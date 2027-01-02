@@ -8,5 +8,4 @@ theorem numerator_joined (c h : ℕ) :
   rw [joinedPool_eq,joinedPool_eq]
   rfl
 
-#print axioms numerator_joined
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

@@ -34,8 +34,4 @@ theorem log_not_issued (s : MachineState) (pc : s.pc = 0x8ce8) : issued s = fals
 theorem tail_code : TailCode image :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-#print axioms branch_code
-#print axioms miss_code
-#print axioms log_not_issued
-#print axioms tail_code
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

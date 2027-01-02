@@ -81,7 +81,5 @@ theorem owner_lookup (a : Bundle w) (z : Pads) (i : Fin (rootCount w)) :
     (ownerTape w (a,z)).2 (ownerKey w a.1 i) = a.2 i :=
   Fair.fill_at _ _ _ _
 
-#print axioms owner_law
-#print axioms owner_lookup
 end
 end Uniform2754.Calls.Wire

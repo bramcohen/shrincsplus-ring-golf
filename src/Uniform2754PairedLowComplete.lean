@@ -50,5 +50,4 @@ theorem verified : RaisedChecks := by
 open Contacts Batch Paired
 theorem primaryLowClosed : Ledger2754.charge (smallBill pairedRate) ≤ 2786815191/10^6 :=
   payRaised verified
-#print axioms primaryLowClosed
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedLow

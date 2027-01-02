@@ -60,8 +60,4 @@ theorem Buckets.off (b : Buckets s t (cells (headPtr s j)) items ends)
   exact ⟨fun i => l.chain (b.left i) (high i) (live i),
     fun i => r.chain (b.right i) (high i) (live i),b.apart⟩
 
-#print axioms OffCursor.read
-#print axioms OffCursor.chain
-#print axioms OffCursor.field
-#print axioms Buckets.off
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

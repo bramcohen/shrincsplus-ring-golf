@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {J : Type} [Fintype J] [DecidableEq J] {q d e r : ℕ}
 
 variable {D G : Type} [Fintype D] [DecidableEq D] [Fintype G] [DecidableEq G]
@@ -73,6 +72,5 @@ theorem layout (s : D ↪ J) (t : G ↪ J) (L : List D) (M : List G)
   · unfold z
     rw [List.length_map,←List.toFinset_card_of_nodup nd',full',card_univ]
 
-#print axioms layout
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

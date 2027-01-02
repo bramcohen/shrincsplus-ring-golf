@@ -72,7 +72,4 @@ theorem root_lists [DecidableEq Q] (T : RootModel Q Label k) (z : Q → Ans)
     rw [eq,order,ident,ident]
     exact List.take_prefix _ _
 
-#print axioms agrees_eq
-#print axioms root_test
-#print axioms root_lists
 end Alias29.U2752.LogHeap.Logical.Upper

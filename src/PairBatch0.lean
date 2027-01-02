@@ -14,10 +14,4 @@ def v21 : ℕ := eval% proposal (false,true,false) (true,false,false)
 theorem check21 : block (false,true,false) (true,false,false) = v21 := by rw [fastBlock]; decide +kernel
 def v22 : ℕ := eval% proposal (false,true,false) (false,true,false)
 theorem check22 : block (false,true,false) (false,true,false) = v22 := by rw [fastBlock]; decide +kernel
-#print axioms check00
-#print axioms check10
-#print axioms check11
-#print axioms check20
-#print axioms check21
-#print axioms check22
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

@@ -75,7 +75,5 @@ theorem pairRate (k : Fin 3) (r : Ticket) (z : Terminal) :
       push_cast
       ring
 
-#print axioms parentRate
-#print axioms pairRate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Tensor

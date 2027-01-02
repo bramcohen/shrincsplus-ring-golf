@@ -83,8 +83,6 @@ theorem compatibleBill {c : Cell} {j w : ℕ} (h : Compatible c.ctx j w)
   congr 1
   ring
 
-#print axioms compatibleBill
-
 def base3 (g : Fin 3 → Status) (r : Fin 3 → Choice) :=
   stats 0 g r (afterwards 7 g defer r) (univ \ Cohorts.live (afterwards 7 g defer r))
 def head3 (r : Fin 3 → Choice) (u : Data8) (j : ℕ) :=
@@ -148,8 +146,6 @@ theorem familyTotal (h : Family g3 r3 w) (u : ℕ) :
     h.shared.le bound
   rw [←mul_sum,tickTotal,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,Nat.cast_ofNat] at t
   exact t
-
-#print axioms familyTotal
 
 end LatePair
 end Duty

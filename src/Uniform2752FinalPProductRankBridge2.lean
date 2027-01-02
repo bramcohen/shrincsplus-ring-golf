@@ -626,7 +626,4 @@ theorem buildCorners_foldl_eq {β : Type} (sh : ℕ)
   intro x2 hx2 acc2
   exact hinner (List.mem_range.mp hx0) (List.mem_range.mp hx1) (List.mem_range.mp hx2) acc2
 
-#print axioms buildCorners_foldl_eq
-#print axioms bin_sum_eq_2048_mul
-
 end Uniform2754.ChainDetailed.Product.RankCert

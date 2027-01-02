@@ -63,7 +63,5 @@ theorem pinCover (hj : j ≤ 10) (r : Ticket) (v : Names n) (a : Bucket n)
   · exact Or.inr ⟨i,false,l⟩
   exact Or.inr ⟨i,true,l⟩
 
-#print axioms bookedContact
-#print axioms pinCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window

@@ -73,7 +73,6 @@ theorem fastThreeLe (i : Fin 3) (d : Fin 4) (h j : Bool) (w : Window) :
   rw [sumTo_eq]
   exact sum_le_sum fun x _ => oneTermLe i d w x
 
-#print axioms fastThreeLe
 end Later
 end Reuse
 end

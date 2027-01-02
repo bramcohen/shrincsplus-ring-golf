@@ -219,5 +219,4 @@ theorem run (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
     out,sub,by omega⟩
 end
 
-#print axioms run
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Append

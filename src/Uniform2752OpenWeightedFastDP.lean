@@ -63,6 +63,4 @@ theorem endCost : ∀ g : ℕ, g ≤ 6 → 0 < g → ∀ y ≤ 2048 - g,
     16 ≤ steps y + steps (2048 - (y : ℤ) - g) := by
   decide +kernel
 
-#print axioms bothHops
-#print axioms endCost
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.GapEdges.Weighted

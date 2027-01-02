@@ -68,15 +68,11 @@ theorem extra_paid (more : l ≠ .ht0) (dst : CodeAt im (tipPC l + 124) Tip.seco
     rfl
   exact ⟨steps,q,(CodeAt.fetch_at dst 15 _ rfl _ atHash).trans rfl,op.mode,op.valid,op.input⟩
 
-#print axioms extra_paid
-
 theorem extra_run (more : l ≠ .ht0) (dst : CodeAt im (tipPC l + 124) Tip.secondCode)
     (pc : s.pc = tipPC l + 124) (ans : Tip.Answer s a) :
     Quiet im (stop l) s (Tip.packet l s) 15 ∧
     Issued.QueryAt im (Tip.query (s.getReg .x9) (s.getMem 0x2008) a) (Tip.packet l s) := by
   exact (extra_paid more dst pc ans).2
-
-#print axioms extra_run
 
 def extraCalls (l : Layer) (s : MachineState) (a : BitVec 256) : List Query :=
   match l with
@@ -122,15 +118,11 @@ theorem tip_reply_paid (h : Hash) (pc : s.pc = tipPC l + 124) (ans : Tip.Answer 
     exact .steps run (.next rfl)
   · cases l <;> first | exact out | exact (more rfl).elim
 
-#print axioms tip_reply_paid
-
 theorem tip_reply (h : Hash) (pc : s.pc = tipPC l + 124) (ans : Tip.Answer s a) :
     ∃ t, Prefix image h (stop l) s t (Tip.replySteps l) ∧
       TracePrefix h (stop l) s t (Tip.replySteps l) (extraCalls l s a) ∧
       Tip.Parsed l t (Tip.reply l h (s.getReg .x9) (s.getMem 0x2008) a) ∧ Tip.Frame s t := by
   obtain ⟨t,p,q,_,r⟩ := tip_reply_paid h pc ans
   exact ⟨t,p,q,r⟩
-
-#print axioms tip_reply
 
 end Alias29.U2752.SignerLog.Scan.PathWindow

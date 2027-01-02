@@ -30,8 +30,6 @@ private theorem blocks_length (w n : Nat) (xs : List Nat) :
     simp only [List.flatMap_cons, List.length_append, List.length_ofFn, ih, List.length_cons]
     rw [Nat.add_mul, Nat.one_mul, Nat.add_comm]
 
-#print axioms blocks_length
-
 def code : List (BitVec 32) :=
   blocks 32 64 (Alias29.Streams.chunks.take 124) ++
   blocks 32 28 (Alias29.Streams.chunks.drop 124)
@@ -67,13 +65,5 @@ theorem layout_ok : LayoutValid layout size image :=
   layout_valid image size_lt_limit
 
 theorem valid : image.Valid size layout := ⟨size_lt_limit, layout_ok⟩
-
-#print axioms code_length
-#print axioms data_length
-#print axioms bytes
-#print axioms size_lt_limit
-#print axioms base_eq
-#print axioms layout_ok
-#print axioms valid
 
 end Alias29.U2752.Signer

@@ -127,6 +127,4 @@ theorem next (c : Blocks im b) (pc : s.pc = loc b 324)
     exact ⟨out,q,le,rfl⟩
   · exact .inr ⟨here,data⟩
 
-#print axioms Available.transfer
-#print axioms next
 end Alias29.U2752.HT3.Matched

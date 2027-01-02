@@ -85,6 +85,5 @@ theorem Window.bound {B I K : Type} [Fintype B] [Fintype I] [Fintype K] {q : ℕ
   exact (ceilingIff _ _).mpr (joined P cap heavy lin R hv R0 u.trial u.entry low u.edge u.x total hd u.nn u.ν
     u.m u.g u.localLaw u.carry u.ordinary mean regular u.c high u.big u.y u.large u.e hF u.hdr u.point u.early p u.pay)
 
-#print axioms Window.bound
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

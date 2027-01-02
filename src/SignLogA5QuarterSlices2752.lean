@@ -182,8 +182,4 @@ theorem indexFrame (r : Live o i k hdr s) (hj : j < 2)
     all_goals rfl
   rw [rule,if_neg off]
 
-#print axioms probe
-#print axioms save
-#print axioms launchQuarter
-#print axioms indexFrame
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.QuarterPath

@@ -10,7 +10,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 18000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 variable {r : Row} {s : State} {i t : ℕ} {v : Move}
 
 theorem fits_idle (h : Counts r s) (last : t = r.last → i = s.center)
@@ -69,9 +68,5 @@ theorem FitsMove.target (ok : FitsMove r s i v) (m : Marks) (hm : m.active.lengt
   · exact Nat.zero_le _
   · simpa [updated,Marks.sort] using h
 
-#print axioms fits_idle
-#print axioms fits_moves
-#print axioms FitsMove.update
-#print axioms FitsMove.target
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

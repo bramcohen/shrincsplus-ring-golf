@@ -31,7 +31,6 @@ theorem offset_row (v : ℚ) (h : a ≤ v) (ha : 0 ≤ a) (hu : 0 ≤ u) :
   have e := partial_bound H k d a _ u ha (sub_nonneg.mpr h) hu
   simpa only [add_sub_cancel] using And.intro e.1
     (And.intro (split_mass H k d a (v-a) u) e.2.2)
-#print axioms offset_row
 
 end
 end Alias29.U2754.BlockLift

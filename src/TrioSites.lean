@@ -82,7 +82,5 @@ theorem toWire {p : Path} {r : Pattern} (h : realizes p r) : possible r (wire p)
   unfold possible wire
   rw [origin]
   exact ⟨h.1,readSites _ _ _ h.2⟩
-#print axioms actual
-#print axioms toWire
 end
 end Short2755.Primary.Trio.Joint

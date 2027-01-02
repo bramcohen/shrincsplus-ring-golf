@@ -10,15 +10,10 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
-
 namespace Mixed
-
 
 namespace Packed
 open _root_.Alias29.Radix
-
-
 
 def bump (b n k : ℕ) (H : ℕ → ℕ → ℕ) (a t : ℕ) :=
   (16*radix b)^(n-(k+a+t))*H a t
@@ -45,7 +40,6 @@ theorem branchEq (u b n k s : ℕ) (L : List Pair) (H : ℕ → ℕ → ℕ)
     (fun a t h => (e a t (by omega)).trans (raise b n k s a t H (by omega)))
   simp only [z,branch,scale,Nat.cast_mul,Nat.cast_pow,div_mul_eq_div_div]
 
-#print axioms branchEq
 end Packed
 end Mixed
 end
@@ -58,16 +52,10 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
-
 namespace Mixed
-
 
 namespace Packed
 open _root_.Alias29.Radix
-
-
-
 
 def low (u b n : ℕ) (w : Window) (i j : Bool) (T : Table) (cut : ℕ) :=
   branch u b n w.k (detail u b n w)
@@ -106,8 +94,6 @@ theorem highEq (u b n k r s : ℕ) (i j : Bool) (T : Pool) (cut : ℕ)
   · simp [e]
   rw [if_neg e,if_neg e]; exact Mixed.poolEq u b n k r i j T s a t h
 
-#print axioms lowEq
-#print axioms highEq
 end Packed
 end Mixed
 end

@@ -15,5 +15,4 @@ theorem outside_span_low {q : Word} (lo : 0x70010 ≤ q.toNat) (hi : q.toNat < 0
   unfold OutsideGroups LeafPoly.OutsideCoeffs LeafPoly.OutsideAnswers OutsideLoop LeafMark.Outside
   exact ⟨⟨by omega, by omega⟩, ⟨⟨by omega, fun _ => ⟨by omega, by omega⟩⟩, by omega⟩, by omega, by omega⟩
 
-#print axioms outside_span_low
 end Alias29.U2752.LeafAll

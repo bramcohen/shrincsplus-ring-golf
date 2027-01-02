@@ -192,8 +192,6 @@ theorem coverQuote (k : Fin 3) {j b n : ℕ} (hj : 32 ≤ j ∧ j ≤ 39) (hb : 
   · rw [filter_congr (fun a _ => iff0 a)]; exact h0
   · rw [filter_congr (fun a _ => iff1 a)]; exact h1
   · rw [filter_congr (fun a _ => iff2 a)]; exact h2
-#print axioms coverPeak
-#print axioms coverQuote
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

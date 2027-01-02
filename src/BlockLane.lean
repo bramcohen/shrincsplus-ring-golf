@@ -88,8 +88,5 @@ theorem paidRoutes (h : ordinaryTarget x seven) :
     exactBill i x last ≤ ∑ l ∈ lanes i x, groupedBill i x last seven l := by
   rw [←routeSum]
   exact programPaid i x last seven h
-#print axioms paidRoutes
-#print axioms validRoutes
-#print axioms exactRoute
 end
 end Short2755.Primary.Trio.Track.Block

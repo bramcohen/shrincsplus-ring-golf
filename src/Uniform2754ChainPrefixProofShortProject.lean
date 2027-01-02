@@ -9,17 +9,12 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 open _root_.Alias29.CDF
 variable (b : Fin 11) (c u k : ℕ) (p : Bool → ℕ) (m : Mask) (t : Quad) (R : ℕ)
@@ -42,7 +37,6 @@ theorem signedProject (d : Mask) (neg : Bool) (G : ℕ → ℕ → ℕ → ℕ �
   rw [←projectBounded b.val _ G h]
   simp only [signedTerm,Nat.cast_sum,oneRank,clippedTest]
 
-#print axioms signedProject
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

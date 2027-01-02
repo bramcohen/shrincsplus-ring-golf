@@ -44,9 +44,4 @@ theorem seed_div (X d E : Nat) (hd : 0 < d) (h : 16 * X ≤ 15 * E * d) :
     exact Nat.mul_le_mul_left _ (Nat.div_mul_le_self X d)
   exact Nat.le_of_mul_le_mul_right (Nat.le_trans h1 h) hd
 
-#print axioms acc_eq
-#print axioms comb_eq
-#print axioms binom_total
-#print axioms sum_div_le
-#print axioms seed_div
 end WarmCore.Intake.Light

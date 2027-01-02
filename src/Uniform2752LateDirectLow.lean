@@ -223,8 +223,4 @@ theorem lowDirect_le (k : Fin 3) (i : Fin 28) (N : ℕ)
   rw [canonical_eq] at inv
   exact Ordered.Census.satDirect k i _ _ (shared_agrees ag) inv N hres
 
-#print axioms spanInvPage_above
-#print axioms memoize_above
-#print axioms memoSchedule_ok
-#print axioms lowDirect_le
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows.Low

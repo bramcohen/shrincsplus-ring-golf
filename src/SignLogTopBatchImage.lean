@@ -13,5 +13,4 @@ theorem top_batch_image : TopBatch.BatchImage image 0x5808 :=
   ⟨by rw [show TopCombine.loc 0x5808 300 = 0x5cb8 by decide +kernel]; exact top_batch_code,
     top_combine_code⟩
 
-#print axioms top_batch_image
 end Alias29.U2752.SignerLog

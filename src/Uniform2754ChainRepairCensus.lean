@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open Paired
 variable {K T : Finset (Fin n)} {v : DrawRanks n} {S : Fin n → Finset Seed} {t : Tape}
@@ -40,7 +39,6 @@ theorem forcedMean (h : B≤44) {W : ↥T → Bool → ℚ}
   rw [singlePay,←Post.total,meanPay]
   simp only [avg,←mul_sum,mul_div_assoc]
   exact le_rfl
-#print axioms forcedMean
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

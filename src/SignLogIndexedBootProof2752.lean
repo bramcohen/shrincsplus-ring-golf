@@ -110,8 +110,5 @@ theorem Returned.boot (d : Returned sk m h p tree) :
   · rw [List.mem_singleton.mp right]
     exact common_seed _
 
-#print axioms enter_quiet
-#print axioms leave_quiet
-#print axioms Returned.boot
 end
 end Alias29.U2752.LogCap.BootProof

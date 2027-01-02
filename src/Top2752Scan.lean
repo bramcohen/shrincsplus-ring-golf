@@ -392,16 +392,4 @@ theorem firstPass_picked (h : Hash) (T : List (Node × Node × Node)) {a b : Tre
   rw [m] at ag
   exact beq_iff_eq.mp ag
 
-#print axioms shape_tips
-#print axioms shape_count
-#print axioms pick_val
-#print axioms St.small_es
-#print axioms St.small_at
-#print axioms init_small
-#print axioms newP_agree
-#print axioms fillP_small
-#print axioms fillP_good
-#print axioms nextP_keeps
-#print axioms decide1_picked
-#print axioms firstPass_picked
 end Alias29.U2752.Top

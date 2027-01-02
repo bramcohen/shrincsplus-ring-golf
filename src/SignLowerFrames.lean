@@ -12,7 +12,6 @@ set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2400000
 
-
 variable {s t : MachineState} {j : Nat} {l : Layer}
 
 /-- x13 doubles at each new level, x14 counts down modulo 2^64.
@@ -192,7 +191,6 @@ private theorem loop (start : Cursor l 0 s) (hj : j < count l) :
       · unfold base at range
         rw [outside _ (by unfold base; omega),heap.fieldAt i lo (by omega) off ho]
 
-
 def clobber := scratch ++ [.x6,.x7,.x26,.x27,.x28]
 
 def seekPC (l : Layer) : Word := choose l 0x3954 0x4428 0x4f2c
@@ -292,5 +290,4 @@ theorem run (hp : s.pc = start l) :
   · intro i lo hi off ho
     simpa only [MachineState.getMem,pre,post] using heap.fieldAt i lo hi off ho
 
-#print axioms run
 end Alias29.U2752.LowerFrames

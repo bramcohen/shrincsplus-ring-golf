@@ -98,9 +98,5 @@ theorem ordered_row (l : Fin 44) : ordered l = row l := by
 theorem total_eq : totalOrdered = ∑ l : Fin 44,tableCost (row l) := by
   simp only [totalOrdered,ordered_row]
 
-#print axioms separate
-#print axioms mass_nonneg
-#print axioms pin_eq
-#print axioms total_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Physical

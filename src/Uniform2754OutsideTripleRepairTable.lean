@@ -56,7 +56,5 @@ instance (b : ℕ) (s : Bool) : Decidable (step b s) := by unfold step;infer_ins
 theorem table : ∀ b : Fin 24, ∀ s : Bool, step b.val s := by decide +kernel
 theorem initial : 1000000 * fee false 0 ≤ 678 * scale := by decide +kernel
 
-#print axioms table
-#print axioms initial
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

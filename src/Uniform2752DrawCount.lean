@@ -86,9 +86,4 @@ theorem screened_card {l c : ℕ} (hl : l < 4) (hc : c < newCT l) :
     exact ⟨fun h => h.2, fun h => ⟨h.1, h⟩⟩
   rw [accept_card hl hc, e, (counts hl).2.2]
 
-#print axioms lift_card
-#print axioms ranks_card
-#print axioms accept_card
-#print axioms covering_card
-#print axioms screened_card
 end Uniform2752.CountScreen.Draw

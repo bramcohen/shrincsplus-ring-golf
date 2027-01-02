@@ -11,7 +11,6 @@ set_option maxHeartbeats 420000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {q z g a : ℕ} {d : Fin 4} {t : Wide.Ticket} {ts : List Wide.Ticket}
@@ -94,7 +93,6 @@ theorem scriptSum (s q z : ℕ) (d : Fin 4) (ds : List (Fin 4)) (a : ℕ) (f : T
   obtain ⟨v,_,rfl⟩ := mem_image.mp y
   obtain ⟨w,_,e⟩ := mem_image.mp z
   exact h (List.cons.inj e).1.symm
-#print axioms scriptSum
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

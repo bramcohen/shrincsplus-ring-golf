@@ -52,6 +52,4 @@ theorem frame_read (hi : j < count l) (f : Fields l j s) : FrameRead l j 0 s := 
 theorem frames_empty (read : ∀ j, 1 ≤ j → j < count l → Fields l j s) :
     Frames l Account.empty s := ⟨fun j lo hi => frame_read hi (read j lo hi),rfl⟩
 
-#print axioms frame_read
-#print axioms frames_empty
 end Alias29.U2752.LogHeap.Meter

@@ -57,6 +57,5 @@ theorem orderSum (hj : j≤27) (hn : n≤28) (v : Names n) :
     order s hj hn v).trans ?_)
   exact priceSum tight _ fun _ => mul_nonneg (indNN _) (indNN _)
 
-#print axioms orderSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Keep

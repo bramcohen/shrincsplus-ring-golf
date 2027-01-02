@@ -68,9 +68,5 @@ theorem rejected (pc : s.pc = 0x74ac) (no : s.getReg .x10 = 0) :
     decide
   exact test.trans (Prefix.ordinary go op jump)
 
-#print axioms checked
-#print axioms packed
-#print axioms packed_op
-#print axioms rejected
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue

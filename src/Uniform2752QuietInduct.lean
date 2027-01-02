@@ -42,7 +42,6 @@ theorem Dsol_eq (bits : ℕ → ℕ) (E N : ℕ → ℕ → ℕ)
     have h4 : 2 ^ (n + 1) = 2 * 2 ^ n := by rw [Nat.pow_succ]; omega
     omega
 
-#print axioms Dsol_eq
 end Short2755.Primary.RootGame.Alias29.Reentry
 
 namespace Uniform2754.ChainDetailed.Product.DarkSurvival44
@@ -99,5 +98,4 @@ theorem induct_bounds (k0 T : ℕ) (bits : ℕ → ℕ) (hbits : ∀ i, bits i �
     unfold loopFloor loopCap
     omega
 
-#print axioms induct_bounds
 end Uniform2754.ChainDetailed.Product.DarkSurvival44

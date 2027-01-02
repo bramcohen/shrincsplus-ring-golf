@@ -68,7 +68,5 @@ theorem certified (seven : Bool) (w : Kernel) (f : ℕ → Curve) (h : Fits c q 
   apply (factored c q seven w f h).trans
   exact sub_le_sub (channel c q false) (channel c q true)
 
-#print axioms channel
-#print axioms certified
 end
 end Short2755.Primary.Trio.Track.Block.Flow

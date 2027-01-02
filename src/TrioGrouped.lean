@@ -76,7 +76,5 @@ theorem different (p : Pattern) (y b : ℕ) (hy : y < 2049) :
     rw [ind,if_pos a]
   · exact indNN _ _
 
-#print axioms grouped
-#print axioms different
 end
 end Short2755.Primary.Trio.Joint

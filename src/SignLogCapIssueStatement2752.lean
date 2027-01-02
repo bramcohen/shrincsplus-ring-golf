@@ -32,6 +32,4 @@ theorem verified (cert : Statement) {C : Nat}
   Issued.verify_sign (s := sub) wire Issued.SplitSalt.ask accepts cert
     Signer.IssueWire.verify cycles room
 
-#print axioms parsed
-#print axioms verified
 end Alias29.U2752.SignerLog.CapIssue

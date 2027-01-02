@@ -456,5 +456,4 @@ theorem Sound.matchPair (ok : Sound A c L s t) (oracle : Hash) (pos : Place)
   exact allowed
 end
 
-#print axioms Sound.matchPair
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

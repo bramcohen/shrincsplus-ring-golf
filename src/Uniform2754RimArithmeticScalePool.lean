@@ -32,7 +32,6 @@ theorem eval_bind (L : Hist α) (k : α → Hist β) (g : β → ℤ) :
     unfold bind at *
     simp only [List.flatMap_cons,eval_append,e,ih,eval_cons]
 
-
 def splitBy (f : α → Bool) : Hist α → Hist α × Hist α
   | [] => ([],[])
   | z::zs =>

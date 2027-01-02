@@ -63,11 +63,6 @@ theorem num40_eq (L : Book) (ok : L.valid) (n i r : ℕ) (h : i+r < n+2) :
   rw [num40,if_pos le,Nat.cast_mul,second_eq L ok,scale,Nat.cast_mul]
   ring
 
-#print axioms valid_bare
-#print axioms den40_pos
-#print axioms forty_nn
-#print axioms second_eq
-#print axioms num40_eq
 end Packed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -51,6 +51,5 @@ theorem cellPrice (j b : ℕ) (z : Core k) (r : Ranks (Fin n)) (P : Occurrence)
   exact le_of_mul_le_mul_left
     ((div_le_div_iff_of_pos_right (by positivity)).mp h |>.trans (le_of_eq (mul_assoc ..)))
     (volPos j b z r)
-#print axioms cellPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

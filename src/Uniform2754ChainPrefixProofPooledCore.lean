@@ -37,7 +37,6 @@ theorem row {k : Fin 3} {i : Fin 28} (L : Fin 44 → ℚ) (q : ℕ)
     exact add_le_add (add_le_add (d p (by assumption)) le_rfl) le_rfl
   exact le_rfl
 
-#print axioms row
 end PooledRows
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late

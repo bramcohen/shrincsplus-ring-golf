@@ -68,9 +68,4 @@ theorem Decoded.carry (d : Decoded s t l x v) :
   rw [d.control.1, ← BitVec.toNat_inj, rv64_remu_toNat _ _ nz, ct, d.quotient, eq,
     BitVec.toNat_ofNat, Nat.mod_eq_of_lt ((Draw.readback l.isLt d.accepted).1.trans bound)]
 
-#print axioms Decoded.valid
-#print axioms Decoded.word
-#print axioms Decoded.lastNine
-#print axioms Decoded.control
-#print axioms Decoded.carry
 end Alias29.U2752.Verifier.LayerDraw

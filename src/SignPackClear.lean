@@ -131,5 +131,4 @@ theorem Region.clear (h : Region s (n+1)) (here : CodeAt program pc loop) (p : s
     obtain ⟨t,tail,ep,clr⟩ := ih (h.after pc) rfl
     exact ⟨_,(run.trans tail).of_eq (by omega) (by omega),ep,h.prepend clr⟩
 
-#print axioms Region.clear
 end Alias29.U2752.Signer.PackPrefix

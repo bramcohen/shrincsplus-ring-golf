@@ -134,5 +134,4 @@ def secondNum : ℕ → ℕ
   | _ => 0
 theorem numeric : ∀ n : Fin 28, hitsPow n.val positive =
     hitsPow n.val negative + secondNum n.val := by decide +kernel
-#print axioms numeric
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

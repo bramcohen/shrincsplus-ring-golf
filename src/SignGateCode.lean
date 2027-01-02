@@ -47,10 +47,4 @@ theorem test_at : CodeAt image 0x1358 DigestGate.test :=
 theorem exit_at : CodeAt image 0x1360 exitCode :=
   CodeAt.sub body_at 74 6 (by decide)
 
-#print axioms copy_at
-#print axioms salt_at
-#print axioms gate_at
-#print axioms target_at
-#print axioms test_at
-#print axioms exit_at
 end Alias29.U2752.Signer.Scan

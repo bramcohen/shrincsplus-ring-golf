@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired Paired.Forest
 variable {A S : Finset (Core k)} {j b : ℕ} {M : ℚ} {g : Status}
@@ -67,8 +66,6 @@ theorem openedOffset {t rad : ℕ} (h : Released a w t rad) (j : ℕ) :
   simp [FrameOf.atSite,releaseFrame,orient,size,h,Geometry.same] at e ⊢
   omega
 
-#print axioms darkSlice
-#print axioms openedOffset
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

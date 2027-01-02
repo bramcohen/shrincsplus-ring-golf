@@ -129,8 +129,6 @@ theorem rowsUpperG (f : ℕ) {unit : ℕ} (hu : 0 < unit) {l : Mask} (s b A p t 
   · change n-j-(n-s-p)+(n-s-b+A-t) ≤ 2*n
     omega
 
-#print axioms rowsUpperG
-#print axioms pricedTermEqG
 end Joint
 end LatePair
 end Duty

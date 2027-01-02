@@ -154,5 +154,4 @@ theorem route_sound (L : List Pair) (R : Endpoints) (ok : verifyRoute L R = true
     intro z hz
     rw [(f z hz).2]
 
-#print axioms route_sound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive

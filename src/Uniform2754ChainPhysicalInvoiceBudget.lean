@@ -60,7 +60,5 @@ theorem room :
   decide +kernel
 end Prices
 
-#print axioms Prices.live
-#print axioms Prices.room
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical

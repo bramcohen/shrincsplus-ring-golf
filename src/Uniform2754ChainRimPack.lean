@@ -82,7 +82,6 @@ theorem price (q j k m t : ℕ) (a b c : ℕ[X]) (ha : a.natDegree ≤ 1)
   simp only [mem_range] at hi hv
   rw [eq _ _ (by omega) (by omega),if_neg (fun e => hn e.2),zero_mul]
 
-#print axioms price
 end Uniform2754.ChainRimPack
 
 namespace Uniform2754.ChainRimPack
@@ -110,7 +109,6 @@ def Linear.digits (a : Linear) := a.stay + a.follow*scale
 def Row.number (r : Row) (q : ℕ) : ℕ :=
   let h := 560*(q+1)
   (r.left.digits + (r.mid.digits <<< h) + (r.right.digits <<< (h*(q+1)))) ^ q
-
 
 theorem packShift (a b : ℕ) : a <<< (560*b) = a * scale^b := by
   rw [Nat.shiftLeft_eq,scale,pow_mul]
@@ -156,5 +154,4 @@ theorem batch {A : Type} [Fintype A] (r : A → Row) (w : A → ℕ)
   refine sum_congr rfl fun i _ => ?_
   rw [price q j k m t _ _ _ (Linear.degree _) (Linear.degree _) (Linear.degree _) h hj,mul_assoc (w i)]
 
-#print axioms batch
 end Uniform2754.ChainRimPack

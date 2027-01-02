@@ -129,7 +129,4 @@ theorem wide_iff {l : ℕ} (hl : l < 4) {d : (layer l).Word} (hd : (layer l).Val
       have hx := (bit (j/5) hp).mpr (hc _ hp)
       rwa [show j = 5*(j/5)+4 by omega, Bool.and_true]
 
-#print axioms flags_bit
-#print axioms scan_bit
-#print axioms wide_iff
 end Uniform2752.CountScreen.Coverage

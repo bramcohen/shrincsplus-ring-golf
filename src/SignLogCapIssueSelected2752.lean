@@ -32,5 +32,4 @@ theorem selected_result (typed : TypedSig y k sig)
   obtain ⟨T,arr,halt,out⟩ := typed.halt h
   exact path_cont arr (.next ⟨halt,Result.of_pack out.symm (typed.salt lo hi pad) ok⟩)
 
-#print axioms selected_result
 end Alias29.U2752.SignerLog.CapIssue

@@ -103,5 +103,4 @@ theorem trim (pc : s.pc = 5988) (hm : m ≤ 50) (x11 : s.getReg .x11 = addrOf 0x
     ∃ t, Steps image s (trimCost m high) (trimCost m high) t ∧ Trimmed s t m high :=
   trimAt trim_at pc hm x11 x31 word
 
-#print axioms trim
 end Alias29.U2752.Verifier.FirstDivide

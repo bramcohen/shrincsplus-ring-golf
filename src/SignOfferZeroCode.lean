@@ -81,5 +81,4 @@ abbrev prepareRight.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨{ RegFile.init with r10 := (.reg .x19), r11 := (.reg .x9), r14 := (.c 10#64) }, [], []⟩, (.c 0x100c#64), .fuel, 3, 3⟩
 theorem prepareRight : (symRun {} (region 0x228c 3) 4096 3) = some prepareRight.res := by rfl
 
-#print axioms divAt
 end Alias29.U2752.Signer.OfferZero

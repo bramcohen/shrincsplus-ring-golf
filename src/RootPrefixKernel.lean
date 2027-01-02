@@ -108,7 +108,5 @@ theorem evalTwo (x y : Path) :
     two i B x y s = umean (Fin 2 → Word) (kernel i B s ![x,y]) := by
   rw [← block]
   simp [two,Fin.prod_univ_two]
-#print axioms evalOne
-#print axioms evalTwo
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Rank

@@ -37,8 +37,6 @@ theorem root_calls_common (h : Hash) (sk : SecretKey) :
     fun q hq => footprint_of_qall common p hp q (calls_subset_footprint h p q hq)
   exact transfer (root scanFull sk) (root_common sk)
 
-#print axioms root_calls_common
-
 variable {sk : SecretKey} {m : Message} {h : Hash} {v : MachineState}
 
 theorem started_of_trace (s : MachineState)
@@ -61,9 +59,4 @@ theorem started_of_footprint (s : MachineState)
   · exact common_seed s
   · exact footprint_of_qall common (root scanFull sk) (root_common sk) q hroot
 
-#print axioms scan_common
-#print axioms root_common
-#print axioms cached_common
-#print axioms started_of_trace
-#print axioms started_of_footprint
 end Alias29.U2752.SignerLog.Scan.TargetStages

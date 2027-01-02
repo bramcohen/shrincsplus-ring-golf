@@ -94,6 +94,5 @@ theorem rows (μ : Law I) (ν : Law K) (v : J → I → ℚ) (r : Row) (hr : r �
     have e (t : Fin 3) := cell (duration r hr) (weights k).1 (weights k).2 t _
       (counts k t).1 (counts k t).2 (f t) (hf t)
     exact ⟨sum_le_sum fun t _ => (e t).1,sum_le_sum fun t _ => (e t).2⟩
-#print axioms rows
 end
 end Short2755.Primary.RootGame.Distinct

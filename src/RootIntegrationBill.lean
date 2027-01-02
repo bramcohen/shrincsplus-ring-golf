@@ -77,6 +77,5 @@ theorem rows (w : Row) (hw : w ∈ tightTable) :
     apply umean_mono
     intro b
     exact atCost i b
-#print axioms rows
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Sixteen

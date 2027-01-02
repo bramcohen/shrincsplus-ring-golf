@@ -120,8 +120,5 @@ theorem checked1 (idle1 : IdleBound1 u g r b)
   rename_i bad
   exact (noMenu1 d root score A Z h bad u).trans check
 
-#print axioms noMenu1
-#print axioms localQuote1
-#print axioms checked1
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Temperature

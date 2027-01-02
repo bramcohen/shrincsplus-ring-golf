@@ -40,5 +40,4 @@ theorem RouteLaw.bound (L : RouteLaw price r a h m C charge cap) {t : ℕ} (ht :
   L.propagate (future price r a h m) (fun t => back_nn price r a h m (r.last+1-t))
     (by rw [future,Nat.sub_self,back]) (fun _ => future_step price r a h m) ht u valid
 
-#print axioms RouteLaw.bound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

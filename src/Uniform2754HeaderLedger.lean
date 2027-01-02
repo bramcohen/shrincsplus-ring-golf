@@ -60,8 +60,5 @@ theorem forecastRoom (r : Prices 2510 3089 1136 86) :
   have h := (reprice (Ledger2754.forecast r)).1
   unfold gain at h
   linarith only [h]
-#print axioms reprice
-#print axioms ledgerFunded
-#print axioms forecastRoom
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754

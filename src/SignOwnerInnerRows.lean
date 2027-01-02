@@ -157,5 +157,4 @@ theorem Installed.headers {h : Height} (inst : Installed h t) :
   obtain ⟨_,_,trace,_,heap,id,_,_,mem⟩ := inst
   exact (trace.headers (schedule h) (setupFields h) (by decide) heap (fun _ => id)).keep mem
 
-#print axioms Installed.headers
 end Alias29.U2752.Signer.Scan.Stores.Owner

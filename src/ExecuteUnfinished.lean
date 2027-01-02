@@ -34,5 +34,4 @@ theorem execute_unfinished_steps_le (image : Image) (hash : Hash) :
          have := ih _ h
          omega)
 
-#print axioms execute_unfinished_steps_le
 end ShrincsGolf.Riscv

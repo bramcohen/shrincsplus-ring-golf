@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {t r fee : ℕ} {H : Ticket → Prop} {s : Site} {g : GoalSite}
 
@@ -68,7 +67,6 @@ theorem Dormant.price (h : Dormant k x j H r fee) (time : r ≤ t) (le : t ≤ j
     exact mul_nonneg (probNN _) (mul_nonneg (Nat.cast_nonneg _)
       (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)))
 
-#print axioms Dormant.price
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

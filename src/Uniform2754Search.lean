@@ -32,7 +32,6 @@ theorem price4 :
   have a1 := nextLevel (b:=9) (C:=2319) rfl (by decide) a2 (bal 9 (by decide)) U4.lev1
   exact finish (i:=4) (hard:=56890) (n:=31179) U4.root rfl (by decide) a1
     (bal 7 (by decide)) hx (by decide) (by decide) (by decide) U4.fee
-#print axioms price4
 
 def shape5 := branch 7 722181 (branch 9 9667 (branch 9 2319 (branch 4 1183 (branch 8 162 (ownerShape 5)))))
 theorem owners5 : ownerRow 5 = U5.owners := by decide +kernel
@@ -49,7 +48,6 @@ theorem price5 :
   have a1 := nextLevel (b:=9) (C:=2319) rfl (by decide) a2 (bal 9 (by decide)) U5.lev1
   exact finish (i:=5) (hard:=63258) (n:=34655) U5.root rfl (by decide) a1
     (bal 7 (by decide)) hx (by decide) (by decide) (by decide) U5.fee
-#print axioms price5
 
 def shape6 := branch 7 722181 (branch 9 9667 (branch 9 2319 (branch 4 1183 (branch 4 162 (branch 8 77 (ownerShape 6))))))
 theorem owners6 : ownerRow 6 = U6.owners := by decide +kernel
@@ -67,6 +65,5 @@ theorem price6 :
   have a1 := nextLevel (b:=9) (C:=2319) rfl (by decide) a2 (bal 9 (by decide)) U6.lev1
   exact finish (i:=6) (hard:=82234) (n:=45515) U6.root rfl (by decide) a1
     (bal 7 (by decide)) hx (by decide) (by decide) (by decide) U6.fee
-#print axioms price6
 end
 end Uniform2754.Owner

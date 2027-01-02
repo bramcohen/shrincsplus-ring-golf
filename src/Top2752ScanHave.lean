@@ -127,7 +127,4 @@ theorem live_have (c : CodeAt im base TopSeek.code) (pc : s.pc = loc base 6) {P 
     · rw [e, partnerFrame, if_neg (by omega),
         show (BitVec.ofNat 64 1 <<< (6 : Nat) ^^^ 64 : Word) = 0 by decide, add_zero]
 
-#print axioms resume_have
-#print axioms live_have
-
 end Alias29.U2752.Top.Mem

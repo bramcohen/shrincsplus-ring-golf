@@ -57,6 +57,5 @@ theorem records (width : 2 ≤ u) (xs : List (Layer S (Fin q) ok)) (s : S) (hs :
   simp_rw [← eq]
   rw [sum_const,nsmul_eq_mul,← mul_div_assoc,mul_one]
 
-#print axioms records
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

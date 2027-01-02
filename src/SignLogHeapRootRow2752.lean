@@ -246,8 +246,6 @@ theorem RootAt.run_head (ch : Chain s (rootSlot s) xs d) :
   obtain ⟨t,k,pl,hk,mem,out⟩ := a.run_frame ch
   exact ⟨t,k,pl,hk,mem.1,out⟩
 
-#print axioms RootAt.run_frame
-
 theorem RootAt.run (ch : Chain s (rootSlot s) xs d) :
     ∃ t k, Plain l s t k ∧ k ≤ 27 ∧
       ((xs = [] ∧ AtSeek l I H.advanced t) ∨
@@ -257,9 +255,6 @@ theorem RootAt.run (ch : Chain s (rootSlot s) xs d) :
          t.getReg .x18 = (if H.top.step % 2 = 1 then recAddr l H.supplier (H.top.step / 2) else y)) := by
   obtain ⟨t,k,pl,hk,_,out⟩ := a.run_head ch
   exact ⟨t,k,pl,hk,out⟩
-
-#print axioms RootAt.run_head
-#print axioms RootAt.run
 
 end Root
 

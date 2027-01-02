@@ -97,6 +97,4 @@ theorem batch (c : Blocks im b) (pc : s.pc = loc b 240) (pair : PairReady s)
   exact ⟨_,_,t,le_rfl,st,⟨next,out.regs.trans regs (fun _ e => e) (by decide),
     x9,x8,ptr,cur,u,out,regs,save⟩,k,le,rfl⟩
 
-#print axioms Inserted.cursors
-#print axioms batch
 end Alias29.U2752.HT3.Matched

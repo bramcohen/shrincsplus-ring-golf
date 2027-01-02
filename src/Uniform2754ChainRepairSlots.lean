@@ -71,7 +71,6 @@ theorem gapsEq {a : Fin n → Contacts.Path}
   funext i
   apply Bool.eq_iff_iff.mpr
   simp only [decide_eq_true_eq,test _ (by omega : s≤ s+i.val) (by omega)]
-#print axioms gapsEq
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

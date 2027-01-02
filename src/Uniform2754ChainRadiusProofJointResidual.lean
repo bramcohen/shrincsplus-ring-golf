@@ -72,7 +72,6 @@ theorem suppressed (cs : List Group) (F : ℕ → List PoolBlock → ℚ) :
     rw [ih]
     simp only [poolCounts,fullHot,remGroup,List.map_cons,List.sum_cons,h,if_false,zero_add] <;> rfl
 
-#print axioms suppressed
 end Joint
 
 end LatePair

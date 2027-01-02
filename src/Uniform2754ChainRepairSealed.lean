@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 open PhysicalRanks Paired
 variable {H : Type}
@@ -51,8 +50,6 @@ theorem Sealed.paid {r : H → Run} (h : Sealed w a b c R l f) (runs : ∀ i,Mod
   refine exists_congr fun i => ?_
   have eq : Reentry.event (a i) w (36+d.val)=(r i).atSlot d.val := (runs i).2 _ d.isLt
   rw [eq]
-#print axioms Sealed.outer
-#print axioms Sealed.hit
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

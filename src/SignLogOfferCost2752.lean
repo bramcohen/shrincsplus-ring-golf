@@ -58,8 +58,6 @@ private theorem ordinary_of_empty (cost : observe image h cut n s = (t,n))
           obtain ⟨c,run⟩ := ih tail empty
           exact ⟨_,.step op act run⟩
 
-#print axioms ordinary_of_empty
-
 theorem recover (path : Prefix image h cut s t n) (trace : TracePrefix h cut s t n []) :
     ∃ c, Steps image s n c t := by
   have a := path 0

@@ -63,5 +63,4 @@ theorem polar_digit (g : List Bool → Pattern) (hg : ∀ p, (g p).length = p.le
     decide +kernel
   simpa only [P,polar_eval,poolPoly_eval,polar_coeff] using packed_digit i (2^1300) P hm
 
-#print axioms polar_digit
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

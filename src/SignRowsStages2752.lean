@@ -217,10 +217,4 @@ theorem rows_visit {R₃ R₂ R₁ R₀ : Finset Query} (loc : S.Local p L x R�
 end Stages
 end
 
-#print axioms Stages.compose_eval
-#print axioms Stages.passed
-#print axioms Stages.local_ordered
-#print axioms Stages.rows_visit
-#print axioms Stages.local_owner
-
 end Uniform2752.SignRows

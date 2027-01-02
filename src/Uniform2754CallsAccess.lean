@@ -55,6 +55,5 @@ def enumeration {T : Type} {a b : Fintype T}
      subst b
      exact @Reader.law _ _ _ _ _ _ a _ x⟩
 
-#print axioms triple
 end
 end Uniform2754.Calls.Reader

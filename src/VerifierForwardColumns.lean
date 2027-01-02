@@ -107,9 +107,4 @@ theorem sibling_nat (h : (s.getMem 4368).toNat < 2049) (i : Nat) :
     exact flip _ _ (direction_lt _ _)
   rw [reduce_nat _ (by rw [other]; omega), other, own_nat h, sibling]
 
-#print axioms in_row
-#print axioms children_ne
-#print axioms bit_nat
-#print axioms own_nat
-#print axioms sibling_nat
 end Alias29.U2752.Verifier.Forward

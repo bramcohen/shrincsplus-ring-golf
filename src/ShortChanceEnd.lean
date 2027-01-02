@@ -18,7 +18,5 @@ theorem table_end (F : ℕ → ℕ → ℝ) {S r : ℝ} (hS : 0 ≤ S) (hr : 0 �
     F n 0 ≤ 1/2^395 :=
   (le_shortChance F hS hr h1 h2 terminal recurrence n 0).trans (shortChance_end hn)
 
-#print axioms shortChance_end
-#print axioms table_end
 end
 end Short2755.Primary.RootGame.RetryBudget

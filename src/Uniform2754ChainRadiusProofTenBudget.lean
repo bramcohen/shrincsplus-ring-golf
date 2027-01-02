@@ -44,8 +44,5 @@ theorem retain {unit : ℕ} (hu : 0 < unit) :
   rw [←charges]
   exact exactPrice hu tenDue
 
-#print axioms retain
-#print axioms allocation
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

@@ -261,8 +261,4 @@ theorem live_step (c : CodeAt im base TopSeek.code) {T : Leaves} {P : Nat} {sl s
       rw [cuu, slot_toNat (by omega)]
 where facts' : ∀ i, i < 824 → (lists i).toNat + 32 * HT3.Frames.capacity i ≤ 2^24 := by decide +kernel
 
-#print axioms rep_keep24
-#print axioms Ctx.keep24
-#print axioms live_step
-
 end Alias29.U2752.Top.Mem

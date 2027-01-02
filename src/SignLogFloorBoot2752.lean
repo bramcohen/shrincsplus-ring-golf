@@ -42,5 +42,4 @@ theorem bootOfTop
     rw [startup,evalWithAnswerFn_bind,evalWithAnswerFn_pure] at first
     exact .inr ⟨tree,mark p,trivial,first⟩
 
-#print axioms bootOfTop
 end Alias29.U2752.SignFloor

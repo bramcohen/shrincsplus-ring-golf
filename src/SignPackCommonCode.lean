@@ -104,5 +104,4 @@ abbrev branch.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨{ RegFile.init with r9 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x6890#64) (.c 0x689c#64)), .branch, 2, 2⟩
 theorem branch : (symRun {} branchCode 0x6894 2) = some branch.res := by rfl
 
-#print axioms call
 end Alias29.U2752.Signer.PackCommon

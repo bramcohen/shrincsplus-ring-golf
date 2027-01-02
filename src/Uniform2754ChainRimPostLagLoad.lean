@@ -83,6 +83,5 @@ theorem pool {X : Quote} (pay : Valid X) {cap : Fin 28 → ℚ}
     d1 + (∑ i : Fin 26, retainedAt i) + (∑ j ∈ outsideFour, outsideDelta j) ≤ 40002297285/10^7 := by
   linarith only [combined pay small checks late,retain,room,rebate_nonneg]
 
-#print axioms pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag

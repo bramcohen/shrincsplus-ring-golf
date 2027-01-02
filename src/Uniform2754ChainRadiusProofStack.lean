@@ -45,6 +45,5 @@ theorem radiusStackBound (lim : n ≤ 28) (h : Tagged 7 g w)
     Duty.radiusReceipt lim h.fit.ready (Paired.History2754Arrival.next h.fit.ready y),
     (cert m hm).2 x a y eq low⟩
 
-#print axioms radiusStackBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

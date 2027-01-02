@@ -103,9 +103,4 @@ theorem cutSite (s : MachineState) (i : Instruction) (op : fetch restricted s = 
   obtain ⟨inside,eq⟩ := forced (s := s) (by rw [op]; simp)
   exact ⟨inside.beforeCut,(fetch_eq inside).trans (eq.symm.trans op)⟩
 
-#print axioms Inside.beforeCut
-#print axioms transported
-#print axioms legacySafe
-#print axioms withinFirstCut
-#print axioms cutSite
 end Alias29.U2752.SignerLog.HT3Clear

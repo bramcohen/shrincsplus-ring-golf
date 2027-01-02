@@ -73,7 +73,5 @@ theorem Tight.canonical (d : D.Tight j T) (e : E.Tight j U)
   apply d.unique e p q
   exact funext fun i => Subset.antisymm (timeSub d e pd qe mu i) (timeSub e d qe pd mt i)
 
-#print axioms Tight.unique
-#print axioms Tight.canonical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Traffic

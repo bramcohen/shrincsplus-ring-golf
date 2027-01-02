@@ -98,6 +98,4 @@ theorem prepare (p : s.pc = 0x621c) (good : (s.getReg .x10).toNat < 4) :
   rw [m₂, m₁]
   rfl
 
-#print axioms invalid
-#print axioms prepare
 end Alias29.U2752.Signer.PackPrefix

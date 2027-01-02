@@ -85,8 +85,5 @@ theorem scanCounts (r : Row) (hr : r ∈ tightTable)
       c / run (scans ν a F o) r (fun _ => 1) ≤ RootInactive.both r g :=
   ⟨unnormalized (scans ν a F o) r hr g hz hg, normalized (scans ν a F o) r hr (positive ν a F o r) g hz hg⟩
 
-#print axioms positive
-#print axioms onSuccess
-#print axioms scanCounts
 end
 end Short2755.Primary.RootGame.CountCert

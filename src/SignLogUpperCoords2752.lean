@@ -88,11 +88,4 @@ theorem same_side (a : Req v (basePlace p l) l s) (b : Req v (chosenAt p l) l t)
   · rw [a.cursor,b.cursor]
     cases l <;> rfl
 
-#print axioms tree_word
-#print axioms digit_word
-#print axioms upper_word
-#print axioms offers
-#print axioms seed_eq
-#print axioms index_eq
-#print axioms same_side
 end Alias29.U2752.SignerLog.Scan.TargetStages.Carry

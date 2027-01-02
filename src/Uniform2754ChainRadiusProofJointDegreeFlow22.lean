@@ -29,7 +29,6 @@ set_option maxHeartbeats 490000
 set_option maxRecDepth 34000
 set_option exponentiation.threshold 1500000
 
-
 def dScale (D : ℕ) (m : Mask) := WarmMini.Neck22.byDegree D (slotPosition m)
 
 theorem degreeGroup (b lim : ℕ) (v : Mask) (D j a : ℕ) (hd : D ≤ 22) :
@@ -65,8 +64,6 @@ theorem degreeRatio22 (unit b s p D A t k : ℕ) (bit : Bool) (hd : D ≤ 22) :
   rw [mul_right_comm _ _ 1000000,mul_right_comm _ _ (dScale D m),mul_right_comm _ _ 1000000,mul_right_comm _ _ (dScale D m),mul_right_comm _ _ 1000000,mul_right_comm _ _ (dScale D m)]
   exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
     (degreeGroup _ _ _ _ _ _ hd)))
-
-
 
 abbrev FullGrid := ℕ → MixedGrid
 def DegreePaid (W : FullGrid) := ∀ b ≤ 22, ∀ s, s+b ≤ 22 → ∀ p ≤ b, ∀ D, 2 ≤ D → D ≤ b-p →
@@ -136,7 +133,6 @@ theorem fullProfile {w : Window} {E L : ℕ} {freq : Code → ℕ}
   intro p hp t ht bit D hd k hk hot cold
   exact (oneDirect (n:=22) (d:=0) (u:=16) (m:=m) (b:=b) (s:=s) (p:=p) (t:=t) (bit:=bit) (D:=D) (k:=k) (by decide) (by decide) (eligible22 m hm) (by omega) ha hp ht hd M).trans
     (degreeRow bit hs hp ht hd hk hot cold paid)
-#print axioms fullProfile
 end Joint
 end LatePair
 end Duty

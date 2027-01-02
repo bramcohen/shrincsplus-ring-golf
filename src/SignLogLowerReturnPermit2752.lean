@@ -62,7 +62,4 @@ theorem Entry.callbackAllowed (entry : Entry x d w l y u s) (fr : Attached.Route
   · rw [Packets.w1,query,query_word 1 le_rfl _ (by decide),words]
     exact entry.callbackUpper fr
 
-#print axioms Entry.callbackDigit
-#print axioms Entry.callbackUpper
-#print axioms Entry.callbackAllowed
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

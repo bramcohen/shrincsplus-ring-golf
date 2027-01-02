@@ -52,9 +52,6 @@ theorem digitCell_eq (F : RawFee) (q K j b c p l : ℕ) :
     digitCell F q K j b c p l = cellNat F q K j b c p l := by
   simp only [digitCell,panelDigit_eq,Finset.sum_mul,Finset.mul_sum,cellNat]
 
-#print axioms panelRead_eq
-#print axioms panelDigit_eq
-#print axioms digitCell_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

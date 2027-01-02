@@ -50,7 +50,5 @@ theorem twoBound (hq : 17 ≤ q) (Z : ℕ)
   have a := of_decide_eq_true (List.all_eq_true.mp (wide f hl hf) k (List.mem_range.mpr (by omega)))
   rw [Nat.zero_add,readEq,Tape.P2Kernel.sharedBroadEq] at a
   exact le_of_eq a
-#print axioms twoVerified
-#print axioms twoBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

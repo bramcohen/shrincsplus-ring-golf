@@ -90,6 +90,5 @@ theorem adaptive [Fintype Y] (xs : List (Layer S L ok)) (s : S) (hs : ok s)
     rw [Function.update_of_ne same,charged,if_neg same,mul_one]
     exact A.restrict _ _ _ _ _ (project_subset tape (filter_subset _ _) u) (cap u)
 
-#print axioms adaptive
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

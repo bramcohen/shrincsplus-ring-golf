@@ -49,5 +49,4 @@ theorem pairedTotalEq (hw : 0 < w) (hk : k < t) (hn : 0 < n)
   rw [pairedTotal,isolateEq hw hk hf,isolateEq hw hk hg]
   exact coeff (t*w) n (fun i => f (i*t+k)) (fun i => g (i*t+k)) hn lim
 
-#print axioms pairedTotalEq
 end Uniform2754.SideEval.Wide

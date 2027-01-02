@@ -55,8 +55,6 @@ theorem funded_execution {bound x y deep : ℚ} (route : Route bound)
   obtain ⟨_,fit,ok⟩ := route.funded ⟨paired,Ordinary2754.timed26 choose retained others,high⟩ oc dc pool
   exact witnessed keys fail pay Q actual fit ok low e
 
-#print axioms Route.funded
-#print axioms funded_execution
 end Final2754
 end
 end Short2755.Primary.RootGame.Alias29.External

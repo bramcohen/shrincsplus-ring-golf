@@ -52,8 +52,6 @@ theorem physical_joint (k : Fin 3) (hn : 0 < n) (lo : 36 ≤ p.val) :
   refine (on_cells k hn lo).trans_eq (sum_congr rfl fun d _ => ?_)
   exact (sum_attach (cells n) (fun z => mass k hn p.isLt z * price p n d z)).symm
 
-#print axioms on_cells
-#print axioms physical_joint
 end JointPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

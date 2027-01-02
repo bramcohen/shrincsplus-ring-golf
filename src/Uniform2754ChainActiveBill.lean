@@ -58,6 +58,5 @@ theorem activeBill (u b : ℕ) (s : H → Kind) (P : Finset H) (t l : ℕ) (sw :
   rw [(conservation k).2]
   simp [destCounts]
 
-#print axioms activeBill
 end
 end Uniform2754.ChainActive

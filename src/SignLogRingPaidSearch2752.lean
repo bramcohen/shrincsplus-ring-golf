@@ -45,5 +45,4 @@ theorem paid_search {sk : SecretKey} {m : Message}
   exact ⟨jump,compared_search ring primed same (base_of_ring ring eq pick rfl) guard
     legal salt live.carry.seed (fun q hq => other q hq) h⟩
 
-#print axioms paid_search
 end Alias29.U2752.SignerLog.Scan.TargetStages

@@ -56,9 +56,4 @@ theorem lift_one {im : Image} (shared : Windows im) {s t : MachineState} {i : In
   · have band : 0x151c ≤ s.pc.toNat ∧ s.pc.toNat < 0x1564 := of_decide_eq_true aux.1
     exact helper.step shared.div (by decide) band.1 band.2 (Or.inr aux) op step
 
-#print axioms helper
-#print axioms four
-#print axioms five
-#print axioms six
-#print axioms lift_one
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening

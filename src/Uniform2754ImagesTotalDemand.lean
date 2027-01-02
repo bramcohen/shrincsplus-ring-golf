@@ -42,7 +42,5 @@ theorem exactCharge (e : ¬exception w p x h) (r : Request) :
   simp only [examined,prefixVisit,Visit.work,indices_len,scanTrace,emitted]
   rw [rootCost w p x h e,identical w p x r h e]
   rfl
-#print axioms rootCost
-#print axioms exactCharge
 end
 end Uniform2754.Calls.Wire.Opening

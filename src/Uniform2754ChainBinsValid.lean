@@ -75,7 +75,5 @@ theorem evaluate (hu : Width u) (hw : ((fromRoute v).site 0).val < u)
   refine (div_le_div_of_nonneg_right z (by positivity)).trans_eq ?_
   rw [mul_comm ((2:ℚ)^_),mul_div_mul_right _ _ (by positivity)]
   rfl
-#print axioms evaluate
-#print axioms splitLast
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins

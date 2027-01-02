@@ -90,6 +90,4 @@ theorem Loaded.skip (a : Loaded h s t j n k) (b : Row s j n k) (le : k+r ≤ cou
     (none : missed s j n k r) : Skipped t r :=
   fun i hi => ⟨a.present b (by omega),fun eq => none i hi ((a.test i).mp eq)⟩
 
-#print axioms AtRow.load
-#print axioms Loaded.skip
 end Alias29.U2752.Signer.Scan.Stores.Owner.Lazy

@@ -29,14 +29,9 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
-
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
 
-
 open WideFinal
-
 
 def merged (F : Charge) : Charge := fun i _ h j w => ∑ d, F i d h j w
 
@@ -93,7 +88,6 @@ theorem mergedTicket (D : Books) (F : Charge) (i : Fin 3) (q e t : ℕ) (p : ℕ
     rw [sum_comm]
   simp only [if_neg a,if_neg b,mergedStage,Nat.cast_sum,sum_div]
 
-#print axioms mergedTicket
 end Later
 end Reuse
 end

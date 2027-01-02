@@ -902,15 +902,5 @@ def keygenTie_evidence_split (s : Submission)
     AverageEvidence s :=
   plan_evidence_split KeygenTie.plan KeygenTie.narrow KeygenTie.model s model cov early
 
-#print axioms Alias29.U2752.Top.fullPass_picked
-#print axioms Alias29.U2752.Top.open3_fullPass_ok
-#print axioms draws_lost_aligned
-#print axioms onMiss_lost
-#print axioms keygen_empty_root_witness
-#print axioms plan_lost_bound
-#print axioms keygenTie_lost_bound
-#print axioms keygenTie_evidence_direct
-#print axioms keygenTie_evidence_split
-
 end
 end Alias29.U2752.LostBound

@@ -8,5 +8,4 @@ theorem highOK2 : ∀ (k : Fin 2) (d : Fin 29) (i : Bool),
     17 < k.val+2+d.val → k.val+2+d.val ≤ 28 →
     coversMatrix 16 7 (k.val+2) d.val i (high (k.val+2) d.val i).1
       (high (k.val+2) d.val i).2 = true := by decide +kernel
-#print axioms highOK2
 end Alias29.PairLite.Tape.P1.Compact.Profile28B7

@@ -12,7 +12,6 @@ open Census.Packed
 namespace Invoice
 open Census (Group Tick)
 
-
 theorem tickZero (T : ℕ → ℕ → ℕ) (L : List Tick) (m a r : ℕ)
     (h : L.length < m) : Census.tickRun T L m a r=0 := by
   induction L generalizing m a r with
@@ -87,8 +86,6 @@ theorem joinedEq (H : Cert p b) (N n r : ℕ) (o : Bool) (a c : ℕ)
     rw [List.length_map,stripeLength (by unfold coarseCount;omega)]
     exact hi
 
-#print axioms narrowEq
-#print axioms joinedEq
 end Invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

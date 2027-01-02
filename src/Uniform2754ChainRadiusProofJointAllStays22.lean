@@ -67,7 +67,6 @@ theorem allPanel22 (h : Tagged 7 g w) (hp : Paired.weight g 16 7 p ≠ 0)
   · exact fun z s => (nn z s).trans (step z s)
   intro x l z y eq low
   exact (le x z y eq low).trans (step _ _)
-#print axioms allPanel22
 end Joint
 end LatePair
 end Duty

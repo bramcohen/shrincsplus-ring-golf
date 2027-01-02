@@ -56,9 +56,6 @@ theorem pack_salt {k : Fin 4} (sig : Sig2752 k) :
   rw [v]
   exact pack_mod sig
 
-#print axioms concat_low
-#print axioms pack_mod
-#print axioms pack_salt
 end Alias29.U2752.Wire
 
 namespace Alias29.U2752.Verifier.Locate
@@ -81,6 +78,4 @@ theorem answer_pack (h : Hash) {k : Fin 4} (sig : Wire.Sig2752 k)
   answer_eq h input _
     ((congrArg (fun z => SaltReader.salt z 0 64 64 28) hin).trans (salt_pack_cast sig))
 
-#print axioms salt_pack_cast
-#print axioms answer_pack
 end Alias29.U2752.Verifier.Locate

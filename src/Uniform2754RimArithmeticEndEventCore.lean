@@ -29,5 +29,4 @@ theorem events_checked :
     compress eventKey (eventCost lagHist) =
     compress eventKey (eventCost costPatterns ++ eventCost costPatterns) := by decide +kernel
 
-#print axioms events_checked
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

@@ -109,8 +109,4 @@ theorem terminal (pc : s.pc = 0x74a4) (base : s.getReg .x2 = 0x18d0) (h : Hash) 
     · exact .inl ⟨here,temp⟩
   exact (FixedSegment.steps path (PackTail.terminal ra endAt h)).weaken le_rfl (by omega)
 
-#print axioms body
-#print axioms run
-#print axioms invalid
-#print axioms terminal
 end Alias29.U2752.Signer.PackRun

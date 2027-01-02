@@ -69,9 +69,5 @@ theorem early_flags (n : ℚ) (k l t : ℕ) (F : ℕ → ℚ) :
   rw [Fintype.prod_sum_type, Fintype.prod_sum_type]
   simp [status, chosen, powers, row, pow_add, mul_assoc]
 
-#print axioms flags_le
-#print axioms flags_gap
-#print axioms actual_flags
-#print axioms early_flags
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Peak2752

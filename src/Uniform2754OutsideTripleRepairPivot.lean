@@ -79,6 +79,5 @@ def localBand {lo hi : ℕ} {ρ : ℚ} (nn : ∀ a, 0 ≤ W a) (pos : 0 ≤ ρ)
       ((mul_le_mul_of_nonneg_right (Nat.cast_le.mpr bound) pos).trans limit)
       (sum_nonneg fun a _ => ite_nonneg (nn a) le_rfl)
 
-#print axioms localBand
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

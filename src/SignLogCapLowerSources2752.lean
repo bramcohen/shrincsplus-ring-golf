@@ -40,6 +40,4 @@ theorem Bounds.sources (a : Bounds l j k step r s) (ports : TopHash.Ports s)
   · rw [x]; split <;> assumption
   · rw [y]; split <;> assumption
 
-#print axioms Room.source
-#print axioms Bounds.sources
 end Alias29.U2752.LogHeap.Meter

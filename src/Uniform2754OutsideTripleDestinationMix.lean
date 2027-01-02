@@ -67,6 +67,5 @@ theorem aggregate [DecidableEq X] (p : X → Path) (S : H → Finset X) (x : Sit
   unfold live offPrice
   split_ifs <;> norm_num
 
-#print axioms aggregate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.DestinationGuard

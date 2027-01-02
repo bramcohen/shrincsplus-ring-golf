@@ -82,10 +82,4 @@ theorem Board.room (b : Board l M H n u) (size : Sizes l M)
     (lo : 2 ≤ j) (hi : j < count l) : (H.frame j).recs.length ≤ capacity l j :=
   Nat.le_trans (b.data j lo hi).1 (size.cap j lo hi)
 
-#print axioms Sizes.demand
-#print axioms dr_list
-#print axioms pa_list
-#print axioms Board.descend
-#print axioms Board.charge
-#print axioms Board.room
 end Alias29.U2752.LogHeap.Logical.Upper

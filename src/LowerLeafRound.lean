@@ -108,5 +108,4 @@ theorem turn_run (h : Hash) (e : AtMark l s flag d k) (hd : d < chains l)
     have := slot_lt hd hk.le
     omega
 
-#print axioms turn_run
 end Alias29.U2752.LowerLeaf

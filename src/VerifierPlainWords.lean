@@ -83,6 +83,4 @@ theorem endpoint (d : Input s t o l v xs) (hi : i < (layer l.val).plain) :
   unfold k at valid cap
   omega
 
-#print axioms header
-#print axioms endpoint
 end Alias29.U2752.Verifier.Plain

@@ -330,10 +330,4 @@ theorem agrees_iff (hP2 : P < 412) (node : Node m P es (joinLR P) c)
     inj _ _ (by omega) (by omega), Bool.and_eq_true, beq_iff_eq, beq_iff_eq]
   omega
 
-#print axioms data_of
-#print axioms entries_of
-#print axioms survivors_of
-#print axioms label_iff
-#print axioms agrees_iff
-
 end Alias29.U2752.Top.Mem

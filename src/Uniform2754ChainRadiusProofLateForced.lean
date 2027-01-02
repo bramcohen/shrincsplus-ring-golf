@@ -89,8 +89,6 @@ theorem forcedThree {g3 : Fin 3 → Status} (p3 : Paired.Pick (Fin 3))
   have := card_pos.mpr duePos
   omega
 
-#print axioms forcedThree
-
 end LatePair
 end Duty
 end

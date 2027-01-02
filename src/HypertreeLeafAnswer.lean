@@ -101,11 +101,4 @@ theorem parity (i : Fin 4) (p : Nat) : index i p % 2 = p % 2 := by
   dsimp only
   split <;> omega
 
-#print axioms widths
-#print axioms bound
-#print axioms high_zero
-#print axioms split
-#print axioms shifts
-#print axioms parts
-#print axioms parity
 end Alias29.U2752.LeafAnswer

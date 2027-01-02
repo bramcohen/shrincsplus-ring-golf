@@ -41,5 +41,4 @@ theorem fromRates (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ)
   intro w hw hl hh
   obtain ⟨_, _, hp, ht, he⟩ := rates w hw hl hh
   exact hp.trans (compose hw hl ht he)
-#print axioms fromRates
 end Short2755.Windows

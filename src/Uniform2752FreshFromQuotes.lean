@@ -124,9 +124,6 @@ theorem paid_of_quotes {lost : OracleComp HashSpec Bool} {base : Set D}
 
 end
 
-#print axioms pointwise_of_quotes
-#print axioms fresh_of_quotes
-#print axioms paid_of_quotes
 end
 end FreshQuotes
 end Uniform2752.GiveUp

@@ -70,6 +70,5 @@ theorem columnDP (l : List Index) (nd : l.Nodup) (j : ℕ) :
     cases e : pick s a with
     | none => exact umean_const _ _
     | some k => simp only [action,umean_add,umean_mul_left,ih hl]
-#print axioms columnDP
 end
 end Short2755.Primary.Trio

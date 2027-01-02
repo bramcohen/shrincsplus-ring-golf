@@ -77,9 +77,6 @@ theorem direct_congr (v : Vector11 → ℚ) (C : N → Center.Row p w) (a a' : F
   unfold direct
   simp only [hd,hf]
 
-#print axioms idleRepriced_M
-#print axioms idleRepriced_b
-#print axioms direct_congr
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -97,6 +97,4 @@ theorem setup_run (ready : Ready l s g tree) (hg : g < groups l) (sk : TreeLeaf.
     rw [mem]
     split_ifs <;> first | rfl | subst a; exact absurd ha (by decide)
 
-#print axioms setup_run
-
 end Alias29.U2752.LowerLeaf

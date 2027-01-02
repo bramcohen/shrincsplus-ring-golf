@@ -79,8 +79,4 @@ theorem template (h : Prefix s tree ys l i) (n : Nat) :
   exact ⟨fixed 0 (by decide),fixed 16 (by decide),fixed 40 (by decide),
     fixed 48 (by decide),fixed 56 (by decide),fixed 64 (by decide)⟩
 
-#print axioms Safe.fixed
-#print axioms Keeps.prefix
-#print axioms schedule
-#print axioms template
 end Alias29.U2752.Verifier.Absorb

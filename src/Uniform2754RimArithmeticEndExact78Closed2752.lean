@@ -112,6 +112,4 @@ theorem candidate78_le (c h : ℕ) (hc : c+h ≤ 78) :
     (get (lookup candidate78 c) h : ℚ) / paddedDen 78 h ≤ limit sparseReceipt c h :=
   crossReceipt candidate78Checked c h hc (by decide)
 
-#print axioms candidate78Checked
-#print axioms candidate78_le
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedTables

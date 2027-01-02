@@ -95,5 +95,4 @@ theorem Below.fork (left : Below ls (d+1) (2*i) xs)
     · obtain ⟨a,b⟩ := ri x hx
       exact ⟨a,by rw [up x a,b]; omega⟩
 
-#print axioms Below.fork
 end Uniform2754.Calls

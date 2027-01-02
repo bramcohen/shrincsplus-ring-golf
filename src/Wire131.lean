@@ -118,8 +118,6 @@ theorem roundtrip (f : Fields) (hr : f.r < 2^92)
     Nat.div_eq_of_lt ha, zero_add, hd, Nat.add_mul_mod_self_left,
     Nat.mod_eq_of_lt ha, decode_encode hl, Option.map_some, restore_ok f hr hl hh]
 
-#print axioms roundtrip
-
 def lowFields : List Nat :=
   List.replicate 133 (2^120) ++ [2^4114,4] ++
   List.replicate 4 (2^104) ++ [2^80,2^128]
@@ -157,15 +155,12 @@ theorem all_salts (f : Fields) (hr : f.r < 2^92)
     exact valid_cons.mpr ⟨Nat.zero_lt_one, valid_cons.mpr ⟨Nat.zero_lt_one,
       valid_cons.mpr ⟨Nat.zero_lt_one, valid_cons.mpr ⟨Nat.zero_lt_one, h⟩⟩⟩⟩
 
-#print axioms all_salts
-
 /-- The two low salt slices start at bits 20074 and 20576.
 Digit 11 in the unpadded tail has radix one and stores no bits. -/
 theorem salt_offsets :
     (lowRad.take 134).prod = 2^20074 ∧ lowRad[134]? = some 16 ∧
     (lowRad.take 141).prod = 2^20576 ∧ lowRad[141]? = some (2^88) ∧
     (tail.drop 4)[11]? = some 1 ∧ (tail.take 4).prod = 1 := by decide +kernel
-
 
 -- Top remainder is split between low digit 139 and high digit 5 before
 -- salt insertion. These equalities bind the supplied record to the top.
@@ -218,10 +213,6 @@ theorem verify_cost :
     4121*2755/5024 - 2240 = 19 ∧
     H1 = 135 ∧ A = 131 ∧ T_MSG = 108098 ∧ K_MSG = 4002 := by decide +kernel
 
-#print axioms top_wire
-#print axioms reader_sound
-#print axioms verify_cost
-
 theorem set_valid {rs xs : List ℕ} {r x : ℕ} {i : ℕ}
     (h : valid rs xs = true) (atIndex : rs[i]? = some r) (lt : x < r) :
     valid rs (xs.set i x) = true ∧ (xs.set i x)[i]? = some x := by
@@ -268,5 +259,4 @@ theorem write_read (f : Fields) (hr : f.r < 2^92)
   obtain ⟨size,dec⟩ := all_salts (insertTop f x) hr l r
   exact ⟨size,dec,(top_wire (insertTop f x) hr l r x y h hx hy low ⟨rl,rr⟩).2.2⟩
 
-#print axioms write_read
 end Alt131.Wire

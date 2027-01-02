@@ -79,7 +79,4 @@ theorem viaRectangle {p b : ℚ} (y : ℕ) (f : ℕ → Fin 5 → ℚ)
   hp.trans ((Alt131.Bucket.dominate y f hf).trans
     (mul_le_mul_of_nonneg_left hb (by unfold allowance; positivity)))
 
-#print axioms dimensions
-#print axioms close
-#print axioms viaRectangle
 end Short2755.Primary

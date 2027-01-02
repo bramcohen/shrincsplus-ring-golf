@@ -135,5 +135,4 @@ theorem through_hash (pc : s.pc = h.base) (ctrl : s.getReg .x3 = 0x100000)
     evaluated_hash_step hash fuel op.op op.mode op.valid,op.input,charge_charge]
   rfl
 
-#print axioms through_hash
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer

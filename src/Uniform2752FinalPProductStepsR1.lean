@@ -59,7 +59,6 @@ theorem sum_filter_eq_sum_ite {α β : Type} [AddCommMonoid β]
       ∑ x ∈ s, @ite _ (P x) (instDec x) (f x) 0 :=
   Finset.sum_filter _ _
 
-
 /-- The narrower role rows used inside the step reduction (role 1: `A = ∅`, `|W| = 1`, `L = ∅`). -/
 def RoleModeMatchN {H : Type} (A W L : Finset H) (outR : ℕ) (sw sh_bool : Bool) : Prop :=
   (outR = 0 ∧ sw = false ∧ sh_bool = false) ∨
@@ -292,7 +291,6 @@ theorem arrivals_eq_noncentralActCount (k : Fin 3) {q : ℕ} (z : Reentry.Core k
     (hhist_b.1 (a h) ha_b).trans
       ((live_iff_centered _).trans (kind_eq_center_iff b.val _).symm)
   exact ⟨fun ⟨h1, h2⟩ => ⟨fun hc => h2 (hsite_iff.mpr hc), h1⟩, fun ⟨h1, h2⟩ => ⟨h2, fun hc => h1 (hsite_iff.mp hc)⟩⟩
-
 
 /-- Exact `suffixMass` factorization from block `j` to `11` on a modeled suffix. -/
 theorem suffixMass_eq_prod_from (k : Fin 3) {q : ℕ}
@@ -833,12 +831,6 @@ theorem ordStatus_early_pools {q j : ℕ} (o : Fin q → OrdStatus j) :
       split_ifs at hk hblk <;> first | omega | cases hk
 
 /-! ### Linearity, Monotonicity, and Constant-Function Evaluation of `rowV2` and `prefixApply` -/
-
-
-#print axioms prefixApply_snoc
-#print axioms prefixFactor_snoc
-#print axioms validPrefix_k_le_eight
-#print axioms ordStatus_early_pools
 
 end StepsR
 end

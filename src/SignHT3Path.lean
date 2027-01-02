@@ -151,7 +151,4 @@ theorem to_ht2 (pc : s.pc = 0x1b48) (base : s.getReg .x2 = 0x18d0)
   obtain ⟨t,n,c,go,cap,cycles,out,_⟩ := to_ht2_framed pc base hr row path heap table
   exact ⟨t,n,c,go,cap,cycles,out⟩
 
-#print axioms to_ht2_framed_of_code
-#print axioms to_ht2_framed
-#print axioms to_ht2
 end Alias29.U2752.Signer.Scan.HT3

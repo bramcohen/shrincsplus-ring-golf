@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 variable {b : ℕ} {g : Fin n → Status}
 
 theorem divide (s t : Finset (Fin n)) (h : t ⊆ s) :
@@ -74,6 +73,5 @@ theorem splitWindow {w : Window} (h : Describes b g w) :
       fun e => (mem_sdiff.mp v).2 (lo (mem_filter.mpr ⟨mem_univ i,e⟩))
     omega
 
-#print axioms splitWindow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

@@ -77,9 +77,6 @@ theorem pool (ps : List Growth) :
   · have h := adjust (oldLight ps)
     rw [sub_div] at h ⊢
     linarith only [h,decomposition (old ps),saved ps]
-#print axioms adjust
-#print axioms saved
-#print axioms pool
 end Short2755.Primary.RepairPool
 
 namespace Short2755.Primary.RepairPool
@@ -155,6 +152,4 @@ theorem exposureCap (ps : List Growth) :
       (show extra ps ≤ spare ps - relief (light (old ps)) from min_le_right _ _) pos.le
     rw [sub_div] at h2
     linarith only [h,h2]
-#print axioms identity
-#print axioms exposureCap
 end Short2755.Primary.RepairPool

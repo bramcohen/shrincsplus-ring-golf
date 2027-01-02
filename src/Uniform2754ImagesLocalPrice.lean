@@ -43,6 +43,5 @@ theorem localPrice (hx : Unread w p x) (hr : Unread w p r)
     (𝔼 t, payment (chargeAt w p x r t) (extra t) (failAt w p x r t) s u) ≤
       (Sharp.charge w u : ℝ) := by
   simpa using (localLaw w p x r hx hr).sharp extra (fun t _ => he t) hs hc hu
-#print axioms localPrice
 end
 end Uniform2754.Calls.Wire.Opening

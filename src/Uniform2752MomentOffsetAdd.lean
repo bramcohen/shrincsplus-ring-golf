@@ -100,7 +100,5 @@ theorem measuredOffsetAdd_self (b d : ℚ) (hb : 0 < b) (hd : 0 < d) (hdb : d �
       (b/d - 1) * (diagonal μ (lit b x)/(4*(b/2^127))) + μ.ev other :=
   measuredOffsetAdd μ x b d hb hd hdb _ le_rfl nn m hm joint mx other z h
 
-#print axioms measuredOffsetAdd
-#print axioms measuredOffsetAdd_self
 end
 end Short2755.Primary.RootGame.Alias29

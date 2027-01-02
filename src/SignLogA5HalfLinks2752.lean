@@ -75,6 +75,4 @@ theorem linkMeta (a : Linked o i k l r s) (b : Linked o i k l r t)
         (congrArg (BitVec.zeroExtend 64) a.2).trans (c.load32.trans (quarterAddr o i 1 r).symm),
         (congrArg (BitVec.zeroExtend 64) b.2).trans (c.load32.trans (quarterAddr o i 1 r).symm)⟩
 
-#print axioms linkBoth
-#print axioms linkMeta
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.HalfPath

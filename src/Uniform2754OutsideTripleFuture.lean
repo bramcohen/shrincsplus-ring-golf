@@ -99,6 +99,5 @@ theorem repair18 (early : 10 ≤ t) (late : t ≤ 26) (r : Ticket)
   exact le_of_eq (congrArg (fun q : ℚ => q * ∑ w,f w)
     (show (∑ i : Fin 4,(2^i.val/2047:ℚ)) = mult (6,x)/ (2047:ℚ) by
       norm_num [Fin.sum_univ_succ,mult]))
-#print axioms repair18
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window

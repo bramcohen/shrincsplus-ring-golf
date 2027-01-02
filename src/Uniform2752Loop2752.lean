@@ -90,8 +90,4 @@ theorem loop2752_bound {l c : ℕ} (hl : l < 4) (hc : c < Uniform2752.CountScree
     mul_le_mul_of_nonneg_left h1 (Nat.cast_nonneg slots)
   exact hd.trans h2
 
-#print axioms fullUP2752_join
-#print axioms skipBudget
-#print axioms fullUP2752_offers
-#print axioms loop2752_bound
 end Uniform2752.Loop2752

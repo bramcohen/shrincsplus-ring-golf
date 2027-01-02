@@ -114,6 +114,4 @@ theorem Reads.fields (h : Reads s u) (f : Attached.Route.Records p a old d s)
     h.sibling_eq f links]
   exact congrArg (fun xs => xs ++ _) (congrArg List.ofFn (funext fun i : Fin 144 => head i i.isLt))
 
-#print axioms Reads.head
-#print axioms Reads.fields
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch

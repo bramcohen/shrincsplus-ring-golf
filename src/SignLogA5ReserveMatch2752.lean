@@ -59,8 +59,5 @@ theorem chargeIndexed (l : Layout h A c s) (next : Layout h A (bump c j 1) u)
   rw [price,if_pos (by omega)] at cost
   omega
 
-#print axioms chargeMatch
-#print axioms chargeDeep
-#print axioms chargeIndexed
 end Reserve
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

@@ -9,7 +9,6 @@ noncomputable section
 set_option maxHeartbeats 5000000
 set_option maxRecDepth 12000
 
-
 variable (q : ℕ) (seven : Bool)
 theorem maskExists (k r : ℕ) (b : k+r≤q) :
     ∃ I M : Finset (Fin q), Disjoint I M ∧ I.card=k ∧ M.card=r := by
@@ -58,7 +57,5 @@ theorem pulsePays (h : ordinaryTarget x seven) (hi : layer i=0)
     exactBill i x last ≤ total (load i) seven (pulseKernel (load i) seven) last :=
   realizationPays i x seven _ (pulseReady (load i) seven x h) h hi last nn
 
-#print axioms pulseStages
-#print axioms pulsePays
 end
 end Short2755.Primary.Trio.Track.Block

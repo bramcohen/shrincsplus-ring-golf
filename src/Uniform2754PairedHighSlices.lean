@@ -81,6 +81,5 @@ theorem bySlices {k : Fin 3} {a : ℕ} {xs : List ℕ} (hd : 0 < D)
   simp only [Tape.start,seriesAcc,chooseEq] at z
   rw [h.first]
   exact z
-#print axioms bySlices
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

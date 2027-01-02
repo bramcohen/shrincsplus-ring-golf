@@ -19,5 +19,4 @@ theorem getByte_writeBytesAsWords_ne (s : MachineState) (base : Word) (bs : List
   rw [getByte_aligned_eq _ src hal m b hb hbound, getByte_aligned_eq _ src hal m b hb hbound,
     getMem_writeBytesAsWords_ne _ base bs _ h]
 
-#print axioms getByte_writeBytesAsWords_ne
 end ShrincsGolfCandidate.S2795.Machine.Base

@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 abbrev Template := List (List Wide.Ticket)
@@ -82,7 +81,6 @@ theorem nameCount (U A : Finset (Fin n)) (a : A ⊆ U)
   rw [card_image_of_injOn inj,card_univ,Fintype.card_embedding_eq,Fintype.card_fin,
     Fintype.card_coe,show X.card=U.card-A.card from card_sdiff_of_subset a] at h
   exact h
-#print axioms nameCount
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

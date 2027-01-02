@@ -9,7 +9,6 @@ set_option maxHeartbeats 520000
 set_option maxRecDepth 14000
 variable {I X : Type} [Fintype I] [DecidableEq I] {w : Path}
 
-
 def pickLive (i : I) (k : Bundle8 I) := ((k.2.1 i).atSlot 0).live
 
 theorem selectedLive {p : X → Path} {S : I → Finset X}
@@ -76,7 +75,6 @@ theorem combinedTable (P : Bool → I → X → Path) (U : Bool → I → Finset
   refine (sum_le_sum (fun s _ => selectedTable (P s) (U s) g W (h s) i s on (force s))).trans_eq ?_
   rw [Fintype.sum_bool]
   exact selectedTotal (pickLive i) W g
-#print axioms combinedTable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -136,7 +134,6 @@ theorem pairedPrice (i : I) (X : Bool → Ticket) (U : Bool → I → Finset Tic
     (fun s => Event.path k (X s)) h none (by rw [center];rfl) ?_
   intro s y _
   exact (bit36 (k:=k) (x:=X s) y pos).trans (orient s)
-#print axioms pairedPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -231,6 +228,5 @@ theorem halve36 (i : I) (x : Ticket) (U : I → Finset Ticket)
   simp only [D,Option.elim]
   rw [show (2:ℚ)^g=2^(g-1)*2 by rw [←pow_succ,Nat.sub_add_cancel pos]]
   ring
-#print axioms halve36
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

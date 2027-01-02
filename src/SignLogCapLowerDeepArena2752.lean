@@ -54,6 +54,4 @@ theorem Arena.deep (base : Arena l a s) (lo : 4 ≤ i) (hi : i < count l)
   · intro e; rw [e] at high; omega
   · rw [start]; exact .inl bound
 
-#print axioms Resident.before
-#print axioms Arena.deep
 end Alias29.U2752.LogHeap.Meter

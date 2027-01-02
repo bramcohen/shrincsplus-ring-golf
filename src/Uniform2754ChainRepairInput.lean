@@ -94,7 +94,6 @@ theorem input (l : 26 ≤ i) :
   simp only [sum_boole,if_true]
   refine (sum_le_sum (fun c _ => u.stamped he c)).trans ?_
   rw [sum_const,card_univ,cardColumn,nsmul_eq_mul,Nat.cast_ofNat,mul_comm]
-#print axioms input
 end PairGroup
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair

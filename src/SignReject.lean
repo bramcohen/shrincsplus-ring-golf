@@ -159,10 +159,4 @@ theorem Live.markedSkip (l : Live entry h mark inv (n+1) (k+1) st s)
     refine ⟨10, .steps (o := 3) run ?_⟩
     exact (reject (h := h) last).bind (b' := 0) (o' := 0) (fun _ no => no.elim)
 
-#print axioms Live.markedSkip
-#print axioms callCoordinates
-#print axioms advanceMarked_steps
-#print axioms restore_steps
-#print axioms restore_failure
-#print axioms coordinate_failure
 end Alias29.U2752.Signer.Scan

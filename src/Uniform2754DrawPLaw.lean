@@ -73,7 +73,5 @@ theorem pass_prob : chance (pass P m t) (· = true) = odds P m := by
   apply congrArg (expectedValue _)
   funext x
   cases e : check P m t x <;> simp [ShrincsGolfCandidate.Bgs4.Ext2899.R97.ind]
-#print axioms law_draw
-#print axioms pass_prob
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

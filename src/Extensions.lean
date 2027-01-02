@@ -24,7 +24,6 @@ theorem oneRow (i : Fin 31) (hi : i ∈ range13) :
   rw [show keep = lawTrim from rfl]
   exact (chargeRowFace i hl (by unfold Window.WideLoad; omega)).trans (add_le_add (amountCover i) le_rfl)
 
-#print axioms oneRow
 theorem markAll : (∑ i ∈ range13, markFeeFace i) ≤ 918174429/10^12 := by decide +kernel
 
 theorem retainedBound :
@@ -33,7 +32,6 @@ theorem retainedBound :
   rw [sum_add_distrib]
   exact add_le_add le_rfl markAll
 
-#print axioms retainedBound
 def repaired (i : Fin 31) :=
   TrioCross.amount i (cappedCross i) + TrioCross.amount i (selfPrice i)
 
@@ -46,13 +44,10 @@ theorem repairOne (i : Fin 31) : TrioCross.amount i (cheaper i) ≤ repaired i :
   rw [←ShrincsGolfCandidate.CodeW.umean_add]
   exact ShrincsGolfCandidate.CodeW.umean_mono fun r => cappedBound i b r
 
-#print axioms repairOne
 theorem extensions :
     (∑ i ∈ range13, interactions i) + (∑ i ∈ range13, TrioCross.amount i (cheaper i)) ≤
       ((∑ i ∈ range13, retainedElse i) + 918174429/10^12) + (∑ i ∈ range13, repaired i) :=
   add_le_add retainedBound (sum_le_sum fun i _ => repairOne i)
 
-#print axioms markAll
-#print axioms extensions
 end
 end Short2755.Primary.FullGuard

@@ -255,5 +255,4 @@ theorem Entry.topTarget {x : Paid} {s t d w u : MachineState} {y : ℕ} {p : Pla
   rw [atTop,out.target,launch.top.target,row,label]
 end
 
-#print axioms Entry.topTarget
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

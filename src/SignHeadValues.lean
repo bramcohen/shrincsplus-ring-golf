@@ -82,7 +82,4 @@ theorem readOther (w : HeadTrail pr) :
     ((w.after3 (by decide) (by decide) (by decide) (by decide)).trans pr.top.oppositeLo)
     ((w.after3 (by decide) (by decide) (by decide) (by decide)).trans pr.top.oppositeHi)
 
-#print axioms readNonce
-#print axioms readCarry
-#print axioms readOther
 end Alias29.U2752.Signer.Scan.Attached.Route.HeadTrail

@@ -39,7 +39,6 @@ theorem RootQuery.cells (q : RootQuery L t z s f b n)
     rw [ptr u,p]
     exact congrArg nodeOf eq.symm
 
-#print axioms RootQuery.cells
 end Cache
 
 namespace Live
@@ -92,8 +91,6 @@ theorem OwnerView.rowsStart (view : OwnerView x A c L s) (eq : h = height x.p)
   rw [← packet]
   exact parent.symm
 
-#print axioms OwnerView.rootChildren
-#print axioms OwnerView.rowsStart
 end Live
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

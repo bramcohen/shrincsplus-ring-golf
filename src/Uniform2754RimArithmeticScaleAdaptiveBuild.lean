@@ -72,6 +72,4 @@ theorem ready_of_drop0 {cs : List Claim}
     (h : (cs.drop 0).all (fun a => verifyRoute a.2.1 a.2.2) = true) :
     ready cs = true := h
 
-#print axioms ready_drop_step
-#print axioms ready_of_drop0
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive

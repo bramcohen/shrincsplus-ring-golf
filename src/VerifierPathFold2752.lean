@@ -87,8 +87,4 @@ theorem limits (h : Hash) (sig : Wire.Sig2752 k) (l : Fin 4)
   exact ⟨b.steps.trans (instructions_le _ _ _ _), b.ordinary.trans (Parent.budget_le _ _ _ _),
     b.blocks, b.ordinary.trans (PathBudget.budget_le _ _ _ _)⟩
 
-#print axioms run
-#print axioms success
-#print axioms failure
-#print axioms limits
 end Alias29.U2752.Verifier.PathFold

@@ -52,7 +52,5 @@ theorem emptyBad (P : Prm Salt Digest) (covered : List Digest → Digest → Pro
   rw [probEvent_eq_ev_ind,detGame,h,expectedValue_bind,expectedValue_pure,expectedValue_pure]
   apply ind_of_not
   simp [detBad,advSeen,initSt,emptyCore]
-#print axioms capGame
-#print axioms emptyBad
 end
 end Short2755.Primary.RootGame.Counter92

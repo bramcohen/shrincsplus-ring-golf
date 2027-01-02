@@ -85,8 +85,4 @@ theorem orderedAfter_of_predicts {target : Fin (newCT (parent l).idx)}
   have room := initial_search_room l
   omega
 
-#print axioms spine
-#print axioms initial_shape
-#print axioms tip_entry
-#print axioms orderedAfter_of_predicts
 end Alias29.U2752.LogHeap.Logical.Upper

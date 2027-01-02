@@ -273,15 +273,5 @@ theorem joined : SliceChecks false := by
 theorem scheduled109 :
     largeBill (during (scaled bothRate)) * 10^6 ≤ 109 :=
   within109 (joined)
-#print axioms readyQ30B1U16
-#print axioms readyQ30B1U32
-#print axioms readyQ34B1U16
-#print axioms readyQ34B1U32
-#print axioms readyQ34B1U64
-#print axioms readyQ44B1U16
-#print axioms readyQ44B1U32
-#print axioms readyQ44B1U64
-#print axioms joined
-#print axioms scheduled109
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedHigh.Caps.Duo

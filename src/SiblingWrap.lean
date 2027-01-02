@@ -57,6 +57,5 @@ theorem siblingRows (hi : layer i = 0) (small : load i ≤ 18) {a b : ℕ}
   next h => exact (wrapBound i p hi small (atSeam p h)).trans (wrap p h)
   next h => exact regular p h
 
-#print axioms siblingRows
 end
 end Short2755.Primary.Trio.Track.Both

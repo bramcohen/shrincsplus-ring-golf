@@ -119,5 +119,4 @@ theorem chain (h : Hash) (hp : s.pc = pc 193) (p : Port s) (slot : Room (s.getRe
       rw [Nat.add_comm n 1]
       exact ⟨_,(run.trans b).trans c,pt,hr.trans ht⟩
 
-#print axioms chain
 end Alias29.U2752.Signer.Scan.RingRows

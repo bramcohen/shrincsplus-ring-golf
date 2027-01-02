@@ -99,7 +99,5 @@ theorem independent (w : Width)
   refine (add_le_add (endpoint_loss π _ (by positivity) atom res _ wf ba) le_rfl).trans ?_
   rw [bill_split,bill,pair_split,internalBudget,Nat.cast_add,add_div,add_assoc]
 
-#print axioms counts
-#print axioms independent
 end
 end Uniform2754.Calls

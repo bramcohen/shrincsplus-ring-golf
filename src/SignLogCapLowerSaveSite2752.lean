@@ -73,5 +73,4 @@ theorem SaveSite.deep (p : Place) (site : SaveSite l a j m s)
   exact ⟨_,_,run,le,.inr ⟨returned_deep e site.hi site.base site.slot site.free,
     arena,by intro h; omega⟩⟩
 
-#print axioms SaveSite.deep
 end Alias29.U2752.LogHeap.Meter

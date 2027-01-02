@@ -21,7 +21,6 @@ set_option maxRecDepth 10000
 variable {D : Finset Query} {s : MachineState} {base : Set D}
   {foot : Digest.Place → Stage → Set D} {fs : History Digest.Place}
 
-
 open Phys (ReadyPhys selectPhys selectPhys_some jobPhys footPhys frame_retry ReplayFacts
   shared_fails_low)
 open DirectRows (Fields eligible)

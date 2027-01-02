@@ -51,5 +51,4 @@ theorem transfer_all (n c h : ℕ) (hc : c+h ≤ n) (hn : n ≤ 78) :
     transfer c h = (run n 179 earlyRoutes (laterFromRoutes n) c h : ℚ) / Cap.denominator n h :=
   early_transfer n hn _ (laterFromRoutes_ok n hn) c h hc
 
-#print axioms transfer_all
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive

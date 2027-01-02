@@ -82,12 +82,5 @@ theorem Retains.operand (e : Retains h A c d s t) (lay : Layout h A c s)
   have copy := e.copy j lo hi i lt
   exact ⟨copy.packed,copy.stamped al max⟩
 
-#print axioms stampSlot
-#print axioms RowCopy.packed
-#print axioms RowCopy.stamped
-#print axioms RowCopy.children
-#print axioms At.addressBound
-#print axioms At.round
-#print axioms Retains.operand
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 end

@@ -100,7 +100,5 @@ def charged {p : List (ℕ × ℕ)} (k : Fin 3) (d : Fin 8)
     Kit (nextShape k d n c t p) labelDec :=
   pair A B (agreeAt ((moduli k).get d)) _ n le _ (fun l r => charged_join k d l r n le chg)
 
-#print axioms short_mod
-#print axioms short_low
 end Uniform2752.GiveUp.LogRows.Orders.UpperModel
 end

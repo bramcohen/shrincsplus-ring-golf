@@ -80,7 +80,6 @@ theorem skip {j : ℕ} {C : Finset Wide.Ticket} {f : ℕ → ℕ → Move} {n h 
             limit (List.replicate m (supportedAt j C h) ++ a) (by simp;omega)),zero_div]
       simp [hk] at test
 
-#print axioms skip
 end LatePair
 end Duty
 end

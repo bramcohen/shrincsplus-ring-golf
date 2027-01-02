@@ -72,7 +72,5 @@ theorem groupedCell (hi : layer i = 0) :
   intro v
   rw [umean_prod,←umean_add,←umean_add]
   exact umean_mono fun r => localBound i v r 2 hi (by decide)
-#print axioms booked
-#print axioms groupedCell
 end
 end Short2755.Primary.TrioCross

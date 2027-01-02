@@ -541,25 +541,5 @@ theorem capReached_of_events {D : Finset Query} {i : Fin 4} {p : Digest.Place} {
     CapReached h s S n x a u :=
   supply
 
-#print axioms stepSwap_involutive
-#print axioms coupleEquiv_fresh
-#print axioms pr_coupled_le
-#print axioms slot_projected
-#print axioms RepeatsCap.bound
-#print axioms slot_repeatsCap
-#print axioms slot_repeats
-#print axioms slot_join
-#print axioms slot_upper
-#print axioms slot_miss124
-#print axioms slot_bucket_le
-#print axioms owner_Lcap_bound
-#print axioms ht0_Lcap_bound
-#print axioms upper_unchanged_Lcap_bound
-#print axioms owner_coupled_capEvents
-#print axioms ht0_coupled_capEvents
-#print axioms upper_unchanged_coupled_capEvents
-#print axioms capLocal_of_events
-#print axioms capReached_of_events
-
 end
 end Uniform2752.GiveUp.LogRows.Orders

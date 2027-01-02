@@ -76,7 +76,4 @@ theorem FinishedFrames.advance (prev : FinishedFrames s H j)
   have gap := out_before_lists lt hi
   exact (prev i lt hi).keep hi (frame i lt hi) (fun p hp => after p (by omega))
 
-#print axioms FinishedFrames.empty
-#print axioms FinishedFrame.keep
-#print axioms FinishedFrames.advance
 end Alias29.U2752.Top.Mem

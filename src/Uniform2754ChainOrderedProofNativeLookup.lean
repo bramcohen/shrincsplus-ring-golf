@@ -11,17 +11,12 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
-
 
 open Census.Packed
 
 namespace Invoice
 open Census (Group Tick)
-
 
 /-- The only breakpoints in the detailed rate schedule. -/
 def bucket (p : Fin 44) (m : ℕ) : Fin 3 := if m≤2+lag p then 0 else if m≤6+lag p then 1 else 2
@@ -74,7 +69,6 @@ theorem Cert.fastBill (H : Cert p b) :
     Dominates (n:=n) b u w (Census.totalBill k p (Census.grouped b.val true))
       (bill (fastFine n w p) (denominator n)) := by
   rw [H.fastEq];exact H.fineBill
-#print axioms Cert.fastBill
 end Invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending
@@ -90,17 +84,12 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
-
 
 open Census.Packed
 
 namespace Invoice
 open Census (Group Tick)
-
 
 def degrees (p : Fin 44) : Finset ℕ :=
   if p.val<40 then Icc 3 (if p.val≤35 then min 10 (43-p.val) else 10)
@@ -168,8 +157,6 @@ theorem batchEq (H : Cert p b) {M : Matrix} (ok : Audited p M) (n : ℕ) (w : Wi
   have h0 := auditPool H ok (filter_subset (fun j => bucket p j=i) (degrees p))
   simp only [accelerated,slab,degreeEq,shapeLen _ _ _ _ _ _ h,max_eq_left hi,h0]
 
-#print axioms jobEq
-#print axioms batchEq
 end Invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

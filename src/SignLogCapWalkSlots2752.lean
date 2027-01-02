@@ -68,8 +68,4 @@ theorem Slots.stored {k : Fin 4} (a : Slots P s)
     (right : P (OwnerPath.top (PathWire.owner k)) (s.getReg .x18)) : Stored s k P :=
   ⟨left,right,a.valid,fun j x h => a.links (j+1) x h⟩
 
-#print axioms Slots.move
-#print axioms Slots.append
-#print axioms Slots.menu
-#print axioms Slots.stored
 end Alias29.U2752.LogCap.OwnerWalk

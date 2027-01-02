@@ -109,7 +109,5 @@ theorem fresh_positions {w v : Width} {p q : Place} (ne : p ≠ q) (k : Cell)
   · exact below_offer (kids_parent b) a
   · exact ne (upper_distinct a b).1
 
-#print axioms search_law
-#print axioms fresh_positions
 end
 end Uniform2754.Calls.Wire

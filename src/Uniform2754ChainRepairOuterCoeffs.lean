@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Grouped
 variable {q j : ℕ}
 theorem smaller (n q h : ℕ) (y : n ≤ q) : n.descFactorial h  ≤  q.descFactorial h := by
@@ -72,7 +71,6 @@ theorem transpose (C : ℕ → ℚ) (t B m : ℕ) (p : ℚ) (n : ℕ) (v : ℕ �
     ring
   intro i u w
   rw [if_neg (mem_erase.mp u).1,if_neg (mt mem_Icc.mpr w),zero_mul]
-#print axioms transpose
 end Grouped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

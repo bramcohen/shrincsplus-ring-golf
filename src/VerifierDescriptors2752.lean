@@ -108,12 +108,4 @@ theorem Tables.enter_path (a : Uniform2752.Digest.Accepted) (tab : Tables s)
   rw [path_radix, first] at recd
   exact ⟨u, step, result, result.active active, rows, addr, recd⟩
 
-#print axioms Tables.keep
-#print axioms of_loader
-#print axioms Tables.after_combine
-#print axioms Tables.divide
-#print axioms Tables.at_path
-#print axioms Selected.tables
-#print axioms path_radix
-#print axioms Tables.enter_path
 end Alias29.U2752.Verifier.Descriptors

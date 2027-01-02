@@ -36,6 +36,5 @@ theorem splitExists (w : I → ℚ) (z : I → V) (S : Finset I) :
       exact Prod.mk.inj (show (w i,z i)=(w x,z x) from (mem_filter.mp hi).2)
     exact Nat.succ_le_of_lt (lt_of_le_of_lt len (card_lt_card sub))
 
-#print axioms splitExists
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim.Duty

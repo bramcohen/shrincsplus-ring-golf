@@ -10,11 +10,8 @@ set_option maxRecDepth 66000
 set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
 theorem at16 : opening 16 21 8 result ≤ 957931848783187779537242 * 16^21 := by decide +kernel
-#print axioms at16
 theorem at32 : opening 32 21 8 result ≤ 186880016633323913852995 * 32^21 := by decide +kernel
-#print axioms at32
 theorem at64 : opening 64 21 8 result ≤ 47439624163223409758640 * 64^21 := by decide +kernel
-#print axioms at64
 end Alias29.PairLite.Tape.P1.Compact.WidthRun21B2
 namespace Alias29.PairLite.Tape.P1.Compact
 set_option maxRecDepth 66000
@@ -97,5 +94,4 @@ theorem replay21 : ReplayBound 21 := by
   · exact at16
   · exact at32
   · exact at64
-#print axioms replay21
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedLow

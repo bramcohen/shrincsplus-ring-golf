@@ -27,5 +27,4 @@ private theorem f8 : F mask raw 8 1 := by decide +kernel
 theorem part8 : test raw offers 8 1 = true := P f8
 theorem digits : coherentCheck offers = true :=
   MaskColumns.coherent_of_all (M (M (M (f0) f2) f5) f8)
-#print axioms digits
 end Alias29.PairLite.Tape.P1.Compact.WidthRun20B3

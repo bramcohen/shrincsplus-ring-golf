@@ -56,6 +56,5 @@ theorem allBudgets (q : ℕ) (p : ℚ)
   exact allAt q p z pos hm (total.trans hp)
     (Reserve.allPrices z hz (total.trans (hp.trans (by decide +kernel))) out tilt') game zero one
 
-#print axioms allBudgets
 end
 end Short2755.Primary.RootGame.CellChoice

@@ -59,8 +59,4 @@ theorem LivePath.offer (path : LivePath h c k r s) (common : CommonRecords h c s
     (base : OfferBase s t) (veto : Veto t ↔ Veto s) : OfferCells s t :=
   base.offer (common.label _ path.first) (common.label _ path.second) veto
 
-#print axioms Occupied.entry
-#print axioms LivePath.pair
-#print axioms LivePath.cells
-#print axioms LivePath.offer
 end Alias29.U2752.Signer.Scan.PathWire

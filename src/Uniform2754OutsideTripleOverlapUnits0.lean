@@ -8,9 +8,7 @@ noncomputable section
 set_option maxHeartbeats 120000000
 set_option maxRecDepth 26000
 
-
 theorem ok0 : ∀ b : Fin 6, ∀ i : Fin 8, ∀ m : Fin 21, test (0+b.val) i m := by decide +kernel
-#print axioms ok0
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Units

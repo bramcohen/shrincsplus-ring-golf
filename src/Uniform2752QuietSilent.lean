@@ -20,6 +20,4 @@ theorem emit_silent_iff (x y : Site) (b c : Bool) :
   unfold emit
   split_ifs <;> simp_all
 
-#print axioms step_val
-#print axioms emit_silent_iff
 end Short2755.Primary.RootGame.Alias29.Reentry

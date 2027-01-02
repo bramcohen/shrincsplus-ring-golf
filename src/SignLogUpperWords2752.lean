@@ -77,12 +77,4 @@ theorem read_query (f : ℕ → Word) (I : Inputs) (k : Fin 3) (p : Place) (x : 
     Nat.mod_eq_of_lt (x.bound (load I) k p)]
   rfl
 
-#print axioms six_lt
-#print axioms flags
-#print axioms join_word
-#print axioms shifted
-#print axioms six_answer
-#print axioms six_pair
-#print axioms eight
-#print axioms read_query
 end Alias29.U2752.LogHeap.Logical.Upper

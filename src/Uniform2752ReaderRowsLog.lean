@@ -79,6 +79,5 @@ theorem nb_install (p : P) (y : D → Ans) (v : (layoutDeep D).leaf.J p → Ans)
       (⟨p,v⟩ : Σ p, (layoutDeep D).leaf.J p → Ans) :=
   congrArg (Sigma.mk p) (funext fun j => ((layoutDeep D).leaf.place p).fresh y v j)
 
-
 end
 end Uniform2752.Reuse.Mask.LogRows

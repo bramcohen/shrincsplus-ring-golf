@@ -97,8 +97,6 @@ theorem early {w : Row} (ok : OK .equal w) {q : ℕ} (lo : w.lo ≤ q) (hi : q �
   rw [mul_add (q:ℚ)]
   rw [show (1/w.theta)*m = m/w.theta by ring]
   linarith only [c,u,v]
-#print axioms Tape.strong
-#print axioms early
 end Short2755.Primary.RateAudit
 
 namespace Short2755.Primary.RateAudit
@@ -176,7 +174,6 @@ theorem Keys.bound (K : Keys κ ι) {w : Row} (ok : OK .equal w)
   unfold tier
   linarith only [mul_le_mul_of_nonneg_left K.weakTail xp,K.deadTail]
 
-#print axioms Keys.bound
 end Short2755.Primary.RateAudit
 
 namespace Short2755.Primary.RateAudit
@@ -253,7 +250,4 @@ theorem close (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ)
   intro w hw lo hi ready _ _
   exact derive (checked .equal w hw) lo hi ready (rates w hw lo hi)
 
-#print axioms tailBound
-#print axioms derive
-#print axioms close
 end Short2755.Primary.RateAudit

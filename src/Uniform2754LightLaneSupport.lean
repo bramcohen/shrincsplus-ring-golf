@@ -73,7 +73,6 @@ theorem laneWord_zero (cs : List PhysicalSum.ChainRim.Duty.LatePair.Joint.Group)
   obtain ⟨i,j,hij,h⟩ := lane_series (29-age) cs same (29*y+x) hn
   omega
 
-#print axioms laneWord_zero
 open Paired WideFinal
 
 private theorem highLane_zero {n x y : ℕ} (hn : n ≤ 28) (hx : x ≤ 28) (h : n < x+y) :
@@ -100,7 +99,5 @@ theorem hotRows_zero {q : ℕ} (hq : q ≤ 28) (d : Fin 4) (w : Window)
   exact ⟨Nat.eq_zero_of_le_zero ((hotLaneStrong q hq d w t k false).trans z.le),
     Nat.eq_zero_of_le_zero ((hotLaneStrong q hq d w t k true).trans z.le)⟩
 
-#print axioms coldRows_zero
-#print axioms hotRows_zero
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Sources

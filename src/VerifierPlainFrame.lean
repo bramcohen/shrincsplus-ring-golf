@@ -60,12 +60,4 @@ theorem Frame.data (f : Frame s u l) {a : Accepted} (d : DrawEntry.Data s a) :
   d.keep (fun q lo hi => f.low q (by omega))
     (fun q lo => f.high q (.inr ((by decide : 16560 ≤ rows).trans lo)))
 
-#print axioms of_gate
-#print axioms of_check
-#print axioms Frame.plain
-#print axioms Frame.low
-#print axioms Frame.high
-#print axioms Frame.records
-#print axioms Frame.inputs
-#print axioms Frame.data
 end Alias29.U2752.Verifier.FirstPlain

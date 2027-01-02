@@ -257,16 +257,4 @@ theorem keygen_local (sg vf : Image) (sk : SecretKey)
   have path := Keygen.Image2752.finish sg vf v _ out.pc out.limbs
   exact ⟨count, cycles, widen (prepend tail path) (show k + 94 ≤ 104 by omega)⟩
 
-#print axioms Code.offer
-#print axioms Ports.saved
-#print axioms Code.restore
-#print axioms fits_of_bounds
-#print axioms Code.selected
-#print axioms Code.miss
-#print axioms Code.accept
-#print axioms Code.finish
-#print axioms signer_return
-#print axioms keygen_selected
-#print axioms keygen_miss
-#print axioms keygen_local
 end Alias29.U2752.TopCall

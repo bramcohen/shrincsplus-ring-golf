@@ -259,7 +259,4 @@ theorem signer (pc : s.pc = 0x5818) :
       (result 0x5c74 s) :=
   run TopCall.signer pc TopHash.signerLegacy Frames.signer_firstTip
 
-#print axioms exact_run_index
-#print axioms keygen
-#print axioms signer
 end Alias29.U2752.HT3.FirstEntry

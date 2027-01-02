@@ -52,6 +52,5 @@ theorem laneLocal (last : ℕ → Curve) (hi : layer i=0) (nn : ∀ n j, 0 ≤ l
     groupedBill i x last seven l ≤ charge (load i) seven w last l :=
   laneBound i x seven w l last hi nn (fun z => perShift i x seven w l z (hs z))
 
-#print axioms laneLocal
 end
 end Short2755.Primary.Trio.Track.Block

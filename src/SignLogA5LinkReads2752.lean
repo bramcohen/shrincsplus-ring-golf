@@ -538,5 +538,4 @@ theorem LinkedAt.tagged (l : LinkedAt s u q a) (min : 0x104000 ≤ b) (max : b+3
   exact id
 end
 
-#print axioms LinkedAt.tagged
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

@@ -71,7 +71,5 @@ theorem enterOther {tail x : ℕ} (ht : 0 < tail) (origin : Fin 16) (t : Mark) (
   have eq : x = (2*v+t.bit.val)*size tail l + x%size tail l := by
     rw [←hb,show 2*v+x/size tail l%2 = x/size tail l from Nat.div_add_mod _ _,Nat.mul_comm,Nat.div_add_mod]
   exact eq.symm ▸ enterFirst tail origin t l bound sep hp hz
-#print axioms readBack
-#print axioms enterOther
 end
 end Short2755.Primary.Trio.Joint

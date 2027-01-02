@@ -91,10 +91,7 @@ theorem build_ok (s : Spec) (a : Choices) : Matches s (build s a) := by
   revert bits
   cases Event.turn (build s a) 43 <;> cases s.before <;> decide
 
-#print axioms build_ok
-
 set_option maxHeartbeats 700000
-
 
 theorem ratio : (Fintype.card Choices : ℚ) / Fintype.card Ticket = 32752/(2^27*1020) := by
   have h : (0:ℚ) < Fintype.card Ticket := Nat.cast_pos.mpr Fintype.card_pos
@@ -131,8 +128,6 @@ theorem costFloor (A : Occurrence) (s : Spec) (t : Fin 4 → Spec)
   refine le_trans (le_of_eq ?_) b
   simp only [Bucket,Fintype.card_prod,Fintype.card_fun,Fintype.card_fin,Nat.cast_mul,Nat.cast_pow]
   rw [div_pow,show 5=4+1 by rfl,pow_succ _ 4,pow_succ _ 4]
-
-#print axioms costFloor
 
 def target : Spec := ⟨1,true,false,false⟩
 def helper (i : Fin 4) : Spec :=
@@ -242,7 +237,5 @@ theorem lastTooLarge :
   have p : 0 ≤ Load.commonPrice 0 3 := by unfold Load.commonPrice Load.common; positivity
   exact le_trans (by decide +kernel) (mul_le_mul_of_nonneg_left (costFloor lastOnly target helper realized) p)
 
-#print axioms lastTooLarge
-#print axioms covers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Last

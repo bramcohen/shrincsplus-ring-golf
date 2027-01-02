@@ -44,12 +44,7 @@ theorem ScanKept.reenter (b : BankFrom tree s)
     fun q lo _ => LogCap.reenter_mem s q (.inr (by omega))
   exact ⟨d,b.extend f⟩
 
-#print axioms BankFrame.kept
-#print axioms BankFrom.move
-#print axioms BankFrom.extend
 theorem ScanKept.scan (b : ScanKept entry tree h mark fs i j s) :
     ScanB entry tree h mark fs i j s := ⟨b.1,b.2.small⟩
 
-#print axioms ScanKept.scan
-#print axioms ScanKept.reenter
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

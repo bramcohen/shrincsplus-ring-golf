@@ -46,6 +46,5 @@ theorem improve {q : ℕ} {a : Trial I q} {p z : ℚ}
   apply le_of_mul_le_mul_left _ (show 0 < scale^2 by have := scale_pos; positivity)
   linarith only [diag,r,tight,pair,sum]
 
-#print axioms improve
 end
 end Short2755.Primary.RootGame.Seventeen

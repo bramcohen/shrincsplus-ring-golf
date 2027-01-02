@@ -97,7 +97,4 @@ theorem cursors (h : HT3.Matched.Table s n m)
     rw [← TopSeek.word_eq_getWord32 al,← TopSeek.word_eq_getWord32 al,
       TopSeek.word,TopSeek.word,field _ (by decide) (by decide)]
 
-#print axioms keep
-#print axioms cursors
-
 end Alias29.U2752.OwnerLoop

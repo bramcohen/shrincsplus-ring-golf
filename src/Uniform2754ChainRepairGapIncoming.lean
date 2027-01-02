@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 variable {j : ℕ} {i : Fin 63} {y : ℤ} {xs : Demand n} {A : Family n}
 
@@ -47,7 +46,6 @@ def viaTagged (v : Incoming k n j r A) (d : Plan n k r j i y xs) (eq : d.A=A)
 def via (v : Incoming k n j r A) (d : Plan n k r j i y xs) (eq : d.A=A)
     {rates : Fin n → ℚ} (le : ∀ a,v.rate a ≤ rates a) : d.Source rates :=
   viaTagged v d eq fun a => (GapReceipt.tagLe _ _ _ _ _ _).trans (le a)
-#print axioms via
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 open Paired.Forest
 variable {b c : ℕ} {i : Fin 63} {z : Core k}
@@ -67,7 +66,6 @@ theorem singlePaid (p : Packet k A (routeOf k z) (4*b+c) M g d inner) (hj : 4*b+
     exact mul_le_mul_of_nonneg_left (roll a) nn
   rw [mul_assoc,mul_div_assoc]
   exact mul_le_mul_of_nonneg_left e nn
-#print axioms singlePaid
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

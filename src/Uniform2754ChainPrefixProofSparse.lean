@@ -71,5 +71,4 @@ theorem contractOK (A : Deck) (N bits k e l : ℕ) (i : Bool) (S : Slots) (G : G
   intro j _
   exact timesOK _ (h _ _ _)
 
-#print axioms contractOK
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse

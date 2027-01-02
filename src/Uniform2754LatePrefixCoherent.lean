@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {t : ℕ} {u : Frame n j} {D : Finset (Fin n)} {p : ℚ} {μ : Fin n → ℕ}
 variable {q : Tariff n j} {w v : Sample n j} {i : Fin n}
@@ -89,7 +88,6 @@ theorem Refines.rest (z : Stable k q t u μ p D) (hw : w.hit q t u) (hv : v.hit 
     rw [cut_off out',owed_carry eq out,observed_next,observedAt,if_neg hit]
     exact (z.localFacts v hv).rest i (fun m => out (mem_union_left _ m))
 
-#print axioms Refines.rest
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

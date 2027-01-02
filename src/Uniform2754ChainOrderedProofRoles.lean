@@ -49,7 +49,6 @@ theorem avgCopy (small : p.val < 36) (c : Equiv.Perm (Option I))
     hits a.1 (rankEquiv r a) rfl (fun i t z u e =>
       ⟨_,rank i t z u e,rank_eq r a i t (by omega)⟩) b
   exact indicMono cp
-#print axioms avgCopy
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -142,7 +141,6 @@ theorem physicalMean [Fintype I] (i : I) (z : Ticket × Ticket) (u : g ≤ 8)
     rw [sel]
     exact q.symm.trans hit
   rw [readOther e];exact hit
-#print axioms physicalMean
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -214,7 +212,6 @@ theorem padSum (U : I → Finset X) (i : I) (T : X × X → X × X)
     by_cases h : j=i
     · subst j;simpa only [padFun,if_pos rfl,if_true] using congrArg Prod.snd r
     simp [padFun,b,h]
-#print axioms padSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -266,7 +263,6 @@ theorem carrierDemand (lo : 32 ≤ p.val) (hi : p.val ≤ 35)
   rw [show 36+l.val-(p.val+1)+1+m=d by omega] at r s f
   exact impossible y r s f
 
-#print axioms carrierDemand
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -338,6 +334,5 @@ theorem carryOff (lo : 32 ≤ p.val) (hi : p.val ≤ 35) {M : ℚ}
   subst t
   simpa only [show 44-36=8 by decide] using fixedLater (t:=44) sp hs (by decide) le_rfl (by decide) fixed
     (fun a ha b hb => (same a ha).trans (same b hb).symm)
-#print axioms carryOff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

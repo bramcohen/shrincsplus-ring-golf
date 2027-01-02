@@ -19,7 +19,6 @@ set_option maxHeartbeats 2800000
 
 variable {h : Height} {L : Finset (Slot h)} {s t u v : MachineState} {hdr : Word} {p : Place}
 
-
 variable   {o : Fin h.count} {i : Fin 2} {k : Fin 25} {l r : Fin 5}
 
 theorem completeBorn (q : Hash) (tag : Chain.Header p hdr)
@@ -67,5 +66,4 @@ theorem completeBorn (q : Hash) (tag : Chain.Header p hdr)
   exact .inr ⟨o,i,k,l,r,hdr,s,w,u,rfl,tag,old.copy,hl,hr,ptsA,mw,lw,rw',out,
     fun _ _ => rfl,kept _ hl,kept _ hr⟩
 
-#print axioms completeBorn
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.HalfPath

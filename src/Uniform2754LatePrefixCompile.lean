@@ -57,6 +57,5 @@ theorem compact_test (t : ℕ) (last : Bool) (l : List ℕ) (R E : Finset (Fin 4
       exact ok.2 s (ban s ⟨i,mem⟩ h) ⟨i,mem,test⟩
   · split_ifs <;> norm_num
 
-#print axioms compact_test
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

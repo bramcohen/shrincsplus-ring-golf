@@ -27,6 +27,5 @@ theorem finishFromTraces (q : ℕ) (lo : 761376 ≤ q) (hi : q ≤ 2^127) (p : �
     p ≤ q * (Gain.aim/2^127) := by
   exact finish q lo hi p z pos hz hm (FullGuard.pool z d priced budget) game
 
-#print axioms finishFromTraces
 end
 end Short2755.Primary.RootGame.Recover

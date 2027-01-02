@@ -34,6 +34,5 @@ theorem freshLocal {W : Bucket n → ℚ} (nnW : ∀ a,0 ≤ W a) (hb : b≤1) (
     exact (Classical.byContradiction fun h => can ⟨x,hx,h⟩ : W (update a i x) = 0).le
   exact le_rfl
 
-#print axioms freshLocal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

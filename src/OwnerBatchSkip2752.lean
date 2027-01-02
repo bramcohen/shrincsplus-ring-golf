@@ -149,6 +149,4 @@ theorem root_pair (h : Site b i) (pc : s.pc = loc b (i+93))
   simp [skipCost,skipped,fresh,other]
   exact ⟨_,run.trans jump,rfl,fun r hr => MachineState.getReg_setPC.trans (all r hr),rfl⟩
 
-#print axioms skipped_iff
-#print axioms root_pair
 end Alias29.U2752.OwnerBatch

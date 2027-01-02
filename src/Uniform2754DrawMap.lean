@@ -78,6 +78,4 @@ theorem physical_count (p : Position) :
       multiplicity p.1 p.2 * 151 * 16773 := by
   rw [Fintype.card_prod, fiber_count, Fintype.card_fin, Nat.mul_comm 151]
 
-
-#print axioms physical_count
 end Alias29.U2754

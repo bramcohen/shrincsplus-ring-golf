@@ -99,9 +99,4 @@ theorem epilogue_frame (s : MachineState) (l : Layer) (dest : Word) :
   intro r hr
   cases r <;> first | rfl | exact absurd hr (by decide)
 
-#print axioms epilogue_frame
-#print axioms save
-#print axioms saved_frame
-#print axioms epilogue
-#print axioms epilogue_dispatch
 end Alias29.U2752.Signer.Scan.Attached

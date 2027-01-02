@@ -70,6 +70,4 @@ theorem Control.dispatch (c : Control s i step x)
   rw [live] at out
   exact out
 
-#print axioms Scanning.up
-#print axioms Control.dispatch
 end Alias29.U2752.LogHeap.Meter

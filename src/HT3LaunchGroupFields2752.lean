@@ -115,8 +115,4 @@ theorem fresh (a : Seeking m s u w j) (r : Loaded m h seed ra sp s) (ok : tipAt 
   · rw [a.frame,slot]; exact parent.before
   · rw [par,slot]; exact parent.upBefore
 
-#print axioms slot_span
-#print axioms frame_bounds
-#print axioms table
-#print axioms fresh
 end Alias29.U2752.HT3.Launch.Group

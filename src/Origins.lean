@@ -90,6 +90,5 @@ theorem countLaw (x : Phys) (q : ℕ) (g : ℕ → ℚ) :
   simp_rw [umean_mul_right,subsetLaw]
   rw [←powerset_univ,sum_powerset_apply_card (fun k => binMass q k * g k)]
   simp only [card_univ,Fintype.card_fin,nsmul_eq_mul,startCount,mul_assoc]
-#print axioms countLaw
 end
 end Short2755.Primary.Trio.Track

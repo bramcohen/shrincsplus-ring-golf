@@ -101,10 +101,4 @@ theorem generate_eq (d l p : Nat) (z : Bool) (g : Nat) :
 theorem paths_eq : generate MAXM 0 0 false 0 = shortSets :=
   (generate_eq MAXM 0 0 false 0).trans shortFast_eq
 
-#print axioms stop_le
-#print axioms choice_le
-#print axioms relax
-#print axioms lower_le
-#print axioms generate_eq
-#print axioms paths_eq
 end Uniform2752FrontReach

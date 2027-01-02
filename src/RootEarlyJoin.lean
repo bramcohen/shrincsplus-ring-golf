@@ -45,6 +45,5 @@ theorem earlyFromPool {q : ℕ} (a : Trial I q) (hw : w ∈ tightTable)
   simp only [fun i => mul_comm ((a.earlyScore i)^2) (scale^2),add,mul] at r
   apply le_of_mul_le_mul_left _ (show 0 < scale^2 by have := scale_pos; positivity)
   linarith only [h,r,rest]
-#print axioms earlyFromPool
 end
 end Short2755.Primary.RootGame

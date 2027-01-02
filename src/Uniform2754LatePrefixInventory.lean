@@ -58,5 +58,4 @@ theorem Inventory.advance (h : Inventory r t s B d) (time : ∀ i, d i ≤ t)
     · exact le_rfl
     · exact Nat.le_succ_of_le (time i)
 
-#print axioms Inventory.advance
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

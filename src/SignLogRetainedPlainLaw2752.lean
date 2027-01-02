@@ -64,10 +64,5 @@ theorem SuffixRun.plain (run : SuffixRun (plainStep h q) k n X Z) :
     rw [PlainRun]
     exact ih run
 
-#print axioms plainStep
-
-#print axioms PlainAt.query
-#print axioms plainLaw
-#print axioms SuffixRun.plain
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

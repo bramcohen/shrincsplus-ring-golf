@@ -68,7 +68,6 @@ theorem menuSix (d : Fin 4) (m : Mask) (g : Fin n → Status) (r : Fin n → Cho
   rw [runSix (c j).ctx h,runSix (c 6).ctx (by exact le_refl 6)]
   rfl
 
-#print axioms menuSix
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

@@ -60,5 +60,4 @@ theorem SaveSite.changed (site : SaveSite l a i m s)
     rw [stateAddr,site.ptr]
     rcases show i = 2 ∨ i = 3 by omega with rfl|rfl <;> decide
 
-#print axioms SaveSite.changed
 end Alias29.U2752.LogHeap.Meter

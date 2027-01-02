@@ -72,7 +72,6 @@ theorem fundedOccurrence21 {D : Finset Query} (lower : K → ProbComp (Seed D)) 
   refine underAverage keys fail _ _ _ _ Q _ _ actual fit ?_ low hi (fun _ _ => Nat.zero_le _)
     (_root_.Alias29.Shortage.Keys.laws prior fail g matchKeys trees) cmp paid top
   linarith only [pool]
-#print axioms fundedOccurrence21
 end JointServices
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

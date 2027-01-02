@@ -123,5 +123,4 @@ theorem run (pc : s.pc = 0x6d8c) (ho : 0 < n) (hn : n ≤ 64) (count : (s.getReg
   · intro j hj
     exact (clear j hj).trans (if_pos (Nat.zero_le _))
 
-#print axioms run
 end Alias29.U2752.Signer.Scan.Stores.Menu

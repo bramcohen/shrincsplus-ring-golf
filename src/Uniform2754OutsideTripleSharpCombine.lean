@@ -67,6 +67,5 @@ theorem Plan.pay (P : Plan q X) (hq : 0 < q) (x : Fin 11 → X) (rounded : Fin 1
   rw [←prod_pow]
   exact prod_le_prod (fun _ _ => splitPos ..) (fun b _ => up b)
 
-#print axioms Plan.pay
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Age

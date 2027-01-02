@@ -93,6 +93,4 @@ theorem decoded (body : Half) (l : Level) (pc : s.pc = l.splitPC) (tab : Table l
     ⟨z.pc,z.returnPC,z.frame.trans keep.frame,z.link.trans keep.link,z.finish,z.remaining,
       fun i hi => (z.mem i hi).trans (keep.mem i)⟩,output out⟩
 
-#print axioms calls
-#print axioms decoded
 end Alias29.U2752.Signer.UpperDecode

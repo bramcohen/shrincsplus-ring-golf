@@ -202,8 +202,4 @@ theorem TreeRegs.cursor (tr : TreeRegs u) (hi : r < 128) (w : OneWord r u t)
     (regs .x3 (by decide)).trans tr.ctrl, (regs .x6 (by decide)).trans tr.root,
     (regs .x7 (by decide)).trans tr.mode⟩
 
-#print axioms Physical.cursor
-#print axioms Retained.cursor
-#print axioms TreeRegs.cursor
-#print axioms Physical.anyCursor
 end Alias29.U2752.LogCap.OwnerWalk

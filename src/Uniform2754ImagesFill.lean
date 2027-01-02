@@ -30,8 +30,5 @@ theorem untouched (r : RawTable) (z : ↥D → BitVec 256) (i : ↥D)
     rintro ⟨a,e⟩
     exact h a (congrArg Subtype.val e)
   simp [install,Fair.fill,Fair.pick,no]
-#print axioms install_law
-#print axioms read_installed
-#print axioms untouched
 end
 end Alias29.U2754.Images

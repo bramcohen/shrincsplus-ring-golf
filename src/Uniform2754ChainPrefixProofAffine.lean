@@ -9,26 +9,18 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 open _root_.Alias29.CDF
 variable (b : Fin 11) (c u k : ℕ) (p : Bool → ℕ) (m : Mask) (t : Quad) (R : ℕ)
 
 open _root_.Alias29 RapidRank
 variable (T L : ℕ) (d : Mask) (neg : Bool)
-
-
-
 
 def Line (f : ℕ → ℕ) := ∃ a b : ℕ, ∀ x, f x = a+b*x
 
@@ -73,7 +65,6 @@ theorem priceMaskEq (d : Masks.Mask) :
     (lineOff b c t i).evaluate R
   simp only [manual,perBand,asked,priceMask,off,pow_zero,one_mul,if_true,Bool.false_eq_true,if_false]
 
-
 def calcCol (z : Seat) (s : Masks.Mask) (m e : Masks.Mask) : ℤ :=
   let sign := sideWeight neg (signProduct (clipWord c e) s)
   if sign = 0 then 0 else
@@ -89,7 +80,6 @@ theorem calcColEq (m e : Masks.Mask) (x y z w : ℕ) :
   simp only [seenCol,colSum,costAt,priceMaskEq,calcCol,flagWord,eq]
   split_ifs <;> simp_all
 
-#print axioms calcColEq
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

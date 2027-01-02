@@ -95,7 +95,5 @@ theorem on_release (d : Leg) (sub : E ⊆ D) (v : Visit hw E d.start b d.dst y)
   exact (next V hv h).trans (mul_le_mul_of_nonneg_left
     (div_le_div_of_nonneg_right (lag_rate d) (by positivity)) pos)
 
-#print axioms on_fresh
-#print axioms on_release
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

@@ -47,5 +47,4 @@ theorem submit_fixed (h : Hash) (pc : s.pc = l.base)
   rw [op.input] at ask
   exact .steps ((a.trans b).trans d) ask
 
-#print axioms submit_fixed
 end Alias29.U2752.LogCap.OwnerWalk

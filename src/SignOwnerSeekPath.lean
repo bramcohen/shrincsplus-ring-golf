@@ -59,7 +59,4 @@ theorem Path.insert (lo : 1 ≤ j) (hi : j < h.count) (x : Appended h q s t c j 
   ⟨⟨1,⟨_,x.path.segment⟩,(charge_hit lo hi x).le⟩,x.outside.inputs,
     fun support => x.walk support,fun i lo hi => x.outside i (by omega)⟩
 
-#print axioms Path.trans
-#print axioms Path.menu
-#print axioms Path.insert
 end Alias29.U2752.Signer.Scan.Stores.Owner.Heap.Seek

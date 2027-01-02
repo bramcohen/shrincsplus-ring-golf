@@ -140,6 +140,4 @@ theorem first_indexed (c : HT3.Matched.Blocks im b) (rc : TopCall.Code im b) (T 
   root_indexed c rc T (x := ⟨St.init rootShapes.1,St.init rootShapes.2,0,[]⟩)
     ⟨init_indexed _,init_indexed _,fun _ h => absurd h List.not_mem_nil⟩ a
 
-#print axioms root_indexed
-#print axioms first_indexed
 end Alias29.U2752.Top.Mem.SignerHeap

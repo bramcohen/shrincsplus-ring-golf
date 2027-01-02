@@ -8,7 +8,6 @@ set_option maxHeartbeats 4500000
 set_option maxRecDepth 12000
 set_option exponentiation.threshold 10000
 
-
 structure Failures where
   leaf : Finset P
   branch : Finset Branch
@@ -68,7 +67,6 @@ theorem strongMass (law : Laws keys a) :
   repeat rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
   apply ENNReal.ofReal_le_ofReal
   norm_num
-#print axioms strongMass
 
 theorem usableMass (law : Laws keys a) :
     Pr[fun x => ¬usable (a x) | keys] ≤ eps 160 := by
@@ -92,6 +90,5 @@ theorem usableMass (law : Laws keys a) :
   repeat rw [← ENNReal.ofReal_add (by positivity) (by positivity)]
   apply ENNReal.ofReal_le_ofReal
   norm_num
-#print axioms usableMass
 end
 end Short2755.Primary.RootGame.CellChoice.Build.KeyTail

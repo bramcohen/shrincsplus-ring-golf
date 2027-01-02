@@ -33,7 +33,4 @@ theorem validRows (w : Row) (hw : w ∈ tightTable) : valid w (priceCap w) := by
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> unfold valid <;> decide +kernel
 
 theorem bits : aim^100 ≤ 1/2 := by decide +kernel
-#print axioms tunedG
-#print axioms validRows
-#print axioms bits
 end Short2755.Primary.RootGame.Gain

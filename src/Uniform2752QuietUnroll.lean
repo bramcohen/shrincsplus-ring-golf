@@ -43,5 +43,4 @@ theorem Dsol_unroll (bits : ℕ → ℕ) (I : ℕ → ℕ → ℕ) (D0 : ℕ →
     rw [Finset.sum_range_succ, hs, ht]
     omega
 
-#print axioms Dsol_unroll
 end Short2755.Primary.RootGame.Alias29.Reentry

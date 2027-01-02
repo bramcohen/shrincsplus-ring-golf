@@ -103,5 +103,4 @@ theorem certificate_of_paths {A Salt Body : Type} {ordinary : ℕ} {kg sg vf : I
     ceiling, blocks, security, s.termination_of_cases keyEnd
       (m.sign_path.terminates m.slots_fit m.sign_room) verifyEnd⟩
 
-#print axioms certificate_of_paths
 end Alias29.U2752

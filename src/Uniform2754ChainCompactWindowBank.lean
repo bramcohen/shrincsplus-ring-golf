@@ -872,7 +872,6 @@ theorem guardValid (k z : ℕ) (hk : k≤8) (hz : z≤28) : power z (guard k) = 
   · exact guardOK6
   · exact guardOK7
   · exact guardOK8
-#print axioms guardValid
 def joint0 : Row := []
 def jointN0 : List ℕ := eval% ((List.range 29).map fun z => (power z joint0).toNat)
 theorem jointOK0 : check joint0 jointN0 = true := by decide +kernel
@@ -1812,5 +1811,4 @@ theorem jointValid (k z : ℕ) (hk : k≤8) (hz : z≤28) : power z (joint k) = 
   · exact jointOK6
   · exact jointOK7
   · exact jointOK8
-#print axioms jointValid
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Length.Minimal.Bank

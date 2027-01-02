@@ -120,13 +120,5 @@ theorem sign_price_of_msg_traces {A : Type} {s signer : Submission}
       (replay_traceOfMsg p t replay)
       (ownerCost_traceOfMsg p t owner))
 
-#print axioms weight_traceOfMsg
-#print axioms part_traceOfMsg
-#print axioms stageLaws_traceOfMsg
-#print axioms replay_traceOfMsg
-#print axioms ownerCost_traceOfMsg
-#print axioms sign_price_le_2_16
-#print axioms sign_price_of_msg_traces
-
 end
 end Alias29.U2752.LogCap.Price

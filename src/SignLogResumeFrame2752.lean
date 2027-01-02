@@ -18,7 +18,6 @@ attribute [local irreducible] SaltWire.index SaltWire.hide
 variable {entry s t u v : MachineState} {h : Hash} {n k : ℕ}
     {mark : Mark} {p : Place} {a : BitVec 256} {inv : Invariant} {st : St}
 
-
 open Uniform2754.Calls.Digest (Stage)
 
 theorem HT2Entry.retryData (hit : HT2Entry entry h st s u v n k a p)

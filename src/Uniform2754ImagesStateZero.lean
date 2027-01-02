@@ -16,5 +16,4 @@ theorem zeroPairs (l u : Machine V) (a b : Fin n → V) (f : V × V → W)
   rw [discovered,←two_mul,first_keys _ _ le,List.map_map] at e
   simp only [Function.comp_def,←get] at e
   exact e
-#print axioms zeroPairs
 end Uniform2754.Calls.Wire.Opening

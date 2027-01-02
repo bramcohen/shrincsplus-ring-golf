@@ -114,5 +114,4 @@ theorem Waiting.menu {p : Word} {f b : Nat} (a : Waiting h s)
   have start := entry.list_lo
   exact out.frame x (entry.outside x (by omega)) (by omega) (.inl (by omega)) (fun i eq => by cases eq)
 
-#print axioms Installed.waiting
 end Alias29.U2752.Signer.Scan.Stores.Owner

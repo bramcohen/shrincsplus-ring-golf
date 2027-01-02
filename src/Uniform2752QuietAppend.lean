@@ -39,7 +39,4 @@ theorem Ui_vsum {ι : Type} (cs : List ℕ) :
     rw [U_vsum]
     exact ih s (fun i => U c (f i))
 
-#print axioms Ui_append
-#print axioms U_vsum
-#print axioms Ui_vsum
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -51,9 +51,6 @@ theorem card_le (h m : ℕ) :
     (templates h (m+1)).card ≤ fee h (fun _ => 1) m (-1) 0 := by
   simpa using templates_le h m (fun _ => 1)
 
-#print axioms routes_le
-#print axioms templates_le
-#print axioms card_le
 end RouteDigits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

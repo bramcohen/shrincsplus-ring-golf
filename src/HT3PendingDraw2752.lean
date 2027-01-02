@@ -237,5 +237,4 @@ theorem prepare (code : Matched.Blocks im b) (pc : s.pc = loc b 141)
       by rw [row.side]; exact bit,by rw [row.other]; exact left,by rw [row.draw]; exact right,
       by rw [ptr]; exact (kid.words d _ left).1⟩
 end
-#print axioms prepare
 end Alias29.U2752.HT3.PendingRead

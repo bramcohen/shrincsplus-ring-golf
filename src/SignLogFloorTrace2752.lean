@@ -79,11 +79,4 @@ theorem counted {qs : List Query} (p : Prefix SignerLog.image h cut s t n)
   rw [endAt,list] at run
   exact run
 
-#print axioms CountedPath.refl
-#print axioms CountedPath.trans
-#print axioms CountedPath.steps
-#print axioms CountedPath.hash
-#print axioms map_calls
-#print axioms stopped
-#print axioms counted
 end Alias29.U2752.SignFloor

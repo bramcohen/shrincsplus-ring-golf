@@ -49,8 +49,6 @@ open Channel.Live
 open _root_.Alias29.Contest
 open Alias29.U2752.PlayerPath (hits hitPairs pair_count)
 
-
-
 variable {sz : Sizes} {K : Type}
 
 /-- A service in rule form.  Nothing here reads the tape. -/
@@ -195,8 +193,5 @@ theorem coupled_schema (fr : FreeNone S N0 x) (pg : Programs sz) (T : Query → 
   rw [ans_eq S N0 x fr, merge_eq, run_eq S N0 t x fr] at a
   exact a
 
-#print axioms uses_schema
-#print axioms run_eq
-#print axioms coupled_schema
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed

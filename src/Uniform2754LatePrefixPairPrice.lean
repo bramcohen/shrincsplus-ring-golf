@@ -48,7 +48,5 @@ theorem prices (a : Bool) :
   revert a
   decide +kernel
 
-#print axioms offsets
-#print axioms prices
 end PairPrice
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

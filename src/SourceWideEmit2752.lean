@@ -55,8 +55,4 @@ theorem wideEmit_eq (F : Output → ℕ) (q c : ℕ) (w : State) (m n : ℕ)
   refine Finset.sum_congr rfl fun e _ => ?_
   simp only [mul_add, mul_left_comm]
 
-#print axioms single_value
-#print axioms send_value
-#print axioms oneTag_eq
-#print axioms wideEmit_eq
 end RetainPacked2752.WideRow

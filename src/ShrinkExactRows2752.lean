@@ -36,7 +36,4 @@ theorem exactData_extend {b : Nat} {T : Data} (H : Table)
   · simp only [if_neg hh]
     exact late k d i (by omega) hn
 
-#print axioms exactData_iff
-#print axioms exactData_stage
-#print axioms exactData_extend
 end Alias29.PairLite.Tape.P1.Compact

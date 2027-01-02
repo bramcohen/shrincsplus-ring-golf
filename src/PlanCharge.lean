@@ -95,6 +95,5 @@ theorem planLimit (h : ordinaryTarget x seven) :
   unfold planPrice
   exact le_of_eq (by ring)
 
-#print axioms planLimit
 end
 end Short2755.Primary.Trio.Track.Block

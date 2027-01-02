@@ -217,8 +217,4 @@ theorem piece (hp : s.pc = callPC l) {h : Hash} {b : Nat} {extra : MachineState 
   refine ⟨_,.steps steps (.hash q.op q.mode q.valid (.next ?_))⟩
   exact ⟨u,t,ret,keep,f,by rw [q.input]⟩
 
-#print axioms Answered.control
-#print axioms piece
-#print axioms at_hash
-#print axioms first_hash
 end Alias29.U2752.LowerFrames.Packet

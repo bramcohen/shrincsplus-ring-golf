@@ -60,6 +60,5 @@ theorem doubleHit (i : Fin 31) (hi : layer i = 0) (x : Phys) (w : Path) :
   have ne := (TrioCross.sibling i x).distinct
   split_ifs <;> grind
 
-#print axioms doubleHit
 end
 end Short2755.Primary.Trio.Track

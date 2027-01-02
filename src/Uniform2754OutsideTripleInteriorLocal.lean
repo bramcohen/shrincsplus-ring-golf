@@ -83,6 +83,5 @@ theorem deepLocal (supported : S.Supported k r W) (pre : ∀ i, ∀ s∈S.times 
       can ⟨update a i x,nz,by simpa only [update_self] using hx⟩ : W (update a i x) = 0).le
   exact le_rfl
 
-#print axioms deepLocal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior.Schedule

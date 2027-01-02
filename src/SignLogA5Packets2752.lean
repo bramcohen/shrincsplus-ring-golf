@@ -115,5 +115,4 @@ theorem phaseAllowed (p : Place) (l : Layer) (I : Inputs) (h : Hash)
     cases l <;> rfl
   | _ => intro q mem; cases mem
 
-#print axioms phaseAllowed
 end Alias29.U2752.LogHeap.Logical.Traverse

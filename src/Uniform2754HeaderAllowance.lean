@@ -43,6 +43,5 @@ theorem extra_total (w : Row) (hw : w ∈ tightTable) (m : Mask (Fin 512)) :
     (fun _ _ h => (if_neg (not_le.mpr h)).le) (fun _ _ h => (if_pos h).le)
   refine le_trans ?_ (show (157892:ℚ)*(250/251)/10^12 ≤ 157263/10^12 by decide +kernel)
   linear_combination (250/251/10^12)*h
-#print axioms extra_total
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754

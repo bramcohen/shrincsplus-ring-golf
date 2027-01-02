@@ -149,9 +149,4 @@ theorem old_skip (c : Code im base) (pc : s.pc = loc base 335) (live : before s 
       t.getReg .x8 = s.getReg .x8 + 32 ∧ t.getReg .x9 = s.getReg .x9 :=
   old_skip_shared c.flow pc live slot miss
 
-#print axioms offer
-#print axioms old_start
-#print axioms new_pair
-#print axioms old_hit
-#print axioms old_skip
 end Alias29.U2752.TopCombine

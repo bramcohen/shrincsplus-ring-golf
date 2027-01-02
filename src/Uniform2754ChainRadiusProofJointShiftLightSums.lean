@@ -30,7 +30,6 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 def tagged (q : ℕ) (w : Window) : Prop :=
   valid w q ∧ w.tx ≤ 3 ∧ w.ty ≤ 3 ∧ w.tz ≤ 3 ∧
     (w.x=0 → w.tx=0) ∧ (w.y=0 → w.ty=0) ∧ (w.z=0 → w.tz=0)
@@ -70,7 +69,6 @@ theorem tableBound {C u q : ℕ} {F : Paired.Duty.Numeric.Kernel} {T : Table}
     simp only [walk,tableStep]
     exact sum_le_sum fun _ _ => nextTagged _ _ _ _ _ _ _ _ _ _ _ hw (ih (by omega))
 
-#print axioms tableBound
 end Later
 end Reuse
 end

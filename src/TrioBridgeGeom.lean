@@ -91,8 +91,6 @@ theorem successor (x y : ℕ) (h : supplies x y) : close (x/2) (y/2) := by
     split_ifs at he <;> simp only [Prod.mk.injEq] at he <;> grind
   unfold close
   simpa only [a,b,Nat.mod_add_mod] using goal
-#print axioms witnessNear
-#print axioms successor
 end Window
 end
 end Short2755.Primary.TrioCross

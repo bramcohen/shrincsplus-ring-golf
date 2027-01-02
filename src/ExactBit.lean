@@ -89,7 +89,5 @@ theorem silentBit (x : Phys) (v : Path) :
     have eq : trace x v=trace x w := congrArg Subtype.val h.symm
     rw [Joint.hit,if_pos (toWire (keepMarks x v w eq))]
   · rw [Joint.hit]; split <;> norm_num
-#print axioms trueBit
-#print axioms silentBit
 end
 end Short2755.Primary.Trio.Track

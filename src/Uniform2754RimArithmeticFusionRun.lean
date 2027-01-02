@@ -53,5 +53,4 @@ theorem message_eq (A : ℕ) (L : Pool.Hist (Cut × ℕ)) (T : Moments) (i b : �
   rw [Pool.merge_eq]
   simp only [Adaptive.message,Adaptive.conv,Adaptive.powers,mul_right_comm (_:ℤ) (T _ _ _) _]
 
-#print axioms run_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion

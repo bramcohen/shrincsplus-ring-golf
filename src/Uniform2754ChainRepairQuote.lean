@@ -46,6 +46,5 @@ theorem schedule.quoteEq (h : schedule s q z ds A ys) :
 variable [Fintype H] {k : Fin 3} {x : _root_.Alias29.Digest.Ticket} {b : Sample H}
 theorem fits.quoteEq (h : fits q z k b x s ys) :
     charge q z k b x s ys=quote s q z (direct k b x s).card ys := h.1.quoteEq
-#print axioms fits.quoteEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair

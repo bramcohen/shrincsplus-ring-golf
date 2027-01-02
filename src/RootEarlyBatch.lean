@@ -81,6 +81,5 @@ theorem streamProjection (hd : Gives ρ dist read) (k : K) (g : K × FitsCert.Sa
     simp only [max_def]
     split <;> split <;> linarith
   rw [e,RootGame.sub,RootGame.sub,pos a (fun _ => le_max_right _ _),pos b (fun _ => le_max_right _ _)]
-#print axioms streamProjection
 end
 end Short2755.Primary.RootGame.Counter92

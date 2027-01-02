@@ -135,8 +135,4 @@ theorem meeting512 (i x : ℕ) (hx : x < 2049) (s : List Bool)
     · rw [short_run t z route i x hx _ meet (by simp; omega)]
       exact forget _ _ _ (by rw [segment_length]; exact h)
 
-#print axioms fixedEquiv
-#print axioms run
-#print axioms meeting512
-
 end Coupling

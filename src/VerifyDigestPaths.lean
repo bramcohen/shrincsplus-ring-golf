@@ -58,8 +58,4 @@ theorem Ready.issued (ready : Ready im input r s) (pre : Steps im z k c s)
       Issued.Path h im False (Issued.Halt im) (writeHash x (h (msg r input.1)))) z :=
   .steps (pre.trans ready.call.prep) (.next ⟨ready.call.atHash, next (ready.post _)⟩)
 
-#print axioms Ready.execute
-#print axioms Ready.segment
-#print axioms Ready.obligations
-#print axioms Ready.issued
 end Alias29.U2752.VerifyDigest

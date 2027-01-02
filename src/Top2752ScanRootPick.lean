@@ -348,12 +348,4 @@ theorem root_pick (h : RootAt 0x1148 T A H t) :
       pick_up H 3 _ (by decide), atE,
       List.getD_eq_getElem _ _ li, List.getD_eq_getElem _ _ rj]
 
-#print axioms pairs_head
-#print axioms pairs_none
-#print axioms RootAt.input
-#print axioms RootIn.lists
-#print axioms RootIn.match_iff
-#print axioms RootAt.ready
-#print axioms root_pick
-
 end Alias29.U2752.Top.Mem

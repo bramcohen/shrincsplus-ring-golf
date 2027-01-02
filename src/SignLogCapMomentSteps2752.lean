@@ -63,10 +63,5 @@ theorem scans (laws : StageLaws p t) (replay : Replay p t) (owner : OwnerCost p 
   | succ i ih =>
     exact (one_scan p t laws replay owner (i := i) hi).trans (ih (by omega))
 
-#print axioms split_live
-#print axioms restricted_after
-#print axioms restricted_before
-#print axioms one_scan
-#print axioms scans
 end
 end Alias29.U2752.LogCap.Price

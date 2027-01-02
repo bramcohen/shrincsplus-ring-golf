@@ -81,7 +81,6 @@ theorem expsum_le (X : Nat) : (expsum X : ℝ) ≤ (Nat.factorial 89 * 2 ^ (80 *
   generalize (2 : ℝ) ^ 80 = T at *
   rw [div_pow]; field_simp
 
-
 def Cert [Data] := ∀ k < 3,
   (Second.LD-128)*slot k ≤ ((Second.LD-128)*slot k/Z + 1) * Zm ∧
   ∀ y < 2, ex1 k y * Y y ≤ (Second.LD-128)*slot k*2^80 ∧
@@ -149,6 +148,5 @@ theorem pe_le {k y j : Nat} (hk : k < 3) (hy : y < 2) (hY : 0 < Y y) :
   calc (n : ℝ) ^ j / j.factorial * ((s / Y) ^ j * E) * 2 ^ 120 ≤ (n : ℝ) ^ j / j.factorial * ((s / Y) ^ j * (x / 2 ^ 160)) * 2 ^ 120 := by gcongr
     _ = _ := by rw [div_pow, mul_pow]; field_simp; ring
 
-#print axioms pe_le
 end
 end Short2755.Primary.RootGame.CountCert

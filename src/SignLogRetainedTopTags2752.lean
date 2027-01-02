@@ -92,10 +92,5 @@ theorem WalkCopy.tagAt (walk : WalkCopy hash r t D)
   rw [savedValue,savedCell walk.saved j lo hi]
   exact (walk.origin a lo hi).storedTag a lo hi
 
-#print axioms SlotEq.packed
-#print axioms initialValue
-#print axioms savedTipValue
-#print axioms TopOrigin.storedTag
-#print axioms WalkCopy.tagAt
 end Alias29.U2752.SignerLog.HT3Walk
 end

@@ -95,6 +95,4 @@ theorem leaves (e : AtLeaf h l s seed tree g i) (hi : i < size l g)
       · rw [Nat.mul_succ]
         omega
 
-#print axioms leaves
-#print axioms Batch.frame
 end Alias29.U2752.LowerLeaf

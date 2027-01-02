@@ -63,6 +63,5 @@ theorem volEq (j b : ℕ) (z : Core k) (r : Ranks (Fin n)) :
   have w (y : Core k) (a : Fin n → Core k) (s : Ranks (Fin n)) :
       observedAt k n everything y a s=1 := by simp [observedAt,Cut.event,everything,Masks.ind,avgConst]
   simp only [g,w,mul_one,indProd,avgRight,avgTimes,avgConst,volume]
-#print axioms volEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest

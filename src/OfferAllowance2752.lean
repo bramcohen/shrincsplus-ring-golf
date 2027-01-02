@@ -133,11 +133,6 @@ theorem slot_bounds {m : Finset X} (eq : mass hit = (Bridge.chance d i : ℝ))
   rw [lower14, Rat.cast_sub, Rat.cast_pow]
   exact (sub_le_sub_right lo _).trans (sub_le_comm.mp gap)
 
-#print axioms rates
-#print axioms lower_le_pow
-#print axioms checked
-#print axioms price_bounds
-#print axioms slot_bounds
 end Bounds
 
 open Bounds
@@ -192,6 +187,4 @@ theorem surcharge_iff {i c : Nat} (hi : i < 4) (hc : c < CountScreen.newCT i) (e
   · intro fits
     exact (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hr fits) h0).trans_lt wins
 
-#print axioms crossover
-#print axioms surcharge_iff
 end Uniform2752.Offers

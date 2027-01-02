@@ -47,6 +47,5 @@ theorem familyBound (hi : layer i = 0) (small : load i ≤ 18) (hx : border x)
   rw [recover i x hi]
   exact sum_le_sum fun r _ => charge i x hx _ hi small (h r)
 
-#print axioms familyBound
 end
 end Short2755.Primary.Trio.Track.Both

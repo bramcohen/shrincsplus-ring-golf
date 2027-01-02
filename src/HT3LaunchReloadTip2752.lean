@@ -152,6 +152,4 @@ theorem Reload.words (a : Reload m s z y) (r : Loaded m h seed ra sp s) :
     rfl
   | _+8 => rfl
 end
-#print axioms Reload.tip
-#print axioms Reload.words
 end Alias29.U2752.HT3.Launch.Group

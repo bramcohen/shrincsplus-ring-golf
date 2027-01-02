@@ -52,7 +52,5 @@ theorem second (n : ℕ) (h : n ≤ 27) :
   have hi : ratio z ≤ 1 := umean_le_one_of_ind (passesGuard z)
   nlinarith
 
-#print axioms actual
-#print axioms second
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert

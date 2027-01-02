@@ -57,7 +57,5 @@ theorem ticket {n : ℕ} {k : Fin 3} {t : ℕ} {r : Ticket} {e : Token}
     norm_num
     omega
 
-#print axioms ticket
-#print axioms stopUnique
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Overlap

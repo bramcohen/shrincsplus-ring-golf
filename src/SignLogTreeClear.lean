@@ -16,5 +16,4 @@ theorem clear_tree {pc : Word} (lo : 0x5808 ≤ pc.toNat) (hi : pc.toNat < 0x71a
   have := changed_apart _ mem
   omega
 
-#print axioms clear_tree
 end Alias29.U2752.SignerLog

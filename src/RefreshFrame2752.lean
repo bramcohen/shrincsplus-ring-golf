@@ -146,8 +146,5 @@ theorem eqFrame {keep : BitVec 256 → Set D} {o : Fresh D}
   exact ((refresh_agree safe n x o).step full read ok loaded len hn).trans
     (full.step loaded len hn J fs)
 
-#print axioms Free.step
-#print axioms Free.frame_eq
-#print axioms eqFrame
 end
 end Uniform2752.Refresh

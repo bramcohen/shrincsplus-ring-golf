@@ -45,8 +45,6 @@ theorem foldCost_eq : foldCost E q d m = reducedCost E q d m := by
   rcases x with ⟨K,j,L,l⟩
   simp only [foldCost, reducedCost, foldRear_eq]
 
-#print axioms foldRear_eq
-#print axioms foldCost_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752
@@ -112,9 +110,5 @@ theorem fused_eq : fusedCertificate = reducedCertificate := by
 theorem fused_sound (h : fusedCertificate = true) : DirectNumerators ∧ WalkNumerators :=
   reduced_sound (fused_eq.symm.trans h)
 
-#print axioms fusedEnd_eq
-#print axioms fusedNat_eq
-#print axioms fused_eq
-#print axioms fused_sound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

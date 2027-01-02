@@ -179,8 +179,5 @@ theorem commonPairRow_le_int (t : Fin 28) (lo : 3 ≤ t.val+1) :
     commonPairRow t ≤ commonPairRowP intPrices t :=
   commonPairRow_le_P intPrices_valid t lo
 
-#print axioms commonPairRow_le_P
-#print axioms commonPairRow_le_int
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

@@ -57,5 +57,4 @@ theorem AtRow.bounds (atRow : AtRow s i step r l)
   · rw [startAt,atRow.peer,first_eq]; exact (fs.read _ (by omega) j).base
   · rw [startAt,atRow.draw,first_eq]; exact (fs.read _ (by omega) k).base
 
-#print axioms AtRow.bounds
 end Alias29.U2752.LogHeap.Meter

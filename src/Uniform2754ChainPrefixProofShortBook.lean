@@ -10,17 +10,12 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 open _root_.Alias29.Radix
 def pair (b : Fin 11) (c k e l : ℕ) (i flag : Bool) (neg : Bool) (R : ℕ) :=
@@ -57,7 +52,6 @@ theorem certifiedTable {N : ℕ} (hn : n ≤ N) (hb : 2 ≤ b.val) (hc : c<4)
   intro j
   exact (Nat.sub_add_cancel (h k i e l he flag j)).symm
 
-#print axioms certifiedTable
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

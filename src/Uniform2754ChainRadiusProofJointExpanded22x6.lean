@@ -9,5 +9,4 @@ def full6 : List Nat := eval% longWords 6
 theorem exact6 : ∀ i : Fin 8,
     fold22 22 (2^1440) true (slots22 6) (15+i.val) =
       full6[15+i.val]?.getD 0 := by decide +kernel
-#print axioms exact6
 end RadiusMini.Extended

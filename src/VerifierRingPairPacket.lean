@@ -95,5 +95,4 @@ theorem Entry.prepare (f : Entry s i) :
   · exact hashInput_eq_mkQuery t 4096 1 le_rfl (packet s i)
       p.input p.len (by decide) (by decide) data
 
-#print axioms Entry.prepare
 end Alias29.U2752.Verifier.RingPair

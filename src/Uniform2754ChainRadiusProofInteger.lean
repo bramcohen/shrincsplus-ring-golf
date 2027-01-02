@@ -18,7 +18,6 @@ open Duty
 
 variable {p : Paired.Pick (Fin n)} {incoming first : Bool} {w : Window}
 
-
 namespace Duty
 abbrev Ticks := Mask → ℕ → ℕ → ℕ
 def tickStack (scale : ℕ) (f : Ticks) : Stack :=
@@ -50,7 +49,6 @@ theorem integerStackBound (lim : n ≤ 28) (h : Tagged 7 g w)
   refine le_trans (integerBound _ h.fit.ready scale hs M pay) ?_
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr total) (by positivity)
 
-#print axioms integerStackBound
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

@@ -23,6 +23,5 @@ theorem bothReady (e : ¬exception w p x h) :
   have l := width_le w
   exact ⟨readyBranch w p x h e _ 0 (sizes w).1 (by omega) (by omega) g.1.1,
     readyBranch w p x h e _ 1 (sizes w).1 (by omega) (by omega) g.1.2⟩
-#print axioms bothReady
 end
 end Uniform2754.Calls.Wire.Opening

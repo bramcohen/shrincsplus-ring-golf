@@ -62,8 +62,5 @@ theorem group44_eq (v : Population k n j x) (f : ℕ → ℕ → ℚ) :
     simp [lanes44,nc,joinCap,extraCap,old]
   · rw [Fintype.card_fin]
 
-#print axioms outside_window
-#print axioms group40_eq
-#print axioms group44_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -50,6 +50,4 @@ theorem Ready.total (ready : Ready l s) (h : Hash) :
   obtain ⟨t,tail,back,flag⟩ := refused h r.pc (r.result.trans four) link
   exact ⟨t,_,path.trans tail,by omega,.inl ⟨four,by omega,back,flag⟩⟩
 
-#print axioms refused
-#print axioms Ready.total
 end Alias29.U2752.LogCap.OwnerPass

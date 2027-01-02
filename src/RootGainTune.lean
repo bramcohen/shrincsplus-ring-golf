@@ -17,6 +17,4 @@ theorem standard (w : Row) (hw : w ∈ tightTable) :
     Primary.allowance * bill w (tape131 .equal w) ≤ ordinary/2^127 := by
   simp [tightTable] at hw
   rcases hw with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
-#print axioms standard
-#print axioms tuned
 end Short2755.Primary.RootGame.Gain

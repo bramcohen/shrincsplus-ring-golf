@@ -12,14 +12,6 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
-
-
-
-
-
 variable {I : Type}
 
 theorem planOrder {s : Marked} {q : ℕ} {r : ℚ} (hr : 0 ≤ r) (hs : Sound s q)
@@ -204,7 +196,6 @@ theorem pooledBound (h : Accounts u q A D) {s : Marked} (hs : Sound s q)
   intro n t c y x r _ j hj z hz
   exact ⟨fun _ _ => le_max_left ..,fun e => closeBound h (hs.advance r hj hz e)
     J (max a n) (Y s m j n t c y x z)⟩
-
 
 def sweep (u k q : ℕ) (d : Fin 4) (A : PairCharges) (D : EndCharges)
     (Y : Offset.WordPrice) : ℕ → Marked → ℚ

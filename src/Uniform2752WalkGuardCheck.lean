@@ -66,7 +66,6 @@ theorem check_of_links (D : Books) (la : D.a = WarmCore.Cube16B1.data)
     (WarmCore.Intake.Light.seed_bound _ (by simp only [binding]; rcases hu with h | h | h <;> omega)
       hq) j hj
 
-#print axioms check_of_links
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

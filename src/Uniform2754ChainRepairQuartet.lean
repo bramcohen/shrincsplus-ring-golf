@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 namespace Visits
 open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket
@@ -64,7 +63,6 @@ theorem columnsEqual (j : Fin 11) (x : Rank8 j) (S : Set4) :
     coefficient j (vec j.val x) true S true = partY8 f := by
   simp only [column_eq,selected,partA8,partB8,partX8,partY8,List.map_cons,List.map_nil,
     List.sum_cons,List.sum_nil,add_zero,true_and]
-#print axioms columnsEqual
 end Visits
 end Coins
 end

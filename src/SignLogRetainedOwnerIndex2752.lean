@@ -93,14 +93,5 @@ theorem paidTop (x : Paid) :
 theorem paidTip (x : Paid) : paidRow x 0 = (height x.p).count+x.rowIndex := by
   rw [paidRow,ownerIndex,countTop,Nat.sub_zero,pow_zero,Nat.div_one]
 
-#print axioms routeHeight_eq
-#print axioms routeFacts
-#print axioms ownerOffset
-#print axioms ownerRange
-#print axioms ownerStep
-#print axioms ownerBit
-#print axioms paidRange
-#print axioms paidTop
-#print axioms paidTip
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 end

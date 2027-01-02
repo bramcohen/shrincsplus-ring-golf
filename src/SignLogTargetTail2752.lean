@@ -78,11 +78,5 @@ theorem weighted :
   rintro q hq ⟨r,rfl⟩
   exact not_keyWord_message _ _ (footprint_of_qall _ _ keys _ hq)
 
-#print axioms tailLoaded
-#print axioms guarded
-#print axioms zones
-#print axioms tableReach
-#print axioms visitReads
-#print axioms weighted
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages

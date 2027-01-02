@@ -33,8 +33,6 @@ def Count.terminal {I : Type} [Fintype I] {μ : Law I} {q : ℕ} (c : Count μ q
     exact h q le_rfl
   bound := fun ok z hz lo hi => earlyBound c ok z hz lo hi
 
-#print axioms Count.terminal
-
 -- The joint sample may include the key, the tape, and auxiliary randomness.
 -- A weak/dead charge can cover an exceptional part of the sample space.
 structure Trial (I : Type) [Fintype I] (q : ℕ) where
@@ -112,7 +110,5 @@ theorem close (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ)
   intro w hw lo hi ready _ _
   obtain ⟨I,inst,b,hb⟩ := game w hw lo hi
   exact compare b hb (checked .equal w hw) lo hi ready
-#print axioms compare
-#print axioms close
 end
 end Short2755.Primary.RootGame

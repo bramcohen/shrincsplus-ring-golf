@@ -91,10 +91,5 @@ theorem law_installed (L : SecretKey → Layout D)
     Laws (avgKeys nu (original D)) (productFail L W) :=
   law_product nu L W hb
 
-#print axioms probEvent_avg
-#print axioms joint_avg
-#print axioms laws_avg
-#print axioms law_product
-#print axioms law_installed
 end
 end Uniform2752.Reuse.Mask

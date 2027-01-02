@@ -29,8 +29,6 @@ theorem windowBudget (w : Row) (r : ℚ) (h : (w, r) ∈ AllRows.rows) {a d M : 
   obtain ⟨lo, hi, pool, last⟩ := windowSchedule w r h
   exact ⟨poolCost lo total hd, mean, lo, hi, pool, last⟩
 
-#print axioms windowBudget
-
 /-! The letters of the page and the scale (CandidateReceiptMap, E3 and E4).
 
 Identification (E3).  The page has `M/s <= 40000`, `B/s <= 3200`, `B + P <= 3200` and
@@ -84,9 +82,5 @@ theorem windowBudget_scale (w : Row) (s : ℚ) (h1 : 1 ≤ s) (hs : s ≤ 1464/1
     cost_mono (by linarith only [h1]) hs ha hd0,
     windowBudget w (1464/1000) h total hd mean'⟩
 
-#print axioms pageToWindow
-#print axioms pooled_mono
-#print axioms cost_mono
-#print axioms windowBudget_scale
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754

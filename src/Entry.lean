@@ -44,9 +44,4 @@ theorem counts :
 -- If the code boundaries stay put, reducing the seventh step early
 -- cannot change the eighth residue. It can change the siblings at seven.
 theorem early (p b : ℕ) : (2*(p%2049)+b)%2049 = (2*p+b)%2049 := by omega
-#print axioms early
-#print axioms distinct
-#print axioms cover
-#print axioms subtreeSafe
-#print axioms counts
 end Placement

@@ -38,8 +38,6 @@ theorem finish_eq {j : ℕ} (lo : 36 ≤ j) (hi : j < 44) :
   exact (resume_eq _ _ _ (j+1-stop j) (sharedPair_eq k n cut lo hi)).trans
     (congrArg (run (rowFor k n j) cut) (Nat.add_sub_of_le le))
 
-#print axioms sharedPair_eq
-#print axioms finish_eq
 end ClosePool.Shared
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

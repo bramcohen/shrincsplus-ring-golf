@@ -26,12 +26,8 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
 
-
-
-
 set_option maxHeartbeats 850000
 set_option Elab.async false
-
 
 def flatDue : ℕ → ℕ → ℕ → ℕ
   | 0,0,0 => 0x8000000000000000000000000000000000000000000000000000000000000000000000000000000000000
@@ -67,7 +63,6 @@ def flatDue : ℕ → ℕ → ℕ → ℕ
   | 3,2,3 => 0x400000000000000000000000000000000000000000000000000000000000000000000000000000
   | 4,2,3 => 0x1000000000000000000000000000000000000000000000000000000000000000000000000000
   | _,_,_ => 0
-
 
 def fastDue (y a g : ℕ) :=
   sumTo (fun r => loop (fun x => loop (fun h =>
@@ -113,10 +108,6 @@ theorem flatEq (a g y : ℕ) (ha : a≤2) (hg : g≤4) (hy : y≤4) :
   · exact paidDue1 ⟨g,by omega⟩ ⟨y,by omega⟩
   · exact paidDue2 ⟨g,by omega⟩ ⟨y,by omega⟩
 
-#print axioms flatEq
-
-
-
 def cheapRow (z : Cell) (g k : ℕ) :=
   sumTo (fun a => sumTo (fun j =>
     let x := flatDue j a g
@@ -132,7 +123,6 @@ def cheapTable (s A t : ℕ) (a : Bool) (k : ℕ) :=
 
 def cheapFee (s A : ℕ) : OwnerFee :=
   fun _ t a _ k => topDiv (cheapTable s A t a k) gridUnit (LatePair.Joint.common (2^500) 4)
-
 
 theorem cheapRowEq (z : Cell) (g k : ℕ) (hg : g≤4) (h : z.ctx.extra ≤ 2) :
     dueRow z g k = cheapRow z g k := by
@@ -158,8 +148,6 @@ theorem dueLow : ∀ A : Fin 3, highFees 2 A.val (dueFee 0 A.val) ≤ dueLimit 0
 theorem dueHigh : ∀ A : Fin 3, highFees 2 A.val (dueFee 1 A.val) ≤ dueLimit 1 := by
   simp only [cheapFeeEq]
   decide +kernel
-#print axioms dueLow
-#print axioms dueHigh
 
 theorem dueValues : ∀ s : Fin 2,∀ A : Fin 3,
     highFees 2 A.val (dueFee s.val A.val) ≤ dueLimit s.val := by
@@ -182,7 +170,6 @@ theorem dueLiveBound (d : Fin 4) (w : Window) (s : ℕ) (m : Mask)
   rw [show D=2 by omega,show p=0 by omega]
   exact dueFeeBound _ _ _ _ _ _ _ fm gm ok
 
-#print axioms dueLiveBound
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

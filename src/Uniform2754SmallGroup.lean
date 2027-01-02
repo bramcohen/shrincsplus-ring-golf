@@ -64,8 +64,5 @@ theorem estimate_eq (u b : ℕ) (R : Rows) :
     simp [estimate,scalar,wFee,spikeW,exceptional,basic,delta,localPrice]
   · simp [estimate,scalar,wFee,spikeW,c,exceptional,basic,localPrice,mul_assoc]
 
-#print axioms basic_eq
-#print axioms estimate_eq
-#print axioms exception
 end
 end Uniform2754.Small

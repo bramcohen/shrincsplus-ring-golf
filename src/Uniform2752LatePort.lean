@@ -44,7 +44,4 @@ theorem lateTicks2752 : Edge.late * 10 ^ 6 ≤ (1199570944 : ℚ) / 2 ^ 20 :=
 theorem lateSum2752 : lateSum ≤ 1144 :=
   lateTicks2752.trans batched_late_le_cap
 
-#print axioms lateDirect2752
-#print axioms lateTicks2752
-#print axioms lateSum2752
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical

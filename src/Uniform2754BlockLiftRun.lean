@@ -14,7 +14,6 @@ open Short2755.Primary.RootGame.Alias29.Reentry.BlockCut
 variable {I J X R : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
     [Fintype X] [CommSemiring R]
 
-
 abbrev Ranks := Fin 4 → ℕ
 def atFirst (depart : X → ℕ) (i : Fin 4) (z : X) := decide (i.val ≤ depart z)
 def silent (r : Run) (tag target : Ranks) (A : Finset (Fin 4)) :=
@@ -56,7 +55,6 @@ theorem cut_split (h : ∀ j, activation (arrive j)) (ne : A.Nonempty) :
        (∀ j, silent (arrive j) (aux j) target A)) ∧
       (following (atFirst depart (A.min' ne)) x).card + Fintype.card J < 8 := by
   rw [earliest _ _ _ _ ne,exact_split,(counts depart x arrive h _).1,(counts depart x arrive h (A.min' ne)).2]
-#print axioms cut_split
 
 end
 end Alias29.U2754.BlockLift

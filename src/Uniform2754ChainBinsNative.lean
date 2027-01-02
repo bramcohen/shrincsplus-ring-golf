@@ -82,8 +82,5 @@ theorem nativeEq (f : Bool → ℚ) (q k i : ℕ) (hm : 0 ≤ f false) :
   · exact mul_div_cancel_right₀ _ scalePos.ne'
   rw [quoteClosed hm scalePos,constantEq]
 
-#print axioms rootZero
-#print axioms ratePositiveIndices
-#print axioms nativeEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins

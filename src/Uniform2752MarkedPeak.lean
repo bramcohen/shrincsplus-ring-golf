@@ -29,6 +29,5 @@ theorem peak_le (k : Fin 3) (a : Bucket q) (r : Ticket) (survivors : Fin 9 → �
     peak k a r survivors ≤ e ↔ ∀ b, adjusted k a r b (survivors b) ≤ e := by
   simp only [peak,Finset.sup_le_iff,mem_univ,true_implies]
 
-#print axioms peak_bracket
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

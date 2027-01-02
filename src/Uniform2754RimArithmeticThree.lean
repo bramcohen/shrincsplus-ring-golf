@@ -10,5 +10,4 @@ theorem earlierCache_eq : earlierCache = later :=
 theorem numerator03 : numerator 0 3 = (get (lookup candidate78 0) 3 : ℤ) :=
   (early_sum earlierCache_eq).symm.trans early_checked
 
-#print axioms numerator03
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

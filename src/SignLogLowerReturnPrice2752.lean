@@ -19,5 +19,4 @@ theorem searchPrice (l : Layer) (H : Heap) : potential l H ≤ startPrice l := b
   unfold startPrice
   omega
 
-#print axioms searchPrice
 end Alias29.U2752.LogHeap.Logical.Traverse

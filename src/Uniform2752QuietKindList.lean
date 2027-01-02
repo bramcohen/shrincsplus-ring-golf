@@ -90,6 +90,5 @@ theorem run_kind {H : Type} [Fintype H] (f : ℕ → ℚ) (κ : H → Kind) :
   rw [run_zeros, run_zeros]
   simp [probs, rates, List.map_append, List.map_replicate]
 
-#print axioms run_kind
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

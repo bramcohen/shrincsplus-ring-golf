@@ -162,9 +162,5 @@ theorem fixed_event_le (s : MachineState) (p : OracleComp HashSpec α) (bad : α
   obtain ⟨ok, fail⟩ := cover h event
   exact ⟨ok, (replay (loc h ok) _).symm.trans fail⟩
 
-#print axioms tape_expect
-#print axioms local_of_reads
-#print axioms tape_event_le
-#print axioms fixed_event_le
 end
 end Alias29.Contest.SaltWire

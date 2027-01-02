@@ -53,7 +53,6 @@ theorem middleSites (hi : layer i=0) (n : ℕ) (hn : n ∈ middleKeys i B R) :
   have z := successor _ _ hj
   simp only [prefixNum,Nat.div_div_eq_div_mul] at one z
   exact ⟨one,j,z⟩
-#print axioms middleSites
 end Window
 end
 end Short2755.Primary.TrioCross

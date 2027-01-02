@@ -228,6 +228,5 @@ theorem run (pc : s.pc = 0x6948)
   exact ⟨_, ((r.trans q).trans f).of_eq (by unfold cost; split <;> rfl)
     (by unfold cost; split <;> rfl), c⟩
 
-#print axioms run
 end Insert
 end Alias29.U2752.Signer.PackDigit

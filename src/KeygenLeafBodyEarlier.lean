@@ -20,5 +20,4 @@ theorem Body.earlier {s t : MachineState} {g j : Nat} {lf : Top.Leaf}
   unfold LeafAll.OutsideLeaf LeafAll.OutsideLoop Outside
   exact ⟨⟨⟨by omega,by simp⟩,by omega⟩,.inl hi⟩
 
-#print axioms Body.earlier
 end Alias29.U2752.Keygen.LeafSim

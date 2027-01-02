@@ -132,9 +132,4 @@ theorem slot_gap (sub : ok ⊆ matched) {r b : ℝ} (hr : 1 ≤ r) (hb : 0 ≤ b
           rw [pow_succ]; ring
         _ ≤ _ := by rw [pow_succ']; exact mul_le_mul_of_nonneg_right step (pow_nonneg hb _)
 
-#print axioms spent_le
-#print axioms spent_mono
-#print axioms slotPrice_le
-#print axioms slot_step
-#print axioms slot_gap
 end Uniform2752.Offers

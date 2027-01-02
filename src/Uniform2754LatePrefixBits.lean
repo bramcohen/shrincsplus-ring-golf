@@ -72,5 +72,4 @@ theorem sum_subsets {M : Type} [AddCommMonoid M] (m f : ℕ) (g : Finset (Fin 4)
     exact ⟨d.val,mem_filter.mpr ⟨List.mem_toFinset.mpr (List.mem_range.mpr d.isLt),
       (subset_bits d m f).mpr (mem_powerset.mp hD)⟩,rfl⟩
 
-#print axioms sum_subsets
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

@@ -63,7 +63,4 @@ theorem Cursor.iterate (p : Cursor s k sig 0 m) (n : Nat) (hn : n ≤ 36) :
     obtain ⟨t, last, result⟩ := pfx.next (by omega)
     exact ⟨t, before.trans last, result⟩
 
-#print axioms Written.keep
-#print axioms Prefix.next
-#print axioms Cursor.iterate
 end Alias29.U2752.Verifier.PathLoop

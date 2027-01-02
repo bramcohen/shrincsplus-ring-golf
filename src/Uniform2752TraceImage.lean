@@ -260,6 +260,4 @@ theorem visit_calls_sublist_issued {Pl Out : Type} (J : Uniform2752.Loop.Job Pl 
   rw [sel]
   exact List.sublist_cons_of_sublist _ (List.Sublist.refl _)
 
-#print axioms trace_end_calls
-#print axioms visit_calls_sublist_issued
 end Alias29.U2752.SignLoop.Counter

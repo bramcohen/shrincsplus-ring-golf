@@ -161,12 +161,6 @@ theorem old : pr (fun a => mode mark fs a = .old) ≤
           mul_le_mul_of_nonneg_left reuse_cap (Nat.cast_nonneg _)
       _ = _ := by ring
 
-#print axioms acc_eq
-#print axioms width_law
-#print axioms skipped
-#print axioms fresh
-#print axioms old
-
 /-! ### From per-attempt costs to the frame law -/
 
 variable {H Ω : Type} [Fintype Ω] [Nonempty Ω]
@@ -250,7 +244,6 @@ theorem law {j : ℕ} (hj : j < 26) (len : p.past.length = j)
         (Rat.cast_nonneg.mpr (signs _ hj).2) using 1
       push_cast; ring
 
-#print axioms law
 end Plan
 
 /-- The strict run leaves `R^3349798` of the signing budget, for plans at every level whose past
@@ -262,8 +255,6 @@ theorem remaining_of_plans (plans : ℕ → ℕ → H → Plan H Ω)
       Uniform2754.Calls.R ^ (3349798:ℕ) :=
   Uniform2752.Service.TariffRerun.Strict2752.remaining _
     (fun n j h hj => (plans n j h).law hj (len n j h) (budget n j h hj)) n h
-
-#print axioms remaining_of_plans
 
 end
 end Uniform2752.DigestStep

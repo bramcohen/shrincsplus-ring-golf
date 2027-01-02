@@ -57,6 +57,5 @@ theorem cell (i : Fin 31) (f : J → Hist i → ℚ)
     (hs : ∀ j, umean (Hist i) (fun a => f j a * obs i a) ≤ s j) :
     umean (Hist i) (fun a => price (obs i a)) ≤ ∑ j, best (m j) (s j) :=
   byClass _ f h nn m s hm hs
-#print axioms cell
 end
 end Short2755.Primary.RootSize

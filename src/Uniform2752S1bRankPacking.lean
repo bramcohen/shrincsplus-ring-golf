@@ -782,7 +782,5 @@ theorem price_boundK (k : Fin 3) (q : ℕ) (hiq : q ≤ 45) (a : Raw) (j e : ℕ
     (A.makeRow k j p e hj) ?_ rfl rfl delta ok
   exact A.packed k j p e hj
 
-#print axioms price_boundK
-#print axioms sharedQuoteK_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank.Packed.S1b

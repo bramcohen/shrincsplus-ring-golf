@@ -45,7 +45,4 @@ theorem read (j : Nat) (hj : j < 580) :
     data[j]'(by rw [size]; exact hj) = BitVec.ofNat 8 (entry j) := by
   simp only [data, List.getElem_map, List.getElem_range]
 
-#print axioms size
-#print axioms lookup
-#print axioms read
 end Alias29.U2752.PairSelector

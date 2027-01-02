@@ -46,5 +46,4 @@ theorem numerator_packed (c h : ℕ) :
     numerator c h = packedPool [9,8,7,6] 179 (packedPool [5,4,3,2] 56 guards) (0,0) c h := by
   rw [packedPool_eq,packedPool_eq,numerator_eq]
 
-#print axioms numerator_packed
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

@@ -100,6 +100,4 @@ theorem load_tag (pc : s.pc = loc (LowerFrames.seekPC l) 38)
   · rw [label,word_eq_getWord32 valid.1]
     rfl
 
-#print axioms choose
-#print axioms load_tag
 end Alias29.U2752.TopSeek.Deep

@@ -52,8 +52,6 @@ private theorem latePositive (k : Fin 4) (j : Fin 11) :
     Nat.add_sub_cancel_left]
   exact shared (List.ofFn (fun i => ((104 : Nat), Verifier.pathRadix (Wire.pathMod k i))))
 
-#print axioms latePositive
-
 private theorem positive (k : Fin 4) (i : ℕ) (lo : 69 ≤ i) (hi : i < 144) :
     0 < capacity k i := by
   by_cases early : i < 133
@@ -97,7 +95,4 @@ theorem Prepared.typed (ready : Prepared p a sa s)
   ready.buffers.path.typed ready.header done selected pair links menu small
     ((ready.sources ring data).ranges _)
 
-#print axioms SaltWords.value
-#print axioms Prepared.sources
-#print axioms Prepared.typed
 end Alias29.U2752.SignerLog.Scan.TargetStages

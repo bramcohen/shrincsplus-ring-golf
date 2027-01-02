@@ -30,5 +30,4 @@ def ofReserve (p o a s r : ℚ) (k : ℕ) (xs : List Ticket)
 theorem fractions :
     (1/2 - 1/(2:ℚ)^2 = 1/4) ∧ (1/4 - 1/(2:ℚ)^4 = 3/16) ∧
     (45/100 - 1/(2:ℚ)^2 = 1/5) ∧ ( (45/100:ℚ)^2 - 1/2^4 = 14/100) := by norm_num
-#print axioms ofReserve
 end Short2755.Credit

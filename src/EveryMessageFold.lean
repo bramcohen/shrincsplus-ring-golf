@@ -23,5 +23,4 @@ theorem Submission.eval_everyLoop (submission : Submission) (hash : Hash)
       rw [Submission.everyLoop_cons, evalWithAnswerFn_bind, ih]
       simp [Bool.and_assoc]
 
-#print axioms Submission.eval_everyLoop
 end ShrincsGolf

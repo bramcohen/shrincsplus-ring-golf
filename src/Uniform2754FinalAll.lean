@@ -59,7 +59,5 @@ theorem allBudgets (unit : actual ≤ 1) (floor : Q < 3 → actual = 0)
       simpa using ENNReal.ofReal_le_ofReal (Rat.cast_le (K:=ℝ) |>.mpr x)
   · rw [floor (by omega)]
     exact bot_le
-#print axioms fundedAverage
-#print axioms allBudgets
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

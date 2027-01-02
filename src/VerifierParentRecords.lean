@@ -85,12 +85,4 @@ theorem Ready.repeat (r : Ready s sig i (n+2)) (d : Done s t a) :
     have := r.room
     omega
 
-#print axioms Frame.trans
-#print axioms Loaded.entry
-#print axioms Loaded.keep
-#print axioms Ready.entry
-#print axioms Done.cursor
-#print axioms Ready.depth_after
-#print axioms Ready.branch
-#print axioms Ready.repeat
 end Alias29.U2752.Verifier.Parent

@@ -43,5 +43,4 @@ theorem Selected.cells {h : Hash} {v : MachineState} {target : ℕ}
     ∀ a, Picked p l a t → SameCells l p t u a :=
   fun _ pick => words.reverse sel.pathData pick
 
-#print axioms SameCells.reverse
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry

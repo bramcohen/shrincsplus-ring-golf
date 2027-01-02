@@ -189,7 +189,4 @@ theorem signer (pc : s.pc = 0x5cb8) (h : Loop.Input g 0x92040 m s)
       SimRun Signer.image s tree (limit g n) (Exit Signer.image 0x5808 0x1010 g m n s) :=
   reach Matched.signer TopCall.signer pc h ctx
 end
-#print axioms terminal
-#print axioms reach
-#print axioms signer
 end Alias29.U2752.HT3.Last

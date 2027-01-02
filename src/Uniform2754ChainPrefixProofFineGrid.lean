@@ -9,7 +9,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Fine
 variable {b u : ℕ} {g : Fin n → Status} {w : Window}
 
@@ -67,9 +66,6 @@ theorem entryPrice (hu : Width u) (hb : b<11) (h : Tracks b g w) (a l : ℕ) :
     mass (plan g u b) a l ≤ mass (grid n u b w) a l :=
   gridBound hu hb h _ (fun i j => by split <;> norm_num) 0 0
 
-
-#print axioms blockPrice
-#print axioms entryPrice
 end Mixed.Fine
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

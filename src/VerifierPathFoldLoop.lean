@@ -65,7 +65,4 @@ theorem loop (h : Hash) (pc : s.pc = 11264) (a : NodeAt s kind tree dir height x
       exact (ih (same.trans pc) (a.next d) next).prepend r d run
     · exact Realizes.denied (reject h pc a r ‹_›)
 
-#print axioms Realizes.last
-#print axioms Realizes.prepend
-#print axioms loop
 end Alias29.U2752.Verifier.PathFold

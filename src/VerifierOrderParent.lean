@@ -104,6 +104,4 @@ theorem Done.parent_call (d : Done s t p) (climb : s.pc = 7464 ∨ s.pc = 11264)
 theorem AtParent.input (a : AtParent s t p) : hashInput t = mkQuery 1 le_rfl (words s p) :=
   hashInput_eq_mkQuery t 4096 1 le_rfl _ a.src a.bytes (by decide) (by decide) a.stored
 
-#print axioms Done.parent_call
-#print axioms AtParent.input
 end Alias29.U2752.Verifier.Order

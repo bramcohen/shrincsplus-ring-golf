@@ -77,11 +77,6 @@ theorem plan_eq (s : Marked) (n q r d U : ℕ) (hn : n ≤ q) (hd : 0 < d)
   refine dual_eq _ _ _ _ _ fun i p => dual_eq _ _ _ _ _ fun j _ => ?_
   exact free_eq n q r d U hn hd _ _ (fun l => h (i+j+l) i p)
 
-#print axioms ratio_spec
-#print axioms scan_eq
-#print axioms dual_eq
-#print axioms free_eq
-#print axioms plan_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

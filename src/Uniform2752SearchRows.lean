@@ -109,14 +109,4 @@ theorem stage_of_search {i : ℕ} (hi : i < 4) :
   push_cast at e
   exact e
 
-#print axioms strict_eq
-#print axioms wide_eq
-#print axioms strict_multiplier
-#print axioms accepted_counts
-#print axioms selected_ssubset
-#print axioms search_eq_stage
-#print axioms strict_bound
-#print axioms wide_lt_strict
-#print axioms budgets
-#print axioms stage_of_search
 end Uniform2752.CountScreen

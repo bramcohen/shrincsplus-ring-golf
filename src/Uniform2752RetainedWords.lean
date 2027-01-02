@@ -42,7 +42,4 @@ theorem words_complete (s : ℕ) (hs : s < 36) :
   apply List.all_eq_true.mp threshold_words
   exact List.contains_iff_mem.mp (List.all_eq_true.mp threshold_dates s (List.mem_range.mpr hs))
 
-#print axioms threshold_dates
-#print axioms threshold_words
-#print axioms words_complete
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Recorded

@@ -136,12 +136,4 @@ theorem verify_at_old_allowance (hs : s.sizes = size)
   obtain ⟨hb, ho⟩ := (paths input).close.sound h CYCLE_LIMIT
   exact ⟨hb.trans (p.fits_iff.mpr digits), ho⟩
 
-#print axioms VerifyPlan.leaf_blocks
-#print axioms Phases.close
-#print axioms CheckedPath.close
-#print axioms verify_count_input_independent
-#print axioms verify_whole_run
-#print axioms cycle_room
-#print axioms verify_limits
-#print axioms verify_at_old_allowance
 end Alias29.U2752

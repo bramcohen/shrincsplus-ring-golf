@@ -139,13 +139,4 @@ theorem pkResidue_eq (p : Node × Node) : pkResidue p = (residue p.1 + residue p
 /-- The token compared by the digest gate for HT3 leaf `leaf3`: the opposite child's. -/
 def markFor (p : Node × Node) (leaf3 : Nat) : Nat := token (if leaf3 < 256 then p.2 else p.1)
 
-#print axioms erase
-#print axioms cached_calls
-#print axioms eval_bind_some
-#print axioms cached_leaves
-#print axioms split
-#print axioms quotient_lt
-#print axioms token_lt
-#print axioms residue_lt
-#print axioms pkResidue_eq
 end Alias29.U2752.Top

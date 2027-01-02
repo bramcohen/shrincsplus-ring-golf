@@ -9,7 +9,6 @@ noncomputable section
 set_option maxHeartbeats 5000000
 set_option maxRecDepth 12000
 
-
 def touched (p : Plan) := ∃ d : Fin 4, p.1 d ≠ .none
 
 def shortValid (t : Fin 14) (p : Plan) :=
@@ -75,6 +74,5 @@ theorem plays (t : Fin 14) (r : Role) (p : Plan) : p∈playSet t r ↔ validRole
   rw [playSet,mem_filter,validRole,checkShort,e]
   simp
 
-#print axioms plays
 end
 end Short2755.Primary.Trio.Track.Block

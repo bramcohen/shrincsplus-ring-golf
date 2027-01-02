@@ -51,7 +51,5 @@ theorem physicalOwners (sk : SecretKey) (m : Message) : OwnerRows sk m := by
   rw [← launchEq] at ready
   exact ready
 
-#print axioms physicalNumber
-#print axioms physicalOwners
 end Alias29.U2752.InstalledRows
 end

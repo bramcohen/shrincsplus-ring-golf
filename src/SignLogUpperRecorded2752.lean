@@ -89,8 +89,4 @@ theorem previous_bound (ready : LogCap.Ready (initialState sub .sign (sk,m)) tre
     exact record_bound p .ht1 (by intro e; cases e) (.suffix p.2.2) (fun x => (0,x,p.2.2))
       0 p.2.1 rfl rfl ((S sk m sa a).r3 h p).2.2 ready (reach.second (by decide))
 
-#print axioms self_cover
-#print axioms recordBoundEvery
-#print axioms record_bound
-#print axioms previous_bound
 end Alias29.U2752.SignerLog.Scan.TargetStages.Carry

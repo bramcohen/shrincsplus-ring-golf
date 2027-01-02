@@ -12,7 +12,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 
 def Compiled (q : Tests (Fin n)) (b : Fin 11) (m : Marks) :=
@@ -47,7 +46,6 @@ theorem rank_step (k : Fin 3) (x : Ticket) (y : Fin n → Ticket) (tr : Trace n 
     dsimp only
     rw [if_neg (by simpa only [no] using Bool.false_ne_true : ¬closing r t = true)]
 
-#print axioms rank_step
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

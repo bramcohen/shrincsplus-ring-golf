@@ -21,5 +21,4 @@ theorem seed_ok_22_32 :
       natLeBool (Uniform2754.ChainGuard.seed k' (22 - k')) (valT_22_32 11 k')) = true := by
   decide +kernel
 
-#print axioms seed_ok_22_32
 end Uniform2754.ChainDetailed.Product

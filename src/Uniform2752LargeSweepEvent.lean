@@ -43,6 +43,5 @@ theorem event_price (E : X → X → Prop) (all : List (Root X)) (b P : X → �
         fun y hy hp => h ⟨y,hy,hp⟩
       exact le_of_eq (sum_eq_zero fun y hy => by simp [impossible y hy])
 
-#print axioms event_price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

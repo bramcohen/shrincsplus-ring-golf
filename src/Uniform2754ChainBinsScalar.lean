@@ -61,6 +61,5 @@ theorem priceBound (hd : 1 ≤ d) (nt : ∀ j ≤ Fintype.card H, 0 ≤ T j)
   refine (mul_le_mul_of_nonneg_right p (mul_nonneg pr nc)).trans_eq ?_
   dsimp only [r]
   ring
-#print axioms priceBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

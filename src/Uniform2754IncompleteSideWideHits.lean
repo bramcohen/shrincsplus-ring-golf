@@ -60,5 +60,4 @@ theorem hitsEq (hw : 17 ≤ w) (hn : n ≤ 2048)
   simp only [f,count]
   rw [offsetEq d i half x (by omega),eq,if_neg (show ¬2049 ≤ 2*half by omega)]
 
-#print axioms hitsEq
 end Uniform2754.SideEval.Wide

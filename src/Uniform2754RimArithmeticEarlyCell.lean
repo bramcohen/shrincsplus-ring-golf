@@ -15,5 +15,4 @@ theorem early_join (i n m : ℕ) {a b : ℤ}
     (h : earlyInterval i n = a) (k : earlyInterval (i+n) m = b) : earlyInterval i (n+m) = a+b :=
   (batch_add _ _ i n m).trans (congrArg₂ (· + ·) h k)
 
-#print axioms early_join
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

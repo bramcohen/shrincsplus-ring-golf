@@ -88,6 +88,4 @@ theorem Stopped.segment (stop : Stopped s u h l pc i c) (post : MachineState →
   unfold failBudget
   omega
 
-#print axioms reject
-#print axioms Stopped.segment
 end Alias29.U2752.Verifier.FirstPlain

@@ -202,6 +202,4 @@ theorem Inv.run (seekCode : CodeAt im b TopSeek.code)
     · exact (FixedSegment.next (.inr ⟨k, s', c', st', cur', i, inv', root, keep, upc, at43, hi1, x13⟩)).weaken
         (Nat.zero_le _) (Nat.zero_le _)
 
-#print axioms Inv.run_cont
-#print axioms Inv.run
 end Alias29.U2752.SignerLog.HT3Walk

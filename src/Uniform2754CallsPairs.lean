@@ -93,6 +93,5 @@ theorem endpoint_loss : ∀ s : Shp, s.WF → BalAt π res s →
         (repeat_prob π κ hk atom (I:=I) (m:=l.cap) ⟨Sum.inl,Sum.inl_injective⟩)
         (repeat_prob π κ hk atom (I:=I) (m:=l.cap) ⟨Sum.inr,Sum.inr_injective⟩))
 
-#print axioms endpoint_loss
 end
 end Uniform2754.Calls

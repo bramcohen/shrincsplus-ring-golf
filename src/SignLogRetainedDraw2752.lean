@@ -86,10 +86,5 @@ theorem KeptHead.upperDraw (kept : KeptHead r) {h : Tree} {v out : MachineState}
   rw [target] at carry
   exact ⟨e,parse,covered,carry.trans (kept.residue (upperIndex h))⟩
 
-#print axioms KeptHead.residue
-#print axioms Front.drawAddress
-#print axioms KeptHead.ownerTarget
-#print axioms KeptHead.ownerDraw
-#print axioms KeptHead.upperDraw
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

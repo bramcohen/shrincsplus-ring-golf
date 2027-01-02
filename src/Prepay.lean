@@ -21,6 +21,4 @@ theorem earlyWeights {U : ℕ} (slot : U = 16 ∨ U = 32) :
     (1:ℚ)/1024 ≤ 16/(8*prepay U) ∧
     (1:ℚ)/8192 ≤ 2/(8*prepay U) := by
   rcases slot with rfl|rfl <;> decide +kernel
-#print axioms discount
-#print axioms earlyWeights
 end Short2755.Primary.Continuation

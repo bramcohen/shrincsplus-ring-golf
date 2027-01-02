@@ -104,12 +104,4 @@ theorem failure (pc : s.pc = 0x136c) (h : Hash) (fuel : Nat) :
     execute_halt fuel last rfl]
   rfl
 
-#print axioms Frame.header
-#print axioms Frame.setPC
-#print axioms Frame.target
-#print axioms jump
-#print axioms Ready.skip
-#print axioms Ready.again
-#print axioms reject
-#print axioms failure
 end Alias29.U2752.Signer.Scan

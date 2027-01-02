@@ -153,5 +153,4 @@ theorem madd_run (pc : s.pc = maddPC sign) :
       (t.getReg .x25, acc t) = madd (acc s) (s.getReg .x19) (addend s) (s.getReg .x26) :=
   Site.madd_run (site := .top sign) pc
 
-#print axioms madd_run
 end Alias29.U2752.LeafPoly

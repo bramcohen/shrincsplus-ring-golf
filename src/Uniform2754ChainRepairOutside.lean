@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 variable {I X Y : Type} [Fintype I] [DecidableEq I] [Fintype Y]
 
@@ -42,7 +41,6 @@ theorem restricted {T : Finset I} {S : I → Finset X} {D : Finset ((I → X) ×
     exact mem_product.mpr ⟨mem_product.mpr ⟨(m z a).2,Fintype.mem_piFinset.mpr fun i =>
       Fintype.mem_piFinset.mp (m z a).1 i.val⟩,mem_univ _⟩
   simpa only [outside,card_product,Fintype.card_piFinset,card_univ,Fintype.card_fun] using sub
-#print axioms restricted
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

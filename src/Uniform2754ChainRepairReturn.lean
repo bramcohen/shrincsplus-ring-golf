@@ -93,8 +93,6 @@ theorem PairGroup.reuse (u : PairGroup p w A B i j M)
   rw [reused,reused,returned,lag,min_eq_right (by omega : 44-(i+1)≤9),
     min_eq_right (by omega : 44-(i+1)≤10),pow_succ]
   exact le_of_eq (by ring)
-#print axioms PairGroup.unused
-#print axioms PairGroup.reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.Repair
 

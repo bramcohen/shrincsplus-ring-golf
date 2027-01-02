@@ -66,8 +66,5 @@ theorem joint :
   refine (mul_le_of_le_one_left' probEvent_le_one).trans ((ENNReal.ofReal_le_ofReal h).trans_eq ?_)
   norm_num [ENNReal.ofReal_div_of_pos, ENNReal.ofReal_pow]
 
-#print axioms signing
-#print axioms joint_weighted
-#print axioms joint
 end
 end Uniform2752.GiveUp.Phys.LogPrefix

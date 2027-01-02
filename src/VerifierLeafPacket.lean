@@ -116,9 +116,5 @@ theorem header (p : Packet) (a : Answer) :
   unfold head
   omega
 
-#print axioms query_eq
-#print axioms repeatQuery_eq
-#print axioms input_head
-#print axioms header
 end Packet
 end Alias29.U2752.Verifier.Leaf

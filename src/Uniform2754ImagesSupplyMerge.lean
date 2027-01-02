@@ -29,6 +29,5 @@ theorem suppliedAt (b cap : ℕ) (l u : List Node) (hl : l.length = cap)
       exact congrArg some (Prod.ext (congrArg Prod.snd d) rfl)
     · rw [drawsNeeded,scan_eq]
       exact congrArg Prod.fst d
-#print axioms suppliedAt
 end
 end Uniform2754.Calls.Wire.Opening

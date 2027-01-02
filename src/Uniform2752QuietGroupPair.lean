@@ -170,8 +170,5 @@ theorem quiet_group_le (p : X → Path) (c : Site) (Sg : Finset H) (S : H → Fi
     (quiet_pairs_le p c Sg S M a q Mp h1 h2 A B Mb MU aB qB aU qU F hFl hM hb hP hd2 hd1 hdd hdp Sg Mp
       (subset_refl Mp))
 
-#print axioms group_pair_step
-#print axioms quiet_pairs_le
-#print axioms quiet_group_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

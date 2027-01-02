@@ -65,5 +65,4 @@ theorem FrameRead.visit (f : FrameRead l j n s) (lo : 2 ≤ j) (hi : j < count l
       · rfl
     exact .inl ⟨eq,full_exit pc span ne filled⟩
 
-#print axioms FrameRead.visit
 end Alias29.U2752.LogHeap.Meter

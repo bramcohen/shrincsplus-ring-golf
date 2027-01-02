@@ -120,9 +120,6 @@ theorem prices (l : Layer) :
     | .ht2 => (570411,124854769) := by
   cases l <;> decide +kernel
 
-#print axioms other_buffer
-#print axioms build
-#print axioms prices
 end Alias29.U2752.LowerLeaf.All
 
 /-! Connect the actual lower leaf builders to the lower tree prologue.
@@ -181,8 +178,5 @@ theorem run_with_leaves (req : Request A old decoded p n b l s)
       Report A p l s t ∧ Preserved s t :=
   run req ok tab (leaves h l req.base) start search
 
-#print axioms leaves_exact
-#print axioms leaves
-#print axioms run_with_leaves
 end Signer.Scan.Attached.Route.LowerCall
 end Alias29.U2752

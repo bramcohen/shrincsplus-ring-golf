@@ -49,6 +49,4 @@ theorem commit_step {im : Image} (site : CodeAt im (d.seek+576) commitWords)
     rfl
   exact (add.trans store).trans branch
 
-#print axioms commit_at
-#print axioms commit_step
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

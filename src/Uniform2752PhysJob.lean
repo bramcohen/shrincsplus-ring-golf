@@ -36,6 +36,5 @@ def jobPhys : Job Digest.Place Out where
   select := selectPhys mark
   visit := visit
 
-#print axioms selectPhys_some
 end
 end Uniform2752.GiveUp.Phys

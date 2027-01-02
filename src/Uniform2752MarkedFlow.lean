@@ -38,6 +38,5 @@ theorem flow (C : ℕ → Finset X) (h : single_run C) (n : ℕ) (hn : n ≤ 4) 
 
 end
 
-#print axioms flow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

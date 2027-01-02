@@ -28,6 +28,4 @@ theorem finalRow_loads_00_09 : ∀ t : Fin 28, t.val < 10 → finalRow t = true 
   · exact finalRow_t08
   · exact finalRow_t09
 
-#print axioms finalRow06
-#print axioms finalRow_loads_00_09
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

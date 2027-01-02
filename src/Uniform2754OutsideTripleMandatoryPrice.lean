@@ -64,7 +64,5 @@ theorem initialRate {k t : ℕ} (lo : 11 ≤ k+t) (hu : 1 < 2^k) :
     exact_mod_cast v.trans up
   convert mul_le_mul_of_nonneg_right g z.le using 1 <;> ring
 
-#print axioms occupied
-#print axioms initialRate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Mandatory

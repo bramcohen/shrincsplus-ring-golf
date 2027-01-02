@@ -228,11 +228,4 @@ theorem run (pc : s.pc = 0x107c) (state : s.getReg .x2 = 0x18d0) (heap : s.getRe
     constructor <;> simp only [stores_right state₂, BitVec.reduceEq, ↓reduceIte, prev]
     exacts [token₁, token₂, quot₁, quot₂]
 
-#print axioms divide_at
-#print axioms pair_eq
-#print axioms run
-#print axioms Exit.pair_preserved
-#print axioms Stored.bounds
-#print axioms Stored.tokens
-#print axioms Stored.tokens_of_keeps
 end Alias29.U2752.Signer.TopTokens

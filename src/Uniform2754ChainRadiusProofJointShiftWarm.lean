@@ -15,7 +15,6 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
 
 open Bands.Cohorts.ChainRim.Adjusted.Tight
@@ -41,7 +40,6 @@ theorem combinedDelta (now : Current) {D : Forward.RoundedRates.Books} (ok : For
   unfold GridInvoice.charge
   rw [add_assoc (37500834 / (10:ℚ)^9),←sum_add_distrib]
   exact add_le_add (add_le_add le_rfl (sum_le_sum fun i _ => h i)) le_rfl
-#print axioms combinedDelta
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 

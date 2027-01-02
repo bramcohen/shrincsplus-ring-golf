@@ -57,5 +57,4 @@ theorem history (ok : eligible slot q) (xs : List (Item slot q))
   apply add_le_add _ le_rfl
   exact inc.trans (add_le_add le_rfl (min_le_min le_rfl
     (add_le_add (sub_le_sub (fullFee ok xs) le_rfl) le_rfl)))
-#print axioms history
 end Short2755.Primary.Grid

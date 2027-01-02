@@ -19,5 +19,4 @@ def hits (y : List ℕ) := ((words 14).map fun x => covers x y).sum
 def total (k : ℕ) := ((words 14).map fun y => (hits y)^k).sum
 
 theorem pair : total 1 = 637 ∧ total 2 = 1773 := by decide +kernel
-#print axioms pair
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert

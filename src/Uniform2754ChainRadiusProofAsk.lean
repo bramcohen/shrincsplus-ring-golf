@@ -19,7 +19,6 @@ open Duty
 
 variable {p : Paired.Pick (Fin n)} {incoming first : Bool} {w : Window}
 
-
 namespace Duty
 
 def RankChecks (prior : Bool) (i : Fin 3) (d : Fin 4) (g : Fin n → Status)
@@ -34,8 +33,6 @@ def RankChecks (prior : Bool) (i : Fin 3) (d : Fin 4) (g : Fin n → Status)
         (∀ v (x : Summary8), Reached (tenFrequency d g r) ten x → x.1 .count < 26 →
           Nonempty (RankReceipt (Event.width i) d m g r v x scale (M (overflow prior g r (x.1 .count)) v x))) ∧
         ∀ side, forwardingTotal (tenFrequency d g r) (selectTicks prior g r M side) ≤ f side m (Paired.tagOf l r) (Paired.stays r)
-
-
 
 theorem toSplit {prior : Bool} {scale : ℕ} {f : Bool → Ticks}
     (dom : Paired.History2754Arrival.domain 7 g)
@@ -62,7 +59,6 @@ theorem rankAsk (prior : Bool) (lim : n ≤ 28) (h : Tagged 7 g w) (D : Menu)
   obtain ⟨f,hf,c⟩ := cert p hp
   exact ⟨_,combineChecks (toSplit h.fit.ready hf),c⟩
 
-#print axioms rankAsk
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

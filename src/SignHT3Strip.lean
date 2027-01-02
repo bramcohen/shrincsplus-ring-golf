@@ -128,6 +128,4 @@ theorem iterate (j : Nat) (cur : Cursor r j (tab i) (dst i) s)
   obtain ⟨t,n,c,go,cap,cycles,last,frame,_,strip⟩ := iterate_framed j cur hr sum heap table
   exact ⟨t,n,c,go,cap,cycles,last,frame,strip⟩
 
-#print axioms iterate_framed
-#print axioms iterate
 end Alias29.U2752.Signer.Scan.HT3

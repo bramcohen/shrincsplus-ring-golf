@@ -60,6 +60,5 @@ theorem priced_matching (vs : List (Root X)) (b P : X → ℚ) (hb : ∀ x, 0 �
   exact mul_le_mul_of_nonneg_left
     (prod_le_prod (fun x _ => (hb x).trans (finalBase_ge vs b x)) (fun x _ => price x)) hs
 
-#print axioms priced_matching
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

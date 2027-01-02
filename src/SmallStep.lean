@@ -44,6 +44,5 @@ theorem step {I : Type} [Fintype I] {q : ℕ} {a : Trial I q} {p : ℚ}
     _ = q*(Primary.allowance*costAt) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left co (by positivity)
 
-#print axioms step
 end
 end Short2755.Primary.RootGame.Small

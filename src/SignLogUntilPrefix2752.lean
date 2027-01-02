@@ -58,10 +58,6 @@ theorem Prefix.hash (go : ¬ stop s) (op : fetch im s = some (.base .ECALL))
     evalWithAnswerFn_hQuery, evalWithAnswerFn_map]
   rfl
 
-#print axioms Prefix.refl
-#print axioms Prefix.trans
-#print axioms Prefix.ordinary
-#print axioms Prefix.hash
 def Endpoint (im : Image) (stop : MachineState → Prop) (s : MachineState) : Prop :=
   stop s ∨ (fetch im s = some (.base .ECALL) ∧ s.getReg .x5 = 1)
 
@@ -87,7 +83,5 @@ theorem Prefix.finish (path : Prefix im h stop s t n)
   rw [← Nat.sub_add_cancel room, path (k-n), done.observe_eq]
   rfl
 
-#print axioms Endpoint.observe_eq
-#print axioms Prefix.finish
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue

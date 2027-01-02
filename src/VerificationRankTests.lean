@@ -102,11 +102,4 @@ theorem clip_steps {im : Image} {s : MachineState} {off : BitVec 13} {i : Fin 4}
   rw [flag]
   by_cases eq : i = 3 <;> simp [eq, MachineState.setPC]
 
-#print axioms old_tests
-#print axioms clip_test
-#print axioms low_eq
-#print axioms windows
-#print axioms slot_test
-#print axioms select_steps
-#print axioms clip_steps
 end Alias29.U2752.RankTests

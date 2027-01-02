@@ -112,10 +112,5 @@ theorem OwnerView.compared (view : OwnerView x A c L s) (eq : h = height x.p)
   · exact ⟨l,g⟩
   · exact ⟨g,l⟩
 
-#print axioms OwnerView.memberTag
-#print axioms OwnerView.comparison
-#print axioms stampKey
-#print axioms OwnerView.rootStamp
-#print axioms OwnerView.compared
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
 end

@@ -54,8 +54,6 @@ theorem prunedDue : Due PhysicalSum.ChainRim.guide (deck (continuation prunedMen
   intro g h
   exact prunedSupport hi (Paired.Duty.Tagged.start ⟨Paired.Duty.fits h,h.ready,h.marks⟩)
 
-#print axioms prunedDue
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
@@ -85,7 +83,6 @@ theorem prunedCharges : dutyPrice prunedDeck = ∑ i,prunedCharge i := by
 theorem zeroPruned (i : Fin 28) (small : i.val+1 ≤ 2) : prunedCharge i = 0 := by
   simp [prunedCharge,lossRate,small]
 
-
 theorem prunedAllocation {q : Fin 28 → ℚ}
     (cost : ∀ i : Fin 28, 3 ≤ i.val+1 → prunedCharge i ≤ q i)
     (budget : (∑ i ∈ univ.filter (fun i : Fin 28 => 3 ≤ i.val+1),q i) ≤ target) :
@@ -100,9 +97,6 @@ theorem prunedRetain {unit : ℕ} (hu : 0 < unit) :
       directPrice unit (fun _ q d => directWord q d) + (∑ i, prunedCharge i) + 123/1000 := by
   rw [←prunedCharges]
   exact exactPrice hu prunedDue
-
-#print axioms prunedRetain
-#print axioms prunedAllocation
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

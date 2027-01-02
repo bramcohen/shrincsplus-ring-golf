@@ -62,6 +62,5 @@ theorem narrowAges {i : Fin n}
   have := a.survive l
   exact ⟨a,a.cap25 (by omega) w d,s⟩
 
-#print axioms narrowAges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

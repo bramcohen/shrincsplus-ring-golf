@@ -88,7 +88,5 @@ theorem middleRetained_closed :
   · exact S1b.Load44.middle_retained k
   · exact S1b.Load45.middle_retained k
 
-#print axioms firstRetained_closed
-#print axioms middleRetained_closed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort

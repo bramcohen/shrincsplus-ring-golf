@@ -74,7 +74,4 @@ theorem segment (e : Sibling.Entry s k i q) (atSite : Sibling.Site s.pc) :
   rw [d.regs .x22 (by decide)] at steps
   exact .steps steps (.next (combine d out))
 
-#print axioms read
-#print axioms roundtrip
-#print axioms segment
 end Alias29.U2752.Verifier.Order

@@ -104,6 +104,4 @@ theorem spill_total (q : Nat) (V : WarmCore.Cube) (w : Nat → Nat) (hq : q ≤ 
     refine Finset.sum_eq_zero (fun h _ => Finset.sum_eq_zero (fun y _ => ?_))
     simp
 
-#print axioms spill_col
-#print axioms spill_total
 end WarmCore.Intake.Light

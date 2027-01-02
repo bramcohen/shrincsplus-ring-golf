@@ -93,5 +93,4 @@ theorem productEq {lo len : ℕ} (hlen : lo+len ≤ w) (hk : k ≤ w)
   rw [partialProduct hlen hk bound hg skip]
   exact same fun d hd => by rw [Nat.mod_eq_of_lt (hf d hd)]
 
-#print axioms productEq
 end Uniform2754.SideEval.Wide

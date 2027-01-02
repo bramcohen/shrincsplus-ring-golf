@@ -73,6 +73,5 @@ theorem boundGrid (n : ℕ) (z : ℚ) (hz : 0 ≤ z) (l : List Knot) :
   apply le_trans _ (mul_le_mul_of_nonneg_left (enclose nn (mul_nonneg hz ss) l 0) hz)
   unfold norm
   rw [pow_zero,one_mul,mul_assoc,mul_assoc z, mul_left_comm z (l.map Knot.val).prod (RootSize.second n)]
-#print axioms boundGrid
 end
 end Short2755.Primary.Trio

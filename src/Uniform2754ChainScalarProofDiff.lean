@@ -62,6 +62,5 @@ theorem terminalDiff (d i l : ℕ) :
   intro a _ ha
   simp only [mem_range] at ha
   simp [f,Nat.choose_eq_zero_of_lt (show i < a by omega)]
-#print axioms terminalDiff
 end
 end Uniform2754.ChainScalarProof

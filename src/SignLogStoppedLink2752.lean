@@ -42,5 +42,4 @@ theorem stopped_link (im : Image) (h : Hash) (stop : MachineState → Prop) :
         have run : Steps im s 1 (instructionCycles i) t := .step hf ht (.refl t)
         exact (ExitLink.steps run).trans (ih t)
 
-#print axioms stopped_link
 end Alias29.U2752.SignerLog.Scan

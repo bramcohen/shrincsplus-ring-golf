@@ -26,8 +26,6 @@ open Wide.History2754.Draws
 open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FiveTightPool
 
-
-
 set_option Elab.async false
 set_option maxHeartbeats 25000000
 theorem flatPend5_3_0 : ∀ g : Fin 5, ∀ j : Fin 6,

@@ -170,15 +170,4 @@ theorem Stamped.linkRun (hp : s.pc = pc 168) (p : Port s) (h : Hash) :
         simp only [Addr.eval,E.eval,p.input] at hz <;> exact absurd hz (by decide))
     (by decide) ⟨by change 0x6a8c ≤ (pc 183).toNat; decide,by change (pc 183).toNat ≤ 0x6cf8; decide,by decide,by decide⟩
 
-#print axioms Stamped.trans
-#print axioms Stamped.weaken
-#print axioms Stamped.refl
-#print axioms Stamped.ordinary
-#print axioms Stamped.steps
-#print axioms Stamped.hash
-#print axioms installedHeader
-#print axioms ringPosition
-#print axioms Stamped.seedRun
-#print axioms Stamped.pairRun
-#print axioms Stamped.linkRun
 end Alias29.U2752.Signer.Scan.RingRows

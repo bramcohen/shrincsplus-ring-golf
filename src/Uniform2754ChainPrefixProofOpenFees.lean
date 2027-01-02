@@ -11,11 +11,9 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
 
 open Reentry.Ordinary2754
-
 
 variable {i : ℕ} {p : Tapes (Fin n)} {y g : ℤ} {xs ys : Demand n}
 def sideFees (w : Path) (p : Tapes (Fin n)) (i : ℕ) (xs : List (Cover.Mark (Fin n))) :=
@@ -26,7 +24,6 @@ def sideFees (w : Path) (p : Tapes (Fin n)) (i : ℕ) (xs : List (Cover.Mark (Fi
     (∀ a ∈ s, r a=i+1 → d a=1 → a=inner) →
     (∏ a ∈ s, 2^(11-(i+1-r a+(z a).i))) ≤
       (∏ a ∈ s, baseFee (i+1) (r a) * priorFee (d a)) * 2
-
 
 theorem feeSplit (e : Split (siblingFrame w i) p (i+1) y g xs ys) :
     sideFees w p i (xs++ys) := by
@@ -51,7 +48,6 @@ theorem feeSplit (e : Split (siblingFrame w i) p (i+1) y g xs ys) :
   rw [prod_mul_distrib,prod_ite_eq'] at bound
   exact bound.trans (Nat.mul_le_mul_left _ (by split <;> decide))
 
-#print axioms feeSplit
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

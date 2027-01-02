@@ -75,6 +75,4 @@ theorem OnScan.advance (r : OnScan l step s) (bound : step+1 < 2^32)
     exact ⟨t,_,run.trans adv,by omega,here,fresh,a.advance e,b.advance e,e,tr.1,tr.2,keep⟩
   cases eq
 
-#print axioms Resident.advance
-#print axioms OnScan.advance
 end Alias29.U2752.LogHeap.Meter

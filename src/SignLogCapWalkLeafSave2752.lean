@@ -38,5 +38,4 @@ theorem Store.leaf (a : Store h s c) (leaf : h.count ≤ j) (hi : j < 2*h.count)
   have update := Heap.menu_update small e r
   exact ⟨u,t,leg,r,ct,ft,keep,update,a.save lo hi room update next⟩
 
-#print axioms Store.leaf
 end Alias29.U2752.LogCap.OwnerWalk

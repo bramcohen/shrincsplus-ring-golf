@@ -42,8 +42,5 @@ theorem regular_cells {qFee : Rates} {R a : ℚ} (h : ∀ k i, tableRead Load.di
   have := mul_le_mul_of_nonneg_left (sumFee_le_cells h) ratio_point2752_nonneg
   linarith
 
-#print axioms sumFee_le_cells
-#print axioms mean_cells
-#print axioms regular_cells
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

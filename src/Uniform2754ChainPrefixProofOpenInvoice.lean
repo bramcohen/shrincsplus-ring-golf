@@ -12,9 +12,7 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace GapEdges
-
 
 open LateCount LateCount.Full Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
@@ -32,7 +30,6 @@ theorem segmentBill {I : Type} (hj : j < 34) (g : ℕ) {L : Finset Signature}
   rw [←mul_assoc,meanSum,mul_sum]
   apply mul_le_mul_of_nonneg_right _ (by unfold leafFactor; positivity)
   exact sum_le_sum fun u hu => upper _ (bounded u hu)
-#print axioms segmentBill
 end GapEdges
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

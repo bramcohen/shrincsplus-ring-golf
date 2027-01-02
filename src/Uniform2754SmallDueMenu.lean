@@ -43,6 +43,5 @@ theorem dutyPlainPrice (lim : n ≤ 28) {Y : PriceBook n}
     apply min_le_min_right
     exact tariffRow (pay z hz e yes)
   exact le_rfl
-#print axioms dutyPlainPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

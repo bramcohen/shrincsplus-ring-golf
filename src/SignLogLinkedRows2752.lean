@@ -78,10 +78,4 @@ theorem Rows.first (f : Rows h a w A M)
     rfl
   rw [RootWords.answer,same _ ok f.labels]
 
-#print axioms StepsAt.run
-#print axioms Rows.ordered
-#print axioms Rows.parent
-#print axioms Rows.descend
-#print axioms Rows.labels
-#print axioms Rows.first
 end Alias29.U2752.Verifier.Reference.Selected

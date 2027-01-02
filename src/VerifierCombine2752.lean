@@ -171,16 +171,4 @@ theorem Done.path_field (d : Done s t) {k : Fin 4} (sig : Wire.Sig2752 k) (j : F
   refine ⟨(d.descriptor_read a (path_fit k j)).trans (Wire.image_read_path k sig j), ?_⟩
   rw [d.modulus, m, (Wire.desc_path k j).2.2.2]
 
-#print axioms fixed_at
-#print axioms path_at
-#print axioms fixed_width
-#print axioms path_width
-#print axioms costs
-#print axioms fixed_run
-#print axioms path_run
-#print axioms Done.retain
-#print axioms Done.digits
-#print axioms Done.descriptor_read
-#print axioms Done.fixed_field
-#print axioms Done.path_field
 end Alias29.U2752.Verifier.Combine

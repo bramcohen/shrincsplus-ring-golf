@@ -98,7 +98,5 @@ theorem dominatesJoint (x y : Site) (w v : H → Site → ℚ)
   · intro h;unfold draws;rw [drawSum,drawSum,balance]
   · intro h i hit;exact div_le_div_of_nonneg_right (cap h i.1 hit) (Nat.cast_nonneg _)
 
-#print axioms repaired_eq
-#print axioms dominatesJoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.DestinationGuard

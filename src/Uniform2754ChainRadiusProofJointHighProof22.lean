@@ -115,7 +115,6 @@ theorem globalPilot : directTable (2^500) 22 0 {0} 6 16 2 1 1 true 13 0 * 2^320 
       _root_.RadiusMini.High.sampleHigh * common (2^500) 22 :=
   globalAt 16 6 1 13 2 1 0 _ true (by decide) (by decide) (by decide) (by decide)
     (by decide) _root_.RadiusMini.High.high_ok
-#print axioms globalPilot
 end Long
 end Joint
 end LatePair

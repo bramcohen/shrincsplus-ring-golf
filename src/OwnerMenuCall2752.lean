@@ -144,6 +144,4 @@ theorem front (q : Hash) (e : Entry s p f a n) :
     out.x26.trans (c.keep _ (by decide)),root,left,right,
     out.position.trans (congrFun c.mem _),same e c out⟩
 
-#print axioms front
-
 end Alias29.U2752.Signer.OwnerMenu

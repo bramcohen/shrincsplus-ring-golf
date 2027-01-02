@@ -124,6 +124,4 @@ theorem run (c : BatchImage im b) (pc : s.pc = TopCombine.loc b 324) (h : Cursor
       Trace im b g s xs i j t ys k ∧ Exit b g t ys :=
   run_le c pc h _ le_rfl
 
-#print axioms finish
-#print axioms run
 end Alias29.U2752.TopBatch.Next

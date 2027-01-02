@@ -77,7 +77,6 @@ structure Snapshot (b : ℕ) (g : H → Status) (w : Window) where
   az : Z ⊆ univ \ (atAge b g 0 ∪ X ∪ Y)
   allZ : atAge b g 3 ⊆ Z
 
-
 theorem snapshot (h : FullFits b g w) : Nonempty (Snapshot b g w) := by
   let X := atAge b g 1
   let Y := atAge b g 2
@@ -111,7 +110,6 @@ theorem colorAll (h : FullFits b g w) : Nonempty (Palette b g w) := by
   obtain ⟨z⟩ := paint h.reach 3 w.tz s.Z (by decide) s.mz (by rw [s.cz];exact h.capZ) h.tz
   exact ⟨⟨s,y,z⟩⟩
 
-#print axioms colorAll
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

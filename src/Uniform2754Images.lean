@@ -32,6 +32,5 @@ theorem layoutBound {X : Type} (s : Finset X) (a : X → Packet → List ℕ)
       biasFactor * ∑ x ∈ s,pay x := by
   simp_rw [packetWeight_eq]
   exact pay_le packetGroup count s a pay p
-#print axioms layoutBound
 end
 end Alias29.U2754.Images

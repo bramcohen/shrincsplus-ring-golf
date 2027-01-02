@@ -53,7 +53,4 @@ theorem tip_inputs (a : SearchStart d s t) :
       ∀ o < d.count, Stores.Menu.Clear o t :=
   ⟨a.ready.parameters.table,a.ready.parameters.digits,a.ready.clear⟩
 
-#print axioms stable
-#print axioms keep
-#print axioms tip_inputs
 end Alias29.U2752.LogCap.OwnerStart

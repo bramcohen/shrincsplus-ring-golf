@@ -51,6 +51,4 @@ theorem pair_sum (inner outer w : ℕ) (a c : Bool) :
   rw [norm_pair,mul_assoc]
   rfl
 
-#print axioms direct_sum
-#print axioms pair_sum
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

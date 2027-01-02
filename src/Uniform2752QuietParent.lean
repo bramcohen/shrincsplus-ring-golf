@@ -39,6 +39,4 @@ theorem nd_iff (d r : ℕ) (hd : d < 2049) (hr : r < 2049) (b c : Bool) :
   cases b <;> cases c <;>
     simp only [Bool.toNat_true, Bool.toNat_false] <;> omega
 
-#print axioms two_mul_mod_iff
-#print axioms nd_iff
 end Short2755.Primary.RootGame.Alias29.Reentry

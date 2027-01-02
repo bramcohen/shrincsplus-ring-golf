@@ -31,7 +31,6 @@ theorem ceiling_pay (P D : ℕ) (h : 0 < D) :
   have r := Nat.mod_lt (P + D - 1) h
   omega
 
-#print axioms ceiling_pay
 end Proposal
 
 noncomputable section
@@ -42,7 +41,6 @@ def base : ℕ := 2^170
 def value (b : ℕ) := if b=1024 then base else ((block (b/32)) >>> (171*(b%32))) % 2^171
 
 theorem price_zero : value 0 = 1001573581218878 := by decide +kernel
-#print axioms price_zero
 
 def coeff (d : ℕ) := if d ≤ 31 then 12^d*13^(36-d) else 0
 def idx (b i : ℕ) := (b + 2^(9-i))/(2*2^(9-i))
@@ -84,37 +82,5 @@ theorem chunk28 : ∀ b : Fin 32, checkRow (896+b.val) := by decide +kernel
 theorem chunk29 : ∀ b : Fin 32, checkRow (928+b.val) := by decide +kernel
 theorem chunk30 : ∀ b : Fin 32, checkRow (960+b.val) := by decide +kernel
 theorem chunk31 : ∀ b : Fin 32, checkRow (992+b.val) := by decide +kernel
-#print axioms chunk0
-#print axioms chunk1
-#print axioms chunk2
-#print axioms chunk3
-#print axioms chunk4
-#print axioms chunk5
-#print axioms chunk6
-#print axioms chunk7
-#print axioms chunk8
-#print axioms chunk9
-#print axioms chunk10
-#print axioms chunk11
-#print axioms chunk12
-#print axioms chunk13
-#print axioms chunk14
-#print axioms chunk15
-#print axioms chunk16
-#print axioms chunk17
-#print axioms chunk18
-#print axioms chunk19
-#print axioms chunk20
-#print axioms chunk21
-#print axioms chunk22
-#print axioms chunk23
-#print axioms chunk24
-#print axioms chunk25
-#print axioms chunk26
-#print axioms chunk27
-#print axioms chunk28
-#print axioms chunk29
-#print axioms chunk30
-#print axioms chunk31
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Edge

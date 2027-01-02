@@ -126,11 +126,6 @@ theorem rootSum_four (R : ℕ) (i : Fin 3) (q : ℕ) :
   refine sum_congr rfl fun l _ => ?_
   rw [← mul_sum, ← mul_sum, finalRoot_four]
 
-#print axioms ungrouped_four
-#print axioms rootSum_four
-#print axioms walk_four
-#print axioms finalRoot_four
-#print axioms slicedWalk_four
 end Later
 end Reuse
 end

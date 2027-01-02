@@ -145,5 +145,4 @@ theorem Installed.firsts {h : Height} (initial : Installed h t) :
   rw [a] at faces
   exact ⟨q.trans (preserved.trans p),faces.keep mem⟩
 
-#print axioms RowsTrace.installed
 end Alias29.U2752.Signer.Scan.Stores.Owner

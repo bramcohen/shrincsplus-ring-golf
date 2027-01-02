@@ -5,7 +5,6 @@ import Uniform2754LateWeightedReserve
 available slots can be charged at the larger rate. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
 
-
 structure Rates where
   plain : ℚ
   old : ℚ
@@ -47,6 +46,5 @@ theorem pool_bound {U low high ret : ℚ} (hu : 1 ≤ U) (lo : 0 ≤ low) (ord :
     mul_le_mul_of_nonneg_right h2 (sub_nonneg.mpr
       (Nat.cast_le (α := ℚ) |>.mpr (min_le_right x f)))]
 
-#print axioms pool_bound
 end Rates
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted

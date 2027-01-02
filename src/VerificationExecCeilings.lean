@@ -26,6 +26,4 @@ theorem Submission.verificationCompressionLimit_iff_execute (submission : Submis
   rw [Submission.verificationCompressionLimit_iff submission hs]
   simp only [Submission.run_compressions]
 
-#print axioms Submission.verificationCycles_iff_execute
-#print axioms Submission.verificationCompressionLimit_iff_execute
 end ShrincsGolf

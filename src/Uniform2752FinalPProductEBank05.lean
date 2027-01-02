@@ -29,12 +29,4 @@ theorem eSub_eq_37 : eSub_37 = EdgeBank.build sharedRankGroupLeaf 3 37 128 := by
 theorem eSub_eq_38 : eSub_38 = EdgeBank.build sharedRankGroupLeaf 3 38 128 := by decide +kernel
 theorem eSub_eq_39 : eSub_39 = EdgeBank.build sharedRankGroupLeaf 3 39 128 := by decide +kernel
 
-#print axioms eSub_eq_32
-#print axioms eSub_eq_33
-#print axioms eSub_eq_34
-#print axioms eSub_eq_35
-#print axioms eSub_eq_36
-#print axioms eSub_eq_37
-#print axioms eSub_eq_38
-#print axioms eSub_eq_39
 end Uniform2754.ChainDetailed.Product.SharedEBank

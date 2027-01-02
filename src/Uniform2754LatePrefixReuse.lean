@@ -13,7 +13,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {i : Fin n} {t r fee : ℕ}
 variable {H : Ticket → Prop}
@@ -51,7 +50,6 @@ theorem Legal.reuse (h : Legal k x y tr) (mem : i ∈ newUses tr t)
     obtain ⟨u,p,z,e,_⟩ := (mem_filter.mp pair).2
     omega
 
-#print axioms Legal.reuse
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

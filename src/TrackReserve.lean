@@ -59,6 +59,5 @@ theorem saved (x : Phys) (v : Path) (n : ℕ)
   have z := saveLast v (liftPath x) 43 44 0 0 none (by decide) (fun _ => ⟨rfl,fun _ _ => by omega⟩)
     n (by omega) touched final (.inl (Nat.zero_le _))
   rwa [prepaid,one_mul] at z
-#print axioms saved
 end
 end Short2755.Primary.Trio.Track

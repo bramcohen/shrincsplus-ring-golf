@@ -51,12 +51,6 @@ theorem end_eq (p : Fin 44) (i : ℕ) : endRate p i = (expFee i : ℚ) / 2^(44-(
   congr 1
   omega
 
-#print axioms constant_le
-#print axioms weighted_le
-#print axioms exp_ok
-#print axioms height
-#print axioms last_length
-#print axioms end_eq
 end RouteDigits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

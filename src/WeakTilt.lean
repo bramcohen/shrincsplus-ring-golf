@@ -74,7 +74,5 @@ theorem tailBound {n : ℕ} (hn : n ≤ 2^40+71761947897) {p : ℚ}
   rw [div_mul_eq_mul_div,←mul_pow]
   apply div_le_div_of_nonneg_right _ (by positivity)
   exact pow_le_pow_left₀ (by positivity) (mul_le_mul (by exact_mod_cast hn) pu hp (by positivity)) _
-#print axioms changeRate
-#print axioms tailBound
 end
 end Short2755.Primary.RootGame.CellChoice.Build.Weak

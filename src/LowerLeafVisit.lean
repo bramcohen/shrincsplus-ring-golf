@@ -95,8 +95,6 @@ theorem Built.visit (q : Built l h s t) {f : Nat} (hf : f < count l) :
   have hg : f/12 < groups l := by cases l <;> simp only [count,groups] at hf ⊢ <;> omega
   exact (q.cuts _ hg).visit (by unfold size; omega)
 
-#print axioms Built.visit
-
 structure Available (l : Layer) (s t : MachineState) : Prop where
   triple : ∀ f, f < count l → ∀ j, j < 9 →
     t.getMem (triples f + BitVec.ofNat 64 (8*j)) = s.getMem (triples f + BitVec.ofNat 64 (8*j))
@@ -128,8 +126,6 @@ theorem selected (q : AtLeaf h l s seed tree g i)
     (hit : (s.getMem (chosen l)).toNat = 12*g+i) : difference l s = 0 := by
   rw [difference,sub_eq_zero,q.leaf,← hit,BitVec.ofNat_toNat,BitVec.setWidth_eq]
 
-#print axioms available
-#print axioms selected
 end Alias29.U2752.LowerLeaf.All
 
 /-! Project a single leaf's actual chain and export through the
@@ -182,5 +178,4 @@ theorem Initial.read (init : Initial l s u t) (out : Loaded l h s u)
     (hf : f < LowerLeaf.count l) : Readback l h s u t f :=
   out.read (LowerLeaf.All.available init.ready) hf
 
-#print axioms Initial.read
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall

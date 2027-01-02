@@ -42,4 +42,3 @@ theorem checked5 : bill 5 := by unfold bill;decide +kernel
 theorem checked6 : bill 6 := by unfold bill;decide +kernel
 theorem checked7 : bill 7 := by unfold bill;decide +kernel
 theorem checked8 : bill 8 := by unfold bill;decide +kernel
-#print axioms checked8

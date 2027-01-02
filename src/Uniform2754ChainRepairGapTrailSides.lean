@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 namespace Walk
 variable {i : Fin 63} {j : ℕ} {J : Type} (F : Roster n k j i J)
@@ -61,7 +60,6 @@ theorem chain (D o x : ℚ) (V : ℕ → ℚ) (y : ℤ) (xs : List Tile) (h : xs
     simp only [geom] at ih ⊢
     rw [←mul_assoc _ _ (List.prod _),mul_right_comm _ _ (List.prod _),←ih]
     ring
-#print axioms chain
 end Walk
 end Forest
 end

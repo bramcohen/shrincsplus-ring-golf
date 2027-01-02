@@ -187,7 +187,4 @@ theorem siblings (a : Siblings h l g s) (hash : Hash) :
     have := done.count
     omega,r⟩
 
-#print axioms right_child
-#print axioms Siblings.last
-#print axioms siblings
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch

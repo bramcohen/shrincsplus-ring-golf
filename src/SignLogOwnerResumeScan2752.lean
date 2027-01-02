@@ -54,5 +54,4 @@ theorem resume_scan (h : Hash) (frames : PairedInventory d c s t)
   obtain ⟨vr,vb⟩ := scan_suffix r.ready out.right (b.keep (t := scanning d t) rfl) used rs
   exact ⟨ul,vr,ua,vb⟩
 
-#print axioms resume_scan
 end Alias29.U2752.SignerLog.Scan.TargetStages

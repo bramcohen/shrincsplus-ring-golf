@@ -116,7 +116,6 @@ private theorem answer_run' (pc : u.pc = hashPC l + 28) (ports : Ports u) (a : B
     repeat' rw [MachineState.getMem_setMem_ne]
     all_goals rintro rfl; revert hw; decide
 
-
 /-- `LowerLeafRound.route`, also returning the plain case and the fold pair. -/
 private theorem route2 {k : Nat} (pc : s.pc = if d < plain l then hashPC l else foldPC l)
     (digit : s.getReg .x9 = BitVec.ofNat 64 d) (step : s.getReg .x29 = BitVec.ofNat 64 k)
@@ -580,9 +579,4 @@ theorem via_agree {f1 f2 : Word} {n : Nat} {s1 t1 : MachineState}
     obtain ⟨u2,c2,rest2⟩ := p2.head hd
     exact ih rest2 c1.next c2.next (chain_agree a1 a2 c1 c2 hd hn A)
 
-#print axioms turn_spec
-#print axioms turn_queries
-#print axioms turn_agree
-#print axioms chain_agree
-#print axioms via_agree
 end Alias29.U2752.LowerLeaf

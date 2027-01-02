@@ -122,6 +122,4 @@ theorem Offer.finish (v : Offer b E s o) (code : TopCall.Code im b) :
     exact atPair_congr out.mem (out.regs .x17 (by decide)) (out.regs .x18 (by decide))
       (v.pair_tree a rfl)
 
-#print axioms State.offer
-#print axioms Offer.finish
 end Alias29.U2752.Top.Mem.SignerHeap

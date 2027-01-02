@@ -170,8 +170,5 @@ theorem top_of_machine {A : Type} (d : Plan A) (s : Submission) (adv : Adversary
   (transfer_of_machine d s adv Q D ok σ sites covers x onMiss).trans
     (add_le_add_left fixedLoss_le _)
 
-#print axioms trialStep_mean
-#print axioms transfer_of_machine
-#print axioms top_of_machine
 end
 end Uniform2752.Machine

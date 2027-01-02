@@ -64,8 +64,5 @@ theorem FixedStamp.linkRun (hp : s.pc = pc 168) (p : Port s) (h : Hash)
   rw [eq.answer port next (by rw [tag]; exact deep)]
   exact Stamped.linkRun hp p g
 
-#print axioms FixedStamp.seedRun
-#print axioms FixedStamp.pairRun
-#print axioms FixedStamp.linkRun
 end Alias29.U2752.Signer.Scan.RingRows
 end

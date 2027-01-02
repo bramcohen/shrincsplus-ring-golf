@@ -66,5 +66,4 @@ theorem leafStep : LeafStep := by
     out.dst,out.leaf,out.withinGroup,values⟩,price⟩
   rw [out.pc,kept .x1 (by decide)]
 end
-#print axioms leafStep
 end Alias29.U2752.Keygen.LeafSim

@@ -38,6 +38,5 @@ theorem word {ι : Type} (s : Finset ι) (m : ι → ℕ) (b : ι → ℚ)
   exact prod_nonneg fun i hi => add_nonneg (nn i hi) ((by positivity : (0:ℚ) ≤ m i / 64).trans
     (grantLower (m i)))
 
-#print axioms word
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Parity

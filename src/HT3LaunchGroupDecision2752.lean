@@ -118,6 +118,4 @@ theorem Decision64.outcome (d : Decision64 m h s t u v x z) :
     · exact .inl ⟨congrArg BitVec.toNat eq.symm,pair.pc,pair.left,pair.right,step,pair.cursor⟩
     · exact .inr ⟨fun e => ne (BitVec.eq_of_toNat_eq e.symm),pc,step,cur⟩
 end
-#print axioms decide64
-#print axioms Decision64.outcome
 end Alias29.U2752.HT3.Launch.Group

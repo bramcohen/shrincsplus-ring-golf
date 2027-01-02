@@ -56,11 +56,4 @@ theorem layout {tail : List (BitVec 32)} (hc : CodeAt im s.pc (init ++ tail)) :
   rw [List.drop_left, List.take_length] at tl
   exact ⟨hd, tl⟩
 
-#print axioms pc
-#print axioms regs
-#print axioms mem
-#print axioms count
-#print axioms steps
-#print axioms setup
-#print axioms layout
 end Alias29.U2752.FoldRound.Cursor

@@ -65,8 +65,6 @@ theorem dispatchKept (scan : ScanKept entry tree h mark fs i j s) :
       · exact .inr ((d.marked adv).resolve_left (fun live => active live.active))
     · exact ⟨_,_,v,path,by omega,.inr ⟨p,sel,pay⟩⟩
 
-
-#print axioms dispatchKept
 open SignerLog.Scan (Both FailureAt')
 open Uniform2754.Calls.Digest (Stage)
 variable {p : Place} {f : Stage} {t : MachineState}
@@ -109,6 +107,4 @@ theorem refusalKept (w : Windows im) (bank : BankFrom tree t)
   · exact (mem _ (fun r => absurd (history_band r) (by decide))).trans ix
   · rw [mem _ (fun r => absurd (history_band r) (by decide)),paid]
 
-#print axioms retryKept
-#print axioms refusalKept
 end Alias29.U2752.SignerLog.CapIssue

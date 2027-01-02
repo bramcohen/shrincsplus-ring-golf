@@ -100,9 +100,4 @@ theorem Front.firstProbe {x : Paid} {d w z m : MachineState} {y : ℕ}
     (two.pc.trans one.pc.symm),one,two,by rw [two.half,one.half,argsEq,half],
     by rw [two.index,one.index,argsEq,key]⟩
 
-#print axioms StableWords.trans
-#print axioms Probe.paired
-#print axioms Probe.pairedAdvance
-#print axioms Probe.cold
-#print axioms Front.firstProbe
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

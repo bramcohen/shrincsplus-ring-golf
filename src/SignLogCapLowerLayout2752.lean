@@ -51,7 +51,4 @@ theorem stored_deep (l : Layer) (h : HT3.Matched.Table s n m) (zero : s.getReg .
   rw [(node l h.space).2]
   exact deep
 
-#print axioms layout
-#print axioms moved
-#print axioms stored_deep
 end Alias29.U2752.OwnerMatched.Meter

@@ -29,6 +29,5 @@ theorem finishStages
     p ≤ q * (Gain.aim/2^127) := by
   exact finishCapped cross h q lo hi p z pos hz hm d (pricesFromShifts priced) budget game
 
-#print axioms finishStages
 end
 end Short2755.Primary.RootGame.Recover

@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest
 theorem paidWeights (m M r R : Fin n → ℚ)
     (nn : ∀ i,0 ≤ m i) (pr : ∀ i,0 ≤ r i)
@@ -51,7 +50,6 @@ theorem massBound (m M r R : Fin n → ℚ)
   have u := Envelope.major univ R (fun a _ => pos a) (fun a _ => top a) four two one b
   rw [card_univ,Fintype.card_fin] at u
   exact mul_le_mul_of_nonneg_left u (prod_nonneg fun i _ => (nn i).trans (plain i))
-#print axioms massBound
 end Forest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

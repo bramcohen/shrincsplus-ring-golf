@@ -149,8 +149,4 @@ theorem first_leaf (h : Hash) (pc : s.pc = base l) :
       AtLeaf h l t (s.getMem 24 ++ s.getMem 16) (s.getReg .x11) 0 0 ∧ Kept s t :=
   through (run h pc)
 
-#print axioms convert
-#print axioms through_group
-#print axioms first_leaf
-
 end Alias29.U2752.LowerLeaf

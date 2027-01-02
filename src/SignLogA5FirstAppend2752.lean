@@ -99,8 +99,4 @@ theorem Front.throughFirst (front : Front x d w y u z a b) (I : OwnerInv)
   obtain ⟨v,v',len,rank,walk,jump,paid,less⟩ := front.firstAppend held l r
   exact .move walk (.later (enter _ _ _ jump)) paid less
 
-#print axioms Front.throughFirst
-#print axioms tipPreserves
-#print axioms firstPrice
-#print axioms Front.firstAppend
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

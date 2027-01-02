@@ -40,6 +40,5 @@ theorem earlier (a0 : f.atSite g (a.site (t+g)) (↑(1024+2^g : ℕ)))
   have s := Nat.pow_le_pow_right (by decide : 0<2) (show n ≤ g by omega)
   rw [Nat.mod_eq_of_lt (by omega)] at b
   omega
-#print axioms earlier
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

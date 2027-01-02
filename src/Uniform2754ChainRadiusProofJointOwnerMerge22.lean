@@ -83,7 +83,6 @@ theorem mergeAll (W : FullGrid) (freq : Code → ℕ) (u k : ℕ) (L : Bool → 
         mergedBill W freq u k L := by
   rw [sum_comm]
   exact sum_congr rfl fun s _ => gridMerge W freq s _
-#print axioms mergeAll
 end Joint
 end LatePair
 end Duty

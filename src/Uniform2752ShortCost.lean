@@ -397,22 +397,4 @@ theorem raw_full_bound {N V : Type} [Nonempty N] [Fintype N] [DecidableEq N]
   exact (raw_moment hk t).trans (pow_le_pow_right₀ rate_bounds.1
     ((price_mono (ht.trans_eq row.2.1)).trans_eq price_full))
 
-#print axioms row
-#print axioms work_mono
-#print axioms full
-#print axioms child_calls
-#print axioms tail_le
-#print axioms expected
-#print axioms top_score
-#print axioms calls_le
-#print axioms raw_expected
-#print axioms price_mono
-#print axioms price_zero
-#print axioms price_full
-#print axioms rate_bounds
-#print axioms moment
-#print axioms raw_moment
-#print axioms local_moment
-#print axioms full_bound
-#print axioms raw_full_bound
 end Uniform2752.ShortCost

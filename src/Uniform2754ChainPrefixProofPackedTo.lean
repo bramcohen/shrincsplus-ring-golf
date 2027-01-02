@@ -64,7 +64,6 @@ theorem read (h : PackedTo n f) {R : ℕ} (small : f 1 < R) (x : ℕ) :
     (fun i => (x:ℚ)^i)]
   simp [pack]
 
-#print axioms read
 end PackedTo
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Ending

@@ -78,6 +78,4 @@ theorem evaluateEq (u b : ℕ) (c : Kind) (live : Bool) (t : Quad)
   dsimp only [choiceAt,evaluateOne]
   rw [if_neg j.property,quickEq _ _ _ ht]
 
-#print axioms evaluateEq
-#print axioms fastWeight
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins.Spill

@@ -81,7 +81,4 @@ theorem execute (p : AtOwner z s input a w h) :
   rw [(matches_root p).eq] at r
   exact ⟨t,retain p r,r,seg,run⟩
 
-#print axioms AtPath.reduced
-#print axioms retain
-#print axioms execute
 end Alias29.U2752.Verifier.RootWords

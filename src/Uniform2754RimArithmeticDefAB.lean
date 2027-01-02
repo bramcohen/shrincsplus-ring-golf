@@ -40,8 +40,4 @@ theorem abRanks_eq (p : Pattern) :
   rw [abRanks,abLookup_eq]
   simp only [List.map_map,Function.comp_def,(center_projection p _).1,(center_projection p _).2]
 
-#print axioms abLookup_compute
-#print axioms abLookup_eq
-#print axioms center_projection
-#print axioms abRanks_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedAB

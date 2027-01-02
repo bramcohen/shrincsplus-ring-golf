@@ -29,5 +29,4 @@ theorem evaluated_halt_failure {image : Image} {s : MachineState} (hash : Hash) 
       { exit := .failure, state := s, cycles := 1, compressions := 0 } := by
   rw [evaluated_halt hash fuel hf ht0, if_neg hx]
 
-#print axioms evaluated_halt
 end ShrincsGolfCandidate.S2795.Machine.Base

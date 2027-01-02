@@ -62,5 +62,4 @@ theorem edgeKept (scan : ScanKept entry tree h mark fs i j s) :
       exact ⟨_,(path.trans (ExitLink.steps sk)).weaken (by omega),KeptSteps.marked_exact scan adv more⟩
     · exact .inr ⟨p,v,sel,path.weaken (by omega),pay⟩
 
-#print axioms edgeKept
 end Alias29.U2752.LogCap

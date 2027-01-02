@@ -40,7 +40,5 @@ theorem average_fee_eq (c : Site) (w : H → Site → ℚ) (θ : ℚ) :
       ∑ e : H → Site, (∏ j, w j (e j)) * guardFeeFn θ c e :=
   average_draws_eq c w (Moment.fee θ)
 
-#print axioms average_draws_eq
-#print axioms average_fee_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

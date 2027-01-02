@@ -15,6 +15,5 @@ theorem lighter (w : Row) (r : ℚ) (h : (w,r) ∈ AllRows.rows) :
   simp only [AllRows.rows,List.mem_cons,List.not_mem_nil,or_false,Prod.mk.injEq] at h
   rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
     first | exact False.elim (e rfl) | decide +kernel
-#print axioms lighter
 end
 end Short2755.Primary.RootGame.Focus

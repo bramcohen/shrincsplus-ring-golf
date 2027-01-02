@@ -60,6 +60,5 @@ theorem wireBit (p : Path) {r d : ℕ} (hr : r < 14) (hd : d < width 16 r) :
   rw [show (2:ℕ)^(width 16 r) = 2^n * 2^(d+1) by rw [←pow_add,a],
     Nat.mod_mul_right_div_self,q]
   exact Nat.mod_mod_of_dvd _ (dvd_pow_self _ (by omega))
-#print axioms wireBit
 end
 end Short2755.Primary.Trio.Joint

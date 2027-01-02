@@ -17,7 +17,5 @@ theorem weightedIncompleteFastDP : pooled incomplete ≤ (384789314 : ℚ) :=
     (_root_.Uniform2754.LateProduct.FastDP.rootBound_of_checkAllTriples132
       _root_.Uniform2754.LateProduct.FastDP.fastDP_132_ok)
 
-#print axioms weightedIncompleteFastDP
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

@@ -101,8 +101,5 @@ theorem pooledMemo {E : Fin 3 → (i : Fin 28) → Support (Fin (i.val+1))} {P Q
     (pool : 151/138*(lo+hi)+direct ≤ 1945384271/10^5) :
     ∃ room, Ledger2754.Fits room ∧ 0 ≤ room + Draw2754.gain :=
   pooled (P:=combine E P Q) (fun k i => checked (ok k i)) ((costLe ok 16).trans price) h low high pool
-#print axioms checked
-#print axioms costLe
-#print axioms pooledMemo
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.ChainBins

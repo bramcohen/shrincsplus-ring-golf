@@ -26,6 +26,5 @@ def Aggregate {I J K : Type} [Fintype I] [Fintype J] [Fintype K] [DecidableEq J]
   ∀ g : ℚ → ℚ, g 0 = 0 → μ.ev (fun i => ∑ j, g (x j i)) =
     L.ν.ev (Distinct.total (2^40+r.cap) (fun k j => Distinct.rate (L.mass k) (L.cls j))
       (Distinct.masked L.cls L.sets (pay g)))
-#print axioms payGood
 end
 end Short2755.Primary.RootGame.FitsCert

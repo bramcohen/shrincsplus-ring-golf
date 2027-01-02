@@ -83,7 +83,6 @@ theorem hotReceipt {w : Window} {E L u b A s : ℕ} {freq : Code → ℕ}
   exact div_le_div_of_nonneg_right
     (Nat.cast_le.mpr (hotTable lim ht hk hot cold hi d m bit B (fit p hp t ht bit D hd k hk hot cold)))
     (Nat.cast_nonneg _)
-#print axioms hotReceipt
 end Joint
 end LatePair
 end Duty

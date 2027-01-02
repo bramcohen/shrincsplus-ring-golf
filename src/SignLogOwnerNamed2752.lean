@@ -93,9 +93,4 @@ def Named.finish (row : Fin 2) (site : Fin 256)
         split <;> split at rank <;> omega)
   next 6 (by decide) (next 5 (by decide) (next 4 (by decide) (next 3 (by decide)
     (next 2 (by decide) (next 1 (by decide) (next 0 (by decide) a))))))
-#print axioms either
-#print axioms Named.glue
-#print axioms Named.addSite
-#print axioms unarySite
-#print axioms Named.finish
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel

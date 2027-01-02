@@ -9,7 +9,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 open Cut
 namespace Mixed.Phys
 variable {k : Fin 3} {b : Fin 11} {c : ℕ} {P : Occurrence}
@@ -30,7 +29,6 @@ theorem nativeCost (hn : 0<n) (hc : c<4)
   intro i j g _
   exact (Native.stencilMean _ i g).le
 
-#print axioms nativeCost
 end Mixed.Phys
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

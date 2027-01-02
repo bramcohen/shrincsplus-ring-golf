@@ -69,10 +69,4 @@ theorem stitch_right (pos : 1 ≤ j) (p : UpPath a (2*j+1)) : stitch j ys L R a 
   have := p.le
   rw [stitch,if_neg (by omega : a ≠ j),if_neg (fun q => disjoint_paths pos q p)]
 
-#print axioms split_path
-#print axioms path_lower
-#print axioms disjoint_paths
-#print axioms paths_below
-#print axioms stitch_left
-#print axioms stitch_right
 end Alias29.U2752.LogHeap.Logical.Upper

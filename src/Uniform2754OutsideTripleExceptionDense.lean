@@ -27,6 +27,5 @@ theorem denseOffer (nn : ∀ a, 0 ≤ W a) (rate : ExceptRates k t r W i 30)
       1/64 * mass W (fun a => Used (Event.tapes k a) (Event.path k r) (t+1) i) :=
   offerPrice nn rate capDense le_rfl (by norm_num) ht hn
 
-#print axioms denseOffer
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

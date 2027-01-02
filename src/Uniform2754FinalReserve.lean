@@ -22,6 +22,5 @@ theorem unscaled {room : ℚ} (h : Fits room) (ok : 0 ≤ room+Draw2754.gain) :
   · unfold heavyCost charge Uniform2754.scale Uniform2754.pad
     linarith
 
-#print axioms unscaled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ledger2754

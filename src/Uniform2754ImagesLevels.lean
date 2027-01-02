@@ -35,6 +35,5 @@ theorem listsEqual (e : ¬exception w p x h) (xs : RowsSpec) (j : ℕ)
     simp only [tree,climb,Reader.expand,branch_eq]
     erw [joined (s:=tree w xs) b n]
     rw [directList,mergeRead p h j xs.length jj hl,ih (2*j) _ _ (by omega),ih (2*j+1) _ _ (by omega)]
-#print axioms listsEqual
 end
 end Uniform2754.Calls.Wire.Opening

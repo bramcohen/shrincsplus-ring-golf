@@ -52,8 +52,5 @@ theorem extra {a b c e : ℚ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (he :
   · linarith only [h,direct_scaled]
   · linarith only [h,hc,he,mean_scaled]
   · linarith only [h,ha,hb]
-#print axioms plan
-#print axioms minimal
-#print axioms extra
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754

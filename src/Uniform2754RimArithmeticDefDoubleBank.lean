@@ -17,6 +17,4 @@ theorem doubleBank_eval (p : List Bool) (c : ℕ) :
   rw [doubleBank_eq]
   exact packedAB_eval (opened p) c 2 (2^1544)
 
-#print axioms doubleBank_eq
-#print axioms doubleBank_eval
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.ClosedBanks

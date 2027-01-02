@@ -93,5 +93,4 @@ theorem reduce (hl : l < 4) (x : BitVec 144) (ready : r.Ready l x t)
   · rw [output, Prod.fst, regs _ (Ne.symm lq) (Ne.symm hq') qt, hq, quot]
   · rw [output, Prod.snd, BitVec.toNat_ofNat, out, Nat.mod_eq_of_lt (by omega), rem]
 
-#print axioms reduce
 end Alias29.U2752.DrawResidual.Registers

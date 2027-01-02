@@ -54,7 +54,6 @@ theorem rate {u t : ℕ} {v : Status} (hu : Width u) (l : 36 ≤ t) (h : t ≤ 4
     push_cast at x
     linarith only [x]
 
-
 def density (g : Status) := (units g:ℚ)/2048
 def assigned (v : Status) (M : ℚ) := if v.live then M else M*density v
 def basicWeight (v : Status) (M : ℚ) (b : Bool) := if b then assigned v M else M

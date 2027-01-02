@@ -82,7 +82,6 @@ theorem plainPrice {H : Ticket → Prop} (free : Exposed k d H) (date : d ≤ 44
     exact congrArg Prod.snd ((mem_filter.mp hw).2.trans (mem_filter.mp hy).2.symm)
   rw [show d-44=0 by omega,pow_zero,mul_one]
   exact div_le_div_of_nonneg_right cost (Nat.cast_nonneg _)
-#print axioms plainPrice
 
 theorem quiet {b' : Bucket n} (gen : generated v b') (i : Fin n) :
     closedAt k d (batchOf (v.H i)) := by
@@ -133,7 +132,6 @@ theorem freshOff {b' : Bucket n} (gen : generated v b') (i : Fin n) (hi : j<44) 
   rw [same]
   refine le_trans (Nat.cast_le.mpr (card_le_card ?_)) (plainPrice (freeFresh v i) date (quiet v gen _) (closeTag k w))
   exact fun _ h => mem_filter.mpr ⟨(mem_filter.mp (mem_filter.mp h).1).1,(mem_filter.mp h).2⟩
-#print axioms freshOff
 end Close
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
@@ -257,7 +255,6 @@ theorem perLabel {z : Cover.Mark (Fin n)} {b' : Bucket n} (v : Population k n p.
     exact freshLive v gen i p.isLt
   simp only [if_neg center,if_neg live,decide_eq_false live,mul_one]
   exact freshOff v gen i p.isLt
-#print axioms perLabel
 
 def liveSet (xs : List (Cover.Mark (Fin n))) (a : Bucket n) :=
   ((owners xs ∪ v.C)ᶜ).filter fun i => (Event.path k (a i)).site 44=(Event.path k x).site 44
@@ -317,7 +314,6 @@ theorem unfoldBatches (xs : List (Cover.Mark (Fin n))) (f : Bucket n → ℚ) :
     simp [liveSet,h,facts.1,facts.2,ne]
   rw [←sum_fiberwise_of_maps_to lim]
   exact sum_congr rfl fun L hl => by rw [eq L hl]
-#print axioms unfoldBatches
 
 end Close
 end

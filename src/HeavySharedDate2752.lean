@@ -53,8 +53,6 @@ theorem final_of_shared (ok : L.valid)
   rw [shared_eq L k (u.val+29) ⟨t.val+36,by omega⟩ cut (by dsimp; omega)] at a
   exact a
 
-#print axioms shared_eq
-#print axioms final_of_shared
 end RouteDigits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

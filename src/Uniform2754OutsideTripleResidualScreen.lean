@@ -141,6 +141,5 @@ theorem screenTooLarge :
   apply le_of_mul_le_mul_right _ (by positivity : (0:ℚ) < 2049*2^26*2025^6*255)
   exact h.trans ((mul_le_mul_of_nonneg_left (signatureCost 0 9) p).trans_eq (by ring))
 
-#print axioms screenTooLarge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

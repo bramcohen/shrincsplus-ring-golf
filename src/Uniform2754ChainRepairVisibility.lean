@@ -77,9 +77,6 @@ theorem continueVisible (l : B≤36) {b : Bucket n} {T : Finset (Fin n)}
   | last j => exact byProbe (by omega) (q:=.last j) trivial p
   | later j ys =>
     exact byProbe (by omega) (q:=.later j ys) (l.trans p.1) ⟨l.trans p.1,p.2⟩
-#print axioms directVisible
-#print axioms stampVisible
-#print axioms continueVisible
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut
 

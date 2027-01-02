@@ -124,5 +124,4 @@ theorem larger_get (hi : i < n) (size : y < (2^(d+1))^n)
     exact Nat.lt_trans (max_lt (hx k (by omega)) (hy k (by omega))) hh)]
   exact out i hi
 
-#print axioms larger_get
 end Uniform2754.LateProduct.Digits

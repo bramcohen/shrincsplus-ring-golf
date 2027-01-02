@@ -92,7 +92,4 @@ theorem Both.live (a : Both (OwnerFinish.tree (PathWire.owner (PathWire.profile 
   · exact .inl ⟨miss,miss.resume ctx.toSaved live⟩
   exact .inr rest
 
-#print axioms Retry.input
-#print axioms Retry.resume
-#print axioms Both.live
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch.Prefix

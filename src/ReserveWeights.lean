@@ -19,7 +19,5 @@ theorem tightest (w : Row) (r : ℚ) (h : (w,r) ∈ AllRows.rows) :
     ∀ i ∈ trio, Cells.weight w i ≤ center w r * Cells.weight tightG i := by
   simp only [AllRows.rows,List.mem_cons,List.not_mem_nil,or_false,Prod.mk.injEq] at h
   rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide +kernel
-#print axioms lighter
-#print axioms tightest
 end
 end Short2755.Primary.RootGame.Reserve

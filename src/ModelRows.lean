@@ -52,6 +52,5 @@ theorem modelPrices {d : Fin 31 → ℚ}
   obtain ⟨r,t⟩ := rows j hj
   exact ⟨fromModel j (RootGame.AllRows.range13width j hj).1 r,t⟩
 
-#print axioms modelPrices
 end
 end Short2755.Primary.Trio.Track.Both

@@ -24,14 +24,6 @@ variable [Fact (RankStepHolds sharedEBank)]
 
 omit [Fact (RankStepHolds sharedEBank)] in
 
-
-
-
-
-
-
-
-
 theorem quota12_32_ok : checkQuotaTable 32 12 Cell12_32.quota12_32 = true := by decide +kernel
 
 omit [Fact (RankStepHolds sharedEBank)] in
@@ -242,51 +234,6 @@ theorem rootCostV_25_32 : Columns.RootCostV 1 ⟨24, by decide⟩ :=
     Cell25_32.quota25_32 quota25_32_ok rfl G25_32_bankG
 
 omit [Fact (RankStepHolds sharedEBank)] in
-
-
-
-#print axioms quota12_32_ok
-#print axioms G12_32_bankG
-#print axioms rootCostV_12_32
-#print axioms quota13_32_ok
-#print axioms G13_32_bankG
-#print axioms rootCostV_13_32
-#print axioms quota14_32_ok
-#print axioms G14_32_bankG
-#print axioms rootCostV_14_32
-#print axioms quota15_32_ok
-#print axioms G15_32_bankG
-#print axioms rootCostV_15_32
-#print axioms quota16_32_ok
-#print axioms G16_32_bankG
-#print axioms rootCostV_16_32
-#print axioms quota17_32_ok
-#print axioms G17_32_bankG
-#print axioms rootCostV_17_32
-#print axioms quota18_32_ok
-#print axioms G18_32_bankG
-#print axioms rootCostV_18_32
-#print axioms quota19_32_ok
-#print axioms G19_32_bankG
-#print axioms rootCostV_19_32
-#print axioms quota20_32_ok
-#print axioms G20_32_bankG
-#print axioms rootCostV_20_32
-#print axioms quota21_32_ok
-#print axioms G21_32_bankG
-#print axioms rootCostV_21_32
-#print axioms quota22_32_ok
-#print axioms G22_32_bankG
-#print axioms rootCostV_22_32
-#print axioms quota23_32_ok
-#print axioms G23_32_bankG
-#print axioms rootCostV_23_32
-#print axioms quota24_32_ok
-#print axioms G24_32_bankG
-#print axioms rootCostV_24_32
-#print axioms quota25_32_ok
-#print axioms G25_32_bankG
-#print axioms rootCostV_25_32
 
 end StepsR
 end

@@ -75,7 +75,6 @@ def datedRow (e j : Nat) (b : Bool) : Nat :=
   if e = 33 then datedRow33 j b else
   0
 
-
 def dated (e j : Nat) (b : Bool) (s : Nat) : Nat :=
   (datedRow e j b >>> (16*s)) % 65536
 
@@ -104,6 +103,4 @@ theorem dated_le (e j : Nat) (b : Bool) (s : Nat) (lo : j < s)
   unfold firstRate
   omega
 
-#print axioms datedRow
-#print axioms dated_le
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Recorded

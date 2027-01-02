@@ -59,6 +59,4 @@ theorem rem_le (A : WarmCore.Cube) (q k g0 G0 : Nat) (hk : k ≤ 9) (hq : q ≤ 
   calc 10 * (10 * (2 ^ 51 * P)) = 10 * (10 * 2 ^ 51) * P := by ring
     _ ≤ 2 ^ 58 * P := Nat.mul_le_mul_right _ h
 
-#print axioms mulSum_le
-#print axioms rem_le
 end WarmCore.Intake.Light

@@ -58,9 +58,6 @@ theorem packedRead_eq (P : Shelf) (u : ℕ) (xs : Batch FourCounts) :
     packedRead E q d P u xs = jointRead P E u q d xs := by
   simp only [packedRead,packedCost_eq,jointRead]
 
-#print axioms packedRear_eq
-#print axioms packedCost_eq
-#print axioms packedRead_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752
@@ -101,7 +98,5 @@ theorem retain_packed (h : PackedChecks) (walk : WalkChecks) :
   rw [← packedNat_eq]
   exact h t ht
 
-#print axioms packedNat_eq
-#print axioms retain_packed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

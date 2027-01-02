@@ -103,7 +103,4 @@ theorem signature_byte (input : Input size .verify) (h : vf.byteSize < MAX_PROGR
   rw [readBuffer_getByte_eq _ _ 2752 j hj]
   exact congrArg (fun x : Bytes 2752 => x.extractLsb' (8 * j) 8) sig
 
-#print axioms loaded
-#print axioms initialState_injective
-#print axioms signature_byte
 end Alias29.U2752

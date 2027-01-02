@@ -113,6 +113,5 @@ theorem marker_sum (S : Finset X) (d : X → Leg) (x : X → ℕ)
       · exact mul_nonneg (pos _ _) (by unfold lagCharge; positivity)
       · exact le_rfl
 
-#print axioms marker_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

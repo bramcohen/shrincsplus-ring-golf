@@ -86,10 +86,4 @@ theorem History.quarterRead (history : History q p a L s) (tag : Chain.Header p 
   · obtain ⟨_,_,_,_,_,_,_,_,_,eq,_⟩ := e
     exact (distinctSlots eq).elim
 
-#print axioms quarterUnique
-#print axioms halfUnique
-#print axioms distinctSlots
-#print axioms copyDegrees
-#print axioms copyMenu
-#print axioms History.quarterRead
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache

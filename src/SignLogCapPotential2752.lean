@@ -887,35 +887,4 @@ theorem plan_cycles_fit :
       2 ^ 36 - (ordinary + 130 * blocks) = 1701894336 := by
   decide
 
-#print axioms mul_scan_lt_one
-#print axioms mul_pay_lt_one
-#print axioms select_rate_ok
-#print axioms retry_rate_ok
-#print axioms iterLo_21_eq
-#print axioms iterHi_21_eq
-#print axioms iter_enclosure
-#print axioms r_pow_D_bounds
-#print axioms r_pow_D_bounds_real
-#print axioms Phi_step_lt
-#print axioms Phi_step_active
-#print axioms PhiR_step_active
-#print axioms Phi_ge_one_pay_edge
-#print axioms Phi_ge_one_scan_edge
-#print axioms Phi_ge_one_of_not_active
-#print axioms Phi_ge_one_skip_stop
-#print axioms Phi_ge_one_retry_jump
-#print axioms Phi_zero_le
-#print axioms stop_cap_lt_zpow
-#print axioms Phi_zero_lt_zpow
-#print axioms PhiR_zero_lt_zpow
-#print axioms PhiR_zero_le_ennreal
-#print axioms envelope_hist
-#print axioms envelope_grid
-#print axioms weighted_stopped_le_PhiR
-#print axioms weighted_stopped_zero_le
-#print axioms wholeLeft_skip_le
-#print axioms wholeLeft_retry_le
-#print axioms wholeLeft_total_zero
-#print axioms plan_cycles_fit
-
 end Alias29.U2752.SignLogCapPotential

@@ -123,7 +123,4 @@ theorem Table.lower {s : MachineState} (t : Table s) (l : Lower.Layer) :
   unfold k
   cases l <;> simp only [Lower.byLayer] at hi <;> interval_cases i <;> decide
 
-#print axioms Table.top
-#print axioms Table.lower
-#print axioms loaded
 end Alias29.U2752.Signer.Scan.PathData

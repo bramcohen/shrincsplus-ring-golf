@@ -80,7 +80,5 @@ theorem testCheck : ∀ q : Fin 29, ∀ t : Fin 28,
     Wave.window q.val (boundAt q.val) (35-t.val) (width q.val t.val) < width q.val t.val :=
   by decide +kernel
 
-#print axioms capCheck
-#print axioms testCheck
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Narrow

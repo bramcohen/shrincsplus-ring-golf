@@ -46,9 +46,6 @@ private theorem firstMergeWord (x y z : Word) (hx : x.toNat < 1024) (hy : y.toNa
   rw [firstJoinWord (z ||| (x <<< (16 : ℕ))) y 28 (by rw [e]; omega) (by omega),e]
   omega
 
-#print axioms firstJoinWord
-#print axioms firstMergeWord
-
 private theorem firstAtDepth {j d i e : ℕ} (hi : j < 412)
     (lo : 2^d ≤ j) (up : j < 2^(d+1)) (off : j - 2^d = i)
     (depth : d + e = 8) (small : e ≤ 1) :
@@ -74,8 +71,6 @@ private theorem firstAtDepth {j d i e : ℕ} (hi : j < 412)
     show (0x3200 : Word).toNat = 12800 from rfl,mergeHeader,
     BitVec.toNat_ofNat,BitVec.toNat_ofNat]
   omega
-
-#print axioms firstAtDepth
 
 theorem firstTopBand : ∀ f : Fin 412,
     savedHeader (HT3.node f.val 1) =
@@ -147,10 +142,6 @@ theorem topBands (K : Fin 4) : ∀ m : Fin 7, m.val < topCount K →
     if_pos (lt_of_le_of_lt up cap),if_pos (lt_of_le_of_lt (lo.trans up) cap),
     sameTopRow lo up cuts]
 
-#print axioms sameTopRow
-#print axioms topRanges
-#print axioms topAtDepth
-
 theorem topParentBand (p : Place) (lt : m < topCount (profile p)) :
     let j := HT3.node p.2.2.2.val (m+2)
     savedHeader j = parentHeader (profile p) m (HT3.key p.2.2.2.val / 2^(m+2)) ∧
@@ -195,11 +186,5 @@ theorem Retained.topFirstHeader (r : Retained x d w z s i) :
   unfold profile Stores.profileNumber
   split_ifs <;> rfl
 
-#print axioms firstTopBand
-#print axioms topBands
-#print axioms topParentBand
-#print axioms topKeyShift
-#print axioms Retained.topFold
-#print axioms Retained.topFirstHeader
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

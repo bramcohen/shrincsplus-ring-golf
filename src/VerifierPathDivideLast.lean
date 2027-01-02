@@ -115,6 +115,4 @@ theorem Entry.last (e : Entry s k m x) :
   exact ⟨v.setPC 6480, ((divide.trans extract).trans put).trans branch, rfl,
     (ready.stored done).move 6480⟩
 
-#print axioms Entry.aligned
-#print axioms Entry.last
 end Alias29.U2752.Verifier.PathDivide

@@ -13,7 +13,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 structure Choice (n : ℕ) where
   keep : Finset (Fin n)
@@ -57,7 +56,6 @@ theorem options_bound (inv : Inventory r t s B d) (S : Finset (Fin n))
   rw [mul_list_sum,List.map_map] at paid
   exact paid
 
-#print axioms options_bound
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

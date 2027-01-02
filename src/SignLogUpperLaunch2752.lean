@@ -82,8 +82,4 @@ theorem input_word (p : Place) (l : Layer) :
     cases l <;> rfl
   rw [eq,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (upper_bound _ _)]
 
-#print axioms pair_good
-#print axioms launch_eq
-#print axioms fixed_carry
-#print axioms input_word
 end Alias29.U2752.SignerLog.Scan.TargetStages.Carry

@@ -24,5 +24,4 @@ theorem side_eq {z : Cut} (red : sideReduces z) (i : ℕ) (hi : i ≤ 77) :
   · exact fun j _ => (centerGuard_eq j (by omega)).symm
   · exact fun j _ => (oneGuard_eq j (by omega)).symm
 
-#print axioms side_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Linear

@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 theorem fixedOnly {A B : Type} [Fintype A] [Fintype B] [DecidableEq A] {P : Prop} [Decidable P]
     (f : B → A) (h : ¬P) :
@@ -27,7 +26,6 @@ theorem offPool {U : Finset (Fin n)} {i : Fin n} (l : i∉U) {S : Finset Seed} (
     fixedOnly (fun t => backward t B (siteAt 0)) l
   have b : Fintype.card Tape=2^46 := by simp only [Tape,Fintype.card_fun,Fintype.card_fin,Fintype.card_bool]
   exact_mod_cast (card_le_card sub).trans (e.trans b.le)
-#print axioms offPool
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

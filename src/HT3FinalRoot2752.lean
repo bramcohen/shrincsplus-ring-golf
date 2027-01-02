@@ -122,6 +122,4 @@ theorem ready (input : Loop.Input g 0x92040 m s) (ctx : Context s g ra d n)
   · exact (out.unchanged _ (by unfold TopBatch.Valid; decide) (by decide) (by omega) (by omega)
       (by omega) (by omega)).trans ctx.used
 
-#print axioms Context.link_after
-#print axioms ready
 end Alias29.U2752.HT3.Last

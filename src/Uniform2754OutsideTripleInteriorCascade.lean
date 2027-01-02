@@ -85,6 +85,5 @@ theorem cascade (hj : j≤27) (_hn : n≤28)
     simp only [←mul_sum,List.length_cons,pow_succ,mul_assoc,pushed]
     exact mul_le_mul_of_nonneg_left row (by positivity)
 
-#print axioms cascade
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

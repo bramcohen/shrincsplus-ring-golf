@@ -353,8 +353,4 @@ theorem JAt.advance (code : CodeAt im b TopSeek.code) (h : JAt b r M b f c st cu
     · exact curOk_other (f := f) (h.curOk j a b') (by omega) (fun _ _ => le_rfl) (fun _ _ => rfl)
         (Function.update_of_ne e _ _) (Function.update_of_ne e _ _)
 end
-#print axioms JAt.full
-#print axioms JAt.fresh
-#print axioms JAt.live
-#print axioms JAt.advance
 end Alias29.U2752.SignerLog.HT3Walk

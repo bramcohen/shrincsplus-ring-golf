@@ -61,7 +61,4 @@ theorem to_root (kg sg : Image) (input : ShrincsGolf.Input size .verify) (h : Ha
   obtain ⟨_,last⟩ := of_exact openRun
   exact ⟨s,_,_,root,by omega,by omega,front.trans last⟩
 
-#print axioms loaded
-#print axioms ready
-#print axioms to_root
 end Alias29.U2752.Verifier.LoadedPath

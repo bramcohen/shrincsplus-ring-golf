@@ -11,7 +11,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 abbrev Tariff (n j : ℕ) := Trace n j → Bill n
 
@@ -63,8 +62,6 @@ theorem first_node (k : Fin 3) (o : Fin (Event.width k)) (S : Finset (Fin n)) :
     node q 0 (first k o S) = rootNode k (fun x y => ∑ b, q b x y) o S := by
   simp only [node,first,slice_root,rootNode]
 
-#print axioms cover
-#print axioms first_node
 end Frame
 end Prefix
 end

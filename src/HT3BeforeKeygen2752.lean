@@ -75,8 +75,4 @@ theorem installed_bound (pc : s.pc = 0x1158) (link : s.getMem 0xb2000 = 0x1020) 
   exact ⟨t,u,k,c,ports,h,frames,le,bound,exit,ready,
     fun _ _ keep here a closed => keygen_bound here (ready.move keep) a closed⟩
 
-#print axioms run
-#print axioms finished
-#print axioms keygen_bound
-#print axioms installed_bound
 end Alias29.U2752.HT3.Before

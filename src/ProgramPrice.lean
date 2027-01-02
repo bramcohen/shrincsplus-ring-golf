@@ -52,8 +52,5 @@ theorem targets (h : ¬Trio.exceptional x) (ok : seven=true → ¬Joint.internal
 theorem branchPaid (h : ¬Trio.exceptional x) :
     exactBill i x last ≤ programBill i x last (decide (¬Joint.internal x)) :=
   programPaid _ _ _ _ (targets x _ h (fun t => of_decide_eq_true t))
-#print axioms branchPaid
-#print axioms programPaid
-#print axioms directPrograms
 end
 end Short2755.Primary.Trio.Track

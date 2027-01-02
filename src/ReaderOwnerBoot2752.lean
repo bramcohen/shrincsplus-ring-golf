@@ -86,8 +86,4 @@ theorem FixedBoot.primed (boot : FixedBoot input v) (sa : Salt) (target : ℕ)
       ((decode_above v sa a p q (by omega)).trans
         ((boot.frame q (by omega)).trans (initialZero input q (by omega) (by omega))))
 
-#print axioms initialZero
-#print axioms fixedBoot
-#print axioms dummyPick
-#print axioms FixedBoot.primed
 end Alias29.U2752.SignerLog.Scan.TargetStages.Isolated

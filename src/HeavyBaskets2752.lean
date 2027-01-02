@@ -65,9 +65,5 @@ theorem fourth_heavy (k : Fin 3) (hn : 0 < n) (lo : 36 ≤ p.val) (hi : p.val < 
   rw [← Fourth.folded]
   exact mul_le_mul_of_nonneg_left (Fourth.reindex _ ord lo hi (Fourth.innerNN _ _)) (probNN _)
 
-#print axioms weighted_occurrence
-#print axioms outer_nn
-#print axioms close_heavy
-#print axioms fourth_heavy
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

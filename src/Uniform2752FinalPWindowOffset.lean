@@ -97,7 +97,5 @@ theorem windowOffset_5713 {I J : Type} [Fintype I] [Fintype J] [DecidableEq J]
   windowOffset P 22451 3200 40000 dOff f L μ x (windowSchedule meanCapEnds_5713 P hK w r h).1 total hd hdPos hdb hf0 hF
     nn mean joint mx other z point regular billL heavyB
 
-#print axioms windowOffset
-#print axioms windowOffset_5713
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

@@ -72,6 +72,5 @@ theorem billBound : totalOrdered ≤ tableCost bill := by
 theorem checked : totalOrdered * 10^6 ≤ 196553490202195662057474342856 :=
   (mul_le_mul_of_nonneg_right billBound (by norm_num : (0:ℚ) ≤ 10^6)).trans numeric
 
-#print axioms checked
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Window.Later

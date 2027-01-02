@@ -92,8 +92,4 @@ theorem tau_eq_used (f : V → R) (p : Tape N V) (t : ℕ) :
   rw [← found_length f p (mem_range.mp hs).le]
   rfl
 
-#print axioms disc_local
-#print axioms found_length
-#print axioms tau_eq_used
-
 end Uniform2752.LazyPair

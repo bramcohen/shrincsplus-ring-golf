@@ -35,7 +35,4 @@ theorem budget (w : Row) (hw : w ∈ tightTable) {k : ℕ} {x : ℚ} (hx : 0 ≤
   apply (mul_le_mul_of_nonneg_left (h i) (Cells.nonneg w i)).trans
   rw [mul_left_comm]
   exact mul_le_mul_of_nonneg_left (Cells.table w hw i).1 hx
-#print axioms sixteen
-#print axioms seventeen
-#print axioms budget
 end Short2755.Primary.Grid.Join.CoverageSplit.Rare

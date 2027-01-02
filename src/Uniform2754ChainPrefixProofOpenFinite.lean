@@ -11,19 +11,15 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace SheetMass
 variable {S : Finset Spot}
 
 variable {X : Type} [DecidableEq X]
 
-
-
 open GapEdges
 
 open LateCount LateCount.Full Paired Return.OrbitBill
 variable {j : ℕ} {A : Ticket → Bucket n → Prop}
-
 
 def confined (n : ℕ) (M : ℕ → ℚ) (d : ℕ) := if d ≤ n then M d else 0
 
@@ -53,8 +49,6 @@ theorem splitStencil (g : ℕ) (u : Pattern) (M : ℕ → ℚ) :
   apply sum_congr rfl
   intro r _
   ring
-#print axioms extendMoments
-#print axioms splitStencil
 end SheetMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

@@ -55,10 +55,4 @@ theorem fromPrices (q : ℕ) (low : 761376 ≤ q) (high : q ≤ 2^127) (p : ℚ)
   obtain ⟨data, ok⟩ := Second.allGood w hw
   exact rates w hw hl hh d hd data ok
 
-#print axioms Whole2049.combined
-#print axioms Wire.all_salts
-#print axioms fromPrices
-#print axioms sameDesign
-#print axioms sizing
-#print axioms priced
 end Short2755

@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 theorem coverSets {P X : Type} [DecidableEq X]
     (D : Finset X) (R : Finset P) (f : P → Finset X) (h : ∀ x∈D,∃ p∈R,x∈f p) :
@@ -39,7 +38,6 @@ theorem splitCount {I : Type} [DecidableEq X] (S : Fin n → Finset X) (P : (Fin
   obtain ⟨w,b⟩ := mem_filter.mp m
   obtain ⟨j,u,p,q⟩ := h x b
   exact ⟨j,u,mem_filter.mpr ⟨within.mpr ⟨w,p⟩,q⟩⟩
-#print axioms splitCount
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

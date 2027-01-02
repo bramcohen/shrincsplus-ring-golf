@@ -10,7 +10,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
@@ -74,7 +73,6 @@ theorem release_product (h : Legal k x y tr) (t : ℕ) (b : Bool) :
   rw [←Nat.cast_prod,touched,prod_union dis,busy,prod_union (busy_disjoint h t),
     prod_eq_one (fun _ hi => active_unit _ hi),one_mul,pending_cost h,single_cost h,Nat.cast_mul]
 
-#print axioms release_product
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

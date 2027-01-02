@@ -148,9 +148,4 @@ theorem step' (l' : Live' entry h mark inv (n+1) (k+1) st s) (loaded : Loop.Load
     obtain ⟨o',suffix⟩ := follow (t.setPC 0x1378) rfl (f.setPC _) mem
     exact ⟨_, .steps (jump' atJump) suffix⟩
 
-#print axioms segment'
-#print axioms reject'
-#print axioms failure'
-#print axioms step'
-
 end Alias29.U2752.SignerLog.Scan

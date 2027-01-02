@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {A T : Finset (Fin n)} {r : Fin n → Run} {i : Fin n}
@@ -54,7 +53,6 @@ theorem directBound (s : ℕ) (Y : Wide.Repair.Offer (Fin n)) (m : r∈traces A)
   rw [prod_mul_distrib,prod_ite_mem]
   rw [inter_eq_right.mpr (inter_subset_right.trans sdiff_subset),prod_const]
   exact le_rfl
-#print axioms directBound
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

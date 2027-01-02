@@ -68,7 +68,5 @@ theorem pinFar (nn : ∀ a, 0 ≤ W a) (pin : Fixed W i x)
   rw [←emptyHistory k t r W]
   exact far nn P hd ht hn
 
-#print axioms pinNear
-#print axioms pinFar
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

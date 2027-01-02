@@ -34,7 +34,6 @@ theorem resume_eq (r : Row) (cut T d : ℕ) {a : Snapshot} (h : a = run r cut T)
       rw [ih (d+1) (by omega)]
       rfl
 
-#print axioms resume_eq
 end ClosePool.Stream
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

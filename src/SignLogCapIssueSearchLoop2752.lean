@@ -167,15 +167,4 @@ theorem search_loop (halt : Issued.Halt im T)
   exact search_loop_ticks halt seek callback fin N s jx arr run
 end
 
-#print axioms Ticks.of_steps
-#print axioms Ticks.of_path
-#print axioms Ticks.peel_one
-#print axioms Ticks.peel_hash
-#print axioms Ticks.peel_steps
-#print axioms Ticks.peel
-#print axioms Positive.path
-#print axioms Positive.lt
-#print axioms path_cont
-#print axioms search_loop_ticks
-#print axioms search_loop
 end Alias29.U2752.SignerLog.CapIssue

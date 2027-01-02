@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 variable {A : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {S : Fin n → Finset Seed}
     {Y : Wide.Repair.Offer (Fin n)} {v : DrawRanks n} {q z : ℕ}
@@ -64,8 +63,6 @@ theorem billFresh {c : Fin n → Credit} (m : r∈traces A)
   · rename_i v
     exact ⟨u,fun j => (mem_union.mp j).elim (fun a => h ((traced m).2.mpr a)) (bookedNone v)⟩
   contradiction
-#print axioms initialStep
-#print axioms lastStep
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

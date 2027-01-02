@@ -51,7 +51,6 @@ theorem split_fee (h b m : ℕ) (l r : ℤ) (hb : b ≤ h) (F : ℕ → ℕ) :
     simp only [w,← sum_filter]
     exact sum_le_sum_of_subset (fun _ hg => (mem_filter.mp hg).2)
 
-#print axioms split_fee
 end RouteDigits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

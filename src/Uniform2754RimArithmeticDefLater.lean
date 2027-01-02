@@ -13,6 +13,4 @@ theorem laterCenter03 (v : Cut) (i : ℕ) (hi : i ≤ 3) : later v i 0 = centerS
 theorem laterZero01 (v : Cut) : later v 0 1 = 0 :=
   (tiny_block tiny_guards [5,4,3,2] 56 rfl v).2.1
 
-#print axioms laterCenter03
-#print axioms laterZero01
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic

@@ -271,15 +271,5 @@ theorem fromDrawsOffsetAdd2 (P : _root_.Alias29.U2754.DigestP.Point) (cap heavy 
   exact fromDrawsOffsetAdd P cap heavy lin dOff F L t h low edge x total hd hdPos hdb hA nn ν m g localLaw
     carry ordinary mean other z reserve hz point regular c high big y large excess he p pay
 
-#print axioms diagLit
-#print axioms diagAt_scale
-#print axioms diagBill_scale
-#print axioms diagOrdinary
-#print axioms diagAt_split
-#print axioms diagFee_le
-#print axioms sumFee_split
-#print axioms diagTable
-#print axioms diagGrid
-#print axioms fromDrawsOffsetAdd2
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

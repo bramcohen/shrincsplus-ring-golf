@@ -27,5 +27,4 @@ def w11 := cached g11 z11
 theorem terminalExact (A : Cells) : w11 = wideRoll A 16 73 0 := by
   rw [w11,exactCache terminalHit,g11,memoEq,fastFinishEq]
   rfl
-#print axioms terminalExact
 end Alias29.PairLite.Tape.P2

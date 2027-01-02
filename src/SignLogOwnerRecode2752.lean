@@ -78,7 +78,4 @@ theorem recode_fits (ok : Fits M s) : Fits (recode M f g back) s where
     rw [eq]
     exact ok.extra e
 
-#print axioms narrow
-#print axioms recode
-#print axioms recode_fits
 end Uniform2752.GiveUp.LogRows.Orders.OwnerModel

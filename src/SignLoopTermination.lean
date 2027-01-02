@@ -217,15 +217,4 @@ theorem reference_limits {finish : Nat} (h : finish ≤ Cycles.onceAux) :
   dsimp only
   decide +kernel
 
-#print axioms Prices.visit
-#print axioms Prices.skip
-#print axioms Registers.decrease
-#print axioms Local.close
-#print axioms Checked.close
-#print axioms Checked.run
-#print axioms Checked.terminates
-#print axioms Checked.not_unfinished
-#print axioms termination_of_local_paths
-#print axioms reference_eq
-#print axioms reference_limits
 end Alias29.U2752.SignLoop

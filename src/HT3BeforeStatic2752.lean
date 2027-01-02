@@ -109,7 +109,4 @@ theorem install (code : TopCall.Code im b) (frames : CodeAt im (b+0x34) Frames.c
   obtain ⟨u,k,c,init,le,bound,out⟩ := Frames.run frames ports.pc
   exact ⟨t,u,k,c,run,ports,init,le,bound,out,initial ports link out⟩
 
-#print axioms headers
-#print axioms Initial.move
-#print axioms install
 end Alias29.U2752.HT3.Before

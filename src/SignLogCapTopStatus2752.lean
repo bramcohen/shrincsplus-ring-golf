@@ -11,7 +11,6 @@ set_option autoImplicit false
 set_option maxHeartbeats 950000
 set_option maxRecDepth 9000
 
-
 structure Status (E t : MachineState) (o : Option (Tree × Tree)) : Prop
     extends Exit E t o where
   miss : o = none → t.getReg .x10 = 0
@@ -75,8 +74,4 @@ theorem walk_status (code : HT3.Matched.Blocks im b) (rc : TopCall.Code im b)
   · rintro _ _ _ ⟨_,_,_,_,_,_,done,_,_⟩ _
     exact done
 
-#print axioms Offer.status
-#print axioms root_status
-#print axioms recovery_status
-#print axioms walk_status
 end Alias29.U2752.Top.Mem.SignerHeap

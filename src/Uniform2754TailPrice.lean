@@ -76,6 +76,5 @@ theorem suffixBound {q : ℕ} (hq : 69 ≤ q) (z : Site) (x : Fin q → ℕ) :
   rw [mixBinomial,Fintype.card_fin,show (7:ℚ)*(1/2048) = active by decide +kernel] at h
   exact h.trans (bound q hq mixPrice mixRange four mixZero mixOne mixTwo mixThree)
 
-#print axioms suffixBound
 end
 end Alias29.Header.Price.Tail2754

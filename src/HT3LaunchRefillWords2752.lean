@@ -55,6 +55,4 @@ theorem Compared256.words (b : Compared256 m h s z y t k) (a : Pair256 m t) :
   | 5 => rw [TopHash.pairWords,a.right]; rfl
   | _+6 => rfl
 
-#print axioms Compared256.payload
-#print axioms Compared256.words
 end Alias29.U2752.HT3.Launch.Group

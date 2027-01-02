@@ -27,6 +27,5 @@ theorem bothColumns (h : Histogram) (n : ℕ) (hn : n ≤ 27) :
   have e : hitsPow n positive = hitsPow n negative + secondNum n :=
     numeric ⟨n, by omega⟩
   rw [e,Nat.cast_add,add_sub_cancel_left,div_div,pow_add,mul_comm ((1020:ℚ)^2)]
-#print axioms bothColumns
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Cert.Pair

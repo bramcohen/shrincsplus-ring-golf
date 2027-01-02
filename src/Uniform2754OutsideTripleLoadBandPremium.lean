@@ -84,7 +84,5 @@ theorem paidNearZero {i : Fin n} {e : Token} {b : ℕ}
     rw [hx]
   exact le_rfl
 
-#print axioms Ages.affords
-#print axioms paidNearZero
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

@@ -74,11 +74,4 @@ theorem quarterTag {n : ℕ} (hn : n < 5) (nonce : D.nonce = BitVec.ofNat 64 n <
   unfold Alias29.U2752.Signer.MenuMiss.serial
   omega
 
-#print axioms halfBases
-#print axioms quarterBases
-#print axioms menuCap
-#print axioms menuDigit
-#print axioms halfTag
-#print axioms addNonce
-#print axioms quarterTag
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache

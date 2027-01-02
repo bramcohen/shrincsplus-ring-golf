@@ -146,5 +146,4 @@ theorem search (p : s.pc = l.splitPC) (row : Row l s 0 v) (small : v < newNX l.i
       (by simpa only [Nat.zero_add] using lt)
       (by simpa only [Nat.zero_add] using eq))
 
-#print axioms search
 end Alias29.U2752.Signer.UpperDecode

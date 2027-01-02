@@ -32,6 +32,5 @@ theorem installedTransfer (reward : (↥D → BitVec 256) → ℝ) (run : RawTab
   apply (le_div_iff₀ pos).mpr
   rw [Rat.cast_mul] at h
   exact h
-#print axioms installedTransfer
 end
 end Alias29.U2754.Images

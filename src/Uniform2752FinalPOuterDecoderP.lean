@@ -54,8 +54,6 @@ theorem rare_decoderP (P : _root_.Alias29.U2754.DigestP.Point) (v : Wide.Scan275
   rw [decoderP,dif_neg h,dif_pos z,game_equiv]
   exact Projection.lawFor _ (Wide.Scan2754P.exists_live P (Wide.data z) v.t)
 
-#print axioms normal_decoderP
-#print axioms rare_decoderP
 end Physical
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

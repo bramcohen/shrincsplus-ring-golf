@@ -65,6 +65,4 @@ theorem ChildBack.cycle (a : ChildBack p l step j n k m s i)
       fun z hz => (regs z hz).trans (keep.regs z (fun h => hz (List.mem_cons_of_mem _ h))),
       .inr ⟨by simp,stop,again⟩⟩
 
-#print axioms ChildBack.cycle
-#print axioms Pending.cycle
 end Alias29.U2752.LogHeap.Meter

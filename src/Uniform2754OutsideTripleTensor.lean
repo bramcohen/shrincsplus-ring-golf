@@ -77,7 +77,5 @@ theorem dominated (P : I → A → Prop) (f : A → B) (F : (I → B) → ℚ)
   exact div_nonneg (sum_nonneg fun _ _ => ite_nonneg (ite_nonneg zero_le_one le_rfl) le_rfl)
     (Nat.cast_nonneg _)
 
-#print axioms siteMass
-#print axioms dominated
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Tensor

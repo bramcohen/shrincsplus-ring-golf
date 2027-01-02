@@ -61,6 +61,4 @@ theorem slots_le (q : Nat) (R : Nat → Nat → Nat → Nat → Nat → Nat) :
     simp only [Finset.mem_filter, entriesAt, Finset.mem_product, Finset.mem_range, rowsAt] at hx ⊢
     by_cases h1 : F = 1 <;> simp only [h1, if_true, if_false] <;> omega
 
-#print axioms bridge_gross
-#print axioms slots_le
 end WarmCore.Intake.Light

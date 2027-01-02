@@ -53,6 +53,5 @@ theorem gridMap (u v : Index → Knot) (h : ∀ a, (u a).val ≤ (v a).val) (l :
     rw [grid,grid]
     exact add_le_add (mul_le_mul_of_nonneg_left (ih _) (mul_nonneg (v a).t0 (pow_nonneg rhoP.le _)))
       (mul_le_mul_of_nonneg_left (ih _) (mul_nonneg (sub_nonneg.mpr (v a).t1) (pow_nonneg rhoP.le _)))
-#print axioms gridMap
 end
 end Short2755.Primary.Trio.Track.Both

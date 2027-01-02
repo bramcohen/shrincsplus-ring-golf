@@ -156,9 +156,6 @@ theorem Counted.first (d : Counted entry mark s) (initial : BeforeSeed entry ent
       s 1 3646 := by
   exact d.first_of_high initial h (fun _ _ live => live)
 
-#print axioms Counted.first_of_rows
-#print axioms Counted.first_of_high
-
 /-- Retain the computed row and the subsequent frame at the first
 scan, with the full interpreter charge. -/
 theorem Counted.execute_rows (d : Counted entry mark s) (initial : BeforeSeed entry entry) (h : Hash) :
@@ -196,11 +193,6 @@ theorem Counted.execute (d : Counted entry mark s) (initial : BeforeSeed entry e
   obtain ⟨v,_,live,cost⟩ := d.execute_high initial h
   exact ⟨v,live,cost⟩
 
-#print axioms Counted.execute_rows
-#print axioms Counted.execute_high
-#print axioms Counted.first
-#print axioms Counted.execute
-
 /-- The only setup compressions needed beyond the tree are the one
 seed block. On a successful tree return the caller still has to copy
 the retained nodes, extract the two tokens and build the count tables.
@@ -225,5 +217,4 @@ theorem Counted.cost {Out : Type} {T : Tariff}
     (fun _ d => ⟨_, d.first (BeforeSeed.initial (sk,m)) h⟩)
   exact ⟨_,run.weaken fits le_rfl⟩
 
-#print axioms Counted.cost
 end Alias29.U2752.Signer.Scan

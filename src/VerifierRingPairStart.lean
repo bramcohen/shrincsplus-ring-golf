@@ -106,5 +106,4 @@ theorem Entry.mark (f : Entry s i) :
     simp only [serial,if_neg h]
     exact b
 
-#print axioms Entry.mark
 end Alias29.U2752.Verifier.RingPair

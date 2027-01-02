@@ -29,5 +29,4 @@ theorem Body.prefix {s t : MachineState} {g j : Nat} {lf : Top.Leaf}
     rw [cur]
     exact b.triple
 
-#print axioms Body.prefix
 end Alias29.U2752.Keygen.LeafSim

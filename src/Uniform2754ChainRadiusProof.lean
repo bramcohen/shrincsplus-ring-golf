@@ -20,7 +20,6 @@ open Wide.History2754.Draws
 variable {z : Fin n → Run}
 local notation "T" => afterwards 7 g defer r
 
-
 def radiusAt (r : Fin n → Choice) : ℕ :=
   if (mutedSet r).card = 0 then 2 else 4
 
@@ -91,8 +90,6 @@ theorem radiusReceipt (lim : n ≤ 28)
   rw [←support_eq hz,←eq]
   exact le_rfl
 
-#print axioms radiusSlot
-#print axioms radiusReceipt
 end Duty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

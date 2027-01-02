@@ -63,8 +63,4 @@ theorem OnSuccess.agreement (d : OnSuccess h s v r a p b) (small : b ≤ CYCLE_L
   intro T top mid low
   exact (d top mid low).compare small
 
-#print axioms TreePath.result
-#print axioms three_paths
-#print axioms ComparedPaths.compare
-#print axioms OnSuccess.agreement
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue

@@ -39,5 +39,4 @@ theorem prune_eq {s : ℕ} (n w : ℕ) (K : ℕ → ℕ → ℕ) (Q : ℕ → Da
     intro i lo hi
     simp [e i lo hi,Nat.mul_eq]
 
-#print axioms prune_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive

@@ -85,7 +85,6 @@ theorem settledProfile {w : Window} {E L : ℕ} {freq : Code → ℕ}
     ValidCell 22 16 0 false false (E+L) freq (blendedQuote mixedFees freq) :=
   weightedProfile ok eb verifiedPrices
 
-#print axioms settledProfile
 end Joint
 end LatePair
 end Duty

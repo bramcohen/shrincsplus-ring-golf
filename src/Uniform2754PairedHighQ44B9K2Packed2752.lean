@@ -13,11 +13,4 @@ theorem part2x0 : piece 16 9 44 10 Q44B10.output output tails 2 0 = true := by d
 theorem part2x3 : piece 16 9 44 10 Q44B10.output output tails 2 3 = true := by decide +kernel
 theorem part2x6 : piece 16 9 44 10 Q44B10.output output tails 2 6 = true := by decide +kernel
 theorem local2 : checkLocal 16 9 44 10 Q44B10.output output tails 2 = true := joinPieces part2x0 part2x3 part2x6
-#print axioms tail2f0
-#print axioms tail2f1
-#print axioms tail2f2
-#print axioms part2x0
-#print axioms part2x3
-#print axioms part2x6
-#print axioms local2
 end Alias29.PairLite.Tape.P2Kernel.Tile.Q44B9

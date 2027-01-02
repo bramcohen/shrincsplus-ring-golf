@@ -62,6 +62,4 @@ theorem front_of_launch_middle {m₀ B₀ X₀ mM BM XM m₂ B₂ X₂ rootAux :
     · show c₁.cycles + c₂.cycles ≤ 130 * (c₁.blocks + c₂.blocks) + (X₀ + XM)
       omega
 
-#print axioms front_of_launch_middle
-
 end Alias29.U2752.KeygenPath

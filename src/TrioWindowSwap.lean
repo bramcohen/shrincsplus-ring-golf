@@ -53,7 +53,6 @@ theorem averageSwitch [Fintype I] (f : (I → Path) → ℚ) :
   have h := umean_equiv e (fun z => f z.1)
   rw [umean_prod_fst,umean_prod] at h
   exact h.symm
-#print axioms averageSwitch
 end Window
 end
 end Short2755.Primary.TrioCross

@@ -45,6 +45,5 @@ theorem arrivals_eq (k : Fin 3) (a : Bucket q) (r : Ticket) (b : Fin 9) :
   · rintro ⟨i,hi,eq,ne⟩
     exact ⟨⟨i,hi⟩,ne,eq⟩
 
-#print axioms arrivals_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

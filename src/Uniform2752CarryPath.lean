@@ -202,11 +202,4 @@ theorem Policy.failure_le (p : Policy i S) (hi : i < 4) (n k : ℕ) (s : S)
   · rw [if_neg h]
     split <;> simp
 
-#print axioms uniform_low
-#print axioms same
-#print axioms strict_bound
-#print axioms Policy.step_accept
-#print axioms Policy.signer_eq
-#print axioms Policy.stops_strict
-#print axioms Policy.failure_le
 end Uniform2752.CarryPath

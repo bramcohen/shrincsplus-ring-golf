@@ -56,6 +56,4 @@ theorem table_changed (hi : i < count l) (ptr : s.getReg .x4 = addr i)
   · rw [start]; exact tab.aligned
   · rw [start,pos]; exact tab.count
 
-#print axioms frame_gap
-#print axioms table_changed
 end Alias29.U2752.LogHeap.Meter

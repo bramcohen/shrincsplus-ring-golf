@@ -29,8 +29,6 @@ theorem count_eq (fail : ℕ) (masks : List ℕ) :
   simp only [count,fastRankCount,cost_eq,maskCost,List.map_map]
   rfl
 
-#print axioms cost_eq
-#print axioms count_eq
 end LastRank
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

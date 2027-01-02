@@ -83,8 +83,4 @@ theorem root (h : Site b i) (pc : s.pc = loc b i) (eq : s.getReg .x4 = s.getReg 
     if_pos (by simp),pc,← shift]
   rfl
 
-#print axioms Site.image
-#print axioms Site.pair
-#print axioms root
-
 end Alias29.U2752.OwnerMatched

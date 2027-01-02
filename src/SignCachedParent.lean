@@ -41,8 +41,4 @@ theorem Root.value_lt {g : Args} {a : BitVec 256} {s : MachineState} (r : Root g
   rw [r.value_eq]
   exact parent_lt a
 
-#print axioms value_parent
-#print axioms parent_lt
-#print axioms Root.value_eq
-#print axioms Root.value_lt
 end Alias29.U2752.Signer.Scan.Stores.Cached

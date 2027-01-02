@@ -67,7 +67,4 @@ theorem Ui_cnt_zero_at (cs : List ℕ) (hcs : ∀ c ∈ cs, c ≤ 1) (b L k R : 
   rw [e r hr2]
   exact cnt_eq_zero b' _ k' _ r g1 g2 hbig hr
 
-#print axioms cnt_eq_zero
-#print axioms Ui_cnt_near
-#print axioms Ui_cnt_zero_at
 end Short2755.Primary.RootGame.Alias29.Reentry

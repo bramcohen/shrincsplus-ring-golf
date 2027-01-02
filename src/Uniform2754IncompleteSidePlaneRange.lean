@@ -43,5 +43,4 @@ theorem rateBits {c top : ℕ} (hc : c < 2^top) (L stop j x h : ℕ) :
     exact Nat.mul_lt_mul_of_pos_right hc (by positivity)
   · exact Nat.mod_eq_zero_of_dvd (by simpa using paidFactor L stop j x h 0 c)
 
-#print axioms rateBits
 end Uniform2754.SideEval.Wide

@@ -70,5 +70,4 @@ theorem Book.valid_of_validB (b : Book) (h : b.validB = true) : b.valid := by
     simp only [Book.validB, Book.valid, Bool.and_eq_true] at h ⊢
     exact ⟨ihl h.1, ihr h.2⟩
 
-#print axioms Book.valid_of_validB
 end Alias29.FastEnd

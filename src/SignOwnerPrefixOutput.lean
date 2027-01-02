@@ -119,8 +119,4 @@ theorem Both.to_output (a : Both h l g i start) (control : Control h start)
   · exact .inr (.inl (run.reject caller stop))
   exact .inr (.inr (run.selected caller win eq))
 
-#print axioms Passage.retry
-#print axioms Passage.reject
-#print axioms Passage.selected
-#print axioms Both.to_output
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch.Prefix

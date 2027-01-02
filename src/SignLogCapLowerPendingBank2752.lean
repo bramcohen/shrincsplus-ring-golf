@@ -61,5 +61,4 @@ theorem Resident.pending (bank : Resident l j (a.len j) s ps ends)
   rw [alignToDword_toNat,ok.link bank.valid]
   omega
 
-#print axioms Resident.pending
 end Alias29.U2752.LogHeap.Meter

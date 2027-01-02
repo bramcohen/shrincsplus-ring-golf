@@ -13,7 +13,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 structure Anchor (n : ℕ) (k : Fin 3) (B : ℕ) where
   good : Ticket → Bucket n → Finset (Fin n) → Prop
   existsGood : ∀ x b,Event.regular k b x → ∃ S,S.Nonempty ∧ good x b S
@@ -69,7 +68,6 @@ def fixedBook (s : Finset Spot) :=
 theorem listedSite (c : Chart n k (j+1) (j+12) B) (h : c ∈ d.fixedBook o s) :
     ∃ x b,d.applied s B x b ∧ d.anchoredSite o s x b c :=
   (BatchPlan.compact (d.applied s B) (d.anchoredSite o s) (d.sitePrint o s)).choose_spec.2 c h
-#print axioms listedSite
 end Plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

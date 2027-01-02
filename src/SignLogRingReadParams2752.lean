@@ -86,11 +86,5 @@ theorem Params.guard (p : Params A s) :
   rw [guardTag,guard_serial,(p.rows 45 le_rfl).own,p.last]
   rfl
 
-#print axioms params
-#print axioms Params.move
-#print axioms Params.count
-#print axioms Params.small
-#print axioms Params.mate
-#print axioms Params.guard
 end RowRead
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

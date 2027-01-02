@@ -100,11 +100,4 @@ theorem packet (out : DigestGate.Parsed a s) (h : good a) :
     rw [eq]
     rfl
 
-#print axioms cell_lt
-#print axioms second
-#print axioms word_nat
-#print axioms index_lt
-#print axioms firstDigit
-#print axioms parsed
-#print axioms packet
 end Alias29.U2752.Verifier.Locate

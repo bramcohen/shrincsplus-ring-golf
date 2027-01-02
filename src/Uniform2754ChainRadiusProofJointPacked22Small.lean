@@ -12,12 +12,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
@@ -372,4 +367,3 @@ theorem allRows (c n j : ℕ) (hn : n ≤ 8) (hj : j ≤ n) :
   rw [frontRead _ _ _ _ _ _ _ hj (by rw [frontPricing _ _ _ hn]; exact h.1),
     pull,frontPricing _ _ _ hn,h.2,zero_mul,zero_add]
 
-#print axioms allRows

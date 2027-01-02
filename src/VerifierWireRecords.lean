@@ -118,14 +118,4 @@ theorem Outputs.packed {sig : Wire.Sig2752 k} (a : Outputs s (Wire.pack sig))
     Record s (slot 0x2000 j) ((Wire.fields sig).getD (j+1) 0) :=
   ⟨(a ⟨j,hj⟩).1.trans (packed_value sig ⟨j,hj⟩), (a ⟨j,hj⟩).2⟩
 
-#print axioms Record.words
-#print axioms Record.one
-#print axioms Record.two
-#print axioms Outputs.keep
-#print axioms value_bound
-#print axioms Outputs.high_bit
-#print axioms Outputs.ring_bound
-#print axioms Outputs.quotient
-#print axioms packed_value
-#print axioms Outputs.packed
 end Alias29.U2752.Verifier.FixedWire

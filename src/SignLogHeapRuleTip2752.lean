@@ -280,7 +280,6 @@ theorem TipAt.old (a : TipAt l I H s) (i : ℕ) :
     HT3.Matched.old s i = recAddr l H.active i := by
   rw [HT3.Matched.old,a.here.start]; rfl
 
-
 theorem TipAt.equal_iff (a : TipAt l I H s) {v : BitVec 256} {i : ℕ}
     (hi : i < H.top.recs.length) :
     SignerLog.Scan.PathWindow.TipStore.equal l s v i ↔
@@ -313,12 +312,9 @@ theorem TipAt.twin_eq (a : TipAt l I H s) {v : BitVec 256} {tw : Option ℕ}
       rw [a.equal_iff (by omega)] at this
       simpa [Bool.and_eq_true,beq_iff_eq] using this
 
-
-
 /-! ### Transfer -/
 section Transfer
 variable {v : BitVec 256} {n : ℕ} {lk lab : BitVec 32} {tw : Option ℕ}
-
 
 theorem TipExit.x4 (st : TipExit l s t v n lk lab tw) : t.getReg .x4 = s.getReg .x4 :=
   st.regs .x4 (by decide)
@@ -348,10 +344,6 @@ theorem TipAt.keepAway (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
   rw [q,rec_off a.here.active.2 (by omega) (by decide)]
   rfl
 
-#print axioms TipAt.triple
-#print axioms TipAt.ready
-#print axioms TipAt.keepAway
-
 theorem TipAt.keepAt (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) (z : Word) (lo : 0x2060 ≤ z.toNat)
     (nx : z.toNat ≠ (addr H.active).toNat)
@@ -360,8 +352,6 @@ theorem TipAt.keepAt (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (nt : ∀ i, tw = some i → z.toNat ≠ (lists l H.active).toNat + 32 * i + 24) :
     t.getMem z = s.getMem z := by
   exact a.keepAway st hn z (.inr lo) nx out nt
-
-#print axioms TipAt.keepAt
 
 theorem TipAt.searchMemory (a : TipAt l I H s)
     (st : TipExit l s t v H.top.recs.length lk lab tw) : Traverse.SearchMemory s t := by
@@ -377,8 +367,6 @@ theorem TipAt.searchMemory (a : TipAt l I H s)
   have := st.twinLt i e
   omega
 
-#print axioms TipAt.searchMemory
-
 theorem TipAt.frame_keep (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) {off : Word} (ho : off.toNat < 64)
     (ne : j ≠ H.active ∨ off.toNat ≠ 0) :
@@ -390,7 +378,6 @@ theorem TipAt.frame_keep (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
   have ne' : j ≠ H.active ∨ off.toNat ≠ 0 := ne
   refine a.keepAt st hn _ (by omega) (by rw [e,x]; rcases ne' with h|h <;> omega)
     (.inl (by omega)) (fun i _ => by omega)
-
 
 theorem TipAt.first_word (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) :
@@ -461,8 +448,6 @@ theorem TipAt.regs (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw) :
     (k _ (by decide)).trans r.radix⟩
   rw [st.veto]
   cases tw <;> simp [Heap.tipped,r.veto]
-
-
 
 theorem TipAt.rec_keep (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {j k : ℕ} (lo2 : 2 ≤ j) (hj : j < count l)
@@ -562,7 +547,6 @@ theorem TipAt.chains (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
         have stepA := list_step (l := l) (j := H.active) (by omega)
         refine a.keepAt st hn _ (by omega) nx (.inr (by omega)) (fun i e => by have := tl i e; omega)
 
-
 theorem TipAt.rec_keep0 (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {j k : ℕ} (lo2 : 2 ≤ j) (hj : j < count l)
     (hk : k < capacity l j)
@@ -602,7 +586,6 @@ theorem TipAt.rec_twin (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
   exact r.flag (rec_span hA hk).1 (a.rec_keep0 st hn a.two hA hk (ne' 0 (by decide)))
     (a.rec_keep st hn a.two hA hk 8 (by decide) (ne' 8 (by decide)))
     (a.rec_keep st hn a.two hA hk 16 (by decide) (ne' 16 (by decide))) tw24
-
 
 /-- The new record. -/
 theorem TipAt.new_rec (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
@@ -714,7 +697,6 @@ theorem TipAt.transfer (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
   · intro f hf k hk
     exact (a.source_keep st hn hf hk).trans (a.here.real.triples f hf k hk)
   · exact st.tree.trans a.here.real.tree
-
 
 /-- The tip, logical side: the exit realizes `H.tipped` with the twin found by `firstTwin`, at the
 resume word. -/

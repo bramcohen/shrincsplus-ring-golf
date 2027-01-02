@@ -51,7 +51,5 @@ theorem replace {p : LowRow.Table} (base : LowRow.Certified direct)
   by_cases b : p k.val (i.val+1) = direct k.val (i.val+1)
   · rw [b];exact base k i
   exact h k i b
-#print axioms viaFirst
-#print axioms extend
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedLow

@@ -35,13 +35,11 @@ theorem stages (hi : layer i=0) (hw : realized x seven (load i) w) (target : ord
     congrFun (show pathOf i x b=l from (mem_filter.mp (mem_filter.mp (sub hb)).1).2) u
   exact payAll i x seven u w (l u) d a S hi hw target inj prior cost ha
 
-
 theorem pays (hi : layer i=0) (h : load i ≤ 18) (hw : realized x seven (load i) w)
     (target : ordinaryTarget x seven) :
     ordinaryBill i x seven ≤ Block.total (load i) seven w (lastCurve i) :=
   transfer i x hi h seven w target
     (fun l _ d => perShift i x seven w l d (stages i x seven w hi hw target l d))
 
-#print axioms pays
 end
 end Short2755.Primary.Trio.Track.Sibling

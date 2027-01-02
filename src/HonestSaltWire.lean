@@ -94,9 +94,4 @@ theorem stream_injective {fuel : Nat} (len : fuel ≤ 2^64) (s : MachineState) (
   exact (counters (len.trans (by decide : 2^64 ≤ 2^92))).injective
     (add_left_cancel (message_injective s e))
 
-#print axioms seed_ne
-#print axioms message_injective
-#print axioms stream_eq
-#print axioms stream_index
-#print axioms stream_injective
 end Alias29.Contest.SaltWire

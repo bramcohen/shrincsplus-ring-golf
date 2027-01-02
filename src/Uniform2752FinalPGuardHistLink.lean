@@ -651,31 +651,5 @@ theorem cell11_moment (d : ℕ) :
       (∑ x ∈ range 314, (hist11Count x : ℚ) * ((x : ℚ)/1020)^d) / 6242400 :=
   cell11_law (fun y => y^d)
 
-#print axioms subtotalF0
-#print axioms histUnpackTerm
-#print axioms directionsF
-#print axioms histOriented
-#print axioms pairPack_sum
-#print axioms pairPack_digits
-#print axioms fiber_trunc
-#print axioms diagonal
-#print axioms lonePack_sum
-#print axioms digit_extract
-#print axioms hist10Count_eq
-#print axioms hist20Count_eq
-#print axioms hist11Count_eq
-#print axioms hist10Count_high
-#print axioms histPair_high
-#print axioms passBoth
-#print axioms passLone
-#print axioms pairLaw
-#print axioms loneLaw
-#print axioms fiber
-#print axioms cell10_law
-#print axioms cell20_law
-#print axioms cell11_law
-#print axioms cell10_moment
-#print axioms cell20_moment
-#print axioms cell11_moment
 end
 end Short2755.Primary.RootGame.Alias29.FastPairs

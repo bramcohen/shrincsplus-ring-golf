@@ -75,8 +75,4 @@ theorem Heads.publish (a : Heads s head live ps ends)
     · exact size
     · exact a.bound i
 
-#print axioms Heads.clear
-#print axioms Heads.move
-#print axioms Heads.peer
-#print axioms Heads.publish
 end Alias29.U2752.LogCap.OwnerWalk

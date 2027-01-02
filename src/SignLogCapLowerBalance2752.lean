@@ -63,8 +63,4 @@ theorem tip_pays (valid : Account.Valid l a) (lo : 4 ≤ i) (hi : i < count l)
   · unfold blocksLeft; omega
   all_goals unfold remaining at *; omega
 
-#print axioms phases
-#print axioms Charge.pays
-#print axioms Produced.pays
-#print axioms tip_pays
 end Alias29.U2752.LogHeap.Meter

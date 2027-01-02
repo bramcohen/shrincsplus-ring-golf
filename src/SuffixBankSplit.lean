@@ -74,7 +74,4 @@ theorem Present.divisor {s : MachineState} {base : Nat} (h : Present s base tabl
     rw [Nat.mul_comm _ (2^64)]
     exact Nat.mul_le_mul_right _ ((left l).fits.count _).le)⟩
 
-#print axioms target_eq
-#print axioms decoder
-#print axioms Present.divisor
 end Alias29.U2752.SuffixBank

@@ -160,8 +160,4 @@ theorem signer_firstTip (hp : s.pc = 0x583c) :
     ∃ v k z, Steps Signer.image s k z v ∧ k ≤ z ∧ z ≤ 61078 ∧ First 0x5b40 s v :=
   install_seek TopSeek.signer rfl (signer hp)
 
-#print axioms firstTip
-#print axioms keygen_firstTip
-#print axioms signer_firstTip
-
 end Alias29.U2752.HT3.Frames

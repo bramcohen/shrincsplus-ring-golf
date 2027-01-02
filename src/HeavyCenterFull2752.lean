@@ -46,7 +46,5 @@ theorem center_full (k : Fin 3) (hn : 0 < n) (hj : j < 44) (lo : 12 ≤ j) (z : 
   rw [Frame.first_node] at bound
   simpa only [Node.charge,rootNode,Frame.allowance,Frame.first,one_mul] using bound
 
-#print axioms center_frame
-#print axioms center_full
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

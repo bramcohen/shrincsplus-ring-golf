@@ -60,7 +60,4 @@ theorem ScanAt.marked (d : ScanAt entry tree h mark fs i j s) (adv : Advanced s 
     exact d.target.first.symm | (refine Eq.trans ?_ (adv.keep _ ?_); rfl; decide) |
     exact absurd hr (by decide)
 
-#print axioms ScanAt.again
-#print axioms ScanAt.direct
-#print axioms ScanAt.marked
 end Alias29.U2752.LogCap

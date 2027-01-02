@@ -74,8 +74,6 @@ theorem actualDecode (h : Tagged 7 g w) (hp : Paired.weight g u 7 p ≠ 0) (d : 
   rw [←eq]
   exact classified (h.fit.ready j) (by simpa using (mem_filter.mp m).2.2)
 
-#print axioms actualDecode
-
 theorem muteMin {l : Mask} {f : Fin 4 → Bool} {a : Paired.Labeling l (Fin n)}
     (y : Paired.Choices g u 7 f (Paired.role a)) :
     l.card ≤ (mutedSet (Paired.picked y)).card := by
@@ -157,8 +155,6 @@ theorem compactPanel {incoming first : Bool} (lim : n ≤ 28) (h : Tagged 7 g w)
           (Paired.load p false+Paired.load p true)) :=
   radiusStackBound lim h hp (compactReceipt h.fit.ready)
 
-#print axioms compactPanel
-
 end LatePair
 end Duty
 end
@@ -225,8 +221,6 @@ theorem tenDue : Due PhysicalSum.ChainRim.guide (deck (continuation tenMenus) (o
     exact tenSupport hi h
   intro g h
   exact tenSupport hi (Paired.Duty.Tagged.start ⟨Paired.Duty.fits h,h.ready,h.marks⟩)
-
-#print axioms tenDue
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

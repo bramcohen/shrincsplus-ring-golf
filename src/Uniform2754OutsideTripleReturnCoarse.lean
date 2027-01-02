@@ -65,7 +65,5 @@ theorem pin_coarse (j : ℕ) (k : Fin 3) (v : Names n) (small : j ≤ 27) :
   unfold charge
   simp only [normalize_coarse,avgConst,le_refl]
 
-#print axioms marginal_eq
-#print axioms pin_coarse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Returns

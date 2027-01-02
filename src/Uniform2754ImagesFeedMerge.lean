@@ -19,6 +19,5 @@ theorem feedMerge_ok (b n t cap : ℕ) (l u : List Node) (hl : l.length = cap) (
   rw [a] at e
   rw [feedMerge,show cap+cap = l.length+u.length by omega,e]
   simp only [Option.map_some,drawsNeeded,scan_eq,combine,List.take_take,min_comm]
-#print axioms feedMerge_ok
 end
 end Uniform2754.Calls.Wire.Opening

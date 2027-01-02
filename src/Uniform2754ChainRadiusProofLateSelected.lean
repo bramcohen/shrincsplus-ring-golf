@@ -62,8 +62,6 @@ theorem selectedTotal (u : ℕ) (dom : Paired.History2754Arrival.domain 7 g3)
   exact (spareTotal u dom (by decide) (by decide) (by rw [muted];decide)
     (moreAtZero h ne) pair).le
 
-#print axioms selectedTotal
-
 end LatePair
 end Duty
 end

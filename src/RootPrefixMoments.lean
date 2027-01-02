@@ -78,7 +78,5 @@ theorem pairRow :
       umean (Fin (load i) → Path) (fun v => pair i v j k) := by
   rw [splitRows]
   exact umean_congr (fun v => quadratic i v j k)
-#print axioms meanRow
-#print axioms pairRow
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.Rank

@@ -63,10 +63,5 @@ theorem one_eq (u k E L l m s : ℕ) :
   rw [one, digit_eval _ (P+Q) (fun R => by rw [eval_add, hp, hq]), coeff_add,
     ← digit_eval _ P hp, ← digit_eval _ Q hq, code_digit, code_digit]
 
-#print axioms eval_poly
-#print axioms code_poly
-#print axioms digit_eval
-#print axioms code_digit
-#print axioms one_eq
 end
 end RetainPacked2752.MaskSum

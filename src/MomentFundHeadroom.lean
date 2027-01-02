@@ -15,7 +15,6 @@ open Wide
 namespace Prefix
 open PrefixMean
 
-
 open Gain
 theorem fundedHeadroom {I : Type} [Fintype I] {q : ℕ} (a : Trial I q)
     (w : Row) (r : ℚ) (h : (w,r) ∈ AllRows.rows) (low : 380688 ≤ q)
@@ -49,7 +48,6 @@ theorem fundedHeadroom {I : Type} [Fintype I] {q : ℕ} (a : Trial I q)
       mul_le_mul_of_nonneg_left (composeAt op lo (add_le_add ht (le_refl (2/2^160))) he) (by unfold Primary.allowance; positivity)
     _ = q*(Primary.allowance*Moment.Headroom.costAt w r) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left co (by positivity)
-#print axioms fundedHeadroom
 end Prefix
 end
 end Short2755.Primary.RootGame.CellChoice

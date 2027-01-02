@@ -106,12 +106,6 @@ theorem outputsTip (pool : Pool s) (lo : 2 ≤ j) (hi : j < 824)
     ((readStart t hi).symm.trans (first'.trans first.symm))
     ((readEndAt t hi).symm.trans (same.trans input.last)) (fun _ hx => survivor_slot hx)
 
-#print axioms History.occupied
-#print axioms batchOutputOccupied
-#print axioms readEndAt
-#print axioms outputsOfList
-#print axioms outputsBatch
-#print axioms outputsTip
 end Alias29.U2752.SignerLog.HT3Walk
 
 namespace Alias29.U2752.SignerLog.HT3Walk
@@ -181,5 +175,4 @@ theorem lastRows {s t : MachineState} {g : HT3.Loop.Layout} {m d n : Nat}
     change read t 0x920f0 + 4*i < read t 0x920f4
     omega
 
-#print axioms lastRows
 end Alias29.U2752.SignerLog.HT3Walk

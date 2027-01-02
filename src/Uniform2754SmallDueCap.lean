@@ -43,6 +43,5 @@ theorem majorize (x : Bits 4) (nn : ∀ i j, 0 ≤ V i j)
       exact mul_nonneg (nonnegAvg _) (nn _ _)
     unfold basePrice;split <;> positivity
   exact le_rfl
-#print axioms majorize
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty

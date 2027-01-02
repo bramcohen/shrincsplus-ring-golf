@@ -128,6 +128,4 @@ theorem consume {a : BitVec 256} {radix : Word} (hp : s.pc = 6996)
     simp only [Result.toState_getReg,loadReply.res,RegFile.get,E.eval,BinOp.eval,mid,hi,r]
     rfl
 
-#print axioms Run.trans
-#print axioms consume
 end Alias29.U2752.Verifier.Unary

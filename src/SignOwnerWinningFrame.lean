@@ -86,8 +86,4 @@ theorem Retains.triple (keep : Retains s t) (i : Nat) (hi : i < 180) :
   unfold MachineState.getMem at low equal
   rw [PackValue.triple,PackValue.triple,low,equal 8 (by decide),equal 16 (by decide)]
 
-#print axioms Last.retains
-#print axioms Retains.records
-#print axioms Retains.header
-#print axioms Retains.triple
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch

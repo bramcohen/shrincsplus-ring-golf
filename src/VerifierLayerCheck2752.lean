@@ -89,7 +89,4 @@ theorem advance (d : Decoded s t l x v) (q : quotient s l < fieldRadix l)
     exact (p.mem _ (by intro e; rw [e] at lo; contradiction)
       (by intro e; rw [e] at lo; contradiction)).trans (d.word i)
 
-#print axioms rejectHigh
-#print axioms rejectCoverage
-#print axioms advance
 end Alias29.U2752.Verifier.LayerCheck

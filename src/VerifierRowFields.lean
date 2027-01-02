@@ -55,6 +55,4 @@ theorem mark_of_record {s : MachineState} {i v : Nat}
   · rw [Nat.mod_eq_of_lt h]
     exact hi
 
-#print axioms metadata
-#print axioms mark_of_record
 end Alias29.U2752.Verifier.RingSibling

@@ -47,7 +47,5 @@ theorem breachEq (u k : ℕ) (b : Fin 11) (d : Fin 4) (C : RowCost H)
   have pay : paid false m = true := by simp [paid,nonempty_iff_ne_empty.mpr (mem_erase.mp hm).1]
   rw [pay]
   rfl
-#print axioms breachEq
-#print axioms chargeKept
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty

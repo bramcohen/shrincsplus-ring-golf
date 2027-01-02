@@ -46,6 +46,5 @@ theorem odds_scale (P : Point) (m : Mask (Fin 512)) :
       Fintype.card _root_.Alias29.U2754.DigestP.Ticket / 2^256)
   ring
 
-#print axioms odds_scale
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754P

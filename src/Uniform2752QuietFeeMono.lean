@@ -44,6 +44,5 @@ theorem fee_mono {b x y : ℚ} (hb : 0 ≤ b) (hx : 0 ≤ x) (hxy : x ≤ y) : f
         rw [min_eq_right h1, min_eq_right h2]
         linarith
 
-#print axioms fee_mono
 end
 end Short2755.Primary.RootGame.Moment

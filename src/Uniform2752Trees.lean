@@ -143,8 +143,4 @@ theorem charges_le (i : Fin 3) : (ht i).scarcity ≤ 255 := by
   rw [(counts i).1]
   fin_cases i <;> decide
 
-#print axioms valid_ht
-#print axioms counts
-#print axioms levels_certified
-#print axioms charge_bound
 end Uniform2752.Trees

@@ -18,5 +18,4 @@ theorem evaluated_hash_step {image : Image} {s : MachineState} (hash : Hash) (fu
   simp only [evalWithAnswerFn_bind, evalWithAnswerFn_map]
   all_goals rfl
 
-#print axioms evaluated_hash_step
 end ShrincsGolfCandidate.M167_2832.Machine.Rv

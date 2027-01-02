@@ -101,7 +101,6 @@ theorem wholeConditional (nn : ∀ a, 0 ≤ W a) {Q : ℚ} (P : WholeBudget k t 
     rw [if_pos hx]
   exact ite_nonneg (nn a) le_rfl
 
-
 open Function
 private theorem unused {S : Finset (Fin n)} {L : History n} (ok : Available S L)
     {i : Fin n} (hi : i ∈ S) : ∀ z ∈ L, z.2 ≠ i := by
@@ -135,7 +134,6 @@ theorem localized {S : Finset (Fin n)} {L : History n} (ok : Available S L)
   · simpa only [extn,stable,h,and_true,if_true] using rate a
   simp only [extn,stable,h,and_false,if_false,sum_const_zero,mul_zero,le_refl]
 
-
 theorem groupedRepair (nn : ∀ a,0 ≤ W a)
     (rates : ∀ i, ∀ e ∈ short, Local k t r W i e ((mult e:ℚ)/2047))
     (ht : t<44) (hn : n ≤ 28) :
@@ -156,6 +154,5 @@ theorem groupedRepair (nn : ∀ a,0 ≤ W a)
   rw [←init]
   exact wholeConditional nn P le_rfl ht hn
 
-#print axioms groupedRepair
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Future

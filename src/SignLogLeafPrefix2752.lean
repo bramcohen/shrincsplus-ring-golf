@@ -115,6 +115,4 @@ theorem build_prefix (h : Hash) (pc : s.pc = base l) (sp : s.getReg .x2 = 0x18d0
     rw [start] at first
     exact ⟨v,w,ready,group,first,middle,(linked_part iw r z).2,keep,stored.values,stored.marks⟩
 
-#print axioms Inside.no_stop
-#print axioms build_prefix
 end Alias29.U2752.SignerLog.Leaf

@@ -82,5 +82,4 @@ theorem rankCount_eq (b fail : ℕ) (l : List ℕ) :
   rw [below_eq, dates_and, dates_or]
   rfl
 
-#print axioms rankCount_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

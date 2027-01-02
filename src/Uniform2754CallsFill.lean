@@ -71,7 +71,6 @@ theorem column {f : A → I → V} (h : Fair f) :
     Fair (fun p : A × (J → V) => fill e (f p.1) p.2) :=
   (h.prod (g:=@id (J → V)) (fun _ => rfl)).comp (extend e)
 
-#print axioms column
 end Fair
 end
 end Uniform2754.Calls

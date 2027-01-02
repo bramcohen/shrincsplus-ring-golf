@@ -174,10 +174,4 @@ theorem Landed.store (out : Landed h l u s t) (data : FirstSlot l t) :
     TopTwins.Layout (stored t (codeBase l)) 0 :=
   (out.vacant data).store
 
-#print axioms Vacant.store_mem
-#print axioms Vacant.store
-#print axioms Landed.firstSlot
-#print axioms Landed.store_mem
-#print axioms Landed.store
-
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip

@@ -92,5 +92,4 @@ theorem Resumed.parent (r : Resumed h q s t) (f : FreshPair h t) :
     keep.regs.trans write.regs (fun _ h => h) (fun _ h => h),store,
     fun x ne => (write.keep x (by rw [addr]; exact ne)).trans (congrFun keep.mem x)⟩
 
-#print axioms Resumed.parent
 end Alias29.U2752.Signer.Scan.Stores.Owner

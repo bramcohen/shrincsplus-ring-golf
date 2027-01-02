@@ -91,7 +91,6 @@ theorem Observations.rank_ok (obs : Observations k x y a)
         rw [Path.follows] at eq
         exact (stepDiff _ _ eq).elim
 
-#print axioms Observations.rank_ok
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

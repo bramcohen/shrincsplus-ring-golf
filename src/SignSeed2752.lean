@@ -194,15 +194,4 @@ theorem Ready.saved (r : Ready entry h s t) (lim : Coordinates.Limits s) :
     Saved entry h t :=
   ⟨r.message, r.lo, r.hi, r.limits lim⟩
 
-#print axioms call
-#print axioms setup
-#print axioms ready
-#print axioms fixed
-#print axioms piece
-#print axioms execute
-#print axioms Ready.counters
-#print axioms Ready.tokens
-#print axioms Ready.table
-#print axioms Ready.bitmap
-#print axioms Ready.saved
 end Alias29.U2752.Signer.Scan.Seed

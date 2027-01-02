@@ -9,17 +9,12 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed.Ending
 open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 variable {u c : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window}
 
-
-
-
 variable {Y : Pay}
-
 
 open _root_.Alias29
 theorem sharedBits (hb : 8 ≤ b.val) (c k : ℕ) (p : Bool → ℕ) (R : ℕ) (i flag neg : Bool) :
@@ -59,7 +54,6 @@ theorem sharedBits (hb : 8 ≤ b.val) (c k : ℕ) (p : Bool → ℕ) (R : ℕ) (
     readily,spanCount,Paired.selected,Paths.cnt,Paths.chunk,hp,ht,hc,hr]
   <;> rfl
 
-#print axioms sharedBits
 end Mixed.Ending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

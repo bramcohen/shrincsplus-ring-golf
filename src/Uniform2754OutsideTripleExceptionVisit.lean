@@ -115,6 +115,5 @@ theorem denseMany (nn : ∀ a,0 ≤ W a) (free : Finset (Fin n))
     exact z.le
   exact le_rfl
 
-#print axioms denseMany
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair

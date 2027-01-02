@@ -10,13 +10,6 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 open Polynomial _root_.Uniform2754.ChainRimPack
 
-
-
-
-
-
-
-
 theorem countedSame {b c : ℕ} (h : radix b = radix c) (l : Paths.lookup b = Paths.lookup c)
     (e : Paths.cap b = Paths.cap c) (t : Fin 4 → ℕ) (r : Run) :
     quickCount b t r = quickCount c t r := by

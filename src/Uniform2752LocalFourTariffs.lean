@@ -59,7 +59,6 @@ theorem tariffRow1 {u n : ℕ} {d : Fin 4} {m : Mask} {g : H → Status} {r : H 
   apply (fineOK _ _ _ _ _ _).mono
   intro b hb
   exact (sup x t a b ⟨ha,hb⟩).2
-#print axioms tariffRow1
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

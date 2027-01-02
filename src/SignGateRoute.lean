@@ -81,9 +81,4 @@ theorem Ready.segment (r : Ready entry h i s) (target : TargetReady s mark) :
   rintro u rfl
   exact .steps tail (.next ⟨pc, f, mem⟩)
 
-#print axioms Frame.ready
-#print axioms Frame.advance_ready
-#print axioms Ready.route
-#print axioms Ready.compare
-#print axioms Ready.segment
 end Alias29.U2752.Signer.Scan

@@ -83,10 +83,5 @@ theorem EndRead.after (a : EndRead s d Z) (hd : d < chains l)
   rw [BitVec.add_zero] at e
   exact ⟨e.trans a.low,(eq 8 (by decide)).trans a.middle,(eq 16 (by decide)).trans a.high⟩
 
-#print axioms SavedRuns
-
-#print axioms MarkLaw.body
-#print axioms SavedRuns.after
-#print axioms EndRead.after
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 end

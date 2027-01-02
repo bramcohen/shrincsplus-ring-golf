@@ -32,7 +32,4 @@ theorem packed_metered (sk : SecretKey) (m : Message) (h : Hash) :
       (Signer.Entry.treeState (tailEntry sk m)) 609051 7299987591 :=
   packed_of_price (sk := sk) (m := m) (common_price sk m h) (fun _ pc => pc)
 
-#print axioms tree_price
-#print axioms common_price
-#print axioms packed_metered
 end Alias29.U2752.LogCap.BootProof

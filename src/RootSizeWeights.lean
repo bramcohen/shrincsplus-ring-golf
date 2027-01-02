@@ -14,5 +14,4 @@ theorem trioInputs :
     Cells.weight Windows.G 6 ≤ 1435507050 ∧
     Cells.weight Windows.G 7 ≤ 821176169 ∧
     Cells.weight Windows.G 8 ≤ 443653346 := by decide +kernel
-#print axioms trioInputs
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.ActiveCert

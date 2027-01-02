@@ -70,7 +70,4 @@ theorem after_seek (go : Again h l s t) (pass : s.getReg .x7 = 0) :
     t.pc = (parent l).seek ∧ t.getReg .x7 = 0 :=
   ⟨go.next.pc.trans (if_pos pass), (congrArg Snapshot.pass go.done.snapshot).trans pass⟩
 
-#print axioms after_bank
-#print axioms after_suffix
-#print axioms after_seek
 end Alias29.U2752.LogHeap.Meter

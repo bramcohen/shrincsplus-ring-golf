@@ -122,6 +122,5 @@ theorem flat_le (E : X → X → Prop) (b : X → ℚ) (e : X → X → ℚ)
     simpa only [one_mul] using v.step_le (flat E b v.edge vs)
       (matchingSum vs.reverse (plain b)) 1 (by simpa only [one_mul] using h) R
 
-#print axioms flat_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

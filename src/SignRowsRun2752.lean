@@ -99,9 +99,4 @@ theorem replay {α : Type} {S : Set Query} {hp hq : Hash} {op oq : OracleComp Ha
   subst same
   exact (within_agree e op wq).1.symm
 
-#print axioms within_agree
-#print axioms within_bind
-#print axioms reads_of_within
-#print axioms replay
-
 end Uniform2752.SignRows

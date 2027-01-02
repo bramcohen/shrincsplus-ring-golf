@@ -11,17 +11,12 @@ open Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered
 variable {n u : ℕ} {b : Fin 11} {g : Fin n → Status}
     {f : Bits 4} {w : Window} {m : Mask} {l : Labeling m (Fin n)}
 
-
-
 variable {k : Fin 3} {p : Fin 44} {Y : Pay}
-
-
 
 open Census.Packed
 
 namespace Invoice
 open Census (Group Tick)
-
 
 theorem Cert.matrixBill (H : Cert p b) {M : Matrix} (ok : Audited p M) (hi : n≤28)
     (w : Window) :
@@ -44,9 +39,6 @@ theorem Cert.jobBill (H : Cert p b) {M : Matrix} (ok : Audited p M) (hi : n≤28
       (bill (job p M n r) (denominator n)) := by
   rw [jobEq H ok]
   exact H.packedBill hi hw
-
-#print axioms Cert.matrixBill
-#print axioms Cert.jobBill
 
 end Invoice
 end

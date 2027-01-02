@@ -214,6 +214,4 @@ theorem to_seek (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
   obtain ⟨t,run,seek,_,more⟩ := to_seek_installed pc base height
   exact ⟨t,run,seek,more⟩
 
-#print axioms to_seek
-#print axioms invalid_height
 end Alias29.U2752.Signer.Scan.Stores.Owner

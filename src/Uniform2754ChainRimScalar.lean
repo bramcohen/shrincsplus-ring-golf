@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 variable {J : Type} [Fintype J] [DecidableEq J] {q d e r : ℕ}
 
 variable {D N : Type} [Fintype D] [DecidableEq D] [DecidableEq N]
@@ -67,6 +66,5 @@ theorem scalar (U : Finset N) (V : Finset D) (m : D ↪ N) (k : N ↪ J)
   rw [Finset.prod_comm]
   exact Finset.prod_congr rfl fun d hd => by rw [prod_ite_eq,if_pos (inPool d hd)]
 
-#print axioms scalar
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

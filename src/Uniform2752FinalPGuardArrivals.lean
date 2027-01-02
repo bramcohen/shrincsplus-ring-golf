@@ -169,10 +169,4 @@ theorem feeConvArrivals (x : Site) (p : H → ℚ) (hp : ∀ h, 0 ≤ p h ∧ p 
 
 end Close
 
-#print axioms foldRun
-#print axioms arrivalsRun
-#print axioms guardNumRun
-#print axioms runPerm
-#print axioms feeConvArrivals
-
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

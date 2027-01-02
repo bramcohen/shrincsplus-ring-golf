@@ -81,10 +81,6 @@ theorem columns_eq (xs : Batch Marked) :
   simp only [firstMix,nextMix,tabulateB_eq,emitB_eq,columnCost,terminalNat,
     Finset.mul_sum,mul_assoc]
 
-#print axioms tabulateB_eq
-#print axioms emitB_eq
-#print axioms value_sumB
-#print axioms columns_eq
 end FoldFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Retain2752

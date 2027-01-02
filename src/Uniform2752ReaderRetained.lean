@@ -89,7 +89,6 @@ theorem trialStep_mean {sz : Sizes} (pg : Programs sz) (player : Adversary sz)
       (fun z => reward_nonneg pg player Q D bad sk _), umean_eq_expect]
   rfl
 
-
 def failed (s : Submission) (D : Finset Query) (sk : SecretKey) (g : ↥D → BitVec 256) : Prop :=
   ¬ ∀ msg : Message, (evalWithAnswerFn (extend D ∅ g) (s.honest sk msg)).success = true
 

@@ -55,8 +55,6 @@ theorem run_induction (d : ℕ) (R : ℕ → PartialPage → Prop)
     rw [run, remember_eq]
     exact step d (Nat.lt_succ_self _) _ (ih fun j hj => step j (Nat.lt_succ_of_lt hj))
 
-#print axioms run_induction
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Roll
 
@@ -90,9 +88,6 @@ theorem checkRun (d : ℕ) (hd : d ≤ b.val) :
     (a _ (by omega)) (z _ (by omega)) (raiseOK ix) bits
   rw [runSheet]
   exact padOK step 0
-
-#print axioms checkBatched
-#print axioms checkRun
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sparse.Roll

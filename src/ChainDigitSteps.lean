@@ -170,8 +170,4 @@ theorem leave (hc : CodeAt im base code) (hs : Inv o base p st 0 x s) :
     ⟨⟨out.regs,out.mem⟩,⟨out.lo,out.mid,out.hi⟩,
       congrArg (· &&& ~~~1#64) (out.regs .x1 (by decide))⟩⟩
 
-#print axioms enter
-#print axioms test
-#print axioms back
-#print axioms leave
 end Alias29.U2752.ChainDigit

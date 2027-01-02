@@ -51,7 +51,5 @@ theorem clipped : umean (Hist i) (fun H => price (obs i H)) ≤ umean (Hist i) (
   have h : 0 ≤ obs i H := umean_nonneg (RootPrice.nn _ _)
   simpa using optimal h
 
-#print axioms bound
-#print axioms clipped
 end
 end Short2755.Primary.Grid.Join.CoverageSplit.Ledger.Terminal.ActiveCert

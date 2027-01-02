@@ -30,7 +30,6 @@ theorem run_dual (r : Row) (cut : ℕ) (A : Finset (Cell n)) :
       exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (run_pay r cut t) (b.nn _ ht))
   simpa only [set_end,b.finish] using go (r.last+1) le_rfl
 
-
 variable {j : ℕ}
 def paid (r : Row) (cut : ℕ) (z : Cell n) : ℚ :=
   CensusIndex.read (CensusIndex.index r (run r cut (r.last+1)).1) (jointKey z)
@@ -52,10 +51,6 @@ theorem run_loss (k : Fin 3) (hn : 0 < n) (hj : j < 44) (lo : 12 ≤ j) (cut : �
   simp only [paid_eq,loss]
   exact (set_initial k hn hj lo A).trans (run_dual _ cut A)
 
-
-#print axioms run_dual
-#print axioms paid_eq
-#print axioms run_loss
 end ClosePool.Stream
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

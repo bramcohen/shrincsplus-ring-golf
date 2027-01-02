@@ -100,6 +100,5 @@ theorem short_acquire (S J : Finset X) (w : X → ℚ) (k : ℕ) (r : ℚ) (h : 
     have hs : J ∪ U ⊆ S := union_subset h ((sub U hu).trans sdiff_subset)
     rw [if_pos subset_union_left,shortCoeff,if_pos hs,exact_scale]
 
-#print axioms short_acquire
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

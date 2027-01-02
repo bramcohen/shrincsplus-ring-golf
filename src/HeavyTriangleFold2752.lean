@@ -38,7 +38,6 @@ theorem scan_eq {B : ℕ} (xs : List Mix) (ok : ∀ m ∈ xs, m.small)
     simp only [Mix.lane,id_eq]
     ring
 
-#print axioms scan_eq
 end Packed.Triangle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

@@ -89,6 +89,5 @@ theorem onlySeam (h : frontKey 8 x = frontKey 8 y) (ne : frontKey 2 x ≠ frontK
   unfold frontKey at h ne
   simp only [Prod.mk.injEq] at h
   exact ne (Prod.ext h.1 (Prod.ext h.2.1 v))
-#print axioms onlySeam
 end
 end Short2755.Primary.TrioCross

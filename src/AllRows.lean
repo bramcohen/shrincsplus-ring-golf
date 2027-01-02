@@ -27,7 +27,6 @@ theorem ratios (w : Row) (r : ℚ) (h : (w,r) ∈ rows) :
     (∀ i : Fin 53, RootInactive.weight w i ≤ r * RootInactive.weight tightG i) := by
   simp only [rows,List.mem_cons,List.not_mem_nil,or_false,Prod.mk.injEq] at h
   rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide +kernel
-#print axioms ratios
 end
 end Short2755.Primary.RootGame.AllRows
 namespace Short2755.Primary.RootGame.AllRows
@@ -77,7 +76,6 @@ theorem propagate (z : Row → ℚ) (hz : compatible z)
       have hd := (repricing .equal).1
       exact add_nonneg (sub_nonneg.mpr (min_le_left _ _)) (div_nonneg (sq_nonneg _) (by positivity))
     exact (move price nn).trans ((mul_le_mul_of_nonneg_left hp nr).trans cp)
-#print axioms propagate
 end
 end Short2755.Primary.RootGame.AllRows
 namespace Short2755.Primary.RootGame.AllRows
@@ -145,7 +143,6 @@ theorem viaEnvelope (z : Row → ℚ) (hz : compatible z)
   apply (add_le_add (compare h price nn) (hz w r h)).trans
   rw [←mul_add]
   exact (mul_le_mul_of_nonneg_left hp (zero_le_one.trans hr)).trans cp
-#print axioms viaEnvelope
 end
 end Short2755.Primary.RootGame.AllRows
 namespace Short2755.Primary.RootGame.AllRows
@@ -208,8 +205,6 @@ theorem one (F : Frozen) (f : P → Choice → ℚ) (n : ℕ) (s : Offer.State) 
 theorem step (F : Frozen) (n : ℕ) (f : P → Choice → ℚ) :
     CountCert.play F f n = umean (Fin n → Digest) (fun t =>
       pay (Function.uncurry f) (takeOne F n {} t)) := umean_congr (one F f n {})
-#print axioms execute
-#print axioms step
 end
 end Short2755.Primary.RootGame.AllRows
 namespace Short2755.Primary.RootGame.AllRows
@@ -277,7 +272,6 @@ theorem marginal : Assemble.scanMarginal (CountCert.scans ν bad F o) w
     (successful ν bad F o w) (readout F w) := by
   intro g
   rw [successful,CountCert.posteriorEv,unconditioned ν bad F o w,mass ν bad F o]
-#print axioms marginal
 end
 end Short2755.Primary.RootGame.AllRows
 namespace Short2755.Primary.RootGame.AllRows
@@ -321,8 +315,6 @@ theorem finish (q : ℕ) (lo : 761376 ≤ q) (hi : q ≤ 2^127) (p : ℚ)
   rw [e]
   exact extended ν bad F o w κ
 
-#print axioms extended
-#print axioms finish
 end
 end Short2755.Primary.RootGame.AllRows
 namespace Short2755.Primary.RootGame.AllRows
@@ -352,7 +344,6 @@ theorem combined (z : Row → ℚ)
   apply le_trans _ pay
   rw [show both tightG price + z tightG = rest z + three price by unfold rest; abel]
   exact add_le_add le_rfl trio
-#print axioms combined
 end
 end Short2755.Primary.RootGame.AllRows
 
@@ -385,7 +376,6 @@ theorem fromContacts (z : Row → ℚ)
   have add (x y u v : ℚ) (hs : x + u + v ≤ 8516/10^6) (hd : y ≤ 1933/10^6) :
       x + (y + u + v) ≤ 10449/10^6 := by linarith
   exact add _ _ _ _ remaining (threeDiagonals a b c)
-#print axioms fromContacts
 end
 end Short2755.Primary.RootGame.AllRows
 
@@ -439,7 +429,5 @@ theorem thirteen (z : Row → ℚ) (pos : ∀ w ∈ tightTable, 0 ≤ z w) (hz :
       (∑ i ∈ range13, cheap i) ≤ 10449/10^6) : Targets z :=
   flexible range13 (fun i h => (range13width i h).1) z pos hz hm pool
 
-#print axioms contactsCheap
-#print axioms thirteen
 end
 end Short2755.Primary.RootGame.AllRows

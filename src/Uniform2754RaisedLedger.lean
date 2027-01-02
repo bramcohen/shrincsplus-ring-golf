@@ -70,9 +70,5 @@ theorem screenedTotal (choose : Ordinary2754.Guide) {x y deep : ℚ}
   · subst q; exact replay17
   exact l q lo hi a
 
-#print axioms screenedTotal
-#print axioms fallbackScreened
-#print axioms combinedScreened
-#print axioms forecastScreened
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ledger2754

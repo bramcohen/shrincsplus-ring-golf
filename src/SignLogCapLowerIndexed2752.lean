@@ -60,6 +60,4 @@ theorem Arena.indexed_save (base : Arena l a s) (data : TopHash.Parsed s t ans x
   rw [slot] at tag
   exact ⟨_,_,run,bound,_,_,_,out,.inr ⟨pos,write,done,inside,⟨i,keep.trans tag⟩,arena⟩⟩
 
-#print axioms Arena.hash
-#print axioms Arena.indexed_save
 end Alias29.U2752.LogHeap.Meter

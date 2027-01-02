@@ -205,6 +205,4 @@ theorem dpFull_eq (k h : Nat) : dpFull k h = full book8 k h := by
   · next h => exact fullGridEq h
   · rfl
 
-#print axioms dpSecond_eq
-#print axioms dpFull_eq
 end Alias29.FastEnd

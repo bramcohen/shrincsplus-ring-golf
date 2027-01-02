@@ -88,7 +88,6 @@ theorem surfaceBound {w : Window} {E L : ℕ} {freq : Code → ℕ}
   simp only [pooled,surfaceBill,eb,ea]
   exact sum_le_sum fun s _ => ownerLanes _ (upperProfile n d w E L) _ _ _ _ ha
 
-#print axioms surfaceBound
 end Joint
 end LatePair
 end Duty

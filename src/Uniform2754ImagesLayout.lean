@@ -21,6 +21,4 @@ theorem count : Fintype.card Packet ≤ 4*2^40 := by
 theorem tailSize : ∀ l : Fin 4,
     grpLeaves l.val (nGrps l.val - 1) = ![8,8,8,4] l := by decide +kernel
 
-#print axioms count
-#print axioms tailSize
 end Alias29.U2754.Images

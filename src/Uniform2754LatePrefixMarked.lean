@@ -54,7 +54,6 @@ theorem marked_thinning (H : Fin n → Ticket → Prop) (K : Finset (Fin n))
   rw [←List.sum_toFinset _ List.nodup_range,List.toFinset_range]
   simp only [choose_eq]
 
-#print axioms marked_thinning
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

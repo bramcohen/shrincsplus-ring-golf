@@ -12,16 +12,9 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
 
-
-
-
-
 namespace MenuDP
-
-
 
 abbrev Tickets := ℕ → ℕ → ℕ → ℕ
 def factor (n s : ℕ) : ℚ := (1024 * (precision:ℚ))^n * 2048^s

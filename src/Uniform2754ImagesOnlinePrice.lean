@@ -29,6 +29,5 @@ theorem onlinePrice (hx : Unread w p x) (hr : Unread w p r)
     (𝔼 t, payment (onlineAt w p x r t).1 (extra t) (onlineAt w p x r t).2 s u) ≤
       (Sharp.charge w u : ℝ) := by
   simpa using (onlineLaw w p x r hx hr).sharp extra (fun t _ => he t) hs hc hu
-#print axioms onlinePrice
 end
 end Uniform2754.Calls.Wire.Opening

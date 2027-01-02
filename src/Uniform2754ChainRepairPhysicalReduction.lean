@@ -11,7 +11,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Forest.Physical
 open Return.OrbitBill
 variable {g : List Tile} {j : ℕ} {y : Ticket}
@@ -71,7 +70,6 @@ theorem filteredPrice (hi : j<44) (m : Fin 9) (small : m.val<8 ∨ 35≤j) :
     exact exactRoles y b both _ w (by unfold span;omega)
   intro y g hg
   exact (roleCeiling k y j hi g).trans_eq (drawEq (mem_filter.mp hg).2.1 hi)
-#print axioms filteredPrice
 end Forest.Physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

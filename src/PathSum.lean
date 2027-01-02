@@ -71,5 +71,4 @@ theorem pathBound (k : ℕ) (ps : List Path) (root : Path → ℚ)
     exact add_le_add (power k p.pos (positive p (by simp)) (upper p (by simp)))
       (ih (fun x hx => positive x (List.mem_cons_of_mem _ hx))
         (fun x hx => upper x (List.mem_cons_of_mem _ hx)))
-#print axioms pathBound
 end Short2755.Primary.Shared

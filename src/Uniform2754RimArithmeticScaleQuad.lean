@@ -62,5 +62,4 @@ theorem side_reduce {H : ℕ} (B : Bank H) (K : Bank (H-2)) (u : Cut)
   rw [← affine_eq B K u g0 (fun p => g1 (bits p)),affine,linearMasks,eval_compress,eval_masks]
   rw [retain _ _ (fun p => g1 (bits p))]
 
-#print axioms quad_reduce
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool

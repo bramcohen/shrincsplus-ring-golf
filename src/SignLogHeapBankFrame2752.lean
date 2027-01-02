@@ -93,15 +93,4 @@ theorem LazyJoin.poolBanks (x : LazyJoin m h s t u (addr j) up d l r n)
     (slot : d.toNat + 32 ≤ Group.Lazy.base i + 32 * Frames.capacity i) :
     BankFrame s u := x.banks hj (bank_pool hi slot)
 
-#print axioms bank_node
-#print axioms bank_cursor
-#print axioms bank_first
-#print axioms bank_twins
-#print axioms bank_inserted
-#print axioms bank_step
-#print axioms bank_descend
-#print axioms EmptyUpdate.banks
-#print axioms LazyJoin.banks
-#print axioms bank_pool
-#print axioms LazyJoin.poolBanks
 end Alias29.U2752.HT3.Launch

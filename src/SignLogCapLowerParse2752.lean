@@ -43,7 +43,6 @@ private theorem tail_run (pc : s.pc = finalPC l) (ans : Answer s a) :
     cases l <;> rfl
   all_goals cases l <;> rfl
 
-
 theorem parse (pc : s.pc = finalPC l) (ans : Answer s a) :
     ∃ t, Steps SignerLog.image s 13 16 t ∧ Parsed l t a ∧ Frame s t := by
   obtain ⟨u,st,here,r,f,z,amount⟩ := tail_run pc ans
@@ -73,7 +72,6 @@ theorem parse (pc : s.pc = finalPC l) (ans : Answer s a) :
       w1,w2,shift,r.radix,off]
     rfl
 
-
 private theorem extra_at (more : l ≠ .ht0) :
     CodeAt SignerLog.image (tipPC l + 124) secondCode := by
   cases l <;> first | exact (more rfl).elim | exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
@@ -90,6 +88,4 @@ theorem second_call (more : l ≠ .ht0) (pc : s.pc = tipPC l + 124) (ans : Answe
   exact ⟨symRun_sound exec (extra_at more) s pc ok,
     symRun_ecall exec (extra_at more) s ok rfl,op.mode,op.valid,op.input⟩
 
-#print axioms parse
-#print axioms second_call
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.Tip.Meter

@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 def valueAt (xs : List Half) (r : ℚ) :=
   (xs.map (fun p => 1 + p.1*r + p.2*r)).prod
 
@@ -64,6 +63,5 @@ theorem truncate (xs : List Half) (h : Safe xs) (F : ℕ → ℕ → ℚ)
   rw [runAdd,atScale] at ri
   simpa using ri
 
-#print axioms truncate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

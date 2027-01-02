@@ -49,7 +49,6 @@ theorem gridPay22 (W : FullGrid) (paid : DegreePaid W)
   (panelByCell (i:=0) (d:=0) (incoming:=false) (first:=false) (by decide) h hp
     (fullProfile (LatePair.possible h hp 0) paid)).trans (gridEndBill _ _ _ _)
 
-#print axioms gridPay22
 end Joint
 end LatePair
 end Duty

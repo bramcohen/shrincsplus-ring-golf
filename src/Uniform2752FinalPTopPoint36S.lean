@@ -77,7 +77,5 @@ theorem witnessed_point2752_36cS {P : Reentry.Plan} (cert : Reentry.Certified P)
   witnessed_point2752_at92S keys fail pay Q actual Fpt36 validAtOff_point2752_36 (by norm_num) (by norm_num)
     cert total hd hm hr hh quoteDiag cellDiag c hcol (fun w => by rw [Fpt36_eq]; exact hc) low e
 
-#print axioms witnessed_point2752_at92S
-#print axioms witnessed_point2752_36cS
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P

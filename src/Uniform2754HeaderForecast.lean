@@ -57,6 +57,5 @@ theorem header_forecast {I K : Type} [Fintype I] [Fintype K]
   · exact sum_le_sum fun j _ => header_at (m k) (t k) j _
   rw [Reweighted.group]
   exact extra_total w hw (m k)
-#print axioms header_forecast
 end
 end Short2755.Primary.RootGame.Alias29.Draw2754

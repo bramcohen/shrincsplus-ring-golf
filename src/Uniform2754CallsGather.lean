@@ -42,6 +42,5 @@ def gather {n : ℕ} (D : Fin n → K → Prop) (x : ∀ i, Reader K V A (D i))
       | zero => rfl
       | succ i => simp [e,t,Fin.consEquiv]
 
-#print axioms gather
 end
 end Uniform2754.Calls.Reader

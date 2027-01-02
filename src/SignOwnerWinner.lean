@@ -90,6 +90,4 @@ theorem finish_with_winner {s : MachineState} (w : Ready h s) (ctrl : Control h 
 termination_by (count s).toNat
 decreasing_by omega
 
-#print axioms finish_with_winner
-#print axioms Pass.winner
 end Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Batch

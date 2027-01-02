@@ -52,6 +52,5 @@ theorem physical_counts (k : Fin 3) (q : ℕ) : Counts k (physical k q) := by
     obtain ⟨j,hj,e⟩ := ha.2
     exact necessary_resolution e (mem_Ico.mp hj).1 b
 
-#print axioms physical_counts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.MiddleBand

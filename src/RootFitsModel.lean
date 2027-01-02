@@ -99,8 +99,5 @@ theorem nonnegative (j : J) (i : K × Sample J) : 0 ≤ score L j i := by
   split
   · apply valueNN
   · exact le_rfl
-#print axioms raw
-#print axioms clipped
-#print axioms aggregate
 end
 end Short2755.Primary.RootGame.FitsCert

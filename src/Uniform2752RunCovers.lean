@@ -36,6 +36,5 @@ theorem Covers.run (ok : Covers J s n fs x locked) (h : Hash) : RunCovers J s n 
   ⟨ok.seed_ok, fun p pick q hq =>
     ok.reads p pick q (Uniform2752.Asked.calls_subset_footprint h _ q hq)⟩
 
-#print axioms Covers.run
 end
 end Uniform2752.Refresh

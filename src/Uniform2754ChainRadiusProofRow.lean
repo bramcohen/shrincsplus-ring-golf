@@ -59,7 +59,6 @@ theorem payFirst (u : ℕ) :
   norm_num [PairMenu.quote] at A B
   linarith
 
-#print axioms payFirst
 end Pilot
 end Duty
 end

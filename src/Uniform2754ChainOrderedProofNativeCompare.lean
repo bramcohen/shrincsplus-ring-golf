@@ -14,7 +14,6 @@ open _root_.Short2755.Primary.RootGame.Alias29 (Site)
 namespace Census
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Uniform2754.HighSource
 open Reentry.Paired Reentry.Paired.Forest
 
@@ -70,7 +69,6 @@ theorem compareFold {I : Type} [DecidableEq I] (H : Finset I) (a b : I → Rates
         evaluate (r ::ₘ s) F=addEntry r (evaluate s F) := by simp [evaluate]
     rw [step,step]
     exact nextCompare (c l) (pn l) nn (prod_nonneg fun t _ => un t) ih d i j
-#print axioms compareFold
 
 def line (p : Fin 44) (d : ℕ) (V : Multiset Rates) :=
   evaluate V (coefficient p d) d 0 0
@@ -93,7 +91,6 @@ theorem lateLine (p : Fin 44) (lo : 40≤p.val) (d : ℕ) (B : Multiset Rates) :
   simp only [show ¬p.val<40 by omega,show ¬p.val<36 by omega,if_false]
   exact linearEval _ (fun g : List Tile => (d.factorial:ℚ)*Reentry.Uniform2754.HighSource.sizeFactor g.length)
     (Close.ending p) B _ _ _
-#print axioms lateLine
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

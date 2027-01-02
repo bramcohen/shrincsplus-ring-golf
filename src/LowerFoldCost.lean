@@ -42,6 +42,4 @@ theorem totals (l : Layer) :
         (fun _ hi => (exact_price l hi).2) 0 9 le_rfl]
   cases l <;> decide +kernel
 
-#print axioms exact_price
-#print axioms totals
 end Alias29.U2752.LowerFold

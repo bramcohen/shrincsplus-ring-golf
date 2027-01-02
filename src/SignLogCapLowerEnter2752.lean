@@ -42,5 +42,4 @@ theorem Bank.enter (a : Bank s head live ps ends) (pc : s.pc = 0x3c54)
       b.insert out ok ⟨node,fits,space k,zero⟩ space old new⟩
   exact Or.inl (out.miss ok)
 
-#print axioms Bank.enter
 end Alias29.U2752.LogHeads.Append

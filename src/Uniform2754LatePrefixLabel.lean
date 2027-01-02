@@ -9,7 +9,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 namespace Prefix
 variable {y : Fin n → Ticket} {tr : Trace n j} {t : ℕ} {s : State}
 variable {μ : Fin n → ℕ} {p : ℚ} {i : Fin n}
@@ -73,7 +72,6 @@ theorem decoded_label (h : Legal k x y tr) :
   simp only [Nat.reduceSub,Nat.reduceMul,Nat.sub_zero]
   first | rfl | congr 3 <;> split_ifs <;> first | rfl | contradiction
 
-#print axioms decoded_label
 end Prefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive

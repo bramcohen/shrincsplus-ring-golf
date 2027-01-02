@@ -31,6 +31,5 @@ theorem markRegular (w : Row) (hw : w ∈ tightTable)
   · exact add_le_add ((div_le_div_of_nonneg_right (a.gen hv) (by positivity)).trans
       (tailBound (checked .equal w hw) hi)) (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left avg (by norm_num))
   · exact_mod_cast max_le lo big
-#print axioms markRegular
 end
 end Short2755.Primary.RootGame.PrefixMean

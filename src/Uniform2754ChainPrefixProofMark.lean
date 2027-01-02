@@ -8,7 +8,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 10000
 variable {n : ℕ}
 
-
 namespace Mixed
 variable {b u : ℕ} {g : Fin n → Status} {w : Window} {r : Fin n → Choice}
 
@@ -74,8 +73,6 @@ theorem bestCap (r : Fin n → Choice) (j : Fin n) :
     simp [codeOf,a,z,best,s,premium,budget,c]
   simp [codeOf,a,best,f,s,premium,budget];split_ifs <;> omega
 
-#print axioms carryBest
-#print axioms bestCap
 end Mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix

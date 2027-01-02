@@ -184,8 +184,5 @@ theorem expect {lam : ProbComp K} (h : T.Represents lam) (usable : K → Prop) [
     rw [← sum_mul, sum_ite_eq, if_pos hk]
 end Tags
 
-#print axioms Leaves.ev_eq
-#print axioms Tags.rect
-#print axioms Tags.expect
 end
 end Uniform2752.Reader.Prep

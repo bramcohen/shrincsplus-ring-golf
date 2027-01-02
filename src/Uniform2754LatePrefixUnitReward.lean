@@ -52,5 +52,4 @@ theorem norm_pair (k w a b : ℕ) :
   field_simp
   ring
 
-#print axioms norm_pair
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix

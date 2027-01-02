@@ -54,7 +54,5 @@ theorem belowBooked (v : Names n) (a : Bucket n) :
   rw [Masks.ind,if_neg z]
   exact indNN _
 
-#print axioms fromPins
-#print axioms belowBooked
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Interior

@@ -12,7 +12,6 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 10000
 variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
-
 namespace Coins
 
 variable {A U K : Finset (Fin n)} {q z : ℕ} {E O : ℕ → ℕ → ℚ}
@@ -75,7 +74,6 @@ theorem fixedReady (h : covers n E) (m : ready q z n s E O) : fixed q z n s E O 
   refine le_trans ?_ (m U K _ good)
   exact sum_le_sum fun x e => docketPush h _ x (fun _ g => (mem_filter.mp g).2)
     (fun _ g => ok _ (mem_filter.mp g).1) (good _ e)
-#print axioms fixedReady
 end Coins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut

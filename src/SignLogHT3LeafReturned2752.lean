@@ -42,6 +42,4 @@ theorem returned_of_price {post : MachineState → Prop}
   obtain ⟨back,span⟩ := top_of_front (sk := sk) (m := m) (p := p) pc chosen front
   exact ⟨t,Returned.of_top_back back hit pair span le path.observed path.trace⟩
 
-#print axioms top_of_front
-#print axioms returned_of_price
 end Alias29.U2752.LogCap.BootProof

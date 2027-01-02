@@ -50,7 +50,4 @@ theorem Forest.after_scan (f : Forest l a s) (lo : 2 ≤ i) (hi : i < count l)
   intro j small high x hx
   exact keep j small high x hx
 
-#print axioms Forest.hash
-#print axioms Forest.store
-#print axioms Forest.after_scan
 end Alias29.U2752.LogHeap.Meter

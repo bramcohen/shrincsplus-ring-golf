@@ -34,6 +34,5 @@ theorem onlineVisitGood (h : Draw) (e : ¬exception w p x h) :
   dsimp only
   rw [dif_pos (countFits ..),q]
   rfl
-#print axioms onlineVisitGood
 end
 end Uniform2754.Calls.Wire.Opening

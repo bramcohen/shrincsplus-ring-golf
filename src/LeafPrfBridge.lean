@@ -65,6 +65,4 @@ theorem full_cost (hg : g < 34) : throughCost g = ⟨117362, 173645, 13, 13⟩ :
 
 theorem short_cost : throughCost 34 = ⟨16353, 24564, 5, 5⟩ := by decide
 
-#print axioms through
-#print axioms from_prf
 end Alias29.U2752.LeafAll

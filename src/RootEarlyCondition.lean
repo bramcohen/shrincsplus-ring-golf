@@ -59,7 +59,6 @@ def successfulCount {q : ℕ} (a : ∀ i, FactorialCount (kernel i) q) :
     rw [lastCondition]
     exact (jointLaw.count _ kernel a).moments j
 
-#print axioms successfulCount
 end AllRows.KeyPrior
 end
 end Short2755.Primary.RootGame

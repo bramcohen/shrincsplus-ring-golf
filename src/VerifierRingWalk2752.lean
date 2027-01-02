@@ -82,6 +82,4 @@ theorem to_owner (p : AtSibling z s input a w h) :
   · obtain ⟨u,v,post,keep⟩ := p.metadata
     exact ⟨u,v,post,fun q lo hi => (same q lo).trans (keep q lo hi)⟩
 
-#print axioms ready
-#print axioms to_owner
 end Alias29.U2752.Verifier.RingWalk

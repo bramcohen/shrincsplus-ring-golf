@@ -297,6 +297,4 @@ theorem search_least (found : (search m lo hi a n).found = some i)
         rw [show a+32*(j+1) = a+32+32*j by omega] at match' ⊢
         exact ih found (by omega) match'
 
-#print axioms scan
-
 end Alias29.U2752.Signer.OwnerTip

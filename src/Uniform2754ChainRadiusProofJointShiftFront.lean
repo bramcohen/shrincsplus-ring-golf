@@ -11,12 +11,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 
@@ -93,8 +88,6 @@ theorem initialOk4 (μ q : ℕ) (d : Fin 4) (count : ℕ) (m : Mask) (big : Bool
   exact payAdd (factorOk ..).le (callOk4 μ q d m big false _ n hn s j)
     (callOk4 μ q d m big true _ n hn s j)
 
-#print axioms initialOk4
-#print axioms earlyEq4
 end Shift
 end MenuDP
 end

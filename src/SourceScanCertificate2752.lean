@@ -16,7 +16,6 @@ theorem scanPrice_eq : scanPrice q ledger T = selectedPrice q ledger T := by
   funext fst inc seen w
   simp only [scanPrice, entryScan_eq, selectedPrice]
 
-#print axioms scanPrice_eq
 end RetainPacked2752.LaneFold
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752
@@ -45,8 +44,6 @@ theorem scanUnion_eq (q : Nat) (ledger : List (List Nat)) (T : Tables)
     scanUnion q ledger T w s = selectedUnion q ledger T w s := by
   simp only [scanUnion, selectedUnion, LaneFold.scanPrice_eq]
 
-#print axioms scanUnion_eq
-
 def scanWidths (t : Fin 28) :=
   SourceTriple2752.check (firstLimit t 0) (firstLimit t 1) (firstLimit t 2)
     (scanUnion (t.val+1) sixRows (tables (t.val+1)) (protectedWeights (threeBase t))
@@ -66,9 +63,6 @@ theorem scan_eq : scanCertificate = selectedCertificate := by
 
 theorem scan_sound (h : scanCertificate = true) : DirectNumerators ∧ WalkNumerators :=
   selected_sound (scan_eq.symm.trans h)
-
-#print axioms scan_eq
-#print axioms scan_sound
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752

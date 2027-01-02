@@ -100,9 +100,5 @@ theorem early (j : H) (off : j ∉ firstOwners r b y)
   rw [visitsOwn _ _ _ (pairNE ok).1,sum_image (fun _ _ _ _ e => Option.some.inj e)]
   exact sum_congr rfl fun t _ => ordinary _ _ _ _ _ _ _ _ _ off t flag
 
-#print axioms initial
-#print axioms early
-#print axioms lateOnly
-#print axioms unclaimed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim

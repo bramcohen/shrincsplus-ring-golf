@@ -32,6 +32,4 @@ theorem assembled {A : Type} (key : KeyEvidence images2752 A)
     (sign : ∀ h (x : ShrincsGolf.Input sub.sizes .sign), Assembly h x) : sub.Termination :=
   evidence_termination key fun h x => (sign h x).local_run installed
 
-#print axioms Assembly.local_run
-#print axioms assembled
 end Alias29.U2752.LogCap
