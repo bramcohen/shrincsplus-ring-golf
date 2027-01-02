@@ -1,3 +1,4 @@
+import SignLogPackPrefix2752
 import SignLogHeadTrace2752
 import SignLogTargetMatch2752
 
@@ -28,6 +29,39 @@ theorem goodTrans : ∀ h C a s t u i j,
   refine ⟨p.trans p',x ++ y,r.trans r',?_⟩
   intro q mem
   exact (List.mem_append.mp mem).elim (hx q) (hy q)
+
+/- NonceMixedChain2752 and NonceMixedPublicTrace2752. -/
+namespace Chain
+open Uniform2752.Digest (Place)
+open Issue (ownerStop)
+variable {s t u : MachineState} {p : Place} {q : Hash} {n m : ℕ}
+
+def Listed (p : Place) (q : Hash) (s t : MachineState) (n : ℕ) (xs : List Query) :=
+  Prefix image q ownerStop s t n ∧ TracePrefix q ownerStop s t n xs ∧
+    ∀ a ∈ xs, permitted (.leaf p) a
+
+theorem Listed.trans {xs ys : List Query} (l : Listed p q s u n xs)
+    (r : Listed p q u t m ys) : Listed p q s t (n+m) (xs ++ ys) :=
+  ⟨l.1.trans r.1,l.2.1.trans r.2.1,fun a h => (List.mem_append.mp h).elim (l.2.2 a) (r.2.2 a)⟩
+
+theorem Listed.goodPath {xs : List Query} (l : Listed p q s t n xs) :
+    good q ownerStop (.leaf p) s t n := ⟨l.1,xs,l.2⟩
+
+theorem Listed.empty (run : Prefix image q ownerStop s t n)
+    (tr : TracePrefix q ownerStop s t n []) : Listed p q s t n [] :=
+  ⟨run,tr,by simp⟩
+
+theorem Listed.hash (go : ¬ ownerStop s) (op : fetch image s = some (.base .ECALL))
+    (mode : s.getReg .x5 = 0) (valid : hashArgumentsValid s = true)
+    (ok : permitted (.leaf p) (hashInput s)) :
+    Listed p q s (writeHash s (q (hashInput s))) 1 [hashInput s] :=
+  ⟨Prefix.hash go op mode valid,TracePrefix.hash go op mode valid,by simpa using ok⟩
+
+#print axioms Listed.trans
+#print axioms Listed.goodPath
+#print axioms Listed.empty
+#print axioms Listed.hash
+end Chain
 
 variable {h : Hash} {C : MachineState → Prop} {a : Uniform2752.Reuse.Mask.Addr} {s t : MachineState}
 
