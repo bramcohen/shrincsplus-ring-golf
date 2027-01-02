@@ -23,12 +23,12 @@ set_option maxRecDepth 64000
 set_option exponentiation.threshold 100000
 
 
-private theorem cR_3_32 : PairBank.navEqRange cBank_3 7 cE_3 32 8 = true := by decide +kernel
-private theorem cR_3_40 : PairBank.navEqRange cBank_3 7 cE_3 40 8 = true := by decide +kernel
-private theorem cR_3_48 : PairBank.navEqRange cBank_3 7 cE_3 48 8 = true := by decide +kernel
-private theorem cR_3_56 : PairBank.navEqRange cBank_3 7 cE_3 56 8 = true := by decide +kernel
+private abbrev N0 (i : ℕ) := PairBank.navEqRange cBank_3 7 cE_3 i 8 = true
+private theorem cR_3_32 : N0 32 := by decide +kernel
+private theorem cR_3_40 : N0 40 := by decide +kernel
+private theorem cR_3_48 : N0 48 := by decide +kernel
+private theorem cR_3_56 : N0 56 := by decide +kernel
 theorem cRange_3_32 : PairBank.navEqRange cBank_3 7 cE_3 32 32 = true :=
   PairBank.navEqRange_join4 32 8 cR_3_32 cR_3_40 cR_3_48 cR_3_56
 
-#print axioms cRange_3_32
 end Uniform2754.ChainDetailed.Product.Cell9_16

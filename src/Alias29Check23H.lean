@@ -12,7 +12,6 @@ theorem cell23w16 : LiteralProof 0 22 := by
     rw [←_root_.Alias29.Integer.Alias29Check23.B11]
     decide +kernel
   · exact _root_.Alias29.Integer.Alias29Check23.result
-#print axioms cell23w16
 theorem cell23w32 : LiteralProof 1 22 := by
   constructor
   · change baseFits 32 23
@@ -20,7 +19,6 @@ theorem cell23w32 : LiteralProof 1 22 := by
     rw [←_root_.Alias29.Integer.Alias29Check23.W32.GK]
     decide +kernel
   · exact _root_.Alias29.Integer.Alias29Check23.W32.result
-#print axioms cell23w32
 theorem cell23w64 : LiteralProof 2 22 := by
   constructor
   · change baseFits 64 23
@@ -28,11 +26,9 @@ theorem cell23w64 : LiteralProof 2 22 := by
     rw [←_root_.Alias29.Integer.Alias29Check23.W64.GK]
     decide +kernel
   · exact _root_.Alias29.Integer.Alias29Check23.W64.result
-#print axioms cell23w64
 theorem load23 (k : Fin 3) : LiteralProof k 22 := by
   fin_cases k
   · exact cell23w16
   · exact cell23w32
   · exact cell23w64
-#print axioms load23
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -1,8 +1,13 @@
-import PairedDigits2752
+import Mathlib.Tactic.Eval
 import Uniform2754PairedHighTailCap
 namespace Alias29.PairLite.Tape.P2Kernel.Tile.Mass
-open _root_.Alias29.PairedDigits
 open FastRows
+private def decZ6 (s : String) : Nat :=
+  (s.toList.foldl (fun (p : Nat × Nat) ch =>
+    let v := ch.toNat
+    let d := if v < 44 then v - 35 else if v < 92 then v - 37 else v - 38
+    if d < 64 then (p.1 + (d <<< p.2), p.2 + 6)
+    else (p.1, p.2 + 6 * (d - 62))) (0, 0)).1
 set_option maxHeartbeats 420000000
 set_option maxRecDepth 83000
 def term (t d : Nat) (i : Bool) (e : Nat) :=
@@ -11,13 +16,13 @@ def term (t d : Nat) (i : Bool) (e : Nat) :=
 def base (t d : Nat) (i : Bool) := acc (term t d i) (d+1)
 def packed (t : Nat) (i : Bool) : Nat :=
   match t,i with
-  | 0,false => (eval% pairNat 72 "!(E4Rs6U!!!!.he[F{1xOH/i'+r)6,!!!!.+R',bA73*%5&$j/>!!!!.++JVuhk0f'w$i>!!!!.M(9{]+1Qw^G#5!!!!.)88gf,l[Yk?!!!!!,#rkwuDwvJ(!!!!!*MMd~1?;!!!!!!),W(^{tg!!!!.e</&Y#Q5Y8Y($XW$|P!!!!.V<lOEFRgHOW&[Q'x!!!!.R%G^^Kf5sX(%0Oe!!!!.|{@(,o*;D_A$%3!!!!/#,_YrJ$UTE;!!!!!!,:97~<Z+V(!!!!!!+'?PVd%xDU!!!!!*#5K4Ml2y!!!!/#N2.?L[^Wq%g(;D8yWk!!!!.5{965N:mv,*''IxGY!!!!/#MZk@3~N4RU}&#52~!!!!/#Kj?mNO~x@?q$:i!!!!.<<Oyhau0Dr$#'!!!!.#cAj?,/ACQG!!!!/#?PXcx=.,6~o+Cpk},1Ie=!!!!/#>#bA?dW{L8o*)%]/ODb<!!!!.U)+]V|fiV<^)#P+sB5{!!!!.(/XOB!w='f$'?_gc,!!!!/#%w3Jv;jHY](&(&a5!!!!.iU|}zv+uk7S%#;M!!!!/#J2u<x5Q>%M[#:!!!!.)Q&5E/g*$b&!!!!.CGDa*e*_hAu,#U?qw;)f_6")
-  | 0,true => (eval% pairNat 72 "!)#$fl&rY!!!!!'Cf8i?!!!!/#+LNLUZai%xI&.2'+!!!!/#%:re]#s[+RY%%bg!!!!.&$<J[A}b!4c$#3!!!!.TL[BpQp7t^S!!!!!,1u~eMq7k^G!!!!!+&D@AMXTLo!!!!!*#9TPM,fk!!!!.pw^>^}Ks;'Q(BN+K_1!!!!.L!=<%1Kz=?['*ZqRJ!!!!.u]3A46yZ|kS&$?D9!!!!/##rF|exLGT7&$Y{!!!!.F!)@I5gf?9q#1!!!!.'N<k2FSGn$m!!!!!,#E6)aB0S&m!!!!.Bgr'YKh:[ka*Ar^Fbk16!!!!.i@.%fE'*#93))V[lgx<!!!!.o;b(er8%J&W(#pAcXI!!!!/#<|P=xV[q2jE&JaW|!!!!.kv,'NbGy9ie%+I)!!!!.kd:&Grl<5#I$$6!!!!.k!U1T|rUqSS!!!!/#.VyXy9F8Ze/,33a7.:j)H%!!!!.uHD74z7Frr$+%e+8%G1BE!!!!/#!q&sth^7arA)q&z1}w[!!!!/#GX>CLW_1KAW(44,Sb2!!!!/#P5&L'AX==ZE'%r@t~!!!!/#@K=UEaRJ1O*%rN/!!!!.+BB*6iNup'g$43!!!.he[F{1xOH/i/#3Up(R&P7Kd##%!!!/#00=SBrq(0<w.#9J?&R58DAR")
-  | 1,false => (eval% pairNat 72 "!(/>=N6J!!!!.8}|.q[BXG&u'%2aqL!!!!.Q99ZM?lr.ZI%l]D!!!!/#(|sgzV@3bs3$4Q!!!!.<j@1}K<=b7i#&!!!!.#N*<i#49/;e!!!!!+Aa7*0~Xg!!!!!.3x_*~%fsY<c*({/L8d#_!!!!.7@8wuXri#',)#U%~.!E!!!!.#em*tzThKs/'AxDz$!!!!.hjAY8em+45C&(hZ)!!!!.BXICHK[3;Ku%#L:!!!!..N=4ph6xlOi#?!!!!.*{icDTsf=7h!!!!.eM~$z=Q[JGa,#tgw]r.Rl7!!!!/#C|$SKMpWYZ$*FKT$i:zv!!!!.3x(m~%JBT8w))Bl84i1!!!!.k:>Kz{vC6,e(#QG;Rs!!!!.0,V^B;8S?8A&>zIm!!!!/#L6bSJ[yD$T{%'cX!!!.Uk|=|.4Zmr(/#FG(KA<RY7&<$#0!!!/#8#DG:Msax5e.BU'd~}cr&/)!!!!/#Os)!SXgu#Wy,(AOc(G6em|!!!!._9jN|S7o,m[+#;,WqI4o=!!!!/#8Z.)gXI9eMq)9gB##)L!!!!.%%!k/a:}qZo(&Q5Nof!!!!,0gY_ZIIQcI&uBRM!!!/#?8l'.WkTjjg/#1h]_j,@_9vR%2pd!!!.|Oj,uhRXD}y.>'5rV]R;FSF$%,!!!/#PH&|L6J~E_$.w[.z,v1Ub1R!!!!.3x^~xF3wS]k,30!!Tiv6M~!!!!/#//Re9Kv>NlY+%00^8GjiT")
+  | 0,false => eval% decZ6 "rS0&b%~~pE12_GK~~qE'<PQ*~~q<8'&E$~~p+X8^87~~p1;%RZ?&~~p]9S$)M~~p?H&^`2*~~o5O'AXX6$~~n=Ca3CA63~~o'4=2_.B%~~nM9I3;1Q?~~oH#Q.INC'~~nYJ=^=:IT~~o^.77(cX*~~nI(>Mb[86$~~n[33T^O)2~~m?ad[A'%$)%~~mY;c+/BO4:~~m5SWYOd4a:&~~m90;[^Wc?F~~l5N?a3Y4Nb0(~~lYCQc9=C71X~~l^%a/LF(Z5[*~~l8]T^*=.2I1$~~jEHGO<KC2+$L0~~kUK0Q_%;C%)U$~~jE8./d2=QO)Z5~~kI<4c%$O>EdE%~~j=$<Ae'b5Q%c<~~kC'DR<#%Q/0H&~~j9420U$^CCcFF"
+  | 0,true => eval% decZ6 "q57Hcc*~~qEUBde$~~qTDG&D~~pUL'QE7*~~pS8T_$O$~~o^^Z<_<<~~pE883A#(~~o0O[3EZ%$~~n+`$5]>K2~~n^HI:#9*R%~~n'=8ZPIRF~~nK(O)KU&A)~~mUebe*?P72$~~lE1C%=.GG53~~mMD6M'GQUJ%~~lM;cWI7aKPB~~m44OUV[_M4(~~l97E*JSEGI`~~mU6)H#)bJ)/~~l)QJ;X[Ld9S$~~kU=F@16EFLM7~~k5Q<E[c06?F*&~~kY1(L`&WV1(F~~kU>M)N4[V3(A(~~lKUEQBVb@V^~~jEE@aOQVGN]/1.~~j5(1GYa$W#5GC$~~i+Vc1e]^ePN_(4~~jJPCKAGBA^d2>%~~iS:DIAQ_)S?'/=~~iE]0cD5RB4eZ;W&~~hETULbe65YT:(WJ"
+  | 1,false => eval% decZ6 "pF?+5O&$~~o>/>2A?1~~o%O[:LO2%~~nM8&]YRM=~~nE5N_T<01'~~mU*:3J+8SQ~~mE(O3#_#%:*~~m+..7/Z3O0$~~lQK.)VEa.%1~~l90$Y#E::b^$~~kMbA<J$E_IV7~~kE>QRe/Da3J^%~~kA^=4ZS*3@(A~~k@JQC#.</=)4'~~jCC3cFc+WSaHM~~j5_)`4eFUX$G$)~~i5:EXe*W^6W@]^~~i5'HJeZ1F9V5@:+~~hEI(+e]KR1)5<S2$~~h7e.de_Q`A#dZ50~~h=6*beP[+)%E5aL$~~gABY]eL?cO.E[;`3~~g=?XSeDS*?Q#?U9+%~~g+_@ee@Wd/&5@&>8~~gD6YdeDTY@3#;KZT%~~fR;FceD<T@$$5$GY=~~f?eX`ee(VDL'#1MAD&~~#^].ZeeeESV9#EV_9D~~f1;Neee#T0B$#9W1='~~UIS5eee6BKE)fNW%L~~E0ABdee*6c#BfK*2@(~~QPWbeee5Uc#%#U=:*U"
   | 1,true => 0x0
-  | 2,false => (eval% pairNat 72 "!('&k1Ls!!!!!'#7keX!!!!.x4A|'p=<U4{%=BW!!!!.hmzNr>h}j/&$(/!!!!.Yj3v[Qg$$o&##!!!!,MnsCE|H!1?!!!!!++PCJ'!7Ma!!!!!*$)KBd|o[!!!!!(KZ+Yt(!!!!/#IU;+5%$H5N5'*dlI}!!!!/#E?!L~|[LHJ1&#qQ(!!!!/#(Iv'09bWW=?$F(!!!!.On^U{o?ZuYO#)!!!!.$=%hMmIb|nU!!!!!+MM{wBrvkm!!!!!**dCB9,dE!!!!.6&,8CaKC3(G)#jZ@,cc!!!!.Oi'#;o{G!g/'CBftn!!!!.#enM+F$4Kl$&(R>q!!!!.81gw~dDj%o;%#>x!!!!.s+m)6:AK7+k#:!!!!.)'r;Zx2JJ,}!!!!!,#G0#j%,|Si!!!!/#G|I9Hm~&R/a*;y>$qlhq!!!!..;%1v?m[7.w)&w35fX:!!!!.3.'J^8}Sqf{'{q(_M!!!!,#W*J(GU.Z1&4!QQ!!!!/#3s)Xh'a:}~A%%?q!!!!.=s*p<{}!lQ}#^!!!!.4#&W~;[Ob{3!!!!!,%=aZ~P[QXa!!!!.B96Yg:86%s!*]Bqn5TV1")
+  | 2,false => eval% decZ6 "q56DW@~~rcC(Y'~~q9L%*Y~~rX%EM+~~qb^<^>$~~pMJ6`=3~~pEZA3;6%~~pa25MN;~~pb%D^:D&~~oUb+AO&G~~pHT`/7.(~~o=X>IR9V~~oE4c9A0:*~~oM$HF/4($~~nUX5*IL./~~n5<^F5)OC$~~n./B%`VR2~~nI.:0U6Fd$~~m5E$Y#;@.7~~n5VR&#/ZJ%~~n&`5#5`I<~~mE>M1$#^O:&~~m7$?(#E/.C~~mb[9=#U514'~~lU9(R$#CReJ~~mTKL*#5ZL8(~~lb'cFf%O7T~~lE)_;%#EW5I)~~l7UA/fIQ1`~~l5:1SfE$D%+~~l)R0&fb)_)$~~kV3#3f5*TT."
   | 2,true => 0x0
-  | 3,false => (eval% pairNat 72 "!%U@a!!!!.+*D@:V&;,2U$'0!!!!.kP'Xsspy20g!!!!!,)(,m,a*4c3!!!!!*d:kc(}0c!!!!!)(99^X(e!!!!!'Z2=^/!!!!/#G|I9Hm~&R/a&'EJg!!!!,^j^>{'/%aq$R$!!!!.nSHD,*^'JBY#&!!!!,_4?2az(juO!!!!!+'aQcW/ud^!!!!!)ShH?GF5!!!!!(&]VteP!!!!.jj.stD>pDsK&J[&C!!!!,%>.3*YbpSO%%hI!!!!/#;;bW5(b*u=q#B!!!!.&Q$*D0zIkjk!!!!!+I/FB.x_B(!!!!!*%VeYZlT5!!!!.q3KzKblIe<Y(A*OJ!8!!!!.%NFsmgcc6$u'$mtY*!!!!+1YTH4s=$&%:V9!!!!.Uk|>^<oa*lo$$4!!!!.>XECa:(b:;/!!!!!,$UC^fHr,LY!!!!!*8AN2nVwM!!!!.It^G,KwFcn()#|_,9Mk!!!!,1>toQnQq,q'3H6)9!!!!*_I2IBeJU&#Q?*!!!!/#.VyX{}sdAA&$/U!!!!.87R%3f[@Z.c##")
+  | 3,false => eval% decZ6 "p[FH$~~r8'4*~~r`.9F~~rM;#=%~~q5X#U/~~q5X$9U~~qE$'U<&~~qb+#d3~~qU8#+%$~~pAP#UG'~~p+D$#_8~~pE4&#U;$~~p&*f_(~~p64fF>~~pdEf1S$~~p*$#E?*~~oE=%f[D~~oU)(fA+%~~nE`/f5*.~~o7<g^K~~oIVgEJ%~~n9N$f5e/~~n=D&gLS~~o>*g=(&~~nM4gE%2~~neEh&]~~nG($g'M&~~m=7%h64~~mUX'h1#$~~l5)/hI2'~~lE0:hUO6~~m=Qi%/$"
   | 3,true => 0x0
   | _,_ => 0
 def readBase (t d : Nat) (i : Bool) := (packed t i >>> (416*(d-13))) % 2^416

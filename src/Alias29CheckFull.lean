@@ -55,6 +55,4 @@ theorem sign {s : MachineState} {a : BitVec 256}
 theorem verify {s : MachineState} {a : BitVec 256}
     (hp : s.pc = Verify.PC_CODE_check_hmsg) (hr : At s 16775792 ro) (h : Words s a) :
     Runs Verify.image s 119 (expected a) := full Sections.verify_CODE_check_hmsg_at hp hr h
-#print axioms sign
-#print axioms verify
 end Alias29.Images.Check

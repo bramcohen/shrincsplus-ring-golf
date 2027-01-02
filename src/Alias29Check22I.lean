@@ -42,17 +42,4 @@ theorem size10u64 : shapeSafe 22 1 (phase 64 22 10) ∧ singleSafe 22 (uniform 6
   decide +kernel
 theorem sizeAll : (shapeSafe 22 10 (phase 16 22 1) ∧ singleSafe 22 (uniform 16 22 1)) ∧ (shapeSafe 22 9 (phase 16 22 2) ∧ singleSafe 22 (uniform 16 22 2)) ∧ (shapeSafe 22 8 (phase 16 22 3) ∧ singleSafe 22 (uniform 16 22 3)) ∧ (shapeSafe 22 7 (phase 16 22 4) ∧ singleSafe 22 (uniform 16 22 4)) ∧ (shapeSafe 22 6 (phase 16 22 5) ∧ singleSafe 22 (uniform 16 22 5)) ∧ (shapeSafe 22 5 (phase 16 22 6) ∧ singleSafe 22 (uniform 16 22 6)) ∧ (shapeSafe 22 4 (phase 16 22 7) ∧ singleSafe 22 (uniform 16 22 7)) ∧ (shapeSafe 22 3 (phase 16 22 8) ∧ singleSafe 22 (uniform 16 22 8)) ∧ (shapeSafe 22 2 (phase 16 22 9) ∧ singleSafe 22 (uniform 16 22 9)) ∧ (shapeSafe 22 1 (phase 16 22 10) ∧ singleSafe 22 (uniform 16 22 10)) ∧ (shapeSafe 22 1 (phase 32 22 10) ∧ singleSafe 22 (uniform 32 22 10)) ∧ (shapeSafe 22 1 (phase 64 22 10) ∧ singleSafe 22 (uniform 64 22 10)) :=
   ⟨size1u16,size2u16,size3u16,size4u16,size5u16,size6u16,size7u16,size8u16,size9u16,size10u16,size10u32,size10u64⟩
-#print axioms size1u16
-#print axioms size2u16
-#print axioms size3u16
-#print axioms size4u16
-#print axioms size5u16
-#print axioms size6u16
-#print axioms size7u16
-#print axioms size8u16
-#print axioms size9u16
-#print axioms size10u16
-#print axioms size10u32
-#print axioms size10u64
-#print axioms sizeAll
 end Alias29.Integer.Alias29Check22

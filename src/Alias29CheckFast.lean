@@ -2035,11 +2035,6 @@ theorem finishTwoStagesFast_eq (u q r : Nat) (U9 F9 : Nat → Nat)
       rw [hU_unused]
       exact hfast0
 
-#print axioms trinom_eq
-#print axioms fastPolyCoef_eq
-#print axioms certifyBroadFast
-#print axioms certifyFast
-#print axioms finishTwoStagesFast_eq
 
 end CheckFast
 end Alias29.Integer

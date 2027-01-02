@@ -13,5 +13,4 @@ theorem V1 : v1 = uniform 16 25 1 := certifyBroadFast 16 25 0 v0 z1 V0 (by decid
 def t1 := fetch data 2
 def c1 := Tree.read (uncached 16 25 0 v0 a0) t1
 theorem C1 : c1 = phase 16 25 1 := certifyFast 16 25 0 v0 a0 t1 V0 A0 (by decide +kernel)
-#print axioms C1
 end Alias29.Integer.Alias29Check25

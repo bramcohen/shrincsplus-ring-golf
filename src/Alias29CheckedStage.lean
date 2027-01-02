@@ -24,6 +24,5 @@ def advance (data : List Tree)
     have e : firstWidth 16 (11-d) = 16 := by unfold firstWidth; split <;> rfl
     exact phaseNext 16 q d s.v s.c (by rw [e]; exact s.V) (by rw [e]; exact s.C))
 
-#print axioms advance
 end CheckedStage
 end Alias29.Integer

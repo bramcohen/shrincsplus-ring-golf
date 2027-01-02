@@ -29,16 +29,16 @@ set_option maxRecDepth 1000000 in
 def cBank_3 : PairBank := eval% PairBank.build cLeaf_3 15 0 1
 abbrev cE_3 (i : ℕ) : PairBank := PairBank.build cLeaf_3 7 i 256
 
-private theorem cR_3_0 : PairBank.navEqRange cBank_3 8 cE_3 0 8 = true := by decide +kernel
-private theorem cR_3_8 : PairBank.navEqRange cBank_3 8 cE_3 8 8 = true := by decide +kernel
-private theorem cR_3_16 : PairBank.navEqRange cBank_3 8 cE_3 16 8 = true := by decide +kernel
-private theorem cR_3_24 : PairBank.navEqRange cBank_3 8 cE_3 24 8 = true := by decide +kernel
-private theorem cR_3_32 : PairBank.navEqRange cBank_3 8 cE_3 32 8 = true := by decide +kernel
-private theorem cR_3_40 : PairBank.navEqRange cBank_3 8 cE_3 40 8 = true := by decide +kernel
-private theorem cR_3_48 : PairBank.navEqRange cBank_3 8 cE_3 48 8 = true := by decide +kernel
-private theorem cR_3_56 : PairBank.navEqRange cBank_3 8 cE_3 56 8 = true := by decide +kernel
+private abbrev N0 (i : ℕ) := PairBank.navEqRange cBank_3 8 cE_3 i 8 = true
+private theorem cR_3_0 : N0 0 := by decide +kernel
+private theorem cR_3_8 : N0 8 := by decide +kernel
+private theorem cR_3_16 : N0 16 := by decide +kernel
+private theorem cR_3_24 : N0 24 := by decide +kernel
+private theorem cR_3_32 : N0 32 := by decide +kernel
+private theorem cR_3_40 : N0 40 := by decide +kernel
+private theorem cR_3_48 : N0 48 := by decide +kernel
+private theorem cR_3_56 : N0 56 := by decide +kernel
 theorem cRange_3_0 : PairBank.navEqRange cBank_3 8 cE_3 0 64 = true :=
   PairBank.navEqRange_join8 0 8 cR_3_0 cR_3_8 cR_3_16 cR_3_24 cR_3_32 cR_3_40 cR_3_48 cR_3_56
 
-#print axioms cRange_3_0
 end Uniform2754.ChainDetailed.Product.Cell20_32

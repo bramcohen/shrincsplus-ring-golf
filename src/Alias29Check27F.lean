@@ -20,5 +20,4 @@ theorem V9 : v9 = uniform 16 27 9 := certifyBroadFast 16 27 8 v8 z9 V8 (by decid
 def t9 := fetch data 18
 def c9 := Tree.read (uncached 16 27 8 v8 c8) t9
 theorem C9 : c9 = phase 16 27 9 := certifyFast 16 27 8 v8 c8 t9 V8 C8 (by decide +kernel)
-#print axioms C9
 end Alias29.Integer.Alias29Check27

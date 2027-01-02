@@ -3,437 +3,183 @@ import ShrinkHist2752
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim
 open Contacts
 namespace HistU16B0N0
-namespace Slot0
 set_option maxHeartbeats 14000000
 set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 0 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 0 i.val
-def f := fastRank 16 0 0 mask bins rows 1
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 1 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨1,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 0 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+namespace Slot0
+private def x := eval% buildHistogram 16 0 0 0 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 0 i.val) x.1 x.2.1 1
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨1,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 0 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot0
 namespace Slot1
-set_option maxHeartbeats 14000000
-set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 1 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 1 i.val
-def f := fastRank 16 0 0 mask bins rows 8
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 8 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨8,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 1 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+private def x := eval% buildHistogram 16 0 0 1 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 1 i.val) x.1 x.2.1 8
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨8,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 1 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot1
 namespace Slot2
-set_option maxHeartbeats 14000000
-set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 2 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 2 i.val
-def f := fastRank 16 0 0 mask bins rows 8
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 8 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨8,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 2 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+private def x := eval% buildHistogram 16 0 0 2 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 2 i.val) x.1 x.2.1 8
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨8,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 2 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot2
 namespace Slot3
-set_option maxHeartbeats 14000000
-set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 3 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 3 i.val
-def f := fastRank 16 0 0 mask bins rows 23
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 23 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨23,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 3 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+private def x := eval% buildHistogram 16 0 0 3 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 3 i.val) x.1 x.2.1 23
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨23,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 3 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot3
 namespace Slot4
-set_option maxHeartbeats 14000000
-set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 4 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 4 i.val
-def f := fastRank 16 0 0 mask bins rows 8
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 8 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨8,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 4 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+private def x := eval% buildHistogram 16 0 0 4 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 4 i.val) x.1 x.2.1 8
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨8,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 4 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot4
 namespace Slot5
-set_option maxHeartbeats 14000000
-set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 5 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 5 i.val
-def f := fastRank 16 0 0 mask bins rows 36
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 36 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨36,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 5 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+private def x := eval% buildHistogram 16 0 0 5 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 5 i.val) x.1 x.2.1 36
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨36,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 5 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot5
 namespace Slot6
-set_option maxHeartbeats 14000000
-set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 6 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 6 i.val
-def f := fastRank 16 0 0 mask bins rows 27
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 27 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨27,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 6 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+private def x := eval% buildHistogram 16 0 0 6 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 6 i.val) x.1 x.2.1 27
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨27,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 6 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot6
 namespace Slot7
-set_option maxHeartbeats 14000000
-set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 7 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 7 i.val
-def f := fastRank 16 0 0 mask bins rows 20
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 20 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨20,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 7 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+private def x := eval% buildHistogram 16 0 0 7 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 7 i.val) x.1 x.2.1 20
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨20,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 7 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot7
 namespace Slot8
-set_option maxHeartbeats 14000000
-set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 8 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 8 i.val
-def f := fastRank 16 0 0 mask bins rows 8
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 8 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨8,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 8 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+private def x := eval% buildHistogram 16 0 0 8 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 8 i.val) x.1 x.2.1 8
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨8,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 8 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot8
 namespace Slot9
-set_option maxHeartbeats 14000000
-set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 9 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 9 i.val
-def f := fastRank 16 0 0 mask bins rows 36
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 36 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨36,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 9 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+private def x := eval% buildHistogram 16 0 0 9 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 9 i.val) x.1 x.2.1 36
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨36,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 9 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot9
 namespace Slot10
-set_option maxHeartbeats 14000000
-set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 10 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 10 i.val
-def f := fastRank 16 0 0 mask bins rows 36
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 36 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨36,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 10 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+private def x := eval% buildHistogram 16 0 0 10 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 10 i.val) x.1 x.2.1 36
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨36,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 10 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot10
 namespace Slot11
-set_option maxHeartbeats 14000000
-set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 11 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 11 i.val
-def f := fastRank 16 0 0 mask bins rows 49
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 49 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨49,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 11 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+private def x := eval% buildHistogram 16 0 0 11 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 11 i.val) x.1 x.2.1 49
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨49,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 11 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot11
 namespace Slot12
-set_option maxHeartbeats 14000000
-set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 12 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 12 i.val
-def f := fastRank 16 0 0 mask bins rows 27
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 27 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨27,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 12 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+private def x := eval% buildHistogram 16 0 0 12 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 12 i.val) x.1 x.2.1 27
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨27,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 12 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot12
 namespace Slot13
-set_option maxHeartbeats 14000000
-set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 13 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 13 i.val
-def f := fastRank 16 0 0 mask bins rows 34
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 34 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨34,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 13 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+private def x := eval% buildHistogram 16 0 0 13 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 13 i.val) x.1 x.2.1 34
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨34,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 13 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot13
 namespace Slot14
-set_option maxHeartbeats 14000000
-set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 14 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 14 i.val
-def f := fastRank 16 0 0 mask bins rows 21
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 21 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨21,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 14 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+private def x := eval% buildHistogram 16 0 0 14 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 14 i.val) x.1 x.2.1 21
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨21,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 14 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot14
 namespace Slot15
-set_option maxHeartbeats 14000000
-set_option maxRecDepth 16000
-def xyz := eval% buildHistogram 16 0 0 15 255
-def bins := xyz.1
-def rows := xyz.2.1
-def mask : Masks.Mask := fun i => Nat.testBit 15 i.val
-def f := fastRank 16 0 0 mask bins rows 1
-theorem slice0 : slice f 0 80 = true := by decide +kernel
-theorem slice80 : slice f 80 80 = true := by decide +kernel
-theorem slice160 : slice f 160 80 = true := by decide +kernel
-theorem slice240 : slice f 240 15 = true := by decide +kernel
-theorem catalog : checkRows 16 0 0 mask bins rows 1 = true := by
-  apply Valid.done
-  rw [←fastRankEq]
-  exact (Valid.next (Valid.next (Valid.next (sliceValid slice0) (sliceValid slice80)) (sliceValid slice160)) (sliceValid slice240))
-theorem counts : spectrum bins 255 = xyz.2.2 := by decide +kernel
-def bucket : Bucket := ⟨1,bins,rows,xyz.2.2⟩
-theorem ready : bucket.Good 16 0 0 15 := ⟨catalog,counts⟩
-#print axioms slice0
-#print axioms slice80
-#print axioms slice160
-#print axioms slice240
-#print axioms catalog
-#print axioms counts
-#print axioms ready
+private def x := eval% buildHistogram 16 0 0 15 255
+private def f := fastRank 16 0 0 (fun i => Nat.testBit 15 i.val) x.1 x.2.1 1
+private theorem s0 : slice f 0 80 = true := by decide +kernel
+private theorem s1 : slice f 80 80 = true := by decide +kernel
+private theorem s2 : slice f 160 80 = true := by decide +kernel
+private theorem s3 : slice f 240 15 = true := by decide +kernel
+private theorem c : spectrum x.1 255 = x.2.2 := by decide +kernel
+def bucket : Bucket := ⟨1,x.1,x.2.1,x.2.2⟩
+theorem ready : bucket.Good 16 0 0 15 := ⟨by apply Valid.done; rw [←fastRankEq]; exact (Valid.next (Valid.next (Valid.next (sliceValid s0) (sliceValid s1)) (sliceValid s2)) (sliceValid s3)),c⟩
 end Slot15
 def catalogue : Catalogue := fun i => match i.val with
  | 0 => Slot0.bucket
@@ -471,5 +217,4 @@ theorem checked : Listed catalogue 16 0 0 := by
   · exact Slot13.ready
   · exact Slot14.ready
   · exact Slot15.ready
-#print axioms checked
 end HistU16B0N0

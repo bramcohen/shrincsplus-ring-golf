@@ -3,9 +3,9 @@ import ShrinkHist2752
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim
 open Contacts
 namespace HistU16B7N2
-namespace Slot10
 set_option maxHeartbeats 14000000
 set_option maxRecDepth 16000
+namespace Slot10
 def xyz := eval% buildHistogram 16 7 2 10 1445
 def bins := xyz.1
 def rows := xyz.2.1

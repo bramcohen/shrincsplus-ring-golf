@@ -6,16 +6,16 @@ set_option maxRecDepth 35000
 set_option exponentiation.threshold 65536
 def s : Setup := ⟨32,16,1,3914122112914903339345742,Cube32B1.data,Cube16B7.data⟩
 def w0 := s.state 0
-def wild0 : List Nat := eval% b90List "~~~~~~~~~~~&&Voo6/d}h314~.$m$|kl?0vRIJ~(NA2%@Bw7uVzh~%@_f#(H64:mX~(#=#)nC@gR~(%DJ5bEk"
+def wild0 : List Nat := eval% b90List "~~~~~~~~~~~&NCP,r}hv&BYb~0YR4Iq)K2jDfB~);pu,*bJDANu.~%]Kz*kf),r]?~(SFvObN@f7~(Jfb48T{"
 def d0 := cache (s.old 0) s.q wild0
 theorem h0 : Saved s 0 w0 d0 := initial (by decide +kernel)
 def cached0Grid : Proposal.Grid := eval% Proposal.stageGrid 32 16 1 3914122112914903339345742 0 []
 def cached0 : Bank := Proposal.retrieve cached0Grid
 def r0 := patch s.q (s.rank 0 w0) cached0
 def w1 := clip s.late r0
-def kept0 : List Nat := eval% b90List "*YDG|)z1WiYsuu&vEx+{tMByw&b66~%[>CowRY5J&.j8t:1nSEoG_Ef4Mz4~,KdsCdn+Y.y}{`d/VTH7VI%A2wjI~0%@0jf=XV@1EaQ=`nyjx_bDPZ^l~,yRH,1:t>Ugr5t'(x[fb`FTXAP~(%c}[;],(.([I)e9jf9}z(`[z~$nml#@nH>nUo3ZFN@$`dttqr~P1vx)(a<+wz3V>g[rc:bWa~,S8R*@PC/JoQ:6uWg><.5~$V,1Um-`w(o%Z|jjSE'*~5*Whr4Mdzn<Qgh16Cc~$kC=4;q^x>{QjsL)p~/0c)9bT8do^bK*3~Z,PVwl&kaq`|_~~~"
-def low0 : List Nat := eval% b90List "~~~~~~~/Wd_LRd=cfn/d~%g{IdSl(S0:B9~>pd)9f;3bnV-~~~~~~~"
-def wild1 : List Nat := eval% b90List "-lSZG50/3X2nU[i.E3fx~4'rhy+bqEPmj@T4;II$b~/#{^)8;kw[1WwyuDpPsU~'{bE67>DpHK@$=a(.NcA~$AwAN^c,A)K+$b*Z2cHT~9>K{C7,J_R[{#U8bcsl~%pPUd/x?N,JL[{N9-zC~9FDiNgTIHGi8tu7LrD~$;#LpwW?_NY7^5W$V{~&`oA@@=FN^^A*wK'K~'C^5dmfCi=m;I@?8~8f}ajQC@%,yR?=~u'WdH9#yEV#1~%J-%lJ}er%9~'Q1s0|m1@~(/3Qf-5~%cZfq"
+def kept0 : List Nat := eval% b90List ".GCiu:AQO/sfw#o&E(5>Y5834uivJ~&XQ`f=$hM:%|[[MiNGW2vSyTQcjY{~0jPaVD(*_Eo2*,q1u@h=<Hd1aVlk~5I,'dS_z;`0b3&<{Zj5+k>oPW8P~11y[LjEI}LhO_A5S<[:6x.bdL4~)WDdaxHx?D1h9(o&^5hXDt{Zo~%Dg]dX^ME==9uK&Ji2]Gz<sS~^,kDA(LchK/@+g&z6WFI%q~/w7a;B8r}Pe=T*3WnfHU9~$xS[zc_rv^xuzB5*P7a+~9r4KGIAaLKv&?xHPnK~%0l<'|tn<?)5Z<_j9~26a[Z)i@$umpl+H~d$,3HQ|zIw4n:~~~"
+def low0 : List Nat := eval% b90List "~~~~~~~2Fp{`#<;Sle>9~&1G`RH[%r6kCp~CP&^]M.nP:RY~~~~~~~"
+def wild1 : List Nat := eval% b90List "1D59?HSH4;v@/U#bv]c*~9*l9ptfcEzjhKj$LQ*Fs~2pjcp;rt2brc.*=^NHRI~)1Ivj9HN[vZbq#,CtCzz~$_qzi{gJZ:0uqJrkv4#h~?<F0Ydyab1/#UZ#JCzl~&O2T.0j5`r`q`/qU$1@~?)sXR}:,rzSe9)he*W~$S@[29*2J0&AUdk|hH~'G6%b+eIGTui3)<y?~(2/c>TrDwzUT3VzD~=0k_PVO;JE{6Ar~$%^u{^X${sP%}~%e=vMseG7=e~'x6RVR3h'~(OfiZty~%nw7z"
 def bill0 := pin s 0 w0 r0 d0 kept0 low0
 def d1 := cache bill0 s.q wild1
 theorem fineAt0 : (List.range (s.q+1)).map (gross (eligible w0) s.q) = kept0 := by decide +kernel

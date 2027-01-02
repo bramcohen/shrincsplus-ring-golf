@@ -8,9 +8,9 @@ def cached1Grid : Proposal.Grid := eval% Proposal.stageGrid 16 19 1 150696324795
 def cached1 : Bank := Proposal.retrieve cached1Grid
 def r1 := patch s.q (s.rank 1 w1) cached1
 def w2 := clip s.late r1
-def kept1 : List Nat := eval% b90List "-kk+7WlaAS&M.+59<a|JPz&GPC'0~$|LaWq7(hUu&hgAx<*ian'j5f#h6~(J<:FKqbQf>$K^=bKp9`K{:9x-a~&KcR8`0baWC5=Y(`Tg=Ap<2:Dn~$,V=$r4JBFx2WJ`#wDC#1]5GQ~7.HW+yzMn9wqYVMF?(/A{]i~%p=X#APAHRI}]dc@_M>6Ju~=u-A$MK[offzu?3[#dGg~%1{tn*LV|^`]E,UbtsA~.a::Uq_N9#5BhEZ{V~~~~~~~~~~"
-def low1 : List Nat := eval% b90List "0K%#tjdCb^T|w$~3QU?{r>YY+(f0f~4/>rA:cJu2A6Uq~4lII(B^H9/EQ3m~:EJs_fxUJrJp3B~6U[{b+>b8B}ZQ$~2?qwg'3c&q[w<$~-LY7XE,fLBbw43~*<xn)vH:>KaUlA~%mF2yl].R_cJ*g~~~~~~~~~~"
-def wild2 : List Nat := eval% b90List "b{7300do+d7Y9?Ht7%nE~_Ei_-*Eh5;bYgnOM?EA(~=Owzm$9+RuY21xbpE,:T~*oKGiT.BcaZb%y%`;xo<~$T>r>ASl}A|}|*:SUzy)~5oiXg,-zW1vPPvQ:q}E~$iN@s,Q.|.pS4dcj0y)~-Bwj_Krs0?ymgh3l<Q~J}dihMx$FU+{=pTZV~$#iFb+j+i?V%jHMoQ~|a@okogaw4R_)2V~+5YUJl0#UyvI}'~YR{Yn=m3;WkY~&4N$5F;X#L*~04_t;qe+-~Lo&5r;O~$+<^1-~$k<-~$q~%"
+def kept1 : List Nat := eval% b90List "2YF2;l>;z5@iS)VGP$kX2?y/R0IQ~%a[Q^U9=2(#^qMz=<wSiF$(ZxezC~*;ySqEsG@tV2N8;bLM<@KQ+wh|#~'V;XSQ1kJh/:4bhfX|%.9Vxqu]~$KgK=tKhkH^,xi,x^N/f&_y8]~=fL5Ppmmh)]Z6Xnf9J0ou,}~&YN(W.4HHQV2AUS3QnncNd~E;MbRQy9JjvPXyQXZ>/I~%^hsSY}90Q}6T1qM_;n~1{)Y[Q/j`U`&@Qkv$~~~~~~~~~~"
+def low1 : List Nat := eval% b90List "3T^'=O9P_kr/p7~7+q73yD8yB|Hce~7mYy_n&KWjKN4?~8XC*k)i[k.c%cZ~?&G?kD>[|BibQ$~:[:fH:fa3xdAuu~5dd;p2TX+ga)4e~0+cyOntuOuY3G&~+J(??ncWcP/_uy~&:gYcoH=#^yht,~~~~~~~~~~"
+def wild2 : List Nat := eval% b90List "rqdfY:pZ^;|k+@N<sa7v~nJJV|q%2:g>QFb^8;e}9~Di80Qv^POfJ%dMTX=7[$~,bYZ[:>DDsmZE,h4BX%>~$vBY2'Xv_f|g5>)}Hu,N~;&Pfe#;)tTFuw}qP&]{~%2o|P.<b<L:d^lhPm5?~0RC^;5ixl>n'$V=|nY~SnS]BsP>kA^t{=P/&~$6Aa,6YK`cuml@=FV~$2c)0(8K?kCXIyE'~,OX#1oT|e*oN^i~b`2i//G4?=q,~&Vt7];<U`Se~2J=J(I29{~PfD3/j4~$1j3f?~$pw6~$s~%"
 def bill1 := pin s 1 w1 r1 d1 kept1 low1
 def d2 := cache bill1 s.q wild2
 theorem fineAt1 : (List.range (s.q+1)).map (gross (eligible w1) s.q) = kept1 := by decide +kernel

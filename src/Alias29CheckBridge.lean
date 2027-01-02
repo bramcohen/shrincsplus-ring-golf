@@ -17,7 +17,6 @@ theorem col_layout (x : Accepted) :
   have e := col_expand (flatten (joined u.2.2.1))
   have f := congrArg (fun j => (point j).1) (flatIndex_layout x)
   exact a.trans (b.trans (c.trans (d.trans (e.trans f))))
-#print axioms col_layout
 end Alias29.Digest
 namespace Alias29.Images.Check
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 Hot
