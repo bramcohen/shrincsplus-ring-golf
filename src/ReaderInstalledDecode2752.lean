@@ -317,6 +317,55 @@ theorem refillDeep_restore (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word :
     rw [← labels_refillDeep S h l word seed out, address, if_neg other]
     exact congrArg h (invol q)
 
+def refillDeepTable {D : Finset Query} (S : Loc → BitVec 256) (t : D → BitVec 256)
+    (l : Loc) (word : BitVec 256) : D → BitVec 256 :=
+  fun q => refillDeep S (extend D ∅ t) l word q.val
+
+theorem extend_refillDeepTable {D : Finset Query} (cover : ∀ c : DCell, deepQuery c ∈ D)
+    (S : Loc → BitVec 256) (t : D → BitVec 256) (l : Loc) (word : BitVec 256) (out : form l ≠ .out) :
+    extend D ∅ (refillDeepTable S t l word) = refillDeep S (extend D ∅ t) l word := by
+  funext q
+  by_cases inside : q ∈ D
+  · simp [extend, inside, refillDeepTable]
+  · have off : deepAt (base S (extend D ∅ t)) q = none := by
+      cases decoded : deepAt (base S (extend D ∅ t)) q with
+      | none => rfl
+      | some c =>
+        have shape := deepAt_some (base S (extend D ∅ t)) decoded
+        have eq : q = deepQuery c := by
+          apply Prod.ext shape.2.1
+          exact BitVec.eq_of_toNat_eq (shape.2.2.symm.trans (encode_eq c))
+        have mem : q ∈ D := eq.symm ▸ cover c
+        exact (inside mem).elim
+    rw [refillDeep_off_deep S (extend D ∅ t) l word out q off]
+    simp [extend, inside]
+
+/-- A finite class closed under relocation has the exact marginal law of the selected word. -/
+theorem word_law_of_deep_relocation {D : Finset Query} (cover : ∀ c : DCell, deepQuery c ∈ D)
+    (S : Loc → BitVec 256) (l : Loc) (seed : form l ≠ .seed) (out : form l ≠ .out)
+    (s : Finset (D → BitVec 256)) (closed : ∀ t ∈ s, ∀ w, refillDeepTable S t l w ∈ s) :
+    UniformOn s (fun t => (extend D ∅ t (packet (U S (extend D ∅ t)) l)).toFin) := by
+  let obs := fun t : D → BitVec 256 => (extend D ∅ t (packet (U S (extend D ∅ t)) l)).toFin
+  let move := fun (_ y : Uniform2754.Menu.Answer) (t : D → BitVec 256) =>
+    refillDeepTable S t l (BitVec.ofFin y)
+  change UniformOn s obs
+  apply Uniform2754.Compiler.Tape.ReaderService.Account.UniformOn.of_moves s obs move
+  · intro x y t mem _
+    refine ⟨closed t mem _, ?_⟩
+    unfold obs move
+    rw [extend_refillDeepTable cover S t l (BitVec.ofFin y) out, packet_refillDeep_same S _ l _ seed out]
+    have address := packet_refillDeep_same S (extend D ∅ t) l (BitVec.ofFin y) seed out
+    have stable := (congrArg (fun u => packet u l) (labels_refillDeep S (extend D ∅ t) l
+      (BitVec.ofFin y) seed out)).symm.trans address
+    unfold refillDeep
+    rw [stable, if_pos rfl] <;> rfl
+  · intro x y t _ eq
+    funext q
+    change refillDeep S (extend D ∅ (refillDeepTable S t l (BitVec.ofFin y))) l (BitVec.ofFin x) q.val = t q
+    have old : BitVec.ofFin x = extend D ∅ t (packet (U S (extend D ∅ t)) l) := by rw [← eq] <;> rfl
+    rw [extend_refillDeepTable cover S t l (BitVec.ofFin y) out, old, refillDeep_restore S _ l _ seed out]
+    simp [extend, q.property]
+
 def seedCell (sk : SecretKey) (l : Loc) : DCell :=
   (l, ⟨sk.toNat / 2^128, by have := sk.isLt; omega⟩, 0)
 
@@ -363,6 +412,8 @@ theorem seed_gen (sk : SecretKey) (l : Loc) (seed : form l = .seed) :
 #print axioms reply_refillDeep_of_other
 #print axioms packet_refillDeep_same
 #print axioms refillDeep_restore
+#print axioms extend_refillDeepTable
+#print axioms word_law_of_deep_relocation
 #print axioms seed_indices
 #print axioms seed_gen
 end
