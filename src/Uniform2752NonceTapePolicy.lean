@@ -47,6 +47,23 @@ theorem roomWithTapePolicy :
     (releaseMask d hb Q sites (fun t => policy t.val.2.1.1 (coinAt T a D R t.val)))
     (releaseFixedTable d hb Q sites (fun t => policy t.val.2.1.1 (coinAt T a D R t.val)))
 
+/-- A tape policy, accepted predicate and paid catalog preserve the room
+of the placed columns for the same ordered offers. -/
+theorem roomWithTapePolicyAndAccepted
+    (accepted : Member F T a D R → P → Prop)
+    (room : Room (directRows (orderedData d f) hb) Q sites) :
+    Room (directRows (paidOrderedData
+      { withTapePolicy d policy with accepted := accepted } f hb Q) hb) Q sites := by
+  let W := paidOrderedData { withTapePolicy d policy with accepted := accepted } f hb Q
+  let O := withTapePolicy (orderedData d f) policy
+  have hRoom : Room (directRows O hb) Q sites :=
+    (roomWithTapePolicy (orderedData d f) hb Q sites policy).mpr room
+  refine (room_iff_of_columns Q sites (directRows W hb) (directRows O hb) ?_ ?_).mpr hRoom
+  all_goals
+    intro i j t
+    funext q
+    rfl
+
 theorem tapePolicyUpper {E : Type} [Fintype E]
     (back : LocalPool (Rows T a D R) D (Q-6) → Half → Half → Tables D)
     (u : PoolReadout (installedDraw
@@ -93,6 +110,7 @@ theorem tapePolicyDraw [Nonempty R] {keys : ProbComp J} (rep : T.Represents keys
     winnerAtDraw input (withTapePolicy d policy) f hb Q sites b inside rep messages u _ agree upper⟩
 
 #print axioms roomWithTapePolicy
+#print axioms roomWithTapePolicyAndAccepted
 #print axioms tapePolicyUpper
 #print axioms tapePolicyDraw
 end SignedRow
