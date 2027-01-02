@@ -97,7 +97,6 @@ theorem threeSets :
   rw [stepGroup,Stage.after,if_pos (e j a).1] at t
   exact mem_filter.mpr ⟨(e j a).2,t⟩
 
-
 theorem candidates :
     ∃ A : Finset H, group (b+1) 3 g' ⊆ A ∧ (∀ j ∈ A, 3 ≤ (g' j).age (b+1)) ∧
     A.card = Fintype.card H - (moving r).card - (group b 1 g).card := by
@@ -138,5 +137,4 @@ theorem transition :
   exact z.trans (by rw [n])
 
 end Legal
-#print axioms Legal.transition
 end Short2755.Primary.RootGame.Alias29.Reentry

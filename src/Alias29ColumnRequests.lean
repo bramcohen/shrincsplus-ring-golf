@@ -46,6 +46,5 @@ theorem advance_fail (n : Nat) (s : Half) (z : List (Pair × Node))
       cases ok <;> cases g : t.q <;>
         simp only [g,evalWithAnswerFn_pure,reduceCtorEq] at no ⊢
   · rw [evalWithAnswerFn_pure]
-#print axioms advance_fail
 end
 end Alias29.Images.FieldTree.Sr.Signer

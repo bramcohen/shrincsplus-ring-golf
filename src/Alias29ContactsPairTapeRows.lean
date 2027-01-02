@@ -42,7 +42,5 @@ theorem priceLocal (hu : Width u) (hb : b<11) (hv : validState v q) (p : promote
   have x := keyTag hv.1 (congrArg Window.tx p)
   simp only [Tape.price,x.1,massEq u b q v hv p,packedWeight,seriesAcc]
   exact bottomLe _ _ (validUnit hu hb).1 _
-#print axioms priceWide
-#print axioms priceLocal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

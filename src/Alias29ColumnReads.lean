@@ -61,6 +61,5 @@ theorem reads (fuel : Nat) (s : Half) (z : List (Pair × Node))
         have twin := not_not.mp (mt covered no)
         rw [if_pos twin] at reply
         exact Option.map_eq_none_iff.mp reply
-#print axioms reads
 end
 end Alias29.Images.FieldTree.Sr.Signer

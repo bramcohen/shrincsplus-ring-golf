@@ -92,6 +92,5 @@ theorem orbit :
   refine Eq.trans (umean_congr (fun j => (umean_equiv (rotate j) (paid p reward)).symm)) ?_
   rw [Event.switchMean]
   exact umean_congr (paidAvg p reward)
-#print axioms orbit
 end
 end Short2755.Primary.RootGame.Alias29.Column

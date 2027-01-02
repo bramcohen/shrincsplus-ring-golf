@@ -37,6 +37,5 @@ theorem opening (z : Seed D) (v : Sites → Ans) (a : Ans)
   dsimp only at ht
   rw [le,re] at ht
   exact ht
-#print axioms opening
 end
 end Alias29.Shortage.Final

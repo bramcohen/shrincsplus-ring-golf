@@ -46,6 +46,5 @@ theorem highPolicy (sk : SecretKey) (p : Private) (x : D → Ans) :
   rw [policy_eq,policy_eq]
   dsimp only
   rw [highPlan sites sk p]
-#print axioms highPolicy
 end
 end Alias29.Shortage.Replay.Salted

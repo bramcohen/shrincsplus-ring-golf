@@ -63,7 +63,5 @@ theorem rootFits (K : Finset H) : Fits 0 (rootGroup K) (origin K.card) := by
   · rw [e _ (by decide) (by decide),card_empty];rfl
   · rw [e _ (by decide) (by decide),card_empty];exact le_rfl
   exact card_le_univ _
-#print axioms compress
-#print axioms rootFits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

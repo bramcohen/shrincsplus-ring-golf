@@ -73,6 +73,5 @@ def Layers.events (t : Layers D) (z : Seed D) : Failures :=
 def Layers.forest (t : Layers D) : Forest t.events :=
   ⟨fun sk => (t.leaf sk).row, fun sk => (t.branch sk).row,
     fun sk => (t.suffix sk).row,fun sk => (t.top sk).row⟩
-#print axioms Layers.forest
 end
 end Alias29.Shortage.Keys

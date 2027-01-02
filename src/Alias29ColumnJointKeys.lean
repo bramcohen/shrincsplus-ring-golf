@@ -89,7 +89,5 @@ theorem joint (f : Seed D → Finset A) (hd : 0 < d)
     ENNReal.ofReal_pow (by positivity),ENNReal.ofReal_natCast,ENNReal.ofReal_one] at e
   exact e
 
-#print axioms simultaneous
-#print axioms joint
 end
 end Alias29.Shortage.Keys

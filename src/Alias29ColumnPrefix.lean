@@ -33,6 +33,5 @@ theorem prefix_fill {J : Type} [DecidableEq J] {v : View J}
         · contradiction
         · simpa only [List.append_assoc,List.cons_append,List.nil_append] using ih e
 
-#print axioms prefix_fill
 end
 end Alias29.Shortage

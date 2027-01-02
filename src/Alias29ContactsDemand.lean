@@ -95,8 +95,4 @@ theorem ageNarrow {bound : ℕ} (r : Released a w s bound) (hb : bound ≤ 2)
   rw [show s+n=s+(n-1)+1 by omega] at h
   exact noDemand ⟨y,by omega,by omega,f⟩ h
 
-#print axioms ageNarrow
-#print axioms noDemand
-#print axioms demandReachable
-#print axioms ageDemand
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -42,6 +42,5 @@ theorem Roll.check (k : Fin 3) (seen : Bool) (h : Roll (Event.width k) q (2^192)
   apply div_le_div_of_nonneg_right _ (by positivity)
   rw [div_le_iff₀ (by positivity)]
   exact_mod_cast p
-#print axioms Roll.check
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

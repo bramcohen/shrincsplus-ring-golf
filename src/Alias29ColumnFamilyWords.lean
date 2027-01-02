@@ -115,8 +115,5 @@ theorem wG_eq (u : Nat) : ∀ k j s, wG u j k s = if j * u ≤ s then k.choose j
 theorem row_getD {w : Nat} (hw : 0 < w) (V k s : Nat) (hs : s ≤ V) : (cntRow w V k).getD s 0 = cntW w k s := by
   rw [cntRow_eq hw, List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range' (by omega)]; simp
 
-
-#print axioms wG_eq
-
 end Bud
 end Alias29.Images.FieldTree.Sr

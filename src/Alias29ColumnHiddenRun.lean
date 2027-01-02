@@ -30,7 +30,5 @@ theorem count_reduce (A : Adv G Msg D) (q L : ℕ) (u : St G Msg D)
     expectedValue (run P A q L u) (fun x => if win x then 1 else compress (runO P A q L u) f x) := by
   rw [compress_ev _ _ small,←runO_fst]
   simp only [expectedValue_bind,expectedValue_pure]
-#print axioms count_reduce
-#print axioms countedEV
 end
 end Alias29.TableRun

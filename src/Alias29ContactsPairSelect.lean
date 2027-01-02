@@ -61,7 +61,5 @@ theorem polynomial (g : H → Status) (u b : ℕ) :
   rw [Fintype.sum_option,Fintype.sum_bool]
   simp [token,sideRate]
   ring
-#print axioms chooseBand
-#print axioms polynomial
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

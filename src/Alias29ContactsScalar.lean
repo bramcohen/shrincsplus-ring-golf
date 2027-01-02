@@ -25,7 +25,6 @@ theorem singleSite (w : Site → ℚ) (P : End → Prop) (s : Site) :
   have c : (Fintype.card U : ℚ) ≠ 0 := by positivity
   field_simp
 
-
 def Flat (w : Site → ℚ) (x : Site) (p : ℚ) : Prop :=
   ∑ s,w s = 1 ∧ ∀ s, s≠x → Support ((s.val : ℤ)-x.val) → w s=p
 
@@ -67,7 +66,5 @@ theorem two (site : ∀ s i, (g s i).x=s) (b c : End) (same : c.x=b.x) (m n : Ma
   intro s e i
   exact ⟨quietOne g site b m s e i,quietOne g site c n s (by rw [same];exact e) i⟩
 
-#print axioms one
-#print axioms two
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Masks

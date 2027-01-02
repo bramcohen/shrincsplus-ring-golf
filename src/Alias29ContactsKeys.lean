@@ -87,7 +87,5 @@ theorem twoPrice (x : Site) (t u : Column) (m n : Mask) (a p : ℚ) :
     (fun s e i => ⟨quietOne realize (fun _ _ => rfl) (realize x t) m s e i,
         quietOne realize (fun _ _ => rfl) (realize x u) n s e i⟩)
 
-#print axioms onePrice
-#print axioms twoPrice
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

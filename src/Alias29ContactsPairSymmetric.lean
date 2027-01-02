@@ -60,6 +60,5 @@ theorem wideBound (n d e : ℕ) (l : d≤n) (h : e≤d) :
     (mem_range.mpr (Nat.lt_succ_of_le h))).trans
       (single_le_sum (f:=fun a => ∑ i∈range (a+1),wideCount n a * a.choose i)
         (fun _ _ => Nat.zero_le _) (mem_range.mpr (Nat.lt_succ_of_le l)))
-#print axioms wideBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

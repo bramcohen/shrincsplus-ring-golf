@@ -56,6 +56,5 @@ theorem full_same (A : Judge) (t : Tr)
     · exact fun u w => congrFun (congrArg Prod.snd same) (u,w)
     · exact congrArg (fun p => p.1.1) same
     · exact congrArg (fun p => p.1.2) same
-#print axioms full_same
 end
 end Alias29.Images.FieldTree.Sr.Inputs

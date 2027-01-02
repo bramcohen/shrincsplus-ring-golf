@@ -87,7 +87,5 @@ theorem generating :
   rw [sum_subtype _ (fun q => alphabetIff q)]
   exact sum_congr rfl fun a _ => (a.weightEq u o ι E L).symm
 
-#print axioms generating
-#print axioms totalCard
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Frame

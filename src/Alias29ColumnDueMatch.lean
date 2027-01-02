@@ -24,6 +24,5 @@ theorem matched (complete : Extends D) (v : Sites → Ans) (y : Ans) :
       liveHash sites roots cb x fib T v y := by
   unfold liveHash
   exact patchedHash sites roots cb complete x fib T v y
-#print axioms matched
 end
 end Alias29.Shortage.Replay

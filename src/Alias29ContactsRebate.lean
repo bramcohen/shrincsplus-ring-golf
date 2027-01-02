@@ -77,7 +77,6 @@ theorem pairDelta (v : Bool) :
     simp only [h,if_neg ne,zero_mul,zero_div,sum_const_zero]
   · simp
 
-
 theorem centerExpansion (g : Site → ℕ) :
     (∑ d : Site, posPair false true d / 1020^2 * ((g d : ℚ)/1020^2)) =
       (g 0 : ℚ)/1020^4 := by
@@ -105,8 +104,5 @@ theorem oneEach : firstCond 1 1 - secondCond 1 1 = 129751688324/(6*1020^4) := by
   rewrite [←sum_filter,filter_mem_eq_inter,univ_inter,←sum_div,←Nat.cast_sum,discounts.2]
   norm_num
 
-#print axioms loneSecond
-#print axioms doubleCenter
-#print axioms oneEach
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

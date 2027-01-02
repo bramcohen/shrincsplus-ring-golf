@@ -29,6 +29,5 @@ theorem ordinaryCharge (hq : 0 < Fintype.card H) (cap : Fintype.card H ≤ 28)
     (fun v hv => if_neg (not_lt.mpr hv)) nz price last
   simp_rw [throughTarget k _ hs,tariffTotal] at t
   exact t
-#print axioms ordinaryCharge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

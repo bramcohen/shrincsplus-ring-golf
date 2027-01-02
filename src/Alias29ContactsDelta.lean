@@ -90,6 +90,5 @@ theorem deltaFormula (w : Bool → Site → ℚ) :
   push_cast
   ring
 
-#print axioms deltaFormula
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

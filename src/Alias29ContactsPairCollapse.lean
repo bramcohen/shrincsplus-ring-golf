@@ -40,6 +40,5 @@ theorem shortPrice (h : weight g u b p ≠ 0) (r : Fits b g w)
   simp only [N,Nat.cast_pow,Nat.cast_mul,Nat.cast_ofNat,mul_pow]
   field_simp
   rw [mul_assoc,mul_comm]
-#print axioms shortPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

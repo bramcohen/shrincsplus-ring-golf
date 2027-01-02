@@ -70,7 +70,5 @@ omit hm hd hx in
 theorem divideExpense : primary p v b i z m d x + vacantDebit p v b i z m d x =
     debit p v b i z m d x := by simp [primary,vacantDebit];split <;> simp
 
-#print axioms debitFine
-#print axioms debitLinear
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

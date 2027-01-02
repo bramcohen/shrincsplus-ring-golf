@@ -37,6 +37,5 @@ theorem thinSmaller (s : ℕ) (h : s < populationSize k n + 1) :
     unitCoeff u b k n m true d s ≤ unitCoeff u b k n m false d s := by
   rw [recoverWhole _ _ _ _ _ _ _ _ h,recoverWhole _ _ _ _ _ _ _ _ h]
   exact sum_le_sum fun i _ => wholeThin u b k n m d i
-#print axioms thinSmaller
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -50,6 +50,5 @@ theorem weightedRow (v : w.k+w.x≤q) (h : ∀ d, orderedBill (B d)) (C : ℕ)
     (e : paySum (q-w.k-w.x) D (quoteStep u b q R Z w i j B cut) ≤ C * D^(q-w.k-w.x)) :
     fusedRow u b q D R Z w i j B cut ≤ C * fusedDen b q D :=
   aggregateRow u b q D R Z w i j B cut v _ C (fun d _ => oneHead _ _ _ _ _ _ _ _ _ _ _ (h d)) e
-#print axioms weightedRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

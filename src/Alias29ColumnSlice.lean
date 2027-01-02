@@ -73,8 +73,6 @@ theorem reads [DecidableEq D] (x : D → Ans) (z : Sites → Ans)
   change (left p h).install x z (p.pick x (upper l r ((slots h (low p x)).pick _))) = _ at a
   rw [(slots h (low p x)).back _ hi] at a
   exact a
-#print axioms left
-#print axioms reads
 end Slice
 end
 end Alias29.Shortage

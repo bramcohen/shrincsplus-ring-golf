@@ -105,6 +105,5 @@ theorem below_ok (s : Shp) (k i : Nat) (u : k ≤ 9) (h : Fits s k i = true) :
       · exact climb h.1.1.1 (by omega) _ (wr y)
 
 theorem fits3 : Fits (tr 3) 9 0 = true := by decide +kernel
-#print axioms below_ok
 end
 end Alias29.Shortage

@@ -43,7 +43,6 @@ theorem UV_eq : ∀ (t : Tr) (k i : Nat), UV h c t k i = luv merkleNodeOf rsd (s
     rw [UV, D, UV_eq l, UV_eq r, E_eq h c l, E_eq h c r, agree_eq]
     rfl
 
-
 theorem sameNode : merkleNodeOf = Alias29.Shortage.merkleNodeOf := by
   rfl'
 theorem inBook (b n : Nat) (l r : Tr) (k i : Nat) (j : Pair)
@@ -52,7 +51,5 @@ theorem inBook (b n : Nat) (l r : Tr) (k i : Nat) (j : Pair)
   apply ShrincsGolfCandidate.Match.lst_sub
   rw [D, E_eq, E_eq, agree_eq,sameNode] at e
   exact e
-#print axioms UV_eq
-#print axioms inBook
 end
 end Alias29.Images.FieldTree.Sr.Signer

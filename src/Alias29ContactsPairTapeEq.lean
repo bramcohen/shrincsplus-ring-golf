@@ -57,7 +57,5 @@ theorem priceTop (A : Lookup) (u b : ℕ) (h : Complete A) (k : ℕ) :
     simp only [Tape.gain,eq];rfl
   rw [y]
   exact quoteEqWide A _ _ _ _ _ _ _ h k
-#print axioms actualGain
-#print axioms priceTop
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

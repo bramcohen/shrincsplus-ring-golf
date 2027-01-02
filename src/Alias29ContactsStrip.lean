@@ -80,8 +80,5 @@ theorem balancePos (b lane : ℕ) : 0 ≤ balance p v m d x b lane := by
   rw [balance,avg]
   exact div_nonneg (sum_nonneg fun _ _ => lanePos hm hd hx _ _) (by positivity)
 
-#print axioms stripSplit
-#print axioms futureStep
-#print axioms balancePos
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

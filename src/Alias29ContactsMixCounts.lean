@@ -68,7 +68,5 @@ theorem firstCond31 : firstCond 3 1 = 1646009310146444/6624484819200000 := by rw
 theorem firstCond32 : firstCond 3 2 = 12022966364305697052/40541847093504000000 := by rw [firstFormula,FastPairs.first32];norm_num
 theorem firstCond33 : firstCond 3 3 = 84847606515483360614420/248116104212244480000000 := by rw [firstFormula,FastPairs.first33];norm_num
 
-#print axioms firstCond33
-#print axioms mixThree
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

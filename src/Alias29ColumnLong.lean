@@ -39,7 +39,6 @@ theorem complete {r : ℚ} (h : (w,r) ∈ AllRows.rows)
     fromDraws (R) h low edge _ total hd nn ν M g localLaw T
       (ordinary_replay ν u adv q w localLaw) hw mean other z reserve hz point regular c hc big _
       (high_replay ν u adv q w big) excess he _ (split_trial ν G adv q (2^40) w)⟩
-#print axioms complete
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped
 
@@ -110,7 +109,6 @@ theorem finish {r : ℚ} (h : (w,r) ∈ AllRows.rows)
     · rw [add_assoc]
       exact le_add_of_le_of_nonneg (le_max_left _ _) (nnz i)
     · exact (point i).trans (add_le_add_left (add_le_add_left (le_max_right ..) _) _)
-#print axioms finish
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped
 
@@ -181,7 +179,6 @@ theorem sufficient {r : ℚ} (h : (w,r) ∈ AllRows.rows)
     ∃ p : ℚ, splitRisk ν G adv q ≤ ENNReal.ofReal (p:ℝ) ∧
       CellChoice.Prefix.loaded q p ≤ q*(1/2^127) := by
   exact (withMean ν keys adv q w x y h low edge hw hi total hd mean reg hc nx ny localPrice hh).2
-#print axioms sufficient
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped
 
@@ -218,6 +215,5 @@ theorem byTicket {r : ℚ} (h : (w,r) ∈ AllRows.rows)
     ∃ p : ℚ, splitRisk ν G adv q ≤ ENNReal.ofReal (p:ℝ) ∧
       CellChoice.Prefix.loaded q p ≤ q*(1/2^127) := by
   exact sufficient ν keys adv q w x y h low edge hw hi total hd mean reg hc nx ny localPrice headerOK
-#print axioms byTicket
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped

@@ -94,6 +94,5 @@ theorem selectionSeries :
     card_sdiff_of_subset o.member,olderCard]
   rfl
 
-#print axioms selectionSeries
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Frame

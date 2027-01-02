@@ -83,6 +83,5 @@ theorem throughTarget {s : ℚ} (hs : 0 ≤ s) :
   intro v _
   simp only [front,localPrefix,mul_assoc]
   rfl
-#print axioms throughTarget
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

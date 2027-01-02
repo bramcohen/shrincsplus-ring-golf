@@ -16,6 +16,5 @@ attribute [local irreducible] Top.policy prepared
 theorem policy_eq (z : Seed D) :
     policyAt sites roots cb z = Top.policy ((prepared sites z.1).plan z.2) := rfl
 
-#print axioms policy_eq
 end
 end Alias29.Shortage.Replay

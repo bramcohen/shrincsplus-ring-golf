@@ -189,9 +189,5 @@ theorem secondMoment :
   rw [avgScale,paired]
   simp_rw [unionEq,mul_sum]
 
-#print axioms signedExpansion
-#print axioms firstMoment
-#print axioms secondMoment
-#print axioms outside
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Masks

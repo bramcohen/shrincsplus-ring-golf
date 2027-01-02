@@ -67,7 +67,5 @@ theorem bitmapTwo (i j : Row) : bothKey (marks i) (marks j) = twoKey i.1 j.1 i.2
   exact Prod.ext (e 0 (mem_insert_self ..))
     (sum_congr rfl (fun d h => e d (mem_insert_of_mem h)))
 
-#print axioms foldPair
-#print axioms bitmapTwo
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

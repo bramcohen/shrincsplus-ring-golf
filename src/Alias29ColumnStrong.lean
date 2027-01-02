@@ -75,6 +75,5 @@ theorem strong_trial (g : Answer → ℚ) (n : ℕ) (s : Search.Cache) (k : ℕ)
           Prod.ext (fix_cache (f:=f) s x).symm rfl
         rw [pair] at eq
         exact eq
-#print axioms strong_trial
 end
 end Short2755.Primary.RootGame.Alias29.External.Next

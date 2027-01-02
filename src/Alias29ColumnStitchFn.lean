@@ -12,6 +12,5 @@ attribute [local irreducible] frame msg tab
 
 def splice (g h : Hash) : Hash := @stitch Query (Counter92.Salt × Message) (BitVec 256)
   frame (fun q => g q) (fun q => h q)
-#print axioms splice
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

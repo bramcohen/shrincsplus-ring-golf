@@ -50,6 +50,5 @@ theorem chosenKey (z : Seed D) (v : Sites → Ans) (a : Ans)
       pk.toNat = Alt131.residue q y.val + 5*(reduce a).val ∧
       Alt131.checkedJoin pk.toNat y.val (q/524288/5) = some q :=
   opening _ z v a (Tree.sharedPhysical z.1 (cb z.1)) (matching sites roots cb z v) e
-#print axioms chosenKey
 end
 end Alias29.Shortage.Replay

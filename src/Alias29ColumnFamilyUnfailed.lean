@@ -28,6 +28,5 @@ theorem unfailed {b n : Nat} {l r : Tr} {k : Nat}
   rw [lost_map (vp (XL h c l k 0) (XR h c r k 0)) (rootRead h c l r k) (fun p => h (c.ask k 0 0 p.1 p.2))
     A G B a u (fun _ => rfl), List.map_take,←D_eq,D,E_eq h c l,E_eq h c r,agree_eq,sameNode]
   exact hit
-#print axioms unfailed
 end
 end Alias29.Images.FieldTree.Sr.SearchP

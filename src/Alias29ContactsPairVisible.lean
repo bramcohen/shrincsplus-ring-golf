@@ -75,6 +75,5 @@ theorem dominate (A : ℕ → ℕ → ℚ) (s : ℚ)
   · rw [t,(a t).2];exact late (a t).1
   · rw [t,(p.unseen j z t).2];exact full (p.unseen j z t).1
   rw [t];exact (old _).1
-#print axioms dominate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Palette

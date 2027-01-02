@@ -9,22 +9,11 @@ def packet312 := gatherRead (eval% gatherCached 64 1 1 2)
 def packet313 := gatherRead (eval% gatherCached 64 1 1 3)
 def packet314 := gatherRead (eval% gatherCached 64 1 1 4)
 def packet315 := gatherRead (eval% gatherCached 64 1 1 5)
-theorem packet310_ok (i o : Bool) : agrees 64 1 1 0 i o (packet310 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet310_ok
-theorem packet311_ok (i o : Bool) : agrees 64 1 1 1 i o (packet311 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet311_ok
-theorem packet312_ok (i o : Bool) : agrees 64 1 1 2 i o (packet312 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet312_ok
-theorem packet313_ok (i o : Bool) : agrees 64 1 1 3 i o (packet313 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet313_ok
-theorem packet314_ok (i o : Bool) : agrees 64 1 1 4 i o (packet314 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet314_ok
-theorem packet315_ok (i o : Bool) : agrees 64 1 1 5 i o (packet315 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet315_ok
+private abbrev A (l : Nat) (p : Bool → Bool → Nat → Nat) := ∀ i o : Bool, agrees 64 1 1 l i o (p i o)
+theorem packet310_ok : A 0 packet310 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet311_ok : A 1 packet311 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet312_ok : A 2 packet312 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet313_ok : A 3 packet313 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet314_ok : A 4 packet314 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet315_ok : A 5 packet315 := by intro i o; cases i <;> cases o <;> decide +kernel
 end Alias29.PairLite

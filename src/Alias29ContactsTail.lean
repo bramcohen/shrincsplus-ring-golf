@@ -104,6 +104,4 @@ theorem chargedTail (hu : Width u) (hw : (w.site 0).val < u)
     refine le_of_mul_le_mul_right (k.trans ?_) (show (0:ℚ) < 2^(44-d) by positivity)
     field_simp
     nlinarith only [mul_le_mul_of_nonneg_left f nz]
-#print axioms totalHistory
-#print axioms chargedTail
 end Short2755.Primary.RootGame.Alias29.Reentry

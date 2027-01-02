@@ -50,7 +50,5 @@ theorem largeMonotone {x y : RawRates} (h : ∀ k n, 28<n → n≤98 → x k n �
   split
   · exact h k _ (by assumption) (mem_range.mp hi)
   exact le_rfl
-#print axioms largeSplit
-#print axioms smallSplit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

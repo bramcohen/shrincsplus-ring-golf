@@ -48,6 +48,5 @@ theorem collectSlots (q m : ℕ) (h : m≤q) (f : ℕ → ℕ → ℕ)
   simp only [mem_sigma,mem_range] at t
   obtain ⟨x,y,w⟩ := slotBounds q d e (by omega) (by omega)
   simp only [g,y,w]
-#print axioms collectSlots
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

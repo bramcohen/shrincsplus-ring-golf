@@ -35,6 +35,5 @@ theorem next_chunk {b n : Nat} {l r : Tr} {k : Nat}
     have right := (Ok.le h c orr).trans (E_len h c _ _ _)
     exact ⟨t,order,by omega,more,e⟩
   · exact (bad.2.2.2.2.2.2 key.2).elim
-#print axioms next_chunk
 end
 end Alias29.Images.FieldTree.Sr.SearchP

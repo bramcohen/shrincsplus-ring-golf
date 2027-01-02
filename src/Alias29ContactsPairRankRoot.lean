@@ -33,6 +33,5 @@ theorem centerDigitsEq (u : ℕ) (v : Bool) (h : ∀ i,t i≤cap b+1) :
     centerDigits,startKeep b t R v h]
   rw [startPay b t R v 0 (by decide) h,startPay b t R v 1 (by decide) h,startPay b t R v 2 (by decide) h,startPay b t R v 3 (by decide) h]
   simp [add_assoc]
-#print axioms centerDigitsEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

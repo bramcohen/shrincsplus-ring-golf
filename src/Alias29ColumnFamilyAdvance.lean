@@ -35,6 +35,5 @@ theorem chunks {b m s : Nat} {l r : Tr} {k : Nat}
 theorem hf_next (b m s : Nat) (l r : Tr) (k : Nat) :
     { hf h c b l r k 0 m s with q := [] } = hf h c b l r k 0 (dt h c b l r k 0 s).length s := by
   simp only [hf,List.drop_length]
-#print axioms read_hf
 end
 end Alias29.Images.FieldTree.Sr.SearchP

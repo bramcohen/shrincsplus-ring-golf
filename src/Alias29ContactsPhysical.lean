@@ -79,7 +79,5 @@ theorem firstCharge (x : Site) : (∑ a, tally x a) = 2320 := by
   simpa using (powers x 1).trans (by simpa using singles)
 theorem secondCharge (x : Site) : (∑ a, (tally x a)^2) = 5640 := by rw [powers];exact doubles
 
-#print axioms firstCharge
-#print axioms secondCharge
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

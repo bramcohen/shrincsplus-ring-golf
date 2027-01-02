@@ -38,6 +38,5 @@ theorem rerollEV (f : Snapshot D → ℝ≥0∞) :
         expectedValue ($ᵗ Private) (fun p => f (reroll x p))) := by
   have e := sameEV (freshPool sites roots cb (fun x => (pure x : ProbComp (Snapshot D)))) f
   simpa only [expectedValue_bind,expectedValue_pure,bind_pure] using e
-#print axioms rerollEV
 end
 end Alias29.Shortage.Replay.Salted

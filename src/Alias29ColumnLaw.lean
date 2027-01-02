@@ -69,6 +69,5 @@ theorem rawTransfer :
   rw [mul_comm _ rho,mul_assoc]
   exact e.trans (mul_le_mul_of_nonneg_left r (by decide +kernel : 0 ≤ rho))
 
-#print axioms rawTransfer
 end
 end Short2755.Primary.RootGame.Alias29.Column

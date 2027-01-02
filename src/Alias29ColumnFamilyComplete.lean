@@ -20,7 +20,5 @@ theorem exactTips (key : BitVec 128) (a : Accepted) (x : D → Ans) :
 def data (D : Finset Query) : Data D :=
   sources tips fun _ _ _ _ u => value rfl (tableAgrees u _)
 def layers (cap : OpenSpace D) := make cap (data D)
-#print axioms layers
-#print axioms exactTips
 end
 end Alias29.Shortage.Keys.Family.Fts

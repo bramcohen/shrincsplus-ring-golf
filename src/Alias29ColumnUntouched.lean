@@ -61,6 +61,5 @@ theorem makeDet (s : Shp) (t : Tr) (et : shp t = s) (es : tr 3 = s) (ok : layout
     simp only [id_eq,and_split]
     exact prepDet (shp l) (shp r) n p (spacious3 19 n (shp l) (shp r) es)
       (subject l z.1 8 0) (subject r z.2 8 1) (l.cap+r.cap)
-#print axioms makeDet
 end
 end Alias29.Shortage.Replay

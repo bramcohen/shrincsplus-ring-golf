@@ -57,7 +57,5 @@ theorem scale {m : ℕ} (hm : m ≤ 21549) : rate^m * rho * (1-delta) ≤ 1 := b
   rw [←mul_pow]
   exact pow_le_one₀ (by decide +kernel) (by decide +kernel)
 
-#print axioms maxRatio
-#print axioms scale
 end
 end Short2755.Primary.RootGame.Alias29.Column

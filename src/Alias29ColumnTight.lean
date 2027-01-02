@@ -69,6 +69,5 @@ theorem Ledger.withRotation (low : 1 ≤ q) (hi : q ≤ 2^127) (hn : n ≤ 2^41)
   rw [←Rat.cast_add]
   exact (Rat.cast_le (K:=ℝ)).mpr (by linarith only [roomForRotation q])
 
-#print axioms Ledger.withRotation
 end
 end Short2755.Primary.RootGame.Alias29.External

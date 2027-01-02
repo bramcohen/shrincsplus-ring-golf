@@ -51,7 +51,5 @@ theorem fixedPrivate (sk : SecretKey) (x : D → Ans) (p : Private) :
 theorem fixedSalt (sk : SecretKey) (x : D → Ans) (t : Starts) :
     (make cap d).events (sk,fill ok sk x t) = (make cap d).events (sk,x) := by
   simp only [Layers.events,make,bad_refresh]
-#print axioms fixedSalt
-#print axioms fixedPrivate
 end
 end Alias29.Shortage.Keys.Family

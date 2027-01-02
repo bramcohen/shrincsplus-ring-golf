@@ -19,5 +19,4 @@ theorem matchRun (h : Hash) (sub : Submission) (p : Program) (i : ShrincsGolf.In
     ⟨if execution.exit = .success then some (readOutput sub.sizes sub.layout p execution.state) else none,
       execution.cycles,execution.compressions⟩)
 
-#print axioms matchRun
 end Alias29.Images.KeyFloor

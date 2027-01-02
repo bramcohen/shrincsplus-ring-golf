@@ -40,6 +40,5 @@ theorem Escort.sign (a : Escort w h sk d r T v L k b) (m : Message)
     · exact Or.inl g
     exact Or.inr ⟨List.mem_cons_self,u⟩
   exact Or.inr ⟨List.mem_cons_of_mem _ p,b⟩
-#print axioms Escort.sign
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

@@ -48,6 +48,5 @@ theorem oneHead (d : ℕ) (v : orderedBill (B d)) :
   have h := (limits b).1
   exact (channelUpper _ _ _ _ _ _ _ _ _ v).trans
     (riseDiv_le _ _ (by unfold costUnit;positivity))
-#print axioms oneHead
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

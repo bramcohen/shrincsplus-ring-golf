@@ -71,6 +71,5 @@ theorem tier {m : ℕ} (h : n ≤ m) :
     occurrenceCost shallow k m + occurrenceCost directHit k m := by
   have p := monotone_nat_of_le_succ (f:=occurrenceCost (branch true) k) (tierOne k) h
   simpa only [branchPrice,if_true] using p
-#print axioms tier
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

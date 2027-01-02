@@ -46,7 +46,5 @@ theorem fill_law {γ : Type} (f : (D → Ans) → ProbComp γ) :
     𝒮[tableDraw D >>= fun x => startTable Message >>= fun t => f (fill ok sk x t)] := by
   letI : SampleableType (D → Ans) := tableSampler D
   exact insertLaw (index ok sk) f
-#print axioms fill_law
-#print axioms atIndex
 end
 end Alias29.Shortage.Replay.Salted

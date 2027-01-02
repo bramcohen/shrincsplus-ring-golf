@@ -46,7 +46,5 @@ theorem spacious3 (b n : Nat) (l r : Shp) (e : tr 3 = join b n l r) : Spacious l
 def slots {l : Shp} (h : Spacious l) (o : Orc Node Ans l) :=
   pad (exl merkleNodeOf rsd l o) ((exl_length merkleNodeOf rsd l o).trans h.1) h.2
 
-#print axioms spacious3
-#print axioms slots
 end
 end Alias29.Shortage

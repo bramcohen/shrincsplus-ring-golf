@@ -36,6 +36,5 @@ theorem finish {limit : ℚ} (n : Fintype.card J ≤ 21549) (pos : 0 ≤ limit)
     (by decide +kernel : 0 ≤ rho))).trans ?_
   rw [←mul_assoc]
   exact (mul_le_mul_of_nonneg_right (scale n) pos).trans (one_mul limit).le
-#print axioms finish
 end
 end Short2755.Primary.RootGame.Alias29.Column

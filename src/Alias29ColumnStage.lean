@@ -68,7 +68,5 @@ theorem includeExceptions (Q : ℕ) (low : 2 ≤ Q) (hi : Q ≤ 2^127)
   have h : 0 ≤ extras Q := by unfold extras otherExtras disorder leafRate; positivity
   rw [←ENNReal.ofReal_add (Rat.cast_nonneg.mpr (by positivity)) (Rat.cast_nonneg.mpr h),←Rat.cast_add]
   exact ENNReal.ofReal_le_ofReal ((Rat.cast_le (K:=ℝ)).mpr (finalCost Q low hi))
-#print axioms includeExceptions
-#print axioms survival
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped

@@ -19,6 +19,5 @@ theorem renewPolicy (sk : SecretKey) (x : D → Ans) (g : Hash) :
     policyAt sites roots cb (sk,weave x g) = policyAt sites roots cb (sk,x) := by
   rw [policy_eq,policy_eq]
   exact congrArg (fun p : Top.Plan Sites => Top.policy p) (sameColumns sites sk x g).2
-#print axioms renewPolicy
 end
 end Alias29.Shortage.Replay.Salted

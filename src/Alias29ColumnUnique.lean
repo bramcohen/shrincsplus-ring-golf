@@ -18,6 +18,5 @@ theorem count_unique {T R : Type} [DecidableEq R] (f : T → R) (w : List T) (nd
     rw [List.count_eq_zero_of_not_mem hn]
     decide
 
-#print axioms count_unique
 end
 end Alias29.Shortage

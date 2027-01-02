@@ -62,7 +62,5 @@ theorem linearFactor (a : H → X) (x : Word44 → ℚ) (hx : ∀ w, 0 ≤ x w) 
   funext y
   simp only [t,localPrefix,score,framesEq,Lanes.pay,ite_self,if_true,one_mul,unitTerms,terms]
   ring
-#print axioms firstPrice
-#print axioms linearFactor
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -41,7 +41,5 @@ theorem askSign_ok (m : Message) (c : View) (ok : TInv d r T c) :
   obtain ⟨e,j,_,l,_⟩ := esignLookup_props i m t
   rw [i.hon m t] at e l
   exact ⟨e,j,fun a u h => (l a u h).imp_left (v a u)⟩
-#print axioms askHash_ok
-#print axioms askSign_ok
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

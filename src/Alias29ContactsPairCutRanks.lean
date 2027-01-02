@@ -67,6 +67,5 @@ theorem ranks (n : ℕ) (hn : n≤b) (incoming : Bool) :
       exact mul_le_mul_of_nonneg_left (ih (by omega) _) (nonnegAvg _)
     simp only [avg,Finset.sum_const_zero,zero_div];exact le_rfl
 
-#print axioms ranks
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Cut

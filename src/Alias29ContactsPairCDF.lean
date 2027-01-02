@@ -40,6 +40,5 @@ theorem boothValue (l : Role) (ht : ∀ i, t i ≤ cap b+1) :
   induction offers g u b f l with
   | nil => simp
   | cons a l ih => simp [ih,sliceValue b g p v t R a ht,mul_add]
-#print axioms boothValue
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

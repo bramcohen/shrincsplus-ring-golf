@@ -80,6 +80,5 @@ theorem Known.touched (h : Known c) (d : Dig) (m : Message) :
     cases w.1 <;> simp
   · simp only [support_pure,Set.mem_singleton_iff] at hy
     exact hy.symm ▸ h
-#print axioms Known.touched
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

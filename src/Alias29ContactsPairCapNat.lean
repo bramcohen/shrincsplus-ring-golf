@@ -56,6 +56,5 @@ theorem capPrice (w : Window) (q : ℕ) (h : validState w q) (i : Bool) :
       (chargeInt w.k i (endRates w q) 0 : ℚ)/chargeDen (endRates w q) := by
   rw [endLoop q w h,endLoop q w h,loopMean,←loopInt _ _ _ (endRatesOK w q)]
   exact laterMono (cellUpper _ _) _ (endRatesOK _ _) _
-#print axioms capPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

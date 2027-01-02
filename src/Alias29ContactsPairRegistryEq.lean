@@ -11,5 +11,4 @@ theorem registered_ok : Complete registered := by
   · exact block3_ok e l h i o
   · exact block4_ok e l h i o
   · exact block5_ok e l h i o
-#print axioms registered_ok
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

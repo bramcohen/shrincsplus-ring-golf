@@ -42,6 +42,5 @@ theorem noSpan : spanCount b t 0 0 = radix b := by
     intro i _;exact le_rfl
   rw [oneCount,if_pos v,y] at z
   simpa [spanCount,selected] using (cnt_eq b (fun _ => cap b+1) (fun _ => le_rfl)).trans z
-#print axioms oneFast
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

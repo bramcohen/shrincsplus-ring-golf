@@ -25,5 +25,4 @@ theorem mergeH_update_H (g : Hash) (fib : FibTab) (T : DigTab)
       mergeH g (Function.update fib ((r,m),o) v) (Function.update T (r,m) o) :=
   update_i frame (fun q => g q) fib T (msg r m) (r,m) (fun _ => frame_eq) o v
 
-#print axioms mergeH_update_H
 end Short2755.Primary.RootGame.Alias29.External.Projection

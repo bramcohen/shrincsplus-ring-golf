@@ -35,8 +35,6 @@ theorem right (side : Top.Side Top.Right) (xs : List Top.Right)
   apply List.filter_eq_self.mpr
   intro r hr
   exact (List.mem_filter.mp (rightKeep side xs r hr (unique r hr))).2
-#print axioms right
-#print axioms perm
 end Replay
 end
 end Alias29.Shortage

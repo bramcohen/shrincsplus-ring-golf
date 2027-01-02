@@ -41,7 +41,5 @@ theorem balance (reward : Pay D) (nn : ∀ i z v, 0 ≤ reward i z v) :
   apply congrArg (expectedValue sampleCell)
   funext c
   exact (draw_eq (policyAt sites roots cb z) c (reward z) (nn z)).symm
-#print axioms prior
-#print axioms balance
 end
 end Alias29.Shortage.Replay

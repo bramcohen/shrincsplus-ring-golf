@@ -53,7 +53,5 @@ theorem install_weave {J : Type} (p : Placement D J) (x : D → Ans) (g : Hash)
     rw [e.choose_spec] at no
     simp only [weave,no,Option.isSome_none,Bool.false_eq_true,if_false,dif_pos e]
   · simp only [weave,dif_neg e]
-#print axioms install_weave
-#print axioms all_weave
 end
 end Alias29.Shortage.Replay

@@ -27,6 +27,5 @@ theorem renewRoot (tree : OracleComp HashSpec Pk.Top) (st : Stable tree D)
     rw [pa,table_weave _ _ _ (plainMerge _),table_weave _ _ _ (plainRepeat _ 0 (Nat.zero_le 1))]
   · intro i
     exact plainRepeat _ 1 le_rfl
-#print axioms renewRoot
 end
 end Alias29.Shortage.Replay.Salted

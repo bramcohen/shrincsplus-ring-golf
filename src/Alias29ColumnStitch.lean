@@ -38,6 +38,5 @@ theorem stitch_right {Q A Y : Type} [DecidableEq Q] (read : Q → Option A) (g h
     simp [stitch,e,Option.isSome_iff_ne_none]
   · simp only [Function.update_of_ne d,stitch]
 
-#print axioms stitch_right
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

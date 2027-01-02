@@ -65,7 +65,5 @@ theorem pay (s : Wide.Cache) (k : ℕ) (x : Answer)
     exact m.2 (.inr (Finset.mem_sdiff.mpr ⟨top,no⟩))
   simp only [l.1,l.2,i,false_or,if_false,seen,not_false_eq_true,true_and,decide_true,Bool.true_and,
     Bool.not_true,if_false,if_true,Bool.false_eq_true]
-#print axioms pay
-#print axioms fullNext
 end
 end Short2755.Primary.RootGame.Alias29.External.Next

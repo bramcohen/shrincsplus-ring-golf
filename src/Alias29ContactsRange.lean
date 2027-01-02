@@ -44,6 +44,5 @@ def aboveLaw {c : Load.Charges}
     have e : above k n = fun _ => 0 := funext fun _ => if_neg h
     rw [e,avgConst]
     exact c.nn k n
-#print axioms aboveLaw
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -24,8 +24,6 @@ def resolve (x : Option Submit × Log) : OracleComp World Bool := do
   let forged ← liftM (checkForgery (machinePrograms candidate) pk x.2 v)
   return decide x.2.WithinLifetime && forged
 
-
 theorem meter_return (v : Bool) (u i : ℕ) : meter h tp (pure v) u i = (v,u,i) := rfl
-#print axioms Closed
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

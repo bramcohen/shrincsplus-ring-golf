@@ -56,8 +56,6 @@ theorem afterSign (m : Message) (f : Option Sig → Session)
   simp only [compile,OracleComp.construct_query_bind,Trace.sign,erun]
   rw [(askSign_ok d r T m c ok).1,rel]
   rfl
-#print axioms afterSign
-#print axioms afterDigest
 end Local
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

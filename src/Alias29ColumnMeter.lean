@@ -43,8 +43,5 @@ theorem meter_hash (p : OracleComp HashSpec α) (u i : ℕ) :
     change meter h tp (liftM (k (h q))) (u+1) i =
       (evalWithAnswerFn h (k (h q)),u+(1+calls h (k (h q))),i)
     rw [ih,Nat.add_assoc]
-#print axioms meter_hash
-#print axioms metered
-#print axioms meter_bind
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

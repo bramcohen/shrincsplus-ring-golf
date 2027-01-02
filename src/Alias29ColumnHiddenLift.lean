@@ -61,6 +61,5 @@ def countedComparison (small : ∀ c n, fee c n ≤ 1) (e : 𝒮[accDist (config
     rw [←count_reduce _ A q L (initSt b a) (atCount fee) (fun _ n => small _ n)
       (seenMain g.covered (b++a))]
     exact fixed b a hb ha
-#print axioms countedComparison
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped

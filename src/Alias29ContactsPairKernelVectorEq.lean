@@ -33,5 +33,4 @@ theorem contractedEq (A : Cells) (u b k d : ℕ) (wide i : Bool) (G : Gain) (e :
         kernel A u b k d e wide i o a.val s * G o a.val s := by
   rw [contracted,dotEq _ _ _ _ _ _ h]
   exact flatten _ _ _
-#print axioms contractedEq
 end Alias29.PairLite

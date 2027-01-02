@@ -19,7 +19,5 @@ def exchange : (SecretKey × Private) ≃ (SecretKey × Private) :=
     simp only [f,replace_back,low_new]
   ⟨f,f,e,e⟩
 
-#print axioms exchange
-#print axioms high_new
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection.Hidden

@@ -53,6 +53,5 @@ theorem adaptive (a : Player) (ok : Experiment.domain (machinePrograms candidate
   apply evalSPMF_bind_congr'
   intro T
   exact withCoins _ _ p 0 (Nat.zero_add _).le
-#print axioms adaptive
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

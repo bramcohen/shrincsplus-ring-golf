@@ -7,16 +7,9 @@ def packet030 := gatherRead (eval% gatherData 16 0 3 0)
 def packet031 := gatherRead (eval% gatherData 16 0 3 1)
 def packet032 := gatherRead (eval% gatherData 16 0 3 2)
 def packet033 := gatherRead (eval% gatherData 16 0 3 3)
-theorem packet030_ok (i o : Bool) : agrees 16 0 3 0 i o (packet030 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet030_ok
-theorem packet031_ok (i o : Bool) : agrees 16 0 3 1 i o (packet031 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet031_ok
-theorem packet032_ok (i o : Bool) : agrees 16 0 3 2 i o (packet032 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet032_ok
-theorem packet033_ok (i o : Bool) : agrees 16 0 3 3 i o (packet033 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet033_ok
+private abbrev A (l : Nat) (p : Bool → Bool → Nat → Nat) := ∀ i o : Bool, agrees 16 0 3 l i o (p i o)
+theorem packet030_ok : A 0 packet030 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet031_ok : A 1 packet031 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet032_ok : A 2 packet032 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet033_ok : A 3 packet033 := by intro i o; cases i <;> cases o <;> decide +kernel
 end Alias29.PairLite

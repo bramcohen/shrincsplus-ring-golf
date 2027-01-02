@@ -59,7 +59,4 @@ theorem ageOuterGuard {bound : ℕ} (r : Released a w s bound)
     have := supportSeparated h f (by omega) (by omega)
     omega
 
-#print axioms leftSize
-#print axioms quietSize
-#print axioms ageOuterGuard
 end Short2755.Primary.RootGame.Alias29.Reentry

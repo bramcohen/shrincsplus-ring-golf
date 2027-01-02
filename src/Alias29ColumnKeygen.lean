@@ -16,7 +16,6 @@ theorem three (h : Hash) (sk : SecretKey) :
   have eq : CYCLE_LIMIT = (CYCLE_LIMIT-96)+15+40+41 := by decide
   conv_rhs => arg 2; arg 2; rw [eq]
   exact early _ _ _ _ _ a b ready h _
-#print axioms three
 end Alias29.Images.KeyFloor
 
 namespace Short2755.Primary.RootGame.Alias29.External
@@ -32,5 +31,4 @@ theorem Ledger.direct
     rw [machinePrograms,evalWithAnswerFn_map]
   · intro h p input
     rw [machinePrograms,calls_map]
-#print axioms Ledger.direct
 end Short2755.Primary.RootGame.Alias29.External

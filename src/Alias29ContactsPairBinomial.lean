@@ -51,6 +51,5 @@ theorem singleBand {q R : ℕ} (s : Fintype.card H ≤ q) (v : countPoint ρ 1 1
     rintro ⟨rfl,rfl⟩
     simp [address,slotIndex]
   simp only [eq]
-#print axioms singleBand
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

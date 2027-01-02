@@ -94,6 +94,4 @@ theorem scale {n d s L : ℕ} {F R M : ℚ} {r : Run} (vr : r.valid) (dr : r ≠
     _ = _ := by
       rw [div_eq_div_iff (by positivity) (by positivity)]
       linear_combination -M*R*2^(n+r.toll) * y
-#print axioms sparseStep
-#print axioms scale
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -79,6 +79,5 @@ theorem checked (inc : book ⊆ D) (h : Clear D d) (run : Tree.Shared d ctx sk)
     change _ = (Alt131.residue (d.left v).toNat (d.right v).toNat + 5 * (reduce a).val) % 5
     unfold Alt131.residue
     omega
-#print axioms checked
 end
 end Alias29.Shortage.Final

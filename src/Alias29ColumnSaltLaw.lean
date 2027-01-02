@@ -38,6 +38,5 @@ theorem swapLaw (j : D) (m : A) (f : (D → Raw) → (A → Salt) → ProbComp C
   simp only [oneSwap,Function.update_self,Function.update_idem]
   exact uniformPerm startSwap (fun z => jointDraw fun x t =>
     f (Function.update x j z.1) (Function.update t m z.2))
-#print axioms swapLaw
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

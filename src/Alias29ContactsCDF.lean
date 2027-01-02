@@ -75,5 +75,4 @@ theorem physicalRect {a b c : Nat} (ha : a ≤ 11) (hb : b ≤ 13) (hc : c ≤ 2
   intro i _
   simp; split <;> simp
 
-#print axioms physicalRect
 end Short2755.Primary.RootGame.Alias29.FastPairs

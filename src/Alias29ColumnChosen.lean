@@ -83,6 +83,5 @@ theorem fullSource (n : Nat) (z : Sites → Ans) (g : Inp Node l → Ans)
     have hw := right_unique t u.inputs u.nd u.sub i un
     rw [←hb,List.count_append] at hw
     omega
-#print axioms fullSource
 end
 end Alias29.Shortage

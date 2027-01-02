@@ -46,6 +46,5 @@ theorem stripeCount :
   intro a _
   rw [Fintype.card_embedding_eq,Fintype.card_subtype,Fintype.card_subtype]
   rfl
-#print axioms stripeCount
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

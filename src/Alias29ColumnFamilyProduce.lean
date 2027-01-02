@@ -38,6 +38,5 @@ def sources (v : BitVec 128 → P → (D → Ans) → Leaves)
     (h : ∀ key a x y, Agrees 0 x y → v key a x = v key a y) : Data D :=
   ⟨fun key => produce l0 key (v key) (h key),fun key => htSource l1 key D,
     fun key => htSource l2 key D,fun key => htSource l3 key D⟩
-#print axioms sources
 end
 end Alias29.Shortage.Keys.Family

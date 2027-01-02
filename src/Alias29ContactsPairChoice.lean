@@ -79,6 +79,5 @@ theorem finish (h : Matches a w s x) :
   · rfl
   · simp only [shape,run,Run.atSlot]; split <;> rfl
 
-#print axioms assign
 end Choice
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

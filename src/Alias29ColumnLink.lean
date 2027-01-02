@@ -64,7 +64,6 @@ theorem presented (p : Top.Plan J) (z : J → Ans) (s : Shp) (o : Orc Node Ans s
     obtain ⟨j,hj,w,c⟩ := right _ m.2.1
     have eq : rsd 19 pair.1 = rsd 19 pair.2 := of_decide_eq_true m.2.2
     exact ⟨i,hi,j,rightKeep _ _ _ hj c,v,w,congrArg Fin.val eq⟩
-#print axioms presented
 end
 end Alias29.Shortage
 
@@ -77,6 +76,5 @@ set_option maxRecDepth 16000
 theorem Search.linked {D : Finset Query} (a : Search D)
     (src : ∀ z v y, Sources (a.plan z) v (tr 3) (a.tape z v y)) : a.Linked :=
   fun z v y => presented (a.plan z) v (tr 3) (a.tape z v y) (src z v y)
-#print axioms Search.linked
 end
 end Short2755.Primary.RootGame.Alias29.External.Experiment

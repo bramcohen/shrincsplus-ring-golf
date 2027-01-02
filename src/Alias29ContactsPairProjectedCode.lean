@@ -58,7 +58,5 @@ theorem projectMassEq (b : ℕ) (t : Quad) (h : ∀ i,t i≤9) :
   rw [show (65536:ℕ)=2^16 by decide,←pow_mul]
   unfold stamp
   rw [show 16*(t 0+10*t 1+100*t 2+1000*t 3) = 1600*(t 2+10*t 3)+16*(t 0+10*t 1) by ring]
-#print axioms projectMassEq
-#print axioms projectAllEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

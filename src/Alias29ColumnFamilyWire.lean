@@ -57,7 +57,6 @@ theorem inj {x y : Location} (a : x.ok) (b : y.ok) (e : x.query = y.query) : x =
   simp only [Location.mk.injEq]
   simp only at u a b tree ha hb
   exact ⟨by omega,by omega,tree,by omega,by omega,by omega,ha,hb⟩
-#print axioms inj
 end Location
 end
 end Alias29.Shortage.Keys.Family

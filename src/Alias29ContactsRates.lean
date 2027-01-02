@@ -75,6 +75,4 @@ theorem terminal {h : H} {a i n : ℕ} {wide : Bool}
   have e := ageGuard p target out back
   exact terminalCost hi (by omega) e.1 e.2
 
-#print axioms ordinary
-#print axioms terminal
 end Short2755.Primary.RootGame.Alias29.Reentry

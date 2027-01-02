@@ -33,5 +33,4 @@ theorem cross (R N : ℕ) (x a : S → ℕ) (y b : T → ℕ) (h : ∀ j,b j≤N
   intro i _
   have := h j
   split_ifs <;> first | rfl | omega | simp
-#print axioms cross
 end Alias29.PairLite.Tape

@@ -43,6 +43,5 @@ theorem broadRow (u b q s blast burst cut : ℕ) (i j : Bool) (w : Window) :
   intro n _
   exact mul_le_mul_of_nonneg_left (broadDynamic f _ _ _ _ _ _ _ _ _ _ _ _)
     (div_nonneg (Nat.cast_nonneg _) (pow_nonneg (Nat.cast_nonneg _) _))
-#print axioms broadRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

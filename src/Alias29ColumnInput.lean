@@ -12,5 +12,4 @@ theorem mData (sk : SecretKey) (m : Message) :
     At (initialState candidate .sign (sk,m)) 48 (bytes m) := by
   unfold initialState
   exact withInput (initialMachine.writeBytesAsWords _ _) sk m
-#print axioms mData
 end Alias29.Images

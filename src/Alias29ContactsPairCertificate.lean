@@ -69,6 +69,5 @@ theorem checkedFrom (k : Fin 3) (seen : Bool)
   have t := exactProof (H:=Fin q) (Event.width k)
   exact ⟨exactFee _,⟨fun _ _ _ _ => t.zero ..,fun _ l _ _ _ _ => t.step _ l _ _ _⟩,
     (scalar (widthOK k) h seen).trans p⟩
-#print axioms checkedFrom
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

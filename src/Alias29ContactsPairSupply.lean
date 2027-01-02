@@ -61,7 +61,5 @@ theorem supplyLow (w : Window) (u b q R : ℕ) (v : validState w q) (z : capBase
   · rw [Fintype.card_fin,supplyLength w u b q v];omega
   · rw [supplyPoint,capBase];omega
   rw [supplyPoint];unfold capBase at z;omega
-#print axioms supplyLow
-#print axioms supplyDiag
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

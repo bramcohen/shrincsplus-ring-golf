@@ -46,7 +46,5 @@ theorem uniformPerm {A B C : Type} [Fintype A] [Fintype B] [SampleableType A] [S
   have p := Equiv.sum_comp e r
   rw [Fintype.sum_prod_type,Fintype.sum_prod_type] at p
   exact p
-#print axioms uniformPerm
-#print axioms startSwap
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

@@ -110,6 +110,5 @@ theorem forcedEdges {h : ℕ} (s : h ≤ 9)
       omega
   subst i j
   exact bothEdges l r
-#print axioms forcedEdges
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.FrameOf

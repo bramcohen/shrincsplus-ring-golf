@@ -38,5 +38,4 @@ theorem through (dec : BitVec 256 → Option Answer) (D : Finset Query)
   have e := hash_split dec D (fun h => simulateQ (fixed h) p) (fun h g e =>
     by rw [agree p h g (fun q hq => e q (ok hq))])
   simpa only [SH,bind_assoc,pure_bind] using e
-#print axioms through
 end Short2755.Primary.RootGame.Alias29.External.Projection

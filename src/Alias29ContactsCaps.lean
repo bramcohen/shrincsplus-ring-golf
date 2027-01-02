@@ -82,5 +82,4 @@ theorem testCaps (a b t : End) : Guard (both a b) t ↔
   simp only [testR,testS,testT,Guard,Bool.exists_bool,both,Bool.false_eq_true,↓reduceIte]
   tauto
 
-#print axioms testCaps
 end Short2755.Primary.RootGame.Alias29.FastPairs

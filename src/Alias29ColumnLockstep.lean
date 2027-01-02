@@ -62,6 +62,5 @@ theorem lockstep (p : Session) (v : Submit) (u i q L : ℕ) (s : S) (c : View)
           obtain ⟨_,j',e'⟩ := askSign_ok d r T m c ok
           apply Escort.sign _ m e'
           exact ih (answerAt h sk m) (u+usedAt h sk m) i q L _ _ j' done (by omega) (by omega)
-#print axioms lockstep
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

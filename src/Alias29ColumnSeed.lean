@@ -24,5 +24,4 @@ theorem firstRun (s : MachineState) (p : s.pc = 7480#64) (sp : s.getReg .x2 = 16
     decide
   have ht := run_seed _ pc o'
   exact ⟨⟨_,hs.trans ht⟩,rfl,fetch_seed _ o',rfl,rfl,rfl,rfl,rfl,rfl⟩
-#print axioms firstRun
 end Alias29.Images.KeyFloor

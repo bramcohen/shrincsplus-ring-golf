@@ -22,6 +22,5 @@ theorem check_ok (v : Forgery z) (L : SigningLog z) (u i Q : Nat)
   simp only [checkForgery,evalWithAnswerFn_bind,evalWithAnswerFn_pure,calls_bind,calls_pure,
     Nat.add_zero,Bool.and_eq_true,decide_eq_true_eq] at ok
   exact ⟨ok.1.1,ok.1.2.2,ok.1.2.1,ok.2⟩
-#print axioms check_ok
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

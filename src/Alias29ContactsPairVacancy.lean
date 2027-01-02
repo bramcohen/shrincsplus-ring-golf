@@ -64,6 +64,5 @@ theorem freeRoom (h : colored c p e) (S : Finset H) (dis : ∀ j ∈ S, p j=none
     inter_eq_right.mpr (sdiff_subset.trans (filter_subset ..)),prod_const,prod_const,
     card_sdiff_of_subset sub0,v0,prod_comm]
   simp only [←prod_filter,prod_const,v1]
-#print axioms freeRoom
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

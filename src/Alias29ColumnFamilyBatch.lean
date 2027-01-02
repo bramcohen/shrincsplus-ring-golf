@@ -61,6 +61,5 @@ theorem batch_same (t : Tr) (k i : Nat)
       have v : PairEq h h' c c' k i := fun u w => congrFun (congrArg Prod.snd same) (u,w)
       simp only [batchP,evalWithAnswerFn_bind,evalWithAnswerFn_pure,ihl _ _ ll,ihr _ _ rr,
         more_same v,use_same v]
-#print axioms batch_same
 end
 end Alias29.Images.FieldTree.Sr.Inputs

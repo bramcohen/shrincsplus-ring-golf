@@ -46,6 +46,5 @@ theorem twin (i : Sites) (xs : List Sites) :
   change j ∈ xs ∧ decide (decode (z i) = decode (z j)) = true ↔ _
   rw [decide_eq_true_eq,decode_iff]
   exact and_congr_right (fun _ => eq_comm)
-#print axioms first_eq
 end
 end Alias29.Shortage.Replay

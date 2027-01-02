@@ -95,8 +95,5 @@ def paid (ok : domain ideal player ⊆ D) (link : a.Linked)
     exact (chance_ok _ _).2.1.trans (le_add_of_nonneg_right (pos z v y))
   expense := a.expense Q other bound
 end Search
-#print axioms Search.paid
-#print axioms Search.chargeFailure
-#print axioms Search.expense
 end
 end Short2755.Primary.RootGame.Alias29.External.Experiment

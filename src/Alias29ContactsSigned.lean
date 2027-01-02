@@ -53,6 +53,5 @@ theorem signedCount (f : Nat → Nat → Int) : (evaluate f 165 : ℚ) =
   simp_rw [signs]
   rfl
 
-#print axioms signedCount
 end
 end Short2755.Primary.RootGame.Alias29.FastPairs

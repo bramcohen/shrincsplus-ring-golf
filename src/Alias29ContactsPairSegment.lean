@@ -67,8 +67,4 @@ theorem releasedSame (m : Matches a w s x) (n : Matches z w s x)
     change a.site (s+(i+1))=z.site (s+(i+1))
     rw [← add_assoc,a.follows,z.follows,m.2.2.2.1,n.2.2.2.1,m.2.2.2.2,n.2.2.2.2]
 
-#print axioms need
-#print axioms fixed
-#print axioms released
-#print axioms releasedSame
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Choice

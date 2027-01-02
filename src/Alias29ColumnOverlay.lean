@@ -44,5 +44,4 @@ theorem update_i (read : Q → Option A) (g : Q → Y) (fib : A × X → Y) (T :
       (show (b,T b) ≠ (a,x) from fun t => ne (congrArg Prod.fst t))]
 end
 
-#print axioms update_i
 end Short2755.Primary.RootGame.Alias29.External.Projection

@@ -93,6 +93,5 @@ theorem transition (h : has r 4 ↔ m.Nonempty) (t : Fits b g w) :
     unfold within;dsimp;split_ifs <;> omega
   dsimp;omega
 end Flow
-#print axioms Flow.transition
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

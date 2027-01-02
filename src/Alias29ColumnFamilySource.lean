@@ -61,7 +61,6 @@ def build : Layer D A l where
   separate a b ne x i j e := ne (g.unique (eq_pos g.level (g.limit a) (g.limit b)
     (g.hi a) (g.nt a) (g.he a) (g.hi b) (g.nt b) (g.he b)
     (s.tips a x) (s.tips b x) i j (congrArg Subtype.val e)).symm)
-#print axioms build
 end Source
 end
 end Alias29.Shortage.Keys.Family

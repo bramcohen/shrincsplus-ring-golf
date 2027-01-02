@@ -43,6 +43,5 @@ theorem onShelf {s : Half} {z : List (Pair × Node)}
   exact ⟨inBook h c b n l r k i j (List.mem_of_mem_take (i:=m) (by
     rw [List.take_take, Nat.min_eq_left mn]
     exact hj)),rfl⟩
-#print axioms onShelf
 end
 end Alias29.Images.FieldTree.Sr.Signer

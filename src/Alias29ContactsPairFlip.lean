@@ -39,6 +39,5 @@ theorem changesInj : Function.Injective takeChanges := by
     simpa only [Nat.sub_sub_self (show i.val≤43 by omega)] using a (43-i.val) (by omega)
   exact congrFun (congrFun (congrArg Prod.fst h) 0) 0
 
-#print axioms changesInj
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -52,6 +52,5 @@ theorem readMerged (s : ℕ) (h : mergeEval u b k d i out a 1<R) (hs : s<k+d+1) 
     unpack R (mergeEval u b k d i out a R) s = mixChannel u b k d i out a true s := by
   rw [←mergedPoly] at h ⊢
   exact polyExtract h hs
-#print axioms readMerged
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

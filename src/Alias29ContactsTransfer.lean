@@ -65,6 +65,4 @@ theorem backTransfer {b a i : ℕ} {wide : Bool} (mark : Bool)
   rw [h,pow_succ,div_mul_eq_mul_div,le_div_iff₀ (by norm_num),mul_comm _ (2:ℚ)]
   exact_mod_cast k
 
-#print axioms rootTransfer
-#print axioms backTransfer
 end Short2755.Primary.RootGame.Alias29.Reentry

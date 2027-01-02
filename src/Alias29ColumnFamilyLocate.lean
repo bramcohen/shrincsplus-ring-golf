@@ -61,6 +61,5 @@ theorem parent_inj {a b x y : FieldTree.Node} (e : terminal l pos a b = terminal
   have h := Nat.mod_add_div pos (fan l)
   rw [e.2.1,e.2.2.1,Nat.mod_add_div] at h
   exact h.symm
-#print axioms separate
 end
 end Alias29.Shortage.Keys.Family

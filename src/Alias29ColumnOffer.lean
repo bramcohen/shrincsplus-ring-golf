@@ -67,6 +67,5 @@ theorem offered (xs : List Sites) (ys : List Top.Right)
       have count := right_unique t u.inputs u.nd u.sub i un
       rw [←hb,List.count_append] at count
       omega
-#print axioms offered
 end
 end Alias29.Shortage.Replay

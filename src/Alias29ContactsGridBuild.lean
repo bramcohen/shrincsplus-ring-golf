@@ -36,6 +36,5 @@ theorem integratedValue (f : ℚ → ℚ) :
       avg (fun a => f (External.regular k n a)) := by
   simp_rw [physicalValue]
   exact integrated k (fun a : Bucket n => f (External.regular k n a))
-#print axioms integratedValue
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

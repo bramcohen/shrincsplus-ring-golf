@@ -74,7 +74,5 @@ theorem splitPhysical
   refine (add_le_add h k).trans (le_of_eq ?_)
   rw [←mul_add,←sum_add_distrib]
   exact congrArg _ (sum_congr rfl fun a _ => rowMix ..)
-#print axioms splitPhysical
-#print axioms merge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Mode

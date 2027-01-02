@@ -41,6 +41,5 @@ theorem decompose (f : (H → Ticket) → ℚ) :
       f ((drawAll k H).symm (a,y,d,c)))))) := by
   rw [avgCongr (drawAll k H) f]
   simp_rw [avgProd]
-#print axioms decompose
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

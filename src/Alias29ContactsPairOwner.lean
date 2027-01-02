@@ -29,7 +29,6 @@ theorem rootHistory (hu : Width u) (auth : Authentic p key) (K : Finset H) (j : 
   rw [mul_div_cancel_left₀ _ nz]
   exact injectionSparse p fun x _ y _ => auth.2 x y
 
-
 def numerator (u : ℕ) (seen : Bool) (Q : Quotes H) :=
   ∑ K : Finset H, (((u-1:ℕ):ℚ)^(Fintype.card H-K.card)) * Q 0 false seen (rootGroup K)
 
@@ -62,6 +61,5 @@ theorem rootMean (hu : Width u) (hw : (w.site 0).val < u) (auth : Authentic p ke
   apply le_trans (div_le_div_of_nonneg_right (fixedRoot p key w hu hw auth seen q) (by positivity))
   rw [mul_comm ((u:ℚ)^_),mul_div_mul_left _ _ (by positivity)]
 
-#print axioms rootMean
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

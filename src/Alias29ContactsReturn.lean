@@ -94,6 +94,4 @@ theorem ageGuard {t n : ℕ} {h : H} {b : Bool} (e : Release p w t h b)
     have := supportSeparated a m (by omega) (by omega)
     omega
 
-#print axioms ageOrdinary
-#print axioms ageGuard
 end Short2755.Primary.RootGame.Alias29.Contacts

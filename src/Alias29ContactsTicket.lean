@@ -117,9 +117,5 @@ theorem populationEq (w : H → Fin (radix b)) :
     rw [←onSignal]
     exact (Dep.max_le (fun k => offerAt b ((f.emit s i k).atom 2)) w _).mp le_rfl j.val
 
-#print axioms populationEq
-#print axioms priceEq
-#print axioms productMass
-#print axioms countNext
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Frame

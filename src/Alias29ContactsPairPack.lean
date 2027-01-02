@@ -66,7 +66,5 @@ theorem priceTicks (ρ : H → Bool → ℕ) (D : ℕ) (s : 0<D)
   | none => simp [sideRate,multipliers]
   | some d => simpa [multipliers] using e j d
 
-#print axioms getCode
-#print axioms priceTicks
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

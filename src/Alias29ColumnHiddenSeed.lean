@@ -39,6 +39,5 @@ theorem extract_same {n k : Nat} (x y : BitVec n) (e : x.toNat / 2^k = y.toNat /
 theorem high_new (sk : SecretKey) (p : Private) : Tree.seed128 (replaceLow sk p) = Tree.seed128 sk :=
   extract_same (k:=128) (replaceLow sk p) sk
     ((congrArg (fun x : Nat => x / 2^128) (replace_nat sk p)).trans (upper sk.toNat p.isLt))
-#print axioms high_new
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection.Hidden

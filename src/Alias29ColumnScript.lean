@@ -39,6 +39,5 @@ theorem sc_sign (m : Message) (f : Option Sig → Session) :
     scripted h tp sk (FSpec.query (.inr m) >>= f) u i =
       put h sk m (scripted h tp sk (f (answerAt h sk m)) (u+usedAt h sk m) i) := by
   rw [sc_query];simp only [respond,paste_nil,put]
-#print axioms sc_sign
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

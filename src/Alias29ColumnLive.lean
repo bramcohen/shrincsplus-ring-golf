@@ -39,6 +39,5 @@ theorem facts (z : Seed D) (c : Cell) (v : Sites → Ans) (a : Ans)
   obtain ⟨pk,i,y,k,key,selected,_⟩ := draw_live sites roots cb z c v a hy
   refine ⟨pickedTree sites roots cb z v a selected,pk,?_,key⟩
   exact (key_run (table x) z.1).trans k
-#print axioms facts
 end
 end Alias29.Shortage.Replay

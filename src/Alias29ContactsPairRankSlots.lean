@@ -31,6 +31,5 @@ theorem offAmountEq (h : ∀ j,t j≤cap b+1) (i : Fin 4) :
   apply List.map_congr_left
   intro j w
   exact joinFee b v t R i j (validAfter i j w).1 (validAfter i j w).2 h
-#print axioms offAmountEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

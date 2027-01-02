@@ -65,6 +65,5 @@ theorem demandBound (B : Finset Site) (hj : j ≤ 11) :
     exact mem_biUnion.mpr ⟨_,(mem_filter.mp hd).2,mem_filter.mpr ⟨(mem_filter.mp hd).1,rfl⟩⟩
   refine (card_le_card sub).trans (card_biUnion_le.trans ?_)
   simpa only [sum_const,nsmul_eq_mul,Nat.cast_id] using sum_le_sum (s:=B) (fun x _ => hitBound A j x hj)
-#print axioms demandBound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave

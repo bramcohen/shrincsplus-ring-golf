@@ -60,6 +60,5 @@ theorem quoteEq (i a c r out : Bool) (tag : Fin 3) :
       (![p,q,s,t]:Masks.Mask) := by funext j;fin_cases j <;> rfl
   simp only [PairLite.quoted,f,simpleLine]
   fin_cases tag <;> rfl
-#print axioms quoteEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

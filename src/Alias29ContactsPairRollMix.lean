@@ -41,6 +41,5 @@ theorem allWeight (u b q k : ℕ) (i j : Bool) (B : ℕ → Bill) (cut d : ℕ) 
   apply sum_congr rfl
   intro a _
   rw [sum_comm]
-#print axioms allWeight
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

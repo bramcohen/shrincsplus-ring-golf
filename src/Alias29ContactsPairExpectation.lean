@@ -54,6 +54,5 @@ theorem averaged (Q : Quotes H)
     rw [show 11-(n+1)+1=11-n by omega]
     exact ih (by omega)
 
-#print axioms averaged
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

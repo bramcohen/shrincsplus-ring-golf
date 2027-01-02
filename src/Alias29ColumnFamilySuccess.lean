@@ -48,6 +48,5 @@ theorem found (hit : continues A (rootRead h c l r k) (dA h c b l r k 0) n SKIP_
   simp only [hf,Nat.reduceAdd,Nat.reduceDiv,stP_init,z,List.drop_zero,Nat.sub_zero] at x
   rw [fullUP]
   exact x
-#print axioms found
 end
 end Alias29.Images.FieldTree.Sr.SearchP

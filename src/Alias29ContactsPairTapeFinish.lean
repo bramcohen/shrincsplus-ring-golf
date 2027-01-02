@@ -48,7 +48,6 @@ theorem capPair :
       Tape.mass (q-v.k-v.x) (classCode v.y v.ty) (classCode v.z v.tz) 2 := by
   rw [massEnd q v h p 1 (by decide),massEnd q v h p 2 (by decide),pairInteger]
   simp only [pow_one,←Nat.cast_pow,Int.toNat_sub]
-#print axioms capPair
 theorem guardLe (w i j : Bool) : guardBill q (2^192) w i j v ≤ unpackBill (Tape.finish q) w i j v := by
   have x := keyTag h.1 (congrArg Window.tx p)
   have y := keyTag h.2.1 (congrArg Window.ty p)
@@ -68,6 +67,5 @@ theorem guardLe (w i j : Bool) : guardBill q (2^192) w i j v ≤ unpackBill (Tap
     exact le_rfl
   exact upper (fun g => if w then Tape.finish q true g v.k 0 0 0 else
       Tape.finish q false g v.k (classCode v.x v.tx) (classCode v.y v.ty) (classCode v.z v.tz)) f
-#print axioms guardLe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

@@ -54,7 +54,5 @@ theorem natCongr (k : ℕ) (n : Bool → ℕ) (v : Bool) (R : ℕ) (m d : Mask) 
 theorem channelCongr (k : ℕ) (n : Bool → ℕ) (i o : Bool) (tag : Fin 3) (R : ℕ) :
     channelEval u b k n false i o tag R = channelEval x y k n false i o tag R := by
   simp only [channelEval,evalAt,Bool.false_eq_true,if_false,natCongr a]
-#print axioms chosen
-#print axioms channelCongr
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

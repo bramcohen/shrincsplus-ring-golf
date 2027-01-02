@@ -93,7 +93,5 @@ theorem chooseMask {incoming seen : Bool} (h : Need w a (put i z r) i.val incomi
     (by simp only [Nat.add_sub_of_le l];exact n)⟩
   exact Or.inl (by simp [paid,o])
 
-#print axioms expand
-#print axioms chooseMask
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

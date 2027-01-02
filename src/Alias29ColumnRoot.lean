@@ -100,6 +100,5 @@ theorem actual {sk : SecretKey} (ht : Pk.Required tree sk) (inc : book ⊆ D) (s
   rw [(Pk.kgPhysical ht (table y)).1,eval_plan,st x y eq,address_eq tree st eq,
     on_table y (address tree x) (inc (final_mem _))]
   exact congrArg (fun z => some (Pk.pkRootOf (pair tree x) z)) (p.fresh x (fun _ => a) ())
-#print axioms actual
 end
 end Alias29.Shortage.Final

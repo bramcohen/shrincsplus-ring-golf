@@ -57,6 +57,5 @@ theorem transfer (p : Placement D TopSites) :
   rw [m,bridgePr]
   rw [Rat.cast_div,Rat.cast_one,Rat.cast_pow,Rat.cast_ofNat]
   exact topFailure
-#print axioms transfer
 end
 end Alias29.Shortage

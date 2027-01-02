@@ -71,6 +71,5 @@ theorem joint [DecidableEq X]
   exact mul_nonneg (prod_nonneg fun j _ => mul_nonneg
     (nz j) (costPos ..)) (hv _ _)
 
-#print axioms joint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

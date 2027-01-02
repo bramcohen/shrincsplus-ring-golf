@@ -55,6 +55,5 @@ theorem integral (F : ℕ → ℚ) :
   rw [div_mul_eq_div_div,mul_assoc,mul_div_cancel_left₀ _ (by positivity)]
   ring
 
-#print axioms integral
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

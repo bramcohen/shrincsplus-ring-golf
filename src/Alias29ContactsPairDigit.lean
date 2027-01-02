@@ -51,7 +51,5 @@ theorem stripMask (mask : Mask) (t : Fin 11) (z : Strip H) (v : Vector11) :
   intro i
   simp only [Direct,GoodSend,stripDigits,ordinaryAt _ _ t (show (4*t.val+i.val)/4=t.val by omega)]
 
-#print axioms stripMask
-#print axioms allDigits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

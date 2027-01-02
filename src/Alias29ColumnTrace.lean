@@ -64,7 +64,6 @@ theorem upper (t : Trace E) (d : Dig) (q n : Nat) (s : State)
     expectedValue (t.play d q n s) F ≤ expectedValue (run d t.player q n s) G := by
   rw [←t.forget,expectedValue_map]
   exact expectedValue_mono_of_support e
-#print axioms upper
 end Trace
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

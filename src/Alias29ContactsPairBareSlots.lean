@@ -45,6 +45,5 @@ theorem bandBase (s : Bool) : openBand u b v R s = unitBand u b v R s := by
   rw [openBand,←vacantBooth,bandDigitsEq]
   change bandDigits u b v (unrestricted b) R s = _
   cases s <;> simp only [bandDigits,unitBand,if_true,Bool.false_eq_true,if_false,j,mul_add]
-#print axioms bandBase
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

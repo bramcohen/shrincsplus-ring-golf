@@ -52,7 +52,5 @@ theorem cutSalt (sk : SecretKey) (x : D → Ans) (r : Starts) :
 theorem cutPrivate (sk : SecretKey) (x : D → Ans) (p : Private) :
     fails test cap (replaceLow sk p,x) = fails test cap (sk,x) := by
   simp only [fails,Fts.layers,make,high_new]
-#print axioms forest
-#print axioms cutSalt
 end
 end Alias29.Shortage.Keys.Family

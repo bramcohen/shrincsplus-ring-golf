@@ -55,6 +55,5 @@ theorem calcSumEq : rankEval u b k n v R m d = calcSum u b k n v R m d := by
   split
   · rename_i z0;rw [z0,zero_mul]
   rfl
-#print axioms calcSumEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

@@ -46,6 +46,5 @@ theorem vacantPair :
     simp [seat,openSeat,h]
   simp only [z,←mul_sum]
   rw [prod_mul_distrib,←prod_filter,filter_mem_eq_inter,univ_inter,prod_const,pow_mul]
-#print axioms vacantPair
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

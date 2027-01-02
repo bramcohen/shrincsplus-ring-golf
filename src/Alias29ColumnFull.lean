@@ -27,6 +27,5 @@ theorem split_all (dec : BitVec 256 → Option Answer) (D : Finset Query) (a : P
   apply evalSPMF_bind_congr'
   intro T
   exact withCoins _ _ (chargedGame a) 0 (Nat.zero_add _).le
-#print axioms split_all
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

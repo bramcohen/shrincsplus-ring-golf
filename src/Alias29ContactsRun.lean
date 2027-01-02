@@ -158,5 +158,4 @@ theorem classify : ∃ r, Models a w s r := by
   exact quiet a w s 0 4 ce (fun k _ l => Bool.eq_false_iff.mpr fun g => v ⟨k,l,g⟩)
     n (Nat.zero_le _) hn
 
-#print axioms classify
 end Short2755.Primary.RootGame.Alias29.Reentry

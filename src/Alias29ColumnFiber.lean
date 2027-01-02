@@ -52,6 +52,5 @@ theorem transferMany (f : (J → A) → ℚ) (hf : ∀ a, 0 ≤ f a) (r : ℚ)
     (pre π (z i)).card) (Nat.cast_nonneg (Fintype.card A))) (fun i _ => h (z i))
   rw [count,Fintype.card_fun,Fintype.card_fun,Nat.cast_pow,Nat.cast_pow,Nat.cast_prod]
   simpa only [prod_div_distrib,prod_const,card_univ,div_pow] using t
-#print axioms transferMany
 end
 end Short2755.Primary.RootGame.Alias29.Column

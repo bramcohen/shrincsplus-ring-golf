@@ -73,6 +73,5 @@ theorem paint (h : Restrict b g) (a t : ℕ) (s : Finset H) (l : a<4)
   obtain ⟨T,ht,tb,ct⟩ := exists_subsuperset_card_eq sub z (by
     have := v.2.2;split <;> omega)
   exact ⟨⟨B,T,bs,tb,mb,ht,cb,ct⟩⟩
-#print axioms paint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

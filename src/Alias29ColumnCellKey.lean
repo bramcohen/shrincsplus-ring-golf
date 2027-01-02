@@ -43,6 +43,5 @@ theorem cellKey (z : Seed D) (w : Table Sites) (i : Sites) (y : Top.Right)
   rw [t,(remCol s u y).2] at opening
   refine ⟨pk,output,?_,opening⟩
   rw [key,Alt131.residue,t,(remCol s u y).1]
-#print axioms cellKey
 end
 end Alias29.Shortage.Replay

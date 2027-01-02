@@ -34,7 +34,6 @@ theorem played (rel : OnPath w h sk d r T (a pk) 0 s) (perm : Stopped.permitted 
     omega
   exact ⟨v,_,novel,checked,lockstep w h sk d r T min (a pk) v (charge h sk) 0 (Q-2) L s
     emptyCore (tinv_empty d r T) rel done enough permitted⟩
-#print axioms played
 end Local
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

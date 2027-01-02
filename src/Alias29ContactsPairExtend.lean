@@ -63,7 +63,5 @@ theorem augmentedEq (b : End) :
   unfold y; rw [show silence b m = fun a : H → End => ∏ j, Masks.silent (a j) b m from rfl, Masks.avgProduct ν f (fun z => Masks.silent z b m), Masks.avgProduct μ f (fun z => Masks.silent z b m)]
   ring
 
-#print axioms augmentedEq
-#print axioms addHelpers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

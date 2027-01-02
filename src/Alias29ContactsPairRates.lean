@@ -52,8 +52,5 @@ theorem terminalGuard (h : Legal 11 s) :
     · rw [min_eq_left q,guard,if_neg (by omega),if_neg (by omega),if_neg (by omega)];rfl
     rw [min_eq_right (by omega)]
 
-#print axioms tariffRate
-#print axioms terminalPair
-#print axioms terminalGuard
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

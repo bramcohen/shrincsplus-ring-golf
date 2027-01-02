@@ -30,6 +30,5 @@ theorem renewPatch (sk : SecretKey) (x : D → Ans) (g : Hash) (v : Sites → An
   rw [weaveLeft sites sk x g v] at pa
   rw [patch_at,patch_at,rawPatch,rawPatch,weaveLeft sites sk x g v]
   exact renewRoot roots (Tree.publicTree sk) (Tree.stableTree D sk) _ _ a pa
-#print axioms renewPatch
 end
 end Alias29.Shortage.Replay

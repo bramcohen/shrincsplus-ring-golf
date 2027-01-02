@@ -94,6 +94,5 @@ theorem persist (h : Restrict b g) (u : ∀ j k, four r j → four r k → j=k)
     | have := v j (by assumption);omega
     | have := v k (by assumption);omega
     | omega
-#print axioms persist
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

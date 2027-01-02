@@ -56,6 +56,5 @@ theorem combine (k : Fin 3) (n : ℕ) (seen : Bool) {mark : Marks (Fin n)}
   rw [avgConst,avgTimes,globalCoins] at z
   exact z.trans (mul_le_mul_of_nonneg_left (averageOwner u seen mark T Q p.zero p.step) (Load.capPos _))
 
-#print axioms combine
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

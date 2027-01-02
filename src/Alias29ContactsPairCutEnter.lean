@@ -50,6 +50,5 @@ theorem ticketBound (T : Core k → Tail (Fin n)) (F : Core k → Fee (Fin n))
   rename_i j
   have u (v : Extras k n) : ¬event k n P z a r v := mt (implied k n b i e P hp z a r v) j
   simp [observedAt,Masks.ind,u,avg]
-#print axioms ticketBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Cut

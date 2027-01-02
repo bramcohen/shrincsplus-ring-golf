@@ -36,6 +36,5 @@ theorem waveAverage (m : ℕ) (hm : ∀ a : Bucket q, sizeFactor k a ≤ m) :
   exact (avgTimes (Load.unitCap k) (fun a : Bucket q =>
     avg (fun r => Masks.ind (Event.regular k a r)))).le.trans
     (mul_le_mul_of_nonneg_left j (Load.capPos k))
-#print axioms waveAverage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

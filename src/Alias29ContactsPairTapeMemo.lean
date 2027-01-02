@@ -13,5 +13,4 @@ theorem smallEq (A : Cells) (u q D n : ℕ) : small A u q D n = roll A u q D n :
 theorem smallTotalEq (A : Cells) (u q D : ℕ) (seen : Bool) :
     smallTotal A u q D seen = result A u q D seen := by
   rw [smallTotal,smallEq];rfl
-#print axioms smallTotalEq
 end Alias29.PairLite.Tape

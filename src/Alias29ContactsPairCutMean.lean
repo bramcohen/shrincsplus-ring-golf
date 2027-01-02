@@ -62,6 +62,5 @@ theorem replayTo (Q : Quotes H) (t : Table u b U Q) (hb : b≤11) (n : ℕ) (hn 
     apply reachable _ _ _ _ _ _ h
     rw [show b-(n+1)+1=b-n by omega]
     exact ih (by omega)
-#print axioms replayTo
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Cut

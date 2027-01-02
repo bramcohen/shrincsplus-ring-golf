@@ -93,7 +93,5 @@ theorem closed (old : ∀ j, History p key (fromRoute v) (S j) 11 (M j) (g j))
   congr 2
   ring
 
-#print axioms tie
-#print axioms closed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

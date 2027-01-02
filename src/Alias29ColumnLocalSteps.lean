@@ -30,7 +30,6 @@ theorem sign_path (m : Message) (f : Option Sig → Session) :
     ((w.signed s m (opening d r T m)).1 = answerAt h sk m ∧
       OnPath w h sk d r T (f (answerAt h sk m)) i (w.signed s m (opening d r T m)).2) := by
   unfold OnPath;rw [OracleComp.construct_query_bind]
-#print axioms sign_path
 end Local
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

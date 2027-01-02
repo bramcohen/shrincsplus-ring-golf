@@ -35,6 +35,5 @@ theorem diffLe (d : Mask) (s : ℕ) (h : s < populationSize k n + 1) :
   apply single_le_sum _ (mem_univ d)
   intro i _
   exact sub_nonneg.mpr (by exact_mod_cast thinSmaller u b k n m i s h)
-#print axioms diffLe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

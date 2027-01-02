@@ -79,6 +79,5 @@ theorem waveSum : avg (fun r => Masks.ind (Event.regular k a r)) ≤
     obtain ⟨x,hm,rfl⟩ := mem_image.mp hw
     exact (mem_filter.mp hm).2
   · exact fun _ _ _ => lastPositive k a _
-#print axioms waveSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

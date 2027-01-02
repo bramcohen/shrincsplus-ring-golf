@@ -56,6 +56,5 @@ theorem unitEq (F : ℕ → ℚ) :
   simp only [←natEq,Nat.floor_natCast,←div_mul_eq_div_div]
   rw [show Fintype.card (Bits 4)=16 by simp [Bits]]
   norm_num
-#print axioms unitEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

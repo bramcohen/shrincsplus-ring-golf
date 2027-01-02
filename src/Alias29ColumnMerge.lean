@@ -19,6 +19,4 @@ variable (dec : BitVec 256 → Option Answer)
 /-- The fresh answers, digest table first. -/
 noncomputable def SH (D : Finset Query) : ProbComp Hash := tableDraw D >>= fun g => SF dec >>= fun fib => ST dec >>= fun T => pure (mergeH (extend D ∅ g) fib T)
 
-
-#print axioms SH
 end Short2755.Primary.RootGame.Alias29.External.Projection

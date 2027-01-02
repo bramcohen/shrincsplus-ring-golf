@@ -71,6 +71,5 @@ theorem withCoins (h : Hash) (K : ℕ) (p : OracleComp World α) (i : ℕ) (hi :
       rw [pure_bind]
       exact ih (h q) i ((Nat.add_le_add_left (Finset.le_sup
         (f:=fun x : BitVec 256 => coinBound (k x)) (Finset.mem_univ (show BitVec 256 from h q))) i).trans hi)
-#print axioms withCoins
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

@@ -56,7 +56,6 @@ def History (g : Status) : Prop :=
       (∀ x ∈ S, Released (p x) w (4*a+i+1) rad) ∧
       ∀ x ∈ S, ∀ y ∈ S, (p x).site (4*a+i+1)=(p y).site (4*a+i+1)
 
-
 theorem prepaidPos {r i : ℕ} {mark : Bool} (a : Available r i mark) :
     (0:ℚ)<prepaid r mark := by
   obtain ⟨k,_⟩ := a
@@ -98,5 +97,4 @@ theorem debit {g : Status} {r : Choice} {mark : Bool}
   · rw [t]
     exact fun x hx y hy => Choice.releasedSame (m x hx) (m y hy) d h
 
-#print axioms debit
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

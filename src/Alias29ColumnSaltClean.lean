@@ -33,6 +33,5 @@ theorem plainRepeat (a : Ans) (j : Nat) (ok : j ≤ 1) : saltFrame (Pk.repeatQ j
 theorem outBook {q : Query} (e : q ∈ siteBook) : saltFrame q = none := by
   obtain ⟨x,ok,rfl⟩ := book_of_mem e
   exact plainSite ok
-#print axioms plainRepeat
 end
 end Alias29.Shortage.Replay.Salted

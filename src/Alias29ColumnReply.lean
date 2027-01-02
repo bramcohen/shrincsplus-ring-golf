@@ -47,7 +47,5 @@ def physicalEnv {S : Type} (tp : Coins)
   other s q := (g q,s)
   signed := sign
   salt := signatureSalt
-#print axioms atSubmit
-#print axioms atStream
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

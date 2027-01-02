@@ -47,6 +47,5 @@ theorem crowdedRow (D : ℕ) (L : ℕ → ℕ → ℕ) (U : ℕ → ℕ)
   intro d hd
   have a := Nat.le_of_lt_succ (mem_range.mp hd)
   exact Nat.mul_le_mul_right _ (crowdedStep u b q R w i j B cut D L U v z d (by omega) (y d a))
-#print axioms crowdedRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -33,7 +33,5 @@ theorem agrees (k : Fin 3) (z : Core k) (d : Bool) (b : Fin 11) (i : Fin 4)
   have m : 4*b.val+i.val-1<44 := by omega
   simp only [flipWord,routeOf,takeChanges,dif_pos l,dif_pos h,dif_pos m]
 
-#print axioms meanChanges
-#print axioms agrees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

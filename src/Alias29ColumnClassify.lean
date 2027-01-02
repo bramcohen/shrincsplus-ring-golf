@@ -42,7 +42,5 @@ def wideClassify (a : Wide.SetData) := screened (Wide.good a t) ∘ numberOf
 theorem wideLaw (a : Wide.SetData) :
     𝒮[drawIf (Wide.pass a t) (Wide.dist a t)] = 𝒮[decodeLaw (wideClassify t a)] := by
   exact lawFor (Wide.good a t) (Wide.exists_live a t)
-#print axioms wideLaw
-#print axioms law
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

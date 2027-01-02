@@ -69,7 +69,5 @@ theorem guardHigher (j : H) :
   · intro h;norm_num [v,h,chargeAt,guard]
   unfold surrogate Palette.assign v reserveStatus
   split_ifs <;> norm_num [chargeAt,fictive,Status.guardRate,premium,guard]
-#print axioms pairHigher
-#print axioms guardHigher
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

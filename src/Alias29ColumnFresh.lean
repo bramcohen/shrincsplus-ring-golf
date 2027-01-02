@@ -47,6 +47,5 @@ theorem posterior :
   intro x
   exact redrawn (fun y => f ((x.1.1,y),x.2)) x.1.2 (dec x)
 
-#print axioms posterior
 end
 end Alias29.Shortage.Replay

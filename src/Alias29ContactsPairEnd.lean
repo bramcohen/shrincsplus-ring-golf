@@ -75,6 +75,5 @@ theorem endBound (hu : Width u) (hw : (w.site 0).val < u)
   rw [mul_zero]
   exact mul_nonneg (prod_nonneg fun j _ => mul_nonneg (mul_nonneg (nz j) (v j)) (q j)) (momentPositive ..)
 
-#print axioms endBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

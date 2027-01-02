@@ -55,6 +55,5 @@ theorem extraction (R Z : ℕ) (low : atPower g u b f m p v d 1 < R)
   apply sum_congr rfl
   intro e he
   rw [(mem_filter.mp he).2]
-#print axioms extraction
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

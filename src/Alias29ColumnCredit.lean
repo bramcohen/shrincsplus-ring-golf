@@ -34,6 +34,5 @@ theorem weight_le (z : Seed D) (h : Hash) (v : Sites → Ans) (y : Ans)
     exact (chance_ok _ _).1
   · unfold routed withKey
     exact (chance_ok _ _).2.1
-#print axioms weight_le
 end
 end Alias29.Shortage.Replay

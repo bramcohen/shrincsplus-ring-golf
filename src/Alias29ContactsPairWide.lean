@@ -85,6 +85,5 @@ theorem entry (h : Restrict b g) (hu : Width u) (hb : b<11) (j : H) (d : Bool) :
   norm_num at x'
   linarith
 end Wide
-#print axioms Wide.entry
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

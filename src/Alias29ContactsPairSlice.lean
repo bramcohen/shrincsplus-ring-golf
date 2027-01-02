@@ -57,6 +57,5 @@ theorem byDigit (d : Mask) (a : Fin (radix b)) :
   apply sum_congr rfl
   intro z _
   ring
-#print axioms byDigit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

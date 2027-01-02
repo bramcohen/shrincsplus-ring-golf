@@ -52,6 +52,5 @@ def l2 : Layout Tail 2 :=
 def l3 : Layout (Fin 412) 3 :=
   ⟨by decide,Fin.val,fun _ => 2,fun _ _ e => Fin.ext e,fun b => by omega,
     fun _ => by decide,fun _ => by decide,fun _ => rfl⟩
-#print axioms l0
 end
 end Alias29.Shortage.Keys.Family

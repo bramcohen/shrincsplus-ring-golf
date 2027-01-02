@@ -47,6 +47,5 @@ theorem scaledRow (hd : 0<den u b) :
   apply sum_congr rfl
   intro n _
   exact scaled u b q s w i j B cut hd _ _ _
-#print axioms scaledRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

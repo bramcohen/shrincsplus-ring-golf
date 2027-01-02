@@ -78,7 +78,5 @@ theorem physicalDuties (p : Tapes H) (w : Path) (s : ℕ) (u : H → ℕ → ℕ
   rw [Nat.sub_add_cancel l] at r
   exact r
 
-#print axioms distribute
-#print axioms physicalDuties
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

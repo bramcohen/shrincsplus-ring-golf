@@ -97,6 +97,5 @@ theorem grouped (u : ℕ) (o : Overlay b g) (detail : Bool) (V : ℕ → Reward)
       rw [coefficient,f.priceEq,splitCharge]
       ring
     _ = _ := by rw [collapse];ring
-#print axioms grouped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Frame

@@ -23,6 +23,5 @@ theorem secretLow_hidden (sk sk2 : SecretKey) (m m2 : Message)
   apply BitVec.eq_of_toNat_eq
   rw [Hidden.low,Hidden.low,BitVec.toNat_ofNat,BitVec.toNat_ofNat]
   omega
-#print axioms secretLow_hidden
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

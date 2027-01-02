@@ -70,6 +70,5 @@ theorem peel (g : H → Status) (u b : ℕ) (f : Fin 4 → Bool) (m : Mask) (p :
     rw [rawBlend i (fun n => F n (picked i) z),blend]
     simp only [h,↓reduceIte]
     ring
-#print axioms peel
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

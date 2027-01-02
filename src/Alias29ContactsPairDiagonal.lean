@@ -48,7 +48,5 @@ theorem lowPoint {d e D : ℕ} (h : d≤q) (a : e≤d) (t : d<D) :
       rw [Nat.mul_succ] at k;omega
     rintro ⟨l,r⟩;rw [l,r]
   simp only [eq]
-#print axioms diagonal
-#print axioms lowPoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

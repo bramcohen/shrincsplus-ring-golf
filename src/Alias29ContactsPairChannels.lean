@@ -72,6 +72,5 @@ theorem channelUpper (u b q : ℕ) (w : Window) (i j : Bool) (n : Bool → ℕ) 
     rw [f e]
   · intro out _ ne;rw [if_neg (Ne.symm ne),zero_mul]
   simp
-#print axioms channelUpper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

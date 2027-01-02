@@ -41,6 +41,5 @@ theorem invoiceUpper (u b q s : ℕ) (w : Window) (i j : Bool) (n : Bool → ℕ
   apply sum_congr rfl
   intro t _
   ring
-#print axioms invoiceUpper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

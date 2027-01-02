@@ -37,6 +37,5 @@ theorem advance_hit (n : Nat) (s : Half) (z : List (Pair × Node))
     constructor
     · rfl
     · exact value_if _ _ _ _
-#print axioms advance_hit
 end
 end Alias29.Images.FieldTree.Sr.Signer

@@ -118,7 +118,5 @@ def policy (p : Plan J) : Policy J where
 
 theorem stable_choice [Fintype J] (p : Plan J) (z : Table J) (j : Fin cols) :
     choose p (view (rotate j z)) = choose p (view z) := by rw [stable]
-#print axioms policy
-#print axioms stable_choice
 end
 end Short2755.Primary.RootGame.Alias29.Column.Top

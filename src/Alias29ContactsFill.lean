@@ -81,6 +81,5 @@ theorem terminalLaw (hu : Width u) (hw : (w.site 0).val < u)
     · rw [a,zero_mul,zero_mul,add_zero];exact (c r).trans (m.trans a.le)
     rw [mul_div_cancel₀ _ a]
     exact le_add_of_nonneg_right (mul_nonneg nz (pos _))
-#print axioms terminalLaw
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

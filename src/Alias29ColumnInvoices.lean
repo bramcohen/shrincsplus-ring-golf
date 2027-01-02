@@ -27,6 +27,5 @@ theorem length_le (min : ∀ m, 1 ≤ usedAt h sk m) (p : Session) :
       have z := ih (answerAt h sk m) (u+usedAt h sk m) i
       have f := min m
       omega
-#print axioms length_le
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

@@ -58,6 +58,5 @@ theorem linked : (search w).Linked := by
     held w z.1 x a
   rw [eq]
   exact (w.schedule z.1).coverage z.2 v
-#print axioms linked
 end
 end Alias29.Shortage.Final

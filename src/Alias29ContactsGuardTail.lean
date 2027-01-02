@@ -33,6 +33,5 @@ theorem exactTail : largeBill coarse = pricePart 0 + pricePart 1 + pricePart 2 :
 theorem safeTail : largeBill coarse ≤ 27/10^6 := by
   rw [exactTail]
   decide +kernel
-#print axioms safeTail
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -42,6 +42,5 @@ theorem capValid (w : Window) (q : ℕ) (h : validState w q) (i j : Bool)
     exact_mod_cast p
   rw [totalEq w q h,div_le_div_iff₀ (by positivity) (by positivity)] at l
   exact_mod_cast l
-#print axioms capValid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

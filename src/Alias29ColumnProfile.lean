@@ -30,5 +30,4 @@ def layout : Tr → Bool
 theorem profile : shp (htShape 3) = tr 3 :=
   compatible_shape _ _ (by decide +kernel)
 theorem profile_ok : layout (htShape 3) = true := by decide +kernel
-#print axioms profile
 end Alias29.Shortage.Replay

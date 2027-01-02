@@ -50,5 +50,4 @@ theorem dotEq (i : ℕ) (h : i<m) :
       ←Fin.sum_univ_eq_sum_range]
     exact y
   exact seriesAcc n _
-#print axioms dotEq
 end Alias29.PairLite

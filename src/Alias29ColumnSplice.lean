@@ -27,6 +27,5 @@ theorem absorbs_double {D : Finset Query} {S : ProbComp Hash} (s : HashAbsorbs D
     apply evalSPMF_bind_congr'
     intro g
     exact s q hq γ (fun h => k (splice g h))
-#print axioms absorbs_double
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

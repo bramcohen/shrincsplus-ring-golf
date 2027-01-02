@@ -53,6 +53,5 @@ theorem lastStep (hu : Width u) (hw : (w.site 0).val < u) (incoming seen : Bool)
     exact sum_le_sum fun _ _ => v _
   · exact v _
   simp
-#print axioms lastStep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

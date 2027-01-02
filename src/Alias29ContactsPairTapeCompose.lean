@@ -40,6 +40,5 @@ theorem bundleEq (A : Lookup) (B : Tape.Rates) (u b q D f : ℕ) (v : Window)
   have m := (massEq u b q v hv p).trans (funext fun E => funext fun L => (supplyPoint v u b q E L).symm)
   simp only [Tape.bundle,Tape.price,x.1]
   rw [composeEq _ _ _ _ _ _ _ _ _ m,m]
-#print axioms bundleEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

@@ -42,7 +42,6 @@ theorem offerEq2 (t : Quad) :
 theorem offerEq3 (t : Quad) :
     offAmount b v t R 3 = offer3 b v R (t 0) (t 1) (t 2) (t 3) := by
   rfl
-#print axioms offerEq0
 end RapidRank
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

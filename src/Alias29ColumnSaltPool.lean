@@ -40,6 +40,5 @@ theorem fill_EV (f : Snapshot D → ℝ≥0∞) :
         expectedValue (startTable Message) (fun r => f (refreshed ok x r))) := by
   have e := sameEV (fillPool sites roots cb ok (fun x => (pure x : ProbComp (Snapshot D)))) f
   simpa only [expectedValue_bind,expectedValue_pure,bind_pure] using e
-#print axioms fill_EV
 end
 end Alias29.Shortage.Replay.Salted

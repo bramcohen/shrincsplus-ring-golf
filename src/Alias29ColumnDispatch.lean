@@ -54,7 +54,5 @@ theorem draw_live (z : Seed D) (c : Cell) (v : Sites → Ans) (a : Ans)
       change (policyAt sites roots cb z).choose (view (map decode v)) = _
       rw [row,rotated,stable,e]
     · simp at hy
-#print axioms draw_live
-#print axioms draw_eq
 end
 end Alias29.Shortage.Replay

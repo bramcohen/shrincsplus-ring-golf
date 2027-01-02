@@ -50,6 +50,5 @@ theorem bodyEq (x : Begin) :
     cases x <;> simp only [Begin.start,absorb,evalWithAnswerFn_map,evalWithAnswerFn_hQuery,e _ _ _,← hd,Info.serial,b]
   rw [Ring.Body,Ring.Body,evalWithAnswerFn_bind,evalWithAnswerFn_bind,t]
   exact chainEq e hd b _ _ _
-#print axioms bodyEq
 end
 end Alias29.Shortage.Keys.Family.Fts

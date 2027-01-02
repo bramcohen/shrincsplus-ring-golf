@@ -56,8 +56,6 @@ theorem extendCover {k i : ℕ} {x z : ℤ} (l : k < i) (h : covers k x i z) (c 
 theorem newCover (i : ℕ) (z : ℤ) (c : Bool) :
     covers i (z+c.toNat) (i+1) (2*z+c.toNat) := by
   cases c <;> simp [covers,size] <;> omega
-#print axioms stepSite
-#print axioms otherSite
 end FrameOf
 end
 end Short2755.Primary.RootGame.Alias29.Contacts

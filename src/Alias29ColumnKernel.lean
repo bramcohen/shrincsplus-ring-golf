@@ -58,7 +58,6 @@ theorem expectation (i : I) :
   funext u
   exact uniformMean _ (fun s => Column.projNN _ _ (nn i) z _ _)
 
-
 def actual (k : K) :=
   expectedValue (lower k) fun i =>
     expectedValue sampleCell (fun c => ENNReal.ofReal (payoff plan reward i c:ℝ))
@@ -79,6 +78,5 @@ theorem bridge (r : Sample (keys >>= lower)) :
   apply congrArg (r.law.ev)
   funext i
   exact sameMean _ _ _
-#print axioms bridge
 end
 end Short2755.Primary.RootGame.Alias29.External.Experiment

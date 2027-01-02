@@ -107,6 +107,5 @@ theorem ownerSum (hu : Width u) (auth : Authentic p key) {F : Next}
   have e := h (rootView K) _ _ (rootHistory p key _ hu auth K) 16 (by decide)
   rw [exactRoot,rootCount,mul_assoc] at e
   exact e
-#print axioms ownerSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

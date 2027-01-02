@@ -43,6 +43,5 @@ theorem terminalInt (h : validState w q) (i d : Bool) :
   apply sum_congr rfl
   intro m _
   ring
-#print axioms terminalInt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

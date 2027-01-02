@@ -36,6 +36,5 @@ theorem assemble {P : Plan} (cert : Certified P) {a d : ℚ}
   ny := abovePos
   localPrice k n b := (rangeCover k n b).le
 
-#print axioms assemble
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

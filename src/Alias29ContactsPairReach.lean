@@ -71,6 +71,5 @@ theorem limit (k : Fin 3) (n : ℕ) (seen : Bool) (Q : Quotes (Fin n))
   unfold rootGroup at h
   split at h <;> exact (h rfl).elim
 
-#print axioms limit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

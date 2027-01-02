@@ -139,6 +139,4 @@ theorem detGameO_eq_blind (P : Prm G D) (adv : Adv G Msg D) (Q L N : Nat) :
           runO P adv Q L (initSt b e) >>= fun p => pure (p.1.core, p.2)] :=
   (runO_stream_law P adv Q L emptyCore L N (fun z => z)).symm
 
-
-#print axioms detGameO_eq_blind
 end Alias29.TableRun

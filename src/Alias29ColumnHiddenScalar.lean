@@ -51,7 +51,5 @@ theorem assignFloor (q n : ℕ) (h : n ≤ q) : Stopped.cost x (q-n) + floorQ*n 
 #print config
 #check otherStep_phi_le
 #check runO
-#print axioms directWitness
-#print axioms assignFloor
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped

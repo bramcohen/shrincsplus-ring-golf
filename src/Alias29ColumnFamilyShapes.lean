@@ -25,6 +25,5 @@ theorem treeFacts {i : Nat} (h : i < 7) (nt : i ≠ 3) :
     shp (model i) = tr i ∧ WFt (model i) ∧ Replay.branch (model i) = true := by
   refine ⟨Replay.compatible_shape _ _ ?_,wf _ ?_,?_⟩ <;>
     interval_cases i <;> first | contradiction | decide +kernel
-#print axioms treeFacts
 end
 end Alias29.Shortage.Keys.Family

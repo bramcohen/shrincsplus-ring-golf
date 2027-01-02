@@ -44,5 +44,4 @@ theorem firstTransfer {b : Fin 11} {r : Run} (hu : Width u) (hw : (w.site 0).val
   dsimp only [n]
   ring
 
-#print axioms firstTransfer
 end Short2755.Primary.RootGame.Alias29.Reentry

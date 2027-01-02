@@ -81,7 +81,5 @@ theorem layout (a : BitVec 256) (i : Word) :
       BitVec.toNat_ofNat,BitVec.extractLsb'_toNat,BitVec.toNat_shiftLeft,
       BitVec.toNat_ushiftRight,Nat.shiftLeft_eq,Nat.shiftRight_eq_div_pow]
     split_ifs <;> simp only [BitVec.reduceToNat] <;> omega
-#print axioms frame_eq
-#print axioms layout
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

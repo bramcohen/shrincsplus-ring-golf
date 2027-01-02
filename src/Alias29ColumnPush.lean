@@ -42,7 +42,5 @@ theorem live {u : Option VT} {v : Node} (e : u.map VT.val = some v) :
   cases u with
   | none => contradiction
   | some a => exact ⟨a,rfl,Option.some.inj e⟩
-#print axioms pushL
-#print axioms pushR
 end
 end Alias29.Shortage.Replay

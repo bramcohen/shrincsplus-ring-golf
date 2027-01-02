@@ -41,7 +41,5 @@ theorem largeCharge (h : ∀ k q, 28 < q → q < edgeCut k → tierAt k q=q → 
     obtain ⟨a,b,c⟩ := tiers k q l u
     exact (tier k q a).trans (bound k _ true (h k _ (l.trans_le a) b c))
   exact le_rfl
-#print axioms lowCharge
-#print axioms largeCharge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

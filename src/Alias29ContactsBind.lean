@@ -93,7 +93,5 @@ theorem prefixEq (y : Strip H) :
   · simp [Lanes.pay,Lanes.factor]
   · simp [Lanes.pay,mul_comm]
 
-#print axioms prefixEq
-#print axioms finalEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

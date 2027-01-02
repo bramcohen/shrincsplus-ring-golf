@@ -61,7 +61,5 @@ theorem viewSum (F : Status → ℚ) :
   rw [totalSum,←viewProduct p]
   simp
 
-#print axioms moreFinal
-#print axioms viewSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

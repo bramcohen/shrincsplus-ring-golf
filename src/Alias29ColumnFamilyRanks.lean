@@ -131,8 +131,5 @@ theorem ranks_skip {l : Nat} (hl : l < 4) : ((Finset.range (N_HTX l)).filter fun
 
 theorem hWotsX_eq (u : BitVec 256) : hWotsX u = u.toNat % 2 ^ 144 := by rw [hWotsX, BitVec.extractLsb'_toNat, Nat.shiftRight_zero]
 
-
-#print axioms ranks_skip
-
 end Bud
 end Alias29.Images.FieldTree.Sr

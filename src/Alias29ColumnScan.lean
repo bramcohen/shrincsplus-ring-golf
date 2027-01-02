@@ -63,8 +63,5 @@ theorem skip (s : Wide.Cache) (k : ℕ) (x : Answer)
     have ne : ¬blocked (f.top \ s.1) s.2 x := e
     simp [ne] at m
     simp [Wide.miss,m]
-#print axioms filter_eq
-#print axioms wide
-#print axioms skip
 end
 end Short2755.Primary.RootGame.Alias29.External.Next

@@ -103,6 +103,4 @@ theorem endCount (hu : Width u) (hw : (w.site 0).val < u)
       field_simp
       nlinarith only [mul_le_mul_of_nonneg_left f nz]
 
-#print axioms totalHistory
-#print axioms endCount
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

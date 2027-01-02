@@ -26,5 +26,4 @@ theorem limited20 : small 32 1=true := by decide +kernel
 theorem limited30 : small 64 1=true := by decide +kernel
 theorem limited40 : small 16 2=true := by decide +kernel
 theorem limited50 : small 16 9=true := by decide +kernel
-#print axioms limited50
 end Alias29.PairLite

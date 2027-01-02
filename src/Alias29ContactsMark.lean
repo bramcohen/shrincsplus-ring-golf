@@ -94,7 +94,5 @@ theorem splitWeight (detail : Bool) (r : H → Run) :
   rw [← Nat.cast_prod,blankCopies]
   cases detail <;> by_cases q : hasWide r <;> simp [q] at h ⊢ <;>
     first | exact_mod_cast h | rw [eq_div_iff (by norm_num)];exact_mod_cast h
-#print axioms legalPhysical
-#print axioms splitWeight
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -57,6 +57,5 @@ theorem sumPower :
   split
   · rename_i e;rw [e,zero_mul]
   rfl
-#print axioms sumPower
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

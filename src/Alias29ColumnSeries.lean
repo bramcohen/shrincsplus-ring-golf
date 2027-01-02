@@ -23,6 +23,5 @@ theorem seriesFeed :
   unfold jv at a
   rw [sameNode] at a
   exact a
-#print axioms seriesFeed
 end
 end Alias29.Images.FieldTree.Sr.Signer

@@ -151,7 +151,4 @@ theorem leave (a w : Path) (t : ℕ) (e : (event a w t).out=true) :
     cases f : a.dir t <;> cases g : w.dir t <;> simp_all
   rw [m]
 
-#print axioms offered
-#print axioms forced
-#print axioms leave
 end Short2755.Primary.RootGame.Alias29.Reentry

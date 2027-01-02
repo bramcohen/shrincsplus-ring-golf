@@ -37,7 +37,5 @@ theorem outputWide (h : Complete A) (k : ℕ) (F : ℕ → Bill) :
       mixedHead u b q k i j F 7 d := by
   rw [outputEq _ _ _ _ _ _ _ _ _ _ _ h (by omega),allWeight]
   rfl
-#print axioms outputLocal
-#print axioms outputWide
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

@@ -35,6 +35,5 @@ theorem extBalance (reward : Pay D) (nn : ∀ i z v, 0 ≤ reward i z v) :
   simp only [expectedValue_bind,expectedValue_pure]
   exact expectedValue_const (mx:=side k) (by simp)
     (Experiment.actual seedOf (search (factory sites roots cb)).plan reward k)
-#print axioms extBalance
 end
 end Alias29.Shortage.Replay

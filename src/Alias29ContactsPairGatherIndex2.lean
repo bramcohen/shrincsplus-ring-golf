@@ -187,5 +187,4 @@ theorem block2_ok (e l : Nat) (h : e+l≤6) (i o : Bool) :
   · exact shelf26_ok l (by omega) i o
   rename_i e
   omega
-#print axioms block2_ok
 end Alias29.PairLite

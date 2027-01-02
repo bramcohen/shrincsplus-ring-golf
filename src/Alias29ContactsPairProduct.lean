@@ -59,6 +59,5 @@ theorem allLabels (h : weight g u b p ≠ 0) (r : Fits b g w) (m : Mask) :
   split
   · exact validProduct f v t X h r e ‹_›
   exact uncolored f v t X e ‹_›
-#print axioms allLabels
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

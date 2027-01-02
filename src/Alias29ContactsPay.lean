@@ -106,7 +106,5 @@ theorem payExtra :
     split <;> positivity
   exact xpNonneg _ (fun _ j => balancePos p v hm hd hx _ j) ..
 
-#print axioms payFirst
-#print axioms payExtra
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -70,5 +70,4 @@ theorem countActual (a b : End) :
     countBoth a b = ∑ i : Column, if Guard (both a b) (realize 0 i) then 1 else 0 := by
   simp only [countBoth,sectionEq,Fintype.sum_prod_type,Fintype.sum_bool]
   omega
-#print axioms countActual
 end Short2755.Primary.RootGame.Alias29.FastPairs

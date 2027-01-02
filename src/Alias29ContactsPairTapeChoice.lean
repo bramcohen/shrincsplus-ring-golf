@@ -31,6 +31,5 @@ theorem chargeLe (hv : validState v q) (p : promote v=v) (d e : ℕ) (he : e≤d
   rename_i hd
   apply le_trans _ (peakLe _ _ e he)
   rw [Tape.charge,eq,decide_eq_true (le_of_not_gt hd),Bool.false_or,flatGain B]
-#print axioms chargeLe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

@@ -85,9 +85,5 @@ theorem secondFlat (x : Site) (w : H → Site → ℚ) (p : H → ℚ)
   intro h _
   exact Masks.two realize (fun _ _ => rfl) (realize x i) (realize x j) rfl m n (w h) (p h) (flat h)
 
-#print axioms firstSingle
-#print axioms secondSingle
-#print axioms firstFlat
-#print axioms secondFlat
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

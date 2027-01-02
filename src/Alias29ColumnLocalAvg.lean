@@ -61,7 +61,6 @@ def assess (law : 𝒮[accDist (config g)] = 𝒮[decodeLaw dec]) (perm : permit
     · rw [ex]
       exact le_trans (mul_le_one' (ind_le_one _) le) (le_add_left le_rfl)
     exact (premium w (G r T) sk r T a Q L s pk g aux (credit r T) perm f.kg f.mirror f.paid le f.fix).trans (le_add_right le_rfl)
-#print axioms assess
 end Local
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

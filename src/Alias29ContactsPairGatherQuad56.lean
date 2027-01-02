@@ -4,7 +4,6 @@ set_option maxHeartbeats 600000000
 set_option maxRecDepth 40000
 set_option exponentiation.threshold 400000
 def packet560 := gatherRead (eval% gatherCached 16 9 6 0)
-theorem packet560_ok (i o : Bool) : agrees 16 9 6 0 i o (packet560 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet560_ok
+private abbrev A (l : Nat) (p : Bool → Bool → Nat → Nat) := ∀ i o : Bool, agrees 16 9 6 l i o (p i o)
+theorem packet560_ok : A 0 packet560 := by intro i o; cases i <;> cases o <;> decide +kernel
 end Alias29.PairLite

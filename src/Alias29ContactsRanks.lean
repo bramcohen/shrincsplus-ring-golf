@@ -39,6 +39,4 @@ theorem size : total weight = 255 := by decide +kernel
 theorem singles : 4 * total (fun i => weight i * hits i) = 2320 := by decide +kernel
 theorem doubles : 4 * total (fun i => weight i * (hits i)^2) = 5640 := by decide +kernel
 
-#print axioms singles
-#print axioms doubles
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

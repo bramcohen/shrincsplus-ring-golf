@@ -32,7 +32,5 @@ theorem swapEV {A B : Type} (p : ProbComp A) (q : ProbComp B) (f : A → B → �
     expectedValue q (fun b => expectedValue p (fun a => f a b)) := by
   have e := sameEV (evalSPMF_bind_bind_swap p q (fun x y => pure (x,y))) (fun z => f z.1 z.2)
   simpa only [expectedValue_bind,expectedValue_pure] using e
-#print axioms discounted
-#print axioms swapEV
 end
 end Alias29.Shortage.Replay

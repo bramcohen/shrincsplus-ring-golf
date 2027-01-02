@@ -76,9 +76,6 @@ theorem repeat_ne {x : Site} (h : x.ok) (j : Nat) (a : Ans) : x.query ≠ Pk.rep
     BitVec.toNat_ofNat,Nat.mod_eq_of_lt (tag_fields h).1] at eq
   have ht := (tag_fields h).2.2
   omega
-#print axioms inj
-#print axioms merge_ne
-#print axioms repeat_ne
 end Site
 end
 end Alias29.Shortage

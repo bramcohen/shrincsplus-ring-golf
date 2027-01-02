@@ -51,6 +51,5 @@ theorem stepBound (g : H → Status) (u b : ℕ) (F : Local H) (i j : Bool)
   by_cases w : weight g u b p=0
   · rw [w,zero_mul];exact mul_nonneg (z.trans y) (pos ..)
   exact (mul_le_mul_of_nonneg_left (h p w) z).trans (mul_le_mul_of_nonneg_right y (pos ..))
-#print axioms stepBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

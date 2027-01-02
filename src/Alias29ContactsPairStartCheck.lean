@@ -39,6 +39,5 @@ theorem finalCheck (k : Fin 3) (cut : ℕ) (B : ℕ → Bill) (seen : Bool) (h :
   intro i j w v
   apply terminalQuote w q v i j _ _ (by positivity)
   simpa only [Nat.cast_pow,Nat.cast_ofNat] using h.1 i j w v
-#print axioms finalCheck
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

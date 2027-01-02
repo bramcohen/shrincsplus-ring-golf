@@ -62,6 +62,5 @@ theorem finalPair (d seen : Bool) :
   exact mul_le_mul_of_nonneg_left (terminalIncrease g e d)
     (mul_nonneg (Status.pairPos _) (Status.pairPos _))
 
-#print axioms finalPair
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

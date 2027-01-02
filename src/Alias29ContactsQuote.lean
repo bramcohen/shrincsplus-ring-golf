@@ -50,6 +50,5 @@ theorem suffixQuote {x : Site} {w : H → Site → ℚ} {a p : H → ℚ}
     exact (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right second hz)
       (by decide +kernel : 0 ≤ 4*width)).trans hd
 
-#print axioms suffixQuote
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

@@ -114,7 +114,5 @@ theorem normalizedBill (o : Overlay b g) (f : Frame g) (detail : ℕ → ℕ →
   have a : Fintype.card f.Act = f.active.card := Fintype.card_coe _
   rw [rowBill,f.cardEq,←a,pow_add,pow_add,mul_pow,mul_pow]
   field_simp
-#print axioms groupedPhysical
-#print axioms normalizedBill
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Mode

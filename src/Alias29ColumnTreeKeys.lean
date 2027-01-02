@@ -68,6 +68,5 @@ def Row.test {bad : (D → Ans) → Finset A} {l : Nat} {a : A} (r : Row bad l a
   other := r.keep
   one x := by
     simpa only [r.atLayer] using perTree r.hi r.nt (r.c x) (fun v => a ∈ bad (r.p.install x v)) (r.fail x)
-#print axioms Row.test
 end
 end Alias29.Shortage.Keys

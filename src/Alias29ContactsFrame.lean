@@ -120,7 +120,5 @@ theorem profile (f : Frame g) (s v : ℕ) :
   · simp [split,profiles,j.property,j.val.property]
 
 end Frame
-#print axioms Frame.cover
-#print axioms Frame.profile
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

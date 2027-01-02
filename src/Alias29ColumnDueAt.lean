@@ -40,6 +40,5 @@ theorem at_le (p : Search D) (z : Seed D) (h : (Sites → Ans) → Ans → Hash)
     expectedValue (dice a z.1) (expenseAt a Q loss z h o) := by
   exact optionPay_le (dice a z.1) _ (fun v y => weight a Q loss z (h v y) v y) o
     (fun v y => weight_le a Q p loss pos z (h v y) v y (e v y))
-#print axioms at_le
 end
 end Alias29.Shortage.Replay

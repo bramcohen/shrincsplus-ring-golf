@@ -68,7 +68,5 @@ theorem fixedPrice (z : Core k) (n : ℕ) :
     exact le_rfl
   simp [avg]
 
-#print axioms samplePrice
-#print axioms fixedPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

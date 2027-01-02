@@ -58,7 +58,5 @@ def physical (hn : 0 < n) (b : Build k n) : Block where
   pre := front k (tariff k (Load.unitCap k)) (tariffPos k (Load.capPos k)) b.1 b.2.1
   extra c := additional k (present k b c)
   extraPos c := additionalPos k (present k b c)
-#print axioms commonScale
-#print axioms physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -39,6 +39,5 @@ theorem compress_ev (win : A → Prop) :
   change weighted p f x = mass p x * (weighted p f x / mass p x)
   exact (ENNReal.mul_div_cancel' (fun eq => le_antisymm ((weighted_le p f small x).trans eq.le) bot_le)
     (fun eq => absurd eq (ne_of_lt ((mass_bound p x).trans_lt ENNReal.one_lt_top)))).symm
-#print axioms compress_ev
 end
 end Alias29.TableRun

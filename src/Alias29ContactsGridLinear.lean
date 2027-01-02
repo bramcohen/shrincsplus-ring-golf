@@ -29,6 +29,5 @@ theorem integratedLinear :
       avg (External.regular k n) := by
   simp_rw [physicalLinear]
   exact integratedValue k hn id
-#print axioms integratedLinear
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

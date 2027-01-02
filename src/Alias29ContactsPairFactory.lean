@@ -82,6 +82,5 @@ theorem factoryMatrix (u b : ℕ) (m d : Mask) (X : ℕ) :
   intro x _
   rw [←mul_sum,factorySum f v _ _ u b h (rootFits _)]
   simp only [origin,(counts k n).1,(counts k n).2.1,(counts k n).2.2]
-#print axioms factoryMatrix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -100,6 +100,5 @@ theorem finiteGuard (u : ℕ) (mark : Marks H) (ok : safe mark) :
   · exact h _
   exact le_rfl
 
-#print axioms finiteGuard
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

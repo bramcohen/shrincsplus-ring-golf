@@ -1,6 +1,5 @@
 import Alias29ColumnSecurity
 
-
 /-!
 # Digest game on tables, part 1 (`RedProjEager.lean`, copied from `SecR97Eager.lean`)
 
@@ -69,7 +68,6 @@ theorem runO_fst (P : Prm G D) :
     | succ rem =>
       simp only [runO, run, bind_assoc, pure_bind]
       congr 1; funext s'; exact ih rem srem s'
-
 
 /-! ### 1. Tables, the overlay, eager steps -/
 
@@ -891,6 +889,5 @@ theorem sign_step {P : Prm G D} {S : ProbComp (Tabs G Msg D)} (hS : Absorbs P S)
     have h2 : ∀ V : G × Msg → Option D, esignLookup V m c = (some (x, g), c) := by
       intro V; unfold esignLookup; rw [hm]
     simp only [h1, h2, sfin, pure_bind]
-
 
 end Alias29.TableRun

@@ -68,7 +68,4 @@ theorem dec_fib {fib : FibTab} {T : DigTab} (hf : fib ∈ support (SF dec)) (hT 
   obtain ⟨a, _, e⟩ := h'
   exact ⟨a, e⟩
 
-
-#print axioms hash_split
-#print axioms dec_fib
 end Short2755.Primary.RootGame.Alias29.External.Projection

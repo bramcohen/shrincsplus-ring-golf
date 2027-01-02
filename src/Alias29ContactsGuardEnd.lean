@@ -47,6 +47,5 @@ theorem lastGood (hu : Width u) (hw : ((fromRoute v).site 0).val < u)
     hx (ratePos ..) (mul_nonneg (mul_nonneg (ratePos ..) (ratioPos ..)) f) m ?_
   rw [←sum_mul,←sum_mul,←mul_assoc,←mul_assoc]
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right d (ratioPos ..)) f
-#print axioms lastGood
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

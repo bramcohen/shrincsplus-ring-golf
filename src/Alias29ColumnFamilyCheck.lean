@@ -33,7 +33,5 @@ theorem refused_iff {i l : Nat} (hl : l ≤ 3) (he : layer i = l) (t : Nat) (v :
     ← (sizes l (Nat.lt_succ_of_le hl)).1,← (sizes l (Nat.lt_succ_of_le hl)).2.1,show Alt131.KH = K_HIT_144 from by decide,
     decide_eq_true_eq,ranks,Finset.mem_filter,Finset.mem_range,Nat.mod_lt _ nz,true_and]
   split_ifs <;> simp_all <;> split <;> simp_all
-#print axioms test
-#print axioms refused_iff
 end
 end Alias29.Shortage.Keys.Family

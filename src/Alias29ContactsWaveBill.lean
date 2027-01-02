@@ -60,6 +60,5 @@ theorem reducedHeavy : actualHeavy.pooledCost ≤ largeBill coreHeavy + 168/10^6
   rw [largePlus,largePlus] at h
   refine h.trans (add_le_add le_rfl ((add_le_add shortBound safeTail).trans ?_))
   norm_num
-#print axioms reducedHeavy
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

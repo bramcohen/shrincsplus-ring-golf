@@ -73,7 +73,5 @@ theorem mixBinomial {H : Type} [Fintype H] (p : ℚ) :
   refine sum_congr rfl fun m _ => sum_congr rfl fun n _ => ?_
   ring
 
-#print axioms mixRange
-#print axioms mixBinomial
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

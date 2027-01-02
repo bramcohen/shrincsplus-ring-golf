@@ -42,6 +42,5 @@ theorem collect_pay (v : Option C → ℝ≥0∞) (v0 : v none = 0) (f : A → �
     have emp : Column.pre π b = ∅ := Finset.not_nonempty_iff_eq_empty.mp fun e =>
       h (by obtain ⟨a,ha⟩ := e; exact ⟨⟨a,ha⟩⟩)
     simp only [Column.cost,emp,Finset.sum_empty,zero_div,Rat.cast_zero,ENNReal.ofReal_zero,expectedValue_pure,v0]
-#print axioms collect_pay
 end
 end Short2755.Primary.RootGame.Alias29.External.Experiment

@@ -38,6 +38,5 @@ theorem lowerFeed (h : Hash) (c : Ctx) :
   exact Eq.mpr (congrArg (fun ys : List Pair =>
     Feeds (pull h c k i (.join b n l r)) (nodeValues h c k i (.join b n l r)
       (Warm.requested _ o ys)) [] (St.init (.join b n l r))) he) (seriesFeed h c b n l r k i)
-#print axioms lowerFeed
 end
 end Alias29.Images.FieldTree.Sr.Signer

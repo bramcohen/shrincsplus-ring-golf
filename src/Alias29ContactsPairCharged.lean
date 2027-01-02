@@ -65,6 +65,5 @@ theorem envelopeUpper (coarse : Bool) (F : ℕ → ℕ → ℚ) (pos : ∀ a i, 
   apply sum_le_sum
   intro i hi
   exact allocationUpper u b k n m d coarse i (mem_range.mp hi) _ (fun a => pos a i)
-#print axioms envelopeUpper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

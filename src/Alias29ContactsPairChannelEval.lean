@@ -39,6 +39,5 @@ theorem readChannel (R s : ℕ) (h : channelEval u b k n coarse i out a 1<R)
     unpack R (channelEval u b k n coarse i out a R) s = channel u b k n coarse i out s a := by
   rw [←channelPoly] at h ⊢
   exact polyExtract h hs
-#print axioms readChannel
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

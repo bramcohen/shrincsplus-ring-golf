@@ -96,7 +96,6 @@ theorem propagate (hu : Width u) (hw : ((fromRoute v).site 0).val < u)
   exact mul_le_mul_of_nonneg_left cost (prod_nonneg fun j _ =>
     (Nat.cast_nonneg _).trans (totalHistory hu hw (old j)))
 
-
 theorem allBlocks (hu : Width u) (hw : ((fromRoute v).site 0).val < u)
     (hp : ∀ a, ((p a).site 0).val < u) (hq : Fintype.card H ≤ 28)
     {F : ℕ → Next} (nz : ∀ b ≤ 11, ∀ s j, 0 ≤ F b s j)
@@ -106,6 +105,5 @@ theorem allBlocks (hu : Width u) (hw : ((fromRoute v).site 0).val < u)
   | self => exact last
   | of_succ i h ih =>
     exact propagate hu hw hp hq ⟨i,h⟩ (nz _ h) (price i h) ih
-#print axioms allBlocks
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

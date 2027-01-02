@@ -43,7 +43,5 @@ theorem wideSimple (n d : ℕ) (h : d≤n) :
   have a (j : ℕ) (l : j<n+1) : wideCount n j < wideBase n := by
     simpa using wideBound n j 0 (Nat.le_of_lt_succ l) (Nat.zero_le _)
   rw [t,extract _ (by unfold wideBase;omega) _ _ a _ (Nat.lt_succ_of_le h)]
-#print axioms wideUnpack
-#print axioms wideSimple
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

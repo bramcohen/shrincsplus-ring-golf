@@ -26,6 +26,5 @@ theorem splice_merge (g h : Hash) (fib : FibTab) (T : DigTab) :
       unfold splice stitch
       rw [e]
       exact rawReply h fib T q e
-#print axioms splice_merge
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

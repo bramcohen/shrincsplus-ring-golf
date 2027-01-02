@@ -72,7 +72,5 @@ theorem split_charge (order : Order D) (loss : Pay D) (pos : ∀ z v y, 0 ≤ re
   apply add_le_add_left
   unfold chosen
   cases (Column.Top.policy (plan z)).choose (Column.view (Column.map Column.decode v)) <;> simp [umean_const]
-#print axioms reinsert
-#print axioms split_charge
 end
 end Short2755.Primary.RootGame.Alias29.External.Experiment

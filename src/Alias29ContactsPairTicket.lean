@@ -59,7 +59,5 @@ theorem branchImplies {seen : Bool} (h : branch seen k n a x) :
     exact Or.inr (fromImmediate k a x hi e ((g _ hi).resolve_left (mt (trialEq k a x hi).mpr e)))
   exact ⟨⟨by simp,fun i _ hi => Or.inl ((trialEq k a x hi).mpr (q.1 i hi)),Or.inl v⟩,q.2⟩
 
-#print axioms branchPrice
-#print axioms branchImplies
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

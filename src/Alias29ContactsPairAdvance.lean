@@ -16,7 +16,6 @@ theorem costPos (g : Status) (u b : ℕ) (mark : Bool) (r : Choice) : 0 ≤ cost
   have := g.ratePos u b r.shape.first
   unfold cost;split <;> positivity
 
-
 variable {X : Type} {u b : ℕ} {p : X → Path} {key : X → Fin u} {w : Path}
   {S T : Finset X} {M : ℚ} {g : Status} {r : Choice}
 
@@ -102,5 +101,4 @@ theorem advance (hu : Width u) (hw : (w.site 0).val < u)
     convert a' using 1
     field_simp
 
-#print axioms advance
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

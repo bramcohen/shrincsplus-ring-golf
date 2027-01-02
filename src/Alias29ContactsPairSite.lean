@@ -71,6 +71,4 @@ theorem innerChoice (y : Site) (d b c : Bool) :
       cases x <;> simp [pairSite,step] <;> omega
   cases d <;> cases b <;> cases c <;> simp [emit,n,h,innerEvent]
 
-#print axioms innerChoice
-#print axioms pairAssignments
 end Short2755.Primary.RootGame.Alias29.Reentry

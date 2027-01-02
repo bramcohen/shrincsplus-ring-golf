@@ -37,7 +37,5 @@ theorem quoteEqWide (h : Complete A) (k : ℕ) :
   rw [PairLite.paid,e]
   have := (limits b).1
   exact riseDiv_le _ (costUnit b (k+d)) (by unfold costUnit;positivity)
-#print axioms quoteEqLocal
-#print axioms quoteEqWide
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

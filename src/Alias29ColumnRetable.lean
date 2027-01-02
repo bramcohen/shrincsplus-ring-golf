@@ -54,7 +54,5 @@ theorem redrawn (f : (D → Ans) → ProbComp γ) (x : D → Ans)
   apply evalSPMF_bind_congr'
   intro T
   rw [←restrict_splice,splice_merge]
-#print axioms redrawn
-#print axioms retable
 end
 end Alias29.Shortage.Replay

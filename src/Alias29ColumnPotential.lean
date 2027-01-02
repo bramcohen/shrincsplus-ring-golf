@@ -73,6 +73,5 @@ theorem History.pay (h : History μ x q) (lo : floorQ ≤ x) (hi : x ≤ 1)
   have z := RootGame.mono μ comparison
   rw [RootGame.add,RootGame.sub,RootGame.const] at z
   exact z.trans (h.telescoped lo hi)
-#print axioms History.pay
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped

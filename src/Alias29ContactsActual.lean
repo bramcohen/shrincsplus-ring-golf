@@ -56,7 +56,5 @@ theorem guardObserved (z : Core k) :
   intro c _
   rw [one_div,div_eq_mul_inv,mul_comm]
   rfl
-#print axioms eventSame
-#print axioms guardObserved
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -45,6 +45,5 @@ theorem rounds (j : Nat) (hj : j ≤ 45) (d : Nat → Node) :
     simp only [Plan.rounds,evalWithAnswerFn_bind,evalWithAnswerFn_map,Plan.replace,
       Nat.zero_ne_add_one,if_false,stage e hd k z d _ hj]
     exact ih (by omega) _
-#print axioms rounds
 end
 end Alias29.Shortage.Keys.Family.Fts

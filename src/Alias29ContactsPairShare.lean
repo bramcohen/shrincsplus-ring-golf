@@ -45,6 +45,5 @@ theorem sharedEq (h : weight g u b p ≠ 0) (r : Fits b g w)
   funext v a
   simp_rw [Y,shortPrice _ _ _ _ _ h r l]
   exact ticketEq u b w.k (load p) m v d (V a)
-#print axioms sharedEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

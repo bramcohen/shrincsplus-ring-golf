@@ -29,6 +29,5 @@ theorem value {x y : Accepted} {key : BitVec 128} {h g : Hash}
   have v := congr (congr (congrArg extract eq) ht) r
   exact v
 
-#print axioms value
 end
 end Alias29.Shortage.Keys.Family.Fts

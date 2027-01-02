@@ -56,6 +56,5 @@ theorem panelFold (R : ℕ) : panelPower u b k n m v d R = (16:ℚ)^populationSi
   apply sum_congr rfl
   intro a _
   rw [←mul_sum,totalSites]
-#print axioms panelFold
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

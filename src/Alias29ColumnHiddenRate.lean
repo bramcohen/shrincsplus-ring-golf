@@ -50,6 +50,5 @@ theorem carry_step {A : Type} (dist : ProbComp A) (p f : A → ℝ≥0∞) (n : 
   apply (expectedValue_mono dist step).trans
   rw [expectedValue_add,ev_const,ev_const_mul]
   exact (add_le_add le_rfl (mul_le_mul' le_rfl pay)).trans (budget_next lo hi n)
-#print axioms carry_step
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped

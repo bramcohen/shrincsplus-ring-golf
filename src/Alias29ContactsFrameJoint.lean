@@ -100,6 +100,5 @@ theorem replay [DecidableEq X]
     (Nat.cast_nonneg _).trans (totalHistory hu hw (old j)))
   exact sum_le_sum fun i _ => sum_le_sum fun z _ =>
     mul_le_mul_of_nonneg_right (coefficientBound hu o _ _) (hv ..)
-#print axioms replay
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

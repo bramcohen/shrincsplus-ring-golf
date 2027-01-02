@@ -77,5 +77,4 @@ theorem pairRun (hi : i < 4)
   obtain ⟨r,h⟩ := classify a w s
   exact ⟨r,prescribedRun hi e h,h⟩
 
-#print axioms pairRun
 end Short2755.Primary.RootGame.Alias29.Reentry

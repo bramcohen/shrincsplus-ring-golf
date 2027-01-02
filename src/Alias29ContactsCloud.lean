@@ -66,6 +66,5 @@ theorem centeredRange (k r : ℕ) : 0 ≤ secondCond k r ∧ secondCond k r ≤ 
   · exact le_trans (sum_le_sum fun i _ =>
       mul_le_of_le_one_right (μ.pos i) (fractionLe _ _)) μ.unit.le
 
-#print axioms centeredRange
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

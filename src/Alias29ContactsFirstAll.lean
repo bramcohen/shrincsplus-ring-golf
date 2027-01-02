@@ -50,6 +50,5 @@ theorem tableFirst {P : Plan} (h : Certified P) :
     actualGrid.sumFee Load.linearFee ≤ tableCost repairRate + tableCost (quoteFirst P) := by
   rw [tableSplit,←tablePlus]
   exact tableMono (fun k => firstCellRate k h)
-#print axioms tableFirst
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

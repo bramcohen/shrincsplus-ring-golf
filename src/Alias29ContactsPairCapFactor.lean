@@ -59,6 +59,5 @@ theorem pairBounds (w : Window) (q : ℕ) (h : validState w q) :
   rw [sizeOffline w q h] at y
   rw [pairInteger,massEq _ _ _ (by rfl),massEq _ _ _ (by rfl)]
   exact y
-#print axioms pairBounds
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

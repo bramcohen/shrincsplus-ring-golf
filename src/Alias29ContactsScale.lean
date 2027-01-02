@@ -52,7 +52,5 @@ theorem valueUp {c e : ℚ} (hc : 0 ≤ c) (he : 0 ≤ e) (le : c ≤ e) (a : H 
   have d := (terms p v c hc a).hd
   exact payMono (terms p v c hc a).hm (mul_nonneg hc d)
     (mul_le_mul_of_nonneg_right le d) _ _
-#print axioms valueScale
-#print axioms valueUp
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

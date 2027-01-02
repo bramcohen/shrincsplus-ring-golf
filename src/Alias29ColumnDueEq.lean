@@ -27,7 +27,5 @@ theorem renewedKey (sk : SecretKey) (u : D → Ans) (c : Cell) (o : Option Entry
     (renewed ((sk,u),c,o) fib T).1.1 = sk := by
   unfold renewed restamp reset
   rfl
-#print axioms renewedTail
-#print axioms renewedKey
 end
 end Alias29.Shortage.Replay

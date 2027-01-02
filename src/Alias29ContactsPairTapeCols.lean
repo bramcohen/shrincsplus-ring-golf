@@ -57,6 +57,4 @@ theorem lowSum : lowCol D 0 h n L = ∑ j,lower n D h L j := by
 theorem highSum : highCol D 0 h n U = ∑ j,upper n D h U j := by
   rw [upperPack]
   simp [pack]
-#print axioms lowSum
-#print axioms highSum
 end Alias29.PairLite.Tape

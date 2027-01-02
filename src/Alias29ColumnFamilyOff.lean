@@ -57,6 +57,5 @@ theorem off_success (A : Judge) (k : Nat) (l r : PSt) (read : IdPair → Ans) (f
         (fun i hi => f i (List.mem_cons_of_mem _ hi)) u
       rw [List.length_cons,show n-(ps.length+1) = n-1-ps.length by omega]
       exact v
-#print axioms off_success
 end
 end Alias29.Images.FieldTree.Sr.SearchP

@@ -15,6 +15,5 @@ theorem freshKey {C : Type} (f : SecretKey → ProbComp C) :
   apply evalSPMF_bind_congr'
   intro sk
   exact (ShrincsGolfCandidate.Bgs4.Ext2899.R97ProbBase.evalSPMF_bind_const_of_probFailure_zero _ (by simp) _).symm
-#print axioms freshKey
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection.Hidden

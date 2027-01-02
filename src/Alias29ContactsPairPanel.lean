@@ -45,6 +45,5 @@ theorem ticketEq (F : ℕ → ℚ) :
     Nat.floor_natCast,(counts k n).1]
   rw [←t,Fintype.sum_sigma]
   simp only [sum_div,W,D,whole,indexOf]
-#print axioms ticketEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -64,6 +64,5 @@ theorem upperGuard : avg (External.regular k q) ≤ Load.unitCap k * guardOnly q
   exact (avgTimes (Load.unitCap k) (fun xs : Bucket q =>
     avg (fun r : Ticket => Masks.ind (Event.regular k xs r)))).le.trans
      (mul_le_mul_of_nonneg_left a (Load.capPos k))
-#print axioms upperGuard
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

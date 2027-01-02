@@ -74,6 +74,5 @@ theorem eager (D : Finset Query) (ok : domain ideal player ⊆ D) :
   apply congrArg (expectedValue _)
   funext sk
   exact tableMean D _ fun _ => (chance_ok _ _).1
-#print axioms eager
 end
 end Short2755.Primary.RootGame.Alias29.External.Experiment

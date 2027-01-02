@@ -97,6 +97,5 @@ theorem ranksBound (n : ℕ) (hn : n≤11) (incoming seen : Bool) :
       simp only [avg,Finset.sum_const_zero,zero_div]
       exact le_rfl
 
-#print axioms ranksBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

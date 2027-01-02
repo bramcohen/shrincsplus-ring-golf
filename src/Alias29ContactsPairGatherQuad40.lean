@@ -10,25 +10,12 @@ def packet403 := gatherRead (eval% gatherCached 16 2 0 3)
 def packet404 := gatherRead (eval% gatherCached 16 2 0 4)
 def packet405 := gatherRead (eval% gatherCached 16 2 0 5)
 def packet406 := gatherRead (eval% gatherCached 16 2 0 6)
-theorem packet400_ok (i o : Bool) : agrees 16 2 0 0 i o (packet400 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet400_ok
-theorem packet401_ok (i o : Bool) : agrees 16 2 0 1 i o (packet401 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet401_ok
-theorem packet402_ok (i o : Bool) : agrees 16 2 0 2 i o (packet402 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet402_ok
-theorem packet403_ok (i o : Bool) : agrees 16 2 0 3 i o (packet403 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet403_ok
-theorem packet404_ok (i o : Bool) : agrees 16 2 0 4 i o (packet404 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet404_ok
-theorem packet405_ok (i o : Bool) : agrees 16 2 0 5 i o (packet405 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet405_ok
-theorem packet406_ok (i o : Bool) : agrees 16 2 0 6 i o (packet406 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet406_ok
+private abbrev A (l : Nat) (p : Bool → Bool → Nat → Nat) := ∀ i o : Bool, agrees 16 2 0 l i o (p i o)
+theorem packet400_ok : A 0 packet400 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet401_ok : A 1 packet401 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet402_ok : A 2 packet402 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet403_ok : A 3 packet403 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet404_ok : A 4 packet404 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet405_ok : A 5 packet405 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet406_ok : A 6 packet406 := by intro i o; cases i <;> cases o <;> decide +kernel
 end Alias29.PairLite

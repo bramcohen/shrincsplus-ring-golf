@@ -56,6 +56,5 @@ theorem paired (v : Sites → Ans) :
   have eq := congrArg (Option.map f) ab
   rw [Option.map_map,Option.map_map] at eq
   exact congrArg (fun u => u.getD (0,0)) eq
-#print axioms paired
 end
 end Alias29.Shortage.Replay

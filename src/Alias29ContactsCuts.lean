@@ -88,6 +88,4 @@ theorem extCount (u : Cut) (y : GuardWord) :
       grind
     simp only [q]
 
-#print axioms avoidCut
-#print axioms extCount
 end Short2755.Primary.RootGame.Alias29.FastPairs

@@ -6,13 +6,8 @@ set_option exponentiation.threshold 400000
 def packet440 := gatherRead (eval% gatherCached 16 2 4 0)
 def packet441 := gatherRead (eval% gatherCached 16 2 4 1)
 def packet442 := gatherRead (eval% gatherCached 16 2 4 2)
-theorem packet440_ok (i o : Bool) : agrees 16 2 4 0 i o (packet440 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet440_ok
-theorem packet441_ok (i o : Bool) : agrees 16 2 4 1 i o (packet441 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet441_ok
-theorem packet442_ok (i o : Bool) : agrees 16 2 4 2 i o (packet442 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet442_ok
+private abbrev A (l : Nat) (p : Bool → Bool → Nat → Nat) := ∀ i o : Bool, agrees 16 2 4 l i o (p i o)
+theorem packet440_ok : A 0 packet440 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet441_ok : A 1 packet441 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet442_ok : A 2 packet442 := by intro i o; cases i <;> cases o <;> decide +kernel
 end Alias29.PairLite

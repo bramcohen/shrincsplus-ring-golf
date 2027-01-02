@@ -23,7 +23,4 @@ abbrev FibTab : Type := (Salt × Message) × Option Answer → BitVec 256
 noncomputable def ST : ProbComp DigTab := tab fun _ => decodeLaw dec
 noncomputable def SF : ProbComp FibTab := tab fun k => unifFiber dec k.2
 
-
-#print axioms ST
-#print axioms SF
 end Short2755.Primary.RootGame.Alias29.External.Projection

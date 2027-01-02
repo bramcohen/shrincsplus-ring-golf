@@ -39,7 +39,5 @@ theorem secretInj (sk : SecretKey) : Function.Injective (secretAt sk) := by
   omega
 theorem secretFrame (sk : SecretKey) (m : Message) : frame (secretAt sk m) = none :=
   Replay.plain (by rw [secretTag]; decide)
-#print axioms secretInj
-#print axioms secretFrame
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

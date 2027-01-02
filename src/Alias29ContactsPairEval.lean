@@ -55,6 +55,5 @@ theorem coeffThin (coarse : Bool) (s : ℕ) (h : s<populationSize k n+1) :
   simp only [coefficient,if_true]
   rw [coveredFull _ _ _ _ _ _ _ h, coveredFull _ _ _ _ _ _ _ h]
   exact sum_le_sum fun a _ => thinSmaller u b k n m a s h
-#print axioms polyCoeff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

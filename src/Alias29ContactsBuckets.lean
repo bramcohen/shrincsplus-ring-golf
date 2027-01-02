@@ -101,7 +101,6 @@ theorem channel {u : ℕ} (hu : Width u) (o : Overlay b g) (j : H) (i : ℕ) :
     split_ifs <;> first | omega | linarith
   simp [bin,tagAt,h]
 
-
 theorem endpoint (o : Overlay 11 g) (j : H) :
     (g j).guardRate ≤ Stage.tail (o.bin j) (o.tagAt j) := by
   refine Stage.tailBound.trans ?_
@@ -118,7 +117,4 @@ theorem endpoint (o : Overlay 11 g) (j : H) :
   simp [bin,tagAt,h]
 
 end Overlay
-#print axioms Overlay.channel
-#print axioms Overlay.endpoint
-#print axioms Stage.atZero
 end Short2755.Primary.RootGame.Alias29.Reentry

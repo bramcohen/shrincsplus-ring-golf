@@ -60,7 +60,6 @@ theorem inj {x y : Offer} (a : x.ok) (b : y.ok) (e : x.query = y.query) : x = y 
   simp only [Offer.mk.injEq]
   simp only at u a b tree ha hb
   exact ⟨by omega,tree,by omega,ha,hb⟩
-#print axioms inj
 end Offer
 end
 end Alias29.Shortage.Keys.Family

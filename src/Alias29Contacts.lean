@@ -303,8 +303,5 @@ theorem chargeExact (i : ℕ) : charge p w i =
       min 1 (labels (Extra p w) i 4) := by
   rw [charge,blockHalves]
 
-#print axioms actualBound
-#print axioms priced
-#print axioms extraSend
 end
 end Short2755.Primary.RootGame.Alias29.Contacts

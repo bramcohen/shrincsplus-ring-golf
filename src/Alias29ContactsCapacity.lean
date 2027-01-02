@@ -49,6 +49,5 @@ theorem finalSize : (known p 46).card ≤ Fintype.card H := by
   have e : Visited p 46 x := (mem_filter.mp h).2
   obtain ⟨j,m⟩ := e
   exact mem_image.mpr ⟨j,mem_univ j,m⟩
-#print axioms shrink
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave

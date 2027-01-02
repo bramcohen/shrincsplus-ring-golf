@@ -29,6 +29,5 @@ theorem routeAt (p : Search D) (sk : SecretKey) (t : D → Ans) (v : Sites → A
   subst h
   unfold routed table Search.patched
   exact diceEV a sk Q _
-#print axioms routeAt
 end
 end Alias29.Shortage.Replay

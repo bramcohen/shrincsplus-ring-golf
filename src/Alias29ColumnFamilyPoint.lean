@@ -23,6 +23,5 @@ theorem height_pos (x : Accepted) :
     split_ifs <;> rfl
   · simp only [Pre.position,l0,ftsID,branchID,tailID];omega
 
-#print axioms height_pos
 end
 end Alias29.Shortage.Keys.Family.Fts

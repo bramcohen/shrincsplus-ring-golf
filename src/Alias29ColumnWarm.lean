@@ -24,6 +24,5 @@ theorem right_unique {r : Shp} (o : Orc Node Ans r × (Inp Node r → Ans))
   refine count_unique (fun j => asRight (o.2 j)) w nd i ?_
   intro j hj ne e
   exact hu j (List.mem_toFinset.mpr (sub j hj)) ne (same_right e)
-#print axioms right_unique
 end
 end Alias29.Shortage

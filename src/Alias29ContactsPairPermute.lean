@@ -50,5 +50,4 @@ theorem mergePowers (d h a U V : ℕ) :
   by_cases l : d<e
   · simp [Nat.choose_eq_zero_of_lt l]
   simp [Nat.descFactorial_of_lt (show d-e<a by omega)]
-#print axioms mergePowers
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

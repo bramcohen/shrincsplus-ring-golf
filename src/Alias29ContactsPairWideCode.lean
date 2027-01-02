@@ -47,6 +47,5 @@ theorem wideCapacity (h : Fits b g w) (hu : Width u) (hb : b<11) :
   · rw [wideBase,←p.factor h]
     simp
   exact p.factor h _ _
-#print axioms wideCapacity
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

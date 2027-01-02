@@ -44,6 +44,5 @@ theorem atLists (eq : ((o,g),t) = (orcT h c (.join 19 n tl tr) k 0).1)
   dsimp only at eo eg et
   subst o g t
   exact normalized h c n tl tr k sp z _ _ read (presented h c tl okL _ _) (presented h c tr okR _ _)
-#print axioms atLists
 end
 end Alias29.Shortage.Replay

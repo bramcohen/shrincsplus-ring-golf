@@ -51,7 +51,5 @@ theorem activeSecond (p : H → ℚ) :
   refine sum_congr rfl fun n _ => sum_congr rfl fun s _ => ?_
   ring
 
-#print axioms activeFirst
-#print axioms activeSecond
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

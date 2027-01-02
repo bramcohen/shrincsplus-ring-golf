@@ -61,6 +61,5 @@ theorem perTapeJoint (b e : List D) (hb : b.length = L) (he : e.length = w.cap)
   refine (add_le_add (Witness.le pay lo hi) le_rfl).trans ?_
   simp only [Rat.cast_add,ENNReal.ofReal_add (Rat.cast_nonneg.mpr (bounds lo hi q).1)
     (Rat.cast_nonneg.mpr (leaveNN g.covered q w.cap b e _)),expectedValue_add,ev_const,le_refl]
-#print axioms perTapeJoint
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped

@@ -63,6 +63,5 @@ theorem rootCost (hb : b≤11) (o : Offer k z b F Y) (d : Bool)
   intro K _
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   exact move _ _ _ h b le_rfl _ _ _ (by rw [Nat.sub_self];exact initial K)
-#print axioms rootCost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Cut

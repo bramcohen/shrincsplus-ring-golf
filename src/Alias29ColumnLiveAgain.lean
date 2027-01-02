@@ -29,6 +29,5 @@ theorem freshFacts (sk : SecretKey) (x : D → Ans) (c : Cell) (v : Sites → An
   unfold w at g
   rw [renewedKey] at g
   exact g
-#print axioms freshFacts
 end
 end Alias29.Shortage.Replay

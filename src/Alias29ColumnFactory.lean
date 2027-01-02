@@ -49,7 +49,5 @@ theorem treeReplay (sk : SecretKey) (x : D → Ans) (z : Sites → Ans) :
       (Prod.map VT.val VT.val) = (Top.choose (p.plan x) (vis z)).map (restore z) := by
   intro p h
   exact p.replay x z h _ (asRead _ sites (layer D sk) _ rfl)
-#print axioms factory
-#print axioms treeReplay
 end
 end Alias29.Shortage.Replay

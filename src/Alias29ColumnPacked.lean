@@ -31,6 +31,5 @@ theorem message_eq (sk : SecretKey) (m : Message) (a : BitVec 256) (i : Word)
     (s : Sig) (h : signatureSalt s = start a + (i.toNat : Salt)) :
     msg (signatureSalt s) m = Startup.stream (initialState candidate .sign (sk,m)) a i :=
   (congrArg (fun r => msg r m) h).trans (stream sk m a i).symm
-#print axioms message_eq
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

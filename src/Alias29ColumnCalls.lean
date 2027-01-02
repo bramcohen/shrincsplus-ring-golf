@@ -57,5 +57,4 @@ theorem Ready.floor (r : Ready 0 s) (h : Hash) (n : Nat) :
   change 3 ≤ 1 + (1 + calls h (execute Keygen.image (n+7) (writeHash w (h (hashInput w)))))
   rw [b.execute (n+1),calls_map,execute_hash n v.hf v.zero (v.valid (by decide)),calls_bind,calls_query]
   omega
-#print axioms Ready.floor
 end Alias29.Images.KeyFloor

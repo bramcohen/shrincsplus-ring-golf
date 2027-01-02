@@ -63,6 +63,5 @@ theorem Access.read {s : Shp} {o : Orc Node Ans s × (Inp Node s → Ans)}
     exact ia.symm.trans (congrArg h.index eq)
   · change (merkleNodeOf (z (h.index i))).toNat % 524288 = _
     rw [ri]
-#print axioms Access.read
 end
 end Alias29.Shortage

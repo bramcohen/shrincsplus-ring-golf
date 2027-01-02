@@ -48,6 +48,5 @@ theorem recent_next {b q a i t : ℕ} {w : Window} (h : recent b w) :
   simp only [recent,promote,advanceWindow]
   rcases h with ⟨x,y,z⟩
   omega
-#print axioms Fits.promoteFits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -24,6 +24,5 @@ theorem patchedHash (complete : Extends D) (x : Snapshot D) (fib : FibTab) (T : 
       (reset x.1 (mergeH (table x.1.2) fib T)) v a) = _
   unfold reset
   rw [renewPatch,all_weave complete,splice_merge]
-#print axioms patchedHash
 end
 end Alias29.Shortage.Replay

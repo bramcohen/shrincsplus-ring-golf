@@ -41,6 +41,4 @@ theorem equation {a b c : Nat} (ha : a ≤ 11) (hb : b ≤ 13) (hc : c ≤ 22) :
     box a (b+1) c + box (a+1) b c + digit a b c := by
   exact of_decide_eq_true (readScan (readScan (readScan checked (i:=a) (by omega)) (i:=b) (by omega)) (i:=c) (by omega))
 
-#print axioms equation
-#print axioms multiplicityEq
 end Short2755.Primary.RootGame.Alias29.FastPairs

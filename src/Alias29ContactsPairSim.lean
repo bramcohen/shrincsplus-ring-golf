@@ -62,7 +62,5 @@ theorem independent (x : Coin) (i : Fin 11) (f : Bits 4) (n : ℕ) (h : i.val+n 
     rw [cascade,cascade,ih (by omega)]
     simp only [word,dif_pos v,Function.update_of_ne e]
 
-#print axioms planBound
-#print axioms independent
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

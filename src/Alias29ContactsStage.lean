@@ -140,6 +140,4 @@ theorem chargeStep {g : Stage} {r : Run} (mark : Bool) (v : r.valid) (d : r ≠ 
   rw [←o.2]
   exact leave _ _ _ o.1
 
-#print axioms chargeStep
-#print axioms darkStep
 end Short2755.Primary.RootGame.Alias29.Reentry

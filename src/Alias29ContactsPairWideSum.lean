@@ -34,6 +34,5 @@ theorem mixedRow (h : k≤q) (o : ∀ d, orderedBill (B d)) (P : ℕ → ℕ)
   apply (mixedBound u b q k i j B cut d hd (o d)).trans
   rw [mixedSum,wideSimple (q-k) _ hd,mul_assoc]
   exact Nat.mul_le_mul_left _ (y d hd)
-#print axioms mixedRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -14,7 +14,6 @@ theorem singleChecked (k : Fin 3) : Checked k 1 false := by
   simp only [normalized,numerator,exactFee,singleExpected _ _ (by decide : 11-0≤11) false false _ (Or.inr rfl),
     mul_zero,sum_const_zero,zero_div]
   positivity
-#print axioms singleChecked
 end Capped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

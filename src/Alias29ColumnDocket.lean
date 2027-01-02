@@ -50,7 +50,5 @@ theorem row_live (w : Column.Table J) (v : J → Ans) (a : Ans)
   obtain ⟨a',_,hh⟩ := collect_mem _ _ _ _ h
   simp only [support_pure,Set.mem_singleton_iff,Option.some.injEq,Prod.mk.injEq] at hh
   rw [hh.1,e]
-#print axioms row_live
-#print axioms row_pay
 end
 end Short2755.Primary.RootGame.Alias29.External.Experiment

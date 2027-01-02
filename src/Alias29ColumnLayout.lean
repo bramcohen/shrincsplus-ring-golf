@@ -41,6 +41,5 @@ theorem layoutMsg (s : MachineState) (m : Message) (a : BitVec 256) (i : Word)
   | 2 => exact (layout a i).2
   | 3 | 4 | 5 | 6 | _+7 => rfl
 
-#print axioms layoutMsg
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

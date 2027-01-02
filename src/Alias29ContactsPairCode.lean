@@ -57,6 +57,5 @@ theorem codeEq (ht : ∀ i, t i ≤ cap b+1) :
   simp only [Nat.cast_pow,boothValue _ _ _ _ _ _ _ _ _ ht,mul_pow,pow_add,solo,
     prod_mul_distrib,prod_pow_eq_pow_sum,fees]
   ring
-#print axioms codeEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

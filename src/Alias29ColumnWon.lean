@@ -21,6 +21,5 @@ theorem won (kg : evalWithAnswerFn h (machinePrograms candidate .keygen sk) = so
     (meter h tp ((_root_.Alias29.Contest.interact (machinePrograms candidate) sk a pk) >>= resolve pk) (charge h sk) 0).2.1 ≤ Q at ok
   rw [meter_bind,eq] at ok
   exact resolved h tp Q pk _ ok
-#print axioms won
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

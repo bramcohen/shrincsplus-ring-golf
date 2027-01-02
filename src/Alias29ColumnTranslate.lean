@@ -46,7 +46,5 @@ theorem asRead {D : Finset Query} (inc : siteBook âŠ† D) (v : Lower D) (x : D â†
   change table x (below (v.leaves x) (tr 3) 9 0 j).query = _
   rw [Site.wire (addressOK (v.leaves x) j),e]
   rfl
-#print axioms asRead
-#print axioms below_eq
 end
 end Alias29.Shortage.Replay

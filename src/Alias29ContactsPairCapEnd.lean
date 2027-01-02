@@ -74,6 +74,5 @@ theorem endChecked (q s : ℕ) (hs : 0<s) (wide i j : Bool) (w : Window) (h : va
     exact_mod_cast v
   rw [totalEq w q h,div_le_div_iff₀ (by positivity) (by positivity)] at l
   exact_mod_cast l
-#print axioms endChecked
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

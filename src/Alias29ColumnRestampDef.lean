@@ -16,6 +16,5 @@ variable {D : Finset Query} (sites : siteBook ⊆ D) (roots : book ⊆ D) (cb : 
 def reset (z : Seed D) (g : Hash) : Seed D := (z.1,weave z.2 g)
 def restamp (x : Snapshot D) (g : Hash) : Snapshot D := (reset x.1 g,x.2)
 
-#print axioms restamp
 end
 end Alias29.Shortage.Replay

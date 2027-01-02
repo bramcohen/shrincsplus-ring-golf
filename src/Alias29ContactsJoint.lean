@@ -73,7 +73,5 @@ theorem emptyIff (old : ∀ j, History p key w (S j) b (M j) (g j))
   simp only [centers,card_eq_zero,eq_empty_iff_forall_notMem,mem_filter,mem_univ,true_and]
   exact forall_congr' fun j => not_congr (old j |>.1 _ (hx j)).symm
 
-#print axioms joint
-#print axioms emptyIff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

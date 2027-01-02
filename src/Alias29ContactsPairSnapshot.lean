@@ -83,6 +83,5 @@ theorem snapshot (h : Fits b g w) : Nonempty (Snapshot b g w) := by
   have e := h.z
   have a := eq_of_subset_of_card_le az (by omega)
   exact a ▸ t
-#print axioms snapshot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -77,8 +77,5 @@ theorem packed {f : Fields} (hf : _root_.Alias29.Wire.Good f)
   rw [d,e] at g
   exact g
 
-#print axioms packed
-#print axioms rootBound
-#print axioms decoded
 end
 end Short2755.Primary.RootGame.Alias29.Column

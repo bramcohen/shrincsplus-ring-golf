@@ -45,6 +45,5 @@ theorem signedMask (b : ℕ) (d : Mask) (r : H → Choice) (z : H → Fin (radix
   intro x _
   rw [prod_mul_distrib,prod_comm (s:=univ) (t:=univ)]
   simp only [testOne,orientation]
-#print axioms signedMask
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

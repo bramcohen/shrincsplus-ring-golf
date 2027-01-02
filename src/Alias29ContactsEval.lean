@@ -61,5 +61,4 @@ theorem first30 : evaluate (mono 3 0) 165 = 215389451032 := by decide +kernel
 theorem first31 : evaluate (mono 3 1) 165 = 1646009310146444 := by decide +kernel
 theorem first32 : evaluate (mono 3 2) 165 = 12022966364305697052 := by decide +kernel
 theorem first33 : evaluate (mono 3 3) 165 = 84847606515483360614420 := by decide +kernel
-#print axioms first33
 end Short2755.Primary.RootGame.Alias29.FastPairs

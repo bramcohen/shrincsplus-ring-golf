@@ -52,7 +52,5 @@ theorem sourceMean (j : H) (t : Column) (m : Masks.Mask) :
     simpa only [show (realize (w.site 44) t).x=w.site 44 from rfl,fillCenter] using e
   | some o => exact exactAvoid (w.site 44) (w.dir 43) o t m
 
-#print axioms sourceMean
-#print axioms outerSafe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

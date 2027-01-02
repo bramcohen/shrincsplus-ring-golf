@@ -61,6 +61,5 @@ theorem exact_selected {D : Finset Query} {A : Type} {l : Nat} [Fintype A]
   · intro miss
     obtain ⟨compat,wf,br⟩ := treeFacts (t.small a) (t.nt a)
     exact ⟨(failSpace_eq _ compat e).mp (not_found h c _ _ s _ wf br miss),h,c,e,miss⟩
-#print axioms exact_selected
 end
 end Alias29.Shortage.Keys.Family

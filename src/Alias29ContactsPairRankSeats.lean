@@ -36,6 +36,5 @@ theorem silentPrice (i : Fin 4) (x y : Bool) (h : ∀ j,t j≤cap b+1) :
     Run.atom,stayNum,Run.atSlot,Event.live,readily,noSpan]
   all_goals by_cases e : 3=i.val <;> simp [e,Event.live]
   all_goals intro ne; exact (ne (by rfl)).elim
-#print axioms silentPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

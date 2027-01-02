@@ -72,6 +72,5 @@ theorem Ledger.aggregate (low : 1 ≤ q) (hi : q ≤ 2^127) (hn : n ≤ 2^41)
   refine le_trans ?_ eq.ge
   apply expectedValue_mono
   exact fun i => (selected_eq plan reward nn i).le
-#print axioms Ledger.aggregate
 end
 end Short2755.Primary.RootGame.Alias29.External

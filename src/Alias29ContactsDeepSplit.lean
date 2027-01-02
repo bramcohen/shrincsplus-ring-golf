@@ -77,8 +77,5 @@ theorem splitDeep (i : ℕ) : occurrenceCost (deepAt i) k n =
   apply congrArg (fun y => Load.unitCap k * avg y)
   funext x
   by_cases e : completeAt k b x i (min 11 (45-i)) <;> simp [Masks.ind,gapAt,fullAt,e]
-#print axioms needTriple
-#print axioms gapWitness
-#print axioms splitDeep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

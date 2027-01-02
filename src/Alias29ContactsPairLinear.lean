@@ -71,7 +71,5 @@ theorem linearMean {A : Type} [Fintype A] (F : A → Local H) :
       linear u b x mark (average F) incoming seen g := by
   simp only [linear,advanceFee,jointSum,quoteWord,average,avgSeries,avgDivide,avgTimes]
 
-#print axioms linearMean
-#print axioms increase
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

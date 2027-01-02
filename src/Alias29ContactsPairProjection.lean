@@ -62,6 +62,5 @@ theorem projectSum (F : Quad → Masks.Mask → ℤ) :
   rw [sum_fiberwise',Fintype.sum_prod_type]
   simp only [G,markProject]
   rfl
-#print axioms projectSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

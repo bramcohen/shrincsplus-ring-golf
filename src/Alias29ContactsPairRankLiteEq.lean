@@ -33,6 +33,5 @@ theorem sumLite :
   rw [calcSumEq]
   simp only [PairLite.calcSum,calcSum,totalLite,termLite]
   rfl
-#print axioms sumLite
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

@@ -66,8 +66,5 @@ theorem aggregate {H : Type} [Fintype H] [DecidableEq H] {g : H → Stage}
   rw [a.cardEq,←k,pow_add,pow_add,mul_pow,mul_pow]
   field_simp
 
-#print axioms linearOp
-#print axioms linearXp
-#print axioms aggregate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

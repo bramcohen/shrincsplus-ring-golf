@@ -74,6 +74,4 @@ theorem activeMap (boost start : ℕ) (late : Bool) :
     rfl
   rw [m]
 
-#print axioms modelAtom
-#print axioms activeMap
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -47,6 +47,5 @@ theorem kernelRead (h : Complete A) (he : e≤d) (hs : s≤k+d) :
   apply sum_congr rfl
   intro j hj
   rw [lowRead _ _ _ _ _ _ _ _ _ _ h (Nat.le_of_lt_succ (mem_range.mp hj)) hs p]
-#print axioms kernelRead
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

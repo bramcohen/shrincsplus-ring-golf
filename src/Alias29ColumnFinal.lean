@@ -68,6 +68,5 @@ theorem Ledger.stoppedTop {I : Type} [Fintype I]
   have a := (tsub_le_iff_right).mp ((traces k).paid f u adv q n)
   rw [add_comm (postedBillAt _ _ _ _ _ k)] at a
   exact ((tsub_le_iff_right).mp a).trans_eq (add_assoc _ _ _)
-#print axioms Ledger.stoppedTop
 end
 end Short2755.Primary.RootGame.Alias29.External

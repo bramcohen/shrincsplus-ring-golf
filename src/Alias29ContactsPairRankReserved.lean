@@ -34,6 +34,5 @@ theorem seatDigitsEq (h : ∀ i,t i≤cap b+1) (m : Mask) (i : Fin 4) :
     rw [silentPrice b v t R i false false h]
     rfl
   simp [seat,a]
-#print axioms seatDigitsEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

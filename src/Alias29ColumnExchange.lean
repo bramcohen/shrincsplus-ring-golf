@@ -68,7 +68,6 @@ theorem pair [Fintype D] [DecidableEq D] (l : Placement D Sites) (r : Placement 
   intro v
   let e : Ans ≃ (Unit → Ans) := ⟨fun y _ => y,fun g => g (),fun _ => rfl,fun _ => rfl⟩
   exact (umean_equiv e (fun g => f (r.install (l.install x v) g))).symm
-#print axioms pair
 end Placement
 end
 end Short2755.Primary.RootGame.Alias29.External.Experiment

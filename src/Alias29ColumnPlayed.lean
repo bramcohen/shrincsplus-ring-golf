@@ -38,6 +38,5 @@ theorem played (perm : Stopped.permitted (Q-2) L)
     omega
   exact ⟨v,_,novel,checked,lockstep w h sk d r T rel min (a pk) v (charge h sk) 0 (Q-2) L s
     emptyCore (tinv_empty d r T) done enough permitted⟩
-#print axioms played
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

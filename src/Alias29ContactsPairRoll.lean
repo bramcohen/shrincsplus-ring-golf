@@ -91,6 +91,5 @@ theorem Roll.bound (h : Roll u q s blast burst cut B) (hs : 0<s) (hu : Width u)
     split
     · exact div_nonneg (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) (Nat.cast_nonneg _)
     exact le_rfl
-#print axioms Roll.bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

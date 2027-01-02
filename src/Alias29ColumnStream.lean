@@ -17,6 +17,5 @@ theorem stream (sk : SecretKey) (m : Message) (a : BitVec 256) (i : Word) :
 theorem readStream (sk : SecretKey) (m : Message) (a : BitVec 256) (i : Word) :
     frame (Startup.stream (initialState candidate .sign (sk,m)) a i) =
       some (start a + (i.toNat:Salt),m) := (congrArg frame (stream sk m a i)).trans (frame_msg _ _)
-#print axioms readStream
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

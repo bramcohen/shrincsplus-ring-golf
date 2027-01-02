@@ -26,6 +26,5 @@ theorem complete (hu : Width u) (hw : ((fromRoute v).site 0).val < u)
     mul_pow,←pow_mul]
   refine (div_le_div_of_nonneg_right z (by positivity)).trans_eq ?_
   rw [mul_comm ((2:ℚ)^_),mul_div_mul_right _ _ (by positivity)]
-#print axioms complete
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

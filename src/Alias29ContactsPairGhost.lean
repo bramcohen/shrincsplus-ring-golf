@@ -50,6 +50,5 @@ theorem terminalIncrease (e : Bool ↪ H) (d : Bool) :
     mixedCost g (lastRole e) d ≤ withInner g d :=
   (addGhosts g _ d).trans_eq (extraPair g _ d)
 
-#print axioms terminalIncrease
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

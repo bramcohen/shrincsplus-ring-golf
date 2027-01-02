@@ -119,5 +119,4 @@ theorem pairCounts : block 0 165 = 71034368512 + 18446744073709551616 * 12975168
   rw [splitBlock 0 32 16,Nat.zero_add,batch32]
   rw [splitBlock 0 16 16,Nat.zero_add,batch16]
   rw [batch0]
-#print axioms pairCounts
 end Short2755.Primary.RootGame.Alias29.FastPairs

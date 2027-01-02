@@ -50,7 +50,6 @@ def requested (s : Shp) (o : Orc Node Ans s) (xs : List (Inp Node s)) : Warm s o
   inputs := cut (exl merkleNodeOf rsd s o) [] xs
   nd := (good _ _ _).1
   sub i hi := ((good _ _ _).2 i hi).1
-#print axioms keep
 end Warm
 end
 end Alias29.Shortage

@@ -40,6 +40,5 @@ theorem joinFee (i : Fin 4) (j : ℕ) (y : i.val<j) (w : j≤4) (h : ∀ j,t j�
   have c : 3 ≠ i.val := by omega
   by_cases l : 3=j <;> simp [Choice.shape,Choice.radius,Choice.run,Run.wide,Run.atom,Run.streak,
     stayNum,Run.atSlot,c,z,l,q,a,not_lt_of_ge y.le, ne_of_gt y,Event.live,feeJoin,exitSpan,mul_ite]
-#print axioms joinFee
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

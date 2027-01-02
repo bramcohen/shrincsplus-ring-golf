@@ -42,6 +42,5 @@ def Point (P : Occurrence) (T : Core k → Tail (Fin n)) : Prop :=
            let p := routeOf k ∘ a
            let flag := request w p b r
            observedAt k n P z a r ≤ T z flag p r
-#print axioms rearrange
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Cut

@@ -14,5 +14,4 @@ theorem early (s t u : MachineState) (a b : Nat)
   rw [A.execute (n+15+40),calls_map,B.execute (n+15),calls_map]
   exact P.floor h n
 
-#print axioms early
 end Alias29.Images.KeyFloor

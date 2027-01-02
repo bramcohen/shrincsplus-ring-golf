@@ -48,6 +48,5 @@ theorem cellDirect (cap : n ≤ 28)
     (physical k hn b).first))).trans ?_
   rw [avgPlus,integratedRepair]
   exact add_le_add le_rfl (integratedDirect k hn cap nz price last)
-#print axioms cellDirect
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

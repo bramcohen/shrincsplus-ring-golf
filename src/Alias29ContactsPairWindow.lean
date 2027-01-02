@@ -75,7 +75,5 @@ theorem moveCount (h : Restrict b g)
   · simp [e,l _ e]
   by_cases f : (g j).live=true <;> by_cases y : 2≤(r j).shape.first <;> simp [e,f,y]
 
-#print axioms disjointOne
-#print axioms moveCount
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

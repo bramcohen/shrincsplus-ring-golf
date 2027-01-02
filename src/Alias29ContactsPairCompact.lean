@@ -50,7 +50,6 @@ theorem fusedLe (hd : 0<D) (c : ℕ) (h : fusedRow u b q D R Z w i j B cut ≤ c
   have z : 0 < fusedDen b q D := by unfold fusedDen costUnit; positivity
   rw [div_le_iff₀ (by exact_mod_cast z : 0 < (fusedDen b q D:ℚ))]
   exact_mod_cast h
-#print axioms fusedLe
 end
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

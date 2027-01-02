@@ -68,6 +68,4 @@ theorem priceOrigin {H : Type} (p : Tapes H) (w : Path) {b : Fin 11} {j : Fin 4}
   apply (le_div_iff₀ (Nat.cast_pos.mpr d.1)).mpr
   exact_mod_cast c
 
-#print axioms priceOrigin
-#print axioms initialGuard
 end Short2755.Primary.RootGame.Alias29.Reentry

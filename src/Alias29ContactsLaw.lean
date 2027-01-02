@@ -87,7 +87,5 @@ theorem weightedRun [DecidableEq X] (hu : Width u) (hw : (w.site 0).val < u)
   have a := advance hu hw hp hb old (filter_subset _ S) ne m (mark r)
   exact next r T _ (filter_subset _ S) ne m a.2 z
 
-#print axioms weightedRun
-#print axioms modelDirect
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

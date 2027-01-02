@@ -61,6 +61,5 @@ theorem ledgerBill (k : Fin 3) (seen : Bool) (h : Ledger (Event.width k) q (2^19
   apply div_le_div_of_nonneg_right _ (by positivity)
   rw [div_le_iff₀ (by positivity)]
   exact_mod_cast p
-#print axioms ledgerBill
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

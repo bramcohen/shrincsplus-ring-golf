@@ -32,6 +32,5 @@ theorem due_le (complete : Extends D) :
     (matched sites roots cb ((sk,u),c,o) fib T complete)
   rw [renewedKey] at g
   exact g
-#print axioms due_le
 end
 end Alias29.Shortage.Replay

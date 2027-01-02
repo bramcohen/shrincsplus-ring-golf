@@ -41,6 +41,5 @@ theorem endRatesEq (w : Window) (q : ℕ) (h : validState w q) (x : HitKey) :
     Nat.cast_one,Nat.cast_zero,zero_div,f,one_pow,one_mul,mul_one,←pow_add,e]
   norm_num
   ring
-#print axioms endRatesEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

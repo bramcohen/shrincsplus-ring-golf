@@ -61,6 +61,4 @@ theorem offTotal (i : Column) (m : Mask) : offAt i m + (oneKey i m).2 = 6120 := 
   rewrite [sumSides]
   exact e
 
-#print axioms centerTotal
-#print axioms offTotal
 end Short2755.Primary.RootGame.Alias29.FastPairs

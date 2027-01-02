@@ -49,6 +49,5 @@ theorem eq_pos (j : Block i) (k : Block i') (e : addr l pos i v j = addr l pos' 
   · exact (cross hl hp hr (u j) _ _ e).elim
   · exact (cross hl hr hp (t k) _ _ e.symm).elim
   · exact (parent_inj (Offer.inj (root_valid hl hp _ _) (root_valid hl hr _ _) e)).1
-#print axioms eq_pos
 end
 end Alias29.Shortage.Keys.Family

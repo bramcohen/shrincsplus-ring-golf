@@ -63,5 +63,4 @@ theorem gemv_eq (h : (∑ i, ∑ j, a i j)*(∑ j,b j)<R) (i : Fin m) :
   · simp only [sum_mul] at h;simpa only [Fintype.sum_prod_type,amt,mul_sum] using h
   have y := Nat.mul_le_mul_left n i.isLt.le
   omega
-#print axioms gemv_eq
 end Alias29.PairedMatrix

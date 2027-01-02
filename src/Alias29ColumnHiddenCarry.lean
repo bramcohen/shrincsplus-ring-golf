@@ -35,7 +35,5 @@ theorem clearCount (j q : ℕ) (s : St Salt Msg D) (ok : ¬seenMain g.covered C 
 theorem silent (o : g.oth = pure false) (s : St Salt Msg D) : otherStep (config g) s = pure s := by
   have h : (config g).oth = pure false := o
   rw [otherStep,h,pure_bind,Bool.or_false]
-#print axioms clearCount
-#print axioms silent
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped

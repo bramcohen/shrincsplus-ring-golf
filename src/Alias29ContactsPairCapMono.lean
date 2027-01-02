@@ -61,6 +61,5 @@ theorem upperExtra {f : ℕ → ℚ} (hf : rises f) {M : List ℕ}
   have h := laterRises hf ok r
   rw [laterCost]
   nlinarith only [mul_nonneg (Nat.cast_nonneg b) (sub_nonneg.mpr h)]
-#print axioms laterRaise
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

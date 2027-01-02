@@ -67,8 +67,5 @@ def physical (inc : siteBook ⊆ D) (v : Lower D) : Placement D TopSites where
 theorem actualShortage (v : Lower D) (inc : siteBook ⊆ D) :
     ShrincsGolfCandidate.CodeW.umean (D → Ans) (price (physical inc v)) ≤ (1:ℚ)/2^132 :=
   transfer _
-#print axioms actualShortage
-#print axioms repeat_out
-#print axioms merge_out
 end
 end Alias29.Shortage

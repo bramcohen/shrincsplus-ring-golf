@@ -41,6 +41,5 @@ theorem normalized :
     dsimp only
     rw [first_eq,← b.1,← b.2]
     rfl
-#print axioms normalized
 end
 end Alias29.Shortage.Replay

@@ -34,6 +34,5 @@ theorem packHomogeneous (q : ℕ) (w e : S → ℕ) (t d : T → ℕ) (a : ℕ)
   rw [u] at lt'
   rw [unpackWeighted R q w e h lt F,u,←unpackWeighted R q y d g lt' F]
   simp [y,mul_sum,mul_assoc]
-#print axioms packHomogeneous
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

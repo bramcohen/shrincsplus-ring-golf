@@ -60,7 +60,5 @@ theorem saturatedSecond (p : H → ℚ) (hp : ∀ i, 0 ≤ p i ∧ p i ≤ 1) :
   rewrite [activeSecond]
   exact sum_le_sum fun s _ => mul_le_mul_of_nonneg_left (secondUpper ..) (choosePos p hp s)
 
-#print axioms saturatedFirst
-#print axioms saturatedSecond
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

@@ -42,6 +42,5 @@ theorem scripted_eq (p : OracleComp FSpec α) (u i : ℕ) :
     simp only [simulateQ_bind,simulateQ_spec_query,WriterT.run_bind,map_eq_pure_bind,
       meter_bind,respond_eq,ih]
     rfl
-#print axioms scripted_eq
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

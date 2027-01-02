@@ -292,8 +292,5 @@ theorem singletonAll {a b : Path} {u v : ℕ → ℕ} {g f : GuardWord}
   have ii : i=j ∨ i=j+1 ∨ i=j+2 ∨ i=j+3 := by unfold j;omega
   rcases ii with h|h|h|h <;> rw [h] <;> omega
 
-#print axioms guardSupport
-#print axioms noEarlyGuard
-#print axioms singletonAll
 end
 end Short2755.Primary.RootGame.Alias29.Contacts

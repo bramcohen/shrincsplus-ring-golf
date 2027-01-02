@@ -216,7 +216,6 @@ theorem silentOuter {h : H}
   have q := Eq.trans (Eq.symm m) d
   cases W : w.dir 43 <;> rw [W] at q <;> simp at q <;> omega
 
-
 theorem joinedPair {t : ℕ} {x : Site} {h : H} (n : ℕ) (k : Pair (p.pos h t) x) :
     Joined p n (t+1) x ∨ Sent p t x := by
   obtain ⟨b,rfl⟩ : ∃ b, x = step (p.pos h t) b := by
@@ -316,12 +315,5 @@ theorem unitTest (q : Tapes Unit) {t : ℕ} {u : Unit → ℕ → ℕ}
   · exact Or.inl (unitKnown q _ _ h)
   · exact Or.inr ⟨e.symm,d⟩
 
-#print axioms detachedSingleton
-#print axioms partition
-#print axioms immediateLabels
-#print axioms allPairsDistinct
-#print axioms silentOuter
-#print axioms joinedSuffix
-#print axioms unitTest
 end
 end Short2755.Primary.RootGame.Alias29.Contacts

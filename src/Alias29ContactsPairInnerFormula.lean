@@ -33,6 +33,5 @@ theorem innerFormula (k r : ℕ) :
   unfold PhysicalRanks.uniform FastPairs.mono
   push_cast
   ring
-#print axioms innerFormula
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

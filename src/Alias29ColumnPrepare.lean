@@ -47,7 +47,6 @@ def canonical (s : Shp) (eq : tr 3 = s) (p : Placement D (Address s)) (fuel : (D
     have e : b = 19 := beq_iff_eq.mp shape
     subst b
     exact prepare (l:=l) (r:=r) p (spacious3 _ _ _ _ eq) n (fun _ => fromList _ _) (fun _ => fromList _ _) fuel
-#print axioms canonical
 end Slice
 end
 end Alias29.Shortage

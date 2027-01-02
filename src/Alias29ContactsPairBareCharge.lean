@@ -35,6 +35,5 @@ theorem awardEq (x : Masks.Mask) :
   rw [feeFact]
   simp only [PairLite.Bare.charge,if_true,fallLite]
   rfl
-#print axioms awardEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

@@ -44,6 +44,5 @@ theorem fromReplay (side : Top.Side Sites) (z : Sites → Ans) (xs : List Sites)
   rw [filtered _ _ _ p,lon,List.filter_map]
   simp only [Function.comp,mapCount (val z) _ e]
   rfl
-#print axioms fromReplay
 end
 end Alias29.Shortage.Replay

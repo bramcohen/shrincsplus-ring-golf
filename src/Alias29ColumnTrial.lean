@@ -45,6 +45,5 @@ theorem paid (g : Answer → ℚ) (n : ℕ) (s : Wide.Cache) (k : ℕ) (ok : s.2
     trial v f g n s k =
     Wide.prob h (target v) n s k * Wide.accepted h (target v) g := by
   rw [trial_eq v h _ _ _ _ ok,Wide.conditional]
-#print axioms paid
 end
 end Short2755.Primary.RootGame.Alias29.External.Next

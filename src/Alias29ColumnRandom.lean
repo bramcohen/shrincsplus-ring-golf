@@ -263,8 +263,4 @@ theorem TS_absorb {K i n : ℕ} (hi : i < K) (hn : n < K) {γ : Type} (k : Coins
 theorem coin_update (tp : Coins) (i n : ℕ) (x : Fin (n + 1)) : coin (Function.update tp (i, n) x.val) i n = x := by
   apply Fin.ext; simp [coin, Nat.mod_eq_of_lt x.isLt]
 
-
-#print axioms tab_absorb
-#print axioms unif_fiber_split
-#print axioms TS_absorb
 end Short2755.Primary.RootGame.Alias29.External.Projection

@@ -88,7 +88,6 @@ theorem limitSurvivors (d v : ℕ) (hd : d < 4)
   rw [t,Run.endStay _ _ l]
   cases ((f.emit s i j.val).atSlot 3).live <;> decide
 
-
 theorem noCenter (b : ℕ) (z : H → Fin (radix b)) (k : Fintype.card f.Main=0)
     (pos : 0 < outcome b (f.emit s i) z) : 0 < Fintype.card f.Early ∧ s=0 := by
   rw [populationEq f s b 2 i z,population,admitted] at pos
@@ -131,7 +130,6 @@ theorem markedOff (b d v : ℕ) (z : f.Act → Fin (radix b)) (h : 0 < d)
   rw [Paths.gate,selected,markAllowed]
   exact decide_eq_true (physicalMark (a j.val) h (off j.val) v)
 
-
 def vacant (r : H → Run) (d : ℕ) := ∀ j, vacancy d ((r j).atom 2)
 
 omit [DecidableEq H] in
@@ -157,9 +155,5 @@ theorem sameMark (b v : ℕ) (z : f.Act → Fin (radix b)) :
   exact Or.inr (Or.inl (by decide))
 
 end Frame
-#print axioms Frame.markedOff
-#print axioms Frame.limitSurvivors
-#print axioms Frame.noCenter
-#print axioms Frame.sameMark
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

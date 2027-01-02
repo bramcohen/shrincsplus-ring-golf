@@ -144,6 +144,5 @@ theorem replacement {T : Type} [Fintype T] (ρ : T → ℚ) (target : T → End)
   · rename_i w;rw [if_pos (mono w)]
   · split <;> norm_num
 
-#print axioms replacement
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Masks

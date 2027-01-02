@@ -93,6 +93,5 @@ end SaltSafe
 
 theorem topLeavesSalt (sk : SecretKey) {h g : Hash} (e : ∀ q : Query, qLow q ≠ 2 → h q = g q) :
     topLeaves sk h = topLeaves sk g := SaltSafe.all e sk
-#print axioms topLeavesSalt
 end
 end Alias29.Images.Tree

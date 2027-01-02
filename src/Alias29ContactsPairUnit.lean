@@ -67,6 +67,5 @@ theorem capacity (h : Fits b g w) (hu : Width u) (hb : b<11) :
   refine ⟨(validUnit hu hb).1,le_rfl,permit v u,unitBound v hu hb,?_,?_⟩
   · rw [capBase,←coded v];simp
   exact coded v _ _ _
-#print axioms capacity
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

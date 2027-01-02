@@ -84,5 +84,4 @@ theorem advance (hu : Width u) (hw : (w.site 0).val < u)
     convert a' using 1
     field_simp
 
-#print axioms advance
 end Short2755.Primary.RootGame.Alias29.Reentry

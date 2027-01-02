@@ -60,7 +60,5 @@ theorem colorAll (h : Fits b g w) : Nonempty (Palette b g w) := by
   obtain ⟨y⟩ := paint h.reach 2 w.ty s.Y (by decide) s.my (by rw [s.cy];exact h.capY) h.ty
   obtain ⟨z⟩ := paint h.reach 3 w.tz s.Z (by decide) s.mz (by rw [s.cz];exact h.capZ) h.tz
   exact ⟨⟨s,y,z⟩⟩
-#print axioms Paint.product
-#print axioms colorAll
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

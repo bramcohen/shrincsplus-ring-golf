@@ -67,6 +67,5 @@ theorem spreadCost (cut : ℕ) (he : e≤d) :
   cases wide
   · exact p _ he
   exact sum_le_sum (fun j hj => Nat.mul_le_mul_left _ (p j (Nat.le_of_lt_succ (mem_range.mp hj))))
-#print axioms spreadCost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

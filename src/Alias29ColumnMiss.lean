@@ -59,7 +59,5 @@ theorem onMiss (p : Top.Plan J) (v : View J) (o : Tape)
       apply decide_eq_true
       exact lo.trans (e.trans (congrArg (· % 524288) rv.symm))
     exact (List.find?_eq_none.mp miss _ mem) m'
-#print axioms topFailure
-#print axioms onMiss
 end
 end Alias29.Shortage

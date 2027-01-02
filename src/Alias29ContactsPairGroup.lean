@@ -74,6 +74,5 @@ theorem absentSize (p : Pick H) :
   rw [card_univ] at h
   unfold absent load
   rw [←h,←k];omega
-#print axioms uncolored
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

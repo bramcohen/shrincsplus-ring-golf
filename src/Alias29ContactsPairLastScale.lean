@@ -53,6 +53,5 @@ theorem factorInteger : lastFactor w q = (pairInteger w q:ℚ)/2048^2 := by
   simp only [endUnitEq,div_pow,←Nat.cast_pow]
   rw [massUnitEq,massUnitEq,div_pow]
   simp only [pairInteger,Int.cast_sub,Int.cast_pow,Int.cast_natCast,sub_div]
-#print axioms factorInteger
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

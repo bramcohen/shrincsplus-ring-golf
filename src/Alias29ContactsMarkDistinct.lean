@@ -57,6 +57,5 @@ theorem injectiveMarks {I : Type} (i : I → ℕ) (x : I → ℤ) (a : I → H)
   rw [e] at w
   obtain ⟨l,r⟩ := oneMark w (m c) (lim b) (lim c)
   exact inj (Prod.ext l r)
-#print axioms injectiveMarks
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.FrameOf

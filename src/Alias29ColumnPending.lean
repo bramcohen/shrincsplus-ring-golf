@@ -52,7 +52,5 @@ theorem linked (xs : List Sites) (ys : List Top.Right) (a b : List VT)
     (ea : a.map VT.val = xs.map (val z)) (eb : b.map VT.val = ys.map rval) :
     (Top.first (vis z) xs ys).map (restore z) = headPair (pairs 19 a b) := by
   rw [first_eq,headPair,←List.head?_map,map_pairs,ea,eb]
-#print axioms commit
-#print axioms linked
 end
 end Alias29.Shortage.Replay

@@ -74,7 +74,5 @@ theorem exactAvoid (x : Site) (d o : Bool) (t : Column) (m : Masks.Mask) :
   · intro y _ h; simp [h]
   simp
 
-#print axioms replace
-#print axioms exactAvoid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

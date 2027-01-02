@@ -67,6 +67,5 @@ theorem strippedEq (i j : Bool) (F : Scalar) (x : Bits 4) :
     (fun a s => F (pending d) (paid j d)
       (advanceWindow w (Fintype.card H) (w.k+load p false+load p true) s a)))
 
-#print axioms strippedEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

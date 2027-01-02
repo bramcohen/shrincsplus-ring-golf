@@ -54,6 +54,4 @@ theorem ceilingPower {n t : ℕ} (h : t ≤ n) (l : t ≤ 11) :
     unfold ceiling
     omega
   exact (Nat.mul_le_mul_right _ f).trans_eq (by rw [←pow_add,Nat.sub_add_cancel h])
-#print axioms initialMax
-#print axioms ceilingPower
 end Short2755.Primary.RootGame.Alias29.Reentry

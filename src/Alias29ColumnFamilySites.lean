@@ -111,6 +111,5 @@ theorem full (s : Shp) (k i : Nat) (u : k ≤ 10) (h : Fits f s k i = true) :
     ∀ x, (part v s k i (below v s k i) x).ok f := by
   have p := part_ok f v s k i u h _ (below_ok f v s k i (by omega) h)
   exact ⟨p.1, fun x => (p.2 x).1⟩
-#print axioms full
 end
 end Alias29.Shortage.Keys.Family

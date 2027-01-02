@@ -52,6 +52,5 @@ theorem gateLimit (hu : Width u) (hb : b<11) (d : Bool) (j : H) :
     · norm_num [gate,enter];unfold spareGate startRate;split <;> positivity
     norm_num [spareGate,gate,boostSpare,h,enter]
   intro h;cases d <;> norm_num [spareGate,gate,boostSpare,h,enter]
-#print axioms gateLimit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

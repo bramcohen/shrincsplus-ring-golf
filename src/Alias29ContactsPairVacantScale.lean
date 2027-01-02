@@ -37,7 +37,5 @@ theorem vacantMixed :
     rw [←pow_add,←pow_add,←pow_succ,show k+(d-2*m.card)+2*m.card+1=k+d+1 by omega]
   simp only [mixedFree,openMix,openBand,openCommon,vacantPair,vacantBooth,←mul_add,mul_pow,f]
   ring
-#print axioms vacantLocal
-#print axioms vacantMixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

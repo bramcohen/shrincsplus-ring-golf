@@ -47,6 +47,5 @@ theorem bandDigitsEq (a : Bool) :
   have y : side 0 = false ∧ side 1 = false ∧ side 2 = true ∧ side 3 = true := by decide
   cases a <;> simp only [bandDigits,y.1,y.2.1,y.2.2.1,y.2.2.2,if_true,Bool.true_eq_false,
     Bool.false_eq_true,if_false,zero_add,add_zero]
-#print axioms bandDigitsEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

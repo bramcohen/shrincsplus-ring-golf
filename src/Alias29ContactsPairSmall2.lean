@@ -12,5 +12,4 @@ theorem checkedSmall2 (k : Fin 3) : Checked k 2 false := by
   · exact Tape.calc2W0
   · exact Tape.calc2W1
   · exact Tape.calc2W2
-#print axioms checkedSmall2
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Capped

@@ -9,5 +9,4 @@ theorem quickEq (A : Cells) (u q D n : ℕ) : quick A u q D n=roll A u q D n := 
 theorem quickTotalEq (A : Cells) (u q D : ℕ) (seen : Bool) :
     quickTotal A u q D seen = result A u q D seen := by
   rw [quickTotal,quickEq];rfl
-#print axioms quickTotalEq
 end Alias29.PairLite.Tape

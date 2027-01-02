@@ -99,6 +99,4 @@ theorem prescribed {a w : Path} {s n : ℕ} {r : Run} (hr : Models a w s r)
   change slot a w s n ≠ .silent
   rw [e]
   exact Run.definite hr.1 l u
-#print axioms prescribed
-#print axioms Run.weight
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -24,6 +24,5 @@ theorem posteriorEV (f : Snapshot D → ℝ≥0∞) :
   have e := sameEV (posterior sites roots cb (fun x => (pure x : ProbComp (Snapshot D))) dec) f
   simpa only [expectedValue_bind,expectedValue_pure,bind_pure] using e
 
-#print axioms posteriorEV
 end
 end Alias29.Shortage.Replay

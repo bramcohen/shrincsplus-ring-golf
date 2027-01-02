@@ -36,6 +36,5 @@ theorem occurrenceBound {mark : Marks (Fin n)} {Q : Core k → Quotes (Fin n)}
     rootMean (routeOf k) Prod.fst (routeOf k z) (widthOK k) z.1.isLt (canonical k) (coreSize k)
       seen (q z)
 
-#print axioms occurrenceBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

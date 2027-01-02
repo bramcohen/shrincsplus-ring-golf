@@ -94,6 +94,5 @@ theorem Ledger.audited (ideal : Algorithms)
     candidate.Security := by
   apply L.security ideal out fund kg
   exact fun player Q lo hi => (red player Q lo hi).map Audit.reduce
-#print axioms Ledger.audited
 end
 end Short2755.Primary.RootGame.Alias29.External

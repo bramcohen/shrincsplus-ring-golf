@@ -119,7 +119,5 @@ theorem terminalBounds {X : Type} {u : ℕ} {p : X → Contacts.Path} {key : X �
     Bounds (w.site 44) (distribution p (S j) (M j) (w.site 44)) (liveMass g j) (guardMass o j) := by
   have a := (terminalLaw hu hw (old j)).1
   exact ⟨a.pos,a.total,a.center,fun s hs => (a.other s hs).trans (o.endpoint j),validMass o j⟩
-#print axioms terminalBounds
-#print axioms caps
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

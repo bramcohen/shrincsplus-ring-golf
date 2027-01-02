@@ -18,5 +18,4 @@ attribute [local irreducible] frame msg
 variable (dec : BitVec 256 → Option Answer)
 noncomputable def mergeH (g : Hash) (fib : FibTab) (T : DigTab) : Hash := @overlay Query (Salt × Message) (Option Answer) (BitVec 256) frame (fun q => g q) fib T
 
-#print axioms mergeH
 end Short2755.Primary.RootGame.Alias29.External.Projection

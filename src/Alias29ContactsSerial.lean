@@ -72,7 +72,5 @@ theorem sumSerial (f : Column → ℚ) :
     (∑ i,f i) = ∑ j, f (columnEquiv.symm j) :=
   (Equiv.sum_comp columnEquiv.symm f).symm
 
-#print axioms decodeIff
-#print axioms sumSerial
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

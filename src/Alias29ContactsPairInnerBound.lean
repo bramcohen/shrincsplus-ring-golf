@@ -56,6 +56,5 @@ theorem innerRange (k r : ℕ) (d : Bool) : innerCell k r d ≤ 1 := by
   intro t _
   simp only [pow_one]
   exact mul_le_of_le_one_right (prod_nonneg (fun h _ => pos _ _)) (fractionLe 0 t)
-#print axioms innerRange
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

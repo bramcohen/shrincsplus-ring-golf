@@ -51,6 +51,5 @@ theorem resultChecked (k : Fin 3) (seen : Bool)
   apply Capped.finish k seen (compact A h _ q D (widthOK k))
   simp only [Tape.result,Tape.start,seriesAcc,chooseEq] at y
   exact y
-#print axioms resultChecked
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

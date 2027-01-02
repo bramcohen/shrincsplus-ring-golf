@@ -17,6 +17,5 @@ theorem splice_right (g h : Hash) {q : Query} (e : frame q ≠ none) (v : BitVec
     Function.update (splice g h) q v = splice g (Function.update h q v) :=
   @stitch_right Query (Counter92.Salt × Message) (BitVec 256) _ frame (fun q => g q) (fun q => h q) q e v
 
-#print axioms splice_right
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

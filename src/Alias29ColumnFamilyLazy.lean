@@ -40,6 +40,5 @@ theorem clean_hf {b n : Nat} {l r : Tr} {k i : Nat}
   exact Bool.or_eq_false_iff.mpr
     ⟨(twins_iff h c _ _ _ _).mpr ((ready h c wf.2.2.2.1 g.1.1 (m:=(s+1)/2) (by omega)).2 g.2.1),
      (twins_iff h c _ _ _ _).mpr ((ready h c wf.2.2.2.2 g.1.2 (m:=s/2) (by omega)).2 g.2.2.1)⟩
-#print axioms clean_hf
 end
 end Alias29.Images.FieldTree.Sr.SearchP

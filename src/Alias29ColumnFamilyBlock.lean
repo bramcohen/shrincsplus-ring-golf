@@ -49,6 +49,5 @@ theorem cross (a b : Node) : (internal l pos s).query ≠ (terminal l pos' a b).
   split at z
   · split at z <;> simp only at z <;> omega
   · simp only at z;omega
-#print axioms valid
 end
 end Alias29.Shortage.Keys.Family

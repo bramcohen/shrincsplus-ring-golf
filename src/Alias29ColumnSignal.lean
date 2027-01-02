@@ -40,6 +40,5 @@ theorem tables_le (e : 𝒮[accDist (config g)] = 𝒮[d]) (a : Disc Msg D → �
   split
   · exact s _
   · exact le_rfl
-#print axioms tables_le
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped

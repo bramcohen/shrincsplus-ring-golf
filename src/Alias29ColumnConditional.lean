@@ -64,6 +64,5 @@ theorem splitCond (h : Nonempty (pool f)) :
     apply evalSPMF_bind_congr_support
     intro x hx
     simp only [Function.comp,screened,mem_support_unifFiber f ⟨a,he⟩ hx,ite_true]
-#print axioms splitCond
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

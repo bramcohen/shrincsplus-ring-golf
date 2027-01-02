@@ -39,6 +39,5 @@ theorem outcome (h : Hash) (c : Ctx) (n : Nat) (tl tr : Tr) (k : Nat) :
     simp only [evalWithAnswerFn_bind,evalWithAnswerFn_pure]
     rw [←a2,←b2,←map_pairs,List.head?_map]
     rfl
-#print axioms outcome
 end
 end Alias29.Shortage.Replay

@@ -55,6 +55,5 @@ theorem laws (prior : 𝒮[keys >>= lower] = 𝒮[original D])
     (fun x t h => congrArg Failures.suffix (eq x t h)) (by decide) (fun sk i => (w.suffix sk i).test) 13
   h6 := projectJoint prior (fun x => (f x).top) (fun z => (g z).top)
     (fun x t h => congrArg Failures.top (eq x t h)) (by decide) (fun sk i => (w.top sk i).test) 6
-#print axioms laws
 end
 end Alias29.Shortage.Keys

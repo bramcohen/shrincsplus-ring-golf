@@ -32,6 +32,5 @@ theorem ticketCharge (hq : 0 < Fintype.card H) (cap : Fintype.card H ≤ 28)
     avg e + (∑ v, x v) * (ownerNumerator (Event.width k) (Fintype.card H) (F 0) /
       (Event.width k:ℚ)^Fintype.card H) :=
   (bundle k x hx hq e he).trans (add_le_add le_rfl (wholeFront k x hx cap hc small off nz price last))
-#print axioms ticketCharge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

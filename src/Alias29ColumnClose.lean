@@ -50,6 +50,5 @@ theorem Ledger.raw {J I : Type} [Fintype J] [Fintype I] (sites : Fintype.card J 
   rw [add_assoc,←mul_add]
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_left h
     (Rat.cast_nonneg.mpr (by decide +kernel : 0 ≤ biasFactor)))
-#print axioms Ledger.raw
 end
 end Short2755.Primary.RootGame.Alias29.External

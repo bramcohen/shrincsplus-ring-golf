@@ -64,6 +64,5 @@ theorem sweepTo (hb : b≤11) (o : Offer k z b F Y) (d : Bool)
     exact oneStep hu hw hc m (needMask i m) defer safeDefer (priceToPos _ b o.low n _)
       (unfoldPos _ b _ o.high n _ _) v S M g hp old
 
-#print axioms sweepTo
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Cut

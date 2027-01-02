@@ -88,6 +88,5 @@ theorem remain :
   change A.card ≤ _
   omega
 end Flow
-#print axioms Flow.remain
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -70,7 +70,5 @@ theorem onlyFour (j k : H) (e : four (picked x) j) (t : four (picked x) k) : j=k
   have v := t.2 _ e.1
   have : i=l := Subtype.ext (Fin.ext (by omega))
   rw [this]
-#print axioms onlyFour
-#print axioms actualFour
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

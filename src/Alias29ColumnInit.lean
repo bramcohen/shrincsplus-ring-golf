@@ -73,5 +73,4 @@ theorem beginRun (s : MachineState) (hp : s.pc = 4096#64) (sp : s.getReg .x2 = 1
   have e : (launch s).getReg .x2 = 16776448#64 := sp
   rcases hp' with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;>
     simp only [Addr.eval,E.eval,BinOp.eval,e] <;> decide
-#print axioms beginRun
 end Alias29.Images.KeyFloor

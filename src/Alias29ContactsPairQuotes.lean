@@ -114,7 +114,5 @@ def tierAt (k : Fin 3) (q : ℕ) :=
 def targetPrice : RawRates := fun k n => Load.unitCap k * (proposed k.val n / (2:ℚ)^192)
 theorem lowBudget : smallBill targetPrice ≤ 2197 / 10^6 := by decide +kernel
 theorem highBudget : largeBill (during (fun k n => targetPrice k (tierAt k n))) ≤ 62 / 10^6 := by decide +kernel
-#print axioms lowBudget
-#print axioms highBudget
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

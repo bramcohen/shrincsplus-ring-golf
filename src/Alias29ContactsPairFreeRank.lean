@@ -48,6 +48,5 @@ theorem natTotal : ∑ d, natCode u b k n m v d R = freeCode u b k n m v R := by
   have y := congrArg (fun a : ℤ => (a:ℚ)) t
   simp only [Int.cast_sum,panelInt,Int.cast_natCast] at y
   simpa only [Nat.cast_sum,natEq] using y
-#print axioms natTotal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -66,6 +66,5 @@ theorem next_same (t : Tr) (k i : Nat)
           cases ok <;> cases g : t.q <;>
             simp only [g,evalWithAnswerFn_bind,evalWithAnswerFn_hQuery,evalWithAnswerFn_pure,valid] <;> try rfl
       · simp only [evalWithAnswerFn_pure]
-#print axioms next_same
 end
 end Alias29.Images.FieldTree.Sr.Signer

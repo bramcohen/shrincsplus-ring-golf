@@ -55,6 +55,5 @@ theorem matrixDrop (R : ℕ) (g : populationSize k n ≤ q) :
   apply sum_congr rfl
   intro j _
   ring
-#print axioms matrixDrop
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

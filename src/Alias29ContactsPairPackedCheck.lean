@@ -34,6 +34,5 @@ theorem Compact.finish (k : Fin 3) (seen : Bool)
     (h : Compact (Event.width k) q (2^192) blast burst cut B)
     (p : firstSum (Event.width k) q seen (B 0 false) ≤ proposed k.val q * (Event.width k)^q) :
     Checked k q seen := (h.roll (widthOK k)).check k seen p
-#print axioms Compact.finish
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -39,5 +39,4 @@ theorem foldedValue (n : ℕ) (G : Gain) (X M : ℕ) (g : ℕ → ℕ)
   simp only [h,Fin.sum_univ_succ,Fin.sum_univ_zero,Fintype.sum_bool,Fin.val_succ,Fin.val_zero,
     if_true,Bool.false_eq_true,if_false]
   ring
-#print axioms foldedValue
 end Alias29.PairLite

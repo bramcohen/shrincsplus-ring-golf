@@ -71,6 +71,5 @@ theorem raiseTail {f : ℕ → ℚ} (hf : rises f)
     exact laterRaise hf (broadListOK _ _) le_rfl le_rfl u r
   simp only [if_neg y,List.replicate_zero,List.nil_append]
   exact (u r).trans (upperExtra hf (broadListOK _ _) _ _)
-#print axioms raiseTail
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -95,6 +95,4 @@ theorem firstCap {u n x r : ℕ} (hx : x < u) (hr : r < 2049) :
       exact Nat.add_left_cancel e
     · have := flatten_lt l z.2;omega
 
-#print axioms firstCap
-#print axioms position
 end Short2755.Primary.RootGame.Alias29.Reentry

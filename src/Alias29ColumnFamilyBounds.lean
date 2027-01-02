@@ -105,8 +105,5 @@ theorem skip_rows : ∀ l < 4, Alt131.NS l + ∑ j ∈ Finset.range 3, (Fold.fol
     ∑ j ∈ Finset.range 3, (htL l).choose j * (cntRow (htW l - 1) (htV l) (htL l - j)).getD (htV l - j * (htW l - 1)) 0 := by
   decide +kernel
 
-
-#print axioms skip_rows
-
 end Bud
 end Alias29.Images.FieldTree.Sr

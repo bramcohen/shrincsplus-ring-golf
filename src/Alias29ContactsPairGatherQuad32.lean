@@ -8,19 +8,10 @@ def packet321 := gatherRead (eval% gatherCached 64 1 2 1)
 def packet322 := gatherRead (eval% gatherCached 64 1 2 2)
 def packet323 := gatherRead (eval% gatherCached 64 1 2 3)
 def packet324 := gatherRead (eval% gatherCached 64 1 2 4)
-theorem packet320_ok (i o : Bool) : agrees 64 1 2 0 i o (packet320 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet320_ok
-theorem packet321_ok (i o : Bool) : agrees 64 1 2 1 i o (packet321 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet321_ok
-theorem packet322_ok (i o : Bool) : agrees 64 1 2 2 i o (packet322 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet322_ok
-theorem packet323_ok (i o : Bool) : agrees 64 1 2 3 i o (packet323 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet323_ok
-theorem packet324_ok (i o : Bool) : agrees 64 1 2 4 i o (packet324 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet324_ok
+private abbrev A (l : Nat) (p : Bool → Bool → Nat → Nat) := ∀ i o : Bool, agrees 64 1 2 l i o (p i o)
+theorem packet320_ok : A 0 packet320 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet321_ok : A 1 packet321 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet322_ok : A 2 packet322 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet323_ok : A 3 packet323 := by intro i o; cases i <;> cases o <;> decide +kernel
+theorem packet324_ok : A 4 packet324 := by intro i o; cases i <;> cases o <;> decide +kernel
 end Alias29.PairLite

@@ -55,6 +55,5 @@ theorem splitMissing : Masks.ind (missing k a r) =
     rintro ⟨f,⟨i,hi,p⟩,_⟩
     exact h ⟨f,fun d => p (d.1 i hi)⟩
   simp [Masks.ind,h,no,b]
-#print axioms splitMissing
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

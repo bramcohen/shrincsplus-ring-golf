@@ -41,6 +41,5 @@ theorem plainRepeat (a : Ans) (j : Nat) (ok : j ≤ 1) : frame (Pk.repeatQ j a) 
 theorem outBook {q : Query} (e : q ∈ siteBook) : frame q = none := by
   obtain ⟨x,ok,rfl⟩ := book_of_mem e
   exact plainSite ok
-#print axioms plainRepeat
 end
 end Alias29.Shortage.Replay

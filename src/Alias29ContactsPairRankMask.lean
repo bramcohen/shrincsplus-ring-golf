@@ -32,6 +32,5 @@ def signProduct (d x : Masks.Mask) :=
 theorem signProductEq (d : Mask) (x : Masks.Mask) :
     orientInt d x = signProduct (masksEquiv d) x := by
   simp [orientInt,signProduct,masksEquiv,Fin.prod_univ_succ,signAxis]
-#print axioms roleCountEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

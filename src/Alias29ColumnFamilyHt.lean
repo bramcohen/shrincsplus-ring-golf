@@ -49,7 +49,6 @@ theorem leafCoeffs (i j : Nat) (sk : BitVec 128) : available (wirePrfHt L T i j 
   simp only [List.mem_cons,List.not_mem_nil,or_false]
   omega
 
-
 def coeff (sk : BitVec 128) (h : Hash) (i : Nat) :=
   evalWithAnswerFn h (coefsM sk L T (i/12))
 def nd (sk : BitVec 128) (h : Hash) (i : Nat) :=
@@ -90,11 +89,9 @@ theorem leaf (i : Nat) (cs ds : List Nat) : Same h g (htLeafM L T i cs ds) := by
   · exact pureEq _
   · exact bindEq (qEq e (leafRepeat L T _ _)) fun _ => pureEq _
 
-
 theorem stable (sk : BitVec 128) (i : Nat) : nd L T sk h i = nd L T sk g i := by
   unfold nd
   rw [co L T e]
   exact congrArg Prod.fst (leaf L T e i _ _)
-#print axioms stable
 end
 end Alias29.Shortage.Keys.Family.Ht

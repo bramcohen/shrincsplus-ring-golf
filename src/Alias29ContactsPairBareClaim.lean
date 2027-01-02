@@ -28,6 +28,5 @@ theorem claimEq :
   apply Eq.trans (splitPending i o F)
   simp only [F,blankEq,trio,PairLite.Bare.run,PairLite.Bare.claim,mul_add]
   rfl
-#print axioms claimEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

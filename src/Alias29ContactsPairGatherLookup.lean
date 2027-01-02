@@ -48,6 +48,5 @@ theorem loadFieldEq (A : Lookup) (h : Complete A) (u b k e l : ℕ) (i o : Bool)
     ←channelCongr (chosen u b)]
   exact readChannel _ _ _ _ _ _ _ _ _ _ ((channelCongr (chosen u b) k (lanes e l) i o tag 1).trans_lt
     (bound k (by omega))) (by simp only [populationSize,lanes,if_true,Bool.false_eq_true,if_false];omega)
-#print axioms loadFieldEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

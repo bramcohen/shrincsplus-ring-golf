@@ -41,6 +41,5 @@ theorem simpleLineEq (m : Masks.Mask) (P T : ℕ) (a : Fin 3) :
   have y : (fromBits m).Nonempty ↔ (m 0 || m 1 || m 2 || m 3)=true := by
     simp [fromBits,masksEquiv,Finset.Nonempty,Fin.exists_fin_succ,or_assoc]
   simp only [simpleLine,lineItem,y]
-#print axioms splitPending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

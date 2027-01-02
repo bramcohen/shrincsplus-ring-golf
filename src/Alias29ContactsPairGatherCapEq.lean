@@ -54,6 +54,5 @@ theorem channelLimit :
     simpa only [fromBits,Equiv.apply_symm_apply] using (freeAtEq u b k n v 1 (fromBits m)).symm
   simp only [G,g,PairLite.limit,trio,f]
   rfl
-#print axioms channelLimit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

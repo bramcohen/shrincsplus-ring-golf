@@ -52,6 +52,5 @@ theorem terminalBound (h : Fits 11 g w) (i j : Bool) :
   · simp [finalFee,termsFalse]
   apply le_trans (finalPair (surrogate p) d j)
   rw [termsTrue p,pairFee,lastFactor,←viewSum p,←viewSum p,if_pos rfl]
-#print axioms terminalBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -48,6 +48,5 @@ theorem jointBlend (g : H → Status) (u b : ℕ) (f : Fin 4 → Bool) (m : Mask
     jointSum g u b f m defer (fun r z => F r z (tagOf m r)) = jointly g u b f m F := by
   simp only [jointSum,jointly,blendEq]
 
-#print axioms jointBlend
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

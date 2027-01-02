@@ -52,6 +52,5 @@ theorem factor (f : H → R) (c x : R) (y z : ℕ → R) (spare : R)
       prod_const,prod_const,p.h.k,p.cx,p.cy,p.cz,blockProduct]
   simp only [Nat.sub_add_eq]
 end Palette
-#print axioms Palette.factor
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

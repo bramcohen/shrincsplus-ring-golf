@@ -110,8 +110,6 @@ def proposed (k q : ℕ) : ℕ :=
 def targetPrice : RawRates := fun k n => Load.unitCap k * (proposed k.val n / (2:ℚ)^192)
 theorem lowBudget : smallBill targetPrice ≤ 2473 / 10^6 := by decide +kernel
 theorem highBudget : largeBill (during (fun k n => targetPrice k (tierAt k n))) ≤ 78 / 10^6 := by decide +kernel
-#print axioms lowBudget
-#print axioms highBudget
 def Checked (k : Fin 3) (q : ℕ) (seen : Bool) : Prop :=
   ∃ Q : Quotes (Fin q), Rows (Event.width k) Q ∧
     normalized (Event.width k) seen Q ≤ proposed k.val q / (2:ℚ)^192
@@ -141,8 +139,6 @@ theorem largeCharge (h : ∀ k q, 28 < q → q < edgeCut k → tierAt k q=q → 
     obtain ⟨a,b,c⟩ := tiers k q l u
     exact (tier k q a).trans (bound k _ true (h k _ (l.trans_le a) b c))
   exact le_rfl
-#print axioms lowCharge
-#print axioms largeCharge
 variable {u q s blast burst cut : ℕ} {B : Pricing}
 theorem check (k : Fin 3) (seen : Bool) (h : Roll (Event.width k) q (2^192) blast burst cut B)
     (p : firstSum (Event.width k) q seen (B 0 false) ≤ proposed k.val q * (Event.width k)^q) :
@@ -168,7 +164,6 @@ theorem finish (k : Fin 3) (seen : Bool)
     (h : Compact (Event.width k) q (2^192) blast burst cut B)
     (p : firstSum (Event.width k) q seen (B 0 false) ≤ proposed k.val q * (Event.width k)^q) :
     Checked k q seen := check k seen (h.roll (widthOK k)) p
-#print axioms finish
 end Capped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

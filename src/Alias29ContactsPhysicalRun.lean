@@ -148,8 +148,5 @@ theorem partEq {g : H → Stage} (m : ∀ j, Models (p j) w (4*b) (r j))
   simp_rw [live]
   exact card_sdiff_add_card_eq_card k
 
-#print axioms frameValue
-#print axioms chargedRun
-#print axioms partEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

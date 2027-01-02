@@ -82,6 +82,5 @@ theorem Ledger.security (ideal : Algorithms)
     exact_mod_cast this
   rw [security_below_keygen_of ideal 3 kg player Q (by omega)]
   exact bot_le
-#print axioms Ledger.security
 end
 end Short2755.Primary.RootGame.Alias29.External

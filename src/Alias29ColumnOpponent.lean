@@ -57,6 +57,5 @@ theorem run_forger (a : Player) (pk : PublicKey) (s : S) (d : Dig) (q n : Nat) (
     Prod.snd <$> (opponent w a pk s).play d q n (initSt b e) =
       run d (opponent w a pk s).player q n (initSt b e) :=
   (opponent w a pk s).forget _ _ _ _
-#print axioms run_forger
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

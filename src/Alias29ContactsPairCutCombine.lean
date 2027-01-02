@@ -45,6 +45,5 @@ theorem assemble (k : Fin 3) (n b i : ℕ) (hi : i<44) (e : b=i/4)
   rw [avgConst,avgTimes,globalCoins] at y
   exact y.trans (mul_le_mul_of_nonneg_left (combineRoot t hb) (Load.capPos _))
 
-#print axioms assemble
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Cut

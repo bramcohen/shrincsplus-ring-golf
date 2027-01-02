@@ -50,6 +50,5 @@ theorem gameEV (e : 𝒮[accDist P] = 𝒮[d]) (A : Adv G Msg D) (q L : ℕ)
   have h := ev_congr_S (runO_eager (absorption P d e) A q L emptyCore F hF) id
   simp only [expectedValue_bind, expectedValue_pure, ext_empty,id,supply,R97.ev_const] at h
   exact h
-#print axioms gameEV
 end
 end Alias29.TableRun

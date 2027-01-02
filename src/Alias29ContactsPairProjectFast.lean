@@ -43,7 +43,5 @@ theorem projectBounded (b : ℕ) (F : Quad → Masks.Mask → ℤ) (G : ℕ → 
   intro x _
   have e : markSlot b (testRank b y x) = x := markProject b (y,x)
   simpa only [e] using h _ (testBound b y x)
-#print axioms projectFast
-#print axioms projectBounded
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

@@ -45,6 +45,5 @@ theorem activeMean (F : Local H) (i j : Bool) :
   unfold panel linear advanceFee
   simp_rw [selection,sum_div,mul_div_assoc,avgSeries,avgTimes]
   rw [sum_comm];simp_rw [mul_sum]
-#print axioms activeMean
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

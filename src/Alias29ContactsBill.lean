@@ -61,7 +61,5 @@ theorem tableLinear :
   rw [integratedLinear]
   rw [repairRate,ordinaryRate,←avgPlus]
   exact congrArg avg (funext (fun a => allRegular k a))
-#print axioms tableDirect
-#print axioms tableLinear
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

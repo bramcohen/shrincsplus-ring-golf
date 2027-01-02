@@ -59,7 +59,5 @@ theorem split_le (h : permitted q L) :
   intro k _
   rw [Rat.cast_mul,ENNReal.ofReal_mul (Rat.cast_nonneg.mpr (ν.pos k))]
   exact mul_le_mul' le_rfl (posted_le q L w _ _ h)
-#print axioms split_le
-#print axioms split_trial
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped

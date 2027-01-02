@@ -36,7 +36,5 @@ theorem lost_map {α β : Type} (f : α → β) (x : α → Ans) (y : β → Ans
       by_cases b : B (y (f p)) = true
       · rw [if_pos ((u _).mpr ⟨b,t⟩),if_pos b];exact lost_map f x y A G B a u e _ _
       · rw [if_neg (fun w => b ((u _).mp w).1),if_neg b];exact lost_map f x y A G B a u e _ _
-#print axioms valid_all
-#print axioms lost_map
 end
 end Alias29.Images.FieldTree.Sr.SearchP

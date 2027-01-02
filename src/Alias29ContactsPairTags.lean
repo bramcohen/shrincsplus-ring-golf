@@ -81,7 +81,5 @@ theorem productCoupon (g : H → Status) (u b : ℕ)
   simp only [a] at l;simp only [c] at k
   simp only [couponFactor,Nat.cast_ofNat,←l,←k,←prod_mul_distrib,coupon]
 
-#print axioms productCoupon
-#print axioms safeDefer
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

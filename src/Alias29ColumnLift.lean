@@ -45,6 +45,5 @@ theorem compare {amount : ℝ≥0∞}
     (c : ∀ L, permitted q L → ∀ w : Row, Comparison g adv q L w amount) :
     amount ≤ posted g adv q := by
   exact le_iInf fun L => le_iInf fun h => le_iInf fun w => lift g adv q L w (c L h w)
-#print axioms compare
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped

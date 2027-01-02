@@ -98,6 +98,5 @@ theorem twoSupply (cap : Fintype.card H ≤ 2) {n t : ℕ} {x : Site}
     exact FrameOf.forcedEdges (h:=1) (by decide) (by omega) (by omega) m l (fun z l h => by
       obtain ⟨r,hr,y,j,n,q⟩ := e z l h
       exact ⟨r,hr,y,j,n,q,all j⟩)
-#print axioms twoSupply
 end
 end Short2755.Primary.RootGame.Alias29.Contacts

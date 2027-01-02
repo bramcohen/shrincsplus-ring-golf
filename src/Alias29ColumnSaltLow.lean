@@ -58,6 +58,5 @@ theorem secretLow (sk : SecretKey) (m : Message) :
     unfold initialState
     exact keyFrame _ sk m
   exact saltLowWords _ sk key
-#print axioms secretLow
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

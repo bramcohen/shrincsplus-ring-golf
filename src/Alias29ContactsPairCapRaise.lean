@@ -48,6 +48,5 @@ theorem broadListHigh {f : ℕ → ℚ} (hf : rises f) (n t : ℕ) (L M : List �
         simp only [List.length_cons,List.length_nil] at l
         exact laterRaise hf (broadListOK _ _) (by split <;> omega) (by omega)
           (ih _ [] M (by simp;omega) (by simp) (by simp) (fun i v => hi i (by simp [v]))) r
-#print axioms broadListHigh
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

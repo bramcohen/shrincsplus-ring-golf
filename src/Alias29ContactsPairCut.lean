@@ -67,6 +67,5 @@ theorem splitWord (h : before w a b i.val incoming (put i z r)) :
     simp [request,pending,show 0<b by omega,t,e,q]
   simp only [request,unchanged w a i z r (4*b-1) (by omega) (by omega)]
 
-#print axioms splitWord
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Cut

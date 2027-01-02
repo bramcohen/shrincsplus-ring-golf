@@ -91,6 +91,5 @@ theorem fill_eq (n : Nat) (l r : St) (a b : List VT) (xs L : List Sites) (ys R :
             · refine ih l st a (b ++ [v]) xs L (ys ++ [i]) is ea (by simp [eb,vv]) fl ?_
               simpa using tail clean
             · cases Top.first (vis z) xs [i] <;> rfl
-#print axioms fill_eq
 end
 end Alias29.Shortage.Replay

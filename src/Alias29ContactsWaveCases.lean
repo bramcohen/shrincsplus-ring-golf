@@ -47,6 +47,5 @@ theorem waveCase (k : Fin 3) (q : ℕ) (h : edgeCut k ≤ q) (l : q < cut k) :
       (by decide +kernel) k
   · exact compression (a:=2049) (b:=1311) (c:=835) (Or.inl rfl) (by decide +kernel)
       (by decide +kernel) k
-#print axioms waveCase
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

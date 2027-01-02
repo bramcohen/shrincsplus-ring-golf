@@ -72,6 +72,5 @@ theorem sweep (hu : Width u) (hw : (w.site 0).val < u) {mark : Marks H} {Q : Quo
     exact oneStep hu hw hb d (needMask incoming d) mark q.tags (pricePos w n _ _)
       (q.pos _ (by omega) _ _) v S M g hp old
 
-#print axioms sweep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

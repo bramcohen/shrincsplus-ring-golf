@@ -60,6 +60,5 @@ theorem physicalPacked (x : Site) (w : H → Site → ℚ) (a p : H → ℚ)
   rw [←onePack x,←pairPack x]
   exact boundsBoth x w a p b
 
-#print axioms physicalPacked
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

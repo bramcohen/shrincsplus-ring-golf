@@ -23,6 +23,5 @@ theorem visibleEV (e : 𝒮[accDist P] = 𝒮[d]) (A : Adv G Msg D) (q L N : ℕ
   simp only [detGameO,expectedValue_bind,expectedValue_pure] at v
   refine h.symm.trans (v.trans ?_)
   simp only [← runO_fst,expectedValue_bind,expectedValue_pure]
-#print axioms visibleEV
 end
 end Alias29.TableRun

@@ -60,7 +60,5 @@ theorem innerCost (hq : 0 < Fintype.card H) (e : (H → Ticket) → ℚ) (he : �
     rw [zero_add]
   simp_rw [eq]
   exact z
-#print axioms wholeFront
-#print axioms innerCost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

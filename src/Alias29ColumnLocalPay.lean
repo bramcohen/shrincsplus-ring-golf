@@ -34,7 +34,6 @@ theorem premium (perm : Stopped.permitted (Q-2) L)
     next no => exact fix (e.resolve_left no)
   rw [ind_of_not z,zero_mul]
   exact bot_le
-#print axioms premium
 end Local
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

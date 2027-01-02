@@ -39,6 +39,5 @@ theorem mixLine (P T : ℕ → ℕ) (a : Fin 3) (h : ∀ e,e≤d → T e ≤ P e
   simp only [Nat.mul_sub]
   rw [←Nat.mul_sub,←sum_tsub_distrib]
   exact fun i hi => Nat.mul_le_mul_left _ (h i (Nat.le_of_lt_succ (mem_range.mp hi)))
-#print axioms mergedFree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

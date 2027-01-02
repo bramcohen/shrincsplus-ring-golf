@@ -118,6 +118,5 @@ theorem boundsBoth (x : Site) (w : H → Site → ℚ) (a p : H → ℚ)
     rw [secondFlat x _ p (fun i => fillFlat x (a i) (p i))] at e
     simpa only [fillCenter] using e
 
-#print axioms boundsBoth
 end
 end Short2755.Primary.RootGame.Alias29.PhysicalRanks

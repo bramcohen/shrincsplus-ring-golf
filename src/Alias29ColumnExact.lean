@@ -47,6 +47,5 @@ def make (s : Shp) (t : Tr) (et : shp t = s) (es : tr 3 = s) (ok : layout t = tr
     rw [show Slice.low p y = Slice.low p x from Slice.low_eq p same,
       show Slice.right p y = Slice.right p x from Slice.right_eq p same,below_eq h xs] at eq
     exact atLists h (htCtx 3 0 xs) n l r 9 L R sp z _ _ _ eq (Slice.reads p sp x z)
-#print axioms make
 end
 end Alias29.Shortage.Replay

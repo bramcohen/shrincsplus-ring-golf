@@ -73,7 +73,5 @@ theorem sameEnd (x : Ticket) :
     realize ((routeOf k (draw k x).1).site 44) (draw k x).2.2.1 = Event.terminal k x := by
   rw [drawSite k x 44 le_rfl]
   rfl
-#print axioms draw
-#print axioms sameEnd
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

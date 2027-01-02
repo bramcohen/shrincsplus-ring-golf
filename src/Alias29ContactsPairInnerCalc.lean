@@ -41,6 +41,5 @@ theorem innerSigned (f : Nat → Nat → Int) : (evalInner f 165 : ℚ) =
   rewrite [unpackMasks]
   simp_rw [signs]
   rfl
-#print axioms innerSigned
 end
 end Short2755.Primary.RootGame.Alias29.FastPairs

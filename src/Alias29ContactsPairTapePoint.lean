@@ -57,7 +57,5 @@ theorem pointRight (b : countPoint ρ 1 1 * highCol D 0 h n U < 2^s) :
   intro j _
   unfold simplePoint PairLite.Tape.upper
   split <;> simp [mul_assoc]
-#print axioms pointLeft
-#print axioms pointRight
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

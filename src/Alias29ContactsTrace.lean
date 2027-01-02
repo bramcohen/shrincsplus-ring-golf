@@ -56,7 +56,5 @@ theorem validTrace {r : Ticket} (h : Event.regular k a r) :
   simp only [flight,admissible,mem_product,mem_univ,true_and,and_true,drawSite k r 11 (by decide),
     drawSite k r 22 (by decide),drawSite k r 33 (by decide)]
   exact ⟨seen k a h _ (by decide),seen k a h _ (by decide),seen k a h _ (by decide)⟩
-#print axioms flightInj
-#print axioms validTrace
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

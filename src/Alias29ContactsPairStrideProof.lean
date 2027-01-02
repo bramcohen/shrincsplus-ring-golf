@@ -52,6 +52,5 @@ theorem slabEq : slab A u b k d wide i =
 theorem slabPayEq (G : Gain) (e : ℕ) :
     slabPay A u b k d wide i G e = PairLite.paid A u b k d wide i G e := by
   simp only [slabPay,slabCost,capitalEq A h,slabEq A h,PairLite.paid,PairLite.contracted,PairLite.dot,PairLite.vec,stride]
-#print axioms slabPayEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

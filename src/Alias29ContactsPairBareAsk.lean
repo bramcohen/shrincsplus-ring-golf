@@ -32,6 +32,5 @@ def askGroup (x : Masks.Mask) :=
 theorem askGroupEq : openCommon u b k m v R = askGroup u b k v R (masksEquiv m) := by
   simp only [openCommon,centerBase,unitAskEq,askGroup,Fin.prod_univ_succ,Fin.prod_univ_zero,mul_one]
   rfl
-#print axioms askGroupEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

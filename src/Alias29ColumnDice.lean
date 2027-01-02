@@ -30,6 +30,5 @@ theorem diceEV (Q : Nat) (h : Hash) :
   refine (sameEV e (fun x => ind (wins Q x))).trans ?_
   simp only [expectedValue_bind,expectedValue_pure]
   rfl
-#print axioms diceEV
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

@@ -80,6 +80,5 @@ theorem Ledger.externalSearchBound (low : 1 ≤ q) (hi : q ≤ 2^127) (hn : n �
   refine le_trans ?_ eq.ge
   apply expectedValue_mono
   exact fun i => (selected_eq plan reward nn i).le
-#print axioms Ledger.externalSearchBound
 end
 end Short2755.Primary.RootGame.Alias29.External

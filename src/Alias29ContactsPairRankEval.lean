@@ -50,6 +50,5 @@ theorem rankEvalEq (m d : Mask) :
   intro s h
   have w : (![s 0,s 1,s 2,s 3] : Quad) = s := by funext i;fin_cases i <;> rfl
   simp only [w,signProductEq,manualEq u b k n v s R m h]
-#print axioms rankEvalEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

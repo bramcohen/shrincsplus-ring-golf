@@ -54,7 +54,5 @@ theorem realMirrors (G : Hash) (fib : FibTab) (tp : Coins)
   framed _ j _ _ e := (rawReply G fib T j e).symm
   outside _ j e := (otherReply G fib T j e).symm
   signed := law
-#print axioms disjoin
-#print axioms realMirrors
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

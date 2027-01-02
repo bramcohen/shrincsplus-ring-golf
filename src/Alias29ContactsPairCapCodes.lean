@@ -83,6 +83,5 @@ theorem cellUpper (k : ℕ) (i : Bool) (r : ℕ) :
     unfold cellMean
     linarith only [f true,f false]
   exact (cellSmall k r i (by omega) (by omega)).le
-#print axioms cellUpper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

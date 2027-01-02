@@ -57,7 +57,6 @@ theorem capRisk (h : q ≤ 380688) :
   refine (RootGame.mono ν (fun k => shortRaw (keys k) (policy k) q h)).trans_eq ?_
   rw [RootGame.add,RootGame.add,RootGame.const,RootGame.mul,RootGame.const]
   rfl
-#print axioms capRisk
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped.Sm
 
@@ -111,6 +110,5 @@ theorem allQueries (positive : 1 ≤ q) (hi : q ≤ 2^127)
       exact (Sm.capRisk q ν keys adv (by omega)).trans (ENNReal.ofReal_le_ofReal
         ((Rat.cast_le (K:=ℝ)).mpr (shortPrice ν keys q low (by omega) m)))
     · omega
-#print axioms allQueries
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped

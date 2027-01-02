@@ -42,6 +42,5 @@ theorem vacantRead (cut s : ℕ) (h : cut≤k+d) (he : e≤d) (hs : s≤k+d)
       estimate u b k d e wide cut i out a s := by
   rw [←vacantPoly _ _ _ _ _ _ _ _ _ _ _ h he] at ok ⊢
   exact polyExtract ok (Nat.lt_succ_of_le hs)
-#print axioms vacantRead
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

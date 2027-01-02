@@ -62,6 +62,5 @@ theorem Ledger.screened
   apply L.direct
   intro player Q lo hi
   exact (red player Q lo hi).map Screen.audit
-#print axioms Ledger.screened
 end
 end Short2755.Primary.RootGame.Alias29.External

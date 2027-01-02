@@ -51,7 +51,5 @@ theorem insertLaw (f : (D → Raw) → ProbComp C) :
   apply evalSPMF_bind_congr'
   intro x
   exact (R97ProbBase.evalSPMF_bind_const_of_probFailure_zero _ (by simp) _).symm
-#print axioms insertLaw
-#print axioms reindexInside
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

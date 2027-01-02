@@ -53,6 +53,5 @@ theorem endLoop (q : ℕ) (w : Window) (v : validState w q) (i d : Bool) :
     terms q w i d = laterCost (startCell w.k i d) (endRates w q) 0 := by
   rw [markedLoop]
   simp only [terms,endRatesEq w q v,pow_zero,mul_one,cellExtra]
-#print axioms endLoop
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

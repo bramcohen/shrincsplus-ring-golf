@@ -599,6 +599,4 @@ theorem security_below_keygen_of {sizes : Sizes} (programs : Programs sizes) (K 
   have hmono := runFixed_mono_cost h _ (u0 + calls h (programs .keygen sk)) hr1
   omega
 
-#print axioms security_of_ideal
-#print axioms security_below_keygen_of
 end Alias29.Contest

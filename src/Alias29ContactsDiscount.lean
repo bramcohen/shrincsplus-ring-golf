@@ -62,7 +62,6 @@ theorem rearrange {I : Type} [Fintype I] (f : Site → I → I → Nat) (v : Nat
   refine sum_congr rfl fun i _ => ?_
   rw [sum_comm (s:=shifts),mul_sum,←sum_add_distrib]
 
-
 theorem readNatural (n : Nat) (f : Nat → Nat) :
     (∑ i : Fin n,f i.val) = ∑ i ∈ range n,f i := Fin.sum_univ_eq_sum_range _ _
 
@@ -89,7 +88,6 @@ theorem packedDiscount : groupedPrice scoreF 0 +
     18446744073709551616 * ∑ d ∈ shifts, groupedPrice scoreF d =
     71034368512 + 18446744073709551616 * 129751688324 := by
   exact oriented scoreF 18446744073709551616 unpackTerm
-#print axioms packedDiscount
 theorem lowBound (f : Site → Key → Key → Nat) (h : ∀ i j, f 0 i j ≤ 2*(2*(2*(2*(1020*1020))))) : groupedPrice f 0 < 18446744073709551616 := by
   have cap {I : Type} [Fintype I] (n z : Nat) (sz : Fintype.card I=n) (f : I → Nat)
       (h : ∀ i, f i ≤ z) : (∑ i,f i) ≤ n*z := by
@@ -123,5 +121,4 @@ theorem discounts : groupedPrice scoreF 0 = 71034368512 ∧
       a = 71034368512 ∧ b = 129751688324 := by omega
   exact aux (groupedPrice scoreF 0) (∑ d ∈ shifts, groupedPrice scoreF d) lowerComponent packedDiscount
 
-#print axioms discounts
 end Short2755.Primary.RootGame.Alias29.FastPairs

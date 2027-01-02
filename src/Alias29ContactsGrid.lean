@@ -54,6 +54,5 @@ def actualLaw : Load.TableLaw actualGrid where
         exact (integratedValue k (Nat.succ_pos m) f).symm
     simp only [dif_neg h,low,if_neg h,h0,ShrincsGolfCandidate.CodeW.umean,sum_const_zero,zero_div]
 
-#print axioms actualLaw
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

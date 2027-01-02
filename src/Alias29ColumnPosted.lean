@@ -41,7 +41,6 @@ theorem postedBound (base : Base) (low : 1 ≤ q) (hi : q ≤ 2^127) :
   have := (PrefixMean.numeric z hz).1
   exact posted_main a u adv q z base (by unfold Weak.Nmax;omega)
     (reg a u adv q z hz l (by omega) h base)
-#print axioms Wide.postedBound
 end
 end Short2755.Primary.RootGame.Alias29.External.Wide
 
@@ -93,8 +92,6 @@ theorem Ledger.postedWeak (f : Failures) (nw : ¬strong f) (w : usable f)
   apply (Rat.cast_le (K:=ℝ)).mpr
   have z : (1:ℚ) ≤ q := by exact_mod_cast lo
   linarith only [Weak.room q,z]
-#print axioms Ledger.postedWeak
-#print axioms Ledger.postedFixed
 end
 end Short2755.Primary.RootGame.Alias29.External
 
@@ -156,7 +153,6 @@ theorem Ledger.postedMixture (low : 1 ≤ q) (hi : q ≤ 2^127) (hn : n ≤ 2^41
   exact add_le_add bound z
 
 open Alt131.Bucket
-#print axioms Ledger.postedMixture
 end
 end Short2755.Primary.RootGame.Alias29.External
 
@@ -216,7 +212,6 @@ theorem Ledger.postedWithRotation (low : 1 ≤ q) (hi : q ≤ 2^127) (hn : n ≤
   rw [←Rat.cast_add]
   exact (Rat.cast_le (K:=ℝ)).mpr (by linarith only [roomForRotation q])
 
-#print axioms Ledger.postedWithRotation
 end
 end Short2755.Primary.RootGame.Alias29.External
 
@@ -266,6 +261,5 @@ theorem Ledger.postedRaw {J I : Type} [Fintype J] [Fintype I] (sites : Fintype.c
   rw [add_assoc,←mul_add]
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_left h
     (Rat.cast_nonneg.mpr (by decide +kernel : 0 ≤ biasFactor)))
-#print axioms Ledger.postedRaw
 end
 end Short2755.Primary.RootGame.Alias29.External

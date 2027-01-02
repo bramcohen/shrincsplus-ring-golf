@@ -19,6 +19,5 @@ theorem resolved (x : (Option Submit × Log) × ℕ × ℕ)
   unfold Closed
   refine ⟨v,rfl,?_⟩
   exact check_ok (machinePrograms candidate) h tp pk v log u i Q ok
-#print axioms resolved
 end
 end Short2755.Primary.RootGame.Alias29.External.Projection

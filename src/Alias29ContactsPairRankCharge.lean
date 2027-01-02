@@ -44,6 +44,5 @@ theorem threeMasksEq (coarse i out : Bool) (a : Fin 3) :
     (evalAt u b k n m true d coarse R) a
   apply Eq.trans (splitPending i out F)
   simp only [F,simpleLineEq,evalAt,maximalEq,recoverableEq,threeMasks]
-#print axioms threeMasksEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

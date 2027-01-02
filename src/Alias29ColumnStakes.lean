@@ -43,6 +43,5 @@ theorem stakes (complete : Extends D) :
   apply expectedValue_mono
   intro T
   exact due_le sites roots cb a Q x fib T loss pos complete
-#print axioms stakes
 end
 end Alias29.Shortage.Replay

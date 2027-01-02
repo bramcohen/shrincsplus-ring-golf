@@ -57,6 +57,5 @@ theorem completeCover {n : ℕ} (j : Joined p n t f.site) (v : ¬Visited p t f.s
   · exact h
   rw [Nat.sub_self,Joined] at d
   exact (e d).elim
-#print axioms completeCover
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.FrameOf

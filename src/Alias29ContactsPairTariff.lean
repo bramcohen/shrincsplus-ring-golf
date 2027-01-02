@@ -98,7 +98,5 @@ theorem guardPrice (h : Released a w s r)
   norm_num [prepaid,premium] at u ⊢
   omega
 
-#print axioms guardPrice
-#print axioms demandPrice
 end Paired
 end Short2755.Primary.RootGame.Alias29.Reentry

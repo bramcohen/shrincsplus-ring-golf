@@ -66,6 +66,5 @@ theorem numericBill (k : Fin 3) (seen : Bool)
     (h : Numeric (Event.width k) q F A)
     (p : starting (Event.width k) q seen (F 0) ≤ proposed k.val q / (2:ℚ)^192) :
     Checked k q seen := checkedFrom k seen h.certificate p
-#print axioms numericBill
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired

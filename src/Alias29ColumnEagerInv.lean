@@ -1,6 +1,5 @@
 import Alias29ColumnTabs
 
-
 /-!
 # Digest game on tables, part 2 (`RedProjEagerInv.lean`, copied from `SecR97EagerInv.lean`)
 
@@ -644,7 +643,5 @@ theorem esignLookup_props {P : Prm G D} {r0t : Msg → G} {V : G × Msg → Opti
     obtain ⟨rfl, rfl⟩ := h
     exact ⟨⟨g, Or.inr ⟨k, hm⟩⟩, hI.sd m x g (Or.inr ⟨k, hm⟩)⟩
 
-
 end Alias29.TableRun
 
-#print axioms Alias29.TableRun.runO_eager
