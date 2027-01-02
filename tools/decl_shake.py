@@ -607,9 +607,10 @@ def shake(
     id_to_mod = [None] * len(mod_id)
     for m, idx in mod_id.items():
         id_to_mod[idx] = m
+    _local_eff_re = re.compile(r"^(?:@\[[^\]]*\]\s*)*(?:local|private)\b")
     effect_mods_mask = 0
     for m, pm in parsed.items():
-        if pm.has_effects:
+        if any(b.is_effect and not _local_eff_re.match(b.stripped.lstrip()) for b in pm.blocks):
             effect_mods_mask |= 1 << mod_id[m]
 
     # Index declarations by token -> (mod_mask, {mod_idx: [decl_idx, ...]}).
@@ -674,7 +675,7 @@ def shake(
             eff_deps ^= lsb
             if dep != m:
                 for idx, b in enumerate(parsed[dep].blocks):
-                    if b.is_effect:
+                    if b.is_effect and not _local_eff_re.match(b.stripped.lstrip()):
                         mark_decl(dep, idx, via_effect=True)
 
     # Seed BFS from roots

@@ -1,3 +1,5 @@
+import sys
+sys.set_int_max_str_digits(1000000)
 #!/usr/bin/env python3
 """R3: Base-85 numeral packer for Lean 4 files with large hex/decimal Nat literals.
 
@@ -18,6 +20,7 @@ ALPHABET = (
 assert len(ALPHABET) == 85 and '"' not in ALPHABET and '\\' not in ALPHABET and '-' not in ALPHABET
 
 HEX_RE = re.compile(r'\b0[xX]([0-9a-fA-F]+)\b')
+DEC_RE = re.compile(r'[1-9][0-9]{24,}')
 
 
 def encode_b85(n: int) -> str:
@@ -40,9 +43,35 @@ def decode_b85(s: str) -> int:
     return acc
 
 
-def pack_hex_literals(src: str, *, min_hex_digits: int = 32, codec_call: str = 'Uniform2752.Base85.decodeNat') -> tuple[str, int, int]:
+_PURE_NAT_DECL_RE = re.compile(
+    r'^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable)\s+)*(?:def|abbrev)\s+\S+\s*:\s*(?:(?:Nat|ℕ)\s*(?:→|->)\s*)*(?:List\s+)?(?:Nat|ℕ)\b'
+)
+_UNSAFE_DEC_CTX_RE = re.compile(r'[ℚℝℤ]|\b(?:Rat|Real|Int|BitVec|ZMod|norm_num|linarith|nlinarith|omega|cast_ofNat)\b')
+
+
+def _in_pure_nat_decl(src: str, pos: int) -> bool:
+    """Return True iff pos lies inside a pure Nat-typed def/abbrev with no non-Nat/tactic tokens."""
+    # Find enclosing column-0 declaration start
+    idx = src.rfind('\n', 0, pos)
+    while idx >= 0:
+        nxt = idx + 1
+        if nxt < len(src) and not src[nxt].isspace():
+            line_end = src.find('\n', nxt)
+            line = src[nxt:] if line_end == -1 else src[nxt:line_end]
+            if _PURE_NAT_DECL_RE.match(line):
+                # Check declaration body up to next column-0 command doesn't contain unsafe tokens
+                chunk = src[nxt:min(len(src), pos + 200)]
+                return not _UNSAFE_DEC_CTX_RE.search(chunk)
+            if re.match(r'^(?:theorem|lemma|def|abbrev|structure|inductive|class|instance|example|private|protected)\b', line):
+                return False
+        idx = src.rfind('\n', 0, idx)
+    return False
+
+
+def pack_hex_literals(src: str, *, min_hex_digits: int = 32, codec_call: str = 'b85n') -> tuple[str, int, int]:
     """Replace hex literals with >= min_hex_digits hex chars outside comments/strings."""
     # Only replace when the replacement is strictly shorter than the original literal.
+    allow_dec = not bool(re.search(r"\b(?:norm_num|linarith|nlinarith|cast_ofNat)\b", src))
     n_replaced = 0
     saved = 0
     out = []
@@ -82,9 +111,27 @@ def pack_hex_literals(src: str, *, min_hex_digits: int = 32, codec_call: str = '
             i = j
         elif c == '0' and i + 2 < n and src[i + 1] in 'xX':
             m = HEX_RE.match(src, i)
-            if m and len(m.group(1)) >= min_hex_digits:
+            if m and len(m.group(1)) >= min_hex_digits and (m.end() == n or src[m.end()] != '#'):
                 orig = m.group(0)
                 val = int(m.group(1), 16)
+                enc = encode_b85(val)
+                assert decode_b85(enc) == val
+                repl = f'({codec_call} "{enc}")'
+                if len(repl) < len(orig):
+                    out.append(repl)
+                    n_replaced += 1
+                    saved += len(orig) - len(repl)
+                else:
+                    out.append(orig)
+                i = m.end()
+            else:
+                out.append(c)
+                i += 1
+        elif allow_dec and '1' <= c <= '9' and (i == 0 or not (src[i - 1].isalnum() or src[i - 1] in '_.')):
+            m = DEC_RE.match(src, i)
+            if m and (m.end() == n or not (src[m.end()].isalnum() or src[m.end()] in '_.#')) and _in_pure_nat_decl(src, i):
+                orig = m.group(0)
+                val = int(orig)
                 enc = encode_b85(val)
                 assert decode_b85(enc) == val
                 repl = f'({codec_call} "{enc}")'

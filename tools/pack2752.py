@@ -105,6 +105,10 @@ def main():
     ap.add_argument('--skip-r4', action='store_true')
     ap.add_argument('--skip-r3', action='store_true')
     ap.add_argument('--skip-r1', action='store_true')
+    ap.add_argument('--skip-open-compact', action='store_true',
+                    help='Skip RS-18 adjacent plain-open compaction post-pass on emitted pack files')
+    ap.add_argument('--post-shorten-names', action='store_true',
+                    help='Run experimental RS-17 post-pass namespace/theorem name shortening (requires kernel-on rebuild check)')
     ap.add_argument('--summary-json', type=Path, help='Optional JSON summary output path')
     args = ap.parse_args()
 
@@ -617,6 +621,51 @@ def main():
               f"{packed_bytes:,}/{LIMIT_BYTES:,} B ({packed_bytes/1048576:.3f}/32.000 MiB), "
               f"largest {largest_file:,} B ({largest_name}), root={root_entries}, sha256={digest.hexdigest()[:12]} "
               f"in {time.perf_counter()-t0:.1f}s")
+
+        # RS-18: adjacent plain-open compaction on emitted pack files (100%-sound, tokenizer-guarded)
+        if not args.skip_open_compact:
+            import PackAdjacentOpensR5 as PAO
+            PAO.self_check()
+            t_r5 = time.perf_counter()
+            pack_dir = (args.out_dir / 'ShrincsGolfCandidate') if args.emit_venue else args.out_dir
+            r5_before = r5_after = r5_merged = 0
+            for pf in sorted(pack_dir.glob('*.lean')):
+                src_txt = pf.read_text(encoding='utf-8')
+                r5_before += len(src_txt.encode('utf-8'))
+                comp_txt, n_m = PAO.compact(src_txt)
+                if n_m > 0:
+                    pf.write_text(comp_txt, encoding='utf-8')
+                r5_after += len(comp_txt.encode('utf-8'))
+                r5_merged += n_m
+            r5_dt = time.perf_counter() - t_r5
+            metrics['stages']['r5_open_compact'] = {
+                'bytes_before': r5_before,
+                'bytes_after': r5_after,
+                'delta_bytes': r5_after - r5_before,
+                'merges': r5_merged,
+                'elapsed_s': round(r5_dt, 2),
+            }
+            print(f"[R5 open-cmp]   {r5_before:,} -> {r5_after:,} B (delta {r5_after - r5_before:+,} B, {r5_merged:,} merges) in {r5_dt:.1f}s", flush=True)
+
+        # RS-17 (opt-in): experimental post-pass namespace/theorem shortening preserving root statement
+        if args.post_shorten_names:
+            t_r6 = time.perf_counter()
+            tmp_r6 = args.out_dir.parent / (args.out_dir.name + '_r6tmp')
+            if tmp_r6.exists():
+                shutil.rmtree(tmp_r6)
+            r6_script = REPO_ROOT / 'generators' / 'PostShortenNamesR6.py'
+            subprocess.run([sys.executable, '-IB', str(r6_script), str(REPO_ROOT),
+                            str(args.out_dir), str(tmp_r6)], check=True)
+            shutil.rmtree(args.out_dir)
+            tmp_r6.rename(args.out_dir)
+            r6_bytes = sum(p.stat().st_size for p in args.out_dir.rglob('*') if p.is_file())
+            r6_dt = time.perf_counter() - t_r6
+            metrics['stages']['r6_post_names'] = {
+                'packed_bytes': r6_bytes,
+                'packed_MiB': round(r6_bytes / 1048576, 3),
+                'elapsed_s': round(r6_dt, 2),
+            }
+            print(f"[R6 post-names] {r6_bytes:,}/{LIMIT_BYTES:,} B ({r6_bytes/1048576:.3f}/32.000 MiB) in {r6_dt:.1f}s", flush=True)
 
         if args.summary_json:
             args.summary_json.parent.mkdir(parents=True, exist_ok=True)

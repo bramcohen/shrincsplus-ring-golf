@@ -528,6 +528,34 @@ def select_entries(groups, imports, full, use_pilot_ids):
     return selected
 
 
+def _split_coalesce_header(sec_bytes: bytes):
+    lines = sec_bytes.splitlines(keepends=True)
+    hdr, ns_names = [], []
+    idx = 0
+    while idx < len(lines):
+        ln = lines[idx]
+        if ln.startswith(b'namespace '):
+            hdr.append(ln)
+            ns_names.append(ln[len(b'namespace '):].strip())
+            idx += 1
+        elif ln.startswith(b'open ') or ln.startswith(b'set_option autoImplicit '):
+            hdr.append(ln)
+            idx += 1
+        else:
+            break
+    if not hdr:
+        return (), sec_bytes, ()
+    tail = []
+    end_idx = len(lines)
+    for ns in reversed(ns_names):
+        if end_idx > idx and lines[end_idx - 1].strip() == b'end ' + ns:
+            tail.insert(0, lines[end_idx - 1])
+            end_idx -= 1
+        else:
+            return (), sec_bytes, ()
+    return tuple(hdr), b''.join(lines[idx:end_idx]), tuple(tail)
+
+
 def emit(out, groups, ends, bodies, imports, full, *,
          option_lines=(), mutex_edges=None, check_pilot_sha=False,
          use_pilot_ids=False, wrap_all_sections=True, hoist_options=False):
@@ -552,10 +580,37 @@ def emit(out, groups, ends, bodies, imports, full, *,
         if opt_block:
             parts.extend(opt_block)
         if wrap_all_sections:
-            for m in group:
-                if hoist_options:
-                    parts.extend([b'section\n', bodies[m], b'\n', ends[m], b'end\n'])
-                else:
+            if hoist_options:
+                k = 0
+                while k < len(group):
+                    sec0 = bodies[group[k]] + b'\n' + ends[group[k]]
+                    hdr, body0, tail = _split_coalesce_header(sec0)
+                    if not hdr:
+                        parts.extend([b'section\n', sec0, b'end\n'])
+                        k += 1
+                        continue
+                    run_bodies = [body0]
+                    j = k + 1
+                    while j < len(group):
+                        secj = bodies[group[j]] + b'\n' + ends[group[j]]
+                        h2, b2, t2 = _split_coalesce_header(secj)
+                        if h2 == hdr and t2 == tail:
+                            run_bodies.append(b2)
+                            j += 1
+                        else:
+                            break
+                    if len(run_bodies) > 1:
+                        parts.append(b'section\n')
+                        parts.extend(hdr)
+                        for rb in run_bodies:
+                            parts.extend([b'section\n', rb, b'end\n'])
+                        parts.extend(tail)
+                        parts.append(b'end\n')
+                    else:
+                        parts.extend([b'section\n', sec0, b'end\n'])
+                    k = j
+            else:
+                for m in group:
                     parts.extend([b'section\n'] + opt_block + [bodies[m], b'\n', ends[m], b'end\n'])
         else:
             for m in group[:-1]:
