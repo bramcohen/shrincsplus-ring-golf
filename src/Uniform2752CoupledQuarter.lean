@@ -78,6 +78,19 @@ def QData.request (es : History sz) (r : Ring) : Option (Loc × Lab) :=
     if zavail es (Q.zeros r).2 = true then none else some ((Q.zeros r).2, r.y)
   else some ((Q.zeros r).1, r.x)
 
+theorem QData.request_unavailable {es : History sz} {r : Ring} {l : Loc} {y : Lab}
+    (request : Q.request zavail es r = some (l, y)) : zavail es l = false := by
+  unfold QData.request at request
+  split at request
+  · split at request
+    · cases request
+    · next absent =>
+      cases request
+      exact Bool.eq_false_iff.mpr absent
+  · next absent =>
+    cases request
+    exact Bool.eq_false_iff.mpr absent
+
 theorem QData.hit_iff_request (es : History sz) (r : Ring) :
     Q.Hit zavail es r ↔ ∃ l, Q.request zavail es r = some (l, Q.Z l) := by
   unfold QData.Hit
@@ -143,6 +156,7 @@ def quarter : Family sz K where
     · exact .inl ⟨by simpa using l, hx⟩
 
 #print axioms QData.hit_iff_request
+#print axioms QData.request_unavailable
 #print axioms quarter
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed

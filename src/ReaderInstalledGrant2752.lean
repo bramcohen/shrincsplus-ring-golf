@@ -41,6 +41,54 @@ def available (pt : Point) (h : Hash) (k : P → Fin 3) (A : ℕ → ℕ)
     Grant (k p) (fun t : ↥(tickets pt h es p) => t.val) A n
       l.2.1.val l.2.2.1 l.2.2.2.val)
 
+/-- The grant rule consults the hash table only at salt queries of recorded issues. -/
+theorem available_congr_of_issued_salts (pt : Point) {h h' : Hash} (k : P → Fin 3) (A : ℕ → ℕ)
+    (es : History CappedWriter.size)
+    (agree : ∀ m sig, Event.issue m (some sig) ∈ es →
+      h (Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt sig)) =
+        h' (Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt sig))) :
+    available pt h k A es = available pt h' k A es := by
+  have same : tickets pt h es = tickets pt h' es := by
+    funext p
+    ext b
+    change (∃ m sig, Event.issue m (some sig) ∈ es ∧
+      Short2755.Primary.RootGame.Alias29.Draw2754P.read pt
+        (h (Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt sig))).toFin = (p,b)) ↔ _
+    constructor
+    · rintro ⟨m, sig, event, read⟩
+      exact ⟨m, sig, event, by rw [← agree m sig event]; exact read⟩
+    · rintro ⟨m, sig, event, read⟩
+      exact ⟨m, sig, event, by rw [agree m sig event]; exact read⟩
+  unfold available
+  rw [same]
+
+theorem available_mono (pt : Point) (h : Hash) (k : P → Fin 3) (A : ℕ → ℕ)
+    {es later : History CappedWriter.size} (sub : ∀ ev ∈ es, ev ∈ later) (l : Loc)
+    (released : available pt h k A es l = true) : available pt h k A later l = true := by
+  unfold available at released ⊢
+  obtain ⟨p, pos, n, grant⟩ := of_decide_eq_true released
+  apply decide_eq_true
+  refine ⟨p, pos, n, grant.mono ?_⟩
+  intro t
+  obtain ⟨m, sig, event, read⟩ := t.property
+  exact ⟨⟨t.val, m, sig, sub _ event, read⟩, rfl⟩
+
+/-- If the input is still hidden at a test, it was hidden on every earlier prefix of that walk. -/
+theorem hidden_on_prefix (pt : Point) (h : Hash) (k : P → Fin 3) (A : ℕ → ℕ)
+    {K : Type} (p : Service CappedWriter.size (K × Coord)) (t : Raw CappedWriter.size Bool)
+    (x : K × Coord → Uniform2754.Menu.Label) {i j : ℕ} (le : i ≤ j) (l : Loc)
+    (hidden : available pt h k A (Run p t x j).1.2 l = false) :
+    available pt h k A (Run p t x i).1.2 l = false := by
+  obtain ⟨added, history⟩ := hist_suffix p t x i (j - i)
+  rw [show i + (j - i) = j by omega] at history
+  apply Bool.eq_false_iff.mpr
+  intro released
+  have visible := available_mono pt h k A (es := (Run p t x i).1.2)
+    (later := (Run p t x j).1.2) (fun ev mem => by rw [history]; exact List.mem_append_right _ mem)
+    l released
+  rw [hidden] at visible
+  contradiction
+
 theorem grantTicket {H : Type} {k : Fin 3} {a : H → Ticket}
     {A : ℕ → ℕ} {n j e : ℕ} {i : Site}
     (g : Grant k a A n j i e) : Nonempty H := by
@@ -87,6 +135,9 @@ theorem hidden (w : Trial K) (G : ReaderGateP CappedWriter.size K V)
 
 #print axioms locator
 #print axioms available
+#print axioms available_congr_of_issued_salts
+#print axioms available_mono
+#print axioms hidden_on_prefix
 #print axioms grantTicket
 #print axioms unavailable
 #print axioms hidden

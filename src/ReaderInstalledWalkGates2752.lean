@@ -181,6 +181,39 @@ theorem installedDeepWord_quarter_operand
     (installedDeepWord rows Q sites back ω l)) = U r.seed h l
   simpa [deepOperand, outputLabel, row] using (unfoldU r.seed h l).symm
 
+/-- Deep and quarter requests consult the same release rule on the installed draw. -/
+theorem installed_release_eq_avail
+    (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω}) :
+    ((installedGridData rows Q sites back).Δ ω).avail = (installedGridData rows Q sites back).zavail ω := by
+  let u := SignedRow.indexAt rows Q sites back ω
+  let r := SignedRow.prepare (SignedRow.compiled rows Q) u
+  let h := extend D ∅ (MemberTab.tab u)
+  have atRow : Attached r.menu r.seed h (key 0 0)
+      ((SignedRow.installedDraw rows Q sites back).gate ω 0 0) :=
+    attachedExpanded (SignedRow.prepare (SignedRow.compiled rows Q)) sites (Q - 6) back ω 0 0
+  change ((SignedRow.installedDraw rows Q sites back).gate ω 0 0).Δ.avail =
+    ((SignedRow.installedDraw rows Q sites back).gate ω 0 0).zavail
+  rw [atRow.layer, atRow.release] <;> rfl
+
+/-- A location hidden at the selected installed step was hidden on its entire strict prefix. -/
+theorem installed_release_hidden_on_prefix
+    (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
+    {i j : ℕ} (le : i ≤ j) (l : Loc) :
+    let B := SignedRow.installedDraw rows Q sites back
+    let GD := installedGridData rows Q sites back
+    let p := gridServiceP GD.Δ B.suffix ω
+    GD.zavail ω (Run p (B.tree ω) (B.labels ω) j).1.2 l = false →
+    GD.zavail ω (Run p (B.tree ω) (B.labels ω) i).1.2 l = false := by
+  intro B GD p hidden
+  let u := SignedRow.indexAt rows Q sites back ω
+  let r := SignedRow.prepare (SignedRow.compiled rows Q) u
+  let h := extend D ∅ (MemberTab.tab u)
+  have atRow : Attached r.menu r.seed h (key 0 0) (B.gate ω 0 0) :=
+    attachedExpanded (SignedRow.prepare (SignedRow.compiled rows Q)) sites (Q - 6) back ω 0 0
+  have release : GD.zavail ω = r.menu.release h := atRow.release
+  rw [release] at hidden ⊢
+  exact hidden_on_prefix r.menu.point h r.menu.profile r.menu.cap p (B.tree ω) (B.labels ω) le l hidden
+
 /-- Discharges `RemainingReaderHypotheses.hΔ` unconditionally (`R.13.5.1`). -/
 theorem installedGridData_Δ :
     (installedGridData rows Q sites back).Δ =
@@ -442,6 +475,8 @@ theorem drawCharge_at {Ω K V : Type} [Fintype Ω] {N : ℕ} {D : Finset Query}
 #print axioms installedGridData_gate
 #print axioms installedDeepWord_operand
 #print axioms installedDeepWord_quarter_operand
+#print axioms installed_release_eq_avail
+#print axioms installed_release_hidden_on_prefix
 #print axioms installedScore_le_one
 #print axioms installedScore_le_keep
 #print axioms installedFits
