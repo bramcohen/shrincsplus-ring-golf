@@ -315,6 +315,10 @@ hit supplies its first missing zero and the quarter packet
 shape, which takes the `.deep` rate. The two hits therefore
 give request coverage for the `HitDQ` branch before the
 projected-word law is applied.
+For an upper hit, the installed cell has low byte zero or
+four. It bypasses the ring decoders and is plain and
+nonpadding. `UpShape` excludes the deep and form branches,
+so the unavailable chain request selects the upper rate.
 
 The mark still uses the visible key
 `(tag, snapVisibleKey view)`. `Desk.bid` receives the stripped,
