@@ -628,6 +628,25 @@ theorem posteriorPlacedWins_mem_shiftedKeep
     exact undo_placed_endpoint u (bank a Q) (layerNumber l).val (treeNumber p l)
       ((layerNumber l).isLt.trans (by decide)) (bound l) i j
 
+theorem posteriorPlacedWins_iff_shiftedKeep_at_firstPick
+    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (p : Place) (m : Message)
+    {trial : Trial Empty} :
+    let src := posteriorPlacedSourceWith a Q I u payload owner baseMenu
+    let d := rowDecisions a Q I u.posteriorOrdinary payload.1
+    src.Fits (domain a Q) trial → src.menu.active p → sourceFirstPick src m = some p →
+    (src.Wins (domain a Q) p ↔ p ∈ keep d.leaf d.branch d.suffix d.top) := by
+  intro src d fit active hit
+  constructor
+  · exact posteriorPlacedWins_mem_shiftedKeep a Q I u payload owner baseMenu p
+  · intro kept
+    have clear := ((mem_keep_decisions_iff (bank a Q) (paidBase (bank a Q) I)
+      (shift a Q payload.1 u.posteriorOrdinary) p).mp kept).1
+    exact posteriorPlacedWins_of_active_clear_firstShot a Q I u payload owner baseMenu p m
+      clear fit active hit
+
+#print axioms posteriorPlacedWins_iff_shiftedKeep_at_firstPick
 #print axioms posteriorPlacedWins_mem_shiftedKeep
 #print axioms reached_mem_shiftedKeep_of_reads
 #print axioms ownerExitOne_of_active_observation_of_reads
