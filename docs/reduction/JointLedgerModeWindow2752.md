@@ -161,12 +161,12 @@ the component of `coreFee foldDen ... M a z t row`, whose `coreScale M z`
 is `16^(z-M.l) * Dated.mk.scale`. The fee gate selects compressed indices
 `n=a`, `h=min z M.l` and Boolean tag `m` with `m.toNat=t`.
 
-The remaining finite core argument must partition the filter in
-`rawCoreStep` by `(a,z,t)`, sum those component equalities, and identify
-the corresponding `coreParts` entries in `coreEntries`. Together with
-the tail occurrence aggregation, that would supply the in-window
-`Fits` premise of `canonical_raw_window_iff`. Neither list partition nor
-`RawPaid` is yet a Lean theorem on this branch.
+The remaining physical-envelope argument must partition the filter in
+`rawCoreStep` by `(a,z,t)` and sum these component equalities over the
+bounded exits. This is separate from the `RawPaid` core fee comparison:
+`upperPair` already stores `aCore` from the same `coreParts` entries.
+The latter uses the occurrence-cover route below. Neither physical
+sum exchange nor `RawPaid` is yet a Lean theorem on this branch.
 
 ### Core fold invariant and filter partition
 
@@ -299,16 +299,23 @@ fee rows are the same canonical row.
 
 Inside the window, unfolding `aCore`, `coreEntries`, and `localFee`
 identifies the core allowance with the `localFee` of the flattened
-`coreParts` list by definition. Therefore `sumFits` can assemble the
-core payment directly. The separate core cover comparison for
-`crossOccurrences` still needs to identify that sum of `atKey` pairs
-with the boundary-scaled `rawCoreStep` terms. This requires the finite
-exit sum exchange and the row bounds from `core_row_bounds`; it has not
-been proved in Lean. The tail occurrence comparison and the final
-`RawPaid` instantiation also remain gaps.
+`coreParts` list by definition. `coreFee` gives equality of the first
+two coordinates of each local fee with its gated `corePair`; the third
+coordinate is zero. `localAppend` and the coordinatewise definitions
+of `plus` and `sumPairs` then give the exact core cover identity:
+the two coordinates of `aCore M n h m` equal those of
+`sumPairs P M.core`. The per-row `coreExactPiece` supplies the `Fits`
+part. This core identity still needs a Lean proof.
+
+This `RawPaid` core comparison does not involve `rawCoreStep`: the
+canonical `upperPair` stores `aCore` directly. The finite exit sum
+exchange with the boundary-scaled `rawCoreStep` belongs to the separate
+physical-envelope argument for `jointWeight`. It remains a gap there,
+but is not a premise of the core `RawPaid` payment. The tail occurrence
+comparison and final `RawPaid` instantiation remain gaps here.
 
 Estimated work for this route is a small per-row `Fits` lemma and one
-finite core cover lemma, followed by the already required tail cover.
+core coordinate-sum lemma, followed by the already required tail cover.
 The estimate is in proof obligations, not a build-time or source-size
 measurement. The exact list identities in `crossOccurrences` are existing
 Lean theorems; this argument does not change their statements.
@@ -319,4 +326,4 @@ reflexive inequalities for the two split components and their sum.
 Measured with `python3 tools/build.py --source-size` in the working tree:
 `PiecePay` has 14/1,000 entries and 56,899/33,554,432 bytes. This is a
 static source measurement. The Lean proof and axiom report still need a
-shared VM check, and the finite core cover remains open.
+shared VM check, and the core coordinate-sum identity remains open.
