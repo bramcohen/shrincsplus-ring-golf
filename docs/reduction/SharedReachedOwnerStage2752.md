@@ -97,6 +97,29 @@ Independently, the installed machine must give the hard bound
 C(g) ⇒ K(g) ≤ widthBlocks(widthIndex w) + 1250000.
 ```
 
+The existing `OwnerStart.owner` fixed segment does not by itself give
+this bound. Its full path allowance is 2,746,229 blocks, whereas the
+largest Owner hard allowance (width 64) is
+`807293 + 97 + 45472 + 1250000 = 2102862` blocks. The fixed path
+allowance is larger by 643,367 blocks. The hard argument therefore
+has to use the bounded number of physical offers (at most 1,150,000)
+and the bank/menu and slot accounting of
+`owner_whole_cache_hard_le` or `owner_first_list_hard_le`.
+
+It is enough to produce a verified later Owner endpoint `u` with the
+corresponding hard bound on the block increase from `e s.val g` to
+`u`. If the first `StopC` is already true at the stage start, its
+cost is zero. Otherwise the reached start is the open `StageEnd` at
+layer 0: from `shared_prefix_hit` when `s.val = 0`, and from the
+preceding HT pass when `s.val > 0`. The comparison endpoint must
+either satisfy `StopC` itself (typed return, Ready cut, or closed
+state) or be followed by a certified zero-block path to such a
+state. A bare rejection PC requires that additional stop check. The
+first-stop time is no later than that certified endpoint;
+monotonicity of `runBlocks` transfers the block allowance to `K`.
+This is the same first-stop principle used in `shared_ht_block_cap`,
+with a different Owner row budget.
+
 Then `owner_hard_pow_le` bounds `R^K` by
 `zWidth(w) · priceQ(1250000)` throughout the cylinder. Split the
 successful moment into `G` and `¬G`, use the ordinary moment on
