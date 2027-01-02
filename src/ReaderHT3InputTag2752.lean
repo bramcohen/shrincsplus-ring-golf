@@ -13,11 +13,15 @@ namespace Uniform2752.Reader.Prep.Measure.Snapshot
 open ShrincsGolf ShrincsGolf.Riscv OracleComp
 open Alias29.U2752 (Top Signer SignerLog legacy2752)
 open Alias29.U2752.Signer.Scan.Attached (Layer)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid PaidKept OrdinaryRows Launch FirstTrial firstPaidArrived firstHash HasOffer ReturnedOffer observedOffer)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid PaidKept OrdinaryRows Launch FirstTrial firstPaidArrived firstHash HasOffer ReturnedOffer firstSeeksWithRows packed)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (RingCut result)
 open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open Alias29.U2752.LogCap (tailEntry)
-open Alias29.U2752.SignerLog.CapIssue (Arrived TypedSig success_at)
+open Alias29.U2752.SignerLog.CapIssue (Arrived TypedSig success_at arrived_of_prefix)
+open Alias29.U2752.SignerLog.Scan.TargetStages (issued)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
+open Alias29.U2752.Signer.Scan (PathWire)
+open Alias29.U2752.Issued (Halt)
 open Alias29.U2752.SignerLog.CapIssue.Writer (from_offer)
 open Alias29.U2752.SignerLog.History (im)
 open Alias29.U2752.LogCap.BootProof (physicalLaunchGoal)
@@ -29,7 +33,7 @@ open Uniform2752.Reader.PaidCylinder (paidBase)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial size)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (issuedKey Count)
-open Count (Ordered)
+open Count (Ordered physicalZeros)
 open Alias29.U2752.Top.Mem.SignerHeap (inputLeaves)
 open Alias29.Images.FieldTree (Node chainNodeOf startOf)
 open Alias29.Images.Tree (htN)
@@ -336,12 +340,14 @@ theorem firstShot_ringCut_of_clear (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     rwa [sameHash,shot.key]
   exact ⟨x,d,w,v,shot,sameHash,launch,cut,eligible,paidArrived,by simpa only [shot.place] using carry⟩
 
-theorem offer_of_ringCut_and_activeObservation (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem bounded_offer_of_ringCut_and_activeObservation (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
     (fit : src.Fits (domain a Q) trial) (fixed : DirectGate.Fixed src.menu)
     {x : Paid} {d w v : MachineState} (launch : Launch x d w) (cut : RingCut x d w v)
     (sameKey : x.sk = trial.sk) (sameHash : x.h = trial.h)
-    (obs : src.ActiveObservation x.p (result x .ht0).2.2) : HasOffer x := by
+    (obs : src.ActiveObservation x.p (result x .ht0).2.2) :
+    ∃ s t n, ReturnedOffer x s t ∧ Prefix SignerLog.image x.h ownerStop v t n ∧
+      n + 84845 ≤ 700000359 := by
   obtain ⟨b,input,U,e,start,high,ordinary,seen⟩ := obs
   obtain ⟨_,_,_,_,_,_,_,f,attach,_,keep⟩ := fit
   rw [← sameKey] at attach
@@ -350,7 +356,31 @@ theorem offer_of_ringCut_and_activeObservation (a : Adversary SignerLog.sub.size
       ExaminedRank (f.menu src.menu src.hash) src.seed src.hash x.p o t i := seen
   have physical := Ordered.activeObserved attach keep (bank a Q)
     (show DirectGate.Fixed (f.menu src.menu src.hash) from fixed) ordinary True.intro examined
-  exact observedOffer launch cut start high rfl (fun _ _ => rfl) physical
+  have ready := cut.facts.2.1
+  obtain ⟨z,leftStart,rightStart,front,rows⟩ := firstSeeksWithRows launch ready
+  obtain ⟨t,j,i,k,left,right,alt⟩ := front.receipts launch ready rows
+  rcases alt with ⟨⟨s,n,m,pre,post,count,selected⟩,_,budget,_⟩ |
+      ⟨m,_,⟨retry,eq⟩,_⟩
+  · exact ⟨s,t,359+(n+m),⟨d,w,v,z,leftStart,rightStart,launch,cut,front,n,m,pre,post,selected⟩,
+      front.pre.trans (pre.trans post),by omega⟩
+  · subst m
+    have no := front.mixedZero
+      (g := Ordered.focused x.p (physicalZeros x.sk x.h x.p) x.h)
+      launch rows left.1 retry start high (Ordered.focusedVector _ _).symm
+      (fun q pub => Ordered.focusedSame _ _ (.inl pub))
+    unfold Ordered.observed at physical
+    obtain ⟨n,ok,_⟩ := Ordered.checkedSome physical
+    exact (no ⟨n,ok.1⟩).elim
+
+theorem offer_of_ringCut_and_activeObservation (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
+    (fit : src.Fits (domain a Q) trial) (fixed : DirectGate.Fixed src.menu)
+    {x : Paid} {d w v : MachineState} (launch : Launch x d w) (cut : RingCut x d w v)
+    (sameKey : x.sk = trial.sk) (sameHash : x.h = trial.h)
+    (obs : src.ActiveObservation x.p (result x .ht0).2.2) : HasOffer x := by
+  obtain ⟨s,t,_,offer,_,_⟩ :=
+    bounded_offer_of_ringCut_and_activeObservation a Q fit fixed launch cut sameKey sameHash obs
+  exact ⟨s,t,offer⟩
 
 theorem offer_has_finite_signature_halt {x : Paid} {v t : MachineState}
     (offer : ReturnedOffer x v t) (past : Arrived x.entry x.h x.t) :
@@ -368,10 +398,35 @@ theorem offer_has_finite_signature_halt {x : Paid} {v t : MachineState}
   obtain ⟨n,done,state⟩ := success_at reached (fun _ eq => eq ▸ halt)
   exact ⟨n,readOutput SignerLog.sub.sizes SignerLog.sub.layout .sign T,done,by rw [state],salt⟩
 
+theorem bounded_halt_of_owner_offer {x : Paid} {u v t : MachineState} {n : ℕ}
+    (offer : ReturnedOffer x v t) (past : Arrived x.entry x.h x.t)
+    (pre : Prefix SignerLog.image x.h ownerStop u t n) (room : n + 84845 ≤ 700000359) :
+    ∃ T k, Prefix SignerLog.image x.h ownerStop u T k ∧ k ≤ 700000359 ∧ Halt im T ∧
+      Signer.IssueWire.wire.salt (readOutput SignerLog.sub.sizes SignerLog.sub.layout .sign T) =
+        x.r := by
+  have owner := offer.offer
+  obtain ⟨path,⟨l,r,j,ps,fields⟩,_⟩ := Signer.Scan.PathWire.Selected.witness owner
+  have typed : SignerLog.Scan.TargetStages.Issue.Opening.Typed t :=
+    ⟨l,r,j,ps,PathWire.profile x.p,owner.ok.head.attach path,fields⟩
+  obtain ⟨T,k,tail,_,_,issuedT,bound⟩ := packed x.h t typed
+  have halt : Halt im T := by
+    unfold issued at issuedT
+    split at issuedT
+    · rename_i fetched
+      have regs := of_decide_eq_true issuedT
+      exact ⟨fetched,regs.1,regs.2⟩
+    · cases issuedT
+  have atOwner := past.trans offer.arrived
+  have arrived := atOwner.trans (arrived_of_prefix tail)
+  obtain ⟨_,_,_,_,salt⟩ := from_offer arrived halt atOwner owner
+  exact ⟨T,n+k,pre.trans tail,by omega,halt,salt⟩
+
 #print axioms inputLeaves_eq_shifted_scanInput
 #print axioms reached_paid_clear_carry
 #print axioms firstShot_ringCut_of_clear
+#print axioms bounded_offer_of_ringCut_and_activeObservation
 #print axioms offer_of_ringCut_and_activeObservation
+#print axioms bounded_halt_of_owner_offer
 #print axioms offer_has_finite_signature_halt
 
 end
