@@ -32,6 +32,31 @@ def repeated (x y : Nat) : Nat → List Nat → List Nat
   | 0, v => v
   | n+1, v => step (repeated x y n v) x y
 
+theorem step_ne_nil (v : List Nat) (x y : Nat) (hv : v ≠ []) : step v x y ≠ [] := by
+  cases v with
+  | nil => contradiction
+  | cons a t => simp [step]
+
+theorem step_length (v : List Nat) (x y : Nat) (hv : v ≠ []) :
+    (step v x y).length = v.length + 1 := by
+  cases v with
+  | nil => contradiction
+  | cons a t => simp [step, List.length_zip]
+
+theorem repeated_ne_nil (x y n : Nat) (v : List Nat) (hv : v ≠ []) :
+    repeated x y n v ≠ [] := by
+  induction n with
+  | zero => simpa [repeated] using hv
+  | succ n ih => simpa [repeated] using step_ne_nil (repeated x y n v) x y ih
+
+theorem repeated_length (x y n : Nat) (v : List Nat) (hv : v ≠ []) :
+    (repeated x y n v).length = v.length + n := by
+  induction n with
+  | zero => simp [repeated]
+  | succ n ih =>
+      rw [repeated, step_length _ _ _ (repeated_ne_nil x y n v hv), ih]
+      omega
+
 theorem loopRows {α : Type} (x y : Nat) (row : Nat → List Nat → List α)
     (n : Nat) (z : List α) (v : List Nat) :
     (List.range n).foldl (fun a i => (a.1 ++ row i a.2,step a.2 x y)) (z,v) =
@@ -42,6 +67,8 @@ theorem loopRows {α : Type} (x y : Nat) (row : Nat → List Nat → List α)
 #print axioms stepAt
 #print axioms stepZero
 #print axioms loopRows
+#print axioms step_length
+#print axioms repeated_length
 def flatTail (K : Consts) (T : TailIn) : List TailRow :=
   let forced := if T.force ≠ 0 then 1 else 0
   let zz := (List.range 4).foldl (fun s i => if T.support.testBit i then s + 2 * 2 ^ i else s) 0

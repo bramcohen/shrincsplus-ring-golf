@@ -12,6 +12,32 @@ def startPoly (M : MaskIn) :=
 def tailPoly (M : MaskIn) (c m : Nat) :=
   repeated (xRun M.support 4) (zRun M.support 4) m (repeated 15 1 c (startPoly M))
 
+theorem startPoly_ne_nil (M : MaskIn) : startPoly M ≠ [] := by
+  unfold startPoly
+  split_ifs <;> simp [step]
+
+theorem startPoly_length (M : MaskIn) :
+    (startPoly M).length = forced M + 1 := by
+  unfold startPoly forced
+  split_ifs <;> simp [step]
+
+theorem tailPoly_length (M : MaskIn) (c m : Nat) :
+    (tailPoly M c m).length = c + m + forced M + 1 := by
+  unfold tailPoly
+  calc
+    (repeated (xRun M.support 4) (zRun M.support 4) m
+        (repeated 15 1 c (startPoly M))).length =
+        (repeated 15 1 c (startPoly M)).length + m :=
+          repeated_length _ _ _ _
+            (repeated_ne_nil 15 1 c (startPoly M) (startPoly_ne_nil M))
+    _ = (startPoly M).length + c + m := by
+      rw [repeated_length _ _ _ _ (startPoly_ne_nil M)]
+    _ = c + m + forced M + 1 := by
+      rw [startPoly_length]
+      omega
+
+#print axioms tailPoly_length
+
 private theorem startValue (M : MaskIn) (b : Nat) (a : Fin (radix b)) (B : Nat)
     (hf : M.force ≤ 4) :
     evalAt B 0 (rankToken b a M.force) ^ forced M =
