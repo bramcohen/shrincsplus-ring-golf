@@ -9,24 +9,11 @@ set_option maxHeartbeats 32000000
 set_option maxRecDepth 30000
 set_option exponentiation.threshold 4096
 
-private abbrev C (r : Nat) (hs : List Nat) := Direct.cells ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) r hs = true
-private abbrev A {r a b} (p : C r a) (q : C r b) : C r (a ++ b) := Direct.cells_append p q
-private abbrev K (r : Nat) (hs : List Nat) (h : C r hs) := h
-
-theorem r16 : Direct.row ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 16 17 = true :=
-  A (A (A (A (K 16 [0,1,2,3] (by decide +kernel)) (K 16 [4,5,6,7] (by decide +kernel))) (K 16 [8,9,10,11] (by decide +kernel))) (K 16 [12,13,14,15] (by decide +kernel))) (K 16 [16] (by decide +kernel))
-#print axioms r16
-
-theorem r17 : Direct.row ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 17 16 = true :=
-  A (A (A (K 17 [0,1,2,3] (by decide +kernel)) (K 17 [4,5,6,7] (by decide +kernel))) (K 17 [8,9,10,11] (by decide +kernel))) (K 17 [12,13,14,15] (by decide +kernel))
-#print axioms r17
-
-theorem r18 : Direct.row ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 18 15 = true :=
-  A (A (A (K 18 [0,1,2,3] (by decide +kernel)) (K 18 [4,5,6,7] (by decide +kernel))) (K 18 [8,9,10,11] (by decide +kernel))) (K 18 [12,13,14] (by decide +kernel))
-#print axioms r18
-
-theorem r19 : Direct.row ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 19 14 = true :=
-  A (A (A (K 19 [0,1,2,3] (by decide +kernel)) (K 19 [4,5,6,7] (by decide +kernel))) (K 19 [8,9,10,11] (by decide +kernel))) (K 19 [12,13] (by decide +kernel))
-#print axioms r19
+private abbrev R (c n : Nat) := Direct.row ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) c n = true
+private abbrev Z (c : Nat) := c0 ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) c
+theorem r16 : R 16 17 := ck 1 (c16 (Z 16))
+theorem r17 : R 17 16 := c16 (Z 17)
+theorem r18 : R 18 15 := ck 3 (ck 4 (c8 (Z 18)))
+theorem r19 : R 19 14 := ck 2 (ck 4 (c8 (Z 19)))
 
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion.Direct.B502
