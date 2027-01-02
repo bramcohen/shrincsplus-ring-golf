@@ -7,7 +7,7 @@ open ShrincsGolf Alias29.Contest Alias29.SearchCost
 open ShrincsGolfCandidate.Match ShrincsGolfCandidate.Match.Shp
 open Uniform2752.SignSheet15 (stageCap stageLimit)
 open Uniform2752.Trees (Shape ht0 ht1 ht2)
-open Uniform2754.Calls (Width Half Quarter Band shape)
+open Uniform2754.Calls (Width Half Quarter Band shape Fair)
 open Finset
 open scoped BigOperators
 noncomputable section
@@ -146,6 +146,108 @@ theorem later_installed_offer_limits :
     stageLimit 2 = ht1.out ∧ stageLimit 3 = ht2.out := by
   decide +kernel
 
+private def sumRanks {A B C D : Type} (left : A ↪ C) (right : B ↪ D) :
+    A ⊕ B ↪ C ⊕ D where
+  toFun := Sum.map left right
+  inj' := by
+    intro a b eq
+    cases a with
+    | inl x =>
+      cases b with
+      | inl y => exact congrArg Sum.inl (left.injective (Sum.inl.inj eq))
+      | inr y => cases eq
+    | inr x =>
+      cases b with
+      | inl y => cases eq
+      | inr y => exact congrArg Sum.inr (right.injective (Sum.inr.inj eq))
+
+def growOwnerTree (minimum : ℕ → ℕ) : ℕ → Shp → Shp
+  | depth, .tip n => .tip (max n (minimum depth))
+  | depth, .join b n l r => .join b (max n (minimum depth))
+      (growOwnerTree minimum (depth + 1) l) (growOwnerTree minimum (depth + 1) r)
+
+private theorem growOwnerTree_cap (minimum : ℕ → ℕ) (depth : ℕ) (s : Shp) :
+    (growOwnerTree minimum depth s).cap = max s.cap (minimum depth) := by
+  cases s <;> rfl
+
+def growOwnerSites (minimum : ℕ → ℕ) :
+    (depth : ℕ) → (s : Shp) → ShpSite s ↪ ShpSite (growOwnerTree minimum depth s)
+  | _, .tip _ => Function.Embedding.refl Empty
+  | depth, .join _ _ l r =>
+    sumRanks (sumRanks (growOwnerSites minimum (depth + 1) l)
+      (Fin.castLEEmb (by rw [growOwnerTree_cap]; exact le_max_left _ _)))
+      (sumRanks (growOwnerSites minimum (depth + 1) r)
+        (Fin.castLEEmb (by rw [growOwnerTree_cap]; exact le_max_left _ _)))
+
+def growStageTree (minimum : ℕ → ℕ) : ℕ → Shape → Shape
+  | depth, .leaf n => .leaf (max n (minimum depth))
+  | depth, .join m n t l r => .join m (max n (minimum (depth + 1))) (max t (minimum depth))
+      (growStageTree minimum (depth + 1) l) (growStageTree minimum (depth + 1) r)
+
+private theorem growStageTree_out (minimum : ℕ → ℕ) (depth : ℕ) (sh : Shape) :
+    (growStageTree minimum depth sh).out = max sh.out (minimum depth) := by
+  cases sh <;> rfl
+
+def growTreeSites (minimum : ℕ → ℕ) :
+    (depth : ℕ) → (sh : Shape) → TreeSite sh ↪ TreeSite (growStageTree minimum depth sh)
+  | _, .leaf _ => Function.Embedding.refl Empty
+  | depth, .join _ n _ l r =>
+    let edge : Fin n ↪ Fin (max n (minimum (depth + 1))) := Fin.castLEEmb (le_max_left _ _)
+    sumRanks (sumRanks edge edge)
+      (sumRanks (growTreeSites minimum (depth + 1) l) (growTreeSites minimum (depth + 1) r))
+
+private def ownerMinimum : ℕ → ℕ
+  | 0 => stageLimit 0
+  | 1 => stageCap 0
+  | 2 => 2640
+  | 3 => 1250
+  | _ => 0
+
+private def ht0Minimum : ℕ → ℕ
+  | 0 => stageLimit 1
+  | 1 => stageCap 1
+  | 2 => 2540
+  | _ => 0
+
+def installedOwnerTree (w : Width) : Shp := growOwnerTree ownerMinimum 0 (shape w)
+
+def installedHT0Tree : Shape := growStageTree ht0Minimum 0 ht0
+
+abbrev InstalledOwnerRanks (w : Width) :=
+  (ShpSite (installedOwnerTree w) ⊕ Fin (installedOwnerTree w).cap) ⊕ Half w ⊕ Quarter w
+
+abbrev InstalledHT0Ranks :=
+  TreeSite installedHT0Tree ⊕ Fin installedHT0Tree.out
+
+def ownerRankEmbedding (w : Width) : ExpandedOwnerSite w ↪ InstalledOwnerRanks w :=
+  sumRanks (sumRanks (growOwnerSites ownerMinimum 0 (shape w))
+    (Fin.castLEEmb (by unfold installedOwnerTree; rw [growOwnerTree_cap]; exact le_max_left _ _)))
+    (Function.Embedding.refl _)
+
+def ht0RankEmbedding : (TreeSite ht0 ⊕ Fin ht0.out) ↪ InstalledHT0Ranks :=
+  sumRanks (growTreeSites ht0Minimum 0 ht0)
+    (Fin.castLEEmb (by unfold installedHT0Tree; rw [growStageTree_out]; exact le_max_left _ _))
+
+theorem owner_old_projection_fair {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
+    (w : Width) :
+    Fair (fun words : InstalledOwnerRanks w → V => words ∘ ownerRankEmbedding w) :=
+  Fair.restrict (ownerRankEmbedding w)
+
+theorem ht0_old_projection_fair {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] :
+    Fair (fun words : InstalledHT0Ranks → V => words ∘ ht0RankEmbedding) :=
+  Fair.restrict ht0RankEmbedding
+
+theorem installed_owner_ranks_card (w : Width) :
+    Fintype.card (InstalledOwnerRanks w) = match w with
+      | .w16 => 1213876 | .w32 => 1220244 | .w64 => 1239220 := by
+  simp only [InstalledOwnerRanks, Half, Quarter, Band, Fintype.card_sum,
+    Fintype.card_prod, Fintype.card_fin, owner_tree_slots_card]
+  cases w <;> decide +kernel
+
+theorem installed_ht0_ranks_card : Fintype.card InstalledHT0Ranks = 1198224 := by
+  simp only [InstalledHT0Ranks, Fintype.card_sum, Fintype.card_fin, tree_site_card]
+  decide +kernel
+
 section JointCylinders
 variable {D : Finset Query} {A Y : Type} [Fintype A] [Fintype Y] [Nonempty Y]
     (E : (D → BitVec 256) → Prop)
@@ -212,6 +314,10 @@ theorem expect_joint_ordinal_coupled_le {Q I Spare : Type}
 #print axioms owner_installed_slot_count
 #print axioms ht0_installed_slot_count
 #print axioms later_installed_offer_limits
+#print axioms owner_old_projection_fair
+#print axioms ht0_old_projection_fair
+#print axioms installed_owner_ranks_card
+#print axioms installed_ht0_ranks_card
 #print axioms expect_joint_cylinder_partition
 #print axioms expect_joint_cylinder_le
 #print axioms expect_joint_ordinal_coupled_le
