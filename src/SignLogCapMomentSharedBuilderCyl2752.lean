@@ -25,7 +25,7 @@ def builderObservation {D : Finset Query} {α : Type} (m : Message) (prog : Orac
     (g : D → BitVec 256) : D → Option (BitVec 256) :=
   fun q => if q ∈ builderReadSet m prog g then some (g q) else none
 
-private theorem builder_agree_on_calls {D : Finset Query} {α : Type}
+theorem builder_agree_on_calls {D : Finset Query} {α : Type}
     (m : Message) (prog : OracleComp HashSpec α) {z g : D → BitVec 256}
     {S : Finset D} (held : Cyl (S ∪ builderReadSet m prog z) (fun q => z q.val) g) :
     ∀ q ∈ calls (hashOf ((m,z) : Sample D)) prog, hashOf ((m,g) : Sample D) q = hashOf ((m,z) : Sample D) q := by
