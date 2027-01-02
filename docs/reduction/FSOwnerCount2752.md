@@ -91,6 +91,28 @@ at heap depth one.
 | 32 | 9667, 2319, 1183, 162, 274 | 17 |
 | 64 | 9667, 2319, 1183, 162, 77, 211 | 15 |
 
+[OwnerDispatch](../../src/SignLogOwnerSeek2752.lean) checks the
+failure-log signer at 0x7798, 0x7f7c and 0x87e0. The initial empty
+root reaches its first left child in 13 ordinary steps. Seek can
+reach the tip at offset 65 or the full handler at 150. A batch
+draw takes nine steps to full or ten to the row loop. The first
+equal partner selects both child pointers and reaches offset 90.
+These offsets count instructions from seek.
+
+The capped signer replaces instruction 38 with a call to 0x3c18.
+`OwnerDispatch.shared` checks this target and the other 64 words
+of the owner block at each height. The partner loop starts at 39.
+Each unequal label returns there in four steps. The final match
+takes nine steps and exhaustion takes five.
+
+The [branch check](../../src/SignLogBranch2752.lean) follows both
+successors in the original signer. Every path of the proved length
+that reaches the proved exit PC must fetch identical instructions
+in the capped signer. In particular, a full seek ends at 150 after
+four steps, before fetching the changed handler. Continuing from
+150 for two more steps in the original signer cannot reach the
+six-step seek exits at 6 and 65.
+
 A first list includes its completion in mode one. For each
 nonroot site, END starts at START and advances by 32 per entry.
 The check against LIMIT precedes a new entry. A suspended parent
