@@ -527,9 +527,7 @@ def minify_source(
                             prev_t == '%' and (idx < 2 or collapsed[idx - 2][0] != 'ws')
                         ):
                             continue
-                    # R1 v15: drop space after `·`, `∀`, `∃`, single `|`, between `}` and `{`/`(`/etc., and `]` before `at`/`using`/`with`
-                    if prev_k == 'op' and prev_t == '·' and (next_k in ('ident', 'num', 'qident') or next_t in SAFE_OPEN):
-                        continue
+                    # R1 v15/v16: drop space after `∀`, `∃`, single `|`, between `}` and `{`/`(`/etc., and `]` before `at`/`using`/`with`
                     if prev_k == 'op' and prev_t in ('∀', '∃') and (next_k in ('ident', 'qident') or next_t in ('(', '{', '[')):
                         continue
                     if prev_k == 'op' and prev_t == '|' and (next_k in ('ident', 'num', 'qident', 'str', 'char') or next_t in SAFE_OPEN or next_t in UNICODE_ATOM):
@@ -561,9 +559,15 @@ def minify_source(
         while j < n and parsed_lines[j][0] > 0:
             j += 1
         block = parsed_lines[i:j]
+        has_bullet = any('·' in txt for _, txt in block)
         if len(block) <= 1:
             for ind, txt in block:
                 out_lines.append(' ' * ind + txt)
+        elif has_bullet:
+            min_nz = min((ind for ind, _ in block if ind > 0), default=0)
+            shift = max(0, min_nz - 1)
+            for ind, txt in block:
+                out_lines.append(' ' * (ind - shift if ind > 0 else 0) + txt)
         else:
             levels = sorted({ind for ind, _ in block})
             imap = {lv: idx for idx, lv in enumerate(levels)}

@@ -67,7 +67,7 @@ def decode_b85(s: str) -> int:
 _PURE_NAT_DECL_RE = re.compile(
     r'^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable)\s+)*(?:def|abbrev)\s+\S+\s*:\s*(?:(?:Nat|ℕ)\s*(?:→|->)\s*)*(?:List\s+)?(?:Nat|ℕ)\b'
 )
-_UNSAFE_DEC_CTX_RE = re.compile(r'[ℚℝℤ]|\b(?:Rat|Real|Int|BitVec|ZMod|norm_num|linarith|nlinarith|omega|cast_ofNat)\b')
+_UNSAFE_DEC_CTX_RE = re.compile(r'[ℚℝℤ]|\b(?:Rat|Real|Int|BitVec|Word|UInt8|UInt16|UInt32|UInt64|USize|ZMod|norm_num|linarith|nlinarith|omega|cast_ofNat)\b')
 
 
 def _in_pure_nat_decl(src: str, pos: int) -> bool:
@@ -180,6 +180,7 @@ def pack_hex_literals(src: str, *, min_hex_digits: int = 16, codec_call: str = '
                 and len(m.group(1)) >= min_hex_digits
                 and (m.end() == n or src[m.end()] != '#')
                 and not _unsafe_numeral_pos(src, i)
+                and _in_pure_nat_decl(src, i)
             ):
                 orig = m.group(0)
                 val = int(m.group(1), 16)
