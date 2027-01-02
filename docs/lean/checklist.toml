@@ -3538,12 +3538,12 @@ verdict = "SOUND"
 id = "L.4.4"
 module = "Uniform2752LateWeightedRankTables"
 theorem = "checked0"
-statement = "checked0/1/2/8 : checkTable i tablei = true (plus LateExactPrefixAll; 0f2ed543ee; SOUND: neon-3)"
+statement = "checked0/1/2/8 : checkTable i tablei = true (plus LateExactPrefixAll; b3466b90fe; SOUND: neon-3; merged into green-base 309123b2b0)"
 premises = []
 owner = "neon-2"
 est_days = 0.75
-sha = "0f2ed543ee"
-job = ""
+sha = "b3466b90fe"
+job = "20270102T145935-neon-2-l44-ranktab-qualify-v7"
 auditor = "neon-3"
 verdict = "SOUND"
 

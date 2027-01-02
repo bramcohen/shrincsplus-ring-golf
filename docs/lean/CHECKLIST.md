@@ -3,15 +3,15 @@
 > Auto-generated from `docs/lean/checklist.toml` (`stage-ii-v3`) via `python3 -B tools/checklist.py --render`.
 > Progress series: [PROGRESS.md](PROGRESS.md) | Active auditors: `opus-b1`, `opus-g1`, `opus-e1`, `neon-3`, `astra-w19`, `bramcohen-w8`, `astra-w22`, `astra-w20`, `neon-1`, `astra-w17`, `carbon-1`, `carbon-2`, `carbon-3`, `neon-2`, `Codex Cedar`, `Codex-Gates`, `g6r7`.
 
-## Headline: **2 / 244 leaves checked**
+## Headline: **3 / 244 leaves checked**
 
 Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each). Groups are for tree organization only and are checked automatically when all their descendant leaves are checked.
 
 | Leaf Bucket | Count | Meaning |
 | :--- | ---: | :--- |
-| **Checked** | **2** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
+| **Checked** | **3** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
-| Audited (awaiting VM build) | 218 | Written + audited `SOUND`, VM job not yet recorded |
+| Audited (awaiting VM build) | 217 | Written + audited `SOUND`, VM job not yet recorded |
 | Written (awaiting VM + audit) | 4 | Written at a recorded `sha`, neither VM-built nor audited |
 | Unwritten | 20 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **244** | Organized under 55 grouping nodes rooted at `CERT` |
@@ -46,7 +46,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 
 ## Tree View (Groups & Leaves)
 
-- [ ] **`CERT`** *(group: ShrincsGolf.Certificate Alias29.U2752.images2752 (8 fields + assembly) — 2/244 leaves)*
+- [ ] **`CERT`** *(group: ShrincsGolf.Certificate Alias29.U2752.images2752 (8 fields + assembly) — 3/244 leaves)*
   - [ ] **`CERT.1`** [xW  B xA] `Images2752.images2752_admission` (owner: `main`)
   - [ ] **`CERT.2`** *(group: Certificate.completeness (installed capped path) — 0/6 leaves)*
     - [ ] **`CERT.2.1`** [xW  B xA] `Top2752KeygenTieBudget.keygen_tie_and_budget` (owner: `astra-w20`)
@@ -113,7 +113,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
   - [ ] **`CERT.4`** [xW  B xA] `VerifierLimits2752.limits_proved` (owner: `main`)
   - [ ] **`CERT.5`** [xW  B xA] `VerifierLimits2752.limits_proved` (owner: `main`)
   - [ ] **`CERT.6`** [xW  B xA] `VerifierLimits2752.limits_proved` (owner: `main`)
-  - [ ] **`CERT.7`** *(group: Certificate.security (Uniform2752FinalAssembly2752: 22 inputs + size-chain) — 1/149 leaves)*
+  - [ ] **`CERT.7`** *(group: Certificate.security (Uniform2752FinalAssembly2752: 22 inputs + size-chain) — 2/149 leaves)*
     - [ ] **`R`** *(group: ReaderInputs (14 inputs of FinalAssembly2752) — 0/115 leaves)*
       - [ ] **`R.1`** [xW  B xA] `SignLogInstalledGridScope2752.scope_log` (owner: `neon-2`)
       - [ ] **`R.2`** [xW  B xA] `ReaderPaidCylinder2752.reader_ft` (owner: `neon-2`)
@@ -252,7 +252,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
           - [ ] **`R.14.1.u6`** [xW  B xA] `ReaderMenuMaskStable2752.TBD-u6` (owner: `astra-w21`)
         - [ ] **`R.14.2`** [xW  B xA] `ReaderConcretePopulation2752.ConcretePopulationSpec.back_phys_and_readout` (owner: `neon-2`)
         - [ ] **`R.14.ASM`** [xW  B xA] `ReaderConcretePopulation2752.ConcretePopulationSpec.transfer` (owner: `neon-2`) — [seams](../reduction/AssemblyInterfaces2752.md)
-    - [ ] **`L`** *(group: LowInputs (4 inputs of FinalAssembly2752) — 1/22 leaves)*
+    - [ ] **`L`** *(group: LowInputs (4 inputs of FinalAssembly2752) — 2/22 leaves)*
       - [ ] **`L.1`** *(group: LowInputs.rows (CommonPairRows via finalCertificate) — 0/5 leaves)*
         - [ ] **`L.1.1`** [xW  B xA] `SourceLowLoad06_2752.finalRow_loads_00_09` (owner: `neon-1`)
         - [ ] **`L.1.2`** [xW  B xA] `SourceLowLoad10_2752.finalRow_loads_10_19` (owner: `neon-1`)
@@ -273,11 +273,11 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
           - [ ] **`L.3.4.0`** [xW  B xA] `Uniform2752InteriorPairBridge2752.exactSum_le_of_pairBound` (owner: `neon-1`)
           - [ ] **`L.3.4.1`** [xW  B xA] `Uniform2752InteriorPairAll75.pairBound_all_75` (owner: `astra-w22`)
         - [ ] **`L.3.ASM`** [xW  B xA] `Uniform2752CertificateJoint.interior_joint_bound` (owner: `carbon-2`) — [seams](../reduction/AssemblyInterfaces2752.md)
-      - [ ] **`L.4`** *(group: LowInputs.late (lateSum2752 standalone, census 6.3) — 1/7 leaves)*
+      - [ ] **`L.4`** *(group: LowInputs.late (lateSum2752 standalone, census 6.3) — 2/7 leaves)*
         - [x] **`L.4.1`** [xW xB xA] `FastEndDP2752.dpFull_eq` (owner: `neon-3`)
         - [ ] **`L.4.2`** [xW  B xA] `Uniform2753Sides.Sides.cost_eq` (owner: `neon-2`)
         - [ ] **`L.4.3`** [xW  B xA] `Uniform2752LateDirectLow6.Low.low_6` (owner: `neon-2`)
-        - [ ] **`L.4.4`** [xW  B xA] `Uniform2752LateWeightedRankTables.checked0` (owner: `neon-2`)
+        - [x] **`L.4.4`** [xW xB xA] `Uniform2752LateWeightedRankTables.checked0` (owner: `neon-2`)
         - [ ] **`L.4.5`** [xW  B xA] `Uniform2752NativeChart41Fast.audit41` (owner: `neon-2`)
         - [ ] **`L.4.6`** [xW  B xA] `Uniform2752LateProductFastDP.weightedIncompleteFastDP` (owner: `neon-2`)
         - [ ] **`L.4.ASM`** [xW  B xA] `Uniform2752LatePort.lateSum2752` (owner: `neon-2`) — [seams](../reduction/AssemblyInterfaces2752.md)
@@ -582,7 +582,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `L.4.1` | `[xW xB xA]` | 0.75 | `FastEndDP2752.dpFull_eq` | — | `neon-3` | `4c317b7991` | `20270102T101809-g6m42-g8-fastend` | neon-2 (SOUND) | `dpSecond_eq & dpFull_eq over FastEndBook2752 (sparse9 speedup pushed at neon-2-fastend-sparse9 @ 115270e05d, fast-deps probe queued)` |
 | `L.4.2` | `[xW  B xA]` | 0.75 | `Uniform2753Sides.Sides.cost_eq` | — | `neon-2` | `0f2ed543ee` | — | astra-w19 (SOUND) | `∀ g ∈ Icc 1 28, cost g = (costNum g : ℚ) / 2^(2*K) via flat-array SidesFastDP{,1,2} (0f2ed543ee)` |
 | `L.4.3` | `[xW  B xA]` | 0.75 | `Uniform2752LateDirectLow6.Low.low_6` | `L.4.5` | `neon-2` | `0f2ed543ee` | — | neon-3 (SOUND) | `Low.low_345 & Low.low_6 direct bounds by Six.ticks (plus OpenWeightedFastDP.endCost; 0f2ed543ee; SOUND: neon-3)` |
-| `L.4.4` | `[xW  B xA]` | 0.75 | `Uniform2752LateWeightedRankTables.checked0` | — | `neon-2` | `0f2ed543ee` | — | neon-3 (SOUND) | `checked0/1/2/8 : checkTable i tablei = true (plus LateExactPrefixAll; 0f2ed543ee; SOUND: neon-3)` |
+| `L.4.4` | `[xW xB xA]` | 0.75 | `Uniform2752LateWeightedRankTables.checked0` | — | `neon-2` | `b3466b90fe` | `20270102T145935-neon-2-l44-ranktab-qualify-v7` | neon-3 (SOUND) | `checked0/1/2/8 : checkTable i tablei = true (plus LateExactPrefixAll; b3466b90fe; SOUND: neon-3; merged into green-base 309123b2b0)` |
 | `L.4.5` | `[xW  B xA]` | 0.50 | `Uniform2752NativeChart41Fast.audit41` | `L.4.1` | `neon-2` | `0f2ed543ee` | — | neon-3 (SOUND) | `NativeChart41Fast.audit41 (Audited 40 chart41) + LateProfilesFastDP.shapeBound (0f2ed543ee; SOUND: neon-3)` |
 | `L.4.6` | `[xW  B xA]` | 1.00 | `Uniform2752LateProductFastDP.weightedIncompleteFastDP` | — | `neon-2` | `0f2ed543ee` | — | neon-3 (SOUND) | `pooled incomplete ≤ 384789314 via rootBound_of_checkAllTriples132 + fastDP_132_ok (neon-3 latefast-c43 fix @ b12e999b10)` |
 | `L.4.ASM` | `[xW  B xA]` | 0.50 | `Uniform2752LatePort.lateSum2752` | `L.4.1`, `L.4.2`, `L.4.3`, `L.4.4`, `L.4.5`, `L.4.6` | `neon-2` | `0f2ed543ee` | — | astra-w19 (SOUND) | `L.4 assembly: Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.lateSum ≤ 1144 (census 6.3 / 6.3.2; 0f2ed543ee)` |
