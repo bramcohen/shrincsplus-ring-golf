@@ -99,6 +99,16 @@ unrelated record is introduced. This theorem still does not identify
 the node with `KeptHead.node_eq_of_result` or prove the final Reader
 policy equality; those are later assembly obligations.
 
+The retained-head bridge needs a specific shared starting state.
+`paid_covers_with_tip` returns a prefix from the paid entry's state
+`u` to its selected result `z`, with attached inputs and `Picked`
+at `z`. `KeptHead.node_eq_of_result` accepts a prefix from
+`r.lowerStart l` to that result and a `KeptHead r`, together with
+its `Y`/`triples` data. An equality `u = r.lowerStart l`, or an
+equivalent prefix transport on the same hash, is therefore needed
+before applying the retained theorem. Equality of the result PC
+alone does not align two runs from different starting states.
+
 The probe branch at `f7c5a800b6a6ca0a5072bf9badc13b17298e115e`
 diverged before the green base `309123b2b06c5275088acba98cb81a3dffbef1b3`.
 An integration revision should contain the current green base and
