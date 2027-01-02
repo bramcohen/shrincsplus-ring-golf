@@ -409,3 +409,12 @@ one `tailPoly_length` rewrite for the exit guard, and one zero-count
 lemma before the finite sum exchange. The source length theorem and
 force bound still await their relevant shared VM verdicts. The full
 sum exchange, normalization, and `RawPaid` remain open.
+
+The first guard rewrite is now stated as `tailPoly_index_iff`: substitute
+`tailPoly_length` and use natural-number arithmetic to turn
+`z < tailPoly.length` into `z ≤ a + m + forced B`. Measured with
+`python3 tools/build.py --source-size Uniform2752InteriorJointTailLaw`
+after this addition, its closure is 751/1,000 entries and
+2,715,480/33,554,432 bytes. This is a source measurement; the new
+lemma still needs a kernel check, and it does not discharge the
+zero-count or finite aggregation gaps.
