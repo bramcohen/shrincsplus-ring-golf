@@ -1067,7 +1067,8 @@ private theorem scalarRunHitLoop_eq (u b q L maxD : ℕ) (B : Rates) (z f : ℕ)
     | zero =>
       simp [scalarRunHitLoop, hhead]
     | succ rem =>
-      simp only [scalarRunHitLoop, forceList_eq, iterStepH15_succ_right, hhead]
+      rw [scalarRunHitLoop]
+      simp only [forceList_eq, iterStepH15_succ_right, hhead]
       congr 1
       exact ih (k + 1) fun idx hidx => by
         have h := hbounds (idx + 1) (by omega)
