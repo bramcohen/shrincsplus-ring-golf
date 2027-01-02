@@ -7,7 +7,8 @@ namespace Uniform2752.Reader.Prep.Measure.Snapshot
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 Finset
 open Alias29.U2752 (legacy2752 SignerLog)
 open Alias29.U2752.Signer.Scan
-open Stores.OwnerOffer.Callback (Back)open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
+open Stores.OwnerOffer.Callback (Back)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (result)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry focusedEntry_spec)
 open Alias29.U2754.Images (Bank)
